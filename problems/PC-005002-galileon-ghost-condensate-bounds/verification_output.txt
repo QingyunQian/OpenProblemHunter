@@ -1,0 +1,59 @@
+==============================================================================
+PC-005002 COMPLETE MACHINE VERIFICATION SUITE
+==============================================================================
+
+--- Stage 1: Ghost-Condensate Forward-Tube, Herglotz-Nevanlinna & Microcausality Integral ---
+     cs2   Lambda_k*sqrt(a)    Im(F)@0.99Lk   vg2@0.99    Im(F)@1.01Lk   vg2@1.01
+   0.000         0.50000000   +8.369930e-03   0.980100   -7.649672e-03   1.020100
+   0.333         0.44462356   +6.907941e-03   0.985826   -6.463559e-03   1.014340
+   0.800         0.25502306   +4.464254e-02   0.995932   -4.230724e-02   1.004113
+  Microcausality integral I_GC(k, xi=0.5) [must vanish identically in any causal UV completion]:
+    k = 0.0100: I_GC = +3.1426925999e-02
+    k = 0.1000: I_GC = +3.2555818592e-01
+    k = 0.3000: I_GC = +1.3798039258e+00
+    k = 0.4900: I_GC = +1.6665407742e+01
+    k = 0.5100: I_GC = -6.4162427628e+00
+    k = 1.0000: I_GC = -1.8137993642e+00
+  PASS Stage 1.
+
+--- Stage 2: Exact Rational Shift-Current Dispersion Bounds on Ghost Condensate ---
+  Verified exact Ward identity, O(w^2) & O(w^4) Zx=0 cancellation (all 6-deriv & a4,b4 drop out),
+  exact 4D lower bounds (Mbar^4/M^4 unitary, 4/27 Mbar^4/M^4 covariant), Stieltjes ceiling,
+  and UV-complete U(1) positivity up to O(w^8). PASS Stage 2.
+
+--- Stage 3: de Sitter Ghost Condensate Exact Hankel Mode & Paley-Wiener Obstruction ---
+  Exact Bessel nu=3/4 ODE residuals < 1e-7; Wronskian W = -0.900316316157 (err < 1e-11).
+     k_R   empirical slope     exact rate   PW limit        verdict
+    0.20          0.648876       0.600000       1.00      within PW
+    0.30          0.896659       0.900000       1.00      within PW
+    0.50          1.479949       1.500000       1.00    VIOLATES PW
+    1.00          2.981273       3.000000       1.00    VIOLATES PW
+  PASS Stage 3.
+
+--- Stage 4: Exact All-Redshift No-Go on 4-Parameter Self-Accelerating Covariant Galileon Tracker ---
+  dS-viable (u,w) grid points: 5403
+  Survivors in early radiation (eps=2):   0 / 5403
+  Survivors in early matter (eps=3/2):    0 / 5403
+  Survivors at Omega_DE=0.10 < 0.106107: 0 / 5403 (min cS2=1.017732 > 1)
+  Survivors at Omega_DE=0.11 > 0.106107: 8 / 5403
+  PASS Stage 4.
+
+--- Stage 5: Exact 2x2 Horndeski Off-Tracker Regimes & RK4 Trajectory Classification ---
+  Matter (Omr=0): L5 (ct2-1)/y=1.8750, L4 (ct2-1)/y=-2.0000, L3 cS2=0.416667, cT2=1
+  Radiation (Omr=1): L5 (ct2-1)/y=0.7500, L4 (ct2-1)/y=-2.0000, L3 cS2=0.500000, cT2=1
+  Cubic RK4 early-tracker (0.1, 0.01): max cS2 = 1.24779 > 1 (EXCLUDED)
+  Cubic RK4 late-approach (0.5, 0.10): max cS2 = 0.76421 <= 1, min QS = 1.2032e-01 > 0 (SURVIVES)
+  PASS Stage 5.
+
+--- Stage 6: Gauged Cubic Galileon <J^0 J^0>_R, Decoupling FRW & Extended Galileon ---
+  Extended cubic Galileon early-tracker c_S^2 = [1 + (p + q - 1/2)*eps/q] / (6 q):
+    (p=1.0, q=0.5, Omr=0): c_S^2 = 1.333333 (SUPERLUMINAL)
+    (p=1.0, q=0.5, Omr=1): c_S^2 = 1.666667 (SUPERLUMINAL)
+    (p=1.0, q=1.0, Omr=1): c_S^2 = 0.666667 (CAUSAL)
+    (p=2.0, q=1.0, Omr=1): c_S^2 = 1.000000 (CAUSAL)
+    (p=1.0, q=2.0, Omr=1): c_S^2 = 0.291667 (CAUSAL)
+  PASS Stage 6.
+
+==============================================================================
+SUMMARY: 6/6 STAGES PASSED (0 FAILURES) in 3.42s
+==============================================================================
