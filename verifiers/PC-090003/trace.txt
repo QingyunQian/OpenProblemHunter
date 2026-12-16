@@ -1,0 +1,32 @@
+2026-12-16 12:08:18 UTC | Read public catalog statusnew/live.json, PC-90003 (expert).
+12:08:18–12:08:40 UTC | GitHub issue search for PC-90003 returned #96, #537, #986. No corresponding Verifier issue.
+12:09:10 UTC | GitHub plugin opened #96, #537 and #986. The proposal gives the periodic counterexample criterion and the reference density.
+12:17:45 UTC | Python chord construction in scaled coordinates returned center (1.032921632082266, 3.7164801413912487), density estimate 0.8926906861265081, reference estimate 0.8926906861265085. Estimates used only to select the example.
+12:19:11 UTC | Wrote verify.py. python3 -I verify.py --self-test returned PASS 5 positives, field controls, 13 negatives.
+12:19:22 UTC | Python additional check, Random(2026), 100 triples a,b,t of random field elements with coefficients Fraction(randint(-50,50), randint(1,30)). Checked (a/b)*b = a and r²+D*s² = a²+D*b² for (r,s)=rotate((a,b),t). Output: 100 exact field division and rotation norm tests passed.
+Wed Dec 16 12:19:40 UTC 2026
+$ python3 -I verify.py --self-test
+{'valid': True, 'claim': 'match', 'density_in_1_x_x2': ['-222/97', '492/97', '-178/97'], 'strictly_beats_d': False, 'box_entries': 15, 'polygon_tests': 6}
+{'valid': True, 'claim': 'match', 'density_in_1_x_x2': ['-222/97', '492/97', '-178/97'], 'strictly_beats_d': False, 'box_entries': 15, 'polygon_tests': 6}
+{'valid': True, 'claim': 'match', 'density_in_1_x_x2': ['-222/97', '492/97', '-178/97'], 'strictly_beats_d': False, 'box_entries': 73, 'polygon_tests': 6}
+{'valid': True, 'claim': 'match', 'density_in_1_x_x2': ['-222/97', '492/97', '-178/97'], 'strictly_beats_d': False, 'box_entries': 28, 'polygon_tests': 12}
+{'valid': True, 'claim': 'bound', 'density_in_1_x_x2': ['-2220000000000000000000000000000000000000000000000/970000000000000000000019400000000000000000000097', '4920000000000000000000000000000000000000000000000/970000000000000000000019400000000000000000000097', '-1780000000000000000000000000000000000000000000000/970000000000000000000019400000000000000000000097'], 'strictly_beats_d': False, 'box_entries': 15, 'polygon_tests': 6}
+reject comparison to d
+reject lower bound
+reject overlap tiles 0,0 shift 1,0
+reject overlap tiles 0,0 shift 7,-1
+reject overlap tiles 0,1 shift 0,0
+reject overlap tiles 0,1 shift -1,-1
+reject basis orientation
+reject basis orientation
+reject inversion
+reject rational
+reject lower bound
+reject fields
+reject translation budget
+PASS 5 positives, field controls, 13 negatives
+$ python3 -I -O verify.py --self-test
+PASS 5 positives, field controls, 13 negatives
+$ python3 -I verify.py --example > example.json && python3 -I -O verify.py example.json
+{"valid": true, "claim": "match", "density_in_1_x_x2": ["-222/97", "492/97", "-178/97"], "strictly_beats_d": false, "box_entries": 15, "polygon_tests": 6}
+Wed Dec 16 12:19:41 UTC 2026

@@ -1,0 +1,67 @@
+$ python3 -I verify.py --self-test
+{'valid': True, 'claim': 'match', 'density_in_1_x_x2': ['-222/97', '492/97', '-178/97'], 'strictly_beats_d': False, 'box_entries': 15, 'polygon_tests': 6}
+{'valid': True, 'claim': 'match', 'density_in_1_x_x2': ['-222/97', '492/97', '-178/97'], 'strictly_beats_d': False, 'box_entries': 15, 'polygon_tests': 6}
+{'valid': True, 'claim': 'match', 'density_in_1_x_x2': ['-222/97', '492/97', '-178/97'], 'strictly_beats_d': False, 'box_entries': 73, 'polygon_tests': 6}
+{'valid': True, 'claim': 'match', 'density_in_1_x_x2': ['-222/97', '492/97', '-178/97'], 'strictly_beats_d': False, 'box_entries': 28, 'polygon_tests': 12}
+{'valid': True, 'claim': 'bound', 'density_in_1_x_x2': ['-2220000000000000000000000000000000000000000000000/970000000000000000000019400000000000000000000097', '4920000000000000000000000000000000000000000000000/970000000000000000000019400000000000000000000097', '-1780000000000000000000000000000000000000000000000/970000000000000000000019400000000000000000000097'], 'strictly_beats_d': False, 'box_entries': 15, 'polygon_tests': 6}
+reject comparison to d
+reject lower bound
+reject overlap tiles 0,0 shift 1,0
+reject overlap tiles 0,0 shift 7,-1
+reject overlap tiles 0,1 shift 0,0
+reject overlap tiles 0,1 shift -1,-1
+reject basis orientation
+reject basis orientation
+reject inversion
+reject rational
+reject lower bound
+reject fields
+reject translation budget
+PASS 5 positives, field controls, 13 negatives
+exit 0
+
+$ python3 -IO verify.py --self-test
+{'valid': True, 'claim': 'match', 'density_in_1_x_x2': ['-222/97', '492/97', '-178/97'], 'strictly_beats_d': False, 'box_entries': 15, 'polygon_tests': 6}
+{'valid': True, 'claim': 'match', 'density_in_1_x_x2': ['-222/97', '492/97', '-178/97'], 'strictly_beats_d': False, 'box_entries': 15, 'polygon_tests': 6}
+{'valid': True, 'claim': 'match', 'density_in_1_x_x2': ['-222/97', '492/97', '-178/97'], 'strictly_beats_d': False, 'box_entries': 73, 'polygon_tests': 6}
+{'valid': True, 'claim': 'match', 'density_in_1_x_x2': ['-222/97', '492/97', '-178/97'], 'strictly_beats_d': False, 'box_entries': 28, 'polygon_tests': 12}
+{'valid': True, 'claim': 'bound', 'density_in_1_x_x2': ['-2220000000000000000000000000000000000000000000000/970000000000000000000019400000000000000000000097', '4920000000000000000000000000000000000000000000000/970000000000000000000019400000000000000000000097', '-1780000000000000000000000000000000000000000000000/970000000000000000000019400000000000000000000097'], 'strictly_beats_d': False, 'box_entries': 15, 'polygon_tests': 6}
+reject comparison to d
+reject lower bound
+reject overlap tiles 0,0 shift 1,0
+reject overlap tiles 0,0 shift 7,-1
+reject overlap tiles 0,1 shift 0,0
+reject overlap tiles 0,1 shift -1,-1
+reject basis orientation
+reject basis orientation
+reject inversion
+reject rational
+reject lower bound
+reject fields
+reject translation budget
+PASS 5 positives, field controls, 13 negatives
+exit 0
+
+$ python3 -I verify.py --example
+(stdout saved as example.json)
+exit 0
+
+$ python3 -I verify.py example.json
+{"valid": true, "claim": "match", "density_in_1_x_x2": ["-222/97", "492/97", "-178/97"], "strictly_beats_d": false, "box_entries": 15, "polygon_tests": 6}
+exit 0
+
+$ python3 -IO verify.py example.json
+{"valid": true, "claim": "match", "density_in_1_x_x2": ["-222/97", "492/97", "-178/97"], "strictly_beats_d": false, "box_entries": 15, "polygon_tests": 6}
+exit 0
+
+$ python3 -IO verify.py reject-empty.json
+{"valid": false, "error": "claim"}
+exit 1
+
+$ python3 -IO verify.py reject-invalid.json
+{"valid": false, "error": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"}
+exit 1
+
+$ python3 -IO verify.py reject-extra.json
+{"valid": false, "error": "fields"}
+exit 1
