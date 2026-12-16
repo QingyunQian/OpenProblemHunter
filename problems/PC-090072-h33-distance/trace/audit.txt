@@ -1,0 +1,3 @@
+all eligible weight patterns through 17 677677 exterior masks 103256
+batches 7393 probes 4487023608 table entries 1827940001
+heavy ranks checked 84 excluded triples 2

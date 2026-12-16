@@ -1,0 +1,22 @@
+from pathlib import Path
+s=Path('bound31.cpp').read_text().replace('Lim=X?39:31','Lim=X?39:30')
+s=s.replace('if(j>=C&&(mode!=0||i>=in[1]-1))break;', 'if(j>=C&&(mode!=0||i>=in[0]))break;')
+s=s.replace('55 requires 3 tied free.', '55 requires 4 tied free.')
+s=s.replace('int u0=in[0],u1=in[1]-1,u3=in[3]-3;', 'int u0=in[0],u2=in[2]-2,u3=in[3]-3;')
+s=s.replace('j%C<M||i/C<u1','j%C<M||i/C<u0')
+s=s.replace('d5=5 implies 533. d5≤4 and d7=4 implies all 444 below u3.','d5≤4 and d7=4 implies all 444 below u2.')
+s=s.replace('and singles of degree 5 below u0.', 'only.')
+s=s.replace('p<i*C+(i<u0?C:M)','p<i*C+M')
+s=s.replace('333, 334 and 335','333 and 334')
+s=s.replace('for(int i=0;i<V-1;i++)for(int j=0;j<V;j++)if(i!=j)','for(int i=0;i<u3-1;i++)for(int j=0;j<V;j++)if(i!=j)')
+s=s.replace('k%C<M&&b>i&&b!=j','k%C<M&&b>i&&b<u3&&b!=j')
+s=s.replace('All three exterior 4s below u3.', 'All three exterior 4s below u2.')
+s=s.replace('i<u3-2;i++)for(int j=i+1;j<u3-1;j++)','i<u2-2;i++)for(int j=i+1;j<u2-1;j++)').replace('b>j&&b<u3','b>j&&b<u2')
+a,b=s.split(' void four(){')
+b=b.split('    // 3444')[0]+' }\n static inline int orient=0;'+b.split(' static inline int orient=0;')[1]
+b=b.replace('int u0=in[0],u1=in[1]-1,u2=in[2]-2;', 'int u0=in[0],u1=in[1]-1;')
+b=b.replace('i<u1;i++)for(int j=i+1;j<u1;j++)','i<u0;i++)for(int j=i+1;j<u0;j++)')
+b=b.replace('i<u2;i++)for(int j=0;j<V-2;j++)','i<u1;i++)for(int j=0;j<V-2;j++)')
+b=b.replace('both 4s below u1','both 4s below u0')
+s=a+' void four(){'+b
+Path('bound30.cpp').write_text(s)

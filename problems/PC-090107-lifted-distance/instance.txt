@@ -1,0 +1,10 @@
+n=1120 rank_X=480 rank_Z=636 k=4 orthogonal=True
+weight=35 sector=Z syndrome=0 augmented_rank_Z=637
+i=0  rank=120  nullity=20  minimum_nonzero_tag=35
+i=1  rank=120  nullity=20  minimum_nonzero_tag=35
+i=2  rank=120  nullity=20  minimum_nonzero_tag=35
+i=3  rank=120  nullity=20  minimum_nonzero_tag=35
+i=4  rank=120  nullity=20  minimum_nonzero_tag=35
+i=5  rank=120  nullity=20  minimum_nonzero_tag=35
+i=6  rank=120  nullity=20  minimum_nonzero_tag=35
+i=7  rank=120  nullity=20  minimum_nonzero_tag=35

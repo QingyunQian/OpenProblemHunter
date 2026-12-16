@@ -1,0 +1,4 @@
+Both reconstructed check row spaces equal the search input spaces.
+Verified both pinned file hashes and construction inputs.
+Group size 20 rank X / Z / Z plus witness 480 636 637
+Z support weight 31 X-check syndrome zero

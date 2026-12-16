@@ -1,0 +1,36 @@
+import json,collections,itertools,math
+a=json.load(open("h33.json"));h=a['hz']; idx=range(9)
+def rank(v):
+ b={}
+ for x in v:
+  while x:
+   j=x.bit_length()-1
+   if j in b:x^=b[j]
+   else:b[j]=x;break
+ return len(b)
+col=[sum(1<<i for i,s in enumerate(h[:99]) if j in s) for j in range(297)]
+for r in (2,3):
+ ct=collections.Counter()
+ for t in itertools.combinations(idx,r):
+  ct[rank([col[33*i+j] for i in t for j in range(33)])]+=1
+ print(ct)
+for i in range(3):
+ print('Y',i,[(j//99,(j//33)%3,j%33)for j,s in enumerate(h) if 2673+33*i in s])
+for i in range(9):
+ print('X',i,[(j//99,(j//33)%3,j%33)for j,s in enumerate(h) if 33*i in s])
+tcol=[sum(1<<i for i,s in enumerate(h) if j in s) for j in range(2673,2970,33*3) for j in range(j,j+33)]
+R={t:rank([k for j in t for k in [sum(((v>>(j*99+z))&1)<<(n) for n,v in enumerate(tcol)) for z in range(33)]])for t in itertools.combinations(idx,3)}
+for minr in [97,96,95]:
+ print(minr,[t for t,r in R.items() if r<minr]); print('K4',[u for u in itertools.combinations(idx,4) if not any(R[t]>=minr for t in itertools.combinations(u,3))])
+print(sorted(R.items(),key=lambda p:p[1])[:18])
+def rot(x,r):return ((x<<r)|(x>>(33-r)))&((1<<33)-1)
+def pmul(x,y):
+ z=0
+ for i in range(33):
+  if x>>i&1:z^=rot(y,i)
+ return z
+for f,g in itertools.combinations(range(9),2):
+ a,b=([col[33*k]>>33*i&((1<<33)-1) for i in range(3)] for k in (f,g))
+ c=[pmul(a[i-2],b[i-1])^pmul(a[i-1],b[i-2])for i in range(3)]
+ dot=[pmul(c[0],k&((1<<33)-1))^pmul(c[1],k>>33&((1<<33)-1))^pmul(c[2],k>>66)for k in col[::33]]
+ print(f,g,rank([rot(x,r)for x in dot for r in range(33)]),*[x.bit_count()for x in dot])

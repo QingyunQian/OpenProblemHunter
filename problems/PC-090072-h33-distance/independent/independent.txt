@@ -1,0 +1,11 @@
+Z weight 18, zero syndrome, rank 891 to 892
+X weight 18, zero syndrome, rank 891 to 892
+Rows orthogonal and involutive sector exchange verified
+All 2970 expanded columns agree with frozen H_Z
+All 36 two-column free systems have nullity at most 3
+Triples of rank below 94 [(2, 4, 5), (4, 5, 6)]
+All light block weight patterns with total <=14 in the heavy case 817190
+Expected heavy placement count 261050608
+Burnside audit, schedule rows / queries / insertions 7393 4487023608 1827940001
+Classical weight patterns through 17 / exterior cases 677677 103256
+PASS input and schedule audit. Full search runs are separate.

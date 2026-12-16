@@ -1,0 +1,5 @@
+small-L7.txt 1225 masks 36 max nullity 69 tagged masks counts 1156112894 418836061 177272469
+small-L8.txt 1225 masks 36 max nullity 69 tagged masks counts 15989208886 4163317212 133739651
+small-R7.txt 1225 masks 40 max nullity 26 tagged masks counts 704902503 326945622 97562015
+small-R8.txt 1225 masks 40 max nullity 26 tagged masks counts 13719921200 2895560217 106188654
+All four Z transcripts have the expected masks, nullities and tag flags.

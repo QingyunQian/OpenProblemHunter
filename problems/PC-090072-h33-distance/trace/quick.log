@@ -1,0 +1,23 @@
+README.md: OK
+audit.py: OK
+audit.txt: OK
+classical.cpp: OK
+classical.log: OK
+columns.txt: OK
+heavy.cpp: OK
+heavy.log: OK
+heavy.txt: OK
+instance.py: OK
+instance.txt: OK
+instance_all.txt: OK
+log.md: OK
+makeplan.py: OK
+plan.py: OK
+plan.txt: OK
+positive-plan.txt: OK
+positive.sh: OK
+positive.txt: OK
+proof.md: OK
+run.sh: OK
+schedule.txt: OK
+PASS quick checks, omitting the classical 17 exclusion

@@ -1,0 +1,5 @@
+Expected positive detection at raised cutoff 31
+low weight completion Fmask=312320 budget=25 floor=3 tag=3
+1718003826691 1649269555268 1099536990240 549789630531
+Recovered weight-31 Z witness, zero-based qubit indices [10, 13, 18, 30, 38, 54, 93, 113, 115, 134, 138, 294, 335, 350, 355, 378, 434, 475, 490, 495, 518, 730, 771, 790, 791, 794, 798, 810, 814, 815, 831]
+Positive control passed

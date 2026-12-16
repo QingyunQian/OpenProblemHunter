@@ -1,0 +1,1 @@
+Z unrestricted_sets 1140 tagged_sets 0 max_nullity 20 lookups 7239503880 affine_families 335696 Gray_steps 5955537476 counterexamples 0

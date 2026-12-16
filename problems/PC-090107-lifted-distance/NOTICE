@@ -1,0 +1,37 @@
+PC-90105 and PC-90106 offline proof code
+Qingyun Qian
+
+The four-source enumeration, binary elimination, matching schedules and
+coverage checks are adapted from the author's PC-90082 implementation
+in QingyunQian/OpenProblemHunter at f22de2a1d5ac08306583568233ebddb60edf2a3a.
+Its elimination and graph routines build on PC-90085 at
+9031fb70f698ae478100296150b9da8a7305dd66 and PC-90083/84 at
+48e1f7f1ee46eab564d5111456bece7ab8d4f82a in the same repository.
+Group and local-code construction also adapts the author's PC-90103 code
+in QingyunQian/pc90103-tanner-distance at 24579f4a9229dc5b3446d167f0c72e796399e997.
+
+Changes for the two new instances include 48 positions per vertex,
+12-bit local labels, 216 target equations, 8- and 16-bit logical tests,
+new local counts and table bounds, full witness reconstruction and audit,
+a direct row construction, the two local permutations and group data.
+
+The frozen numerical parameters come from Mian et al. and QuantumExpanders.jl
+at 71058f87fc91c0d1f16e8932769a990b3e5609ef. Links are given in README.md.
+Original code is available under Apache-2.0. See LICENSE.
+
+PC-90107 modifications, December 2026. instance.py adapts the binary
+basis/test construction and check label formulas of PC-90105/PC-90106
+from QingyunQian/OpenProblemHunter at
+76e0fe309a08119de7e3f858adec413ace664d7f. The group, second local
+code, column permutation, witness validation, independent forward
+check, and one-index kernel proof are for entry 8. exclude.cpp uses
+a new implementation of the free-set method with independent schedules
+for this instance. Research assistance and code generation by ChatGPT.
+
+PC-90107 distance-31 package. The file called exclude.cpp in the previous
+certificate is now named x_search.cpp and used for X only. The present
+package additionally contains the four-free-block search bound30.cpp,
+a connected-support search large.cpp, the new Z support, coverage and
+source audits, reference outputs, reproduction scripts and documentation.
+The current case has 56 positions per vertex, 20 vertices per side and
+four logical test bits. See README.md and proof.md.

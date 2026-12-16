@@ -1,0 +1,22 @@
+from instance import *
+def perm(h,t):
+ return sum((h>>k&1)<<j for j,k in enumerate(t))
+def ker(rows,n):
+ p=basis(rows)
+ for i in range(n):
+  if i not in p:
+   v=1<<i
+   for j in sorted(p): v|=((p[j]&v).bit_count()%2)<<j
+   yield v
+def enum(rows,n):
+ a=list(ker(rows,n)); print('dim',len(a))
+ v=0; out=[]
+ for i in range(1,1<<len(a)):
+  v^=a[(i&-i).bit_length()-1]
+  out.append(v)
+ return out
+B0=[0]*4+[1]*3
+def word(k,j): return 1<<(7*k+j)
+r=[sum(word((k+d*bj)%4,j)for j,bj in enumerate(B0)if t[P[j]if d else j]=='1')for d,k,t in product([0,1],range(4),GB)]
+for v in enum(r,28):
+ seq=[v>>(7*k)&127 for k in range(4)];print(v.bit_count(),['%07d'%int(bin(t)[2:])for t in seq])

@@ -1,0 +1,33 @@
+from plan import *
+sc=schedules()
+for k,v in schedules(16).items():sc[k].update(v)
+# Precompute cost and orbit weight
+@functools.lru_cache(None)
+def stats(v):
+ k=sum(v); non=sum(bool(t) for t in v)
+ if not k:return (1,tuple(range(9)))
+ i=min((j for j in range(9) if v[j]),key=lambda j:v[j])
+ nd=(P[v[i]]*1.0/33 if v[i]!=3 else 166)
+ return (int(cost(v)*nd/P[v[i]]),tuple([i]+[j for j in range(9) if v[j] and j!=i]))
+def greedy(sets):
+ took=0;count=0
+ pairs=collections.defaultdict(set)
+ for v in sorted(sets,key=lambda x:(-sum(x),-cost(x))):
+  opts=[]
+  for mask in range(256):
+   if any(mask>>i&1 and not w for i,w in enumerate(v)):continue
+   a=tuple(w if mask>>i&1 else 0 for i,w in enumerate(v));b=tuple(x-y for x,y in zip(v,a));ca=stats(a)[0];cb=stats(b)[0]
+   if ca<cb:a,b,ca,cb=b,a,cb,ca
+   if cb>7e6:continue
+   opts.append((ca if a not in pairs else 0,cb,ca+cb,a,b))
+  _,c,_,a,b=min(opts,key=lambda e:e[0]+2*e[1]+.00001*e[2]);pairs[a].add(b)
+ return pairs
+import sys
+for f,sets in sorted(sc.items()):
+ pairs=greedy(sets)
+ cx=0;cy=0
+ for a,bs in pairs.items():
+  m=sum(stats(b)[0] for b in bs)
+  n=stats(a)[0]
+  cx+=n*max(1,math.ceil(m/8e6));cy+=m
+ print(f,len(pairs),cx,cy,max(len(v) for v in pairs.values()),max(sum(stats(b)[0]for b in bs)for bs in pairs.values()),max(sum(a) for a in pairs),flush=True)

@@ -1,0 +1,1 @@
+X unrestricted_sets 77520 tagged_sets 8 max_nullity 60 lookups 155195040 affine_families 2403912 Gray_steps 672846920 counterexamples 0

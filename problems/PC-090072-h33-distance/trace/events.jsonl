@@ -1,0 +1,15 @@
+{"modified_utc": "2026-12-16T15:50:39.167576Z", "path": "plan.py.txt", "source_file": "plan.py", "bytes": 1278, "sha256": "ca47ad603a96995409647b9167835dafb507d475bcf2b1745e73237094ca8496"}
+{"modified_utc": "2026-12-16T15:51:06.823980Z", "path": "study.py.txt", "source_file": "study.py", "bytes": 1619, "sha256": "46b2dbacdccef26573eae911940f39fec6993669e95c146143fd8e68f9e820c0"}
+{"modified_utc": "2026-12-16T15:51:33.113344Z", "path": "costs.py.txt", "source_file": "costs.py", "bytes": 1314, "sha256": "73d76226d022dd5cdb31d97eb9d48e4468870650d2aefec13ddb52386a67de10"}
+{"modified_utc": "2026-12-16T15:51:51.731660Z", "path": "costs.out", "source_file": "costs.out", "bytes": 1533, "sha256": "65442b2d6f6bec6223b36d48b7a56f113ab586a3cd82a45d8d098e4dda39f4e8"}
+{"modified_utc": "2026-12-16T15:52:04.795563Z", "path": "makeplan.py.txt", "source_file": "makeplan.py", "bytes": 2584, "sha256": "9b642c377c5cd1698ddba3d876b1d7b0f5187fa7ba686fe685db8559d7a8b45d"}
+{"modified_utc": "2026-12-16T15:56:00.073776Z", "path": "instance_all.txt", "source_file": "instance_all.txt", "bytes": 578, "sha256": "113b98d9edb5584b2263cb731c53f36565146d605f629c1202928c733f824991"}
+{"modified_utc": "2026-12-16T15:56:48.217426Z", "path": "classical.log", "source_file": "classical.log", "bytes": 2091, "sha256": "5b4661500721c960a0d37cb697d1b29c6ca1dedb3931a67e071b3fd9b419f91b"}
+{"modified_utc": "2026-12-16T15:57:06.273295Z", "path": "heavy.log", "source_file": "heavy.log", "bytes": 2069, "sha256": "78de66ef525df3b48922144ef3e2cf2bea41b0fe154dad6fd6829ccb9afdc04e"}
+{"modified_utc": "2026-12-16T15:57:09.941269Z", "path": "schedule.txt", "source_file": "schedule.txt", "bytes": 38, "sha256": "321377c82866f0ba526ee45950245f7719e50c6fd322d280ce8f87bc698358a6"}
+{"modified_utc": "2026-12-16T15:57:43.144304Z", "path": "posplan.txt", "source_file": "posplan.txt", "bytes": 172, "sha256": "56ccc8d689dcdf31bf5a0cf6c59dad9472dfadeb781a98dee5bf400b3772da43"}
+{"modified_utc": "2026-12-16T15:58:16.428810Z", "path": "audit.txt", "source_file": "audit.txt", "bytes": 167, "sha256": "da50be39acdabc4bcf79a2bdc8594a39e9e93cf9edc2dff79d3a8bea8e9335ed"}
+{"modified_utc": "2026-12-16T15:58:18.212797Z", "path": "positive.txt", "source_file": "positive.txt", "bytes": 94, "sha256": "8196e12338f37ff929a0c65b7400c2a71beb948d853bc741ebf11137089f9049"}
+{"modified_utc": "2026-12-16T15:59:10.440428Z", "path": "independent.txt", "source_file": "independent.txt", "bytes": 618, "sha256": "697d238ebb995819cf8250150b76c1c2bf8403eea743c3b559f016192876cfe3"}
+{"modified_utc": "2026-12-16T15:59:34.376261Z", "path": "quick.log", "source_file": "quick.log", "bytes": 392, "sha256": "1bf955e9d5b4a0ddfd66b2cf062e2c954ef35efd37f18a009681ced6402dbe78"}
+{"modified_utc": "2026-12-16T16:04:57.145753Z", "path": "replay-h33.log", "source_file": "replay-h33.log", "bytes": 450, "sha256": "03c1478f682df84da7688dccbc77127c65cd50d60737dbeaf4f48d2b3b38ed1c"}

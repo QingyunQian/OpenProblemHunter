@@ -1,0 +1,7 @@
+Weight-31 Z witness valid. Syndrome 0, augmented rank 637, dual mask 0x241
+C4 verification passed. Both check spaces and nonzero-tag predicates are preserved. 1225 representatives per side.
+All weight <= 30 sorted degree profiles (counts by occupied vertices 0 to 10) [1, 28, 169, 406, 515, 408, 227, 94, 30, 7, 1]
+Exterior blocks 1 minimum ties [('3', 0), ('4', 0), ('5', 0), ('6', 4)]
+Exterior blocks 2 minimum ties [('33', 0), ('43', 0), ('44', 0), ('53', 2), ('54', 3), ('55', 4)]
+Exterior blocks 3 minimum ties [('333', 0), ('433', 0), ('443', 1), ('444', 2)]
+Exterior blocks 4 minimum ties [('3333', 0), ('4333', 3), ('4433', 4)]

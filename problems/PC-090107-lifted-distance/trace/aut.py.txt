@@ -1,0 +1,28 @@
+from instance import *
+from itertools import permutations
+def autom(a,new):
+ allj={t:[i for i,x in enumerate(a)if x==t] for t in a}
+ ff=sorted(allj)
+ if sorted(new)!=sorted(a):return
+ for choices in product(*[permutations(allj[k])for k in ff]):
+  u=[0]*len(a)
+  for k,c in zip(ff,choices):
+   for x,y in zip([i for i,t in enumerate(new) if k==t],c):u[x]=y
+  yield u
+def equiv(rows,u):
+ vv=[tuple(t[j]for j in u)for t in rows]
+ return len(basis([int(''.join(t),2)for t in list(rows)+vv]))==len(rows)
+f=[]
+for p,p2 in product(G,G):
+ for u in autom(A,[mul(mul(p,a),inv(p2))for a in A]):
+  if equiv(HA,u):
+   f.append((p,p2,u));break
+g=[]
+for q,q2 in product(G,G):
+ for u in autom(B,[mul(mul(inv(q),a),q2)for a in B]):
+  if equiv(GB,u) and equiv([tuple(t[j]for j in P)for t in GB],u):
+   g.append((q,q2,u));break
+print(len(f),len(g))
+for p,p2,u in f:print(G.index(p),G.index(p2),u)
+for q,q2,u in g:print(G.index(q),G.index(q2),u)
+print([tuple(G.index(mul(mul(p,k),q))for k in G)for p,p2,u in f for q,q2,v in g])
