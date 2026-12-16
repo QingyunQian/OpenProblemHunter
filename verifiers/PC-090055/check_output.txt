@@ -1,0 +1,65 @@
+$ python3 -I verify.py --self-test
+3 {'valid': True, 'k': 3, 'k_eff': 1, 'g_upper': '2', 'C_norm_squared_upper': '3', 'expectation': '6', 'lower2': '3'}
+6 {'valid': True, 'k': 6, 'k_eff': 1, 'g_upper': '2', 'C_norm_squared_upper': '6', 'expectation': '12', 'lower2': '6'}
+16 {'valid': True, 'k': 16, 'k_eff': 1, 'g_upper': '2', 'C_norm_squared_upper': '16', 'expectation': '32', 'lower2': '16'}
+30 {'valid': True, 'k': 30, 'k_eff': 1, 'g_upper': '2', 'C_norm_squared_upper': '30', 'expectation': '60', 'lower2': '30'}
+{'valid': True, 'k': 1, 'k_eff': 2, 'g_upper': '1414213562373095049/1000000000000000000', 'C_norm_squared_upper': '10/9', 'expectation': '4', 'lower2': '400000000000000000000000000000000000/222222222222222222284545443509812489'}
+reject battery group
+reject integer range
+reject unsupported bound
+reject unsupported bound
+reject dependent
+reject integer range
+reject off support
+reject battery group
+reject noncommuting
+reject unsupported bound
+reject zero denominator
+reject Pauli alphabet
+PASS 5 positives and 12 negatives
+exit 0
+
+$ python3 -IO verify.py --self-test
+3 {'valid': True, 'k': 3, 'k_eff': 1, 'g_upper': '2', 'C_norm_squared_upper': '3', 'expectation': '6', 'lower2': '3'}
+6 {'valid': True, 'k': 6, 'k_eff': 1, 'g_upper': '2', 'C_norm_squared_upper': '6', 'expectation': '12', 'lower2': '6'}
+16 {'valid': True, 'k': 16, 'k_eff': 1, 'g_upper': '2', 'C_norm_squared_upper': '16', 'expectation': '32', 'lower2': '16'}
+30 {'valid': True, 'k': 30, 'k_eff': 1, 'g_upper': '2', 'C_norm_squared_upper': '30', 'expectation': '60', 'lower2': '30'}
+{'valid': True, 'k': 1, 'k_eff': 2, 'g_upper': '1414213562373095049/1000000000000000000', 'C_norm_squared_upper': '10/9', 'expectation': '4', 'lower2': '400000000000000000000000000000000000/222222222222222222284545443509812489'}
+reject battery group
+reject integer range
+reject unsupported bound
+reject unsupported bound
+reject dependent
+reject integer range
+reject off support
+reject battery group
+reject noncommuting
+reject unsupported bound
+reject zero denominator
+reject Pauli alphabet
+PASS 5 positives and 12 negatives
+exit 0
+
+$ python3 -I verify.py --example
+(stdout saved as example.json)
+exit 0
+
+$ python3 -I verify.py example.json
+{"valid": true, "k": 6, "k_eff": 1, "g_upper": "2", "C_norm_squared_upper": "6", "expectation": "12", "lower2": "6"}
+exit 0
+
+$ python3 -IO verify.py example.json
+{"valid": true, "k": 6, "k_eff": 1, "g_upper": "2", "C_norm_squared_upper": "6", "expectation": "12", "lower2": "6"}
+exit 0
+
+$ python3 -IO verify.py reject-empty.json
+{"valid": false, "reason": "fields"}
+exit 1
+
+$ python3 -IO verify.py reject-invalid.json
+{"valid": false, "reason": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"}
+exit 1
+
+$ python3 -IO verify.py reject-extra.json
+{"valid": false, "reason": "fields"}
+exit 1

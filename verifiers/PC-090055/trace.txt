@@ -1,0 +1,29 @@
+2026-12-16 12:08:11 UTC  Read PC-90055 in the Physics Commons public catalog (expert).
+2026-12-16 12:08-12:09 UTC  Searched the Physics Commons GitHub issues, PC-90055 in title.
+#1128 [PC-90055] Solution: Sharp square-root scaling for one-site chargers on arbitrary battery hypergraphs
+#1127 [PC-90055] Solution: Exact Theta(sqrt(k)) battery-locality scaling for all unrestricted k_eff = 1 chargers and O(sqrt(k)) for ancilla-free k_eff = 2
+Opened public issues 847, 1127, 1128.
+Wed Dec 16 12:10:20 UTC 2026
+$ python3 -I verify.py --self-test
+3 {'valid': True, 'k': 3, 'k_eff': 1, 'g_upper': '2', 'C_norm_squared_upper': '3', 'expectation': '6', 'lower2': '3'}
+6 {'valid': True, 'k': 6, 'k_eff': 1, 'g_upper': '2', 'C_norm_squared_upper': '6', 'expectation': '12', 'lower2': '6'}
+16 {'valid': True, 'k': 16, 'k_eff': 1, 'g_upper': '2', 'C_norm_squared_upper': '16', 'expectation': '32', 'lower2': '16'}
+30 {'valid': True, 'k': 30, 'k_eff': 1, 'g_upper': '2', 'C_norm_squared_upper': '30', 'expectation': '60', 'lower2': '30'}
+{'valid': True, 'k': 1, 'k_eff': 2, 'g_upper': '1414213562373095049/1000000000000000000', 'C_norm_squared_upper': '10/9', 'expectation': '4', 'lower2': '400000000000000000000000000000000000/222222222222222222284545443509812489'}
+reject battery group
+reject integer range
+reject unsupported bound
+reject unsupported bound
+reject dependent
+reject integer range
+reject off support
+reject battery group
+reject noncommuting
+reject unsupported bound
+reject zero denominator
+reject Pauli alphabet
+PASS 5 positives and 12 negatives
+Exit-0
+$ python3 -IO verify.py --self-test && python3 -I verify.py --example > sample.json && python3 -IO verify.py sample.json
+{"valid": true, "k": 6, "k_eff": 1, "g_upper": "2", "C_norm_squared_upper": "6", "expectation": "12", "lower2": "6"}
+Exit-0
