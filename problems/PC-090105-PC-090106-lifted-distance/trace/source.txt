@@ -1,0 +1,2 @@
+Case 5 matches both pinned source hashes, local matrices, cycles and permutations
+Case 6 matches both pinned source hashes, local matrices, cycles and permutations
