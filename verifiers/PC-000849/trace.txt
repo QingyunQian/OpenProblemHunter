@@ -1,0 +1,30 @@
+PC-849 | Public source and computation log | UTC 2026-12-16
+12:09:07Z Physics Commons problem catalog PC-849, GitHub issue search PC-849. Found #325.
+12:09:17Z Read source problem #198 and partial result #325. 
+12:09:36Z GitHub issue search PC-000849. No matching verifier.
+12:15Z Exploratory Python/NumPy grid scan. Maximum sampled nearest distance about 0.30190 for periods <=4, about 0.19599 for periods <=9.
+12:16:02Z Greedy root selection for candidate centers. 31 centers at 0.25, 35 at 0.22, 37 at 0.20. These exploratory approximations only supply inputs to exact tests.
+2026-12-16T12:19:08Z
+$ python3 -I verify.py --self-test
+{'valid': True, 'strict_distance': '1/5', 'period_at_most': 10, 'centers': 37, 'leaves': 88, 'depth': 6, 'tests': 2857, 'max_linear_error_ratio': '135039021380321003/290489440689933368'}
+{'valid': True, 'strict_distance': '7/10', 'period_at_most': 2, 'centers': 21, 'leaves': 13, 'depth': 3, 'tests': 203, 'max_linear_error_ratio': '1/20'}
+{'valid': True, 'strict_distance': '7/10', 'period_at_most': 2, 'centers': 22, 'leaves': 13, 'depth': 3, 'tests': 207, 'max_linear_error_ratio': '1/20'}
+reject uncovered triangle
+reject uncovered triangle
+reject uncovered triangle
+reject Rouche inequality
+reject Rouche inequality
+reject Rouche inequality
+reject Rouche inequality
+reject integer
+reject integer
+reject period
+reject denominator
+reject integer
+reject period
+reject fields
+PASS 3 positives, 3 trace controls, 14 negatives
+$ python3 -IO verify.py --self-test && python3 -I verify.py --example > sample.json && python3 -I verify.py sample.json
+{"valid": true, "strict_distance": "1/5", "period_at_most": 10, "centers": 37, "leaves": 88, "depth": 6, "tests": 2857, "max_linear_error_ratio": "135039021380321003/290489440689933368"}
+Exit 0
+2026-12-16T12:19:08Z
