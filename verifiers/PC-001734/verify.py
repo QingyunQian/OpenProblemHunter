@@ -1,5 +1,28 @@
 # SPDX-License-Identifier: Apache-2.0
-"""PC-1734 | Simultaneous-cut depth and error exclusion on a planar chip.
+"""PC-1734 | Single-round CSS syndrome extraction on a grid.
+
+This standalone verifier checks single-round converse certificates for
+trace-preserving implementations, with no conditioning on success.
+It does not verify a fault-tolerant layout, decoder, repeated-round
+behavior, noise threshold or placement-independent family bound.
+
+Prior results. Chia-Tung Chu, The Intrinsic Cost of Quantum Syndrome
+Extraction (arXiv:2609.39705v2, 5 October 2026),
+https://arxiv.org/abs/2609.39705v2, gives the intrinsic cut cost and
+F_2 rank formula (Section 3.1, Lemma 3.2), the flat Bell-probe projector
+spectrum (Lemma 3.4), gate and shared Bell-pair accounting (Remark 3.6,
+Theorem 3.8), and the approximate single-cut bound (Corollary 3.9).
+Chu also gives the common syndrome-conditioned projector test E for
+half-diamond distance (Appendix A.4, Eqs. (A.30), (A.33)-(A.35)) and
+exact weighted-cut dual vertex-pricing certificates with exact arithmetic
+and F_2 elimination (Appendix F.1, Proposition F.1).
+
+Without prepaid Bell pairs, exact_depth_lower specializes Chu's
+Proposition F.1 to positive CSS checks and a 2D grid with optional
+fixed links, with capacity absorbed into vertex prices. The contribution
+here combines Chu's weighted pricing and cut-independent E with prepaid
+Bell pairs via a branch-dependent deficit to verify an approximate
+multi-cut half-diamond lower bound.
 
 Use python3 -I verify.py --self-test, --example, or certificate.json.
 UTF-8 JSON <= 1 MB, exactly these fields.
@@ -25,7 +48,8 @@ workspace is free. The model includes arbitrary idle single-site noise.
 cuts: list of 1..256 [positive integer weight, sorted nonempty proper
 subset of chip sites]. dual: N nonnegative integer endpoint prices.
 depth: tested layer budget in 0..10^6. gap: claimed strictly positive
-integer log2 fidelity deficit. failure is the claimed lower bound on the half-diamond error in the form of an integer numerator over 2^gap, restricted to
+integer log2 overlap deficit. failure is the numerator of the claimed
+half-diamond error lower bound over 2^gap, restricted to
 exactly 2^gap-1. All weights <=10^6, prices <=10^12, gap<=1024.
 No extrapolation to a threshold or to a complete memory construction.
 
@@ -41,7 +65,7 @@ a common restriction modulo the local subgroup would identify the
 cosets. All vectors have equal norm. The normalized ideal branch thus
 has uniform Schmidt coefficients of rank 2^chi, chi=dim(S)-a-b.
 Equivalently chi=rank(S restricted to A)+rank(S restricted to B)-dim(S).
-This is the intrinsic cut invariant discussed in #372.
+This is Chu's rank formula, Lemma 3.2.
 
 A branch starts with Schmidt rank 2^e across a cut with e prepaid pairs.
 It grows by at most 2^capacity per crossing, by distributing the product
@@ -50,12 +74,14 @@ discarded environments and final local junk into pure branches by local
 Kraus indices and product-basis measurements. On any branch, the weighted
 crossing cost summed over cuts in one layer is at most sum(dual), since
 the two endpoint prices cover the weighted cost of every edge and edges
-in one layer are disjoint. Hence for every branch some cut has deficit
-chi-e-crossing_cost at least the weighted average rounded up. If this
+in one layer are disjoint. For each branch the weighted sum of deficits
+chi-e-capacity*crossings is at least net_demand-depth*layer_budget.
+Some cut has deficit at least the ceiling of this lower bound divided
+by the sum of cut weights, because deficits are integers. If this
 is >=gap, that branch has squared overlap <=2^(-gap) with its ideal
 syndrome target, by projecting onto its local Schmidt support. Impossible
 labels have overlap zero. Even if the deficient cut depends on the branch,
-the SAME measurement tests the label and its prescribed target vector
+the same projector E from Chu tests the label and its prescribed target vector
 on each branch. The ideal probability is one, the actual probability
 <=2^(-gap). This lower-bounds half the diamond norm error by 1-2^(-gap).
 

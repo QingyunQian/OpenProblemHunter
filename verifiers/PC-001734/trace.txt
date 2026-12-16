@@ -53,3 +53,23 @@ exit 0
 $ python3 -I verify.py --example > certificate.json && python3 -IO verify.py certificate.json
 {"valid": true, "k": 72, "max_weight": 4, "max_degree": 2, "chi": [12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12, 12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12], "prepaid": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "net_demand": 864, "layer_budget": 144, "exact_depth_lower": 6, "depth": 5, "half_diamond_lower": [127, 128]}
 exit 0
+
+2026-12-16T17:20:07Z | PC-1734 | Revision for Physics Commons #1528
+Verified the original file checksums at 2fa297ecdffc0797c539256f292e85ebfba23f08.
+Read Chia-Tung Chu, The Intrinsic Cost of Quantum Syndrome Extraction,
+https://arxiv.org/pdf/2609.39705v2, in particular Section 3.1, Lemmas
+3.2 and 3.4, Remark 3.6, Theorem 3.8, Corollary 3.9, Appendix A.4
+(Eqs. A.30 and A.33-A.35) and Appendix F.1 (Proposition F.1).
+PDF SHA256 56c2584799fdb7bafe3648c0a07ac85499d23ce5df18599ce6f50099b6b838f7
+Revised the issue draft, README and module docstring to distinguish
+Chu's results from the branch-dependent combination and clarify scope.
+The verifier's executable logic and fixtures are unchanged.
+Python 3.12.16 replay in a clean temporary directory matched the original
+check_output.txt byte for byte. Both -I and -IO self-tests and example
+runs exited 0. The generated example matched example.json. All three
+malformed command-line fixtures exited 1 as expected.
+Additional arithmetic cross-check on example.json: all 22 axial boundaries
+each consist of 12 disjoint grid edges, so a single boundary can be
+charged 120 over five layers at capacity 2. max(chi) = 72. Joint checks
+returned 127/128 without pairs and 63/64 with pairs=[[0,143]], gap=6,
+failure=63, at the same depth. These are local checker tests only.
