@@ -1,0 +1,32 @@
+UTC 2026-12-16, selected tool events.
+12:08:24 Read the public catalog statement PC-3405, expert verification, closed-loop identifiability.
+12:08:37 GitHub issue search in titles: #1269, #345, #385. Read all three results, including the generator and observed-map costs 2 and 1.
+12:11:08 Reopened #1269. Consulted its linked public README (commit 44c380779ccd862a98be7daa05461df725faac91) for scope, including the distinction between its finite computations and general claims.
+12:12:39 python3 -I verify.py --self-test. Four-level switched pair gave r=13, c=-8, h_max=1/1073741824. Restricting to either singleton control gave equivalence, invariant dimensions 3 and 1. Lost excitation example r=3, c=-1/2. All 15 rejections passed.
+Wed Dec 16 12:12:58 UTC 2026
+$ python3 -I verify.py --self-test
+{'valid': True, 'cost': 13, 'word': ('0:L', '0:L', '1:L', '0:L', '1:L', '0:L', '0:G0'), 'coefficient': '-8', 'h_max': '1/1073741824', 'tv_prefactor': '1/64', 'independent_before': 18}
+{'valid': True, 'cost': None, 'invariant_dimension': 3}
+{'valid': True, 'cost': None, 'invariant_dimension': 1}
+{'valid': True, 'cost': 3, 'word': ('0:L', '0:G1'), 'coefficient': '-1/2', 'h_max': '1/1024', 'tv_prefactor': '1/32', 'independent_before': 2}
+{'valid': True, 'cost': None, 'invariant_dimension': 2}
+{'valid': True, 'cost': 1, 'word': ('0:G0',), 'coefficient': '-1', 'h_max': '1/16', 'tv_prefactor': '1/8', 'independent_before': 1}
+reject incorrect minimum or false equivalence
+reject incorrect minimum or false equivalence
+reject incorrect minimum or false equivalence
+reject incorrect minimum or false equivalence
+reject cost
+reject indistinguishable
+reject controls
+reject scale
+reject menu mismatch
+reject Hamiltonian
+reject menu mismatch
+reject array size
+reject zero preparation
+PASS 6 positives and 15 rejections
+$ python3 -I verify.py --example > certificate.json && python3 -IO verify.py certificate.json
+{"valid": true, "cost": 13, "word": ["0:L", "0:L", "1:L", "0:L", "1:L", "0:L", "0:G0"], "coefficient": "-8", "h_max": "1/1073741824", "tv_prefactor": "1/64", "independent_before": 18}
+$ python3 -IO verify.py --self-test (final line)
+PASS 6 positives and 15 rejections
+Wed Dec 16 12:13:01 UTC 2026
