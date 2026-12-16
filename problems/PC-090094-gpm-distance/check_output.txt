@@ -1,0 +1,9 @@
+Dense Hx || Hz SHA-256 1cf6fdfb9d8900e525709dab19ee8abf5a853a5d883e63b4375868410c5442eb
+CSS cross-products 38416 OK, ranks 193 193, k = 398
+X weight 16, syndrome 0, rank 193 -> 194, five negative controls rejected
+Z weight 16, syndrome 0, rank 193 -> 194, five negative controls rejected
+Hx positive restricted support weight 16 hits 1 first 5
+bound Hx nodes 216974918 nonempty_kernel_through_14 0
+Hz positive restricted support weight 16 hits 1 first 14
+bound Hz nodes 224912556 nonempty_kernel_through_14 0
+PASS d_X = d_Z = d = 16

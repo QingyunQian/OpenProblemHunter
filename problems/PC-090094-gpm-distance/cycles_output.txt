@@ -1,0 +1,7 @@
+Dense Hx || Hz SHA-256 1cf6fdfb9d8900e525709dab19ee8abf5a853a5d883e63b4375868410c5442eb
+CSS cross-products 38416 OK, ranks 193 193, k = 398
+X weight 16, syndrome 0, rank 193 -> 194, five negative controls rejected
+Z weight 16, syndrome 0, rank 193 -> 194, five negative controls rejected
+cycles Hx PASS no nonempty zero-syndrome support through weight 14
+cycles Hz PASS no nonempty zero-syndrome support through weight 14
+PASS d_X = d_Z = d = 16

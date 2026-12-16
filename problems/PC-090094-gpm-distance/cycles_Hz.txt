@@ -1,0 +1,7 @@
+4 and 6 cycles 13230 1901886
+8 cycles at 0 24265432
+paths 16 240 3600 52920 778680 11224884 161966826
+rooted path hashes unique
+4+4+(4 or 6) 87509835 probes, 99579 overlapping matches
+4+10 822286080 probes, 3812840 overlapping matches
+PASS no nonempty zero-syndrome support through weight 14
