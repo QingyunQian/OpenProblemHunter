@@ -1,0 +1,62 @@
+2026-12-16 UTC | PC-2939 | Selected public development and test events
+12:08:32 Read PC-2939 in data/commons_founding.json. Expert verification.
+12:08:40 GitHub search in OpenRSI-Foundation/physics-commons for "PC-2939".
+Only related challenge #580 for PC-1402. Read abstract arXiv:2605.10943.
+2026-12-16 12:17:09.429584+00:00 python3 finite memory crossing scan
+8 [6, 4] [(16, 9), (32, 12)]
+3413/2048 1707/1024 (0.9000152242421297, 0.9000152242421297) (0.8999884489225148, 0.8999884489225148)
+15 [15, 105] [(2048, 14), (32, 4)]
+2037/512 4075/1024 (0.9000136144069876, 0.9000136144069876) (0.8999915168719426, 0.8999915168719426)
+2026-12-16 12:17:21.745745+00:00 python3 crossing refinement at base 16
+66174841 66174842 (0.900000000628242, 0.900000000628242) (0.89999999927943, 0.89999999927943)
+{'valid': True, 'start': [66174841, 1], 'end': [66174842, 1], 'target': [9, 10], 'states': [2048, 32], 'orbits': [14, 4], 'fidelity_numerators': [[900000000628241982, 900000000628241983], [899999999279429978, 899999999279429979]], 'scale': 1000000000000000000}
+2026-12-16T12:18:09Z
+$ python3 -I verify.py --self-test
+{'valid': True, 'start': [66174841, 1], 'end': [66174842, 1], 'target': [9, 10], 'states': [2048, 32], 'orbits': [14, 4], 'fidelity_numerators': [[900000000628241982, 900000000628241983], [899999999279429978, 899999999279429979]], 'scale': 1000000000000000000}
+{'valid': True, 'start': [3413, 2048], 'end': [1707, 1024], 'target': [9, 10], 'states': [16, 32], 'orbits': [9, 12], 'fidelity_numerators': [[900015224242129668, 900015224242129669], [899988448922514834, 899988448922514835]], 'scale': 1000000000000000000}
+{'valid': True, 'start': [1, 32], 'end': [1, 8], 'target': [9, 10], 'states': [4, 2], 'orbits': [4, 2], 'fidelity_numerators': [[940330757052886743, 940330757052886744], [791033056463860790, 791033056463860791]], 'scale': 1000000000000000000}
+{'valid': True, 'start': [2037, 512], 'end': [4075, 1024], 'target': [9, 10], 'states': [2048, 32], 'orbits': [14, 4], 'fidelity_numerators': [[900013614406987524, 900013614406987525], [899991516871942586, 899991516871942587]], 'scale': 1000000000000000000}
+analytic free-spin comparison passed
+unlumped comparison passed
+reject 1 crossing not certified
+Traceback (most recent call last):
+File "verify.py", line 346, in <module>
+    test()
+File "verify.py", line 321, in test
+    rejects([dict(a,start=[66174842,1],end=[66174843,1]),
+File "verify.py", line 104, in rejects
+    raise RuntimeError("false acceptance " + str(i+1))
+RuntimeError: false acceptance 2
+exit 1
+$ python3 -I verify.py --example > certificate.json && python3 -IO verify.py certificate.json
+{"valid": true, "start": [66174841, 1], "end": [66174842, 1], "target": [9, 10], "states": [2048, 32], "orbits": [14, 4], "fidelity_numerators": [[900000000628241982, 900000000628241983], [899999999279429978, 899999999279429979]], "scale": 1000000000000000000}
+exit 0
+12:18:16 Corrected negative control 2. The old interval ending at 66174841.5 actually straddled the crossing. Use 66174841.25 as a too-early endpoint.
+2026-12-16T12:18:16Z
+$ python3 -I verify.py --self-test
+{'valid': True, 'start': [66174841, 1], 'end': [66174842, 1], 'target': [9, 10], 'states': [2048, 32], 'orbits': [14, 4], 'fidelity_numerators': [[900000000628241982, 900000000628241983], [899999999279429978, 899999999279429979]], 'scale': 1000000000000000000}
+{'valid': True, 'start': [3413, 2048], 'end': [1707, 1024], 'target': [9, 10], 'states': [16, 32], 'orbits': [9, 12], 'fidelity_numerators': [[900015224242129668, 900015224242129669], [899988448922514834, 899988448922514835]], 'scale': 1000000000000000000}
+{'valid': True, 'start': [1, 32], 'end': [1, 8], 'target': [9, 10], 'states': [4, 2], 'orbits': [4, 2], 'fidelity_numerators': [[940330757052886743, 940330757052886744], [791033056463860790, 791033056463860791]], 'scale': 1000000000000000000}
+{'valid': True, 'start': [2037, 512], 'end': [4075, 1024], 'target': [9, 10], 'states': [2048, 32], 'orbits': [14, 4], 'fidelity_numerators': [[900013614406987524, 900013614406987525], [899991516871942586, 899991516871942587]], 'scale': 1000000000000000000}
+analytic free-spin comparison passed
+unlumped comparison passed
+reject 1 crossing not certified
+reject 2 crossing not certified
+reject 3 crossing not certified
+reject 4 integer out of range
+reject 5 range
+reject 6 Hamiltonian symmetry
+reject 7 permutation
+reject 8 duplicate check
+reject 9 noncommuting
+reject 10 requires k=1
+reject 11 compressed dimension
+reject 12 site collision
+reject 13 integer out of range
+reject 14 integer out of range
+reject 15 fields
+rejections 15
+exit 0
+$ python3 -I verify.py --example > certificate.json && python3 -IO verify.py certificate.json
+{"valid": true, "start": [66174841, 1], "end": [66174842, 1], "target": [9, 10], "states": [2048, 32], "orbits": [14, 4], "fidelity_numerators": [[900000000628241982, 900000000628241983], [899999999279429978, 899999999279429979]], "scale": 1000000000000000000}
+exit 0
