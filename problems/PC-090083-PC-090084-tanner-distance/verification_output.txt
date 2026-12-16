@@ -1,0 +1,79 @@
+432 ranks 212 212 k 8 pinned X witness weight 29 syndrome zero augmented rank 213
+432 verified simultaneous permutations 12
+432 X matrix, permutations and logical tests OK weight 29 syndrome 0 augmented rank 213
+432 Z matrix, permutations and logical tests OK weight 30 syndrome 0 augmented rank 213
+432 s 4 orbits 43 systems per orientation 21285 degree patterns X Z - -
+432 s 5 orbits 66 systems per orientation 14520 degree patterns X Z 254 324
+432 s 6 orbits 80 systems per orientation 17600 degree patterns X Z 125 169
+432 s 7 orbits 66 systems per orientation 14520 degree patterns X Z 45 66
+432 s 8 orbits 43 systems per orientation 9460 degree patterns X Z 12 19
+432 s 9 orbits 19 systems per orientation 4180 degree patterns X Z 2 4
+432 all degree and label checks passed
+sector bound size src systems max_dim active_matches assignments at_or_below next_weight
+X 28 4 L 21285 4 1 4 0 0
+X 28 5 L 14520 3 137 207 0 6
+X 28 6 L 17600 4 37325 64055 0 105
+X 28 7 L 14520 5 757789 1919669 0 0
+X 28 8 L 9460 6 6056297 25404119 0 0
+X 28 9 L 4180 7 19387442 74082675 0 0
+X 28 5 R 14520 3 223 269 0 57
+X 28 6 R 17600 4 40495 56512 0 357
+X 28 7 R 14520 5 884574 1416063 0 126
+X 28 8 R 9460 6 8272637 12917292 0 0
+X 28 9 R 4180 6 28564657 42739979 0 0
+Z 29 4 L 21285 4 0 0 0 0
+Z 29 5 L 14520 4 49 61 0 0
+Z 29 6 L 17600 5 24087 33124 0 9
+Z 29 7 L 14520 6 2295766 3531795 0 18
+Z 29 8 L 9460 6 25254738 42887304 0 0
+Z 29 9 L 4180 6 15278453 27024492 0 0
+Z 29 5 R 14520 4 56 70 0 0
+Z 29 6 R 17600 5 22289 33680 0 16
+Z 29 7 R 14520 6 2095191 4138573 0 102
+Z 29 8 R 9460 6 23446059 57345961 0 0
+Z 29 9 R 4180 6 18275218 45171060 0 0
+PASS: no nontrivial logical within the stated sector bounds
+432 X systems 141845 active matches 64001577 assignments 158600844 next-weight occurrences 651 distance 29
+432 Z systems 141845 active matches 86691906 assignments 180166120 next-weight occurrences 145 distance 30
+432 overall distance 29
+468 ranks 232 232 k 4 pinned Z witness weight 29 syndrome zero augmented rank 233
+468 verified simultaneous permutations 13
+468 X matrix, permutations and logical tests OK weight 31 syndrome 0 augmented rank 233
+468 Z matrix, permutations and logical tests OK weight 29 syndrome 0 augmented rank 233
+468 s 4 orbits 55 systems per orientation 39325 degree patterns X Z - -
+468 s 5 orbits 99 systems per orientation 28314 degree patterns X Z 408 254
+468 s 6 orbits 132 systems per orientation 37752 degree patterns X Z 227 125
+468 s 7 orbits 132 systems per orientation 37752 degree patterns X Z 94 45
+468 s 8 orbits 99 systems per orientation 28314 degree patterns X Z 30 12
+468 s 9 orbits 55 systems per orientation 15730 degree patterns X Z 7 2
+468 s 10 orbits 22 systems per orientation 440 degree patterns X Z 1 -
+468 all degree and label checks passed
+sector bound size src systems max_dim active_matches assignments at_or_below next_weight
+X 30 4 L 39325 10 0 0 0 0
+X 30 5 L 28314 10 10 3844 0 0
+X 30 6 L 37752 12 9738 2268957 0 66
+X 30 7 L 37752 14 673454 163420999 0 282
+X 30 8 L 28314 16 1950667 745946399 0 0
+X 30 9 L 15730 17 1478192 746743344 0 0
+X 30 10 L 440 17 21012 29639656 0 0
+X 30 5 R 28314 9 100 2080 0 0
+X 30 6 R 37752 10 73798 1835474 0 0
+X 30 7 R 37752 10 3813457 89851244 0 0
+X 30 8 R 28314 11 11552786 315779739 0 0
+X 30 9 R 15730 12 6231759 198574474 0 0
+X 30 10 R 440 12 1418618 274078566 0 0
+Z 28 4 L 39325 11 0 0 0 0
+Z 28 5 L 28314 8 18 240 0 0
+Z 28 6 L 37752 10 18806 238595 0 1
+Z 28 7 L 37752 11 481886 6898846 0 0
+Z 28 8 L 28314 12 4574676 103971141 0 0
+Z 28 9 L 15730 12 10990591 364949214 0 0
+Z 28 5 R 28314 10 17 288 0 0
+Z 28 6 R 37752 12 7473 362711 0 4
+Z 28 7 R 37752 14 112089 12374455 0 0
+Z 28 8 R 28314 16 725381 200589581 0 0
+Z 28 9 R 15730 17 1661207 1067619612 0 0
+PASS: no nontrivial logical within the stated sector bounds
+468 X systems 335929 active matches 27223591 assignments 2568144776 next-weight occurrences 348 distance 31
+468 Z systems 335049 active matches 18572144 assignments 1757004683 next-weight occurrences 5 distance 29
+468 overall distance 29
