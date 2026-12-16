@@ -1,0 +1,5 @@
+sector bound size src systems max_dim active_matches assignments at_or_below next_weight
+X 33 5 L 52052 2 0 0 0 0
+X 33 5 R 52052 3 0 0 0 0
+Z 33 5 L 52052 3 0 0 0 0
+Z 33 5 R 52052 2 0 0 0 0

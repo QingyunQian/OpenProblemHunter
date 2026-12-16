@@ -1,0 +1,12 @@
+XL nullity distribution [(0, 252), (3, 112)]
+XR nullity distribution [(0, 266), (3, 84), (6, 14)]
+ZL nullity distribution [(0, 266), (3, 84), (6, 14)]
+ZR nullity distribution [(0, 266), (3, 84), (6, 14)]
+mask size 3 orbit representatives 26
+mask size 4 orbit representatives 73
+mask size 5 orbit representatives 143
+mask size 6 orbit representatives 217
+mask size 11 orbit representatives 26
+9 outer placements 115388 inserts 474439680 queries 6002586432
+10 seven-sets 330 inserts 201277440 queries 9661317120
+11 inserts 138018816 queries 138018816

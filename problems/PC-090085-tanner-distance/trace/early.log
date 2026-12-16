@@ -1,0 +1,21 @@
+Wed Dec 16 10:56:23 UTC 2026
+X size 4 flip 0 seconds 0.0120061
+X size 5 flip 0 seconds 0.590183
+X size 5 flip 1 seconds 0.583327
+X size 6 flip 0 seconds 4.97218
+X size 6 flip 1 seconds 5.63324
+X size 7 flip 0 seconds 82.5884
+X size 7 flip 1 seconds 71.4437
+Z size 4 flip 0 seconds 0.0115146
+Z size 5 flip 0 seconds 0.580363
+Z size 5 flip 1 seconds 0.57302
+Z size 6 flip 0 seconds 5.09186
+Z size 6 flip 1 seconds 4.81566
+Z size 7 flip 0 seconds 86.2002
+Z size 7 flip 1 seconds 63.8876
+
+real	5m26.992s
+user	21m40.621s
+sys	0m2.059s
+rc=0
+Wed Dec 16 11:01:50 UTC 2026

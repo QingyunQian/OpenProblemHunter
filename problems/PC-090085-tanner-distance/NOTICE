@@ -1,0 +1,23 @@
+PC-90085 offline proof code
+
+graph.py adapts the row elimination, logical tests, graph conversion and group
+construction in instance.py by Qingyun Qian. The 504-qubit numeric
+parametrization, hashes and checks are specific to this calculation.
+
+early.cpp, middle.cpp, nine.cpp and high.cpp adapt the graph audit, local
+kernel enumeration, elimination and completion code in verify.cpp by Qingyun
+Qian. Changes include larger syndrome masks, a new degree schedule, target
+padding, local order filters, orbit reductions, new table layouts, linear
+fingerprints, partitioned matching and counters. positive.cpp exercises
+the modified nine.cpp at the known upper bound.
+
+The source of these adaptations is QingyunQian/OpenProblemHunter
+commit 48e1f7f1ee46eab564d5111456bece7ab8d4f82a
+directory problems/PC-090083-PC-090084-tanner-distance
+https://github.com/QingyunQian/OpenProblemHunter/tree/48e1f7f1ee46eab564d5111456bece7ab8d4f82a/problems/PC-090083-PC-090084-tanner-distance
+The source README states Apache-2.0 for original code. A copy of that
+license accompanies these adaptations in LICENSE.
+
+The matrix parameters and previously published weight-34 X witness refer
+to guluchen/DistQLDPC, commit fae495bce77d6fff2cbb308aaca0676b45c8e98e.
+See README.md for the frozen input URLs and credit to GH-146.

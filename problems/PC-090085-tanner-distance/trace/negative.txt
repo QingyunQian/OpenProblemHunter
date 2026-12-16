@@ -1,0 +1,4 @@
+early 8 malformed transcript variants rejected
+middle 8 malformed transcript variants rejected
+nine 8 malformed transcript variants rejected
+high 8 malformed transcript variants rejected

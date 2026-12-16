@@ -1,0 +1,1 @@
+X R control: weight 34 free_mask 4144 queries 5832000 active_matches 214 at_or_below_33 0 weight_34 1
