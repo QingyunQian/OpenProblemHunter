@@ -1,0 +1,34 @@
+2026-12-16 12:08:18 UTC | Read public catalog statusnew/live.json, PC-90009 (expert).
+12:08:18–12:08:40 UTC | GitHub issue search for PC-90009 returned #298, #652, #391, #625, #309. No corresponding Verifier issue.
+12:09:10 UTC | GitHub plugin read #298, #309, #391, #625, #652. The proposal includes a strict-comparison witness branch.
+12:14:25 UTC | GitHub plugin read pc-90009/README.md and proof.md at DTitovAI/physics-commons-research aa322159de3034f6354176bb27b575005a9bfbfd.
+12:14:49 UTC | Python numerical screening q=0.5, s=0.25, mu=0.2. Roots 0.5538940286526861 and 0.5469181606780272. Used for example selection only.
+12:15:56 UTC | Wrote verify.py. python3 -I verify.py --self-test with a flat second mode returned PASS 4 positives, two PSD controls, 15 negatives.
+12:17:10 UTC | Rechecked with all three example channels dispersive. python3 -I verify.py --self-test returned PASS 4 positives, two PSD controls, 15 negatives.
+Wed Dec 16 12:17:34 UTC 2026
+$ python3 -I verify.py --self-test
+{'valid': True, 'd': 3, 'bulk_gap': '1/2', 'winding': 1, 'margin': '1/4', 'exp_minus_alpha': ['2769470143/5000000000', '5538940287/10000000000'], 'below_scalar': True, 'length': 2, 'G': '340/67'}
+{'valid': True, 'd': 2, 'bulk_gap': '1/2', 'winding': 1, 'margin': '1/4', 'exp_minus_alpha': ['2769470143/5000000000', '5538940287/10000000000'], 'below_scalar': True, 'length': 2, 'G': '340/67'}
+{'valid': True, 'd': 3, 'bulk_gap': '1/2', 'winding': 1, 'margin': '1/4', 'exp_minus_alpha': ['2769470143/5000000000', '5538940287/10000000000'], 'below_scalar': True, 'length': 2, 'G': '340/67'}
+{'valid': True, 'd': 3, 'bulk_gap': '1/2', 'winding': 1, 'margin': '1/4', 'exp_minus_alpha': ['2769470143/5000000000', '5538940287/10000000000'], 'below_scalar': True, 'length': 3, 'G': '1445/118'}
+reject bulk gap
+reject negative or singular pivot
+reject missing energies
+reject negative or singular pivot
+reject negative or singular pivot
+reject endpoint order
+reject finite response
+reject finite response
+reject orthogonality
+reject root bracket
+reject scalar comparison
+reject hopping
+reject winding
+reject length
+reject keys
+PASS 4 positives, two PSD controls, 15 negatives
+$ python3 -I -O verify.py --self-test
+PASS 4 positives, two PSD controls, 15 negatives
+$ python3 -I verify.py --example > example.json && python3 -I -O verify.py example.json
+{"valid": true, "d": 3, "bulk_gap": "1/2", "winding": 1, "margin": "1/4", "exp_minus_alpha": ["2769470143/5000000000", "5538940287/10000000000"], "below_scalar": true, "length": 2, "G": "340/67"}
+Wed Dec 16 12:17:34 UTC 2026

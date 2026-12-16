@@ -1,0 +1,69 @@
+$ python3 -I verify.py --self-test
+{'valid': True, 'd': 3, 'bulk_gap': '1/2', 'winding': 1, 'margin': '1/4', 'exp_minus_alpha': ['2769470143/5000000000', '5538940287/10000000000'], 'below_scalar': True, 'length': 2, 'G': '340/67'}
+{'valid': True, 'd': 2, 'bulk_gap': '1/2', 'winding': 1, 'margin': '1/4', 'exp_minus_alpha': ['2769470143/5000000000', '5538940287/10000000000'], 'below_scalar': True, 'length': 2, 'G': '340/67'}
+{'valid': True, 'd': 3, 'bulk_gap': '1/2', 'winding': 1, 'margin': '1/4', 'exp_minus_alpha': ['2769470143/5000000000', '5538940287/10000000000'], 'below_scalar': True, 'length': 2, 'G': '340/67'}
+{'valid': True, 'd': 3, 'bulk_gap': '1/2', 'winding': 1, 'margin': '1/4', 'exp_minus_alpha': ['2769470143/5000000000', '5538940287/10000000000'], 'below_scalar': True, 'length': 3, 'G': '1445/118'}
+reject bulk gap
+reject negative or singular pivot
+reject missing energies
+reject negative or singular pivot
+reject negative or singular pivot
+reject endpoint order
+reject finite response
+reject finite response
+reject orthogonality
+reject root bracket
+reject scalar comparison
+reject hopping
+reject winding
+reject length
+reject keys
+PASS 4 positives, two PSD controls, 15 negatives
+exit 0
+
+$ python3 -IO verify.py --self-test
+{'valid': True, 'd': 3, 'bulk_gap': '1/2', 'winding': 1, 'margin': '1/4', 'exp_minus_alpha': ['2769470143/5000000000', '5538940287/10000000000'], 'below_scalar': True, 'length': 2, 'G': '340/67'}
+{'valid': True, 'd': 2, 'bulk_gap': '1/2', 'winding': 1, 'margin': '1/4', 'exp_minus_alpha': ['2769470143/5000000000', '5538940287/10000000000'], 'below_scalar': True, 'length': 2, 'G': '340/67'}
+{'valid': True, 'd': 3, 'bulk_gap': '1/2', 'winding': 1, 'margin': '1/4', 'exp_minus_alpha': ['2769470143/5000000000', '5538940287/10000000000'], 'below_scalar': True, 'length': 2, 'G': '340/67'}
+{'valid': True, 'd': 3, 'bulk_gap': '1/2', 'winding': 1, 'margin': '1/4', 'exp_minus_alpha': ['2769470143/5000000000', '5538940287/10000000000'], 'below_scalar': True, 'length': 3, 'G': '1445/118'}
+reject bulk gap
+reject negative or singular pivot
+reject missing energies
+reject negative or singular pivot
+reject negative or singular pivot
+reject endpoint order
+reject finite response
+reject finite response
+reject orthogonality
+reject root bracket
+reject scalar comparison
+reject hopping
+reject winding
+reject length
+reject keys
+PASS 4 positives, two PSD controls, 15 negatives
+exit 0
+
+$ python3 -I verify.py --example
+(stdout saved as example.json)
+exit 0
+
+$ python3 -I verify.py example.json
+{"valid": true, "d": 3, "bulk_gap": "1/2", "winding": 1, "margin": "1/4", "exp_minus_alpha": ["2769470143/5000000000", "5538940287/10000000000"], "below_scalar": true, "length": 2, "G": "340/67"}
+exit 0
+
+$ python3 -IO verify.py example.json
+{"valid": true, "d": 3, "bulk_gap": "1/2", "winding": 1, "margin": "1/4", "exp_minus_alpha": ["2769470143/5000000000", "5538940287/10000000000"], "below_scalar": true, "length": 2, "G": "340/67"}
+exit 0
+
+$ python3 -IO verify.py reject-empty.json
+{"valid": false, "error": "keys"}
+exit 1
+
+$ python3 -IO verify.py reject-invalid.json
+{"valid": false, "error": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"}
+exit 1
+
+$ python3 -IO verify.py reject-extra.json
+{"valid": false, "error": "keys"}
+exit 1
