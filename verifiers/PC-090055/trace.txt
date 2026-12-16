@@ -27,3 +27,7 @@ Exit-0
 $ python3 -IO verify.py --self-test && python3 -I verify.py --example > sample.json && python3 -IO verify.py sample.json
 {"valid": true, "k": 6, "k_eff": 1, "g_upper": "2", "C_norm_squared_upper": "6", "expectation": "12", "lower2": "6"}
 Exit-0
+2026-12-16T12:25:21.861933+00:00 Input validation follow-up. Substituted a two-key object for the first term of B in the example. Python unpacked the keys as a pair. Required two-element arrays and added this and a string case to the negative controls. Original well-formed inputs unchanged.
+$ python3 -IO verify.py bad_term.json
+{"valid": false, "reason": "term pair"}
+exit 1

@@ -22,7 +22,7 @@ python3 -I verify.py --example > sample.json
 python3 -I verify.py sample.json
 ```
 
-Four complete-graph constructions at k = 3, 6, 16, 30 attain squared ratio k using independent commuting products of matched anticommuting terms. At k = 30 this is 465 battery qubits and 15 auxiliary qubits. A fifth non-Pauli example with effective locality two and a pure-auxiliary term exceeds 17/10 in squared ratio. Twelve negatives include a 10^−15 overclaim, a vanishing total charger, false support, noncommuting generators and duplicate supports.
+Four complete-graph constructions at k = 3, 6, 16, 30 attain squared ratio k using independent commuting products of matched anticommuting terms. At k = 30 this is 465 battery qubits and 15 auxiliary qubits. A fifth non-Pauli example with effective locality two and a pure-auxiliary term exceeds 17/10 in squared ratio. Fourteen negatives include malformed term pairs, a 10^−15 overclaim, a vanishing total charger, false support, noncommuting generators and duplicate supports.
 
 The supplied [example](example.json) and [test output](check_output.txt) include a replay in a clean directory. The last three tests provide an empty object, truncated JSON, and an unexpected field in the example. The [development record](trace.txt) contains selected dated actions and outputs.
 

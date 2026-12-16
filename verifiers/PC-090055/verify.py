@@ -122,7 +122,9 @@ def verify(r):
             need(type(terms) is list and len(terms)+count<=128,'size')
             count += len(terms)
             d = {}
-            for a,w in terms:
+            for item in terms:
+                need(type(item) is list and len(item)==2, 'term pair')
+                a,w = item
                 p = pauli(w)
                 need(len(w)==(n if battery else size),'dimension')
                 need(not (p[0]|p[1]) & ((1<<n)-1-mask), 'off support')
@@ -213,7 +215,12 @@ def test():
              proof=[[-1,'YXIX'],[-1,'XYIX']],lower2='17/10')
     print(verify(x))
     base=example()
-    for r in [dict(base,k=5),dict(base,n=7),dict(base,lower2='6000000000000001/1000000000000000'),
+    malformed=example()
+    a,p=malformed['B'][0][1][0]
+    malformed['B'][0][1][0]={str(a):False,p:False}
+    malformed_str=dict(n=1,k=1,aux=0,B=[[[0],['1Z']]],C=[[[0],[[1,'X']]]],
+                       proof=[[-1,'Y']],lower2=4)
+    for r in [malformed,malformed_str,dict(base,k=5),dict(base,n=7),dict(base,lower2='6000000000000001/1000000000000000'),
               dict(base,proof=[]),dict(base,proof=base['proof']*2),dict(base,aux=False),
               dict(base,C=[ [[],base['C'][0][1]] ]),dict(base,B=base['B']*2),
               dict(x,proof=[[-1,'YXIX'],[1,'XXIX']]),dict(x,lower2=2),
@@ -225,7 +232,7 @@ def test():
             print('reject',e)
         else:
             raise RuntimeError('false acceptance')
-    print('PASS 5 positives and 12 negatives')
+    print('PASS 5 positives and 14 negatives')
 def unique(pairs):
     d = dict(pairs)
     need(len(d) == len(pairs), 'repeated key')

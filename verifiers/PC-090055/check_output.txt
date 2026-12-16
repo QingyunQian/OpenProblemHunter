@@ -4,6 +4,8 @@ $ python3 -I verify.py --self-test
 16 {'valid': True, 'k': 16, 'k_eff': 1, 'g_upper': '2', 'C_norm_squared_upper': '16', 'expectation': '32', 'lower2': '16'}
 30 {'valid': True, 'k': 30, 'k_eff': 1, 'g_upper': '2', 'C_norm_squared_upper': '30', 'expectation': '60', 'lower2': '30'}
 {'valid': True, 'k': 1, 'k_eff': 2, 'g_upper': '1414213562373095049/1000000000000000000', 'C_norm_squared_upper': '10/9', 'expectation': '4', 'lower2': '400000000000000000000000000000000000/222222222222222222284545443509812489'}
+reject term pair
+reject term pair
 reject battery group
 reject integer range
 reject unsupported bound
@@ -16,7 +18,7 @@ reject noncommuting
 reject unsupported bound
 reject zero denominator
 reject Pauli alphabet
-PASS 5 positives and 12 negatives
+PASS 5 positives and 14 negatives
 exit 0
 
 $ python3 -IO verify.py --self-test
@@ -25,6 +27,8 @@ $ python3 -IO verify.py --self-test
 16 {'valid': True, 'k': 16, 'k_eff': 1, 'g_upper': '2', 'C_norm_squared_upper': '16', 'expectation': '32', 'lower2': '16'}
 30 {'valid': True, 'k': 30, 'k_eff': 1, 'g_upper': '2', 'C_norm_squared_upper': '30', 'expectation': '60', 'lower2': '30'}
 {'valid': True, 'k': 1, 'k_eff': 2, 'g_upper': '1414213562373095049/1000000000000000000', 'C_norm_squared_upper': '10/9', 'expectation': '4', 'lower2': '400000000000000000000000000000000000/222222222222222222284545443509812489'}
+reject term pair
+reject term pair
 reject battery group
 reject integer range
 reject unsupported bound
@@ -37,7 +41,7 @@ reject noncommuting
 reject unsupported bound
 reject zero denominator
 reject Pauli alphabet
-PASS 5 positives and 12 negatives
+PASS 5 positives and 14 negatives
 exit 0
 
 $ python3 -I verify.py --example
