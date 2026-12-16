@@ -1,0 +1,6 @@
+covered 121 positive side-count pairs with 15 search orientations per sector
+s=4 target orbits 91 systems 124215
+s=5 degree profiles=769 maxima=[7, 7, 6] systems L/R 91455 41405
+s=6 degree profiles=498 maxima=[6, 6, 10] systems L/R 152425 91455
+s=7 degree profiles=246 maxima=[6, 10, 8] systems L/R 195195 152425
+s=8 degree profiles 96 orbits 91 placements 330 inserts and queries 170299584

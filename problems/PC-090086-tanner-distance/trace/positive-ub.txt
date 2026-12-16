@@ -1,0 +1,1 @@
+Packed syndrome checks 1036800. X R control weight 34 tag 6 free_mask 1164 queries 1871424 active_matches 2536219 at_or_below_33 0 weight_34 1

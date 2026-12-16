@@ -1,0 +1,30 @@
+Running python3 graph.txt
+Hx 270x540 rank=268 SHA256=ce449f0d9cbfe76ef8331615b95705c92dc792e8ec137adc281cb802bdb31dea
+Hz 270x540 rank=268 SHA256=1754b0322699bcc4162cae1509418ee92cd15c6af4143a1c201a1f1becb79c76
+CSS passed, both augmented ranks 272, X witness weight 34, rank(Hx+w) 269
+Export matches original run graph SHA256=810650b58d491647406dd1b0650a29a8d4e9277e96f1f1ef5ef4799c046d0e73
+Running python3 check_small.txt
+covered 121 positive side-count pairs with 15 search orientations per sector
+s=4 target orbits 91 systems 124215
+s=5 degree profiles=769 maxima=[7, 7, 6] systems L/R 91455 41405
+s=6 degree profiles=498 maxima=[6, 6, 10] systems L/R 152425 91455
+s=7 degree profiles=246 maxima=[6, 10, 8] systems L/R 195195 152425
+s=8 degree profiles 96 orbits 91 placements 330 inserts and queries 170299584
+Running python3 check_high.txt
+XL nullity distribution [(0, 200), (3, 195), (6, 60)]
+XR nullity distribution [(0, 320), (3, 120), (6, 15)]
+ZL nullity distribution [(0, 230), (3, 150), (6, 60), (9, 15)]
+ZR nullity distribution [(0, 320), (3, 120), (6, 15)]
+mask size 3 orbit representatives 31
+mask size 4 orbit representatives 91
+mask size 5 orbit representatives 201
+mask size 6 orbit representatives 335
+mask size 11 orbit representatives 91
+9 outer placements 267330 inserts 754237440 queries 9788154048
+10 seven-sets 792 inserts 431972352 queries 20734672896
+11 inserts 483065856 queries 483065856
+early validated 14 rows. Affine assignments {'X': 5614, 'Z': 1950}
+eight validated 4 rows. Affine assignments {'X': 14484625524, 'Z': 8591922960}
+nine validated 4 rows. Affine assignments {'X': 3796951, 'Z': 792224}
+high validated 8 rows. Affine assignments {'X': 755324, 'Z': 177931}
+Input, coverage and recorded totals checked. C++ searches were not repeated.

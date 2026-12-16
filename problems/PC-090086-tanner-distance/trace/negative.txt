@@ -1,0 +1,8 @@
+early validated 14 rows. Affine assignments {'X': 5614, 'Z': 1950}
+early 112 malformed transcript variants rejected
+eight validated 4 rows. Affine assignments {'X': 14484625524, 'Z': 8591922960}
+eight 32 malformed transcript variants rejected
+nine validated 4 rows. Affine assignments {'X': 3796951, 'Z': 792224}
+nine 32 malformed transcript variants rejected
+high validated 8 rows. Affine assignments {'X': 755324, 'Z': 177931}
+high 64 malformed transcript variants rejected

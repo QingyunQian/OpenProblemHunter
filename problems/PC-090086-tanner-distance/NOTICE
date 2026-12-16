@@ -1,0 +1,20 @@
+PC-90086 offline computational proof
+
+This software adapts the simultaneous graph automorphism construction,
+row elimination, logical tests and tagged completion routines from
+Qingyun Qian (@QingyunQian), PC-90083 and PC-90084, Apache-2.0.
+https://github.com/QingyunQian/OpenProblemHunter/tree/48e1f7f1ee46eab564d5111456bece7ab8d4f82a/problems/PC-090083-PC-090084-tanner-distance
+The upstream filenames are instance.py and verify.cpp. LICENSE includes
+the Apache-2.0 terms. The related PC-90085 work is also used for the
+degree schedules, orbit normalization, partitioned hash table and audit
+scripts. The adapted sources in this package are self-contained.
+
+Changes in the present work include a 15-element cyclic parametrization,
+four logical tests, full 135-bit syndromes, a new four-source strategy at
+size eight, changed target and split schedules at sizes five to seven,
+a revised tag filter and a new boundary control. Code is provided under
+Apache-2.0. Original text and reports are provided under CC BY 4.0.
+
+The Tanner instance parameters and GH-146 X witness are from
+guluchen/DistQLDPC release fae495bce77d6fff2cbb308aaca0676b45c8e98e.
+The original data remain under their upstream terms.
