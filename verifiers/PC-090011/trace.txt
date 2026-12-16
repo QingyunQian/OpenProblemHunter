@@ -1,0 +1,34 @@
+2026-12-16 12:08:11 UTC  Read PC-90011 in the Physics Commons public catalog (expert).
+2026-12-16 12:08-12:09 UTC  Searched the Physics Commons GitHub issues, PC-90011 in title.
+#1433 [PC-90011] Solution: Quadratic log postselection cost under one-pass memory bounds without a record list cap
+#316 [PC-90011] Solution: Strict strip bounds for entanglement and a smaller quadratic postselection cost coefficient
+#412 [PC-90011] Solution: the unselected state is typically fully separable and every sub-area-exponential record list costs exp(Θ(L²))
+Opened public issues 300, 316, 412, 1433.
+Wed Dec 16 12:12:24 UTC 2026
+$ python3 -I verify.py --self-test
+{'valid': True, 'L': 2, 'gain': '37/25', 'baseline_upper': '1', 'baseline_lower': '1', 'event_mass_lower': '1', 'success': '2/3', 'upper': '2/3', 'cut_vertices': 2, 'above_vertices': 1}
+{'valid': True, 'L': 2, 'gain': '49/25', 'baseline_upper': '1', 'baseline_lower': '1', 'event_mass_lower': '1', 'success': '1/2', 'upper': '1/2', 'cut_vertices': 2, 'above_vertices': 1}
+{'valid': True, 'L': 2, 'gain': '31/25', 'baseline_upper': '1', 'baseline_lower': '1', 'event_mass_lower': '1', 'success': '4/5', 'upper': '4/5', 'cut_vertices': 2, 'above_vertices': 1}
+{'valid': True, 'L': 4, 'gain': '37/25', 'baseline_upper': '1', 'baseline_lower': '1', 'event_mass_lower': '1', 'success': '2/3', 'upper': '2/3', 'cut_vertices': 2, 'above_vertices': 1}
+{'valid': True, 'L': 2, 'gain': '37/25', 'baseline_upper': '1', 'baseline_lower': '1', 'event_mass_lower': '1', 'success': '2/3', 'upper': '2/3', 'cut_vertices': 2, 'above_vertices': 1}
+{'valid': True, 'L': 2, 'gain': '19675/15067', 'baseline_upper': '793/625', 'baseline_lower': '793/625', 'event_mass_lower': '1', 'success': '19/25', 'upper': '19/25', 'cut_vertices': 2, 'above_vertices': 1}
+{'valid': True, 'L': 4, 'gain': '37/25', 'baseline_upper': '1', 'baseline_lower': '1', 'event_mass_lower': '1', 'success': '2/3', 'upper': '2/3', 'cut_vertices': 128, 'above_vertices': 64}
+reject not unitary
+reject cut vertex
+reject cut vertex
+reject selected dual
+reject singular dual
+reject selected dual
+reject success
+reject probability
+reject measurement order
+reject selected dual
+reject event
+reject integer
+reject record count
+reject selected dual
+PASS 7 positive and 14 rejection controls
+Exit-0
+$ python3 -IO verify.py --self-test && python3 -I verify.py --example > sample.json && python3 -IO verify.py sample.json
+{"valid": true, "L": 2, "gain": "37/25", "baseline_upper": "1", "baseline_lower": "1", "event_mass_lower": "1", "success": "2/3", "upper": "2/3", "cut_vertices": 2, "above_vertices": 1}
+Exit-0
