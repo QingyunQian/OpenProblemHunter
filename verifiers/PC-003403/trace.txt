@@ -1,0 +1,38 @@
+UTC 2026-12-16. Public development and test excerpts.
+12:08:24 Read PC-3403 catalog statement on integrated diffusive records and sampled stability. Expert verification.
+12:08:37 GitHub search in PC-3403 titles showed #326, #511 and #1105. Retrieved all three.
+12:16:29 Exploratory NumPy/SciPy matrix exponential and bounded minimization, not certification. For the nonlinear gain 1+1.25s at period 1.2 with rate .03, trial gap -0.021634 near b=.7453, v=1. At 1.15 with rate .01, trial gap +0.046297.
+12:17:37 Exact Taylor test certified 1.15 at rate .01. An attempted failure witness at 1.2, b=3/4 was rejected.
+12:17:46 Exact Taylor and Bernstein tests at 1.2 passed with rate .01 (order 32). The fixed-gain violation at .96192 was certified.
+12:17:56 At b=3/4, v=1 the failure test did not certify 1.217, but returned a ratio lower bound 244297546/244140625 at 1.218. Stable mode passed 1.215 with rate 1/10000.
+12:18:20 python3 -I verify.py --self-test passed six positive and 18 negative controls.
+Wed Dec 16 12:18:48 UTC 2026
+$ python3 -I verify.py --self-test
+{'valid': True, 'mode': 'stable', 'period': '6/5', 'rate': '1/100', 'cap': '2', 'cells': 532}
+{'valid': True, 'mode': 'stable', 'period': '243/200', 'rate': '1/10000', 'cap': '2', 'cells': 671}
+{'valid': True, 'mode': 'failure', 'ratio_lower': '244297546/244140625'}
+{'valid': True, 'mode': 'stable', 'period': '9619/10000', 'rate': '1/100000', 'cap': '1', 'cells': 338}
+{'valid': True, 'mode': 'failure', 'ratio_lower': '100001246997/100000000000'}
+{'valid': True, 'mode': 'stable', 'period': '1/10', 'rate': '9/10', 'cap': '0', 'cells': 10}
+reject witness
+reject failure not certified
+reject failure not certified
+reject witness
+reject failure not certified
+reject rational
+reject physical
+reject physical
+reject physical
+reject insufficient Taylor order
+reject limits
+reject Bernstein inconclusive
+reject rate
+reject rational
+reject keys
+reject Bernstein inconclusive
+PASS six positive controls and 18 rejections
+$ python3 -I verify.py --example > certificate.json && python3 -IO verify.py certificate.json
+{"valid": true, "mode": "stable", "period": "6/5", "rate": "1/100", "cap": "2", "cells": 532}
+$ python3 -IO verify.py --self-test (final line)
+PASS six positive controls and 18 rejections
+Wed Dec 16 12:18:54 UTC 2026
