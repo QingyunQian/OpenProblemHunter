@@ -1,29 +1,23 @@
-"""PC-90112 | Exact sticky-sphere contacts and small FCC comparison.
+"""PC-90112 | Strict finite excess over an FCC upper bound.
 
-Python 3.10+ standard library. Run python3 verify.py --self-test or
-python3 verify.py --example > witness.json then python3 verify.py witness.json.
-Schema: {"kind":"fcc","points":[[0,0,0],[1,1,0]],"contacts":1}
-or {"kind":"free","points":[...],"gram":[[...],[...],[...]],"contacts":N}.
-A list of 1..10000 FCC sites has even-sum integer triples in units 1/sqrt(2).
-In free mode supply 1..256 triples of coefficients and a symmetric positive
-definite 3x3 Gram matrix of basis vectors. Rational entries are integers or
-"p/q" strings. This representation includes FCC, non-FCC close-packed layers,
-and non-lattice geometries with rational squared distances. In either mode
-the contact count must be exact. Coordinates are for a finite, free cluster.
+Python 3.10+ standard library. Run python3 -IS verify.py --self-test.
+Use --example, --example-11 or --pentagon to generate JSON fixtures.
+For FILE.json, valid=true requires strictly more contacts than the FCC
+upper bound. Equality, shortfall or invalid input exits with status 1.
+Use --geometry FILE.json to check only geometry and a claimed exact count.
+That diagnostic emits geometry_valid and never awards a valid certificate.
 
-For n <= 6, also compute c_FCC(n) by enumerating all connected lattice
-animals up to translation. A disconnected configuration cannot maximize
-contacts. Translate one component far away by a lattice vector, then move
-along a nearest-neighbor path of lattice translations towards a collision.
-Immediately before the first collision the component has a new contact
-without having lost any old ones. Thus a connected maximizer exists. The
-growth recurrence includes every spanning-tree ordering with parent before
-child. For larger n only a feasible lower-bound witness is certified.
-No free-cluster upper bound or eventual-equality result is implied.
+FCC input has keys kind="fcc", contacts, points. Use distinct integer
+triples with even sum in units 1/sqrt(2), 1 to 10000 sites. For kind="free"
+supply 1 to 256 triples in a basis with a symmetric positive definite 3x3
+matrix "gram". Use integers or signed rational strings. With optional
+"polynomial" and "bracket", each entry can instead be an array of rational
+coefficients in ascending powers of one real root. See README.md.
 
-Original implementation for the problem by Chengpeng Li (#1241).
-https://github.com/OpenRSI-Foundation/physics-commons/issues/1241
-Strachan, https://arxiv.org/abs/2609.31331 (Theorem 6 controls).
+The exact FCC search uses lattice reflections through size 26. At larger
+sizes the sufficient upper bound is Strachan's Theorem 4. A finite excess
+makes no assertion about eventual equality. See Physics Commons #1241 and
+https://arxiv.org/abs/2609.31331 (Theorems 4 and 6).
 """
 from itertools import combinations, product
 from functools import lru_cache
@@ -31,6 +25,7 @@ import json
 import re
 import sys
 from fractions import Fraction as Q
+from operator import add as qadd, sub as qsub, mul as qmul
 
 
 def need(b, reason):
@@ -87,7 +82,7 @@ def contacts(s):
 
 
 @lru_cache(None)
-def maximum(n):
+def translation_maximum(n):
     old = {((0, 0, 0),)}
     for _ in range(1, n):
         new = set()
@@ -99,45 +94,232 @@ def maximum(n):
     return max(contacts(set(s)) for s in old), len(old)
 
 
-def check(d):
-    need(type(d) is dict and d.get("kind") in ("free", "fcc"), "kind")
+def horner(p, lo, hi):
+    a = b = Q(0)
+    for v in reversed(p):
+        t = a*lo, a*hi, b*lo, b*hi
+        a, b = v+min(t), v+max(t)
+    return a,b
+
+
+class Root:
+    def __init__(self, poly, bracket):
+        need(type(poly) is list and 2<=len(poly)<=9, "polynomial degree")
+        self.f = vector(poly,len(poly))
+        self.d = len(self.f)-1
+        need(self.f[-1]==1, "monic polynomial required")
+        self.l, self.h = vector(bracket,2)
+        need(self.l < self.h, "empty bracket")
+        der = [k*x for k,x in enumerate(self.f) if k]
+        a,b = horner(der,self.l,self.h)
+        need(a>0 or b<0, "derivative sign unverified")
+        s = self.at(self.l)
+        need(s*self.at(self.h)<0, "no sign change")
+        self.leftsign = 1 if s>0 else -1
+        self.refinements = 0
+
+    def at(self,x):
+        return horner(self.f,x,x)[0]
+
+    def parse(self,x):
+        if type(x) is not list:
+            x = [x]
+        need(1<=len(x)<=self.d, "algebraic entry length")
+        return tuple(vector(x,len(x))+[Q(0)]*(self.d-len(x)))
+
+    def mul(self,a,b):
+        c = [Q(0)]*(2*self.d-1)
+        for i,x in enumerate(a):
+            if x:
+                for j,y in enumerate(b):
+                    if y:
+                        c[i+j] += x*y
+        for k in range(len(c)-1,self.d-1,-1):
+            if c[k]:
+                for j,v in enumerate(self.f[:-1]):
+                    c[k-self.d+j] -= c[k]*v
+        return tuple(c[:self.d])
+
+    def sign(self,a):
+        if not any(a):
+            return 0
+        while True:
+            l,h = horner(a,self.l,self.h)
+            if l>0:
+                return 1
+            if h<0:
+                return -1
+            if l==h==0:
+                return 0
+            need(self.refinements<512, "sign not separated")
+            m = (self.l+self.h)/2
+            s = self.at(m)*self.leftsign
+            if s==0:
+                self.l = self.h = m
+            elif s>0:
+                self.l = m
+            else:
+                self.h = m
+            self.refinements += 1
+
+
+def add(x,y):
+    return tuple(a+b for a,b in zip(x,y))
+
+
+def sub(x,y):
+    return tuple(a-b for a,b in zip(x,y))
+
+
+def ideals(limit):
+    """Enumerate all lower ideals of the oriented FCC neighbor graph (README)."""
+    index = {}
+    vertices = []
+    def bit(p):
+        if p not in index:
+            index[p] = len(vertices)
+            vertices.append(p)
+        return 1 << index[p]
+
+    @lru_cache(None)
+    def links(b):
+        x,y,z = vertices[b.bit_length()-1]
+        lower = upper = 0
+        for i,j,k in NN:
+            target = bit((x+i,y+j,z+k))
+            # The sign of 8 times half the change in squared distance to a.
+            if (8*x-3)*i + (8*y-2)*j + (8*z-1)*k < -8:
+                lower |= target
+            else:
+                upper |= target
+        return lower, upper
+
+    root = bit((0,0,0))
+    layer = {root: (0, links(root)[1])}
+    for size in range(1,limit+1):
+        yield size,max(score for score,_ in layer.values()),len(layer)
+        if size == limit:
+            break
+        new = {}
+        for mask,(score,rim) in layer.items():
+            todo = rim
+            while todo:
+                b = todo & -todo
+                todo ^= b
+                m = mask | b
+                if m in new:
+                    continue
+                pred,succ = links(b)
+                if pred & mask == pred:
+                    new[m] = (score+pred.bit_count(), (rim|succ) & ~m)
+        layer = new
+
+
+EXACT_LIMIT = 26
+
+
+@lru_cache(None)
+def maximum(n):
+    need(1 <= n <= EXACT_LIMIT, "exact search limit")
+    for size,best,classes in ideals(n):
+        if size == n:
+            return best,classes
+    raise AssertionError("missing FCC layer")
+
+
+def strachan_bound(n):
+    # Least d with 2*d^6 >= 6^6*n^4 is ceil(6*n^(2/3)/2^(1/6)).
+    lo, hi = 0, 6*n
+    target = 6**6 * n**4
+    while hi-lo > 1:
+        mid = (lo+hi)//2
+        if 2*mid**6 >= target:
+            hi = mid
+        else:
+            lo = mid
+    return 6*n-hi
+
+
+def free_contacts(d, algebraic):
+    if algebraic:
+        field = Root(d["polynomial"], d["bracket"])
+        parse, plus, minus, times, sign = field.parse, add, sub, field.mul, field.sign
+    else:
+        parse, plus, minus, times = rational, qadd, qsub, qmul
+        def sign(x):
+            return (x > 0) - (x < 0)
+
+    def triple(row):
+        need(type(row) is list and len(row) == 3, "triple required")
+        return tuple(parse(x) for x in row)
+
+    g = d["gram"]
+    need(type(g) is list and len(g) == 3, "Gram shape")
+    a,b,c = map(triple,g)
+    need((a[1],a[2],b[2]) == (b[0],c[0],c[1]), "asymmetric Gram")
+    det = parse(0)
+    for i in range(3):
+        j,k = (i+1)%3, (i+2)%3
+        det = plus(det,times(a[i],minus(times(b[j],c[k]),times(b[k],c[j]))))
+    minor = minus(times(a[0],b[1]),times(a[1],a[1]))
+    need(sign(a[0]) > 0 and sign(minor) > 0 and sign(det) > 0, "Gram not SPD")
+    pts = [triple(row) for row in d["points"]]
+    count = 0
+    neg_one = parse(-1)
+    for u,v in combinations(pts,2):
+        w = tuple(minus(x,y) for x,y in zip(u,v))
+        delta = neg_one
+        for i,row in enumerate((a,b,c)):
+            for j,x in enumerate(row):
+                delta = plus(delta,times(x,times(w[i],w[j])))
+        relation = sign(delta)
+        need(relation >= 0, "overlap")
+        count += int(relation == 0)
+    return count
+
+
+def geometry(d):
+    need(type(d) is dict and d.get("kind") in ("free","fcc"), "kind")
     fcc = d["kind"] == "fcc"
-    keys = {"kind", "points", "contacts"}
-    need(set(d) == (keys if fcc else keys | {"gram"}), "unexpected keys")
+    keys = {"kind","points","contacts"}
+    algebraic = "polynomial" in d
+    if not fcc:
+        keys.add("gram")
+        if algebraic:
+            keys.update(("polynomial","bracket"))
+    need(set(d) == keys, "unexpected keys")
     raw = d["points"]
     need(type(raw) is list and 1 <= len(raw) <= (10000 if fcc else 256), "size")
     n = len(raw)
-    expected = integer(d["contacts"], 0, n*(n-1)//2)
+    expected = integer(d["contacts"],0,n*(n-1)//2)
     if fcc:
         sites = set()
         for p in raw:
             need(type(p) is list and len(p) == 3, "site")
-            v = tuple(integer(x, -10**12, 10**12) for x in p)
-            need(sum(v) % 2 == 0 and v not in sites, "bad parity or duplicate")
+            v = tuple(integer(x,-10**12,10**12) for x in p)
+            need(sum(v)%2 == 0 and v not in sites, "bad parity or duplicate")
             sites.add(v)
-        # Even parity and distinctness imply squared lattice distance >= 2.
         count = contacts(sites)
     else:
-        g = d["gram"]
-        need(type(g) is list and len(g) == 3, "Gram shape")
-        a, b, c = [vector(row, 3) for row in g]
-        need((a[1], a[2], b[2]) == (b[0], c[0], c[1]), "asymmetric Gram")
-        det = sum(a[i]*(b[(i+1)%3]*c[(i+2)%3] - b[(i+2)%3]*c[(i+1)%3])
-                  for i in range(3))
-        need(a[0] > 0 and a[0]*b[1] > a[1]**2 and det > 0, "Gram not SPD")
-        points = [vector(row, 3) for row in raw]
-        count = 0
-        for u, v in combinations(points, 2):
-            w = [x-y for x, y in zip(u, v)]
-            r2 = sum(row[j]*w[i]*w[j] for i, row in enumerate((a, b, c))
-                     for j in range(3))
-            need(r2 >= 1, "overlap")
-            count += int(r2 == 1)
+        count = free_contacts(d,algebraic)
     need(count == expected, "contact count mismatch")
-    out = {"valid": True, "kind": d["kind"], "n": n, "contacts": count}
-    if n <= 6:
-        best, size = maximum(n)
-        out.update(fcc_max=best, translation_classes=size, excess=count-best)
+    return {"geometry_valid":True,"kind":d["kind"],"n":n,"contacts":count}
+
+
+def check(d):
+    out = geometry(d)
+    n = out["n"]
+    if n <= EXACT_LIMIT:
+        upper, classes = maximum(n)
+        out.update(fcc_max=upper, ideals=classes, bound_method="exact reflection search")
+        out["excess"] = out["contacts"]-upper
+    else:
+        upper = strachan_bound(n)
+        out["bound_method"] = "Strachan Theorem 4"
+    margin = out["contacts"]-upper
+    out.update(fcc_upper_bound=upper, margin=margin, valid=(margin > 0))
+    if margin <= 0:
+        out["reason"] = "strict excess over the FCC upper bound not established"
     return out
 
 
@@ -148,58 +330,107 @@ def example():
                        ["1/3","1/3",1], ["1/3","1/3",-1]]}
 
 
+
+def pentagon():
+    # Unit edges u,v with inner product (sqrt(5)-1)/4. The third basis
+    # vector is the displacement from the ring center to the top pole.
+    t = ["-1/4","1/4"]
+    x,y = ["1/2","-1/10"],["1/2","1/10"]
+    return dict(kind="free", contacts=15, polynomial=[-5,0,1], bracket=[2,3],
+                gram=[[1,t,0],[t,1,0],[0,0,x]],
+                points=[[0,0,0],[1,0,0],[1,1,0],[0,["1/2","1/2"],0],
+                        [["1/2","-1/2"],1,0],[x,y,1],[x,y,-1]])
+
+
+def sandwich(full=False):
+    middle = [[-i,-j,0] for i in range(3) for j in range(3-i)]
+    if not full:
+        middle.pop()
+    caps = [[str(Q(-1,3)-i),str(Q(-1,3)-j),z]
+            for i,j in ((0,0),(1,0),(0,1)) for z in (-1,1)]
+    return dict(kind="free", contacts=33 if full else 29,
+                gram=example()["gram"], points=middle+caps)
+
+
 def test():
-    for n, best in enumerate([0, 1, 3, 6, 8, 12], 1):
-        bound, size = maximum(n)
-        need(bound == best, "FCC regression")
-        print("n", n, "classes", size, "FCC maximum", bound)
+    for n,best,nsets in ideals(EXACT_LIMIT):
+        if n <= 6:
+            need(translation_maximum(n)[0] == best, "translation cross-check")
+        need(best <= strachan_bound(n), "analytic upper bound")
+        print("n",n,"ideals",nsets,"FCC maximum",best)
     x = example()
-    print(check(x))
-    for r, n, count in [(1,38,144), (2,201,948)]:
+    for d,best in [(x,8),(sandwich(),28),(sandwich(True),32)]:
+        result = check(d)
+        need(result["valid"] and result["fcc_max"] == best and result["margin"] == 1,
+             "positive excess regression")
+        print(result)
+    p = pentagon()
+    tie = check(p)
+    need(tie["geometry_valid"] and tie["contacts"] == tie["fcc_max"] == 15
+         and not tie["valid"], "pentagonal bipyramid must tie")
+    print(tie)
+    zero = dict(kind="free",contacts=0,gram=x["gram"],
+                points=[[2*i,0,0] for i in range(7)])
+    need(not check(zero)["valid"], "zero contacts accepted")
+    for r,n,count in [(1,38,144),(2,201,948)]:
         points = [[a+r,b,c] for a,b,c in product(range(-2*r,2*r+1), repeat=3)
                   if (a+b+c-r)%2 == 0 and abs(a)+abs(b)+abs(c) <= 3*r]
         need(len(points) == n, "Theorem 6 size")
-        print(check({"kind":"fcc","points":points,"contacts":count}))
-    bad = [dict(x, contacts=10), dict(x, gram=[[1,0,0],[0,1,0],[0,0,-1]]),
-           dict(x, gram=[[1,"1/2",0], ["1/2",1,0], [0,0,"666666666666666666/1000000000000000000"]]),
-           dict(x, contacts=True),
+        result = check({"kind":"fcc","points":points,"contacts":count})
+        deficit = 6*n-result["fcc_upper_bound"]
+        need(2*(deficit-1)**6 < 6**6*n**4 <= 2*deficit**6, "integer bound")
+        need(not result["valid"] and result["geometry_valid"], "FCC regression")
+        print(result)
+    bad_pole = pentagon()
+    bad_pole["points"][-1][-1] = "-999999999999999999/1000000000000000000"
+    bad = [dict(x,contacts=10), dict(x,gram=[[1,0,0],[0,1,0],[0,0,-1]]),
+           dict(x,gram=[[1,"1/2",0],["1/2",1,0],[0,0,"666666666666666666/1000000000000000000"]]),
+           dict(x,contacts=True), bad_pole, dict(p,bracket=[0,3]),
+           dict(p,bracket=[3,4]), dict(p,contacts=16), dict(p,control=True),
            {"kind":"fcc","points":[[0,0,0],[1,0,0]],"contacts":0},
            {"kind":"fcc","points":[[0,0,0],[0,0,0]],"contacts":0}]
     for d in bad:
         try:
             check(d)
-        except ValueError as e:
-            print("rejected", e)
+        except ValueError as exc:
+            print("rejected",exc)
         else:
-            raise AssertionError("invalid witness accepted")
+            raise AssertionError("invalid geometry accepted")
 
 
 def main():
-    if len(sys.argv) != 2:
-        raise ValueError("usage: python3 verify.py FILE.json | --self-test | --example")
-    arg = sys.argv[1]
-    if arg == "--self-test":
-        test()
-    elif arg == "--example":
-        print(json.dumps(example(), indent=2))
-    else:
-        with open(arg, "rb") as f:
+    diagnostic = len(sys.argv) == 3 and sys.argv[1] == "--geometry"
+    try:
+        need(len(sys.argv) == 2 or diagnostic,
+             "usage: verify.py [--geometry] FILE.json | --example | --example-11 | --pentagon | --self-test")
+        arg = sys.argv[-1]
+        if not diagnostic and arg == "--self-test":
+            test()
+            return
+        samples = {"--example":example, "--example-11":sandwich, "--pentagon":pentagon}
+        if not diagnostic and arg in samples:
+            print(json.dumps(samples[arg](),indent=2))
+            return
+        with open(arg,"rb") as f:
             raw = f.read(1_048_577)
         need(len(raw) <= 1_048_576, "file exceeds 1 MiB")
-        doc = json.loads(raw.decode("utf-8"), object_pairs_hook=obj,
-                         parse_float=reject, parse_constant=reject)
-        print(json.dumps(check(doc), sort_keys=True))
+        doc = json.loads(raw.decode("utf-8"),object_pairs_hook=obj,
+                         parse_float=reject,parse_constant=reject)
+        result = geometry(doc) if diagnostic else check(doc)
+    except (ValueError, KeyError, OSError, TypeError, ArithmeticError,
+            RecursionError, IndexError) as exc:
+        result = {"geometry_valid":False,"reason":str(exc)[:200]}
+        if not diagnostic:
+            result["valid"] = False
+    print(json.dumps(result,sort_keys=True))
+    if not result["geometry_valid" if diagnostic else "valid"]:
+        sys.exit(1)
 
 
 if __name__ == "__main__":
-    try:
-        main()
-    except (ValueError, KeyError, OSError, TypeError, ArithmeticError,
-            RecursionError, IndexError) as exc:
-        print(json.dumps({"valid": False, "reason": str(exc)[:200]}))
-        sys.exit(1)
+    main()
 
-# Public verification notes for PC-90112
+# Original submission notes for PC-90112. The revised scope is given above.
 #
 # Qingyun Qian, The Hong Kong University of Science and Technology (Guangzhou)
 #
@@ -261,3 +492,13 @@ if __name__ == "__main__":
 # rejected invalid bounded integer
 # rejected bad parity or duplicate
 # rejected bad parity or duplicate
+
+# Revision for review #1396 on 2026-12-16.
+# Replayed the seven-site zero-contact false positive in the original CLI.
+# Added exact algebraic distances, the reflection search and the integer
+# Theorem 4 comparison. Separated --geometry from strict certification.
+# On the regular pentagonal bipyramid --geometry gives 15 contacts.
+# Standard verification rejects the tie with 15 FCC contacts, exit 1.
+# A second computation extending all 52835 translation classes at six
+# sites gives the same maximum 15. Free examples at 11 and 12 give 29
+# and 33 against 28 and 32. Tested 36 CLI cases in normal and -O modes.
