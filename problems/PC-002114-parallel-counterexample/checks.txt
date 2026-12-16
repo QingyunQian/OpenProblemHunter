@@ -1,0 +1,5 @@
+One-use encoder, Schmidt weights, orthogonal supports and correction passed.
+Matrix units verified: 16
+Mismatches after a wrong sign in the identity branch: 2
+Matrix units verified: 256
+Mismatches after omitting the controlled phase ab: 2

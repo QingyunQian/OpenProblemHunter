@@ -1,0 +1,2 @@
+Hz 306x612 rank=305 SHA256=862edde5942a2d6e79cd33cb7a26c4371e18b539b46be39ef6517e053b3b6c6d
+PASS exact 41-edge Z control with free mask 23 and designated sources 8 and 9.

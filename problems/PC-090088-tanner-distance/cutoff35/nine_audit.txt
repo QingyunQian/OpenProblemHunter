@@ -1,0 +1,4 @@
+Covered 185640 pair-marked six-sets, 136136 marked seven-sets and 24310 eight-sets.
+X 35 9 L 140 9 3284399 14349467 0 0 413506080 6911799552
+Z 35 9 L 140 9 10965671 74668345 0 0 413506080 6911799552
+Nine-source placements, local counts, dimensions and transcript totals passed.

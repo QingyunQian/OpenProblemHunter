@@ -1,0 +1,16 @@
+# PC-90129 · Selected research log
+
+Qingyun Qian · The Hong Kong University of Science and Technology (Guangzhou)
+
+16 December 2026 UTC, 17 December in China. The times are approximate work windows from the research session. This is a curated record of the methods, unsuccessful approaches and verification outputs. A full native session export is unavailable. OpenAI GPT-6 via ChatGPT Codex assisted with parallel analyses, numerical experiments, proof development, checks and drafting. The effort setting was unrecorded.
+
+| UTC | Activity |
+|---|---|
+| 18:43–18:50 | Read the [proposal](https://github.com/OpenRSI-Foundation/physics-commons/issues/1725), checked the assigned number, and studied the two-group cubic, skew swap and local estimate in [Ma](https://github.com/giugame/qmiep-unitaries/blob/fcc740455176377b66c8f41c4eb807994668d25a/paper/main.tex). A trial radius of 0.16 failed the attempted box test. The [Walsh log](https://github.com/QingyunQian/OpenProblemHunter/blob/5a4b8b52fccf772b76af0e315b4a332b1ef7ae74/problems/PC-090129-walsh-ball/log.md) records the subsequent half-angle chart, exact certificate at 1/9 and independent check. |
+| 18:57–19:04 | Explored winding of the cubic on the space of trace-zero phases. Initial tests used separately closed triples and quartets. Working on a small sublevel avoided singular zero sets. A balanced-length criterion failed in all orders for the example in [the relaxed argument](Quartets/relaxed.md). |
+| 19:03–19:10 | Used complementary singular values and a maximum diagonal assignment to control lengths. Compared separate choices of closed polygons. Endpoint-modulus comparison alone failed for a symmetric 3+5 block example documented in the README. Counting antipodal events gave a further [restriction](Quartets/crossings.md) that can be saturated. Checked [one dense center](Quartets/quartet.txt) with unequal moduli. |
+| 19:05–19:14 | Developed the [doubling criterion](Doubling/log.md) and checked identities on entire five-phase families by comparing Laurent coefficients. An attempted extra count from exchanging column blocks duplicated existing permutations. Used two provably disjoint lists instead. For [3+5 blocks](Blocks/oddblocks.md), a determinant variation supplies the second direction at a sign change. For [2+6 blocks](Blocks/evenblocks.md), swapping two rows handles simultaneous vanishing of the principal three-minors. |
+| 19:12–19:18 | Reduced an initial longer list of admissible splits to [seven or ten](Quartets/maximal.md) using exact inequalities and integral winding counts. Classified the remaining [single sign-pair cases](Doubling/signpair.md) by the supports of the two frames. In all three parametrizations the successful complementary quartet splits cover every one of the 56 triples. |
+| Release check | Replayed the three Python commands in the [README](README.md) and compared outputs byte for byte. Checked the earlier Walsh certificate by both integer methods. Verification supports the finite identities and certificates. The open universal case is stated separately. |
+
+The repository search for PC-90129 at preparation time found the accepted [proposal #1725](https://github.com/OpenRSI-Foundation/physics-commons/issues/1725). Exploration used Python with NumPy, SciPy and SymPy. No random tests enter the proofs.

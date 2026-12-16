@@ -1,0 +1,30 @@
+0 0123 4567 two zeros
+0 0127 3456 equal energy
+0 0145 2367 two zeros
+0 0167 2345 equal energy
+0 0246 1357 two zeros
+0 0257 1346 two zeros
+0 0347 1256 two zeros
+0 0356 1247 two zeros
+Triples covered 56
+1 0123 4567 equal energy
+1 0126 3457 equal energy
+1 0137 2456 two zeros
+1 0145 2367 two zeros
+1 0167 2345 equal energy
+1 0235 1467 equal energy
+1 0247 1356 two zeros
+1 0256 1347 equal energy
+1 0346 1257 two zeros
+1 0357 1246 equal energy
+1 0567 1234 equal energy
+Triples covered 56
+2 0123 4567 equal energy
+2 0145 2367 two zeros
+2 0156 2347 equal energy
+2 0167 2345 two zeros
+2 0246 1357 two zeros
+2 0257 1346 two zeros
+2 0347 1256 two zeros
+2 0356 1247 two zeros
+Triples covered 56

@@ -1,0 +1,22 @@
+# PC-90088 · Development record for the supplementary check
+
+Qingyun Qian · The Hong Kong University of Science and Technology (Guangzhou) · 17 December 2026, China time.
+
+OpenAI GPT-6 in ChatGPT Codex with parallel agents assisted in analysis, C++ and Python implementation, computation, auditing and writing. Exact effort settings were not recorded. This is a selected record of the work. A complete native session export is unavailable.
+
+## Starting point and scope
+
+The fixed instance comes from [#1164](https://github.com/OpenRSI-Foundation/physics-commons/issues/1164). The earlier [#1742](https://github.com/OpenRSI-Foundation/physics-commons/issues/1742) materials include the [cutoff-30 calculation](https://github.com/QingyunQian/OpenProblemHunter/tree/6ffa05b0a2493d37f352c08a9a1fbec950a56694/problems/PC-090088-tanner-distance) and the [cutoff-33 calculation](https://github.com/QingyunQian/OpenProblemHunter/tree/069d926b9de799c8f450e1f659bed02465137237/problems/PC-090088-tanner-distance/cutoff33). The unrestricted-target four-free-source idea for small supports credits [DelicateNorman's PC-90087 work](https://github.com/OpenRSI-Foundation/physics-commons/issues/1717). See [NOTICE](NOTICE) for the code ancestry.
+
+Xinglang Zhang and Zhiqing Cui had already reported the exact distance 40 in [#1757](https://github.com/OpenRSI-Foundation/physics-commons/issues/1757) before this extension. Their [proof](https://github.com/DelicateNorman/pc-90088/blob/669199deccedcf5c9cceb9346b844e13f895d2e0/proof.md) cites the earlier exclusion through 30. This package supplies a supplementary check through 35, with no claim to priority or to testing their exclusion of weights 36–39. Both methods share earlier endpoint ideas. Here we always use the left endpoints as sources, including for Z.
+
+## Changes and checks
+
+1. Reconstructed the graph from the original numerical parameters. Matrices, graph and GH-146 support are checked offline. DistQLDPC supplies the first Z witness. [check_pair.py](check_pair.py) also checks the second support from #1757. All 34 translates have the same nonzero tag class. Direct elimination recovers the 76-bit difference as an XOR of specified stabilizer rows, recorded in [result.txt](result.txt).
+2. Extended the one-to-eight-source searches first to 34, then 35. At 35 added all 15,840 degree-seven words per site to the direct test. Precomputing the projected values of each byte makes the larger list tractable. A sorted triple schedule removes repeated placements at seven sites. The eight-source test includes the marked quintet and quartet. See [coverage](small.md), [one-to-seven records](small.trace) and [eight-source records](eight.trace).
+3. For nine sites the exterior matching code separates hash chains by corrected logical tag. A 79-mask cover handles pair-marked six-sets. Additional designations handle seven and eight high-degree sites. The [audit](nine_audit.txt) records the coverage counts. A [positive test](nine_control.txt) recovers a specific weight-41 logical in a temporary instrumented copy of the code.
+4. For ten sites the [earlier four-free-site computation](ten.md) covers the case of up to four degrees above three, using both output weight columns. The [new five-even-site computation](ten35.md) covers the one remaining degree profile. Its separate [positive tests](ten_five_positive.txt) return 171 X and 78 Z hits with modified tags. These data serve only as controls.
+5. For eleven sites expanded the previous single-mark schedule to 31 five-site masks with two marks and two modes per mask. The [audit](eleven.py) checks all 680,680 placements of pairs of marks in eleven-sets. Direct column elimination checks the kernel dimensions for the [124 systems](eleven.trace).
+6. Runs used GNU g++ 14.2.0 in C++20 mode with optimization, native instructions and OpenMP on Linux. Python 3.12.16 checked the schedules, ranks and records. The six stages produced 986 records per sector. Across all systems there were 7,463,312,674 X and 8,914,763,043 Z affine assignments with multiplicity, and zero qualifying hits through weight 35. [Combined counts](totals.txt).
+
+The assembled directory was checked against the frozen graph using the record audits and both compiled controls. The archived records come from the individual exhaustive branch runs. We did not repeat the full combined calculation after packaging. The full mode of [run.sh](run.sh) provides that replay.

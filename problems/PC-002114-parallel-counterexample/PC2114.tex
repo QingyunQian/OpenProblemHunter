@@ -1,0 +1,227 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs,fancyhdr,mathpazo,microtype}
+\usepackage{color}
+\definecolor{ink}{rgb}{0.04,0.21,0.32}
+\definecolor{teal}{rgb}{0.00,0.38,0.36}
+\newcommand{\capline}[1]{{\sffamily\small\bfseries\color{teal}#1}}
+\newcommand{\topic}[1]{\par\vspace{3pt}\noindent{\color{ink}\large\bfseries #1}\par\nobreak}
+\newcommand{\parthead}[2]{\noindent{\sffamily\bfseries\color{teal}#1}\par\smallskip{\color{ink}\LARGE\bfseries #2\par}\medskip}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\N}{\mathcal N}
+\newcommand{\E}{E_{\rm F}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\I}{\mathbb I}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\bits}{\{0,1\}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\renewcommand{\arraystretch}{1.2}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{ink}QUANTUM INFORMATION \quad / \quad PC-2114}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize Q. Qian \quad / \quad 17 December 2026}
+\fancyfoot[R]{\sffamily\footnotesize Exact one-round NLQC \qquad \thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\raggedbottom
+\begin{document}
+{\color{ink}\huge\bfseries Two uses cost one Bell pair\par}
+{\color{ink}\Large Failure of exact parallel repetition for general channels\par}
+\medskip
+\textbf{Qingyun Qian} \quad {\small The Hong Kong University of Science and Technology (Guangzhou)}
+
+\medskip
+\capline{MAIN RESULT}
+
+Consider the following bipartite channel $\N$ with one input and one output qubit per party. Bob measures his input in the computational basis to obtain a switch $y$. If $y=0$, Alice keeps her qubit undisturbed. If $y=1$, Bob receives its computational-basis measurement outcome. The unused output is always reset to $\ket{0}$ and the switch is discarded. Concretely, from $AB$ to $CD$ the Kraus operators are
+\[
+ K_0=\sum_{i=0}^1\ket{i,0}\bra{i,0},\qquad
+ K_{1,i}=\ket{0,i}\bra{i,1}\quad (i=0,1).
+\]
+Their adjoint products sum to the identity. Alice owns $A,C$ and Bob owns $B,D$.
+
+Write $C_n$ for the infimum of the entanglement of formation of a resource permitting exact one-round non-local quantum computation (NLQC) of $\N^{\otimes n}$. All logarithms are base two. With $h_2$ the binary entropy, we prove
+\[
+\boxed{\displaystyle C_1=h_2(2-\sqrt 2)=0.9786600843\ldots,\qquad C_{2m}=m\quad(m\ge1).}
+\]
+In particular $C_2=1<2C_1$. The implication in PC-2114 fails already for $n=2$ and the rational single-use lower bound $\lambda=3/4$. Indeed $1/2<2-\sqrt 2<5/8$ and the chord bound $h_2(t)\ge 2(1-t)$ on $[1/2,1]$ gives $C_1>3/4$. Two copies would require at least $3/2$ ebits under that implication. A single Bell pair suffices.
+
+\topic{What makes the saving possible?}
+In a single use the outgoing message must hide Alice's basis label, because one switch setting returns her full quantum state. Together with Bob's resource the same message must reveal that label perfectly in the other setting. This constrains the largest Schmidt weight of every pure component of the resource. With two uses, two labels can share the two complementary Pauli coordinates of one Bell state. When only one coordinate is read, a local phase correction restores the other input coherently.
+
+\topic{Model and scope}
+The parties share an input-independent state $\omega_{LR}$, encode locally, exchange quantum messages simultaneously, and decode locally [1]. Local dimensions are finite and unrestricted. Equality is required on all input matrices. Joint operations across repetitions are allowed. The cost $\E$ is the infimum over finite pure-state decompositions of the average entropy of a reduced state. The example is a nonunitary channel. The controllable-correlation bound for unitaries [2] and the Choi bound [3] remain valid. Sections 5--6 give a sufficient condition for linear repetition and a quantitative noisy-channel guarantee.
+\newpage
+
+\parthead{01 \quad / \quad CONVERSE}{The single-use obstruction}
+Fix any implementation and any positive-weight pure component $\ket{\psi}_{LR}$ in any ensemble of its resource. Write $M$ for Alice's outgoing message. On input $\ket{i}_A$ let $\sigma_i$ be the state on $M R$ immediately after Alice's encoding and before Bob acts. The following facts hold on this component even though component protocols need not in general implement the target channel.
+
+\textbf{Both marginals agree.} The $R$ marginal is unchanged by Alice's channel. To compare the $M$ marginals, set $y=0$ and entangle $A$ maximally with an external reference $Q$. The final $QC$ state is pure and maximally entangled. Each component must give this same pure state by positivity. Perform Alice's decoding before Bob's decoding. At that point $QC$ is already pure, so $QM$ is a product. Bob's encoding and Alice's decoding act away from $QM$, and hence leave its reduced state unchanged. Taking diagonal $Q$ blocks before those operations gives the same marginal $\mu_M$ for both $\sigma_i$.
+
+\textbf{The supports are orthogonal.} On setting $y=1$ Bob recovers $i$ with certainty for each input $\ket i$. A deterministic outcome of a mixture is deterministic on every positive-weight component. Bob's encoding with this fixed switch, tracing out his outgoing message, followed by his decoding with $M$, gives a single channel on $MR$ distinguishing $\sigma_0$ from $\sigma_1$ perfectly. Alice's final local operation cannot change his marginal. Thus $\sqrt{\sigma_0}\sqrt{\sigma_1}=0$.
+
+\topic{A sharp bound from these two facts}
+Let $p$ be the largest eigenvalue of the common $R$ marginal, with unit eigenvector $v$. Put $q=1-p$, $P=I_M\otimes\ket v\bra v$ and
+\[
+ K_i=(I_M\otimes\bra v)\sqrt{\sigma_i},\quad L_i=(I-P)\sqrt{\sigma_i},\quad
+ A_i=K_iK_i^\dagger,\quad B_i=\tr_R L_iL_i^\dagger .
+\]
+Then $A_i+B_i=\mu$, with traces $p,q$ respectively, and $K_0^\dagger K_1=-L_0^\dagger L_1$. Write $d=\tfrac12\norm{A_0-A_1}_1=\tfrac12\norm{B_0-B_1}_1$. We claim
+\[
+ p-d\ \le\ \norm{K_0^\dagger K_1}_1=\norm{L_0^\dagger L_1}_1\ \le\ \sqrt{q^2-d^2} . \tag{1}
+\]
+For the first inequality put $X=\sqrt{A_0}$, $Y=\sqrt{A_1}$ and $\Delta=X-Y$. Trace duality and $X^2-Y^2=X\Delta+\Delta Y$ give
+\[
+ 2d\ge\tr\bigl[\operatorname{sgn}(\Delta)(X^2-Y^2)\bigr]
+ =\tr |\Delta|(X+Y)\ge\tr\Delta^2=2p-2\tr XY .
+\]
+The last inequality follows on each eigenvector of $\Delta$ because the expectation of $X+Y$ dominates the absolute expectation of $X-Y$. Polar decomposition gives $\norm{K_0^\dagger K_1}_1=\norm{XY}_1\ge\tr XY$. The partial isometries preserve the nonzero singular values on the two supports.
+\newpage
+\parthead{02 \quad / \quad SHARPNESS}{An optimal single-use protocol}
+To finish (1), let $E$ project onto the positive spectrum of $B_0-B_1$. Put $t_i=\tr EB_i$, so $t_0-t_1=d$. Split $L_0^\dagger L_1$ using $E\otimes I_R$ and its complement. The triangle inequality and $\norm{S^\dagger T}_1\le\norm S_2\norm T_2$ for the Hilbert--Schmidt norm give
+\[
+ \norm{L_0^\dagger L_1}_1
+ \le \sqrt{t_0t_1}+\sqrt{(q-t_0)(q-t_1)}
+ \le \sqrt{q^2-d^2}.
+\]
+After squaring, the slack in the second inequality is
+$(\sqrt{t_0(q-t_0)}-\sqrt{t_1(q-t_1)})^2$.
+Thus $p\le d+\sqrt{q^2-d^2}\le\sqrt 2 q$, i.e.\ $p\le 2-\sqrt 2$. The probability vector $(2-\sqrt2,\sqrt2-1,0,\ldots)$ majorizes this component's Schmidt probabilities. Entropy is Schur concave, so every component costs at least $h_2(2-\sqrt2)$. Averaging and taking the infimum over decompositions proves the lower bound for mixed resources too.
+
+\topic{Attainment with a qutrit message}
+Set $r=\sqrt2-1$, $p_*=1-r$, $u=\sqrt{2r}$ and $D_*=2+2r$. Then $u^2+r^2=1$, $D_*p_*=2u^2$ and $D_*r=1+r^2$. Share $\sqrt{p_*}\ket{00}_{LR}+\sqrt r\ket{11}_{LR}$. Alice retains her input and uses its basis label $i$ coherently to control an isometry from $L$ to a qubit $X$ and a qutrit $M$. With $x,y',z$ orthonormal vectors in $M$, set $x_0=x$, $x_1=y'$, $f_0=rx+y'$, $f_1=x+ry'$. Use
+\[
+ \ket{0}_L\mapsto\frac{\ket{0}_X x_i+\ket{1}_X z}{\sqrt 2},
+ \qquad
+ \ket{1}_L\mapsto\frac{(-1)^i\ket{1}_X f_i}{\sqrt{1+r^2}} .
+\]
+These images are orthonormal. Alice sends $M$. Bob simultaneously sends his measured switch $y$, returning $R$ for $y=0$ and keeping it otherwise. Padding fixes message dimensions.
+
+Writing $a=\ket{00}_{XR}$, $b=\ket{10}_{XR}$, $c=\ket{11}_{XR}$, the two encoded states, apart from Alice's retained input, are
+\[
+ \sqrt{D_*}\Psi_0=u a x+u b z+c f_0,\qquad
+ \sqrt{D_*}\Psi_1=u a y'+u b z-c f_1 .
+\]
+For $y=0$, Alice applies the orthogonal map $Oa=-ra+uc$, $Oc=-ua-rc$ on $XR$, fixing the remaining basis vectors, only when $i=1$. Since $(O\otimes I)\Psi_1=\Psi_0$, no residual register retains any information about her input. Alice returns it unchanged.
+
+For $y=1$ the two $RM$ supports are spanned respectively by the pairs
+\[
+ \{\ket0 x,\ u\ket0 z+\ket1 f_0\},\qquad
+ \{\ket0 y',\ u\ket0 z-\ket1 f_1\}.
+\]
+They are orthogonal since $u^2=2r$. Bob measures the projector onto the first space and its complement. Alice discards the retained label and ancilla, removing the off-diagonal terms. Resetting the unused output gives exactly the required channel.
+\newpage
+
+\parthead{03 \quad / \quad JOINT PROTOCOL}{Two switches share one Bell pair}
+The shared state is $\ket\Phi_{LR}=2^{-1/2}\sum_{j=0}^1\ket{j,j}$. With her two inputs retained as coherent controls $a,b$, Alice applies the Pauli $U_{ab}=X^a Z^b$ to $L$ and sends $L$ to Bob. The resulting state on this branch is
+\[
+ \ket{\Phi_{ab}}=2^{-1/2}\sum_{j=0}^1(-1)^{bj}\ket{j\oplus a}_L\ket j_R .
+\]
+Bob measures both switches $y_1,y_2$. His simultaneous outgoing message includes their values. His treatment of $R$ depends only on these values. All the following measurements on $L$ occur after he receives it. Use dummy registers to keep dimensions fixed.
+
+\topic{Both inputs retained \quad $\boldsymbol{00}$}
+Bob sends $R$ to Alice. Alice applies $U_{ab}$ to $R$ controlled by her retained pair. For every label, $(U_{ab}\otimes U_{ab})\ket\Phi=\ket\Phi$ since $U_{ab}$ is real orthogonal. Alice keeps both inputs coherently.
+
+\topic{Both inputs measured \quad $\boldsymbol{11}$}
+Bob keeps $R$ and performs the Bell measurement on $LR$. Its four orthogonal labels give $(a,b)$ exactly. Alice discards both input registers.
+
+\topic{First measured, second retained \quad $\boldsymbol{10}$}
+Bob measures $R$ in the computational basis, sends the result $s$ and retains a copy. Alice multiplies the branch by $(-1)^{bs}$ before discarding $a$. This cancels the only phase. Bob measures $L$ in the same basis and obtains $s\oplus a$, hence learns $a$. The uniform $s$ and all discarded data are independent of $b$ for fixed $a$.
+
+\topic{First retained, second measured \quad $\boldsymbol{01}$}
+Define $\ket{\widetilde s}=2^{-1/2}\sum_j(-1)^{js}\ket j$. Expanding in this basis gives
+\[
+ \ket{\Phi_{ab}}=2^{-1/2}\sum_s (-1)^{a(s\oplus b)}
+        \ket{\widetilde{s\oplus b}}_L\ket{\widetilde s}_R.
+\]
+Bob measures $R$ in this basis, sends $s$ and retains a copy. Measuring $L$ in the same basis gives $s\oplus b$. Alice applies the phase $(-1)^{a(s\oplus b)}$ while she still holds both inputs, then discards $b$. Dropping the term $ab$ would corrupt a surviving coherence.
+
+\topic{Equality on arbitrary inputs}
+Bob's initial measurement removes all cross terms between different switch strings. Within a fixed string, tracing out Alice's measured input labels removes exactly the terms on which these labels differ. For fixed measured labels the residual state after corrections is independent of the retained labels. Thus every surviving off-diagonal matrix unit is transmitted with coefficient one. Setting unused outputs to $\ket0$ yields $\N^{\otimes2}$, including on inputs entangled with any reference.
+\newpage
+\parthead{04 \quad / \quad SCALING}{The exact regularized cost}
+For $n$ uses let $D=2^n$. Apply the two extremal switch settings, all zero and all one, to the same protocol for $n$ copies. Exactly as in Section 1, for each pure resource component there are $D$ states $\sigma_i$ on $MR$ indexed by all $n$-bit strings. Their supports are pairwise orthogonal and they have common marginals $\mu_M,\rho_R$. No factorization of either message or resource is required.
+
+Let $v$ be a top eigenvector of $\rho_R$, of eigenvalue $p$. Set $P=I_M\otimes\ket v\bra v$, $\tau=\mu_M\otimes\ket v\bra v$ and let $P_i$ be the support projector of $\sigma_i$. Since the $v$-block is a positive summand of the partial trace, $P\sigma_iP\le\tau$. By Hilbert--Schmidt Cauchy--Schwarz,
+\[
+ \tr(P_i\tau)\ \ge\ \norm{P_iP\sqrt{\sigma_i}}_2^2\
+ \ge\ |\tr(\sqrt{\sigma_i} P_iP\sqrt{\sigma_i})|^2=p^2 .
+\]
+Here $\norm{\sqrt{\sigma_i}}_2=1$ and $P_i\sqrt{\sigma_i}=\sqrt{\sigma_i}$. Summation gives $Dp^2\le1$. Every component has entropy at least $-\log_2 p\ge n/2$, hence $C_n\ge n/2$. Pairing uses as in Section 3, with Section 2 for a leftover input, gives
+\[
+ \frac n2\le C_n\le \lfloor n/2\rfloor+(n\bmod 2)\,h_2(2-\sqrt2),
+ \qquad \lim_{n\to\infty}C_n/n=\tfrac12 .
+\]
+For odd $n$, set $a=2^{-n/2}$ and $k=\lfloor1/a\rfloor$. The vector with $k$ entries $a$ and remainder $1-ka$ majorizes every allowed spectrum. Its entropy strictly exceeds $n/2$ since $0<1-ka<a$. This gives a strict finite-size lower bound. The exact odd costs for $n\ge3$ remain undetermined.
+
+\topic{Which single-use bounds do repeat?}
+For this channel, precisely the nonnegative bounds $\lambda\le1/2$ hold at rate $\lambda$ for every $n$. Sufficiency follows from the preceding argument, and $n=2$ gives necessity. More generally, for a channel with finite exact single-use cost, tensoring protocols and pure-state ensembles makes the costs subadditive. The largest universally repeatable coefficient is $\inf_n C_n/n=\lim_n C_n/n$. The example separates this coefficient from $C_1$. The next section gives a directly testable sufficient condition that does not require computing the regularized cost.
+
+\topic{Reproduction and scope}
+The accompanying scripts check the single-use encoder, support measurement and correction on all 16 input matrix units with exact algebraic arithmetic. They also check all 256 matrix units of the two-use protocol using integer amplitudes with rational normalization of their products. Each deliberately incorrect correction fails on two units. These tests support the constructions. The converses are analytic arguments and have not been formalized in Lean.
+\newpage
+
+\parthead{05 \quad / \quad A POSITIVE RESULT}{Lower bounds that survive joint processing}
+Let $\mathcal T:AB\to CD$ be arbitrary. Alice holds $A,C$. Use the following two product probes across the parties, retaining all reference registers outside the implementation.
+\begin{itemize}
+\item On $\rho_{QA}\otimes\beta^1_{BV}$ measure $a=I(Q:CV)_1$ at the output.
+\item On $\alpha_{QAE}\otimes\beta^2_{BF}$ measure $b=I(Q:DEF)_2$. Here $\alpha$ purifies $\rho_{QA}$, and $\beta^2$ is any pure state. The two Bob inputs may differ.
+\end{itemize}
+For every such pair and every exact joint implementation of $\mathcal T^{\otimes n}$,
+\[
+ \boxed{\displaystyle \E(L:R)_\omega\ \ge\ \frac n2 [a+b-2S(Q)]_+ .} \tag{2}
+\]
+Here $[x]_+=\max(0,x)$ and $I$ denotes quantum mutual information. For the switch example take a Bell input $QA$ and switch settings 0 and 1. Then $a=2$, $b=1$, so (2) already gives the sharp asymptotic rate.
+
+\topic{Proof for a single exchange}
+First consider a pure resource with entropy $s=S(L)$. Let $X,M$ be Alice's retained and sent systems, $Y,T$ Bob's retained and sent systems. The post-encoding marginal $QX$ is the same in both experiments, by locality and the common $QA$ input. For probe 1, data processing and the chain rule give
+\begin{align*}
+ a&\le I(Q:XTV)_1=I(Q:X)+I(Q:TV\mid X)_1\\
+  &\le I(Q:X)+I(QX:TV)_1\\
+  &\le I(Q:X)+I(QAL:BRV)_1=I(Q:X)+2s .
+\end{align*}
+The last equality uses the product input and independent resource. Probe 2 gives $b\le I(Q:YMEF)_2$. Since $X$ and $YMEF$ are disjoint in the second experiment,
+\[
+ I(Q:X)+I(Q:YMEF)_2\le2S(Q).
+\]
+Indeed, purifying with $W$ gives $S(Q\mid X)=-S(Q\mid YMEFW)\ge-S(Q\mid YMEF)$ by strong subadditivity. Adding proves the bound.
+
+For a pure-state ensemble of a mixed resource, attach the component label $J$ to the output of each experiment. The $Q$ marginal is independent of $J$. Thus $I(Q:Z)\le I(Q:ZJ)=\sum_j p_j I(Q:Z)_j$ for either measured register $Z$. Apply the component inequalities and take the infimum. This proof uses the actual output on each component and requires exactness only for the mixture.
+
+Finally, use product probes on the aggregate channel. The two mutual informations and $S(Q)$ are additive on the output products, proving (2) regardless of how copies were implemented.
+\newpage
+
+\parthead{06 \quad / \quad NOISE}{A uniform guarantee per copy}
+Let $\mathcal G$ be a unitary channel with a controllable-correlation witness [2]. Write $\lambda_j=I(Q:C)_{\mathcal G,j}$ for a common $\rho_{QA}$ and two Bob inputs, ordered so that $\lambda_1\ge\lambda_2$. Put $d_Q=\dim Q$ and $\delta=\tfrac12\norm{\mathcal T-\mathcal G}_{\diamond}$. For any exact implementation of $n$ independent uses of $\mathcal T$ we have
+\[
+ \boxed{\displaystyle
+ \frac{\E}{n}\ \ge\
+ \left[\frac{\lambda_1-\lambda_2}{2}
+ -2\delta\log_2 d_Q-(1+\delta)h_2\!\left(\frac{\delta}{1+\delta}\right)\right]_+.} \tag{3}
+\]
+To see this, set $V$ trivial in (2) and purify the second Bob input with $F$. For the ideal channel, $a=\lambda_1$ and $b=2S(Q)-\lambda_2$ by purity of $QCDEF$. Including $E$ covers mixed witnesses. The trace distances of the two observed marginals from their ideal values are individually at most $\delta$, in the half-norm convention. The reference entropy is unchanged. Winter's conditional entropy bound [4, Lemma 2] on $S(Q\mid C)$ and $S(Q\mid DEF)$ bounds each mutual information loss by $2\delta\log_2 d_Q+(1+\delta)h_2(\delta/(1+\delta))$. Applying (2) yields (3). The estimate depends only on the single-use error.
+
+\topic{Extensions and comparison}
+With correlated errors on the repeated channel, use the product probes anyway. For either family of measured outputs $Z_i$, the independent references imply
+\[
+ I(Q^n:Z^n)\ge\sum_i I(Q_i:Z_i)
+\]
+by the chain rule and conditioning on extra systems. Hence (3) remains valid when the two relevant single-site marginals at every site obey the stated trace-distance bounds. The modulus of continuity is a guarantee and is not claimed optimal.
+
+When $QA$ and both Bob probes are maximally entangled with their respective references, $E$ is trivial. Identify $V,F$ with the same input reference $K$. In the normalized Choi state, $a+b-2S(Q)=S(CK)+S(DK)-S(QCK)-S(QDK)$, recovering the bound of [3, Theorem 11]. The two-probe formulation allows distinct switches and retains the original unitary witness as $\delta\to0$.
+
+\topic{References and checks}
+{\small\raggedright
+[1] A. May, \emph{Entanglement cost in non-local quantum computation}, arXiv:2605.02840, Sec.\ 9.2.\\
+{}[2] R. Cleve and A. May, \emph{Lower bounds on non-local computation from controllable correlation}, arXiv:2602.00255, Def.\ 14 and Cor.\ 16.\\
+{}[3] A. Hasegawa and A. May, \emph{Scrambling leads to entanglement cost in NLQC}, arXiv:2611.23378, Thm.\ 11.\\
+{}[4] A. Winter, \emph{Tight uniform continuity bounds for quantum entropies}, arXiv:1507.07775, Lemma 2.
+
+\smallskip
+\textit{Research and verification.} OpenAI Codex assisted with derivation, independent checks, programming and writing. The exact arithmetic checks are separate from the analytic proofs. No Lean verdict is claimed.}
+\end{document}

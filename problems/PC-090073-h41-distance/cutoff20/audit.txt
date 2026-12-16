@@ -1,0 +1,11 @@
+Binary rank 123. Free kernel dimensions [(0, 3), (1, 15), (2, 10)]
+Exact weight-20 patterns 166023
+plan20.txt exterior schedules 60380
+Scheduled halves by packed byte length [(0, 3126), (1, 7398), (2, 11664), (3, 11607), (4, 17316), (5, 9014), (6, 4767), (7, 292), (8, 14)]
+Jobs 31 batches 4818 queries 47586955537 insertions 13793233305
+extra20.txt exterior schedules 3537
+Scheduled halves by packed byte length [(0, 45), (1, 200), (2, 609), (3, 1341), (4, 1072), (5, 676), (6, 80)]
+Jobs 3 batches 486 queries 720071174 insertions 216389019
+All parity-admissible profiles of weights 0 through 20 607893
+Records passed 31 matches 20586401 consistent 20586401 solutions 57932568
+Records passed 3 matches 49308 consistent 49308 solutions 49308

@@ -1,0 +1,16 @@
+search.cpp SHA-256 d822e1b6e2a4b1a1953da25454717eaacbe7136a3f6cd09da85f24bcc916fa83
+Reporter threshold 20
+checked 28 free pairs, 6888 singleton labels, 282408 rotated columns and signatures, zero-residue orientations
+free 3,5 query+insert 8+4 shift 25 full hash 831185767 slot collisions 16 consistent 288 completions 1152
+free 4,7 query+insert 7+7 shift 12 full hash 515098224 slot collisions 16 consistent 288 completions 1152
+free 1,4 query+insert 7+7 shift 36 full hash 295481486 slot collisions 16 consistent 288 completions 576
+PASS
+Reporter threshold 24
+checked 28 free pairs, 6888 singleton labels, 282408 rotated columns and signatures, zero-residue orientations
+free 3,5 query+insert 8+4 shift 25 full hash 831185767 slot collisions 16 consistent 288 completions 1152
+recovered 288 times at weight 24, normalized support 15 30 34 35 107 116 144 154 158 162 163 164 209 214 219 228 229 237 241 265 270 284 288 300
+free 4,7 query+insert 7+7 shift 12 full hash 515098224 slot collisions 16 consistent 288 completions 1152
+recovered 288 times at weight 24, normalized support 12 26 41 76 82 97 133 139 158 164 174 181 193 201 206 213 260 265 276 288 300 317 322 326
+free 1,4 query+insert 7+7 shift 36 full hash 295481486 slot collisions 16 consistent 288 completions 576
+recovered 288 times at weight 24, normalized support 65 70 71 81 87 103 108 112 123 132 133 173 175 177 181 191 203 235 237 282 291 292 300 316
+PASS

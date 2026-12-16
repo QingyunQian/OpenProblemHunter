@@ -1,0 +1,19 @@
+Aligned
+1 0246 1357 zero via 02 46 and 13 57
+2 0145 2367 zero via 01 45 and 23 67
+3 0347 1256 zero via 03 47 and 12 56
+4 0123 4567 zero via 01 23 and 45 67
+5 0257 1346 zero via 05 27 and 14 36
+6 0167 2345 zero via 01 67 and 23 45
+7 0356 1247 equal energy, 35 Laurent terms
+Crossed
+1 0246 1357 zero via 02 46 and 13 57
+2 0145 2367 zero via 01 45 and 23 67
+3 0347 1256 zero via 03 47 and 12 56
+4 0123 4567 zero via 01 23 and 45 67
+5 0257 1346 zero via 05 27 and 14 36
+6 0167 2345 zero via 06 17 and 24 35
+7 0356 1247 equal energy, 67 Laurent terms
+All fourteen split tests passed.
+Aligned permutations 2048
+Crossed permutations 2048

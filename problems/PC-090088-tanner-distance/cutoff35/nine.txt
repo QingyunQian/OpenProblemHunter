@@ -1,0 +1,3 @@
+sector bound size src systems max_dim active_matches assignments at_or_below next_weight inserts queries
+X 35 9 L 140 9 3284399 14349467 0 0 413506080 6911799552
+Z 35 9 L 140 9 10965671 74668345 0 0 413506080 6911799552
