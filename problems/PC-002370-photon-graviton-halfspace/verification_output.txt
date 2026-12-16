@@ -1,0 +1,232 @@
+==============================================================================
+PC-002370 EXACT VERIFIER (Pure Python Stdlib, 160-Bit Dyadic Interval Proofs)
+==============================================================================
+
+==============================================================================
+STAGE 1: 4D Einstein-Maxwell EFT Tensor Derivation & EM Duality (Exact IV)
+==============================================================================
+  [PASS] ++-- (g)  | G= +625.0000 a1=  +80000.0 a2=  +80000.0 beta=     +0.0 beta^2=   -26666.67 (all err < 1e-35)
+  [PASS] ++++ (f)  | G=   +0.0000 a1= +134400.0 a2= -134400.0 beta=     -0.0 beta^2= +1600000.00 (all err < 1e-35)
+  [PASS] +++- (h)  | G=   -0.0000 a1=      -0.0 a2=      -0.0 beta= +16800.0 beta^2=       -0.00 (all err < 1e-35)
+  [PASS] xx->xx    | G= +441.0000 a1= +134400.0 a2=      +0.0 beta= +33600.0 beta^2= +1600000.00 (all err < 1e-35)
+  [PASS] yy->yy    | G= +441.0000 a1= +134400.0 a2=      +0.0 beta= -33600.0 beta^2= +1600000.00 (all err < 1e-35)
+  [PASS] xy->xy    | G= +440.0000 a1=   -3200.0 a2= +131200.0 beta=     +0.0 beta^2=  -645333.33 (all err < 1e-35)
+  [PASS] Exact bulk EM duality F -> Ftilde: (F^2)^2 inv, (F Ft)^2 inv, W F F -> -W F F (err=8.83e-44)
+
+==============================================================================
+STAGE 2: DD-Strip Graviton Decomposition & Nonlocal Weyl Formula (First-Principles)
+==============================================================================
+  [PASS] Algebraic TT decoupling: (p1 p1) P_D (p2 p2) = 4.000000000000, (p1 p1) P_N (p2 p2) = 0.00e+00
+  [PASS] TE+TE | G_D=+0.418366 (ref=+0.418368), G_N0=+1.23e-13 | B_D=+0.236734 (ref=+0.236735), B_N0=+4.06e-13 | B2_t=+0.047322 (ref=+0.047322)
+  [PASS] TM+TE | G_D=+0.188376 (ref=+0.188377), G_N0=+1.23e-13 | B_D=+0.000000 (ref=+0.000000), B_N0=+9.67e-23 | B2_t=+0.037042 (ref=+0.037042)
+
+==============================================================================
+STAGE 3: Meromorphic Crossing-Symmetric Polarization Basis (160-bit IV)
+==============================================================================
+  [PASS] Unequal-mass (k1=0, k2=0.3, k3=0.6, k4=0.2) transversality, orthogonality, identical norm, exact 1<->3 crossing (< 1e-40)
+  [PASS] Equal-mass exact identities: B_13/rho^2 = diag(+1,-1), sin(d) exact (< 1e-40), max |s_pole| <= 0.74622 < 1.0
+
+==============================================================================
+STAGE 4: Exact Rational Bernstein Certificates for R^2 and R^4 Transfer PSD
+==============================================================================
+  [PASS] R^2 kernel (1-v)_+^2/(1-b^2 v^2): Q_2 Bernstein all > 0 on [0,3/8] and [3/8,3/4], min = 8651/196608 (0.044001)
+  [PASS] R^4 kernel (1-v)_+^3/(1-b^2 v^2): Q_3 Bernstein all > 0 on [0,3/8] and [3/8,3/4], min = 233537/4718592 (0.049493)
+
+==============================================================================
+STAGE 5: Complete All-ell, All-s >= Lambda^2 Polarization PSD Proof (160-bit IV)
+==============================================================================
+  [PASS] Factor B: (1-q/qm)^2               | Tail x>=16 certified across 61 adaptive (z,mu) cells (max Mc=4.75, Mr=23.20, Ma=69.63, Mb=59.15, min margin=+2.607)
+  [PASS] Factor B: (1-q/qm)^2               | Compact box [0,16]x[0,1]x[0,0.32] certified (1994 boxes, min scaled det lb=+8.769e-02)
+  [PASS] Factor A0: (1-q/qm)^2/(1-tau*q^2)  | Tail x>=24 certified across 127 adaptive (z,mu) cells (max Mc=10.86, Mr=43.52, Ma=86.96, Mb=73.87, min margin=+6.284)
+  [PASS] Factor A0: (1-q/qm)^2/(1-tau*q^2)  | Compact box [0,24]x[0,1]x[0,0.32] certified (6351 boxes, min scaled det lb=+1.974e-02)
+  [PASS] Unnormalized 16x16 dyonic TM{0,2}xTE{1,3} Y0=44.5 (kappa=4.0): Hermitian + strictly PD by Cholesky across s in {1,4,25}, l in {0,1,2,5}
+  [PASS] Unnormalized 16x16 dyonic TM{1,3}xTE{1,3} Y0=58.0 (kappa=4.0): Hermitian + strictly PD by Cholesky across s in {1,4,25}, l in {0,1,2,5}
+
+==============================================================================
+STAGE 6: 160-Bit Interval Certification of All Optimized EFT Allowances
+==============================================================================
+
+  --- Electric (4 alpha_1 - beta/M_Pl^2) & Magnetic (4 alpha_1 + beta/M_Pl^2) Certified Table ---
+  [PASS] E/M eps<=1e-03 | Y0= 10.00 (wf=9.91e-04) | aq in [9.350,9.600] (lam=0.5016) | c_EM in [2.44276, 2.44566] | c_b2=+0.32296 | <q^2>=-0.00251 < 0
+  [PASS] E/M eps<=1e-04 | Y0= 16.00 (wf=9.73e-05) | aq in [11.100,11.350] (lam=0.5204) | c_EM in [6.25169, 6.26096] | c_b2=+0.12221 | <q^2>=-0.00264 < 0
+  [PASS] E/M eps<=1e-05 | Y0= 25.30 (wf=9.95e-06) | aq in [14.050,14.350] (lam=0.5512) | c_EM in [15.62612, 15.65346] | c_b2=+0.04711 | <q^2>=-0.00180 < 0
+  [PASS] E/M eps<=1e-06 | Y0= 40.10 (wf=9.99e-07) | aq in [18.800,19.100] (lam=0.5475) | c_EM in [39.23782, 39.32029] | c_b2=+0.01760 | <q^2>=-0.00120 < 0
+  [PASS] E/M eps<=1e-07 | Y0= 63.60 (wf=9.97e-08) | aq in [26.200,26.800] (lam=0.5248) | c_EM in [98.64651, 98.89765] | c_b2=+0.00658 | <q^2>=-0.00065 < 0
+  [PASS] E/M eps<=1e-08 | Y0=100.80 (wf=9.98e-09) | aq in [38.000,38.800] (lam=0.5350) | c_EM in [247.64812, 248.43592] | c_b2=+0.00247 | <q^2>=-0.00032 < 0
+
+  --- Single-Mode (n=1) All-ell Certified Dyonic (TM_1+TE_1) & Pure F^4 (E+M, alpha=0) ---
+  [PASS] Single-mode TM_1+TE_1 eps<=1e-03 | Y0= 38.0 (wf=9.54e-04) | c_dyon in [6.18562, 6.18917] | c_b2 in [-0.00009, +0.00031]
+  [PASS] Single-mode TM_1+TE_1 eps<=1e-04 | Y0= 81.0 (wf=9.89e-05) | c_dyon in [16.75873, 16.76652] | c_b2 in [-0.00565, -0.00554] < 0 (favorable!)
+  [PASS] Single-mode TM_1+TE_1 eps<=1e-05 | Y0=174.0 (wf=9.99e-06) | c_dyon in [41.59741, 41.61361] | c_b2 in [-0.00619, -0.00614] < 0 (favorable!)
+  [PASS] Single-mode TM_1+TE_1 eps<=1e-06 | Y0=375.0 (wf=9.98e-07) | c_dyon in [97.41955, 97.45348] | c_b2 in [-0.00607, -0.00604] < 0 (favorable!)
+  [PASS] Single-mode E+M avg alpha_1 (a=0) | Y0=40.1 (wf=9.99e-07) | c_alpha1 in [4.70833, 4.74473] (4*alpha1 >= -18.9789)
+
+  --- 2-Mode Optimized Dyonic (alpha_2) & Pure F^4 (alpha_1) Certified Bounds (160-bit IV) ---
+  [PASS] Dyonic TM{0,2}xTE{1,3} (even)   | Y0=44.5 (pc=0.179, wf=9.28e-07) | c_dyon in [4.24638, 4.25165] | c_b2=-0.00643 < 0 (favorable!)
+  [PASS] Dyonic TM{1,3}xTE{1,3} (gapped) | Y0=58.0 (pc=0.188, wf=9.32e-07) | c_dyon in [8.56444, 8.57467] | c_b2=-0.00696 < 0 (favorable!)
+  [PASS] Pure F^4 alpha_1 (E+M avg TE{1,3}) | Y0=28.5 (pc=0.778, wf=9.36e-07) | c_alpha1 in [2.18654, 2.20491] (4*alpha1 >= -8.8196)
+
+==============================================================================
+ALL 6 VERIFICATION STAGES PASSED WITH ZERO ERRORS IN 226.41s!
+==============================================================================
+
+JSON SUMMARY:
+{
+  "electric_magnetic_table": [
+    {
+      "eps_limit": 0.001,
+      "Y0": 10.0,
+      "wall_frac_ub": 0.0009913062324067232,
+      "aq_bracket": [
+        9.35,
+        9.6
+      ],
+      "c_EM_lo": 2.442764426778009,
+      "c_EM_hi": 2.445655568681256,
+      "c_b2_lo": 0.3227926754751541,
+      "c_b2_hi": 0.32313618020019996,
+      "q2_ub": -0.002509310818625617
+    },
+    {
+      "eps_limit": 0.0001,
+      "Y0": 16.0,
+      "wall_frac_ub": 9.728677247397871e-05,
+      "aq_bracket": [
+        11.1,
+        11.35
+      ],
+      "c_EM_lo": 6.251690573684259,
+      "c_EM_hi": 6.260961665253314,
+      "c_b2_lo": 0.12208145535260959,
+      "c_b2_hi": 0.1223363632714439,
+      "q2_ub": -0.002635279182556532
+    },
+    {
+      "eps_limit": 1e-05,
+      "Y0": 25.3,
+      "wall_frac_ub": 9.950309773089156e-06,
+      "aq_bracket": [
+        14.05,
+        14.35
+      ],
+      "c_EM_lo": 15.626120333623085,
+      "c_EM_hi": 15.653463703072227,
+      "c_b2_lo": 0.04703582803425392,
+      "c_b2_hi": 0.047177442467049566,
+      "q2_ub": -0.0018028205218978248
+    },
+    {
+      "eps_limit": 1e-06,
+      "Y0": 40.1,
+      "wall_frac_ub": 9.991644646527545e-07,
+      "aq_bracket": [
+        18.8,
+        19.1
+      ],
+      "c_EM_lo": 39.23782003734635,
+      "c_EM_hi": 39.32028695699647,
+      "c_b2_lo": 0.017555856222373066,
+      "c_b2_hi": 0.01765196298573578,
+      "q2_ub": -0.0011969758568337887
+    },
+    {
+      "eps_limit": 1e-07,
+      "Y0": 63.6,
+      "wall_frac_ub": 9.973280331213098e-08,
+      "aq_bracket": [
+        26.2,
+        26.8
+      ],
+      "c_EM_lo": 98.64650904804452,
+      "c_EM_hi": 98.89765370696517,
+      "c_b2_lo": 0.006547407151399414,
+      "c_b2_hi": 0.006612645116470814,
+      "q2_ub": -0.000650120876138719
+    },
+    {
+      "eps_limit": 1e-08,
+      "Y0": 100.8,
+      "wall_frac_ub": 9.97986507217131e-09,
+      "aq_bracket": [
+        38.0,
+        38.8
+      ],
+      "c_EM_lo": 247.64811528198058,
+      "c_EM_hi": 248.43592265589064,
+      "c_b2_lo": 0.002442539054028495,
+      "c_b2_hi": 0.0024956878862995007,
+      "q2_ub": -0.0003185396768704272
+    }
+  ],
+  "dyonic_single_mode_table": [
+    {
+      "eps_limit": 0.001,
+      "Y0": 38.0,
+      "wall_frac_ub": 0.0009540534041283986,
+      "c_dyon_lo": 6.185616393456151,
+      "c_dyon_hi": 6.189174673656211,
+      "c_b2_lo": -8.9736158988386e-05,
+      "c_b2_hi": 0.0003133548381624191
+    },
+    {
+      "eps_limit": 0.0001,
+      "Y0": 81.0,
+      "wall_frac_ub": 9.8928348731139e-05,
+      "c_dyon_lo": 16.75872731597744,
+      "c_dyon_hi": 16.76652111688228,
+      "c_b2_lo": -0.005646156720313203,
+      "c_b2_hi": -0.005538013588052119
+    },
+    {
+      "eps_limit": 1e-05,
+      "Y0": 174.0,
+      "wall_frac_ub": 9.98935547728618e-06,
+      "c_dyon_lo": 41.597405136768785,
+      "c_dyon_hi": 41.61361201002201,
+      "c_b2_lo": -0.006185007311579097,
+      "c_b2_hi": -0.006141755663558444
+    },
+    {
+      "eps_limit": 1e-06,
+      "Y0": 375.0,
+      "wall_frac_ub": 9.981143183015732e-07,
+      "c_dyon_lo": 97.41955057849509,
+      "c_dyon_hi": 97.45348180635523,
+      "c_b2_lo": -0.006070092810459823,
+      "c_b2_hi": -0.0060408321992023225
+    }
+  ],
+  "dyonic_two_mode_table": [
+    {
+      "label": "TM{0,2}xTE{1,3} (even)",
+      "Y0": 44.5,
+      "pc_ub": 0.17942469811347905,
+      "wall_frac_ub": 9.275895216094225e-07,
+      "c_dyon_lo": 4.246383188245285,
+      "c_dyon_hi": 4.251653847840524,
+      "c_b2_ub": -0.0064324525019368705
+    },
+    {
+      "label": "TM{1,3}xTE{1,3} (gapped)",
+      "Y0": 58.0,
+      "pc_ub": 0.1877689303417714,
+      "wall_frac_ub": 9.322279485273757e-07,
+      "c_dyon_lo": 8.564435156005064,
+      "c_dyon_hi": 8.574668845792512,
+      "c_b2_ub": -0.006960032767459551
+    }
+  ],
+  "pure_alpha1_single_mode": {
+    "Y0": 40.1,
+    "wall_frac_ub": 9.991644646527545e-07,
+    "c_a1_lo": 4.708326000682568,
+    "c_a1_hi": 4.744732918569177
+  },
+  "pure_alpha1_two_mode": {
+    "Y0": 28.5,
+    "wall_frac_ub": 9.363777851516119e-07,
+    "c_a1_lo": 2.1865399640021845,
+    "c_a1_hi": 2.204906670441528
+  },
+  "elapsed_seconds": 226.41
+}
