@@ -1,0 +1,34 @@
+2026-12-16 12:08:18 UTC | Read public catalog statusnew/live.json, PC-90037 (expert).
+12:08:18–12:08:40 UTC | GitHub issue search for PC-90037 returned #1473, #727, #924, #968, #925. No corresponding Verifier issue.
+12:08:40 UTC | Retrieved proposal #727 and #924, #925, #968, #1473 through GitHub. The explicit finite witness route requires two drives, an admissible net and schedule, and common sample bounds.
+12:12:24 UTC | Rechecked proposal #727, "How an answer can be checked".
+12:13:58 UTC | python3 -I verify.py --self-test
+First run: degrees [-1,0], windings [1,0]. Exact squared covering radius in units of pi^2: 5/16 for the 60-sample case, 1/8 for the 48- and 80-sample cases.
+PASS 5 positives, geometric and cosine controls, 14 negatives
+Wed Dec 16 12:14:14 UTC 2026
+$ python3 -I verify.py --self-test
+{'valid': True, 'W': [1, 0], 'degrees': [-1, 0], 'samples': 60, 'radius_squared_pi_units': '5/16'}
+{'valid': True, 'W': [1, 0], 'degrees': [-1, 0], 'samples': 48, 'radius_squared_pi_units': '1/8'}
+{'valid': True, 'W': [1, 0], 'degrees': [-1, 0], 'samples': 80, 'radius_squared_pi_units': '1/8'}
+{'valid': True, 'W': [1, 0], 'degrees': [-1, 0], 'samples': 60, 'radius_squared_pi_units': '5/16'}
+{'valid': True, 'W': [0, 1], 'degrees': [-1, 0], 'samples': 60, 'radius_squared_pi_units': '5/16'}
+reject covering radius
+reject schedule
+reject amplitude
+reject Lipschitz
+reject winding
+reject winding
+reject record mismatch
+reject record mismatch
+reject gap or end time
+reject winding
+reject gap or end time
+reject schedule
+reject zero of interpolant
+reject keys
+PASS 5 positives, geometric and cosine controls, 14 negatives
+$ python3 -I -O verify.py --self-test
+PASS 5 positives, geometric and cosine controls, 14 negatives
+$ python3 -I verify.py --example > example.json && python3 -I -O verify.py example.json
+{"valid": true, "W": [1, 0], "degrees": [-1, 0], "samples": 60, "radius_squared_pi_units": "5/16"}
+Wed Dec 16 12:14:15 UTC 2026
