@@ -1,0 +1,6 @@
+Negative control on line 3, direction reversed, positives 2 (rejected)
+Face 0, leaves 834, relative volume 1
+Face 1, leaves 834, relative volume 1
+Face 2, leaves 3851, relative volume 1
+Face 3, leaves 3851, relative volume 1
+PASS. Rows 10708, leaves 9370, maximum depth 9, positive counts 5 to 5

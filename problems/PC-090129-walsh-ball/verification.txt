@@ -1,0 +1,6 @@
+faces.txt SHA256 181fbfe06eb71ad79554edf0b0e6f7c7c2e13f862804ae88c54e8d899bb0b72c
+positive face 0 by depth {2: 13, 3: 349, 4: 472}
+positive face 1 by depth {2: 13, 3: 349, 4: 472}
+positive face 2 by depth {2: 14, 3: 271, 4: 878, 5: 1131, 6: 738, 7: 527, 8: 260, 9: 32}
+positive face 3 by depth {2: 14, 3: 271, 4: 878, 5: 1131, 6: 738, 7: 527, 8: 260, 9: 32}
+PASS. Leaves 9370 minimum positive inertia 5
