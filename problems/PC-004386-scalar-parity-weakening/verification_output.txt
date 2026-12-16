@@ -1,0 +1,52 @@
+==============================================================================
+STAGE 1: Exact Non-Chiral Ward Space on Generic K_6^(4D) vs Collinear Locus C
+==============================================================================
+  [PASS] 5/5 collinear configs verify Eqs. (31)-(33), (133)-(134), and eps^2 = 4 x1 x2 x3 x4.
+  [PASS] SYM (16-dim Ward space): R-inv nonzero generic = 12/12, on C = 0/12; rank(P|_C) = 1 (kernel dim 15/16).
+  [PASS] SUGRA (256-dim Ward space): Rg-inv nonzero generic = 160/160, on C = 0/160; rank(Pg|_C) = 1 (kernel dim 255/256).
+
+==============================================================================
+STAGE 2: Theorem 1A (Exact No-Go for 4D Superalgebra / SU(4) / SU(8) / CP / SO+(1,9))
+==============================================================================
+  [PASS] O6_SYM (local D^2 F^6, cyclic, full SU(4)_R, exact CP): P != 0 on 5/5 generic configs, P|_C = 0 on 5/5.
+  [PASS] O6_SUGRA (local D^4 R^6, S_6-Bose, full SU(8)_R & S, exact CP): Pg != 0 on 5/5 generic configs, Pg|_C = 0 on 5/5.
+
+==============================================================================
+STAGE 3: Theorem 1B (D >= 11 SO^+(1,10)/SO(7) Uplift, 10D O(1,9) Parity, KLT)
+==============================================================================
+  [PASS] Exact SU(4) ~ Spin(6) polarization check: pol(ab).pol(cd) = 2 eps_{abcd} for all 6 scalars.
+  [PASS] R_6' = diag(1,-1,-1,1,1,-1) has det = -1 (not in SO^+(1,9)), while R_7 = R_6' (+) (-1) has det = +1 in SO(7) subset SO^+(1,10).
+  [PASS] R_7 maps every phi scalar polarization to its exact phibar complement with +1 phase; eps_11 = 0 by rank <= 10 < 11.
+  [PASS] 6-pt KLT double copy preserves scalar parity (P_L = P_R = 0 => Pg = 0) for arbitrary KLT kernels.
+
+==============================================================================
+STAGE 4: Strict Tier Separation (Full > W1 > W2 > W3) & Exact E_4, E_14 Identities
+==============================================================================
+  [PASS] Exact S_6-invariant identities on C verified across 5/5 configs:
+         E_4(s_T)|_C = 16 x1 x2 x3 x4,  E_14(s_ij)|_C = -x1^2 x2^2 x3^2 x4^2 (x1+x2)^2 (x1+x3)^2 (x2+x3)^2.
+  [PASS] Witness 1 (O6_SYM, O6_SUGRA): strictly separates Full (P=0) from W1 (P|_C=0) inside SU(4)/SU(8) CP-even class.
+  [PASS] Witness 2 (W_-^SYM, W_-^SUGRA): cyclic/S_6-Bose, local, CP-odd; P|_C != 0 (fails W1), P^(-)|_C = 0 (passes W2).
+  [PASS] Witness 3 (E_14 W_+^SYM, E_4^2 W_+^SUGRA): cyclic/S_6-Bose, local, CP-even; P^(-)|_C != 0 (fails W2),
+         verified directly on S_1, S_2 (eps != 0, E_14 = 0) and C_0 (p6=p3=-p5, regular P_Wp/eps * O(x3^2) = O(x3^2)).
+
+==============================================================================
+STAGE 5: Tier W3 All-Orders Codimension-6 Reduction Proofs (Exact over Q)
+==============================================================================
+  [PASS] 5A (SUGRA W3): Euler PDE (x2 d2 - x1 d1) Delta = 0 has trivial kernel on S_3-symmetric polys for deg 1..14.
+  [PASS] 5A (SUGRA W3): C_0^(1) exact match with ALL 7 nonlinear relations of 2607.14230 Sec. 5.1 (through O(s^13))
+         and full 3-variable master Eq. (92) vanishes identically through degree 13.
+  [PASS] 5B (SYM W3): dim ker(S_2) = 1 for all even degrees 2..14 -> (s+u) B_even^2 = u D(s) + s D(u).
+  [PASS] 5B (SYM W3): 25/25 exact Fraction tests verify LHS[0..2]=0 and LHS[3]=(s^2 D''-2(D-1)(D-sD'))^2/(32 s^2 (D-sD')).
+  [PASS] 5B (SYM W3): Exact recursion matches s*cot(s) Bernoulli expansion through k=10 (deg s^20),
+         and full 3-variable SYM master Eq. (45) vanishes identically through degree 10 for arbitrary odd forward data.
+
+==============================================================================
+STAGE 6: Exact 0/0 Pole Projections Eqs. (42), (149)-(151) & 4D-Parity-Oddness
+==============================================================================
+  [PASS] All 6 channels (123, 234, 345, 134, 135, 146) match Eqs. (42) & (150) verbatim (common sign = +1).
+  [PASS] Gravitational Eq. (149) & Eq. (151) verified verbatim: 123 & 146 vanish; 134, 135, 234, 345 nonzero.
+  [PASS] EVERY finite pole contribution in BOTH SYM & SUGRA is strictly 4D-parity-ODD (P^(+) = 0, P^(-) = P).
+
+==============================================================================
+ALL 6 STAGES PASSED (0 failures) in 0.25s (pure Python 3 stdlib, exact F_P & Q).
+==============================================================================
