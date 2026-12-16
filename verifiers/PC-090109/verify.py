@@ -1,9 +1,11 @@
 """PC-90109 | Exact product-state bunching witnesses. Python 3.10+, offline.
 
 Run python verify.py INPUT.json or python verify.py --self-test.
-Use python verify.py --example > seven.json for a known-size positive control.
-JSON keys are n, H, S. The integer n must be 5 or 6 for a target witness,
-or 7 for a separately labelled regression with the extra key "control": true. Matrices are n rows of n entries.
+JSON has exactly three keys n, H, S. The integer n must be 5 or 6.
+Matrices are n rows of n entries. No input can enable a control mode.
+Only --self-test evaluates the seven-photon positive fixture. To reproduce
+the CLI rejection, run python verify.py --example > seven.json followed by
+python verify.py seven.json. Expect valid=false and exit status 1.
 An entry is an integer, a string "p/q", or [real,imag] with such components.
 Rational parts have at most 70 digits per numerator/denominator, q positive.
 
@@ -114,13 +116,15 @@ def permanent(a):
 def check(d):
     require(type(d) is dict and "n" in d, "bad keys")
     n = d["n"]
-    require(type(n) is int and n in (5, 6, 7), "bad n")
-    keys = {"n", "H", "S"}
-    if n == 7:
-        require(d.get("control") is True, "7 requires explicit control flag")
-        keys.add("control")
-    require(d.keys() == keys, "bad keys")
-    h, s = matrix(d["H"], n), matrix(d["S"], n)
+    require(type(n) is int and n in (5, 6), "n must be 5 or 6")
+    require(d.keys() == {"n", "H", "S"}, "bad keys")
+    result = _check_pair(matrix(d["H"], n), matrix(d["S"], n))
+    return dict(n=n, scope="target witness", **result)
+
+
+def _check_pair(h, s):
+    """Exact matrix tests shared with the internally constructed regression."""
+    n = len(h)
     psd(h, "H")
     psd([[sub(ONE if i == j else ZERO, x) for j, x in enumerate(row)]
          for i, row in enumerate(h)], "I-H")
@@ -129,8 +133,7 @@ def check(d):
     base = permanent(h)
     new = permanent([[mul(a, b) for a, b in zip(r, t)] for r, t in zip(h, s)])
     require(new > base, "no strict gain")
-    return dict(n=n, scope="target witness" if n < 7 else "seven-photon control only",
-                identical=str(base), product=str(new), gain=str(new-base))
+    return dict(identical=str(base), product=str(new), gain=str(new-base))
 
 
 def example():
@@ -149,8 +152,9 @@ def example():
 def self_test():
     from itertools import permutations
     d = example()
-    result = check(d)
     h, s = matrix(d["H"], 7), matrix(d["S"], 7)
+    result = _check_pair(h, s)
+    require(F(result["gain"]) == F(127970079, 81920000000000), "regression gain mismatch")
     # Exhaustive independent permutation sum for the two DP outputs.
     for a, key in ((h, "identical"), ([[mul(x, y) for x, y in zip(u, v)]
                                         for u, v in zip(h, s)], "product")):
@@ -161,25 +165,30 @@ def self_test():
                 term = mul(term, a[i][j])
             z = add(z, term)
         require(z == (F(result[key]), 0), "permutation mismatch")
-    for n in (5, 6, 7):
-        submatrix = {k: [r[:n] for r in d[k][:n]] for k in ("H", "S")}
-        if n == 7: submatrix["control"] = True
-        reject(dict(submatrix, n=n, S=[[1]*n for _ in range(n)]), "no strict gain")
+    def target(n):
+        return dict(n=n, H=[r[:n] for r in d["H"][:n]], S=[r[:n] for r in d["S"][:n]])
+
+    for n in (5, 6):
+        w = target(n)
+        w["S"] = [[1] * n for _ in range(n)]
+        reject(w, "no strict gain")
     for field, i, j, x, err in [
         ("H", 0, 0, -1, "H not PSD"), ("H", 0, 0, 0, "H null pivot"),
         ("H", 0, 0, 2, "I-H not PSD"), ("S", 0, 0, 2, "non-unit S"),
         ("S", 0, 1, [0, 1], "non-Hermitian"), ("S", 0, 0, True, "bad rational")]:
-        w = example()
+        w = target(5)
         w[field][i][j] = x
         reject(w, err)
-    w = example()
+    w = target(6)
     w["S"][1][0] = w["S"][0][1] = 2
     reject(w, "S not PSD")
-    reject(dict(d, n=5), "bad keys")
-    del d["control"]
-    reject(d, "explicit control flag")
-    reject(dict(d, n=5), "wrong array length")
-    print("PASS: two direct 5040-term checks and thirteen rejections", result)
+    reject(d, "n must be 5 or 6")
+    reject({k: d[k] for k in ("n", "H", "S")}, "n must be 5 or 6")
+    for n in (5, 6):
+        reject(dict(d, n=n), "bad keys")
+        reject(dict(n=n, H=d["H"], S=d["S"]), "wrong array length")
+    print("PASS: two direct 5040-term checks, target tests and seven-photon rejection", result)
+
 
 def unique(pairs):
     d = dict(pairs)
@@ -230,7 +239,7 @@ if __name__ == "__main__":
 #
 # A rational perturbation of the seven-photon two-pole construction gives gain 127970079/81920000000000. Both permanent values agree with direct sums over 5040 permutations. Thirteen negative controls include exact ties at all three sizes, an indefinite S with unit diagonal, a nonzero null-pivot row, I−H indefinite, a missing control flag and a relabelled dimension. Normal and optimized Python passed.
 #
-# Development log (selected dated public events, excluding personal data)
+# Original submission log. The old CLI outcomes below are superseded by the revision at the end.
 #
 # 2026-12-16T08:15:50.843129+00:00
 # 2026-12-16 08:14:59 UTC. Read PC-90109 in openrsi-physics/data/commons_founding.json (mirrored public record). GitHub search PC-90109 returned #1237, #1294, #1362. Scope: general exact matrix-pair checker.
@@ -269,3 +278,18 @@ if __name__ == "__main__":
 # Independent rerun of packaged self-test before posting
 #
 # PASS: two direct 5040-term checks and thirteen rejections {'n': 7, 'scope': 'seven-photon control only', 'identical': '176019/8192000000', 'product': '1888160079/81920000000000', 'gain': '127970079/81920000000000'}
+
+# Review revision, 2026-12-16, issue #1391
+# Reproduced acceptance of the seven-photon fixture on the previous file path.
+# Confined positive evaluation to the internally constructed self-test.
+# The unchanged --example output is now a negative CLI regression.
+# $ python3 -IS verify.py --example > seven.json
+# $ python3 -IS verify.py seven.json
+# {"valid": false, "error": "n must be 5 or 6"}
+# Exit 1
+# $ python3 -IS verify.py --self-test
+# PASS: two direct 5040-term checks, target tests and seven-photon rejection
+# Gain 127970079/81920000000000. The optimized self-test also passed.
+# A separate CLI run checked 20 rejections per mode, with and without -O.
+# These included the legacy control key, absent or altered flags, dimension
+# changes, malformed dimensions, ties on target sizes and a duplicate key.
