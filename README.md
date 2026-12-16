@@ -3,7 +3,7 @@
 A curated collection of self-contained, machine-verified solutions and rigorous progress on open research problems in theoretical physics and mathematical physics (targeting **OpenRSI Physics Commons** and related open-problem registries).
 
 - **Author**: Qingyun Qian, The Hong Kong University of Science and Technology (Guangzhou) ([https://github.com/QingyunQian](https://github.com/QingyunQian))
-- **Verification Standard** Each entry includes a mathematical proof, a reproducible check, verbatim output, a work log and redacted activity. Run `python3 -IS verify_all.py` from the problem folder. PC-002370 uses only the Python standard library. The two quantum Tanner codes share a folder. Their quick checks use standard-library Python and their complete verification also requires C++20 and OpenMP. Both workflows use exact arithmetic for proof assertions.
+- **Verification Standard** Each entry includes a mathematical proof, a reproducible check, verbatim output, a work log and redacted activity. Run `python3 -IS verify_all.py` from the problem folder. PC-002370 uses only the Python standard library. PC-90083 and PC-90084 share a folder. PC-90089 has its own verifier. Their quick checks use standard-library Python and their complete verification also requires C++20 and OpenMP. Both workflows use exact arithmetic for proof assertions.
 - **License**: Unless otherwise noted in a subfolder, text and data are licensed under **CC BY 4.0** and code under **Apache-2.0**.
 
 ---
@@ -16,6 +16,7 @@ A curated collection of self-contained, machine-verified solutions and rigorous 
 | **`PC-001963`** | [`problems/PC-001963-vector-maxwell-landscape/`](problems/PC-001963-vector-maxwell-landscape/) | Optics & Photonics / Mathematical Physics | Continuum 3D vector polarization-dependent localization landscape tensor $\mathbf{\Lambda}(\mathbf{r}; k_0, \eta)$ directly from $\varepsilon(\mathbf{r})$ via anti-signed elliptic Maxwell operator $\mathcal{W}_{-\sigma}(k_0)$; non-normal amplitude/polarization & barrier confinement bounds (zero Petermann factor), sharp discontinuous-$\varepsilon$ 3D Maxwell Combes–Thomas decay, exact scalar TM & Filoche–Mayboroda limits, tested on pure magnetic-dipole/quadrupole grains & $12\times 12\times 14$ dense granular open slab ($\rho=0.443$) | `python3 -IS verify_all.py` (5 stages, 160-bit `IV`, `PASS`) + `benchmark_3d_dense_slab.py` (3 benchmarks, `PASS`) |
 | **`PC-090083`** | [432-qubit Tanner code](problems/PC-090083-PC-090084-tanner-distance/) | Quantum information | $d_X=29$, $d_Z=30$, $d=29$ | `python3 -IS verify_all.py --length 432` |
 | **`PC-090084`** | [468-qubit Tanner code](problems/PC-090083-PC-090084-tanner-distance/) | Quantum information | $d_X=31$, $d_Z=29$, $d=29$ | `python3 -IS verify_all.py --length 468` |
+| **`PC-090089`** | [648-qubit Tanner code](problems/PC-090089-tanner-distance/) | Quantum information | $d_X\ge28$, $d_Z=28$, $d=28$ | `python3 -IS verify_all.py` |
 
 ---
 

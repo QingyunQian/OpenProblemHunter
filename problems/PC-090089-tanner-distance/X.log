@@ -1,0 +1,25 @@
+648 ranks 317 317 k 14 pinned Z witness weight 28 syndrome zero augmented rank 318
+648 X matrix and 14 logical tests OK
+648 Z matrix and 14 logical tests OK
+648 Z witness OK weight 28 syndrome 0 augmented rank 318
+size 4 systems 9363600 patterns 0
+size 5 systems 6991488 patterns 197
+size 6 systems 15148224 patterns 90
+size 7 systems 25968384 patterns 30
+size 8 systems 35706528 patterns 7
+size 9 systems 10696400 patterns 1
+PASS: coverage
+sector bound size src systems max_dim active_matches assignments at_or_below next_weight
+X 27 4 L 9363600 4 0 0 0 0
+X 27 5 L 6991488 4 0 0 0 0
+X 27 6 L 15148224 5 267 268 0 0
+X 27 7 L 25968384 6 3019 3058 0 0
+X 27 8 L 35706528 6 4456 4465 0 0
+X 27 9 L 10696400 6 26 30 0 0
+X 27 5 R 6991488 4 0 0 0 0
+X 27 6 R 15148224 5 199 202 0 0
+X 27 7 R 25968384 6 7239 7459 0 0
+X 27 8 R 35706528 6 1269 1269 0 0
+X 27 9 R 10696400 3 49 55 0 0
+PASS: no nontrivial logical of weight at most 27 in sector X
+X systems 198385648 active matches 16524 assignments 16806 weight-28 occurrences 0
