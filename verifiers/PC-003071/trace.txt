@@ -1,0 +1,35 @@
+UTC 2026-12-16, selected public activity.
+12:08:24 Read the public PC-3071 expert problem on finite-time information-corrected dissipation and speed bounds.
+12:08:37 GitHub search of PC-3071 titles identified #254, #394, #871, #1268. Retrieved each result.
+12:13:49 Consulted #1268's edge-budget model. Exploratory Python Decimal calculation, precision 50. For relative current 1/2, trial potential drop 2.4319456220014430247, endpoint cell 0.00191530894776133485 and opposite-label current 1/1024. Trial dissipation 0.00429145425260980348 and heat -0.00582647829157467558.
+12:15:06 python3 -I verify.py --self-test passed five controls, 33 reciprocal-log tests and 17 rejections.
+12:15:18 Added independent label-dependent weights and an offset-potential control. Six controls passed.
+Wed Dec 16 12:15:35 UTC 2026
+$ python3 -I verify.py --self-test
+{'valid': True, 'mode': 'heat', 'lower': '-1456619572893669/250000000000000000', 'upper': '-233059131662987/40000000000000000', 'speed_lower': '999999999/1000000000', 'records': 2, 'edges': 5}
+{'valid': True, 'mode': 'heat', 'lower': '-1456619572893669/250000000000000000', 'upper': '-233059131662987/40000000000000000', 'speed_lower': '999999999/1000000000', 'records': 2, 'edges': 5}
+{'valid': True, 'mode': 'diss', 'lower': '4291454252609803/1000000000000000000', 'upper': '1072863563152451/250000000000000000', 'speed_lower': '999999999/1000000000', 'records': 2, 'edges': 5}
+{'valid': True, 'mode': 'diss', 'lower': '549306144334054833/1000000000000000000', 'upper': '274653072167027423/500000000000000000', 'speed_lower': '1', 'records': 1, 'edges': 1}
+{'valid': True, 'mode': 'heat', 'lower': '549306144334054833/1000000000000000000', 'upper': '274653072167027423/500000000000000000', 'speed_lower': '1', 'records': 1, 'edges': 1}
+{'valid': True, 'mode': 'diss', 'lower': '0', 'upper': '0', 'speed_lower': '0', 'records': 1, 'edges': 1}
+reject dual price
+reject resource sign
+reject terminal
+reject optimum bracket
+reject time claim
+reject traffic cap
+reject capacity
+reject balance
+reject slope
+reject dual drop
+reject rational
+reject resource sign
+reject probabilities
+reject optimum bracket
+reject optimum bracket
+PASS six positives, 33 reciprocal checks and 17 rejections
+$ python3 -I verify.py --example > certificate.json && python3 -IO verify.py certificate.json
+{"valid": true, "mode": "heat", "lower": "-1456619572893669/250000000000000000", "upper": "-233059131662987/40000000000000000", "speed_lower": "999999999/1000000000", "records": 2, "edges": 5}
+$ python3 -IO verify.py --self-test (final line)
+PASS six positives, 33 reciprocal checks and 17 rejections
+Wed Dec 16 12:15:35 UTC 2026
