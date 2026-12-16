@@ -1,0 +1,6 @@
+Cutoff 21 largest probe count, table, block, half 2272712000 199993900 7 8
+Pre-run uint64 bound per shard 12569451896352000
+Cutoff 22 largest probe count, table, block, half 2272712000 200000000 7 8
+Pre-run uint64 bound per shard 12584379068768000
+Cutoff 23 largest probe count, table, block, half 29545256000 200000000 7 9
+Pre-run uint64 bound per shard 81803309368976000

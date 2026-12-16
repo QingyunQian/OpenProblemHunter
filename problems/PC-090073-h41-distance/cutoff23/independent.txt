@@ -1,0 +1,4 @@
+Nonzero residue cycles 25575 all inverse shifts checked
+Distinct stabilizer rows per sector, weight 20 and weight 21 369 615
+All 28 pair images agree with determinant and parity kernels
+All 168 exterior blocks injective on masks of weight below 21
