@@ -1,4 +1,4 @@
-$ python3 -I verify.py --self-test
+verify.py --self-test -I,-IO
 {'valid': True, 'mu_upper': '2699/1000', 'strict_target': False, 'states': 28986, 'stencil_size': 65, 'edges': 65329, 'ratio_max': '62834774384904079693/23281517431664167438', 'exponent_offset': 115, 'x_root': 7884835005609742890860}
 {'valid': True, 'mu_upper': '2753/1000', 'strict_target': False, 'states': 38, 'stencil_size': 25, 'edges': 100, 'ratio_max': '20657316382915/7506120587456', 'exponent_offset': 55, 'x_root': 27984699066132}
 {'valid': True, 'mu_upper': '1361/500', 'strict_target': False, 'states': 453, 'stencil_size': 41, 'edges': 1104, 'ratio_max': '13587402459/4993310473', 'exponent_offset': 67, 'x_root': 398215845716}
@@ -17,49 +17,49 @@ reject mode
 reject stencil
 reject fields
 PASS 4 positives, 13 rejections
-exit 0
-
-$ python3 -IO verify.py --self-test
-{'valid': True, 'mu_upper': '2699/1000', 'strict_target': False, 'states': 28986, 'stencil_size': 65, 'edges': 65329, 'ratio_max': '62834774384904079693/23281517431664167438', 'exponent_offset': 115, 'x_root': 7884835005609742890860}
-{'valid': True, 'mu_upper': '2753/1000', 'strict_target': False, 'states': 38, 'stencil_size': 25, 'edges': 100, 'ratio_max': '20657316382915/7506120587456', 'exponent_offset': 55, 'x_root': 27984699066132}
-{'valid': True, 'mu_upper': '1361/500', 'strict_target': False, 'states': 453, 'stencil_size': 41, 'edges': 1104, 'ratio_max': '13587402459/4993310473', 'exponent_offset': 67, 'x_root': 398215845716}
-short walk counts pass
-reject potential inequality
-reject potential length
-reject potential inequality
-reject integer
-reject integer
-reject strict target
-reject potential inequality
-reject denominator
-reject stencil
-reject stencil
-reject mode
-reject stencil
-reject fields
-PASS 4 positives, 13 rejections
-exit 0
-
-$ python3 -I verify.py --example
-(stdout saved as example.json)
-exit 0
-
-$ python3 -I verify.py example.json
-{"valid": true, "mu_upper": "2699/1000", "strict_target": false, "states": 28986, "stencil_size": 65, "edges": 65329, "ratio_max": "62834774384904079693/23281517431664167438", "exponent_offset": 115, "x_root": 7884835005609742890860}
-exit 0
-
-$ python3 -IO verify.py example.json
-{"valid": true, "mu_upper": "2699/1000", "strict_target": false, "states": 28986, "stencil_size": 65, "edges": 65329, "ratio_max": "62834774384904079693/23281517431664167438", "exponent_offset": 115, "x_root": 7884835005609742890860}
-exit 0
-
-$ python3 -IO verify.py reject-empty.json
-{"valid": false, "reason": "fields"}
-exit 1
-
-$ python3 -IO verify.py reject-invalid.json
-{"valid": false, "reason": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"}
-exit 1
-
-$ python3 -IO verify.py reject-extra.json
-{"valid": false, "reason": "fields"}
-exit 1
+verify.py --example matches example.json
+example.json -I,-IO {"edges": 65329, "exponent_offset": 115, "mu_upper": "2699/1000", "ratio_max": "62834774384904079693/23281517431664167438", "states": 28986, "stencil_size": 65, "strict_target": false, "valid": true, "x_root": 7884835005609742890860}
+r6.json -I {"edges": 866858, "exponent_offset": 115, "mu_upper": "2691/1000", "ratio_max": "254873794533/94731567605", "states": 393760, "stencil_size": 85, "strict_target": false, "valid": true, "x_root": 17812762736148}
+reject-empty.json -I,-IO rejected fields
+reject-invalid.json -I,-IO rejected Expecting
+reject-extra.json -I,-IO rejected fields
+reset.jsonl -I,-IO {"edges": 13, "improves_record": false, "mu_upper": "10/3", "ratio_max": "10/3", "states": 4, "strict_target": false, "tail": 0, "traps": 0, "valid": true}
+make_cover.py history 7 matches history.jsonl
+history.jsonl -I,-IO {"edges": 1174, "improves_record": false, "mu_upper": "113036336591540/41187122533673", "ratio_max": "113036336591540/41187122533673", "states": 427, "strict_target": false, "tail": 1, "traps": 3, "valid": true}
+target-equality -I,-IO rejected strict target
+record-equality -I,-IO rejected record target
+between-exact-and-rounded -I,-IO rejected record target
+strict-fourfold-loop -I,-IO rejected potential inequality
+improvement-fourfold-loop -I,-IO rejected potential inequality
+fake-mode -I,-IO rejected mode
+unknown-schema -I,-IO rejected format
+extra-field -I,-IO rejected fields
+invalid-size -I,-IO rejected state count
+float -I,-IO rejected non-integer JSON number
+zero-denominator -I,-IO rejected positive integer
+duplicate-field -I,-IO rejected duplicate field
+missing-row -I,-IO rejected missing row
+extra-row -I,-IO rejected extra row
+marked-root -I,-IO rejected root marks
+zero-weight -I,-IO rejected positive integer
+non-positive-weight -I,-IO rejected positive integer
+omitted-direction -I,-IO rejected four directions
+missing-free -I,-IO rejected missing or invalid arc
+bad-state -I,-IO rejected state index
+bool-state -I,-IO rejected state index
+bad-frame -I,-IO rejected frame
+bool-frame -I,-IO rejected frame
+open-boundary -I,-IO rejected open trap
+trap-omits-entry -I,-IO rejected trap entry
+extra-trap-field -I,-IO rejected trap fields
+blocked -I,-IO rejected blocked step
+changed-orientation -I,-IO rejected unproved successor mark
+invented-mark -I,-IO rejected unproved successor mark
+mark-at-origin -I,-IO rejected origin or repeated site
+duplicate-mark -I,-IO rejected origin or repeated site
+bool-coordinate -I,-IO rejected site
+underweight -I,-IO rejected potential inequality
+overlap-trap -I,-IO rejected trap entry
+unchecked-unused -I,-IO rejected potential inequality
+make_cover.py scale 450001 -I {"edges": 1350004, "improves_record": false, "mu_upper": "3/1", "ratio_max": "3/1", "states": 450001, "strict_target": false, "tail": 0, "traps": 0, "valid": true}
+PASS all checks

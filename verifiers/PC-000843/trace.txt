@@ -41,3 +41,47 @@ $ python3 -IO verify.py --self-test && python3 -I verify.py --example > sample.j
 {"valid": true, "mu_upper": "2699/1000", "strict_target": false, "states": 28986, "stencil_size": 65, "edges": 65329, "ratio_max": "62834774384904079693/23281517431664167438", "exponent_offset": 115, "x_root": 7884835005609742890860}
 Exit 0
 2026-12-16T12:14:45Z
+
+Revision for #1536. Selected UTC development events. Entries above are
+historical excerpts for the original submission. The current test suite
+is entirely in this directory. See replay.py and check_output.txt.
+
+2026-12-16T17:16Z
+Read review #1536 and the problem in #97. Checked the strict target and
+the exact rational upper benchmark against the original issue. Chose
+labelled finite-state covers with local mark implications and explicit
+finite pocket witnesses. A full-prefix block trie gives a witness for
+every strict margin above the true growth constant, with no size guarantee.
+2026-12-16T17:19Z
+Implemented external JSONL input, exact rational row sums, disk-backed
+index and snapshots. Fixed a mismatched parenthesis in the CLI wrapper.
+Retained the original generated-stencil backend and its separate limits.
+2026-12-16T17:20Z
+$ python3 -I verify.py --self-test
+PASS 4 positives, 13 rejections
+$ python3 -I verify.py r6.json
+393760 states, 866858 edges, maximum ratio 254873794533/94731567605.
+$ python3 -I make_cover.py history 7 > history.jsonl
+$ python3 -I verify.py --cover history.jsonl
+427 states, 1174 labels, 3 pockets of size 1.
+$ python3 -I make_cover.py scale 450001 > scale.jsonl
+$ python3 -I verify.py --cover scale.jsonl
+450001 reachable states, 1350004 labels, maximum ratio 3/1.
+$ python3 -I verify.py --cover reset.jsonl
+4 states, 13 labels, maximum ratio 10/3.
+2026-12-16T17:21:41Z
+$ python3 -I -u replay.py > check_output.txt
+All cases passed. Includes all 35 external malformed or false cover
+inputs under both -I and -IO. See check_output.txt for per-case results.
+2026-12-16T17:22:16Z to 17:22:46Z
+Copied only the Python sources and JSON/JSONL fixtures into a fresh
+directory, ran python3 -I replay.py and compared output with the archived
+check_output.txt using diff -u. Zero differences.
+2026-12-16T17:23Z
+Documented the all-length argument, strict-margin construction and
+resource limits. The general checker uses 64-bit row offsets, temporary
+storage, a 1024-row cache and ordinary Python integer parsing limits
+(hex alternative for rational components). Available memory, storage
+and time constrain runs. Only the original mode has fixed limits of
+8 MB, 96 sites, 450000 states, 250 rounds and 25000000 state-rounds.
+Neither fixture family improves the benchmark or proves the strict target.

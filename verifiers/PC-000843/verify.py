@@ -1,5 +1,12 @@
 # SPDX-License-Identifier: Apache-2.0
-"""PC-843 | Rigorous upper certificates from local obstacle automata.
+"""PC-843 | Exact growth bounds for the square-lattice self-avoiding walk.
+
+General certificate backend: python3 -I verify.py --cover FILE.jsonl
+Supply a labelled automaton, occupied-site invariants, optional pocket
+witnesses and a positive rational potential. See README.md for the
+schema, proof and completeness argument. No stencil parameters apply.
+
+Legacy generated-stencil backend (all limits below apply only here).
 
 Python 3.11+ standard library. Run python3 -I verify.py --self-test or
 python3 -I verify.py --example > in.json and python3 -I verify.py in.json.
@@ -198,16 +205,166 @@ def tests():
               dict(y,orbits=[[0,0],[1,0],[1,2]]),dict(y,edges=[])): reject(z)
     print('PASS 4 positives, 13 rejections')
 
-if __name__=='__main__':
+# General proof-carrying automata. All generated-stencil limits above are local
+# to that backend. The verifier below never constructs a stencil or powers M.
+import functools
+import re
+import struct
+import tempfile
+
+TARGET = Q(53, 20)
+RECORD = Q(105432502045487, 39656386815908)  # benchmark in issue 97
+DIRECTIONS = ((1, 0), (0, 1), (-1, 0), (0, -1))
+ORIGIN = (0, 0)
+
+
+def noninteger(token):
+    raise ValueError('non-integer JSON number')
+
+
+def read_object(raw, fields):
+    obj = json.loads(raw.decode('utf-8'), object_pairs_hook=unique,
+                     parse_float=noninteger, parse_constant=noninteger)
+    check(type(obj) is dict and set(obj) == fields, 'fields')
+    return obj
+
+
+def natural(x):
+    # Hex string alternative for big positive rational components.
+    if type(x) is str and re.fullmatch('0x[0-9a-f]+', x):
+        x = int(x, 16)
+    check(type(x) is int and x > 0, 'positive integer')
+    return x
+
+
+def positive(x):
+    check(type(x) is list and len(x) == 2, 'rational pair')
+    return Q(natural(x[0]), natural(x[1]))
+
+
+def show(q):
+    def numeral(x):
+        return str(x) if x.bit_length() <= 1500 else hex(x)
+    return numeral(q.numerator) + '/' + numeral(q.denominator)
+
+
+def sites(points):
+    check(type(points) is list, 'site list')
+    result = set()
+    for point in points:
+        check(type(point) is list and len(point) == 2 and
+              all(type(k) is int for k in point), 'site')
+        u = tuple(point)
+        check(u != ORIGIN and u not in result, 'origin or repeated site')
+        result.add(u)
+    return frozenset(result)
+
+
+def inverse_site(point, d, t):
+    # Preimage of a successor mark under z -> R_t(z - d).
+    x, y = point
+    for _ in range(t % 4):
+        x, y = y, -x
+    if t >= 4:
+        y = -y
+    return x + d[0], y + d[1]
+
+
+def pocket(arc, d, blocked):
+    check(set(arc) == {'trap'}, 'trap fields')
+    cells = sites(arc['trap'])
+    check(d in cells and cells.isdisjoint(blocked), 'trap entry')
+    for x, y in cells:
+        for a, b in DIRECTIONS:
+            neighbor = (x + a, y + b)
+            check(neighbor in cells or neighbor in blocked, 'open trap')
+    return len(cells)
+
+
+def check_rows(source, offsets, n, bound):
+    # Offsets and immutable input snapshot are disk-backed. Limit the cache
+    # size only, never the number of states in the certificate.
+    @functools.lru_cache(maxsize=1024)
+    def row(i):
+        offsets.seek(8 * i)
+        source.seek(struct.unpack('<Q', offsets.read(8))[0])
+        data = read_object(source.readline(), {'seen', 'weight', 'step'})
+        step = data['step']
+        check(type(step) is list and len(step) == 4, 'four directions')
+        return sites(data['seen']), positive(data['weight']), step
+
+    check(not row(0)[0], 'root marks')
+    edges = traps = tail = 0
+    worst = Q(0)
+    for i in range(n):
+        seen, weight, step = row(i)
+        blocked = seen | {ORIGIN}
+        total = Q(0)
+        for d, arc in zip(DIRECTIONS, step):
+            if d in seen:
+                check(arc is None, 'blocked step')
+                continue
+            if type(arc) is dict:
+                tail = max(tail, pocket(arc, d, blocked))
+                traps += 1
+                continue
+            check(type(arc) is list and len(arc) == 2, 'missing or invalid arc')
+            j, t = arc
+            check(type(j) is int and 0 <= j < n, 'state index')
+            check(type(t) is int and 0 <= t < 8, 'frame')
+            marks, successor, _ = row(j)
+            check(all(inverse_site(z, d, t) in blocked for z in marks),
+                  'unproved successor mark')
+            total += successor  # one contribution per direction, including ties
+            edges += 1
+        check(total <= bound * weight, 'potential inequality')
+        worst = max(worst, total / weight)
+    return dict(valid=True, mu_upper=show(bound), strict_target=bound < TARGET,
+                improves_record=bound < RECORD, states=n, edges=edges,
+                traps=traps, tail=tail, ratio_max=show(worst))
+
+
+def verify_cover(f):
+    header = read_object(f.readline(), {'format', 'states', 'upper', 'strict', 'improve'})
+    check(header['format'] == 'saw-cover-v1', 'format')
+    n = header['states']
+    check(type(n) is int and n > 0, 'state count')
+    r = positive(header['upper'])
+    check(1 < r <= 4, 'range')
+    check(type(header['strict']) is bool and type(header['improve']) is bool, 'mode')
+    check(not header['strict'] or r < TARGET, 'strict target')
+    check(not header['improve'] or r < RECORD, 'record target')
+    with tempfile.TemporaryFile() as data, tempfile.TemporaryFile() as offsets:
+        for _ in range(n):
+            raw = f.readline()
+            check(raw, 'missing row')
+            offsets.write(struct.pack('<Q', data.tell()))
+            data.write(raw)
+        check(not f.read(1), 'extra row')
+        return check_rows(data, offsets, n, r)
+
+
+def main(args):
+    if len(args) == 2 and args[0] == '--cover':
+        with open(args[1], 'rb') as f:
+            print(json.dumps(verify_cover(f)))
+        return
+    check(len(args) == 1, 'expected --cover FILE, --self-test, --example or FILE')
+    arg = args[0]
+    if arg == '--self-test':
+        tests()
+    elif arg == '--example':
+        print(json.dumps(EXAMPLE))
+    else:
+        with open(arg, 'rb') as f:
+            data = f.read(8000001)
+        check(len(data) <= 8000000, 'file size')
+        print(json.dumps(verify(json.loads(data.decode('utf8'), object_pairs_hook=unique))))
+
+
+if __name__ == '__main__':
     try:
-        check(len(sys.argv)==2,'expected --self-test, --example or a certificate path')
-        arg=sys.argv[1]
-        if arg=='--self-test': tests()
-        elif arg=='--example': print(json.dumps(EXAMPLE))
-        else:
-            with open(arg,'rb') as f: data=f.read(8000001)
-            check(len(data)<=8000000,'file size')
-            print(json.dumps(verify(json.loads(data.decode('utf8'),object_pairs_hook=unique))))
+        main(sys.argv[1:])
     except Exception as e:
-        print(json.dumps(dict(valid=False,reason=str(e)[:200])))
+        print(json.dumps(dict(valid=False, reason=str(e)[:200])))
         sys.exit(1)
