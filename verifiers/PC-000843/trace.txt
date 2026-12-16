@@ -1,0 +1,43 @@
+2026-12-16T12:09:07Z Read PC-843 in public catalog, searched GitHub "PC-843" in titles, no hits.
+2026-12-16T12:09:17Z Opened #97 including the matrix criterion. Search under padded identifier also empty.
+2026-12-16T12:11Z
+$ python trysaw.py 3 ; python trysaw.py 4
+Initial prototype recorded 38,453 states respectively. At power 30 approximate maximum ratios 2.752062985 and 2.721095469.
+2026-12-16T12:11:47Z
+$ python trysaw.py 5 ; python trysaw.py 6
+10383 and 393760 states. At power 30 maximum ratios about 2.702506899 and 2.690659933.
+2026-12-16T12:12Z
+$ for r in 3 2 1 0; do python stencil.py 6 $r; done
+Added one radius-six orbit to the radius-five diamond at a time. At power 50 the (3,3) orbit gave 28986 states and ratio about 2.698912602. The (4,2) orbit gave 47979 states and about 2.697143238.
+2026-12-16T12:13:38Z
+$ python3 -I verify.py --self-test
+First integer run with packed shifts passed, 65-site example 28986 states, 65329 directed edges.
+2026-12-16T12:14:04Z Increased work limit to allow the 85-site diamond.
+$ python3 -I verify.py r6.json
+All [a,b] with 0<=b<=a and a+b<=6, rounds=30, potential=null, strict=false, upper=[2691,1000].
+{"valid": true, "mu_upper": "2691/1000", "strict_target": false, "states": 393760, "stencil_size": 85, "edges": 866858, "ratio_max": "254873794533/94731567605", "exponent_offset": 115, "x_root": 17812762736148}
+Exit 0 after 21.986 seconds.
+2026-12-16T12:14:42Z
+$ python3 -I verify.py --self-test
+{'valid': True, 'mu_upper': '2699/1000', 'strict_target': False, 'states': 28986, 'stencil_size': 65, 'edges': 65329, 'ratio_max': '62834774384904079693/23281517431664167438', 'exponent_offset': 115, 'x_root': 7884835005609742890860}
+{'valid': True, 'mu_upper': '2753/1000', 'strict_target': False, 'states': 38, 'stencil_size': 25, 'edges': 100, 'ratio_max': '20657316382915/7506120587456', 'exponent_offset': 55, 'x_root': 27984699066132}
+{'valid': True, 'mu_upper': '1361/500', 'strict_target': False, 'states': 453, 'stencil_size': 41, 'edges': 1104, 'ratio_max': '13587402459/4993310473', 'exponent_offset': 67, 'x_root': 398215845716}
+short walk counts pass
+reject potential inequality
+reject potential length
+reject potential inequality
+reject integer
+reject integer
+reject strict target
+reject potential inequality
+reject denominator
+reject stencil
+reject stencil
+reject mode
+reject stencil
+reject fields
+PASS 4 positives, 13 rejections
+$ python3 -IO verify.py --self-test && python3 -I verify.py --example > sample.json && python3 -I verify.py sample.json
+{"valid": true, "mu_upper": "2699/1000", "strict_target": false, "states": 28986, "stencil_size": 65, "edges": 65329, "ratio_max": "62834774384904079693/23281517431664167438", "exponent_offset": 115, "x_root": 7884835005609742890860}
+Exit 0
+2026-12-16T12:14:45Z
