@@ -1,0 +1,4 @@
+Cyclic four-mask cover passes on every six-set.
+X 33 9 L 140 9 703673 3072543 0 0 277037280 2215157760
+Z 33 9 L 140 9 2776803 19005589 0 0 277037280 2215157760
+Nine-source placements, local counts, dimensions and transcript totals passed.

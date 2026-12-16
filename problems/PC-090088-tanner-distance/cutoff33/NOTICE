@@ -1,0 +1,21 @@
+This cutoff-33 extension of PC-90088 changes the small-degree schedules, adds a tag-indexed nine-site table, a marked-triple cover at ten sites and a restricted five-site elimination at eleven sites. Prior notice follows.
+
+PC-90088 offline computational proof
+
+The source code adapts the graph construction, binary elimination, enumeration,
+logical tests, packed matching, and replay routines of Qingyun Qian's PC-90086
+package, Apache-2.0.
+https://github.com/QingyunQian/OpenProblemHunter/tree/1cfb4b28aa6a5ca2334f9576a3ef24c00585c013/problems/PC-090086-tanner-distance
+That package in turn uses PC-90085 and PC-90083/90084 by Qingyun Qian.
+https://github.com/QingyunQian/OpenProblemHunter/tree/48e1f7f1ee46eab564d5111456bece7ab8d4f82a/problems/PC-090083-PC-090084-tanner-distance
+
+Changes include new cyclic parameters, two logical tests, 153-bit target
+syndromes, new degree caps, a three-mask covering schedule at size ten,
+triple matching at sizes nine and ten, different small-support matching,
+and new witness controls. The small-support strategy credits DelicateNorman's
+PC-90087 idea of using unrestricted targets and four free positions.
+https://github.com/OpenRSI-Foundation/physics-commons/issues/1717
+
+Matrix parameters and GH-146 Z witness from guluchen/DistQLDPC
+fae495bce77d6fff2cbb308aaca0676b45c8e98e. Original data retain upstream terms.
+Code is Apache-2.0, see LICENSE. Original writing and reports are CC BY 4.0.
