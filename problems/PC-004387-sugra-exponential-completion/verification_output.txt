@@ -1,0 +1,64 @@
+========================================================================
+STAGE 1: Four-Point Product Family, Cocycle & Double-Residue Criterion
+========================================================================
+  [PASS] Exact Fraction identity: A4^{one} = 1/(stu) + 2/((1-s)(1-t)(1-u))
+  [PASS] Exact six-scalar parity cocycle master equation for 1-, 2-, 3-level products
+  [PASS] Exact double-residue criterion:
+         S={1}:     Res_(1,1) = 2/3 != 0  (2 not in S)
+         S={1,2}:   Res_(1,1) = 0, Res_(1,2) = 6/5 != 0  (3 not in S)
+         S={1,2,3}: Res_(1,1) = 0, Res_(1,2) = 0, Res_(1,3) = 12/7 != 0  (4 not in S)
+  [PASS] One-level even-spin positivity c_J > 0 (J=0..40), reconstruction err = 1.11e-16
+
+========================================================================
+STAGE 2: Exact Rational 5-Point MHV One-Level Superamplitude over Q
+========================================================================
+  [PASS] Exact 5-pt Gram identity det(G4)|_{s15=0} = E15^2 & exact S2xS3 antisymmetry
+  [SOLVED] r=0 (dQ= 3, dV= 5): dimQ= 1, dimV= 2, free=0
+  [SOLVED] r=1 (dQ= 4, dV= 6): dimQ= 2, dimV= 2, free=0
+  [SOLVED] r=2 (dQ= 5, dV= 7): dimQ= 2, dimV= 3, free=0
+  [SOLVED] r=3 (dQ= 6, dV= 8): dimQ= 5, dimV= 4, free=0
+  [SOLVED] r=4 (dQ= 7, dV= 9): dimQ= 4, dimV= 8, free=0
+  [SOLVED] r=5 (dQ= 8, dV=10): dimQ= 8, dimV= 8, free=1
+  [SOLVED] r=6 (dQ= 9, dV=11): dimQ= 9, dimV=13, free=1
+  [PASS] Exact Fraction certification of all 10 massless poles & S5 crossing for arbitrary (c5, c6)
+  [PASS] Exact Weinberg S^(0) & Cachazo-Strominger S^(1) soft theorems verified (S0=202125671, S1=155888975); independent of (c5, c6)
+
+========================================================================
+STAGE 3: 5-Point Massive-Pole Obstruction on M_5^{1-level}(c5, c6)
+========================================================================
+  [PASS] Exact Fraction 3x3 obstruction det != 0 on {s12=1, s15=1}: NO (c5, c6) in C^2 cancels double pole
+  [PASS] Spurious pole <13>->0 ([13]!=0) cancels cleanly on s12=1: |Res| -> 3.852241e-04
+  [PASS] Physical 2->3 blowup certified: s34=3 double-pole ratio=100.040 (~100), s34=2.5 simple-pole ratio=9.996 (~10)
+  [PASS] Picard-Lefschetz branch cut certified:
+         Below threshold (s34=1.5<2): |Disc(1e-3)|=6.204e-03, |Disc(1e-5)|=6.204e-05 (ratio 100.00 -> 0, analytic)
+         Contour homotopy invariance at s34=2.20+0.12i: err = 6.48e-13
+         Above threshold (s34=2.20):  exact Disc = +0.8009451638i vs +2*pi*i*R = +0.8009451654i (rel err 1.96e-09)
+
+========================================================================
+STAGE 4: Direct 6-Point NMHV Obstruction & 4D Transversality
+========================================================================
+  [PASS] Real 4D physical 2->4 kinematics: s45=5.0, s12=1.0, s456=3.0, s13=s23=1.0 at cos(th13)=0
+  [PASS] 4D Jacobian d(s12, s123, s13)/d(s12, 2mE3, z3) = 1/2 != 0 (exact transversality)
+  [PASS] 6-pt NMHV triple residue |Res_(s13=1) Res_(s123=0) Res_(s12=1) M6/<12>^4| = 9.792690e-01 > 0
+
+========================================================================
+STAGE 5: Weierstrass Gamma-Shift Collapse & Spin-2 Ghost Theorem
+========================================================================
+  [PASS] Exact Gamma-shift identity verified: prod_{n>=0} -> 1 + (1-z^2)/(4*alpha*(alpha-1))
+  [PASS] VS (G'=empty)               : c0 = 1, c2 = 0 (ghost-free string limit)
+  [PASS] Single alpha=3/2            : c0 = 1.222222, c2 = -0.22222222 <= bound -0.22222222 < 0 (exact Fraction!)
+  [PASS] Single alpha=5/2            : c0 = 1.044444, c2 = -0.04444444 <= bound -0.04444444 < 0 (exact Fraction!)
+  [PASS] Two alphas={3/2, 7/4}       : c0 = 1.383069, c2 = -0.39758125 <= bound -0.22222222 < 0 (exact Fraction!)
+  [PASS] Three alphas={6/5, 7/3, 9/2}: c0 = 1.813347, c2 = -0.83695515 <= bound -0.69444444 < 0 (exact Fraction!)
+  [PASS] Infinite G'={k*sqrt(2)}: c2 = -0.39384911 <= universal bound -0.28451780 < 0
+
+========================================================================
+STAGE 6: Non-Meromorphic Escape-Hatch Diagnostics
+========================================================================
+  [PASS] Bernstein-ellipse radius rho = 3+2*sqrt(2) = 5.82842712 (J=50 est 5.76953094)
+         Physical 2->3 s34=7*sigma (|r5|=6>rho): |a_40|=4.166e+00 < |a_50|=6.222e+00 (exponential divergence!)
+  [PASS] Fixed-z5 ansatz pole z5=3 hits non-Mandelstam locus s25+s34=1 at (s34=3/5, s25=2/5, s15=-4/5)
+
+========================================================================
+ALL 6 STAGES PASSED IN 20.18s (PURE PYTHON 3 STDLIB, ZERO ERRORS)
+========================================================================
