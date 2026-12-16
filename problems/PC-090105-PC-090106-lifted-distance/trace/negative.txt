@@ -1,0 +1,4 @@
+5 X 17 malformed variants rejected
+5 Z 19 malformed variants rejected
+6 X 19 malformed variants rejected
+6 Z 19 malformed variants rejected
