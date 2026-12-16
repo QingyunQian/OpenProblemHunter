@@ -1,0 +1,116 @@
+==============================================================================
+STAGE 1: EXACT SYMBOLIC & RATIONAL AUDIT (SymPy + Fractions)
+==============================================================================
+[PASS] 1.1 Measure dmu, gamma_a normalization, heat equation d_t K = Delta K, t = 1/16 -> gamma_4
+[PASS] 1.2 Exact symbolic check of (3) and (4) on generic 4-level complex coherent superposition
+[PASS] 1.3 Lemma (7) moments verified symbolically for k = 0..20 and even tail 2^{-k} <= 1/4
+[PASS] 1.4 Central binomial tail (4096 < 4107), exact factorizations, and concave-hull optimality of (8)
+[PASS] 1.5 Gaussian fusion (Z ~ gamma_4, T independent, int 3 e^{-2|s|^2} dmu = 3/2)
+[PASS] 1.6 Babenko-Beckner (16/27), Holder integral 1/(4*pi*lam), GN (11), heat gain c = 27/32
+[PASS] 1.7 Universal ratio sqrt(243/184) = 1.149196316524... (peak at A* = 23/12),
+           branch crossover A_cross = 3 + 2*sqrt(2) = 5.828427, L - A < 3/4
+
+==============================================================================
+STAGE 2: PHYSICAL QUANTUM STATE SUITE (EVERY LEMMA + MAIN THEOREM)
+==============================================================================
+
+--- 2A. Fock states |n> (n = 0..15): exact 1D vs 2D FFT + all lemmas ---
+  n    A_exact    L_exact       L/A          M   M^2-L^2   int_B3   mid_err
+  0   1.000000   1.000000  1.000000   1.414214  1.000000  1.00000  1.33e-15
+  1   1.570796   1.426123  0.907898   1.878828  1.496267  1.11373  5.55e-16
+  2   2.000000   1.728989  0.864495   2.223582  1.956017  1.11111  5.55e-16
+  3   2.356194   1.976673  0.838926   2.508162  2.384595  1.09701  3.89e-16
+  4   2.666667   2.191342  0.821753   2.755449  2.790028  1.08642  4.44e-16
+  5   2.945243   2.383439  0.809250   2.976895  3.183002  1.07968  2.22e-16
+  6   3.200000   2.558852  0.799641   3.179120  3.556650  1.07545  5.00e-16
+  7   3.436117   2.721290  0.791967   3.366341  3.926228  1.07268  4.44e-16
+  8   3.657143   2.873263  0.785658   3.541434  4.289871  1.07078  4.44e-16
+  9   3.865632   3.016563  0.780354   3.706461  4.641811  1.06940  3.89e-16
+ 10   4.063492   3.152523  0.775816   3.862963  4.979741  1.06836  4.44e-16
+ 11   4.252195   3.282167  0.771876   4.012124  5.322648  1.06755  3.33e-16
+ 12   4.432900   3.406301  0.768414   4.154877  5.656266  1.06689  3.33e-16
+ 13   4.606544   3.525573  0.765340   4.291976  5.984598  1.06635  1.67e-16
+ 14   4.773893   3.640511  0.762588   4.424036  6.319026  1.06590  1.11e-16
+ 15   4.935583   3.751558  0.760104   4.551569  6.641978  1.06551  2.22e-16
+[PASS] 2A All 16 Fock states |0>..|15> pass every intermediate lemma and main theorem
+
+--- 2B. Coherent & Squeezed vacuum states (analytic + 2D grid) ---
+  Coherent alpha=0j: A=1.000000, L=1.000000, M=1.414214, M^2-L^2=1.000000
+  Coherent alpha=(1.2+0.7j): A=1.000000, L=1.000000, M=1.414214, M^2-L^2=1.000000
+  Coherent alpha=(-1.5+1.1j): A=1.000000, L=1.000000, M=1.414214, M^2-L^2=1.000000
+  Squeezed r=0.0: A=1.000000 (an 1.000000), L=1.000000, M=1.414214 (an 1.414214), int_B3=1.000000
+  Squeezed r=0.3: A=1.045339 (an 1.045339), L=1.000000, M=1.445918 (an 1.445917), int_B3=1.004748
+  Squeezed r=0.6: A=1.185465 (an 1.185465), L=1.000000, M=1.539783 (an 1.539783), int_B3=1.016419
+  Squeezed r=0.9: A=1.433086 (an 1.433086), L=1.000000, M=1.692978 (an 1.692977), int_B3=1.029784
+[PASS] 2B Coherent & squeezed states match analytical formulas and pass all lemmas
+
+--- 2C. Displaced Fock states D(alpha)|n> (invariance + all lemmas) ---
+  D((0.8+0.5j))|1>: A=1.570784 (exact 1.570796), L=1.425724 (exact 1.426123), M^2-L^2=1.497303
+  D((-1.1+0.9j))|2>: A=2.000000 (exact 2.000000), L=1.729244 (exact 1.728989), M^2-L^2=1.954030
+  D((1-0.6j))|3>: A=2.356194 (exact 2.356194), L=1.976500 (exact 1.976673), M^2-L^2=2.384325
+[PASS] 2C Displaced Fock states verify displacement invariance and all lemmas
+
+--- 2D. Schrodinger cat states (even, odd, Yurke-Stoler) ---
+  Cat even(+1) a=0.5: A=1.03163, L=1.00273, L/A=0.97198, M^2-L^2=1.05836
+  Cat even(+1) a=1.2: A=1.54829, L=1.33920, L/A=0.86495, M^2-L^2=1.58509
+  Cat even(+1) a=2.0: A=1.91829, L=1.58842, L/A=0.82804, M^2-L^2=2.31928
+  Cat even(+1) a=2.5: A=1.97759, L=1.63163, L/A=0.82506, M^2-L^2=2.66624
+  Cat odd(-1)  a=0.5: A=1.57484, L=1.42632, L/A=0.90569, M^2-L^2=1.50519 [z=0: q=0, f/C^2=1.00000000]
+  Cat odd(-1)  a=1.2: A=1.68512, L=1.45422, L/A=0.86298, M^2-L^2=1.72454 [z=0: q=0, f/C^2=1.00000000]
+  Cat odd(-1)  a=2.0: A=1.91951, L=1.58855, L/A=0.82758, M^2-L^2=2.32438 [z=0: q=0, f/C^2=1.00000000]
+  Cat odd(-1)  a=2.5: A=1.97760, L=1.63163, L/A=0.82505, M^2-L^2=2.66632 [z=0: q=0, f/C^2=1.00000000]
+  Cat YS(+i)   a=0.5: A=1.10686, L=1.05723, L/A=0.95516, M^2-L^2=1.10864
+  Cat YS(+i)   a=1.2: A=1.61280, L=1.39369, L/A=0.86415, M^2-L^2=1.64957
+  Cat YS(+i)   a=2.0: A=1.91890, L=1.58685, L/A=0.82696, M^2-L^2=2.32702
+  Cat YS(+i)   a=2.5: A=1.97760, L=1.61282, L/A=0.81554, M^2-L^2=2.72732
+[PASS] 2D Cat states pass all lemmas; odd-cat exact equality f(0)=C(0)^2 verified
+
+--- 2E. Mixed thermal-Fock states & Section 5 spectral transfer ---
+  Thermal nbar= 0.5: A=1.50000, sum p_n A_n=1.25663 <= A, L=1.0, bound=1.94454
+  Thermal nbar= 1.5: A=2.50000, sum p_n A_n=1.66295 <= A, L=1.0, bound=3.00520
+  Thermal nbar= 5.0: A=6.00000, sum p_n A_n=2.64564 <= A, L=1.0, bound=6.70820
+  Mix(nbar=0.5, lam=0.5, |1>): A=1.57048 >= 1.41371, L=1.05146 <= 1.30739, sqrt(L^2+c)=1.39618 <= 2.01929
+  Mix(nbar=0.8, lam=0.7, |2>): A=2.05494 >= 1.81701, L=1.30335 <= 1.59578, sqrt(L^2+c)=1.59451 <= 2.53314
+  Mix(nbar=1.2, lam=0.6, |3>): A=2.51866 >= 2.03430, L=1.31749 <= 1.74618, sqrt(L^2+c)=1.60610 <= 3.02500
+  Mix(nbar=0.4, lam=0.8, |5>): A=3.24086 >= 2.59804, L=1.92408 <= 2.13759, sqrt(L^2+c)=2.13210 <= 3.79101
+[PASS] 2E All mixed thermal-Fock states verify Section 5 spectral transfer & main theorem
+
+==============================================================================
+STAGE 3: ADVERSARIAL SEARCH FOR COUNTEREXAMPLES TO INTERMEDIATE LEMMAS
+==============================================================================
+  [PASS] L7_part1: C^2 - (2D2 - D4)               adversarial min = +3.557393e-02 >= 0
+  [PASS] L7_part2: (D2/4 + 3q^2/4) - D4           adversarial min = +5.361531e-05 >= 0
+  [PASS] Deficit_k2: (2h+q) - 2!|c'_4|            adversarial min = +1.795363e-01 >= 0
+  [PASS] Deficit_k3: 2h - 3!|c'_6|                adversarial min = +1.359434e-01 >= 0
+  [PASS] D4_bound: (C^2/8+3Cq/32+131q^2/128)-D4   adversarial min = +5.133645e-03 >= 0
+  [PASS] Eq8_pt: (3C+q)^2 - 16 D2                 adversarial min = +2.936610e-01 >= 0
+  [PASS] Eq9_pt: C*B3 - D4                        adversarial min = +1.637666e-02 >= 0
+  [PASS] Odd control F(s)=s violates D4<=D2/4 (0.250>0.125) and (3C)^2>=16D2 (7.0686<8.0)
+  Testing 25 random + targeted pure Fock superpositions for worst-case L/A and heat gain...
+  [PASS] 25 pure superpositions: max L/A = 0.967523 (conjecture <= 1, #1209 <= 1.149197),
+         min M^2 - L^2 = 1.074765 (>= 27/32 = 0.843750), max L - A = -0.035581 (< 0.75)
+
+==============================================================================
+STAGE 4: SHARPNESS & TIGHTENING ANALYSIS (WEINSTEIN 1983 + POINTWISE PROFILE)
+==============================================================================
+  Townes ground state R(0) = 2.2062008647, R(17) = 3.57e-08
+  Nc = ||R||_2^2 = 11.70089606 (Pohozaev checks: ||grad R||_2^2/Nc = 1.00000004, ||R||_4^4/Nc = 1.99999989)
+  2D GN constant (mu): #1209 Babenko-Beckner = 16/27 = 0.59259259 vs Weinstein sharp 2*pi/Nc = 0.53698321
+  Heat-flow rate K in (10): #1209 = 27/2 = 13.500000 vs sharp K* = 4*Nc/pi = 14.898045
+  Heat gain c at t=1/16:    #1209 = 27/32 = 0.843750 vs sharp c* = Nc/(4*pi) = 0.931128 (+10.36%)
+  Universal factor L/A:     #1209 = sqrt(243/184) = 1.14919632 vs Weinstein = 1.13993203
+  Direct heat-flow test on unit-mu-mass Townes initial data p = pi * R^4 / ||R||_4^4:
+    t = 0.0010: (M(t)^2 - M(0)^2)/t = 14.904432 (K* = 14.898045, Gaussian = 16.000000)
+    t = 0.0050: (M(t)^2 - M(0)^2)/t = 14.899369 (K* = 14.898045, Gaussian = 16.000000)
+    t = 0.0100: (M(t)^2 - M(0)^2)/t = 14.902598 (K* = 14.898045, Gaussian = 16.000000)
+    t = 0.0625: (M(t)^2 - M(0)^2)/t = 14.991078 (K* = 14.898045, Gaussian = 16.000000)
+  [PASS] 4.2 Direct heat flow confirms Lemma (10) cannot reach c=1 (Townes rate 14.9044 -> K*=14.8980 < 16)
+  int B_3 benchmarks: vacuum = 1.000000, Fock |n->oo> & squeezed r->oo = 3/(2*sqrt(2)) = 1.060660,
+                      random Bargmann-Fock N->oo = 1.280987, thermal nbar->oo = 1.500000 (upper bound)
+  Diagnostic benchmark if pointwise sqrt(f) <= C + (sqrt(2)-1)q were proved:
+    L - A < sqrt(2)-1 = 0.414214; L/A <= 1.120379 (with c=27/32) or 1.107197 (with c=Nc/(4*pi))
+[PASS] 4.3 Sharpness & tightening analysis completed
+
+==============================================================================
+ALL 4 VERIFICATION STAGES PASSED (0 ERRORS, 0 COUNTEREXAMPLES)
+==============================================================================

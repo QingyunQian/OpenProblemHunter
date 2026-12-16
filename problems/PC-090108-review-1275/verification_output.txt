@@ -1,0 +1,33 @@
+=== Physics Commons #1275 (PC-90108) Independent From-Scratch Verification ===
+[1] Quantum objects audit: PASS
+    32 pure real states (Tr=1, det=0, PSD) at R=5525 (R^2=30525625)
+    48 real POVMs (16 binary projective + 32 3-outcome rank-1, sum=I, PSD)
+    Minimum integer triple determinant: 11006873 > 0
+[2] Exact Born probabilities & quantum score: PASS
+    4,096 Born entries in 1,536 normalized distributions; 128 penalized cells == 0
+    Rational quantum score: 1832846136/30525625 = 60 + 1308636/30525625 (~ 60.042870080465)
+    Regular 32-gon certified bracket: (187648/3125, 187654/3125), gap > 148/3125
+[3] Exact classical trit bound certification: PASS (max = 3 * 20 = 60)
+    Raw-tensor antipodal identity c[i] + c[i+16] == -4 verified across all 65,536 decoders
+    (implies any subset S with k antipodal pairs satisfies Phi(S) <= 20 - 4k)
+    Certifier 1 (UNPRUNED 2^|P| raw-tensor enum): 1376 decoders > 20, max |P|=14, 2,064,384 subsets tested, max=20 (2.68s)
+    Above-20 (u, count, min_n): [(22, 27904, 1), (24, 7648, 2), (26, 1408, 4), (28, 128, 6)]
+    Full (u, n) histogram: [((22, 1), 2848), ((22, 2), 7040), ((22, 3), 9280), ((22, 4), 6336), ((22, 5), 2400), ((24, 2), 736), ((24, 3), 2176), ((24, 4), 2560), ((24, 5), 1472), ((24, 6), 704), ((26, 4), 480), ((26, 5), 544), ((26, 6), 192), ((26, 7), 192), ((28, 6), 96), ((28, 8), 32)]
+    Certifier 2 (bottom-up inclusion BnB): 112,424 nodes, max<=20 certified (0.12s)
+    Certifier 3 (unrestricted 2^32-subset HiGHS MILP, NO antipode constraint): opt=20, forced antipodal pair {0,16} opt=16 (16.66s)
+[4] Attainment, minimality & sharpness audit: PASS
+    3-message attainment (#1275 partition): [20, 20, 20] -> sum = 60
+    4-message attainment (four 8-arcs):     [20, 20, 20, 20] -> sum = 80 (exact 4-msg max)
+    Ternary indispensability: omitting ANY single T_r (all 32 rotations checked) raises the full 3-message classical max to >= 62 > 60.048235 (11-change perfect-cell partition)
+    Full 3-message ternary penalty sharpness: beta=2 is sharp (general partition scores 62-beta; at beta=1 attains 65=[22, 22, 21]; at beta=0 binary-only attains 76=[24, 24, 28] with 15 changes, 0 diagonal errors)
+    Exact minimal binary diagonal penalty (beta=2, single-msg <= 20): alpha_min = 8/3 (tight witness |S|=8, u4=28, m4=3, n=0, S=[0, 11, 22, 23, 24, 29, 30, 31])
+[5] Exact noise robustness audit: PASS
+    Uniform-noise scores: I/2 prep = -128, unpadded meas = -128, padded 3-out meas = -128
+    #1275 check at v=4999/5000: W - 60 = 100381733/19078515625 > 0
+    Exact rational critical visibility: v_crit = 1434704375/1435031534 (~ 0.999772019644)
+    Exact rational noise tolerance: eta_crit = 327159/1435031534 (~ 2.2798035601e-04, 1/eta_crit ~ 4386.34)
+    Joint prep (s) + meas (t) noise region: (1-s)(1-t) > 1434704375/1435031534 (exact for both unpadded and 3-outcome padded POVMs)
+    Regular 32-gon: W_reg = 60.048234584620, v_crit_reg = 0.999743498870, eta_crit_reg = 2.5650112976e-04 (1/eta ~ 3898.62)
+ALL CHECKS PASSED in 20.89s.
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
