@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-Exact verification suite for PC-003385:
-Higher-point, loop-level, and finite-coupling obstruction to infinite spin tower
+Exact and numerical checks for PC-003385:
+Conditional perturbative obstruction for infinite spin tower
 amplitudes A_su(s, u) = c m^4 / [(m^2 - s)(m^2 - u)] and
 A_stu(s, t, u) = c m^6 / [(m^2 - s)(m^2 - t)(m^2 - u)] (c > 0, s + t + u = 0).
 
 Pure Python 3 standard library only (zero third-party dependencies).
-Uses exact rational arithmetic (fractions.Fraction) and 100-digit arbitrary-precision
+Uses exact rational arithmetic (fractions.Fraction) and 160-digit working-precision
 arithmetic (decimal.Decimal) to avoid floating-point forward-recurrence instability.
 """
 
@@ -128,7 +128,7 @@ def sphere_area(k_dim: int) -> float:
 
 def stage_1_all_d_spectrum() -> bool:
     print("\n" + "=" * 76)
-    print("STAGE 1: Exact All-d Spin Weights & Universal Decay Base (3 - 2*sqrt(2))")
+    print("STAGE 1: Sample spin weights and decay in d=3,4,5,6")
     print("=" * 76)
     max_J = 45
     Q_3_dec = decimal_Q_at_3(max_J)
@@ -218,12 +218,12 @@ def stage_1_all_d_spectrum() -> bool:
 
     # Verify g_0 > 0 in all tested dimensions
     assert g2_3_ex > 0 and Q_3_dec[0] > 0
-    print("Stage 1 PASSED: g_0 != 0 and universal spin decay (1+sqrt(2))^-1 certified for d=3,4,5,6.")
+    print("Stage 1 PASSED: Low-dimensional projection and rate samples agree.")
     return True
 
 
 # ==============================================================================
-# Stage 2: Exact rational 2->3 and 3->3 kinematics & Veneziano/VS contrast
+# Stage 2: Exact rational 2->3 and 3->3 kinematics & Veneziano contrast
 # ==============================================================================
 
 
@@ -283,14 +283,11 @@ def stage_2_higher_point_kinematics() -> bool:
     assert res_su_ratio == Fraction(1) and res_stu_ratio == Fraction(1, 3)
     print(f"[Triple residue] s46 = -2m^2 => Res ratio: 1 (A_su), {res_stu_ratio} (A_stu) [strictly != 0]")
 
-    # 5. Veneziano & Virasoro-Shapiro zero overlapping-double-residue benchmark
+    # 5. Veneziano polynomial residue benchmark
     # A_Ven(s, t) = Gamma(-s) Gamma(-t) / Gamma(-s - t) (alpha' = 1):
     # Check Res_{s=n} A_Ven has NO poles in t (is polynomial of degree n in t),
     # and explicitly evaluate residue vs polynomial for n = 1, 2, 3 at negative and positive t!
     def gamma_ven(s: complex, t: complex) -> complex:
-        # Use Python math.lgamma / Pochhammer or complex Lanczos? Wait: on integer s=n, use exact Pochhammer limit!
-        # Near s = n + eps: Gamma(-s) = (-1)^n / (n! * (-eps)) + O(1)
-        # Wait: let's evaluate near s = n + eps directly for real s via math.gamma!
         return math.gamma(-s) * math.gamma(-t) / math.gamma(-s - t)
 
     eps = 1e-8
@@ -298,169 +295,200 @@ def stage_2_higher_point_kinematics() -> bool:
         max_err = 0.0
         for t_test in [-2.3, -0.7, 0.4, 1.3, 2.7, 3.1]:
             num_res = (-eps) * gamma_ven(n + eps, t_test)
-            # Wait: Res_{s=n} Gamma(-s) = (-1)^n / n! with (-1) from ds = d(-u) =>
-            # Lim_{s->n} (n - s) Gamma(-s) Gamma(-t) / Gamma(-s-t)
-            # = [(-1)^n / n!] * Gamma(-t) / Gamma(-n-t)
-            # Note Gamma(-t) / Gamma(-n-t) = (-t-1)(-t-2)...(-t-n) = (-1)^n prod_{j=1}^n (t + j)
-            # Wait: Gamma(z) = Gamma(z+1)/z => Gamma(-t) = (-t-1)...(-t-n) Gamma(-t-n)!
-            # So (-1)^n * (-1)^n prod_{j=1}^n (t+j) / n! = prod_{j=1}^n (t+j) / n! (Wait: or check sign!)
-            # For s+eps, n - s = -eps: lim_{eps->0} (-eps) Gamma(-n-eps) = (-1)^n / n!
-            # Wait: Gamma(-eps) = -1/eps + O(1) => (-eps) Gamma(-eps) = +1.
-            # Gamma(-1-eps) = Gamma(-eps)/(-1-eps) = +1/eps => (-eps) Gamma(-1-eps) = -1!
-            # Yes! (-eps) Gamma(-n-eps) -> (-1)^n / n!.
-            # And Gamma(-t) / Gamma(-n-t) = (-t-1)(-t-2)...(-t-n) = (-1)^n prod_{j=1}^n (t + j).
-            # Check n=1, t=-0.7: Gamma(-0.7)/Gamma(-1.7): Gamma(-0.7) = (-1.7)*Gamma(-1.7)!
-            # Careful: Gamma(z+1) = z Gamma(z), so Gamma(-t) = (-t-1) Gamma(-t-1)? NO: (-t) = (-t-1) + 1!
-            # So Gamma(-t) = (-t-1) Gamma(-t-1) -> NO: z = -t-1 => Gamma(z+1) = z Gamma(z) -> Gamma(-t) = (-t-1) Gamma(-t-1)!
-            # Wait: Gamma(0.7) = (-0.3) Gamma(-0.3)? NO: z = -0.3 => Gamma(0.7) = (-0.3) Gamma(-0.3) -> YES (0.7 > 0, -0.3 < 0)!
-            # For n=1: prod_{j=1}^1 (-t-j) = -(t+1). Times (-1)^1/1! = +(t+1)!
+            # Gamma(-t)/Gamma(-n-t) = (-1)^n prod_{j=1}^n (t+j).
             poly = math.prod(t_test + j for j in range(1, n + 1)) / math.factorial(n)
             max_err = max(max_err, abs(num_res - poly))
         assert max_err < 1e-5, f"Veneziano residue mismatch at n={n}: {max_err}"
         print(f"  [Veneziano level n={n}] Residue matches degree-{n} polynomial prod(t+j)/n! (no t-poles! err={max_err:.2e})")
 
-    print("Stage 2 PASSED: Rational 2->3 and 3->3 kinematics, triple residue, and string benchmark certified.")
+    print("Stage 2 PASSED: Rational examples, pole factors and sample residues agree.")
     return True
 
 
 # ==============================================================================
-# Stage 3: Parseval / Riesz-Fischer Divergence & Bernstein Spin Blowup
+# Stage 3: Complex pole kinematics, strip threshold and a weighted spin example
 # ==============================================================================
 
 
-def stage_3_parseval_and_bernstein() -> bool:
+def stage_3_weighted_spin() -> bool:
     print("\n" + "=" * 76)
-    print("STAGE 3: Parseval Divergence, Exponential Spin Blowup & Bernstein Threshold")
+    print("STAGE 3: Complex pole kinematics and weighted spin estimates")
     print("=" * 76)
-    Q3 = decimal_Q_at_3(45)
-    inv_base = float(Decimal(1) + Decimal(2).sqrt())  # 1 + sqrt(2)
+    # Exact check of the continuation point v=i*sqrt(2), m=1 in Section 5.
+    # Store a vector in Q(b)^3 as (real coefficients, b coefficients),
+    # b=-2i*sqrt(2), b^2=-8. The Lorentz product is bilinear.
+    half = Fraction(1, 2)
+    zero = (0, 0, 0)
+    P = ((3*half, -half, 1), zero)
+    p3 = ((-1, 0, -1), zero)
+    p4 = ((-half, 3*half, 0), (0, 0, -half))
+    p5 = ((-half, -3*half, 0), (0, 0, half))
+    p6 = ((half, half, 0), zero)
 
-    # 1. Demonstrate L^2(S^{d-2}) Parseval blowup for regularized physical simple pole 1/(z_* + i*delta - z)
-    # At s_P3 = 3 m^2, z_* = 0. Exact Legendre coeff for (z0 - z)^(-1) is (2J+1) Q_J(z0)!
-    # For z0 = i*delta, compute numerical c_J(delta) = sqrt((2J+1)/2) int_{-1}^1 P_J(z)/(i*delta - z) dz
-    N_quad = 1200
-    dz = 2.0 / N_quad
-    print("[Parseval blowup] Weighted sum sum_{J<=60} |c_J(delta)|^2 for regularized physical pole (i*delta - z)^(-1):")
-    prev_norm2 = 0.0
-    for delta in [0.2, 0.05, 0.01]:
-        norm2 = 0.0
-        for J in range(61):
-            c_num = 0j
-            for k in range(N_quad):
-                z = -1.0 + (k + 0.5) * dz
-                c_num += gegenbauer_unit_normalized(4, J, z) / complex(-z, delta)
-            c_J = math.sqrt((2 * J + 1) / 2.0) * c_num * dz
-            norm2 += abs(c_J) ** 2
-        assert norm2 > prev_norm2
-        prev_norm2 = norm2
-        print(f"  delta={delta:5.3f}: sum_{{J<=60}} |c_J|^2 = {norm2:10.4f} (diverges as ~ pi/delta -> +infty)")
-    assert prev_norm2 > 100.0
+    def plus(x, y):
+        return add(x[0], y[0]), add(x[1], y[1])
 
-    # 2. Demonstrate exact Cauchy-Hadamard / Bernstein spin blowup via 1/(z_* - z) in regime z_* > 1:
-    # By Bernstein's ellipse theorem, the critical energy where growth rate
-    # (1 + sqrt(2)) / (z_* + sqrt(z_*^2 - 1)) crosses 1 is z_* = sqrt(2), i.e. s = (2*sqrt(2) - 1) m^2!
-    s_crit = 2.0 * math.sqrt(2.0) - 1.0
-    z_at_crit = (3.0 - s_crit) / (s_crit - 1.0)
-    assert abs(z_at_crit - math.sqrt(2.0)) < 1e-13
-    print(f"\n[Bernstein threshold] s_crit/m^2 = 2*sqrt(2) - 1 = {s_crit:.10f} (z_* = sqrt(2) = {z_at_crit:.10f})")
+    def square(x):
+        a, b = x
+        return dot(a, a) - 8 * dot(b, b), 2 * dot(a, b)
 
-    # Check exact growth rate |A_4^mixed| ~ Q_J(z_*) / sqrt(Q_J(3)) across sub-critical, near-critical, super-critical energies:
-    for s_val in [1.75, 1.90, 1.98]:
-        z_star = Decimal(str((3.0 - s_val) / (s_val - 1.0)))
-        Q_z = miller_Q_decimal(z_star, 42)
-        ratios = []
-        for J in [20, 30, 40]:
-            amp_J = Q_z[J] / Q3[J].sqrt()
-            amp_J1 = Q_z[J + 1] / Q3[J + 1].sqrt()
-            ratios.append(float(amp_J1 / amp_J))
-        exact_rate = float((Decimal(1) + Decimal(2).sqrt()) / (z_star + (z_star * z_star - 1).sqrt()))
-        print(
-            f"  s/m^2={s_val:.2f} (z_*={float(z_star):.5f}): "
-            f"step growth at J=40 is {ratios[-1]:.6f}, Bernstein exact limit = {exact_rate:.6f}"
-        )
-        assert abs(ratios[-1] - exact_rate) < 2e-2
-        if s_val > s_crit:
-            assert exact_rate > 1.0
-        else:
-            assert exact_rate < 1.0
+    assert square(P) == (1, 0)
+    assert all(square(p) == (0, 0) for p in (p3, p4, p5, p6))
+    assert plus(plus(plus(P, p3), p4), plus(p5, p6)) == (zero, zero)
+    assert square(plus(P, p3)) == (0, 0)
+    assert square(plus(p4, p5)) == square(plus(p5, p6)) == (1, 0)
+    others = [square(plus(x, y)) for x, y in [
+        (p4,p6), (p3,p4), (p3,p5), (p3,p6), (P,p4), (P,p5), (P,p6)]]
+    assert others == [(-2,0), (1,-1), (1,1), (-1,0), (1,1), (-2,-1), (3,0)]
+    assert all(h not in [(0, 0), (1, 0)] for h in others)
+    print("Exact in Q(sqrt(-2)): s_P3=0, s_45=s_56=1, seven other pairs off 0 and 1.")
 
-    # At physical threshold s > 2 m^2, z_* enters [-1, 1] -> Q_J(z_*) does NOT decay exponentially
-    # => limsup |A_4(X0 phi -> X_J phi)|^(1/J) >= 1 + sqrt(2) = 2.41421356!
-    assert abs(inv_base - (1.0 + math.sqrt(2.0))) < 1e-14
-    print(f"  For ALL s > 2 m^2 (z_* in (-1, 1)): limsup |A_4|^(1/J) >= 1 + sqrt(2) = {inv_base:.10f} > 1.")
-    print("Stage 3 PASSED: Parseval divergence, Bernstein threshold, and exponential blowup certified.")
+    # On the path y=v^2, z=(1-y)/(1+y), sin^2(theta)=4y/(1+y)^2,
+    # s_56=(s-1)(1+z)/2. y<0 covers continuation below s=2.
+    for y in [Fraction(-2), Fraction(-1, 10), Fraction(0), Fraction(1)]:
+        s = 2 + y
+        z = (1 - y) / (1 + y)
+        assert z*z + 4*y/(1+y)**2 == 1
+        assert (s-1)*(1+z)/2 == 1
+        assert (z > 1) == (1 < s < 2)
+    tau = math.asinh(1.0)
+    s_crit = 2 * math.sqrt(2.0) - 1
+    assert abs((3 - s_crit)/(s_crit - 1) - math.cosh(tau)) < 1e-14
+    print(f"Strip threshold s_crit/m^2 = {s_crit:.10f}, cosh(tau) = sqrt(2).")
+    # Endpoint z=1: squared simple pole times the spherical measure has
+    # exponent (d-8)/2. This checks local integrability only.
+    for d in range(3, 13):
+        assert (Fraction(d - 8, 2) > -1) == (d >= 7)
+    print("At s=2m^2 a simple z pole is locally square integrable for d>=7.")
+    print("The strip argument at the endpoint requires a surviving angular pole.")
+
+    # d=4 illustration only. For 1/(z_*-z)+1/(z_*+z), z_*>1, the
+    # squared L^2([-1,1],dz) coefficient is 8(2J+1) Q_J(z_*)^2 (even J).
+    # Divide by Q_J(3) for the production cost up to a J-independent factor.
+    Q3 = decimal_Q_at_3(42)
+    print("Even-spin example below s=2m^2 (weighted cost up to a constant):")
+    for value in ["1.75", "1.90", "1.98"]:
+        s = Decimal(value)
+        z = (3 - s) / (s - 1)
+        Qz = miller_Q_decimal(z, 42)
+        plain = [8*(2*J+1)*Qz[J]**2 for J in range(0, 43, 2)]
+        cost = [x / Q3[2*k] for k, x in enumerate(plain)]
+        assert plain[-1] < plain[-2]
+        # Two spin steps for a squared norm give the fourth root.
+        observed = float(cost[-1] / cost[-2])**0.25
+        rate = math.exp(tau - math.acosh(float(z)))
+        assert abs(observed-rate) < 0.02
+        assert (cost[-1] > cost[-2]) == (float(s) > s_crit)
+        print(f"  s/m^2={value}: J=40->42 weighted amplitude rate {observed:.6f},"
+              f" limiting rate {rate:.6f}, unweighted term decreases.")
+    print("Stage 3 PASSED: continuation point, threshold and sample weights agree.")
     return True
 
 
 # ==============================================================================
-# Stage 4: One-Loop Divergence, Finite-Coupling Breakdown, Widths & Stability
+# Stage 4: Physical elastic partial waves and leading two-body widths in d=4
 # ==============================================================================
 
 
-def stage_4_loop_finite_coupling_stability() -> bool:
+def stage_4_elastic_widths() -> bool:
     print("\n" + "=" * 76)
-    print("STAGE 4: 1-Loop Optical Divergence, Finite-Coupling Breakdown & Stability")
+    print("STAGE 4: Physical elastic partial waves and leading two-body widths (d=4)")
     print("=" * 76)
-    Q3 = decimal_Q_at_3(45)
-    inv_base = 1.0 + math.sqrt(2.0)
+    print("Use z_t for identical stu and z_u for a distinguishable elastic su channel.")
+    print("An ordered amplitude alone does not define a physical width.")
 
-    # 1. Finite-coupling breakdown spin scale J_*(c) ~ ln(1/c) / ln(1 + sqrt(2))
-    print("[Finite-coupling unitarity threshold] J_*(c) where c * (1+sqrt(2))^J ~ 1:")
-    for c_val in [1e-1, 1e-2, 1e-4, 1e-8, 1e-16]:
-        J_star = math.log(1.0 / c_val) / math.log(inv_base)
-        assert J_star > 0
-        print(f"  c = {c_val:8.1e} -> unitarity breaks above spin J_*(c) ~ {J_star:6.2f}")
+    # Exact integration in Q + Q log(2) at the pole, independently of the Q_J
+    # recurrence. Store each pair as (coefficient of log(2), constant).
+    # K_n = integral z^n/(3-z) dz from -1 to 1, K_0 = log(2).
+    top = 40
+    K = [(Fraction(1), Fraction(0))]
+    for n in range(1, top + 1):
+        a, b = K[-1]
+        K.append((3 * a, 3 * b - Fraction(1 - (-1)**n, n)))
+    Q_pair = exact_Q_coefficients(top)
+    Q_num = decimal_Q_at_3(top)
+    prev, poly = [], [Fraction(1)]
+    widths = {}
+    for J in range(top + 1):
+        # P_J(z) in increasing powers. Integrate P_J^2 exactly.
+        dJ = 2 * J + 1
+        norm = sum(a * b * Fraction(2, p + q + 1)
+                   for p, a in enumerate(poly) if a
+                   for q, b in enumerate(poly) if b and (p + q) % 2 == 0)
+        assert norm == Fraction(2, dJ) and sum(poly) == 1
+        for channel, sigma in (("stu", 2), ("su", 1)):
+            # R/(c m^2) = 2/3 [1/(3-z)+1/(3+z)] or 2/(3-z).
+            def moment(n, i):
+                factor = Fraction(2 * (1 + (-1)**n), 3) if sigma == 2 else 2
+                return factor * K[n][i]
 
-    # 2. Exact 4D elastic widths m*Gamma_J >= a_J/(16 pi) accumulating at s = m^2
-    # a_J(A_stu) = (4/3)(2J+1) Q_J(3) for even J (c = m = 1)
-    # Also check exact 4D tree partial wave f_J(s) = (c m^6 / (32 pi (m^2-s))) * int_{-1}^1 P_J(z)/((m^2-t)(m^2-u)) dz
-    # Note s+t+u=0, t = -(s/2)(1-z), u = -(s/2)(1+z):
-    # 1/((m^2-t)(m^2-u)) = (1/(2(m^2+s/2))) * [1/(m^2 - t) + 1/(m^2 - u)] (wait: (m^2-t)+(m^2-u) = 2m^2+s!)
-    # Since t+u = -s: (m^2-t)+(m^2-u) = 2m^2 + s =>
-    # 1/((m^2-t)(m^2-u)) = 1/(2m^2+s) * (4/s) * [1/(z0 - z) + 1/(z0 + z)], where z0 = 1 + 2m^2/s!
-    # Therefore for even J: int_{-1}^1 P_J(z) / ((m^2-t)(m^2-u)) dz = 8 Q_J(1+2m^2/s) / (s (s + 2 m^2))!
-    # Check against direct midpoint quadrature at s = 0.7 m^2 and s = 5.0 m^2!
-    print("\n[4D exact partial-wave projection & elastic widths] Verification:")
-    N = 4000
-    dz = 2.0 / N
-    for s_val in [0.7, 5.0]:
-        z0 = Decimal(str(1.0 + 2.0 / s_val))
-        Qz0 = miller_Q_decimal(z0, 8)
-        for J in [0, 2, 4]:
-            num = sum(
-                gegenbauer_unit_normalized(4, J, -1.0 + (k + 0.5) * dz)
-                / (
-                    (1.0 + 0.5 * s_val * (1.0 - (-1.0 + (k + 0.5) * dz)))
-                    * (1.0 + 0.5 * s_val * (1.0 + (-1.0 + (k + 0.5) * dz)))
-                )
-                for k in range(N)
-            ) * dz
-            ex = 8.0 * float(Qz0[J]) / (s_val * (s_val + 2.0))
-            assert abs(num - ex) < 1e-6, f"f_J formula mismatch at s={s_val}, J={J}"
-            fJ_tree = ex / (32.0 * math.pi * (1.0 - s_val))
-            print(f"  s={s_val:3.1f} m^2, J={J}: f_J^tree = {fJ_tree:+.8e} (quad err={abs(num-ex):.1e})")
+            integral = tuple(sum(p * moment(n, i) for n, p in enumerate(poly))
+                             for i in (0, 1))
+            # Coefficients of P_J in R/(c m^2) and of the pole in pi*f_J/(c m^2).
+            residue = tuple(x / norm for x in integral)
+            projected = tuple(x / (32 * sigma) for x in integral)
+            # Independent decay calculation in units pi*m*Gamma/(c m^2).
+            # 1/(2m) flux, integral dPhi_2 = 1/(8 pi), 1/sigma, spin average.
+            decay = tuple(x / (2 * 8 * sigma * dJ) for x in residue)
+            factor = (Fraction(1 + (-1)**J, 48) if sigma == 2 else Fraction(1, 8))
+            assert projected == decay == tuple(factor * x for x in Q_pair[J])
+            if factor:
+                value = float(factor) * float(Q_num[J]) / math.pi
+                assert value > 0
+                widths[channel, J] = value
+        # (J+1) P_{J+1} = (2J+1) z P_J - J P_{J-1}.
+        nxt = [Fraction(0)] + [dJ * p for p in poly]
+        for n, p in enumerate(prev):
+            nxt[n] -= J * p
+        prev, poly = poly, [v / (J + 1) for v in nxt]
+    print("Exact checks, J=0..40: Legendre norm, pole projection, spin average,")
+    print("  identical-pair factor and vanishing odd-J stu residues agree.")
 
-    print("\n[Accumulation point at s = m^2] Even-J elastic partial widths m*Gamma_J / (c m^2):")
-    prev_w = Decimal(1)
+    # Independent off-pole composite Simpson quadrature with c=m=1.
+    # z denotes the physical channel's forward cosine in each case.
+    max_err = 0.0
+    N = 4096
+    for s in [0.7, 5.0]:
+        Qz = miller_Q_decimal(Decimal(1) + 2 / Decimal(str(s)), 4)
+        for channel, sigma in (("stu", 2), ("su", 1)):
+            for J in range(5):
+                def integrand(k):
+                    z = 2.0 * k / N - 1.0
+                    den = (1.0 - s) * (1.0 + 0.5 * s * (1.0 - z))
+                    if sigma == 2:
+                        den *= 1.0 + 0.5 * s * (1.0 + z)
+                    return gegenbauer_unit_normalized(4, J, z) / den
+
+                integral = (integrand(0) + integrand(N)
+                            + math.fsum((4 if k % 2 else 2) * integrand(k)
+                                        for k in range(1, N))) * (2.0 / (3 * N))
+                projected_num = integral / (32 * sigma * math.pi)
+                formula = float(Qz[J]) / (8 * math.pi * s * (1 - s))
+                if sigma == 2:
+                    formula = 0.0 if J % 2 else formula / (s + 2)
+                err = abs(projected_num - formula)
+                assert err < 1e-12, (channel, J, s, err)
+                max_err = max(max_err, err)
+    print(f"Off-pole f_J, s/m^2=0.7,5 and J=0..4: max absolute error {max_err:.2e}")
+
+    print("Elastic contribution r_J/(c m^2) for one state carrying the residue:")
+    print("  J       stu: Q_J(3)/(24 pi)       su: Q_J(3)/(8 pi)")
     for J in [0, 2, 4, 8, 12, 20, 30, 40]:
-        aJ = Decimal(4) / Decimal(3) * Decimal(2 * J + 1) * Q3[J]
-        width_over_c = aJ / (Decimal(16) * Decimal(str(math.pi)))
-        assert width_over_c > 0 and width_over_c < prev_w
-        prev_w = width_over_c
-        print(f"  J={J:2d}: m*Gamma_J / (c m^2) >= {width_over_c:.6e} -> 0+ as J -> inf")
-
-    # 3. Unsubtracted dispersion vacuum instability: A(0,0,0) = +c => lambda_eff = -c < 0
-    # Forward s = t = u = 0: both A_su(0, 0) = c and A_stu(0, 0, 0) = c give V_eff = -(c/24) phi^4
-    A_su_0 = 1.0
-    A_stu_0 = 1.0
-    assert A_su_0 > 0 and A_stu_0 > 0
-    print(f"\n[Vacuum instability] A(0,0,0) = +c => lambda_eff = -c < 0; V(phi) = -(c/24) phi^4 unbounded below.")
-    print("Stage 4 PASSED: Coupled-channel divergence, J_*(c), width accumulation & instability certified.")
+        print(f" {J:2d}          {widths['stu', J]:.8e}          {widths['su', J]:.8e}")
+    q = 3.0 - math.sqrt(8.0)
+    for J in range(2, top + 1, 2):
+        assert 0 < widths["stu", J] < q**2 * widths["stu", J - 2]
+    asymptotic_Q = math.sqrt(math.pi * q / (2 * math.sqrt(8.0) * top)) * q**top
+    ratio = float(Q_num[top]) / asymptotic_Q
+    assert abs(ratio - 1.0) < 0.02
+    print(f"At J={top}, Q_J(3) / leading large-J estimate = {ratio:.8f}.")
+    print("This decreasing elastic contribution gives no upper bound on total widths.")
+    print("Stage 4 PASSED: elastic projections and leading two-body coefficients agree.")
     return True
 
 
 # ==============================================================================
-# Stage 5: Refutation of Calisto-Cheung (2606.26450) 1-Loop Self-Energy
+# Stage 5: Two-point numerical diagnostics
 # ==============================================================================
 
 
@@ -509,9 +537,9 @@ def I2_feyn_quad(x: float, eps: float = 0.0, N: int = 1200) -> complex:
     return 0.5 * total
 
 
-def stage_5_refute_calisto_cheung_self_energy() -> bool:
+def stage_5_check_calisto_cheung_self_energy() -> bool:
     print("\n" + "=" * 76)
-    print("STAGE 5: Exact Refutation of Calisto-Cheung (2606.26450) Self-Energy Cut")
+    print("STAGE 5: Calisto-Cheung two-point function and threshold diagnostics")
     print("=" * 76)
     Q3 = decimal_Q_at_3(45)
 
@@ -524,16 +552,15 @@ def stage_5_refute_calisto_cheung_self_energy() -> bool:
         assert err < 1e-6
         print(f"  x = {x:5.2f}: I2_analytic = {ex:.10f}, I2_Feynman = {num:.10f} (err={err:.2e})")
 
-    # Tachyonic low-energy mass shift Gamma_2(0) = -c m^2 / (32 pi^2) (since lambda = -c < 0)
+    # Unsubtracted two-point correction at zero momentum
     gamma2_zero_over_c = -1.0 / (32.0 * math.pi * math.pi)
     assert abs(I2_exact(0.0) - 1.0) < 1e-14 and gamma2_zero_over_c < 0
-    print(f"  x =  0.00: Gamma_2(0)/(c m^2) = {gamma2_zero_over_c:.8e} < 0 (tachyonic one-loop mass shift)")
+    print(f"  x =  0.00: Gamma_2(0)/(c m^2) = {gamma2_zero_over_c:.8e} < 0 (unsubtracted)")
 
-    # 2. Verify Eq. (20) Im[-Gamma_2^CC(x)] for x > 1 and exact threshold blowup (x-1)^(-1/2)
-    print("\n[Threshold blowup vs Unitary spin-sum] x > 1 comparison (c = m = 1):")
-    # Unitary partial-wave sum over massive states X_J of mass m + massless phi:
-    # Im[-Gamma_2^unitary(x)] = ((x-1)/(16 pi x)) * sum_{J even} a_J (x - 1)^{2J}
-    # Using exact Decimal a_J avoids alternating cancellation bugs completely!
+    # 2. Verify Eq. (20) Im[-Gamma_2^CC(x)] for x > 1 and the threshold behavior (x-1)^(-1/2)
+    print("\n[Threshold blowup vs Model spin-sum] x > 1 comparison (c = m = 1):")
+    # Illustrative off-shell model with a finite spin cutoff
+    # Im[-Gamma_2^model(x)] = ((x-1)/(16 pi x)) * sum_{J even} a_J (x - 1)^{2J}
     a_even_dec = {
         J: (Decimal(4) / Decimal(3)) * Decimal(2 * J + 1) * Q3[J] for J in range(0, 45, 2)
     }
@@ -548,15 +575,15 @@ def stage_5_refute_calisto_cheung_self_energy() -> bool:
             assert rel < 1e-5
         im_cc = im_I2_analytic / (32.0 * math.pi * math.pi)
 
-        # Unitary spin sum (convergent iff (x-1)^2 < 3 + 2*sqrt(2) <=> x < 2 + sqrt(2) = 3.41421356!)
+        # Truncated model sum at even spins 0 through 44
         eps_x = xd - Decimal(1)
         spin_sum = sum(a_even_dec[J] * (eps_x ** (2 * J)) for J in range(0, 45, 2))
-        im_unitary = float((eps_x / (Decimal(16) * Decimal(str(math.pi)) * xd)) * spin_sum)
-        ratio_cc_u = im_cc / im_unitary
+        im_model = float((eps_x / (Decimal(16) * Decimal(str(math.pi)) * xd)) * spin_sum)
+        ratio_cc_u = im_cc / im_model
         if x_val < 3.414:
             print(
-                f"  x={x_val:5.3f}: CC_cut={im_cc:.6e}, Unitary_spin_sum={im_unitary:.6e}, "
-                f"CC/Unitary={ratio_cc_u:.3e}"
+                f"  x={x_val:5.3f}: CC_cut={im_cc:.6e}, Model_spin_sum={im_model:.6e}, "
+                f"CC/Model={ratio_cc_u:.3e}"
             )
         else:
             # Near convergence radius x = 2 + sqrt(2) = 3.41421356
@@ -566,12 +593,12 @@ def stage_5_refute_calisto_cheung_self_energy() -> bool:
                 f"(convergence radius x = 2 + sqrt(2) = {2+math.sqrt(2):.6f})"
             )
 
-    # Check threshold blowup at x=1.001 vs unitary vanishing: ratio must exceed 3e4
+    # Check threshold blowup at x=1.001 vs model: ratio must exceed 3e4
     x0 = Decimal("1.001")
     im_cc_1001 = (1.0 / math.sqrt(1.001 * 0.001) - 1.0 / 1.001) / (32.0 * math.pi)
     im_u_1001 = float(((x0 - 1) / (16 * Decimal(str(math.pi)) * x0)) * sum(a_even_dec[J] * ((x0 - 1) ** (2 * J)) for J in range(0, 45, 2)))
     assert im_cc_1001 / im_u_1001 > 3.0e4
-    # Verify exact radius x = 2 + sqrt(2) from 2606.26450 spin-sum divergence: (x - 1)^2 = 3 + 2*sqrt(2) = (1 + sqrt(2))^2 => x = 2 + sqrt(2)
+    # Infinite series radius for the chosen model from the exponential rate.
     assert abs((1.0 + math.sqrt(2.0)) ** 2 - (3.0 + 2.0 * math.sqrt(2.0))) < 1e-14
 
     # 3. Verify explicit Minkowski pinch identity: l^2 = 0, (l+p)^2 = m^2 => (l-p)^2 - m^2 = 2(p^2 - m^2)
@@ -579,9 +606,7 @@ def stage_5_refute_calisto_cheung_self_energy() -> bool:
     m = 1.0
     p2 = 2.0
     p_vec = (math.sqrt(p2), 0.0, 0.0, 0.0)
-    # On Cut A: l^2 = 0 => l = (E_l, E_l, 0, 0), (l+p)^2 = p^2 + 2 E_l sqrt(p^2) = m^2 -> wait:
-    # (l+p)^2 = m^2 with p = (sqrt(p^2), 0) and l_0 < 0 or l_0 > 0:
-    # Wait: p - (-l) = k1 + k2 where l = -k1 (future-directed k1 + k2 = p) -> l^0 = -|l| = -(p^2 - m^2)/(2 sqrt(p2))!
+    # On shell with negative energy for the massless loop momentum.
     E_l = -(p2 - m * m) / (2.0 * math.sqrt(p2))
     l_cutA = (E_l, -E_l, 0.0, 0.0)
     assert abs(dot(l_cutA, l_cutA)) < 1e-14
@@ -597,24 +622,24 @@ def stage_5_refute_calisto_cheung_self_energy() -> bool:
     assert abs(dot(sub(l_cutB, p_vec), sub(l_cutB, p_vec)) - m * m) < 1e-14
     assert dot(l_cutB, l_cutB) < 0 and abs(dot(l_cutB, l_cutB) - (-(p2 - m * m))) < 1e-14
     print(
-        f"\n[Explicit Minkowski cuts] Cut A pinch = {pinch_val:.4f} = 2(p^2-m^2); "
+        f"\n[Minkowski on-shell identities] Case A denominator = {pinch_val:.4f} = 2(p^2-m^2); "
         f"Cut B l^2 = {dot(l_cutB, l_cutB):.4f} = -(p^2-m^2) < 0 [total cut momentum = 2p]"
     )
-    print("Stage 5 PASSED: Calisto-Cheung 1-loop self-energy unphysical cut & blowup certified.")
+    print("Stage 5 PASSED: Sample integrals, threshold comparison and shell identities.")
     return True
 
 
 # ==============================================================================
-# Stage 6: Exhaustive 15-Pair Cut Scan of Calisto-Cheung 1-Loop 4-Point Gamma_4
+# Stage 6: Pairwise kinematic thresholds
 # ==============================================================================
 
 
-def stage_6_refute_calisto_cheung_four_point() -> bool:
+def stage_6_check_calisto_cheung_four_point() -> bool:
     print("\n" + "=" * 76)
-    print("STAGE 6: Exhaustive 15-Pair Cut Scan of Calisto-Cheung 1-Loop Gamma_4")
+    print("STAGE 6: Calisto-Cheung pairwise thresholds, three routings")
     print("=" * 76)
     # Physical s-channel scattering point p1 + p2 -> (-p3) + (-p4) with m = 1:
-    # s = 10 > 4 m^2, t = -6 < -4 m^2, u = -4 (Wait: let's take t = -6 so -t = 6 > 4 m^2!)
+    # s = 10, t = -6, u = -4 in units of m^2.
     E = math.sqrt(10.0) / 2.0
     ct = -0.2  # t = -2 E^2 (1 - ct) = -5 * 1.2 = -6.0; u = -5 * 0.8 = -4.0
     st = math.sqrt(1.0 - ct * ct)
@@ -632,7 +657,7 @@ def stage_6_refute_calisto_cheung_four_point() -> bool:
 
     # Exhaustive 15-pair scan across F(s,t,u), F(t,u,s), F(u,s,t):
     # Each term F(S, T, U) has 6 propagators depending invariant-wise ONLY on (S, T, U) = ((a1+a2)^2, (a1+a3)^2, (a1+a4)^2):
-    # Pair (i,j) cut opens iff Q_ij^2 > thr_ij = (m_i + m_j)^2.
+    # Strict excess over the two-body threshold is a kinematic test only.
     def scan_F(name: str, S: float, T: float, U: float) -> list[tuple[str, float, float]]:
         # Propagator masses: (1, 2) massless; (3, 4, 5, 6) mass m = 1
         # Exact pair Q_ij^2 in terms of (S, T, U):
@@ -666,18 +691,18 @@ def stage_6_refute_calisto_cheung_four_point() -> bool:
         open_cuts = [(lbl, Q2, thr) for lbl, Q2, thr in pairs if Q2 > thr + 1e-9]
         print(f"\n--- {name} ---")
         for lbl, Q2, thr in open_cuts:
-            print(f"  OPEN CUT {lbl}: Q^2 = {Q2:6.1f} > thr = {thr:3.1f}")
+            print(f"  ABOVE THRESHOLD {lbl}: Q^2 = {Q2:6.1f} > thr = {thr:3.1f}")
         return open_cuts
 
     c_stu = scan_F("F(s, t, u) [prefactor 1/(m^2 - s)^2]", s_val, t_val, u_val)
     c_tus = scan_F("F(t, u, s) [prefactor 1/(m^2 - t)^2]", t_val, u_val, s_val)
     c_ust = scan_F("F(u, s, t) [prefactor 1/(m^2 - u)^2]", u_val, s_val, t_val)
 
-    # Check 1: Zero [0, m] inelastic phi + X_J cuts anywhere in Gamma_4!
+    # Check 1: No mixed pair passes this threshold test for the sampled routings.
     for cuts in (c_stu, c_tus, c_ust):
-        assert all("[0, m]" not in lbl for lbl, _, _ in cuts), "Unexpected phi+X_J cut found!"
+        assert all("[0, m]" not in lbl for lbl, _, _ in cuts), "Unexpected mixed threshold!"
 
-    # Check 2: Physical-sheet unphysical negative-t cuts (3,4) and (5,6) at -t = 6 > 4 m^2 in F(t,u,s)!
+    # Check 2: Pairs (3,4) and (5,6) in F(t,u,s) have -t = 6 > 4 m^2.
     tus_labels = [lbl for lbl, _, _ in c_tus]
     assert "(3,4) [m, m]" in tus_labels and "(5,6) [m, m]" in tus_labels
     assert "(3,6) [m, m]" in tus_labels and "(4,5) [m, m]" in tus_labels
@@ -702,27 +727,25 @@ def stage_6_refute_calisto_cheung_four_point() -> bool:
     assert k1[0] > 0 and k2[0] > 0
     assert abs(dot(k1, k1) - 1.0) < 1e-12 and abs(dot(k2, k2) - 1.0) < 1e-12
     print(
-        f"\n[Explicit Cut (3,4) on physical s-channel sheet] Real on-shell k1+k2 = p1-p3: "
+        f"\n[Pair (3,4), kinematics only] Real on-shell k1+k2 = p1-p3: "
         f"k1^2={dot(k1,k1):.12f}, k2^2={dot(k2,k2):.12f}, Q^2={Q2:.1f} > 4m^2"
     )
-    print(
-        "  AND the genuine s > 4m^2 two-massive-particle cuts in F(t,u,s) & F(u,s,t) carry\n"
-        "  unphysical overall double poles 1/(m^2 - t)^2 and 1/(m^2 - u)^2 (respectively)."
-    )
-    print("Stage 6 PASSED: All 4 Calisto-Cheung 4-point 1-loop optical-theorem obstructions certified.")
+    print("Stage 6 PASSED: Pair thresholds and on-shell momenta. No sheet assignment inferred.")
     return True
 
 
 def main() -> int:
+    if not __debug__:
+        raise RuntimeError("Run without -O. Checks rely on assertions.")
     t0 = time.perf_counter()
     print(f"PC-003385 Verification Suite running on {platform.system()} {platform.machine()} (Python {sys.version.split()[0]})")
     stages = [
         ("Stage 1: All-d Spin Weights & Decay", stage_1_all_d_spectrum),
         ("Stage 2: Higher-Point Rational Kinematics", stage_2_higher_point_kinematics),
-        ("Stage 3: Parseval & Bernstein Spin Blowup", stage_3_parseval_and_bernstein),
-        ("Stage 4: Loop Divergence, Widths & Stability", stage_4_loop_finite_coupling_stability),
-        ("Stage 5: Calisto-Cheung 1-Loop Self-Energy", stage_5_refute_calisto_cheung_self_energy),
-        ("Stage 6: Calisto-Cheung 1-Loop 4-Point Cuts", stage_6_refute_calisto_cheung_four_point),
+        ("Stage 3: Complex Pole & Weighted Spin", stage_3_weighted_spin),
+        ("Stage 4: Elastic Projections & Widths", stage_4_elastic_widths),
+        ("Stage 5: Calisto-Cheung 1-Loop Self-Energy", stage_5_check_calisto_cheung_self_energy),
+        ("Stage 6: Calisto-Cheung Pair Thresholds", stage_6_check_calisto_cheung_four_point),
     ]
     passed = 0
     for name, fn in stages:
