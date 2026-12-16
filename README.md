@@ -3,7 +3,7 @@
 A curated collection of self-contained, machine-verified solutions and rigorous progress on open research problems in theoretical physics and mathematical physics (targeting **OpenRSI Physics Commons** and related open-problem registries).
 
 - **Author**: Qingyun Qian, The Hong Kong University of Science and Technology (Guangzhou) ([https://github.com/QingyunQian](https://github.com/QingyunQian))
-- **Verification Standard**: Every problem folder is completely self-contained, includes a publication-grade mathematical proof (`proof.md`), a standalone pure-Python standard-library verifier (`python3 -IS verify_all.py`, zero external dependencies and zero floating-point trust in proof assertions), verbatim verification output (`verification_output.txt`), a research log (`log.md`), and a privacy-audited AI trajectory (`trace/session_trajectory_redacted.jsonl`).
+- **Verification Standard** Each entry includes a mathematical proof, a reproducible check, verbatim output, a work log and redacted activity. Run `python3 -IS verify_all.py` from the problem folder. PC-002370 uses only the Python standard library. The two quantum Tanner codes share a folder. Their quick checks use standard-library Python and their complete verification also requires C++20 and OpenMP. Both workflows use exact arithmetic for proof assertions.
 - **License**: Unless otherwise noted in a subfolder, text and data are licensed under **CC BY 4.0** and code under **Apache-2.0**.
 
 ---
@@ -14,6 +14,8 @@ A curated collection of self-contained, machine-verified solutions and rigorous 
 | :--- | :--- | :--- | :--- | :--- |
 | **`PC-002370`** | [`problems/PC-002370-photon-graviton-halfspace/`](problems/PC-002370-photon-graviton-halfspace/) | High-Energy Theory / Gravitation | Infrared-finite DD-strip positivity bounds on 4D Einstein–Maxwell EFT ($4\alpha_1 \mp \beta/M_{\mathrm{Pl}}^2$ and $\alpha_2$); exact Neumann zero-mode decoupling, nonlocal Weyl formula, 1D-marginal Bochner obstruction & $\mathbb{R}^2$-PSD Bessel solution, unconditional all-$\ell$/all-$s_\parallel$ PSD proof, 160-bit certified allowances across $\epsilon_{\mathrm{wall}} \in [10^{-8}, 10^{-3}]$ (submitted as `physics-commons#1342`) | `python3 -IS verify_all.py` (6 stages, 160-bit `IV`, `PASS`) |
 | **`PC-001963`** | [`problems/PC-001963-vector-maxwell-landscape/`](problems/PC-001963-vector-maxwell-landscape/) | Optics & Photonics / Mathematical Physics | Continuum 3D vector polarization-dependent localization landscape tensor $\mathbf{\Lambda}(\mathbf{r}; k_0, \eta)$ directly from $\varepsilon(\mathbf{r})$ via anti-signed elliptic Maxwell operator $\mathcal{W}_{-\sigma}(k_0)$; non-normal amplitude/polarization & barrier confinement bounds (zero Petermann factor), sharp discontinuous-$\varepsilon$ 3D Maxwell Combes–Thomas decay, exact scalar TM & Filoche–Mayboroda limits, tested on pure magnetic-dipole/quadrupole grains & $12\times 12\times 14$ dense granular open slab ($\rho=0.443$) | `python3 -IS verify_all.py` (5 stages, 160-bit `IV`, `PASS`) + `benchmark_3d_dense_slab.py` (3 benchmarks, `PASS`) |
+| **`PC-090083`** | [432-qubit Tanner code](problems/PC-090083-PC-090084-tanner-distance/) | Quantum information | $d_X=29$, $d_Z=30$, $d=29$ | `python3 -IS verify_all.py --length 432` |
+| **`PC-090084`** | [468-qubit Tanner code](problems/PC-090083-PC-090084-tanner-distance/) | Quantum information | $d_X=31$, $d_Z=29$, $d=29$ | `python3 -IS verify_all.py --length 468` |
 
 ---
 
