@@ -1,0 +1,79 @@
+==============================================================================
+PC-001963 EXACT VERIFIER (Pure Python Stdlib, 160-Bit Dyadic Interval Proofs)
+==============================================================================
+
+==============================================================================
+STAGE 1: 3D Yee de Rham Complex, Open-Slab DtN, & Anti-Signed Ellipticity (160-bit IV)
+==============================================================================
+  [PASS] Silver-Muller ABC        (nE=44) | curl*grad=0, A0*G_eps<9.8e-45, Trad*G_eps<0.0e+00, recip<4.1e-46, Poynting>=0, max long RQ=-126.22 < -2.89
+  [PASS] Exact Rayleigh-Bloch DtN (nE=44) | curl*grad=0, A0*G_eps<9.8e-45, Trad*G_eps<0.0e+00, recip<1.5e-43, Poynting>=0, max long RQ=-126.22 < -2.89
+
+==============================================================================
+STAGE 2: Exact 2D High-Contrast Scalar TM Limit & Filoche-Mayboroda Recovery (160-bit IV)
+==============================================================================
+  [PASS] 2D High-Contrast (9:1) Scalar TM Limit | TE leakage < 1.75e-38, ||Lambda_yy^3D - Y_scal^2D|| < 1.89e-39
+  [PASS] Closed-Static Filoche-Mayboroda Limit | max |S_Herm(eta=1e-12) - 2 u_FM^2| = 3.48e-24 (< 1e-20)
+
+==============================================================================
+STAGE 3: Exact Analytical Mie Magnetic-Dipole Dominance (n=3 Sphere, 160-bit IV)
+==============================================================================
+  [PASS] n=3 Mie sphere at k0*a=1.002: |b1|^2 in [0.999994, 0.999994], |a1|^2 in [0.361631, 0.361631]
+  [PASS] Magnetic-dipole cross-section share Q_MD/Q_tot >= 0.7337 (73.3%+), Q_ED/Q_tot <= 0.2653 -> ED approx insufficient!
+
+==============================================================================
+STAGE 4: 160-Bit Interval Certification of Theorems 1 & 2 on 3D Finite-Grain Open Slab
+==============================================================================
+  [PASS] 3D Finite-Grain Slab (3x3x3, nE=99, 2x2x2 grain eps=9): Q=4.03, ||G_eps E|| < 4.50e-45, delta_res=0.78417
+  [PASS] Theorem 1 (all 99 edges): max ratio in [0.285130, 0.285130] <= 1.000000
+  [PASS] Theorem 1 (all 27 cells x 3 pols): max ratio <= 0.248845 <= 1.000000
+  [PASS] Theorem 2 (bottom-40% barrier): E_bar=0.03457 <= op-norm ub 0.10698 <= trace ub 0.33155
+  [PASS] 3-Solve Hermitized Sandwich S_Herm <= 4 ||f||^2 Y_jj: max ratio <= 0.012313 <= 1.000000
+
+==============================================================================
+STAGE 5: 160-Bit Interval Certification of Theorem 3 (3D Maxwell Combes-Thomas Decay)
+==============================================================================
+  [PASS] 3D PEC Barrier (2x2x4, m=40, eps=9 grain): ||A_p*G_p|| < 8.1e-45, certified gap gamma_bar >= 3.250 at k0^2=6.50
+  [PASS] Theorem 3 Analytic Combes-Thomas Rate: alpha_* in [0.48305, 0.48305]
+  [PASS] At alpha = 0.2500: Theta_*(alpha) in [0.49962, 0.49962] < 1.00000
+  [PASS] Certified tilted barrier invertibility: sigma_min(e^{alpha z} W_bar e^{-alpha z}) > 1.62625 > 0 (160-bit Cholesky PASS!)
+  [PASS] Cross-slab Gramian attenuation (dz=1.0): ||P_top Y_bar e_bot|| <= 0.001628 <= 0.294199 (bound verified!)
+
+==============================================================================
+ALL 5 VERIFICATION STAGES PASSED WITH ZERO ERRORS IN 23.93s!
+==============================================================================
+
+JSON SUMMARY:
+{
+  "stage3_mie_n3": {
+    "x_md": 1.002,
+    "b1_abs2_lo": 0.9999943880794594,
+    "a1_abs2_hi": 0.3616311480137716,
+    "Q_MD_share_lo": 0.7337366497636842,
+    "Q_ED_share_hi": 0.26534351672952583
+  },
+  "stage4_3d_slab": {
+    "nE": 99,
+    "Q_mode": 4.0251977110601205,
+    "div_ub": 4.4954736825096276e-45,
+    "delta_res_ub": 0.784173485419528,
+    "thm1_edge_max_ratio_ub": 0.2851296794087783,
+    "thm1_cell_max_ratio_ub": 0.2488451055038246,
+    "thm2_E_bar_ub": 0.03456604189186761,
+    "thm2_op_bound_ub": 0.10697832240605529,
+    "thm2_trace_bound_ub": 0.33154758324509576,
+    "herm_sandwich_max_ratio_ub": 0.012312662024814177
+  },
+  "stage5_combes_thomas": {
+    "m_pec": 40,
+    "k0_sq": 6.5,
+    "gamma_bar_lb": 3.25,
+    "alpha_star_lo": 0.48305227626479014,
+    "alpha_star_hi": 0.48305227626479014,
+    "alpha_test": 0.25,
+    "Theta_ub": 0.4996152306460306,
+    "tilted_smin_lb": 1.6262505004004004,
+    "cross_slab_gram_norm_ub": 0.0016277965740831236,
+    "cross_slab_gram_bound_ub": 0.29419854549070945
+  },
+  "elapsed_seconds": 23.93
+}
