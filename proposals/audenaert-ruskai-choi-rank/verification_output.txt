@@ -1,0 +1,19 @@
+==============================================================================
+CALIBRATION & VERIFIER: Strong Ruskai-Audenaert Conjecture
+==============================================================================
+
+[Check 1] Exact d_out = 2 contraction-midpoint decomposition (d_in = 2, 3, 4)
+  d_in=2, d_out=2: orig_rank=4 -> summand ranks=[2, 2], avg_err=4.96e-16: PASS
+  d_in=3, d_out=2: orig_rank=6 -> summand ranks=[3, 3], avg_err=6.83e-16: PASS
+  d_in=4, d_out=2: orig_rank=8 -> summand ranks=[4, 4], avg_err=1.80e-15: PASS
+
+[Check 2] Constructive Strong RA for random cq-channels in d_in = d_out = 3 (Kumar-Wolf Thm. 12)
+  d_in=3, d_out=3 (cq): orig_rank=9 -> summand ranks=[3, 3, 3], avg_err=8.64e-16: PASS
+
+[Check 3] Completely depolarizing qutrit channel (Choi rank 9 -> three rank-3 channels)
+  d_in=3, d_out=3 (depol): orig_rank=9 -> summand ranks=[3, 3, 3], avg_err=3.05e-16: PASS
+
+[Check 4] Negative control (Choi rank 4 > d_in = 3 must fail)
+  Rank-9 trivial split accepted? False (ranks=[9, 9, 9]): PASS
+
+ALL 4 CHECKS PASSED (0 FAILURES)

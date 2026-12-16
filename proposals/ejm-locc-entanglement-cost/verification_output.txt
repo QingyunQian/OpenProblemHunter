@@ -1,0 +1,18 @@
+==============================================================================
+CALIBRATION & VERIFIER: LOCC Entanglement Cost of the Elegant Joint Measurement
+==============================================================================
+
+[Check 1] Exact tetrahedral & entanglement properties of Gisin's EJM basis
+  Orthonormality ||U^dag U - I|| = 7.85e-16: PASS
+  Reduced eigenvalues: 0.0669872981, 0.9330127019 (exact): PASS
+  Entanglement entropy S(rho_A) = 0.3545789027 ebits, |r_A| = sqrt(3)/2, concurrence = 0.5, tangle = 0.25: PASS
+
+[Check 2] Pauwels et al. (PRX 2025, Eq. 5) EJM matrix cross-check
+  Pauwels et al. Eq. (5) matches exact EJM spectrum & tetrahedral invariants: PASS
+
+[Check 3] Exact 1-ebit deterministic LOCC implementation via teleportation
+  Max ||M_k^eff - |Phi_k><Phi_k||| = 4.44e-16 (resource = 1.000000 ebit): PASS
+
+[Check 4] Known analytic entanglement lower bound (theta >= pi/12): S >= 0.3545789027 ebits: PASS
+
+ALL 4 CHECKS PASSED (0 FAILURES)

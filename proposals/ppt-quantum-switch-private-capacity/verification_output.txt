@@ -1,0 +1,21 @@
+==============================================================================
+CALIBRATION & VERIFIER: PPT Quantum SWITCH Private Capacity Threshold
+==============================================================================
+
+[Check 1] Control |+/-> block-diagonality and d = 2 impossibility on random EB channels
+  Trial 1 (random d=2 EB): offdiag=3.37e-17, min_PT=+0.0032, I_c=-0.7876: PASS
+  Trial 2 (random d=2 EB): offdiag=2.22e-17, min_PT=+0.0060, I_c=-0.7846: PASS
+  Trial 3 (random d=2 EB): offdiag=2.52e-17, min_PT=+0.0027, I_c=-0.7491: PASS
+  Trial 4 (random d=2 EB): offdiag=1.59e-17, min_PT=-0.0808, I_c=-0.5131: PASS
+  Trial 5 (random d=2 EB): offdiag=2.02e-17, min_PT=-0.0335, I_c=-0.6616: PASS
+
+[Check 2] Completely depolarizing qubit channel (EB): SWITCH is PPT with I_c <= 0
+  d=2 depol: offdiag=7.62e-18, min_PT=+0.062500, is_ppt=True, I_c=-0.795566: PASS
+
+[Check 3] Wu et al. (arXiv:2407.02726) switched BB84 channel N_{1-q} at q = 0.15
+  BB84 N_{1-q} (q=0.15): offdiag=4.32e-17, min_PT=-0.255519, is_ppt=False, I_c=+0.194044: PASS
+
+[Check 4] Chiribella et al. (arXiv:1810.10457) XY-Pauli EB channel SWITCH
+  XY-Pauli EB: offdiag=4.45e-18, min_PT=-0.250000, is_ppt=False, I_c=+1.000000: PASS
+
+ALL 4 CHECKS PASSED (0 FAILURES)
