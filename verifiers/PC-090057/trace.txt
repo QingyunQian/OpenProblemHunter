@@ -1,0 +1,38 @@
+2026-12-16 12:08:18 UTC | Read public catalog statusnew/live.json, PC-90057 (expert).
+12:08:18–12:08:40 UTC | GitHub issue search for PC-90057 returned #965. No corresponding Verifier issue.
+12:08:40 UTC | Opened proposal #965. The criterion concerns the energy set of the infinite operator.
+12:09:50 UTC | OPENBLAS_NUM_THREADS=1 python scout.tmp
+NumPy eigvalsh on candidate periodic and antiperiodic matrices, approximate band widths and half-costs.
+5 13 max width 0.09807857217289394 cost 2.99768704883856
+8 21 max width 0.03456485177640739 cost 2.9972153959904215
+13 34 max width 0.017124373343152244 cost 2.9950496242328426
+21 55 max width 0.007023954733906788 cost 2.985421251410567
+12:10:00 UTC | OPENBLAS_NUM_THREADS=1 python scout2.tmp
+Rounded endpoints to millionths after dilating by 4 millionths.
+12:10:57 UTC | python3 -I verify.py --self-test
+PASS 4 positives, 81 cubic controls, 12 rejections
+The two scouting scripts are exploratory only. The verification regenerates the rigorous sign enclosures without spectral fitting.
+Wed Dec 16 12:11:21 UTC 2026
+$ python3 -I verify.py --self-test
+{'valid': True, 'bands': 55, 'alpha': ['67199999999989/176000000000000', '67200000000011/176000000000000'], 'inflation': '44000011/14000007000000', 'max_diameter': '879/125000', 'half_cost_upper': '1495127/500000'}
+{'valid': True, 'bands': 13, 'alpha': ['79999999999987/208000000000000', '80000000000013/208000000000000'], 'inflation': '44000011/14000007000000', 'max_diameter': '12261/125000', 'half_cost_upper': '2997953/1000000'}
+{'valid': True, 'bands': 3, 'alpha': ['15999999999997/48000000000000', '16000000000003/48000000000000'], 'inflation': '44000011/14000007000000', 'max_diameter': '146411/100000', 'half_cost_upper': '584243/200000'}
+{'valid': True, 'bands': 13, 'alpha': ['127999999999987/208000000000000', '128000000000013/208000000000000'], 'inflation': '44000011/14000007000000', 'max_diameter': '12261/125000', 'half_cost_upper': '2997953/1000000'}
+reject content or diameter
+reject content or diameter
+reject band edge
+reject band edge
+reject band edge
+reject integer field
+reject count
+reject order
+reject band edge
+reject approximant
+reject domain
+reject keys
+PASS 4 positives, 81 cubic controls, 12 rejections
+$ python3 -I -O verify.py --self-test
+PASS 4 positives, 81 cubic controls, 12 rejections
+$ python3 -I verify.py --example > example.json && python3 -I -O verify.py example.json
+{"valid": true, "bands": 55, "alpha": ["67199999999989/176000000000000", "67200000000011/176000000000000"], "inflation": "44000011/14000007000000", "max_diameter": "879/125000", "half_cost_upper": "1495127/500000"}
+Wed Dec 16 12:11:26 UTC 2026

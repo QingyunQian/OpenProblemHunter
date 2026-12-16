@@ -1,0 +1,63 @@
+$ python3 -I verify.py --self-test
+{'valid': True, 'bands': 55, 'alpha': ['67199999999989/176000000000000', '67200000000011/176000000000000'], 'inflation': '44000011/14000007000000', 'max_diameter': '879/125000', 'half_cost_upper': '1495127/500000'}
+{'valid': True, 'bands': 13, 'alpha': ['79999999999987/208000000000000', '80000000000013/208000000000000'], 'inflation': '44000011/14000007000000', 'max_diameter': '12261/125000', 'half_cost_upper': '2997953/1000000'}
+{'valid': True, 'bands': 3, 'alpha': ['15999999999997/48000000000000', '16000000000003/48000000000000'], 'inflation': '44000011/14000007000000', 'max_diameter': '146411/100000', 'half_cost_upper': '584243/200000'}
+{'valid': True, 'bands': 13, 'alpha': ['127999999999987/208000000000000', '128000000000013/208000000000000'], 'inflation': '44000011/14000007000000', 'max_diameter': '12261/125000', 'half_cost_upper': '2997953/1000000'}
+reject content or diameter
+reject content or diameter
+reject band edge
+reject band edge
+reject band edge
+reject integer field
+reject count
+reject order
+reject band edge
+reject approximant
+reject domain
+reject keys
+PASS 4 positives, 81 cubic controls, 12 rejections
+exit 0
+
+$ python3 -IO verify.py --self-test
+{'valid': True, 'bands': 55, 'alpha': ['67199999999989/176000000000000', '67200000000011/176000000000000'], 'inflation': '44000011/14000007000000', 'max_diameter': '879/125000', 'half_cost_upper': '1495127/500000'}
+{'valid': True, 'bands': 13, 'alpha': ['79999999999987/208000000000000', '80000000000013/208000000000000'], 'inflation': '44000011/14000007000000', 'max_diameter': '12261/125000', 'half_cost_upper': '2997953/1000000'}
+{'valid': True, 'bands': 3, 'alpha': ['15999999999997/48000000000000', '16000000000003/48000000000000'], 'inflation': '44000011/14000007000000', 'max_diameter': '146411/100000', 'half_cost_upper': '584243/200000'}
+{'valid': True, 'bands': 13, 'alpha': ['127999999999987/208000000000000', '128000000000013/208000000000000'], 'inflation': '44000011/14000007000000', 'max_diameter': '12261/125000', 'half_cost_upper': '2997953/1000000'}
+reject content or diameter
+reject content or diameter
+reject band edge
+reject band edge
+reject band edge
+reject integer field
+reject count
+reject order
+reject band edge
+reject approximant
+reject domain
+reject keys
+PASS 4 positives, 81 cubic controls, 12 rejections
+exit 0
+
+$ python3 -I verify.py --example
+(stdout saved as example.json)
+exit 0
+
+$ python3 -I verify.py example.json
+{"valid": true, "bands": 55, "alpha": ["67199999999989/176000000000000", "67200000000011/176000000000000"], "inflation": "44000011/14000007000000", "max_diameter": "879/125000", "half_cost_upper": "1495127/500000"}
+exit 0
+
+$ python3 -IO verify.py example.json
+{"valid": true, "bands": 55, "alpha": ["67199999999989/176000000000000", "67200000000011/176000000000000"], "inflation": "44000011/14000007000000", "max_diameter": "879/125000", "half_cost_upper": "1495127/500000"}
+exit 0
+
+$ python3 -IO verify.py reject-empty.json
+{"valid": false, "error": "keys"}
+exit 1
+
+$ python3 -IO verify.py reject-invalid.json
+{"valid": false, "error": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"}
+exit 1
+
+$ python3 -IO verify.py reject-extra.json
+{"valid": false, "error": "keys"}
+exit 1
