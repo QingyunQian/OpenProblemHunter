@@ -1,0 +1,7 @@
+=== Calibration: semigroup-mixed-unitarity-loss (Bhat & Devendra 2512.23598v3) ===
+[PASS] Calib 1 (Example 5.11 GKLS generator, d=3): unital_err=0.00e+00, tp_err=0.00e+00, min_gkls_eig=-5.306e-17; Phi_0.5 & Phi_4.0 CPTP+unital: True
+[PASS] Calib 2 (Non-MU witness at t=0.5 < t_*=1.403352): <W, J(L)>=-0.1111111111 (exact -1/9), <W, J(Phi_0.5)>=-0.0257926746 (formula diff 6.94e-18), exact Mendl-Wolf min_U=0.000000, U(3)-opt min_U=-9.48e-17 => strictly NOT mixed unitary
+[PASS] Calib 3 (Explicit MU decomposition at t=4.0): terms=23, recon_err=2.782e-13, max_U_err=5.56e-16, min_p=8.327e-03
+[PASS] Calib 4 (Remark 5.3 untwisted WH semigroup at t=0.5): exact analytic icosahedral MU decomposition (61 unitaries), recon_err=5.448e-16
+[PASS] Calib 5 (Negative controls): W_Gamma fails to witness MU channel Phi_4.0 (<W,J(Phi_4)>=0.084992 >= min_U=-9.48e-17)=True; non-GKLS generator (-L) rejected (min_gkls_eig=-3.333e-01)=True
+OVERALL: ALL CALIBRATIONS PASSED

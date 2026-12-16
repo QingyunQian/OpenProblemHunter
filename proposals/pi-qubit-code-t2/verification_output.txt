@@ -1,0 +1,6 @@
+=== Calibration: pi-qubit-code-t2 (d=5 permutation-invariant qubit codes) ===
+[PASS] Calib 1 (n=21 Q_{4,2,4,-}): exact SymPy KL residual = 0; 256-Pauli numerical max_err = 2.220e-16
+[PASS] Calib 2 (n=19 PR code): 9-eq residual = 8.434e-81, mpmath 5x5 KL diag = 6.772e-82, offdiag = 1.132e-82, Kantorovich h = 2.024e-77 (< 0.5 certifies exact real root), 256-Pauli max_err = 8.327e-17
+[PASS] Calib 3 (Exact rational MacWilliams-Farkas): (n=17,K=2,d=5) exact rational Farkas certified = True (b^T x = 1.0000 > 0, max A^T x = -2.160e+00 <= 0); (n=18,K=2,d=5) LP feasible = True (sole open length)
+[PASS] Calib 4 (Negative control, n=17 broken ansatz): rejected as expected with max KL error = 8.201e-01
+OVERALL: ALL CALIBRATIONS PASSED

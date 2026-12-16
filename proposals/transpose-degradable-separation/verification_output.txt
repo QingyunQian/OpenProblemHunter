@@ -1,0 +1,6 @@
+=== Calibration: transpose-degradable-separation ===
+[PASS] Calib 1 (Qubit AD gamma=0.25, degradable): Phi CPTP=True, D CPTP=True, ||D o Phi - Phi^c||_F = 5.551e-17
+[PASS] Calib 2 (Qubit AD gamma=0.75, non-degradable): antidegradable err=5.551e-17; dual certificate min_eig=0.034703 > 0, Tr(Z J(Phi^c))+Tr(H)=-0.541025 < 0 => rigorously NOT degradable
+[PASS] Calib 3 (1->2 universal qubit cloner W_CP, 2603.23628 Cor. 1): Phi^c PPT=True, transpose-degrading err=1.755e-16, ordinary degrading (T_CP^{(2->1)}) err=3.273e-16
+[PASS] Calib 4 (Negative controls): non-CP transpose map rejected (min_eig=-1.00)=True; bogus dual certificate for degradable AD(0.25) rejected (min_eig=-0.279, obj=0.075)=True
+OVERALL: ALL CALIBRATIONS PASSED
