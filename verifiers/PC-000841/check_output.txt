@@ -1,0 +1,67 @@
+$ python3 -I verify.py --self-test
+{'valid': True, 'initial_density': '18/19', 'radius': '1', 'best_density': '18/19', 'beats_minkowski': False, 'contacts': 7, 'box_count': 343}
+{'valid': True, 'initial_density': '18/19', 'radius': '1', 'best_density': '18/19', 'beats_minkowski': False, 'contacts': 14, 'box_count': 490}
+{'valid': True, 'initial_density': '1/48', 'radius': '2', 'best_density': '1/6', 'beats_minkowski': False, 'contacts': 3, 'box_count': 27}
+{'valid': True, 'initial_density': '18/19', 'radius': '1', 'best_density': '18/19', 'beats_minkowski': False, 'contacts': 7, 'box_count': 245}
+independent rotation 7/4 1
+{'valid': True, 'initial_density': '1/192', 'radius': '7/4', 'best_density': '343/12288', 'beats_minkowski': False, 'contacts': 1, 'box_count': 46}
+reject strict improvement
+reject maximal radius
+reject interior overlap
+reject interior overlap
+reject singular basis
+reject interior overlap
+reject zero quaternion
+reject mode
+reject integer
+reject interior overlap
+reject fields
+reject maximal radius
+PASS
+exit 0
+
+$ python3 -IO verify.py --self-test
+{'valid': True, 'initial_density': '18/19', 'radius': '1', 'best_density': '18/19', 'beats_minkowski': False, 'contacts': 7, 'box_count': 343}
+{'valid': True, 'initial_density': '18/19', 'radius': '1', 'best_density': '18/19', 'beats_minkowski': False, 'contacts': 14, 'box_count': 490}
+{'valid': True, 'initial_density': '1/48', 'radius': '2', 'best_density': '1/6', 'beats_minkowski': False, 'contacts': 3, 'box_count': 27}
+{'valid': True, 'initial_density': '18/19', 'radius': '1', 'best_density': '18/19', 'beats_minkowski': False, 'contacts': 7, 'box_count': 245}
+independent rotation 7/4 1
+{'valid': True, 'initial_density': '1/192', 'radius': '7/4', 'best_density': '343/12288', 'beats_minkowski': False, 'contacts': 1, 'box_count': 46}
+reject strict improvement
+reject maximal radius
+reject interior overlap
+reject interior overlap
+reject singular basis
+reject interior overlap
+reject zero quaternion
+reject mode
+reject integer
+reject interior overlap
+reject fields
+reject maximal radius
+PASS
+exit 0
+
+$ python3 -I verify.py --example
+(stdout saved as example.json)
+exit 0
+
+$ python3 -I verify.py example.json
+{"valid": true, "initial_density": "18/19", "radius": "1", "best_density": "18/19", "beats_minkowski": false, "contacts": 7, "box_count": 343}
+exit 0
+
+$ python3 -IO verify.py example.json
+{"valid": true, "initial_density": "18/19", "radius": "1", "best_density": "18/19", "beats_minkowski": false, "contacts": 7, "box_count": 343}
+exit 0
+
+$ python3 -IO verify.py reject-empty.json
+{"valid": false, "reason": "fields"}
+exit 1
+
+$ python3 -IO verify.py reject-invalid.json
+{"valid": false, "reason": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"}
+exit 1
+
+$ python3 -IO verify.py reject-extra.json
+{"valid": false, "reason": "fields"}
+exit 1
