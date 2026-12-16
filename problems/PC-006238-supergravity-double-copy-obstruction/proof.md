@@ -1,179 +1,220 @@
-# Refutation of Universal Tree-Level Double-Copy Constructibility for Flat-Vacuum Two-Derivative Supergravities (PC-006238)
+# PC-6238 · Tree-level double copies of a fixed analytic supergravity
 
-**Verdict:** **Disproof (Counterexample & Exact Obstruction Theorems).** Not every local, unitary, two-derivative four-dimensional supergravity admitting a Minkowski vacuum admits a local gauge-theory double copy reproducing its complete on-shell tree-level S-matrix, particle spectrum, and factorization residues under any pole-consistent tensor-product projection.
+**Qingyun Qian · Partial result · Revision of [#1631](https://github.com/OpenRSI-Foundation/physics-commons/issues/1631)**
 
----
+The main result is Theorem 3. One explicit analytic supergravity excludes all finite algebraic constructions defined in §4, irrespective of their size. Section 4.4 extends the obstruction to a class of massless copies with infinitely many higher-dimension interactions. Theorems 1 and 2 are independent four-point tests with different hypotheses. The earlier claim of a disproof for arbitrary local factors and projections is withdrawn. The unrestricted problem remains open here.
 
-## Executive Summary
+## 1. A common target
 
-Problem **PC-006238** asks whether every local, unitary, two-derivative supergravity theory admitting a flat Minkowski vacuum—including ungauged, matter-coupled, and gauged models—possesses a pair of local gauge theories $(L, R)$ with compatible masses and external-state assignments whose tree-level amplitude double copy reproduces the complete supergravity spectrum, factorization residues, and all on-shell tree amplitudes under any projection of tensor-product states consistent on the poles.
+### 1.1. Model 1A
 
-We resolve this conjecture in the **negative** by constructing three explicit families of local, unitary, two-derivative 4D supergravities with exact Minkowski vacua ($V \equiv 0$) and proving four interlocking obstruction theorems:
+Use four-dimensional $\mathcal N=1$ Poincaré supergravity with one Abelian vector multiplet and one neutral chiral multiplet. In Planck units take $K=z\bar z$, $W=0$, no Fayet–Iliopoulos term, and a holomorphic gauge kinetic function
+$$
+f(z)=1+\sum_{k\ge2} c_{k+2}z^k/k!,\qquad c_4\ne0 .
+$$
+Work on a neighborhood of zero with $\operatorname{Re} f>0$. The standard two-derivative supergravity action (see Plauschinn, below) gives, in signature $(+---)$ with curvature convention chosen for the healthy Einstein term,
+$$
+\mathcal L_{\rm bos}/\sqrt{-g}=
+-\tfrac12 R+\partial_\mu z\,\partial^\mu\bar z
+-\tfrac14\operatorname{Re} f\,F_{\mu\nu}F^{\mu\nu}
++\tfrac14\operatorname{Im} f\,F_{\mu\nu}{}^\star F^{\mu\nu}.
+$$
+Equivalently the vector terms are $-\tfrac14 f(F^+)^2-\tfrac14\bar f(F^-)^2$ for $F^\pm=(F\pm i{}^\star F)/2$. The F and D auxiliary sources vanish in the vacuum. The potential vanishes identically, the scalar metric is one and $f(0)=1$. At $z=0$ there is an unbroken, perturbatively unitary Minkowski vacuum with massless gravity, vector and chiral multiplets. Section 4 specifies the **same single function** for every test and proves positivity on an explicit disk.
 
-1. **Explicit Flat-Vacuum Counterexamples (Section 1):**
-   - **Model 1A** ($\mathcal{N}=1$ supergravity + 1 Abelian vector multiplet + 1 massless chiral multiplet with canonical Kähler potential $K(\Phi,\bar\Phi)=\Phi\bar\Phi$, $W=0$, and holomorphic gauge kinetic function $f(\Phi)=1+\sum_{k=2}^{M}\frac{c_{k+2}}{k!}\kappa^k\Phi^k$, $c_4\neq 0$).
-   - **Model 1B** ($\mathcal{N}=2$ ungauged Maxwell–Einstein supergravity with $n_V=1$ vector multiplet and deformed non-homogeneous special-Kähler prepotential $F(X^0,X^1)=-\frac{i}{2}((X^0)^2-(X^1)^2)+\sum_{k=4}^{M+2}\frac{c_k}{k!}\kappa^{k-2}\frac{(X^1)^k}{(X^0)^{k-2}}$ in special gauge $X^0=1, X^1=z$).
-   - **Model 2** ($\mathcal{N}=1$ pure chiral supergravity with $W=0$ and $\mathrm{U}(1)$-symmetric Kähler potential $K(\Phi,\bar\Phi)=\Phi\bar\Phi+\sum_{k=2}^{M}\frac{a_k}{(k!)^2}\kappa^{2k-2}(\Phi\bar\Phi)^k$).
+### 1.2. Required four-point data
 
-   All three models are unitary ($g_{z\bar z}(0)=1 > 0$, canonical positive Maxwell kinetic term $\mathcal{N}_{IJ}(0)=-i\delta_{IJ}$ in Models 1A/1B), local, two-derivative, and possess an exact flat Minkowski vacuum at the origin with identically vanishing scalar potential $V \equiv 0$. Yet Models 1A and 1B both generate a **nonzero, strictly pole-free four-point contact amplitude**
-   $$\mathcal{M}_4\bigl(1_{A_1}^+, 2_{A_1}^+, 3_{\bar\phi}, 4_{\bar\phi}\bigr) \propto \kappa^2 c_4\,[1\,2]^2 \neq 0,$$
-   while having **zero** cubic $(A_1^+, A_1^+, \phi)$ / $(A_1^+, A_1^+, \bar\phi)$ vertices and **zero** $s$-channel pole in $\mathcal{M}_4(1_{A_1}^+, 2_{A_1}^+, 3_{A_1}^-, 4_{A_1}^-)$:
-   $$\operatorname{Res}_{s=0}\,\mathcal{M}_4\bigl(1_{A_1}^+, 2_{A_1}^+, 3_{A_1}^-, 4_{A_1}^-\bigr) = 0.$$
-   Moreover, via an exact 256-component 4D Lorentz tensor proof of the self-dual contact propagator $\langle F^+_{ab}(P)F^+_{cd}(-P)\rangle = -\frac{1}{4}(g_{ac}g_{bd}-g_{ad}g_{bc}+i\epsilon_{abcd})$, we demonstrate the exact special-Kähler cancellation $C-\frac{1}{2}A^2=0$ in the $\mathrm{SU}(1,1)/\mathrm{U}(1)$ symmetric-coset limit $c_k=0$ versus the non-vanishing non-homogeneous obstruction $D-\frac{1}{2}B^2=\operatorname{diag}(0,-\frac{i}{2}c_4)$ for $c_4\neq 0$.
+Choose the convention where the positive-helicity photon has dotted field strength and selects the holomorphic interaction (complex conjugate all labels if needed). Let $S$ be the scalar state paired with that interaction. The $z^2(F^+)^2$ vertex produces
+$$
+M(A^+,A^+,S,S)=\text{const}\cdot c_4[12]^2,\qquad \text{const}\ne0 .
+$$
+There is no cancellation from exchange. The only minimal photon cubic with bosons comes from the Maxwell stress tensor, which in spinor notation is proportional to $F_{\alpha\beta}\bar F_{\dot\alpha\dot\beta}$ and needs opposite chiralities. There is no charged matter and $f'(0)=0$. Thus neither $A^+A^+$ nor $A^+S$ sources a cubic, including in the elastic comparisons below. Bosonic external trees cannot exchange a lone fermion. This also fixes the homogeneous momentum degree of the nonzero target at two.
 
-2. **Theorem 1 — Unconditional Two-Derivative Gauge-Theory Obstruction (Class I, Section 2):** Over all $3\times 3\times 5\times 5 = 225$ four-point helicity splits $(h^L, h^R)$ with $h^L+h^R=(+1,+1,0,0)$ and $|h_i^{L,R}|\le 1$, **no** pair of local, unitary, two-derivative gauge theories—regardless of gauge group, matter representations, Chern–Simons/Yukawa/scalar couplings, spontaneous Higgsing, explicit masses, or arbitrary pole-consistent tensor-product projections—can produce $\mathcal{M}_4(1_A^+, 2_A^+, 3_{\bar\phi}, 4_{\bar\phi}) \propto [1\,2]^2$ without simultaneously violating $\operatorname{Res}_{s=0}\mathcal{M}_4(1_A^+, 2_A^+, 3_A^-, 4_A^-) = 0$ (via exact unitarity positivity) or introducing unphysical massive poles/states. In particular, we prove an exact Lie-algebra theorem showing $(T^1\varphi_{\mathrm{phys}})^\dagger(T^b v)\equiv 0$ for every unbroken generator $T^1 v=0$ and broken Goldstone $T^b v$, eliminating two-derivative $(A_{\mathrm{massless}}, W_{\mathrm{massive}}, \varphi_{\mathrm{phys}})$ couplings.
+## 2. Theorem 1. A four-fermion obstruction using two elastic residues
 
-3. **Theorem 2 — All-Orders Higher-Derivative Color-Dual Classification (Class II, Section 3):** Relaxing renormalizability to **arbitrary** local higher-derivative gauge-theory operators compatible with 4-point BCJ color-kinematics duality, exact 4D dimensional partitioning $\deg A_4^L + \deg A_4^R = 0$ eliminates 200 of 225 helicity splits outright and restricts all remaining orbits:
-   - **Orbit 1** (`(+1,+1,0,0) \otimes (0,0,0,0)` at partition $(+2,-2)$) is solved uniquely by BCJ Jacobi over $\mathbb{Q}$: any non-vanishing $[1\,2]^2$ contact amplitude uniquely forces the dim-6 $F^3$ gluon vertex ($c_{F^3}\neq 0$) in the graviton gauge sector and cubic scalar $\mu_R\tilde\varphi^3$, contaminating $\mathcal{M}_4(A^+,A^+,A^-,A^-)$ (and $\mathcal{M}_4(h^{++},h^{++},h^{--},h^{--})$ when $G_2=G_1$) with forbidden positive-definite degree-6 and degree-8 poles.
-   - **Orbits at partition `(-1,+1)`** (`25` splits in `8` symmetry orbits): `13` fermion-scalar orbits fail BCJ Jacobi identically ($n_s^R + n_t^R + n_u^R \neq 0$); `6` vanish identically for massless $p_4^2=0$; and the remaining `6` (`(0,0,0,2)\otimes(2,2,0,-2)` and `(0,2,0,0)\otimes(2,0,0,0)`)—including the explicit BCJ-satisfying pair `(YM + c_5\,\partial\varphi(F^+)^2) \otimes (YM + \mu_R\tilde\varphi^3)` giving $-s F_L(1,2,3,4) A_R(1,2,4,3) = +[1\,2]^2$—necessarily activate a non-zero $s$-channel residue $|c_5\mu_R|^2[1\,2]^2\langle 3\,4\rangle^2/s$ in $\mathcal{M}_4(A^+,A^+,A^-,A^-)$.
+Write $A=A^+$ and denote its CPT partner by $A^c$. Let $S$ denote the outgoing scalar **selected by the nonzero contact** $c_4[12]^2$, with conjugate $S^c$. This convention avoids an ambiguity from interchanging a scalar field and its outgoing particle. Model 1A has
+$$
+M(A,A,S,S)\ne0,\qquad
+\operatorname{Res}_{s=0}M(A,A,A^c,A^c)=
+\operatorname{Res}_{s=0}M(A,S,A^c,S^c)=0,
+\quad s=(p_1+p_2)^2 .
+$$
+Indeed the chiral multiplet is neutral, $f'(0)=0$, the Maxwell stress tensor pairs opposite chiralities, and no cubic couples $AS$ to a single particle.
 
-4. **Theorem 3 — Unbounded Functional Moduli & Non-Homogeneous Geometry Obstruction (Section 4):** Choosing $M$ arbitrarily large at **fixed finite massless field content** (6+6 real degrees of freedom in Model 1A, 4+4 in Model 1B, 2+2 in Model 2), the counterexample families carry an unbounded tower $\{c_4, c_5, \dots, c_{M+2}\}$ (or $\{a_2, \dots, a_M\}$) of algebraically independent on-shell contact moduli. Any pair of local two-derivative gauge theories with finite field content $(N_L, N_R)$ spans a finite-dimensional parameter space bounded by $P(N_L, N_R)$, yielding $M > P(N_L, N_R)$ and ruling out even **non-unitary / ghost-projected** two-derivative gauge-theory double copies at fixed finite spectrum.
+**Claim and scope.** These data are incompatible with a massless four-point graph double copy satisfying the following hypotheses.
 
-5. **Theorem 4 — Exact Symmetric Coset Benchmark $c_k = 0$ (Section 5):** Using exact $\mathbb{F}_P$ ($P = 10^9+7$) 4D spinor-helicity kinematics, we verify that at $c_k=0$ the standard KLT product $[\mathcal{N}=2\;\mathrm{SYM}]\otimes[\mathrm{pure\;YM}]$ reproduces $\mathcal{M}_4(h^{++},h^{++},h^{--},h^{--}) = -[1\,2]^4\langle 3\,4\rangle^4/(s t u)$, $\mathcal{M}_4(z,\bar z,z,\bar z) = -u^3/(s t)$, and $\mathcal{M}_4(A_1^+,A_1^+,\bar z,\bar z)=0$, demonstrating that the obstruction switches on sharply the instant non-homogeneous geometry ($c_4\neq 0$) deforms the coset.
+1. $A$ is a linear combination of $f_L^+\otimes f_R^+$ and $S$ lies in the sum of $f_L^-\otimes f_R^+$ and $f_L^+\otimes f_R^-$, with arbitrary species coefficients. Here $f^\pm$ has helicity $\pm\tfrac12$.
+2. In each factor the four-fermion graphs use ordinary minimal vector currents and nonderivative Yukawa vertices, with massless propagators. The copy pairs the graphs over a single common propagator and has no independent four-fermion or double-copy contact term. The current representation must compute the copy, either directly or by a valid numerator equivalence.
+3. For each exchange type the species sums glue the two vertex tensors by the same constant CPT pairing in the full graph and its crossed elastic test. The elastic pairing is positive definite. Any projection acts on the entire current contraction and preserves the exchange types $s_L\otimes s_R$, $g_L\otimes s_R$ and $s_L\otimes g_R$, where $s_{L,R}$ denotes a factor scalar. These assumptions allow non-adjoint matter and missing channels. They are stronger than matching poles alone.
 
----
+**Proof.** Strip universal spinor factors from the cubic vertices. Write $C$ for the scalar-pair current sourced by $AA$. For example if $A=\sum a_{ij} f_i^+\otimes f_j^+$ then
+$$
+C_{mn}=\sum_{i,j,k,l}a_{ij}a_{kl}Y^m_{L,ik}Y^n_{R,jl}.
+$$
+Include all orientation, species and allowed projection coefficients in the currents. On the complex factorization branch $\langle12\rangle=[34]=0$ with $[12]\langle34\rangle\ne0$, the first elastic residue is, up to a common nonzero normalization,
+$$
+[12]^2\langle34\rangle^2\,\|C\|^2.
+$$
+Thus $C=0$ and the whole $s$ graph of $M(A,A,S,S)$ vanishes. The norm is of the **summed** cubic current. Individual flavor contributions may interfere.
 
-## 1. Explicit Flat-Vacuum Two-Derivative Supergravity Counterexamples
+For $S_{-+}=\sum b_{kl}f_k^-\otimes f_l^+$ the $AS_{-+}$ current is a vector times a scalar, with coefficient
+$$
+D_{-+,mn}=\sum_{i,j,k,l}a_{ij}b_{kl}G^m_{L,ik}Y^n_{R,jl}.
+$$
+The other component gives $D_{+-}$ with the vector on the right. On the same branch the vector vertex has spinor factor $[P1]^2/[12]$ and the Yukawa vertex $[12]$, with $P=-(p_1+p_2)$. These factors follow from the three little-group weights and one power of momentum per vertex. CPT gives the angle-bracket partner. Gluing the two vertices in the **second** elastic test therefore gives
+$$
+\operatorname{Res}_{s=0} M(A,S,A^c,S^c)\ \propto\ 
+\langle3|P|1]^2\big(\|D_{-+}\|^2+\|D_{+-}\|^2\big).
+$$
+The common factor is generically nonzero since $\langle3|P|1]=-\langle32\rangle[21]$. Normalize the two orthogonal current spaces to absorb positive constants. Both $D$'s vanish. Positivity concerns the species metric after stripping the common kinematic factor, with complexified external momenta.
 
-### 1.1 Model 1A: $\mathcal{N}=1$ Supergravity + Abelian Vector + Massless Chiral Multiplet
+To see why this also removes the regular part, return to the ordering $(A,A,S,S)$ and set $t=(p_1+p_3)^2=\langle13\rangle[31]$. For two $S_{-+}$ legs the left current contraction is proportional to $[12]\langle34\rangle$ by the two-component Fierz identity. Longitudinal terms drop by the massless Dirac equation. The right contraction is proportional to $[13][24]$. The full $t$ graph is thus proportional to
+$$
+\frac{[12]\langle34\rangle[13][24]}{t}\,
+\mathcal B(D_{-+},D_{-+})
+=[12]^2\mathcal B(D_{-+},D_{-+}),
+$$
+using $\langle34\rangle[24]=\langle31\rangle[12]$. Here $\mathcal B$ is the bilinear propagator pairing, which need not be positive. This graph can indeed be regular and nonzero if only the first elastic test is imposed. The second test sets its coefficient to zero. Exchanging legs 3 and 4 gives the $u$ graph, and interchanging the factors treats $S_{+-}$. With one scalar of each type, each factor has three positive and one negative fermion helicities, so no channel can pair two Yukawa vertices or two vector currents. This exhausts the graphs under the stated hypotheses. $\square$
 
-Consider 4D $\mathcal{N}=1$ Poincare supergravity coupled to one Abelian vector multiplet $(A_\mu, \lambda)$ and one massless chiral multiplet $(\phi, \chi)$ defined by:
-$$K(\Phi, \bar\Phi) = \Phi\bar\Phi, \qquad W(\Phi) = 0, \qquad f(\Phi) = 1 + \sum_{k=2}^{M} \frac{c_{k+2}}{k!}\kappa^k \Phi^k \qquad (c_4 \neq 0).$$
-Because $W \equiv 0$ and the Abelian sector carries no FI $D$-term, the F-term and D-term scalar potential vanishes identically: $V(\phi, \bar\phi) \equiv 0$. Expanding around $\phi = 0$ yields the local, unitary, two-derivative bosonic Lagrangian:
-$$\mathcal{L}_{\mathrm{1A}} = -\frac{1}{2\kappa^2}R - \partial_\mu\phi\,\partial^\mu\bar\phi - \frac{1}{4}\operatorname{Re} f(\phi)\,F_{\mu\nu}F^{\mu\nu} + \frac{1}{4}\operatorname{Im} f(\phi)\,F_{\mu\nu}\tilde F^{\mu\nu}.$$
-At $\phi = 0$: $K_{\phi\bar\phi}(0) = 1 > 0$ and $f(0) = 1 > 0$, giving canonical positive-definite kinetic terms for all massless states $(h_{\mu\nu}, \psi_\mu; A_\mu, \lambda; \phi, \chi)$. Introducing self-dual/anti-self-dual field strengths $F^\pm_{\mu\nu} = \frac{1}{2}(F_{\mu\nu} \pm i\tilde F_{\mu\nu})$ with $\tilde F_{\mu\nu} = \frac{1}{2}\epsilon_{\mu\nu\rho\sigma}F^{\rho\sigma}$ ($\epsilon_{0123}=+1$, signature $(+,-,-,-)$), the gauge-kinetic terms become:
-$$\mathcal{L}_{\mathrm{vec}} = -\frac{1}{4} f(\phi)\,(F^+)^2 - \frac{1}{4} \bar f(\bar\phi)\,(F^-)^2.$$
-Since $f'(0) = 0$, the cubic vertices $(A^+, A^+, \phi)$ and $(A^+, A^+, \bar\phi)$ are **identically zero**, whereas the quadratic coefficient $\frac{c_4}{2}\kappa^2\phi^2$ generates an exact four-point contact amplitude (and similarly $\frac{c_{k+2}}{k!}\kappa^k\phi^k$ at $(k+2)$-point):
-$$\mathcal{M}_4\bigl(1_A^+, 2_A^+, 3_{\bar\phi}, 4_{\bar\phi}\bigr) = -\frac{\kappa^2 c_4}{2}\,(F_1^+\!\cdot F_2^+) \propto \kappa^2 c_4\,[1\,2]^2 \neq 0,$$
-with zero poles in $s, t, u$, and zero scalar exchange residue in the photon helicity-conserving amplitude:
-$$\operatorname{Res}_{s=0}\,\mathcal{M}_4\bigl(1_A^+, 2_A^+, 3_A^-, 4_A^-\bigr) = 0.$$
+This argument does not classify projections that mix these sources with other product sectors, numerator representations with independent local remainders, massive exchanges, or indefinite metrics. A pole test alone cannot determine a four-point contact.
 
-### 1.2 Model 1B: $\mathcal{N}=2$ Ungauged Supergravity ($n_V=1$) with Non-Homogeneous Prepotential
+## 3. Theorem 2. A four-point obstruction for an ordinary massless adjoint KLT product
 
-In 4D $\mathcal{N}=2$ ungauged Maxwell–Einstein supergravity with $n_V = 1$ vector multiplet, the couplings are completely fixed by a holomorphic prepotential $F(X^0, X^1)$ homogeneous of degree 2. We choose the non-homogeneous deformation of the flat-metric $\mathrm{SU}(1,1)/\mathrm{U}(1)$ coset prepotential:
-$$F(X^0, X^1) = -\frac{i}{2}\bigl((X^0)^2 - (X^1)^2\bigr) + \frac{\kappa^2 c_4}{24}\frac{(X^1)^4}{(X^0)^2} + \frac{\kappa^3 c_5}{120}\frac{(X^1)^5}{(X^0)^3} + \frac{\kappa^4 c_6}{720}\frac{(X^1)^6}{(X^0)^4} + \dots$$
-In the standard special coordinate gauge $X^0 = 1$, $X^1 = z$ (working in $\kappa = 1$ units), Euler homogeneity fixes $F_1 = \partial_z F$, $F_0 = 2F - z F_1$, $F_{11} = \partial_z^2 F$, $F_{01} = F_1 - z F_{11}$, and $F_{00} = F_0 - z F_{01}$. Exact power-series evaluation over $\mathbb{Q}(i)$ (Stage 1 of `verify_all.py` across six rational parameter choices $(c_4, c_5, c_6)$) certifies:
-1. **Minkowski Vacuum & Positive Kähler Metric:** $e^{-K} = i(\bar X^I F_I - X^I \bar F_I) = 2 - 2|z|^2 + \mathcal{O}(z^4)$, yielding $g_{z\bar z}(0) = \partial_z\partial_{\bar z} K(0) = 1 > 0$ and identically vanishing scalar potential $V \equiv 0$.
-2. **Canonical Maxwell Kinetic Matrix:** The special-Kähler period matrix
-   $$\mathcal{N}_{IJ} = \bar F_{IJ} + 2 i\,\frac{(\operatorname{Im} F_{IK}) X^K (\operatorname{Im} F_{JL}) X^L}{X^M (\operatorname{Im} F_{MN}) X^N}$$
-   satisfies $\mathcal{N}_{IJ}(0) = -i\delta_{IJ}$ (positive kinetic matrix $-\operatorname{Im}\mathcal{N}_{IJ}(0) = +\delta_{IJ}$).
-3. **Chiral Coupling Matrix $f^+_{IJ} \equiv -i\bar{\mathcal{N}}_{IJ}$:** Defining $\mathcal{L}_{\mathrm{vec}} = -\frac{1}{4} f^+_{IJ}(z,\bar z)(F^{I+})^2 - \frac{1}{4}\overline{f^+_{IJ}}(F^{I-})^2$ and expanding $f^+_{IJ}(z,\bar z) = \delta_{IJ} + A_{IJ}\bar z + B_{IJ} z + C_{IJ}\bar z^2 + D_{IJ} z^2 + E_{IJ} z^3 + G_{IJ} z^4 + \dots$, exact $\mathbb{Q}(i)$ series expansion gives:
-   $$A = \begin{pmatrix} 0 & -2 \\ -2 & 0 \end{pmatrix}, \qquad B = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}, \qquad C = \begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix},$$
-   $$D = \begin{pmatrix} 0 & 0 \\ 0 & -\frac{i}{2} c_4 \end{pmatrix}, \qquad E_{11} = -\frac{i}{6} c_5, \qquad G_{11} = -\frac{i}{24} c_6,$$
-   with identically zero $z^k$ terms in $f^+_{00}, f^+_{01}$ through $k=4$ and zero $z\bar z$ term in $f^+_{11}$.
+**Hypotheses.** Use four-dimensional complex on-shell momenta. Write $s_{ij}=(p_i+p_j)^2=\langle ij\rangle[ji]$. Assume a finite linear combination of ordinary adjoint products proportional to
+$$
+-s_{12}A_L(1,2,3,4)A_R(1,2,4,3)
+$$
+with momentum-independent helicity-preserving state maps. Assume both factors admit small-momentum expansions with no negative homogeneous degrees at four points. For **each zero-degree coefficient** impose the following conditions.
 
-### 1.3 Exact 256-Component 4D Contact Propagator & Coset vs. Non-Homogeneous Mechanism
+1. The standard four-point BCJ relations and ordering symmetries hold with consistent statistics signs. In particular $K=s_{12}s_{23} A(1,2,3,4)$ is the same up to sign using any ordering and its two adjacent invariants.
+2. $K$ is a polynomial in spinor brackets. This is an explicit locality hypothesis on the ordered amplitudes. Each generic adjacent pole is at most simple, with residue given by products of massless three-point amplitudes, each homogeneous of degree one. The sum over the cut pairs opposite outgoing helicities.
 
-Because $(F^{I+})^2$ contains one time derivative on $A_\mu$, $t$- and $u$-channel photon exchanges between two $(F^+)^2$ vertices collapse to local 4-point contact terms. Specifically, Stage 2 of `verify_all.py` checks all $4^4 = 256$ Lorentz components over exact $\mathbb{Q}(i)$ across 5 generic off-shell 4-momenta $P\in\mathbb{Q}^4$ ($P^2 \neq 0$) and 3 covariant-gauge parameters $\xi\in\{0, 3, -7/5\}$ to establish the exact identity:
-$$\bigl\langle F^+_{ab}(P)\,F^+_{cd}(-P)\bigr\rangle = -\frac{1}{4}\bigl(g_{ac}g_{bd} - g_{ad}g_{bc} + i\epsilon_{abcd}\bigr),$$
-which is **100% independent of both $P$ and $\xi$**, and acts on any pair of on-shell self-dual polarizations $*F_i^+ = -i F_i^+$ with exact eigenvalue $-1$. Combining the 4-point contact term with $t$- and $u$-channel photon exchanges gives an exact effective four-point coupling matrix:
-$$\mathcal{M}_4\bigl(1_{A_I}^+, 2_{A_J}^+, 3_{\bar\phi}, 4_{\bar\phi}\bigr) \propto \Bigl(C - \frac{1}{2}A^2\Bigr)_{IJ}[1\,2]^2, \qquad \mathcal{M}_4\bigl(1_{A_I}^+, 2_{A_J}^+, 3_{\phi}, 4_{\phi}\bigr) \propto \Bigl(D - \frac{1}{2}B^2\Bigr)_{IJ}[1\,2]^2.$$
-This explains both sides of the geometry at once:
-- In the **$\bar z^2$ (coset) sector**, $C - \frac{1}{2}A^2 = \begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix} - \frac{1}{2}\begin{pmatrix} -2 & 0 \\ 0 & -2 \end{pmatrix}^2 = \mathbf{0}$ cancels identically, matching the symmetric-space $\mathcal{N}=2$ double copy at $c_k = 0$.
-- In the **$z^2$ (non-homogeneous) sector**, $B = 0$ leaves $D - \frac{1}{2}B^2 = \operatorname{diag}(0, -\frac{i}{2}c_4) \neq \mathbf{0}$, producing the exact pole-free amplitude $\mathcal{M}_4(1_{A_1}^+, 2_{A_1}^+, 3_\phi, 4_\phi) \propto \kappa^2 c_4 [1\,2]^2 \neq 0$, while $B_{11} = A_{11} = 0$ keeps $\operatorname{Res}_{s=0}\mathcal{M}_4(1_{A_1}^+, 2_{A_1}^+, 3_{A_1}^-, 4_{A_1}^-) = 0$. Setting $c_4=0, c_5\neq 0$ (or $c_4=c_5=0, c_6\neq 0$) similarly creates independent pole-free 5-point ($[1\,2]^2$) and 6-point ($[1\,2]^2$) contact amplitudes.
+Then the target in §1.2 is impossible. Higher positive powers in either factor are unrestricted. For instance the degree assumptions apply to canonical massless tree power counting with no interaction of dimension below four (§4.4), when the ordering and locality assumptions also hold.
 
-### 1.4 Model 2: $\mathcal{N}=1$ Pure Chiral Supergravity ($W = 0$)
+**Proof.** At a generic four-point factorization with $\langle ij\rangle=0$ and the other two channel invariants nonzero, $[kl]=0$ on the complementary pair. The two three-point amplitudes use opposite spinor branches. A degree-one three-point amplitude built out of square brackets has sum of outgoing helicities $+1$, and an angle-bracket one has sum $-1$. This follows by uniformly scaling all spinors of the active chirality and using the little-group weights, also for ratios of brackets. Internal helicities cancel. A nonzero residue thus requires $\sum_i h_i=0$ in that gauge factor.
 
-To demonstrate that pure scalar self-interactions alone already defeat finite-content double copies, consider $\mathcal{N}=1$ supergravity coupled to one chiral multiplet $(\phi, \chi)$ with $W=0$ and $\mathrm{U}(1)$-invariant Kähler potential:
-$$K(\Phi, \bar\Phi) = \Phi\bar\Phi + \sum_{k=2}^{M}\frac{a_k}{(k!)^2}\,\kappa^{2k-2}(\Phi\bar\Phi)^k.$$
-Stage 6 of `verify_all.py` certifies over exact $\mathbb{Q}$ through $k=10$ that $g_{z\bar z}(z\bar z) = 1 + \sum_{k=2}^M \frac{a_k}{((k-1)!)^2}\kappa^{2k-2}(z\bar z)^{k-1}$ has $g_{z\bar z}(0)=1$, Kähler curvature $R_{z\bar z z\bar z}(0) = -a_2\kappa^2$, zero odd-point vertices by exact $\mathrm{U}(1)$ invariance, and a diagonal full-rank Jacobian linking $\{a_2,\dots,a_M\}$ to $M-1$ algebraically independent on-shell contact moduli $\mathcal{M}_{2k}(\phi^k, \bar\phi^k)$.
+Suppose $\sum_i h_i\ne0$. On each of the six generic loci $\langle ij\rangle=0$, write $K$ in an ordering with $i,j$ adjacent. The vanishing residue implies $K=0$ there. This step alone would leave room for rational regular terms. To finish, assemble the undotted spinors into a rank-two matrix with four columns. Momentum conservation says the rows of the dotted matrix span the orthogonal complement for generic rank two. Thus
+$$
+[ij]=\tau\,\epsilon_{ijkl}\langle kl\rangle
+$$
+for the complementary pair in either order, with no summation and a common nonzero $\tau$. Conversely every such undotted matrix and nonzero $\tau$ arises by choosing a basis of the complement and adjusting its determinant. The generic points used above have just one vanishing undotted minor.
 
----
+Each bracket has momentum degree one. Substitute the complementary minors into the homogeneous degree-four polynomial $K$. The resulting polynomial in the eight undotted entries and $\tau$ has degree eight in those entries. It vanishes on a dense open subset of each of the six determinantal hypersurfaces. In the polynomial ring over $\mathbb C$ the six minors are distinct nonassociate irreducibles (each is a generic two-by-two determinant). Each therefore divides the polynomial. Their product has degree twelve in the undotted entries, forcing the polynomial to vanish. Hence a nonzero degree-zero factor requires vanishing helicity sum.
 
-## 2. Theorem 1: Unconditional Obstruction for All Two-Derivative Gauge Theories (Class I)
+Under $p_i\mapsto\lambda p_i$ the KLT prefactor has degree two. Only the two degree-zero coefficients can contribute to degree two. Both have zero helicity sum if nonzero, while the required external helicities $(+1,+1,0,0)$ sum to two. Constant helicity-preserving superpositions cannot change that conclusion. $\square$
 
-**Theorem 1 (No-Go in Class I).** *No pair of local, unitary, two-derivative gauge theories $(L, R)$—with arbitrary compact or non-Abelian gauge groups, arbitrary Yukawa/scalar couplings, arbitrary spontaneous Higgsing or explicit fermion/scalar masses, and arbitrary pole-consistent projection of tensor-product states—can double-copy to a theory containing the spectrum and four-point tree amplitudes of Model 1A or Model 1B with $c_4 \neq 0$.*
+**Boundary of the result.** This replaces the previous higher-derivative classification. Negative-degree pieces can pair with positive ones. A dimension-five $\varphi^2\psi^2$ vertex in a non-adjoint channel, a relevant scalar cubic paired with a dimension-five interaction, massive exchange, modified KLT kernels, or a ghost prescription outside these factorization assumptions need separate analysis. Neither this theorem nor finite field content alone excludes them. Theorem 3 has its own hypotheses and is not used in this proof.
 
-### Proof Architecture
+## 4. Theorem 3. One analytic supergravity against all finite algebraic constructions
 
-Suppose a pair $(L, R)$ reproduces $A_1^+, A_1^-, \phi, \bar\phi$ (up to linear combinations of tensor-product states consistent on all factorization poles). At 4 points, KLT / BCJ gives $\mathcal{M}_4^{\mathrm{DC}} = -s\,A_4^L(1,2,3,4)\,A_4^R(1,2,4,3)$ (or bilinear sums over multiplets). Because $\mathcal{M}_4(1_{A_1}^+, 2_{A_1}^+, 3_{\bar\phi}, 4_{\bar\phi}) \propto [1\,2]^2$ is **pole-free of momentum degree $+2$**, the constituent amplitudes must obey $\deg A_4^L + \deg A_4^R = 0$.
+**Statement.** In Model 1A take the chiral multiplet neutral, set $\kappa=1$ by choice of units, and take $M=\infty$. Write $\ell_j$ for the $j$-th prime. The **single** choice
+$$
+f(z)=1+\sum_{k=2}^\infty c_{k+2}\frac{z^k}{k!},
+\qquad c_{k+2}=\exp(-\sqrt{\ell_{k-1}})
+\tag{4.1}
+$$
+has no tree double copy in the finite algebraic class defined below, for any finite numbers of left and right states. A separate almost-everywhere statement covers countable collections of finite-dimensional locally Lipschitz families.
 
-1. **Exhaustive 225-Split Massless Classification (Stage 3):** Enumerating all $3 \times 3 \times 5 \times 5 = 225$ helicity splits $(h^L, h^R)$ with $h^L + h^R = (+1, +1, 0, 0)$ and $|h_i^{L,R}| \le 1$:
-   - **112 splits** fail fermion parity ($\sum_i h_i^L \notin \mathbb{Z}$).
-   - **108 splits** vanish identically in every renormalizable massless two-derivative gauge theory (all-plus/single-minus gluon identities and chiral Yukawa/gauge selection rules).
-   - **3 negative-degree splits** at $\deg \mathcal{M}_4 = 0$ (`(+1,0,0,0)\otimes(0,+1,0,0)`, $L\leftrightarrow R$, and `(\frac{1}{2},\frac{1}{2},0,0)^{\otimes 2}` using $\mu\varphi^3$) carry explicit $1/s$ poles of degree $0$, never $[1\,2]^2$.
-   - **Only 2 splits** at partition $(0,0)$ can yield momentum degree $+2$:
-     $$(+\tfrac{1}{2}, +\tfrac{1}{2}, -\tfrac{1}{2}, -\tfrac{1}{2}) \otimes (+\tfrac{1}{2}, +\tfrac{1}{2}, +\tfrac{1}{2}, +\tfrac{1}{2}) \qquad\text{and}\qquad L \leftrightarrow R.$$
-     Here $s$-channel Yukawa scalar exchange gives $-s\left(\frac{[1\,2]\langle 3\,4\rangle}{s}\right)\left(\frac{[1\,2][4\,3]}{s}\right) = -[1\,2]^2$, verified numerically over $\mathbb{F}_P$ in Stage 3.
+**Class and scope.** Let $\mathbb A=\overline{\mathbb Q}\subset\mathbb C$. For each proposed construction allow any finite list $t=(t_1,\ldots,t_D)$ of real numbers, fixed across **all** multiplicities. Include the real and imaginary parts of all input constants, couplings, masses, vacuum data, representation matrices, normalizations, state identifications, continuous projection matrices and any signed internal-state weights. Require the regular stripped tree amplitudes at algebraic external data to be algebraic over $\mathbb A(t)$. The integer $D$ can grow without bound from one construction to another.
 
-2. **Elimination of the 2 Surviving $4f\otimes 4f$ Splits via Unitarity Positivity:** Let $\{C_{ab}\}$ denote the coefficient matrix assembling the photon $A_1^+ = \sum_{a,b} C_{ab}(\psi_L^{+a}\otimes\psi_R^{+b})$ weighted by the Yukawa couplings into the internal real scalar channel $s = (p_1+p_2)^2$. Producing $\mathcal{M}_4^{\mathrm{DC}}(1_{A_1}^+, 2_{A_1}^+, 3_{\bar\phi}, 4_{\bar\phi}) \neq 0$ requires $\sum_{a,b} C_{ab}\,\tilde y^L_a \tilde y^R_b \neq 0$, hence $C_{ab} \neq 0$ for at least one $(a,b)$. However, by CPT / unitarity of the two-derivative gauge factors, $A_1^-$ carries conjugated couplings $C_{ab}^*$, producing an $s$-channel scalar-exchange residue in the pure-photon helicity-conserving amplitude:
-   $$\operatorname{Res}_{s=0}\,\mathcal{M}_4^{\mathrm{DC}}\bigl(1_{A_1}^+, 2_{A_1}^+, 3_{A_1}^-, 4_{A_1}^-\bigr) = [1\,2]^2\langle 3\,4\rangle^2\,\sum_{a,b} |C_{ab}|^2.$$
-   Matching Model 1A or Model 1B requires $\operatorname{Res}_{s=0}\,\mathcal{M}_4(1_{A_1}^+, 2_{A_1}^+, 3_{A_1}^-, 4_{A_1}^-) = 0$. Positivity ($\sum_{a,b} |C_{ab}|^2 = 0$) forces $C_{ab} = 0$ for all $(a,b)$, killing the $(A_1^+, A_1^+, \bar\phi, \bar\phi)$ contact term identically.
+For example, finite polynomial Yang–Mills–matter actions, including the usual power-counting renormalizable ones, with rational tree double-copy operations and fixed linear state maps have this property. At each multiplicity tree diagrams use finitely many tensor contractions and propagators. Solving a consistent linear system for numerators amounts to algebraic elimination if the output is independent of the free generalized gauge choices, or those choices are themselves algebraic in the data. A rational expression regular only after cancellation is evaluated by continuation. In a rational on-shell chart one can expand along a generic line of algebraic direction through the point and take its constant Laurent coefficient. Such a chart here follows by writing massless momenta as spinor pairs and solving momentum conservation for two dotted spinors using the independent undotted spinors of the incoming pair. The line can avoid any finite list of nonzero denominators away from the point, since their first nonzero homogeneous terms cannot vanish in every algebraic direction. Physical polarizations can be continued in a regular local gauge. This allows spurious singularities and cancellations between diagrams.
 
-3. **Exact Lie-Algebra Exclusion of Spontaneous Higgsing & Massive Internal States:** Could an internal massive $W$-boson, massive scalar, or massive fermion evade massless helicity selection rules?
-   - *Massive vector $W_{\mathrm{massive}}$:* In any spontaneously broken gauge theory with massless unbroken generator $T^1 v = 0$, broken generators $T^b v \neq 0$ span the eaten Goldstone subspace $\mathcal{G}_{\mathrm{eaten}}$. Every physical scalar satisfies $\varphi_{\mathrm{phys}}^\dagger(T^b v) = 0$. Since $T^1$ is anti-Hermitian/antisymmetric and $[T^1, T^b] = f^{1bc} T^c \in \mathfrak{g}$,
-     $$(T^1\varphi_{\mathrm{phys}})^\dagger (T^b v) = -\varphi_{\mathrm{phys}}^\dagger (T^1 T^b v) = -\varphi_{\mathrm{phys}}^\dagger\bigl([T^1, T^b] v + T^b T^1 v\bigr) = -f^{1bc}\,\varphi_{\mathrm{phys}}^\dagger(T^c v) \equiv 0.$$
-     Thus the two-derivative vertex $(A_{\mathrm{massless}}^+, \varphi_{\mathrm{phys}}, W_{\mathrm{massive}})$ vanishes identically (consistent with massive spinor-helicity, where $A_3(1_g^+, 3_\varphi^0, P_W^{IJ}) \propto [1\mathbf{P}^I][1\mathbf{P}^J]/M$ is dimension 5). Certified over exact $\mathbb{Q}$ for both $\mathrm{SU}(3)\to\mathrm{SU}(2)\times\mathrm{U}(1)$ and $\mathrm{SO}(5)\to\mathrm{SO}(4)$ in Stage 3.
-   - *Massive scalar $P_M^0$:* Gauge invariance under the unbroken $A_1$ symmetry forbids a 3-point $(A_1^+, \varphi_3^0, P_M^0)$ coupling ($M_P \neq 0$) to all orders in derivatives.
-   - *Massive fermion $P_F$:* Cannot generate a massless $[1\,2]^2$ contact amplitude without introducing an unphysical massive pole at $t = M_F^2$ in $\mathcal{M}_4(A^+, A^-, \phi, \bar\phi)$ and a massive spin-3/2 state $P_F \otimes g_R^\pm$ absent from the spectrum. $\blacksquare$
+This hypothesis concerns the total data used to produce the amplitudes. A two-derivative restriction alone gives **no** finite bound on the number of couplings. Section 4.4 treats some such infinite towers separately. Even one scalar can enter a gauge kinetic function $h(\varphi)F^2$ with infinitely many free Taylor coefficients. This finite-data argument leaves unrestricted functions, new independent contact data or projections at each multiplicity, and general kernels outside the stated hypotheses open. It requires no positivity argument about internal states.
 
----
+### 4.1. Convergence and a sequence of observables
 
-## 3. Theorem 2: All-Orders Higher-Derivative Color-Dual Classification (Class II)
+For any real $0<c_{k+2}<1$ the series is entire. On the scalar chart $|z|<1/2$,
+$$
+|f(z)-1|\le e^{1/2}-1-\tfrac12<1.
+$$
+Thus $\operatorname{Re} f>0$ throughout the chart. The canonical scalar metric, $W=0$, neutrality and vanishing FI term give a positive kinetic metric and zero potential there. This is a local two-derivative theory about the same unbroken Minkowski vacuum $z=0$ for every sequence. Global positivity on the whole complex plane is unnecessary. At fixed tree multiplicity only a finite jet of the action contributes.
 
-To show the obstruction is not an artifact of restricting $(L, R)$ to two-derivative Lagrangians, we classify all 225 helicity splits across **arbitrary local higher-derivative gauge theories** obeying 4-point BCJ color-kinematics duality ($n_s + n_t + n_u = 0$).
+For $k\ge2$ take all momenta outgoing in signature $(+---)$, with two photons of momenta $p_1,p_2$ and $k$ scalars of momenta $q_j$,
+$$
+p_1=(-1,0,0,-1),\qquad p_2=(-1,0,0,1),\qquad
+q_j=\tfrac2k\big(1,\cos(2\pi j/k),\sin(2\pi j/k),0\big),\quad 0\le j<k.
+$$
+These are algebraic null vectors summing to zero by the roots-of-unity sum. Every proper factorization channel with at least two legs on either side is off the massless pole. A sum of two or more distinct outgoing scalar momenta is timelike. The case with both photons follows by complementation. With one photon and $1\le m<k$ scalars the energy has modulus $|2m/k-1|<1$ while the longitudinal momentum has modulus one.
 
-In any local 4D massless gauge theory, every cubic vertex has mass dimension $\le 3$ (the unique positive-dimension coupling being cubic scalar $\mu\varphi^3$ of mass dimension $+1$), so the minimal possible momentum degree of $A_4(h_1,h_2,h_3,h_4)$ is $\deg_{\min}(h)\in\{-2,-1,0\}$. Requiring $\deg A_4^L + \deg A_4^R = 0$ splits the 113 fermion-parity-allowed splits into three exhaustive partition classes (Stage 4 of `verify_all.py`):
+Let $\mathcal M_k$ be the canonically normalized tree amplitude tensor at those momenta with the momentum delta function stripped. Define
+$$
+I_k=\sum_{a,b\in\{x,y\}}\ \sum_{s_0,\ldots,s_{k-1}\in\{X,Y\}}
+\left|\mathcal M_k(a,b;s_0,\ldots,s_{k-1})\right|^2,
+\qquad z=(X+iY)/\sqrt2 .
+\tag{4.2}
+$$
+Here $x,y$ denote unit transverse linear photon polarizations. The sum is over complete orthonormal physical one-particle bases for the spin-one and spin-zero legs, with the distinct external momenta kept labeled. These are the full photon and scalar spaces of Model 1A. Consequently $I_k$ is unchanged by unitary basis changes on any leg, including helicity phases and rotations of the scalars. It is also invariant under regular invertible local field redefinitions describing the same vacuum. By the tree equivalence theorem, LSZ amputation retains the one-particle overlap of each interpolating field. At tree level a nonlinear insertion has at least two outgoing branches and cannot supply an isolated external one-particle pole without a loop or tadpole. All proper subchannels here are regular. Linear overlaps, including derivative factors evaluated on shell, reduce to changes of orthonormal basis after residue normalization. Thus (4.2) concerns the S-matrix itself and requires no invariant separation into contact and exchange terms.
 
-1. **Partition $(0, 0)$ (all 113 splits):** Beyond the 2 strictly two-derivative splits already killed in Theorem 1, mixing one $\mu\varphi^3$ vertex ($\dim+1$) with one dimension-5 $\varphi(F^\pm)^2$ vertex ($\dim-1$) populates **14 splits** containing a $(\pm 1, \pm 1, 0, 0)$ factor at numerator degree $2$. Its $t$- and $u$-channel residues vanish identically to all orders in derivatives (because $A_3(1_g^+, 3_\varphi^0, P_\varphi^0)$ and $A_3(2_g^+, 4_\varphi^0, -P_\varphi^0)$ lie on incompatible complex branches when $u=0$ or $t=0$; verified explicitly on both Branches A and B in Stage 5), so BCJ Jacobi forces $n_s = n_t = n_u = 0$ identically; even without BCJ, $c_5\varphi(F^+)^2$ + minimal gauge coupling $g_R$ creates a forbidden $s$-channel pole in $\mathcal{M}_4(A^+,A^+,A^-,A^-)$.
+### 4.2. Triangular dependence and algebraic independence
 
-2. **Partition $(-2, +2)$ / $(+2, -2)$ — Orbit 1 (`(+1,+1,0,0) \otimes (0,0,0,0)`, 2 splits):**
-   Solving the exact rational linear system over $\mathbb{Q}$ (Stage 4) for local degree-4 numerators $n_{\mathrm{ch}}^L = [1\,2]^2(a_{\mathrm{ch}} t + b_{\mathrm{ch}} u)$ satisfying $\operatorname{Res}_{t=0} A_4^L = \operatorname{Res}_{u=0} A_4^L = 0$ and BCJ Jacobi $n_s^L + n_t^L + n_u^L = 0$ yields $a_t = -a_s$, $b_u = -b_s$. Pairing with any BCJ scalar theory ($n_s^R + n_t^R + n_u^R = 0$) gives:
-   - If $n_s^R \neq 0$: pole-freeness at $s=0$ forces $a_s = b_s$, which implies $\mathcal{M}_4^{\mathrm{DC}} = -a_s[1\,2]^2(n_s^R+n_t^R+n_u^R) \equiv 0$ identically.
-   - If $n_s^R = 0$ and $\mathcal{M}_4^{\mathrm{DC}} \neq 0$: we must have $a_s \neq b_s$, forcing a **nonzero 3-gluon $F^3$ pole** $\operatorname{Res}_{s=0} n_s^L = (a_s - b_s) t [1\,2]^2 \neq 0$ (i.e. $c_{F^3}\neq 0$ in the $g_L$ sector) together with $\mu_R \neq 0$.
+Use the bosonic Einstein-frame action of §1.1 to compute (4.2). A tree with only bosonic external legs has no internal fermion lines, since any nonempty internal fermion subgraph would have even degrees and contain a cycle. After auxiliary elimination the only bosonic dependence on $f$ is in the two gauge kinetic terms. A vertex involving $c_{j+2}$ has at least $j+2$ legs. For a connected tree with $k+2$ external legs, after absorbing quadratic terms in the propagators,
+$$
+\sum_{\text{vertices }v}(\operatorname{valence}(v)-2)=k .
+$$
+Thus $j>k$ cannot contribute, and $j=k$ can enter only in the single vertex with exactly two photons and $k$ scalars. At the chosen data each tensor component therefore has the form
+$$
+\mathcal M_k=B_k c_{k+2}+C_k(c_4,\ldots,c_{k+1}),
+$$
+with $B_k$ algebraic and $C_k$ polynomial over $\mathbb A$. Indeed the free propagators do not depend on any $c_j$ and all lower vertices at this order are polynomial in the earlier real coefficients. This calculation retains every lower-order exchange diagram.
 
-   Stage 5 certifies over exact $\mathbb{F}_P$ ($P=10^9+7$) across 5 independent $s=0$ complex kinematics that $c_{F^3} \neq 0$ contaminates the 4-photon and 4-graviton sectors with positive-definite residues (degree 6 and degree 8):
-   $$\begin{aligned}
-   F^3 \times F^3 \text{ in } \mathcal{M}_4(1_A^+,2_A^+,3_A^-,4_A^-): \quad & ([12][2P][P1])(\langle 34\rangle\langle 4P\rangle\langle P3\rangle) = -t\,[1\,2]^2\langle 3\,4\rangle^2, \\
-   R^+(F^+)^2 \text{ in } \mathcal{M}_4(1_A^+,2_A^+,3_A^-,4_A^-): \quad & ([2P]^2[P1]^2)(\langle 4P\rangle^2\langle P3\rangle^2) = +t^2\,[1\,2]^2\langle 3\,4\rangle^2, \\
-   \phi R^2 \text{ in } \mathcal{M}_4(1_h^{++},2_h^{++},3_h^{--},4_h^{--}): \quad & \Bigl(A_3^{F^3}A_3^{\mathrm{YM}}\Bigr)_L\Bigl(A_3^{F^3}A_3^{\mathrm{YM}}\Bigr)_R = +[1\,2]^4\langle 3\,4\rangle^4.
-   \end{aligned}$$
+For the all-$X$ component and both polarizations along $x$, differentiating $z^k/k!$ gives $2^{-k/2}$. The Maxwell contraction gives
+$$
+\left|(p_1\cdot p_2)(\epsilon_1\cdot\epsilon_2)
+ -(p_1\cdot\epsilon_2)(p_2\cdot\epsilon_1)\right|=2.
+$$
+So $|B_k(x,x;X,\ldots,X)|=2\,2^{-k/2}$. In fact, for any scalar assignment the scalar derivative is $i^{\#Y}2^{-k/2}$. Even $\#Y$ selects the Maxwell contraction and odd $\#Y$ the dual contraction $\pm\det(p_1,\epsilon_1,p_2,\epsilon_2)$. Each has precisely two polarization pairs of modulus two, parallel for the former and orthogonal for the latter. Hence
+$$
+I_k=b_k c_{k+2}^2+d_k(c_4,\ldots,c_{k+1})c_{k+2}
+       +e_k(c_4,\ldots,c_{k+1}),\qquad
+b_k=\|B_k\|^2=2^k\cdot2\cdot4\cdot2^{-k}=8 ,
+\tag{4.3}
+$$
+where $d_k,e_k$ are real polynomials over $\mathbb A$. Only $b_k>0$ is needed.
 
-3. **Partition $(-1, +1)$ / $(+1, -1)$ (25 splits across 8 symmetry orbits):**
-   - **6 splits vanish identically** (`(0,0,-2,0)\otimes(2,2,2,0)` vanishes at $\deg=+1$ for massless scalars $p_4^2=0$; `(0,0,0,0)\otimes(2,2,0,0)` has no $\deg=-1$ 4-scalar graph).
-   - **13 fermion-scalar splits** have a single-channel $\deg=-1$ factor ($n_t^R \neq 0, n_s^R = n_u^R = 0$ or $n_s^R \neq 0, n_t^R = n_u^R = 0$) that **violates BCJ Jacobi identically**.
-   - **Remaining 6 splits** (`(0,0,0,2)\otimes(2,2,0,-2)` and `(0,2,0,0)\otimes(2,0,0,0)`): remarkably, we construct an explicit BCJ-exact realization in the former orbit—$(\mathrm{YM} + c_5\,\partial\varphi(F^+)^2) \otimes (\mathrm{YM} + \mu_R\tilde\varphi^3)$—with
-     $$F_L(1_g^+,2_g^+,3_g^-,4_\varphi) = \frac{u}{s}\frac{[1\,2]^3}{[2\,3][3\,1]}, \qquad A_R(1_{\tilde\varphi},2_{\tilde\varphi},4_{\tilde\varphi},3_g^+) = \frac{\langle 4\,1\rangle}{\langle 4\,3\rangle\langle 3\,1\rangle},$$
-     both satisfying the exact BCJ relation $u A(1,2,4,3) = t A(1,2,3,4)$ and giving $-s\,F_L(1,2,3,4)\,A_R(1,2,4,3) = +[1\,2]^2$ across all 10 $\mathbb{F}_P$ kinematics in Stage 5! However, Stage 5 simultaneously proves that both factors have **strictly nonzero $s=0$ scalar-exchange residues**, forcing $c_5 \neq 0$ and $\mu_R \neq 0$, which injects the positive-definite $s$-channel scalar pole
-     $$\operatorname{Res}_{s=0}\,\mathcal{M}_4^{\mathrm{DC}}\bigl(1_A^+, 2_A^+, 3_A^-, 4_A^-\bigr) = |c_5\mu_R|^2 [1\,2]^2\langle 3\,4\rangle^2 \neq 0,$$
-     contradicting $\operatorname{Res}_{s=0}\,\mathcal{M}_4(1_{A_1}^+,2_{A_1}^+,3_{A_1}^-,4_{A_1}^-) = 0$ (as well as contaminating the scalar/photon spectrum). The same forced $c_5 \neq 0, \mu_R \neq 0$ $s$-channel obstruction kills the 2 `(0,2,0,0)\otimes(2,0,0,0)` splits. *(Scope note: abandoning BCJ in a non-adjoint, single-channel dim-5 EFT `(1/2,1/2,0,0)^{\otimes 2}` by inserting $\frac{c_L}{\Lambda}\varphi^2\psi^2$ manually falls outside Class I and is defeated unconditionally by Theorem 3.)* $\blacksquare$
+Every finite prefix of the coefficients in (4.1) is algebraically independent over $\mathbb A$. Indeed the square roots of distinct primes are linearly independent over $\mathbb Q$. Inductively, the field generated by the first $r$ roots has the squarefree monomials in those roots as a basis and admits all independent sign changes. If it contained a square root of the next prime, that element would be a simultaneous eigenvector of the sign changes, hence a rational multiple of one basis monomial since their characters are distinct. Squaring contradicts the odd valuation at the next prime. This proves the induction by adjoining the new root. The Lindemann–Weierstrass theorem now applies. Distinct monomials in the $c_j$ are exponentials of distinct algebraic numbers, linearly independent over $\mathbb A$.
 
----
+By (4.3), $c_{k+2}$ is algebraic over the field generated by $I_k$ and the preceding coefficients over $\mathbb A$. Induction gives, for each $K\ge2$,
+$$
+\operatorname{trdeg}_{\mathbb A}\mathbb A(I_2,\ldots,I_K)
+=\operatorname{trdeg}_{\mathbb A}\mathbb A(c_4,\ldots,c_{K+2})=K-1.
+$$
+This proves algebraic independence of **on-shell invariants**, even though a quadratic equation need not determine a coefficient uniquely. In any finite algebraic construction all $I_k$ would be algebraic over $\mathbb A(t)$, since this base field is closed under complex conjugation. Its transcendence degree is at most $D$. Taking $K=D+2$ is impossible. Only the length of the diagnostic prefix depends on the proposed copy. The action (4.1) was fixed before any choice of factors, groups, representations or projections. $\square$
 
-## 4. Theorem 3: Unbounded Functional Moduli & Non-Homogeneous Geometry Obstruction
+### 4.3. Countable union for more general finite-dimensional families
 
-**Theorem 3 (Moduli-Counting Obstruction Against Arbitrary Finite-Content Projections).** *At fixed finite massless spectrum ($6+6$ DOF in Model 1A, $4+4$ DOF in Model 1B, $2+2$ DOF in Model 2), there exists no pair of local two-derivative gauge theories $(L, R)$ with finite field content $(N_L, N_R)$—even allowing arbitrary non-unitary or ghost-projected intermediate states—that reproduces the continuous functional moduli space of flat-vacuum supergravities.*
+Fix any countable catalogue of templates, allowing countably many charts per template. This includes all finite pairs $(N_L,N_R)$, finite discrete group and representation labels and finite lists of interaction and projection types specified by finite strings. Continuous group data and representation entries, when needed, are coordinates along with all continuous couplings and state maps. In a chart with parameters in a subset of $\mathbb R^D$ assume that the output $(I_2,\ldots,I_{D+2})$ is locally Lipschitz in these parameters, allowing separate charts for different regularity strata. This accommodates smooth dependence beyond algebraic operations. Constraints such as pole consistency may restrict the parameter domain arbitrarily.
 
-Any local two-derivative 4D gauge theory with $n_g$ gauge bosons, $n_f$ Weyl fermions, and $n_s$ real scalars has at most $P(n_g,n_f,n_s) = 2n_g + n_g(n_f^2+n_s^2) + n_s n_f(n_f+1) + \sum_{r=1}^4 \binom{n_s+r-1}{r} + n_f(n_f+1)$ independent real Lagrangian parameters (Stage 6 certifies $2 P(100,100,100) = 15{,}236{,}850$). In contrast, Model 1A, Model 1B, and Model 2 each contain an **unbounded integer number $M$** of algebraically independent on-shell contact moduli—$\{c_4,\dots,c_{M+2}\}$ in Models 1A/1B and $\{a_2,\dots,a_M\}$ in Model 2 with full-rank diagonal Jacobian $\partial g_{k-1}/\partial a_k = 1/((k-1)!)^2 > 0$—at **unchanged finite particle spectrum**. Choosing $M > 2 P(N_L, N_R)$ yields an algebraically impossible surjection from a $(2 P)$-dimensional real algebraic variety onto an $M$-dimensional family of distinct physical on-shell S-matrices. Geometrically, this explains why known double-copy supergravities (such as those cataloged in `1511.01740`, `1707.03234`, `1710.08796`, `1812.10434`, `2204.06547`, `2210.03146`, `2304.07392`) live on **symmetric / homogeneous coset manifolds** with rigid algebraic identities ($C - \frac{1}{2}A^2 = 0$), whereas generic Minkowski-vacuum $\mathcal{N}=1$ and $\mathcal{N}=2$ supergravities depend on arbitrary holomorphic/Kähler functions. $\blacksquare$
+The image of each such chart is Lebesgue null in $\mathbb R^{D+1}$. On bounded pieces with a fixed Lipschitz bound, covering the domain by $O(\epsilon^{-D})$ cubes of side $\epsilon$ covers its image by balls of radius $O(\epsilon)$, of total volume $O(\epsilon)$. Countably many such pieces suffice by second countability.
 
----
+Choose the real $c_j$ independently and uniformly on $(0,1)$ once for the whole series. For every $D$, (4.3) gives a triangular polynomial map from the first $D+1$ coefficients to the first $D+1$ invariants. Its Jacobian determinant is
+$$
+\prod_{k=2}^{D+2}\big(2b_kc_{k+2}+d_k(c_4,\ldots,c_{k+1})\big),
+$$
+a nonzero polynomial. Off its null zero set the inverse function theorem gives a countable cover by local diffeomorphisms. Hence the distribution of this invariant prefix is absolutely continuous. Matching any given chart has probability zero. Pulling these events back to the same infinite product space and taking the countable union still gives probability zero, even with unbounded $D$ across charts. Almost every **single** analytic Model 1A in this family defeats every member of that catalogue at once. The explicit sequence (4.1) is proved to work for the algebraic class. No assertion about that particular sequence against all nonalgebraic charts is needed or implied.
 
-## 5. Theorem 4: Exact Symmetric Coset Benchmark ($c_k = 0$)
+### 4.4. A soft-scaling corollary for infinitely many gauge interactions
 
-In Stage 5, across 10 generic non-degenerate 4D $\mathbb{F}_P$ spinor-helicity kinematics, we verify the positive baseline $[\mathcal{N}=2\;\mathrm{SYM}] \otimes [\mathrm{pure\;YM}]$ at $c_k = 0$:
-$$\mathcal{M}_4\bigl(1_h^{++}, 2_h^{++}, 3_h^{--}, 4_h^{--}\bigr) = -\frac{[1\,2]^4\langle 3\,4\rangle^4}{s t u}, \qquad \mathcal{M}_4\bigl(1_z, 2_{\bar z}, 3_z, 4_{\bar z}\bigr) = -\frac{u^3}{s t},$$
-with $\mathcal{M}_4^{\mathrm{coset}}(1_{A_1}^+, 2_{A_1}^+, 3_{\bar z}, 4_{\bar z}) \equiv 0$, confirming that the obstruction in Model 1B vanishes identically on the homogeneous $\mathrm{SU}(1,1)/\mathrm{U}(1)$ coset and switches on linearly in $c_4, c_5, c_6, \dots$ when homogeneous symmetry is broken.
+The explicit theory (4.1) also obstructs a class in which the **full** gauge-theory inputs may have infinitely many independent couplings. Assume finite massless field content in four dimensions, canonical massless propagators and interaction monomials of canonical dimension at least four about the chosen vacuum. Allow arbitrarily many higher-dimension operators with a regular tree expansion at small momenta. Assume the massless external amplitudes are combined by a fixed bilinear kernel, with momentum-independent external maps, whose expansion at $p_i\mapsto\lambda p_i$ starts at degree at least $2(n-3)$ at $n$ points. Require the coefficient at that degree to use only finite algebraic data in the sense of §4. This includes the usual massless polynomial KLT kernel (a product of $n-3$ Mandelstam factors in each term).
 
----
+With momenta scaled uniformly and external spinors scaled by $\lambda^{1/2}$, a tree in either factor has weight
+$$
+4-n+\Delta,\qquad \Delta=\sum_v(\dim\mathcal O_v-4)\ge0.
+$$
+Indeed, writing $r_v$ for the derivative count, $I_b,I_f$ for internal boson and fermion lines and $E_f$ for external fermions, direct power counting gives $\sum_v r_v-2I_b-I_f+E_f/2$. Counting each bosonic field with dimension one and each fermionic field with dimension $3/2$, and using $I_b+I_f=V-1$, gives the displayed expression. Every purely bosonic tree of Model 1A has degree $2V-2(V-1)=2$. Thus the only terms that can match it are the degree-$2(n-3)$ kernel and $\Delta_L=\Delta_R=0$, since
+$$
+(4-n)+(4-n)+2(n-3)=2.
+$$
+Equality of full trees at all momenta implies equality of this coefficient. Only dimension-four vertices enter it. There are finitely many such tensors for finite field content, so this coefficient already contradicts §4.2. The argument applies even to arbitrary analytic scalar-dependent gauge kinetic functions under these assumptions.
 
-## 6. Reproducibility & Verification Summary
+The same argument applies if extra massive fields admit a regular low-energy tree expansion into light-field vertices satisfying the same dimension bound and the kernel still obeys the stated soft bound. This follows by Taylor expanding each heavy propagator about zero momentum and contracting each connected heavy subtree to a local vertex. The dimension-four effective couplings can themselves be included in the finite parameter list. The corollary does not assume these properties of general massive kernels. Relevant interactions, in particular nonderivative massless scalar cubics, can have $\Delta<0$ and invalidate this reduction.
 
-All symbolic $\mathbb{Q}(i)$ series computations, 256-component Lorentz tensor contractions, exact $\mathbb{Q}$ Lie-algebra & BCJ linear-algebra proofs, exhaustive 225-split audits, and $\mathbb{F}_P$ spinor-helicity checks are implemented in the standalone pure-Python-3-stdlib script [`verify_all.py`](verify_all.py). Executing:
+The required kernel scaling also follows for massless cubic-graph double copies with momentum-independent color relations and a representation-independent bilinear graph sum. To see this, let $D(p)$ be the diagonal matrix of inverse products of the $n-3$ propagator denominators on each graph. On each side write $A=C D(p)N$, where $C$ expresses graph colors in a fixed basis, and impose homogeneous color-duality relations $R N=0$ with constant $R$. Assume consistency and independence of the final sum under all solution choices of these linear systems. At generic fixed $p$, a linear right inverse on the image produces a particular solution $N(\lambda p)=\lambda^{2(n-3)}L(p) A(\lambda p)$, since $D(\lambda p)=\lambda^{-2(n-3)}D(p)$. The matrix $L(p)$ follows from a nonsingular minor and uses only algebraic operations. Inserting these solutions on both sides of a graph sum with one $D(\lambda p)$ and fixed state weights gives exactly the required kernel degree. This argument does not require adjoint matter, but it does require the stated linear-system and independence properties.
 
-```bash
-python3 -IS verify_all.py
-```
+For ordinary canonical massless Yang–Mills–matter fields in a linearly realized unbroken gauge symmetry, the dimension bound follows if the scalar potential has a local minimum at the vacuum. In the gauge-invariant action a vertex of valence at least three and dimension below four can only be a derivative-free bosonic cubic. Lorentz invariance leaves a scalar cubic or $A_\mu A^\mu\varphi$. The latter is absent for unbroken gauge generators. In a covariant scalar kinetic term the gauge-field mass tensor is proportional to the scalar metric paired with two infinitesimal gauge variations of the scalar background. Both variations vanish at the unbroken vacuum, so its first derivative vanishes there as well. Gauge field strengths generate no $A^2\varphi$ term without derivatives. Finally the Hessian of the potential vanishes on the massless scalar directions. A nonzero cubic along any such direction would lower the potential on one side of the vacuum, and polarization then gives a zero cubic tensor on the massless subspace. This stability hypothesis should not be imposed silently on formal tree amplitudes of theories with scalar cubic interactions.
 
-on a Linux x86_64 compute node (Python 3.12.3) produces `6/6 STAGES PASSED (0 FAILURES)` (verbatim log in [`verification_output.txt`](verification_output.txt)).
+## References
 
----
-
-## 7. References
-
-- A. Anastasiou, L. Borsten, M. J. Duff, A. Marrani, S. Nagy, M. Zoccali, *Are all supergravity theories Yang-Mills squared?*, arXiv:1707.03234 ([https://arxiv.org/abs/1707.03234](https://arxiv.org/abs/1707.03234))
-- M. Chiodaroli, M. Günaydin, H. Johansson, R. Roiban, *Spontaneously Broken Yang-Mills-Einstein Supergravities as Double Copies*, arXiv:1511.01740 ([https://arxiv.org/abs/1511.01740](https://arxiv.org/abs/1511.01740))
-- M. Chiodaroli, M. Günaydin, H. Johansson, R. Roiban, *Gauged supergravities and spontaneous SUSY breaking from the double copy*, arXiv:1710.08796 ([https://arxiv.org/abs/1710.08796](https://arxiv.org/abs/1710.08796))
-- M. Chiodaroli, M. Günaydin, H. Johansson, R. Roiban, *Non-Abelian gauged supergravities as double copies*, arXiv:1812.10434 ([https://arxiv.org/abs/1812.10434](https://arxiv.org/abs/1812.10434))
-- T. Adamo, J. J. M. Carrasco, M. Carrillo-González, M. Chiodaroli, H. Elvang, H. Johansson, D. O'Connell, R. Roiban, O. Schlotterer, *Snowmass White Paper: the Double Copy and its Applications*, arXiv:2204.06547 ([https://arxiv.org/abs/2204.06547](https://arxiv.org/abs/2204.06547))
-- Z. Bern, J. Trnka, *Snowmass TF04 Report: Scattering Amplitudes and their Applications*, arXiv:2210.03146 ([https://arxiv.org/abs/2210.03146](https://arxiv.org/abs/2210.03146))
-- Z. Bern, J. J. Carrasco, M. Chiodaroli, H. Johansson, R. Roiban, *Supergravity amplitudes, the double copy and ultraviolet behavior*, arXiv:2304.07392 ([https://arxiv.org/abs/2304.07392](https://arxiv.org/abs/2304.07392))
+- E. Plauschinn, [*Non-geometric backgrounds in string theory*](https://arxiv.org/abs/1811.11203), discussion of four-dimensional N=1 supergravity around Eqs. (8.29)–(8.30) and the bosonic action.
+- Z. Bern, J. J. Carrasco, M. Chiodaroli, H. Johansson and R. Roiban, [*The Duality Between Color and Kinematics and its Applications*](https://arxiv.org/abs/1909.01358), background on BCJ relations and double copies.
+- J. C. Criado and M. Pérez-Victoria, [*Field redefinitions in effective theories at higher orders*](https://arxiv.org/abs/1811.09413), JHEP 03 (2019) 038, §2, especially the discussion of LSZ and Eq. (2.6).
+- Mathlib, [*The Lindemann–Weierstrass theorem*](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Transcendental/Lindemann/Basic.html#Complex.algebraicIndependent_exp), theorems `Complex.linearIndependent_exp` and `Complex.algebraicIndependent_exp`.
+- N. E. J. Bjerrum-Bohr, P. H. Damgaard, T. Søndergaard and P. Vanhove, [*The Momentum Kernel of Gauge and Gravity Theories*](https://arxiv.org/abs/1010.3933), Eqs. (1.1) and (2.16) in the field-theory limit.
