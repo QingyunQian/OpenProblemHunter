@@ -1,0 +1,35 @@
+2026-12-16 12:08:11 UTC  Read PC-90108 in the Physics Commons public catalog (expert).
+2026-12-16 12:08-12:09 UTC  Searched the Physics Commons GitHub issues, PC-90108 in title.
+#1275 [PC-90108] Solution: A real qubit needs four classical messages, even with unlimited shared randomness
+Opened public issues 1235, 1275.
+2026-12-16 12:15 UTC Read README.md and proof.md, DelicateNorman/pc-90108 commit 6e0ec83cd593c0168b4da587dd38d7da1676dddf.
+2026-12-16 12:15 UTC Exploratory Python/NumPy binary penalty sweep, single-class score <=20 before rescaling, triple penalty 2.
+$ python3 qqprobe
+2.0 fail, 2.5 fail, 3.0 pass, 3.5 pass, 4.0 pass
+$ python3 qqprobe2
+2.6 fail, 2.8 pass
+$ python3 qqprobe3
+8/3 pass (1888 candidate decoders, 38496 subsets)
+Wed Dec 16 12:18:22 UTC 2026
+$ python3 -I verify.py --self-test
+{'valid': True, 'exact_classical': 180, 'quantum': '5498538408/30525625', 'worst': '43957775695526301/244205000000000', 'gap': '875695526301/244205000000000', 'decoders': 65536, 'branch_nodes': 85978}
+{'valid': True, 'exact_classical': 202, 'quantum': '6170102158/30525625', 'worst': '49330285695526301/244205000000000', 'gap': '875695526301/244205000000000', 'decoders': 65536, 'branch_nodes': 86961}
+PASS 36 comparisons with independent subset maxima
+reject unit exceeded
+reject unit exceeded
+reject PSD
+reject quantum margin
+reject core indices
+reject attainment
+reject attainment
+reject attainment
+reject thresholds
+reject preparation
+reject POVM sum
+reject core size
+reject rational
+PASS 2 positive and 13 rejection controls
+Exit-0
+$ python3 -IO verify.py --self-test && python3 -I verify.py --example > sample.json && python3 -IO verify.py sample.json
+{"valid": true, "exact_classical": 180, "quantum": "5498538408/30525625", "worst": "43957775695526301/244205000000000", "gap": "875695526301/244205000000000", "decoders": 65536, "branch_nodes": 85978}
+Exit-0

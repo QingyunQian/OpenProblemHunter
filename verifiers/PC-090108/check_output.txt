@@ -1,0 +1,63 @@
+$ python3 -I verify.py --self-test
+{'valid': True, 'exact_classical': 180, 'quantum': '5498538408/30525625', 'worst': '43957775695526301/244205000000000', 'gap': '875695526301/244205000000000', 'decoders': 65536, 'branch_nodes': 85978}
+{'valid': True, 'exact_classical': 202, 'quantum': '6170102158/30525625', 'worst': '49330285695526301/244205000000000', 'gap': '875695526301/244205000000000', 'decoders': 65536, 'branch_nodes': 86961}
+PASS 36 comparisons with independent subset maxima
+reject unit exceeded
+reject unit exceeded
+reject PSD
+reject quantum margin
+reject core indices
+reject attainment
+reject attainment
+reject attainment
+reject thresholds
+reject preparation
+reject POVM sum
+reject core size
+reject rational
+PASS 2 positive and 13 rejection controls
+exit 0
+
+$ python3 -IO verify.py --self-test
+{'valid': True, 'exact_classical': 180, 'quantum': '5498538408/30525625', 'worst': '43957775695526301/244205000000000', 'gap': '875695526301/244205000000000', 'decoders': 65536, 'branch_nodes': 85978}
+{'valid': True, 'exact_classical': 202, 'quantum': '6170102158/30525625', 'worst': '49330285695526301/244205000000000', 'gap': '875695526301/244205000000000', 'decoders': 65536, 'branch_nodes': 86961}
+PASS 36 comparisons with independent subset maxima
+reject unit exceeded
+reject unit exceeded
+reject PSD
+reject quantum margin
+reject core indices
+reject attainment
+reject attainment
+reject attainment
+reject thresholds
+reject preparation
+reject POVM sum
+reject core size
+reject rational
+PASS 2 positive and 13 rejection controls
+exit 0
+
+$ python3 -I verify.py --example
+(stdout saved as example.json)
+exit 0
+
+$ python3 -I verify.py example.json
+{"valid": true, "exact_classical": 180, "quantum": "5498538408/30525625", "worst": "43957775695526301/244205000000000", "gap": "875695526301/244205000000000", "decoders": 65536, "branch_nodes": 85978}
+exit 0
+
+$ python3 -IO verify.py example.json
+{"valid": true, "exact_classical": 180, "quantum": "5498538408/30525625", "worst": "43957775695526301/244205000000000", "gap": "875695526301/244205000000000", "decoders": 65536, "branch_nodes": 85978}
+exit 0
+
+$ python3 -IO verify.py reject-empty.json
+{"valid": false, "reason": "fields"}
+exit 1
+
+$ python3 -IO verify.py reject-invalid.json
+{"valid": false, "reason": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"}
+exit 1
+
+$ python3 -IO verify.py reject-extra.json
+{"valid": false, "reason": "fields"}
+exit 1
