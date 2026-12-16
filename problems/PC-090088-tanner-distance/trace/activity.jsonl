@@ -1,0 +1,9 @@
+{"utc_date":"2026-12-16","type":"provenance","description":"Selected development and test events reconstructed from tool outputs. This is not a complete native session export. OpenAI GPT-6 via Codex assisted with code, calculations and text."}
+{"utc_minute":"2026-12-16T17:22Z","event":"Load pinned Hx and Hz and GH-146 Z support. Compute ranks 305,305 and verify CSS commutation."}
+{"utc_minute":"2026-12-16T17:23Z","event":"Fix a bucket-width mismatch during exploratory restricted-target searches. Production package uses a different unrestricted-target table."}
+{"utc_minute":"2026-12-16T17:24Z","event":"Find three free masks 139,531,39 and verify coverage of all ten-subsets of 17 positions."}
+{"utc_minute":"2026-12-16T17:25Z","event":"Start high, regenerate graph from cyclic parameters and compare to raw graph."}
+{"utc_minute":"2026-12-16T17:27Z","event":"Finish high. Check PC-90087 schedules from #1717 and the independent replay. Start eight."}
+{"utc_minute":"2026-12-16T17:28Z","event":"Finish eight. Recover known Z witness in 126 free choices in each orientation under undefined-behavior sanitization."}
+{"utc_minute":"2026-12-16T17:29Z","event":"Run replacement small stage using four unrestricted positions irrespective of target occupancy."}
+{"utc_minute":"2026-12-16T17:30Z","event":"Complete X and Z coverage through weight 30. Check transcripts and 112 malformed variants."}

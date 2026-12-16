@@ -1,0 +1,4 @@
+Hx 306x612 rank=305 SHA256=25fa7fd848b5962155b7341ed968ed568c97c694c5aca024979a710fc6f58831
+Hz 306x612 rank=305 SHA256=862edde5942a2d6e79cd33cb7a26c4371e18b539b46be39ef6517e053b3b6c6d
+CSS passed, augmented ranks 307, Z witness weight 40, rank(Hz+w) 306
+Export matches original run graph SHA256=fe41caca55364d0bf1b0315ba87ecd6b4fc4e8ede3a0b31dae78c431a9620f6d

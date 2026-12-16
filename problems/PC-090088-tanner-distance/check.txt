@@ -1,0 +1,8 @@
+s=5 profiles=408 maximum 5th degree=6
+s=6 profiles=227 maximum 5th degree=5
+s=7 profiles=94 maximum 5th degree=4
+s=1..7 systems 140 inserts 2140320 queries 569390640
+s=8 systems 140 placements 715 inserts and queries each 400276800
+s=9 systems 40 placements 3003 inserts and queries each 729907200
+s=10 systems 3 placements 1716 inserts and queries each 39813120
+All 19448 ten-sets contain a translate of a free mask from (139, 531, 39)

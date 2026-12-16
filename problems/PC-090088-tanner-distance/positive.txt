@@ -1,0 +1,3 @@
+Packed bit tests 1331712
+Z L tag 3 controls 126 assignments 2968 weight_40 126
+Z R tag 3 controls 126 assignments 3402 weight_40 126
