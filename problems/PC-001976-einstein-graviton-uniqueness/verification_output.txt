@@ -1,0 +1,74 @@
+============================================================================================
+STAGE 1: Cyclic-Vector Positivity Lemma (Lemma 3) in D = 5 and D = 6
+============================================================================================
+  D=5 (SO(3), dim V_2=5, dim V_2^2=25): orbit rank = 25/25, min_sv/max_sv = 2.934e-03
+  D=6 (SO(4), dim V_2=9, dim V_2^2=81): orbit rank = 81/81, min_sv/max_sv = 4.189e-03
+  Exact symbolic SO(3) Clebsch-Gordan weights (D=5):
+    L=0: <2,-2; 2,+2 | 0,0> = sqrt(5)/5, |CG|^2/(2L+1) = 1/5
+    L=1: <2,-2; 2,+2 | 1,0> = -sqrt(10)/5, |CG|^2/(2L+1) = 2/15
+    L=2: <2,-2; 2,+2 | 2,0> = sqrt(14)/7, |CG|^2/(2L+1) = 2/35
+    L=3: <2,-2; 2,+2 | 3,0> = -sqrt(10)/10, |CG|^2/(2L+1) = 1/70
+    L=4: <2,-2; 2,+2 | 4,0> = sqrt(70)/70, |CG|^2/(2L+1) = 1/630
+  Exact symbolic SU(2) Clebsch-Gordan weights for SO(4) = (SU(2)_L x SU(2)_R)/Z_2 (D=6):
+    j=0: <1,-1; 1,+1 | 0,0> = sqrt(3)/3, |CG|^2/(2j+1) = 1/3
+    j=1: <1,-1; 1,+1 | 1,0> = -sqrt(2)/2, |CG|^2/(2j+1) = 1/6
+    j=2: <1,-1; 1,+1 | 2,0> = sqrt(6)/6, |CG|^2/(2j+1) = 1/30
+  STAGE 1 PASSED
+
+============================================================================================
+STAGE 2: Complete Massless 3-Graviton Classification over Q (Lemma 2(1)-(2))
+============================================================================================
+  Parity-even 3-graviton space (general D): dim = 3
+    Basis: a1**2*a2**2*a3**2
+    Basis: (a1*b23 + a2*b13 + a3*b12)**2
+    Basis: a1*a2*a3*(a1*b23 + a2*b13 + a3*b12)
+  D=5 parity-odd 3-graviton (O5 * S_3-sym P1): dim = 0 (control S_3-antisym YM/F^3: dim = 2)
+  STAGE 2 PASSED
+
+============================================================================================
+STAGE 3: Exact Symbolic Massless Graviton Residues of f(s, u) in General D (Lemma 2(3))
+============================================================================================
+  t=0 residue weight (u = a*b): (D*a**4*b**4*c3*c3b + 2*D*a**2*b**2*c2*c2b + 16*D*c1*c1b - 2*a**4*b**4*c3*c3b - 8*a**2*b**2*c2*c2b - 32*c1*c1b)/(64*a**2*b**2*(D - 2))
+    Exact match with |c1|^2/(4 u^2) + ((D-4)/(32(D-2))) |c2|^2 + (1/64) |c3|^2 u^2: YES
+  s=0 residue weight (u = -a*b): c1*c1b/(4*a**2*b**2)
+    Exact match with |c1|^2/(4 u^2): YES
+  STAGE 3 PASSED
+
+============================================================================================
+STAGE 4: Covariant Unit In-Plane Vectors v_hat_i = w_i / sqrt(stu) & S_4 Equivariance
+============================================================================================
+  Verified w_i . p_i = 0 and w_i^2 = s*t*u identically for all i = 1, 2, 3, 4.
+  Generator (12): w_i -> sgn * w_{perm(i)} (mod p_{perm(i)}), signs = [1, 1, -1, -1]
+  Generator (23): w_i -> sgn * w_{perm(i)} (mod p_{perm(i)}), signs = [-1, 1, 1, -1]
+  Generator (34): w_i -> sgn * w_{perm(i)} (mod p_{perm(i)}), signs = [-1, -1, 1, 1]
+  STAGE 4 PASSED
+
+============================================================================================
+STAGE 5: Zero-Probability Exact Certification Over C for All 14 Sectors (D=5,6; k<=6)
+============================================================================================
+  Exact Q (Fraction) on-shell audit of Pythagorean evaluation family (D=5,6,7): PASS
+  D=5, even, k=0: dim V_k=   6 | rank(B_id)=   0 + rank(G_gauge)=   6 =    6 | dim<= 0
+  D=5, even, k=2: dim V_k=  96 | rank(B_id)=   0 + rank(G_gauge)=  96 =   96 | dim<= 0
+  D=5, even, k=4: dim V_k= 432 | rank(B_id)=   6 + rank(G_gauge)= 426 =  432 | dim<= 0
+  D=5, even, k=6: dim V_k= 984 | rank(B_id)=  30 + rank(G_gauge)= 954 =  984 | dim<= 0
+  D=5, odd , k=1: dim V_k=   9 | rank(B_id)=   0 + rank(G_gauge)=   9 =    9 | dim<= 0
+  D=5, odd , k=3: dim V_k= 252 | rank(B_id)= 114 + rank(G_gauge)= 138 =  252 | dim<= 0
+  D=5, odd , k=5: dim V_k=1275 | rank(B_id)= 774 + rank(G_gauge)= 501 = 1275 | dim<= 0
+  D=6, even, k=0: dim V_k=   6 | rank(B_id)=   0 + rank(G_gauge)=   6 =    6 | dim<= 0
+  D=6, even, k=2: dim V_k=  96 | rank(B_id)=   0 + rank(G_gauge)=  96 =   96 | dim<= 0
+  D=6, even, k=4: dim V_k= 432 | rank(B_id)=   0 + rank(G_gauge)= 432 =  432 | dim<= 0
+  D=6, even, k=6: dim V_k= 984 | rank(B_id)=   1 + rank(G_gauge)= 983 =  984 | dim<= 0
+  D=6, odd , k=2: dim V_k=   9 | rank(B_id)=   0 + rank(G_gauge)=   9 =    9 | dim<= 0
+  D=6, odd , k=4: dim V_k= 138 | rank(B_id)=  33 + rank(G_gauge)= 105 =  138 | dim<= 0
+  D=6, odd , k=6: dim V_k= 483 | rank(B_id)= 170 + rank(G_gauge)= 313 =  483 | dim<= 0
+  STAGE 5 PASSED (14/14 sectors certified zero over C with zero probability)
+
+============================================================================================
+STAGE 6: Positive Control at (D = 7, even, k = 6) — Recovering Lovelock Contact Term G
+============================================================================================
+  D=7, even, k=6: dim V_6= 984 | rank(B_id)=   0 + rank(G_gauge)= 983 =  983 | dim = 1
+  STAGE 6 PASSED (uniquely recovers 1D Lovelock contact term G in D=7)
+
+============================================================================================
+6/6 STAGES PASSED (0 FAILURES) in 27.62s
+============================================================================================

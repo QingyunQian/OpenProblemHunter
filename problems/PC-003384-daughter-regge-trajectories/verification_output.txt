@@ -1,0 +1,81 @@
+============================================================================
+CHECK 1: Lemma 1 — Exact Crossing-Kernel Identity & Strict Sign Theorem
+============================================================================
+  Exact identity D_{j;N,k}^{(d)} = (-1)^N * binom(N,k) * f_{j;N,k}^{(d)}: PASS
+  Verified 1218 exact zeros (j <= N) and 1302 strict signs (j > N): PASS
+  Max relative error of integral representation: 1.5777e-30: PASS
+  Max relative error of Gegenbauer connection formula: 5.4581e-29: PASS
+
+============================================================================
+CHECK 2: Lemma 0 — Alternating Taylor-Remainder Positivity on [0, 1]
+============================================================================
+  Checked 160 (d, j, q) remainders on [0, 1]; min value = -1.364e-12: PASS
+
+============================================================================
+CHECK 3: Theorem 3(1) — Uniform Two-Sided Bounds on P_j^{(d)}(cosh eta)
+============================================================================
+  d= 3: normalized ratio in [1.0000, 1.3679]: PASS
+  d= 4: normalized ratio in [1.0155, 1.6156]: PASS
+  d= 5: normalized ratio in [1.0006, 1.2616]: PASS
+  d= 6: normalized ratio in [0.7629, 1.0512]: PASS
+  d=10: normalized ratio in [0.0299, 0.7925]: PASS
+
+============================================================================
+CHECK 4: Theorem 2 & Audit of 2412.17902 Eq. (3.32) on Virasoro-Shapiro
+============================================================================
+  Testing G_4(u) and H_4(u) near u = mu_4^2 = 1 (exact zeta tail subtraction):
+    1-u = 1e-1: (1-u)*G_4 = 1.37398, (1-u)*H_4 = 0.44344, (1-u)*F_4 = 1.81742
+    1-u = 1e-2: (1-u)*G_4 = 0.608333, (1-u)*H_4 = 0.492243, (1-u)*F_4 = 1.10058
+    1-u = 1e-3: (1-u)*G_4 = 0.511066, (1-u)*H_4 = 0.499199, (1-u)*F_4 = 1.01027
+    1-u = 1e-4: (1-u)*G_4 = 0.501109, (1-u)*H_4 = 0.49992, (1-u)*F_4 = 1.00103
+  Testing odd k = 5: G_5(u) diverges at u = 3/2 < mu_6^2 = 2:
+    3/2-u = 1e-1: (3/2-u)*G_5 = 2.44099 (exact 8/(9*pi) = 0.282942)
+    3/2-u = 1e-2: (3/2-u)*G_5 = 0.537501 (exact 8/(9*pi) = 0.282942)
+    3/2-u = 1e-3: (3/2-u)*G_5 = 0.308817 (exact 8/(9*pi) = 0.282942)
+    3/2-u = 1e-4: (3/2-u)*G_5 = 0.285534 (exact 8/(9*pi) = 0.282942)
+  Confirmed: 2412.17902 Eq. (3.32) fails (even k=4 -> -1/2; odd k=5 -> ~(4/3)^q): PASS
+
+============================================================================
+CHECK 5: Audit of 2512.17828 Eq. (3.16) & Interleaved N(j)=2 Toy Model
+============================================================================
+  m_n = 4n/(2 log n) at t=9.0, N_bar=4: sum=6.0853e-03, tail(>10^4)/total=1.486e-05 (CONVERGENT!)
+  Interleaved N(j)=2 toy at k= 4: min_r u_crit(r) = 9.0312 (at r=2), continuous envelope = 9
+  Interleaved N(j)=2 toy at k=10: min_r u_crit(r) = 21.1250 (at r=3), continuous envelope = 21
+  Interleaved N(j)=2 toy at k=20: min_r u_crit(r) = 41.4050 (at r=5), continuous envelope = 41
+  Confirmed: 2512.17828 Eq. (3.16) gap at m_n ~ n/log n & interleaved N(j)=2 envelope: PASS
+
+============================================================================
+CHECK 6: Part B Counterexamples — Exact Spin-0 & Spin-2 Excision on A_VS
+============================================================================
+  Phi_0 algebraic identity max error: 6.280e-16: PASS
+  d= 3: tail(n>150)/head=8.200e-03, sym_err=1.3e-16, c_tilde_{2,0}=+1.27e-15, c_tilde_{2,2}=1.9922, |B0|/R^2 at R=5,20,80: [0.82426, 0.30095, 0.09407]
+  d= 4: tail(n>150)/head=4.540e-04, sym_err=1.7e-16, c_tilde_{2,0}=-5.83e-16, c_tilde_{2,2}=2.4762, |B0|/R^2 at R=5,20,80: [0.26428, 0.04564, 0.00753]
+  d= 6: tail(n>150)/head=1.548e-06, sym_err=1.2e-16, c_tilde_{2,0}=+5.96e-16, c_tilde_{2,2}=2.6909, |B0|/R^2 at R=5,20,80: [0.11303, 0.00901, 0.00063]
+  d=10: tail(n>150)/head=4.653e-11, sym_err=3.5e-17, c_tilde_{2,0}=+2.26e-16, c_tilde_{2,2}=2.6667, |B0|/R^2 at R=5,20,80: [0.07518, 0.00494, 0.00031]
+  Psi_2^(4)(s,u; m^2) * m^10 at m^2=10,50,200,1000: [0.00813, 0.00543, 0.00509, 0.00501] (converges to finite const! PASS)
+  |Psi_2^(4)| / R^4 at R=10,50,200,1000: ['2.02e-03', '8.41e-05', '5.29e-06', '2.12e-07'] (decays as 1/R! PASS)
+
+============================================================================
+CHECK 7: Theorem B3 — Forward-Peak Dominance & Universal Equipartition
+============================================================================
+  d= 3, n=100 (peak_frac(|x|>0.9)=1.000000):
+    j=2: c_{n,j}/c_{n,0} =   1.9927,  n_j/n_0 =   2.0000  (rel diff = 0.37%)
+    j=4: c_{n,j}/c_{n,0} =   1.9708,  n_j/n_0 =   2.0000  (rel diff = 1.46%)
+    j=6: c_{n,j}/c_{n,0} =   1.9350,  n_j/n_0 =   2.0000  (rel diff = 3.25%)
+  d= 4, n=100 (peak_frac(|x|>0.9)=1.000000):
+    j=2: c_{n,j}/c_{n,0} =   4.9730,  n_j/n_0 =   5.0000  (rel diff = 0.54%)
+    j=4: c_{n,j}/c_{n,0} =   8.8391,  n_j/n_0 =   9.0000  (rel diff = 1.79%)
+    j=6: c_{n,j}/c_{n,0} =  12.5165,  n_j/n_0 =  13.0000  (rel diff = 3.72%)
+  d= 6, n=100 (peak_frac(|x|>0.9)=1.000000):
+    j=2: c_{n,j}/c_{n,0} =  13.8788,  n_j/n_0 =  14.0000  (rel diff = 0.87%)
+    j=4: c_{n,j}/c_{n,0} =  53.6769,  n_j/n_0 =  55.0000  (rel diff = 2.41%)
+    j=6: c_{n,j}/c_{n,0} = 133.5748,  n_j/n_0 = 140.0000  (rel diff = 4.59%)
+  d=10, n=100 (peak_frac(|x|>0.9)=1.000000):
+    j=2: c_{n,j}/c_{n,0} =  43.3672,  n_j/n_0 =  44.0000  (rel diff = 1.44%)
+    j=4: c_{n,j}/c_{n,0} = 434.3378,  n_j/n_0 = 450.0000  (rel diff = 3.48%)
+    j=6: c_{n,j}/c_{n,0} = 2355.2700,  n_j/n_0 = 2508.0000  (rel diff = 6.09%)
+  All forward-peak & equipartition checks: PASS
+
+============================================================================
+7/7 VERIFICATION SUITES PASSED (0 FAILURES) in 2.56s
+============================================================================

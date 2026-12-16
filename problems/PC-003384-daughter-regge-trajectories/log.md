@@ -1,0 +1,17 @@
+# Research & Verification Log — `PC-003384`
+
+## 1. Literature Inspection & Rigor Audits
+- Opened and read `arXiv:2412.17902` (Berman–Geiser `main.tex`), `arXiv:2512.17828` (Eckner–Figueroa–Metayer–Tourkine `single-traj.tex`), `arXiv:2405.21057` (Eckner–Figueroa–Tourkine `single-traj.tex`), and `arXiv:2508.09246` (Cheung–Remmen–Sciotti–Tarquini `uniqueness_v3.tex`).
+- Verified zero existing accepted solutions or pending GitHub issues for `PC-3384`.
+- Discovered and verified two concrete technical issues in the prior literature:
+  1. `2412.17902` line 1640 left the vanishing of $f_{j; N, k}^{(d)}$ for even $j \le N$ unproved, and Eq. `(3.32)` (`eq:klim-stu-5`) erroneously claimed $\lim_{k\to\infty} m_r^{2k+d-4}\Delta b_{n;k,q} = 0$ (which fails on 4-dilaton Virasoro–Shapiro: tends to $-1/2$ for even $k = 4$ and diverges as $(4/3)^q$ for odd $k = 5$).
+  2. `2512.17828` Eq. `(3.16)` (`eq:polybound-series`) assumed $m_n^2 < n^2$ forces exponential divergence of $\sum_n e^{4n(\sqrt{t}-\sqrt{m_1^2})/m_n} m_n^{-2\bar N}$ for all $\bar N$, which breaks down at $m_n = 4n/(c\log n)$ where the exponential becomes polynomial in $n$.
+
+## 2. Proof Development
+- **Lemma 0 & Lemma 1**: Proved alternating Gegenbauer Taylor-remainder positivity (justifying real-spacelike Fatou differentiation) and derived the exact generating/integral identity $D_{j; N, k}^{(d)} = (-1)^N \binom{N}{k} f_{j; N, k}^{(d)}$ with strict sign $(-1)^{k+1} D_{j;N,k}^{(d)} > 0$ for all even $j > N$ in all $d \ge 3$ via Gegenbauer's positive connection formula and Rodrigues integration by parts. Used one-sided inequalities from Lemma 1 to give a gap-free proof of $stu$-SSC.
+- **Theorem 2 & Theorem 3**: Established exact convergence radius $R_{\mathrm{conv}}(G_k) = \mu_k^2$ with simple-pole bounds, automatic spacelike-to-timelike Regge continuation, uniform two-sided Gegenbauer Laplace bounds, **Linear Sequential Mass Concavity** ($\mu_k$ concave in even $k \ge \hat{\jmath}$ via Hölder's inequality), and universal $\limsup J_p/(m_p\log m_p) = \infty$, $\lim \mu_k / k = 0$.
+- **Part A (Theorems A1–A2)**: Proved that the full simple-pole strength of $G_{k_0}$ is supported on a bounded logarithmic band, giving an infinite unbounded accumulation set $\mathcal{A}(\mathcal{S}) \subset (0, \infty)$. Combined Linear Sequential Mass Concavity with a Log-Mass Gap + dyadic-shell $\delta_n$-pole-strength contradiction to unconditionally rule out single trajectories ($N(j)\le 1$), finite $K$ parallel / bounded-mass-ratio trajectories ($m_p \le C\mu_j$), finite $K$ regular trajectories, and decoupling below any super-logarithmic sister trajectory. Characterized the non-regular interleaved $N(j)=2$ toy model transparently.
+- **Part B (Theorems B1–B3)**: Constructed explicit Spin-0 excision preserving $\alpha = 2$ on 4-dilaton $A_{\mathrm{VS}}$ in all $3 \le d \le 10$ (verifying $c_{n,0}^{\mathrm{VS}} \sim n^{3-d/2}(\log n)^{-(d-2)/2}$) and universal finite-spin-set Weierstrass excision in all $d \ge 3$. Proved Forward-Peak Dominance (and two physical realizations) forces $N(j) = \infty$ for every even $j \ge 0$ with universal equipartition $g_{n_k, j}^2 / g_{n_k, 0}^2 \to n_j^{(d)} / n_0^{(d)}$.
+
+## 3. Verification
+- Independently audited exact rational identity $D_{j;N,k}^{(d)} = (-1)^N \binom{N}{k} f_{j;N,k}^{(d)}$, Virasoro–Shapiro scalar coupling scaling $c_{n,0}^{\mathrm{VS}} = O(n^{3-d/2}(\log n)^{-(d-2)/2})$, and ran the complete 7-suite `verify_all.py` recording verbatim output in `verification_output.txt`.
