@@ -19,5 +19,9 @@
      - Proved exact $S_6$-invariant Mandelstam identities $E_4(s_{\mathbf{T}})|_{\mathcal{C}} = 16 x_1 x_2 x_3 x_4$ and $E_{14}(s_{ij})|_{\mathcal{C}} = -x_1^2 x_2^2 x_3^2 x_4^2 (x_1+x_2)^2(x_1+x_3)^2(x_2+x_3)^2$ to construct explicit local $CP$-even Witness 3 ($\mathcal{W}_3^{\mathrm{SYM}}, \mathcal{W}_3^{\mathrm{SUGRA}}$) separating W2 from W3, verified directly on $\mathcal{S}_1$, $\mathcal{S}_2$, and $\mathcal{C}_0$ using the Appendix B spinor chart (`2610.02124` Eqs. (128)–(131)).
 
 ## Verification Summary
-- Ran standalone pure-Python-3-stdlib script `verify_all.py` under `python3 -IS` on remote compute server (Python 3.12.3).
-- Result: `ALL 6 STAGES PASSED (0 failures) in 0.25s`, exit code `0`, saved verbatim to `verification_output.txt`.
+- **Initial Run:** `ALL 6 STAGES PASSED (0 failures) in 0.25s`, exit code `0`.
+- **Revision #1475 (10D Ward-Verified Counterexamples, Little-Group-Exact `oct1` Witnesses 2 & 3, and Exact Remainder Hypotheses):**
+  - Restricted Theorem 1A explicitly to 4D maximal SUSY + $\mathrm{SU}(4)_R/\mathrm{SU}(8)_R$ + $CP$ + $S$ + cyclic/$S_6$-Bose + little-group + locality (claiming no 10D SUSY uplift), and added Proposition 1A' with explicit 10D $\mathrm{SO}^+(1,9)$-covariant $F^6$, $D^2 F^6$, and $D^2 R^6$ operators verified against all 6 exact 10D gauge/diffeomorphism Ward identities over $\mathbb{F}_{10^9+9}[i]$.
+  - Replaced Witnesses 2 and 3 with balanced 2-regular octahedron-face `oct1` local superamplitudes carrying exact little-group weights `-2` per leg (SYM) and `-4` per leg (SUGRA), certified by random 6-leg rescaling on both 6-scalar and NMHV gluon/graviton components.
+  - Explicitly stated that W1, W2, and W3 admit the identical amplitude set under fixed $\mathsf{R}$/$\mathsf{R}_g$ on the full remainder, and stated the exact relaxed remainder conditions (including W3's pole-subtracted $\mathscr{P}^{(-)}(\mathcal{R}_6^{(+)})/\epsilon = 0$ on the codimension-6 subloci) in every strict separation comparison.
+  - Reran standalone pure-Python-3-stdlib script `verify_all.py` under `python3 -IS` on remote compute node (Python 3.12.3): `ALL 6 STAGES PASSED (0 failures) in 8.33s`, exit code `0`, saved verbatim to `verification_output.txt`.

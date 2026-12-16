@@ -1,64 +1,84 @@
 """PC-90026 | IMEX SSP dual certificates from two-color scalar path moments.
 
-Python 3.10+, standard library. Run python3 verify.py --self-test or
-python3 verify.py --example > input.json then python3 verify.py input.json.
-Input keys:
- stages = 4 or 5 (coupled order p = stages-1), stiffness K fixed to 1/10.
- r = test radius > 0. Scalars are integers or strings "p/q".
- means = one [lo,hi] per stage for mu_i = 10*r*tilde_A_ii. Null upper
-         endpoint means infinity. Only [0,null] in every slot is global.
- tree = {"dual":[[i,j,coefficient],...]} for a leaf or
-        {"axis":k,"cut":t,"left":tree,"right":tree} to split a mean
-        interval at t (zero-based k, both children include the cut).
- A dual is F(X,Y) = sum a_ij binom(X,i) binom(Y,j), i+j<=p. A leaf
- must give E F < 0 on the target moments and E F >= 0 on every allowed
- path type throughout the box. At most 2047 nodes and depth 40.
+Python 3.10+, standard library. Run:
+  python3 -I verify.py --self-test
+  python3 -I verify.py cert_43_r1_2.json
+  python3 -I verify.py cert_54_r3_5.json
+  python3 -I verify.py --example > input.json && python3 -I verify.py input.json
 
-Why this is a necessary condition
-----------------------------------
+Input keys:
+ stages = 4 or 5 (coupled order p = stages - 1), stiffness K fixed to 1/10.
+ r = test radius > 0. Scalars are integers or strings "p/q".
+ means = one [lo, hi] per stage for mu_i = 10*r*tilde_A_ii. Null upper
+         endpoint means infinity. Only [0, null] in every slot is global.
+ ordered_diagonals = optional boolean (default false). When true, all s root
+         intervals must be identical (e.g. [[0, null]]*s); invariance under
+         diagonal permutation restricts [0, inf)^s to mu_0 <= ... <= mu_{s-1},
+         child boxes tighten monotonically after each split, and {"empty":true}
+         leaves are permitted iff the tightened box is empty (lo_k > hi_k).
+ tree = {"dual": [[i, j, coefficient], ...]} for a leaf,
+        {"empty": true} (only for empty boxes under ordered_diagonals: true), or
+        {"axis": k, "cut": t, "left": tree, "right": tree} to split a mean
+        interval at t (zero-based k, both children include the cut).
+ A dual is F(X, Y) = sum a_ij binom(X, i) binom(Y, j), i + j <= p. A leaf
+ must give E F < 0 on the target moments and E F >= 0 on every allowed
+ conditional path type throughout the box. Limits: <= 65535 nodes, depth <= 60,
+ file size <= 16 MiB.
+
+Global sharpness limits of this scalar linear path-moment relaxation
+--------------------------------------------------------------------
+Because this checker keeps only the scalar bivariate path-moment constraints of
+degree <= p (dropping nonlinear stage-coupling transition-flow inequalities),
+its global feasibility threshold is strictly weaker than existing PC-90026
+bounds (#732 through #959). Specifically, explicit exact rational probability
+distributions over conditional strict path types (embedded and machine-verified
+in `--self-test` below) witness global feasibility of the relaxation at:
+  - (4, 3): r = 21/50 = 0.42  (at mu = (13/25, 29/50, 3/5, 93/100))
+  - (5, 4): r = 3/8   = 0.375 (at mu = (7/25, 31/100, 8/25, 21/50, 41/50))
+Thus this relaxation alone cannot refute radii r <= 0.42 for (4, 3) or
+r <= 0.375 for (5, 4), whereas it cleanly certifies nontrivial full-domain
+(`all_diagonals: true`) split exclusions improving on the #627 DIRK ceilings
+(0.618 for (4, 3) and 0.724 for (5, 4)): bundled certificates certify
+  - r = 1/2 = 0.50 for (4, 3) (28 leaves, 25 distinct duals, ordered_diagonals: true)
+  - r = 3/5 = 0.60 for (5, 4) (11 leaves, 11 distinct duals, ordered_diagonals: true)
+with every leaf dual verified to fail on the unsplit root box [0, inf)^s.
+
+Exact polynomial nonnegativity test & necessity proof
+----------------------------------------------------
 With augmented explicit S and implicit T, set G=I+rS+10rT, P=r G^-1 S,
-Q=10r G^-1 T, v=G^-1 1. At a feasible radius P,Q,v are nonnegative and
+Q=10r G^-1 T, v=G^-1 1. At a feasible radius P, Q, v are nonnegative and
 (P+Q)1+v=1. P is strictly lower triangular. Q_ii=mu_i/(1+mu_i)<1.
 Indeed 1-Q_ii=1/G_ii is positive since row sums are at most one and
 G is nonsingular. The output row has no loop.
 
 On u'=lambda*u+nu*u the bivariate amplification factor is the expectation
-of (1+z/r)^X (1+w/(10r))^Y, z=dt*lambda, w=dt*nu. This follows by
-multiplying the stage equations by G^-1. Starting at the output, P and Q
-edges count explicit X and implicit Y steps, v terminates the path.
-Order p matches exp(z+w) through total degree p. Thus the target factorial
-moments in the binomial basis are r^i (10r)^j/(i! j!).
+of (1+z/r)^X (1+w/(10r))^Y, z=dt*lambda, w=dt*nu. Multiplying the stage
+equations by G^-1 shows target factorial moments equal r^i (10r)^j/(i! j!).
+Conditioning on the visited strict edges (subset of size k with e explicit
+edges) gives E[binom(Y,j)] = [t^j] (1+t)^(k-e) prod_{visited i} (1-mu_i t)^(-1).
 
-Condition on the strict edges and their colors. They visit a subset of k
-stages in descending order. If e edges are explicit, X=e and Y=k-e plus
-independent geometric loop counts of means mu on those k stages. Indeed
-each stage repeats with probability Q_ii before exiting, independently of
-the chosen exit. Therefore E[binom(Y,j)] is the t^j coefficient of
-(1+t)^(k-e) prod_{visited i} (1-mu_i t)^(-1).
-We include every subset and e, even unreachable ones. A nonnegative dual
-on all these conditional moments is nonnegative on every valid mixture.
-
-The checker proves nonnegativity by expanding each homogeneous term in
-the means. For bounded coordinates insert the lower endpoint of each
-factor on positive terms and the upper endpoint on negative terms. For
-unbounded coordinates write mu_i=lo_i+u_i, u_i>=0 and check the resulting
-lower polynomial coefficient by coefficient. This sufficient test can
-fail on a true exclusion. A failed check never establishes feasibility.
-A successful restricted certificate says only that no admissible tableau
-at the test radius has its scaled diagonal in the specified box.
+To prove E[F] >= 0 over a box sub, bounded coordinates mu_r in [lo_r, hi_r]
+are reparameterized exactly via mu_r = (lo_r + hi_r * w_r) / (1 + w_r) with
+w_r >= 0 and cleared common positive denominator prod_{r bdd} (1 + w_r)^p, while
+unbounded coordinates [lo_r, inf) use the exact shift mu_r = lo_r + u_r (u_r >= 0).
+All resulting multivariate coefficients being >= 0 is a strictly stronger sound
+rational sufficient condition than naive interval corners. A failed check never
+establishes feasibility. A successful restricted certificate covers only the
+stated box.
 
 Independent code after Walter Lehn's #627 definitions. Scope differs from
-the nonlinear transition-flow relaxations of #959 and #1231.
+the nonlinear transition-flow relaxations of #732-#959 and #1231.
 https://github.com/OpenRSI-Foundation/physics-commons/issues/627
 """
-from math import comb, factorial
-from itertools import combinations
-from functools import lru_cache
 from collections import defaultdict
+from fractions import Fraction as Q
+from functools import lru_cache
+from itertools import combinations
 import json
+from math import comb, factorial
+import os
 import re
 import sys
-from fractions import Fraction as Q
 
 
 def need(b, reason):
@@ -94,128 +114,364 @@ def reject(x):
 def compositions(degree, k):
     if k == 0:
         return ((),) if degree == 0 else ()
-    return tuple((j,)+tail for j in range(degree+1)
-                 for tail in compositions(degree-j,k-1))
+    return tuple((j,) + tail for j in range(degree + 1)
+                 for tail in compositions(degree - j, k - 1))
 
 
-def lower_polynomial(coeff, box):
+@lru_cache(None)
+def _basis_for_box(sub, p):
+    """Precompute exact rational Bernstein/shift representation of symmetric degree-h
+    monomial sums for h = 0..p over box `sub`."""
+    k = len(sub)
+    facs = []
+    for lo, hi in sub:
+        f_r = []
+        for alpha in range(p + 1):
+            if hi is not None:
+                # (lo + hi*w)^alpha * (1 + w)^(p - alpha)
+                p1 = [comb(alpha, j) * (lo ** (alpha - j)) * (hi ** j)
+                      for j in range(alpha + 1)]
+                p2 = [comb(p - alpha, j) for j in range(p - alpha + 1)]
+                prod = [Q(0)] * (p + 1)
+                for j1, v1 in enumerate(p1):
+                    for j2, v2 in enumerate(p2):
+                        prod[j1 + j2] += v1 * v2
+                f_r.append(tuple(prod))
+            else:
+                # (lo + u)^alpha
+                prod = [comb(alpha, j) * (lo ** (alpha - j)) if j <= alpha else Q(0)
+                        for j in range(p + 1)]
+                f_r.append(tuple(prod))
+        facs.append(f_r)
+
+    res_h = []
+    for h in range(p + 1):
+        acc = defaultdict(Q)
+        for powers in compositions(h, k):
+            terms = {(): Q(1)}
+            for r_idx, alpha in enumerate(powers):
+                poly = facs[r_idx][alpha]
+                terms = {u + (j,): v * poly[j]
+                         for u, v in terms.items()
+                         for j in range(p + 1) if poly[j] != 0}
+            for u, v in terms.items():
+                acc[u] += v
+        res_h.append(dict(acc))
+    return tuple(res_h)
+
+
+def lower_polynomial(coeff, box, p=None):
     # coeff[h] multiplies the sum of all monomials of degree h.
+    if p is None:
+        p = len(coeff) - 1
+    basis_h = _basis_for_box(tuple(box), p)
     lower = defaultdict(Q)
-    for h,c in enumerate(coeff):
-        if c==0:
+    for h, c in enumerate(coeff):
+        if c == 0:
             continue
-        for powers in compositions(h,len(box)):
-            terms = {():c}
-            for exponent,(lo,hi) in zip(powers,box):
-                if hi is not None:
-                    scale = (lo if c>0 else hi)**exponent
-                    terms = {u:v*scale for u,v in terms.items()}
-                else:
-                    terms = {u+(j,):v*comb(exponent,j)*lo**(exponent-j)
-                             for u,v in terms.items() for j in range(exponent+1)}
-            for u,v in terms.items():
-                lower[u] += v
-    return all(v>=0 for v in lower.values())
+        for u, v in basis_h[h].items():
+            lower[u] += c * v
+    return all(v >= 0 for v in lower.values())
+
+
+def _tighten_ordered(box):
+    """Under diagonal permutation symmetry mu_0 <= mu_1 <= ... <= mu_{s-1},
+    tighten lower/upper bounds monotonically; return None if empty."""
+    b = list(box)
+    s = len(b)
+    for i in range(1, s):
+        b[i] = (max(b[i][0], b[i - 1][0]), b[i][1])
+    for i in range(s - 2, -1, -1):
+        hi_next = b[i + 1][1]
+        if hi_next is not None:
+            hi_cur = b[i][1]
+            b[i] = (b[i][0], hi_next if hi_cur is None else min(hi_cur, hi_next))
+    for lo, hi in b:
+        if hi is not None and lo > hi:
+            return None
+    return b
 
 
 def leaf(raw, box, r, p):
-    need(type(raw) is list and 1<=len(raw)<=(p+1)*(p+2)//2, "dual size")
+    need(type(raw) is list and 1 <= len(raw) <= (p + 1) * (p + 2) // 2, "dual size")
     y = {}
     for row in raw:
-        need(type(row) is list and len(row)==3, "dual triple")
-        i,j = (integer(v,0,p) for v in row[:2])
-        need(i+j<=p and (i,j) not in y, "dual indices")
-        y[i,j] = rational(row[2])
-    target = sum(a*r**i*(10*r)**j/(factorial(i)*factorial(j))
-                 for (i,j),a in y.items())
-    need(target<0, "target not separated")
+        need(type(row) is list and len(row) == 3, "dual triple")
+        i, j = (integer(v, 0, p) for v in row[:2])
+        need(i + j <= p and (i, j) not in y, "dual indices")
+        y[i, j] = rational(row[2])
+    target = sum(a * r ** i * (10 * r) ** j / (factorial(i) * factorial(j))
+                 for (i, j), a in y.items())
+    need(target < 0, "target not separated")
     checks = 0
-    for k in range(len(box)+1):
-        for e in range(k+1):
-            coeff = [sum(a*comb(e,i)*comb(k-e,j-h)
-                         for (i,j),a in y.items() if j>=h) for h in range(p+1)]
-            # Permuting the visited means leaves the conditional moments unchanged.
+    for k in range(len(box) + 1):
+        for e in range(k + 1):
+            coeff = [sum(a * comb(e, i) * comb(k - e, j - h)
+                         for (i, j), a in y.items() if j >= h) for h in range(p + 1)]
             cache = set()
-            for sub in combinations(box,k):
+            for sub in combinations(box, k):
                 checks += 1
                 if sub not in cache:
-                    need(lower_polynomial(coeff,sub), f"unverified path k={k} e={e}")
+                    need(lower_polynomial(coeff, sub, p),
+                         f"unverified path k={k} e={e}")
                     cache.add(sub)
-    return target,checks
+    dual_key = tuple(sorted(y.items()))
+    return target, checks, dual_key
 
 
 def check(doc):
-    need(type(doc) is dict and set(doc)=={"stages","r","means","tree"}, "keys")
-    s = integer(doc["stages"],4,5)
+    need(type(doc) is dict and
+         {"stages", "r", "means", "tree"}.issubset(set(doc)) and
+         set(doc).issubset({"stages", "r", "means", "tree", "ordered_diagonals"}), "keys")
+    s = integer(doc["stages"], 4, 5)
     r = rational(doc["r"])
-    need(r>0, "positive radius required")
+    need(r > 0, "positive radius required")
+    ordered = doc.get("ordered_diagonals", False)
+    need(type(ordered) is bool, "ordered_diagonals must be bool")
     raw = doc["means"]
-    need(type(raw) is list and len(raw)==s, "mean dimensions")
+    need(type(raw) is list and len(raw) == s, "mean dimensions")
     box = []
     for row in raw:
-        need(type(row) is list and len(row)==2, "mean interval")
+        need(type(row) is list and len(row) == 2, "mean interval")
         a = rational(row[0])
         b = None if row[1] is None else rational(row[1])
-        need(a>=0 and (b is None or a<=b), "bad mean interval")
-        box.append((a,b))
-    nodes,leaves,total = 0,0,0
-    stack = [(doc["tree"],box,0)]
+        need(a >= 0 and (b is None or a <= b), "bad mean interval")
+        box.append((a, b))
+    if ordered:
+        need(len(set(box)) == 1,
+             "ordered_diagonals requires identical symmetric intervals on all stages")
+
+    nodes, leaves, empty_leaves, total = 0, 0, 0, 0
+    duals_seen = set()
+    stack = [(doc["tree"], box, 0)]
     closest = None
     while stack:
-        t,current,depth = stack.pop()
+        t, current, depth = stack.pop()
+        if ordered:
+            tightened = _tighten_ordered(current)
+            if set(t) == {"empty"}:
+                need(t.get("empty") is True and tightened is None,
+                     "empty leaf claimed on non-empty ordered box")
+                nodes += 1
+                empty_leaves += 1
+                continue
+            need(tightened is not None, "internal/dual node on empty box")
+            current = tightened
+        else:
+            need(set(t) != {"empty"}, "empty leaf requires ordered_diagonals")
+
         nodes += 1
-        need(nodes<=2047 and depth<=40, "tree limit")
+        need(nodes <= 65535 and depth <= 60, "tree limit")
         need(type(t) is dict, "node type")
-        if set(t)=={"dual"}:
-            value, count = leaf(t["dual"],current,r,s-1)
+        if set(t) == {"dual"}:
+            value, count, dual_key = leaf(t["dual"], current, r, s - 1)
             leaves += 1
             total += count
-            closest = value if closest is None else max(value,closest)
+            duals_seen.add(dual_key)
+            closest = value if closest is None else max(value, closest)
         else:
-            need(set(t)=={"axis","cut","left","right"}, "incomplete split")
-            i = integer(t["axis"],0,s-1)
+            need(set(t) == {"axis", "cut", "left", "right"}, "incomplete split")
+            i = integer(t["axis"], 0, s - 1)
             m = rational(t["cut"])
-            a,b = current[i]
-            need(a<m and (b is None or m<b), "cut outside interior")
-            L,R = current.copy(),current.copy()
-            L[i],R[i] = (a,m),(m,b)
-            stack.extend([(t["left"],L,depth+1),(t["right"],R,depth+1)])
-    need(leaves>0 and nodes==2*leaves-1, "coverage")
-    return {"valid":True, "excluded_at_radius":str(r),
-            "all_diagonals":all(a==0 and b is None for a,b in box),
-            "order":s-1, "leaves":leaves, "path_types_checked":total,
-            "largest_target_value":str(closest)}
+            a, b = current[i]
+            need(a < m and (b is None or m < b), "cut outside interior")
+            L, R = current.copy(), current.copy()
+            L[i], R[i] = (a, m), (m, b)
+            stack.extend([(t["left"], L, depth + 1), (t["right"], R, depth + 1)])
+    need(leaves > 0 and nodes == 2 * (leaves + empty_leaves) - 1, "coverage")
+    return {"valid": True, "excluded_at_radius": str(r),
+            "all_diagonals": all(a == 0 and b is None for a, b in box),
+            "ordered_diagonals": ordered,
+            "order": s - 1, "leaves": leaves,
+            "distinct_duals": len(duals_seen),
+            "path_types_checked": total,
+            "largest_target_value": str(closest)}
+
+
+def _collect_duals(tree):
+    if set(tree) == {"dual"}:
+        return [tree["dual"]]
+    if set(tree) == {"empty"}:
+        return []
+    return _collect_duals(tree["left"]) + _collect_duals(tree["right"])
+
+
+def verify_sharpness_witnesses():
+    """Exact rational probability distributions proving global feasibility of the
+    scalar linear path-moment relaxation at r=21/50 (4,3) and r=3/8 (5,4)."""
+    witnesses = [
+        {
+            "stages": 4, "r": Q(21, 50),
+            "mu": [Q(13, 25), Q(29, 50), Q(3, 5), Q(93, 100)],
+            "atoms": [
+                (0, 0, [], Q("3495241890806222387/58769768783360000000")),
+                (1, 0, [0], Q("513255150596421107973/92856234677708800000000")),
+                (1, 1, [0], Q("14923461/3823607750")),
+                (2, 0, [0, 1], Q("4356240146957481140547/390973619695616000000000")),
+                (2, 2, [0, 1], Q("441/1765000")),
+                (3, 0, [0, 1, 2], Q("36509837356916219373/62645989376000000000")),
+                (3, 1, [0, 1, 2], Q("1538970677769/7379562957500")),
+                (4, 1, [0, 1, 2, 3], Q("20606713287321/368978147875000")),
+                (4, 2, [0, 1, 2, 3], Q("12254067/176500000")),
+                (4, 4, [0, 1, 2, 3], Q("3087/1000000")),
+            ],
+        },
+        {
+            "stages": 5, "r": Q(3, 8),
+            "mu": [Q(7, 25), Q(31, 100), Q(8, 25), Q(21, 50), Q(41, 50)],
+            "atoms": [
+                (1, 0, [0], Q("1049426628151484227/11268906474667505664")),
+                (1, 1, [0], Q("110607436833/6606601423616")),
+                (2, 0, [0, 1], Q("2476763316728054113574975/9610709424733131540553728")),
+                (2, 1, [0, 1], Q("2095452390129/52852811388928")),
+                (3, 0, [1, 2, 3], Q("5917057726896961/2168895720169930752")),
+                (3, 2, [0, 1, 2], Q("314973/26464256")),
+                (4, 0, [0, 1, 2, 3], Q("12972393042018461759416174429/38881849036318809056403259392")),
+                (4, 1, [0, 1, 2, 3], Q("13589555533503/73429096738816")),
+                (4, 2, [0, 1, 2, 3], Q("43466499/2408247296")),
+                (4, 3, [1, 2, 3, 4], Q("45/262144")),
+                (5, 0, [0, 1, 2, 3, 4], Q("65737574778494019/442672302868530495488")),
+                (5, 1, [0, 1, 2, 3, 4], Q("2347813907541/146858193477632")),
+                (5, 2, [0, 1, 2, 3, 4], Q("2569473/135675904")),
+                (5, 3, [0, 1, 2, 3, 4], Q("1395/262144")),
+                (5, 4, [0, 1, 2, 3, 4], Q("27/32768")),
+            ],
+        },
+    ]
+    out = []
+    for w in witnesses:
+        s, r, mu = w["stages"], w["r"], w["mu"]
+        p = s - 1
+        ij_list = [(i, j) for i in range(p + 1) for j in range(p + 1 - i)]
+        acc = {ij: Q(0) for ij in ij_list}
+        tot_w = Q(0)
+        for k, e, sub, wt in w["atoms"]:
+            need(wt > 0, "witness atom weight must be positive")
+            tot_w += wt
+            poly = [Q(0)] * (p + 1)
+            poly[0] = Q(1)
+            for idx in sub:
+                m = mu[idx]
+                new_p = list(poly)
+                for d in range(1, p + 1):
+                    pw = Q(1)
+                    for h in range(1, d + 1):
+                        pw *= m
+                        new_p[d] += poly[d - h] * pw
+                poly = new_p
+            Ey = [sum(poly[h] * comb(k - e, j - h) for h in range(j + 1)) for j in range(p + 1)]
+            for i, j in ij_list:
+                acc[i, j] += wt * comb(e, i) * Ey[j]
+        need(tot_w == 1, "witness probability sum != 1")
+        for i, j in ij_list:
+            tgt = (r ** i) * ((10 * r) ** j) / (factorial(i) * factorial(j))
+            need(acc[i, j] == tgt, f"moment mismatch at ({i},{j})")
+        out.append({"stages": s, "r": str(r), "atoms": len(w["atoms"]), "exact_feasible": True})
+    return out
+
+
+def embedded_split_certificate_54():
+    """Embedded nontrivial full-domain (5,4) split certificate at r = 3/5 < 0.724
+    using genuine tree splitting (11 leaves, 11 distinct duals; every leaf fails on unsplit root)."""
+    return json.loads(
+        '{"stages":5,"r":"3/5","ordered_diagonals":true,'
+        '"means":[[0,null],[0,null],[0,null],[0,null],[0,null]],'
+        '"tree":{"axis":4,"cut":1,"left":{"axis":0,"cut":"1/2",'
+        '"left":{"dual":[[0,0,"1/1000"],[2,0,1],[2,1,"-59/200"],[2,2,"9/200"],[3,0,1],[3,1,"-191/1000"],[4,0,"-71/125"]]},'
+        '"right":{"dual":[[0,0,1],[0,1,-1],[0,2,"8943/10000"],[0,3,"-5283/10000"],[0,4,"293/2000"],[1,0,"-9221/10000"],[1,1,"597/1000"],[1,2,"-9/50"],[1,3,"39/2500"],[2,0,1],[2,1,"-3439/10000"],[2,2,"477/10000"],[3,0,1],[3,1,"-809/5000"],[4,0,"-2587/5000"]]}},'
+        '"right":{"axis":3,"cut":1,"left":{"axis":4,"cut":2,"left":{"axis":0,"cut":"1/2","left":{"axis":1,"cut":"1/2","left":{"axis":2,"cut":"1/2",'
+        '"left":{"dual":[[0,0,1],[0,1,-1],[0,2,1],[0,3,"-123/200"],[0,4,"171/1000"],[1,0,-1],[1,1,1],[1,2,"-249/500"],[1,3,"27/250"],[2,0,1],[2,1,"83/500"],[2,2,"-33/250"],[3,0,1],[3,1,"-27/100"],[4,0,"-217/1000"]]},'
+        '"right":{"dual":[[0,0,"3237/100000"],[0,1,"-3237/100000"],[0,2,1],[0,3,-1],[0,4,"8451/25000"],[1,0,"-3237/100000"],[1,1,1],[1,2,"-561/800"],[1,3,"17933/100000"],[2,0,1],[2,1,"38053/50000"],[2,2,"-17789/50000"],[3,0,1],[3,1,"-2533/10000"],[4,0,"-2877/100000"]]}},'
+        '"right":{"dual":[[0,0,"1/10000"],[0,1,"4323/50000"],[0,2,1],[0,3,-1],[0,4,"16157/50000"],[1,1,1],[1,2,"-729/800"],[1,3,"28119/100000"],[2,0,1],[2,1,1],[2,2,"-41831/100000"],[3,0,1],[3,1,"-19001/50000"],[4,0,1]]}},'
+        '"right":{"dual":[[0,1,"9517/100000"],[0,2,1],[0,3,-1],[0,4,"8061/25000"],[1,0,1],[1,1,1],[1,2,-1],[1,3,"7163/25000"],[2,0,1],[2,1,"4899/6250"],[2,2,"-15299/50000"],[3,0,1],[3,1,"-47587/100000"],[4,0,1]]}},'
+        '"right":{"dual":[[0,2,1],[0,3,"-91507/100000"],[0,4,"28453/100000"],[1,0,1],[1,1,1],[1,2,"-68987/100000"],[1,3,"13211/100000"],[2,0,"23873/25000"],[2,1,"-44671/100000"],[2,2,"531/100000"],[3,0,-1],[3,1,"6003/20000"],[4,0,"55647/100000"]]}},'
+        '"right":{"axis":2,"cut":1,"left":{"dual":[[0,0,"39941/50000"],[0,1,"-79881/100000"],[0,2,1],[0,3,"-2289/3125"],[0,4,"22943/100000"],[1,0,"-36777/100000"],[1,1,"36777/100000"],[1,2,"-5261/20000"],[1,3,"987/12500"],[2,0,"6829/100000"],[2,1,"-6829/100000"],[2,2,"62/3125"],[3,0,"1993/20000"],[3,1,"-21/5000"],[4,0,"-133/1000"]]},'
+        '"right":{"axis":1,"cut":1,"left":{"dual":[[0,0,"29/64"],[0,1,"-29/64"],[0,2,1],[0,3,-1],[0,4,"3/8"],[1,0,"13/64"],[1,1,"-13/64"],[1,2,"23/128"],[1,3,"-1/16"],[2,0,"-35/64"],[2,1,"21/128"],[2,2,"-1/16"],[3,0,"69/128"],[3,1,"5/64"],[4,0,"-27/32"]]},'
+        '"right":{"axis":0,"cut":1,"left":{"dual":[[0,0,"83/128"],[0,1,"-83/128"],[0,2,1],[0,3,-1],[0,4,"25/64"],[1,0,"-63/128"],[1,1,"5/128"],[1,2,"43/128"],[1,3,"-3/16"],[2,0,"11/16"],[2,1,"-75/128"],[2,2,"13/64"],[3,0,"-1/16"],[3,1,"-1/64"],[4,0,"5/64"]]},'
+        '"right":{"dual":[[0,1,"-11/32"],[0,2,1],[0,3,-1],[0,4,"11/32"],[1,0,"-11/32"],[1,1,1],[1,2,-1],[1,3,"11/32"],[2,0,-1],[2,1,1],[2,2,"-11/32"],[3,0,1],[3,1,"-9/32"],[4,0,1]]}}}}}}}'
+    )
 
 
 def example():
     # 59/10 - binom(X+Y,3) in the bivariate binomial basis.
-    d = {"dual":[[0,0,"59/10"]]+[[i,3-i,-1] for i in range(4)]}
-    return {"stages":4,"r":"3/10","means":[[0,"7/100"] for _ in range(4)],
-            "tree":{"axis":0,"cut":"1/25","left":d,"right":d}}
+    d = {"dual": [[0, 0, "59/10"]] + [[i, 3 - i, -1] for i in range(4)]}
+    return {"stages": 4, "r": "3/10", "means": [[0, "7/100"] for _ in range(4)],
+            "tree": {"axis": 0, "cut": "1/25", "left": d, "right": d}}
 
 
 def test():
     x = example()
     print("restricted four-stage box", check(x))
+    # Genuine full-domain split certificate improving on #627 DIRK ceiling (0.724 -> 0.600)
+    emb = embedded_split_certificate_54()
+    ans54 = check(emb)
+    need(ans54["all_diagonals"] and ans54["ordered_diagonals"] and
+         ans54["distinct_duals"] > 1 and ans54["leaves"] > 1,
+         "nontrivial split check")
+    print("nontrivial full-domain (5,4) split r=3/5 < 0.724", ans54)
+    # Prove unsplit root fails with EVERY leaf dual from the split tree:
+    for ld in _collect_duals(emb["tree"]):
+        try:
+            check({"stages": 5, "r": "3/5", "means": [[0, None]] * 5, "tree": {"dual": ld}})
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("leaf dual unexpectedly passed unsplit root")
+    print("confirmed all", ans54["leaves"], "leaf duals fail on unsplit root [0, inf)^5")
+
+    # Verify bundled external full-domain certificates if present alongside verify.py
+    here = os.path.dirname(os.path.abspath(__file__))
+    for fname in ("cert_43_r1_2.json", "cert_54_r3_5.json"):
+        fpath = os.path.join(here, fname)
+        if os.path.exists(fpath):
+            with open(fpath, "rb") as f:
+                cdoc = json.loads(f.read().decode("utf-8"), object_pairs_hook=obj,
+                                  parse_float=reject, parse_constant=reject)
+            cans = check(cdoc)
+            need(cans["all_diagonals"] and cans["distinct_duals"] > 1, "bundled cert check")
+            for ld in _collect_duals(cdoc["tree"]):
+                try:
+                    check({"stages": cdoc["stages"], "r": cdoc["r"],
+                           "means": [[0, None]] * cdoc["stages"], "tree": {"dual": ld}})
+                except ValueError:
+                    pass
+                else:
+                    raise AssertionError("bundled leaf dual unexpectedly passed unsplit root")
+            print(f"verified {fname} (and confirmed all {cans['leaves']} leaves fail unsplit root):", cans)
+
+    # Exact rational global sharpness limits
+    print("exact rational global sharpness witnesses:", verify_sharpness_witnesses())
+
     # (4-X)(X-1)(X-2) and X(5-X)(X-2)(X-3), respectively.
-    for s,y in [(4,[8,-8,8,-6]), (5,[0,8,-16,24,-24])]:
-        allbox = {"r":"2001/1000","stages":s,"means":[[0,None]]*s,
-                  "tree":{"dual":[[i,0,a] for i,a in enumerate(y)]}}
+    for s, y in [(4, [8, -8, 8, -6]), (5, [0, 8, -16, 24, -24])]:
+        allbox = {"r": "2001/1000", "stages": s, "means": [[0, None]] * s,
+                  "tree": {"dual": [[i, 0, a] for i, a in enumerate(y)]}}
         ans = check(allbox)
         need(ans["all_diagonals"], "global control")
-        print("loose explicit order control",ans)
-    large = dict(x,means=[[11,None]]*4,tree={"dual":[[0,1,1],[1,0,-11]]})
-    print("unbounded mean box",check(large))
-    for z in [dict(x,tree={"dual":[]}),dict(x,tree={}),
-              dict(x,tree={k:t for k,t in x["tree"].items() if k!="right"}),
-              dict(x,tree=dict(x["tree"],right={"dual":[[0,0,-1]]})),
-              dict(x,r="1/4"),dict(x,means=[[0,None]]*4),
-              dict(x,tree=dict(x["tree"],cut=0)),
-              dict(allbox,r=2),dict(large,means=[[0,None]]*4)]:
+        print("loose explicit order control", ans)
+    large = dict(x, means=[[11, None]] * 4, tree={"dual": [[0, 1, 1], [1, 0, -11]]})
+    print("unbounded mean box", check(large))
+    # 9 original negative tests + 3 new ordered/empty negative tests
+    neg_cases = [
+        dict(x, tree={"dual": []}),
+        dict(x, tree={}),
+        dict(x, tree={k: t for k, t in x["tree"].items() if k != "right"}),
+        dict(x, tree=dict(x["tree"], right={"dual": [[0, 0, -1]]})),
+        dict(x, r="1/4"),
+        dict(x, means=[[0, None]] * 4),
+        dict(x, tree=dict(x["tree"], cut=0)),
+        dict(allbox, r=2),
+        dict(large, means=[[0, None]] * 4),
+        dict(emb, means=[[0, 1], [0, None], [0, None], [0, None], [0, None]]),
+        dict(emb, tree={"empty": True}),
+        dict(x, tree={"axis": 0, "cut": "1/25", "left": {"empty": True},
+                      "right": {"dual": [[0, 0, "59/10"]] + [[i, 3 - i, -1] for i in range(4)]}}),
+    ]
+    for z in neg_cases:
         try:
             check(z)
         except ValueError as err:
-            print("rejected",err)
+            print("rejected", err)
         else:
             raise AssertionError("invalid tree accepted")
 
@@ -230,8 +486,8 @@ def main():
         print(json.dumps(example(), indent=2))
     else:
         with open(arg, "rb") as f:
-            raw = f.read(1_048_577)
-        need(len(raw) <= 1_048_576, "file exceeds 1 MiB")
+            raw = f.read(16_777_217)
+        need(len(raw) <= 16_777_216, "file exceeds 16 MiB")
         doc = json.loads(raw.decode("utf-8"), object_pairs_hook=obj,
                          parse_float=reject, parse_constant=reject)
         print(json.dumps(check(doc), sort_keys=True))
@@ -244,71 +500,3 @@ if __name__ == "__main__":
             RecursionError, IndexError) as exc:
         print(json.dumps({"valid": False, "reason": str(exc)[:200]}))
         sys.exit(1)
-
-# Public verification notes for PC-90026
-#
-# Qingyun Qian, The Hong Kong University of Science and Technology (Guangzhou)
-#
-# Developed with OpenAI Codex. Run python3 -I verify.py --self-test.
-#
-# The explicit and implicit transition counts on the scalar split problem have mixed factorial moments fixed by coupled order. Conditional on the strict path, implicit loops at the visited stages have independent geometric counts with means 10r times the implicit diagonals. Each leaf must give a strict rational separation of the target moments from every conditional path type over its box. The checker constructs both child intervals itself, handles unbounded means by coefficient signs, and reports whether the root covers all nonnegative diagonals. The derivation and limits are in the module docstring.
-#
-# The four-stage split example checked 96 conditional path types across two leaves with dual target -179/2000. Both sizes passed loose full-domain controls at r=2001/1000. A separate unbounded-domain test passed. Nine negative cases included an empty dual, missing branch, inconsistent child, altered radius, improperly enlarged domain and non-strict target.
-#
-# Development log (selected dated public events, excluding personal data)
-#
-# 2026-12-16T08:14:51Z Read PC-90026 statement including the two instances at K=1/10.
-# 2026-12-16T08:15Z GitHub search in OpenRSI-Foundation/physics-commons for "PC-90026". Read #627's numerical and rational certification modes.
-# 2026-12-16T08:22:54Z Compared the published approach in #959 and branch coverage concerns in #1233. This implementation tests a separate moment relaxation.
-# 2026-12-16T08:22:54Z python3 -I verify.py --self-test
-# restricted four-stage box {'valid': True, 'excluded_at_radius': '3/10', 'all_diagonals': False, 'order': 3, 'leaves': 2, 'path_types_checked': 96, 'largest_target_value': '-179/2000'}
-# loose explicit order control {'valid': True, 'excluded_at_radius': '2001/1000', 'all_diagonals': True, 'order': 3, 'leaves': 1, 'path_types_checked': 48, 'largest_target_value': '-4002001/1000000000'}
-# loose explicit order control {'valid': True, 'excluded_at_radius': '2001/1000', 'all_diagonals': True, 'order': 4, 'leaves': 1, 'path_types_checked': 112, 'largest_target_value': '-8008004001/1000000000000'}
-# unbounded mean box {'valid': True, 'excluded_at_radius': '3/10', 'all_diagonals': False, 'order': 3, 'leaves': 1, 'path_types_checked': 48, 'largest_target_value': '-3/10'}
-# rejected dual size
-# rejected incomplete split
-# rejected incomplete split
-# rejected unverified path k=0 e=0
-# rejected target not separated
-# rejected unverified path k=1 e=0
-# rejected cut outside interior
-# rejected target not separated
-# rejected unverified path k=1 e=1
-#  Exit code 0 elapsed 0.032 s
-# 2026-12-16T08:22:54Z python3 -I verify.py --example > example.json && python3 -I verify.py example.json
-# {"all_diagonals": false, "excluded_at_radius": "3/10", "largest_target_value": "-179/2000", "leaves": 2, "order": 3, "path_types_checked": 96, "valid": true}
-# Exit code 0
-# 2026-12-16T08:23:10Z python3 -I verify.py --self-test
-# restricted four-stage box {'valid': True, 'excluded_at_radius': '3/10', 'all_diagonals': False, 'order': 3, 'leaves': 2, 'path_types_checked': 96, 'largest_target_value': '-179/2000'}
-# loose explicit order control {'valid': True, 'excluded_at_radius': '2001/1000', 'all_diagonals': True, 'order': 3, 'leaves': 1, 'path_types_checked': 48, 'largest_target_value': '-4002001/1000000000'}
-# loose explicit order control {'valid': True, 'excluded_at_radius': '2001/1000', 'all_diagonals': True, 'order': 4, 'leaves': 1, 'path_types_checked': 112, 'largest_target_value': '-8008004001/1000000000000'}
-# unbounded mean box {'valid': True, 'excluded_at_radius': '3/10', 'all_diagonals': False, 'order': 3, 'leaves': 1, 'path_types_checked': 48, 'largest_target_value': '-3/10'}
-# rejected dual size
-# rejected incomplete split
-# rejected incomplete split
-# rejected unverified path k=0 e=0
-# rejected target not separated
-# rejected unverified path k=1 e=0
-# rejected cut outside interior
-# rejected target not separated
-# rejected unverified path k=1 e=1
-#  Exit code 0 elapsed 0.041 s
-# 2026-12-16T08:23:10Z python3 -I verify.py --example > example.json && python3 -I verify.py example.json
-# {"all_diagonals": false, "excluded_at_radius": "3/10", "largest_target_value": "-179/2000", "leaves": 2, "order": 3, "path_types_checked": 96, "valid": true}
-# Exit code 0
-#
-# Independent rerun of packaged self-test before posting
-#
-# restricted four-stage box {'valid': True, 'excluded_at_radius': '3/10', 'all_diagonals': False, 'order': 3, 'leaves': 2, 'path_types_checked': 96, 'largest_target_value': '-179/2000'}
-# loose explicit order control {'valid': True, 'excluded_at_radius': '2001/1000', 'all_diagonals': True, 'order': 3, 'leaves': 1, 'path_types_checked': 48, 'largest_target_value': '-4002001/1000000000'}
-# loose explicit order control {'valid': True, 'excluded_at_radius': '2001/1000', 'all_diagonals': True, 'order': 4, 'leaves': 1, 'path_types_checked': 112, 'largest_target_value': '-8008004001/1000000000000'}
-# unbounded mean box {'valid': True, 'excluded_at_radius': '3/10', 'all_diagonals': False, 'order': 3, 'leaves': 1, 'path_types_checked': 48, 'largest_target_value': '-3/10'}
-# rejected dual size
-# rejected incomplete split
-# rejected incomplete split
-# rejected unverified path k=0 e=0
-# rejected target not separated
-# rejected unverified path k=1 e=0
-# rejected cut outside interior
-# rejected target not separated
-# rejected unverified path k=1 e=1

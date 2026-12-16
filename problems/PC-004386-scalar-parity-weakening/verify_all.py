@@ -463,10 +463,29 @@ def permute_config_and_pairs(L, Lt, pairs, perm):
 
 def run_stage2():
     print("\n" + "=" * 78)
-    print("STAGE 2: Theorem 1A (Exact No-Go for 4D Superalgebra / SU(4) / SU(8) / CP / SO+(1,9))")
+    print("STAGE 2: Theorem 1A (4D No-Go) & Prop 1A' (10D SO^+(1,9) Ward-Verified F^6 / D^2 R^6)")
     print("=" * 78)
     # 1) Verify cyclic symmetry of O6_SYM and S_6-Bose symmetry of O6_SUGRA on component amplitude
+    #    PLUS exact little-group covariance on both 6-scalar (wt 0^6) and NMHV gluon/graviton ((-2)^3,(+2)^3 / (-4)^3,(+4)^3)
     Lg, Ltg = make_generic_6pt(42)
+    rng_lg = random.Random(2026)
+    ts = [rng_lg.randrange(1, P) for _ in range(6)]
+    Lg_s = [[(Lg[i][0] * ts[i]) % P, (Lg[i][1] * ts[i]) % P] for i in range(6)]
+    Ltg_s = [[(Ltg[i][0] * inv_p(ts[i])) % P, (Ltg[i][1] * inv_p(ts[i])) % P] for i in range(6)]
+    NMHV_FT = [(3, 4, 5)] * 4
+    w_gluon = 1
+    for i in range(3):
+        w_gluon = w_gluon * inv_p(ts[i]) % P * inv_p(ts[i]) % P
+    for i in range(3, 6):
+        w_gluon = w_gluon * ts[i] % P * ts[i] % P
+    w_grav = (w_gluon * w_gluon) % P
+
+    assert eval_O6_SYM(Lg_s, Ltg_s, FT_PHI) == eval_O6_SYM(Lg, Ltg, FT_PHI)
+    assert eval_O6_SYM(Lg_s, Ltg_s, FT_PHIBAR) == eval_O6_SYM(Lg, Ltg, FT_PHIBAR)
+    assert eval_O6_SYM(Lg_s, Ltg_s, NMHV_FT) == (w_gluon * eval_O6_SYM(Lg, Ltg, NMHV_FT)) % P
+    assert eval_O6_SUGRA(Lg_s, Ltg_s, FT_PHI) == eval_O6_SUGRA(Lg, Ltg, FT_PHI)
+    assert eval_O6_SUGRA(Lg_s, Ltg_s, NMHV_FT) == (w_grav * eval_O6_SUGRA(Lg, Ltg, NMHV_FT)) % P
+
     base_sym = (perm_sign_to_flavors(PHI_PAIRS) * eval_O6_SYM(Lg, Ltg, FT_PHI)) % P
     for shift in range(6):
         perm = [(i + shift) % 6 for i in range(6)]
@@ -514,8 +533,125 @@ def run_stage2():
         assert (eval_O6_SYM(L, Lt, FT_PHIBAR) - eval_O6_SYM(L, Lt, FT_PHI)) % P == 0
         assert (eval_O6_SUGRA(L, Lt, FT_PHIBAR) - eval_O6_SUGRA(L, Lt, FT_PHI)) % P == 0
 
-    print("  [PASS] O6_SYM (local D^2 F^6, cyclic, full SU(4)_R, exact CP): P != 0 on 5/5 generic configs, P|_C = 0 on 5/5.")
-    print("  [PASS] O6_SUGRA (local D^4 R^6, S_6-Bose, full SU(8)_R & S, exact CP): Pg != 0 on 5/5 generic configs, Pg|_C = 0 on 5/5.")
+    # 4) Proposition 1A': Explicit 10D SO^+(1,9)-covariant bosonic F^6, D^2 F^6, and D^2 R^6
+    #    counterexamples over F_P10 (P10 = 10^9 + 9 = 1 mod 4 so I^2 = -1 exists mod P10)
+    P10 = 1000000009
+    I10 = next(pow(g, (P10 - 1) // 4, P10) for g in range(2, 100)
+               if (pow(g, (P10 - 1) // 4, P10) ** 2) % P10 == P10 - 1)
+    ETA10 = [1] + [-1] * 9
+
+    def inv10(x):
+        x %= P10
+        assert x != 0
+        return pow(x, P10 - 2, P10)
+
+    def dot10(u, v):
+        return sum(ETA10[m] * u[m] * v[m] for m in range(10)) % P10
+
+    def det10_fp(M):
+        A = [[x % P10 for x in row] for row in M]
+        det = 1
+        for i in range(10):
+            piv = next((r for r in range(i, 10) if A[r][i] != 0), None)
+            if piv is None:
+                return 0
+            if piv != i:
+                A[i], A[piv] = A[piv], A[i]
+                det = (-det) % P10
+            v = A[i][i]
+            det = (det * v) % P10
+            iv = inv10(v)
+            for r in range(i + 1, 10):
+                if A[r][i]:
+                    f = (A[r][i] * iv) % P10
+                    for c in range(i, 10):
+                        A[r][c] = (A[r][c] - f * A[i][c]) % P10
+        return det
+
+    # Build generic 4D null momenta in R^{1,3} x {0}^6 over F_{P10}
+    rng10 = random.Random(42)
+    L10 = [[rng10.randrange(1, P10), rng10.randrange(1, P10)] for _ in range(6)]
+    Lt10 = [[rng10.randrange(1, P10), rng10.randrange(1, P10)] for _ in range(4)]
+    R10 = [[(-sum(L10[i][a] * Lt10[i][b] for i in range(4))) % P10 for b in range(2)] for a in range(2)]
+    id10 = inv10((L10[4][0] * L10[5][1] - L10[4][1] * L10[5][0]) % P10)
+    Lt10.append([((L10[5][1] * R10[0][b] - L10[5][0] * R10[1][b]) * id10) % P10 for b in range(2)])
+    Lt10.append([((-L10[4][1] * R10[0][b] + L10[4][0] * R10[1][b]) * id10) % P10 for b in range(2)])
+    p10 = [
+        [(L10[i][0] * Lt10[i][0] + L10[i][1] * Lt10[i][1]) % P10,
+         (L10[i][0] * Lt10[i][1] + L10[i][1] * Lt10[i][0]) % P10,
+         (-I10 * (L10[i][0] * Lt10[i][1] - L10[i][1] * Lt10[i][0])) % P10,
+         (L10[i][0] * Lt10[i][0] - L10[i][1] * Lt10[i][1]) % P10] + [0] * 6
+        for i in range(6)
+    ]
+    assert all(dot10(v, v) == 0 for v in p10)
+    assert all(sum(p10[i][m] for i in range(6)) % P10 == 0 for m in range(10))
+
+    def mk_pol(idx, s1, s2):
+        v = [0] * 10
+        v[idx], v[idx + 1] = s1 % P10, s2 % P10
+        return v
+
+    Z10 = {
+        (1, 2): mk_pol(4, 1, I10), (3, 4): mk_pol(4, 1, -I10),
+        (1, 3): mk_pol(6, 1, I10), (2, 4): mk_pol(6, -1, I10),
+        (1, 4): mk_pol(8, 1, I10), (2, 3): mk_pol(8, 1, -I10),
+    }
+    e10_phi = [Z10[x] for x in [(1, 2), (1, 3), (1, 4), (2, 3), (3, 4), (2, 4)]]
+    e10_phib = [Z10[x] for x in [(3, 4), (2, 4), (2, 3), (1, 4), (1, 2), (1, 3)]]
+
+    def T10_F6(p, e, c):
+        base = [p[c[0]], e[c[0]], p[c[1]], e[c[1]], p[c[2]], e[c[2]], p[c[3]], e[c[3]]]
+        p4, e4, p5, e5 = p[c[4]], e[c[4]], p[c[5]], e[c[5]]
+        return (
+            dot10(e4, p5) * det10_fp(base + [p4, e5])
+            - dot10(e4, e5) * det10_fp(base + [p4, p5])
+            - dot10(p4, p5) * det10_fp(base + [e4, e5])
+            + dot10(p4, e5) * det10_fp(base + [e4, p5])
+        ) % P10
+
+    def tr2_10(p, e, i, j):
+        return (2 * (dot10(p[i], e[j]) * dot10(e[i], p[j]) - dot10(p[i], p[j]) * dot10(e[i], e[j]))) % P10
+
+    def eval_10D_YM(p, e, use_d2=False):
+        tot = 0
+        for s in range(6):
+            c = [(s + k) % 6 for k in range(6)]
+            w = dot10(p[c[0]], p[c[1]]) if use_d2 else 1
+            tot = (tot + w * T10_F6(p, e, c)) % P10
+        return tot
+
+    def eval_10D_GR_D2(p, eL, eR):
+        tot = 0
+        for c in itertools.permutations(range(6)):
+            w = dot10(p[c[0]], p[c[4]])
+            tL = T10_F6(p, eL, c)
+            tR = T10_F6(p, eR, c)
+            rR = tr2_10(p, eR, c[0], c[1]) * tr2_10(p, eR, c[2], c[4]) % P10 * tr2_10(p, eR, c[3], c[5]) % P10
+            rL = tr2_10(p, eL, c[0], c[1]) * tr2_10(p, eL, c[2], c[4]) % P10 * tr2_10(p, eL, c[3], c[5]) % P10
+            tot = (tot + w * (tL * rR + tR * rL)) % P10
+        return tot
+
+    # Verify ALL 6 exact 10D gauge Ward identities & P != 0 for 10D F^6 & D^2 F^6
+    e10_gen = [[rng10.randrange(1, P10) for _ in range(10)] for _ in range(6)]
+    for use_d2 in (False, True):
+        for leg in range(6):
+            assert eval_10D_YM(p10, [p10[i] if i == leg else e10_gen[i] for i in range(6)], use_d2) == 0
+        vp = eval_10D_YM(p10, e10_phi, use_d2)
+        vpb = eval_10D_YM(p10, e10_phib, use_d2)
+        assert vp != 0 and (vp + vpb) % P10 == 0 and (vpb - vp) % P10 != 0
+
+    # Verify ALL 6 L and R 10D diffeomorphism Ward identities & P_g != 0 for 10D D^2 R^6
+    e10_genR = [[rng10.randrange(1, P10) for _ in range(10)] for _ in range(6)]
+    for leg in range(6):
+        assert eval_10D_GR_D2(p10, [p10[i] if i == leg else e10_gen[i] for i in range(6)], e10_genR) == 0
+        assert eval_10D_GR_D2(p10, e10_gen, [p10[i] if i == leg else e10_genR[i] for i in range(6)]) == 0
+    vg_p = eval_10D_GR_D2(p10, e10_phi, e10_phi)
+    vg_pb = eval_10D_GR_D2(p10, e10_phib, e10_phib)
+    assert vg_p != 0 and (vg_p + vg_pb) % P10 == 0 and (vg_pb - vg_p) % P10 != 0
+
+    print("  [PASS] O6_SYM (local D^2 F^6, cyclic, full SU(4)_R, exact CP, LG-exact): P != 0 on 5/5 generic configs, P|_C = 0 on 5/5.")
+    print("  [PASS] O6_SUGRA (local D^4 R^6, S_6-Bose, full SU(8)_R & S, exact CP, LG-exact): Pg != 0 on 5/5 generic configs, Pg|_C = 0 on 5/5.")
+    print("  [PASS] Prop 1A' 10D SO^+(1,9) Ward-verified F^6, D^2 F^6 & S_6/S-sym D^2 R^6: all 6 gauge/diffeo Ward IDs = 0, P,Pg != 0.")
 
 
 # ==============================================================================
@@ -700,29 +836,46 @@ def E14_pairs(L, Lt):
     return tot
 
 
-def eval_W_SYM_raw(L, Lt, ftriples):
+def eps4_perm(L, Lt, a, b, c, d):
+    t1 = sq(Lt, a, b) * ang(L, b, c) % P * sq(Lt, c, d) % P * ang(L, d, a) % P
+    t2 = ang(L, a, b) * sq(Lt, b, c) % P * ang(L, c, d) % P * sq(Lt, d, a) % P
+    return (t1 - t2) % P
+
+
+def oct1_triples(p):
+    """Balanced 2-regular 3-uniform octahedron triples: every leg of p appears EXACTLY twice (-2 weight per leg)."""
+    return ((p[0], p[1], p[2]), (p[0], p[4], p[5]), (p[3], p[1], p[5]), (p[3], p[4], p[2]))
+
+
+def eval_W_SYM_oct1(L, Lt, ftriples, with_eps=False):
     """
-    Explicit cyclic, maximally SUSY, local R-odd SYM polynomial superamplitude:
-    sum_{6 cyclic p} delta^(8)(Q~) m_{p0p1p2,1} m_{p2p3p4,2} (m_{p0p1p3,3} m_{p2p4p5,4} - m_{p2p4p5,3} m_{p0p1p3,4}).
+    Little-group-exact (weight -2 per leg) cyclic, maximally SUSY, local R-odd SYM polynomial superamplitude:
+    sum_{6 cyclic p} [eps4(p0,p1,p2,p3) if with_eps else 1] * delta^(8)(Q~)
+      * m_{T1,1} m_{T2,2} (m_{T3,3} m_{T4,4} - m_{T4,3} m_{T3,4}),
+    with (T1,T2,T3,T4) = oct1(p).
     """
     tot = 0
     for shift in range(6):
         p = [(i + shift) % 6 for i in range(6)]
-        T1, T2, T3, T4 = (p[0], p[1], p[2]), (p[2], p[3], p[4]), (p[0], p[1], p[3]), (p[2], p[4], p[5])
+        T1, T2, T3, T4 = oct1_triples(p)
         c0 = coeff_1flav_chiral(L, Lt, ftriples[0], T1)
         c1 = coeff_1flav_chiral(L, Lt, ftriples[1], T2)
         c23 = coeff_1flav_chiral(L, Lt, ftriples[2], T3)
         c34 = coeff_1flav_chiral(L, Lt, ftriples[3], T4)
         c24 = coeff_1flav_chiral(L, Lt, ftriples[2], T4)
         c33 = coeff_1flav_chiral(L, Lt, ftriples[3], T3)
-        tot = (tot + c0 * c1 % P * ((c23 * c34 - c24 * c33) % P)) % P
+        term = c0 * c1 % P * ((c23 * c34 - c24 * c33) % P) % P
+        if with_eps:
+            term = term * eps4_perm(L, Lt, p[0], p[1], p[2], p[3]) % P
+        tot = (tot + term) % P
     return tot
 
 
-def eval_W_SUGRA_raw(L, Lt, ftriples):
+def eval_W_SUGRA_oct1(L, Lt, ftriples, mode="s"):
     """
-    Explicit S_6-Bose-symmetric, maximally SUSY, local Rg-odd SUGRA polynomial superamplitude:
-    sum_{p in S_6} delta^(16)(Q~) [L: R-odd] * [R: R-even m_{U,5} m_{U,6} m_{Uc,7} m_{Uc,8}].
+    Little-group-exact (weight -4 per leg) S_6-Bose-symmetric, maximally SUSY, local Rg-odd SUGRA superamplitude:
+    sum_{p in S_6} [s(p0,p1) if mode=='s' else eps4(p0,p1,p2,p3)] * delta^(16)(Q~)
+      * [L: oct1(p) R-odd] * [R: R-even m_{U,5} m_{U,6} m_{Uc,7} m_{Uc,8}].
     """
     cache = [{} for _ in range(4)]
     for f in range(4):
@@ -731,13 +884,13 @@ def eval_W_SUGRA_raw(L, Lt, ftriples):
             cache[f][T] = coeff_1flav_chiral(L, Lt, tr, T)
     tot = 0
     for p in itertools.permutations(range(6)):
-        T1, T2 = (p[0], p[1], p[2]), (p[2], p[3], p[4])
-        T3, T4 = (p[0], p[1], p[3]), (p[2], p[4], p[5])
+        T1, T2, T3, T4 = oct1_triples(p)
         U, Uc = (p[0], p[1], p[2]), (p[3], p[4], p[5])
         Lval = (cache[0][T1] * cache[1][T2] % P
                 * ((cache[2][T3] * cache[3][T4] - cache[2][T4] * cache[3][T3]) % P)) % P
         Rval = (cache[0][U] * cache[1][U] % P * cache[2][Uc] % P * cache[3][Uc]) % P
-        tot = (tot + Lval * Rval) % P
+        fac = s_ij(L, Lt, p[0], p[1]) if mode == "s" else eps4_perm(L, Lt, p[0], p[1], p[2], p[3])
+        tot = (tot + fac * Lval % P * Rval) % P
     return tot
 
 
@@ -757,7 +910,7 @@ def P_diff_and_CP_parts(eval_raw, L, Lt):
 
 def run_stage4():
     print("\n" + "=" * 78)
-    print("STAGE 4: Strict Tier Separation (Full > W1 > W2 > W3) & Exact E_4, E_14 Identities")
+    print("STAGE 4: Strict Tier Separation (Full > W1 > W2 > W3, LG-Exact Witnesses) & E_4, E_14")
     print("=" * 78)
     # Verify E_4 and E_14 exact formulas across 5 collinear configs
     for seed in range(101, 106):
@@ -774,50 +927,80 @@ def run_stage4():
                   * pow((x2 + x3) % P, 2, P)) % P
         assert e14 == e14_ex and e14 != 0
 
-    # Verify cyclic symmetry of W_SYM_raw and S_6 symmetry of W_SUGRA_raw
+    # Verify exact cyclic / S_6-Bose symmetry AND exact little-group weights on BOTH scalars & NMHV gluons/gravitons!
     Lg, Ltg = make_generic_6pt(42)
-    # Note: W_SYM_raw is NOT R-invariant (it breaks SU(4)_R to cyclic symmetry of legs with FIXED flavor labels 1,2,3,4),
-    # so leg cyclic shift shifts BOTH momenta AND flavor labels, wait: cyclic leg permutation preserves the flavor labels
-    # attached to each particle! Let's verify exact cyclic symmetry of W_SYM_raw and S_6 symmetry of W_SUGRA_raw:
-    base_ws = (perm_sign_to_flavors(PHI_PAIRS) * eval_W_SYM_raw(Lg, Ltg, FT_PHI)) % P
-    for shift in range(6):
-        perm = [(i + shift) % 6 for i in range(6)]
-        Lp, Ltp, pp = permute_config_and_pairs(Lg, Ltg, PHI_PAIRS, perm)
-        assert (perm_sign_to_flavors(pp) * eval_W_SYM_raw(Lp, Ltp, flav_triples(pp))) % P == base_ws
-    base_wg = eval_W_SUGRA_raw(Lg, Ltg, FT_PHI)
-    for perm in ([1, 0, 2, 3, 4, 5], [2, 5, 0, 4, 1, 3], [5, 4, 3, 2, 1, 0]):
-        Lp, Ltp, pp = permute_config_and_pairs(Lg, Ltg, PHI_PAIRS, perm)
-        assert eval_W_SUGRA_raw(Lp, Ltp, flav_triples(pp)) == base_wg
+    rng_lg = random.Random(31415)
+    ts = [rng_lg.randrange(1, P) for _ in range(6)]
+    Lg_s = [[(Lg[i][0] * ts[i]) % P, (Lg[i][1] * ts[i]) % P] for i in range(6)]
+    Ltg_s = [[(Ltg[i][0] * inv_p(ts[i])) % P, (Ltg[i][1] * inv_p(ts[i])) % P] for i in range(6)]
+    NMHV_FT = [(3, 4, 5)] * 4
+    w_gluon = 1
+    for i in range(3):
+        w_gluon = w_gluon * inv_p(ts[i]) % P * inv_p(ts[i]) % P
+    for i in range(3, 6):
+        w_gluon = w_gluon * ts[i] % P * ts[i] % P
+    w_grav = (w_gluon * w_gluon) % P
 
-    # Verify Witnesses 1, 2, 3 on 3 collinear configs
+    # Cyclic / Bose + little-group checks for SYM oct1 (with_eps=True & False) and SUGRA oct1 (mode="s" & "eps")
+    for we in (False, True):
+        base_ws = (perm_sign_to_flavors(PHI_PAIRS) * eval_W_SYM_oct1(Lg, Ltg, FT_PHI, we)) % P
+        for shift in range(6):
+            perm = [(i + shift) % 6 for i in range(6)]
+            Lp, Ltp, pp = permute_config_and_pairs(Lg, Ltg, PHI_PAIRS, perm)
+            assert (perm_sign_to_flavors(pp) * eval_W_SYM_oct1(Lp, Ltp, flav_triples(pp), we)) % P == base_ws
+        assert eval_W_SYM_oct1(Lg_s, Ltg_s, FT_PHI, we) == eval_W_SYM_oct1(Lg, Ltg, FT_PHI, we)
+        assert eval_W_SYM_oct1(Lg_s, Ltg_s, FT_PHIBAR, we) == eval_W_SYM_oct1(Lg, Ltg, FT_PHIBAR, we)
+        assert eval_W_SYM_oct1(Lg_s, Ltg_s, NMHV_FT, we) == (w_gluon * eval_W_SYM_oct1(Lg, Ltg, NMHV_FT, we)) % P
+
+    for mode in ("s", "eps"):
+        base_wg = eval_W_SUGRA_oct1(Lg, Ltg, FT_PHI, mode)
+        for perm in ([1, 0, 2, 3, 4, 5], [2, 5, 0, 4, 1, 3], [5, 4, 3, 2, 1, 0]):
+            Lp, Ltp, pp = permute_config_and_pairs(Lg, Ltg, PHI_PAIRS, perm)
+            assert eval_W_SUGRA_oct1(Lp, Ltp, flav_triples(pp), mode) == base_wg
+        assert eval_W_SUGRA_oct1(Lg_s, Ltg_s, FT_PHI, mode) == eval_W_SUGRA_oct1(Lg, Ltg, FT_PHI, mode)
+        assert eval_W_SUGRA_oct1(Lg_s, Ltg_s, FT_PHIBAR, mode) == eval_W_SUGRA_oct1(Lg, Ltg, FT_PHIBAR, mode)
+        assert eval_W_SUGRA_oct1(Lg_s, Ltg_s, NMHV_FT, mode) == (w_grav * eval_W_SUGRA_oct1(Lg, Ltg, NMHV_FT, mode)) % P
+
+    # Also verify exact little-group covariance on C (seed 101)
+    Lc, Ltc = make_collinear_6pt(101)
+    Lc_s = [[(Lc[i][0] * ts[i]) % P, (Lc[i][1] * ts[i]) % P] for i in range(6)]
+    Ltc_s = [[(Ltc[i][0] * inv_p(ts[i])) % P, (Ltc[i][1] * inv_p(ts[i])) % P] for i in range(6)]
+    assert eval_W_SYM_oct1(Lc_s, Ltc_s, FT_PHI, True) == eval_W_SYM_oct1(Lc, Ltc, FT_PHI, True)
+    assert eval_W_SUGRA_oct1(Lc_s, Ltc_s, FT_PHI, "s") == eval_W_SUGRA_oct1(Lc, Ltc, FT_PHI, "s")
+
+    # Verify Witnesses 1, 2, 3 on 3 collinear configs:
+    #   SYM  Witness 2 = W_{eps,oct1}^SYM - CP(W_{eps,oct1}^SYM)        [P|_C != 0, P^(-)|_C == 0]
+    #   SYM  Witness 3 = E_14(s_ij) * (W_{oct1}^SYM + CP(W_{oct1}^SYM)) [P^(-)|_C != 0, vanishes on S1 U S2 U C_0^(1)]
+    #   SUGRA Witness 2 = W_{s,oct1}^SUGRA - CP(W_{s,oct1}^SUGRA)       [Pg|_C != 0, Pg^(-)|_C == 0]
+    #   SUGRA Witness 3 = E_4(s_T)^2 * (W_{eps,oct1}^SUGRA + CP(W_{eps,oct1}^SUGRA)) [Pg^(-)|_C != 0, O(x3^2) on C_0]
+    eval_W23_sym_base = lambda L, Lt, ft: eval_W_SYM_oct1(L, Lt, ft, True)
+    eval_W3_sym_base = lambda L, Lt, ft: eval_W_SYM_oct1(L, Lt, ft, False)
+    eval_W2_sug_base = lambda L, Lt, ft: eval_W_SUGRA_oct1(L, Lt, ft, "s")
+    eval_W3_sug_base = lambda L, Lt, ft: eval_W_SUGRA_oct1(L, Lt, ft, "eps")
+
     for seed in (101, 102, 103):
         L, Lt = make_collinear_6pt(seed)
         ep = eps4_1234(L, Lt)
         assert ep != 0
-        # Witness 1 (O6_SYM, O6_SUGRA): already verified P != 0 generically and P|_C = 0 in Stage 2!
-        # Witness 2 (W_- = W - CP(W)): P|_C != 0 (violates W1!), P^(-)|_C == 0 (satisfies W2!)
-        _, _, P_Wm_sym, P_Wp_sym = P_diff_and_CP_parts(eval_W_SYM_raw, L, Lt)
-        _, _, P_Wm_sug, P_Wp_sug = P_diff_and_CP_parts(eval_W_SUGRA_raw, L, Lt)
+        _, _, P_Wm_sym, _ = P_diff_and_CP_parts(eval_W23_sym_base, L, Lt)
+        _, _, _, P_Wp_sym = P_diff_and_CP_parts(eval_W3_sym_base, L, Lt)
+        _, _, P_Wm_sug, _ = P_diff_and_CP_parts(eval_W2_sug_base, L, Lt)
+        _, _, _, P_Wp_sug = P_diff_and_CP_parts(eval_W3_sug_base, L, Lt)
         assert P_Wm_sym != 0 and P_Wp_sym != 0
         assert P_Wm_sug != 0 and P_Wp_sug != 0
-        # Verify P(W_-) is strictly 4D-parity-EVEN (P_4D(P(W_-)) == +P(W_-)), so P^(-)(W_-) == 0!
-        _, _, P_Wm_sym_P, P_Wp_sym_P = P_diff_and_CP_parts(eval_W_SYM_raw, Lt, L)
-        _, _, P_Wm_sug_P, P_Wp_sug_P = P_diff_and_CP_parts(eval_W_SUGRA_raw, Lt, L)
+
+        _, _, P_Wm_sym_P, _ = P_diff_and_CP_parts(eval_W23_sym_base, Lt, L)
+        _, _, _, P_Wp_sym_P = P_diff_and_CP_parts(eval_W3_sym_base, Lt, L)
+        _, _, P_Wm_sug_P, _ = P_diff_and_CP_parts(eval_W2_sug_base, Lt, L)
+        _, _, _, P_Wp_sug_P = P_diff_and_CP_parts(eval_W3_sug_base, Lt, L)
         assert P_Wm_sym_P == P_Wm_sym and (P_Wp_sym_P + P_Wp_sym) % P == 0
         assert P_Wm_sug_P == P_Wm_sug and (P_Wp_sug_P + P_Wp_sug) % P == 0
 
-        # Witness 3:
-        #   W3_SYM   = E_14(s_ij) * W_+^SYM:   P^(-)|_C = E_14|_C * P_Wp_sym != 0 on generic C,
-        #              and E_14|_C is divisible by (x1+x2)^2 (x1+x3)^2 x3^2 -> vanishes on S_1, S_2, and to O(x3^2) on C_0!
-        #   W3_SUGRA = E_4(s_T)^2 * W_+^SUGRA: P^(-)|_C = E_4^2|_C * P_Wp_sug != 0 on generic C,
-        #              and E_4^2|_C is divisible by x3^2 -> vanishes to O(x3^2) on C_0 (both value & d/dx3 at x3=0)!
         e14 = E14_pairs(L, Lt)
         e4sq = pow(E4_triples(L, Lt), 2, P)
         assert (e14 * P_Wp_sym) % P != 0
         assert (e4sq * P_Wp_sug) % P != 0
 
-    # Direct evaluation of Witness 3 on actual spinor-helicity points of S_1, S_2, and C_0^(1)
-    # using the Appendix B chart of 2610.02124 (Eqs. (128)-(131)):
     def chart_C(xi3, xi5, xi6):
         inv15 = inv_p((1 + xi5) % P)
         xi1 = (xi3 * (xi6 - xi5)) % P
@@ -829,44 +1012,32 @@ def run_stage4():
         Lt = [Lt1, Lt2, Lt3, Lt4, Lt5, Lt6]
         return L, Lt
 
-    # 1) On S_1 = {x1 + x2 = 0} (xi5 = 2*xi6, generic xi3, xi6): eps != 0, E_14 == 0 => W3_SYM vanishes!
     Ls1, Lts1 = chart_C(3, 14, 7)
     assert (s_ij(Ls1, Lts1, 1, 2) + s_ij(Ls1, Lts1, 2, 3)) % P == 0
-    assert eps4_1234(Ls1, Lts1) != 0
-    assert E14_pairs(Ls1, Lts1) == 0
+    assert eps4_1234(Ls1, Lts1) != 0 and E14_pairs(Ls1, Lts1) == 0
 
-    # 2) On S_2 = {x1 + x3 = 0} (xi5 = -2, generic xi3, xi6): eps != 0, E_14 == 0 => W3_SYM vanishes!
     Ls2, Lts2 = chart_C(5, P - 2, 7)
     assert (s_ij(Ls2, Lts2, 1, 2) + s_ij(Ls2, Lts2, 4, 5)) % P == 0
-    assert eps4_1234(Ls2, Lts2) != 0
-    assert E14_pairs(Ls2, Lts2) == 0
+    assert eps4_1234(Ls2, Lts2) != 0 and E14_pairs(Ls2, Lts2) == 0
 
-    # 3) On C_0^(1) (xi5 = -1 + t, xi6 = a*t, so x1 -> -c*a, x2 -> c*(a-1), x3 = -c*a*(a-1)*t^2 = O(t^2), eps = O(t)):
-    # Check exact scaling in t by evaluating at small-denominator curve over F_P? Better: use exact polynomial degree in t!
-    # At xi3=c, xi5=-1+t, xi6=a*t, every L, Lt entry is rational in t with denominator at most t (for xi2 = c(1+(a-1)t)*a*t/t = c*a*(1+(a-1)t) -> POLYNOMIAL in t!!)!
-    # WAIT: xi2 = xi3*(xi6-xi5)*xi6/(1+xi5) = c*(1+(a-1)t)*(a*t)/t = c*a*(1+(a-1)t) has NO denominator in t at all!!
-    # So EVERY spinor coordinate is a POLYNOMIAL in t, hence P_Wp_sym(t) and P_Wp_sug(t) are POLYNOMIALS in t,
-    # vanishing at t = 0 (since eps(0) = 0), so Q_0(t) = P_Wp(t)/eps(t) is regular (finite) at t = 0!
-    # Let's verify directly at t = 0 (xi2 = c*a, xi1 = c, xi5 = -1, xi6 = 0):
     c_val, a_val = 5, 3
     L_c0 = [[1, 0], [0, 1], [1, c_val], [1, (c_val * a_val) % P], [1, c_val], [1, c_val]]
     Lt3, Lt4, Lt5, Lt6 = [1, 0], [0, 1], [P - 1, 0], [1, 0]
     Lt1 = [(-(Lt3[k] + Lt4[k] + Lt5[k] + Lt6[k])) % P for k in range(2)]
     Lt2 = [(-(c_val * Lt3[k] + c_val * a_val * Lt4[k] + c_val * Lt5[k] + c_val * Lt6[k])) % P for k in range(2)]
     Lt_c0 = [Lt1, Lt2, Lt3, Lt4, Lt5, Lt6]
-    assert s_ij(L_c0, Lt_c0, 1, 2) == (-c_val * a_val) % P  # x1 != 0
-    assert s_ij(L_c0, Lt_c0, 2, 3) == (c_val * (a_val - 1)) % P  # x2 != 0
-    assert s_ij(L_c0, Lt_c0, 4, 5) == 0  # x3 == 0 (p6 = p3 = -p5!)
-    # Verify P_Wp(t=0) = 0 (so P_Wp(t) = O(t) and P_Wp(t)/eps(t) is finite at t=0 -> multiplied by E_4^2 = O(t^4) = O(x3^2) gives O(x3^2)!):
-    _, _, _, pw_sym_0 = P_diff_and_CP_parts(eval_W_SYM_raw, L_c0, Lt_c0)
-    _, _, _, pw_sug_0 = P_diff_and_CP_parts(eval_W_SUGRA_raw, L_c0, Lt_c0)
+    assert s_ij(L_c0, Lt_c0, 1, 2) == (-c_val * a_val) % P
+    assert s_ij(L_c0, Lt_c0, 2, 3) == (c_val * (a_val - 1)) % P
+    assert s_ij(L_c0, Lt_c0, 4, 5) == 0
+    _, _, _, pw_sym_0 = P_diff_and_CP_parts(eval_W3_sym_base, L_c0, Lt_c0)
+    _, _, _, pw_sug_0 = P_diff_and_CP_parts(eval_W3_sug_base, L_c0, Lt_c0)
     assert pw_sym_0 == 0 and pw_sug_0 == 0
 
     print("  [PASS] Exact S_6-invariant identities on C verified across 5/5 configs:")
     print("         E_4(s_T)|_C = 16 x1 x2 x3 x4,  E_14(s_ij)|_C = -x1^2 x2^2 x3^2 x4^2 (x1+x2)^2 (x1+x3)^2 (x2+x3)^2.")
     print("  [PASS] Witness 1 (O6_SYM, O6_SUGRA): strictly separates Full (P=0) from W1 (P|_C=0) inside SU(4)/SU(8) CP-even class.")
-    print("  [PASS] Witness 2 (W_-^SYM, W_-^SUGRA): cyclic/S_6-Bose, local, CP-odd; P|_C != 0 (fails W1), P^(-)|_C = 0 (passes W2).")
-    print("  [PASS] Witness 3 (E_14 W_+^SYM, E_4^2 W_+^SUGRA): cyclic/S_6-Bose, local, CP-even; P^(-)|_C != 0 (fails W2),")
+    print("  [PASS] Witness 2 (LG-exact oct1 W_-^SYM, W_-^SUGRA): wt (-2)^6 / (-4)^6, cyclic/S_6-Bose, local, CP-odd; P|_C != 0 (fails W1), P^(-)|_C = 0 (passes W2).")
+    print("  [PASS] Witness 3 (LG-exact oct1 E_14 W_+^SYM, E_4^2 W_+^SUGRA): wt (-2)^6 / (-4)^6, cyclic/S_6-Bose, local, CP-even; P^(-)|_C != 0 (fails W2),")
     print("         verified directly on S_1, S_2 (eps != 0, E_14 = 0) and C_0 (p6=p3=-p5, regular P_Wp/eps * O(x3^2) = O(x3^2)).")
 
 
