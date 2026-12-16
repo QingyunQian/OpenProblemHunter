@@ -1,0 +1,4 @@
+all eligible weight patterns through 19 441870 exterior masks 53469
+batches 4434 probes 14321867392 table entries 4678913196
+five-bit candidates 41255
+heavy ranks checked 56 tested 193231416 direct 23023755

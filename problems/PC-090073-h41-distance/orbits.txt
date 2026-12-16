@@ -1,0 +1,6 @@
+X rank mod stabilizers at 24 1020 after adding 25 1025
+X basis representatives: weight 24 = 1020 weight 25 = 5
+X indices selected from weight-25 orbit 123 164 205 246 287
+Z rank mod stabilizers at 24 1020 after adding 25 1025
+Z basis representatives: weight 24 = 1020 weight 25 = 5
+Z indices selected from weight-25 orbit 123 164 205 246 287
