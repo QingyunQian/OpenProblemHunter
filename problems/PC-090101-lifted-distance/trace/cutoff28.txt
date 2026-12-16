@@ -1,0 +1,32 @@
+case 7 ranks 428 428
+CSS and all-ones tests passed. Both distances even.
+Z support weight 38. H_X syndrome zero. H_Z rank 428 -> 429.
+four malformed or incorrect supports rejected
+simultaneous order-three translation verified
+occupied 5 exterior caps 5
+occupied 6 exterior caps 5 4
+occupied 7 exterior caps 4 4 4
+occupied 8 exterior caps 3 3 3 3
+occupied 9 exterior caps 3 3 3 3 3
+schedule audit passed
+X free nullities [(0, 455), (3, 100), (4, 189), (5, 1), (6, 92), (7, 28), (8, 13), (9, 43), (10, 12), (11, 3), (12, 47), (13, 16), (14, 1), (16, 7), (17, 1), (18, 9), (24, 3)] all free tags zero
+X systems 1020 SHA-256 fefe4ef2131af799204b4509e45a30c179dc3ee184a414c0945763dd59661430
+occupied inserts probes families assignments hits-through-28 hits-at-29
+4 0 0 0 0 0 0
+5 0 11595360 0 0 0 0
+6 11595360 11595360 146 190661 0 0
+7 11595360 1819272000 16081 103566531 0 0
+8 68935680 68935680 364 364 0 0
+9 21684224 304054272 46 2601 0 0
+X total 113810624 2215452672 16637 103760157 0 0
+Z free nullities [(0, 437), (3, 97), (4, 211), (6, 73), (7, 32), (8, 30), (9, 41), (10, 38), (11, 3), (12, 27), (13, 16), (16, 9), (17, 3), (18, 3)] all free tags zero
+Z systems 1020 SHA-256 63aa45be146405876073f5696a1f59aea01adef8826c6c77dc652985b1aec895
+occupied inserts probes families assignments hits-through-28 hits-at-29
+4 0 0 0 0 0 0
+5 0 11595360 0 0 0 0
+6 11595360 11595360 109 14610 0 0
+7 11595360 1819272000 28528 3006309 0 0
+8 68935680 68935680 914 275162 0 0
+9 21684224 304054272 95 158 0 0
+Z total 113810624 2215452672 29646 3296239 0 0
+PASS PC-90101 30 <= d <= 38, d even

@@ -1,0 +1,16 @@
+case 7 ranks 428 428
+CSS and all-ones tests passed. Both distances even.
+Z support weight 38. H_X syndrome zero. H_Z rank 428 -> 429.
+Independent separation test. H_Z syndrome zero, unique overlap at index 468.
+four malformed or incorrect supports rejected
+simultaneous order-three translation verified
+occupied 5 exterior caps 6
+occupied 6 exterior caps 5 5
+occupied 7 exterior caps 5 4 4
+occupied 8 exterior caps 4 4 4 4
+occupied 9 exterior caps 4 3 3 3 3
+occupied 10 exterior caps 3 3 3 3 3 3
+schedule audit passed
+X free nullities [(0, 455), (3, 100), (4, 189), (5, 1), (6, 92), (7, 28), (8, 13), (9, 43), (10, 12), (11, 3), (12, 47), (13, 16), (14, 1), (16, 7), (17, 1), (18, 9), (24, 3)] all free tags zero
+Z free nullities [(0, 437), (3, 97), (4, 211), (6, 73), (7, 32), (8, 30), (9, 41), (10, 38), (11, 3), (12, 27), (13, 16), (16, 9), (17, 3), (18, 3)] all free tags zero
+PASS upper bound d <= 38. Complete lower search skipped.

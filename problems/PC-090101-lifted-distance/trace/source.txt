@@ -1,0 +1,1 @@
+Case 7 matches both pinned source hashes, local matrices, cycles and permutations
