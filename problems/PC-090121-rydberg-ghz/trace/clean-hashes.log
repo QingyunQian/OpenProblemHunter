@@ -1,0 +1,13 @@
+./.gitignore: OK
+./LICENSE: OK
+./README.md: OK
+./baselines_submission.json: OK
+./challenger_submission.json: OK
+./instances.json: OK
+./scripts/build_baselines.py: OK
+./scripts/optimize_ghz.py: OK
+./src/__init__.py: OK
+./src/check.py: OK
+./src/hamiltonian.py: OK
+./tests/test_rydberg.py: OK
+./trajectory/redacted_trajectory.md: OK

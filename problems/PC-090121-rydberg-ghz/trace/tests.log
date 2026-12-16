@@ -1,0 +1,13 @@
+test_analytical_grape_gradients_vs_finite_diff (test_rydberg.TestRydbergBenchmark.test_analytical_grape_gradients_vs_finite_diff)
+Verify analytical GRAPE gradients against central finite differences. ... ok
+test_expm_vs_solve_ivp_dop853 (test_rydberg.TestRydbergBenchmark.test_expm_vs_solve_ivp_dop853)
+Verify exact expm propagator against independent DOP853 ODE integration. ... ok
+test_reflection_symmetry_and_norm_preservation (test_rydberg.TestRydbergBenchmark.test_reflection_symmetry_and_norm_preservation)
+Verify spatial reflection symmetry (i <-> N+1-i) and norm preservation. ... ok
+test_submissions_pass_and_challenger_faster (test_rydberg.TestRydbergBenchmark.test_submissions_pass_and_challenger_faster)
+Verify both baselines and challenger pass check.py with T_challenger < T_baseline. ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 27.639s
+
+OK
