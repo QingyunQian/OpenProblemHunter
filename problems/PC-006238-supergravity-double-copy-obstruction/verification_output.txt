@@ -1,0 +1,47 @@
+
+========================================================================
+STAGE 1: Exact Q(i) Special-Kahler Geometry of Model 1B (N=2 SUGRA)
+========================================================================
+PASS: Verified canonical kinetic normalization (g_{z zbar}(0)=1, N_{IJ}(0)=-i*delta_{IJ}),
+      exact SU(1,1)/U(1) coset cancellation C - 1/2 A^2 = 0, and exact non-homogeneous
+      holomorphic deformation D - 1/2 B^2 = diag(0, -i c4 / 2), E_11 = -i c5 / 6, G_11 = -i c6 / 24
+      across all 6 rational parameter sets.
+
+========================================================================
+STAGE 2: Exact 256-Component 4D Contact Propagator <F^+_{ab} F^+_{cd}>
+========================================================================
+PASS: Verified all 256 tensor components of <F^+_{ab}(P) F^+_{cd}(-P)> across 5 off-shell
+      momenta and 3 gauge parameters xi, exact self-dual eigenvalue (-1), exact cancellation
+      C - 1/2 A^2 = 0 on the coset f=(1-phi)/(1+phi), and nonzero -c4/2 contact term in Model 1A.
+
+========================================================================
+STAGE 3: Exhaustive 225-Split Class-I Obstruction & Exact Higgsing Proof
+========================================================================
+PASS: All 225 helicity splits exhausted (112 fermion-parity, 3 deg-0 poles, 108 zero,
+      2 Type-3 4f x 4f splits killed by unitarity positivity Res_{s=0} M4(2A+,2A-)=0).
+      Lie-algebra Higgsing theorem verified exactly over Q for SU(3)->SU(2)xU(1) & SO(5)->SO(4).
+
+========================================================================
+STAGE 4: Exhaustive 225-Split Class-II All-Orders Color-Dual Audit
+========================================================================
+PASS: Verified exact 225-split Class-II counts (112 forbidden, 113 allowed: 2 in (-2,+2),
+      25 in (-1,+1) across 8 orbits, 113 in (0,0)), and proved unconditionally over Q
+      that in Orbit 1 BCJ Jacobi + pole-freeness forces EITHER M4^DC === 0 OR a_s != b_s (c_{F^3} != 0).
+
+========================================================================
+STAGE 5: Exact F_P 4D Spinor-Helicity Benchmark & Contamination Identities
+========================================================================
+PASS: Verified symmetric coset KLT benchmarks over F_P across 10 generic kinematics,
+      exact BCJ + KLT identity -s F_L(1,2,3,4) A_R(1,2,4,3) = +[12]^2 with forced s=0
+      residues (c5 != 0, mu_R != 0), u=0 branch-mismatch vanishing, and F^3 ratios (-1, -1, +1, +1).
+
+========================================================================
+STAGE 6: Model 2 N=1 Pure Chiral SUGRA & Unbounded Moduli Parameter Bound
+========================================================================
+PASS: Verified Model 2 exact Kahler metric & curvature R(0) = -a_2 through k=10
+      (full-rank diagonal Jacobian 1/((k-1)!)^2 > 0, U(1) forbids odd-point vertices),
+      and conservative finite-content 2-derivative parameter bound P(100,100,100)x2 = 15,236,850 < 15,236,851.
+
+========================================================================
+SUMMARY: 6/6 STAGES PASSED (0 FAILURES) in 6.61s
+========================================================================
