@@ -1,0 +1,19 @@
+PC-90082 proof code
+Qingyun Qian
+
+Parts of instance.py and verify.cpp adapt graph.py and high.cpp in
+QingyunQian/OpenProblemHunter, commit 9031fb70f698ae478100296150b9da8a7305dd66,
+problems/PC-090085-tanner-distance. Those routines in turn adapt the
+PC-90083/90084 implementation at 48e1f7f1ee46eab564d5111456bece7ab8d4f82a.
+The parametrization also follows the PC-90089 construction in commit
+3e80e2e84bff1e3fdecffd7d87fcd48363341655 of the same repository.
+The original code is by Qingyun Qian under Apache-2.0. See LICENSE.
+
+Changes include new matrix parameters, 162 target equations, ten-bit tags,
+four unrestricted sources throughout, new schedules for weights through 31,
+ordered split tables, a half-set matching rule, deterministic transcripts,
+independent low-pivot checks and recovery of a Z witness.
+
+The numeric matrix description and existing X support refer to the fixed
+DistQLDPC inputs and GH-146 record, commit fae495bce77d6fff2cbb308aaca0676b45c8e98e.
+See README.md for attribution and source links.
