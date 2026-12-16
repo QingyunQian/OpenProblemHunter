@@ -1,0 +1,67 @@
+$ python3 -I verify.py --self-test
+PASS 256 exact dyadic tests vs direct 16x16 jump and Hamiltonian
+{'valid': True, 'gap': '8/5', 'sign': -1, 'M': '877/100', 'remote_terms': 1, 'epsilon_lower_at_inverse_rate': '160/1227', 'fixed_observables': [[[0, 'X']], [[0, 'Z']], [[0, 'Z'], [1, 'Z']]]}
+{'valid': True, 'gap': '8', 'sign': -1, 'M': '13', 'remote_terms': 0, 'epsilon_lower_at_inverse_rate': '16/33', 'fixed_observables': [[[0, 'X']], [[0, 'Z']], [[0, 'Z'], [1, 'Z']]]}
+{'valid': True, 'gap': '1', 'sign': -1, 'M': '583/64', 'remote_terms': 4, 'epsilon_lower_at_inverse_rate': '64/807', 'fixed_observables': [[[0, 'X']], [[0, 'Z']], [[0, 'Z'], [1, 'Z']]]}
+{'valid': True, 'gap': '1', 'sign': -1, 'M': '593/64', 'remote_terms': 5, 'epsilon_lower_at_inverse_rate': '64/817', 'fixed_observables': [[[0, 'X']], [[0, 'Z']], [[0, 'Z'], [1, 'Z']]]}
+{'valid': True, 'gap': '1', 'sign': -1, 'M': '297/32', 'remote_terms': 5, 'epsilon_lower_at_inverse_rate': '32/409', 'fixed_observables': [[[0, 'X']], [[0, 'Z']], [[0, 'Z'], [1, 'Z']]]}
+{'valid': True, 'gap': '8', 'sign': 1, 'M': '13', 'remote_terms': 0, 'epsilon_lower_at_inverse_rate': '16/33', 'fixed_observables': [[[0, 'X']], [[0, 'Z']], [[0, 'Z'], [1, 'Z']]]}
+reject signed drift
+reject remote drift
+reject margin
+reject integer range
+reject controller norm
+reject controller norm
+reject site
+reject signed drift
+reject remote drift
+reject signed drift
+reject signed drift
+PASS 6 positives and 11 rejection controls
+exit 0
+
+$ python3 -IO verify.py --self-test
+PASS 256 exact dyadic tests vs direct 16x16 jump and Hamiltonian
+{'valid': True, 'gap': '8/5', 'sign': -1, 'M': '877/100', 'remote_terms': 1, 'epsilon_lower_at_inverse_rate': '160/1227', 'fixed_observables': [[[0, 'X']], [[0, 'Z']], [[0, 'Z'], [1, 'Z']]]}
+{'valid': True, 'gap': '8', 'sign': -1, 'M': '13', 'remote_terms': 0, 'epsilon_lower_at_inverse_rate': '16/33', 'fixed_observables': [[[0, 'X']], [[0, 'Z']], [[0, 'Z'], [1, 'Z']]]}
+{'valid': True, 'gap': '1', 'sign': -1, 'M': '583/64', 'remote_terms': 4, 'epsilon_lower_at_inverse_rate': '64/807', 'fixed_observables': [[[0, 'X']], [[0, 'Z']], [[0, 'Z'], [1, 'Z']]]}
+{'valid': True, 'gap': '1', 'sign': -1, 'M': '593/64', 'remote_terms': 5, 'epsilon_lower_at_inverse_rate': '64/817', 'fixed_observables': [[[0, 'X']], [[0, 'Z']], [[0, 'Z'], [1, 'Z']]]}
+{'valid': True, 'gap': '1', 'sign': -1, 'M': '297/32', 'remote_terms': 5, 'epsilon_lower_at_inverse_rate': '32/409', 'fixed_observables': [[[0, 'X']], [[0, 'Z']], [[0, 'Z'], [1, 'Z']]]}
+{'valid': True, 'gap': '8', 'sign': 1, 'M': '13', 'remote_terms': 0, 'epsilon_lower_at_inverse_rate': '16/33', 'fixed_observables': [[[0, 'X']], [[0, 'Z']], [[0, 'Z'], [1, 'Z']]]}
+reject signed drift
+reject remote drift
+reject margin
+reject integer range
+reject controller norm
+reject controller norm
+reject site
+reject signed drift
+reject remote drift
+reject signed drift
+reject signed drift
+PASS 6 positives and 11 rejection controls
+exit 0
+
+$ python3 -I verify.py --example
+(stdout saved as example.json)
+exit 0
+
+$ python3 -I verify.py example.json
+{"valid": true, "gap": "8/5", "sign": -1, "M": "877/100", "remote_terms": 1, "epsilon_lower_at_inverse_rate": "160/1227", "fixed_observables": [[[0, "X"]], [[0, "Z"]], [[0, "Z"], [1, "Z"]]]}
+exit 0
+
+$ python3 -IO verify.py example.json
+{"valid": true, "gap": "8/5", "sign": -1, "M": "877/100", "remote_terms": 1, "epsilon_lower_at_inverse_rate": "160/1227", "fixed_observables": [[[0, "X"]], [[0, "Z"]], [[0, "Z"], [1, "Z"]]]}
+exit 0
+
+$ python3 -IO verify.py reject-empty.json
+{"valid": false, "reason": "fields"}
+exit 1
+
+$ python3 -IO verify.py reject-invalid.json
+{"valid": false, "reason": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"}
+exit 1
+
+$ python3 -IO verify.py reject-extra.json
+{"valid": false, "reason": "fields"}
+exit 1
