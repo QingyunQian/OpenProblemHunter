@@ -1,0 +1,11 @@
+{
+  "sha256": "933e2567e666c64dc58ebfd53f8d367f0b0eac3f7bd8d2d681c15e5f5db26171",
+  "frequency_kHz": 440,
+  "source_mm": [
+    "9/2",
+    "1/2"
+  ],
+  "point_lower_billionths": 5556880378,
+  "point_upper_billionths": 5556880559,
+  "confirms_upper": true
+}
