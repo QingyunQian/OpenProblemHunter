@@ -1,0 +1,136 @@
+PC-003385 Verification Suite running on Linux x86_64 (Python 3.12.3)
+
+============================================================================
+STAGE 1: Exact All-d Spin Weights & Universal Decay Base (3 - 2*sqrt(2))
+============================================================================
+[d = 4] Exact Q(ln 2) recurrence for Q_J(3) (c = m = 1):
+  J= 0: Q_J(3)=3.4657359028e-1  |g_J^(4)|^2(su)=8.710344e+0  |g_J^(4)|^2(stu)=5.806896e+0  Q_{J+1}/Q_J=0.11460992
+  J= 1: Q_J(3)=3.9720770840e-2  |g_J^(4)|^2(su)=9.982919e-1  |g_J^(4)|^2(stu)=0.000000e+6  Q_{J+1}/Q_J=0.13737582
+  J= 2: Q_J(3)=5.4566736396e-3  |g_J^(4)|^2(su)=1.371412e-1  |g_J^(4)|^2(stu)=9.142744e-2  Q_{J+1}/Q_J=0.14713255
+  J= 4: Q_J(3)=1.2247987122e-4  |g_J^(4)|^2(su)=3.078255e-3  |g_J^(4)|^2(stu)=2.052170e-3  Q_{J+1}/Q_J=0.15600817
+  J=10: Q_J(3)=2.0794549139e-9  |g_J^(4)|^2(su)=5.226240e-8  |g_J^(4)|^2(stu)=3.484160e-8  Q_{J+1}/Q_J=0.16412180
+  J=20: Q_J(3)=3.3098367779e-17  |g_J^(4)|^2(su)=8.318527e-16  |g_J^(4)|^2(stu)=5.545685e-16  Q_{J+1}/Q_J=0.16758543
+  J=40: Q_J(3)=1.1542762042e-32  |g_J^(4)|^2(su)=2.901013e-31  |g_J^(4)|^2(stu)=1.934008e-31  Q_{J+1}/Q_J=0.16950646
+  J=44: Q_J(3)=9.5450720485e-36  |g_J^(4)|^2(su)=2.398938e-34  |g_J^(4)|^2(stu)=1.599292e-34  Q_{J+1}/Q_J=0.16968807
+  Exact Fraction vs backward Miller at J=40: rel_diff = 1.380e-100
+
+[d = 3, 5, 6] Exact projections of R_su(z) = 2/(3-z) (c = m = 1):
+  J= 0: |g^(3)|^2=4.44288294e+00 (err=0.0e+00), |g^(5)|^2=1.35468512e+01 (err=1.8e-15), |g^(6)|^2=1.79556748e+01 (err=8.2e-14)
+  J= 1: |g^(3)|^2=7.62278200e-01 (err=0.0e+00), |g^(5)|^2=1.16213611e+00 (err=2.2e-16), |g^(6)|^2=1.22913421e+00 (err=2.7e-14)
+  J= 2: |g^(3)|^2=1.30786263e-01 (err=8.3e-17), |g^(5)|^2=1.32927356e-01 (err=0.0e+00), |g^(6)|^2=1.20334588e-01 (err=8.2e-14)
+  J= 4: |g^(3)|^2=3.84998811e-03 (err=7.0e-17), |g^(5)|^2=2.34780960e-03 (err=1.3e-18), |g^(6)|^2=1.71484480e-03 (err=8.2e-14)
+  J= 8: |g^(3)|^2=3.33621404e-06 (err=7.4e-17), |g^(5)|^2=1.13027699e-06 (err=1.1e-16), |g^(6)|^2=6.33339201e-07 (err=8.2e-14)
+  J=12: |g^(3)|^2=2.89100220e-09 (err=4.0e-17), |g^(5)|^2=6.78076294e-10 (err=2.1e-18), |g^(6)|^2=3.19784973e-10 (err=8.2e-14)
+  d=6 exact ratio |g_44|^2 / |g_43|^2 = 0.165915 -> 0.171573
+Stage 1 PASSED: g_0 != 0 and universal spin decay (1+sqrt(2))^-1 certified for d=3,4,5,6.
+
+============================================================================
+STAGE 2: Exact Rational 2->3 & 3->3 Physical Kinematics and String Contrast
+============================================================================
+[2->3 all d>=3] Exact rational point verified: sP3=3, s45=1, s56=1, s46=1 (E>0)
+[3->3 pure scalar] Exact rational point verified: s123=3, all 6 pair invariants = 1
+  s_P3/m^2 =  2.05 -> physical pole angle z_* = +0.904762 in (-1, 1)
+  s_P3/m^2 =  2.50 -> physical pole angle z_* = +0.333333 in (-1, 1)
+  s_P3/m^2 =  3.00 -> physical pole angle z_* = +0.000000 in (-1, 1)
+  s_P3/m^2 =  5.00 -> physical pole angle z_* = -0.500000 in (-1, 1)
+  s_P3/m^2 = 20.00 -> physical pole angle z_* = -0.894737 in (-1, 1)
+[Triple residue] s46 = -2m^2 => Res ratio: 1 (A_su), 1/3 (A_stu) [strictly != 0]
+  [Veneziano level n=1] Residue matches degree-1 polynomial prod(t+j)/n! (no t-poles! err=4.67e-07)
+  [Veneziano level n=2] Residue matches degree-2 polynomial prod(t+j)/n! (no t-poles! err=1.16e-06)
+  [Veneziano level n=3] Residue matches degree-3 polynomial prod(t+j)/n! (no t-poles! err=2.32e-06)
+Stage 2 PASSED: Rational 2->3 and 3->3 kinematics, triple residue, and string benchmark certified.
+
+============================================================================
+STAGE 3: Parseval Divergence, Exponential Spin Blowup & Bernstein Threshold
+============================================================================
+[Parseval blowup] Weighted sum sum_{J<=60} |c_J(delta)|^2 for regularized physical pole (i*delta - z)^(-1):
+  delta=0.200: sum_{J<=60} |c_J|^2 =    13.7341 (diverges as ~ pi/delta -> +infty)
+  delta=0.050: sum_{J<=60} |c_J|^2 =    60.6929 (diverges as ~ pi/delta -> +infty)
+  delta=0.010: sum_{J<=60} |c_J|^2 =   219.4209 (diverges as ~ pi/delta -> +infty)
+
+[Bernstein threshold] s_crit/m^2 = 2*sqrt(2) - 1 = 1.8284271247 (z_* = sqrt(2) = 1.4142135624)
+  s/m^2=1.75 (z_*=1.66667): step growth at J=40 is 0.799888, Bernstein exact limit = 0.804738
+  s/m^2=1.90 (z_*=1.22222): step growth at J=40 is 1.246653, Bernstein exact limit = 1.254169
+  s/m^2=1.98 (z_*=1.04082): step growth at J=40 is 1.805313, Bernstein exact limit = 1.815975
+  For ALL s > 2 m^2 (z_* in (-1, 1)): limsup |A_4|^(1/J) >= 1 + sqrt(2) = 2.4142135624 > 1.
+Stage 3 PASSED: Parseval divergence, Bernstein threshold, and exponential blowup certified.
+
+============================================================================
+STAGE 4: 1-Loop Optical Divergence, Finite-Coupling Breakdown & Stability
+============================================================================
+[Finite-coupling unitarity threshold] J_*(c) where c * (1+sqrt(2))^J ~ 1:
+  c =  1.0e-01 -> unitarity breaks above spin J_*(c) ~   2.61
+  c =  1.0e-02 -> unitarity breaks above spin J_*(c) ~   5.22
+  c =  1.0e-04 -> unitarity breaks above spin J_*(c) ~  10.45
+  c =  1.0e-08 -> unitarity breaks above spin J_*(c) ~  20.90
+  c =  1.0e-16 -> unitarity breaks above spin J_*(c) ~  41.80
+
+[4D exact partial-wave projection & elastic widths] Verification:
+  s=0.7 m^2, J=0: f_J^tree = +3.72363797e-02 (quad err=1.8e-09)
+  s=0.7 m^2, J=2: f_J^tree = +3.46002012e-04 (quad err=3.9e-08)
+  s=0.7 m^2, J=4: f_J^tree = +4.58737566e-06 (quad err=1.2e-07)
+  s=5.0 m^2, J=0: f_J^tree = -5.09227458e-04 (quad err=7.2e-09)
+  s=5.0 m^2, J=2: f_J^tree = -4.88529238e-05 (quad err=1.8e-08)
+  s=5.0 m^2, J=4: f_J^tree = -6.60656947e-06 (quad err=4.2e-08)
+
+[Accumulation point at s = m^2] Even-J elastic partial widths m*Gamma_J / (c m^2):
+  J= 0: m*Gamma_J / (c m^2) >= 9.193150e-3 -> 0+ as J -> inf
+  J= 2: m*Gamma_J / (c m^2) >= 7.237138e-4 -> 0+ as J -> inf
+  J= 4: m*Gamma_J / (c m^2) >= 2.923992e-5 -> 0+ as J -> inf
+  J= 8: m*Gamma_J / (c m^2) >= 3.530047e-8 -> 0+ as J -> inf
+  J=12: m*Gamma_J / (c m^2) >= 3.727898e-11 -> 0+ as J -> inf
+  J=20: m*Gamma_J / (c m^2) >= 3.599642e-17 -> 0+ as J -> inf
+  J=30: m*Gamma_J / (c m^2) >= 9.726020e-25 -> 0+ as J -> inf
+  J=40: m*Gamma_J / (c m^2) >= 2.480068e-32 -> 0+ as J -> inf
+
+[Vacuum instability] A(0,0,0) = +c => lambda_eff = -c < 0; V(phi) = -(c/24) phi^4 unbounded below.
+Stage 4 PASSED: Coupled-channel divergence, J_*(c), width accumulation & instability certified.
+
+============================================================================
+STAGE 5: Exact Refutation of Calisto-Cheung (2606.26450) Self-Energy Cut
+============================================================================
+[Eq. (15) Feynman check for x < 1] (Re[I_2(x)]):
+  x = -2.00: I2_analytic = 0.3865751658, I2_Feynman = 0.3865751638 (err=2.00e-09)
+  x = -0.50: I2_analytic = 0.7097617764, I2_Feynman = 0.7097617759 (err=4.77e-10)
+  x =  0.25: I2_analytic = 1.2676708625, I2_Feynman = 1.2676708621 (err=4.54e-10)
+  x =  0.75: I2_analytic = 2.9884058231, I2_Feynman = 2.9884057889 (err=3.43e-08)
+  x =  0.00: Gamma_2(0)/(c m^2) = -3.16628699e-03 < 0 (tachyonic one-loop mass shift)
+
+[Threshold blowup vs Unitary spin-sum] x > 1 comparison (c = m = 1):
+  x=1.001: CC_cut=3.044632e-01, Unitary_spin_sum=9.183966e-06, CC/Unitary=3.315e+04
+  x=1.010: CC_cut=8.912948e-02, Unitary_spin_sum=9.102129e-05, CC/Unitary=9.792e+02
+  x=1.100: CC_cut=2.094899e-02, Unitary_spin_sum=8.357475e-04, CC/Unitary=2.507e+01
+  x=2.000: CC_cut=2.060129e-03, Unitary_spin_sum=4.973592e-03, CC/Unitary=4.142e-01
+  x=3.000: CC_cut=7.451929e-04, Unitary_spin_sum=2.488116e-02, CC/Unitary=2.995e-02
+  x=3.414: 44-spin partial sum term J=44 is 5.432345e+00 (convergence radius x = 2 + sqrt(2) = 3.414214)
+  x=3.415: 44-spin partial sum term J=44 is 5.633987e+00 (convergence radius x = 2 + sqrt(2) = 3.414214)
+
+[Explicit Minkowski cuts] Cut A pinch = 2.0000 = 2(p^2-m^2); Cut B l^2 = -1.0000 = -(p^2-m^2) < 0 [total cut momentum = 2p]
+Stage 5 PASSED: Calisto-Cheung 1-loop self-energy unphysical cut & blowup certified.
+
+============================================================================
+STAGE 6: Exhaustive 15-Pair Cut Scan of Calisto-Cheung 1-Loop Gamma_4
+============================================================================
+Physical s-channel kinematics (m=1): s=10.0, t=-6.0, u=-4.0
+
+--- F(s, t, u) [prefactor 1/(m^2 - s)^2] ---
+  OPEN CUT (1,2) [0, 0]: Q^2 =   10.0 > thr = 0.0
+
+--- F(t, u, s) [prefactor 1/(m^2 - t)^2] ---
+  OPEN CUT (3,4) [m, m]: Q^2 =    6.0 > thr = 4.0
+  OPEN CUT (3,6) [m, m]: Q^2 =   10.0 > thr = 4.0
+  OPEN CUT (4,5) [m, m]: Q^2 =   10.0 > thr = 4.0
+  OPEN CUT (5,6) [m, m]: Q^2 =    6.0 > thr = 4.0
+
+--- F(u, s, t) [prefactor 1/(m^2 - u)^2] ---
+  OPEN CUT (3,5) [m, m]: Q^2 =   10.0 > thr = 4.0
+  OPEN CUT (4,6) [m, m]: Q^2 =   10.0 > thr = 4.0
+
+[Explicit Cut (3,4) on physical s-channel sheet] Real on-shell k1+k2 = p1-p3: k1^2=1.000000000000, k2^2=1.000000000000, Q^2=6.0 > 4m^2
+  AND the genuine s > 4m^2 two-massive-particle cuts in F(t,u,s) & F(u,s,t) carry
+  unphysical overall double poles 1/(m^2 - t)^2 and 1/(m^2 - u)^2 (respectively).
+Stage 6 PASSED: All 4 Calisto-Cheung 4-point 1-loop optical-theorem obstructions certified.
+
+============================================================================
+OVERALL RESULT: 6/6 STAGES PASSED (0 FAILURES) in 2.22s
+============================================================================
