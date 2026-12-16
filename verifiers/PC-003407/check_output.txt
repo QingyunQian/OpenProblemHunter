@@ -1,0 +1,63 @@
+$ python3 -I verify.py --self-test
+{'valid': True, 'rate': '5/4', 'mean': ['60164493/200000000', '752056163/2500000000'], 'passage': ['23198417/10000000', '11599209/5000000'], 'cells': 32}
+{'valid': True, 'rate': '2', 'mean': ['3/4', '3/4'], 'passage': ['1/6', '1/2'], 'cells': 8}
+{'valid': True, 'rate': '2', 'mean': ['3/4', '3/4'], 'passage': ['1/12', '1/4'], 'cells': 8}
+reject raising floor
+reject domain
+reject decoherence
+reject mean upper
+reject passage upper
+reject passage upper
+reject passage lower
+reject orientation
+reject mean lower
+reject rational
+reject mean lower
+reject slope
+reject orientation
+PASS 3 positives, 15 negatives
+exit 0
+
+$ python3 -IO verify.py --self-test
+{'valid': True, 'rate': '5/4', 'mean': ['60164493/200000000', '752056163/2500000000'], 'passage': ['23198417/10000000', '11599209/5000000'], 'cells': 32}
+{'valid': True, 'rate': '2', 'mean': ['3/4', '3/4'], 'passage': ['1/6', '1/2'], 'cells': 8}
+{'valid': True, 'rate': '2', 'mean': ['3/4', '3/4'], 'passage': ['1/12', '1/4'], 'cells': 8}
+reject raising floor
+reject domain
+reject decoherence
+reject mean upper
+reject passage upper
+reject passage upper
+reject passage lower
+reject orientation
+reject mean lower
+reject rational
+reject mean lower
+reject slope
+reject orientation
+PASS 3 positives, 15 negatives
+exit 0
+
+$ python3 -I verify.py --example
+(stdout saved as example.json)
+exit 0
+
+$ python3 -I verify.py example.json
+{"valid": true, "rate": "5/4", "mean": ["60164493/200000000", "752056163/2500000000"], "passage": ["23198417/10000000", "11599209/5000000"], "cells": 32}
+exit 0
+
+$ python3 -IO verify.py example.json
+{"valid": true, "rate": "5/4", "mean": ["60164493/200000000", "752056163/2500000000"], "passage": ["23198417/10000000", "11599209/5000000"], "cells": 32}
+exit 0
+
+$ python3 -IO verify.py reject-empty.json
+{"valid": false, "reason": "fields"}
+exit 1
+
+$ python3 -IO verify.py reject-invalid.json
+{"valid": false, "reason": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"}
+exit 1
+
+$ python3 -IO verify.py reject-extra.json
+{"valid": false, "reason": "fields"}
+exit 1

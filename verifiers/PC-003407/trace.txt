@@ -1,0 +1,31 @@
+UTC 2026-12-16, selected public activity.
+12:08:24 Read PC-3407 in the public Physics Commons catalog. Expert review, nonlinear feedback, invariant leakage and residence times.
+12:08:37 GitHub search for PC-3407 in issue titles returned #339. Read its abstract and qubit parameters.
+12:09:01 NumPy and SciPy trial, Chebyshev collocation for y=h'. Exploratory sampled stationary residuals for s=2 were [0.3006624921664,0.3009831258066] at six coefficients, [0.3008224648471,0.3008224653670] at 22.
+12:09:11 NumPy degree-23 collocation and coefficient rounding, scale 10^15. Sample grid for the exit residual at q=0.5 showed [0.99999999697,1.00000000301] and integral 2.3198417526737. These exploratory numbers are not bounds.
+12:10:09 python3 -I verify.py --self-test. First nonlinear control passed with 32 leaves, third constant-rate control rejected with "passage upper". Adjusted the third test's lower time claim from 1/8 to 1/12 to cover the full stopped interval [0,q].
+12:10:16 python3 -I verify.py --self-test. PASS 3 positives, 15 negatives.
+Wed Dec 16 12:10:43 UTC 2026
+$ python3 -I verify.py --self-test
+{'valid': True, 'rate': '5/4', 'mean': ['60164493/200000000', '752056163/2500000000'], 'passage': ['23198417/10000000', '11599209/5000000'], 'cells': 32}
+{'valid': True, 'rate': '2', 'mean': ['3/4', '3/4'], 'passage': ['1/6', '1/2'], 'cells': 8}
+{'valid': True, 'rate': '2', 'mean': ['3/4', '3/4'], 'passage': ['1/12', '1/4'], 'cells': 8}
+reject raising floor
+reject domain
+reject decoherence
+reject mean upper
+reject passage upper
+reject passage upper
+reject passage lower
+reject orientation
+reject mean lower
+reject rational
+reject mean lower
+reject slope
+reject orientation
+PASS 3 positives, 15 negatives
+$ python3 -I verify.py --example > certificate.json && python3 -IO verify.py certificate.json
+{"valid": true, "rate": "5/4", "mean": ["60164493/200000000", "752056163/2500000000"], "passage": ["23198417/10000000", "11599209/5000000"], "cells": 32}
+$ python3 -IO verify.py --self-test (final line)
+PASS 3 positives, 15 negatives
+Wed Dec 16 12:10:44 UTC 2026
