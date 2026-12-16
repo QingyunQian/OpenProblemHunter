@@ -1,0 +1,59 @@
+2026-12-16 UTC | PC-1737 | Selected public development and test events
+12:08:32 Read PC-1737 in data/commons_founding.json. Expert verification.
+12:08:40 GitHub search in OpenRSI-Foundation/physics-commons for "PC-1737".
+No results. Read abstracts arXiv:2210.15844 and arXiv:2609.39758.
+2026-12-16 12:14:25.083093+00:00 Adjusted product() for row vectors after IndexError. python3, serial CNOT schedules with different interaction orders
+False False {'valid': True, 'logical_width': 1, 'physical_width': 17, 'measured_depth': 26, 'distance': [3, 2], 'multiplicity': [78520, 188]}
+False True {'valid': True, 'logical_width': 1, 'physical_width': 17, 'measured_depth': 26, 'distance': [3, 3], 'multiplicity': [78662, 83230]}
+True False {'valid': True, 'logical_width': 1, 'physical_width': 17, 'measured_depth': 26, 'distance': [2, 2], 'multiplicity': [164, 188]}
+True True {'valid': True, 'logical_width': 1, 'physical_width': 17, 'measured_depth': 26, 'distance': [2, 3], 'multiplicity': [164, 82985]}
+2026-12-16 12:14:35.609345+00:00 python3 scantime.py | 24 by 24 plaquette schedules
+schedule (3, 2) [[[9, 0], [10, 4], [12, 6], [1, 14], [3, 15], [5, 16]], [[9, 1], [10, 5], [12, 7], [0, 13], [2, 14], [4, 15]], [[9, 3], [10, 7], [11, 1], [4, 14], [6, 15], [8, 16]], [[9, 4], [10, 8], [11, 2], [3, 13], [5, 14], [7, 15]]] {'valid': True, 'logical_width': 1, 'physical_width': 17, 'measured_depth': 6, 'distance': [3, 2], 'multiplicity': [1100, 32]}
+2 {'valid': True, 'logical_width': 1, 'physical_width': 17, 'measured_depth': 12, 'distance': [3, 2], 'multiplicity': [5882, 108]}
+3 {'valid': True, 'logical_width': 1, 'physical_width': 17, 'measured_depth': 18, 'distance': [3, 2], 'multiplicity': [11258, 184]}
+10 {'valid': True, 'logical_width': 1, 'physical_width': 17, 'measured_depth': 60, 'distance': [3, 2], 'multiplicity': [48890, 716]}
+1000000000 {'valid': True, 'logical_width': 1, 'physical_width': 17, 'measured_depth': 6000000000, 'distance': [3, 2], 'multiplicity': [5375999995130, 75999999956]}
+schedule (3, 3) [[[9, 0], [10, 4], [12, 6], [1, 14], [3, 15], [5, 16]], [[9, 1], [10, 5], [12, 7], [4, 14], [6, 15], [8, 16]], [[9, 3], [10, 7], [11, 1], [0, 13], [2, 14], [4, 15]], [[9, 4], [10, 8], [11, 2], [3, 13], [5, 14], [7, 15]]] {'valid': True, 'logical_width': 1, 'physical_width': 17, 'measured_depth': 6, 'distance': [3, 3], 'multiplicity': [1400, 1296]}
+2 {'valid': True, 'logical_width': 1, 'physical_width': 17, 'measured_depth': 12, 'distance': [3, 3], 'multiplicity': [6464, 5944]}
+3 {'valid': True, 'logical_width': 1, 'physical_width': 17, 'measured_depth': 18, 'distance': [3, 3], 'multiplicity': [11840, 11056]}
+10 {'valid': True, 'logical_width': 1, 'physical_width': 17, 'measured_depth': 60, 'distance': [3, 3], 'multiplicity': [49472, 46840]}
+1000000000 {'valid': True, 'logical_width': 1, 'physical_width': 17, 'measured_depth': 6000000000, 'distance': [3, 3], 'multiplicity': [5375999995712, 5111999995720]}
+schedule (2, 2) [[[9, 0], [10, 4], [12, 6], [1, 14], [3, 15], [5, 16]], [[9, 3], [10, 7], [11, 1], [0, 13], [2, 14], [4, 15]], [[9, 1], [10, 5], [12, 7], [4, 14], [6, 15], [8, 16]], [[9, 4], [10, 8], [11, 2], [3, 13], [5, 14], [7, 15]]] {'valid': True, 'logical_width': 1, 'physical_width': 17, 'measured_depth': 6, 'distance': [2, 2], 'multiplicity': [20, 28]}
+2 {'valid': True, 'logical_width': 1, 'physical_width': 17, 'measured_depth': 12, 'distance': [2, 2], 'multiplicity': [88, 104]}
+3 {'valid': True, 'logical_width': 1, 'physical_width': 17, 'measured_depth': 18, 'distance': [2, 2], 'multiplicity': [156, 180]}
+10 {'valid': True, 'logical_width': 1, 'physical_width': 17, 'measured_depth': 60, 'distance': [2, 2], 'multiplicity': [632, 712]}
+1000000000 {'valid': True, 'logical_width': 1, 'physical_width': 17, 'measured_depth': 6000000000, 'distance': [2, 2], 'multiplicity': [67999999952, 75999999952]}
+schedule (2, 3) [[[9, 0], [10, 4], [12, 6], [1, 14], [3, 15], [5, 16]], [[9, 3], [10, 7], [11, 1], [4, 14], [6, 15], [8, 16]], [[9, 1], [10, 5], [12, 7], [0, 13], [2, 14], [4, 15]], [[9, 4], [10, 8], [11, 2], [3, 13], [5, 14], [7, 15]]] {'valid': True, 'logical_width': 1, 'physical_width': 17, 'measured_depth': 6, 'distance': [2, 3], 'multiplicity': [24, 1042]}
+2 {'valid': True, 'logical_width': 1, 'physical_width': 17, 'measured_depth': 12, 'distance': [2, 3], 'multiplicity': [92, 5450]}
+3 {'valid': True, 'logical_width': 1, 'physical_width': 17, 'measured_depth': 18, 'distance': [2, 3], 'multiplicity': [160, 10562]}
+10 {'valid': True, 'logical_width': 1, 'physical_width': 17, 'measured_depth': 60, 'distance': [2, 3], 'multiplicity': [636, 46346]}
+1000000000 {'valid': True, 'logical_width': 1, 'physical_width': 17, 'measured_depth': 6000000000, 'distance': [2, 3], 'multiplicity': [67999999956, 5111999995226]}
+{(3, 2): 4, (3, 3): 4, (2, 2): 4, (2, 3): 4}
+2026-12-16T12:15:26Z
+$ python3 -I verify.py --self-test
+{'valid': True, 'logical_width': 1, 'physical_width': 17, 'measured_depth': 6000000000, 'distance': [3, 3], 'multiplicity': [5375999995712, 5111999995720]}
+{'valid': True, 'logical_width': 1, 'physical_width': 17, 'measured_depth': 6, 'distance': [3, 3], 'multiplicity': [1400, 1296]}
+{'valid': True, 'logical_width': 1, 'physical_width': 17, 'measured_depth': 6, 'distance': [2, 2], 'multiplicity': [20, 28]}
+forward one- and two-fault check passed
+{'valid': True, 'logical_width': 1, 'physical_width': 17, 'measured_depth': 12, 'distance': [3, 3], 'multiplicity': [6464, 5944]}
+{'valid': True, 'logical_width': 1, 'physical_width': 17, 'measured_depth': 18, 'distance': [3, 3], 'multiplicity': [11840, 11056]}
+{'valid': True, 'logical_width': 1, 'physical_width': 17, 'measured_depth': 60, 'distance': [3, 3], 'multiplicity': [49472, 46840]}
+reject 1 ideal extraction mismatch
+reject 2 not a matching
+reject 3 integer out of range
+reject 4 integer out of range
+reject 5 distance
+reject 6 distance
+reject 7 multiplicity
+reject 8 multiplicity
+reject 9 noncommutation
+reject 10 support
+reject 11 multiplicity
+reject 12 integer out of range
+reject 13 ideal extraction mismatch
+reject 14 fields
+rejections 14
+exit 0
+$ python3 -I verify.py --example > certificate.json && python3 -IO verify.py certificate.json
+{"valid": true, "logical_width": 1, "physical_width": 17, "measured_depth": 6000000000, "distance": [3, 3], "multiplicity": [5375999995712, 5111999995720]}
+exit 0

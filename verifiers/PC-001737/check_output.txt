@@ -1,0 +1,73 @@
+$ python3 -I verify.py --self-test
+{'valid': True, 'logical_width': 1, 'physical_width': 17, 'measured_depth': 6000000000, 'distance': [3, 3], 'multiplicity': [5375999995712, 5111999995720]}
+{'valid': True, 'logical_width': 1, 'physical_width': 17, 'measured_depth': 6, 'distance': [3, 3], 'multiplicity': [1400, 1296]}
+{'valid': True, 'logical_width': 1, 'physical_width': 17, 'measured_depth': 6, 'distance': [2, 2], 'multiplicity': [20, 28]}
+forward one- and two-fault check passed
+{'valid': True, 'logical_width': 1, 'physical_width': 17, 'measured_depth': 12, 'distance': [3, 3], 'multiplicity': [6464, 5944]}
+{'valid': True, 'logical_width': 1, 'physical_width': 17, 'measured_depth': 18, 'distance': [3, 3], 'multiplicity': [11840, 11056]}
+{'valid': True, 'logical_width': 1, 'physical_width': 17, 'measured_depth': 60, 'distance': [3, 3], 'multiplicity': [49472, 46840]}
+reject 1 ideal extraction mismatch
+reject 2 not a matching
+reject 3 integer out of range
+reject 4 integer out of range
+reject 5 distance
+reject 6 distance
+reject 7 multiplicity
+reject 8 multiplicity
+reject 9 noncommutation
+reject 10 support
+reject 11 multiplicity
+reject 12 integer out of range
+reject 13 ideal extraction mismatch
+reject 14 fields
+rejections 14
+exit 0
+
+$ python3 -IO verify.py --self-test
+{'valid': True, 'logical_width': 1, 'physical_width': 17, 'measured_depth': 6000000000, 'distance': [3, 3], 'multiplicity': [5375999995712, 5111999995720]}
+{'valid': True, 'logical_width': 1, 'physical_width': 17, 'measured_depth': 6, 'distance': [3, 3], 'multiplicity': [1400, 1296]}
+{'valid': True, 'logical_width': 1, 'physical_width': 17, 'measured_depth': 6, 'distance': [2, 2], 'multiplicity': [20, 28]}
+forward one- and two-fault check passed
+{'valid': True, 'logical_width': 1, 'physical_width': 17, 'measured_depth': 12, 'distance': [3, 3], 'multiplicity': [6464, 5944]}
+{'valid': True, 'logical_width': 1, 'physical_width': 17, 'measured_depth': 18, 'distance': [3, 3], 'multiplicity': [11840, 11056]}
+{'valid': True, 'logical_width': 1, 'physical_width': 17, 'measured_depth': 60, 'distance': [3, 3], 'multiplicity': [49472, 46840]}
+reject 1 ideal extraction mismatch
+reject 2 not a matching
+reject 3 integer out of range
+reject 4 integer out of range
+reject 5 distance
+reject 6 distance
+reject 7 multiplicity
+reject 8 multiplicity
+reject 9 noncommutation
+reject 10 support
+reject 11 multiplicity
+reject 12 integer out of range
+reject 13 ideal extraction mismatch
+reject 14 fields
+rejections 14
+exit 0
+
+$ python3 -I verify.py --example
+(stdout saved as example.json)
+exit 0
+
+$ python3 -I verify.py example.json
+{"valid": true, "logical_width": 1, "physical_width": 17, "measured_depth": 6000000000, "distance": [3, 3], "multiplicity": [5375999995712, 5111999995720]}
+exit 0
+
+$ python3 -IO verify.py example.json
+{"valid": true, "logical_width": 1, "physical_width": 17, "measured_depth": 6000000000, "distance": [3, 3], "multiplicity": [5375999995712, 5111999995720]}
+exit 0
+
+$ python3 -IO verify.py reject-empty.json
+{"valid": false, "reason": "fields"}
+exit 1
+
+$ python3 -IO verify.py reject-invalid.json
+{"valid": false, "reason": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"}
+exit 1
+
+$ python3 -IO verify.py reject-extra.json
+{"valid": false, "reason": "fields"}
+exit 1
