@@ -1,0 +1,19 @@
+{
+  "sha256": "11429e897d76194789cd81de67e05a4c02730148b9e3bc377ff4b3d08800b8f2",
+  "cells": [
+    48,
+    64,
+    8
+  ],
+  "sample_count": 58575,
+  "worst_slab_zero_based": 15,
+  "bernstein_min_in_worst_slab": "2000938294418429/360150000000000",
+  "interpolation": "37529543515465/425590164786511872",
+  "rounding": "119823157/15627937500000000",
+  "quadrature": "25730471/446433372000",
+  "lower_millionths": 5558843,
+  "upper_millionths": 5559267,
+  "threshold": "5484789/1000000",
+  "independent_strict_improvement": true,
+  "above_issue_1700_upper": true
+}
