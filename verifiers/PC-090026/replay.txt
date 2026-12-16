@@ -1,0 +1,35 @@
+UTC start 2026-12-16T18:27:10.595832+00:00
+Python 3.12.16
+
+$ python3 -I verify.py --self-test
+restricted four-stage box {'valid': True, 'excluded_at_radius': '3/10', 'all_diagonals': False, 'ordered_diagonals': False, 'order': 3, 'leaves': 2, 'distinct_duals': 1, 'path_types_checked': 96, 'largest_target_value': '-179/2000'}
+nontrivial full-domain (5,4) split r=3/5 < 0.724 {'valid': True, 'excluded_at_radius': '3/5', 'all_diagonals': True, 'ordered_diagonals': True, 'order': 4, 'leaves': 11, 'distinct_duals': 11, 'path_types_checked': 1232, 'largest_target_value': '-77/625000'}
+confirmed all 11 leaf duals fail on unsplit root [0, inf)^5
+verified cert_43_r1_2.json (and confirmed all 28 leaves fail unsplit root): {'valid': True, 'excluded_at_radius': '1/2', 'all_diagonals': True, 'ordered_diagonals': True, 'order': 3, 'leaves': 28, 'distinct_duals': 25, 'path_types_checked': 1344, 'largest_target_value': '-187/240000'}
+verified cert_54_r3_5.json (and confirmed all 11 leaves fail unsplit root): {'valid': True, 'excluded_at_radius': '3/5', 'all_diagonals': True, 'ordered_diagonals': True, 'order': 4, 'leaves': 11, 'distinct_duals': 11, 'path_types_checked': 1232, 'largest_target_value': '-77/625000'}
+exact rational feasibility witnesses for scalar relaxation: [{'stages': 4, 'r': '21/50', 'atoms': 10, 'exact_feasible': True}, {'stages': 5, 'r': '3/8', 'atoms': 15, 'exact_feasible': True}]
+(4,3) above all cited upper bounds, (5,4) below all cited upper bounds
+loose explicit order control {'valid': True, 'excluded_at_radius': '2001/1000', 'all_diagonals': True, 'ordered_diagonals': False, 'order': 3, 'leaves': 1, 'distinct_duals': 1, 'path_types_checked': 48, 'largest_target_value': '-4002001/1000000000'}
+loose explicit order control {'valid': True, 'excluded_at_radius': '2001/1000', 'all_diagonals': True, 'ordered_diagonals': False, 'order': 4, 'leaves': 1, 'distinct_duals': 1, 'path_types_checked': 112, 'largest_target_value': '-8008004001/1000000000000'}
+unbounded mean box {'valid': True, 'excluded_at_radius': '3/10', 'all_diagonals': False, 'ordered_diagonals': False, 'order': 3, 'leaves': 1, 'distinct_duals': 1, 'path_types_checked': 48, 'largest_target_value': '-3/10'}
+rejected dual size
+rejected incomplete split
+rejected incomplete split
+rejected unverified path k=0 e=0
+rejected target not separated
+rejected unverified path k=1 e=0
+rejected cut outside interior
+rejected target not separated
+rejected unverified path k=1 e=1
+rejected ordered_diagonals requires identical symmetric intervals on all stages
+rejected empty leaf claimed on non-empty ordered box
+rejected empty leaf requires ordered_diagonals
+exit 0
+
+$ python3 -I verify.py cert_43_r1_2.json
+{"all_diagonals": true, "distinct_duals": 25, "excluded_at_radius": "1/2", "largest_target_value": "-187/240000", "leaves": 28, "order": 3, "ordered_diagonals": true, "path_types_checked": 1344, "valid": true}
+exit 0
+
+$ python3 -I verify.py cert_54_r3_5.json
+{"all_diagonals": true, "distinct_duals": 11, "excluded_at_radius": "3/5", "largest_target_value": "-77/625000", "leaves": 11, "order": 4, "ordered_diagonals": true, "path_types_checked": 1232, "valid": true}
+exit 0

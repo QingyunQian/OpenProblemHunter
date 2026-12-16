@@ -25,23 +25,25 @@ Input keys:
  conditional path type throughout the box. Limits: <= 65535 nodes, depth <= 60,
  file size <= 16 MiB.
 
-Global sharpness limits of this scalar linear path-moment relaxation
---------------------------------------------------------------------
-Because this checker keeps only the scalar bivariate path-moment constraints of
-degree <= p (dropping nonlinear stage-coupling transition-flow inequalities),
-its global feasibility threshold is strictly weaker than existing PC-90026
-bounds (#732 through #959). Specifically, explicit exact rational probability
-distributions over conditional strict path types (embedded and machine-verified
-in `--self-test` below) witness global feasibility of the relaxation at:
-  - (4, 3): r = 21/50 = 0.42  (at mu = (13/25, 29/50, 3/5, 93/100))
-  - (5, 4): r = 3/8   = 0.375 (at mu = (7/25, 31/100, 8/25, 21/50, 41/50))
-Thus this relaxation alone cannot refute radii r <= 0.42 for (4, 3) or
-r <= 0.375 for (5, 4), whereas it cleanly certifies nontrivial full-domain
-(`all_diagonals: true`) split exclusions improving on the #627 DIRK ceilings
-(0.618 for (4, 3) and 0.724 for (5, 4)): bundled certificates certify
-  - r = 1/2 = 0.50 for (4, 3) (28 leaves, 25 distinct duals, ordered_diagonals: true)
-  - r = 3/5 = 0.60 for (5, 4) (11 leaves, 11 distinct duals, ordered_diagonals: true)
-with every leaf dual verified to fail on the unsplit root box [0, inf)^s.
+What the scalar relaxation witnesses prove
+-----------------------------------------
+Let R(s,p) be the supremum of radii admitting nonnegative loop means and
+a probability distribution on path types with the required moments through
+degree p. We drop constraints tying the path probabilities to a common
+tableau. The exact witnesses in verify_sharpness_witnesses give lower bounds
+on R, without constructing IMEX methods.
+
+  (4,3) R >= 21/50 = 0.42. This exceeds 4/11 (#732), 1971/5500 (#830),
+        147/440 (#927) and 67/220 (#959). The scalar relaxation is strictly
+        weaker for this pair.
+  (5,4) R >= 3/8 = 0.375. This is BELOW 217/550 (#927), 237/550 (#830),
+        4749/11000 (#734), and eta/11 (#732, eta > 47/10). Issue #959
+        covers (4,3) only. This witness alone gives no strict separation
+        for (5,4). The gap from 3/8 up to 217/550 is 43/2200.
+
+The bundled dual trees separately exclude r=1/2 for (4,3) and r=3/5 for
+(5,4) over all nonnegative means. Each leaf dual fails the same sufficient
+test on the unsplit root. No monotonicity of the relaxation is assumed.
 
 Exact polynomial nonnegativity test & necessity proof
 ----------------------------------------------------
@@ -61,13 +63,11 @@ To prove E[F] >= 0 over a box sub, bounded coordinates mu_r in [lo_r, hi_r]
 are reparameterized exactly via mu_r = (lo_r + hi_r * w_r) / (1 + w_r) with
 w_r >= 0 and cleared common positive denominator prod_{r bdd} (1 + w_r)^p, while
 unbounded coordinates [lo_r, inf) use the exact shift mu_r = lo_r + u_r (u_r >= 0).
-All resulting multivariate coefficients being >= 0 is a strictly stronger sound
-rational sufficient condition than naive interval corners. A failed check never
-establishes feasibility. A successful restricted certificate covers only the
-stated box.
+Nonnegative coefficients suffice for nonnegativity, including finite
+upper endpoints by continuity. A failed check never establishes
+feasibility. A successful restricted certificate covers only the stated box.
 
-Independent code after Walter Lehn's #627 definitions. Scope differs from
-the nonlinear transition-flow relaxations of #732-#959 and #1231.
+Independent code after Walter Lehn's #627 definitions.
 https://github.com/OpenRSI-Foundation/physics-commons/issues/627
 """
 from collections import defaultdict
@@ -297,7 +297,7 @@ def _collect_duals(tree):
 
 
 def verify_sharpness_witnesses():
-    """Exact rational probability distributions proving global feasibility of the
+    """Exact rational probability distributions proving feasibility of the
     scalar linear path-moment relaxation at r=21/50 (4,3) and r=3/8 (5,4)."""
     witnesses = [
         {
@@ -345,7 +345,10 @@ def verify_sharpness_witnesses():
         ij_list = [(i, j) for i in range(p + 1) for j in range(p + 1 - i)]
         acc = {ij: Q(0) for ij in ij_list}
         tot_w = Q(0)
+        need(len(mu) == s and all(m >= 0 for m in mu), "invalid loop means")
         for k, e, sub, wt in w["atoms"]:
+            need(0 <= e <= k <= s and len(set(sub)) == len(sub) == k and
+                 all(0 <= v < s for v in sub), "invalid witness path type")
             need(wt > 0, "witness atom weight must be positive")
             tot_w += wt
             poly = [Q(0)] * (p + 1)
@@ -402,7 +405,7 @@ def example():
 def test():
     x = example()
     print("restricted four-stage box", check(x))
-    # Genuine full-domain split certificate improving on #627 DIRK ceiling (0.724 -> 0.600)
+    # Genuine full-domain split certificate below #627 target (0.724 -> 0.600)
     emb = embedded_split_certificate_54()
     ans54 = check(emb)
     need(ans54["all_diagonals"] and ans54["ordered_diagonals"] and
@@ -439,8 +442,16 @@ def test():
                     raise AssertionError("bundled leaf dual unexpectedly passed unsplit root")
             print(f"verified {fname} (and confirmed all {cans['leaves']} leaves fail unsplit root):", cans)
 
-    # Exact rational global sharpness limits
-    print("exact rational global sharpness witnesses:", verify_sharpness_witnesses())
+    witnesses = verify_sharpness_witnesses()
+    print("exact rational feasibility witnesses for scalar relaxation:", witnesses)
+    radii = {w["stages"]: Q(w["r"]) for w in witnesses}
+    # Check the comparisons, taking the published bounds as inputs.
+    need(radii[4] == Q(21, 50) > Q(4, 11) > Q(1971, 5500) >
+         Q(147, 440) > Q(67, 220), "(4,3) comparison")
+    need(radii[5] == Q(3, 8) < Q(217, 550) < Q(237, 550) < Q(4749, 11000)
+         and radii[5] < Q(47, 110)  # eta > 47/10 in #732
+         and Q(217, 550) - radii[5] == Q(43, 2200), "(5,4) comparison")
+    print("(4,3) above all cited upper bounds, (5,4) below all cited upper bounds")
 
     # (4-X)(X-1)(X-2) and X(5-X)(X-2)(X-3), respectively.
     for s, y in [(4, [8, -8, 8, -6]), (5, [0, 8, -16, 24, -24])]:
