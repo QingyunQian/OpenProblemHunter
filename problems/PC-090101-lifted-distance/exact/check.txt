@@ -1,0 +1,38 @@
+case 7 ranks 428 428
+Direct row construction, cyclic symmetry and parity passed
+X weight 38, syndrome zero, augmented rank 429. Degrees [7, 5, 5, 5, 4, 4, 4, 4]
+X control 1069 rotated support 3 39 43 61 62 66 97 98 288 290 295 297 304 305 396 398 403 405 412 413 544 602 612 629 652 710 722 727 729 736 760 794 796 820 830 835 837 842
+X free nullities [(0, 330), (1, 8), (2, 2), (3, 127), (4, 476), (5, 13), (6, 263), (7, 178), (8, 173), (9, 99), (10, 206), (11, 67), (12, 215), (13, 124), (14, 63), (15, 50), (16, 131), (17, 39), (18, 66), (19, 38), (20, 50), (21, 27), (22, 32), (23, 5), (24, 22), (25, 11), (26, 5), (27, 7), (28, 7), (29, 2), (30, 6), (31, 5), (33, 3), (34, 3), (36, 3)]
+X nonzero kernel tags [(1254, 27)]
+X exterior 0 1 1 128
+X exterior 1 9512 9512 100635
+X exterior 2 2238473 2238473 3691331
+X exterior 3 330799382 110696376 103635149
+X exterior 4 3693084059 3693084059 175697431
+X exterior 5 944842245 944842245 23746154
+X exterior 6 643927201 643927201 223265
+X exterior 7 14465317 14465317 0
+X totals 5629366190 5409263184 307094093
+Z weight 38, syndrome zero, augmented rank 429. Degrees [9, 6, 6, 5, 5, 4, 3]
+Z control 2659 rotated support 334 348 355 357 382 383 418 419 427 438 439 443 454 455 457 460 461 474 475 478 479 499 501 537 550 562 563 564 607 609 645 658 670 671 672 715 717 753
+Z free nullities [(0, 318), (1, 2), (3, 147), (4, 474), (5, 3), (6, 200), (7, 158), (8, 249), (9, 93), (10, 253), (11, 68), (12, 169), (13, 116), (14, 127), (15, 37), (16, 133), (17, 59), (18, 38), (19, 38), (20, 59), (21, 20), (22, 25), (23, 22), (24, 14), (25, 11), (26, 12), (28, 1), (29, 4), (30, 4), (32, 2)]
+Z nonzero kernel tags [(1952, 55)]
+Z exterior 0 1 1 475
+Z exterior 1 8139 8139 124438
+Z exterior 2 1951270 1951270 3986201
+Z exterior 3 282738543 98819519 107808289
+Z exterior 4 3173153236 3173153236 138285266
+Z exterior 5 898505627 898505627 36093127
+Z exterior 6 485910341 485910341 3754554
+Z exterior 7 27573217 27573217 0
+Z totals 4869840374 4685921350 290052350
+Occupied 6 profiles 996 outside caps 6
+Occupied 7 profiles 564 outside caps 5 5
+Occupied 8 profiles 258 outside caps 5 4 4
+Occupied 9 profiles 97 outside caps 4 4 4 4
+Occupied 10 profiles 30 outside caps 4 3 3 3 3
+Occupied 11 profiles 7 outside caps 3 3 3 3 3 3
+Occupied 12 profiles 1 outside caps 3 3 3 3 3 3 3
+Triples 112 cover all 715 four-sets
+Eleven-site tie checks 5250960 orbit representatives 2856
+Record audit passed. No exhaustive search in this mode.

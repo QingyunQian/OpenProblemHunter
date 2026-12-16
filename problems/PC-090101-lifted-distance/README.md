@@ -1,4 +1,8 @@
-# PC-90101 · Bounds on the [[864,8]] lifted Tanner code, case 7
+# PC-90101 · Exact distance 38 of the [[864,8]] lifted Tanner code, case 7
+
+**Update.** The [exact proof and replay](exact/README.md) establish $d_X=d_Z=d=38$. The [two explicit supports](exact/witness.txt) attain this value. The [five-block exhaustion](exact/proof.md) excludes every lighter logical in both sectors. Run `OMP_NUM_THREADS=4 python3 -IS exact/verify.py` for both searches.
+
+## Earlier interval and reproduction
 
 Qingyun Qian · The Hong Kong University of Science and Technology (Guangzhou) · [GitHub](https://github.com/QingyunQian)
 
