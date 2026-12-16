@@ -54,3 +54,12 @@ This log records the complete derivation path, false starts, obstructions discov
   - Eliminated interval dependency inflation in the convex bracket $\lambda = N_1/(N_1 - N_2)$ via exact Möbius monotonicity enclosure $\mathrm{hull}(f(\lambda_{\mathrm{lo}}), f(\lambda_{\mathrm{hi}}))$, tightening all Electric/Magnetic bounds to $\sim 0.1\text{–}0.3\%$ interval width.
   - Caught that $\rho_{\mathrm{TM}}(0) \ne 0$ makes $\sum P_{\mathrm{TM}}(n)^2 k_n^2 = \infty$ while the cross sum $\sum |P_{\mathrm{TM}}(n) P_{\mathrm{TE}}(n)| k_n^2$ converges as $O(1/n^2)$, replacing the naive Parseval gradient bound with an exact closed-form $1/n^2$ analytical tail bound.
   - Replaced fixed uniform quadrature with adaptive panel subdivision near $q = 0$ (plus exact closed form $q_{\max}/4$ for $d=0$) to resolve the sharp $1/(q^2 + k_1^2)$ graviton peak at large $Y_0$ (up to $Y_0 = 375$) and the delicate wall-layer cancellation in 2-mode dyonic packets.
+
+## Revision for the review of #1342
+
+This entry supersedes the early numerical counts and unqualified EFT claims. The earlier record and redacted trajectory describe the original analysis.
+
+- Corrected the extra division by x squared in the two-step IBP determinant and diagonal, then ran the full six-stage verifier again. The compact minima round to 7.743e-3 (65 cells and 2,194 boxes) and 3.628e-4 (166 cells and 8,397 boxes).
+- Added residuals to the master inequalities and separated leading local matching from derivative and wall corrections. Used a symmetric fixed-transfer contour to exclude direct and crossed heavy poles. Derived a two-polarization tensor bound with an explicit summable tail for the reference diagrams. Checked the scalar inequalities in kk_bound.py and stored the upper bounds in kk_output.txt.
+- Restricted optimization claims to the reported finite family. The single-mode PSD result is distinct from the exploratory two-mode grid. Tables round the retained coefficient intervals outwards.
+- OpenAI Codex assisted with the revisions, literature checks, code and reruns.

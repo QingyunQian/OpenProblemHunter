@@ -1571,7 +1571,7 @@ def run_stage5_all_ell_psd():
                 diag_ok = (c0 + eps2 * reg_tot).gt_zero()
                 return c0, r0, diag_ok, det
 
-            def eval_ibp(x_box, w_list):
+            def eval_ibp(w_list):
                 ints2 = [IV(0)] * 5
                 for (_, _, fm2), (C0, S0, _, _) in zip(mid_vals, w_list):
                     ints2[0] = ints2[0] + fm2[0] * C0
@@ -1586,10 +1586,11 @@ def run_stage5_all_ell_psd():
                 a0 = -ints2[2]
                 bt = -ints2[3]
                 ro = -ints2[4]
-                eps2_x2 = eps2 / x_box.sqr()
+                # IBP multiplies all five entries by x^2. The determinant
+                # scales by x^4 and the diagonal by x^2, with eps2 unchanged.
                 reg_tot = a0 + kappa1 * r0
-                det = IV(2) * c0 * reg_tot + eps2_x2 * reg_tot.sqr() - (bt + eps2_x2 * kappa1 * ro).sqr()
-                diag_ok = (c0 + eps2_x2 * reg_tot).gt_zero()
+                det = IV(2) * c0 * reg_tot + eps2 * reg_tot.sqr() - (bt + eps2 * kappa1 * ro).sqr()
+                diag_ok = (c0 + eps2 * reg_tot).gt_zero()
                 return c0, r0, diag_ok, det
 
             stack = [(IV.from_frac(k, 2).lo, IV.from_frac(k + 1, 2).hi) for k in range(2 * X0)]
@@ -1604,10 +1605,10 @@ def run_stage5_all_ell_psd():
                     c0, r0, diag_ok, det = eval_direct(w_list)
                     ok = c0.gt_zero() and r0.gt_zero() and diag_ok and det.gt_zero()
                     if not ok and _d_cmp(xlo, (2, 0)) >= 0:
-                        c0, r0, diag_ok, det = eval_ibp(x_box, w_list)
+                        c0, r0, diag_ok, det = eval_ibp(w_list)
                         ok = c0.gt_zero() and r0.gt_zero() and diag_ok and det.gt_zero()
                 else:
-                    c0, r0, diag_ok, det = eval_ibp(x_box, w_list)
+                    c0, r0, diag_ok, det = eval_ibp(w_list)
                     ok = c0.gt_zero() and r0.gt_zero() and diag_ok and det.gt_zero()
                     if not ok and _d_cmp(xhi, (6, 0)) <= 0:
                         c0, r0, diag_ok, det = eval_direct(w_list)
