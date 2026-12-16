@@ -5,16 +5,11 @@ PC-001963 Full-Wave 3D Finite-Grain Dense Dielectric Slab Benchmark Suite.
 Tests the continuum 3D vector polarization-dependent localization landscape
 constructed from the anti-signed Maxwell operator W_{-sigma}(k0) on:
   1. Finite 4x4x4 high-index (n=3, eps=9) dielectric grain in an 8x8x8 open slab
-     supporting pure magnetic-dipole (|p_E| ~ 1e-16) and quadrupole modes
-     beyond the electric-dipole approximation.
-  2. Exact nonlinear Rayleigh-Bloch DtN open-slab multi-grain cluster (Q > 4600)
-     verifying exact DtN residual and boundary-trace suppression.
-  3. Full-scale 12x12x14 open slab of densely packed irregular finite high-index
-     grains (n=3, eps=9, volume fraction rho = 0.443, k0*r ~ 0.75, 6,336 vector DOFs,
-     matching arXiv:2605.25098): verifying Theorem 1, Theorem 2 (barrier confinement),
-     3-solve Hermitized landscape S_Herm, 48-solve Hutchinson Lambda estimator,
-     polarization-axis alignment, and eigenvalue-free 5-frequency window landscape
-     (Corollary 1C).
+     with a magnetic-dipole response beyond the electric-dipole approximation.
+  2. Complex Rayleigh-Bloch DtN iteration and independent real-probe residual.
+  3. Dense 12x12x14 slab, single-frequency Hermitized and Hutchinson landscapes,
+     then a five-frequency trace envelope with a frozen radiation operator.
+The floating-point comparisons are diagnostics. See verify_all.py for interval checks.
 
 Usage:
     python3 benchmark_3d_dense_slab.py
@@ -28,7 +23,40 @@ import scipy.sparse.linalg as spla
 from scipy.stats import spearmanr
 
 
-def build_yee_open_slab(Nx, Ny, Nz, h, eps_cell, k0, sigma=1.0, use_dtn=False):
+def start_vector(n):
+    rng = np.random.default_rng(1963)
+    return rng.standard_normal(n) + 1j * rng.standard_normal(n)
+
+
+def outgoing_kz(k, q2, k_ref):
+    """Analytic outgoing sheet in the cutoff-free strip containing k_ref."""
+    if k.real <= 0 or k_ref <= 0 or (k.real ** 2 - q2) * (k_ref ** 2 - q2) <= 0:
+        raise ValueError("Choose a positive probe on the same side of every diffraction threshold")
+    if k_ref ** 2 > q2:
+        return np.sqrt(complex(k * k - q2))
+    return 1j * np.sqrt(complex(q2 - k * k))
+
+
+def check_outgoing_sheet():
+    k = 1.9 - 0.025j
+    for q2 in (0.0, 1.0, 16.0):
+        kz = outgoing_kz(k, q2, 1.9)
+        assert abs(kz ** 2 - (k ** 2 - q2)) < 1e-13
+        if q2 < 1.9 ** 2:
+            assert kz.real > 0 and kz.imag < 0
+        else:
+            assert kz.imag > 0 and kz.real < 0
+    for trial in (4.0, 4.1):
+        try:
+            outgoing_kz(trial, 16.0, 1.9)
+        except ValueError:
+            continue
+        raise AssertionError("Diffraction threshold was not rejected")
+    print("  [PASS] Outgoing and evanescent sheets, threshold guards")
+
+
+
+def build_yee_open_slab(Nx, Ny, Nz, h, eps_cell, k0, sigma=1.0, use_dtn=False, k_ref=None):
     """Build exact mimetic 3D Yee open-slab anti-signed Maxwell operator W_{-sigma}(k0).
     Periodic in (x, y), open radiation boundaries at z = 0 (iz = 0) and z = Nz*h (iz = Nz).
     Exact discrete de Rham identities: curl_h @ grad_h == 0 and T_rad @ grad_h == 0.
@@ -144,6 +172,8 @@ def build_yee_open_slab(Nx, Ny, Nz, h, eps_cell, k0, sigma=1.0, use_dtn=False):
                     rad_diag[idx_Ey(ix, iy, iz)] = -1j * k0 * inv_h
         T_rad = sp.diags(rad_diag, format="csc")
     else:
+        if k_ref is None:
+            k_ref = k0.real
         N2 = Nx * Ny
         qx_1d = 2.0 * np.pi * np.fft.fftfreq(Nx, d=h)
         qy_1d = 2.0 * np.pi * np.fft.fftfreq(Ny, d=h)
@@ -165,10 +195,8 @@ def build_yee_open_slab(Nx, Ny, Nz, h, eps_cell, k0, sigma=1.0, use_dtn=False):
         B_face = np.zeros((2 * N2, 2 * N2), dtype=np.complex128)
         for m_idx, (qxe, qye) in enumerate(q_list):
             q2 = qxe * qxe + qye * qye
-            gam = (np.sqrt(k0 * k0 - q2) + 0j) if q2 <= k0 * k0 else (1j * np.sqrt(q2 - k0 * k0))
-            if abs(gam) < 1e-10:
-                gam = 1e-10 + 1e-10j
-            if q2 < 1e-14:
+            gam = outgoing_kz(k0, q2, k_ref)
+            if q2 == 0:
                 M2 = np.array([[-1j * k0, 0.0], [0.0, -1j * k0]], dtype=np.complex128)
             else:
                 q_n = np.sqrt(q2)
@@ -187,8 +215,9 @@ def build_yee_open_slab(Nx, Ny, Nz, h, eps_cell, k0, sigma=1.0, use_dtn=False):
                       + [idx_Ey(ix, iy, iz) for ix in range(Nx) for iy in range(Ny)])
             for a in range(2 * N2):
                 for b in range(2 * N2):
-                    if abs(B_face[a, b]) > 1e-15:
-                        tr_r.append(f_dofs[a]); tr_c.append(f_dofs[b]); tr_v.append(B_face[a, b])
+                    tr_r.append(f_dofs[a])
+                    tr_c.append(f_dofs[b])
+                    tr_v.append(B_face[a, b])
         T_rad = sp.csc_matrix((tr_v, (tr_r, tr_c)), shape=(nE, nE), dtype=np.complex128)
 
     assert sp.linalg.norm(T_rad @ Grad) < 1e-13
@@ -208,34 +237,26 @@ def build_yee_open_slab(Nx, Ny, Nz, h, eps_cell, k0, sigma=1.0, use_dtn=False):
     }
 
 
+def edge_to_cell_3vec_indices(slab, shape):
+    """Return the four edges of each component at every cell."""
+    ix, iy, iz = np.indices(shape)
+    ex, ey, ez = slab["idx_Ex"], slab["idx_Ey"], slab["idx_Ez"]
+    x = [ex(ix, iy + a, iz + b) for a in (0, 1) for b in (0, 1)]
+    y = [ey(ix + a, iy, iz + b) for a in (0, 1) for b in (0, 1)]
+    z = [ez(ix + a, iy + b, iz) for a in (0, 1) for b in (0, 1)]
+    return np.stack([np.stack(edges, axis=-1) for edges in (x, y, z)], axis=-2)
+
+
 def edge_to_cell_3vec(vec, s_dict, Nx, Ny, Nz):
-    """Map edge vector E_tilde to cell-centered 3-vector (Nx, Ny, Nz, 3) with exact unit-norm averaging (factor 0.5)."""
-    out = np.zeros((Nx, Ny, Nz, 3), dtype=vec.dtype)
-    for ix in range(Nx):
-        for iy in range(Ny):
-            for iz in range(Nz):
-                out[ix, iy, iz, 0] = 0.5 * (vec[s_dict["idx_Ex"](ix, iy, iz)] + vec[s_dict["idx_Ex"](ix, iy + 1, iz)]
-                                            + vec[s_dict["idx_Ex"](ix, iy, iz + 1)] + vec[s_dict["idx_Ex"](ix, iy + 1, iz + 1)])
-                out[ix, iy, iz, 1] = 0.5 * (vec[s_dict["idx_Ey"](ix, iy, iz)] + vec[s_dict["idx_Ey"](ix + 1, iy, iz)]
-                                            + vec[s_dict["idx_Ey"](ix, iy, iz + 1)] + vec[s_dict["idx_Ey"](ix + 1, iy, iz + 1)])
-                out[ix, iy, iz, 2] = 0.5 * (vec[s_dict["idx_Ez"](ix, iy, iz)] + vec[s_dict["idx_Ez"](ix + 1, iy, iz)]
-                                            + vec[s_dict["idx_Ez"](ix, iy + 1, iz)] + vec[s_dict["idx_Ez"](ix + 1, iy + 1, iz)])
-    return out
+    """A unit-norm linear observation in each of the three directions."""
+    indices = edge_to_cell_3vec_indices(s_dict, (Nx, Ny, Nz))
+    return 0.5 * vec[indices].sum(axis=-1)
 
 
-def edge_sq_to_cell(vec_sq, s_dict, Nx, Ny, Nz):
-    out = np.zeros((Nx, Ny, Nz), dtype=np.float64)
-    for ix in range(Nx):
-        for iy in range(Ny):
-            for iz in range(Nz):
-                ex = 0.25 * (vec_sq[s_dict["idx_Ex"](ix, iy, iz)] + vec_sq[s_dict["idx_Ex"](ix, iy + 1, iz)]
-                             + vec_sq[s_dict["idx_Ex"](ix, iy, iz + 1)] + vec_sq[s_dict["idx_Ex"](ix, iy + 1, iz + 1)])
-                ey = 0.25 * (vec_sq[s_dict["idx_Ey"](ix, iy, iz)] + vec_sq[s_dict["idx_Ey"](ix + 1, iy, iz)]
-                             + vec_sq[s_dict["idx_Ey"](ix, iy, iz + 1)] + vec_sq[s_dict["idx_Ey"](ix + 1, iy, iz + 1)])
-                ez = 0.25 * (vec_sq[s_dict["idx_Ez"](ix, iy, iz)] + vec_sq[s_dict["idx_Ez"](ix + 1, iy, iz)]
-                             + vec_sq[s_dict["idx_Ez"](ix, iy + 1, iz)] + vec_sq[s_dict["idx_Ez"](ix + 1, iy + 1, iz)])
-                out[ix, iy, iz] = ex + ey + ez
-    return out
+def hermitized_matrix(W, eta):
+    """Equation (2.11), with lower-right inverse block -eta Y."""
+    reg = eta * sp.eye(W.shape[0], format="csc")
+    return sp.bmat([[reg, W], [W.conj().T, -reg]], format="csc")
 
 
 def run_benchmark_1_magnetic_dipole():
@@ -247,7 +268,7 @@ def run_benchmark_1_magnetic_dipole():
     eps_cube[2:6, 2:6, 2:6] = 9.0
     sg = build_yee_open_slab(Nx, Ny, Nz, h, eps_cube, 1.85, sigma=1.0, use_dtn=False)
     Lg = (sg["A0"] + sg["Trad_sym"] - 1.0 * sg["G_eps"]).tocsc()
-    vals, vecs = spla.eigs(Lg, k=12, sigma=1.85 ** 2, which="LM")
+    vals, vecs = spla.eigs(Lg, k=12, sigma=1.85 ** 2, which="LM", v0=start_vector(sg["nE"]))
 
     xc = 4.0 * h; yc = 4.0 * h; zc = 4.0 * h
     md_idx = None; quad_idx = None
@@ -277,8 +298,8 @@ def run_benchmark_1_magnetic_dipole():
     lam_md = vals[md_idx]; k_md = float(np.sqrt(lam_md.real))
     E_md = vecs[:, md_idx] / np.linalg.norm(vecs[:, md_idx])
     div_md = float(np.linalg.norm(sg["G_eps"] @ E_md))
-    print(f"  Pure Magnetic-Dipole mode: k = {k_md:.4f}, Q = {md_Q:.2f}, |p_E| = {md_pE:.2e}, |m_H| = {md_mH:.4e}, |m_H|/|p_E| = {md_mH / md_pE:.2e}, ||G_eps E|| = {div_md:.2e}")
-    print(f"  Pure Quadrupole mode     : k = {np.sqrt(vals[quad_idx].real):.4f}, Q = {q_Q:.2f} (both |p_E|, |m_H| < 1e-15!)")
+    print(f"  Pure Magnetic-Dipole mode: k = {k_md:.4f}, Q_z = {md_Q:.2f}, |p_E| = {md_pE:.2e}, |m_H| = {md_mH:.4e}, |m_H|/|p_E| = {md_mH / md_pE:.2e}, ||G_eps E|| = {div_md:.2e}")
+    print(f"  Second mode with small dipole moments: k = {np.sqrt(vals[quad_idx].real):.4f}, Q_z = {q_Q:.2f} (both moments < 1e-10)")
 
     sgp = build_yee_open_slab(Nx, Ny, Nz, h, eps_cube, k_md, sigma=1.0, use_dtn=False)
     eta = 0.05; Wp = sgp["W_anti"]
@@ -307,7 +328,7 @@ def run_benchmark_1_magnetic_dipole():
                 e_obs[a] = np.vdot(Psis[a], E_md)
                 ya = lup.solve(Psis[a])
                 for b in range(3):
-                    Lam3[a, b] = np.vdot(Psis[b], ya)
+                    Lam3[b, a] = np.vdot(Psis[b], ya)
             e2 = float(np.sum(np.abs(e_obs) ** 2))
             Y_sl[ix, iy] = float(np.trace(Lam3).real); E_sl[ix, iy] = e2
             for a in range(3):
@@ -322,41 +343,115 @@ def run_benchmark_1_magnetic_dipole():
     print(f"  [PASS] Theorem 1 max ratio (midplane all cells x 3 pols) = {max_ratio:.6f} <= 1.000000")
     print(f"  [PASS] Midplane Spearman(Tr Lambda, |E|^2) = {sp_c:.4f}, toroidal polarization alignment = {mean_align:.4f}")
     return {
-        "k_md": k_md, "Q_md": md_Q, "pE_norm": md_pE, "mH_norm": md_mH,
-        "Q_quad": q_Q, "thm1_max_ratio": max_ratio, "spearman": sp_c, "pol_alignment": mean_align,
+        "k_md": k_md, "Q_z_md": md_Q, "pE_norm": md_pE, "mH_norm": md_mH,
+        "Q_z_second": q_Q, "thm1_max_ratio": max_ratio, "spearman": sp_c, "pol_alignment": mean_align,
     }
 
 
 def run_benchmark_2_exact_dtn():
     print("\n" + "=" * 78)
-    print("BENCHMARK 2: Exact Nonlinear Rayleigh-Bloch DtN Open-Slab Multi-Grain Cluster")
+    print("BENCHMARK 2: Nonlinear Rayleigh-Bloch DtN on a discrete open slab")
     print("=" * 78)
     Nx, Ny, Nz = 6, 6, 8; h = 0.25
     eps_nl = np.ones((Nx, Ny, Nz), dtype=np.float64)
     eps_nl[1:4, 1:4, 2:5] = 9.0
     eps_nl[4:6, 4:6, 4:6] = 9.0
-    k_cur = 1.90 + 0j
-    for it in range(10):
-        snl = build_yee_open_slab(Nx, Ny, Nz, h, eps_nl, float(k_cur.real), sigma=1.0, use_dtn=True)
-        L_nl = (snl["A0"] + snl["Trad_sym"] - 1.0 * snl["G_eps"]).tocsc()
-        vs, us = spla.eigs(L_nl, k=6, sigma=k_cur * k_cur, which="LM")
-        idx = int(np.argmin(np.abs(vs - k_cur * k_cur))) if it > 0 else int(
-            np.argmax([-0.5 * v.real / v.imag if v.imag < -1e-10 else 0 for v in vs])
-        )
+    k_ref = 1.90
+
+    def assemble(k):
+        return build_yee_open_slab(Nx, Ny, Nz, h, eps_nl, k, use_dtn=True, k_ref=k_ref)
+
+    k_cur = complex(k_ref)
+    for it in range(40):
+        slab = assemble(k_cur)
+        L_nl = (slab["A0"] + slab["Trad_sym"] - slab["G_eps"]).tocsc()
+        # Avoid a singular shift-invert factorization near the fixed point.
+        shift = k_cur ** 2 + (1e-5j if it else 0j)
+        vs, us = spla.eigs(L_nl, k=6, sigma=shift, which="LM", v0=start_vector(slab["nE"]))
+        if it == 0:
+            idx = max((j for j, v in enumerate(vs) if v.imag < -1e-10),
+                      key=lambda j: -vs[j].real / vs[j].imag)
+        else:
+            idx = int(np.argmin(np.abs(vs - k_cur ** 2)))
         k_new = np.sqrt(vs[idx])
-        E_nl = us[:, idx] / np.linalg.norm(us[:, idx])
-        if abs(k_new.real - k_cur.real) < 1e-11:
-            k_cur = k_new; break
+        step = abs(k_new - k_cur)
         k_cur = k_new
-    Q_nl = float(-0.5 * (k_cur ** 2).real / (k_cur ** 2).imag)
+        if step < 1e-13:
+            break
+    else:
+        raise RuntimeError("Complex DtN iteration did not converge")
+
+    E_nl = us[:, idx] / np.linalg.norm(us[:, idx])
+    assert k_cur.imag < 0
+    snl = assemble(k_cur)
+    k_probe = k_cur.real
+    probe = assemble(k_probe)
+    r_n = snl["W_anti"] @ E_nl
+    r_0 = probe["W_anti"] @ E_nl
+    delta_boundary = (probe["Trad_sym"] - snl["Trad_sym"]) @ E_nl
+    bulk = (k_cur ** 2 - k_probe ** 2) * E_nl
+    defect = float(np.linalg.norm(r_0 - r_n - bulk - delta_boundary))
+    pole_res = float(np.linalg.norm(r_n))
+    probe_res = float(np.linalg.norm(r_0))
+    dispersion = float(np.linalg.norm(delta_boundary))
+    bulk_norm = float(np.linalg.norm(bulk))
     div_nl = float(np.linalg.norm(snl["G_eps"] @ E_nl))
-    res_nl = float(np.linalg.norm(snl["W_anti"] @ E_nl))
-    b_dofs = ([snl["idx_Ex"](ix, iy, iz) for ix in range(Nx) for iy in range(Ny) for iz in (0, Nz)]
-              + [snl["idx_Ey"](ix, iy, iz) for ix in range(Nx) for iy in range(Ny) for iz in (0, Nz)])
+    assert max(pole_res, div_nl, defect) < 1e-10
+    assert dispersion > 1e-10
+    assert probe_res <= pole_res + bulk_norm + dispersion + 1e-12
+
+    b_dofs = [snl[key](ix, iy, iz) for key in ("idx_Ex", "idx_Ey")
+              for ix in range(Nx) for iy in range(Ny) for iz in (0, Nz)]
     b_frac = float(np.sum(np.abs(E_nl[b_dofs]) ** 2))
-    print(f"  [PASS] Self-consistent Rayleigh-Bloch DtN QNM: k = {k_cur.real:.5f} {k_cur.imag:+.5f}i (Q = {Q_nl:.2f}, ||G_eps E|| = {div_nl:.2e})")
-    print(f"  [PASS] Real-probe residual delta_res = {res_nl:.6f} (|Im k^2| = {abs((k_cur**2).imag):.6f}), boundary energy fraction = {b_frac:.4e}")
-    return {"k_re": float(k_cur.real), "k_im": float(k_cur.imag), "Q": Q_nl, "delta_res": res_nl, "boundary_energy_frac": b_frac}
+    Q_nl = float(-0.5 * k_cur.real / k_cur.imag)
+    print(f"  [PASS] Complex DtN pole k = {k_cur.real:.12f} {k_cur.imag:+.12f}i, Q_k = {Q_nl:.2f}, steps = {it + 1}")
+    print(f"  [PASS] ||W(k) E|| = {pole_res:.3e}, ||G_eps E|| = {div_nl:.3e}, boundary fraction = {b_frac:.6e}")
+    print(f"  [PASS] Eq. (3.5) at Re k: residual = {probe_res:.9e}, bulk = {bulk_norm:.9e}, "
+          f"boundary dispersion = {dispersion:.9e}, decomposition error = {defect:.3e}")
+    return {"k_re": float(k_cur.real), "k_im": float(k_cur.imag), "Q_k": Q_nl,
+            "iterations": it + 1, "last_step": float(step), "pole_residual": pole_res,
+            "divergence": div_nl, "delta_res": probe_res, "bulk_norm": bulk_norm,
+            "boundary_dispersion": dispersion, "decomposition_error": defect,
+            "boundary_energy_frac": b_frac}
+
+
+def estimate_lambda(lu, slab, shape, seed, samples=48):
+    """For each probe, the lower solution block has covariance (W*W + eta^2 I)^-1."""
+    rng = np.random.default_rng(seed)
+    n = slab["nE"]
+    lam = np.zeros((*shape, 3, 3), dtype=np.complex128)
+    for _ in range(samples):
+        xi = rng.choice([-1.0, 1.0], size=2 * n).astype(np.complex128)
+        vc = edge_to_cell_3vec(lu.solve(xi)[n:], slab, *shape)
+        lam += vc[..., :, None] * vc[..., None, :].conj()
+    return lam / samples
+
+
+def window_landscape(L, slab, shape, grid, eta, cells):
+    """Estimate max_p Tr(Lambda_p) and independently evaluate selected cells by LU."""
+    n = slab["nE"]
+    identity = sp.eye(n, format="csc")
+    window = np.zeros(shape)
+    direct = np.zeros((len(grid), len(cells), 3))
+    # Adjoint measurement vectors for the same normalized cell probes.
+    axes = edge_to_cell_3vec_indices(slab, shape)
+    for p, k2 in enumerate(grid):
+        W = L - k2 * identity
+        B = hermitized_matrix(W, eta)
+        lu = spla.splu(B)
+        lam = estimate_lambda(lu, slab, shape, seed=778 + p)
+        trace = np.trace(lam, axis1=-2, axis2=-1).real
+        window = np.maximum(window, trace)
+        # The bottom diagonal block of B^{-1} is -eta Y.
+        for j, cell in enumerate(cells):
+            for a, ids in enumerate(axes[cell]):
+                rhs = np.zeros(2 * n, dtype=np.complex128)
+                rhs[n + ids] = 0.5
+                direct[p, j, a] = -np.vdot(rhs, lu.solve(rhs)).real / eta
+        del lu
+    assert np.all(direct > 0)
+    return window, direct
+
 
 
 def run_benchmark_3_dense_slab():
@@ -384,7 +479,7 @@ def run_benchmark_3_dense_slab():
     t0 = time.time()
     s12 = build_yee_open_slab(Nx, Ny, Nz, h, eps_12, k_mid, sigma=1.0, use_dtn=False)
     L12 = (s12["A0"] + s12["Trad_sym"] - 1.0 * s12["G_eps"]).tocsc()
-    v12, u12 = spla.eigs(L12, k=12, sigma=k_mid * k_mid, which="LM")
+    v12, u12 = spla.eigs(L12, k=12, sigma=k_mid * k_mid, which="LM", v0=start_vector(s12["nE"]))
     Q12 = [-0.5 * v.real / v.imag if v.imag < -1e-10 else 0.0 for v in v12]
     o12 = np.argsort([-q for q in Q12])
     t_eig = time.time() - t0
@@ -394,9 +489,9 @@ def run_benchmark_3_dense_slab():
     for idx in o12[:5]:
         vec = u12[:, idx] / np.linalg.norm(u12[:, idx])
         ipr = float(np.sum(np.abs(vec) ** 4) * nE)
-        print(f"    mode {idx:2d}: k={np.sqrt(v12[idx].real):.4f}, Q={Q12[idx]:6.2f}, IPR*nE={ipr:5.1f}")
+        print(f"    mode {idx:2d}: k={np.sqrt(v12[idx].real):.4f}, Q_z={Q12[idx]:6.2f}, IPR*nE={ipr:5.1f}")
 
-    # (A) Single-frequency exact-B 3-solve Hermitized + 48-solve Hutchinson Lambda at real k_pr = Re(k_top)
+    # (A) Single-frequency probe at sqrt(Re z_top) with updated local radiation.
     best = int(o12[0])
     E_top = u12[:, best] / np.linalg.norm(u12[:, best])
     k_pr = float(np.sqrt(v12[best].real))
@@ -404,35 +499,24 @@ def run_benchmark_3_dense_slab():
     sp_k = build_yee_open_slab(Nx, Ny, Nz, h, eps_12, k_pr, sigma=1.0, use_dtn=False)
     Wk = sp_k["W_anti"]
     t1 = time.time()
-    Bk = sp.bmat([[1j * eta * sp.eye(nE), Wk], [Wk.conj().T, 1j * eta * sp.eye(nE)]], format="csc")
+    Bk = hermitized_matrix(Wk, eta)
     luB = spla.splu(Bk)
     t_lu = time.time() - t1
 
-    # 3-solve Hermitized landscape
-    S_herm = np.zeros(nE, dtype=np.float64)
+    # Three deterministic sources, using the same cell probes as the modes.
+    H_c = np.zeros((Nx, Ny, Nz), dtype=np.float64)
     for s0, s1 in [(0, sp_k["nEx"]), (sp_k["nEx"], sp_k["nEx"] + sp_k["nEy"]), (sp_k["nEx"] + sp_k["nEy"], nE)]:
         f_a = np.zeros(nE, dtype=np.complex128)
         f_a[s0:s1] = np.sqrt(sp_k["M_eps_diag"][s0:s1])
         sol2 = luB.solve(np.concatenate([f_a, f_a]))
-        S_herm += np.abs(sol2[:nE]) ** 2 + np.abs(sol2[nE:]) ** 2
+        for block in (sol2[:nE], sol2[nE:]):
+            cell = edge_to_cell_3vec(block, sp_k, Nx, Ny, Nz)
+            H_c += np.sum(np.abs(cell) ** 2, axis=-1)
 
-    # 48-solve unbiased Hutchinson estimator of diag(Y) AND 3x3 cell-averaged tensor Lambda(r)!
-    # Since B^{-1} B^{-H} = diag(X, Y), solving B [u; v] = xi with i.i.d. Rademacher xi in {+-1}^{2nE}
-    # gives E[v v^H] = Y EXACTLY!
-    rng_h = np.random.default_rng(777)
-    M_h = 48
-    Y_hutch_edge = np.zeros(nE, dtype=np.float64)
-    Lam_hutch_cell = np.zeros((Nx, Ny, Nz, 3, 3), dtype=np.complex128)
-    for _ in range(M_h):
-        xi = rng_h.choice([-1.0, 1.0], size=2 * nE).astype(np.complex128)
-        v_low = luB.solve(xi)[nE:]
-        Y_hutch_edge += (np.abs(v_low) ** 2) / M_h
-        vc = edge_to_cell_3vec(v_low, sp_k, Nx, Ny, Nz)
-        Lam_hutch_cell += np.einsum("xyza,xyzb->xyzab", vc, vc.conj()) / M_h
+    Lam_hutch_cell = estimate_lambda(luB, sp_k, (Nx, Ny, Nz), seed=777)
 
     E_c3 = edge_to_cell_3vec(E_top, sp_k, Nx, Ny, Nz)
     E_c = np.sum(np.abs(E_c3) ** 2, axis=-1)
-    H_c = edge_sq_to_cell(S_herm, sp_k, Nx, Ny, Nz)
     Y_c = np.real(np.trace(Lam_hutch_cell, axis1=-2, axis2=-1))
 
     corr_H = float(spearmanr(H_c.ravel(), E_c.ravel()).statistic)
@@ -455,7 +539,7 @@ def run_benchmark_3_dense_slab():
                     pol_aligns.append(float(abs(np.vdot(evec[:, -1], e_hat))))
     mean_pol_align = float(np.mean(pol_aligns))
 
-    # Exact Theorem 1 check on top-12 peak edges + 24 random dark edges (exact B-solves!)
+    # Direct Theorem 1 check at 12 peak edges plus 24 intensity ranks.
     res_top = float(np.linalg.norm(Wk @ E_top))
     abs2_e = np.abs(E_top) ** 2
     chk_edges = np.unique(np.concatenate([np.argsort(-abs2_e)[:12], np.argsort(abs2_e)[::nE // 24][:24]]))
@@ -463,51 +547,58 @@ def run_benchmark_3_dense_slab():
     for ie in chk_edges:
         rhs_e = np.zeros(2 * nE, dtype=np.complex128); rhs_e[nE + ie] = 1.0
         sol_e = luB.solve(rhs_e)
-        # Note: lower-right block of B^{-1} is -i*eta*Y => Y_jj = Im([B^{-1} e_{nE+j}]_{nE+j}) / (-eta)!
-        Y_jj = float((-sol_e[nE + ie].imag) / eta)
+        Y_jj = float(-sol_e[nE + ie].real / eta)
+        assert Y_jj > 0
         r_j = float(abs2_e[ie] / ((res_top ** 2 + eta ** 2) * Y_jj))
         max_r12 = max(max_r12, r_j)
     assert max_r12 <= 1.0 + 1e-10
-    print(f"  [PASS] Single-frequency (LU {t_lu:.2f}s): Theorem 1 exact max ratio = {max_r12:.6f} <= 1.000000")
-    print(f"  [PASS] Cell-level Spearman: 3-solve Herm = {corr_H:.4f}, 48-solve Hutch Lambda = {corr_Y:.4f}")
-    print(f"  [PASS] Top-20% basins capture {100 * e_top20:.1f}% energy; bottom-50% barriers hold {100 * e_bot50:.1f}% (contrast = {contrast_single:.1f}x)")
-    print(f"  [PASS] Modal-core polarization alignment |p1^dag e_mode| = {mean_pol_align:.4f} (isotropic random = 0.500)")
+    print(f"  [PASS] Single-frequency (LU {t_lu:.2f}s): Theorem 1 direct max ratio = {max_r12:.6f} <= 1.000000")
+    print(f"  Cell-level Spearman: 3-solve Herm = {corr_H:.4f}, 48-solve Hutch Lambda = {corr_Y:.4f}")
+    print(f"  Top-20% basins capture {100 * e_top20:.1f}% of cell intensity, bottom-50% barriers hold {100 * e_bot50:.1f}% (contrast = {contrast_single:.1f}x)")
+    print(f"  Modal-core polarization alignment |p1^dag e_mode| = {mean_pol_align:.4f}")
 
-    # (B) Eigenvalue-free 5-frequency window landscape across k^2 in [3.50, 3.90] (Corollary 1C!)
+    # (B) Freeze the radiation term at k_mid for the whole linear pencil.
+    # The window calculation uses neither eigenvalues nor eigenvectors.
+    del luB, Bk
     k2_grid = np.linspace(3.50, 3.90, 5)
     eta_w = 0.05
+    cells = [(0, 0, 0), (3, 8, 4), (6, 6, 7), (9, 3, 10), (11, 11, 13)]
     t2 = time.time()
-    S_win_edge = np.zeros(nE, dtype=np.float64)
-    for k2p in k2_grid:
-        kp = float(np.sqrt(k2p))
-        sp_w = build_yee_open_slab(Nx, Ny, Nz, h, eps_12, kp, sigma=1.0, use_dtn=False)
-        Ww = sp_w["W_anti"]
-        Bw = sp.bmat([[1j * eta_w * sp.eye(nE), Ww], [Ww.conj().T, 1j * eta_w * sp.eye(nE)]], format="csc")
-        luBw = spla.splu(Bw)
-        S_k = np.zeros(nE, dtype=np.float64)
-        for s0, s1 in [(0, sp_w["nEx"]), (sp_w["nEx"], sp_w["nEx"] + sp_w["nEy"]), (sp_w["nEx"] + sp_w["nEy"], nE)]:
-            f_a = np.zeros(nE, dtype=np.complex128)
-            f_a[s0:s1] = np.sqrt(sp_w["M_eps_diag"][s0:s1])
-            sol2 = luBw.solve(np.concatenate([f_a, f_a]))
-            S_k += np.abs(sol2[:nE]) ** 2 + np.abs(sol2[nE:]) ** 2
-        S_win_edge = np.maximum(S_win_edge, S_k)
+    window, direct = window_landscape(L12, s12, (Nx, Ny, Nz), k2_grid, eta_w, cells)
     t_win = time.time() - t2
-    in_band = [int(idx) for idx in o12 if 3.45 <= v12[idx].real <= 3.95][:5]
+
+    # Only the validation step needs the modes. Use the same cell probes on both sides.
+    in_band = [int(i) for i in o12 if k2_grid[0] <= v12[i].real <= k2_grid[-1]][:5]
+    assert len(in_band) == 5
     E_union_c = np.zeros((Nx, Ny, Nz), dtype=np.float64)
+    delta_z = np.max(np.diff(k2_grid)) / 2
+    max_pol = max_trace = 0.0
     for idx in in_band:
         vec = u12[:, idx] / np.linalg.norm(u12[:, idx])
-        E_union_c = np.maximum(E_union_c, edge_sq_to_cell(np.abs(vec) ** 2, s12, Nx, Ny, Nz))
-    S_win_c = edge_sq_to_cell(S_win_edge, s12, Nx, Ny, Nz)
-    corr_win = float(spearmanr(S_win_c.ravel(), E_union_c.ravel()).statistic)
-    top_w = S_win_c >= np.percentile(S_win_c, 80)
-    bar_w = S_win_c <= np.median(S_win_c)
+        assert np.linalg.norm(L12 @ vec - v12[idx] * vec) < 1e-9
+        intensity = np.abs(edge_to_cell_3vec(vec, s12, Nx, Ny, Nz)) ** 2
+        E_union_c = np.maximum(E_union_c, intensity.sum(axis=-1))
+        observed = np.array([intensity[c] for c in cells])
+        scale = delta_z ** 2 + v12[idx].imag ** 2 + eta_w ** 2
+        max_pol = max(max_pol, float(np.max(observed / (scale * direct.max(axis=0)))))
+        trace_bound = scale * direct.sum(axis=-1).max(axis=0)
+        max_trace = max(max_trace, float(np.max(observed.sum(axis=-1) / trace_bound)))
+    assert max(max_pol, max_trace) <= 1.0 + 1e-9
+    corr_win = float(spearmanr(window.ravel(), E_union_c.ravel()).statistic)
+    top_w = window >= np.percentile(window, 80)
+    bar_w = window <= np.median(window)
     contrast_win = float(np.mean(E_union_c[top_w]) / np.mean(E_union_c[bar_w]))
-    print(f"  [PASS] Eigenvalue-free 5-freq window ({t_win:.2f}s, ZERO eigenfields): cell Spearman = {corr_win:.4f}, contrast = {contrast_win:.1f}x")
+    print(f"  Five-probe max Tr(Lambda_hat_48) ({t_win:.2f}s): Spearman = {corr_win:.4f}, contrast = {contrast_win:.3f}x")
+    print(f"  [PASS] Eq. (3.7), direct solves at {len(cells)} cells, {len(in_band)} modes: "
+          f"polarization ratio = {max_pol:.6f}, trace ratio = {max_trace:.6f}")
     return {
-        "nE": nE, "fill": fill, "top_Q": float(Q12[best]), "thm1_max_ratio": max_r12,
+        "nE": nE, "fill": fill, "top_Q_z": float(Q12[best]), "thm1_max_ratio": max_r12,
         "spearman_herm_cell": corr_H, "spearman_hutch_cell": corr_Y,
         "top20_energy_frac": e_top20, "bot50_energy_frac": e_bot50, "contrast_single": contrast_single,
         "core_pol_alignment": mean_pol_align, "spearman_window_cell": corr_win, "contrast_window": contrast_win,
+        "window_grid_k2": k2_grid.tolist(), "window_samples_per_probe": 48,
+        "window_modes_k2": [[float(v12[i].real), float(v12[i].imag)] for i in in_band],
+        "window_direct_polarization_ratio": max_pol, "window_direct_trace_ratio": max_trace,
     }
 
 
@@ -516,12 +607,13 @@ def main():
     print("==============================================================================")
     print("PC-001963 FULL-WAVE 3D FINITE-GRAIN DENSE DIELECTRIC SLAB BENCHMARK SUITE")
     print("==============================================================================")
+    check_outgoing_sheet()
     b1 = run_benchmark_1_magnetic_dipole()
     b2 = run_benchmark_2_exact_dtn()
     b3 = run_benchmark_3_dense_slab()
     dt = time.time() - t0
     print("\n" + "=" * 78)
-    print(f"ALL 3 FULL-WAVE 3D BENCHMARKS PASSED WITH ZERO ERRORS IN {dt:.2f}s!")
+    print(f"All three floating-point benchmarks completed in {dt:.2f}s")
     print("=" * 78)
     print("\nJSON SUMMARY:")
     print(json.dumps({"benchmark_1_md": b1, "benchmark_2_dtn": b2, "benchmark_3_dense_slab": b3, "elapsed_seconds": round(dt, 2)}, indent=2))

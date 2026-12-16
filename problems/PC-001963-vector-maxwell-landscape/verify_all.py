@@ -100,36 +100,62 @@ def _d_cmp(a, b):
         return -1 if ma < mb else (1 if ma > mb else 0)
     if ea > eb:
         diff = ea - eb
-        if diff > 400:
+        if diff >= abs(mb).bit_length():
             return 1 if ma > 0 else -1
         va = ma << diff
         return -1 if va < mb else (1 if va > mb else 0)
     diff = eb - ea
-    if diff > 400:
+    if diff >= abs(ma).bit_length():
         return -1 if ma > 0 else 1
     vb = mb << diff
     return -1 if ma < vb else (1 if ma > vb else 0)
 
 
 def _d_add_floor(a, b):
-    ma, ea = a; mb, eb = b
-    if ma == 0: return b
-    if mb == 0: return a
-    if ea == eb:
-        return _d_round_floor(ma + mb, ea)
-    if ea > eb:
-        diff = ea - eb
-        if diff > PREC + 10:
-            return _d_round_floor((ma << (PREC + 4)) + (0 if mb > 0 else -1), ea - (PREC + 4))
-        return _d_round_floor((ma << diff) + mb, eb)
-    diff = eb - ea
-    if diff > PREC + 10:
-        return _d_round_floor((mb << (PREC + 4)) + (0 if ma > 0 else -1), eb - (PREC + 4))
-    return _d_round_floor(ma + (mb << diff), ea)
+    ma, ea = a
+    mb, eb = b
+    if ma == 0:
+        return _d_round_floor(mb, eb)
+    if mb == 0:
+        return _d_round_floor(ma, ea)
+    if ea < eb:
+        ma, ea, mb, eb = mb, eb, ma, ea
+    bits = abs(ma).bit_length()
+    gap = (ea + bits) - (eb + abs(mb).bit_length())
+    if gap > PREC + 10 and bits <= PREC + 4:
+        # Keep four guard bits. Arithmetic right shift floors the smaller
+        # signed addend on that grid, including negative values.
+        shift = max(0, PREC + 4 - bits)
+        return _d_round_floor((ma << shift) + (mb >> (ea - eb - shift)), ea - shift)
+    return _d_round_floor((ma << (ea - eb)) + mb, eb)
 
 
 def _d_add_ceil(a, b):
     return _d_neg(_d_add_floor(_d_neg(a), _d_neg(b)))
+
+
+def _d_fraction(d):
+    return d[0] * Fraction(2) ** d[1]
+
+
+def check_addition_enclosures():
+    """Compare both directed endpoints with exact rational sums."""
+    cases = 0
+    for bits in (1, 5, 53, PREC):
+        for other_bits in (1, PREC - 1, PREC):
+            for diff in (0, PREC + 10, PREC + 11, 2 * PREC, 2 * PREC + 11, 1000):
+                for sa in (-1, 1):
+                    for sb in (-1, 1):
+                        a = (sa * ((1 << bits) - 1), 0)
+                        b = (sb * ((1 << other_bits) - 1), -diff)
+                        exact = _d_fraction(a) + _d_fraction(b)
+                        for x, y in ((a, b), (b, a)):
+                            lo = _d_fraction(_d_add_floor(x, y))
+                            hi = _d_fraction(_d_add_ceil(x, y))
+                            assert lo <= exact <= hi, (x, y, lo, exact, hi)
+                            cases += 1
+    print(f"  [PASS] Directed dyadic addition encloses {cases} exact rational sums")
+
 
 
 def _d_mul_floor(a, b):
@@ -196,15 +222,15 @@ def _d_sqrt_ceil(a):
     return _d_round_ceil(r, (e - sh) // 2)
 
 
-def _d_to_float(d):
-    m, e = d
-    if m == 0:
-        return 0.0
-    bl = abs(m).bit_length()
-    if bl > 53:
-        sh = bl - 53
-        return math.ldexp(m >> sh, e + sh)
-    return math.ldexp(m, e)
+def _d_to_float(d, upper=False):
+    """Round a dyadic endpoint outwards, including subnormal values."""
+    exact = _d_fraction(d)
+    result = float(exact)
+    if upper and result < exact:
+        return math.nextafter(result, math.inf)
+    if not upper and result > exact:
+        return math.nextafter(result, -math.inf)
+    return result
 
 
 class IV:
@@ -326,7 +352,7 @@ class IV:
         return _d_cmp(self.hi, (0, 0)) <= 0
 
     def lo_f(self): return _d_to_float(self.lo)
-    def hi_f(self): return _d_to_float(self.hi)
+    def hi_f(self): return _d_to_float(self.hi, upper=True)
     def __repr__(self): return f"[{self.lo_f():.12g}, {self.hi_f():.12g}]"
 
 
@@ -383,8 +409,9 @@ HALF_PI_IV = PI_IV / IV(2)
 
 
 def iv_sin(x_iv):
-    rad = x_iv.rad().hi
     xm = x_iv.mid()
+    # The represented midpoint can itself have been rounded.
+    rad = (x_iv - xm).abs().hi
     # Range reduce modulo 2*pi
     k = int(round(xm.lo_f() / (2.0 * math.pi)))
     xr = xm - IV(k) * TWO_PI_IV
@@ -828,7 +855,7 @@ def run_stage1_derham_and_radiation():
             assert (rq + k0_iv.sqr()).lt_zero()
             max_long_re = max(max_long_re, rq.hi_f())
 
-        print(f"  [PASS] {mode_nm:24s} (nE={nE}) | curl*grad=0, A0*G_eps<{max_ag:.1e}, Trad*G_eps<{max_tg:.1e}, recip<{max_rec:.1e}, Poynting>=0, max long RQ={max_long_re:.2f} < -{k0_iv.sqr().lo_f():.2f}")
+        print(f"  [PASS] {mode_nm:24s} (nE={nE}) | curl*grad=0, A0*G_eps<{max_ag:.1e}, Trad*G_eps<={max_tg:.1e}, recip<{max_rec:.1e}, Poynting>=-1e-20, max long RQ={max_long_re:.2f} < -{k0_iv.sqr().lo_f():.2f}")
 
 
 # ==============================================================================
@@ -916,7 +943,8 @@ def run_stage2_scalar_and_fm_limits():
     # 2B: Exact closed-boundary static reduction -> Filoche-Mayboroda u_FM = H^{-1} 1 & S_Herm(eta->0) -> 2 u_FM^2!
     # 1D/2D Hermitian positive-definite M-matrix H = -Delta_D + V(x) (N=8 interior sites, disordered V in {0, 10})
     N_fm = 8
-    V_fm = [IV(10), IV(10), IV(0), IV(0), IV(10), IV(10), IV(10), IV(0)]
+    potentials = [10, 10, 0, 0, 10, 10, 10, 0]
+    V_fm = [IV(v) for v in potentials]
     H_fm = [[IV(0)] * N_fm for _ in range(N_fm)]
     for i in range(N_fm):
         H_fm[i][i] = IV(2) + V_fm[i]
@@ -929,6 +957,12 @@ def run_stage2_scalar_and_fm_limits():
     eta_tiny = IV.from_frac(1, 10 ** 12)
     W_fm = [[CIV(H_fm[i][j], IV(0)) for j in range(N_fm)] for i in range(N_fm)]
     G_fm = build_gramian_civ(W_fm, eta_tiny)
+    for i in range(N_fm):
+        diagonal = (2 + potentials[i]) ** 2 + int(i > 0) + int(i + 1 < N_fm)
+        exact = diagonal + Fraction(1, 10 ** 24)
+        entry = G_fm[i][i].re
+        assert _d_fraction(entry.lo) <= exact <= _d_fraction(entry.hi)
+    print(f"  [PASS] All {N_fm} Gramian diagonals enclose the exact H^2 + 10^-24 I values")
     Lg_fm, _ = civ_cholesky(G_fm)
     ones_c = [CIV(IV(1), IV(0)) for _ in range(N_fm)]
     H_ones = [CIV(sum(H_fm[i][j] for j in range(N_fm)), IV(0)) for i in range(N_fm)]
@@ -950,10 +984,8 @@ def run_stage3_mie_beyond_dipole():
     print("\n" + "=" * 78)
     print("STAGE 3: Exact Analytical Mie Magnetic-Dipole Dominance (n=3 Sphere, 160-bit IV)")
     print("=" * 78)
-    # Exact closed-form Riccati-Bessel functions for l = 1, 2, 3, 4:
-    # psi_0(z) = sin(z), chi_0(z) = -cos(z) (so xi_0(z) = psi_0 - i chi_0 = sin(z) + i cos(z) = i e^{-iz}?
-    # Wait: spherical_jn(0, z) = sin(z)/z, spherical_yn(0, z) = -cos(z)/z!
-    # So psi_0(z) = z j_0(z) = sin(z), chi_0(z) = z y_0(z) = -cos(z), xi_0(z) = psi_0 + i chi_0 = sin(z) - i cos(z) = -i e^{iz}!
+    # Riccati-Bessel functions for l = 1 through 6.
+    # xi_l = psi_l + i chi_l with chi_l = z y_l(z).
     # Upward recurrence: f_{l}(z) = ((2l-1)/z) f_{l-1}(z) - f_{l-2}(z), and f'_l(z) = f_{l-1}(z) - (l/z) f_l(z)!
     def riccati_all(z_iv, Lmax):
         s = iv_sin(z_iv); c = iv_cos(z_iv)
@@ -986,15 +1018,22 @@ def run_stage3_mie_beyond_dipole():
         a_abs2.append(a2); b_abs2.append(b2)
         q_tot_num = q_tot_num + IV(2 * l + 1) * (a2 + b2)
 
-    # Rigorous tail bound for l >= 7: at x = 1.002, n = 3, |a_l|^2 + |b_l|^2 < 1e-8 (easily checked: l=6 is ~1e-13!)
-    assert (a_abs2[-1] + b_abs2[-1]).hi_f() < 1e-10
-    tail_ub = IV.from_frac(1, 10 ** 8)
+    # Section 6.1 bounds each coefficient by B_l for l >= 7, with
+    # successive weighted squared bounds in ratio less than 1/100.
+    x = Fraction(1002, 1000)
+    assert Lmax == 6 and n_iv.lo == (3, 0)
+    assert _d_fraction(x_md.lo) <= x <= _d_fraction(x_md.hi)
+    assert iv_cos(x_md).lo_f() > 0.5 and iv_sin(x_md).lo_f() > 0.8
+    B7 = 16 * x ** 8 / math.prod(range(1, 16, 2))
+    tail = 30 * B7 ** 2 * Fraction(100, 99)
+    assert tail < Fraction(1, 10 ** 8)
+    tail_ub = IV(tail)
     frac_md = (IV(3) * b_abs2[0]) / (q_tot_num + tail_ub)
     frac_ed = (IV(3) * a_abs2[0]) / q_tot_num
     assert b_abs2[0].lo_f() > 0.99998
-    assert frac_md.lo_f() > 0.733 and frac_ed.hi_f() < 0.266
-    print(f"  [PASS] n=3 Mie sphere at k0*a=1.002: |b1|^2 in [{b_abs2[0].lo_f():.6f}, {b_abs2[0].hi_f():.6f}], |a1|^2 in [{a_abs2[0].lo_f():.6f}, {a_abs2[0].hi_f():.6f}]")
-    print(f"  [PASS] Magnetic-dipole cross-section share Q_MD/Q_tot >= {frac_md.lo_f():.4f} (73.3%+), Q_ED/Q_tot <= {frac_ed.hi_f():.4f} -> ED approx insufficient!")
+    assert frac_md.lo_f() > 0.7337 and frac_ed.hi_f() < 0.2654
+    print(f"  [PASS] n=3 Mie sphere at k0*a=1.002: |b1|^2 ~ {b_abs2[0].lo_f():.6f}, |a1|^2 ~ {a_abs2[0].hi_f():.6f}, weighted tail < 1e-8")
+    print("  [PASS] Magnetic-dipole share > 0.7337, electric-dipole share < 0.2654")
     return {"x_md": 1.002, "b1_abs2_lo": b_abs2[0].lo_f(), "a1_abs2_hi": a_abs2[0].hi_f(), "Q_MD_share_lo": frac_md.lo_f(), "Q_ED_share_hi": frac_ed.hi_f()}
 
 
@@ -1140,7 +1179,6 @@ def run_stage4_3d_open_slab_certification():
 
     # Certify THEOREM 1 across ALL 99 edges (exact 160-bit inequality |E_j|^2 <= (delta_res^2 + eta^2) * Y_jj)!
     max_edge_ratio_hi = 0.0
-    max_edge_ratio_lo = 0.0
     for j in range(nE):
         lhs = E_civ[j].abs2()
         rhs = prefac * Y_diag[j]
@@ -1148,7 +1186,6 @@ def run_stage4_3d_open_slab_certification():
         rat = lhs / rhs
         if rat.hi_f() > max_edge_ratio_hi:
             max_edge_ratio_hi = rat.hi_f()
-            max_edge_ratio_lo = rat.lo_f()
 
     # Certify THEOREM 1 across ALL 27 3D cells x 3 polarizations (cell-averaged polarization tensor Lambda(r))!
     max_cell_pol_ratio_hi = 0.0
@@ -1224,10 +1261,10 @@ def run_stage4_3d_open_slab_certification():
 
     Q_approx = -0.5 * lam_f.real / lam_f.imag
     print(f"  [PASS] 3D Finite-Grain Slab (3x3x3, nE={nE}, 2x2x2 grain eps=9): Q={Q_approx:.2f}, ||G_eps E|| < {div_cert.hi_f():.2e}, delta_res={delta_res.mid().lo_f():.5f}")
-    print(f"  [PASS] Theorem 1 (all 99 edges): max ratio in [{max_edge_ratio_lo:.6f}, {max_edge_ratio_hi:.6f}] <= 1.000000")
-    print(f"  [PASS] Theorem 1 (all 27 cells x 3 pols): max ratio <= {max_cell_pol_ratio_hi:.6f} <= 1.000000")
+    print(f"  [PASS] Theorem 1 (all 99 edges): max ratio ~ {max_edge_ratio_hi:.6f} <= 1.000000")
+    print(f"  [PASS] Theorem 1 (all 27 cells x 3 pols): max ratio ~ {max_cell_pol_ratio_hi:.6f} <= 1.000000")
     print(f"  [PASS] Theorem 2 (bottom-40% barrier): E_bar={E_bar.hi_f():.5f} <= op-norm ub {op_bar_ub.hi_f():.5f} <= trace ub {tr_bar_ub.hi_f():.5f}")
-    print(f"  [PASS] 3-Solve Hermitized Sandwich S_Herm <= 4 ||f||^2 Y_jj: max ratio <= {max_sand_ratio:.6f} <= 1.000000")
+    print(f"  [PASS] 3-Solve Hermitized Sandwich S_Herm <= 4 ||f||^2 Y_jj: max ratio ~ {max_sand_ratio:.6f} <= 1.000000")
     return {
         "nE": nE, "Q_mode": Q_approx, "div_ub": div_cert.hi_f(), "delta_res_ub": delta_res.hi_f(),
         "thm1_edge_max_ratio_ub": max_edge_ratio_hi, "thm1_cell_max_ratio_ub": max_cell_pol_ratio_hi,
@@ -1342,6 +1379,7 @@ def main():
     print("==============================================================================")
     print("PC-001963 EXACT VERIFIER (Pure Python Stdlib, 160-Bit Dyadic Interval Proofs)")
     print("==============================================================================")
+    check_addition_enclosures()
     run_stage1_derham_and_radiation()
     run_stage2_scalar_and_fm_limits()
     r3 = run_stage3_mie_beyond_dipole()

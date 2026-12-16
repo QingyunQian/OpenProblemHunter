@@ -17,11 +17,11 @@
      $$\Theta_\star(\alpha) = \frac{2\alpha\sqrt{c_{\varepsilon,\sigma}}}{\sqrt{\gamma_{\mathrm{bar}}}}\sqrt{1 + \frac{k_0^2}{\gamma_{\mathrm{bar}}}} + \frac{c_{\varepsilon,\sigma}\,\alpha^2}{\gamma_{\mathrm{bar}}}, \qquad c_{\varepsilon,\sigma} = \max(\varepsilon_{\min}^{-1}, \sigma),$$
      independent of $\varepsilon_{\max}/\varepsilon_{\min}$, optimized at $\sigma = 1/\varepsilon_{\min} = 1$, and reproducing the sharp WKB rate $\gamma_{\mathrm{bar}}/(2k_0)$ at high frequency.
 
-## 3. Verification Milestones
-- **Full-wave 3D benchmarks (`benchmark_3d_dense_slab.py`, 38.17 s, PASS)**:
-  - Finite $4\times 4\times 4$ $\varepsilon=9$ grain: pure magnetic-dipole mode ($|p_E| = 1.19\times 10^{-16}$, $|m_H|/|p_E| = 8.59\times 10^{14}$, toroidal polarization alignment `0.999996`, midplane Spearman `0.9911`, Theorem 1 max ratio `0.6422 <= 1`) + pure quadrupole mode ($Q=62.41$).
-  - Nonlinear Rayleigh–Bloch DtN multi-grain QNM ($Q=4624.5$, $\|\mathcal{G}_\varepsilon\tilde{\mathbf{E}}\|=4.77\times 10^{-14}$, real-probe $\delta_{\mathrm{res}} = 0.000568$).
-  - $12\times 12\times 14$ dense granular open slab ($n=3, \rho=0.443$, $6{,}336$ DOFs): top QNM $Q=38.40$, Theorem 1 max ratio `0.6600 <= 1`, single-freq Spearman `0.8780` ($11.8\times$ contrast, core pol alignment `0.9799`), eigenvalue-free 5-freq window Spearman `0.8336` ($5.3\times$ contrast).
-- **Standalone 160-bit pure-stdlib interval verifier (`verify_all.py`, 23.93 s, PASS)**:
-  - Initial Stage 5 probe $k_0^2 = 3.5$ landed near a $2\times 2\times 4$ PEC eigenvalue ($3.1378$); relocated cleanly to the genuine photonic barrier gap midpoint $k_0^2 = 6.5$ (between $3.1378$ and $9.7663$) with 160-bit Cholesky-certified gap $\gamma_{\mathrm{bar}} \ge 3.25$, $\alpha_\star = 0.48305$, tilted invertibility $\sigma_{\min} > 1.62625 > 0$, and cross-slab Gramian attenuation $0.001628 \le 0.294199$.
-  - All 5 stages passed with exit code `0` and zero third-party dependencies.
+## 3. Verification after [review of #1369](https://github.com/OpenRSI-Foundation/physics-commons/issues/1369#issuecomment-7765840318)
+
+The original trajectory records the first submission. This section and the updated transcripts supersede its numerical claims.
+
+1. Reproduced loss of the $10^{-24}$ term in every static Gramian diagonal. Compared leading bits, used signed downward alignment, and checked exact fractions for both endpoints. Also rounded float conversions outwards, covered the represented midpoint in the sine enclosure, and bounded the Mie tail by a geometric majorant. All five stages passed. The new maximum edge and cell ratios are about 0.282149 and 0.246243.
+2. Continued open and closed channels on their respective sheets away from thresholds. Five complex updates gave $k=2.291472205021-0.000123798757i$. Rebuilding the two operators separately yielded boundary dispersion $1.69108\times10^{-5}$. The pole uses the wavenumber quality factor. Linear examples label the squared-frequency statistic separately.
+3. Used the self-adjoint matrix in (2.11), two independent source blocks, and the same linear cell observations on the modes and the landscape. Held radiation fixed across the five probes as required by (3.7). The sample trace maximum gives rank correlation 0.9222 and mean contrast 6.570. Independent direct solves gave maximum axis and summed ratios 0.282236 and 0.133594. These finite checks do not certify a randomized bound.
+4. Initial investigation and computation used Gemini 4 Neon with Antigravity. The review revision used OpenAI Codex for code changes, derivations, checks and documentation. The original trace remains unchanged.

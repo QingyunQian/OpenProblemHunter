@@ -1,72 +1,114 @@
 ==============================================================================
 PC-001963 FULL-WAVE 3D FINITE-GRAIN DENSE DIELECTRIC SLAB BENCHMARK SUITE
 ==============================================================================
+  [PASS] Outgoing and evanescent sheets, threshold guards
 
 ==============================================================================
 BENCHMARK 1: Finite 4x4x4 High-Index Grain (n=3, eps=9) — Pure Magnetic Dipole
 ==============================================================================
-  Pure Magnetic-Dipole mode: k = 1.7355, Q = 31.55, |p_E| = 1.19e-16, |m_H| = 1.0257e-01, |m_H|/|p_E| = 8.59e+14, ||G_eps E|| = 4.60e-14
-  Pure Quadrupole mode     : k = 2.3123, Q = 62.41 (both |p_E|, |m_H| < 1e-15!)
+  Pure Magnetic-Dipole mode: k = 1.7355, Q_z = 31.55, |p_E| = 2.10e-16, |m_H| = 1.0257e-01, |m_H|/|p_E| = 4.89e+14, ||G_eps E|| = 4.83e-14
+  Second mode with small dipole moments: k = 2.3123, Q_z = 62.41 (both moments < 1e-10)
   [PASS] Theorem 1 max ratio (midplane all cells x 3 pols) = 0.642150 <= 1.000000
-  [PASS] Midplane Spearman(Tr Lambda, |E|^2) = 0.9911, toroidal polarization alignment = 1.0000
+  [PASS] Midplane Spearman(Tr Lambda, |E|^2) = 0.9903, toroidal polarization alignment = 1.0000
 
 ==============================================================================
-BENCHMARK 2: Exact Nonlinear Rayleigh-Bloch DtN Open-Slab Multi-Grain Cluster
+BENCHMARK 2: Nonlinear Rayleigh-Bloch DtN on a discrete open slab
 ==============================================================================
-  [PASS] Self-consistent Rayleigh-Bloch DtN QNM: k = 2.29147 -0.00012i (Q = 4624.47, ||G_eps E|| = 4.77e-14)
-  [PASS] Real-probe residual delta_res = 0.000568 (|Im k^2| = 0.000568), boundary energy fraction = 5.6216e-04
+  [PASS] Complex DtN pole k = 2.291472205021 -0.000123798757i, Q_k = 9254.83, steps = 5
+  [PASS] ||W(k) E|| = 7.930e-14, ||G_eps E|| = 4.613e-14, boundary fraction = 5.621578e-04
+  [PASS] Eq. (3.5) at Re k: residual = 5.679804899e-04, bulk = 5.673628210e-04, boundary dispersion = 1.691079670e-05, decomposition error = 3.611e-15
 
 ==============================================================================
 BENCHMARK 3: 12x12x14 Dense Granular Open Slab (n=3, rho=0.443, 6,336 DOFs)
 ==============================================================================
-  Slab 12x12x14 (nE=6336, fill=0.443): 12 QNMs in 1.18s (max ||G_eps E|| = 1.01e-13)
-    mode  0: k=1.9358, Q= 38.40, IPR*nE=  9.0
-    mode  2: k=1.8907, Q= 21.69, IPR*nE=  5.0
-    mode  1: k=1.9265, Q= 20.23, IPR*nE=  5.7
-    mode  6: k=1.9604, Q= 18.26, IPR*nE=  4.9
-    mode  3: k=1.9365, Q= 14.28, IPR*nE=  4.3
-  [PASS] Single-frequency (LU 5.69s): Theorem 1 exact max ratio = 0.659979 <= 1.000000
-  [PASS] Cell-level Spearman: 3-solve Herm = 0.7160, 48-solve Hutch Lambda = 0.8780
-  [PASS] Top-20% basins capture 61.3% energy; bottom-50% barriers hold 13.0% (contrast = 11.8x)
-  [PASS] Modal-core polarization alignment |p1^dag e_mode| = 0.9799 (isotropic random = 0.500)
-  [PASS] Eigenvalue-free 5-freq window (27.67s, ZERO eigenfields): cell Spearman = 0.8336, contrast = 5.3x
+  Slab 12x12x14 (nE=6336, fill=0.443): 12 QNMs in 10.83s (max ||G_eps E|| = 9.89e-14)
+    mode  0: k=1.9358, Q_z= 38.40, IPR*nE=  9.0
+    mode  2: k=1.8907, Q_z= 21.69, IPR*nE=  5.0
+    mode  1: k=1.9265, Q_z= 20.23, IPR*nE=  5.7
+    mode  6: k=1.9604, Q_z= 18.26, IPR*nE=  4.9
+    mode  3: k=1.9365, Q_z= 14.28, IPR*nE=  4.3
+  [PASS] Single-frequency (LU 39.74s): Theorem 1 direct max ratio = 0.659979 <= 1.000000
+  Cell-level Spearman: 3-solve Herm = 0.6796, 48-solve Hutch Lambda = 0.8795
+  Top-20% basins capture 61.4% of cell intensity, bottom-50% barriers hold 12.9% (contrast = 11.9x)
+  Modal-core polarization alignment |p1^dag e_mode| = 0.9747
+  Five-probe max Tr(Lambda_hat_48) (193.36s): Spearman = 0.9222, contrast = 6.570x
+  [PASS] Eq. (3.7), direct solves at 5 cells, 5 modes: polarization ratio = 0.282236, trace ratio = 0.133594
 
 ==============================================================================
-ALL 3 FULL-WAVE 3D BENCHMARKS PASSED WITH ZERO ERRORS IN 38.17s!
+All three floating-point benchmarks completed in 276.21s
 ==============================================================================
 
 JSON SUMMARY:
 {
   "benchmark_1_md": {
-    "k_md": 1.735482858215543,
-    "Q_md": 31.549905462381403,
-    "pE_norm": 1.1945523745327475e-16,
-    "mH_norm": 0.10257422546198833,
-    "Q_quad": 62.40901948543389,
-    "thm1_max_ratio": 0.6421503227721899,
-    "spearman": 0.9911283589300887,
-    "pol_alignment": 0.9999961929500959
+    "k_md": 1.7354828582155424,
+    "Q_z_md": 31.54990546238048,
+    "pE_norm": 2.097490944199935e-16,
+    "mH_norm": 0.10257422546198836,
+    "Q_z_second": 62.40901948543035,
+    "thm1_max_ratio": 0.6421503226896801,
+    "spearman": 0.9902814822247035,
+    "pol_alignment": 0.9999982994517563
   },
   "benchmark_2_dtn": {
-    "k_re": 2.291472199684511,
-    "k_im": -0.00012387750551616343,
-    "Q": 4624.471939921077,
-    "delta_res": 0.0005677237203206462,
-    "boundary_energy_frac": 0.000562157539266715
+    "k_re": 2.29147220502078,
+    "k_im": -0.00012379875686522934,
+    "Q_k": 9254.82720119451,
+    "iterations": 5,
+    "last_step": 5.575010075247967e-14,
+    "pole_residual": 7.929767120667134e-14,
+    "divergence": 4.6128248803512584e-14,
+    "delta_res": 0.0005679804899403434,
+    "bulk_norm": 0.0005673628209525988,
+    "boundary_dispersion": 1.6910796700980055e-05,
+    "decomposition_error": 3.610652142759324e-15,
+    "boundary_energy_frac": 0.0005621578461116218
   },
   "benchmark_3_dense_slab": {
     "nE": 6336,
     "fill": 0.44328703703703703,
-    "top_Q": 38.401260213340095,
-    "thm1_max_ratio": 0.6599788990039148,
-    "spearman_herm_cell": 0.7160195733172207,
-    "spearman_hutch_cell": 0.8779614884025778,
-    "top20_energy_frac": 0.6131324236956716,
-    "bot50_energy_frac": 0.1301703223787597,
-    "contrast_single": 11.75226213053156,
-    "core_pol_alignment": 0.9798754003338145,
-    "spearman_window_cell": 0.83363013551772,
-    "contrast_window": 5.265918467957905
+    "top_Q_z": 38.4012602133402,
+    "thm1_max_ratio": 0.6599788990039738,
+    "spearman_herm_cell": 0.6795671464066717,
+    "spearman_hutch_cell": 0.8794720373106509,
+    "top20_energy_frac": 0.6140505785747569,
+    "bot50_energy_frac": 0.12927558367565378,
+    "contrast_single": 11.851322179534256,
+    "core_pol_alignment": 0.9747026799071599,
+    "spearman_window_cell": 0.9221712688982827,
+    "contrast_window": 6.569984233272771,
+    "window_grid_k2": [
+      3.5,
+      3.6,
+      3.7,
+      3.8,
+      3.9
+    ],
+    "window_samples_per_probe": 48,
+    "window_modes_k2": [
+      [
+        3.747446072011362,
+        -0.04879326942907902
+      ],
+      [
+        3.574715803430755,
+        -0.08240582638803197
+      ],
+      [
+        3.7112425337635875,
+        -0.09173725592424739
+      ],
+      [
+        3.84329093764142,
+        -0.10522840584385605
+      ],
+      [
+        3.7499986319958585,
+        -0.13127575466110403
+      ]
+    ],
+    "window_direct_polarization_ratio": 0.28223580574953383,
+    "window_direct_trace_ratio": 0.13359380233087437
   },
-  "elapsed_seconds": 38.17
+  "elapsed_seconds": 276.21
 }
