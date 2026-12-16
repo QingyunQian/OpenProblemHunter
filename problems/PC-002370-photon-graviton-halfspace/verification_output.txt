@@ -18,7 +18,7 @@ STAGE 2: DD-Strip Graviton Decomposition & Nonlocal Weyl Formula (First-Principl
 ==============================================================================
   [PASS] Algebraic TT decoupling: (p1 p1) P_D (p2 p2) = 4.000000000000, (p1 p1) P_N (p2 p2) = 0.00e+00
   [PASS] TE+TE | G_D=+0.418366 (ref=+0.418368), G_N0=+1.23e-13 | B_D=+0.236734 (ref=+0.236735), B_N0=+4.06e-13 | B2_t=+0.047322 (ref=+0.047322)
-  [PASS] TM+TE | G_D=+0.188376 (ref=+0.188377), G_N0=+1.23e-13 | B_D=+0.000000 (ref=+0.000000), B_N0=+9.67e-23 | B2_t=+0.037042 (ref=+0.037042)
+  [PASS] TM+TE | G_D=+0.188376 (ref=+0.188377), G_N0=+1.23e-13 | B_D=+0.000000 (ref=+0.000000), B_N0=+8.82e-23 | B2_t=+0.037042 (ref=+0.037042)
 
 ==============================================================================
 STAGE 3: Meromorphic Crossing-Symmetric Polarization Basis (160-bit IV)
@@ -35,10 +35,10 @@ STAGE 4: Exact Rational Bernstein Certificates for R^2 and R^4 Transfer PSD
 ==============================================================================
 STAGE 5: Complete All-ell, All-s >= Lambda^2 Polarization PSD Proof (160-bit IV)
 ==============================================================================
-  [PASS] Factor B: (1-q/qm)^2               | Tail x>=16 certified across 61 adaptive (z,mu) cells (max Mc=4.75, Mr=23.20, Ma=69.63, Mb=59.15, min margin=+2.607)
-  [PASS] Factor B: (1-q/qm)^2               | Compact box [0,16]x[0,1]x[0,0.32] certified (1994 boxes, min scaled det lb=+8.769e-02)
-  [PASS] Factor A0: (1-q/qm)^2/(1-tau*q^2)  | Tail x>=24 certified across 127 adaptive (z,mu) cells (max Mc=10.86, Mr=43.52, Ma=86.96, Mb=73.87, min margin=+6.284)
-  [PASS] Factor A0: (1-q/qm)^2/(1-tau*q^2)  | Compact box [0,24]x[0,1]x[0,0.32] certified (6351 boxes, min scaled det lb=+1.974e-02)
+  [PASS] Factor B: (1-q/qm)^2               | Tail x>=16 certified across 65 adaptive (z,mu) cells (max Mc=4.75, Mr=23.20, Ma=69.63, Mb=59.15, min margin=+2.607)
+  [PASS] Factor B: (1-q/qm)^2               | Compact box [0,16]x[0,1]x[0,0.32] certified (2194 boxes, min scaled det lb=+7.743e-03)
+  [PASS] Factor A0: (1-q/qm)^2/(1-tau*q^2)  | Tail x>=24 certified across 166 adaptive (z,mu) cells (max Mc=10.66, Mr=38.24, Ma=77.54, Mb=69.05, min margin=+14.141)
+  [PASS] Factor A0: (1-q/qm)^2/(1-tau*q^2)  | Compact box [0,24]x[0,1]x[0,0.32] certified (8397 boxes, min scaled det lb=+3.628e-04)
   [PASS] Unnormalized 16x16 dyonic TM{0,2}xTE{1,3} Y0=44.5 (kappa=4.0): Hermitian + strictly PD by Cholesky across s in {1,4,25}, l in {0,1,2,5}
   [PASS] Unnormalized 16x16 dyonic TM{1,3}xTE{1,3} Y0=58.0 (kappa=4.0): Hermitian + strictly PD by Cholesky across s in {1,4,25}, l in {0,1,2,5}
 
@@ -67,7 +67,7 @@ STAGE 6: 160-Bit Interval Certification of All Optimized EFT Allowances
   [PASS] Pure F^4 alpha_1 (E+M avg TE{1,3}) | Y0=28.5 (pc=0.778, wf=9.36e-07) | c_alpha1 in [2.18654, 2.20491] (4*alpha1 >= -8.8196)
 
 ==============================================================================
-ALL 6 VERIFICATION STAGES PASSED WITH ZERO ERRORS IN 226.41s!
+ALL 6 VERIFICATION STAGES PASSED WITH ZERO ERRORS IN 358.79s!
 ==============================================================================
 
 JSON SUMMARY:
@@ -228,5 +228,5 @@ JSON SUMMARY:
     "c_a1_lo": 2.1865399640021845,
     "c_a1_hi": 2.204906670441528
   },
-  "elapsed_seconds": 226.41
+  "elapsed_seconds": 358.79
 }
