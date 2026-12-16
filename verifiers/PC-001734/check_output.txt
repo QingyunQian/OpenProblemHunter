@@ -1,0 +1,69 @@
+$ python3 -I verify.py --self-test
+7 more grid sizes passed
+{'valid': True, 'k': 72, 'max_weight': 4, 'max_degree': 2, 'chi': [12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12, 12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12], 'prepaid': [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 'net_demand': 864, 'layer_budget': 144, 'exact_depth_lower': 6, 'depth': 5, 'half_diamond_lower': [127, 128]}
+{'valid': True, 'k': 72, 'max_weight': 4, 'max_degree': 2, 'chi': [12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12, 12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12], 'prepaid': [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 'net_demand': 864, 'layer_budget': 186, 'exact_depth_lower': 5, 'depth': 4, 'half_diamond_lower': [63, 64]}
+{'valid': True, 'k': 72, 'max_weight': 4, 'max_degree': 2, 'chi': [12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12, 12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12], 'prepaid': [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 'net_demand': 842, 'layer_budget': 144, 'exact_depth_lower': 6, 'depth': 5, 'half_diamond_lower': [63, 64]}
+{'valid': True, 'k': 72, 'max_weight': 4, 'max_degree': 2, 'chi': [12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12, 12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12], 'prepaid': [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 'net_demand': 864, 'layer_budget': 72, 'exact_depth_lower': 12, 'depth': 11, 'half_diamond_lower': [15, 16]}
+{'valid': True, 'k': 72, 'max_weight': 4, 'max_degree': 4, 'chi': [12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12, 12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12], 'prepaid': [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 'net_demand': 864, 'layer_budget': 144, 'exact_depth_lower': 6, 'depth': 5, 'half_diamond_lower': [127, 128]}
+reject 1 insufficient deficit
+reject 2 insufficient deficit
+reject 3 insufficient deficit
+reject 4 underpriced link
+reject 5 underpriced link
+reject 6 repeated link
+reject 7 integer out of range
+reject 8 unsorted or repeated sites
+reject 9 check outside data
+reject 10 failure numerator
+reject 11 anticommuting
+reject 12 integer out of range
+reject 13 fields
+rejections 13
+exit 0
+
+$ python3 -IO verify.py --self-test
+7 more grid sizes passed
+{'valid': True, 'k': 72, 'max_weight': 4, 'max_degree': 2, 'chi': [12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12, 12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12], 'prepaid': [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 'net_demand': 864, 'layer_budget': 144, 'exact_depth_lower': 6, 'depth': 5, 'half_diamond_lower': [127, 128]}
+{'valid': True, 'k': 72, 'max_weight': 4, 'max_degree': 2, 'chi': [12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12, 12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12], 'prepaid': [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 'net_demand': 864, 'layer_budget': 186, 'exact_depth_lower': 5, 'depth': 4, 'half_diamond_lower': [63, 64]}
+{'valid': True, 'k': 72, 'max_weight': 4, 'max_degree': 2, 'chi': [12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12, 12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12], 'prepaid': [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 'net_demand': 842, 'layer_budget': 144, 'exact_depth_lower': 6, 'depth': 5, 'half_diamond_lower': [63, 64]}
+{'valid': True, 'k': 72, 'max_weight': 4, 'max_degree': 2, 'chi': [12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12, 12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12], 'prepaid': [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 'net_demand': 864, 'layer_budget': 72, 'exact_depth_lower': 12, 'depth': 11, 'half_diamond_lower': [15, 16]}
+{'valid': True, 'k': 72, 'max_weight': 4, 'max_degree': 4, 'chi': [12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12, 12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12], 'prepaid': [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 'net_demand': 864, 'layer_budget': 144, 'exact_depth_lower': 6, 'depth': 5, 'half_diamond_lower': [127, 128]}
+reject 1 insufficient deficit
+reject 2 insufficient deficit
+reject 3 insufficient deficit
+reject 4 underpriced link
+reject 5 underpriced link
+reject 6 repeated link
+reject 7 integer out of range
+reject 8 unsorted or repeated sites
+reject 9 check outside data
+reject 10 failure numerator
+reject 11 anticommuting
+reject 12 integer out of range
+reject 13 fields
+rejections 13
+exit 0
+
+$ python3 -I verify.py --example
+(stdout saved as example.json)
+exit 0
+
+$ python3 -I verify.py example.json
+{"valid": true, "k": 72, "max_weight": 4, "max_degree": 2, "chi": [12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12, 12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12], "prepaid": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "net_demand": 864, "layer_budget": 144, "exact_depth_lower": 6, "depth": 5, "half_diamond_lower": [127, 128]}
+exit 0
+
+$ python3 -IO verify.py example.json
+{"valid": true, "k": 72, "max_weight": 4, "max_degree": 2, "chi": [12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12, 12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12], "prepaid": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "net_demand": 864, "layer_budget": 144, "exact_depth_lower": 6, "depth": 5, "half_diamond_lower": [127, 128]}
+exit 0
+
+$ python3 -IO verify.py reject-empty.json
+{"valid": false, "reason": "fields"}
+exit 1
+
+$ python3 -IO verify.py reject-invalid.json
+{"valid": false, "reason": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"}
+exit 1
+
+$ python3 -IO verify.py reject-extra.json
+{"valid": false, "reason": "fields"}
+exit 1

@@ -1,0 +1,55 @@
+2026-12-16 UTC | PC-1734 | Selected public development and test events
+12:08:32 Read PC-1734 in data/commons_founding.json. Expert verification.
+12:08:40 GitHub search in OpenRSI-Foundation/physics-commons for "PC-1734".
+Read #372 and consulted abstracts arXiv:2210.15844 and arXiv:2404.17676.
+2026-12-16T12:12:27Z
+$ python3 -I verify.py --self-test
+{'valid': True, 'k': 72, 'max_weight': 4, 'max_degree': 2, 'chi': [12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12, 12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12], 'prepaid': [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 'net_demand': 864, 'layer_budget': 144, 'min_exact_depth': 6, 'depth': 5, 'half_diamond_lower': [127, 128]}
+{'valid': True, 'k': 72, 'max_weight': 4, 'max_degree': 2, 'chi': [12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12, 12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12], 'prepaid': [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 'net_demand': 864, 'layer_budget': 186, 'min_exact_depth': 5, 'depth': 4, 'half_diamond_lower': [63, 64]}
+{'valid': True, 'k': 72, 'max_weight': 4, 'max_degree': 2, 'chi': [12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12, 12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12], 'prepaid': [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 'net_demand': 842, 'layer_budget': 144, 'min_exact_depth': 6, 'depth': 5, 'half_diamond_lower': [63, 64]}
+{'valid': True, 'k': 72, 'max_weight': 4, 'max_degree': 2, 'chi': [12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12, 12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12], 'prepaid': [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 'net_demand': 864, 'layer_budget': 72, 'min_exact_depth': 12, 'depth': 11, 'half_diamond_lower': [15, 16]}
+{'valid': True, 'k': 72, 'max_weight': 4, 'max_degree': 4, 'chi': [12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12, 12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12], 'prepaid': [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 'net_demand': 864, 'layer_budget': 144, 'min_exact_depth': 6, 'depth': 5, 'half_diamond_lower': [127, 128]}
+reject 1 insufficient deficit
+reject 2 insufficient deficit
+reject 3 insufficient deficit
+reject 4 underpriced link
+reject 5 underpriced link
+reject 6 repeated link
+reject 7 integer out of range
+reject 8 unsorted or repeated sites
+reject 9 check outside data
+reject 10 failure numerator
+reject 11 anticommuting
+reject 12 integer out of range
+reject 13 fields
+rejections 13
+exit 0
+$ python3 -I verify.py --example > certificate.json && python3 -IO verify.py certificate.json
+{"valid": true, "k": 72, "max_weight": 4, "max_degree": 2, "chi": [12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12, 12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12], "prepaid": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "net_demand": 864, "layer_budget": 144, "min_exact_depth": 6, "depth": 5, "half_diamond_lower": [127, 128]}
+exit 0
+2026-12-16T12:13:01Z
+$ python3 -I verify.py --self-test
+7 more grid sizes passed
+{'valid': True, 'k': 72, 'max_weight': 4, 'max_degree': 2, 'chi': [12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12, 12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12], 'prepaid': [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 'net_demand': 864, 'layer_budget': 144, 'exact_depth_lower': 6, 'depth': 5, 'half_diamond_lower': [127, 128]}
+{'valid': True, 'k': 72, 'max_weight': 4, 'max_degree': 2, 'chi': [12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12, 12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12], 'prepaid': [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 'net_demand': 864, 'layer_budget': 186, 'exact_depth_lower': 5, 'depth': 4, 'half_diamond_lower': [63, 64]}
+{'valid': True, 'k': 72, 'max_weight': 4, 'max_degree': 2, 'chi': [12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12, 12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12], 'prepaid': [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 'net_demand': 842, 'layer_budget': 144, 'exact_depth_lower': 6, 'depth': 5, 'half_diamond_lower': [63, 64]}
+{'valid': True, 'k': 72, 'max_weight': 4, 'max_degree': 2, 'chi': [12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12, 12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12], 'prepaid': [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 'net_demand': 864, 'layer_budget': 72, 'exact_depth_lower': 12, 'depth': 11, 'half_diamond_lower': [15, 16]}
+{'valid': True, 'k': 72, 'max_weight': 4, 'max_degree': 4, 'chi': [12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12, 12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12], 'prepaid': [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 'net_demand': 864, 'layer_budget': 144, 'exact_depth_lower': 6, 'depth': 5, 'half_diamond_lower': [127, 128]}
+reject 1 insufficient deficit
+reject 2 insufficient deficit
+reject 3 insufficient deficit
+reject 4 underpriced link
+reject 5 underpriced link
+reject 6 repeated link
+reject 7 integer out of range
+reject 8 unsorted or repeated sites
+reject 9 check outside data
+reject 10 failure numerator
+reject 11 anticommuting
+reject 12 integer out of range
+reject 13 fields
+rejections 13
+exit 0
+$ python3 -I verify.py --example > certificate.json && python3 -IO verify.py certificate.json
+{"valid": true, "k": 72, "max_weight": 4, "max_degree": 2, "chi": [12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12, 12, 24, 36, 48, 60, 72, 60, 48, 36, 24, 12], "prepaid": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "net_demand": 864, "layer_budget": 144, "exact_depth_lower": 6, "depth": 5, "half_diamond_lower": [127, 128]}
+exit 0
