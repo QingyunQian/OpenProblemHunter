@@ -1,0 +1,3 @@
+H_X total 984 Counter({21: 615, 20: 369})
+small Counter({('excluded', 24): 51, ('excluded', 23): 6})
+mid Counter({('stabilizer', 21): 120, ('stabilizer', 20): 72})
