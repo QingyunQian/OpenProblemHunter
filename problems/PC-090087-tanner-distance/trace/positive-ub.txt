@@ -1,0 +1,2 @@
+U144 shift audit passed: 1,179,648 (16*512*144) bit checks OK.
+Positive control XR free-4 orbit F_rep=402: weight<=36 logicals=0, weight==37 hits=4

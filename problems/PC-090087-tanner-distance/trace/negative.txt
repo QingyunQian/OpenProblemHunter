@@ -1,0 +1,11 @@
+early: validated 14 summary rows; affine assignments={'X': 145, 'Z': 143}
+early: 126 malformed transcript variants rejected
+eight: validated 4 summary rows; affine assignments={'X': 534409476, 'Z': 1564553296}
+eight: 36 malformed transcript variants rejected
+nine: validated 4 summary rows; affine assignments={'X': 4102189361, 'Z': 12531315617}
+nine: 36 malformed transcript variants rejected
+ten: validated 4 summary rows; affine assignments={'X': 17292808914, 'Z': 54299825672}
+ten: 36 malformed transcript variants rejected
+high: validated 8 summary rows; affine assignments={'X': 2622763996, 'Z': 8174191652}
+high: 72 malformed transcript variants rejected
+Total negative variants rejected: 306

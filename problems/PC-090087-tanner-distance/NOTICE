@@ -1,0 +1,19 @@
+PC-90087 offline computational proof
+
+This software adapts the simultaneous graph automorphism construction,
+binary elimination, quotient logical tests, and degree/orbit coverage
+audits from Qingyun Qian (@QingyunQian), PC-90083, PC-90084, PC-90085,
+and PC-90086, Apache-2.0:
+https://github.com/QingyunQian/OpenProblemHunter/tree/629ce01a68583dbe2ee45d658785be8a78e8b761/problems/PC-090086-tanner-distance
+
+Changes in this package include the 16-element cyclic parametrization of
+TN_576_2_26to37, two logical quotient tests, full 144-bit target syndromes
+(`struct U` with three 64-bit words), degree schedules through budget 36 and
+12 occupied vertices per side, lossless fingerprint-sharded meet-in-the-middle
+tables at sizes 8-12, and a dedicated U144 positive control + UBSan audit.
+Code is provided under Apache-2.0. Original proof text and logs are provided
+under CC BY 4.0.
+
+The Tanner matrix parameters and GH-146 weight-37 X-logical witness come from
+guluchen/DistQLDPC release fae495bce77d6fff2cbb308aaca0676b45c8e98e, and
+remain under their upstream terms.
