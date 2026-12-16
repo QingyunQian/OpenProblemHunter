@@ -5,7 +5,8 @@ python3 verify.py --example > input.json then python3 verify.py input.json.
 
 Required keys A, b, r, polynomial, bracket. A is compact strictly triangular
 (17 rows of lengths 0,1,...,16), b has length 17, r is the claimed positive
-radius. Each entry of A,b and r is a scalar (integer or "p/q") or an array
+radius. Rational strings are limited to 4096 characters including the slash.
+Each entry of A,b and r is a scalar (integer or "p/q") or an array
 of up to D coefficients in ascending powers of the SAME real number alpha.
 The defining monic polynomial has degree D in 1..8 and coefficients in
 ascending order, including the leading 1. For rational inputs use [0,1]
@@ -23,6 +24,11 @@ wide initial bracket or 512 refinements without sign separation can prevent
 certification. Acceptance proves a lower bound C* >= r. It neither computes
 the pinned floating score nor claims a record or global upper bound.
 
+The comparison is with the exact rational reference 11256873/1000000
+from #290. It makes no assertion about the best possible radius.
+Run --reference or --algebraic to emit full 17-stage regression inputs.
+These and --self-test read lehn_290.json. Verification needs only this script.
+
 Problem formulation after Walter Lehn, Physics Commons #290.
 https://github.com/OpenRSI-Foundation/physics-commons/issues/290
 The control uses Ketcheson's SSPRK(10,4), with a split first stage.
@@ -31,7 +37,11 @@ https://www.davidketcheson.info/assets/papers/2008_explicit_ssp.pdf
 import json
 import re
 import sys
+from pathlib import Path
 from fractions import Fraction as Q
+
+
+BOUND = "11256873/1000000"
 
 
 def need(b, reason):
@@ -48,7 +58,7 @@ def rational(x):
     if type(x) is int:
         need(x.bit_length() <= 256, "integer too large")
     else:
-        need(type(x) is str and len(x) <= 160 and
+        need(type(x) is str and len(x) <= 4096 and
              re.fullmatch(r"-?[0-9]+(/[1-9][0-9]*)?", x), "expected rational")
     return Q(x)
 
@@ -191,7 +201,9 @@ def check(doc):
             v = sub(v,x)
         need(field.sign(v)>=0, f"row {i} exceeds unity")
         P.append(p)
+    comparison = {-1:"below", 0:"matches", 1:"exceeds"}[field.sign(sub(r,field.parse(BOUND)))]
     return {"valid":True,"order_equations":8,"ssp_inequalities":171,
+            "reference_radius":BOUND,"comparison":comparison,
             "radius_coefficients":[str(x) for x in r],
             "root_interval":[str(field.l),str(field.h)],"bisections":field.refinements}
 
@@ -209,7 +221,83 @@ def example():
             "polynomial":[-2,0,1],"bracket":[1,2]}
 
 
+def reference():
+    """Projected A,b data from Walter Lehn, Physics Commons #290 (see README)."""
+    with open(Path(__file__).with_name("lehn_290.json"), "rb") as f:
+        return json.load(f, object_pairs_hook=obj, parse_float=reject, parse_constant=reject)
+
+
+def quadratic_example():
+    """Perturb a live stage of the reference method over Q(sqrt(2))."""
+    d = reference()
+    A = [[Q(x) for x in row] for row in d["A"]]
+    b = list(map(Q, d["b"]))
+    c = [sum(row, Q(0)) for row in A]
+
+    def action(v):
+        return [sum((x*y for x,y in zip(row,v)), Q(0)) for row in A]
+
+    ac = action(c)
+    c2 = [x*x for x in c]
+    M = [[Q(1)]*17, c, c2, ac, [x**3 for x in c],
+         [x*y for x,y in zip(c,ac)], action(c2), action(ac)]
+
+    # c_16 changes by e*sqrt(2). The first abscissa is zero, so Ac, Ac^2
+    # and A^2c are unchanged. The two right sides are the constant and
+    # sqrt(2) coefficients of the change of the last order column.
+    e = Q(1,10**90)
+    t = c[16]
+    real = [0,0,2*e**2,0,6*t*e**2,0,0,0]
+    radical = [0,e,2*t*e,0,3*t*t*e+2*e**3,ac[16]*e,0,0]
+    adjusted = (2,4,6,8,10,12,14,15)
+    rows = [[row[j] for j in adjusted] + [-b[16]*x, -b[16]*y]
+            for row,x,y in zip(M,real,radical)]
+    for j in range(8):
+        pivot = next(i for i in range(j,8) if rows[i][j])
+        rows[j], rows[pivot] = rows[pivot], rows[j]
+        rows[j] = [x/rows[j][j] for x in rows[j]]
+        for i in range(8):
+            if i != j:
+                rows[i] = [x-rows[i][j]*y for x,y in zip(rows[i],rows[j])]
+    for j,row in zip(adjusted,rows):
+        d["b"][j] = [str(b[j]+row[-2]), str(row[-1])]
+    d["A"][16][0] = [str(A[16][0]), str(e)]
+    d.update(polynomial=[-2,0,1], bracket=[1,2], r=[BOUND,"1/100000000"])
+    return d
+
+
+def expect_failure(doc, reason):
+    try:
+        check(doc)
+    except ValueError as exc:
+        need(reason in str(exc), f"unexpected rejection: {exc}")
+        print("rejected",exc)
+    else:
+        raise AssertionError("invalid witness accepted")
+
+
 def test():
+    ref = reference()
+    sizes = [len(ref["b"][j]) for j in range(2,17,2)]
+    need(min(sizes)==1077 and max(sizes)==1798, "reference weights")
+    base = check(ref)
+    need(base["comparison"]=="matches", "reference comparison")
+    print("exact rational certificate from #290", base)
+    expect_failure(dict(ref,r="11256874/1000000"), "row 1 exceeds unity")
+    high = check(dict(ref,r="112568736/10000000"))
+    need(high["comparison"]=="exceeds", "strict rational comparison")
+    print("same tableau above rational reference", high)
+
+    q = quadratic_example()
+    result = check(q)
+    need(result["comparison"]=="exceeds", "quadratic comparison")
+    print("17 active stages over Q(sqrt(2))",result)
+    # Equation 3 contains b_16 * e^2 * alpha^2. A different minimal
+    # polynomial changes its exact remainder, even at this tiny scale.
+    expect_failure(dict(q,polynomial=[-3,0,1]), "order equation 3")
+    below = check(dict(q,r=[BOUND,"-1/100000000"]))
+    need(below["comparison"]=="below", "algebraic comparison")
+    print("below rational reference",below)
     x = example()
     print("algebraic split at radius 6",check(x))
     print("irrational radius",check(dict(x,r=[0,4])))
@@ -230,12 +318,13 @@ def test():
 
 def main():
     if len(sys.argv) != 2:
-        raise ValueError("usage: python3 verify.py FILE.json | --self-test | --example")
+        raise ValueError("usage: python3 verify.py FILE.json | --self-test | --example | --reference | --algebraic")
     arg = sys.argv[1]
     if arg == "--self-test":
         test()
-    elif arg == "--example":
-        print(json.dumps(example(), indent=2))
+    elif arg in ("--example", "--reference", "--algebraic"):
+        make = {"--example":example, "--reference":reference, "--algebraic":quadratic_example}
+        print(json.dumps(make[arg](), indent=2))
     else:
         with open(arg, "rb") as f:
             raw = f.read(1_048_577)
@@ -261,7 +350,7 @@ if __name__ == "__main__":
 #
 # Represent entries as polynomials in a shared real root. Check a monotone isolating bracket and reduce all eight order identities modulo its defining polynomial. Reconstruct all augmented SSP transition rows from strict triangularity. Verify 153 coefficient signs and 18 row slacks by rational interval evaluation with root bisection. Nonseparation never certifies a sign.
 #
-# The algebraic split passed at r=6 and r=4 sqrt(2). The program rejected a radius 10^-20 above 6, a second excessive irrational radius, an order residual of 10^-60, an altered internal coefficient, a nonbracketing interval, the opposite conjugate with negative transition and an unverified derivative sign.
+# Original submission. The algebraic split passed at r=6 and r=4 sqrt(2). The program rejected a radius 10^-20 above 6, a second excessive irrational radius, an order residual of 10^-60, an altered internal coefficient, a nonbracketing interval, the opposite conjugate with negative transition and an unverified derivative sign.
 #
 # Development log (selected dated public events, excluding personal data)
 #
@@ -294,3 +383,12 @@ if __name__ == "__main__":
 # rejected no sign change
 # rejected negative P[2,0]
 # rejected derivative sign unverified
+
+# Revision for review #1413 on 2026-12-16.
+# Reconstructed the exact weight projection from #290 at commit 7596edb9.
+# Original CLI rejected the projected weights (1077 to 1798 characters).
+# Raised the rational text limit to 4096. Compared the radius in the same
+# real field as the SSP inequalities and tested a quadratic final stage.
+# Replayed both normal and optimized standard-library self-tests.
+# 11256873/1000000 matches, 11256874/1000000 violates row 1.
+# Replacing alpha^2=2 by alpha^2=3 fails order equation 3.
