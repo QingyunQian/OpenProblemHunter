@@ -1,0 +1,81 @@
+2026-12-16 UTC | PC-1400 | Selected public development and test events
+12:08:32 Read PC-1400 in data/commons_founding.json. Expert verification.
+12:08:40 GitHub search in OpenRSI-Foundation/physics-commons for "PC-1400".
+No results. 12:08–12:09 Read https://arxiv.org/pdf/1209.5750 including Definition 1.
+2026-12-16T12:10:24Z
+$ python3 -I verify.py --self-test
+3 {'valid': True, 'k': 1, 'patch_ranks': [2, 0], 'gap_bits': 2, 'distance': [3, 3], 'distance_logical_supports': [[0, 1, 2], [0, 3, 6]], 'barrier': [2, 2], 'barrier_logical_supports': [[0, 1, 2], [0, 3, 6]]}
+4 {'valid': True, 'k': 1, 'patch_ranks': [3, 0], 'gap_bits': 3, 'distance': [4, 4], 'distance_logical_supports': [[0, 1, 2, 3], [0, 4, 8, 12]], 'barrier': [2, 2], 'barrier_logical_supports': [[0, 1, 2, 3], [0, 4, 8, 12]]}
+5 {'valid': True, 'k': 1, 'patch_ranks': [4, 0], 'gap_bits': 4, 'distance': [5, 5], 'distance_logical_supports': [[0, 1, 2, 3, 4], [0, 5, 10, 15, 20]], 'barrier': [2, 2], 'barrier_logical_supports': [[0, 1, 2, 3, 4], [0, 5, 10, 15, 20]]}
+6 {'valid': True, 'k': 1, 'patch_ranks': [5, 0], 'gap_bits': 5, 'distance': [6, 6], 'distance_logical_supports': [[0, 1, 2, 3, 4, 5], [0, 6, 12, 18, 24, 30]], 'barrier': [2, 2], 'barrier_logical_supports': [[0, 1, 2, 3, 4, 5], [0, 6, 12, 18, 24, 30]]}
+reject 1 local kernel witness
+reject 2 anticommuting checks
+reject 3 local kernel witness
+reject 4 local kernel witness
+reject 5 distance
+reject 6 distance
+reject 7 barrier
+reject 8 barrier
+reject 9 interaction range
+reject 10 integer out of range
+reject 11 duplicate check
+reject 12 support
+reject 13 integer out of range
+reject 14 fields
+rejections 14
+exit 0
+$ python3 -I verify.py --example > certificate.json && python3 -IO verify.py certificate.json
+{"valid": true, "k": 1, "patch_ranks": [4, 0], "gap_bits": 4, "distance": [5, 5], "distance_logical_supports": [[0, 1, 2, 3, 4], [0, 5, 10, 15, 20]], "barrier": [2, 2], "barrier_logical_supports": [[0, 1, 2, 3, 4], [0, 5, 10, 15, 20]]}
+exit 0
+2026-12-16T12:10:41Z
+$ python3 -I verify.py --self-test
+rotated {'valid': True, 'k': 1, 'patch_ranks': [1, 0], 'gap_bits': 1, 'distance': [5, 5], 'distance_logical_supports': [[0, 5, 10, 15, 20], [0, 1, 2, 3, 4]], 'barrier': [1, 1], 'barrier_logical_supports': [[0, 5, 10, 15, 20], [0, 1, 2, 3, 4]]}
+3 {'valid': True, 'k': 1, 'patch_ranks': [2, 0], 'gap_bits': 2, 'distance': [3, 3], 'distance_logical_supports': [[0, 1, 2], [0, 3, 6]], 'barrier': [2, 2], 'barrier_logical_supports': [[0, 1, 2], [0, 3, 6]]}
+4 {'valid': True, 'k': 1, 'patch_ranks': [3, 0], 'gap_bits': 3, 'distance': [4, 4], 'distance_logical_supports': [[0, 1, 2, 3], [0, 4, 8, 12]], 'barrier': [2, 2], 'barrier_logical_supports': [[0, 1, 2, 3], [0, 4, 8, 12]]}
+5 {'valid': True, 'k': 1, 'patch_ranks': [4, 0], 'gap_bits': 4, 'distance': [5, 5], 'distance_logical_supports': [[0, 1, 2, 3, 4], [0, 5, 10, 15, 20]], 'barrier': [2, 2], 'barrier_logical_supports': [[0, 1, 2, 3, 4], [0, 5, 10, 15, 20]]}
+6 {'valid': True, 'k': 1, 'patch_ranks': [5, 0], 'gap_bits': 5, 'distance': [6, 6], 'distance_logical_supports': [[0, 1, 2, 3, 4, 5], [0, 6, 12, 18, 24, 30]], 'barrier': [2, 2], 'barrier_logical_supports': [[0, 1, 2, 3, 4, 5], [0, 6, 12, 18, 24, 30]]}
+reject 1 local kernel witness
+reject 2 anticommuting checks
+reject 3 local kernel witness
+reject 4 local kernel witness
+reject 5 distance
+reject 6 distance
+reject 7 barrier
+reject 8 barrier
+reject 9 interaction range
+reject 10 integer out of range
+reject 11 duplicate check
+reject 12 support
+reject 13 integer out of range
+reject 14 fields
+rejections 14
+exit 0
+$ python3 -I verify.py --example > certificate.json && python3 -IO verify.py certificate.json
+{"valid": true, "k": 1, "patch_ranks": [1, 0], "gap_bits": 1, "distance": [5, 5], "distance_logical_supports": [[0, 5, 10, 15, 20], [0, 1, 2, 3, 4]], "barrier": [1, 1], "barrier_logical_supports": [[0, 5, 10, 15, 20], [0, 1, 2, 3, 4]]}
+exit 0
+2026-12-16T12:10:54Z
+$ python3 -I verify.py --self-test
+rotated {'valid': True, 'k': 1, 'patch_ranks': [1, 0], 'gap_bits': 1, 'distance': [5, 5], 'distance_logical_supports': [[0, 5, 10, 15, 20], [0, 1, 2, 3, 4]], 'barrier': [1, 1], 'barrier_logical_supports': [[0, 5, 10, 15, 20], [0, 1, 2, 3, 4]]}
+3 {'valid': True, 'k': 1, 'patch_ranks': [2, 0], 'gap_bits': 2, 'distance': [3, 3], 'distance_logical_supports': [[0, 1, 2], [0, 3, 6]], 'barrier': [2, 2], 'barrier_logical_supports': [[0, 1, 2], [0, 3, 6]]}
+4 {'valid': True, 'k': 1, 'patch_ranks': [3, 0], 'gap_bits': 3, 'distance': [4, 4], 'distance_logical_supports': [[0, 1, 2, 3], [0, 4, 8, 12]], 'barrier': [2, 2], 'barrier_logical_supports': [[0, 1, 2, 3], [0, 4, 8, 12]]}
+5 {'valid': True, 'k': 1, 'patch_ranks': [4, 0], 'gap_bits': 4, 'distance': [5, 5], 'distance_logical_supports': [[0, 1, 2, 3, 4], [0, 5, 10, 15, 20]], 'barrier': [2, 2], 'barrier_logical_supports': [[0, 1, 2, 3, 4], [0, 5, 10, 15, 20]]}
+6 {'valid': True, 'k': 1, 'patch_ranks': [5, 0], 'gap_bits': 5, 'distance': [6, 6], 'distance_logical_supports': [[0, 1, 2, 3, 4, 5], [0, 6, 12, 18, 24, 30]], 'barrier': [2, 2], 'barrier_logical_supports': [[0, 1, 2, 3, 4, 5], [0, 6, 12, 18, 24, 30]]}
+reject 1 local kernel witness
+reject 2 anticommuting checks
+reject 3 local kernel witness
+reject 4 local kernel witness
+reject 5 distance
+reject 6 distance
+reject 7 barrier
+reject 8 barrier
+reject 9 interaction range
+reject 10 integer out of range
+reject 11 duplicate check
+reject 12 support
+reject 13 integer out of range
+reject 14 fields
+rejections 14
+exit 0
+$ python3 -I verify.py --example > certificate.json && python3 -IO verify.py certificate.json
+{"valid": true, "k": 1, "patch_ranks": [1, 0], "gap_bits": 1, "distance": [5, 5], "distance_logical_supports": [[0, 5, 10, 15, 20], [0, 1, 2, 3, 4]], "barrier": [1, 1], "barrier_logical_supports": [[0, 5, 10, 15, 20], [0, 1, 2, 3, 4]]}
+exit 0
