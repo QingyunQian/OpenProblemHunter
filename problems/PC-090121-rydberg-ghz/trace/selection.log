@@ -1,0 +1,3 @@
+warm1 tier1_ghz4_ideal K=24 T_old=7.943507091878 T_new=7.918095833289
+warm2 tier2_ghz6_blockade K=36 T_old=14.801481080826 T_new=14.574709131834
+warm3plus tier3_ghz8_robust K=64 T_old=32.704795620202 T_new=30.281418386228

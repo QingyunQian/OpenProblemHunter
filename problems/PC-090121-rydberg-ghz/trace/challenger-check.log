@@ -1,0 +1,8 @@
+=== rydberg-ghz-transfer-v1 Verification: challenger_submission.json ===
+Tier                     K          T   T_target        F_nom        F_rob   Status
+------------------------------------------------------------------------------------
+tier1_ghz4_ideal        24   7.961272      10.80   0.99991295   0.99991295     PASS
+tier2_ghz6_blockade     36  19.193994      19.20   0.99951699   0.99951699     PASS
+tier3_ghz8_robust       48  40.307885      41.60   0.99902004   0.99583935     PASS
+------------------------------------------------------------------------------------
+Overall T_sum = 67.463151 (T_target_sum = 71.60) | Result: PASS

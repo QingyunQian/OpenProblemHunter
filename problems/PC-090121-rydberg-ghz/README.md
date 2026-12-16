@@ -4,15 +4,17 @@ Qingyun Qian · The Hong Kong University of Science and Technology (Guangzhou) �
 
 [Pulse arrays](submission/submission.json) · [Benchmark verdict](check_output.txt) · [Independent replay](independent.txt) · [Method](method.md) · [Work log](log.md) · [Development record](trace/events.md)
 
-The unmodified [benchmark](https://github.com/radiatus-generis/rydberg-ghz-transfer/tree/f4895731b565c6f23c56ad9e67653943107b577e) from [Demetrio Belenky's #1229](https://github.com/OpenRSI-Foundation/physics-commons/issues/1229) accepts all three schedules with the duration targets enforced. In units of inverse maximum Rabi frequency the total falls from **67.463151 to 55.449784**, a reduction of 17.81% against the supplied challenger.
+The unmodified [benchmark](https://github.com/radiatus-generis/rydberg-ghz-transfer/tree/f4895731b565c6f23c56ad9e67653943107b577e) from [Demetrio Belenky’s #1229](https://github.com/OpenRSI-Foundation/physics-commons/issues/1229) accepts all three schedules with the duration targets enforced.
 
-| Atoms | Segments | Challenger time | New time | Nominal fidelity | Required nominal |
-|---|---:|---:|---:|---:|---:|
-| 4 | 24 | 7.961272 | 7.943507 | 0.99991663 | 0.9999 |
-| 6 | 36 | 19.193994 | 14.801481 | 0.99959093 | 0.9995 |
-| 8 | 48 | 40.307885 | 32.704796 | 0.99910418 | 0.9990 |
+The schedules take **7.918096, 14.574709 and 30.281418**, totaling **52.774223** in units of inverse maximum Rabi frequency. Each tier improves on the challenger and on my [previous schedules](https://github.com/QingyunQian/OpenProblemHunter/tree/701c16851fc9784e12e88fc13cc2b56f5cab2597/problems/PC-090121-rydberg-ghz). The total falls by 21.77% against the original 67.463151 and by 4.83% against my earlier 55.449784.
 
-At eight atoms the two endpoint fidelities at amplitude scales 0.98 and 1.02 are 0.995904145114 and 0.996471264573. Their mean **0.996187704843** clears 0.995. The robustness condition concerns that mean. No continuous uncertainty interval or optimality claim is made. These are constructive upper bounds on minimum times.
+| Atoms | Segments | Challenger time | Earlier time | Revised time | Nominal fidelity | Required nominal |
+|---|---:|---:|---:|---:|---:|---:|
+| 4 | 24 | 7.961272 | 7.943507 | 7.918096 | 0.99990237 | 0.9999 |
+| 6 | 36 | 19.193994 | 14.801481 | 14.574709 | 0.99951012 | 0.9995 |
+| 8 | 64 | 40.307885 | 32.704796 | 30.281418 | 0.99900948 | 0.9990 |
+
+At eight atoms, the independent full-space replay gives fidelities 0.995229729998 and 0.996203971446 at amplitude scales 0.98 and 1.02. Their mean **0.995716850722** clears the required 0.995. These schedules provide constructive upper bounds on minimum times. The two-point test does not certify a continuous error interval or hardware performance.
 
 ## Benchmark replay
 
@@ -26,7 +28,7 @@ python3 -m src.check --target /path/to/submission/submission.json
 python3 -m unittest discover -s tests -v
 ```
 
-The schedule file has SHA-256 `11229d745195accca687c200b4f64cf51f51bb2ca204cf47b79df318576a412c`.
+The schedule file has SHA-256 `dbbc6f345edef94ae0ca9c9196ae211330035f58024e5d84f928916f9cf68d44`.
 
 ## Independent replay
 
