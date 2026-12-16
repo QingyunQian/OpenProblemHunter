@@ -1,0 +1,5 @@
+Even-rung overlap recurrence through r=100 passed.
+Uniform constant for L >= 420 = 1/169064897760000000000
+Occupied-rung masks checked = 32752
+Directed local paths checked = 3600
+Holder exponents and window estimates passed.
