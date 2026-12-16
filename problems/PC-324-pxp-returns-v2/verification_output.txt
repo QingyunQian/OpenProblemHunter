@@ -1,0 +1,107 @@
+================================================================================
+  PART 1A: SHORT-TIME UNIVERSAL ANALYTICAL BOUND (t in (0, 0.40], ALL legal I)
+================================================================================
+Exact check: [h_-5, A2] == 0 ? True, [h_+5, A2] == 0 ? True, A2 trivial on sites 0,10 ? True,True
+EXACT INTEGER ||[H,[H,[H,Y_0]]]||_1 = ||A3||_inf = 48  (strictly >= ||C3||_2!)
+EXACT INTEGER ||A3^2||_1 = 1508 => EXACT ||C3||_2 <= 39 (vs numerical 31.17)
+EXACT RATIONAL Theorem 1A constants (s in (0, 1/5], t in (0, 2/5]):
+  alpha           = 87/50 = 1.740000
+  delta_net_coeff = 652/375 = 1.738667
+  eps_coeff       = 1/115 = 0.008696
+  K1              = 7473/2875 = 2.599304
+  K_tot (in s^2)  = 2213826459/826562500 = 2.678353
+  K_t   (in t^2)  = 2213826459/3306250000 = 0.669588
+  => For ALL legal I and ALL t in (0, 0.40]:
+     F_I(t) <= (1 - 0.6696 * t^2)^floor(L/11) <= exp(-0.6696 * t^2 * floor(L/11))
+  CLEAN CERTIFIED BOUND: F_I(t) <= (1 - 33/50 * t^2)^floor(L/11)  [i.e. 1 - 0.66*t^2]
+
+================================================================================
+  PART 1B: ADAPTIVE BRANCH-AND-BOUND UNIVERSAL BOUND (t in [0.40, 5.10], ALL I)
+================================================================================
+Auditing ALL 235 cells of Theorem 1B (t in [0.40, 5.10]) in exact Fraction arithmetic...
+ALL 235 CELLS PASSED 100% EXACT INTEGER SYLVESTER + EXACT FRACTION §4 AUDIT!
+Total certified leaves summed over 235 cells: r=6: 779927, r=7: 51054, r=8: 12349
+Global minimum certified delta across [0.40, 5.10]: 0.055003450
+Global bottleneck cell: m=250 (t in [5.00, 5.02], r=7, patch=10101010000101001010)
+  delta_cert = 0.055066573
+  Exact §4 optimal: r0=11, W=28, lam=11/200, val=0.997104824
+  Certified decrement 1 - val = 0.002895176
+  EXACT UNIFORM UNIVERSAL DECAY RATE (ALL arbitrary legal I, ALL t in [0.40, 5.10]):
+    gamma >= 0.0001035  (equivalently F_I(t) <= (0.997105)^floor(L/28))
+
+  CLEAN SINGLE-CORE-WIDTH UNIVERSAL BOUND (fixed r0=11, W=28 across ALL 235 cells):
+    max val = 0.997104824, min decrement = 0.002895176
+    => For EVERY L and EVERY blockade-allowed basis state I (NO periodicity!):
+       sup_{0.40 <= t <= 5.10} F_I(t) <= (1 - 0.00289)^floor(L/28) = (0.99711)^floor(L/28)
+       [effective per-site decay rate gamma = 0.0001035]
+
+================================================================================
+  PARTS 2 & 3: PERIODIC SEEDS (p <= 10, t in [2, 7]) + NON-NEEL SEPARATION
+================================================================================
+  [PASS] All 34 Tier-1 worst-case 27x28 integer matrices certified via Gershgorin.
+  [PASS] Neel k=15 worst-case 798x799 matrix (m=479) certified via exact integer Gershgorin (margin=2241126059491).
+  [PASS] Tier-2B M_opt mopt_00001.csv: merged 22 upgraded cells into '00001'.
+  [PASS] Tier-2B M_opt mopt_0010010.csv: merged 26 upgraded cells into '0001001'.
+  [PASS] Tier-2B M_opt mopt_001_w2_end.csv: merged 5 upgraded cells into '001'.
+  [PASS] Tier-2B M_opt mopt_100_w1.csv: merged 22 upgraded cells into '001'.
+  [PASS] Tier-2B M_opt mopt_100_w2.csv: merged 10 upgraded cells into '001'.
+
+------------------------------------------------------------------------------------------------
+ p |      Motif | worst m |  s_hi |  EXACT gamma | r0 |  W |  d |  exact val | vs 0.01401
+------------------------------------------------------------------------------------------------
+ 1 |          0 |     320 |  3.21 |    0.0220019 | 13 | 36 | 36 |   0.452907 | > 0.01401!
+ 2 |         01 |     239 |  2.40 |    0.0047214 | 10 | 37 | 38 |   0.835762 |       NEEL
+ 3 |        001 |     349 |  3.50 |    0.0124203 | 16 | 48 | 48 |   0.550916 |      below
+ 4 |       0001 |     287 |  2.88 |    0.0303044 | 13 | 36 | 36 |   0.335894 | > 0.01401!
+ 5 |      00001 |     256 |  2.57 |    0.0144617 | 12 | 34 | 35 |   0.602805 | > 0.01401!
+ 5 |      00101 |     277 |  2.78 |    0.0405918 | 15 | 40 | 40 |   0.197174 | > 0.01401!
+ 6 |     000001 |     349 |  3.50 |    0.0181916 | 13 | 36 | 36 |   0.519496 | > 0.01401!
+ 6 |     000101 |     349 |  3.50 |    0.0195658 | 13 | 36 | 36 |   0.494421 | > 0.01401!
+ 7 |    0000001 |     307 |  3.08 |    0.0330195 | 16 | 42 | 42 |   0.249869 | > 0.01401!
+ 7 |    0000101 |     262 |  2.63 |    0.0153186 | 12 | 34 | 35 |   0.584996 | > 0.01401!
+ 7 |    0001001 |     306 |  3.07 |    0.0151040 | 13 | 42 | 42 |   0.530271 | > 0.01401!
+ 7 |    0010101 |     263 |  2.64 |    0.0393564 | 12 | 34 | 35 |   0.252215 | > 0.01401!
+ 8 |   00000001 |     349 |  3.50 |    0.0347748 | 15 | 40 | 40 |   0.248828 | > 0.01401!
+ 8 |   00000101 |     349 |  3.50 |    0.0283658 | 15 | 40 | 40 |   0.321541 | > 0.01401!
+ 8 |   00001001 |     272 |  2.73 |    0.0284009 | 11 | 32 | 32 |   0.402995 | > 0.01401!
+ 8 |   00010101 |     249 |  2.50 |    0.0330009 | 11 | 32 | 32 |   0.347834 | > 0.01401!
+ 8 |   00100101 |     349 |  3.50 |    0.0473794 | 15 | 40 | 40 |   0.150292 | > 0.01401!
+ 9 |  000000001 |     318 |  3.19 |    0.0360259 | 13 | 36 | 36 |   0.273369 | > 0.01401!
+ 9 |  000000101 |     349 |  3.50 |    0.0492927 | 17 | 44 | 45 |   0.108808 | > 0.01401!
+ 9 |  000001001 |     324 |  3.25 |    0.0341239 | 13 | 36 | 36 |   0.292742 | > 0.01401!
+ 9 |  000010001 |     262 |  2.63 |    0.0332110 | 13 | 36 | 36 |   0.302524 | > 0.01401!
+ 9 |  000010101 |     258 |  2.59 |    0.0181966 | 13 | 36 | 36 |   0.519402 | > 0.01401!
+ 9 |  000100101 |     349 |  3.50 |    0.0508419 | 17 | 44 | 45 |   0.101481 | > 0.01401!
+ 9 |  001010101 |     256 |  2.57 |    0.0371956 | 13 | 36 | 36 |   0.262097 | > 0.01401!
+10 | 0000000001 |     349 |  3.50 |    0.0301080 | 15 | 40 | 40 |   0.299896 | > 0.01401!
+10 | 0000000101 |     264 |  2.65 |    0.0321106 | 15 | 40 | 40 |   0.276810 | > 0.01401!
+10 | 0000001001 |     294 |  2.95 |    0.0382705 | 15 | 40 | 40 |   0.216358 | > 0.01401!
+10 | 0000010001 |     349 |  3.50 |    0.0299356 | 15 | 40 | 40 |   0.301971 | > 0.01401!
+10 | 0000010101 |     349 |  3.50 |    0.0383158 | 15 | 40 | 40 |   0.215967 | > 0.01401!
+10 | 0000100101 |     270 |  2.71 |    0.0247847 | 15 | 40 | 40 |   0.371061 | > 0.01401!
+10 | 0001000101 |     299 |  3.00 |    0.0454761 | 15 | 40 | 40 |   0.162181 | > 0.01401!
+10 | 0001001001 |     328 |  3.29 |    0.0292774 | 15 | 40 | 40 |   0.310026 | > 0.01401!
+10 | 0001010101 |     250 |  2.51 |    0.0265162 | 15 | 40 | 40 |   0.346231 | > 0.01401!
+10 | 0010010101 |     198 |  1.99 |    0.0459286 | 15 | 40 | 40 |   0.159272 | > 0.01401!
+------------------------------------------------------------------------------------------------
+UNIFORM gamma (p <= 7):  0.0047214  (14.4x vs #1193, 248x vs #1187)
+UNIFORM gamma (p <= 10): 0.0047214  (14.4x vs #1193, 248x vs #1187)
+NON-NEEL > 0.01401: 10/11 for p<=7, 32/33 for p<=10; min non-Neel gamma = 0.0124203
+
+=== Checking single closed-form formulas valid for EVERY L >= 1 with p | L (100% EXACT RATIONAL) ===
+  p<= 7: (0.8358)^floor(L/48) [gamma=0.0037368] -> PASS (exact checked up to L=2400)
+  p<= 7: (0.6990)^floor(L/76) [gamma=0.0047119] -> PASS (trivial all-L dominance (D%d==0 or d<=D & val<=base))
+  p<= 7: (0.6985)^floor(L/76) [gamma=0.0047213] -> PASS (trivial all-L dominance (D%d==0 or d<=D & val<=base))
+  p<= 7: [EXACT RATIONAL PASS] F_I(t) <= min(1, 1.236642 * exp(-0.00472 * L)) <= min(1, 1.25 * exp(-0.00472 * L)) for ALL L >= 1 (p|L)!
+  p<=10: (0.8358)^floor(L/48) [gamma=0.0037368] -> PASS (exact checked up to L=2448)
+  p<=10: (0.6990)^floor(L/76) [gamma=0.0047119] -> PASS (trivial all-L dominance (D%d==0 or d<=D & val<=base))
+  p<=10: (0.6985)^floor(L/76) [gamma=0.0047213] -> PASS (trivial all-L dominance (D%d==0 or d<=D & val<=base))
+  p<=10: [EXACT RATIONAL PASS] F_I(t) <= min(1, 1.236642 * exp(-0.00472 * L)) <= min(1, 1.25 * exp(-0.00472 * L)) for ALL L >= 1 (p|L)!
+
+=== Theorem 3 Exact Rational Non-Neel Separation Audit (p <= 10) ===
+  [EXACT RATIONAL PASS] ALL 33/33 non-Neel (p<=10) on full t in [2, 7]:
+      gamma >= 0.0124203, F_I(t) <= min(1, 1.748748 * exp(-0.01242 * L)) for ALL L >= 1 (p|L)
+  [EXACT RATIONAL PASS] 32/33 non-Neel (every non-Neel orbit except Z3 '001') on full t in [2, 7]:
+      gamma >= 0.0144617 > 0.01401, F_I(t) <= min(1, 1.835506 * exp(-0.01446 * L)) for ALL L >= 1 (p|L)
+  [EXACT RATIONAL PASS] ALL 33/33 non-Neel (including Z3 '001') strictly exceed gamma > 0.01401
+      across the ENTIRE continuous window t in [2, 6.93] (zero gaps; coarse cutoff t=6.92, fine cutoff m=693 -> t=6.93)!
