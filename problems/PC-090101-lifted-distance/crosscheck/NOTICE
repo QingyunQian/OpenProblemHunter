@@ -1,0 +1,30 @@
+PC-90101 cross-check. This extension reuses the earlier code, adds joint side-count coverage, new local restrictions, connected search and replay scripts. The two supports come from the exact release at ce9891d2f43defabe7329c03f4ccc63f6882bbee.
+
+PC-90101 offline code, case 7.
+Qingyun Qian
+
+Adapted from PC-90105 and PC-90106 in QingyunQian/OpenProblemHunter,
+commit 76e0fe309a08119de7e3f858adec413ace664d7f. Changes include the case,
+translation orbits, threshold, profile cover, table filter, schedule checks,
+physical support, parity certificate and search driver. Original notice follows.
+
+PC-90105 and PC-90106 offline proof code
+Qingyun Qian
+
+The four-source enumeration, binary elimination, matching schedules and
+coverage checks are adapted from the author's PC-90082 implementation
+in QingyunQian/OpenProblemHunter at f22de2a1d5ac08306583568233ebddb60edf2a3a.
+Its elimination and graph routines build on PC-90085 at
+9031fb70f698ae478100296150b9da8a7305dd66 and PC-90083/84 at
+48e1f7f1ee46eab564d5111456bece7ab8d4f82a in the same repository.
+Group and local-code construction also adapts the author's PC-90103 code
+in QingyunQian/pc90103-tanner-distance at 24579f4a9229dc5b3446d167f0c72e796399e997.
+
+Changes for the two new instances include 48 positions per vertex,
+12-bit local labels, 216 target equations, 8- and 16-bit logical tests,
+new local counts and table bounds, full witness reconstruction and audit,
+a direct row construction, the two local permutations and group data.
+
+The frozen numerical parameters come from Mian et al. and QuantumExpanders.jl
+at 71058f87fc91c0d1f16e8932769a990b3e5609ef. Links are given in README.md.
+Original code is available under Apache-2.0. See LICENSE.

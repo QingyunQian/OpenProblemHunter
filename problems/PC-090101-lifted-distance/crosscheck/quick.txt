@@ -1,0 +1,48 @@
+case 7 ranks 428 428
+Both matrix constructions, ranks, parity, tags, local labels and translation passed.
+X weight 38, zero syndrome, augmented rank 429
+Z weight 38, zero syndrome, augmented rank 429
+sources 5 profiles 1346
+sources 6 profiles 996
+sources 7 profiles 564
+sources 8 profiles 258
+coverage passed for all 3060 rotated four-sets
+RX all four-source kernels have tag zero
+RZ all four-source kernels have tag zero
+LX all four-source kernels have tag zero
+LZ all four-source kernels have tag zero
+Quick audit passed. Full exclusions skipped.
+artificial 5 source case, mask 203 hits in designated search 235 best returned weight 12
+artificial 6 source case, mask 91 hits in designated search 1376 best returned weight 12
+artificial 7 source case, mask 91 hits in designated search 47661 best returned weight 12
+artificial 8 source case, mask 56 hits in designated search 342114 best returned weight 12
+Artificial control detected and reconstructed, minimum returned weight 12
+RX five-source kernels audited 2856
+RZ five-source kernels audited 2856
+LX five-source kernels audited 2856
+LZ five-source kernels audited 2856
+frontier_X.txt calls by maximum degree 10169 1990908 13793975 19492635 leaves 0
+frontier_Z.txt calls by maximum degree 10743 2063323 14175938 18875469 leaves 0
+ten_XL.txt 1020 rows, puts probes fits count 369745920 5849088000 15449640 6600773896 hits 0
+ten_XR.txt 1020 rows, puts probes fits count 369745920 5849088000 12422567 12804075216 hits 0
+ten_ZL.txt 1020 rows, puts probes fits count 369745920 5849088000 82506850 1889910109300 hits 0
+ten_ZR.txt 1020 rows, puts probes fits count 369745920 5849088000 3743934 39349992941 hits 0
+five_XL.txt 5712 rows, puts probes fits count 456228864 10294394880 8699103 0 hits 0
+five_XR.txt 5712 rows, puts probes fits count 456228864 10294394880 4238790 0 hits 0
+five_ZL.txt 5712 rows, puts probes fits count 456228864 10294394880 41921791 3248 hits 0
+five_ZR.txt 5712 rows, puts probes fits count 456228864 10294394880 4456426 0 hits 0
+PASS recorded counts only all
+XL ten_regular system 409 tag modified at 22 detected weight 24
+XL ten_five system 1178 tag modified at 22 detected weight 24
+XR ten_regular system 6 tag modified at 35 detected weight 24
+XR ten_five system 2 tag modified at 35 detected weight 24
+ZL ten_regular system 74 tag modified at 2 detected weight 24
+ZL ten_five system 114 tag modified at 2 detected weight 24
+ZR ten_regular system 1015 tag modified at 0 detected weight 24
+ZR ten_five system 5642 tag modified at 0 detected weight 24
+XR planted control detected in system 4148
+ZR planted control detected in system 3451
+XL planted control detected in system 322
+ZL planted control detected in system 781
+Schedule and controls passed. Full search skipped.
+Audits and controls passed. The exhaustive lower bound has not been replayed.

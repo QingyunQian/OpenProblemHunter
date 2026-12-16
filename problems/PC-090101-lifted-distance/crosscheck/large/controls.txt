@@ -1,0 +1,8 @@
+XL ten_regular system 409 tag modified at 22 detected weight 24
+XL ten_five system 1178 tag modified at 22 detected weight 24
+XR ten_regular system 6 tag modified at 35 detected weight 24
+XR ten_five system 2 tag modified at 35 detected weight 24
+ZL ten_regular system 74 tag modified at 2 detected weight 24
+ZL ten_five system 114 tag modified at 2 detected weight 24
+ZR ten_regular system 1015 tag modified at 0 detected weight 24
+ZR ten_five system 5642 tag modified at 0 detected weight 24

@@ -1,0 +1,10 @@
+sources 5 profiles 1346
+sources 6 profiles 996
+sources 7 profiles 564
+sources 8 profiles 258
+coverage passed for all 3060 rotated four-sets
+RX all four-source kernels have tag zero
+RZ all four-source kernels have tag zero
+LX all four-source kernels have tag zero
+LZ all four-source kernels have tag zero
+Quick audit passed. Full exclusions skipped.

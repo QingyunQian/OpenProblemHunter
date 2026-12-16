@@ -1,0 +1,11 @@
+frontier_X.txt calls by maximum degree 10169 1990908 13793975 19492635 leaves 0
+frontier_Z.txt calls by maximum degree 10743 2063323 14175938 18875469 leaves 0
+ten_XL.txt 1020 rows, puts probes fits count 369745920 5849088000 15449640 6600773896 hits 0
+ten_XR.txt 1020 rows, puts probes fits count 369745920 5849088000 12422567 12804075216 hits 0
+ten_ZL.txt 1020 rows, puts probes fits count 369745920 5849088000 82506850 1889910109300 hits 0
+ten_ZR.txt 1020 rows, puts probes fits count 369745920 5849088000 3743934 39349992941 hits 0
+five_XL.txt 5712 rows, puts probes fits count 456228864 10294394880 8699103 0 hits 0
+five_XR.txt 5712 rows, puts probes fits count 456228864 10294394880 4238790 0 hits 0
+five_ZL.txt 5712 rows, puts probes fits count 456228864 10294394880 41921791 3248 hits 0
+five_ZR.txt 5712 rows, puts probes fits count 456228864 10294394880 4456426 0 hits 0
+PASS recorded counts only all

@@ -1,0 +1,4 @@
+artificial 5 source case, mask 203 hits in designated search 235 best returned weight 12
+artificial 6 source case, mask 91 hits in designated search 1376 best returned weight 12
+artificial 7 source case, mask 91 hits in designated search 47661 best returned weight 12
+artificial 8 source case, mask 56 hits in designated search 342114 best returned weight 12
