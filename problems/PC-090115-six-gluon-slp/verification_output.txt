@@ -1,0 +1,9 @@
+Exact equality after momentum row identities. Tier two unchanged.
+tier 1: mul_div=42, total=53
+tier 1: mul_div=41, total=65
+PASS (six-gluon-amplitude-slp-v1) - total_mul_div=89, total_add_sub=38
+  tier1_nmhv_135: mul_div=41, add_sub=24, depth=12, nodes=95, points=320, q_points=8
+  tier2_nmhv_123_124: mul_div=48, add_sub=14, depth=11, nodes=83, points=320, q_points=8
+PASS (six-gluon-amplitude-slp-v1) - total_mul_div=89, total_add_sub=38
+  tier1_nmhv_135: mul_div=41, add_sub=24, depth=12, nodes=95, points=1280, q_points=32
+  tier2_nmhv_123_124: mul_div=48, add_sub=14, depth=11, nodes=83, points=1280, q_points=32
