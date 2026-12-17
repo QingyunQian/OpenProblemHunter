@@ -1,0 +1,6 @@
+stationary weights 225/394 169/394
+k 2 l 3 min/max squared norm ratios 31095118166281/64626169140394 56568909475/29031912064
+internal and seam checks 96 wrong-index controls rejected 16
+k 3 l 5 min/max squared norm ratios 13882074799695975625/18081663123372726784 634377501366586815721/467018222386332795754
+internal and seam checks 160 wrong-index controls rejected 16
+Exact checks passed
