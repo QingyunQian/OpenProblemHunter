@@ -1,0 +1,6 @@
+# Work log · 17 December 2026 UTC
+
+- 04:56–04:58. Read [#901](https://github.com/OpenRSI-Foundation/physics-commons/issues/901), the [task files](https://github.com/yuema137/physics-commons-tasks/tree/357aee4a95de788ccf428348bf356bb1ecb67cba/tasks/ising-network-construction) and the two-layer benchmark. Examined the incidence patterns of high-degree vertices in the supplied networks.
+- 04:58–05:02. Tested triangular decorations by summing their internal spins at fixed boundary spins. By spin reversal the four boundary values determine a scalar and three effective pair interactions. Investigated budgets 10 and 11 first. An initial exploratory twist enumeration dropped a twist bit. After correcting it the early simple candidates still fell short.
+- 05:03–05:06. Searched recursively over stars and three-point rings, retaining strong effective interactions within degree budgets. Tried the same recursion at 8 and 9. At 9, a three-site triangular cell with a 58-point patch plus a one-point star passed the numerical screen. Reconstructed the network with exact rational vertices from scratch. The search used approximate arithmetic only to choose a design.
+- 05:06. Ran the pinned verifier using default budgets. It certified the q=9 target. See [full output](check_output.txt) and [commands](trace/README.md).
