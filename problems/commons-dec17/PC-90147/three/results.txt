@@ -1,0 +1,4 @@
+Physical identities checked. 63 orbits with minimum weight at least four.
+33 direct exclusions, 29 single duals, 1 grid with both branches excluded.
+31 integer duals checked. Largest coefficient on a_0 = -16
+PASS: no ((7,3,3))_2 code stabilized by three independent Pauli checks.

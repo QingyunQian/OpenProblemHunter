@@ -1,0 +1,103 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=16pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs,fancyhdr,mathpazo,microtype,xcolor,hyperref}
+\definecolor{ink}{rgb}{0.04,0.19,0.30}
+\definecolor{teal}{rgb}{0.00,0.38,0.36}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal}
+\newcommand{\capline}[1]{{\sffamily\small\bfseries\color{teal}#1}}
+\newcommand{\topic}[1]{\par\vspace{4pt}\noindent{\color{ink}\large\bfseries #1}\par\nobreak}
+\newcommand{\parthead}[2]{\noindent{\sffamily\bfseries\color{teal}#1}\par\smallskip{\color{ink}\LARGE\bfseries #2\par}\medskip}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\bE}{\mathbb E}
+\newcommand{\id}{\mathbf 1}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}QUANTUM ERROR CORRECTION}
+\fancyhead[R]{\sffamily\small\color{teal}PC-90147\quad / \quad PARTIAL RESULT}
+\fancyfoot[L]{\sffamily\small\color{ink}Qingyun Qian\quad / \quad 17 December 2026}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage\quad / \quad 4}
+\begin{document}
+{\color{ink}\huge\bfseries Three independent Pauli checks\\[2pt] already exclude a seven-qubit qutrit code\par}
+\medskip
+\textbf{Qingyun Qian} \quad The Hong Kong University of Science and Technology (Guangzhou)
+
+\topic{Theorem}
+Let $V:\mathbb C^3\to(\mathbb C^2)^{\otimes7}$ be an isometry such that $V^\dagger E V$ is scalar for every Pauli $E$ of weight at most two. No three independent commuting Pauli operators can each act as a scalar on the image of $V$. The statement holds in any common set of local axes.
+
+Equivalently, every candidate $((7,3,3))_2$ code lies outside the family of three-planes contained in sixteen-dimensional stabilizer subspaces. We allow complex amplitudes and degenerate errors. Applying a product of one-qubit unitaries preserves the span of the tested errors. It therefore suffices to work with the usual Pauli axes. The unrestricted existence question in \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/1803}{PC-90147} remains open.
+
+\topic{Eliminating small stabilizers}
+Put $P=VV^\dagger$ and $\rho=P/3$. Sum the following quantities over phase-free Hermitian Pauli labels of weight $j$ to define $A_j,B_j,S_j$, respectively,
+\[
+ (\tr(\rho E))^2,\qquad \tfrac13\tr(PEPE),\qquad
+ \tfrac13\tr(P E\widetilde P E),\qquad
+ \widetilde P=Y^{\otimes7}P^{\mathsf T}Y^{\otimes7}.
+\]
+All are nonnegative. Let $h_j=B_j-A_j$, zero for $j\le2$ by scalar compression. Expanding $P$ in the Pauli basis gives $128 B_r=3\sum_j K_r^{(7)}(j)A_j$, where
+$K_r^{(n)}(j)=[z^r](1+3z)^{n-j}(1-z)^j$. On each occupied site the sum of the conjugation signs is $-1$, and on each vacant site it is $3$. Spin flip multiplies each term by $(-1)^j$ for $S_r$. Thus
+\[
+ 0\ge 10h_0+4h_1+2h_2-4S_0-4S_1=-1+5A_1+A_2+3A_3.
+\]
+For a fixed pair and its complement split indices by the two weights. The transform uses $K_r^{(2)}(i)K_s^{(5)}(j)$ and shadow sign $(-1)^{i+j}$. The coefficients of $128(24h_{00}+10h_{01}+4h_{02}+7h_{10}+3h_{11}+2h_{20}-4S_{01}-6S_{10})$ on $A_{ij}$, in increasing index order, are
+\[
+ \begin{pmatrix}
+ -768&640&256&576&0&0\\
+ 1216&576&672&96&0&0\\
+ 896&768&192&0&0&0
+ \end{pmatrix}.
+\]
+This gives $A_{20}\le6/7$ on every pair. A stabilizing label contributes one, so every nontrivial stabilizer has weight at least four.
+
+\newpage
+\parthead{01\quad / \quad SIXTEEN DIMENSIONS}{The logical variables and the small blocks}
+Assume the code is contained in a joint eigenspace of three independent checks. Write $D$ for the span of the three labels over $\F$. The eigenspace has dimension 16. Within it, the 256 labels of $D^\perp/D$ form a Pauli basis up to signs. Indeed labels in $D$ act by scalars, labels outside $D^\perp$ change sector, and the trace of any other label on that sector is zero by expanding the sector projector. The orthogonal complement is taken for the symplectic commutator $[x,y]\in\F$.
+
+For each coset $x$ choose a representative $E_x$. Define $a_x=(\tr\rho E_x)^2$, $b_x=\tr(P E_x P E_x)/3$, and $L$ as the labels having a representative of weight at most two. By Pauli expansion and the squared Hilbert--Schmidt norm of a compression,
+\[
+ a_0=b_0=1,\quad b_x\ge a_x\ge0,\quad b_x=a_x\ (x\in L),
+ \qquad 16b_x=3\sum_y(-1)^{[x,y]}a_y.
+\]
+We also use $16s_x=3\sum_y(-1)^{[x,y]+q(y)}a_y\ge0$, where
+$q(y)=\mathrm{wt}(y)+[t,y]\pmod2$. Choose $t$ so that $q$ vanishes on $D$. Such a choice exists since weight parity has polar form $[\, ,\,]$, hence is linear on $D$. This makes $q$ constant on each coset in $D^\perp$. For a direct proof take the physical shadow expression with test label $x+t$ and group the expansion by coset. Outside $D^\perp$ the traces vanish. Inside it there are eight equal terms per coset, yielding the stated normalization.
+
+\topic{Direct rank obstruction}
+If $L$ contains a commuting subgroup of rank three, its eight joint outcome projectors have rank two within the parent space. Each would compress to a scalar matrix of size three by expansion into $L$. All would have to vanish, contradicting their sum.
+
+\topic{A stronger constraint from two commuting checks}
+Let $H\subset L$ be a commuting subgroup of rank two. Choose signs for its representatives so they form a group on the parent space. Each of its four joint projectors $Q_u$ has rank four and $V^\dagger Q_uV=p_u I_3$. For $g\in H^\perp\setminus H$, $E_g$ acts within each block with two eigenvalues of each sign, since $\tr(Q_u E_g)=0$ on the parent. Set $C_u=V^\dagger Q_u E_g V$. When $p_u>0$, $C_u/p_u$ is the compression to a three-plane in dimension four. This plane meets both two-dimensional eigenspaces. Thus the eigenvalues of $C_u$ include $p_u,-p_u$, with third eigenvalue $\tr C_u$. The same trace identity holds if $p_u=0$.
+
+\newpage
+\parthead{02\quad / \quad EXTRA EQUALITIES}{The coset identity and the last orbit}
+Consequently $\tr(C_u^2)-(\tr C_u)^2=2p_u^2$. The four commuting products $E_g E_h$ for $h\in H$ have compressions given up to signs by the character transform of $C_u$. Parseval gives $\sum_{h\in H} b_{g+h}=\tfrac43\sum_u\tr(C_u^2)$ and $\sum_{h\in H}a_{g+h}=\tfrac49\sum_u(\tr C_u)^2$. Also $\sum_{h\in H}a_h=4\sum_u p_u^2$. We obtain the linear equality
+\[
+ \boxed{\displaystyle 3\sum_{h\in H}(b_{g+h}-3a_{g+h})=2\sum_{h\in H}a_h.} \tag{1}
+\]
+The rank argument and integer combinations of these constraints and the preceding inequalities exclude 62 of the 63 orbits. The remaining orbit needs a dichotomy before the same linear test works.
+
+\topic{A four-by-four array of rank-one effects}
+In orbit 55 the logical space contains two commuting rank-two subgroups $A,B$ with trivial intersection, commuting also with one another. Each of the nine sums $a+b$ for nonzero $a\in A$, $b\in B$ belongs to $L$. These properties are verified explicitly by the replay.
+
+Let $M_{ij}$ denote the compression of the joint outcome projector for characters $i$ of $A$ and $j$ of $B$. The 16 joint eigenspaces are one-dimensional, so the $M_{ij}$ are positive semidefinite of rank at most one, summing to $I_3$. The mixed Fourier coefficients are scalar by the nine low-weight tests. In the present case they actually vanish, as established next.
+
+\topic{Why the scalar terms vanish}
+For any two rows $i,i'$ the difference $M_{ij}-M_{i'j}$ has a traceless part independent of $j$. A difference of two positive rank-at-most-one matrices in dimension three has middle eigenvalue zero. Adding a scalar shifts every eigenvalue by that scalar. Thus the row difference itself is independent of $j$, forcing every mixed Fourier coefficient to vanish.
+
+If two rows differ, let their constant difference be $T\ne0$. For rank two, both vectors giving those effects in every column are in $\operatorname{ran} T$ by dimension. For rank one they are collinear and the same conclusion holds. Every further row is either equal to the first or differs from it by another constant. To justify that all rows must be constant across columns, we use the following support argument.
+
+\newpage
+\parthead{03\quad / \quad COMPLETION}{The dichotomy and finite certificate}
+If the first of the two rows varies with the column, take two distinct entries in it. Their nonzero difference $W$ is the same in every row, since row differences are constant. For those two columns every effect is supported in $\operatorname{ran} W\subseteq\operatorname{ran} T$. Each remaining entry is a sum of one entry in those columns and a difference in the first row, so it is also supported in $\operatorname{ran} T$. This contradicts $\sum M_{ij}=I_3$. Therefore if two rows differ, all columns are identical. Otherwise all rows are identical. In the two cases the nontrivial pure Fourier coefficients of $B$ or of $A$, respectively, vanish. Hence we can impose $b_x=a_x$ on all of one additional subgroup, testing both branches.
+
+\topic{Coverage of the finite calculation}
+At a physical qubit the syndromes of its $X,Z$ errors form a pair in $\F^3$. Single-qubit Clifford changes of axes classify this pair by its span, which is zero, a point, or a plane. This gives $1+7+7=15$ choices. Any two ordered pairs spanning a given plane are related by an invertible binary change of the two local generators. The rank-one and zero cases are immediate. We take all multisets of seven such choices, reject failures of commutation or the minimum-weight bound, and quotient by the 168 invertible changes of check basis. This gives 63 orbits. Signs of checks do not enter any test.
+
+\topic{How to audit the integer witnesses}
+Run \texttt{python3 -BIS check.py} beside \texttt{dual.json}. The replay builds the orbits, the quotient and all rows used. Symbols \texttt{n}, \texttt{l}, \texttt{b}, \texttt{s}, \texttt{t} denote respectively $16(a_0-b_0)$, $16(b_i-a_i)$ for a scalar compression, $16(b_i-a_i)$ for a general label, $16s_i$, and 16 times the left minus right side of (1). Only \texttt{b} and \texttt{s} require positive multipliers. Each sum has nonpositive coefficients on every $a_x$ and a strictly negative coefficient on $a_0=1$. This contradicts nonnegativity. In total there are 33 direct exclusions, 29 single certificates and two certificates for the last orbit. No floating-point comparison enters the replay.
+
+{\small \textbf{Context.} Chuang et al., \href{https://arxiv.org/pdf/0803.3232}{Corollary 3}, treat the CWS subclass. The physical transforms follow \href{https://arxiv.org/abs/quant-ph/9610040}{Shor and Laflamme} and \href{https://arxiv.org/abs/quant-ph/9611001}{Rains}. The companion note gives a quantitative exclusion for four checks. Here the three-check result concerns exact containment. OpenAI Codex assisted with derivation, code and drafting. Text and data CC BY 4.0. Original code Apache-2.0.}
+\end{document}
