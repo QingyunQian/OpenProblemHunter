@@ -1,0 +1,5 @@
+verified rectangles 1848
+outside domain 184
+maximum depth 7
+minimum certified margin rounded down to 1e-9 units 190589
+Jensen check passed on 1650 rectangles
