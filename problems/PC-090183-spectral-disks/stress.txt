@@ -1,0 +1,2 @@
+PASS 3000 complex contractions in dimensions 3 to 8
+PASS 101 equality examples for the auxiliary inequality
