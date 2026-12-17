@@ -1,0 +1,51 @@
+{
+  "snapshot_commit": "742c28af8d0e150fa3a8535785bf1d32df3d883c",
+  "founding_entry": {
+    "id": "PC-001980",
+    "no": 1980,
+    "title": "Nonperturbative S-matrix bootstrap bounds on leading higher-curvature corrections to maximal supergravity in 5 <= D <= 11",
+    "field": "high_energy",
+    "sub": "strings-amplitudes-and-quantum-gravity",
+    "status": "partially_resolved",
+    "checker": "checker for a scoped milestone",
+    "verification": "lean",
+    "statement": "Consider two-to-two graviton-multiplet scattering in maximal (32-supercharge) supergravity in D-dimensional Minkowski spacetime with 5 <= D <= 11, including regimes without weakly coupled perturbative string limits (such as eleven-dimensional M-theory or strongly coupled toroidal compactifications of type II string theory). Factoring out the universal supersymmetric polarization prefactor R^4, write the low-energy reduced scalar amplitude in D-dimensional Planck units (defined by 16*pi*G_N = (2*pi)^{D-3} ell_P^{D-2}) as T(s, t, u) / (8*pi*G_N) = s^4 * (1/(s*t*u) + alpha(varphi) * ell_P^6 + ...), where alpha(varphi) is the dimensionless Wilson coefficient of the leading R^4 higher-curvature interaction as a function of the scalar moduli varphi (defined alongside a 1-loop logarithmic renormalization prescription in D = 8) and the ellipsis denotes supergravity loop cuts and higher-derivative terms. What are the sharp nonperturbative lower (and, if any, upper) bounds on alpha across all dimensions 5 <= D <= 11 implied by Lorentz invariance, maximal supersymmetry, analyticity, crossing symmetry, and unitarity via the S-matrix bootstrap, and do those bounds saturate at the minima of U-duality-invariant Eisenstein series in M-theory and type II string theory?",
+    "still_open": "Determine sharp nonperturbative S-matrix bootstrap lower (and any upper) bounds on the leading R^4 coefficient α in maximal supergravity across 5 ≤ D ≤ 11 (including 5 ≤ D ≤ 8 with 1-loop supergravity cuts and D = 8 log renormalization, plus loop matching and inelasticity) and test saturation at U-duality Eisenstein minima.",
+    "still_open_source": null,
+    "settled": [
+      {
+        "text": "Guerrieri, Murali, Penedones, and Vieira (2022) computed primal S-matrix bootstrap lower bounds on the leading R^4 coefficient α in maximal supergravity for D = 9, 10, 11 (0.233, 0.135, and 0.101 ± 0.005 vs string/M-theory values 0.2417, 0.1389, and π²/96 ≈ 0.1028), finding no upper bound.",
+        "url": "https://arxiv.org/abs/2212.00151",
+        "locator": ""
+      },
+      {
+        "text": "Bossard and Loty (2025) determined string-theory U-duality minima in D = 7 and noted that existing D ≥ 9 bootstrap bounds are not yet sharp because the two-to-two ansatz omits supergravity loop-cut matching and particle production.",
+        "url": "https://arxiv.org/abs/2504.17840",
+        "locator": ""
+      }
+    ],
+    "sources": [
+      {
+        "venue": "Snowmass 2021 White Paper",
+        "year": 2022,
+        "url": "https://arxiv.org/abs/2203.02421",
+        "role": "posed"
+      },
+      {
+        "title": "Where is M-theory in the space of scattering amplitudes?",
+        "venue": "Phys. Rev. Lett. 130, 181601 (2023)",
+        "year": 2022,
+        "url": "https://arxiv.org/abs/2212.00151",
+        "role": "progress"
+      },
+      {
+        "title": "Bounds on the next-to-leading Wilson coefficient in maximal supergravity",
+        "venue": "arXiv preprint (2025)",
+        "year": 2025,
+        "url": "https://arxiv.org/abs/2504.17840",
+        "role": "restated as open"
+      }
+    ]
+  },
+  "community_solutions": []
+}

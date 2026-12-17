@@ -1,0 +1,11 @@
+[Stage 1] Exact symbolic & numerical check of string/M-theory alpha minima in D = 9, 10, 11
+  PASS: Exact Type IIA minimum = 0.14026012 (matches ~0.1403); exact 11D M-theory pi^2/96 = 0.10280838 (matches 0.102808).
+[Stage 2] Quantitative comparison: PC-1980 settled[0] vs arXiv:2212.00151 / JHEP 06 (2023) 064 Table 1
+  D= 9: source = 0.223 +/- 0.002, catalog = 0.233, bias = +0.010 (+5.00 sigma), true gap = 0.018752 (7.76%), catalog gap = 0.008752 (3.62%)
+  D=10: source = 0.124 +/- 0.003, catalog = 0.135, bias = +0.011 (+3.67 sigma), true gap = 0.014949 (10.76%), catalog gap = 0.003949 (2.84%)
+  D=11: source = 0.101 +/- 0.005, catalog = 0.101, bias = +0.000 (+0.00 sigma), true gap = 0.001808 (1.76%), catalog gap = 0.001808 (1.76%)
+  PASS: D=9 catalog value 0.233 is +5.0 sigma above source 0.223 +/- 0.002; D=10 catalog value 0.135 is +3.67 sigma above source 0.124 +/- 0.003.
+[Stage 3] Catalog snapshot verbatim check
+  PASS: Snapshot confirms settled[0] prints '0.233, 0.135, and 0.101 ± 0.005' citing arXiv:2212.00151 (whose Table 1 gives 0.223 ± 0.002 and 0.124 ± 0.003).
+
+ALL PC-1980 VERIFICATION STAGES PASSED (3/3).

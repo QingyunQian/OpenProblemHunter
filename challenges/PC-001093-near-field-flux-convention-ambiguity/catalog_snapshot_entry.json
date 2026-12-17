@@ -1,0 +1,59 @@
+{
+  "snapshot_commit": "742c28af8d0e150fa3a8535785bf1d32df3d883c",
+  "founding_entry": {
+    "id": "PC-001093",
+    "no": 1093,
+    "title": "Maximum number of wave channels across a finite cross-section",
+    "field": "optics_photonics",
+    "sub": "nanophotonics-and-plasmonics",
+    "status": "open",
+    "checker": null,
+    "verification": "expert",
+    "statement": "At one free-space wavelength λ₀, consider a reciprocal dielectric imager with one transverse coordinate and one polarization, a positive scalar refractive index at most n_max, and an internal dividing segment of thickness d. Fix the transverse confinement and use the same confinement and polarization for the reference slab guide. In the propagating-wave setting, exclude paths around the dividing segment and direct transfer via evanescent near fields. For inputs and outputs normalized to unit power, let C count the singular values of the two opposite-side blocks of the input–output map that exceed a specified threshold, counting the two directions separately. Can C exceed the number of propagating modes of the homogeneous n_max guide of thickness d under the same directional convention? Prove the waveguide comparison in this setting or give an admissible index layout and optical transformation that violates it.",
+    "still_open": "Can C exceed the number of propagating modes of the homogeneous n_max guide of thickness d under the same directional convention?",
+    "still_open_source": {
+      "url": "https://arxiv.org/abs/2503.00519",
+      "locator": "Sec. 34, Challenges and opportunities, item 2"
+    },
+    "settled": [
+      {
+        "text": "In a Dirichlet strip of width $\\pi$, I construct a reciprocal scalar dielectric with $0<n\\le2$ and at least two independent propagating modes per direction where the uniform index-2 guide has one. A relay with matched periodic leads transmits two unit singular values in each direction over…",
+        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/354",
+        "locator": "Accepted community solution"
+      },
+      {
+        "text": "Derives shape-independent coupling-strength and channel-capacity bounds between domains separated by a spherical surface in homogeneous background media, without proving the inhomogeneous n(r) <= n_max waveguide bound.",
+        "url": "https://arxiv.org/abs/2205.05150",
+        "locator": ""
+      }
+    ],
+    "sources": [
+      {
+        "title": "Why optics needs thickness",
+        "venue": "Science 379, 41-45 (2023)",
+        "year": 2023,
+        "url": "https://arxiv.org/abs/2209.03552",
+        "role": "posed"
+      },
+      {
+        "title": "Roadmap on Nonlocality in Photonic Materials and Metamaterials",
+        "venue": "Optical Materials Express 15, 1544 (2025)",
+        "year": 2025,
+        "url": "https://arxiv.org/abs/2503.00519",
+        "role": "restated as open"
+      }
+    ]
+  },
+  "community_solutions": [
+    {
+      "issue": 354,
+      "problem": "PC-1093",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/354",
+      "status": "AI-checked",
+      "grade": "B",
+      "date": "2026-12-08",
+      "result": "In a Dirichlet strip of width $\\pi$, I construct a reciprocal scalar dielectric with $0<n\\le2$ and at least two independent propagating modes per direction where the uniform index-2 guide has one. A relay with matched periodic leads transmits two unit singular values in each direction over arbitrarily many cells, using only extended modes of the actual guide. Under a stronger definition excluding positive closed-sector flux for coherent combinations at a frozen transverse cut, I prove the channel-count comparison and show why this example fails that stronger test.",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-001093/i354"
+    }
+  ]
+}

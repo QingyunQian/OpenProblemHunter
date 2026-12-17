@@ -1,0 +1,10 @@
+[Stage 1] Homogeneous n_max = 2 reference guide mode count & profile admissibility
+  PASS: Exact detuning 4 - E = 1/6000000000000000000 > 0 => uniform n_max=2 guide has strictly 1 propagating mode/dir (beta_1^2 = 3.000000 > 0, beta_2^2 = -1/(6e18) < 0); profile satisfies 3.2146 <= n(x,y)^2 <= 4.
+[Stage 2] Exact 3-mode effective pencil S_0(k) and 50-digit verification of >= 2 right-going Bloch modes
+  PASS: Exact a0*b0 - c^2 = -w^4/64 < 0; two simple positive Bloch crossings found at k1 = 7.11519e-10 (v_g < 0) and k2 = 8.96515e-9 (v_g > 0), with Schur-complement error < 1e-4 relative; by k -> -k symmetry, guide has 2 right-going (-k1, +k2) and 2 left-going (+k1, -k2) propagating Bloch modes (2 > 1 per direction).
+[Stage 3] Exact frozen-cut flux identity reversing the answer when closed-sector flux is excluded
+  PASS: Im(conj(u)*v) == |a|^2 - |b|^2 identically; frozen-cut closed-sector exclusion forces C <= N_hom.
+[Stage 4] Catalog snapshot & accepted #354 metadata verification
+  PASS: Snapshot confirms PC-1093 remains status='open' with unmodified yes/no still_open despite accepted #354 already in settled[0] proving the opposite answers under the two conventions.
+
+ALL PC-1093 VERIFICATION STAGES PASSED (4/4).

@@ -1,0 +1,17 @@
+[Stage 1] Exact relative kinetic energy and mass-ratio inversion check
+  PASS: 2*mu*T_phys == kinetic_lean identically with mass = m_imp/m_f = 1/alpha.
+[Stage 2] Exact dimer threshold (eta >= 1) and forced cap maxFermions = 1 on m >= 2
+  PASS: Symbolic square completion exact; odd row bound = 27*pi/16 = 5.301438 < 2*pi^2 = 19.739209 (margin 14.437771 > 0), forcing maxFermions = 1 for all m >= 2.
+[Stage 3] Quantitative separation between Lean domain (m >= 2) and physical non-Efimovian regime
+  Lean domain: mass = m_imp/m_f >= 2.0  <=>  alpha = m_f/m_imp <= 0.5000
+  Moser-Seiringer (2017, arXiv:1609.08342) stability threshold: m* ~ 0.36 (ratio lean_min_m / m* = 5.56x)
+  - 2+1 trimer binding (Kartavtsev-Malykh / Bazak-Petrov): alpha = 8.173 <=> m = 0.12235 (factor 16.35x below m = 2)
+  - 3+1 tetramer binding (Bazak-Petrov 2017): alpha = 8.862 <=> m = 0.11284 (factor 17.72x below m = 2)
+  - 4+1 pentamer binding (Bazak-Petrov 2017): alpha = 9.672 <=> m = 0.10339 (factor 19.34x below m = 2)
+  - 5-body Efimov threshold alpha_c(4,1): alpha = 13.279 <=> m = 0.07531 (factor 26.56x below m = 2)
+  - 3-body Efimov threshold alpha_c(2,1): alpha = 13.607 <=> m = 0.07349 (factor 27.21x below m = 2)
+  PASS: Lean domain 2 <= mass excludes 100% of the N >= 2 non-Efimovian cluster-binding window.
+[Stage 4] Catalog snapshot & accepted #616 metadata verification
+  PASS: Snapshot confirms PC-364 uses alpha = m_f/m_imp, labels checker 'Lean statement', stays status='open', while Machine-verified #616 proves maxFermions=1 on m_imp/m_f >= 2.
+
+ALL PC-364 VERIFICATION STAGES PASSED (4/4).

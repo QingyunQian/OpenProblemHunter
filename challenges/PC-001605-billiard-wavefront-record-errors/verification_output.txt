@@ -1,0 +1,8 @@
+[Stage 1] Exact symbolic & ray-traced counterexample on EVERY circular disk D_R at P = (0,0)
+  PASS: Exact radial reversal verified; r(t) = R - |t mod 2R - R| gives sup dist(x, W_t(0)) = max(r(t), R - r(t)) >= R/2 for ALL t >= 0; 360-ray simulation at t=20R refocuses to (0,0) with max error 4.00e-16.
+[Stage 2] Exact symbolic & ray-traced counterexample on EVERY ellipse E_{a,b} at focus P = F_+
+  PASS: Symbolic focal reflection & constant path length |F_+Q| + |QF_-| == 2a proved for all a > b > 0; 50-digit 72-ray simulation on (a=5,b=3,c=4) at t=20a=100 refocuses to F_+=(4,0) with max error 1.51e-41 and sup dist = a + c = 9.0 > 0.
+[Stage 3] Catalog snapshot audit (false circular/ellipsoidal claim + non-existent locator)
+  PASS: Snapshot confirms settled[0] cites non-existent 'Sec. 2.3.1, Proposition 2.6' and overclaims wavefront density for circular/ellipsoidal tables under 'every interior P'.
+
+ALL PC-1605 VERIFICATION STAGES PASSED (3/3).

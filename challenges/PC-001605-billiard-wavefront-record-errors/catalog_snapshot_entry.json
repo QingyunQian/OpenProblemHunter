@@ -1,0 +1,57 @@
+{
+  "snapshot_commit": "742c28af8d0e150fa3a8535785bf1d32df3d883c",
+  "founding_entry": {
+    "id": "PC-001605",
+    "no": 1605,
+    "title": "Density of every reflected wave front in generic smooth convex planar billiards",
+    "field": "optics_photonics",
+    "sub": "other",
+    "status": "open",
+    "checker": "Lean statement",
+    "verification": "lean",
+    "statement": "Let $\\Omega$ range over bounded smooth strictly convex planar billiard tables with positively curved boundary. Use the $C^\\infty$ topology on their boundary support functions $h_\\Omega(\\theta)=\\sup_{x\\in\\Omega}x\\cdot(\\cos\\theta,\\sin\\theta)$. For an interior point $P$, launch unit-speed rays in every direction at time zero and reflect them specularly at the boundary. Let $W_t(P)$ be the set of their positions at time $t$. Is there a residual set of tables (a set containing a countable intersection of open dense sets) for which every interior $P$ satisfies $\\lim_{t\\to\\infty}\\sup_{x\\in\\overline\\Omega}\\operatorname{dist}(x,W_t(P))=0$? This means that each ball in the table meets every sufficiently late front. This is the smooth planar version of Kang and Knill's Conjecture 3 with a Baire meaning of genericity.",
+    "still_open": "Let $\\Omega$ range over bounded smooth strictly convex planar billiard tables with positively curved boundary.",
+    "still_open_source": {
+      "url": "https://arxiv.org/abs/2602.12896",
+      "locator": "Serge Tabachnikov, Density of reflected wave fronts"
+    },
+    "settled": [
+      {
+        "text": "Thomine (2020) proves Keplerian shear for integrable billiards in Euclidean balls and ellipsoids; as noted by AIM Entry 251 (Oct 2026), this yields wavefront density for integrable circular/ellipsoidal tables via a marginal reduction, but not for general smooth non-integrable domains.",
+        "url": "https://doi.org/10.5802/ahl.42",
+        "locator": "Sec. 2.3.1, Proposition 2.6"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Density of wave fronts",
+        "venue": "Math. Intelligencer",
+        "year": 2025,
+        "url": "https://arxiv.org:443/html/2501.14611",
+        "role": "posed"
+      },
+      {
+        "title": "Keplerian shear in ergodic theory",
+        "venue": "Annales Henri Lebesgue",
+        "year": 2020,
+        "url": "https://doi.org/10.5802/ahl.42",
+        "role": "progress"
+      },
+      {
+        "title": "Open problems in billiards and quantitative symplectic geometry",
+        "venue": "arXiv preprint",
+        "year": 2026,
+        "url": "https://arxiv.org:443/html/2602.12896v1",
+        "role": "restated as open"
+      },
+      {
+        "title": "OP-00515: Asymptotic density of reflected wavefronts in a disk — clopen.solutions",
+        "venue": "clopen.solutions",
+        "year": 2026,
+        "url": "https://clopen.solutions/OP-00515/",
+        "role": "survey"
+      }
+    ]
+  },
+  "community_solutions": []
+}

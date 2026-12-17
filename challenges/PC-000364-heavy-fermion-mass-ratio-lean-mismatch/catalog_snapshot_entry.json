@@ -1,0 +1,71 @@
+{
+  "snapshot_commit": "742c28af8d0e150fa3a8535785bf1d32df3d883c",
+  "founding_entry": {
+    "id": "PC-000364",
+    "no": 364,
+    "title": "Maximum size of a non-Efimovian cluster bound to a Fermi-gas impurity",
+    "field": "atomic_molecular",
+    "sub": "ultracold-gases",
+    "status": "open",
+    "checker": "Lean statement",
+    "verification": "lean",
+    "statement": "Consider N identical, non-interacting spin-polarized fermions of mass m_f and a single distinguishable impurity of mass m_imp in three spatial dimensions interacting via a zero-range s-wave Bethe-Peierls contact condition with positive scattering length a > 0 (wide-resonance limit, with no three-body or short-distance Efimov parameter). For a given mass ratio alpha = m_f / m_imp in the universal non-Efimovian domain where the (k + 1)-body zero-range Hamiltonian is self-adjoint and bounded from below without short-range regularization for all 1 <= k <= N (in particular alpha < alpha_c(4, 1) = 13.279(2) for N >= 4, where universal 2+1 trimer, 3+1 tetramer, and 4+1 pentamer states bind above alpha = 8.173, 8.862, and 9.672), prove or disprove that there exists a finite upper limit N_max(alpha) < infinity (and determine whether a uniform bound N_max holds across the entire non-Efimovian domain) such that no stable (N + 1)-body vacuum bound state (strictly below all breakup thresholds into smaller clusters plus free fermions) exists for N > N_max(alpha)—and determine whether an analogous finite upper bound limits stable non-Efimovian fermion-impurity bound states in the presence of a zero-temperature Fermi sea.",
+    "still_open": "Consider N identical, non-interacting spin-polarized fermions of mass m_f and a single distinguishable impurity of mass m_imp in three spatial dimensions interacting via a zero-range s-wave Bethe-Peierls contact condition with positive scattering length a > 0 (wide-resonance limit, with no…",
+    "still_open_source": {
+      "url": "https://arxiv.org/abs/1812.11499",
+      "locator": "Section on heavy fermions and a light particle, after Eq. (9)"
+    },
+    "settled": [
+      {
+        "text": "For impurity-to-fermion mass ratios of at least two and any positive scattering length, a vacuum cluster bound below all breakup thresholds contains at most one fermion. Lean proves the registered theorem with maxFermions = 1 by comparing the odd exchange term with the excess diagonal energy above…",
+        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/616",
+        "locator": "Accepted community solution"
+      },
+      {
+        "text": "Finds a non-Efimovian 4+1 pentamer for a range of vacuum mass ratios and locates the five-body Efimov threshold.",
+        "url": "https://arxiv.org/abs/1612.09341",
+        "locator": "Abstract"
+      },
+      {
+        "text": "Computes few-fermion harmonic-trap energies and explores the 5+1 system at unitarity for mass ratios up to 12.",
+        "url": "https://arxiv.org/abs/1706.05623",
+        "locator": ""
+      }
+    ],
+    "sources": [
+      {
+        "title": "A single impurity in an ideal atomic Fermi gas: current understanding and some open problems",
+        "venue": "J. Indian Inst. Sci. 94, 179 (2014)",
+        "year": 2014,
+        "url": "https://arxiv.org/abs/1404.3220",
+        "role": "posed"
+      },
+      {
+        "title": "Five-Body Efimov Effect and Universal Pentamer in Fermionic Mixtures",
+        "venue": "Phys. Rev. Lett. 118, 083002 (2017)",
+        "year": 2017,
+        "url": "https://arxiv.org/abs/1612.09341",
+        "role": "progress"
+      },
+      {
+        "title": "Efimov physics beyond three particles",
+        "venue": "Recent Progress in Few-Body Physics",
+        "year": 2020,
+        "url": "https://arxiv.org/abs/1812.11499",
+        "role": "restated as open"
+      }
+    ]
+  },
+  "community_solutions": [
+    {
+      "issue": 616,
+      "problem": "PC-364",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/616",
+      "status": "Machine-verified",
+      "grade": "B",
+      "date": "2026-12-11",
+      "result": "For impurity-to-fermion mass ratios of at least two and any positive scattering length, a vacuum cluster bound below all breakup thresholds contains at most one fermion. Lean proves the registered theorem with `maxFermions = 1` by comparing the odd exchange term with the excess diagonal energy above the dimer threshold and proving positivity of the even exchange term. The dimer realizes the cap in this mass interval.",
+      "materials": "https://github.com/youn34756-ship-it/PC-000364/tree/b5ddc07c4903edab301007a3592fab25f2e30f8b"
+    }
+  ]
+}
