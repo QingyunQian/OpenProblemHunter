@@ -1,0 +1,5 @@
+vacuum exp(24G) = 1 squared distance = 0
+triangle exp(24G) = 1 squared distance = 0
+shear 2 exp(24G) = 10000/117649 squared distance = 1424/24843
+shear 11/8 exp(24G) = 21566968200625/181343471102689 squared distance = 27608978644960/340296319510203
+All exact controls passed.
