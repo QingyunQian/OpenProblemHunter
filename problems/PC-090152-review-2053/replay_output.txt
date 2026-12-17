@@ -1,0 +1,66 @@
+# Verbatim Replay & Independent Verification Log — PC-90152 (#2053)
+# Environment: Python 3.12.3 (single-threaded: OPENBLAS_NUM_THREADS=1, OMP_NUM_THREADS=1, MKL_NUM_THREADS=1)
+
+========================================================================
+1. Author Submission Replay (#2053 at commit a7a5cfcb2de8826d2d7129c3a65c4649d51abb32)
+========================================================================
+
+$ python3 -B verify.py
+two sequence transformations: 2601 grid points; 225 products by interpolation
+pure phase: matrix solutions, explicit polynomials, constants through 20
+12 perturbed jets through orders 3, 6, 11, 14; includes non-log-convex data
+17 singular boundaries and 34 rational perturbations, including infeasible last moments
+dropping the lower-order sign hypothesis allows a violating zero pair
+(exit=0, real 3.84s, user 3.55s, sys 0.02s)
+
+$ python3 -B sharp.py
+orders 1..40: compressed powers vs sine and cosine; Hurwitz minors and explicit root moments agree
+(exit=0, real 0.85s, user 0.84s, sys 0.00s)
+
+Verbatim check against #2053 check_output.txt:
+Matches check_output.txt lines verbatim: True
+
+========================================================================
+2. Baseline Proposal Replay (#1738 at commit 43e69ba348662668cb962509070e58d67369a7a2)
+========================================================================
+
+$ python3 -B verify.py
+order 2 monomials 1 groups 1 triples 0 certified intervals 1
+order 3 monomials 5 groups 2 triples 0 certified intervals 2
+order 4 monomials 8 groups 4 triples 0 certified intervals 4
+order 5 monomials 17 groups 9 triples 0 certified intervals 9
+order 6 monomials 26 groups 23 triples 0 certified intervals 27
+order 7 monomials 43 groups 65 triples 0 certified intervals 72
+order 8 monomials 62 groups 197 triples 1 certified intervals 209
+order 9 monomials 95 groups 626 triples 1 certified intervals 657
+order 10 monomials 135 groups 2056 triples 3 certified intervals 2106
+(exit=0, real 0.57s, user 0.27s, sys 0.00s)
+
+$ python3 -B controls.py
+bare TE, n = 1 target moment -1
+bare TE, n = 2 target moment -1/9
+bare TE, n = 3 target moment -1/225
+bare TE, n = 4 target moment -1/11025
+bare TE, n = 5 target moment -1/893025
+bare TE, n = 6 target moment -1/108056025
+bare TE, n = 7 target moment -1/18261468225
+bare TE, n = 8 target moment -1/4108830350625
+bare TE, n = 9 target moment -1/1187451971330625
+bare TE, n = 10 target moment -1/428670161650355625
+nonphysical pair: moments [Fraction(1, 1), Fraction(1, 2), Fraction(-1, 4)] ruled out by third moment
+(exit=0, real 0.19s, user 0.06s, sys 0.02s)
+
+========================================================================
+3. Independent From-Scratch Verification (independent_check.py)
+========================================================================
+
+$ python3 -u -B independent_check.py
+[Module 1] Binomial cone verified: 861 products (k<=l<=40), 1886 T1 steps, 1886 T2 steps, and M=18 reciprocal closure.
+[Module 2a] Exact dual-number verification of Eq. (2) dH_m/db_j = [w^{2(m-j)}]T_m: 229 identities checked.
+[Module 2b] Orders n=2..40 verified (with Gram-Schmidt cross-check up to n=16): 35617 binomial-cone coefficients >= 0, Eqs. (3)-(5) exact.
+[Module 3] Sharpness Sec. 7 verified: G(w)-tan(w) exact for n=2..40; 90-digit roots & matching verified for n=2..12.
+[Module 4a] 18 random admissible analytic channels (n=2..7) verified to 65+ digits.
+[Module 4b] Physical coated PEC sphere (TE & TM, Lorentz passive layer): passivity, symmetry, and O(|w|^5) matching verified.
+[Module 4c] Adversarial controls verified: dropping b_j<=0, passivity |S|<=1, or matching a<=1 breaks the bound.
+ALL INDEPENDENT CHECKS PASSED in 216.18s.
+(exit=0, real 216.31s, user 207.48s, sys 0.04s)
