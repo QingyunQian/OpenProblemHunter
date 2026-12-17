@@ -1,0 +1,71 @@
+=== Author Replay: verify.py (Python 3.12.3, stdlib only) ===
+$ python3 -B verify.py
+scaled finite > 431949474691391/437499999687500 > 987/1000
+scaled thermodynamic < 3200/3299 < 971/1000
+scaled gap > 25001318006898909/1443312498969062500
+30 parity second moments checked by exact enumeration
+four invalid parameter / bracket controls rejected
+
+real 0.15
+user 0.13
+sys 0.01
+
+=== Author Replay: spectral.py (Python 3.12.3, python-flint 0.9.0) ===
+$ python3 -B spectral.py
+q, n: 100000000 120000
+t [14.87468207800173484128 +/- 4.98e-21]
+gamma [1.928385469635268152634 +/- 4.98e-22]
+beta [1.296421301469858185609e-5 +/- 2.24e-27]
+scaled finite [0.9954241424939089679158 +/- 1.54e-23]
+scaled limit [0.9660085064971723617651 +/- 1.90e-23]
+v_n - v_inf [1.134493700723740389193e-9 +/- 3.53e-31]
+analytic remainder below 10^-700 (separate from rounding error)
+
+real 0.22
+user 0.18
+sys 0.03
+
+=== Author Replay: direct.py (Python 3.12.3, python-flint 0.9.0) ===
+$ python3 -B direct.py
+32 direct path sums agree with the X-readout identity
+suboptimal schedule control: ratio [1.3591409142295 +/- 2.27e-14]
+
+real 0.31
+user 0.27
+sys 0.03
+
+=== Independent Verification: independent_check.py (Python 3.12.3, mpmath 1.3.0 at 80 dps) ===
+$ python3 -B independent_check.py
+=== 1. Global optimality & exact root check (q = 10^8) ===
+t_star     = 14.8746820780017348412849745851
+gamma_star = 1.92838546963526815263449748089
+beta_star  = 0.0000129642130146985818560877653469
+v_inf      = 0.000000037256735349464274227357243785
+
+=== 2. Finite-size counterexample enclosure (q = 10^8, n = 120000) ===
+q*v_n/(2*gamma) [analytic lower bound] = 0.9909512409094420960639196
+q*v_n/(2*gamma) [appendix enclosure]   = 0.995424142493908967915815334562 +/- 7.1539e-724
+q*v_inf/(2*gamma)                      = 0.966008506497172361765081079792
+v_n - v_inf                            = 0.00000000113449370072374038919335298677 +/- 2.7591e-731
+
+=== 3. Brute-force Hilbert-space / KBLS / X-readout cross-checks ===
+q=5, n=3, gamma=0.7, beta=0.200000: v_n=0.110132478380531123 (3 methods agree to <1e-50, MC=2000 OK)
+q=4, n=3, gamma=-0.5, beta=0.300000: v_n=-0.14342189664587232 (3 methods agree to <1e-50, MC=2000 OK)
+q=3, n=4, gamma=0.6, beta=-0.150000: v_n=-0.126032650601091402 (3 methods agree to <1e-50)
+q=2, n=2, gamma=0.5, beta=0.392699: v_n=0.194700195767851217 (3 methods agree to <1e-50)
+q=2, n=2, gamma=1.0, beta=0.392699: v_n=0.183939720585721161 (3 methods agree to <1e-50)
+
+=== 4. Section 4 asymptotic reversal family ===
+q=     10000000, n=   35456, t=12.73724652, scaled_gap=0.02851456331, v_n-v_inf=1.017664212e-8
+q=    100000000, n=  121164, t=14.87468208, scaled_gap=0.02948580271, v_n-v_inf=1.13719987e-9
+q=  10000000000, n= 1376964, t=19.21079109, scaled_gap=0.02558759038, v_n-v_inf=1.121507067e-11
+q=1000000000000, n=15262382, t=23.60178768, scaled_gap=0.02124060931, v_n-v_inf=1.031904296e-13
+
+=== 5. Negative controls ===
+All negative controls passed (n >= q bound vacuous, q=3 n=4 < v_inf, suboptimal ratio=e/2).
+
+ALL INDEPENDENT CHECKS PASSED.
+
+real 2.29
+user 2.26
+sys 0.02
