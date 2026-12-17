@@ -1,0 +1,10 @@
+Independent checks only. No official Lean verdict for this written negative result.
+Python 3.12.16, SymPy 1.14.0
+$ python3 -I verify_all.py
+PC-2704 folded L=12, n=168, k=2, no logical in either cut region, diameters (loop, rest) = (4, 2)
+PC-2704 folded L=16, n=288, k=2, no logical in either cut region, diameters (loop, rest) = (5, 3)
+PC-2704 folded L=20, n=440, k=2, no logical in either cut region, diameters (loop, rest) = (6, 4)
+PC-2704 folded L=32, n=1088, k=2, no logical in either cut region, diameters (loop, rest) = (9, 7)
+PC-2704 folded L=48, n=2400, k=2, no logical in either cut region, diameters (loop, rest) = (13, 11)
+PC-2704 folded z = -1 endpoint = sqrt(5)/5
+PC-2704 folded z = 1 endpoint = -sqrt(5)/5
