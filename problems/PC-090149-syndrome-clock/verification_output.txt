@@ -1,0 +1,8 @@
+64 error patterns, 16 outcomes. TV = 72/15625
+rho = 345888/6900025 I = 119638508544/47610345000625
+Direct likelihood derivative and both fixed marginals passed.
+61.972255707748 < kappa_star < 61.972255707749
+Band separation and Bessel bounds passed.
+Exact and near aliases, separated templates and cross match passed.
+Carrier boost, separation and protected cost margins passed.
+Nested moments in both regimes passed.
