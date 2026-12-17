@@ -1,0 +1,148 @@
+{
+  "snapshot_commit": "OpenRSI-Foundation/openrsi-physics@742c28af8d0e150fa3a8535785bf1d32df3d883c",
+  "problem": {
+    "id": "PC-005222",
+    "no": 5222,
+    "title": "Thermodynamic bulk gaps for Laughlin parents on a square torus and at higher spherical denominators",
+    "summary": "Fix the magnetic length ℓ_B and a filling ν=1/p, with bosons for even p≥2 and fermions for odd p≥3.",
+    "statement": "Fix the magnetic length ℓ_B and a filling ν=1/p, with bosons for even p≥2 and fermions for odd p≥3. For a round sphere with N_Φ=p(N−1) flux quanta take the lowest-Landau-level Hamiltonian to be the sum over pairs of the relative-angular-momentum projectors of the allowed parity with m<p, with fixed positive coefficients. For a square torus with N_Φ=pN and area 2πℓ_B²N_Φ, use the lowest-Landau-level projection of the periodic pair potentials with reciprocal-lattice Fourier coefficients proportional to L_m(ℓ_B²|q|²), where L_m is the m-th Laguerre polynomial. Use the same range of m and fixed weights, normalized in fixed physical units as the area grows. Let Δ_N be the lowest strictly positive eigenvalue above the zero-mode space. Determine whether liminf_{N→∞} Δ_N>0 for each fixed p≥4 on the sphere and for the square-torus sequence at p≥2. In particular, establish or refute the gap for the full fermionic V₁ interaction at ν=1/3 on square tori.",
+    "field": "condensed_matter",
+    "sub": "topological-phases",
+    "also": [
+      "mathematical_physics",
+      "quantum_physics"
+    ],
+    "tags": [
+      "fractional quantum Hall effect",
+      "Laughlin wavefunction",
+      "Haldane pseudopotentials",
+      "spectral gap",
+      "lowest Landau level",
+      "frustration-free Hamiltonians"
+    ],
+    "type": "conjecture",
+    "status": "open",
+    "recently_solved": false,
+    "year": 1983,
+    "evidence": "E3",
+    "tier": "research_frontier",
+    "checked": "2026-12-01",
+    "sources": [
+      {
+        "venue": "Fractional Quantum Hall Effects: New Developments",
+        "year": 2021,
+        "url": "https://arxiv.org/abs/2107.00437",
+        "role": "posed"
+      },
+      {
+        "title": "Improving the lower bound on the Laughlin gap: An SDP search",
+        "venue": "arXiv preprint",
+        "year": 2026,
+        "url": "https://arxiv.org/abs/2610.12700",
+        "role": "progress"
+      },
+      {
+        "year": 2026,
+        "url": "https://raw.githubusercontent.com/Shencongli/bosonic-laughlin-spectral-gap/fda5da170a1a87c2a7a8e970254c7073c228a99a/paper.pdf",
+        "role": "progress"
+      },
+      {
+        "title": "A Hierarchy of Exact Lower Bounds on the Laughlin Spectral Gap",
+        "venue": "arXiv",
+        "year": 2026,
+        "url": "https://arxiv.org/abs/2610.18854",
+        "role": "restated as open"
+      },
+      {
+        "venue": "arXiv",
+        "year": 2026,
+        "url": "https://arxiv.org/abs/2611.17871",
+        "role": "restated as open"
+      }
+    ],
+    "checker": "checker for a scoped milestone",
+    "verification": "lean",
+    "checker_scope": "The positive bulk-gap conjecture for the round sphere at every p ≥ 4 and the full square torus at every p ≥ 2, with fixed positive weights of the allowed parity.",
+    "settled": [
+      {
+        "text": "Proves the spherical (and planar) fermionic p = 3 (nu = 1/3, full V_1) Laughlin spectral-gap conjecture with lower bound 1/25 via a Fock-space operator square inequality, with Lean 4 formalization.",
+        "url": "",
+        "locator": ""
+      },
+      {
+        "text": "Improves the rigorous spherical and planar fermionic nu = 1/3 V_1 spectral gap lower bound to gamma_* > 0.219 > 1/5 using exact rational SDP.",
+        "url": "https://arxiv.org/abs/2610.12700",
+        "locator": "Sec. 1.1, Corollary 1.3"
+      },
+      {
+        "text": "Independently proves a uniform thermodynamic gap (> 1/100) for the spherical fermionic nu = 1/3 Laughlin parent Hamiltonian via SDP rank stability, while explicitly leaving the torus case, bosonic states (nu = 1/2), and higher-clustering states open.",
+        "url": "https://arxiv.org/abs/2610.18854",
+        "locator": ""
+      },
+      {
+        "text": "At flux Q = 2(N − 1) this gives a gap of at least 1/3 above the unique bosonic Laughlin state.",
+        "url": "https://raw.githubusercontent.com/Shencongli/bosonic-laughlin-spectral-gap/fda5da170a1a87c2a7a8e970254c7073c228a99a/paper.pdf",
+        "locator": "Abstract and Theorem 3"
+      }
+    ],
+    "still_open": "Fix the magnetic length ℓ_B and a filling ν=1/p, with bosons for even p≥2 and fermions for odd p≥3.",
+    "still_open_source": {
+      "url": "https://arxiv.org/abs/2610.18854",
+      "locator": "Sec. IV.2"
+    },
+    "community_solutions": [
+      {
+        "issue": 1081,
+        "problem": "PC-5222",
+        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1081",
+        "result": "The Lean proof establishes `LaughlinGap.square_torus_one_third_gap`. For all sufficiently large particle counts $N$, every strictly positive eigenvalue in the fermionic sector is bounded below by a positive constant independent of $N$. The proof reduces the problem to quadratic forms, bounds all degrees from 85 onward analytically and checks 85 finite blocks in the Lean kernel.",
+        "status": "Machine-verified",
+        "contributors": [
+          {
+            "name": "Haoran Chen",
+            "affiliation": "University of Wisconsin-Madison"
+          }
+        ],
+        "grade": "C",
+        "trace": "https://github.com/Greninja933/pc-5222-laughlin-gap/tree/5f7b494fb1871c6e002afcdea8ee2cda947f37e4/trace",
+        "verification_report": [
+          {
+            "checker": "Gemini 4 Neon",
+            "checked": "The system ran the code and verified 4 of 4 claims. It consulted 10 literature sources. Closest related result: Xiang-Jian Hou (with advice from Ying-Hai Wu), `https://github.com/certainpineapple/Laughlin-torus-gap/tree/22144aa114af547e6b9e17403346f372244bdfff` (16 Oct 2026; independently confirmed public 11 Dec 2026 in `https://github.com/jpbruneton/open_quantum_problems/issues/118`), claims H^2 >= gamma H for every gamma < 0.04616733319001 on all flat magnetic tori (including square tori) with large systole and reports a Lean-checked sector endpoint ...",
+            "limits": "0 claims were left unverified. No human or expert confirmation was performed. The mathematical proposition (existence of a uniform positive bulk gap for the full fermionic V1 interaction on large square tori at filling 1/3) is not new relative to two unpeer-reviewed GitHub proposed result proofs: Hou (Oct 2026, cited in the issue, confirmed public on 11 Dec 2026 by Open Quantum Problems issue #118) and Bradlyn et al. The submission omits citation to the closely related rectangular-torus Laughlin gap manuscript by Bradlyn et al. (`https://github.com/bbradlyn/hr-torus-proof`, `papers/laughlin/main.pdf`, Oct 2026), which obtains much sharper explicit thresholds on rectangular/square tori; the author should add it to the references for completeness. The standalone `Solution.lean` proves only the existential `HasBulkGap` target required by `Challenge.lean` and does not expose an explicit quantitative theorem stating the internal witness parameters (g = v_1*(1/200 - 10^-24), N_0 = 10^17), which are highly conservative compared to prior non-formalized torus bounds."
+          }
+        ],
+        "date": "2026-12-15",
+        "materials": "https://github.com/Greninja933/pc-5222-laughlin-gap",
+        "made_with": "GPT-6 via Codex"
+      }
+    ]
+  },
+  "contributions": [
+    {
+      "issue": 1081,
+      "problem": "PC-5222",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1081",
+      "result": "The Lean proof establishes `LaughlinGap.square_torus_one_third_gap`. For all sufficiently large particle counts $N$, every strictly positive eigenvalue in the fermionic sector is bounded below by a positive constant independent of $N$. The proof reduces the problem to quadratic forms, bounds all degrees from 85 onward analytically and checks 85 finite blocks in the Lean kernel.",
+      "status": "Machine-verified",
+      "contributors": [
+        {
+          "name": "Haoran Chen",
+          "affiliation": "University of Wisconsin-Madison"
+        }
+      ],
+      "grade": "C",
+      "trace": "https://github.com/Greninja933/pc-5222-laughlin-gap/tree/5f7b494fb1871c6e002afcdea8ee2cda947f37e4/trace",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran the code and verified 4 of 4 claims. It consulted 10 literature sources. Closest related result: Xiang-Jian Hou (with advice from Ying-Hai Wu), `https://github.com/certainpineapple/Laughlin-torus-gap/tree/22144aa114af547e6b9e17403346f372244bdfff` (16 Oct 2026; independently confirmed public 11 Dec 2026 in `https://github.com/jpbruneton/open_quantum_problems/issues/118`), claims H^2 >= gamma H for every gamma < 0.04616733319001 on all flat magnetic tori (including square tori) with large systole and reports a Lean-checked sector endpoint ...",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. The mathematical proposition (existence of a uniform positive bulk gap for the full fermionic V1 interaction on large square tori at filling 1/3) is not new relative to two unpeer-reviewed GitHub proposed result proofs: Hou (Oct 2026, cited in the issue, confirmed public on 11 Dec 2026 by Open Quantum Problems issue #118) and Bradlyn et al. The submission omits citation to the closely related rectangular-torus Laughlin gap manuscript by Bradlyn et al. (`https://github.com/bbradlyn/hr-torus-proof`, `papers/laughlin/main.pdf`, Oct 2026), which obtains much sharper explicit thresholds on rectangular/square tori; the author should add it to the references for completeness. The standalone `Solution.lean` proves only the existential `HasBulkGap` target required by `Challenge.lean` and does not expose an explicit quantitative theorem stating the internal witness parameters (g = v_1*(1/200 - 10^-24), N_0 = 10^17), which are highly conservative compared to prior non-formalized torus bounds."
+        }
+      ],
+      "date": "2026-12-15",
+      "materials": "https://github.com/Greninja933/pc-5222-laughlin-gap",
+      "made_with": "GPT-6 via Codex"
+    }
+  ]
+}

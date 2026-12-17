@@ -1,0 +1,11 @@
+[PASS] Catalog audit: both #679 and #1358 are Checker-accepted (level A, L3) yet downgraded 2 grades to C;
+       #679 VR explicitly logs 'Benchmark-ceiling design note (verifier-side, not submitter error)'.
+[PASS] Exact rational ceiling verified:
+       b_1              = 0.000479012880058374533798
+       |H_L(t_1)|       = 3140449999943/5000000000000000 = 6.2808999998860003e-04
+       b_1 / |H_L(t_1)| = 239506440029187266899/314044999994300000000 = 0.7626500661801155
+       Qualitative record = 1/2 = 0.5000000000000000 (+52.5300% exceeded by deterministic replay)
+       24-decimal floor quantization gap < 1.592e-21 (< 2e-21): ceiling permanently saturated.
+       #1358 equal-tolerance breakdown threshold = 0.323603024661 (in (0.323, 0.324)).
+
+ALL PC-763 VERIFICATION CHECKS PASSED.

@@ -1,0 +1,11 @@
+[PASS] Catalog audit: PC-4440 asks an explicit either/or question; #615 is Audited Grade A refuting open-chain CUE;
+       still_open confirms 'refuted by Issue 615', yet the registered positive-only Lean checker rejected #615.
+[PASS] Exact Majorana Lie-algebra closure verified: dim(su(M) (+) su(M)) = {3: 30, 4: 126, 5: 510, 6: 2046} (forces commutant span{I, P}).
+[PASS] CUE quantile W_1 convergence verified: [(8, 0.06246), (16, 0.03384), (32, 0.01811), (64, 0.0096), (128, 0.00505)]
+[PASS] Explicit L=6 (D=32) dressed Floquet counterexample U = W U_d W^dagger verified:
+       ||W - I||_op = 0.099958 < 1/8; max normalized spacing shift = 1.019e-03
+       Tr_even(Z_1)/D = 0.0; min_j |<phi_j|Z_1|phi_j>| = 0.995476 > 3/4
+       ETH-violating fraction at eps=1/2 = 100.0% (32/32 eigenstates);
+       max Heisenberg drift ||U^-n Z_1 U^n - Z_1||_op (n=1..24) = 0.230979 < 1/2.
+
+ALL PC-4440 VERIFICATION CHECKS PASSED.

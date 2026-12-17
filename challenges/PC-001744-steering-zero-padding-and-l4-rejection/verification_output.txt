@@ -1,0 +1,10 @@
+[PASS] Catalog audit: PC-1744 status='open', Zhang-Chen (2026-12-05) absent from settled, #1644 VR confirms #497 L4 rejection.
+[PASS] Exact symbolic proof: rho_0 has maximally mixed marginals (I_2/2, I_3/3), eigenvalues {1/24 (x4), 5/12 (x2)};
+       zero-padding into C^2 x C^4 yields Bob marginal diag(1/3,1/3,1/3,0) != I_4/4, trivially satisfying
+       HasNonmaximallyMixedMarginal without genuine asymmetry, and exact hemisphere LHS model reproduces all PVMs.
+[PASS] Trine POVM separation verified (quantum score = 0.500000000000):
+       Exact optimal (#1644):  g* = 0.643809577278, S* = 0.490523023088306, eta* = 0.981046046176613
+       Quadrature cross-check: S(g*) ~= 0.49054817, S(2/3) [#497] ~= 0.49104892 < 14677/29700 = 0.49417508 < 0.5
+       Zhang-Chen (2026-12-05) S(1/sqrt(2)) ~= 0.49426223 < 0.5 (strictly separates PVMs from POVMs).
+
+ALL PC-1744 VERIFICATION CHECKS PASSED.

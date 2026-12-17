@@ -1,0 +1,13 @@
+[PASS] Catalog audit: PC-591 settled & still_open already cite Palsson (arXiv:2612.12980, C_LO < C_0 ~= 1.4508),
+       while #738 passed official checker at level A / L3 / improves_record=true (vs 1.53417336) and was downgraded to C.
+[PASS] Exact symbolic derivation: D[rho] = 3/(5R), E_eb = -3/(2R), E_ion = -9/(10R) =>
+       C_0 = (9/10)*(4*pi/3)^(1/3) = 1.4507927586148226766
+[PASS] Quantitative staleness of PC-591 exact-certificate checker:
+       True remaining open window (C_0 - C_bcc): 0.0065927586 ([1.4442, 1.450793])
+       Hardcoded records.json baseline:          1.53417336 (excess +0.083380601 over C_0)
+       #738 L3/level-A certified score:          1.5314481338305337 (excess +0.080655375, +5.559% over C_0,
+                                                  12.23x wider than the entire remaining open window!)
+       #738 fixed-measure dual floor:            1.53101025932225171 (still +0.080217501 above C_0)
+[PASS] Serial timeout violation: 382.981 s vs problem.yaml timeout 180 s (2.128x over limit).
+
+ALL PC-591 VERIFICATION CHECKS PASSED.

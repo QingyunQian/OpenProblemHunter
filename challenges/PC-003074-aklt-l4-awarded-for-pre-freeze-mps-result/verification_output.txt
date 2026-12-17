@@ -1,0 +1,10 @@
+[PASS] Catalog audit: #427 earned Machine-verified (official checker A/L4/1) yet was downgraded 2 grades to C;
+       official VR explicitly cites Garre Rubio et al. (arXiv:2603.28349v2) + Ren et al. (PRR 4, 013155).
+[PASS] Exact blocked 2-site coherent AKLT MPS verified:
+       4x4 minor det of blocked tensor B(z) = -4 (nonzero constant for ALL z in C => injectivity length = 1 block = 2 sites).
+       Exact identity exp(z Q^+)|AKLT> == Tr(prod B(z)) verified on L=4 (3 scar states, 0 mod 4) and L=6 (3 scar states, 2 mod 4), err < 1e-12.
+[PASS] Exact periodic AKLT Type-II quotient dims:
+       L=4 (pre-cutoff): r=1 -> dim(V/I)=0, r=2 -> dim(V/I)=11 (dim V=21, dim I=10)
+       L=6 (stabilized): r=1 -> dim(V/I)=0, r=2 -> dim(V/I)=1 (dim V=11, dim I=10; matches #481 counts 0, 1, 4).
+
+ALL PC-3074 VERIFICATION CHECKS PASSED.

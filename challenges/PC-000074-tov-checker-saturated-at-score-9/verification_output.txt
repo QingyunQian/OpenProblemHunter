@@ -1,0 +1,13 @@
+[PASS] Catalog audit: #314 (score 7, B), #323 (score 9, downgraded to C), #1062 (25-digit proof, capped at score 9 / level B / L3).
+[PASS] High-precision TOV integration (order-28 Taylor marching in x=r^2, 50 dps, step err = 1.99e-40):
+       eps_c* / eps_0 = 3.029097345971953711549
+       M_max          = 0.0851280110206033026219730234643  (R* = 0.24044574740039)
+       Matches #1062 (0.0851280110206033026219730 +/- 3.32e-26) within 2.346e-26.
+       Peak curvature d^2M/deps_c^2 = -0.003050572046; 1024-slice dP = 9.765625e-5,
+       half-slice quadratic variation = 3.63657e-12.
+[PASS] Registered checker max-parameter ceiling (1024/64/8):
+       Checker upper endpoint U = 0.0851280114510856
+       Upper excess U - M_max   = 4.304823e-10 (8.61x the 10-decimal half-step 5e-11)
+       Exceeds 10-decimal rounding threshold 0.08512801105 by +4.010856e-10 => score >= 10 / level A impossible.
+
+ALL PC-74 VERIFICATION CHECKS PASSED.
