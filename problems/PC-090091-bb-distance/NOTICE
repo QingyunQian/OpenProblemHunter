@@ -1,0 +1,20 @@
+PC-090091 · Certified bounds 32 <= d <= 48 of the [[1080, 4]] bivariate bicycle code BB_1080_4
+
+Copyright 2026 Qingyun Qian
+The Hong Kong University of Science and Technology (Guangzhou)
+https://github.com/QingyunQian
+
+Original source code in this directory is licensed under the Apache License,
+Version 2.0 (see LICENSE). Original proof text, documentation, and verification
+records are licensed under CC BY 4.0.
+
+Upstream data attribution:
+- BB_1080_4_34to48_Hx.txt (SHA-256:
+  07a8c382a2274214d734458812d4820aaa989eee43479bca47d9b22b493e21b2)
+  and BB_1080_4_34to48_Hz.txt (SHA-256:
+  d71244b60ae08179b5dfe6ad05baec8bf64aa232aaa87212abee8b3fdc62f88e)
+  are frozen from guluchen/DistQLDPC commit fae495bce77d6fff2cbb308aaca0676b45c8e98e
+  (data/matrices/tier5/).
+- The published weight-48 X-logical support is from DistQLDPC GH-146
+  (optimization/experiments/GH-146/witnesses/renamed-2026-11-07/BB_1080_4_34to48.X.w48.txt).
+  Upstream materials retain their own terms.

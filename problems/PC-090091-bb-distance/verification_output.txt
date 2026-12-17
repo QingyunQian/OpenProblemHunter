@@ -1,0 +1,73 @@
+=== VERIFY_ALL (UBSAN W=2..20 + O3 REPLAY W=2..24) ===
+PC-090091 Solver: rank(Hx)=538 rank(Hz)=538 k=4 ones_in_Hx=1 ones_in_Hz=1 dual_XZ=1 kerAT_block_min=66 erasure=1 split_depth=6
+W= 2 tasks=     0 nodes=           0 er=0/0 time=0.109s status=EMPTY
+W= 4 tasks=     0 nodes=           0 er=0/0 time=0.053s status=EMPTY
+W= 6 tasks=     0 nodes=           0 er=6/3 time=0.050s status=EMPTY
+W= 8 tasks=     0 nodes=           0 er=195/191 time=0.053s status=EMPTY
+W=10 tasks=    10 nodes=          57 er=300/234 time=0.051s status=EMPTY
+W=12 tasks=    16 nodes=         201 er=1400/1134 time=0.053s status=EMPTY
+W=14 tasks=   109 nodes=        2720 er=4686/3762 time=0.069s status=EMPTY
+W=16 tasks=   584 nodes=       12329 er=19782/16036 time=0.135s status=EMPTY
+W=18 tasks=  2645 nodes=       74943 er=79316/66390 time=0.445s status=EMPTY
+W=20 tasks= 23326 nodes=      474814 er=386493/336029 time=1.365s status=EMPTY
+PC-090091 Solver: rank(Hx)=538 rank(Hz)=538 k=4 ones_in_Hx=1 ones_in_Hz=1 dual_XZ=1 kerAT_block_min=66 erasure=1 split_depth=6
+W= 2 tasks=     0 nodes=           0 er=0/0 time=0.045s status=EMPTY
+W= 4 tasks=     0 nodes=           0 er=0/0 time=0.022s status=EMPTY
+W= 6 tasks=     0 nodes=           0 er=6/3 time=0.018s status=EMPTY
+W= 8 tasks=     0 nodes=           0 er=195/191 time=0.019s status=EMPTY
+W=10 tasks=    10 nodes=          57 er=300/234 time=0.018s status=EMPTY
+W=12 tasks=    16 nodes=         201 er=1400/1134 time=0.018s status=EMPTY
+W=14 tasks=   109 nodes=        2720 er=4686/3762 time=0.022s status=EMPTY
+W=16 tasks=   584 nodes=       12329 er=19782/16036 time=0.049s status=EMPTY
+W=18 tasks=  2645 nodes=       74943 er=79316/66390 time=0.147s status=EMPTY
+W=20 tasks= 23326 nodes=      474814 er=386493/336029 time=0.285s status=EMPTY
+W=22 tasks=110588 nodes=     3090545 er=2025674/1794785 time=1.384s status=EMPTY
+W=24 tasks=169308 nodes=    17012715 er=11209167/10231951 time=6.111s status=EMPTY
+[SHA-256] Hx=07a8c382a2274214d734458812d4820aaa989eee43479bca47d9b22b493e21b2
+[SHA-256] Hz=d71244b60ae08179b5dfe6ad05baec8bf64aa232aaa87212abee8b3fdc62f88e
+[Algebraic Spec] Hx == [A | B] and Hz == [B^T | A^T] verified bit-for-bit.
+[CSS & Girth] Row weight 6, column weight 3, Hx*Hz^T=0, zero 4-cycles in Hz (girth >= 6).
+[Ranks & Parity] rank(Hx)=538, rank(Hz)=538, k=4, 1_1080 in row(Hx) cap row(Hz) (even weights only).
+[Duality] p_dual maps row(Hx) <-> row(Hz) isometrically -> d_X = d_Z rigorously verified.
+[Translation Symmetry] <X, Y> = Z_18 x Z_30 (order 540) preserves both row spaces.
+[3-Block A^T Decomposition] 3 disjoint 180x180 blocks, rank 168 each, min nonzero ker(A^T) weight = 66.
+[Canonical Partition] Verified 271 valid q2 gap classes cover all |v_L| >= 2 supports.
+[Witnesses] Weight-48 X witness (coset 5), siblings (9, 12), and dual weight-48 Z witness all GF(2)-verified.
+[Transcript] W= 2 tasks=     0 nodes=          0 er=0/0 status=EMPTY OK
+[Transcript] W= 4 tasks=     0 nodes=          0 er=0/0 status=EMPTY OK
+[Transcript] W= 6 tasks=     0 nodes=          0 er=6/3 status=EMPTY OK
+[Transcript] W= 8 tasks=     0 nodes=          0 er=195/191 status=EMPTY OK
+[Transcript] W=10 tasks=    10 nodes=         57 er=300/234 status=EMPTY OK
+[Transcript] W=12 tasks=    16 nodes=        201 er=1400/1134 status=EMPTY OK
+[Transcript] W=14 tasks=   109 nodes=       2720 er=4686/3762 status=EMPTY OK
+[Transcript] W=16 tasks=   584 nodes=      12329 er=19782/16036 status=EMPTY OK
+[Transcript] W=18 tasks=  2645 nodes=      74943 er=79316/66390 status=EMPTY OK
+[Transcript] W=20 tasks= 23326 nodes=     474814 er=386493/336029 status=EMPTY OK
+[Transcript] W=22 tasks=110588 nodes=    3090545 er=2025674/1794785 status=EMPTY OK
+[Transcript] W=24 tasks=169308 nodes=   17012715 er=11209167/10231951 status=EMPTY OK
+[Transcript] W=26 tasks=172174 nodes=   97253418 er=65330614/60661095 status=EMPTY OK
+[Transcript] W=28 tasks=173531 nodes=  568685237 er=393418685/372323350 status=EMPTY OK
+[Transcript] W=30 tasks=174342 nodes= 3474428762 er=2453311419/2352582312 status=EMPTY OK
+[Replay UBSan+ASan] Bit-exact match across all W=2..20.
+[Replay -O3 -march=native] Bit-exact match across all W=2..24.
+ALL VERIFICATION CHECKS PASSED.
+
+=== POSITIVE CONTROLS ===
+[Control 1] PASS: Unmodified binary recovers weight-6 logical on translation-invariant subcode Hx_sub1 (rank 537, k=5) at W=6.
+[Control 2] PASS: Unmodified binary recovers weight-6 logical on translation-invariant subcode Hx_sub2 (rank 536, k=6) at W=6.
+[Control 3] PASS: --no-erasure and erasure=1 agree on EMPTY for W=2..20 and WITNESS W=6 on Hx_sub1.
+[Control 4] PASS: OMP_NUM_THREADS=1 and OMP_NUM_THREADS=16 emit bit-exact transcripts through W=18.
+ALL 4 POSITIVE BOUNDARY CONTROLS PASSED.
+
+=== NEGATIVE TRANSCRIPT AUDIT ===
+[SHA-256] Hx=07a8c382a2274214d734458812d4820aaa989eee43479bca47d9b22b493e21b2
+[SHA-256] Hz=d71244b60ae08179b5dfe6ad05baec8bf64aa232aaa87212abee8b3fdc62f88e
+[Algebraic Spec] Hx == [A | B] and Hz == [B^T | A^T] verified bit-for-bit.
+[CSS & Girth] Row weight 6, column weight 3, Hx*Hz^T=0, zero 4-cycles in Hz (girth >= 6).
+[Ranks & Parity] rank(Hx)=538, rank(Hz)=538, k=4, 1_1080 in row(Hx) cap row(Hz) (even weights only).
+[Duality] p_dual maps row(Hx) <-> row(Hz) isometrically -> d_X = d_Z rigorously verified.
+[Translation Symmetry] <X, Y> = Z_18 x Z_30 (order 540) preserves both row spaces.
+[3-Block A^T Decomposition] 3 disjoint 180x180 blocks, rank 168 each, min nonzero ker(A^T) weight = 66.
+[Canonical Partition] Verified 271 valid q2 gap classes cover all |v_L| >= 2 supports.
+[Witnesses] Weight-48 X witness (coset 5), siblings (9, 12), and dual weight-48 Z witness all GF(2)-verified.
+NEGATIVE TRANSCRIPT AUDIT PASSED: 20505 / 20505 malformed transcript variants rejected.
