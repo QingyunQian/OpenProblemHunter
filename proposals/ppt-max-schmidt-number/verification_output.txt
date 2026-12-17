@@ -1,0 +1,37 @@
+============================================================================
+CALIBRATION SUITE: Maximum Schmidt Number M_PPT(d) of PPT States
+============================================================================
+[Test 1] Classic 3x3 Tiles UPB PPT state (SN = 2 = M_PPT(3)) and negative controls
+  Tiles 3x3 UPB state: Tr=1, min eig=-1.80e-16, min eig(PT)=-1.80e-16 (PPT), ||R(rho)||_1=1.087412 > 1 (SN >= 2, hence SN = 2 = M_PPT(3)). PASS.
+  Negative controls caught: Phi_3 min eig(PT) = -0.333333 < 0 (NPT); |00><00| realignment norm = 1.000000 (separable). PASS.
+
+[Test 2] Gurvir Singh (Dec 13, 2026, arXiv:2612.20617v1): rank-8 4x4 PPT state with SN = 3
+  2x4 core tau: min eig(tau^TA) = 1.353e-03 >= 0, exact sum q(y) = -2/3 < 0.
+  4x4 state rho_delta: rank = 8, min eig(R_delta^Gamma) = 0.000166 > 0 (strictly PPT).
+  Witness W: Tr(W R_delta) = -0.3333333327 (exact -1/3), signature = (1 neg, 15 pos).
+  Rank-<=2 range branches (1000 samples): min q(rank D<=1) = 1.134e-03 >= 0, min q(f(y)=0) = 7.409e-01 >= 0.
+  Negative control |00><00|: <00|W|00> = 1.072e-04 > 0. PASS.
+
+[Test 3] Huber-Lami-Lancien-Muller-Hermes (PRL 2018, arXiv:1802.04975v1, Thm. 3.2)
+  (d1=2, d2=3) -> d=6: min eig(rho)=-1.51e-17, min eig(rho^TB)=-1.74e-17 (PPT), witness min eig = -0.666667 (exact -0.666667) -> certifies SN >= 2. PASS.
+  (d1=2, d2=5) -> d=10: min eig(rho)=-7.49e-18, min eig(rho^TB)=-3.39e-18 (PPT), witness min eig = -0.300000 (exact -0.300000) -> certifies SN >= 3. PASS.
+
+[Test 4] Johnston-Lovitz (Sept 2026, arXiv:2609.11849v1, Lemma 4 & Thm. 7)
+  d=3: rank(sigma)=5 (2d-1), lambda_min(sigma^Gamma)=3.33333333e-02 (exact 3.33333333e-02), perturbed rho min eig(PT)=3.0669e-02 >= 0, JL SN lb=1.
+  d=4: rank(sigma)=7 (2d-1), lambda_min(sigma^Gamma)=7.14285714e-03 (exact 7.14285714e-03), perturbed rho min eig(PT)=6.9740e-03 >= 0, JL SN lb=2.
+  d=5: rank(sigma)=9 (2d-1), lambda_min(sigma^Gamma)=1.58730159e-03 (exact 1.58730159e-03), perturbed rho min eig(PT)=1.5735e-03 >= 0, JL SN lb=2.
+  d=6: rank(sigma)=11 (2d-1), lambda_min(sigma^Gamma)=3.60750361e-04 (exact 3.60750361e-04), perturbed rho min eig(PT)=3.5926e-04 >= 0, JL SN lb=3.
+  Known M_PPT(d) landscape as of Dec 2026 (equal local dimensions d x d):
+    d= 2: M_PPT(2) 1 (exact)                | Peres / HHH 1996
+    d= 3: M_PPT(3) 2 (exact)                | Horodecki 1997; Yang-Leung-Tang 2016
+    d= 4: M_PPT(4) 3 (exact, Dec 2026)      | Singh 2612.20617; Lee 2612.11228; Diebra-Romero-Palleja-Sanpera 2612.24949
+    d= 5: M_PPT(5) in {3, 4, 5} (OPEN)      | SN>=3 (embedding d=4 / Krebs-Gachechiladze 2024); JL gives 2
+    d= 6: M_PPT(6) in {3, 4, 5, 6} (OPEN)   | SN>=3 (Pal-Vertesi 2019 / Park 2026); JL gives 3
+    d= 7: M_PPT(7) in {4, 5, 6, 7} (OPEN)   | SN>=4 (Krebs-Gachechiladze 2026); JL gives 4
+    d=10: M_PPT(10) in {6, ..., 10} (OPEN)   | JL Thm. 1: 10 - floor(sqrt(19)) = 6 > d/2
+    d=16: M_PPT(16) in {11, ..., 16} (OPEN)  | JL Thm. 1: 16 - floor(sqrt(31)) = 11
+  Johnston-Lovitz checks PASS.
+
+============================================================================
+ALL CHECKS PASSED in 0.030s (exit code 0).
+============================================================================

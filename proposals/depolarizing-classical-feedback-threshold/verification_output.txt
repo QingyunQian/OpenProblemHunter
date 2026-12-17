@@ -1,0 +1,45 @@
+==============================================================================
+CALIBRATION SUITE: Qubit Depolarizing Classical-Feedback Threshold (op_4971360439c39226)
+==============================================================================
+
+[1] Choi Matrix CPTP and Entanglement-Breaking Threshold (p = 2/3)
+  p=0.100000: min_eig(theta)=+0.025000, min_eig(theta^TB)=-0.425000 -> EB=False
+  p=0.500000: min_eig(theta)=+0.125000, min_eig(theta^TB)=-0.125000 -> EB=False
+  p=0.666667: min_eig(theta)=+0.166667, min_eig(theta^TB)=+0.000000 -> EB=True
+  p=0.800000: min_eig(theta)=+0.200000, min_eig(theta^TB)=+0.100000 -> EB=True
+  PASS: D_p is CPTP everywhere and entanglement-breaking iff p >= 2/3.
+
+[2] Exact Reproduction of Published Bounds (Wilde arXiv:2610.04831, Table 1 & Sec. 7)
+      p |       C(D_p) |     U_F(D_p) |       U_flag |      Upsilon |     C_E(D_p) |     U_F - C
+  -------------------------------------------------------------------------------------------
+   0.10 | 0.7136030429 | 0.7897376813 | 0.8622556249 | 0.8811278124 | 1.4968162683 |   7.613e-02
+   0.25 | 0.4564355568 | 0.5064360850 | 0.6556390622 | 0.7028195311 | 1.0066072710 |   5.000e-02
+   0.40 | 0.2780719051 | 0.2868844512 | 0.4490224996 | 0.5245112498 | 0.6432203506 |   8.813e-03
+   0.50 | 0.1887218755 | 0.1889430634 | 0.3112781245 | 0.4056390622 | 0.4512050593 |   2.212e-04
+  PASS: Every Table 1 entry reproduced to < 1e-9; strict hierarchy C < U_F < U_flag < Upsilon < C_E verified.
+
+[3] High-Precision Check of Wilde Prop. 7.2: U_F(D_p) > C(D_p) Throughout (0, 2/3)
+  p=0.55: U_F - C = 9.39722e-7 bits (attained at 1 - r* = 4.2542e-5)
+  p=0.58: U_F - C = 3.12744e-10 bits (attained at 1 - r* = 2.5654e-8)
+  p=0.60: U_F - C = 2.75488e-15 bits (attained at 1 - r* = 3.8191e-13)
+  PASS: Strict converse gap U_F(D_p) > C(D_p) confirmed even close to p = 2/3.
+
+[4] Negative Controls
+  EB regime p=0.666667: U_F = 0.0817041659 == C = 0.0817041659 (gap = 0, kappa = 0)
+  EB regime p=0.750000: U_F = 0.0455659971 == C = 0.0455659971 (gap = 0, kappa = 0)
+  EB regime p=0.900000: U_F = 0.0072255460 == C = 0.0072255460 (gap = 0, kappa = 0)
+Candidate check at p = 0.50000000, claimed rate R = 0.2000000000 bits/use:
+  Unassisted capacity C(D_p)      = 0.1887218755
+  Wilde EoF converse U_F(D_p)     = 0.1889430634
+  VERDICT: INVALID — exceeds Wilde's converse U_F(D_p) by 1.105694e-02 bits.
+Candidate check at p = 0.70000000, claimed rate R = 0.0660319446 bits/use:
+  Unassisted capacity C(D_p)      = 0.0659319446
+  Wilde EoF converse U_F(D_p)     = 0.0659319446
+  VERDICT: INVALID — p >= 2/3 is entanglement-breaking; C_<-(D_p) = C(D_p).
+Candidate check at p = 0.50000000, claimed rate R = 0.1888000000 bits/use:
+  Unassisted capacity C(D_p)      = 0.1887218755
+  Wilde EoF converse U_F(D_p)     = 0.1889430634
+  VERDICT: CONSISTENT WITH CONVERSES and STRICTLY ABOVE C(D_p) by 7.812446e-05 bits (if backed by a valid adaptive code proof, would certify p_* >= 0.50000000).
+  PASS: Negative controls correctly reject converse-violating and EB-regime advantage claims.
+
+ALL CALIBRATIONS AND NEGATIVE CONTROLS PASSED in 0.612s.

@@ -1,0 +1,31 @@
+==========================================================================
+CALIBRATION: Smallest Output Dimension Violating MOE Additivity (p = 1)
+==========================================================================
+
+[1] Certified upper bound d_min <= 182 (Leung-Lovitz-Nechita-Wu, arXiv:2607.15210v2, Prop. 6.1):
+    k=182, t=27/100000, L=162513/10^6, z=2077/2000 (50-digit mpmath):
+    Lemma C.1: 1/(k(k-1)) = 3.035638e-05 < t = 2.700000e-04, u_bar = 0.0081905 < 0.25 [PASS]
+    Lemma C.2: U_182,t(L, z) = -1.659812476e-8 < 0  =>  L*_182,t <= L [PASS]
+    One-copy LB : h_182(L)         = 4.797487294611693 nats (> 4.79748729461169)
+    Two-copy UB : S_1(lambda^Bell) = 9.594497028121083 nats (< 9.59449702812109)
+    Certified gap: 2 h_182(L) - S_1(Bell) = 0.000477561102304 > 477/10^6 => d_min <= 182 [PASS]
+
+[2] Belinschi-Collins-Nechita (arXiv:1305.1567, Thm. 6.3) random-Stinespring threshold:
+    BCN ensemble k=182: min_t D(182, t) = +0.00043591311 > 0 (no Bell violation)
+    BCN ensemble k=183: min_t D(183, t) =  -0.00012297463 < 0 (first BCN violation)
+    BCN t=1/2 threshold: D(275, 1/2) = +0.000679448 > 0, D(276, 1/2) = -0.000168853 < 0
+    BCN 1-bit limit: D(10^8, 1/2) = -0.68946299 -> -ln(2) = -0.69314718 [PASS]
+
+[3] Small-dimension contrast: explicit 4 -> 3 CHLMW pair (arXiv:2608.17376v2, d = 3):
+    CPTP verified: err(N_R)=2.2e-16, err(N_Sbar)=4.2e-16
+    Joint output spectrum matches {51,51,39,39,36,36,35,35,0}/322 (max err=6.9e-17)
+    p = 0 (Hartley): joint output rank = 8 < 3*3 = 9 (strict violation) [PASS]
+    p = 1/22 (KG26): S_(1/22)(joint) = 2.078916 < S_min(R)+S_min(Sbar) ~ 2.165137 (violation) [PASS]
+    p = 1 (von Neumann): S_1(joint) = 2.067434 > S_min(R)+S_min(Sbar) ~ 1.730234 (NO violation) [PASS]
+
+[4] Negative controls:
+    (a) d = 1 trace channel: S_joint = -0.00e+00 (trivial additivity => d_min >= 2) [PASS]
+    (b) King d=2 unital x non-unital (Bell input): S_joint = 0.947015 >= S_min(dep) + S_min(AD) = 0.422709 [PASS]
+    (c) Non-CPTP Kraus list rejected (cptp_err=1.768 > 0) [PASS]
+
+ALL CHECKS PASSED in 0.27s.

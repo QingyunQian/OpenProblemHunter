@@ -1,0 +1,28 @@
+============================================================================
+CALIBRATION SUITE: Untrusted Quantum Key Repeater from Undistillable Links
+============================================================================
+[Test 1] Baeuml-Christandl-Horodecki-Winter (Nat. Commun. 2015, arXiv:1402.5927v2) QFT pbit
+  d=2: Tr(gamma)=1, PSD=True, pbit z=0.500000 (exact 1/2), e=0.00e+00, ||X^TB||_1=0.70710678 (exact 1/sqrt(2)=0.70710678). PASS.
+  d=3: Tr(gamma)=1, PSD=True, pbit z=0.500000 (exact 1/2), e=0.00e+00, ||X^TB||_1=0.57735027 (exact 1/sqrt(3)=0.57735027). PASS.
+  d=4: Tr(gamma)=1, PSD=True, pbit z=0.500000 (exact 1/2), e=0.00e+00, ||X^TB||_1=0.50000000 (exact 1/sqrt(4)=0.50000000). PASS.
+
+[Test 2] Blakaj-Theurer-Horodecki (arXiv:2611.37916v1, Lemma 1 & Thm. 1) on PPT key links
+  Exact barrier algebra: f(e) = sqrt(e(1-e)) + e at e = 1/10 equals 2/5 == 1/2 - 1/10. PASS.
+  HPHH 4D PPT key state tau_0: Tr=1, ||tau_0^TB - tau_0||=1.11e-16 (PPT-invariant, E_D=0), one-way key k_0 = 1 - h_2(2-sqrt(2)) = 0.02133992 > 1/50.
+  Swap on tau_0 (x) tau_0 via Phi_4 (p_succ=0.0625): e=0.4853, z=0.085786 <= 4-op rhs=0.985065, dist_lb=0.4853 >= 0.10. PASS.
+  20 random entangled Charlie projections on tau_0 (x) tau_0: max(z - rhs_4op) = -9.195e-01 <= 0, min pbit dist_lb = 0.4916 >= 0.10. PASS.
+
+[Test 3] Das-Baeuml-Horodecki (arXiv:2612.02372v1, Eq. 5, Lemma S7, Thm. 4): Superactivation pair
+  eta_d (d=3,4,8): PSD & PPT verified (hence E_D(eta_8) = 0).
+  Faisal rho_* = (23 I_64 - 3 F_8)/1448: Tr(F_8 rho_*) = -0.00552486 (-1/181), min eig(rho_*^TB) = -6.90607735e-04 (-1/1448), E_D(rho_*) = 0.
+  Bell contraction on rho_* (x) eta_8: ||R - R_exact|| = 7.55e-20, p_succ = 241/1019392,
+    Bell fidelity = 121/241 = 0.50207469 > 1/2, min eig(PT) = -1/482 = -0.00207469 < 0.
+  Confirms E_D^{AB:C1C2}(rho_* (x) eta_8) > 0 despite E_D(rho_*) = E_D(eta_8) = 0 (breaks BTH26 Thm. 1 hypothesis). PASS.
+
+[Test 4] Negative controls: distillable Bell links vs. separable classical links
+  Distillable Bell swap (Phi_2 (x) Phi_2): p_succ=0.2500, e=0.00e+00, z=0.500000 >> 4-op rhs=0.00e+00 (exact pbit achieved, dist=0). PASS.
+  Separable classical swap: p_succ=0.2500, e=0.00e+00, z=0.00e+00 <= 4-op rhs=0.00e+00, dist_lb=0.5000 >= 0.50. PASS.
+
+============================================================================
+ALL CHECKS PASSED in 0.045s (exit code 0).
+============================================================================

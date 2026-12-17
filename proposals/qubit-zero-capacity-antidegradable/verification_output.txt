@@ -1,0 +1,36 @@
+==============================================================================
+CALIBRATION SUITE: Qubit Zero Capacity vs. Antidegradability (op_c8cdad6043806a55)
+==============================================================================
+
+[1] Choi-Rank-2 Qubit Dichotomy (Wolf & Perez-Garcia quant-ph/0607070; CRS 0802.1360 Thm. 19)
+  (u=0.30, v=0.30) [AD gamma=sin^2(0.3)<1/2, degradable]: degradable (||D o N - N^c||=1.8e-16)
+  (u=1.10, v=1.10) [AD gamma=sin^2(1.1)>1/2, antidegradable]: antidegradable (||A o N^c - N||=9.6e-17)
+  (u=0.40, v=0.70) [Generic degradable (|sin v| <= |cos u|)]: degradable (||D o N - N^c||=5.0e-16)
+  (u=0.90, v=1.20) [Generic antidegradable (|cos u| <= |sin v|)]: antidegradable (||A o N^c - N||=1.6e-16)
+  (u=0.50, v=1.07) [Boundary: both degradable & antidegradable]: degradable (||D o N - N^c||=1.8e-16)
+  PASS: Every Choi-rank-2 qubit channel satisfies the exact degradable/antidegradable dichotomy.
+
+[2] Unital (Pauli) Qubit Antidegradability Threshold (CRS arXiv:0802.1360 Thm. 7)
+  Depolarizing p=0.150000 (q=3p/4=0.112500): CRS_LHS=0.225000 -> antidegradable=False, I_c(I/2)=+0.314281
+  Depolarizing p=0.250000 (q=3p/4=0.187500): CRS_LHS=0.375000 -> antidegradable=False, I_c(I/2)=+0.006607
+  Depolarizing p=0.300000 (q=3p/4=0.225000): CRS_LHS=0.450000 -> antidegradable=False, I_c(I/2)=-0.125809
+  Depolarizing p=0.333333 (q=3p/4=0.250000): CRS_LHS=0.500000 -> antidegradable=True , I_c(I/2)=-0.207519
+  Depolarizing p=0.500000 (q=3p/4=0.375000): CRS_LHS=0.750000 -> antidegradable=True , I_c(I/2)=-0.548795
+  Asymmetric non-antidegradable w=[0.8, 0.12, 0.05, 0.03]: CRS_LHS=0.376190 -> antidegradable=False
+  Asymmetric antidegradable w=[0.6, 0.25, 0.1, 0.05]: CRS_LHS=0.740628 -> antidegradable=True
+  PASS: Unital qubit antidegradability threshold p >= 1/3 (q >= 1/4) and open gap verified.
+
+[3] Qutrit (d = 3) Separation Benchmark (Zhu & Wang arXiv:2607.24693v3 Sec. 3, Eqs. (6)-(10))
+  omega_Lambda^(TA) spectrum = [-0.083333, -0.083333, -0.083333, -0.0, 0.25, 0.25, 0.25, 0.25, 0.25] (NPT -> NOT PPT!)
+  J(|0><0|) = diag([0.333333, -0.333333, 0.666667, 0.666667]) -> NOT positive!
+  Complete observable shadowing: unbiased_err=1.11e-16, min_eig(Choi(Delta_J))=-1.99e-16, Eq.(8) factorization_err=1.78e-16
+  Non-antidegradability dual (Prop. S16): min_eig(M)=+0.000e+00, Tr(Z J(Lambda))+Tr(H)=-0.750000 < 0 -> NOT antidegradable!
+  PASS: Zhu-Wang qutrit channel Lambda verified as CPTP, NPT, Q=P=0, and non-antidegradable.
+
+[4] Negative Controls
+  AD(gamma=0.25): I_c(I/2)=+0.410870 > 0; non-antidegradability dual obj=-0.5000 < 0 (certified).
+  Bogus dual on antidegradable AD(0.75): rejected as expected (min_eig=-0.5000, obj=+0.0000).
+  Unbiased-only inverse on AD(0.25) (Remark S10): unbiased_err=1.57e-16, min_eig(Choi(Delta_J))=-5.0000 < 0 -> rejected as expected!
+  PASS: All negative controls behaved as expected.
+
+ALL CALIBRATIONS AND NEGATIVE CONTROLS PASSED in 0.014s.

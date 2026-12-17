@@ -1,0 +1,47 @@
+==============================================================================
+CALIBRATION SUITE: Pure-Loss Multimode Minimum Output Entropy (op_3cd14aef409b226b)
+==============================================================================
+
+[1] Fock-Space Pure-Loss Channel CPTP & Thermal Covariance
+  Exact truncated TP error = 9.35e-16; thermal covariance ||E_tau(omega_K) - omega_{tau K}|| = 4.17e-17
+  S(omega_0.25) = 0.9024101186 == g(0.25), S(E_0.6(omega_0.25)) = 0.6424237795 == g(0.15)
+  PASS: Fock-space pure-loss channel is exact and thermally covariant.
+
+[2] One-Mode Theorem Calibration (De Palma, Trevisan & Giovannetti arXiv:1605.00441 Thm. 1)
+  Fock mixture (|0>,|1>)      : S_in=1.000000 (K=0.2938) -> S_out=0.811278 >= g(tau K)=0.633296 (margin=+0.177982)
+  Fock mixture (|0>,|2>)      : S_in=0.970951 (K=0.2804) -> S_out=1.156780 >= g(tau K)=0.613206 (margin=+0.543573)
+  Non-Gaussian parity mixture : S_in=0.881291 (K=0.2410) -> S_out=1.251395 >= g(tau K)=0.551774 (margin=+0.699622)
+  Random 4-level Fock state   : S_in=1.233034 (K=0.4138) -> S_out=1.406100 >= g(tau K)=0.797697 (margin=+0.608403)
+  PASS: All non-Gaussian 1-mode states strictly exceed the thermal optimum g(tau K).
+
+[3] Two-Mode (n = 2) Calibrations: Thermal Product, Correlated Classical, and Entangled Non-Gaussian
+  Thermal product (K=0.15): S_out=0.78485132 vs 2*g(tau K)=0.78485017 (|diff|=1.15e-06)
+  Correlated diagonal (|00>,|11>): S_out=1.548795 > conj=0.601061 > DP19=0.544308 > qEPI=0.543107 (margin=+0.947734)
+  Entangled Bell mixture         : S_out=1.370119 > conj=0.525892 > DP19=0.475140 > qEPI=0.474162 (margin=+0.844227)
+  Entangled 2-photon NOON mix    : S_out=1.706008 > conj=0.582587 > DP19=0.527271 > qEPI=0.526125 (margin=+1.123421)
+  Random entangled 2-mode state  : S_out=2.523969 > conj=1.643491 > DP19=1.539930 > qEPI=1.535910 (margin=+0.880478)
+  PASS: All 2-mode test states satisfy Strong Conjecture 2 with strict positive margin.
+
+[4] Universal Multimode Lower-Bound Comparison (per mode, bits)
+   tau |    K |  qEPI (FDP25) |   DP19 Thm. 6 | Conj g(tau K) | Gap (Conj-DP19)
+  ----------------------------------------------------------------------------
+   0.2 |  0.2 |    0.19337130 |    0.19902697 |    0.24460112 |      0.04557415
+   0.2 |  0.5 |    0.40011735 |    0.41334856 |    0.48344669 |      0.07009812
+   0.2 |  1.0 |    0.67807191 |    0.69784344 |    0.78002691 |      0.08218347
+   0.2 |  2.0 |    1.10433666 |    1.12737166 |    1.20836880 |      0.08099714
+   0.5 |  0.2 |    0.44210106 |    0.44326340 |    0.48344669 |      0.04018328
+   0.5 |  0.5 |    0.84722574 |    0.84937742 |    0.90241012 |      0.05303270
+   0.5 |  1.0 |    1.32192809 |    1.32446125 |    1.37744375 |      0.05298250
+   0.5 |  2.0 |    1.95419631 |    1.95648180 |    2.00000000 |      0.04351820
+   0.8 |  0.2 |    0.65418833 |    0.65424618 |    0.67140176 |      0.01715558
+   0.8 |  0.5 |    1.18805966 |    1.18815013 |    1.20836880 |      0.02021867
+   0.8 |  1.0 |    1.76553475 |    1.76562769 |    1.78393691 |      0.01830922
+   0.8 |  2.0 |    2.48542683 |    2.48550139 |    2.49921517 |      0.01371379
+  PASS: Strict hierarchy qEPI < DP19 Thm. 6 < g(tau K) confirmed across all (tau, K) > 0.
+
+[5] Negative Controls
+  Unconstrained vacuum input: S_out = 0.000000 < 2 g(0.25) = 1.804820 (entropy constraint essential).
+  Unequal thermal product (K1=0.10, K2=1.2997, same S_in): S_out=1.885836 > equal-K thermal 1.804820 (strict convexity verified).
+  PASS: Negative controls confirm necessity of entropy constraint and equal-temperature symmetry.
+
+ALL CALIBRATIONS AND NEGATIVE CONTROLS PASSED in 0.004s.

@@ -1,0 +1,33 @@
+==========================================================================
+CALIBRATION: Minimum Stabilizer Span of the n-Qubit Symmetric Subspace
+==========================================================================
+
+[1] Exact stabilizer-state enumeration (n = 1, 2, 3):
+    n=1: |Stab_n| =    6 (matches formula 2^n prod(2^k+1) = 6) [PASS]
+    n=2: |Stab_n| =   60 (matches formula 2^n prod(2^k+1) = 60) [PASS]
+    n=3: |Stab_n| = 1080 (matches formula 2^n prod(2^k+1) = 1080) [PASS]
+
+[2] Exact minimal stabilizer spans r_n = n + 1 for n = 1..5:
+    n=1: dim Sym^n = 2, certified r_1 = 2 (max Dicke residual = 0.00e+00, real witness = ['|0^n>', '|1^n>']) [PASS]
+    n=2: dim Sym^n = 3, certified r_2 = 3 (max Dicke residual = 1.57e-16, real witness = ['|0^n>', '|1^n>', 'O_n(b=0,c=0)']) [PASS]
+    n=3: dim Sym^n = 4, certified r_3 = 4 (max Dicke residual = 2.63e-16, real witness = ['|0^n>', '|1^n>', 'E_n(b=0,c=0)', 'O_n(b=0,c=0)']) [PASS]
+    n=4: dim Sym^n = 5, certified r_4 = 5 (max Dicke residual = 4.39e-16, real witness = ['|0^n>', '|1^n>', 'E_n(b=0,c=0)', 'O_n(b=0,c=0)', 'O_n(b=1,c=0)']) [PASS]
+    n=5: dim Sym^n = 6, certified r_5 = 6 (max Dicke residual = 4.29e-16, real witness = ['|0^n>', '|1^n>', 'E_n(b=0,c=0)', 'E_n(b=1,c=0)', 'O_n(b=0,c=0)', 'O_n(b=1,c=0)']) [PASS]
+
+[3] First strict separation r_n > dim Sym^n at n = 6:
+    n=6: span of ALL symmetric 6-qubit stabilizer states has dim 6 < 7 = dim Sym^6(C^2)
+         => no 7 stabilizer states can span Sym^6(C^2), proving r_6 >= 8 [PASS]
+    n=6: explicit 9-state stabilizer span certified (6 symmetric + 3 pair-Bell, max residual = 1.31e-15) => 8 <= r_6 <= 9, gamma_sym <= log_2(9)/6 = 0.528321 [PASS]
+
+[4] Primary-literature asymptotic bounds on gamma_sym = lim (log_2 r_n)/n:
+    Liu-Zhou (arXiv:2612.02236v1, Thm. 1, k=16, t=64): RHS = 0.174957 > 1/6 = 0.166667 => chi(|T>^n) >= 2^(n/384) [PASS]
+    Liu-Zhou (arXiv:2612.02236v1, Prop. A.1): a = log_2(4/3) = 0.415037, lower bound = a - 1/2 + 1/(16a) = 0.06562630 > 1/16 = 0.0625 [PASS]
+    Lovitz-Steffan (arXiv:2110.07781, Prop. 5.2 & 5.3): r_n = chi_n = O(2^(n/2)) => gamma_sym <= 0.500000 [PASS]
+    Current open gap (conditional on Nov 2026 tensor-spectrum inputs): [0.065626, 0.500000]
+
+[5] Negative controls:
+    (a) 3 stabilizer states for n=3 (dim=4): spans_sym=False, max Dicke residual=1.0000 > 0 [PASS]
+    (b) Dicke basis at n=3 contains non-stabilizer |D_1^3> (Pauli count 2 != 8): valid_stabilizers=False [PASS]
+    (c) All real symmetric 6-qubit stabilizer states: spans_sym=False, max Dicke residual=0.7071 > 0 [PASS]
+
+ALL CHECKS PASSED in 0.29s.

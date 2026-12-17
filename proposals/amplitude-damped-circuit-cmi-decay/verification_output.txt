@@ -1,0 +1,33 @@
+==========================================================================
+CALIBRATION: CMI Decay in 1D Amplitude-Damped Random Quantum Circuits
+==========================================================================
+
+[1] Single-qubit amplitude-damping channel N_gamma & Mele et al. (arXiv:2403.13927) constant:
+    gamma=0.10: CPTP err=1.1e-16, N(I)=I+0.10Z (non-unital), Mele c(gamma)=0.873333 < 1 [PASS]
+    gamma=0.25: CPTP err=1.1e-16, N(I)=I+0.25Z (non-unital), Mele c(gamma)=0.708333 < 1 [PASS]
+    gamma=0.50: CPTP err=2.2e-16, N(I)=I+0.50Z (non-unital), Mele c(gamma)=0.500000 < 1 [PASS]
+    gamma=1.00: CPTP err=0.0e+00, N(I)=I+1.00Z (non-unital), Mele c(gamma)=0.333333 < 1 [PASS]
+
+[2] Exact 1D brick-wall Haar-random circuits (n = 6 qubits, 20 realizations):
+    gamma=0.00, d= 4: E[I(X:Z|Y)] = [l=1:2.3818e-01, l=2:1.9641e-01, l=3:1.3882e-01, l=4:1.0765e-01, l=5:5.4847e-02]
+    gamma=0.00, d= 8: E[I(X:Z|Y)] = [l=1:2.3578e-01, l=2:2.1837e-01, l=3:1.8925e-01, l=4:1.5820e-01, l=5:8.6194e-02]
+    gamma=0.00, d=12: E[I(X:Z|Y)] = [l=1:2.6187e-01, l=2:2.5120e-01, l=3:2.2574e-01, l=4:1.8845e-01, l=5:1.0869e-01]
+    gamma=0.25, d= 4: E[I(X:Z|Y)] = [l=1:6.2334e-03, l=2:3.0536e-03, l=3:7.1678e-04, l=4:5.4498e-04, l=5:1.1071e-04]
+    gamma=0.25, d= 8: E[I(X:Z|Y)] = [l=1:2.3455e-03, l=2:1.4662e-03, l=3:8.0390e-05, l=4:5.6875e-05, l=5:9.1189e-06]
+    gamma=0.25, d=12: E[I(X:Z|Y)] = [l=1:1.8880e-03, l=2:8.1688e-04, l=3:6.0705e-05, l=4:4.2669e-05, l=5:4.9525e-06]
+    gamma=0.50, d= 4: E[I(X:Z|Y)] = [l=1:6.0970e-04, l=2:3.4397e-04, l=3:1.3817e-05, l=4:1.1209e-05, l=5:9.9935e-07]
+    gamma=0.50, d= 8: E[I(X:Z|Y)] = [l=1:4.7670e-04, l=2:2.4529e-04, l=3:6.8195e-06, l=4:3.1209e-06, l=5:4.8088e-07]
+    gamma=0.50, d=12: E[I(X:Z|Y)] = [l=1:3.9361e-04, l=2:2.6911e-04, l=3:1.1673e-05, l=4:9.5822e-06, l=5:4.9252e-07]
+    Amplitude damping suppresses long-range CMI (l=5) by >20x at gamma=0.5 vs gamma=0 [PASS]
+
+[3] Mele et al. (arXiv:2403.13927, Thm. 2) Pauli observable decay check (n = 4, gamma = 0.25):
+    d=2: E[(Tr(Z_0 C(rho-sigma)))^2] = 1.835946e-01 <= c(0.25)^(d+1) = 3.553964e-01 [PASS]
+    d=4: E[(Tr(Z_0 C(rho-sigma)))^2] = 4.431062e-02 <= c(0.25)^(d+1) = 1.783152e-01 [PASS]
+    d=6: E[(Tr(Z_0 C(rho-sigma)))^2] = 5.732136e-03 <= c(0.25)^(d+1) = 8.946718e-02 [PASS]
+
+[4] Negative controls:
+    (a) Noiseless (gamma=0, d=12) retains large CMI at l=5: 0.1087 bits [PASS]
+    (b) Global even-parity state (n=6): I({0}:{5}|{1..4}) = 1.000000 bits, L1 = 1.000000 [PASS]
+    (c) Full reset limit (gamma=1.0, d=4): max CMI = 3.20e-15 bits [PASS]
+
+ALL CHECKS PASSED in 0.83s.

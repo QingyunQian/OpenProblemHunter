@@ -1,0 +1,33 @@
+============================================================================
+CALIBRATION SUITE: PPT Distillable Entanglement of Bell-Diagonal States
+============================================================================
+[Test 1] Rains bound U_2 = 1 - h_2(F), primal/dual certificates, and 1-copy Rains LP
+  isotropic F=3/4           : U_2=0.1887218755, D(rho||tau)=0.1887218755, ||G_*^TB||_inf=1.000000, F_PPT(K=2)=0.7500, E_N=0.584963.
+  rank-3 face F=3/4         : U_2=0.1887218755, D(rho||tau)=0.1887218755, ||G_*^TB||_inf=1.000000, F_PPT(K=2)=0.7500, E_N=0.584963.
+  asymmetric full-rank      : U_2=0.2780719051, D(rho||tau)=0.2780719051, ||G_*^TB||_inf=1.000000, F_PPT(K=2)=0.8000, E_N=0.678072.
+  separable negative control: PPT/separable (min eig PT=0.000), N=0, F_PPT(K=2)=0.5000 (=1/K). PASS.
+
+[Test 2] Barber-Pirandola (arXiv:2611.33317v2, Thm. 1(a) & App. C): Rank-3 exact balance identity
+  p=(0.75,0.12,0.12,0): ||2F|G^TB| + 2e|A^TB| - I|| = 5.67e-16, D_PPT = 1 - h_2(0.75) = 0.1887218755. PASS.
+  p=(0.80,0.15,0.05,0): ||2F|G^TB| + 2e|A^TB| - I|| = 7.85e-16, D_PPT = 1 - h_2(0.80) = 0.2780719051. PASS.
+  p=(0.60,0.39,0.01,0): ||2F|G^TB| + 2e|A^TB| - I|| = 4.97e-16, D_PPT = 1 - h_2(0.60) = 0.0290494055. PASS.
+
+[Test 3] Barber-Pirandola (arXiv:2611.33317v2, Thm. 1(b), Prop. 1, Table I, App. G)
+  Complex pencil H(z) verified (C_iso = 0.1250, H(-1)=1); rank-3 face negative control cusp slope = 0.500000 (exact 1/2). PASS.
+  Table I reproduction at F=3/4 (U_2 = 0.1887218755):
+    delta= 0.08333: Prop.1 lb=0.068990 (paper 0.068990), Thm.1(b) analytic gap=7.32e-07 (paper 7.3e-07).
+    delta= 0.05000: Prop.1 lb=0.092578 (paper 0.092578), Thm.1(b) analytic gap=3.61e-07 (paper 3.6e-07).
+    delta= 0.02000: Prop.1 lb=0.132492 (paper 0.132492), Thm.1(b) analytic gap=3.92e-08 (paper 3.9e-08).
+    delta= 0.01000: Prop.1 lb=0.153829 (paper 0.153829), Thm.1(b) analytic gap=8.05e-09 (paper 8.0e-09).
+    delta= 0.00100: Prop.1 lb=0.182990 (paper 0.182990), Thm.1(b) analytic gap=6.68e-11 (paper 6.7e-11).
+  Benchmark p=(3/4,1/12,1/12,1/12) full bound ordering:
+    Lami neg lb (0.020131) < BP Prop.1 1-copy (0.068990) < BP App.G cert lb (0.18355862)
+    <= D_PPT < BP App.G cert ub (0.188642407) < Rains U_2 (0.1887218755) < E_N (0.584963). PASS.
+
+[Test 4] Lami (arXiv:2610.12454v2, Thm. 3) & Wang-Duan (arXiv:1601.07940v4, Prop. 5)
+  Lami Thm. 3 (qutrit Werner p=25/27): (1/2)I(A:B) = 0.5649709205 == R^inf = (25/27)log_2(5) - log_2(3) = 0.5649709205 (> E_sq < 0.562698). PASS.
+  Wang-Duan Prop. 5 (3x3 rho^(0.5)): E_Gamma = E_W = log_2(3/2) = 0.5849625007 < E_N = log_2(5/3) = 0.7369655942 (||Q^TB||_inf=0.666667, Tr(Q rho)=1.000000). PASS.
+
+============================================================================
+ALL CHECKS PASSED in 0.020s (exit code 0).
+============================================================================
