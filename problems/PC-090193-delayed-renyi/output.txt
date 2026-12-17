@@ -1,0 +1,8 @@
+m = 3 b = 292 two copies = 584 additive at three = 876
+witness upper bounds for orders infinity and 4 = 656 2624/3
+gap at order 4 >= 4/3
+dimension, union bound and gap checks for m = 3 through 64
+24 Wick slot permutations, 16 labelings each
+raw signed, absolute, Wick, bound = 31816 85768 161320 178848
+toy star contraction = 1, one sign reversed = 1/2
+PASS
