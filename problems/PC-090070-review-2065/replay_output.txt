@@ -1,0 +1,132 @@
+=== Author Full Replay (OMP_NUM_THREADS=48 python3 -B verify.py full) ===
+V triple nullities 0..5: [1, 7, 13, 4, 5, 5]
+Z 58: zero syndrome; rank 1911 -> 1912
+X 58: zero syndrome; rank 1911 -> 1912
+Full row comparison, CSS and pair bounds passed
+Deleted check orbit 0: weight 18 detected
+Deleted check orbit 13: weight 19 detected
+Detected planted factor relations and distinguished 31 from 32
++ mixed
+1:3 2:3 3:9 4:3 5:9 6:9 
+1:3 2:3 3:11 4:3 5:11 6:11 8:3 9:11 10:11 12:11 16:4 17:11 18:11 20:11 24:11 32:4 33:11 34:11 36:11 40:11 48:7 64:4 65:11 66:11 68:11 72:11 80:11 96:11 
+36 active patterns; 57060 root choices
+62211546 slice states, 1685942799 list visits: no mixed minimum through 31
++ seed
+27 generators: 10324447 tests
+31 generators: 70796217 tests
+row 0: deferred 511562
+row 1: deferred 528887
+row 2: deferred 519226
++ pack 0 bad0.bin planes0.bin 64 5
+bad0.bin: 511562 -> 16822
++ fiber 0 2 bad0.bin two0.bin
+row 0 m=2 511562 -> 7727
++ sparse 2 0 two0.bin cap0.bin
+two0.bin mode 2: 7727 -> 5
++ planes 0
+row 0 translated 1530466 candidates 85373305 remaining 838867
++ pack 0 leftplane0.bin planeHard0.bin 64 5
+leftplane0.bin: 838867 -> 3044
++ fiber 0 4 planeHard0.bin m4a.bin
+row 0 m=4 3044 -> 1407
++ extend 2 planeHard0.bin flats0.bin
+parents 3044 common 791 pairs 2898220 compatible 2451 unions 133
++ pack 0 flats0.bin flatHard0.bin 84 4
+flats0.bin: 133 -> 0
++ pack 1 bad1.bin planes1.bin 64 5
+bad1.bin: 528887 -> 20601
++ fiber 1 2 bad1.bin two1.bin
+row 1 m=2 528887 -> 9440
++ sparse 2 1 two1.bin cap1.bin
+two1.bin mode 2: 9440 -> 27
++ planes 1
+row 1 translated 1874355 candidates 161676015 remaining 6285345
++ pack 1 leftplane1.bin planeHard1.bin 64 5
+leftplane1.bin: 6285345 -> 45016
++ fiber 1 4 planeHard1.bin m4b.bin
+row 1 m=4 45016 -> 37102
++ extend 2 planeHard1.bin flats1.bin
+parents 45016 common 3802 pairs 96599626 compatible 936321 unions 43917
++ pack 1 flats1.bin flatHard1.bin 64 5
+flats1.bin: 43917 -> 7951
++ pack 2 bad2.bin planes2.bin 64 5
+bad2.bin: 519226 -> 17230
++ fiber 2 2 bad2.bin two2.bin
+row 2 m=2 519226 -> 8023
++ sparse 2 2 two2.bin cap2.bin
+two2.bin mode 2: 8023 -> 5
++ planes 2
+row 2 translated 1567594 candidates 90297325 remaining 962727
++ pack 2 leftplane2.bin planeHard2.bin 64 5
+leftplane2.bin: 962727 -> 3594
++ fiber 2 4 planeHard2.bin m4c.bin
+row 2 m=4 3594 -> 1756
++ extend 2 planeHard2.bin flats2.bin
+parents 3594 common 933 pairs 7468168 compatible 3957 unions 209
++ pack 2 flats2.bin flatHard2.bin 84 4
+flats2.bin: 209 -> 0
++ sparse
+small-fiber tail: 26882 cases passed
++ sparse 4 1 m4b.bin tail4b.bin
+m4b.bin mode 4: 37102 -> 1841
++ sparse 5 1 flatHard1.bin tail6b.bin
+flatHard1.bin mode 5: 7951 -> 7863
++ sparse 6 1 tail6b.bin exactly6.bin
+tail6b.bin mode 6: 7863 -> 296
++ extend 3 tail6b.bin need8.bin
+parents 7894 common 9343 pairs 824562 compatible 56910 unions 515
++ sparse 14 0 m4a.bin -
+m4a.bin mode 14: 1407 -> 0
++ sparse 14 1 tail4b.bin -
+tail4b.bin mode 14: 1841 -> 0
++ sparse 14 2 m4c.bin -
+m4c.bin mode 14: 1756 -> 0
++ sparse 16 1 exactly6.bin -
+exactly6.bin mode 16: 296 -> 0
++ sparse 18 1 need8.bin -
+need8.bin mode 18: 515 -> 0
++ intersect 0 2
+0,2 1407 x 1756 x 91: 224832972 intersections; positive dimension 139; packed 0; max dimension 14
++ intersect 1 0
+1,0 2651 x 1407 x 91: 339426087 intersections; positive dimension 175972; packed 21; max dimension 21
++ intersect 1 2
+1,2 2651 x 1756 x 91: 423619196 intersections; positive dimension 209140; packed 666; max dimension 39
+Verified all stages 1e587b7b54d7c1636ff3d0ddb12d722ef892a1696d7e1cf4f8613e62444e323a
+real 2475.43
+user 97239.58
+sys 42.31
+
+=== Independent From-Scratch Verification (python3 -B independent_check.py) ===
+Verified SHA-256 digests for code12.json and result12.json
+=== [1] Matrix Integrity, CSS Orthogonality, and Rank ===
+  hx: 1911 unique rows, weights={18: 819, 19: 1092}, col_degrees={5: 1911, 6: 2548, 13: 819}
+  hz: 1911 unique rows, weights={18: 819, 19: 1092}, col_degrees={5: 1911, 6: 2548, 13: 819}
+  CSS orthogonality: 1911 x 1911 = 0 (mod 2); ranks=(1911, 1911); k=1456
+
+=== [2] Transposition Involution, Cyclic Shift, and Lifted-Product Formula ===
+  Transposition involution verified: tau(rows(H_X)) == rows(H_Z); cyclic shift Z/91 invariant
+  Reconstructed 3x7 offset matrix A and verified all 1911 H_X rows exactly
+
+=== [3] Upper-Bound Witnesses (d <= 58) ===
+  Z-witness weight=58: H_X v_Z^T=0, rank(H_Z + v_Z)=1912, U-cols={0: 58}, V-blks={}
+  X-witness (transposed) weight=58: H_Z v_X^T=0, rank(H_X + v_X)=1912
+
+=== [4] Stabilizer Pair/Triple Sums & Tie-Break Cost Equivalence ===
+  All 1825005 distinct 2-row XORs of H_Z: min weight = 32 (>= 32), hist(<=36)={32: 4459, 33: 1365, 34: 30758, 35: 30030, 36: 348530} [1.66s]
+  Overlapping 3-row XORs (21 orbit reps, 500214 triples): min weight = 42 (>= 32)
+  Tie-break cost identity (|v^s|, |v^s|_U) < (|v|, |v|_U) <=> 2*cost(v&s) > cost(s): 10000/10000 exact
+
+=== [5] V-Slice Triples, U-Factor Subcodes, and Cyclic Selectors ===
+  V-slice 7-output kernel: dim=0; 35 triple nullities=[1, 7, 13, 4, 5, 5], min nonzero weight=91
+  U-factor kernel dim=364; periodic dims={1: 4, 7: 28, 13: 52}, period-1 min lifted weight=91
+  Verified all 5 selector polynomials divide X^91+1, cyclic invariance, and injective 27/31-bit projections
+
+=== [6] Independent Local Floors & Small-Weight Factor Exhaustion ===
+  Independent U-floors (cap 8) and V-floors (cap 10) matched all 34 entries [31.27s]
+  Independent U-factor exact exhaustion (no selectors, MRV branching): 0 closed words of weight 1..12 [586.84s]
+
+=== [7] Negative Controls & Sharp 31/32 Boundary ===
+  Sharp boundary check: 128-bit deg<=2 code min weight=32 vs punctured 127-bit min weight=31
+  Planted factor relation & relaxed-overlap negative controls (weights 18, 19) verified
+
+ALL INDEPENDENT CHECKS PASSED in 622.78s
