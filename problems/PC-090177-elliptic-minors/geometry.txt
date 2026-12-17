@@ -1,0 +1,2 @@
+495 labels, 19635 lines, 119 through each point, 8020 all-plus violations
+PASS: even local violation counts and entrywise divisibility by 4
