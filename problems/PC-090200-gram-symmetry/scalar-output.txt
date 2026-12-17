@@ -1,0 +1,4 @@
+NumPy 2.4.3 source SHA-256 30f7e162130c8bfcd04ed106ac6ee04a1ba58bb12f7d463557950973cce5187a
+degree 2 {'orbits': 6, 'tables': 16, 'direct': 24}
+degree 3 {'orbits': 22, 'tables': 256, 'direct': 170, 'squares': 6}
+degree 4 {'orbits': 402, 'tables': 65536, 'direct': 6089, 'squares': 334, 'subdivided': 9, 'verified children': 236, 'corner': 7}

@@ -1,0 +1,8 @@
+three-sign endpoint tests 12544 all maxima attained
+Pauli a 49/100 extremes 51/100 247/100 PT minimum -47/100
+Pauli a 1/2 extremes 1/2 5/2 PT minimum -1/2
+perturbation bounds 493/103 495/101 L at most 59547/59600 PT minimum at most -9/20
+GHZ coefficient 39/10 L 10413/7021 PT eigenvalue -19/20
+GHZ coefficient 4 L 3/2 PT eigenvalue -1
+above threshold, kappa 11/2 fixed probabilities 1/3 1/2 2/3
+All finite controls passed.
