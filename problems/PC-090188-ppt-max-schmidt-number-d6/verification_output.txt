@@ -1,0 +1,41 @@
+==============================================================================
+EXACT & ADVERSARIAL VERIFICATION SUITE FOR PC-90188: M_PPT(6) >= 4
+==============================================================================
+[1/5] Exact rational construction of R_6, core quadratic form q(y), and antisymmetry structure
+  Exact rank(R_6) = 14 (S has rank 14, all 14 weights > 0). PASS.
+  Exact Tr(R_6)   = 5410855913000000001107/9000000000000 (~ 6.01206213e+08). PASS.
+  Exact projection of R_6 onto rows {4,5} x cols {0,1,2,3} equals 2x4 core state tau. PASS.
+  Exact symbolic antisymmetry identities verified for both 6x6 X' and 4x4 subblock X'_4. PASS.
+  Exact core form q(y): Tr(H_q tau) = -2/3, SOS identity, and rank-1 bound 43/45 < 1 verified. PASS.
+
+[2/5] Exact rational verification of strict positive definiteness R_6^Gamma > 0
+  Exact block-diagonal decomposition of R_6^(0)^Gamma into 11 diagonals (j - i = const). PASS.
+  All 11 diagonal blocks of R_6^(0)^Gamma satisfy B_m - (3/20000)I > 0 (min eig ~ 1.65773448e-04). PASS.
+  Exact Delta identity verified; Frobenius bound = 141000123/1000000000000 (~ 1.410001e-04) < 3/20000 = 1.500000e-04.
+  Actual numerical ||Delta||_op = 2.543495e-05. PASS.
+  Direct exact rational LDL^T of R_6^Gamma (delta=1/2000000): ALL 36 pivots > 0, min eig = 1.65757939e-04. PASS.
+  Bonus exact rational LDL^T at delta=1/2000: ALL 36 pivots > 0, min eig = 1.49529569e-04. PASS.
+  Confirmed R_6^{T_A} == (R_6^{T_B})^T exactly (real symmetric state). PASS.
+
+[3/5] Exact rational construction & verification of indecomposable 3-positive witness W_6
+  Exact witness parameters: M = 1289/9, eps ~ 5.544409e-10,
+    eta1 ~ 3.871193e-14, eta2 ~ 1.450356e-48, d0 ~ 1.017898e-116, mu ~ 1.382299e+234.
+  ALL exact rational quantitative inequalities for Cases 1, 2, 3 verified. PASS.
+  Exact rational detection: Tr(W_6 R_6) = -1/3 (< 0), Tr(W_6 rho_6) = -5.544409e-10. PASS.
+  Exact rational inertia of W_6: (1 negative, 35 positive eigenvalues). PASS.
+
+[4/5] Adversarial numerical stress tests & Choi decomposition verification
+  Adversarial BFGS floor on sv_4(X) for X in R_6(1/5) with q(y) <= -0.05: 5.547875e-04 > 0. PASS.
+  Sampled 1,000 range vectors: min q(y)|_{f(y)=0} = 7.409e-01 >= 0, min q(y)|_{rk D<=1} = 1.366e-03 >= 0. PASS.
+  Choi/Schur-complement decomposition along 5 random Haar local directions |u> in C^6:
+    All 5 reduced 5x6 states rho_u strictly PPT, Tr(Z_u rho_u) < 0, exact Z_u signature (1 neg, 29 pos). PASS.
+  Exact rational SymPy Choi decomposition at |u>=|0>: A_0 > 0 and Tr(Z_0 R_0) = -0.479942 < -1/3. PASS.
+
+[5/5] Negative controls (delta = 0 breakdown and NPT maximally entangled state)
+  Negative control 1 (delta = 0): explicit X_bad in R_6^(0) has EXACT rank 2 <= 3 and q(y) = -220 < 0. PASS.
+  Control 1b (delta = 1/2000000): the exact same coefficients give rank(X) = 6 > 3 (obstruction active!). PASS.
+  Negative control 2 (Phi_6): min eig(Phi_6^Gamma) = -0.16666667 == -1/6 < 0 (NPT caught). PASS.
+
+==============================================================================
+ALL EXACT RATIONAL & ADVERSARIAL CHECKS PASSED in 8.56s (exit code 0).
+==============================================================================
