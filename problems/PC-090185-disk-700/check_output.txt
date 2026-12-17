@@ -1,0 +1,6 @@
+n700.txt: N = 700, charges within 1e-9 of the largest radius: 217, largest radius <= 0.999999999999999862, smallest distance 2.875262e-02
+  energy of the points as written: 356599.603004622 <= E <= 356599.603004625 (error bound 6.694e-10)
+  all charges lie in the closed unit disk: scored energy <= 356599.603004625
+  record 356599.639037 (Maissouradze 2026, Zenodo 10.5281/zenodo.24693035, disk_N700.cert.txt)
+  beats the record: record minus scored energy = 0.036032375 (beating it needs more than 0.0001, matching it at least -0.0001)
+{"file": "n700.txt", "valid": true, "instances": [{"N": 700, "valid": true, "energy_lo": "356599.603004622", "energy_hi": "356599.603004625", "error_bound": "6.694e-10", "max_radius_hi": "0.999999999999999862", "charges_outside_unit_circle": 0, "charges_within_1e-9_of_max_radius": 217, "min_distance": "2.875262e-02", "scored_energy_hi": "356599.603004625", "scored_energy_lo": "356599.603004622", "record": "356599.639037", "record_source": "Maissouradze 2026, Zenodo 10.5281/zenodo.24693035, disk_N700.cert.txt", "threshold": "0.0001", "status": "beats the record", "below_record_by": "0.036032375"}]}
