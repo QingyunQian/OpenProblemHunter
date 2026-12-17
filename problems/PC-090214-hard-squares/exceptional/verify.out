@@ -1,0 +1,9 @@
+width 5: proposal, reversal and altered-coefficient negative control PASS
+width 9 sector 1 terms 991 exact commutator PASS
+width 9 sector -1 terms 888 exact commutator PASS
+width 9 independent top orientations PASS
+UD support sizes 5 88 lex minima UIIID UIIIIIIID
+width 14 leading commutator nonzero PASS
+width 10 sector 1 terms 586 exact commutator PASS
+width 10 sector -1 terms 1234 exact commutator PASS
+width 10 independent top orientations PASS
