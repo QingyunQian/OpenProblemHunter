@@ -1,0 +1,37 @@
+==============================================================================
+PC-90183 VERIFICATION SUITE (Exact c_8 = 9/4, Upper Bounds n=3..7, Barrier n=3..7)
+==============================================================================
+[PASS] Outward-rounded fixed-point integer arithmetic primitives verified.
+[PASS] Symbolic diagonal lower bounds c_n >= L_n verified for n = 3..8 (exact SymPy).
+[PASS] Ensemble identities E1/E2/E3 max error           = 2.13e-14
+[PASS] Exact off-pair identity (eq1) (6/6 dims) err = 9.72e-10
+[PASS] Coupling s_da^2 / (D0 * ell) max ratio           = 0.022058 (<= 1)
+[PASS] Minkowski contraction lemma max LHS/RHS          = 0.395566 (<= 1)
+[PASS] Modulus bound on eq1 max LHS/RHS                 = 0.068353 (<= 1)
+
+=== THEOREMS 1 & 2: EXACT INTEGER-INTERVAL CERTIFICATION (ZERO FLOATING POINT) ===
+[PASS] n=8 (EXACT c_8 = 9/4): t=1/2, aux=() => ub=9/4 (2.250000) | S0=1/80 (margin=+0.0197), splits=18365 (infeas=1767, proved=16599), time=2.85s | vs #2243 (2.252068): +0.002068
+[PASS] n=7 (c_7 <= 405/196): t=5/9, aux=() => ub=405/196 (2.066327) | S0=1/60 (margin=+0.0487), splits=8028 (infeas=1336, proved=6693), time=1.18s | vs #2243 (2.078241): +0.011914
+[PASS] n=6 (c_6 <= 1000000/529011): t=311/500, aux=() => ub=1000000/529011 (1.890320) | S0=1/40 (margin=+0.0034), splits=6295 (infeas=1478, proved=4818), time=0.94s | vs #2243 (1.906777): +0.016457
+[PASS] n=6 (c_6 <= 256/135 (3-digit)): t=5/8, aux=() => ub=256/135 (1.896296) | S0=1/40 (margin=+0.1430), splits=722 (infeas=231, proved=492), time=0.11s | vs #2243 (1.906777): +0.010481
+[PASS] n=5 (c_5 <= 40000/23199): t=703/1000, aux=() => ub=40000/23199 (1.724212) | S0=1/40 (margin=+0.1779), splits=9463 (infeas=3739, proved=5725), time=1.48s | vs #2243 (1.738900): +0.014688
+[PASS] n=4 (c_4 <= 62500/39699): t=401/500, aux=() => ub=62500/39699 (1.574347) | S0=1/40 (margin=+0.6613), splits=21087 (infeas=12097, proved=8991), time=3.42s | vs #2243 (1.576942): +0.002595
+[PASS] n=3 (c_3 <= 62500/43281): t=229/250, aux=(Fraction(3, 4), Fraction(7, 8), Fraction(19, 20)) => ub=62500/43281 (1.444052) | S0=1/40 (margin=+2.9073), splits=3558 (infeas=2847, proved=712), time=0.72s | vs #2243 (1.426292): -0.017760
+
+=== THEOREM 3: EXACT RATIONAL SINGLE-ENTRY CONTRACTION BARRIER (n = 3..7) ===
+[PASS] n=4 Barrier: exact nu <= 509/680 (0.748529), c_4^pair >= 680/509 (1.335953) > L_4 = 4/3 (1.333333) [num nu=0.748529, pair r(eps=1e-4)=1.000000]
+[PASS] n=5 Barrier: exact nu <= 2455891/3861900 (0.635928), c_5^pair >= 3861900/2455891 (1.572505) > L_5 = 25/16 (1.562500) [num nu=0.635928, pair r(eps=1e-4)=1.000000]
+[PASS] n=6 Barrier: exact nu <= 6883/12462 (0.552319), c_6^pair >= 12462/6883 (1.810548) > L_6 = 9/5 (1.800000) [num nu=0.552319, pair r(eps=1e-4)=1.000000]
+[PASS] n=7 Barrier: exact nu <= 510479/1043000 (0.489433), c_7^pair >= 1043000/510479 (2.043179) > L_7 = 100/49 (2.040816) [num nu=0.489433, pair r(eps=1e-4)=1.000000]
+[PASS] n=3 Barrier: exact nu <= 22/5 (4.400000) certified in 451 integer splits => c_3^pair >= 25/22 (1.136364) > L_3 = 9/8 (1.125000)
+
+=== ADVERSARIAL STRESS TESTS ON RANDOM NON-NORMAL MULTI-JUMP GENERATORS ===
+[PASS] n=3: 40 adversarial non-normal generators -> max(R/nu) = 0.939232 <= L_3 (1.125000) <= proved_ub (1.444052)
+[PASS] n=4: 40 adversarial non-normal generators -> max(R/nu) = 0.901212 <= L_4 (1.333333) <= proved_ub (1.574347)
+[PASS] n=5: 40 adversarial non-normal generators -> max(R/nu) = 0.880760 <= L_5 (1.562500) <= proved_ub (1.724212)
+[PASS] n=6: 40 adversarial non-normal generators -> max(R/nu) = 0.819573 <= L_6 (1.800000) <= proved_ub (1.890320)
+[PASS] n=7: 18 adversarial non-normal generators -> max(R/nu) = 0.796216 <= L_7 (2.040816) <= proved_ub (2.066327)
+[PASS] n=8: 18 adversarial non-normal generators -> max(R/nu) = 0.726836 <= L_8 (2.250000) <= proved_ub (2.250000)
+==============================================================================
+ALL VERIFICATIONS PASSED IN 43.37s (EXIT CODE 0).
+==============================================================================
