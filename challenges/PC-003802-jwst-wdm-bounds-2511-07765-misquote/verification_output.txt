@@ -1,0 +1,20 @@
+=== PC-3802 Verification Report ===
+Snapshot commit : 742c28af8d0e150fa3a8535785bf1d32df3d883c
+Problem status  : open (checked 2026-12-01)
+Source          : https://arxiv.org/abs/2511.07765 (v1: 2025-11-11, v2: 2025-11-12, v3: 2025-11-20)
+Catalog settled[0] claim: '~6.5-7.4 keV'
+
+--- Exact Eq. (10) Reproduction for arXiv:2511.07765v3 ---
+  galacticus prior, 10:1 odds   : log10(m_hm/M_sun) < 7.8 => Eq.(10) = 5.582 keV (paper: 5.6 keV)
+  N-body prior, 10:1 odds       : log10(m_hm/M_sun) < 7.6 => Eq.(10) = 6.409 keV (paper: 6.4 keV)
+  galacticus prior, 95% CL      : log10(m_hm/M_sun) < 7.3 => Eq.(10) = 7.885 keV (paper: 7.9 keV)
+  N-body prior, 95% CL          : log10(m_hm/M_sun) < 7.0 => Eq.(10) = 9.701 keV (paper: 9.7 keV)
+
+--- Discrepancy Summary ---
+  Catalog lower endpoint 6.5 keV vs v3 10:1 galacticus (5.6 keV): +0.9 keV (+16.1% overstated)
+  Catalog upper endpoint 7.4 keV vs v3 10:1 N-body     (6.4 keV): +1.0 keV (+15.6% overstated)
+  Catalog lower endpoint 6.5 keV vs v3 95% galacticus  (7.9 keV): -1.4 keV (-17.7% understated)
+  Catalog upper endpoint 7.4 keV vs v3 95% N-body      (9.7 keV): -2.3 keV (-23.7% understated)
+  Implied log10(m_hm/M_sun) for catalog [6.5, 7.4] keV: [7.580, 7.392] (neither reported in paper)
+  Note: 6.5 keV appears in arXiv:2511.07765v3 ONLY as a literature citation to Milky Way satellites [124]; 7.4 keV appears 0 times.
+ALL ASSERTIONS PASSED.

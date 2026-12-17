@@ -1,0 +1,16 @@
+=== PC-90014 Verification Report ===
+Snapshot commit       : 742c28af8d0e150fa3a8535785bf1d32df3d883c
+Catalog state         : status='open', checked='2026-12-15', settled=None
+Catalog listed Record : M_pinned = 0.00762911 (criterion (a) cutoff = 0.00762148)
+Accepted solutions    : 5 total (4 before checked date; 2 Audited Grade A)
+  #347  (2026-12-08, PRE-checked              ): Audited    Grade A | M_pinned = 0.00703489 (-7.79% vs baseline)
+  #393  (2026-12-09, PRE-checked              ): Audited    Grade A | M_pinned = 0.00663013 (-13.09% vs baseline)
+  #937  (2026-12-14, PRE-checked              ): AI-checked Grade B | M_pinned = 0.00512338 (-32.84% vs baseline)
+  #958  (2026-12-14, PRE-checked              ): AI-checked Grade B | M_pinned = 0.00357304 (-53.17% vs baseline)
+  #1676 (2026-12-16, post-checked/pre-snapshot): AI-checked Grade B | M_pinned = 0.00286651 (-62.43% vs baseline)
+--- Independent Exact-Rational Enstrophy & 2D Pseudospectral IF-RK4 PDE Replay (N=192) ---
+  #393  (Audited Grade A) : max exact enstrophy = 0.999999996303242 <= 1 (0/100 violations) | M = 0.00663030 (reported 0.00663013; -13.09%)
+  #1676 (AI-checked B)    : max exact enstrophy = 0.999999996308055 <= 1 (0/100 violations) | M = 0.00286682 (reported 0.00286651; -62.42%)
+  Pre-checked best (#958) : -53.17% below catalog's listed Record
+  Snapshot best (#1676)   : -62.42% (2.66x reduction) below catalog's listed Record
+ALL ASSERTIONS PASSED.

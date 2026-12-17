@@ -1,0 +1,19 @@
+=== PC-4199 Verification Report ===
+Snapshot commit : 742c28af8d0e150fa3a8535785bf1d32df3d883c
+Problem status  : open (checked 2026-12-01)
+Source          : https://arxiv.org/abs/2407.10913 (v1: 2024-07-15; v2: 2026-04-28)
+--- Defect 1: Methodological Inversion (Tables S16-S18 of v2) ---
+Table S16 sum (0-2.8 fm lattice + heavy/QED/SIB): 687.486 x 10^-10 (96.14%)
+  of which SD (0.0-0.4 fm) : 69.31 x 10^-10 (9.69%)
+  of which ID (0.4-1.0 fm) : 236.29 x 10^-10 (33.04%)
+  of which LD (1.0-2.8 fm) : 381.91 x 10^-10 (53.41%)
+Table S16 dispersive tail (>= 2.8 fm, Eq. S90)  : 27.59 +/- 0.52 x 10^-10 (3.86%)
+Table S16 total                                 : 715.076 -> 715.1 x 10^-10
+Catalog claim ('ID window lattice, disp. else') : 33.04% lattice / 66.96% dispersive
+Dispersive-share overstatement factor           : 17.35x
+--- Defect 2: v1 vs v2 Uncertainty Mix-Up ---
+arXiv v1 (Jul 2024): 714.1 +/- 3.3 x 10^-10 -> 33 x 10^-11 (0.4621% -> 0.46%)
+arXiv v2 (Apr 2026): 715.1 +/- 3.4 x 10^-10 -> 34 x 10^-11 (0.4755% -> 0.48%)
+Quadrature check v2: hypot(2.5, 2.3) = 3.3971 -> 3.4 x 10^-10
+Ratio to exp error (14.5 x 10^-11): v2 is 2.34x (v1 was 2.28x)
+ALL ASSERTIONS PASSED.

@@ -1,0 +1,84 @@
+{
+  "snapshot_repo": "OpenRSI-Foundation/openrsi-physics",
+  "snapshot_commit": "742c28af8d0e150fa3a8535785bf1d32df3d883c",
+  "problem": {
+    "id": "PC-000194",
+    "no": 194,
+    "title": "Existence and location of the QCD critical endpoint",
+    "summary": "Does a first-order transition separate hadrons and quark-gluon plasma at positive baryon chemical potential, and where is its critical endpoint?",
+    "statement": "For quantum chromodynamics with physical quark masses, the thermal change from hadronic matter to quark–gluon plasma is a crossover at vanishing baryon chemical potential. Does the equilibrium phase diagram contain a first-order line for the corresponding transition at positive baryon chemical potential? If it does, determine the temperature and baryon chemical potential of the critical endpoint where the first-order line meets the crossover regime. Quantitative inference from heavy-ion collision fluctuations must account for their finite-size and dynamical evolution.",
+    "field": "nuclear",
+    "sub": "hot-and-dense-qcd-matter",
+    "also": [
+      "high_energy",
+      "statistical"
+    ],
+    "tags": [
+      "QCD phase diagram",
+      "beam-energy scan",
+      "lattice thermodynamics",
+      "critical fluctuations"
+    ],
+    "type": "numerical_bound",
+    "status": "open",
+    "recently_solved": false,
+    "year": 1998,
+    "evidence": "E3",
+    "tier": "grand_challenge",
+    "checked": "2026-11-29",
+    "sources": [
+      {
+        "title": "[hep-ph/9806219] Signatures of the Tricritical Point in QCD",
+        "venue": "Phys. Rev. Lett.",
+        "year": 1998,
+        "url": "https://arxiv.org/abs/hep-ph/9806219",
+        "role": "posed"
+      },
+      {
+        "title": "[2604.06434] Non-Monotonicity of Transverse Momentum Correlations in Au + Au Collisions at RHIC",
+        "venue": "Phys. Rev. Lett.",
+        "year": 2026,
+        "url": "https://arxiv.org/abs/2604.06434",
+        "role": "progress"
+      },
+      {
+        "title": "The high density frontier in lattice QCD | The European Physical Journal Special Topics | Springer Nature Link",
+        "venue": "Eur. Phys. J. Spec. Top.",
+        "year": 2026,
+        "url": "https://link.springer.com/article/10.1140/epjs/s11734-026-02518-1?error=cookies_not_supported&code=33199053-7ec7-49a0-af44-8148ea7ca09d",
+        "role": "restated as open"
+      },
+      {
+        "title": "DOE/NSF Nuclear Science Advisory Committee, \"A New Era of Discovery: The 2023 Long Range Plan for Nuclear Science\" (2023)",
+        "venue": "NSAC 2023 Long Range Plan",
+        "year": 2023,
+        "url": "https://nuclearsciencefuture.org/wp-content/uploads/2024/03/23-G06476-2024-LRP-8.5x11-pcg-v1.5-3.14.24.pdf",
+        "role": "restated as open"
+      }
+    ],
+    "verification": "expert",
+    "settled": [
+      {
+        "text": "Uses finite-size scaling of proton cumulants and reports evidence for an endpoint near μB ≈ 625 MeV and T ≈ 140 MeV, conditional on the scaling interpretation.",
+        "url": "https://arxiv.org/abs/2405.10278",
+        "locator": ""
+      },
+      {
+        "text": "Uses extrapolated lattice thermodynamics to constrain an endpoint under strangeness neutrality.",
+        "url": "https://arxiv.org/abs/2502.10267",
+        "locator": ""
+      },
+      {
+        "text": "Finds a nonmonotonic transverse-momentum correlation in the STAR fixed-target beam-energy scan.",
+        "url": "https://arxiv.org/abs/2604.06434",
+        "locator": ""
+      }
+    ],
+    "still_open": "Does the equilibrium phase diagram contain a first-order line for the corresponding transition at positive baryon chemical potential?",
+    "still_open_source": {
+      "url": "https://link.springer.com/article/10.1140/epjs/s11734-026-02518-1",
+      "locator": "§4, Searching for the critical endpoint"
+    }
+  },
+  "commons_contributions_solutions": {}
+}

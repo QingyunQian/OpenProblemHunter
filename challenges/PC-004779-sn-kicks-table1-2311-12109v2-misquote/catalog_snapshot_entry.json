@@ -1,0 +1,79 @@
+{
+  "snapshot_repo": "OpenRSI-Foundation/openrsi-physics",
+  "snapshot_commit": "742c28af8d0e150fa3a8535785bf1d32df3d883c",
+  "problem": {
+    "id": "PC-004779",
+    "no": 4779,
+    "title": "Vector alignment and asymptotic magnitude of neutrino versus hydrodynamic recoil in pulsar birth kicks",
+    "summary": "Across three-dimensional explosions spanning different progenitor structures, what is the angle between the two recoil contributions, and how large is the…",
+    "statement": "In a neutron-star-forming core-collapse supernova, escaping neutrinos and unbound ejecta carry linear momentum. In the progenitor's center-of-mass frame their vector sum sets the recoil. Across three-dimensional explosions spanning different progenitor structures, what is the angle between the two recoil contributions, and how large is the neutrino-induced velocity after the integrated neutrino momentum has converged? Use the all-flavor neutrino momentum flux outside the interacting region and the late-time momentum of unbound ejecta. Follow the dependence on persistent emission asymmetry, asymmetric accretion, and proto-neutron-star cooling.",
+    "field": "astrophysics",
+    "sub": "compact-objects-and-transients",
+    "also": [
+      "nuclear",
+      "fluid_dynamics"
+    ],
+    "tags": [
+      "core-collapse supernovae",
+      "pulsar natal kicks",
+      "proto-neutron stars",
+      "neutrino transport",
+      "LESA",
+      "3D radiation hydrodynamics"
+    ],
+    "type": "computational_prediction",
+    "status": "partially_resolved",
+    "recently_solved": false,
+    "year": 2020,
+    "evidence": "E3",
+    "tier": "research_frontier",
+    "checked": "2026-12-01",
+    "sources": [
+      {
+        "title": "Core-Collapse Supernova Explosion Theory",
+        "venue": "Nature 589, 29-39, 2021",
+        "year": 2021,
+        "url": "https://arxiv.org/abs/2009.14157",
+        "role": "posed"
+      },
+      {
+        "venue": "Astrophysical Journal 963, 63",
+        "year": 2024,
+        "url": "https://arxiv.org/abs/2311.12109",
+        "role": "progress"
+      },
+      {
+        "venue": "Astrophysics and Space Science 369, 80",
+        "year": 2024,
+        "url": "https://arxiv.org/abs/2401.13817",
+        "role": "restated as open"
+      },
+      {
+        "venue": "Annu. Rev. Nucl. Part. Sci. 75, 425 (2025)",
+        "year": 2025,
+        "url": "https://arxiv.org/abs/2502.14836",
+        "role": "survey"
+      }
+    ],
+    "verification": "expert",
+    "settled": [
+      {
+        "text": "Burrows et al. (2024) computed 3D hydrodynamic and neutrino kicks over 21 progenitors up to ~4.5 s post-bounce, finding neutrino kicks dominate low-mass (~9 M⊙) spherical explosions while massive delayed explosions have oblique or roughly antiparallel vectors, without full ~10 to 60 s cooling.",
+        "url": "https://arxiv.org/abs/2311.12109",
+        "locator": "Sec. II"
+      },
+      {
+        "text": "Janka and Kresse (2024) analyzed the interplay of accretion-related and LESA neutrino kicks with hydrodynamic kicks in 3D core-collapse simulations, noting that longer 3D transport runs and larger progenitor sets remain needed for converged neutrino kicks and population statistics.",
+        "url": "https://arxiv.org/abs/2401.13817",
+        "locator": ""
+      },
+      {
+        "text": "Janka (2025) reviewed 3D core-collapse kick simulations, summarizing LESA neutrino kicks up to ~50 km/s in ECSN-like explosions and accretion-phase neutrino kicks up to 100 to 150 km/s subordinate to hydrodynamic kicks exceeding 1000 km/s in massive progenitors.",
+        "url": "https://arxiv.org/abs/2502.14836",
+        "locator": "Sec. 3.3"
+      }
+    ],
+    "still_open": "In the progenitor center-of-mass frame across 3D core-collapse explosions of diverse progenitors, determine the angle between the all-flavor neutrino recoil (outside the interacting region) and late-time unbound-ejecta recoil and the converged neutrino kick after full proto-neutron-star cooling, tracking emission asymmetry, accretion, and cooling."
+  },
+  "commons_contributions_solutions": {}
+}

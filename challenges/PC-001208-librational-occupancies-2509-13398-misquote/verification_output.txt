@@ -1,0 +1,14 @@
+=== PC-1208 Verification Report ===
+Snapshot commit : 742c28af8d0e150fa3a8535785bf1d32df3d883c
+Problem status  : open (checked 2026-12-01)
+Source arXiv v1 : https://arxiv.org/abs/2509.13398 (posted 2025-09-16, sole arXiv version; Nature Physics 2026)
+Catalog settled[3] occupancies  : (0.34, 0.72) [0 occurrences of either in source]
+Source 1D best alpha            : 0.21 +/- 0.03 (p0 = 0.8264)
+  Catalog 0.34 vs 1D 0.21       : +0.13 (+4.33 sigma)
+Source 2D individual (sep. det.): n_alpha = 0.65 +/- 0.19, n_beta = 0.54 +/- 0.32
+  Catalog 0.34 vs 2D ind. 0.65  : -0.31 (-1.63 sigma)
+Source 2D simultaneous (984 kHz): n_alpha = 1.02 +/- 0.08, n_beta = 0.73 +/- 0.22
+  Catalog 0.34 vs 2D sim. 1.02  : -0.68 (-8.50 sigma, factor 3.00x)
+Simultaneous n_alpha < 1 check  : False (n_alpha = 1.02 > 1.00; catalog falsely implies < 1)
+Joint thermal P(0,0)            : catalog 0.4339 vs actual simultaneous 0.2862 (ratio 1.52x)
+ALL ASSERTIONS PASSED.

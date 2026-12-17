@@ -1,0 +1,17 @@
+=== PC-194 Verification Report ===
+Snapshot commit : 742c28af8d0e150fa3a8535785bf1d32df3d883c
+Problem status  : open (checked 2026-11-29)
+Source          : https://arxiv.org/abs/2405.10278 (v1: 2024-05-16; v2: 2026-08-31 -- 90 days before checked)
+Catalog settled[0] (v1 only) : mu_B ~ 625 MeV, T ~ 140 MeV ('reports evidence for an endpoint')
+arXiv:2405.10278v2 values    : 0 occurrences of '625', 0 occurrences of 'T ~ 140 MeV'
+  v2 free gamma = 1.6 +/- 0.5: mu_B,c = 700 +/- 130 MeV (shift +75 MeV)
+  v2 3D Ising gamma = 1.237  : mu_B,c = 605 +/- 11 MeV (625 MeV is +1.82 sigma off)
+  v2 mean-field gamma = 1    : mu_B,c = 550 +/- 10 MeV (625 MeV is +7.50 sigma off)
+  v2 STAR chi_3 FSS          : mu_c   = 811 MeV
+--- Freeze-out curve T_fo(mu_B) from v2 Eq. (B5) ---
+  T_fo(550 MeV) = 111.88 MeV | T_fo(605 MeV) = 98.53 MeV
+  T_fo(625 MeV) = 93.38 MeV | T_fo(700 MeV) = 73.32 MeV (all far below v1's 140 MeV)
+--- Non-critical Skellam vs Poisson scaling flatness (v2 Eqs. B3 & B8, BES 7.7-200 GeV) ---
+  Poisson rel. std sigma(F)/<F> = 44.3% (v2 reports ~44%)
+  Skellam rel. std sigma(F)/<F> = 6.4% (v2 reports ~7%; 6.9x flatter -> mimics critical scaling)
+ALL ASSERTIONS PASSED.

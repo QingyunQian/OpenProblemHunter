@@ -1,0 +1,59 @@
+{
+  "snapshot_repo": "OpenRSI-Foundation/openrsi-physics",
+  "snapshot_commit": "742c28af8d0e150fa3a8535785bf1d32df3d883c",
+  "problem": {
+    "id": "PC-004199",
+    "no": 4199,
+    "title": "Sub-150 ppb lattice-QCD determination of the hadronic contribution to a_mu matching experimental precision",
+    "summary": "Compute from first-principles lattice QCD+QED (without relying on dispersive $e^+e^- \\to \\mathrm{hadrons}$ cross-section data) the hadronic contribution — dominated by…",
+    "statement": "Compute from first-principles lattice QCD+QED (without relying on dispersive $e^+e^- \\to \\mathrm{hadrons}$ cross-section data) the hadronic contribution — dominated by leading-order hadronic vacuum polarization $a_\\mu^{\\mathrm{HLO}}$, alongside higher-order HVP and hadronic light-by-light scattering $a_\\mu^{\\mathrm{HLbL}}$ — to the muon anomalous magnetic moment $a_\\mu = (g_\\mu - 2)/2$ with a total uncertainty of $\\lesssim 15 \\times 10^{-11}$ ($\\lesssim 0.2\\%$ on $a_\\mu^{\\mathrm{HVP}}$), thereby reducing the total Standard Model prediction uncertainty from its 2025 Theory Initiative White Paper value of $530\\,\\mathrm{ppb}$ ($a_\\mu^{\\mathrm{SM}} = 116\\,592\\,033(62) \\times 10^{-11}$) by roughly a factor of four to match the $124\\,\\mathrm{ppb}$ precision of the final Brookhaven-Fermilab experimental world average ($a_\\mu^{\\mathrm{Exp}} = 116\\,592\\,071.5(14.5) \\times 10^{-11}$). Achieving this precision requires simultaneously controlling noisy long-distance Euclidean light-quark-connected and disconnected correlators, finite-volume effects, continuum extrapolations, scale setting, and strong and electromagnetic isospin-breaking corrections, and will determine whether the current agreement $\\Delta a_\\mu = 38(63) \\times 10^{-11}$ persists or reveals physics beyond the Standard Model.",
+    "field": "high_energy",
+    "sub": "beyond-the-standard-model",
+    "also": [
+      "nuclear"
+    ],
+    "tags": [
+      "muon g-2",
+      "lattice QCD",
+      "hadronic vacuum polarization",
+      "isospin breaking",
+      "precision Standard Model test"
+    ],
+    "type": "computational_prediction",
+    "status": "open",
+    "recently_solved": false,
+    "year": 2025,
+    "evidence": "E3",
+    "tier": "research_frontier",
+    "checked": "2026-12-01",
+    "sources": [
+      {
+        "title": "The anomalous magnetic moment of the muon in the Standard Model: an update",
+        "venue": "Phys. Rept. 1143 (2025) 1-158",
+        "year": 2025,
+        "url": "https://arxiv.org/abs/2505.21476",
+        "role": "posed"
+      },
+      {
+        "venue": "arXiv preprint (Fermilab Muon g-2 Final Report)",
+        "year": 2026,
+        "url": "https://arxiv.org/abs/2606.17323",
+        "role": "restated as open"
+      }
+    ],
+    "verification": "expert",
+    "settled": [
+      {
+        "text": "April 2026 v2 update reaches 0.48% precision (~33 x 10^-11) on LO-HVP via a hybrid approach combining lattice QCD in the intermediate window with dispersive e+e- data elsewhere, still ~2.3x larger than the 14.5 x 10^-11 experimental error and not purely first-principles.",
+        "url": "https://arxiv.org/abs/2407.10913",
+        "locator": ""
+      }
+    ],
+    "still_open": "Compute from first-principles lattice QCD+QED (without relying on dispersive $e^+e^- \\to \\mathrm{hadrons}$ cross-section data) the hadronic contribution , dominated by leading-order hadronic vacuum polarization $a_\\mu^{\\mathrm{HLO}}$, alongside higher-order HVP and hadronic light-by-light…",
+    "still_open_source": {
+      "url": "https://arxiv.org/abs/2606.17323",
+      "locator": "Section XII, Conclusion"
+    }
+  },
+  "commons_contributions_solutions": {}
+}

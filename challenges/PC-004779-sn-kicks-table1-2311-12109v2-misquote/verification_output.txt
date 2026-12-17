@@ -1,0 +1,17 @@
+=== PC-4779 Verification Report ===
+Snapshot commit : 742c28af8d0e150fa3a8535785bf1d32df3d883c
+Problem status  : partially_resolved (checked 2026-12-01)
+Source          : https://arxiv.org/abs/2311.12109 (v2: 2024-01-31; catalog locator 'Sec. II' vs Arabic '2.' / Table 1)
+--- Defect 1: Simulation / Progenitor Count ---
+Table 1 total simulations    : 20 (16 NS + 4 BH); distinct ZAMS masses = 19 (9(a) & 9(b) share 9 M_sun)
+Catalog settled[0] claim     : '21 progenitors' (contradicts Abstract, Sec. 2, and Table 1)
+--- Defect 2: Maximum Post-Bounce Simulation Time ---
+Table 1 NS t_max             : mean = 4.444 s, median = 4.428 s, max = 6.778 s (18 M_sun)
+NS runs exceeding 4.5 s      : 6/16 (18, 18.5, 20, 23, 25, 60; all >= 5.250 s)
+BH 40 M_sun max duration     : 21.0 s post-bounce (4.67x catalog's 'up to ~4.5 s')
+NS max vs catalog 4.5 s      : 6.778 s (1.51x catalog's 'up to ~4.5 s'; 4.44 s is the mean, not the upper bound)
+--- Defect 3: Spin-Kick vs Neutrino-Hydrodynamic Vector Conflation ---
+Table 1 final column         : L_hat . v_hat (spin-kick cosine; M>=15 M_sun NS: 6 positive, 5 negative)
+Sec. 2 neutrino-vs-matter    : 'the two are not generally aligned and their individual instantaneous directions vary with time'
+Sec. 3 spin-vs-kick          : 'either roughly parallel or anti-parallel to the kick' (conflated by settled[0])
+ALL ASSERTIONS PASSED.

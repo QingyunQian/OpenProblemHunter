@@ -1,0 +1,14 @@
+=== PC-5348 Verification Report ===
+Snapshot commit : 742c28af8d0e150fa3a8535785bf1d32df3d883c
+Problem status  : open (checked 2026-12-01)
+Source          : https://arxiv.org/abs/2602.22030 (v1: 2026-02-25; v2 / PLB 878: 2026-05-28)
+--- Defect 1: Calculation vs Experimental Isotope Range (Z_Sn = 50) ---
+Paper BCCSD range (even-mass 96-150Sn)  : N = 46-100 (28 even-mass isotopes)
+Paper experimental range (104-134Sn)    : N = 54-84 (matches catalog's 'N=54-84')
+Even-mass isotopes omitted by N=54-84   : 12 of 28 (42.9%)
+  Omitted below N=54 : N = [46, 48, 50, 52] (misses N=50 magic closure / 100Sn!)
+  Omitted above N=84 : N = [86, 88, 90, 92, 94, 96, 98, 100] (misses predicted N=92 / 142Sn inverted kink!)
+--- Defect 2: Chiral EFT Interaction Count ---
+Paper Hamiltonians (Sec. 2, v1 & v2)    : 3 (1.8/2.0 (EM), DeltaNNLO_GO, 1.8/2.0 (EM7.5))
+Catalog settled[0] claim                : 6 ('six chiral EFT interactions', 2.0x overcount)
+ALL ASSERTIONS PASSED.

@@ -1,0 +1,90 @@
+{
+  "snapshot_repo": "OpenRSI-Foundation/openrsi-physics",
+  "snapshot_commit": "742c28af8d0e150fa3a8535785bf1d32df3d883c",
+  "problem": {
+    "id": "PC-001208",
+    "no": 1208,
+    "title": "Six-degree-of-freedom quantum ground-state cooling of an optically levitated nanodumbbell",
+    "summary": "Can a single silica nanodumbbell in a high-vacuum optical trap be cooled simultaneously to the quantum ground-state regime of its six rigid-body degrees of freedom?",
+    "statement": "Can a single silica nanodumbbell in a high-vacuum optical trap be cooled simultaneously to the quantum ground-state regime of its six rigid-body degrees of freedom? A linearly polarized optical tweezer confines three center-of-mass coordinates and two transverse librations. In the axially symmetric limit the long-axis coordinate is a free rotor and has no direct restoring torque from the tweezer. A protocol may introduce controlled weak axial anisotropy to trap that coordinate as a third libration, or cool and measure its free-rotor angular momentum. Demonstrate mean occupation below one for each confined normal mode under the same cooling conditions. If the long-axis motion remains free, demonstrate that its lowest angular-momentum level contains a majority of the population while the other five modes satisfy the occupation criterion.",
+    "field": "optics_photonics",
+    "sub": "other",
+    "also": [
+      "quantum_physics",
+      "atomic_molecular"
+    ],
+    "tags": [
+      "levitated optomechanics",
+      "optical tweezers",
+      "ground-state cooling",
+      "rotational quantum mechanics",
+      "nanodumbbell",
+      "coherent scattering"
+    ],
+    "type": "construction",
+    "status": "open",
+    "recently_solved": false,
+    "year": 2020,
+    "evidence": "E3",
+    "tier": "research_frontier",
+    "checked": "2026-12-01",
+    "sources": [
+      {
+        "title": "5D cooling and nonlinear dynamics of an optically levitated nanodumbbell",
+        "venue": "Phys. Rev. Research 2, 043054 (2020)",
+        "year": 2020,
+        "url": "https://arxiv.org/abs/2004.02384",
+        "role": "posed"
+      },
+      {
+        "title": "Simultaneous cooling of all six degrees of freedom of an optically levitated nanoparticle by elliptic coherent scattering",
+        "venue": "Nature Physics",
+        "year": 2023,
+        "url": "https://arxiv.org/abs/2205.10193",
+        "role": "progress"
+      },
+      {
+        "venue": "Nature Physics",
+        "year": 2026,
+        "url": "https://arxiv.org/abs/2509.13398",
+        "role": "progress"
+      },
+      {
+        "title": "Roadmap for optical tweezers",
+        "venue": "Journal of Physics Photonics",
+        "year": 2023,
+        "url": "https://doi.org/10.1088/2515-7647/acb57b",
+        "role": "restated as open"
+      }
+    ],
+    "verification": "expert",
+    "settled": [
+      {
+        "text": "Demonstrates simultaneous 6-DoF cavity/feedback cooling of an asymmetric levitated silica nanoparticle via structural asymmetry, reaching millikelvin temperatures (~10^3 phonons) rather than the quantum ground state.",
+        "url": "https://arxiv.org/abs/2205.10193",
+        "locator": ""
+      },
+      {
+        "text": "Achieves all-optical 6D feedback cooling of nonspherical nanoparticles to millikelvin regime without reaching quantum ground-state occupancy.",
+        "url": "https://doi.org/10.1038/s41467-023-43745-7",
+        "locator": ""
+      },
+      {
+        "text": "Reaches high-purity quantum ground-state cooling of a single librational mode of a levitated nanoparticle, not simultaneous 6-DoF ground-state cooling.",
+        "url": "https://doi.org/10.1038/s41567-025-02976-9",
+        "locator": ""
+      },
+      {
+        "text": "Cools two transverse librational modes of optically levitated silica nanodumbbells into the quantum ground state (occupancies 0.34 and 0.72) via cavity coherent scattering, while the axial spin mode and 3 CoM modes are not simultaneously in the ground state.",
+        "url": "https://arxiv.org/abs/2509.13398",
+        "locator": ""
+      }
+    ],
+    "still_open": "Can a single silica nanodumbbell in a high-vacuum optical trap be cooled simultaneously to the quantum ground-state regime of its six rigid-body degrees of freedom?",
+    "still_open_source": {
+      "url": "https://doi.org/10.1088/2515-7647/acb57b",
+      "locator": "Sec. 26, Current and Future Challenges"
+    }
+  },
+  "commons_contributions_solutions": {}
+}

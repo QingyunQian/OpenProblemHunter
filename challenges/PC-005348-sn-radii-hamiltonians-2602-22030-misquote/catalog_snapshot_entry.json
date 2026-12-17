@@ -1,0 +1,69 @@
+{
+  "snapshot_repo": "OpenRSI-Foundation/openrsi-physics",
+  "snapshot_commit": "742c28af8d0e150fa3a8535785bf1d32df3d883c",
+  "problem": {
+    "id": "PC-005348",
+    "no": 5348,
+    "title": "Simultaneous ab initio reproduction of medium-mass nuclear bulk properties and symmetric nuclear matter saturation",
+    "summary": "Can a single interaction derived in chiral effective field theory, with its two- and many-nucleon terms specified at a consistent order and resolution, reproduce…",
+    "statement": "Can a single interaction derived in chiral effective field theory, with its two- and many-nucleon terms specified at a consistent order and resolution, reproduce low-energy free-space two-nucleon scattering and simultaneously account for the measured ground-state energies and charge radii of medium-mass nuclei and the empirical saturation point of cold symmetric nuclear matter? Use converged many-body calculations on a stated benchmark set, for example Ca and Ni isotopes with measured charge radii, and compare the minimum of the infinite-matter energy per nucleon to the empirical saturation region near 0.16 fm⁻³ and −16 MeV. Specify the data used to fit the interaction and test the simultaneous agreement on independent many-body observables with quantified theory uncertainties.",
+    "field": "nuclear",
+    "sub": "other",
+    "also": [],
+    "tags": [
+      "chiral effective field theory",
+      "nuclear matter saturation",
+      "nuclear charge radii",
+      "binding energies",
+      "medium-mass nuclei",
+      "three-nucleon forces"
+    ],
+    "type": "construction",
+    "status": "open",
+    "recently_solved": false,
+    "year": 2024,
+    "evidence": "E3",
+    "tier": "research_frontier",
+    "checked": "2026-12-01",
+    "sources": [
+      {
+        "title": "Recent advances in chiral EFT based nuclear forces and their applications",
+        "venue": "Prog. Part. Nucl. Phys. 137, 104117 (2024)",
+        "year": 2024,
+        "url": "https://arxiv.org/abs/2402.14032",
+        "role": "posed"
+      },
+      {
+        "year": 2024,
+        "url": "https://arxiv.org/abs/2210.17488",
+        "role": "progress"
+      },
+      {
+        "title": "Chiral three-nucleon forces for the new local position-space two-nucleon potential in $\\textit{ab initio}$ many-body calculations",
+        "venue": "Phys. Rev. C 114, 014313 (2026)",
+        "year": 2026,
+        "url": "https://arxiv.org/abs/2601.08199",
+        "role": "restated as open"
+      }
+    ],
+    "verification": "expert",
+    "settled": [
+      {
+        "text": "Performs ab initio Bogoliubov coupled-cluster calculations of Sn charge radii across N=54-84 with six chiral EFT interactions, showing persistent model tensions.",
+        "url": "https://arxiv.org/abs/2602.22030",
+        "locator": ""
+      },
+      {
+        "text": "by fitting the binding energies of several light and medium-mass nuclei using three-nucleon interactions that go beyond N3LO order.",
+        "url": "https://arxiv.org/abs/2210.17488",
+        "locator": "Main text, nuclear-structure calibration paragraph before Fig. 2"
+      }
+    ],
+    "still_open": "Can a single interaction derived in chiral effective field theory, with its two- and many-nucleon terms specified at a consistent order and resolution, reproduce low-energy free-space two-nucleon scattering and simultaneously account for the measured ground-state energies and charge radii of…",
+    "still_open_source": {
+      "url": "https://arxiv.org/abs/2601.08199",
+      "locator": "Sec. I"
+    }
+  },
+  "commons_contributions_solutions": {}
+}
