@@ -1,0 +1,33 @@
+=== [1/10] Theorem 1: Universal Solvability of USp(8) and G_{+1} (~ O(8)) ===
+  [PASS] USp(8) (102 solves): max_err=3.23e-15, best s4=0.7847, exact Ma E=1.7821
+  [PASS] G_+1   (101 solves): max_err=2.37e-15, best s4=0.8532, exact Ma E=2.3271
+
+=== [2/10] Theorem 2: Real 8x8 Hadamards at Every P in S_8 (Ramsey K_5) ===
+  [PASS] Exhaustive 65,536 5x5 check -> |det| in {0, 16} (32 impossible); canonical C_5 det=-16; Paley V_skew exact 5/4 ratio.
+
+=== [3/10] Theorem 3: Generalized Dita Closed-Form Family & Certified E=4 Balls ===
+  [PASS] 360 tests across all 24 perms Q in S_4: max|tr(X^2Y)-tr(XY^2)|=7.02e-16, max_anti=3.37e-15
+  [PASS] QFT_8 (E=4): s4=0.193144, ball delta=1/2100 certified; U_ns (E=4, gap=1.675445 != SymU): s4=0.680048, ball delta=1/200 certified.
+
+=== [4/10] Theorem 4: Universal Solvability of U(3) + U(5) at P_max ===
+  [PASS] 200 generic U(3)+U(5) trials: max_err=2.40e-15; F3+F5 s4=0.292794, exact Ma E=1.6000
+
+=== [5/10] Theorem 5: Nuclear-Norm Transversal Bound & Ma Remark 3.2 ===
+  [PASS] 1,400 matrices max ||A||_*/(sqrt(k)L(A)) = 0.994735 <= 1; 2,000 Haar U(3,4,6,8) satisfy strengthened bound.
+
+=== [6/10] Theorem 6: Generic 3-Bundle Loops, Singular (3,3) Hessian, & S_5 Affine Segment ===
+  [PASS] 1,050 generic 3-bundle loops exact e_j (max|tr|=8.46e-16); M_1 Hessian sig=(3,3); exact Q_iso=(5/32, 5/16, 55/32).
+
+=== [7/10] Theorem 7: 2-Pole Blaschke Holomorphic Disks & a1+a2+a3 > a7 ===
+  [PASS] SymPy exact 2-pole Blaschke identity == 0; 210 explicit Blaschke disks certified (tr=0, deg(P)<=5).
+
+=== [8/10] Theorem 8: Exact Analytical Refutation of Hypothesis H4 ===
+  [PASS] U_H4 = V_7(4/7)+1 dual slack=+0.011093 > 0, exact a1+a2+a3-a8 = 4*sqrt(3)/7 - 1 = -0.01025668 < 0.
+
+=== [9/10] Theorem 9: U(1)+U(7) 2-Cycle Reduction & Orthogonal Splitting ===
+  [PASS] 50/50 U(7) trials certified X_6 connectedness & exact orthogonal U_6^+/- splitting.
+
+=== [10/10] Theorem 10: Balanced-4 Loops, Z_2-Index u, & C_3+C_5 Control ===
+  [PASS] 8/8 Haar Balanced-4 G/H sigma-odd reality & Z_2-index u verified; C_3+C_5 negative control passed.
+
+ALL 10 UPGRADED PC-90129 PARTIAL-RESULT VERIFICATIONS PASSED (EXIT 0).
