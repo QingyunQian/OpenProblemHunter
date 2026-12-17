@@ -1,0 +1,37 @@
+[1] Exact Hill transfer vs piecewise corrector vs IBP vs alternating-sample moments...
+    PASSED: 40 exact rational stacks (4 to 12 layers, asymmetric, random contrast).
+[2] Symbolic verification of relaxed W^{2,infty} arc-comparison identities...
+    PASSED: all arc-comparison algebraic identities exact.
+[3] Exact symbolic switching function Phi_M(t) at uniform 2M-layer stack...
+    Phi_L(t) = (1 - t**2)*(-K - delta - t**2*(1 - delta) + 5)/(768*M**4)
+    Phi_H(t) = (1 - t**2)*(K - delta + t**2*(delta + 1) - 5)/(768*M**4)
+    At K = 5 + delta: Phi_H''(0) [in x] = (delta + 1)/(24*M**2), Phi_L'(iface) [in x] = (delta + 1)/(96*M**3)
+    PASSED: exact switching function verified.
+[4] Universal Bloch-Fourier 3x3 Hessian, right cusp slope K_-, and Schur complement Lambda...
+    det(H_F) = 2304, tr(H_F) = -96*(u - 4)/u
+    K_-(u, delta) = 4 + (288 - 8*delta^2)/(12 + sqrt(144 - (72 - 2*delta^2)*u)), lim_{u->0} = 16 - delta**2/3
+    det(H_xx) = (-73728*delta**2 - 221184*delta + 2304*u*(delta + 1)**2 + 2433024)/u
+    tr(H_xx)  = (96*delta*u*(u - 4) + 96*u**2 - 14208*u + 36864)/u**2
+    Lambda(u, delta) = -192*(6 - delta)**2*(23 - 5*delta)/(-32*delta**2 - 96*delta + u*(delta + 1)**2 + 1056)
+    PASSED: all universal Bloch-Fourier identities verified symbolically.
+[5] Independent exact rational Jet2 cross-check of Q_eff(M, delta) for M = 2, 3, 4, 5...
+    M=2: all 3 contrasts (1/4, 1/2, 3/4) match universal Bloch formula with 0/1 residual.
+    M=3: all 3 contrasts (1/4, 1/2, 3/4) match universal Bloch formula with 0/1 residual.
+    M=4: all 3 contrasts (1/4, 1/2, 3/4) match universal Bloch formula with 0/1 residual.
+    M=5: all 3 contrasts (1/4, 1/2, 3/4) match universal Bloch formula with 0/1 residual.
+    PASSED: exact rational Q_eff verification complete.
+[6] Exact symbolic check of defect-offset expansions in F and L_M for M = 2, 3, 4...
+    M=2: dF/dw_0 = -6/2^2 + 96 s^2, dL_M/dw_0 = (96(1+d)/2^2) s^2 (1 - 64 s^2) [EXACT].
+    M=3: dF/dw_0 = -6/3^2 + 96 s^2, dL_M/dw_0 = (96(1+d)/3^2) s^2 (1 - 144 s^2) [EXACT].
+    M=4: dF/dw_0 = -6/4^2 + 96 s^2, dL_M/dw_0 = (96(1+d)/4^2) s^2 (1 - 256 s^2) [EXACT].
+    PASSED: defect-offset identities exact.
+[7] Numerical verification of exact right-hand and left-hand asymptotics (N = 3, 4, 5)...
+    Right endpoint N=3 (F=1/3^2+1.1e-05): emp N^2*dJ/dF = 19.846471, exact K_- = 19.834192 (rel=6.19e-04)
+    Right endpoint N=4 (F=1/4^2+6.3e-06): emp N^2*dJ/dF = 17.940252, exact K_- = 17.941227 (rel=5.43e-05)
+    Right endpoint N=5 (F=1/5^2+4.0e-06): emp N^2*dJ/dF = 17.162860, exact K_- = 17.163962 (rel=6.42e-05)
+    Left  endpoint N=3 (F=1/2^2-5.0e-05): emp c_2 = -2.312979, exact (M^4/72)Q_00 = -2.312925 (rel=2.34e-05)
+    Left  endpoint N=4 (F=1/3^2-2.2e-05): emp c_2 = -3.963026, exact (M^4/72)Q_00 = -3.962875 (rel=3.79e-05)
+    Left  endpoint N=5 (F=1/4^2-1.3e-05): emp c_2 = -5.613120, exact (M^4/72)Q_00 = -5.612834 (rel=5.10e-05)
+    PASSED: all right-hand and left-hand asymptotic predictions confirmed.
+
+ALL 7 VERIFICATION SUITES PASSED SUCCESSFULLY (EXIT 0).
