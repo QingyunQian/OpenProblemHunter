@@ -1,0 +1,64 @@
+============================================================================
+SECTION 0: EXACT PROBLEM CONSTANTS & BERGMAN-MILTON OUTER CEILING
+============================================================================
+  Exact M = (-22 + 46i)/13, C = (244 + 3071i)/485          [PASS]
+  Exact H(M) = H(C) = 0, w(M) = i/2, w(C) = -i/2           [PASS]
+  Exact BM maximizer s_0 = (319 - 4*sqrt(1261))/370        = 0.4782641966580605
+  Exact BM outer bound H_BM = (sqrt(1261) - 19)/60         = 0.2751760301521568
+  Global square certificate H_BM - H(Z(s)) >= 0            [PASS]
+
+============================================================================
+SECTION 1: THEOREM 1 — UNCONDITIONAL 3D LAMINATE LOWER BOUNDS
+============================================================================
+  Baseline Fig. 5a (rank  4): H = 0.251610230638, eta = 0.01058151 [PASS]
+  Baseline Prop k12(rank 26): H = 0.253010996910, eta = 0.00972138 [PASS]
+  Witness 1 (rank  8, level 2): H = 0.253448453348731
+    Exact f == 2/5, uniaxial e2 == e3, sum(m_k) == 6/25      [PASS]
+    Independent sympy.QQ_I exact cross-check match           [PASS]
+    Exact H_w1 > 253448453/10^9, eta_1 = 0.0086410465  [PASS]
+  Witness 2 (rank 100, depth 3, 136 nodes): H = 0.254140543086527
+    Exact f == 2/5, uniaxial e2 == e3, sum(m_k) == 6/25      [PASS]
+    Exact H_w2 > 254140543/10^9, eta_2 = 0.0081817931  [PASS]
+    Exact z_2 = -1.2949626487 + 5.5053475782i
+    Exact e_1 = 0.7939044210 + 2.2676165861i
+    Gain over Proposer k=12: +0.001129546 (1.806x Proposer's gain over Fig. 5a)
+    Certified in pure fractions.Fraction (78484 denom bits, 2.59s)
+  Negative controls (wrong f, boundary weight, neg mass)     [PASS 3/3]
+
+============================================================================
+SECTION 2: THEOREMS 2a & 2b — EXACT SHARP 2D & x1-STRATIFIED 2D BOUNDS
+============================================================================
+  Theorem 2a (2D Isotropic / Columnar sharp bound, DCC2):
+    Exact z-disk center = 109/108 + (47/27)i                 [PASS]
+    Exact H_2D,iso^* = (25*sqrt(1261) - 885)/972             = 0.002843667930283
+    Maximizer y_max in open wedge(a,b) on DCC2 arc           [PASS]
+    Bernstein > 0: c4(f)                            (deg=3, pcs=64, lo=4.622e-05) [PASS]
+    Bernstein > 0: c3(f)/(1-f)                      (deg=3, pcs= 2, lo=4.570e-01) [PASS]
+    Bernstein > 0: disc_x(c1)/(1-f)^4               (deg=4, pcs= 2, lo=5.512e-01) [PASS]
+    Bernstein > 0: disc_x(c2)/(1-f)^2               (deg=6, pcs=32, lo=1.546e-03) [PASS]
+    Bernstein > 0: disc_u(c0)/((1-f)^4*(f-2/5)^2)   (deg=2, pcs= 1, lo=1.972e-02) [PASS]
+  Theorem 2b (2D Anisotropic + Varying-f x1-Stratified 2D sharp bound):
+    Exact rotated translation tau = (sqrt(17)-1)/4, delta in (0,1/2) [PASS]
+    Exact 8x8 non-diagonal Schur & det factorization identity        [PASS]
+    Exact fixed-f quartic positivity (zero subdivision!)             [PASS]
+    Exact varying-f tangent slope mu_2D certified on [0, 1]          [PASS]
+    Exact H_2D,aniso^* = (65*sqrt(97) - 503)/792             = 0.173201713531246
+    Attained by 2D rank-2 matrix-b laminate at f1* = 0.496989217633  [PASS]
+
+============================================================================
+SECTION 3: THEOREMS 3a, 3b, 3c — 3D STRUCTURAL BARRIER THEOREMS
+============================================================================
+  Theorem 3a (Y-Space & Quadratic Translation Barrier):
+    Variable-f Schulgasser lam Y_*(t) = diag(inf, (1-t)a+tb, (1-t)a+tb) [PASS]
+    Maps at f=2/5 onto arc Z(s), s in [3/10, 4/5], containing s_0       [PASS]
+    Attains H_BM at t* = 0.643471606684 in (0, 1)                 [PASS]
+  Theorem 3b (Fixed-f 3D Polyconvexity Reduction to Quadratic Barrier)  [PROVED]
+  Theorem 3c (Explicit 10x10 Abstract Projection Pair Barrier):
+    Symbolic P_10^2 = P_10 = P_10^T, Chi_10^2 = Chi_10 = Chi_10^T       [PASS]
+    Symbolic P_10*E = 0, E^T*Chi_10*E = (2/5)I_3, trace sum = 6/25      [PASS]
+    Symbolic uniaxial eps_* = diag(A, Z(s_0), Z(s_0)), H = H_BM         [PASS]
+    50-digit mpmath ||Chi_10^2 - Chi_10||_max = 4.677e-51            [PASS]
+
+============================================================================
+ALL VERIFICATIONS PASSED UNCONDITIONALLY (exit 0, total 38.19s)
+============================================================================
