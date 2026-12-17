@@ -1,0 +1,70 @@
+=== 1. Author verify.py replay & diff against check_output.txt ===
+k 3 diagonal 75 collective 99 parity n/a
+k 4 diagonal 353 collective 449 parity 449
+k 5 diagonal 1683 collective 2403 parity n/a
+k 6 diagonal 8177 collective 11537 parity 11537
+k 7 diagonal 40155 collective 59139 parity n/a
+k 8 diagonal 198593 collective 291329 parity 291329
+k 9 diagonal 986403 collective 1469763 parity n/a
+irregular phases k 5 direct transfer matches all applicable loss formulas
+irregular phases k 6 direct transfer matches all applicable loss formulas
+irregular phases k 7 direct transfer matches all applicable loss formulas
+irregular phases k 8 direct transfer matches all applicable loss formulas
+DIFF check_output.txt: EXACT MATCH
+
+=== 2. Author controls.py replay & diff against controls.txt ===
+subset loss, pair counts, strict price and exceptional k=4 boundary checked
+k 6 flipped subset mask 3 scores 5993 10769 10121
+k 6 flipped subset mask 7 scores 5951 10667 10187
+k 8 flipped subset mask 3 scores 139001 264449 258617
+k 8 flipped subset mask 7 scores 136607 262523 258155
+DIFF controls.txt: EXACT MATCH
+
+=== 3. Author compare.py replay & diff against compare.txt ===
+5 22113891/15625 35418483/15625 765720747/390625
+8 2462531009/15625 4258673417/15625 90301553753/390625
+9 12141326451/15625 21329399763/15625 450542334267/390625
+DIFF compare.txt: EXACT MATCH
+
+=== 4. Proposal candidate.py on dual8.json ===
+NO VIOLATION: score 291329; Clifford optimum 291329
+exit_code=1
+
+=== 5. Independent from-scratch verification (independent_check.py) ===
+=== 1. Direct 2^k x 2^k Matrix Trace Checks ===
+  k=3: matrix trace verified (dk=75.0, sk=99.0, rand_0=60.24, rand_pi2=88.48)
+  k=4: matrix trace verified (dk=353.0, sk=449.0, Pi_L=449.0, Haar=382.09 < 449)
+  k=5: matrix trace verified (dk=1683.0, sk=2403.0, rand_0=988.28, rand_pi2=2044.98)
+
+=== 2. Exact Integer/Fraction Pauli-Propagation Checks ===
+  k=3: exact checks passed (dk=75, sk=99, dropCZ=91, CCZ=87, irreg=2209/25)
+  k=4: exact checks passed (dk=353, sk=449, dropCZ=449, CCZ=443, irreg=10538/25)
+  k=5: exact checks passed (dk=1683, sk=2403, dropCZ=2203, CCZ=2199, irreg=50958/25)
+  k=6: exact checks passed (dk=8177, sk=11537, dropCZ=10769, CCZ=10667, irreg=967113/100)
+  k=7: exact checks passed (dk=40155, sk=59139, dropCZ=53371, CCZ=53175, irreg=936869/20)
+  k=8: exact checks passed (dk=198593, sk=291329, dropCZ=264449, CCZ=262523, irreg=90625997/400)
+
+=== 3. Analytic-Gradient Adversarial Optimization (All 2^k Phases) ===
+  Analytic gradient verified against finite differences (max err = 4.29e-08)
+  k=4 diag     : best=353.00000000 (target=353.00000000), hits=12/12, non_family=0
+  k=4 pi/2     : best=449.00000000 (target=449.00000000), hits=12/12, non_family=12
+  k=4 theta=0.7: best=392.84157714 (target=392.84157714), hits=12/12, non_family=0
+  k=4 Pi_L     : best=449.00000000 (target=449.00000000), hits=12/12, non_family=0
+  k=5 diag     : best=1683.00000000 (target=1683.00000000), hits=12/12, non_family=0
+  k=5 pi/2     : best=2403.00000000 (target=2403.00000000), hits=12/12, non_family=0
+  k=5 theta=0.7: best=1981.81182856 (target=1981.81182856), hits=12/12, non_family=0
+  k=6 diag     : best=8177.00000000 (target=8177.00000000), hits=8/8, non_family=0
+  k=6 pi/2     : best=11537.00000000 (target=11537.00000000), hits=8/8, non_family=0
+  k=6 theta=0.7: best=9571.45519993 (target=9571.45519993), hits=8/8, non_family=0
+  k=6 Pi_L     : best=11537.00000000 (target=11537.00000000), hits=8/8, non_family=0
+  k=7 diag     : best=40155.00000000 (target=40155.00000000), hits=5/5, non_family=0
+  k=7 pi/2     : best=59139.00000000 (target=59139.00000000), hits=5/5, non_family=0
+  k=7 theta=0.7: best=48033.67187959 (target=48033.67187959), hits=5/5, non_family=0
+
+=== 4. Proof Lemmas, Charging Inequality & Large-k Identities ===
+  Negative control: quadratic sign rule (-1)^{|x||s|} verified to require x & s == 0
+  Identity (-1)^C(|t|,2) == i^{|t|} (-i)^{|t| mod 2} verified for |t|=0..24
+  Charging price < 1/4 verified for all 5 <= k <= 60 (and equality 1/4 at k=4)
+  Eq. (5) combinatorial sum == s_k verified for all even k=2..20
+
+ALL INDEPENDENT CHECKS PASSED in 26.27s
