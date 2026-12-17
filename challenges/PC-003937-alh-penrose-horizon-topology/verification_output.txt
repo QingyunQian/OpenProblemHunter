@@ -1,0 +1,73 @@
+
+========================================================================
+0. Catalog Snapshot Check (PC-3937)
+========================================================================
+Catalog ID: PC-003937 | status: partially_resolved
+Verified: neither statement nor still_open imposes any genus/topology
+constraint on the minimal boundary Sigma.
+
+========================================================================
+1. Smoothness of Horowitz-Myers AdS_4 Soliton at rho = 1
+========================================================================
+rho(s)          = 9*s**6/320 + 3*s**2/4 + 1
+(4/9)f(rho(s))  = 9*s**6/40 + s**2  (must be s^2 + O(s^4) with even powers)
+rho(s)^2        = 9*s**6/160 + 9*s**4/16 + 3*s**2/2 + 1  (must be 1 + O(s^2) with even powers)
+PASS: Real-analytic polar smoothness at core circle rho = 1 verified.
+
+========================================================================
+2. Curvature, Tori Mean Curvature, Static Lapse & Barrier
+========================================================================
+sqrt(det g_HM) = rho
+Orthonormal Ricci eigenvalues: [-2 + 1/(2*rho**3), -2 + 1/(2*rho**3), -2 - 1/rho**3]
+Scalar curvature R_{g_HM}    : -6
+Mean curvature H_0(T_rho)    : (4*rho**3 - 1)/(2*rho**(3/2)*sqrt(rho - 1)*sqrt(rho**2 + rho + 1))
+Delta_{g_HM}(rho)            : 3*rho  (exact eigenfunction: (-Delta + 3)rho = 0)
+(-Delta_{g_HM} + 3)(rho^-3)  : 12/rho**6  (> 0 everywhere on rho >= 1)
+
+========================================================================
+3. Conformal Scalar Curvature Identity (R_{g_eps} > -6)
+========================================================================
+R_{g_eps} + 6 = 6*v**2*(v**3 + 5*v**2 + 10*v + 10)/(v + 1)**5
+PASS: R_{g_eps} + 6 > 0 everywhere on N^3 \ {p_0}, and = O(rho^{-6}).
+
+========================================================================
+4. Asymptotic Decay in Reference Metric b_0 (alpha = 3 > 3/2)
+========================================================================
+lim_{rho->oo} rho^6 |g_HM - b_0|^2               = 2
+lim_{rho->oo} rho^6 |nabla_{b0}(g_HM - b_0)|^2   = 28
+lim_{rho->oo} rho^6 |nabla_{b0}^2(g_HM - b_0)|^2 = 558
+
+========================================================================
+5. Chrusciel-Herzlich Mass (Ge-Wang-Wu-Xia Eq. 1.6) & Exact Flux
+========================================================================
+m(toroidal Kottler with parameter m) = m
+m(Horowitz-Myers soliton g_HM)       = -1/4
+EXACT IDENTITY: U(4v b_0, rho)(nu_{b0}) = 8*rho*(-rho*Derivative(v(rho, t1, t2), rho) + v(rho, t1, t2))
+              = 8*(v * d_nu(rho) - rho * d_nu(v)) identically!
+Hence by Green's 2nd identity with (-Delta_{g_HM} + 3)G = 4*pi*delta_{p_0}:
+  int_{T_R} (G d_nu rho - rho d_nu G) dmu_{g_HM} = 4*pi*rho(p_0)
+  => m(g_eps) = -1/4 + (1/(4w)) * 8*eps * (4*pi*rho(p_0))
+              = -1/4 + (8*pi*rho(p_0)/w)*eps.
+Asymptotic cross-check m((1 + eps*c/rho^3)^4 g_HM) = 8*eps*c(t1, t2) - 1/4
+
+========================================================================
+6. Global Strict 2-Convexity of W & Schwarzschild Blow-Up Uniqueness
+========================================================================
+H_11 = H_22 = rho + 1/(2*rho**2) >= 3/2 for all rho >= 1
+H_33        = (alpha*omega**2*cos(omega*t2) + rho**3 - 1)/rho**2
+H_13        = -alpha*omega*sqrt(rho**3 - 1)*sin(omega*t2)/rho**(5/2)
+With alpha = min(1/(4*omega^2), 1/(4*omega)):
+  H_11 + H_33 >= 2*rho - 3/(4*rho^2) >= 5/4 > 1
+  lambda_min(M_13) >= min(3/2 - 1/4, -1/4 - 1/4) = -1/2
+  => H_22 + lambda_min(M_13) >= 3/2 - 1/2 = 1 > 0 everywhere on N^3!
+Blow-up Schwarzschild spheres: H_S(r) = 2*r*(r - 1)/(r + 1)**3
+  H_S(1) = 0 | dH_S/dn|_{r=1} = 1/16 > 0 | Area_S(r=1) = 64*pi
+
+========================================================================
+7. Explicit Violation of Claimed Toroidal (k = 0) Penrose Inequality
+========================================================================
+Take L = 3 (w = 4*pi), rho(p_0) = 1, eps = 1/100:
+  Exact Chrusciel-Herzlich mass m(g_eps) = -23/100 = -0.230000 < 0
+  Leading Penrose RHS (1/2)(A_eps/w)^(3/2) ~ 1/31250 = 3.200000e-05 > 0
+
+ALL PC-3937 CHECKS PASSED (exit 0).

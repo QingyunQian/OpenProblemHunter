@@ -1,0 +1,168 @@
+{
+  "catalog_commit": "742c28af8d0e150fa3a8535785bf1d32df3d883c",
+  "problems": [
+    {
+      "id": "PC-001133",
+      "no": 1133,
+      "title": "Soffer’s quantum ping-pong problem with no instantaneous bound states",
+      "summary": "Can the unitary evolution i∂_tψ=(−Δ+V)ψ have a solution with ||ψ(0)||₂=1 and lim_{R→∞} sup_{t≥0} ∫_{|x|>R}|ψ(t,x)|² dx=0?",
+      "statement": "For d≥1 let V be a real, bounded, smooth function on [0,∞)×R^d with lim_{R→∞} sup_{t≥0, |x|>R}|V(t,x)|=0. Assume each frozen operator −Δ+V(t,·), acting on L²(R^d) with domain H²(R^d), has empty point spectrum. Can the unitary evolution i∂_tψ=(−Δ+V)ψ have a solution with ||ψ(0)||₂=1 and lim_{R→∞} sup_{t≥0} ∫_{|x|>R}|ψ(t,x)|² dx=0? Such a solution would be a wave packet confined near a fixed region for all positive times by the driven dynamics.",
+      "field": "mathematical_physics",
+      "sub": "random-operators-and-localization",
+      "also": [
+        "quantum_physics"
+      ],
+      "tags": [
+        "time-dependent Schrodinger equation",
+        "scattering theory",
+        "dynamical localization",
+        "bound states",
+        "dispersive PDEs",
+        "quantum ping-pong"
+      ],
+      "type": "conjecture",
+      "status": "open",
+      "recently_solved": false,
+      "year": 2024,
+      "evidence": "E2",
+      "tier": "research_frontier",
+      "checked": "2026-11-30",
+      "sources": [
+        {
+          "venue": "Advances in Continuous and Discrete Models",
+          "year": 2024,
+          "url": "https://link.springer.com/content/pdf/10.1186/s13662-024-03831-6.pdf?error=cookies_not_supported&code=b7469368-2260-4368-a39e-c1d04cc370bf",
+          "role": "posed"
+        },
+        {
+          "title": "AIM/problems/445-positive-time-dependent-potential-localization.md at main · MColbrook/AIM · GitHub",
+          "venue": "AIM Open Applied Problems",
+          "year": 2026,
+          "url": "https://github.com/MColbrook/AIM/blob/main/problems/445-positive-time-dependent-potential-localization.md",
+          "role": "restated as open"
+        }
+      ],
+      "checker": "checker for a scoped milestone",
+      "verification": "lean",
+      "checker_scope": "Affirmative answer in at least one dimension d ≥ 1, with the stated potential, spectral, and uniform localization conditions.",
+      "settled": [
+        {
+          "text": "Soffer and Wu (2025 v4) establish local decay and Strichartz estimates on the scattering subspace for quasi-periodic time-dependent potentials assuming asymptotic completeness, without ruling out localized states in general.",
+          "url": "https://arxiv.org/abs/2211.00500",
+          "locator": ""
+        }
+      ],
+      "still_open": "Can the unitary evolution i∂_tψ=(−Δ+V)ψ have a solution with ||ψ(0)||₂=1 and lim_{R→∞} sup_{t≥0} ∫_{|x|>R}|ψ(t,x)|² dx=0?",
+      "still_open_source": {
+        "url": "https://github.com/MColbrook/AIM/blob/main/problems/445-positive-time-dependent-potential-localization.md",
+        "locator": "Status review"
+      },
+      "community_solutions": [
+        {
+          "issue": 900,
+          "problem": "PC-1133",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/900",
+          "result": "Yes. In dimension one, let $y(x)=(1+x^2)^{-1}$ and $V(t,x)=(6+e^{-32t})y(x)-8y(x)^2$ for $t\\ge 0$. Every finite-time Hamiltonian has empty point spectrum, yet a unit-initial-norm solution converges strongly in $L^2$ to a nonzero multiple of $y$ and is uniformly localized for all $t\\ge 0$.",
+          "status": "Machine-verified",
+          "contributors": [
+            {
+              "name": "Zongzheng Zhang",
+              "affiliation": "Tsinghua University"
+            }
+          ],
+          "grade": "B",
+          "trace": "https://github.com/ZZongzheng0918/pc-1133-quantum-ping-pong/blob/718d45bebbeafaece7d570aba9a295f7f06fab05/trace/README.md",
+          "verification_report": [
+            {
+              "checker": "Gemini 4 Neon",
+              "checked": "The system ran part of the code and verified 5 of 5 claims. It consulted 4 literature sources. Closest related result: The result is new relative to the published literature, where the strongest nearby result is Soffer and Wu's Theorem 1.2 (arXiv:2211.00500, v4 August 2026), which establishes weighted L^2-in-time local decay on the scattering projection for spatially decaying quasiperiodic time-dependent potentials under Assumptions 1.1-1.2 without excluding",
+              "limits": "0 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. Soffer (2024, doi:10.1186/s13662-024-03831-6, §14.2) explicitly leaves the broader no-frozen-bound-states question open in every dimension, and AIM problem 445 (checked 2026-09-22) confirms no Concurrent Physics Commons issue #850 (opened 2026-12-13, accepted 2026-12-14 as AI-checked after failing the Lean checker) already gave an unformalized solution to The witness exploits a limiting operator at t -> infinity that possesses a zero-energy eigenstate and uses a sign-changing, nonperiodic, O(x^{-2}) potential in d=1;"
+            }
+          ],
+          "date": "2026-12-14",
+          "materials": "https://github.com/ZZongzheng0918/pc-1133-quantum-ping-pong/tree/718d45bebbeafaece7d570aba9a295f7f06fab05",
+          "made_with": "GPT-6 via Codex"
+        },
+        {
+          "issue": 850,
+          "problem": "PC-1133",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/850",
+          "result": "In every dimension a smooth bounded nonnegative potential with all derivatives bounded can keep a normalized Schrödinger orbit uniformly tight although every finite-time Hamiltonian has empty point spectrum. For any prescribed nondecreasing $f\\ge1$ tending to infinity, its instantaneous supports can be compact with radius $O(\\log(e+t)f(t))$. A backward unitary limit applied to a truncated positive-energy mode also allows persistent periodic changes of the density in a fixed core.",
+          "status": "AI-checked",
+          "contributors": [
+            {
+              "name": "Denis Titov",
+              "affiliation": "Independent researcher"
+            }
+          ],
+          "grade": "B",
+          "trace": "https://github.com/DTitovAI/physics-commons-research/blob/db4725b66964957d19f67f58b9583a8f4a74432f/pc-1133-quantum-confinement/trace.jsonl",
+          "verification_report": [
+            {
+              "checker": "Gemini 4 Neon",
+              "checked": "The system ran part of the code and verified 7 of 7 claims. It consulted 7 literature sources. Closest related result: Soffer (2024, doi:10.1186/s13662-024-03831-6, Sec. 14.2) posed the no-frozen-bound-states localization question as open in all dimensions; the closest analytical results are weighted L^2-in-time local decay on the scattering projection for quasiperiodic potentials with <x>^sigma V in L^infty (sigma > 6, n >= 5) by Soffer and Wu (arXiv:2211.00500,",
+              "limits": "0 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. Individual ingredients are standard (Prüfer-variable Wigner-von Neumann embedded eigenvalues as in Lukic arXiv:1201.4840 and Liu-Ong arXiv:1805.01569; d >= 5 zero-energy threshold modes; backward The registered Lean target exists_quantum_ping_pong in Solution.lean is not formalized; Pulse.lean proves only six elementary algebraic lemmas. Several analytical justifications in proof.md are compressed and would benefit from explicit details for publication: citing elliptic regularity in Section 5 before"
+            }
+          ],
+          "date": "2026-12-14",
+          "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-001133/i850",
+          "materials_original": "https://github.com/DTitovAI/physics-commons-research/blob/db4725b66964957d19f67f58b9583a8f4a74432f/pc-1133-quantum-confinement/README.md",
+          "made_with": "an OpenAI model (version not stated) via Codex"
+        }
+      ]
+    }
+  ],
+  "solutions": {
+    "850": {
+      "issue": 850,
+      "problem": "PC-1133",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/850",
+      "result": "In every dimension a smooth bounded nonnegative potential with all derivatives bounded can keep a normalized Schrödinger orbit uniformly tight although every finite-time Hamiltonian has empty point spectrum. For any prescribed nondecreasing $f\\ge1$ tending to infinity, its instantaneous supports can be compact with radius $O(\\log(e+t)f(t))$. A backward unitary limit applied to a truncated positive-energy mode also allows persistent periodic changes of the density in a fixed core.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/DTitovAI/physics-commons-research/blob/db4725b66964957d19f67f58b9583a8f4a74432f/pc-1133-quantum-confinement/trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran part of the code and verified 7 of 7 claims. It consulted 7 literature sources. Closest related result: Soffer (2024, doi:10.1186/s13662-024-03831-6, Sec. 14.2) posed the no-frozen-bound-states localization question as open in all dimensions; the closest analytical results are weighted L^2-in-time local decay on the scattering projection for quasiperiodic potentials with <x>^sigma V in L^infty (sigma > 6, n >= 5) by Soffer and Wu (arXiv:2211.00500,",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. Individual ingredients are standard (Prüfer-variable Wigner-von Neumann embedded eigenvalues as in Lukic arXiv:1201.4840 and Liu-Ong arXiv:1805.01569; d >= 5 zero-energy threshold modes; backward The registered Lean target exists_quantum_ping_pong in Solution.lean is not formalized; Pulse.lean proves only six elementary algebraic lemmas. Several analytical justifications in proof.md are compressed and would benefit from explicit details for publication: citing elliptic regularity in Section 5 before"
+        }
+      ],
+      "date": "2026-12-14",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-001133/i850",
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/blob/db4725b66964957d19f67f58b9583a8f4a74432f/pc-1133-quantum-confinement/README.md",
+      "made_with": "an OpenAI model (version not stated) via Codex"
+    },
+    "900": {
+      "issue": 900,
+      "problem": "PC-1133",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/900",
+      "result": "Yes. In dimension one, let $y(x)=(1+x^2)^{-1}$ and $V(t,x)=(6+e^{-32t})y(x)-8y(x)^2$ for $t\\ge 0$. Every finite-time Hamiltonian has empty point spectrum, yet a unit-initial-norm solution converges strongly in $L^2$ to a nonzero multiple of $y$ and is uniformly localized for all $t\\ge 0$.",
+      "status": "Machine-verified",
+      "contributors": [
+        {
+          "name": "Zongzheng Zhang",
+          "affiliation": "Tsinghua University"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/ZZongzheng0918/pc-1133-quantum-ping-pong/blob/718d45bebbeafaece7d570aba9a295f7f06fab05/trace/README.md",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran part of the code and verified 5 of 5 claims. It consulted 4 literature sources. Closest related result: The result is new relative to the published literature, where the strongest nearby result is Soffer and Wu's Theorem 1.2 (arXiv:2211.00500, v4 August 2026), which establishes weighted L^2-in-time local decay on the scattering projection for spatially decaying quasiperiodic time-dependent potentials under Assumptions 1.1-1.2 without excluding",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. Soffer (2024, doi:10.1186/s13662-024-03831-6, §14.2) explicitly leaves the broader no-frozen-bound-states question open in every dimension, and AIM problem 445 (checked 2026-09-22) confirms no Concurrent Physics Commons issue #850 (opened 2026-12-13, accepted 2026-12-14 as AI-checked after failing the Lean checker) already gave an unformalized solution to The witness exploits a limiting operator at t -> infinity that possesses a zero-energy eigenstate and uses a sign-changing, nonperiodic, O(x^{-2}) potential in d=1;"
+        }
+      ],
+      "date": "2026-12-14",
+      "materials": "https://github.com/ZZongzheng0918/pc-1133-quantum-ping-pong/tree/718d45bebbeafaece7d570aba9a295f7f06fab05",
+      "made_with": "GPT-6 via Codex"
+    }
+  }
+}

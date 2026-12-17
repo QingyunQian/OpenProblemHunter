@@ -1,0 +1,140 @@
+{
+  "catalog_commit": "742c28af8d0e150fa3a8535785bf1d32df3d883c",
+  "problems": [
+    {
+      "id": "PC-000025",
+      "no": 25,
+      "title": "The one-half compactness bound for isotropic Einstein–Vlasov steady states",
+      "summary": "In general relativity, must static spherical equilibria of massive collisionless particles distributed solely by energy have compactness below one half everywhere?",
+      "statement": "In four-dimensional general relativity (with G = c = 1), consider a nontrivial static, spherically symmetric, asymptotically flat solution of the Einstein-Vlasov system for massive collisionless particles of unit rest mass with a regular center, compact spatial matter support, and finite ADM mass. Restrict to isotropic steady states whose nonnegative phase-space density f(x, v) = phi(E) >= 0 depends only on the conserved particle energy E and vanishes above a cutoff energy E_0 in (0, 1), so radial and tangential pressures coincide. With areal radius r and enclosed mass m(r) = 4*pi * int_0^r rho(s) s^2 ds appearing in g_rr = (1 - 2m(r)/r)^(-1), does every such isotropic equilibrium satisfy 2m(r)/r < 1/2 for all r > 0, sharpening Andreasson's general spherical steady-state bound 2m(r)/r < 8/9?",
+      "field": "gravitation",
+      "sub": "einstein-equations-with-matter",
+      "also": [
+        "mathematical_physics"
+      ],
+      "tags": [
+        "Einstein–Vlasov system",
+        "static spherical symmetry",
+        "kinetic theory",
+        "Buchdahl inequality"
+      ],
+      "type": "conjecture",
+      "status": "open",
+      "recently_solved": false,
+      "year": 2023,
+      "evidence": "E1",
+      "tier": "open_problem",
+      "checked": "2026-11-29",
+      "sources": [
+        {
+          "title": "Stability and instability results for equilibria of a (relativistic) self-gravitating collisionless gas -- A review",
+          "venue": "Class. Quantum Gravity 40, 193001 (56pp) (2023)",
+          "year": 2023,
+          "url": "https://arxiv.org/abs/2305.02098",
+          "role": "posed"
+        }
+      ],
+      "checker": "Lean statement",
+      "verification": "lean",
+      "settled": [
+        {
+          "text": "For every equilibrium in the frozen PC-25 statement and every positive areal radius $r$, the enclosed mass satisfies $2m(r)/r<1/2$. In the $(x,u)=(2m/r,4\\pi r^2\\rho)$ plane, a certificate of 996 rational line segments gives a trapping region. Quadratic Bernstein coefficients establish the inward…",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/144",
+          "locator": "Accepted community solution"
+        },
+        {
+          "text": "For every regular static spherical isotropic Einstein–Vlasov steady state in the frozen class and every areal radius $r>0$, the enclosed mass satisfies $$ \\frac{2m(r)}{r}<\\frac12. $$ The proof uses the frozen physical momentum integrals, finite central density, positive total mass, asymptotic…",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/132",
+          "locator": "Accepted community solution"
+        }
+      ],
+      "still_open": "With areal radius r and enclosed mass m(r) = 4*pi * int_0^r rho(s) s^2 ds appearing in g_rr = (1 - 2m(r)/r)^(-1), does every such isotropic equilibrium satisfy 2m(r)/r < 1/2 for all r > 0, sharpening Andreasson's general spherical steady-state bound 2m(r)/r < 8/9?",
+      "community_solutions": [
+        {
+          "issue": 144,
+          "problem": "PC-25",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/144",
+          "result": "For every equilibrium in the frozen PC-25 statement and every positive areal radius $r$, the enclosed mass satisfies $2m(r)/r<1/2$. In the $(x,u)=(2m/r,4\\pi r^2\\rho)$ plane, a certificate of 996 rational line segments gives a trapping region. Quadratic Bernstein coefficients establish the inward inequality on every point of each edge, and a first-contact argument controls the trajectory from the regular center.",
+          "status": "Machine-verified",
+          "contributors": [
+            {
+              "name": "Jing-Hong Han",
+              "affiliation": "College of Science, China Agricultural University"
+            }
+          ],
+          "grade": "C",
+          "date": "2026-12-04",
+          "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000025/i144",
+          "materials_original": "https://github.com/youn34756-ship-it/PC-289-F12/tree/03bea01aa752bf9a305ef8f55cbc185ac96a79dc/PC-000025/official"
+        },
+        {
+          "issue": 132,
+          "problem": "PC-25",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/132",
+          "result": "For every regular static spherical isotropic Einstein–Vlasov steady state in the frozen class and every areal radius $r>0$, the enclosed mass satisfies $$ \\frac{2m(r)}{r}<\\frac12. $$ The proof uses the frozen physical momentum integrals, finite central density, positive total mass, asymptotic flatness and the lapse equation under the stated positive radial metric condition.",
+          "status": "Machine-verified",
+          "contributors": [
+            {
+              "name": "Evan Schöpke (Schoepke)",
+              "affiliation": "ATUF / Quantum Geometry, AI Alignment Researcher"
+            }
+          ],
+          "grade": "B",
+          "verification_report": [
+            {
+              "checker": "GPT-6.2 Sol (Codex CLI)",
+              "checked": "The system did not run the code and verified 3 of 3 claims. It consulted 6 literature sources. Closest related result: The submission lowers the closest reported bound, OpenRSI D38's 2m(r)/r ≤ 0.49963 for continuous profiles, to 0.498647 for the frozen measurable-profile class using the same kinetic inequality and an ODE barrier (https://openrsi.foundation/openrsi-physics/data/site.json and https://openrsi.foundation/openrsi-physics/data/tasks.json, frontier-einste",
+              "limits": "0 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. Rein (2305.02098, §§5.2 and 8) gives numerical evidence for the half-bound. Heinzle (0708.3352, Theorem 3.1 and Eqs. 12, 15) gives the independent 7/9 benchmark on specializing the barotropic comparis The issue discloses AI assistance and gives a build log, but the intake records no trajectory. Development chronology and source use could not be audited from the final p The D38 proof files require access authorization. I compared the public D38 result and benchmark description, leaving a proof-level comparison and the possibility of a re"
+            }
+          ],
+          "date": "2026-12-04",
+          "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000025/i132",
+          "materials_original": "https://github.com/gaiapunk/ATUF-Public/tree/308195d52be55764feeacd4b3cdb4c16c7231f67/research/openrsi/pc-25"
+        }
+      ]
+    }
+  ],
+  "solutions": {
+    "132": {
+      "issue": 132,
+      "problem": "PC-25",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/132",
+      "result": "For every regular static spherical isotropic Einstein–Vlasov steady state in the frozen class and every areal radius $r>0$, the enclosed mass satisfies $$ \\frac{2m(r)}{r}<\\frac12. $$ The proof uses the frozen physical momentum integrals, finite central density, positive total mass, asymptotic flatness and the lapse equation under the stated positive radial metric condition.",
+      "status": "Machine-verified",
+      "contributors": [
+        {
+          "name": "Evan Schöpke (Schoepke)",
+          "affiliation": "ATUF / Quantum Geometry, AI Alignment Researcher"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system did not run the code and verified 3 of 3 claims. It consulted 6 literature sources. Closest related result: The submission lowers the closest reported bound, OpenRSI D38's 2m(r)/r ≤ 0.49963 for continuous profiles, to 0.498647 for the frozen measurable-profile class using the same kinetic inequality and an ODE barrier (https://openrsi.foundation/openrsi-physics/data/site.json and https://openrsi.foundation/openrsi-physics/data/tasks.json, frontier-einste",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. Rein (2305.02098, §§5.2 and 8) gives numerical evidence for the half-bound. Heinzle (0708.3352, Theorem 3.1 and Eqs. 12, 15) gives the independent 7/9 benchmark on specializing the barotropic comparis The issue discloses AI assistance and gives a build log, but the intake records no trajectory. Development chronology and source use could not be audited from the final p The D38 proof files require access authorization. I compared the public D38 result and benchmark description, leaving a proof-level comparison and the possibility of a re"
+        }
+      ],
+      "date": "2026-12-04",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000025/i132",
+      "materials_original": "https://github.com/gaiapunk/ATUF-Public/tree/308195d52be55764feeacd4b3cdb4c16c7231f67/research/openrsi/pc-25"
+    },
+    "144": {
+      "issue": 144,
+      "problem": "PC-25",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/144",
+      "result": "For every equilibrium in the frozen PC-25 statement and every positive areal radius $r$, the enclosed mass satisfies $2m(r)/r<1/2$. In the $(x,u)=(2m/r,4\\pi r^2\\rho)$ plane, a certificate of 996 rational line segments gives a trapping region. Quadratic Bernstein coefficients establish the inward inequality on every point of each edge, and a first-contact argument controls the trajectory from the regular center.",
+      "status": "Machine-verified",
+      "contributors": [
+        {
+          "name": "Jing-Hong Han",
+          "affiliation": "College of Science, China Agricultural University"
+        }
+      ],
+      "grade": "C",
+      "date": "2026-12-04",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000025/i144",
+      "materials_original": "https://github.com/youn34756-ship-it/PC-289-F12/tree/03bea01aa752bf9a305ef8f55cbc185ac96a79dc/PC-000025/official"
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "catalog_commit": "742c28af8d0e150fa3a8535785bf1d32df3d883c",
+  "problems": [
+    {
+      "id": "PC-000716",
+      "no": 716,
+      "title": "Finite-time singularity from smooth unforced three-dimensional Euler data",
+      "summary": "Can an unforced ideal incompressible fluid without walls in three dimensions lose smoothness in finite time from smooth finite-energy initial flow?",
+      "statement": "For an ideal incompressible fluid in ℝ³, evolve a smooth divergence-free, finite-energy velocity u₀ by ∂ₜu+(u·∇)u=−∇p with ∇·u=0 and u(0)=u₀. Does there exist such a datum whose smooth solution ceases to be smooth after a finite positive time? The question includes compactly supported whole-space data, and the analogous periodic version uses smooth data on the three-torus. Each setting uses zero external force and has no physical wall.",
+      "field": "fluid_dynamics",
+      "sub": "regularity-of-fluid-equations",
+      "also": [
+        "mathematical_physics"
+      ],
+      "tags": [
+        "Euler equations",
+        "vorticity stretching",
+        "finite-time singularity",
+        "formal verification"
+      ],
+      "type": "conjecture",
+      "status": "disputed",
+      "recently_solved": false,
+      "year": 2000,
+      "evidence": "E2",
+      "tier": "grand_challenge",
+      "checked": "2026-11-29",
+      "sources": [
+        {
+          "venue": "arXiv preprint",
+          "year": 2025,
+          "url": "https://arxiv.org:443/pdf/2509.14185",
+          "role": "posed"
+        },
+        {
+          "title": "C. L. Fefferman, \"Existence and smoothness of the Navier–Stokes equation\", Clay Mathematics Institute official problem description (2000)",
+          "venue": "Clay Mathematics Institute",
+          "year": 2000,
+          "url": "https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf",
+          "role": "posed"
+        },
+        {
+          "title": "Navier-Stokes lost in translation: Why Lean verification of AI autoformalisation does not guarantee correct natural language proofs",
+          "venue": "arXiv preprint",
+          "year": 2026,
+          "url": "https://arxiv.org/abs/2610.08144",
+          "role": "progress"
+        },
+        {
+          "venue": "OpenAI manuscript",
+          "year": 2026,
+          "url": "https://cdn.openai.com/pdf/315b36cd-ec98-4023-8342-93345194ece1/euler.pdf",
+          "role": "resolution"
+        },
+        {
+          "venue": "Alpöge–Buckmaster–Coiculescu preprint, arXiv:2611.26772",
+          "year": 2026,
+          "url": "https://cims.nyu.edu/~tristanb/cc.pdf",
+          "role": "resolution"
+        },
+        {
+          "title": "GitHub - openai/NavierStokesAndEuler: Lean certificates accompanying Navier-Stokes and Euler results · GitHub",
+          "venue": "GitHub repository",
+          "year": 2026,
+          "url": "https://github.com/openai/NavierStokesAndEuler",
+          "role": "resolution"
+        }
+      ],
+      "checker": "Lean statement",
+      "verification": "lean",
+      "settled": [
+        {
+          "text": "Reports numerical discovery of unstable similarity profiles in boundary settings and identifies the unresolved boundary-free problem.",
+          "url": "https://arxiv.org/abs/2509.14185",
+          "locator": ""
+        }
+      ],
+      "still_open": "For an ideal incompressible fluid in ℝ³, evolve a smooth divergence-free, finite-energy velocity u₀ by ∂ₜu+(u·∇)u=−∇p with ∇·u=0 and u(0)=u₀. Does there exist such a datum whose smooth solution ceases to be smooth after a finite positive time?"
+    }
+  ],
+  "solutions": {}
+}

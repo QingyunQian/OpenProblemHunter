@@ -1,0 +1,35 @@
+
+========================================================================
+1. Catalog Snapshot Consistency Audit (PC-1133)
+========================================================================
+Problem ID        : PC-001133
+Status            : open
+Checker           : checker for a scoped milestone
+Checker scope     : Affirmative answer in at least one dimension d ≥ 1, with the stated potential, spectral, and uniform localization conditions.
+Still open        : Can the unitary evolution i∂_tψ=(−Δ+V)ψ have a solution with ||ψ(0)||₂=1 and lim_{R→∞} sup_{t≥0} ∫_{|x|>R}|ψ(t,x)|² dx=0?
+Still open source : {'url': 'https://github.com/MColbrook/AIM/blob/main/problems/445-positive-time-dependent-potential-localization.md', 'locator': 'Status review'}
+Settled entries   : ['https://arxiv.org/abs/2211.00500']
+Community sols    : [(900, 'Machine-verified', 'B', '2026-12-14'), (850, 'AI-checked', 'B', '2026-12-14')]
+Contributions DB  : [(850, 'AI-checked', 'B'), (900, 'Machine-verified', 'B')]
+CONFIRMED DEFECT: status is 'open', still_open asks the full existence
+question, and 'settled' omits BOTH accepted solutions #900 (Machine-verified,
+L4 Lean) and #850 (AI-checked, all d >= 1, nonnegative potential).
+
+========================================================================
+2. Symbolic Verification of #900's Explicit 1D Witness
+========================================================================
+H_inf y = (-d_x^2 + V_inf) y = 0 (exact zero-energy state!)
+||y||_{L^2(R)}^2 = pi/2 < oo (normalizable L^2 eigenstate at t = oo!)
+Superpotential W_s = -y'/y   = 2*x/(x**2 + 1)
+A^* A = -d_x^2 + (W_s^2 - W_s') = -d_x^2 + 2*(3*x**2 - 1)/(x**2 + 1)**2
+Exact match with V_inf?      : True
+Therefore for all t >= 0 and nonzero f in H^2(R):
+  <f, H(t) f> = ||A f||_2^2 + e^{-32t} int y(x) |f(x)|^2 dx > 0,
+  so H(t) has NO eigenvalues <= 0 for any finite t >= 0!
+V(t, 0) = -2 + exp(-32*t) | at t=0: -1 | as t->oo: -2
+Verified: V(t, x) is sign-changing (V(t, 0) <= -1 < 0) and non-compactly
+supported (O(x^{-2})), so #900 resolves PC-1133's catalog statement while
+leaving AIM Problem 445's stricter V >= 0, supp V(t,.) subset B_R in R^3
+formulation genuinely distinct.
+
+ALL PC-1133 CHECKS PASSED (exit 0).

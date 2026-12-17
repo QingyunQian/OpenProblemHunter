@@ -1,0 +1,123 @@
+{
+  "catalog_commit": "742c28af8d0e150fa3a8535785bf1d32df3d883c",
+  "problems": [
+    {
+      "id": "PC-006508",
+      "no": 6508,
+      "title": "Existence of non-number-rigid stationary L^2-perturbed lattices in two dimensions",
+      "summary": "Does there exist a process satisfying the matching condition that fails this number-rigidity property?",
+      "statement": "Let P be a simple translation-stationary point process of unit intensity on R². Suppose there is a translation-stationary matching to a randomly shifted square lattice of unit spacing, with finite mean squared displacement per point. Equivalently, the displacement field along lattice sites is stationary under Z² shifts and has finite second moment, with dependence between sites allowed. The process is number rigid if for each bounded Borel set B the number of points in B is almost surely a measurable function of the point configuration in its complement. Does there exist a process satisfying the matching condition that fails this number-rigidity property?",
+      "field": "mathematical_physics",
+      "sub": "other",
+      "also": [
+        "statistical"
+      ],
+      "tags": [
+        "point processes",
+        "number rigidity",
+        "perturbed lattices",
+        "hyperuniformity",
+        "optimal transport",
+        "Wasserstein distance"
+      ],
+      "type": "conjecture",
+      "status": "open",
+      "recently_solved": false,
+      "year": 2025,
+      "evidence": "E2",
+      "tier": "research_frontier",
+      "checked": "2026-12-01",
+      "sources": [
+        {
+          "venue": "arXiv",
+          "year": 2025,
+          "url": "https://arxiv.org/abs/2510.17257",
+          "role": "posed"
+        },
+        {
+          "venue": "arXiv",
+          "year": 2024,
+          "url": "https://arxiv.org/abs/2409.18519",
+          "role": "progress"
+        }
+      ],
+      "checker": "checker for a scoped milestone",
+      "verification": "lean",
+      "checker_scope": "Affirmative existence conjecture for simple unit-intensity planar point processes with a stationary L^2 lattice matching and failure of measurable number rigidity",
+      "settled": [
+        {
+          "text": "There exists a simple, locally finite planar point process of unit intensity with a jointly translation-stationary matching to a uniformly shifted square lattice and finite mean squared displacement. A law-preserving transformation deletes one point in a fixed bounded square with positive…",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/460",
+          "locator": "Accepted community solution"
+        },
+        {
+          "text": "July 2026 survey showing via spectral criteria (Theorems 4.7 and 5.2, building on arxiv:2404.18588 and arxiv:2409.18519) that the 2D tensor-sinc DPP is an L^2-perturbed lattice failing linear number-rigidity, without resolving full measurable non-number-rigidity.",
+          "url": "https://arxiv.org/abs/2510.18392",
+          "locator": ""
+        },
+        {
+          "text": "Theorem 2 yields that this \\mathsf{P} is not linear number rigid in the continuous sense on any convex body A , any discrete average will not be linearly rigid either.",
+          "url": "https://arxiv.org/abs/2409.18519",
+          "locator": "Sec. 3.1, after Corollary 2"
+        }
+      ],
+      "still_open": "Does there exist a process satisfying the matching condition that fails this number-rigidity property?",
+      "community_solutions": [
+        {
+          "issue": 460,
+          "problem": "PC-6508",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/460",
+          "result": "There exists a simple, locally finite planar point process of unit intensity with a jointly translation-stationary matching to a uniformly shifted square lattice and finite mean squared displacement. A law-preserving transformation deletes one point in a fixed bounded square with positive probability while leaving the exterior configuration unchanged, so the process fails measurable number rigidity. The proof establishes the exact statement of `exists_non_number_rigid_stationary_l2_perturbed_lattice`.",
+          "status": "Machine-verified",
+          "contributors": [
+            {
+              "name": "Jing-Hong Han",
+              "affiliation": "College of Science, China Agricultural University (中国农业大学理学院)"
+            }
+          ],
+          "grade": "B",
+          "trace": "https://github.com/youn34756-ship-it/PC-006508/tree/7c60b904356ed9802c5fa0af380f676e50ab4876/trace/codex-pc6508.jsonl%60%20in%20the%20materials%20repository.",
+          "verification_report": [
+            {
+              "checker": "GPT-6.2 Sol (Codex CLI)",
+              "checked": "The system did not run the code and verified 4 of 4 claims. It consulted 8 literature sources. Closest related result: A planar stack of independent circular Riesz gases gives the same existence conclusion by combining Boursier's Theorem 3 and Corollary 1.1 (arXiv:2209.00396v5), Dereudre and Vasseur's Theorem 1.11 (arXiv:2104.09408), Huesmann and Leblé's transport criterion (arXiv:2404.18588v2), and Erbar et al.'s matching theorem (arXiv:2304.11145v2), while the su",
+              "limits": "0 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. The planar stack is an inference in this check. For 0<s<1, Boursier identifies the one-dimensional limit with the non-number-rigid law of Dereudre and Vasseur and gives interval count variance O(R^s). The intake rendered the trajectory hyperlink incorrectly. The JSONL file is present at the stated path in the pinned archive. The redacted trace supports the work log's finite diagnostic and formal development. The preserved trace does not show a readable final L4 verdict. The pinned checker out"
+            }
+          ],
+          "date": "2026-12-10",
+          "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-006508/i460",
+          "materials_original": "https://github.com/youn34756-ship-it/PC-006508",
+          "made_with": "an OpenAI model (version not stated) via Codex"
+        }
+      ]
+    }
+  ],
+  "solutions": {
+    "460": {
+      "issue": 460,
+      "problem": "PC-6508",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/460",
+      "result": "There exists a simple, locally finite planar point process of unit intensity with a jointly translation-stationary matching to a uniformly shifted square lattice and finite mean squared displacement. A law-preserving transformation deletes one point in a fixed bounded square with positive probability while leaving the exterior configuration unchanged, so the process fails measurable number rigidity. The proof establishes the exact statement of `exists_non_number_rigid_stationary_l2_perturbed_lattice`.",
+      "status": "Machine-verified",
+      "contributors": [
+        {
+          "name": "Jing-Hong Han",
+          "affiliation": "College of Science, China Agricultural University (中国农业大学理学院)"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/youn34756-ship-it/PC-006508/tree/7c60b904356ed9802c5fa0af380f676e50ab4876/trace/codex-pc6508.jsonl%60%20in%20the%20materials%20repository.",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system did not run the code and verified 4 of 4 claims. It consulted 8 literature sources. Closest related result: A planar stack of independent circular Riesz gases gives the same existence conclusion by combining Boursier's Theorem 3 and Corollary 1.1 (arXiv:2209.00396v5), Dereudre and Vasseur's Theorem 1.11 (arXiv:2104.09408), Huesmann and Leblé's transport criterion (arXiv:2404.18588v2), and Erbar et al.'s matching theorem (arXiv:2304.11145v2), while the su",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. The planar stack is an inference in this check. For 0<s<1, Boursier identifies the one-dimensional limit with the non-number-rigid law of Dereudre and Vasseur and gives interval count variance O(R^s). The intake rendered the trajectory hyperlink incorrectly. The JSONL file is present at the stated path in the pinned archive. The redacted trace supports the work log's finite diagnostic and formal development. The preserved trace does not show a readable final L4 verdict. The pinned checker out"
+        }
+      ],
+      "date": "2026-12-10",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-006508/i460",
+      "materials_original": "https://github.com/youn34756-ship-it/PC-006508",
+      "made_with": "an OpenAI model (version not stated) via Codex"
+    }
+  }
+}

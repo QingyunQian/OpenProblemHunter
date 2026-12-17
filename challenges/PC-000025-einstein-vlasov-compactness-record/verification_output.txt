@@ -1,0 +1,28 @@
+
+========================================================================
+1. Catalog Snapshot Consistency Audit (PC-25)
+========================================================================
+Problem ID       : PC-000025
+Status           : open
+Checker          : Lean statement
+Checker scope    : None
+Still open       : With areal radius r and enclosed mass m(r) = 4*pi * int_0^r rho(s) s^2 ds appearing in g_rr = (1 - 2m(r)/r)^(-1), does every such isotropic equilibrium satisfy 2m(r)/r < 1/2 for all r > 0, sharpening Andreasson's general spherical steady-state bound 2m(r)/r < 8/9?
+Community sols   : [(144, 'Machine-verified', 'C', '2026-12-04'), (132, 'Machine-verified', 'B', '2026-12-04')]
+Contributions DB : [(132, 'Machine-verified', 'B'), (144, 'Machine-verified', 'C')]
+CONFIRMED DEFECT: status is 'open' and still_open asks the full
+compactness question despite TWO accepted Machine-verified L4 Lean
+proofs (#132, #144) of the full registered theorem on the same page.
+
+========================================================================
+2. Symbolic Check of Spherical Compactness & Phase-Plane Identity
+========================================================================
+Phase-plane identity: r * d/dr(2m/r) = 2*(4*pi*r**3*rho(r) - m(r))/r = 2u - x
+Regular-center compactness 2m(r)/r = 8*pi*r**2*(3*r**2*rho2 + 5*rho0)/15 -> limit as r->0+: 0
+Verified strict bound ordering:
+  Issue #132 barrier              : 498647/1000000 (0.498647)
+  OpenRSI D38 continuous          : 49963/100000 (0.499630)
+  PC-25 conjecture target         : 1/2 (0.500000)
+  Heinzle barotropic (0708.3352)  : 7/9 (0.777778)
+  Andreasson general spherical    : 8/9 (0.888889)
+
+ALL PC-25 CHECKS PASSED (exit 0).

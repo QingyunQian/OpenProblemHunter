@@ -1,0 +1,40 @@
+
+========================================================================
+0. Catalog Snapshot Check (PC-716)
+========================================================================
+Catalog ID: PC-000716 | status: disputed
+Verified: statement & still_open impose finite energy only on u_0,
+with no bounded-energy/decay/Sobolev solution class on (u(t), p(t)).
+
+========================================================================
+1. Exact Whole-Space Euler Counterexample Family from u_0 = 0
+========================================================================
+General smooth a(t) with a(0) = 0:
+  u(x, t) = a(t),  p(x, t) = -a'(t) . x
+  div u = 0
+  Euler momentum residuals = [0, 0, 0]
+
+Explicit finite-time blow-up witness from compactly supported u_0 = 0:
+  u(x, t) = [t/(1 - t), 0, 0]
+  p(x, t) = -x1/(t - 1)**2
+  u(x, 0) = [0, 0, 0]
+  lim_{t -> 1^-} |u(x, t)| = +oo (ceases to be smooth at T = 1).
+  Meanwhile u_triv = 0, p_triv = 0 is a distinct global smooth solution
+  with the exact same initial datum u_0 = 0 (destroying uniqueness).
+
+========================================================================
+2. Smooth Finite-Energy Divergence-Free u_0 Outside H^1 and W^{1,infty}
+========================================================================
+Base eddy Phi = curl(0, 0, psi(|x|)) = (d_2 psi, -d_1 psi, 0):
+  div Phi = 0 (identically divergence-free!)
+Disjoint eddy sum u_0(x) = sum_{n>=1} c_n Phi((x - x_n)/r_n):
+  c_n = 2**(n/2) ,  r_n = 2**(-2*n/3)
+  L^2 norm^2 term factor c_n^2 * r_n^3 = 2**(-n)
+  Sum_{n=1}^oo c_n^2 * r_n^3           = 1 < oo (finite energy!)
+  H^1 seminorm^2 factor c_n^2 * r_n    = 2**(n/3) -> +oo as n -> oo
+  L^infty amplitude factor c_n         = 2**(n/2) -> +oo as n -> oo
+  L^infty gradient factor c_n / r_n    = 2**(7*n/6) -> +oo as n -> oo
+PASS: u_0 in C^infty(R^3) cap L^2(R^3) with div u_0 = 0, yet
+      ||u_0||_{L^infty} = ||nabla u_0||_{L^infty} = ||nabla u_0||_{L^2} = +oo.
+
+ALL PC-716 CHECKS PASSED (exit 0).
