@@ -1,0 +1,12 @@
+[PASS] Exact SymPy q=2 no-go proof:
+       Every two-qubit unitary has OSR(U) in {1, 2, 4} (OSR = 3 is impossible).
+       For any OSR <= 2 core exp(i t Z (x) Z), Lambda_core(A) = (Tr A) I/2 identically.
+       Since local dressings (a (x) b) and (c (x) d) conjugate Lambda and Psi by unitaries,
+       Psi_U o Lambda_U = D (complete depolarization, chan_U = 0) for EVERY OSR <= 2 qubit gate.
+[PASS] Numerical verification:
+       200 random OSR<=2 qubit gates: max ||Psi_U o Lambda_U - D||_F = 3.53e-15
+       50 random OSR=4 qubit gates:   min sigma_min(D_U) = 0.191190 > 0 (invertible => Z_U=0 forces chan_U=0)
+       Explicit q=4 FDU_3 witness:    ||chan_U||_F = 1.000000 > 0, ||chan_SUS||_F = 1.000000 > 0,
+                                      DU_2 residual = 3.464102 > 0, max FDU_3 residual = 0.00e+00
+
+ALL PC-3657 ASSERTIONS PASSED.

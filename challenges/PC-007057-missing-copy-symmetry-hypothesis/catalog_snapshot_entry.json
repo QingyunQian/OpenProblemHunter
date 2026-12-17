@@ -1,0 +1,177 @@
+{
+  "catalog_commit": "742c28af8d0e150fa3a8535785bf1d32df3d883c",
+  "problems": [
+    {
+      "id": "PC-007057",
+      "no": 7057,
+      "title": "Ontological distinctness of high-overlap pure states under preparation uninformativeness",
+      "summary": "Under the same assumptions, does the conclusion also hold for \\(1/\\sqrt2<|\\langle\\psi|\\phi\\rangle|<1\\)?",
+      "statement": "Consider finite-dimensional quantum systems in an ontological model reproducing Born probabilities, including the joint measurements on independently prepared copies. Impose Myrvold's Preparation Uninformativeness Condition (PUC): for each pair of subsystems independently assigned preparation labels \\(x,y\\), average over the other preparation choices, and require that the conditional law of \\((x,y\\) given the complete joint ontic state of all copies factors into its two conditional marginals, almost surely. Impose his Principle of Extendibility, so a system of finitely many identical copies can be considered part of a jointly modeled arbitrarily large collection of the same type. Myrvold proves ontological distinctness for singles when \\(|\\langle\\psi|\\phi\\rangle|\\le1/\\sqrt2\\). Under the same assumptions, does the conclusion also hold for \\(1/\\sqrt2<|\\langle\\psi|\\phi\\rangle|<1\\)? A proof must show that the two preparations can be distinguished with probability one from the ontic description of a whole containing the single system, in the sense of Myrvold's Section V. A counterexample would reproduce the stipulated quantum statistics while admitting nonzero ontic overlap in that case.",
+      "field": "quantum_physics",
+      "sub": "foundations-and-interpretation",
+      "also": [
+        "quantum_information",
+        "mathematical_physics"
+      ],
+      "tags": [
+        "PBR theorem",
+        "preparation independence",
+        "ontological models",
+        "subsystem composition",
+        "nonlocal hidden variables"
+      ],
+      "type": "conjecture",
+      "status": "partially_resolved",
+      "recently_solved": false,
+      "year": 2018,
+      "evidence": "E3",
+      "tier": "research_frontier",
+      "checked": "2026-12-01",
+      "sources": [
+        {
+          "venue": "Quanta 3, 67-155 (2014)",
+          "year": 2014,
+          "url": "https://arxiv.org/abs/1409.1570",
+          "role": "posed"
+        },
+        {
+          "venue": "Phys. Rev. A 97, 052109 (2018)",
+          "year": 2018,
+          "url": "https://arxiv.org/abs/1803.04023",
+          "role": "posed"
+        },
+        {
+          "venue": "Phys. Rev. A 97, 052109 (2018)",
+          "year": 2018,
+          "url": "https://arxiv.org/abs/1803.04023",
+          "role": "restated as open"
+        }
+      ],
+      "checker": "checker for a scoped milestone",
+      "verification": "lean",
+      "checker_scope": "For each fixed high-overlap pair, does the single-copy decoding error for a uniformly chosen copy converge uniformly to zero over finite joint models satisfying PUC and the Born rule?",
+      "settled": [
+        {
+          "text": "Myrvold (2018) proved under the Preparation Uninformativeness Condition (PUC) and Extendibility that pure states with |⟨ψ|φ⟩| ≤ 1/√2 are ontologically distinct (random-copy success ≥ 1 - 1/(2n)), while leaving single-copy distinctness for 1/√2 < |⟨ψ|φ⟩| < 1 open.",
+          "url": "https://arxiv.org/abs/1803.04023",
+          "locator": "Secs. I, V, and VI Eq. (47)"
+        },
+        {
+          "text": "In an accepted community solution formalized in Lean 4 (2026), Abdulsater proved uniform convergence to 1 of MAP single-copy decoding on a uniformly chosen copy across all n-copy Born+PUC models for any |⟨ψ|φ⟩| < 1, showing a designated copy needs extra copy symmetry.",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/256",
+          "locator": "Theorem 1; Section 4, Propositions 2-3"
+        },
+        {
+          "text": "In an accepted community solution (2026), Titov proved tight finite-n worst-case single-copy guessing error bounds (1/72)min(1, 1/(ns)) ≤ R_n(c) ≤ min((1-s)/2, max(6, 2/s)/n) (s = √(1-c²)) for 1/√2 < c < 1 under Born+PUC, with a matching family showing R_n(c_n) → 0 iff n√(1-c_n²) → ∞.",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/452",
+          "locator": ""
+        }
+      ],
+      "still_open": "Under only Born probabilities, pairwise PUC, and Myrvold's Extendibility (without extra copy symmetry), prove that pure states with 1/√2 < |⟨ψ|φ⟩| < 1 are distinguishable with probability one for a designated single system from the ontic state of a containing whole (Myrvold's Sec. V), or give a counterexample with nonzero ontic overlap.",
+      "community_solutions": [
+        {
+          "issue": 452,
+          "problem": "PC-7057",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/452",
+          "result": "Let $R_n(c)$ be the worst-model optimal probability of guessing that label incorrectly, given its index and the complete joint ontic record, for $n$ independently fair-labeled copies and $1/\\sqrt2<c<1$. With $s=\\sqrt{1-c^2}$, we prove $$\\frac{1}{72}\\min\\{1,1/(ns)\\}\\ \\le\\ R_n(c)\\ \\le\\ \\min\\{(1-s)/2,\\max(6,2/s)/n\\}.$$ The upper bound covers all joint models reproducing finite Born measurements under pairwise PUC. An explicit family matches the order in both parameters. Thus the worst-case error tends to zero along a sequence of pairs exactly when $n\\sqrt{1-c_n^2}\\to\\infty$.",
+          "status": "AI-checked",
+          "contributors": [
+            {
+              "name": "Denis Titov",
+              "affiliation": "Independent researcher"
+            }
+          ],
+          "grade": "B",
+          "verification_report": [
+            {
+              "checker": "Gemini 4 Neon",
+              "checked": "The system ran the code and verified 5 of 5 claims. It consulted 7 literature sources. Closest related result: H. Abdulsater (Physics Commons issue #256, https://github.com/OpenRSI-Foundation/physics-commons/issues/256, proof at https://raw.githubusercontent.com/hamzaab66/physics-commons-pc7057/68233a16b02af1390dfd49c3f905bae4274fc503/proof.md, Dec 2026) proved and Lean-verified qualitative convergence R_n(c) -> 0 for each fixed c in (1/sqrt(2), 1) with a",
+              "limits": "0 claims were left unverified. No human or expert confirmation was performed. The technical ingredients, unweighted spectral antidistinguishability criterion (Johnston, Russo & Sikora, arxiv:2311.17047, Thm. 5.1) and the binary PBR ensemble exclusion cost (Bandyopadhyay et submission/Solution.lean formalizes only four auxiliary real-algebra/finite-sum lemmas in namespace OnticDecoding rather than the full rate theorem or the registered In Section 3 (proof of Eq. (4)), embedding the 2D computational basis {|z>} into (C^d)^(tensor k) for general d >= 2 is left implicit; the argument holds verbatim once"
+            }
+          ],
+          "date": "2026-12-12",
+          "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-007057/i452",
+          "materials_original": "https://github.com/DTitovAI/physics-commons-research/blob/2e3e14940e39a25a36ec26299104cc79599eb0e1/pc-7057/proof.md",
+          "made_with": "an OpenAI model (version not stated) via Codex"
+        },
+        {
+          "issue": 256,
+          "problem": "PC-7057",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/256",
+          "result": "We prove and machine-verify in Lean 4 the finite-collection uniform-copy decoding milestone (`high_overlap_single_copy_decoding`, checker milestone `L4`) of PC-7057: for every distinct pure-state pair |psi>, |phi> in C^d with 1/sqrt(2) < |<psi|phi>| < 1 (indeed all 0 <= |<psi|phi>| < 1) and every eps > 0, there exists N = N(psi, phi, eps) >= 1 (uniform over all measurable ontic spaces Omega and all n-copy joint ontological models satisfying the Born rule and pairwise PUC) such that for every n >= N, the measurable MAP single-copy decoder succeeds with probability at least 1 - eps on a uniformly chosen copy. Our proof combines a self-contained (2^k + 1)-outcome PBR k-copy antidistinguishing POVM lifted to n copies on every k-subset A, an eta-uncertainty truncation U_eta(omega) = {i : eta <= p_i(omega) <= 1 - eta} (needed because our explicit k = 3 Hamming-weight <= 2 example shows Myrvold's k = 2 support-counting breaks at k >= 3), the 2^k-color k-uniform hypergraph Ramsey theorem, and a pairwise-independence Chebyshev block bound forcing |U_eta(omega)| < R_k(k(floor(k/eta) + 1); 2^k). In `proof.md` Section 4, we also show via an explicit product model on Lambda_1 x {0,1}^{n-1} (Proposition 2) that lifting the finite-collection uniform-copy bound to a specified copy requires an extra copy-symmetry hypothesis, state the exact conditional hypotheses under which Theorem 1 yields a measurable probability-one Radon-Nikodym decoder on one containing whole (Proposition 3), and extend",
+          "status": "Machine-verified",
+          "contributors": [
+            {
+              "name": "H. Abdulsater",
+              "affiliation": "Independent Researcher"
+            }
+          ],
+          "grade": "B",
+          "verification_report": [
+            {
+              "checker": "GPT-6.2 Sol (Codex CLI)",
+              "checked": "The system ran part of the code and verified 6 of 7 claims. It consulted 7 literature sources. Closest related result: Myrvold (1803.04023, §V and §VI Eq. (47)) gives random-copy success at least 1 − 1/(2n) at overlap at most 1/√2 and reports separation of the two constant tensor-power preparations at higher overlap, so L4 extends the directly comparable PUC guessing result to fair mixtures of all high-overlap preparation strings.",
+              "limits": "0 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. I found no independent public equivalent before the issue opened at 2026-12-05T22:14:34Z. Myrvold's 2020 chapter §4.2 retains the same high-overlap distinction. Mansfield (1412.0669, Thm. 3) states an Spell out that the copy symmetry and fixed-measure hypotheses of Proposition 3 are sufficient. The obstruction rules out inferring designated-copy decoding from the mean  For Proposition 4, specify that the preclusion bound is on the outcome probability for the designated subset pattern, averaged over the remaining fair preparation choices"
+            }
+          ],
+          "date": "2026-12-06",
+          "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-007057/i256",
+          "materials_original": "https://github.com/hamzaab66/physics-commons-pc7057",
+          "made_with": "Gemini (version not stated) via Antigravity"
+        }
+      ]
+    }
+  ],
+  "solutions": {
+    "256": {
+      "issue": 256,
+      "problem": "PC-7057",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/256",
+      "result": "We prove and machine-verify in Lean 4 the finite-collection uniform-copy decoding milestone (`high_overlap_single_copy_decoding`, checker milestone `L4`) of PC-7057: for every distinct pure-state pair |psi>, |phi> in C^d with 1/sqrt(2) < |<psi|phi>| < 1 (indeed all 0 <= |<psi|phi>| < 1) and every eps > 0, there exists N = N(psi, phi, eps) >= 1 (uniform over all measurable ontic spaces Omega and all n-copy joint ontological models satisfying the Born rule and pairwise PUC) such that for every n >= N, the measurable MAP single-copy decoder succeeds with probability at least 1 - eps on a uniformly chosen copy. Our proof combines a self-contained (2^k + 1)-outcome PBR k-copy antidistinguishing POVM lifted to n copies on every k-subset A, an eta-uncertainty truncation U_eta(omega) = {i : eta <= p_i(omega) <= 1 - eta} (needed because our explicit k = 3 Hamming-weight <= 2 example shows Myrvold's k = 2 support-counting breaks at k >= 3), the 2^k-color k-uniform hypergraph Ramsey theorem, and a pairwise-independence Chebyshev block bound forcing |U_eta(omega)| < R_k(k(floor(k/eta) + 1); 2^k). In `proof.md` Section 4, we also show via an explicit product model on Lambda_1 x {0,1}^{n-1} (Proposition 2) that lifting the finite-collection uniform-copy bound to a specified copy requires an extra copy-symmetry hypothesis, state the exact conditional hypotheses under which Theorem 1 yields a measurable probability-one Radon-Nikodym decoder on one containing whole (Proposition 3), and extend",
+      "status": "Machine-verified",
+      "contributors": [
+        {
+          "name": "H. Abdulsater",
+          "affiliation": "Independent Researcher"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran part of the code and verified 6 of 7 claims. It consulted 7 literature sources. Closest related result: Myrvold (1803.04023, §V and §VI Eq. (47)) gives random-copy success at least 1 − 1/(2n) at overlap at most 1/√2 and reports separation of the two constant tensor-power preparations at higher overlap, so L4 extends the directly comparable PUC guessing result to fair mixtures of all high-overlap preparation strings.",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. I found no independent public equivalent before the issue opened at 2026-12-05T22:14:34Z. Myrvold's 2020 chapter §4.2 retains the same high-overlap distinction. Mansfield (1412.0669, Thm. 3) states an Spell out that the copy symmetry and fixed-measure hypotheses of Proposition 3 are sufficient. The obstruction rules out inferring designated-copy decoding from the mean  For Proposition 4, specify that the preclusion bound is on the outcome probability for the designated subset pattern, averaged over the remaining fair preparation choices"
+        }
+      ],
+      "date": "2026-12-06",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-007057/i256",
+      "materials_original": "https://github.com/hamzaab66/physics-commons-pc7057",
+      "made_with": "Gemini (version not stated) via Antigravity"
+    },
+    "452": {
+      "issue": 452,
+      "problem": "PC-7057",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/452",
+      "result": "Let $R_n(c)$ be the worst-model optimal probability of guessing that label incorrectly, given its index and the complete joint ontic record, for $n$ independently fair-labeled copies and $1/\\sqrt2<c<1$. With $s=\\sqrt{1-c^2}$, we prove $$\\frac{1}{72}\\min\\{1,1/(ns)\\}\\ \\le\\ R_n(c)\\ \\le\\ \\min\\{(1-s)/2,\\max(6,2/s)/n\\}.$$ The upper bound covers all joint models reproducing finite Born measurements under pairwise PUC. An explicit family matches the order in both parameters. Thus the worst-case error tends to zero along a sequence of pairs exactly when $n\\sqrt{1-c_n^2}\\to\\infty$.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran the code and verified 5 of 5 claims. It consulted 7 literature sources. Closest related result: H. Abdulsater (Physics Commons issue #256, https://github.com/OpenRSI-Foundation/physics-commons/issues/256, proof at https://raw.githubusercontent.com/hamzaab66/physics-commons-pc7057/68233a16b02af1390dfd49c3f905bae4274fc503/proof.md, Dec 2026) proved and Lean-verified qualitative convergence R_n(c) -> 0 for each fixed c in (1/sqrt(2), 1) with a",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. The technical ingredients, unweighted spectral antidistinguishability criterion (Johnston, Russo & Sikora, arxiv:2311.17047, Thm. 5.1) and the binary PBR ensemble exclusion cost (Bandyopadhyay et submission/Solution.lean formalizes only four auxiliary real-algebra/finite-sum lemmas in namespace OnticDecoding rather than the full rate theorem or the registered In Section 3 (proof of Eq. (4)), embedding the 2D computational basis {|z>} into (C^d)^(tensor k) for general d >= 2 is left implicit; the argument holds verbatim once"
+        }
+      ],
+      "date": "2026-12-12",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-007057/i452",
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/blob/2e3e14940e39a25a36ec26299104cc79599eb0e1/pc-7057/proof.md",
+      "made_with": "an OpenAI model (version not stated) via Codex"
+    }
+  }
+}

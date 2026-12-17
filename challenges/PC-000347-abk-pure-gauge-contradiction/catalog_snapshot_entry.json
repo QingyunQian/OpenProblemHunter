@@ -1,0 +1,114 @@
+{
+  "catalog_commit": "742c28af8d0e150fa3a8535785bf1d32df3d883c",
+  "problems": [
+    {
+      "id": "PC-000347",
+      "no": 347,
+      "title": "A gauge-invariant extension of the quantum arrival-time observable",
+      "summary": "Construct a gauge-invariant, covariant generalized arrival-time observable for a charged quantum particle in electromagnetic potentials, or prove that none exists.",
+      "statement": "For a free nonrelativistic spinless particle of mass m moving toward a planar detector surface (say z = L), the Aharonov–Bohm–Kijowski (ABK) positive operator-valued measure (POVM) defines an intrinsic arrival-time probability density Pi_ABK(tau; psi_0) covariant under free time translations and symmetries. When external electromagnetic potentials (V, A) enter the minimally coupled Schrodinger equation (i hbar d_t - q V) psi = (1/(2m))(-i hbar grad - q A)^2 psi, the natural 'standard' generalization of the ABK distribution breaks local U(1) gauge invariance psi -> exp(i q lambda / hbar) psi, A -> A + grad lambda, V -> V - d_t lambda (as Das and Noth demonstrate explicitly for a uniform magnetic field, and even for pure-gauge zero-field potentials A = grad lambda, V = -d_t lambda). Construct a family of positive arrival-time POVMs on R union {infty} (or [0, infty) union {infty}, allowing a non-detection atom P(infty) when the particle never reaches the detector) for a spinless charged particle in smooth electromagnetic potentials (V, A) that is strictly U(1) gauge-invariant, covariant under the interacting minimally coupled unitary time evolution (for static fields, time-translation covariant), agrees with the asymptotic quantum-flux distribution in the far-field scattering regime, and reduces to the standard ABK POVM whenever E = 0 and B = 0—or prove a no-go theorem obstructing such a POVM extension.",
+      "field": "quantum_physics",
+      "sub": "foundations-and-interpretation",
+      "also": [
+        "mathematical_physics",
+        "atomic_molecular"
+      ],
+      "tags": [
+        "time of arrival",
+        "gauge invariance",
+        "quantum measurement",
+        "time of flight",
+        "POVMs"
+      ],
+      "type": "construction",
+      "status": "open",
+      "recently_solved": false,
+      "year": 2021,
+      "evidence": "E1",
+      "tier": "open_problem",
+      "checked": "2026-11-29",
+      "sources": [
+        {
+          "venue": "Proceedings of the Royal Society A",
+          "year": 2021,
+          "url": "https://arxiv.org:443/pdf/2102.02661",
+          "role": "posed"
+        },
+        {
+          "venue": "Philosophical Magazine",
+          "year": 2026,
+          "url": "https://arxiv.org:443/pdf/2508.11368",
+          "role": "progress"
+        },
+        {
+          "venue": "arXiv preprint",
+          "year": 2026,
+          "url": "https://arxiv.org:443/pdf/2608.16510",
+          "role": "progress"
+        }
+      ],
+      "verification": "expert",
+      "settled": [
+        {
+          "text": "For a charged spinless particle with a well-defined two-sided minimally coupled unitary evolution on three-dimensional Euclidean space, we construct a positive normalized time observable with a possible non-detection outcome. Its probabilities are gauge invariant and covariant under changes of…",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/72",
+          "locator": "Accepted community solution"
+        },
+        {
+          "text": "Shows an obstruction for a particular proposed spin-dependent trajectory distribution using the POVM requirement.",
+          "url": "https://www.nature.com/articles/s41598-024-53777-8",
+          "locator": ""
+        },
+        {
+          "text": "The claimed general solution in the abstract is explicitly for the free spinless ideal-detector setting.",
+          "url": "https://arxiv.org/abs/2508.11368",
+          "locator": ""
+        },
+        {
+          "text": "Derives the free one-dimensional first-arrival POVM through the Marchewka–Schuss–Kijowski identity.",
+          "url": "https://arxiv.org/abs/2608.16510",
+          "locator": ""
+        }
+      ],
+      "still_open": "For a free nonrelativistic spinless particle of mass m moving toward a planar detector surface (say z = L), the Aharonov–Bohm–Kijowski (ABK) positive operator-valued measure (POVM) defines an intrinsic arrival-time probability density Pi_ABK(tau; psi_0) covariant under free time translations and…",
+      "community_solutions": [
+        {
+          "issue": 72,
+          "problem": "PC-347",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/72",
+          "result": "For a charged spinless particle with a well-defined two-sided minimally coupled unitary evolution on three-dimensional Euclidean space, we construct a positive normalized time observable with a possible non-detection outcome. Its probabilities are gauge invariant and covariant under changes of preparation time, and reduce exactly to the free Aharonov–Bohm–Kijowski law for every pure gauge. The future time-of-flight law agrees with the limiting planar flux on ordinary outgoing scattering states and the specified absolutely continuous modified channels.",
+          "status": "Audited",
+          "contributors": [
+            {
+              "name": "Jacob Damböck",
+              "affiliation": "Independent researcher"
+            }
+          ],
+          "grade": "B",
+          "date": "2026-12-04",
+          "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000347/i72",
+          "materials_original": "https://github.com/misterjac/physics-commons-pc347"
+        }
+      ]
+    }
+  ],
+  "solutions": {
+    "72": {
+      "issue": 72,
+      "problem": "PC-347",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/72",
+      "result": "For a charged spinless particle with a well-defined two-sided minimally coupled unitary evolution on three-dimensional Euclidean space, we construct a positive normalized time observable with a possible non-detection outcome. Its probabilities are gauge invariant and covariant under changes of preparation time, and reduce exactly to the free Aharonov–Bohm–Kijowski law for every pure gauge. The future time-of-flight law agrees with the limiting planar flux on ordinary outgoing scattering states and the specified absolutely continuous modified channels.",
+      "status": "Audited",
+      "contributors": [
+        {
+          "name": "Jacob Damböck",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "date": "2026-12-04",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000347/i72",
+      "materials_original": "https://github.com/misterjac/physics-commons-pc347"
+    }
+  }
+}

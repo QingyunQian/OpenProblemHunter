@@ -1,0 +1,14 @@
+[PASS] Exact SymPy two-site check:
+       ||P_{S=2}(|+-> - |00>)||^2 = 1/6 (nonzero!)
+       ||P_{S=2}(|-+> - |00>)||^2 = 1/6 (nonzero!)
+       ||P_{S=2}(2|+-> - |00>)||^2 = 0
+       ||P_{S=2}(2|-+> - |00>)||^2 = 0
+       AKLT MPS left/right boundary states exactly span {|+0>-|0+>, 2|+->-|00>} and {|+0>-|0+>, 2|-+>-|00>}.
+
+[CHECK] Open-chain common kernel comparison (L = 3, 4, 5, 6):
+  L=3: literal dim=1 (S^z=[3]), corrected dim=2 (S^z=[1, 3]), ||H_lit |AKLT>||=0.462910, ||H_cor |AKLT>||=9.72e-16, non-local (S^z)^2 literal-affine-res=1.18e-28, corrected-affine-err=0.0000
+  L=4: literal dim=2 (S^z=[3, 4]), corrected dim=3 (S^z=[1, 3, 4]), ||H_lit |AKLT>||=0.316228, ||H_cor |AKLT>||=1.18e-15, non-local (S^z)^2 literal-affine-res=5.89e-29, corrected-affine-err=1.6036
+  L=5: literal dim=1 (S^z=[5]), corrected dim=3 (S^z=[1, 3, 5]), ||H_lit |AKLT>||=0.350643, ||H_cor |AKLT>||=1.47e-15, non-local (S^z)^2 literal-affine-res=7.21e-28, corrected-affine-err=3.2660
+  L=6: literal dim=2 (S^z=[5, 6]), corrected dim=4 (S^z=[1, 3, 5, 6]), ||H_lit |AKLT>||=0.339683, ||H_cor |AKLT>||=1.67e-15, non-local (S^z)^2 literal-affine-res=1.81e-26, corrected-affine-err=5.1945
+
+ALL PC-3072 ASSERTIONS PASSED.

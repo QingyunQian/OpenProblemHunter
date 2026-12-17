@@ -1,0 +1,9 @@
+[CHECK] Explicit product model Omega_n = {0,1,*} x {0,1}^{n-1} for PC-7057:
+  [Myrvold regime |<0|+>| = 1/sqrt(2) + exact PBR] alpha=0.292893, copy1_err=0.146447 (n-indep!), unif_succ=0.926777, max_Born_err=1.11e-16, max_PUC_err=1.11e-16
+  [Myrvold regime c = 1/sqrt(2), n=4] alpha=0.292893, copy1_err=0.146447 (n-indep!), unif_succ=0.963388, max_Born_err=5.55e-17, max_PUC_err=0.00e+00
+  [Myrvold regime c = 1/2 <= 1/sqrt(2), d=3, n=3] alpha=0.133975, copy1_err=0.066987 (n-indep!), unif_succ=0.977671, max_Born_err=5.55e-17, max_PUC_err=0.00e+00
+  [High-overlap c = 0.85 > 1/sqrt(2), d=2, n=3] alpha=0.473217, copy1_err=0.236609 (n-indep!), unif_succ=0.921130, max_Born_err=5.55e-17, max_PUC_err=1.11e-16
+  [High-overlap c = 0.95 > 1/sqrt(2), d=3, n=3] alpha=0.687750, copy1_err=0.343875 (n-indep!), unif_succ=0.885375, max_Born_err=8.33e-17, max_PUC_err=0.00e+00
+  [High-overlap c = 0.90 > 1/sqrt(2), d=4, n=2] alpha=0.564110, copy1_err=0.282055 (n-indep!), unif_succ=0.858972, max_Born_err=5.55e-17, max_PUC_err=0.00e+00
+
+ALL PC-7057 ASSERTIONS PASSED.

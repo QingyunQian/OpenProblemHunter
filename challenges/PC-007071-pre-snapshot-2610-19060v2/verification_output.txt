@@ -1,0 +1,14 @@
+[CHECK] Verifying Castellano-Sekatski-Brunner (arXiv:2610.19060v2, 1 Dec 2026) resolution of PC-7071:
+  r=1:     4 dyadic boxes ->     4 with nonempty open interior,     0 strictly disjoint, 0 boundary singletons
+  r=2:    16 dyadic boxes ->    16 with nonempty open interior,     0 strictly disjoint, 0 boundary singletons
+  r=3:    64 dyadic boxes ->    60 with nonempty open interior,     4 strictly disjoint, 0 boundary singletons
+  r=4:   256 dyadic boxes ->   224 with nonempty open interior,    32 strictly disjoint, 0 boundary singletons
+  r=5:  1024 dyadic boxes ->   856 with nonempty open interior,   168 strictly disjoint, 0 boundary singletons
+  r=8: 65536 dyadic boxes -> 51940 with nonempty open interior, 13596 strictly disjoint, 0 boundary singletons
+[PASS] Exhaustive exact integer check (r=1..8): ZERO boundary singletons in Appendix C partition.
+  [PASS] Eq. (C1) trace-distance diameter bound verified for d=3 (max td/bound = 0.2923 <= 1)
+  [PASS] Eq. (C1) trace-distance diameter bound verified for d=4 (max td/bound = 0.2595 <= 1)
+  [PASS] Sec. III.D recursive decoder on d=3 qutrit (N0=5): k=1 L1 err=0.500000, k=10 L1 err=9.77e-04, k=15 L1 err=3.05e-05 (= 2^-15)
+  [PASS] Distinct rays psi_a != psi_c share cell P_1 = C_6 => mu_{psi_a} and mu_{psi_c} share atom (1, R_1) of mass w_1 = 1/2 > 0.
+
+ALL PC-7071 ASSERTIONS PASSED.

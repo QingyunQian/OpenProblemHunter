@@ -1,0 +1,83 @@
+{
+  "catalog_commit": "742c28af8d0e150fa3a8535785bf1d32df3d883c",
+  "problems": [
+    {
+      "id": "PC-002373",
+      "no": 2373,
+      "title": "Can information causality characterize the full two-setting quantum Bell behavior?",
+      "summary": "Does satisfaction of these constraints imply that the entire behavior admits a quantum realization by local measurements on a shared state?",
+      "statement": "In a bipartite Bell test let each party choose one of two measurements and obtain one of two outcomes. Let p(a,b|x,y) be a normalized no-signaling behavior including the local marginals. Consider one-way random-access protocols using finitely many independent copies of p and classical randomness, initially independent of the inputs. Alice has a database of classical bits X₀,…,X_{n−1} with an arbitrary joint distribution. Bob is independently assigned an index i. Alice sends one message M through a classical channel producing M′. Let T_i be Bob's classical transcript conditional on request i, including M′ and his outputs from adaptively using the boxes. Impose the generalized information-causality inequality Σ_i I(X_i:T_i | X₀,…,X_{i−1}) ≤ I(M:M′) for each such protocol, with Shannon mutual informations. Does satisfaction of these constraints imply that the entire behavior admits a quantum realization by local measurements on a shared state? Derive a violation for every post-quantum behavior in this two-setting scenario or give a post-quantum behavior that obeys the inequality for all these protocols.",
+      "field": "quantum_information",
+      "sub": "bell-nonlocality",
+      "also": [
+        "quantum_physics"
+      ],
+      "tags": [
+        "information causality",
+        "Tsirelson bound",
+        "no-signaling polytope",
+        "quantum Bell correlations",
+        "CHSH scenario"
+      ],
+      "type": "conjecture",
+      "status": "partially_resolved",
+      "recently_solved": false,
+      "year": 2009,
+      "evidence": "E3",
+      "tier": "research_frontier",
+      "checked": "2026-12-01",
+      "sources": [
+        {
+          "title": "Why the Tsirelson Bound?",
+          "venue": "The frontiers collection",
+          "year": 2011,
+          "url": "https://doi.org/10.1007/978-3-642-21329-8_11",
+          "role": "posed"
+        },
+        {
+          "title": "[0906.3464] Recovering part of the quantum boundary from information causality",
+          "venue": "Phys. Rev. A",
+          "year": 2009,
+          "url": "https://arxiv.org/abs/0906.3464",
+          "role": "posed"
+        },
+        {
+          "title": "Information causality does not single out the set of quantum correlations",
+          "venue": "arXiv preprint",
+          "year": 2026,
+          "url": "https://arxiv.org:443/html/2610.06604v1",
+          "role": "progress"
+        },
+        {
+          "title": "Information Causality Characterizes the Set of Quantum Correlationsin the Simplest Bell Scenario",
+          "venue": "arXiv preprint",
+          "year": 2026,
+          "url": "https://arxiv.org:443/html/2609.10508v1",
+          "role": "restated as open"
+        }
+      ],
+      "checker": "checker for a scoped milestone",
+      "verification": "lean",
+      "checker_scope": "Sufficiency of generalized information causality over finite-alphabet protocols of arbitrary finite size for the entire binary-input, binary-output behavior, with arbitrary marginals.",
+      "settled": [
+        {
+          "text": "Allcock, Brunner, Pawlowski, and Scarani (2009) showed that information causality recovers part of the quantum boundary within the binary-input, binary-output (2,2,2,2) no-signaling polytope.",
+          "url": "https://arxiv.org/abs/0906.3464",
+          "locator": "Conclusion"
+        },
+        {
+          "text": "Gachechiladze and Miklin (2026) proved that generalized information causality recovers macroscopic locality and the Tsirelson-Landau-Masanes bound on (2,2,2,2) full correlators and rules out some macroscopically local post-quantum boxes at finite capacity, leaving arbitrary marginals open.",
+          "url": "https://arxiv.org/abs/2609.10508",
+          "locator": ""
+        },
+        {
+          "text": "Pompili and Weilenmann (2026) disproved the multi-setting conjecture by building post-quantum bipartite correlation sets in (n + 1, n + 1, 2, 2) scenarios for every n ≥ 2 (from 3 inputs, 2 outcomes per party) obeying all compatible information-causality protocols, leaving (2,2,2,2) open.",
+          "url": "https://arxiv.org/abs/2610.06604",
+          "locator": "Abstract"
+        }
+      ],
+      "still_open": "In the (2,2,2,2) binary-input, binary-output no-signaling scenario with arbitrary marginals, decide whether obeying generalized information causality for all finite-copy adaptive one-way random-access protocols implies a quantum realization: prove a violation for every post-quantum behavior or exhibit one obeying all protocols."
+    }
+  ],
+  "solutions": {}
+}

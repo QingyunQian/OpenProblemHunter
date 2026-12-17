@@ -1,0 +1,13 @@
+[PASS] Exact verification of Pompili & Weilenmann (arXiv:2610.06604v2, 16 Dec 2026) behavior P*:
+       No-signaling marginals: p_A(0|x)=1/4, p_B(0|0)=1/16, p_B(0|1)=1/2
+       Fritz Lemma C1: 4 zeros verified, h = P*(0,0|0,0) = 1/16 > 0 => P* not in Q_c and not in Q~
+       Correlators: C_00=5/8, C_01=1/2, C_10=5/8, C_11=-1/2
+       Max CHSH = 9/4 = 2.2500 > 2; Max TLM = 2.397461 < pi = 3.141593
+       Fixed-input contraction coeffs (numerical vs exact):
+         eta_00: exact = 0.2243397393, num = 0.2243397393
+         eta_01: exact = 0.5000000000, num = 0.5000000000
+         eta_10: exact = 0.2243397393, num = 0.2243397393
+         eta_11: exact = 0.5000000000, num = 0.5000000000
+       Contraction sums: eta_00 + eta_01 = 0.7243397393 < 1, eta_10 + eta_11 = 0.7243397393 < 1
+
+ALL PC-2373 ASSERTIONS PASSED.

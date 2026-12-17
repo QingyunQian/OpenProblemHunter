@@ -1,0 +1,10 @@
+[PASS] Test 1 — Linear pure gauge A = -p0 (lambda = -p0 z, E = 0, B = 0, p0 = 3, L = 10):
+       Right-branch ABK prob:  original = 0.999958, gauge-transformed = 0.000000
+       Two-sided ABK P([0,inf)): original = 0.998493, gauge-transformed = 0.001498
+       Max |Pi_AB(tau; psi) - Pi_AB(tau; U_lam psi)| = 0.156013 >> 0
+
+[PASS] Test 2 — Quadratic pure gauge lambda = -eta z^2 / 2 (B0 = 0, E = 0, B = 0, L = 5):
+       max_{tau in [-20, 20]} |Pi_AB(tau; eta=0) - Pi_AB(tau; eta=1)| = 0.048354
+       Total-variation distance on [-20, 20]: TV(eta=0, eta=1) = 0.117056 >> 0
+
+ALL PC-347 ASSERTIONS PASSED.
