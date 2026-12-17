@@ -1,0 +1,2 @@
+Tail from 301 variation bounds [3.5684617 +/- 1.59e-8] [11.559213 +/- 1.69e-7]
+PASS: scalar signs on 573 Arb intervals plus tail

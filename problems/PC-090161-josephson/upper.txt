@@ -1,0 +1,3 @@
+tail certified from 1101 with total price budget 323049827/100000000000
+certified subintervals 1468 maximum depth 10
+PASS: alpha <= 8543/100000

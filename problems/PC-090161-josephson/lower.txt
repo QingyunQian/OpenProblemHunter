@@ -1,0 +1,3 @@
+34 orbitals, 262144 terms, exact endpoints rounded out in 1e-14 units
+2063990512401 2063990546257
+PASS: 0.0206399051 < alpha < 0.0206399055
