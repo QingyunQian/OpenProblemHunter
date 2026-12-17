@@ -1,4 +1,12 @@
-# Selected public research and verification events
+# PC-90215 · From the determinant comparison to the replica checks
+
+[Machine-readable events](session.jsonl) · [Proof and reproduction](../README.md)
+
+Find the paired-covariance idea and the noncommuting comparison in the first progress excerpts, followed by the proof draft. The first test script below the draft is historical. The failed assertion, correction for already standardized samples and subsequent exact outputs are retained. Use [the corrected program](../check.py) for reproduction. The checksums in the historical output refer to the original package.
+
+The JSON lines are a scoped export of the original Codex work, ordered by UTC. File content is taken from the original tool inputs. Commands are shortened to the scientific invocation, with machine-specific wrappers removed. Output times are the times of the corresponding tool returns. The progress excerpts retain the original Chinese and add an English translation. Unrelated work, personal information, private messages and orchestration are excluded. The export covers recorded events and does not fill gaps between them. Any later annotations are outside the historical events.
+
+## Earlier Selected public research and verification events
 
 17 December 2026 UTC. This redacted record uses event times or explicit time windows for groups of actions. It includes public search and tool output excerpts. It omits private session information. See the [work log](../log.md) and [mathematical argument](../proof.md).
 

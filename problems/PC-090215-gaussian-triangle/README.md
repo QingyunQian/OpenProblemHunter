@@ -21,3 +21,5 @@ sha256sum -c SHA256SUMS
 [Work log](log.md) · [Redacted record](trace/README.md)
 
 Qingyun Qian · The Hong Kong University of Science and Technology (Guangzhou) · [Profile](https://github.com/QingyunQian). Text and data under CC BY 4.0, code under Apache-2.0.
+
+[Timestamped session excerpts](trace/session.jsonl) · [Provenance and reading guide](trace/README.md)

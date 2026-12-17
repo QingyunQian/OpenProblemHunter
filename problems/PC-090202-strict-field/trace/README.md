@@ -1,4 +1,12 @@
-# Redacted execution excerpts
+# PC-90202 · Fixed-field bounds and the qualitative alternative
+
+[Machine-readable events](session.jsonl) · [Proof and reproduction](../README.md)
+
+Successive fragments with the same file name are in write order. The exploratory floating-point thresholds precede the certified rational endpoints. The resampling statements in this record concern the qualitative argument in #2276. The later quantitative work in #2286 has separate evidence.
+
+The JSON lines are a scoped export of the original Codex work, ordered by UTC. File content is taken from the original tool inputs. Commands are shortened to the scientific invocation, with machine-specific wrappers removed. Output times are the times of the corresponding tool returns. The progress excerpts retain the original Chinese and add an English translation. Unrelated work, personal information, private messages and orchestration are excluded. The export covers recorded events and does not fill gaps between them. Any later annotations are outside the historical events.
+
+## Earlier Redacted execution excerpts
 
 UTC on 17 December 2026. These are selected tool events, with private locations, machine names and unrelated activity omitted. See [work log](../log.md) for the development and limitations of the argument.
 

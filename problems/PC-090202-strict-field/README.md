@@ -35,3 +35,5 @@ python3 -IS check.py
 The original question concerns uniform fields in the setting of [Okuyama, Ohzeki and Nishimori](https://arxiv.org/abs/2611.14109). The [materials by Xinglang Zhang and Zhiqing Cui](https://github.com/DelicateNorman/pc-open-questions-20261216/tree/22810929ccd4cb3d39592ef2b541f9dd3ab9a289/xy) supply the gauge reduction, angular twist and four-dimensional variance argument. We adapt those estimates and specify the dependencies in the two proofs. The transport comparison, doubled-spin comparison, path count and elementary Fourier arguments are given directly. No assertion of priority is made for general high-temperature or strong-field uniqueness techniques.
 
 OpenAI Codex assisted with research, derivation, verification and writing. Text and data are licensed CC BY 4.0. Original code is licensed Apache-2.0.
+
+[Timestamped session excerpts](trace/session.jsonl) · [Provenance and reading guide](trace/README.md)
