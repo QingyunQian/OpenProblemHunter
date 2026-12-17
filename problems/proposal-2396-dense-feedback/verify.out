@@ -1,0 +1,6 @@
+core: first bracket and third derivative PASS
+symbolic lambda, h = 2 : quadratic cancellation and cubic coefficients PASS
+h = 1 cubic rank 10 augmented rank 11 gain 1 PASS
+h = 2 cubic rank 56 augmented rank 59 gain 3 PASS
+h = 3 cubic rank 165 augmented rank 171 gain 6 PASS
+h = 4 cubic rank 364 augmented rank 374 gain 10 PASS
