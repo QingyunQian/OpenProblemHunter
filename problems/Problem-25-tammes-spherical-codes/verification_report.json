@@ -1,0 +1,494 @@
+{
+  "valid": true,
+  "milestone": "L3",
+  "score_T": 48.6541,
+  "judge_P": 41.31897142857143,
+  "n_beat": 3,
+  "n_full_target_beat": 2,
+  "n_match": 7,
+  "instances": {
+    "72": {
+      "N": 72,
+      "max_cos_lo": "0.90684928544443990032",
+      "max_cos_hi": "0.90684928544443990032",
+      "max_cos_hi_15": "0.906849285444440",
+      "min_angle_deg_lb": "24.9264860811",
+      "record": "0.906849285445",
+      "live_record": "0.906849285445",
+      "gain_vs_record": 5.601075159233915e-13,
+      "gain_vs_live": 5.601075159233915e-13,
+      "target_gain": 1.833545702822903e-06,
+      "gain_over_target": 3.0547780459524804e-07,
+      "closest_pair": [
+        34,
+        61
+      ],
+      "status": "match",
+      "score": 30.0,
+      "n_contacts_1e12": 147,
+      "n_rattlers_1e12": 0,
+      "degree_counts": {
+        "3": 12,
+        "4": 42,
+        "5": 18
+      },
+      "max_norm_err": 1.1102230246251565e-16
+    },
+    "85": {
+      "N": 85,
+      "max_cos_lo": "0.92200402634177023877",
+      "max_cos_hi": "0.92200402634177023877",
+      "max_cos_hi_15": "0.922004026341770",
+      "min_angle_deg_lb": "22.7791620713",
+      "record": "0.922004026342",
+      "live_record": "0.922004026342",
+      "gain_vs_record": 2.297051437949449e-13,
+      "gain_vs_live": 2.297051437949449e-13,
+      "target_gain": 1.5393252968953774e-06,
+      "gain_over_target": 1.4922456238342269e-07,
+      "closest_pair": [
+        8,
+        48
+      ],
+      "status": "match",
+      "score": 30.0,
+      "n_contacts_1e12": 162,
+      "n_rattlers_1e12": 3,
+      "degree_counts": {
+        "0": 3,
+        "3": 24,
+        "4": 38,
+        "5": 20
+      },
+      "max_norm_err": 1.1102230246251565e-16
+    },
+    "100": {
+      "N": 100,
+      "max_cos_lo": "0.93338512890256890440",
+      "max_cos_hi": "0.93338512890256890440",
+      "max_cos_hi_15": "0.933385128902569",
+      "min_angle_deg_lb": "21.0312020002",
+      "record": "0.933385128903",
+      "live_record": "0.933385128903",
+      "gain_vs_record": 4.310996004619483e-13,
+      "gain_vs_live": 4.310996004619483e-13,
+      "target_gain": 1.3173109995046062e-06,
+      "gain_over_target": 3.2725726925841316e-07,
+      "closest_pair": [
+        55,
+        68
+      ],
+      "status": "match",
+      "score": 30.0,
+      "n_contacts_1e12": 192,
+      "n_rattlers_1e12": 3,
+      "degree_counts": {
+        "0": 3,
+        "3": 28,
+        "4": 45,
+        "5": 24
+      },
+      "max_norm_err": 1.1102230246251565e-16
+    },
+    "110": {
+      "N": 110,
+      "max_cos_lo": "0.93902629086282466310",
+      "max_cos_hi": "0.93902629086282466310",
+      "max_cos_hi_15": "0.939026290862825",
+      "min_angle_deg_lb": "20.1113276020",
+      "record": "0.939026290863",
+      "live_record": "0.939026290863",
+      "gain_vs_record": 1.7541523789077473e-13,
+      "gain_vs_live": 1.7541523789077473e-13,
+      "target_gain": 1.2069335109110568e-06,
+      "gain_over_target": 1.453396034702542e-07,
+      "closest_pair": [
+        9,
+        44
+      ],
+      "status": "match",
+      "score": 30.0,
+      "n_contacts_1e12": 218,
+      "n_rattlers_1e12": 0,
+      "degree_counts": {
+        "2": 5,
+        "3": 25,
+        "4": 49,
+        "5": 31
+      },
+      "max_norm_err": 1.1102230246251565e-16
+    },
+    "130": {
+      "N": 130,
+      "max_cos_lo": "0.94826630931409096683",
+      "max_cos_hi": "0.94826630931409096683",
+      "max_cos_hi_15": "0.948266309314091",
+      "min_angle_deg_lb": "18.5103521668",
+      "record": "0.948266309315",
+      "live_record": "0.948266309315",
+      "gain_vs_record": 9.090506125630782e-13,
+      "gain_vs_live": 9.090506125630782e-13,
+      "target_gain": 1.02566381898761e-06,
+      "gain_over_target": 8.863046504461512e-07,
+      "closest_pair": [
+        25,
+        67
+      ],
+      "status": "match",
+      "score": 30.0,
+      "n_contacts_1e12": 270,
+      "n_rattlers_1e12": 0,
+      "degree_counts": {
+        "3": 30,
+        "4": 50,
+        "5": 50
+      },
+      "max_norm_err": 1.1102230246251565e-16
+    },
+    "150": {
+      "N": 150,
+      "max_cos_lo": "0.95502089389951008863",
+      "max_cos_hi": "0.95502089389951008863",
+      "max_cos_hi_15": "0.955020893899510",
+      "min_angle_deg_lb": "17.2498165542",
+      "record": "0.955020893900",
+      "live_record": "0.955020893900",
+      "gain_vs_record": 4.899414207670816e-13,
+      "gain_vs_live": 4.899414207670816e-13,
+      "target_gain": 8.927812600312279e-07,
+      "gain_over_target": 5.48781031481266e-07,
+      "closest_pair": [
+        42,
+        69
+      ],
+      "status": "match",
+      "score": 30.0,
+      "n_contacts_1e12": 300,
+      "n_rattlers_1e12": 0,
+      "degree_counts": {
+        "3": 48,
+        "4": 54,
+        "5": 48
+      },
+      "max_norm_err": 1.1102230246251565e-16
+    },
+    "161": {
+      "N": 161,
+      "max_cos_lo": "0.95812715988111136306",
+      "max_cos_hi": "0.95812715988111136306",
+      "max_cos_hi_15": "0.958127159881111",
+      "min_angle_deg_lb": "16.6391462078",
+      "record": "0.958127174616",
+      "live_record": "0.958127159882",
+      "gain_vs_record": 1.473488864256467e-08,
+      "gain_vs_live": 8.886225089099753e-13,
+      "target_gain": 8.315665643854331e-07,
+      "gain_over_target": 0.017719433745456623,
+      "closest_pair": [
+        25,
+        104
+      ],
+      "status": "beat",
+      "score": 76.54112263643799,
+      "n_contacts_1e12": 313,
+      "n_rattlers_1e12": 4,
+      "degree_counts": {
+        "0": 4,
+        "2": 1,
+        "3": 38,
+        "4": 80,
+        "5": 38
+      },
+      "max_norm_err": 1.1102230246251565e-16
+    },
+    "218": {
+      "N": 218,
+      "max_cos_lo": "0.96888199514470251400",
+      "max_cos_hi": "0.96888199514470251400",
+      "max_cos_hi_15": "0.968881995144703",
+      "min_angle_deg_lb": "14.3309896087",
+      "record": "0.968881995145",
+      "live_record": "0.968881995145",
+      "gain_vs_record": 2.9742874829707944e-13,
+      "gain_vs_live": 2.9742874829707944e-13,
+      "target_gain": 6.191150916379229e-07,
+      "gain_over_target": 4.804094623347103e-07,
+      "closest_pair": [
+        75,
+        182
+      ],
+      "status": "match",
+      "score": 30.0,
+      "n_contacts_1e12": 430,
+      "n_rattlers_1e12": 2,
+      "degree_counts": {
+        "0": 2,
+        "2": 1,
+        "3": 52,
+        "4": 113,
+        "5": 50
+      },
+      "max_norm_err": 1.1102230246251565e-16
+    },
+    "250": {
+      "N": 250,
+      "max_cos_lo": "0.97280086199935798280",
+      "max_cos_hi": "0.97280086199935798280",
+      "max_cos_hi_15": "0.972800861999358",
+      "min_angle_deg_lb": "13.3938217790",
+      "record": "0.972802667761",
+      "live_record": "0.972800862000",
+      "gain_vs_record": 1.8057616419930866e-06,
+      "gain_vs_live": 6.42041975140728e-13,
+      "target_gain": 5.414701360617613e-07,
+      "gain_over_target": 3.3349237967707923,
+      "closest_pair": [
+        11,
+        42
+      ],
+      "status": "beat",
+      "score": 100.0,
+      "n_contacts_1e12": 466,
+      "n_rattlers_1e12": 18,
+      "degree_counts": {
+        "0": 18,
+        "3": 48,
+        "4": 132,
+        "5": 52
+      },
+      "max_norm_err": 1.1102230246251565e-16
+    },
+    "400": {
+      "N": 400,
+      "max_cos_lo": "0.98288258603476607874",
+      "max_cos_hi": "0.98288258603476607874",
+      "max_cos_hi_15": "0.982882586034766",
+      "min_angle_deg_lb": "10.6164216824",
+      "record": "0.982905526758",
+      "live_record": "0.982882642345",
+      "gain_vs_record": 2.2940723233944027e-05,
+      "gain_vs_live": 5.6310233920164876e-08,
+      "target_gain": 3.4091373324329766e-07,
+      "gain_over_target": 67.29187180491809,
+      "closest_pair": [
+        214,
+        328
+      ],
+      "status": "beat",
+      "score": 100.0,
+      "n_contacts_1e12": 798,
+      "n_rattlers_1e12": 0,
+      "degree_counts": {
+        "2": 3,
+        "3": 80,
+        "4": 235,
+        "5": 82
+      },
+      "max_norm_err": 1.1102230246251565e-16
+    }
+  },
+  "tammes_json_sha256": "7e2140b82b8352bd481c1bfdbdd57a1ca18485a8b7bf9eb435404fec5ee7a4e6",
+  "jamming": {
+    "72": {
+      "lp_pred_gain": -5.551115123125783e-16,
+      "n_positive_self_stress_edges": 142,
+      "sum_self_stress": 1.0000000000000009,
+      "jammed_first_order": true
+    },
+    "85": {
+      "lp_pred_gain": 5.551115123125783e-16,
+      "n_positive_self_stress_edges": 162,
+      "sum_self_stress": 1.0000000000000002,
+      "jammed_first_order": true
+    },
+    "100": {
+      "lp_pred_gain": -1.1102230246251565e-16,
+      "n_positive_self_stress_edges": 192,
+      "sum_self_stress": 1.0,
+      "jammed_first_order": true
+    },
+    "110": {
+      "lp_pred_gain": 3.3306690738754696e-16,
+      "n_positive_self_stress_edges": 208,
+      "sum_self_stress": 0.9999999999999998,
+      "jammed_first_order": true
+    },
+    "130": {
+      "lp_pred_gain": 0.0,
+      "n_positive_self_stress_edges": 250,
+      "sum_self_stress": 0.9999999999999999,
+      "jammed_first_order": true
+    },
+    "150": {
+      "lp_pred_gain": -8.548717289613705e-15,
+      "n_positive_self_stress_edges": 276,
+      "sum_self_stress": 1.0000000000000735,
+      "jammed_first_order": true
+    },
+    "161": {
+      "lp_pred_gain": -1.1102230246251565e-16,
+      "n_positive_self_stress_edges": 310,
+      "sum_self_stress": 1.0,
+      "jammed_first_order": true
+    },
+    "218": {
+      "lp_pred_gain": 3.3306690738754696e-16,
+      "n_positive_self_stress_edges": 428,
+      "sum_self_stress": 0.9999999999999998,
+      "jammed_first_order": true
+    },
+    "250": {
+      "lp_pred_gain": 4.440892098500626e-16,
+      "n_positive_self_stress_edges": 462,
+      "sum_self_stress": 0.9999999999999998,
+      "jammed_first_order": true
+    },
+    "400": {
+      "lp_pred_gain": -1.1102230246251565e-15,
+      "n_positive_self_stress_edges": 792,
+      "sum_self_stress": 1.0000000000000009,
+      "jammed_first_order": true
+    }
+  },
+  "provenance": {
+    "72": {
+      "file": "n72_D3_sp0_b0_best.npy",
+      "method": "A800 FP64 soft-sphere FIRE + IDNS (D3 symmetry, |G|=6, 12 generators) + HiGHS tangent-space SLP + 65-digit Decimal active-contact equalization",
+      "commands": [
+        "CUDA_VISIBLE_DEVICES=3 ./tammes_gpu --N 72 --B 512 --sym D3 --spec 0 --seed 7201 --comp 30 --fire 220 --idns 20 --break_sym 0 --out runs/n72_D3_sp0_b0.bin",
+        "python3 slp_polish.py --in runs/n72_D3_sp0_b0.bin --out runs/n72_D3_sp0_b0 --workers 16"
+      ],
+      "seeds": [
+        7201
+      ],
+      "from_scratch": true
+    },
+    "85": {
+      "file": "v2_n85_C1_sp0_b0_best.npy",
+      "method": "A800 FP64 FIRE-Riesz crystallization + thermal billiard annealing + memetic GPU-IDNS (C1 unconstrained) + HiGHS SLP + 65-digit Decimal equalization",
+      "commands": [
+        "CUDA_VISIBLE_DEVICES=3 ./tammes_gpu_v2 --N 85 --B 1024 --sym C1 --spec 0 --seed 8501 --anneal 700 --comp 26 --fire 220 --idns 45 --evolve 15 --break_sym 0 --out runs/v2_n85_C1_sp0_b0.bin",
+        "python3 slp_polish.py --in runs/v2_n85_C1_sp0_b0.bin --out runs/v2_n85_C1_sp0_b0 --workers 16"
+      ],
+      "seeds": [
+        8501
+      ],
+      "from_scratch": true
+    },
+    "100": {
+      "file": "v2_n100_C1_sp0_b0_best.npy",
+      "method": "A800 FP64 FIRE-Riesz crystallization + thermal billiard annealing + memetic GPU-IDNS (C1 unconstrained) + HiGHS SLP + 65-digit Decimal equalization",
+      "commands": [
+        "CUDA_VISIBLE_DEVICES=3 ./tammes_gpu_v2 --N 100 --B 1024 --sym C1 --spec 0 --seed 10001 --anneal 700 --comp 26 --fire 220 --idns 45 --evolve 15 --break_sym 0 --out runs/v2_n100_C1_sp0_b0.bin",
+        "python3 slp_polish.py --in runs/v2_n100_C1_sp0_b0.bin --out runs/v2_n100_C1_sp0_b0 --workers 16"
+      ],
+      "seeds": [
+        10001
+      ],
+      "from_scratch": true
+    },
+    "110": {
+      "file": "n110_final_best.npy",
+      "method": "A800 FP64 S6 symmetry-seeded -> symmetry-breaking memetic GPU-IDNS + GPU refinement + soft-mode HiGHS SLP basin hopping + 65-digit Decimal equalization",
+      "commands": [
+        "CUDA_VISIBLE_DEVICES=3 ./tammes_gpu_v2 --N 110 --B 1024 --sym S6 --spec 0 --seed 11101 --anneal 700 --comp 26 --fire 220 --idns 45 --evolve 15 --break_sym 1 --out runs/v2_n110_S6_sp0_b1_s11101.bin",
+        "python3 slp_polish.py --in runs/v2_n110_S6_sp0_b1_s11101.bin --out runs/v2_n110_S6_sp0_b1_s11101 --workers 16",
+        "CUDA_VISIBLE_DEVICES=3 ./tammes_gpu_v2 --N 110 --B 1024 --sym C1 --load runs/v2_n110_S6_sp0_b1_s11101_top.bin --seed 11901 --idns 80 --evolve 15 --strength 0.6 --out runs/n110_refine.bin",
+        "python3 slp_polish.py --in runs/n110_refine.bin runs/v2_n110_S6_sp0_b1_s11101_top.bin --out runs/n110_final --workers 20 --hop 35 --seed 11902"
+      ],
+      "seeds": [
+        11101,
+        11901,
+        11902
+      ],
+      "from_scratch": true
+    },
+    "130": {
+      "file": "n130_D5_sp0_b0_best.npy",
+      "method": "A800 FP64 soft-sphere FIRE + IDNS (D5 symmetry, |G|=10, 13 generators) + HiGHS SLP + 65-digit Decimal equalization",
+      "commands": [
+        "CUDA_VISIBLE_DEVICES=3 ./tammes_gpu --N 130 --B 1024 --sym D5 --spec 0 --seed 1301 --comp 30 --fire 220 --idns 30 --break_sym 0 --out runs/n130_D5_sp0_b0.bin",
+        "python3 slp_polish.py --in runs/n130_D5_sp0_b0.bin --out runs/n130_D5_sp0_b0 --workers 16"
+      ],
+      "seeds": [
+        1301
+      ],
+      "from_scratch": true
+    },
+    "150": {
+      "file": "w1_n150_D5d_sp1_s150202_best.npy",
+      "method": "A800 FP64 D5d symmetry-seeded -> symmetry-breaking memetic GPU-IDNS (independently matched by O, T, D3, S6, 152->150, 148->150) + HiGHS SLP + 65-digit Decimal equalization",
+      "commands": [
+        "CUDA_VISIBLE_DEVICES=3 ./tammes_gpu_v2 --N 150 --B 1024 --sym D5d --spec 1 --seed 150202 --anneal 750 --comp 26 --fire 220 --idns 55 --evolve 15 --break_sym 1 --out runs/w1_n150_D5d_sp1_s150202.bin",
+        "python3 slp_polish.py --in runs/w1_n150_D5d_sp1_s150202.bin --out runs/w1_n150_D5d_sp1_s150202 --workers 20"
+      ],
+      "seeds": [
+        150202
+      ],
+      "from_scratch": true
+    },
+    "161": {
+      "file": "w1_n161_boost_hi_best.npy",
+      "method": "A800 FP64 Magic-Crystal 162(D3) -> 161 single-vacancy doping + memetic GPU-IDNS + B=2048 boost + HiGHS SLP + 65-digit Decimal equalization (beats frozen A. Jay 2026 record by +1.4735e-8; matches Cohn 2026-11-24 table entry)",
+      "commands": [
+        "CUDA_VISIBLE_DEVICES=3 ./tammes_gpu_v2 --N 162 --B 512 --sym D3 --seed 16201 --anneal 500 --comp 24 --fire 200 --idns 20 --out runs/crys_162_D3.bin",
+        "python3 dope_crystals.py --target 161 --src_bin runs/crys_162_D3.bin --variants 96 --seed 16210 --out runs/n161_doped_162_D3.bin",
+        "CUDA_VISIBLE_DEVICES=3 ./tammes_gpu_v2 --N 161 --B 1024 --sym C1 --load runs/n161_doped_162_D3.bin --seed 16220 --idns 60 --evolve 15 --strength 0.7 --out runs/n161_from_162_D3.bin",
+        "python3 slp_polish.py --in runs/n161_from_162_D3.bin --out runs/n161_from_162_D3 --workers 20",
+        "CUDA_VISIBLE_DEVICES=3 ./tammes_gpu_v2 --N 161 --B 2048 --sym C1 --load runs/n161_from_162_D3_top.bin --seed 161888 --idns 100 --evolve 15 --strength 1.25 --out runs/w1_n161_boost_hi.bin",
+        "python3 slp_polish.py --in runs/w1_n161_boost_hi.bin --out runs/w1_n161_boost_hi --workers 20"
+      ],
+      "seeds": [
+        16201,
+        16210,
+        16220,
+        161888
+      ],
+      "from_scratch": true
+    },
+    "218": {
+      "file": "l4_n218_sym_C3_best.npy",
+      "method": "A800 FP64 C3 symmetry-seeded -> symmetry-breaking memetic GPU-IDNS (independently matched by D3, D3d sp=6/8) + HiGHS SLP + 65-digit Decimal equalization",
+      "commands": [
+        "CUDA_VISIBLE_DEVICES=3 ./tammes_gpu_v2 --N 218 --B 1024 --sym C3 --spec 0 --seed 21850 --anneal 800 --comp 28 --fire 220 --idns 75 --evolve 15 --break_sym 1 --out runs/l4_n218_sym_C3.bin",
+        "python3 slp_polish.py --in runs/l4_n218_sym_C3.bin --out runs/l4_n218_sym_C3 --workers 20"
+      ],
+      "seeds": [
+        21850
+      ],
+      "from_scratch": true
+    },
+    "250": {
+      "file": "hop2_n250_best.npy",
+      "method": "A800 FP64 D2 symmetry-seeded -> symmetry-breaking memetic GPU-IDNS + 2 rounds of 16-core Dual-Multiplier Bottleneck + Soft-Mode + T1 HiGHS SLP Basin Hopping + 65-digit Decimal equalization (beats frozen Vahteristo 2026 by +1.8058e-6 = 3.33x target, beats #838 by +2.3004e-8, and reproduces live spherical-codes.org entry 0.972800862000 from scratch)",
+      "commands": [
+        "CUDA_VISIBLE_DEVICES=3 ./tammes_gpu_v2 --N 250 --B 1024 --sym D2 --spec 0 --seed 25011 --anneal 700 --comp 26 --fire 220 --idns 60 --evolve 15 --break_sym 1 --out runs/v2_n250_D2_sp0_b1.bin",
+        "python3 slp_polish.py --in runs/v2_n250_D2_sp0_b1.bin --out runs/v2_n250_D2_sp0_b1 --workers 16",
+        "python3 hop_slp_elite.py --in v2_n250_D2_sp0_b1_top.bin --out hop_n250 --workers 16 --hops 90 --tol 1.5e-6 --seed 25099",
+        "python3 hop_slp_elite.py --in hop_n250_top.bin --out hop2_n250 --workers 16 --hops 35 --tol 6e-7 --seed 2502026"
+      ],
+      "seeds": [
+        25011,
+        25099,
+        2502026
+      ],
+      "from_scratch": true
+    },
+    "400": {
+      "file": "hop2_n400_best.npy",
+      "method": "A800 FP64 D5 symmetry-seeded -> symmetry-breaking GPU-IDNS + 2 rounds of 16-core Dual-Multiplier Bottleneck + Soft-Mode + T1 HiGHS SLP Basin Hopping + 65-digit Decimal equalization (NEW ZERO-RATTLER WORLD RECORD: beats frozen A. Jay 2026 by +2.2941e-5 = 67.29x target, strictly beats live spherical-codes.org entry 0.982882642345 and #535 by +5.6310e-8, and beats #838 by +9.2967e-7)",
+      "commands": [
+        "CUDA_VISIBLE_DEVICES=3 ./tammes_gpu --N 400 --B 1024 --sym D5 --spec 0 --seed 4004 --comp 30 --fire 220 --idns 40 --break_sym 1 --out runs/n400_D5_sp0_b1.bin",
+        "python3 slp_polish.py --in runs/n400_D5_sp0_b1.bin --out runs/n400_D5_sp0_b1 --workers 16",
+        "python3 hop_slp_elite.py --in n400_D5_sp0_b1_top.bin --out hop_n400 --workers 16 --hops 75 --tol 1.5e-6 --seed 40099",
+        "python3 hop_slp_elite.py --in hop_n400_top.bin --out hop2_n400 --workers 16 --hops 30 --tol 6e-7 --seed 4002026"
+      ],
+      "seeds": [
+        4004,
+        40099,
+        4002026
+      ],
+      "from_scratch": true
+    }
+  }
+}

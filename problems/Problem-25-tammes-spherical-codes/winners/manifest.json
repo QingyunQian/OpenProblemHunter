@@ -1,0 +1,141 @@
+{
+  "72": {
+    "file": "n72_D3_sp0_b0_best.npy",
+    "method": "A800 FP64 soft-sphere FIRE + IDNS (D3 symmetry, |G|=6, 12 generators) + HiGHS tangent-space SLP + 65-digit Decimal active-contact equalization",
+    "commands": [
+      "CUDA_VISIBLE_DEVICES=3 ./tammes_gpu --N 72 --B 512 --sym D3 --spec 0 --seed 7201 --comp 30 --fire 220 --idns 20 --break_sym 0 --out runs/n72_D3_sp0_b0.bin",
+      "python3 slp_polish.py --in runs/n72_D3_sp0_b0.bin --out runs/n72_D3_sp0_b0 --workers 16"
+    ],
+    "seeds": [
+      7201
+    ],
+    "from_scratch": true
+  },
+  "85": {
+    "file": "v2_n85_C1_sp0_b0_best.npy",
+    "method": "A800 FP64 FIRE-Riesz crystallization + thermal billiard annealing + memetic GPU-IDNS (C1 unconstrained) + HiGHS SLP + 65-digit Decimal equalization",
+    "commands": [
+      "CUDA_VISIBLE_DEVICES=3 ./tammes_gpu_v2 --N 85 --B 1024 --sym C1 --spec 0 --seed 8501 --anneal 700 --comp 26 --fire 220 --idns 45 --evolve 15 --break_sym 0 --out runs/v2_n85_C1_sp0_b0.bin",
+      "python3 slp_polish.py --in runs/v2_n85_C1_sp0_b0.bin --out runs/v2_n85_C1_sp0_b0 --workers 16"
+    ],
+    "seeds": [
+      8501
+    ],
+    "from_scratch": true
+  },
+  "100": {
+    "file": "v2_n100_C1_sp0_b0_best.npy",
+    "method": "A800 FP64 FIRE-Riesz crystallization + thermal billiard annealing + memetic GPU-IDNS (C1 unconstrained) + HiGHS SLP + 65-digit Decimal equalization",
+    "commands": [
+      "CUDA_VISIBLE_DEVICES=3 ./tammes_gpu_v2 --N 100 --B 1024 --sym C1 --spec 0 --seed 10001 --anneal 700 --comp 26 --fire 220 --idns 45 --evolve 15 --break_sym 0 --out runs/v2_n100_C1_sp0_b0.bin",
+      "python3 slp_polish.py --in runs/v2_n100_C1_sp0_b0.bin --out runs/v2_n100_C1_sp0_b0 --workers 16"
+    ],
+    "seeds": [
+      10001
+    ],
+    "from_scratch": true
+  },
+  "110": {
+    "file": "n110_final_best.npy",
+    "method": "A800 FP64 S6 symmetry-seeded -> symmetry-breaking memetic GPU-IDNS + GPU refinement + soft-mode HiGHS SLP basin hopping + 65-digit Decimal equalization",
+    "commands": [
+      "CUDA_VISIBLE_DEVICES=3 ./tammes_gpu_v2 --N 110 --B 1024 --sym S6 --spec 0 --seed 11101 --anneal 700 --comp 26 --fire 220 --idns 45 --evolve 15 --break_sym 1 --out runs/v2_n110_S6_sp0_b1_s11101.bin",
+      "python3 slp_polish.py --in runs/v2_n110_S6_sp0_b1_s11101.bin --out runs/v2_n110_S6_sp0_b1_s11101 --workers 16",
+      "CUDA_VISIBLE_DEVICES=3 ./tammes_gpu_v2 --N 110 --B 1024 --sym C1 --load runs/v2_n110_S6_sp0_b1_s11101_top.bin --seed 11901 --idns 80 --evolve 15 --strength 0.6 --out runs/n110_refine.bin",
+      "python3 slp_polish.py --in runs/n110_refine.bin runs/v2_n110_S6_sp0_b1_s11101_top.bin --out runs/n110_final --workers 20 --hop 35 --seed 11902"
+    ],
+    "seeds": [
+      11101,
+      11901,
+      11902
+    ],
+    "from_scratch": true
+  },
+  "130": {
+    "file": "n130_D5_sp0_b0_best.npy",
+    "method": "A800 FP64 soft-sphere FIRE + IDNS (D5 symmetry, |G|=10, 13 generators) + HiGHS SLP + 65-digit Decimal equalization",
+    "commands": [
+      "CUDA_VISIBLE_DEVICES=3 ./tammes_gpu --N 130 --B 1024 --sym D5 --spec 0 --seed 1301 --comp 30 --fire 220 --idns 30 --break_sym 0 --out runs/n130_D5_sp0_b0.bin",
+      "python3 slp_polish.py --in runs/n130_D5_sp0_b0.bin --out runs/n130_D5_sp0_b0 --workers 16"
+    ],
+    "seeds": [
+      1301
+    ],
+    "from_scratch": true
+  },
+  "150": {
+    "file": "w1_n150_D5d_sp1_s150202_best.npy",
+    "method": "A800 FP64 D5d symmetry-seeded -> symmetry-breaking memetic GPU-IDNS (independently matched by O, T, D3, S6, 152->150, 148->150) + HiGHS SLP + 65-digit Decimal equalization",
+    "commands": [
+      "CUDA_VISIBLE_DEVICES=3 ./tammes_gpu_v2 --N 150 --B 1024 --sym D5d --spec 1 --seed 150202 --anneal 750 --comp 26 --fire 220 --idns 55 --evolve 15 --break_sym 1 --out runs/w1_n150_D5d_sp1_s150202.bin",
+      "python3 slp_polish.py --in runs/w1_n150_D5d_sp1_s150202.bin --out runs/w1_n150_D5d_sp1_s150202 --workers 20"
+    ],
+    "seeds": [
+      150202
+    ],
+    "from_scratch": true
+  },
+  "161": {
+    "file": "w1_n161_boost_hi_best.npy",
+    "method": "A800 FP64 Magic-Crystal 162(D3) -> 161 single-vacancy doping + memetic GPU-IDNS + B=2048 boost + HiGHS SLP + 65-digit Decimal equalization (beats frozen A. Jay 2026 record by +1.4735e-8; matches Cohn 2026-11-24 table entry)",
+    "commands": [
+      "CUDA_VISIBLE_DEVICES=3 ./tammes_gpu_v2 --N 162 --B 512 --sym D3 --seed 16201 --anneal 500 --comp 24 --fire 200 --idns 20 --out runs/crys_162_D3.bin",
+      "python3 dope_crystals.py --target 161 --src_bin runs/crys_162_D3.bin --variants 96 --seed 16210 --out runs/n161_doped_162_D3.bin",
+      "CUDA_VISIBLE_DEVICES=3 ./tammes_gpu_v2 --N 161 --B 1024 --sym C1 --load runs/n161_doped_162_D3.bin --seed 16220 --idns 60 --evolve 15 --strength 0.7 --out runs/n161_from_162_D3.bin",
+      "python3 slp_polish.py --in runs/n161_from_162_D3.bin --out runs/n161_from_162_D3 --workers 20",
+      "CUDA_VISIBLE_DEVICES=3 ./tammes_gpu_v2 --N 161 --B 2048 --sym C1 --load runs/n161_from_162_D3_top.bin --seed 161888 --idns 100 --evolve 15 --strength 1.25 --out runs/w1_n161_boost_hi.bin",
+      "python3 slp_polish.py --in runs/w1_n161_boost_hi.bin --out runs/w1_n161_boost_hi --workers 20"
+    ],
+    "seeds": [
+      16201,
+      16210,
+      16220,
+      161888
+    ],
+    "from_scratch": true
+  },
+  "218": {
+    "file": "l4_n218_sym_C3_best.npy",
+    "method": "A800 FP64 C3 symmetry-seeded -> symmetry-breaking memetic GPU-IDNS (independently matched by D3, D3d sp=6/8) + HiGHS SLP + 65-digit Decimal equalization",
+    "commands": [
+      "CUDA_VISIBLE_DEVICES=3 ./tammes_gpu_v2 --N 218 --B 1024 --sym C3 --spec 0 --seed 21850 --anneal 800 --comp 28 --fire 220 --idns 75 --evolve 15 --break_sym 1 --out runs/l4_n218_sym_C3.bin",
+      "python3 slp_polish.py --in runs/l4_n218_sym_C3.bin --out runs/l4_n218_sym_C3 --workers 20"
+    ],
+    "seeds": [
+      21850
+    ],
+    "from_scratch": true
+  },
+  "250": {
+    "file": "hop2_n250_best.npy",
+    "method": "A800 FP64 D2 symmetry-seeded -> symmetry-breaking memetic GPU-IDNS + 2 rounds of 16-core Dual-Multiplier Bottleneck + Soft-Mode + T1 HiGHS SLP Basin Hopping + 65-digit Decimal equalization (beats frozen Vahteristo 2026 by +1.8058e-6 = 3.33x target, beats #838 by +2.3004e-8, and reproduces live spherical-codes.org entry 0.972800862000 from scratch)",
+    "commands": [
+      "CUDA_VISIBLE_DEVICES=3 ./tammes_gpu_v2 --N 250 --B 1024 --sym D2 --spec 0 --seed 25011 --anneal 700 --comp 26 --fire 220 --idns 60 --evolve 15 --break_sym 1 --out runs/v2_n250_D2_sp0_b1.bin",
+      "python3 slp_polish.py --in runs/v2_n250_D2_sp0_b1.bin --out runs/v2_n250_D2_sp0_b1 --workers 16",
+      "python3 hop_slp_elite.py --in v2_n250_D2_sp0_b1_top.bin --out hop_n250 --workers 16 --hops 90 --tol 1.5e-6 --seed 25099",
+      "python3 hop_slp_elite.py --in hop_n250_top.bin --out hop2_n250 --workers 16 --hops 35 --tol 6e-7 --seed 2502026"
+    ],
+    "seeds": [
+      25011,
+      25099,
+      2502026
+    ],
+    "from_scratch": true
+  },
+  "400": {
+    "file": "hop2_n400_best.npy",
+    "method": "A800 FP64 D5 symmetry-seeded -> symmetry-breaking GPU-IDNS + 2 rounds of 16-core Dual-Multiplier Bottleneck + Soft-Mode + T1 HiGHS SLP Basin Hopping + 65-digit Decimal equalization (NEW ZERO-RATTLER WORLD RECORD: beats frozen A. Jay 2026 by +2.2941e-5 = 67.29x target, strictly beats live spherical-codes.org entry 0.982882642345 and #535 by +5.6310e-8, and beats #838 by +9.2967e-7)",
+    "commands": [
+      "CUDA_VISIBLE_DEVICES=3 ./tammes_gpu --N 400 --B 1024 --sym D5 --spec 0 --seed 4004 --comp 30 --fire 220 --idns 40 --break_sym 1 --out runs/n400_D5_sp0_b1.bin",
+      "python3 slp_polish.py --in runs/n400_D5_sp0_b1.bin --out runs/n400_D5_sp0_b1 --workers 16",
+      "python3 hop_slp_elite.py --in n400_D5_sp0_b1_top.bin --out hop_n400 --workers 16 --hops 75 --tol 1.5e-6 --seed 40099",
+      "python3 hop_slp_elite.py --in hop_n400_top.bin --out hop2_n400 --workers 16 --hops 30 --tol 6e-7 --seed 4002026"
+    ],
+    "seeds": [
+      4004,
+      40099,
+      4002026
+    ],
+    "from_scratch": true
+  }
+}
