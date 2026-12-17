@@ -1,0 +1,5 @@
+maximum absolute norm-squared error 8.215650382226158e-15
+F at -0.02, 0, +0.02 0.9954030491995317 0.9990051866184945 0.9962524839369623
+minimum for 801 static samples inside [-.02,.02] 0.9954030491995317
+minimum for 1047 biased signed-segment jitters 0.9953950922202264
+PASS

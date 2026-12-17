@@ -1,0 +1,21 @@
+./.gitignore: OK
+./LICENSE: OK
+./README.md: OK
+./baselines_submission.json: OK
+./challenger_submission.json: OK
+./instances.json: OK
+./scripts/build_baselines.py: OK
+./scripts/optimize_ghz.py: OK
+./src/__init__.py: OK
+./src/check.py: OK
+./src/hamiltonian.py: OK
+./tests/test_rydberg.py: OK
+./trajectory/redacted_trajectory.md: OK
+=== rydberg-ghz-transfer-v1 Verification: round1.json ===
+Tier                     K          T   T_target        F_nom        F_rob   Status
+------------------------------------------------------------------------------------
+tier1_ghz4_ideal        24   7.914646      10.80   0.99990037   0.99990037     PASS
+tier2_ghz6_blockade     36  14.526699      19.20   0.99950181   0.99950181     PASS
+tier3_ghz8_robust       64  29.645513      41.60   0.99900115   0.99585741     PASS
+------------------------------------------------------------------------------------
+Overall T_sum = 52.086858 (T_target_sum = 71.60) | Result: PASS

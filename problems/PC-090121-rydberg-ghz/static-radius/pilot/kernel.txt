@@ -1,0 +1,1 @@
+One GPU launch in seconds 0.3413578998297453
