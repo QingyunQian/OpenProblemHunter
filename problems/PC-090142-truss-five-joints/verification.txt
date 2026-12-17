@@ -1,0 +1,3 @@
+leaves 12236 max depth 35
+unconditional 12072 crossing split 146 local 18
+PASS: outside the local cube, V >= 43.579106

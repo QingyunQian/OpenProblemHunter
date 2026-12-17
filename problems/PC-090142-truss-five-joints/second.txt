@@ -1,0 +1,2 @@
+Exact clipped volume 100 verified by integration
+PASS: full tensor audit for 12236 cells

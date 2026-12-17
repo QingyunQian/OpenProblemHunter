@@ -1,0 +1,5 @@
+rejected drop crossing disjunction ('coefficient', 0, 4, -1, -1, -1, -1, -58922114925279051776)
+rejected declare distant box local local inclusion
+rejected inflate a displacement ('coefficient', 0, 2, -1, -1, -1, -1, -467721128898941188833280)
+rejected empty certificate ('missing leaf', '101111111111111111111111111111111111111111111111')
+PASS: four negative controls
