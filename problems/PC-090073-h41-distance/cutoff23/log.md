@@ -1,0 +1,22 @@
+# H41 · Selected calculation and development log
+
+Qingyun Qian · [GitHub](https://github.com/QingyunQian). OpenAI GPT-6 (Codex) assisted with analysis, implementation, testing and drafting. These are selected run notes and outputs in UTC on 16 December 2026. Private paths and host details are omitted. This record summarizes experiments with the corresponding source and outputs. A complete session export is omitted.
+
+## Inputs and initial tests
+
+- The [earlier H41 computation](https://github.com/QingyunQian/OpenProblemHunter/tree/56665d8a44fb3731d6eb83f2365db317ed7bd2d5/problems/PC-090073-h41-distance) located a weight-24 logical in each sector and classified mixed supports. Its [log](../spectrum/log.md) records the construction. The [upstream file](https://github.com/yeon-lee/QEDist/blob/dd6a78c85ea3f3bf9f79601f990e2f3371fbbdc0/examples/catalogue/paper/LS-H41-3X8.json) was checked separately against the reconstructed arrays and sector exchange.
+- 18:28–18:51. Explored a cutoff of 20 and repeated the mixed-support classification. Restricting both halves to weight eight was too restrictive for the larger search. Allowing nine made a schedule possible for every exterior through 23. Estimates comparing schedules were used for planning only.
+- 19:05–19:16. Ran [the first solver](previous.cpp) through 21, partitioning work by alternating shard IDs on two CPU servers. All [548 rows](records21.txt) returned without a nonzero word. The [audit](check21.txt) counts 358,414,000 free assignments.
+- 19:06–19:12. Changed the [planner](replan.py) to reuse large queries, reduce stored data and repack compatible patterns. Added a double-sided membership filter and increased the query chunk size. The [second solver](fast.cpp) retained the full loop over all 41 relative shifts.
+- 19:14–19:34. Completed [844 tasks](records22.txt) through 22 on the same partition, with 16 workers per machine. The [audit](check22.txt) counts 2,272,398,516 assignments. There was no word of weight 1 through 22.
+
+## Final search
+
+- 19:21–19:23. Tested [align.cpp](align.cpp) against the 28 [cutoff-12 results](check12.log) and a positive [weight-24 test](control.txt). The latter recovered the known support rotated by 29. The changes include deriving the unique shift from nonzero residues and using linear combinations of precomputed elimination results.
+- From 19:22. Distributed the [same ordered tasks](dispatch.py) by parity of index on two CPU hosts. Each started with four workers and rose to at most 20 after the preceding search on that host ended. An external launcher regulated concurrency according to available memory. The worker invocation was `./bucket 23 f g lo hi` with the free pair and half-open range from each record. All checks ran on Linux using Python 3.12.3 and GNU g++ 13.3.0 with C++20.
+- 19:25–19:32. Checked the binary projections and orientation using [separate Python code](independent.py) and bounded counter sizes using [unrestricted integers](limits.py). The [sorted-merge sample](sample23.txt) used different pivots and the complementary degree-20 factor. It is a sample of 29 tasks, with one or more tasks per pair.
+- 19:43–19:47. Repeated [the full quantum reduction](../spectrum/run.sh) from a fresh archive. Its checks recovered 4,920 distinct classes spanning dimension 1,020 in each sector. Added [84 synthetic positive tests](planted.py) on modified columns in temporary directories. Ran them on the final solver and repeated the controls for the two earlier cutoffs.
+- 20:23–20:30. Both servers' queues finished, each with 985 shard records. The merged [1,970 rows](records23.txt) have 5,618 batches. The [profile audit](check23.txt) verified coverage of 1,474,512 admissible weight profiles, 10,941,696,370 consistent alignments and 17,441,905,454 assignments, counting repeated visits. No nonzero word of weight at most 23 appeared.
+- 20:30–20:32. Checked the merged rows against both [sets of progress logs](trace/README.md), the independent schedule and the 29 stored alternative rows. All eight intentionally damaged transcripts were rejected. The cutoff-12, weight-24 and 84 synthetic controls passed on a fresh extraction. The quantum reduction and full classical exclusion were run as separate stages. The [replay driver](verify.py) also permits repeating them in one command.
+
+The two [zero-based supports](check23.txt) each raise the stabilizer rank from 984 to 985. Together the computations give $d_X=d_Z=d=24$. No randomized lower-bound inference is used.
