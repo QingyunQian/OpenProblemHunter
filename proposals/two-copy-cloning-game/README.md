@@ -1,37 +1,11 @@
-# Exact Two-Copy Value of the Quantum Cloning Game
+# Two-copy quantum cloning game
 
-Supporting verification code for the Physics Commons problem proposal asking for the exact optimal winning probability $\omega^*(\mathrm{QCG}_2^{\times 2})$ of two parallel repetitions of the unrestricted two-player quantum cloning game.
+Run python3 verify.py with NumPy and SymPy. The first five tests cover the one-copy value, the two-copy challenge-independent value (Naig and Fenner, Prop. 4.5), their six-qubit construction, the directional cap matrix and a negative control. The sixth test rebuilds Patel's one-private-qubit-per-player permutation strategy. It verifies the integer Gram quotient exactly, isolates the largest root z* of z^3 - 14z^2 + 47z - 26, and compares the result with an independent dense floating-point evaluation.
 
-## Quick start
+The December 9 interval is [z*/16, 143839842311026678166819/250000000000000000000000], approximately [0.5748151562, 0.5753593692]. The script separately reports the subsequent 0.57524568562765334 upper bound. Only the lower construction is checked by the new calibration. The upper endpoints are attributed to their authors.
 
-```bash
-python3 verify.py
-```
+Run python3 verify.py --check-npz candidate.npz to screen response matrices U_00 through U_11 and V_00 through V_11, with at most one optional normalized psi or rho. Wire order is R1 R2 A1 A2 EA B1 B2 EB. The screen estimates the optimized score and optionally the actual input score against z*/16 with an absolute tolerance of 1e-10. Use small dimensions, since this is a dense implementation. Any improvement needs a rigorous certificate.
 
-Running `verify.py` executes five calibrations in under 1 second:
-
-1. **Single-copy game $\mathrm{QCG}_2$**: Exact symbolic (SymPy) verification that $\omega^*(\mathrm{QCG}_2) = \frac{1}{2}\lVert \Gamma^A + \Gamma^B\rVert = \frac{3}{4}$, attained by $\lvert \varphi \rangle = (\lvert \Phi^+\rangle_{RA}\lvert 0\rangle_B + \lvert \Phi^+\rangle_{RB}\lvert 0\rangle_A)/\sqrt{3}$ and matched by the single-copy cap matrix $\frac{1}{2}\lVert N_1 \rVert = \frac{3}{4}$, contrasted with the prior parallel-repetition upper-bound base $\cos^2(\pi/8) = \frac{2+\sqrt{2}}{4}$.
-2. **Challenge-independent two-copy value (Naig–Fenner Prop. 4.4)**: Exact verification that challenge-independent strategies achieve optimal value $9/16 = 0.5625$.
-3. **Naig–Fenner Theorem 4.1 counterexample**: Exact symbolic (SymPy) verification of the $64 \times 64$ integer operator $K = 4H$, its characteristic polynomial, and $Kw = (5+\sqrt{17})w$, plus independent evaluation via the general finite-dimensional strategy evaluator (both without ancillas and with an ancilla path $\dim E_A = 2$) and the $16 \times 16$ block Gram matrix, confirming winning probability $(5+\sqrt{17})/16 \approx 0.570194101601$ and all block norms $\lVert M_{x,y} \rVert \le (N_2)_{x,y}$.
-4. **Naig–Fenner Corollary 5.1 & Proposition 3.2**: Exact symbolic spectrum of the $4 \times 4$ directional cap matrix $N_2$, verifying $\frac{1}{4}\lVert N_2 \rVert = (11+\sqrt{65})/32 \approx 0.595695554634 < \cos^4(\pi/8)$, together with exact tightness of the loop cap $\lVert M_{01,10}\rVert = 1/2$ and chain cap $\lVert M_{11,00}\rVert = 1/4$.
-5. **Negative control**: Confirms that an invalid non-unitary response operator is cleanly rejected.
-
-## Checking a candidate strategy
-
-To evaluate any finite-dimensional unitary strategy `(U_00, U_01, U_10, U_11, V_00, V_01, V_10, V_11)` (with optional `psi` or `rho`) saved in a NumPy `.npz` archive:
-
-```bash
-python3 verify.py --check-npz candidate_strategy.npz
-```
-
-## Dependencies
-
-- Python 3.11+
-- `numpy`, `sympy`
-
-## Files
-
-- `verify.py` — standalone strategy evaluator and calibration suite
-- `verification_output.txt` — exact output of `python3 verify.py`
-- `issue_draft.md` — full Physics Commons problem proposal text
-- `title.txt` — proposed GitHub issue title
+- [Chucheng Xiang](https://doi.org/10.5281/zenodo.25004547)
+- [Ronak Patel](https://github.com/ronak14p/two-copy-quantum-cloning-bound/blob/main/paper.tex), [DOI](https://doi.org/10.5281/zenodo.25023386)
+- [Subsequent reported bound and certificate instructions](https://gist.github.com/Magicalliuning/2e888413f2180e41f4529c9c96f147dc/481af588ebe3726710d0e48082cae8b3b1624d73)

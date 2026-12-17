@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Exact strategy evaluator and bound verifier for the two-copy quantum cloning
+Numerical strategy evaluator and exact lower-bound calibrations for the two-copy quantum cloning
 game QCG_2^{x 2} (Colisson Palais-Escola-Farras-Speelman 2024/2025;
 Naig-Fenner 2026, arXiv:2608.00930v1).
 
@@ -9,13 +9,13 @@ Calibrations:
      attained by |varphi> = (|Phi^+>_{RA}|0>_B + |Phi^+>_{RB}|0>_A)/sqrt(3),
      and exact comparison with the prior parallel-repetition base cos^2(pi/8).
   2. Two-copy challenge-independent optimum: exact verification of 9/16
-     (Naig-Fenner Prop. 4.4).
+     (Naig-Fenner Prop. 4.5).
   3. Naig-Fenner Theorem 4.1 counterexample to strong parallel repetition:
-     exact symbolic verification of K w = (5 + sqrt(17)) w, exact general
-     strategy evaluator matching (5 + sqrt(17))/16 ~ 0.5701941016, and exact
+     exact symbolic verification of K w = (5 + sqrt(17)) w, numerical general
+     strategy evaluator matching (5 + sqrt(17))/16 ~ 0.5701941016, and numerical
      block Gram matrix check verifying ||M_{x,y}|| <= (N_2)_{x,y}.
   4. Naig-Fenner Corollary 5.1 & Proposition 3.2: exact symbolic eigenvalues
-     of the cap matrix N_2 giving upper bound (11 + sqrt(65))/32 ~ 0.5956955757,
+     of the cap matrix N_2 giving upper bound (11 + sqrt(65))/32 ~ 0.5956955546,
      plus exact tightness of ||M_{01,10}|| = 1/2 (loop) and ||M_{11,00}|| = 1/4 (chain).
   5. Negative control: invalid (non-unitary) local response is cleanly rejected.
 """
@@ -129,11 +129,16 @@ def evaluate_two_copy_unitary_strategy(
     Hilbert-space tensor ordering:
         R (dim 4: R1, R2) (x) A_full (dim 4*dim_EA: A1, A2, E_A) (x) B_full (dim 4*dim_EB: B1, B2, E_B).
     - Checks unitarity of U^x (4*dim_EA x 4*dim_EA) and V^x (4*dim_EB x 4*dim_EB).
-    - If psi or rho is supplied, checks validity and computes exact average winning prob.
+    - If psi or rho is supplied, checks validity and computes numerical average winning prob.
     - Computes optimal initial-state value lambda_max(sum_x S_x^dag Pi_x S_x) / 4.
-    - When dim_EA = dim_EB = 1, also constructs the exact 16x16 block Gram matrix
+    - When dim_EA = dim_EB = 1, also constructs the numerical 16x16 block Gram matrix
       [M_{x,y}] and checks ||M_{x,y}|| <= (N_2)_{x,y} for all x, y.
     """
+    if dim_EA < 1 or dim_EB < 1 or (psi is not None and rho is not None):
+        raise ValueError("Need positive dimensions and at most one state.")
+    for a in [*U_map.values(),*V_map.values(),psi,rho]:
+        if a is not None and not np.isfinite(a).all():
+            raise ValueError("Nonfinite strategy input.")
     challenges = ("00", "01", "10", "11")
     dA = 4 * dim_EA
     dB = 4 * dim_EB
@@ -484,6 +489,55 @@ def verify_cap_matrix_and_tightness() -> dict:
 # Main calibration suite & CLI
 # ---------------------------------------------------------------------------
 
+# Protocol from R. Patel, Sharp Certified Bounds for the Unrestricted
+# Two-Copy Quantum Cloning Game (December 2026), permutation construction.
+# The two Bell contractions each supply 1/sqrt(2). With uniform challenges
+# the score operator is N.T N/16. This code builds N from the game rules.
+z = sp.Symbol("z")
+cubic = sp.Poly(z**3-14*z**2+47*z-26,z)
+root = sp.CRootOf(cubic.as_expr(),2)
+LOWER = root/16
+DEC9_UPPER = sp.Rational(143839842311026678166819,250000000000000000000000)
+REPORT = sp.Rational(920393097004245344,1600000000000000000)
+
+
+def cubic_calibration():
+    I = list(range(8))
+    G = [0,1,2,4,7,5,6,3]
+    S = [((v & 4)>>1) | ((v & 2)<<1) | (v & 1) for v in I]
+    J = [S[G[S[v]]] for v in I]
+    N = sp.zeros(64,256)
+    U,V = {},{}
+    for x,(A,B) in enumerate([(I,I),(G,J),(J,G),(I,I)]):
+        if sorted(A)!=I or sorted(B)!=I:
+            raise ArithmeticError("not a permutation")
+        key = f"{x:02b}"
+        U[key],V[key] = np.eye(8)[A],np.eye(8)[B]
+        for j in range(16):
+            for r in range(4):
+                free = j>>2
+                a = (r & (3^x)) | (free & x)
+                b = (r & x) | (free & (3^x))
+                N[16*x+j,64*r+8*A[2*a+((j>>1)&1)]+B[2*b+(j&1)]]=1
+    T = N*N.T
+    E = sp.zeros(64,3)
+    for col,rows in enumerate([(31,47),(3,12,51,60),(19,28,35,44)]):
+        for j in rows:
+            E[j,col]=1
+    Q = sp.Matrix([[4,0,2],[0,5,4],[1,4,5]])
+    if E.rank()!=3 or T*E!=E*Q or Q.charpoly(z).as_expr()!=cubic.as_expr():
+        raise ArithmeticError("invariant quotient failed")
+    # A full-rank intertwiner proves attainability of each quotient eigenvalue.
+    # No claim about the unrestricted optimum follows from the quotient.
+    l,h = [sp.Rational(i,10**15) for i in (9197042499290087,9197042499290088)]
+    if not (cubic.eval(l)<0<cubic.eval(h) and cubic.count_roots(h,sp.oo)==0):
+        raise ArithmeticError("largest-root bracket failed")
+    result=evaluate_two_copy_unitary_strategy(U,V,dim_EA=2,dim_EB=2)
+    if abs(result["optimal_value_for_responses"]-float(LOWER))>1e-11:
+        raise ArithmeticError("independent numerical contraction failed")
+    return U,V
+
+
 def run_calibrations() -> int:
     print("=== Calibration: two-copy-cloning-game (QCG_2^{x 2}) ===")
     all_ok = True
@@ -506,7 +560,7 @@ def run_calibrations() -> int:
     pass_2 = abs(c2["optimal_value_for_responses"] - 9 / 16) < 1e-14 and abs(c2["gram_value"] - 9 / 16) < 1e-14
     all_ok &= pass_2
     print(
-        f"[{'PASS' if pass_2 else 'FAIL'}] Calib 2 (Challenge-independent 2-copy, Prop. 4.4): "
+        f"[{'PASS' if pass_2 else 'FAIL'}] Calib 2 (Challenge-independent 2-copy, Prop. 4.5): "
         f"value = {c2['optimal_value_for_responses']:.10f} (exact 9/16 = 0.5625000000), "
         f"Gram value = {c2['gram_value']:.10f}"
     )
@@ -561,17 +615,16 @@ def run_calibrations() -> int:
         f"rejected invalid strategy = {rejected}"
     )
 
-    gap = c4["upper_bound_float"] - target_lb
-    print(
-        f"Current known interval for omega*(QCG_2^{{x 2}}): "
-        f"[{target_lb:.10f}, {c4['upper_bound_float']:.10f}] (gap = {gap:.10f})"
-    )
+    cubic_calibration()
+    print("[PASS] Calib 6: d_A=d_B=2, rank(E)=3, NN^T E=EQ, z^3-14z^2+47z-26; z*/16 attained.")
+    print(f"Dec 9 interval [z*/16, {DEC9_UPPER}] = [{float(LOWER):.10f}, {float(DEC9_UPPER):.10f}], gap {float(DEC9_UPPER-LOWER):.10f}")
+    print(f"Later reported upper bound {float(REPORT):.16f}. Both upper bounds are attributed, not replayed here.")
     print(f"OVERALL: {'ALL CALIBRATIONS PASSED' if all_ok else 'CALIBRATION FAILED'}")
     return 0 if all_ok else 1
 
 
 def check_npz(path: str) -> int:
-    data = np.load(path)
+    data = np.load(path, allow_pickle=False)
     U_map = {x: data[f"U_{x}"] for x in ("00", "01", "10", "11")}
     V_map = {x: data[f"V_{x}"] for x in ("00", "01", "10", "11")}
     dim_EA = U_map["00"].shape[0] // 4
@@ -581,12 +634,15 @@ def check_npz(path: str) -> int:
     res = evaluate_two_copy_unitary_strategy(
         U_map, V_map, psi=psi, rho=rho, dim_EA=dim_EA, dim_EB=dim_EB
     )
-    lb = (5.0 + math.sqrt(17.0)) / 16.0
+    lb = float(LOWER)
     print(f"dim_EA={dim_EA}, dim_EB={dim_EB}")
     print(f"Optimal winning prob for submitted responses: {res['optimal_value_for_responses']:.12f}")
     if res["state_value"] is not None:
         print(f"Winning prob for submitted state:             {res['state_value']:.12f}")
-    print(f"Beats Naig-Fenner (5+sqrt(17))/16 = {lb:.12f}? {res['optimal_value_for_responses'] > lb + 1e-10}")
+    print(f"Numerical screen above z*/16 = {lb:.12f}? {res['optimal_value_for_responses'] > lb + 1e-10}")
+    if res["state_value"] is not None:
+        print(f"Submitted state above z*/16 by >1e-10? {res['state_value'] > lb + 1e-10}")
+    print("Floating-point comparisons do not certify an improvement.")
     return 0
 
 
