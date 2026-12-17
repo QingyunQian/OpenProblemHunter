@@ -1,0 +1,3 @@
+# PC-90138 · Shared-pair concurrence
+
+See [proof.md](proof.md) for the analytic argument and links to the sources. Run python3 -B verify.py with NumPy and assertions enabled. The first check is rational and exact. The other tests include the explicit all-positive family and 320 floating-point controls. None of these finite tests are substitutes for the proof. The selected UTC record in trace.jsonl contains source queries and calculation excerpts, not a native full session export. The reference problem is [#1730](https://github.com/OpenRSI-Foundation/physics-commons/issues/1730). No prior solution was found for this ID in the public GitHub and contribution indexes checked on December 17, 2026.

@@ -1,0 +1,6 @@
+Exact NPT test PASS: P = 697/1600 bound = 13071/10000
+All edges positive 2 3 concurrence per edge 0.23570226
+All edges positive 3 3 concurrence per edge 0.177564023
+All edges positive 3 5 concurrence per edge 0.129325894
+All edges positive 4 5 concurrence per edge 0.107046627
+160 arbitrary and 160 block-diagonal numerical controls PASS
