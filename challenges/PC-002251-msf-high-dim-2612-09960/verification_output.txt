@@ -1,0 +1,7 @@
+PC-2251 verification PASSED:
+  PC-002251: status=open, checked=2026-11-30, cites 2612.09960=False
+  PC-000934: status=partially_resolved, checked=2026-12-15, cites 2612.09960=True
+  Unconditionally settled nearest-neighbor dimensions: d in {1, 2} (N=1) and d >= 11 (N=infinity)
+  Remaining unconditionally open nearest-neighbor dimensions: [3, 4, 5, 6, 7, 8, 9, 10]
+  Of which conditional on (MF) via Theorem 1.2: [7, 8, 9, 10]
+  Newman-Stein shell exponent 7 - d < -1 iff d >= 9 (verified for d=1..14).

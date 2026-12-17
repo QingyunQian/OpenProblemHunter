@@ -1,0 +1,7 @@
+PC-1542 verification PASSED:
+  Catalog entry: status=open, checked=2026-11-30
+  arXiv:2611.04699 in sources with role='restated as open', in settled=False
+  Recorded general-graph bound in settled (arXiv:2407.04870): q >= 1.809 * Delta
+  arXiv:2611.04699 Theorem 1 bound: q >= (1 + 1/e + gamma) * Delta, 1 + 1/e = 1.367879441171
+  Threshold hierarchy: 1 + 1/e (1.367879) < Li-Oveis Gharan (1.7408) < alpha_0 (1.763223) < 1.809 < 11/6 (1.833333) < 2
+  Unrecorded constant-factor improvement over settled record: 0.441121 * Delta

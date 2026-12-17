@@ -1,0 +1,8 @@
+PC-90009 verification PASSED:
+  Catalog entry: status=open, checked=2026-12-15, settled=[]
+  Rational 2-mode witness at (q,s)=(1/2,1/4): hop_sum=1.000000000000, min_sval=0.500000000000, w=1.000000
+  Exact rational stability cert: R=2560/1519 < 2, (R^2+cR)/M=0.03008979 < gamma-cs=0.05000000
+  Max open-chain Im(lambda) for L=2..40: -0.3222842123 < -0.25
+  Exact polynomial separation at x=11/20: P_gamma=-23/4000 < 0 < P_s=7/1600
+  alpha(H) = 0.590781894552 < a_1(1/2,1/4) = 0.603456102602 (finite-L slope=0.590782346574)
+  Universal bound arctanh(1/2) = 0.549306144334 < alpha(H) < a_1(1/2,1/4) verified across grid.

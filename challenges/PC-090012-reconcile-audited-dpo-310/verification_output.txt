@@ -1,0 +1,5 @@
+PC-90012 verification PASSED:
+  Catalog entry: status=open, checked=2026-12-15, settled=[]
+  Principal eigenpair of A=K+K* on [0,1]: omega=1.306542374189, lambda=0.738810809416
+  Independently computed C(1, 1) = 0.0000173060762942
+  Published #310 value   C(1, 1) = 0.0000173060762942 (diff = 2.947e-17)

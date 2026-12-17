@@ -1,0 +1,6 @@
+PC-2675 verification PASSED:
+  Catalog entry: status=open, checked=2026-12-01, #1047 in settled=False
+  Clean Amoeba spectrum [-2, 2] + i[-1, 1] confirmed via zero-winding exterior checks.
+  Open diagonal-cut rectangle (M=16, N=24, 809 sites, delta=0.2):
+    all 16/16 interior Amoeba bins occupied; Re(E) in [-1.9993, +1.9993], Im(E) in [-0.9859, +0.9859]
+    spectral moments: E[(Re E)^2]=1.7927 <= 1.9125, E[(Im E)^2]=0.3549 <= 0.4747, Re E[E^2]=1.4378221492 == Tr(H^2)/n=1.4378221492

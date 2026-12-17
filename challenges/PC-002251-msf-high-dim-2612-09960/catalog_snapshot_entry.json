@@ -1,0 +1,57 @@
+{
+  "id": "PC-002251",
+  "no": 2251,
+  "title": "One-or-infinity dichotomy for the number of trees in the minimal spanning forest on Z^d",
+  "summary": "Assign independent, identically distributed continuous edge weights (for instance, uniform on [0, 1]) to all nearest-neighbor edges of the d-dimensional hypercubic…",
+  "statement": "Assign independent, identically distributed continuous edge weights (for instance, uniform on [0, 1]) to all nearest-neighbor edges of the d-dimensional hypercubic lattice Z^d. On Z^d, the free and wired infinite-volume limits of minimum-weight spanning trees coincide almost surely, defining a unique translation-invariant minimal spanning forest (MSF) whose connected components are infinite trees. Because the edge-weight distribution is ergodic under lattice translations, the total number N of connected tree components in the MSF is almost surely equal to a deterministic constant in {1, 2, 3, ...} union {infinity}. It is established that N = 1 almost surely in dimensions d = 1 and d = 2, whereas N = infinity is conjectured above a critical dimension d_c (widely expected to be 6 or 8). Prove or refute Newman's dichotomy conjecture that for every dimension d >= 1, the number N of trees in the minimal spanning forest on Z^d is almost surely either 1 or infinity, so that no finite multiplicity 2 <= N < infinity can occur.",
+  "field": "statistical",
+  "sub": "percolation-and-random-geometry",
+  "also": [
+    "mathematical_physics"
+  ],
+  "tags": [
+    "minimal spanning forest",
+    "invasion percolation",
+    "disordered lattices",
+    "percolation theory",
+    "ergodic random graphs"
+  ],
+  "type": "conjecture",
+  "status": "open",
+  "recently_solved": false,
+  "year": 1997,
+  "evidence": "E3",
+  "tier": "research_frontier",
+  "checked": "2026-11-30",
+  "sources": [
+    {
+      "title": "Minimal spanning forests",
+      "venue": "AnnalsProbab.34:1665-1692,2006",
+      "year": 2006,
+      "url": "https://arxiv.org/abs/math/0412263",
+      "role": "posed"
+    },
+    {
+      "title": "Critical Percolation and the Minimal Spanning Tree in Slabs",
+      "venue": "Commun. Pure Appl. Math.",
+      "year": 2017,
+      "url": "https://arxiv.org/abs/1512.09107",
+      "role": "restated as open"
+    }
+  ],
+  "checker": "checker for a scoped milestone",
+  "verification": "lean",
+  "checker_scope": "Proof of the one-or-infinity dichotomy for the minimal spanning forest on Z^d for every d >= 1",
+  "settled": [
+    {
+      "text": "Timar (2018, Ann. Probab.) proves component indistinguishability and a {1, infinity} law for the FMSF on unimodular transitive graphs when FMSF != WMSF, which does not apply to amenable Z^d where FMSF = WMSF.",
+      "url": "https://arxiv.org/abs/1506.01370",
+      "locator": ""
+    }
+  ],
+  "still_open": "Assign independent, identically distributed continuous edge weights (for instance, uniform on [0, 1]) to all nearest-neighbor edges of the d-dimensional hypercubic lattice Z^d.",
+  "still_open_source": {
+    "url": "https://arxiv.org/abs/1512.09107",
+    "locator": "Sec. 1"
+  }
+}

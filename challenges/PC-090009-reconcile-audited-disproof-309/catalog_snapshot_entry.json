@@ -1,0 +1,232 @@
+{
+  "id": "PC-090009",
+  "no": 90009,
+  "title": "Minimum directional amplification in stable multiband non-Hermitian chains with a prescribed bulk singular-value gap",
+  "summary": "Consider a one-dimensional translation-invariant linear array with $`d`$ internal modes per unit cell, where $`d`$ is a positive integer. Its Bloch Hamiltonian is ```math H(k)=T_-e^{-ik}+T_0+T_+e^{ik},\\qquad k\\in[0,2\\pi), ``` wher",
+  "statement": "Consider a one-dimensional translation-invariant linear array with $`d`$ internal modes per unit cell, where $`d`$ is a positive integer. Its Bloch Hamiltonian is\n\n```math\nH(k)=T_-e^{-ik}+T_0+T_+e^{ik},\\qquad k\\in[0,2\\pi),\n```\n\nwhere the three matrices $`T_-,T_0,T_+\\in\\mathbb C^{d\\times d}`$ describe nearest-neighbor couplings and the onsite dynamics. With $`z=e^{ik}`$, the corresponding real-space convention is $`(H_L\\psi)_j=T_-\\psi_{j-1}+T_0\\psi_j+T_+\\psi_{j+1}`$ for $`j=1,\\ldots,L`$, with $`\\psi_0=\\psi_{L+1}=0`$. The finite open chain obeys $`i\\dot\\psi=H_L\\psi+f`$, where $`f`$ is a time-independent external drive in a frame rotating at the drive frequency. Thus the steady response is $`\\psi=-H_L^{-1}f`$ whenever all eigenvalues of $`H_L`$ have negative imaginary parts.\n\nLet $`J\\gt 0`$ be an upper bound on the sum of the operator norms of the two hopping matrices. Fix the dimensionless parameters $`0\\lt q\\lt 1`$ and $`0\\lt s\\lt 1-q`$. The admissible arrays satisfy\n\n```math\n\\Vert T_-\\Vert _2+\\Vert T_+\\Vert _2\\le J,\\qquad \\min_{k\\in[0,2\\pi]}\\sigma_{\\min}(H(k))\\ge qJ,\n```\n\nwhere $`\\Vert \\cdot\\Vert _2`$ is the operator norm induced by the Euclidean norm of the mode amplitudes and $`\\sigma_{\\min}`$ is the smallest singular value. The Bloch Hamiltonian has a point gap at zero with winding number\n\n```math\nw=\\frac{1}{2\\pi i}\\int_0^{2\\pi}\\frac{\\partial_k\\det H(k)}{\\det H(k)}\\,dk=1.\n```\n\nThe stability requirement is $`\\mathrm{Im}\\lambda\\le-sJ`$ for every eigenvalue $`\\lambda`$ of $`H_L`$ and every integer $`L\\ge2`$. The coupling matrices are fixed as $`L`$ increases. The mode amplitudes are expressed in a fixed physical orthonormal basis, and the input and output norms refer to this basis.\n\nLet $`P_j:\\mathbb C^{dL}\\to\\mathbb C^d`$ extract the amplitudes in cell $`j`$. Define the maximum amplitude response between opposite ends of the chain, allowing either direction and optimizing over unit-norm input and output mode combinations, by\n\n```math\nG_L=\\max\\left\\lbrace \\Vert P_1H_L^{-1}P_L^\\dagger\\Vert _2,\\ \\Vert P_LH_L^{-1}P_1^\\dagger\\Vert _2\\right\\rbrace .\n```\n\nThe asymptotic spatial amplification exponent, per unit cell, is\n\n```math\n\\alpha(H)=\\liminf_{L\\to\\infty}\\frac{\\log(JG_L)}{L}.\n```\n\nFor each $`d`$, let $`a_d(q,s)`$ be the infimum of $`\\alpha(H)`$ over all admissible arrays with $`d`$ modes per unit cell. The scale $`J`$ can be set to unity by rescaling the Hamiltonian. The single-mode minimum derived below is\n\n```math\na_1(q,s)=\\log\\!\\left(\\frac{1+q+s}{s+\\sqrt{1-q^2-2qs}}\\right).\n```\n\nDetermine whether $`\\inf_{d\\ge1}a_d(q,s)=a_1(q,s)`$ for every allowed pair $`(q,s)`$. This asks whether coupling several internal modes can reduce the minimum directional amplification exponent below the single-mode value. A determination of the sharp bound as a function of $`q`$ and $`s`$ would be a complete quantitative result. An admissible multiband array with $`\\alpha(H)\\lt a_1(q,s)`$ at one specified pair $`(q,s)`$ would disprove the equality.",
+  "best_known": "Topological directional amplification has been established in driven-dissipative cavity arrays [1]. The analysis of multiband non-Hermitian systems has identified boundary singular modes and the relevance of the semi-infinite Toeplitz operator to the response of long open chains [2]. Explicit Green functions for multiband systems have been derived using non-Bloch band theory [4], and Wanjura and Nunnenkamp extended the connection between topology and directional amplification to multiband systems using singular-value decompositions [5]. A November 2026 preprint gives a general criterion for directional amplification using the complexified momentum dependence of the bulk response [3]. These results motivate a quantitative comparison under fixed hopping, bulk singular-value gap and stability constraints. As of 7 December 2026, the literature examined did not establish the extremal comparison above.\n\nFor the formulation above, the following analytical bounds hold:\n\n```math\n\\log(1+q)\\le a_d(q,s)\\le a_1(q,s).\n```\n\nThe lower bound applies to arbitrary finite internal dimension. The exact single-mode minimum and its attaining chain are derived below; adding uncoupled onsite modes with eigenvalue $`-i\\max(q,s)J`$ gives the upper bound for every $`d`$.\n\nFor the lower bound, write $`H(z)=T_-z^{-1}+T_0+T_+z`$. For every $`u\\lt \\log(1+q)`$, the change of $`H(z)`$ from $`H(z/|z|)`$ is bounded in operator norm by $`J(e^u-1)`$ throughout $`e^{-u}\\le|z|\\le e^u`$. Hence the symbol is invertible in this annulus. The half-line Toeplitz operator has a nonzero Fredholm index by the winding condition, so it or its adjoint has a nonzero kernel vector. Extending the kernel vector by zero to the full line produces a source supported on the single adjacent exterior cell. Analyticity of the inverse Laurent symbol in the annulus gives exponential decay of the kernel vector at rate at least $`u`$. The kernel vector can be translated toward the boundary past any initial zero cells so that its first cell is nonzero. Truncation to length $`L`$ produces a residual of order $`e^{-uL}`$ supported at the opposite end of the chain. Applying the finite-chain inverse to this residual yields $`G_L\\ge c_u e^{uL}`$ for a constant $`c_u\\gt 0`$ independent of $`L`$; a kernel of the adjoint gives the transposed response direction. Taking $`u\\uparrow\\log(1+q)`$ establishes the lower bound. The resulting lower bound is uniform in the internal dimension.\n\n**Exact single-mode minimum.** Set $`J=1`$ and write $`A=T_+`$, $`B=T_-`$, $`C=T_0`$, $`a=|A|`$ and $`b=|B|`$ in the scalar case. The winding condition implies $`A\\ne0`$ and both roots $`z_1,z_2`$ of $`Az^2+Cz+B`$ lie in the open unit disk, counting zero roots. Let $`r=|z_1|\\ge t=|z_2|`$, so $`rt=b/a`$. Stability excludes $`r=0`$. The tridiagonal determinant recurrence and cofactor identity give\n\n```math\n\\det H_L=(-A)^L\\sum_{j=0}^L z_1^{L-j}z_2^j,\\qquad |(H_L^{-1})_{1L}|=\\frac{a^{L-1}}{|\\det H_L|}.\n```\n\nIn particular, $`G_L\\ge[a(L+1)r^L]^{-1}`$ and $`\\alpha(H)\\ge-\\log r`$. Evaluating the bulk symbol at $`z=z_1/r`$ gives\n\n```math\nq\\le a(1-r)(1+t)=(a-b)-a(r-t).\n```\n\nThe union of the open-chain spectra is dense in the line segment from $`C-2\\sqrt{AB}`$ to $`C+2\\sqrt{AB}`$. Stability places the whole segment in $`\\mathrm{Im}\\lambda\\le-s`$. Write $`Az_1=ar e^{i(\\phi+\\theta)}`$ and $`Az_2=at e^{i(\\phi-\\theta)}`$ when $`t\\gt 0`$. The segment contains the point $`C+2a\\sqrt{rt}\\,e^{i\\phi}\\cos\\theta`$. Its modulus is at most $`a(r-t)`$, since its real and imaginary components after multiplication by $`e^{-i\\phi}`$ are $`-a(r+t-2\\sqrt{rt})\\cos\\theta`$ and $`-a(r-t)\\sin\\theta`$, respectively, and $`r+t-2\\sqrt{rt}\\le r-t`$. For $`t=0`$ the segment consists of $`C`$, with $`|C|=ar`$. In both cases $`a(r-t)\\ge s`$, and hence $`a-b\\ge q+s`$.\n\nWriting $`u=-\\log r`$ and using $`a+b\\le1`$ yields\n\n```math\nq\\le(a+b)\\sinh u-(a-b)(\\cosh u-1)\\le\\sinh u-(q+s)(\\cosh u-1).\n```\n\nThe rightmost expression is strictly increasing for $`u\\ge0`$ because $`q+s\\lt 1`$. Solving the equality gives the lower bound $`u\\ge a_1(q,s)`$ with the expression in the Statement.\n\nEquality is attained by the scalar chain\n\n```math\nT_+=\\tfrac12(1+q+s),\\qquad T_-=\\tfrac12(1-q-s),\\qquad T_0=-is.\n```\n\nIts Bloch symbol is $`\\cos k+i[(q+s)\\sin k-s]`$, with winding number one. The squared modulus is a concave quadratic function of $`\\sin k`$ whose minimum on $`[-1,1]`$ is $`q^2`$, and all open-chain eigenvalues have imaginary part $`-s`$. The two roots have distinct moduli, with larger modulus $`r_{\\ast}=(s+\\sqrt{1-q^2-2qs})/(1+q+s)`$. The determinant formula then gives $`\\alpha(H)=-\\log r_{\\ast}`$, since $`|T_+|\\gt |T_-|`$. Restoring $`J`$ multiplies the three couplings by $`J`$ and leaves the dimensionless exponent unchanged. Thus the displayed $`a_1(q,s)`$ is the exact scalar minimum. For example, $`a_1(0.5,0.1)=0.5684704336`$. This single-mode result is derived for this proposal.",
+  "field": "condensed_matter",
+  "sub": "other",
+  "also": [],
+  "tags": [],
+  "status": "open",
+  "type": "conjecture",
+  "tier": "research_frontier",
+  "evidence": "E2",
+  "checked": "2026-12-15",
+  "verification": "expert",
+  "sources": [
+    {
+      "url": "https://doi.org/10.1038/s41467-020-16863-9",
+      "title": "Topological framework for directional amplification in driven-dissipative cavity arrays",
+      "role": "background"
+    },
+    {
+      "url": "https://arxiv.org/abs/2405.09728",
+      "title": "Hidden zero modes and topology of multiband non-Hermitian systems",
+      "role": "background"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.23989",
+      "title": "Topological Origin of Directional Amplification in Arbitrary-Dimensional Non-Hermitian Lattices",
+      "role": "background"
+    },
+    {
+      "url": "https://arxiv.org/abs/2304.14438",
+      "title": "Green's functions of multiband non-Hermitian systems",
+      "role": "background"
+    },
+    {
+      "url": "https://arxiv.org/abs/2509.19433",
+      "title": "Unifying framework for non-Hermitian and Hermitian topology in driven-dissipative systems",
+      "role": "background"
+    },
+    {
+      "url": "https://arxiv.org/abs/2004.09529",
+      "title": "Simple formulas of directional amplification from non-Bloch band theory",
+      "role": "background"
+    },
+    {
+      "url": "https://doi.org/10.1103/PhysRevA.107.053515",
+      "title": "Stable directional amplification in one-dimensional non-Hermitian single-band systems",
+      "role": "background"
+    },
+    {
+      "url": "https://arxiv.org/abs/2511.11349",
+      "title": "Wiener-Hopf factorization and non-Hermitian topology for Amoeba formulation in one-dimensional multiband systems",
+      "role": "background"
+    },
+    {
+      "url": "https://arxiv.org/abs/2608.20847",
+      "title": "Non-Hermitian sensing via end-to-end Green's functions",
+      "role": "background"
+    },
+    {
+      "url": "https://arxiv.org/abs/2603.22643",
+      "title": "Pseudospectral phenomena and the origin of the non-Hermitian skin effect",
+      "role": "background"
+    },
+    {
+      "url": "https://arxiv.org/abs/2610.09387",
+      "title": "Distance Structure of Insertion Kernels and Local Port Response in Non-Reciprocal Su--Schrieffer--Heeger Chains",
+      "role": "background"
+    }
+  ],
+  "proposers": [
+    {
+      "name": "Kangqiao Liu",
+      "affiliation": "School of Science, Xihua University",
+      "profile": "https://<REDACTED_ORCID_URL>"
+    }
+  ],
+  "community_issue": 298,
+  "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/298",
+  "community_solutions": [
+    {
+      "issue": 1619,
+      "problem": "PC-90009",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1619",
+      "result": "For $0<q\\le1/2$ and every allowed $s$, $a_2(q,s)>a_3(q,s)=\\inf_d a_d(q,s)=\\log((1+\\sqrt{1+4q/(1-q)})/2)$. We give an explicit separation bound, a fixed three-mode example beating every two-mode choice at $q=1/2,s=1/4$, and a three-mode construction also approaching the capped optimum for $1/2\\le\\beta\\le1-q$.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Xinglang Zhang",
+          "affiliation": "Independent Researcher"
+        },
+        {
+          "name": "Zhiqing Cui",
+          "affiliation": "HKUST"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/DelicateNorman/pc-90009/blob/75ec7d3c63970adbcd22973af5e4346c2920c013/trace/actions.jsonl",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran part of the code and verified 5 of 5 claims. It consulted 11 literature sources. Closest related result: Nilsson (#625, https://github.com/OpenRSI-Foundation/physics-commons/issues/625) established the sharp unrestricted exponent inf_d a_d(q,s) = a_4(q,s) = log((1 + sqrt(1 + 4q/(1-q)))/2) for 0 < q <= 1/2 and backward caps 1/2 <= beta <= 1 - q using four internal modes, without proving that three modes suffice or that two modes are strictly separated from the infimum.",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. This submission builds directly on Titov (#309, a_2 < a_1), Damböck (#391, half-line and radial bounds), Nilsson (#625, two-mode triangular core and four-mode stabilization for 0 < q <= 1/2), and Tang (#652, half-line zero mode without hopping invertibility and strict nonattainment), citing all of them accurately. bounds.py imports python-flint at top level (declared in README.md and the issue), preventing direct execution in environments without python-flint even though its 156 rational margin checks and 624 mutation tests rely only on fractions.Fraction. The supplied trace/actions.jsonl is a redacted partial record of research calls and outputs (transparently disclosed in README.md), rather than a full conversation export."
+        }
+      ],
+      "date": "2026-12-16",
+      "materials": "https://github.com/DelicateNorman/pc-90009/tree/75ec7d3c63970adbcd22973af5e4346c2920c013"
+    },
+    {
+      "issue": 1537,
+      "problem": "PC-90009",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1537",
+      "result": "Read rational hopping scales, channel weights, onsite losses, an orthogonal left mixing matrix, a rational root bracket, a gain claim and piecewise quadratic Lyapunov forms. A spatial similarity and sine transform reduce all open spectra to one energy interval. Check affine Hermitian inequalities by exact Schur complements at each subinterval's endpoints. Evaluate cofactors in the physical basis, isolate the growing channel by its ellipse winding, and compare positive polynomial roots using rational arithmetic. No finite-size extrapolation or discretized momentum checks.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        }
+      ],
+      "grade": "C",
+      "trace": "https://github.com/QingyunQian/OpenProblemHunter/blob/b8d98b487fdb05276533e3731bd6eb61eccd26b0/verifiers/PC-090009/trace.txt",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran the code and verified 5 of 5 claims. It consulted 9 literature sources. Closest related result: Accepted Physics Commons submissions #309 (https://github.com/OpenRSI-Foundation/physics-commons/issues/309, grade A, settling a_2(q,s) <= artanh(q) < a_1(q,s) with the exact same rational exponent 0.590781894552 at q=1/2, s=1/4), #391 (grade B, lower bounds and backward-hopping tradeoff), #625 (https://github.com/OpenRSI-Foundation/physics-commons/issues/625, grade B, sharp inf_d a_d(q,s) = a_4(q,s) for 0 < q <= 1/2), and #652 ...",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. As a physics or mathematics bound on PC-90009, #1537 is NOT new: PC-90009 is already fully settled by #309, #391, #625, and #652, the bundled 3-mode example is a minor perturbation of #309's rational counterexample with the identical dominant channel and exponent (0.590781894552), and every witness accepted by verify.py satisfies alpha(H) > artanh(q). PC-90009 is already completely resolved by accepted submissions #309, #391, #625, and #652; the bundled 3-mode example adds no new bound (same dominant channel, G_2 = 340/67, and alpha = 0.590781894552 as #309), and verify.py's ansatz provably enforces alpha(H) > artanh(q), so it cannot verify the sharp constructions in #625 or #652. In example.json and --self-test, the two-interval Lyapunov certificate [['2/5', P], ['3/4', P]] repeats the exact same matrix P on both subintervals (and single-interval [[1, P]] already passes), so the test suite does not actually exercise a genuinely piecewise-varying certificate P_1 != P_2 where no single P works on [0, 2*sqrt(ab)]."
+        }
+      ],
+      "date": "2026-12-16",
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/b8d98b487fdb05276533e3731bd6eb61eccd26b0/verifiers/PC-090009",
+      "made_with": "GPT-6 via Codex and ChatGPT"
+    },
+    {
+      "issue": 652,
+      "problem": "PC-90009",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/652",
+      "result": "** For $1/2<q<1$ and $0<s<1-q$, I propose that $\\inf_d a_d(q,s)=a_6(q,s)$ equals $-\\log r$ for $1/2<q<q_c$, where $b(r)=1/q-1$ on the algebraic branch specified in Section 4 of the paper, and equals $\\frac{1}{2}\\log\\frac{1+q}{1-q}$ for $q_c\\le q<1$. The transition satisfies $0.6519453632983142<q_c<0.6519453632983143$, and no fixed admissible finite array attains the infimum. Together with [Nilsson #625](https://github.com/OpenRSI-Foundation/physics-commons/issues/625) this covers the full parameter range.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Yi Tang",
+          "affiliation": "Beijing Normal University"
+        }
+      ],
+      "grade": "A",
+      "trace": "https://github.com/abnormalphty/physics-commons-pc-90009/tree/0f3af95aad7139d337a8d4f56238062edca9813c/%2A%2A%20See%20trace/%20in%20the%20materials%20for%20selected%20redacted%20computational%20calls%20and%20outputs.%20This%20is%20a%20partial%20technical%20record.%20The%20chronological%20work%20log%20is%20in%20log.md.",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran the code and verified 5 of 6 claims. It consulted 10 literature sources. Closest related result: Willy Nilsson's Physics Commons submission #625 (https://github.com/OpenRSI-Foundation/physics-commons/issues/625), which proved the sharp unrestricted infimum for 0 < q <= 1/2 (with 4 modes) and improved the upper bound to arsinh(q/[2(1-q)]) for 1/2 < q < 3/5 while explicitly leaving the unrestricted value for q > 1/2 open, alongside Denis Titov",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. Searches of the Physics Commons issue tracker, arXiv (including 1909.11647, 2304.14438, 2405.09728, 2509.19433, 2611.23989), Zenodo, clopen.solutions, and web sources before 2026-12-12T17:16:31Z Partial AI trajectory only: trace/ contains selected redacted tool outputs (four development records, ten reproduction records, exploratory scripts/logs) and a Both the primary proof/certificate (proof/) and the separate four-variable audit (audit/) were developed by the same AI system (OpenAI Codex / GPT-6), so independent"
+        }
+      ],
+      "date": "2026-12-12",
+      "materials": "https://github.com/abnormalphty/physics-commons-pc-90009",
+      "made_with": "GPT-6 via Codex"
+    },
+    {
+      "issue": 625,
+      "problem": "PC-90009",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/625",
+      "result": "** For $0<q\\le1/2$ and $0<s<1-q$ the proposed sharp value of $\\inf_d a_d(q,s)=a_4(q,s)$ is $\\log((1+\\sqrt{1+4q/(1-q)})/2)$. The proof also gives sharpness under backward caps $1/2\\le\\beta\\le1-q$ and improves the upper bound to $\\operatorname{arsinh}(q/[2(1-q)])$ for $1/2<q<3/5$. A coupled two-mode core has triangular shift products and is embedded in a four-mode stable system.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Willy Nilsson",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran the code and verified 5 of 5 claims. It consulted 11 literature sources. Closest related result: The submission is genuinely new beyond the strongest nearby prior results on PC-90009: Damböck (#391, https://github.com/OpenRSI-Foundation/physics-commons/issues/391, Dec 9, 2026), who proved the dimension-independent lower bound -log min(r_1, r_2) and exact sharpness for small backward caps 0 <= beta <= (1-q)/2 while leaving the unrestricted",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. No other PC-90009 solutions exist on OpenRSI-Foundation/physics-commons prior to issue #625 (checked issue search: only #298, #309, #391 precede #625). Broader non-Hermitian literature Partial AI trajectory only: trace/commands.json records only three final verification and checksum steps rather than the derivation session (explicitly disclosed by the Limited numerical script scope: verify.py only tests representative unrestricted cases (beta = 1-q, s = 1/4, t = 1/100) and checks the core inverse and orthogonal block"
+        }
+      ],
+      "date": "2026-12-12",
+      "materials": "https://github.com/WillyNilsson/open-math-agents/tree/0b3c4a6673f3ab64d37325e2b4d854f2299ec1e8/PC90009",
+      "made_with": "an OpenAI model (version not stated) via Codex and ChatGPT"
+    },
+    {
+      "issue": 391,
+      "problem": "PC-90009",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/391",
+      "result": "A half-line zero mode yields an explicit finite-length lower bound for the physical first-from-last inverse block without invertible hopping assumptions. Radial and antipodal root tests give a positive dimension-independent lower bound on the unrestricted exponent and, with the prior upper construction, its sharp leading small-gap and near-unit-gap asymptotics. For every backward hopping cap beta between zero and (1-q)/2, we determine the exact cap-constrained infimum for every allowed stability margin.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Jacob Damböck",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 4 of 4 claims. It consulted 8 literature sources. Closest related result: The closest same-problem comparison is Liu's log(1+q) lower bound and Titov's audited a₂(q,s) ≤ artanh(q) upper bound and counterexample, both in the official PC-90009 record (https://openrsi.foundation/openrsi-physics/data/commons_founding.json). The submission improves the lower bound and matches a prior construction throughout the capped sector.",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. The new quantitative claims appear to be the stronger uniform exponent bound, its resulting near-unit-gap leading behavior, and sharpness over 0 ≤ β ≤ (1−q)/2. The official record already describes th Credit the official problem record's half-line truncation argument and distinguish the already implied leading small-q behavior from the new quantitative improvements. Include the short uniform-in-length stability argument for the two-mode embedding in the submitted proof, and state that the reverse cofactor carries β^(L−1) so the first"
+        }
+      ],
+      "date": "2026-12-09",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-090009/i391",
+      "materials_original": "https://github.com/misterjac/physics-commons-pc90009/tree/131021ff14f0ecd0c52b2ee042b3dd635958a086",
+      "made_with": "GPT-6 via Codex"
+    },
+    {
+      "issue": 309,
+      "problem": "PC-90009",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/309",
+      "result": "The proposed universal equality is false for every 0 < q < 1 and 0 < s < 1 − q. Two modes per cell suffice to give a₂(q,s) ≤ arctanh(q) < a₁(q,s), with fixed finite matrices for each member of a limiting family. At q = 1/2 and s = 1/4 a rational example gives exponent 0.590781894552 versus the single-mode minimum 0.603456102602.",
+      "status": "Audited",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "A",
+      "date": "2026-12-07",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-090009/i309",
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/tree/aa322159de3034f6354176bb27b575005a9bfbfd/pc-90009",
+      "made_with": "GPT-6 via Codex"
+    }
+  ]
+}

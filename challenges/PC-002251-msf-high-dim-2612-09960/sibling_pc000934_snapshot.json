@@ -1,0 +1,70 @@
+{
+  "id": "PC-000934",
+  "no": 934,
+  "title": "Dimension dependence of minimal spanning forest connectivity on Z^d",
+  "summary": "Give the nearest-neighbour edges of Z^d independent, identically distributed continuous random weights, for example Uniform(0,1).",
+  "statement": "Give the nearest-neighbour edges of Z^d independent, identically distributed continuous random weights, for example Uniform(0,1). The free minimal spanning forest (FMSF) keeps an edge e unless e is the heaviest edge of some finite simple cycle. The wired minimal spanning forest (WMSF) also removes e when e is the heaviest edge of some bi-infinite simple path. Equivalently, FMSF and WMSF are the weak limits of minimal spanning trees on growing boxes with free and wired boundary conditions. On Z^d the two forests agree almost surely, because Bernoulli percolation on Z^d has at most one infinite cluster, so one can speak of the minimal spanning forest (MSF) of Z^d. The MSF is a.s. a single tree for d = 1 (trivially) and for d = 2 (Chayes-Chayes-Newman 1985; Alexander-Molchanov 1994). That proof relies on planarity and fails for d >= 3. Newman and Stein (1996) connected this question to the number of ground states of short-range spin glasses. They conjectured that the MSF is a single tree exactly when d < 8 (or d <= 8) and has infinitely many trees in higher dimensions; Jackson and Read (2010) argued for 6 in place of 8. Problem (Lyons-Peres, Question 11.35): determine the set of dimensions d for which the MSF of Z^d is almost surely a single tree. Bai, Gu, and Peres prove in a 2026 preprint that the forest has infinitely many trees almost surely on the nearest-neighbor lattice in dimensions 11 and higher and on sufficiently spread-out lattices in dimensions 7 and higher. For nearest-neighbor dimensions 7 through 10 the result holds if the critical percolation two-point function has the mean-field decay. Without that assumption, both connectivity and the one-or-infinitely-many question remain open on the nearest-neighbor lattice in dimensions 3 through 10. The d = 3 case alone is a narrower Physics Commons entry (PC-000660).",
+  "field": "statistical",
+  "sub": "percolation-and-random-geometry",
+  "also": [
+    "mathematical_physics"
+  ],
+  "tags": [
+    "minimal spanning forest",
+    "invasion percolation",
+    "disordered networks",
+    "upper critical dimension",
+    "hypercubic lattice"
+  ],
+  "type": "numerical_bound",
+  "status": "partially_resolved",
+  "recently_solved": false,
+  "year": 1996,
+  "evidence": "E3",
+  "tier": "research_frontier",
+  "checked": "2026-12-15",
+  "sources": [
+    {
+      "venue": "Probability on Trees and Networks (Cambridge Univ. Press, 2026 online revision)",
+      "year": 2026,
+      "url": "https://rdlyons.pages.iu.edu/prbtree/book_pb.pdf",
+      "role": "posed"
+    },
+    {
+      "title": "The minimal spanning forest is disconnected in high dimensions",
+      "venue": "arXiv preprint",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2612.09960",
+      "role": "progress"
+    },
+    {
+      "title": "Critical Percolation and the Minimal Spanning Tree in Slabs",
+      "venue": "Commun. Pure Appl. Math.",
+      "year": 2017,
+      "url": "https://arxiv.org/abs/1512.09107",
+      "role": "restated as open"
+    },
+    {
+      "title": "AIM/problems/174-three-dimensional-minimal-spanning-forest.md at main · MColbrook/AIM · GitHub",
+      "venue": "AIM Open Applied Problems",
+      "year": 2026,
+      "url": "https://github.com/MColbrook/AIM/blob/main/problems/174-three-dimensional-minimal-spanning-forest.md",
+      "role": "restated as open"
+    }
+  ],
+  "checker": "checker for a scoped milestone",
+  "verification": "lean",
+  "checker_scope": "Is there a finite cutoff with almost-sure connectivity in every positive dimension through the cutoff and almost-sure disconnection in every higher dimension?",
+  "still_open": "Give the nearest-neighbour edges of Z^d independent, identically distributed continuous random weights, for example Uniform(0,1).",
+  "still_open_source": {
+    "url": "https://github.com/MColbrook/AIM/blob/main/problems/174-three-dimensional-minimal-spanning-forest.md",
+    "locator": "Status review"
+  },
+  "settled": [
+    {
+      "text": "Bai, Gu, and Peres prove in a 2026 preprint that the forest has infinitely many trees almost surely on the nearest-neighbor lattice in dimensions 11 and higher and on sufficiently spread-out lattices in dimensions 7 and higher.",
+      "url": "https://arxiv.org/abs/2612.09960",
+      "locator": "Theorems 1.1 and 1.2"
+    }
+  ]
+}

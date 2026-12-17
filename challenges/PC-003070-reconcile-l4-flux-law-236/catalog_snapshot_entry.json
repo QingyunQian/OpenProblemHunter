@@ -1,0 +1,150 @@
+{
+  "id": "PC-003070",
+  "no": 3070,
+  "title": "Thermodynamic variational interpretation of the static discrete L²-Wasserstein distance",
+  "summary": "Can the squared distance be obtained as the optimum of a thermodynamic cost defined from dissipation and kinetic observables of these processes?",
+  "statement": "Let G be a finite connected graph with fixed shortest-path metric d, and let p and q be strictly positive distributions on its vertices. Their static Kantorovich distance satisfies W2(p,q)² = min over couplings pi of p and q of sum over x,y of d(x,y)² pi_xy. Consider continuous-time Markov jump processes with locally detailed-balanced rates on G controlled to transform p to q in a prescribed time tau. Can the squared distance be obtained as the optimum of a thermodynamic cost defined from dissipation and kinetic observables of these processes? Give the cost and admissible controls and prove equality for general endpoints, or establish an obstruction for a specified physically motivated class of costs. The fixed graph metric in this question is independent of the rates varied in the optimization.",
+  "field": "statistical",
+  "sub": "nonequilibrium-and-thermodynamics",
+  "also": [
+    "quantum_physics",
+    "mathematical_physics"
+  ],
+  "tags": [
+    "stochastic thermodynamics",
+    "optimal transport",
+    "discrete Wasserstein distance",
+    "Markov jump processes",
+    "Benamou-Brenier formula",
+    "entropy production"
+  ],
+  "type": "construction",
+  "status": "open",
+  "recently_solved": false,
+  "year": 2023,
+  "evidence": "E1",
+  "tier": "research_frontier",
+  "checked": "2026-12-01",
+  "sources": [
+    {
+      "venue": "Physical Review X",
+      "year": 2023,
+      "url": "https://arxiv.org/abs/2206.02684",
+      "role": "posed"
+    }
+  ],
+  "checker": "checker for a scoped milestone",
+  "verification": "lean",
+  "checker_scope": "Obstruction on the unit-edge three-vertex path for costs that depend only on the joint time distribution of the one-way probability fluxes of freely controlled, locally detailed-balanced jumps.",
+  "settled": [
+    {
+      "text": "On every finite connected unit-edge graph of diameter D, the optimal multiplicative distortion for a degree-one local additive action is exactly D, measured by the ratio of its upper and lower calibration constants. The bound allows dependence on the instantaneous populations. A…",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/490",
+      "locator": "Accepted community solution"
+    },
+    {
+      "text": "We prove that no endpoint-independent cost determined solely by the joint time distribution of one-way probability fluxes has optimized value equal to static W2^2 for every positive endpoint pair on the unit-edge three-vertex path, under freely controlled bounded Borel reversible fluxes. A two-copy…",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/236",
+      "locator": "Accepted community solution"
+    },
+    {
+      "text": "Shows that linear-response thermodynamic distance in slowly driven reversible Markov chains equals an equilibrium-path-restricted dynamical discrete L^2-Wasserstein/resistance cost, without treating finite-time arbitrary-state Kantorovich discrete L^2-Wasserstein distance.",
+      "url": "https://arxiv.org/abs/2601.01273",
+      "locator": ""
+    },
+    {
+      "text": "Unifies fixed-mobility discrete and quantum Maas/Benamou-Brenier Wasserstein-2 gradient flows and contrasts them with scalar-activity W_1 bounds, leaving a static Kantorovich discrete L^2-Wasserstein variational formula open.",
+      "url": "https://arxiv.org/abs/2606.00698",
+      "locator": ""
+    }
+  ],
+  "still_open": "Can the squared distance be obtained as the optimum of a thermodynamic cost defined from dissipation and kinetic observables of these processes?",
+  "community_solutions": [
+    {
+      "issue": 1048,
+      "problem": "PC-3070",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1048",
+      "result": "On every finite connected undirected graph with positive fixed edge lengths, for strictly positive endpoint laws and every fixed positive duration, the infimum of the expected squared trajectory length S of a controlled Markov jump process is the static squared Wasserstein distance, W_2(p,q)^2. The same exact infimum is attained in the variational sense by Var(S) + B_edge^2, where B_edge = sum_e ell_e sqrt(Sigma_e M_e) coth((1/2)sqrt(Sigma_e/M_e)) is built from edge-resolved integrated entropy production and logarithmic-mean mobility (with the continuous zero-force convention). The realizing sequence uses strictly positive finite rates satisfying instantaneous detailed balance, exact endpoint marginals, and no particle labels or history-dependent control.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Kangqiao Liu",
+          "affiliation": "School of Science, Xihua University",
+          "profile": "https://<REDACTED_ORCID_URL>"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/KangqiaoLiu/physics-commons-solutions/tree/f46f7ebf9d3289b14e843a23417c071b4c4ed897/PC-3070/log.md",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran the code and verified 5 of 5 claims. It consulted 7 literature sources. Closest related result: Published: Vu and Saito (arXiv:2206.02684, Thm. 1 / Eqs. (73)-(74)) proved the variational formula W1 = min sqrt(Sigma_tau M_tau) for the static discrete L1-Wasserstein distance and posed the discrete L2-Wasserstein interpretation as open in Sec. VIII(4), while Dechant (arXiv:2110.01141), Leonard (10.1214/15-AOP1012), and Shiraishi (arXiv:2310.12714) treat discrete L1 transport and Sawchuk & Sivak (arXiv:2601.01273, Eq.",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. This submission addresses the complementary affirmative branch of PC-3070 rather than extending the negative obstructions of accepted issues #236 and #490. It properly cites both #236 and #490 and explains why including the trajectory-level kinetic observable Var(S) (which depends on two-time jump correlations) lies outside both previously obstructed cost classes. Only a short redacted narrative work-log excerpt (log.md) is provided rather than a complete raw AI session transcript (transparently disclosed in the issue and log.md). Experts should assess whether the claim label 'full solution' is appropriate given that Eq. (1) is purely kinetic, Eq. (2) relies on a non-time-local trajectory variance Var(S), and tightness requires diverging driving/dissipation (Sigma -> infinity, unbounded rates) with no finite-rate attainment."
+        }
+      ],
+      "date": "2026-12-15",
+      "materials": "https://github.com/KangqiaoLiu/physics-commons-solutions/tree/f46f7ebf9d3289b14e843a23417c071b4c4ed897/PC-3070",
+      "made_with": "GPT-6.3 Astra via ChatGPT"
+    },
+    {
+      "issue": 490,
+      "problem": "PC-3070",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/490",
+      "result": "On every finite connected unit-edge graph of diameter D, the optimal multiplicative distortion for a degree-one local additive action is exactly D, measured by the ratio of its upper and lower calibration constants. The bound allows dependence on the instantaneous populations. A dissipation-and-mobility action attaining it has positive instantaneously reversible rate realizations approaching its infimum. A superlinear homogeneous action cannot dominate any fixed positive multiple of the target for all positive endpoints if it admits any finite-cost nonconstant protocol. An exact formula covers any finite number m of subdivisions. A distance d = mh + r costs (m−r)h² + r(h+1)² after optimizing over the intermediate distributions. Once m reaches D the unnormalized infimum is W₁. For arbitrary positive edge lengths, the sharp factor is max d(x,y)²/δ(x,y), where δ is shortest-path distance computed with squared edge lengths. The proof assumes autonomous costs and controls stable under concatenation and uniform clock changes.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran part of the code and verified 4 of 5 claims. It consulted 8 literature sources. Closest related result: The submission's quantitative all-graph sharp distortion constants (D and Gamma), positive instantaneously reversible smoothed-Beckmann realization, homogeneous degree-k state-dependent obstruction, and exact m-slice formula are new relative to the strongest nearby results: Maas (2011, doi:10.1016/j.jfa.2011.06.009, Remark 2.1) and Lisini (2007,",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. Recent thermodynamic W_2 papers such as Sawchuk & Sivak (2026, arXiv:2601.01273) and Movilla Miangolarra, Sabbagh & Kolchinsky (2026, arXiv:2606.00698) construct dynamical Riemannian Maas-type W_2 In proof.md (Statement), the general axiomatic admissibility clause mentions closure under concatenation and uniform clock rescaling, but the superlinear k>1 proof also The scope statement could more explicitly note that non-homogeneous local additive actions (e.g., combining different homogeneity degrees or introducing a fixed"
+        }
+      ],
+      "date": "2026-12-12",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-003070/i490",
+      "community_reviews": [
+        {
+          "verdict": "gap",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1406",
+          "date": "2026-12-16",
+          "reviewer": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        }
+      ],
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/blob/91d534b810ba72d6d0207ae6409e78a97d2d769b/pc-3070-thermodynamic-distortion/proof.md",
+      "made_with": "an OpenAI model (version not stated) via Codex"
+    },
+    {
+      "issue": 236,
+      "problem": "PC-3070",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/236",
+      "result": "We prove that no endpoint-independent cost determined solely by the joint time distribution of one-way probability fluxes has optimized value equal to static W2^2 for every positive endpoint pair on the unit-edge three-vertex path, under freely controlled bounded Borel reversible fluxes. A two-copy transfer preserves the flux law of every admissible A protocol and gives V(B) <= V(A), while exact static transport values are 3/4 and 1/2. The complete registered theorem no_flux_law_representation passed the original Lean checker at L4.",
+      "status": "Machine-verified",
+      "contributors": [
+        {
+          "name": "Ruogu Li",
+          "affiliation": "DEEPCURVE"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system did not run the code and verified 5 of 5 claims. It consulted 10 literature sources. Closest related result: The obstruction appears distinct from the closest independent quadratic thermodynamic result, Movilla Miangolarra, Sabbagh and Kolchinsky's exact minimum-entropy-production formula for a prescribed state-dependent mobility and its dynamical W2 metric (arXiv:2606.00698v2, Sec. III, Eqs. 41–42).",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. The search found no equivalent earlier result by the issue opening at 2026-12-05 09:28:12 UTC. This is a provisional priority assessment. Morris and Johnson (arXiv:2601.04193v2, Proposition 3 and Theo The submission discloses AI assistance and includes a work log. The intake and pinned materials supply no raw trajectory, so the actual sequence of derivation and source  The pinned README still lists the public check status as unsubmitted. Issue #236 supplies the current status."
+        }
+      ],
+      "date": "2026-12-06",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-003070/i236",
+      "materials_original": "https://github.com/ruoguli/physics-commons-solutions/tree/27350b0dbd0dbbd8b2b5cfe05728e0708c53a9da/problems/PC-3070",
+      "made_with": "an OpenAI model (version not stated) via Codex"
+    }
+  ]
+}

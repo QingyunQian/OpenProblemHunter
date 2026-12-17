@@ -1,0 +1,5 @@
+PC-3070 verification PASSED:
+  Catalog entry: status=open, still_open is unqualified yes/no question
+  Exact primal-dual Kantorovich values: W2^2(pA, qA) = 1/2, W2^2(pB, qB) = 3/4
+  Two-copy positivity margins: half1=[Fraction(1, 4), Fraction(0, 1), Fraction(1, 4)] >= 0, half2=[Fraction(1, 8), Fraction(0, 1), Fraction(3, 8)] >= 0
+  Flux-law transfer yields V(B) <= V(A), contradicting W2^2(B) = 3/4 > 1/2 = W2^2(A).
