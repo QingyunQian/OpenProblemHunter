@@ -1,15 +1,5 @@
-# Proposal: Exact Tensorization of the Qudit Depolarizing Logarithmic Sobolev Constant
+# Non-tracial depolarizing 2-LSI tensorization in dimension at least three
 
-Lightweight calibration and verification package accompanying the Physics Commons problem proposal on exact tensorization of the 2-logarithmic-Sobolev constant for $d$-dimensional generalized depolarizing quantum Markov semigroups ($d \ge 3$).
+Run python3 verify.py with NumPy and SciPy. Single-site tests include known tracial examples. Fang (arXiv:2610.00187, Appendix A) settles all tracial tensor powers. The two-site tests use non-tracial spectra (0.15,0.35,0.50) and (0.1,0.2,0.3,0.4). They check equality on product extremizers, invariance under a complex change of basis for a classically correlated input, and the Dong et al. bound on random positive operators and entangled perturbations. Invalid inputs and the tracial case are rejected by the witness screen.
 
-## Contents
-
-- `verify.py` — Standalone Python 3 verification and calibration script (`numpy`, `scipy`). Verifies the exact Beigi–Datta–Rouzé single-site constant $\alpha_2(\mathcal{L}_\sigma)$ across $d = 2, 3, 4$ (both tracial and non-tracial $\sigma$) to $\sim 10^{-16}$, calibrates multi-site evaluations on $n = 2$ qudits against Dong et al.'s $\frac{2}{3\ln 2}\alpha_2$ bound, and provides a counterexample witness checker `check_tensorization_witness(sigma, n, X)`.
-- `verification_output.txt` — Exact verbatim output of running `python3 verify.py`.
-- `trace/session_trajectory_redacted.jsonl` — Redacted AI session trajectory.
-
-## Reproduction
-
-```bash
-python3 verify.py
-```
+The numerical tolerances exclude very nearly tracial or scalar cases. A candidate violation needs an independent rigorous error bound. The printed output is in verification_output.txt.

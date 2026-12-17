@@ -10,9 +10,9 @@ Checks:
      d = 2, 3, 4 (both tracial sigma = I_d/d and non-tracial full-rank sigma).
   2. Multi-site (n = 2) tensorized generator L^(2) = L (x) I + I (x) L:
      evaluates E_{2,L^(2)}(X) / Ent_{2,sigma^(x)2}(X) on product, classical
-     correlated, and entangled two-qudit states (d = 2, 3), comparing against
+     correlated, and entangled perturbations (non-tracial d = 3, 4), comparing against
      alpha_2(L_sigma) and the proven Dong et al. (2026) bound (2/(3 ln 2)) * alpha_2.
-  3. Provides reusable counterexample checker check_tensorization_witness(sigma, n, X).
+  3. Provides a numerical screen, not a proof of a violation, via check_tensorization_witness(sigma, n, X).
 """
 
 import numpy as np
@@ -101,9 +101,24 @@ def lsi_ratio(sigma_single: np.ndarray, n: int, X: np.ndarray) -> tuple[float, f
 
 
 def check_tensorization_witness(sigma_single: np.ndarray, n: int, X: np.ndarray) -> dict:
-    """Check whether X > 0 violates exact tensorization alpha_2(L^(n)) = alpha_2(L)."""
-    evals = np.linalg.eigvalsh(0.5 * (X + X.conj().T))
-    assert evals[0] > 0, "Witness X must be strictly positive definite."
+    """Numerical screen only. A strict inequality requires rigorous enclosures."""
+    sigma_single = np.asarray(sigma_single, dtype=complex)
+    X = np.asarray(X, dtype=complex)
+    if type(n) is not int or n < 2 or sigma_single.ndim != 2:
+        raise ValueError("Need at least two sites and a matrix sigma.")
+    d = len(sigma_single)
+    if d < 3 or sigma_single.shape != (d,d) or X.shape != (d**n,d**n):
+        raise ValueError("Wrong dimensions for the non-tracial problem.")
+    for A in (sigma_single, X):
+        if not np.isfinite(A).all() or not np.allclose(A,A.conj().T,atol=1e-12,rtol=0):
+            raise ValueError("Need finite Hermitian matrices.")
+        if np.linalg.eigvalsh(A)[0] <= 0:
+            raise ValueError("Need strictly positive matrices.")
+    if abs(sigma_single.trace()-1)>1e-12 or np.linalg.norm(sigma_single-np.eye(d)/d)<1e-12:
+        raise ValueError("Need non-tracial density matrix.")
+    X = X / np.linalg.norm(X)
+    if np.linalg.norm(X-np.eye(len(X))*X.trace()/len(X)) < 1e-6:
+        raise ValueError("Too close to scalar for this floating-point screen.")
     a2_single = alpha2_exact_single_site(sigma_single)
     e2, ent2, ratio = lsi_ratio(sigma_single, n, X)
     return {
@@ -112,7 +127,7 @@ def check_tensorization_witness(sigma_single: np.ndarray, n: int, X: np.ndarray)
         "E2": e2,
         "Ent2": ent2,
         "ratio": ratio,
-        "violates_exact_tensorization": ratio < a2_single - 1e-10,
+        "possible_violation_requires_certification": ratio < a2_single - 1e-10,
     }
 
 
@@ -156,13 +171,28 @@ def main():
         print(f"  {label:36s}: exact={exact:.10f}, min_diag={best:.10f}, diff={diff:.2e}: PASS")
         assert diff < 1e-7
 
-    # Check 2: Two-site (n = 2) calibration for d = 2 (known exact) and d = 3 (first open case)
-    print("\n[Check 2] Two-site (n = 2) calibration on product and entangled states")
+    # Fang, Cor. A.2 settles the tracial case for every d,n.
+    print("\n[Check 2] Two non-tracial full-rank spectra, n=2")
     rng = np.random.default_rng(20261217)
-    for d in (2, 3):
-        sigma = np.eye(d, dtype=complex) / d
+    for spectrum in ([0.15,0.35,0.50],[0.1,0.2,0.3,0.4]):
+        d = len(spectrum)
+        sigma = np.diag(spectrum)
         a2 = alpha2_exact_single_site(sigma)
         dong_lb = (2.0 / (3.0 * np.log(2.0))) * a2
+        Y = np.eye(d)
+        Y[0,0] = (1-spectrum[0])/spectrum[0]
+        for X in (np.kron(Y,np.eye(d)),np.kron(np.eye(d),Y),np.kron(Y,Y)):
+            assert abs(check_tensorization_witness(sigma,2,X)["ratio"]-a2)<1e-12
+        # A correlated classical operator, checked after a complex basis change too.
+        C = 1.0 + np.eye(d)
+        F = np.fft.fft(np.eye(d))/np.sqrt(d)
+        FF = np.kron(F,F)
+        Xc = np.diag(C.ravel())
+        r = check_tensorization_witness(sigma,2,Xc)["ratio"]
+        assert r >= dong_lb-1e-12
+        rot = check_tensorization_witness(F@sigma@F.conj().T,2,FF@Xc@FF.conj().T)
+        assert abs(r-rot["ratio"])<1e-12
+        print(f"  spectrum={spectrum}, product equality and complex covariance PASS")
         min_r = np.inf
         # Test random full-rank positive operators + near-pure entangled perturbations
         for _ in range(40):
@@ -181,6 +211,13 @@ def main():
         print(f"  d={d}, n=2: exact_single={a2:.6f}, Dong26_LB={dong_lb:.6f}, sample_min_ratio={min_r:.6f}: PASS")
         assert min_r >= dong_lb - 1e-9
 
+    for bad in [np.eye(3)/3, np.diag([0.0,0.3,0.7]),np.diag([0.2,0.3,0.6])]:
+        try:
+            check_tensorization_witness(bad,2,np.diag(np.arange(1,10)))
+        except ValueError:
+            continue
+        raise AssertionError("invalid or out-of-scope state accepted")
+    print("  negative controls PASS")
     print("\nALL 2 CALIBRATION SUITES PASSED (0 FAILURES)")
 
 

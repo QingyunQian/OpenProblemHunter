@@ -4,12 +4,15 @@ CALIBRATION & VERIFIER: Qudit Depolarizing Log-Sobolev Tensorization
 
 [Check 1] Single-site exact alpha_2(L_sigma) saturation (Beigi-Datta-Rouze Thm. 25)
   d=2 tracial                         : exact=0.5000000000, min_diag=0.5000000212, diff=2.12e-08: PASS
-  d=3 tracial                         : exact=0.4808983470, min_diag=0.4808983470, diff=9.44e-16: PASS
-  d=4 tracial                         : exact=0.4551196133, min_diag=0.4551196133, diff=5.55e-16: PASS
+  d=3 tracial                         : exact=0.4808983470, min_diag=0.4808983470, diff=1.05e-15: PASS
+  d=4 tracial                         : exact=0.4551196133, min_diag=0.4551196133, diff=6.11e-16: PASS
   d=3 non-tracial (0.15, 0.35, 0.50)  : exact=0.4035510055, min_diag=0.4035510055, diff=3.33e-16: PASS
 
-[Check 2] Two-site (n = 2) calibration on product and entangled states
-  d=2, n=2: exact_single=0.500000, Dong26_LB=0.480898, sample_min_ratio=0.735204: PASS
-  d=3, n=2: exact_single=0.480898, Dong26_LB=0.462526, sample_min_ratio=0.750697: PASS
+[Check 2] Two non-tracial full-rank spectra, n=2
+  spectrum=[0.15, 0.35, 0.5], product equality and complex covariance PASS
+  d=3, n=2: exact_single=0.403551, Dong26_LB=0.388134, sample_min_ratio=0.764247: PASS
+  spectrum=[0.1, 0.2, 0.3, 0.4], product equality and complex covariance PASS
+  d=4, n=2: exact_single=0.364096, Dong26_LB=0.350186, sample_min_ratio=0.666948: PASS
+  negative controls PASS
 
 ALL 2 CALIBRATION SUITES PASSED (0 FAILURES)

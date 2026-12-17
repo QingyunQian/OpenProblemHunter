@@ -13,3 +13,7 @@ Lightweight calibration and verification package accompanying the Physics Common
 ```bash
 python3 verify.py
 ```
+
+## Representation independence
+
+For an isometric change of Kraus list W, the switched Kraus list changes by the isometry W tensor W. Padding with zero operators and using a common minimal list covers all representations. This proves channel invariance. The script checks a rectangular complex example. See Chiribella et al., Sec. II, arXiv:1810.10457, Wu et al., Fig. 2, Phys. Rev. A 111, 012605 (2025), and Horodecki, Shor and Ruskai, Theorem 4, quant-ph/0302031. The numerical tests are calibrations only.

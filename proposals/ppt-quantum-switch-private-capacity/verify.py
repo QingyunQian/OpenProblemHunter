@@ -5,12 +5,12 @@ Quantum SWITCH of an Entanglement-Breaking Channel with Positive Private Capacit
 (Chiribella et al. NJP 2021 arXiv:1810.10457; Wu et al. arXiv:2407.02726).
 
 Checks:
-  1. Exact verifier for S_{E,+}(rho) = sum_{i,j} V_{ij} rho V_{ij}^dag where
+  1. Numerical calibration for S_{E,+}(rho) = sum_{i,j} V_{ij} rho V_{ij}^dag where
      V_{ij} = (K_i K_j (x) |0>_C + K_j K_i (x) |1>_C) / sqrt(2):
      checks CPTP, Choi state J(S_{E,+}) across R : BC, PPT across R : BC,
      and coherent information I_c(R > BC) (a lower bound on private capacity P).
   2. Calibration of the d = 2 impossibility proof: transforms control to |+/->
-     basis, certifying identically zero off-diagonal control blocks, so PPT
+     basis, testing cancellation of off-diagonal control blocks, so PPT
      across R : BC implies each 2x2 target block is PPT -> separable (Horodecki
      1996) -> S_{E,+} is entanglement-breaking -> P = 0.
   3. Calibration on qubit Pauli / BB84 channels (Wu et al. arXiv:2407.02726):
@@ -19,7 +19,7 @@ Checks:
      state is strictly NPT across R : BC (as required by d = 2 impossibility).
   4. Calibration on d = 2 completely depolarizing (entanglement-breaking)
      channel: confirms S_{E,+} is PPT across R : BC (indeed entanglement-breaking)
-     and has zero coherent information.
+     and has nonpositive coherent information for the tested input.
 """
 
 import numpy as np
@@ -127,6 +127,14 @@ def main():
         if res["is_ppt"]:
             assert res["coherent_info"] <= 1e-12
         print(f"  Trial {trial+1} (random d=2 EB): offdiag={res['pm_offdiag_norm']:.2e}, min_PT={res['min_pt_eig']:+.4f}, I_c={res['coherent_info']:+.4f}: PASS")
+
+    # A genuinely different representation, allowing more Kraus operators.
+    W = np.fft.fft(np.eye(7))[:,:4] / np.sqrt(7)
+    mixed = [sum(u*K for u,K in zip(row,kraus)) for row in W]
+    error = np.linalg.norm(choi_state(build_switch_kraus(kraus)) -
+                           choi_state(build_switch_kraus(mixed)))
+    assert error < 1e-12
+    print(f"  Kraus invariance under a 7-by-4 complex isometry: error={error:.2e} PASS")
 
     # Check 2: Completely depolarizing qubit channel (entanglement-breaking) -> PPT & I_c <= 0
     print("\n[Check 2] Completely depolarizing qubit channel (EB): SWITCH is PPT with I_c <= 0")
