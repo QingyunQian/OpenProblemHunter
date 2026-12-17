@@ -1,0 +1,15 @@
+[PASS] 1. Catalog snapshot assertions:
+       status='open', checker='checker for a scoped milestone', verification='lean'
+       PC-238 statement already notes permanent anticoncentration is established (citing 2607.20329).
+       #634 received L4/level A/score 1 (Machine-verified) for 2010 Lemma 56, manually downgraded to Grade C.
+[PASS] 2. Exact verification of Aaronson-Arkhipov (2010) Lemma 56 == `ginibre_permanent_fourth_moment`:
+       Single-entry Gaussian moments: Var(Re Z) = 1/2, E[|Z|²] = 1, E[|Z|⁴] = 2.
+       Brute-force (n!)⁴ Wick contraction verified for n = 1, 2, 3: E[|Per(X)|⁴] = (n+1)(n!)².
+       Cycle-sum identity (1/n!) Σ_{π∈S_n} 2^{cyc(π)} = n+1 verified directly for n=1..4 and via rising factorial for n=1..50.
+[PASS] 3. Publication timeline & scoring mismatch summary:
+       Aaronson-Arkhipov Lemma 56 (arXiv:1011.3245, Nov 2010) predates freeze (2026) by 16 years.
+       Generalized to all 2t-th moments by Nezami (arXiv:2104.06423, Apr 2021);
+       superseded by full PACC proof in Koehler-Leung (arXiv:2607.20329, Jul 2026, cited on PC-238).
+       Awarding L4 / level A / score 1 to a 16-year-old published lemma forces manual Grade-C override.
+
+ALL PC-238 VERIFICATION CHECKS PASSED.

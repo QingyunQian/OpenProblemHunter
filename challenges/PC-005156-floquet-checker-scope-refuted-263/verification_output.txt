@@ -1,0 +1,16 @@
+=== PC-005156 Independent First-Principles Verification ===
+1. Testing resonant cat-state drive at x = N J T = 3.455752 (> pi), delta = 0.001:
+   N=2: b_max=1.58972 (< 2.35619), min_gap=7.570e-02, min_branch L_0(A)=1.55187 >= 1.55187 => L_0(K)/J >= 0.8981
+   N=3: b_max=1.06840 (< 1.57080), min_gap=2.544e-02, min_branch L_0(A)=2.11135 >= 2.07320 => L_0(K)/J >= 1.8329
+   N=4: b_max=0.80578 (< 1.17810), min_gap=9.593e-03, min_branch L_0(A)=2.36938 >= 2.33581 => L_0(K)/J >= 2.7425
+   N=5: b_max=0.64720 (< 0.94248), min_gap=3.852e-03, min_branch L_0(A)=2.52329 >= 2.49440 => L_0(K)/J >= 3.6509
+
+2. Divergent lower bound L_0(K)/J for representative sublinear thresholds f(N) = o(N):
+   f(N) = log(N)      -> N=100: >=14.25, N=1000: >=21.67, N=10000: >=28.93  (diverges -> no uniform C > 0!)
+   f(N) = sqrt(N)     -> N=100: >=30.94, N=1000: >=99.20, N=10000: >=314.11  (diverges -> no uniform C > 0!)
+   f(N) = N / log(N)  -> N=100: >=67.20, N=1000: >=454.11, N=10000: >=3410.43  (diverges -> no uniform C > 0!)
+
+3. Sharp threshold consistency check:
+   Verified omega_crit = J N / pi <=> N J T = pi <=> Omega_crit = 2 N J (exact spectral diameter cap).
+   => PC-005156's one-sided affirmative checker_scope is mathematically FALSE.
+ALL ASSERTIONS PASSED.

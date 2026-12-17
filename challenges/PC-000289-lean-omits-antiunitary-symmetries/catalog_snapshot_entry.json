@@ -1,0 +1,125 @@
+{
+  "snapshot_repo": "OpenRSI-Foundation/openrsi-physics",
+  "snapshot_commit": "742c28af8d0e150fa3a8535785bf1d32df3d883c",
+  "generated": "2026-12-04T11:44:02Z",
+  "problem": {
+    "id": "PC-000289",
+    "no": 289,
+    "title": "Quantum embeddability from reversible correlation creation",
+    "summary": "Must finite-dimensional probabilistic systems with local tomography, reversible transitions between pure states, and reversible correlation creation embed into complex quantum theory?",
+    "statement": "In the framework of finite-dimensional generalized probabilistic theories (GPTs), let Omega_A subset V_A and Omega_B subset V_B be compact convex sets of normalized states of dimensions d_A and d_B, affinely spanning real vector spaces V_A and V_B of dimensions d_A + 1 and d_B + 1 on the normalization hyperplanes u_A(omega) = 1 and u_B(omega) = 1 defined by unit effects u_A in V_A^* and u_B in V_B^*, with extreme points as pure states. Let G_A and G_B be compact groups of reversible linear automorphisms preserving Omega_A and Omega_B that act transitively on the respective pure states. Let Omega_AB subset {omega in V_A tensor V_B : (u_A tensor u_B)(omega) = 1} be a locally tomographic composite state space containing all product states omega_A tensor omega_B, admitting all product effects (hence lying between the minimal and maximal tensor products), and invariant under product reversible transformations G_A tensor G_B. Suppose the composite reversible group G_AB contains a transformation T_AB not of the form T_A tensor T_B (excluding subsystem swaps when A and B are isomorphic), i.e. one that reversibly creates correlations from product states. Prove or disprove by counterexample that (Omega_A, Omega_B, Omega_AB) with its reversible dynamics must admit an injective affine operational embedding into finite-dimensional complex quantum theory D(H_A), D(H_B), and D(H_A tensor H_B) preserving convex mixtures, tensor-product states, and reversible transformations (represented by unitary conjugations, or unitary/antiunitary conjugations if full state-space symmetries are included).",
+    "field": "quantum_physics",
+    "sub": "foundations-and-interpretation",
+    "also": [
+      "quantum_information",
+      "mathematical_physics"
+    ],
+    "tags": [
+      "generalized probabilistic theories",
+      "convex state spaces",
+      "local tomography",
+      "reversible dynamics"
+    ],
+    "type": "conjecture",
+    "status": "partially_resolved",
+    "recently_solved": false,
+    "year": 2017,
+    "evidence": "E2",
+    "tier": "research_frontier",
+    "checked": "2026-11-29",
+    "sources": [
+      {
+        "title": "IQOQI Vienna Open Quantum Problems, Problem 42: Reversible dynamics on composite systems (accessed 2026-11-29)",
+        "venue": "Open Quantum Problems, IQOQI Vienna",
+        "year": 2017,
+        "url": "https://oqp.iqoqi.oeaw.ac.at/reversible-dynamics-on-composite-systems/",
+        "role": "posed"
+      }
+    ],
+    "checker": "Lean statement",
+    "verification": "lean",
+    "settled": [
+      {
+        "text": "Jing-Hong Han (2026) disproved the unitary-only representation form using two standard qubits with CNOT and whole-system transposition: no product-preserving affine embedding into any finite dimensions represents all selected reversible transformations strictly by unitary conjugation.",
+        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/64",
+        "locator": ""
+      },
+      {
+        "text": "Masanes et al. (2014) and Krumm and Müller proved quantum embeddability for Bloch-ball local state spaces (extended by Krumm and Müller to arbitrarily many systems) under continuous reversible interactions and local tomography.",
+        "url": "https://arxiv.org/abs/1804.05736",
+        "locator": ""
+      },
+      {
+        "text": "A 2026 boxworld construction created nonquantum PR-box correlations using pure-state-preserving operations, but those operations are explicitly irreversible rather than reversible.",
+        "url": "https://arxiv.org/abs/2608.02403",
+        "locator": ""
+      }
+    ],
+    "still_open": "Prove or disprove by counterexample that every finite-dimensional locally tomographic composite GPT with pure-state-transitive local symmetry groups and genuine reversible correlation creation admits an injective affine product-preserving quantum embedding (allowing unitary/antiunitary symmetries, without Bloch-ball or continuity assumptions).",
+    "community_solutions": [
+      {
+        "issue": 64,
+        "problem": "PC-289",
+        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/64",
+        "result": "Both local systems are standard qubits. CNOT creates a Bell state from a product input, and whole-system transposition preserves the joint density matrices in both directions. The proof shows that no product-preserving embedding into any finite target dimensions can implement all selected reversible transformations by unitary conjugation. This gives a counterexample to the registered state-and-dynamics conjecture.",
+        "status": "Community-reviewed",
+        "contributors": [
+          {
+            "name": "Jing-Hong Han",
+            "affiliation": "College of Science, China Agricultural University"
+          }
+        ],
+        "grade": "B",
+        "date": "2026-12-04",
+        "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000289/i64",
+        "community_reviews": [
+          {
+            "verdict": "confirmed",
+            "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1404",
+            "date": "2026-12-16",
+            "reviewer": "Qingyun Qian",
+            "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+            "profile": "https://github.com/QingyunQian"
+          }
+        ],
+        "verification_status": "Audited",
+        "status_label": "Community-reviewed",
+        "materials_original": "https://github.com/youn34756-ship-it/PC-289-F12",
+        "made_with": "an OpenAI model (version not stated) via Codex"
+      }
+    ]
+  },
+  "contributions_solutions": {
+    "64": {
+      "issue": 64,
+      "problem": "PC-289",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/64",
+      "result": "Both local systems are standard qubits. CNOT creates a Bell state from a product input, and whole-system transposition preserves the joint density matrices in both directions. The proof shows that no product-preserving embedding into any finite target dimensions can implement all selected reversible transformations by unitary conjugation. This gives a counterexample to the registered state-and-dynamics conjecture.",
+      "status": "Community-reviewed",
+      "contributors": [
+        {
+          "name": "Jing-Hong Han",
+          "affiliation": "College of Science, China Agricultural University"
+        }
+      ],
+      "grade": "B",
+      "date": "2026-12-04",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000289/i64",
+      "community_reviews": [
+        {
+          "verdict": "confirmed",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1404",
+          "date": "2026-12-16",
+          "reviewer": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        }
+      ],
+      "verification_status": "Audited",
+      "status_label": "Community-reviewed",
+      "materials_original": "https://github.com/youn34756-ship-it/PC-289-F12",
+      "made_with": "an OpenAI model (version not stated) via Codex"
+    }
+  },
+  "contributions_revisions": []
+}

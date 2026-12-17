@@ -1,0 +1,16 @@
+[PASS] 1. Catalog snapshot assertions:
+       checker='Lean statement', status='partially_resolved'
+       statement explicitly allows 'unitary/antiunitary conjugations'
+       still_open explicitly specifies 'allowing unitary/antiunitary symmetries'
+       accepted #64 (Community-reviewed/B) refuted unitary-only Lean statement
+[PASS] 2. Exact symbolic Pauli & ordered-triple-trace identities:
+       V = CNOT(H ⊗ I) is unitary; reduced purity of V|00> is 1/2 < 1 (entangled)
+       V^† (XX, YY, ZZ) V = (ZI, -ZZ, IZ);  T(XI, YI, ZI) = (XI, -YI, ZI)
+       Standard 2-qubit values: Tr(XYZ) = 2*I, Tr(XX·YY·ZZ) = -4, -Tr(Z²I)Tr(IZ²) = -4
+[PASS] 3. Spectral positivity & arbitrary-dimension contradiction check:
+       Tested 600 PSD pairs (half singular S) in dims 2..8:
+       min(Tr(D²S) - Σ|λᵢ|³) = 1.756e-02 >= 0, min(Tr(D²S)/Σ|λᵢ|³) = 1.092939 >= 1
+       Unitary-only intertwining forces 0 = Tr(c(XX)c(YY)c(ZZ)) = -Tr(a(Z)²a(I))Tr(b(I)b(Z)²) < 0
+       Allowing antiunitary conjugations (as stated in PC-289) restores exact identity embedding.
+
+ALL PC-289 VERIFICATION CHECKS PASSED.

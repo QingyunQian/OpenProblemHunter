@@ -1,0 +1,29 @@
+=== PC-004582 Independent First-Principles Verification ===
+1. Generic Haar-Lebesgue dual-unitary draws (confirming #496 theorem):
+   [d=2,x=1 draw 1  ] H_1[1] (dim= 16): max_pairing_err=6.30e-16, n_periph= 2 (x+1=2), |lambda_{x+2}|=0.964667
+   [d=2,x=1 draw 1  ] V_1[1] (dim= 16): max_pairing_err=5.39e-16, n_periph= 2 (x+1=2), |lambda_{x+2}|=0.968535
+   [d=2,x=1 draw 2  ] H_1[1] (dim= 16): max_pairing_err=1.35e-15, n_periph= 2 (x+1=2), |lambda_{x+2}|=0.805045
+   [d=2,x=1 draw 2  ] V_1[1] (dim= 16): max_pairing_err=1.34e-15, n_periph= 2 (x+1=2), |lambda_{x+2}|=0.784019
+   [d=2,x=1 draw 3  ] H_1[1] (dim= 16): max_pairing_err=9.25e-16, n_periph= 2 (x+1=2), |lambda_{x+2}|=0.957664
+   [d=2,x=1 draw 3  ] V_1[1] (dim= 16): max_pairing_err=1.06e-15, n_periph= 2 (x+1=2), |lambda_{x+2}|=0.959214
+   [d=2,x=2 draw 1  ] H_2[1] (dim=256): max_pairing_err=1.12e-15, n_periph= 3 (x+1=3), |lambda_{x+2}|=0.958383
+   [d=2,x=2 draw 1  ] V_2[1] (dim=256): max_pairing_err=1.33e-15, n_periph= 3 (x+1=3), |lambda_{x+2}|=0.930426
+   [d=2,x=2 draw 2  ] H_2[1] (dim=256): max_pairing_err=1.54e-15, n_periph= 3 (x+1=3), |lambda_{x+2}|=0.979369
+   [d=2,x=2 draw 2  ] V_2[1] (dim=256): max_pairing_err=1.77e-15, n_periph= 3 (x+1=3), |lambda_{x+2}|=0.951703
+   [d=3,x=1 draw 1  ] H_1[1] (dim= 81): max_pairing_err=7.31e-16, n_periph= 2 (x+1=2), |lambda_{x+2}|=0.621375
+   [d=3,x=1 draw 1  ] V_1[1] (dim= 81): max_pairing_err=7.22e-16, n_periph= 2 (x+1=2), |lambda_{x+2}|=0.663507
+   [d=3,x=1 draw 2  ] H_1[1] (dim= 81): max_pairing_err=8.11e-16, n_periph= 2 (x+1=2), |lambda_{x+2}|=0.882336
+   [d=3,x=1 draw 2  ] V_1[1] (dim= 81): max_pairing_err=1.12e-15, n_periph= 2 (x+1=2), |lambda_{x+2}|=0.871083
+
+2. Measure-zero non-generic SWAP gate (J = 0, u_j = I, confirming a.e. necessity):
+   [d=2,x=1 SWAP    ] H_1[1] (dim= 16): max_pairing_err=0.00e+00, n_periph=16 (x+1=2), |lambda_{x+2}|=1.000000
+   [d=2,x=1 SWAP    ] V_1[1] (dim= 16): max_pairing_err=0.00e+00, n_periph=16 (x+1=2), |lambda_{x+2}|=1.000000
+
+3. Checker-timeout discrepancy check (#496):
+   Documented task comparator timeout:    120.0 s
+   #496 local run at 120 s budget:        TIMEOUT at 123.70 s (valid: false)
+   #496 local run at 240 s budget:        PASSED  in 195.94 s (level A, L4, score 1)
+   Official Physics Commons bot runner:   PASSED  in 401.0 s (level A, L4, score 1)
+   => PC-004582 is already completely resolved by Machine-verified Grade A #496,
+      and its documented 120 s comparator timeout is incompatible with the accepted proof.
+ALL ASSERTIONS PASSED.

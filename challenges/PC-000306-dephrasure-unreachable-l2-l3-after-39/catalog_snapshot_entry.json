@@ -1,0 +1,166 @@
+{
+  "snapshot_repo": "OpenRSI-Foundation/openrsi-physics",
+  "snapshot_commit": "742c28af8d0e150fa3a8535785bf1d32df3d883c",
+  "generated": "2026-12-04T11:44:02Z",
+  "problem": {
+    "id": "PC-000306",
+    "no": 306,
+    "title": "Positivity threshold of the dephrasure channel",
+    "summary": "When an unerased qubit suffers phase flips with fixed probability below half, what largest heralded erasure probability permits positive quantum capacity?",
+    "statement": "A dephrasure channel acts on one qubit. It outputs an orthogonal erasure flag with probability q. Otherwise, it applies the phase flip Z with probability p and leaves the qubit unchanged with probability 1−p. Fix 0<p<1/2 and consider many independent uses, allowing joint encodings and decodings without assistance. Determine the largest erasure probability up to which qubits can be transmitted at a positive asymptotic rate with vanishing error. In particular, determine where the quantum capacity is positive in the gap g(p)≤q<k(p), where g(p)=(1−2p)²/[1+(1−2p)²] is the weighted repetition-code threshold and k(p)=(1−2p)/[2(1−p)] is the onset of antidegradability, which forces zero capacity.",
+    "field": "quantum_information",
+    "sub": "channels-and-communication",
+    "also": [
+      "mathematical_physics"
+    ],
+    "tags": [
+      "dephrasure channel",
+      "coherent information",
+      "quantum codes",
+      "capacity bounds"
+    ],
+    "type": "numerical_bound",
+    "status": "open",
+    "recently_solved": false,
+    "year": 2018,
+    "evidence": "E2",
+    "tier": "research_frontier",
+    "checked": "2026-11-29",
+    "sources": [
+      {
+        "title": "Improving quantum communication rates with permutation-invariant codes",
+        "venue": "arXiv",
+        "year": 2025,
+        "url": "https://arxiv.org:443/html/2508.09978v1",
+        "role": "posed"
+      },
+      {
+        "venue": "New Journal of Physics",
+        "year": 2018,
+        "url": "https://arxiv.org:443/pdf/1806.08781",
+        "role": "posed"
+      },
+      {
+        "title": "Improving quantum communication rates with permutation-invariant codes",
+        "venue": "arXiv",
+        "year": 2025,
+        "url": "https://arxiv.org:443/html/2508.09978v1",
+        "role": "progress"
+      },
+      {
+        "venue": "arXiv",
+        "year": 2020,
+        "url": "https://arxiv.org:443/pdf/2003.00583",
+        "role": "progress"
+      }
+    ],
+    "checker": "certified numerics",
+    "verification": "checker",
+    "settled": [
+      {
+        "text": "We prove that for every $0 < p < 1/2$, the unassisted asymptotic quantum capacity of the qubit dephrasure channel $\\mathcal{N}_{p,q}$ satisfies $Q(\\mathcal{N}_{p,q}) > 0 \\iff q < g(p) = (1-2p)^2 / [1 + (1-2p)^2]$. At $q = g(p)$ and throughout the previously open interval $g(p) \\le q < k(p) =…",
+        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/39",
+        "locator": "Accepted community solution"
+      },
+      {
+        "text": "For an arbitrary finite number of dephrasure-channel uses, every mixed computational-basis diagonal input has strictly negative coherent information at or above the weighted-repetition threshold g(p). The only diagonal equality cases are pure basis words. The proof permits arbitrary classical…",
+        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/30",
+        "locator": "Accepted community solution"
+      },
+      {
+        "text": "Studies positive single-letter coherent information and extends numerical evidence for two-use superadditivity of the dephrasure channel.",
+        "url": "https://arxiv.org/abs/2003.00583",
+        "locator": ""
+      },
+      {
+        "text": "Sec. 5.2 reports improved mid-noise achievable rates for some code choices and observes that they do not seem to raise the known dephrasure threshold.",
+        "url": "https://arxiv.org/abs/2508.09978",
+        "locator": "Sec. 5.2, Dephrasure channel"
+      }
+    ],
+    "still_open": "A dephrasure channel acts on one qubit.",
+    "community_solutions": [
+      {
+        "issue": 39,
+        "problem": "PC-306",
+        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/39",
+        "result": "We prove that for every $0 < p < 1/2$, the unassisted asymptotic quantum capacity of the qubit dephrasure channel $\\mathcal{N}_{p,q}$ satisfies $Q(\\mathcal{N}_{p,q}) > 0 \\iff q < g(p) = (1-2p)^2 / [1 + (1-2p)^2]$. At $q = g(p)$ and throughout the previously open interval $g(p) \\le q < k(p) = (1-2p)/[2(1-p)]$, the maximum coherent information is identically zero at every finite block length $n \\ge 1$ over arbitrary entangled (including non-diagonal) inputs, so $Q(\\mathcal{N}_{p,q}) = 0$. The multi-letter converse follows from a side-information dephasing inequality $I(R;YA)_{D_t\\omega} \\le t^2 I(R;YA)_\\omega + (1-t^2) I(R;YA)_{\\Delta\\omega}$ ($t = 1-2p$), a 3-branch receiver-flagged channel comparison that telescopes coordinate-by-coordinate across all $n$ uses, and an explicit 5-Kraus antidegrading map for the comparator channel whenever $q \\ge g(p)$.",
+        "status": "Checker-accepted",
+        "contributors": [
+          {
+            "name": "Danilo Hernandez",
+            "affiliation": "Independent researcher"
+          }
+        ],
+        "grade": "A",
+        "date": "2026-12-03",
+        "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000306/i39",
+        "materials_original": "https://github.com/unbowedgod/openrsi-physics-submissions/tree/e3c86b3de2366944c34cc3cb9d979ede8cec0b26/PC-306"
+      },
+      {
+        "issue": 30,
+        "problem": "PC-306",
+        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/30",
+        "result": "For an arbitrary finite number of dephrasure-channel uses, every mixed computational-basis diagonal input has strictly negative coherent information at or above the weighted-repetition threshold g(p). The only diagonal equality cases are pure basis words. The proof permits arbitrary classical correlations across uses. Below g(p), known repetition codes give positive values, so this determines the positivity boundary for the entire diagonal family of Leditzky, Leung and Smith, Eq. (E3). For arbitrary, possibly entangled anchors and fixed affine mixing directions, we also bound the leading logarithmic change in coherent information. With c=1−2p and n uses, the sharp support-leakage coefficient is K_n=q^n−[(1−q)c²]^n; the known opposite repetition words attain it. In the open gap, a direction leaving the support of a fixed pure anchor cannot yield positive coherent information at sufficiently small mixing weight. The channel meets the necessary support test of Singh and Datta at every blocklength throughout the gap, including parameters where it is non-antidegradable and has a negative-partial-transpose Choi state.",
+        "status": "Checker-accepted",
+        "contributors": [
+          {
+            "name": "Yohtaro Soga",
+            "affiliation": "Independent researcher"
+          }
+        ],
+        "grade": "B",
+        "verification_report": [
+          {
+            "checker": "GPT-6.2 Sol (Codex CLI)",
+            "checked": "The system ran the code and verified 7 of 7 claims. It consulted 12 literature sources. Closest related result: The closest established boundary is Leditzky, Leung and Smith’s exact q=g(p) for weighted repetition at every blocklength (arXiv:1806.08327, §VI and Appendix F), which the submission appears to extend to all computational-basis diagonal inputs, including arbitrary classical correlations. Their Appendix E already introduced that full input family an",
+            "limits": "0 claims were left unverified. No human or expert confirmation was performed. The overlap-based entropy contraction comes from Wirth and Zhang (10.1007/s00220-021-04199-4), and the logarithmic expansion and support test come from Siddhu (2003.10367) and Singh–Datta (10.1038/s41 Qualify the issue’s shorthand 'the sharp support-leakage coefficient is K_n'. K_n is the optimal lower-bound constant for w_E−w_B per unit weight outside the anchor suppo Add comparisons with Wu–Ma–Fullwood’s perturbative dephrasure discussion (2507.16920), Zhu et al.’s improved rates below g(p) (2509.15106), and Zhu–Wang’s separate NPT, n"
+          }
+        ],
+        "date": "2026-12-03"
+      }
+    ]
+  },
+  "contributions_solutions": {
+    "30": {
+      "issue": 30,
+      "problem": "PC-306",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/30",
+      "result": "For an arbitrary finite number of dephrasure-channel uses, every mixed computational-basis diagonal input has strictly negative coherent information at or above the weighted-repetition threshold g(p). The only diagonal equality cases are pure basis words. The proof permits arbitrary classical correlations across uses. Below g(p), known repetition codes give positive values, so this determines the positivity boundary for the entire diagonal family of Leditzky, Leung and Smith, Eq. (E3). For arbitrary, possibly entangled anchors and fixed affine mixing directions, we also bound the leading logarithmic change in coherent information. With c=1−2p and n uses, the sharp support-leakage coefficient is K_n=q^n−[(1−q)c²]^n; the known opposite repetition words attain it. In the open gap, a direction leaving the support of a fixed pure anchor cannot yield positive coherent information at sufficiently small mixing weight. The channel meets the necessary support test of Singh and Datta at every blocklength throughout the gap, including parameters where it is non-antidegradable and has a negative-partial-transpose Choi state.",
+      "status": "Checker-accepted",
+      "contributors": [
+        {
+          "name": "Yohtaro Soga",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 7 of 7 claims. It consulted 12 literature sources. Closest related result: The closest established boundary is Leditzky, Leung and Smith’s exact q=g(p) for weighted repetition at every blocklength (arXiv:1806.08327, §VI and Appendix F), which the submission appears to extend to all computational-basis diagonal inputs, including arbitrary classical correlations. Their Appendix E already introduced that full input family an",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. The overlap-based entropy contraction comes from Wirth and Zhang (10.1007/s00220-021-04199-4), and the logarithmic expansion and support test come from Siddhu (2003.10367) and Singh–Datta (10.1038/s41 Qualify the issue’s shorthand 'the sharp support-leakage coefficient is K_n'. K_n is the optimal lower-bound constant for w_E−w_B per unit weight outside the anchor suppo Add comparisons with Wu–Ma–Fullwood’s perturbative dephrasure discussion (2507.16920), Zhu et al.’s improved rates below g(p) (2509.15106), and Zhu–Wang’s separate NPT, n"
+        }
+      ],
+      "date": "2026-12-03"
+    },
+    "39": {
+      "issue": 39,
+      "problem": "PC-306",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/39",
+      "result": "We prove that for every $0 < p < 1/2$, the unassisted asymptotic quantum capacity of the qubit dephrasure channel $\\mathcal{N}_{p,q}$ satisfies $Q(\\mathcal{N}_{p,q}) > 0 \\iff q < g(p) = (1-2p)^2 / [1 + (1-2p)^2]$. At $q = g(p)$ and throughout the previously open interval $g(p) \\le q < k(p) = (1-2p)/[2(1-p)]$, the maximum coherent information is identically zero at every finite block length $n \\ge 1$ over arbitrary entangled (including non-diagonal) inputs, so $Q(\\mathcal{N}_{p,q}) = 0$. The multi-letter converse follows from a side-information dephasing inequality $I(R;YA)_{D_t\\omega} \\le t^2 I(R;YA)_\\omega + (1-t^2) I(R;YA)_{\\Delta\\omega}$ ($t = 1-2p$), a 3-branch receiver-flagged channel comparison that telescopes coordinate-by-coordinate across all $n$ uses, and an explicit 5-Kraus antidegrading map for the comparator channel whenever $q \\ge g(p)$.",
+      "status": "Checker-accepted",
+      "contributors": [
+        {
+          "name": "Danilo Hernandez",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "A",
+      "date": "2026-12-03",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000306/i39",
+      "materials_original": "https://github.com/unbowedgod/openrsi-physics-submissions/tree/e3c86b3de2366944c34cc3cb9d979ede8cec0b26/PC-306"
+    }
+  },
+  "contributions_revisions": []
+}

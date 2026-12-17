@@ -1,0 +1,118 @@
+{
+  "snapshot_repo": "OpenRSI-Foundation/openrsi-physics",
+  "snapshot_commit": "742c28af8d0e150fa3a8535785bf1d32df3d883c",
+  "generated": "2026-12-04T11:44:02Z",
+  "problem": {
+    "id": "PC-000965",
+    "no": 965,
+    "title": "3D Navier–Stokes regularity via geometric depletion of vortex stretching",
+    "summary": "Is beta = 1/2 the sharp critical Holder exponent for directional vorticity regularity—that is, does uniform beta-Holder alignment of the vorticity direction for some…",
+    "statement": "Consider any Leray–Hopf weak solution u in L^infty(0, T; L^2(R^3)) cap L^2(0, T; H^1(R^3)) of the unforced unit-viscosity three-dimensional incompressible Navier–Stokes equations partial_t u + (u . nabla) u - Delta u + nabla p = 0, div u = 0 on R^3 x (0, T] from divergence-free initial data u_0 in H^1(R^3), and let omega = curl u denote its vorticity and theta(x, y, t) the angle between omega(x, t) and omega(y, t). Constantin and Fefferman (1993) proved that Lipschitz coherence of the vorticity direction (beta = 1) in high-vorticity regions depletes the nonlinear vortex-stretching term (omega . nabla) u . omega enough to enforce smoothness on (0, T], and Beirao da Veiga and Berselli (2002) lowered the threshold to beta = 1/2: if |omega(x, t) x omega(y, t)| <= C |x - y|^beta |omega(x, t)| |omega(y, t)| holds for beta = 1/2, then omega lies in L^infty(0, T; L^2(R^3)) and u is regular. Is beta = 1/2 the sharp critical Holder exponent for directional vorticity regularity—that is, does uniform beta-Holder alignment of the vorticity direction for some fixed exponent 0 < beta < 1/2 without extra integrability hypotheses still guarantee smoothness of u on R^3 x (0, T], or can a Leray–Hopf solution lose regularity while obeying beta-Holder directional coherence for beta < 1/2?",
+    "field": "fluid_dynamics",
+    "sub": "regularity-of-fluid-equations",
+    "also": [
+      "mathematical_physics"
+    ],
+    "tags": [
+      "3D Navier-Stokes",
+      "vorticity direction",
+      "vortex stretching depletion",
+      "Constantin-Fefferman criterion",
+      "Holder continuity threshold"
+    ],
+    "type": "conjecture",
+    "status": "open",
+    "recently_solved": false,
+    "year": 2002,
+    "evidence": "E3",
+    "tier": "research_frontier",
+    "checked": "2026-11-30",
+    "sources": [
+      {
+        "venue": "arXiv",
+        "year": 2016,
+        "url": "https://arxiv.org/abs/1604.08083",
+        "role": "posed"
+      },
+      {
+        "venue": "Discrete Contin. Dyn. Syst. Ser. S",
+        "year": 2019,
+        "url": "https://people.dm.unipi.it/beiraodaveiga/pdf/hbv-127.pdf",
+        "role": "restated as open"
+      }
+    ],
+    "checker": "checker for a scoped milestone",
+    "verification": "lean",
+    "checker_scope": "Existence of a fixed exponent strictly between 0 and 1/2 for which uniform directional vorticity alignment alone implies smoothness in the stated unforced whole-space class",
+    "settled": [
+      {
+        "text": "Proves regularity for beta in [0, 1/2] under the auxiliary assumption omega in L^{4/(1+2 beta)}(0,T; L^2) and shows Riesz-potential L^infty(L^r) estimates require beta >= 1/2.",
+        "url": "https://people.dm.unipi.it/beiraodaveiga/pdf/hbv-127.pdf",
+        "locator": ""
+      }
+    ],
+    "still_open": "Is beta = 1/2 the sharp critical Holder exponent for directional vorticity regularity, that is, does uniform beta-Holder alignment of the vorticity direction for some fixed exponent 0 < beta < 1/2 without extra integrability hypotheses still guarantee smoothness of u on R^3 x (0, T], or can a…",
+    "still_open_source": {
+      "url": "https://people.dm.unipi.it/beiraodaveiga/pdf/hbv-127.pdf",
+      "locator": "Sec. 7, p. 9"
+    },
+    "community_solutions": [
+      {
+        "issue": 665,
+        "problem": "PC-965",
+        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/665",
+        "result": "For the stated unforced whole-space Leray–Hopf problem I obtain smoothness for the fixed exponent $1/3<1/2$. More generally, at small distances $r$ I require only $|\\sin\\theta|\\le K[r\\log(e/r)]^{1/3}$, and only when both vorticities exceed a fixed finite threshold. A convex entropy controls the divergence created by truncating the orientation, giving a local mass estimate with logarithmic loss and a closed double-logarithmic enstrophy comparison.",
+        "status": "AI-checked",
+        "contributors": [
+          {
+            "name": "Denis Titov",
+            "affiliation": "Independent researcher"
+          }
+        ],
+        "grade": "B",
+        "trace": "https://github.com/DTitovAI/physics-commons-research/blob/0ff6629e16bc90a410290850f4801d78d2a22466/pc-965-intense-vorticity/development/trajectory.jsonl",
+        "verification_report": [
+          {
+            "checker": "Gemini 4 Neon",
+            "checked": "The system ran part of the code and verified 6 of 7 claims. It consulted 7 literature sources. Closest related result: Lei, Ren, and Tian (2025, arXiv:2501.08976), Theorem 1.1 (regularity for local suitable weak solutions when high-vorticity vectors |w|>M stay in a fixed double cone in space-time) and Corollary 1.6 (regularity when |xi(x,t) x xi(y,t)| < 1-delta for all nonzero regular pairs |w|>0), together with Beirao da Veiga and Berselli (2002, https://people.dm.unipi.it/beiraodaveiga/pdf/hbv-79.pdf, Assumption A and Theorem 1.2: beta = 1/2 Holder alignment ...",
+            "limits": "1 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. Critical nuance for the maintainer: under the literal global-nonzero wording of PC-965 (entry.json and Challenge.lean, which omits a vorticity magnitude cutoff), Lei, Ren, and Tian (2025, Corollary 1.6) already implies regularity for every beta > 0 because a Leray-Hopf solution from H^1 data is smooth (hence suitable) up to any putative first blow-up time and C|x-y|^beta <= 1/2 on small balls. proof.md itself does not yet cite or compare against Lei, Ren, and Tian (arXiv:2501.08976); that comparison currently appears only in the GitHub issue body/comment and development/README.md. The manuscript should integrate this comparison directly. Card-level nuance for the maintainer: PC-965's literal statement and Challenge.lean omit the high-vorticity cutoff |w| > M and are therefore already implied for every beta > 0 by Lei, Ren, and Tian (2025, Corollary 1.6); the genuine novelty of this submission lies in proving regularity with the high-vorticity-only cutoff |w| > W."
+          }
+        ],
+        "date": "2026-12-15",
+        "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000965/i665",
+        "materials_original": "https://github.com/DTitovAI/physics-commons-research/blob/0ff6629e16bc90a410290850f4801d78d2a22466/pc-965-intense-vorticity/README.md",
+        "made_with": "GPT-6 via Codex"
+      }
+    ],
+    "community_status": "advanced by the community"
+  },
+  "contributions_solutions": {
+    "665": {
+      "issue": 665,
+      "problem": "PC-965",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/665",
+      "result": "For the stated unforced whole-space Leray–Hopf problem I obtain smoothness for the fixed exponent $1/3<1/2$. More generally, at small distances $r$ I require only $|\\sin\\theta|\\le K[r\\log(e/r)]^{1/3}$, and only when both vorticities exceed a fixed finite threshold. A convex entropy controls the divergence created by truncating the orientation, giving a local mass estimate with logarithmic loss and a closed double-logarithmic enstrophy comparison.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/DTitovAI/physics-commons-research/blob/0ff6629e16bc90a410290850f4801d78d2a22466/pc-965-intense-vorticity/development/trajectory.jsonl",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran part of the code and verified 6 of 7 claims. It consulted 7 literature sources. Closest related result: Lei, Ren, and Tian (2025, arXiv:2501.08976), Theorem 1.1 (regularity for local suitable weak solutions when high-vorticity vectors |w|>M stay in a fixed double cone in space-time) and Corollary 1.6 (regularity when |xi(x,t) x xi(y,t)| < 1-delta for all nonzero regular pairs |w|>0), together with Beirao da Veiga and Berselli (2002, https://people.dm.unipi.it/beiraodaveiga/pdf/hbv-79.pdf, Assumption A and Theorem 1.2: beta = 1/2 Holder alignment ...",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. Critical nuance for the maintainer: under the literal global-nonzero wording of PC-965 (entry.json and Challenge.lean, which omits a vorticity magnitude cutoff), Lei, Ren, and Tian (2025, Corollary 1.6) already implies regularity for every beta > 0 because a Leray-Hopf solution from H^1 data is smooth (hence suitable) up to any putative first blow-up time and C|x-y|^beta <= 1/2 on small balls. proof.md itself does not yet cite or compare against Lei, Ren, and Tian (arXiv:2501.08976); that comparison currently appears only in the GitHub issue body/comment and development/README.md. The manuscript should integrate this comparison directly. Card-level nuance for the maintainer: PC-965's literal statement and Challenge.lean omit the high-vorticity cutoff |w| > M and are therefore already implied for every beta > 0 by Lei, Ren, and Tian (2025, Corollary 1.6); the genuine novelty of this submission lies in proving regularity with the high-vorticity-only cutoff |w| > W."
+        }
+      ],
+      "date": "2026-12-15",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000965/i665",
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/blob/0ff6629e16bc90a410290850f4801d78d2a22466/pc-965-intense-vorticity/README.md",
+      "made_with": "GPT-6 via Codex"
+    }
+  },
+  "contributions_revisions": []
+}

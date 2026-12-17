@@ -1,0 +1,140 @@
+{
+  "snapshot_repo": "OpenRSI-Foundation/openrsi-physics",
+  "snapshot_commit": "742c28af8d0e150fa3a8535785bf1d32df3d883c",
+  "generated": "2026-12-04T11:44:02Z",
+  "problem": {
+    "id": "PC-001661",
+    "no": 1661,
+    "title": "Convergence of the fully discrete upwind Godunov scheme through shocks",
+    "summary": "Do the approximate profiles converge in local spacetime $L^1$ as $h\\downarrow0$ to the small-variation admissible evolution selected by vanishing viscosity, including…",
+    "statement": "Consider $u_t+f(u)_x=0$ on the real line for a strictly hyperbolic system, with small but otherwise general initial total variation and characteristic speeds normalized to lie in $[0,1]$. The piecewise constant, fully discrete Godunov scheme uses a grid with $\\Delta x=\\Delta t=h$. It solves the local jump problems at cell boundaries for one time step and resets each cell value to the average of the resulting profile in that cell. For these nonnegative speeds, the update is $u_{j+1,k}=u_{j,k}+f(u_{j,k-1})-f(u_{j,k})$, with $j,k$ labeling time and space. Do the approximate profiles converge in local spacetime $L^1$ as $h\\downarrow0$ to the small-variation admissible evolution selected by vanishing viscosity, including for solutions with interacting shocks? A proof must justify convergence from the assumptions on the flux and initial data, even though the averaged profiles can acquire large total variation.",
+    "field": "fluid_dynamics",
+    "sub": "other",
+    "also": [
+      "mathematical_physics"
+    ],
+    "tags": [
+      "Godunov scheme",
+      "finite volume",
+      "Riemann problem",
+      "shock waves",
+      "numerical convergence"
+    ],
+    "type": "conjecture",
+    "status": "open",
+    "recently_solved": false,
+    "year": 2005,
+    "evidence": "E3",
+    "tier": "research_frontier",
+    "checked": "2026-11-30",
+    "sources": [
+      {
+        "venue": "arXiv preprint (published in Commun. Pure Appl. Math., 2006)",
+        "year": 2005,
+        "url": "https://arxiv.org:443/pdf/math/0502125",
+        "role": "posed"
+      },
+      {
+        "venue": "J. Hyperbolic Differ. Equ. (2024)",
+        "year": 2023,
+        "url": "https://arxiv.org/abs/2310.16707",
+        "role": "restated as open"
+      },
+      {
+        "title": "Conditional a priori error estimates of finite volume and Runge-Kutta discontinuous Galerkin methods with abstract limiting for hyperbolic systems of conservation laws in 1D",
+        "venue": "arXiv",
+        "year": 2025,
+        "url": "https://arxiv.org:443/html/2506.13221",
+        "role": "restated as open"
+      }
+    ],
+    "checker": "checker for a scoped milestone",
+    "verification": "lean",
+    "checker_scope": "Unconditional local spacetime L1 convergence of the cell-average reconstruction for smooth fluxes on the whole state space with globally normalized strictly hyperbolic speeds and small-BV data near any constant state",
+    "settled": [
+      {
+        "text": "Earlier special-case convergence and L1 stability for straight rarefaction curves.",
+        "url": "https://www.math.ntnu.no/conservation/2000/009.html",
+        "locator": ""
+      },
+      {
+        "text": "A posteriori framework includes Godunov when variation and oscillation tests are satisfied.",
+        "url": "https://arxiv.org/abs/2010.00428",
+        "locator": ""
+      },
+      {
+        "text": "Computable versions of weak residual error indicators under the a posteriori hypotheses.",
+        "url": "https://arxiv.org/abs/2305.01340",
+        "locator": ""
+      },
+      {
+        "text": "Conditional rate in a broader finite-volume framework, with small variation and traced shock assumptions.",
+        "url": "https://arxiv.org/abs/2506.13221",
+        "locator": ""
+      }
+    ],
+    "still_open": "Do the approximate profiles converge in local spacetime $L^1$ as $h\\downarrow0$ to the small-variation admissible evolution selected by vanishing viscosity, including for solutions with interacting shocks?",
+    "still_open_source": {
+      "url": "https://arxiv.org/abs/2506.13221",
+      "locator": "§1, fully discrete convergence and the Godunov example"
+    },
+    "community_solutions": [
+      {
+        "issue": 918,
+        "problem": "PC-1661",
+        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/918",
+        "result": "For the fixed flux $F(u,v)=(\\log((2+e^u)/3),v+u)$ there are arbitrarily small fixed BV initial data, also with compact support, for which the cell averages have no strongly convergent subsequence in local spacetime $L^1$ along aligned meshes. For aligned Riemann steps with initial $v=0$ and scalar shock speed $s$, convergence holds precisely when $1/(1-s)$ is an integer. For $s=1/3$, the error alternates with an explicit positive amplitude and a separate parameter study establishes the sharp margin in the fast speed needed to eliminate it.",
+        "status": "AI-checked",
+        "contributors": [
+          {
+            "name": "Denis Titov",
+            "affiliation": "Independent researcher"
+          }
+        ],
+        "grade": "B",
+        "trace": "https://github.com/DTitovAI/physics-commons-research/blob/e88ba29c71524bfcab44c68e270396f4f79fbc1a/pc-1661-godunov-endpoint/actions.jsonl",
+        "verification_report": [
+          {
+            "checker": "Gemini 4 Neon",
+            "checked": "The system ran part of the code and verified 5 of 6 claims. It consulted 3 literature sources. Closest related result: Baiti, Bressan & Jenssen (arXiv:math/0502125; Comm. Pure Appl. Math. 59, 2006) constructed a 2x2 triangular system using the same Lax discrete Cole-Hopf flux f(u)=ln((1-mu)+mu e^u) with strictly interior transport speed 0 < lambda < f'(u) < 1, proving arbitrarily large BV amplification and L^1 instability of the Godunov scheme while explicitly",
+            "limits": "1 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. Baiti, Bressan & Jenssen (2005/2006) assumed strict interior speeds 0 < lambda < f'(u) < 1 and left L^1 convergence open, while Bressan's 2023/2024 survey (arXiv:2310.16707, Section 3, eqs. The issue form selects 'full solution', which is accurate for the literal closed-interval [0,1] statement of PC-1661 and Challenge.lean, but a maintainer should clarify The proof is written prose rather than a Lean formalization of the negation of `upwindGodunovConverges`; Average.lean checks only eight elementary algebraic helper"
+          }
+        ],
+        "date": "2026-12-14",
+        "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-001661/i918",
+        "materials_original": "https://github.com/DTitovAI/physics-commons-research/blob/e88ba29c71524bfcab44c68e270396f4f79fbc1a/pc-1661-godunov-endpoint/README.md",
+        "made_with": "GPT-6 via Codex"
+      }
+    ],
+    "community_status": "advanced by the community"
+  },
+  "contributions_solutions": {
+    "918": {
+      "issue": 918,
+      "problem": "PC-1661",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/918",
+      "result": "For the fixed flux $F(u,v)=(\\log((2+e^u)/3),v+u)$ there are arbitrarily small fixed BV initial data, also with compact support, for which the cell averages have no strongly convergent subsequence in local spacetime $L^1$ along aligned meshes. For aligned Riemann steps with initial $v=0$ and scalar shock speed $s$, convergence holds precisely when $1/(1-s)$ is an integer. For $s=1/3$, the error alternates with an explicit positive amplitude and a separate parameter study establishes the sharp margin in the fast speed needed to eliminate it.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/DTitovAI/physics-commons-research/blob/e88ba29c71524bfcab44c68e270396f4f79fbc1a/pc-1661-godunov-endpoint/actions.jsonl",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran part of the code and verified 5 of 6 claims. It consulted 3 literature sources. Closest related result: Baiti, Bressan & Jenssen (arXiv:math/0502125; Comm. Pure Appl. Math. 59, 2006) constructed a 2x2 triangular system using the same Lax discrete Cole-Hopf flux f(u)=ln((1-mu)+mu e^u) with strictly interior transport speed 0 < lambda < f'(u) < 1, proving arbitrarily large BV amplification and L^1 instability of the Godunov scheme while explicitly",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. Baiti, Bressan & Jenssen (2005/2006) assumed strict interior speeds 0 < lambda < f'(u) < 1 and left L^1 convergence open, while Bressan's 2023/2024 survey (arXiv:2310.16707, Section 3, eqs. The issue form selects 'full solution', which is accurate for the literal closed-interval [0,1] statement of PC-1661 and Challenge.lean, but a maintainer should clarify The proof is written prose rather than a Lean formalization of the negation of `upwindGodunovConverges`; Average.lean checks only eight elementary algebraic helper"
+        }
+      ],
+      "date": "2026-12-14",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-001661/i918",
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/blob/e88ba29c71524bfcab44c68e270396f4f79fbc1a/pc-1661-godunov-endpoint/README.md",
+      "made_with": "GPT-6 via Codex"
+    }
+  },
+  "contributions_revisions": []
+}

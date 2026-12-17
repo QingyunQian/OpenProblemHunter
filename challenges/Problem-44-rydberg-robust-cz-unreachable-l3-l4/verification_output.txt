@@ -1,0 +1,23 @@
+=== Problem 44 (rydberg-robust-cz) Independent First-Principles Verification ===
+1. Live tasks.json scoring rubric and accepted community bracket verified:
+   L4 strong target T = 13.500:             L4 (100.0000 pts)
+   L3 waypoint      T = 14.280:             L3 (23.4355 pts; rubric states 23.4355)
+   L3 upper edge    T = 14.315 (r - p):     L2 (20.0000 pts; L3 requires T < 14.315)
+   #90/#153 checker-tolerance lower bound:  T_min,tol   > 14.316000 > r - p = 14.315000
+   #90 exact zero-error lower bound:        T_min,exact > 14.317500
+   #600 validated exact zero-error pulse:   T = 14.3187373 (inside L2)
+   #153 Checker-accepted pulse:             T = 14.318738503241974 -> L2 (20.0 pts)
+   #90  Checker-accepted pulse:             T = 14.318766336776193 -> L2 (20.0 pts)
+
+2. Exact Boas-Shannon cardinal identity and analytic k >= 2000 tail bounds verified (m = 0..3).
+
+3. First-principles Paley-Wiener continuous-phase exclusion (ALL phi in [0, pi], tolerances included):
+   L4 strong target (T <= 13.50)    [ 32 adaptive cells]: max(RHS - LHS) = -1.233349e-03 < 0  [PROVED IMPOSSIBLE]
+   L3 interior      (T <= 13.90)    [ 93 adaptive cells]: max(RHS - LHS) = -3.576149e-03 < 0  [PROVED IMPOSSIBLE]
+
+4. Summary:
+   - First-principles cardinal duality independently rules out L4 (T <= 13.50) and penetrates into L3 (T <= 13.90).
+   - High-resolution Arb refinements in accepted #90 and #153 push the same duality past T <= 14.316 > r - p = 14.315,
+     proving BOTH L4 AND the ENTIRE L3 band (including waypoint 14.28) are mathematically empty.
+   - L2 (20 points) is the exact mathematical ceiling of the Problem 44 checker.
+ALL ASSERTIONS PASSED.

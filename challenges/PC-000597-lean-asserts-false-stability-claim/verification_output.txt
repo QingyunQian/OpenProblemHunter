@@ -1,0 +1,15 @@
+[PASS] 1. Catalog snapshot assertions:
+       status='open', checker='Lean statement', verification='lean'
+       Accepted #1736 (AI-checked/B) + prior Lean-verified refutation #193 both negate PC-597.
+[PASS] 2. Exact finite-mode paired-state Fock algebra:
+       c(1/2) = 2(1 - sqrt(2))/5 = -0.1656854249 < 0
+       global min over a > 0: a* = -sqrt(2) + sqrt(3) (0.317837), c(a*) = -0.2247448714 < 0
+       Exhaustive 2^K enumeration (K=1..4): norm err=2.22e-16, occ err=5.55e-17, finite-N pair convergence verified (<5e-4 at N=10^4).
+[PASS] 3. Exact wavelet Coulomb sum & admissible parameter construction:
+       For g = sin²(πx)sin²(πy)sin²(πz), ||∇g||₂² = 27*pi**2/128, ||Δg||₂² = 45*pi**4/32, D(v,v) = 4π||∇g||₂²/||Δg||₂² = 3/(5*pi) ≈ 0.190986 > 0
+       Sum_{j=1}^{L^3} X_j = b² · L · D(v,v) diverges linearly in L while limsup <T>/N <= ||∇u||₂.
+       (α=1e-02, c₁=1e-03) -> L=63205, q=N=2.525e+16, M=3.986e+23, Z=N/M=6.335e-08: αZ=6.335e-10 <= 0.6366, qα(παZ/2)²=2.500e-04 < 1e-03, E_cont/N <= -1.00 < 0
+       (α=1e-03, c₁=1e-06) -> L=632041, q=N=2.525e+19, M=1.260e+28, Z=N/M=2.003e-09: αZ=2.003e-12 <= 0.6366, qα(παZ/2)²=2.500e-07 < 1e-06, E_cont/N <= -1.00 < 0
+       (α=1e-04, c₁=1e-10) -> L=6320398, q=N=2.525e+22, M=1.260e+33, Z=N/M=2.003e-11: αZ=2.003e-15 <= 0.6366, qα(παZ/2)²=2.500e-11 < 1e-10, E_cont/N <= -1.00 < 0
+
+ALL PC-597 VERIFICATION CHECKS PASSED.

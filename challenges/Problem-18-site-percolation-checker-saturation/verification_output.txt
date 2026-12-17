@@ -1,0 +1,28 @@
+=== Problem 18 (site-percolation-square) Independent Exact-Rational Verification ===
+1. Unimodular Farey pair verified:
+   L = 302622287/543514296 = 0.5567880904461067
+   H = 329876098/592462561 = 0.5567880904461067
+   det(H, L) = 1, denom(L) + denom(H) = 1,135,976,857 > 999,999,999
+   => No rational with denominator <= 999,999,999 lies strictly between L and H.
+
+2. Exact feasibility/infeasibility separation (since dE/dR = q^4(1-q^2)/(R+q)^2 > 0):
+   At L: R_up = 2.975970868970800, E(L, R_up) = -4.367985783687e-18 < 0 (STRICTLY FEASIBLE)
+   At H: R_dn = 2.975970868970800, E(H, R_dn) = +1.685095736431e-18 > 0 (STRICTLY INFEASIBLE)
+
+3. Continuous two-site algebraic ceiling q_* rigorously bracketed:
+   0.556788090446106685 < q_* < 0.556788090446106686  (exact: 111357618089221337/200000000000000000 < q_* < 278394045223053343/500000000000000000)
+   Gap below L4 milestone (0.560): 0.560 - q_* > 0.003211909554 (> 0.00321)
+
+4. Exact cone-closure and 18-event stochastic-domination verification at L:
+  [a = 1.000000] All 18 increasing events strictly positive; tightest A=[1, 2, 3, 5, 6, 7], slack=2.382526292413e-02
+  [a = 2.975971] All 18 increasing events strictly positive; tightest A=[1, 2, 3, 5, 6, 7], slack=4.367985783687e-18
+  [box r in [1.000000, 1.000000]] 18 non-binding events uniformly > 0.023825 (> 1e-4)
+  [box r in [2.975971, 2.975971]] 17 non-binding events uniformly > 0.017453 (> 1e-4)
+
+5. Summary:
+   - Exact 9-digit rational maximum in the domino family: L = 302622287/543514296 (~0.556788090446).
+   - By accepted submission #1234, every feasible checker certificate with <= 16 sites/block
+     and q >= 139/250 = 0.556 forces the 2-site domino up to symmetry.
+   - Therefore L4 = 0.560 (and every bound > L) is mathematically unreachable inside the checker,
+     refuting the catalog claim that 'whether the format allows a higher certificate is open'.
+ALL ASSERTIONS PASSED.

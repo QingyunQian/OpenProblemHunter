@@ -1,0 +1,22 @@
+=== PC-000381 Independent First-Principles Verification ===
+1. Bochner forward-atom contradiction for 0 < eps_1 < eps_2 < infinity (eps_1=1, eps_2=13):
+   L= 32 (|B_L|= 1024): uncentered S_L(0)/|B_L| = 20.8164 (theory eps_bar^2 = 21.1600 >= eps_1^2 = 1.0 > 0), centered S_L(0)/|B_L| = 1.406e-03
+   L= 64 (|B_L|= 4096): uncentered S_L(0)/|B_L| = 22.3958 (theory eps_bar^2 = 21.1600 >= eps_1^2 = 1.0 > 0), centered S_L(0)/|B_L| = 1.754e-02
+   L=128 (|B_L|=16384): uncentered S_L(0)/|B_L| = 20.6363 (theory eps_bar^2 = 21.1600 >= eps_1^2 = 1.0 > 0), centered S_L(0)/|B_L| = 3.280e-03
+   => Literal 'purely continuous diffraction spectrum' is mathematically IMPOSSIBLE for eps(x) > 0;
+      only the centered fluctuation eps(x) - E[eps] (equivalently k != 0) can be purely continuous.
+
+2. 2D P1 FEM Dirichlet-Neumann complete TE+TM gap bracketing (central square core r < 1/4, eps_2/eps_1 = 100):
+   n=16: TE gap (lvl 1) omega^2 in (0.8073, 0.9720) | TM gap (lvl 3) omega^2 in (0.9389, 1.5938) | COMMON omega in (0.9690, 0.9859) (rel width 1.73%)
+   n=32: TE gap (lvl 1) omega^2 in (0.7850, 0.9448) | TM gap (lvl 3) omega^2 in (0.9081, 1.5284) | COMMON omega in (0.9529, 0.9720) (rel width 1.98%)
+   n=48: TE gap (lvl 1) omega^2 in (0.7809, 0.9397) | TM gap (lvl 3) omega^2 in (0.9024, 1.5154) | COMMON omega in (0.9500, 0.9694) (rel width 2.03%)
+   => Any tiling of R^2 by rotated/translated copies of this cell (including translation-ergodic,
+      statistically isotropic aperiodic pinwheel tilings with purely continuous centered diffraction)
+      rigorously inherits a Lifshitz-tail-free complete TE+TM photonic band gap via DN bracketing.
+
+3. Cross-catalog timeline contradiction verified:
+   OpenRSI D25 (Problem 66,  Lean-verified 'solved by AI'): 2026-11-25
+   OpenRSI D29 (Problem 105, Lean-verified 'solved by AI'): 2026-11-26  [contrast 13, omega in (3.18, 3.19)]
+   PC-000381 catalog checked date (still 'open', no link):  2026-11-29
+   PC-000381 accepted community solution #1854 (Grade B):   2026-12-17  [multi-gap connected random medium]
+ALL ASSERTIONS PASSED.

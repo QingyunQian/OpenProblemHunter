@@ -1,0 +1,18 @@
+[PASS] 1. Catalog snapshot assertions:
+       status='open', checker='certified numerics'
+       still_open='A dephrasure channel acts on one qubit.' (broken 1-sentence truncation)
+       Accepted Grade-A #39 (Checker-accepted/A) proved Q(N_{p,q}) = 0 for all q >= g(p).
+[PASS] 2. Exact symbolic gap and 5-Kraus antidegradability of comparator channel F:
+       k(p) - g(p) = p(1-2p) / [(1-p)(1+(1-2p)²)] > 0 for all p ∈ (0, 1/2).
+       c - a = (1 + (1-2p)²)(q - g(p)) >= 0 for all q >= g(p), giving α = a/c ∈ [0, 1].
+       Verified Σ_{m=1}^5 K_m† K_m = I_5 and (A ∘ F^c)(H) = F(H) identically for arbitrary 2×2 H.
+[PASS] 3. Lemma 1 stress-test & exact decoding of #39's checker verdict:
+       Lemma 1 across 150 random entangled 3-qubit states: max violation = -4.477e-04 <= 0.
+       #39 control witness (p=1/4, q=13/100, n=2, 10|00>+|11>):
+         g(1/4) = 1/5 = 0.20, k(1/4) = 1/3 ≈ 0.3333
+         Exact checker score = q - g(p) = 13/100 - 1/5 = -7/100 = -0.07 (matches bot L1 score -0.07!)
+         I_c(q=0.13) = +0.0018091728 bits > 0 (certified positive at L1, below g(p))
+         I_c(q=0.20) = -0.0005305548 bits < 0 (matches converse I_c <= 0 for all q >= g(p))
+       Since Q^{(n)}(N_{p,q}) = 0 for all n >= 1 and q >= g(p), score > 0 (L2/L3/improves_record) is UNREACHABLE.
+
+ALL PC-306 VERIFICATION CHECKS PASSED.

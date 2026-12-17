@@ -1,0 +1,17 @@
+[PASS] 1. Catalog snapshot assertions:
+       status='open', checker='checker for a scoped milestone', verification='lean'
+       PC-965 sources omit Lei-Ren-Tian (2025, arXiv:2501.08976); #665 limits explicitly confirm defect.
+[PASS] 2. Exact reduction from literal PC-965 (any β > 0) to Lei-Ren-Tian (2025) Cor. 1.6:
+       Parabolic rescaling preserves NSE, suitability, and unit vorticity direction ξ = ω/|ω|.
+       At scale λ = (1/4)·(2C)^(-1/β), every pair in Q(1) obeys |ξ_λ(x,t) × ξ_λ(y,t)| <= 2^(-1-β) < 1/2.
+       β=0.49, C=10.0  -> λ=5.531e-04, sup_{Q(1)}|ξ×ξ'| <= 0.356013 < 1 - δ (δ=1/2)
+       β=0.33, C=50.0  -> λ=2.174e-07, sup_{Q(1)}|ξ×ξ'| <= 0.397768 < 1 - δ (δ=1/2)
+       β=0.1 , C=100.0 -> λ=2.441e-24, sup_{Q(1)}|ξ×ξ'| <= 0.466516 < 1 - δ (δ=1/2)
+       β=0.01, C=10.0  -> λ=1.972e-131, sup_{Q(1)}|ξ×ξ'| <= 0.496546 < 1 - δ (δ=1/2)
+[PASS] 3. Explicit divergence-free separation field (high-vorticity cutoff vs global):
+       ω_weak = curl((-yz, xz, 0)·exp(-r²)) satisfies div(ω_weak) = 0 and sup |ω_weak| ≈ 0.8547 < 2.
+       At (r,0,0) and (0,r,0) for every r > 0: |ω| = r·exp(-r²) > 0 and |ξ(r,0,0) × ξ(0,r,0)| = 1.
+       Adding ω_strong = 10·e₃·exp(-((x-5)²+y²)) makes |ξ×ξ'| ≡ 0 on {|ω|>2} while violating
+       global Holder alignment and LRT Cor. 1.6 on every ball around 0. Cutoff |ω| > M is essential.
+
+ALL PC-965 VERIFICATION CHECKS PASSED.

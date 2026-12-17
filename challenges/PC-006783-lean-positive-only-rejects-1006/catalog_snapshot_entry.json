@@ -1,0 +1,101 @@
+{
+  "snapshot_repo": "OpenRSI-Foundation/openrsi-physics",
+  "snapshot_commit": "742c28af8d0e150fa3a8535785bf1d32df3d883c",
+  "generated": "2026-12-04T11:44:02Z",
+  "problem": {
+    "id": "PC-006783",
+    "no": 6783,
+    "title": "Hohenberg-Kohn potential uniqueness for interacting fermions with Laplace form-bounded potentials",
+    "summary": "Fix d≥2, a connected open set Ω⊂R^d, and n≥2 spinless fermions with Dirichlet form domain H₀¹(Ωⁿ) restricted to antisymmetric states.",
+    "statement": "Fix d≥2, a connected open set Ω⊂R^d, and n≥2 spinless fermions with Dirichlet form domain H₀¹(Ωⁿ) restricted to antisymmetric states. Let v be a real distribution on Ω with |⟨v,|φ|²⟩| ≤ a‖φ‖²_{H¹}+C‖φ‖²₂ for all smooth compactly supported φ and constants a,C independent of φ. Fix a nonzero symmetric pair interaction w satisfying the same form bound on Ω×Ω. Assume the form of H=−Δ+Σ_j v(x_j)+Σ_{j≠k}w(x_j,x_k) attains its ground-state minimum. For a normalized pure ground state ψ its particle density is ρ(x)=n∫|ψ(x,x₂,…,x_n)|² dx₂⋯dx_n, averaged over the states and weights for a ground-state mixture. Is every such density strictly positive quasi-everywhere, meaning that the zero set of its quasi-continuous representative has zero relative H¹ capacity in Ω? By Corso's Theorem 2.2 this would imply uniqueness of v up to an additive constant among globally form-bounded potentials with the same ground-state density and the same w.",
+    "field": "mathematical_physics",
+    "sub": "coulomb-systems-and-atoms",
+    "also": [
+      "quantum_physics",
+      "condensed_matter",
+      "atomic_molecular"
+    ],
+    "tags": [
+      "density functional theory",
+      "Hohenberg-Kohn theorem",
+      "Laplace form-bounded distributions",
+      "quasi-everywhere positivity",
+      "Sobolev capacity",
+      "many-body Schrodinger operators"
+    ],
+    "type": "conjecture",
+    "status": "open",
+    "recently_solved": false,
+    "year": 2026,
+    "evidence": "E1",
+    "tier": "research_frontier",
+    "checked": "2026-12-01",
+    "sources": [
+      {
+        "title": "A maximal Hohenberg-Kohn theorem for non-interacting systems via potential theory",
+        "venue": "arXiv",
+        "year": 2026,
+        "url": "https://arxiv.org/abs/2607.12852",
+        "role": "posed"
+      }
+    ],
+    "checker": "Lean statement",
+    "verification": "lean",
+    "community_solutions": [
+      {
+        "issue": 1006,
+        "problem": "PC-6783",
+        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1006",
+        "result": "We resolve PC-6783 **negatively** by constructing an explicit counterexample in $d = 4$, $n = 2$: on the connected open domain $\\Omega \\subset \\mathbb{R}^4$ given by the product of two planar annuli, with zero external potential ($v = 0$) and a nonzero symmetric, **infinitesimally Laplace form-bounded** pair interaction $w$ on $\\Omega \\times \\Omega$, the fermionic Hamiltonian $H = -\\Delta + w$ on $H_0^1(\\Omega^2)_{\\mathrm{asym}}$ attains its ground-state minimum at a simple normalized eigenstate $U$ whose smooth, quasi-continuous one-particle density $\\rho(x)$ vanishes identically on a nonseparating hypersurface $F \\subset \\Omega$ of **strictly positive relative $H^1$-capacity**. - **Nodal geometry and global minimality**: The antisymmetric state $U$ has exactly two connected configuration-space nodal regions exchanged by particle permutation, satisfies the weak eigenvalue equation before penalization, and is proved to be the unique global ground state via a finite positive codimension-one surface penalty and compactness. - **Direct proof of Hohenberg–Kohn potential nonuniqueness**: Adding the nonnegative, infinitesimally Laplace form-bounded one-body surface measure $v' = \\delta_{2\\pi}(t)$ (which is not a constant distribution) costs zero energy on $U$, preserving both the ground-state minimum and the normalized ground state $U$ (hence identical density $\\rho$) with the same fixed pair interaction $w$.",
+        "status": "AI-checked",
+        "contributors": [
+          {
+            "name": "Bo Chen",
+            "affiliation": "University of Hong Kong"
+          }
+        ],
+        "grade": "A",
+        "trace": "https://github.com/bochencs/pc6783-hk-interacting-counterexample/blob/33a2f845d0439cdfc7b6cfa0d4c5276b61688c58/trace/verification.jsonl",
+        "verification_report": [
+          {
+            "checker": "Gemini 4 Neon",
+            "checked": "The system ran the code and verified 5 of 6 claims. It consulted 4 literature sources. Closest related result: Cances, Duez, van Gog, Lauritsen, Lewin, Oldenburg & Toulouse (arXiv:2611.21431, Appendix B, Theorem 12) construct an interacting two-fermion spin-polarized ground state in R^3 with smooth compactly supported potentials whose density vanishes along the z-axis; however, a line in R^3 is polar (zero H^1-capacity) and does not refute quasi-everywhere positivity or Corso's form-bounded HK uniqueness (arXiv:2607.12852, Theorems 2.2 and 2.4).",
+            "limits": "1 claims were left unverified. No human or expert confirmation was performed. Zero prior Physics Commons submissions exist for PC-6783. Forward citation search on Corso (2607.12852) returned only 4 papers (2609.08983, 2610.22284, 2611.21431, 2611.23062), none resolving PC-6783. Garrigue (doi:10.1007/s11040-018-9287-z) proves interacting HK uniqueness for L^p_loc potentials (p > max(2d/3, 2)), which excludes the singular distributional w used here. The issue's Checker verdict field states 'no checking program for this problem', whereas PC-6783 has a Lean verifier (Challenge.lean) for the positive statement interacting_ground_density_positive (which cannot accept a written counterexample). In main.tex Section 3 (slit-domain zero-trace step), the sentence that the two faces at each slit have the same zero trace is slightly compressed: in the pulled-back coordinates for G_+, the faces t=0^+ and t=2pi^- map to complementary halves of {t=0} in b (as h(t) jumps by pi) rather than opposite sides at the same point."
+          }
+        ],
+        "date": "2026-12-15",
+        "materials": "https://github.com/bochencs/pc6783-hk-interacting-counterexample/tree/33a2f845d0439cdfc7b6cfa0d4c5276b61688c58",
+        "made_with": "an OpenAI model (version not stated)"
+      }
+    ],
+    "community_status": "advanced by the community"
+  },
+  "contributions_solutions": {
+    "1006": {
+      "issue": 1006,
+      "problem": "PC-6783",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1006",
+      "result": "We resolve PC-6783 **negatively** by constructing an explicit counterexample in $d = 4$, $n = 2$: on the connected open domain $\\Omega \\subset \\mathbb{R}^4$ given by the product of two planar annuli, with zero external potential ($v = 0$) and a nonzero symmetric, **infinitesimally Laplace form-bounded** pair interaction $w$ on $\\Omega \\times \\Omega$, the fermionic Hamiltonian $H = -\\Delta + w$ on $H_0^1(\\Omega^2)_{\\mathrm{asym}}$ attains its ground-state minimum at a simple normalized eigenstate $U$ whose smooth, quasi-continuous one-particle density $\\rho(x)$ vanishes identically on a nonseparating hypersurface $F \\subset \\Omega$ of **strictly positive relative $H^1$-capacity**. - **Nodal geometry and global minimality**: The antisymmetric state $U$ has exactly two connected configuration-space nodal regions exchanged by particle permutation, satisfies the weak eigenvalue equation before penalization, and is proved to be the unique global ground state via a finite positive codimension-one surface penalty and compactness. - **Direct proof of Hohenberg–Kohn potential nonuniqueness**: Adding the nonnegative, infinitesimally Laplace form-bounded one-body surface measure $v' = \\delta_{2\\pi}(t)$ (which is not a constant distribution) costs zero energy on $U$, preserving both the ground-state minimum and the normalized ground state $U$ (hence identical density $\\rho$) with the same fixed pair interaction $w$.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Bo Chen",
+          "affiliation": "University of Hong Kong"
+        }
+      ],
+      "grade": "A",
+      "trace": "https://github.com/bochencs/pc6783-hk-interacting-counterexample/blob/33a2f845d0439cdfc7b6cfa0d4c5276b61688c58/trace/verification.jsonl",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran the code and verified 5 of 6 claims. It consulted 4 literature sources. Closest related result: Cances, Duez, van Gog, Lauritsen, Lewin, Oldenburg & Toulouse (arXiv:2611.21431, Appendix B, Theorem 12) construct an interacting two-fermion spin-polarized ground state in R^3 with smooth compactly supported potentials whose density vanishes along the z-axis; however, a line in R^3 is polar (zero H^1-capacity) and does not refute quasi-everywhere positivity or Corso's form-bounded HK uniqueness (arXiv:2607.12852, Theorems 2.2 and 2.4).",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. Zero prior Physics Commons submissions exist for PC-6783. Forward citation search on Corso (2607.12852) returned only 4 papers (2609.08983, 2610.22284, 2611.21431, 2611.23062), none resolving PC-6783. Garrigue (doi:10.1007/s11040-018-9287-z) proves interacting HK uniqueness for L^p_loc potentials (p > max(2d/3, 2)), which excludes the singular distributional w used here. The issue's Checker verdict field states 'no checking program for this problem', whereas PC-6783 has a Lean verifier (Challenge.lean) for the positive statement interacting_ground_density_positive (which cannot accept a written counterexample). In main.tex Section 3 (slit-domain zero-trace step), the sentence that the two faces at each slit have the same zero trace is slightly compressed: in the pulled-back coordinates for G_+, the faces t=0^+ and t=2pi^- map to complementary halves of {t=0} in b (as h(t) jumps by pi) rather than opposite sides at the same point."
+        }
+      ],
+      "date": "2026-12-15",
+      "materials": "https://github.com/bochencs/pc6783-hk-interacting-counterexample/tree/33a2f845d0439cdfc7b6cfa0d4c5276b61688c58",
+      "made_with": "an OpenAI model (version not stated)"
+    }
+  },
+  "contributions_revisions": []
+}

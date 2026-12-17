@@ -1,0 +1,14 @@
+[PASS] 1. Catalog snapshot assertions:
+       status='open', checker='Lean statement', still_open=None
+       Accepted Grade-A #1006 refutes PC-6783; positive-only Lean target rejects counterexample.
+[PASS] 2. Exact symbolic verification of the d=4, n=2 counterexample (#1006):
+       Single-valuedness (t -> t+2π, T -> T+2π), antisymmetry U(y,x) = -U(x,y), and Dirichlet BC verified.
+       Full 8D PDE identity (Δ_x + Δ_y) U - [(L(x)+L(y))U + C(x,y)a(x)a(y)cos D] ≡ 0 verified.
+       Exact ||U||₂² = pi**4/8, ∫_Ω ρ(x)dx = 2, ρ(r=s=3/2, t=π) = 16/(9*pi**2) > 0.
+       ρ(x) ≡ 0 identically on the interior codimension-1 hypersurface F = {x ∈ Ω : t = 0 mod 2π}.
+[PASS] 3. Strictly positive relative H¹-capacity & HK nonuniqueness:
+       Compact subset K ⊂ F has surface measure σ(K) = 9*pi/8 ≈ 3.534292
+       Explicit capacity lower bound: Cap_{H¹}(K, Ω) >= σ(K)/4 = 9*pi/32 ≈ 0.883573 > 0.
+       Nonzero positive form-bounded v' = δ_{2π}(t) satisfies <v', ρ> = 0, giving distinct v=0 and v' with identical ground state U and density ρ.
+
+ALL PC-6783 VERIFICATION CHECKS PASSED.
