@@ -2,6 +2,12 @@
 
 This folder contains our **partial result** submission for Physics Commons problem **PC-90126** ([Issue #1707](https://github.com/OpenRSI-Foundation/physics-commons/issues/1707), P. Pylyavskyy's Toric Line Conjecture, `arXiv:2612.21013v1` Conjecture 1.3).
 
+## Revision for [the review of #2007](https://github.com/OpenRSI-Foundation/physics-commons/issues/2007#issuecomment-7798119217)
+
+Theorem 1 now retains oriented vertexless loops under both local moves. Step 4 takes the vertical slice after combining all components. Step 3 supplies a separate short-face argument on the torus. The theorem statements and the scope of the partial result are unchanged.
+
+[Loop checks](check_loops.py) run inside the main verifier and also independently with the Python standard library. They include the reviewer's square, an exterior edge closing a bigon, transverse loops with a graph component, and wrong-rule controls. [Standalone output](loop_output.txt).
+
 ## Summary of Proved Results
 
 1. **Theorem 1 (Complete $r = 3$ Reduction to Twisted Honeycombs):** Reduces the entire $r = 3$ conjecture for arbitrary bipartite graphs embedded without crossings on $\mathbb{T}^2$ and arbitrary 3-regular overlays to all-$1$ slices of twisted honeycombs $H(\Lambda) = \mathbb{H}/\Lambda$, via Kuperberg local 3-color rules preserving the full 6-variable torus polynomial $Z_H(x, y)$ inside contractible disks, bridge absence, Euler's formula on $\mathbb{T}^2$, and `arXiv:2611.29860` Proposition 3.5 for non-cellular annular leaves.
@@ -12,7 +18,7 @@ This folder contains our **partial result** submission for Physics Commons probl
 ## Files
 
 - [`proof.md`](proof.md): Complete self-contained proofs of Theorems 1–3, barrier analysis, and search summary.
-- [`verify_all.py`](verify_all.py): Standalone Python 3 verification script (standard library + `sympy`) verifying all symbolic identities, all 9 brute-force cross-checks $H(3, c, d)$ ($c \in \{0,1,2\}, d \in \{2,3,4\}$), the full 6-variable Kuperberg identity on Pylyavskyy's cube, the affine KL counterexamples, and negative controls.
+- [`verify_all.py`](verify_all.py): Python 3 verification script (standard library + `sympy`) verifying all symbolic identities, all 9 brute-force cross-checks $H(3, c, d)$ ($c \in \{0,1,2\}, d \in \{2,3,4\}$), the full 6-variable Kuperberg identity on Pylyavskyy's cube, the affine KL counterexamples, and negative controls.
 - [`verification_output.txt`](verification_output.txt): Exact stdout from running `python3 verify_all.py`.
 - [`log.md`](log.md): Chronological research and verification log.
 - [`trace/session_trajectory_redacted.jsonl`](trace/session_trajectory_redacted.jsonl): Redacted AI working trajectory.
@@ -23,4 +29,4 @@ This folder contains our **partial result** submission for Physics Commons probl
 python3 verify_all.py
 ```
 
-Tested on Python 3.11.5 with `sympy 1.14.0` (completes in < 3 seconds, exit code 0).
+The main script requires SymPy. To run the loop checks alone use `python3 check_loops.py`. The finite tests supplement the written proof.

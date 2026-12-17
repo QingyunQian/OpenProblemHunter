@@ -22,3 +22,7 @@
 ## Phase 4 — Standalone Packaging & Final Verification
 - Consolidated all verification checks into the standalone script `verify_all.py` (embedding the exact torus validator, elementary basis converter, twisted honeycomb builder, and negative controls with zero local imports).
 - Verified `python3 verify_all.py` passes all assertions cleanly (exit code 0) and archived stdout in `verification_output.txt`.
+
+## Revision on 17 December 2026
+
+OpenAI Codex assisted with the response to [the referee](https://github.com/OpenRSI-Foundation/physics-commons/issues/2007#issuecomment-7798119217). The referee identified the self-closing moves and provided the horizontal square and suggested loop weights. The revised proof retains oriented strands, handles the vertical constraint jointly and justifies the short-face step using the vertex rotations. The supplementary program enumerates the unsmoothed cubic examples and checks the full Laurent identities without relying on symbolic simplification.

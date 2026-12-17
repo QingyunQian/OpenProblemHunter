@@ -16,6 +16,10 @@
 === [2] Theorem 1: Kuperberg 3-color local square rule on Pylyavskyy's cube ===
   [PASS] Full 6-variable identity Z_cube(x,y) == Z_H(x,y) + Z_V(x,y) verified (24 colorings).
   [PASS] Horizontal slice y=0: H_horiz = {(1, 1, 0): 1, (0, 0, 1): 3}, H_vert = {(0, 0, 1): 6}, sum = {(1, 1, 0): 1, (0, 0, 1): 9}.
+Square boundary patterns 81, bigon boundary patterns 9
+Five self-closing bigons and five closed square identities passed
+Review square: e1*e2/e3 + 3, twelve colorings, two wrong rules rejected
+Three transverse directions passed, including mixed graph/strand slices
 
 === [3] Theorem 3: Disproof of term-by-term affine KL e-positivity (r=3, k=1) ===
   [PASS] s_(2,0,0) = e1^2 - e2  -> {(2, 0, 0): 1, (0, 1, 0): -1} (negative e2 coeff = -1)

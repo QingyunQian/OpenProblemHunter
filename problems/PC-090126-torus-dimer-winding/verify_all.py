@@ -482,6 +482,8 @@ def verify_negative_controls():
 if __name__ == "__main__":
     verify_theorem_2_honey3()
     verify_theorem_1_kuperberg_cube()
+    from check_loops import run as verify_loop_cases
+    verify_loop_cases()
     verify_theorem_3_kl_obstruction()
     verify_negative_controls()
     print("\nALL PC-90126 PARTIAL-RESULT VERIFICATIONS PASSED (EXIT 0).")
