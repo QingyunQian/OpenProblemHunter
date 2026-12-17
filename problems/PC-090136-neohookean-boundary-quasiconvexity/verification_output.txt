@@ -1,0 +1,45 @@
+========================================================================
+BLOCK 1: Exact Symbolic & Algebraic Identities (SymPy)
+========================================================================
+  [PASS] All Wirtinger, zero-cancellation, quadrature, Disk Lemma, Catalan, core-divergence, and Taylor-jet identities verified (1.77s).
+========================================================================
+BLOCK 2: Exact C^3 Interface Conditions & Independent Pointwise Checks
+========================================================================
+  [PASS] Exact C^3 interface matching verified at u=0 and u=1.
+  [PASS] Independent Cartesian Jacobian check (6 points): max |det(D phi) - 1| = 1.090e-17.
+  [PASS] Direct Cartesian vs zero-cancellation integrand rel err = 5.925e-12 (0.47s).
+========================================================================
+BLOCK 3 & 4: Track A Global Injectivity & Positivity ([CERT 1] & [CERT 2])
+========================================================================
+  [CERT 1 PASS] min_{t in [0,T]} (H(t, pi) - pi/2) >= 9.041980e-04 > 0 (4.84s)
+  [CERT 2 PASS] min q >= 0.262375 > 0, min d_theta H >= 0.252265 > 0 (412 boxes, 3.65s)
+========================================================================
+BLOCK 5: Track A Certified Excess Energy at lambda_* = 1293/2000 ([CERT 3])
+========================================================================
+  progress: 16/64 chunks done (104.6s)
+  progress: 32/64 chunks done (147.3s)
+  progress: 48/64 chunks done (172.5s)
+  progress: 64/64 chunks done (221.3s)
+  E_core = [-0.3885098770, -0.3885098770]
+  I_tz   = [0.3260798432, 0.3596969111]
+  E_tot(1293/2000) in [-0.06243003, -0.02881297]
+  total width = 3.3617e-02, max chunk width = 1.2206e-03 (chunk 20), strip leaves = 1755 (221.53s)
+  [CERT 3 PASS] E_tot(0.6465) <= -0.02881297 < 0  ==>  lambda_c > 0.6465 !!
+========================================================================
+BLOCK 6: Track B Explicit Quantitative Upper Bound ([CERT 4], 50-digit iv)
+========================================================================
+  Parameters: gamma = 24/25, r = 5/8, eps_0 = 37/500 = 0.074
+  Exact geometry: W_gamma = 25/16, alpha(3/5) = 1/9, sqrt(W_gamma/alpha) = 15/4
+  R(eps_0)   <= 0.7273907187
+  W(5/8)     <= 0.4957074139
+  M          <= 0.6004772869  <  |a_0| >= 0.7646597155
+  rho = M/a0 <= 0.7852869384,  q = tan(theta_max/2) <= 0.4850048927
+  D_S        <= 4.3937149454  <  D_L in [4.4111091996, 4.4111091996]
+  K          <= 16.5416594984
+  A/(A-B)    <= 290.6757134109
+  lam_ub^4   <= 0.996559740103
+  [CERT 4 PASS] lambda_c <= lambda_ov <= 0.9991388232 < 0.999139 < 1 (0.01s)
+========================================================================
+ALL VERIFICATION CHECKS PASSED (total wall time: 232.28s)
+CERTIFIED TWO-SIDED ENCLOSURE:  0.6465 < lambda_c <= lambda_ov <= 0.999139 < 1
+========================================================================
