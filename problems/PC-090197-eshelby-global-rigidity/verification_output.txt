@@ -1,0 +1,50 @@
+
+==============================================================================
+BLOCK 1: Exact Field Reduction, Strain vs Gradient, and Global P-N Identity
+==============================================================================
+[PASS] Exact Navier Fourier symbol identity: B(xi) u_hat = -i S xi chi_hat.
+[PASS] Negative control: flipped sign of grad(W) violates Navier symbol.
+[PASS] Exact grad(u) = eps(u) + rot(u) decomposition verified; rot_12 = 0, rot_3j = -d alpha_j/(2 mu).
+[PASS] Exact kernel identity: 2 K_P(x-y) = K_N(x-y) + (x_3 - y_3) d_{x_3} K_N(x-y).
+
+==============================================================================
+BLOCK 2: Theorem 1 — Exact Fixed-Sign Gradient Kernel & KKT Enclosing Test
+==============================================================================
+[PASS] Exact gradient kernel identity:
+       n . grad K_W(z) - n_3 d_3 K_N(z) = [3 z_3^2 + (2t - 1)|z|^2] (z . n) / (8 pi |z|^5).
+[PASS] Exact sign boundaries: F(0,t)=2t-1 >= 0 for t >= 1/2; F(1,t)=2t+2 <= 0 for t <= -1.
+[PASS] KKT enclosing-ball integral test on excised ball D:
+       t=-1.0 -> -2.289188e-03 (<0), t=+0.5 -> +1.472737e-03 (>0),
+       negative control inside (-1,1/2): t=-0.95 -> -2.163791e-03, t=+0.45 -> +1.347339e-03 (sign changes).
+
+==============================================================================
+BLOCK 3: Theorem 2 — Tilted Ellipsoid Exterior Positivity & Virial Identity
+==============================================================================
+[PASS] Exact symbolic tilted-ellipsoid integrand identity verified:
+       P_E^(e)(x) - Q_{P^(e),E}(x) = (a1 a2 a3 / 8) int_0^lam [E_s(S(s)-1) + 2 X_s^2] s / Delta(s) ds > 0.
+[PASS] Tilted triaxial ellipsoid Ferrers-Dyson formula vs 3D quadrature: max N err=1.39e-12, max P err=3.09e-12.
+[PASS] Orthogonal decomposition N_E - P_E^(e) = P_E^(e1) + P_E^(e2) verified (err=8.88e-16);
+       100 exterior points: min(P_E - Q_P)=+2.802e-05 > 0, min((N_E-P_E) - Q_(N-P))=+3.141e-05 > 0.
+[PASS] Virial identity on tilted triaxial ellipsoid: err(N)=3.33e-16, err(P)=5.27e-16.
+
+==============================================================================
+BLOCK 4: Theorem 3 — Shifted-Axis Rotational Identity & Toroidal Obstruction
+==============================================================================
+[PASS] Exact shifted-axis rotational identity and optimal vertical-axis shift verified:
+       -int L_p^2 Q = Q(H,M) - |Omega|[p.b_perp + (Jp)^T H_perp (Jp)],
+       extremum at p* = -(H_perp b_perp)/(2 det H_perp) equals Q(H,M) + |Omega| b_perp^T H_perp b_perp / (4 det H_perp).
+[PASS] Direct Fourier Plancherel check of I_t(L_p chi_E) == -int_E L_p^2 Q_E matched to < 1e-11 across t in [-1.5, 2.0].
+[PASS] Exact thin circular torus O(1/R) obstruction verified symbolically:
+       c3 = 1/8 => N1^cub = u^3/12, P1^cub = (u^3 + u z^2)/64,
+       W1^cub(t=1/4) = -u^3/192 + u z^2/64 != 0 (and u z^2 coeff = 1/64 != 0 for ALL t in R!).
+
+==============================================================================
+BLOCK 5: Theorem 4 — Interval-Certified Legendre Wronskian & Non-Axisymmetric Kernel
+==============================================================================
+[PASS] Legendre Wronskian ODE identities verified to relative error 3.209e-50 (prolate & oblate, L=3..8).
+[PASS] Exact 50-digit certification of Delta_L(c) > 0 for ALL L in {3,4,5,8,12}, c in [0.1, 10] (cross-checked vs direct quadrature to <1e-22).
+[PASS] t-independent resonance obstruction Pi_{<=j-1}(p_3^3 f/|p|^4): 0 (<1e-14) on aligned spheroids, strictly > 1e-3 on triaxial/tilted ellipsoids.
+
+==============================================================================
+ALL VERIFICATION BLOCKS PASSED (EXIT CODE 0)
+==============================================================================
