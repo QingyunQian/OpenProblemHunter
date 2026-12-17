@@ -21,7 +21,7 @@ echo "=== [3/6] Theorem 2/3 Tier 1: All 34 canonical primitive motifs of p <= 10
 echo "=== [4/6] Theorem 2 Tier 2A: High-k Neel breakthrough (k=15, r_calc=10, s in [2.22, 2.58]) ==="
 "$DIR/cert_highk_neel" "$DIR/data/neel_k15_cells.csv" "$DIR/data/neel_k15_worst_A.bin"
 
-echo "=== [5/6] Theorem 3 Tier 2B: Capped Fuchs-Caves positive-operator non-Neel separation ==="
+echo "=== [5/6] Theorem 3 Tier 2B: Capped Fuchs-Caves positive-operator non-Neel rate bounds ==="
 "$DIR/cert_highk_mopt" 00001   10 10 200 514 557 5.0 "$DIR/data/mopt_00001.csv"
 "$DIR/cert_highk_mopt" 100     12  9 200 334 377 4.0 "$DIR/data/mopt_100_w1.csv"
 "$DIR/cert_highk_mopt" 100     13 11 200 670 699 3.5 "$DIR/data/mopt_100_w2.csv"

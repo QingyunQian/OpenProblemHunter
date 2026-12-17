@@ -36,7 +36,7 @@ Global bottleneck cell: m=250 (t in [5.00, 5.02], r=7, patch=1010101000010100101
        [effective per-site decay rate gamma = 0.0001035]
 
 ================================================================================
-  PARTS 2 & 3: PERIODIC SEEDS (p <= 10, t in [2, 7]) + NON-NEEL SEPARATION
+  PARTS 2 & 3: PERIODIC SEEDS (p <= 10, t in [2, 7]) + NON-NEEL RATE BOUNDS
 ================================================================================
   [PASS] All 34 Tier-1 worst-case 27x28 integer matrices certified via Gershgorin.
   [PASS] Neel k=15 worst-case 798x799 matrix (m=479) certified via exact integer Gershgorin (margin=2241126059491).
@@ -45,9 +45,13 @@ Global bottleneck cell: m=250 (t in [5.00, 5.02], r=7, patch=1010101000010100101
   [PASS] Tier-2B M_opt mopt_001_w2_end.csv: merged 5 upgraded cells into '001'.
   [PASS] Tier-2B M_opt mopt_100_w1.csv: merged 22 upgraded cells into '001'.
   [PASS] Tier-2B M_opt mopt_100_w2.csv: merged 10 upgraded cells into '001'.
+minimum and limiting cell (0.004721352463349943, '01', '(239, 1)')
+minimum and limiting cell (0.012420259003680137, '001', '(349, 1)')
+minimum and limiting cell (0.014461739244378683, '00001', '256')
+Rational lower bounds checked on all selected subcells: 0.00472135, 0.01242025, 0.01446170
 
 ------------------------------------------------------------------------------------------------
- p |      Motif | worst m |  s_hi |  EXACT gamma | r0 |  W |  d |  exact val | vs 0.01401
+ p |      Motif | worst m |  s_hi |  approx rate | r0 |  W |  d | approx val | vs 0.01401
 ------------------------------------------------------------------------------------------------
  1 |          0 |     320 |  3.21 |    0.0220019 | 13 | 36 | 36 |   0.452907 | > 0.01401!
  2 |         01 |     239 |  2.40 |    0.0047214 | 10 | 37 | 38 |   0.835762 |       NEEL
@@ -98,9 +102,9 @@ NON-NEEL > 0.01401: 10/11 for p<=7, 32/33 for p<=10; min non-Neel gamma = 0.0124
   p<=10: (0.6985)^floor(L/76) [gamma=0.0047213] -> PASS (trivial all-L dominance (D%d==0 or d<=D & val<=base))
   p<=10: [EXACT RATIONAL PASS] F_I(t) <= min(1, 1.236642 * exp(-0.00472 * L)) <= min(1, 1.25 * exp(-0.00472 * L)) for ALL L >= 1 (p|L)!
 
-=== Theorem 3 Exact Rational Non-Neel Separation Audit (p <= 10) ===
+=== Theorem 3 Exact Rational Non-Neel Rate Audit (p <= 10) ===
   [EXACT RATIONAL PASS] ALL 33/33 non-Neel (p<=10) on full t in [2, 7]:
-      gamma >= 0.0124203, F_I(t) <= min(1, 1.748748 * exp(-0.01242 * L)) for ALL L >= 1 (p|L)
+      gamma >= 0.01242025, F_I(t) <= min(1, 1.748748 * exp(-0.01242 * L)) for ALL L >= 1 (p|L)
   [EXACT RATIONAL PASS] 32/33 non-Neel (every non-Neel orbit except Z3 '001') on full t in [2, 7]:
       gamma >= 0.0144617 > 0.01401, F_I(t) <= min(1, 1.835506 * exp(-0.01446 * L)) for ALL L >= 1 (p|L)
   [EXACT RATIONAL PASS] ALL 33/33 non-Neel (including Z3 '001') strictly exceed gamma > 0.01401

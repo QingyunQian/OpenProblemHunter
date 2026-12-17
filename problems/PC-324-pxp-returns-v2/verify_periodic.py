@@ -3,10 +3,10 @@
   - Tier 1: All 34 canonical primitive legal periodic motifs of period p <= 10 on t in [2, 7]
             (k=8, r_calc=11, data/periodic_k8_cells.csv + data/periodic_k8_worst_witnesses.csv)
             Independently verifies EXACT integer Gershgorin diagonal dominance on all 34 worst-case 28x27 witnesses!
-  - Tier 2A: Neel '01' high-k breakthrough (k=15, r_calc=10, s in [2.10, 2.66], data/neel_k15_cells.csv
+  - Tier 2A: Neel '01' high-k breakthrough (k=15, r_calc=10, s in [2.22, 2.58], data/neel_k15_cells.csv
              + data/neel_k15_worst_A.bin). Independently verifies EXACT integer Gershgorin on the 798x799 matrix!
   - Tier 2B: High-k Fuchs-Caves positive operator certificates for slow non-Neel motifs ('100', '0010010', etc.)
-             Proves strict separation gamma_w > 0.01401 (exceeding Neel's true asymptotic rate) for ALL non-Neel p <= 7!
+             Compares to a fixed numerical threshold. See verify_all.py for the exact windows.
 """
 import csv
 import math
@@ -212,7 +212,7 @@ def main():
             g, info = exact_section4_Dtr(delta_calc, k=8, r_calc=11, p=p, s_frac=s_hi)
             tier1.setdefault(motif, {})[m] = (g, info)
 
-    # Load Tier 2A: Neel k=15 on s in [2.10, 2.66] (h = 1/200)
+    # Load Tier 2A: Neel k=15 on s in [2.22, 2.58] (h = 1/200)
     neel_bin = f"{base}/neel_k15_worst_A.bin"
     neel_csv = f"{base}/neel_k15_cells.csv"
     neel_override = {} # fine cells [m/200, (m+1)/200] -> (g, info)
@@ -300,8 +300,8 @@ def main():
     print("=" * 96)
     print(f"CERTIFIED UNIFORM gamma (ALL p <= 7,  t in [2,7]): {min_all_p7:.7f}  (vs #1193: 0.000327 -> {min_all_p7/0.000327:.1f}x, vs #1187: {min_all_p7/0.00001906:.0f}x)")
     print(f"CERTIFIED UNIFORM gamma (ALL p <= 10, t in [2,7]): {min_all_p10:.7f}  (vs #1193: 0.000327 -> {min_all_p10/0.000327:.1f}x)")
-    print(f"CERTIFIED MIN NON-NEEL gamma (p <= 7):             {min_non_neel_p7:.7f}  (Neel true rate: 0.01401)")
-    print(f"CERTIFIED MIN NON-NEEL gamma (p <= 10):            {min_non_neel_p10:.7f}  (Neel true rate: 0.01401)")
+    print(f"CERTIFIED MIN NON-NEEL gamma (p <= 7):             {min_non_neel_p7:.7f}  (fixed threshold: 0.01401)")
+    print(f"CERTIFIED MIN NON-NEEL gamma (p <= 10):            {min_non_neel_p10:.7f}  (fixed threshold: 0.01401)")
 
 if __name__ == "__main__":
     main()

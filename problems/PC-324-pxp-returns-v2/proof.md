@@ -1,4 +1,4 @@
-# Uniform Exponential Return Bounds and Strict Néel Isolation in the Bare PXP Chain
+# Uniform exponential return bounds in the bare PXP chain
 
 **Problem:** Physics Commons PC-324 — Bare unit-amplitude PXP ring $H = \sum_{j \in \mathbb{Z}_L} P_{j-1} X_j P_{j+1}$ ($\hbar = 1$), return probability $F_I(t) = |\langle I | e^{-itH} | I \rangle|^2$ for blockade-allowed computational basis states $I \in \mathcal{F}_L$.
 
@@ -11,7 +11,11 @@ This package substantially strengthens our earlier Physics Commons solution `#11
 
 ## Summary of Main Results
 
-All bounds below are **100% computer-assisted proofs verified in pure fixed-point integer arithmetic (`int64_t`/`__int128`) and exact arbitrary-precision rational arithmetic (`fractions.Fraction`)**, with zero trust placed in floating-point arithmetic, BLAS/LAPACK, or numerical ODE solvers. Floating-point SVD and eigendecompositions are used exclusively as untrusted oracles to propose integer witness matrices, which are then independently certified via exact integer Sylvester's criterion, exact integer Gershgorin diagonal dominance, or an exact 3-step `__int128` positive-operator spectral certificate.
+For a primitive motif $w$ of length $p$ and a time interval $J$, write
+$$\gamma_w(J)=\liminf_{L\to\infty,\ p\mid L}-L^{-1}\log \sup_{t\in J} F_{w^{L/p}}(t).$$
+Only lower bounds on these rates are proved. The reference $c=1401/100000$ was motivated by a finite-size Néel estimate. There is no certified upper bound on the Néel rate here. Even two different rigorous lower bounds do not order two unknown rates. Theorem 3 makes no claim of strict dynamical isolation.
+
+The C++ programs generate integer cell bounds. The Python replay uses these bounds and audits selected witnesses and the inequalities combining the cells. Regenerating the full set of local estimates requires running the C++ stage. Floating-point SVD and eigendecompositions propose witnesses.
 
 ### Theorem 1 (Universal All-Basis-States Bound — Zero Periodicity Assumption)
 For **every** ring length $L \ge 1$ and **every** blockade-allowed computational basis string $I \in \mathcal{F}_L$ (with **no periodicity or translation-invariance assumption whatsoever**):
@@ -22,25 +26,25 @@ For **every** ring length $L \ge 1$ and **every** blockade-allowed computational
    $$F_I(t) \le (0.99711)^{\lfloor L/28\rfloor} \qquad \left(\text{effective per-site decay rate } \gamma \ge 1.035 \times 10^{-4}\right).$$
    In particular, uniform exponential decay in $L$ holds for **every** legal computational basis state across a continuous window covering both the $Z_3$ first revival ($t \approx 3.54$) and the entire Néel first revival ($t \approx 4.78$).
 
-### Theorem 2 (Sharp Uniform Bound for All Periodic Seeds of Period $p \le 10$ on $t \in [2, 7]$)
+### Theorem 2 (Uniform Bound for All Periodic Seeds of Period $p \le 10$ on $t \in [2, 7]$)
 For **every** primitive blockade-allowed periodic word $w$ of minimal period $p \le 10$ (covering all **36 cyclic / 34 dihedral** equivalence classes — expanding from the 12 orbits of $p \le 7$ in `#1187`/`#1193`), **every** ring length $L \ge 1$ with $p \mid L$, and **every** $t \in [2, 7]$, letting $I = w^{L/p} \in \mathcal{F}_L$:
 
-- **Exact asymptotic decay rate:** Every motif achieves a certified per-site rate $\gamma_w \ge \mathbf{0.0047214}$, attained at the Néel bottleneck (`01`, $t \in [4.79, 4.80]$):
-  $$F_I(t) \le \min\!\Big(1,\; 1.25\,e^{-0.00472\,L}\Big) \qquad (\text{exact certified prefactor } 1.236642 \le 1.25).$$
+- **Uniform rate bound.** For $J=[2,7]$ every motif has $\gamma_w(J)\ge 0.00472135$. The weakest certificate comes from the Néel cell $t\in[4.79,4.80]$. A convenient finite-size bound is
+$$F_I(t) \le \min\!\Big(1,\; 1.25\,e^{-0.00472\,L}\Big)$$
 - **Exact single-floor closed-form bounds (valid for every $L \ge 1$ with $p \mid L$):**
-  $$F_I(t) \le (0.6985)^{\lfloor L/76 \rfloor} \quad (\gamma = 0.0047213), \qquad F_I(t) \le (0.8358)^{\lfloor L/48 \rfloor} \quad (\gamma = 0.0037368).$$
-  Note that $(0.6985)^{\lfloor L/76 \rfloor}$ retains **100% of the bottleneck decay rate** and holds by trivial all-$L$ dominance ($76 = 2 \times 38$ with $0.835762^2 = 0.698498 < 0.6985$ on every cell with $d=38$, and $d \le 48 < 76$, $\text{val} \le 0.61 < 0.6985$ on every other cell!).
-- **Quantitative leap:** The certified rate $\gamma \ge 0.0047214$ is **$14.4\times$ stronger than `#1193`** ($\gamma \approx 3.27 \times 10^{-4}$), **$248\times$ stronger than `#1187`** ($\gamma \approx 1.91 \times 10^{-5}$), and reaches **$33.7\%$ of the true asymptotic Néel physical ceiling** $\gamma_{\text{Néel}}^{\text{true}} \approx 0.01401$ (at $t \approx 4.78$).
+  $$F_I(t) \le (0.6985)^{\lfloor L/76 \rfloor} \quad (\gamma \approx 0.0047213), \qquad F_I(t) \le (0.8358)^{\lfloor L/48 \rfloor} \quad (\gamma \approx 0.0037368).$$
+  The rational all-length audit in §6.4 checks both floor bounds, including the two halves of each refined cell.
+- **Comparison of proved bounds.** The uniform exponent improves the exponents $-\log(0.9883)/36$ and $-\log(0.9992)/42$ by factors of approximately $14.4$ and $248$, respectively.
 
-### Theorem 3 (Strict Dynamical Isolation of the Néel State Across All Periods $p \le 10$)
+### Theorem 3 (Non-Néel return bounds for $p\le 10$)
 For all **33 canonical / 35 cyclic non-Néel** primitive blockade-allowed periodic orbits of period $p \le 10$ and every $L \ge 1$ with $p \mid L$:
 
 1. **Full window $t \in [2, 7]$ (all 33/33 non-Néel orbits):**
-   $$\gamma_w \ge \mathbf{0.0124203} \quad (2.63\times \text{ certified Néel},\; 38.0\times \text{ \#1193}), \qquad F_I(t) \le \min\!\Big(1,\; 1.75\,e^{-0.01242\,L}\Big).$$
+   $$\gamma_w([2,7])\ge 0.01242025,\qquad F_I(t)\le\min(1,1.75\,e^{-0.01242 L}).$$
 2. **Full window $t \in [2, 7]$ (32/33 non-Néel orbits — every non-Néel orbit except $Z_3$ `001`):**
-   $$\gamma_w \ge \mathbf{0.0144617} > \mathbf{0.01401} = \gamma_{\text{Néel}}^{\text{true}}, \qquad F_I(t) \le \min\!\Big(1,\; 1.84\,e^{-0.01446\,L}\Big).$$
-3. **Strict isolation of ALL 33/33 non-Néel orbits (including $Z_3$ `001`) on $t \in [2, 6.93]$:**
-   Across the entire continuous window $t \in [2, 6.93]$ (zero gaps, covering 98.6% of $[2, 7]$ and the entire $Z_3$ first revival at $t \approx 3.54$ as well as the Néel first revival at $t \approx 4.78$), **every single one of the 33 non-Néel orbits** satisfies $\gamma_w > 0.01401 = \gamma_{\text{Néel}}^{\text{true}}$. Only in the final $0.07$ time-unit edge $t \in [6.93, 7.00]$ approaching the $Z_3$ second revival peak ($t \approx 7.08$) does the certified lower bound for `001` dip modestly from $0.01401$ to $0.0124203$.
+   $$\gamma_w([2,7])\ge 0.0144617,\qquad F_I(t)\le\min(1,1.84\,e^{-0.01446 L}).$$
+3. **Shorter interval including the period-three motif.**
+   All 33 motifs satisfy $\gamma_w([2,6.93])>c$. For the period-three motif the first fine cell where this particular test no longer proves the threshold starts at $t=6.93$. The inequality at the shared endpoint follows from the preceding closed cell.
 
 ---
 
@@ -213,15 +217,17 @@ For a motif of period $p$ and core width $W = k + 2(r_0 + 1)$, placing identical
 
 ### §6.2 Three-Tier Certification Architecture
 1. **Tier 1 (`cert_periodic_k8.cpp`, $k = 8, r_{\text{calc}} = 11, N = 30, h = 1/100$):** Certifies all 34 dihedral motifs across all 250 continuous cells $m = 100, \dots, 349$ ($t \in [2, 7]$; 8,500 cell certificates total) using $27 \times 28$ integer witnesses ($M_U = 2^{20}$) audited via exact integer Gershgorin diagonal dominance. Tier 1 alone certifies $\gamma_w \ge 0.01531 > 0.01401$ for **30 of the 33 non-Néel orbits** (including **all 22 new $p = 8, 9, 10$ orbits**), isolating only 4 motifs with revival windows below $0.015$: `01` ($s \in [2.23, 2.57]$), `00001` ($s \in [2.57, 2.79]$), `0001001` ($s \in [2.94, 3.20]$), and `001` ($s \in [1.69, 1.87] \cup [3.35, 3.50]$).
-2. **Tier 2A (`cert_highk_neel.cpp`, $k = 15, r_{\text{calc}} = 10, N = 35, \text{lo}=1, \text{ro}=1, \dim = 9{,}227{,}465, h = 1/200$):** Upgrades the Néel revival window $s \in [2.22, 2.58]$ (72 fine cells) with $798 \times 799$ integer witnesses ($M_U = 2^{25}$, worst-case matrix independently verified by exact integer Gershgorin with minimum diagonal dominance margin `2,241,126,059,491`). At the global bottleneck $m = 479$ ($s \in [2.395, 2.400]$, $t \in [4.79, 4.80]$), direct $r_0 = r_{\text{calc}} = 10$ embedding ($W = 37, d = 38$) certifies $\text{val} = 0.835762$ and **$\gamma_{\text{Néel}} = 0.0047214$**.
+2. **Tier 2A (`cert_highk_neel.cpp`, $k = 15, r_{\text{calc}} = 10, N = 35, \text{lo}=1, \text{ro}=1, \dim = 9{,}227{,}465, h = 1/200$):** Upgrades the Néel revival window $s \in [2.22, 2.58]$ (72 fine cells) with $798 \times 799$ integer witnesses ($M_U = 2^{25}$, worst-case matrix independently verified by exact integer Gershgorin with minimum diagonal dominance margin `2,241,126,059,491`). At the global bottleneck $m = 479$ ($s \in [2.395, 2.400]$, $t \in [4.79, 4.80]$), direct $r_0 = r_{\text{calc}} = 10$ embedding ($W = 37, d = 38$) certifies $\gamma_{01}([2,7])\ge 0.00472135$.
 3. **Tier 2B (`cert_highk_mopt.cpp`, Capped Fuchs–Caves Positive Operators, $h = 1/200$):** Upgrades the remaining three slow non-Néel revival windows using 3-step exact `__int128` positive-operator certificates:
-   - `00001` ($p = 5$, $s \in [2.57, 2.79]$): $k = 10, r_{\text{calc}} = 10, \dim = 1{,}346{,}269$, $\gamma = 0.0144617 > 0.01401$.
-   - `0010010` (`0001001`, $p = 7$, $s \in [2.94, 3.20]$): $k = 14, r_{\text{calc}} = 11, \dim = 24{,}157{,}817$, $\gamma = 0.0151040 > 0.01401$.
-   - `001` (`100`, $p = 3$): Window 1 ($s \in [1.67, 1.89]$, $k = 12, r_{\text{calc}} = 9, \dim = 1{,}346{,}269$, pushing the entire $Z_3$ first revival above $0.0150$), Window 2 ($s \in [3.35, 3.50]$, $k = 13, r_{\text{calc}} = 11, \dim = 9{,}227{,}465$), and Window 2 endcap ($s \in [3.45, 3.50]$, $k = 14, r_{\text{calc}} = 12, N = 38, \text{lo}=1, \text{ro}=1, \dim = 39{,}088{,}169$), certifying $\gamma \ge 0.0124203$ on full $t \in [2, 7]$ and $\gamma > 0.01401$ across all of $t \in [2, 6.93]$.
+   - `00001` ($p = 5$, $s \in [2.57, 2.79]$): $k = 10, r_{\text{calc}} = 10, \dim = 1{,}346{,}269$, $\gamma \ge 0.0144617 > 0.01401$.
+   - `0010010` (`0001001`, $p = 7$, $s \in [2.94, 3.20]$): $k = 14, r_{\text{calc}} = 11, \dim = 24{,}157{,}817$, $\gamma \approx 0.0151040 > 0.01401$.
+   - `001` (`100`, $p = 3$): Window 1 ($s \in [1.67, 1.89]$, $k = 12, r_{\text{calc}} = 9, \dim = 1{,}346{,}269$, pushing the entire $Z_3$ first revival above $0.0150$), Window 2 ($s \in [3.35, 3.50]$, $k = 13, r_{\text{calc}} = 11, \dim = 9{,}227{,}465$), and Window 2 endcap ($s \in [3.45, 3.50]$, $k = 14, r_{\text{calc}} = 12, N = 38, \text{lo}=1, \text{ro}=1, \dim = 39{,}088{,}169$), certifying $\gamma \ge 0.01242025$ on full $t \in [2, 7]$ and $\gamma > 0.01401$ across all of $t \in [2, 6.93]$.
 
 ### §6.3 Complete Verified Rate Table Across All 34 Dihedral Orbits ($p \le 10$, $t \in [2, 7]$)
 
-| $p$ | Canonical Motif | Worst $m$ | $s_{\text{hi}}$ | Certified $\gamma_w$ | $r_0$ | $W$ | $d$ | Exact $\text{val}$ | Status vs $\gamma_{\text{Néel}}^{\text{true}} = 0.01401$ |
+Table entries for the cell exponents and factors are rounded to nearest for display only. The theorem bounds use smaller rational values verified directly. The last column compares only with the fixed numerical threshold $c$.
+
+| $p$ | Canonical motif | Worst $m$ | $s_{\rm hi}$ | Cell rate (approx.) | $r_0$ | $W$ | $d$ | Factor (approx.) | Test against $c$ |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
 | 1 | `0` | 320 | 3.21 | `0.0220019` | 13 | 36 | 36 | `0.452907` | Strictly $> 0.01401$ |
 | 2 | `01` (Néel) | 239 | 2.40 | **`0.0047214`** | 10 | 37 | 38 | `0.835762` | **Global bottleneck (Néel)** |
@@ -259,10 +265,10 @@ For a motif of period $p$ and core width $W = k + 2(r_0 + 1)$, placing identical
 | 10 | `0010010101` | 198 | 1.99 | `0.0459286` | 15 | 40 | 40 | `0.159272` | Strictly $> 0.01401$ |
 
 ### §6.4 Exact All-$L$ Verification
-`verify_all.py` certifies every bound in 100% exact `fractions.Fraction` arithmetic, including exact rational Taylor upper bounds `exp_upper_frac(x)` for $\text{val}\cdot e^{\gamma d} \le 1$ and exact rational finite-horizon verification of single-floor formulas $(1 - c)^{\lfloor L/D \rfloor}$ across all integers $L \ge 1$ with $p \mid L$.
+For each selected cell the replay checks $\mathrm{val}\,\overline{\exp}(g d)<1$ using the rational Taylor upper bound in §6.4's implementation. The three choices of $g$ are $472135/10^8$, $1242025/10^8$ and $1446170/10^8$. The spacing $d$ is divisible by the period, so $L-d\lfloor L/d\rfloor\le d-p$. The finite-size prefactors use this remainder bound. The replay checks both fine cells wherever a pair replaced a coarse certificate, since comparing rates alone would not imply finite-size dominance. For the shortened interval it also checks the last fine cell ending at $6.93$.
 
 ---
 
 ## §7. Independent Reproducibility
 
-All C++17 certifiers, raw integer certificate files in `data/`, and the master exact-rational Python audit script `verify_all.py` are self-contained and require no external dependencies beyond `clang++` (with Apple Accelerate or OpenBLAS/LAPACK for the untrusted oracle only) and standard Python 3 (`fractions`, `csv`, `struct`, `numpy` for exact int64 matrix multiplication of the $798 \times 799$ Néel witness). Run `python3 verify_all.py` to independently audit all theorems in ~5 seconds, or `./run_all.sh` to regenerate every certificate from scratch.
+Run `python3 verify_all.py` in this directory with NumPy installed for the replay. The C++ regeneration script uses macOS Accelerate for the proposal step.
