@@ -1,0 +1,68 @@
+=== Environment ===
+Python 3.12.3 (standard library only, single-threaded execution)
+
+=== 1. Baseline Replay (#1709: DelicateNorman/pc-open-questions-20261216 @ 4ce1b0ba4b7114b58c6ced332f979efce7087484/covers) ===
+$ sha256sum verify.py
+69415b4e347c9aef8260bf228e5c6d0c5eff61f3d5277e1c1703430f22c1451e  verify.py
+
+$ python3 -B verify.py cube.json
+STRICT DECREASE: t_H < t_G
+EXIT=0
+
+$ python3 -B controls.py
+direct nonuniform spin comparisons 64
+9 malformed inputs rejected; exact hits, multiple roots, trivial covers and inconclusive cases checked
+EXIT=0 (real 0m0.197s)
+
+=== 2. Author Replay (#2077: DelicateNorman/pc-90127 @ 11a82cf2fac54de5bb1881b9652c7dfcb80b540f) ===
+$ python3 -B checks.py
+local floating cases 240 max scaled error < 1e-12
+9 repeated-neighbour and single-angle tests passed
+rank-six example: base, split, joined (exact comparison)
+1003677/5488676
+519900973751781250463/1389374709457574941743
+42415292261354076894375131/69584399038134463875024642
+cube 48 orders checked; tan^2(t_H) < 1/32 < tan^2(t_G)
+Wagner 48 orders checked; tan^2(t_H) < 1/32 < tan^2(t_G)
+negative and double-root controls passed
+EXIT=0 (real 0m1.072s)
+(diff vs author check_output.txt: empty / byte-identical)
+
+$ python3 -B crosscheck.py parity127.py
+cube sheets 1 all 9 cut counts match position 1
+cube sheets 3 all 25 cut counts match position -1
+Wagner sheets 1 all 9 cut counts match position 1
+Wagner sheets 3 all 25 cut counts match position -1
+EXIT=0 (real 0m0.517s)
+
+=== 3. Standalone Independent Verification ===
+$ python3 -Bu independent_check.py
+=== 1. Independent Exact Check of Author Samples ===
+  Rank-6 assembly exact fractions match: g < d < h verified
+  cube 3-sheet nonuniform: t_H=0.122425309 < atan(1/sqrt(32))=0.174969046 < t_G=0.226832956
+  Wagner 3-sheet nonuniform: t_H=0.116429349 < atan(1/sqrt(32))=0.174969046 < t_G=0.226799441
+=== 2. Exhaustive 8-Vertex Simple Triangle-Free Subcubic Check ===
+  All 96 labeled 8-vertex triangle-free cubic graphs (with N(0)={1,2,3}) are isomorphic to Q3 or M8
+  Q3: all 48 root/order 3-step eliminations yield loopless 5-vertex multigraphs
+  M8: all 48 root/order 3-step eliminations yield loopless 5-vertex multigraphs
+=== 3. Theorem 1 (Rank <= 4, Q3, M8, Minors, Subdivisions, Attached Trees) ===
+  K2,3+2parallel (V=5,rank=4): 5 nontrivial (incl. disconnected & sparse-lambda) trials passed
+  K3,3 (V=6,rank=4): 5 nontrivial (incl. disconnected & sparse-lambda) trials passed
+  Cubic6-multigraph (V=6,rank=4): 5 nontrivial (incl. disconnected & sparse-lambda) trials passed
+  Cube Q3 (V=8,rank=5): 4 nontrivial (incl. disconnected & sparse-lambda) trials passed
+  Wagner M8 (V=8,rank=5): 4 nontrivial (incl. disconnected & sparse-lambda) trials passed
+  Wagner+subdiv+leaf (V=10,rank=5): 4 nontrivial (incl. disconnected & sparse-lambda) trials passed
+  Q3-contraction minor (V=7,rank=5): 4 nontrivial (incl. disconnected & sparse-lambda) trials passed
+=== 4. Section 3 Identity & Theorem 2 Tree Assembly ===
+  Section 3 local complex identity: max rel error = 5.766e-16
+  Coincident-neighbour check: M_G=0.413533, M_H'=0.413533 < M_H#=0.706341 = M_H=0.706341
+  Tree assembly Section 6 chain: M_G=0.46499925 == M_S(z) <= M_S(z_hat)=0.72172289 <= M_H=1.20107575
+  Tree assembly lambda|_S=0 weak check: t_H=0.74890393 <= t_G=1.29052432
+  Two-cube wedge (rank 10, 30-vertex 2-sheet cover): t_H=0.06481080 < t_G=0.12387710
+=== 5. Negative & Boundary Controls ===
+  Trivial Q3 covers: P_H2 == P_G^2 exact; |F_H3 - F_G^3|/|F_H3| < 1e-13; |t_H3 - t_G| = 1.02e-06
+  J<0 controls: AF K_3 has t_G=pi/2 but min F_H(t*1)=1.1113>0; signed K_3 gives inversion M_H=0.098141 < M_G=0.120088
+  Triangle obstruction control: root 0 neighbours [1, 2, 3] have edges [(1, 2), (1, 3)]; 3-step independent elimination blocked
+  Boundary check: all negative & boundary controls passed
+ALL INDEPENDENT CHECKS PASSED in 50.83s
+EXIT=0 (real 0m50.908s)
