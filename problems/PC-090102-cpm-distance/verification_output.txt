@@ -1,0 +1,154 @@
+=== [PART 1] python3 -IS verify_all.py --ubsan --replay-w16 ===
+=== PC-090102 Independent Verification Suite ===
+[1] Frozen CPM verified: PP_J5_L20_P37_S000_A001, SHA-256=88f76bb4b0580c04d14df3c591edb2f2d342c8ed310d56881c75438347c7c288
+[2] CSS verified: n=740, rank(Hx)=181, rank(Hz)=181, k=378, row_wt=20, col_wt=5, 1_740 in row(Hx) cap row(Hz) => all kernel weights EVEN
+[3] Girth >= 6 verified (0 four-cycles in Hx and Hz); ord_37(2)=36 => Phi_37 irreducible; MDS over F_{2^36} verified for all 15504 (E) and 15504 (D) 5x5 submatrices => min block j_0 <= 14
+[4] Upper-bound weight-20 logical witnesses verified:
+    X (primary): weight=20, syndrome=0, augmented_rank=182 (181+1)
+      zero-based support (q=37*j+b): 9 45 93 133 177 192 242 294 311 357 374 429 455 487 523 569 593 653 684 734
+    X (alternate): weight=20, syndrome=0, augmented_rank=182 (181+1)
+      zero-based support (q=37*j+b): 5 71 77 137 175 195 239 274 323 362 403 439 448 498 530 563 620 661 675 706
+    Z (primary): weight=20, syndrome=0, augmented_rank=182 (181+1)
+      zero-based support (q=37*j+b): 4 67 87 138 160 207 234 276 314 346 405 434 470 482 526 591 619 636 676 716
+[5] Independent depth-4 partition verified: 180 groups, 36,000 tasks in both Hx and Hz
+[6] Validating all 14 exact deterministic transcripts (W = 6..18, Hx and Hz):
+    Hx W= 6: tasks=36,000, nodes=36,000, pk=0, sub=0, hits=0
+    Hz W= 6: tasks=36,000, nodes=36,000, pk=0, sub=0, hits=0
+    Hx W= 8: tasks=36,000, nodes=36,276, pk=202, sub=0, hits=0
+    Hz W= 8: tasks=36,000, nodes=36,273, pk=213, sub=6, hits=0
+    Hx W=10: tasks=36,000, nodes=609,198, pk=56,672, sub=94, hits=0
+    Hz W=10: tasks=36,000, nodes=609,021, pk=57,173, sub=75, hits=0
+    Hx W=12: tasks=36,000, nodes=11,038,670, pk=2,556,465, sub=6,605, hits=0
+    Hz W=12: tasks=36,000, nodes=10,980,374, pk=2,542,596, sub=5,553, hits=0
+    Hx W=14: tasks=36,000, nodes=255,864,286, pk=122,100,858, sub=374,776, hits=0
+    Hz W=14: tasks=36,000, nodes=252,206,266, pk=121,304,371, sub=333,127, hits=0
+    Hx W=16: tasks=36,000, nodes=7,346,707,073, pk=4,596,569,945, sub=23,974,476, hits=0
+    Hz W=16: tasks=36,000, nodes=7,192,348,315, pk=4,544,227,706, sub=21,907,115, hits=0
+    Hx W=18: tasks=36,000, nodes=274,654,453,723, pk=189,564,858,979, sub=1,659,489,266, hits=0
+    Hz W=18: tasks=36,000, nodes=268,188,666,713, pk=186,528,125,945, sub=1,552,914,239, hits=0
+[7] Running UBSan + ASan replay at W=12...
+[compile] g++ -O2 -g -fsanitize=undefined,address -fopenmp -std=c++20 solve_pc90102.cpp -o solve_ubsan
+[replay UBSan] Hx W=12
+DONE Hx W=12: time=0.341s tasks=36000 nodes=11038670 pk=2556465 sub=6605 hits=0 (39.8 Meff/s)
+  -> BIT-EXACT MATCH with tr_Hx_W12.txt
+[replay UBSan] Hz W=12
+DONE Hz W=12: time=0.265s tasks=36000 nodes=10980374 pk=2542596 sub=5553 hits=0 (51.1 Meff/s)
+  -> BIT-EXACT MATCH with tr_Hz_W12.txt
+[7] Running C++20/OpenMP bit-exact replay through W=16...
+[compile] g++ -O3 -march=native -fopenmp -std=c++20 solve_pc90102.cpp -o solve_pc90102
+[replay] Hx W=6
+DONE Hx W=6: time=0.090s tasks=36000 nodes=36000 pk=0 sub=0 hits=0 (0.4 Meff/s)
+  -> BIT-EXACT MATCH with tr_Hx_W6.txt
+[replay] Hz W=6
+DONE Hz W=6: time=0.063s tasks=36000 nodes=36000 pk=0 sub=0 hits=0 (0.6 Meff/s)
+  -> BIT-EXACT MATCH with tr_Hz_W6.txt
+[replay] Hx W=8
+DONE Hx W=8: time=0.102s tasks=36000 nodes=36276 pk=202 sub=0 hits=0 (0.4 Meff/s)
+  -> BIT-EXACT MATCH with tr_Hx_W8.txt
+[replay] Hz W=8
+DONE Hz W=8: time=0.061s tasks=36000 nodes=36273 pk=213 sub=6 hits=0 (0.6 Meff/s)
+  -> BIT-EXACT MATCH with tr_Hz_W8.txt
+[replay] Hx W=10
+DONE Hx W=10: time=0.074s tasks=36000 nodes=609198 pk=56672 sub=94 hits=0 (9.0 Meff/s)
+  -> BIT-EXACT MATCH with tr_Hx_W10.txt
+[replay] Hz W=10
+DONE Hz W=10: time=0.102s tasks=36000 nodes=609021 pk=57173 sub=75 hits=0 (6.5 Meff/s)
+  -> BIT-EXACT MATCH with tr_Hz_W10.txt
+[replay] Hx W=12
+DONE Hx W=12: time=0.081s tasks=36000 nodes=11038670 pk=2556465 sub=6605 hits=0 (168.9 Meff/s)
+  -> BIT-EXACT MATCH with tr_Hx_W12.txt
+[replay] Hz W=12
+DONE Hz W=12: time=0.074s tasks=36000 nodes=10980374 pk=2542596 sub=5553 hits=0 (182.0 Meff/s)
+  -> BIT-EXACT MATCH with tr_Hz_W12.txt
+[replay] Hx W=14
+DONE Hx W=14: time=0.637s tasks=36000 nodes=255864286 pk=122100858 sub=374776 hits=0 (593.3 Meff/s)
+  -> BIT-EXACT MATCH with tr_Hx_W14.txt
+[replay] Hz W=14
+DONE Hz W=14: time=0.460s tasks=36000 nodes=252206266 pk=121304371 sub=333127 hits=0 (812.3 Meff/s)
+  -> BIT-EXACT MATCH with tr_Hz_W14.txt
+[replay] Hx W=16
+DONE Hx W=16: time=11.473s tasks=36000 nodes=7346707073 pk=4596569945 sub=23974476 hits=0 (1041.0 Meff/s)
+  -> BIT-EXACT MATCH with tr_Hx_W16.txt
+[replay] Hz W=16
+DONE Hz W=16: time=10.442s tasks=36000 nodes=7192348315 pk=4544227706 sub=21907115 hits=0 (1124.0 Meff/s)
+  -> BIT-EXACT MATCH with tr_Hz_W16.txt
+ALL VERIFICATION CHECKS PASSED.
+
+=== [PART 2] python3 -IS audit_transcripts.py ===
+  tr_Hx_W6.txt: 1807 malformed variants rejected
+  tr_Hz_W6.txt: 1807 malformed variants rejected
+  tr_Hx_W8.txt: 1807 malformed variants rejected
+  tr_Hz_W8.txt: 1807 malformed variants rejected
+  tr_Hx_W10.txt: 1807 malformed variants rejected
+  tr_Hz_W10.txt: 1807 malformed variants rejected
+  tr_Hx_W12.txt: 1807 malformed variants rejected
+  tr_Hz_W12.txt: 1807 malformed variants rejected
+  tr_Hx_W14.txt: 1807 malformed variants rejected
+  tr_Hz_W14.txt: 1807 malformed variants rejected
+  tr_Hx_W16.txt: 1807 malformed variants rejected
+  tr_Hz_W16.txt: 1807 malformed variants rejected
+  tr_Hx_W18.txt: 1807 malformed variants rejected
+  tr_Hz_W18.txt: 1807 malformed variants rejected
+NEGATIVE TRANSCRIPT AUDIT PASSED: 25,298 malformed variants rejected (100%).
+
+=== [PART 3] OMP_NUM_THREADS=128 python3 -IS positive_controls.py ===
+=== PC-090102 Positive Control Suite ===
+  PASS w12_deg2              : W=12, hits=1/1, exact planted support recovered
+  PASS w14_deg4_row2         : W=14, hits=1/1, exact planted support recovered
+  PASS w14_multibit_at_W14   : W=14, hits=2/2, exact planted support recovered
+  PASS w14_multibit_at_W16   : W=16, hits=2/2, exact planted support recovered
+  PASS w16_deg2              : W=16, hits=1/1, exact planted support recovered
+  PASS w16_deg4_row0         : W=16, hits=1/1, exact planted support recovered
+ALL 6 POSITIVE CONTROL CASES PASSED.
+
+=== [PART 4] Full exact W <= 18 production run log (OMP_NUM_THREADS=128) ===
+DONE Hx W=6: time=0.091s tasks=36000 nodes=36000 pk=0 sub=0 hits=0 (0.4 Meff/s)
+DONE Hz W=6: time=0.039s tasks=36000 nodes=36000 pk=0 sub=0 hits=0 (0.9 Meff/s)
+DONE Hx W=8: time=0.053s tasks=36000 nodes=36276 pk=202 sub=0 hits=0 (0.7 Meff/s)
+DONE Hz W=8: time=0.062s tasks=36000 nodes=36273 pk=213 sub=6 hits=0 (0.6 Meff/s)
+DONE Hx W=10: time=0.043s tasks=36000 nodes=609198 pk=56672 sub=94 hits=0 (15.5 Meff/s)
+DONE Hz W=10: time=0.039s tasks=36000 nodes=609021 pk=57173 sub=75 hits=0 (17.3 Meff/s)
+DONE Hx W=12: time=0.056s tasks=36000 nodes=11038670 pk=2556465 sub=6605 hits=0 (242.4 Meff/s)
+DONE Hz W=12: time=0.044s tasks=36000 nodes=10980374 pk=2542596 sub=5553 hits=0 (308.1 Meff/s)
+DONE Hx W=14: time=0.602s tasks=36000 nodes=255864286 pk=122100858 sub=374776 hits=0 (628.1 Meff/s)
+DONE Hz W=14: time=0.579s tasks=36000 nodes=252206266 pk=121304371 sub=333127 hits=0 (645.5 Meff/s)
+DONE Hx W=16: time=15.104s tasks=36000 nodes=7346707073 pk=4596569945 sub=23974476 hits=0 (790.7 Meff/s)
+DONE Hz W=16: time=14.867s tasks=36000 nodes=7192348315 pk=4544227706 sub=21907115 hits=0 (789.5 Meff/s)
+  [Hx W=18] progress 2000/36000 (5.6%) elapsed=84.4s
+  [Hx W=18] progress 4000/36000 (11.1%) elapsed=144.9s
+  [Hx W=18] progress 6000/36000 (16.7%) elapsed=202.0s
+  [Hx W=18] progress 8000/36000 (22.2%) elapsed=250.6s
+  [Hx W=18] progress 10000/36000 (27.8%) elapsed=290.1s
+  [Hx W=18] progress 12000/36000 (33.3%) elapsed=327.9s
+  [Hx W=18] progress 14000/36000 (38.9%) elapsed=356.8s
+  [Hx W=18] progress 16000/36000 (44.4%) elapsed=381.0s
+  [Hx W=18] progress 18000/36000 (50.0%) elapsed=402.9s
+  [Hx W=18] progress 20000/36000 (55.6%) elapsed=418.3s
+  [Hx W=18] progress 22000/36000 (61.1%) elapsed=433.2s
+  [Hx W=18] progress 24000/36000 (66.7%) elapsed=448.1s
+  [Hx W=18] progress 26000/36000 (72.2%) elapsed=461.2s
+  [Hx W=18] progress 28000/36000 (77.8%) elapsed=470.6s
+  [Hx W=18] progress 30000/36000 (83.3%) elapsed=476.4s
+  [Hx W=18] progress 32000/36000 (88.9%) elapsed=479.5s
+  [Hx W=18] progress 34000/36000 (94.4%) elapsed=481.1s
+  [Hx W=18] progress 36000/36000 (100.0%) elapsed=481.7s
+DONE Hx W=18: time=481.715s tasks=36000 nodes=274654453723 pk=189564858979 sub=1659489266 hits=0 (963.7 Meff/s)
+  [Hz W=18] progress 2000/36000 (5.6%) elapsed=78.5s
+  [Hz W=18] progress 4000/36000 (11.1%) elapsed=154.1s
+  [Hz W=18] progress 6000/36000 (16.7%) elapsed=229.0s
+  [Hz W=18] progress 8000/36000 (22.2%) elapsed=272.4s
+  [Hz W=18] progress 10000/36000 (27.8%) elapsed=309.4s
+  [Hz W=18] progress 12000/36000 (33.3%) elapsed=345.1s
+  [Hz W=18] progress 14000/36000 (38.9%) elapsed=383.3s
+  [Hz W=18] progress 16000/36000 (44.4%) elapsed=418.6s
+  [Hz W=18] progress 18000/36000 (50.0%) elapsed=451.1s
+  [Hz W=18] progress 20000/36000 (55.6%) elapsed=473.3s
+  [Hz W=18] progress 22000/36000 (61.1%) elapsed=495.4s
+  [Hz W=18] progress 24000/36000 (66.7%) elapsed=510.1s
+  [Hz W=18] progress 26000/36000 (72.2%) elapsed=522.6s
+  [Hz W=18] progress 28000/36000 (77.8%) elapsed=531.5s
+  [Hz W=18] progress 30000/36000 (83.3%) elapsed=537.4s
+  [Hz W=18] progress 32000/36000 (88.9%) elapsed=540.6s
+  [Hz W=18] progress 34000/36000 (94.4%) elapsed=542.1s
+  [Hz W=18] progress 36000/36000 (100.0%) elapsed=542.5s
+DONE Hz W=18: time=542.476s tasks=36000 nodes=268188666713 pk=186528125945 sub=1552914239 hits=0 (838.2 Meff/s)

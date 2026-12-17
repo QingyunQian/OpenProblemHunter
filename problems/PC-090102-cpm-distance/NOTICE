@@ -1,0 +1,17 @@
+PC-090102 · Exact distance of the [[740,378]] pair-partition CPM code (P = 37)
+
+Copyright 2026 Qingyun Qian
+The Hong Kong University of Science and Technology (Guangzhou)
+https://github.com/QingyunQian
+
+Original source code in this directory is licensed under the Apache License,
+Version 2.0 (see LICENSE). Original proof text, documentation, and verification
+records are licensed under CC BY 4.0.
+
+Upstream data attribution:
+- PP37J5L20_n740_k378_d16to20.cpm (SHA-256:
+  88f76bb4b0580c04d14df3c591edb2f2d342c8ed310d56881c75438347c7c288)
+  is the frozen pair-partition CPM CSS code file contributed by Jong Yeon Lee
+  in the Okada-Kasai pair-partition CPM CSS code catalogue
+  (https://kasai.ict.eng.isct.ac.jp/pair_partition_cpm_css_codes_data/contributed_codes/jong_yeon_lee/codes/PP37J5L20_n740_k378_d16to20.cpm).
+  Upstream materials retain their own terms.

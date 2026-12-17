@@ -1,0 +1,53 @@
+# Independent replay of DelicateNorman/pc-90102 @ 70e394091a12ddd28673ee8255f4d85f067e8cca (#1865)
+
+=== 2. check.py quick ===
+X rank 181 -> 182 -> 217; incorrect syndrome weights [66, 62]
+X 0 66 109 132 170 190 234 269 318 357 398 434 480 493 525 558 615 656 670 738
+Z rank 181 -> 182 -> 217; incorrect syndrome weights [62, 58]
+Z 0 43 102 135 159 221 250 274 314 363 391 437 474 493 521 572 621 645 686 706
+All 36 cross-group difference multisets: ten pairs; extended k = 306
+X all 37 duals checked; weight 104
+Z all 37 duals checked; weight 118
+Running controls on plantE
+5400 planted: counts at nt=0..5 20843 5608 5397 5767 9006 4679
+direct 12-column oracles: 1429 yes, 2571 no
+37 shifts x 20 anchors: present at 20, absent through 19 on supplied support
+Running controls on plantD
+5400 planted: counts at nt=0..5 20923 5674 5221 5838 8960 4684
+direct 12-column oracles: 1429 yes, 2571 no
+37 shifts x 20 anchors: present at 20, absent through 19 on supplied support
+X rank 181 -> 182 -> 217; incorrect syndrome weights [66, 62]
+X 0 66 109 132 170 190 234 269 318 357 398 434 480 493 525 558 615 656 670 738
+Reject two altered matrices and two altered supports: OK
+E18.txt recorded: 157483817604
+sampleE.txt matched 66 subtrees, 300151240 nodes
+Rejected eight damaged task records
+Running front on E
+Running reference run/frontE prefix on E
+E prefix 2680 matched 36100
+D18.txt recorded: 154235780119
+sampleD.txt matched 66 subtrees, 254873838 nodes
+Rejected eight damaged task records
+Running front on D
+Running reference run/frontD prefix on D
+D prefix 2680 matched 36100
+quick OK
+=== 3. check.py sample ===
+X rank 181 -> 182 -> 217; incorrect syndrome weights [66, 62]
+X 0 66 109 132 170 190 234 269 318 357 398 434 480 493 525 558 615 656 670 738
+Z rank 181 -> 182 -> 217; incorrect syndrome weights [62, 58]
+Z 0 43 102 135 159 221 250 274 314 363 391 437 474 493 521 572 621 645 686 706
+All 36 cross-group difference multisets: ten pairs; extended k = 306
+X all 37 duals checked; weight 104
+Z all 37 duals checked; weight 118
+E18.txt recorded: 157483817604
+sampleE.txt matched 66 subtrees, 300151240 nodes
+Running front on E
+Running reference run/frontE sample on E
+run/referenceE matched 66 subtrees, 300151240 nodes
+D18.txt recorded: 154235780119
+sampleD.txt matched 66 subtrees, 254873838 nodes
+Running front on D
+Running reference run/frontD sample on D
+run/referenceD matched 66 subtrees, 254873838 nodes
+sample OK
