@@ -1,0 +1,81 @@
+PC-90205 INDEPENDENT VERIFICATION SUITE (SymPy + 50-digit mpmath.iv)
+==============================================================================
+SUITE 1: Exact Symbolic Shell Integrals & Independent Quadrature Cross-Check
+==============================================================================
+  [PASS] All 9 closed-form shell integrals verified symbolically & by 50-digit quadrature.
+  [PASS] Exact c0=2 Theorem 2 integral identity and Pass-2 integral identity verified.
+
+==============================================================================
+SUITE 2: Fermionic Double-Commutator Control & Core-Screening Geometry Check
+==============================================================================
+  [PASS] Fermionic double-commutator identity & exchange nonnegativity verified (M=1..4) + sign-flip control.
+  [PASS] Core-screening pointwise inequality & layer-cake identity verified on 500 random 3D configurations.
+
+==============================================================================
+SUITE 3: Theorem 1 — Exact-Newton Partition-of-Unity Bounds (50-digit iv)
+==============================================================================
+  [PASS] Z>=    1: C0=64 (a=9/5  , ar=14/25) | blowup j=21, S_j>=1.05e+11, V*>=0.8676, R*>=6.88, M_pot<=1.053000 | k^3 >= 14.697 Z
+  [PASS] Z>=    4: C0=45 (a=3/2  , ar=13/20) | blowup j=17, S_j>=2.42e+07, V*>=0.9331, R*>=23.25, M_pot<=1.038867 | k^3 >= 8.665 Z
+  [PASS] Z>=   10: C0=36 (a=3/2  , ar=13/20) | blowup j=12, S_j>=3.88e+05, V*>=0.9323, R*>=7.54, M_pot<=1.038867 | k^3 >= 6.200 Z
+  [PASS] Z>=  100: C0=23 (a=13/10, ar=3/4  ) | blowup j=19, S_j>=8.83e+05, V*>=0.9708, R*>=14.51, M_pot<=1.026515 | k^3 >= 3.166 Z
+  [PASS] Z>=10000: C0=14 (a=13/10, ar=79/100) | blowup j=30, S_j>=3.12e+07, V*>=0.9712, R*>=16.20, M_pot<=1.026515 | k^3 >= 1.504 Z
+  [PASS] Negative control: C0=60 at Z>=1 (a=9/5, ar=56/100) correctly rejected.
+
+==============================================================================
+SUITE 4: Theorem 2 — Explicit L^3 Exterior Electron-Count Bounds (50-digit iv)
+==============================================================================
+  [PASS] ALL Z >= 1 (C0=64): A1=565, A2=16 (lam=23/25, th=23/50) | margins: B2^2>29.16, cross>1256.6, B1^2>373.1
+  [PASS] Z >= 10^4  (C0=14): A1=151, A2=8 (lam=22/25, th=11/25) | margins: B2^2>9.76, cross>358.7, B1^2>4179.5
+
+==============================================================================
+SUITE 5: Theorem 3 — Pass-1 Screened-Insertion Bounds (50-digit iv + Fraction)
+==============================================================================
+  [PASS] Exact rational exponent & stopping-monotonicity (<= 5/3) audit passed for all 6 terms.
+  [PASS] ALL Z>=1  : C3=600 (Cr=228, c_I=0.38) | gain margin>0.00016 | L-ratio<0.3665 | k >= 10.4564 Z^(1/5) (2+log Z)^(1/2)  [< 10.5]
+  [PASS] Z >= 10^4 : C3=350 (Cr=133, c_I=0.38) | gain margin>0.00419 | L-ratio<0.8000 | k >= 7.5671 Z^(1/5) (2+log Z)^(1/2)  [< 7.60]
+
+==============================================================================
+SUITE 6: Theorem 4 — Pass-2 L^{8/3} & Screened-Insertion Bounds (50-digit iv)
+==============================================================================
+  [PASS] Exact rational exponent audit: a=22/69 < 1/3, k-exp=11/57 < 1/5, all 6 terms & monotonicity verified.
+  [PASS] ALL Z>=1  : C4=6380 (A1'=213000, A2'=2.6, Cr=2805) | margin>0.00012 | k >= 44.4935 Z^(11/57) (2+log Z)^(215/798)  [< 44.6]
+  [PASS] Z >= 10^4 : C4=4685 (A1'=111000, A2'=2.6, Cr=2060) | margin>0.00008 | k >= 36.9083 Z^(11/57) (2+log Z)^(215/798)  [< 37.0]
+
+==============================================================================
+SUITE 7: Corollary 5 — Unified Completely Log-Free Polynomial Bounds (ALL Z>=1)
+==============================================================================
+  [PASS] k >= 70 Z^(1/5) CERTIFIED FOR ALL Z >= 1:
+         Regime 1 (1 <= Z <= 10^4)       : Thm 1 covers up to Z <= 8.32e+10
+         Regime 2 (10^4 <= Z <= e^80.5)  : Thm 3 max k/Z^(1/5) <= 68.7320 < 70
+         Regime 3 (Z >= e^80.5)          : Thm 4 peak at t=36.39 < 80.5, max <= 68.8848 < 70
+  [PASS] I_1(Z) > 1 / (12000 Z^(1/3)) CERTIFIED FOR ALL Z >= 1:
+         Regime 1 (1 <= Z < 10^4)        : denom <= 1378.84 * Z^(1/3) < 12000 Z^(1/3)
+         Regime 2 (10^4 <= Z <= e^65.5)  : denom <= 11708.14 * Z^(1/3) < 12000 Z^(1/3)
+         Regime 3 (Z >= e^65.5)          : peak at t=28.71 < 65.5, denom <= 11823.09 * Z^(1/3)
+
+==============================================================================
+SUITE 8: Quantitative Comparison Against Proposer Baseline (plate/shell.md)
+==============================================================================
+  [PASS] Across all 500,500 pairs (1 <= k <= Z <= 1000):
+         Proposer certified : 456,757 (91.26%)
+         Our Thm 1 certified: 490,605 (98.02%)  [+33,848 newly certified pairs]
+         Notable newly certified small-Z pairs: Be (Z=4, k=3,4), B (Z=5, k=3..5), C (Z=6, k=3..6), Ne (Z=10, k=4..10).
+
+  Asymptotic minimum certified k (plate inequality I_k(Z) > k/32):
+           Z |     Proposer |    Our Thm 1 |    Our Thm 3 |    Our Thm 4 |    Best Ours | Factor gain
+  ---------------------------------------------------------------------------------------------
+        10^2 |           28 |            7 |           68 |          181 |            7 |       4.00x
+        10^3 |           60 |           15 |          125 |          305 |           15 |       4.00x
+        10^4 |          130 |           25 |          160 |          419 |           25 |       5.20x
+        10^6 |          600 |          115 |          477 |        1,118 |          115 |       5.22x
+        10^8 |        2,785 |          532 |        1,362 |        2,911 |          532 |       5.23x
+       10^10 |       12,927 |        2,469 |        3,786 |        7,477 |        2,469 |       5.24x
+       10^12 |       60,000 |       11,457 |       10,347 |       19,030 |       10,347 |       5.80x
+       10^15 |      600,000 |      114,565 |       45,742 |       76,367 |       45,742 |      13.12x
+       10^18 |    6,000,000 |    1,145,644 |      198,569 |      303,468 |      198,569 |      30.22x
+       10^24 |  600,000,000 |  114,564,393 |    3,612,980 |    4,702,338 |    3,612,980 |     166.07x
+       10^36 | 6,000,000,000,000 | 1,145,643,923,739 | 1,105,015,021 | 1,081,872,724 | 1,081,872,724 |    5545.94x
+
+==============================================================================
+ALL 8 VERIFICATION SUITES PASSED WITH ZERO ERRORS (EXIT CODE 0).
+==============================================================================
