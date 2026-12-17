@@ -1,0 +1,5 @@
+Any folded global maximizer: 14 < t < 16 and 1/40000 < theta < 1/37000.
+q = 100000000 n = 120000 p = 1
+q*v_infty/sqrt(t) < 32000/32999 < 97/100
+q*v_n/sqrt(t) > 336759/342250 > 98/100
+PASS: v_n - v_infty > 3/10^10.

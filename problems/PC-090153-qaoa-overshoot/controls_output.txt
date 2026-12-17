@@ -1,0 +1,2 @@
+60 small cases of the raw sum and sine identity agree. Max numerical difference: 2.9559723104946025e-15
+Small-order control q=n=2: ratio 0.6420127083438705 < 1
