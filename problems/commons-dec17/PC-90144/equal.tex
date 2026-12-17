@@ -1,0 +1,109 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=16pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs,fancyhdr,mathpazo,microtype,xcolor,hyperref}
+\definecolor{ink}{rgb}{0.04,0.19,0.30}
+\definecolor{teal}{rgb}{0.00,0.38,0.36}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal}
+\newcommand{\capline}[1]{{\sffamily\small\bfseries\color{teal}#1}}
+\newcommand{\topic}[1]{\par\vspace{4pt}\noindent{\color{ink}\large\bfseries #1}\par\nobreak}
+\newcommand{\parthead}[2]{\noindent{\sffamily\bfseries\color{teal}#1}\par\smallskip{\color{ink}\LARGE\bfseries #2\par}\medskip}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\bE}{\mathbb E}
+\newcommand{\id}{\mathbf 1}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}QUANTUM CHANNELS}
+\fancyhead[R]{\sffamily\small\color{teal}PC-90144\quad / \quad PARTIAL RESULT}
+\fancyfoot[L]{\sffamily\small\color{ink}Qingyun Qian\quad / \quad 17 December 2026}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage\quad / \quad 4}
+\begin{document}
+{\color{ink}\huge\bfseries Equal thirds for quantum channels\\[2pt] of Choi rank at most $d+2$\par}
+\medskip
+\textbf{Qingyun Qian} \quad The Hong Kong University of Science and Technology (Guangzhou)
+
+\topic{A rank range for the strong Ruskai--Audenaert conjecture}
+For $d\ge3$, let $\Phi:M_d\to M_3$ be a channel of Choi rank at most $d+2$. Then $\Phi=(\Phi_0+\Phi_1+\Phi_2)/3$ for three channels, each of Choi rank at most $d$. In particular, this covers every qutrit-to-qutrit channel of Choi rank at most five. The ranks six through nine in the unrestricted qutrit question are outside this guarantee.
+
+\medskip
+\noindent\colorbox{teal!8}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{4pt}
+\textbf{Linear equipartition theorem.} Write $\mathcal H_r$ for the real vector space of complex Hermitian $r\times r$ matrices. Put $r=d+2$ with $d\ge3$. Given \emph{any} real linear map $L:\mathcal H_r\to\mathbb R^{d^2}$, there are three matrices $F_i\succeq0$ satisfying
+\[
+ \sum_{i=0}^2 F_i=3I_r,\qquad L(F_i)=L(I_r),\qquad
+ \operatorname{rank} F_i\le d .
+\]
+No independence or positivity assumption on the coordinates of $L$ is needed.\vspace{4pt}}}
+
+\topic{From the theorem to the channel}
+Factor the channel Choi matrix as $J=BB^\dagger$ with $r$ columns, padding by zero columns if needed. Identify $\mathcal H_d$ with $\mathbb R^{d^2}$ and take
+$L(X)=\operatorname{Tr}_{\mathrm{out}}(BXB^\dagger)$. Then $L(I_r)=I_d$. The matrices $BF_iB^\dagger$ are positive with the required partial traces and ranks, and their average is $J$.
+
+\topic{Strategy}
+The starting triple consists of three copies of $I_r$. We vary them in directions preserving the sum and all $d^2$ constraints. A common largest eigenvalue lets us reach three positive matrices of rank $r-1$ simultaneously. We then choose directions within their supports and seek a second simultaneous rank loss. Each synchronization imposes two real equations. A cyclic symmetry forces the four equations to vanish together.
+
+We perturb the first directions and then the linear constraints on the second directions by arbitrarily small amounts. This avoids multiple top eigenvalues at the first synchronization and allows a continuous choice of second directions. Uniform bounds and compactness recover all equalities exactly. This proof is existential.
+
+\newpage
+\parthead{01\quad / \quad SETUP}{Four real equations and the first rank loss}
+Let $G=C_3$ act by cyclic permutations on triples. Write $W=\{z\in\mathbb R^3:\sum_i z_i=0\}$ and $\pi$ for orthogonal projection onto $W$. Take $X=G^{*5}$, the join of five copies of the three-point set. A point has nonnegative weights summing to one and a group label for each positive weight. Simultaneous left translation is free. This four-dimensional complex is 3-connected. Indeed joining with three points attaches three cones along their common base, homotopy equivalent to the wedge of two suspensions of that base. Iterating from three points gives a wedge of four-spheres.
+
+Every continuous equivariant map $X\to W\oplus W$ has a zero. Otherwise normalization gives an equivariant map to a free three-sphere, contrary to Dold's theorem [3].
+
+\topic{A general-position observation}
+Assign arbitrary values in a real $G$-representation to one vertex in each of the five copies of $G$. Translate equivariantly and extend affinely over each face. At any fixed point, evaluation is onto as a function of these parameters. Indeed at least one vertex has positive weight and its orbit occurs only once on that face.
+
+Thus arbitrarily small changes of the vertex parameters suffice to avoid a finite or countable union of smooth strata of codimension at least five. On each relative face interior the joint map of position and parameters is a submersion. For a stratum of codimension $c$ its inverse image has dimension at most the parameter dimension plus $4-c$. Projection to the parameters has measure zero when $c>4$, by smooth charts and the lower dimension. This also works on an open subset of $X$ with a smoothly varying target in local frames, provided evaluation in those frames is onto.
+
+\topic{The first directions}
+Choose five linearly independent $H_j\in\ker L$, possible since $r^2-d^2=4d+4$. Use $(H_j,-H_j,0)$ on the representative vertex of orbit $j$ to define the triple $U^0$ by the construction above. It never vanishes by independence. Its sum is zero, so the maximum over the three largest eigenvalues has a strictly positive minimum $c_0$ on $X$. A triple of negative semidefinite matrices summing to zero would vanish.
+
+Perturb the vertex data in the \emph{full} space $\mathcal H_r^3$ to obtain $U$ uniformly within $\varepsilon$ of $U^0$ in the product Frobenius norm. Put $\lambda_i=\lambda_{\max}(U_i)$ and $Z=\{x:\pi(\lambda)=0\}$. The common value on $Z$ is at least $c_0/2$ for sufficiently small $\varepsilon$.
+
+\newpage
+\parthead{02\quad / \quad SUPPORTS}{A continuous second direction}
+Choose the perturbation so all three maxima are simple on $Z$. In a complex Hermitian matrix the stratum with fixed eigenvalue multiplicities $m_j$ has codimension $\sum_j(m_j^2-1)$, by unitary orbit dimension and the distinct real eigenvalues. A repeated top eigenvalue costs at least three dimensions. Equality of the three maxima costs two more on every product of these strata, since separate scalar shifts vary the three maxima independently. The observation on page 2 applies.
+
+On the invariant open set $O$ where the maxima are simple and all exceed $c_0/3$, define
+\[
+ A_i=I_r-U_i/\lambda_i,\qquad R_i=\operatorname{ran}A_i.
+\]
+Each $A_i$ is positive of rank $r-1$. The support spaces vary smoothly on each open face intersected with $O$, by the simple spectral projection. There is a uniform bound $\|A_i\|_{\rm op}\le C$ independent of small $\varepsilon$. On $Z\subset O$ the common denominator implies
+$\sum_i A_i=3I_r+O(\varepsilon)$ and $L(A_i)=L(I_r)+O(\varepsilon)$.
+
+\topic{Why the next direction can be chosen continuously}
+Let $E_x=\bigoplus_i\mathcal H(R_i)$, with each matrix extended by zero on the perpendicular space. Put $m=d^2$. Consider the equivariant map on triples
+\[
+ T(D)=\left(\sum_i D_i,\quad (L(D_i)-\tfrac13\sum_j L(D_j))_{i=0}^2\right)
+ \quad\text{in } Y=\mathcal H_r\oplus(W\otimes\mathbb R^m).
+\]
+Adjoin a zero row to $T$ with trivial group action on its target $\mathbb R$. Perturb $(T,0)$ uniformly within $\varepsilon$ in operator norm by varying affine vertex data in $\operatorname{Hom}(\mathcal H_r^3,Y\oplus\mathbb R)$ with the induced conjugation action. At each $x\in O$ restriction to $E_x$ is onto as a map of parameters to linear maps, since a linear map on $E_x$ extends to the ambient space.
+
+The restricted matrix has $p=3(d+1)^2$ columns and $q=r^2+2d^2+1$ rows. The strata of rank $k<q$ have codimension $(p-k)(q-k)$ by choosing an invertible $k$-minor and its Schur complement. The least such codimension is
+\[
+ p-q+1=2d-1\ge5 .
+\]
+Hence one perturbation makes the restrictions $M_x:E_x\to Y\oplus\mathbb R$ surjective throughout $O$. For qutrits this is a $44\times48$ matrix, so the codimension is exactly five.
+
+\newpage
+\parthead{03\quad / \quad COMPLETION}{Synchronization and the exact limit}
+The minimum-norm solution $M_x^*(M_xM_x^*)^{-1}(0,1)$ is continuous, nonzero and equivariant. Normalize it to product Frobenius norm one and call it $D$. Its $Y$ output remains zero, so $\|T(D)\|\le\varepsilon$. We only need this residual bound. No uniform bound on the right inverse is required.
+
+On $O$ let $\mu_i$ be the largest eigenvalue of $A_i^{-1/2}D_iA_i^{-1/2}$ acting on $R_i$ alone, with inverses on that space. This triple is continuous and equivariant. Let $h(x)$ be distance to $X\setminus O$ in an invariant metric, or one if $O=X$. The two components
+\[
+ \pi(\lambda),\qquad h(x)\frac{\pi(\mu)}{1+\|\pi(\mu)\|}
+\]
+give a continuous equivariant map into $W\oplus W$ when the second component is extended by zero off $O$. The denominator controls any blowup at the boundary. A common zero exists by page 2. It belongs to $Z\subset O$, hence $\mu_i$ have a common value $\mu$ there.
+
+\topic{Uniform lower bound on the second step}
+Let $a=1/\sqrt{3r}$. Some $D_i$ has an eigenvalue of magnitude at least $a$ by normalization. If it is negative, evaluate $\|\sum D_i\|_{\rm op}\le\varepsilon$ on its unit eigenvector. One other summand has a Rayleigh quotient at least $(a-\varepsilon)/2$. Thus for $\varepsilon<a/2$ some $D_i$ has a positive eigenvalue at least $a/4$. Its eigenvector lies in $R_i$. The generalized Rayleigh quotient gives $\mu\ge a/(4C)$. Consequently
+\[
+ F_i^{(\varepsilon)}=A_i-D_i/\mu
+\]
+is positive and loses at least one further rank on $R_i$, by congruence with $I-A_i^{-1/2}D_iA_i^{-1/2}/\mu$ there. Each matrix vanishes on $R_i^\perp$. Their sum differs from $3I_r$ by $O(\varepsilon)$. The marginal differences in $T$ and the small sum imply $L(D_i)=O(\varepsilon)$ for each $i$. Hence $L(F_i^{(\varepsilon)})=L(I_r)+O(\varepsilon)$. Uniform boundedness gives a converging subsequence as $\varepsilon\downarrow0$. Positivity and rank at most $d$ are closed, proving the theorem.
+
+{\small \textbf{Sources and scope.} [1] \href{https://arxiv.org/pdf/0708.1902}{Ruskai, Section 2}. [2] \href{https://arxiv.org/abs/2607.23066}{Kumar and Wolf}, on equipartition and the weak qutrit result. [3] \href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/matousek1x.pdf#page=162}{Matou\v{s}ek, Theorem 6.2.6}, Dold's theorem. This is a partial answer to \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/1784}{PC-90144}. OpenAI Codex assisted with the argument and drafting. CC BY 4.0.}
+\end{document}

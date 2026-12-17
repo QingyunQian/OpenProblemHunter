@@ -1,0 +1,4 @@
+input 3, rank 5: 20 examples, max Frobenius residual 3.795e-15
+input 4, rank 6: 4 examples, max Frobenius residual 5.216e-15
+input 5, rank 7: 2 examples, max Frobenius residual 2.284e-15
+Proposal verifier: 26 decompositions accepted and 52 invalid controls rejected.
