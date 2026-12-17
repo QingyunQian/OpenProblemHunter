@@ -1,0 +1,13 @@
+all graphs n 2 gap:count [('43/80', 1), ('1', 1)]
+rank flag false, exact gap 671/1280 adjacency rows [4, 4, 3]
+rank flag false, exact gap 679/1280 adjacency rows [2, 5, 2]
+rank flag false, exact gap 683/1280 adjacency rows [6, 1, 1]
+rank flag false, exact gap 703/1280 adjacency rows [6, 5, 3]
+all graphs n 3 gap:count [('671/1280', 1), ('679/1280', 1), ('683/1280', 1), ('43/80', 3), ('703/1280', 1), ('1', 1)]
+4-site label pairs checked 16384
+line configurations after translation 256 pairwise intersecting 2
+map census and four affine-dimension margins passed
+balanced star obstruction detected
+reduced-size bias control, columns 256 max bias 1/16
+exact translation balance on a 32-site single entry
+All finite checks passed.

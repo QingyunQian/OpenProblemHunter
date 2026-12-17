@@ -1,0 +1,11 @@
+{"utc": "2026-12-17T08:26:20+00:00", "event": "Retrieved the earlier pivot and small-bias proof."}
+{"utc": "2026-12-17T08:26:20+00:00", "event": "Retrieved the earlier reference construction."}
+{"utc": "2026-12-17T08:27:45+00:00", "event": "Converted Li et al. to text and checked the two algorithmic baselines."}
+{"utc": "2026-12-17T08:33:21+00:00", "event": "Prepared the first rank test for groups of 4, 5, 7 directions."}
+{"utc": "2026-12-17T08:34:09+00:00", "event": "Recorded the switch from coloring to the affine-dependence count, translation and preliminary trials."}
+{"utc": "2026-12-17T08:36:02+00:00", "event": "Wrote proof, including the balanced star limitation."}
+{"utc": "2026-12-17T08:36:59+00:00", "event": "Implemented the deterministic reference procedure."}
+{"utc": "2026-12-17T08:37:53+00:00", "event": "Adjusted the diagnostic to report the false rank flags observed on four 3-site graphs."}
+{"utc": "2026-12-17T08:37:54+00:00", "event": "Ran python3 -ISB test.py, including 16384 four-site graph/label-pair cases."}
+{"utc": "2026-12-17T08:38:18+00:00", "event": "Reproduced the seeded exploratory rank counts with python3 -ISB pilot.py."}
+{"utc": "2026-12-17T08:38:23+00:00", "event": "Checked the official contributions snapshot. The previous accepted solution found was #2044."}
