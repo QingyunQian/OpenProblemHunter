@@ -1,0 +1,12 @@
+{"utc": "2026-12-17T07:40:09+00:00", "event": "Downloaded the pinned problem statement from the proposers."}
+{"utc": "2026-12-17T07:50:19+00:00", "event": "Downloaded the earlier sufficient tests in #2232."}
+{"utc": "2026-12-17T07:51:40+00:00", "event": "Searched the arXiv API for double-edge factor graphs."}
+{"utc": "2026-12-17T07:52:31+00:00", "event": "Fetched the v3 source for the graph-cover conjecture."}
+{"utc": "2026-12-17T07:52:32+00:00", "event": "Wrote an unsuccessful interpolation draft. The reciprocal logarithm estimate had the wrong sign."}
+{"utc": "2026-12-17T08:04:35+00:00", "event": "Recorded the component argument, extending blocks to overlaps, the exploration estimate and a candidate separation example."}
+{"utc": "2026-12-17T08:07:32+00:00", "event": "Read the convexification part of #2232 to test whether the example was already covered."}
+{"utc": "2026-12-17T08:08:18+00:00", "event": "Derived the three-group counting formula for the complex example."}
+{"utc": "2026-12-17T08:09:05+00:00", "event": "Prepared an integer and rational comparison with direct permutation sums."}
+{"utc": "2026-12-17T08:09:06+00:00", "event": "Ran python3 -IS check.py and recorded results for the biased maxima, overlap control, direct checks and type counts."}
+{"utc": "2026-12-17T08:09:30+00:00", "event": "Downloaded the official contributions data. No solution entry for PC-90201 in this snapshot."}
+{"utc": "2026-12-17T08:10:15+00:00", "event": "Completed the proof, including the limit extension for semidefinite summands."}
