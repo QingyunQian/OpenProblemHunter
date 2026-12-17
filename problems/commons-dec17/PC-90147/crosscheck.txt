@@ -1,0 +1,2 @@
+rank-one sites 0 / one product 0 / two products 0 / cut 2880
+rank-one sites 1 / one product 20160 / two products 5040 / cut 0

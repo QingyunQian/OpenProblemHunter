@@ -1,0 +1,104 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=16pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs,fancyhdr,mathpazo,microtype,xcolor,hyperref}
+\definecolor{ink}{rgb}{0.04,0.19,0.30}
+\definecolor{teal}{rgb}{0.00,0.38,0.36}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal}
+\newcommand{\capline}[1]{{\sffamily\small\bfseries\color{teal}#1}}
+\newcommand{\topic}[1]{\par\vspace{4pt}\noindent{\color{ink}\large\bfseries #1}\par\nobreak}
+\newcommand{\parthead}[2]{\noindent{\sffamily\bfseries\color{teal}#1}\par\smallskip{\color{ink}\LARGE\bfseries #2\par}\medskip}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\bE}{\mathbb E}
+\newcommand{\id}{\mathbf 1}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}NON-LOCAL QUANTUM COMPUTATION}
+\fancyhead[R]{\sffamily\small\color{teal}PC-2114\quad / \quad SUPPLEMENT}
+\fancyfoot[L]{\sffamily\small\color{ink}Qingyun Qian\quad / \quad 17 December 2026}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage\quad / \quad 3}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\N}{\mathcal N}
+\newcommand{\D}{\mathcal D}
+\newcommand{\T}{\mathcal T}
+\newcommand{\R}{\mathcal R}
+\begin{document}
+{\color{ink}\huge\bfseries An open set of counterexamples\\[2pt] to exact parallel repetition\par}
+\medskip
+\textbf{Qingyun Qian} \quad The Hong Kong University of Science and Technology (Guangzhou)
+
+\topic{Statement}
+Write $C_n(\T)$ for the least resource cost, as an infimum in ebits of entanglement of formation, for exact one-round non-local quantum computation of $\T^{\otimes n}$. Alice and Bob may encode locally, exchange finite quantum messages simultaneously, then decode locally. Correlated classical flags are allowed as part of a mixed resource. The question is whether every single-use lower bound multiplies by $n$ [1].
+
+Use qubit inputs $A,B$ and outputs $C,D$, with $A,C$ at Alice. The measured switch $\N$ measures $B$ in the computational basis. At zero Alice keeps $A$. At one Bob gets the result of measuring $A$ in the computational basis. Reset the unused output to zero. Let $\D(X)=\tr(X)I_4/4$.
+
+\noindent\colorbox{teal!8}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{4pt}
+\textbf{Theorem.} Put $\T_0=(49\N+\D)/50$. Every channel $\T$ in the following ball violates the proposed repetition bound.
+\[
+ \tfrac12\norm{\T-\T_0}_{\diamond}\le \tfrac1{2500}\quad\Longrightarrow
+ \qquad
+ C_1(\T)>\tfrac{53}{100},\qquad C_2(\T)\le \tfrac{2499}{2500}.
+\]
+In particular, $2C_1-C_2>151/2500$ throughout a full-dimensional ball of channels.\vspace{4pt}}}
+
+The protocols implement each perturbed target exactly. The displayed numbers bound the costs. The ball allows perturbations in every trace-preserving Hermiticity-preserving direction. No dimension bound on auxiliary messages or resources enters the converse.
+
+\topic{Two experiments suffice for a lower bound}
+For any implemented channel define $\alpha$ as the probability of failing a Bell test on $QC$ when $QA$ is maximally entangled and $B=0$. Define $\beta$ as the average error probability when Alice sends a uniformly random computational-basis bit, $B=1$, and Bob measures $D$ in that basis. For $p_*=2-\sqrt2$ we prove
+\[
+ C_1\ge h_2(p_*)[1-2\sqrt\alpha-2\sqrt\beta]_+ . \tag{1}
+\]
+For $\T_0$ these errors are $3/200$ and $1/100$. In the ball, $\alpha\le77/5000$ and $\beta\le13/1250$ by trace-distance contraction. Thus $\sqrt\alpha<0.1241$ and $\sqrt\beta<0.102$. Also $h_2(p_*)\ge4p_*(1-p_*)=12\sqrt2-16>0.97$. Indeed, the power series of $1-h_2((1+x)/2)$ has only positive even-power terms starting with degree two and coefficients summing to one. Equation (1) gives the stated strict lower bound.
+\newpage
+\parthead{01\quad / \quad CONVERSE}{Imperfect hiding and imperfect readout}
+Fix a pure component of the input-independent shared state in an arbitrary ensemble. Until the averaging step let $\alpha,\beta$ denote its own errors. Let $\sigma_i$ be the state of Alice's outgoing message $M$ and Bob's resource $R$ after Alice encodes basis bit $i$, before Bob acts. Both $R$ marginals are equal by locality. Write $\mu_i$ for the $M$ marginals. Then
+\[
+ \Delta=\tfrac12\norm{\mu_0-\mu_1}_1\le2\sqrt\alpha,\qquad
+ f=\norm{\sqrt{\sigma_0}\sqrt{\sigma_1}}_1\le2\sqrt\beta .
+\]
+For the first bound, decode Alice before Bob decodes in the Bell experiment. The $QM$ marginal is unchanged since Bob's encoder and Alice's decoder act away from it. A purification projected onto the target Bell pair and normalized has trace distance $\sqrt\alpha$ from the original purification. It factors across $QC$ and all other systems. Measuring $Q$ in the original basis and keeping $M$ therefore puts the average trace distance of $\mu_0,\mu_1$ to one common state at most $\sqrt\alpha$. Use the triangle inequality. The case $\alpha=1$ is immediate.
+
+For the second bound, Bob's bit test is a measurement on $MR$, including his local processing at fixed switch one. For effects $E_j$ the triangle inequality and Hilbert--Schmidt Cauchy--Schwarz give $f\le\sum_j\sqrt{\tr(E_j\sigma_0)\tr(E_j\sigma_1)}$. With conditional errors $e_0,e_1$ this is at most $\sqrt{e_0}+\sqrt{e_1}\le2\sqrt\beta$.
+
+\topic{Constrain the largest Schmidt weight}
+Let $p$ be a top eigenvalue of the common $R$ marginal with eigenvector $v$, $q=1-p$, and $P=I_M\otimes\ket v\bra v$. Set
+\[
+ K_i=(I_M\otimes\bra v)\sqrt{\sigma_i},\quad L_i=(I-P)\sqrt{\sigma_i},
+ \quad A_i=K_iK_i^\dagger,\quad B_i=\tr_R(L_iL_i^\dagger).
+\]
+Then $\mu_i=A_i+B_i$ with traces $p,q$. Put $d=\norm{B_0-B_1}_1/2$. One has
+\[
+ p-d-\Delta\le\norm{K_0^\dagger K_1}_1
+ \le f+\norm{L_0^\dagger L_1}_1\le f+\sqrt{q^2-d^2}.
+\]
+For the first step polar decomposition gives the root fidelity of $A_0,A_1$. For $X=\sqrt{A_0}$ and $Y=\sqrt{A_1}$, tracing against $\operatorname{sgn}(X-Y)$ gives $\norm{X^2-Y^2}_1\ge\tr|X-Y|(X+Y)\ge\tr(X-Y)^2$. The last comparison holds in an eigenbasis of $X-Y$. Use $\norm{XY}_1\ge\tr XY$ and $\norm{A_0-A_1}_1/2\le d+\Delta$.
+
+For the middle step add the two cross products to recover $\sqrt{\sigma_0}\sqrt{\sigma_1}$. For the last step let $t_i=\tr(EB_i)$ with $E$ the positive spectral projection of $B_0-B_1$. Splitting on $E,I-E$ gives $\sqrt{t_0t_1}+\sqrt{(q-t_0)(q-t_1)}\le\sqrt{q^2-d^2}$ by squaring and using $t_0-t_1=d$.
+\newpage
+\parthead{02\quad / \quad ACHIEVABILITY}{From a line of mixtures to a channel ball}
+We have $p\le\sqrt2(1-p)+\Delta+f$, hence
+$(p-p_*)_+\le(1-p_*)(\Delta+f)$. When $p\le p_*$, majorization gives entropy at least $h_2(p_*)$. Otherwise use the chord of $h_2$ from $p_*$ to one and the fact that entropy is at least $h_2(p)$. The component cost is at least $h_2(p_*)(1-\Delta-f)$. Average over the ensemble, apply concavity of the square root to both error probabilities, and take the infimum. This proves (1), including for mixed resources.
+
+\topic{An explicit neighborhood of cost zero}
+Write $\T=(1-t)\N+t\R$ with $t=1/50$, so $\R=\D+(\T-\T_0)/t$ is trace preserving and Hermiticity preserving with $\norm{\R-\D}_\diamond\le1/25$. We do not assume complete positivity of $\R$.
+
+Use the four qubit pure projectors $P_j$ at the vertices of a regular Bloch tetrahedron. The effects $F_j=P_j/2$ sum to identity and the duals $D_j=3P_j-I$ satisfy $\tr(F_k D_j)=\delta_{kj}$ by $\tr(P_kP_j)=1/3$ for $k\ne j$. Each dual has trace one and trace norm three. Thus
+\[
+ \R(X)=\sum_{j,k}\tr[(F_j\otimes F_k)X]\,\omega_{jk},\qquad
+ \omega_{jk}=\R(D_j\otimes D_k).
+\]
+The traceless Hermitian $Y=\omega_{jk}-I/4$ has trace norm at most $9/25$. Hence $\norm{Y}_F^2\le\norm{Y}_1^2/2\le81/1250<1/12$, using the positive and negative parts. Partial transpose preserves this norm. A traceless Hermitian matrix of order four has minimum eigenvalue at least $-\sqrt{3/4}\norm{Y}_F$ by Cauchy--Schwarz on the other three eigenvalues. Both $\omega_{jk}$ and its partial transpose are positive definite. The two-qubit PPT criterion [2] implies separability. In particular the displayed decomposition proves complete positivity of $\R$ and full Choi rank.
+
+Each party measures its local tetrahedron and sends its outcome. Both now know the pair. A shared classical table samples a finite product-state decomposition for every possible pair in advance. They prepare the selected outputs locally. This uses a separable resource and implements $\R$ even on reference-entangled inputs by linearity.
+
+\topic{Sharing the two switches}
+Sample two independent shared flags. If both are $\R$, no entanglement is needed. If at least one is $\N$, one Bell pair suffices by the \href{https://github.com/QingyunQian/OpenProblemHunter/blob/0442970767c152b1b1368c793042eb8f30ddf994/problems/PC-002114-parallel-counterexample/proof.md}{two-switch protocol}. For a single switch supply a dummy input to its second slot and run any $\R$ independently. Pad messages to fixed sizes. This ensemble has average entanglement $1-t^2=2499/2500$, proving the upper bound.
+
+{\small\raggedright [1] A. May, \href{https://arxiv.org/abs/2605.02840}{Entanglement cost in non-local quantum computation}, Sec.\ 9.2. \quad
+[2] Horodecki et al., \href{https://arxiv.org/abs/quant-ph/9605038}{Separability of mixed states}. \quad OpenAI Codex assisted with derivation, checks and writing.\par}
+\end{document}

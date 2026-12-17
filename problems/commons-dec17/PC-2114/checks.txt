@@ -1,0 +1,4 @@
+Bell error upper 77/5000 bit error upper 13/1250
+C1 strictly above 265683/500000 C2 at most 2499/2500
+advantage strictly above 15783/250000
+tetrahedron dual PASS, squared Frobenius bound 81/1250

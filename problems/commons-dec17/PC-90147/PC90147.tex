@@ -1,0 +1,174 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=16pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs,fancyhdr,mathpazo,microtype,xcolor,hyperref}
+\definecolor{ink}{rgb}{0.04,0.19,0.30}
+\definecolor{teal}{rgb}{0.00,0.38,0.36}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal}
+\newcommand{\capline}[1]{{\sffamily\small\bfseries\color{teal}#1}}
+\newcommand{\topic}[1]{\par\vspace{4pt}\noindent{\color{ink}\large\bfseries #1}\par\nobreak}
+\newcommand{\parthead}[2]{\noindent{\sffamily\bfseries\color{teal}#1}\par\smallskip{\color{ink}\LARGE\bfseries #2\par}\medskip}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\bE}{\mathbb E}
+\newcommand{\id}{\mathbf 1}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}QUANTUM ERROR CORRECTION}
+\fancyhead[R]{\sffamily\small\color{teal}PC-90147\quad / \quad PARTIAL RESULT}
+\fancyfoot[L]{\sffamily\small\color{ink}Qingyun Qian\quad / \quad 17 December 2026}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage\quad / \quad 5}
+\begin{document}
+{\color{ink}\huge\bfseries A seven-qubit qutrit code must stay\\[2pt] away from stabilizer subspaces\par}
+\medskip
+\textbf{Qingyun Qian} \quad The Hong Kong University of Science and Technology (Guangzhou)
+
+\topic{Result}
+Let $V:\mathbb C^3\to(\mathbb C^2)^{\otimes7}$ be an isometry satisfying the Knill--Laflamme conditions for one arbitrary error. Thus $V^\dagger E V$ is scalar for every Pauli $E$ of weight one or two. Set $P=VV^\dagger$ and $\rho=P/3$.
+
+\medskip
+\noindent\colorbox{teal!8}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{4pt}
+\textbf{Theorem.} For every joint eigenspace projector $\Pi$ of four independent commuting seven-qubit Paulis, in any local product basis,
+\[
+             \tr(\rho\Pi)<\frac{499}{500}.
+\]
+Thus no such three-dimensional code can lie within an eight-dimensional stabilizer subspace. The average leakage from every such subspace exceeds $0.2\%$.\vspace{4pt}}}
+
+The question of existence in \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/1803}{PC-90147} remains open. We allow arbitrary complex amplitudes and degeneracy. The result covers any three-plane in any such parent, including arbitrary rotations inside the parent. It is stable under a common product of single-site unitaries, as local conjugation preserves the linear span of the tested errors.
+
+\topic{Relation to the CWS restriction}
+Chuang et al.\ [1, Corollary 3] excluded a codeword-stabilized (CWS) code of these parameters. Three CWS words belong to a common eigenspace of at least five independent Pauli checks. Indeed, their eigenvalue strings relative to the seven generators of the base stabilizer state have at most two independent differences. At least five independent linear combinations therefore have the same eigenvalues on all three words. The theorem gives an obstruction with four checks and a quantitative separation.
+
+\topic{Proof strategy}
+Suppose $\delta=1-\tr(\rho\Pi)\le 1/500$. The proof uses three facts.
+\begin{enumerate}
+\item A two-site purity bound forces the 22 single-error labels, including the identity, to occur at most twice in each of the 16 syndromes of the parent.
+\item Two commuting low-weight logical operators in an eight-dimensional parent have small individual compression but a large product compression. This imposes quantitative constraints on a distribution of Pauli commutation signs.
+\item The surviving local syndrome patterns either contradict those constraints directly or give a seven-cycle on which there are too many sign changes.
+\end{enumerate}
+Pages 2--4 give the inequalities. Page 5 describes the finite classification. The primary replay uses exact integers and fractions in Python.
+\newpage
+\parthead{01\quad / \quad LOCAL PURITY}{A bound for every two-qubit marginal}
+Take any pair $D$ and its five-site complement. For phase-free Hermitian Pauli labels $E$ write $E\in(i,j)$ for the weights on these two parts. Define
+\[
+ A_{ij}=\sum_{E\in(i,j)}(\tr\rho E)^2,\qquad
+ B_{rs}=\frac13\sum_{F\in(r,s)}\tr(PFPF).
+\]
+Here $A_{00}=1$, and $B_{rs}=A_{rs}$ for $r+s\le 2$ by scalar compression. Use
+\[
+ K_t^{(n)}(i)=\sum_{\ell=0}^t(-1)^\ell 3^{t-\ell}
+                 \binom{i}{\ell}\binom{n-i}{t-\ell}.
+\]
+Let $\widetilde P=Y^{\otimes7}P^{\mathsf T}Y^{\otimes7}$, and put
+$S_{rs}=\tfrac13\sum_{F\in(r,s)}\tr(PF\widetilde P F)\ge0$ by positivity of both projectors. The split MacWilliams and shadow transforms [2,3] are
+\[
+ 128\binom{B_{rs}}{S_{rs}}=
+ 3\sum_{i,j}K_r^{(2)}(i)K_s^{(5)}(j) A_{ij}
+ \binom{1}{(-1)^{i+j}} .
+\]
+Indeed, expand $P$ in the Pauli basis. On a site occupied by $E$, conjugation by the three nonidentity Paulis gives one plus and two minus signs. On an empty site it gives three plus signs. Multiplying these generating polynomials proves the first transform. Spin flip adds one minus per occupied site and gives the second.
+
+\topic{A short integer certificate}
+Set $h_{rs}=128(B_{rs}-A_{rs})$ and $s_{rs}=128 S_{rs}$. The expression
+\[
+ 24h_{00}+10h_{01}+4h_{02}+7h_{10}+3h_{11}+2h_{20}-4s_{01}-6s_{10}
+\]
+is nonpositive. Its coefficient matrix in the $A_{ij}$, with $i$ indexing rows from zero, is
+\[
+ \begin{pmatrix}
+ -768&640&256&576&0&0\\
+ 1216&576&672&96&0&0\\
+ 896&768&192&0&0&0
+ \end{pmatrix}.
+\]
+Consequently $1216 A_{10}+896 A_{20}\le768$. Pauli orthogonality on the chosen two qubits now gives
+\[
+ \tr(\rho_D^2)=\tfrac14(1+A_{10}+A_{20})\le \tfrac{13}{28}.
+ \tag{1}
+\]
+In particular every two-site marginal has rank at least three. For any two-dimensional projector $R$ on this pair, put $p=\tr(R\rho_D)$. Pinching gives $[p^2+(1-p)^2]/2\le13/28$. Thus the two smallest eigenvalues have sum at least $(1-\sqrt{6/7})/2$. The third largest is at least
+\[
+ \eta=\frac{1-\sqrt{6/7}}4>\frac9{500}.
+\]
+\newpage
+\parthead{02\quad / \quad ERROR SPACES}{Why no syndrome can occur three times}
+Let $\mathcal E$ consist of the identity and the 21 single-site nonidentity Paulis. For any three distinct $E_1,E_2,E_3\in\mathcal E$, the $128\times9$ matrix $M=[E_1V\ E_2V\ E_3V]$ satisfies
+\[
+ M^\dagger M=G\otimes I_3,\qquad G_{ij}=\tr(\rho E_i^\dagger E_j).
+\]
+We claim $\lambda_{\min}(G)\ge\eta$. This quantitative independence follows solely from (1) and exact scalar compression.
+
+\topic{Support on at most two sites}
+Enlarge the support to a pair $D$. For a unit coefficient triple $c$ let $T=\sum_i c_i E_i$ act on that pair. Then $\tr(T^\dagger T)=4$ by orthogonality, while $\|T\|_{\rm op}^2\le3$ by the triangle inequality. If $R_3$ projects onto the top three eigendirections of $\rho_D$, then
+\[
+ c^\dagger Gc=\tr(\rho_D T^\dagger T)\ge\eta\,\tr(R_3 T^\dagger T)\ge\eta.
+\]
+
+\topic{Support on three sites}
+Here the three observables commute. Their joint outcomes $s_i=\pm1$ give a Gram matrix which is a convex combination of $zz^\mathsf T$, where $z=(1,s_1s_2,s_1s_3)$. The four possible sign rows are the first three columns of a four-row Hadamard matrix. For any two of the four rows, exactly one of $s_1s_2,s_1s_3,s_2s_3$ takes a common value on them and the opposite value on the other two. Its expectation has modulus at most $\sqrt{6/7}$ by (1). Thus the two most probable rows have total probability at most $(1+\sqrt{6/7})/2$. The third probability is at least $\eta$. The sum of the three corresponding outer products is $4I-zz^\mathsf T$ for the omitted row, with smallest eigenvalue one. This proves the claim.
+
+\topic{A dimension obstruction robust to leakage}
+The label of $E$ is its four-bit syndrome of commutation with the chosen generators. If three labels coincided, the three matrices $E_i\Pi V$ would take values in the \emph{same} eight-dimensional joint eigenspace. The concatenation $N$ of these matrices has a unit null vector $u\in\mathbb C^9$. But
+\[
+ \eta\le\|Mu\|^2\le\|M-N\|_F^2
+       =3\tr(V^\dagger(I-\Pi)V)=9\delta\le 9/500<\eta.
+\]
+This is impossible. This covers the identity and errors on a common site. Also no nonzero product of two such errors can be a stabilizer of the code itself. Its absolute expectation would be one, in conflict with (1).
+\newpage
+\parthead{03\quad / \quad COMMUTING PAIRS}{Testing the logical products}
+Use binary Pauli labels modulo phase, with symplectic form $[x,y]$. Let $S$ be the four-dimensional check space. The logical label group $S^\perp/S$ has 64 elements. For every syndrome occurring twice take the product of its two errors, with phase chosen Hermitian. The distinct nonzero logical classes obtained form $L$. We use an actual representative $E$ of weight at most two for each class. A class is never zero since a weight-at-most-two check would have expectation of modulus at least $1-2\delta$, contradicting (1).
+
+\topic{Small factors, large product}
+For commuting $E,F$ representing distinct classes of $L$, write $V^\dagger EV=aI$, $V^\dagger FV=bI$ and $H=V^\dagger EFV$. The four projections $Q_{st}=(I+sE)(I+tF)/4$ commute with $\Pi$ and each has rank two inside $\Pi$ by independence of the six checks. The smallest eigenvalue $m_{st}$ of
+$V^\dagger Q_{st}V=((1+sa+tb)I+stH)/4$
+is at most $\tr(V^\dagger(I-\Pi)Q_{st}V)$, by taking a unit vector killed by $\Pi Q_{st}V$. Hence $\sum m_{st}\le3\delta$.
+
+For each fixed sign of $st$, the difference of the two minima gives $|a\pm b|\le6\delta$. Their sums give $m_{++}+m_{--}=(1+\lambda_{\min}H)/2$ and $m_{+-}+m_{-+}=(1-\lambda_{\max}H)/2$. By Cauchy--Schwarz on the spectral diameter, for $b_E=\tr(PEPE)/3$ we have
+\[
+ b_E,b_F\le36\delta^2,\qquad b_{EF}=\tr H^2/3\ge
+ \tfrac23(1-3\delta)^2=:c . \tag{2}
+\]
+
+\topic{One probability distribution for all products}
+Sample a physical Pauli label $x$ with probability $\mu(x)=|\tr(Px)|^2/(3\cdot128)$. Orthogonality gives total mass one and $\bE\,(-1)^{[x,E]}=b_E$. Twirling $P$ by $S$ removes all labels outside $S^\perp$ and pinches it in the 16 syndrome spaces. Consequently
+\[
+ \mu(S^\perp)=\tfrac13\sum_j\tr((\Pi_jP\Pi_j)^2)
+ \ge(1-\delta)^2,\qquad \mu(S)\le16\cdot3/128=3/8 .
+\]
+The first bound uses the rank of at most three of $\Pi P\Pi$ and its trace $3(1-\delta)$. Labels equal modulo $S$ give signs agreeing except on probability at most $2\delta$.
+
+Let $T$ be the sums of distinct commuting pairs in $L$. Each vertex has a commuting partner in the finite list below. If $T$ meets $L$, (2) implies $36\delta^2\ge c-4\delta$. If $(T+T)$ meets $L$, the union bound for negative signs implies $36\delta^2\ge2c-1-4\delta$. Both are false even at $\delta=1/500$.
+\newpage
+\parthead{04\quad / \quad FINITE CLASSIFICATION}{The remaining sign cycle}
+On each site let $a,b$ be the four-bit syndromes of $X,Z$. The three nonidentity syndromes are $a,b,a+b$. No site can have rank zero and at most one can have rank one, since the identity already occupies the zero bucket. The rank-one site, if present, can be put last with triple $(0,1,1)$ by changing the generator basis and permuting the local Pauli axes. Here $1$ denotes the first binary unit vector.
+
+A rank-two site is one of the 35 unordered lines $\{a,b,a+b\}$ of distinct nonzero four-bit vectors. Local Clifford permutations allow any ordering. Enumerate multisets of these sites, with repetitions, keeping at most two occurrences of each syndrome. The four generators commute precisely when $\sum_i a_i\wedge b_i=0$ in the six-dimensional exterior square over $\F$. The last line is therefore determined if it exists, as the 35 line wedges are distinct. The replay checks generator independence, reconstructs the syndromes and reduces products modulo the 16 labels of $S$.
+
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+Local ranks & $T\cap L$ & $(T+T)\cap L$ only & Cycle\\
+\midrule
+Seven rank two & 0 & 0 & 2,880\\
+Six rank two, one rank one & 1,344 & 336 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the remaining cases $L$ generates the full quotient and consists of seven labels summing to zero. Their anticommutation graph is a connected cycle. Order the vertices along it. The pairs two steps apart commute and themselves form a seven-cycle. For $x\in S^\perp\setminus S$ the seven signs cannot all be positive, by generation and nondegeneracy of the logical symplectic form. Their product is positive, so they cannot all be negative. At least two edges of the second cycle must disagree. If $D$ counts these disagreements, (2) would give
+\[
+ 2\big((1-\delta)^2-3/8\big)\le \bE D\le 7(1-c)/2.
+\]
+At $\delta=1/500$ the left side exceeds $1.24$ and the right side is below $1.20$. The gap only increases for smaller leakage. This completes the proof.
+
+\topic{Reproduction and sources}
+{\small Run \texttt{python3 -BIS verify.py}. The C++ cross-check keeps all 15 choices of the rank-one label, tests commuting generators directly and counts disagreements on all 14 commuting pairs. It verifies at least four changes there. Source, outputs and checksums accompany the note.
+
+[1] Chuang et al., \href{https://arxiv.org/pdf/0803.3232}{Codeword Stabilized Quantum Codes, Corollary 3}. 
+[2] Shor and Laflamme, \href{https://arxiv.org/abs/quant-ph/9610040}{Quantum MacWilliams Identities}.
+[3] Rains, \href{https://arxiv.org/abs/quant-ph/9611001}{Quantum shadow enumerators}.
+
+OpenAI Codex assisted with derivation, verification and drafting. Text and data CC BY 4.0. Original code Apache-2.0. No official checker verdict is claimed.}
+\end{document}

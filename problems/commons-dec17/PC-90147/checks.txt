@@ -1,0 +1,6 @@
+pair bound: 1216 A10 + 896 A20 <= 768; purity <= 13/28
+leakage: excluded through 1/500 product bound 247009/375000
+all rank two cycle 2880
+one rank-one site one product 1344
+one rank-one site two products 336
+checked 4560 shapes
