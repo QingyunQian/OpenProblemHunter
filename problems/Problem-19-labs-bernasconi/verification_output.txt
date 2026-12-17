@@ -1,0 +1,28 @@
+OpenPhysics-Bench Problem 19 (labs-bernasconi) Independent Exact Verification
+Submission file: submission/sequences.json
+SHA-256: 85feea62495cf0ed07261acc99d58f48686a393333bf947bad9208444228347c
+Bits SHA-256: 53d289ea348167ab6ff21dd13ad5ea45751c311edf51bbc9399062866f74710f
+
+Primary Champion (n = 527):
+  Exact Energy E        = 18727
+  Exact Merit Factor F  = 277729/37454 = 7.41520265
+  Skew-symmetric        = True (odd_lag_E = 0, E mod 8 = 7)
+  Peak Sidelobe (PSL)   = 29
+  Frozen record R_527   = 19343  (margin = -616)
+  Community #159 E_527  = 19199  (margin = -472)
+  L4 target T_527       = 15429
+  Exact Official Score  = 41.016863 (L3)
+  Unrestricted 1-flip   = min E = 18727 (strictly >= 18727: PASS)
+  Unrestricted 2-flip   = min E = 18727 (strictly >= 18727: PASS)
+  Replay checkpoint     = bit-for-bit match at gen=10, w=342 (PASS)
+
+Secondary Independent Record Beat (n = 527):
+  Exact Energy E        = 19263 (F = 7.20887193, margin vs R_527 = -80, PSL = 25)
+  8-sym Hamming dist    = 200 / 527 from primary champion
+
+Outer-Tail Potential Verification (odd-run vs even-run chirp prefixes):
+  [19, 19, 5, 7] (p=50): lags=25, U=25, U/lags=1.0000 (exact lower bound!)
+  [19, 19, 5, 9] (p=52): lags=26, U=26, U/lags=1.0000 (exact lower bound!)
+  [20, 20, 5, 7] (p=52): lags=26, U=250, U/lags=9.6154 (even-run penalty)
+
+ALL INDEPENDENT EXACT BIG-INT & LOCAL-OPTIMALITY CHECKS PASSED!

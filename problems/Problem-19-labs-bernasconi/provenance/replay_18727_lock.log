@@ -1,0 +1,16 @@
+  Loaded 1 warm seeds from pref_fin09_191957.txt (best skew E=6726271)
+=== A800 __dp4a Skew-SAW: n=527 (M=264) mode=0 W=432 steps=12000 gens=65 p_fix=50 seed=35009 ===
+  [NEW BEST] gen=0 w=216 (km=8) t=0.3s: E=23095  F=6.012752
+  [NEW BEST] gen=2 w=235 (km=11) t=1.0s: E=22479  F=6.177521
+  [NEW BEST] gen=7 w=109 (km=13) t=2.6s: E=22079  F=6.289438
+  gen 10/65 | t=3.3s | 15.57M steps/s (3.33B flips/s) | best E=22079 (F=6.28944) | pool[0,1,2,15]=22079,22479,22575,23271
+  [NEW BEST] gen=19 w=26 (km=10) t=6.7s: E=21879  F=6.346931
+  gen 20/65 | t=6.7s | 15.51M steps/s (3.32B flips/s) | best E=21879 (F=6.34693) | pool[0,1,2,15]=21879,22079,22327,23135
+  gen 30/65 | t=10.2s | 15.29M steps/s (3.27B flips/s) | best E=21879 (F=6.34693) | pool[0,1,2,15]=21879,22079,22311,23007
+  gen 40/65 | t=13.2s | 15.67M steps/s (3.35B flips/s) | best E=21879 (F=6.34693) | pool[0,1,2,15]=21879,22079,22135,22759
+  [NEW BEST] gen=41 w=267 (km=11) t=13.9s: E=20903  F=6.643281
+  [NEW BEST] gen=43 w=139 (km=11) t=14.6s: E=20831  F=6.666243
+  [NEW BEST] gen=44 w=349 (km=13) t=15.0s: E=20295  F=6.842301
+  gen 50/65 | t=16.7s | 15.48M steps/s (3.31B flips/s) | best E=20295 (F=6.84230) | pool[0,1,2,15]=20295,20631,20727,21343
+  gen 60/65 | t=20.0s | 15.51M steps/s (3.32B flips/s) | best E=20295 (F=6.84230) | pool[0,1,2,15]=20295,20631,20727,21199
+  gen 65/65 | t=21.8s | 15.49M steps/s (3.31B flips/s) | best E=20295 (F=6.84230) | pool[0,1,2,15]=20295,20631,20727,21183

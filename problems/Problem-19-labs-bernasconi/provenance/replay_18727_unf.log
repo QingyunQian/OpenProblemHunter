@@ -1,0 +1,9 @@
+  Loaded 128 warm seeds from replay_18727_lock_elites.txt (best skew E=20295)
+=== A800 __dp4a Skew-SAW: n=527 (M=264) mode=0 W=432 steps=12000 gens=45 p_fix=0 seed=36009 ===
+  [NEW BEST] gen=9 w=293 (km=5) t=3.7s: E=19911  F=6.974260
+  gen 10/45 | t=3.7s | 13.97M steps/s (3.69B flips/s) | best E=19911 (F=6.97426) | pool[0,1,2,15]=19911,20295,20415,20903
+  [NEW BEST] gen=10 w=342 (km=6) t=4.1s: E=18727  F=7.415203
+  gen 20/45 | t=7.4s | 14.05M steps/s (3.71B flips/s) | best E=18727 (F=7.41520) | pool[0,1,2,15]=18727,19855,19911,20831
+  gen 30/45 | t=11.2s | 13.94M steps/s (3.68B flips/s) | best E=18727 (F=7.41520) | pool[0,1,2,15]=18727,19855,19911,20719
+  gen 40/45 | t=15.0s | 13.87M steps/s (3.66B flips/s) | best E=18727 (F=7.41520) | pool[0,1,2,15]=18727,19855,19911,20719
+  gen 45/45 | t=16.8s | 13.85M steps/s (3.66B flips/s) | best E=18727 (F=7.41520) | pool[0,1,2,15]=18727,19855,19911,20719
