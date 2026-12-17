@@ -1,0 +1,3 @@
+Ball inversion and power identities passed on the rational test set.
+Oblate coordinates, rim derivative and integral tail checks passed.
+Section 6 passed by rational arithmetic. Lower bound for 10^6 S, rounded down: 1753698
