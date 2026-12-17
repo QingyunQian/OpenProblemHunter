@@ -8,7 +8,7 @@ CALIBRATION: CMI Decay in 1D Amplitude-Damped Random Quantum Circuits
     gamma=0.50: CPTP err=2.2e-16, N(I)=I+0.50Z (non-unital), Mele c(gamma)=0.500000 < 1 [PASS]
     gamma=1.00: CPTP err=0.0e+00, N(I)=I+1.00Z (non-unital), Mele c(gamma)=0.333333 < 1 [PASS]
 
-[2] Exact 1D brick-wall Haar-random circuits (n = 6 qubits, 20 realizations):
+[2] Numerical 1D brick-wall Haar-random circuits (n = 6 qubits, 20 realizations):
     gamma=0.00, d= 4: E[I(X:Z|Y)] = [l=1:2.3818e-01, l=2:1.9641e-01, l=3:1.3882e-01, l=4:1.0765e-01, l=5:5.4847e-02]
     gamma=0.00, d= 8: E[I(X:Z|Y)] = [l=1:2.3578e-01, l=2:2.1837e-01, l=3:1.8925e-01, l=4:1.5820e-01, l=5:8.6194e-02]
     gamma=0.00, d=12: E[I(X:Z|Y)] = [l=1:2.6187e-01, l=2:2.5120e-01, l=3:2.2574e-01, l=4:1.8845e-01, l=5:1.0869e-01]
@@ -28,6 +28,8 @@ CALIBRATION: CMI Decay in 1D Amplitude-Damped Random Quantum Circuits
 [4] Negative controls:
     (a) Noiseless (gamma=0, d=12) retains large CMI at l=5: 0.1087 bits [PASS]
     (b) Global even-parity state (n=6): I({0}:{5}|{1..4}) = 1.000000 bits, L1 = 1.000000 [PASS]
-    (c) Full reset limit (gamma=1.0, d=4): max CMI = 3.20e-15 bits [PASS]
+    (b1) Marginalizing an intervening parity bit gives zero endpoint CMI [PASS]
+    (b2) Full-buffer chain rule at all ten nonempty contiguous tripartitions [PASS]
+    (c) Full reset limit (gamma=1.0, d=4): max CMI = 3.36e-15 bits [PASS]
 
-ALL CHECKS PASSED in 0.83s.
+ALL CHECKS PASSED in 2.82s.

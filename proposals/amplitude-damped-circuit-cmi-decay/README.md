@@ -1,29 +1,30 @@
-# Proposal: Conditional-Correlation Decay in Amplitude-Damped Random Circuits
+# Amplitude-damped Haar circuits below the stated high-noise threshold
 
-Calibration and exact small-system simulation package accompanying the Physics Commons problem proposal on depth-uniform exponential decay of the classical conditional mutual information (the average approximate Markov condition) in one-dimensional Haar-random quantum circuits subject to local amplitude-damping noise.
+[Proposal #2002](https://github.com/OpenRSI-Foundation/physics-commons/issues/2002) now asks about $0<\gamma<3/5$. It concerns classical output bits, arbitrary disjoint subsets of sites and a bound uniform in circuit depth. The brickwork layers act as the identity on unmatched sites before the noise step.
 
-## Contents
+Pu et al. already prove a depth-uniform averaged CMI estimate for $3/5\le\gamma<1$ in their Haar ensemble. Their Eq. (S54) concerns sites $j<i$ conditioned on all $r=i-j-1$ intervening bits. In natural units the bound is $2(49/50)^{r/4}$. Divide by $\ln 2$ for bits. Their unmatched sites receive independent one-qubit Haar gates. The proposal makes no claim that the displayed threshold is sharp.
 
-- `verify.py` — Standalone Python 3 (`numpy`) calibration and CMI-profile checker. Verifies the CPTP structure, non-unitality, and Mele et al. (`arXiv:2403.13927`) Pauli contraction factor $c(\gamma) = 1 - (4\gamma - 2\gamma^2)/3$ for single-qubit amplitude damping; simulates exact density matrices for $n = 6$ one-dimensional brick-wall Haar-random circuits across $\gamma \in \{0.0, 0.25, 0.5, 1.0\}$ and depths $d \in \{4, 8, 12\}$; verifies Pinsker's local-Markov inequality (`arXiv:2510.06328`, Eq. (4)) and Mele et al.'s Theorem 2 Pauli discrepancy decay; runs negative controls (noiseless circuits, global parity state with CMI $= 1$ bit, and full-reset limit); and exposes `--check-cmi <json>` to evaluate exact CMI profiles on arbitrary $n$-qubit output distributions.
-- `verification_output.txt` — Exact verbatim output of running `python3 verify.py`.
-- `title.txt` — Proposed issue title.
-- `issue_draft.md` — Full Physics Commons `[New problem]` issue text.
+For consecutive nonempty blocks $A,B,C$ in that order the chain rule gives
+$$
+ I(X_A:X_C\mid X_B)=\sum_{j\in A,\ i\in C} I(X_j:X_i\mid X_{j+1:i-1}).
+$$
+Expand $A$ right to left and $C$ left to right. The identity explains the relevance of (S54) for contiguous blocks. Omitting intervening sites changes the conditioning.
 
 ## Reproduction
 
-```bash
+Run with Python 3 and NumPy, with assertions enabled.
+
+~~~sh
 python3 verify.py
-```
-
-To evaluate exact CMI and Pinsker Markov error for a custom $n$-qubit output distribution stored in JSON (`{"n": int, "probs": [float, ...]}`):
-
-```bash
 python3 verify.py --check-cmi distribution.json
-```
+~~~
 
-## Primary References
+The second command accepts an object with integer n and a probs array of length $2^n$. The [program](verify.py) computes a profile with a singleton left endpoint, a complete intermediate buffer and the remaining suffix. It includes a parity example with a missing site and checks the chain rule above. Results are floating-point diagnostics. No finite run settles the depth-uniform problem. [Example output](verification_output.txt) · [Original work record](trace/session_trajectory_redacted.jsonl).
 
-- S.-u. Lee, S. Ghosh, C. Oh, K. Noh, B. Fefferman, and L. Jiang, *Classical simulation of noisy random circuits from exponential decay of correlation*, preprint (October 2025), [arXiv:2510.06328](https://arxiv.org/abs/2510.06328).
-- A. A. Mele, A. Angrisani, S. Ghosh, S. Khatri, J. Eisert, D. Stilck França, and Y. Quek, *Noise-induced shallow circuits and the absence of barren plateaus*, Nature Physics **22**, 751–756 (2026), [arXiv:2403.13927](https://arxiv.org/abs/2403.13927).
-- S. Shravan, M. Raza, and A. Shlosberg, *Efficient simulation of noisy IQP circuits with amplitude-damping noise*, preprint (April 2026), [arXiv:2604.05036](https://arxiv.org/abs/2604.05036).
-- Catalog pointer: QIQCOP Zoo record `op_72937f30974953ba` (https://qiqc-op.com/problem/op_72937f30974953ba/).
+## References
+
+- [Pu, Wang, Dong, Wu and Lv, *Efficient Classical Algorithm for Non-Unital Noisy Quantum Circuit Sampling*](https://arxiv.org/abs/2612.01582), [Supplement V, Theorem 2 and Eq. (S54)](https://arxiv.org/pdf/2612.01582#page=37).
+- [Lee, Ghosh, Oh, Noh, Fefferman and Jiang, *Classical simulation of noisy random circuits from exponential decay of correlation*](https://arxiv.org/abs/2510.06328), Definition 1 and Theorems 1–2.
+- [Mele et al., *Noise-induced shallow circuits and the absence of barren plateaus*](https://arxiv.org/abs/2403.13927), for the observable diagnostic.
+
+The original proposal was prepared with Antigravity. OpenAI Codex assisted with the [review revision](https://github.com/OpenRSI-Foundation/physics-commons/issues/2002#issuecomment-7797097482).
