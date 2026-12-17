@@ -1,0 +1,60 @@
+=== SHA256SUMS.txt check ===
+AI_TRAJECTORY.md: OK
+Coercivity.lean: OK
+LICENSE: OK
+PROOF.md: OK
+README.md: OK
+lake-manifest.json: OK
+lakefile.toml: OK
+lean-toolchain: OK
+outputs/verification_output.txt: OK
+trace/session_trace.jsonl: OK
+useries_crosscheck.py: OK
+verify_pc90160.py: OK
+
+=== python3 -B verify_pc90160.py --python-only ===
+Field identities and cubic coefficients passed
+Jump coefficients and all 1000 exact cancellation conditions passed
+Rational scales passed, smallest jump exponent 93/20, final gap 49983/800000
+ALL VERIFICATION CHECKS PASSED
+
+=== python3 -B useries_crosscheck.py ===
+V*=0.000 A=0.00800 n=160 worst=ray 2.56e-11 mass=1.699e-06 cubic=3.734e-08 control=0.29
+V*=0.000 A=0.00400 n=160 worst=ray 5.59e-11 mass=1.059e-07 cubic=1.165e-09 control=1.16
+V*=0.000 A=0.00200 n=160 worst=ray 4.63e-11 mass=6.616e-09 cubic=3.64e-11 control=4.66
+V*=0.000 A=0.00100 n=160 worst=ray 4.3e-11 mass=4.134e-10 cubic=1.137e-12 control=18.64
+observed mass and cubic orders [[4.0034, 5.0021], [4.0009, 5.0005], [4.0002, 5.0001]]
+V*=0.000 A=0.00800 n=224 worst=ray 7.66e-11 mass=1.699e-06 cubic=3.734e-08 control=0.29
+V*=0.000 A=0.00400 n=224 worst=ray 6.73e-11 mass=1.059e-07 cubic=1.165e-09 control=1.16
+V*=0.000 A=0.00200 n=224 worst=ray 5.73e-11 mass=6.615e-09 cubic=3.64e-11 control=4.66
+V*=0.000 A=0.00100 n=224 worst=ray 1.48e-10 mass=4.134e-10 cubic=1.137e-12 control=18.64
+observed mass and cubic orders [[4.0034, 5.0021], [4.0009, 5.0005], [4.0002, 5.0001]]
+V*=0.125 A=0.00800 n=160 worst=ray 5.74e-11 mass=6.498e-06 cubic=8.504e-08 control=0.10
+V*=0.125 A=0.00400 n=160 worst=ray 9.19e-11 mass=4.061e-07 cubic=2.653e-09 control=0.40
+V*=0.125 A=0.00200 n=160 worst=ray 5.59e-11 mass=2.538e-08 cubic=8.288e-11 control=1.59
+V*=0.125 A=0.00100 n=160 worst=ray 3.13e-11 mass=1.586e-09 cubic=2.59e-12 control=6.34
+observed mass and cubic orders [[4.0, 5.0023], [4.0, 5.0006], [4.0, 5.0001]]
+V*=0.125 A=0.00800 n=224 worst=ray 1.49e-10 mass=6.498e-06 cubic=8.504e-08 control=0.10
+V*=0.125 A=0.00400 n=224 worst=ray 9.45e-11 mass=4.061e-07 cubic=2.653e-09 control=0.40
+V*=0.125 A=0.00200 n=224 worst=ray 1.55e-10 mass=2.538e-08 cubic=8.288e-11 control=1.59
+V*=0.125 A=0.00100 n=224 worst=ray 1.31e-10 mass=1.586e-09 cubic=2.59e-12 control=6.34
+observed mass and cubic orders [[4.0, 5.0023], [4.0, 5.0006], [4.0, 5.0001]]
+two paths, A=0.002, |P-K| at upper/lower heights [2.6845612691305906e-06, 5.2772380316014515e-06]
+two paths, A=0.001, |P-K| at upper/lower heights [8.386962462842337e-08, 1.642759559647178e-07]
+two paths, A=0.0005, |P-K| at upper/lower heights [2.6207141794818852e-09, 5.128598082007807e-09]
+observed orders on the two paths [[5.0004, 5.0056], [5.0001, 5.0014]]
+INDEPENDENT U-SERIES CHECKS PASSED
+
+=== python3 -u -B independent_check.py ===
+[1/5] Symbolic double-null reduction, constraints, and cubic kernel...
+  -> Symbolic double-null, Raychaudhuri, endpoint, and cubic checks passed.
+[2/5] Exact rational weights, 1000 moments, and scale bounds...
+  -> All 1000 moments and rational bounds passed (min jump=93/20, gap=49983/800000).
+[3/5] Polar decomposition, coercivity margin, and non-flat negative control...
+  -> Polar identities, ratio 149/204 < 1, and non-flat pulse controls passed.
+[4/5] High-precision (25-digit) jump extraction on twisted flat pulse...
+  -> N=4 jump errors at delta=0.01, 0.005: 5.9165e-01, 4.3521e-02 (order=3.76, rel=1.432e-04)
+[5/5] Independent complex-t ODE & terminal extremal invariant check...
+  -> Complex-t upper/lower |P_left - K| = 3.890e-10, 2.779e-10 (amp=0.002).
+  -> Extremal terminal invariant residuals: |m+1/(2r)-1|=1.51e-12, |q-k(1-1/r)^2|=1.29e-08
+INDEPENDENT REVIEW VERIFICATION PASSED in 55.39s
