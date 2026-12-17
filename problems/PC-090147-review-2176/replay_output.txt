@@ -1,0 +1,48 @@
+=== Author replay: python3 -BIS verify.py ===
+physical transforms and canonical list checked
+r x y z t : type, denominator, [margin, max other, negative mass, coset mass, slack]
+0 1 3 3 0 : direct 9 -
+0 2 2 2 1 : dual 16 (99999826, -2, 325000002, 0, 1699960722)
+0 2 2 3 0 : direct 9 -
+2 0 2 2 1 : dual 42 (100000000, 0, 570000000, 2500000, 3620000000)
+2 0 2 3 0 : open 0 -
+2 1 1 1 2 : dual 18 (100000000, 0, 437500000, 0, 900000000)
+2 1 1 2 1 : open 0 -
+2 1 1 3 0 : open 0 -
+2 1 2 2 0 : open 0 -
+4 0 0 0 3 : dual 24 (100000000, 0, 775000000, 0, 3300000000)
+4 0 0 1 2 : dual 19 (100000000, 0, 500000000, 0, 400000000)
+4 0 0 2 1 : dual 218 (99997688, 0, 827083416, 20052082, 15324766840)
+4 0 0 3 0 : dual 16 (100000000, 0, 306250000, 0, 2900000000)
+4 0 1 1 1 : open 0 -
+4 0 1 2 0 : open 0 -
+4 1 1 1 0 : open 0 -
+6 0 0 0 1 : direct 9 -
+6 0 0 1 0 : direct 9 -
+4 subgroup + 7 dual exclusions; 7 unresolved types.
+EXIT_CODE=0
+
+=== Author replay: python3 -BIS independent.py ===
+admissible ordered-digit multisets 60807
+[0, 2, 2, 2, 1] -99999826 -2 1699960722
+[2, 0, 2, 2, 1] -100000000 0 3620000000
+[2, 1, 1, 1, 2] -100000000 0 900000000
+[4, 0, 0, 0, 3] -100000000 0 3300000000
+[4, 0, 0, 1, 2] -100000000 0 400000000
+[4, 0, 0, 2, 1] -99997688 0 15324766840
+[4, 0, 0, 3, 0] -100000000 0 2900000000
+EXIT_CODE=0
+
+=== Author replay: python3 -B controls.py (via uv + numpy) ===
+mutations rejected: 27
+block tests (including ranks 0,1,2,3): 200
+coset vs block normalizations: 100
+EXIT_CODE=0
+
+=== Independent verification: python3 -B independent_check.py ===
+[PASS] Part 1: Physical transforms, Eq. (1), 2+5 split, and 1/28 bound verified.
+[PASS] Part 2: 170,544 multisets -> 60807 admissible -> 18 canonical orbits verified.
+[PASS] Part 3: Steane K=2 vs K=3 sharpness, Eq. (2) saturation, Eq. (3), Eq. (6), and 3x3 blocks verified.
+[PASS] Part 4: All 18 certificates, tightness of k, and 21 negative controls verified.
+ALL INDEPENDENT CHECKS PASSED.
+EXIT_CODE=0
