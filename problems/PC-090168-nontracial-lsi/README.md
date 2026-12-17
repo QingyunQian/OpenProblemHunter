@@ -41,3 +41,5 @@ The diagnostic has no role in the proof. There is no official checker verdict. T
 [Beigi, Datta and Rouzé](https://arxiv.org/abs/1804.10100) give the single-site formula and qubit results. [Dong et al.](https://arxiv.org/abs/2606.17729v3) give a dimension-free approximate bound. [Fang](https://arxiv.org/abs/2610.00187v2) supplies the tracial comparison and interpolation method. The new part proposed here is the weighted inequality and control of its additional scalar term at the sharp constant.
 
 OpenAI GPT-6 in Codex assisted with research, proof development, coding, verification and drafting.
+
+[Timestamped session excerpts](trace/session.jsonl) · [Provenance and reading guide](trace/README.md)
