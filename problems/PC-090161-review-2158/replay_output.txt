@@ -1,0 +1,47 @@
+Python 3.12.3
+SHA-256(grams.json) = dd7010dc041b2664bf12b8b56be198ee5856895f5b3996c7808aab249494e43d
+
+=== AUTHOR REPLAY: python3 -B verify.py ===
+Exit code: 0 (real 4.75s, user 4.70s, sys 0.04s)
+diff -u check_output.txt replay.txt: IDENTICAL (exit 0)
+
+Normalized Gram loss: 16299872361702203574575053183/592382783534578209611154676776960
+Coefficient numerators: [[2827834627, -16476822586, 8041296146], [13876883622, -13363961497, 511692066], [4840368020, 29193971, 63681987]]
+Coefficient numerators: [[422426867, -3453577417, 282006895], [7193494405, -10291243099, 1723015251], [4905663714, -1164210564, 630122464]]
+Coefficient numerators: [[554042747, -3925852666, 329997772], [8941029464, -14638063805, 2218982353], [8167932527, -3813913080, 2520649237]]
+Coefficient numerators: [[973266263, -5806263386, -817945294], [14294944440, -17454853991, 808945407], [8778976518, -2326800659, 2140903119]]
+Coefficient numerators: [[1618110698, -8597358782, 766569873], [20279799996, -30364982746, 9182562573], [5933812590, 4130229452, -2422243229]]
+Coefficient numerators: [[2218554444, -14091853014, 2803385039], [34486233272, -66092227487, 25569798759], [20649817273, -6088944815, 1964835015]]
+Coefficient numerators: [[4476485125, -18178962741, -4878508767], [42554723968, -38374535029, -2215268650], [23306321863, -10589208534, 5975101207]]
+second derivative constants 3 10
+chords to 2001 intervals 1347 max depth 6
+full tail False constant -0.0354228782175 upper excluding constant -0.015465498970200725
+full tail True constant 0.0 upper excluding constant -0.013504444528721649
+variation bound 3.2259573181108823 all later suffixes negative or zero
+PASS: alpha <= 4180804369562049895745508830745347/49365231961214850800929556398080000 < 0.084695
+
+=== AUTHOR OPTIONAL: python3 -B checks.py ===
+Exit code: 0 (real 9.71s, user 9.60s, sys 0.11s; numpy 2.4.3, scipy 1.17.1)
+
+rejected 6 corruptions
+graph, Pick and direct Gram tests: 56
+
+=== AUTHOR OPTIONAL: python3 -B audit.py ===
+Not executed: python-flint (flint) is not installed in the remote compute environment.
+Superseded by independent outward-rounded IEEE-754 interval verification in independent_check.py.
+
+=== INDEPENDENT CHECK: python3 -B independent_check.py ===
+Exit code: 0 (real 37.42s, user 37.31s, sys 0.10s)
+
+1. Verifying rational Gram certificate in exact Fraction arithmetic...
+  [Check 1] Exact loss = 16299872361702203574575053183/592382783534578209611154676776960 (2.75157766477e-05 < 3e-5)
+  [Check 1] Exact alpha_r <= 4180804369562049895745508830745347/49365231961214850800929556398080000 (0.084691273665 < 0.084695)
+2. Verifying physical junctions, pencils, kernels, and direct Gram matrices...
+  [Check 2] Physical junction, kernel PSD, Eq. (1), Eq. (4) & concrete matrix checks passed
+3. Verifying finite range a in [1, 2001] by outward-rounded interval arithmetic...
+  [Check 3] Finite range [3, 2001]: verified 1347 outward-rounded cells (max depth 6)
+4. Verifying infinite range a >= 2001...
+  [Check 4] Infinite range a >= 2001 verified (64-bin TV bound = 3.063071 < 3.23)
+5. Verifying adversarial & negative controls...
+  [Check 5] Negative controls verified (6 corruptions rejected, illegal sequences > 0.084695, shifted target 0.7230 fails)
+ALL INDEPENDENT CHECKS PASSED in 36.50s (exit 0)
