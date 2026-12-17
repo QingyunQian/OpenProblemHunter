@@ -1,0 +1,71 @@
+
+==============================================================================
+CHECK 0: EJM Basis, Entanglement Invariants, and SU(2) Covariance
+==============================================================================
+Orthonormality max error: 3.331e-16
+All 4 EJM states verified: lambda_+/- = (2 +/- sqrt(3))/4, S0 = 0.3545789027 ebits
+SU(2) local equivalence (U_k x U_k)|Phi_k><Phi_k|(U_k^dag x U_k^dag) = |Phi_0><Phi_0| verified (< 1e-14).
+1-ebit teleportation LOCC completeness err=2.14e-15, Born err=9.99e-16
+Singular values of {Phi_k Phi_j^dag : j != k}: [1.224745 1.224745 1.224745 0.      ] (exact rank 3 = sl_2(C))
+
+==============================================================================
+CHECK 1: Theorem 1 — Universal Closed-Form PPT Dual Witness (All D >= 1)
+==============================================================================
+Symbolic trace check [(Tr(M_S)+3 Tr(M_T))/4 - (1+sqrt(3)h)^2/16] = 0
+Symbolic Schur check [(3/4) <tau| A_T^(-1) |tau> - (1 - s)] = 0
+Symbolic Block 1 check [M_T - (g/2)|e0><e0| = r|u><u| >= 0] PASSED.
+Symbolic identity |phi^-><phi^-|^{TB} = (1/2)(|psi^-><psi^-| - |psi^+><psi^+| + |phi^+><phi^+| + |phi^-><phi^-|) PASSED.
+Symbolic x=1 boundary bound: sqrt(6)/8 + 7/16 = 0.7436862178 < 1 PASSED.
+  D=1 (1.0)                     : UB=0.7436862178 < 1, min_ev(Y - rho_k - B_k^TB) across k=1..4 = -1.13e-16
+  D=2 (0.7, 0.3)                : UB=0.9990369576 < 1, min_ev(Y - rho_k - B_k^TB) across k=1..4 = -1.83e-16
+  D=3 (0.67, 0.20, 0.13)        : UB=0.9999906014 < 1, min_ev(Y - rho_k - B_k^TB) across k=1..4 = -4.82e-16
+  D=4 (0.75, 0.15, 0.07, 0.03)  : UB=0.9936828818 < 1, min_ev(Y - rho_k - B_k^TB) across k=1..4 = -3.45e-16
+
+==============================================================================
+CHECK 2: Theorem 2 — Closed-Form Block-Positive SEP Witness W_magic
+==============================================================================
+Symbolic trace Tr(Y_magic)/4 = sqrt(lam0)*sqrt(1 - lam0)/2 + 3/4
+Symbolic identity <a,b|W_magic|a,b> == F(x0,x1,z0,z1) verified (exact 0).
+Symbolic quadratic form X^dag Q(a,b,c) X == F(x0,x1,z0,z1) verified (exact 0).
+Exact minors on perm (3,0,1,2):
+  Delta_1 = (a**2 + c**2)/2
+  Delta_2 = (a**2 + c**2)*(2*a**2 - sqrt(3)*b**2 + 2*b**2 + 2*c**2)/8
+  Delta_3 = -c**2*(-2 + sqrt(3))*(a**2 + b**2 + c**2)**2/16
+  Delta_4 = 0
+Exact symbolic LDL^T factorization Q_perm = L diag(d1, d2, d3, 0) L^T verified!
+  Adversarial min <a,b|W_magic|a,b> over k=1..4 for D=2 (0.60, 0.40)      : +8.892e-11
+  Adversarial min <a,b|W_magic|a,b> over k=1..4 for D=2 (2/3, 1/3)        : +5.843e-11
+  Adversarial min <a,b|W_magic|a,b> over k=1..4 for D=3 (0.65, 0.34, 0.01): +5.432e-10
+
+==============================================================================
+CHECK 3: Theorem 3 — Exact Tail-Truncation Inequality Sanity Check
+==============================================================================
+200 random operator trials: exact identity verified (< 1e-14), max ratio lhs/rhs = 0.979940 <= 1.
+
+==============================================================================
+CHECK 4: Lemma B & Theorem 4 — Symbolic, Integer, and High-Precision Entropy Proof
+==============================================================================
+Exact symbolic identity G'''(r) = 16(r+1)(25r^2 - 58r + 25) / [r(r-1)(5r^2 - 2r + 5)^2] verified!
+Quadratic 25r^2 - 58r + 25 < 0 on [2/3, 1]: roots are 0.572122 < 2/3 and 1.747878 > 1.
+Hence G'''(r) > 0 strictly for all r in [2/3, 1)!
+Exact integer/analytic checks at r0 = 2/3:
+  x(2/3) = 36/53 > 2/3 (108 > 106)
+  53^53 > 2^53 * 36^36 * 16^16  =>  G(2/3)   = +0.035618834259 > 0
+  53^14 > 2^78                  =>  G'(2/3)  = +0.506202235351 > 0
+  53^10/2^42 < 40000 < e^11 < e^(864/53) => G''(2/3) = -5.711149240449 < 0
+Exact limits as r -> 1^-: G -> 0, G' -> 0, G'' -> oo
+Case 1 bound: log_2(3) - 1/3 = 1.2516291674 > 1 (since 3^3 = 27 > 16 = 2^4)
+500-point mpmath sweep on [r_min, 1-1e-10]: all H > 1, H(r_min) = 1.0110262775 ebits
+
+==============================================================================
+CHECK 5: Bonus — Exact Closed-Form Strict Separation E_PPT^exact(EJM) < 1 = E_SEP^exact(EJM)
+==============================================================================
+Exact closed-form D=2 PPT POVM at x = 13/20 (S = 0.9340680554 < 1 ebit):
+  Symbolic M_0 >= 0 (exact 2x2 dets 1/400 > 0, 43/5000 > 0) and M_0|Phi_0,tau> = |Phi_0,tau>. PASS.
+  50-digit mpmath.iv LDL^T of M_0^(T_BRB): ALL 16 pivots > 0 (min pivot lb = 7.126944e-03, min eig = 1.812191e-03). PASS.
+  4-outcome completeness ||sum M_k - I_16|| = 5.47e-16, max Born err = 1.11e-16. PASS.
+Certified strict separation: log_2(3) - 2/3 (0.918296) <= E_PPT^exact(EJM) <= 0.934068 < 1 = E_SEP^exact(EJM) = E_LOCC^exact(EJM).
+
+==============================================================================
+ALL CHECKS PASSED WITH EXIT CODE 0!
+==============================================================================
