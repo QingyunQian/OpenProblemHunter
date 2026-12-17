@@ -1,0 +1,111 @@
+Physics Commons PC-90156 — Unconditional Verification of I_n <= n(n - 1) for ALL n >= 1
+Python 3.11.5, mpmath iv.dps=25, assertions=ON
+==============================================================================
+PART 1: EXACT SYMBOLIC VERIFICATION OF ALL ANALYTIC IDENTITIES (SYMPY)
+==============================================================================
+[OK] 1a. m = 0 ground-state identity Q_{n,0}^- verified exactly.
+[OK] 1b. m = 1 translation system and ground-state factorization verified exactly.
+[OK] 1c. Scalar reduction square-completion identity verified exactly.
+[OK] 1d. Inner supersolution identity (-d_s^2 + k^2 - n^2 e^{2s}) h_0 > 0 verified exactly.
+[OK] 1e. Tail subsolution R_n[g_tail] > 0 for all u >= 16, n >= 2 verified (all shifted coeffs > 0).
+[OK] 1f. Tail potential V_{n,m}(s) > 0 for all u >= 16, n >= 2, m >= 2 verified (all shifted coeffs > 0).
+[OK] 1g. Large-n barrier residual exact; Sturm confirms 0 roots on [0, 1] (1.32s).
+
+==============================================================================
+PART 2: RIGOROUS MPMATH.IV CERTIFICATION FOR ALL DEGREES 2 <= n <= 63
+==============================================================================
+[OK] Part 2 negative controls: 3 tampered subsolutions rejected; 8 exact Prufer well checks matched.
+
+  n | Certified UB |  n(n-1) |  Slack |  min A_2 |   min R_n |   L | Method
+------------------------------------------------------------------------------
+  2 |            2 |       2 |      0 |    10.81 |  1.39e-02 | 160 | all-m [1]
+  3 |            6 |       6 |      0 |    14.19 |  1.28e-02 | 160 | all-m [1, 1, 1]
+  4 |           12 |      12 |      0 |    17.53 |  1.18e-02 | 160 | all-m [1, 1, 2, 1, 1]
+  5 |           20 |      20 |      0 |    20.81 |  1.06e-02 | 160 | all-m [1, 1, 2, 2, 2, 1, 1]
+  6 |           30 |      30 |      0 |    24.06 |  9.29e-03 | 160 | all-m [1, 1, 2, 2, 3, 2, 2, 1, 1]
+  7 |           40 |      42 |      2 |    27.96 |  3.26e-03 | 320 | all-m [1, 1, 2, 2, 3, 3, 3, 2, 1, 1, 1]
+  8 |           50 |      56 |      6 |    30.41 |  6.20e-03 | 160 | all-m [1, 1, 2, 2, 3, 3, 3, 3, 2, 2, 1, 1, 1]
+  9 |           68 |      72 |      4 |    33.15 |  3.08e-02 | 140 | refl (stride=1)
+ 10 |           84 |      90 |      6 |    36.14 |  2.90e-02 | 140 | refl (stride=1)
+ 11 |          102 |     110 |      8 |    39.84 |  3.25e-02 | 180 | refl (stride=1)
+ 12 |          122 |     132 |     10 |    42.85 |  3.14e-02 | 180 | refl (stride=1)
+ 13 |          152 |     156 |      4 |    45.82 |  3.01e-02 | 180 | refl (stride=1)
+ 14 |          176 |     182 |      6 |    48.74 |  2.88e-02 | 180 | refl (stride=1)
+ 15 |          200 |     210 |     10 |    51.63 |  2.74e-02 | 180 | refl (stride=1)
+ 16 |          222 |     240 |     18 |    54.48 |  2.60e-02 | 180 | refl (stride=1)
+ 17 |          250 |     272 |     22 |    57.26 |  2.44e-02 | 180 | refl (stride=1)
+ 18 |          280 |     306 |     26 |    60.04 |  2.30e-02 | 180 | refl (stride=1)
+ 19 |          312 |     342 |     30 |    62.76 |  2.13e-02 | 180 | refl (stride=1)
+ 20 |          346 |     380 |     34 |    65.42 |  1.96e-02 | 180 | refl (stride=1)
+ 21 |          378 |     420 |     42 |    68.06 |  1.79e-02 | 180 | refl (stride=1)
+ 22 |          414 |     462 |     48 |    70.68 |  1.62e-02 | 180 | refl (stride=1)
+ 23 |          460 |     506 |     46 |    73.23 |  1.45e-02 | 180 | refl (stride=1)
+ 24 |          500 |     552 |     52 |    75.75 |  1.27e-02 | 180 | refl (stride=1)
+ 25 |          550 |     600 |     50 |    78.24 |  1.10e-02 | 180 | refl (stride=1)
+ 26 |          574 |     650 |     76 |    84.60 |  2.47e-02 | 260 | refl (stride=1)
+ 27 |          626 |     702 |     76 |    87.28 |  2.35e-02 | 260 | refl (stride=1)
+ 28 |          672 |     756 |     84 |    89.94 |  2.25e-02 | 260 | refl (stride=1)
+ 29 |          716 |     812 |     96 |    92.59 |  2.16e-02 | 260 | refl (stride=1)
+ 30 |          810 |     870 |     60 |    95.17 |  2.03e-02 | 260 | refl (stride=2)
+ 31 |          862 |     930 |     68 |    97.76 |  1.93e-02 | 260 | refl (stride=2)
+ 32 |          924 |     992 |     68 |   100.28 |  1.80e-02 | 260 | refl (stride=2)
+ 33 |          980 |    1056 |     76 |   102.81 |  1.70e-02 | 260 | refl (stride=2)
+ 34 |         1038 |    1122 |     84 |   105.29 |  1.57e-02 | 260 | refl (stride=2)
+ 35 |         1098 |    1190 |     92 |   107.76 |  1.46e-02 | 260 | refl (stride=2)
+ 36 |         1154 |    1260 |    106 |   110.18 |  1.33e-02 | 260 | refl (stride=2)
+ 37 |         1220 |    1332 |    112 |   112.57 |  1.19e-02 | 260 | refl (stride=2)
+ 38 |         1292 |    1406 |    114 |   114.96 |  1.09e-02 | 260 | refl (stride=2)
+ 39 |         1370 |    1482 |    112 |   117.31 |  9.50e-03 | 260 | refl (stride=2)
+ 40 |         1438 |    1560 |    122 |   119.57 |  8.09e-03 | 260 | refl (stride=2)
+ 41 |         1516 |    1640 |    124 |   121.93 |  7.03e-03 | 260 | refl (stride=2)
+ 42 |         1596 |    1722 |    126 |   124.15 |  5.59e-03 | 260 | refl (stride=2)
+ 43 |         1664 |    1806 |    142 |   126.34 |  4.14e-03 | 260 | refl (stride=2)
+ 44 |         1738 |    1892 |    154 |   128.63 |  3.08e-03 | 260 | refl (stride=2)
+ 45 |         1814 |    1980 |    166 |   130.76 |  1.60e-03 | 260 | refl (stride=2)
+ 46 |         1860 |    2070 |    210 |   140.07 |  1.80e-02 | 360 | refl (stride=2)
+ 47 |         1944 |    2162 |    218 |   142.46 |  1.70e-02 | 360 | refl (stride=2)
+ 48 |         2032 |    2256 |    224 |   144.88 |  1.64e-02 | 360 | refl (stride=2)
+ 49 |         2118 |    2352 |    234 |   147.27 |  1.55e-02 | 360 | refl (stride=2)
+ 50 |         2198 |    2450 |    252 |   149.61 |  1.46e-02 | 360 | refl (stride=2)
+ 51 |         2288 |    2550 |    262 |   151.92 |  1.36e-02 | 360 | refl (stride=2)
+ 52 |         2376 |    2652 |    276 |   154.22 |  1.27e-02 | 360 | refl (stride=2)
+ 53 |         2466 |    2756 |    290 |   156.56 |  1.20e-02 | 360 | refl (stride=2)
+ 54 |         2562 |    2862 |    300 |   158.81 |  1.11e-02 | 360 | refl (stride=2)
+ 55 |         2658 |    2970 |    312 |   161.03 |  1.01e-02 | 360 | refl (stride=2)
+ 56 |         2760 |    3080 |    320 |   163.25 |  9.10e-03 | 360 | refl (stride=2)
+ 57 |         2860 |    3192 |    332 |   165.50 |  8.48e-03 | 360 | refl (stride=2)
+ 58 |         2962 |    3306 |    344 |   167.68 |  7.49e-03 | 360 | refl (stride=2)
+ 59 |         3066 |    3422 |    356 |   169.81 |  6.48e-03 | 360 | refl (stride=2)
+ 60 |         3176 |    3540 |    364 |   171.94 |  5.47e-03 | 360 | refl (stride=2)
+ 61 |         3284 |    3660 |    376 |   174.06 |  4.45e-03 | 360 | refl (stride=2)
+ 62 |         3388 |    3782 |    394 |   176.17 |  3.42e-03 | 360 | refl (stride=2)
+ 63 |         3490 |    3906 |    416 |   178.26 |  2.37e-03 | 360 | refl (stride=2)
+------------------------------------------------------------------------------
+[OK] ALL 62 FINITE DEGREES (2 <= n <= 63) CERTIFIED IN 21.79s (serial=False)!
+     Strict inequality I_n < n(n-1) certified for all 7 <= n <= 63 (min slack = 2 at n=7).
+
+==============================================================================
+PART 3: EXACT RATIONAL / INTEGER CERTIFICATION FOR ALL DEGREES n >= 64
+==============================================================================
+[OK] 3a. Barrier polynomial on [0, 1/2]: min Bernstein coeff = 18423/6400 > 0.
+[OK] 3a. Barrier polynomial on [1/2, 3/4]: min Bernstein coeff = 18423/6400 > 0.
+[OK] 3b. Independent replay verifier rejected all 8 negative control certificates.
+     n= 64: one-copy cost=  779, bound=   4015.6 <   4032, gap=82/5
+     n= 65: one-copy cost=  803, bound=   4141.0 <   4160, gap=19
+     n=100: one-copy cost= 1646, bound=   9292.0 <   9900, gap=608
+     n=128: one-copy cost= 2523, bound=  14876.4 <  16256, gap=6898/5
+     n=200: one-copy cost= 5606, bound=  35212.0 <  39800, gap=4588
+     n=319: one-copy cost=13308, bound=  87672.6 < 101442, gap=68847/5
+[OK] 3c. Replayed 97792 blocks (1359614 intervals) for 64 <= n <= 319; min gap = 82/5 at n=64.
+[OK] 3d. Uniform exact rational bound for ALL n >= 320: I_n/n^2 + 1/n <= 0.986662 < 1.
+[OK] 3e. Independent mpmath.iv tail check (b=1/29) for ALL n >= 320: I_n/n^2 + 1/n <= 0.968515 < 1 (7.44s).
+
+==============================================================================
+FINAL VERDICT: ALL CHECKS PASSED UNCONDITIONALLY!
+  - n = 1:         I_1 = 0 = 1(1 - 1)  [Part 1 analytic m=0, m=1, m>=2n-1]
+  - 2 <= n <= 6:   I_n <= n(n - 1)     [Part 2 rigorous mpmath.iv]
+  - 7 <= n <= 63:  I_n <  n(n - 1)     [Part 2 rigorous mpmath.iv]
+  - 64 <= n <= 319: I_n < n(n - 1)     [Part 3 exact integer + replay + FLPS Thm 1.2]
+  - n >= 320:      I_n <  n(n - 1)     [Part 3 exact rational + iv + FLPS Thm 1.2]
+Total wall-clock time: 30.61s
+==============================================================================
