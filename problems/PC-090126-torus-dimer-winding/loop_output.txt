@@ -1,0 +1,4 @@
+Square boundary patterns 81, bigon boundary patterns 9
+Five self-closing bigons and five closed square identities passed
+Review square: e1*e2/e3 + 3, twelve colorings, two wrong rules rejected
+Three transverse directions passed, including mixed graph/strand slices

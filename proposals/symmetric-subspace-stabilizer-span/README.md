@@ -1,29 +1,31 @@
-# Proposal: Minimum Stabilizer Span of the $n$-Qubit Symmetric Subspace
+# Minimum stabilizer span of the symmetric subspace
 
-Calibration and verification package accompanying the Physics Commons problem proposal on the asymptotic exponential growth rate $\gamma_{\mathrm{sym}} = \lim_{n \to \infty} n^{-1} \log_2 r_n$ of the minimum number $r_n$ of $n$-qubit pure stabilizer states whose complex linear span contains the symmetric subspace $\operatorname{Sym}^n(\mathbb{C}^2)$.
+[Physics Commons proposal #2000](https://github.com/OpenRSI-Foundation/physics-commons/issues/2000) asks for one number, $\gamma_{\rm sym}=\lim_{n\to\infty}(\log_2 r_n)/n$. Here $r_n$ counts stabilizer states whose complex span contains the entire symmetric subspace. Submultiplicativity gives the limit.
 
-## Contents
+## Status of the estimates
 
-- `verify.py` — Standalone Python 3 (`numpy`) calibration script and witness checker. Enumerates all $n$-qubit stabilizer states for $n = 1, 2, 3$ ($6, 60, 1080$), certifies exact minimal spanning sets $r_n = n + 1$ for $n = 1, \dots, 5$, establishes the exact obstruction $r_6 \ge 8$ together with an explicit $9$-state stabilizer span ($8 \le r_6 \le 9$), calibrates the Lovitz–Steffan (`arXiv:2110.07781`) and Liu–Zhou (`arXiv:2612.02236v1`) asymptotic bounds, verifies negative controls, and supports `--check-span <json>` for checking candidate spanning families.
-- `verification_output.txt` — Exact verbatim output of running `python3 verify.py`.
-- `title.txt` — Proposed issue title.
-- `issue_draft.md` — Full Physics Commons `[New problem]` issue text.
+Without relying on the tensor-spectrum or rectangular tightness inputs, we use $0\le\gamma_{\rm sym}\le1/2$. The lower bound $r_n=\Omega(n^2/\log n)$ alone gives no strictly positive exponent. The upper bound follows from the generic rank estimate of Lovitz and Steffan.
 
-## Reproduction
+Liu and Zhou's Theorem 1 assumes their Theorem A. Their Proposition A.1 uses Theorem B for the symbolic bound and Theorem C for the numerical evaluation. The program evaluates the associated scalar expressions only. An upper bound on the square matrix multiplication exponent cannot serve as the lower bound needed in that argument. Public manuscript links are included for readers to inspect the hypotheses. No conditional constant enters the question.
 
-```bash
+## Numerical controls
+
+Run with Python 3 and NumPy, with assertions enabled.
+
+~~~sh
 python3 verify.py
-```
-
-To certify a custom candidate stabilizer spanning set stored in JSON (`{"n": int, "vectors": [[[re, im], ...], ...]}`):
-
-```bash
 python3 verify.py --check-span candidate.json
-```
+~~~
 
-## Primary References
+[Program](verify.py) · [Example output](verification_output.txt) · [Original work record](trace/session_trajectory_redacted.jsonl). The second command accepts a JSON object with integer n and a vectors array of complex amplitudes encoded as [real, imaginary] pairs. The finite tests use numerical tolerances. A proof based on a finite spanning set should supply exact stabilizer descriptions and an exact linear-algebra certificate. The program cannot certify an asymptotic lower bound.
 
-- B. Lovitz and V. Steffan, *New techniques for bounding stabilizer rank*, Quantum **6**, 692 (2022), [arXiv:2110.07781](https://arxiv.org/abs/2110.07781).
-- Y. Liu and H. Zhou, *Exponential lower bounds on exact stabilizer rank of magic states*, preprint (December 2026), [arXiv:2612.02236v1](https://arxiv.org/abs/2612.02236v1).
-- P. Sinha and B. Lovitz, *Improved bounds on stabilizer extent and Clifford rank*, preprint (October 2026), [arXiv:2610.06819](https://arxiv.org/abs/2610.06819).
-- Catalog pointer: QIQCOP Zoo record `op_84f38f4f069ab69b` (https://qiqc-op.com/problem/op_84f38f4f069ab69b/).
+## References
+
+- [Lovitz and Steffan, *New techniques for bounding stabilizer rank*](https://arxiv.org/abs/2110.07781), Fact 5.1 and Propositions 5.2–5.3.
+- [Sinha and Lovitz, *Improved bounds on stabilizer extent and Clifford rank*](https://arxiv.org/abs/2610.06819), Corollary 6.4 at zero error.
+- [Liu and Zhou, *Exponential lower bounds on exact stabilizer rank of magic states*](https://arxiv.org/abs/2612.02236v1), Theorem 1 and Proposition A.1, with inputs A, B and C distinguished in the text.
+- [Li, *Semidirect sums of tensors and the matrix multiplication exponent*](https://arxiv.org/abs/2611.04175), Theorem 2.8 and the direction of the square exponent estimate.
+- [OpenAI, *Euclidean geometry in the asymptotic spectrum of tensors*](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/intro.tex), statement of the Euclidean prices theorem.
+- [Vassilevska Williams, *The exponents for rectangular matrix multiplication are also tight*](https://people.csail.mit.edu/virgi/rectangularmultopt.pdf), Corollary 2.
+
+The original proposal was prepared with Antigravity. OpenAI Codex assisted with this revision in response to [the review](https://github.com/OpenRSI-Foundation/physics-commons/issues/2000#issuecomment-7797096582).

@@ -1,27 +1,13 @@
 #!/usr/bin/env python3
 """Calibration and witness checker for the minimum stabilizer span of Sym^n(C^2).
 
-Verifies:
-1. Exact enumeration of n-qubit stabilizer states for n = 1, 2, 3 via Clifford orbits
-   and exact Pauli-stabilizer counting (|Stab_n| = 2^n * prod_{k=1}^n (2^k + 1)).
-2. Exact minimal stabilizer spanning sets for Sym^n(C^2) for n = 1..5 (r_n = n + 1)
-   and the exact obstruction at n = 6 showing symmetric stabilizer states span only
-   a 6-dimensional subspace of the 7-dimensional Sym^6(C^2), forcing r_6 >= 8,
-   together with an explicit 9-state stabilizer spanning set (proving 8 <= r_6 <= 9).
-3. Quantitative calibration of the asymptotic exponent bounds on gamma_sym:
-   - Lovitz & Steffan (arXiv:2110.07781, Prop. 5.2, 5.3, 5.4): r_n = chi_n = O(2^{n/2}),
-     so gamma_sym <= 1/2.
-   - Liu & Zhou (arXiv:2612.02236v1, Thm. 1 at k=16 & Prop. A.1):
-     gamma_sym >= 1/384 (from |T>^{otimes n}) and gamma_sym >= log_2(4/3) - 1/2 + 1/(16 log_2(4/3))
-     = 0.06562629... > 1/16 under the Nov 2026 tensor-spectrum / matrix-multiplication inputs.
-4. Explicit negative controls:
-   - Sub-dimensional stabilizer family (|S| < n + 1) fails to span Sym^n(C^2).
-   - Non-stabilizer state (Dicke state |D_1^3> = |W_3> and |T>^{otimes 2}) rejected by
-     exact Pauli stabilizer verification.
-   - All symmetric 6-qubit stabilizer states fail to separate |D_1^6> from |D_5^6>.
-5. CLI checker mode (`--check-span <json_file>`) and Python API `verify_stabilizer_span(n, vectors)`
-   to certify any candidate finite-n stabilizer spanning family and its implied
-   submultiplicative upper bound gamma_sym <= (log_2 r) / n.
+This numerical diagnostic uses floating-point Pauli and rank tests.
+It enumerates small Clifford orbits and tests candidate stabilizer spans.
+The only unconditional exponent interval used here is [0, 1/2].
+The optional interpretation of the Liu-Zhou constants requires their
+stated hypotheses. This script checks only the arithmetic of those constants.
+Use --check-span for a finite candidate. A rigorous result requires exact
+membership and span certificates, or an independent analytic proof.
 """
 
 from __future__ import annotations
@@ -260,7 +246,7 @@ def run_calibration() -> int:
     print("=" * 74)
 
     # 1. Exact enumeration of n-qubit stabilizer states for n = 1, 2, 3
-    print("\n[1] Exact stabilizer-state enumeration (n = 1, 2, 3):")
+    print("\n[1] Numerical Clifford-orbit enumeration (n = 1, 2, 3):")
     for n in (1, 2, 3):
         stabs = enumerate_stabilizer_states(n)
         expected = 1 << n
@@ -275,7 +261,7 @@ def run_calibration() -> int:
         print(f"    n={n}: |Stab_n| = {len(stabs):4d} (matches formula 2^n prod(2^k+1) = {expected}) [PASS]")
 
     # 2. Exact r_n = n + 1 witnesses for n = 1..5
-    print("\n[2] Exact minimal stabilizer spans r_n = n + 1 for n = 1..5:")
+    print("\n[2] Numerical minimal-span checks r_n = n + 1 for n = 1..5:")
     for n in range(1, 6):
         dicke = dicke_basis(n)
         cands = symmetric_stabilizer_candidates(n)
@@ -323,42 +309,34 @@ def run_calibration() -> int:
     assert sym6_rank == 6, f"Expected symmetric stabilizer span rank 6 at n=6, got {sym6_rank}"
     # Since any 7-element spanning set of Sym^6(C^2) would have span == Sym^6(C^2),
     # all 7 vectors would have to lie in Sym^6(C^2), impossible because sym6_rank == 6 < 7!
-    print(f"    n=6: span of ALL symmetric 6-qubit stabilizer states has dim {sym6_rank} < 7 = dim Sym^6(C^2)")
-    print("         => no 7 stabilizer states can span Sym^6(C^2), proving r_6 >= 8 [PASS]")
+    print(f"    n=6: sampled symmetric 6-qubit stabilizers have rank {sym6_rank} < 7 = dim Sym^6(C^2)")
+    print("         Consistent with the symmetric-span obstruction [PASS]")
 
     n6_witness = build_n6_explicit_9_span()
     res6 = verify_stabilizer_span(6, [v for _, v in n6_witness])
     assert res6["valid_stabilizers"] and res6["spans_sym"] and res6["r"] == 9
     print(
-        f"    n=6: explicit 9-state stabilizer span certified "
+        f"    n=6: numerical 9-state span check "
         f"(6 symmetric + 3 pair-Bell, max residual = {res6['max_dicke_residual']:.2e}) "
-        f"=> 8 <= r_6 <= 9, gamma_sym <= log_2(9)/6 = {res6['implied_gamma_upper']:.6f} [PASS]"
+        f"candidate log_2(9)/6 = {res6['implied_gamma_upper']:.6f} [PASS]"
     )
 
-    # 4. Quantitative calibration of primary literature bounds (LS22 & LZ26)
-    print("\n[4] Primary-literature asymptotic bounds on gamma_sym = lim (log_2 r_n)/n:")
+    # 4. Separate the unconditional estimates from the external hypotheses.
+    print("\n[4] Unconditional reference bounds: 0 <= gamma_sym <= 1/2")
+    print("    Lovitz-Steffan, Props. 5.2-5.3: r_n = O(2^(n/2))")
+    print("    Sinha-Lovitz, Cor. 6.4: Omega(n^2/log n) yields no positive exponent.")
+    print("    Conditional constants only (Liu-Zhou, arXiv:2612.02236v1).")
+    print("    These arithmetic checks do not verify any external theorem.")
     W = 1.0 + math.sqrt(3.0)
     k = 16
-    t_copies = 4 * k
-    rhs_k16 = (1.0 + W * math.log2(1.0 - 2.0 ** (-2 * k * (2.0 - math.sqrt(3.0)) / W))) / 3.0
-    assert rhs_k16 > t_copies / 384.0
-    print(
-        f"    Liu-Zhou (arXiv:2612.02236v1, Thm. 1, k=16, t=64): "
-        f"RHS = {rhs_k16:.6f} > 1/6 = {t_copies/384.0:.6f} => chi(|T>^n) >= 2^(n/384) [PASS]"
-    )
-    a = math.log2(4.0 / 3.0)
-    gamma_lz_propA1 = a - 0.5 + 1.0 / (16.0 * a)
-    assert gamma_lz_propA1 > 1.0 / 16.0
-    gamma_ls_upper = 0.5
-    print(
-        f"    Liu-Zhou (arXiv:2612.02236v1, Prop. A.1): "
-        f"a = log_2(4/3) = {a:.6f}, lower bound = a - 1/2 + 1/(16a) = {gamma_lz_propA1:.8f} > 1/16 = 0.0625 [PASS]"
-    )
-    print(
-        f"    Lovitz-Steffan (arXiv:2110.07781, Prop. 5.2 & 5.3): "
-        f"r_n = chi_n = O(2^(n/2)) => gamma_sym <= {gamma_ls_upper:.6f} [PASS]"
-    )
-    print(f"    Current open gap (conditional on Nov 2026 tensor-spectrum inputs): [{gamma_lz_propA1:.6f}, {gamma_ls_upper:.6f}]")
+    rhs = (1.0 + W * math.log2(1.0 - 2.0 ** (-2*k*(2.0 - math.sqrt(3.0))/W))) / 3.0
+    assert rhs > (4*k)/384
+    print(f"    Thm. 1 assumes Theorem A. Numerical check at k=16: {rhs:.6f} > 1/6.")
+    a = math.log2(4.0/3.0)
+    value = a - 0.5 + 1.0/(16.0*a)
+    assert value > 1.0/16.0
+    print("    Prop. A.1 assumes Theorem B and uses Theorem C for the numerical value.")
+    print(f"    Arithmetic only: a - 1/2 + 1/(16a) = {value:.8f} > 1/16.")
 
     # 5. Negative controls
     print("\n[5] Negative controls:")

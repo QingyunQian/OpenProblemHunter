@@ -1,31 +1,15 @@
 #!/usr/bin/env python3
 """Calibration and CMI-profile checker for 1D amplitude-damped random circuits.
 
-Verifies exact definitions, channel bounds, and small-system benchmarks from:
-- Lee, Ghosh, Oh, Noh, Fefferman, Jiang (arXiv:2510.06328, Def. 1, Prop. 1, Thms. 1-2, Sec. IV)
-- Mele et al. (Nature Physics 22, 751-756, 2026; arXiv:2403.13927, Thms. 1-2)
-- Shravan, Raza, Shlosberg (arXiv:2604.05036, Thm. 1, Lemma 1)
+The revised question is restricted to 0 < gamma < 3/5. The high-noise
+endpoint result in Pu et al., arXiv:2612.01582, Supplement V, Theorem 2,
+Eq. (S54), uses a full intervening buffer and Haar gates on unmatched sites.
+Our circuit leaves unmatched sites idle before noise. These finite numerical
+checks neither prove a depth-uniform estimate nor test that theorem.
 
-Checks:
-1. Exact single-qubit amplitude-damping channel N_gamma: CPTP, non-unitality
-   N_gamma(I) = I + gamma Z, unique fixed point |0><0|, and Mele et al. Pauli
-   contraction parameter c(gamma) = 1 - (4 gamma - 2 gamma^2) / 3 < 1.
-2. Exact density-matrix simulation of 1D brick-wall Haar-random circuits (n = 6 qubits)
-   under amplitude damping across gamma in {0.0, 0.25, 0.5, 1.0} and depths d in {4, 8, 12}:
-   - Exact Shannon CMI I(X : Z | Y) across separations ell = 1..5.
-   - Exact verification of Pinsker's inequality (arXiv:2510.06328, Eq. (4)):
-     ||P_{XYZ} - P_X P_{Y|X} P_{Z|Y}||_1^2 <= (2 ln 2) I(X : Z | Y).
-   - Empirical verification of Mele et al. Theorem 2 Pauli discrepancy decay
-     E[(Tr(P C(rho - sigma)))^2] <= c(gamma)^{d + |P|}.
-   - Confirmation that amplitude damping suppresses CMI monotonically with separation
-     uniformly in depth, unlike the noiseless (gamma = 0) baseline.
-3. Explicit negative controls:
-   - Noiseless (gamma = 0) deep 1D Haar circuit retains large long-range CMI.
-   - Global parity distribution (X xor Y xor Z = 0) gives I(X : Z | Y) = 1.0 bit
-     at every separation ell, violating any decaying Markov bound.
-   - Full reset (gamma = 1) yields exact product state |0^n><0^n| with CMI == 0.
-4. CLI mode (`--check-cmi <json>`) and Python API `compute_cmi_profile(probs, n)` to
-   evaluate exact CMI and Pinsker Markov error for any n-qubit output distribution.
+The program checks channel identities, samples six-qubit output profiles
+in bits, tests the CMI chain rule and Pinsker's inequality, and includes
+noiseless, parity and reset controls. Use --check-cmi for a JSON input.
 """
 
 from __future__ import annotations
@@ -126,7 +110,7 @@ def marginal_probs(probs: np.ndarray, n: int, keep: list[int]) -> np.ndarray:
 def cmi_and_pinsker(
     probs: np.ndarray, n: int, X: list[int], Y: list[int], Z: list[int]
 ) -> tuple[float, float]:
-    """Compute exact classical CMI I(X:Z|Y) (bits) and L1 Markov error ||P_{XYZ} - P_X P_{Y|X} P_{Z|Y}||_1."""
+    """Compute numerical classical CMI I(X:Z|Y) (bits) and L1 Markov error ||P_{XYZ} - P_X P_{Y|X} P_{Z|Y}||_1."""
     assert sorted(X + Y + Z) == list(range(n))
     p_XY = marginal_probs(probs, n, sorted(X + Y))
     p_YZ = marginal_probs(probs, n, sorted(Y + Z))
@@ -202,8 +186,8 @@ def run_calibration() -> int:
             f"Mele c(gamma)={c_num:.6f} < 1 [PASS]"
         )
 
-    # 2. Exact 1D Haar-random circuit CMI decay (n = 6 qubits) across gamma and depth
-    print("\n[2] Exact 1D brick-wall Haar-random circuits (n = 6 qubits, 20 realizations):")
+    # 2. Sampled 1D Haar-random circuit CMI profiles (n = 6 qubits) across gamma and depth
+    print("\n[2] Numerical 1D brick-wall Haar-random circuits (n = 6 qubits, 20 realizations):")
     n = 6
     n_samples = 20
     results: dict[tuple[float, int], np.ndarray] = {}
@@ -277,6 +261,29 @@ def run_calibration() -> int:
     cmi_par, l1_par = cmi_and_pinsker(p_parity, n, [0], list(range(1, n - 1)), [n - 1])
     assert abs(cmi_par - 1.0) < 1e-12 and abs(l1_par - 1.0) < 1e-12
     print(f"    (b) Global even-parity state (n={n}): I({{0}}:{{5}}|{{1..4}}) = {cmi_par:.6f} bits, L1 = {l1_par:.6f} [PASS]")
+    # A missing intervening site destroys the parity constraint.
+    partial = marginal_probs(p_parity, n, [0, 1, 3, 4, 5])
+    sparse, _ = cmi_and_pinsker(partial, 5, [0], [1, 2, 3], [4])
+    assert abs(sparse) < 1e-12
+    print("    (b1) Marginalizing an intervening parity bit gives zero endpoint CMI [PASS]")
+
+    # Chain rule for an ordered, contiguous left / buffer / right partition.
+    # Each pair term conditions on EVERY site strictly between the endpoints.
+    rng_chain = np.random.default_rng(2026)
+    full = rng_chain.random(1 << n)
+    full /= full.sum()
+    for cut in range(1, n-1):
+        for stop in range(cut+1, n):
+            lhs, _ = cmi_and_pinsker(full, n, list(range(cut)), list(range(cut, stop)),
+                                     list(range(stop, n)))
+            rhs = 0.0
+            for j in range(cut):
+                for i in range(stop, n):
+                    window = marginal_probs(full, n, list(range(j, i+1)))
+                    rhs += cmi_and_pinsker(window, i-j+1, [0], list(range(1, i-j)), [i-j])[0]
+            assert abs(lhs-rhs) < 1e-12
+    print("    (b2) Full-buffer chain rule at all ten nonempty contiguous tripartitions [PASS]")
+
     # (c) Full reset (gamma = 1.0) yields exact zero CMI
     rho_reset = run_1d_brickwall_circuit(n, 4, 1.0, np.random.default_rng(42))
     probs_reset = np.real(np.diag(rho_reset))
@@ -296,7 +303,7 @@ def main() -> int:
         "--check-cmi",
         type=str,
         default=None,
-        help="Path to JSON file {'n': int, 'probs': [float, ...]} to compute exact CMI & Pinsker profile.",
+        help="Path to JSON file {'n': int, 'probs': [float, ...]} to compute the numerical CMI & Pinsker profile.",
     )
     args = parser.parse_args()
     if args.check_cmi is not None:
