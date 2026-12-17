@@ -1,0 +1,54 @@
+=== Author Replay: python3 -BIS verify.py ===
+D 999999999999912163565984
+numerators in cyclic order
+304366204875500398217902
+304366204876160362307960
+304366204875836162028652
+304366204876056498039366
+304366204875688428163700
+304366204874588042671856
+304366204875310563312102
+304366204876290225138222
+304366204877330700406486
+304366204876222006715682
+304366204875161963054220
+304366204875895874711000
+304366204876468521094460
+304366204876704283442336
+304366204874483458631590
+304366204875634812551400
+304366204876500312829534
+304366204875396191323848
+304366204875887905234572
+304366204875484657988836
+304366204875745508736278
+304366204876801620404432
+304366204875932378624368
+304366204876443218883608
+minimum 304366204874483458631590 minimum scaled slack 27643050945034076476
+276 pairs: 84 commuting, 192 anticommuting; 2024 triples: none commuting
+millionfold log gap, strict lower bound in billionths: 1600348
+full retained count: 97 including identity; ordinary 12-coloring
+[exit=0, elapsed=1.47s ]
+=== Author Replay: python3 -BIS independent.py ===
+local Pauli action: denominator 999999999999912163565984 minimum 304366204874483458631590 at index 14
+109 commuting subsets including empty; explicit 12-pair cover
+downward-rounded 12^1000000 (12241/40218)^2088993 > 1
+verified all 16384 strings; group sizes without I: [8, 9, 6, 8, 6, 8, 8, 10, 7, 10, 9, 7]
+[exit=0, elapsed=3.44s ]
+=== Author Replay: python3 -BIS controls.py ===
+24 label and 4 state mutations rejected by both; global 3i scaling accepted
+missing group and incompatible move rejected by both; two power controls passed
+depth two: 576 words on 175 qubits, 165600 pairs verified, 144 classes
+[exit=0, elapsed=6.91s ]
+[diff -u check_output.txt: 0 differences]
+=== Independent Verification: python3 -B independent_check.py ===
+SHA256 verified for seed.json and groups.json
+State & 16384 Paulis OK: D=999999999999912163565984, lambda_min=-5.69e-16, lambda_max=1.000000000000, retained=97, min_24=304366204874483458631590, slack=27643050945034076476
+Graph LP & Exact Dual OK: G_24 (MIS=84, chi_f=12.000000000000), G_97 (MIS=53628, chi_f=12.000000000000, max_dual_over_MIS=2), group_sizes=[8, 9, 6, 8, 6, 8, 8, 10, 7, 10, 9, 7]
+Exponent & Thresholds OK: s=2.088993001345370372 > 2.088993 (gap=1.345370e-9), 514 thresholds passed
+Depth-2 Realization OK: 576 words on 175 qubits, 165600 pairs, min_mag/b^2=1.000000004516
+Theorem 2 (Simultaneous Cover & Trees) OK: LP(k=1.9,2.0,2.01)=(1.056467,1.000000,1.000000; non-I=0.994522), tree1_leaves=27, tree2_leaves=36, anti-heptagon r=2.07598028, seed7 r=2.08899301 (576 leaves)
+Negative Controls OK: thr_mid -> 23 words (chi_f=11.500000); thr=12242/40218 -> 0 words; dep_min=0.3043661744; flip_min=0.2497941151; invalid group move caught
+ALL INDEPENDENT CHECKS PASSED in 6.73s
+[exit=0, elapsed=8.20s ]
