@@ -1,1 +1,2 @@
 All 12 two-window models passed exact path marginal and nearest-snapshot factorization
+Extensive-Delta check (p=0.01, p2=0.001, t=1): s_single=0.595887 < log2=0.693147 < s_two=1.274620

@@ -1,6 +1,12 @@
-# PC-005257: Bulk–Edge Correspondence and Boundary Stability for Nonlinearity-Induced Photonic Phases
+# PC-005257: Partial Bulk–Edge Correspondence and Boundary Stability Characterization for Nonlinearity-Induced Photonic Phases
 
-Complete theoretical and numerical resolution of Physics Commons open problem **PC-005257** (*Bulk–edge correspondence and boundary stability for nonlinearity-induced photonic phases*).
+**Claim (`partial result`):** Partial resolution of Physics Commons open problem **PC-005257** (*Bulk–edge correspondence and boundary stability for nonlinearity-induced photonic phases*) for conservative, finite-range, $U(1)$-symmetric Hamiltonian photonic lattices $\mathfrak{L}_{\mathrm{phot}}$ in $d \in \{1, 2\}$.
+
+Why this is a partial resolution:
+- Rigorous bulk–edge correspondence (Theorems 2 and 2') requires Krein definiteness ($\mathcal{H}_{\mathrm{BdG},B} \succeq 0$ and $\mathcal{H}_{\mathrm{BdG},E} \succeq 0$) on a positive-frequency gap $I_{\mathrm{gap}} \subset (0, \infty)$.
+- When either Hessian is indefinite (Theorem 4 Regime B), bulk data alone are provably insufficient; Theorem 4 lists the additional non-bulk boundary and spectral data that must be computed directly rather than deriving stability from bulk data alone.
+- Theorem 3 and Corollary 6.1 (Hamilton–Krein instability index and nonlinear orbital Lyapunov stability modulo $U(1)$) are proved for **finite lattices and finite-width periodic strips** (not infinite half-spaces hosting extended bulk states with $N = \infty$, $\Phi_0 \notin \ell^2$, and $0 \in \sigma_{\mathrm{ess}}(\mathcal{H})$).
+- Non-conservative / non-Hamiltonian photonic lattices are outside $\mathfrak{L}_{\mathrm{phot}}$.
 
 ## Main Results
 
@@ -13,9 +19,11 @@ Complete theoretical and numerical resolution of Physics Commons open problem **
    - **Theorem 1**: Weighted-space ($\ell^2_\eta$) existence and exponential bulk relaxation $|\psi_{*,E}(x) - \psi_{*,B}(x)| \le C e^{-\kappa x_1}$ via exact Combes–Thomas resolvent decay (Lemma 4.1).
    - **Theorem 2**: Real-space 2D Krein–Chern / Krein–Bott bulk–edge correspondence in any positive-frequency bulk BdG gap $I_{\mathrm{gap}} \subset (0, \infty)$ under $\mathcal{H}_{\mathrm{BdG},B} \succeq 0$ and $\mathcal{H}_{\mathrm{BdG},E} \succeq 0$, rigorously overcoming the universal $U(1)$ Goldstone zero-mode obstruction $0 \in \sigma(\mathcal{H}_{\mathrm{BdG}})$ via Jacobson spectral equivalence, Toeplitz C$^*$-quotient continuity of $\sqrt{\cdot}$, and $\varepsilon$-regularization.
    - **Theorem 2'**: 1D inversion-protected Krein–Zak / real-space Krein–Resta bulk–edge correspondence (plus structural proof that unshifted chiral symmetry around $\omega = 0$ forces an indefinite Hessian).
-4. **Sharp Stability Criterion & Minimal Additional Boundary Data (`proof.md` §6)**:
-   - **Theorem 3**: Self-contained proof of the Hamilton–Krein instability index $k_r + 2k_c + 2k_i^- = n_-(\mathcal{H}_{\mathrm{BdG},E}) - n_0^-$ and its fixed-$k_\parallel$ Krein–Pontryagin counterpart, yielding nonlinear orbital Lyapunov stability modulo $U(1)$ when $n_-(\mathcal{H}_{\mathrm{BdG},E}) = n_0^-$.
-   - **Theorem 4**: Exact classification of the minimal sufficient bulk/boundary conditions (Regime A) and the three irreducible additional boundary/stability inputs required in the indefinite regime (Regime B).
+4. **Finite-Lattice / Periodic-Strip Stability Criterion & Indefinite-Regime Data Classification (`proof.md` §6)**:
+   - **Theorem 3 & Corollary 6.1**: Self-contained proof of $k_r + 2k_c + 2k_i^- = n_-(\mathcal{H}_{\mathrm{BdG},E}) - n_0^-$ and its fixed-$k_\parallel$ Krein–Pontryagin counterpart on **finite lattices and finite-width periodic strips**, yielding nonlinear orbital Lyapunov stability modulo $U(1)$ when $n_-(\mathcal{H}_{\mathrm{BdG},E}) = n_0^-$ (with Remark 6.1 explaining why infinite half-spaces with extended backgrounds fail $N < \infty$, $dN/d\mu$, and $\Phi_0 \in \ell^2$).
+   - **Theorem 4**: Classification of the Krein-definite sufficient conditions (Regime A) and the additional non-bulk boundary/spectral data that must be computed directly in the indefinite regime (Regime B).
+5. **Advances Beyond Peano & Schulz-Baldes (2018) and Known Hamilton–Krein Theory (`proof.md` §1.1)**:
+   - Beyond Peano & Schulz-Baldes (2018, `arXiv:1708.08798`, Theorem 6 requiring $\mathcal{H} > 0$), we resolve the universal autonomous $U(1)$ Goldstone zero-mode obstruction $0 \in \sigma(\mathcal{H}_{\mathrm{BdG}})$ for $\mathcal{H} \succeq 0$, link nonlinear boundary relaxation to the Toeplitz edge ideal $\mathcal{E}$ via the gapped Higgs Hessian $L_+ = A + B$, prove the analytical triple separation $C(H_{\mathrm{NL}}) \neq C(A) \neq C_{\mathrm{Krein}}$ in purely on-site repulsive Kerr–QWZ, establish the 1D Krein–Zak / Krein–Resta correspondence on modulated states, and verify all regimes + defect-free coexisting-branch / Krein-instability counterexamples via full 1D/2D nonlinear RK4 PDE simulations.
 
 ## Package Contents
 

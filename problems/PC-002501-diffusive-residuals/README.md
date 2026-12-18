@@ -4,9 +4,11 @@ Qingyun Qian · The Hong Kong University of Science and Technology (Guangzhou) �
 
 [PC-2501](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2501) · [Proof](proof.md) · [Exact checks](check_output.txt) · [Selected command records](trace/commands.jsonl)
 
-I give necessary and sufficient separation inequalities in a bounded-remainder model, quantify window and order sensitivity, and bracket the time at which hydrodynamics reaches a prescribed absolute accuracy. Without remainder control the same asymptotic series does not identify the exponential attribution. A local thermal spin model supplies explicit remainder bounds.
+**Claim:** **Partial result (conditional)** — sharp resolution inequalities, window/order sensitivity bounds, and an onset bracket taking rigorous remainder radii $b_i$ as **given inputs**, together with derived remainder budgets for both a decoupled and a coupled **open Lindblad** (quantum Markov) model. Whether controlled hydrodynamic remainder bounds can be derived for a **closed unitary interacting quantum many-body system** (the core challenge of PC-2501) remains open and is not covered.
 
-The identifiability result applies to equilibrium data independently of the generator. The worked example is a quantum Markov chain. The method does not assume a universal single-exponential residual or infer omitted-order bounds from fit quality.
+I give necessary and sufficient separation inequalities in a bounded-remainder model, quantify window and order sensitivity, and bracket the time at which hydrodynamics reaches a prescribed absolute accuracy (conditionally on given remainder radii $b_i$). Without remainder control the same asymptotic series does not identify the exponential attribution. Beyond the baseline decoupled two-species open Lindblad chain (where thermal resets act on an independent species), I explicitly define the equilibrium symmetrized correlator for open dynamics and derive a controlled remainder budget for a coupled single-conservation-law cross-SWAP open Lindblad chain where both the diffusive tail and the $\lambda = 2$ fast relaxation arise from the same jump operators; closed unitary interacting many-body Hamiltonians remain uncovered.
+
+The identifiability result applies to equilibrium data given valid remainder radii $b_i$ independently of the generator. The worked examples are open Lindblad quantum Markov chains (one decoupled, one coupled). The method does not assume a universal single-exponential residual or infer omitted-order bounds from fit quality.
 
 ## Sources and relation to previous results
 

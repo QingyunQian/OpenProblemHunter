@@ -1,1 +1,2 @@
 Four clock sizes and three record multiplicities. Balanced imaginary and negative real overlaps passed
+Non-stationary 3-level witness passed: p=1/2, eta=0, ||(I-P)b||^2=0, <b,Vb>=1/2 (real)

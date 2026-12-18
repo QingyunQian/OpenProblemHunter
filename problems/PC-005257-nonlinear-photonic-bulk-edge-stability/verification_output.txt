@@ -85,5 +85,5 @@ TEST 8: Model 2 Boundary-Induced Krein Instability (Bulk H>=0 vs Edge n_-=2)
   [PASS] 2D boundary-induced Krein instability verified spectrally and by full 2D NL RK4!
 
 ==============================================================================
-ALL 8 VERIFICATION SUITES PASSED (exit 0) in 16.09s
+ALL 8 VERIFICATION SUITES PASSED (exit 0) in 16.97s
 ==============================================================================
