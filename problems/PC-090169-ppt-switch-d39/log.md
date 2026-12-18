@@ -1,0 +1,35 @@
+# Chronological Research Log (PC-90169)
+
+## Phase 1: Ground-Truth Review and Algebraic Decomposition
+- Inspected `#1787` (problem statement, $d = 2$ impossibility via Hadamard block decoupling $J(\mathcal{S}_{\mathcal{E},+}) = J_+ \otimes |+\rangle\langle +|_C \oplus J_- \otimes |-\rangle\langle -|_C$) and `#2209` (current best upper bound $3 \le d_{\min} \le 40$ using a 40-dimensional measure-and-prepare channel with 20 signal states, 20 relays, 60 Kraus operators, and a $BH(10,5)$ phase matrix).
+- Derived the general Choi partial-transpose formula for any rank-1 entanglement-breaking (EB) channel $K_\alpha = |\phi_\alpha\rangle\langle\psi_\alpha|$ with overlap matrix $c_{\alpha\beta} = \langle\psi_\alpha|\phi_\beta\rangle$ and coherence kernel $H_{\alpha\beta} = c_{\alpha\beta} c_{\beta\alpha}^*$:
+  $$d \cdot J(\mathcal{E}^2)^{T_R} = \sum_{\alpha,\beta} |c_{\alpha\beta}|^2 |\psi_\beta\rangle\langle\psi_\beta|_R \otimes |\phi_\alpha\rangle\langle\phi_\alpha|_B, \qquad d \cdot X^{T_R} = \sum_{\alpha,\beta} H_{\alpha\beta} \big(|\psi_\alpha\rangle_R \otimes |\phi_\alpha\rangle_B\big)\big(\langle\psi_\beta|_R \otimes \langle\phi_\beta|_B\big).$$
+- Derived the exact Choi-purification identity $P^{(1)}(\{p_x, \rho_x\}) = I_c(\bar{\rho}, \mathcal{S}_{\mathcal{E},+}) - \sum_x p_x I_c(\rho_x, \mathcal{S}_{\mathcal{E},+})$ with $S(\mathcal{S}_{\mathcal{E},+}^c(\rho)) = S(\omega_+(\rho)) + S(\omega_-(\rho))$, cross-checked to $< 10^{-14}$ against explicit Stinespring Kraus Gram matrices.
+
+## Phase 2: Low-Dimension Exploration ($d = 3, \dots, 38$)
+- Tested direct continuous optimization (JAX/Adam with exact L1 + quadratic PPT penalty and non-concavity Hessian curvature $-D^2 I_c$) at $d = 3, 4, 5, 6$.
+- Using realignment/CCNR norm $\|R(J_\pm/\operatorname{Tr}(J_\pm))\|_1 > 1$, discovered strictly interior PPT **bound-entangled** quantum switches of EB channels already at $d = 3$ ($\lambda_{\min}(J^{T_R}) > 6 \times 10^{-5}$, $\|R(J_-)\|_1 \approx 1.124 > 1$), $d = 4$, and $d = 5$, as well as analytic realignment entanglement $\|R(J_+^{\mathrm{sig}})\|_1 = 1 + \frac{a^2 - p}{n(a^2+p)} > 1$ for all $n \ge 2$ in the `#2209` family ($d = 8$ at $n = 2$). However, Hessian curvature sampling and 2-copy tests did not yield positive private information on those small-$d$ PPT bound-entangled switches.
+- Inspected low-dimensional PPT private state constructions (`quant-ph/0506203` and `arXiv:1305.0848`) and tested direct EB-switch realization; fitting a rank-1 EB switch to Horodecki's $4 \times 4$ private bit left a minimum relative Frobenius discrepancy $> 0.53$.
+- Systematically tested structural compressions of the `#2209` architecture across $d < 40$:
+  - Pure relay-free dephasing ($d = 2n$): requires $n \ge 38$ ($d \ge 76$).
+  - One-sided full relay ($d = 3n$): requires $n \ge 15$ ($d \ge 45$).
+  - Coherent multi-phase relays, $k \ge 3$ sides, shared same-side relays alone, MUB overcomplete frames, and trash-to-relay maps ($K_i = |r_{i \bmod k_0}\rangle\langle i|$): none crossed $P^{(1)} > 0$ below $d = 40$.
+
+## Phase 3: Breakthrough Constructions Breaking $d = 40$ to $d = 39$
+- **Elimination of separate $B_i$ relay-kick Kraus operators (Superposition-Relay Architecture):**
+  - Instead of splitting each relayed signal input $|i\rangle$ probabilistically into $A_i = \sqrt{a}|u_i\rangle\langle i|$ and $B_i = \sqrt{p}|r_i\rangle\langle i|$ (60 Kraus operators at $d = 40$ in `#2209`), we absorb the relay weight coherently into a single pure prepared state:
+    $$|\tilde{u}_i\rangle = \sqrt{1 - \epsilon}\,|u_i\rangle + \sqrt{\epsilon}\,|r_i\rangle, \qquad A_i = |\tilde{u}_i\rangle\langle i|, \qquad T_i = |\tilde{u}_i\rangle\langle r_i|.$$
+  - This cuts the number of Kraus operators by one third ($40$ vs $60$), completely eliminates $B_j A_i$ leakage events, simplifies the exact PPT threshold to $\left(\frac{1-\epsilon}{\epsilon}\right)^2 \le n$, and at $d = 40$ boosts $P^{(1)}$ from $0.00334$ bits (`#2209`) to $0.00383$ bits.
+- **Partial Dephasing Compression ($d = 39$, $n = 10, k_0 = 9, k_1 = 10$):**
+  - Replacing the 10th Side-0 relay ($r_9$) with a single computational-basis dephasing pair $A_9 = \sqrt{1 - \epsilon}\,|u_9\rangle\langle 9|$, $C_9 = \sqrt{\epsilon}\,|9\rangle\langle 9|$ eliminates 1 target dimension ($d = 40 \to 39$) while preserving the **exact same** PPT threshold $\left(\frac{1-\epsilon}{\epsilon}\right)^2 \le 10$ after diagonal rescaling of $|9, u_9\rangle$ by $\sqrt{1-\epsilon}$.
+  - Matching the Side-0 input weights as $w_i^{(0)} : w_9^{(0)} = 1 : (1 - \epsilon)$ (i.e., $29 : 22$ for $\epsilon = \frac{7}{29}$) equalizes all cross-side $A_i A'_j$ / $A'_j A_i$ pair probabilities to Eve, suppressing Eve's leakage while Bob's quantum receiver resolves the single dephased output $|9\rangle$ against $\operatorname{span}\{|\tilde{v}_j\rangle\}$.
+  - Testing $d = 38$ ($k_0 = 8, k_1 = 10$) with asymmetric $(\epsilon_0, \epsilon_1)$, free weights, and shifted $C_i$ outputs remained slightly negative (closest approach $P^{(1)} \approx -9.96 \times 10^{-6}$ bits), whereas $d = 39$ succeeded robustly across a wide rational parameter region.
+
+## Phase 4: Exact Rationalization and 55-Digit Interval Certification
+- Selected the clean single-parameter rational channel $\epsilon = \frac{7}{29}$ ($\frac{1-\epsilon}{\epsilon} = \frac{22}{7}$, strict PPT margin $10 - \frac{484}{49} = \frac{6}{49} > 0$) and exact rational binary ensemble $p_0 = p_1 = \frac{1}{2}$, $\rho_0 = \frac{2}{3}\sigma_0 + \frac{1}{3}\sigma_1$, $\rho_1 = \frac{1}{3}\sigma_0 + \frac{2}{3}\sigma_1$, with $\sigma_0 = \frac{29}{283}\sum_{i=0}^8 |i\rangle\langle i| + \frac{22}{283}|9\rangle\langle 9|$ and $\sigma_1 = \frac{1}{10}\sum_{j=0}^9 |10+j\rangle\langle 10+j|$.
+- Implemented `verify_all.py` using 55-digit `mpmath.iv` interval arithmetic (with 75-digit working precision for eigenvector extraction and rigorous polar/Weyl perturbation bounds) to certify:
+  1. $BH(10,5)$ unitarity, rank-1 EB structure, and CPTP of $\mathcal{E}$ and $\mathcal{S}_{\mathcal{E},+}$,
+  2. $|+\rangle\langle -|_C$ off-diagonal cancellation and Kraus-representation independence under a $42 \times 40$ complex isometry,
+  3. Full $R : BC$ ($39 \times 78$) PPT via 55-digit `mpmath.iv` Cholesky factorization of the $20 \times 20$ active coherence blocks $M_{\mathrm{act}}^\pm$ plus entry-by-entry verification of all $1521 \times 1521$ entries of $39 \cdot J_\pm^{T_R}$ against an explicit strictly positive rational-weight rank-1 remainder decomposition,
+  4. Rigorous 55-digit `mpmath.iv` certification of $P^{(1)}(\mathcal{S}_{\mathcal{E},+}) > 0$ computed directly from the explicit $1600$-dimensional Stinespring isometry $V = \sum_{\alpha,\beta} V_{\alpha\beta} \otimes |\alpha,\beta\rangle_E$ and cross-checked to $> 40$ digits against the Choi purification formula,
+  5. Five negative and sensitivity controls (coherent information $I_c < 0$, non-switched EB channel $\mathcal{E}$, sharp PPT violation at $\epsilon' = 6/25$, $d = 2$ baseline, and $100/100$ $BH(10,5)$ phase perturbations).
