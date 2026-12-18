@@ -1,0 +1,146 @@
+PC-002390 COMPLETE NUMERICAL & SYMBOLIC VERIFICATION SUITE
+====================================================================================
+SUITE 1: MICROSCOPIC NONLOCAL PERMITTIVITIES — CAUSALITY, PASSIVITY, KK & SUM RULES
+====================================================================================
+  [PASS] Reality/Onsager symmetry: BC rel_err = 2.23e-16, KF rel_err = 9.61e-17
+  [PASS] Strict passivity (w in [10,1e16], q in [10,1e10]): min Im(eps_BC) = 2.421e-03, min Im(eps_KF) = 2.421e-03
+  [PASS] Exact Kramers-Kronig (Matsubara) max rel_err = 9.70e-15; f-sum rule max rel_err = 5.74e-15
+  [PASS] Quantum Landau diamagnetism: chi_L(Cu) = -1.8972e-06 (num -1.8972e-06, rel 2.72e-06), chi_L(Au) = -3.5561e-06
+  [PASS] KM (2022) passivity violation confirmed:
+         Cu critical k_c = gamma/v^Tr = 8.195e+06 m^-1; Im(eps_KM) at 2*k_c, 50Hz = -2.069e+16 < 0
+         Au critical k_c = 1.992e+07 m^-1 < skin-depth k_p = wp/c = 4.561e+07 m^-1; Im(eps_KM) = -4.381e+05 < 0
+
+====================================================================================
+SUITE 2: SURFACE BOUNDARY PRESCRIPTIONS, 9/8 RATIO & PASSIVITY THEOREMS 1 & 2
+====================================================================================
+  [PASS] Local-limit reproduction: spec_HS=1.14e-16, spec_slab=0.00e+00, diff_WH=0.00e+00
+  [PASS] Reuter-Sondheimer extreme anomalous ratio Z_diff/Z_spec = 1.125000000000+3.97e-15j (exact 9/8 = 1.125000000000)
+  [PASS] Theorem 1 (Poynting passivity P_abs = (q/(w*mu0))|E0|^2 Im Rs): max rel_err = 2.03e-16
+  [PASS] Theorem 2 (Quarter-disk Q_2: Re Rs<=0, 0<=Im Rs<=1, |Rs|<=1): verified for spec HS, diff WH, KF HS, spec slab D=2.5cm
+
+====================================================================================
+SUITE 3: EVANESCENT BAND (10^7 < c k_parallel/w < 10^9) & MICROSCOPIC SCALE SEPARATION
+====================================================================================
+  f=12.0 Hz (h=x=50mm): 95% evanescent weight in c*k_p/w in [3.22e+07, 2.17e+08] (k_p in [8.1, 54.6] m^-1)
+  f=25.0 Hz (h=x=50mm): 95% evanescent weight in c*k_p/w in [1.60e+07, 1.08e+08] (k_p in [8.4, 56.6] m^-1)
+  f=50.0 Hz (h=x=50mm): 95% evanescent weight in c*k_p/w in [8.21e+06, 5.52e+07] (k_p in [8.6, 57.8] m^-1)
+
+  Microscopic Nonlocal vs Local Drude & KM Reflection at kp = 20 m^-1 and Field at h = x = 42 mm:
+  f = 12.0 Hz (delta = 19.15 mm, ell/delta = 4.25e-06):
+    |R_BC_spec(D) - R_Drude(D)| = 1.32e-12  [O((ell/delta)^2)]
+    |R_Hydro_HS   - R_Drude_HS| = 1.34e-12  [O((ell/delta)^2)]
+    |R_BC_diff_HS - R_Drude_HS| = 4.14e-07  [O(ell/delta)]
+    |R_KF_spec_HS - R_Drude_HS| = 3.52e-07  [O(|chi_L|)]
+    R_KM_phenom   = -0.99999850+3.89e-16j  (R_plasma = -0.99999893+0.00e+00j)
+  f = 50.0 Hz (delta = 9.38 mm, ell/delta = 8.67e-06):
+    |R_BC_spec(D) - R_Drude(D)| = 3.39e-12  [O((ell/delta)^2)]
+    |R_Hydro_HS   - R_Drude_HS| = 3.31e-12  [O((ell/delta)^2)]
+    |R_BC_diff_HS - R_Drude_HS| = 5.05e-07  [O(ell/delta)]
+    |R_KF_spec_HS - R_Drude_HS| = 2.09e-07  [O(|chi_L|)]
+    R_KM_phenom   = -0.99999850+1.62e-15j  (R_plasma = -0.99999893+0.00e+00j)
+
+====================================================================================
+SUITE 4: FULL 150-POINT (+ 60 PHASE) COMPARISON AGAINST DHITAL ET AL. (2026)
+====================================================================================
+  Exact complex B_x^(r) at benchmark point (f=12 Hz, h=42 mm, x=42 mm):
+    Dhital Expt  : |B|=202.930+/-2.710, Re=171.340+/-3.357, Im=+108.735+/-2.130, phi=+32.40 deg
+    Local Drude  : |B|=223.361, Re=185.985, Im=-123.692, phi=-33.63 deg  (|B-B_D|=0.00e+00 nT)
+    BC Spec (D)  : |B|=223.361, Re=185.985, Im=-123.692, phi=-33.63 deg  (|B-B_D|=7.55e-10 nT)
+    BC Diff (WH) : |B|=223.361, Re=185.985, Im=-123.692, phi=-33.63 deg  (|B-B_D|=2.07e-04 nT)
+    KF Quant (D) : |B|=223.361, Re=185.985, Im=-123.692, phi=-33.63 deg  (|B-B_D|=2.09e-04 nT)
+    KM Phenom    : |B|=431.711, Re=431.711, Im=  -0.000, phi= -0.00 deg  (|B-B_D|=2.75e+02 nT)
+    Local Plasma : |B|=431.712, Re=431.712, Im=  +0.000, phi= +0.00 deg  (|B-B_D|=2.75e+02 nT)
+
+  Full 150-Point Statistics vs Combined Experimental (67% CL) + Theoretical Uncertainties:
+  Model            | chi2/dof |B| | chi2/dof Re | chi2/dof Im |   rel|B| range (%) | phi_err median
+  BC_Spec / Drude  |         64.9 |        21.1 |     10905.6 | [  8.9%,  41.3%] |      43.29 deg
+  KM_Phenom        |        845.5 |       533.6 |     18398.8 | [ 41.4%, 117.3%] |      21.00 deg
+  Local_Plasma     |        845.5 |       533.6 |     18398.8 | [ 41.4%, 117.3%] |      21.00 deg
+
+====================================================================================
+SUITE 5: MODEL-INDEPENDENT PASSIVITY OBSTRUCTION THEOREMS (THEOREMS 2 & 3)
+====================================================================================
+  Theorem 2 Exact Nonmagnetic Passive Supremum sup_{0<=Im Rs<=1} Im B_x^(r):
+   (h, x) mm | Supremum (nT) |   Expt 12Hz (nT) | Ratio 12Hz |   Expt 50Hz (nT) | Z-score 50Hz
+  (42, 42)   |        3.0200 | 108.735+/-2.130 |      36.0x |  84.521+/-0.201 |      405.5 sigma
+  (42, 62)   |       21.2532 |  88.087+/-1.506 |       4.1x |  60.161+/-0.182 |      213.8 sigma
+  (50, 42)   |        0.5088 |  60.138+/-1.956 |     118.2x |  46.007+/-0.171 |      266.1 sigma
+  (50, 62)   |        5.9961 |  56.940+/-3.706 |       9.5x |  38.719+/-0.166 |      197.1 sigma
+  (62, 42)   |        0.0376 |  24.402+/-1.028 |     649.1x |  19.951+/-0.162 |      122.9 sigma
+  (62, 62)   |        0.9388 |  22.739+/-1.236 |      24.2x |  19.160+/-0.156 |      116.8 sigma
+
+  Theorem 3 High-k Tail Bound (k > 2000 m^-1): <= 1.57e-66 * M nT (< 1e-50 nT even for M = 1e6!)
+  f(Hz) | M=1 (nonmag) |       M=10 |      M=1e2 |      M=1e4 |      M=1e6
+     12 |     55.32 s  |   42.04 s  |   24.28 s  |   21.81 s  |   18.56 s
+     15 |     71.56 s  |   52.18 s  |   39.19 s  |   29.23 s  |   20.55 s
+     20 |     97.43 s  |   66.36 s  |   49.01 s  |   39.88 s  |   30.13 s
+     25 |    138.97 s  |   93.64 s  |   67.80 s  |   56.99 s  |   41.00 s
+     50 |    405.48 s  |  308.55 s  |  180.81 s  |  135.59 s  |  101.71 s
+
+====================================================================================
+SUITE 6: EXPERIMENTAL SYSTEMATICS DIAGNOSTICS ON DHITAL ET AL. (2026)
+====================================================================================
+  Phase residual across all 150 points (un-conjugated): median = 43.29 deg, range = [24.26, 66.03] deg
+  Phase residual across all 150 points (sign-flipped) : median = 0.98 deg, range = [0.01, 4.99] deg
+  Im(B_x^(r)) chi2/dof: raw = 10905.6  -->  sign-flipped = 90.4  (120.6x reduction!)
+  Direct 60-pt Fig. 5 phase chi2/dof (67% CL): raw = 22824.1  -->  sign-flipped = 13.9 (18/60 within 2s)
+
+  Finite Lateral Plate Size Diagnostic (Thick Cu Disk D=2.5cm, R=16.9cm vs R=60cm quasi-inf):
+    f=12.0Hz, h=42, x=42: R=60cm vs inf=-0.10% | R=16.9cm shift=+0.22%, dphi=+0.24 deg
+    f=12.0Hz, h=62, x=62: R=60cm vs inf=-0.03% | R=16.9cm shift=+1.24%, dphi=+0.28 deg
+    f=50.0Hz, h=42, x=42: R=60cm vs inf=-0.21% | R=16.9cm shift=+0.13%, dphi=+0.16 deg
+    f=50.0Hz, h=62, x=62: R=60cm vs inf=-0.13% | R=16.9cm shift=+0.76%, dphi=+0.17 deg
+
+====================================================================================
+SUITE 7: PRECISION METALLIC CASIMIR-FORCE EXPERIMENTS IN LIFSHITZ THEORY
+====================================================================================
+  [PASS] Ideal-metal classical Lifshitz limit (a=20um, T=300K): rel_err = 2.41e-03
+  Zero-Matsubara r_TE(0, kp=5e6 m^-1): Drude=0.0, BC_spec=0.0, BC_diff=0.0, KF_Landau=-1.78e-06, KM=-0.7956, Plasma=-0.8035
+  [PASS] Full spectral KF vs fast Landau-recoil expansion at xi_1, k=5e7 m^-1: rel_err = 4.31e-06
+
+  [Benchmark 1] Decca et al. (2007) Au-Au Pressure (30 pts spanning 162.0-746.0 nm, 95% CL):
+  Model      | chi2/dof (1s) |  In 95% band | Max|z|(1s) |       vs Drude (%)
+  drude      |         65.15 |    0/30 (   0%) |      12.89 | [+0.000%, +0.000%]
+  BC_spec    |         66.15 |    0/30 (   0%) |      12.97 | [-0.074%, -0.032%]
+  BC_diff    |         72.06 |    0/30 (   0%) |      13.51 | [-0.354%, -0.244%]
+  KF_spec    |         66.14 |    0/30 (   0%) |      12.97 | [-0.074%, -0.032%]
+  KM_spec    |          0.22 |   30/30 ( 100%) |       0.90 | [+3.436%, +12.737%]
+  plasma     |          0.14 |   30/30 ( 100%) |       1.16 | [+3.073%, +13.184%]
+
+  [Benchmark 2] Liu et al. (2019) Ultraclean AFM Au-Au Force Gradient (30 pts, 251-1297 nm, 67% CL):
+  Model      | chi2/dof (1s) |  In 67% band | Max|z|(1s) |       vs Drude (%)
+  drude      |          6.38 |    8/30 (  27%) |       4.42 | [+0.000%, +0.000%]
+  BC_spec    |          6.47 |    8/30 (  27%) |       4.48 | [-0.055%, -0.025%]
+  BC_diff    |          7.03 |    7/30 (  23%) |       4.75 | [-0.344%, -0.177%]
+  KF_spec    |          6.47 |    8/30 (  27%) |       4.48 | [-0.055%, -0.025%]
+  KM_spec    |          0.18 |   30/30 ( 100%) |       0.89 | [+4.863%, +23.369%]
+  plasma     |          0.15 |   30/30 ( 100%) |       0.76 | [+4.547%, +24.193%]
+
+  [Benchmark 3] Bimonte et al. (2021) Differential MTO Au-Au Force (ALL 40 pts, 1.0-4.9 um, 95% CL):
+  Model      | chi2/dof (1s) |  In 95% band | Max|z|(1s) |       vs Drude (%)
+  drude      |         27.98 |    0/40 (   0%) |       6.69 | [+0.000%, +0.000%]
+  BC_spec    |         27.99 |    0/40 (   0%) |       6.69 | [-0.024%, -0.002%]
+  BC_diff    |         28.04 |    0/40 (   0%) |       6.69 | [-0.167%, -0.003%]
+  KF_spec    |         27.99 |    0/40 (   0%) |       6.69 | [-0.024%, -0.002%]
+  KM_spec    |          1.30 |   40/40 ( 100%) |       1.88 | [+27.821%, +95.738%]
+  plasma     |          1.11 |   40/40 ( 100%) |       1.75 | [+28.734%, +97.292%]
+
+====================================================================================
+SUITE 8: UNIFIED TWO-REGIME SYNTHESIS MATRIX
+====================================================================================
+  Model                  | 1st-Pr  | Passive  | Dhital 2026 (10^7-10^9)      | Casimir Au-Au (10^2-10^4)     
+  ---------------------------------------------------------------------------------------------------------
+  Local Drude            | Limit   | YES      | NO (chi2=64.9 |B|, Im<0)     | NO (0/30, 8/30, 0/40 in band) 
+  BC Specular (HS/Slab)  | YES     | YES      | NO (shift ~1e-12, Im<0)      | NO (-0.002%..-0.074% vs Drude)
+  BC Diffuse (WH)        | YES     | YES      | NO (shift ~5e-7, Im<0)       | NO (-0.003%..-0.354% vs Drude)
+  KF Quantum (Landau)    | YES     | YES      | NO (shift ~3e-7, Im<0)       | NO (-0.002%..-0.074% vs Drude)
+  KM Phenom (2022)       | NO      | NO!      | NO (chi2=845.5, +41..117%)   | YES (30/30, 30/30, 40/40)     
+  Local Plasma           | NO      | Lossless | NO (chi2=845.5, +41..117%)   | YES (30/30, 30/30, 40/40)     
+  ANY Passive Planar*    | General | YES      | NO (Thm 2-3: >=18.6-405.5s)  | Regime-dependent              
+
+  *Theorem 2 (nonmagnetic passive) excludes Dhital Im(Bx)>0 by 4.1x-649.1x at 12Hz (116.8-405.5 sigma at 50Hz);
+   Theorem 3 excludes ALL passive Im(Rs)>=0 bounded by M<=1e6 by >=18.6 sigma (12Hz) to >=101.7 sigma (50Hz).
+
+====================================================================================
+ALL 8 VERIFICATION SUITES PASSED WITH ZERO WARNINGS in 13.82 s.
+====================================================================================
