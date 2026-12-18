@@ -1,0 +1,97 @@
+==============================================================================
+[CHECK 1] Exact Symbolic Verification of Theorems 1 & 2 (SymPy + Quadrature)
+==============================================================================
+  1a. Quasi-2D dipolar kernel k_z-projection matches exact erfcx formula (< 1e-11): PASS
+  1b. Exact SymPy Landau expansion: u3 == 0, u4_can & dr/dn0 closed forms EXACT: PASS
+  1c. Exact closed-form curvatures c_par, c_perp match 4th-order FD (< 1e-7 rel error): PASS
+  1d. Damped Bogoliubov matrix invariants & Kac-Rice 1/(2*pi) exact identity: PASS
+
+==============================================================================
+[CHECK 2] Tricritical Structure, 2D Stripe Purity & 2D Townes/Thin-Wall Bounce
+==============================================================================
+  2a. Tricritical window at alpha=55 deg, a_dd/l_z=0.02: n0 in (22.24, 662.44)
+      CONT (n0=80):   a_sp/add=0.51393, kR=1.8862, aspect=2.3078, u4_can=+50.24, u4_gc=+50.20, om2_60=+35.8
+      DISC (n0=1200): a_sp/add=0.31806, kR=4.3742, aspect=3.6853, u4_can=-2.61e+04, om2_60=+3317.0
+  2b. 2D ground-state purity CONT (n0=80): at -4% dE=-9.510e-01, C=0.487, fs_yy=0.882, var_x/var_y=5.29e-13; at +0.5% C=0.0069
+  2c. DISC (n0=1200): a_eq = a_sp * (1 + 1.14%), k_eq=3.384 < kR=4.374, C_eq=0.773, fs_yy=0.617
+      Bidirectional hysteresis at +0.50%: outgoing C=0.869 (dE=-58.3, var_x/var_y=1.33e-30) vs ingoing C=0.0011
+  2d. 2D Townes spinodal bounce: phi0=1.560020, I_T=5.85005 (Pohozaev I_pot=-2.02e-04)
+      2D radial bounce at lam=0.23 (near thin-wall 0.25): I_bounce=23.994 vs thin-wall asymptote pi/(8*(0.25-lam))=19.635 (ratio=1.222)
+  [CHECK 2] PASSED
+
+==============================================================================
+[CHECK 3] Exact Linearized Bogoliubov-Airy & Damped Crossover ODEs
+==============================================================================
+  3a. Underdamped Airy (eta_d=0):  t_hat ~ tau_Q^0.3333 (exact 1/3), ell ~ tau_Q^0.3333 (exact 1/3)
+  3b. Overdamped Model-A (z=2):    t_hat ~ tau_Q^0.5000 (exact 1/2), ell ~ tau_Q^0.2500 (exact 1/4)
+  3c. Finite damping crossover (eta_d=0.5, tau_Q^x=33.92):
+      Fast ramps (tau_Q << tau_Q^x): zeta_loc = 0.3411 (~ 1/3)
+      Slow ramps (tau_Q >> tau_Q^x): zeta_loc = 0.4874 (~ 1/2)
+  [CHECK 3] PASSED
+
+==============================================================================
+[CHECK 4] Full 2D Dipolar eGPE Continuous Boundary KZ Scaling (n0=80, alpha=55 deg)
+==============================================================================
+  4a. Underdamped / Unitary 2D TW-eGPE (z=1, nu=1/2) — Nonlinear-Match Freeze-Out:
+      tau_Q=  45.0: t_hat=10.035, l_par=15.02, l_perp= 7.24, ratio=2.076, Ndis=35.6, n*lp*ly=0.1615, R2_G=0.9994, sfV=0.0
+      tau_Q=  95.0: t_hat=12.978, l_par=19.83, l_perp= 8.76, ratio=2.264, Ndis=22.4, n*lp*ly=0.1624, R2_G=1.0000, sfV=0.0
+      tau_Q= 200.0: t_hat=16.736, l_par=26.16, l_perp=11.85, ratio=2.207, Ndis=12.4, n*lp*ly=0.1604, R2_G=0.9964, sfV=0.0
+      tau_Q= 420.0: t_hat=21.444, l_par=31.37, l_perp=15.17, ratio=2.068, Ndis= 7.6, n*lp*ly=0.1509, R2_G=0.9985, sfV=0.0
+      tau_Q= 880.0: t_hat=27.334, l_par=44.08, l_perp=19.75, ratio=2.232, Ndis= 3.6, n*lp*ly=0.1307, R2_G=0.9990, sfV=0.0
+      >> Exponents (KZ match):  t_hat ~ tau_Q^0.3372 (1/3), l_par ~ tau_Q^0.3513 (1/3), l_perp ~ tau_Q^0.3439 (1/3), n_dis ~ tau_Q^-0.7619 (-2/3)
+      >> Fixed-thresh t_hat:    t_th  ~ tau_Q^0.3534 (exact log-shift > 1/3)
+      >> Invariants: ratio=2.169 (exact 2.308), n*lp*ly=0.1532 (exact 1/2pi=0.1592), Gaussian R^2=0.9986, max sfV=0.0
+
+  4b. Overdamped / Dissipative 2D SP-eGPE with FDT Noise (z=2, nu=1/2) — Fixed-Thresh:
+      tau_Q=  40.0: t_hat= 6.724, l_par=12.76, l_perp= 5.75, ratio=2.219, Ndis=58.0, n*lp*ly=0.1777, R2_G=0.9982, sfV=0.0
+      tau_Q=  90.0: t_hat=10.285, l_par=15.49, l_perp= 6.99, ratio=2.216, Ndis=36.5, n*lp*ly=0.1650, R2_G=0.9999, sfV=0.0
+      tau_Q= 200.0: t_hat=15.660, l_par=18.63, l_perp= 8.32, ratio=2.238, Ndis=22.5, n*lp*ly=0.1456, R2_G=0.9990, sfV=0.0
+      tau_Q= 450.0: t_hat=24.590, l_par=22.29, l_perp= 9.70, ratio=2.297, Ndis=17.5, n*lp*ly=0.1580, R2_G=0.9984, sfV=0.0
+      tau_Q=1000.0: t_hat=38.258, l_par=28.86, l_perp=12.67, ratio=2.278, Ndis=10.5, n*lp*ly=0.1602, R2_G=0.9987, sfV=0.0
+      >> Exponents (KZ match):  t_hat ~ tau_Q^0.5174 (1/2)
+      >> Exponents (fixed th):  t_th  ~ tau_Q^0.5404 (1/2+log), l_par ~ tau_Q^0.2480 (1/4), l_perp ~ tau_Q^0.2370 (1/4), n_dis ~ tau_Q^-0.5160 (-1/2)
+      >> Invariants: ratio=2.250 (exact 2.308), n*lp*ly=0.1613 (exact 1/2pi=0.1592), Gaussian R^2=0.9988, max sfV=0.0
+  [CHECK 4] PASSED
+
+==============================================================================
+[CHECK 5] Full 2D Dipolar eGPE Discontinuous Boundary (n0=1200, a_eq=+1.14%)
+==============================================================================
+  5a. T=0 Critical-Droplet Barrier Bracket inside (a_sp, a_eq) at da=+0.45%:
+      Seed A0=0.12: final RMS(dn/n0)=0.0006 -> SUBCRITICAL
+      Seed A0=0.18: final RMS(dn/n0)=0.0011 -> SUBCRITICAL
+      Seed A0=0.28: final RMS(dn/n0)=0.2695 -> SUPERCRITICAL
+      Seed A0=0.36: final RMS(dn/n0)=0.2696 -> SUPERCRITICAL
+
+  5b. Metastable Holds Inside (a_sp, a_eq) — Exponential Barrier & Localized Kurtosis:
+      da=+0.25%, T_eff=20.0: converted=0/5 (barrier suppresses nucleation)
+      da=+0.25%, T_eff=78.0: converted=4/6, mean peak spatial kurtosis K_Phi=5.33 (>> 2 Gaussian!)
+      da=+0.55%, T_eff=78.0: converted=0/5 (higher barrier deeper in window)
+
+  5c. Ramps Across Discontinuous Boundary — Spinodal Scaling vs. Nucleation Crossover:
+      Unitary (eta_d=0, quantum-noise) ramps starting above a_eq (+1.30%):
+        tau_Q= 100.0: t_sp=+2.964, da_on=-2.964% (shift below a_eq=+4.108%)
+        tau_Q= 240.0: t_sp=+4.088, da_on=-1.703% (shift below a_eq=+2.847%)
+        tau_Q= 550.0: t_sp=+5.234, da_on=-0.952% (shift below a_eq=+2.096%)
+        tau_Q=1200.0: t_sp=+6.936, da_on=-0.578% (shift below a_eq=+1.722%)
+        >> Unitary spinodal scaling: t_sp ~ tau_Q^0.3378 (expected ~ 1/3 + log ~ 0.35), 100% supercooled past a_eq!
+
+      Overdamped Low-T (T_eff=0.5 -> Pure Spinodal Instability):
+        tau_Q=  60.0: t_sp=+2.040, da_on=-3.400% (above a_sp:   0%)
+        tau_Q= 150.0: t_sp=+3.294, da_on=-2.196% (above a_sp:   0%)
+        tau_Q= 380.0: t_sp=+5.424, da_on=-1.427% (above a_sp:   0%)
+        tau_Q= 900.0: t_sp=+8.376, da_on=-0.931% (above a_sp:   0%)
+        >> Overdamped spinodal scaling: t_sp ~ tau_Q^0.5232 (exact 1/2), 0% above a_sp!
+
+      Overdamped Thermal Bath (T_eff=102.0 -> Direct Spinodal-to-Nucleation Crossover):
+        tau_Q=  60.0: t_on= +0.984, da_on=-1.640% (above a_sp:   0%) -> SPINODAL (< a_sp)
+        tau_Q= 150.0: t_on= +1.238, da_on=-0.825% (above a_sp:   0%) -> SPINODAL (< a_sp)
+        tau_Q= 400.0: t_on= +0.660, da_on=-0.165% (above a_sp:   0%) -> SPINODAL (< a_sp)
+        tau_Q= 950.0: t_on= -1.946, da_on=+0.205% (above a_sp: 100%) -> NUCLEATION (> a_sp!)
+        tau_Q=1600.0: t_on= -4.884, da_on=+0.305% (above a_sp: 100%) -> NUCLEATION (> a_sp!)
+
+  5d. Reverse-Ramp Dynamical Hysteresis (tau_Q=380): forward onset da=-1.43% < a_sp (0%) < a_eq (+1.14%) < reverse melt da=+4.90% (loop width 6.32%)
+  [CHECK 5] PASSED
+
+==============================================================================
+ALL 5 INDEPENDENT VERIFICATION SUITES PASSED (0 warnings, 0 failures) in 80.2 s
+==============================================================================
