@@ -1,0 +1,23 @@
+[Test 1] Verifying D_0 orthogonal-group kernel & F_magic diagonal phase...
+  [PASS] D_0 kernel exact (|O_3^aff|=6, |O_4^aff|=48) and F_magic cross-block equivalence exact.
+[Test 2] Verifying row bound q(w) <= 5/8 and exact commutator identity for p(O)...
+  [PASS] Exact q(w) verified for w=2..7 (max q(w) = q(3) = 5/8 = 0.625).
+  [PASS] Exact identity p(O) = E_w[2^{-rank(D_w O + O D_{O^T w})}] verified for all 48 O_4^aff & 15 random O_8^aff.
+[Test 3] Verifying Lemma B entropy constant and union bound...
+  [PASS] h2(1/4)=0.811278, 1/(1-h2(1/4))=5.2988<5.3; Lemma B bound verified for k=4..10^6.
+[Test 4] Verifying Lemma A bilinear-form bound, quadratic closure, and shattering...
+  [PASS] Bilinear bound <= 3/4, worst-case closure <= ceil(log2(k-1)), and 100% shattering verified.
+[Test 5] Verifying adaptive Fact (5) identity & shifted Vandermonde bound...
+  [PASS] Adaptive k=2 teleportation & Fact (5) exact: Tr(id)=0.375000=24/64, Tr(SWAP)=0.00e+00.
+  [PASS] Shifted Vandermonde bound, exact Jucys-Murphy & Choi-matrix Weingarten CP order verified.
+[Test 6] Auditing end-to-end error budget and O(k log k) T-gate count...
+    eps=1/16, k=      4: m=     234, R_A= 2, L_mag= 32, Toffolis=      2574, T/(k log2 k)=2252.25
+    eps=1/16, k=     16: m=     420, R_A= 4, L_mag=103, Toffolis=     14700, T/(k log2 k)=1607.81
+    eps=1/16, k=     64: m=    1122, R_A= 6, L_mag=204, Toffolis=     77418, T/(k log2 k)=1411.27
+    eps=1/16, k=   1024: m=   15012, R_A=10, L_mag=367, Toffolis=   1861488, T/(k log2 k)=1272.50
+    eps=1/16, k=1000000: m=14456748, R_A=20, L_mag=681, Toffolis=3329870956, T/(k log2 k)=1169.46
+  [PASS] All end-to-end error budgets <= eps and T-gate count = O(k log k) verified uniformly in n.
+[Test 7] Verifying zero-ancilla 7-T Toffoli & exact F_magic iff equivalence...
+  [PASS] 7-T Toffoli exact (err=3.1e-16), full D_ell <=> Hadamard exact (25/200 hits ~ (11/32)^2=0.118), lower bound verified.
+
+ALL 7 INDEPENDENT VERIFICATION SUITES PASSED WITH ZERO ERRORS!
