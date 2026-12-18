@@ -1,0 +1,7 @@
+modulus 2 point labels False all-fixed 1 off-point-fixed 1
+modulus 2 point labels True all-fixed 1 off-point-fixed 2
+modulus 3 point labels False all-fixed 1 off-point-fixed 1
+modulus 3 point labels True all-fixed 1 off-point-fixed 3
+modulus 5 point labels False all-fixed 1 off-point-fixed 1
+modulus 5 point labels True all-fixed 1 off-point-fixed 5
+finite coefficient tests passed
