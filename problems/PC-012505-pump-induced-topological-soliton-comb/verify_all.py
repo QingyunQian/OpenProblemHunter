@@ -38,11 +38,12 @@ Verifies:
          2-cell confinement, and mutual phase-locking across 37 comb lines.
      [B] Trivial phase (P = 0.2 < P_c, C = 0, B = 0): exact same fixed lattice, fixed laser
          frequency, fixed splitting ratio, and kick protocol => >60 dB comb suppression, no soliton.
-     [C] Causal isolation control: exact same TE drive & kick power as [A] with gap-centered
-         detuning, but trivial bulk bias P_b = 0.2 < P_c (C = 0) => >60 dB comb suppression.
-     [D] Topological defect robustness (P = 125 > P_c, C = +1): boundary unit cell (4,2) on the
-         chiral path between input (0,0) and drop (4,4) disconnected => spontaneous soliton comb
-         routes around the defect and emits mutually phase-locked comb lines at (4,4).
+     [C] Gap-centered trivial control: exact same TE drive & kick power as [A] with gap-centered
+         detuning, while trivial bulk bias P_b = 0.2 < P_c (C = 0) => >60 dB comb suppression.
+     [C2a] Matched-detuning resonant trivial band-edge control (same TE power, mode 25, E_25=+0.4376).
+     [C2b] Matched-detuning resonant trivial bulk-supermode control (same TE power, mode 37, E_37=+2.2417).
+     [D_fixed] Missing-site defect at SAME fixed delta_a as [A] (reports E_def - E_q0 = +12.35 kappa_eff).
+     [D_retuned] Missing-site defect in re-tuned lattice (delta_a = delta_sol - E_def, routes around (4,2)).
      [E] RK4 step-size convergence check (dt = 0.12 vs dt = 0.06).
 """
 import sys
@@ -733,17 +734,42 @@ print(f"    Drop-port peak={res_B['drop_peak']:.3e}, drop comb power={res_B['dro
       f"(suppression = {supp_B_dB:.1f} dB vs topological phase!)")
 assert supp_B_dB < -60.0
 
-# [C] Causal Isolation Control (SAME TE pump F_io_op & SAME kick power, gap-centered, trivial P_b = 0.2 < P_c)
+# [C] Gap-Centered Control (SAME TE pump F_io_op & SAME kick power, gap-centered, trivial P_b = 0.2 < P_c)
 t1 = time.time()
 gap_mid_low = 0.5 * (low_blo + low_bhi)
 res_C = run_full_2d_pde(Pb_low, F_io_op, delta_sol - gap_mid_low, T_total=1150.0, dt=0.12)
 supp_C_dB = 10.0 * np.log10((res_C["drop_comb"] + 1e-30) / (res_A["drop_comb"] + 1e-30))
-print(f"\n[C] CAUSAL ISOLATION CONTROL (SAME TE pump & kick as [A], gap-centered, trivial P_b={Pb_low} < P_c) [{time.time()-t1:.2f}s]:")
+print(f"\n[C] GAP-CENTERED TRIVIAL CONTROL (SAME TE pump & kick as [A], mid-gap, P_b={Pb_low} < P_c) [{time.time()-t1:.2f}s]:")
 print(f"    Drop-port peak={res_C['drop_peak']:.3e}, drop comb power={res_C['drop_comb']:.3e} "
-      f"(suppression = {supp_C_dB:.1f} dB vs topological phase!)")
+      f"(suppression = {supp_C_dB:.1f} dB vs [A])")
 assert supp_C_dB < -60.0
 
-# [D] Topological Boundary-Defect Robustness (cell (4,2) removed along chiral path from (0,0) to (4,4))
+# [C2a] & [C2b] Matched-Detuning Resonant Trivial Supermode Controls (same TE power & mode-relative detuning as [A])
+b_low = solve_finite_tm(Pb_low, pbc=False)
+Ha_low = build_qwz(Nx, Ny, J, M0, pbc=False)
+ev_low, vec_low = eigh(Ha_low - np.diag(2.0 * eta * g * np.abs(b_low)**2))
+w_in_low = np.abs(vec_low[0, :])**2 + np.abs(vec_low[1, :])**2
+idx_edge_low = int(np.where(ev_low > 0)[0][0])  # lowest positive band-edge trivial supermode (mode 25)
+idx_best_low = int(np.argmax(w_in_low))         # strongest input-port coupled trivial supermode (mode 37)
+
+t1 = time.time()
+res_C2a = run_full_2d_pde(Pb_low, F_io_op, delta_sol - float(ev_low[idx_edge_low]), T_total=2600.0, dt=0.12)
+supp_C2a_dB = 10.0 * np.log10((res_C2a["drop_comb"] + 1e-30) / (res_A["drop_comb"] + 1e-30))
+print(f"\n[C2a] MATCHED RESONANT TRIVIAL BAND-EDGE CONTROL (mode={idx_edge_low}, E={ev_low[idx_edge_low]:.6f}, SAME TE power) [{time.time()-t1:.2f}s]:")
+print(f"    Drop-port peak={res_C2a['drop_peak']:.3e}, contrast={res_C2a['drop_peak']/res_C2a['drop_bg']:.4f}x, "
+      f"drop comb power={res_C2a['drop_comb']:.3e} (suppression = {supp_C2a_dB:.1f} dB)")
+assert supp_C2a_dB < -60.0
+
+t1 = time.time()
+res_C2b = run_full_2d_pde(Pb_low, F_io_op, delta_sol - float(ev_low[idx_best_low]), T_total=2600.0, dt=0.12)
+print(f"\n[C2b] MATCHED RESONANT TRIVIAL BULK-SUPERMODE CONTROL (mode={idx_best_low}, E={ev_low[idx_best_low]:.6f}, w_in={w_in_low[idx_best_low]:.4f}, SAME TE power) [{time.time()-t1:.2f}s]:")
+print(f"    Drop-port peak={res_C2b['drop_peak']:.6f}, contrast={res_C2b['drop_peak']/res_C2b['drop_bg']:.2f}x, "
+      f"drop comb power={res_C2b['drop_comb']:.3e}")
+print(f"    Fails to form localized phase-locked chiral edge soliton: 1-cell edge={100*res_C2b['edge1_comb']:.2f}% (vs {100*res_A['edge1_comb']:.2f}% in [A]), "
+      f"min g^(1)={res_C2b['min_g1']:.4f}, max ph std={res_C2b['max_ph_std']:.3f} rad, ||d_t a||_inf={res_C2b['res_a']:.3e}")
+assert res_C2b["edge1_comb"] < 0.60 and res_C2b["min_g1"] < 0.30 and res_C2b["res_a"] > 1e-2
+
+# [D_fixed] & [D_retuned] Missing-Site Boundary Defect (cell (4,2) removed along chiral path from (0,0) to (4,4))
 t1 = time.time()
 b_def = solve_finite_tm(Pb_op, pbc=False, remove_cell=(4, 2))
 Ha_def = build_qwz(Nx, Ny, J, M0, pbc=False, remove_cell=(4, 2))
@@ -751,8 +777,18 @@ ev_def, vec_def = eigh(Ha_def - np.diag(2.0 * eta * g * np.abs(b_def)**2))
 in_gap_def = np.where((ev_def > bulk_lo + 0.03) & (ev_def < bulk_hi - 0.03))[0]
 q0_def = in_gap_def[np.argmin(np.abs(ev_def[in_gap_def] - E_q0))]
 E_def = float(ev_def[q0_def])
+dE_def = E_def - E_q0
+
+res_Df = run_full_2d_pde(Pb_op, F_io_op, delta_a, T_total=2600.0, dt=0.12, remove_cell=(4, 2))
+print(f"\n[D_fixed] MISSING-SITE DEFECT AT SAME FIXED delta_a={delta_a:.6f} AS [A] [{time.time()-t1:.2f}s]:")
+print(f"    Defect mode shift: E_def={E_def:.6f}, E_def - E_q0 = {dE_def:+.6f} ({dE_def/kappa_eff:+.2f} kappa_eff)")
+print(f"    No soliton at fixed delta_a: peak={res_Df['drop_peak']:.3e}, contrast={res_Df['drop_peak']/res_Df['drop_bg']:.4f}x, "
+      f"drop comb power={res_Df['drop_comb']:.3e}")
+assert res_Df["drop_comb"] < 1e-10 and abs(dE_def / kappa_eff) > 10.0
+
+t1 = time.time()
 res_D = run_full_2d_pde(Pb_op, F_io_op, delta_sol - E_def, T_total=2600.0, dt=0.12, remove_cell=(4, 2))
-print(f"\n[D] MISSING-SITE BOUNDARY DEFECT (P = {Pb_op} > P_c, C = +1, cell (4,2) disconnected) [{time.time()-t1:.2f}s]:")
+print(f"\n[D_retuned] MISSING-SITE DEFECT RE-TUNED (delta_a = delta_sol - E_def = {delta_sol-E_def:.6f}) [{time.time()-t1:.2f}s]:")
 print(f"    Spontaneous formation from a(t=0)=0 routing around missing cell (4,2) to drop port (4,4):")
 print(f"    Drop-port peak={res_D['drop_peak']:.6f}, CW floor={res_D['drop_bg']:.6f}, "
       f"contrast={res_D['drop_peak']/res_D['drop_bg']:.1f}x")

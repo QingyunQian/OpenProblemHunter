@@ -22,8 +22,9 @@ Verifies:
      exact simultaneous full 2^4 = 16-dim Lindblad closed-cycle simulation (Theorem 6).
   6. Regime 3 (Constructive): Autonomous 3-qubit coherent single-shot refrigerator coupled
      to an explicit D-step biased-random-walk thermal clock -- exact zero switching work,
-     classical half-swap cap violation, exact 64*D joint master equation verification of
-     First/Second Laws, cooling depth/power, and full-system net COP dominance (Theorem 7).
+     constant-rate classical Markovian half-swap cap violation, exact 64*D joint master equation
+     verification of First/Second Laws, cooling depth/power, and full-system net COP
+     dominance over constant-rate classical machines (Theorem 7).
 """
 
 import os
@@ -1071,7 +1072,7 @@ def verify_module_6():
         r = joint_fridge_clock(1.0, 1.5, 1.0, 0.8, 0.2, 0.002, 0.002, 0.002, D_val, A_val)
         assert r["s_bar"] > 0.5 and r["cool_gain"] > 1.2 and r["COP_gain"] > 1.2
         print(
-            f"  [PASS] Joint Fridge x Clock (D={D_val:2d}, A={A_val:.1f}, M=1): s_bar={r['s_bar']:.4f} (>0.5), "
+            f"  [PASS] Joint Fridge x Clock (D={D_val:2d}, A={A_val:.1f}, M=1): s_bar={r['s_bar']:.4f} (>0.5 const-rate cl; <1.0 clock-gated perm), "
             f"cool_gain={r['cool_gain']:.3f}x over Gamma_inc=1e4, full-system COP_gain={r['COP_gain']:.3f}x, "
             f"Sigma_tot={r['Sig_tot']:.3f} > 0."
         )

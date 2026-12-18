@@ -81,5 +81,5 @@ TEST 9: Time-Domain Transient Pulse Conservation & Weak-SD Brillouin Envelope
 [PASS] 9b. Quasi-monochromatic Brillouin/AG envelope limit: error ratio (dk/2) U=4.000, S=4.000 (exact O((dk)^2), err@dk=0.02: U=1.08e-05, S=1.54e-05)
 
 ==============================================================================
-ALL 9 INDEPENDENT VERIFICATION SUITES PASSED (0 failures, 8.92s)
+ALL 9 INDEPENDENT VERIFICATION SUITES PASSED (0 failures, 8.98s)
 ==============================================================================

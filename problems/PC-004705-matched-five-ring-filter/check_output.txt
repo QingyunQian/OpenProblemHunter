@@ -2,3 +2,13 @@ loss 0 mean and worst in millionths (1000000, 1000000) (1000000, 1000000) yield 
 loss 0 mean and worst in millionths (797639, 797640) (423529, 423530) yield 6 / 16
 loss 1/1000 mean and worst in millionths (976798, 976799) (975281, 975282) yield 16 / 16
 loss 1/1000 mean and worst in millionths (782104, 782105) (419330, 419331) yield 6 / 16
+baseline_single_nom=0.980296 mode=freq_only N=4000
+  sigma_w=0.01: int=0.9675(y95=0.906) ctrl=0.9676(y95=0.908) single=0.9710(y95=0.928)
+  sigma_w=0.02: int=0.9440(y95=0.620) ctrl=0.9443(y95=0.620) single=0.9477(y95=0.648)
+  sigma_w=0.05: int=0.8193(y95=0.271) ctrl=0.8203(y95=0.264) single=0.8234(y95=0.285)
+  sigma_w=0.10: int=0.6464(y95=0.131) ctrl=0.6469(y95=0.131) single=0.6501(y95=0.143)
+baseline_single_nom=0.980296 mode=freq_plus_coupling N=4000
+  sigma_w=0.01: int=0.9672(y95=0.906) ctrl=0.7778(y95=0.286) single=0.9709(y95=0.930)
+  sigma_w=0.02: int=0.9415(y95=0.605) ctrl=0.7613(y95=0.203) single=0.9452(y95=0.629)
+  sigma_w=0.05: int=0.8260(y95=0.270) ctrl=0.7172(y95=0.171) single=0.8290(y95=0.285)
+  sigma_w=0.10: int=0.6481(y95=0.138) ctrl=0.5998(y95=0.112) single=0.6521(y95=0.147)

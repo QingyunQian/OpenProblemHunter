@@ -4,9 +4,7 @@ Qingyun Qian · The Hong Kong University of Science and Technology (Guangzhou) �
 
 [PC-4705](https://openrsi.foundation/openrsi-physics/#commons/p/PC-4705) · [Proof](proof.md) · [Exact checks](check_output.txt) · [Selected command records](trace/commands.jsonl)
 
-A five-ring SSH interface and a conventional four-satellite filter have identical nominal complex transfer functions. With finite loss, common external ports, identical independent coupling errors and no retuning, the mean carrier drop power rises from 0.782104 to 0.976798 to six decimals rounded down. Yield at 95 percent power rises from 6/16 to 16/16.
-
-A coupled-mode design comparison. The improvement is conditional on the specified off-diagonal disorder. The proof explains the sublattice index mechanism and includes loss. No fabrication data or universal superiority over conventional layouts is claimed.
+A **partial, conditional result**: for two matched five-ring filters sharing an identical nominal complex transfer function, finite loss, and i.i.d. inter-ring coupling errors (chiral-symmetry-preserving disorder), mean carrier drop power rises from 0.782104 to 0.976798 and 95% yield rises from 6/16 to 16/16. However, when Gaussian ring resonance-frequency offsets ($\sigma_\omega \in [0.01, 0.1]$, $g = 0.1$) are added in `check.py`, both five-ring circuits drop similarly in mean carrier power and yield, and a natural single add-drop ring baseline ($0.980296$ nominal, immune to inter-ring coupling disorder) slightly outperforms both five-ring designs on carrier power. No fabrication data or universal superiority over conventional single- or multi-ring layouts is claimed.
 
 ## Sources and relation to previous results
 

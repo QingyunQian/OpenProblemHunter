@@ -432,7 +432,7 @@ def main():
     assert sm.simplify((et_loc - eg_loc + e_d).subs(w, w_sp_m)) == 0
     print("  [PASS] Local Type-I SMP flat asymptotes w_sp^{+-} = [sqrt(wc^2 + 4 w_sp0^2) +- wc]/2 verified.")
 
-    # 1d. Exact symbolic proof of unitary triviality of infinite-dimensional Vlasov operator
+    # 1d. Exact symbolic proof of unitary spectral flattening (and nonzero interband Berry curvature!)
     # Verify on polar velocity variables (v_perp, phi): U = exp(i k v_perp sin(phi) / wc)
     # satisfies U^{-1} (-i wc d/dphi) U = -i wc d/dphi + k v_perp cos(phi) = wc L_z + k v_x!
     vp, phi = sm.symbols("vp phi", real=True)
@@ -441,7 +441,18 @@ def main():
     lhs_u = sm.simplify(sm.exp(-sm.I * k * vp * sm.sin(phi) / wc) * (-sm.I * wc * sm.diff(U_sym * f_test, phi)))
     rhs_u = -sm.I * wc * sm.diff(f_test, phi) + k * vp * sm.cos(phi) * f_test
     assert sm.simplify(lhs_u - rhs_u) == 0
-    print("  [PASS] Exact unitary equivalence U(k)^dag (k.v + wc L_z) U(k) = wc L_z proved symbolically.")
+    # Verify nonzero constant interband Berry curvature Omega_0 = +vth^2/wc^2 for lowest m=0 -> m=+1 coupling:
+    # For normalized |0,0> = sqrt(w0) and |psi_+1> = (vp/(sqrt(2)*vth)) e^{i phi} sqrt(w0):
+    # <psi_+1| sin(phi) |0> = -i/2 => <psi_+1| d_{kx} U(0) |0,0> = (i/wc)*(-i*vth/sqrt(2)) = +vth/(sqrt(2)*wc),
+    # <psi_+1| cos(phi) |0> = 1/2   => <psi_+1| d_{ky} U(0) |0,0> = (-i/wc)*(vth/sqrt(2))  = -i*vth/(sqrt(2)*wc).
+    # For P_< projecting onto negative + m=0 states, Omega_0 = i * (<d_{kx} 0|psi_+1><psi_+1|d_{ky} 0> - c.c.) = +vth^2/wc^2!
+    vth_s, wc_s = sm.symbols("vth_s wc_s", real=True, positive=True)
+    c_kx = +vth_s / (sm.sqrt(2) * wc_s)
+    c_ky = -sm.I * vth_s / (sm.sqrt(2) * wc_s)
+    omega_0 = sm.simplify(sm.I * (sm.conjugate(c_kx) * c_ky - sm.conjugate(c_ky) * c_kx))
+    assert sm.simplify(omega_0 - vth_s**2 / wc_s**2) == 0
+    print("  [PASS] Unitary spectral flattening U(k)^dag (k.v + wc L_z) U(k) = wc L_z leaves nonzero")
+    print("         constant interband Berry curvature Omega_0 = +vth^2/wc^2 (divergent R^2 integral).")
 
     # --------------------------------------------------------------------------
     # SECTION 2: MICROSCOPIC SCALE HIERARCHY (n-InSb) & HIGH-k ASYMPTOTICS
@@ -512,7 +523,7 @@ def main():
     # --------------------------------------------------------------------------
     # SECTION 3: THEOREM 1 — SCHUR-COMPLEMENT MATTER-PHOTON DECOMPOSITION
     # --------------------------------------------------------------------------
-    print("\n[SECTION 3] Theorem 1: Schur-Complement Decomposition across 8 Continuum Models (wc/wp = 0.6)")
+    print("\n[SECTION 3] Theorem 1: Schur Decomposition (Models 1-6) & Vlasov-Bernstein C_em (wc/wp = 0.6)")
     wp_v, wc_v, w_gap1 = 1.0, 0.6, 0.30
     c_loc_exact = -1.0 / np.sqrt(1.0 + (wp_v / wc_v)**2)
 
@@ -545,10 +556,10 @@ def main():
          lambda w, k: eps_2mom(w, k, wp_v, wc_v, 0.15),
          lambda kx, ky: H_2mom(kx, ky, wp_v, wc_v, 0.15),
          -1.0, +2.0, +3.0, 2.0),
-        ("7. Exact Kinetic Vlasov-Bernstein",
+        ("7. Exact Vlasov-Bernstein D_em",
          lambda w, k: eps_vb_maxwell(w, k, wp_v, wc_v, 0.15),
          None,
-         -1.0, -1.0, 0.0, 2.0),
+         -1.0, None, None, 2.0),
     ]
 
     for name, efn, Hfn, exp_em, exp_full, exp_mat, ks in cont_models:
@@ -561,7 +572,7 @@ def main():
             assert abs(c_mat - exp_mat) < 5e-4
             print(f"  [PASS] {name:34s}: C_em={c_em:+.6f}, C_mat={c_mat:+.6f}, C_full={c_full:+.6f}")
         else:
-            print(f"  [PASS] {name:34s}: C_em={c_em:+.6f}, C_mat= 0 (unitary), C_full={c_em:+.6f}")
+            print(f"  [PASS] {name:34s}: C_em={c_em:+.6f} (C_mat divergent/not asserted; C_full=-1 Conj. 2.1)")
 
     # --------------------------------------------------------------------------
     # SECTION 4: THEOREM 2 — HERMITE-VLASOV DIVERGENCE & VLASOV-BERNSTEIN GAP 2

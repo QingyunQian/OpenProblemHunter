@@ -55,7 +55,7 @@ Fixed single-laser parameters: delta_a=2.834213, delta_b=-4.250000, alpha_a=0.00
 SECTION 4: FULL 2D MULTIMODE COUPLED (TE+TM) PDE (50 RINGS x 64 MODES x 2 POL)
 ==============================================================================
 
-[A] PUMP-INDUCED TOPOLOGICAL PHASE (P = 125.0 > P_c, C = +1, B = +1) [44.26s]:
+[A] PUMP-INDUCED TOPOLOGICAL PHASE (P = 125.0 > P_c, C = +1, B = +1) [57.90s]:
     Spontaneous formation from a(t=0)=0 via brief input-port kick at (0,0), then pure CW:
     Drop-port (4,4) temporal soliton: peak=0.012198 (std=7.109e-06), CW floor=0.000550, contrast=22.2x
     Drop-port comb power (mu != 0):   6.551957e-04
@@ -68,21 +68,32 @@ SECTION 4: FULL 2D MULTIMODE COUPLED (TE+TM) PDE (50 RINGS x 64 MODES x 2 POL)
     TE->TM Kerr back-action max|b - b_ss|: 3.057e-03
     Broadband 6,400-mode noise orbital relaxation (dt, dist): [(0.0, '1.220e-01'), (120.0, '6.639e-02'), (360.0, '2.499e-02'), (720.0, '5.324e-03'), (1080.0, '1.281e-03'), (1099.9, '1.177e-03')]
 
-[B] TRIVIAL PHASE (same fixed laser & lattice, P = 0.2 < P_c, C = 0, B = 0) [6.65s]:
+[B] TRIVIAL PHASE (same fixed laser & lattice, P = 0.2 < P_c, C = 0, B = 0) [8.76s]:
     Drop-port peak=2.169e-10, drop comb power=8.904e-11 (suppression = -68.7 dB vs topological phase!)
 
-[C] CAUSAL ISOLATION CONTROL (SAME TE pump & kick as [A], gap-centered, trivial P_b=0.2 < P_c) [15.07s]:
-    Drop-port peak=8.450e-08, drop comb power=2.109e-11 (suppression = -74.9 dB vs topological phase!)
+[C] GAP-CENTERED TRIVIAL CONTROL (SAME TE pump & kick as [A], mid-gap, P_b=0.2 < P_c) [16.93s]:
+    Drop-port peak=8.450e-08, drop comb power=2.109e-11 (suppression = -74.9 dB vs [A])
 
-[D] MISSING-SITE BOUNDARY DEFECT (P = 125.0 > P_c, C = +1, cell (4,2) disconnected) [35.22s]:
+[C2a] MATCHED RESONANT TRIVIAL BAND-EDGE CONTROL (mode=25, E=0.437629, SAME TE power) [38.17s]:
+    Drop-port peak=6.511e-04, contrast=1.0004x, drop comb power=2.095e-12 (suppression = -85.0 dB)
+
+[C2b] MATCHED RESONANT TRIVIAL BULK-SUPERMODE CONTROL (mode=37, E=2.241673, w_in=0.1157, SAME TE power) [38.37s]:
+    Drop-port peak=0.054090, contrast=19.58x, drop comb power=8.458e-03
+    Fails to form localized phase-locked chiral edge soliton: 1-cell edge=49.15% (vs 93.05% in [A]), min g^(1)=0.1044, max ph std=3.964 rad, ||d_t a||_inf=2.423e-02
+
+[D_fixed] MISSING-SITE DEFECT AT SAME FIXED delta_a=2.834213 AS [A] [39.01s]:
+    Defect mode shift: E_def=-2.758368, E_def - E_q0 = +0.061829 (+12.35 kappa_eff)
+    No soliton at fixed delta_a: peak=1.243e-05, contrast=1.0001x, drop comb power=8.788e-15
+
+[D_retuned] MISSING-SITE DEFECT RE-TUNED (delta_a = delta_sol - E_def = 2.772384) [23.91s]:
     Spontaneous formation from a(t=0)=0 routing around missing cell (4,2) to drop port (4,4):
     Drop-port peak=0.007438, CW floor=0.000237, contrast=31.4x
     Drop-port comb power=4.396838e-04, min g^(1)=0.999969130779, max phase std=2.311e-03 rad
     Exact un-split PDE residual: ||d_t a||_inf=6.162e-05, ||d_t b||_inf=1.522e-06
 
-[E] RK4 STEP-SIZE CONVERGENCE CHECK (T=120, dt=0.12 vs dt=0.06) [3.77s]:
+[E] RK4 STEP-SIZE CONVERGENCE CHECK (T=120, dt=0.12 vs dt=0.06) [2.78s]:
     max|a(dt=0.12) - a(dt=0.06)| = 2.327e-07, max|b(dt=0.12) - b(dt=0.06)| = 3.344e-09
 
 ==============================================================================
-ALL VERIFICATION ASSERTIONS PASSED! Total runtime: 107.75s
+ALL VERIFICATION ASSERTIONS PASSED! Total runtime: 230.67s
 ==============================================================================

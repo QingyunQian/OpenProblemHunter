@@ -46,10 +46,10 @@ MODULE 5: Regime 2 -- Collective N-Qubit Dicke Engine & Refrigerator (Thm 6)
 MODULE 6: Regime 3 -- Autonomous 3-Qubit Coherent Fridge + Thermal Clock (Thm 7)
 ==============================================================================
   [PASS] Symbolic zero switching work: Re(rho_{101,010}(t)) == 0 => Tr[V rho(t)] == 0 identically.
-  [PASS] Joint Fridge x Clock (D= 4, A=1.5, M=1): s_bar=0.6367 (>0.5), cool_gain=1.249x over Gamma_inc=1e4, full-system COP_gain=1.241x, Sigma_tot=6.023 > 0.
-  [PASS] Joint Fridge x Clock (D=10, A=1.5, M=1): s_bar=0.7597 (>0.5), cool_gain=1.425x over Gamma_inc=1e4, full-system COP_gain=1.398x, Sigma_tot=15.028 > 0.
-  [PASS] Joint Fridge x Clock (D=14, A=2.0, M=1): s_bar=0.8248 (>0.5), cool_gain=1.505x over Gamma_inc=1e4, full-system COP_gain=1.467x, Sigma_tot=28.030 > 0.
+  [PASS] Joint Fridge x Clock (D= 4, A=1.5, M=1): s_bar=0.6367 (>0.5 const-rate cl; <1.0 clock-gated perm), cool_gain=1.249x over Gamma_inc=1e4, full-system COP_gain=1.241x, Sigma_tot=6.023 > 0.
+  [PASS] Joint Fridge x Clock (D=10, A=1.5, M=1): s_bar=0.7597 (>0.5 const-rate cl; <1.0 clock-gated perm), cool_gain=1.425x over Gamma_inc=1e4, full-system COP_gain=1.398x, Sigma_tot=15.028 > 0.
+  [PASS] Joint Fridge x Clock (D=14, A=2.0, M=1): s_bar=0.8248 (>0.5 const-rate cl; <1.0 clock-gated perm), cool_gain=1.505x over Gamma_inc=1e4, full-system COP_gain=1.467x, Sigma_tot=28.030 > 0.
 
 ==============================================================================
-ALL VERIFICATION CHECKS PASSED (elapsed: 6.74s, 0 failures, 0 warnings)
+ALL VERIFICATION CHECKS PASSED (elapsed: 8.64s, 0 failures, 0 warnings)
 ==============================================================================

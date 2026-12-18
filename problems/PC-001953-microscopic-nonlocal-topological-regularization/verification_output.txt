@@ -10,7 +10,8 @@ PC-001953 INDEPENDENT SYMBOLIC & NUMERICAL VERIFICATION SUITE
   [PASS] 5x5 lossy characteristic polynomial P(w,k,gamma) verified identically,
          and wc=0 factorization [w(w+ig)-1][(w^2-k^2)(w+ig)-w] = 0 verified.
   [PASS] Local Type-I SMP flat asymptotes w_sp^{+-} = [sqrt(wc^2 + 4 w_sp0^2) +- wc]/2 verified.
-  [PASS] Exact unitary equivalence U(k)^dag (k.v + wc L_z) U(k) = wc L_z proved symbolically.
+  [PASS] Unitary spectral flattening U(k)^dag (k.v + wc L_z) U(k) = wc L_z leaves nonzero
+         constant interband Berry curvature Omega_0 = +vth^2/wc^2 (divergent R^2 integral).
 
 [SECTION 2] Microscopic Scale Hierarchy (n-InSb) & Kinetic High-k Asymptotics
   n-InSb parameters (B0 = 0.2 T): wp*/(2pi) = 2.001 THz, wc/wp* = 0.197, vF = 0.561e6 m/s, beta = 0.434e6 m/s
@@ -20,7 +21,7 @@ PC-001953 INDEPENDENT SYMBOLIC & NUMERICAL VERIFICATION SUITE
   [PASS] 3D T=0 Fermi gas O(k^2) matches 2nd-moment Vlasov (vth_eff^2 = vF^2/5): max diff = 4.44e-09
   [PASS] Vlasov-Bernstein UV decay exponents (k=80->160): chi_L ~ k^(-1.978) [exact 2], chi_T ~ k^(-0.986) [exact 1], eps_g ~ k^(-2.971) [exact 3].
 
-[SECTION 3] Theorem 1: Schur-Complement Decomposition across 8 Continuum Models (wc/wp = 0.6)
+[SECTION 3] Theorem 1: Schur Decomposition (Models 1-6) & Vlasov-Bernstein C_em (wc/wp = 0.6)
   [PASS] 1. Local Drude (ill-defined)      : C_em=-0.514496, C_mat=-0.000000, C_full=-0.514496
   [PASS] 2. Full Cutoff (kmax=10)          : C_em=-1.000000, C_mat=-0.000000, C_full=-1.000000
   [PASS] 3. Pure Hydrodynamic (beta=0.15)  : C_em=-1.000000, C_mat=+1.000000, C_full=+0.000000
@@ -28,7 +29,7 @@ PC-001953 INDEPENDENT SYMBOLIC & NUMERICAL VERIFICATION SUITE
   [PASS] 5a. Hydro + Odd Visc (nu_o=+0.02) : C_em=-1.000000, C_mat=+2.000000, C_full=+1.000000
   [PASS] 5b. Hydro + Odd Visc (nu_o=-0.02) : C_em=-1.000000, C_mat=-0.000000, C_full=-1.000000
   [PASS] 6. Exact 2nd-Moment Vlasov (8x8)  : C_em=-1.000000, C_mat=+3.000000, C_full=+2.000000
-  [PASS] 7. Exact Kinetic Vlasov-Bernstein : C_em=-1.000000, C_mat= 0 (unitary), C_full=-1.000000
+  [PASS] 7. Exact Vlasov-Bernstein D_em    : C_em=-1.000000 (C_mat divergent/not asserted; C_full=-1 Conj. 2.1)
 
 [SECTION 4] Theorem 2: Hermite-Vlasov Truncation Divergence & Open Vlasov-Bernstein Gap 2
   [PASS] Exact rotation covariance ||e^(-i phi S_z) H(k,0) e^(+i phi S_z) - H(R_phi k)|| = 2.22e-16
@@ -79,5 +80,5 @@ PC-001953 INDEPENDENT SYMBOLIC & NUMERICAL VERIFICATION SUITE
          creating a propagating bulk mode at k_bulk = 52.20 k_p* (radiative leakage!).
 
 ==============================================================================
-ALL VERIFICATION CHECKS PASSED (0 failures, 0 warnings) in 54.55s
+ALL VERIFICATION CHECKS PASSED (0 failures, 0 warnings) in 58.65s
 ==============================================================================
