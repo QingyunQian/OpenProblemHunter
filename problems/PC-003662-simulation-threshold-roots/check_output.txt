@@ -1,0 +1,10 @@
+dimension 3 rank 9 omitted at least 3
+dimension 4 rank 16 omitted at least 8
+dimension 5 rank 25 omitted at least 15
+dimension 6 rank 36 omitted at least 24
+dimension 7 rank 49 omitted at least 35
+dimension 8 rank 64 omitted at least 48
+dimension 9 rank 81 omitted at least 63
+dimension 10 rank 100 omitted at least 80
+dimension 11 rank 121 omitted at least 99
+dimension 12 rank 144 omitted at least 120
