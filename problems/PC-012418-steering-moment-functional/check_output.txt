@@ -1,0 +1,1 @@
+Pauli string optimizations through length eight and 26244 commuting comparisons passed
