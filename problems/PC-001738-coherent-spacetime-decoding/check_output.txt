@@ -1,0 +1,3 @@
+3 coefficient (I,X1) numerator (0, -38043648) denominator 244140625
+5 coefficient (I,X1) numerator (0, -10921917284352) denominator 95367431640625
+7 coefficient (I,X1) numerator (0, -3426365672836300800) denominator 37252902984619140625
