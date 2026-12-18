@@ -356,7 +356,7 @@ The self-contained deterministic script `verify_all.py` executes six independent
 2. E. Wickenden, W. Shirley, A. Beaudry, and M. Hermele, *Excitation-detector principle and the algebraic theory of planon-only abelian fracton orders*, SciPost Phys. **20**, 106 (2026), arXiv:2506.21773.
 3. E. Wickenden, M. Qi, A. Dua, and M. Hermele, *Planon-modular fracton orders*, Phys. Rev. B **112**, 115129 (2025), arXiv:2412.14320.
 4. H. Song, N. Tantivasadakarn, W. Shirley, and M. Hermele, *Fracton Self-Statistics*, Phys. Rev. Lett. **132**, 016604 (2024), arXiv:2304.00028.
-5. W. Shirley, *Fractonic order and emergent fermionic gauge theory*, Phys. Rev. Research **2**, 023353 (2020), arXiv:2002.12026.
+5. W. Shirley, *Fractonic order and emergent fermionic gauge theory*, arXiv:2002.12026 (2020).
 6. S. Pai and M. Hermele, *Fracton fusion and statistics*, Phys. Rev. B **100**, 195136 (2019), arXiv:1903.11625.
 7. H. Song, A. Prem, S.-J. Huang, and M. A. Martin-Delgado, *Twisted fracton models in three dimensions*, Phys. Rev. B **99**, 155118 (2019), arXiv:1805.06899.
 8. S. Vijay, J. Haah, and L. Fu, *Fracton topological order, generalized lattice gauge theory, and duality*, Phys. Rev. B **94**, 235157 (2016), arXiv:1603.04442.
