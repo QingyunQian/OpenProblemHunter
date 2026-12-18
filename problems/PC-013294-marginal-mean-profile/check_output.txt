@@ -1,0 +1,2 @@
+j 1 bulk 47.91658410 log friction difference 0.06596160
+j 2 bulk 42.95813504 log friction difference 0.06492818
