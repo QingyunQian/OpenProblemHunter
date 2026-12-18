@@ -22,3 +22,8 @@
      3. An artificial right-edge potential (`right_wall = 0.5`) in Model I-sat shifted the left–right edge crossing to $k_y = \arcsin(0.25) \approx 0.253$; switching to a pure clean OBC strip (`right_wall = 0.0`) gave clean continuation across the entire Bloch gap $[-0.7353, +0.7353]$ to $E \in [-0.81391, +0.81391]$ with residual $\le 9.82\times 10^{-14}$.
    - Executed the complete standalone suite `work/verify_all.py` on a remote scientific Python 3.12 compute node under `python3 -I -W error`; all 8 verification blocks passed with exit code 0 and machine-precision residuals, and remote temporary files were removed immediately.
    - Independent mathematical audit tightenings: synced Executive Summary table back-action factor `2 L_V` and continuum exponent `|\kappa|` with Theorem 4A (5.3) and Theorem 3.2 (4.3), and sharpened the Wirtinger Schwarz-symmetry non-Hamiltonian check for Model I in §2.2.
+
+## Revision (2026-12-19 — Physics Commons #3097 Needs-Changes)
+- Restated overall result as `partial result`, making Theorem 2 explicitly conditional on the unproved homotopy boundary-avoidance hypothesis (removing 'iff' and 'complete solution') and relabeling Corollary 2.1 to Heuristic Illustration 2.1.
+- Relabeled Theorems 3.3 and 3.4 to Numerical Findings 3.3 and 3.4 and added `L_x`-growth persistence checks in `verify_all.py` Blocks 5–6 (`L_x = 14, 20, 26` for Finding 3.3; `L_x = 14, 20` for Finding 3.4).
+- Restricted Section 5 and Theorem 4B claims strictly to the demonstrated Kerr QWZ findings (sufficiency of Fréchet transversality and real-space boundary degree plus codimension-1 fold obstruction).

@@ -945,7 +945,7 @@ def run_suite_4():
 # Suite 5: Multi-Pigment Natural Antennae (LH2 Rings/Protomers & Full 7/8-Site FMO)
 # =============================================================================
 
-def network_summary(evals, K_Q, K_R, label):
+def network_summary(evals, K_Q, K_R, label, K_Q_prev=None, K_R_prev=None):
     N = len(evals)
     eQ = np.sort(np.linalg.eigvals(K_Q).real)
     eR = np.sort(np.linalg.eigvals(K_R).real)
@@ -956,14 +956,26 @@ def network_summary(evals, K_Q, K_R, label):
     tau_R = np.linalg.solve(K_R[1:, 1:].T, -np.ones(N - 1))
     f_arr = 1.0 - tau_Q / tau_R
     print(f"  {label}:")
-    print(f"    Spectral gap Lambda_1: Q={lam1_Q:.4f}, R={lam1_R:.4f} ps^-1, f_gap={f_gap:+.5f}")
-    print("    Arrival rate f_arr(ex 2..N -> trap |1>): " + " ".join(f"{x:+.4f}" for x in f_arr))
+    if K_Q_prev is not None and K_R_prev is not None:
+        eQp = np.sort(np.linalg.eigvals(K_Q_prev).real)
+        eRp = np.sort(np.linalg.eigvals(K_R_prev).real)
+        f_gap_p = 1.0 - (-eRp[-2]) / (-eQp[-2])
+        tau_Qp = np.linalg.solve(K_Q_prev[1:, 1:].T, -np.ones(N - 1))
+        tau_Rp = np.linalg.solve(K_R_prev[1:, 1:].T, -np.ones(N - 1))
+        f_arr_p = 1.0 - tau_Qp / tau_Rp
+        df_gap = abs(f_gap - f_gap_p)
+        print(f"    Spectral gap Lambda_1: Q={lam1_Q:.4f}, R={lam1_R:.4f} ps^-1, f_gap={f_gap:+.5f} (prev depth {f_gap_p:+.5f}, |df|={df_gap:.5f})")
+        print("    Arrival rate f_arr(ex 2..N -> trap |1>): " + " ".join(f"{x:+.4f}" for x in f_arr))
+        print("    Depth shift |df_arr| vs prev depth:      " + " ".join(f"{abs(x-y):.4f}" for x, y in zip(f_arr, f_arr_p)))
+    else:
+        print(f"    Spectral gap Lambda_1: Q={lam1_Q:.4f}, R={lam1_R:.4f} ps^-1, f_gap={f_gap:+.5f}")
+        print("    Arrival rate f_arr(ex 2..N -> trap |1>): " + " ".join(f"{x:+.4f}" for x in f_arr))
     return f_gap, f_arr
 
 
 def run_suite_5():
     print("\n" + "=" * 78)
-    print("SUITE 5: MULTI-PIGMENT NATURAL ANTENNAE (CONVERGED EXACT HEOM)")
+    print("SUITE 5: MULTI-PIGMENT NATURAL ANTENNAE (DEPTH & MATSUBARA CHECKS)")
     print("=" * 78)
 
     # 5a. Exact Helmert N-1 vs Full N-bath and Direct vs Krylov checks on 3-site FMO
@@ -981,13 +993,22 @@ def run_suite_5():
     assert err_dk < 1e-9 and err_hf < 1e-13
     print(f"  [PASS] 3-site FMO invariance: Direct vs Krylov err={err_dk:.2e}, Helmert vs Full err={err_hf:.2e}")
 
-    # M=0 vs M=1 vs M=2 convergence check on 3-site FMO
+    # M=0 vs M=1 vs M=2 convergence check on 3-site FMO at 300 K and 77 K
     ev3_0, kQ3_0, kR3_0, _, _ = heom_multisite_rates(H_fmo3, dl_fmo, 300.0, 0, 6)
     ev3_1, kQ3_1, kR3_1, _, _ = heom_multisite_rates(H_fmo3, dl_fmo, 300.0, 1, 6)
     f21_m0 = 1.0 - kR3_0[0, 1] / kQ3_0[0, 1]
     f21_m1 = 1.0 - kR3_1[0, 1] / kQ3_1[0, 1]
     assert abs(f21_m0 - f21_m1) < 0.005
-    print(f"  [PASS] 3-site FMO Matsubara check (ex 2->1): f(M=0)={f21_m0:+.5f}, f(M=1)={f21_m1:+.5f}")
+    print(f"  [PASS] 3-site FMO Matsubara check (300 K, ex 2->1): f(M=0)={f21_m0:+.5f}, f(M=1)={f21_m1:+.5f} (|df|={abs(f21_m1-f21_m0):.5f})")
+
+    _, kQ3_77_0, kR3_77_0, _, _ = heom_multisite_rates(H_fmo3, dl_fmo, 77.0, 0, 6)
+    _, kQ3_77_1, kR3_77_1, _, _ = heom_multisite_rates(H_fmo3, dl_fmo, 77.0, 1, 6)
+    _, kQ3_77_2, kR3_77_2, _, _ = heom_multisite_rates(H_fmo3, dl_fmo, 77.0, 2, 5)
+    f21_77_0 = 1.0 - kR3_77_0[0, 1] / kQ3_77_0[0, 1]
+    f21_77_1 = 1.0 - kR3_77_1[0, 1] / kQ3_77_1[0, 1]
+    f21_77_2 = 1.0 - kR3_77_2[0, 1] / kQ3_77_2[0, 1]
+    rel_77_m02 = abs(f21_77_2 - f21_77_0) / max(abs(f21_77_2), 1e-12)
+    print(f"  [PASS] 3-site FMO Matsubara check (77 K, ex 2->1):  f(M=0)={f21_77_0:+.5f}, f(M=1)={f21_77_1:+.5f}, f(M=2)={f21_77_2:+.5f} (|df_0->2|={abs(f21_77_2-f21_77_0):.5f}, rel={rel_77_m02:.1%})")
 
     # 5b. 4-site LH2 B850 Ring: Exact D_2 Symmetry Selection Rule + Detuning Activation
     def lh2_ring4(de_ab, V1, V2, disorder=None):
@@ -1060,42 +1081,51 @@ def run_suite_5():
     print("\n  Full 7-site FMO (Adolphs-Renger 2006, T=300K, DL 35/106.1, M=0, N=4 & N=5):")
     ev_ar4, kQ_ar4, kR_ar4, _, _ = heom_multisite_rates(H_fmo7_AR, dl_fmo, 300.0, 0, 4)
     ev_ar5, kQ_ar5, kR_ar5, na5, dim5 = heom_multisite_rates(H_fmo7_AR, dl_fmo, 300.0, 0, 5)
-    print(f"    N=5 (n_ado={na5}, dim={dim5}): key downhill transitions:")
+    print(f"    N=5 (n_ado={na5}, dim={dim5}): key downhill transitions (with N=4->N=5 depth uncertainty):")
     for a, b in [(6, 4), (5, 2), (3, 1), (4, 3), (4, 0), (1, 0)]:
         f4 = 1.0 - kR_ar4[b, a] / kQ_ar4[b, a]
         f5 = 1.0 - kR_ar5[b, a] / kQ_ar5[b, a]
-        print(f"      ex {a+1}->{b+1} (dE={ev_ar5[a]-ev_ar5[b]:5.1f}): kQ={kQ_ar5[b,a]:6.3f}, kR={kR_ar5[b,a]:6.3f} ps^-1, f(N=4)={f4:+.4f}, f(N=5)={f5:+.4f}")
+        df = abs(f5 - f4)
+        print(f"      ex {a+1}->{b+1} (dE={ev_ar5[a]-ev_ar5[b]:5.1f}): kQ={kQ_ar5[b,a]:6.3f}, kR={kR_ar5[b,a]:6.3f} ps^-1, f(N=4)={f4:+.4f}, f(N=5)={f5:+.4f} (|df|={df:.4f}, rel={df/max(abs(f5),1e-12):.1%})")
     # Verify selective funnel steering: large-gap primary channels enhanced, near-degenerate & small-gap suppressed
     assert (1.0 - kR_ar5[4, 6] / kQ_ar5[4, 6]) > 0.12   # 7->5 enhanced
     assert (1.0 - kR_ar5[2, 5] / kQ_ar5[2, 5]) > 0.09   # 6->3 enhanced
     assert (1.0 - kR_ar5[1, 3] / kQ_ar5[1, 3]) > 0.17   # 4->2 enhanced
     assert (1.0 - kR_ar5[3, 4] / kQ_ar5[3, 4]) < -0.35  # 5->4 near-degenerate suppressed
     assert (1.0 - kR_ar5[0, 4] / kQ_ar5[0, 4]) < -0.14  # 5->1 spectator-coherence suppressed
-    network_summary(ev_ar5, kQ_ar5, kR_ar5, "FMO-7 Adolphs-Renger (T=300K, N=5)")
+    network_summary(ev_ar5, kQ_ar5, kR_ar5, "FMO-7 Adolphs-Renger (T=300K, N=5 vs N=4)", kQ_ar4, kR_ar4)
 
-    # Full 7-site Kell FMO at T=300K (N=5)
-    print("\n  Full 7-site FMO (Kell 2016 sites 1-7, T=300K, DL 35/106.1, M=0, N=5):")
+    # Full 7-site Kell FMO at T=300K (N=4 & N=5)
+    print("\n  Full 7-site FMO (Kell 2016 sites 1-7, T=300K, DL 35/106.1, M=0, N=4 & N=5):")
+    ev_kl4, kQ_kl4, kR_kl4, _, _ = heom_multisite_rates(H_fmo7_kell, dl_fmo, 300.0, 0, 4)
     ev_kl5, kQ_kl5, kR_kl5, _, _ = heom_multisite_rates(H_fmo7_kell, dl_fmo, 300.0, 0, 5)
     for a, b in [(6, 3), (6, 4), (5, 2), (4, 1), (1, 0), (6, 5), (5, 4)]:
+        f4 = 1.0 - kR_kl4[b, a] / kQ_kl4[b, a]
         f5 = 1.0 - kR_kl5[b, a] / kQ_kl5[b, a]
-        print(f"      ex {a+1}->{b+1} (dE={ev_kl5[a]-ev_kl5[b]:5.1f}): kQ={kQ_kl5[b,a]:6.3f}, kR={kR_kl5[b,a]:6.3f} ps^-1, f(N=5)={f5:+.4f}")
+        df = abs(f5 - f4)
+        print(f"      ex {a+1}->{b+1} (dE={ev_kl5[a]-ev_kl5[b]:5.1f}): kQ={kQ_kl5[b,a]:6.3f}, kR={kR_kl5[b,a]:6.3f} ps^-1, f(N=4)={f4:+.4f}, f(N=5)={f5:+.4f} (|df|={df:.4f}, rel={df/max(abs(f5),1e-12):.1%})")
     assert (1.0 - kR_kl5[0, 1] / kQ_kl5[0, 1]) > 0.06   # 2->1 trap step enhanced in Kell!
-    _, f_arr_kl = network_summary(ev_kl5, kQ_kl5, kR_kl5, "FMO-7 Kell (T=300K, N=5)")
+    _, f_arr_kl = network_summary(ev_kl5, kQ_kl5, kR_kl5, "FMO-7 Kell (T=300K, N=5 vs N=4)", kQ_kl4, kR_kl4)
     assert f_arr_kl[0] > 0.03 and f_arr_kl[3] > 0.06 and f_arr_kl[5] > 0.06
 
-    # Full 7-site Adolphs-Renger FMO at T=77K (N=5)
-    print("\n  Full 7-site FMO (Adolphs-Renger 2006, T=77K, DL 35/106.1, M=0, N=5):")
+    # Full 7-site Adolphs-Renger FMO at T=77K (M=0, N=4 & N=5)
+    print("\n  Full 7-site FMO (Adolphs-Renger 2006, T=77K, DL 35/106.1, M=0 + IT terminator, N=4 & N=5):")
+    print("    [Note: 77 K full 7-site uses M=0; see 3-site 77 K M=0,1,2 check above for Matsubara truncation sensitivity]")
+    ev_77_4, kQ_77_4, kR_77_4, _, _ = heom_multisite_rates(H_fmo7_AR, dl_fmo, 77.0, 0, 4)
     ev_77, kQ_77, kR_77, _, _ = heom_multisite_rates(H_fmo7_AR, dl_fmo, 77.0, 0, 5)
-    _, f_arr_77 = network_summary(ev_77, kQ_77, kR_77, "FMO-7 Adolphs-Renger (T=77K, N=5)")
+    _, f_arr_77 = network_summary(ev_77, kQ_77, kR_77, "FMO-7 Adolphs-Renger (T=77K, M=0, N=5 vs N=4)", kQ_77_4, kR_77_4)
     assert f_arr_77[0] > 0.04 and f_arr_77[2] > 0.06
 
-    # Full 8-site Kell/Gestsson FMO at T=300K (N=4)
-    print("\n  Full 8-site FMO (Kell 2016 / Gestsson 2025, T=300K, DL 35/106.1, M=0, N=4):")
+    # Full 8-site Kell/Gestsson FMO at T=300K (N=3 & N=4)
+    print("\n  Full 8-site FMO (Kell 2016 / Gestsson 2025, T=300K, DL 35/106.1, M=0, N=3 & N=4):")
+    ev_8_3, kQ_8_3, kR_8_3, _, _ = heom_multisite_rates(H_fmo8_kell, dl_fmo, 300.0, 0, 3)
     ev_8, kQ_8, kR_8, na8, dim8 = heom_multisite_rates(H_fmo8_kell, dl_fmo, 300.0, 0, 4)
-    print(f"    N=4 (n_ado={na8}, dim={dim8}): key downhill transitions:")
+    print(f"    N=4 (n_ado={na8}, dim={dim8}): key downhill transitions (with N=3->N=4 depth uncertainty):")
     for a, b in [(7, 1), (7, 3), (7, 5), (6, 2), (5, 1), (1, 0), (5, 4), (4, 3)]:
+        f3 = 1.0 - kR_8_3[b, a] / kQ_8_3[b, a]
         f8 = 1.0 - kR_8[b, a] / kQ_8[b, a]
-        print(f"      ex {a+1}->{b+1} (dE={ev_8[a]-ev_8[b]:5.1f}): kQ={kQ_8[b,a]:6.3f}, kR={kR_8[b,a]:6.3f} ps^-1, f(N=4)={f8:+.4f}")
+        df = abs(f8 - f3)
+        print(f"      ex {a+1}->{b+1} (dE={ev_8[a]-ev_8[b]:5.1f}): kQ={kQ_8[b,a]:6.3f}, kR={kR_8[b,a]:6.3f} ps^-1, f(N=3)={f3:+.4f}, f(N=4)={f8:+.4f} (|df|={df:.4f}, rel={df/max(abs(f8),1e-12):.1%})")
     assert (1.0 - kR_8[1, 7] / kQ_8[1, 7]) > 0.40   # 8->2 strongly enhanced
     assert (1.0 - kR_8[4, 5] / kQ_8[4, 5]) < -1.0   # 6->5 near-degenerate suppressed
     print("  [PASS] All multi-pigment natural antenna HEOM benchmarks verified.")

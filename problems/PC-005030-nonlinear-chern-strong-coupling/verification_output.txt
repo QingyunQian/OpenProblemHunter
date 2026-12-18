@@ -44,7 +44,7 @@ BLOCK 4: Theorem 3.2 / Failure F2 (Exact Cubic Map & Flip Bifurcation at |g_eff|
   PASS: Exact cubic map period-doubling cascade and non-Bloch bulk/compact states verified.
 
 ========================================================================
-BLOCK 5: Theorem 3.3 / Failure F3 (False Positive: C_NL = C_lin = 0, Persistent Chiral Edge)
+BLOCK 5: Numerical Finding 3.3 / Failure F3 (False Positive: C_NL = C_lin = 0, Persistent Chiral Edge)
 ========================================================================
   Model I (u=-2.5, g=1.0, W=2.5, Lx=14, w_avg=0.1786):
     C_lin = 0, u+g*w_avg = -2.3214 < -2 => C_NL(w_avg) = 0, linear gap = [-0.5, +0.5]
@@ -52,10 +52,13 @@ BLOCK 5: Theorem 3.3 / Failure F3 (False Positive: C_NL = C_lin = 0, Persistent 
     In-gap crossing E=+0.25: ky=+0.102708, ef(x<=2)=0.8644, smin(J_E)=3.2389e-01, sgn(det)=+1, res=4.63e-16
     Self-induced domain wall: u_eff(x=1)=-0.6271 in (-2,0) [topological] vs u_eff(bulk)=-2.4949 < -2 [trivial]
     Under disorder eps=0.05 at E=0: persists at ky=-0.008161, smin(J_E0)=8.5386e-03, sgn(det)=-1, res=9.30e-16
-  PASS: Nonzero real-space edge degree & persistent chiral crossing despite C_NL = C_lin = 0.
+  L_x-growth persistence check (same u=-2.5, g=1.0, W=2.5):
+    Lx=20 (w_avg=0.1250): spans [-0.9258,+0.9258], E=+0.25 ky=+0.102728, ef=0.8644, smin=2.9744e-01, sgn=+1, u_eff(1)=-0.6271, res=6.35e-16
+    Lx=26 (w_avg=0.0962): spans [-0.9258,+0.9258], E=+0.25 ky=+0.102728, ef=0.8644, smin=2.8527e-01, sgn=+1, u_eff(1)=-0.6271, res=9.03e-16
+  PASS: Nonzero real-space edge degree & persistent chiral crossing despite C_NL = C_lin = 0 (persists Lx=14,20,26).
 
 ========================================================================
-BLOCK 6: Theorem 3.4 / Failure F4 & Theorem 4B Sharpness (Model IIa Folds & Snaking Escape)
+BLOCK 6: Numerical Finding 3.4 / Failure F4 & Theorem 4B Sharpness (Model IIa Folds & Snaking Escape)
 ========================================================================
   Model IIa (u=-1.0, g=-1.5, W=1.2, Lx=14; C_lin = -1, C_NL(w=1) = -1, linear gap = [-1, +1]):
     Traced 212 arclength points: global E_max = +0.88205 < +1.0 (NEVER reaches upper bulk band!)
@@ -69,7 +72,8 @@ BLOCK 6: Theorem 3.4 / Failure F4 & Theorem 4B Sharpness (Model IIa Folds & Snak
     First ky-fold at step 67: ky=+3.38453, E=+0.59204, ef=0.9671
     Homoclinic-snaking detachment across dOmega_left at step 119: ky=+2.09851, E=+0.86876, ef=0.1834 -> final ef=0.0000
     => For E in (+0.89, +1.00) strictly inside the bulk gap, left-edge spectral flow terminates (d_left = 0)!
-  PASS: Coexisting bulk-soliton escape channel & fold annihilation verified.
+  L_x-growth check (Lx=20): 303 steps, global E_max=+0.88697 < +1.0, S-curve E=+0.41680 (3 crossings, signs=[1, -1, 1]), ky-fold E=+0.59205, detach step 119: E=+0.87175, ef=0.1844 -> 0.0000
+  PASS: Coexisting bulk-soliton escape channel & fold annihilation verified (persists Lx=14,20).
 
 ========================================================================
 BLOCK 7: Theorem 4A (Real-Space Spectral Localizer Filtering Exact 2D Bulk Soliton & Disorder)

@@ -202,28 +202,46 @@ MODULE 6: Exact Quantitative Regime Boundaries (Thermal & Uncertainty)
   [PASS] Condensed C=O (1700 cm^-1, eps_bg=2) (Dielectric_Si): exact M1 crossover computed (L*=2.044 um, T*=295.7 K)
 
   Exact Regime Thresholds to Exceed BOTH Thermal Correction AND Reaction Uncertainty sigma_rxn:
-  (S_N2 C-Br a0/eps0 = 33.21 A^3, net |Delta_r alpha(0)|/eps0 = 8.58 A^3;
-   strong IR C=O benchmark: |Delta_r alpha(0)|/eps0 = 30.0 A^3)
+  [Model calibration note] S_N2 C-Br a0/eps0 = 33.21 A^3 and net |Delta_r alpha(0)|/eps0 = 8.58 A^3
+   are collective-coupling-calibrated model inputs (a0 = eta^2/n at eta=0.10, n=0.5 M, not measured IR intensities);
+   strong IR C=O benchmark: stipulated |Delta_r alpha(0)|/eps0 = 30.0 A^3 (all Theorem 6 thresholds below scale explicitly in da0).
 
   Single-Mode / Localized Nanocavity Thresholds (T = 300 K, resonant wc = w_v):
-  Reaction / Mode            | sigma(kJ/m) | g1_min(cm-1) |   g1/w_v | V_eff_max(nm3) | (M/N)_min(eta=.2)
-  S_N2 C-Br only (583 cm-1)  |         0.1 |      114.552 |   0.1965 |     2.1506e-01 |        3.8607e+00
-  S_N2 C-Br only (583 cm-1)  |        0.01 |       36.224 |   0.0621 |     2.1506e+00 |        3.8607e-01
-  S_N2 C-Br only (583 cm-1)  |      0.0001 |        3.622 |   0.0062 |     2.1506e+02 |        3.8607e-03
-  S_N2 net (CBr vs CCl)      |         0.1 |      633.178 |   1.0861 |     7.0389e-03 |        1.1795e+02
-  S_N2 net (CBr vs CCl)      |        0.01 |      200.229 |   0.3434 |     7.0389e-02 |        1.1795e+01
-  S_N2 net (CBr vs CCl)      |      0.0001 |       20.023 |   0.0343 |     7.0389e+00 |        1.1795e-01
-  Strong IR C=O (1700 cm-1)  |         0.1 |      168.936 |   0.0994 |     7.5948e-01 |        9.8752e-01
-  Strong IR C=O (1700 cm-1)  |        0.01 |       53.422 |   0.0314 |     7.5948e+00 |        9.8752e-02
-  Strong IR C=O (1700 cm-1)  |      0.0001 |        5.342 |   0.0031 |     7.5948e+02 |        9.8752e-04
+  Reaction / Mode            | sigma(kJ/m) | g1_min(cm-1) |   g1/w_v | V_eff_max(nm3) | (M/N)_min(eta=.2) | Validity
+  S_N2 C-Br only (583 cm-1)  |         0.1 |      114.552 |   0.1965 |     2.1506e-01 |        3.8607e+00 | OUTSIDE weak-coupling range (formal extrapolation)
+  S_N2 C-Br only (583 cm-1)  |        0.01 |       36.224 |   0.0621 |     2.1506e+00 |        3.8607e-01 | valid (weak/mod)
+  S_N2 C-Br only (583 cm-1)  |      0.0001 |        3.622 |   0.0062 |     2.1506e+02 |        3.8607e-03 | valid (weak/mod)
+  S_N2 net (CBr vs CCl)      |         0.1 |      633.178 |   1.0861 |     7.0389e-03 |        1.1795e+02 | OUTSIDE weak-coupling range (formal extrapolation)
+  S_N2 net (CBr vs CCl)      |        0.01 |      200.229 |   0.3434 |     7.0389e-02 |        1.1795e+01 | OUTSIDE weak-coupling range (formal extrapolation)
+  S_N2 net (CBr vs CCl)      |      0.0001 |       20.023 |   0.0343 |     7.0389e+00 |        1.1795e-01 | valid (weak/mod)
+  Strong IR C=O (1700 cm-1)  |         0.1 |      168.936 |   0.0994 |     7.5948e-01 |        9.8752e-01 | valid (weak/mod)
+  Strong IR C=O (1700 cm-1)  |        0.01 |       53.422 |   0.0314 |     7.5948e+00 |        9.8752e-02 | valid (weak/mod)
+  Strong IR C=O (1700 cm-1)  |      0.0001 |        5.342 |   0.0031 |     7.5948e+02 |        9.8752e-04 | valid (weak/mod)
 
   3D Planar Cavity Gap Threshold L_max (nm) at T = 300 K (Strong IR mode 1700 cm^-1, da0 = 30 A^3):
-  Model                          |  L=1 nm (kJ/m) |  L=2 nm (kJ/m) |  L_max(1e-2) |  L_max(1e-4)
-  Bulk Lifshitz (Drude Au)       |     2.2056e-04 |     2.7963e-05 |     < 0.3 nm |     1.303 nm
-  Bulk Lifshitz (Drude IR)       |     1.5748e-03 |     1.9624e-04 |     0.540 nm |     2.503 nm
-  Local Midplane CP (Drude Au)   |     7.3597e-02 |     9.1980e-03 |     1.945 nm |     9.021 nm
-  [PASS] All quantitative regime boundaries computed without warnings
+  Model                          |  L=1 nm (kJ/m) |  L=2 nm (kJ/m) |  L_max(1e-2) |  L_max(1e-4) | Continuum (L>=5nm)
+  Bulk Lifshitz (Drude Au)       |     2.2056e-04 |     2.7963e-05 |     < 0.3 nm |     1.303 nm | OUTSIDE continuum/point-dipole range
+  Bulk Lifshitz (Drude IR)       |     1.5748e-03 |     1.9624e-04 |     0.540 nm |     2.503 nm | OUTSIDE continuum/point-dipole range
+  Local Midplane CP (Drude Au)   |     7.3597e-02 |     9.1980e-03 |     1.945 nm |     9.021 nm | valid at 1e-4 only (outside at 1e-2)
+
+  6.5 Parametric Sensitivity Sweep at T = 300 K (Strong IR 1700 cm^-1, da0 in [1, 100] A^3):
+  da0(A3) | V_eff(1e-2)nm3 | V_eff(1e-4)nm3 | Au Bulk Lmax(1e-4) | IR Bulk Lmax(1e-4) | Au MidCP Lmax(1e-4) | V_eff_SN2_CBr(1e-4)
+  [PASS] Drude-Au bulk Lifshitz stays < 5 nm continuum limit at da0=1.0 A^3
+      1.0 |     2.5316e-01 |     2.5316e+01 |           0.418 nm |           0.807 nm |            2.905 nm |          6.4755e+00
+  [PASS] Parametric linearity V_eff_max ~ |Delta_r alpha_0| at da0=3.0 A^3
+  [PASS] Drude-Au bulk Lifshitz stays < 5 nm continuum limit at da0=3.0 A^3
+      3.0 |     7.5948e-01 |     7.5948e+01 |           0.603 nm |           1.163 nm |            4.190 nm |          1.9427e+01
+  [PASS] Parametric linearity V_eff_max ~ |Delta_r alpha_0| at da0=10.0 A^3
+  [PASS] Drude-Au bulk Lifshitz stays < 5 nm continuum limit at da0=10.0 A^3
+     10.0 |     2.5316e+00 |     2.5316e+02 |           0.902 nm |           1.737 nm |            6.257 nm |          6.4755e+01
+  [PASS] Parametric linearity V_eff_max ~ |Delta_r alpha_0| at da0=30.0 A^3
+  [PASS] Drude-Au bulk Lifshitz stays < 5 nm continuum limit at da0=30.0 A^3
+     30.0 |     7.5948e+00 |     7.5948e+02 |           1.303 nm |           2.503 nm |            9.021 nm |          1.9427e+02
+  [PASS] Parametric linearity V_eff_max ~ |Delta_r alpha_0| at da0=100.0 A^3
+  [PASS] Drude-Au bulk Lifshitz stays < 5 nm continuum limit at da0=100.0 A^3
+    100.0 |     2.5316e+01 |     2.5316e+03 |           1.953 nm |           3.734 nm |           13.466 nm |          6.4755e+02
+  [PASS] All quantitative regime boundaries and parametric sweeps computed without warnings
 
 ==============================================================================
-ALL 92 INDEPENDENT VERIFICATION CHECKS PASSED (elapsed 76.37 s)
+ALL 101 INDEPENDENT VERIFICATION CHECKS PASSED (elapsed 191.07 s)
 ==============================================================================

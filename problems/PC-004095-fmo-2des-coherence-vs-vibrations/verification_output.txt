@@ -53,6 +53,21 @@ FMO BChl 3-4 dimer (Delta=153.5 cm^-1, N_dis=50): Early [0,0.3ps] vs Late [0.5,1
   High-freq 770 cm^-1 (s=0.018) | Model B (J_AR+Dr60) | 300K | Single L/E=0.0021 | Ens L/E=0.0013 (late_rms=0.00011, f_pk= -763 cm^-1)
 [PASS] Theorem 3B: Full TCL2-Strang vibronic ensemble persistence hierarchy verified at 77 K & 300 K.
 
+[Suite 3C] 77 K Vibrational Parameter Sensitivity Sweep (w_vib = 180 cm^-1, N_dis = 50):
+  gamma_v=0.5 ps^-1, s=0.041 | Model A (J_AR)      | Single L/E=0.1777 | Ens L/E=0.0813 (late_rms=0.02021, f_pk= -199 cm^-1)
+  gamma_v=0.5 ps^-1, s=0.041 | Model B (J_AR+Dr60) | Single L/E=0.0287 | Ens L/E=0.0257 (late_rms=0.00424, f_pk= -199 cm^-1)
+  gamma_v=1.0 ps^-1, s=0.041 | Model A (J_AR)      | Single L/E=0.1604 | Ens L/E=0.0708 (late_rms=0.01759, f_pk= -199 cm^-1)
+  gamma_v=1.0 ps^-1, s=0.041 | Model B (J_AR+Dr60) | Single L/E=0.0253 | Ens L/E=0.0224 (late_rms=0.00369, f_pk= -199 cm^-1)
+  gamma_v=2.0 ps^-1, s=0.041 | Model A (J_AR)      | Single L/E=0.1341 | Ens L/E=0.0557 (late_rms=0.01384, f_pk= -199 cm^-1)
+  gamma_v=2.0 ps^-1, s=0.041 | Model B (J_AR+Dr60) | Single L/E=0.0199 | Ens L/E=0.0172 (late_rms=0.00283, f_pk= -199 cm^-1)
+  gamma_v=1.0 ps^-1, s=0.020 | Model A (J_AR)      | Single L/E=0.1352 | Ens L/E=0.0650 (late_rms=0.01657, f_pk= -199 cm^-1)
+  gamma_v=1.0 ps^-1, s=0.020 | Model B (J_AR+Dr60) | Single L/E=0.0354 | Ens L/E=0.0261 (late_rms=0.00421, f_pk= -199 cm^-1)
+  gamma_v=1.0 ps^-1, s=0.041 | Model A (J_AR)      | Single L/E=0.1604 | Ens L/E=0.0708 (late_rms=0.01759, f_pk= -199 cm^-1)
+  gamma_v=1.0 ps^-1, s=0.041 | Model B (J_AR+Dr60) | Single L/E=0.0253 | Ens L/E=0.0224 (late_rms=0.00369, f_pk= -199 cm^-1)
+  gamma_v=1.0 ps^-1, s=0.080 | Model A (J_AR)      | Single L/E=0.1810 | Ens L/E=0.0781 (late_rms=0.01844, f_pk= -199 cm^-1)
+  gamma_v=1.0 ps^-1, s=0.080 | Model B (J_AR+Dr60) | Single L/E=0.0198 | Ens L/E=0.0196 (late_rms=0.00323, f_pk= -199 cm^-1)
+[PASS] Suite 3C: 77 K sensitivity monotonic in gamma_vib and Huang-Rhys s across both bath models.
+
 ==============================================================================
 SUITE 4: FULL MICROSCOPIC TIME-DOMAIN 3D 2DES (g+S1+S2) & KMS-CS-ESA PROTOCOL
 ==============================================================================
@@ -82,5 +97,5 @@ SUITE 5: NEGATIVE CONTROL (0% FPR), BLIND LIFETIME RECOVERY & CRAMER-RAO BOUNDS
        CRLB @ SNR=1000: rel_std(tau_hat) >= 0.23% | Matched-Filter 5-sigma SNR_min (Model A, 180 cm^-1) = 255.7
 
 ==============================================================================
-ALL 5 VERIFICATION SUITES PASSED WITH ZERO FAILURES (elapsed 105.2 s)
+ALL 5 VERIFICATION SUITES PASSED WITH ZERO FAILURES (elapsed 234.5 s)
 ==============================================================================

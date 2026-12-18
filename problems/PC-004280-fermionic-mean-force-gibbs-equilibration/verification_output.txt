@@ -35,7 +35,10 @@ MODULE 4: Theorem 3 (Regime II) Broad-Band Strong-Hybridization Bound
   [PASS] L_eff(tau0=1, Gamma=3.0, U=2.5): simple 0 eig (|e0|=7.94e-16), gamma_GKSL = 0.03431
   [PASS] O(1/Lambda) convergence of Sigma^(2)(0) -> Delta L_LS - i D_Gamma:
          Lambda=[50.0, 100.0, 200.0, 400.0] -> ||err||_2=[0.20555, 0.10291, 0.05148, 0.02575], ratios=[1.997, 1.999, 2.0]
-  [PASS] Explicit Regime II Rouche box R=1326.98, gamma*=0.0172, M_II=0.2130
+  [PASS] Explicit Regime II Rouche box R=1326.98, gamma*=0.01716 (1/gamma*=58.29)
+         Dense/eigenvalue-centered edge M_II_samp=59.2061 (n_top=14815), certified M_II_cert=61.0123
+         Explicit asymptotic threshold constants: Lam_3=5319.9, C_contour=2.194e+05, C_rem=3.872e+05
+         Concrete Lam_0=3.701e+07 (beta_0=tau0/Lam_0=2.702e-08, beta_0*U=6.755e-08 << 1)
 
 ========================================================================
 MODULE 5: Exact M=infty HEOM Real-Time Equilibration vs Exact MFGS
@@ -70,5 +73,5 @@ MODULE 7: Theorem 1(b) Bound-State Obstruction Counterexample
   [PASS] Interacting DQD + semi-elliptic bath (lam=1.4 D, U=3.0): split-off bound states at E_min=-2.0666 < -D, E_max=2.0666 > +D
 
 ========================================================================
-ALL 7 VERIFICATION MODULES PASSED WITH ZERO ERRORS (34.97s)
+ALL 7 VERIFICATION MODULES PASSED WITH ZERO ERRORS (41.37s)
 ========================================================================

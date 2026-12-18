@@ -1,8 +1,8 @@
-# Zero-Point and Thermal Contributions to Ground-State Chemical Free-Energy Shifts Under Collective Vibrational Strong Coupling
+# Partial Answer: Zero-Point and Thermal Contributions to Ground-State Chemical Free-Energy Shifts Under Collective Vibrational Strong Coupling (PC-004757)
 
 ## Executive Summary
 
-We solve **PC-004757** by establishing an exact, gauge-invariant statistical-mechanical framework that unifies single-mode Pauli–Fierz / Hopfield cavity benchmarks with realistic three-dimensional (3D) multimode Fabry–Pérot cavities (via macroscopic Casimir–Lifshitz–Matsubara theory and microscopic Casimir–Polder dyadic Green tensors) for ground-state chemical reactions at fixed molecular density $n = N/V$.
+We present a **model-based partial answer** to **PC-004757** within standard equilibrium Pauli–Fierz / Hopfield and local continuum Casimir–Lifshitz point-dipole thermodynamics. We develop a gauge-invariant statistical-mechanical framework that unifies single-mode Pauli–Fierz cavity benchmarks with three-dimensional (3D) multimode Fabry–Pérot cavities (via macroscopic Casimir–Lifshitz–Matsubara theory and microscopic Casimir–Polder dyadic Green tensors) for ground-state chemical reactions at fixed molecular density $n = N/V$, while explicitly demarcating where weak-coupling or continuum point-dipole model assumptions break down.
 
 We evaluate the framework explicitly on:
 1. the benchmark gas-phase nucleophilic substitution ($\mathrm{S_N2}$) reaction of Sun and Ribeiro [1],
@@ -44,7 +44,13 @@ We evaluate the framework explicitly on:
      * **Localized / single-mode nanocavities ($300\text{ K}$):** $g_1 > 36\text{–}115\text{ cm}^{-1}$ ($V_{\mathrm{eff}} \lesssim 0.22\text{–}2.15\text{ nm}^3$) for selective C–Br coupling, or $g_1 > 53\text{–}169\text{ cm}^{-1}$ ($V_{\mathrm{eff}} \lesssim 0.76\text{–}7.6\text{ nm}^3$, i.e., $M_{\mathrm{eff}}/N \gtrsim 0.10\text{–}0.99$ at $\eta = 0.2$) for a strong $1700\text{ cm}^{-1}$ IR stretch at $\sigma_{\mathrm{rxn}} = 0.01\text{–}0.1\text{ kJ/mol}$.
      * **Planar 3D cavities ($300\text{ K}$, strong IR mode $1700\text{ cm}^{-1}$, $|\Delta_r\alpha_0|/\epsilon_0 = 30\,\text{\AA}^3$):** Bulk Lifshitz shifts reach $10^{-4}\text{ kJ/mol}$ only at $L \le 1.30\text{ nm}$ (Drude gold, suppressed by $\omega_v/\omega_p$ and the mirror-excess factor $1 - r_p^2$) or $L \le 2.50\text{ nm}$ (IR-plasmonic mirror, reaching $10^{-2}\text{ kJ/mol}$ at $L \le 0.54\text{ nm}$). By contrast, a molecule positioned at the **local midplane** ($z = L/2$, free of the slab-averaged $1-r_p^2$ cancellation) reaches $10^{-2}\text{ kJ/mol}$ at $L \le 1.95\text{ nm}$ and $10^{-4}\text{ kJ/mol}$ at $L \le 9.02\text{ nm}$.
 
-All 92 symbolic and numerical assertions in this proof are independently verified without warnings by `verify_all.py` (exact output recorded in `verification_output.txt`).
+All 92+ symbolic and numerical assertions in this proof are independently verified without warnings by `verify_all.py` (exact output recorded in `verification_output.txt`).
+
+### Relation to Prior Literature (Refs. [1] and [3])
+
+- **Already established in Ref. [1] (Sun & Ribeiro 2024):** Single-mode Pauli–Fierz ground-state reaction free-energy shifts are thermally reduced relative to $T = 0$ and vanish as $O(1/N)$ with ensemble size $N$ at fixed density.
+- **Already established in Ref. [3] (Kotov *et al.*, PRL 135, 263601 (2025)):** In 3D planar Fabry–Pérot cavities, Casimir–Lifshitz ground-state shifts are non-resonant in cavity length $L$, dominated in the retarded regime by static dielectric screening, and negligible in micron-scale cavities.
+- **New contributions in this work:** (i) the unified finite-temperature multi-species Matsubara reaction free-energy formula linking single-mode Pauli–Fierz and 3D Casimir–Lifshitz–Polder theories (Theorems 1 & 4); (ii) the gauge-invariant two-$\hbar$ classical-EM diagnostic (`M1` vs. `M2`, Theorem 2) proving identical vanishing of classical-field shifts ($m=0$ term for metallic/single-mode cavities) and exposing the unphysical dipole-gauge classicalization artifact; (iii) the **Multimode Thermal Reversal Theorem (Theorem 5)** with exact retarded PEC constant $\tau_L^* = 2.2277\dots$ and resonant crossover $x_T^*(L_{\mathrm{res}}) \approx 10.0\text{–}12.5$ ($5.4\times$ stricter than single-mode $1.632$); and (iv) parametric reaction-specific confinement thresholds expressed explicitly as closed-form functions of $|\Delta_r\alpha_{\mathrm{vib}}(0)|$ and $\sigma_{\mathrm{rxn}}$ with explicit weak-coupling and continuum point-dipole validity boundaries (Theorem 6).
 
 ---
 
@@ -73,9 +79,9 @@ $$\Delta\Delta F_{\mathrm{rxn}}(T) = \Delta\Delta F_{T=0} + \Delta\Delta F_{\mat
    Its four bright IR-active vibrational modes (Ref. [1], Table 1) are:
    - Reactant $\mathrm{C_2H_5Br}$ ($\tilde\nu_R = -1$): C–Br stretch $\tilde\nu_{R1} = 583\text{ cm}^{-1}$ ($T_\nu = 839\text{ K}$), C–C stretch $\tilde\nu_{R2} = 964\text{ cm}^{-1}$ ($T_\nu = 1388\text{ K}$).
    - Product $\mathrm{C_2H_5Cl}$ ($\tilde\nu_P = +1$): C–Cl stretch $\tilde\nu_{P1} = 677\text{ cm}^{-1}$ ($T_\nu = 974\text{ K}$), C–C stretch $\tilde\nu_{P2} = 974\text{ cm}^{-1}$ ($T_\nu = 1402\text{ K}$).
-   As in Ref. [1], the atomic ions $\mathrm{Cl^-}$ and $\mathrm{Br^-}$ have no internal vibrational transitions, and the four molecular stretches carry comparable single-molecule oscillator strengths. For fixed-density multimode calibration ($n_R = n_P = 0.5\text{ M}$, collective coupling $\Omega_R / \omega_{R1} = 0.10$ for C–Br, corresponding to $\Omega = 58.3\text{ cm}^{-1}$), the static vibrational polarizability volumes $\alpha_a(0)/\epsilon_0 = \Omega_a^2/(n_F \omega_a^2)$ are $33.21\,\text{\AA}^3$ (C–Br) and $24.63\,\text{\AA}^3$ (C–Cl), giving a net C–Br/C–Cl reaction polarizability difference $|\Delta_r\alpha(0)|/\epsilon_0 = 8.58\,\text{\AA}^3$.
+   As in Ref. [1], the atomic ions $\mathrm{Cl^-}$ and $\mathrm{Br^-}$ have no internal vibrational transitions, and the four molecular stretches carry comparable single-molecule oscillator strengths. **Input provenance note:** The static vibrational polarizability volumes used for fixed-density calibration ($n_R = n_P = 0.5\text{ M}$) are **not** extracted from experimental/DFT gas-phase IR integrated intensities; rather, they are back-calculated as model inputs from an assumed collective coupling $\Omega_R / \omega_{R1} = 0.10$ for C–Br ($\Omega = 58.3\text{ cm}^{-1}$) via $\alpha_a(0)/\epsilon_0 = \Omega_a^2/(n_F \omega_a^2)$, yielding $33.21\,\text{\AA}^3$ (C–Br) and $24.63\,\text{\AA}^3$ (C–Cl), i.e., net $|\Delta_r\alpha(0)|/\epsilon_0 = 8.58\,\text{\AA}^3$. To decouple Theorem 6 from this specific calibration assumption, Section 6.2 expresses all regime boundaries explicitly as closed-form functions of $|\Delta_r\alpha_{\mathrm{vib}}(0)|$ and sweeps $1\text{–}100\,\text{\AA}^3$ (covering realistic gas-phase bond-stretch IR intensities of order $\sim 1\text{–}3\,\text{\AA}^3$ as well as upper-end strong-IR benchmarks).
 2. **Condensed-Phase Strong-IR Benchmark:**
-   A carbonyl-like bond-reorganization reaction ($R \rightleftharpoons P$) in a dielectric solvent ($\varepsilon_{\mathrm{bg}} = 2.0$, $n = 5\text{ M}$, $\tilde\nu_v = 1700\text{ cm}^{-1}$, $T_\nu = 2446\text{ K}$, collective $\eta = \Omega/\omega_v = 0.15$, with strong polarizability change $|\Delta_r\alpha_{\mathrm{vib}}(0)|/\epsilon_0 = 30.0\,\text{\AA}^3$).
+   A stipulated carbonyl-like strong-IR bond-reorganization benchmark ($R \rightleftharpoons P$) in a dielectric solvent ($\varepsilon_{\mathrm{bg}} = 2.0$, $n = 5\text{ M}$, $\tilde\nu_v = 1700\text{ cm}^{-1}$, $T_\nu = 2446\text{ K}$, collective $\eta = \Omega/\omega_v = 0.15$, with stipulated polarizability change $|\Delta_r\alpha_{\mathrm{vib}}(0)|/\epsilon_0 = 30.0\,\text{\AA}^3$).
 3. **Anharmonic & Double-Well Benchmarks (Beyond Harmonic Approximation):**
    Quartic anharmonic ensembles $V(q) = \frac{1}{2}\omega_0^2 q^2 + \lambda_4 q^4$ ($\lambda_4 = 0.08$, $N = 1, 2, 3$) and an asymmetric double-well isomerization $V(q) = 0.22(q^2 - 2.25)^2 + 0.08 q + 0.06 q^3$ with nonlinear dipole $\mu(q) = q + 0.05 q^2$ (distinct reactant/product well frequencies $\omega_R = 2.052$, $\omega_P = 1.789$).
 
@@ -297,43 +303,59 @@ Including finite vibrational cutoff $\omega_v$ and realistic mirror dispersion g
 
 For **every** mid-IR resonant Fabry–Pérot cavity ($583\text{–}1700\text{ cm}^{-1}$) and **every** mirror material tested, $L_{\mathrm{res}} > L^*(300\text{ K})$ and $T^*(L_{\mathrm{res}}) < 300\text{ K}$: at room temperature, realistic resonant metallic Fabry–Pérot cavities universally sit on the **thermally dominated** side of the crossover ($x_T^*(L_{\mathrm{res}}) \approx 10.0\text{–}12.5$), directly reversing the single-mode benchmark ($x_T^* = 1.632$).
 
-### 6.2 Theorem 6 (Joint Regime Boundaries: Exceeding Both Thermal Corrections and Reaction Uncertainty $\sigma_{\mathrm{rxn}}$)
+### 6.2 Theorem 6 (Parametric Regime Boundaries in $|\Delta_r\alpha_{\mathrm{vib}}(0)|$ and Model Validity Limits)
 
-A vacuum-fluctuation-induced free-energy shift is both **quantum-dominated** and **experimentally/chemically resolvable** if and only if
+Within the weak-coupling single-mode Pauli–Fierz and local continuum Casimir–Lifshitz point-dipole models, a vacuum-fluctuation-induced free-energy shift exceeds both $|\Delta\Delta F_{\mathrm{th}}(T)|$ and reaction uncertainty $\sigma_{\mathrm{rxn}}$ when
 $$\text{(I) } \left|\delta_{\mathrm{vac}}^{\mathrm{M1}}(T)\right| > \left|\Delta\Delta F_{\mathrm{th}}(T)\right| \qquad \text{AND} \qquad \text{(II) } \left|\delta_{\mathrm{vac}}^{\mathrm{M1}}(T)\right| > \sigma_{\mathrm{rxn}},$$
-where $\sigma_{\mathrm{rxn}}$ is the reaction free-energy uncertainty (for reference at $300\text{ K}$, $RT = 2.494\text{ kJ/mol}$, so $\sigma_{\mathrm{rxn}} = 0.1\text{ kJ/mol}$ corresponds to $|\delta K/K| = 4.0\%$, $\sigma_{\mathrm{rxn}} = 0.01\text{ kJ/mol}$ to $0.40\%$, and $\sigma_{\mathrm{rxn}} = 10^{-4}\text{ kJ/mol}$ to $4\times 10^{-5}$ / $0.0084\text{ cm}^{-1}$ high-resolution precision).
+where at $300\text{ K}$, $RT = 2.494\text{ kJ/mol}$ ($\sigma_{\mathrm{rxn}} = 0.1\text{ kJ/mol} \leftrightarrow |\delta K/K| = 4.0\%$, $0.01\text{ kJ/mol} \leftrightarrow 0.40\%$, $10^{-4}\text{ kJ/mol} \leftrightarrow 4\times 10^{-5}$).
 
-#### Regime A: Single-Mode & Localized Nanocavity Thresholds ($T = 300\text{ K}$, resonant $\omega_c = \omega_v$)
+#### Parametric Scaling with $|\Delta_r\alpha_{\mathrm{vib}}(0)|$ and Regime A (Localized / Single-Mode) Thresholds ($T = 300\text{ K}$)
 
-In the weak-to-moderate coupling regime, $|\delta_{\mathrm{vac}}^{\mathrm{M1,1m}}| = \hbar g_1^2 c_{\mathrm{sens}}(T) = \frac{\hbar\omega_v^2 \Delta_r\alpha_0}{4\epsilon_0 V_{\mathrm{eff}}} c_{\mathrm{sens}}(T)$ (where $c_{\mathrm{sens}}(T) = \Phi_1(x_T)/(2\omega_v)$ for single-mode selective coupling, and $c_{\mathrm{sens}} = |\Phi_1(x_P, x_R)/(\omega_P+\omega_R) - \Phi_1(x_R)/(2\omega_R)|$ for simultaneous reactant–product $\mathrm{S_N2}$ coupling). Equivalently, for a multimode nanocavity with $M_{\mathrm{eff}}$ effectively resonant modes sharing collective coupling $\eta = \Omega_R/\omega_v = 0.20$ across $N$ molecules, condition (II) requires mode-to-molecule ratio $M_{\mathrm{eff}}/N > (M/N)_{\min}$:
+In the weak-to-moderate coupling regime ($g_1/\omega_v \le 0.10$), $|\delta_{\mathrm{vac}}^{\mathrm{M1,1m}}| = \hbar g_1^2 c_{\mathrm{sens}}(T) = \frac{\hbar\omega_v^2 c_{\mathrm{sens}}(T)}{4\epsilon_0 V_{\mathrm{eff}}}\,|\Delta_r\alpha_{\mathrm{vib}}(0)|$ (with $c_{\mathrm{sens}}(T) = \Phi_1(x_T)/(2\omega_v)$ for selective mode coupling, and $|\Phi_1(x_P,x_R)/(\omega_P+\omega_R) - \Phi_1(x_R)/(2\omega_R)|$ for net $\mathrm{S_N2}$). Therefore, for **arbitrary** vibrational polarizability change $\Delta\alpha_0 := |\Delta_r\alpha_{\mathrm{vib}}(0)|/\epsilon_0$, the thresholds scale explicitly as:
+$$g_{1,\min}(\sigma_{\mathrm{rxn}}) = \sqrt{\frac{\sigma_{\mathrm{rxn}}}{\hbar c_{\mathrm{sens}}(T)}}, \qquad V_{\mathrm{eff},\max}(\Delta\alpha_0,\sigma_{\mathrm{rxn}}) = \frac{\hbar \omega_v^2 c_{\mathrm{sens}}(T)}{4\sigma_{\mathrm{rxn}}}\,\Delta\alpha_0, \qquad \left(\frac{M_{\mathrm{eff}}}{N}\right)_{\min} = \frac{4\sigma_{\mathrm{rxn}}}{\hbar\eta^2 \omega_v^2 c_{\mathrm{sens}}(T)},$$
+and in the non-retarded 3D planar regime ($\Delta F \propto \Delta\alpha_0 / L^3$), $L_{\max}(\Delta\alpha_0,\sigma_{\mathrm{rxn}}) \propto (\Delta\alpha_0/\sigma_{\mathrm{rxn}})^{1/3}$. Evaluating these formulas on our collective-coupling-calibrated $\mathrm{S_N2}$ input ($33.21\,\text{\AA}^3$ for C–Br) and stipulated $1700\text{ cm}^{-1}$ benchmark ($30\,\text{\AA}^3$) gives:
 
-| Reaction / Mode | $\sigma_{\mathrm{rxn}}$ ($\text{kJ/mol}$) | $g_{1,\min}$ ($\text{cm}^{-1}$) | $g_{1,\min}/\omega_v$ | $V_{\mathrm{eff},\max}$ ($\text{nm}^3$) | $(M_{\mathrm{eff}}/N)_{\min}$ ($\eta = 0.2$) |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| $\mathrm{S_N2}$ C–Br only ($583\text{ cm}^{-1}$) | $0.1$ | 114.6 | 0.197 | $0.215$ | $3.86$ |
-| $\mathrm{S_N2}$ C–Br only ($583\text{ cm}^{-1}$) | $0.01$ | 36.2 | 0.062 | $2.15$ | $0.386$ |
-| $\mathrm{S_N2}$ C–Br only ($583\text{ cm}^{-1}$) | $10^{-4}$ | 3.62 | 0.0062 | $215$ | $3.86\times 10^{-3}$ |
-| $\mathrm{S_N2}$ net (C–Br vs. C–Cl) | $0.1$ | 633.2 | 1.086 | $7.04\times 10^{-3}$ | $118$ |
-| $\mathrm{S_N2}$ net (C–Br vs. C–Cl) | $0.01$ | 200.2 | 0.343 | $0.0704$ | $11.8$ |
-| $\mathrm{S_N2}$ net (C–Br vs. C–Cl) | $10^{-4}$ | 20.0 | 0.034 | $7.04$ | $0.118$ |
-| Strong IR C=O ($1700\text{ cm}^{-1}$) | $0.1$ | 168.9 | 0.099 | $0.759$ | $0.988$ |
-| Strong IR C=O ($1700\text{ cm}^{-1}$) | $0.01$ | 53.4 | 0.031 | $7.59$ | $0.0988$ |
-| Strong IR C=O ($1700\text{ cm}^{-1}$) | $10^{-4}$ | 5.34 | 0.0031 | $759$ | $9.88\times 10^{-4}$ |
+| Reaction / Mode | $\sigma_{\mathrm{rxn}}$ ($\text{kJ/mol}$) | $g_{1,\min}$ ($\text{cm}^{-1}$) | $g_{1,\min}/\omega_v$ | $V_{\mathrm{eff},\max}$ ($\text{nm}^3$) | $(M_{\mathrm{eff}}/N)_{\min}$ ($\eta = 0.2$) | Model Validity ($g_1/\omega_v \le 0.10$) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| $\mathrm{S_N2}$ C–Br only ($583\text{ cm}^{-1}$, $\Delta\alpha_0=33.21\,\text{\AA}^3$) | $0.1$ | 114.6 | 0.197 | $0.215$ | $3.86$ | **Outside weak-coupling range** (formal extrapolation) |
+| $\mathrm{S_N2}$ C–Br only ($583\text{ cm}^{-1}$, $\Delta\alpha_0=33.21\,\text{\AA}^3$) | $0.01$ | 36.2 | 0.062 | $2.15$ | $0.386$ | Valid (weak/moderate) |
+| $\mathrm{S_N2}$ C–Br only ($583\text{ cm}^{-1}$, $\Delta\alpha_0=33.21\,\text{\AA}^3$) | $10^{-4}$ | 3.62 | 0.0062 | $215$ | $3.86\times 10^{-3}$ | Valid (weak/moderate) |
+| $\mathrm{S_N2}$ net (C–Br vs. C–Cl) | $0.1$ | 633.2 | 1.086 | $7.04\times 10^{-3}$ | $118$ | **Outside weak-coupling range** (formal extrapolation) |
+| $\mathrm{S_N2}$ net (C–Br vs. C–Cl) | $0.01$ | 200.2 | 0.343 | $0.0704$ | $11.8$ | **Outside weak-coupling range** (formal extrapolation) |
+| $\mathrm{S_N2}$ net (C–Br vs. C–Cl) | $10^{-4}$ | 20.0 | 0.034 | $7.04$ | $0.118$ | Valid (weak/moderate) |
+| Strong IR C=O ($1700\text{ cm}^{-1}$, $\Delta\alpha_0=30\,\text{\AA}^3$) | $0.1$ | 168.9 | 0.099 | $0.759$ | $0.988$ | Valid (weak/moderate boundary) |
+| Strong IR C=O ($1700\text{ cm}^{-1}$, $\Delta\alpha_0=30\,\text{\AA}^3$) | $0.01$ | 53.4 | 0.031 | $7.59$ | $0.0988$ | Valid (weak/moderate) |
+| Strong IR C=O ($1700\text{ cm}^{-1}$, $\Delta\alpha_0=30\,\text{\AA}^3$) | $10^{-4}$ | 5.34 | 0.0031 | $759$ | $9.88\times 10^{-4}$ | Valid (weak/moderate) |
 
-Thus, even when condition (I) is met in a single-mode model ($x_T > 1.632$), exceeding typical chemical uncertainty ($\sigma_{\mathrm{rxn}} = 0.01\text{–}0.1\text{ kJ/mol}$) demands **single-molecule** strong-to-ultrastrong coupling ($g_1/\omega_v \sim 0.03\text{–}0.20$, $V_{\mathrm{eff}} \lesssim 0.2\text{–}8\text{ nm}^3$, i.e., $M_{\mathrm{eff}}/N \sim 0.1\text{–}4$), never collective coupling with $N \gg M_{\mathrm{eff}}$.
+Rows flagged as outside the weak-coupling range ($g_1/\omega_v > 0.10$) are formal extrapolations of the perturbative quadratic formula demonstrating that the target chemical shift cannot be achieved within the weak-coupling single-mode regime (requiring non-perturbative ultrastrong cavity QED instead).
 
-#### Regime B: Realistic 3D Planar Cavity Gap Thresholds ($T = 300\text{ K}$, Strong IR Mode $1700\text{ cm}^{-1}$, $|\Delta_r\alpha_0|/\epsilon_0 = 30\,\text{\AA}^3$)
+#### Regime B: 3D Planar Cavity Gap Thresholds ($T = 300\text{ K}$, $1700\text{ cm}^{-1}$, $|\Delta_r\alpha_0|/\epsilon_0 = 30\,\text{\AA}^3$)
 
-For planar 3D cavities, condition (I) is automatically satisfied for all nanogaps $L \ll L^*(300\text{ K}) \approx 1.1\text{–}1.6\,\mu\text{m}$; condition (II) determines the maximum mirror separation $L_{\max}$:
+For planar 3D cavities, condition (I) holds for $L \ll L^*(300\text{ K}) \approx 1.1\text{–}1.6\,\mu\text{m}$; condition (II) gives formal maximum mirror separations $L_{\max}$ within the continuum Drude/Lifshitz point-dipole model:
 
-| 3D Planar Cavity Observable | $|\delta_{\mathrm{vac}}^{\mathrm{M1}}|$ at $L = 1\text{ nm}$ ($\text{kJ/mol}$) | $|\delta_{\mathrm{vac}}^{\mathrm{M1}}|$ at $L = 2\text{ nm}$ ($\text{kJ/mol}$) | $L_{\max}$ ($\sigma_{\mathrm{rxn}} = 10^{-2}\text{ kJ/mol}$) | $L_{\max}$ ($\sigma_{\mathrm{rxn}} = 10^{-4}\text{ kJ/mol}$) |
-| :--- | :---: | :---: | :---: | :---: |
-| Bulk Lifshitz (Drude Au mirrors) | $2.206\times 10^{-4}$ | $2.796\times 10^{-5}$ | $< 0.3\text{ nm}$ | $1.303\text{ nm}$ |
-| Bulk Lifshitz (IR-plasmonic mirrors) | $1.575\times 10^{-3}$ | $1.962\times 10^{-4}$ | $0.540\text{ nm}$ | $2.503\text{ nm}$ |
-| Local Midplane Casimir–Polder (Drude Au) | $7.360\times 10^{-2}$ | $9.198\times 10^{-3}$ | $1.945\text{ nm}$ | $9.021\text{ nm}$ |
+| 3D Planar Cavity Observable | $|\delta_{\mathrm{vac}}^{\mathrm{M1}}|$ at $L = 1\text{ nm}$ ($\text{kJ/mol}$) | $|\delta_{\mathrm{vac}}^{\mathrm{M1}}|$ at $L = 2\text{ nm}$ ($\text{kJ/mol}$) | $L_{\max}$ ($\sigma_{\mathrm{rxn}} = 10^{-2}$) | $L_{\max}$ ($\sigma_{\mathrm{rxn}} = 10^{-4}$) | Continuum Point-Dipole Validity ($L \ge 5\text{ nm}$) |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| Bulk Lifshitz (Drude Au mirrors) | $2.206\times 10^{-4}$ | $2.796\times 10^{-5}$ | $< 0.3\text{ nm}$ | $1.303\text{ nm}$ | **Outside continuum/point-dipole range** ($L < 5\text{ nm}$) |
+| Bulk Lifshitz (IR-plasmonic mirrors) | $1.575\times 10^{-3}$ | $1.962\times 10^{-4}$ | $0.540\text{ nm}$ | $2.503\text{ nm}$ | **Outside continuum/point-dipole range** ($L < 5\text{ nm}$) |
+| Local Midplane Casimir–Polder (Drude Au) | $7.360\times 10^{-2}$ | $9.198\times 10^{-3}$ | $1.945\text{ nm}$ | $9.021\text{ nm}$ | Valid at $10^{-4}\text{ kJ/mol}$ only (**outside** at $10^{-2}\text{ kJ/mol}$) |
 
-### 6.3 Physical Verdict on Equilibrium VSC Thermodynamics
+Crucially, at mirror separations $L \lesssim 3\text{–}5\text{ nm}$ comparable to molecular diameters and electronic spill-out scales, local continuum Drude/Lifshitz point-dipole theory breaks down (finite molecular size, nonlocal metal dielectric response, and interfacial electronic hybridization become essential); those sub-nanometer / few-nanometer thresholds are therefore formal continuum bounds showing that bulk Casimir–Lifshitz effects **never** reach $\ge 10^{-4}\text{ kJ/mol}$ anywhere inside the continuum point-dipole validity window $L \ge 5\text{ nm}$.
 
-Combining Theorems 1–6 yields a complete, rigorous resolution of **PC-004757**:
+#### Parametric Sensitivity Sweep Across $\Delta\alpha_0 = |\Delta_r\alpha_{\mathrm{vib}}(0)|/\epsilon_0 \in [1, 100]\,\text{\AA}^3$ ($T = 300\text{ K}$, $1700\text{ cm}^{-1}$, `verify_all.py` §6.5)
+
+| $\Delta\alpha_0$ ($\text{\AA}^3$) | $V_{\mathrm{eff},\max}$ ($10^{-2}\text{ kJ/mol}$, $\text{nm}^3$) | $V_{\mathrm{eff},\max}$ ($10^{-4}\text{ kJ/mol}$, $\text{nm}^3$) | Au Bulk $L_{\max}$ ($10^{-4}$) | IR-Plasmonic Bulk $L_{\max}$ ($10^{-4}$) | Au Midplane CP $L_{\max}$ ($10^{-4}$) | $\mathrm{S_N2}$ C–Br $V_{\mathrm{eff},\max}$ ($10^{-4}$, $\text{nm}^3$) |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| $1.0$ | $0.2532$ | $25.32$ | $0.418\text{ nm}$ (outside) | $0.807\text{ nm}$ (outside) | $2.905\text{ nm}$ (outside) | $6.476$ |
+| $3.0$ | $0.7595$ | $75.95$ | $0.603\text{ nm}$ (outside) | $1.163\text{ nm}$ (outside) | $4.190\text{ nm}$ (outside) | $19.43$ |
+| $10.0$ | $2.532$ | $253.2$ | $0.902\text{ nm}$ (outside) | $1.737\text{ nm}$ (outside) | **$6.257\text{ nm}$** (valid) | $64.76$ |
+| $30.0$ (benchmark) | $7.595$ | $759.5$ | $1.303\text{ nm}$ (outside) | $2.503\text{ nm}$ (outside) | **$9.021\text{ nm}$** (valid) | $194.3$ |
+| $100.0$ | $25.32$ | $2532$ | $1.953\text{ nm}$ (outside) | $3.734\text{ nm}$ (outside) | **$13.466\text{ nm}$** (valid) | $647.6$ |
+
+Across the entire justified range $1\text{–}100\,\text{\AA}^3$ (covering realistic gas-phase bond stretches $\sim 1\text{–}3\,\text{\AA}^3$ through strong carbonyl modes), bulk Drude-Au and IR-plasmonic Lifshitz shifts never reach $10^{-4}\text{ kJ/mol}$ inside the continuum validity domain $L \ge 5\text{ nm}$.
+
+### 6.3 Model-Based Verdict on Equilibrium VSC Thermodynamics
+
+Combining Theorems 1–6 yields a model-based partial answer to **PC-004757** within equilibrium Pauli–Fierz / Hopfield and continuum Casimir–Lifshitz point-dipole thermodynamics:
 1. **Standard collective VSC in unpumped micron-scale infrared Fabry–Pérot cavities ($L \sim 2\text{–}10\,\mu\text{m}$, $T \approx 300\text{ K}$)** lies deeply in the **thermally cancelled, sub-uncertainty regime**: bulk equilibrium vacuum shifts are $\sim 10^{-21}\text{–}10^{-15}\text{ kJ/mol}$, $>99\%$ cancelled by thermal corrections, non-resonant in cavity length $L$, and strictly suppressed by collective dielectric screening. Any large resonant chemical equilibrium or rate modification observed in micron-scale cavities at room temperature cannot arise from equilibrium ground-state electromagnetic vacuum-fluctuation free-energy shifts within standard Pauli–Fierz / Casimir–Lifshitz thermodynamics, pointing instead to non-equilibrium dynamics, collective intermolecular correlation instabilities [7, 8], or mirror/surface/artifactual mechanisms.
 2. **The exact regime where electromagnetic vacuum fluctuations exceed BOTH thermal corrections and reaction uncertainty** requires simultaneously:
    - **Thermal criterion:** $L < L^*(T) \approx (1.1\text{–}1.6)\,\lambda_T(T)$ in planar 3D cavities (or $T < T^*(L_{\mathrm{res}}) \approx \hbar\omega_v / (10 k_B)$ at resonant mirror spacing, vs. $T < \hbar\omega_v / (1.632 k_B)$ in localized single-mode cavities), **and**

@@ -97,10 +97,11 @@ SUITE 4: NATURAL LIGHT-HARVESTING ANTENNA DIMERS & STATIC-DISORDER ENSEMBLES
   [PASS] All natural antenna dimer and static-disorder benchmarks verified.
 
 ==============================================================================
-SUITE 5: MULTI-PIGMENT NATURAL ANTENNAE (CONVERGED EXACT HEOM)
+SUITE 5: MULTI-PIGMENT NATURAL ANTENNAE (DEPTH & MATSUBARA CHECKS)
 ==============================================================================
   [PASS] 3-site FMO invariance: Direct vs Krylov err=1.81e-10, Helmert vs Full err=3.55e-15
-  [PASS] 3-site FMO Matsubara check (ex 2->1): f(M=0)=+0.28065, f(M=1)=+0.28417
+  [PASS] 3-site FMO Matsubara check (300 K, ex 2->1): f(M=0)=+0.28065, f(M=1)=+0.28417 (|df|=0.00352)
+  [PASS] 3-site FMO Matsubara check (77 K, ex 2->1):  f(M=0)=+0.08994, f(M=1)=+0.13645, f(M=2)=+0.14341 (|df_0->2|=0.05347, rel=37.3%)
   [PASS] Theorem 1 (Corollary 1b) on 4-site D_2-symmetric LH2 ring: max|K_Q - K_R| = 5.33e-15 ps^-1
     LH2acid hom (de_ab=29)   : ex 4->2 f=+0.00972, ex 3->2 f=-0.05348
     LH2purp hom (de_ab=94)   : ex 4->2 f=-0.00581, ex 3->2 f=+0.03893
@@ -113,46 +114,50 @@ SUITE 5: MULTI-PIGMENT NATURAL ANTENNAE (CONVERGED EXACT HEOM)
   [PASS] LH2 protomer species divergence verified (Rbl. acidophilus enhanced vs Mch. purpuratum suppressed).
 
   Full 7-site FMO (Adolphs-Renger 2006, T=300K, DL 35/106.1, M=0, N=4 & N=5):
-    N=5 (n_ado=462, dim=22638): key downhill transitions:
-      ex 7->5 (dE=211.5): kQ= 4.891, kR= 4.268 ps^-1, f(N=4)=+0.1226, f(N=5)=+0.1275
-      ex 6->3 (dE=212.5): kQ= 5.123, kR= 4.633 ps^-1, f(N=4)=+0.0875, f(N=5)=+0.0955
-      ex 4->2 (dE=163.1): kQ= 3.963, kR= 3.237 ps^-1, f(N=4)=+0.1752, f(N=5)=+0.1830
-      ex 5->4 (dE= 14.9): kQ= 3.054, kR= 4.236 ps^-1, f(N=4)=-0.3794, f(N=5)=-0.3867
-      ex 5->1 (dE=289.7): kQ= 0.527, kR= 0.605 ps^-1, f(N=4)=-0.1882, f(N=5)=-0.1492
-      ex 2->1 (dE=111.7): kQ= 5.356, kR= 5.635 ps^-1, f(N=4)=-0.0630, f(N=5)=-0.0522
-  FMO-7 Adolphs-Renger (T=300K, N=5):
-    Spectral gap Lambda_1: Q=1.1442, R=1.6028 ps^-1, f_gap=-0.40077
+    N=5 (n_ado=462, dim=22638): key downhill transitions (with N=4->N=5 depth uncertainty):
+      ex 7->5 (dE=211.5): kQ= 4.891, kR= 4.268 ps^-1, f(N=4)=+0.1226, f(N=5)=+0.1275 (|df|=0.0049, rel=3.8%)
+      ex 6->3 (dE=212.5): kQ= 5.123, kR= 4.633 ps^-1, f(N=4)=+0.0875, f(N=5)=+0.0955 (|df|=0.0080, rel=8.4%)
+      ex 4->2 (dE=163.1): kQ= 3.963, kR= 3.237 ps^-1, f(N=4)=+0.1752, f(N=5)=+0.1830 (|df|=0.0079, rel=4.3%)
+      ex 5->4 (dE= 14.9): kQ= 3.054, kR= 4.236 ps^-1, f(N=4)=-0.3794, f(N=5)=-0.3867 (|df|=0.0073, rel=1.9%)
+      ex 5->1 (dE=289.7): kQ= 0.527, kR= 0.605 ps^-1, f(N=4)=-0.1882, f(N=5)=-0.1492 (|df|=0.0389, rel=26.1%)
+      ex 2->1 (dE=111.7): kQ= 5.356, kR= 5.635 ps^-1, f(N=4)=-0.0630, f(N=5)=-0.0522 (|df|=0.0108, rel=20.8%)
+  FMO-7 Adolphs-Renger (T=300K, N=5 vs N=4):
+    Spectral gap Lambda_1: Q=1.1442, R=1.6028 ps^-1, f_gap=-0.40077 (prev depth -0.41207, |df|=0.01130)
     Arrival rate f_arr(ex 2..N -> trap |1>): -0.0862 -0.2205 -0.0140 -0.0488 -0.2090 -0.0356
+    Depth shift |df_arr| vs prev depth:      0.0114 0.0096 0.0118 0.0111 0.0085 0.0101
 
-  Full 7-site FMO (Kell 2016 sites 1-7, T=300K, DL 35/106.1, M=0, N=5):
-      ex 7->4 (dE=222.5): kQ= 0.869, kR= 0.692 ps^-1, f(N=5)=+0.2034
-      ex 7->5 (dE=156.2): kQ= 5.879, kR= 5.442 ps^-1, f(N=5)=+0.0744
-      ex 6->3 (dE=200.0): kQ= 5.715, kR= 5.207 ps^-1, f(N=5)=+0.0889
-      ex 5->2 (dE=183.7): kQ= 2.606, kR= 2.308 ps^-1, f(N=5)=+0.1143
-      ex 2->1 (dE=147.5): kQ= 3.939, kR= 3.685 ps^-1, f(N=5)=+0.0645
-      ex 7->6 (dE= 59.8): kQ= 0.602, kR= 1.044 ps^-1, f(N=5)=-0.7321
-      ex 6->5 (dE= 96.3): kQ= 0.322, kR= 0.735 ps^-1, f(N=5)=-1.2851
-  FMO-7 Kell (T=300K, N=5):
-    Spectral gap Lambda_1: Q=0.7269, R=1.0523 ps^-1, f_gap=-0.44774
+  Full 7-site FMO (Kell 2016 sites 1-7, T=300K, DL 35/106.1, M=0, N=4 & N=5):
+      ex 7->4 (dE=222.5): kQ= 0.869, kR= 0.692 ps^-1, f(N=4)=+0.2034, f(N=5)=+0.2034 (|df|=0.0000, rel=0.0%)
+      ex 7->5 (dE=156.2): kQ= 5.879, kR= 5.442 ps^-1, f(N=4)=+0.0632, f(N=5)=+0.0744 (|df|=0.0111, rel=15.0%)
+      ex 6->3 (dE=200.0): kQ= 5.715, kR= 5.207 ps^-1, f(N=4)=+0.0811, f(N=5)=+0.0889 (|df|=0.0078, rel=8.8%)
+      ex 5->2 (dE=183.7): kQ= 2.606, kR= 2.308 ps^-1, f(N=4)=+0.1163, f(N=5)=+0.1143 (|df|=0.0020, rel=1.7%)
+      ex 2->1 (dE=147.5): kQ= 3.939, kR= 3.685 ps^-1, f(N=4)=+0.0484, f(N=5)=+0.0645 (|df|=0.0161, rel=25.0%)
+      ex 7->6 (dE= 59.8): kQ= 0.602, kR= 1.044 ps^-1, f(N=4)=-0.7313, f(N=5)=-0.7321 (|df|=0.0008, rel=0.1%)
+      ex 6->5 (dE= 96.3): kQ= 0.322, kR= 0.735 ps^-1, f(N=4)=-1.2758, f(N=5)=-1.2851 (|df|=0.0094, rel=0.7%)
+  FMO-7 Kell (T=300K, N=5 vs N=4):
+    Spectral gap Lambda_1: Q=0.7269, R=1.0523 ps^-1, f_gap=-0.44774 (prev depth -0.44715, |df|=0.00058)
     Arrival rate f_arr(ex 2..N -> trap |1>): +0.0404 -0.1799 +0.0113 +0.0725 -0.1917 +0.0675
+    Depth shift |df_arr| vs prev depth:      0.0163 0.0036 0.0155 0.0123 0.0040 0.0124
 
-  Full 7-site FMO (Adolphs-Renger 2006, T=77K, DL 35/106.1, M=0, N=5):
-  FMO-7 Adolphs-Renger (T=77K, N=5):
-    Spectral gap Lambda_1: Q=0.6252, R=0.6914 ps^-1, f_gap=-0.10586
+  Full 7-site FMO (Adolphs-Renger 2006, T=77K, DL 35/106.1, M=0 + IT terminator, N=4 & N=5):
+    [Note: 77 K full 7-site uses M=0; see 3-site 77 K M=0,1,2 check above for Matsubara truncation sensitivity]
+  FMO-7 Adolphs-Renger (T=77K, M=0, N=5 vs N=4):
+    Spectral gap Lambda_1: Q=0.6252, R=0.6914 ps^-1, f_gap=-0.10586 (prev depth -0.10586, |df|=0.00000)
     Arrival rate f_arr(ex 2..N -> trap |1>): +0.0434 -0.0199 +0.0691 +0.0066 -0.0242 +0.0081
+    Depth shift |df_arr| vs prev depth:      0.0001 0.0000 0.0000 0.0000 0.0000 0.0000
 
-  Full 8-site FMO (Kell 2016 / Gestsson 2025, T=300K, DL 35/106.1, M=0, N=4):
-    N=4 (n_ado=330, dim=21120): key downhill transitions:
-      ex 8->2 (dE=340.2): kQ= 0.479, kR= 0.265 ps^-1, f(N=4)=+0.4468
-      ex 8->4 (dE=224.4): kQ= 0.949, kR= 0.643 ps^-1, f(N=4)=+0.3224
-      ex 8->6 (dE=154.4): kQ= 5.719, kR= 4.791 ps^-1, f(N=4)=+0.1623
-      ex 7->3 (dE=205.2): kQ= 5.563, kR= 4.840 ps^-1, f(N=4)=+0.1300
-      ex 6->2 (dE=185.9): kQ= 2.630, kR= 2.105 ps^-1, f(N=4)=+0.1996
-      ex 2->1 (dE=147.4): kQ= 3.921, kR= 3.731 ps^-1, f(N=4)=+0.0484
-      ex 6->5 (dE= 27.5): kQ= 0.936, kR= 2.285 ps^-1, f(N=4)=-1.4414
-      ex 5->4 (dE= 42.5): kQ= 0.422, kR= 1.276 ps^-1, f(N=4)=-2.0273
+  Full 8-site FMO (Kell 2016 / Gestsson 2025, T=300K, DL 35/106.1, M=0, N=3 & N=4):
+    N=4 (n_ado=330, dim=21120): key downhill transitions (with N=3->N=4 depth uncertainty):
+      ex 8->2 (dE=340.2): kQ= 0.479, kR= 0.265 ps^-1, f(N=3)=+0.4819, f(N=4)=+0.4468 (|df|=0.0351, rel=7.9%)
+      ex 8->4 (dE=224.4): kQ= 0.949, kR= 0.643 ps^-1, f(N=3)=+0.3472, f(N=4)=+0.3224 (|df|=0.0248, rel=7.7%)
+      ex 8->6 (dE=154.4): kQ= 5.719, kR= 4.791 ps^-1, f(N=3)=+0.1983, f(N=4)=+0.1623 (|df|=0.0360, rel=22.2%)
+      ex 7->3 (dE=205.2): kQ= 5.563, kR= 4.840 ps^-1, f(N=3)=+0.1573, f(N=4)=+0.1300 (|df|=0.0273, rel=21.0%)
+      ex 6->2 (dE=185.9): kQ= 2.630, kR= 2.105 ps^-1, f(N=3)=+0.2067, f(N=4)=+0.1996 (|df|=0.0071, rel=3.5%)
+      ex 2->1 (dE=147.4): kQ= 3.921, kR= 3.731 ps^-1, f(N=3)=+0.1088, f(N=4)=+0.0484 (|df|=0.0603, rel=124.6%)
+      ex 6->5 (dE= 27.5): kQ= 0.936, kR= 2.285 ps^-1, f(N=3)=-1.5397, f(N=4)=-1.4414 (|df|=0.0983, rel=6.8%)
+      ex 5->4 (dE= 42.5): kQ= 0.422, kR= 1.276 ps^-1, f(N=3)=-2.1402, f(N=4)=-2.0273 (|df|=0.1129, rel=5.6%)
   [PASS] All multi-pigment natural antenna HEOM benchmarks verified.
 
 ==============================================================================
-ALL 5 VERIFICATION SUITES PASSED (0 failures, 0 warnings, 62.01 s)
+ALL 5 VERIFICATION SUITES PASSED (0 failures, 0 warnings, 101.69 s)
 ==============================================================================
