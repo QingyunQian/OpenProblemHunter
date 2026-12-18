@@ -1,0 +1,7 @@
+deterministic tuples 8755
+cross term 3 -8856/30625
+cross term 4 -1237952/21737625
+cross term 5 -664975628/25805548395
+cross term 6 -19882016615304/1239481123755875
+sine windows 6
+stationary reduction 5 columns
