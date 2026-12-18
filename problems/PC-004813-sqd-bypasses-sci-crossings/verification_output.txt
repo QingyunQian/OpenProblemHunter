@@ -1,0 +1,141 @@
+==================================================================================
+VERIFICATION SUITE FOR PHYSICS COMMONS PC-004813
+Physical Hamiltonians Where Sample-Based Diagonalization Bypasses SCI Crossings
+==================================================================================
+
+[SECTION 1] MODEL PHYSICALITY, SYMMETRY, AND FANO-BIC MECHANISM CHECKS
+----------------------------------------------------------------------------------
+  Hermiticity ||H - H^dag||_max              : 0.00e+00  [PASS]
+  Trotter layer decomposition error          : 0.00e+00  [PASS]
+  Broken permutation sym ||P01 h1 P01 - h1|| : 0.169345 (> 0, no P01 sym)  [PASS]
+  Exact Fano antiresonance <2|h1|phi_->      : 5.55e-17  [PASS]
+  1-body eigenvalues ev1[0..2]               : -3.050000, -2.906430, -2.136934
+  1-body lock-in gap (ev1[1] - eps_-)        : 0.143570 (> 0 => 2-body pairing required)  [PASS]
+  Total spin <S^2> (Branch B GS / Branch A)  : 4.68e-31 / 5.18e-31 (both exact S=0 singlets)  [PASS]
+  Dark-state external residual ||Q H |PsiA>||: 9.87e-17  [PASS]
+
+[SECTION 2] INSTANCE A: UNIQUE RANK-#1 INITIAL STATE (84 QUBITS, dim = 1,764)
+----------------------------------------------------------------------------------
+  Parameters: L_sc=2, L_drain=38 (42 orb = 84 qubits), (1u+1d), dim=1764
+              eps0=-2.615327, eps1=-2.784673, t_perp=0.339604, t02=0.630409, t12=0.492529
+              t_ch=1.05, eps_sc=-1.00, U_sc=-2.80, eps_drain=0.00, U_dot=0.00
+  Reference : |x0> = |1_up, 1_dn>, H[x0,x0] = -5.569345 (UNIQUE RANK #1; next min = -5.400000)
+  Spectrum  : E_FCI = -6.589670, E_1 = E_A = -6.100000, gap = 0.489670
+  Overlap   : |<Psi_0|x0>|^2 = 6.190955e-03
+  Sparsity  : K80=7, K90=12 (0.68% of dim), K95=16 (0.91%), alpha_K90=0.9027, beta_K90=0.01498, PR=5.81
+
+  Exact Hop-Shell Level-Crossing Trajectory (Graph Distance r from |x0>):
+    r=0 (D= 1): E0=-5.569345 (|A|^2=0.3856, |B|^2=0.0062)
+    r=1 (D= 5): E0=-5.984800 (|A|^2=0.8050, |B|^2=0.0000) | E1=-5.616902 (|A|^2=0.0000, |B|^2=0.0000)
+    r=2 (D=11): E0=-6.100000 (|A|^2=1.0000, |B|^2=0.0000) | E1=-5.922795 (|A|^2=0.0000, |B|^2=0.2748)
+    r=3 (D=17): E0=-6.266043 (|A|^2=0.0000, |B|^2=0.6619) | E1=-6.100000 (|A|^2=1.0000, |B|^2=0.0000)
+    r=4 (D=24): E0=-6.474031 (|A|^2=0.0000, |B|^2=0.9307) | E1=-6.100000 (|A|^2=1.0000, |B|^2=0.0000)
+    r=5 (D=32): E0=-6.571012 (|A|^2=0.0000, |B|^2=0.9936) | E1=-6.100000 (|A|^2=1.0000, |B|^2=0.0000)
+    r=6 (D=41): E0=-6.587104 (|A|^2=0.0000, |B|^2=0.9992) | E1=-6.100000 (|A|^2=1.0000, |B|^2=0.0000)
+
+  Classical Perturbative SCI (ALL FIVE VARIANTS):
+    eps=1e-01: CIPSI(D= 6)=0.489670 | EN-CIPSI(D= 5)=0.604870 | HCI(D= 8)=0.489670
+    eps=1e-02: CIPSI(D=11)=0.489670 | EN-CIPSI(D= 8)=0.489670 | HCI(D=11)=0.489670
+    eps=1e-03: CIPSI(D=11)=0.489670 | EN-CIPSI(D=11)=0.489670 | HCI(D=11)=0.489670
+    eps=1e-04: CIPSI(D=11)=0.489670 | EN-CIPSI(D=11)=0.489670 | HCI(D=11)=0.489670
+    eps=1e-08: CIPSI(D=11)=0.489670 | EN-CIPSI(D=11)=0.489670 | HCI(D=11)=0.489670
+    eps=1e-12: CIPSI(D=11)=0.489670 | EN-CIPSI(D=11)=0.489670 | HCI(D=11)=0.489670
+    D= 10: ASCI(D= 4)=0.489670 | TrimCI(D= 4)=0.489670
+    D= 25: ASCI(D= 4)=0.489670 | TrimCI(D= 4)=0.489670
+    D= 40: ASCI(D= 4)=0.489670 | TrimCI(D= 4)=0.489670
+    D= 70: ASCI(D= 4)=0.489670 | TrimCI(D= 4)=0.489670
+    D=120: ASCI(D= 4)=0.489670 | TrimCI(D= 4)=0.489670
+    ASCI core-sensitivity (D=120, C=D/4=30): D= 4, err=0.489670  [PASS]
+    ASCI core-sensitivity (D=120, C=3D/4=90): D= 4, err=0.489670  [PASS]
+
+  Quantum Sample-Based Krylov Diagonalization (SKQD, Exact & Trotter-2, 100 Trials):
+    Exact    (dt=0.6, d=12, M=200/step, tot=2200):
+      D: mean=92.0 (5.22% of dim), range=[78, 106] | err: med=0.011866, mean=0.025544, p95=0.056285, max=0.352719 | beat_SCI=100/100, <0.01=35/100
+    Exact    (dt=0.6, d=12, M=400/step, tot=4400):
+      D: mean=115.4 (6.54% of dim), range=[103, 129] | err: med=0.005047, mean=0.007219, p95=0.040738, max=0.043196 | beat_SCI=100/100, <0.01=86/100
+    Trotter2 (n_sub=2/dt,   M=400/step, tot=4400):
+      D: mean=115.9 (6.57% of dim), range=[102, 129] | err: med=0.005161, mean=0.005656, p95=0.014935, max=0.045393 | beat_SCI=100/100, <0.01=87/100
+    Trotter2 (n_sub=4/dt,   M=400/step, tot=4400):
+      D: mean=115.3 (6.54% of dim), range=[100, 127] | err: med=0.005062, mean=0.006438, p95=0.014615, max=0.049278 | beat_SCI=100/100, <0.01=85/100
+
+[SECTION 3] INSTANCE B (84 QUBITS, theta=70 deg) & SCALING FAMILY (20..120 QUBITS)
+----------------------------------------------------------------------------------
+  Parameters: L_sc=2, L_drain=38 (42 orb = 84 qubits), dim=1764, theta=70 deg
+              eps0=-2.431884, eps1=-2.968116, t_perp=0.224976, t02=0.751754, t12=0.273616
+  Spectrum  : E_FCI=-6.589670, E_1=E_A=-6.100000, gap=0.489670, |<Psi_0|x0>|^2=3.359951e-02
+  Sparsity  : K80=6, K90=9 (0.51%), K95=13 (0.74%), alpha_K90=0.9062, beta_K90=0.02623
+  Classical SCI (CIPSI/EN-CIPSI/HCI: D=11; ASCI/TrimCI: D=4): ALL locked at err = 0.489670  [PASS]
+  SKQD Exact    (dt=0.5, d=10, M= 50/step, tot= 450):
+    D: mean=58.0 (3.29%), range=[49, 68] | err: med=0.009902, mean=0.023176, max=0.397733 | beat_SCI=100/100, <0.01=50/100
+  SKQD Exact    (dt=0.5, d=10, M=150/step, tot=1350):
+    D: mean=86.0 (4.87%), range=[76, 100] | err: med=0.000828, mean=0.001723, max=0.011106 | beat_SCI=100/100, <0.01=99/100
+  SKQD Trotter2 (n_sub=2/dt,   M=150/step, tot=1350):
+    D: mean=85.5 (4.85%), range=[76, 96] | err: med=0.000861, mean=0.001721, max=0.011125 | beat_SCI=100/100, <0.01=99/100
+  SKQD Trotter2 (n_sub=4/dt,   M=150/step, tot=1350):
+    D: mean=85.1 (4.82%), range=[75, 94] | err: med=0.000993, mean=0.001954, max=0.007274 | beat_SCI=100/100, <0.01=100/100
+  Matched-Budget Top-D SKQD (seed=42, nat D=84 err=0.003842): D=15: 0.220586 | D=25: 0.088868 | D=40: 0.083389 | D=60: 0.007995
+
+  Lieb-Robinson L_drain Scaling Family (Fixed dt=0.5, d=10, M=150/step, 50 trials/size):
+    L_dr | Qubits |   dim |    E_FCI   |   gap    | K90 (%)      | SCI err  | SKQD D_mean (%)    | SKQD med err | beat
+       6 |     20 |   100 |  -6.589670 | 0.489670 |  9 ( 9.00%) | 0.489670 |  79.6 (79.56%) |     0.000799 | 50/50
+      14 |     36 |   324 |  -6.589670 | 0.489670 |  9 ( 2.78%) | 0.489670 |  85.9 (26.50%) |     0.000772 | 50/50
+      24 |     56 |   784 |  -6.589670 | 0.489670 |  9 ( 1.15%) | 0.489670 |  86.2 (10.99%) |     0.000703 | 50/50
+      38 |     84 |  1764 |  -6.589670 | 0.489670 |  9 ( 0.51%) | 0.489670 |  86.0 ( 4.87%) |     0.000796 | 50/50
+      56 |    120 |  3600 |  -6.589670 | 0.489670 |  9 ( 0.25%) | 0.489670 |  86.3 ( 2.40%) |     0.000916 | 50/50
+
+[SECTION 4] BROKEN-SYMMETRY ROBUSTNESS (ZERO DARK-STATE CONSERVATION LAW)
+----------------------------------------------------------------------------------
+  [Repulsive Dot Coulomb (U_dot = +0.005, dt_asym = 0.000)]
+    E_FCI=-6.589500, gap=0.493452, ||Q H |PsiA_dot>||=0.00217 (> 0, no dark conservation!)
+    CIPSI(1e-2, D=11)=0.493457 | CIPSI(1e-3, D=11)=0.493457 | EN-CIPSI(1e-3, D=11)=0.493457
+    HCI(1e-2, D=11)=0.493457   | ASCI(D=10)=0.493455   | TrimCI(D=10)=0.493455
+    SKQD (100 trials, M=150/step): D_mean=85.7 (4.86%), err med=0.000657, max=0.009050, beat_SCI=100/100
+  [Detuned Fano Coupling (U_dot =  0.000, dt_asym = 0.003)]
+    E_FCI=-6.591446, gap=0.491381, ||Q H |PsiA_dot>||=0.00544 (> 0, no dark conservation!)
+    CIPSI(1e-2, D=11)=0.491418 | CIPSI(1e-3, D=15)=0.491386 | EN-CIPSI(1e-3, D=11)=0.491418
+    HCI(1e-2, D=11)=0.491418   | ASCI(D=10)=0.491410   | TrimCI(D=10)=0.491410
+    SKQD (100 trials, M=150/step): D_mean=85.9 (4.87%), err med=0.000779, max=0.007783, beat_SCI=100/100
+
+[SECTION 5] INSTANCE C: 4-ELECTRON COUPLED TWO-LEG LADDER (24q dim=4,356 & 28q dim=8,281)
+----------------------------------------------------------------------------------
+
+  [24q Ladder (dim=4,356, Exact Fano-BIC, U_dot=0.000)] 24q (2u+2d), dim=4356
+    E_FCI=-13.037521, E_1=-12.662081, gap=0.375440, |<Psi_0|x0>|^2=3.5448e-04
+    Sparsity: K80=60, K90=118 (2.71%), K95=201 (4.61%)
+    eps=1e-01: CIPSI(D= 34)=0.837521 | EN-CIPSI(D= 20)=0.837521 | HCI(D= 55)=1.235312
+    eps=1e-02: CIPSI(D=108)=0.837521 | EN-CIPSI(D= 54)=0.837521 | HCI(D=140)=0.837521
+    eps=1e-04: CIPSI(D=275)=0.837521 | EN-CIPSI(D=128)=0.837521 | HCI(D=299)=0.837521
+    eps=1e-12: CIPSI(D=315)=0.837521 | EN-CIPSI(D=315)=0.837521 | HCI(D=315)=0.837521
+    D=100: ASCI(D= 16)=0.837521 | TrimCI(D= 16)=0.837521
+    D=250: ASCI(D= 16)=0.837521 | TrimCI(D= 16)=0.837521
+    D=450: ASCI(D= 16)=0.837521 | TrimCI(D= 16)=0.837521
+    SKQD (10 trials, dt=0.6, d=22, M=2000/step): D_mean=1293.8 (29.70%), err med=0.015663, mean=0.021779, max=0.045200, beat=10/10
+
+  [24q Ladder (dim=4,356, Broken-Sym,     U_dot=0.015)] 24q (2u+2d), dim=4356
+    E_FCI=-13.036871, E_1=-12.661191, gap=0.375680, |<Psi_0|x0>|^2=3.3315e-04
+    Sparsity: K80=60, K90=118 (2.71%), K95=201 (4.61%)
+    eps=1e-01: CIPSI(D= 34)=0.855513 | EN-CIPSI(D= 20)=0.855515 | HCI(D= 55)=1.247725
+    eps=1e-02: CIPSI(D=108)=0.855424 | EN-CIPSI(D= 54)=0.855459 | HCI(D=140)=0.855362
+    eps=1e-04: CIPSI(D=600)=0.419464 | EN-CIPSI(D=120)=0.855424 | HCI(D=600)=0.433157
+    eps=1e-12: CIPSI(D=600)=0.631049 | EN-CIPSI(D=600)=0.631051 | HCI(D=600)=0.631049
+    D=100: ASCI(D=100)=0.397987 | TrimCI(D=100)=0.909820
+    D=250: ASCI(D=250)=0.384927 | TrimCI(D=250)=0.931201
+    D=450: ASCI(D=450)=0.039073 | TrimCI(D=450)=0.857051
+    Matched-D SCI (eps=1e-12, cap=1300): CIPSI(D=1300)=0.208672 | HCI(D=1300)=0.208672
+    SKQD (10 trials, dt=0.6, d=22, M=2000/step): D_mean=1296.1 (29.75%), err med=0.022730, mean=0.022365, max=0.035341, beat=10/10
+
+  [28q Ladder (dim=8,281, Exact Fano-BIC, U_dot=0.000)] 28q (2u+2d), dim=8281
+    E_FCI=-13.040654, E_1=-12.663545, gap=0.377109, |<Psi_0|x0>|^2=3.4968e-04
+    Sparsity: K80=62, K90=122 (1.47%), K95=209 (2.52%)
+    eps=1e-01: CIPSI(D= 34)=0.840654 | EN-CIPSI(D= 20)=0.840654 | HCI(D= 55)=1.238445
+    eps=1e-02: CIPSI(D=108)=0.840654 | EN-CIPSI(D= 54)=0.840654 | HCI(D=140)=0.840654
+    eps=1e-04: CIPSI(D=275)=0.840654 | EN-CIPSI(D=128)=0.840654 | HCI(D=299)=0.840654
+    eps=1e-12: CIPSI(D=315)=0.840654 | EN-CIPSI(D=315)=0.840654 | HCI(D=315)=0.840654
+    D=100: ASCI(D= 16)=0.840654 | TrimCI(D= 16)=0.840654
+    D=250: ASCI(D= 16)=0.840654 | TrimCI(D= 16)=0.840654
+    D=450: ASCI(D= 16)=0.840654 | TrimCI(D= 16)=0.840654
+    SKQD (5 trials, dt=0.6, d=22, M=3000/step): D_mean=2192.0 (26.47%), err med=0.016250, mean=0.014428, max=0.024000, beat=5/5
+
+==================================================================================
+ALL VERIFICATION CHECKS PASSED SUCCESSFULLY!
+==================================================================================
