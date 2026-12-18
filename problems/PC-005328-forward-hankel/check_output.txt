@@ -1,0 +1,3 @@
+one-pole tests passed
+symmetric pole 5, size 5 determinant -210698753613730307796787398099216309680319131143/635603431212363775732957584
+telescoping first-pole derivative passed
