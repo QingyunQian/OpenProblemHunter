@@ -1,0 +1,3 @@
+integrals ['205/144', '91/192', '5/96', '1/576']
+integrals ['19', '99', '81', '0']
+noncommuting path checks 108
