@@ -1,0 +1,6 @@
+lambda 0.050 stretch 1.1111111 rotation 0.9999999
+lambda 0.200 stretch 1.6666666 rotation 0.9999999
+lambda 0.400 stretch 5.0000000 rotation 0.9999999
+fraction 0.01 detection W 1.0488088
+fraction 0.02 detection W 1.0246951
+fraction 0.04 detection W 1.0124228
