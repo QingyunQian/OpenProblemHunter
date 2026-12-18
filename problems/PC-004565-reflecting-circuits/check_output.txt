@@ -1,0 +1,9 @@
+literal Weyl traces: 264 nonzero: 164 nonreal: 126
+signed wave comparisons: 22952
+L 13 sign 1 first endpoint column 39 all basis columns return 78
+L 13 sign -1 first endpoint column 13 all basis columns return 26
+L 169 sign 1 first endpoint column 507 all basis columns return 1014
+L 169 sign -1 first endpoint column 169 all basis columns return 338
+L 13 sign 1 X,X echo numerator in cyclotomic basis (0, -9653618, -9653618, -9653618, -9653618, 0, 0, -9653618, 0, -4826809, 0, -9653618)
+L 13 sign -1 X,X echo numerator in cyclotomic basis (-9653618, -9653618, 0, -9653618, -4826809, -9653618, 0, -9653618, -9653618, 0, 0, 0)
+all checks passed
