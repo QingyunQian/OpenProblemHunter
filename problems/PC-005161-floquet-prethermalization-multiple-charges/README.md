@@ -11,7 +11,7 @@ We identify an algebraically characterized **Active-Support Charge-Constrained C
 
 Using a two-parameter active-support potential norm $\|Z\|_{\kappa, \mu}$ and uniform-shrinking iterative rotating-frame renormalization (with zero logarithmic losses), **Theorem 1** and **Proposition 2** establish a uniform-in-$N$ stroboscopic effective-energy drift bound at the exact same $(\Omega, \Lambda, k)$ with rigorous exponent
 $$c(\epsilon) = \frac{7}{32\pi e k H_*(\epsilon, C_0)} = \frac{7}{32\pi e k} \ln\!\left(\frac{1}{\epsilon}\right)(1 - o(1)),$$
-yielding an unbounded enhancement factor $c(\epsilon)/c_{\mathrm{MKS}} \approx 1.8576 \ln(1/\epsilon)$ over the charge-agnostic Mori–Kuwahara–Saito baseline $c_{\mathrm{MKS}} = \frac{\ln 2}{16\pi k}$: $\Theta(\ln M)$ for uniform/power-law Class I and linear-in-$M$ $\Theta(\mu M)$ for exponential-envelope Class I and Class II.
+yielding an unbounded asymptotic enhancement factor $c(\epsilon)/c_{\mathrm{MKS}} \approx 1.8576 \ln(1/\epsilon)$ over the charge-agnostic Mori–Kuwahara–Saito upper-bound constant $c_{\mathrm{MKS}} = \frac{\ln 2}{16\pi k}$ (strictly exceeding $c_{\mathrm{MKS}}$ for $\epsilon < 3.42 \times 10^{-3}$ with general time-dependent $D(t)$ and $\epsilon < 6.85 \times 10^{-3}$ with static $D$; e.g., ratio `0.12` at $\epsilon = 0.1$, `0.58` at $\epsilon = 0.01$, `1.65` at $\epsilon = 10^{-3}$, and `27.56` at $\epsilon = 10^{-12}$): $\Theta(\ln M)$ for uniform/power-law Class I and linear-in-$M$ $\Theta(\mu M)$ for exponential-envelope Class I and Class II. Section 1.3 of `proof.md` explicitly compares Theorem 1 and Lemma 1 against De Roeck & Verreet (`arXiv:1911.01998`).
 
 ## Contents
 

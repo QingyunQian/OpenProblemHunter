@@ -22,3 +22,6 @@ Every source listed below was directly opened and inspected during this investig
 
 7. **P. Sala, T. Rakovszky, R. Verresen, M. Knap, and F. Pollmann**, *Ergodicity-breaking arising from Hilbert space fragmentation in dipole-conserving Hamiltonians*, `https://arxiv.org/abs/1904.04266` (Phys. Rev. X 10, 011047 (2020)).
    - Directly opened arXiv abstract/metadata page to verify strong vs. weak Hilbert-space fragmentation in dipole-conserving chains and the restoration of thermalizing Krylov sectors upon including longer-range dipole-conserving terms.
+
+8. **W. De Roeck and V. Verreet**, *Very slow heating for weakly driven quantum many-body systems*, `https://arxiv.org/abs/1911.01998` (2019).
+   - Directly opened full LaTeX source (`intermediateslow12.tex`). Verified Theorems 1 and 2 (static and periodically driven spin systems $H(t) = H^0(t) + g W(t)$ with $q$ integer-spectrum mutually commuting operators $N^{(\alpha)}$ and Diophantine coupling condition at intermediate frequency $T = O(1)$, yielding stretched-exponential remainder $\|\hat{V}(t)\|_\kappa \le g \exp(-c[gT(1+1/x)]^{-1/p})$ for $p > q + \tau + 1$ and dressed-charge quasi-conservation without a time-independent effective Hamiltonian $H_{\mathrm{eff}}$).
