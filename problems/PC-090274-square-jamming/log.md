@@ -1,0 +1,11 @@
+# PC-90274 · Research log, 18 December 2026 UTC
+
+Retrospective notes accompany the [selected session events](trace/events.jsonl).
+
+- 08:22–08:27. Read the [question](https://github.com/OpenRSI-Foundation/physics-commons/issues/2661), [#2752](https://github.com/OpenRSI-Foundation/physics-commons/issues/2752) and its [proof](https://github.com/DelicateNorman/pc-90274/blob/52df7a4e32ff12867322119d0304c92d53f0349e/submission/proof.md). The main remaining interval is on the sparse side. A preliminary check compared the affine bound at several densities with the static pressure estimate.
+- 08:27–08:39. Considered proving an exponential moment inequality by a local potential on the undeleted graph. A proposed search was blocked before execution. No claim or parameter in the theorem relies on a numerical fit or a search result.
+- 08:39–08:41. Returned to the individual bound. Using the true kernel norm on every path leaves a small loss on pure cycles. A short cycle with successive turns in one direction produces a factor of degree at least three in the opposite parity. For the remaining cycles the discarded Cauchy–Schwarz affinity can compensate for the spectral loss.
+- 08:41–08:42. Developed a uniform two-variable minor bound and selected pairs from one parity to keep both conditional densities factorized across pairs. Compared the rate to the perfect code and stripe patterns. Mixtures interpolate the rates with subextensive cost.
+- 08:43–08:44. Wrote §§1–6 and checked the two signs in the construction. The upper bound on an individual probability comes from contracting chains. For the matching lower example, adding factors decreases the integral, and positive association controls seams. Corrected an abandoned strip argument during editing.
+- 08:44–08:45. Rechecked all issue states and searched public literature on the uniform jamming ensemble and single-pattern probabilities. Wrote §7 to isolate one sufficient negative exponential moment using static block packing. The moment bound itself has not been established.
+- The estimates borrowed from #2752 are identified in §§6–7. The present argument uses the earlier static bounds as stated. The individual envelope needs neither its transfer computation nor an empirical assumption.

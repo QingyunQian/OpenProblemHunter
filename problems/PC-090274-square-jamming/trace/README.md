@@ -1,0 +1,3 @@
+# Selected research events
+
+[events.jsonl](events.jsonl) retains the original timestamps and event ordinals for a source read, progress messages, proof writes, editing and a search. The session also covered other problems. Session metadata, identifiers, unrelated work, network details and long external outputs are omitted. The recorded helper names refer to Markdown file edits and shell wrappers. The initial proof writes contain draft text, including an abandoned paragraph removed by the subsequent edit. The [work log](../log.md) gives context on attempts and sources. These excerpts are a partial record.
