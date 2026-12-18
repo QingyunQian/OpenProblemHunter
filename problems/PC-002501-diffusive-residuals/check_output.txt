@@ -1,0 +1,19 @@
+order 1 time 8 relative radius ceil ppm 34383
+order 1 time 16 relative radius ceil ppm 31271
+order 1 time 24 relative radius ceil ppm 83398
+order 1 time 64 relative radius ceil ppm 16065537
+order 1 time 80 relative radius ceil ppm 205848577
+order 1 time 96 relative radius ceil ppm 2444036476
+order 2 time 8 relative radius ceil ppm 4598
+order 2 time 16 relative radius ceil ppm 754
+order 2 time 24 relative radius ceil ppm 1367
+order 2 time 64 relative radius ceil ppm 159287
+order 2 time 80 relative radius ceil ppm 2008577
+order 2 time 96 relative radius ceil ppm 26258698
+order 4 time 8 relative radius ceil ppm 3146
+order 4 time 16 relative radius ceil ppm 23
+order 4 time 24 relative radius ceil ppm 66
+order 4 time 64 relative radius ceil ppm 65549
+order 4 time 80 relative radius ceil ppm 1048659
+order 4 time 96 relative radius ceil ppm 16777779
+signal below measurement radius at time 80 True
