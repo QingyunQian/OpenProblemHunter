@@ -1,0 +1,97 @@
+==============================================================================
+PART 1: EXACT SYMPY SYMBOLIC DERIVATION & IDENTITY VERIFICATION
+==============================================================================
+[PASS] 1.1 Exact matrix identity M^dag M = I + K^dag K verified symbolically.
+[PASS] 1.2 Complex gyrotropy gamma^2 = (gi**2 + gr**2)/(cp_i**2 - gi**2) verified symbolically.
+[PASS] 1.3 Magnetized Drude plasma gamma(omega) == omega_c / Gamma (freq-independent!) verified.
+[PASS] 1.4 Exact algebraic boundary e_-(a) satisfies sqrt((1-a)(1-e_-)) + sqrt(1+gamma^2)*sqrt(a*e_-) == 1 identically.
+[PASS] 1.5 Gyrotropic sphere saturation gap == -64*gamma**2*s**2*(-gamma**2 + s**2 + u**2 - 1)**2 (vanishes identically on circle u^2 + s^2 = 1 + gamma^2!).
+[PASS] 1.6 Delta_max(gamma) = 2*sqrt(2s*-1)/(1+s*) verified; at gamma=1: s*=(sqrt(5)-1)/2, Delta_max=0.600566212001555
+       Small-gamma series: 4*sqrt(3)*gamma/9 - 4*sqrt(3)*gamma**3/27 + 20*sqrt(3)*gamma**5/243 + O(gamma**6)
+       Large-gamma series: 2/gamma**4 - 1/gamma**2 + 1 + O(gamma**(-5), (gamma, oo))
+[PASS] 1.7 500 random 6x6 bianisotropic tensors: max ||M^dag M - (I + K^dag K)|| = 5.05e-13, max |gamma(chi)-gamma(xi)| = 2.15e-13
+
+==============================================================================
+PART 2: 50-DIGIT MPMATH REFERENCE TABLES (Delta_max & SPHERE VSW COUPLINGS)
+==============================================================================
+
+Table 2A: Exact Universal Material Bound Parameters (Theorem 2):
+   gamma |      s*(gamma) |      a*(gamma) |      e*(gamma) |      Delta_max |       e_-(1)
+----------------------------------------------------------------------------------------
+     0.1 | 0.501659300148 | 0.704292440817 |  0.62756758882 | 0.0767248519978 | 0.9900990099
+    0.25 | 0.510136974207 | 0.756478806561 | 0.567904368052 | 0.188574438508 | 0.9411764706
+     0.5 | 0.537591906796 |  0.82869626454 | 0.472038989827 | 0.356657274713 |          0.8
+     1.0 |  0.61803398875 | 0.918317094751 | 0.317750882749 | 0.600566212002 |          0.5
+     2.0 | 0.765564437075 | 0.979168958192 | 0.153613260346 | 0.825555697846 |          0.2
+     5.0 | 0.933034373659 |  0.99875520733 | 0.0358875425628 | 0.962867664767 | 0.03846153846
+    10.0 | 0.980945465232 | 0.999906569152 | 0.00971234015304 | 0.990194228999 | 0.009900990099
+
+Table 2B: Exact 3D Sphere VSW Eigenvalues rho_{l,p}(k0 R) & Trace Sum Check:
+  k0*R |       rho_1,TM |       rho_1,TE |       rho_2,TM |   k0^3 V/(6pi) |    Trace err
+----------------------------------------------------------------------------------------
+   0.1 | 0.000221778222 | 2.219049735e-7 | 1.331429881e-7 | 0.0002222222222 |    3.785e-53
+  0.25 | 0.003429089727 |  2.15084318e-5 | 1.290507437e-5 | 0.003472222222 |    8.352e-53
+   0.5 |  0.02642311063 | 0.0006700520701 | 0.0004020389385 |  0.02777777778 |    3.341e-52
+   1.0 |   0.1819730701 |  0.01925093843 |  0.01155424308 |   0.2222222222 |    1.336e-51
+   2.0 |   0.8100581789 |    0.397388471 |    0.239862117 |    1.777777778 |          0.0
+[PASS] Part 2 50-digit reference tables and spherical-Bessel trace identities certified.
+
+==============================================================================
+PART 3: 3D FULL-WAVE COUPLED-DIPOLE ENSEMBLES (ELECTRIC & 6x6 BIANISOTROPIC)
+==============================================================================
+[PASS] 3A (scale=0.1, 100 trials x 2 bases): rec_err=4.8e-23, v1=-3.4e-13, v2=-3.3e-15, v3a=-3.8e-20, v3b=-5.5e-19, v3ext=7.8e-26, vtr=-1.2e-05, v4=-7.4e-15 (216 checks)
+[PASS] 3A (scale=0.5, 100 trials x 2 bases): rec_err=5.0e-21, v1=-2.4e-08, v2=-2.2e-09, v3a=-5.9e-13, v3b=-5.0e-12, v3ext=2.6e-22, vtr=-1.9e-03, v4=-3.4e-08 (108 checks)
+[PASS] 3A (scale=2.0, 100 trials x 2 bases): rec_err=3.1e-18, v1=-3.5e-03, v2=-5.0e-04, v3a=-5.5e-05, v3b=-6.9e-04, v3ext=4.3e-18, vtr=-1.2e+00, v4=-2.2e-03 (150 checks)
+[PASS] 3B (100 random 6x6 bianisotropic 3D scatterers): rec_err=1.2e-18, v1=-1.3e-02, v2=-2.2e-03, vtr=-2.0e+00
+
+==============================================================================
+PART 4: EXACT PHYSICAL SATURATION & SCALING WITNESSES
+==============================================================================
+[PASS] 4.1 Theorem 1 exact saturation a_+ == 4*eta/(1+eta)^2 verified to 1.67e-16.
+[PASS] 4.2 Theorem 2 EXACT boundary & Delta_max(gamma) saturation by gyrotropic sphere: curve gap=3.66e-15, Delta gap=1.08e-15
+[PASS] 4.3 Magnetized Drude InAs (complex g=0.656+1.534j, gamma=wc/Gamma=1.0000): max |a-e|=0.600526 vs Delta_max(1)=0.600566
+[PASS] 4.4 Subwavelength scaling dichotomy: circular slope = 0.99960 (O(V)), linear self-TR tilted ellipsoid slope = 1.99960 (O(V^2)).
+
+==============================================================================
+PART 5: 19-VOXEL 3D FULL-WAVE BENCHMARK & CHOLESKY-CERTIFIED 10-VAR DUAL SDP
+==============================================================================
+
+[Gyrotropic Dielectric (k0R=0.25, eps=5+0.05i, g=0.05)] | Circular TM1+
+  200 3D designs max:   a=1.59077e-04, e=1.55331e-04, a-e=3.74657e-06, e-a=-1.88761e-07
+  Thm 1 & Thm 2 bound:  a<=1.00000e+00, e<=1.00000e+00, |e-a|<=6.00566e-01 (Thm 2: 0.60057)
+  10-Var Coupled SDP:   a<=1.72301e-04, e<=1.70212e-04, a-e<=3.84022e-06, e-a<=6.51108e-07
+  [PASS] Zero violations across all 200 3D multi-voxel structures!
+
+[Gyrotropic Dielectric (k0R=0.25, eps=5+0.05i, g=0.05)] | Linear self-TR TM1x
+  200 3D designs max:   a=1.58442e-04, e=1.58442e-04, a-e=2.73853e-09, e-a=3.09428e-09
+  Thm 1 & Thm 2 bound:  a<=1.00000e+00, e<=1.00000e+00, |e-a|<=6.00566e-01 (Thm 2: 0.60057)
+  10-Var Coupled SDP:   a<=1.71255e-04, e<=1.71255e-04, a-e<=6.74046e-07, e-a<=6.74046e-07
+  [PASS] Zero violations across all 200 3D multi-voxel structures!
+
+[Magnetized Plasmonic (k0R=0.35, chi=-2.5+0.4i, g=0.4)] | Circular TM1+
+  200 3D designs max:   a=3.10777e-01, e=1.51027e-01, a-e=2.06993e-01, e-a=7.26093e-03
+  Thm 1 & Thm 2 bound:  a<=5.54411e-01, e<=3.47475e-01, |e-a|<=4.26479e-01 (Thm 2: 0.60057)
+  10-Var Coupled SDP:   a<=5.46941e-01, e<=3.16613e-01, a-e<=4.15909e-01, e-a<=2.14317e-01
+  [PASS] Zero violations across all 200 3D multi-voxel structures!
+
+[Magnetized Plasmonic (k0R=0.35, chi=-2.5+0.4i, g=0.4)] | Linear self-TR TM1x
+  200 3D designs max:   a=2.56198e-01, e=2.56198e-01, a-e=2.84567e-03, e-a=2.07614e-03
+  Thm 1 & Thm 2 bound:  a<=4.60029e-01, e<=4.60029e-01, |e-a|<=3.60421e-01 (Thm 2: 0.60057)
+  10-Var Coupled SDP:   a<=4.29103e-01, e<=4.29103e-01, a-e<=2.17367e-02, e-a<=2.17367e-02
+  [PASS] Zero violations across all 200 3D multi-voxel structures!
+
+[Wavelength-Scale Gyrotropic (k0R=0.80, chi=-2+0.6i, g=0.6)] | Circular TM1+
+  200 3D designs max:   a=9.33331e-01, e=4.45174e-01, a-e=5.49907e-01, e-a=-1.49881e-01
+  Thm 1 & Thm 2 bound:  a<=1.00000e+00, e<=8.06641e-01, |e-a|<=6.00566e-01 (Thm 2: 0.60057)
+  10-Var Coupled SDP:   a<=9.98000e-01, e<=7.13853e-01, a-e<=6.00566e-01, e-a<=3.58457e-01
+  [PASS] Zero violations across all 200 3D multi-voxel structures!
+
+[Wavelength-Scale Gyrotropic (k0R=0.80, chi=-2+0.6i, g=0.6)] | Linear self-TR TM1x
+  200 3D designs max:   a=6.76925e-01, e=6.76925e-01, a-e=4.37416e-02, e-a=2.19859e-02
+  Thm 1 & Thm 2 bound:  a<=9.86424e-01, e<=9.86424e-01, |e-a|<=6.00566e-01 (Thm 2: 0.60057)
+  10-Var Coupled SDP:   a<=8.88373e-01, e<=8.88373e-01, a-e<=2.15816e-01, e-a<=2.15816e-01
+  [PASS] Zero violations across all 200 3D multi-voxel structures!
+
+==============================================================================
+ALL 5 VERIFICATION SUITES PASSED WITH ZERO VIOLATIONS IN 30.00 s!
+==============================================================================
