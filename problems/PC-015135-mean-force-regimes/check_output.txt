@@ -1,0 +1,3 @@
+Kernel [1.9,2.2], |initial slope| > .045
+g=.01 bare, .2 weak, 2.5 intermediate, 30 ultrastrong at tolerance .007
+Intermediate distance from pinched Gibbs in (.010,.032), bare distance > .042
