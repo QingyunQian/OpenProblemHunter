@@ -1,1 +1,1 @@
-word bounds through 25 and spin checks passed. Certified example floor >= 35/382205952
+word bounds through 25, C<1 elem floor=11/30, C=1 certified floor log10~=-185.07

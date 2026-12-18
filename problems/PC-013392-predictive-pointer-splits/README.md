@@ -8,7 +8,7 @@ Qingyun Qian · The Hong Kong University of Science and Technology (Guangzhou) �
 
 **Open gaps (`PC-13392`):**
 1. **Determining splits and ranking canonically from $(H, \psi)$ alone:** Here the macroscopic observables $Z^a$, classical flow family $\varphi_t$, width/resolution $w$, packet count, reader banks, and defect-tie-breaking rule are supplied as external operational inputs rather than fixed canonically by $(H, \psi)$ alone.
-2. **Residual ambiguity beyond symmetries of $(H, \psi)$:** Symmetries of $(H, \psi)$ map a valid certificate to an equally scoring one, **but do not exhaust all equivalent factorizations**—indeed, in our own $M=4, N=2$ example, any basis permutation fixing the 12-dimensional reachable subspace that does not commute with the step unitary yields an equally scoring zero-defect split that is not a symmetry of $H$.
+2. **Residual ambiguity beyond symmetries of $(H, \psi)$:** Symmetries of $(H, \psi)$ map a valid certificate to an equally scoring one, **but do not exhaust all equivalent factorizations**—indeed, in our own $M=4, N=2$ example, **some** basis permutations fixing the 12-dimensional reachable subspace pointwise (such as the explicit transposition $P = (z_1 \leftrightarrow z_2)$ verified in `check.py`) fail to commute with the step unitary yet still yield equally scoring zero-defect splits that are not symmetries of $H$ (whereas other reachable-fixing permutations, acting as the step on a disjoint unreachable cycle, do commute). `check.py` also directly verifies rejection of an appended decoupled stationary register.
 
 The outputs are certified candidate splits at the supplied operational scales without assuming uniqueness.
 

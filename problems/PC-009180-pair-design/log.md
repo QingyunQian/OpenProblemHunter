@@ -9,3 +9,8 @@ Retrospective notes alongside [selected original events](trace/events.jsonl).
 - 10:22–10:24. Ran the exact finite checks remotely. The pair dimension ratios, sign expectations, parity sector masses, distortion bounds and auxiliary constants passed. There were 4,092 directed state and pair updates per local dimension for q equal to 2, 3, 5 and 17. Rechecked both padded and unpadded issue identifiers and reviewed the original problem statement.
 
 No claim to the leading cutoff constant is intended.
+
+## Grade-A revision note (full trace export & literature comparison)
+
+- Added the full chronological Codex session export (`104` `response_item` events spanning `2026-12-18T10:14:50Z`–`10:27:00Z`) to `trace/events.jsonl` and documented the native `encrypted_content` redaction policy in `trace/README.md`.
+- Added explicit literature comparisons in §1 of `proof.md` and `README.md` against Harrow–Low ([arXiv:0802.1919](https://arxiv.org/abs/0802.1919)), Žnidarič ([arXiv:0809.0554](https://arxiv.org/abs/0809.0554), [quant-ph/0702240](https://arxiv.org/abs/quant-ph/0702240)), Brown–Fawzi ([arXiv:1210.6644](https://arxiv.org/abs/1210.6644), [arXiv:1312.7646](https://arxiv.org/abs/1312.7646)), and Brandão–Harrow–Horodecki ([arXiv:1208.0692](https://arxiv.org/abs/1208.0692)), leaving Sections 2–6 completely unchanged.

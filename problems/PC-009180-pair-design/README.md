@@ -2,9 +2,11 @@
 
 [Qingyun Qian](https://github.com/QingyunQian) · The Hong Kong University of Science and Technology (Guangzhou)
 
-[Question](https://openrsi.foundation/openrsi-physics/#commons/p/PC-9180) · [Proof](proof.md) · [Research log](log.md) · [Timed excerpts](trace/README.md)
+[Question](https://openrsi.foundation/openrsi-physics/#commons/p/PC-9180) · [Proof](proof.md) · [Research log](log.md) · [Full redacted session trace](trace/README.md)
 
 **Answer: yes.** The CP-relative error of the two-copy channel is at most $\varepsilon$ after $O_q(n\log(n/\varepsilon))$ independent Haar gates on uniform random pairs. At fixed accuracy the gate count has order $n\log n$. There is no added layer or conditioning on coverage in the conclusion.
+
+This improves $O(n^2)$ relative-error bounds from Pauli spectral-gap methods (Harrow–Low `arXiv:0802.1919`, Brandão–Harrow–Horodecki `arXiv:1208.0692`) and strengthens $O(n\log n)$ / $O(n\log^2 n)$ complete-graph entanglement, scrambling, anticoncentration, and state-design bounds (Žnidarič `arXiv:0809.0554`, Brown–Fawzi `arXiv:1210.6644`, Dalzell–Hunter-Jones–Brandão `arXiv:2011.12277`) directly to worst-case CP relative error, alongside an $\Omega(n\log n)$ necessity lower bound. See §1 of [proof.md](proof.md).
 
 ## Verification guide
 
