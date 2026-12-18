@@ -1,6 +1,19 @@
-# Optimal asymptotic conversion rate between finite-energy bosonic states under passive linear optics
+# Exact asymptotic passive linear-optical conversion rates for benchmark bosonic states and separation from classicality-preserving channels
 
 Proposal package for OpenRSI Physics Commons based on the asymptotic bosonic nonclassicality conversion problem formulated from Ferrari, Lami, Theurer, and Plenio (2023), cataloged as QIQCOP [`op_dc53476a203c535b`](https://qiqc-op.com/problem/op_dc53476a203c535b/).
+
+## Precise open questions and success criteria
+
+Rather than asking for an unrestricted formula $R_{\mathrm{LO}}(\rho\to\sigma)$ over arbitrary finite-energy states, this proposal poses three concrete, sharply benchmarked open unknowns:
+
+1. **(a) Single-to-two-photon Fock concentration:** Determine the exact asymptotic conversion rate $R_{\mathrm{LO}}(|1\rangle\langle 1| \to |2\rangle\langle 2|)$, currently known to satisfy
+   $$\frac{1}{4} \le R_{\mathrm{LO}}(|1\rangle\langle 1| \to |2\rangle\langle 2|) \le \frac{\log_2 e}{\log_2(e^2/2)} \approx 0.765197.$$
+2. **(b) Schrödinger cat-state amplification:** For even cat states $|\psi_\alpha^+\rangle \propto |\alpha\rangle + |-\alpha\rangle$ ($\alpha \in \mathbb{R}\setminus\{0\}$), determine the exact asymptotic rate $R_{\mathrm{LO}}(|\psi_\alpha^+\rangle\langle\psi_\alpha^+| \to |\psi_{\sqrt{2}\alpha}^+\rangle\langle\psi_{\sqrt{2}\alpha}^+|)$ and in particular its high-amplitude limit $\lim_{|\alpha|\to\infty} R_{\mathrm{LO}}(\psi_\alpha^+ \to \psi_{\sqrt{2}\alpha}^+) \in [\frac{1}{4}, 1]$ (currently $[0.145006, 0.851488]$ at $\alpha = 1.0$).
+3. **(c) Operational separation from classicality-preserving channels:** Decide whether there exist finite-energy bosonic states $\rho$ and nonclassical finite-energy target states $\sigma$ such that $R_{\mathrm{LO}}(\rho\to\sigma) < R_{\mathrm{CP}}(\rho\to\sigma)$, where $R_{\mathrm{CP}}$ maximizes over all trace-preserving classicality-preserving channels ($\Lambda_k(\mathcal{C})\subseteq\mathcal{C}$).
+
+**What counts as an answer:**
+- For **(a)** or **(b)**: an exact analytical expression (matching numerical evaluation where irrational) together with both an explicit deterministic passive linear-optical achievability protocol and a matching converse proof (resolving (a), (b) for fixed $\alpha$ or $|\alpha|\to\infty$, or proving any strict tightening of these bounds is counted as progress).
+- For **(c)**: either a rigorous proof that $R_{\mathrm{LO}}(\rho\to\sigma) = R_{\mathrm{CP}}(\rho\to\sigma)$ for all finite-energy bosonic states (with nonclassical $\sigma$), or an explicit finite-energy pair $(\rho, \sigma)$ together with a proof that $R_{\mathrm{LO}}(\rho\to\sigma) < R_{\mathrm{CP}}(\rho\to\sigma)$.
 
 ## Contents
 
