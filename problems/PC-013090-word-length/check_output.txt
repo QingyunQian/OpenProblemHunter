@@ -1,0 +1,11 @@
+dimension 2 return sets 2 maximizers [[1, 2]]
+dimension 3 return sets 4 maximizers [[2, 3]]
+dimension 4 return sets 8 maximizers [[3, 4]]
+dimension 5 return sets 16 maximizers [[4, 5]]
+dimension 6 return sets 32 maximizers [[5, 6]]
+length 1 mixed determinant 0
+length 2 mixed determinant -89376
+length 3 mixed determinant 474565728
+length 4 mixed determinant -1187982319104
+full words mod 101, first length 2 3
+full words mod 101, first length 3 7
