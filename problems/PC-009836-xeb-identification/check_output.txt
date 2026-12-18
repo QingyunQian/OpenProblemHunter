@@ -1,0 +1,7 @@
+gap 1 beta 1/32 infidelities 1/64 73121/4681728 separation 31/4681728
+gap 1 beta 1/512 infidelities 1/1024 18864641/19317915648 separation 511/19317915648
+gap 1/4 beta 1/32 infidelities 1/256 73121/18726912 separation 31/18726912
+gap 1/4 beta 1/512 infidelities 1/4096 18864641/77271662592 separation 511/77271662592
+gap 1/17 beta 1/32 infidelities 1/1088 73121/79589376 separation 31/79589376
+gap 1/17 beta 1/512 infidelities 1/17408 18864641/328404566016 separation 511/328404566016
+24 Cliffords, 6 parameter choices, depths 0 through 40 passed.
