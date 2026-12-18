@@ -1,0 +1,2 @@
+source, transfer, final excess 0.020675607154382554 0.14165399667428735 0.0004148737305199602
+two ensemble null SE at M=32 and 1 million events each 6.350006350009525e-05
