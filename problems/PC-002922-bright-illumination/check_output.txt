@@ -1,0 +1,1 @@
+endpoint squared gain 4950000/3989737 uniform gap lower 1420560430027/107374182400000
