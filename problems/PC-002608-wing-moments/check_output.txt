@@ -1,0 +1,5 @@
+1 target 0.38 slope 0.3807868 error 0.0058981 bound 0.0070384
+3 target 0.46 slope 0.4602892 error 0.0029803 bound 0.0042128
+5 target 0.54 slope 0.5398147 error 0.005248 bound 0.0059295
+moments [2] ratio 1.1904761904761902
+moments [1, 2, 3] ratio 1.377898098014716
