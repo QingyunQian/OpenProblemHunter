@@ -1,0 +1,12 @@
+# Research record · 18 December 2026, UTC
+
+Retrospective notes accompanying selected original [events](trace/events.jsonl).
+
+- 09:07–09:12. Read the model, response estimates and positive liminf proof. A direct small-parameter Taylor estimate loses the required bound at fixed squeezing. Considered revealing the circuit in either order. The obstacle is that an inverse with unequal weights depends on the very gates being averaged.
+- 09:12–09:22. Split the inverse at successively doubled prefix lengths. The difference of two successive approximations is conjugated by a genuinely independent segment. Local traceless parts and the fourth powers of distant entries require different norms. The first draft tried an extra factor of inverse width in the fourth-power bound. One factor suffices and is consistent with a projection supported on a diffusive window.
+- 09:22–09:28. Developed the weak-squeezing proof. Subtract a deterministic block scalar to cancel the leading drift. A random change to the outer gate conjugation has zero trace on its pair, giving a first difference of the averaging kernel. A change inside the inverse must instead be controlled in trace norm.
+- 09:24–09:30. Found the new issue #2838 in a repeat search and read the phase comparison and its proof. The deterministic-weight version of its mean estimate avoids the need to interpolate the phases again. The new input must include a second moment bound for the off-diagonal fourth sum.
+- 09:29–09:38. Introduced two bounded profiles with fractional-linear means. Comparison with two fixed averages gives an oscillation estimate. A short final interval improves it to a gradient bound. Replaced the small-parameter absorption by iteration on time intervals with fixed fractional length. Upgraded the entry estimates to eighth moments. Checked that both the end gates and the cut jump are included.
+- 09:38–09:43. Checked the proof against the problem and earlier issues, the powers of the dyadic scales, the norm conversions in the phase estimate and the cancellation in (4). The first version of the optional check reversed the difference of the two reciprocals h and h0. Corrected that test sign. The proof uses the order of the difference. All 2,500 rational cases passed on Python 3 on rerun. The selected event file parsed as nine JSON records.
+
+The submission depends on the cited mathematical results, including the phase comparison in #2838, which was still awaiting review when checked. No simulation or fitted constant is used to claim the theorem.
