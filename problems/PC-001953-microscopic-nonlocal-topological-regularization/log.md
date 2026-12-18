@@ -1,0 +1,16 @@
+# Investigation & Verification Log — PC-001953
+
+## Summary of Research Progression
+
+1. **Literature Verification:** Directly fetched and opened all 22 cited references (including Monticone, Mortensen et al., *Opt. Mater. Express* **15**, 1544, 2025 / `arXiv:2503.00519`, Silveirinha, *Phys. Rev. B* **113**, 035103, 2026 / `10.1103/lrh6-7np9`, Serra & Silveirinha, *Rev. Phys.* **13**, 100108, 2025, Prudêncio & Silveirinha, *PRL* **129**, 133903, 2022, Pakniyat–Hassani Gangaraj–Hanson, *PRB* **105**, 035310, 2022, and 17 primary kinetic/topological photonics papers), verifying DOIs and bibliographic details against arXiv and CrossRef.
+2. **Core Analytical & Numerical Resolution (Theorems 1–4):**
+   - Derived the seven-scale high-$k$ hierarchy for magnetized $n$-InSb, the exact $O(k^2)$ kinetic impedance closure with frequency-dependent Hall viscosity $\nu_{\mathrm{odd}}(\omega)$, and exact Gordeyev/RPA decay $\varepsilon_g(\omega,k) = O(k^{-3}) / O(k^{-4})$.
+   - Proved the Schur-Complement Matter–Photon Decomposition isolating the universal electromagnetic invariant $C_{\mathrm{gap},1}[\mathcal{D}_{\mathrm{em}}] = -\operatorname{sgn}(\omega_c)$ (Theorem 1).
+   - Proved cubic divergence of finite-$N_{\max}$ Grad/Hermite truncations versus exact unitary triviality $C_{\mathrm{gap}}[M_{\mathrm{Vlasov}}] \equiv 0$ of untruncated Vlasov–Bernstein, uniquely selecting $C_{\mathrm{gap},1}^{\mathrm{VB}} = -\operatorname{sgn}(\omega_c)$ and keeping Gap 2 open with $C_{\mathrm{gap},2}^{\mathrm{VB}} = +1$ (Theorem 2).
+   - Proved 2D dispersive photonic-crystal quantization on $\mathbb{T}^2$ (Theorem 3), explicit weak-loss line-gap invariance and exact isotropic non-Hermitian EP ring closure of Gap 2 (Theorem 4), and guided edge branch / net chiral propagation sensitivity across PEC and $n$-InSb / Si interfaces under energy-conserving ABCs.
+
+## Independent Audit & Replay
+
+- Audited all 22 references against opened arXiv/CrossRef records, with zero `.tex` line numbers in `proof.md`.
+- Independently re-ran `PYTHONDONTWRITEBYTECODE=1 python3 -W error::SyntaxWarning -B verify_all.py` across all 8 symbolic and numerical verification sections with zero errors and zero warnings.
+- Verified `shasum -a 256 -c SHA256SUMS` and strict zero-leak audit (`0` hits) before publishing.
