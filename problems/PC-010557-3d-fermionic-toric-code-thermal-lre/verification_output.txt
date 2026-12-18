@@ -1,0 +1,77 @@
+========================================================================
+TEST 1: Exact 3D fTC stabilizer & fermion algebra (L = 3, 4, 5)
+========================================================================
+  L=3: n=81, k=3, all stabilizer/fermion/relation/T-junction checks PASSED
+  L=4: n=192, k=3, all stabilizer/fermion/relation/T-junction checks PASSED
+  L=5: n=375, k=3, all stabilizer/fermion/relation/T-junction checks PASSED
+  Exact geometry constants: r_chk = 1.5, M_1 = 12
+  [PASS] Test 1
+
+========================================================================
+TEST 2: Exact Local Generation (Lemma 2) on L = 5 (boxes & hollow shell)
+========================================================================
+  Cube w=1 ([1,2]^3): |E_sub|=12, dim(comm)=1, rank(local)=69, rank(local+comm)=69 -> EXACT
+  Cube w=2 ([1,3]^3): |E_sub|=54, dim(comm)=19, rank(local)=152, rank(local+comm)=152 -> EXACT
+  Hollow shell of [1,3]^3 (enclosing (2,2,2)): |E_sub|=48, dim(comm)=8, rank(local)=152, rank(local+comm)=152 -> EXACT
+  [PASS] Test 2
+
+========================================================================
+TEST 3: Exact non-boundary closed-loop extension to physical boundary (L=6)
+========================================================================
+  All 50 non-boundary winding configurations extended cleanly to exact physical boundaries!
+  [PASS] Test 3
+
+========================================================================
+TEST 4: Exact Duhamel factorization, Mobius inversion, reality & norm bounds
+========================================================================
+  Dense 8-qubit ED (64 syndromes, complex Y perturbation):
+    max |Im(w_A)|            = 2.498e-18 (exact 0)
+    max factorization error  = 4.167e-14 (exact 0)
+    max |w_A| / prod(e^l-1)  = 3.539e-06 (<= 1.0)
+  L=10 3D fTC separated single-edge terms: |U1|=36, |U2|=37, U1&U2=empty, shared_checks=0
+  Signed polymer finite-deletion check (12 polymers): max ratio/e^b = 0.9990 <= 1, |log(Z/Z')| = 2.03765e-02 <= bound 7.48313e-02
+  [PASS] Test 4
+
+========================================================================
+TEST 5: Exact 8-layer shifted block cleaner & coordinate-sweep filling
+========================================================================
+  L=68 (w=34, L%w=0): 40/40 good multi-loop configs 100% erased (max vertex deg=4)
+  L=75 (w=34, L%w=7): 40/40 good multi-loop configs 100% erased (max vertex deg=4)
+  L=83 (w=34, L%w=15): 40/40 good multi-loop configs 100% erased (max vertex deg=4)
+  L=75: explicit degree-6 branching 12-edge loop 100% erased
+  L=75: mixed winding + small loop -> small loop erased, winding loop preserved identically
+  [PASS] Test 5
+
+========================================================================
+TEST 6: Exact 3D Li-Lee-Yoshida patch geometry & universal constants
+========================================================================
+  eta_0 = 1.0e-07: delta0=8.944272e-04, delta1=3.577709e-03, delta2=1.691794e-01, delta3=3.419365e-01
+  Contradiction bound: 6*d0 + 4*d2 + 2*d3 = 1.365957 < 2.0 (margin = 0.634043)
+  Local fidelity gap: eps' = eta_0^2 / 4 = 2.500e-15
+  u=2 (patch [0,56]^3): all 9 dressed-support & detour disjointness checks PASSED
+  u=3 (patch [0,84]^3): all 9 dressed-support & detour disjointness checks PASSED
+  [PASS] Test 6
+
+========================================================================
+TEST 7: Explicit quantitative threshold audit for eps_0(beta, r)
+========================================================================
+  Universal temperature threshold: beta_0 = ln(10) = 2.302585, T_0 = 0.434294
+  r=0: M(r)=  12, R_h=4, N_nb=  31944, M_eff=4.171e+04 | at beta=3.0: lam_max=2.397e-12, eps_0=4.298e-44 > 0, tau_ren=0.6974
+  r=1: M(r)= 972, R_h=5, N_nb=  52728, M_eff=5.864e+04 | at beta=3.0: lam_max=1.033e-12, eps_0=10^(-2545.3) > 0, tau_ren=0.6974
+  r=2: M(r)=2304, R_h=6, N_nb=  81000, M_eff=7.961e+04 | at beta=3.0: lam_max=4.952e-13, eps_0=10^(-6016.5) > 0, tau_ren=0.6974
+  [PASS] Test 7
+
+========================================================================
+TEST 8: 10-qubit Exact Diagonalization of perturbed Gibbs state & Kraus bound
+========================================================================
+  10-qubit dense ED (dim=1024), non-commuting complex V with eps = 0.05:
+    beta=0.5: Tr[P_good rho]=0.96253465, Tr[P_empty C(rho)]=0.96253465, Pr[bad]=3.747e-02
+    beta=1.0: Tr[P_good rho]=0.99857931, Tr[P_empty C(rho)]=0.99857931, Pr[bad]=1.421e-03
+    beta=1.5: Tr[P_good rho]=0.99996921, Tr[P_empty C(rho)]=0.99996921, Pr[bad]=3.079e-05
+    beta=2.0: Tr[P_good rho]=0.99999933, Tr[P_empty C(rho)]=0.99999933, Pr[bad]=6.698e-07
+    beta=2.5: Tr[P_good rho]=0.99999997, Tr[P_empty C(rho)]=0.99999997, Pr[bad]=2.657e-08
+  [PASS] Test 8
+
+========================================================================
+ALL 8 INDEPENDENT VERIFICATION TESTS PASSED WITH ZERO ERRORS!
+========================================================================
