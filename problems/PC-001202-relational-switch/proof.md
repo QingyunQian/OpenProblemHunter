@@ -1,0 +1,47 @@
+# Relational interventions on coherently routed laboratories
+
+**Answer.** Yes. The operational nodes need not be spacetime points. Keep a finer causal network for intervention ports and a coarser set of laboratory names for predictions. I give a construction, a necessary and sufficient timing test for scheduled local replacements, and a switch in which both directions of influence and relative records occur together. The qualification about *where* choices can be free is essential.
+
+## Model
+
+Use a finite spacetime network of local channels with causal quantum or classical wires and initially prepared correlations. All discarded systems can be retained in a dilation. Distinct laboratories have private memories. A local scheduler routes the live target coherently through sites, for example by controlled swaps with vacant rails. In the once-per-lab case each legal route activates a given named laboratory once, but it can activate it at different times. Require a physical schedule with coherent recombination, as in the explicit construction below. This is an existence result and a model for such networks. It need not represent arbitrary abstract process matrices.
+
+Specify a laboratory intervention as a whole local strategy including its idle action, persistent memory and the systems actually exported. The action on superpositions of occupations is part of the specification. A list of channels on individual occupied ports in isolation can fail to specify those coherences. Use a classical control for every freely chosen replacement, independent of the initial state and other free choices. A choice based on a received record is a policy applied at a causal successor. It is the choice of policy which can be freely randomized beforehand.
+
+For an outcome instrument with Kraus operators $K_{ar}$ a possible preserving action on an active target is
+$$
+ V|\psi\rangle=\sum_{a,r}K_{ar}|\psi\rangle |a\rangle_M |r\rangle_D .
+$$
+Include all needed multiplicity labels. A record description copies $a$ to an external classical register, equivalently applying dephasing and retaining the label. An inside prediction can condition on its readable record. An outside coherent description can process $M,D$ as quantum systems with no external classical copy. Choices of description index predictions. Creating an actual external record is a physical intervention, and merely changing someone's bookkeeping cannot erase a record already exported. To compare with a coherent prediction one must specify a valid alternative without that export. One can always keep the private record coherent until the common end of the possible visits, and choose then whether to export, provided nothing earlier uses the export.
+
+## Timing theorem for replacing a named laboratory
+
+Here is an exact check when its possible visits lie on a timelike worldline. Include vacuum in port spaces. At visit $j$ an input $I_j$ arrives, a classical instruction $s_j$ becomes available and an output $O_j$ leaves. Include exported flags among the outputs. Suppose the desired family for whole instruction strings is specified by channels $T_s$ from tensor inputs to tensor outputs. This interface allows arbitrary tests even on unused inputs. If a process specifies only a promised subspace one can ask instead for a compatible channel extension.
+
+It is possible to realize the entire table by one causal lab with private memory and genuinely free just-in-time instructions **iff** for every $j$ the marginal to the first $j$ outputs factors through discarding all later inputs and depends only on $s_{\le j}$. In unnormalized Choi notation this is
+$$
+ \mathrm{Tr}_{O_{>j}} J(T_s)=J(T^{(j)}_{s_{\le j}})\otimes I_{I_{>j}} .
+$$
+Tensor ordering is implicit. This includes correlations with arbitrary references. It gives linear tests plus positivity and trace constraints, also a semidefinite feasibility test for extensions with linear promises.
+
+Necessity follows by deleting the future. For sufficiency first dilate the one-visit channels. Inductively take a fixed purified implementation of the prefix, retaining memory. For the next visit, its isometry tensored with the identity on the new input dilates the required earlier output channel on the enlarged input. An isometry dilating the desired longer prefix also dilates exactly this earlier output channel when its new output is put into the environment. The two dilations are related on the reached memory support by an isometry, by uniqueness of minimal Stinespring dilation. Apply it to the old memory and new input, yielding the new output and memory. Pad with unused environment dimensions for an isometric extension. Choose this map using just the known prefix of instructions. Induction constructs the strategy even on entangled inputs. This is the causal-channel dilation argument applied simultaneously to a tree of instructions. It imposes no access to a future instruction in a past slot.
+
+In particular, a setting replacing an arbitrary operation that might act early should be supplied before the earliest such visit. A free choice made only at the later visit cannot change an already emitted early bit on the early route. The timing test allows less restrictive choices when the prefix channel stays fixed. No instantaneous communication between spacelike parts of one named lab is assumed. For labs with spacelike pieces one uses the given fine local implementation, not the timelike sufficiency test.
+
+## Prediction, comparison and causality
+
+Compose the fine channels with the selected policies and descriptions. For a list of actual classical exports $z$, the weight is the trace of the composed outcome maps on the initial state. Sum amplitudes on unobserved coherent rails by ordinary channel composition, never by averaging over a fictitious order variable. Delete unused classical registers by summing. Positivity and normalization follow from complete positivity and deleting terminal trace-preserving maps in reverse topological order. Spacelike maps on distinct wires commute. In particular no choice outside the causal past of a set of readings affects their joint unconditioned law. The statement includes entangled ancillas and arbitrary admissible interventions. Conditioning on a future event is not a signalling test.
+
+A forecast is tagged by the replacement policy, the description of the labs, the transcript available to the speaker and the event. Use the joint weight of event and transcript divided by that of the transcript, when positive. For an unannounced random setting sum the weighted joint masses before taking the ratio. Within a tag, refinement and communication of readable transcripts obey ordinary conditional probability. A report can be received only through a physical channel. A receiver can always quote a correctly tagged report. To use its value on a different description require the same event and evidence to be defined there and cross-multiply their joint and evidence masses to test equality. To transport a report of certainty under further information, check zero counterevent on the receiving positive cell. Finite nesting is evaluated inside out. A certainty that survives all these checks has a null counterevent in the final context, so two contradictory such certainties cannot occur on a positive transcript. A preserving lab is never silently assigned the result of an incompatible readout.
+
+## Switch with a cycle and a cut signal
+
+Use two visits per named lab, separated by enough time for transmission in either direction. Start the control in $|+\rangle$ and the target in $|0\rangle$. At the first layer control zero sends the target to Alice and one to Bob. At the second layer exchange the active rails between locations, then recombine at a common future station by the inverse controlled routing for the final location. Delays and idle operations preserve coherence. A lab acts on the occupied rail only and uses the same initially blank memory at either time, leaving no extraneous time flag. This is a routed implementation with specified devices, not a simulation with a single scheduled use of an unknown ordinary channel.
+
+At Alice use the isometry $|z\rangle\mapsto |x\rangle|z\rangle_A$, at Bob the same with $y,B$, for free local bits $x,y$ supplied in time for both possible visits. On the vacuum sector leave vacuum and memory unchanged. These actions extend to local unitaries with fixed blank memory. In the order control, target, Alice, Bob, the state arriving at the future station is
+$$
+ (|0,y,0,x\rangle+|1,x,y,0\rangle)/\sqrt2.
+$$
+Thus on reading the records, $P(B=1)=x/2$ and $P(A=1)=y/2$. The graph of interventional effects between named labs contains both arrows. At the finer level the arrows run from an early to a late visit. Reading time itself could reveal the order and is not cost free.
+
+At $x=y=1$, distinguish the two branches in the plus/minus basis of their span, with a complementary outcome on its orthogonal complement. With both records preserved the plus probability is one. Exporting either record makes it one half. An inside report $A=1$ implies $B=0$ when both are read. The outside plus prediction does not assign both unexported records. In fact a single common law including the same final test at all cuts already fails by its plus marginal. This is a direct consistency test for the relational rule in a cyclic operational graph, with no postselection and no closed spacetime curve.
