@@ -14,3 +14,8 @@
 - Audited all 16 references against opened arXiv/PMC/Nature/CrossRef records, with zero `.tex` line numbers in `proof.md`.
 - Independently re-ran `PYTHONDONTWRITEBYTECODE=1 python3 -W error -B verify_all.py` across all 5 symbolic and microscopic 3D-2DES suites with zero errors and zero warnings.
 - Verified `shasum -a 256 -c SHA256SUMS` and strict zero-leak audit (`0` hits) before publishing.
+
+## Revision (2026-12-19 — Physics Commons #3099 Needs-Changes)
+- Re-scoped claim to a model-level separation protocol (`partial result`) tested on self-generated simulated FMO 2DES spectra (experimental 2DES dataset validation remains open).
+- Framed the 77 K persistence verdict as conditional on the BChl 3–4 dimer and bath/vibrational parameters, added Suite 3C sensitivity sweeps in `verify_all.py` (`gamma_vib` in `{0.5, 1.0, 2.0}` ps^-1 and `s` in `{0.02, 0.041, 0.08}` at 77 K across Models A & B), and added a scope comparison against full 7-site non-perturbative simulations (`arXiv:2503.17282`, Ref. [1]).
+- Listed exact Hypotheses `(H1)-(H4)` explicitly inside Theorem 2 (index-independent factorized bath lineshape, equal optical dephasing `delta_gamma=0`, transform-limited pulses, Hermiticity-preserving `G_g`) and restricted exact cancellation claims accordingly.

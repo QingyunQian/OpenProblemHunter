@@ -43,11 +43,11 @@ PC-014073 INDEPENDENT VERIFICATION SUITE
   NEAR_SEP_RES a=0.3 L=128: E=-0.4267, Om0=0.56411, bw=0.65496, max|TrU|=3.39752, Lambda_KS=0.26858, |om_UV - bw_fold|=1.55e-02
   NEAR_SEP_RES a=0.7 L=128: E=-0.4267, Om0=0.56411, bw=0.65496, max|TrU|=4.38676, Lambda_KS=1.52625, |om_UV - bw_fold|=4.64e-02
   Compactness-lemma nonresonance gap gamma_r across L (NONRES_PARA, th0=1.70, a=0.3):
-    L= 32: gamma_1 = 0.513355, gamma_2 = 1.026710
-    L= 64: gamma_1 = 0.539378, gamma_2 = 1.039184
-    L=128: gamma_1 = 0.554512, gamma_2 = 0.997310
-    L=256: gamma_1 = 0.563522, gamma_2 = 0.972244
-  [PASS] Uniform-in-L compactness gap, UV frequency accumulation, and Lambda_KS dichotomy verified.
+    L= 32: gamma_1 = 0.513355, gamma_2 = 1.026710, odd_3mag = 0.854285
+    L= 64: gamma_1 = 0.539378, gamma_2 = 1.039184, odd_3mag = 0.837728
+    L=128: gamma_1 = 0.554512, gamma_2 = 0.997310, odd_3mag = 0.827983
+    L=256: gamma_1 = 0.563522, gamma_2 = 0.972244, odd_3mag = 0.822144
+  [PASS] Uniform-in-L compactness gap (even + odd 3-magnon), UV frequency accumulation, and Lambda_KS dichotomy verified.
 
 [TEST 4] Level-1 S-SCSW (exact symplectic) vs truncated DLP & L-scaling beyond T_sw
   --- Nonresonant Para (J0=1, h=2.5, th0=1.70), alpha=0.3, Tmax=400 ---
@@ -147,5 +147,5 @@ PC-014073 INDEPENDENT VERIFICATION SUITE
     h=1.03 (J0=0.5): max scar <dS>=0.0303, median scar <dS>=0.0183, quench|+x> <dS>_inf=0.0563
 
 ==============================================================================
-ALL 6 VERIFICATION SUITES PASSED WITH ZERO ERRORS (232.9s)
+ALL 6 VERIFICATION SUITES PASSED WITH ZERO ERRORS (282.7s)
 ==============================================================================

@@ -635,6 +635,48 @@ def run_suite_3_vibronic_dynamics():
     assert abs(abs(results_s3[("High-freq 770 cm^-1 (s=0.018)", "Model A (J_AR)", 300.0)][3]) - 770.0) < 40.0
     assert abs(abs(results_s3[("High-freq 770 cm^-1 (s=0.018)", "Model B (J_AR+Dr60)", 300.0)][3]) - 770.0) < 40.0
     print("[PASS] Theorem 3B: Full TCL2-Strang vibronic ensemble persistence hierarchy verified at 77 K & 300 K.")
+
+    # 3C. Parameter sensitivity sweep at T = 77 K (w_vib = 180 cm^-1, N_dis = 50): gamma_vib and Huang-Rhys s
+    print("\n[Suite 3C] 77 K Vibrational Parameter Sensitivity Sweep (w_vib = 180 cm^-1, N_dis = 50):")
+    sens_cases = [
+        ("gamma_vib sweep", 0.5, 0.041),
+        ("gamma_vib sweep", 1.0, 0.041),
+        ("gamma_vib sweep", 2.0, 0.041),
+        ("Huang-Rhys sweep", 1.0, 0.020),
+        ("Huang-Rhys sweep", 1.0, 0.041),
+        ("Huang-Rhys sweep", 1.0, 0.080),
+    ]
+    sens_res = {}
+    for _, gv, sv in sens_cases:
+        if (gv, sv) in sens_res:
+            continue
+        for bname, Jb in baths:
+            def run_sens(de1, de2):
+                sy = build_vibronic_dimer_system(12210.0 + de1, 12320.0 + de2, -53.5,
+                                                 180.0, sv, mu3, mu4, Jb, 77.0,
+                                                 gamma_vib_ps=gv, n_vib=3, include_S2=False)
+                m_d = sy["M"]
+                O_pm = sy["U1"].T @ np.kron(np.outer(sy["Ue"][:, 0], sy["Ue"][:, 1]), np.eye(m_d)) @ sy["U1"]
+                psi = (sy["Ue"][:, 0] + sy["Ue"][:, 1]) / np.sqrt(2.0)
+                r0 = sy["U1"].T @ np.kron(np.outer(psi, psi), np.diag(sy["pg"])) @ sy["U1"]
+                trj = propagate_S1_tcl2_strang(sy["L1"], sy["kappa_mat"], Rg_AR[77.0], r0[None, :, :], dt)[:, 0]
+                return np.einsum("ij,tji->t", O_pm, trj)
+
+            cs_s = run_sens(0.0, 0.0)
+            cs_e = np.mean([run_sens(d1, d2) for d1, d2 in dis_draws], axis=0)
+            ac_rms_f = lambda z: float(np.sqrt(np.mean(np.abs(z - np.mean(z))**2)))
+            le_s = ac_rms_f(cs_s[late]) / ac_rms_f(cs_s[early])
+            le_e = ac_rms_f(cs_e[late]) / ac_rms_f(cs_e[early])
+            rms_l = ac_rms_f(cs_e[late])
+            spec_s = np.abs(np.fft.fft((cs_e[late] - np.mean(cs_e[late])) * win_late))
+            fp_s = float(freqs_late[np.argmax(spec_s)])
+            sens_res[(gv, sv, bname)] = (le_s, le_e, rms_l, fp_s)
+            print(f"  gamma_v={gv:.1f} ps^-1, s={sv:.3f} | {bname:19s} | Single L/E={le_s:.4f} | Ens L/E={le_e:.4f} (late_rms={rms_l:.5f}, f_pk={fp_s:+5.0f} cm^-1)")
+    assert sens_res[(0.5, 0.041, "Model A (J_AR)")][1] > sens_res[(1.0, 0.041, "Model A (J_AR)")][1] > sens_res[(2.0, 0.041, "Model A (J_AR)")][1]
+    assert sens_res[(1.0, 0.080, "Model A (J_AR)")][1] > sens_res[(1.0, 0.041, "Model A (J_AR)")][1] > sens_res[(1.0, 0.020, "Model A (J_AR)")][1]
+    for gv, sv in [(0.5, 0.041), (1.0, 0.041), (2.0, 0.041), (1.0, 0.020), (1.0, 0.080)]:
+        assert sens_res[(gv, sv, "Model B (J_AR+Dr60)")][1] < sens_res[(gv, sv, "Model A (J_AR)")][1]
+    print("[PASS] Suite 3C: 77 K sensitivity monotonic in gamma_vib and Huang-Rhys s across both bath models.")
     return results_s3
 
 

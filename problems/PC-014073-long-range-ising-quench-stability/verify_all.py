@@ -729,9 +729,19 @@ def main():
         )
         gaps_r1.append(g1)
         gaps_r2.append(g2)
-        print(f"    L={L:3d}: gamma_1 = {g1:.6f}, gamma_2 = {g2:.6f}")
+        # Also verify odd single-magnon 3-magnon non-conserving gap (m*Om0 + om_k + om_q - om_{k+q}, sum s_j = +1)
+        om_ir = oms[:min(16, len(oms))]
+        g_3mag_odd = min(
+            abs(m * Om0 + om_ir[k] + om_ir[q] - oms[k + q + 1])
+            for m in range(-4, 5)
+            for k in range(len(om_ir))
+            for q in range(k, len(om_ir))
+            if k + q + 1 < len(oms)
+        )
+        print(f"    L={L:3d}: gamma_1 = {g1:.6f}, gamma_2 = {g2:.6f}, odd_3mag = {g_3mag_odd:.6f}")
+        assert g_3mag_odd > 0.05
     assert min(gaps_r1) > 0.2 and min(gaps_r2) > 0.1
-    print("  [PASS] Uniform-in-L compactness gap, UV frequency accumulation, and Lambda_KS dichotomy verified.")
+    print("  [PASS] Uniform-in-L compactness gap (even + odd 3-magnon), UV frequency accumulation, and Lambda_KS dichotomy verified.")
 
     # ------------------------------------------------------------------
     # TEST 4: Level-1 S-SCSW (Symplectic) vs DLP (Truncated) & Long-Time Stability

@@ -13,3 +13,8 @@
 - Audited all 8 references verbatim against CrossRef/arXiv records, with zero `.tex` line numbers in `proof.md`.
 - Independently re-ran `PYTHONDONTWRITEBYTECODE=1 python3 -W error -B verify_all.py` from scratch: all `92/92` symbolic and numerical checks passed with zero warnings.
 - Verified `shasum -a 256 -c SHA256SUMS` and strict zero-leak audit (`0` hits) before publishing.
+
+## Revision (2026-12-19 — Physics Commons #3084 Needs-Changes)
+- Re-scoped verdict to a model-based partial answer (`partial result`) within equilibrium Pauli–Fierz and continuum Casimir–Lifshitz point-dipole thermodynamics.
+- Added explicit Literature Attribution separating established results in Ref. [1] (Sun & Ribeiro 2024) and Ref. [3] (Kotov et al., PRL 2025) from new contributions (unified Matsubara formula, two-hbar gauge diagnostic, Multimode Thermal Reversal, parametric Theorem 6 thresholds).
+- Clarified input provenance in Sec. 1.2 (S_N2 polarizabilities back-calculated from assumed collective coupling eta=0.10 at n=0.5 M; 30 A^3 stipulated strong-IR benchmark), expressed Theorem 6 explicitly in |Delta_r alpha_vib(0)|, added validity tags (`g1/w_v > 0.10` and `L < 5 nm` marked outside model range), and added a verified 1–100 A^3 sensitivity sweep in `verify_all.py` §6.5 (`101/101` checks pass).

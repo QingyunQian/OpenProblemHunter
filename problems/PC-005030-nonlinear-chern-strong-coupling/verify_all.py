@@ -657,7 +657,7 @@ def block4_cubic_map_period_doubling():
 
 def block5_false_positive():
     print("========================================================================")
-    print("BLOCK 5: Theorem 3.3 / Failure F3 (False Positive: C_NL = C_lin = 0, Persistent Chiral Edge)")
+    print("BLOCK 5: Numerical Finding 3.3 / Failure F3 (False Positive: C_NL = C_lin = 0, Persistent Chiral Edge)")
     print("========================================================================")
     Lx = 14
     u, g, W = -2.5, 1.0, 2.5
@@ -713,13 +713,40 @@ def block5_false_positive():
     print(f"    In-gap crossing E=+0.25: ky={x_c[-1]:+.6f}, ef(x<=2)={ef_c:.4f}, smin(J_E)={smin_c:.4e}, sgn(det)={sgn_c:+.0f}, res={err_c:.2e}")
     print(f"    Self-induced domain wall: u_eff(x=1)={u_eff_edge:+.4f} in (-2,0) [topological] vs u_eff(bulk)={u_eff_bulk:+.4f} < -2 [trivial]")
     print(f"    Under disorder eps=0.05 at E=0: persists at ky={x0_dis[-1]:+.6f}, smin(J_E0)={smin0_dis:.4e}, sgn(det)={sgn0_dis:+.0f}, res={err0_dis:.2e}")
-    print("  PASS: Nonzero real-space edge degree & persistent chiral crossing despite C_NL = C_lin = 0.\n")
+
+    # L_x-growth persistence check (Lx = 20, 26 at identical u, g, W)
+    print("  L_x-growth persistence check (same u=-2.5, g=1.0, W=2.5):")
+    for Lx_big in (20, 26):
+        N_old, N_new = 2 * Lx, 2 * Lx_big
+        x_ky0 = np.zeros(2 * N_new + 3)
+        x_ky0[:N_old] = x_cur[:N_old]
+        x_ky0[N_new:N_new + N_old] = x_cur[N_old:2 * N_old]
+        x_ky0[-3:] = x_cur[-3:]
+        ok_b, x_b, err_b, _ = solve_fixed_ky(x_ky0, Lx_big, u, g, W, model="I")
+        assert ok_b and err_b < 1e-13
+        pts_b = adaptive_arclength(x_b, Lx_big, u, g, W, model="I", ds_init=0.06, n_steps=45, init_dky_sign=+1.0, ky_limit=1.0)
+        maxE_b = max(p[0][-3] for p in pts_b)
+        assert maxE_b > 0.70
+        x_e0 = np.zeros(2 * N_new + 3)
+        x_e0[:N_old] = x_c[:N_old]
+        x_e0[N_new:N_new + N_old] = x_c[N_old:2 * N_old]
+        x_e0[-3:] = x_c[-3:]
+        ok_eb, x_eb, err_eb, _, sm_eb, sg_eb = solve_fixed_E(x_e0, 0.25, Lx_big, u, g, W, model="I")
+        assert ok_eb and err_eb < 1e-13 and sm_eb > 0.1
+        p_eb = x_eb[:N_new] + 1.0j * x_eb[N_new:2 * N_new]
+        ef_eb = float(np.sum(np.abs(p_eb[:4]) ** 2) / W)
+        ci_eb = np.sum(np.abs(p_eb.reshape(Lx_big, 2)) ** 2, axis=1)
+        ue_edge = u + g * ci_eb[0]
+        ue_bulk = u + g * ci_eb[Lx_big // 2]
+        assert -2.0 < ue_edge < 0.0 and ue_bulk < -2.0
+        print(f"    Lx={Lx_big} (w_avg={W/Lx_big:.4f}): spans [{-maxE_b:+.4f},{+maxE_b:+.4f}], E=+0.25 ky={x_eb[-1]:+.6f}, ef={ef_eb:.4f}, smin={sm_eb:.4e}, sgn={sg_eb:+.0f}, u_eff(1)={ue_edge:+.4f}, res={err_eb:.2e}")
+    print("  PASS: Nonzero real-space edge degree & persistent chiral crossing despite C_NL = C_lin = 0 (persists Lx=14,20,26).\n")
     return x_c
 
 
 def block6_model_IIa_folds_and_snaking():
     print("========================================================================")
-    print("BLOCK 6: Theorem 3.4 / Failure F4 & Theorem 4B Sharpness (Model IIa Folds & Snaking Escape)")
+    print("BLOCK 6: Numerical Finding 3.4 / Failure F4 & Theorem 4B Sharpness (Model IIa Folds & Snaking Escape)")
     print("========================================================================")
     Lx = 14
     u, g, W = -1.0, -1.5, 1.2
@@ -794,7 +821,42 @@ def block6_model_IIa_folds_and_snaking():
     print(f"    First ky-fold at step {ky_folds[0]}: ky={pts[ky_folds[0]][0][-1]:+.5f}, E={pts[ky_folds[0]][0][-3]:+.5f}, ef={efs[ky_folds[0]]:.4f}")
     print(f"    Homoclinic-snaking detachment across dOmega_left at step {detach_idx}: ky={pts[detach_idx][0][-1]:+.5f}, E={pts[detach_idx][0][-3]:+.5f}, ef={efs[detach_idx]:.4f} -> final ef={efs[-1]:.4f}")
     print("    => For E in (+0.89, +1.00) strictly inside the bulk gap, left-edge spectral flow terminates (d_left = 0)!")
-    print("  PASS: Coexisting bulk-soliton escape channel & fold annihilation verified.\n")
+
+    # L_x-growth persistence check (Lx = 20 at identical u=-1.0, g=-1.5, W=1.2)
+    Lx2 = 20
+    H0_2 = qwz_strip_H0(Lx2, u, 0.05, right_wall=0.5)
+    vals2, vecs2 = linalg.eigh(H0_2)
+    il2 = int(np.argmin(np.abs(vals2 - math.sin(0.05))))
+    pb2 = vecs2[:, il2] * math.sqrt(W)
+    xb2 = np.concatenate([pb2.real, pb2.imag, [vals2[il2], 0.0, 0.05]])
+    for gc in np.linspace(0.0, g, 31):
+        ok2, xb2, err2, _ = solve_fixed_ky(xb2, Lx2, u, gc, W, model="IIa", right_wall=0.5)
+        assert ok2 and err2 < 1e-12
+    pts2 = adaptive_arclength(xb2, Lx2, u, g, W, model="IIa", right_wall=0.5,
+                              ds_init=0.06, ds_min=0.002, n_steps=320,
+                              init_dky_sign=+1.0, ky_limit=0.05 + 2.0 * np.pi)
+    Es2 = [p[0][-3] for p in pts2]
+    efs2 = [float(np.sum(np.abs((p[0][:2 * Lx2] + 1.0j * p[0][2 * Lx2:4 * Lx2])[:6]) ** 2) / W) for p in pts2]
+    E_max2 = max(Es2)
+    assert E_max2 < 0.90
+    e_folds2 = [i for i in range(len(pts2) - 1) if pts2[i][1][-3] * pts2[i + 1][1][-3] < 0]
+    ky_folds2 = [i for i in range(len(pts2) - 1) if pts2[i][1][-1] * pts2[i + 1][1][-1] < 0]
+    assert len(e_folds2) >= 2 and len(ky_folds2) >= 1
+    ef1_2, ef2_2 = e_folds2[0], e_folds2[1]
+    E_sc2 = 0.5 * (pts2[ef1_2][0][-3] + pts2[ef2_2][0][-3])
+    seen2, sc2 = [], []
+    for i in range(max(0, ef1_2 - 10), min(len(pts2) - 1, ef2_2 + 12)):
+        if (pts2[i][0][-3] - E_sc2) * (pts2[i + 1][0][-3] - E_sc2) <= 0:
+            okc2, xc2, errc2, _, _, sgnc2 = solve_fixed_E(pts2[i][0], E_sc2, Lx2, u, g, W, model="IIa", right_wall=0.5)
+            if okc2 and not any(abs(xc2[-1] - k0) < 1e-4 for k0 in seen2):
+                seen2.append(xc2[-1])
+                sc2.append(int(sgnc2))
+    assert len(sc2) == 3 and sum(sc2) == 1
+    detach2 = next(i for i, ef in enumerate(efs2) if ef < 0.20)
+    print(f"  L_x-growth check (Lx={Lx2}): {len(pts2)} steps, global E_max={E_max2:+.5f} < +1.0, "
+          f"S-curve E={E_sc2:+.5f} ({len(sc2)} crossings, signs={sc2}), ky-fold E={pts2[ky_folds2[0]][0][-3]:+.5f}, "
+          f"detach step {detach2}: E={pts2[detach2][0][-3]:+.5f}, ef={efs2[detach2]:.4f} -> {efs2[-1]:.4f}")
+    print("  PASS: Coexisting bulk-soliton escape channel & fold annihilation verified (persists Lx=14,20).\n")
 
 
 def block7_2d_soliton_localizer_filtering():

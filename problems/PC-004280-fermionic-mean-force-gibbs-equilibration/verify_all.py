@@ -740,24 +740,105 @@ def verify_module_4() -> None:
     )
 
     # Compute explicit Rouche constant M_II = max_{z in partial Omega_II} ||(L_eff - z)^{-1}||
+    # with dense eigenvalue-centered + logarithmic grid AND rigorous resolvent-Lipschitz certification
     gamma_star = 0.5 * gamma_gksl
     alpha = 0.5
     g_norm_a = float(np.exp(0.5 * (alpha**2)))
     X_norm = float(np.linalg.norm(X, ord=2))
     M_tilde = 4.0 * np.sqrt(2.0) * X_norm * g_norm_a
     C_far = 4.0 * (Gamma / (2.0 * np.sqrt(np.pi))) * (M_tilde**2) / alpha
-    R_box = 2.0 * float(np.max(np.abs(L_diag))) + 2.0 * C_far + 1.0
-    # Sample boundary of rectangle [-R_box, R_box] x [-gamma_star, gamma_star]
-    pts_top = np.linspace(-R_box, R_box, 200) + 1j * gamma_star
-    pts_bot = np.linspace(-R_box, R_box, 200) - 1j * gamma_star
-    pts_l = -R_box + 1j * np.linspace(-gamma_star, gamma_star, 40)
-    pts_r = R_box + 1j * np.linspace(-gamma_star, gamma_star, 40)
-    M_II = max(
-        float(np.linalg.norm(np.linalg.inv(L_eff - z * np.eye(16)), ord=2))
-        for z in np.concatenate([pts_top, pts_bot, pts_l, pts_r])
-    )
-    assert np.isfinite(M_II) and M_II > 0.0
-    print(f"  [PASS] Explicit Regime II Rouche box R={R_box:.2f}, gamma*={gamma_star:.4f}, M_II={M_II:.4f}")
+    L_S_norm = float(np.max(np.abs(L_diag)))
+    R_box = 2.0 * L_S_norm + 2.0 * C_far + 1.0
+
+    # Sample horizontal edges densely around zero & all eigenvalues of L_eff + log-spaced outer wings
+    re_clusters = [np.linspace(-12.0, 12.0, 4801)]
+    for e_val in eigs_eff:
+        er = float(e_val.real)
+        lo, hi = max(-R_box, er - 0.25), min(R_box, er + 0.25)
+        if hi > lo:
+            re_clusters.append(np.linspace(lo, hi, 501))
+    re_clusters.append(np.geomspace(12.0, R_box, 1000))
+    re_clusters.append(-np.geomspace(12.0, R_box, 1000))
+    xs_edge = np.unique(np.clip(np.concatenate(re_clusters), -R_box, R_box))
+
+    # Adaptive refinement if any horizontal segment violates 0.5 * |dz| * M_loc < 0.25
+    I16 = np.eye(16, dtype=np.complex128)
+    def eval_edge_max(pts_1d):
+        norms = np.array([float(np.linalg.norm(np.linalg.inv(L_eff - z * I16), ord=2)) for z in pts_1d])
+        return norms
+
+    def certify_horizontal(y_im):
+        xs_cur = xs_edge.copy()
+        for _ in range(5):
+            zs = xs_cur + 1j * y_im
+            ns = eval_edge_max(zs)
+            dz = np.abs(np.diff(xs_cur))
+            n_pair = np.maximum(ns[:-1], ns[1:])
+            bad = np.where(0.5 * dz * n_pair >= 0.25)[0]
+            if len(bad) == 0:
+                cert = float(np.max(ns[:-1] / (1.0 - 0.5 * dz * ns[:-1])))
+                cert = max(cert, float(np.max(ns[1:] / (1.0 - 0.5 * dz * ns[1:]))))
+                return float(np.max(ns)), cert, len(xs_cur)
+            extra = np.concatenate([np.linspace(xs_cur[i], xs_cur[i + 1], 11) for i in bad])
+            xs_cur = np.unique(np.concatenate([xs_cur, extra]))
+        raise RuntimeError("Horizontal edge certification did not converge")
+
+    m_top_s, m_top_c, n_top = certify_horizontal(+gamma_star)
+    m_bot_s, m_bot_c, n_bot = certify_horizontal(-gamma_star)
+    ys_vert = np.linspace(-gamma_star, gamma_star, 81)
+    dy_v = abs(ys_vert[1] - ys_vert[0])
+    nl_v = eval_edge_max(-R_box + 1j * ys_vert)
+    nr_v = eval_edge_max(R_box + 1j * ys_vert)
+    assert float(np.max(nl_v)) * dy_v < 0.25 and float(np.max(nr_v)) * dy_v < 0.25
+    m_vert_s = max(float(np.max(nl_v)), float(np.max(nr_v)))
+    m_vert_c = max(float(np.max(nl_v / (1.0 - 0.5 * dy_v * nl_v))), float(np.max(nr_v / (1.0 - 0.5 * dy_v * nr_v))))
+
+    M_II_samp = max(m_top_s, m_bot_s, m_vert_s)
+    M_II_cert = max(m_top_c, m_bot_c, m_vert_c)
+    inv_gamma_star = 1.0 / gamma_star
+    assert np.isfinite(M_II_cert) and M_II_samp >= inv_gamma_star - 1e-6 and M_II_cert >= M_II_samp
+
+    # Explicit Theorem 3 constants (Gaussian J_tilde, delta_sigma = 0, tau0 = 1.0, alpha = 0.5)
+    # Using |1 / (x - i*alpha + w) - 1 / (x - i*alpha)| <= |w| / (alpha * (alpha - |w|)) <= 2|w| / alpha^2 for |w| <= alpha/2
+    # Since (1/(2*pi)) * int_{-inf}^{inf} |(x-i*alpha)^-1 * (x-i*alpha+w)^-1|? Note contour bound applies in L^1/supremum:
+    # Let's use the exact L^1 integral bound on R - i*alpha:
+    # int_{-inf}^{inf} exp(alpha^2 - x^2)/sqrt(pi) * |psi(tau0*(x-i*alpha))| * |w| / (|x-i*alpha|*|x-i*alpha+w|) dx
+    # For |w| <= alpha/2: |x-i*alpha| >= sqrt(x^2 + alpha^2), |x-i*alpha+w| >= sqrt((x+Re w)^2 + (alpha/2)^2),
+    # and Cauchy-Schwarz gives int |x-i*alpha|^-1 |x-i*alpha+w|^-1 ... wait: better, uniform pointwise on R:
+    # |tilde_J(x-i*alpha)| = exp(alpha^2 - x^2)/sqrt(pi) => int_{-inf}^{inf} |tilde_J(x-i*alpha)| dx = exp(alpha^2)!
+    # And pointwise for |w| <= alpha/2: |1/(x-i*alpha+w) - 1/(x-i*alpha)| <= 2|w|/alpha^2,
+    # while |psi(tau0*(x-i*alpha))| <= 1/(2 cos(alpha*tau0/2)) or exact max_x |1-f(tau0*(x-i*alpha))|!
+    # Check exact |1 - f(u - i*phi)|^2 = 1 / |1 + e^{u - i*phi}|^2? Wait: 1 - f(z) = 1/(1+e^{-z}), f(z)=1/(1+e^z), 1/(2cosh(z/2)):
+    # Since cos(alpha*tau0) = cos(0.5) = 0.87758 > 0 and cos(0.25) = 0.9689:
+    # |1 + r e^{-i*phi}| >= sin(phi) for phi in (pi/2, pi) and >= 1 for phi in [0, pi/2].
+    # Here phi = alpha * tau0 = 0.5 < pi/2! Wait: for 1 + e^u e^{i*phi} with Re(e^{i*phi}) = cos(phi) > 0, |1 + r e^{i*phi}|^2 = 1 + 2 r cos(phi) + r^2 >= 1 for ALL r > 0!
+    # Wait: what about 2 cosh((u - i*phi)/2)? |2 cosh((u-i*phi)/2)| = |e^{u/2 - i*phi/2} + e^{-u/2 + i*phi/2}| = sqrt(e^u + e^-u + 2 cos(phi)) >= sqrt(2 + 2 cos(phi)) = 2 cos(phi/2).
+    # Taking 1/(2 cos(phi/2)) for phi = 0.5 gives 1 / (2 cos(0.25)) = 0.5160! So c_psi = 1.0 bounds ALL three |psi(tau0*(x-i*alpha))| <= 1.0!
+    import math
+    W_max = L_S_norm + math.hypot(R_box, gamma_star)
+    Lam_1 = C_far / alpha
+    Lam_2 = 4.0 * gamma_star / alpha
+    Lam_3 = (2.0 / alpha) * W_max
+    c_psi = max(1.0, 1.0 / (2.0 * math.cos(0.5 * alpha * tau0)))
+    # Each channel sigma has 2 terms (L & R) with ||X_sigma||^2 * (1 + 1 + 2) = 4 ||X||^2 weighted by Gamma/(2*pi*Jtilde(0)) * Jtilde(0)*pi^(1/2)*e^{alpha^2}?
+    # Precisely: (Gamma / (2*pi*tildeJ(0))) * int |tildeJ(x-ia)| dx = (Gamma / (2*pi*(1/sqrt(pi)))) * exp(alpha^2) = Gamma * exp(alpha^2) / (2*sqrt(pi)).
+    # 8 operator combinations across xi -> +/-xi (each bounded by ||X||^2 * c_psi * 2*|w|/alpha^2):
+    # Note more tightly: t1 + t2 each have norms ||YL^H YL|| + ||YR^H YR|| + 2||YL|| ||YR|| = 4 ||X||^2, times 2 (t1 and t2) = 8 ||X||^2.
+    C_contour = 8.0 * (X_norm**2) * (Gamma / (2.0 * math.sqrt(math.pi))) * math.exp(alpha**2) * c_psi * (2.0 * W_max / (alpha**2))
+    C_rem = (Gamma * (M_tilde**2) / (2.0 * math.sqrt(math.pi)))**2 / ((0.75 * alpha)**2 * (0.25 * alpha))
+    C_eps = C_contour + C_rem
+    Lam_0 = max(Lam_1, Lam_2, Lam_3, M_II_cert * C_eps)
+    beta_0 = tau0 / Lam_0
+    assert Lam_3 > 5000.0 and M_II_cert * (C_eps / (1.01 * Lam_0)) < 1.0
+    # Verify C_contour bound holds at z=0 (where W_max_0 = L_S_norm) across all tested Lambdas
+    C_contour_0 = 8.0 * (X_norm**2) * (Gamma / (2.0 * math.sqrt(math.pi))) * math.exp(alpha**2) * c_psi * (2.0 * L_S_norm / (alpha**2))
+    for Lam, err_v in zip(Lams, errs):
+        if Lam > (2.0 / alpha) * L_S_norm:
+            assert err_v <= C_contour_0 / Lam + 1e-12
+    print(f"  [PASS] Explicit Regime II Rouche box R={R_box:.2f}, gamma*={gamma_star:.5f} (1/gamma*={inv_gamma_star:.2f})")
+    print(f"         Dense/eigenvalue-centered edge M_II_samp={M_II_samp:.4f} (n_top={n_top}), certified M_II_cert={M_II_cert:.4f}")
+    print(f"         Explicit asymptotic threshold constants: Lam_3={Lam_3:.1f}, C_contour={C_contour:.3e}, C_rem={C_rem:.3e}")
+    print(f"         Concrete Lam_0={Lam_0:.3e} (beta_0=tau0/Lam_0={beta_0:.3e}, beta_0*U={beta_0*2.5:.3e} << 1)")
 
 
 # =============================================================================
