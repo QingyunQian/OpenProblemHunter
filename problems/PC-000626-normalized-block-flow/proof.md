@@ -1,8 +1,13 @@
-# A compact critical domain, finite-order Banach linearizations and an instability test
+# Partial Result: A compact critical domain, finite-order Banach linearizations, and stability limitations of the normalized block flow (PC-626)
 
-Use the infinite-volume **measure** option in the question. Effective states are laws, with no requirement on their conditional specifications. Blocks sum the actual order parameter. The normalization is chosen by the state, so the map is nonlinear even on laws. Aggregation and self-similar fields are classical. The point here is the combination of a compact invariant critical domain, a compatible differentiable hierarchy without a closure approximation, and an instability certificate applying even at unknown non-Gaussian fixed laws.
+Use the infinite-volume **measure** option in the question. Effective states are laws, with no requirement on their conditional specifications. Blocks sum the actual order parameter and normalize by the block second moment, making the map nonlinear even on laws.
 
-## State space
+**Relation to classical probabilistic RG (scope note).** The normalized block-sum pushforward on infinite-volume laws, with self-similar fields as fixed points, is the classical probabilistic renormalization group (Jona-Lasinio, `cond-mat/0009219`, Section V and Eq. (34)), which was available before Simon posed BS8A in 1984. Being well defined as a pushforward of laws therefore does **not** by itself resolve BS8A, and this submission is a **partial result**, not a full solution. Relative to that classical framework, what is added here is:
+1. isolating an explicit spin-symmetric, GHS-derived sub-Gaussian compact invariant envelope $K$ containing the zero-field critical cubic Ising state;
+2. writing the compatible finite-order Banach-space differential hierarchy $DF_j$ on bounded moment arrays without closure approximation; and
+3. analyzing the common-mode instability on $K$—explicitly documenting that stability relative to $K$ **fails** to distinguish critical from trivial fixed laws—and passing to the $R$-invariant correlation-decaying subdomain $K_0 \subset K$ (and $K_{\ell^1} \subset K_0$), while stating clearly what remains open.
+
+## State space and compact envelope $K$
 
 Use stationary real fields on $\mathbb Z^d$ with $\mathbb E X_0^2=1$, entrywise nonnegative raw second moments and some two-sided exponential moment at one site. Include any bounded stationary ferromagnetic Ising state with these second moments. For example the zero-field periodic-limit states have nonnegative correlations by Griffiths' inequality at every temperature. In fact the same construction without entrywise positivity works on the forward domain where every iterated block sum has positive second moment. Finite-temperature Ising Gibbs measures in arbitrary phases have this property by finite energy.
 
@@ -23,16 +28,35 @@ $$F_j=Q(M)^{-j/2}A_j M_j,\qquad
 D F_j[H]=Q(M)^{-j/2}A_jH_j-\frac{j Q(H)}{2 Q(M)}F_j.$$
 This follows by scalar Taylor expansion with a quadratic remainder on bounded sets away from zero at every finite order. The extensions and derivatives commute with every order projection. Thus they define a smooth map in the sense of continuous iterated directional derivatives on the countable product of these Banach spaces. This stronger topology need not be compact. In the weaker coordinate topology the formulas still have continuous directional derivatives since each coordinate uses finitely many inputs. Neither claim assumes an open ball of realizable moment arrays.
 
-One can now ask ordinary Lyapunov stability relative to $K$ (for either topology), solve fixed equations at every order with realizability, or study Jacobian powers at any order. The equations lose no higher-order feedback. At a fixed point the iterate derivative is given by the same formula at size $b^k$ with denominator $q^k$. A spectrum on arbitrary signed arrays by itself need not diagnose physical stability.
+One can now compute Jacobian powers at any order. At a fixed point the iterate derivative is given by the same formula at size $b^k$ with denominator $q^k$. A spectrum on arbitrary signed arrays by itself need not diagnose physical stability.
 
-## A realizable expanding direction
+## Why stability relative to the full domain $K$ is insufficient
 
 Let $X$ be **any** fixed law in $K$ with $q<m^2$. Adjoin an independent standard normal $Z$ shared across all sites and define $X(t)=(X+\sqrt t Z)/\sqrt{1+t}$ for $t\ge0$. These laws are in $K$ by multiplying the bounds. Their moments are analytic at zero at each order in sup norm by the finite binomial expansion with odd Gaussian moments zero. Direct blocking gives
 $$R X(t)\ \stackrel{law}= X(m^2 t/q).$$
-The tangent is nonzero since at second order it is $1-M_2(i,j)$ and some within-block correlation is below one. It is a one-sided realizable eigenvector of all compatible derivatives with eigenvalue $m^2/q$. More strongly, initial $t=(q/m^2)^k$ tends to zero but lands at the same distinct law $X(1)$ after $k$ steps. This proves nonlinear instability even in the compact topology. Equality $q=m^2$ forces a spatially constant field by equality of all within-block correlations and translation invariance. Such fields are fixed, as is iid standard Gaussian with $q=m$.
+The tangent is nonzero since at second order it is $1-M_2(i,j)$ and some within-block correlation is below one. It is a one-sided realizable eigenvector of all compatible derivatives with eigenvalue $m^2/q > 1$. More strongly, initial $t=(q/m^2)^k$ tends to zero but lands at the same distinct law $X(1)$ after $k$ steps. Equality $q=m^2$ forces a spatially constant field by equality of all within-block correlations and translation invariance.
 
-This is instability in the stated measure domain. Common noise is a long-range perturbation. The test gives no claim of instability within a particular family of short-range Hamiltonians, identification of thermal exponents, or convergence of the cubic critical trajectory. The problem asks for a framework without that convergence theorem.
+**Limitation.** This instability holds for *every* nonconstant fixed law in $K$, including the **iid standard Gaussian law** ($q = m$, amplification factor $m^2/q = m = b^d > 1$), which is the expected attractor of the high-temperature Ising flow. Consequently, Lyapunov stability relative to the full compact domain $K$ **cannot** distinguish the critical fixed point from trivial high-temperature fixed laws or define a critical manifold. Common noise $Z$ is a long-range (zero-decay) perturbation.
+
+## Restricted correlation-decaying subdomain $K_0$ and high-temperature contraction on $K_{\ell^1}$
+
+To exclude the common-mode perturbation, define the correlation-decaying (mixing) subdomain
+$$K_0 := \Big\{\mu \in K : \lim_{|i|\to\infty} \mathbb{E}_\mu[X_0 X_i] = 0\Big\}.$$
+Four exact properties follow directly:
+
+1. **Excludes the common mode.** For every $X \in K$ and every $t > 0$, $\mathbb{E}[X_0(t) X_i(t)] = \frac{\mathbb{E}[X_0 X_i] + t}{1+t}$, so if $X \in K_0$ then $\lim_{|i|\to\infty} \mathbb{E}[X_0(t) X_i(t)] = \frac{t}{1+t} > 0$. Thus $X(t) \notin K_0$ for all $t > 0$, and the constant field ($q = m^2$) is likewise excluded.
+2. **Forward invariance $R(K_0) \subseteq K_0$.** Because $B = [0,b)^d \cap \mathbb{Z}^d$ is finite and $q \ge m > 0$,
+   $$M_2^{(RX)}(0, i) = \frac{1}{q}\sum_{u,v\in B} M_2^{(X)}(0, bi + v - u) \xrightarrow[|i|\to\infty]{} 0$$
+   whenever $M_2^{(X)}(0, r) \to 0$ as $|r|\to\infty$.
+3. **Contains the zero-field critical cubic Ising state.** For nearest-neighbor ferromagnetic Ising models in $d \ge 2$, the spontaneous magnetization vanishes at $T_c$ (Onsager/Yang in $d=2$; Aizenman–Duminil-Copin–Sidoravicius 2015 in $d=3$; Aizenman–Fernández 1986 in $d\ge 4$), so by translation invariance and clustering of the unique zero-field critical Gibbs state, $\lim_{|i|\to\infty} \langle\sigma_0\sigma_i\rangle_{T_c} = 0$. Since the critical state lies in $K$, it belongs to $K_0$.
+4. **Contraction at the iid Gaussian fixed point inside $K_{\ell^1} \subset K_0$.** On the $R$-invariant summable-correlation subdomain $K_{\ell^1} := \{\mu \in K : \sum_{i\in\mathbb{Z}^d} M_2(0, i) < \infty\}$ (which contains high-temperature Ising states and the iid Gaussian law), consider a realizable centered Gaussian perturbation with nearest-neighbor covariance $M_2(0, \pm e_\alpha) = \epsilon$ ($0 \le \epsilon < \frac{1}{2d}$) and $M_2(0, r) = 0$ for $\|r\|_1 \ge 2$. Within a block $B = [0,b)^d$ there are $2d b^{d-1}(b-1)$ ordered adjacent pairs, while between adjacent blocks $B$ and $B + b e_\alpha$ there are $b^{d-1}$ ordered adjacent pairs (and zero for all other distinct blocks). Hence $M_2^{(RX)}(0, r) = 0$ for $\|r\|_1 \ge 2$ and
+   $$M_2^{(RX)}(0, \pm e_\alpha) = \frac{b^{d-1}\epsilon}{b^d + 2d b^{d-1}(b-1)\epsilon}, \qquad \left.\frac{d}{d\epsilon} M_2^{(RX)}(0, \pm e_\alpha)\right|_{\epsilon=0} = \frac{1}{b} < 1,$$
+   strictly contracting in every dimension $d \ge 1$ (in contrast to expansion by $m = b^d$ on the excluded common mode).
+
+**Open limitation.** Unlike $K$, the restricted subdomain $K_0$ is **not** weakly closed/compact (the constant field $q = m^2$ lies in its weak closure, and slowly decaying perturbations inside $K_0$ can still produce arbitrarily long transient amplification in the weak topology). Establishing nontrivial Lyapunov stability / a critical manifold distinguishing the cubic critical fixed point from the iid Gaussian attractor inside $K_0$ (or a suitable compactified/weighted Banach topology on $K_0$) is **not achieved here and remains open**.
 
 ## Finite regression
 
-The script checks the derivative on the white-noise to common-noise arc, including coincident indices, and the exact scale composition at two block sizes.
+`check.py` verifies with exact `fractions.Fraction` arithmetic:
+1. the derivative and two-scale composition on the white-noise to common-mode arc ($d = 1, 2, 3$, $b = 2$), including coincident indices; and
+2. the nearest-neighbor contraction map inside $K_{\ell^1} \subset K_0$ for $b \in \{2, 3\}$ and $d \in \{1, 2, 3\}$, verifying exact linearized contraction factor $1/b < 1$ at the iid Gaussian fixed point versus common-mode expansion factor $b^d > 1$.

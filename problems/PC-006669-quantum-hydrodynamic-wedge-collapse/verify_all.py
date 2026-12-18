@@ -576,18 +576,20 @@ def run_module_1():
 
 def run_module_2():
     print("\n" + "=" * 78)
-    print("MODULE 2: Microscopic Unitary Lattice Hamiltonian (Exact Normal Modes)")
+    print("MODULE 2: Strictly Local Current-Coupled Gaussian Lattice (Exact Normal Modes)")
     print("=" * 78)
-    # Discrete 1D interacting Luttinger chain of L sites (spacing dx = 1) with
-    # H_sys = sum_j [ (1/2) (pi_j)^2 + (v^2 / 2) (phi_{j+1} - phi_j)^2 ]  (choosing chi = 1/v^2, or rescaled so chi = 1, v = 1)
-    # Density n_j = -(phi_{j+1} - phi_j)/dx, current J_j = pi_j => d_t n_j + (J_{j+1}-J_j)/dx = 0 EXACTLY!
-    # Coupled at each site j to M_B local harmonic bath modes X_{j,m} with Drude-Lorentz Ohmic spectrum
-    # J_B(nu) = eta * nu * wc^2 / (nu^2 + wc^2), where eta = 4 lam = 1 / tau_J.
-    # Caldeira-Leggett counterterm: (1/2) (sum_m c_m^2 / w_m^2) phi_j^2.
-    # For each lattice momentum k, dynamical matrix M(k) of size (1 + M_B) x (1 + M_B):
+    # Strictly local, compactification-invariant minimal current-coupled lattice Hamiltonian:
+    # H_local = sum_j [ (v^2 / 2) ((phi_{j+1} - phi_j)/dx)^2
+    #                 + (1/2) (pi_j - sum_m g_m X_{j,m})^2
+    #                 + sum_m (1/2) (P_{j,m}^2 + w_m^2 X_{j,m}^2) ]
+    # Bare phi_j never appears without the lattice difference n_j = -(phi_{j+1} - phi_j)/dx!
+    # Physical current J_phys,j = pi_j - sum_m g_m X_{j,m} = d_t phi_j obeys exact continuity
+    # d_t n_j + (J_{j+1} - J_j)/dx = 0.
+    # For any finite discrete bath, H_local is canonically equivalent via dual oscillator basis
+    # (c_m = w_m * g_m, where g_m = sqrt(eta * wc / M_B)) to the normal-mode dynamical matrix M(k):
     #   M_{00}(k) = Omega_0(k)^2 + sum_m c_m^2 / w_m^2,  Omega_0(k) = (2 v / dx) |sin(k dx / 2)|
-    #   M_{0,m} = M_{m,0} = c_m
-    #   M_{m,m} = w_m^2
+    #   M_{0,m} = M_{m,0} = c_m,  M_{m,m} = w_m^2.
+    # We verify this exact canonical equivalence directly via symplectic matrix J @ H_local(k) below (Module 2b).
     # Exact canonical unitary correlators of n_j(t):
     #   |n_k|^2 = (4 / dx^2) sin^2(k dx / 2) * |phi_k|^2 = (Omega_0(k)^2 / v^2) |phi_k|^2.
     # With chi = 1, v = 1:
@@ -619,6 +621,53 @@ def run_module_2():
     print(f"[2a] Discrete unitary bath self-energy check: num={sig_num:.6f}, exact={sig_ex:.6f}, "
           f"rel_err={abs(sig_num - sig_ex)/abs(sig_ex):.2e}")
     assert abs(sig_num - sig_ex) / abs(sig_ex) < 1e-3
+
+    # [2b] Direct symplectic check of strictly local current-coupled H_local(k) vs dual M(k)
+    M_chk = 40
+    idx_chk = np.arange(M_chk)
+    w_chk_arr = wc * np.tan((idx_chk + 0.5) * (0.5 * math.pi / M_chk))
+    g_chk = np.full(M_chk, math.sqrt(eta * wc / M_chk))
+    c_chk = w_chk_arr * g_chk
+    N_chk = 1 + M_chk
+    J_sym = np.zeros((2 * N_chk, 2 * N_chk))
+    J_sym[:N_chk, N_chk:] = np.eye(N_chk)
+    J_sym[N_chk:, :N_chk] = -np.eye(N_chk)
+    max_w_diff = 0.0
+    max_r_diff = 0.0
+    t_sym = 2.5
+    for k_rep in (0.5, 1.7, 3.0):
+        om0_sq_c = ((2.0 * v / dx) * math.sin(0.5 * k_rep * dx)) ** 2
+        M_dual = np.zeros((N_chk, N_chk))
+        M_dual[0, 0] = om0_sq_c + np.sum(g_chk ** 2)
+        M_dual[0, 1:] = c_chk
+        M_dual[1:, 0] = c_chk
+        M_dual[np.arange(1, N_chk), np.arange(1, N_chk)] = w_chk_arr ** 2
+        ev_d, vec_d = linalg.eigh(M_dual)
+        wa_d = np.sqrt(ev_d)
+
+        H_loc = np.zeros((2 * N_chk, 2 * N_chk))
+        H_loc[0, 0] = om0_sq_c
+        H_loc[N_chk, N_chk] = 1.0
+        H_loc[N_chk, 1:N_chk] = -g_chk
+        H_loc[1:N_chk, N_chk] = -g_chk
+        H_loc[1:N_chk, 1:N_chk] = np.outer(g_chk, g_chk) + np.diag(w_chk_arr ** 2)
+        H_loc[N_chk + 1:, N_chk + 1:] = np.eye(M_chk)
+
+        JH = J_sym @ H_loc
+        # Exact operator continuity: d_t phi = Pi - sum_m g_m X_m = J_phys
+        expected_row0 = np.concatenate([[0.0], -g_chk, [1.0], np.zeros(M_chk)])
+        assert np.allclose(JH[0, :], expected_row0, atol=1e-14), "Continuity check failed!"
+        ev_l = linalg.eigvals(JH)
+        wa_l = np.sort(np.imag(ev_l[np.imag(ev_l) > 0]))
+        max_w_diff = max(max_w_diff, float(np.max(np.abs(wa_l - wa_d))))
+
+        Phi_t = linalg.expm(t_sym * JH)
+        r_loc = float(om0_sq_c * Phi_t[0, N_chk])
+        r_dual = float(om0_sq_c * np.sum((vec_d[0, :] ** 2) * np.sin(wa_d * t_sym) / wa_d))
+        max_r_diff = max(max_r_diff, abs(r_loc - r_dual))
+    print(f"[2b] Direct symplectic H_local vs dual M(k) (M_B={M_chk}, k in {{0.5,1.7,3.0}}): "
+          f"max|dw|={max_w_diff:.2e}, max|dR_k(t={t_sym})|={max_r_diff:.2e}")
+    assert max_w_diff < 1e-8 and max_r_diff < 1e-9
 
     t0 = 15.0  # Omega * t0 = 1.5, lam * t0 = 7.5; clean continuum hydro & spacelike signal!
     a_list = [0.10, 0.20, 0.35, 0.48, 0.65, 0.85, 1.15]
