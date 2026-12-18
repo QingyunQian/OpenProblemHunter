@@ -1,0 +1,2 @@
+both erasure identities and all 64 Bell effect entries verified
+port visibility conversion checked
