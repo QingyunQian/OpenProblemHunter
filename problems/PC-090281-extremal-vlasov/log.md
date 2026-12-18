@@ -1,0 +1,9 @@
+# Checkpoints for the charged construction
+
+The following checks accompany the [proof](proof.md).
+
+1. **Force and lapse.** With $w$ as in the proof, the Vlasov field applied to $e^\mu{\cal E}$ gives $w e^\mu q_0 Q/(ur^2)$. Subtracting the electrostatic term cancels it. If time is normalized by adding a constant to $\mu$, the corresponding exponential rescales both terms of $E$ and its cutoff consistently.
+2. **Dimensions of the sources.** The width of radial momentum is proportional to $\sqrt\epsilon$ and the width of angular momentum squared to $\epsilon$. The amplitude $\epsilon^{-5/2}$ gives a density of order $\epsilon^{-1}$. The extra factor $w^2$ in the radial pressure removes that singularity. Dropping the proper-volume factor $1/u$ in Gauss's law would change the charge identity.
+3. **Boundary sign.** At $u=V$ use $\delta=2\sigma V/(1-V)$. Then $\delta(1-V^2)/(2V^2)=\sigma(1+V)/V$, giving a strictly negative return derivative at every fixed $b>q_0$. As a separate check, differentiating the right side of (5) gives $2(\sigma+\delta)-2(2\sigma+\delta)u$, which agrees with (4) after substitution.
+4. **Exterior check.** For the first limit the surface ratios satisfy $Q/R\to e(1-V)$, $M/R\to(1+e^2(1-V)^2-V^2)/2$. Their limiting difference $(M-Q)/R$ equals $[(1-e(1-V))^2-V^2]/2>0$ for $e<1$. A subextremal exterior can have a formal outer root below the stellar surface. Positivity must also be checked inside the matter, which follows from the fixed-$b$ comparison with $V>0$. The surface ratio $Q/M$ only approaches one in the second limit.
+5. **Support.** A nonzero energy ansatz on all components extending to infinity would require a separate confinement argument. The open forbidden interval permits an exact smooth continuation by zero, because no occupied characteristic reaches the other component.
