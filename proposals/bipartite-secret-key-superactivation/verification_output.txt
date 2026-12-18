@@ -1,0 +1,43 @@
+=== Calibration 1: Pauwels-Gisin-Renner (2026) bound-information source p_* ===
+  p_*: I(A;B) = 0.008923940162, I(A;B|E) = 0.050906224448, I(A;B \downarrow E) ~= 0.000966968364 bits
+  p_* analytical Pinsker floor = 6.18439232e-05 bits; E->J LP feasible = False
+  p_* less-noisy min [I(U;E)-I(U;J)] = +0.000e+00 (>= 0); UI marginal-sim err = 0.00e+00
+  Family member (t=1/4, delta=0.100, eps=0.30): I(A;B \downarrow E) ~= 0.003690543 bits
+  PASS: PGR26 bound-information source, less-noisy zero-key proof, and intrinsic gap verified.
+
+=== Calibration 2: Closure of C_ln under p x q and exhaustive subset GGK checks ===
+  p_* x p_(1/4,0.30) less-noisy min [I(U;EE')-I(U;JJ')] = +0.000e+00 (>= 0)
+  Exhaustive GGK margin: 1-copy p_*=-8.333333e-02, 2-copy p_*=-6.950380e-03, p_* x p_fam=-9.744950e-03
+  PASS: C_ln tensor-product closure and negative GGK margins verified.
+
+=== Calibration 3: Prettico-Acin (2013), PGR26 Horodecki & Renner-Wolf analyses ===
+  PA13 Q* crossover p_c = 0.513631178 (p=0.50: 0.6818>0.6685; p=0.55: 0.6622<0.6980)
+  GW Ex.3 alpha=4 2-copy coset: 441*LHS=48.000000 > 441*RHS=46.475800 (positive K_cl)
+  GW Ex.3 recurrence (alpha=18/5, m=5, r=3, c=1): margin ratio B^2/(PQ) = 1.086392 > 1
+  Correia 2026 ternary C_ln witness: min [I(U;E)-I(U;J)] = +1.888e-05, UI dual >= 8.042529439e-07 > 8.0e-7
+  PASS: Prettico-Acin thresholds, Horodecki coset filters, POVM family, RW transition, and Correia 2026 verified.
+
+=== Calibration 4: Acin-Cirac-Masanes (2004) multipartite activation contrast ===
+  ACM04 P_1: I(AB;C \downarrow E) = 0; P_mix 1-copy GGK margins (A:BC, B:AC, C:AB) = (0.0556, 0.0556, 0.0556)
+  PASS: Multipartite bipartition-cut mechanism verified.
+
+=== Calibration 5: Candidate validator positive & negative controls ===
+Checking candidate PC1_GW_alpha4_2copy [mode=ggk_source]:
+  GGK (n=2): LHS=0.108843537, RHS=0.105387302, margin=+3.456235477e-03
+  VERDICT: VALID GGK POSITIVE-RATE CERTIFICATE (K_cl > 0).
+Checking candidate NC1_negative_pmf [mode=ggk_source]:
+  REJECT: p_abe: contains negative entry -1.000e-01
+Checking candidate NC2_zero_intrinsic_factor [mode=superactivation_pair]:
+  Factor intrinsic estimates: I_downarrow(p) <= 0.000974537, I_downarrow(q) <= 0.000000000
+  REJECT: at least one factor has vanishing intrinsic information (LOPC-preparable, cannot activate).
+Checking candidate NC3_both_in_Cln [mode=superactivation_pair]:
+  Factor intrinsic estimates: I_downarrow(p) <= 0.000974537, I_downarrow(q) <= 0.003691106
+  p: verified C_ln zero-key certificate (min I(U;E)-I(U;J)=+0.000e+00)
+  q: verified C_ln zero-key certificate (min I(U;E)-I(U;J)=+0.000e+00)
+  REJECT: both p and q lie in C_ln; by less-noisy tensorization, K_cl(p x q) = 0.
+Checking candidate NC4_identical_factors [mode=superactivation_pair]:
+  REJECT: p and q are identical; K_cl(p^{x2}) = 2 K_cl(p) = 0 by block regrouping.
+Checking candidate NC5_overlapping_subsets [mode=ggk_source]:
+  REJECT: GGK sets A1 and A2 must be disjoint
+
+ALL CALIBRATIONS AND CONTROLS PASSED in 1.351s.

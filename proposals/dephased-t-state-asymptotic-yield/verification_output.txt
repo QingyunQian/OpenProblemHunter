@@ -1,0 +1,12 @@
+==============================================================================
+QIQCOP op_ae968c5086f34fea Verification Suite (Dephased T-State Yield D_T(rho_p))
+==============================================================================
+[PASS] Test 1: Dephased-T geometry verified; exact octahedron threshold p_* = 0.1464466094 (convex certificate inside, hyperplane witness outside)
+[PASS] Test 2: RTT24 KKT optimality verified; D(tau)=0.2284466968, U_RTT(0.01)=0.7576586985 < U_Lambda+(0.01)=0.9365297468; alpha<1 continuity counterexample verified
+[PASS] Test 3: Steane 128x128 exact (p=0.145 -> 0.144429 < 0.145; p=0.15 -> 0.151465 > 0.15); 15-to-1 eps_0=0.14148029; WHIY25 GS i=3 k/n>=0.04237, C=70, R_unopt~2.02e-05
+[PASS] Test 4: Checker positive controls (15-to-1 RM, 14-to-2 BH, 2->1 T-twirl CPTP, rate_claim) and 5 negative controls passed
+------------------------------------------------------------------------------
+Summary at p = 0.01: 0 < D_T(rho_0.01) <= 0.7576586985 (RTT24 converse); U_Lambda+ = 0.9365297468
+Octahedron threshold: p_* = 0.1464466094; D(tau) = 0.2284466968 bits
+ALL CHECKS PASSED in 0.1427s
+==============================================================================

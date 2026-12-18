@@ -1,0 +1,14 @@
+==============================================================================
+QIQCOP op_4ada32907dfeb9b5 Verification Suite (Dephased Bell Triangle -> GHZ)
+==============================================================================
+[PASS] Test 1: sigma_p & tau_p spectra, I_4/4 marginals, Z-duality, PPT E_N=log2(2-2p), and p=0, 1/2 limits verified
+[PASS] Test 2: BDSW96 = Rains Thm 6.2 = D(sigma_p||sigma_sep) = d(p); Rains LP at p=0.1: F(1,2)=0.9000, F(2,2)=0.9000, F(2,3)=0.8400, F(2,4)=0.8100
+[PASS] Test 3: 2-edge->GHZ fusion circuit exact; at p=0.1: spanning-tree 3/2*d(p)=0.796507 > fuse-first 0.479884, ZZ-proj 0.198371, combing 0.296507, comp-basis omniscience 0.093013
+[PASS] Test 4: E_C=E_F=c(p) & Rohrlich profile verified; crossover p_* = 0.0915232491 (at p=0.05: 1.5*c=1.287354 < 2*d=1.427206; at p=0.10: 2*d=1.062009 < 1.5*c=1.082892)
+[PASS] Test 5: Candidate-checker controls passed (6-pt rate_table valid; 1-copy ZZ protocol F=0.756000, ||.||_1=0.488000; 5 negative controls rejected)
+------------------------------------------------------------------------------
+Benchmark p=0.05: 3/2*d(p) = 1.0704045643 <= R_tri(0.05) <= min(2*d, 3/2*c) = 1.2873538130 (2*d = 1.4272060858)
+Benchmark p=0.10: 3/2*d(p) = 0.7965066096 <= R_tri(0.10) <= min(2*d, 3/2*c) = 1.0620088128 (3/2*c = 1.0828921423)
+Crossover p_* where (3/2)*c(p_*) = 2*d(p_*): 0.0915232491
+ALL CHECKS PASSED in 0.2190s
+==============================================================================

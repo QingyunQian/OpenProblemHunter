@@ -1,0 +1,13 @@
+==============================================================================
+QIQCOP op_fcdb7b87c7c5a06d Verification Suite (GHZ_3 -> W_3 LOCC Distillation)
+==============================================================================
+[PASS] Test 1: Marginals & baselines verified: S(rho_A^W)=0.9182958341, E_R(rho_BC^W)=0.2516291674, GHZ->Bell exact, combing=0.544487, BBPS96_cut=1.088974
+[PASS] Test 2: D_R(W_3) = 1.5849625007 (= log2(3); GM basis H=2.058814, SU(2)^3 min=1.58496250); R_YJ15 = 0.6309297536; exact 2->1 LOCC F=1.0000000000
+[PASS] Test 3: E_R^inf(W_3) = G(W_3) = 1.1699250014 (= log2(9/4)), 2-copy Lambda^2=0.19753086; R_GHZ->W <= 0.8547556457
+[PASS] Test 4: Det(GHZ)=0.2500, Det(W)=0.0; SLOCC=1 (BV24 r=0.415037); GWQ26 cost<=1.46834359 -> R>=0.6810395090
+[PASS] Test 5: Candidate-checker controls passed (2->1 F=1.0000; 1->1 LU F=0.0; n=2 H^2 YJ rate=0.452997; 4 negative controls rejected)
+------------------------------------------------------------------------------
+Published bounds: 0.6309297536 (YJ15) <= R_{GHZ->W} <= 0.8547556457 (ZCH10/YJ15)
+Baselines & Dec 2026: combing=0.5444868434, GWQ26=0.6810395090, SLOCC=1.0000000000 (BV24 r=0.415037)
+ALL CHECKS PASSED in 0.2891s
+==============================================================================

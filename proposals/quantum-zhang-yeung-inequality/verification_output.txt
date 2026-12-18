@@ -1,0 +1,13 @@
+==============================================================================
+QIQCOP op_42d3766b44e3a89b Verification Suite (Quantum Zhang-Yeung Inequality)
+==============================================================================
+[PASS] Test 1: Algebraic & pure/trivial identities exact (max diff 7.11e-15)
+[PASS] Test 2: Classical(min=0.0204, tight=0.0e+00), Stabilizer(min_ZY=1.0e+00, min_Ing=4.4e-16), Haar(min=0.7081, pure_id_err=3.55e-15), Gaussian(min=0.3380) all >= 0
+[PASS] Test 3: Ingleton-violating classical(Ing=-0.1226, ZY=0.2549) & NPT-entangled(min_PT=-0.005, Ing=-0.0850, min_ZY=0.3299); 5-party Sun Z_E=-2.8791e-04 nats & Fanizza Z_Q(1e-5)=-7.511e-12 nats (<0) while 4-party marginals >= 0
+[PASS] Test 4: Sigma_4 LP min=-5.00 (<0), Sigma_4^pure min=0.00e+00; BCWW Fam7(min_slack=0.0, min_ZY=-2.0 at (2, 3, 0, 1)) & Fam8(min_slack=0.0, min_ZY=-2.0 at (2, 3, 0, 1))
+[PASS] Test 5: 2 positive controls passed (entangled Ing=-0.0850, ZY=0.3299; 5-party pure GHZ4 ZY=0.0e+00); 3 invalid payloads rejected; BCWW Fam7 entropy_vector flagged (min_ZY=-2.0)
+------------------------------------------------------------------------------
+Open target: Does min_perm Delta_ZY(rho_ABCD) >= 0 for every finite-dim rho_ABCD?
+Status: OPEN (holds for pure/classical/stabilizer/Gaussian; Sigma_4 allows -2.0)
+ALL CHECKS PASSED in 0.3242s
+==============================================================================

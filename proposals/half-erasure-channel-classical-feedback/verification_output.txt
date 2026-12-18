@@ -1,0 +1,6 @@
+[PASS] Check 1: E_{1/2} Kraus CPTP, Stinespring dilation, self-complementarity E_{1/2}^c = E_{1/2}, and Choi spectrum.
+[PASS] Check 2: 2-symmetric extension & antidegradability at p=1/2 force Q(E_{1/2})=0; I_c=0 and max I_r=-0.5.
+[PASS] Check 3: Q_<->(E_{1/2}) = E_R(tau_{1/2}) = 0.5, transposition bound = 0.58496250; hierarchy 0 < 1/6 < 1/4 <= Q_<- <= 1/3 < 1/2 < log2(3/2) verified.
+[PASS] Check 4: LLS09 Subprotocols 1 & 2 exact statevector circuits (fidelity 1.0 to 1e-13), rate crossover at p=1/2 (1/4), and converse martingale (1/3).
+[PASS] Check 5: Candidate validator positive (2) and negative (5) controls verified.
+ALL CHECKS PASSED in 0.0695 s.

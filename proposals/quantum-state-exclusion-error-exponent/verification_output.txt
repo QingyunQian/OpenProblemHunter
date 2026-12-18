@@ -1,0 +1,11 @@
+==============================================================================
+QIQCOP op_62429171778f2136 Verification Suite (Quantum State Exclusion Exponent)
+==============================================================================
+[PASS] Test 1 (m=2): Noncommuting xi=0.23982268 < C^flat=0.24136019 < -ln(kappa) in [0.941289, 0.943747]; commuting control |xi-C^flat|<1e-10
+[PASS] Test 2 (Commuting): MNW24 Ex.8 exact 3^(-(n+1)) (xi_cl=1.098612); full-rank qutrit pw=0.373981 < xi_cl=C^flat=0.680962 < -ln(kappa)=2.813407 (n=24 rate=0.856731)
+[PASS] Test 3 (Pure vs Full-Rank): Pure a=b=c=3/4 errs(n=1..4)=[0.14088, 0.05556, 0.01889, 0.0032], |P_err^(5)|=9.46e-17 -> E=inf; full-rank lam_min=0.025 bounds E<=2.9957
+[PASS] Test 4: Noisy trine (eps=0.05) pw=0.725283 < 1-copy-POVM=0.739472 <= E_excl <= C^flat=1.163951 < -ln(kappa)=2.995731 (n=5 rate=1.75870); qutrit gap=[0.21468, 0.23513]; tet gap=[0.47172, 0.83037]
+[PASS] Test 5: Positive controls (finite_exclusion err=dual=0.016667, measurement_lb=0.739472 > pw=0.725283) and 4 negative controls passed
+------------------------------------------------------------------------------
+ALL CHECKS PASSED in 1.2894s
+==============================================================================
