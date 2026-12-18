@@ -1,0 +1,1 @@
+L=4..12: all even filling graphs connected, all one-body averages obey bound
