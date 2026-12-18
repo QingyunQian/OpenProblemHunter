@@ -1,0 +1,4 @@
+{"command":"from q21 import *; n=14693; d=json.load(open('s21.json'));print(p[n]['title']);print('Official solution issues', [k for k,i in d['solutions'].items() if i['problem'].lstrip('PC-0')==str(n)])","output":"Generally covariant continuous spontaneous localization that preserves Hadamard states\nOfficial solution issues []\n"}
+{"command":"gh api -X GET search/issues -f q='repo:OpenRSI-Foundation/physics-commons in:title,body,comments \"PC-14693\" OR \"PC-014693\" OR \"preserves Hadamard\"' -F per_page=100 --jq '[.total_count,.incomplete_results],(.items[]|[.number,.title[:82]])'","output":"[0,false]\n"}
+{"host":"A","command":"date -u && python3 -O check.py","output":"Fri Dec 18 14:00:27 UTC 2026\n20 exact posterior composition and coherence exponent checks\n"}
+{"host":"B","command":"date -u && python3 -O check.py","output":"Fri Dec 18 14:00:27 UTC 2026\n20 exact posterior composition and coherence exponent checks\n"}

@@ -1,0 +1,1 @@
+20 exact posterior composition and coherence exponent checks
