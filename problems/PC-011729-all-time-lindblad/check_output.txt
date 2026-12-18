@@ -1,0 +1,1 @@
+100 diffusion scalings, centered coefficients through fifth order and contraction margin 1/2
