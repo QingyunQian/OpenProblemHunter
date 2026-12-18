@@ -1,0 +1,42 @@
+============================================================================
+PC-90228 Verification Suite (Zero-Network Standalone Replay)
+============================================================================
+[TEST 1] Theorem 1: Block-PVM-complement channels (L_S = L_S^(u) = Q = P)
+  Delta_p (p=0.10): Q=0.531004, max(I(M;B)-I(M;X))=0.453306, max_n2/2=0.136251 <= Q [OK]
+  Delta_p (p=0.25): Q=0.188722, max(I(M;B)-I(M;X))=0.150462, max_n2/2=0.048645 <= Q [OK]
+  Delta_p (p=0.40): Q=0.029049, max(I(M;B)-I(M;X))=0.026800, max_n2/2=0.009024 <= Q [OK]
+  Winter MUB Hadamard (d=2): L_S = Q = 1.000000, L_W = 1.500000, max_sample=0.636580 <= 1 [OK]
+  Winter MUB Hadamard (d=3): L_S = Q = 1.000000, L_W = 1.792481, max_sample=0.431193 <= 1 [OK]
+  Winter MUB Hadamard (d=4): L_S = Q = 1.000000, L_W = 2.000000, max_sample=0.481985 <= 1 [OK]
+  Block-PVM channel (d1=2,d2=1, mixed rho_x^E): Q=1.493778, max f_1=1.493764, max f_2/2=1.489779 <= Q [OK]
+  Negative control A_{1/2}(|+>): D(A(|+>)||Delta(A(|+>))) = 0.456699 > 0 = Q(A_{1/2}) [OK]
+[TEST 2] Theorem 2: Explicit IC-POVM, pure product-state no-go & Lupo-Lloyd key bound
+  IC-POVM d=2 (L=6): min ||M(Delta)||_1/||Delta||_2 = 0.487656 >= 1/3 = 0.333333 [OK]
+  IC-POVM d=3 (L=15): min ||M(Delta)||_1/||Delta||_2 = 0.470681 >= 1/5 = 0.200000 [OK]
+  IC-POVM d=4 (L=28): min ||M(Delta)||_1/||Delta||_2 = 0.520320 >= 1/7 = 0.142857 [OK]
+  IC-POVM d=5 (L=45): min ||M(Delta)||_1/||Delta||_2 = 0.549690 >= 1/9 = 0.111111 [OK]
+  Single-copy bounds d=2: min(I(X;Y)-c*(1-Tr(sig^2)))=2.646225e-03, min(phi_d-S)=1.127226e-02 [OK]
+  Single-copy bounds d=3: min(I(X;Y)-c*(1-Tr(sig^2)))=3.819965e-03, min(phi_d-S)=2.392595e-02 [OK]
+  Single-copy bounds d=4: min(I(X;Y)-c*(1-Tr(sig^2)))=1.454870e-03, min(phi_d-S)=1.513238e-02 [OK]
+  Multi-copy coupled-state verification (d=2, n=2, 15 ensembles): ALL PASS [OK]
+  Multi-copy coupled-state verification (d=2, n=3, 15 ensembles): ALL PASS [OK]
+  Lupo-Lloyd key-rate lower bound (d=2, R=0.500): r_K >= 8.591944e-03 bits/use [OK]
+  Lupo-Lloyd key-rate lower bound (d=4, R=1.000): r_K >= 2.775522e-03 bits/use [OK]
+  Lupo-Lloyd key-rate lower bound (d=8, R=1.500): r_K >= 7.913736e-04 bits/use [OK]
+  Negative control (Bell basis): I(X; Y1) = 0.00e+00 while S(A1) = 1.0 (entanglement breaks single-site purity) [OK]
+[TEST 3] Theorem 3: Universal cloner identity & failure of Guha et al. L_S^(u) on Q=0 channels
+  Universal cloner d=2: Choi min eig=-1.23e-17 >= 0, S_2 o C = D_{p=0.3333} [OK]
+  Universal cloner d=3: Choi min eig=-1.15e-16 >= 0, S_2 o C = D_{p=0.3750} [OK]
+  Universal cloner d=4: Choi min eig=-3.20e-16 >= 0, S_2 o C = D_{p=0.4000} [OK]
+  Universal cloner d=5: Choi min eig=-2.55e-16 >= 0, S_2 o C = D_{p=0.4167} [OK]
+  Explicit FHS witness for E_{1/2} (Q=0): eps=0.250, d_B=144, t=66052, log2(d_A)=40 => L_S^(u)(E_{1/2}) >= 1.1831 > 0 [OK]
+  Explicit FHS witness for D_{1/2} & S_2 (Q=0): log2(d_A)=44 => L_S^(u)(S_2) >= L_S^(u)(D_{d/(2(d+1))}) >= 1.1831 > 0 [OK]
+  Explicit FHS witness for E_{0.9} (Q=0): eps=0.050, d_B=3601, t=2392915, log2(d_A)=69 => L_S^(u)(E_{0.9}) >= 1.0446 > 0 [OK]
+  EB invariance test (Delta_{0.2} x Delta_comp): max(I(M;B1B2)-I(M;Y1Y2)) = 0.091369 <= Q(Delta_{0.2}) = 0.278072 [OK]
+[TEST 4] Theorem 4: Zero-loss Koashi-Imoto converse, support compression & anti-degradable coincidence
+  Zero-loss Koashi-Imoto test: |I(M;A)-I(M;B)|=8.88e-16, Petz exact, I(M;B)-I(M;J)=0.154513 <= log2(2)=1 [OK]
+  Support-rank compression witness (50 random trials): explicit annihilator achieves TV >= t/M [OK]
+  Two-copy operator inequality I x I - D x D <= (I-D) x I + I x (I-D) (150 trials): ALL PASS [OK]
+============================================================================
+ALL VERIFICATION CHECKS PASSED (EXIT 0)
+============================================================================
