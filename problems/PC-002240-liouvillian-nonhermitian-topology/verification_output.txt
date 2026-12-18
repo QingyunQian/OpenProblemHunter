@@ -1,0 +1,101 @@
+==============================================================================
+PC-002240 VERIFICATION SUITE
+==============================================================================
+[CHECK 1] Universal Lemma 1: Trace-norm contractivity of Ket-twisted L_s(theta)
+  s=0.00: max Re(lam)=-2.147372 <= -1.754462 | ||exp(0.4 L_s)||_1_sample=0.225160 <= 0.495700  [PASS]
+  s=0.35: max Re(lam)=-2.080676 <= -1.140400 | ||exp(0.4 L_s)||_1_sample=0.258248 <= 0.633712  [PASS]
+  s=0.70: max Re(lam)=-1.405035 <= -0.526339 | ||exp(0.4 L_s)||_1_sample=0.275505 <= 0.810150  [PASS]
+  s=1.00: max Re(lam)=-0.693291 <= -0.000000 | ||exp(0.4 L_s)||_1_sample=0.344271 <= 1.000000  [PASS]
+
+[CHECK 2] Universal Lemma 2: Quantized Riesz-projector Chern number at internal EP (Jordan block)
+  Internal 2x2 Jordan block: ||(M-lam)P||=0.8000, ||(M-lam)^2 P||=5.38e-33
+  Homotopy idempotency err=3.62e-16, P_orth err=3.59e-16
+  C_orth_FHS=-1.000000000000, C_direct(24x24)=-0.970281  [PASS]
+
+[CHECK 3] Exact Third-Quantized W_s vs Full 4^3=64 Many-Body Liouvillian L_s
+  s=0.0: max |eig(L_s^MB) - eig(W_s^recon)| (64 eigs) = 1.296e-13  [PASS]
+  s=0.3: max |eig(L_s^MB) - eig(W_s^recon)| (64 eigs) = 2.274e-13  [PASS]
+  s=0.7: max |eig(L_s^MB) - eig(W_s^recon)| (64 eigs) = 1.682e-13  [PASS]
+  s=1.0: max |eig(L_s^MB) - eig(W_s^recon)| (64 eigs) = 1.707e-13  [PASS]
+  T W_1 T^-1 check: ||(1,2)||=6.78e-16, (1,1) err=7.43e-16, (2,2) err=6.35e-16  [PASS]
+
+[CHECK 4] Theorems A1 & A2: Interacting 2D Harper-Hofstadter (phi=1/3, V=0.25) with non-triangular jumps
+  3x2 (Ns= 6, dim B_21= 90): ||J||_2=0.1800 <= 0.2546 | gap(0)=1.2679, gap(1)=1.2689, shift=0.0253, Kato=0.0950 < 1  [PASS]
+  3x3 (Ns= 9, dim B_21=324): ||J||_2=0.1800 <= 0.2546 | gap(0)=1.2679, gap(1)=1.2676, shift=0.0132, Kato=0.1141 < 1  [PASS]
+  3x4 (Ns=12, dim B_21=792): ||J||_2=0.1800 <= 0.2546 | gap(0)=0.9748, gap(1)=0.9750, shift=0.0177, Kato=0.0957 < 1  [PASS]
+  3x2 s=0.0: C(B_20)=+1.000000, C(B_21)=+2.000000 (expected +2), min_gap_T2=0.8402  [PASS]
+  3x2 s=0.5: C(B_20)=+1.000000, C(B_21)=+2.000000 (expected +2), min_gap_T2=0.8405  [PASS]
+  3x2 s=1.0: C(B_20)=+1.000000, C(B_21)=+2.000000 (expected +2), min_gap_T2=0.8412  [PASS]
+  3x3 s=0.0: C(B_20)=+2.000000, C(B_21)=+6.000000 (expected +6), min_gap_T2=1.1997  [PASS]
+  3x3 s=1.0: C(B_20)=+2.000000, C(B_21)=+6.000000 (expected +6), min_gap_T2=1.1986  [PASS]
+
+[CHECK 5] Theorem A3: 2D QWZ Chern insulator with non-triangular simultaneous loss & gain
+  Regime: Coherence-dominated (||D_s||_2 < Delta_H/2) (sup ||D_s||_2 = 0.5772)
+    s=0.0: min_gap=1.9994, C(P_s)=+2.000000 (expected +2.0)  [PASS]
+    s=0.5: min_gap=1.9981, C(P_s)=+2.000000 (expected +2.0)  [PASS]
+    s=1.0: min_gap=1.9944, C(P_s)=+2.000000 (expected +2.0)  [PASS]
+  Regime: Strong-dissipation imbalance (gl=6, gg=2 >> Delta_H) (sup ||D_s||_2 = 6.6787)
+    s=0.0: min_gap=1.9975, C(P_s)=+1.000000 (expected +1.0)  [PASS]
+    s=0.5: min_gap=1.9927, C(P_s)=+1.000000 (expected +1.0)  [PASS]
+    s=1.0: min_gap=1.9774, C(P_s)=+1.000000 (expected +1.0)  [PASS]
+  Universal condition number kappa(S_s) <= 1+sqrt(2): max_err=4.44e-16, max_kappa=2.414214  [PASS]
+
+[CHECK 6] Theorem A4 (Dark topological manifold + strong normal jumps) & B5(i) (Unital collapse)
+  [Theorem A4] gp=1.0, gd=10.0, s=0.00: Delta1=1.0000, max_Re(L_perp)=-10.783247 <= -0.5000, C(P_s)=+1.000000  [PASS]
+  [Theorem A4] gp=1.0, gd=10.0, s=0.50: Delta1=1.0000, max_Re(L_perp)=-10.783247 <= -0.5000, C(P_s)=+1.000000  [PASS]
+  [Theorem A4] gp=1.0, gd=10.0, s=0.99: Delta1=1.0000, max_Re(L_perp)=-1.242461 <= -0.5000, C(P_s)=+1.000000  [PASS]
+  [Theorem A4] gp=1.0, gd=10.0, s=1.00: Delta1=1.0000, max_Re(L_perp)=-1.000000 <= -0.5000, C(P_s)=+1.000000  [PASS]
+  [Mech B5(i)] gp=0.0, gd=2.0, s=0.00: max_Re(L_perp)=-2.074159
+  [Mech B5(i)] gp=0.0, gd=2.0, s=0.50: max_Re(L_perp)=-2.074159
+  [Mech B5(i)] gp=0.0, gd=2.0, s=0.99: max_Re(L_perp)=-0.048492
+  [Mech B5(i)] gp=0.0, gd=2.0, s=1.00: Delta1=-0.0000, max_Re(L_perp)=+2.56e-15 (EXACT UNITAL GAP CLOSURE)  [PASS]
+  [Theorem A4 mixed J_12!=0] d_Gam=26.5000, d1=2.0000, 3x3 block-triangular spectral bound verified  [PASS]
+
+[CHECK 7A] Mechanism B1: 2D Chern reversal C=+1 -> C=-1 at exact s_c = 1/sqrt(3)
+  10-jump local M_l(k) reconstruction error = 1.84e-15  [PASS]
+  s = 0.000000: min_gap = 0.500000, C(P_s) = +1.0000000000  [PASS]
+  s = 0.550000: min_gap = 0.096965, C(P_s) = +1.0000000000  [PASS]
+  s = s_c = 1/sqrt(3) = 0.577350: min_gap = 0.000e+00 (EXACT DIRAC GAP CLOSURE)  [PASS]
+  s = 0.600000: min_gap = 0.080535, C(P_s) = -1.0000000000  [PASS]
+  s = 1.000000: min_gap = 0.500000, C(P_s) = -1.0000000000  [PASS]
+  Interacting Hubbard U=0.00, s=0.0 (slowest N_K-N_B=+1 band): min_gap=0.5000, C=-1.000000  [PASS]
+  Interacting Hubbard U=0.00, s=1.0 (slowest N_K-N_B=+1 band): min_gap=0.5000, C=+1.000000  [PASS]
+  Interacting Hubbard U=0.25, s=0.0 (slowest N_K-N_B=+1 band): min_gap=0.5000, C=-1.000000  [PASS]
+  Interacting Hubbard U=0.25, s=1.0 (slowest N_K-N_B=+1 band): min_gap=0.5017, C=+1.000000  [PASS]
+
+[CHECK 7B] Mechanism B2: Line-gap transmutation via exact exceptional-ring phase [s_c1, s_c2]
+  Exact EP threshold s_c1 (d_perp=1): s_c = 0.6983484, |lam1 - lam2| = 5.43e-08  [PASS]
+  Exact EP threshold s_c2 (d_perp=sqrt(3/2)): s_c = 0.8330104, |lam1 - lam2| = 6.93e-08  [PASS]
+  s=0.00 (im-line gap=2.0000): C(P_s) = -1.0000000000  [PASS]
+  s=0.50 (im-line gap=1.4568): C(P_s) = -1.0000000000  [PASS]
+  s=0.75 (intermediate EP ring): exact EP at d_perp=1.08654, |lam1-lam2|=4.72e-08  [PASS]
+  s=1.00 (re-line gap=1.6898): C(P_s) = +0.0000000000  [PASS]
+
+[CHECK 8A] Mechanism B3: Jump-induced interacting Liouvillian skin effect (Quantum ASEP + Hubbard V)
+  Classical ASEP limit (t=0, N=1, L=12): |W(L_1^PBC)|=1.0000, max|Im(PBC)|=1.6000 -> max|Im(OBC)|=0.00e+00  [PASS]
+  Quantum ASEP L=10, N=1 (V=1.0, t=0.4): ||[I_inv, H_eff^PBC]||=0.00e+00 | s=0 H_eff <x>/L=0.5595 vs s=1 NESS <x>/L=0.9634  [PASS]
+    s=1 NESS density profile <n_j> = [0.000e+00 0.000e+00 1.000e-04 2.000e-04 9.000e-04 3.400e-03 1.330e-02
+ 5.210e-02 2.022e-01 7.279e-01]
+  Quantum ASEP L=6, N=2 (V=1.0, t=0.4): ||[I_inv, H_eff^PBC]||=0.00e+00 | s=0 H_eff <x>/L=0.5883 vs s=1 NESS <x>/L=0.8774  [PASS]
+    s=1 NESS density profile <n_j> = [0.0039 0.0152 0.0594 0.2262 0.7605 0.9348]
+
+[CHECK 8B] Mechanism B4: 1D skin reversal (s_c = sqrt(3/5)) & complete suppression (s_c = 1)
+  Reversal (s_c=sqrt(3/5)): analytical s_c = 0.774597
+    s=0.000000: PBC winding=+1.0000, OBC mean <x>/L=0.9874
+    s=0.774597: PBC winding=+0.0000, OBC mean <x>/L=0.5123
+    s=1.000000: PBC winding=-1.0000, OBC mean <x>/L=0.0664
+  Reversal (s_c=sqrt(3/5))  [PASS]
+  Suppression (s_c=1): analytical s_c = 1.000000
+    s=0.000000: PBC winding=+1.0000, OBC mean <x>/L=1.0000
+    s=0.500000: PBC winding=+1.0000, OBC mean <x>/L=0.9861
+    s=1.000000: PBC winding=+0.0000, OBC mean <x>/L=0.5156
+  Suppression (s_c=1)  [PASS]
+
+[CHECK 8C] Mechanism B5(ii): Extensive-volume O(gamma L) spectral flow breakdown
+  gamma=0.05, Delta=1.0, L= 4: Re(sigma(L_0))={-0.20} -> Re(sigma(L_1))=[-0.40, 0.00] (crosses O(1) gap Delta? False)
+  gamma=0.05, Delta=1.0, L=10: Re(sigma(L_0))={-0.50} -> Re(sigma(L_1))=[-1.00, 0.00] (crosses O(1) gap Delta? False)
+  gamma=0.05, Delta=1.0, L=25: Re(sigma(L_0))={-1.25} -> Re(sigma(L_1))=[-2.50, 0.00] (crosses O(1) gap Delta? True)
+  Extensive-volume O(gamma L) spectral flow verified  [PASS]
+==============================================================================
+ALL 8 VERIFICATION CHECKS PASSED (elapsed: 49.64s)
+==============================================================================
