@@ -1,0 +1,5 @@
+# PC-1193 · Research record (UTC, 18 December 2026)
+
+- 12:58–13:00. Checked the fixed-gap requirement, Challenge #2913, the modular temperature convention and stationary response references. Chose real finite-response switching in the standard four-dimensional leading-order detector model.
+- 13:01. Pull the proper-time modulation through the diamond reparametrization. Jensen gives a one-sided comparison. To make it uniform, combine curvature near the mean frequency with concentration in modular time. For long acceleration use a variational limit allowing the switch shape to vary with duration.
+- 13:02–13:05. Derived the relative comparison, extended by Sobolev density and used compactness for a matching asymptotic lower bound over varying profiles. The initial fixed integration cutoff failed the two-grid tolerance after rescaling. The final check grows the cutoff with inverse square root of the small duration parameter and passes the same tolerance on a remote CPU. Rechecked the card and #2913.
