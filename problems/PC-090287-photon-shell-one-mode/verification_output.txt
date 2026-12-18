@@ -9,14 +9,14 @@ SECTION 1: EXACT SYMBOLIC VERIFICATION OF ANALYTIC IDENTITIES (SYMPY)
 [PASS 1.3] Theorem 2 exact instability integrand: a^2 - 1 - 4*beta - beta^2 == -(2*beta + beta^2 + 8*pi*r^2*a^2*p0) < 0
 [PASS 1.4] Exact 3-line Master Identity tilde{eta}^2 coefficient: a^2 - 1 - beta - beta^2 + 3*gamma
 [PASS 1.5] Theorem 4b scaling pair (Z_1, W_1): Z_1'=A*W_1-8*pi*r^2*rho0, W_1'=-B*Z_1+8*pi*r*al*a^3*p0, and exact Wronskian cross-term
-[PASS 1.6] Theorem 4c thin-shell exact identities: beta = 2*a - 2, RQ_thin = -32/(729 M^2), g(a) = (a-1)(3-a)/(2a^2), L_thin Z_* = 0
+[PASS 1.6] Theorem 4c thin-shell exact identities: E'=-4pi^2 a^2 cB D^{k+1/2} E, beta=2a-2, RQ=-32/(729 M^2), W_*(1,3)=(1,-9), Jacobi gap >= 1+(1+th)/(9th)
 [PASS 1.7] Exact closed-form kinetic integrals & 2*A'(u)==B(u) for k=2, k=3, and rational plateau verified symbolically!
 
 ==============================================================================
 SECTION 2: RIGOROUS mpmath.iv INTERVAL-ARITHMETIC CERTIFICATES OF ind(H) = 1
            IN THE FULL INFINITE-DIMENSIONAL HILBERT SPACE
 ==============================================================================
-[CERTIFIED] E1: Wide near-lip k=2 polytrope (C = 3/40)  (216 steps, 3.23s)
+[CERTIFIED] E1: Wide near-lip k=2 polytrope (C = 3/40)  (216 steps, 3.15s)
    s1          in [0.56180317, 0.56240317]
    Gamma       in [0.827750237, 0.828152543]   (horizonless b_min >= 0.17184746)
    Z_c         in [2.2440684, 2.2491591],   u1/M^2 in [27.280037, 27.376587] > 27
@@ -26,7 +26,7 @@ SECTION 2: RIGOROUS mpmath.iv INTERVAL-ARITHMETIC CERTIFICATES OF ind(H) = 1
    Thm 2 bound :  lambda_0 <= RQ(psi_*) in [-0.05541436, -0.03546904]  (certified lambda_0 <= -0.03546904 < 0)
    VERDICT     :  ind(L) = 1  ==>  EXACTLY ONE UNSTABLE MODE ind(H) = 1 IN FULL INFINITE-DIMENSIONAL SPACE!
 
-[CERTIFIED] E2: Intermediate thick k=2 polytrope (C = 1/2)  (184 steps, 2.93s)
+[CERTIFIED] E2: Intermediate thick k=2 polytrope (C = 1/2)  (184 steps, 3.83s)
    s1          in [0.286467281, 0.286567281]
    Gamma       in [0.849118586, 0.849347595]   (horizonless b_min >= 0.15065241)
    Z_c         in [2.1464371, 2.1482137],   u1/M^2 in [33.125157, 33.169383] > 27
@@ -36,7 +36,7 @@ SECTION 2: RIGOROUS mpmath.iv INTERVAL-ARITHMETIC CERTIFICATES OF ind(H) = 1
    Thm 2 bound :  lambda_0 <= RQ(psi_*) in [-0.05297708, -0.03696996]  (certified lambda_0 <= -0.03696996 < 0)
    VERDICT     :  ind(L) = 1  ==>  EXACTLY ONE UNSTABLE MODE ind(H) = 1 IN FULL INFINITE-DIMENSIONAL SPACE!
 
-[CERTIFIED] E3: Compact near-Buchdahl k=2 polytrope (C = 200)  (208 steps, 2.48s)
+[CERTIFIED] E3: Compact near-Buchdahl k=2 polytrope (C = 200)  (208 steps, 2.63s)
    s1          in [0.05144, 0.05188]
    Gamma       in [0.880533039, 0.88082857]   (horizonless b_min >= 0.11917143)
    Z_c         in [2.0217056, 2.0344908],   u1/M^2 in [42.597685, 43.010553] > 27
@@ -46,7 +46,7 @@ SECTION 2: RIGOROUS mpmath.iv INTERVAL-ARITHMETIC CERTIFICATES OF ind(H) = 1
    Thm 2 bound :  lambda_0 <= RQ(psi_*) in [-0.05421289, -0.03564745]  (certified lambda_0 <= -0.03564745 < 0)
    VERDICT     :  ind(L) = 1  ==>  EXACTLY ONE UNSTABLE MODE ind(H) = 1 IN FULL INFINITE-DIMENSIONAL SPACE!
 
-[CERTIFIED] E4: Low-compactness smooth rational plateau (C = 11/125, alpha = 9/10, Gamma < 4/5)  (330 steps, 22.77s)
+[CERTIFIED] E4: Low-compactness smooth rational plateau (C = 11/125, alpha = 9/10, Gamma < 4/5)  (330 steps, 20.55s)
    s1          in [0.626253546, 0.626403546]
    Gamma       in [0.795041057, 0.79510249]   (horizonless b_min >= 0.20489751)
    Z_c         in [2.4827097, 2.4838903],   u1/M^2 in [27.380145, 27.398886] > 27
@@ -58,7 +58,7 @@ SECTION 2: RIGOROUS mpmath.iv INTERVAL-ARITHMETIC CERTIFICATES OF ind(H) = 1
 
    [BONUS] E4 also rigorously certifies Gamma <= 0.79510249 < 4/5 for a C^1/C^infty-interior shell with ind(H) = 1!
 
-[CERTIFIED] E5: Smooth C^1/C^2-interior bimodal core-halo (C1 = 1/10, C2 = 100, qa = 5/4)  (416 steps, 5.35s)
+[CERTIFIED] E5: Smooth C^1/C^2-interior bimodal core-halo (C1 = 1/10, C2 = 100, qa = 5/4)  (416 steps, 5.52s)
    s1          in [0.265088242, 0.272588242]
    Gamma       in [0.861666217, 0.863842645]   (horizonless b_min >= 0.13615736)
    Z_c         in [1.994346, 2.130228],   u1/M^2 in [31.08856, 34.590533] > 27
@@ -86,11 +86,17 @@ SECTION 3: INDEPENDENT 2D RITZ CHECKS, GUNDLACH BENCHMARKS, MASTER IDENTITY,
 --- 3.3 Exact 3-Line Master Identity Verification on Arbitrary 2D eta(r, Q) ---
   [PASS] Direct <psi, H psi> = -6.084132161473e-02, Master 3-line = -6.084132161475e-02, rel err = 3.33e-13
 
---- 3.4 Exact Thin-Shell Sturm-Liouville Spectrum Verification (Theorem 4c) ---
-  [PASS] Thin-shell k=1 (theta=3/5)   : lambda_1 = 1.000007 (exact 1), lambda_2 = 3.363368 > 2.68
-  [PASS] Thin-shell k=2 (theta=5/7)   : lambda_1 = 1.000002 (exact 1), lambda_2 = 3.091215 > 2.68
-  [PASS] Thin-shell k=5 (theta=11/13) : lambda_1 = 1.000000 (exact 1), lambda_2 = 2.870306 > 2.68
-  [PASS] Thin-shell k->inf (theta=1)  : lambda_1 = 1.000000 (exact 1), lambda_2 = 2.688197 > 2.68
+--- 3.4 Exact Thin-Shell Spectrum & Finite-kappa Edge-Layer Convergence (Theorem 4c) ---
+  [PASS] Limiting k=1 (theta=3/5)   : mu_1 = 1.000007 (exact 1), mu_2 = 3.363368 > Jacobi LB 1.2963 > 11/9
+  [PASS] Limiting k=2 (theta=5/7)   : mu_1 = 1.000002 (exact 1), mu_2 = 3.091215 > Jacobi LB 1.2667 > 11/9
+  [PASS] Limiting k=5 (theta=11/13) : mu_1 = 1.000000 (exact 1), mu_2 = 2.870306 > Jacobi LB 1.2424 > 11/9
+  [PASS] Limiting k->inf (theta=1)  : mu_1 = 1.000000 (exact 1), mu_2 = 2.688197 > Jacobi LB 1.2222 > 11/9
+  [PASS] Finite-kappa k=1 C=    200 (delta=1.20e-01): tau1-tauG=0.00112, A_out=6.23e-03, B_out=2.56e-01, dphi_out=6.23e-03, (Zc,Wc)=(-5.47e-02,-8.798), phi(1)/pi=1.001979, phi(10/9)/pi=1.018576<2
+  [PASS] Finite-kappa k=1 C=  10000 (delta=2.51e-02): tau1-tauG=0.00038, A_out=1.25e-03, B_out=9.06e-02, dphi_out=1.25e-03, (Zc,Wc)=(-1.12e-02,-8.958), phi(1)/pi=1.000399, phi(10/9)/pi=1.016236<2
+  [PASS] Finite-kappa k=1 C= 200000 (delta=7.58e-03): tau1-tauG=0.00017, A_out=3.75e-04, B_out=4.08e-02, dphi_out=3.75e-04, (Zc,Wc)=(-3.37e-03,-8.987), phi(1)/pi=1.000119, phi(10/9)/pi=1.015822<2
+  [PASS] Finite-kappa k=2 C=    200 (delta=2.20e-01): tau1-tauG=0.01091, A_out=1.25e-02, B_out=2.18e+00, dphi_out=1.27e-02, (Zc,Wc)=(-1.04e-01,-8.211), phi(1)/pi=1.004038, phi(10/9)/pi=1.020487<2
+  [PASS] Finite-kappa k=2 C=   5000 (delta=8.77e-02): tau1-tauG=0.00697, A_out=4.60e-03, B_out=1.56e+00, dphi_out=4.62e-03, (Zc,Wc)=(-4.00e-02,-8.684), phi(1)/pi=1.001466, phi(10/9)/pi=1.015473<2
+  [PASS] Finite-kappa k=2 C= 100000 (delta=3.73e-02): tau1-tauG=0.00479, A_out=1.89e-03, B_out=1.12e+00, dphi_out=1.89e-03, (Zc,Wc)=(-1.67e-02,-8.865), phi(1)/pi=1.000601, phi(10/9)/pi=1.013805<2
 
 --- 3.5 Negative Control: Separated Two-Shell Equilibrium (Theorem 2 => ind(H) >= 2) ---
   [PASS] Separated two-shell equilibrium constructed: inner shell on [r1-/M1=1.829, r1+/M1=2.436], vacuum gap to r2-/M1=500, outer shell s1_out=0.28702, b1_out=0.17971 in (1/9, 1/3).
@@ -98,5 +104,5 @@ SECTION 3: INDEPENDENT 2D RITZ CHECKS, GUNDLACH BENCHMARKS, MASTER IDENTITY,
          diagonal 2x2 Ritz matrix => ind(H) >= 2 (confirming single-shell hypothesis is essential!).
 
 ==============================================================================
-ALL CHECKS PASSED SUCCESSFULLY in 40.45s (exit code 0).
+ALL CHECKS PASSED SUCCESSFULLY in 39.17s (exit code 0).
 ==============================================================================

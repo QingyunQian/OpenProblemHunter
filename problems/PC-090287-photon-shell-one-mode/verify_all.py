@@ -123,7 +123,7 @@ def run_section_1_symbolic():
     assert sp.simplify(expr_cross - expected_cross) == 0
     print("[PASS 1.5] Theorem 4b scaling pair (Z_1, W_1): Z_1'=A*W_1-8*pi*r^2*rho0, W_1'=-B*Z_1+8*pi*r*al*a^3*p0, and exact Wronskian cross-term")
 
-    # 1.6 Exact thin-shell profile & Rayleigh quotient & exact zero mode (Theorem 4c):
+    # 1.6 Exact thin-shell profile, limiting 4D manifold, Picone factorization & Jacobi spectral gap (Theorem 4c):
     # beta(a) = 2*a - 2 on a in [1, 3]
     beta_thin = 2 * a - 2
     integrand_thin = sp.expand(4 * beta_thin + beta_thin**2 - (a**2 - 1))
@@ -138,10 +138,35 @@ def run_section_1_symbolic():
     s_var = sp.Symbol('s_var', positive=True)
     g_thin = sp.simplify(sp.integrate((3 - 2 * s_var) / s_var**3, (s_var, 1, a)))
     assert sp.simplify(g_thin - (a - 1) * (3 - a) / (2 * a**2)) == 0
-    # Exact thin-shell zero mode: W_*(a) = a*(3 - 2*a) satisfies dW_*/da = -(4*a - 3) = -[(4*a - 3)/Btilde] * Btilde:
+    # Exact limiting 4D ODE invariant manifold E = 4*pi^2*cA*D^{k+3/2} - g(a) == 0:
+    k_s, th_s, cA_s, D_s, E_s, xj_s = sp.symbols('k_s th_s cA_s D_s E_s xj_s', positive=True, real=True)
+    cB_s = (2 * k_s + 3) * cA_s
+    cI_s = (k_s + sp.Rational(1, 2)) * cB_s
+    Dp_s = 3 - a**2 - 2 * a**2 * (E_s + g_thin)
+    assert sp.simplify(Dp_s - (2 * (3 - 2 * a) - 2 * a**2 * E_s)) == 0
+    dE_dtau = sp.simplify(
+        4 * sp.pi**2 * cA_s * (k_s + sp.Rational(3, 2)) * D_s**(k_s + sp.Rational(1, 2)) * Dp_s
+        - sp.diff(g_thin, a) * (4 * sp.pi**2 * a**3 * cB_s * D_s**(k_s + sp.Rational(1, 2)))
+    )
+    assert sp.simplify(dE_dtau + 4 * sp.pi**2 * a**2 * cB_s * D_s**(k_s + sp.Rational(1, 2)) * E_s) == 0
+    # Exact thin-shell operator equivalence p_thin = cB*a^4*D/(2*cI) == a^4*g/(theta*B_*) and W_*(1)=1, W_*(3)=-9:
+    th_k = (k_s + sp.Rational(1, 2)) / (k_s + sp.Rational(3, 2))
+    assert sp.simplify(cB_s * a**4 * D_s / (2 * cI_s) - a**4 / (th_k * ((2 * k_s + 3) / D_s))) == 0
     W_star = a * (3 - 2 * a)
+    assert W_star.subs(a, 1) == 1 and W_star.subs(a, 3) == -9
     assert sp.simplify(sp.diff(W_star, a) + (4 * a - 3)) == 0
-    print("[PASS 1.6] Theorem 4c thin-shell exact identities: beta = 2*a - 2, RQ_thin = -32/(729 M^2), g(a) = (a-1)(3-a)/(2a^2), L_thin Z_* = 0")
+    # Exact symmetric Jacobi spectral gap identity (Theorem 4c Eq. 5.10a):
+    # -d/dx[(1 - x^2)^(1 + theta) * d/dx(x)] == 2*(1 + theta)*(1 - x^2)^theta * x,
+    # and on a = 2 + x in (1, 3) with omx2 = (a - 1)*(3 - a) = 1 - x^2 > 0:
+    # p_thin*B_*^2 / c_* = a^4*g^(1+theta)/theta == (1/(2^(1+theta)*theta)) * a^(2-2*theta) * (1-x^2)^(1+theta):
+    assert sp.simplify(-sp.diff((1 - xj_s**2)**(1 + th_s) * sp.diff(xj_s, xj_s), xj_s)
+                       - 2 * (1 + th_s) * (1 - xj_s**2)**th_s * xj_s) == 0
+    omx2_s = sp.Symbol('omx2_s', positive=True)
+    assert sp.expand((2 + xj_s - 1) * (3 - (2 + xj_s)) - (1 - xj_s**2)) == 0
+    g_xj = omx2_s / (2 * a**2)
+    assert sp.simplify(sp.powdenest(a**4 * g_xj**(1 + th_s) / th_s, force=True)
+                       - (1 / (2**(1 + th_s) * th_s)) * a**(2 - 2 * th_s) * omx2_s**(1 + th_s)) == 0
+    print("[PASS 1.6] Theorem 4c thin-shell exact identities: E'=-4pi^2 a^2 cB D^{k+1/2} E, beta=2a-2, RQ=-32/(729 M^2), W_*(1,3)=(1,-9), Jacobi gap >= 1+(1+th)/(9th)")
 
     # 1.7 Exact closed-form kinetic integrals for k=2, k=3, and plateau J_n recurrence:
     u_s, q_s, qa_s = sp.symbols('u_s q_s qa_s', positive=True)
@@ -1497,8 +1522,8 @@ def run_section_3_independent_checks(certs):
     assert rel_err < 1e-10
     print(f"  [PASS] Direct <psi, H psi> = {direct_H:+.12e}, Master 3-line = {master_H:+.12e}, rel err = {rel_err:.2e}")
 
-    # 3.4 Exact Thin-Shell Sturm-Liouville Spectrum (Theorem 4c verification):
-    print("\n--- 3.4 Exact Thin-Shell Sturm-Liouville Spectrum Verification (Theorem 4c) ---")
+    # 3.4 Exact Thin-Shell Sturm-Liouville Spectrum & Finite-kappa Edge-Layer Convergence (Theorem 4c):
+    print("\n--- 3.4 Exact Thin-Shell Spectrum & Finite-kappa Edge-Layer Convergence (Theorem 4c) ---")
     x_q, w_q = leggauss(100)
     u_q = 0.5 * np.pi * (x_q + 1.0); wu_q = 0.5 * np.pi * w_q
     a_q = 2.0 - np.cos(u_q); da_q = np.sin(u_q) * wu_q
@@ -1519,8 +1544,75 @@ def run_section_3_independent_checks(certs):
         me, mv = eigh(M_m); keep = me > 1e-13 * me[-1]
         V = mv[:, keep] / np.sqrt(me[keep])
         ev_t = eigh(0.5 * (V.T @ K_m @ V + (V.T @ K_m @ V).T), eigvals_only=True)
-        assert abs(ev_t[0] - 1.0) < 1e-4 and ev_t[1] > 2.68
-        print(f"  [PASS] Thin-shell {k_lbl:18s}: lambda_1 = {ev_t[0]:.6f} (exact 1), lambda_2 = {ev_t[1]:.6f} > 2.68")
+        jac_lb = 1.0 + (1.0 + theta) / (9.0 * theta)
+        assert abs(ev_t[0] - 1.0) < 1e-4 and ev_t[1] > max(2.68, jac_lb)
+        print(f"  [PASS] Limiting {k_lbl:18s}: mu_1 = {ev_t[0]:.6f} (exact 1), mu_2 = {ev_t[1]:.6f} > Jacobi LB {jac_lb:.4f} > 11/9")
+
+    # Direct finite-kappa rescaled 4D ODE & outer non-monotone edge-layer verification (Theorem 4c Steps 2-5):
+    eight_pi2_t = 8.0 * np.pi**2
+    for k_val, C_seq in [(1, [200.0, 1e4, 2e5]), (2, [200.0, 5e3, 1e5])]:
+        prev_gap = float('inf')
+        prev_Aout = float('inf')
+        prev_Bout = float('inf')
+        for C_val in C_seq:
+            delta_k = C_val**(-1.0 / (k_val + 1.5))
+            def abi_k(u, kv=k_val, Cv=C_val):
+                d = max(u - 1.0, 0.0)
+                if d == 0.0:
+                    return 0.0, 0.0, 0.0
+                sd = np.sqrt(d)
+                if kv == 1:
+                    return (8.0/15.0)*Cv*(d**2)*sd, (8.0/3.0)*Cv*d*sd, 4.0*Cv*np.sqrt(u)*sd*(2.0*u - 1.0)
+                return (16.0/35.0)*Cv*(d**3)*sd, (16.0/5.0)*Cv*(d**2)*sd, (4.0/5.0)*Cv*np.sqrt(u)*d*sd*(16.0*u - 6.0)
+            def solve_rescaled(mu_val):
+                def rhs_res(tau, y):
+                    D, b, Zc, Wc, phi = y
+                    u = 1.0 + delta_k * D
+                    A_v, B_v, I_v = abi_k(u)
+                    e2 = np.exp(-2.0 * delta_k * tau)
+                    u32 = u**1.5
+                    Dp = ((3.0 * b - 1.0) * u - eight_pi2_t * e2 * u32 * A_v) / b
+                    bp = delta_k * (1.0 - b) - eight_pi2_t * e2 * u32 * (delta_k * B_v)
+                    al = eight_pi2_t * e2 * u32 * np.sqrt(b) * (delta_k * delta_k * I_v)
+                    be = (3.0 - Dp / u) / (np.sqrt(u) * (b**1.5))
+                    return [Dp, bp, al * Wc, -mu_val * be * Zc, al * (np.cos(phi)**2) + mu_val * be * (np.sin(phi)**2)]
+                def ev_end(tau, y): return 1.0 if tau < 1e-4 else y[0]
+                ev_end.terminal = True; ev_end.direction = -1
+                def ev_gam(tau, y):
+                    if tau < 1e-4: return -1.0
+                    u = 1.0 + delta_k * y[0]
+                    _, B_v, _ = abi_k(u)
+                    return delta_k * (1.0 - y[1]) - eight_pi2_t * np.exp(-2.0 * delta_k * tau) * (u**1.5) * (delta_k * B_v)
+                ev_gam.terminal = False; ev_gam.direction = 1
+                sol_r = solve_ivp(rhs_res, [0.0, 20.0], [0.0, 1.0, 0.0, 1.0, 0.0],
+                                  method='DOP853', rtol=1e-11, atol=1e-13, events=[ev_end, ev_gam], dense_output=True)
+                return sol_r.t_events[0][0], sol_r.t_events[1][-1], sol_r.y_events[0][0], sol_r
+            tau1, tauG, y_end1, sol1 = solve_rescaled(1.0)
+            _, _, y_end109, _ = solve_rescaled(10.0 / 9.0)
+            ts_o = np.linspace(tauG, tau1, 200)
+            al_o = []; be_o = []
+            for t_o in ts_o:
+                D_o, b_o = sol1.sol(t_o)[:2]
+                u_o = 1.0 + delta_k * D_o
+                A_o, _, I_o = abi_k(u_o)
+                e2_o = np.exp(-2.0 * delta_k * t_o)
+                u32_o = u_o**1.5
+                Dp_o = ((3.0 * b_o - 1.0) * u_o - eight_pi2_t * e2_o * u32_o * A_o) / b_o
+                al_o.append(eight_pi2_t * e2_o * u32_o * np.sqrt(b_o) * (delta_k * delta_k * I_o))
+                be_o.append((3.0 - Dp_o / u_o) / (np.sqrt(u_o) * (b_o**1.5)))
+            _trapz = getattr(np, 'trapezoid', None) or getattr(np, 'trapz')
+            A_out = float(_trapz(al_o, ts_o))
+            B_out = float(_trapz(be_o, ts_o))
+            dphi_out = float(y_end1[4] - sol1.sol(tauG)[4])
+            gap = tau1 - tauG
+            assert gap < prev_gap and A_out < prev_Aout and B_out < prev_Bout
+            assert 0.0 < dphi_out <= A_out + B_out + 1e-12
+            assert y_end1[2] < 0.0 and y_end1[3] < -8.0
+            assert 1.0 < y_end1[4] / np.pi < 1.01 and y_end109[4] / np.pi < 2.0
+            prev_gap, prev_Aout, prev_Bout = gap, A_out, B_out
+            print(f"  [PASS] Finite-kappa k={k_val} C={C_val:7g} (delta={delta_k:.2e}): tau1-tauG={gap:.5f}, "
+                  f"A_out={A_out:.2e}, B_out={B_out:.2e}, dphi_out={dphi_out:.2e}, "
+                  f"(Zc,Wc)=({y_end1[2]:+.2e},{y_end1[3]:+.3f}), phi(1)/pi={y_end1[4]/np.pi:.6f}, phi(10/9)/pi={y_end109[4]/np.pi:.6f}<2")
 
     # 3.5 Negative Control: Separated Two-Shell Equilibrium (2 occupied bound wells => ind(H) >= 2!)
     print("\n--- 3.5 Negative Control: Separated Two-Shell Equilibrium (Theorem 2 => ind(H) >= 2) ---")
