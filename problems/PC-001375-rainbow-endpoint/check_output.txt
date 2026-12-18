@@ -1,0 +1,8 @@
+4 both residuals zero, Schmidt rank 4
+6 both residuals zero, Schmidt rank 8
+8 both residuals zero, Schmidt rank 16
+10 both residuals zero, Schmidt rank 32
+12 both residuals zero, Schmidt rank 64
+14 both residuals zero, Schmidt rank 128
+16 both residuals zero, Schmidt rank 256
+18 both residuals zero, Schmidt rank 512
