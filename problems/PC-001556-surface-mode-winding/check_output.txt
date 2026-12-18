@@ -1,0 +1,1 @@
+open orders [-1, 0] slope -55/9 loss 2/55 radiation divided by sqrt(15) 3/220
