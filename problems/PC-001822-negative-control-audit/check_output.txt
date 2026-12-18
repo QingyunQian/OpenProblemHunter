@@ -1,0 +1,2 @@
+ideal zero audit difference, m=10^10 per group, k=81
+quantum excess lower 160079/350000 audit allowance upper 1203/50000
