@@ -1,0 +1,7 @@
+1 probability near zero 0.112462916
+2 probability near zero 0.158519419
+5 probability near zero 0.248170366
+20 probability near zero 0.472910743
+10 expected H^-2 norm squared 0.196316159
+100 expected H^-2 norm squared 0.198533637
+1000 expected H^-2 norm squared 0.198558136
