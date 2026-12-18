@@ -1,0 +1,5 @@
+Levy integral 1.57081828
+scale 1.0000000 exponent 0.250000000
+scale 1.7320508 exponent 0.333333333
+scale 0.1000000 exponent 0.031725517
+scale 10.0000000 exponent 0.468274483
