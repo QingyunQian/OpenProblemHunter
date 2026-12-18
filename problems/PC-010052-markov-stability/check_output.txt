@@ -1,0 +1,14 @@
+d = 2 first degree = 6 coefficient = 1/10 transfer eigenvectors = 2
+d = 3 first degree = 8 coefficient = 1/84 transfer eigenvectors = 3
+d = 4 first degree = 10 coefficient = 1/729 transfer eigenvectors = 4
+d = 5 first degree = 12 coefficient = 9/56320 transfer eigenvectors = 5
+d = 6 first degree = 14 coefficient = 96/5078125 transfer eigenvectors = 6
+d = 7 first degree = 16 coefficient = 5/2204496 transfer eigenvectors = 7
+d = 8 first degree = 18 coefficient = 64800/235301882417 transfer eigenvectors = 8
+d = 9 first degree = 20 coefficient = 11025/326417514496 transfer eigenvectors = 9
+d = 10 first degree = 22 coefficient = 286720/68630377364883 transfer eigenvectors = 10
+d = 11 first degree = 24 coefficient = 321489/617675781250000 transfer eigenvectors = 11
+d = 16 first degree = 34 coefficient = 1170068996096/69276181876659393310546875 transfer eigenvectors = 16
+d = 24 first degree = 50 coefficient = 1074300710922271874903265666662400000000/824185149135487077883465900577270766354751717380230010246241 transfer eigenvectors = 24
+d = 32 first degree = 66 coefficient = 33826480595454751141677522490700057488477000826880000000000000/303180754947920226773910663600827932461415650100367091342054488471568688197420529491484801 transfer eigenvectors = 32
+Integer moment and spectral checks passed.

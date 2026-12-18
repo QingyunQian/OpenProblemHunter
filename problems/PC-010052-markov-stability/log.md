@@ -1,0 +1,9 @@
+# Research record for PC-10052
+
+All times UTC on 2026-12-18. Selected original events are in trace/events.jsonl.
+
+- 11:06–11:07. Screened the reviewed additions, checked the two issue-number forms, and retrieved the statement. Located the power-law question in Salzmann, Bergh and Datta and checked the later review. The required uniform exponent leaves the option of taking a small parameter to zero at fixed dimension and then letting that dimension grow.
+- 11:07–11:08. Considered a Gibbs path with individual couplings, for which cutting any bond restores the Markov property. Checked the exact Markov structure theorem and the perfect transfer literature. Replaced a chain of qubits by a single path register so the conditioning dimension grows only linearly with path length.
+- 11:08–11:09. Switched to a linear perturbation of the maximally mixed state. The four entropy expansions subtract all walks not seeing both endpoint controls. Replacing edge controls by diagonal endpoint fields forces at least four stays. A trace pairing of endpoint contrasts evolved by the conditioning marginal is constant on exact Markov states. Using the marginal directly avoids logarithms of singular comparison states.
+- 11:09–11:12. Checked the related literature and the statement's exact dimension quantifiers. Wrote the integer moment and spectral tests. On a remote CPU, Python 3.12 with assertions passed at dimensions 2 through 11, 16, 24 and 32. First nonzero degrees ran from 6 to 66. Full output retained.
+- 11:12–11:14. Wrote the proof with the leading coefficient, condition-number estimate and explicit distance lower bound. Audited the use of normalized versus unnormalized traces and of direct sums with singular blocks. The time-dependent test evolves by the conditioning marginal itself. It is an algebraic test of the candidate state. No physical dynamics or channel access is assumed.
