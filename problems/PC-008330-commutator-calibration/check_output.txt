@@ -1,0 +1,9 @@
+CUE moments 2
+CUE moments 3
+CUE moments 4
+CUE moments 5
+CUE moments 6
+CUE moments 7
+CUE moments 8
+branch inversions 256
+compressed return checks 3
