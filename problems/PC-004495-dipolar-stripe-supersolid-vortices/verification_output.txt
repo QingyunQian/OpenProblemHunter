@@ -1,0 +1,91 @@
+PC-004495 Independent Verification Suite (SymPy + 2D Quasi-2D Dipolar eGPE)
+Model: 166Er quasi-2D dipolar gas, a_dd/l_z = 0.01274, bar_n*l_z^2 = 120, alpha = 60 deg
+==============================================================================
+SUITE 1: Exact Symbolic Verification (Theorems 1-4 via SymPy)
+==============================================================================
+  [PASS] Exact harmonic-stripe Leggett integral: f_s^perp(C) = sqrt(1 - C)*sqrt(C + 1)
+  [PASS] Anisotropic Laplace div(n_s grad phi) = 0; Delta E_(perp-par) = K*q1*q2*log(eta)
+  [PASS] Exact HVI->Adler depinning & dissipation identity; sub-threshold mobility enhancement = 1 + G_M**2/(D_M**2*gamma_d**2)
+  [PASS] Exact VA saddle-node threshold: s_c = 2.028758 (D_c/d_s = 0.6458), Lambda_c = 0.549539
+  [PASS] Same-trough VA squeezing R_min = R_0*exp(-2*Lambda); VV ridge-straddling orbit aspect ratio = exp(2*Lambda)/eta
+
+==============================================================================
+SUITE 2: 2D eGPE Stripe Ground States, Superfluid Tensor, PN Barrier & Anisotropy
+==============================================================================
+  [2a] Exact twisted-BC superfluid tensor vs Leggett formula (Q = 1e-3, L-BFGS-B):
+    eps=1.55 | C=0.0000 | fs_par=1.000000 | fs_perp(twBC)=1.000000 | fs_Leggett=1.000000 | diff=3.17e-10
+    eps=1.65 | C=0.6095 | fs_par=1.000000 | fs_perp(twBC)=0.776838 | fs_Leggett=0.776840 | diff=1.94e-06
+    eps=1.66 | C=0.7449 | fs_par=1.000000 | fs_perp(twBC)=0.635238 | fs_Leggett=0.635239 | diff=1.39e-06
+    eps=1.68 | C=0.8731 | fs_par=1.000000 | fs_perp(twBC)=0.429007 | fs_Leggett=0.429008 | diff=8.12e-07
+  [2b] 2D stripe stability, single-vortex PN barrier 2U_0(C), & pair angular anisotropy:
+    eps=1.55 (C=0.000) | x_var=3.5e-04 | Ev_tr=1496.9 Ev_rg=1496.9 | 2U_0=  +0.0 (Lambda=0.000) | dE_ang=+139.5 (Th1_inf= +0.0)
+    eps=1.65 (C=0.609) | x_var=9.9e-04 | Ev_tr=1019.2 Ev_rg=1677.0 | 2U_0=+657.9 (Lambda=0.990) | dE_ang=+294.2 (Th1_inf=+83.9)
+    eps=1.66 (C=0.745) | x_var=1.2e-03 | Ev_tr= 879.5 Ev_rg=1751.5 | 2U_0=+871.9 (Lambda=1.451) | dE_ang=+362.9 (Th1_inf=+136.3)
+    eps=1.68 (C=0.873) | x_var=1.5e-03 | Ev_tr= 693.2 Ev_rg=1847.8 | 2U_0=+1154.5 (Lambda=2.338) | dE_ang=+466.2 (Th1_inf=+209.0)
+  [PASS] All Theorem 1 eGPE benchmarks strictly certified!
+
+==============================================================================
+SUITE 3: 2D eGPE Single-Vortex Anisotropic Mobility & Channeling (Theorem 2)
+==============================================================================
+  [3a] Transverse superflow Q_y = 0.25 (longitudinal force F_x, gamma_d = 0.10):
+    eps=1.55 (C=0.00) | v_x=-0.0349, v_y=+0.2611 | |v_x/v_y|= 0.13 | dY=+2.60
+    eps=1.65 (C=0.61) | v_x=+0.2942, v_y=+0.1642 | |v_x/v_y|= 1.79 | dY=+1.91
+    eps=1.68 (C=0.87) | v_x=+0.4222, v_y=+0.0974 | |v_x/v_y|= 4.33 | dY=+1.37
+  [3b] Longitudinal superflow Q_x = 0.15, 0.60 (transverse Magnus force F_y, gamma_d = 0.10):
+    Q_x=0.15 | eps=1.55 (C=0.00) | v_x=+0.0273, v_y=-0.0044 | dY=+0.01
+    Q_x=0.15 | eps=1.68 (C=0.87) | v_x=+0.0009, v_y=-0.0038 | dY=-0.04
+    Q_x=0.60 | eps=1.55 (C=0.00) | v_x=+0.4431, v_y=-0.1153 | dY=-0.94
+    Q_x=0.60 | eps=1.68 (C=0.87) | v_x=+0.1517, v_y=-0.0178 | dY=-0.26
+  [PASS] All Theorem 2 mobility & channeling benchmarks strictly certified!
+
+==============================================================================
+SUITE 4: 2D eGPE Opposite-Circulation (VA) Trajectories & Annihilation (Theorem 3)
+==============================================================================
+  [4a] Relaxed ridge-straddling pair energy E_VA(D) (monotonic vs bound minimum):
+    eps=1.55 (C=0.00): E_VA(D=3.4, 4.0, 4.6) = ( 1904.6,  2014.5,  2131.3)
+    eps=1.68 (C=0.87): E_VA(D=3.4, 4.0, 4.6) = ( 1146.8,  1105.7,  1126.3)
+  [4b] Conservative (gamma_d=0, T=15) ridge-straddling VA pair (theta_0=pi/2):
+    eps=1.55 (C=0.00): tau=>15.0 | R:3.29->3.03 | dX= -3.03 (prograde) | |dE/E|=4.10e-08
+    eps=1.68 (C=0.87): tau=>15.0 | R:3.48->3.44 | dX= +4.75 (retrograde!) | |dE/E|=3.73e-08
+  [4c] Conservative (gamma_d=0, T=20) oblique VA pair (theta_0=pi/4):
+    eps=1.55 (C=0.00): CM=( -3.26, +2.66) | rocking dx_rng=0.58, ycm_rng=2.66
+    eps=1.68 (C=0.87): CM=( +2.24, +0.55) | rocking dx_rng=4.98, ycm_rng=0.55
+  [4d] Dissipative (gamma_d=0.09, T=42) ridge-straddling VA pair (theta_0=pi/2):
+    eps=1.55 (C=0.00) | tau_ann=37.00            | R:3.85->0.58
+    eps=1.65 (C=0.61) | tau_ann=>42.0 (ARRESTED) | R:3.86->3.74
+    eps=1.68 (C=0.87) | tau_ann=>42.0 (ARRESTED) | R:3.87->3.85
+  [4e] Same-trough VA pair (theta_0=0, R_0=5.5, gamma_d=0): accelerated annihilation:
+    eps=1.55 (C=0.00) | tau_ann= 5.12 | ycm_drift=+1.51
+    eps=1.65 (C=0.61) | tau_ann= 1.88 | ycm_drift=+0.72
+    eps=1.68 (C=0.87) | tau_ann= 1.50 | ycm_drift=+0.63
+  [PASS] All Theorem 3 VA persistent-motion & dual annihilation benchmarks certified!
+
+==============================================================================
+SUITE 5: 2D eGPE Equal-Circulation (VV) Pair Trajectories (Theorem 4a)
+==============================================================================
+  VV th=pi/2 | eps=1.55 (C=0.00) | dtheta= +1.72 rad | max(|dx|,|dy|)=( 5.49,4.23) | min|dy|=0.15 | aspect= 1.30
+  VV th=pi/2 | eps=1.68 (C=0.87) | dtheta= +1.18 rad | max(|dx|,|dy|)=( 9.31,4.20) | min|dy|=3.68 | aspect= 2.21
+  VV th=0    | eps=1.55 (C=0.00) | dtheta= +2.94 rad | max(|dx|,|dy|)=( 4.33,3.33) | min|dy|=0.01 | aspect= 1.30
+  VV th=0    | eps=1.68 (C=0.87) | dtheta= +3.21 rad | max(|dx|,|dy|)=(15.91,1.41) | min|dy|=0.00 | aspect=11.30
+  [PASS] All Theorem 4a equal-circulation VV benchmarks strictly certified!
+
+==============================================================================
+SUITE 6: 2D eGPE Vortex Proliferation via Moving Repulsive Obstacle (Theorem 4b)
+==============================================================================
+  OBS perp(y) v=0.5 | eps=1.55 (C=0.00) | N_end= 2 (+ 1/- 1) N_peak= 4 | in_trough= 0/ 2 (d_trough=+0.87)
+  OBS perp(y) v=0.5 | eps=1.65 (C=0.61) | N_end=14 (+ 7/- 7) N_peak=14 | in_trough=12/14 (d_trough=+0.49)
+  OBS perp(y) v=0.5 | eps=1.66 (C=0.74) | N_end=10 (+ 5/- 5) N_peak=14 | in_trough= 6/10 (d_trough=+0.52)
+  OBS perp(y) v=0.5 | eps=1.68 (C=0.87) | N_end= 6 (+ 3/- 3) N_peak= 8 | in_trough= 4/ 6 (d_trough=+0.34)
+  OBS perp(y) v=1.1 | eps=1.55 (C=0.00) | N_end=12 (+ 6/- 6) N_peak=14 | in_trough= 4/12 (d_trough=+0.67)
+  OBS perp(y) v=1.1 | eps=1.65 (C=0.61) | N_end=20 (+10/-10) N_peak=20 | in_trough=14/20 (d_trough=+0.49)
+  OBS perp(y) v=1.1 | eps=1.66 (C=0.74) | N_end=30 (+15/-15) N_peak=30 | in_trough=20/30 (d_trough=+0.48)
+  OBS par(x)  v=0.5 | eps=1.55 (C=0.00) | N_end= 0 (+ 0/- 0) N_peak= 0 | in_trough= 0/ 0 (d_trough=-1.00)
+  OBS par(x)  v=0.5 | eps=1.65 (C=0.61) | N_end= 0 (+ 0/- 0) N_peak= 0 | in_trough= 0/ 0 (d_trough=-1.00)
+  OBS par(x)  v=1.1 | eps=1.55 (C=0.00) | N_end= 0 (+ 0/- 0) N_peak= 2 | in_trough= 0/ 0 (d_trough=-1.00)
+  OBS par(x)  v=1.1 | eps=1.65 (C=0.61) | N_end= 2 (+ 1/- 1) N_peak= 2 | in_trough= 2/ 2 (d_trough=+0.22)
+  OBS par(x)  v=1.4 | eps=1.66 (C=0.74) | N_end= 4 (+ 2/- 2) N_peak= 4 | in_trough= 4/ 4 (d_trough=+0.12)
+  [PASS] All Theorem 4b proliferation & trough-localization benchmarks certified!
+
+==============================================================================
+ALL 6 VERIFICATION SUITES PASSED WITH ZERO FAILURES (179.8 s)
+==============================================================================
