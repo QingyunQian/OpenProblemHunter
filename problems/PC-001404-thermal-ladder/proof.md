@@ -1,0 +1,34 @@
+# A local spin mediator with transmitted errors and a growing recovery window
+
+The question allows a specified coupling. I use direction-selective couplings for **both** Pauli types. At every fixed positive temperature the window is at least logarithmic. This lower bound exploits restricted error geometry, not a claim of a macroscopic energy barrier.
+
+## Local Hamiltonian and bath
+
+On a square toric code of side $L$ allow $Z$ on horizontal edges and $X$ on those same physical edges. The first strings run along primal rows, the second along dual columns. Winding strings of these two types can anticommute, so this exposes a quantum bit to both logical errors. For each family and line index the consecutive allowed edges by $i$ modulo $L$. Write $C_i$ for the check between edges $i,i+1$ (star for $Z$, plaquette for $X$), $P_i$ for the respective physical Pauli and $\tau_i$ for an auxiliary Ising magnet's Pauli $Z$. Use independent magnets for the two families. Sum the following over all lines of both types, with fixed positive couplings,
+$$H=-\sum_i [\lambda C_i+J C_i \tau_i\tau_{i+1}+g\tau_i].$$
+All terms commute. The ground sector has all checks and magnets positive. Code checks modulate the magnetic exchange. Integrating out the magnets is nonlocal along a line. For example, in an expansion of the log magnetic partition function in the bond sources $\beta JC_i$, the mixed coefficient on a consecutive open interval of $k$ distinct bonds shorter than half the ring is $m^2(1-m^2)^{k-1}$ with $m=\tanh(\beta g)$. Indeed under independent magnets the moment on a subset is $m^{2c}$ for $c$ runs. The joint cumulant on a connected path is the alternating sum over cuts into runs (interval partitions): this follows recursively by the moment-cumulant formula since cumulants on disconnected bond sets vanish. Summing cuts gives the coefficient. Thus even the adjacent-check interaction is genuine, and longer terms couple string endpoints in the representation below.
+
+Take independent thermal reservoirs coupled locally via $U_i=X_{\tau_i}$ and $V_i=P_i X_{\tau_i}$, including a direct bath coupling to the mediator. Use the weak-coupling secular limit with transition rate for final minus initial energy $D$ equal to $w(D)=1/(1+e^{\beta D})$ in time units of attempt rate one. This is a possible thermal spectrum. For example on positive frequencies $\omega$ a boson form factor spectral density proportional to $\tanh(\beta\omega/2)$ times a smooth cutoff equal to one on all transition frequencies gives emission $w(-\omega)$ and absorption $w(\omega)$ on multiplying by the Bose factors. The zero-frequency limit is continuous. Take $\hbar=1$.
+
+For either involution $F$ the energy difference $FHF-H$ is a commuting **local** function. The secular jump operators are $\sqrt{w(D)}F\mathbf 1_{FHF-H=D}$ by grouping energy transitions. The associated anticommutator and diagonal Lamb shift are functions of the same commuting labels. From a ground-code input with all magnets positive, every trajectory therefore has definite syndrome and magnets and acts on the stored input by a Pauli string up to scalar factors independent of the logical state. This derives the error ensemble in the Davies limit, taken for each finite code first. It also applies to a reference-entangled input.
+
+## Exact joint dynamics
+
+Let $s_i$ be minus one for odd parity of $V_i$ jumps and plus otherwise. Then $C_i=s_i s_{i+1}$. Set $m_i=s_i\tau_i$ (now classical labels). The lifted energy on each line is
+$$-\sum_i[\lambda s_i s_{i+1}+Jm_i m_{i+1}+g s_i m_i].$$
+A $U_i$ jump flips just $m_i$, a $V_i$ jump just $s_i$. Thus the full law is independent ferromagnetic ladders with rate-one heat-bath resampling of each spin, started all positive. Products of opposite Pauli types contribute only trajectory phases. The code marginal alone need not be Markov. For a given code spin the resampling mean is $\tanh\beta[\lambda(s_{i-1}+s_{i+1})+g m_i]$ with the argument understood as $\beta$ times the bracket. The analogous mediator mean interchanges the layers and uses $J$. In particular the code flip intensity depends on mediator history. A single changed mediator spin has strictly positive effect on the probability of a code sign at any distance along a line at any positive time. Couple ordered starts with identical clocks and uniforms. Successively update along the magnet path and then its terminal code spin, choosing uniforms strictly between the two update probabilities and excluding other updates on that finite ladder. This event has positive probability. Tracing out these variables does not replace transmitted fluctuations by iid errors.
+
+## Recovery bound
+
+Compare the all-plus and all-minus starts with the same monotone coupling. Spin inversion and the probability $e^{-t}$ of no update give $\mathbb E_+ s_i(t)\ge e^{-t}$. Here is a concentration argument retaining the propagation dependence. Recompute each $s_i(t)$ in a radius $R=\lceil 12\log L\rceil$ interval of rungs with positive boundary using the same graphical randomness. The truncated mean is at least as large by monotonicity. Disagreement requires a backward ordered sequence of at least $R$ updates. There are at most $3^R$ choices for its first $R$ steps and expected count $t^R/R!$ per specified sequence by Poisson factorial moments, including repeated vertices. For $0\le t\le(\log L)/4$ the chance of **any** discrepancy among the $2L^2$ code signs is bounded by
+$$2L^2(3et/R)^R=o(1).$$
+
+Partition the ring into at most $4R+1$ colors by greedy coloring at circular distances through $2R$. Within each color truncated signs are independent. Hölder across colors and Hoeffding's bounded-variable lemma within each give centered line-sum log mgf bounded by $(4R+1)L u^2/2$ at argument $u$. Thus the probability of any nonpositive line sum, allowing truncation errors, is at most
+$$2L^2(3et/R)^R+2L\exp[-L e^{-2t}/(2(4R+1))]=o(1).$$
+The syndrome on each line determines the sign string up to overall sign. Choose positive majority and invert both error families. On the success event the inverse restores the entire input exactly. Entanglement fidelity therefore tends uniformly to one in the indicated time window using **only the code at readout**. Conversely at each finite size all lifted rates are positive. Equilibrium is invariant under simultaneous sign reversal of both layers of any line, keeping the magnets and syndrome unchanged while flipping a winding logical Pauli. Even with the magnets the exposed logical qubit then undergoes a uniform Pauli twirl.
+
+This settles growth for this coupling. No bound for generic additional transverse errors or fixed nonzero system-reservoir coupling outside the secular model is implied.
+
+## Check
+
+Enumerate a short periodic ladder, checking both energy representations, both jump rules and local detailed balance.
