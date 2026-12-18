@@ -1,0 +1,7 @@
+energy 0.10 period 4.44288294 width 0.63245553
+energy 0.50 period 4.44288294 width 1.41421356
+energy 1.00 period 4.44288294 width 2.00000000
+2 3.0
+4 4.0
+6 4.5
+10 5.0
