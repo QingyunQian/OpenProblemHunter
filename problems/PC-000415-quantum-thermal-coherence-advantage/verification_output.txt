@@ -1,0 +1,55 @@
+==============================================================================
+MODULE 1: Full-Cost Accounting, Carnot Restoration, and Secular No-Go (Thms 1-2)
+==============================================================================
+  [PASS] Symbolic extended First+Second Law -> eta_net <= eta_C for bref=bc and bref=bh.
+  [PASS] Prepared coherent ancilla: eta_C=0.7000, eta_app(no cost)=1.2050 > eta_C; eta_net(isothermal)=0.3626 <= eta_C; eta_net(unitary)=0.3626 <= eta_C.
+  [PASS] Secular thermalization no-go: |Q_coh - Q_inc|=0.0e+00, Delta_Sigma_coh=0.11650 == C_rel(0)-C_rel(tau)=0.11650 > 0.
+
+==============================================================================
+MODULE 2: Quantum Otto Friction, STA Cost, CSS Interference, Commuting Ceiling (Thm 3)
+==============================================================================
+  tau_w=0.15: W_nc=0.1404 < W_ad(comm)=0.2211, W_fric=0.0808, W_CD=0.1620, thresh_eta=0.0577, eta_nc=0.3510, eta_sta_net=0.1270
+  tau_w=0.75: W_nc=0.1527 < W_ad(comm)=0.2211, W_fric=0.0684, W_CD=0.0324, thresh_eta=0.0476, eta_nc=0.3725, eta_sta_net=0.4052
+  tau_w=1.50: W_nc=0.1810 < W_ad(comm)=0.2211, W_fric=0.0402, W_CD=0.0162, thresh_eta=0.0265, eta_nc=0.4179, eta_sta_net=0.4400
+  tau_w=4.00: W_nc=0.2128 < W_ad(comm)=0.2211, W_fric=0.0083, W_CD=0.0061, thresh_eta=0.0052, eta_nc=0.4637, eta_sta_net=0.4617
+  [PASS] Exact Otto inner-friction KL identity, 3-way STA threshold, and commuting ceiling verified.
+  [PASS] Incomplete-thermalization Otto interference beats dephased C1 at constructive tau_h=1.6 yet remains strictly below commuting classical Otto C2.
+
+==============================================================================
+MODULE 3: Weak-Coupling Classical Emulability & FCS Fluctuation Ratios (Thm 4)
+==============================================================================
+  [PASS] Symbolic steady-state elimination: gamma_uv^cl = 4*Gamma*g**2/(4*Delta_d**2 + Gamma**2).
+  [PASS] 3-level maser: |J_q-J_cl|=1.3e-19; non-TUR-violating (R=0.0296>0, Q=2.366>2) & TUR-violating (R=0.2030>0, Q=1.869<2).
+  [PASS] 4-level NIC counterexample: |J_q-J_cl|=1.2e-19; R_pos=+0.00294 > 0 and R_neg=-0.03487 < 0 (outperformed by classical equivalent!).
+  [PASS] 3-qubit autonomous steady-state fridge: |J_q-J_cl|=2.2e-19, R=+0.00158 > 0 (certified beyond TUR, Q_TUR=2.179 > 2).
+
+==============================================================================
+MODULE 4: Regime 1 -- Persistent-Coherence Two-Stroke Engine & Refrigerator (Thm 5)
+==============================================================================
+  [PASS] Symbolic coherent gain identity: W_coh = e1 * z_coh * sin^2(theta) * (exp(delta) + 1)/(exp(delta) - cos(2*theta)).
+  [PASS] Two-stroke ENGINE (g_leak=0.05, W_ctrl=0.001): W_coh/W_inc=3.312x, eta_coh=0.2787 > eta_inc=0.1590; with W_ctrl: W_net_inc=-0.000349 < 0 < W_net_coh=+0.001158 (eta_net_coh=0.1495).
+  [PASS] Two-stroke REFRIGERATOR (g_leak=0.02, W_ctrl=0.0005): Qc_coh/Qc_inc=12.70x, COP_net_coh=0.1921 > COP_net_inc=0.0366.
+
+==============================================================================
+MODULE 5: Regime 2 -- Collective N-Qubit Dicke Engine & Refrigerator (Thm 6)
+==============================================================================
+  [PASS] Symbolic closed-form Lambda_N(r), limit_{r->1} Lambda_N = (N+2)/3, and Lambda_N(r) > 1 proved.
+  [PASS] Full 2^N (N=2..6) check: exact leakage rate, Jensen fidelity bound, and entropy UB verified.
+  NON-PERT ENGINE N= 10 (g_loc=0.01): P_cl_max= 1.16 < P_net_lb_max= 2.33 | At P_req= 0.93: eta_cl=0.7238 vs eta_net_lb=0.6991
+  NON-PERT ENGINE N= 40 (g_loc=0.01): P_cl_max= 4.65 < P_net_lb_max=11.75 | At P_req= 3.72: eta_cl=0.7238 vs eta_net_lb=0.7381
+  NON-PERT ENGINE N= 80 (g_loc=0.01): P_cl_max= 9.30 < P_net_lb_max=24.55 | At P_req= 7.44: eta_cl=0.7238 vs eta_net_lb=0.7520
+  NON-PERT ENGINE N=160 (g_loc=0.01): P_cl_max=18.60 < P_net_lb_max=50.26 | At P_req=14.88: eta_cl=0.7238 vs eta_net_lb=0.7608
+  NON-PERT FRIDGE N=40 (g_loc=0.005): Qc_cl_max=3.440 < Qc_coh_lb_max=4.874 | At Q_req=2.752: COP_cl=0.0964 < COP_net_lb=0.1463 (+51.8%!).
+  [PASS] Full 2^4=16-dim simultaneous Lindblad (N=4, g_loc=0.005): at wh=2.5 P_net=0.7554 > P_cl=0.4608 (1.64x); at wh=3.3 P_net=0.6656 > P_cl(2.5)=0.4608 AND eta_net=0.6510 > eta_cl(2.5)=0.6000!
+
+==============================================================================
+MODULE 6: Regime 3 -- Autonomous 3-Qubit Coherent Fridge + Thermal Clock (Thm 7)
+==============================================================================
+  [PASS] Symbolic zero switching work: Re(rho_{101,010}(t)) == 0 => Tr[V rho(t)] == 0 identically.
+  [PASS] Joint Fridge x Clock (D= 4, A=1.5, M=1): s_bar=0.6367 (>0.5), cool_gain=1.249x over Gamma_inc=1e4, full-system COP_gain=1.241x, Sigma_tot=6.023 > 0.
+  [PASS] Joint Fridge x Clock (D=10, A=1.5, M=1): s_bar=0.7597 (>0.5), cool_gain=1.425x over Gamma_inc=1e4, full-system COP_gain=1.398x, Sigma_tot=15.028 > 0.
+  [PASS] Joint Fridge x Clock (D=14, A=2.0, M=1): s_bar=0.8248 (>0.5), cool_gain=1.505x over Gamma_inc=1e4, full-system COP_gain=1.467x, Sigma_tot=28.030 > 0.
+
+==============================================================================
+ALL VERIFICATION CHECKS PASSED (elapsed: 6.74s, 0 failures, 0 warnings)
+==============================================================================
