@@ -1,6 +1,8 @@
 # Broadband covariance synthesis with a sharp power versus accuracy curve
 
-Take $d=2m$ mutually incoherent, equal-radiance stationary source ports with covariance $s(\omega)I_d$, $s>0$ throughout a prescribed compact band. They can be independent filtered thermal inputs. Use flux-normalized output modes $u_{\ell p}(\mathbf r,\omega)$, for example orthogonal azimuthal modes with two polarizations. The known mode converters are part of the port convention. For a normalized positive matrix $Q$ of trace one and desired power $s\tau$ the cross-spectral density is
+**Scope (`partial result`).** The frontier and causal delay-line synthesis below are proved **only** for an equal-radiance stationary source with covariance $s(\omega) I_d$, a target output space of the same dimension $d$, and ideal frequency-independent mode converters. For a general non-white source covariance (unequal input brightnesses) as posed in general by PC-1551, the reachable covariance set and optimal power-accuracy frontier differ and remain open.
+
+Take $d=2m$ mutually incoherent, equal-radiance stationary source ports with covariance $s(\omega)I_d$, $s>0$ throughout a prescribed compact band. They can be independent filtered thermal inputs. Use flux-normalized output modes $u_{\ell p}(\mathbf r,\omega)$, for example orthogonal azimuthal modes with two polarizations. The known frequency-independent mode converters are part of the port convention. For a normalized positive matrix $Q$ of trace one and desired power $s\tau$ the cross-spectral density is
 $$
  W_{ij}(\mathbf r,\mathbf r';\omega)=s\tau
  \sum_{\alpha,\beta} u_{\alpha i}(\mathbf r,\omega)
@@ -20,7 +22,7 @@ $$
 $$
 At fixed $\tau$ the transmission fraction is $\tau/d$ and integrated power is $\tau\int_{\rm band}s(\omega)d\omega$ with the source's spectral measure convention. For uniform accuracy take the infimum of $\tau_*$ over the band.
 
-Indeed a passive transfer $T$ produces $sTT^\dagger$, bounded by $sI$. Every positive contraction is attainable pointwise by its square root used as transfer, via a unitary singular-vector mesh and individual attenuators. Thus the allowed normalized matrices $R$ obey $R\le I/\tau$. Projecting onto the target eigenspaces above this cap gives the error lower bound. Clip those eigenvalues and redistribute the removed mass to unsaturated eigenvalues without exceeding the cap. This attains the bound. Taking the largest prefix excess gives the inverse formula. In particular a pure polarized single-mode target transmits at most $1/d$ of the source exactly, while $I/d$ transmits everything. This uses the known passive brightness constraint.
+Indeed a passive transfer $T$ produces $sTT^\dagger$, bounded by $sI$. Every positive contraction is attainable pointwise by its square root used as transfer, via a unitary singular-vector mesh and individual attenuators. Thus the allowed normalized matrices $R$ obey $R\le I/\tau$; this cap is the maximum brightness theorem ([arXiv:2608.12578](https://arxiv.org/abs/2608.12578)) specialized to equal input powers. Projecting onto the target eigenspaces above this cap gives the error lower bound. Clip those eigenvalues and redistribute the removed mass to unsaturated eigenvalues without exceeding the cap. This attains the bound. Taking the largest prefix excess gives the inverse formula. In particular a pure polarized single-mode target transmits at most $1/d$ of the source exactly, while $I/d$ transmits everything.
 
 ## One causal network for the band
 
@@ -52,4 +54,4 @@ $$
 $$
 for $2du_N<\tau$, by adding and subtracting the covariance divided by $\tau$. Here $\tau_N=\mathrm{Tr}(T_NT_N^\dagger)$. A known uniform transfer error $u_{\rm hw}$ of a passive implementation can be added to $u_N$.
 
-The frontier is thus exact at a frequency and in the uniform closure over the band. Constant targets are realized exactly. The same finite network size suffices across a family with a common Lipschitz budget and a positive minimum throughput, reprogramming only the bin contractions. An arbitrary rapidly varying target is not asserted to be exactly realizable by a finite device.
+Under the equal-radiance ($s(\omega)I_d$), equal-dimension-$d$, and ideal frequency-independent mode-converter hypotheses, the frontier is exact at a frequency and in the uniform closure over the band. Constant targets are realized exactly. The same finite network size suffices across a family with a common Lipschitz budget and a positive minimum throughput, reprogramming only the bin contractions. Neither general non-white source covariances (where the reachable set and frontier differ) nor arbitrary rapidly varying targets are solved by this finite device.

@@ -4,9 +4,11 @@ Qingyun Qian · The Hong Kong University of Science and Technology (Guangzhou) �
 
 [Full proof](proof.md) · [Research log](log.md) · [Selected timed events](trace/README.md)
 
-Equation (1) gives the dimension-only length using ranks of two explicit integer coefficient matrices. A positive comparison yields a quantitative Gram determinant inequality. Section 5 gives an elementary first-length formula and equality classification for a nilpotent letter and a rank-one letter.
+**Claim:** **Partial result** (an explicit integer-rank decidability reformulation together with a sharp nilpotent-plus-rank-one subclass classification).
 
-The general ranks are very large. No new numerical length at a particular unresolved dimension or equality between the general maximum and the two-letter maximum is asserted.
+Equation (1) gives a rank-based decidability reformulation of $w(D)$ using two explicit integer coefficient matrices per candidate length $j$. A passing comparison yields a quantitative Gram determinant inequality (Section 4). Section 5 gives an elementary conductor formula and exact equality classification for a nilpotent letter paired with a rank-one letter.
+
+**Scope and open part:** Computability of $w(D)$ by itself already follows from general elimination theory, and the matrices in Equation (1) are far too large to evaluate even at $D = 2$ ($U = 35$, $e = 4^{16}$, degree $m = sUe \approx 6 \times 10^{11}$), so Equation (1) does not determine $w(D)$ for any dimension. The sharp universal word length $w(D)$—conjecturally $D^2 - D + 1$ and known only for $D = 2$ and $D = 3$—therefore remains open, and equality between the general maximum and the two-letter subclass maximum is not asserted.
 
 ## Reproduction
 

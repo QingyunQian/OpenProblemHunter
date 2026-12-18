@@ -4,7 +4,9 @@ Qingyun Qian · The Hong Kong University of Science and Technology (Guangzhou) �
 
 [PC-1551](https://openrsi.foundation/openrsi-physics/#commons/p/PC-1551) · [Proof](proof.md) · [Exact checks](check_output.txt) · [Selected command records](trace/commands.jsonl)
 
-For one fixed equal-radiance incoherent source I obtain the optimal trace-distance error at every transmitted power and the inverse power law. Complementary delays and programmable contraction meshes approximate the frontier uniformly over a finite band, including changes of rank, with an explicit error bound.
+**Claim:** **Partial result** — sharp spectral power versus accuracy frontier and causal delay-line synthesis proved **only** for an equal-radiance incoherent source with covariance $s(\omega) I_d$, a target space of the same dimension $d$, and ideal frequency-independent mode converters.
+
+For this equal-radiance source class, the normalized output covariance cap $R \le I/\tau$ is the maximum brightness theorem (`arXiv:2608.12578`, *Maximum brightness theorem for waves*) specialized to equal input powers, yielding the optimal trace-distance frontier and inverse power law at every transmitted power. Complementary delays and programmable contraction meshes approximate the frontier uniformly over a finite band, including changes of rank, with an explicit error bound. For a general non-white source covariance (unequal input brightnesses) or differing input/output dimensions, the reachable set and frontier differ and remain open.
 
 The mode class includes independent azimuthal populations and polarization blocks. The pointwise optimum is approached uniformly by a single causal network for Lipschitz targets. The model uses ideal passive components and includes an allowance for measured implementation error.
 
@@ -18,6 +20,6 @@ No earlier solution found for the card. The passive eigenvalue constraint and pr
 
 I checked the catalogue and searched the submission archive, including closed issues and comments. The command extract uses the local copy of the official founding index in q20 and the public contributions snapshot in s20.json. It omits transport, private data, repeated searches and unrelated work. OpenAI Codex assisted with literature review, mathematical development, checks and writing.
 
-Sharp spectral power versus accuracy and causal delay synthesis for incoherent light. Whole question for the specified equal-radiance source and band of programmable targets. The argument is analytic. Run `python3 -O check.py` with Python 3.10 or later for the accompanying finite checks. These use the standard library and were repeated on a second CPU host. The outputs should match check_output.txt. There is no official checking program for this problem.
+Partial result on PC-1551 (equal-radiance source $s(\omega)I_d$, equal target dimension $d$, and ideal frequency-independent mode converters; the general non-white source covariance case remains open). The argument is analytic. Run `python3 -O check.py` with Python 3.10 or later for the accompanying finite checks. These use the standard library and were repeated on a second CPU host. The outputs should match check_output.txt. There is no official checking program for this problem.
 
 Text and data are licensed under CC BY 4.0 and code under Apache-2.0.

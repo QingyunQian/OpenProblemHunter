@@ -1,6 +1,6 @@
-# A forward Hankel criterion for both pole products
+# A forward Hankel moment restatement and finite high-spin cutoff for both pole products
 
-At each pole the test below uses only the pole locations. It involves no partial-wave projections, angular integration or unknown spectral weights. For a finite spectrum I also give a finite tail cutoff for testing positivity and a decision algorithm for rational locations.
+**Claim:** **Partial result.** By the identity $m_\ell = \sum_j c_j [j(j+1)]^\ell$ proved below, the forward Hankel inequalities at each pole $h$ are an equivalent moment-problem restatement of the nonnegativity of all Legendre coefficients $c_j \ge 0$ (the definition of unitarity in PC-5328) rather than an explicit characterization in terms of the pole locations themselves, and for infinite spectra they do not give a finite or effective test. The concrete new contributions here are: (1) a finite high-spin cutoff $J$ yielding a terminating decision algorithm for finite spectra with rational pole locations (Section "A finite high-spin cutoff"), and (2) the explicit symmetric-amplitude counterexample $(1,5,6)$ violating unitarity at a finite size-five determinant. Explicit pole-location conditions for general and infinite spectra remain open.
 
 **Sign convention.** Write $h=\mu_k$, $x=1+2t/h$. I normalize each physical residue by its positive forward value, so $R(1)=1$. For the displayed ordered amplitude the coefficient of $1/(h-s)$ is positive forward. The complex-analysis coefficient of $1/(s-h)$ is **negative** forward, even for the single pole of Eq. (10) of [the source](https://arxiv.org/html/2607.27300v1). If literal complex residues are required to have nonnegative coefficients, there are no nonempty ordered spectra. For the symmetric amplitude the coefficient of $1/(s-h)$ is positive forward. Thus both the literal version and the forward-positive convention suggested by the spacing question are covered.
 
@@ -58,3 +58,7 @@ $$
  {635603431212363775732957584}.
 $$
 This certificate requires only the first nine forward coefficients. The accompanying integer and rational checks reproduce the determinant and test the one-pole and telescoping normalizations.
+
+## Scope and open part
+
+Submitted as a **partial result**: as established above, $m_l = \sum_j c_j [j(j+1)]^l$ makes the forward Hankel positivity condition an equivalent moment-problem restatement of $c_j \ge 0$ (the definition of unitarity) rather than an explicit criterion in the pole locations, and for infinite spectra it does not supply a finite or effective decision procedure. The new contributions are the finite high-spin cutoff $J$ with a terminating exact decision algorithm for finite spectra at rational pole locations, and the explicit symmetric-amplitude counterexample $(1,5,6)$. Finding explicit pole-location conditions for general and infinite spectra remains open.

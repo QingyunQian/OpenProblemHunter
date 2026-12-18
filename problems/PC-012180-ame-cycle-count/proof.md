@@ -2,7 +2,9 @@
 
 Qingyun Qian · PC-12180
 
-For each party count $N\ge2$ the answer below is a finite sum of integer comparisons. Its ingredients are factorials, a bit length, subsets, permutation cycle counts and integer arithmetic. It applies to unrestricted pure states including nonstabilizer states with arbitrary complex amplitudes. The cutoff is extremely large. It serves to give an exact function of $N$ and a finite certificate theorem, not a practical table of new low-dimensional values.
+**Claim:** **Partial result** — an explicit effective decision procedure and finite two-sided cycle-sum certificate with a proved stopping index for $\mathrm{AME}(N,d)$.
+
+For each party count $N\ge2$, the construction below expresses $d_{\min}(N)$ as a finite sum of integer comparisons using factorials, a bit length, subsets, permutation cycle counts, and integer arithmetic, applying to unrestricted pure states including nonstabilizer states with arbitrary complex amplitudes. While Tarski–Seidenberg real-quantifier elimination together with the prime-field upper bound $d_{\min}(N) \le p$ already ensures in principle that a finite decision procedure exists for each $(N,d)$, and while the explicit cutoff here is far too large to evaluate Formula (1) for any open case (so outstanding cases such as $\mathrm{AME}(8,4)$ remain unsettled), the new contribution is this concrete two-sided permutation cycle-sum certificate with an explicit finite stopping index $k$ and algebraic witness recovery.
 
 ## 1. The formula
 
@@ -105,4 +107,4 @@ Here is a finite way to take the limit without assuming a unique branch. Clear d
 
 ## Context
 
-The balanced-cut purity approach is classical, see [Multipartite Entanglement and Frustration](https://arxiv.org/abs/0910.3134). Compare the [complete marginal hierarchy](https://arxiv.org/abs/2008.02124), [seven-party classification](https://arxiv.org/abs/2608.01011) and [odd prime-power constructions](https://arxiv.org/abs/2609.11796). For individual dimensions these methods and specialized exclusion results can be much more economical. The contribution here is one two-sided cycle statistic, a proved universal finite stopping index, the first-success formula and algebraic witness recovery. I have not evaluated the enormous stopping index sum to settle any named outstanding small case such as AME(8,4).
+The balanced-cut purity approach is classical, see [Multipartite Entanglement and Frustration](https://arxiv.org/abs/0910.3134). Compare the [complete marginal hierarchy](https://arxiv.org/abs/2008.02124), [seven-party classification](https://arxiv.org/abs/2608.01011) and [odd prime-power constructions](https://arxiv.org/abs/2609.11796). For individual dimensions these methods and specialized exclusion results can be much more economical. Moreover, a finite decision procedure for each $(N,d)$ (and thus for $d_{\min}(N) \le p$) already follows in principle from Tarski–Seidenberg decidability. Submitted as a **partial result**, the specific contribution here is the explicit two-sided permutation cycle-sum statistic with a proved finite stopping index, the first-success indicator formula, and algebraic witness recovery. Because the stopping index is astronomical, Formula (1) cannot be evaluated to settle any named outstanding small case such as $\mathrm{AME}(8,4)$, which remains open.
