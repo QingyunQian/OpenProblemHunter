@@ -1,0 +1,98 @@
+============================================================================
+TEST 1: Exact 5-Line Quantum Markov Merging Lemma & Chain-Rule Invariance
+============================================================================
+  Overlap consistency ||rho_BC - lam_BC||_1    = 1.401e-16
+  Input Markov errors I(A:C|B), I(B:D|C)       = 0.000e+00, -8.882e-16
+  Petz CPTP completeness errors                = 3.577e-15, 2.438e-15
+  Merged marginal errors ||tau_ABC - rho_ABC|| = 2.230e-15, ||tau_BCD - lam_BCD|| = 2.162e-15
+  Full reconstruction ||tau_merged - tau||_1   = 2.601e-15
+  Merged Markov errors I(A:CD|B), I(AB:D|C)    = 4.441e-16, -4.441e-16
+  Chain-rule fill-in |I(A:B|CD) - I(A:B|C)|    = 0.000e+00
+  [PASS] Test 1 passed to machine precision.
+
+============================================================================
+TEST 2: Theorem 1 (gamma_LW = 0) — Unconditional 10-Layer Petz Recovery
+============================================================================
+  Bulk sigma^alpha: S_total=144 bits (volume law), I_adj=6 bits, P0=0, M0=0, M1=0, corner=0, gamma_LW=0.0
+  Bulk sigma^beta: S_total=144 bits (volume law), I_adj=3 bits, P0=0, M0=0, M1=0, corner=0, gamma_LW=0.0
+  Layer 2 (Vertices V): sum S(V_v) = 36 == S(V) = 36 (exact product!)
+  Layer 1 (Reset D_R)       : wall P0=0, M0=0, M1(T,B,R,L)=[0, 0, 0, 0]
+  Layer 2 (Vertices)        : wall P0=0, M0=0, M1(T,B,R,L)=[0, 0, 0, 0]
+  Layer 3 (H-edges color 1) : wall P0=0, M0=0, M1(T,B,R,L)=[0, 0, 0, 0]
+  Layer 4 (H-edges color 2) : wall P0=0, M0=0, M1(T,B,R,L)=[0, 0, 0, 0]
+  Layer 5 (V-edges color 3) : wall P0=0, M0=0, M1(T,B,R,L)=[0, 0, 0, 0]
+  Layer 6 (V-edges color 4) : wall P0=0, M0=0, M1(T,B,R,L)=[0, 0, 0, 0]
+  Layer 7  (Faces color 1)  : wall P0=0, M0=0, M1(T,B,R,L)=[0, 0, 0, 0]
+  Layer 8  (Faces color 2)  : wall P0=0, M0=0, M1(T,B,R,L)=[0, 0, 0, 0]
+  Layer 9  (Faces color 3)  : wall P0=0, M0=0, M1(T,B,R,L)=[0, 0, 0, 0]
+  Layer 10 (Faces color 4)  : wall P0=0, M0=0, M1(T,B,R,L)=[0, 0, 0, 0]
+  Part (b) Non-stabilizer 2-sector HJPW state: I(V0:F)=0.0100 bits, I(V0:F|E)=0.000e+00, Petz ||rho_out - sigma||_1 = 3.391e-15
+  [PASS] Test 2 passed completely.
+
+============================================================================
+TEST 3: Theorems 2 & 3 — 4-Layer Bubble-Merging Circuit for rho^e <-> rho^m
+============================================================================
+  --- Direction 1: rho^e -> bubble of rho^m (24x24 torus, 1152 qubits) ---
+    L0 (pure rho^e)         : P0=0, M0=0, M1=0, gamma_LW=[0.5, 0.5, 0.5]
+    L1 (4 squares)          : P0=0, M0=0, M1=0, gamma_LW=[0.5, 0.5, 0.5] | 4 disjoint Petz gates VERIFIED (exact marginal match + P0=0)
+    L2 (2 strips)           : P0=0, M0=0, M1=0, gamma_LW=[0.5, 0.5, 0.5] | 2 disjoint Petz gates VERIFIED (exact marginal match + P0=0)
+    L3 (bridges+pocket)     : P0=0, M0=0, M1=0, gamma_LW=[0.5, 0.5, 0.5] | 2 disjoint Petz gates VERIFIED (exact marginal match + P0=0)
+    L4 (solid bubble)       : P0=0, M0=0, M1=0, gamma_LW=[0.5, 0.5, 0.5] | 1 disjoint Petz gates VERIFIED (exact marginal match + P0=0)
+  --- Direction 2: rho^m -> bubble of rho^e (24x24 torus, 1152 qubits) ---
+    L0 (pure rho^m)         : P0=0, M0=0, M1=0, gamma_LW=[0.5, 0.5, 0.5]
+    L1 (4 squares)          : P0=0, M0=0, M1=0, gamma_LW=[0.5, 0.5, 0.5] | 4 disjoint Petz gates VERIFIED (exact marginal match + P0=0)
+    L2 (2 strips)           : P0=0, M0=0, M1=0, gamma_LW=[0.5, 0.5, 0.5] | 2 disjoint Petz gates VERIFIED (exact marginal match + P0=0)
+    L3 (bridges+pocket)     : P0=0, M0=0, M1=0, gamma_LW=[0.5, 0.5, 0.5] | 2 disjoint Petz gates VERIFIED (exact marginal match + P0=0)
+    L4 (solid bubble)       : P0=0, M0=0, M1=0, gamma_LW=[0.5, 0.5, 0.5] | 1 disjoint Petz gates VERIFIED (exact marginal match + P0=0)
+  [PASS] Test 3 passed completely in BOTH directions.
+
+============================================================================
+TEST 4: Contrast — Dry and Wet Boundaries Violate M1 by Exactly log 2
+============================================================================
+  Dry boundary (rho^e -> |+>)   : P0=0, M0=0, 2*gamma_wet=0, 2*gamma_dry=1
+  Wet boundary (|+> -> rho^e)   : P0=0, M0=0, 2*gamma_wet=1, 2*gamma_dry=0
+  [PASS] Test 4 matches Yang-Shi-Lee Table I exactly.
+
+============================================================================
+TEST 5: Theorem 4(b) — Algebraic Framing Obstruction Between rho^e & rho^f
+============================================================================
+  Torus logical W-loops [W_bar_x, W_bar_y] = 0 (commuting -> 4-point classical simplex)
+  Affine wall-generator solution space: dim = 8 (256 solutions)
+  Symplectic pairing [g(0), g(1)] across ALL solutions: {0: 0, 1: 256}
+  2-plaquette rho^f partial transpose: min eig = -0.1250, E_N = 1.0000 bits (ENTANGLED)
+  2-vertex    rho^e partial transpose: E_N = 0.0000e+00 bits (SEPARABLE)
+  [PASS] Test 5 passed completely.
+
+============================================================================
+TEST 6: Theorem 4(c) — Dehn-Twist Obstruction for rho^m(D_4) vs rho^m(Q_8)
+============================================================================
+  D_4: |C_g|=[1, 1, 2, 2, 2], #comm_pairs=40, |Sigma(T^2)|=22, |C_{g,h}|=[1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+  Q_8: |C_g|=[1, 1, 2, 2, 2], #comm_pairs=40, |Sigma(T^2)|=22, |C_{g,h}|=[1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+  Dehn twist T cycle lengths on Sigma(T^2):
+    D_4: [1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 4]  (#fixed=8, #2-cycles=5, #4-cycles=1)
+    Q_8: [1, 1, 1, 1, 1, 1, 1, 1, 2, 4, 4, 4]  (#fixed=8, #2-cycles=1, #4-cycles=3)
+  [PASS] Test 6 passed: identical static ICS, strictly distinct Dehn-twist automorphisms.
+
+============================================================================
+TEST 7: Theorem 4(a) — Universal Rotated-Petz Recovery Stability Bound
+============================================================================
+  eps=0.2500: I(A:C|B)=2.866e-03 nats, ||rho - R_univ(rho_AB)||_1=5.478e-02 <= bound=7.572e-02
+  eps=0.1000: I(A:C|B)=4.644e-04 nats, ||rho - R_univ(rho_AB)||_1=2.208e-02 <= bound=3.048e-02
+  eps=0.0300: I(A:C|B)=4.196e-05 nats, ||rho - R_univ(rho_AB)||_1=6.646e-03 <= bound=9.161e-03
+  eps=0.0050: I(A:C|B)=1.167e-06 nats, ||rho - R_univ(rho_AB)||_1=1.109e-03 <= bound=1.528e-03
+  eps=0.0001: I(A:C|B)=4.668e-10 nats, ||rho - R_univ(rho_AB)||_1=2.218e-05 <= bound=3.056e-05
+  [PASS] Test 7 passed: dimension-independent rotated-Petz bound verified.
+
+============================================================================
+TEST 8: Theorem 5 — Sturmian Curvature Obstruction & Spurious B-D M1
+============================================================================
+  Digital circle R= 500: #runs= 144, convex [a,a,b,b]=3, concave [b,b,a,a]=0, max Delta^2_W={2: 1, 3: 1, 5: 1, 10: 0}
+  Digital circle R=2000: #runs= 584, convex [a,a,b,b]=5, concave [b,b,a,a]=0, max Delta^2_W={2: 1, 3: 1, 5: 1, 10: 1}
+  Digital circle R=5000: #runs=1462, convex [a,a,b,b]=4, concave [b,b,a,a]=0, max Delta^2_W={2: 1, 3: 1, 5: 1, 10: 1}
+  Depth-2 CZ 1D cluster along B-D cut: P0=0, M0=0, spurious M1=1 bit!
+  2D cluster state (Zou-Haah): P0=0, axis-aligned M1=0, corner I(Eh:Ev|V)=1 bit!
+  [PASS] Test 8 passed completely.
+
+============================================================================
+ALL 8 INDEPENDENT VERIFICATION SUITES PASSED WITH ZERO FAILURES.
+============================================================================
