@@ -842,6 +842,49 @@ def run_suite_3() -> None:
         check(np.allclose(lhs, rhs, atol=TOL),
               f"3d Z_{n} x Z_{L_zn} twist: exact identity T W T^dag = Z^dag W (boosts momentum by e^(-2pi i q/{n}))")
 
+    # --- 3e. Proposition 1.3: Explicit S_FDLU != S_UAL witness |psi_L^ZZ> = exp(-i H_L) |+>^{x L} ---
+    # Check exact analytical X_0 and X_0 X_r formulas against full 2^L statevector evolution and verify strictly positive
+    # connected correlator at all distances 1 <= r <= L//2 (implying |psi_L^ZZ> cannot lie in S_FDLU(xi) once L >= 4 xi + 4).
+    for L_zz in (6, 8, 10):
+        dim_zz = 2 ** L_zz
+        ket_plus = np.ones(dim_zz, dtype=complex) / math.sqrt(dim_zz)
+        H_zz = np.zeros((dim_zz, dim_zz), dtype=complex)
+        J_mat = np.zeros((L_zz, L_zz))
+        for x in range(L_zz):
+            for y in range(x + 1, L_zz):
+                d_ring = min(y - x, L_zz - (y - x))
+                J_xy = 0.25 * math.exp(-d_ring)
+                J_mat[x, y] = J_mat[y, x] = J_xy
+                H_zz += J_xy * embed_two_site(np.kron(SZ, SZ), x, y, L_zz)
+        # H_zz is strictly diagonal in computational basis, so exp(-i H_zz) is exact elementwise
+        psi_zz = np.exp(-1j * np.diag(H_zz)) * ket_plus
+        X0 = kron_list([SX] + [np.eye(2, dtype=complex)] * (L_zz - 1))
+        exp_X0 = float(np.real(np.vdot(psi_zz, X0 @ psi_zz)))
+        analytic_X0 = math.prod(math.cos(2.0 * J_mat[0, y]) for y in range(1, L_zz))
+        max_diff = abs(exp_X0 - analytic_X0)
+        min_conn = float("inf")
+        min_lb = float("inf")
+        for r in range(1, L_zz // 2 + 1):
+            ops_r = [np.eye(2, dtype=complex)] * L_zz
+            ops_r[0] = SX
+            ops_r[r] = SX
+            Xr0 = kron_list(ops_r)
+            exp_X0Xr = float(np.real(np.vdot(psi_zz, Xr0 @ psi_zz)))
+            conn_num = exp_X0Xr - exp_X0 * exp_X0
+            prod_plus = math.prod(math.cos(2.0 * (J_mat[0, y] + J_mat[r, y])) for y in range(L_zz) if y not in (0, r))
+            prod_minus = math.prod(math.cos(2.0 * (J_mat[0, y] - J_mat[r, y])) for y in range(L_zz) if y not in (0, r))
+            prod_single = math.prod(math.cos(2.0 * J_mat[0, y]) * math.cos(2.0 * J_mat[r, y]) for y in range(L_zz) if y not in (0, r))
+            conn_exact = 0.5 * (prod_plus + prod_minus) - (math.cos(2.0 * J_mat[0, r]) ** 2) * prod_single
+            conn_lb = (math.sin(2.0 * J_mat[0, r]) ** 2) * prod_single
+            max_diff = max(max_diff, abs(conn_num - conn_exact))
+            min_conn = min(min_conn, conn_num)
+            min_lb = min(min_lb, conn_num - conn_lb)
+        check(
+            max_diff < 1e-13 and min_conn > 0.0 and min_lb >= -1e-14,
+            f"3e Prop 1.3 (S_FDLU != S_UAL witness |psi_L^ZZ>, L={L_zz}): exact connected X_0 X_r match "
+            f"(max err={max_diff:.2e}, min <X_0 X_r>_c={min_conn:.3e} >= sin^2 lower bound)"
+        )
+
 
 def main() -> int:
     print("==========================================================================")

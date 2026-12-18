@@ -44,5 +44,8 @@ PC-005660 Unified Operator-Algebraic LSM Framework — Verification Suite
   [PASS] 3c Lemma U2 (polar local unitary approximation): ||U~ - W_cut|| <= 3 delta verified (max ratio=1.0002)
   [PASS] 3d Z_2 x Z_6 twist: exact identity T W T^dag = Z^dag W (boosts momentum by e^(-2pi i q/2))
   [PASS] 3d Z_3 x Z_6 twist: exact identity T W T^dag = Z^dag W (boosts momentum by e^(-2pi i q/3))
+  [PASS] 3e Prop 1.3 (S_FDLU != S_UAL witness |psi_L^ZZ>, L=6): exact connected X_0 X_r match (max err=6.66e-16, min <X_0 X_r>_c=1.456e-03 >= sin^2 lower bound)
+  [PASS] 3e Prop 1.3 (S_FDLU != S_UAL witness |psi_L^ZZ>, L=8): exact connected X_0 X_r match (max err=2.22e-16, min <X_0 X_r>_c=3.734e-04 >= sin^2 lower bound)
+  [PASS] 3e Prop 1.3 (S_FDLU != S_UAL witness |psi_L^ZZ>, L=10): exact connected X_0 X_r match (max err=1.44e-15, min <X_0 X_r>_c=8.491e-05 >= sin^2 lower bound)
 
 ALL VERIFICATION CHECKS PASSED SUCCESSFULLY.

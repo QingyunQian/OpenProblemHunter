@@ -85,25 +85,52 @@ Each output of a mean is repeated on its pair. Singletons copy through. Impose $
 
 ### Smoothing with arbitrary parameters
 
-For **any** sequence of these alternating mean operations on data in $[0,1]$ with arbitrary parameters in $[0,1]$, after $m$ steps the neighbouring differences are $O((1+m)^{-1/2})$ in supremum norm. Here are details to ensure that dependence between the two evolutions creates no regularity assumption.
+For **any** sequence of these alternating mean operations on data in $[0,1]$ with arbitrary parameters in $[0,1]$, after $m$ steps the neighbouring differences are $O((1+m)^{-1/2})$ in supremum norm, with constants depending only on the fixed squeezing. Here are the complete details showing why dependence between the two evolutions introduces no extra regularity assumption.
 
-After any $b$ steps starting from $f$, the resulting value at $i$ lies between $(A_b f)_i$ and $\phi^{-1}((A_b\phi(f))_i)$ by iteration of the two bounding means. Both endpoints are averages of $f$ with probability weights comparable to the heat row, the second by reweighting by $1/(1-\epsilon f)$ and normalizing. Thus the actual value also has such a representation. Two rows starting at distance $\le r$ with $b=\lceil C_3r^2\rceil$ have a common probability mass at least $\kappa>0$ in these representations. Indeed the heat rows have $\ell^1$ distance $O(r/\sqrt b)$ by Section 1, and $C_3$ can be fixed large. This assertion is used only for $b\le L$.
+Let $\bar{A}_k$ denote the single-step nearest-neighbor Markov averaging matrix at step $k$. By iteration of the two bounding means over any $b$ steps starting from $f \in [0,1]$, the resulting value at site $i$ lies between $(A_b f)_i$ and $\phi^{-1}((A_b\phi(f))_i)$. Both endpoints are convex averages of $f$ with probability weights comparable to the heat row $A_b(i,\cdot)$: the second endpoint follows by differentiating wrt $f$ (and by the Radon--Nikodym reweighting $1/(1-\epsilon f)$ normalized to total mass $1$), which bounds the density ratio relative to $A_b(i,\cdot)$ above and below by positive constants depending only on the fixed squeezing. Hence the actual value at $i$ admits a probability representation $\sum_\ell \mu_i(\ell) f(\ell)$ dominating $c_1 A_b(i,\cdot)$ for a fixed $c_1 \in (0,1]$ depending only on the squeezing.
 
-Write $\omega_m(r)$ for the largest oscillation at distance $\le r$ after $m$ operations, for positive integer $r$. Couple the two rows identically on their common mass and arbitrarily on the rest. For integer $D$ large enough, uniformly in $m\ge b$,
+**Exact forcing identity.** At a single step $k$, write $p_i := (\bar{A}_k f_k)_i = \sum_\ell w_{i,\ell} f_{k,\ell}$ for the linear nearest-neighbor average (with $\sum_\ell w_{i,\ell} = 1$, supported on neighboring sites at distance $\le 1$). Expanding $\phi(f_{k,\ell})$ around $p_i$ to second order gives
 $$
- \omega_m(r)\le (1-\kappa/2)\omega_{m-b}(Dr).
+ \phi(f_{k,\ell}) = \phi(p_i) + \phi'(p_i)(f_{k,\ell} - p_i) + R_2(p_i, f_{k,\ell}), \qquad |R_2(p_i, f_{k,\ell})| \le \tfrac12 \|\phi''\|_{L^\infty([0,1])}|f_{k,\ell}-p_i|^2.
 $$
-Indeed each unequal coupled pair at distance $h$ costs at most $(1+h/(Dr))\omega_{m-b}(Dr)$ by chaining. The expected $h$ is $O(r)$ by the Gaussian bound. Iterate with $r,Dr,\ldots$ while there is time for the next block. The geometric sum of the lengths gives $\omega_m(r)\le C(r/\sqrt{m+1})^\eta$ for some $0<\eta<1$.
+Multiplying by $w_{i,\ell}$ and summing over $\ell$ annihilates the linear term $\sum_\ell w_{i,\ell}(f_{k,\ell} - p_i) = 0$. Since $\sum_\ell w_{i,\ell}|f_{k,\ell} - p_i|^2 = \frac{1}{2}\sum_{\ell,\ell'} w_{i,\ell}w_{i,\ell'}|f_{k,\ell} - f_{k,\ell'}|^2 \le \frac{1}{2}\|\nabla f_k\|_\infty^2$, applying $\phi^{-1}$ and the mean value theorem (with $\inf_{[0,1]}\phi' > 0$ and $\|\phi''\|_{L^\infty([0,1])} < \infty$ at fixed squeezing) yields the exact forcing decomposition
+$$
+ f_{k+1} = \bar{A}_k f_k + q_k, \qquad \|q_k\|_\infty \le C_0 \|\nabla f_k\|_\infty^2.
+$$
 
-For the gradient improvement let $A$ be the maximum of $\sqrt{m+1}\|\nabla f_m\|_\infty$ over all times in the finite evolution. At a maximizing time $m$, split off the last $b\le m/2$ layers. Each operation is linear averaging plus a forcing bounded by a constant times the squared pair difference, by the formula for $M_z$. Convolving each forcing with a gradient kernel and applying the Hölder estimate to the first term gives
+**Explicit Hölder coupling modulus $(\kappa, D, \eta)$.** Write $\omega_m(r) := \max_{|i-i'|\le r}|f_m(i) - f_m(i')|$ for positive integer $r$. Given $|i - i'| \le r$ and block length $b = \lceil C_3 r^2 \rceil$, Section 1 gives $\|A_b(i,\cdot) - A_b(i',\cdot)\|_{\ell^1} \le C_1 r/\sqrt{b}$, so fixing $C_3 := \lceil 4 C_1^2 \rceil$ ensures $\sum_\ell \min(A_b(i,\ell), A_b(i',\ell)) \ge 1 - \frac{1}{2} C_1 r/\sqrt{b} \ge \frac{3}{4}$. Since the representations $\mu_i, \mu_{i'}$ of the $b$-step update from time $m-b$ to $m$ both dominate $c_1 A_b$, their overlap satisfies
 $$
- \frac A{\sqrt{m+1}}\le
- C b^{-1/2}\big(\sqrt b/\sqrt{m+1}\big)^\eta+
- C\sqrt b\, A^2/(m+1).
+ \kappa := \sum_\ell \min\big(\mu_i(\ell), \mu_{i'}(\ell)\big) \ge \frac{3}{4} c_1 > 0,
 $$
-If $A$ were arbitrarily large, $m$ would be large and $A/\sqrt{m+1}$ would tend to zero by the Hölder estimate. Take $b=\lfloor c(m+1)/A^2\rfloor$ with $c$ small fixed. This is eventually positive and at most $m/2$. The second term is at most half the left side and the first divided by the left side is $O_c(A^{-\eta})$, a contradiction. This proves the smoothing assertion.
+depending only on the fixed squeezing. Couple $(\ell, \ell')$ identically on mass $\kappa$ (contributing $0$ to $|f_{m-b}(\ell) - f_{m-b}(\ell')|$) and independently on the remaining mass $1-\kappa$. By the Gaussian tail bound of Section 1, $\mathbb{E}[|\ell - \ell'|] \le C_2 r$ for a fixed constant $C_2$ (as $|\ell - \ell'| \le |\ell - i| + r + |i' - \ell'|$ and $\sqrt{b} \lesssim r$). For any integer $D \ge 2$, chaining each unequal pair along intervals of length $\le Dr$ bounds $|f_{m-b}(\ell) - f_{m-b}(\ell')| \le (1 + |\ell - \ell'|/(Dr))\,\omega_{m-b}(Dr)$, so
+$$
+ \omega_m(r) \le \Bigl(1 - \kappa + \frac{C_2}{D}\Bigr)\omega_{m-b}(Dr) \le (1 - \kappa/2)\,\omega_{m-b}(Dr)
+$$
+upon fixing $D := \max\bigl(2, \lceil 2 C_2/\kappa \rceil\bigr)$. Iterating with $r_s = D^s r$ and $b_s = \lceil C_3 D^{2s} r^2 \rceil \le (C_3+1) D^{2s} r^2$, we can complete $K$ blocks whenever $\sum_{s=0}^{K-1} b_s \le m$, which holds for $K = \lfloor \log_D(\sqrt{c_4(m+1)}/r) \rfloor$ with $c_4 := (D^2-1)/(C_3+1)$ whenever $r \le \sqrt{c_4(m+1)}$. Since $\omega_0 \le 1$, this yields
+$$
+ \omega_m(r) \le (1 - \kappa/2)^K \le C_{\mathrm{Hol}}\Bigl(\frac{r}{\sqrt{m+1}}\Bigr)^{\eta}, \qquad \eta := \frac{\log\big((1 - \kappa/2)^{-1}\big)}{\log D} \in (0, 1),
+$$
+with $C_{\mathrm{Hol}} := \max(1, c_4^{-\eta/2})(1-\kappa/2)^{-1}$ (and trivially true when $r > \sqrt{c_4(m+1)}$ because $\omega_m \le 1$).
 
-In particular $\|\nabla u_0\|_\infty\lesssim 1/R$. The forward evolution retains this bound throughout. Indeed heat averaging preserves a Lipschitz bound up to a fixed factor by the centre walk, and on the first $j$ steps Duhamel adds at most $C\sqrt j$ times the square of the maximum preceding gradient. Induction gives $C'/R$ up to $j=c'L$ for a sufficiently large $C'$ and sufficiently small fixed $c'>0$. Thereafter use the smoothing assertion. Monotonicity gives total variation at most one.
+**Duhamel gradient bootstrap.** Let $A := \max_{0 \le m \le L} \sqrt{m+1}\|\nabla f_m\|_\infty$ over all times in the finite evolution, and fix a maximizing time $m$. By the Hölder estimate at $r=1$,
+$$
+ \frac{A}{\sqrt{m+1}} = \|\nabla f_m\|_\infty \le \omega_m(1) \le C_{\mathrm{Hol}}(m+1)^{-\eta/2} \implies m + 1 \ge \Bigl(\frac{A}{C_{\mathrm{Hol}}}\Bigr)^{2/(1-\eta)}.
+$$
+Split off the last $b$ layers with integer $1 \le b \le m/2$, and write $\bar{A}_{k,m}$ for the linear transition kernel from step $k$ to $m$. Iterating the exact forcing identity $f_{k+1} = \bar{A}_k f_k + q_k$ gives Duhamel's formula
+$$
+ \nabla f_m = \nabla\big(\bar{A}_{m-b,m} f_{m-b}\big) + \sum_{k=m-b}^{m-1} \nabla\big(\bar{A}_{k+1,m} q_k\big).
+$$
+By Section 1, the zero-sum spatial difference kernel $\nabla \bar{A}_{m-b,m}(i,\cdot)$ has $\ell^1$ norm $O(b^{-1/2})$ and Gaussian tail on scale $\sqrt{b}$, so subtracting $f_{m-b}(i)$ gives $\|\nabla(\bar{A}_{m-b,m} f_{m-b})\|_\infty \le C_5 b^{-1/2} \omega_{m-b}(\sqrt{b})$. Likewise $\|\nabla \bar{A}_{k+1,m}\|_{\ell^\infty\to\ell^\infty} \le C_5 (m-k)^{-1/2}$ (bounded by $C_5$ at $k=m-1$). Since $k \ge m - b \ge m/2$, we have $m-b+1 \ge (m+1)/2$, $\|\nabla f_k\|_\infty \le A/\sqrt{k+1} \le \sqrt{2}\,A/\sqrt{m+1}$, and $\|q_k\|_\infty \le 2 C_0 A^2/(m+1)$. Applying the Hölder estimate to $f_{m-b}$ and summing $(m-k)^{-1/2}$ over $k=m-b,\dots,m-1$ gives
+$$
+ \frac{A}{\sqrt{m+1}} \le C_6\, b^{-1/2}\Bigl(\frac{\sqrt{b}}{\sqrt{m+1}}\Bigr)^{\eta} + C_7\, \frac{\sqrt{b}\, A^2}{m+1},
+$$
+where $C_6 := 2^{\eta/2} C_5 C_{\mathrm{Hol}}$ and $C_7 := 4 C_0 C_5$. Set $c := (4 C_7)^{-2} > 0$ and $b := \lfloor c(m+1)/A^2 \rfloor$. If $A \ge A_{\max}$ with $A_{\max} > 0$ chosen large enough that
+$$
+ A_{\max}^2 \ge 4 c, \qquad c\, C_{\mathrm{Hol}}^{-2/(1-\eta)} A_{\max}^{2\eta/(1-\eta)} \ge 2, \qquad 2^{(1-\eta)/2} C_6\, c^{-(1-\eta)/2} A_{\max}^{-\eta} \le \frac{1}{4},
+$$
+then (i) $m + 1 \ge (A/C_{\mathrm{Hol}})^{2/(1-\eta)} \ge 2$ gives $m \ge 1$, so $b \le c(m+1)/A^2 \le \frac{1}{4}(m+1) \le m/2$, and (ii) $c(m+1)/A^2 \ge 2$, so $b \ge \frac{1}{2} c(m+1)/A^2 \ge 1$. Substituting this $b$ bounds the second term by $C_7\sqrt{c}\,\frac{A}{\sqrt{m+1}} = \frac{1}{4}\frac{A}{\sqrt{m+1}}$ and the first term by $2^{(1-\eta)/2} C_6 c^{-(1-\eta)/2} A^{-\eta} \frac{A}{\sqrt{m+1}} \le \frac{1}{4}\frac{A}{\sqrt{m+1}}$, yielding $\frac{A}{\sqrt{m+1}} \le \frac{1}{2}\frac{A}{\sqrt{m+1}}$, a contradiction. Thus $A \le A_{\max}$, proving the smoothing assertion.
+
+**Forward bound $\sup_j \|\nabla d_j\|_\infty \lesssim 1/R$.** Since $u_0$ sits at backward depth $m \asymp L \asymp R^2$, smoothing gives $\|\nabla u_0\|_\infty \le A_{\max}/\sqrt{L+1} \lesssim 1/R$. For the forward evolution $d_j$ ($0 \le j \le L$), let $M_j := \max_{0 \le k \le j} \|\nabla d_k\|_\infty$. By Section 1, linear averaging preserves Lipschitz bounds up to a fixed factor $C_{\mathrm{lin}}$, and Duhamel with the gradient kernel over $j$ steps adds at most $C_8 \sqrt{j}\, M_j^2$. Fix $C' := 2 C_{\mathrm{lin}} A_{\max}$ and $c' > 0$ small enough that $C_8 \sqrt{c'}\, C'^2 \le \frac{1}{2} C'$. For $0 \le j \le c' L$ (so $\sqrt{j} \le \sqrt{c'} R$), induction on $j$ maintains $M_j \le C'/R$. For $j > c' L$, applying the smoothing assertion directly to the forward alternating-mean evolution gives $\|\nabla d_j\|_\infty \le A_{\max}/\sqrt{j+1} \le A_{\max}/\sqrt{c' L} \lesssim 1/R$. Monotonicity preserves $[0,1]$-bounds and gives total variation at most one.
 
 ### Cancellation identities
 
@@ -153,12 +180,30 @@ For $p=2,4$ the eighth norm in probability of the right side is at most
 $$
  C\, R^{1/p}(w/R).                           \tag{7}
 $$
-To see this, the difference between $d_{j+a'}$ and the heat evolution of $d_{j+a}$ is bounded in $\ell^p$ by $CR^{1/p}(w/R)^2$ by summing (4). For the random part first compare with the unchanged starting diagonal. For a segment of length $\le w^2$ and diagonal $f$,
+
+**Proof of the commutator Schatten estimate.** For a segment $B$ of length $\le w^2$ and any real diagonal matrix $D_f = \operatorname{diag} f$, we claim
 $$
- \big\|\|[B,\operatorname{diag}f]\|_{S_p}\big\|_{L^8}
- \lesssim w\|\nabla f\|_p .
+ \big\|\|[B, D_f]\|_{S_p}\big\|_{L^8} \lesssim w\|\nabla f\|_p \qquad (p \in \{2,4\}).
 $$
-Partition into intervals of length $\lceil w\rceil$ and group blocks by signed offset $r$. At each offset the Schatten powers sum over blocks with disjoint rows and columns. Subtract one scalar on the span of the paired intervals. The oscillation is bounded by $C((1+|r|)w)^{1-1/p}$ times the $\ell^p$ gradient on that span. The eighth norm of the block Schatten norm is $O(w^{1/p}e^{-cr^2})$ by its operator norm bound one and (1) applied to its squared Frobenius norm. Each gradient occurs in at most $2+|r|$ spans. Minkowski and summation over offsets prove the estimate. Taking expectations also controls the deterministic difference of the unchanged and heat-evolved diagonals. Now use (5).
+Partition the wire lattice into disjoint contiguous intervals $I_k$ of length $q := \lceil w \rceil$, and let $\Pi_{I_k}$ be the coordinate projection onto $I_k$. Decompose $[B, D_f] = \sum_{r \in \mathbb{Z}} T_r$ by signed block offset $r$, where $T_r := \sum_k T_{r,k}$ and $T_{r,k} := \Pi_{I_k} [B, D_f] \Pi_{I_{k+r}}$. For each fixed $r$, the blocks $\{T_{r,k}\}_k$ have pairwise orthogonal ranges and pairwise orthogonal supports, so $\|T_r\|_{S_p}^p = \sum_k \|T_{r,k}\|_{S_p}^p$. Let $J_{k,r}$ be the minimal contiguous interval containing $I_k \cup I_{k+r}$ (of length $\le (2+|r|)q$), and choose a constant $c_{k,r}$ equal to $f$ at one endpoint of $J_{k,r}$. Since $c_{k,r} I$ commutes with $B$, we may replace $f$ by $f - c_{k,r}$ inside $T_{r,k}$: setting $B_{k,r} := \Pi_{I_k} B \Pi_{I_{k+r}}$ and $\Delta_{k,r} := \max_{x \in J_{k,r}} |f(x) - c_{k,r}|$, we obtain
+$$
+ \|T_{r,k}\|_{S_p} \le 2\Delta_{k,r} \|B_{k,r}\|_{S_p}, \qquad \Delta_{k,r} \le \sum_{x \in J_{k,r}} |(\nabla f)(x)| \le \big((2+|r|)q\big)^{1-1/p} \|\nabla f\|_{\ell^p(J_{k,r})}.
+$$
+Since $\|B_{k,r}\| \le \|B\| \le 1$ and $p \in \{2,4\}$, Schatten interpolation yields $\|B_{k,r}\|_{S_p}^p \le \|B_{k,r}\|^{p-2} \|B_{k,r}\|_{S_2}^2 \le \|B_{k,r}\|_{S_2}^2$, hence $\|T_r\|_{S_p}^p \le 2^p \sum_k \Delta_{k,r}^p \|B_{k,r}\|_{S_2}^2$. For both $p=2$ and $p=4$, $8/p \ge 2 \ge 1$, so Minkowski's inequality in $L^{8/p}$ gives
+$$
+ \big\|\|T_r\|_{S_p}\big\|_{L^8}^p = \big\|\|T_r\|_{S_p}^p\big\|_{L^{8/p}} \le 2^p \sum_k \Delta_{k,r}^p \big\|\|B_{k,r}\|_{S_2}^2\big\|_{L^4}.
+$$
+By (1) applied to the squared Frobenius norm $\|B_{k,r}\|_{S_2}^2$, $\big\|\|B_{k,r}\|_{S_2}^2\big\|_{L^4} \lesssim q e^{-cr^2}$. Since each edge of $\nabla f$ belongs to at most $2+|r|$ spans $J_{k,r}$, summing over $k$ yields $\big\|\|T_r\|_{S_p}\big\|_{L^8}^p \lesssim q^p (2+|r|)^p e^{-cr^2} \|\nabla f\|_p^p$. Taking $p$-th roots and summing over $r \in \mathbb{Z}$ by the triangle inequality in $L^8(S_p)$ proves $\big\|\|[B, D_f]\|_{S_p}\big\|_{L^8} \lesssim q\|\nabla f\|_p \asymp w\|\nabla f\|_p$.
+
+**Three-term proof of (7).** Since $B$ is a product of local co-isometries, $B B^* = I$, so $B D_{j+a} B^* - D_{j+a} = [B, D_{j+a}] B^*$. Let $D_{j+a}^{\mathrm{heat}} := \mathbb{E}[B D_{j+a} B^*]$ denote the diagonal matrix obtained by linear heat evolution of $d_{j+a}$ over the $a'-a$ steps. Decompose
+$$
+ B D_{j+a} B^* - D_{j+a'} = [B, D_{j+a}] B^* + \bigl(D_{j+a} - \mathbb{E}[B D_{j+a} B^*]\bigr) + \bigl(D_{j+a}^{\mathrm{heat}} - D_{j+a'}\bigr).
+$$
+1. *Random commutator term:* Since $\|B^*\| \le 1$ and $\|\nabla d_{j+a}\|_p \le O(R)^{1/p} \|\nabla d_{j+a}\|_\infty \lesssim R^{1/p}/R$ by Section 2, the commutator Schatten estimate gives $\big\|\|[B, D_{j+a}] B^*\|_{S_p}\big\|_{L^8} \lesssim R^{1/p}(w/R)$.
+2. *Deterministic expectation term:* Writing $D_{j+a} - \mathbb{E}[B D_{j+a} B^*] = -\mathbb{E}[[B, D_{j+a}] B^*]$ and applying Jensen's inequality in $S_p$ bounds this deterministic term by $\mathbb{E}\|[B, D_{j+a}]\|_{S_p} \le \big\|\|[B, D_{j+a}]\|_{S_p}\big\|_{L^8} \lesssim R^{1/p}(w/R)$.
+3. *Deterministic nonlinear-forcing drift term:* Summing the $O(\|\nabla d_k\|_\infty^2) = O(R^{-2})$ per-step error in (4) over $a'-a \le w^2$ steps gives $\|D_{j+a}^{\mathrm{heat}} - D_{j+a'}\|_\infty \lesssim w^2 R^{-2}$, hence $\|D_{j+a}^{\mathrm{heat}} - D_{j+a'}\|_{S_p} \lesssim R^{1/p}(w/R)^2 \le R^{1/p}(w/R)$ (as $w \lesssim R$).
+
+Combining these three terms with (5) proves (7).
 
 Apply (2) to each successive difference. In the two norms of (6), taking the fourth root for the global sum, the resulting bounds are $C(w/R)^{1-1/p}$ for $p=2,4$, respectively. These are summable on the dyadic scales. This proves (6).
 
@@ -178,55 +223,106 @@ $$
  Y=K-KXK+K(XKX-C)K+E_3,\qquad
  \|E_3\|_F\lesssim\sqrt R\,\alpha_j^3 .                          \tag{8}
 $$
-This follows from the norm-convergent geometric series, using the Frobenius bound on one input. The conditional expectation of $XKX-C$ has Frobenius norm $\le \alpha_j^2\|J\|_F$. Indeed independent traceless rotations have mean zero, and $X H X=C$.
+This follows from the norm-convergent geometric series, using the Frobenius bound on one input. Write $\mathcal{F}_j$ for the $\sigma$-algebra generated by the suffix layers $> j$. Conditionally on $\mathcal{F}_j$, independent traceless rotations have mean zero, and $X H X=C$, so the conditional expectation of $XKX-C$ has Frobenius norm $\le \alpha_j^2\|J\|_F$.
 
-Let $v$ be any real vector of test values on input wires of this layer, $v_0=P_jv$, $v_1=v-v_0$. In testing the diagonal of $g^*Yg$ against $v_0$, rotations commute with the test, so the conditional contribution after the leading term is at most
+**Self-contained $L^4$ Hilbert-space martingale inequality.** Before proving (9) and (10), we record an elementary $L^4$ inequality for any martingale difference sum $S_M = \sum_{m=1}^M \zeta_m$ in a Hilbert space $(\mathcal{H}, \|\cdot\|)$ with respect to a filtration $(\mathcal{G}_m)$ (i.e. $\mathbb{E}[\zeta_m \mid \mathcal{G}_{m-1}] = 0$). Writing $S_m = S_{m-1} + \zeta_m$ and expanding $\|S_m\|^4 = (\|S_{m-1}\|^2 + 2\langle S_{m-1}, \zeta_m\rangle + \|\zeta_m\|^2)^2$, the term $4\|S_{m-1}\|^2\langle S_{m-1},\zeta_m\rangle$ has conditional mean zero, while
 $$
- C\|v_0\|_2\big(\alpha_j^2\|J\|_F+\sqrt R\,\alpha_j^3\big).
+ 4\langle S_{m-1},\zeta_m\rangle^2 + 2\|S_{m-1}\|^2\|\zeta_m\|^2 + 4\|\zeta_m\|^2\langle S_{m-1},\zeta_m\rangle \le 8\|S_{m-1}\|^2\|\zeta_m\|^2 + 2\|\zeta_m\|^4
 $$
-In testing against $v_1$, the $K$ term averages to zero. Replacing both $K$'s by $H$ in $-KXK$ gives exactly $-\langle v_1,e h^2\rangle$. For the error, in block $a$ only $X_a$ contributes to the mean, since $g_av_{1,a}g_a^*$ is centred and the other blocks are independent (vectors in matrix products denote diagonal matrices). Replacing the two diagonal blocks costs $C\alpha_j\|v_1\|_2\|J\|_F$. The remaining terms cost $C\sqrt R\,\alpha_j^2\|v_1\|_2$ by (8). Consequently
+by Cauchy--Schwarz and $4\|S_{m-1}\|\|\zeta_m\|^3 \le 2\|S_{m-1}\|^2\|\zeta_m\|^2 + 2\|\zeta_m\|^4$. Taking expectations and summing from $m=1$ to $k \le M$ yields
 $$
- Z_{j-1}=P_j Z_j+b_j+c_j+\xi_j ,
+ \mathbb{E}\|S_k\|^4 \le 8\sum_{m=1}^k \mathbb{E}\big[\|S_{m-1}\|^2\|\zeta_m\|^2\big] + 3\sum_{m=1}^k \mathbb{E}\|\zeta_m\|^4 \le 8 U V + 3 V^2,
 $$
-where $b_j=P_jb_j$, $P_jc_j=0$, the last term is conditionally centred, and
+where $U := \max_{1 \le m \le M} (\mathbb{E}\|S_m\|^4)^{1/2}$ and $V := \sum_{m=1}^M \|\zeta_m\|_{L^4(\mathcal{H})}^2$ (using Cauchy--Schwarz on each term and $\sum_m \|\zeta_m\|_{L^4(\mathcal{H})}^4 \le V^2$). Maximizing over $k$ gives $U^2 \le 8 U V + 3 V^2$, so $U \le (4+\sqrt{19})V \le 9 V$, i.e.,
+$$
+ \Big\|\sum_{m=1}^M \zeta_m\Big\|_{L^4(\mathcal{H})}^2 \le 9 \sum_{m=1}^M \|\zeta_m\|_{L^4(\mathcal{H})}^2.
+$$
+In particular, if $F(g_1,\dots,g_M) \in \mathcal{H}$ is a conditionally centred function ($\mathbb{E}[F \mid \mathcal{F}_j] = 0$) of independent variables $g_1,\dots,g_M$ given $\mathcal{F}_j$, and changing $g_a$ to an independent copy $\tilde{g}_a$ changes $F$ by at most $D_a$ ($\mathcal{F}_j$-measurable), then exposing $g_1,\dots,g_M$ sequentially defines martingale differences $\zeta_a := \mathbb{E}[F \mid \mathcal{F}_j, g_1,\dots,g_a] - \mathbb{E}[F \mid \mathcal{F}_j, g_1,\dots,g_{a-1}]$ with $\|\zeta_a\|_{\mathcal{H}} \le D_a$. Applying the inequality conditionally on $\mathcal{F}_j$ gives $\mathbb{E}[\|F\|_{\mathcal{H}}^4 \mid \mathcal{F}_j]^{1/2} \le 9\sum_{a=1}^M D_a^2$, and taking the $L^2(\mathcal{F}_j)$ norm yields
+$$
+ \|F\|_{L^4(\mathcal{H})}^2 \le 9 \Big\|\sum_{a=1}^M D_a^2\Big\|_{L^2}.
+$$
+
+**Derivation of (9).** Let $v$ be any real vector of test values on input wires of layer $j$, with $v_0 = P_j v$ and $v_1 = v - v_0$. Decompose $Z_{j-1} - P_j Z_j = b_j + c_j + \xi_j$, where $b_j := P_j\mathbb{E}[Z_{j-1}-P_j Z_j \mid \mathcal{F}_j]$, $c_j := (I-P_j)\mathbb{E}[Z_{j-1}-P_j Z_j \mid \mathcal{F}_j]$, and $\xi_j := Z_{j-1} - \mathbb{E}[Z_{j-1} \mid \mathcal{F}_j]$.
+- Testing the diagonal of $g^* Y g$ against $v_0$, the rotations $g_a$ commute with the block-constant vector $v_0$, so the leading term cancels against $P_j Z_j$, leaving $\mathbb{E}[\langle v_0, Z_{j-1} - P_j Z_j\rangle \mid \mathcal{F}_j]$ bounded in magnitude by $C\|v_0\|_2(\alpha_j^2\|J\|_F + \sqrt{R}\,\alpha_j^3)$ (the cubic term arising from the $O(|e|^3)$ correction in (4) and $O(e^4)$ in (8)).
+- Testing against $v_1$, the linear $K$ term averages to zero. Replacing both $K$'s by $H$ in $-KXK$ gives $-\langle v_1, e h^2\rangle$, which cancels the linear term in $Z_{j-1}$. For the remaining quadratic error, in block $a$ only $X_a$ contributes to the conditional expectation (since $g_a v_{1,a} g_a^*$ is centred and the other blocks are independent; vectors in matrix products denote diagonal matrices). Replacing the two diagonal blocks costs $C\alpha_j\|v_1\|_2\|J\|_F$, while the remaining terms cost $C\sqrt{R}\,\alpha_j^2\|v_1\|_2$ by (8) and the higher-order corrections.
+
+Taking $\sup_{\|v\|_2 \le 1}$ conditionally on $\mathcal{F}_j$, then taking $L^4$ norms with $B_j := \|Z_j\|_{L^4(\ell^2)}$ and $\|\|J\|_F\|_{L^4} \lesssim 1 + B_j$, proves
 $$
  \|b_j\|_{L^4(\ell^2)}\lesssim\alpha_j^2(1+B_j)+\sqrt R\,\alpha_j^3,\qquad
  \|c_j\|_{L^4(\ell^2)}\lesssim\alpha_j(1+B_j)+\sqrt R\,\alpha_j^2.
                                                                     \tag{9}
 $$
 
-Fix $i<j$ and let $A=P_{i+1}\cdots P_{j-1}$ carry this noise back to level $i$. Write $r=j-i$. The norms of columns of $A$ are $O(r^{-1/4})$ and neighbouring column differences have norm $O(r^{-3/4})$. We claim
+**Derivation of (10).** Fix $i < j$, set $r = j - i$, and let $A = P_{i+1}\cdots P_{j-1}$ carry $\xi_j$ back to level $i$. By Section 1, the columns of $A$ have $\ell^2$ norm $O(r^{-1/4})$ and neighbouring column differences have $\ell^2$ norm $O(r^{-3/4})$. We claim
 $$
  \|A\xi_j\|_{L^4(\ell^2)}^2\lesssim
  r^{-3/2}(1+n\alpha_j^2)+r^{-1/2}R\alpha_j^2 .                   \tag{10}
 $$
-To prove this expose independent gates within this layer, conditional on the suffix. Changing just one gate $g_a$ first changes $Y$ by a rank-at-most-two matrix of trace norm $O(|e_a|)$ by the inverse identity, where $|e_a|$ is the absolute half-difference on that pair. Taking the diagonal after unitary conjugation costs at most this much in $\ell^1$, so after $A$ this costs $O(r^{-1/4}|e_a|)$. Changing the outer conjugation with $Y$ held fixed gives opposite changes on the two sites, costing at most $C r^{-3/4}(\|K_{aa}^\circ\|_F+\alpha_j)$ since $\|Y-K\|\lesssim\alpha_j$. The fourth-moment martingale bound, these conditional bounded differences and (6) give (10). Singleton wires contribute zero.
+To prove (10), condition on $\mathcal{F}_j$ first and expose the independent gates $\{g_a\}$ within layer $j$. Changing a single gate $g_a$ to $\tilde{g}_a$ alters $A\xi_j$ through two terms:
+1. Changing $g_a$ inside $Y$ alters $Y$ by a rank-at-most-two matrix of trace norm $O(|e_a|)$ (by the inverse identity), where $|e_a|$ is the absolute half-difference on block $a$. Unitary conjugation preserves trace norm, and taking the diagonal produces a vector of $\ell^1$ norm $O(|e_a|)$, so multiplying by $A$ gives an $\ell^2$ change bounded by $(\max_\ell \|A e_\ell\|_2)\cdot O(|e_a|) = O(r^{-1/4}|e_a|)$.
+2. With $Y$ held fixed, changing the outer conjugation $g_a^* Y g_a$ alters only the two diagonal entries of block $a$ while preserving their trace, so the two sites shift by equal and opposite amounts of magnitude $O(\|Y_{aa}^\circ\|_F) = O(\|K_{aa}^\circ\|_F + \alpha_j)$ (since $\|Y - K\| \lesssim \alpha_j$). Multiplying by $A$ pairs this difference against neighbouring column differences of $A$, costing at most $C r^{-3/4}(\|K_{aa}^\circ\|_F + \alpha_j)$. Singleton wires contribute zero.
+
+Applying the conditional bounded-difference $L^4$ inequality with $D_a = C r^{-1/4}|e_a| + C r^{-3/4}(\|K_{aa}^\circ\|_F + \alpha_j)$ (measurable wrt $\mathcal{F}_j$), and summing over $a$ before taking the $L^2(\mathcal{F}_j)$ norm, gives
+$$
+ \|A\xi_j\|_{L^4(\ell^2)}^2 \lesssim r^{-1/2}\Big\|\sum_a |e_a|^2\Big\|_{L^2} + r^{-3/2}\Big(\Big\|\sum_a \|K_{aa}^\circ\|_F^2\Big\|_{L^2} + n\alpha_j^2\Big).
+$$
+Since $\sum_a |e_a|^2 \lesssim R \alpha_j^2$ and $\sum_a \|K_{aa}^\circ\|_F^2 \le \|K^\circ\|_F^2$, whose $L^2$ norm is $O(1)$ by (6), this proves (10).
 
 The $O(|e|^3)$ correction in (4) has Euclidean norm $O(\sqrt R\,\alpha_j^3)$ and is covered in (9), as is the $O(e^4)$ diagonal correction in (8).
 
-Iterate back from $Z_L=0$. Apply the Hilbert-space martingale bound to the noise sum in decreasing $j$. The right side of (10) sums to $O(1)$ since $n=O(R^2)$ and $\sum_{r\le L}r^{-1/2}\lesssim R$. For the drifts use $\|A\|\le1$ and $\|A(I-P_j)\|\lesssim r^{-1/2}$ from the kernel difference bound. By (9)
+**Schur's test and backward $\delta L$ induction.** Iterating backward from $Z_L = 0$ gives $Z_i = \sum_{j=i+1}^L A_{i,j}(b_j + c_j + \xi_j)$, where $A_{i,j} = P_{i+1}\cdots P_{j-1}$ (with $A_{i,i+1} = I$). Because $A_{i,j}$ is deterministic, $\{A_{i,j}\xi_j\}_{j=L}^{i+1}$ is a reverse martingale difference sequence in $\ell^2$ for the filtration $\{\mathcal{F}_j\}$ (as $j$ decreases from $L$ to $i+1$). Applying the $L^4$ Hilbert-space martingale inequality and (10) with $n = O(R^2)$, $\alpha_j \lesssim 1/R$, $\sum_{r=1}^L r^{-3/2} \lesssim 1$, and $\sum_{r=1}^L r^{-1/2} \lesssim \sqrt{L} \lesssim R$ gives
 $$
- B_i\le C+C\sum_{j>i}\big[R^{-2}+R^{-1}(j-i)^{-1/2}\big] B_j.
+ \Big\|\sum_{j=i+1}^L A_{i,j}\xi_j\Big\|_{L^4(\ell^2)}^2 \le 9\sum_{j=i+1}^L \|A_{i,j}\xi_j\|_{L^4(\ell^2)}^2 \lesssim \sum_{r=1}^{L-i}\big(r^{-3/2}(1+n\alpha_{i+r}^2) + r^{-1/2}R\alpha_{i+r}^2\big) \lesssim 1.
 $$
-On a time interval of length $\delta L$ the kernel has row sum at most $C(\delta+2\sqrt\delta)$. Choose $\delta>0$ fixed to make this smaller than $1/2$ and split into at most $2/\delta+1$ such intervals. Bound the supremum on each from the already bounded supremum on later intervals by absorption inside the current one. This proves $\sup_j B_j\lesssim1$ at any fixed squeezing.
+For the drift terms, $b_j$ uses $\|A_{i,j}\|_{\ell^2\to\ell^2} \le 1$, while $P_j c_j = 0$ gives $A_{i,j} c_j = A_{i,j}(I - P_j) c_j$. By Section 1, the kernel difference $T := A_{i,j}(I - P_j)$ has both $\ell^1\to\ell^1$ and $\ell^\infty\to\ell^\infty$ operator norms bounded by $C(j-i)^{-1/2}$, so Schur's test $\|T\|_{\ell^2\to\ell^2} \le \sqrt{\|T\|_{1\to 1}\|T\|_{\infty\to\infty}}$ yields $\|A_{i,j}(I - P_j)\|_{\ell^2\to\ell^2} \lesssim (j-i)^{-1/2}$. Substituting $\alpha_j \lesssim 1/R$ into (9) therefore gives
+$$
+ B_i \le C + C\sum_{j>i}\big[R^{-2} + R^{-1}(j-i)^{-1/2}\big] B_j.
+$$
+Fix $\delta \in (0,1)$ small enough that on any block of length $\lfloor \delta L \rfloor$ the partial kernel sum satisfies $C\sum_{r=1}^{\lfloor \delta L \rfloor}[R^{-2} + R^{-1}r^{-1/2}] \le C'(\delta + 2\sqrt{\delta}) \le \frac{1}{2}$ (using $L \lesssim R^2$), whereas the full sum over $1 \le r \le L$ is bounded by a fixed constant $C_{\mathrm{full}}$. Partition $\{0,\dots,L\}$ backwards from $L$ into $S \le \lceil 2/\delta \rceil$ contiguous intervals $I_1,\dots,I_S$ of length at most $\lfloor \delta L \rfloor$, and set $M_s := \max_{i \in I_s} B_i$. For each $i \in I_s$, splitting $\sum_{j>i}$ into $j \in I_s$ and $j \in \bigcup_{u < s} I_u$ yields
+$$
+ B_i \le C + \frac{1}{2} M_s + C_{\mathrm{full}}\max_{1 \le u < s} M_u \implies M_s \le 2C + 2 C_{\mathrm{full}}\max_{1 \le u < s} M_u.
+$$
+By finite induction on $s = 1,\dots,S$ (at fixed squeezing, where $S$ is independent of $R$), every $M_s \lesssim 1$, proving $\sup_j B_j \lesssim 1$.
 
 ## 5. The log determinant with deterministic weights
 
-Set $F_j=\log\det(W_jD_jW_j^*)$. The increment is
+**Sylvester expansion.** Set $F_j=\log\det(W_jD_jW_j^*)$. Applying Sylvester's determinant identity $\det(I + AB) = \det(I + BA)$ to express the ratio $\det(W_{j-1} D_{j-1} W_{j-1}^*)/\det(W_j D_j W_j^*)$ gives $F_{j-1} - F_j = \log\det(I + K\Delta)$. Because $\|K\Delta\| \lesssim \alpha_j \ll 1$ for large $R$, the matrix logarithm expands in its norm-convergent power series
 $$
  F_{j-1}-F_j=\log\det(I+K\Delta)
- =\operatorname{Tr}(K X)+\operatorname{Tr}(KC)
- -\tfrac12\operatorname{Tr}(KXKX)+O(R\alpha_j^3) .
+ =\operatorname{Tr}(K\Delta)-\tfrac12\operatorname{Tr}\big((K\Delta)^2\big)+\sum_{m\ge 3}\frac{(-1)^{m-1}}{m}\operatorname{Tr}\big((K\Delta)^m\big).
 $$
-The error follows by using two Frobenius factors and the remaining operator norms in the power series. The leading term has conditional mean zero and conditional variance $\lesssim\alpha_j^2\|K^\circ\|_F^2$, by independence. The quadratic term has conditional variance $O(R\alpha_j^4)$ by changing one gate at a time, since a single change costs $O(|e_a|\alpha_j)$ by the trace norm bound. These estimates sum to $O(1)$ in expectation, by (6). Their centred parts are reverse martingale differences.
+For every $m \ge 3$, factoring out two Frobenius norms and $m-2$ operator norms gives $|\operatorname{Tr}((K\Delta)^m)| \le \|K\Delta\|_{S_2}^2 \|K\Delta\|^{m-2} \lesssim R\alpha_j^2 \cdot \alpha_j^{m-2}$, which sums to $O(R\alpha_j^3)$. In the quadratic term, replacing $\Delta$ by $X + C$ incurs an $O(R\alpha_j^3)$ error (using $\|K\Delta\|_{S_2} \lesssim \sqrt{R}\alpha_j$ and $\|C\| \lesssim \alpha_j^2$). In $\operatorname{Tr}(K\Delta)$, replacing the full diagonal correction by $C$ costs $O(R\alpha_j^4)$ in trace norm by (4), which is absorbed into the $O(R\alpha_j^3)$ remainder. Thus
+$$
+ F_{j-1}-F_j=\operatorname{Tr}(KX)+\operatorname{Tr}(KC)-\tfrac12\operatorname{Tr}(KXKX)+O(R\alpha_j^3).
+$$
 
-In the conditional mean only same-block terms survive in the quadratic expression. On each block the linear dependence on $K-H$ cancels between $\operatorname{Tr}(KC)$ and the quadratic expression because $XHX=C$. This gives the deterministic increment $\tfrac12\operatorname{Tr}(HC)$ plus an error bounded by $C'\alpha_j^2\|J\|_F^2$. Its second norm sums to $O(1)$ by Section 4. The cubic errors also sum to $O(1)$ and $F_L$ is deterministic. Therefore
+**Conditional martingale bounds.** Let $Q_j := \frac{1}{2}\operatorname{Tr}(KXKX)$ and $\tilde{Q}_j := Q_j - \mathbb{E}[Q_j \mid \mathcal{F}_j]$.
+1. *Linear term:* Since $X = \bigoplus_a X_a$ consists of independent traceless rotations conditionally on $\mathcal{F}_j$, $\mathbb{E}[\operatorname{Tr}(KX) \mid \mathcal{F}_j] = 0$, and orthogonality of $\operatorname{Tr}(K_{aa}^\circ X_a)$ across blocks $a$ gives
+   $$
+    \operatorname{Var}\big(\operatorname{Tr}(KX)\mid \mathcal{F}_j\big) = \sum_a \operatorname{Var}\big(\operatorname{Tr}(K_{aa}^\circ X_a)\mid \mathcal{F}_j\big) \lesssim \alpha_j^2 \|K^\circ\|_F^2.
+   $$
+   Since $\{\operatorname{Tr}(KX)\}_{j=L}^1$ is a reverse martingale difference sequence wrt $\{\mathcal{F}_j\}$, its conditional variances add; taking outer expectation and summing over $j$ gives $O(1)$ by (6) and $\sum_j \alpha_j^2 \lesssim 1$.
+2. *Centred quadratic term:* Conditionally on $\mathcal{F}_j$, changing one gate $g_a$ alters $X$ by a rank-at-most-two perturbation $\delta X_a$ with $\|\delta X_a\|_{S_1} \lesssim |e_a|$, changing $\operatorname{Tr}(KXKX)$ by at most $\|K(\delta X_a)K\|_{S_1}\|2X + \delta X_a\| \lesssim |e_a|\alpha_j$ (as $\|K\|\lesssim 1$ and $\|X\| \lesssim \alpha_j$). By Efron--Stein conditionally on $\mathcal{F}_j$, $\operatorname{Var}(\tilde{Q}_j \mid \mathcal{F}_j) \lesssim \alpha_j^2 \sum_a |e_a|^2 \lesssim R\alpha_j^4$. Because $\{\tilde{Q}_j\}_{j=L}^1$ is a reverse martingale difference sequence, summing over $1 \le j \le L$ ($L \lesssim R^2$, $\alpha_j \lesssim 1/R$) gives $\sum_j \mathbb{E}[\tilde{Q}_j^2] \lesssim R^3 R^{-4} = O(1/R) \lesssim 1$.
+
+**Exact block cancellation and proof of (11).** Write $K$ in block form $K = (K_{ab})$ and expand $\mathbb{E}[\operatorname{Tr}(KXKX)\mid\mathcal{F}_j] = \sum_{a,b}\mathbb{E}[\operatorname{Tr}(K_{ab}X_b K_{ba} X_a)\mid\mathcal{F}_j]$. Off-diagonal terms ($a \ne b$) vanish by conditional independence and centering ($\mathbb{E}[X_a\mid\mathcal{F}_j]=0$). On each diagonal block $a=b$, decompose $K_{aa} = H_{aa} + J_{aa}$ (where $H$ is the deterministic scalar profile and $J = K - H$ is $\mathcal{F}_j$-measurable). Using symmetry $\operatorname{Tr}(H_{aa}X_a J_{aa} X_a) = \operatorname{Tr}(J_{aa}X_a H_{aa} X_a)$ and the block identity $X_a H_{aa} X_a = C_a$ gives
+$$
+ \operatorname{Tr}(K_{aa}C_a) - \frac{1}{2}\mathbb{E}\big[\operatorname{Tr}(K_{aa}X_a K_{aa}X_a)\mid\mathcal{F}_j\big]
+ = \big(\operatorname{Tr}(H_{aa}C_a) + \operatorname{Tr}(J_{aa}C_a)\big) - \Big(\frac{1}{2}\operatorname{Tr}(H_{aa}C_a) + \operatorname{Tr}(J_{aa}C_a) + \frac{1}{2}\mathbb{E}\big[\operatorname{Tr}(J_{aa}X_a J_{aa}X_a)\mid\mathcal{F}_j\big]\Big).
+$$
+The linear $J_{aa}$ terms cancel identically, leaving the deterministic increment $\frac{1}{2}\operatorname{Tr}(HC)$ plus a remainder $-\frac{1}{2}\sum_a \mathbb{E}[\operatorname{Tr}(J_{aa}X_a J_{aa}X_a)\mid\mathcal{F}_j]$ bounded in magnitude by $C'\alpha_j^2 \|J\|_F^2$. By Section 4, $\sup_j \|Z_j\|_{L^4(\ell^2)} \lesssim 1$, so $\sup_j \|\|J\|_F^2\|_{L^2} = \sup_j \|\|J\|_F\|_{L^4}^2 \lesssim 1$; summing over $j$ gives $\sum_{j=1}^L \alpha_j^2 \|\|J\|_F^2\|_{L^2} \lesssim 1$. The deterministic $O(R\alpha_j^3)$ remainders also sum to $\sum_{j=1}^L R\alpha_j^3 \lesssim R^2\cdot R\cdot R^{-3} = 1$, and both $F_L$ and $\frac{1}{2}\sum_{j=1}^L \operatorname{Tr}(HC)$ are deterministic. Combining the $L^2$ norms of all components proves
 $$
                          \operatorname{Var}F_0\lesssim1 .           \tag{11}
 $$
 
-
 In this last expansion replacing the full diagonal correction by $C$ costs $O(R\alpha_j^4)$ in trace norm by (4), which is included in the error.
+
+### Why brickwall circuits work and where general co-isometries fail
+
+The proof of $\operatorname{Var}F_0 \lesssim 1$ relies specifically on four structural features of brickwall orthogonal/unitary circuits that fail for arbitrary co-isometries:
+1. **Nearest-neighbor 2-site locality and diffusive cone:** Each gate acts strictly on adjacent pairs of wires, yielding the nearest-neighbor heat-kernel comparison and Gaussian tail bound (1). General non-local co-isometries mix distant wires in one step and break the spatial block-offset commutator estimate $[B, \operatorname{diag} f]$ on scale $w = \sqrt{a+1}$ in Section 3.
+2. **Monotone pair dynamics:** Adjacent 2-site random rotations induce diagonal variance updates bounded between two monotone means (linear vs $\phi$-reweighted), enabling the coupling Hölder and Duhamel gradient smoothing $\|\nabla d_j\|_\infty \lesssim 1/R$ in Section 2. Non-local or higher-rank gates have no such one-dimensional monotone coupling.
+3. **Layer-wise block independence and exact $X_a H_{aa} X_a = C_a$ cancellation:** Disjoint 2-wire blocks in a brickwall layer carry independent traceless rotations $X_a$, giving conditional martingale bounds across blocks in Section 4 (Eq. (10)), Efron--Stein control on $Q_j$, and the exact block algebraic cancellation between $\operatorname{Tr}(KC)$ and $\frac{1}{2}\mathbb{E}[\operatorname{Tr}(KXKX)]$ in Section 5. Correlated layers or global co-isometries lack both block independence and the block identity $X H X = C$.
+4. **Co-isometry identity $B B^* = I$ with $\alpha_j \lesssim 1/R$:** Because every layer is unitary/orthogonal, segments satisfy $B B^* = I$, allowing $B D_{j+a} B^* - D_{j+a} = [B, D_{j+a}] B^*$ in (7). General co-isometries with nontrivial kernel defects ($B B^* \neq I$) or large step sizes ($\alpha_j \not\lesssim 1/R$) introduce $O(1)$ rank shifts per segment and leave the $O(R\alpha_j^3)$ perturbative regime.
 
 ## 6. Applying the phase comparison
 
