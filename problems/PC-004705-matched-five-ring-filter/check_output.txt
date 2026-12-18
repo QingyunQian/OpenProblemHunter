@@ -1,0 +1,4 @@
+loss 0 mean and worst in millionths (1000000, 1000000) (1000000, 1000000) yield 16 / 16
+loss 0 mean and worst in millionths (797639, 797640) (423529, 423530) yield 6 / 16
+loss 1/1000 mean and worst in millionths (976798, 976799) (975281, 975282) yield 16 / 16
+loss 1/1000 mean and worst in millionths (782104, 782105) (419330, 419331) yield 6 / 16
