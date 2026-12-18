@@ -1,0 +1,5 @@
+k 2 tuples 4 single-label tilts verified
+k 3 tuples 8 single-label tilts verified
+k 4 tuples 54 single-label tilts verified
+k 5 tuples 72 single-label tilts verified
+quintic multiplication identity passed
