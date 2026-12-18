@@ -1,23 +1,23 @@
-# Memory lifetimes when a mediator transmits thermal errors between anyons
+# A local spin mediator with transmitted errors and a logarithmic recovery window (Partial Result)
 
 Qingyun Qian · The Hong Kong University of Science and Technology (Guangzhou) · [Profile](https://github.com/QingyunQian)
 
 [PC-1404](https://openrsi.foundation/openrsi-physics/#commons/p/PC-1404) · [Proof](proof.md) · [Numerical checks](check_output.txt) · [Selected command records](trace/commands.jsonl)
 
-A local toric-code coupling to magnetic lines and independent thermal reservoirs has an exact lifted heat-bath dynamics on ferromagnetic ladders. A mediator fluctuation can reach arbitrary distances along a line. Despite this, syndrome-only recovery has entanglement fidelity tending to one uniformly through one quarter of log L in attempt-rate units.
+**Partial result.** Defines a local spin-mediator coupling on horizontal edges of a square toric code and derives the exact lifted ferromagnetic ladder dynamics in the Davies secular limit, proving a $(\log L)/4$ recovery lower bound.
 
-Both X and Z errors act on horizontal edges. This direction restriction is essential to the argument. The result is in the finite-size Davies limit and does not imply robust self-correction under generic extra couplings.
+**Explicit scope limits.** (1) The $(\log L)/4$ recovery bound uses **only** the probability $e^{-t}$ that a code spin has not yet been updated; the exact same $(\log L)/4$ window holds at infinite temperature ($\beta = 0$) and with the mediator decoupled ($J = g = 0$). Therefore this lower bound does **not** capture the influence of transmitted mediator fluctuations or temperature (a temperature- or coupling-dependent storage-time bound or matching upper bound remains open), although the separate monotone-coupling argument proves finite-time code flip intensities depend on mediator history. (2) Allowing $X$ and $Z$ errors only on horizontal edges decomposes the toric code into **independent one-dimensional ring repetition codes**, so genuine two-dimensional anyon dynamics is absent.
 
 ## Sources and relation to previous results
 
-No prior submission found for this card. The contribution is a specific local interacting mediator and bath with a joint exact stochastic representation and a decoding bound retaining the propagated correlations.
+No earlier submission found on PC-1404. Uses the standard Davies weak-coupling limit and graphical monotonicity / coupling methods on 1D Ising ladders.
 
-[Quantum memories review](https://doi.org/10.1103/RevModPhys.88.045005), [topological codes](https://www.preskill.caltech.edu/pubs/preskill-2002-memory.pdf). Uses Davies secular dynamics, monotone graphical coupling and Hoeffding bounds.
+[Self-correcting memory review](https://arxiv.org/abs/1411.6643), [coupled-bath background](https://arxiv.org/abs/2306.03892).
 
 ## Reproduction and work log · December 2026
 
-I checked the catalogue and searched the submission archive, including closed issues and comments. The command extract uses the local copy of the official founding index in q22 and the public contributions snapshot in s22.json. It omits transport, private data, repeated searches and unrelated work. OpenAI Codex assisted with literature review, mathematical development, checks and writing.
+I checked the catalogue and searched the submission archive, including closed issues and comments. OpenAI Codex assisted with literature review, mathematical development, checks and writing; subsequent revision relabeled the submission as a partial result and explicitly disclosed that the $(\log L)/4$ bound uses only $e^{-t}$ (independent of $\beta, J, g$) and that horizontal-edge errors reduce the code to independent 1D ring repetition codes.
 
-A thermal spin mediator with transmitted errors and a logarithmic quantum recovery window. The requested determination for a specified local code, mediator and reservoir coupling at fixed low positive temperature. The proof gives the argument and specifies the scope of the checks. Run `python3 -O check.py` with Python 3.10 or later for the accompanying finite checks. These use the standard library and were repeated on a second CPU host. The outputs should match check_output.txt. There is no official checking program for this problem.
+Run `python3 -O check.py` with Python 3.10 or later (standard library only). The outputs should match `check_output.txt`. There is no official checking program for this problem.
 
 Text and data are licensed under CC BY 4.0 and code under Apache-2.0.

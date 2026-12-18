@@ -1,26 +1,40 @@
-# A bound for an RG-improved static interaction
+# Partial Result: An adaptive discrimination bound for a running-Newton interferometer (PC-2475)
+
+**Attribution and scope (Partial Result).** The $1/r^3$ RG-improved correction to the Newtonian potential, its asymptotic-safety matching coefficient $\omega\xi^2 = \frac{118}{15\pi} \approx 2.50404$, and its comparison against the classical first post-Newtonian (1PN) term **already appear in Bonanno and Reuter** (*Phys. Rev. D* **62**, 043008 (2000), `hep-th/0002196`, Eqs. (3.20)–(3.22)). Our contribution here is strictly the **adaptive quantum protocol-class discrimination bound** built on top of that formula, reported both explicitly as a linear function of $\omega\xi^2$ and evaluated at the Bonanno–Reuter value $\omega\xi^2 = 118/(15\pi)$.
 
 ## Model and protocol class
 
-Use a specific effective model of the nonperturbative running in the asymptotic-safety scenario. Use the rational crossover $G(k)=G_0/(1+\omega\ell_P^2 k^2)$ in inverse-length units, with distance identification $k=\xi/r$ and $\omega\xi^2=1$. This is the simple distance prescription of the Bonanno–Reuter type with the scale coefficient fixed here, **not** a parameter-free consequence of asymptotic safety. Take the static two-body Hamiltonian to have pair potential
-$$V(r)=-G_0 m_1m_2 r/(r^2+\ell_P^2).$$
-This last prescription specifies the probe sector, rather than assuming every RG improvement agrees for comparable masses. We use the full crossover. Ordinary relativistic, control and environmental terms are held the same in both alternatives.
+In the Bonanno–Reuter RG-improved static model (`hep-th/0002196`, Eqs. (3.20)–(3.22)), the running Newton coupling takes the rational crossover $G(k) = G_0 / (1 + \omega\ell_P^2 k^2)$ with distance identification $k = \xi/r$, yielding the static two-body pair potential
+$$V(r) = -\frac{G_0 m_1 m_2\, r}{r^2 + \omega\xi^2 \ell_P^2}, \qquad \omega\xi^2 = \frac{118}{15\pi} \approx 2.50404.$$
+*(Every bound below scales strictly linearly in $\omega\xi^2$, so alternative scale prescriptions simply rescale the numerical constants by $(\omega\xi^2)/[118/(15\pi)]$.)* Ordinary relativistic, control, and environmental terms are held identical between the two alternatives (Newton vs. RG-improved).
 
-Consider two path registers, arbitrary initial correlations with local ancillas, and arbitrary common coherent controls or trace-preserving operations. The differing term is the inter-body static interaction, diagonal in positions, for positive mass distributions of totals at most $10^{-9}$ kg each, with *all* inter-body point separations at least $10^{-6}$ m throughout. This is a hard support assumption, including during splitting. Total exposure per run at most $10^4$ seconds, at most $10^{12}$ uses, even coherent. Additional apparatus with branch-dependent interactions must be included in those mass and separation budgets or is outside this class. Exclude comparisons conditioned on uncharged postselection losses by counting the entire measurement record.
+Consider two path registers, arbitrary initial correlations with local ancillas, and arbitrary common coherent controls or trace-preserving operations. The differing term is the inter-body static interaction, diagonal in positions, for positive mass distributions of totals at most $M_1, M_2 \le 10^{-9}\text{ kg}$ each, with *all* inter-body point separations at least $r_{\min} = 10^{-6}\text{ m}$ throughout (a hard support assumption, including during splitting). Total exposure per run is at most $t = 10^4\text{ s}$, with at most $N = 10^{12}$ uses (even coherent/adaptive). Additional apparatus with branch-dependent interactions must be included in those mass and separation budgets or is outside this class. Exclude comparisons conditioned on uncharged postselection losses by counting the entire measurement record.
 
-## Phase and channel
+## Phase and adaptive channel bound
 
-For one pair element the correction is positive and bounded by
-$$0\le \Delta V=\frac{G_0 m_1m_2}{r}\frac{\ell_P^2}{r^2+\ell_P^2}
-\le G_0 m_1m_2\ell_P^2/r^3.$$
-Integration preserves the bound. Define $b=G_0 M_1M_2 t\ell_P^2/(\hbar r_{\min}^3)$. Each branch phase correction is between $-b$ and zero and the alternating entangling phase changes by at most $2b$. For a balanced pure two-path protocol centered by local phases with parity gate $\exp(i\delta Z_1Z_2/4)$ the $Y_1Z_2$ correlator is $-\sin(\delta/2)$, so its centered shift is at most $b$. The first-order change is $-\cos(\delta/2)\Delta\delta/2$.
+For one pair element, the correction is positive and bounded by
+$$0 \le \Delta V(r) = \frac{G_0 m_1 m_2}{r}\,\frac{\omega\xi^2 \ell_P^2}{r^2 + \omega\xi^2 \ell_P^2} \le \frac{(\omega\xi^2)\,G_0 m_1 m_2 \ell_P^2}{r^3}.$$
+Integration preserves the bound. Define
+$$b(\omega\xi^2) := (\omega\xi^2)\,\frac{G_0 M_1 M_2 t\,\ell_P^2}{\hbar\,r_{\min}^3}.$$
+Each branch phase correction lies in $[-b(\omega\xi^2), 0]$ and the alternating entangling phase changes by at most $2b(\omega\xi^2)$. For a balanced pure two-path protocol centered by local phases with parity gate $\exp(i\delta Z_1 Z_2/4)$, the $Y_1 Z_2$ correlator is $-\sin(\delta/2)$, so its centered shift is at most $b(\omega\xi^2)$ (first-order change $-\cos(\delta/2)\Delta\delta/2$).
 
-Even without centering the readout there is a stronger resource argument. Subtract a common scalar half the upper potential bound from the difference Hamiltonian. Duhamel's integral for the two propagators in the same control frame then bounds operator-norm error up to phase by $b/2$. Consequently the trace distance (half trace norm) between outputs including a reference is at most $b/2$ by purification. Interval subdivision, contractivity and a hybrid argument give at most $N b/2$ for the entire record over $N$ uses including adaptive controls. Thus changing the geometry to cancel the leading phase or placing the readout near a dark fringe cannot amplify the unconditional discrimination advantage beyond this budget.
+Subtracting a common scalar equal to half the upper potential bound from the difference Hamiltonian, Duhamel's integral for the two propagators in the same control frame bounds the operator-norm error (up to global phase) by $b(\omega\xi^2)/2$. Consequently, the trace distance (half trace norm) between outputs including any reference is at most $b(\omega\xi^2)/2$ by purification. Interval subdivision, contractivity, and a hybrid argument give at most $N b(\omega\xi^2)/2$ for the entire record over $N$ uses including arbitrary adaptive controls. Changing the geometry to cancel the leading phase or operating near a dark fringe cannot amplify the unconditional discrimination advantage beyond this budget.
 
-## Sizes
+## Sizes (aligned with Bonanno–Reuter Eq. (3.22), $\omega\xi^2 = 118/(15\pi)$)
 
-Using SI upper bounds $G_0<6.68\,10^{-11}$, $\ell_P<1.62\,10^{-35}$ and $\hbar>1.05\,10^{-34}$ gives $b<1.68\,10^{-42}$ per use, hence record distance below $8.4\,10^{-31}$ even with the stated coherent budget. This is far below an illustrative $10^{-6}$ radian single-run phase floor. For scale, at the bounding masses and separation the ordinary static first post-Newtonian potential in canonical two-body coordinates has magnitude $G_0^2m_1m_2(m_1+m_2)/(2c^2r^2)$ at zero momenta, a fractional scale about $7.4\,10^{-31}$ of Newton versus below $2.63\,10^{-58}$ for the model correction. This PN term alone would give an order $10^{-15}$ radian branch phase over the exposure. PN split by terms is coordinate dependent and support stresses and velocities matter. The impossibility bound grants perfect subtraction of every such common background. It is conditional on the chosen model and resources and says nothing about models with larger crossover lengths.
+Using conservative SI upper bounds $G_0 < 6.68 \times 10^{-11}$, $\ell_P < 1.62 \times 10^{-35}$, $\hbar > 1.05 \times 10^{-34}$, and $\omega\xi^2 = 118/(15\pi) < 118/(15 \times 3.14159) \approx 2.50404$:
+- **Unit-coefficient baseline ($\omega\xi^2 = 1$):** $b(1) < 1.67 \times 10^{-42}\text{ rad}$ per use, $Nb(1)/2 < 8.35 \times 10^{-31}$ over $N = 10^{12}$ uses.
+- **Bonanno–Reuter value ($\omega\xi^2 = 118/(15\pi) \approx 2.50404$):**
+  - Per-use bound: $b < 4.19 \times 10^{-42}\text{ rad}$ ($\approx 4.2 \times 10^{-42}$);
+  - Alternating entangling phase shift: $\le 2b < 8.37 \times 10^{-42}\text{ rad}$ ($\approx 8.4 \times 10^{-42}\text{ rad}$);
+  - Full $10^{12}$-use adaptive record trace-distance cap: $Nb/2 < 2.10 \times 10^{-30}$ ($\approx 2.1 \times 10^{-30}$).
+
+This lies far below an illustrative $10^{-6}\text{ rad}$ single-run phase floor. As already noted in Bonanno–Reuter Eqs. (3.20)–(3.22), the classical static first post-Newtonian (1PN) potential $G_0^2 m_1 m_2(m_1 + m_2)/(2c^2 r^2)$ at zero momenta exceeds this correction by many orders of magnitude (here fractional scale $\sim 7.4 \times 10^{-31}$ of Newton vs. $< 6.6 \times 10^{-58}$ for the Bonanno–Reuter correction, corresponding to an order $4.7 \times 10^{-15}\text{ rad}$ 1PN branch phase over $10^4\text{ s}$). Our impossibility bound grants perfect subtraction of every common relativistic background and is conditional on the Bonanno–Reuter model and stated resource limits.
+
+## References
+
+- A. Bonanno and M. Reuter, *Renormalization group improved black hole spacetimes*, Phys. Rev. D **62**, 043008 (2000), [arXiv:hep-th/0002196](https://arxiv.org/abs/hep-th/0002196), Eqs. (3.20)–(3.22).
 
 ## Regression
 
-The script checks the conservative phase and distinguishability bounds with exact decimal rationals and the reference PN scale.
+`check.py` checks the conservative phase, alternating phase, $10^{12}$-use record trace-distance cap, and reference 1PN scale with exact decimal rationals at both $\omega\xi^2 = 1$ and the conservative upper bound on $\omega\xi^2 = 118/(15\pi)$.

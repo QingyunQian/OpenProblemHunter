@@ -1,3 +1,4 @@
 20 25.57652667582223
 100 24.060117247349876
 1000 24.000600011704208
+on-shell scalar/longitudinal cancellation: EXACT (3/3 conserved sources)

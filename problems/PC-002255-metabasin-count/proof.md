@@ -1,6 +1,8 @@
-# Counting kinetically certified groups by independent equilibrium collisions
+# Partial Result / Operational Proposal: Counting kinetically certified groups by independent equilibrium collisions (PC-2255)
 
-Here is a finite-system operational answer. The entropy convention is Rényi order two on **groups**. The population measure is the specified metastable liquid equilibrium, not uniform on quenches. No extrapolation to a unique temperature-independent tiling or thermodynamic state count is needed.
+**Scope and status (Partial Result / Operational Proposal).** This submission provides an operational finite-sample certification and collision-entropy bracketing proposal rather than a full solution to PC-2255. Two substantive limitations apply:
+1. **Rényi-2 (collision) vs. Shannon/Boltzmann group entropy.** The reported entropy convention is order-two Rényi (collision) entropy $H_2 = -\log\sum_G p_G^2$ on certified **groups** (with population measure given by the specified metastable liquid equilibrium, not uniform on quenches). Whenever group free energies have variance $\sigma^2$, $H_2$ differs from the Shannon/Boltzmann group entropy $H_1 = -\sum_G p_G \log p_G$ at **extensive order** (for example, for a Gaussian complexity density of width $\sigma$ per particle, $H_2$ is strictly lower than $H_1$ by $\beta^2\sigma^2/2$ per particle). Thus $H_2 \le H_1$ provides a conservative operational collision lower bound on Shannon entropy—meeting the unequal-weight requirement **by convention** rather than estimating $H_1$ directly with a finite-sample bracket.
+2. **Toy-chain check rather than a glass-forming liquid.** No molecular-dynamics simulation of a glass-forming liquid (such as Kob–Andersen) is included here. `check.py` verifies the framework on a **synthetic 4-state toy Markov chain**, including exact group enumeration plus a seeded finite-sample certification, residual-mass bracket, and $\tau$-variation check. Demonstrating informative brackets on a concrete simulated glass-forming liquid remains open.
 
 ## System and convention
 
@@ -21,12 +23,10 @@ For finite training samples from each conditional start estimate survival at bot
 
 ## Population and uncertainty
 
-Freeze the family. In $N$ independent fresh equilibrium pairs record indicators for both labels in the same certified group, and separately for the first label unassigned. Their expectations are $C=\sum_G p_G^2$ and $u=1-\sum_G p_G$. No quench of a thermally rare state receives extra weight. At confidence $1-\alpha$ use empirical means with simultaneous radius $\sqrt{\log(4/\alpha)/(2N)}$ clipped to give $[C_-,C_+]$, $[u_-,u_+]$. The conditional effective multiplicity on covered mass is $(1-u)^2/C$. For **any** completion partitioning the residue without changing certified groups the total multiplicity is bounded by
-$$\frac1{\min(1,C_++u_+^2)}\le N_{\rm eff}\le 1/C_-.$$
-Indeed the uncounted collision probability is between zero and $u^2$. Take natural logs for entropy. Use infinity when the denominator lower bound vanishes, and abstain from a conditional estimate for zero covered mass. Plug-in estimates are consistent for the frozen covered family, not unbiased after reciprocation. The total bracket is informative when $u_+^2$ and collision uncertainty are small relative to $C$. If $g$ equally weighted groups exhaust the measure then $C=1/g$ and the entropy is exactly $\log g$. Neither a hidden support-size bound nor an unverifiable tail model is necessary.
+Freeze the family. In $N$ independent fresh equilibrium pairs record indicators for both labels in the same certified group, and separately for the first label unassigned. Their expectations are $C=\sum_G p_G^2$ and $u=1-\sum_G p_G$. No quench of a thermally rare state receives extra weight. At confidence $1-\alpha$ use empirical means with simultaneous radius $\sqrt{\log(4/\alpha)/(2N)}$ clipped to give $[C_-,C_+]$, $[u_-,u_+]$. The conditional effective multiplicity on covered mass is $(1-u)^2/C$. For **any** completion partition of the unassigned mass, the full collision count lies in $[C_-,\ C_++u_+^2]$, so its reciprocal lies in $[(C_++u_+^2)^{-1},\ C_-^{-1}]$, and taking logarithms yields a valid bracket on $H_2 = -\log\sum_G p_G^2$ (hence a lower bound on $H_1 = -\sum_G p_G\log p_G$, since $H_2 = -\log\sum_G p_G^2 \le H_1$).
 
-The two error budgets add. Independent equilibrium draws are an input cost. Correlated frames must not be assigned an iid sample count. The method may be exponentially expensive and can report that no separation or count is resolved. These outcomes distinguish a failure to establish a metabasin scale from an apparent small entropy.
+## Regression (synthetic 4-state toy chain)
 
-## Regression
-
-Use two pairs of labels, uniform refresh within a pair and a switch of pairs with probability $1/1000$ per step. Direct matrix propagation checks the groups at unit lag and horizon 20. A separate unequal-weight example checks the residual bracket.
+`check.py` (standard library only) runs two checks on a **synthetic 4-state toy Markov chain** (not a simulated glass-forming liquid):
+1. Exact verification of all candidate subsets $G \subset \{0,1,2,3\}$ certifying `[(0, 1), (2, 3)]`, plus the exact completion bracket `[50/23, 200/91, 20/9]` at $C = 0.45, u = 0.10$.
+2. A seeded finite-sample simulation (simultaneous Hoeffding certification and collision-pair/unassigned-mass bracket) across two horizon times $\tau$, illustrating how the certified groups and $H_2$ bracket depend on $\tau$ and sample size (still strictly a toy-chain demonstration, not a physical glass former).

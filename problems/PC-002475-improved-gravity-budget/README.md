@@ -1,23 +1,23 @@
-# Laboratory observability versus no-go bound for higher-order non-perturbative quantum-gravity corrections in GIE
+# An adaptive discrimination bound for a running-Newton interferometer (Partial Result)
 
 Qingyun Qian · The Hong Kong University of Science and Technology (Guangzhou) · [Profile](https://github.com/QingyunQian)
 
 [PC-2475](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2475) · [Proof](proof.md) · [Numerical checks](check_output.txt) · [Selected command records](trace/commands.jsonl)
 
-For a specified nonperturbative RG crossover with distance scale identification, a positive-mass support bound limits the single-run alternating phase shift to 3.36e-42 radians. Even a trillion coherent uses in the specified laboratory class give total record distance below 8.4e-31.
+**Partial result.** Derives an adaptive quantum-channel discrimination bound (with coherent ancillas, controls, and $N \le 10^{12}$ uses) for the RG-improved Newton potential correction of **Bonanno & Reuter (Eqs. (3.20)–(3.22))**, aligned with their parameter $\omega\xi^2 = 118/(15\pi) \approx 2.50404$ (and stated explicitly as linear in $\omega\xi^2$). At $M_1, M_2 \le 10^{-9}\text{ kg}$, $r_{\min} \ge 10^{-6}\text{ m}$, $t \le 10^4\text{ s}$, and $N \le 10^{12}$, the per-use phase bound is $b < 4.2 \times 10^{-42}\text{ rad}$ (alternating phase shift $\le 2b < 8.4 \times 10^{-42}\text{ rad}$) and the total record trace-distance cap is $Nb/2 < 2.1 \times 10^{-30}$.
 
-Model-specific static probe prescription. The result requires pointwise separation and total mass and time budgets. It is not a bound on asymptotic safety generally.
+**Attribution.** The $1/r^3$ RG-improved correction to the Newton potential, $\omega\xi^2 = 118/(15\pi)$, and its comparison with the classical first post-Newtonian (1PN) term already appear in Bonanno & Reuter (`hep-th/0002196`, Eqs. (3.20)–(3.22)). Our contribution here is strictly the laboratory adaptive protocol-class discrimination bound built on that formula.
 
 ## Sources and relation to previous results
 
-No earlier submission found for PC-2475. I use a known rational running ansatz with a fixed scale prescription and bound the complete measurement record even for adaptive protocols.
-
-[Bonanno and Reuter](https://arxiv.org/abs/hep-th/0002196), [laboratory quantum gravity review](https://arxiv.org/abs/2410.07262). Uses standard static first post-Newtonian two-body scaling and trace distance contractivity.
+No earlier submission found on PC-2475. Builds on:
+- A. Bonanno and M. Reuter, *Renormalization group improved black hole spacetimes*, Phys. Rev. D **62**, 043008 (2000), [arXiv:hep-th/0002196](https://arxiv.org/abs/hep-th/0002196), Eqs. (3.20)–(3.22).
+- [Gravitationally induced entanglement background](https://arxiv.org/abs/1707.06050).
 
 ## Reproduction and work log · December 2026
 
-I checked the catalogue and searched the submission archive, including closed issues and comments. The command extract uses the local copy of the official founding index in q22 and the public contributions snapshot in s22.json. It omits transport, private data, repeated searches and unrelated work. OpenAI Codex assisted with literature review, mathematical development, checks and writing.
+I checked the catalogue and searched the submission archive, including closed issues and comments. OpenAI Codex assisted with literature review, mathematical development, checks and writing; subsequent revision aligned $\omega\xi^2 = 118/(15\pi) \approx 2.50404$ with Bonanno & Reuter Eq. (3.22), stated bounds explicitly as linear in $\omega\xi^2$, updated headline numbers, and credited Bonanno & Reuter for the $1/r^3$ correction and 1PN comparison.
 
-An adaptive discrimination bound for a running-Newton interferometer. The requested model-specific upper-bound alternative with an explicit protocol class, observable, noise floor and PN comparison. The proof gives the argument and specifies the scope of the checks. Run `python3 -O check.py` with Python 3.10 or later for the accompanying finite checks. These use the standard library and were repeated on a second CPU host. The outputs should match check_output.txt. There is no official checking program for this problem.
+Run `python3 -O check.py` with Python 3.10 or later (standard library only). The outputs should match `check_output.txt`. There is no official checking program for this problem.
 
 Text and data are licensed under CC BY 4.0 and code under Apache-2.0.
