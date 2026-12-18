@@ -1,0 +1,59 @@
+==============================================================================
+THEOREM 1: PRE-COMB LINEAR TRS-BROKEN PHOTONIC HALDANE OPERATING BIAS
+==============================================================================
+  [SymPy] h_ab(K) = 0, h_ab(K') = 0
+  [SymPy] Dirac masses: d_z(K) = M + 3*sqrt(3)*t2*sin(phi), d_z(K') = M - 3*sqrt(3)*t2*sin(phi)
+  [SymPy] M-point energy (M=0): |E(M)| = t1 => max bulk gap = min(6*sqrt(3)*t2*|sin(phi)|, 2*t1)
+  [Mirror Symmetry] ||M_y H(+pi/2) M_y - H(-pi/2)|| = 0.000e+00
+  [Invariants & Pre-Comb Linear Nonreciprocity (gamma=0.15, omega=+0.61435)]:
+    phi=+0.50pi: C=+1.000000, Bott=+1.000000, gap=2.0117, ||H-H^T||/||H||=0.7569, |G_qp/G_pq|=11.2357
+    phi=-0.50pi: C=-1.000000, Bott=-1.000000, gap=2.0117, ||H-H^T||/||H||=0.7569, |G_qp/G_pq|=0.0890
+    phi=+0.30pi: C=+1.000000, Bott=+1.000000, gap=2.0103, ||H-H^T||/||H||=0.6123, |G_qp/G_pq|=27.4633
+    phi=+0.70pi: C=+1.000000, Bott=+1.000000, gap=2.0103, ||H-H^T||/||H||=0.6123, |G_qp/G_pq|=12.5684
+    phi=+0.00pi: C=-0.000000, Bott=+0.000000, gap=0.1743, ||H-H^T||/||H||=0.0000, |G_qp/G_pq|=1.0000
+  [PASS] Theorem 1 verified: TRS explicitly broken at linear operating bias before comb onset.
+
+==============================================================================
+THEOREM 2: ARCHITECTURE I — PURE SINGLE-BAND 2D HALDANE PERIMETER SOLITON COMB
+==============================================================================
+  Lattice: Hex L=8, N=384 single-mode resonators, n_gap_modes=14
+  Pumped mode gap[4]: E0=-0.38595, FSR=0.14936, D2_edge=+0.00557 (>0 anomalous)
+  Single-site CW pump at site j_pump=4: kappa=0.003, delta=0.02, S=1.35
+  [Pristine phi=+pi/2] T_rep=43.30155350, Omega_rep=0.14510300
+    FULL-2D 384-site return error ||Phi_T(psi*)-psi*||/||psi*|| = 5.432e-07
+    10-period max phase drift (> -40 dB) = 7.675e-05 rad, |g^(1)| = 0.999999999998
+    Comb lines (> -30/-40/-50 dB) = 19/23/27
+    Edge confinement (1-cell shell) = 0.92688, chiral-gap proj = 0.94616
+    Deep-bulk core power fraction (d>=13) = 2.9217e-03, J_ang = -6.39548
+  [Full 2N=768 Floquet Stability] ||M v_gold - v_gold|| = 4.604e-04
+    Goldstone |mu_0| = 1.000254, max nontrivial |mu_1| = 0.954118 (< 1 STRICTLY!)
+  [5% Full-2D Perturbation] Initial=5.00e-02 -> after 60 round trips: orbit dist = 1.163e-04
+  [Chirality Reversal phi=-pi/2] ret_err=7.596e-06, J_ang(+pi/2)=-6.39548 -> J_ang(-pi/2)=+6.39555 (sum=+7.06e-05)
+  [Defect Immunity (deleted edge site 304)] T_def=43.727365, ret_err=1.917e-04, lines(> -40dB)=22, edge_frac=0.92944, J_ang=-6.35918
+  [PASS] Theorem 2 verified in 75.7s.
+
+==============================================================================
+THEOREM 3: ARCHITECTURE II — MULTI-FSR 2D HALDANE MICRORING CHIRAL DKS COMB
+==============================================================================
+  [Transverse Bogoliubov Stability Theorem (Hex L=5, N=150 rings x 64 modes)]:
+    Gap center in_gap[3] (E=-0.1266, D2_edge=+0.00226): max_trans_edge Re(ev) = +1.1622e-02 (UNSTABLE: transverse MI!)
+    Upper gap  in_gap[6] (E=+0.6144, D2_edge=-0.02735, 515 pairs audited): 1D_nontriv=-7.3172e-04, max_edge=-6.8115e-04, max_bulk=-1.0318e-03 (ALL < 0 STRICTLY STABLE!)
+  [Pristine phi=+pi/2 + 2% 2D noise] lines(30/40dB)=27/37, ph_drift=2.04e-03 rad, |g^(1)|=0.999999944843, wing|d2phi|=6.06e-03
+    edge_frac=0.97960, gap_proj=0.999301, core_frac=6.83e-05, contrast=54.3:1, J_ang=-3.86990
+  [Chirality Reversal phi=-pi/2]     lines(30/40dB)=27/37, |g^(1)|=0.999999422243, edge_frac=0.97949, J_ang=+3.86618 (vs -3.86990)
+  [Defect Immunity (del ring 111)]   lines(30/40dB)=27/37, |g^(1)|=0.999999975361, edge_frac=0.95255, gap_proj=0.999202, J_ang=-3.53711
+  [Dispersive NNN Link alpha=0.020]  lines(30/40dB)=29/39, co-moving |g^(1)|=0.999764153, dOmega_R=+7.907e-04, edge_frac=0.97973, J_ang=-3.86854
+  [Spontaneous CW Laser Sweep (from 0 + noise)] solitons=1, contrast=51.5:1, lines(> -40dB)=36, |g^(1)|=0.999344250, edge_frac=0.97961, gap_proj=0.999319, J_ang=-3.87003
+  [PASS] Theorem 3 verified in 173.3s.
+
+==============================================================================
+THEOREM 4: TOPOLOGICAL NECESSITY — CONTRAST WITH TRIVIAL RECIPROCAL LATTICE (phi=0)
+==============================================================================
+  Reciprocal Haldane (phi=0): ||H - H^T|| = 0.000e+00
+  Max |J_ang| over ALL 150 eigenmodes = 0.000e+00 (identically zero chirality!)
+  Nonlinear boundary-driven state: edge_frac = 0.4065 (bulk diffraction!), mirror-pair J_ang = (+0.9671, -0.9671), sum = -5.55e-16
+  [PASS] Theorem 4 verified: pre-existing TRS breaking is strictly essential.
+
+==============================================================================
+ALL PC-012504 VERIFICATION GATES PASSED! Total runtime: 250.1s
+==============================================================================
