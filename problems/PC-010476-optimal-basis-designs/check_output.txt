@@ -1,0 +1,2 @@
+monomial weights and frame variance identities through d=8
+qutrit chirps and squared Fourier orthogonality verified
