@@ -1,0 +1,97 @@
+Physics Commons PC-90282 — Rigorous Computer-Assisted Refutation Verification Suite
+Target: Conjecture 1.1 of Andreasson-Fajman-Thaller (Ann. Henri Poincare 18, 2017)
+
+==================================================================================
+SECTION 1: SYMBOLIC IDENTITIES & QUADRATURE CROSS-CHECK
+==================================================================================
+[PASS] Exact cubic polynomials for k=0, l=-1/2:
+       F_{0,-1/2}(xi) = xi**3/3 - 1/3
+       G_{0,-1/2}(xi) = xi**3/3 - xi + 2/3
+[PASS] Closed-form F_{k,-1/2}(xi), G_{k,-1/2}(xi) verified symbolically for ALL k >= 0 and checked at k in {0, 1/4, 1/2, 1, 2}.
+[PASS] Trace-free identity d/dxi [G_{k,-1/2}(xi)/xi] = (2/xi^2) F_{k,-1/2}(xi) verified symbolically for ALL k.
+[PASS] Schwarzschild exterior vacuum-gap factorization verified symbolically:
+       xi_S(z*R1)^2 - 1 < 0 on (1, z_re) iff w1 > 2/3, where z_re = (-1 + sqrt((1+3*w1)/(1-w1)))/2.
+[PASS] PolytropeFG alternating-series enclosures match 40-digit mpmath.quad to < 1e-24 width (all 4 cases).
+
+==================================================================================
+SECTION 2: CERTIFIED COUNTEREXAMPLE 1 (EXACT CUBIC-POLYNOMIAL ODE, ORDER-8 LOHNER QR)
+==================================================================================
+[CERTIFIED] CE1 (k=0, l=-1/2, kappa=9; q=1, C^{0,1} rho/p_T, C^1 p, C^1 lambda, C^2 mu) in 347 steps (h=1/512, N=8, 3.12s)
+  Global Gamma = sup_{r>0} 2m(r)/r in [0.78584543980751, 0.78584610474004]
+  Certified gap 4/5 - Gamma       >= 0.014153895
+  t_1 = ln(R_1/R_0)               in [0.6781612450477, 0.67816124504861]
+  R_1 / R_0                       in [1.9702515895906, 1.9702515895924]
+  w(R_1) = 2M/R_1                 in [0.69197011763313, 0.69197011763378]  (> 2/3 = 0.6666...)
+  Vacuum gap R_re / R_1           in [1.0800121123369, 1.0800121123391]  (> 1)
+  u_1 / M^2                       in [27.120173349, 27.1201733491]  (> 27)
+  Central lapse alpha_c = e^mu_0  in [0.28169214604, 0.28169214604]  (Z_c in [2.54997473, 2.54997473])
+  A=1, L0=1 realization: y_0 in [-1.658203311, -1.658203311], R_0 in [5.249869982, 5.249869982], R_1 in [10.34356468, 10.34356468], M in [3.578718833, 3.578718833], E_0 in [0.0536569757, 0.0536569757]
+  Final state box widths at t_M: w=2.47e-14, xi=3.52e-14
+
+==================================================================================
+SECTION 3: CERTIFIED SMOOTH (C^1-MATTER / C^2-METRIC) & STRICTLY INTERIOR COUNTEREXAMPLES
+==================================================================================
+[CERTIFIED] CE2a (k=1/4, l=-1/2, kappa=37/2; q=5/4, C^{1,1/4} matter, C^{2,1/4} metric) in 343 steps (ord6=155, ord2=189, 2.52s)
+  Global Gamma = sup_{r>0} 2m(r)/r in [0.793466179463, 0.793585604508]
+  Certified gap 4/5 - Gamma       >= 0.0064144
+  t_1 = ln(R_1/R_0)               in [0.6511230469, 0.6516113281]  (R_1/R_0 in [1.91769328, 1.918629882])
+  w(R_1) = 2M/R_1                 in [0.6969371542, 0.6973037655]  (> 2/3)
+  Vacuum gap R_re / R_1           in [1.09676099, 1.0980119]  (> 1)
+  u_1 / M^2 in [27.144589, 27.206065] (> 27), alpha_c in [0.28675586, 0.2870696], Z_c in [2.4834758, 2.487287]
+  Final state box widths: w=5.90e-07, xi=8.18e-07
+
+[CERTIFIED] CE2b (k=1/2, l=-1/2, kappa=71/2; q=3/2, C^{1,1/2} matter, C^{2,1/2} metric) in 355 steps (ord6=153, ord2=203, 2.58s)
+  Global Gamma = sup_{r>0} 2m(r)/r in [0.799182575826, 0.799311312477]
+  Certified gap 4/5 - Gamma       >= 0.000688688
+  t_1 = ln(R_1/R_0)               in [0.6469726563, 0.6472167969]  (R_1/R_0 in [1.909750597, 1.910216902])
+  w(R_1) = 2M/R_1                 in [0.6917770302, 0.6919716176]  (> 2/3)
+  Vacuum gap R_re / R_1           in [1.0793684, 1.08001712]  (> 1)
+  u_1 / M^2 in [27.103066, 27.135447] (> 27), alpha_c in [0.29054452, 0.29070724], Z_c in [2.4398868, 2.4418134]
+  Final state box widths: w=2.73e-07, xi=6.47e-07
+
+[CERTIFIED] CE3  (STRICTLY INTERIOR k=1/5, l=-2/5, kappa=39/2; q=13/10, C^{1,3/10} matter, C^{2,3/10} metric) in 350 steps (ord6=154, ord2=197, 11.12s)
+  Global Gamma = sup_{r>0} 2m(r)/r in [0.79533275077, 0.795452804417]
+  Certified gap 4/5 - Gamma       >= 0.0045472
+  t_1 = ln(R_1/R_0)               in [0.6494140625, 0.6496582031]  (R_1/R_0 in [1.914418771, 1.914886215])
+  w(R_1) = 2M/R_1                 in [0.6954758241, 0.6956717913]  (> 2/3)
+  Vacuum gap R_re / R_1           in [1.09179507, 1.09245913]  (> 1)
+  u_1 / M^2 in [27.141224, 27.174008] (> 27), alpha_c in [0.28808997, 0.28825307], Z_c in [2.4691738, 2.4711379]
+  Final state box widths: w=5.71e-07, xi=8.06e-07
+
+[CERTIFIED] CE4  (AFT Fig. 3* cell: k=0, l=-1/10, L0=1/20, y0=11/50, A=1; q=7/5, C^{1,2/5} matter) in 376 steps (ord6=153, ord2=224, 12.40s)
+  Global Gamma = sup_{r>0} 2m(r)/r in [0.799265090831, 0.799390887056]
+  Certified gap 4/5 - Gamma       >= 0.000609113
+  t_1 = ln(R_1/R_0)               in [0.6520996094, 0.65234375]  (R_1/R_0 in [1.919566942, 1.920035643])
+  w(R_1) = 2M/R_1                 in [0.6881515568, 0.6883453004]  (> 2/3)
+  Vacuum gap R_re / R_1           in [1.06738186, 1.06801765]  (> 1)
+  u_1 / M^2 in [27.070963, 27.103047] (> 27), alpha_c in [0.29075524, 0.29091662], Z_c in [2.4374111, 2.4393189]
+  Final state box widths: w=4.25e-07, xi=7.20e-07
+
+==================================================================================
+SECTION 4: INDEPENDENT DIRECT VERIFICATION IN ORIGINAL AFT (2017) (r, m, y) EQUATIONS
+==================================================================================
+[PASS] Original AFT (r,m,y) check for CE1 (A=1, L0=1):
+       R0=5.24986998, R1=10.34356468, M=3.57871883, E0=0.05365698, exp(mu0)=0.28169215
+       Gamma=0.7858454406 (inside certified interval!), w(R1)=0.69197012, R_re=11.17117514
+       max |rho - p - 2*pT|/rho = 4.34e-19, max TOV residual = 4.86e-14, gamma_mid_gap = -0.00221 < 0
+[PASS] Original AFT (r,m,y) check for CE3 (A=1, L0=1):
+       R0=3.35173809, R1=6.41757488, M=2.23189243, E0=0.08597705, exp(mu0)=0.28817254
+       Gamma=0.7953370648 (inside certified interval!), w(R1)=0.69555634, R_re=7.00842700
+       max |rho - p - 2*pT|/rho = 8.67e-19, max TOV residual = 2.26e-12, gamma_mid_gap = -0.00290 < 0
+[PASS] Original AFT (r,m,y) check for CE4 (AFT Fig 3*: A=1, L0=0.05, y0=0.22):
+       R0=0.17944866, R1=0.34453255, M=0.11855278, E0=0.36240680, exp(mu0)=0.29083827
+       Gamma=0.7992828624 (inside certified interval!), w(R1)=0.68819493, R_re=0.36779681
+       max |rho - p - 2*pT|/rho = 3.54e-16, max TOV residual = 3.89e-10, gamma_mid_gap = -0.00160 < 0
+
+==================================================================================
+SECTION 5: LITERATURE REPRODUCTION (AFT 2017 FIG. 1 & FIG. 3) & NEGATIVE CONTROLS
+==================================================================================
+[PASS] AFT (2017) Fig. 1 reproduced: R0=0.53710, R1=0.69712, Gamma=0.848369, w(R1)=0.831165
+[PASS] AFT (2017) Fig. 3 shell/non-shell classification reproduced: 42/42 cells exact match.
+[PASS] Negative control (thin shell k=0, l=-1/2, kappa=100): Gamma=0.865823 in (4/5, 8/9), R1/R0=1.14039
+[PASS] Negative control (sub-threshold k=0, l=-1/2, kappa=8.5): no shell formed, gamma bounces at min=0.006805 > 0
+[PASS] Negative control (k=0, l=0, kappa=20.3 near threshold): Gamma=0.801749 > 4/5 (confirming l < 0 is required to dip below 4/5)
+
+==================================================================================
+ALL CHECKS PASSED SUCCESSFULLY in 39.10s! Conjecture 1.1 (PC-90282) is REFUTED.
+==================================================================================
