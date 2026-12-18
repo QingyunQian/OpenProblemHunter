@@ -1,0 +1,15 @@
+=== Calibration Suite: QIQCOP op_0c63e4d2400a95b1 (3 MES LOCC Discrimination) ===
+[PASS] Nathanson (2005) Prop. 1 d=3 non-Bell triple: circ_err=1.07e-15, max_cond_overlap=8.98e-16
+[PASS] Nathanson (2013) Thm 4 negative control d=3: min_pt_eval=-0.032216 < 0 (bound=-0.111111, needs Prop. 1)
+[PASS] Nathanson (2013) Thm 4 PPT POVM d=4: min_eval=-2.81e-16, min_pt_eval=0.063661 >= bound=0.000000
+[PASS] Nathanson (2013) Thm 4 PPT POVM d=5: min_eval=-2.13e-17, min_pt_eval=0.113696 >= bound=0.066667
+[PASS] Nathanson (2013) Thm 4 PPT POVM d=6: min_eval=-2.34e-16, min_pt_eval=0.141695 >= bound=0.111111
+[PASS] Nathanson (2013) Thm 1 d=4 separation: 1-way obstructed (A->B & B->A), 2-way tree (24 product leaves) comp_err=9.99e-16, disc_err=8.88e-16
+[PASS] Nathanson (2013) d=5 Appendix A.2: iso_err=2.36e-16, cond_diag_err=2.71e-17
+[PASS] Wang et al. (2017) d=4 generalized Bell {I, X^2, Z^2} 1-way LOCC: max_ov=2.24e-17
+[PASS] Lim (2026) Prop. S2 block-Gram decomposition (k=3, r=4): min_eval(G)=0.8468>=0.75, sum_err=1.25e-15, elim_err=8.96e-16, pair_orth_err=1.91e-16
+[PASS] Nathanson (2013) Thm 3 1-way error bound d=4: p_err=0.166667 <= 2/(3d)=0.166667
+[PASS] Nathanson (2013) Thm 3 1-way error bound d=5: p_err=0.053333 <= 2/(3d)=0.133333
+[PASS] Abdul-Hadi (2026, Zenodo 25297401) Sec. 5 filtering: p1=[1.0, 0.81, 0.81], p2=[0.0, 0.19000000000000003, 0.19], max_ov=1.91e-16
+[PASS] Candidate checker controls: pos OK (Candidate ACCEPTED (d=3: unitary_err=5.56e-16, ortho_err=3.33e-16, marginal_err=1.11e-16)); neg rejected (5 controls: Invalid MES triple: d=3: unitary_err=2.24e-16, ortho_err=1.00e+00, marginal_err=1.11e-16 | Invalid MES triple: d=3: unitary_err=1.00e+00, ortho_err=7.07e-01, marginal_err=3.33e-01 | Discrimination failed at (i=0, j=0): <psi_j|M_i|psi_j> = (1.2306147017361998e-17-1.687516356747054e-17j) | M[0] fails PPT necessary condition: min_pt_eval = -3.222e-02 | Non-PSD A factor in branch of outcome 0)
+ALL CHECKS PASSED in 0.0352s

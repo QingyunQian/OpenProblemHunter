@@ -1,0 +1,24 @@
+==========================================================================
+CALIBRATION: Majorana Cross Correlations with Persistent Quantum Memory
+==========================================================================
+
+[1] Jordan-Wigner Majoranas, round-robin matchings & Clifford compiler:
+    n=2 (2n=4 modes/side, M=36 cross pairs): Clifford err=0.0e+00, q=3 matchings, swap err=2.2e-16, compiler err=6.7e-16 [PASS]
+    n=3 (2n=6 modes/side, M=225 cross pairs): Clifford err=0.0e+00, q=5 matchings, swap err=2.2e-16, compiler err=1.8e-15 [PASS]
+
+[2] Global parity-twisted embedding & Tao-Shen Eq. (109) A^4 identity (n=2, L=8):
+    L=8, M=36: global Clifford err=0.0e+00, tracial ortho err=0.0e+00, A^4 id err=1.1e-13 [PASS]
+
+[3] Two-copy Bell measurement (2n=4 qubits, all 256 Paulis & entangled non-Gaussian state):
+    Bell diagonalization offdiag=4.2e-17, |Tr(rho C)|^2 err=6.7e-16, Tr(rho C)Tr(sigma C) err=3.9e-16, active observables=20/36 [PASS]
+
+[4] Negative controls & K=n^3 vs K=sqrt(n) bound landscape (eps = 1/8):
+    (a) Overlapping quadratics ||[i a1 a2, i a2 a3]|| = 4.00 != 0 [PASS]
+    (b) Bell sampling on rho x rho sign-blind diff ||p_+ - p_-||_inf = 0.0e+00 [PASS]
+    (c) Tao-Shen (2611.05792v1) Eq. (118) vs Prop. 9.3 Eq. (124) at eps = 1/8:
+        n=     16: K=floor(sqrt(n)) LB= 2.08e+01, K=n^3 LB= 6.44e-01, K=1 UB=  1.75e+06 (UB/K^3-LB ratio=2.71e+06)
+        n=    100: K=floor(sqrt(n)) LB= 3.29e+02, K=n^3 LB= 9.60e+00, K=1 UB=  1.09e+08 (UB/K^3-LB ratio=1.14e+07)
+        n=  10000: K=floor(sqrt(n)) LB= 8.80e+05, K=n^3 LB= 1.78e+04, K=1 UB=  2.05e+12 (UB/K^3-LB ratio=1.15e+08)
+        n=1000000: K=floor(sqrt(n)) LB= 3.94e+09, K=n^3 LB= 6.05e+06, K=1 UB=  2.99e+16 (UB/K^3-LB ratio=4.95e+09)
+
+ALL CHECKS PASSED in 0.184s.

@@ -1,0 +1,27 @@
+==============================================================================
+CALIBRATION & WITNESS CHECKER: Distributed Bipartite Pure-State Compression
+==============================================================================
+
+[Suite 1] Slepian-Wolf classical limit & irreducible product separation (ADHW06 Thm III.3)
+  Classical binary corr.: S(AB)=1.7219, S(A|B)=0.7219, FQSW sum=1.8610 > SW sum=1.7219 : PASS
+  Irreducible product: S(A)=S(B)=1.0000, S(AB)=1.2345, Thm III.3 min sum=1.6172 (gap vs SW=+0.3828) : PASS
+
+[Suite 2] Two-qubit Bell-basis exact rate region (ADHW06 Thm IV.1)
+  Uniform Bell (1/4,1/4,1/4,1/4): H(p)=2.0000, opt=(H/2,H/2)=(1.0000,1.0000), sum=2.0000 vs FQSW=2.0000 : PASS
+  2-Bell separable (1/2,1/2,0,0): H(p)=1.0000, opt=(H/2,H/2)=(0.5000,0.5000), sum=1.0000 vs FQSW=1.5000 : PASS
+  Skewed 4-Bell (0.5,0.25,0.15,0.10): H(p)=1.7427, opt=(H/2,H/2)=(0.8714,0.8714), sum=1.7427 vs FQSW=1.8714 : PASS
+  Separable 2-Bell check (min PT eig=0.00e+00, E_sq=0): ensemble sum=1.0000 < purification-model sum=1.5000 : PASS
+
+[Suite 3] Hidden-orthogonality reducible product ensemble (ADHW06 Sec. V.A)
+  eps=1e-02: F_1=1.000000000000, R_A+R_B=1.836592 < FQSW/ThmIII.3=2.039285 (gain=0.202694) : PASS
+  eps=1e-06: F_1=1.000000000000, R_A+R_B=1.836592 < FQSW/ThmIII.3=2.044110 (gain=0.207518) : PASS
+
+[Suite 4] Hybrid orthogonal non-maximally-entangled strategy (ADHW06 Sec. V.B)
+  Bell limit (p0=0.5, a0=a1=1/sqrt(2)): R_A_hyb=0.500000 = R_A_FQSW=0.500000 : PASS
+  Asymmetric (p0=0.2, a0=0.9, a1=0.6): R_A_hyb=0.372449 < R_A_FQSW=0.401958 (gain=+0.029509, R_B=S(B)=0.910787) : PASS
+
+[Suite 5] Witness validator negative controls & JSON/NPZ round-trip
+  Negative controls (bad probs, unnormalized state, non-CPTP Kraus) : PASS
+  JSON & NPZ ensemble/rate/protocol round-trip consistency        : PASS
+
+ALL 5 CALIBRATION SUITES PASSED (0 FAILURES) in 0.014s

@@ -1,0 +1,60 @@
+=== Calibration 1: Single-mode G_{tau, y} conventions & complementary dilations ===
+  B_{0.25}: I_c(loss+amp)=+0.4364455679, I_c(SUM)=+0.4364455679, |diff|=2.89e-15
+  B_{0.75}: I_c(loss+amp)=-0.0731761927, I_c(SUM)=-0.0731761927, |diff|=2.44e-15
+  B_{1.00}: I_c(loss+amp)=-0.2133694216, I_c(SUM)=-0.2133694216, |diff|=2.44e-15
+  B_{1.50}: I_c(loss+amp)=-0.4028007177, I_c(SUM)=-0.4028007177, |diff|=6.66e-15
+  PASS: Both minimal pure dilations of B_y match to < 1e-12 bits.
+
+=== Calibration 2: Capacity bounds & thresholds (additive noise & amplifiers) ===
+  B_{0.25000} (sigma=0.35355): lb_th=1.55730, ub_lin26=1.63184, ub_naj=2.80735, ub_fkg=1.63086
+  B_{0.73576} (sigma=0.60653): lb_th=0.00000, ub_lin26=0.31264, ub_naj=0.78097, ub_fkg=0.41920
+  B_{0.79500} (sigma=0.63048): lb_th=0.00000, ub_lin26=0.23053, ub_naj=0.60001, ub_fkg=0.35905
+  B_{0.90000} (sigma=0.67082): lb_th=0.00000, ub_lin26=0.10345, ub_naj=0.28951, ub_fkg=0.27424
+  B_{0.99000} (sigma=0.70356): lb_th=0.00000, ub_lin26=0.00969, ub_naj=0.02885, ub_fkg=0.21962
+  B_{1.00000} (sigma=0.70711): lb_th=0.00000, ub_lin26=0.00000, ub_naj=0.00000, ub_fkg=0.21442
+  B_{1.50000} (sigma=0.86603): lb_th=0.00000, ub_lin26=0.00000, ub_naj=0.00000, ub_fkg=0.10467
+  B_{2.00000} (sigma=1.00000): lb_th=0.00000, ub_lin26=0.00000, ub_naj=0.00000, ub_fkg=0.15380
+  Lin 2026 extension check (sigma=0.60): dilation(v=1e5)=0.335958, B_probe=0.335964
+  Pirandola 2026 additive-noise exact ceiling: y <= 0.274292 (Q = 1.423521 bits)
+  A_{g=1.5, N=0.0} (y=0.50, t=0.00): lb_th=1.58496, ub_best=1.58496
+  A_{g=1.5, N=0.5} (y=1.00, t=0.25): lb_th=0.20752, ub_best=0.50000
+  A_{g=1.5, N=1.0} (y=1.50, t=0.50): lb_th=0.00000, ub_best=0.00000
+  A_{g=2.0, N=0.5} (y=2.00, t=0.50): lb_th=0.00000, ub_best=0.00000
+  A_{g=2.0, N=1.0} (y=3.00, t=1.00): lb_th=0.00000, ub_best=0.00000
+  PASS: Additive-noise and thermal-amplifier bounds & antidegradability boundary y >= tau verified.
+
+=== Calibration 3: Two-mode PPT Gaussian helper channels (SSY11 H_0 & LTA+19 S_PPT) ===
+  SSY11 H_0: symp_err=2.22e-16, Z0 Z0^T - Y0 err=1.48e-17
+  SSY11 H_0 CP eigs  = [-0.          0.          2.82842712  2.82842712]
+  SSY11 H_0 PPT eigs = [-0.          0.          2.82842712  2.82842712]
+  Auto Gram-Schmidt vs explicit S0 on 2-mode probe: |diff|=3.55e-15 (I_c=-0.401310 <= 0)
+  LTA+19 S_PPT(3.1463, 1.9319): symp_err=8.88e-16, min_CP=0.000000, min_PPT=-0.000000
+  LTA+19 S_PPT(5.0000, 3.0000): symp_err=2.44e-15, min_CP=0.000000, min_PPT=0.108450
+  PASS: PPT channel algebra & automatic dilation verified.
+
+=== Calibration 4: SSY11 & LTA+19 superactivation baselines (L_{1/2} x PPT) ===
+  SSY11 c=0.50: E=4.04 photons, min_unc=2.58e-16, symp=[1.     1.     7.8934], I_c=+0.002153 bits
+  SSY11 c=1.00: E=6.08 photons, min_unc=-1.03e-16, symp=[ 1.      1.     10.8016], I_c=+0.008513 bits
+  SSY11 c=3.19: E=58.28 photons, min_unc=-2.91e-15, symp=[ 1.      1.     85.1536], I_c=+0.050033 bits
+  SSY11 c=5.80: E=810.09 photons, min_unc=-2.09e-13, symp=[1.0000000e+00 1.0000000e+00 1.1560591e+03], I_c=+0.060003 bits
+  LTA+19 (3, 2+sqrt(3), 5) on S_PPT x L_{1/2}: E=38.91, I_c=+0.051129 bits
+  PASS: SSY11 (~0.050033 bits at c=3.19, ~58.28 photons; ~0.060003 bits at c=5.8) and LTA+19 baselines reproduced.
+
+=== Calibration 5: Finite-energy non-activation checks for G_{tau, y} x H_0 ===
+  G_{tau=1.0, y=1.0} x H_0: max sampled I_c = -0.240917 bits (<= 0)
+  G_{tau=1.0, y=1.5} x H_0: max sampled I_c = -0.355678 bits (<= 0)
+  G_{tau=1.0, y=2.0} x H_0: max sampled I_c = -0.430816 bits (<= 0)
+  G_{tau=1.5, y=1.5} x H_0: max sampled I_c = -0.215476 bits (<= 0)
+  G_{tau=1.5, y=2.0} x H_0: max sampled I_c = -0.304181 bits (<= 0)
+  G_{tau=1.5, y=2.5} x H_0: max sampled I_c = -0.369072 bits (<= 0)
+  PASS: Zero superactivation observed across sampled finite-energy Gaussian inputs.
+
+=== Calibration 6: Negative controls (sharp boundary checks) ===
+  NC1 (unphysical G_{1.5, 0.4}): CP min_eig = -0.100000 < 0 (correctly rejected)
+  NC2 (EB B_2.0 x H_0 on SSY11 c=3.19 state): I_c = -0.931067 < 0 (correctly non-activated)
+  NC3 (non-PPT identity helper): CP min_eig = 0.00, PPT min_eig = -2.00 < 0 (correctly rejected)
+  NC4 (unphysical V_in = 0.5 I_6): uncertainty min_eig = -0.50 < 0 (correctly rejected)
+Checking candidate NC5_non_antidegradable: tau=1.0, y=0.9, n_uses=1
+  REJECT: y=0.9 < tau=1.0; G_{tau, y} is not antidegradable and has Q_fin(G_{tau, y}) > 0 by Mele et al. (arXiv:2607.27449v4 Thm. 3).
+
+ALL CALIBRATIONS PASSED in 0.024s.

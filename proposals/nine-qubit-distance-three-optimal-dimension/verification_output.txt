@@ -1,0 +1,10 @@
+=== QIQCOP op_0d6ac674da115857 Verification Suite ===
+[PASS] C_9 graph state |L_9> constructed (dim=512); max vertex-stabilizer err = 0.000e+00
+[PASS] YCLO08 12-word basis projector matches Eqs. (5)-(6) formula: max diff = 3.469e-18
+[PASS] YCLO08 ((9,12,3))_2 Knill-Laflamme (1+27+324 = 352 Paulis): ortho_err=1.110e-16, max_kl_err=1.110e-16, pure=True -> K_max^(2)(9,3) >= 12
+[PASS] Sharp distance-3 negative control: |<0_L|Z_2 Z_6 Z_7|1_L>| = 1.000000 (fails d >= 4)
+[PASS] YCLO08 weight enumerator A = [144, 0, 0, 0, 96, 0, 1536, 3072, 1296, 0], B = [12, 0, 0, 816, 2904, 8208, 17568, 22224, 16380, 5616] (matches Eq. (7); 12*B_3 - A_3 = 9792 > 0)
+[PASS] Exact rational LP bound: K <= 40/3 (integer K <= 13); K=14 certificate A_0-coeff=1/2 > 0
+[PASS] K=13 LP feasible integer enumerator: A = [169, 0, 0, 0, 0, 0, 1924, 3120, 1443, 0], S_0 = 13/16
+[PASS] Candidate checker controls: K=12 rejected for min_dim=13; 512x13 C_9 extension rejected (13 failing Paulis, e.g. ZIIIIIIII); non-orthonormal 512x13 rejected (ortho_err=1.00)
+=== ALL CHECKS PASSED in 0.4251s ===

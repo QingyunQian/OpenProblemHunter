@@ -1,0 +1,13 @@
+==============================================================================
+QIQCOP op_89a8760b846e58b1 Verification Suite (W_3 -> GHZ_3 LOCC Distillation)
+==============================================================================
+[PASS] Test 1: |W_3> and |GHZ_3> marginals verified; BBPS96 converse R <= h_2(1/3) = 0.9182958341
+[PASS] Test 2: C(rho_BC) = 0.666667, E_F(rho_BC) = 0.5500477596; R_SVW05 = 0.6432719543 (sim GHZ=0.368248, fusion circuit exact)
+[PASS] Test 3: VC19 R_VC(W_3) = 0.5849625007 (= log2(3)-1), asymmetric p=0.45 saturates h_2(0.1)=0.468996; VC15 SLOCC = 0.9182958341
+[PASS] Test 4: Single-copy det=-1 obstruction & border-rank degeneration verified; MEB window [0.792481, 0.862740] (E_D>=0.1111, E_R<=0.251629)
+[PASS] Test 5: Candidate-checker controls passed (LU F=0.7500, ||.||_1=1.0000; n=2 H^2 VC rate=0.396241; 3 negative controls rejected)
+------------------------------------------------------------------------------
+Published bounds: 0.6432719543 (SVW05) <= R_{W->GHZ} <= 0.9182958341 (BBPS96)
+VC19 combinatorial LP bound: 0.5849625007; VC15 SLOCC rate: 0.9182958341
+ALL CHECKS PASSED in 0.0089s
+==============================================================================

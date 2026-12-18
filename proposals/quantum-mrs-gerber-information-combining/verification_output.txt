@@ -1,0 +1,33 @@
+==============================================================================
+CALIBRATION & WITNESS CHECKER: Quantum Mrs. Gerber Lower Bound (Conj. VII.1)
+==============================================================================
+
+[Suite 1] Two-branch QMGL function properties & comparison to proven bounds
+  Seam continuity max |F(s,1-s) - branch2| : 0.00e+00 : PASS
+  Symmetry max |B(s1,s2) - B(s2,s1)|       : 0.00e+00 : PASS
+  Branch 2 < F separation (s1+s2 > 1) min  : 0.005343 : PASS
+  Ordering ThmVI.1 <= ThmVI.3 <= QMGL <= BEC (min margins 3.85e-04, 1.53e-04, 2.47e-04) : PASS
+
+[Suite 2] Classical BSC saturation on Branch 1 (s1 + s2 <= 1)
+  BSC(0.05,0.08): s1=0.2864, s2=0.4022, H(Z|B1B2)=0.535083, gap=-2.22e-16 : PASS
+  BSC(0.03,0.15): s1=0.1944, s2=0.6098, H(Z|B1B2)=0.659987, gap=+0.00e+00 : PASS
+  BSC(0.11,0.11): s1=0.4999, s2=0.4999, H(Z|B1B2)=0.713448, gap=-2.55e-15 : PASS
+  BSC(0.25,0.30) [Branch 2]: H=0.970951 = F > QMGL=0.952948 (gap=+0.018003) : PASS
+
+[Suite 3] Pure-state channel saturation on Branch 2 (s1 + s2 >= 1)
+  PSC(0.2,0.3): s1=0.9194, s2=0.8457, H=0.968691 < F=0.983635 (gap_QMGL=-1.11e-16) : PASS
+  PSC(0.5,0.7): s1=0.6678, s2=0.4776, H=0.790133 < F=0.797269 (gap_QMGL=+2.22e-16) : PASS
+  PSC(0.4,0.4): s1=0.7601, s2=0.7601, H=0.907580 < F=0.927835 (gap_QMGL=-1.11e-16) : PASS
+  Duality identity |H(W1*W2) - (s1+s2-1+H(W1^perp*W2^perp))| = 4.44e-16 : PASS
+
+[Suite 4] Random noncommuting qubit (d=2) & qutrit (d=3) ensembles + Renyi-2 identity
+  qubit-qubit pure/mixed (d1=2, d2=2) (100 trials): min_gap=-1.221245e-15, min_vi1_gap=+2.088237e-03, max_ub_excess=-2.13e-04 : PASS
+  qutrit-qutrit mixed    (d1=3, d2=3) (50 trials): min_gap=+1.353653e-03, min_vi1_gap=+2.371188e-03, max_ub_excess=-3.30e-04 : PASS
+  qubit-qutrit mixed     (d1=2, d2=3) (50 trials): min_gap=+1.110223e-16, min_vi1_gap=+7.774240e-03, max_ub_excess=-6.95e-04 : PASS
+  HGT23 Prop. V.3 exact Renyi alpha=2 identity max err = 6.66e-15 : PASS
+
+[Suite 5] Witness validator negative controls & CLI loader checks
+  Negative controls (non-PSD, trace!=1, non-Hermitian) rejected  : PASS
+  JSON & NPZ witness round-trip consistency                       : PASS
+
+ALL 5 CALIBRATION SUITES PASSED (0 FAILURES) in 0.282s

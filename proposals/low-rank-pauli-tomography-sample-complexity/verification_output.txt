@@ -1,0 +1,43 @@
+[1/6] Exponent bounds c(alpha) for r = ceil(2^{alpha N}), alpha in [0, 1]
+  Kinks: alpha_0(pre26)=0.430677, alpha_*(lower)=0.756471, alpha^*(upper)=0.868483
+  alpha     | L_pre26  | L_cur    | U_open   | gap(cur) | base_L_cur -> base_U
+   0.00000  |  1.00000 |  1.00000 |  1.00000 |  0.00000 |  2.0000^N  ->  2.0000^N
+   0.25000  |  1.25000 |  1.50000 |  2.08496 |  0.58496 |  2.8284^N  ->  4.2426^N
+   0.43100  |  1.43175 |  1.86200 |  2.44696 |  0.58496 |  3.6351^N  ->  5.4527^N
+   0.50000  |  1.66096 |  2.00000 |  2.58496 |  0.58496 |  4.0000^N  ->  6.0000^N
+   0.75000  |  2.49145 |  2.50000 |  3.08496 |  0.58496 |  5.6569^N  ->  8.4853^N
+   0.75647  |  2.51294 |  2.51294 |  3.09790 |  0.58496 |  5.7078^N  ->  8.5617^N
+   0.80000  |  2.65754 |  2.65754 |  3.18496 |  0.52742 |  6.3096^N  ->  9.0943^N
+   0.86848  |  2.88504 |  2.88504 |  3.32193 |  0.43689 |  7.3873^N  -> 10.0000^N
+   0.90000  |  2.98974 |  2.98974 |  3.32193 |  0.33219 |  7.9433^N  -> 10.0000^N
+   1.00000  |  3.32193 |  3.32193 |  3.32193 |  0.00000 | 10.0000^N  -> 10.0000^N
+  Grid check (1999 interior points): strict gap > 0 everywhere; gap at alpha^* = 0.436891
+  Full-rank Pauli penalty vs general single-copy (alpha=1): (10/8)^N = 1.25^N (exponent diff = 0.321928)
+  Sqrt-rank (alpha=0.5, r=sqrt(d)): L_cur=4^N, U=6^N (ratio 1.5^N); padding=10^(N/2)=3.1623^N
+  PASS: Exponent landscape and boundary identities verified.
+
+[2/6] Pauli POVM completeness, orthogonality, MIC spectrum, and 10^N identity
+  N=2 (d=4): 9 settings, 16 Paulis verified; sum_Q 3^w(Q) = 100.0 == 10^2
+  N=3 (d=8): 27 settings, 64 Paulis verified; sum_Q 3^w(Q) = 1000.0 == 10^3
+  PASS: Pauli POVM, MIC spectrum, and 10^N variance identity verified.
+
+[3/6] GKKT20 second-moment identity E_s E[(X^(s))^2] = 5^N D_{1/5}^{otimes N}(rho)
+  N=2 (random_mixed): ||E_s E[(X^s)^2]||_op = 7.045342 <= 3^2 = 9
+  N=2 (product_pure): ||E_s E[(X^s)^2]||_op = 9.000000 <= 3^2 = 9
+  N=3 (random_mixed): ||E_s E[(X^s)^2]||_op = 18.028565 <= 3^3 = 27
+  N=3 (product_pure): ||E_s E[(X^s)^2]||_op = 27.000000 <= 3^3 = 27
+  PASS: GKKT20 unbiasedness and 3^N variance bound verified.
+
+[4/6] Rank-r padding reduction tau -> tau x |0><0|^{otimes(N-m)} (N=3, r=4, m=2)
+  Max Born factorization error = 2.78e-17; trace distance 0.454271 <= 0.808611
+  PASS: Padding simulation & contractivity verified.
+
+[5/6] Negative controls (2-outcome Pauli observables & Z-basis blind states)
+  2-outcome MIC trace = 1.0 vs 8-outcome Pauli-basis MIC trace = 7.0
+  Z-basis TV(I/d, |+>^N) = 1.1e-16 while trace distance = 0.875000
+  Invalid certificate check rejected as expected: claimed upper 1.8 violates rigorous lower bound 2.000000 (LN25 / Nayak-Zhou 2026)
+  PASS: All negative controls passed.
+
+[6/6] Valid certificate self-test
+  Valid exponent certificate at alpha=0.5000 (adaptive): [2.000000, 2.584963] consistent with known [2.000000, 2.584963]
+  PASS: Certificate checker verified. Total runtime: 0.527s

@@ -1,0 +1,28 @@
+Extensible Causality & Process Purification Verification Suite (QIQCOP op_a9d8fc135ea71ca1)
+
+=== Test 1: Pure Processes, Quantum SWITCH, and Tripartite W_det (AFN+17) ===
+  [PASS] Definite-order channel |w_channel><w_channel|: valid L_V err=0.00e+00, U_w unitary err=0.00e+00
+  [PASS] Quantum SWITCH: L_V err=0.00e+00, U_sw unitary err=0.00e+00, G_AB unitary err=2.62e-15, Tr_F marginal sep err=4.71e-16
+  [PASS] Tripartite W_det (AFN+17 Sec 6): U_det in U(64) err=0.00e+00, G_ABC unitary err=1.91e-15, L_V^(3) err=0.00e+00, BFW win_prob=1.0000 > 0.75 (proves Pur_3 not subset EC_3)
+
+=== Test 2: AFN+17 Purifiability Criterion d_max(W) vs rank(W) ===
+  [PASS] W_OCB       : rank= 8, dim(V_W)= 9, d_max= 5 -> NOT PURIFIABLE (certified)
+  [PASS] W_max       : rank=11, dim(V_W)=28, d_max=10 -> NOT PURIFIABLE (certified)
+  [PASS] W_opt       : rank=12, dim(V_W)=32, d_max=17 -> inconclusive (d_max >= rank)
+  [PASS] W_opt_noisy : rank=16, dim(V_W)=88, d_max=41 -> inconclusive (d_max >= rank)
+
+=== Test 3: W_opt Causal Model, Exact Robustness, and Noisy Nonseparability (FAB16) ===
+  [PASS] W_opt^(T_B) explicit causal decomposition err=7.85e-17 (admits causal model)
+  [PASS] Analytic witness S_W: min eig(Tr_AO S_W)=0.00e+00, min eig(Tr_BO S_W)=0.00e+00, R_r(W_opt)=0.309401, nonsep threshold kappa < 0.236292; at kappa=0.001, Tr(S_W W_noisy)=-0.308092 < 0 (non-CS => non-Pur_2 by YQS+21)
+
+=== Test 4: Negative Controls (Invalid Process, Non-Unitary, Non-Witness) ===
+  [PASS] Invalid controls rejected: loop lv_err=1.000, non-PSD min_eig=-0.250
+
+=== Test 5: --check-npz Screening Positive & Negative Self-Tests ===
+  [PASS] Positive NPZ (W_opt + S_W witness): Valid bipartite process W on dims=(1, 2, 2, 2, 2, 1) (lv_err=1.76e-16, min_eig=2.77e-17) | AFN+17 test: rank=12, dim(V_W)=32, d_max=17, non_purifiable=False | Causal witness CERTIFIED non-separable (Tr(S W)=-0.309401 < 0; by YQS+21 Cor 1 & BLOW21 => W not in Pur_2)
+  [PASS] Positive NPZ (channel + explicit purification S): Valid bipartite process W on dims=(1, 2, 2, 2, 2, 1) (lv_err=0.00e+00, min_eig=0.00e+00) | AFN+17 test: rank=2, dim(V_W)=2, d_max=2, non_purifiable=False | Purification S CERTIFIED valid pure process recovering W (err=0.00e+00)
+  [PASS] Negative NPZ (witness on I_circ rejected): Witness fails to detect nonseparability: Tr(S W)=1.000e+00 >= 0
+  [PASS] Negative NPZ (invalid L_V rejected): Invalid process matrix W: {'herm_err': 0.0, 'min_eig': 0.0, 'tr_val': 4.0, 'tr_expected': 4.0, 'tr_err': 0.0, 'lv_err': 1.0, 'is_valid': False}
+  [PASS] Negative NPZ (non-unitary rank-1 isometry S rejected): Pure process S must satisfy d_P'*d_AO*d_BO == d_AI*d_BI*d_F' (got 4 != 8)
+
+ALL 5 TEST SUITES PASSED in 2.7427s
