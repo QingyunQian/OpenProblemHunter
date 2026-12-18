@@ -1,0 +1,7 @@
+(0.6+0.3j) 1j variance 7.76 ordered part 0.0
+(0.6+0.3j) 1 variance 6.34465741 ordered part 0.665821
+(0.6+0.3j) (-0.4+0.1j) variance 8.80440161 ordered part -1.72784712
+(1.5+0.2j) 1j variance 38.0 ordered part 0.0
+(1.5+0.2j) 1 variance 38.47113817 ordered part 0.84306351
+(1.5+0.2j) (-0.4+0.1j) variance 37.66205445 ordered part -0.59667557
+vacuum bound coefficient 0.0005703323474824633
