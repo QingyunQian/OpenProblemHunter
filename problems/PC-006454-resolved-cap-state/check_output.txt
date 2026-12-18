@@ -1,0 +1,5 @@
+T 2 distance 0.987761490 bound 6.861390713
+T 5 distance 0.976261797 bound 6.177478318
+T 20 distance 0.540218286 bound 0.947346983
+T 40 distance 0.001591237 bound 0.002348238
+same energy, projector responses 0.900000 0.100000
