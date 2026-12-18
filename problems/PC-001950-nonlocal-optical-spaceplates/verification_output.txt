@@ -1,0 +1,90 @@
+Physics Commons PC-001950 — Independent Verification Suite
+==============================================================================
+SUITE 1: EXACT SYMBOLIC & HIGH-PRECISION ANALYTICAL VERIFICATION
+==============================================================================
+  [PASS] 1.1 Exact 4x4 unitary block-determinant identity: max err = 8.01e-16
+  [PASS] 1.2 Semicircle Hilbert kernel K(y): interior err = 1.05e-12, exterior err = 2.30e-41
+  [PASS] 1.3 Uniform-slab quasistatic sum rule (symbolic exact + numerical rel err = 2.24e-09)
+  [PASS] 1.4 Fixed-angle interference cancellation d(ln Y_0)/dw|_theta == 0 (exact symbolic)
+  [PASS] 1.5 Maxwell-Pythagoras Legendre transform & Corollary 1.3 sign verified
+  [PASS] 1.6 Berezin-Li-Yau constants: kappa_* = sqrt(5/3), C_bulk = 5*sqrt(15)/108 = 0.179305, C_surf = 25*pi/96 = 0.818123
+  [PASS] 1.7 Angular variance floor verified over 200 random profiles (max slack viol = -2.97e-03)
+
+==============================================================================
+SUITE 2: FULL-WAVE MAXWELL VERIFICATION (TMM & 3D CONICAL RCWA)
+==============================================================================
+  [PASS] 2.1 50 random multilayer stacks (TE & TM, 100 cases):
+         max |W - (Q - tau_int)| = 6.84e-09, max |P_par - (K - Del_int)| = 4.15e-09
+         max Pythagoras ratio = 0.424405 <= 1, max L-S ratio = 0.211022 <= 1 (thin-slab sat = 1.00000000)
+  [PASS] 2.2 25 random multi-layer conical 3D-vector RCWA metasurfaces (max |t_sp|^2 = 0.7299):
+         max 4x4 unitarity err = 6.09e-14, max det(S) identity err = 2.82e-14
+         min fixed-angle (-d arg det S / dw - d cos(th) sum T) = 0.706616 >= 0
+         Birman-Krein / Courant-Fischer: 0 violations (max LHS/RHS = 0.2461 <= 1)
+  [PASS] 2.3 20 superwavelength conical RCWA metasurfaces (lossless & lossy, max T_diff = 0.6282):
+         max multi-order unitarity err = 3.41e-13
+         Theorem 4 complex-frequency bound: 0 violations (max LHS/RHS = 0.03563 <= 1)
+  [PASS] 2.4 Theorem 1(b) semicircle floor (lossy & lossless, 40 cases): min slack = 0.5272 >= 0
+  [PASS] 2.4 Theorem 1(c) minimum-phase upper bound (lossless, 20 cases): max LHS/RHS = 0.00324 <= 1
+
+==============================================================================
+SUITE 3: EXACT FINITE-BOX MAXWELL DIAGONALIZATION FOR THEOREM 5 (BLY)
+==============================================================================
+  [PASS] 3.1 2D-patterned slab exact diag (k_*=2.0): Tr[Pi_slab (Lam-M)_+] = 3.6480 <= RHS(BLY) = 7.1446 (ratio = 0.5106)
+  [PASS] 3.1 2D-patterned slab exact diag (k_*=3.0): Tr[Pi_slab (Lam-M)_+] = 14.6031 <= RHS(BLY) = 36.9734 (ratio = 0.3950)
+  [PASS] 3.1 2D-patterned slab exact diag (k_*=4.0): Tr[Pi_slab (Lam-M)_+] = 46.9522 <= RHS(BLY) = 116.7215 (ratio = 0.4023)
+  [PASS] 3.2 Closed-form 3D BLY Riesz-mean bound verified over 12 (d, n_max) pairs (max exact/ub = 0.8603 <= 1)
+
+==============================================================================
+SUITE 4: MULTI-RESONANT REALIZATIONS & PUBLISHED LITERATURE BENCHMARKS
+==============================================================================
+  --- 4.1 Exact TMM Coupled-Resonator Fabry-Perot Spaceplates (N=1,2,4,8, Dual-Pol) ---
+    N=1: d/lam=0.69, R=2.65, NA=0.273, dw/w0=0.0283 | R_max(T2)=71.9 | T2:-0.166<=7.14 [ALL PASS]
+    N=2: d/lam=1.63, R=2.40, NA=0.248, dw/w0=0.0215 | R_max(T2)=85.4 | T2:0.045<=17.00 [ALL PASS]
+    N=4: d/lam=3.52, R=2.30, NA=0.256, dw/w0=0.0258 | R_max(T2)=78.9 | T2:0.638<=36.71 [ALL PASS]
+    N=8: d/lam=7.29, R=2.26, NA=0.219, dw/w0=0.0215 | R_max(T2)=108.0 | T2:1.146<=75.71 [ALL PASS]
+  --- 4.2 Full-Wave RCWA Transversely Patterned Guided-Mode-Resonance Spaceplate ---
+    Found GMR spaceplate at d/lam=0.252, Lambda/lam=0.433: R=41.34, NA=0.171, T0=0.901 | T2_1pol: 0.1155 <= N_tot=7.31 [PASS]
+  --- 4.3 Published Literature Spaceplate Benchmarks vs Theorems 1-5 ---
+    Kalyan-Shitrit 2026 SUS (2605.08880)       | R= 13.30 <= R_max(T2)=   428.1 | dw/w0=0.005 <= bw_max(T3)=25.37 | T5:9.69e-07<=2.29e+04 [PASS]
+    Kalyan-Shitrit 2026 CCSS (2605.08880)      | R= 14.23 <= R_max(T2)=   424.3 | dw/w0=0.005 <= bw_max(T3)=4.582 | T5:1.36e-06<=1.52e+06 [PASS]
+    Kalyan-Shitrit 2026 High-C (2605.08880)    | R= 92.00 <= R_max(T2)=  4539.4 | dw/w0=0.001 <= bw_max(T3)=46.11 | T5:0.00e+00<=2.88e+04 [PASS]
+    Chen-Monticone 2021 a (2012.08613)         | R=  5.00 <= R_max(T2)=    69.2 | dw/w0=0.05 <= bw_max(T3)=6.436 | T5:2.05e-04<=4.67e+05 [PASS]
+    Reshef et al. 2021 b1 (2002.06791)         | R=  5.00 <= R_max(T2)=    97.0 | dw/w0=0.02 <= bw_max(T3)=17.6 | T5:4.36e-05<=1.08e+05 [PASS]
+    Guo-Wang-Fan 2020 c1 PhC (2003.06918)      | R=144.00 <= R_max(T2)= 70505.0 | dw/w0=0.000105 <= bw_max(T3)=inf | T5:0.00e+00<=5.24e+03 [PASS]
+    Guo-Wang-Fan 2020 c2 PhC (2003.06918)      | R= 11.20 <= R_max(T2)=   676.8 | dw/w0=0.000105 <= bw_max(T3)=inf | T5:0.00e+00<=1.84e+02 [PASS]
+
+==============================================================================
+SUITE 5: QUANTITATIVE SCALING & TOLERANCE SENSITIVITY TABLES
+==============================================================================
+  --- 5.1 Joint (R, NA, dw/w0) Bounds vs Geometry, d/lam0, and Contrast (NA=0.40, Tmin=0.90, dphi=0.10, eps_pol=0.01) ---
+    Platform               d/lam0   Deps  R_max(Thm2)   (dw/w0)_max@R=15   (dw/w0)_max@R=40
+    1D Multilayer             0.5   1.25        18.77             0.1636             0.0000
+    1D Multilayer             0.5  11.25        42.73             0.9500             0.2473
+    1D Multilayer             2.0   1.25        18.17             0.1309             0.0000
+    1D Multilayer             2.0  11.25        42.12             0.9500             0.2169
+    1D Multilayer            10.0   1.25        18.01             0.1181             0.0000
+    1D Multilayer            10.0  11.25        41.96             0.9500             0.2084
+    2D PhC (a=0.5 lam0)       0.5   1.25        18.77             0.1636             0.0000
+    2D PhC (a=0.5 lam0)       0.5  11.25       258.34             0.8286             0.8286
+    2D PhC (a=0.5 lam0)       2.0   1.25        18.17             0.1309             0.0000
+    2D PhC (a=0.5 lam0)       2.0  11.25       275.70             0.8286             0.8286
+    2D PhC (a=0.5 lam0)      10.0   1.25        18.01             0.1181             0.0000
+    2D PhC (a=0.5 lam0)      10.0  11.25       277.93             0.8286             0.8286
+    2D PhC (a=0.65 lam0)      0.5   1.25        18.77             0.1758             0.0000
+    2D PhC (a=0.65 lam0)      0.5  11.25       354.16             0.1758             0.1758
+    2D PhC (a=0.65 lam0)      2.0   1.25        18.17             0.1758             0.0000
+    2D PhC (a=0.65 lam0)      2.0  11.25       449.38             0.1758             0.1758
+    2D PhC (a=0.65 lam0)     10.0   1.25        18.01             0.1758             0.0000
+    2D PhC (a=0.65 lam0)     10.0  11.25       462.40             0.1758             0.1758
+
+  --- 5.2 Tolerance Sensitivity (1D & 2D PhC a=0.5 lam0 at d=5 lam0, eps_max=12, NA=0.40, R=35; Thm 5 ultrathin d=0.05 lam0, eps_max=2.25, NA=0.50, R=60) ---
+     T_min   dphi  eps_pol  R_max(1D,T2)  bw_max(1D,T3)  bw_max(PhC,T3)  bw_max(Thm5,all-Lam)
+      0.99   0.02    0.001         41.43         0.2446          0.8286                2.0000
+      0.95   0.10    0.010         41.50         0.2492          0.8286                2.0000
+      0.85   0.20    0.050         41.59         0.2573          0.8286                2.0000
+      0.75   0.30    0.100         41.70         0.2679          0.8286                2.0000
+      0.60   0.35    0.150         41.78         0.2758          0.8286                2.0000
+
+==============================================================================
+ALL FIVE VERIFICATION SUITES PASSED WITH 0 VIOLATIONS (37.25 s)
+==============================================================================
