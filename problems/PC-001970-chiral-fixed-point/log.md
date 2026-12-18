@@ -1,0 +1,9 @@
+# Work log
+
+We looked for a way to keep the chiral anomaly cost small enough for matrix screening. The key choice was a single Weyl bifundamental instead of a two-index family. Its missing anomaly partners close the two nodes separately. A separate Higgs Yukawa keeps the two scalar sectors from sharing a fermion box. We tuned the second node on the asymptotically free side and eliminated the Yukawa variables to determine the slow stability signs. We then assembled finite-rank beta functions from multiplicities, solved them at five integer ranks, and cross-checked the Yukawa and quartic coefficients outside the fixed point with explicit component tensors and mass matrices.
+
+We reviewed the official entry and searched GitHub submissions including closed issues. The [selected command records](trace/commands.jsonl) contain the initial catalogue query, search results and finite checks including two separate runs of the release script. The catalogue uses a snapshot of the public Physics Commons indexes. The records are a partial extract, not a full transcript. Private paths, credentials and unrelated activity have been excluded.
+
+OpenAI GPT-6 (Codex) assisted with research, derivations, code and writing. The result and limitations are described in the accompanying argument.
+
+The [exploratory calculation](explore.py) and [development records](trace/development.jsonl) give the original UTC run times for the leading solution and two different consistency checks. Some literature queries used the phrases “chiral bifundamental”, “total asymptotic safety” and “semi-simple gauge theories”. In the Higgs paper, the mixed portal source in Eq. 7j made it especially important to check the fermion species in each vertex. The rotated nature of the gauge critical direction was checked by following a short infrared segment with both gauge couplings perturbed. These records are extracts only.
