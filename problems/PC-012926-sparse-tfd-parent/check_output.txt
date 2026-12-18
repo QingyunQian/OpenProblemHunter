@@ -1,0 +1,1 @@
+147 thermal divided differences and 3 exact simultaneous projector rotations passed
