@@ -1,0 +1,76 @@
+=== Asymptotic Nonclassical-State Conversion by Linear Optics: Verification Suite ===
+
+[Suite 1] Passive linear-optical unitaries & photon-number conservation
+  lam=0.25: unitarity_err=1.33e-15, sector_vs_full_expm=9.99e-16, [U,N_tot]_err=0.00e+00, binom_err(n=5)=5.12e-16
+  lam=0.50: unitarity_err=1.55e-15, sector_vs_full_expm=1.05e-15, [U,N_tot]_err=0.00e+00, binom_err(n=5)=2.95e-16
+  lam=0.85: unitarity_err=1.22e-15, sector_vs_full_expm=6.11e-16, [U,N_tot]_err=0.00e+00, binom_err(n=5)=3.20e-16
+  Coherent preservation U_0.35|alpha,beta> error (n_max=40): 2.48e-16
+  Negative control (active squeezing r=0.5): ||[S(r), N]||=47.413, <0|S^dag N S|0>=0.271540 (sinh^2=0.271540)
+
+[Suite 2] Nonclassicality monotones N_r and N_r^M (primal/dual/Wehrl)
+  Fock |1>: exact=1.44269504, primal_opt(mu=1.000000)=1.44269504, dual=1.44269504, Stirling=1.32574806
+  Fock |2>: exact=1.88539008, primal_opt(mu=2.000000)=1.88539008, dual=1.88539008, Stirling=1.82574806
+  Fock |3>: exact=2.15816012, primal_opt(mu=3.000000)=2.15816012, dual=2.15816012, Stirling=2.11822932
+  Fock |4>: exact=2.35574266, primal_opt(mu=4.000000)=2.35574266, dual=2.35574266, Stirling=2.32574806
+  Fock |5>: exact=2.51072533, primal_opt(mu=5.000000)=2.51072533, dual=2.51072533, Stirling=2.48671211
+  Fock |8>: exact=2.84076835, primal_opt(mu=8.000000)=2.84076835, dual=2.84076835, Stirling=2.82574806
+  Noisy Fock states omega_{n,p} = p|n><n| + (1-p)|0><0|:
+    (n=1, p=0.25): dual_lb=0.04939564, primal_ub=0.04939564, gap=1.10e-10, exact_closed=0.04939564
+    (n=1, p=0.50): dual_lb=0.22134752, primal_ub=0.22134752, gap=5.22e-10, exact_closed=0.22134752
+    (n=1, p=0.80): dual_lb=0.68977041, primal_ub=0.68977042, gap=1.65e-09, exact_closed=0.68977041
+    (n=2, p=0.25): dual_lb=0.40670057, primal_ub=0.40670058, gap=4.26e-09, convex_ratio<0.47134752
+    (n=2, p=0.50): dual_lb=0.81340115, primal_ub=0.81340115, gap=2.81e-09, convex_ratio<0.94269504
+    (n=2, p=0.80): dual_lb=1.30146892, primal_ub=1.30146892, gap=2.79e-11, convex_ratio<1.50831207
+    (n=3, p=0.25): dual_lb=0.51940346, primal_ub=0.51940347, gap=8.38e-09, convex_ratio<0.53954003
+    (n=3, p=0.50): dual_lb=1.03880694, primal_ub=1.03880695, gap=3.43e-09, convex_ratio<1.07908006
+    (n=3, p=0.80): dual_lb=1.66209111, primal_ub=1.66209111, gap=3.55e-09, convex_ratio<1.72652810
+  Schrodinger cat states |psi_alpha^{+/-}> (certified dual LB vs classical-hull UB):
+    cat(even +, alpha=0.5): N_r^M >= 0.082156, N_r <= 0.221176 (cap=1.0000)
+    cat(even +, alpha=1.0): N_r^M >= 0.741284, N_r <= 0.813425 (cap=1.0000)
+    cat(even +, alpha=1.5): N_r^M >= 0.968731, N_r <= 0.984061 (cap=1.0000)
+    cat(even +, alpha=2.0): N_r^M >= 0.986820, N_r <= 0.999516 (cap=1.0000)
+    cat(odd  -, alpha=0.5): N_r^M >= 1.369534, N_r <= 1.423426 (cap=2.0206)
+    cat(odd  -, alpha=1.0): N_r^M >= 1.131198, N_r <= 1.197681 (cap=2.2824)
+    cat(odd  -, alpha=1.5): N_r^M >= 1.001843, N_r <= 1.015992 (cap=2.9207)
+    cat(odd  -, alpha=2.0): N_r^M >= 0.987772, N_r <= 1.000484 (cap=3.6105)
+  Squeezed vacuum |zeta_r> (Wehrl LB vs squeezed-thermal Fock-checked UB):
+    r=0.3: Wehrl_LB=0.063970 <= N_r^M <= N_r <= UB=0.283663 (Fock_check=0.283663, s*=0.1153, energy_g=0.457950)
+    r=0.5: Wehrl_LB=0.173289 <= N_r^M <= N_r <= UB=0.529559 (Fock_check=0.529559, s*=0.2236, energy_g=0.951390)
+    r=1.0: Wehrl_LB=0.625813 <= N_r^M <= N_r <= UB=1.196314 (Fock_check=1.196314, s*=0.4892, energy_g=2.336909)
+    r=1.5: Wehrl_LB=1.234139 <= N_r^M <= N_r <= UB=1.897323 (Fock_check=1.897323, s*=0.7459, energy_g=3.771972)
+
+[Suite 3] Data-processing monotonicity & classicality preservation
+  Input |4>: N_r = 2.35574266 <= g(4) = 3.60964047
+    Pure-loss BS (eta=0.3): mean_n=1.2000, N_r(out)=0.04596630 <= N_r(in)=2.35574266
+    Pure-loss BS (eta=0.5): mean_n=2.0000, N_r(out)=0.16255057 <= N_r(in)=2.35574266
+    Pure-loss BS (eta=0.8): mean_n=3.2000, N_r(out)=0.71693282 <= N_r(in)=2.35574266
+    Thermal BS mixing (nu1=1.5, nu2=0.8, lam=0.5) vs exact thermal(nu=1.15) max_diff=3.44e-12
+
+[Suite 4] Known asymptotic conversion rate bounds & open gaps
+  (A) Fock-state dilution omega_{j,0.5} -> |j-1> (FLTP23 Prop 47):
+    j=  2: 0.500000 <= R_LO <= 0.653426, BS_Markov(lam=0.999)=0.499750
+    j=  3: 0.500000 <= R_LO <= 0.572338, BS_Markov(lam=0.999)=0.499500
+    j=  4: 0.500000 <= R_LO <= 0.545776, BS_Markov(lam=0.999)=0.499250
+    j=  5: 0.500000 <= R_LO <= 0.532895, BS_Markov(lam=0.999)=0.499000
+    j= 10: 0.500000 <= R_LO <= 0.512768
+    j= 50: 0.500000 <= R_LO <= 0.501756
+    j=200: 0.500000 <= R_LO <= 0.500351
+  (B) Cat-state amplification psi_alpha^+ -> psi_{sqrt(2)*alpha}^+ (FLTP23 Prop 48 vs Lund04):
+    alpha=0.5: Lund>=0.006483, FLTP>=0.014996 (sim=0.014996, fid=1.0000000000), Thm23_UB=0.678203
+    alpha=1.0: Lund>=0.078918, FLTP>=0.145006 (sim=0.145006, fid=1.0000000000), Thm23_UB=0.851488
+    alpha=1.5: Lund>=0.195729, FLTP>=0.239134 (sim=0.239134, fid=1.0000000000), Thm23_UB=0.997315
+  (C) Cat-state sign-randomized dilution psi_{sqrt(2)*alpha}^+ -> psi_alpha^+ x psi_alpha^- (FLTP23 Prop 49):
+    alpha=0.5: p_+=0.943409 (ana=0.943409), rate>=p_-=0.056591 (ana=0.056591), Thm23_UB=0.335915
+    alpha=1.0: p_+=0.632901 (ana=0.632901), rate>=p_-=0.367099 (ana=0.367099), Thm23_UB=0.520066
+    alpha=1.5: p_+=0.511108 (ana=0.511108), rate>=p_-=0.488892 (ana=0.488892), Thm23_UB=0.507376
+  (D) Hong-Ou-Mandel concentration |1> -> |2> gap:
+    0.250000 <= R_LO(|1> -> |2>) <= 0.765197 (open gap)
+
+[Suite 5] --check-json validator positive & negative controls
+  [PASS control 1] Passive gadget verified: p_succ=0.500000, yield=0.250000, fidelity=1.000000000000
+  [PASS control 2] Consistent with Theorem 23 converse: 0.250000 <= 0.765197
+  [REJECT active V] Mode transformation V is not passive linear-optical (not unitary): ||V^dag V - I||_max=4.400e-01
+  [REJECT converse] Theorem 23 converse violated: claimed_rate=0.800000 > N_r(rho)/N_r^M(sigma)=0.765197
+  [REJECT non-unit-trace] Input rho_fock_diag is not a valid probability distribution
+
+ALL VERIFICATION SUITES PASSED in 1.451s

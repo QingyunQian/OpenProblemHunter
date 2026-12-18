@@ -1,0 +1,31 @@
+=== Check 1: Covariance Physicality, Fock Matrix, and Gaussian Relative Entropy ===
+  TMSV (N=0.5) Bargmann Fock error (n<=8)     : 2.220e-16
+  Gaussian S(rho_1||rho_2) analytic vs Fock_7 : 0.14419946 vs 0.14390401 (diff=2.95e-04)
+  DEJMPS 16x16 unitary vs closed-form diff    : 7.772e-16
+
+=== Check 2: Exact Solvable Pure and Quantum-Limited Mixed Boundaries ===
+  Pure TMSV (N=1.0)                             : nu=(1.000,1.000), D_2 = I_h = F = 2.000000 < E_N = 2.543107
+  Pure-loss TMSV output (eta=0.7, N=1.0)        : nu=(1.000,1.600), D_2 = I_h = F = 0.986845 < E_N = 1.668281
+  Quantum-limited amp output (kappa=1.5, N=1.0) : nu=(1.000,3.000), D_2 = I_h = F = 0.754888 < E_N = 1.342090
+
+=== Check 3: Strictly Noisy Channel-Output Subfamily (arXiv:2610.08786v2 / 2610.26783v2) ===
+  Thermal loss (eta=0.80, n=0.20, N=1.50)            : nu_pt=0.2662, L_hash=0.950427, L_proj=0.122980 (k=1), F=1.031142, REE_sep=1.072610, sq_G=1.432674, E_N=1.909662
+  Thermal loss zero-hash (eta=0.50, n=0.45, N=0.80)  : nu_pt=0.7189, L_hash=0.000000, L_proj=0.001447 (k=5), F=0.076946, REE_sep=0.089505, sq_G=0.155422, E_N=0.476047
+  Thermal loss zero-hash (eta=0.60, n=0.80, N=1.00)  : nu_pt=0.7276, L_hash=0.000000, L_proj=0.001053 (k=5), F=0.069294, REE_sep=0.077662, sq_G=0.615433, E_N=0.458684
+  Additive noise zero-hash (xi=0.45, N=0.80)         : nu_pt=0.6082, L_hash=0.000000, L_proj=0.004458 (k=4), F=0.174988, REE_sep=0.191752, sq_G=0.555719, E_N=0.717437
+  Thermal amp positive-hash (kappa=1.4, n=0.3, N=2.0): nu_pt=0.3751, L_hash=0.524890, L_proj=0.022431 (k=2), F=0.640352, REE_sep=0.668811, sq_G=0.989788, E_N=1.414835
+
+=== Check 4: Asymmetric and Phase-Sensitive Mixed Two-Mode Gaussian States ===
+  Asym PS zero-hash 1 (a=2.2, b=3.6, cp=2.3, cm=-2.0): n_tot=1.90, nu=(1.200,2.676), nu_pt=0.6224, L_best=0.003454 (hash=0.0000, proj=0.0035), U_best=0.207881 (REE=0.2079, sq_G=0.3286, E_N=0.6841)
+  Asym PS zero-hash 2 (a=2.0, b=2.8, cp=1.8, cm=-1.5): n_tot=1.40, nu=(1.285,2.188), nu_pt=0.6866, L_best=0.002406 (hash=0.0000, proj=0.0024), U_best=0.126838 (REE=0.1268, sq_G=0.4697, E_N=0.5424)
+  Asym PS pos-hash 1  (a=2.5, b=4.0, cp=2.75, cm=-2.4): n_tot=2.25, nu=(1.158,2.777), nu_pt=0.5422, L_best=0.136518 (hash=0.1365, proj=0.0085), U_best=0.323993 (REE=0.3240, sq_G=0.4973, E_N=0.8831)
+  Asym PS pos-hash 2  (a=3.0, b=5.0, cp=3.55, cm=-3.25): n_tot=3.00, nu=(1.040,3.138), nu_pt=0.4325, L_best=0.546942 (hash=0.5469, proj=0.0197), U_best=0.613572 (REE=0.6136, sq_G=0.8808, E_N=1.2094)
+  Local symplectic & displacement invariance check (d!=0): max diff = 1.066e-14, n_tot = 3.9858
+
+=== Check 5: Negative Controls and --check-json Candidate Self-Tests ===
+  Separable control [EB thermal loss (eta=0.5, n=1.0)]: nu_pt=1.000000 >= 1, E_N=0.0, I_h=0.0 (PASS)
+  Separable control [Positive det(C) Gaussian (c_+=1.1, c_-=1.0)]: nu_pt=1.974710 >= 1, E_N=0.0, I_h=0.0 (PASS)
+  Unphysical control (1.8,3.0,2.1,-1.9) : rejected (min eig(V+i*Om) = -0.178881 < 0) (PASS)
+  --check-json self-tests: 2 positive PASS, 4 negative REJECTED as expected (PASS)
+
+ALL 5 CALIBRATION CHECKS PASSED in 1.4211s

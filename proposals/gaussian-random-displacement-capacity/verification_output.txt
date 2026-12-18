@@ -1,0 +1,49 @@
+=== Calibration 1: Conventions, dual minimal dilations, Fock Kraus & squeezing ===
+  sigma=0.30: I_c(N=5)=+1.64521267, I_c(N=1e6)=+2.03123361, target=+2.03123615
+  sigma=0.50: I_c(N=5)=+0.45802011, I_c(N=1e6)=+0.55730436, target=+0.55730496
+  sigma=0.60: I_c(N=5)=+0.00704707, I_c(N=1e6)=+0.03123600, target=+0.03123615
+  sigma=0.75: I_c(N=5)=-0.54722501, I_c(N=1e6)=-0.61261966, target=-0.61262004
+  Fock Kraus thermal check (N=0.2, sigma^2=0.1): Fock=+0.339899239, Gauss=+0.339899239, eps=-2.18e-16
+  PASS: Dual dilations, Fock Kraus equivalence, and Gaussian squeezing non-advantage verified.
+
+=== Calibration 2: Lower/upper bounds across sigma in (0, 1) & Lin (2026) extension ===
+  sigma=0.200000: lb_HW=3.201161, ub_Lin26=3.213772, ub_FKG=3.211342, ub_NAJ=4.584963, gap=0.010181
+  sigma=0.360000: lb_HW=1.505167, ub_Lin26=1.583733, ub_FKG=1.583341, ub_NAJ=2.747613, gap=0.078174
+  sigma=0.370332: lb_HW=1.423523, ub_Lin26=1.508787, ub_FKG=1.509503, ub_NAJ=2.653406, gap=0.085265
+  sigma=0.450000: lb_HW=0.861311, ub_Lin26=1.008136, ub_FKG=1.025161, ub_NAJ=1.977563, gap=0.146825
+  sigma=0.600000: lb_HW=0.031236, ub_Lin26=0.335964, ub_FKG=0.436944, ub_NAJ=0.830075, gap=0.304727
+  sigma=0.606531: lb_HW=0.000000, ub_Lin26=0.312636, ub_FKG=0.419201, ub_NAJ=0.780964, gap=0.312636
+  sigma=0.630476: lb_HW=0.000000, ub_Lin26=0.230527, ub_FKG=0.359048, ub_NAJ=0.600006, gap=0.230527
+  sigma=0.673400: lb_HW=0.000000, ub_Lin26=0.095770, ub_FKG=0.269490, ub_NAJ=0.269308, gap=0.095770
+  sigma=0.700000: lb_HW=0.000000, ub_Lin26=0.019509, ub_FKG=0.224974, ub_NAJ=0.057715, gap=0.019509
+  sigma=0.707107: lb_HW=0.000000, ub_Lin26=0.000000, ub_FKG=0.214421, ub_NAJ=0.000000, gap=0.000000
+  sigma=0.850000: lb_HW=0.000000, ub_Lin26=0.000000, ub_FKG=0.106186, ub_NAJ=0.000000, gap=0.000000
+  Lin26 symplectic T_{phi_c} (sigma=0.370332): symp_err=0.0e+00, min_CP=-4.0e-16, deg_err=4.4e-16, I_c(1e5)=1.508771 vs B_probe=1.508787
+  Lin26 symplectic T_{phi_c} (sigma=0.500000): symp_err=0.0e+00, min_CP=-5.6e-17, deg_err=2.2e-17, I_c(1e5)=0.751193 vs B_probe=0.751200
+  Lin26 symplectic T_{phi_c} (sigma=0.600000): symp_err=0.0e+00, min_CP=-1.8e-17, deg_err=1.6e-18, I_c(1e5)=0.335961 vs B_probe=0.335964
+  Lin26 symplectic T_{phi_c} (sigma=0.680000): symp_err=0.0e+00, min_CP=-1.8e-16, deg_err=5.3e-17, I_c(1e5)=0.076357 vs B_probe=0.076358
+  Crossovers: FKG/Lin26 at sigma=0.363868 (< sigma_exact=0.370332), FKG/NAJ at sigma=0.673370; slope ratio at 1/sqrt(2)^- = 0.333334 (exact 1/3).
+  PASS: Strict non-zero gap across (sigma_exact, 1/sqrt(2)) and upper-bound hierarchy verified.
+
+=== Calibration 3: Four physical threshold regimes ===
+  Regime 1 (0, 0.370332]: exact capacity Q = log2(1/(e sigma^2)) [B_inf <= 1]
+  Regime 2 (0.370332, 0.606531): Gaussian lower bound > 0, exact Q OPEN
+  Regime 3 [0.606531, 0.707107): Gaussian ceiling = 0, Q > 0 proved, exact Q OPEN
+  Regime 4 [0.707107, inf): antidegradable Q = 0 (EB for sigma >= 1.0)
+  PASS: All four threshold regimes cleanly separated.
+
+=== Calibration 4: Non-Gaussian witness beyond 1/sqrt(e) (Lin 2026 Table S1 row 3) ===
+  sigma^2=37/100 (sigma=0.608276 > 1/sqrt(e)): <C0|C1>=0.0e+00, flag_prob=1.67e-16
+  I_c(rho, T_280 o N_sigma) = 1.5409002353e-03 bits > 0 = L_HW(sigma) [beats all Gaussian inputs!]
+  PASS: Certified non-Gaussian positive capacity beyond Gaussian threshold reproduced.
+
+=== Calibration 5: Sharp negative controls ===
+  NC1 (sigma <= 0): ValueError raised (correctly rejected).
+  NC2 (pure squeezed states): max |I_c| < 1e-13 (correctly zero).
+  NC3 (antidegradable sigma=1/sqrt(2)): U_FKG=0.21442 > 0, U_PLOB=0.27865 > 0 (correctly confirms neither detects zero capacity at 1/sqrt(2)).
+  NC4 (T_{phi_c} for sigma=0.75 > 1/sqrt(2)): correctly rejected (1 - 4 sigma^4 < 0).
+  NC5 (entanglement-breaking sigma=1.05): L_HW = U_best = 0.0 (correctly zero).
+REJECT: unphysical V_in (min eig(V + i Omega) = -5.000e-01 < 0).
+REJECT: violates Pirandola/Mele exact low-noise capacity at sigma=0.25: q=2.5583049591110365 != 2.5573049591110366.
+
+ALL CALIBRATIONS PASSED in 1.355s.

@@ -1,0 +1,82 @@
+==========================================================================
+QIQCOP op_0ff53a57552ddd7f: Quantum Collision Finding Time-Space Calibration
+==========================================================================
+[1] Exact collision probabilities for uniform f: [M] -> [N]
+  brute-force M=2, N=2: 2/4 = 0.500000 (exact match)
+  brute-force M=3, N=3: 21/27 = 0.777778 (exact match)
+  brute-force M=4, N=4: 232/256 = 0.906250 (exact match)
+  brute-force M=4, N=5: 505/625 = 0.808000 (exact match)
+  brute-force M=4, N=6: 936/1296 = 0.722222 (exact match)
+  brute-force M=5, N=4: 1024/1024 = 1.000000 (exact match)
+  M=N threshold checks (success target >= 2/3):
+    N=  2: P[collision] = 0.50000000 (< 2/3)
+    N=  3: P[collision] = 0.77777778 (>= 2/3)
+    N=  4: P[collision] = 0.90625000 (>= 2/3)
+    N=  8: P[collision] = 0.99759674 (>= 2/3)
+    N=  9: P[collision] = 0.99906334 (>= 2/3)
+    N= 16: P[collision] = 0.99999887 (>= 2/3)
+    N= 32: P[collision] = 1.00000000 (>= 2/3)
+    N= 64: P[collision] = 1.00000000 (>= 2/3)
+    N=128: P[collision] = 1.00000000 (>= 2/3)
+    N=256: P[collision] = 1.00000000 (>= 2/3)
+  Element Distinctness embedding (M=n, N=n^2 vs M=2n, N=n^2):
+    n=  4: P(n, n^2)=0.333496 (lim 1-e^-0.5=0.393469), P(2n, n^2)=0.879180 (lim 1-e^-2=0.864665)
+    n=  8: P(n, n^2)=0.365972 (lim 1-e^-0.5=0.393469), P(2n, n^2)=0.870988 (lim 1-e^-2=0.864665)
+    n= 16: P(n, n^2)=0.380292 (lim 1-e^-0.5=0.393469), P(2n, n^2)=0.867643 (lim 1-e^-2=0.864665)
+    n= 64: P(n, n^2)=0.390277 (lim 1-e^-0.5=0.393469), P(2n, n^2)=0.865379 (lim 1-e^-2=0.864665)
+    n=256: P(n, n^2)=0.392678 (lim 1-e^-0.5=0.393469), P(2n, n^2)=0.864842 (lim 1-e^-2=0.864665)
+
+[2] Exact unitary statevector BHT simulation & T^2 S tradeoff sweeps
+  N=64, r=1, j_Grover= 6, T_1=14, S_val= 18, S_pair= 24, E[p_1]=0.4925, E[p_3(rand K)]=0.8692, T_1^2*S_val/(N log N)=9.188
+  N=64, r=2, j_Grover= 4, T_1=11, S_val= 24, S_pair= 36, E[p_1]=0.7343, E[p_3(rand K)]=0.9733, T_1^2*S_val/(N log N)=7.562
+  N=64, r=4, j_Grover= 3, T_1=11, S_val= 36, S_pair= 60, E[p_1]=0.8318, E[p_3(rand K)]=0.9915, T_1^2*S_val/(N log N)=11.344
+  N=64, r=8, j_Grover= 2, T_1=13, S_val= 60, S_pair=108, E[p_1]=0.8992, E[p_3(rand K)]=0.9995, T_1^2*S_val/(N log N)=26.406
+  Tradeoff sweep at N = 2^24 = 16777216 (N log2 N = 4.027e+08):
+    r=   1: T=  6436, S=    72 qubits, T^2 S / (N log2 N) =   7.4068  [tradeoff (r <= N^1/3)]
+    r=   4: T=  3221, S=   144 qubits, T^2 S / (N log2 N) =   3.7103  [tradeoff (r <= N^1/3)]
+    r=  16: T=  1625, S=   432 qubits, T^2 S / (N log2 N) =   2.8331  [tradeoff (r <= N^1/3)]
+    r=  64: T=   869, S=  1584 qubits, T^2 S / (N log2 N) =   2.9707  [tradeoff (r <= N^1/3)]
+    r= 256: T=   659, S=  6192 qubits, T^2 S / (N log2 N) =   6.6784  [tradeoff (r <= N^1/3)]
+    r= 512: T=   797, S= 12336 qubits, T^2 S / (N log2 N) =  19.4608  [oversized (r > N^1/3)]
+    r=1024: T=  1227, S= 24624 qubits, T^2 S / (N log2 N) =  92.0697  [oversized (r > N^1/3)]
+    r=4096: T=  4197, S= 98352 qubits, T^2 S / (N log2 N) = 4302.5903  [oversized (r > N^1/3)]
+  Regime comparison at N = 2^60 (log2 N = 60):
+    Memoryless Grover: T=1.687e+09, S=180 q, T^2 S/(N log2 N)=7.402
+    Optimal BHT      : T=2.696e+06, S=6.291e+07 q, T^2 S/(N log2 N)=6.609
+    CNS17 (all mem)  : T=1.678e+07, S_q=240 q, S_c=2.458e+05 b, T^2 S_tot/(N log2 N)=1.001, T^2 S_q/(N log2 N)=9.766e-04
+  Element Distinctness (M=n=2^18, N=n^2) Ambainis quantum walk tradeoff:
+    r=    1: T_walk~ 262145, S~    54 q, T^2 S/(n^2 log2 n)=  3.000 [tradeoff (r <= n^2/3)]
+    r=   64: T_walk~  32832, S~  3456 q, T^2 S/(n^2 log2 n)=  3.012 [tradeoff (r <= n^2/3)]
+    r= 4096: T_walk~   8192, S~221184 q, T^2 S/(n^2 log2 n)= 12.000 [tradeoff (r <= n^2/3)]
+    r=16384: T_walk~  18432, S~884736 q, T^2 S/(n^2 log2 n)=243.000 [oversized (r > n^2/3)]
+
+[3] Quantitative bound gap: Zhandry15 vs HM23 vs MZ26 (Theorem 4.19) vs Classical
+  N=2^ 24, S = log2 N        : T_Z15~N^0.33=2.56e+02, HM23(K=1)=8.88e+01, MZ26(LS)=3.94e+02, BHT=6.43e+03, gap_exp=0.1938, Cls_LS=1.68e+07, Cls_rho=5.13e+03
+  N=2^ 24, S = N^(1/6) log2 N: T_Z15~N^0.33=2.56e+02, HM23(K=1)=3.52e+01, MZ26(LS)=9.85e+01, BHT=1.62e+03, gap_exp=0.1111, Cls_LS=1.05e+06, Cls_rho=5.13e+03
+  N=2^ 40, S = log2 N        : T_Z15~N^0.33=1.03e+04, HM23(K=1)=3.02e+03, MZ26(LS)=1.01e+05, BHT=1.65e+06, gap_exp=0.1830, Cls_LS=1.10e+12, Cls_rho=1.31e+06
+  N=2^ 40, S = N^(1/6) log2 N: T_Z15~N^0.33=1.03e+04, HM23(K=1)=6.47e+02, MZ26(LS)=1.00e+04, BHT=1.64e+05, gap_exp=0.0996, Cls_LS=1.08e+10, Cls_rho=1.31e+06
+  N=2^ 64, S = log2 N        : T_Z15~N^0.33=2.64e+06, HM23(K=1)=6.61e+05, MZ26(LS)=4.13e+08, BHT=6.75e+09, gap_exp=0.1768, Cls_LS=1.84e+19, Cls_rho=5.38e+09
+  N=2^ 64, S = N^(1/6) log2 N: T_Z15~N^0.33=2.64e+06, HM23(K=1)=5.62e+04, MZ26(LS)=1.03e+07, BHT=1.67e+08, gap_exp=0.0935, Cls_LS=1.13e+16, Cls_rho=5.38e+09
+  N=2^128, S = log2 N        : T_Z15~N^0.33=6.98e+12, HM23(K=1)=1.39e+12, MZ26(LS)=1.78e+18, BHT=2.90e+19, gap_exp=0.1718, Cls_LS=3.40e+38, Cls_rho=2.31e+19
+  N=2^128, S = N^(1/6) log2 N: T_Z15~N^0.33=6.98e+12, HM23(K=1)=1.00e+10, MZ26(LS)=1.09e+15, BHT=1.78e+16, gap_exp=0.0884, Cls_LS=1.29e+32, Cls_rho=2.31e+19
+
+[4] Exact Magniez-Zur (arXiv:2609.10808v2) Arrangement-Graph & Projection Checks
+  Hook-length vs Rasala bound min_{mu|-s} dim S^{(N-s,mu)} >= C(N,s)-C(N,s-1): PASS (s=1..5)
+  (N=4, s=2): dim(C_s^perp)= 12, -s eigdim= 5 (SYT sum= 5), lambda_2=  0.0 (gap=2.0==2.0), ||Pi_C Pi_W - Pi_cap||^2 = 0.500000 <= 0.500000 (Lem 4.11 PASS)
+  (N=5, s=2): dim(C_s^perp)= 20, -s eigdim=11 (SYT sum=11), lambda_2=  1.0 (gap=3.0==3.0), ||Pi_C Pi_W - Pi_cap||^2 = 0.400000 <= 0.400000 (Lem 4.11 PASS)
+  (N=6, s=2): dim(C_s^perp)= 30, -s eigdim=19 (SYT sum=19), lambda_2=  2.0 (gap=4.0==4.0), ||Pi_C Pi_W - Pi_cap||^2 = 0.333333 <= 0.333333 (Lem 4.11 PASS)
+  (N=7, s=2): dim(C_s^perp)= 42, -s eigdim=29 (SYT sum=29), lambda_2=  3.0 (gap=5.0==5.0), ||Pi_C Pi_W - Pi_cap||^2 = 0.285714 <= 0.285714 (Lem 4.11 PASS)
+  (N=6, s=3): dim(C_s^perp)=120, D^T D == A + 3I exact, regularity=9, predicted -s eigdim=47, predicted lambda_2=-1 (gap=2)
+
+[5] Non-label-symmetric witnesses (Ding-Zhandry arXiv:2611.00609v1)
+  5a. Explicit label-symmetry violation on N=16: f1 trajectory (f1(0),f1^2(0))=(8, 7) vs (sigma o f1)=(0, 0) (collapses to fixed point)
+    Brent/rho N= 1024: succ=150/150, avg_T= 130.6 (~4.08*sqrt(N)), S=40 bits, TS/(N log N) = 0.5100 << 1
+    Brent/rho N= 4096: succ=120/120, avg_T= 234.9 (~3.67*sqrt(N)), S=48 bits, TS/(N log N) = 0.2294 << 1
+    Brent/rho N=16384: succ=80/80, avg_T= 562.2 (~4.39*sqrt(N)), S=56 bits, TS/(N log N) = 0.1373 << 1
+  5b. Exact compressed-oracle wavefunction for V = sum_{i<t} f(i) mod 4 (M=4):
+    t=1: rank(rho_I)=4 (S=2 qubits), P(|D|=t)=0.750000, E[|D|]=0.750000 (== t*(1-1/N)), P(|D|=t & CF)=0.750000, label_sym=True
+    t=2: rank(rho_I)=4 (S=2 qubits), P(|D|=t)=0.750000, E[|D|]=1.500000 (== t*(1-1/N)), P(|D|=t & CF)=0.562500, label_sym=False
+    t=3: rank(rho_I)=4 (S=2 qubits), P(|D|=t)=0.750000, E[|D|]=2.250000 (== t*(1-1/N)), P(|D|=t & CF)=0.281250, label_sym=False
+==========================================================================
+ALL CHECKS PASSED in 0.4490 s
+==========================================================================

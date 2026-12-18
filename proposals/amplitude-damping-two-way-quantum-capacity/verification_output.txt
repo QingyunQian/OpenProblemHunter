@@ -1,0 +1,15 @@
+[PASS] Check 1: Kraus completeness, Stinespring A_p^c = A_{1-p}, degradability/antidegradability, covariance, and Choi NPT.
+[PASS] Check 2: R_RCI(p) = Q(A_{p/(1+p)}) verified on 99 points (max diff 5.00e-16); triple-rail & HW2(n=6) verified (at p=1/2: R_RCI=0.2715533032, HW2_6=0.2729477827).
+[PASS] Check 3: U_sq(p) = Q(A_{p/2}) (max diff 6.66e-16), B_sec(p) = max Z-MI (max diff 3.33e-16), strict ordering B_sec < min{U_PLOB, U_max, U_sq, U_FST22} across (0,1), remaining gap > 0 everywhere (max abs 0.054823, min rel 0.004875).
+  --- Calibration Table (all rates in qubits / channel use) ---
+    p     |  R_RCI(p)  |  L_best(p) |  B_sec(p)  |  U_sq(p)   | U_PLOB(p)  |  U_max(p)  |  Gap B-L
+   0.10   |   0.730085 |   0.730085 |   0.762848 |   0.831125 |   1.000000 |   0.925999 |  0.032764
+   0.25   |   0.506215 |   0.506215 |   0.558239 |   0.654958 |   1.000000 |   0.807355 |  0.052023
+   0.50   |   0.271553 |   0.272948 |   0.321928 |   0.415037 |   1.000000 |   0.584963 |  0.048980
+   0.75   |   0.115066 |   0.132080 |   0.144658 |   0.202414 |   0.415037 |   0.321928 |  0.012578
+   0.90   |   0.042302 |   0.052832 |   0.054837 |   0.080445 |   0.152003 |   0.137504 |  0.002005
+   0.95   |   0.020604 |   0.026416 |   0.026967 |   0.040186 |   0.074001 |   0.070389 |  0.000551
+   0.99   |   0.004038 |   0.005283 |   0.005324 |   0.008035 |   0.014500 |   0.014355 |  0.000041
+[PASS] Check 4: Finite-block (s <= 4) sector states tau_{s,m,k}, separable Dicke states sigma_{s,m,k}, exact REE, and F_s(m) <= s f_p(m/s).
+[PASS] Check 5: Candidate validator positive (3) and negative (5) controls verified.
+ALL CHECKS PASSED in 0.1396 s.

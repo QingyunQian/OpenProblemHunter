@@ -1,0 +1,12 @@
+=== [[23,1,7]] Golay Logical-Zero Preparation: Calibration Suite ===
+[PASS] [23,12,7]_2 Golay code & [23,11,8]_2 dual constructed: |C|=4096, |C^perp|=2048, d(C)=7, d(C^perp)=8
+       wt(C)      = [(0, 1), (7, 253), (8, 506), (11, 1288), (12, 1288), (15, 506), (16, 253), (23, 1)]
+       wt(C^perp) = [(0, 1), (8, 506), (12, 1288), (16, 253)]
+[PASS] CSS commutation (H_X H_Z^T = 0 mod 2), d_Q = 7, all 23 stabilizer generators of |0_G>, and single-axis weight<=10 lemma verified
+[PASS] 6-uniformity & exact cut-rank minima k=1..11: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 6, 8: 6, 9: 7, 10: 8, 11: 8}
+[PASS] Exact rank-width rw(|0_G>) = 6 (witness partition (8, 8, 7)), Kumabe-Mori-Yoshimura bound g_G(inf) >= 27
+[PASS] Depth-4 lower bound g_G(4) = inf (D_min >= 5): checked 1024 two-site cases; 4-layer trajectory [(2, 4, 0), (3, 5, 1), (6, 8, 4), (12, 14, 10)]
+[PASS] Positive control (systematic CSS H+CX baseline): CX=77, depth=21, exact_golay_zero=True
+[PASS] Negative control 1 (dropped 1 CNOT): subspace_ok=False, exact_golay_zero=False
+[PASS] Negative control 2 (phase-flipped state): subspace_ok=True, signs_ok=False, exact_golay_zero=False
+[DONE] All calibration checks passed in 0.2344s

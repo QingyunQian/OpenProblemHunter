@@ -1,0 +1,12 @@
+=== QIQCOP op_0ace432292929e70 Verification Suite ===
+[PASS] Explicit [[11,5,3]]_2 stabilizer baseline: 6 stabilizers + 5 logical Zs (5+6=11) commute, GF(2)-rank = 11
+[PASS] Exact distance d=3: all 528 weight-1,2 Paulis anticommute with >=1 stabilizer; weight-3 logical XZIIIXIIIII commutes
+[PASS] [[11,5,3]]_2 (K=32) projector check (529 Paulis): stab_diff=3.469e-18, ortho_err=1.110e-16, max_kl_err=8.327e-17, max_pep_err=8.674e-18, pure=True
+[PASS] Sharp distance-3 negative control: weight-3 XZIIIXIIIII violates KL with deviation 1.000000 (fails d >= 4)
+[PASS] [[11,5,3]]_2 weight enumerator A = [1024, 0, 0, 0, 0, 0, 3072, 0, 46080, 0, 15360, 0], B_3 = 2400 (32*B_3 - A_3 = 76800 > 0)
+[PASS] Exact classical/LP bounds: Singleton <= 128, pure Hamming <= 60, LP shadow <= 160/3 (int <= 53; K=54 A0-coeff=3/16 > 0)
+[PASS] K=53 LP feasible integer enumerator: A = [2809, 0, 0, 0, 0, 0, 0, 636, 54855, 50244, 0, 0], S_0 = 53/16
+[PASS] AMH26 Q(sqrt(3)) SDP unrestricted bound: ((11,43,3))_2 infeasible (42 LDL-PSD blocks, 180 dual constraints == 0, obj=1) -> K <= 42
+[PASS] AMH26 Q(sqrt(3)) SDP pure-code bound: pure ((11,42,3))_2 infeasible (42 LDL-PSD blocks, 143 dual constraints == 0, obj=1) -> K_pure <= 41
+[PASS] Candidate checker controls: K=32 P_32 passed min_dim=32 and rejected at min_dim=33; rank-33 extension rejected (6 failing Paulis, e.g. ZIIIIIIIIII); non-idempotent P rejected; non-orthonormal 2048x33 V rejected (ortho_err=1.00)
+=== ALL CHECKS PASSED in 1.7912s ===

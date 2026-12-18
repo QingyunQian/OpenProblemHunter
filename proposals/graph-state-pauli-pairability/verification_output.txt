@@ -1,0 +1,39 @@
+=== QIQCOP op_21cb3e1c3ed33976: Graph-State Pauli Pairability Verification ===
+
+[1] Warm-up k=1 constructions (K_2 optimal, P_4 quantum repeater)
+  - K_2 (n=2, k=1): decoded Cliffords ('I', 'H'), statevector fidelity=1.000000000000
+  - P_4 repeater (n=4, k=1, pair (0,3)): 4/4 outcome branches exact, min fidelity=1.000000000000, vertex-minor ops=[('LC', 1), ('DEL', 1), ('LC', 0), ('LC', 2), ('DEL', 2)] -> K_2 OK
+
+[2] Optimal k=2 construction: Bravyi et al. 10-vertex Mobius ladder M_10 (N_P(2)=10)
+  - Symmetry W_phi |M_10> = H^10 |M_10> (phi(j)=3j mod 10): max amp diff = 2.429e-17
+  - Exhaustive 2-pairability & vertex-minor check on M_10: 630/630 matchings verified (M <=_vm M_10)!
+  - Exact Z_4-phase simulation (all 64 outcomes/rep) & 2^10 statevector check: 6/6 reps PASS, min fidelity=1.000000000000
+  - Negative control ({X,Z}-only on M_10): matching ((0, 1), (2, 7)) fails all 64 {X,Z}^6 settings (Y required!)
+  - Negative control (k=3 on M_10): matching [(0, 1), (2, 3), (4, 5)] fails all 81 Pauli settings -> M_10 not 3-pairable
+
+[3] Reed-Muller CSS constructions & bipartite graph-state equivalents (k=2, n=16 and k=3, n=32)
+  - RM(1,4) (n=16, k=2): CSS1+CSS2 verified for 5460/5460 matchings; bipartite graph state |G_RM(1,4)> (35 edges) exact Pauli simulation OK
+  - RM(2,5) (n=32, k=3): all 82,215 matchings fixing {0,1} (representing all 13,592,880 matchings via AGL(5,2)) -> 22/22 canonical orbits CSS-verified & 32-qubit graph state |G_RM(2,5)> (120 edges) exact Z_4-phase Pauli simulation PASS
+
+[4] Asymptotic lower vs. upper bounds calibration for N_P(k)
+       k |  LB_count | k*log2k/llogk |  AFF+26 (quad) |   CCM+24 8k^2 | CCM+24 O(k^4) |  BSSW24 2^(3k)
+  -------------------------------------------------------------------------------------------------
+       2 |         5 |          2.00 |          19.28 |          32.0 |     1.123e+03 |             64
+       3 |         9 |          3.00 |          43.37 |          72.0 |     6.807e+03 |            512
+       4 |        13 |          8.00 |          77.10 |         128.0 |     2.295e+04 |           4096
+       8 |        30 |         15.14 |         308.41 |         512.0 |     3.938e+05 |       16777216
+      16 |        69 |         32.00 |        1233.62 |        2048.0 |     6.449e+06 |      2.815e+14
+      64 |       353 |        148.55 |       19737.98 |       32768.0 |     1.672e+09 |      6.277e+57
+     256 |      1733 |        682.67 |      315807.61 |      524288.0 |     4.292e+11 |     1.553e+231
+    1024 |      8224 |       3082.55 |     5052921.73 |     8388608.0 |     1.099e+14 |     5.810e+924
+    4096 |     38060 |      13710.60 |    80846747.72 |   134217728.0 |     2.815e+16 |    1.139e+3699
+   65536 |    774346 |     262144.00 | 20696767417.22 | 34359738368.0 |     1.845e+21 |   8.042e+59184
+  - Constants: AFF+26 coeff = 2/log2(4/3) = 4.818842; 2k-VMU counting LB coeff = 1.261860; CMP23 coeff = 230.908.
+  - At k=65536, AFF+26 quadratic bound / Pauli counting LB ratio = 26728.06 (open gap: Omega(k log k) vs O(k^2)).
+
+[5] Candidate graph-state checker positive & negative self-tests
+  - Positive control (K_4, k=1): PASS (All 6 k=1 matchings on n=4 vertices succeeded!)
+  - Negative control (C_6, k=2): PASS correctly rejected (Matching [(0, 1), (2, 3)] failed across all 9 Pauli measurement settings (after 1 checked).)
+  - Negative control (K_4, k=2 counting bound): PASS correctly rejected (Failed Pauli counting bound: 3 matchings > 3^0 = 1.)
+
+ALL CHECKS PASSED in 0.7941 s.

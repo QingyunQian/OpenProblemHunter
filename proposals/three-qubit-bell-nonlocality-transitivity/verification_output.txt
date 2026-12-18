@@ -1,0 +1,45 @@
+=== QIQCOP op_b42a403999364c59: Three-Qubit Bell Nonlocality Transitivity Calibration Suite ===
+[1/6] Exhaustive Classical Local Polytope Bounds (CHSH & I_3322)
+  CHSH deterministic optimum (16/16 strategies):   2 (exact bound <= 2)
+  I_3322 deterministic optimum (64/64 strategies): 0 (exact bound <= 0)
+
+[2/6] Three-Qubit W-State Marginals, Uniqueness, Steering FEF & CTH+26 KV Bound
+  ||Tr_C|W3><W3| - tau3||_F = 3.511e-16, ||Tr_A|W3><W3| - tau3||_F = 3.511e-16, ||Tr_B|W3><W3| - tau3||_F = 3.511e-16
+  tau3 kernel checks: <11|tau3|11> = 0.0e+00, <Psi-|tau3|Psi-> = 0.0e+00
+  tau3 support weights: <Psi+|tau3|Psi+> = 0.666667 (2/3), <00|tau3|00> = 0.333333 (1/3)
+  Uniqueness coherence check: <00|Tr_C(|000><W3|+|W3><000|)|Psi+> = 0.816497 (forces rho_ABC = |W3><W3|)
+  Single-copy tau3: FEF = 0.666667 > 5/8 (0.625000, steering-transitive); M(tau3) = 0.888889 (8/9 < 1), S_max = 1.885618 < 2
+  CTH+26 Appendix E.2 KV bound LV*(tau3^k) [valid for k >= 3 so eta >= 0]:
+    k= 3 (eta=0.0191): tight_LB = 0.285417, asymp_LB = 0.040161
+    k=28 (eta=0.4485): tight_LB = 0.890207, asymp_LB = 0.612632
+    k=29 (eta=0.4503): tight_LB = 1.093604, asymp_LB = 0.761480
+    k=30 (eta=0.4519): tight_LB = 1.347634, asymp_LB = 0.948748
+    k=31 (eta=0.4535): tight_LB = 1.665451, asymp_LB = 1.184701
+
+[3/6] Horodecki Criterion Cross-Check & Three-Qubit CHSH Monogamy
+  Werner state cross-check p in {0.5, 1/sqrt(2), 0.8, 1.0}: |S_Horodecki - S_explicit| < 1e-13; critical p = 0.707107
+  Toner-Verstraete tight family (5 points, t in [0, pi/4]): max |S_AB^2 + S_BC^2 - 8| = 3.553e-15
+  QFL normalized state (-0.71,0.69,0.12,-0.01): S_AC^2 + S_BC^2 = 7.998416 <= 8.000000
+  Anticommuting Pauli decomposition verified across 25 states: max ||{G_i, G_j} - 2 d_ij I||_F = 7.540e-15
+  204 three-qubit states (complex pure & mixed): max (M_AB + M_BC) = 2.000000 <= 2.000000
+  Max simultaneous min(S_AB, S_BC) = 2.000000 <= 2.000000; max sum S^2 (3 pairs) = 12.000000 <= 12.000000
+
+[4/6] Beyond-CHSH Simultaneous Nonlocality: Collins-Gisin |Psi(mu)> & I_3322
+  ||(I x X x I)|Psi(1/sqrt(3))> - |W3>|| = 1.570e-16
+  At mu = 0.852: I_3322(rho_AB) = 0.004100 > 0, I_3322(rho_BC) = 0.004100 > 0 (both nonlocal)
+  At mu = 0.852: M(rho_AB) = 0.924871 < 1 (S_max = 1.923405 < 2); M(rho_AC) = 0.279259 < 1 (S_max = 1.056899 < 2)
+  rho_AC(0.852) exact 6-symmetric-extension mixture weight w = 0.959336 on tau_7 (err = 5.55e-17; rules out <=6-setting violation)
+  Disjoint regimes: AC CHSH-nonlocal only for mu < 0.541196 (at mu=0.50, S_AC=2.121320); AB/BC I_3322-nonlocal for mu >= 0.8343 (I_3322=0.000061 > 0)
+
+[5/6] Positive and Negative Controls
+  [PASS Positive] Singlet |Psi->: CHSH S_max = 2.828427 (2*sqrt(2) > 2), I_3322 = 0.250000 (0.25 > 0)
+  [PASS NegCtrl 1] 6-qubit triangle (CTH+26 Sec. IV): rho_AB CHSH = 2.828427, alt completion varrho_AC = I/16 (CHSH = 0.0)
+  [PASS NegCtrl 2] 3-qutrit BV (theta=pi/4): marginals match (err=2.8e-17), CHSH=2.363127 > 2, alt varrho_AC diagonal (off_diag=0.0e+00, separable)
+  [PASS NegCtrl 3] Locally compatible pair (|Phi+>, |Phi+>) (||rho_B1 - rho_B2||=0.0e+00): dual witness max_eig = 1.500000 < 2.0 (no completion exists)
+  [PASS NegCtrl 4] Separable state 0.5(|00><00|+|11><11|): M = 1.000000, S_max = 2.000000 <= 2, I_3322 = -1.687500 <= 0
+
+[6/6] In-Memory Candidate Checker (--check-json logic) Tests
+  Positive JSON check (|W3><W3|): valid=True, FEF_AC=0.666667, S_AB^2+S_BC^2=7.111111 <= 8
+  Negative JSON check (|Phi+>,|Phi+>): local_B_err=0.0e+00, passes_3qubit_CHSH_monogamy=False
+
+ALL CHECKS PASSED in 0.2059 s
