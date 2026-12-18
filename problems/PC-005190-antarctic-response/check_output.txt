@@ -1,0 +1,4 @@
+advance years 19.6166 16.2186 transport at 200 yr 5.9931 5.9152
+delay years 36.2186 43.1624 transport at 200 yr 5.9779 5.9016
+prevent years 55.8352 inf transport at 200 yr 5.9919 17.9053
+trigger years inf 122.8039 transport at 200 yr 17.7445 5.9197
