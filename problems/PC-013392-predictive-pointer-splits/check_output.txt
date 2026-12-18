@@ -1,0 +1,2 @@
+4 positions, 3072 full configurations, all readers passed
+5 positions, 9375 full configurations, all readers passed
