@@ -1,0 +1,76 @@
+PC-003612 Independent Verification Suite
+NumPy 2.4.3, SymPy 1.14.0
+
+==============================================================================
+SUITE 1: SYMBOLIC PROOFS & EXACT IDENTITIES (SYMPY)
+==============================================================================
+[PASS] 1.1 Block anti-diagonal identity: (1/2)(S_LR - J S_LR J') == [[0, B], [C, 0]]
+[PASS] 1.2 Rank-1 passive reciprocal saturation: det(u u^T)=0, ||u||=1, |B||C| = |A||E|
+[PASS] 1.3 Ermakov-Pinney transformation, exact solution, & integral lower bound (J/kappa^2)*Psi(kappa*dx)
+[PASS] 1.4 SL(2,R) Sturm-Krein sign lock: Re(Z)=0 => t12*(t12 - t21) = 1 + t11^2 + t12^2 >= 1 > 0
+[PASS] 1.5 Exact 2D cut-area ratio A_Maxwell / A_heur = 4*alpha/pi (alpha=1: 1.273240, alpha=2: 2.546479)
+[PASS] 1.6 Generalized Wigner-Smith lateral-shift identity: -d(phi)/d(k_y) == k_y * int |E|^2 dz
+
+==============================================================================
+SUITE 2: THEOREM 1B — PASSIVITY-RECIPROCITY BLOCK-RANK INEQUALITIES
+==============================================================================
+[PASS] 2.1 Verified ALL 4 Theorem 1B inequalities across 500 random complex passive matrices: 0 violations
+[PASS] 2.2 Sharpness Counterexample A (Reciprocal lossless Y-splitter): unitary S=S^T, rank(S_LR)=1, |D_LR|=|D_RL|=0.50 (C=2=2r at sigma_min=0.5, throughput eta=25%)
+[PASS] 2.3 Sharpness Counterexample B (Asymmetric rank-1 passive reciprocal): sigma_1(B)*sigma_1(C)/(||S_LR||*||A||) = 0.997502 -> 1 as theta -> 0
+[PASS] 2.4 Sharpness Counterexample C (Non-reciprocal lossless circulator): unitary S != S^T, rank(S_LR)=rank(S_RL)=1, |D_RL|=|D_LR|=1.00 (C=2=2r at 100% throughput)
+
+==============================================================================
+SUITE 3: THEOREM 1A — CONFINEMENT NECESSITY & OPEN-CLADDING RANK
+==============================================================================
+  3.1 Unbaffled exterior free-space bypass at h = 0 (zero dielectric):
+      H_ext =  2.0 lam: C_RL(0.10) =  3, C_RL(0.01) =  4, free-space vertical aperture scale 2*H_ext/lam = 4.0
+      H_ext =  4.0 lam: C_RL(0.10) =  4, C_RL(0.01) =  6, free-space vertical aperture scale 2*H_ext/lam = 8.0
+      H_ext =  8.0 lam: C_RL(0.10) =  6, C_RL(0.01) =  8, free-space vertical aperture scale 2*H_ext/lam = 16.0
+[PASS] 3.1 Exterior free-space bypass produces O(H_ext/lam_0) channels at h = 0
+  3.2 Open-slab collinear creeping-wave kernel H_0^(1)(k_0(x'-x)) at h = 0, dx = 1.0 lam:
+      L =  10.0 lam (2L/lam=   20): rank(1e-2) =  2, rank(1e-4) =  4, ln(L/dx) = 2.30
+      L =  25.0 lam (2L/lam=   50): rank(1e-2) =  2, rank(1e-4) =  4, ln(L/dx) = 3.22
+      L =  50.0 lam (2L/lam=  100): rank(1e-2) =  3, rank(1e-4) =  5, ln(L/dx) = 3.91
+      L = 100.0 lam (2L/lam=  200): rank(1e-2) =  3, rank(1e-4) =  5, ln(L/dx) = 4.61
+[PASS] 3.2 Open-cladding radiation kernel has strictly logarithmic numerical rank (not O(L/lam_0))
+
+==============================================================================
+SUITE 4: THEOREMS 2A-2C — COURANT-FISCHER, FULL-WAVE 2D MAXWELL, & RESONANT TUNNELING
+==============================================================================
+[PASS] 4.1 Inhomogeneous Courant-Fischer TM & TE comparison (200 random profiles, h=1.35 lam, n_max=2.2): N_TM<=5, N_TE<=6, exact evanescent lower bounds: 0 violations
+[PASS] 4.2 Full-wave 2D Maxwell multi-port waveguides (30 random devices, M_lead=6, N_prop=3):
+      max ||S|| = 1.000000, max ||S - S^T||_inf = 2.19e-15, max s_{r+1}/EP_Q = 3.368e-14, max s_{r+1}/EP_loss = 2.383e-15 (0 violations)
+  4.3 Exact Monochromatic Lossless Resonant-Tunneling Counterexample (h=0.20 lam, n_max=2.0, N_prop=0):
+      m=1: kappa/k0=1.500, T_bare=1.28e-02, T_res=1.000000000000, Q_col=2.56e+01 >= EP=7.49e+00 (3.42x), T(1e-4)=1.000<=1.000, T(1e-2)=9.63e-01<=9.66e-01
+      m=2: kappa/k0=4.583, T_bare=6.76e-08, T_res=1.000000000006, Q_col=5.04e+03 >= EP=1.54e+03 (3.26x), T(1e-4)=0.980<=0.987, T(1e-2)=1.98e-01<=4.27e-01
+      m=3: kappa/k0=7.228, T_bare=1.55e-12, T_res=1.000000000809, Q_col=8.66e+05 >= EP=2.15e+05 (4.03x), T(1e-4)=0.291<=0.558, T(1e-2)=4.09e-07<=1.25e-02
+[PASS] 4.3 Simultaneous unitary resonant tunneling (C=3 at N_prop=0!) verified to 1e-12; Ermakov-Pinney Q and loss bounds strictly obeyed
+
+==============================================================================
+SUITE 5: THEOREM 2D — 2D CUT-AREA LATTICE COUNTING & EXACT 4*alpha/pi FACTOR
+==============================================================================
+[PASS] 5.1 Verified exact non-asymptotic bounds N_TM <= pi*n_max^2*A/lam^2 and N_TE <= pi*n_max^2*A/lam^2 + n_max*P/lam over 500 rectangles: 0 violations
+  5.2 Convergence of A_cut / [C * (lam_0 / (2*alpha*n_max))^2] to 4*alpha/pi (n_max = 2.0):
+      L=  5.0 lam: N_TM=   291, N_TE=   329, ratio(alpha=1)=1.37457 (4/pi=1.27324), ratio(alpha=2)=2.58065 (8/pi=2.54648), BB_perim_resid=-0.2080
+      L= 15.0 lam: N_TM=  2759, N_TE=  2877, ratio(alpha=1)=1.30482 (4/pi=1.27324), ratio(alpha=2)=2.55500 (8/pi=2.54648), BB_perim_resid=-0.1572
+      L= 40.0 lam: N_TM= 19932, N_TE= 20250, ratio(alpha=1)=1.28437 (4/pi=1.27324), ratio(alpha=2)=2.54840 (8/pi=2.54648), BB_perim_resid=-0.0950
+      L=100.0 lam: N_TM=125251, N_TE=126049, ratio(alpha=1)=1.27743 (4/pi=1.27324), ratio(alpha=2)=2.54676 (8/pi=2.54648), BB_perim_resid=-0.0343
+[PASS] 5.2 Confirmed exact 4*alpha/pi correction & Balian-Bloch perimeter cancellation
+
+==============================================================================
+SUITE 6: THEOREMS 3A-3C — POYNTING-DWELL BOUND, GMR COUNTEREXAMPLE, STURM-KREIN, METALENS
+==============================================================================
+[PASS] 6.1 Full-wave 2D Maxwell Poynting-moment bound dr <= c*U_slab/P_out = Gamma_dwell*h (12 slabs, h=0.8 lam): max flux error = 1.37e-15, 0 violations
+[PASS] 6.2 TIR Guided-Mode Resonance Counterexample (h=0.4 lam, n_max=3.0, P=0.5852 lam):
+      T=0.843, W_in=3.29->W_out=4.80 lam, dW=1.50 lam = 3.76x h (violates single-pass dW<h!), dr=0.42 <= c*U/P=25.22 (Gamma_dwell=63.1)
+[PASS] 6.3 Exact Sturm-Krein phase-drop bound (500 TM+TE stacks, FOV=120 deg): max drop/bound TM=0.250, TE=0.254, 0 violations
+      CROW resonant spaceplate (FOV=40 deg, h=1.52 lam): drop=1.647 = 2.87x air < Sturm-Krein bound=16.39
+  6.4 Wide-FOV Metalens Scaling (NA=0.9, FOV=60 deg, n_max=2.0, D_in = 0.5*D_out):
+      D_out= 16.0 lam: N_eff/N_in=0.927, dW_center= 0.72 lam, dW_edge= 4.15 lam, h_ONL(0.01)=3.50 lam (C=14), h_ONL(IPR)=1.12 lam
+      D_out= 50.0 lam: N_eff/N_in=0.804, dW_center= 5.89 lam, dW_edge=14.51 lam, h_ONL(0.01)=4.50 lam (C=18), h_ONL(IPR)=1.46 lam
+      D_out=100.0 lam: N_eff/N_in=0.781, dW_center=12.74 lam, dW_edge=27.81 lam, h_ONL(0.01)=6.00 lam (C=24), h_ONL(IPR)=2.20 lam
+[PASS] 6.4 Confirmed lateral spreading dW grows linearly with D_out and surpasses h_ONL
+
+==============================================================================
+ALL 6 VERIFICATION SUITES PASSED WITH 0 VIOLATIONS (50.71 s)
+==============================================================================
