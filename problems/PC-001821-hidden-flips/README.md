@@ -4,7 +4,7 @@ Qingyun Qian · The Hong Kong University of Science and Technology (Guangzhou) �
 
 [Full proof](proof.md) · [Research log](log.md) · [Selected timed events](trace/README.md)
 
-A causal obstruction under unrestricted apparatus memory, followed by a necessary and sufficient flip-budget test under an explicit readout assumption. A common interval across measurement strengths gives the sharp hidden cancellation for a three-time qubit example and the best strength for detecting it. The result states precisely what must be independently controlled and makes no experimental claim.
+This is a **partial, strictly conditional result**: the unrestricted causal-memory obstruction of Section 1 restates a known barrier (see e.g. [Montina (2012)](https://arxiv.org/abs/1108.5138), *Phys. Rev. Lett.* **108**, 160501, where a four-state classical stochastic model with memory and one-bit invasive updating reproduces qubit Leggett–Garg violations). The new contribution is the exact shared-baseline necessary-and-sufficient interval test (2)–(3) under meter law (1) and same-run flip caps, together with the sharp strength-dependent minority threshold peaking at $(\sqrt{13}-3)/16$. Because no existing experiment supplies independent physical justification for meter law (1) and same-run flip caps, positive closure remains conditional and establishing those constraints physically remains open. No experimental claim is made.
 
 ## Reproduction
 

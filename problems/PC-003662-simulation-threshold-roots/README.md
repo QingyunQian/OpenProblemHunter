@@ -1,16 +1,14 @@
-# Optimal visibility and postselection probability for projective simulation of POVMs
+# Finite algebraic root selectors and obstructions for universal projective simulation thresholds
 
 Qingyun Qian · The Hong Kong University of Science and Technology (Guangzhou) · [Profile](https://github.com/QingyunQian)
 
 [PC-3662](https://openrsi.foundation/openrsi-physics/#commons/p/PC-3662) · [Proof](proof.md) · [Exact checks](check_output.txt) · [Selected command records](trace/commands.jsonl)
 
-I give finite root-selection formulas for both thresholds in every given dimension and algebraic selectors for the tight measurements. The auxiliary-qubit branch test uses the support size plus the rank of the failure residual and needs at most d squared plus one mixture components. A missing-label argument also gives a strict obstruction in all dimensions at least three.
-
-An exact algorithmic determination by real algebraic cells. The construction includes an attainment test with a sharp limiting family if necessary. I prove visibility attainment separately. No tractable cost, evaluated large CAD or closed elementary formula is claimed.
+This is a **partial result**: I prove finite CAD root-selection formulas showing that $c_d$ and $q_d$ are algebraic numbers over $\mathbb{Q}$ in every dimension $d\ge 3$, an exact $d^2+1$-branch auxiliary-qubit simulation test, attainment of $c_d$, and explicit upper bounds $q_d < 1$ with evaluated frame singular values $\sigma$ (analytically $\sigma \ge [(2d-1+(d-1)\sqrt{2})\sqrt{2d}]^{-1}$ for all $d \ge 3$, and exact $\sigma_{\mathrm{SIC}} = 1/(2\sqrt{3}) \implies q_3 \le 5/6$ via the Hesse SIC in $d=3$). Computing exact numerical values of $c_d$ or $q_d$, improving the known dimension-independent lower bounds ($c_d \ge 0.02$, $q_d \ge 1/8$), and exhibiting an explicit tight POVM for any $d \ge 3$ remain open. No tractable CAD evaluation or closed elementary formula is claimed.
 
 ## Sources and relation to previous results
 
-No earlier submission found for PC-3662. I use standard extremal reductions and dilation theory. The selectors address the unrestricted input, including auxiliary-qubit failure rank and the identification of sharp inputs.
+No earlier submission found for PC-3662. In relation to [Kotowski & Oszmaniec (`arXiv:2501.09339`)](https://arxiv.org/abs/2501.09339), which proves the dimension-independent lower bounds $c_d \ge 0.02$ and $q_d \ge 1/8$, our elementary ray-sampling $1/d$ lower bounds are strictly weaker for $d > 50$ and $d > 8$ respectively. The new contributions here are the exact polynomial-system / CAD characterization (including auxiliary-qubit failure rank $|\operatorname{supp} b^\ell|+\operatorname{rank} F_\ell \le 2d$ with $d^2+1$ branches), visibility attainment, and explicit evaluated $q_d < 1$ upper bounds for all $d \ge 3$.
 
 [Pretty-good simulation](https://arxiv.org/abs/2501.09339), [nonprojectivity and SICs](https://arxiv.org/abs/2508.03652), [certification](https://arxiv.org/abs/2511.04446), [qubit implementation](https://www.nature.com/articles/s41534-022-00589-1).
 

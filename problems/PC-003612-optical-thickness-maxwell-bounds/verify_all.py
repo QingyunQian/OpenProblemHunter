@@ -87,7 +87,17 @@ def suite_1_symbolic() -> None:
     am_gm_min = sp.simplify(2 * (Jflux / kappa) * sp.sqrt(coeff_a * coeff_b))
     expected_min = (Jflux / kappa**2) * sp.sqrt(sp.sinh(2 * kappa * dx)**2 - (2 * kappa * dx)**2)
     assert sp.simplify(am_gm_min**2 - expected_min**2) == 0
-    print("[PASS] 1.3 Ermakov-Pinney transformation, exact solution, & integral lower bound (J/kappa^2)*Psi(kappa*dx)")
+    # Also verify exact 2x2 Hermitian longitudinal-gradient matrix bound M1 >= Psi(alpha*dx)*M_{J,0}:
+    a_ep, b_ep = sp.symbols("a_ep b_ep", positive=True)
+    sa_ep = sp.sinh(2 * a_ep * dx) / a_ep
+    sb_ep = sp.sin(2 * b_ep * dx) / b_ep
+    g2_ep = a_ep**2 + b_ep**2
+    M1_ep = g2_ep * sp.Matrix([[sa_ep, -sb_ep], [-sb_ep, sa_ep]])
+    MJ0_ep = sp.Matrix([[b_ep, -sp.I * a_ep], [sp.I * a_ep, -b_ep]])
+    assert sp.simplify((M1_ep.inv() * MJ0_ep).trace()) == 0
+    det_ratio_ep = sp.simplify(M1_ep.det() / (-MJ0_ep.det()))
+    assert sp.simplify(det_ratio_ep - g2_ep * (sa_ep**2 - sb_ep**2)) == 0
+    print("[PASS] 1.3 Ermakov-Pinney transformation, L2 & grad-x Hermitian bounds (M1 >= Psi(kappa*dx)*MJ0)")
 
     # 1.4 SL(2,R) Sturm-Krein interlacing identity
     t11, t12, t21, t22 = sp.symbols("t11 t12 t21 t22", real=True)
@@ -360,6 +370,46 @@ def suite_4_maxwell_waveguide_and_rt() -> None:
     print(f"[PASS] 4.1 Inhomogeneous Courant-Fischer TM & TE comparison (200 random profiles, h={h_sl} lam, n_max={n_max}): "
           f"N_TM<={N_tm_nmax_cont}, N_TE<={N_te_nmax_cont}, exact evanescent lower bounds: 0 violations")
 
+    # 4.1b Cross-term check on two-layer profile (eps in {4, 1}, h = 0.60 lam):
+    # eps-weighted energy fails additivity (modal energies can sum to more than total energy),
+    # while TM unweighted L2 energy (and TE eps^-1-weighted energy) has zero cross terms.
+    N_tl = 120
+    h_tl = 0.60
+    dz_tl = h_tl / (N_tl + 1)
+    z_tl = np.linspace(dz_tl, h_tl - dz_tl, N_tl)
+    eps_tl = np.where(z_tl < 0.5 * h_tl, 4.0, 1.0)
+    L_tl = (2.0 * np.eye(N_tl) - np.eye(N_tl, k=1) - np.eye(N_tl, k=-1)) / dz_tl**2 - k0**2 * np.diag(eps_tl)
+    _, vec_tl = np.linalg.eigh(L_tl)
+    vec_tl = vec_tl / math.sqrt(dz_tl)
+    cross01 = float(np.sum(eps_tl * vec_tl[:, 0] * vec_tl[:, 1]) * dz_tl)
+    sgn_tl = 1.0 if cross01 >= 0 else -1.0
+    # Choose relative sign making e_eps_tot < e_eps_sum (modal energies sum > total energy)
+    u_tl = vec_tl[:, 0] - sgn_tl * vec_tl[:, 1]
+    e_eps_tot = float(np.sum(eps_tl * np.abs(u_tl)**2) * dz_tl)
+    e_eps_sum = float(np.sum(eps_tl * np.abs(vec_tl[:, 0])**2) * dz_tl + np.sum(eps_tl * np.abs(vec_tl[:, 1])**2) * dz_tl)
+    e_l2_tot = float(np.sum(np.abs(u_tl)**2) * dz_tl)
+    e_l2_sum = 2.0
+    # Two-layer TE eps^-1-weighted additivity
+    dz_te_tl = h_tl / N_tl
+    z_te_tl = (np.arange(N_tl) + 0.5) * dz_te_tl
+    eps_te_tl = np.where(z_te_tl < 0.5 * h_tl, 4.0, 1.0)
+    inv_eps_tl = 1.0 / eps_te_tl
+    A_te_tl = np.zeros((N_tl, N_tl))
+    for i_tl in range(N_tl - 1):
+        w_tl = 0.5 * (inv_eps_tl[i_tl] + inv_eps_tl[i_tl + 1]) / dz_te_tl**2
+        A_te_tl[i_tl, i_tl] += w_tl; A_te_tl[i_tl + 1, i_tl + 1] += w_tl
+        A_te_tl[i_tl, i_tl + 1] -= w_tl; A_te_tl[i_tl + 1, i_tl] -= w_tl
+    A_te_tl -= k0**2 * np.eye(N_tl)
+    B_mh_tl = np.diag(1.0 / np.sqrt(inv_eps_tl))
+    _, y_te_tl = np.linalg.eigh(B_mh_tl @ A_te_tl @ B_mh_tl)
+    psi_tl = (B_mh_tl @ y_te_tl) / math.sqrt(dz_te_tl)
+    hp_tl = psi_tl[:, 0] + psi_tl[:, 1]
+    te_tot = float(np.sum(inv_eps_tl * np.abs(hp_tl)**2) * dz_te_tl)
+    assert e_eps_sum - e_eps_tot > 1.0
+    assert abs(e_l2_tot - e_l2_sum) < 1e-13 and abs(te_tot - 2.0) < 1e-13
+    print(f"[PASS] 4.1b Two-layer eps={{4,1}} additivity: eps-weighted modal_sum - total = {e_eps_sum - e_eps_tot:.3f} (> 0, non-additive), "
+          f"TM-L2 diff={abs(e_l2_tot - e_l2_sum):.2e}, TE-inv(eps) diff={abs(te_tot - 2.0):.2e}")
+
     # 4.2 Full-wave 2D Maxwell FD multi-port stepped waveguide S-matrix verification (30 random devices!)
     H_lead = 3.20   # air leads: floor(2*3.2) = 6 propagating modes per side!
     h_slab = 0.80   # slab thickness: at n_max=2.0, N_prop(n_max) = floor(3.2) = 3!
@@ -538,6 +588,128 @@ def suite_4_maxwell_waveguide_and_rt() -> None:
     print(f"[PASS] 4.2 Full-wave 2D Maxwell multi-port waveguides ({n_wg_trials} random devices, M_lead={M_lead}, N_prop={r_cut}):")
     print(f"      max ||S|| = {max_norm_S:.6f}, max ||S - S^T||_inf = {max_recip_err:.2e}, "
           f"max s_{{r+1}}/EP_Q = {max_ratio_Q:.3e}, max s_{{r+1}}/EP_loss = {max_ratio_loss:.3e} (0 violations)")
+
+    # 4.2b Full-wave 2D Maxwell FD verification of Theorem 2A Part 2:
+    # Arbitrary (x,z)-varying lossy sub-cutoff 2D TM collars (N_prop^TM(n_max) = 0, r = 0, h = 0.20 lam < 0.25 lam at n_max=2.0).
+    h_sub = 0.20
+    z0_sub = (H_lead - h_sub) / 2.0
+    z1_sub = (H_lead + h_sub) / 2.0
+    active_sub = np.zeros((Nx, Nz_g), dtype=bool)
+    for ix, x in enumerate(xs):
+        for iz, z in enumerate(zs):
+            if iz == 0 or iz == Nz_g - 1:
+                continue
+            if abs(x) <= L_dev + 1e-9:
+                if z > z0_sub + 1e-9 and z < z1_sub - 1e-9:
+                    active_sub[ix, iz] = True
+            else:
+                active_sub[ix, iz] = True
+    idx_sub = -np.ones((Nx, Nz_g), dtype=int)
+    pts_sub = np.argwhere(active_sub)
+    N_dof_sub = len(pts_sub)
+    for k_i, (ix, iz) in enumerate(pts_sub):
+        idx_sub[ix, iz] = k_i
+    iz_sub = [iz for iz in range(Nz_g) if active_sub[Nx // 2, iz]]
+    Nz_sub = len(iz_sub)
+    L_sub_0 = (2.0 * np.eye(Nz_sub) - np.eye(Nz_sub, k=1) - np.eye(Nz_sub, k=-1)) / ds**2
+    ev_sub_nmax = np.linalg.eigvalsh(L_sub_0 - k0**2 * n_max_wg**2 * np.eye(Nz_sub))
+    assert int(np.sum(ev_sub_nmax < 0)) == 0
+    kappa1_sub = math.sqrt(ev_sub_nmax[0])
+    Psi_sub = math.sqrt(math.sinh(2.0 * kappa1_sub * dx_col)**2 - (2.0 * kappa1_sub * dx_col)**2)
+
+    A_sub_base = lil_matrix((N_dof_sub, N_dof_sub), dtype=complex)
+    for k_i, (ix, iz) in enumerate(pts_sub):
+        A_sub_base[k_i, k_i] = 4.0 * inv_ds2
+        for jz in (iz - 1, iz + 1):
+            if 0 <= jz < Nz_g and active_sub[ix, jz]:
+                A_sub_base[k_i, idx_sub[ix, jz]] = -inv_ds2
+        if ix > 0 and active_sub[ix - 1, iz]:
+            A_sub_base[k_i, idx_sub[ix - 1, iz]] = -inv_ds2
+        if ix < Nx - 1 and active_sub[ix + 1, iz]:
+            A_sub_base[k_i, idx_sub[ix + 1, iz]] = -inv_ds2
+        if ix == 0:
+            for jz in range(1, Nz_g - 1):
+                A_sub_base[k_i, idx_sub[0, jz]] -= inv_ds2 * D_dtn[iz - 1, jz - 1]
+        elif ix == Nx - 1:
+            for jz in range(1, Nz_g - 1):
+                A_sub_base[k_i, idx_sub[Nx - 1, jz]] -= inv_ds2 * D_dtn[iz - 1, jz - 1]
+    A_sub_csc = csc_matrix(A_sub_base)
+
+    rhs_sub = []
+    for side in [0, 1]:
+        ix_b = 0 if side == 0 else Nx - 1
+        for m in prop_lead:
+            rhs = np.zeros(N_dof_sub, dtype=complex)
+            phi_m = evecs_z[:, m] / np.sqrt(flux_lead[m])
+            src = inv_ds2 * (1.0 / r_lead[m] - r_lead[m]) * phi_m
+            for iz in range(1, Nz_g - 1):
+                rhs[idx_sub[ix_b, iz]] = src[iz - 1]
+            rhs_sub.append(rhs)
+    RHS_sub = np.column_stack(rhs_sub)
+
+    sub_viol = 0
+    max_sub_Q = 0.0
+    max_sub_loss = 0.0
+    for trial in range(20):
+        eps_sub = np.ones((Nx, Nz_g), dtype=complex)
+        eps_min_loss = 0.02 if trial < 10 else 0.0
+        for ix, x in enumerate(xs):
+            if abs(x) <= dx_col + 1e-9:
+                re_xz = rng.uniform(1.0, n_max_wg**2, size=Nz_g)
+                im_xz = rng.uniform(eps_min_loss, 0.20, size=Nz_g) if eps_min_loss > 0 else np.zeros(Nz_g)
+                eps_sub[ix, :] = re_xz + 1j * im_xz
+            elif abs(x) <= L_dev + 1e-9:
+                eps_sub[ix, :] = rng.uniform(1.0, n_max_wg**2, size=Nz_g)
+        diag_sub = np.array([-k0**2 * eps_sub[ix, iz] for (ix, iz) in pts_sub])
+        A_s = A_sub_csc.copy()
+        A_s.setdiag(A_s.diagonal() + diag_sub)
+        U_sub = splu(A_s).solve(RHS_sub)
+        S_sub = np.zeros((2 * M_lead, 2 * M_lead), dtype=complex)
+        for side in [0, 1]:
+            for im, m in enumerate(prop_lead):
+                col = side * M_lead + im
+                u = U_sub[:, col]
+                phi_m = evecs_z[:, m] / np.sqrt(flux_lead[m])
+                u_L = np.array([u[idx_sub[0, iz]] for iz in range(1, Nz_g - 1)])
+                u_R = np.array([u[idx_sub[Nx - 1, iz]] for iz in range(1, Nz_g - 1)])
+                if side == 0:
+                    u_L = u_L - phi_m
+                else:
+                    u_R = u_R - phi_m
+                for jm, mp in enumerate(prop_lead):
+                    S_sub[jm, col] = np.sqrt(flux_lead[mp]) * np.dot(evecs_z[:, mp], u_L)
+                    S_sub[M_lead + jm, col] = np.sqrt(flux_lead[mp]) * np.dot(evecs_z[:, mp], u_R)
+        s1_sub = float(np.linalg.svd(S_sub[:M_lead, M_lead:], compute_uv=False)[0])
+        # Compute collar energy Gram matrix on (x,z)-varying collar
+        G_sub = np.zeros((M_lead, M_lead), dtype=complex)
+        U_R_sub = U_sub[:, M_lead:]
+        U_c_sub = np.zeros((len(ix_col), Nz_sub, M_lead), dtype=complex)
+        for a_x, ix in enumerate(ix_col):
+            for a_z, iz in enumerate(iz_sub):
+                U_c_sub[a_x, a_z, :] = U_R_sub[idx_sub[ix, iz], :]
+        wx_sub = np.ones(len(ix_col)); wx_sub[0] = 0.5; wx_sub[-1] = 0.5
+        U_pz_sub = np.pad(U_c_sub, ((0, 0), (1, 1), (0, 0)))
+        dU_dz_sub = (U_pz_sub[:, 1:, :] - U_pz_sub[:, :-1, :]) / ds
+        dU_dx_sub = (U_c_sub[1:, :, :] - U_c_sub[:-1, :, :]) / ds
+        for a_x, ix in enumerate(ix_col):
+            re_z = np.real(eps_sub[ix, iz_sub])[:, None]
+            G_sub += U_c_sub[a_x].conj().T @ ((0.5 * wx_sub[a_x] * ds**2 * k0**2 * re_z) * U_c_sub[a_x])
+            G_sub += 0.5 * wx_sub[a_x] * ds**2 * (dU_dz_sub[a_x].conj().T @ dU_dz_sub[a_x])
+        for a_x in range(len(ix_col) - 1):
+            G_sub += 0.5 * ds**2 * (dU_dx_sub[a_x].conj().T @ dU_dx_sub[a_x])
+        Q_sub = float(np.max(np.linalg.eigvalsh(0.5 * (G_sub + G_sub.conj().T))))
+        ep_Q_s = math.sqrt(2.0 * Q_sub / Psi_sub)
+        max_sub_Q = max(max_sub_Q, s1_sub / ep_Q_s)
+        if s1_sub > ep_Q_s + 1e-12:
+            sub_viol += 1
+        if eps_min_loss > 0:
+            ep_L_s = kappa1_sub / (k0 * math.sqrt(eps_min_loss * Psi_sub))
+            max_sub_loss = max(max_sub_loss, s1_sub / ep_L_s)
+            if s1_sub > ep_L_s + 1e-12:
+                sub_viol += 1
+    assert sub_viol == 0
+    print(f"[PASS] 4.2b Full-wave 2D Maxwell (x,z)-varying lossy sub-cutoff TM collars (20 devices, r=0, N_prop=0): "
+          f"max s_1/EP_Q = {max_sub_Q:.3e}, max s_1/EP_loss = {max_sub_loss:.3e} (0 violations)")
 
     # 4.3 Exact Monochromatic Lossless Resonant-Tunneling Counterexample via Redheffer Star Product!
     # Sub-cutoff barrier: h = 0.20 lam, n_max = 2.0 => 2*n_max*h/lam = 0.80 < 1 => N_prop^TM = 0!

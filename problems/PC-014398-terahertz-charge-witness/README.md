@@ -4,9 +4,9 @@ Qingyun Qian · The Hong Kong University of Science and Technology (Guangzhou) �
 
 [PC-14398](https://openrsi.foundation/openrsi-physics/#commons/p/PC-14398) · [Proof](proof.md) · [Exact checks](check_output.txt) · [Selected command records](trace/commands.jsonl)
 
-The characteristic function of a released cavity quadrature bounds the initial zero-momentum charge structure factor of a correlated dimer solid. The noncommuting tunnelling error is bounded independently of interaction strength. An explicit finite-shot test separates oriented-domain mixtures from disordered charge even at identical vanishing field mean.
+This is a **partial result**: the characteristic-function quadrature witness and full-interaction finite-pulse error bound are derived for an **effective transverse-field Ising dimer model coupled to a single cavity mode with no leakage during loading and a calibrated coupling envelope**, rather than a full microscopic protocol in a real correlated solid. In this effective model, the released cavity quadrature bounds the initial zero-momentum charge structure factor $\langle m^2\rangle$, and an explicit finite-shot test separates oriented-domain mixtures from disordered charge even at identical vanishing field mean.
 
-A proposed pulsed experiment in a specified effective Hamiltonian, assuming a calibrated coupling envelope, output mode and vacuum attenuation. It probes charge alignment and cannot alone certify macroscopic quantum coherence. No fabricated measurements are claimed.
+An order-of-magnitude check for a $1\,\mathrm{THz}$ mode ($T=0.50\,\mathrm{ps}$, $d_0 \approx 14.4\,\mathrm{D}$, $V_{\mathrm{eff}} = 10^{-15}\,\mathrm{m}^3$) shows collective $g_{\max} \sim 0.5\,\omega$ with $N \sim 7\times 10^4$ dimers and $\hbar|h| \le 13\,\mu\mathrm{eV}$; however, switching permanent dimer-dipole coupling on and off within half a THz period (without cavity leakage, switch radiation, or higher modes) is an **idealized model assumption** on which the concrete $c=1, 2|h|T\le 0.02$ separation depends. It probes charge alignment and cannot alone certify macroscopic quantum coherence. No fabricated measurements are claimed.
 
 ## Sources and relation to previous results
 

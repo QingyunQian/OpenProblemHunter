@@ -1,1 +1,1 @@
-Pauli string optimizations through length eight and 26244 commuting comparisons passed
+Pauli string optimizations through length eight, 26244 commuting comparisons, and settings-bound checks (b=10: 45931<755107; Bell: 722<78633) passed

@@ -1,6 +1,6 @@
-# Exact algebraic root selectors for both universal guarantees
+# Finite algebraic root selectors and obstructions for universal simulation thresholds
 
-I give an algorithmic answer for every integer $d\ge3$. It specifies the two numbers by finite polynomial generation, real root ordering and sign evaluation, and specifies tight input measurements by real algebraic sampling. Costs can be very large. These are exact dimension-dependent formulas, not asymptotic estimates or a claim of efficient evaluation.
+I give a **partial result** for every integer $d\ge3$: finite real-algebraic (cylindrical algebraic decomposition, CAD) root-selection formulas proving that $c_d$ and $q_d$ are algebraic numbers over $\mathbb{Q}$, an exact $d^2+1$-branch auxiliary-qubit simulation test, attainment of $c_d$, and an explicit strict upper bound $q_d < 1$ with closed-form and finite-dimensional singular-value evaluations. This does **not** numerically evaluate $c_d$ or $q_d$ for any $d \ge 3$, improve the known dimension-independent lower bounds, or exhibit an explicit tight POVM attaining $c_d$ or $q_d$, all of which remain open. Costs of the CAD procedure can be very large, and no efficient evaluation is claimed.
 
 ## Input reduction
 
@@ -49,10 +49,30 @@ For visibility the empty case cannot occur. Suppose a frame $M$ works at $s>t$ a
 
 ## A quantitative obstruction for the auxiliary-qubit test
 
-For any linearly independent $n$-effect rank-one frame let $\sigma$ be the least singular value of the real map $x\mapsto\sum x_iM_i$ in Hilbert-Schmidt norm. Every branch omits at least $d^2-2d$ labels. Its failure matrix therefore has trace at least its Hilbert-Schmidt norm, at least $\sigma\sqrt{d^2-2d}$ by the missing coefficients. Hence
+For any linearly independent $n$-effect rank-one frame let $\sigma = \sigma_{\min}(\mathcal{M}) > 0$ be the least singular value of the real map $\mathcal{M}: x\mapsto\sum_{i=1}^n x_i M_i$ in Hilbert–Schmidt norm ($\|x\|_2 \to \|\mathcal{M}(x)\|_{\mathrm{HS}}$, equivalently $\sigma^2 = \lambda_{\min}(G)$ for the $n\times n$ Gram matrix $G_{ij} = \operatorname{Tr}(M_i M_j)$). Every branch omits at least $d^2-2d$ labels. Writing the failure matrix $F_\ell = I - \sum_i b_i^\ell P_i = \sum_i x_i^\ell M_i$ with $x_i^\ell = 1 - b_i^\ell/a_i$ ($x_i^\ell = 1$ on every omitted label), we have $\|x^\ell\|_2 \ge \sqrt{d^2-2d}$. Its failure matrix therefore has trace at least its Hilbert–Schmidt norm, $\operatorname{Tr} F_\ell \ge \|F_\ell\|_{\mathrm{HS}} \ge \sigma\sqrt{d^2-2d}$. Averaging over $\ell$ with $\sum_\ell \pi_\ell F_\ell = (1-q)I$ gives
 $$
 q_d\le 1-\sigma\sqrt{d^2-2d}/d<1.
 $$
-Such frames exist explicitly. Use the $d$ coordinate vectors and both $e_i+e_j,e_i+i e_j$ for every $i<j$. Their outer products are independent by off-diagonal inspection. Whiten by the inverse square root of their sum. Congruence preserves independence. At the other end $q_d\ge 1/d$ by selecting a ray with probability $a_i/d$ and testing it against its complement. This also gives $c_d\ge1/d$ by distributing failures proportionally to traces.
+We now **evaluate explicit positive values of $\sigma$** both analytically for every $d \ge 3$ and numerically / in closed form:
 
-The finite script checks the real independence construction, cardinality bounds and omitted-label count. The exact root formulas are constructive but no large CAD run or numerical minimizer conjecture is claimed.
+1. **Analytical lower bound on $\sigma$ for the stated whitened frame ($\forall d \ge 3$):** Start from the $n = d^2$ linearly independent rank-one matrices formed by the $d$ coordinate outer products $E_{jj} = e_j e_j^*$ and the pair outer products $R_{ij} = (e_i+e_j)(e_i+e_j)^*$, $I_{ij} = (e_i+i e_j)(e_i+i e_j)^*$ for all $1 \le i < j \le d$, and whiten by $S^{-1/2}$ where $S = \sum_{k=1}^n v_k v_k^*$ (diagonal entries $S_{jj} = 2d-1$, off-diagonal entries $S_{ij} = 1 - i$ for $i < j$). For any real coefficient vector $x = (\alpha_j, \beta_{ij}, \gamma_{ij})$, write $A(x) = \sum_j \alpha_j E_{jj} + \sum_{i<j}(\beta_{ij} R_{ij} + \gamma_{ij} I_{ij})$. The off-diagonals satisfy $2\sum_{i<j}|A_{ij}|^2 = 2\sum_{i<j}(\beta_{ij}^2 + \gamma_{ij}^2)$. On the diagonal, $A_{jj} = \alpha_j + s_j$ where $s_j = \sum_{k \neq j}(\beta_{\min(j,k),\max(j,k)} + \gamma_{\min(j,k),\max(j,k)})$, so by Cauchy–Schwarz on each row's $2(d-1)$ terms and summation over $j$, $\sum_j s_j^2 \le 4(d-1)\sum_{i<j}(\beta_{ij}^2 + \gamma_{ij}^2)$. Using $\alpha_j^2 \le 2d\,A_{jj}^2 + \frac{2d}{2d-1} s_j^2$ gives
+$$
+\sum_{j=1}^d \alpha_j^2 + \sum_{i<j}(\beta_{ij}^2 + \gamma_{ij}^2) \le 2d\sum_{j=1}^d A_{jj}^2 + \left(\frac{1}{2} + \frac{4d(d-1)}{2d-1}\right) \cdot 2\sum_{i<j}|A_{ij}|^2 \le 2d\,\|A(x)\|_{\mathrm{HS}}^2
+$$
+since $\frac{1}{2} + \frac{4d(d-1)}{2d-1} = 2d - \frac{1}{2(2d-1)} < 2d$ for all $d \ge 1$. Under whitening $M_k = S^{-1/2} v_k v_k^* S^{-1/2}$, $\mathcal{M}(x) = S^{-1/2} A(x) S^{-1/2}$, so $\|A(x)\|_{\mathrm{HS}} \le \|S\|_{\mathrm{op}}\|\mathcal{M}(x)\|_{\mathrm{HS}}$. By Gershgorin's disk theorem, $\|S\|_{\mathrm{op}} \le 2d - 1 + (d-1)\sqrt{2}$. Hence for **every** $d \ge 3$,
+$$
+\sigma \ge \frac{1}{\big(2d - 1 + (d-1)\sqrt{2}\big)\sqrt{2d}} > 0, \qquad q_d \le 1 - \frac{\sqrt{d-2}}{\big(2d - 1 + (d-1)\sqrt{2}\big)d\sqrt{2}} < 1.
+$$
+At $d=3$, this elementary analytical bound gives $\sigma \ge \frac{1}{(5+2\sqrt{2})\sqrt{6}} \approx 0.05214$ ($q_3 \le 0.9699$), while direct evaluation of the stated whitened frame Gram matrix gives $\sigma \approx 0.08972$ ($q_3 \le 0.9482$).
+
+2. **Exact closed-form evaluation via symmetric informationally complete (SIC) frames ($d=3$ and SIC dimensions):** Whenever a $d$-dimensional SIC-POVM $\{M_i = \frac{1}{d}|\psi_i\rangle\langle\psi_i|\}_{i=1}^{d^2}$ exists (explicitly, the Hesse SIC in $d=3$ with $|\langle\psi_i|\psi_j\rangle|^2 = \frac{1}{d+1}$ for $i \neq j$), its Gram matrix has exact closed form $G_{ij} = \operatorname{Tr}(M_i M_j) = \frac{1}{d^2}\big(\frac{d}{d+1}\delta_{ij} + \frac{1}{d+1}\big)$, whose eigenvalues are $\frac{1}{d}$ (multiplicity $1$) and $\frac{1}{d(d+1)}$ (multiplicity $d^2-1$). Therefore $\sigma_{\mathrm{SIC}} = \frac{1}{\sqrt{d(d+1)}}$, yielding the sharper exact bound in $d=3$:
+$$
+\sigma_{\mathrm{SIC}}(d=3) = \frac{1}{2\sqrt{3}} \approx 0.28868 \implies q_3 \le 1 - \frac{1}{2\sqrt{3}}\cdot\frac{\sqrt{3}}{3} = \frac{5}{6} \approx 0.83333.
+$$
+Both families still yield upper bounds approaching $1$ as $d \to \infty$ (e.g. $1 - O(d^{-3/2})$ for a SIC frame, $1 - O(d^{-3/2})$ analytically for our whitened frame) and do not separate $q_d$ uniformly away from $1$ as $d \to \infty$.
+
+## Comparison with dimension-independent lower bounds
+
+At the other end, the elementary ray-sampling strategy—selecting a rank-one effect with probability $a_i/d$ and measuring $\{P_i, I-P_i\}$—gives $q_d \ge 1/d$ and (by distributing failure outcomes proportionally to traces) $c_d \ge 1/d$. Compared to the **known dimension-independent lower bounds** proved by [Kotowski and Oszmaniec (`arXiv:2501.09339`)](https://arxiv.org/abs/2501.09339)—namely $c_d \ge 0.02$ (Result 1) and $q_d \ge 1/8 = 0.125$ (Result 2)—our elementary $1/d$ bounds are **strictly weaker for every $d > 50$ (visibility) and every $d > 8$ (postselection)** (as already noted in `arXiv:2501.09339` for $c_d \ge 1/d$), and are included only as a self-contained sanity baseline.
+
+The finite script checks the real independence construction, the exact rational coefficients of $\|x\|_2^2 \le 2d\,\|A(x)\|_{\mathrm{HS}}^2$, Gershgorin and numerical whitened-frame values of $\sigma$, the exact $d=3$ Hesse SIC Gram matrix ($\sigma_{\mathrm{SIC}} = 1/(2\sqrt{3})$, $q_3 \le 5/6$), cardinality bounds and omitted-label counts. The exact root formulas are constructive, while no large CAD evaluation or tight measurement example for $d \ge 3$ is claimed.

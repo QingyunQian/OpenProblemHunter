@@ -1,10 +1,11 @@
-dimension 3 rank 9 omitted at least 3
-dimension 4 rank 16 omitted at least 8
-dimension 5 rank 25 omitted at least 15
-dimension 6 rank 36 omitted at least 24
-dimension 7 rank 49 omitted at least 35
-dimension 8 rank 64 omitted at least 48
-dimension 9 rank 81 omitted at least 63
-dimension 10 rank 100 omitted at least 80
-dimension 11 rank 121 omitted at least 99
-dimension 12 rank 144 omitted at least 120
+dimension 3 rank 9 omitted>=3 sigma_lb=0.05215 q_ub<=0.96989
+dimension 4 rank 16 omitted>=8 sigma_lb=0.03145 q_ub<=0.97776
+dimension 5 rank 25 omitted>=15 sigma_lb=0.02158 q_ub<=0.98329
+dimension 6 rank 36 omitted>=24 sigma_lb=0.01597 q_ub<=0.98696
+dimension 7 rank 49 omitted>=35 sigma_lb=0.01244 q_ub<=0.98949
+dimension 8 rank 64 omitted>=48 sigma_lb=0.01004 q_ub<=0.99130
+dimension 9 rank 81 omitted>=63 sigma_lb=0.00832 q_ub<=0.99266
+dimension 10 rank 100 omitted>=80 sigma_lb=0.00705 q_ub<=0.99370
+dimension 11 rank 121 omitted>=99 sigma_lb=0.00607 q_ub<=0.99451
+dimension 12 rank 144 omitted>=120 sigma_lb=0.00529 q_ub<=0.99517
+d=3 Hesse SIC: sigma=0.288675 q_3<=0.833333 (5/6)

@@ -2,3 +2,4 @@ audit radius below 57/1000 threshold 1/5
 symmetric product, N 100 second moment 1/100
 symmetric product, N 200 second moment 1/200
 symmetric product, N 400 second moment 1/400
+THz benchmark: T=0.50ps, g1=4.41e+07rad/s, N_dimer=7.13e+04, hbar*|h|<=13.16ueV
