@@ -1,0 +1,4 @@
+audit radius below 57/1000 threshold 1/5
+symmetric product, N 100 second moment 1/100
+symmetric product, N 200 second moment 1/200
+symmetric product, N 400 second moment 1/400
