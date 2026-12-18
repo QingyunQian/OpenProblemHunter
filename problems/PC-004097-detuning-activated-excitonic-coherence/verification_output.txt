@@ -1,0 +1,158 @@
+==============================================================================
+SUITE 1: EXACT SYMPY SYMBOLIC PROOFS (THEOREMS 1-3)
+==============================================================================
+  [PASS] Theorem 1 (Delta_eps = 0): W_PC = W_CP = 0 identically.
+  [PASS] Probability conservation: col sums of K_R and Delta K^(coh) == 0.
+  [PASS] Theorem 3 exact O(lambda) identity:
+         f_{2->1}^(1) = (Delta_eps^2 / DeltaE^3) * [(1 + e^{-beta*DeltaE})(lam + s_even) + (3 + e^{-beta*DeltaE}) s_odd]
+  [PASS] Corollary 3c: O(lambda^3) coherence-dephasing numerator is STRICTLY NEGATIVE:
+         -8 d^2 v^2 g_+ [ d^2 ((g_+ + g_-)^2 + (s_+ - s_-)^2) + 2 v^2 g_0 (g_+ + g_-) ] < 0
+  [PASS] TCL2 Redfield vs NZ2 distinction proved: f_TCL2^(1) = 4 d^2 g_0 (lam + s_+)/(Omega g_+),
+         which spuriously depends on g_0 (vanishes for super-Ohmic baths, unlike exact NZ2!).
+  [PASS] Corollary 3a exact Drude-Lorentz thresholds:
+         T = 0 sign-reversal root: DeltaE / gamma = 0.694971
+         Universal enhancement threshold: k_B T_c / gamma = 0.240395 (u_c = 2.079912)
+
+==============================================================================
+SUITE 2: INDEPENDENT TIME-DOMAIN KERNEL & FULL HEOM DYNAMICS CHECK
+==============================================================================
+  [PASS] Time-domain HEOM at Delta_eps = 0 (0..2 ps): max |rho_12(t)| = 7.67e-18
+  [PASS] Time-domain kernel integral vs resolvent (de=400, V=50, lam=100, T=300K):
+         k^(Q)_{2->1}: time-int = 1.763730, resolvent = 1.763730 ps^-1 (rel err 5.88e-10)
+         k^(R)_{2->1}: time-int = 1.381416, resolvent = 1.381416 ps^-1 (rel err 7.29e-10)
+  [PASS] Full HEOM dynamics from diagonal |2><2| (de=400): max|rho_12(t)| = 0.01200 > 0,
+         p_1(8 ps)/p_2(8 ps) = 7.073415 vs k^(Q)_{2->1}/k^(Q)_{1->2} = 7.073415 (rel err 4.63e-09)
+
+==============================================================================
+SUITE 3: BENCHMARK REPRODUCTION, SCHUR IDENTITY & WEAK-COUPLING ASYMPTOTICS
+==============================================================================
+  Drude-Lorentz benchmark (V=50, lam=100, gam=53, T=300K, M=1, N=15):
+    de=   0.0 cm^-1: kQ=17.0172, kR=17.0172 ps^-1, f_2->1=-0.00000, schur_err=3.35e-15
+    de=  90.0 cm^-1: kQ= 5.1988, kR= 9.9433 ps^-1, f_2->1=-0.91263, schur_err=4.08e-15
+    de= 270.0 cm^-1: kQ= 2.6121, kR= 2.6412 ps^-1, f_2->1=-0.01113, schur_err=8.73e-16
+    de= 400.0 cm^-1: kQ= 1.7847, kR= 1.3928 ps^-1, f_2->1=+0.21959, schur_err=5.69e-16
+    de= 570.0 cm^-1: kQ= 0.9488, kR= 0.6832 ps^-1, f_2->1=+0.27998, schur_err=3.03e-16
+    de=1000.0 cm^-1: kQ= 0.1094, kR= 0.0908 ps^-1, f_2->1=+0.17025, schur_err=4.30e-17
+  [PASS] Theorem 2 exact Schur-complement verified inside HEOM (max err = 4.08e-15).
+
+  Underdamped Brownian Oscillator benchmark (V=50, lam=10, gam=5, Om=150, T=300K, M=1, N=10):
+    de=   0.00 (dE=100.0): kQ= 0.947, kR= 0.947 ps^-1, f_2->1=+0.00000
+    de=  75.00 (dE=125.0): kQ= 1.407, kR= 2.204 ps^-1, f_2->1=-0.56694
+    de= 111.80 (dE=150.0): kQ= 2.472, kR= 1.345 ps^-1, f_2->1=+0.45587
+    de= 125.00 (dE=160.1): kQ= 1.593, kR= 0.727 ps^-1, f_2->1=+0.54390
+    de= 282.84 (dE=300.0): kQ= 0.634, kR= 0.513 ps^-1, f_2->1=+0.19048
+  [PASS] UBO dispersive sign flip verified (negative below resonance, positive at/above resonance).
+
+  Weak-coupling asymptotic check (Theorem 3 exact O(lambda) vs exact HEOM):
+    DL lam= 0.01: f_HEOM=+0.0000971, f_Thm3=+0.0000971, ratio=0.999772
+    DL lam= 0.10: f_HEOM=+0.0009707, f_Thm3=+0.0009711, ratio=0.999635
+    DL lam= 1.00: f_HEOM=+0.0096927, f_Thm3=+0.0097106, ratio=0.998161
+    UBO lam=0.05, de= 75.0: f_HEOM=-0.0044727, f_Thm3=-0.0044946, ratio=0.995120
+    UBO lam=0.05, de=150.0: f_HEOM=+0.0059448, f_Thm3=+0.0060025, ratio=0.990384
+  [PASS] Theorem 3 weak-coupling asymptotics match exact HEOM for both DL and UBO baths.
+
+==============================================================================
+SUITE 4: NATURAL LIGHT-HARVESTING ANTENNA DIMERS & STATIC-DISORDER ENSEMBLES
+==============================================================================
+
+--- 4a. FMO Complex Key Dimers (Adolphs-Renger 2006 & Kell/Gestsson 2016/2025) ---
+  BChl 1-2 (A&R)   dE=212.5 | 300K DL: f=+0.05414 (kQ= 5.42) | 300K +UBO180: f=+0.05134 | 77K DL: f=+0.04394
+  BChl 1-2 (Kell)  dE=200.7 | 300K DL: f=+0.03755 (kQ= 5.90) | 300K +UBO180: f=+0.03342 | 77K DL: f=+0.03401
+  BChl 3-4 (Kell)  dE=184.8 | 300K DL: f=+0.09616 (kQ= 3.82) | 300K +UBO180: f=+0.02410 | 77K DL: f=+0.10780
+  BChl 3-4 (A&R)   dE=153.5 | 300K DL: f=+0.00747 (kQ= 4.92) | 300K +UBO180: f=-0.08684 | 77K DL: f=+0.07789
+  BChl 4-5 (Kell)  dE=210.4 | 300K DL: f=+0.12806 (kQ= 3.76) | 300K +UBO180: f=+0.08889 | 77K DL: f=+0.10329
+  BChl 5-6 (A&R)   dE=220.9 | 300K DL: f=+0.08701 (kQ= 4.72) | 300K +UBO180: f=+0.07847 | 77K DL: f=+0.06604
+  BChl 4-7 (Kell)  dE=126.6 | 300K DL: f=-0.07040 (kQ= 6.11) | 300K +UBO180: f=-0.17392 | 77K DL: f=+0.04269
+  BChl 4-7 (A&R)   dE=280.2 | 300K DL: f=+0.20359 (kQ= 2.32) | 300K +UBO180: f=+0.20272 | 77K DL: f=+0.11642
+  FMO Static-Disorder Averages (T=300K, DL 35/106.1, sig_site=60 cm^-1):
+    BChl 1-2 (A&R)  : <kQ>=5.3032, <kR>=5.0429 ps^-1, f(<k>)=+0.04909, P(f>0)=1.000
+    BChl 3-4 (A&R)  : <kQ>=5.2894, <kR>=5.2217 ps^-1, f(<k>)=+0.01281, P(f>0)=0.534
+    BChl 4-5 (Kell) : <kQ>=4.1530, <kR>=3.8353 ps^-1, f(<k>)=+0.07650, P(f>0)=0.820
+    BChl 5-6 (A&R)  : <kQ>=4.8204, <kR>=4.5000 ps^-1, f(<k>)=+0.06646, P(f>0)=1.000
+
+--- 4b. Cryptophyte PE545 Central Dimer PEB50C-PEB50D (de=1042, V=92, T=300K) ---
+  lam_DL= 30.0 | DL only: f=+0.05727 (kQ=0.0442) | +1111 mode: f(N=7)=-0.24323, f(N=8)=-0.24251 (kQ=1.3654) | disorder avg: f(<k>)=-0.06232, P(f>0)=0.324
+  lam_DL= 50.0 | DL only: f=+0.09023 (kQ=0.0936) | +1111 mode: f(N=7)=-0.15967, f(N=8)=-0.15704 (kQ=1.2071) | disorder avg: f(<k>)=-0.02355, P(f>0)=0.326
+  lam_DL=110.0 | DL only: f=+0.16358 (kQ=0.4272) | +1111 mode: f(N=7)=+0.04346, f(N=8)=+0.05163 (kQ=1.2017) | disorder avg: f(<k>)=+0.08489, P(f>0)=0.999
+
+--- 4c. Cryptophyte PC645 Interband Dimers (Blau et al. 2018, T=300K, gam=100) ---
+  PC645 DBV-MBV (de=300)     lam=125.0: kQ=2.9436, kR=3.0810 ps^-1, f=-0.04670
+  PC645 DBV-PCB82 (de=600)   lam=125.0: kQ=1.2700, kR=0.9096 ps^-1, f=+0.28378
+  PC645 DBV-PCB82 (de=800)   lam=125.0: kQ=0.5808, kR=0.4310 ps^-1, f=+0.25784
+  PC645 DBV-MBV (de=300)     lam=175.0: kQ=2.8431, kR=3.8770 ps^-1, f=-0.36364
+  PC645 DBV-PCB82 (de=600)   lam=175.0: kQ=1.7429, kR=1.3118 ps^-1, f=+0.24734
+  PC645 DBV-PCB82 (de=800)   lam=175.0: kQ=1.0153, kR=0.7318 ps^-1, f=+0.27921
+
+--- 4d. Purple Bacterial LH2 Dimers & Disorder Ensembles (T=300K, DL gam=53) ---
+  LH2 lam=50 cm^-1:
+    LH2acid B850 ab (de0=29, V=298, sig=155)     | mean de0: f=+0.00026 | ens: f(<k>)=+0.00581, P(f>0)=1.000
+    LH2purp B850 ab (de0=94, V=166, sig=118)     | mean de0: f=+0.01145 | ens: f(<k>)=+0.01936, P(f>0)=1.000
+    LH2acid B800-B850 (de0=650, V=27, sig=125)   | mean de0: f=+0.20318 | ens: f(<k>)=+0.25750, P(f>0)=1.000
+    LH2purp B800-B850 (de0=90, V=20, sig=230)    | mean de0: f=-1.49769 | ens: f(<k>)=-1.06242, P(f>0)=0.472
+  LH2 lam=100 cm^-1:
+    LH2acid B850 ab (de0=29, V=298, sig=155)     | mean de0: f=+0.00029 | ens: f(<k>)=+0.00688, P(f>0)=1.000
+    LH2purp B850 ab (de0=94, V=166, sig=118)     | mean de0: f=+0.00565 | ens: f(<k>)=+0.01382, P(f>0)=1.000
+    LH2acid B800-B850 (de0=650, V=27, sig=125)   | mean de0: f=+0.30558 | ens: f(<k>)=+0.29162, P(f>0)=0.995
+    LH2purp B800-B850 (de0=90, V=20, sig=230)    | mean de0: f=-4.27857 | ens: f(<k>)=-2.29074, P(f>0)=0.197
+  [PASS] All natural antenna dimer and static-disorder benchmarks verified.
+
+==============================================================================
+SUITE 5: MULTI-PIGMENT NATURAL ANTENNAE (CONVERGED EXACT HEOM)
+==============================================================================
+  [PASS] 3-site FMO invariance: Direct vs Krylov err=1.81e-10, Helmert vs Full err=3.55e-15
+  [PASS] 3-site FMO Matsubara check (ex 2->1): f(M=0)=+0.28065, f(M=1)=+0.28417
+  [PASS] Theorem 1 (Corollary 1b) on 4-site D_2-symmetric LH2 ring: max|K_Q - K_R| = 5.33e-15 ps^-1
+    LH2acid hom (de_ab=29)   : ex 4->2 f=+0.00972, ex 3->2 f=-0.05348
+    LH2purp hom (de_ab=94)   : ex 4->2 f=-0.00581, ex 3->2 f=+0.03893
+
+  3-Site LH2 Protomer (alpha, beta, B800) at T=300K (DL lam=50 & 100, gam=53, M=1, N=6):
+    lam= 50.0 | LH2acid B800->B850 (ex 2->1, dE=544.7): kQ=0.1257, f=+0.13499
+    lam= 50.0 | LH2purp B800->B850 (ex 2->1, dE=141.1): kQ=1.6850, f=-0.32419
+    lam=100.0 | LH2acid B800->B850 (ex 2->1, dE=544.7): kQ=0.5641, f=+0.19998
+    lam=100.0 | LH2purp B800->B850 (ex 2->1, dE=141.1): kQ=1.4657, f=-1.41381
+  [PASS] LH2 protomer species divergence verified (Rbl. acidophilus enhanced vs Mch. purpuratum suppressed).
+
+  Full 7-site FMO (Adolphs-Renger 2006, T=300K, DL 35/106.1, M=0, N=4 & N=5):
+    N=5 (n_ado=462, dim=22638): key downhill transitions:
+      ex 7->5 (dE=211.5): kQ= 4.891, kR= 4.268 ps^-1, f(N=4)=+0.1226, f(N=5)=+0.1275
+      ex 6->3 (dE=212.5): kQ= 5.123, kR= 4.633 ps^-1, f(N=4)=+0.0875, f(N=5)=+0.0955
+      ex 4->2 (dE=163.1): kQ= 3.963, kR= 3.237 ps^-1, f(N=4)=+0.1752, f(N=5)=+0.1830
+      ex 5->4 (dE= 14.9): kQ= 3.054, kR= 4.236 ps^-1, f(N=4)=-0.3794, f(N=5)=-0.3867
+      ex 5->1 (dE=289.7): kQ= 0.527, kR= 0.605 ps^-1, f(N=4)=-0.1882, f(N=5)=-0.1492
+      ex 2->1 (dE=111.7): kQ= 5.356, kR= 5.635 ps^-1, f(N=4)=-0.0630, f(N=5)=-0.0522
+  FMO-7 Adolphs-Renger (T=300K, N=5):
+    Spectral gap Lambda_1: Q=1.1442, R=1.6028 ps^-1, f_gap=-0.40077
+    Arrival rate f_arr(ex 2..N -> trap |1>): -0.0862 -0.2205 -0.0140 -0.0488 -0.2090 -0.0356
+
+  Full 7-site FMO (Kell 2016 sites 1-7, T=300K, DL 35/106.1, M=0, N=5):
+      ex 7->4 (dE=222.5): kQ= 0.869, kR= 0.692 ps^-1, f(N=5)=+0.2034
+      ex 7->5 (dE=156.2): kQ= 5.879, kR= 5.442 ps^-1, f(N=5)=+0.0744
+      ex 6->3 (dE=200.0): kQ= 5.715, kR= 5.207 ps^-1, f(N=5)=+0.0889
+      ex 5->2 (dE=183.7): kQ= 2.606, kR= 2.308 ps^-1, f(N=5)=+0.1143
+      ex 2->1 (dE=147.5): kQ= 3.939, kR= 3.685 ps^-1, f(N=5)=+0.0645
+      ex 7->6 (dE= 59.8): kQ= 0.602, kR= 1.044 ps^-1, f(N=5)=-0.7321
+      ex 6->5 (dE= 96.3): kQ= 0.322, kR= 0.735 ps^-1, f(N=5)=-1.2851
+  FMO-7 Kell (T=300K, N=5):
+    Spectral gap Lambda_1: Q=0.7269, R=1.0523 ps^-1, f_gap=-0.44774
+    Arrival rate f_arr(ex 2..N -> trap |1>): +0.0404 -0.1799 +0.0113 +0.0725 -0.1917 +0.0675
+
+  Full 7-site FMO (Adolphs-Renger 2006, T=77K, DL 35/106.1, M=0, N=5):
+  FMO-7 Adolphs-Renger (T=77K, N=5):
+    Spectral gap Lambda_1: Q=0.6252, R=0.6914 ps^-1, f_gap=-0.10586
+    Arrival rate f_arr(ex 2..N -> trap |1>): +0.0434 -0.0199 +0.0691 +0.0066 -0.0242 +0.0081
+
+  Full 8-site FMO (Kell 2016 / Gestsson 2025, T=300K, DL 35/106.1, M=0, N=4):
+    N=4 (n_ado=330, dim=21120): key downhill transitions:
+      ex 8->2 (dE=340.2): kQ= 0.479, kR= 0.265 ps^-1, f(N=4)=+0.4468
+      ex 8->4 (dE=224.4): kQ= 0.949, kR= 0.643 ps^-1, f(N=4)=+0.3224
+      ex 8->6 (dE=154.4): kQ= 5.719, kR= 4.791 ps^-1, f(N=4)=+0.1623
+      ex 7->3 (dE=205.2): kQ= 5.563, kR= 4.840 ps^-1, f(N=4)=+0.1300
+      ex 6->2 (dE=185.9): kQ= 2.630, kR= 2.105 ps^-1, f(N=4)=+0.1996
+      ex 2->1 (dE=147.4): kQ= 3.921, kR= 3.731 ps^-1, f(N=4)=+0.0484
+      ex 6->5 (dE= 27.5): kQ= 0.936, kR= 2.285 ps^-1, f(N=4)=-1.4414
+      ex 5->4 (dE= 42.5): kQ= 0.422, kR= 1.276 ps^-1, f(N=4)=-2.0273
+  [PASS] All multi-pigment natural antenna HEOM benchmarks verified.
+
+==============================================================================
+ALL 5 VERIFICATION SUITES PASSED (0 failures, 0 warnings, 62.01 s)
+==============================================================================
