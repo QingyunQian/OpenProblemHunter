@@ -1,0 +1,4 @@
+four-copy assignments 256, neutral 208, each ordered ratio 4
+alternant identity and 12 affine permutations verified
+weight (1, 1, -1, -1) binary rank 58 of 64
+weight (2, 1, -1, -2) binary rank 90 of 96
