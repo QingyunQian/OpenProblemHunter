@@ -4,12 +4,12 @@
 
 1. **Literature Verification:** Downloaded and directly opened all 11 references from arXiv (`2503.00519`, `2605.08880`, `2201.11340`, `2209.03552`, `2003.06918`, `2002.06791`, `2012.08613`, `1405.0238`, `0710.3575`, `1805.02140`, `2112.10816`), verifying exact benchmarks (Kalyan–Chaudhary–Shitrit 2026 SUS/CCSS/High-C, Chen–Monticone 2021, Reshef et al. 2021, Guo–Wang–Fan 2020) and exact prior limitations (Shastri–Monticone Eq. (3) 1D TE-only bound and Miller's overlapping-nonlocality conjectures).
 2. **Exact Causality, Monochromatic Spectral-Shift, and Broadband Maxwell–Pythagoras Bounds (Theorems 1–3):**
-   - Proved zero-smearing forward light-cone causality of unit-cell-averaged 0th-order transmission, eliminated arbitrary common phase $\phi_0(\omega)$ via the Chebyshev semicircle kernel, and proved the quasistatic polarizability sum rule (Theorem 1).
-   - Proved the $4\times 4$ unitary block-determinant identity eliminating reflection phases, fixed-angle interference cancellation, and Birman–Krein / Courant–Fischer monochromatic spectral-shift bound (Theorem 2 & Corollaries 2.1–2.3).
-   - Derived exact Bloch-Floquet Wigner–Smith and lateral-shift identities and the exact Maxwell–Pythagoras lower bound strictly strengthening Shastri–Monticone for both TE and TM simultaneously (Theorem 3).
-3. **Complex-Frequency Contrast & Period-Independent Berezin–Li–Yau Bounds (Theorems 4–5):**
+   - Proved zero-smearing forward light-cone causality of unit-cell-averaged 0th-order transmission, eliminated arbitrary common phase $\phi_0(\omega)$ via the Chebyshev semicircle kernel, and proved the quasistatic polarizability sum rule (Theorem 1(c), with closed-form Eqs. (2.8)–(2.9) scoped explicitly to minimum-phase slabs such as 1D multilayers).
+   - Proved the $4\times 4$ unitary block-determinant identity eliminating reflection phases, fixed-angle interference cancellation, and $L$-averaged finite-box spectral-shift monotonicity (Lemma 3.4 via Fejér eigenphase averaging and Hellmann–Feynman derivative bounds across open channels, evanescent orders, and BICs) yielding the monochromatic bound (Theorem 2 & Corollaries 2.1–2.3).
+   - Derived exact Bloch-Floquet Wigner–Smith and lateral-shift identities and the Maxwell–Pythagoras lower bound, complementary to Shastri–Monticone Eq. (3) (removing the $R\cdot\mathrm{NA}\le 1$ divergence and extending to TM and 2D/3D subwavelength metasurfaces, while noting Shastri–Monticone Eq. (3) is tighter at moderate/low index and moderate $R\cdot\mathrm{NA} > 1$) (Theorem 3).
+3. **Complex-Frequency Contrast, Period-Independent Berezin–Li–Yau Bounds, & Scope Notes (Theorems 4–5):**
    - Established the complex-frequency volume-operator contrast bound valid for arbitrary loss, dispersion, and period $\Lambda$ (Theorem 4).
-   - Proved the period-independent Berezin–Li–Yau & Lippmann–Schwinger bound valid for arbitrary superwavelength/aperiodic structures ($\Lambda \to \infty$) and arbitrary diffraction orders $\epsilon_{\mathrm{diff}}$ (Theorem 5).
+   - Proved the period-independent Berezin–Li–Yau & Lippmann–Schwinger bound valid for lossless superwavelength/aperiodic structures ($\Lambda \to \infty$) and arbitrary diffraction orders $\epsilon_{\mathrm{diff}}$, noting its trivial `bw_max = 2.0000` ceiling in Suite 5.2's ultrathin benchmark and that tightness/achievability remain open (Theorem 5).
 
 ## Independent Audit & Replay
 

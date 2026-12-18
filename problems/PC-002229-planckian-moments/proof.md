@@ -5,9 +5,9 @@ $$
  F(u)=\mathrm{Tr}[(\rho-\rho_{\rm mc}) e^{iu\beta H}A e^{-iu\beta H}]/D,\qquad
  D=\mathrm{Tr}[(\rho-\rho_{\rm mc})A]\ne0.
 $$
-The reference commutes with $H$. Work on a chosen interval $[0,T]$, $T>0$. The tests concern the actual preparation and observable, without an eigenbasis randomization. No claim is made about equilibration outside this window.
+The reference commutes with $H$. Work on a chosen interval $[0,T]$, $T>0$. The tests concern the actual preparation and observable, without an eigenbasis randomization. No claim is made about equilibration outside this window. Overall this is a partial result: it characterizes exact convergence in terms of Taylor coefficients at $u=0$, rules out asymptotically exact vanishing error in 1D under uniform local bounds, and provides a one-sided slow-mechanism exclusion inequality, while leaving open which physical conditions on $(\rho, A)$ produce Planckian relaxation and what holds at practical nonzero approximation tolerances.
 
-## A necessary and sufficient local criterion
+## A necessary and sufficient local Taylor-moment criterion
 
 In any spatial dimension suppose each interaction has at most $r$ sites and $\sup_j\sum_{X\ni j}\beta\|h_X\|\le J$. Write $A=\sum A_l$ on sets of at most $s$ sites with $2\sum\|A_l\|/|D|\le B$. These parameters may be used at individual volumes, and are assumed bounded uniformly for the limiting statements. This allows some extensive probes. Define
 $$
@@ -16,6 +16,8 @@ $$
 Each $c_n$ tests only the initial reduced states and Hamiltonian within $n$ interaction steps of the summands. In particular the first tests require small drift, curvature near $-2$ in scaled units and fourth derivative near $24$.
 
 **Theorem.** Uniform convergence to $L(u)=1/(1+u^2)$ on any fixed nontrivial initial interval is equivalent to $c_{2j}\to(-1)^j$ and $c_{2j+1}\to0$ for every fixed $j$. It then holds on every compact real interval. There is also a finite test to any required positive accuracy.
+
+Notice that $c_n = F^{(n)}(0)/n!$ are precisely the Taylor coefficients of $F(u)$ at $u = 0$, so this equivalence translates compact-window convergence into Taylor-coefficient matching using the strip-to-disk expansion below; it does not identify which physical properties of the initial state $\rho$ and observable $A$ cause $c_n$ to follow $L(u)$.
 
 To see this, at commutator step $k+1$ the sum of allowed weighted commutator norms is bounded by $2J(s+kr)$ times the preceding bound. Therefore $|c_n|\le B C^n$ with $C=2J\max(r,s)$. The same bound holds for Taylor coefficients at any real time since real evolution is isometric. Choose $0<h<1$ with $Ch<1$. In the strip $|\operatorname{Im}u|\le h$ the difference $F-L$ is bounded by
 $$
@@ -28,9 +30,9 @@ $$
 $$
 This is a certified acceptance or rejection test away from equality at a prescribed tolerance. It can be costly at large $JT$. It proves sufficiency. For necessity any subsequence admits a further subsequence converging on compact subsets of the open strip by local boundedness. By uniqueness of analytic continuation the only possible limit is $L$, giving convergence of all derivatives. The same proof works for a nontrivial subinterval.
 
-## In a finite-range chain there is a positive error floor
+## In a finite-range chain there is a positive exact-agreement error floor
 
-Suppose additionally each term has diameter at most $R\ge1$ along a line, and every $A_l$ lies in an interval of length at most $s$ sites. The following word count gives the needed form of the one-dimensional entire analyticity phenomenon. Keep an interval hull per commutator word. For a step extending that hull a term must meet one of its two boundary strips of length $R$, with total commutator weight at most $4JR$. At a step staying inside after at most $j$ extensions the bound is $2J(s+2Rj)$. Consequently for any radius $b$,
+Suppose additionally each term has diameter at most $R\ge1$ along a line, and every $A_l$ lies in an interval of length at most $s$ sites. That 1D finite-range local dynamics generate entire complex-time correlators—forcing sublinear Krylov growth and prohibiting poles at $\pm i$ in uniform 1D limits—is known from Araki's 1D analyticity theorem (Araki 1969, *Commun. Math. Phys.* **14**, 120–157) and Parker, Cao, Avdoshkin, Scaffidi, and Altman (`arXiv:1812.08657`, Sec. IV). The contribution of this section is to convert that entire analyticity into an explicit super-exponential growth envelope $E(b)$ via a direct commutator-hull word count and combine it with Cauchy's Lagrange-interpolation remainder bound to obtain a concrete positive lower bound on $\sup_{[0,T]} |F - L|$. Keep an interval hull per commutator word. For a step extending that hull a term must meet one of its two boundary strips of length $R$, with total commutator weight at most $4JR$. At a step staying inside after at most $j$ extensions the bound is $2J(s+2Rj)$. Consequently for any radius $b$,
 $$
  \sum_{n\ge0}|c_n| b^n
  \le B\sum_{j,k\ge0}\frac{(4JRb)^j}{j!}
@@ -48,15 +50,15 @@ Indeed the nodal product in the numerator is bounded by $(\sqrt{1+T^2})^{N+1}$ a
 $$
  \sup_{[0,T]}|F-L|\ge [2(1+T^2)\sum_j|\ell_j(i)|]^{-1}>0 .
 $$
-The bound may be tiny. This obstruction is to **vanishing** uniform error at fixed scales. It does not preclude useful accuracy, growing supports, a shrinking initial signal, or a low temperature limit in which $J$ grows.
+The bound may be tiny (for instance $\ge 35/382205952 \approx 9.16\times 10^{-8}$ in the worked `check.py` example). Thus this obstruction rules out only **vanishing** uniform error ($\sup_{[0,T]}|F-L|\to 0$) at fixed scales; it is far too small to decide practical **approximate** validity (such as $\sup|F-L|\le 10^{-2}$), and does not preclude useful accuracy, growing supports, a shrinking initial signal, or a low temperature limit in which $J$ grows.
 
-## Slow mechanisms
+## One-sided slow-mechanism diagnostic
 
-A second certificate uses the actual excitation. If $A=Q+E$ with $2\|E\|/|D|\le e$, then
+A separate **one-sided** falsification diagnostic uses the actual excitation. If $A=Q+E$ with $2\|E\|/|D|\le e$, then
 $$
  |F(u)-1|\le 2e + u\,\beta\|[H,Q]\|/|D|,\quad u\ge0 .
 $$
-The stationary reference drops out, so even $e$ suffices in place of $2e$. Subtract this bound from $u^2/(1+u^2)$ to lower bound the profile error. A slow charge matters when its change bounds the measured signal in this normalization. A preparation-side test replaces the commutator term for $A$ by $u\beta\|[H,\rho]\|_1\|A\|/|D|$ by integrating the state instead.
+The stationary reference drops out, so even $e$ suffices in place of $2e$. Subtracting this bound from $u^2/(1+u^2)$ lower-bounds the profile error $|F(u)-L(u)|$: it certifies that the Planckian profile $L(u)$ **fails** whenever a slow or conserved charge dominates the signal in this normalization. A preparation-side test replaces the commutator term for $A$ by $u\beta\|[H,\rho]\|_1\|A\|/|D|$ by integrating the state instead. Importantly, this diagnostic gives **no sufficient criterion** confirming Planckian decay or separating it from transport-limited decay when the commutator bound is large.
 
 For a spatially conserved density, write $i[H,n_j]=j_{j-1}-j_j$ with bounded bond currents in energy units. Taking $Q=\sum f_j n_j$ gives a numerator bounded by $\beta\max\|j_j\|\sum|f_{j+1}-f_j|$ by summation by parts (include end currents if present). For a block with order-volume excess the normalized rate is at most order inverse length. A long wavelength mode with extensive signal gives order wave number. This diagnoses a transport bottleneck without assuming diffusion. A near-conserved local $Q$ with no such geometric factor instead gives its small breaking scale. The finite polynomial test still applies when neither simple exclusion works.
 

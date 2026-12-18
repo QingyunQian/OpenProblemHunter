@@ -1,6 +1,6 @@
-# A state-only moment functional for all finite POVMs
+# A state-only moment functional reformulation for all finite POVMs
 
-I take the analytical characterization option. The answer is a scalar function of the input state given by definite integrals of finite matrix functions, with an explicit uniform convergence rate. No measurement family, channel, hidden ensemble or optimizing distribution is a parameter of the formula. Its zero set includes the entire unsteerable boundary. I also bound the number of settings sufficient to detect any specified positive separation. This does **not** claim an algorithm for testing equality of arbitrary computable reals in finite time.
+I present a **partial result** in arbitrary finite dimensions: an explicit scalar moment-integral reformulation of the hidden-state / measurement-family minimax steering gap, together with a quantitative truncation error bound and a setting-count guarantee at positive separation. Relative to our earlier PC-12418 submission (`#2996`, [`PC-012418-steering-series`](../PC-012418-steering-series)), which constructs a state-only unsteerable=0 series via torus Laurent constant-term rational functions and multiplicative weights without an explicit truncation rate, the present formulation uses i.i.d. operator-ball moment integrals over a fixed-order $a \times a$ SDP payoff $f_\rho(T)$ and derives an explicit dimension-dependent rate Eq. (1). Although no measurement family, channel, or hidden ensemble is passed as an input parameter, $R(\rho) = v$ analytically dualizes the minimax supremum over randomized test families $\nu$ and POVM maximizations $f_\rho(T)$, and because $0 \le R(\rho) - R_s(\rho) \le \varepsilon(s)$, finite truncations $R_s(\rho)$ can certify **steerability** ($R_s(\rho) > 0$) **but cannot certify exact unsteerability ($R(\rho) = 0$) in finite time**. Thus, obtaining a closed-form condition that goes beyond minimax quantification over measurement families to decide unsteerability directly remains open.
 
 ## Formula
 
@@ -27,7 +27,7 @@ $$
  \sqrt{\frac{2\log(2(1+2s)^{2b})}{s}}+
  \frac4s+\frac2s+\frac{2D\log(2s)}s . \tag{1}
 $$
-One can cap the error by two. Thus a single equality replaces the all-measurements condition, with no unresolved visibility band in the analytical formula. A term needs neither a polyhedral approximation to state space nor the solution of a joint hidden-state problem. The dimension and exponents make high orders expensive.
+One can cap the error by two. Thus $R(\rho) = 0$ characterizes unsteerability analytically by dualizing the minimax quantification over measurement families and hidden-state measures, with no unresolved visibility band in the exact limit $s \to \infty$. However, because $0 \le R(\rho) - R_s(\rho) \le \varepsilon(s)$, finite truncations $R_s(\rho)$ certify steerability when positive (and approximate steerability within $\varepsilon(s)$) but can never certify $R(\rho) = 0$ in finite time; moreover, the dimension and exponents $s^2, sD$ make high orders computationally expensive.
 
 ## Derivation
 

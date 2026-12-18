@@ -9,7 +9,7 @@
    - Derived exact 2-mode autonomous hyperbolicity conditions, exact Class-B Hopf threshold $\gamma_{\mathrm{eff}} > 2\alpha\kappa_I$, unconditional sum-of-squares Class-B stabilization via instantaneous asymmetric Kerr + slow carrier saturation, and exact separation of SNIC bifurcations from self-induced EPs (Theorem 3).
    - Proved exact driven-dimer Routh–Hurwitz stability conditions, balanced-$\mathcal{PT}$ pure-Kerr no-go, and Bogoliubov nonlinear order doubling to an exponentially stable $4\times 4$ $\mathcal{J}$-$\mathrm{EP}_4$ (Theorem 4).
 3. **Tomographic Identification & Constructive 2-Mode / 3-Mode Models (Theorems 5–6):**
-   - Constructed all four quadrants of the ($H_{\mathrm{opt}}$ vs $\mathcal{J}$) taxonomy and proved the exact model-independent Signal–Idler Subtraction Law $H_{\mathrm{opt}}(\mathbf{I}^*, \mathbf{n}^*) \equiv \mathcal{M}_{ss}(\sigma) - \mathcal{M}_{si}(\sigma) D_\phi^{-2}$ (Theorem 5).
+   - Constructed all four quadrants of the ($H_{\mathrm{opt}}$ vs $\mathcal{J}$) taxonomy via explicit 2-mode examples and proved the Signal–Idler Subtraction Law $H_{\mathrm{opt}}(\mathbf{I}^*, \mathbf{n}^*) \equiv \mathcal{M}_{ss}(\sigma) - \mathcal{M}_{si}(\sigma) D_\phi^{-2}$ for site-intensity-dependent coupled-mode systems using phase-resolved $2M\times 2M$ probe measurements and known steady-state modal phases (Theorem 5).
    - Verified 6 exponentially stable models (including 3-mode driven and autonomous $\mathrm{EP}_3$) over 700 finite-perturbation ODE integrations plus 4 counterexamples (Theorem 6).
 
 ## Independent Audit & Replay
