@@ -1,0 +1,12 @@
+14335: identical distributions, minimum energies -1/4 1/2
+13550: basis 1/2, nonnegative superposition 1
+1740: outward bounds 0.68905470 0.69458440
+1740: outward bounds 0.69193845 0.69235591
+1193: truncated integrals [0.69315, 2.07944, 4.85203, 10.39721]
+12686: ZZ commutes with all Hamiltonian terms and the selected couplings
+12688: nearest-neighbor CNOT cascade gives parity on all 256 inputs
+1568: equal intensities with different field spectra
+14841: positive slack for a finite spherical cover with r=1
+2645: fixed-cutoff tail probabilities [0.367879, 0.135335, 0.018316]
+4100: unchanged ratio, absolute population change 1/5
+13255: Ising correlation at beta J = 1 0.76159416
