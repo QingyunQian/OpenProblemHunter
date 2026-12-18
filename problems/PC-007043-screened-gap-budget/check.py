@@ -1,0 +1,36 @@
+from math import sqrt,pi,exp
+# Results transcribed from Table I of arXiv:1009.4303. Energies in eV.
+# Name, PBE0, PBE0 with inverse PBE dielectric mixing, HSE06, experimental reference.
+cases=[
+ ('Si',1.78,.98,1.16,1.17),('C',6.06,5.48,5.33,5.48),
+ ('SiC',2.95,2.28,2.24,2.40),('AlP',2.93,2.24,2.27,2.45),
+ ('Ge',1.31,.32,.77,.74),('GaAs',2.09,1.04,1.47,1.52),
+ ('MgO',7.27,8.06,6.53,7.83),('LiCl',8.50,9.28,7.80,9.40),
+ ('LiF',12.26,15.27,11.53,14.20)]
+alpha,mu=.25,.11
+C=2*alpha*mu*27.211386/sqrt(pi)
+print("leading loss (eV)",round(C,6))
+print("system  screen  loss  range_residual  ref_residual  predicted  measured  required_budget")
+for name,g0,gd,gh,ge in cases:
+    s=g0-gd
+    loss=g0-gh
+    r=C-loss
+    b=gd-ge
+    pred=s-C
+    obs=gh-ge
+    if abs(pred+r+b-obs)>1e-12:raise ArithmeticError
+    print(name,*[f"{x:+.3f}" for x in (s,loss,r,b,pred,obs,abs(pred-obs))])
+# Independent reference sensitivity: Table II of arXiv:1901.00824.
+# Material, experimental gap, magnitude of zero-point reduction.
+refs={'Si':(1.17,.06),'C':(5.48,.37),'SiC':(2.39,.11),'AlP':(2.51,.02),'MgO':(7.83,.53)}
+for name,_,_,gh,_ in cases:
+    if name in refs:
+        e,z=refs[name]
+        print(name,"vs alternate reference and estimated static reference",round(gh-e,3),round(gh-e-z,3))
+# Check the cubic integral estimate on a solvable two-site exchange kernel.
+# Occupied projector onto the plus vector. Kernel off-diagonal is scaled by exp(-(u*d)^2).
+for d in (.5,2.,8.):
+    for n in (1000,2000):
+        r=sum(1-exp(-((i+.5)*mu*d/n)**2) for i in range(n))/n
+        if not 0<=r<=(mu*d)**2/3:raise ArithmeticError
+print("accounting and Gaussian remainder checks passed")
