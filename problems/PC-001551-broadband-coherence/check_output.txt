@@ -1,0 +1,1 @@
+495 exact spectral optima and 275 floating-point Fourier networks passed
