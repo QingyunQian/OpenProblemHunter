@@ -1,0 +1,4 @@
+separated switch triples 36 opposite flips 4
+Gram columns 80 rank 16 corner dimension 4
+compressed matrix-unit entries 256
+uniform marginal tests 16 CHSH 4 square 16 quantum upper square 8
