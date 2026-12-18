@@ -1,0 +1,54 @@
+========================================================================
+PC-90253 Verification & Rigorous Certification Suite
+========================================================================
+
+=== SUITE 1: Exact Finite-n Identities, Commutator Lemma & 2-Copy Benchmark ===
+  [PASS] Exact Schur-Weyl tensor factorization verified on full 2^n x 2^n spaces (n=2, 4).
+  j=  50: exact [P_-,J_x] err=1.28e-15 | max|G_disc - (G_- - psi0*psi0^T/(2*sqrt(j)))|=1.5077e-03 (x j = 0.07539)
+  j= 100: exact [P_-,J_x] err=2.28e-15 | max|G_disc - (G_- - psi0*psi0^T/(2*sqrt(j)))|=7.4554e-04 (x j = 0.07455)
+  j= 400: exact [P_-,J_x] err=4.39e-15 | max|G_disc - (G_- - psi0*psi0^T/(2*sqrt(j)))|=1.8488e-04 (x j = 0.07395)
+  j=1600: exact [P_-,J_x] err=6.22e-15 | max|G_disc - (G_- - psi0*psi0^T/(2*sqrt(j)))|=4.6128e-05 (x j = 0.07380)
+  [PASS] Exact discrete commutator identity and O(1/j) Gram convergence verified.
+  [PASS] Two-copy benchmark: beta_2 = 0.020592784428426, 2*beta_2/h_2 = 0.216766151878
+
+=== SUITE 2: Rigorous mpmath.iv Interval Certification of L_* ===
+  Half-line spectrum (top 4): gamma = [0.48986224, 0.009943974, 0.00019012751, 3.5852678e-06]
+                              p_k   = [0.9649435, 0.034186481, 0.00085058895, 1.9020478e-05]
+  Benchmarks: proposer LB 9/(38*pi) = 0.075389183570, exact uniform-phase L_unif = 0.189459255157
+  Primal constraint certified <= -1.73962e-21 (< 0)
+  CERTIFIED LOWER BOUND L_low  = 0.3367296557995251715523
+  CERTIFIED UPPER BOUND L_high = 0.3367296557995776632504
+  CERTIFIED BRACKET WIDTH      = 5.24917e-14  (elapsed 49.1s)
+  Optimal Lagrange multiplier  = 1.23100397033033774
+  [PASS] Rigorous mpmath.iv bracket L_low < L_* < L_high certified (< 1e-13 width).
+
+=== SUITE 3: Finite-n Convergence, Graph-Projection Primal & Cap Controls ===
+  [3A] Finite-j single-block dual lower bound with fixed optimal mu_* (n_eff = 2j/0.9):
+    j=  80 (n_eff= 177.8): n_eff*LB = 0.33886199 (diff to L_* = +0.002132)
+    j= 160 (n_eff= 355.6): n_eff*LB = 0.33963229 (diff to L_* = +0.002903)
+    j= 320 (n_eff= 711.1): n_eff*LB = 0.33948970 (diff to L_* = +0.002760)
+    j= 640 (n_eff=1422.2): n_eff*LB = 0.33904019 (diff to L_* = +0.002311)
+    j=1280 (n_eff=2844.4): n_eff*LB = 0.33853515 (diff to L_* = +0.001805)
+  [3B] Full multi-block dual lower bound (summing over all spin sectors j=0..n/2):
+    n= 20: p_in=1.0000000000, n*LB_multi/h = 0.31117555 (diff to L_* = -0.025554)
+    n= 40: p_in=1.0000000000, n*LB_multi/h = 0.32759018 (diff to L_* = -0.009139)
+    n= 80: p_in=1.0000000000, n*LB_multi/h = 0.33554687 (diff to L_* = -0.001183)
+    n=160: p_in=1.0000000000, n*LB_multi/h = 0.33877832 (diff to L_* = +0.002049)
+    n=320: p_in=1.0000000000, n*LB_multi/h = 0.33968554 (diff to L_* = +0.002956)
+  [3C] Explicit Krawtchouk graph-projection M_j = P_{graph(L2 over G1)} (Section 6, K0=2, boost=1.25):
+    j= 400 (n_eff=  888.9): Tr(M_j R_j)=0.49670835, n_eff*max_phi FA=0.352372
+    j=1600 (n_eff= 3555.6): Tr(M_j R_j)=0.49993600, n_eff*max_phi FA=0.382446
+    j=6400 (n_eff=14222.2): Tr(M_j R_j)=0.50026249, n_eff*max_phi FA=0.400507
+  [PASS] Spin-window concentration (n=50000, J_n=[20294,24706], p_null_out=0.00e+00, all off-shell s in {0,0.3,0.6,0.7,1} < 1e-10) and cap-interior decay verified.
+
+=== SUITE 4: Five Adversarial Negative Controls ===
+  [PASS] Neg-1: Under-powered primal witness rejected (constraint >= 1.719e-7 > 0).
+  [PASS] Neg-2: Uniform-phase prior strictly suboptimal (L_unif=0.189459 << L_low=0.336730).
+  [PASS] Neg-3: Unwindowed test accepting small j<=10 (n=80, P_0.9=3.00e-19) fails on s=0 (n*FA >= 6.769 >> L_*).
+  [PASS] Neg-4: Corrupted dual witness (0.5*u_m) gives valid strictly looser bound (-2.7686578e+34 << L_low).
+  [PASS] Neg-5: Corrupted boundary Hermite derivative caught (Gram error 0.1672 > 0.1).
+
+========================================================================
+ALL 4 VERIFICATION SUITES PASSED (total elapsed: 69.9s)
+Certified limit: 0.33672965579952517155 < L_* < 0.33672965579957766325
+========================================================================
