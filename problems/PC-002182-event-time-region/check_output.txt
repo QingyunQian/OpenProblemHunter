@@ -1,0 +1,1 @@
+729 three-atom transport pairs with exact dual and shifts. Gaussian support bounds passed
