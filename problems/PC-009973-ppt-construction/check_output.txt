@@ -1,0 +1,12 @@
+minimum squared normalized 3-column determinant 1/6
+minimum squared normalized 3-column determinant 1/6
+support constraints rank 80, with trace 81
+rank pair 4 4 score 0
+rank pair 5 5 score 1/2
+rank pair 6 6 score 1/2
+rank pair 7 7 score 1/2
+rank pair 8 8 score 1/2
+rank pair 9 9 score 1/2
+All checks passed.
+Independent left/right kernel constraints mod 101 give 80 and 81.
+Independent support ranks mod 101 passed for 4 through 9.
