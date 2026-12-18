@@ -1,0 +1,1 @@
+V < .068, attenuation > .70, B < -.13, statistical radius < .0313, doubled total margin < .10
