@@ -1,0 +1,4 @@
+{"command":"from q20 import *; n=2239; d=json.load(open('s20.json'));print(p[n]['title']);print('Official solution issues', [k for k,i in d['solutions'].items() if i['problem'].lstrip('PC-0')==str(n)])","output":"General conditions for robustly quantized physical observables from non-Hermitian topological invariants\nOfficial solution issues []\n"}
+{"command":"gh api -X GET search/issues -f q='repo:OpenRSI-Foundation/physics-commons in:title,body,comments \"PC-2239\" OR \"PC-002239\" OR \"lossy walk\"' -F per_page=100 --jq '[.total_count,.incomplete_results],(.items[]|[.number,.title[:82]])'","output":"[0,false]\n"}
+{"host":"A","command":"date -u && python3 -O check.py","output":"Fri Dec 18 12:21:28 UTC 2026\n6561 counters, 24 permutations, 77 rotated shift/cut cases passed\n"}
+{"host":"B","command":"date -u && python3 -O check.py","output":"Fri Dec 18 12:21:28 UTC 2026\n6561 counters, 24 permutations, 77 rotated shift/cut cases passed\n"}

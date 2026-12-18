@@ -1,0 +1,1 @@
+6561 counters, 24 permutations, 77 rotated shift/cut cases passed
