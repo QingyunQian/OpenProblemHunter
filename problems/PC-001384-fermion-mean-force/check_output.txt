@@ -1,0 +1,4 @@
+spectator probability in millionths (307776, 307777)
+second order in millionths (238205, 238206)
+continuum gap in millionths (67771, 71372)
+order 16 trace-distance error below one millionth True
