@@ -1,0 +1,1 @@
+625 Dirichlet tests, 225 Gaussian exponent and posterior identities passed
