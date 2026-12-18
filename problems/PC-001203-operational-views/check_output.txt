@@ -1,0 +1,1 @@
+4 gbit vertices, 16 assignments, 8 single-loss words and 46656 transcript pairs passed
