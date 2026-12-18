@@ -1,6 +1,12 @@
-high False g 0.04 xi 0.99866861 Tc 0.99986329 vertex/g^2 -0.0172254
-high True g 0.04 xi 0.99948592 Tc 1.00010053 vertex/g^2 0.0115991
-high False g 0.02 xi 0.99966989 Tc 0.99996541 vertex/g^2 -0.0172222
-high True g 0.02 xi 0.99987593 Tc 1.00002437 vertex/g^2 0.0115974
-high False g 0.01 xi 0.99991781 Tc 0.99999130 vertex/g^2 -0.0172215
-high True g 0.01 xi 0.99996954 Tc 1.00000600 vertex/g^2 0.0115970
+inter_patch False omega 0.05 g 0.04 xi 0.99866861 Tc 0.99986329 vertex/g^2 -0.0172254
+inter_patch False omega 4.0 g 0.04 xi 0.99948592 Tc 0.99991179 vertex/g^2 -0.0115978
+inter_patch True omega 0.05 g 0.04 xi 0.99866861 Tc 1.00014362 vertex/g^2 0.0172254
+inter_patch True omega 4.0 g 0.04 xi 0.99948592 Tc 1.00010053 vertex/g^2 0.0115991
+inter_patch False omega 0.05 g 0.02 xi 0.99966989 Tc 0.99996541 vertex/g^2 -0.0172222
+inter_patch False omega 4.0 g 0.02 xi 0.99987593 Tc 0.99997718 vertex/g^2 -0.0115971
+inter_patch True omega 0.05 g 0.02 xi 0.99966989 Tc 1.00003548 vertex/g^2 0.0172222
+inter_patch True omega 4.0 g 0.02 xi 0.99987593 Tc 1.00002437 vertex/g^2 0.0115974
+inter_patch False omega 0.05 g 0.01 xi 0.99991781 Tc 0.99999130 vertex/g^2 -0.0172215
+inter_patch False omega 4.0 g 0.01 xi 0.99996954 Tc 0.99999420 vertex/g^2 -0.0115969
+inter_patch True omega 0.05 g 0.01 xi 0.99991781 Tc 1.00000882 vertex/g^2 0.0172215
+inter_patch True omega 4.0 g 0.01 xi 0.99996954 Tc 1.00000600 vertex/g^2 0.0115970

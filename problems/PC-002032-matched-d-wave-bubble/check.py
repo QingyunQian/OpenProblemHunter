@@ -3,13 +3,13 @@ from math import sqrt, exp, expm1, tanh
 from itertools import product
 
 
-def response(high,xi,g,T,only_bubble=False):
+def response(inter_patch,omega,xi,g,T,only_bubble=False):
     # In the exchange eigenbasis, orbital and spin labels are +up,+dn,-up,-dn.
-    h=(4 if high else 0.05)/2
+    h=omega/2.0
     e={}
     Z=0
     for x in range(16):
-        s=sum(z*((x>>i)&1) for i,z in enumerate((1,-1,-1,1) if high else (1,-1,1,-1)))
+        s=sum(z*((x>>i)&1) for i,z in enumerate((1,-1,-1,1) if inter_patch else (1,-1,1,-1)))
         r=sqrt(h*h+(g*s)**2)
         for a in (1,-1):
             energy=xi*x.bit_count()+a*r
@@ -34,7 +34,7 @@ def response(high,xi,g,T,only_bubble=False):
     bubble=sum(a*b*integ(x+y) for x,a in single for y,b in single)
     if only_bubble:
         return bubble
-    pair=sum(a*integ(x) for x,a in lines(9 if high else 3))
+    pair=sum(a*integ(x) for x,a in lines(9 if inter_patch else 3))
     return pair,bubble
 
 
@@ -53,13 +53,18 @@ def root(fn):
 
 for g in (0.04,0.02,0.01):
     T=1+g
-    for high in (False,True):
-        xi=root(lambda x: response(high,x,g,T,True)-tanh(0.5/T)/2)
-        tc=root(lambda t: response(high,xi,g,t)[0]-tanh(0.5)/2)
-        pair,bub=response(high,xi,g,1)
-        if (tc>1)!=high or (pair>bub)!=high or tc>=T:
-            raise ArithmeticError
-        if abs(response(high,xi,g,T,True)-tanh(0.5/T)/2)>1e-12:
-            raise ArithmeticError
-        print("high",high,"g",g,"xi %.8f Tc %.8f vertex/g^2 %.7f" %
-              (xi,tc,(pair-bub)/(g*g)))
+    tcs={}
+    for inter_patch in (False,True):
+        for omega in (0.05,4.0):
+            xi=root(lambda x: response(inter_patch,omega,x,g,T,True)-tanh(0.5/T)/2)
+            tc=root(lambda t: response(inter_patch,omega,xi,g,t)[0]-tanh(0.5)/2)
+            pair,bub=response(inter_patch,omega,xi,g,1)
+            if (tc>1)!=inter_patch or (pair>bub)!=inter_patch or tc>=T:
+                raise ArithmeticError
+            if abs(response(inter_patch,omega,xi,g,T,True)-tanh(0.5/T)/2)>1e-12:
+                raise ArithmeticError
+            tcs[inter_patch,omega]=tc
+            print("inter_patch",inter_patch,"omega",omega,"g",g,"xi %.8f Tc %.8f vertex/g^2 %.7f" %
+                  (xi,tc,(pair-bub)/(g*g)))
+    if not (tcs[True,0.05]>tcs[True,4.0]>1.0 and tcs[False,0.05]<1.0 and tcs[False,4.0]<1.0):
+        raise ArithmeticError("frequency monotonic check failed")

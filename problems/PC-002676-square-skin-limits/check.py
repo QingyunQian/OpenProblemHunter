@@ -67,6 +67,11 @@ def test(n):
 
 for n in range(9,76):
     sizes=test(n)
-    if n in (9,10,11,72,73,74):
-        print("L",n,"cycle sizes",sizes)
+    if n in (9,10,11,30,32,72,73,74):
+        frac=Q(2*sum(s-2 for s in sizes),8*n)
+        print("L",n,"cycle sizes",sizes,"nonreal fraction",frac,"decimal",float(frac))
+        if n==30 and (sizes!=[20] or frac!=Q(3,20)):
+            raise ArithmeticError("L=30 fraction")
+        if n==32 and (sizes!=[22,22] or frac!=Q(5,16)):
+            raise ArithmeticError("L=32 fraction")
 print("67 exact open block products and graph decompositions passed")

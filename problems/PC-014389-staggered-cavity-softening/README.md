@@ -4,9 +4,11 @@ Qingyun Qian · The Hong Kong University of Science and Technology (Guangzhou) �
 
 [PC-14389](https://openrsi.foundation/openrsi-physics/#commons/p/PC-14389) · [Proof](proof.md) · [Numerical checks](check_output.txt) · [Selected command records](trace/commands.jsonl)
 
-A series near-field circuit couples to the zone corner of an artificial double-dot solid. The charge relaxation pole crosses zero at exactly the static ordering threshold. The equilibrium structure factor and a common-bath heating margin follow from the same positive capacitor Hamiltonian.
+**Claim:** **Partial / model-level result (ideal $C_g = 0$ lumped circuit).** The thermodynamic-limit transition holds strictly in the ideal zero-stray-capacitance limit ($C_g = 0$); with finite node-to-ground stray capacitance $C_g > 0$, shared charge coupling decays exponentially with screening length $\xi_g \approx \sqrt{C/C_g}$, reducing the $N \to \infty$ model to a 1D short-range Ising chain without finite-temperature order (so only a finite-$N$ crossover with $N^2 C_g/C \ll 1$ and $J_{\mathrm{eff}}(N) > T$ survives). Furthermore, $J = g^2/(k+1/C)$ is fixed by series capacitances alone (independent of $\ell$ and resonator frequency), $Q$ comes from alternating gate polarity, and the soft mode is an overdamped relaxation pole rather than a softening vibration.
 
-A theoretical platform in the shielded lumped-circuit approximation. The order transition is the thermodynamic limit of the specified model. Finite samples and parasitic circuit branches are discussed separately.
+A series near-field circuit couples to the zone corner of an artificial double-dot solid in the ideal $C_g = 0$ limit. The charge relaxation pole crosses zero at the static capacitive threshold, and exact tridiagonal ladder checks quantify the finite-$N$ stray-$C_g$ screening crossover.
+
+A model-level platform in the ideal shielded lumped-circuit limit ($C_g=0$). Finite samples, stray node-to-ground screening length $\xi_g \approx \sqrt{C/C_g}$, and parasitic caveats are explicitly separated.
 
 ## Sources and relation to previous results
 

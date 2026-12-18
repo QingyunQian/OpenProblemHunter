@@ -4,9 +4,11 @@ Qingyun Qian · The Hong Kong University of Science and Technology (Guangzhou) �
 
 [PC-14393](https://openrsi.foundation/openrsi-physics/#commons/p/PC-14393) · [Proof](proof.md) · [Exact checks](check_output.txt) · [Selected command records](trace/commands.jsonl)
 
-I derive a three-oscillator coupled sector for a specified constrained polar crystal from the microscopic charge displacement and grounded-cavity projections. Its low modes have distinct reshaped transverse profiles and a longitudinal component. The static susceptibility is 10/23 and the omitted response has an explicit bound.
+**Claim:** **Partial / illustrative model-level result.** The baseline three-oscillator model (`10/23`) has a single retained optical polarization coordinate $X$ and no eliminated polarization or screening channel (so single-counting holds by construction). To demonstrate explicit elimination of a high-energy screening channel within the same solid, `proof.md` adds a second two-channel harmonic model eliminating a high-energy electronic background oscillator $Y$ into $K_{\mathrm{eff}}$ (`263/588` exact static match, $O(|s|/\Omega_e^4)$ dynamic discrepancy bound `2/153` on $|s|\le 6$) while generating low-energy polariton dressing solely from the retained optical and cavity modes.
 
-The example uses a harmonic polar continuum with a constrained optical displacement. It is a microscopic model construction with specified charge and mass scale, not an empirical material fit. The active screening is counted once.
+I derive both harmonic constrained polar-crystal cavity sectors from microscopic charge displacement and grounded-cavity projections. Their low modes have distinct reshaped transverse profiles and a longitudinal component, matching static response identically without double counting.
+
+Both constructions use harmonic constrained polar continua rather than ab-initio interacting solids. The single-coordinate baseline counts active screening once by construction; the augmented electronic-background reduction separates eliminated static electronic screening in $K_{\mathrm{eff}}$ from dynamical optical-cavity dressing in the retained sector.
 
 ## Sources and relation to previous results
 

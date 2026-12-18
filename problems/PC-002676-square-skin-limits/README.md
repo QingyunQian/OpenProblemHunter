@@ -4,7 +4,7 @@ Qingyun Qian · The Hong Kong University of Science and Technology (Guangzhou) �
 
 [PC-2676](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2676) · [Proof](proof.md) · [Exact checks](check_output.txt) · [Selected command records](trace/commands.jsonl)
 
-A fixed eight-orbital range-three hopping model on exact open squares has limiting nonreal spectral mass 1/12 for side 3m and 1/6 for side 3m+2. Both sequences have extensive scale-free skin modes. I give their boundary quantization, limiting measures, scaled intensity law and a general joint-cut determinant prescription when the shape limit exists.
+A fixed eight-orbital range-three hopping model on exact open squares has limiting nonreal spectral mass 1/6 for side 3m and 1/3 for side 3m+2. Both sequences have extensive scale-free skin modes. I give their boundary quantization, limiting measures, scaled intensity law and a general joint-cut determinant prescription when the shape limit exists.
 
 No shape-dependent hoppings or added edge terms. The active boundary turns arise by truncating the same Laurent blocks before multiplication. The script checks exact block products and graph decompositions for 67 lengths. The general prescription is a limiting construction with no uniform rate.
 

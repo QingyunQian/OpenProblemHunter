@@ -1,4 +1,8 @@
-# A polar-crystal cavity reduction with a mixed electric profile
+# Polar-crystal cavity reductions with a mixed electric profile
+
+**Claim (`partial / illustrative model-level result`):** This submission provides two harmonic, constrained-crystal model constructions rather than a general ab-initio interacting-solid theory:
+1. In the **baseline three-oscillator model** below (`static susceptibility 10/23`), only a single collective optical polarization coordinate $X$ is present and there is **no eliminated polarization or screening channel**, so single-counting of screening holds there by construction.
+2. To explicitly demonstrate non-double-counted screening when a high-energy channel of the **same solid** is eliminated into the effective parameters while optical and cavity modes are retained, we also add a **two-channel model** (`## Eliminating a high-energy electronic background channel without double counting`) containing both the optical coordinate $X$ and a high-energy electronic background oscillator $Y$ eliminated into $K_{\mathrm{eff}}$ (`static susceptibility 263/588`).
 
 I specify a harmonic polar solid with a constrained optical displacement. This example allows exact response matching rather than a fitted dielectric constant. Use units $\epsilon_0=c=1$, perfectly conducting grounded plates at $z=0,\pi$ and periodic lateral coordinates with period $2\pi$. Work in the dipole approximation with normalized real mode functions.
 
@@ -52,4 +56,34 @@ $$
 $$
 Both transverse coefficients are nonzero and their relative magnitude depends on the matter-shifted pole. Each normal coordinate carries its own longitudinal field too. The Hamiltonian is exact on the coupled low-excitation sector with the omitted oscillator in its vacuum. For driven response the high pole contributes the analytic term $|(u_{s_3})_0|^2/(s_3-s)$, bounded by $1/(s_3-S)$ on $|s|\le S<s_3$. Keep that term as a background response if required.
 
-The material parameters contain no Coulomb depolarization, photon dressing or active phonon screening. Electrostatics appears once through the longitudinal projection. The transverse square is retained in full and generates dynamical dressing by diagonalization. Projecting onto the hybrid modes already includes the active polarization, so one must not add a further susceptibility from the same cells. The model is deliberately harmonic and constrained. It does not substitute an empirical material fit for microscopic matching.
+The material parameters contain no Coulomb depolarization, photon dressing or active phonon screening. Electrostatics appears once through the longitudinal projection. The transverse square is retained in full and generates dynamical dressing by diagonalization. Projecting onto the hybrid modes already includes the active polarization, so one must not add a further susceptibility from the same cells. In this single-polarization-coordinate model there is no non-retained polarization or screening channel, so avoiding double counting holds by construction rather than by eliminating a high-energy degree of freedom. The model is deliberately harmonic and constrained; it does not substitute an empirical material fit for microscopic matching.
+
+## Eliminating a high-energy electronic background channel without double counting
+
+To exhibit non-trivial separation between eliminated background screening and retained optical-cavity screening within the **same** solid, augment the crystal with a high-energy electronic background oscillator $Y$ (bare frequency $\Omega_e$, coupling amplitude $\eta$) sharing the same microscopic polarization pattern $P = F(X + \eta Y)$:
+$$
+H_{\mathrm{full}} = \tfrac{1}{2}\bigl(P_X^2 + X^2 + P_Y^2 + \Omega_e^2 Y^2\bigr) + \tfrac{1}{2}\|F_L\|^2 (X + \eta Y)^2 + \tfrac{1}{2}\sum_{j=1}^2\bigl[P_j^2 + (\omega_j Q_j - c_j(X+\eta Y))^2\bigr].
+$$
+With $\|F_L\|^2 = 13/10$, $c_1^2 + c_2^2 = 7/10$, so $1 + \|F_L\|^2 + \sum c_j^2 = 3$, the exact $4\times 4$ microscopic Hessian in coordinates $(X, Y, Q_1, Q_2)$ is
+$$
+K_{\mathrm{full}} = \begin{pmatrix} 3 & 2\eta & -1 & -1 \\ 2\eta & \Omega_e^2 + 2\eta^2 & -\eta & -\eta \\ -1 & -\eta & 2 & 0 \\ -1 & -\eta & 0 & 5 \end{pmatrix} = \begin{pmatrix} K_{RR} & K_{RY} \\ K_{YR} & K_{YY} \end{pmatrix},
+$$
+where $R = (X, Q_1, Q_2)$ are the retained modes, $K_{YY} = \Omega_e^2 + 2\eta^2$, and $K_{RY} = \eta(2, -1, -1)^T$.
+
+Performing Born–Oppenheimer / static Schur elimination of $Y$ ($Y = -K_{YY}^{-1}K_{YR}R$) gives the $3\times 3$ effective Hessian on $(X, Q_1, Q_2)$,
+$$
+K_{\mathrm{eff}} = K_{RR} - \frac{1}{K_{YY}} K_{RY} K_{YR}.
+$$
+This makes the screening bookkeeping completely explicit:
+1. **What enters the effective parameters ($K_{\mathrm{eff}}$):** Eliminating $Y$ shifts the optical stiffness, dipole–cavity couplings, and effective cavity block by $-\frac{\eta^2}{K_{YY}}(2,-1,-1)^T(2,-1,-1)$, screening the static longitudinal depolarization from $\|F_L\|^2$ to $\|F_L\|^2 / \varepsilon_{L,\infty}$ with high-energy electronic dielectric factor $\varepsilon_{L,\infty} = 1 + (\eta^2/\Omega_e^2)\|F_L\|^2$.
+2. **What is generated by the retained modes ($X, Q_1, Q_2$):** All dynamical transverse photon dressing, polariton level repulsion, and optical screening come exclusively from diagonalizing $K_{\mathrm{eff}}$; no second phenomenological $\varepsilon_\infty$ or electronic susceptibility is applied on top of $K_{\mathrm{eff}}$.
+
+**Exact static match and dynamic bound.** By the Schur complement identity, the static $3\times 3$ Green's block of $H_{\mathrm{full}}$ equals $K_{\mathrm{eff}}^{-1}$ **identically** entrywise: $(K_{\mathrm{full}}^{-1})_{RR} = K_{\mathrm{eff}}^{-1}$, and in particular
+$$
+\chi_{XX}^{\mathrm{full}}(0) = \chi_{XX}^{\mathrm{eff}}(0) = \left(1 + \frac{\|F_L\|^2}{1 + (\eta^2/\Omega_e^2)\|F_L\|^2}\right)^{-1}.
+$$
+At dynamic frequency squared $s = (\omega + i0)^2$ with $|s| \le S < K_{YY}$, exact Schur algebra gives $G_{\mathrm{full}}(s)^{-1} - G_{\mathrm{eff}}(s)^{-1} = \bigl[(K_{\mathrm{full}} - sI)^{-1}\bigr]_{RR} - (K_{\mathrm{eff}} - sI_3)^{-1}$ via the inverse-matrix resolvent difference
+$$
+(K_{\mathrm{eff}} - sI_3) - (K_{\mathrm{eff}}^{\mathrm{exact}}(s) - sI_3) = \frac{s}{K_{YY}(K_{YY}-s)} K_{RY} K_{RY}^T,
+$$
+whose operator norm is bounded identically by $\frac{6\eta^2 |s|}{K_{YY}(K_{YY}-|s|)} = O(|s|/\Omega_e^4)$ (since $\|K_{RY}\|_2^2 = 6\eta^2$). For concrete parameters $\Omega_e^2 = 100, \eta = 2$ ($K_{YY} = 108$, verified in exact `Fraction` arithmetic in `check.py`), $\varepsilon_{L,\infty} = 263/250$, $\chi_{XX}(0) = 263/588$ identically in both the $4\times 4$ full and $3\times 3$ reduced models, and the dynamical effective-operator discrepancy over $|s| \le 6$ is bounded by $\frac{24\cdot 6}{108\cdot 102} = \frac{2}{153} \approx 0.0131$.

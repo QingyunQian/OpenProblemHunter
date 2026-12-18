@@ -1,7 +1,9 @@
-L 9 cycle sizes [6]
-L 10 cycle sizes [8]
-L 11 cycle sizes [8, 8]
-L 72 cycle sizes [48]
-L 73 cycle sizes [50]
-L 74 cycle sizes [50, 50]
+L 9 cycle sizes [6] nonreal fraction 1/9 decimal 0.1111111111111111
+L 10 cycle sizes [8] nonreal fraction 3/20 decimal 0.15
+L 11 cycle sizes [8, 8] nonreal fraction 3/11 decimal 0.2727272727272727
+L 30 cycle sizes [20] nonreal fraction 3/20 decimal 0.15
+L 32 cycle sizes [22, 22] nonreal fraction 5/16 decimal 0.3125
+L 72 cycle sizes [48] nonreal fraction 23/144 decimal 0.1597222222222222
+L 73 cycle sizes [50] nonreal fraction 12/73 decimal 0.1643835616438356
+L 74 cycle sizes [50, 50] nonreal fraction 12/37 decimal 0.32432432432432434
 67 exact open block products and graph decompositions passed

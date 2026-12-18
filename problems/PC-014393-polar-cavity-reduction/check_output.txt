@@ -2,3 +2,4 @@ squared frequency bracket 681769/524288 340885/262144
 squared frequency bracket 212279/65536 3396467/1048576
 squared frequency bracket 2862877/524288 5725757/1048576
 static screened inverse stiffness 10/23
+electronic-background static match 263/588 dynamic operator diff bound on |s|<=6: 2/153

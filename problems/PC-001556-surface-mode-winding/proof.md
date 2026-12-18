@@ -1,6 +1,10 @@
 # An outgoing local index and a solvable radiative transition
 
-Use time dependence $e^{-i\omega t}$. The useful local topology at fixed tangential momentum is a winding of the **matched outgoing subspaces**, with a separate test of their radiation components. The index protects a pole count, not confinement by itself. Bulk-only data at one momentum cannot in general decide confinement.
+**Claim (`partial result / illustrative example`):**
+1. The local Fredholm winding $\nu = (2\pi i)^{-1}\oint d\log\det D$ is the operator argument principle for the matched outgoing interface operator $F$: it counts outgoing poles **by construction** and involves no bulk topological invariant of the media (it therefore does not supply a bulk-derived topological invariant as requested for PC-1556).
+2. The worked dispersive example below uses **two identical homogeneous Lorentz media** where the mode is bound solely by the interface sheet $\chi_s$. It does **not** test an incomplete band gap of a three-dimensional photonic crystal, and its negative conclusion covers strictly this homogeneous-bulk construction rather than answering the general photonic-crystal question.
+
+Use time dependence $e^{-i\omega t}$. The useful local topology at fixed tangential momentum is a winding of the **matched outgoing subspaces**, with a separate test of their radiation components. The index protects a pole count, not confinement by itself. Bulk-only data at one momentum cannot in general decide confinement here.
 
 ## Conditions and test for vector Maxwell fields
 
@@ -53,4 +57,4 @@ $$
 \frac{3\sqrt{15}}{220}\delta^2+
 O(\gamma^2+\gamma\delta^2+\delta^4).}
 $$
-At $\delta=0$ absorption damps the confined order without opening radiation. At $\gamma=0$ and small nonzero $\delta$, $u_0/u_1=\delta/D_0+O(\delta^3)$, and the pole leaks. Both situations retain the same local winding and bulk material, showing precisely why the radiative projection is additional information. With no sheet at all the same homogeneous bulks have no decaying matched mode in this window. Thus no invariant of those bulks alone can supply a necessary and sufficient test here.
+At $\delta=0$ absorption damps the confined order without opening radiation. At $\gamma=0$ and small nonzero $\delta$, $u_0/u_1=\delta/D_0+O(\delta^3)$, and the pole leaks. Both situations retain the same local winding and identical homogeneous bulk Lorentz media, showing why the radiative projection gives additional local pole information in this sheet-bound setting. With no sheet at all the same homogeneous bulks have no decaying matched mode in this window. Because the construction uses two identical homogeneous Lorentz media rather than a three-dimensional photonic crystal with an incomplete band gap, this negative observation applies strictly to this homogeneous-bulk-plus-sheet model rather than settling the general 3D photonic-crystal case.

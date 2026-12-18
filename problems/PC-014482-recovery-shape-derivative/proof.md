@@ -1,6 +1,6 @@
 # What a recovery extremum actually tests
 
-**Answer.** Optimal decoding alone does not imply quantum extremality. A first-order dictionary must both calibrate the entropy response and cover the physical normal deformations. Here is an explicit test for such a dictionary, including the residual error when the test is approximate.
+**Claim (`partial result`):** This submission gives (i) a **conditional** negative answer to whether optimal recovery alone implies quantum extremality—assuming that the fixed low-energy spectator rails are counted as bulk-field entropy between $A$ and $X$ rather than fixed edge/area entanglement of the encoding—and (ii) a **conditional** first-order shape-derivative transfer criterion in which calibration $dI(R:E)[H] = c\,dQ[DH] + e(H)$ and dense range (coverage) of $D$ are **assumed hypotheses** rather than derived or verified on a concrete code (such as `arXiv:2606.22598`). Notice also that the accompanying script `check.py` checks only two elementary rational arithmetic identities (and computes no entropy, Schmidt spectrum, or quantum shape derivative), so it does not numerically illustrate the obstruction.
 
 ## Information lost in decoding
 
@@ -30,7 +30,9 @@ p'(0)=\int f(y)|\zeta(0,y)|^2\,dy>0 .
 $$
 For instance use a smooth positive normal density with that quantile at zero and a tangential density supported where $f=1$. The area of the graph has zero first variation at zero. The spectator contributes $(\log 3)p'(0)$ to the bulk entropy derivative. All other matter can be held fixed with zero derivative. This construction takes the continuum limit of the bin probabilities before the shape derivative. A product vacuum for the bins contributes no cut term. An additional common vacuum or geometric background cancels in the comparison.
 
-In fact two different packets with the same mass on either side at zero and different boundary densities are related by separate unitaries on the two bin sets at zero. Thus even the optimized problem **with all its decoder variations up to a reparametrization** is identical while the shape derivatives differ. At most one can be stationary for the same background contribution. The construction is kinematic, as is the specified encoding hypothesis. Enforcing a bulk equation that changes the area response to compensate the spectator would supply new data beyond decoding.
+In fact two different packets with the same mass on either side at zero and different boundary densities are related by separate unitaries on the two bin sets at zero. Thus even the optimized problem **with all its decoder variations up to a reparametrization** is identical while the shape derivatives differ. At most one can be stationary for the same background contribution.
+
+**Condition on bulk-entropy identification (scope caveat):** Notice that the extra spectator rails carry a **fixed** state $|\zeta\rangle$ that is not part of the logical (bulk) input $|i, j\rangle$ and is discarded by the decoder. Consequently, this obstruction holds **conditionally on identifying the cut-dependent entropy of those fixed spectator rails as part of the bulk field entropy between $A$ and $X$**; if instead any state-independent fixed rail entanglement is attributed to the fixed edge/area entanglement of the encoding map $V$ rather than bulk matter entropy, the spectator comparison does not force a bulk-extremality mismatch. More generally, enforcing a bulk equation tying area variation to the spectator state would supply additional dynamical structure beyond decoding.
 
 ## First-order transfer theorem
 
@@ -46,4 +48,8 @@ For a finite regulator, if $D$ has a right inverse of norm $C$, $\|e\|\le\eta$ a
 $$
 \|dQ\|\le C(\eta+\delta)/|c|.
 $$
-Apply the equality to a lift of each unit displacement. The product on the right must tend to zero to infer stationarity from this estimate as the regulator is removed. This explains why a pointwise small recovery error by itself is inadequate.
+Apply the equality to a lift of each unit displacement. The product on the right must tend to zero to infer stationarity from this estimate as the regulator is removed. This explains why a pointwise small recovery error by itself is inadequate. Both the calibration relation $dI(R:E) = c\,dQ\circ D + e$ and the coverage condition on $D$ are conditional hypotheses of this criterion; no concrete code is analyzed or checked here to establish when they hold.
+
+## Scope of finite checks (`check.py`)
+
+`check.py` verifies only two elementary rational arithmetic identities: (1) normalization of piecewise-linear densities on $[-1, 1]$ sharing an endpoint value $d \in \{1/8, 3/8\}$ with total weights $(1/4, 3/4)$, and (2) the algebraic right-inverse property of a $2\times 3$ lift matrix. It computes **no** von Neumann entropy, Schmidt spectrum, or quantum shape derivative and therefore does not numerically illustrate the entanglement or spectator obstruction.

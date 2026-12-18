@@ -1,6 +1,8 @@
 # A conservative two-branch gravitational reduction law
 
-I give an existence construction for the specified isolated two-packet problem. Conservation first means that the **total energy and momentum expectations are constant on every realization at every time**, not just on average over outcomes. I give a version preserving their entire joint distribution and explain a restriction on that stronger requirement. This is a phenomenological branch law. A universal state-independent translation-covariant localization channel is a stronger demand.
+**Claim (`partial / conditional phenomenological construction`):** This stochastic branch law is **nonlinear**, **depends on the prepared two-branch decomposition**, is **not a no-signalling completely positive dynamics**, and **uses gravity only to set the collapse rate $E_\Delta/\hbar$**—so it **avoids rather than resolves** the hypotheses of the diffusion no-go theorem in `arXiv:2209.09697`. In addition, the unequal-energy/momentum extension below defines $k(p)$ and $\alpha(p)$ as an explicit **bookkeeping prescription** canceling the energy and momentum totals by construction, rather than deriving them from a Hamiltonian interaction with identified physical degrees of freedom.
+
+I give a conditional existence construction for the specified isolated two-packet problem. Conservation first means that the **total energy and momentum expectations are constant on every realization at every time**, not just on average over outcomes. I give a version preserving their entire joint distribution and explain a restriction on that stronger requirement. This is a phenomenological branch law. A universal state-independent translation-covariant localization channel is a stronger demand.
 
 ## Intrinsic gravitational clock
 
@@ -36,17 +38,17 @@ $$
 $$
 Two disjoint connected lobes can be extracted from the initial wavefunction by restriction and normalization, requiring no external measurement. For each component of $P$ and for $H$ the cross matrix element vanishes by disjoint support and locality of derivatives, and the two diagonals agree by translation. These identities hold in the freely transported basis for **all** times by commutation, even when tails subsequently overlap. Hence the expectations are exactly constant for the entire diffusion, including the terminal instant. The same proof holds for every polynomial momentum moment. In particular there is no kinetic heating, friction or compensating kick hidden in the transient. Substituting any sample value of $p_t$ into the quadratic forms proves conservation directly, including every Itô correction. For visibly separated packets at completion take the spreading time long compared to $\hbar/E_\Delta$. The selected branch is exactly its freely propagated version.
 
-## Unequal branch energies and recoil
+## Unequal branch energies and recoil bookkeeping prescription
 
-One can allow arbitrary orthogonal smooth packets with different mean momenta or energies by including physical compensating modes in the isolated system. The following extension specifies their dynamics rather than assigning a formal negative energy to noise.
+For arbitrary orthogonal smooth packets with different mean momenta or energies, the following **bookkeeping prescription** adjusts an auxiliary recoil coordinate and internal oscillator mode so that the totals cancel identically by construction, without deriving those compensations from a Hamiltonian interaction with physical degrees of freedom.
 
-Include a recoil coordinate of mass $m_R$ with momentum $K$ and a harmonic internal mode of frequency $\omega$. Use the additive energy $H+K^2/(2m_R)+\hbar\omega(a^\dagger a+1/2)$ and momentum $P+K$. Let $E(p),P(p)$ be the body expectations on the normalized two-branch combination above, **including** cross terms. In the interaction picture use a fixed centered recoil packet boosted by $e^{ik(p)\cdot X_R/\hbar}$ and a coherent oscillator of real amplitude $\alpha(p)$, with
+Introduce an auxiliary recoil coordinate of mass $m_R$ with momentum $K$ and a harmonic mode of frequency $\omega$, with reference energy functional $H+K^2/(2m_R)+\hbar\omega(a^\dagger a+1/2)$ and momentum $P+K$. Let $E(p),P(p)$ be the body expectations on the normalized two-branch combination above, **including** cross terms. In the interaction picture apply to a fixed centered recoil packet and coherent oscillator the $p$-dependent boost $e^{ik(p)\cdot X_R/\hbar}$ and real displacement $\alpha(p)$ prescribed by
 $$
 k(p)=k_0+P(p_0)-P(p),\quad
 \alpha(p)^2=\alpha_0^2+
 \frac{E(p_0)-E(p)+(|k_0|^2-|k(p)|^2)/(2m_R)}{\hbar\omega}.
 $$
-Use the positive root and a finite initial excitation large enough to keep it positive on the compact unit interval. Apply the boost difference and coherent displacement difference at every weight increment, then return to the free picture. This defines joint stochastic evolution with autonomous internal compensation depending only on the current weight and conserved initial data. The recoil variance is fixed. Substitution cancels all changes in both totals identically. In particular the quadratic recoil energy, including its stochastic second variation, is paid by the internal mode. No drive or exchange with an external apparatus is required by the law. This extension is nonlinear and is not asserted to follow from a Hamiltonian interaction alone.
+Take the positive root with $\alpha_0^2$ large enough to keep $\alpha(p)^2 > 0$ on $[0, 1]$, and apply the boost and displacement updates at every weight increment. By substitution, $E(p) + \langle K^2/(2m_R)\rangle + \hbar\omega(\alpha(p)^2 + 1/2)$ and $P(p) + k(p)$ remain constant by construction along every sample path. This prescription is nonlinear, depends on the prepared branch weights $p_t$, and is **not** derived from a physical Hamiltonian coupling between the body and the auxiliary registers.
 
 ## Stronger meaning of conservation
 

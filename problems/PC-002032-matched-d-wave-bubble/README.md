@@ -4,9 +4,11 @@ Qingyun Qian · The Hong Kong University of Science and Technology (Guangzhou) �
 
 [PC-2032](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2032) · [Proof](proof.md) · [Numerical checks](check_output.txt) · [Selected command records](trace/commands.jsonl)
 
-A two-antinodal-patch pairing model admits a low-frequency pair-breaking to high-frequency pair-promoting magnetic switch. The exact intrinsic dressed-electron bubble is matched at a common normal temperature by a small level retuning. The transition temperatures split strictly at second order in exchange, with opposite signs about the reference transition.
+**Claim:** **Partial result** — in this two-antinodal-patch model, raising $T_c$ above $1$ at a matched normal dressed bubble comes entirely from switching the momentum-transfer structure $R = I \to \sigma_x$ (the known momentum-transfer sign effect), whereas shifting the magnetic frequency $\Omega$ upward at fixed $R = \sigma_x$ **lowers** the $T_c$ gain (e.g., at $g=0.04$: $T_c \approx 1.000144$ at $\Omega=0.05$ vs. $T_c \approx 1.000101$ at $\Omega=4$, while $R=I$ stays below $1$ at all tested $\Omega$). Whether shifting magnetic weight in frequency at fixed momentum structure can raise $T_c$ remains open.
 
-The model changes momentum selectivity as well as frequency. Both magnetic coupling and reduced pairing strength are held fixed. The result is analytic for sufficiently small exchange. A double-precision Lehmann calculation illustrates it independently. This is not a frequency-only claim for a fixed material.
+A two-antinodal-patch pairing model with independent $(R, \Omega)$ control switches from pair-breaking ($R = I$) to pair-promoting ($R = \sigma_x$) under exact normal dressed-bubble matching at a common temperature via level retuning. Both magnetic coupling and reduced pairing strength are held fixed; `check.py` varies $R$ and $\Omega$ independently across $g \in \{0.04, 0.02, 0.01\}$.
+
+Partial result on PC-2032: the transition-temperature rise is driven by the momentum-transfer sign switch $R = I \to \sigma_x$ rather than the upward frequency shift (which reduces the gain). The result is analytic for small exchange and illustrated by independent $(R, \Omega)$ double-precision Lehmann checks.
 
 ## Sources and relation to previous results
 
@@ -18,6 +20,6 @@ No earlier submission found for PC-2032. The distinction between favorable and u
 
 I checked the catalogue and searched the submission archive, including closed issues and comments. The command extract uses the local copy of the official founding index in q21 and the public contributions snapshot in s21.json. It omits transport, private data, repeated searches and unrelated work. OpenAI Codex assisted with literature review, mathematical development, checks and writing.
 
-Raising the d-wave transition by a magnetic spectral switch at exactly matched dressed bubble. Existence of the requested microscopic change in a d-wave model, preserving the defined intrinsic susceptibility at a common normal temperature. The argument is analytic. Run `python3 -O check.py` with Python 3.10 or later for the accompanying finite checks. These use the standard library and were repeated on a second CPU host. The outputs should match check_output.txt. There is no official checking program for this problem.
+Partial result: momentum-transfer sign switch at matched dressed bubble (frequency shift reduces gain; fixed-momentum frequency-shift mechanism remains open). Existence of a microscopic change switching $R = I \to \sigma_x$ while preserving the dressed bubble at a common normal temperature. The argument is analytic. Run `python3 -O check.py` with Python 3.10 or later for the accompanying independent $(R,\Omega)$ finite checks. These use the standard library and were repeated on a second CPU host. The outputs should match check_output.txt. There is no official checking program for this problem.
 
 Text and data are licensed under CC BY 4.0 and code under Apache-2.0.

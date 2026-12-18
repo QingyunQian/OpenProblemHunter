@@ -1,6 +1,6 @@
 # Two different weak spectral limits for the very same square shape
 
-**Answer.** Shape alone fails even on exact squares with a fixed unit cell and no added edge terms. In the construction below the nonreal mass of the limiting normalized counting measure is $1/12$ on sides $3m$ and $1/6$ on sides $3m+2$. Both sequences have extensive families of genuine scale-free eigenvectors. I also give a boundary determinant prescription for a shape when a sequence-independent limit does exist.
+**Answer.** Shape alone fails even on exact squares with a fixed unit cell and no added edge terms. In the construction below the nonreal mass of the limiting normalized counting measure is $1/6$ on sides $3m$ and $1/3$ on sides $3m+2$. Both sequences have extensive families of genuine scale-free eigenvectors. I also give a boundary determinant prescription for a shape when a sequence-independent limit does exist.
 
 ## A fixed Laurent symbol
 
@@ -50,7 +50,7 @@ e^{ik}+\tau e^{-ik}&\text{with probability }p/3,\\
 2\sqrt\tau\cos k&\text{otherwise}.
 \end{cases}
 $$
-Finally add $\cos(k_y)/5$ in every case. These laws follow by Riemann sums and the residue densities. The cycle ellipse is nonreal almost everywhere, yielding mass $p/12$ off the real axis. This proves different weak limits directly, without using weak convergence to pass through a discontinuous indicator. It gives a prescription for all fixed rectangular aspects in this model, including exactly when a particular sequence converges (eventually constant $p$). Replacing step three and the two-site projectors by step one and one-site projectors, with the matching changes of exponents in $A,B$, makes the cycle fraction one independently of side arithmetic. The same quantization then gives a shape-independent example.
+Finally add $\cos(k_y)/5$ in every case. These laws follow by Riemann sums and the residue densities. The cycle ellipse is nonreal almost everywhere, yielding mass $p/6$ off the real axis (i.e., $1/6$ for $L = 3m$ where $p = 1$, and $1/3$ for $L = 3m+2$ where $p = 2$, since half of the $8L$ eigenvalues per vertical mode are nonzero and a $p/3$ fraction of those lie on the directed cycles; at finite $L$, each even-length cycle of size $m$ contributes $m - 2$ nonreal roots lifted to $2(m - 2)$ nonreal eigenvalues out of $8L$, giving exact nonreal fractions $36/240 = 0.150$ at $L = 30$ and $80/256 = 0.3125$ at $L = 32$). This proves different weak limits directly, without using weak convergence to pass through a discontinuous indicator. It gives a prescription for all fixed rectangular aspects in this model, including exactly when a particular sequence converges (eventually constant $p$). Replacing step three and the two-site projectors by step one and one-site projectors, with the matching changes of exponents in $A,B$, makes the cycle fraction one independently of side arithmetic. The same quantization then gives a shape-independent example.
 
 ## A general boundary prescription when the shape limit exists
 

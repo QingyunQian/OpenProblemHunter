@@ -1,5 +1,9 @@
 # A composable residual criterion and coherent column decoding
 
+**Claim (`partial result`):**
+- **Settled here:** (1) the composable syndrome-memory half-diamond residual criterion across changing codes (§1); (2) a polynomial-time coherent decoded-channel recurrence at fixed width $b$ accommodating arbitrary within-column faults (§3); and (3) a positive threshold $p < 1/2, q < 1/2$ for the biased repetition family with transversal permutations/Toffoli under **ideal nondemolition check locations and noisy classical reports** (§2).
+- **Remains open (not proved here):** a genuine circuit-level fault-tolerance threshold for non-Clifford gadgets that includes faulty syndrome-extraction circuits, errors during check storage, and generic phase faults (since in §2, ideal nondemolition checks with classical report errors reduce the threshold condition to the classical repetition-code threshold).
+
 ## Interface test for changing codes
 
 For every code boundary choose orthogonal correctable representatives $E_s$ and encoding $V$. Write $J(|x\rangle|s\rangle)=E_s V|x\rangle$. Require $J$ isometric, equivalently $V^*E_s^*E_tV=\delta_{st}I$. Degenerate errors can first be grouped modulo stabilizers. A coherent superposition of the representatives, including high-weight ones, is allowed. Keep the syndrome register as quantum memory. Include any classical frame and persistent noise memory here. The allowed ideal states factor between the logical data (including reference) and that memory.
@@ -14,7 +18,9 @@ Apply each physical isometry to the accumulated difference, then the displayed t
 
 For evaluation expand each coherent fault path **within** a record. A syndrome projection kills off-block terms, while terms with the same record add as operators. The defect norm squared is the largest eigenvalue of the sum over orthogonal records of the corresponding defect Gram operators. In particular there is no justification for randomizing the terms in a propagated non-Clifford expansion. The next example evaluates the entire decoded process matrix, a stronger calculation than bounding the residual alone.
 
-## An explicit restricted circuit-level threshold
+## An explicit biased repetition threshold with ideal checks and noisy classical reports
+
+Notice carefully the scope of this model: check locations are ideal nondemolition projective instruments with only classical report flips (there are no faults during syndrome extraction, no data/check storage faults, and no generic phase faults), so the threshold $p < 1/2, q < 1/2$ reduces to the classical repetition-code threshold and does **not** establish a full circuit-level threshold with faulty syndrome extraction for non-Clifford gadgets.
 
 Use $b$ odd-length repetition blocks of length $n$, fixing $b$ for a gadget, with checks $Z_iZ_{i+1}$. The protected circuit family implements reversible logical permutations by transversal columns, including the non-Clifford Toffoli at $b=3$. Permit changes between bit and phase repetition at each interface by physical Hadamards, transporting the noise axes and check basis accordingly. Input basis removal, the column permutation and output basis change can be a single bounded-width physical location per column. The incoming orthogonal register can be cleaned by a first check round and conditional bit flips before the permutation.
 

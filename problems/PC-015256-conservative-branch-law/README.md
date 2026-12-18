@@ -4,9 +4,11 @@ Qingyun Qian · The Hong Kong University of Science and Technology (Guangzhou) �
 
 [PC-15256](https://openrsi.foundation/openrsi-physics/#commons/p/PC-15256) · [Proof](proof.md) · [Exact checks](check_output.txt) · [Selected command records](trace/commands.jsonl)
 
-A Gaussian gravitational clock and a bounded weight martingale give Born selection at hbar divided by the gravitational difference energy. For translated disjoint packets the Hamiltonian and momentum expectations stay constant at every instant without compensation. I give physical recoil and oscillator compensation for unequal branch values and a labeled version preserving the full joint spectral distribution.
+**Claim:** **Partial / conditional phenomenological construction** — the stochastic law is nonlinear, depends on the prepared branch decomposition, is not a no-signalling completely positive dynamics, and uses gravity only to set the rate $E_\Delta/\hbar$ (so it avoids rather than resolves the diffusion no-go theorem in `arXiv:2209.09697`). For unequal branch energies/momenta, $k(p)$ and $\alpha(p)$ are a **bookkeeping prescription** canceling the totals by construction rather than following from a Hamiltonian interaction.
 
-A phenomenological law for the specified two-branch preparation. It retains branch information and does not define a universal no-signalling localization channel. The rigid-body self-energy is the pair operator. The proof distinguishes trajectory-wise expectations from full spectral conservation, including the interference obstruction for an untagged cat.
+A Gaussian gravitational clock and a bounded weight martingale give Born selection at hbar divided by the gravitational difference energy. For translated disjoint packets the Hamiltonian and momentum expectations stay constant at every instant without compensation. For unequal branch values I give an explicit recoil and oscillator bookkeeping prescription canceling energy and momentum totals by construction, plus a labeled version preserving the full joint spectral distribution.
+
+A conditional phenomenological branch law for the specified two-branch preparation, not a universal no-signalling localization channel. The rigid-body self-energy is the pair operator. The proof distinguishes trajectory-wise expectations from full spectral conservation, including the interference obstruction for an untagged cat.
 
 ## Sources and relation to previous results
 
