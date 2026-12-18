@@ -1,0 +1,9 @@
+x -0.9 cap closed
+x -0.1 cap closed
+x 0 cap closed
+x 0.1 cap closed
+x 1 cap closed
+x 9 cap closed
+h 0.001 leading gradient ratio 0.044456985
+h 1e-06 leading gradient ratio 0.007905694
+h 1e-09 leading gradient ratio 0.001405853
