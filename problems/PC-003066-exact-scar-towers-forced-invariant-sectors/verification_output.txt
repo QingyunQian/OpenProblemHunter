@@ -1,0 +1,66 @@
+========================================================================
+CHECK 1: Spin-1 XY pi-bimagnon tower (Theorem 2 / Q1 irreducibility)
+========================================================================
+L=4, r=2: raw generator nullspace dim = 58
+  Sector Sz=-2: dim=10, dim(K^perp)=9, blocks=[9] [IRREDUCIBLE]
+  Sector Sz=+0: dim=19, dim(K^perp)=18, blocks=[18] [IRREDUCIBLE]
+  Sector Sz=+2: dim=10, dim(K^perp)=9, blocks=[9] [IRREDUCIBLE]
+L=6, r=2: raw generator nullspace dim = 86
+  Sector Sz=-4: dim=21, dim(K^perp)=20, blocks=[20] [IRREDUCIBLE]
+  Sector Sz=-2: dim=90, dim(K^perp)=89, blocks=[89] [IRREDUCIBLE]
+  Sector Sz=+0: dim=141, dim(K^perp)=140, blocks=[140] [IRREDUCIBLE]
+  Sector Sz=+2: dim=90, dim(K^perp)=89, blocks=[89] [IRREDUCIBLE]
+  Sector Sz=+4: dim=21, dim(K^perp)=20, blocks=[20] [IRREDUCIBLE]
+
+========================================================================
+CHECK 2: De Bruijn / covering-array tower, Local-Marginal Shadow Duality
+         (Theorem 1, Theorem 4, Theorem 5, Theorem 7)
+========================================================================
+L=6, Sz=0 (D=141, dim H_pm=20, dim H_pm^perp=121):
+  dim(V_2)=96, dim(G_2)=60
+  max |<perp|H|pm>|      = 1.109e-16  (exact decoupling)
+  max off-diag in H_pm   = 7.591e-16  (exact diagonal freezing)
+  distinct 1D irreps in H_pm = 20 / 20 (12 forced extra blocks!)
+  A_2 blocks on H_pm^perp    = [60, 30, 30, 1]
+  Shadow duality residual for forced extra 1D block  = 1.204e-15 (in shadow!)
+  Shadow duality residual for non-invariant 1D state = 5.000e-01 (outside shadow!)
+
+========================================================================
+CHECK 3: Single translation-invariant De Bruijn state |psi_{B_3}> (L=8, r=2)
+========================================================================
+L=8, Sz=0 (D=1107, dim H_pm=70): raw dim(G_2)=97
+  max |<perp|H|pm>|    = 1.950e-15
+  max off-diag in H_pm = 3.429e-15
+
+========================================================================
+CHECK 4: Exact r=3 U(1) Shiraishi-Mori irreducibility on H_pm^perp
+         (Theorem 2(b) across all Sz sectors & TI k=0 sector)
+========================================================================
+  Non-TI U(1), L=4: ALL sectors Sz in [-3, 3] IRREDUCIBLE on H_pm^perp!
+  Non-TI U(1), L=5: ALL sectors Sz in [-4, 4] IRREDUCIBLE on H_pm^perp!
+  Non-TI U(1), L=6: ALL sectors Sz in [-5, 5] IRREDUCIBLE on H_pm^perp!
+  TI (Sz=0, k=0), L=4: dim(H_pm^perp)=4, blocks=[4] [IRREDUCIBLE]
+  TI (Sz=0, k=0), L=5: dim(H_pm^perp)=11, blocks=[11] [IRREDUCIBLE]
+  TI (Sz=0, k=0), L=6: dim(H_pm^perp)=22, blocks=[22] [IRREDUCIBLE]
+  TI (Sz=0, k=0), L=7: dim(H_pm^perp)=57, blocks=[57] [IRREDUCIBLE]
+
+========================================================================
+CHECK 5: Same-sector dilute-defect vacuum forcing (Theorem 6)
+========================================================================
+  L=5, Sz=0, r=2: D=51, raw dim(G_2)=44, max vac leak=5.094e-16
+  L=6, Sz=0, r=2: D=141, raw dim(G_2)=52, max vac leak=6.480e-16
+  L=7, Sz=0, r=2: D=393, raw dim(G_2)=60, max vac leak=7.221e-16
+
+========================================================================
+CHECK 6: Embedded pure [[5,1,3]] QEC code & asymptotic bounds (Theorem 8 & 7)
+========================================================================
+  [[5,1,3]] in (C^3)^5, r=1: raw dim(G_1)=10, max_cross=3.858e-16, max_||H|phi0>-E|phi0>||=5.129e-16
+  Range-2 SM algebra on H_pm^perp (dim=211): blocks=[211] [IRREDUCIBLE]
+  Pure CSS symplectic bound: H_2(0.07)=0.365924 < 0.4; exact union bound < 1 verified for all even L in [32, 200]
+  L= 6, Sz=0: binom/T_L0 = 1.4184e-01, sqrt(8/3)*(2/3)^L = 1.4336e-01, ratio = 0.9894
+  L=12, Sz=0: binom/T_L0 = 1.2522e-02, sqrt(8/3)*(2/3)^L = 1.2586e-02, ratio = 0.9949
+  L=20, Sz=0: binom/T_L0 = 4.8958e-04, sqrt(8/3)*(2/3)^L = 4.9109e-04, ratio = 0.9969
+  L=30, Sz=0: binom/T_L0 = 8.4986e-06, sqrt(8/3)*(2/3)^L = 8.5162e-06, ratio = 0.9979
+  L=40, Sz=0: binom/T_L0 = 1.4746e-07, sqrt(8/3)*(2/3)^L = 1.4768e-07, ratio = 0.9984
+
+ALL VERIFICATION CHECKS PASSED SUCCESSFULLY!
