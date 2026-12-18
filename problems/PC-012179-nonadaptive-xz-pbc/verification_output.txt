@@ -1,0 +1,25 @@
+=== TEST 1: Exact Nonadaptive Pullback & Collapse to Commuting CSS ===
+  150 random non-commuting X/Z sequences (m=3,4; L=9,10): ALL collapsed to CSS, max TVD = 6.679e-17
+  50 random general non-commuting Pauli sequences (m=3, L=8): max TVD = 4.805e-15
+
+=== TEST 2: Purely-CNOT Diagonalization & Depth-5 Parallel Bell Teleportation ===
+  50 random CSS groups (m=4): purely-CNOT diagonalizer max operator error = 0.000e+00
+  Depth-5 parallel Bell-pair teleportation (10 qubits, D=2 layers) vs exact CSS: TVD = 8.327e-17
+
+=== TEST 3: Exact Coding-Theoretic Formula & Rebit Wigner Functions ===
+  40 random complete/incomplete CSS groups (m=4): coding formula vs Born rule max TVD = 2.220e-16
+  |H> rebit Wigner values: [ 0.60355339  0.25        0.25       -0.10355339], sum|W| = 1.2071067812 (expected 0.5+1/sqrt(2) = 1.2071067812)
+  K_3 graph-state projector min Wigner = -0.062500 (strictly negative -> non-CSS!), sum(W) = 1.000000
+  CSS projector min Wigner = 0.000000e+00 (>= 0), sum(W) = 1.000000
+
+=== TEST 4: Exact BPP Inclusion (Uniform Random Coins from Z_i, X_i) ===
+  r=1,2,3 coin-flip gadget Z_1,X_1,...,Z_r,X_r on |H>^r: max deviation from 2^(-r) = 2.776e-17
+
+=== TEST 5: Post-NA-CSS-PBC = PP (4-Column AND-Gate Gadget & Scale Sweep) ===
+  4-column AND-gate weight identity verified exhaustively over all 8 inputs: valid=1, invalid=3.
+  Matched-scale bound (1+theta)^2 / ((1+theta)^2 + (1-theta)^2) = 0.8535533906, cos^2(pi/8) = 0.8535533906
+  Delta = +2 (f = v1 AND v2): P(a0=0 | post) for j=0..4 = [np.float64(0.89999), np.float64(0.99128), np.float64(0.80701), np.float64(0.63933), np.float64(0.55867)], max+min = 1.54995
+  Delta = -2 (f = NOT(v1 AND v2)): P(a0=0 | post) for j=0..4 = [np.float64(0.10001), np.float64(0.00872), np.float64(0.19299), np.float64(0.36067), np.float64(0.44133)], max+min = 0.45005
+  Direct 9-qubit Hilbert-space Born check (R=1, j=1): formula=0.993796370559, Born=0.993796370559, diff=1.110e-16
+
+ALL 5 VERIFICATION SUITES PASSED TO MACHINE PRECISION!
