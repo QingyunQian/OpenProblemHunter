@@ -1,0 +1,3 @@
+length, stiffness, arrest slip, damage without rupture 20 2.5 0.06666666666666667 [0.03333333333333333, 0.10055555555555555]
+length, stiffness, arrest slip, damage without rupture 50 1.0 1.1 [0.55, 1.4025000000000003]
+length, stiffness, arrest slip, damage without rupture 100 0.5 2.2 [1.1, 2.8050000000000006]
