@@ -1,0 +1,1 @@
+recovery 2 -> 3 ((Fraction(999, 500), Fraction(1001, 500)), (Fraction(132494201, 100000000), Fraction(134174199, 100000000))) ((Fraction(187, 250), Fraction(94, 125)), (Fraction(13459407, 50000000), Fraction(14674363, 50000000)))
