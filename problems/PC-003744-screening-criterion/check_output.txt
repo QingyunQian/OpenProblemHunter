@@ -1,0 +1,4 @@
+0.01 0.0625 moat False leading oscillations False
+0.01 0.5 moat False leading oscillations True
+100.0 0.0625 moat True leading oscillations False
+100.0 0.5 moat True leading oscillations True
