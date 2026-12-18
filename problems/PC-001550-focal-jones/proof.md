@@ -1,11 +1,13 @@
-# Three-dimensional Jones synthesis with a focal power metric
+# Partial result: Three-dimensional focal Jones synthesis on finite resolved plane-wave ports
 
-Consider four resolved forward plane-wave ports in the same medium, wave vectors proportional to $(\pm s,0,c),(0,\pm s,c)$ where $0<s<1$ and $c=\sqrt{1-s^2}$. Use a transverse periodic cell accommodating these wave numbers or equal-power angular ports. All four have equal flux factors. Take the observation point at phase zero, dividing electric fields by the common normalization of a port. For each direction $n_j$ let $B_j$ be an orthonormal real two-frame perpendicular to it. The eight amplitudes $a$ have power $\|a\|^2$, and
+**Scope (Partial result).** Consider a finite set of four resolved forward plane-wave ports in the same medium, wave vectors proportional to $(\pm s,0,c),(0,\pm s,c)$ where $0<s<1$ and $c=\sqrt{1-s^2}$ (extensible to any finite resolved equal-normalization set with invertible $G$). Use a transverse periodic cell accommodating these wave numbers or equal-power angular ports. All four have equal flux factors. Take the observation point $r = 0$ at phase zero, dividing electric fields by the common normalization of a port. For each direction $n_j$ let $B_j$ be an orthonormal real two-frame perpendicular to it. The eight amplitudes $a$ have power $\|a\|^2$, and
 $$
  E(r)=\sum_j B_j a_j e^{ik n_j\cdot r},\qquad
  E(0)=Fa,\quad F=[B_1\ B_2\ B_3\ B_4].
 $$
-Magnetic fields follow by crossing each electric mode with its unit direction and dividing by impedance. This solves the homogeneous Maxwell equations on both sides for **every** input and output. Devices act between these ports, allowing coherent mixing and unused loss ports.
+Magnetic fields follow by crossing each electric mode with its unit direction and dividing by impedance. This solves the homogeneous Maxwell equations on both sides for **every** input and output.
+
+**Open parts & assumptions:** The criterion below characterizes only the $3 \times 3$ **focal compression $J$** ($E'(0) = J E(0)$) at the single observation point $r=0$—not the device's full multi-port input-output matrix on the modes—and synthesis uses **ideal universal linear-optical networks** (mode sorters, lossless two-mode couplers/phases, and dump ports). No continuous-aperture class, concrete physical polarizing element, or numerical/experimental field demonstration is provided here; these parts of `PC-1550` remain open.
 
 ## Sharp reachability
 

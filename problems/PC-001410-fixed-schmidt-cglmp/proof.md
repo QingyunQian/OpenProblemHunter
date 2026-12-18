@@ -1,23 +1,20 @@
-# A finite root formula for the optimal CGLMP value on a prescribed Schmidt spectrum
+# Partial result for PC-1410: Uniform two-sided CGLMP bounds and generic algebraic characterizations
 
 Qingyun Qian · PC-1410
 
-## Results and conventions
+## Results and scope (Partial result)
 
-Let $d\ge3$, let $x_i=\kappa_i^2$ in nonincreasing order (simultaneous Schmidt permutations are free), and let $\eta=1-x_1$. The following gives the value for **every** spectrum, including all boundary faces. There are three useful forms of the answer.
+Let $d\ge3$, let $x_i=\kappa_i^2$ in nonincreasing order (simultaneous Schmidt permutations are free), and let $\eta=1-x_1$. This submission establishes a **partial result** for `PC-1410` (determining a concrete, evaluable exact formula for $I_{\max}$ as an explicit function of the Schmidt coefficients remains open):
 
-1. A finite real-root formula in the Schmidt coefficients. Only one univariate candidate polynomial and one explicit Hermitian matrix are needed. Its size can be enormous.
-2. A convergent series with certified error $O(d^2 4^{-j})$ after level $j$, without root separation.
-3. Simple scale bounds, with $h(x,y)=\sqrt{x^2+6xy+y^2}-x-y$,
-
+1. **Main evaluated bounds (§3 — Dimension-uniform two-sided estimates):** With $h(x,y)=\sqrt{x^2+6xy+y^2}-x-y$, we prove explicit two-sided bounds on $I_{\max} - 2$:
 $$
 (\sqrt2-1)\eta
 \le \frac{d}{d-1}\sum_{i=1}^{\lfloor d/2\rfloor} h(x_{2i-1},x_{2i})
 \le I_{\max}-2
 \le \min\{2,(2+16d/(d-1))\eta\}.
 $$
-
-In particular the optimal violation over the classical bound goes to zero linearly in discarded Schmidt mass, uniformly even if dimension changes. The bounds do not replace the exact value formula below.
+In particular the optimal violation over the classical bound goes to zero linearly in the discarded Schmidt mass $\eta$, uniformly even as $d \to \infty$.
+2. **Generic algorithmic / algebraic characterizations (§§1–2):** Section 1 gives a convergent Toeplitz Fourier enclosure $L_m \le I_{\max} \le L_m + D_m$ with certified error $O(d^2 4^{-j})$ ($m=2^j$), and Section 2 gives a real-root selector $Q(z)$ of degree up to $5^{8d^2}$. **Scope limitation:** Neither the Toeplitz construction in §1 nor the coercive gradient-quotient polynomial $Q$ in §2 uses the specific structure of CGLMP or the Schmidt spectrum (the same recipe applies to maximizing any real polynomial over a product of unitary groups), and neither $Q$ nor $L_m$ is evaluated here for any concrete case (such as the known $d=3$ maximally entangled optimum $\approx 2.8729$). Thus §§1–2 act as an in-principle algorithmic/algebraic characterization rather than an explicit formula in the Schmidt coefficients.
 
 Use four complex $d\times d$ matrices $U_s$ whose columns are basis vectors. For each setting pair use the polynomial probabilities
 $|\sum_j\kappa_j\overline{U_{A,j a}U_{B,j b}}|^2$.

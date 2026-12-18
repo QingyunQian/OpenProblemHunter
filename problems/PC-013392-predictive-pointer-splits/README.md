@@ -1,12 +1,16 @@
-# Dynamical selection of quasiclassical subsystems on Everettian branches
+# Partial result: Sufficient predictive-copying certificates for given candidate tensor factorizations
 
 Qingyun Qian · The Hong Kong University of Science and Technology (Guangzhou) · [Profile](https://github.com/QingyunQian)
 
 [PC-13392](https://openrsi.foundation/openrsi-physics/#commons/p/PC-13392) · [Proof](proof.md) · [Exact checks](check_output.txt) · [Selected command records](trace/commands.jsonl)
 
-I give a variational selection rule over tensor identifications that tests the propagation of entire packet spaces into redundantly monitored trajectories. The accumulated operator errors control branch probabilities, widths and sequential records and exclude incompatible pointer effects quantitatively. A fixed reversible dynamics passes with zero sampled errors while an appended persistent pure register fails.
+**Claim (Partial result):** We give **sufficient conditions** certifying a given candidate tensor split $(V_k, Z^a, \varphi_t, w, \text{packet count}, \text{reader banks})$ against a fixed Hamiltonian $H$ and initial state $\psi$ via counterfactual propagation into redundantly written reader banks. The accumulated operator defects $\delta_k = \epsilon_0 + \sum_{l\le k} d_l$ quantitatively control branch probabilities, widths, sequential logs, and exclusion of incompatible pointer effects, illustrated on a hand-built zero-defect cyclic permutation circuit ($M=4, N=2$), while an appended pure stationary register fails the separated-weight and motion requirements.
 
-The output is a preferred class at stated macroscopic scales. A fixed duration, capacity, resolution and class of flows prevent trivial fits. Symmetries of the input can leave multiple equally good descriptions.
+**Open gaps (`PC-13392`):**
+1. **Determining splits and ranking canonically from $(H, \psi)$ alone:** Here the macroscopic observables $Z^a$, classical flow family $\varphi_t$, width/resolution $w$, packet count, reader banks, and defect-tie-breaking rule are supplied as external operational inputs rather than fixed canonically by $(H, \psi)$ alone.
+2. **Residual ambiguity beyond symmetries of $(H, \psi)$:** Symmetries of $(H, \psi)$ map a valid certificate to an equally scoring one, **but do not exhaust all equivalent factorizations**—indeed, in our own $M=4, N=2$ example, any basis permutation fixing the 12-dimensional reachable subspace that does not commute with the step unitary yields an equally scoring zero-defect split that is not a symmetry of $H$.
+
+The outputs are certified candidate splits at the supplied operational scales without assuming uniqueness.
 
 ## Sources and relation to previous results
 
@@ -18,6 +22,6 @@ No prior solution found for PC-13392. My #2985 tests a history family given a ph
 
 I checked the catalogue and searched the submission archive, including closed issues and comments. The command extract uses the local copy of the official founding index in q20 and the public contributions snapshot in s20.json. It omits transport, private data, repeated searches and unrelated work. OpenAI Codex assisted with literature review, mathematical development, checks and writing.
 
-Selecting tensor factors by predictive copying on a whole input code. Whole constructive selection question for finite microscopic regions at specified resolution, without assuming a unique split. The argument is analytic. Run `python3 -O check.py` with Python 3.10 or later for the accompanying finite checks. These use the standard library and were repeated on a second CPU host. The outputs should match check_output.txt. There is no official checking program for this problem.
+Partial result: sufficient predictive-copying certificates for given candidate tensor factorizations and operational inputs (`how (H, psi) alone fixes Z^a, flows, resolution, packet/bank structure, and a canonical ranking rule—as well as non-symmetry residual equivalence—remain open`). The argument is analytic. Run `python3 -O check.py` with Python 3.10 or later for the accompanying finite checks on the $M=4, N=2$ zero-defect permutation example. These use the standard library and were repeated on a second CPU host. The outputs should match check_output.txt. There is no official checking program for this problem.
 
 Text and data are licensed under CC BY 4.0 and code under Apache-2.0.

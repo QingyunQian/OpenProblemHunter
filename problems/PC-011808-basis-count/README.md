@@ -1,10 +1,12 @@
-# PC-11808 · Minimum number of bases in a weighted projective 2-design
+# PC-11808 · Partial result: Rigidity at $d+2$ weighted projective 2-design bases and a finite decidability encoding
 
 Qingyun Qian · The Hong Kong University of Science and Technology (Guangzhou) · [QingyunQian](https://github.com/QingyunQian)
 
-[Full proof](proof.md) · [Research log](log.md) · [Selected timed events](trace/README.md)
+[Partial-result proof](proof.md) · [Research log](log.md) · [Selected timed events](trace/README.md)
 
-Equation (1) is an integer-valued function of dimension given by finite coefficient sums, with an explicit height bound that separates exact existence from a positive moment defect. Section 4 proves a separate rigidity result for a minimum one above the mutually unbiased bound, including exclusion of three nonsaturated weights. No new numerical minimum for a specific large composite dimension is claimed.
+**Main new result (§4 — Rigidity at $d+2$ bases):** For every $d \ge 3$, any minimal weighted projective 2-design using $d + 2$ orthonormal bases must have **at least four** basis weights strictly below the universal cap $1/(d+1)$ (equivalently, at most $d - 2$ bases can attain the maximum weight $1/(d+1)$). In particular, deficits of size $r = 1, 2, 3$ are ruled out via a transition-matrix identity $R_{ij} R_{jl} = -(\delta_j/w_j) R_{il}$ and diagonal-algebra commutativity inside each basis.
+
+**Decidability / finite encoding remark (§§1–3):** Equation (1) gives a finite integer-coefficient real-algebraic encoding of $m_{\min}(d)$ over $[d+1, 2p]$ with no feasibility oracle or continuous minimization tolerance. **Scope limitation:** Because Equation (1) encodes the real-algebraic feasibility question already posed by the problem via prohibitive coefficient sums ($R=13^n$, determinant height $H$, moment power $K$), it cannot be evaluated directly and yields no concrete value of $m_{\min}(d)$ for any dimension where neither $d$ nor $d+1$ is a prime power (for example $d = 6$). Determining $m_{\min}(d)$ explicitly in general remains open.
 
 ## Reproduction
 

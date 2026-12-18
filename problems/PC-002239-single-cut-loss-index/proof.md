@@ -1,6 +1,6 @@
-# Which loss counters measure a protected integer?
+# Partial result: A single-cut loss counter and converse calibration for a chiral dissipative class
 
-Loss displacement as a winding probe, including in disordered chiral systems, is known. I give a single-cut version with no spatial average or disorder distribution and classify the linear crossing counters that can be protected throughout the class.
+**Scope (Partial result).** Loss displacement as a winding probe, including in disordered chiral systems, was established via site-averaged launch formulas in **Rakovszky, Asbóth, and Alberti (`arXiv:1611.09670`, Eqs. (10)–(12))**. Because summing displacements over a broad launch window equals summing crossing counts over cuts, our theorem below provides a **per-cut, no-spatial-average, no-disorder-average refinement** of their site-averaged displacement winding formula—paralleling the unitary **GNVW flow index (`arXiv:0910.3675`)**—together with a converse calibration theorem classifying all locally invariant bounded linear crossing counters. **Open gap:** This analysis covers one fixed chiral input/drain block structure with uniform drain loss and linear counters supported on crossings; general conditions and obstructions across arbitrary non-Hermitian invariants (`PC-2239`) remain **open**.
 
 ## Model and statement
 
@@ -9,7 +9,7 @@ $$
  H=\begin{pmatrix}0&A^\dagger\\ A&-i\gamma I\end{pmatrix},
  \qquad A=US,\qquad S=(A^\dagger A)^{1/2}.
 $$
-Allow any bounded finite-range invertible operator $A$ with $\|A^{-1}\|^{-1}>\gamma/2$. Keep the displayed block structure in the perturbation class. There is a line gap at zero real part. Indeed changing drain coordinates by $U$ yields scalar fibers with eigenvalues $-i\gamma/2\pm\sqrt{s^2-\gamma^2/4}$. After shifting by $i\gamma/2$ one can continuously remove the imaginary diagonal through this line gap to the chiral Hermitian representative with off-diagonal polar part $U$. This defines the symmetry-constrained gap invariant used here. The gap alone outside this class is insufficient.
+Allow any bounded finite-range invertible operator $A$ with $\|A^{-1}\|^{-1}>\gamma/2$. Keep the displayed block structure in the perturbation class. There is a line gap at zero real part: changing drain coordinates by $U$ yields scalar fibers with eigenvalues $-i\gamma/2\pm\sqrt{s^2-\gamma^2/4}$, and shifting by $i\gamma/2$ continuously connects $H$ through this line gap to the chiral Hermitian representative with off-diagonal polar part $U$. This defines the symmetry-constrained gap invariant used here (whether analogous protected counters arise outside this block class or without this margin is left open).
 
 Use a cut projection $P$ onto the right half-line on either copy. For each input mode $j$ do a separate preparation, and let $W_{ij}$ be the total probability of loss at drain $i$. Write $p_i=P_{ii}$. Then
 $$

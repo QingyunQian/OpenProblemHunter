@@ -1,10 +1,10 @@
-# The minimum weighted basis count by a finite coefficient sum
+# Partial result for PC-11808: Rigidity at $d+2$ bases and a finite real-algebraic decidability remark
 
 Qingyun Qian · PC-11808
 
-I give an arithmetic formula as a function of $d$. It works also without either prime-power restriction. It is very large even for small $d$. It contains no continuous minimization, unspecified separation constants, or calls to a real feasibility oracle. Separately, for $d\ge3$ I show that a minimal design of size $d+2$ must have **at least four** weights strictly below the universal cap. I give a transition-matrix identity and a proof ruling out exactly three, using commutativity inside each basis.
+**Claim (Partial result):** The main new mathematical contribution here is the structural **rigidity theorem at $d + 2$ bases** (§4): for every $d \ge 3$, any minimal weighted projective 2-design of size $d+2$ must have **at least four** basis weights strictly below the universal cap $1/(d+1)$ (at most $d-2$ bases carry maximum weight), proved via a transition-matrix identity and commutativity inside each basis. Separately, §§1–3 record Equation (1) as a **decidability / real-algebraic encoding remark**: it translates the real-algebraic feasibility question already posed by `PC-11808` into finite rational coefficient sums with explicit height bounds ($B, R, H, K$). Because the coefficient powers are prohibitive and Equation (1) cannot be evaluated to produce explicit values of $m_{\min}(d)$ when neither $d$ nor $d+1$ is a prime power (such as $d = 6$), determining $m_{\min}(d)$ in general remains open.
 
-## 1. The integer function
+## 1. Finite decidability remark (Equation (1))
 
 Let $p$ be the first odd prime at least $d$. For each $m=d+1,\ldots,2p$ form the following polynomial with integer coefficients in $n=m(2d^2+1)$ real variables. Use one real $s_i$ and the real and imaginary entries of one square $d$ by $d$ matrix $U_i$ per index $i$. For column $u_{ij}$ let $P_{ij}=u_{ij}u_{ij}^*$. Denote swap by $S$. Use squared Frobenius norms.
 
