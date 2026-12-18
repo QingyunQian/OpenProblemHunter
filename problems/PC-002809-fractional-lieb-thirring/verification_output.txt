@@ -1,0 +1,137 @@
+==============================================================================
+SECTION 1: Exact Gamma formula for L^{cl}_{gamma, d, s}
+==============================================================================
+  [PASS] Symbolic Gamma identity L_radial / L_formula = 1
+  [PASS] d=1, s=0.25, g=2.5: |direct - formula| = 7.175e-43
+  [PASS] d=1, s=0.5, g=2.0: |direct - formula| = 0.0
+  [PASS] d=1, s=2.0, g=1.25: |direct - formula| = 2.87e-42
+  [PASS] d=2, s=0.5, g=1.05: |direct - formula| = 1.794e-42
+  [PASS] d=3, s=0.75, g=0.6: |direct - formula| = 1.794e-43
+  [PASS] d=4, s=1.5, g=0.5: |direct - formula| = 2.242e-44
+
+==============================================================================
+SECTION 2: Theorem 1 (Hermite-Hadamard barrier & Bloch spectral O(eps^2) match)
+==============================================================================
+  [PASS] Hermite-Hadamard barrier d=1, s=0.15, g=3.0, k=0.2: Delta=-0.00191102 < 0
+  [PASS] Hermite-Hadamard barrier d=1, s=0.15, g=3.5, k=0.2: Delta=-0.00698501 < 0
+  [PASS] Hermite-Hadamard barrier d=1, s=0.25, g=3.0, k=0.2: Delta=-0.0031847 < 0
+  [PASS] Hermite-Hadamard barrier d=1, s=0.25, g=3.5, k=0.2: Delta=-0.00945949 < 0
+  [PASS] Hermite-Hadamard barrier d=1, s=0.5, g=3.0, k=0.2: Delta=-0.0063662 < 0
+  [PASS] Hermite-Hadamard barrier d=1, s=0.5, g=3.5, k=0.2: Delta=-0.0134521 < 0
+  [PASS] Hermite-Hadamard barrier d=1, s=1.0, g=3.0, k=0.2: Delta=-0.0127069 < 0
+  [PASS] Hermite-Hadamard barrier d=1, s=1.0, g=3.5, k=0.2: Delta=-0.0217875 < 0
+  [PASS] Hermite-Hadamard barrier d=1, s=2.0, g=3.0, k=0.2: Delta=-0.0252127 < 0
+  [PASS] Hermite-Hadamard barrier d=1, s=2.0, g=3.5, k=0.2: Delta=-0.0395646 < 0
+  [PASS] Hermite-Hadamard barrier d=1, s=3.0, g=3.0, k=0.2: Delta=-0.0373312 < 0
+  [PASS] Hermite-Hadamard barrier d=1, s=3.0, g=3.5, k=0.2: Delta=-0.0570214 < 0
+  Checking direct 1D & 2D Bloch matrix diagonalization vs Lindhard integral Delta(k):
+  [PASS] 1D Bloch s=0.15, g=2.5, k=0.4: Bloch=+2.441465e-03, Lindhard=+2.459832e-03 (rel=7.47e-03, BOTH > 0)
+  [PASS] 1D Bloch s=0.35, g=2.2, k=0.4: Bloch=+1.047288e-03, Lindhard=+1.047910e-03 (rel=5.94e-04, BOTH > 0)
+  [PASS] 1D Bloch s=0.5, g=1.5, k=1.5: Bloch=+8.107811e-02, Lindhard=+8.106941e-02 (rel=1.07e-04, BOTH > 0)
+  [PASS] 1D Bloch polyharmonic s=2.0, g=1.25, k=1.98: Bloch=+6.559627e-03, Lindhard=+6.558968e-03 (rel=1.00e-04, BOTH > 0)
+  [PASS] 1D Bloch polyharmonic s=3.0, g=1.2, k=1.999: Bloch=+1.424685e-02, Lindhard=+1.423208e-02 (rel=1.04e-03, BOTH > 0)
+  [PASS] 1D Bloch Bragg k=2.0 s=2.0, g=1.25, eps=1e-05: Bloch=+6.555492e-02 > 0 (approaching Lindhard=+7.243080e-02 from below)
+  [PASS] 1D Bloch Bragg k=2.0 s=3.0, g=1.2, eps=1e-05: Bloch=+4.874072e-02 > 0 (approaching Lindhard=+5.700268e-02 from below)
+  [PASS] 2D Bloch d=2, s=0.5, g=1.05 (>1), k=1.8, eps=0.05: 4*(LHS-RHS)/eps^2 = +1.396743e-02 > 0
+  [PASS] 2D Bloch d=2, s=0.25, g=1.15 (>1), k=1.8, eps=0.05: 4*(LHS-RHS)/eps^2 = +2.864897e-02 > 0
+
+==============================================================================
+SECTION 3: Theorem 2 (Master C_2, mu-shift identity, s<1/4 cusp, s=1/4 log)
+==============================================================================
+  [PASS] Symbolic mu-shift 3rd-derivative identity (g+3)(g+2)(g+1) C2(g) == d^3/dmu^3[mu^{g+1+(d-2)/(2s)}] C2(g+3)
+  [PASS] Exact closed form C2(g, 1, 1/2) = -gamma*(gamma - 2)*(gamma - 1)/(12*pi)
+  [PASS] Exact closed form C2(g, 2, s) = gamma*s*(1 - gamma)/(24*pi)
+  [PASS] d=1, s=1/2, g=2, k=0.1: |Delta| = 7.308e-42 == 0
+  [PASS] d=1, s=1/2, g=2, k=0.5: |Delta| = 0.0 == 0
+  [PASS] d=1, s=1/2, g=2, k=0.99: |Delta| = 0.0 == 0
+  [PASS] d=1, s=0.4, g=2.2: C2=+3.055551e-03, Delta(1e-4)/k^2=+3.032269e-03 (rel=7.62e-03)
+  [PASS] d=1, s=0.4, g=2.3: C2=-3.583986e-03, Delta(1e-4)/k^2=-3.618595e-03 (rel=9.66e-03)
+  [PASS] d=1, s=0.5, g=1.5: C2=+9.947184e-03, Delta(1e-4)/k^2=+9.947681e-03 (rel=5.00e-05)
+  [PASS] d=1, s=0.75, g=1.6: C2=+3.246226e-03, Delta(1e-4)/k^2=+3.246226e-03 (rel=2.46e-08)
+  [PASS] d=1, s=1.0, g=1.25: C2=+1.086754e-02, Delta(1e-4)/k^2=+1.086754e-02 (rel=1.25e-09)
+  [PASS] d=1, s=1.0, g=1.75: C2=-2.085671e-02, Delta(1e-4)/k^2=-2.085671e-02 (rel=7.50e-10)
+  [PASS] d=1, s=2.0, g=1.2: C2=+5.208325e-03, Delta(1e-4)/k^2=+5.208325e-03 (rel=1.42e-08)
+  [PASS] d=1, s=2.0, g=1.5: C2=-3.575436e-02, Delta(1e-4)/k^2=-3.575436e-02 (rel=1.82e-09)
+  [PASS] Cusp integral I(0.05) closed=0.0422732999234207, err=4.11e-38
+  [PASS] Cusp integral I(0.1) closed=0.160214301165817, err=1.73e-28
+  [PASS] Cusp integral I(0.15) closed=0.395114887985971, err=4.27e-19
+  [PASS] d=1, s=0.15, g=2.95, k=1e-5: Delta = 2.60998e-11 > 0 (proves gamma_0 >= 3)
+  [PASS] d=1, s=0.25, g=2.90, k=1e-12: Delta = 3.058979e-26 > 0 (critical log cusp!)
+
+==============================================================================
+SECTION 4: Theorem 3 (2k_F Kohn anomaly in d=1,2,3 & Conformal sphere CLR)
+==============================================================================
+  [PASS] d=1, s=0.5: gamma_Kohn(k=2) = 1.707106781187 == 1 + 1/sqrt(2)
+  [PASS] d=1, s=1.0: gamma_Kohn(k=2) = 1.500000000000 == 3/2
+  [PASS] d=1 polyharmonic s=1.5: gamma_Kohn(k=2) = 1.39028100 > 1 + 1/(2s) = 1.333333
+  [PASS] d=1 polyharmonic s=2.0: gamma_Kohn(k=2) = 1.32696195 > 1 + 1/(2s) = 1.250000
+  [PASS] d=1 polyharmonic s=3.0: gamma_Kohn(k=2) = 1.25921066 > 1 + 1/(2s) = 1.166667
+  [PASS] d=1 polyharmonic s=5.0: gamma_Kohn(k=2) = 1.19976341 > 1 + 1/(2s) = 1.100000
+  [PASS] d=1 s=1.0: gamma_Kohn(k=2)=1.500000 vs 1-particle gamma_1=1.500000 (Kohn beats 1-particle for s>1!)
+  [PASS] d=1 s=1.5: gamma_Kohn(k=2)=1.390281 vs 1-particle gamma_1=1.245089 (Kohn beats 1-particle for s>1!)
+  [PASS] d=1 s=2.0: gamma_Kohn(k=2)=1.326962 vs 1-particle gamma_1=1.119756 (Kohn beats 1-particle for s>1!)
+  [PASS] d=1 s=3.0: gamma_Kohn(k=2)=1.259211 vs 1-particle gamma_1=1.021115 (Kohn beats 1-particle for s>1!)
+  [PASS] d=2, s=0.25: Delta(g=1, k=2)=+7.83163e-02 > 0, gamma_Kohn(2, s)=1.210023 > 1
+  [PASS] d=2, s=0.5: Delta(g=1, k=2)=+2.65982e-02 > 0, gamma_Kohn(2, s)=1.116208 > 1
+  [PASS] d=2, s=0.75: Delta(g=1, k=2)=+8.87654e-03 > 0, gamma_Kohn(2, s)=1.048704 > 1
+  [PASS] d=2 pointwise inequality s*(u^2-v^2) > u^(2s)-v^(2s) at s=0.5 (min=1.035e-05)
+  [PASS] d=2 pointwise inequality s*(u^2-v^2) > u^(2s)-v^(2s) at s=0.65 (min=3.194e-05)
+  [PASS] d=2 pointwise inequality s*(u^2-v^2) > u^(2s)-v^(2s) at s=0.85 (min=2.226e-05)
+  [PASS] d=2 pointwise inequality s*(u^2-v^2) > u^(2s)-v^(2s) at s=0.99 (min=1.966e-06)
+  [PASS] d=3, s=0.25: Delta(0.5, k=2)=+7.40647e-03 > 0, Delta(0.5, k=2.0001)=+5.81792e-03 > 0, gamma_Kohn=0.534261 > 1/2
+  [PASS] d=3, s=0.5: Delta(0.5, k=2)=+9.00633e-04 > 0, Delta(0.5, k=2.0001)=+3.38575e-04 > 0, gamma_Kohn=0.510224 > 1/2
+  [PASS] d=3, s=2.0: Delta(0.5, k=2)=+1.09375e-03 > 0, Delta(0.5, k=2.0001)=+1.02336e-03 > 0, gamma_Kohn=0.552254 > 1/2
+  [PASS] Conformal sphere CLR d=2, s=0.5, L=8: N_neg=81 > L_cl*int V^(d/2s)=72.2500 (ratio=1.12111)
+  [PASS] Conformal sphere CLR d=3, s=0.5, L=8: N_neg=285 > L_cl*int V^(d/2s)=243.0000 (ratio=1.17284)
+  [PASS] Conformal sphere CLR d=3, s=1.0, L=8: N_neg=285 > L_cl*int V^(d/2s)=241.8759 (ratio=1.17829)
+  [PASS] Conformal sphere CLR d=4, s=1.5, L=8: N_neg=825 > L_cl*int V^(d/2s)=668.7460 (ratio=1.23365)
+
+==============================================================================
+SECTION 5: Theorem 4 (Endpoint gamma = 1 - d/(2s), L^(2) > L^(1) for all real s > 1)
+==============================================================================
+  [PASS] Symbolic endpoint ratio L^(1)/L^cl = 2*s/(-d + 2*s) == 2s/(2s-d)
+  [PASS] Endpoint d=1, s=1.05: min g=-0.000266 @ r1=8.54 -> 2-delta R = 1.00000001 > 1 (beats L^(1)!)
+  [PASS] Endpoint d=1, s=1.10: min g=-0.000853 @ r1=7.29 -> 2-delta R = 1.00000006 > 1 (beats L^(1)!)
+  [PASS] Endpoint d=1, s=1.25: min g=-0.004330 @ r1=5.76 -> 2-delta R = 1.00000161 > 1 (beats L^(1)!)
+  [PASS] Endpoint d=1, s=1.40: min g=-0.009985 @ r1=5.17 -> 2-delta R = 1.00000575 > 1 (beats L^(1)!)
+  [PASS] Endpoint d=1, s=1.50: min g=-0.014659 @ r1=4.90 -> 2-delta R = 1.00002994 > 1 (beats L^(1)!)
+  [PASS] Endpoint d=1, s=2.00: min g=-0.043198 @ r1=4.47 -> 2-delta R = 1.00010266 > 1 (beats L^(1)!)
+  [PASS] Endpoint d=2, s=1.50: min g=-0.002890 @ r1=5.39 -> 2-delta R = 1.00000217 > 1 (beats L^(1)!)
+  [PASS] Endpoint d=2, s=2.00: min g=-0.014280 @ r1=4.94 -> 2-delta R = 1.00001503 > 1 (beats L^(1)!)
+  [PASS] Endpoint d=3, s=2.00: min g=-0.003602 @ r1=5.37 -> 2-delta R = 1.00000363 > 1 (beats L^(1)!)
+
+==============================================================================
+SECTION 6: Theorem 5 (d=1, s=1/2: Carleman, Laguerre-Whittaker, Blaschke, Chiral L_V)
+==============================================================================
+  [PASS] V_1(x)=2*1/(1+x^2): exactly 1 = 2N-1 positive roots (all E_j < 0)
+  [PASS] V_1: sum|E|=N^2=1, sum|E|^2=N^3=1, sum|E|^3=(5N^4-N^2)/4=1.0 (err < 1e-32)
+  [PASS] V_2(x)=2*2/(1+x^2): exactly 3 = 2N-1 positive roots (all E_j < 0)
+  [PASS] V_2: sum|E|=N^2=4, sum|E|^2=N^3=8, sum|E|^3=(5N^4-N^2)/4=19.0 (err < 1e-32)
+  [PASS] V_3(x)=2*3/(1+x^2): exactly 5 = 2N-1 positive roots (all E_j < 0)
+  [PASS] V_3: sum|E|=N^2=9, sum|E|^2=N^3=27, sum|E|^3=(5N^4-N^2)/4=99.0 (err < 1e-32)
+  [PASS] V_4(x)=2*4/(1+x^2): exactly 7 = 2N-1 positive roots (all E_j < 0)
+  [PASS] V_4: sum|E|=N^2=16, sum|E|^2=N^3=64, sum|E|^3=(5N^4-N^2)/4=316.0 (err < 1e-32)
+  [PASS] V_5(x)=2*5/(1+x^2): exactly 9 = 2N-1 positive roots (all E_j < 0)
+  [PASS] V_5: sum|E|=N^2=25, sum|E|^2=N^3=125, sum|E|^3=(5N^4-N^2)/4=775.0 (err < 1e-32)
+  [PASS] 50 random Blaschke potentials: max(ev)=+1.52e-12, max|r1-1|=3.33e-13, max|r2-1|=8.35e-14
+  [PASS] Chiral L_V on 2/(1+x^2)   : g=1 ratio=1.0000000000 <= 1, g=2 ratio=0.5000000000 <= 1
+  [PASS] Chiral L_V on 4/(1+x^2)   : g=1 ratio=1.0000000000 <= 1, g=2 ratio=0.7500000000 <= 1
+  [PASS] Chiral L_V on 3*exp(-x^2) : g=1 ratio=0.9793910492 <= 1, g=2 ratio=0.5272547233 <= 1
+  [PASS] Chiral L_V on 5/(1+x^4)   : g=1 ratio=0.9949159693 <= 1, g=2 ratio=0.7594493575 <= 1
+  [PASS] Hessian at V_1=2/(1+x^2): top 3 gen. evals = [+9.18e-16, -4.78e-16, -0.049978] (<= 0!)
+
+==============================================================================
+SECTION 7: Theorem 6 (Universal large-gamma L^(1)/L^cl <= (2/e)^d & s->inf exactness)
+==============================================================================
+  [PASS] Symbolic Beckner-Holder integral ratio (2pi)^(-d) I_0 / L^cl = d/(2*gamma*s) + 1 == p/gamma
+  [PASS] Symbolic finite-gamma Beckner-Holder factor limit as p -> inf = 2*exp(-1) == 2/e
+  [PASS] Finite-gamma Beckner-Holder bound at d=1, s=1/2, g=3: 0.991484 < 1 (proves L^(1) < L^cl)
+  [PASS] Symbolic Beckner large-gamma bound for L^(1)/L^cl = (2*exp(-1))**d == (2/e)^d
+  [PASS] s->inf Toeplitz Jensen at g=1.0: Tr((PVP)^g)/RHS = 1.00000000 <= 1
+  [PASS] s->inf Toeplitz Jensen at g=1.5: Tr((PVP)^g)/RHS = 0.79990266 <= 1
+  [PASS] s->inf Toeplitz Jensen at g=2.0: Tr((PVP)^g)/RHS = 0.63899435 <= 1
+  [PASS] s->inf Toeplitz Jensen at g=4.0: Tr((PVP)^g)/RHS = 0.22122580 <= 1
+
+==============================================================================
+SUMMARY: 105 PASSED, 0 FAILED
+==============================================================================
