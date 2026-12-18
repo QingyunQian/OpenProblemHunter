@@ -1,0 +1,89 @@
+==============================================================================
+TEST 1: Model 1 (1D Convex Kerr-Coupler SSH) — Bulk Topology & Mismatch
+==============================================================================
+  I0=0.00: minH=+0.00e+00, max|Im(k!=0)|=1.11e-16, gap=[1.2000,2.8000] (1.6000), t1_NL=-1.40 (Zak_NL/pi=0), Zak_Krein/pi=+0.0000, xi(0)*xi(pi)=+1.0000
+  I0=0.20: minH=-1.05e-15, max|Im(k!=0)|=6.93e-16, gap=[1.5799,2.4397] (0.8598), t1_NL=-1.20 (Zak_NL/pi=0), Zak_Krein/pi=+0.0000, xi(0)*xi(pi)=+1.0000
+  I0=0.50: minH=-4.94e-16, max|Im(k!=0)|=1.06e-15, gap=[1.8974,2.0199] (0.1225), t1_NL=-0.90 (Zak_NL/pi=0), Zak_Krein/pi=+1.0000, xi(0)*xi(pi)=-1.0000
+  I0=0.70: minH=-2.89e-16, max|Im(k!=0)|=1.69e-15, gap=[1.5336,2.2663] (0.7327), t1_NL=-0.70 (Zak_NL/pi=0), Zak_Krein/pi=+1.0000, xi(0)*xi(pi)=-1.0000
+  I0=0.90: minH=+6.25e-16, max|Im(k!=0)|=2.78e-15, gap=[1.1662,2.3683] (1.2021), t1_NL=-0.50 (Zak_NL/pi=1), Zak_Krein/pi=+1.0000, xi(0)*xi(pi)=-1.0000
+  [PASS] Linearization mismatch verified at I0=0.50 and I0=0.70: Zak_NL=0 (trivial) vs Zak_Krein=pi (topological)!
+  Modulated 1D bulk (I0=0.0): res=0.0e+00, I_cell in [0.0000,0.0000], gap=[1.4280,2.8801], Krein-Resta P=0.00000000 (expected 0.0)
+  Modulated 1D bulk (I0=0.7): res=4.4e-16, I_cell in [0.6019,0.8006], gap=[1.5241,2.2554], Krein-Resta P=0.50000000 (expected 0.5)
+  [PASS] Real-space Krein-Resta polarization quantized on spatially non-uniform 1D bulk!
+
+==============================================================================
+TEST 2: Model 1 Open Chain Boundary Relaxation & Nonlinear RK4 Stability
+==============================================================================
+  Newton residual: 4.996e-16
+  Edge intensity I(0)=0.588647 vs bulk I_B=0.700000 (drop 15.91%)
+  Exponential relaxation rate kappa=2.9814, |psi_E(14)-psi_B|=0.000e+00
+  H_BdG: min_eig=+1.279e-15, second_min=+1.808e-03, n_neg=0, max|Im(w!=0)|=0.000e+00
+  Topological edge mode: omega_edge=1.698330, left_3cell_weight=0.974004, Krein=+0.9349
+  Mismatch check I0=0.50 (Zak_NL=0, Zak_Krein=pi): res=2.78e-16, in-gap edge modes=2 at w=[1.91674 1.93069]
+  Full NL RK4 (T=50.0): dE_rel=1.20e-13, dN_rel=3.20e-13, max||dev||/||dev(0)||=1.271, min_left_4cell_frac=0.9911, w_FFT=1.69629 (BdG=1.69833)
+  [PASS] 1D relaxed open-chain edge mode dynamically stable under full nonlinear evolution!
+
+==============================================================================
+TEST 3: Model 1 Failures — Coexisting Branches, HK Index, RK4 Growth, Fold
+==============================================================================
+  Coexisting defect-free (Ve=0) Branch 2: u0=-0.225874, res=7.77e-16, |psi_E(12)-psi_B|=8.67e-16
+  Branch 1, Ve= 0.0 (stable): dN/dmu=+10.95 (n0-=0), n_-=0, (kr,kc,ki-)=(0,0,0) -> LHS=0 == RHS=0, negK=[], unst=[]
+  Branch 1, Ve=-3.0 (k_r=1) : dN/dmu=+11.96 (n0-=0), n_-=1, (kr,kc,ki-)=(1,0,0) -> LHS=1 == RHS=1, negK=[], unst=[0.+0.1886j]
+  Branch 2, Ve=-2.5 (k_i-=1): dN/dmu=+10.69 (n0-=0), n_-=2, (kr,kc,ki-)=(0,0,1) -> LHS=2 == RHS=2, negK=[2.6506], unst=[]
+  Branch 2, Ve= 0.0 (k_c=1) : dN/dmu=+10.47 (n0-=0), n_-=2, (kr,kc,ki-)=(0,1,0) -> LHS=2 == RHS=2, negK=[], unst=[0.7444+0.0427j]
+  RK4 Growth Branch 1, Ve=-3.0 (k_r=1) : gamma_BdG=0.188576, gamma_NL=0.188619 (rel_err=2.25e-04, dE_rel=1.88e-12)
+  RK4 Growth Branch 2, Ve= 0.0 (k_c=1) : gamma_BdG=0.042695, gamma_NL=0.042681 (rel_err=3.17e-04, dE_rel=5.34e-12)
+  Boundary Saddle-Node Fold: g_edge* = -1.582446 at u0* = 0.7400; lambda_min(L_+) crosses 0: +0.0856 -> -0.0217 -> -0.1241
+  Past fold (g_edge=-1.70 < g_edge*): Newton fails to find bulk-asymptotic branch (min_res=3.956e-02)
+  [PASS] All 1D failure counterexamples & Hamilton-Krein index regimes verified!
+
+==============================================================================
+TEST 4: Model 2 (2D Pure On-Site Kerr-QWZ) — Bulk Phase Diagram & Mismatch
+==============================================================================
+  I0=0.00: minH=+0.00e+00, max|Im(k!=0)|=4.66e-16, gap=[4.0000,5.0000] (1.0000), C_NL=+0.0000, C_A=+0.0000, C_Krein=+0.0000
+  I0=0.80: minH=+4.44e-16, max|Im(k!=0)|=1.85e-15, gap=[4.2000,4.7329] (0.5329), C_NL=-0.0000, C_A=-1.0000, C_Krein=-1.0000
+  I0=1.50: minH=+0.00e+00, max|Im(k!=0)|=1.81e-15, gap=[3.5000,5.2915] (1.7915), C_NL=-1.0000, C_A=-1.0000, C_Krein=-1.0000
+  I0=2.75: minH=+0.00e+00, max|Im(k!=0)|=2.09e-15, gap=[3.8730,4.2500] (0.3770), C_NL=-1.0000, C_A=+1.0000, C_Krein=-1.0000
+  I0=3.50: minH=+0.00e+00, max|Im(k!=0)|=2.33e-15, gap=[3.5000,4.2426] (0.7426), C_NL=-1.0000, C_A=+1.0000, C_Krein=+1.0000
+  [PASS] 2D triple separation verified: H_NL != A != L_BdG at I0=0.80, 2.75, 3.50!
+
+==============================================================================
+TEST 5: Model 2 Spatially Non-Uniform + Disordered 2D State — Real-Space Bott
+==============================================================================
+  2D Torus (I0=0.0): res=0.00e+00, I_cell in [0.0000,0.0000], minH=+5.00e-02, gap=[4.2761,5.1889], Krein-Bott=-0.0000000000 (min|ev|=0.7990)
+  2D Torus (I0=1.5): res=2.66e-15, I_cell in [1.1152,1.9540], minH=+1.78e-15, gap=[3.5001,5.2341], Krein-Bott=-1.0000000000 (min|ev|=0.7762)
+  2D Disordered Open-x Cylinder (I0=1.5): res=1.33e-15, minH=+3.55e-15, in-gap modes in [3.70,5.05]=4, edge-localized (>85% in 2 edge cols)=4, min_edge_weight=0.9834
+  [PASS] Real-space Krein-Bott predicts dynamically stable in-gap edge modes on disordered non-uniform 2D state!
+
+==============================================================================
+TEST 6: Model 2 Open Ribbon Boundary Relaxation & Chiral Spectral Flow
+==============================================================================
+  Newton residual: 6.661e-16
+  Edge intensity I(0)=1.088702 vs bulk I_B=1.500000 (drop 27.42%), |psi_1(0)|=0.092634
+  Exponential relaxation rate kappa=2.9477, |psi_E(12)-psi_B|=3.730e-17
+  Ribbon H_BdG: min_eig=-2.133e-16, max|Im(ky!=0)|=8.716e-15
+  Left-edge spectral flow across omega=4.30: N_left=-1 (matches C_Krein=-1!)
+  Left-edge chiral group velocity at ky=pi: v_g = -0.976699
+  Mismatch ribbon I0=0.80 (C_NL=0, C_Krein=-1): res=1.67e-16, ky=pi-0.30 left-edge mode=[(4.647743603681093, 0.9811234599485285)]
+  [PASS] 2D relaxed ribbon chiral spectral flow exactly matches C_Krein = -1!
+
+==============================================================================
+TEST 7: Model 2 Full 2D Nonlinear RK4 Chiral Edge Wavepacket Propagation
+==============================================================================
+  2D Chiral RK4 (16x32, T=10.0): dE_rel=5.37e-11, dN_rel=6.68e-11, y(0)=16.000 -> y(T)=6.425
+  Group velocity: v_NL=-0.95682 vs v_g^BdG=-0.97670 (rel_err=2.03e-02), min_edge_3col_frac=0.9984
+  [PASS] 2D chiral Bogoliubov wavepacket propagates unidirectionally along relaxed boundary!
+
+==============================================================================
+TEST 8: Model 2 Boundary-Induced Krein Instability (Bulk H>=0 vs Edge n_-=2)
+==============================================================================
+  2D Ribbon (V1_edge=-5.0): Newton_res=4.44e-16, |psi_E(mid)-psi_B|=2.14e-10
+  Most unstable cylinder mode (m=22, ky=4.3197): w=+0.06031+0.04280j, left_4col_weight=1.0000
+  Fixed-ky Krein-Pontryagin check: n_-(H(ky))=1 == n_upper(1) + n_real_negE(0) (and holds for ALL 31 nonzero ky modes!)
+  High-freq boundary Krein resonance (V1_edge=-10.0, ky=3.9260): res=5.55e-16, w=-5.23543+0.06024j, left_4col_weight=0.9861
+  Full 2D NL RK4 Growth (16x32, T=40.0): gamma_BdG=0.042800, gamma_NL=0.042431 (rel_err=8.62e-03, dE_rel=6.55e-10)
+  [PASS] 2D boundary-induced Krein instability verified spectrally and by full 2D NL RK4!
+
+==============================================================================
+ALL 8 VERIFICATION SUITES PASSED (exit 0) in 16.09s
+==============================================================================
