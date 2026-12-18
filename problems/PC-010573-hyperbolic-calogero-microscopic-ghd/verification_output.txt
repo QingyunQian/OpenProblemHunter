@@ -1,0 +1,74 @@
+==============================================================================
+TEST 1: Quantum Lax Pairs, CMR 1/sinh Charges & Velocity-Dressing Obstruction
+==============================================================================
+  [1a] Quantum Lax eq (i/hbar)[H, L_sinh] = [L_sinh, M_sinh] (N=3): err = 1.171e-15
+  [1b] Exp-pos eq (i/hbar)[H, A] - [A, M] = (1/ml){A, L}   (N=3): err = 2.220e-15
+  [1c] Lin-pos eq (i/hbar)[H, X] - [X, M] = L/m + Delta     (N=3): err = 2.831e-16, |Delta_dress| = 3.2240e-01
+  [1d] CMR 1/sinh conservation [H, Q_3] (N=3) = 8.882e-16, [H, det(L_CMR)] (N=4) = 1.404e-15
+  [1d'] Quantum down-boost [X_CM, Q_3] = 3 i hbar Q_2       (N=3): err = 1.831e-15
+  [1e] Excess pressure J_1 - Q_2/m identity                 (N=3): err = 1.030e-15, Delta J_1(x0) = 0.511858 > 0
+  --> TEST 1 PASSED!
+
+==============================================================================
+TEST 2: Quantum 2-Body Scattering Phase Shift (Schrodinger ODE vs Digamma)
+==============================================================================
+  nu=1.73, kappa=0.4: |S_ode - S_exact|=8.02e-13, dx_q/ell=0.68441649 (ODE=0.68441649, err=9.17e-10)
+  nu=1.73, kappa=1.1: |S_ode - S_exact|=3.26e-12, dx_q/ell=0.33122060 (ODE=0.33122060, err=7.52e-10)
+  nu=1.73, kappa=2.5: |S_ode - S_exact|=7.79e-12, dx_q/ell=0.09158421 (ODE=0.09158421, err=6.05e-11)
+  nu=2.00, kappa=0.4: |S_ode - S_exact|=7.81e-13, dx_q/ell=0.86206897 (ODE=0.86206896, err=1.11e-09)
+  nu=2.00, kappa=1.1: |S_ode - S_exact|=3.45e-12, dx_q/ell=0.45248869 (ODE=0.45248869, err=8.25e-10)
+  nu=2.00, kappa=2.5: |S_ode - S_exact|=7.92e-12, dx_q/ell=0.13793103 (ODE=0.13793103, err=1.40e-10)
+  nu=2.37, kappa=0.4: |S_ode - S_exact|=8.53e-13, dx_q/ell=1.06623374 (ODE=1.06623374, err=1.28e-09)
+  nu=2.37, kappa=1.1: |S_ode - S_exact|=3.48e-12, dx_q/ell=0.60676649 (ODE=0.60676649, err=8.23e-10)
+  nu=2.37, kappa=2.5: |S_ode - S_exact|=7.86e-12, dx_q/ell=0.20747671 (ODE=0.20747671, err=1.81e-10)
+  nu=3.50, kappa=0.4: |S_ode - S_exact|=4.27e-13, dx_q/ell=1.51960916 (ODE=1.51960916, err=1.50e-09)
+  nu=3.50, kappa=1.1: |S_ode - S_exact|=3.59e-12, dx_q/ell=0.99259392 (ODE=0.99259392, err=7.80e-10)
+  nu=3.50, kappa=2.5: |S_ode - S_exact|=7.77e-12, dx_q/ell=0.43295332 (ODE=0.43295332, err=2.39e-10)
+  Semiclassical limit check (exact classical dx_cl = 0.62559218):
+    hbar=0.500 (nu=   2.83): dx_q=0.60903118, |dx_q - dx_cl|=1.656e-02
+    hbar=0.100 (nu=  11.90): dx_q=0.62499585, |dx_q - dx_cl|=5.963e-04
+    hbar=0.020 (nu=  57.42): dx_q=0.62556841, |dx_q - dx_cl|=2.377e-05
+    hbar=0.005 (nu= 228.18): dx_q=0.62559070, |dx_q - dx_cl|=1.485e-06
+  Rational sum rule: numerical=6.88656995, exact 2*pi*hbar*(nu-1)=6.88637110, rel err=2.89e-05
+  Positive-definite Fourier transform check (nu=2.37): max rel err = 5.611e-05
+  --> TEST 2 PASSED!
+
+==============================================================================
+TEST 3: Exact Quantum Bispectral Duality & Midline Positivity (N=2 and N=3)
+==============================================================================
+  [3a] N=2 non-integer nu=2.3 bispectral duality: max rel err = 1.183e-15
+  [3b] N=2 midline positivity (k0=0.25, sigma=0.6, t=0.4): rel err = 3.148e-14
+       Exact two-sided Jensen sandwich: -2.628892 <= 1.089051 <= 1.228892
+  [3c] N=3 quantum bispectrality (nu=2, k=1): rel err = 8.378e-12
+  [3c] N=3 quantum bispectrality (nu=2, k=2): rel err = 8.019e-12
+  [3c] N=3 quantum bispectrality (nu=2, k=3): rel err = 1.863e-17
+  --> TEST 3 PASSED!
+
+==============================================================================
+TEST 4: Microscopic N-Body Hyperbolic Calogero Transport vs Velocity-Dressed GHD
+==============================================================================
+  [4a] Physical two-cloud init (N=60, L=40.0, ell=3.0, g=0.5):
+       x0 in [-17.73, 17.73], lam0 in [-13.11, 13.15], CM identity err = 6.306e-13
+  [4b] High-order N-body evolution to t=2.00 (t_bar=0.05):
+       Energy conservation rel err = 3.489e-12, Lax isospectrality err = 4.790e-11
+  [4c] Exact finite-N Cauchy determinant vs direct Lax observable (N=20, n=0,1,2): max err = 7.410e-11
+  [4d] Variational GHD fixed-point max residual = 9.992e-14
+       Continuum GHD PDE check (d_t N_right == rho * v_eff[rho]) at x_bar=0: rel err = 1.157e-09
+       Velocity dressing |v_eff / v_bare| at overlap: mean = 1.135 (+13.5%), peak = 1.213 (+21.3%)
+  [4e] Microscopic N=60 Hamiltonian evolution vs Dressed GHD vs Undressed Free-Streaming:
+       n=0 (cum. density):  max|micro - GHD| = 0.01226  vs  max|micro - FREE| = 0.19924  (ratio 16.3x)
+       n=1 (cum. momentum): max|micro - GHD| = 0.15463  vs  max|micro - FREE| = 1.38498  (ratio 9.0x)
+       n=2 (cum. energy):   max|micro - GHD| = 1.23918  vs  max|micro - FREE| = 11.58260  (ratio 9.3x)
+  [4f] Direct Hamiltonian Euler-limit convergence L -> inf (fixed density n_bar = 1.5):
+       N= 30, L= 20.0: max|N0_micro - N0_GHD| = 0.06900
+       N= 60, L= 40.0: max|N0_micro - N0_GHD| = 0.01226
+       N=100, L= 66.7: max|N0_micro - N0_GHD| = 0.00704
+  [4g] Quantum two-sided Jensen sandwich collapse & permutation suppression (Theorem 2 scaling):
+       L= 10.0, hbar=7.96e-03: init_var=7.96e-02, disp_var=4.98e-05, perm_exp=15.7, ker_gap=2.54e-05, digamma_gap=1.35e-05
+       L= 40.0, hbar=1.14e-03: init_var=4.57e-02, disp_var=1.79e-06, perm_exp=109.3, ker_gap=5.23e-07, digamma_gap=2.79e-07
+       L=160.0, hbar=1.64e-04: init_var=2.63e-02, disp_var=6.41e-08, perm_exp=761.5, ker_gap=1.08e-08, digamma_gap=5.75e-09
+  --> TEST 4 PASSED!
+
+==============================================================================
+ALL 4 INDEPENDENT VERIFICATION SUITES PASSED in 27.47 s!
+==============================================================================
