@@ -1,0 +1,10 @@
+# Research log · 18 December 2026 UTC
+
+Retrospective record. See the [original timed excerpts](trace/events.jsonl) for the proof drafts.
+
+- 09:54–10:00. Compared the reviewed list with its parent by numeric identifier and read the new operator-front question. The target includes a single-realization statement, whereas a twirl only gives the mean profile.
+- 10:00–10:04. Looked at the projected two-site amplitude matrix. The conditional split has a variance gap by connectedness of the Haar group and compactness of the incident density matrices. Initially the lower bound looked vulnerable to isotropic incident states. Evaluating at the identity and using the unequal incoming masses after averaging over the preceding layer avoids needing a pointwise positive lower bound.
+- 10:03–10:07. Checked the paper's Eq. (29), its predicted centre exponent and the previously averaged walk. Derived the return-kernel identity from orthogonality of local increments. The crucial normalization is the reciprocal of the variance of a Bernoulli split. The last site displacement has half the magnitude of the gate-centre displacement.
+- 10:07–10:09. Restarted the estimate at an arbitrary history, to obtain summable tails and almost-sure profiles. Used a two-endpoint test with an absolute separation to identify the contact measure. Checked the staggered mesh factor of two and the coefficient of the diagonal distribution.
+- 10:10–10:12. Compared direct partial traces and reduced amplitudes for three layers with a non-Hermitian starting operator. A remote environment lacking NumPy was skipped. The other CPU run passed. Maximum discrepancies were 8.881784197001252e-16 at q=2 and 1.5543122344752192e-15 at q=3. Added a description of the possible continuum fluctuation limits by normalizing the bracket and testing the backward heat equation.
+- Reviewed the distinction between uncorrelated noise and independent splitting fractions. The result concerns a scaling exponent in two-sided bounds and a Gaussian internal profile. The amplitude need not be identified to prove these assertions.
