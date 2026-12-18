@@ -1,12 +1,12 @@
-# PC-12419 · Exact threshold and attaining measurements
+# PC-12419 · Partial result: finite-setting qubit lower bounds and algebraic reformulation
 
 Qingyun Qian · The Hong Kong University of Science and Technology (Guangzhou) · [QingyunQian](https://github.com/QingyunQian)
 
-[Full proof](proof.md) · [Research log](log.md) · [Selected timed events](trace/README.md)
+[Partial-result proof](proof.md) · [Research log](log.md) · [Selected timed events](trace/README.md)
 
-For any finite number of settings and dimension, §§1–4 give a finite real-root formula for the universal depolarizing visibility, together with attaining effects. Section 3 gives an equality certificate for other proposed optimizers. A compact scaled dual controls the limit at vanishing effect probabilities. The root list is large. It is an exact specification and does not claim practical numerical speed.
+**Claim (Partial result):** For qubits ($d = 2$), Section 5 proves explicit, readily evaluated lower bounds on the universal depolarizing visibility threshold $\eta_{k,2}$, including $\eta_{4,2} \ge 54/107$ for four unrestricted POVMs and an explicit positive gap above $1/2$ for every finite setting count $k$.
 
-Section 5 gives independent, readily evaluated qubit bounds. These include the lower bound $54/107$ for four unrestricted settings and a positive gap above one half for every finite setting count.
+In addition, for general finite $(k, d)$, §§1–4 give a finite real-root algebraic reformulation and in-principle computability statement showing that $\eta_{k,d}$ is an algebraic number accompanied by an equality criterion (§3) and compact scaled dual controlling vanishing weights. This finite root list is not evaluated for any $(k, d)$ (including $k = 2, 3$); it establishes algebraicity and computability in principle rather than determining concrete values or exhibiting new attaining families, so the general problem `PC-12419` remains open.
 
 ## Reproduction
 

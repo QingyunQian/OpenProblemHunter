@@ -1,21 +1,21 @@
 === TEST 1: Passivity Identity (Eq. 1.6) & Wigner-Smith Duality (Prop. 1) ===
-  [PASS] Exact passivity identity I - S^H S = 4 W^H G^H Gamma_int G W (max err = 1.25e-15)
-  [PASS] Proposition 1 Wigner-Smith commutator/anticommutator swap (max err = 5.68e-13)
+  [PASS] Exact passivity identity I - S^H S = 4 W^H G^H Gamma_int G W (max err = 1.50e-15)
+  [PASS] Proposition 1 Wigner-Smith commutator/anticommutator swap (max err = 4.55e-13)
 
 === TEST 2: Theorem 1 & 2 (Symbolic Zero Gap, Numerical Dual SDP, Single-Shot Circuits) ===
   [PASS] Symbolic exact zero duality gap primal(phi1, phi2) - dual(a_opt) == 0
   [PASS] Analytic primal vs analytic dual gap over 40 models (max rel = 4.36e-16)
-  [PASS] Analytic HCRB vs numerical dual SDP (30 interior R<1 max rel = 9.62e-16; 10 boundary R=1 max rel = 2.74e-08)
-  [PASS] Single-shot passive circuit unitarity/unbiasedness/commutativity/saturation (max = 4.84e-15)
-  [PASS] Master Matrix Inequality Eq. (2.6) exact boundary saturation (max rel = 1.82e-15)
-  [PASS] Theorem 1 p=3 single-shot passive circuit with r=1 vacuum ancillas (max err = 4.00e-14)
+  [PASS] Analytic HCRB vs numerical dual SDP (30 interior R<1 max rel = 1.11e-15; 10 boundary R=1 max rel = 2.70e-08)
+  [PASS] Single-shot passive circuit unitarity/unbiasedness/commutativity/saturation (max = 1.27e-14)
+  [PASS] Master Matrix Inequality Eq. (2.6) exact boundary saturation (max rel = 1.51e-15)
+  [PASS] Theorem 1 p=3 single-shot passive circuit with r=1 vacuum ancillas (max err = 1.40e-13)
   [PASS] Marginal frontier corner-point Eq. (2.10) (max rel err at w1=1e8: 5.84e-07)
 
 === TEST 3: Theorem 4 Holomorphic Cauchy-Riemann No-Go (100 Random M-Mode Polychromatic Sensors) ===
-  [PASS] R == 1 & rho_cl == 0 across 100 random M=2..5 polychromatic lossy sensors (max |R-1|=4.44e-16, max |rho|=5.49e-16)
+  [PASS] R == 1 & rho_cl == 0 across 100 random M=2..5 polychromatic lossy sensors (max |R-1|=4.44e-16, max |rho|=1.59e-16)
 
 === TEST 4: Theorem 5 Localized Factorization, Optical Theorem, & Phase Conversion ===
-  [PASS] Generalized optical theorem Eq. (3.5) (err = 3.49e-17)
+  [PASS] Generalized optical theorem Eq. (3.5) (err = 2.08e-17)
   [PASS] Probe-independence of mu_jk = sqrt(rho^2 + (1-rho^2)R^2) over 50 probes (max err = 5.55e-16)
   [PASS] Phase conversion Eq. (3.6) at mu=0.9: det ratio = 2.7129 (pred 2.7129), var ratio = 0.2646 (pred 0.2646)
 
@@ -28,7 +28,7 @@
   [PASS] Exact Pauli Wigner-Smith operator Q_sz (Eq. 4.3)
   [PASS] Exact Pauli Wigner-Smith operator Q_sx (Eq. 4.3)
   [PASS] Exact Pauli Wigner-Smith operator Q_sy (Eq. 4.3)
-  [PASS] Model B exact agreement with Universal EP2 Class II & III curves across eta in [0, 0.95] (max err = 1.11e-13)
+  [PASS] Model B exact agreement with Universal EP2 Class II & III curves across eta in [0, 0.95] (max err = 1.04e-13)
   [PASS] Exact Class II optima: eta_D* = 1/2 (27/16 x DP det), eta_A* = 1/3 (27/32 x DP variance)
 
 === TEST 6: Theorem 7 Asymptotic Jordan-Pole Collapse (Classical vs. Quantum) ===
@@ -36,15 +36,15 @@
   [PASS] Jordan-pole quantum incompatibility collapse (imag c2/c1, 2 Hermitian H_mu, 2 ports): R = 1.00000000 -> 1
 
 === TEST 7: Theorem 8 Petermann Factor, Internal Loss, Blaschke Identities, & Polychromatic Escape ===
-  [PASS] Exact Petermann factor K_P(V) across weak & strong coupling (max rel err = 1.54e-15)
-  [PASS] Exact 2-port lossy overlap mu_12^2(V) Eq. (4.7) (max err = 4.86e-17)
+  [PASS] Exact Petermann factor K_P(V) across weak & strong coupling (max rel err = 1.85e-15)
+  [PASS] Exact 2-port lossy overlap mu_12^2(V) Eq. (4.7) (max err = 6.25e-17)
   [PASS] Exact 2-ring EP2 Blaschke square identity S_EP2 = S_iso^2 (Eq. 4.8)
   [PASS] Exact 3-ring EP3 Blaschke cube identity S_EP3 = S_iso^3
   [PASS] EP3 localized QFI = 4096/g^2 (64/9x DP, 4096/81x joint det)
   [PASS] Isolated mode 2-tone max det(I_C) = 27 N^2 / gb^2 (Eq. 4.9)
   [PASS] EP2 2-tone (w0, ln g) exact max det = 193.596722 = 7.17025x ISO (Eq. 4.10)
   [PASS] EP2 2-tone (w2, ln g) exact max det = 154.989837 = 5.74036x ISO (Eq. 4.11)
-  [PASS] Lossy 1-port EP2 3-tone (w0, g): exact R=5.69e-17, rho=1.01e-18, det_3tone/det_mono = 1.7679x
-  [PASS] Lossy 1-port EP2 2-tone (w2, V) tunable R(dw) = k/sqrt(4 dw^2 + k^2) Eq. (4.12) (max err = 4.44e-16)
+  [PASS] Lossy 1-port EP2 3-tone (w0, g): exact R=5.75e-17, rho=8.17e-19, det_3tone/det_mono = 1.7679x
+  [PASS] Lossy 1-port EP2 2-tone (w2, V) tunable R(dw) = k/sqrt(4 dw^2 + k^2) Eq. (4.12) (max err = 2.22e-16)
 
 ALL VERIFICATION CHECKS PASSED SUCCESSFULLY!

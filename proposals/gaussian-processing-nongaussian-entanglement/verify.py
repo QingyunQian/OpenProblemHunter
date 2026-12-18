@@ -632,15 +632,25 @@ def run_suite() -> None:
     # Schmidt-rank-2 unconditional barrier: zero probability below tanh^4 r
     assert math.tanh(r_sub) ** 4 < eps_att
 
-    # 5b. Universal PPT negativity converse vs BESP03 lower bound
+    # 5b. Narrowed benchmark instance (lam=0.5, m=2, r=atanh(0.5), eps=eps_2) + nontrivial PPT converse check
     lam_in = 0.5
-    rho_pt = ((1.0 + lam_in) ** 2) / (1.0 + lam_in * lam_in)  # 1.8
+    rho_pt = ((1.0 + lam_in) ** 2) / (1.0 + lam_in * lam_in)  # 9/5 = 1.8
+    r_match = math.atanh(lam_in)
+    phi2_bench, p2_bench, eps2_bench, z2_bench = closed_form_besp_protocol(lam_in, 2)
+    assert abs(z2_bench - 81.0 / 64.0) < 1e-14
+    assert abs(p2_bench - 0.81) < 1e-14
+    assert abs(eps2_bench - math.sqrt(47.0 / 1728.0)) < 1e-14
+    ub_bench_m2, lb_tau_pt_bench, k_bench = ppt_negativity_probability_upper_bound(rho_pt, 2, r_match, eps2_bench)
+    phi2_pt_norm = float(np.sum(np.abs(phi2_bench))) ** 2
+    assert abs(phi2_pt_norm - 169.0 / 81.0) < 1e-13 and phi2_pt_norm < rho_pt ** 2
+    assert ub_bench_m2 == 1.0  # Exact gap [81/100, 1] for (lam=1/2, m=2, r=atanh(1/2), eps=eps_2)
+
     r_big = math.atanh(0.7)  # target squeezing e^{2r} = 1.7 / 0.3 = 5.6667
     ub_m1, tau_pt_min_m1, k_m1 = ppt_negativity_probability_upper_bound(rho_pt, 1, r_big, 0.05)
     ub_m2, tau_pt_min_m2, k_m2 = ppt_negativity_probability_upper_bound(rho_pt, 2, r_big, 0.05)
     assert 0.0 < ub_m1 < ub_m2 < 1.0
     # Also check matched squeezing r = arctanh(0.5), m=1, eps=0.10: universal PPT converse < 1
-    ub_match_m1, _, _ = ppt_negativity_probability_upper_bound(rho_pt, 1, math.atanh(0.5), 0.10)
+    ub_match_m1, _, _ = ppt_negativity_probability_upper_bound(rho_pt, 1, r_match, 0.10)
     assert 0.0 < ub_match_m1 < 1.0
 
     # 5c. Gaussian-input negative control (Giedke-Cirac 2002 + convex hull bound)
@@ -650,9 +660,12 @@ def run_suite() -> None:
     tau_pt_lb, k_gc = ppt_negativity_lower_bound_target(r1, 0.10)
     assert tau_pt_lb > e2r0  # Hence P_G^{(m)}(psi_{r0}, r1, 0.10) = 0 for all m >= 1!
     print(
-        f"[PASS] Single-copy attenuation (lam=0.6 -> tanh r=0.4: t={t_opt:.5f}, p={p_att:.6f}, eps={eps_att:.6f} < id {eps_id:.6f}); "
-        f"PPT upper bounds (lam=0.5, r=atanh(0.7), eps=0.05): P_G^(1)<={ub_m1:.5f}, P_G^(2)<={ub_m2:.5f} (K={k_m2}); "
-        f"GC02 Gaussian-input no-go: ||tau^{{T_A}}||_1 >= {tau_pt_lb:.5f} (K={k_gc}) > e^(2r0)={e2r0:.5f}"
+        f"[PASS] Narrowed instance (lam=0.5, m=2, r=atanh(0.5), eps_2={eps2_bench:.8f}): "
+        f"BESP03 p_2={p2_bench:.4f} (81/100) <= P_G^(2) <= U_PPT={ub_bench_m2:.4f} "
+        f"(||phi_{{0.5,2}}^TA||_1={phi2_pt_norm:.6f} < ||phi_{{0.5}}^TA||_1^2={rho_pt**2:.2f}); "
+        f"attenuation (lam=0.6->0.4: t={t_opt:.5f}, p={p_att:.6f}, eps={eps_att:.6f}<{eps_id:.6f}); "
+        f"PPT (r=atanh(0.7), eps=0.05): P_G^(1)<={ub_m1:.5f}, P_G^(2)<={ub_m2:.5f} (K={k_m2}); "
+        f"GC02 no-go: {tau_pt_lb:.5f}>{e2r0:.5f}"
     )
 
     # 6. Positive & negative controls on candidate JSON validator

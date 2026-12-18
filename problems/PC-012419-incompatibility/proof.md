@@ -1,18 +1,20 @@
-# Sharp depolarizing compatibility by finite roots and an explicit finite-setting gap for qubits
+# Partial result for PC-12419: finite-setting qubit lower bounds and an algebraic reformulation of the depolarizing threshold
 
 Qingyun Qian · The Hong Kong University of Science and Technology (Guangzhou)
 
-## 1. Answer to PC-12419
+## 1. Main partial results for PC-12419
 
-Write $\eta_{k,d}$ for the requested infimum. Here is an **exact real-algebraic formula** for any integers $k,d\ge2$. It produces an attaining family using the same roots. Its size is high. It gives a finite alternative to guessing the geometry of the optimizers or leaving a continuous nonconvex optimization to be solved.
+Write $\eta_{k,d}$ for the requested universal depolarizing compatibility threshold. This submission establishes a **partial result** consisting of two complementary components (`PC-12419` remains open in general):
 
-Use the quadratic list of §2 and the finite root list $\mathcal A$ from §4. In its notation the answer and an attaining family are
+1. **Main evaluated bounds — Qubit lower bounds at finite setting count (§5).**
+
+2. **Algebraic reformulation & computability statement (§§2–4).** Using the quadratic lift of §2, the compact scaled dual of §3, and the finite real-root list $\mathcal A$ from §4, $\eta_{k,d}$ admits the finite real-algebraic characterization
 $$
 \boxed{\displaystyle
 \eta_{k,d}=\frac1{k-\min_{\xi\in\mathcal A}u(\xi)^2},
-\qquad E_{ia}=d\,p_{ia}(\xi_*)P_{ia}(\xi_*) .}
+\qquad E_{ia}=d\,p_{ia}(\xi_*)P_{ia}(\xi_*) ,}
 $$
-Take $\xi_*$ to be the lexicographically first minimizer in this **finite** list, in any fixed order of the real variables. Delete zero effects. The list uses rational polynomial arithmetic, real roots of univariate polynomials of degree at most $5^h$ where $h$ is the stated lift's variable count, and finite matrix signatures. Section 3 also characterizes equality for arbitrary proposed families. There is no assumption that optimal bases exist or that all extremizers are projective.
+where $\xi_*$ is the lexicographically first minimizer in the finite list $\mathcal A$ (deleting zero effects). The list uses rational polynomial arithmetic, real roots of univariate polynomials of degree at most $5^h$ (where $h$ is the variable count of §2), and finite matrix signatures, and §3 gives a linear-matrix equality criterion for proposed families without assuming optimal bases or projective measurements. **Scope limitation:** Because $\mathcal A$ is not evaluated here for any $(k, d)$—not even the known qubit cases $k = 2, 3$—§§2–4 act as an exact algebraic reformulation and in-principle computability proof showing that $\eta_{k,d}$ is an algebraic number, without determining explicit numerical/closed-form threshold values or exhibiting new attaining POVM families.
 
 For a directly evaluable consequence let $d=2$ and $N=(6k)(6k-1)+2$. We obtain
 $$
