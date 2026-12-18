@@ -1,0 +1,16 @@
+# Investigation & Verification Log — PC-004753
+
+## Summary of Research Progression
+
+1. **Literature Verification:** Directly fetched and opened all 3 posing sources (`arXiv:2509.10111`, `arXiv:2606.31932` + SI, and Huo group ARPC ChemRxiv `DOI:10.26434/chemrxiv-2025-x1smr`) plus 10 primary arXiv/OA papers and 14 CrossRef/OpenAlex-verified experimental and theoretical references (27 total).
+2. **Core Analytical & Numerical Resolution (Theorems 1–4):**
+   - Proved exact classical TST invariance (with $H_{\mathrm{DSE}}$ retained) and non-resonant $O(1/N)$ quantum Matsubara TST scaling (Theorem 1).
+   - Proved the exact collective Schur-complement effective bath and cooperative overlap factorization $\alpha_{\mathrm{overlap}}$ ($\mathbb{E}[\alpha_{\mathrm{overlap}}] = 1/N$ for all finite $N$), cross-checked directly against 12,000-trajectory $(N+1)$-body BAOAB reactive-flux MD and full-Hilbert-space Colbert–Miller DVR Lindblad dynamics (Theorem 2).
+   - Derived the full 3D multimode planar Fabry–Pérot contour-deformed Sommerfeld dyadic Green's function bound ($F_{P,\parallel}^{\max}=3$, $|\Delta k_{\mathrm{FP}}/k_{\mathrm{bulk}}| \lesssim 10^{-12}\text{--}10^{-10}$ in macroscopic IR cavities vs. $O(1)$ in $10\text{--}30\text{ nm}^3$ nanocavities) (Theorem 3).
+   - Solved the exact non-secular $(N+1)$-mode open quantum dynamics of collective London-dispersion catalysis (`arXiv:2606.31932`) up to $N=65{,}536$, proving exact Diagonal-vs-Coherence Variance Conservation ($1 + 0.02421/N$) and strict $O(N_\star/N) \to 0$ collapse ($N_\star \approx 350$, `1.00043` at $N=65{,}536$) (Theorem 4).
+
+## Independent Audit & Replay
+
+- Audited all 27 references against opened arXiv/ChemRxiv/CrossRef records, with zero `.tex` line numbers in `proof.md`.
+- Independently re-ran `PYTHONDONTWRITEBYTECODE=1 python3 -W error -B verify_all.py` across all 7 verification parts with zero errors and zero warnings.
+- Verified `shasum -a 256 -c SHA256SUMS` and strict zero-leak audit (`0` hits) before publishing.

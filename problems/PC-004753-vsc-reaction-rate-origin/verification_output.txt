@@ -1,0 +1,166 @@
+PC-004753 Independent Symbolic & Numerical Verification Suite
+
+==============================================================================
+PART 1: EXACT SYMBOLIC PROOFS (SYMPY)
+==============================================================================
+[PASS 1A] Classical TST invariance (with DSE): Z_cav = 2*pi/(beta*omega_c) | d(Delta F^ddagger_cl)/dD = 0 identically.
+          (Contrast without DSE: spurious PMF shift = -D**2/2 )
+[PASS 1B] Exact Pauli-Fierz polariton splitting (all orders in chi): det(K_B) = w0^4, (w_+ - w_-)^2 = N*chi**2*omega_0**2
+[PASS 1C] Exact Matsubara determinant lemma verified identically: reactant-dependent ratio = 1 + O(chi_R^2) = 1 + O(1/N).
+[PASS 1D] Exact Schur-complement kernels & Cooperative Overlap Factorization Theorem
+          eta_coop(z) = alpha_ov * eta_bright(z) + (1 - alpha_ov) * eta_dark(z) verified identically!
+[PASS 1E] Isotropic orientational disorder check for E[alpha_overlap] vs 1/N:
+          N=  10 | MC E[alpha_ov]=0.101024 | N*E[alpha_ov]=1.0102 (exact=1.0000)
+          N=  50 | MC E[alpha_ov]=0.019967 | N*E[alpha_ov]=0.9983 (exact=1.0000)
+          N= 200 | MC E[alpha_ov]=0.004980 | N*E[alpha_ov]=0.9960 (exact=1.0000)
+          N=1000 | MC E[alpha_ov]=0.001008 | N*E[alpha_ov]=1.0080 (exact=1.0000)
+
+==============================================================================
+PART 2: QUANTUM MATSUBARA TST BARRIER SHIFT (EXACT MATRIX vs SCHUR LEMMA)
+==============================================================================
+T = 300.0 K, nu_1 = 1310.11 cm^-1 > wb = 1000.0 cm^-1, Omega_R = 100.0 cm^-1
+N-scaling at wc = w0 = 1189.7 cm^-1:
+  N=   1 | beta*Delta(Delta F^ddagger_qTST) = +6.805796e-03 | N*beta*ddF = +6.805796e-03 | k_qTST/k_free = 0.99321731 | err=4.1e-15
+  N=   2 | beta*Delta(Delta F^ddagger_qTST) = +3.407222e-03 | N*beta*ddF = +6.814443e-03 | k_qTST/k_free = 0.99659858 | err=6.6e-15
+  N=   4 | beta*Delta(Delta F^ddagger_qTST) = +1.704695e-03 | N*beta*ddF = +6.818779e-03 | k_qTST/k_free = 0.99829676 | err=1.6e-13
+  N=   8 | beta*Delta(Delta F^ddagger_qTST) = +8.526188e-04 | N*beta*ddF = +6.820951e-03 | k_qTST/k_free = 0.99914774 | err=2.0e-13
+  N=  16 | beta*Delta(Delta F^ddagger_qTST) = +4.263773e-04 | N*beta*ddF = +6.822037e-03 | k_qTST/k_free = 0.99957371 | err=9.4e-13
+  N=  64 | beta*Delta(Delta F^ddagger_qTST) = +1.066071e-04 | N*beta*ddF = +6.822852e-03 | k_qTST/k_free = 0.99989340 | err=2.8e-12
+  N= 256 | beta*Delta(Delta F^ddagger_qTST) = +2.665256e-05 | N*beta*ddF = +6.823056e-03 | k_qTST/k_free = 0.99997335 | (Schur exact)
+  N=1024 | beta*Delta(Delta F^ddagger_qTST) = +6.663190e-06 | N*beta*ddF = +6.823107e-03 | k_qTST/k_free = 0.99999334 | (Schur exact)
+[PASS 2] Detuning scan (N=1) strictly monotonic/non-resonant in wc:
+         wc=400: +1.0984e-02 | wc=800: +8.8725e-03 | wc=1100: +7.2490e-03 | wc=1190: +6.8058e-03 | wc=1300: +6.2947e-03 | wc=1600: +5.0989e-03 | wc=2000: +3.9008e-03
+
+==============================================================================
+PART 3: BENCHMARK MODEL I — DIRECT (N+1)-BODY LANGEVIN MD vs GROTE-HYNES & PGH
+==============================================================================
+Cavity-free control: GH kappa = 0.78078 | Direct Langevin MD = 0.77299
+Direct VSC (Topology I-A, Omega_R = 0.8 wb, wc = w0 = wb):
+  N= 1 | GH kappa=0.66120 | Direct (N+1)-body MD=0.66476 | rel_diff=0.005 | N*(1 - k_GH/k_free)=0.1531
+  N= 2 | GH kappa=0.72168 | Direct (N+1)-body MD=0.70831 | rel_diff=0.019 | N*(1 - k_GH/k_free)=0.1514
+  N= 4 | GH kappa=0.75152 | Direct (N+1)-body MD=0.75504 | rel_diff=0.005 | N*(1 - k_GH/k_free)=0.1499
+  N= 8 | GH kappa=0.76623 | Direct (N+1)-body MD=0.75608 | rel_diff=0.013 | N*(1 - k_GH/k_free)=0.1490
+  N=16 | GH kappa=0.77353 | Direct (N+1)-body MD=0.77788 | rel_diff=0.006 | N*(1 - k_GH/k_free)=0.1486
+Cooperative VSC (Topology I-B, N=2, ||C||=0.65, Omega_R=0.9 wb, wc=w0=wb):
+  Cavity-free (OmR=0)  | GH=0.70385 | MD=0.70078 | rel_diff=0.004 | GH/free=1.00000
+  Aligned  (alpha=1.0) | GH=0.68262 | MD=0.68845 | rel_diff=0.009 | GH/free=0.96983
+  Local    (alpha=0.5) | GH=0.69333 | MD=0.68119 | rel_diff=0.018 | GH/free=0.98505
+  Anti-al. (alpha=0.0) | GH=0.70385 | MD=0.70391 | rel_diff=0.000 | GH/free=1.00000
+
+Classical PGH Energy-Diffusion Turnover (gam_0=0.02 wb, Omega_R=0.25 wb, wc=w_well=1.414 wb):
+  N=    1 | dE/dE_free=3.240411 | kappa_PGH/kappa_free=1.669718 | N*(k_PGH/k_free - 1)=0.6697
+  N=    2 | dE/dE_free=2.110223 | kappa_PGH/kappa_free=1.440571 | N*(k_PGH/k_free - 1)=0.8811
+  N=    4 | dE/dE_free=1.552641 | kappa_PGH/kappa_free=1.259318 | N*(k_PGH/k_free - 1)=1.0373
+  N=    8 | dE/dE_free=1.275706 | kappa_PGH/kappa_free=1.142035 | N*(k_PGH/k_free - 1)=1.1363
+  N=   16 | dE/dE_free=1.137700 | kappa_PGH/kappa_free=1.074561 | N*(k_PGH/k_free - 1)=1.1930
+  N=   64 | dE/dE_free=1.034396 | kappa_PGH/kappa_free=1.019364 | N*(k_PGH/k_free - 1)=1.2393
+  N= 1024 | dE/dE_free=1.002149 | kappa_PGH/kappa_free=1.001225 | N*(k_PGH/k_free - 1)=1.2546
+  N=16384 | dE/dE_free=1.000134 | kappa_PGH/kappa_free=1.000077 | N*(k_PGH/k_free - 1)=1.2555
+[PASS 3] Direct (N+1)-body Langevin MD matches Schur-complement GH (<3.5%), and collective PGH collapses to 1 + O(1/N).
+
+==============================================================================
+PART 4: BENCHMARK MODEL I — FULL-HILBERT-SPACE QUANTUM LINDBLAD vs OVERLAP-FGR
+==============================================================================
+DVR Double Well (Eb=2250 cm^-1, wb=1000 cm^-1): w01=1189.678 cm^-1, Delta0=1.0254, Delta1=47.677 cm^-1
+DVR Double Well (Eb=3400 cm^-1, wb=1000 cm^-1): w01=1283.800 cm^-1, Delta0=1.7360e-02, Delta1=1.8036 cm^-1 (thermally activated regime)
+
+4A. Direct Quantum VSC (g_R = 1.5 cm^-1 at N=1; fixed Omega_R = 60 cm^-1 with spectator):
+  N=1 resonant (wc=w01):    Exact QM k/k_free = 2.9735 | FGR = 2.8802
+  N=1 off-res  (wc=w01+250):Exact QM k/k_free = 1.0067 | FGR = 1.0016
+  N=2 w/ polariton stopband:Exact QM k/k_free = 1.0575 | FGR = 1.0537
+
+4B. Cooperative Quantum VSC (||C|| = 1.4 cm^-1, Omega_R = 60 cm^-1, wc = w0 = w01):
+  N=1 resonant (alpha=1.0): Exact QM k/k_free = 0.3953 | FGR = 0.4047
+  N=1 off-res  (wc=+300):   Exact QM k/k_free = 0.8994 | FGR = 0.9270
+  N=2 Uniform aligned (alpha=1.0): Exact QM k/k_free = 0.3962 | FGR = 0.4047
+  N=2 Local N_loc=1   (alpha=0.5): Exact QM k/k_free = 0.7337 | FGR = 0.7422
+  N=2 Anti-aligned    (alpha=0.0): Exact QM k/k_free = 0.9956 | FGR = 1.0000
+
+4C. Sharp resonant detuning scan around doorway frequency w01 = 1283.8 cm^-1:
+  Direct N=1 (k/k_free): 1050:1.015 | 1200:1.030 | 1260:1.191 | 1284:2.973 | 1310:1.125 | 1380:1.013 | 1550:1.007
+  Coop a=1   (k/k_free): 1050:0.874 | 1200:0.582 | 1260:0.418 | 1284:0.395 | 1310:0.414 | 1380:0.597 | 1550:0.878
+
+4D. Eyring temperature analysis (T = 260..340 K; purely kinetic apparent dH^ddagger, dS^ddagger):
+  Cavity-free (control)      | Exact QM dH^ddagger=10.234 kJ/mol | FGR dH^ddagger=10.252 kJ/mol | ddS^ddagger(QM)=+0.00 J/(mol K)
+  Resonant VSC (alpha=1.0)   | Exact QM dH^ddagger=6.722 kJ/mol | FGR dH^ddagger=6.764 kJ/mol | ddS^ddagger(QM)=-19.27 J/(mol K)
+[PASS 4] Full-Hilbert-space quantum Lindblad agrees with Overlap-FGR across direct, cooperative, detuning, and Eyring temperature scans.
+
+==============================================================================
+PART 5: FULL 3D MULTIMODE PLANAR FABRY-PEROT ELECTRODYNAMICS
+==============================================================================
+5A. Benchmark vs exact PEC parallel-plate analytical formula (z0 = L/2):
+  kL= 1.5 | par: exact=0.00000, Somm=0.00006 | perp: exact=3.14159, Somm=3.14134
+  kL= 3.5 | par: exact=2.43116, Somm=2.43091 | perp: exact=1.34640, Somm=1.34637
+  kL= 5.0 | par: exact=1.31455, Somm=1.31454 | perp: exact=0.94248, Somm=0.94248
+  kL= 7.0 | par: exact=0.80879, Somm=0.80881 | perp: exact=0.93483, Somm=0.93483
+
+5B. Realistic IR Fabry-Perot Cavity (nu0=1000 cm^-1, n_c=1.4, rho=5.0 M, Q=80):
+    lambda0/n_c = 7.143 um | N_eff = rho*(lambda0/n_c)^3 = 1.097e+12
+    OmR=  0.0 cm^-1 | dF_par(res)=+1.397, dF_par(off)=-0.967, dF_iso(res)=+1.090 | |Delta Gamma_FP|/gv = 0.000e+00
+    OmR= 20.0 cm^-1 | dF_par(res)=+0.738, dF_par(off)=-0.880, dF_iso(res)=+0.645 | |Delta Gamma_FP|/gv = 3.704e-13
+    OmR= 50.0 cm^-1 | dF_par(res)=+0.356, dF_par(off)=-0.489, dF_iso(res)=+0.357 | |Delta Gamma_FP|/gv = 1.210e-12
+    OmR= 80.0 cm^-1 | dF_par(res)=+0.221, dF_par(off)=-0.124, dF_iso(res)=+0.216 | |Delta Gamma_FP|/gv = 1.262e-12
+    OmR=120.0 cm^-1 | dF_par(res)=+0.117, dF_par(off)=+0.055, dF_iso(res)=+0.100 | |Delta Gamma_FP|/gv = 5.099e-13
+
+5C. Spatial profile z0/L (m_z=1, wc=990 cm^-1, OmR=20 cm^-1) and order m_z scaling (z0=L/2):
+    z0/L: 0.10: dF_par=-1.028 | 0.25: dF_par=-0.116 | 0.50: dF_par=+0.738 | 0.75: dF_par=-0.116 | 0.90: dF_par=-1.028
+    Order m_z at z0=L/2: m_z=1: dF_par=+0.738 | m_z=2: dF_par=-0.068 | m_z=3: dF_par=+0.157 | m_z=5: dF_par=+0.081
+
+5D. Crossover to sub-wavelength nanocavities (Q=20, OmR_bulk=80 cm^-1, gv=10 cm^-1):
+    V_eff= 1.0e+11 nm^3 (N_in_V=3.01e+11) | F_P=5.54e+00 | Gamma_cav/gv=2.030e-11
+    V_eff= 1.0e+06 nm^3 (N_in_V=3.01e+06) | F_P=5.54e+05 | Gamma_cav/gv=2.030e-06
+    V_eff= 1.0e+03 nm^3 (N_in_V=3.01e+03) | F_P=5.54e+08 | Gamma_cav/gv=2.030e-03
+    V_eff= 3.0e+01 nm^3 (N_in_V=9.03e+01) | F_P=1.85e+10 | Gamma_cav/gv=6.766e-02
+[PASS 5] Exact 3D Fabry-Perot Sommerfeld bounds & nanocavity crossover verified.
+
+==============================================================================
+PART 6: BENCHMARK MODEL II — EXACT NON-SECULAR LONDON DISPERSION VSC
+==============================================================================
+6A. Exact C6 matrix elements (2 hbar w_eg = 1 a.u.):
+    C6(|0,0>) = 1.6549 | C6(|1,0>) = 2.3521 | C6(|D>) = 1.2867 | C6(|LP/UP>) = 2.5362
+
+6B. Full-Fock Lindblad (dim=35) vs Exact Gaussian-Wick Two-Time Correlator K_C6(t) (N=2):
+    <C6>: Gaussian=1.7604098 | Fock=1.7603138 | rel_err=5.45e-05
+    t= 0.0 ps | Gauss=+7.105241+0.000000j | Fock=+7.021424+0.000000j | rel_err=1.19e-02
+    t= 0.2 ps | Gauss=-1.125264-1.308510j | Fock=-1.125183-1.309836j | rel_err=7.70e-04
+    t= 1.0 ps | Gauss=-1.407544+0.050971j | Fock=-1.406035+0.051603j | rel_err=1.16e-03
+    t= 5.0 ps | Gauss=+0.043864+0.124000j | Fock=+0.045062+0.124007j | rel_err=9.09e-03
+
+6C. Diagonal-vs-Coherence Variance Conservation (avg over 10 disorder realizations, gc = 20*sqrt(2/N)):
+    N=   2 | IPR_A=0.380 | Var_eig(res/free)=1.6591 | Var_true(res/free)=1.012149 | N*(r_true-1)=0.02430
+    N=   4 | IPR_A=0.313 | Var_eig(res/free)=1.1374 | Var_true(res/free)=1.006064 | N*(r_true-1)=0.02426
+    N=   8 | IPR_A=0.231 | Var_eig(res/free)=0.7584 | Var_true(res/free)=1.003029 | N*(r_true-1)=0.02423
+    N=  16 | IPR_A=0.162 | Var_eig(res/free)=0.4149 | Var_true(res/free)=1.001514 | N*(r_true-1)=0.02422
+    N=  26 | IPR_A=0.177 | Var_eig(res/free)=0.2976 | Var_true(res/free)=1.000931 | N*(r_true-1)=0.02422
+    N=  64 | IPR_A=0.219 | Var_eig(res/free)=0.2218 | Var_true(res/free)=1.000378 | N*(r_true-1)=0.02422
+    N= 256 | IPR_A=0.236 | Var_eig(res/free)=0.2557 | Var_true(res/free)=1.000095 | N*(r_true-1)=0.02421
+    N=1024 | IPR_A=0.282 | Var_eig(res/free)=0.2570 | Var_true(res/free)=1.000024 | N*(r_true-1)=0.02421
+
+6D. Reproducing N=2 Resonant Dispersion Catalysis across ALL friction regimes (gc=5 cm^-1):
+    Low friction (5.6e-5) | k_free=3.818e-07 a.u. | res/free=1.4446 | off/free=1.0063 | res(4Q)/free=1.2701
+    Turnover     (5.6e-4) | k_free=7.037e-07 a.u. | res/free=1.4951 | off/free=1.0064 | res(4Q)/free=1.2215
+    High friction(5.6e-3) | k_free=2.838e-07 a.u. | res/free=1.4215 | off/free=1.0056 | res(4Q)/free=1.2811
+
+6E. Exact Non-Secular Schur-Complement Scaling up to N=65,536 (strictly fixed OmR=25.0 cm^-1, xi=5.6e-4 a.u.):
+    N=    2 | OmR= 25.0 | dgamA/gv=2.298e+01 | N*dgamA/gv=  46.0 | k_res/k_free=1.405916 | k_off/k_free=1.035132
+    N=    8 | OmR= 25.0 | dgamA/gv=4.207e+00 | N*dgamA/gv=  33.7 | k_res/k_free=1.328731 | k_off/k_free=1.021900
+    N=   32 | OmR= 25.0 | dgamA/gv=2.141e+00 | N*dgamA/gv=  68.5 | k_res/k_free=1.164043 | k_off/k_free=1.087809
+    N=  128 | OmR= 25.0 | dgamA/gv=2.175e+00 | N*dgamA/gv= 278.4 | k_res/k_free=1.108385 | k_off/k_free=1.020147
+    N=  512 | OmR= 25.0 | dgamA/gv=6.438e-01 | N*dgamA/gv= 329.6 | k_res/k_free=1.069304 | k_off/k_free=1.007439
+    N= 2048 | OmR= 25.0 | dgamA/gv=1.424e-01 | N*dgamA/gv= 291.7 | k_res/k_free=1.010801 | k_off/k_free=1.001836
+    N= 8192 | OmR= 25.0 | dgamA/gv=4.102e-02 | N*dgamA/gv= 336.0 | k_res/k_free=1.003002 | k_off/k_free=1.000551
+    N=65536 | OmR= 25.0 | dgamA/gv=5.816e-03 | N*dgamA/gv= 381.2 | k_res/k_free=1.000431 | k_off/k_free=1.000061
+[PASS 6] Exact non-secular London dispersion analysis verified (reproduces N=2 & Fig. 8, proves O(N_*/N) collapse for N >> N_* ~ 350).
+
+==============================================================================
+PART 7: CONTROL DATA COMPARISON & NON-EQUILIBRIUM THERMAL DIAGNOSTIC
+==============================================================================
+First-principles 3D Fabry-Perot bound |Delta k/k|_FP vs reported O(1) rate ratios:
+  Thomas et al. (2016) PTA desilylation      | N_eff=1.04e+12 | FP bound=1.36e-11 | reported k/k_ctrl=0.20 | equiv dT=-20.1 K
+  Lather (2019) / Wiesehan (2021) PNPA       | N_eff=2.05e+11 | FP bound=2.24e-11 | reported k/k_ctrl=10.00 | equiv dT=+31.3 K
+  Ahn et al. (2023) isocyanate alcoholysis   | N_eff=9.51e+10 | FP bound=2.47e-11 | reported k/k_ctrl=0.20 | equiv dT=-24.1 K
+[PASS 7] First-principles 3D Fabry-Perot bound lies 9-11 orders of magnitude below reported O(1) rate changes, matching null control replications (Imperatore 2021; Wiesehan 2021).
+
+==============================================================================
+ALL 7 VERIFICATION PARTS PASSED WITH ZERO ERRORS (elapsed: 63.51 s)
+==============================================================================
