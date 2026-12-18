@@ -1,0 +1,92 @@
+========================================================================
+TEST 1: Symbolic LR cumulants, HS equivalence & TS integrability
+========================================================================
+  [PASS] 1a. LR cumulant + counterterm == -(g/2) G (Q_L-Q_R)(Q_L-Q_R)
+  [PASS] 1b. HS covariances (E[zL^2], E[zR^2], E[zL zR]) == (-G, -G, +G)
+  [PASS] 1c. Exact O(gamma^(3/2)) Girsanov TS commutator verified symbolically:
+             [d/dSigma_2, d/dSigma_1]|psi> = 4*gamma^(3/2)*Cov(Q1,Q2)*[w2(Q1-<Q1>)-w1(Q2-<Q2>)]|psi> != 0
+
+========================================================================
+TEST 2: Exact (1+1)D non-commuting causal-diamond QFT unraveling V[phi; S]
+========================================================================
+  [PASS] 2a. Microcausality: ||[Q1,Q2]||=0.00e+00, timelike ||[Q3,Q1]||=1.1844 > 0
+  [PASS] 2b. Foliation independence (Path 1 vs Path 2 for fixed z): ||V1-V2||=6.21e-17, ||psi1-psi2||=5.55e-17 (HS cross-check err=2.00e-15)
+  [PASS] 2c. Sigma_A={x1}      : |E[||psi~||^2]-1|=1.11e-16, ||E_P[|psi><psi|] - Phi_GDC||=1.11e-16
+  [PASS] 2c. Sigma_B={x2}      : |E[||psi~||^2]-1|=0.00e+00, ||E_P[|psi><psi|] - Phi_GDC||=8.33e-17
+  [PASS] 2c. Sigma_AB={x1,x2}  : |E[||psi~||^2]-1|=0.00e+00, ||E_P[|psi><psi|] - Phi_GDC||=3.33e-16
+  [PASS] 2c. Sigma_f={x1,x2,x3}: |E[||psi~||^2]-1|=2.55e-15, ||E_P[|psi><psi|] - Phi_GDC||=1.33e-15
+  [PASS] 2d. S = -1.0*G (real collapse)  : ||E[V rho0 V^dag] - Phi_GDC||=3.10e-16
+  [PASS] 2d. S =  0.0*G (complex QSD)    : ||E[V rho0 V^dag] - Phi_GDC||=1.51e-14
+  [PASS] 2d. S = +0.5*G (partial)        : ||E[V rho0 V^dag] - Phi_GDC||=3.74e-15
+  [PASS] 2d. S = (0.2+0.4i)*G (complex)  : ||E[V rho0 V^dag] - Phi_GDC||=4.50e-15
+  [PASS] 2d. S = +1.0*G (random unitary) : ||E[V rho0 V^dag] - Phi_GDC||=1.69e-16
+
+========================================================================
+TEST 3: Genuine localization / collapse (Condition (i)) vs unitary
+========================================================================
+  Initial variance Var_0(A) = 0.840000, Born weights |c1|^2=0.30, |c2|^2=0.70
+  [PASS] 3a. Delta^2= 0.5: E_P[Var]=5.667555e-01 <= bound=1.427565e+00, E_P[p1]=0.300000 (unitary Var=0.840000)
+  [PASS] 3a. Delta^2= 2.0: E_P[Var]=2.065830e-01 <= bound=6.743342e-01, E_P[p1]=0.300000 (unitary Var=0.840000)
+  [PASS] 3a. Delta^2= 8.0: E_P[Var]=6.525942e-03 <= bound=3.357312e-02, E_P[p1]=0.300000 (unitary Var=0.840000)
+  [PASS] 3a. Delta^2=25.0: E_P[Var]=7.824174e-07 <= bound=6.831068e-06, E_P[p1]=0.300000 (unitary Var=0.840000)
+  [PASS] 3b. Non-commuting H0!=0 3-event diamond: E_P[Var(Q3)]=0.018515 << unitary 0.972170 (reduction factor 52.51x)
+
+========================================================================
+TEST 4: Theorem 2 - Failure of Kolmogorov/martingale consistency
+========================================================================
+  [PASS] 4. Non-Markovian collapse (G12=0.35, S=-G):
+            ||E[M2|F1]-M1||_L2=1.3874e+01, |E_P2[p+(t1)]-|c+|^2|=2.2317e-03, |E_P2[rho_+-]-Phi_1|=8.5109e-02
+  [PASS] 4. Non-Markovian QSD      (G12=0.35, S=0):
+            ||E[M2|F1]-M1||_L2=2.4370e+00, |E_P2[p+(t1)]-|c+|^2|=8.5241e-03, |E_P2[rho_+-]-Phi_1|=4.4287e-02
+  [PASS] 4. Non-Markovian partial  (G12=0.35, S=+0.5G):
+            ||E[M2|F1]-M1||_L2=8.1646e-01, |E_P2[p+(t1)]-|c+|^2|=1.3581e-02, |E_P2[rho_+-]-Phi_1|=1.9030e-02
+  [PASS] 4. Non-Markovian unitary  (G12=0.35, S=+G):
+            ||E[M2|F1]-M1||_L2=0.0000e+00, |E_P2[p+(t1)]-|c+|^2|=0.0000e+00, |E_P2[rho_+-]-Phi_1|=0.0000e+00
+  [PASS] 4. Markovian collapse     (G12=0.00, S=-G):
+            ||E[M2|F1]-M1||_L2=6.5600e-16, |E_P2[p+(t1)]-|c+|^2|=5.5511e-17, |E_P2[rho_+-]-Phi_1|=5.5511e-17
+
+========================================================================
+TEST 5: Theorem 3 - Foliation dependence of fixed-measure Girsanov SDE
+========================================================================
+  [PASS] 5a. Diosi (2026) anti-Hermitian nonlinear TS: ||Path1-Path2||=4.60e-18
+  [PASS] 5b. Normalized linear collapse TS (cooked):   ||Path1-Path2||=6.66e-16
+  [PASS] 5c. Fixed-measure Girsanov collapse (Markovian): ||Path1-Path2||=1.6497e-04 at g=1e-3 (matches exact 4*g^(3/2) commutator, rel_err=1.31e-02)
+  [PASS] 5d. Non-Markovian Girsanov collapse (even at w=0, O(gamma)): ||Path1-Path2||=1.3833e-02 > 0
+
+========================================================================
+TEST 6: Theorem 4(a)-(b) - Bubble non-positivity & Martingale-Kraus bound
+========================================================================
+  [PASS] 6a. E_(f|A)(|++><++|) for G12=+0.0001: min eigenvalue = -1.1640e-08 < 0
+  [PASS] 6a. E_(f|A)(|++><++|) for G12=+0.0500: min eigenvalue = -2.9267e-03 < 0
+  [PASS] 6a. E_(f|A)(|++><++|) for G12=+0.3500: min eigenvalue = -1.8371e-01 < 0
+  [PASS] 6a. E_(f|A)(|++><++|) for G12=-0.3500: min eigenvalue = -1.8371e-01 < 0
+  [PASS] 6b. O(gamma) bubble generator <chi|L_(f|A)(|psi><psi|)|chi> = -0.023719 < 0
+  [PASS] 6c. Operator-martingale data-processing bound verified on singular/rank-1 Kraus ops
+  [PASS] 6d. GDC (1+1)D spacelike segments scale=5.0e-01: rho_12 = 0.353370
+  [PASS] 6d. GDC (1+1)D spacelike segments scale=1.0e-01: rho_12 = 0.548134
+  [PASS] 6d. GDC (1+1)D spacelike segments scale=1.0e-02: rho_12 = 0.684114
+  [PASS] 6d. GDC (1+1)D spacelike segments scale=1.0e-04: rho_12 = 0.802510
+  [PASS] 6d. GDC (1+1)D spacelike segments scale=1.0e-08: rho_12 = 0.886745
+
+========================================================================
+TEST 7: Theorem 4(c) - Meijer-G asymptotics & universal light-cone recoherence
+========================================================================
+  [PASS] 7a. GDC Meijer-G small-u log asymptotics (<1e-11 at u=1e-5) & G(8)=-0.145089 < 0
+  [PASS] 7b. At k0=32: GDC s(2pi/k0)/s(pi/k0)=1.176551e-06 (asymp 1.176549e-06); Pearle=4.726948e-06 (asymp 4.706194e-06)
+  [PASS] 7c. Martingale-Kraus collapse bound at k0=32: coh(T1)=1.93e-22 recoheres to coh(T2)=0.999941 => E_P[Var(T1)] >= 0.999882
+  [PASS] 7d. Heavy Klein-Gordon (m=5000, k0=16, dw=0.0256): s_KG(2pi/k0)/s_KG(pi/k0) = 1.882593e-05 << 1
+
+========================================================================
+TEST 8: Theorem 5 - Auxiliary-qubit mixedness & Paley-Wiener obstruction
+========================================================================
+  [PASS] 8a. Causal CPQM/auxiliary-qubit dilation on Sigma_1: conditional matter purity = 0.742700 (z1=0), 0.742700 (z1=1) < 1 (MIXED!)
+  [PASS] 8b. Paley-Wiener integral I(W) = W^3/3 - W + arctan(W) -> +infty (I(200)=2666468.23), ruling out causal past-lightcone factorization G = g * g~
+
+========================================================================
+TEST 9: Sanity check - Normal-ordering non-positivity on squeezed states
+========================================================================
+  [PASS] 9.  At r=0.8: <X^2>=0.100948 > 0, <:X^2:>=-0.399052 < 0 (normal ordering is NOT positive!)
+
+========================================================================
+ALL 9 VERIFICATION SUITES PASSED WITH ZERO FAILURES!
+========================================================================
