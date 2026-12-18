@@ -1,2 +1,3 @@
 monomial weights and frame variance identities through d=8
 qutrit chirps and squared Fourier orthogonality verified
+explicit collision-free F=2d/(d+1) unitary verified for d=3..6 and full G_d orbit for d=3,4

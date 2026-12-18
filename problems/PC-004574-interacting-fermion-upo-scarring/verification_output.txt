@@ -27,48 +27,76 @@ Parameters: t_par=1.0, t2=0.3, t_perp=1.2, Delta=0.4, U=1.0, V=-1.8
 
   [R=6, M=12, N=6] Sector (K=pi, Pi=-1): D_tot=924, D_sec=92, <r>=0.3834, t=2.6s
     UPO: E_HF=-3.715 (E_mid=-3.715), T=1.9409, omega=3.237, lam=0.5880 (lam/omega=0.182), ||P_sec|Phi>||^2=1.0000
-    Typ Slater control: mean ||P_sec|Phi>||^2=0.1005 (~1/2R=0.0833), real_param=0.046 (UPO=0.000)
-    IPR (D*sum c^2):  UPO=5.68 vs TypSlater=2.16 (2.63x) vs RungProd=3.83
-    LDOS-norm IPR:    UPO=5.42 vs TypSlater=2.04 (2.65x) vs RungProd=3.62
-    Memory Qbar_ret/Qbar_cross=5.88x | Revival F(t_pk1=0.82T)=0.3199 (5.2x F_inf, 2.3x RungProd, 7.4x TypSlater) | pk2(1.61T)=0.0585 (0.9x)
-    Tail P(x>5),P(x>8) in mid50: UPO=(0.0815, 0.0285) vs TypSlater=(0.0120, 0.0000) vs RungProd=(0.0377, 0.0101)
-    Orbit scar weight I_n (mid50): max=12.11 (Haar p90=1.91, p99=3.12), count>p99=6/46 (expected 0.5), excess chi99=+0.1204, M_scar99=5.5
+    Controls (n_typ=100, n_rung=200): mean ||P_sec|Phi_typ>||^2=0.0994 (~1/2R=0.0833), real_param=0.036 (UPO=0.000)
+    IPR (D*sum c^2):  UPO=5.68 | Typ=2.07±0.27 (CI [2.02,2.13], 2.74x, z=+13.52, p=0.0099) | Rung=3.95±0.98 (CI [3.82,4.09], z=+1.77, p=0.0398)
+    LDOS-norm IPR:    UPO=5.42 | Typ=1.98±0.23 (CI [1.93,2.03], 2.74x, z=+14.65, p=0.0099) | Rung=3.69±0.71 (CI [3.59,3.79], z=+2.43, p=0.0348)
+    Memory Qbar_ret/Qbar_cross=5.89x | Revival F(t_pk1=0.82T)=0.3199 (5.2x F_inf, Typ=0.0428±0.0207 z=+13.39 p=0.0099, Rung=0.1307±0.0595 [2.4x] z=+3.18 p=0.0050) | pk2(1.61T)=0.0585 (0.9x)
+    Window [mid20 ,   19 states]: P(x>5)=0.0625 vs Typ=0.0068±0.0193 (CI [0.0032,0.0105], z=+2.88, p=0.0198) | Rung=0.0313±0.0381 (z=+0.82, p=0.1144)
+      Tail P(x>8)=0.0000 vs Typ=0.0000±0.0000 (z=+0.00, p=1.0000) | Rung=0.0068±0.0177 (z=-0.39, p=1.0000)
+      LDOS-matched null (GOE p99=3.12, max I_tilde=6.16): count=2/19 (exp 0.2), chi99_LDOS=+0.0953, M_scar99_LDOS=1.8 | Typ32(p99=1.62): chi99=+0.1479 (3/19), Rung32(p99=3.59): chi99=+0.0953 (2/19)
+    Window [mid50 ,   46 states]: P(x>5)=0.0815 vs Typ=0.0100±0.0146 (CI [0.0074,0.0130], z=+4.89, p=0.0099) | Rung=0.0390±0.0286 (z=+1.49, p=0.1095)
+      Tail P(x>8)=0.0285 vs Typ=0.0002±0.0022 (z=+13.02, p=0.0099) | Rung=0.0110±0.0149 (z=+1.17, p=0.1144)
+      LDOS-matched null (GOE p99=3.12, max I_tilde=11.13): count=6/46 (exp 0.5), chi99_LDOS=+0.1204, M_scar99_LDOS=5.5 | Typ32(p99=1.62): chi99=+0.1857 (9/46), Rung32(p99=5.34): chi99=+0.0770 (4/46)
+    Window [heller,   50 states]: P(x>5)=0.0750 vs Typ=0.0100±0.0141 (CI [0.0074,0.0128], z=+4.62, p=0.0099) | Rung=0.0420±0.0266 (z=+1.24, p=0.1393)
+      Tail P(x>8)=0.0262 vs Typ=0.0002±0.0020 (z=+13.03, p=0.0099) | Rung=0.0115±0.0142 (z=+1.04, p=0.1244)
+      LDOS-matched null (GOE p99=3.12, max I_tilde=11.13): count=6/50 (exp 0.5), chi99_LDOS=+0.1100, M_scar99_LDOS=5.5 | Typ32(p99=1.62): chi99=+0.1700 (9/50), Rung32(p99=5.31): chi99=+0.0700 (4/50)
     Volume-law EE S_{L/2} (top 6 scarred, mean I_n=6.64): scarred=3.0904 vs bulk=3.2673 (local mc diff=-0.1469, rms=0.2539 vs bulk rms=0.1415)
     Microcanonical ETH RMS dev (scarred vs bulk): <nA-nB>=(0.0237 vs 0.0364), <nA nB>=(0.0683 vs 0.0332; mean=0.1797), <cA^d cB>=(0.1420 vs 0.0948), <c_j^d c_{j+1}>=(0.1293 vs 0.1027)
     Heller comb local peaks dE(mean I_n): -1.25(4.24), +2.25(2.59)
 
-  [R=7, M=14, N=7] Sector (K=0, Pi=-1): D_tot=3432, D_sec=266, <r>=0.5053, t=2.8s
+  [R=7, M=14, N=7] Sector (K=0, Pi=-1): D_tot=3432, D_sec=266, <r>=0.5053, t=3.4s
     UPO: E_HF=-4.308 (E_mid=-4.308), T=1.9393, omega=3.240, lam=0.5888 (lam/omega=0.182), ||P_sec|Phi>||^2=1.0000
-    Typ Slater control: mean ||P_sec|Phi>||^2=0.0774 (~1/2R=0.0714), real_param=0.014 (UPO=0.000)
-    IPR (D*sum c^2):  UPO=4.92 vs TypSlater=2.08 (2.36x) vs RungProd=4.25
-    LDOS-norm IPR:    UPO=4.77 vs TypSlater=2.05 (2.33x) vs RungProd=3.96
-    Memory Qbar_ret/Qbar_cross=4.94x | Revival F(t_pk1=0.84T)=0.2952 (16.0x F_inf, 5.6x RungProd, 24.2x TypSlater) | pk2(1.64T)=0.0994 (5.4x)
-    Tail P(x>5),P(x>8) in mid50: UPO=(0.0251, 0.0070) vs TypSlater=(0.0090, 0.0008) vs RungProd=(0.0118, 0.0020)
-    Orbit scar weight I_n (mid50): max=8.12 (Haar p90=1.88, p99=3.28), count>p99=7/133 (expected 1.3), excess chi99=+0.0426, M_scar99=5.7
+    Controls (n_typ=100, n_rung=200): mean ||P_sec|Phi_typ>||^2=0.0773 (~1/2R=0.0714), real_param=0.013 (UPO=0.000)
+    IPR (D*sum c^2):  UPO=4.92 | Typ=2.08±0.15 (CI [2.05,2.11], 2.37x, z=+18.49, p=0.0099) | Rung=3.70±0.98 (CI [3.57,3.84], z=+1.25, p=0.1144)
+    LDOS-norm IPR:    UPO=4.77 | Typ=2.04±0.14 (CI [2.01,2.06], 2.34x, z=+19.46, p=0.0099) | Rung=3.55±0.82 (CI [3.43,3.66], z=+1.50, p=0.0945)
+    Memory Qbar_ret/Qbar_cross=4.87x | Revival F(t_pk1=0.84T)=0.2952 (16.0x F_inf, Typ=0.0115±0.0051 z=+55.41 p=0.0099, Rung=0.0484±0.0406 [6.1x] z=+6.07 p=0.0050) | pk2(1.64T)=0.0994 (5.4x)
+    Window [mid20 ,   53 states]: P(x>5)=0.0531 vs Typ=0.0102±0.0127 (CI [0.0077,0.0126], z=+3.38, p=0.0198) | Rung=0.0186±0.0182 (z=+1.90, p=0.0647)
+      Tail P(x>8)=0.0177 vs Typ=0.0006±0.0032 (z=+5.29, p=0.0396) | Rung=0.0023±0.0067 (z=+2.30, p=0.1144)
+      LDOS-matched null (GOE p99=3.28, max I_tilde=8.33): count=7/53 (exp 0.5), chi99_LDOS=+0.1221, M_scar99_LDOS=6.5 | Typ32(p99=1.65): chi99=+0.2353 (13/53), Rung32(p99=2.93): chi99=+0.1221 (7/53)
+    Window [mid50 ,  133 states]: P(x>5)=0.0251 vs Typ=0.0088±0.0076 (CI [0.0074,0.0103], z=+2.16, p=0.0495) | Rung=0.0148±0.0112 (z=+0.92, p=0.1741)
+      Tail P(x>8)=0.0070 vs Typ=0.0005±0.0018 (z=+3.68, p=0.0693) | Rung=0.0028±0.0052 (z=+0.82, p=0.2786)
+      LDOS-matched null (GOE p99=3.28, max I_tilde=8.33): count=8/133 (exp 1.3), chi99_LDOS=+0.0502, M_scar99_LDOS=6.7 | Typ32(p99=1.62): chi99=+0.1253 (18/133), Rung32(p99=3.26): chi99=+0.0426 (7/133)
+    Window [heller,  142 states]: P(x>5)=0.0306 vs Typ=0.0087±0.0073 (CI [0.0073,0.0101], z=+3.01, p=0.0198) | Rung=0.0173±0.0114 (z=+1.17, p=0.1244)
+      Tail P(x>8)=0.0136 vs Typ=0.0005±0.0018 (z=+7.28, p=0.0099) | Rung=0.0038±0.0056 (z=+1.74, p=0.1095)
+      LDOS-matched null (GOE p99=3.28, max I_tilde=9.14): count=9/142 (exp 1.4), chi99_LDOS=+0.0534, M_scar99_LDOS=7.6 | Typ32(p99=1.63): chi99=+0.1308 (20/142), Rung32(p99=3.78): chi99=+0.0323 (6/142)
     Volume-law EE S_{L/2} (top 6 scarred, mean I_n=5.55): scarred=3.7645 vs bulk=3.8184 (local mc diff=-0.1023, rms=0.1592 vs bulk rms=0.0539)
     Microcanonical ETH RMS dev (scarred vs bulk): <nA-nB>=(0.0104 vs 0.0223), <nA nB>=(0.0278 vs 0.0160; mean=0.2161), <cA^d cB>=(0.0751 vs 0.0644), <c_j^d c_{j+1}>=(0.1070 vs 0.0744)
     Heller comb local peaks dE(mean I_n): -0.25(2.29), +3.25(2.99)
 
-  [R=8, M=16, N=8] Sector (K=pi, Pi=+1): D_tot=12870, D_sec=850, <r>=0.5315, t=5.1s
+  [R=8, M=16, N=8] Sector (K=pi, Pi=+1): D_tot=12870, D_sec=850, <r>=0.5315, t=13.1s
     UPO: E_HF=-4.906 (E_mid=-4.906), T=1.9384, omega=3.241, lam=0.5893 (lam/omega=0.182), ||P_sec|Phi>||^2=1.0000
-    Typ Slater control: mean ||P_sec|Phi>||^2=0.0667 (~1/2R=0.0625), real_param=0.003 (UPO=0.000)
-    IPR (D*sum c^2):  UPO=6.02 vs TypSlater=2.04 (2.95x) vs RungProd=3.23
-    LDOS-norm IPR:    UPO=5.85 vs TypSlater=2.01 (2.92x) vs RungProd=3.22
-    Memory Qbar_ret/Qbar_cross=5.75x | Revival F(t_pk1=0.84T)=0.2446 (34.6x F_inf, 11.1x RungProd, 83.6x TypSlater) | pk2(1.70T)=0.0635 (9.0x)
-    Tail P(x>5),P(x>8) in mid50: UPO=(0.0288, 0.0178) vs TypSlater=(0.0068, 0.0006) vs RungProd=(0.0139, 0.0035)
-    Orbit scar weight I_n (mid50): max=18.26 (Haar p90=1.87, p99=3.29), count>p99=20/425 (expected 4.2), excess chi99=+0.0371, M_scar99=15.7
+    Controls (n_typ=100, n_rung=200): mean ||P_sec|Phi_typ>||^2=0.0662 (~1/2R=0.0625), real_param=0.004 (UPO=0.000)
+    IPR (D*sum c^2):  UPO=6.02 | Typ=2.05±0.09 (CI [2.03,2.07], 2.93x, z=+44.25, p=0.0099) | Rung=3.39±0.99 (CI [3.25,3.53], z=+2.64, p=0.0299)
+    LDOS-norm IPR:    UPO=5.85 | Typ=2.03±0.10 (CI [2.01,2.05], 2.89x, z=+38.24, p=0.0099) | Rung=3.37±0.90 (CI [3.25,3.50], z=+2.76, p=0.0299)
+    Memory Qbar_ret/Qbar_cross=6.04x | Revival F(t_pk1=0.84T)=0.2446 (34.6x F_inf, Typ=0.0037±0.0023 z=+105.39 p=0.0099, Rung=0.0214±0.0166 [11.4x] z=+13.45 p=0.0050) | pk2(1.70T)=0.0635 (9.0x)
+    Window [mid20 ,  170 states]: P(x>5)=0.0515 vs Typ=0.0104±0.0081 (CI [0.0089,0.0119], z=+5.10, p=0.0099) | Rung=0.0150±0.0136 (z=+2.68, p=0.0199)
+      Tail P(x>8)=0.0294 vs Typ=0.0006±0.0020 (z=+14.70, p=0.0099) | Rung=0.0041±0.0064 (z=+3.96, p=0.0199)
+      LDOS-matched null (GOE p99=3.29, max I_tilde=18.76): count=14/170 (exp 1.7), chi99_LDOS=+0.0724, M_scar99_LDOS=12.3 | Typ32(p99=1.61): chi99=+0.1724 (31/170), Rung32(p99=3.57): chi99=+0.0724 (14/170)
+    Window [mid50 ,  425 states]: P(x>5)=0.0288 vs Typ=0.0087±0.0049 (CI [0.0077,0.0097], z=+4.06, p=0.0099) | Rung=0.0117±0.0075 (z=+2.27, p=0.0199)
+      Tail P(x>8)=0.0178 vs Typ=0.0006±0.0012 (z=+13.92, p=0.0099) | Rung=0.0024±0.0032 (z=+4.79, p=0.0050)
+      LDOS-matched null (GOE p99=3.29, max I_tilde=18.76): count=20/425 (exp 4.2), chi99_LDOS=+0.0371, M_scar99_LDOS=15.7 | Typ32(p99=1.60): chi99=+0.1241 (57/425), Rung32(p99=2.96): chi99=+0.0441 (23/425)
+    Window [heller,  434 states]: P(x>5)=0.0282 vs Typ=0.0085±0.0048 (CI [0.0076,0.0095], z=+4.04, p=0.0099) | Rung=0.0115±0.0073 (z=+2.27, p=0.0199)
+      Tail P(x>8)=0.0174 vs Typ=0.0006±0.0012 (z=+13.92, p=0.0099) | Rung=0.0024±0.0031 (z=+4.79, p=0.0050)
+      LDOS-matched null (GOE p99=3.29, max I_tilde=18.76): count=20/434 (exp 4.3), chi99_LDOS=+0.0361, M_scar99_LDOS=15.7 | Typ32(p99=1.60): chi99=+0.1213 (57/434), Rung32(p99=2.92): chi99=+0.0453 (24/434)
     Volume-law EE S_{L/2} (top 21 scarred, mean I_n=7.82): scarred=4.7680 vs bulk=4.7989 (local mc diff=-0.0271, rms=0.0669 vs bulk rms=0.0380)
     Microcanonical ETH RMS dev (scarred vs bulk): <nA-nB>=(0.0129 vs 0.0119), <nA nB>=(0.0148 vs 0.0080; mean=0.2277), <cA^d cB>=(0.0354 vs 0.0340), <c_j^d c_{j+1}>=(0.0304 vs 0.0433)
     Heller comb local peaks dE(mean I_n): -3.25(2.19), +0.75(2.74)
 
-  [R=9, M=18, N=9] Sector (K=0, Pi=+1): D_tot=48620, D_sec=2774, <r>=0.5314, t=21.0s
+  [R=9, M=18, N=9] Sector (K=0, Pi=+1): D_tot=48620, D_sec=2774, <r>=0.5314, t=112.5s
     UPO: E_HF=-5.533 (E_mid=-5.533), T=1.9390, omega=3.240, lam=0.5890 (lam/omega=0.182), ||P_sec|Phi>||^2=1.0000
-    Typ Slater control: mean ||P_sec|Phi>||^2=0.0576 (~1/2R=0.0556), real_param=0.002 (UPO=0.000)
-    IPR (D*sum c^2):  UPO=4.48 vs TypSlater=2.02 (2.22x) vs RungProd=2.58
-    LDOS-norm IPR:    UPO=4.38 vs TypSlater=2.00 (2.19x) vs RungProd=2.62
-    Memory Qbar_ret/Qbar_cross=4.40x | Revival F(t_pk1=0.84T)=0.2017 (124.9x F_inf, 25.3x RungProd, 168.5x TypSlater) | pk2(1.65T)=0.0323 (20.0x)
-    Tail P(x>5),P(x>8) in mid50: UPO=(0.0306, 0.0125) vs TypSlater=(0.0073, 0.0002) vs RungProd=(0.0098, 0.0012)
-    Orbit scar weight I_n (mid50): max=18.78 (Haar p90=1.91, p99=3.17), count>p99=85/1387 (expected 13.9), excess chi99=+0.0513, M_scar99=71.1
+    Controls (n_typ=100, n_rung=200): mean ||P_sec|Phi_typ>||^2=0.0571 (~1/2R=0.0556), real_param=0.001 (UPO=0.000)
+    IPR (D*sum c^2):  UPO=4.48 | Typ=2.02±0.04 (CI [2.01,2.03], 2.22x, z=+55.02, p=0.0099) | Rung=2.77±0.55 (CI [2.70,2.85], z=+3.10, p=0.0299)
+    LDOS-norm IPR:    UPO=4.38 | Typ=1.99±0.05 (CI [1.99,2.00], 2.20x, z=+50.50, p=0.0099) | Rung=2.80±0.54 (CI [2.73,2.88], z=+2.95, p=0.0299)
+    Memory Qbar_ret/Qbar_cross=4.47x | Revival F(t_pk1=0.84T)=0.2017 (124.9x F_inf, Typ=0.0011±0.0007 z=+305.76 p=0.0099, Rung=0.0142±0.0189 [14.2x] z=+9.90 p=0.0050) | pk2(1.65T)=0.0323 (20.0x)
+    Window [mid20 ,  555 states]: P(x>5)=0.0084 vs Typ=0.0078±0.0040 (CI [0.0070,0.0086], z=+0.15, p=0.4158) | Rung=0.0070±0.0068 (z=+0.21, p=0.3134)
+      Tail P(x>8)=0.0011 vs Typ=0.0005±0.0008 (z=+0.69, p=0.2673) | Rung=0.0008±0.0017 (z=+0.18, p=0.2537)
+      LDOS-matched null (GOE p99=3.17, max I_tilde=6.36): count=18/555 (exp 5.5), chi99_LDOS=+0.0224, M_scar99_LDOS=12.4 | Typ32(p99=1.60): chi99=+0.0783 (49/555), Rung32(p99=2.07): chi99=+0.0567 (37/555)
+    Window [mid50 , 1387 states]: P(x>5)=0.0306 vs Typ=0.0075±0.0029 (CI [0.0070,0.0081], z=+7.99, p=0.0099) | Rung=0.0102±0.0069 (z=+2.97, p=0.0199)
+      Tail P(x>8)=0.0125 vs Typ=0.0004±0.0005 (z=+23.56, p=0.0099) | Rung=0.0016±0.0023 (z=+4.71, p=0.0149)
+      LDOS-matched null (GOE p99=3.17, max I_tilde=19.84): count=96/1387 (exp 13.9), chi99_LDOS=+0.0592, M_scar99_LDOS=82.1 | Typ32(p99=1.59): chi99=+0.1609 (237/1387), Rung32(p99=2.40): chi99=+0.0974 (149/1387)
+    Window [heller, 1369 states]: P(x>5)=0.0307 vs Typ=0.0076±0.0029 (CI [0.0070,0.0081], z=+7.93, p=0.0099) | Rung=0.0102±0.0069 (z=+2.99, p=0.0199)
+      Tail P(x>8)=0.0125 vs Typ=0.0004±0.0005 (z=+24.25, p=0.0099) | Rung=0.0016±0.0023 (z=+4.68, p=0.0149)
+      LDOS-matched null (GOE p99=3.17, max I_tilde=19.84): count=95/1369 (exp 13.7), chi99_LDOS=+0.0594, M_scar99_LDOS=81.3 | Typ32(p99=1.59): chi99=+0.1624 (236/1369), Rung32(p99=2.40): chi99=+0.0988 (149/1369)
     Volume-law EE S_{L/2} (top 69 scarred, mean I_n=6.52): scarred=5.2460 vs bulk=5.2543 (local mc diff=-0.0039, rms=0.0160 vs bulk rms=0.0124)
     Microcanonical ETH RMS dev (scarred vs bulk): <nA-nB>=(0.0069 vs 0.0074), <nA nB>=(0.0050 vs 0.0038; mean=0.2367), <cA^d cB>=(0.0182 vs 0.0196), <c_j^d c_{j+1}>=(0.0217 vs 0.0194)
     Heller comb local peaks dE(mean I_n): -2.25(2.06), +1.75(2.38)
@@ -76,17 +104,20 @@ Parameters: t_par=1.0, t2=0.3, t_perp=1.2, Delta=0.4, U=1.0, V=-1.8
   [Volume-law EE scaling] dS/dR (R=6..9): scarred=0.7470/rung vs bulk=0.6941/rung (even-R exact half-cut R=6->8: scarred=0.8388/rung vs bulk=0.7658/rung; exact Page limit = ln(2)=0.6931/rung)
 
 --- PART 6: DELOCALIZED METALLIC FERMI-SEA UPO CONFIRMATION (R=8, M=16, N=8) ---
-  Sector (phase_T=+1, Pi=-1): D_sec=814, <r>=0.5383, E_HF=-4.826 (E_mid=-4.826)
+  Sector (phase_T=+1, Pi=-1): D_sec=814, <r>=0.5383, E_HF=-4.826 (E_mid=-4.826), n_typ=100
   Orbit properties: ||P_off||_F=1.323 > 0, <n_A n_B>_UPO=0.1094 > 0, T=1.8914, lam=0.3265 (lam/omega=0.0983, |det-1|=7.28e-06)
-  Scarring: IPR=7.45 (vs RMT 2.00), max(I50)=23.01 (Haar p99=4.20), chi99=+0.0563, revival pk1@0.85T=0.2579 (28.2x F_inf)
-  Thermal bulk coexistence (top 20 scarred vs 40 bulk): EE=4.7765±0.0969 vs 4.7732±0.0663, <n_A n_B>=0.2339 vs 0.2389
+  Scarring: IPR=7.45 vs Typ=2.04±0.08 (z=+68.53, p=0.0099), LDOS_IPR=6.13 vs Typ=2.01±0.08 (z=+51.77, p=0.0099), revival pk1@0.85T=0.2579 (28.2x F_inf; Typ=0.0035±0.0017, z=+150.82, p=0.0099)
+    Metallic [mid20 , 163]: maxI=22.18, maxI_tilde=18.14, chi99_LDOS=+0.0452 (9/163)
+    Metallic [mid50 , 407]: maxI=23.01, maxI_tilde=18.14, chi99_LDOS=+0.0367 (19/407), Typ24(p99=1.67) chi99=+0.1595
+    Metallic [heller, 429]: maxI=36.18, maxI_tilde=26.49, chi99_LDOS=+0.0413 (22/429)
+  Thermal bulk coexistence (top 20 scarred vs 40 bulk): EE=4.7765±0.0969 vs 4.7992±0.0532, <n_A n_B>=0.2339 vs 0.2374
 
-==============================================================================
-SUMMARY TABLE (FIXED HALF-FILLING nu = 1/2, TI UPO FAMILY)
-  R   M   N   D_sec   <r>     IPR/Typ  Qbar_mem  chi_99   M_scar99  S_scar   S_bulk
-   6  12   6     92  0.3834    2.63x     5.88x  +0.1204      5.5    3.0904   3.2673
-   7  14   7    266  0.5053    2.36x     4.94x  +0.0426      5.7    3.7645   3.8184
-   8  16   8    850  0.5315    2.95x     5.75x  +0.0371     15.7    4.7680   4.7989
-   9  18   9   2774  0.5314    2.22x     4.40x  +0.0513     71.1    5.2460   5.2543
-==============================================================================
-ALL VERIFICATION ASSERTIONS PASSED in 52.74s.
+================================================================================================
+SUMMARY TABLE (FIXED HALF-FILLING nu = 1/2, TI UPO FAMILY, ENLARGED CONTROLS & LDOS NULL)
+  R   M   D_sec   <r>    IPR/Typ  z_IPR   z_Rev   Mem   chi99_Hel  M_Hel   chi99_50   M_50    S_scar  S_bulk
+   6  12     92  0.3834   2.74x   +13.5   +13.4  5.89x   +0.1100     5.5   +0.1204     5.5   3.0904  3.2673
+   7  14    266  0.5053   2.37x   +18.5   +55.4  4.87x   +0.0534     7.6   +0.0502     6.7   3.7645  3.8184
+   8  16    850  0.5315   2.93x   +44.3  +105.4  6.04x   +0.0361    15.7   +0.0371    15.7   4.7680  4.7989
+   9  18   2774  0.5314   2.22x   +55.0  +305.8  4.47x   +0.0594    81.3   +0.0592    82.1   5.2460  5.2543
+================================================================================================
+ALL VERIFICATION ASSERTIONS PASSED in 160.58s.

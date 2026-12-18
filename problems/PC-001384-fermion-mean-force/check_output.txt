@@ -1,4 +1,30 @@
+[Part 1: Narrow-band rational enclosure ([-1e-4, 1e-4], lam=3, beta=1)]
 spectator probability in millionths (307776, 307777)
 second order in millionths (238205, 238206)
 continuum gap in millionths (67771, 71372)
 order 16 trace-distance error below one millionth True
+
+[Part 2: Broad flat-band continuum J=[-1,1], beta=1.0, U=2.0, M_J=1.0 (cheb_err=2.16e-15)]
+  Order-8 quadrature check (q=4 vs q=5, 390625 nodes): max |dR_8(lam=1)|=2.29e-14
+
+  Case lam=1.2 (lam^2*M_J=1.44, a=1.20):
+    Matsubara exact: <n2>=0.3458864429, <n1>=0.3864976087
+    200-mode GL ED : <n2>=0.3458864429, <n1>=0.3864976087 (ref diff=1.67e-16)
+    Weak 2nd-order Taylor: <n2>=0.3429056040 (|<n2> err|=2.98e-03, D_tr=5.99e-03)
+    Order  0 (q=1): <n2>=0.3621096887, <n1>=0.3621096887, D_tr=3.25e-02, unnorm_err=3.59e-01 <= cert 8.18e-01
+    Order  2 (q=8): <n2>=0.3475661436, <n1>=0.3839860904, D_tr=3.35e-03, unnorm_err=3.87e-02 <= cert 9.08e-02
+    Order  4 (q=6): <n2>=0.3459691792, <n1>=0.3863742755, D_tr=1.65e-04, unnorm_err=1.79e-03 <= cert 4.26e-03
+    Order  6 (q=5): <n2>=0.3458886312, <n1>=0.3864943530, D_tr=4.35e-06, unnorm_err=4.51e-05 <= cert 1.08e-04
+    Order  8 (q=4): <n2>=0.3458864786, <n1>=0.3864975557, D_tr=7.08e-08, unnorm_err=7.14e-07 <= cert 1.73e-06 (+quad 1.26e-13)
+
+  Case lam=1.5 (lam^2*M_J=2.25, a=1.50):
+    Matsubara exact: <n2>=0.3388545300, <n1>=0.3970573701
+    200-mode GL ED : <n2>=0.3388545300, <n1>=0.3970573701 (ref diff=6.55e-15)
+    Weak 2nd-order Taylor: <n2>=0.3321033063 (|<n2> err|=6.75e-03, D_tr=1.36e-02)
+    Order  0 (q=1): <n2>=0.3621096887, <n1>=0.3621096887, D_tr=4.66e-02, unnorm_err=5.98e-01 <= cert 1.38e+00
+    Order  2 (q=8): <n2>=0.3421148931, <n1>=0.3921858618, D_tr=6.50e-03, unnorm_err=9.71e-02 <= cert 2.28e-01
+    Order  4 (q=6): <n2>=0.3390973487, <n1>=0.3966957543, D_tr=4.83e-04, unnorm_err=6.92e-03 <= cert 1.65e-02
+    Order  6 (q=5): <n2>=0.3388645363, <n1>=0.3970424995, D_tr=1.99e-05, unnorm_err=2.71e-04 <= cert 6.52e-04
+    Order  8 (q=4): <n2>=0.3388547850, <n1>=0.3970569917, D_tr=5.06e-07, unnorm_err=6.69e-06 <= cert 1.62e-05 (+quad 7.50e-13)
+
+  Theorem 2 discretization check (Nb=8 vs continuum, lam=1.5): D_tr=4.79e-15 <= bound 1.56e-13

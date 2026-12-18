@@ -586,6 +586,33 @@ def smooth_ldos_ipr(K, c_probs):
     return float(np.sum(c_probs ** 2) / np.sum(p_bar ** 2))
 
 
+def bootstrap_mean_ci(arr, rng, n_boot=2000):
+    """Return (mean, sample_sd, boot_se, ci95_lo, ci95_hi) for a 1D sample."""
+    a = np.asarray(arr, dtype=np.float64)
+    n = len(a)
+    mean = float(np.mean(a))
+    sd = float(np.std(a, ddof=1)) if n > 1 else 0.0
+    idx = rng.integers(0, n, size=(n_boot, n))
+    bmeans = np.mean(a[idx], axis=1)
+    bse = float(np.std(bmeans, ddof=1))
+    lo = float(np.percentile(bmeans, 2.5))
+    hi = float(np.percentile(bmeans, 97.5))
+    return mean, sd, bse, lo, hi
+
+
+def z_and_emp_p(val, arr):
+    """Return (z_score, one_sided_empirical_p) of val relative to control sample arr."""
+    a = np.asarray(arr, dtype=np.float64)
+    mean = float(np.mean(a))
+    sd = float(np.std(a, ddof=1)) if len(a) > 1 else 0.0
+    if sd <= 1e-15:
+        z = 0.0 if abs(val - mean) <= 1e-15 else (1e6 if val > mean else -1e6)
+    else:
+        z = float((val - mean) / sd)
+    emp_p = float((1 + int(np.sum(a >= val))) / (len(a) + 1))
+    return z, emp_p
+
+
 def sample_energy_matched_slater(R, N, h_mat, W_mat, E_target, n_samples, seed):
     """Sample n_samples energy-matched random Slater determinants on Gr(N, 2R)."""
     M = 2 * R
@@ -853,6 +880,12 @@ def main():
         ipr_loc_upo = smooth_ldos_ipr(K_ldos, c0_full)
         F_inf = float(np.sum(c0_full ** 2))
 
+        # Smooth LDOS envelope of orbit-averaged density -> LDOS-matched scar weight I_tilde_n
+        c_orb_bar = I_all / D_sec
+        p_ldos_orb = K_ldos @ c_orb_bar
+        ldos_factor = np.maximum(D_sec * p_ldos_orb, 1e-15)
+        I_tilde_all = I_all / ldos_factor
+
         # Short-time quantum revivals F(t)
         t_grid = np.linspace(0.0, 3.5 * T_upo, 351)
         Ft = np.abs(np.exp(-1j * np.outer(t_grid, evals)) @ c0_full) ** 2
@@ -861,22 +894,23 @@ def main():
         t_pk1, f_pk1 = float(t_grid[w1][np.argmax(Ft[w1])]), float(np.max(Ft[w1]))
         t_pk2, f_pk2 = float(t_grid[w2][np.argmax(Ft[w2])]), float(np.max(Ft[w2]))
 
-        # Middle 50% bulk window (spans ~2 Heller periods omega)
+        # Three evaluation windows:
+        #   mid20  = original middle 20%
+        #   mid50  = middle 50% bulk
+        #   heller = a priori classical Heller-period window |E - E_mid| <= omega_UPO
+        mid20 = np.arange(int(0.40 * D_sec), int(0.60 * D_sec))
         i25, i75 = D_sec // 4, 3 * D_sec // 4
         mid50 = np.arange(i25, i75)
+        w_heller = np.where(np.abs(evals - E_mid) <= omega_upo)[0]
         I50 = I_all[mid50]
-        x_upo_50 = ov_orb_all[mid50, :].ravel()
 
-        # Exact Haar/GOE null distribution for orbit-averaged I_n
+        # Orbit-Gram GOE null distribution for I_n (reweighted via I_tilde_n for LDOS-matched null)
         rng = np.random.default_rng(1000 + R)
         R_haar = rng.normal(size=(D_sec, 4000))
         R_haar /= np.linalg.norm(R_haar, axis=0, keepdims=True)
         I_haar = D_sec * np.mean(np.abs(R_haar.T @ UPO_mat) ** 2, axis=1)
         p90_h = float(np.percentile(I_haar, 90))
         p99_h = float(np.percentile(I_haar, 99))
-        chi99 = float(np.mean(I50 > p99_h) - 0.01)
-        n_above_99 = int(np.sum(I50 > p99_h))
-        m_scar_99 = chi99 * len(mid50)
 
         # Energy- and symmetry-matched typical Slater determinants on Gr(R, 2R)
         # and generic rung-product Slater determinants (same N_j = 1 subspace!)
@@ -911,9 +945,7 @@ def main():
             rung_leg[:, j] = np.where(pair == 1, 0, 1)
 
         def proj_rung_product(U_occ):
-            # U_occ has 2x1 spinor in rows [2j:2j+2], col j
-            spinors = np.array([U_occ[2 * j : 2 * j + 2, j] for j in range(R)])  # (R, 2)
-            # amplitude is prod_j spinors[j, rung_leg[:, j]]
+            spinors = np.array([U_occ[2 * j : 2 * j + 2, j] for j in range(R)])
             amps = np.ones(len(ti_states), dtype=np.complex128)
             for j in range(R):
                 amps *= spinors[j, rung_leg[:, j]]
@@ -922,40 +954,53 @@ def main():
             pw = float(np.vdot(vec, vec).real)
             return vec, pw
 
-        n_typ = 20 if R <= 8 else 12
-        U_typ_list = sample_energy_matched_slater(R, N, h_m, W_m, E_upo, n_typ, seed=200 + R)
-        typ_x_50, typ_pw, typ_ipr, typ_ipr_loc, typ_real, typ_qcross, typ_pk1 = [], [], [], [], [], [], []
+        n_typ = 100
+        n_rung = 200
+        U_typ_list = sample_energy_matched_slater(R, N, h_m, W_m, E_upo, n_typ, seed=1200 + R)
         phases_w1 = np.exp(-1j * np.outer(t_grid[w1], evals))
-        for U_r in U_typ_list:
-            vec, pw = proj_general_slater(U_r)
-            if pw < 1e-10:
-                continue
-            vn = vec / np.sqrt(pw)
-            ct = np.abs(evecs.T @ vn) ** 2
-            typ_pw.append(pw)
-            typ_real.append(float(np.abs(np.vdot(vn.conj(), vn)) ** 2))
-            typ_ipr.append(float(D_sec * np.sum(ct ** 2)))
-            typ_ipr_loc.append(smooth_ldos_ipr(K_ldos, ct))
-            typ_qcross.append(float(np.sum(c0_full * ct)))
-            typ_x_50.append(D_sec * ct[mid50])
-            typ_pk1.append(float(np.max(np.abs(phases_w1 @ ct) ** 2)))
-        typ_x_50 = np.concatenate(typ_x_50)
 
+        def eval_control_ensemble(U_list, proj_fn):
+            pws, reals, iprs, ilocs, qcross, pk1s = [], [], [], [], [], []
+            x_full_list = []
+            p5_w = {wname: [] for wname in ("mid20", "mid50", "heller")}
+            p8_w = {wname: [] for wname in ("mid20", "mid50", "heller")}
+            win_map = {"mid20": mid20, "mid50": mid50, "heller": w_heller}
+            for U_r in U_list:
+                vec, pw = proj_fn(U_r)
+                if pw < 1e-10:
+                    continue
+                vn = vec / np.sqrt(pw)
+                ct = np.abs(evecs.T @ vn) ** 2
+                x_all = D_sec * ct
+                x_full_list.append(x_all)
+                pws.append(pw)
+                reals.append(float(np.abs(np.vdot(vn.conj(), vn)) ** 2))
+                iprs.append(float(D_sec * np.sum(ct ** 2)))
+                ilocs.append(smooth_ldos_ipr(K_ldos, ct))
+                qcross.append(float(np.sum(c0_full * ct)))
+                pk1s.append(float(np.max(np.abs(phases_w1 @ ct) ** 2)))
+                for wname, widx in win_map.items():
+                    p5_w[wname].append(float(np.mean(x_all[widx] > 5.0)))
+                    p8_w[wname].append(float(np.mean(x_all[widx] > 8.0)))
+            return dict(
+                n=len(iprs),
+                pw=np.array(pws),
+                real=np.array(reals),
+                ipr=np.array(iprs),
+                iloc=np.array(ilocs),
+                qcross=np.array(qcross),
+                pk1=np.array(pk1s),
+                X=np.array(x_full_list),
+                p5=p5_w,
+                p8=p8_w,
+            )
+
+        ctrl_typ = eval_control_ensemble(U_typ_list, proj_general_slater)
         U_rung_list = sample_energy_matched_rung_product(
-            R, p["t_perp"], p["Delta"], p["V"], E_upo, 30, seed=300 + R
+            R, p["t_perp"], p["Delta"], p["V"], E_upo, n_rung, seed=1300 + R
         )
-        rung_x_50, rung_ipr, rung_ipr_loc, rung_pk1 = [], [], [], []
-        for U_rp in U_rung_list:
-            vec, pw = proj_rung_product(U_rp)
-            if pw < 1e-10:
-                continue
-            vn = vec / np.sqrt(pw)
-            ct = np.abs(evecs.T @ vn) ** 2
-            rung_ipr.append(float(D_sec * np.sum(ct ** 2)))
-            rung_ipr_loc.append(smooth_ldos_ipr(K_ldos, ct))
-            rung_x_50.append(D_sec * ct[mid50])
-            rung_pk1.append(float(np.max(np.abs(phases_w1 @ ct) ** 2)))
-        rung_x_50 = np.concatenate(rung_x_50)
+        ctrl_rung = eval_control_ensemble(U_rung_list, proj_rung_product)
+        assert ctrl_typ["n"] >= 80 and ctrl_rung["n"] >= 160
 
         # Microcanonical ETH & Volume-Law EE comparison:
         # Compare top scarred eigenstates in middle 50% (top 5% or at least 6 states)
@@ -1026,10 +1071,25 @@ def main():
         ee_scaling_scar.append(st_top["ee_mean"])
         ee_scaling_bulk.append(st_bulk["ee_mean"])
 
-        mem_ratio = F_inf / float(np.mean(typ_qcross))
-        ipr_ratio_typ = ipr_upo / float(np.mean(typ_ipr))
-        ipr_loc_ratio_typ = ipr_loc_upo / float(np.mean(typ_ipr_loc))
-        rev_ratio_rung = f_pk1 / float(np.mean(rung_pk1))
+        mem_ratio = F_inf / float(np.mean(ctrl_typ["qcross"]))
+        m_ipr_t, sd_ipr_t, _, lo_ipr_t, hi_ipr_t = bootstrap_mean_ci(ctrl_typ["ipr"], rng)
+        z_ipr_t, p_ipr_t = z_and_emp_p(ipr_upo, ctrl_typ["ipr"])
+        m_ipr_r, sd_ipr_r, _, lo_ipr_r, hi_ipr_r = bootstrap_mean_ci(ctrl_rung["ipr"], rng)
+        z_ipr_r, p_ipr_r = z_and_emp_p(ipr_upo, ctrl_rung["ipr"])
+
+        m_iloc_t, sd_iloc_t, _, lo_iloc_t, hi_iloc_t = bootstrap_mean_ci(ctrl_typ["iloc"], rng)
+        z_iloc_t, p_iloc_t = z_and_emp_p(ipr_loc_upo, ctrl_typ["iloc"])
+        m_iloc_r, sd_iloc_r, _, lo_iloc_r, hi_iloc_r = bootstrap_mean_ci(ctrl_rung["iloc"], rng)
+        z_iloc_r, p_iloc_r = z_and_emp_p(ipr_loc_upo, ctrl_rung["iloc"])
+
+        m_pk1_t, sd_pk1_t, _, lo_pk1_t, hi_pk1_t = bootstrap_mean_ci(ctrl_typ["pk1"], rng)
+        z_pk1_t, p_pk1_t = z_and_emp_p(f_pk1, ctrl_typ["pk1"])
+        m_pk1_r, sd_pk1_r, _, lo_pk1_r, hi_pk1_r = bootstrap_mean_ci(ctrl_rung["pk1"], rng)
+        z_pk1_r, p_pk1_r = z_and_emp_p(f_pk1, ctrl_rung["pk1"])
+
+        ipr_ratio_typ = ipr_upo / m_ipr_t
+        ipr_loc_ratio_typ = ipr_loc_upo / m_iloc_t
+        rev_ratio_rung = f_pk1 / m_pk1_r
 
         # Print detailed report for this R
         print(
@@ -1041,33 +1101,85 @@ def main():
             f"lam={lam_upo:.4f} (lam/omega={lam_upo / omega_upo:.3f}), ||P_sec|Phi>||^2=1.0000"
         )
         print(
-            f"    Typ Slater control: mean ||P_sec|Phi>||^2={np.mean(typ_pw):.4f} (~1/2R={1/(2*R):.4f}), "
-            f"real_param={np.mean(typ_real):.3f} (UPO={real_upo:.3f})"
+            f"    Controls (n_typ={ctrl_typ['n']}, n_rung={ctrl_rung['n']}): "
+            f"mean ||P_sec|Phi_typ>||^2={np.mean(ctrl_typ['pw']):.4f} (~1/2R={1/(2*R):.4f}), "
+            f"real_param={np.mean(ctrl_typ['real']):.3f} (UPO={real_upo:.3f})"
         )
         print(
-            f"    IPR (D*sum c^2):  UPO={ipr_upo:.2f} vs TypSlater={np.mean(typ_ipr):.2f} ({ipr_ratio_typ:.2f}x) "
-            f"vs RungProd={np.mean(rung_ipr):.2f}"
+            f"    IPR (D*sum c^2):  UPO={ipr_upo:.2f} | Typ={m_ipr_t:.2f}±{sd_ipr_t:.2f} "
+            f"(CI [{lo_ipr_t:.2f},{hi_ipr_t:.2f}], {ipr_ratio_typ:.2f}x, z={z_ipr_t:+.2f}, p={p_ipr_t:.4f}) | "
+            f"Rung={m_ipr_r:.2f}±{sd_ipr_r:.2f} (CI [{lo_ipr_r:.2f},{hi_ipr_r:.2f}], z={z_ipr_r:+.2f}, p={p_ipr_r:.4f})"
         )
         print(
-            f"    LDOS-norm IPR:    UPO={ipr_loc_upo:.2f} vs TypSlater={np.mean(typ_ipr_loc):.2f} ({ipr_loc_ratio_typ:.2f}x) "
-            f"vs RungProd={np.mean(rung_ipr_loc):.2f}"
+            f"    LDOS-norm IPR:    UPO={ipr_loc_upo:.2f} | Typ={m_iloc_t:.2f}±{sd_iloc_t:.2f} "
+            f"(CI [{lo_iloc_t:.2f},{hi_iloc_t:.2f}], {ipr_loc_ratio_typ:.2f}x, z={z_iloc_t:+.2f}, p={p_iloc_t:.4f}) | "
+            f"Rung={m_iloc_r:.2f}±{sd_iloc_r:.2f} (CI [{lo_iloc_r:.2f},{hi_iloc_r:.2f}], z={z_iloc_r:+.2f}, p={p_iloc_r:.4f})"
         )
         print(
             f"    Memory Qbar_ret/Qbar_cross={mem_ratio:.2f}x | "
             f"Revival F(t_pk1={t_pk1 / T_upo:.2f}T)={f_pk1:.4f} ({f_pk1 / F_inf:.1f}x F_inf, "
-            f"{rev_ratio_rung:.1f}x RungProd, {f_pk1 / np.mean(typ_pk1):.1f}x TypSlater) | "
+            f"Typ={m_pk1_t:.4f}±{sd_pk1_t:.4f} z={z_pk1_t:+.2f} p={p_pk1_t:.4f}, "
+            f"Rung={m_pk1_r:.4f}±{sd_pk1_r:.4f} [{rev_ratio_rung:.1f}x] z={z_pk1_r:+.2f} p={p_pk1_r:.4f}) | "
             f"pk2({t_pk2 / T_upo:.2f}T)={f_pk2:.4f} ({f_pk2 / F_inf:.1f}x)"
         )
-        print(
-            f"    Tail P(x>5),P(x>8) in mid50: UPO=({np.mean(x_upo_50 > 5):.4f}, {np.mean(x_upo_50 > 8):.4f}) "
-            f"vs TypSlater=({np.mean(typ_x_50 > 5):.4f}, {np.mean(typ_x_50 > 8):.4f}) "
-            f"vs RungProd=({np.mean(rung_x_50 > 5):.4f}, {np.mean(rung_x_50 > 8):.4f})"
-        )
-        print(
-            f"    Orbit scar weight I_n (mid50): max={np.max(I50):.2f} (Haar p90={p90_h:.2f}, p99={p99_h:.2f}), "
-            f"count>p99={n_above_99}/{len(mid50)} (expected {0.01 * len(mid50):.1f}), "
-            f"excess chi99={chi99:+.4f}, M_scar99={m_scar_99:.1f}"
-        )
+
+        # Evaluate tails & LDOS-matched + 32-state control nulls across all 3 windows
+        win_stats = {}
+        for wname, widx in (("mid20", mid20), ("mid50", mid50), ("heller", w_heller)):
+            p5_u = float(np.mean(ov_orb_all[widx, :] > 5.0))
+            p8_u = float(np.mean(ov_orb_all[widx, :] > 8.0))
+            mt5, sdt5, _, lot5, hit5 = bootstrap_mean_ci(ctrl_typ["p5"][wname], rng)
+            z5t, ep5t = z_and_emp_p(p5_u, ctrl_typ["p5"][wname])
+            mr5, sdr5, _, _, _ = bootstrap_mean_ci(ctrl_rung["p5"][wname], rng)
+            z5r, ep5r = z_and_emp_p(p5_u, ctrl_rung["p5"][wname])
+            mt8, sdt8, _, lot8, hit8 = bootstrap_mean_ci(ctrl_typ["p8"][wname], rng)
+            z8t, ep8t = z_and_emp_p(p8_u, ctrl_typ["p8"][wname])
+            mr8, sdr8, _, _, _ = bootstrap_mean_ci(ctrl_rung["p8"][wname], rng)
+            z8r, ep8r = z_and_emp_p(p8_u, ctrl_rung["p8"][wname])
+
+            # LDOS-matched GOE null (I_tilde_n > p99_h) and empirical 32-state control nulls
+            n_ldos = int(np.sum(I_tilde_all[widx] > p99_h))
+            chi_ldos = n_ldos / len(widx) - 0.01
+            m_ldos = chi_ldos * len(widx)
+
+            idx_t32 = rng.integers(0, ctrl_typ["n"], size=(1000, 32))
+            I_t32 = np.mean(ctrl_typ["X"][:, widx][idx_t32], axis=1).ravel()
+            p99_t32 = float(np.percentile(I_t32, 99))
+            n_t32 = int(np.sum(I_all[widx] > p99_t32))
+            chi_t32 = n_t32 / len(widx) - 0.01
+
+            idx_r32 = rng.integers(0, ctrl_rung["n"], size=(1000, 32))
+            I_r32 = np.mean(ctrl_rung["X"][:, widx][idx_r32], axis=1).ravel()
+            p99_r32 = float(np.percentile(I_r32, 99))
+            n_r32 = int(np.sum(I_all[widx] > p99_r32))
+            chi_r32 = n_r32 / len(widx) - 0.01
+
+            win_stats[wname] = dict(
+                n_states=len(widx), p5_u=p5_u, p8_u=p8_u,
+                max_I=float(np.max(I_all[widx])), max_Itilde=float(np.max(I_tilde_all[widx])),
+                n_ldos=n_ldos, chi_ldos=chi_ldos, m_ldos=m_ldos,
+                chi_t32=chi_t32, chi_r32=chi_r32, p99_t32=p99_t32, p99_r32=p99_r32,
+            )
+            print(
+                f"    Window [{wname:6s}, {len(widx):4d} states]: "
+                f"P(x>5)={p5_u:.4f} vs Typ={mt5:.4f}±{sdt5:.4f} (CI [{lot5:.4f},{hit5:.4f}], z={z5t:+.2f}, p={ep5t:.4f}) "
+                f"| Rung={mr5:.4f}±{sdr5:.4f} (z={z5r:+.2f}, p={ep5r:.4f})"
+            )
+            print(
+                f"      Tail P(x>8)={p8_u:.4f} vs Typ={mt8:.4f}±{sdt8:.4f} (z={z8t:+.2f}, p={ep8t:.4f}) "
+                f"| Rung={mr8:.4f}±{sdr8:.4f} (z={z8r:+.2f}, p={ep8r:.4f})"
+            )
+            print(
+                f"      LDOS-matched null (GOE p99={p99_h:.2f}, max I_tilde={win_stats[wname]['max_Itilde']:.2f}): "
+                f"count={n_ldos}/{len(widx)} (exp {0.01*len(widx):.1f}), chi99_LDOS={chi_ldos:+.4f}, M_scar99_LDOS={m_ldos:.1f} | "
+                f"Typ32(p99={p99_t32:.2f}): chi99={chi_t32:+.4f} ({n_t32}/{len(widx)}), "
+                f"Rung32(p99={p99_r32:.2f}): chi99={chi_r32:+.4f} ({n_r32}/{len(widx)})"
+            )
+
+        chi99_m50 = win_stats["mid50"]["chi_ldos"]
+        m_scar_99_m50 = win_stats["mid50"]["m_ldos"]
+        chi99_hel = win_stats["heller"]["chi_ldos"]
+        m_scar_99_hel = win_stats["heller"]["m_ldos"]
         print(
             f"    Volume-law EE S_{{L/2}} (top {n_top} scarred, mean I_n={np.mean(I50[order_50[:n_top]]):.2f}): "
             f"scarred={st_top['ee_mean']:.4f} vs bulk={st_bulk['ee_mean']:.4f} "
@@ -1098,16 +1210,20 @@ def main():
         print(f"    Heller comb local peaks dE(mean I_n): {', '.join(comb_peaks)}")
 
         # Assertions for this R
-        assert ipr_ratio_typ > 2.0
+        assert ipr_ratio_typ > 2.0 and z_ipr_t > 10.0 and p_ipr_t < 0.02
         assert mem_ratio > 4.0
-        assert chi99 > 0.03
-        assert f_pk1 / F_inf > 5.0
+        assert chi99_m50 > 0.03 and chi99_hel > 0.03
+        assert win_stats["heller"]["chi_t32"] > 0.10 and win_stats["heller"]["chi_r32"] > 0.03
+        assert f_pk1 / F_inf > 5.0 and z_pk1_t > 10.0 and p_pk1_t < 0.02
         if R >= 8:
             assert 0.51 < r_mean < 0.56
             assert abs(st_top["d_ee_mean"]) < 0.06
             assert st_top["doub_mean"] > 0.21
             assert st_top["d_doub_rms"] < 0.025
-        summary_rows.append((R, D_sec, r_mean, ipr_ratio_typ, mem_ratio, chi99, m_scar_99, st_top["ee_mean"], st_bulk["ee_mean"]))
+        summary_rows.append((
+            R, D_sec, r_mean, ipr_ratio_typ, z_ipr_t, z_pk1_t, mem_ratio,
+            chi99_hel, m_scar_99_hel, chi99_m50, m_scar_99_m50, st_top["ee_mean"], st_bulk["ee_mean"],
+        ))
 
     # Fit linear volume law for half-system entanglement entropy vs M_A = 2*(R//2) sites!
     M_A = np.array([2 * (R // 2) for R in ee_scaling_R], dtype=np.float64)
@@ -1211,21 +1327,68 @@ def main():
     I_m_all = D_m * np.mean(np.abs(evecs_m.T @ UPO_m_mat) ** 2, axis=1)
     c0_m = np.abs(evecs_m.T @ met_cols[0]) ** 2
     ipr_m = float(D_m * np.sum(c0_m ** 2))
+    sigma_ldos_m = 0.08 * float(evals_m[-1] - evals_m[0])
+    K_ldos_m = build_ldos_kernel(evals_m, sigma_ldos_m)
+    ipr_loc_m = smooth_ldos_ipr(K_ldos_m, c0_m)
+    ldos_fac_m = np.maximum(D_m * (K_ldos_m @ (I_m_all / D_m)), 1e-15)
+    I_tilde_m = I_m_all / ldos_fac_m
     F_inf_m = float(np.sum(c0_m ** 2))
+    omega_met = 2.0 * np.pi / T_met
     t_grid_m = np.linspace(0.0, 3.0 * T_met, 301)
     Ft_m = np.abs(np.exp(-1j * np.outer(t_grid_m, evals_m)) @ c0_m) ** 2
     w1_m = (t_grid_m > 0.65 * T_met) & (t_grid_m < 1.35 * T_met)
     tp1_m, fp1_m = float(t_grid_m[w1_m][np.argmax(Ft_m[w1_m])]), float(np.max(Ft_m[w1_m]))
 
     i25_m, i75_m = D_m // 4, 3 * D_m // 4
+    mid20_m = np.arange(int(0.40 * D_m), int(0.60 * D_m))
     mid50_m = np.arange(i25_m, i75_m)
+    heller_m = np.where(np.abs(evals_m - E_mid_m) <= omega_met)[0]
     I50_m = I_m_all[mid50_m]
     rng_m = np.random.default_rng(777)
     Rh_m = rng_m.normal(size=(D_m, 4000))
     Rh_m /= np.linalg.norm(Rh_m, axis=0, keepdims=True)
     Ih_m = D_m * np.mean(np.abs(Rh_m.T @ UPO_m_mat) ** 2, axis=1)
     p99_hm = float(np.percentile(Ih_m, 99))
-    chi99_m = float(np.mean(I50_m > p99_hm) - 0.01)
+    chi99_m_ldos = float(np.mean(I_tilde_m[mid50_m] > p99_hm) - 0.01)
+
+    # Energy- and symmetry-matched typical Slater control ensemble (n=100) for metallic UPO sector
+    U_typ_m_list = sample_energy_matched_slater(R_m, N_m, h_8, W_8, E_met, 100, seed=1777)
+    sec_mask_m = ed_m["state_to_orb"] >= 0
+    sec_states_m = ed_m["states"][sec_mask_m]
+    sec_orbs_m = ed_m["state_to_orb"][sec_mask_m]
+    sec_coeffs_m = ed_m["state_to_coeff"][sec_mask_m]
+    sec_bits_m = np.empty((len(sec_states_m), N_m), dtype=np.int32)
+    pos_cm = np.zeros(len(sec_states_m), dtype=np.int32)
+    for bit_p in range(M_m):
+        has_b = ((sec_states_m >> bit_p) & 1) == 1
+        sec_bits_m[has_b, pos_cm[has_b]] = bit_p
+        pos_cm[has_b] += 1
+    phases_w1_m = np.exp(-1j * np.outer(t_grid_m[w1_m], evals_m))
+    typ_m_ipr, typ_m_iloc, typ_m_pk1, typ_m_X = [], [], [], []
+    for U_r in U_typ_m_list:
+        amps = np.linalg.det(U_r[sec_bits_m, :])
+        vec = np.zeros(D_m, dtype=np.complex128)
+        np.add.at(vec, sec_orbs_m, sec_coeffs_m * amps)
+        pw = float(np.vdot(vec, vec).real)
+        if pw < 1e-10:
+            continue
+        vn = vec / np.sqrt(pw)
+        ct = np.abs(evecs_m.T @ vn) ** 2
+        typ_m_X.append(D_m * ct)
+        typ_m_ipr.append(float(D_m * np.sum(ct ** 2)))
+        typ_m_iloc.append(smooth_ldos_ipr(K_ldos_m, ct))
+        typ_m_pk1.append(float(np.max(np.abs(phases_w1_m @ ct) ** 2)))
+    typ_m_X = np.array(typ_m_X)
+    mt_ipr_m, sdt_ipr_m, _, _, _ = bootstrap_mean_ci(typ_m_ipr, rng_m)
+    zt_ipr_m, pt_ipr_m = z_and_emp_p(ipr_m, typ_m_ipr)
+    mt_iloc_m, sdt_iloc_m, _, _, _ = bootstrap_mean_ci(typ_m_iloc, rng_m)
+    zt_iloc_m, pt_iloc_m = z_and_emp_p(ipr_loc_m, typ_m_iloc)
+    mt_pk1_m, sdt_pk1_m, _, _, _ = bootstrap_mean_ci(typ_m_pk1, rng_m)
+    zt_pk1_m, pt_pk1_m = z_and_emp_p(fp1_m, typ_m_pk1)
+
+    idx_m24 = rng_m.integers(0, len(typ_m_X), size=(1000, 24))
+    p99_t24_m = float(np.percentile(np.mean(typ_m_X[:, mid50_m][idx_m24], axis=1), 99))
+    chi99_t24_m = float(np.mean(I50_m > p99_t24_m) - 0.01)
 
     # EE and microcanonical ETH for top scarred eigenstates of metallic UPO
     prep_m = prepare_ee_and_obs(ed_m)
@@ -1238,36 +1401,44 @@ def main():
 
     print(
         f"  Sector (phase_T={ph_T_m:+d}, Pi={Pi_m:+d}): D_sec={D_m}, <r>={r_m:.4f}, "
-        f"E_HF={E_met:.3f} (E_mid={E_mid_m:.3f})"
+        f"E_HF={E_met:.3f} (E_mid={E_mid_m:.3f}), n_typ={len(typ_m_X)}"
     )
     print(
         f"  Orbit properties: ||P_off||_F={off_norm_m:.3f} > 0, <n_A n_B>_UPO={doub_upo_m:.4f} > 0, "
-        f"T={T_met:.4f}, lam={lam_met:.4f} (lam/omega={lam_met / (2*np.pi/T_met):.4f}, |det-1|={det_met:.2e})"
+        f"T={T_met:.4f}, lam={lam_met:.4f} (lam/omega={lam_met / omega_met:.4f}, |det-1|={det_met:.2e})"
     )
     print(
-        f"  Scarring: IPR={ipr_m:.2f} (vs RMT 2.00), max(I50)={np.max(I50_m):.2f} (Haar p99={p99_hm:.2f}), "
-        f"chi99={chi99_m:+.4f}, revival pk1@{tp1_m / T_met:.2f}T={fp1_m:.4f} ({fp1_m / F_inf_m:.1f}x F_inf)"
+        f"  Scarring: IPR={ipr_m:.2f} vs Typ={mt_ipr_m:.2f}±{sdt_ipr_m:.2f} (z={zt_ipr_m:+.2f}, p={pt_ipr_m:.4f}), "
+        f"LDOS_IPR={ipr_loc_m:.2f} vs Typ={mt_iloc_m:.2f}±{sdt_iloc_m:.2f} (z={zt_iloc_m:+.2f}, p={pt_iloc_m:.4f}), "
+        f"revival pk1@{tp1_m / T_met:.2f}T={fp1_m:.4f} ({fp1_m / F_inf_m:.1f}x F_inf; Typ={mt_pk1_m:.4f}±{sdt_pk1_m:.4f}, z={zt_pk1_m:+.2f}, p={pt_pk1_m:.4f})"
     )
+    for wnm, wix in (("mid20", mid20_m), ("mid50", mid50_m), ("heller", heller_m)):
+        cm_l = float(np.mean(I_tilde_m[wix] > p99_hm) - 0.01)
+        print(
+            f"    Metallic [{wnm:6s}, {len(wix):3d}]: maxI={np.max(I_m_all[wix]):.2f}, maxI_tilde={np.max(I_tilde_m[wix]):.2f}, "
+            f"chi99_LDOS={cm_l:+.4f} ({int(np.sum(I_tilde_m[wix]>p99_hm))}/{len(wix)})"
+            + (f", Typ24(p99={p99_t24_m:.2f}) chi99={chi99_t24_m:+.4f}" if wnm == "mid50" else "")
+        )
     print(
         f"  Thermal bulk coexistence (top 20 scarred vs 40 bulk): "
         f"EE={np.mean(ee_tm):.4f}±{np.std(ee_tm):.4f} vs {np.mean(ee_bm):.4f}±{np.std(ee_bm):.4f}, "
         f"<n_A n_B>={np.mean(db_tm):.4f} vs {np.mean(db_bm):.4f}"
     )
     assert lam_met > 0.15 and det_met < 1e-4 and rec_met < 1e-5
-    assert r_m > 0.51 and ipr_m > 5.0 and chi99_m > 0.03 and fp1_m / F_inf_m > 15.0
+    assert r_m > 0.51 and ipr_m > 5.0 and zt_ipr_m > 10.0 and chi99_m_ldos > 0.03 and chi99_t24_m > 0.10 and fp1_m / F_inf_m > 15.0
     assert abs(np.mean(ee_tm) - np.mean(ee_bm)) < 0.08
 
     # -----------------------------------------------------------------------
     # SUMMARY TABLE
     # -----------------------------------------------------------------------
-    print("\n" + "=" * 78)
-    print("SUMMARY TABLE (FIXED HALF-FILLING nu = 1/2, TI UPO FAMILY)")
-    print("  R   M   N   D_sec   <r>     IPR/Typ  Qbar_mem  chi_99   M_scar99  S_scar   S_bulk")
-    for R, Ds, rm, ir, mr, c99, ms99, es, eb in summary_rows:
+    print("\n" + "=" * 96)
+    print("SUMMARY TABLE (FIXED HALF-FILLING nu = 1/2, TI UPO FAMILY, ENLARGED CONTROLS & LDOS NULL)")
+    print("  R   M   D_sec   <r>    IPR/Typ  z_IPR   z_Rev   Mem   chi99_Hel  M_Hel   chi99_50   M_50    S_scar  S_bulk")
+    for R, Ds, rm, ir, zipr, zrev, mr, c_hel, m_hel, c_50, m_50, es, eb in summary_rows:
         print(
-            f"  {R:2d}  {2*R:2d}  {R:2d}  {Ds:5d}  {rm:.4f}   {ir:5.2f}x   {mr:6.2f}x  {c99:+.4f}   {ms99:6.1f}    {es:.4f}   {eb:.4f}"
+            f"  {R:2d}  {2*R:2d}  {Ds:5d}  {rm:.4f}   {ir:4.2f}x  {zipr:+6.1f}  {zrev:+6.1f}  {mr:4.2f}x   {c_hel:+.4f}   {m_hel:5.1f}   {c_50:+.4f}   {m_50:5.1f}   {es:.4f}  {eb:.4f}"
         )
-    print("=" * 78)
+    print("=" * 96)
     print(f"ALL VERIFICATION ASSERTIONS PASSED in {time.time() - t_start:.2f}s.")
 
 
