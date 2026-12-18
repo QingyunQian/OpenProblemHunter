@@ -1,0 +1,31 @@
+# A recurrent source in a primitive two-dimensional thermal dynamics
+
+There is an affirmative construction if local thermal dynamics may have local kinetic selection rules. The chain below is reversible and ergodic even on logical sectors. It is inhomogeneous. The energy-changing bath is concentrated at a source, while energy-neutral diffusion acts everywhere. There is no size-dependent rate prefactor. The distinction from a uniformly positive pair-creation rate on every edge is essential.
+
+## Local construction
+
+Use the ordinary square $L$-torus toric code, with a unit energy for each violated star or plaquette. Use both encoded qubits or reserve one. This is a commuting-projector Hamiltonian with constant gap and local topological order. The spectral stability theorem of Bravyi, Hastings and Michalakis applies (disk stabilizers are generated locally and code distance is $L$), giving a separated ground band under sufficiently weak bounded finite-range static perturbations. The thermal estimate below is for the unperturbed Hamiltonian. A winding string has a path with energy at most two even using the allowed dynamics.
+
+For stars use Z strings on the primal graph and for plaquettes X strings on the dual graph. Independently for each graph choose one bond $ab$. On every bond apply the corresponding Pauli at rate one when its incident defects are unequal. On $ab$ also flip 00 to 11 at rate $e^{-2\beta}$ and reverse at rate one. Include local dephasing by individual checks. These are local Davies-type jumps: project on the indicated incident values before applying the Pauli, pairing adjoint jumps with Boltzmann ratio and using the Hermitian hopping operator on the unequal subspace. Equivalently choose energy-neutral coupling off the source and full Pauli coupling there. Detailed balance holds for the full Gibbs state. From an encoded state trajectories have definite check values, and evolve by Pauli strings up to scalar phases, including for reference-entangled inputs.
+
+This restriction does not freeze inaccessible logical states. On either graph hopping realizes swaps, so any even syndrome can be emptied by bringing two defects at a time to the source and annihilating. Reverse paths reach all syndromes. From empty, create one pair and move one endpoint around a noncontractible loop before annihilation (one can route around the stationary endpoint). Both cycle generators occur on both graphs. More formally an operator commuting with the checks is block diagonal in syndrome, and commuting with the jumps transports its blocks along these Pauli paths. In the vacuum block it commutes with both pairs of logical Paulis and hence is scalar. All blocks are then the same scalar. With the faithful Gibbs state this also proves primitivity: a peripheral eigenoperator has zero dissipation by tracing the Lindblad product identity against that state, hence commutes with all jumps including check dephasers and has zero frequency.
+
+## Excursion bound at equilibrium rates
+
+Use rate-one Poisson transpositions on every edge for hopping, even across two identical occupations. Put labels on the occupied sites. Exchanging two occupied labels contributes two coincident string segments, cancelling modulo two. The source adds or removes pairs at separate clocks. Thus every label away from the source moves exactly as a continuous-time simple random walk until its next source visit. No dilute gas or separation of pairs is assumed.
+
+Cut paths into excursions on leaving $\{a,b\}$, ending at first return. From every departure neighbor the probability to reach sup distance $R=\lfloor L/5\rfloor$ from $a$ before return is at most $C/\log R$. Here is a network proof. First ignore $b$ as a killing site. For a walk from $a$ the exit-before-positive-return probability is conductance from $a$ to the wired square boundary divided by four (sum the harmonic escape function at the neighbors). The disjoint square cutsets of radii $1,\ldots,R-1$ have at most $12j+4$ edges at radius $j$. By Cauchy–Schwarz any unit flow spends energy at least $\sum_j(12j+4)^{-1}$, bounding conductance by the reciprocal. Each individual neighbor probability is at most four times the average. Each departure point at distance two is reached from some neighbor in one prescribed step with probability $1/4$, giving the same bound up to a constant.
+
+There are at most six outgoing clocks per graph. At each departure the strong Markov property gives the same bound conditionally, whether or not other excursions are running. The expected number of dangerous excursions **started** by time $t$ is at most $12Ct/\log R$ for both graphs, even counting exits completed later. In particular this is a vanishing success rate per time for dangerous attempts, not a statement about the waiting time for a first pair. Rates are constant within the excited manifold. Recurrence suppresses the fraction of paths that escape.
+
+## Recovery
+
+Starting in the code, barring such an excursion all strings remain in one contractible square on each graph through the readout. Pair the measured defects by paths in their respective squares. The remaining closed strings there are stabilizers. This gives entanglement fidelity at least $1-12Ct/\log R$ uniformly in the input, so even a sufficiently small fixed multiple of $\log L$ is a growing storage window at any fixed target infidelity. The estimate permits extensive collisions.
+
+A stronger transient check uses the same stirring. A coordinate of a free label walk has exponential martingale with compensator $2t(\cosh u-1)$. By the maximal inequality and union over four signs/coordinates, a departure reaches the boundary within time $t$ with probability at most $4\exp[-u(R-2)+2t(\cosh u-1)]$. Stop at return. With $t=R^2/(100\log R)$ and $u=(R-2)/(4t)$, $\cosh u-1\le u^2$ for large $R$. Multiplying by the departure count still gives $o(1)$. This separate finite-time estimate does not replace the eventual excursion-probability argument.
+
+This is protection by a bath-dependent trajectory bottleneck. It does not give a self-correcting Hamiltonian under arbitrary local thermal noise, nor dynamical robustness to perturbations lifting the selection rule.
+
+## Regression
+
+Check connectivity including winding parities on small tori for one graph. The second graph is isomorphic.
