@@ -1,0 +1,4 @@
+loading 2 temperature 9/20 cubic constant 7/9 mean square 0.009394
+loading 2 temperature 11/20 cubic constant 13/11 mean square 0.006286
+loading 1/2 temperature 9/20 cubic constant -13/18 mean square 0.721861
+loading 1/2 temperature 11/20 cubic constant -7/22 mean square 0.441830
