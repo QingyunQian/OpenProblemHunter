@@ -1,0 +1,74 @@
+PC-004280 Independent Symbolic & Numerical Verification Suite
+========================================================================
+========================================================================
+MODULE 1: Klein Isomorphism, Parity-Reduction & Full-Spectrum LSO
+========================================================================
+  [PASS] Klein CAR isomorphism max CAR err = 0.00e+00, V match err = 0.00e+00
+  [PASS] Araki-Wyss [L,R]=0 err = 2.53e-17, sharp norm ||C|| err = 2.22e-16
+  [PASS] Symbolic & numerical c_beta(eta) Fermi factor bound verified exactly.
+  [PASS] DQD+RC (57 Bohr clusters): max |ImG_micro - ImG_comm| = 1.44e-15, gamma_LSO = 0.058530
+
+========================================================================
+MODULE 2: Exact K-Mode RC Unitary Equivalence (K = 1, 2, 3)
+========================================================================
+  [PASS] Lorentzian residual K=1, kappa=0.6: int J(e) de = 1.000000000000 (|err| = 0.00e+00)
+  [PASS] Lorentzian residual K=2, kappa=0.8: int J(e) de = 1.000000000000 (|err| = 0.00e+00)
+  [PASS] Lorentzian residual K=3, kappa=1.1: int J(e) de = 1.000000000000 (|err| = 0.00e+00)
+  [PASS] Gaussian residual   K=1, kappa=0.6: int J(e) de = 1.000000000000 (|err| = 2.22e-16)
+  [PASS] Gaussian residual   K=2, kappa=0.8: int J(e) de = 1.000000000000 (|err| = 2.22e-16)
+  [PASS] Gaussian residual   K=3, kappa=1.1: int J(e) de = 1.000000000000 (|err| = 0.00e+00)
+
+========================================================================
+MODULE 3: Theorem 2 (Regime I) Explicit kappa_0 & Non-Perturbative MFGS
+========================================================================
+  [PASS] Interacting DQD (U=3.0, lam=1.5, beta=2.0):
+         dim(H_tilde)=8, clusters=57, Delta_gap=0.00451, gamma_LSO=0.05853
+         eta=0.7854, M(eta)=5.8541, explicit kappa_0=5.36446e-05, rate gamma*(0.9 kappa_0)=6.8216e-11
+  [PASS] DQD (U=3.0, lam=1.5, beta=2.0) RC-limit MFGS: ||rho_MFGS - rho_bare||_1 = 0.6916 (O(1)!), |<s2^dag s1>| = 0.1489
+  [PASS] PH-Symmetric Spinful SIAM (U=4.0, ed=-2.0, lam=1.5, beta=2.0):
+         dim(H_tilde)=16, clusters=19, Delta_gap=0.16228, gamma_LSO=0.20614
+         eta=0.7854, M(eta)=11.7081, explicit kappa_0=1.40742e-04, rate gamma*(0.9 kappa_0)=1.6538e-09
+
+========================================================================
+MODULE 4: Theorem 3 (Regime II) Broad-Band Strong-Hybridization Bound
+========================================================================
+  [PASS] L_eff(tau0=1, Gamma=3.0, U=2.5): simple 0 eig (|e0|=7.94e-16), gamma_GKSL = 0.03431
+  [PASS] O(1/Lambda) convergence of Sigma^(2)(0) -> Delta L_LS - i D_Gamma:
+         Lambda=[50.0, 100.0, 200.0, 400.0] -> ||err||_2=[0.20555, 0.10291, 0.05148, 0.02575], ratios=[1.997, 1.999, 2.0]
+  [PASS] Explicit Regime II Rouche box R=1326.98, gamma*=0.0172, M_II=0.2130
+
+========================================================================
+MODULE 5: Exact M=infty HEOM Real-Time Equilibration vs Exact MFGS
+========================================================================
+  [PASS] U=0 HEOM(t=60, L=4) vs exact M=infty Peschel MFGS: ||diff||_1 = 7.634e-06
+  [PASS] DQD (U=3.0, lam=1.2) init |00><00| : ||r(20)-ss||_1=5.75e-05, ||r(40)-ss||_1=5.03e-09, ||r(60)-ss||_1=0.00e+00
+  [PASS] DQD (U=3.0, lam=1.2) init |11><11| : ||r(20)-ss||_1=3.22e-03, ||r(40)-ss||_1=3.19e-06, ||r(60)-ss||_1=3.13e-09
+  [PASS] DQD (U=3.0, lam=1.2) init |10+i01> : ||r(20)-ss||_1=2.13e-04, ||r(40)-ss||_1=1.47e-07, ||r(60)-ss||_1=1.35e-10
+  [PASS] DQD (U=3.0, lam=1.2) init |00+11>  : ||r(20)-ss||_1=1.59e-03, ||r(40)-ss||_1=1.60e-06, ||r(60)-ss||_1=1.57e-09
+  [PASS] Non-perturbative check (DQD U=3.0, lam=1.2): ||MFGS - bare||_1 = 0.2767, ||MFGS - MFGS^(2)||_1 = 0.1061, |<s2^dag s1>_MFGS| = 0.06989
+  [PASS] Thermodynamic limit M= 6: ||rho_MFGS^(M) - rho_HEOM(60)||_1 = 1.427e-03
+  [PASS] Thermodynamic limit M= 8: ||rho_MFGS^(M) - rho_HEOM(60)||_1 = 5.563e-04
+  [PASS] Thermodynamic limit M=10: ||rho_MFGS^(M) - rho_HEOM(60)||_1 = 2.967e-04
+  [PASS] PH-SIAM (U=4.0, lam=1.2, M=4/spin): ||MFGS^(M) - HEOM(40)||_1 = 6.867e-03, ||MFGS - bare||_1 = 0.2659
+  [PASS] PH-SIAM (U=4.0, lam=1.2, M=5/spin): ||MFGS^(M) - HEOM(40)||_1 = 3.011e-03, ||MFGS - bare||_1 = 0.2659
+
+========================================================================
+MODULE 6: Theorem 1(a) Interacting Dark-Mode Obstruction Counterexample
+========================================================================
+  [PASS] Interacting dark mode (e1=e2=-0.3, U=3.0, lam=1.2):
+         <n_-> invariant: A: 0.000000 -> 0.000000, B: 1.000000 -> 1.000000
+         Persistent trace distance ||rho_A(60) - rho_B(60)||_1 = 2.000000 (bound >= 2.0)
+
+========================================================================
+MODULE 7: Theorem 1(b) Bound-State Obstruction Counterexample
+========================================================================
+  [PASS] Semi-elliptic RLM BELOW threshold (lam=0.5 < 0.7071): E_max=0.99995<=D, max|n1-n0|=3.97e-05, ||rho(60)-MFGS||_1=2.41e-06
+  [PASS] Semi-elliptic RLM ABOVE threshold (lam=1.0 > 0.7071):
+         E_+ = 1.1547005384 (exact 1.1547005384), Z_b = 0.3333333333 (exact 0.3333333333)
+         Persistent oscillation max|n1(t)-n0(t)| = 0.44791 (exact 4 Z_b^2 = 0.44444)
+  [PASS] Lorentzian RLM at SAME strong lam=1.0: poles Im(z_+-) = -0.500 < 0, |<s|e^(-iht)|s>|^2(t=20) = 5.90e-10
+  [PASS] Interacting DQD + semi-elliptic bath (lam=1.4 D, U=3.0): split-off bound states at E_min=-2.0666 < -D, E_max=2.0666 > +D
+
+========================================================================
+ALL 7 VERIFICATION MODULES PASSED WITH ZERO ERRORS (34.97s)
+========================================================================
