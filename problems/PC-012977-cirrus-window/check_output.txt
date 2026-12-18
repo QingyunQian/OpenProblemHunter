@@ -1,0 +1,7 @@
+threshold per litre 74.500368952
+20 cloud-rich 0.684911 clear-rich 5.561107
+100 cloud-rich -15.213920 clear-rich 7.519155
+200 cloud-rich -12.858698 clear-rich 9.836945
+600 cloud-rich -4.912045 clear-rich 14.758993
+1000 cloud-rich 1.970773 clear-rich 17.736957
+1500 cloud-rich 3.562878 clear-rich 19.881746
