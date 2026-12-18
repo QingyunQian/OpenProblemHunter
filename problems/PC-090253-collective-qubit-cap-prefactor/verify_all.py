@@ -20,7 +20,7 @@ from math import comb, exp, isqrt, lgamma, log, pi, sqrt, ceil
 import numpy as np
 from numpy.polynomial.legendre import legvander
 from scipy.linalg import eigh, eigh_tridiagonal
-from scipy.optimize import minimize, minimize_scalar
+from scipy.optimize import brentq, minimize, minimize_scalar
 import mpmath as mp
 
 
@@ -826,48 +826,76 @@ def run_suite_3(cert):
         print(f"    n={n:3d}: p_in={p_in:.10f}, n*LB_multi/h = {lb_rig:.8f} (diff to L_* = {lb_rig - L_star_f:+.6f})")
     assert abs(lb_rig - L_star_f) < 0.004
 
-    # 3C. Explicit direct-Krawtchouk graph-projection primal check (Section 6 construction!)
-    # Use well-conditioned K0 = 2 Hermite basis (p_0 + p_1 = 0.9991) with tau_boost = 1.25
-    # and fast block-QR (L1 only acts on the span+1 columns [i0, i1-1]!).
-    K0 = 2
-    s0, M0, d0 = 3, 3, 2
-    psi0_k, _, G_k = halfline_gram_float(K0)
-    vg_k, eg_k = eigh(G_k)
-    Gk_half = (eg_k * np.sqrt(vg_k)) @ eg_k.T
-    Gk_invhalf = (eg_k / np.sqrt(vg_k)) @ eg_k.T
+    # 3C. Explicit Section 6 double-graph projection M_j = P_{graph(L2 over G1)}
+    # (1) Continuum truncation progression showing L_cont(K0, s0, M0, boost) -> L_*;
+    # (2) Finite-j Löwdin-orthonormalized Krawtchouk construction at exact power Tr(M_j R_j) >= 1/2
+    #     for j in (400, 1600, 6400, 25600), monotonically approaching L_*;
+    # (3) Un-retuned fixed continuum witness check (Tr > 0.5 at j = 25600) & interior-cap check.
     q_val = 1.0 / 19.0
-    lam_k0 = (1.0 - q_val) * (q_val ** np.arange(K0))
-    Rm_k0 = (Gk_half * lam_k0) @ Gk_half.T
-    gam_k0, vec_k0 = eigh(Rm_k0)
-    idx_k0 = np.argsort(gam_k0)[::-1]
-    gam_k0, vec_k0 = gam_k0[idx_k0], vec_k0[:, idx_k0]
-    g_k0 = Gk_half @ (lam_k0 * psi0_k)
-    proj_k0 = vec_k0.T @ g_k0
     c0_f = sqrt(2.0 / pi)
+    K00_f = sqrt((1.0 - q_val) / (pi * (1.0 + q_val)))
 
-    L_s = 10
-    mB_s = np.arange(-L_s + 1, L_s + 1, dtype=float)
-    diff_s = np.abs(mB_s[:, None] - mB_s[None, :]).astype(int)
-    w_neg_s = 19.0 ** (0.5 * np.minimum(mB_s, 0.0))
-    s_inv_s = 19.0 ** (-0.5 * np.maximum(mB_s, 0.0))
-    Q_sc_s = c0_f * ((w_neg_s[:, None] * c_hat_f[diff_s]) * w_neg_s[None, :])
-    tau_boost = tau_f * 1.25
-    U_e_k0 = np.zeros((len(mB_s), K0))
-    for k in range(K0):
-        lk = tau_boost * gam_k0[k]
-        z_s = np.linalg.solve(Q_sc_s + np.diag(lk * (s_inv_s ** 2)), s_inv_s)
-        v_s = lk * s_inv_s * z_s
-        U_e_k0 += np.outer(v_s * (proj_k0[k] / gam_k0[k]), vec_k0[:, k])
-    A_k0 = U_e_k0 @ Gk_invhalf
-    mB2 = list(range(-s0 + 1, M0 + 1))
-    A_b2 = np.array([A_k0[int(np.where(mB_s == m)[0][0])] for m in mB2])
+    def build_continuum_witness(K0, s0, M0, tau_use):
+        psi0_k, _, G_k = halfline_gram_float(K0)
+        vg_k, eg_k = eigh(G_k)
+        Gk_half = (eg_k * np.sqrt(vg_k)) @ eg_k.T
+        lam_k0 = (1.0 - q_val) * (q_val ** np.arange(K0))
+        Rm_k0 = (Gk_half * lam_k0) @ Gk_half.T
+        gam_k0, vec_k0 = eigh(Rm_k0)
+        idx_k0 = np.argsort(gam_k0)[::-1]
+        gam_k0, vec_k0 = gam_k0[idx_k0], vec_k0[:, idx_k0]
+        g_k0 = Gk_half @ (lam_k0 * psi0_k)
+        proj_k0 = vec_k0.T @ g_k0
+        L_s = max(12, s0 + 2, M0 + 2)
+        mB_s = np.arange(-L_s + 1, L_s + 1, dtype=float)
+        diff_s = np.abs(mB_s[:, None] - mB_s[None, :]).astype(int)
+        w_neg_s = 19.0 ** (0.5 * np.minimum(mB_s, 0.0))
+        s_inv_s = 19.0 ** (-0.5 * np.maximum(mB_s, 0.0))
+        Q_sc_s = c0_f * ((w_neg_s[:, None] * c_hat_f[diff_s]) * w_neg_s[None, :])
+        U_e_k0 = np.zeros((len(mB_s), K0))
+        for k in range(K0):
+            lk = tau_use * gam_k0[k]
+            z_s = np.linalg.solve(Q_sc_s + np.diag(lk * (s_inv_s ** 2)), s_inv_s)
+            v_s = lk * s_inv_s * z_s
+            U_e_k0 += np.outer(v_s * (proj_k0[k] / gam_k0[k]), vec_k0[:, k])
+        mB2_arr = np.arange(-s0 + 1, M0 + 1, dtype=float)
+        idx_b2 = [int(np.where(mB_s == m)[0][0]) for m in mB2_arr]
+        C_b2 = U_e_k0[idx_b2, :]  # coordinates c_m = (G_-^{(K0)})^{1/2} a_m in orthonormal span
+        # Exact continuum objective sup_phi (c0^2 / K00) ||sum_{m in B2} 19^{m/2} e^{-i phi m} h_m||^2
+        phis_chk = np.linspace(0.0, pi, 129)
+        E_mat = (19.0 ** (0.5 * mB2_arr))[None, :] * np.exp(-1j * np.outer(phis_chk, mB2_arr))
+        H_phi = E_mat @ C_b2  # (129, K0)
+        L_cont = float((c0_f ** 2 / K00_f) * np.max(np.sum(np.abs(H_phi) ** 2, axis=1)))
+        return C_b2, L_cont
 
-    print("  [3C] Explicit Krawtchouk graph-projection M_j = P_{graph(L2 over G1)} (Section 6, K0=2, boost=1.25):")
-    for j in (400, 1600, 6400):
+    print("  [3C-1] Continuum limit L_cont(K0, s0, M0, boost) of truncated witnesses approaching L_*:")
+    cont_specs = [
+        (2, 3, 3, 1.25),
+        (3, 4, 4, 1.05),
+        (4, 4, 4, 1.04),
+        (5, 6, 6, 1.005),
+        (6, 7, 7, 1.001),
+    ]
+    L_cont_vals = []
+    for K_c, s_c, M_c, b_c in cont_specs:
+        _, L_c_val = build_continuum_witness(K_c, s_c, M_c, b_c * tau_f)
+        L_cont_vals.append(L_c_val)
+        print(f"    (K0={K_c}, s0={s_c}, M0={M_c}, boost={b_c:5.3f}): L_cont = {L_c_val:.6f} (diff to L_* = {L_c_val - L_star_f:+.6f})")
+    for i in range(len(L_cont_vals) - 1):
+        assert L_cont_vals[i + 1] < L_cont_vals[i], "Continuum witness sequence must decrease monotonically"
+    assert L_star_f < L_cont_vals[-1] < L_star_f + 0.0005
+
+    print("  [3C-2] Explicit Section 6 double-graph projection M_j (Löwdin Krawtchouk, K0=4, s0=4, M0=4, d0=3):")
+    K0, s0, M0, d0 = 4, 4, 4, 3
+    tau_seq, tr_seq, fa_seq = [], [], []
+    fixed_j25600_res = None
+    cap_j6400_res = None
+    for j in (400, 1600, 6400, 25600):
         n_eff = 2.0 * j / 0.9
         D_strip = max(s0 + 1, int(ceil(log(n_eff))) + 1)
-        U = krawtchouk_cols(j, 14)
-        lam = (1.0 - q_val) * (q_val ** np.arange(14))
+        K_tot = 14  # q^{14} ~ 1.25e-18 < machine epsilon
+        U = krawtchouk_cols(j, K_tot)
+        lam = (1.0 - q_val) * (q_val ** np.arange(K_tot))
         lam /= np.sum(lam)
         span = isqrt(j)
         boundary = -D_strip
@@ -881,54 +909,126 @@ def run_suite_3(cert):
             deg = min(d0 + s, span // 2, 12)
             basis = U[i0:i1, [0]] * legvander(vals_x, deg)
             val_t = U[j + m_target, 0] * legvander(1.0 + 2.0 * (m_target - boundary) / span, deg)[0]
-            L1_sub[b1_len - 1 - s, :] = np.linalg.lstsq(basis.T, val_t, rcond=None)[0]
-        # Fast block-QR: Q1 is identity on [0, i0-1] and Q1_sub on [i0, j-s0]!
+            row_ls = np.linalg.lstsq(basis.T, val_t, rcond=None)[0]
+            L1_sub[b1_len - 1 - s, :] = row_ls
+            # Verify Lemma 6.1(1)-(2): exact low-mode reproduction and explicit C_1 = 256*e^2 norm bound
+            k_chk = min(deg + 1, K_tot)
+            repro_err = float(np.max(np.abs(row_ls @ U[i0:i1, :k_chk] - U[j + m_target, :k_chk])))
+            assert repro_err < 1e-10, f"L1 reproduction error at j={j}, s={s}: {repro_err}"
+            assert float(np.dot(row_ls, row_ls)) <= 256.0 * (exp(2.0)) * ((d0 + s + 1) ** 2) / sqrt(j)
+        # Verify Lemma 3.3 thermal return-probability diagonal tail bound (q'=1/5)
+        C_ret_15 = sqrt(25.0 * pi / 48.0)
+        for d_chk in (0, 2, 4):
+            R_tail_diag = np.sum((U[j - 5 : j + 6, d_chk + 1 :] ** 2) * lam[d_chk + 1 :][None, :], axis=1)
+            assert float(np.max(R_tail_diag)) <= C_ret_15 / sqrt(j) * ((5.0 / 19.0) ** (d_chk + 1))
+        # Fast block-QR: Q1 is identity on [0, i0-1] and Q1_sub on [i0, j-s0]
         Q1_sub, _ = np.linalg.qr(np.vstack([np.eye(span + 1), L1_sub]))
         U1 = U[: j - s0 + 1, :]
-        # Apply P_{G1} to any matrix Z1 of shape (j - s0 + 1, r):
+
         def proj_G1_coords(Z1):
-            # Returns coordinates in orthonormal basis of G1 (shape (i1, r))
-            top = Z1[:i0, :]
-            bot = Q1_sub.T @ Z1[i0:, :]
-            return np.vstack([top, bot])
+            return np.vstack([Z1[:i0, :], Q1_sub.T @ Z1[i0:, :]])
 
         def lift_G1(C):
-            # Maps G1 coords (i1, r) back to physical vector on [0, j-s0]
             return np.vstack([C[:i0, :], Q1_sub @ C[i0:, :]])
 
-        QU1 = proj_G1_coords(U1[:, :K0])  # (i1, K0)
-        L2_Q = (j ** -0.25) * (A_b2 @ QU1.T)  # (|B2|, i1)
-        U_L, sig_L, Vt_L = np.linalg.svd(L2_Q, full_matrices=False)
-        V_phys = lift_G1(Vt_L.T)  # (j-s0+1, r)
-        U_all = U[: j + M0 + 1, :]
-        U_lam = U_all * np.sqrt(lam)[None, :]
-        U1_lam = U1 * np.sqrt(lam)[None, :]
-        tr_G1 = float(np.sum(proj_G1_coords(U1_lam) ** 2))
-        tr_V = float(np.sum((V_phys.T @ U1_lam) ** 2))
-        W_phys = np.zeros((j + M0 + 1, len(sig_L)))
-        for r in range(len(sig_L)):
-            denom = sqrt(1.0 + sig_L[r] ** 2)
-            W_phys[: j - s0 + 1, r] = V_phys[:, r] / denom
-            W_phys[j - s0 + 1 :, r] = (sig_L[r] / denom) * U_L[:, r]
-        tr_W = float(np.sum((W_phys.T @ U_lam) ** 2))
-        tr_MR = tr_G1 - tr_V + tr_W
-        assert np.max(np.abs(W_phys.T @ W_phys - np.eye(len(sig_L)))) < 1e-12
-        m_all = np.arange(-j, M0 + 1, dtype=float)
-        wf_all = 19.0 ** (0.5 * m_all)
-        fa_max = 0.0
-        for phi in np.linspace(0, pi, 37):
-            X = (wf_all * np.exp(1j * phi * m_all))[:, None] * U_lam
-            X1 = X[: j - s0 + 1, :]
-            fa = float(
-                np.sum(np.abs(proj_G1_coords(X1)) ** 2)
-                - np.sum(np.abs(V_phys.T @ X1) ** 2)
-                + np.sum(np.abs(W_phys.T @ X) ** 2)
-            )
-            if fa > fa_max:
-                fa_max = fa
-        print(f"    j={j:4d} (n_eff={n_eff:7.1f}): Tr(M_j R_j)={tr_MR:.8f}, n_eff*max_phi FA={n_eff*fa_max:.6f}")
-        if j >= 6400:
-            assert tr_MR > 0.5 and n_eff * fa_max < 0.41
+        # Löwdin-orthonormalized Krawtchouk basis Q_j = [P_1 u_{j,0}, ..., P_1 u_{j,K0-1}] G_{j,1}^{-1/2}
+        # Computed via exact polar factor U_q @ Vt_q from thin SVD (avoids squaring condition number)
+        QU1_all = proj_G1_coords(U1)  # (i1, K_tot)
+        QU1_K0 = QU1_all[:, :K0]
+        u_q, s_q, vt_q = np.linalg.svd(QU1_K0, full_matrices=False)
+        assert s_q[-1] ** 2 > 1e-6, f"Ill-conditioned G_j1 at j={j}: {s_q[-1] ** 2}"
+        Q_orth = u_q @ vt_q  # exact Löwdin orthonormal columns in G1: (i1, K0)
+        assert np.max(np.abs(Q_orth.T @ Q_orth - np.eye(K0))) < 1e-13
+
+        QU1_lam = QU1_all * np.sqrt(lam)[None, :]
+        tr_G1 = float(np.sum(QU1_lam ** 2))
+        UB2_lam = U[j - s0 + 1 : j + M0 + 1, :] * np.sqrt(lam)[None, :]
+        Q_T_U1lam = Q_orth.T @ QU1_lam  # (K0, K_tot)
+
+        def eval_tr_from_tau(tau_val):
+            C_b2, _ = build_continuum_witness(K0, s0, M0, tau_val)
+            B_mat = (j ** -0.25) * C_b2  # (|B2|, K0) in Q_orth basis
+            u_b, s_b, vt_b = np.linalg.svd(B_mat, full_matrices=False)
+            V_U1 = vt_b @ Q_T_U1lam
+            tr_V = float(np.sum(V_U1 ** 2))
+            denom = np.sqrt(1.0 + s_b ** 2)
+            W_U = (V_U1 / denom[:, None]) + ((s_b / denom)[:, None] * (u_b.T @ UB2_lam))
+            tr_W = float(np.sum(W_U ** 2))
+            return tr_G1 - tr_V + tr_W, u_b, s_b, vt_b
+
+        def eval_exact_fa(u_b, s_b, vt_b, p_alt=0.95, s_alt=0.90, n_phi=65):
+            V_phys = lift_G1(Q_orth @ vt_b.T)  # (j - s0 + 1, K0)
+            denom = np.sqrt(1.0 + s_b ** 2)
+            W_phys = np.zeros((j + M0 + 1, len(s_b)))
+            W_phys[: j - s0 + 1, :] = V_phys / denom[None, :]
+            W_phys[j - s0 + 1 :, :] = u_b * (s_b / denom)[None, :]
+            assert np.max(np.abs(W_phys.T @ W_phys - np.eye(len(s_b)))) < 1e-12
+            m_all = np.arange(-j, M0 + 1, dtype=float)
+            wf_all = (p_alt / (1.0 - p_alt)) ** (0.5 * m_all)
+            q_alt = (1.0 - s_alt) / (1.0 + s_alt)
+            lam_alt = (1.0 - q_alt) * (q_alt ** np.arange(K_tot))
+            lam_alt /= np.sum(lam_alt)
+            U_lam_alt = U[: j + M0 + 1, :] * np.sqrt(lam_alt)[None, :]
+            p_scale = (p_alt * (1.0 - p_alt) / (19.0 / 400.0)) ** (0.5 * n_eff)
+            fa_max = 0.0
+            for phi in np.linspace(0.0, pi, n_phi):
+                X = (wf_all * np.exp(1j * phi * m_all))[:, None] * U_lam_alt
+                X1 = X[: j - s0 + 1, :]
+                fa = float(
+                    np.sum(np.abs(proj_G1_coords(X1)) ** 2)
+                    - np.sum(np.abs(V_phys.T @ X1) ** 2)
+                    + np.sum(np.abs(W_phys.T @ X) ** 2)
+                )
+                if fa > fa_max:
+                    fa_max = fa
+            return n_eff * p_scale * fa_max
+
+        tau_j = brentq(lambda t: eval_tr_from_tau(t)[0] - (0.5 + 1e-7), 0.9, 10.0, xtol=1e-7)
+        tr_MR, u_b, s_b, vt_b = eval_tr_from_tau(tau_j)
+        fa_j = eval_exact_fa(u_b, s_b, vt_b)
+        assert tr_MR >= 0.5, f"Null power below 1/2 at j={j}: {tr_MR}"
+        assert fa_j > L_star_f, f"Valid upper-bound projection fell below L_* at j={j}: {fa_j}"
+        tau_seq.append(tau_j)
+        tr_seq.append(tr_MR)
+        fa_seq.append(fa_j)
+        print(
+            f"    j={j:5d} (n_eff={n_eff:7.1f}): tau_j={tau_j:.6f}, Tr(M_j R_j)={tr_MR:.8f} (>=0.5), "
+            f"n_eff*max_phi FA={fa_j:.6f} (diff={fa_j - L_star_f:+.6f})"
+        )
+
+        # At j=6400, verify the explicit M_j directly against interior cap p=0.9502 and perturbed s
+        if j == 6400:
+            fa_int = eval_exact_fa(u_b, s_b, vt_b, p_alt=0.9502, s_alt=0.90, n_phi=33)
+            fa_s89 = eval_exact_fa(u_b, s_b, vt_b, p_alt=0.95, s_alt=0.89, n_phi=33)
+            fa_s91 = eval_exact_fa(u_b, s_b, vt_b, p_alt=0.95, s_alt=0.91, n_phi=33)
+            cap_j6400_res = (fa_int, fa_s89, fa_s91)
+
+        # At j=25600, also verify fixed un-retuned witness (tau = 1.04 * tau_*, zero j-tuning)
+        if j == 25600:
+            tr_fix, u_fx, s_fx, vt_fx = eval_tr_from_tau(1.04 * tau_f)
+            fa_fix = eval_exact_fa(u_fx, s_fx, vt_fx)
+            fixed_j25600_res = (tr_fix, fa_fix)
+
+    # Strict monotonicity and convergence assertions on EVERY reported 3C-2 quantity
+    for i in range(len(fa_seq) - 1):
+        assert tau_seq[i + 1] < tau_seq[i], "tau_j must decrease monotonically toward tau_*"
+        assert fa_seq[i + 1] < fa_seq[i], "n_eff*FA must decrease monotonically toward L_*"
+    assert tau_f < tau_seq[-1] < tau_f + 0.04
+    assert L_star_f < fa_seq[-1] < L_star_f + 0.005
+
+    tr_fix, fa_fix = fixed_j25600_res
+    assert tr_fix > 0.5 and L_star_f < fa_fix < L_cont_vals[2] and fa_fix < L_star_f + 0.008
+    print(
+        f"  [3C-3] Fixed un-retuned witness (K0=4, s0=4, M0=4, boost=1.04) at j=25600: "
+        f"Tr(M_j R_j)={tr_fix:.8f} (>0.5), n_eff*max_phi FA={fa_fix:.6f} (< L_cont={L_cont_vals[2]:.6f})"
+    )
+    fa_int, fa_s89, fa_s91 = cap_j6400_res
+    assert fa_int < 1e-8 and fa_s89 < fa_seq[2] * 1.05 and fa_s91 < fa_seq[2] * 1.05
+    print(
+        f"         Explicit M_j (j=6400) cap check: interior p=0.9502 -> {fa_int:.2e} (suppressed); "
+        f"s=0.89 -> {fa_s89:.5f}, s=0.91 -> {fa_s91:.5f} (uniformly controlled)"
+    )
+    print("  [PASS] Explicit Section 6 double-graph projection verified (Tr >= 0.5 at every j, FA -> L_*).")
 
     # 3D. Uniform spin-window concentration Lemma 2.1 and cap-interior decay check
     n_test = 50000

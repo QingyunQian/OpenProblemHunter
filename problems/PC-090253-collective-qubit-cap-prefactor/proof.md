@@ -170,14 +170,40 @@ $$
 $$
 Because $J_x$ is tridiagonal with only one bond connecting $m = -1$ (in $P_-$) to $m = 0$ (in $I - P_-$), the commutator $[P_-, J_x]$ is the rank-2 operator $(J_x)_{-1, 0}\big(|j, -1\rangle\langle j, 0| - |j, 0\rangle\langle j, -1|\big)$ with $(J_x)_{-1, 0} = \frac{1}{2}\sqrt{j(j+1)}$, proving the exact identity. For the continuum Gram matrix, integrating $\psi_{l'}(-\frac{1}{2}\psi_l'' + \frac{1}{2}x^2\psi_l) - \psi_l(-\frac{1}{2}\psi_{l'}'' + \frac{1}{2}x^2\psi_{l'})$ over $(-\infty, 0)$ gives $(G_-)_{l', l} = \frac{1}{2}\delta_{l', l}$ for $l' \equiv l \pmod 2$ and $(G_-)_{l', l} = \frac{\psi_{l'}(0)\psi_l'(0) - \psi_{l'}'(0)\psi_l(0)}{2(l' - l)}$ for $l' \not\equiv l \pmod 2$. Substituting Lemma 3.1 directly into the exact formula yields the $O_K(1/j)$ remainder (since $\psi_{l'}(0)\psi_l(0) = 0$ whenever $l' \not\equiv l \pmod 2$). $\square$
 
-**Lemma 3.3 (Uniform Matrix Elements of $R_{s, j}^{\mathrm{norm}}$ on Fixed Windows).** *Fix any finite set $B_2 = \{-s_0 + 1, \dots, M_0\} \subset \mathbb{Z}$. Uniformly over $m, m' \in B_2$, $j \in \mathcal{J}_n$, and $|s - 0.9| \le 12\sqrt{(\log n)/n}$,*
+**Lemma 3.3 (Thermal Return-Probability Diagonal Tail Bound).** *For every $j \ge 1$, every $0 \le q_s < q' < 1$, and every integer $d \ge -1$, define the truncated thermal operator on $\mathcal{H}_j$:*
+$$
+R_{s, j}^{> d} := \frac{1 - q_s}{1 - q_s^{2j+1}} \sum_{l = d + 1}^{2j} q_s^l |u_{j, l}\rangle\langle u_{j, l}|.
+$$
+*Then $\|R_{s, j}^{> d}\|_{\mathrm{op}} \le q_s^{d+1}$, and for every $m \in \{-j, \dots, j\}$,*
+$$
+(R_{s, j}^{> d})_{m, m} \le \frac{C_{\mathrm{ret}}(q')}{\sqrt{j}} \left(\frac{q_s}{q'}\right)^{d+1}, \qquad C_{\mathrm{ret}}(q') := \sqrt{\frac{\pi}{2\big(1 - (q')^2\big)}}.
+$$
+
+*Proof.* Since $0 \le q_s < 1$ and $2j + 1 \ge 3$, we have $\frac{1 - q_s}{1 - q_s^{2j+1}} \le 1$, whence $\|R_{s, j}^{> d}\|_{\mathrm{op}} \le q_s^{d+1}$ immediately. Using $q_s^l = (q_s / q')^l (q')^l \le (q_s / q')^{d+1} (q')^l$ for all $l \ge d + 1$ and $|u_{j, l}(m)|^2 \ge 0$,
+$$
+(R_{s, j}^{> d})_{m, m} \le \left(\frac{q_s}{q'}\right)^{d+1} \sum_{l=0}^{2j} (q')^l |u_{j, l}(m)|^2.
+$$
+Set $p_f := \frac{1 - q'}{2} \in (0, \frac{1}{2}]$ and consider the $2 \times 2$ symmetric bit-flip matrix $T_{q'} := (1 - p_f) I + p_f X$, whose eigenvalues are $1$ on $|+\rangle$ and $1 - 2 p_f = q'$ on $|-\rangle$. Its symmetric tensor power on $\operatorname{Sym}^{2j}(\mathbb{C}^2) \cong \mathcal{H}_j$ is $\operatorname{Sym}^{2j}(T_{q'}) = \sum_{l=0}^{2j} (q')^l |u_{j, l}\rangle\langle u_{j, l}|$. Expanding the Dicke basis vector $|j, m\rangle = \binom{2j}{k}^{-1/2} \sum_{|x|_0 = k} |x\rangle$ ($k := j + m$) and using permutation symmetry of $T_{q'}^{\otimes 2j}$, the diagonal entry $\langle j, m | \operatorname{Sym}^{2j}(T_{q'}) | j, m \rangle$ equals the return probability $\mathbb{P}(|Y|_0 = k \mid |X|_0 = k)$ when each of $2j$ independent bits of a string $X$ with $k$ zeros and $2j - k$ ones is flipped with probability $p_f$. Letting $A \sim \operatorname{Bin}(k, p_f)$ and $B \sim \operatorname{Bin}(2j - k, p_f)$ be the independent flip counts, $|Y|_0 = k \iff A = B$, so
+$$
+\langle j, m | \operatorname{Sym}^{2j}(T_{q'}) | j, m \rangle = \sum_{r=0}^{\min(k, 2j-k)} \mathbb{P}(A = r)\mathbb{P}(B = r) \le \max_{0 \le r \le N} \mathbb{P}\!\big(\operatorname{Bin}(N, p_f) = r\big),
+$$
+where $N := \max(k, 2j - k) \ge j$. For any integer $r$, Fourier inversion gives
+$$
+\mathbb{P}\!\big(\operatorname{Bin}(N, p_f) = r\big) = \frac{1}{2\pi} \int_{-\pi}^{\pi} e^{-i r \theta} \big(1 - p_f + p_f e^{i\theta}\big)^N d\theta \le \frac{1}{2\pi} \int_{-\pi}^{\pi} \big|1 - p_f + p_f e^{i\theta}\big|^N d\theta.
+$$
+Since $|1 - p_f + p_f e^{i\theta}|^2 = 1 - 4 p_f(1 - p_f)\sin^2(\theta/2) = 1 - (1 - (q')^2)\sin^2(\theta/2)$ and $|\sin(\theta/2)| \ge |\theta|/\pi$ on $[-\pi, \pi]$, applying $1 - u \le e^{-u}$ yields $|1 - p_f + p_f e^{i\theta}|^N \le \exp\!\big(-\frac{N(1 - (q')^2)}{2\pi^2} \theta^2\big)$, whence
+$$
+\max_{0 \le r \le N} \mathbb{P}\!\big(\operatorname{Bin}(N, p_f) = r\big) \le \frac{1}{2\pi}\int_{-\infty}^{\infty} \exp\!\left(-\frac{N(1 - (q')^2)}{2\pi^2}\theta^2\right) d\theta = \sqrt{\frac{\pi}{2 N(1 - (q')^2)}} \le \frac{C_{\mathrm{ret}}(q')}{\sqrt{j}}. \qquad \square
+$$
+
+**Lemma 3.4 (Uniform Matrix Elements of $R_{s, j}^{\mathrm{norm}}$ on Fixed Windows).** *Fix any finite set $B_2 = \{-s_0 + 1, \dots, M_0\} \subset \mathbb{Z}$. Uniformly over $m, m' \in B_2$, $j \in \mathcal{J}_n$, and $|s - 0.9| \le 12\sqrt{(\log n)/n}$,*
 $$
 (R_{s, j}^{\mathrm{norm}})_{m, m'} = \sqrt{\frac{2}{\pi n}} \big(1 + o(1)\big) = \frac{c_0}{\sqrt{n}}\big(1 + o(1)\big).
 $$
 
-*Proof.* For $|s - 0.9| \le 12\sqrt{(\log n)/n}$, $q_s = \frac{1-s}{1+s} = \frac{1}{19} + O(\sqrt{(\log n)/n}) \le \frac{1}{10}$ for all large $n$. Fix any $\delta > 0$ and pick $L_0$ large. For the tail $l > L_0$, pick $q' = \frac{1}{5} > q_s$ and apply Cauchy–Schwarz and the thermal return-probability diagonal bound of `predictor.md` (dominating $q_s^l \le (q_s/q')^{L_0+1}(q')^l$):
+*Proof.* For $|s - 0.9| \le 12\sqrt{(\log n)/n}$, $q_s = \frac{1-s}{1+s} = \frac{1}{19} + O(\sqrt{(\log n)/n}) \le \frac{1}{10}$ for all large $n$. Fix any $L_0 \ge 1$. For the tail $l > L_0$, pick $q' = \frac{1}{5} > q_s$ and apply Cauchy–Schwarz together with Lemma 3.3:
 $$
-\left|\sum_{l > L_0} \frac{1-q_s}{1-q_s^{2j+1}} q_s^l u_{j, l}(m) u_{j, l}(m')\right| \le \sqrt{(R_{s, j}^{> L_0})_{m, m} (R_{s, j}^{> L_0})_{m', m'}} \le \frac{C (q_s / q')^{L_0+1}}{\sqrt{j}} \le \frac{C 2^{-(L_0+1)}}{\sqrt{j}}.
+\left|\sum_{l > L_0} \frac{1-q_s}{1-q_s^{2j+1}} q_s^l u_{j, l}(m) u_{j, l}(m')\right| \le \sqrt{(R_{s, j}^{> L_0})_{m, m} (R_{s, j}^{> L_0})_{m', m'}} \le \frac{C_{\mathrm{ret}}(1/5)}{\sqrt{j}}\left(\frac{q_s}{q'}\right)^{L_0+1} \le \frac{C_{\mathrm{ret}}(1/5) 2^{-(L_0+1)}}{\sqrt{j}}.
 $$
 For $0 \le l \le L_0$, Lemma 3.1 and $j = \frac{9}{20}n(1 + O(\sqrt{(\log n)/n}))$ yield
 $$
@@ -373,18 +399,90 @@ $$
 
 ## 6. Proof of the Asymptotic Upper Bound ($\limsup_{n \text{ even}} n\beta_n / h_n \le L_*$)
 
-Fix any $\epsilon > 0$. We construct an explicit sequence of valid projections $M_n = \bigoplus_{j \in \mathcal{J}_n} M_{n, j} \otimes I_{\mathcal{K}_j}$ satisfying $\operatorname{Tr}(M_n \rho^{\otimes n}) \ge \frac{1}{2}$ and $\sup_{\sigma \in \mathcal{C}} \frac{n}{h_n} \operatorname{Tr}(M_n \sigma^{\otimes n}) \le L_* + \epsilon$ for all sufficiently large even $n$.
+Fix any $\epsilon > 0$. We construct an explicit sequence of valid orthogonal projections $M_n = \bigoplus_{j \in \mathcal{J}_n} M_{n, j} \otimes I_{\mathcal{K}_j}$ satisfying $\operatorname{Tr}(M_n \rho^{\otimes n}) \ge \frac{1}{2}$ and $\sup_{\sigma \in \mathcal{C}} \frac{n}{h_n} \operatorname{Tr}(M_n \sigma^{\otimes n}) \le L_* + \epsilon$ for all sufficiently large even $n$. We first establish two self-contained lemmas (inspired by the polynomial graph-predictor framework of the proposer's `predictor.md`) with explicit constants $C_1, C_{\mathrm{pred}}, C_{\mathrm{FA}}$.
+
+### Self-Contained Strip-Predictor and Tail Bounds
+
+**Lemma 6.1 (Polynomial Strip Predictor $L_1$ and Explicit Constants $C_1, C_{\mathrm{pred}}$).** *Fix integers $d_0 \ge 1$ and $s_0 \ge 1$. For even $n$ and $j \in \mathcal{J}_n$, set $L_n := \lceil \log n \rceil$, $d_{\mathrm{int}} := \lfloor \sqrt{j} \rfloor$, $A := \{-j, \dots, -L_n\}$, $B_1 := \{-L_n + 1, \dots, -s_0\}$, and $I_j := \{-L_n - d_{\mathrm{int}}, \dots, -L_n\} \subset A$. Set $C_1 := 256 e^2$ and $C_{\mathrm{pred}} := 4 C_1 = 1024 e^2$. Then for all sufficiently large even $n$ (depending only on $d_0, s_0$) and every $j \in \mathcal{J}_n$, there exists a linear map $L_1 : \ell^2(A) \to \ell^2(B_1)$ whose row $l_s \in \ell^2(A)$ at site $m_s := -s_0 - s \in B_1$ ($0 \le s < L_n - s_0$) is supported on $I_j$ and satisfies:*
+1. *Exact low-mode reproduction:* $\langle l_s, u_{j, k}|_A \rangle = u_{j, k}(m_s)$ *for all $0 \le k \le d_0 + s$;*
+2. *Row norm bound:* $\|l_s\|_2^2 \le \dfrac{C_1 (d_0 + s + 1)^2}{\sqrt{j}}$*;*
+3. *Projection diagonal and null-power loss:* *letting $\mathcal{G}_1 := \{(x, L_1 x) : x \in \ell^2(A)\} \subset \ell^2(A \cup B_1)$ and $P_1 := P_{\mathcal{G}_1}$ be its orthogonal projection, we have $(P_1)_{m, m} \le 1$ for $m \in A$, $(P_1)_{m_s, m_s} \le \|l_s\|_2^2 \le C_1 (d_0 + s + 1)^2 / \sqrt{j}$ for $m_s \in B_1$, and (with $q' = \frac{1}{5} > q = \frac{1}{19}$)*
+$$
+\operatorname{Tr}\!\big((P_{A \cup B_1} - P_1) R_j^{\mathrm{norm}}\big) \le \frac{C_{\mathrm{pred}}}{\sqrt{n}} \sum_{s = 0}^{L_n - s_0 - 1} \left[\left(\frac{q}{q'}\right)^{d_0 + s + 1} + (d_0 + s + 1)^2 q^{d_0 + s + 1}\right].
+$$
+
+*Proof.* By the explicit Krawtchouk representation in Section 3, $u_{j, k}(m) = a_{j, m} \, p_{j, k}(m)$ where $a_{j, m} := 2^{-j}\sqrt{\binom{2j}{j+m}} > 0$ and $p_{j, k}$ is a real polynomial of degree $k$. Put $D_s := d_0 + s \ge 1$. Since $D_s \le d_0 + L_n = O(\log n)$ while $|I_j| = d_{\mathrm{int}} + 1 \asymp \sqrt{n}$, for all sufficiently large $n$ we have $D_s < |I_j|$, so the restriction map $p \mapsto (a_{j, m} p(m))_{m \in I_j}$ is injective on the space $\mathcal{P}_{D_s}$ of real polynomials of degree $\le D_s$, and its image coincides with $\mathcal{V}_{j, s} := \operatorname{span}\{u_{j, k}|_{I_j} : 0 \le k \le D_s\} \subset \mathbb{R}^{I_j}$. Let $l_s \in \mathcal{V}_{j, s}$ (extended by $0$ on $A \setminus I_j$) be the unique Riesz representer of the evaluation functional $a_{j, \cdot} p|_{I_j} \mapsto a_{j, m_s} p(m_s)$ on $\mathcal{V}_{j, s}$. Part (1) holds immediately by definition, and by Riesz duality
+$$
+\|l_s\|_2^2 = \sup_{\substack{p \in \mathcal{P}_{D_s} \\ p \neq 0}} \frac{a_{j, m_s}^2 \, p(m_s)^2}{\sum_{m \in I_j} a_{j, m}^2 \, p(m)^2}.
+$$
+We bound the binomial weight ratio and the polynomial ratio separately for all large $n$ (uniformly in $j \in \mathcal{J}_n$ and $0 \le s < L_n - s_0$):
+- *Binomial weights:* For any $m \in I_j$, $|m| \le L_n + d_{\mathrm{int}} = \sqrt{j}(1 + o(1))$. Since $a_{j, m_s}^2 \le a_{j, 0}^2$ and $\log(1 - u) \ge -u - u^2$ for $u \in [0, \frac{1}{2}]$,
+  $$
+  \log \frac{a_{j, m}^2}{a_{j, 0}^2} = \sum_{r=1}^{|m|} \log\!\left(1 - \frac{2r - 1}{j + r}\right) \ge -\sum_{r=1}^{|m|} \frac{2r - 1}{j} - \sum_{r=1}^{|m|} \frac{4r^2}{j^2} = -\frac{|m|^2}{j} - O(j^{-1/2}) \ge -2
+  $$
+  for all large $n$, giving $a_{j, m_s}^2 / a_{j, m}^2 \le e^2$ uniformly over $m \in I_j$.
+- *Polynomial extrapolation and discrete $L^2$ norm:* Let $J := [-L_n - d_{\mathrm{int}}, -L_n]$ and set $S := \max_{x \in J} |p(x)| > 0$. Rescaling $J$ to $[-1, 1]$ via $q(u) := p\!\big(-L_n - \frac{d_{\mathrm{int}}}{2} + \frac{d_{\mathrm{int}}}{2} u\big) \in \mathcal{P}_{D_s}$ gives $\|q\|_{L^\infty[-1, 1]} = S$ and $p(m_s) = q(u_s)$ where $u_s := 1 + \frac{2(L_n - s_0 - s)}{d_{\mathrm{int}}} \in (1, 1 + \frac{2 L_n}{d_{\mathrm{int}}}]$. By Markov brothers' inequality on $[-1, 1]$ iterated $r$ times, $\|q^{(r)}\|_{L^\infty[-1, 1]} \le D_s^{2r} S$ for every $r \ge 0$. Expanding the polynomial $q$ around $u = 1$ yields
+  $$
+  |p(m_s)| = \left|\sum_{r=0}^{D_s} \frac{q^{(r)}(1)}{r!}(u_s - 1)^r\right| \le S \exp\!\big(D_s^2 (u_s - 1)\big) \le S \exp\!\left(\frac{2 L_n D_s^2}{d_{\mathrm{int}}}\right) \le 2 S
+  $$
+  for all large $n$, since $L_n (d_0 + L_n)^2 / d_{\mathrm{int}} = O((\log n)^3 / \sqrt{n}) \to 0$. In the opposite direction, let $x_* \in J$ achieve $|p(x_*)| = S$. By the chain rule and Markov's inequality, $\|p'\|_{L^\infty(J)} = \frac{2}{d_{\mathrm{int}}}\|q'\|_{L^\infty[-1, 1]} \le \frac{2 D_s^2}{d_{\mathrm{int}}} S$. Hence for every $x \in J$ with $|x - x_*| \le \delta := \frac{d_{\mathrm{int}}}{4 D_s^2}$, the Mean Value Theorem gives $|p(x)| \ge S - \|p'\|_{L^\infty(J)} \delta \ge \frac{S}{2}$. Since $\delta \le \frac{d_{\mathrm{int}}}{4}$, at least one of $[x_* - \delta, x_*]$ or $[x_*, x_* + \delta]$ lies wholly inside $J$ and therefore contains at least $\lfloor \delta \rfloor$ integer grid points in $I_j = J \cap \mathbb{Z}$. For all large $n$, $\delta \ge \frac{d_{\mathrm{int}}}{4(d_0 + L_n)^2} \ge 2$, so $\lfloor \delta \rfloor \ge \frac{\delta}{2} = \frac{d_{\mathrm{int}}}{8 D_s^2}$, yielding $\sum_{m \in I_j} p(m)^2 \ge (\frac{S}{2})^2 \frac{d_{\mathrm{int}}}{8 D_s^2} = \frac{d_{\mathrm{int}}}{32 D_s^2} S^2$.
+
+Combining both bounds and using $d_{\mathrm{int}} = \lfloor \sqrt{j} \rfloor \ge \frac{1}{2}\sqrt{j}$ ($j \ge 4$) yields
+$$
+\|l_s\|_2^2 \le e^2 \frac{4 S^2}{(d_{\mathrm{int}} / (32 D_s^2)) S^2} = \frac{128 e^2 D_s^2}{d_{\mathrm{int}}} \le \frac{256 e^2 (d_0 + s + 1)^2}{\sqrt{j}} = \frac{C_1 (d_0 + s + 1)^2}{\sqrt{j}},
+$$
+proving (2). For (3), writing $V := \begin{pmatrix} I_A \\ L_1 \end{pmatrix} : \ell^2(A) \to \ell^2(A) \oplus \ell^2(B_1)$, the orthogonal projection onto $\mathcal{G}_1 = \operatorname{Ran}(V)$ is $P_1 = V (V^* V)^{-1} V^*$ with $V^* V = I_A + L_1^* L_1 \succeq I_A$. Hence $(P_1)_{m, m} \le 1$ on $A$, and $P_{B_1} P_1 P_{B_1} = L_1 (I_A + L_1^* L_1)^{-1} L_1^* \preceq L_1 L_1^*$, giving $(P_1)_{m_s, m_s} \le (L_1 L_1^*)_{m_s, m_s} = \|l_s\|_2^2$ for every $m_s \in B_1$. Finally, for any vector $u \in \mathcal{H}_j$, testing $(u|_A, L_1 u|_A) \in \mathcal{G}_1$ in the variational distance to $\mathcal{G}_1$ gives
+$$
+\langle u | (P_{A \cup B_1} - P_1) | u \rangle = \inf_{x \in \ell^2(A)} \|u|_{A \cup B_1} - (x, L_1 x)\|_2^2 \le \|u|_{B_1} - L_1 u|_A\|_2^2 = \sum_{s = 0}^{L_n - s_0 - 1} \big|u(m_s) - \langle l_s, u|_A \rangle\big|^2.
+$$
+Applying this to $u = u_{j, k}$ with weights $\lambda_{j, k} = \frac{1 - q}{1 - q^{2j+1}} q^k$ and summing over $k = 0, \dots, 2j$, all terms $0 \le k \le D_s$ vanish identically by (1). Using $|x - y|^2 \le 2(|x|^2 + |y|^2)$, letting $\tilde l_s \in \mathcal{H}_j$ denote $l_s$ padded by zeros outside $A$, and invoking Lemma 3.3 with $q' = \frac{1}{5}$ together with (2) yields
+$$
+\begin{aligned}
+\operatorname{Tr}\!\big((P_{A \cup B_1} - P_1) R_j^{\mathrm{norm}}\big)
+&\le 2 \sum_{s = 0}^{L_n - s_0 - 1} \Big( (R_j^{> D_s})_{m_s, m_s} + \langle \tilde l_s, R_j^{> D_s} \tilde l_s \rangle \Big) \\
+&\le \frac{2}{\sqrt{j}} \sum_{s = 0}^{L_n - s_0 - 1} \left[ C_{\mathrm{ret}}(1/5)\left(\frac{q}{q'}\right)^{D_s + 1} + C_1 (D_s + 1)^2 q^{D_s + 1} \right].
+\end{aligned}
+$$
+Since $j \in \mathcal{J}_n$ satisfies $j = \frac{9}{20}n(1 + o(1)) \ge \frac{1}{4} n$ for all large $n$, we have $\frac{2}{\sqrt{j}} \le \frac{4}{\sqrt{n}}$; noting $C_{\mathrm{ret}}(1/5) = \sqrt{25\pi/48} < C_1 = 256 e^2$ gives $C_{\mathrm{pred}} = 4 C_1 = 1024 e^2$. $\square$
+
+**Lemma 6.2 (Uniform Cap-Tail False-Acceptance Bound and Explicit Constant $C_{\mathrm{FA}}$).** *In the setting of Lemma 6.1, define $P_{\mathrm{tail}} := \bigoplus_{j \in \mathcal{J}_n} P_1^{(j)} \otimes I_{\mathcal{K}_j}$ on $(\mathbb{C}^2)^{\otimes n}$, and set $C_{\mathrm{FA}} := \dfrac{\sqrt{2 C_1}}{(1 - 19^{-1/2})^2} = \dfrac{16\sqrt{2}\, e}{(1 - 19^{-1/2})^2}$. Then for all sufficiently large even $n$ and every $\sigma \in \mathcal{C}$ (including $p = 1$),*
+$$
+\sqrt{\frac{n}{h_n} \operatorname{Tr}(P_{\mathrm{tail}} \sigma^{\otimes n})} \le C_{\mathrm{FA}} (d_0 + 1) 19^{-s_0 / 2} + \frac{n^{1/4 - (\log 19)/2}}{1 - 19^{-1/2}}.
+$$
+
+*Proof.* Let $\Pi_m$ be the spectral projection onto the count eigenspace $\{J_z = m\}$ ($m = -n/2, \dots, n/2$). Because $P_{\mathrm{tail}}$ and $\Pi_m$ share the Schur–Weyl block structure and $\frac{1}{\sqrt{j}} \le \frac{2}{\sqrt{n}}$ on $\mathcal{J}_n$, Lemma 6.1(3) yields in operator order on $(\mathbb{C}^2)^{\otimes n}$:
+$$
+\Pi_m P_{\mathrm{tail}} \Pi_m \preceq \kappa_m \Pi_m, \qquad \kappa_m := \begin{cases}
+\dfrac{2 C_1 (d_0 + (-s_0 - m) + 1)^2}{\sqrt{n}}, & -L_n + 1 \le m \le -s_0, \\[6pt]
+1, & m \le -L_n, \\
+0, & m > -s_0.
+\end{cases}
+$$
+For any $\sigma \in \mathcal{C}$ with $p = \langle 0 | \sigma | 0 \rangle \in [\frac{19}{20}, 1]$ and any $m \le 0$, the classical binomial probability $\operatorname{Tr}(\Pi_m \sigma^{\otimes n}) = \binom{n}{n/2+m} p^{n/2+m} (1-p)^{n/2-m}$ vanishes at $p = 1$ and satisfies $\frac{d}{dp}\log[p^{n/2+m}(1-p)^{n/2-m}] = \frac{n/2 + m - n p}{p(1-p)} \le -\frac{9 n}{20 p(1-p)} < 0$ on $[\frac{19}{20}, 1)$. Hence it is maximized over $\mathcal{C}$ at $p = \frac{19}{20}$, where
+$$
+\operatorname{Tr}(\Pi_m \sigma^{\otimes n}) \le 2^{-n} \binom{n}{n/2 + m} h_n \, 19^m \le 2^{-n}\binom{n}{n/2} h_n \, 19^m < \frac{h_n}{\sqrt{n}}\, 19^m.
+$$
+(The final inequality follows in one line for $n = 2k \ge 2$ from $b_k := 2^{-2k}\binom{2k}{k}$: the sequence $(2k+1) b_k^2$ is strictly decreasing since $\frac{(2k+3) b_{k+1}^2}{(2k+1) b_k^2} = \frac{(2k+1)(2k+3)}{(2k+2)^2} < 1$, whence $(n+1) b_k^2 \le 3 b_1^2 = \frac{3}{4} < 1$ and $b_k < n^{-1/2}$.)
+
+Writing $S := \sigma^{\otimes n}$ and $P_{\mathrm{tail}} = P_{\mathrm{tail}} \sum_{m=-n/2}^{-s_0} \Pi_m$, the Hilbert–Schmidt triangle inequality gives
+$$
+\sqrt{\operatorname{Tr}(P_{\mathrm{tail}} S)} = \left\|\sum_{m = -n/2}^{-s_0} P_{\mathrm{tail}} \Pi_m S^{1/2}\right\|_{\mathrm{HS}} \le \sum_{m = -n/2}^{-s_0} \sqrt{\operatorname{Tr}(\Pi_m P_{\mathrm{tail}} \Pi_m S)} \le \sum_{m = -n/2}^{-s_0} \sqrt{\kappa_m \frac{h_n}{\sqrt{n}} 19^m}.
+$$
+Multiplying by $\sqrt{n / h_n}$, splitting at $m = -L_n$, and using $d_0 + s + 1 \le (d_0 + 1)(s + 1)$ together with $\sum_{s=0}^\infty (s + 1) 19^{-s/2} = (1 - 19^{-1/2})^{-2}$ and $L_n = \lceil \log n \rceil \ge \log n$:
+$$
+\sqrt{\frac{n}{h_n} \operatorname{Tr}(P_{\mathrm{tail}} S)} \le \sqrt{2 C_1} (d_0 + 1) 19^{-s_0 / 2} \sum_{s=0}^{\infty} (s + 1) 19^{-s/2} + n^{1/4} \sum_{m = -\infty}^{-L_n} 19^{m/2} \le C_{\mathrm{FA}} (d_0 + 1) 19^{-s_0 / 2} + \frac{n^{1/4 - (\log 19)/2}}{1 - 19^{-1/2}}. \qquad \square
+$$
 
 ### Step 1: Parameter Selection (Strict Dependency Order)
 
 1. By Theorem 2(1) ($L_{\mathrm{prim}} = L_*$) and the strict Slater point $h^{\mathrm{Slater}}$ (taking a convex combination $(1 - \theta) h^{\mathrm{opt}} + \theta h^{\mathrm{Slater}}$ for small $\theta > 0$), choose a strictly feasible continuum witness $h \in \mathcal{H}_{\mathrm{prim}}$ with $\mathcal{G}(h) \le -2\eta K_{\mathrm{th}}(0, 0)$ ($\eta > 0$) and $\sup_\phi \frac{c_0^2}{K_{\mathrm{th}}(0, 0)}\|\sum_m 19^{m/2} e^{-i\phi m} h_m\|_2^2 \le L_* + \frac{\epsilon}{8}$.
-2. Choose a fixed integer $d_0 \ge 1$ large enough that the polynomial graph-projection null-power loss constant of `predictor.md` (with $q' = \frac{1}{5} > q = \frac{1}{19}$) satisfies
+2. Choose a fixed integer $d_0 \ge 1$ large enough that the explicit constant $C_{\mathrm{pred}} = 1024 e^2$ of Lemma 6.1 (with $q' = \frac{1}{5} > q = \frac{1}{19}$) satisfies
    $$
    C_{\mathrm{pred}} \sum_{s \ge 0} \Big[(q/q')^{d_0 + s + 1} + (d_0 + s + 1)^2 q^{d_0 + s + 1}\Big] \le \frac{\eta c_0}{4}.
    $$
-   Notice this choice of $d_0$ depends ONLY on $\eta$, not on $s_0$ or $K_0$.
+   Notice this choice of $d_0$ depends ONLY on $\eta$, not on $s_0, M_0$, or $K_0$.
 3. Given $d_0, \epsilon, \eta$, choose fixed integers $s_0, M_0 \ge 1$ large enough that:
-   - On the far-left strip $B_1 := \{-L_n + 1, \dots, -s_0\}$ (with $L_n := \lceil \log n \rceil$), the uniform false-acceptance bound constant satisfies $C_{\mathrm{FA}} (d_0 + 1) 19^{-s_0 / 2} \le \min\!\big(\frac{\epsilon}{16(\sqrt{L_*} + 1)}, \sqrt{\frac{\epsilon}{16}}\big)$;
+   - With the explicit constant $C_{\mathrm{FA}} = \frac{16\sqrt{2}\, e}{(1 - 19^{-1/2})^2}$ of Lemma 6.2, $C_{\mathrm{FA}} (d_0 + 1) 19^{-s_0 / 2} \le \min\!\big(\frac{\epsilon}{16(\sqrt{L_*} + 1)}, \sqrt{\frac{\epsilon}{16}}\big)$;
    - Truncating $h$ to the fixed finite core $B_2 := \{-s_0 + 1, \dots, M_0\}$ (dropping $m \le -s_0$ and $m > M_0$) satisfies
      $$
      \frac{1}{2} K_{\mathrm{th}}(0, 0) + \sum_{m = -s_0 + 1}^{-1} Q_-(h_m) + \sum_{m=0}^{M_0} \big(\langle h_m, R_- h_m \rangle - 2\langle g, h_m \rangle\big) \le -\frac{3}{2}\eta K_{\mathrm{th}}(0, 0),
@@ -392,23 +490,21 @@ Fix any $\epsilon > 0$. We construct an explicit sequence of valid projections $
      $$
      \sup_{\phi \in [-\pi, \pi]} \frac{c_0^2}{K_{\mathrm{th}}(0, 0)} \left\|\sum_{m = -s_0 + 1}^{M_0} 19^{m/2} e^{-i\phi m} h_m\right\|_{L^2(-\infty, 0)}^2 \le L_* + \frac{\epsilon}{4}.
      $$
-4. Finally, by density of $\operatorname{span}\{P_-\psi_l : l \ge 0\}$ in $L^2(-\infty, 0)$, choose a fixed integer $K_0 \ge 1$ and finite coefficients $\{a_{m, l}\}_{m \in B_2,\ 0 \le l < K_0}$ such that $\tilde h_m := \sum_{l=0}^{K_0 - 1} a_{m, l} P_- \psi_l$ still satisfies the two core inequalities above with $-\eta K_{\mathrm{th}}(0, 0)$ and $L_* + \frac{\epsilon}{3}$, respectively.
+4. Finally, by density of $\operatorname{span}\{P_-\psi_l : l \ge 0\}$ in $L^2(-\infty, 0)$, choose a fixed integer $K_0 \ge 1$ and finite coefficients $a_m = (a_{m, 0}, \dots, a_{m, K_0 - 1})^T \in \mathbb{R}^{K_0}$ ($m \in B_2$) such that $\tilde h_m := \sum_{l=0}^{K_0 - 1} a_{m, l} P_- \psi_l$ still satisfies the two core inequalities above with $-\eta K_{\mathrm{th}}(0, 0)$ and $L_* + \frac{\epsilon}{3}$, respectively. Set $c_m := (G_-^{(K_0)})^{1/2} a_m \in \mathbb{R}^{K_0}$ (well-defined since $G_-^{(K_0)} \succ 0$), so that $\langle c_m, c_{m'} \rangle_{\mathbb{R}^{K_0}} = \langle \tilde h_m, \tilde h_{m'} \rangle_{L^2(-\infty, 0)}$.
 
 ### Step 2: Explicit Double-Graph Projection $M_{n, j}$ on Typical Spin Sectors $j \in \mathcal{J}_n$
 
 For each $j \in \mathcal{J}_n$, set $L_n := \lceil \log n \rceil$ and partition $\{-j, \dots, j\}$ into $A := \{-j, \dots, -L_n\}$, $B_1 := \{-L_n + 1, \dots, -s_0\}$, $B_2 := \{-s_0 + 1, \dots, M_0\}$, and $C := \{M_0 + 1, \dots, j\}$.
 
-1. **Tail Graph Subspace $\mathcal{G}_1 \subset \ell^2(A \cup B_1)$:** Using the exact polynomial extrapolation construction of `predictor.md` on the integer interval $[-L_n - \lfloor\sqrt{j}\rfloor, -L_n] \subset A$, construct the linear map $L_1 : \ell^2(A) \to \ell^2(B_1)$ whose row $l_s$ at site $m = -s_0 - s$ ($0 \le s < L_n - s_0$) reproduces $l_s(u_{j, k}|_A) = u_{j, k}(-s_0 - s)$ for all $0 \le k \le d_0 + s$ and obeys $\|l_s\|^2 \le C_1 (d_0 + s + 1)^2 / \sqrt{j}$ for all large $n$. Let $\mathcal{G}_1 := \{(x, L_1 x) : x \in \ell^2(A)\} \subset \ell^2(A \cup B_1)$ and let $P_1 := P_{\mathcal{G}_1}$ be its orthogonal projection. By the exact calculation of `predictor.md` and Step 1(2):
+1. **Tail Graph Subspace $\mathcal{G}_1 \subset \ell^2(A \cup B_1)$:** Construct $L_1 : \ell^2(A) \to \ell^2(B_1)$, $\mathcal{G}_1 := \{(x, L_1 x) : x \in \ell^2(A)\}$, and $P_1 := P_{\mathcal{G}_1}$ via Lemma 6.1. By Lemma 6.1(3) and Step 1(2),
    $$
    \operatorname{Tr}\!\big((P_{A \cup B_1} - P_1) R_j^{\mathrm{norm}}\big) \le \frac{\eta c_0}{4\sqrt{n}} \qquad \text{(for all large } n\text{)}.
    $$
-   Moreover, the diagonal entries of $P_1$ satisfy $(P_1)_{m, m} \le \|l_s\|^2 \le C_1 (d_0 + s + 1)^2 / \sqrt{j}$ on $B_1$ and $(P_1)_{m, m} \le 1$ on $A$.
-
-2. **Core Graph Subspace $\mathcal{W}_j \subset \mathcal{G}_1 \oplus \ell^2(B_2)$:** For each $m \in B_2$, define the discrete vector
+2. **Core Graph Subspace $\mathcal{W}_j \subset \mathcal{G}_1 \oplus \ell^2(B_2)$ (Löwdin-Orthonormalized Krawtchouk Basis):** Let $U_{j, 1}^{(K_0)} := [P_1 u_{j, 0}, \dots, P_1 u_{j, K_0 - 1}] : \mathbb{R}^{K_0} \to \mathcal{G}_1$ and let $G_{j, 1} := (U_{j, 1}^{(K_0)})^* U_{j, 1}^{(K_0)}$ be its $K_0 \times K_0$ Gram matrix. As shown in Step 3 below, $G_{j, 1} = G_-^{(K_0)} + O(j^{-1/4}) \succ 0$ for all large $n$. Form the Löwdin-orthonormalized basis $Q_j := U_{j, 1}^{(K_0)} G_{j, 1}^{-1/2} : \mathbb{R}^{K_0} \to \mathcal{G}_1$ ($Q_j^* Q_j = I_{K_0}$), and define for each $m \in B_2$
    $$
-   |h_{j, m}\rangle := \sum_{l=0}^{K_0 - 1} a_{m, l} \, P_1 |u_{j, l}\rangle \in \mathcal{G}_1,
+   |h_{j, m}\rangle := Q_j c_m = U_{j, 1}^{(K_0)} G_{j, 1}^{-1/2} (G_-^{(K_0)})^{1/2} a_m \in \mathcal{G}_1,
    $$
-   and define the finite-rank linear map $L_2 : \mathcal{G}_1 \to \ell^2(B_2)$ by $(L_2 x)(m) := j^{-1/4} \langle h_{j, m}, x \rangle$. Define $M_{n, j}$ to be the orthogonal projection onto the graph $\mathcal{W}_j := \{(x, L_2 x, 0) : x \in \mathcal{G}_1\} \subset \mathcal{G}_1 \oplus \ell^2(B_2) \oplus \ell^2(C)$. For $j \notin \mathcal{J}_n$, set $M_{n, j} := 0$. Clearly $0 \preceq M_n \preceq I$.
+   which preserves the continuum inner products **identically** at every finite $j$: $\langle h_{j, m}, h_{j, m'} \rangle = c_m^T c_{m'} = \langle \tilde h_m, \tilde h_{m'} \rangle_{L^2(-\infty, 0)}$. Define the finite-rank linear map $L_2 : \mathcal{G}_1 \to \ell^2(B_2)$ by $(L_2 x)(m) := j^{-1/4} \langle h_{j, m}, x \rangle$, and let $M_{n, j}$ be the orthogonal projection onto the graph $\mathcal{W}_j := \{(x, L_2 x, 0) : x \in \mathcal{G}_1\} \subset \mathcal{G}_1 \oplus \ell^2(B_2) \oplus \ell^2(C)$. For $j \notin \mathcal{J}_n$, set $M_{n, j} := 0$. Clearly $0 \preceq M_n \preceq I$.
 
 ### Step 3: Verification of Null Power ($\operatorname{Tr}(M_n \rho^{\otimes n}) \ge 1/2$)
 
@@ -416,18 +512,22 @@ On $\mathcal{G}_1 \oplus \ell^2(B_2)$, the orthogonal projection $M_{n, j}$ has 
 $$
 M_{n, j} = \begin{pmatrix} (I_{\mathcal{G}_1} + L_2^* L_2)^{-1} & (I_{\mathcal{G}_1} + L_2^* L_2)^{-1} L_2^* \\ L_2 (I_{\mathcal{G}_1} + L_2^* L_2)^{-1} & L_2 (I_{\mathcal{G}_1} + L_2^* L_2)^{-1} L_2^* \end{pmatrix},
 $$
-where $L_2^* L_2 = j^{-1/2} \sum_{m \in B_2} |h_{j, m}\rangle\langle h_{j, m}|$ has operator norm $O_{K_0, s_0, M_0}(j^{-1/2})$. Without modifying $d_0$, observe that for every $0 \le l < K_0$, the extrapolation row $l_s$ reproduces $u_{j, l}(-s_0 - s)$ **identically** whenever $d_0 + s \ge l$, so $u_{j, l}|_{A \cup B_1} - (u_{j, l}|_A, L_1(u_{j, l}|_A))$ is supported on at most $K_0$ fixed sites $m \in \{-s_0 - K_0 + 1, \dots, -s_0\} \subset B_1$, on each of which $|u_{j, l}(m)| = O_l(j^{-1/4})$ and $|(L_1 u_{j, l}|_A)(m)| \le \|l_s\|_2 \|u_{j, l}\|_2 = O_{K_0}(j^{-1/4})$. Since $(u_{j, l}|_A, L_1(u_{j, l}|_A)) \in \mathcal{G}_1$, the orthogonal projection distance obeys $\|(P_{A \cup B_1} - P_1) u_{j, l}\|_2 \le O_{K_0}(j^{-1/4})$ (preserving the strict non-circular parameter order $d_0 \to (s_0, M_0) \to K_0$ of Step 1). Furthermore, $\|R_j^{\mathrm{norm}}|j, m\rangle\|_2 \le \sqrt{(R_j^{\mathrm{norm}})_{m, m}} = O(j^{-1/4})$ for every $m \in B_2$, so $j^{1/4}|\langle (P_{A \cup B_1} - P_1) u_{j, l}, R_j^{\mathrm{norm}}|j, m\rangle| \le O_{K_0}(j^{-1/4})$. Combining this with Lemma 3.1 and Lemma 3.2 (removing only $s_0 - 1$ boundary sites from $P_-$ changes the Gram matrix by $O(s_0/\sqrt{j})$):
+where $L_2^* L_2 = j^{-1/2} \sum_{m \in B_2} |h_{j, m}\rangle\langle h_{j, m}|$ has operator norm $O_{K_0, s_0, M_0}(j^{-1/2})$. Without modifying $d_0$, observe that for every $0 \le l < K_0$, row $l_s$ of $L_1$ reproduces $u_{j, l}(m_s)$ **identically** whenever $d_0 + s \ge l$ (Lemma 6.1(1)), so $u_{j, l}|_{A \cup B_1} - (u_{j, l}|_A, L_1(u_{j, l}|_A))$ is supported on at most $K_0$ fixed sites $m_s = -s_0 - s \in B_1$ ($0 \le s < K_0$). On each such site, $|u_{j, l}(m_s)| = O(j^{-1/4})$ by Lemma 3.1 and $|\langle l_s, u_{j, l}|_A \rangle| \le \|l_s\|_2 \|u_{j, l}\|_2 = O(j^{-1/4})$ by Lemma 6.1(2). Since $(u_{j, l}|_A, L_1(u_{j, l}|_A)) \in \mathcal{G}_1$, we obtain $\|(P_{A \cup B_1} - P_1) u_{j, l}\|_2 = O(j^{-1/4})$ (preserving the strict non-circular parameter order $d_0 \to (s_0, M_0) \to K_0 \to n$). Removing the $s_0 - 1$ fixed sites $\{-s_0 + 1, \dots, -1\}$ from $P_-$ changes $P_- u_{j, l}$ by $\|(P_- - P_{A \cup B_1}) u_{j, l}\|_2 = O(j^{-1/4})$, so $\|(P_- - P_1) u_{j, l}\|_2 = O(j^{-1/4})$. Combined with Lemma 3.2, this gives $G_{j, 1} = G_{\mathrm{disc}}^{(K_0)} + O(j^{-1/4}) = G_-^{(K_0)} + O(j^{-1/4}) \succ 0$, hence $G_{j, 1}^{-1/2} (G_-^{(K_0)})^{1/2} = I_{K_0} + O(j^{-1/4})$ and
 $$
-\langle h_{j, m}, h_{j, m'} \rangle = \langle \tilde h_m, \tilde h_{m'} \rangle_{L^2(-\infty, 0)} + O(j^{-1/4}), \qquad \langle h_{j, m}, R_j^{\mathrm{norm}} h_{j, m} \rangle = \langle \tilde h_m, R_- \tilde h_m \rangle + O(j^{-1/4}),
+\left\| |h_{j, m}\rangle - \sum_{l=0}^{K_0 - 1} a_{m, l} P_- |u_{j, l}\rangle \right\|_2 = O(j^{-1/4}) \qquad \text{uniformly over } j \in \mathcal{J}_n,\ m \in B_2.
 $$
-and $j^{1/4} \langle h_{j, m}, R_j^{\mathrm{norm}} | j, m \rangle = \langle \tilde h_m, g \rangle_{L^2(-\infty, 0)} + O(j^{-1/4})$ uniformly for $j \in \mathcal{J}_n$ and $m \in B_2$. Expanding $(I + L_2^* L_2)^{-1} = I - L_2^* L_2 + O(1/j)$ and dropping the nonnegative bottom-right term $\operatorname{Tr}(L_2 (I + L_2^* L_2)^{-1} L_2^* R_{B_2}) \ge 0$ yields
+Consequently:
+- Since $\|R_j^{\mathrm{norm}}\|_{\mathrm{op}} \le 1$, $\langle h_{j, m}, R_j^{\mathrm{norm}} h_{j, m} \rangle = \sum_{l', l < K_0} a_{m, l'} a_{m, l} \sum_{r=0}^{2j} \lambda_{j, r} (G_{\mathrm{disc}})_{l', r} (G_{\mathrm{disc}})_{r, l} + O(j^{-1/4})$. Splitting the $r$-sum at an arbitrary fixed cutoff $L'$ (tail $\le q^{L'+1}$) and applying Lemma 3.2 to $0 \le r \le L'$ yields $\langle h_{j, m}, R_j^{\mathrm{norm}} h_{j, m} \rangle = \langle \tilde h_m, R_- \tilde h_m \rangle + o(1)$.
+- Since $\|R_j^{\mathrm{norm}} |j, m\rangle\|_2 \le \sqrt{(R_j^{\mathrm{norm}})_{m, m}} \le \sqrt{C_{\mathrm{ret}}(1/5)} j^{-1/4}$ by Lemma 3.3, replacing $|h_{j, m}\rangle$ by $\sum_{l < K_0} a_{m, l} P_- |u_{j, l}\rangle$ changes $j^{1/4} \langle h_{j, m}, R_j^{\mathrm{norm}} |j, m\rangle$ by $O(j^{-1/4})$. For the remaining sum $j^{1/4} \sum_{r=0}^{2j} \lambda_{j, r} (G_{\mathrm{disc}})_{l, r} u_{j, r}(m)$, the tail $r > L'$ is bounded by Cauchy–Schwarz and Lemma 3.3 ($q' = \frac{1}{5}$) by $j^{1/4} q^{(L'+1)/2} \sqrt{(R_j^{> L'})_{m, m}} \le \sqrt{C_{\mathrm{ret}}(1/5)} (q / \sqrt{q'})^{L'+1}$ (uniformly in $j$), while $0 \le r \le L'$ converges via Lemmas 3.1 and 3.2; letting $L' \to \infty$ gives $j^{1/4} \langle h_{j, m}, R_j^{\mathrm{norm}} |j, m\rangle = \langle \tilde h_m, g \rangle_{L^2(-\infty, 0)} + o(1)$ uniformly over $j \in \mathcal{J}_n$ and $m \in B_2$.
+
+Expanding $(I + L_2^* L_2)^{-1} = I - L_2^* L_2 + O(1/j)$ and dropping the nonnegative bottom-right term $\operatorname{Tr}(L_2 (I + L_2^* L_2)^{-1} L_2^* R_{B_2}) \ge 0$ yields
 $$
 \begin{aligned}
 \operatorname{Tr}(M_{n, j} R_j^{\mathrm{norm}}) &\ge \operatorname{Tr}(P_1 R_j^{\mathrm{norm}}) - \frac{1}{\sqrt{j}} \sum_{m \in B_2} \langle h_{j, m}, R_j^{\mathrm{norm}} h_{j, m} \rangle + \frac{2}{j^{1/4}} \sum_{m \in B_2} \langle h_{j, m}, R_j^{\mathrm{norm}} | j, m \rangle - O\!\left(\frac{1}{j}\right) \\
 &= \operatorname{Tr}(P_{A \cup B_1} R_j^{\mathrm{norm}}) - \frac{\eta c_0}{4\sqrt{n}} + \frac{1}{\sqrt{j}} \sum_{m \in B_2} \big(2\langle \tilde h_m, g \rangle - \langle \tilde h_m, R_- \tilde h_m \rangle\big) + o(n^{-1/2}).
 \end{aligned}
 $$
-Since $\operatorname{Tr}(P_{A \cup B_1} R_j^{\mathrm{norm}}) = \frac{1}{2} - (s_0 - \frac{1}{2})\frac{c_0}{\sqrt{n}} + o(n^{-1/2})$ and $\frac{1}{\sqrt{j}} = \frac{c_0}{K_{\mathrm{th}}(0, 0)\sqrt{n}}(1 + o(1))$, combining terms gives
+By parity symmetry of $R_j^{\mathrm{norm}}$ and Lemma 3.4, $\operatorname{Tr}(P_{A \cup B_1} R_j^{\mathrm{norm}}) = \frac{1}{2} - \frac{1}{2}(R_j^{\mathrm{norm}})_{0, 0} - \sum_{m=-s_0+1}^{-1} (R_j^{\mathrm{norm}})_{m, m} = \frac{1}{2} - (s_0 - \frac{1}{2})\frac{c_0}{\sqrt{n}} + o(n^{-1/2})$. Since $\frac{1}{\sqrt{j}} = \frac{c_0}{K_{\mathrm{th}}(0, 0)\sqrt{n}}(1 + o(1))$, combining terms gives
 $$
 \operatorname{Tr}(M_{n, j} R_j^{\mathrm{norm}}) \ge \frac{1}{2} - \frac{\eta c_0}{4\sqrt{n}} - \frac{c_0}{K_{\mathrm{th}}(0, 0)\sqrt{n}}\left[ \frac{1}{2} K_{\mathrm{th}}(0, 0) + \sum_{m=-s_0+1}^{-1} Q_-(\tilde h_m) + \sum_{m=0}^{M_0} \big(\langle \tilde h_m, R_- \tilde h_m \rangle - 2\langle \tilde h_m, g \rangle\big) \right] + o(n^{-1/2})
 $$
@@ -441,26 +541,26 @@ $$
 
 ### Step 4: Uniform False-Acceptance Bound Over the Entire Cap $\mathcal{C}$
 
-Let $\sigma \in \mathcal{C}$ be arbitrary, with $S := \sigma^{\otimes n}$. Let $P_{\mathrm{tail}} := \bigoplus_{j \in \mathcal{J}_n} P_1 \otimes I_{\mathcal{K}_j}$ and $P_{\mathrm{core}} := \bigoplus_{j \in \mathcal{J}_n} P_{B_2} \otimes I_{\mathcal{K}_j}$. Since $M_n$ is supported on $\operatorname{Ran}(P_{\mathrm{tail}}) \oplus \operatorname{Ran}(P_{\mathrm{core}})$ and obeys $P_{\mathrm{tail}} M_n P_{\mathrm{tail}} \preceq P_{\mathrm{tail}}$ and $P_{\mathrm{core}} M_n P_{\mathrm{core}} \preceq \bigoplus_{j \in \mathcal{J}_n} (L_2 L_2^*) \otimes I_{\mathcal{K}_j}$, the Hilbert–Schmidt triangle inequality applied to $M_n^{1/2}(P_{\mathrm{tail}} + P_{\mathrm{core}}) S^{1/2}$ yields
+Let $\sigma \in \mathcal{C}$ be arbitrary, with $S := \sigma^{\otimes n}$. Let $P_{\mathrm{tail}} := \bigoplus_{j \in \mathcal{J}_n} P_1^{(j)} \otimes I_{\mathcal{K}_j}$ and $P_{\mathrm{core}} := \bigoplus_{j \in \mathcal{J}_n} P_{B_2} \otimes I_{\mathcal{K}_j}$. Since $M_n$ is supported on $\operatorname{Ran}(P_{\mathrm{tail}}) \oplus \operatorname{Ran}(P_{\mathrm{core}})$ and obeys $P_{\mathrm{tail}} M_n P_{\mathrm{tail}} \preceq P_{\mathrm{tail}}$ and $P_{\mathrm{core}} M_n P_{\mathrm{core}} \preceq \bigoplus_{j \in \mathcal{J}_n} (L_2 L_2^*) \otimes I_{\mathcal{K}_j}$, the Hilbert–Schmidt triangle inequality applied to $M_n^{1/2}(P_{\mathrm{tail}} + P_{\mathrm{core}}) S^{1/2}$ yields
 $$
 \sqrt{\operatorname{Tr}(M_n S)} \le \sqrt{\operatorname{Tr}(P_{\mathrm{tail}} S)} + \sqrt{\sum_{j \in \mathcal{J}_n} \operatorname{Tr}\!\big((L_2 L_2^*) S_j|_{B_2}\big)},
 $$
 where $S_j$ denotes the Schur–Weyl spin-$j$ block traced over $\mathcal{K}_j$.
 
-1. **Uniform Tail Bound ($\operatorname{Tr}(P_{\mathrm{tail}} S)$):** Within each multiplicity copy of $\mathcal{H}_j$, the $m$-count eigenspace is one-dimensional, so $\Pi_m P_{\mathrm{tail}} \Pi_m \preceq \kappa_m \Pi_m$ with $\kappa_m = C_1(d_0 + (-s_0 - m) + 1)^2 / \sqrt{n}$ on $B_1$ and $\kappa_m = 1$ on $A$. For every $\sigma \in \mathcal{C}$ and every $m \le -s_0 < 0$, the classical binomial count probability $\operatorname{Tr}(\Pi_m S) = \binom{n}{n/2+m} p^{n/2+m}(1-p)^{n/2-m}$ is strictly decreasing in $p \in [19/20, 1]$, hence bounded by $\frac{C_2 h_n}{\sqrt{n}} 19^m$. Applying the Hilbert–Schmidt triangle inequality over $m \le -s_0$ (exactly as in `predictor.md`):
+1. **Uniform Tail Bound ($\operatorname{Tr}(P_{\mathrm{tail}} S)$):** Directly by Lemma 6.2 and Step 1(3), since $\frac{\log 19}{2} - \frac{1}{4} > 1.22$,
    $$
-   \sqrt{\frac{n}{h_n} \operatorname{Tr}(P_{\mathrm{tail}} S)} \le \sqrt{C_2}\left[\sum_{s=0}^{L_n - s_0 - 1} \sqrt{C_1}(d_0 + s + 1) 19^{-(s_0+s)/2} + n^{1/4} \sum_{m \le -L_n} 19^{m/2}\right] \le C_{\mathrm{FA}}(d_0 + 1) 19^{-s_0/2} + O(n^{1/4 - (\log 19)/2}),
+   \sqrt{\frac{n}{h_n} \operatorname{Tr}(P_{\mathrm{tail}} S)} \le C_{\mathrm{FA}}(d_0 + 1) 19^{-s_0 / 2} + \frac{n^{1/4 - (\log 19)/2}}{1 - 19^{-1/2}} \le \min\!\left(\frac{\epsilon}{16(\sqrt{L_*}+1)}, \sqrt{\frac{\epsilon}{16}}\right) + o(1)
    $$
-   which by Step 1(3) is at most $\min\!\big(\frac{\epsilon}{16(\sqrt{L_*}+1)}, \sqrt{\frac{\epsilon}{16}}\big) + o(1)$ **uniformly over all $\sigma \in \mathcal{C}$** (including $p = 1$).
+   **uniformly over all $\sigma \in \mathcal{C}$** (including $p = 1$).
 
-2. **Uniform Core Bound ($\sum_{j \in \mathcal{J}_n} \operatorname{Tr}((L_2 L_2^*) S_j|_{B_2})$):** If $p = 1$, $\sigma^{\otimes n} = |0\rangle\langle 0|^{\otimes n}$ lives exclusively at $m = +n/2 \notin B_2$, giving $0$. Assume $p \in [19/20, 1)$ with parameters $(p, s, \phi)$. Define $g_m(p) := \left(\frac{p}{19/20}\right)^{n/2+m}\left(\frac{1-p}{1/20}\right)^{n/2-m}$. For every $m \in B_2$ ($m \le M_0$) and $n \ge 50 M_0$, writing $\delta_p = p - \frac{19}{20} \ge 0$, $\log(1 + \frac{20}{19}\delta_p) \le \frac{20}{19}\delta_p$ and $\log(1 - 20\delta_p) \le -20\delta_p$ give
+2. **Uniform Core Bound ($\sum_{j \in \mathcal{J}_n} \operatorname{Tr}((L_2 L_2^*) S_j|_{B_2})$):** If $p = 1$, $\sigma^{\otimes n} = |0\rangle\langle 0|^{\otimes n}$ lives exclusively at $m = +n/2 \notin B_2$, giving $0$. Assume $p \in [19/20, 1)$ with parameters $(p, s, \phi)$. Define $g_m(p) := \left(\frac{p}{19/20}\right)^{n/2+m}\left(\frac{1-p}{1/20}\right)^{n/2-m}$, so that $\left(\frac{p(1-p)}{19/400}\right)^{n/2} \left(\frac{p}{1-p}\right)^m = g_m(p) 19^m$. For every $m \in B_2$ ($m \le M_0$) and $n \ge 50 M_0$, writing $\delta_p = p - \frac{19}{20} \ge 0$, $\log(1 + \frac{20}{19}\delta_p) \le \frac{20}{19}\delta_p$ and $\log(1 - 20\delta_p) \le -20\delta_p$ give
    $$
-   \log g_m(p) \le \left(\frac{n}{2}+M_0\right)\frac{20}{19}\delta_p - \left(\frac{n}{2}-M_0\right)20\delta_p \le -9 n \delta_p.
+   \log g_m(p) \le \left(\frac{n}{2}+M_0\right)\frac{20}{19}\delta_p - \left(\frac{n}{2}-M_0\right)20\delta_p \le -\frac{172}{19} n \delta_p < -9 n \delta_p.
    $$
-   Note $\|L_2 L_2^*\| = O(j^{-1/2}) = O(n^{-1/2})$ and $\|R_{s, j}^{\mathrm{norm}}\| \le 1$. We split into three exhaustive cases:
+   Note $\|L_2 L_2^*\|_{\mathrm{op}} = O(j^{-1/2}) = O(n^{-1/2})$ and $(R_{s, j}^{\mathrm{norm}})_{m, m} \le 1$. We split into three exhaustive cases:
    - *Case 1 ($|s - 0.9| > 12\sqrt{(\log n)/n}$):* For every $m \in B_2$, $g_m(p) \le 1$, so $\frac{n}{h_n}\operatorname{Tr}((L_2 L_2^*) S_j|_{B_2}) \le O(19^{M_0}\sqrt{n}) P_s(j)$. Summing over $j \in \mathcal{J}_n$ and applying Lemma 2.1(b) gives $\le O(19^{M_0} n^{1/2 - 16}) = O(n^{-15.5}) \to 0$.
    - *Case 2 ($|s - 0.9| \le 12\sqrt{(\log n)/n}$ and $p - \frac{19}{20} > \frac{2\log n}{n}$):* For every $m \in B_2$, $g_m(p) \le e^{-18\log n} = n^{-18}$. Summing over $j \in \mathcal{J}_n$ against $\sum_j P_s(j) \le 1$ gives $\le O(19^{M_0} n^{1/2 - 18}) = O(n^{-17.5}) \to 0$.
-   - *Case 3 ($|s - 0.9| \le 12\sqrt{(\log n)/n}$ and $0 \le p - \frac{19}{20} \le \frac{2\log n}{n}$):* Here $\left(\frac{p(1-p)}{19/400}\right)^{n/2} \le 1$, $\left(\frac{p}{1-p}\right)^{m/2} = 19^{m/2}(1 + O(\frac{\log n}{n}))$ uniformly on $m \in B_2$, and by Lemma 3.3, $(R_{s, j}^{\mathrm{norm}})_{m, m'} = \frac{c_0}{\sqrt{n}}(1 + o(1))$ uniformly over $m, m' \in B_2$ and $j \in \mathcal{J}_n$. Since $(L_2 L_2^*)_{m, m'} = \frac{1}{\sqrt{j}}\langle h_{j, m}, h_{j, m'} \rangle = \frac{c_0}{K_{\mathrm{th}}(0, 0)\sqrt{n}}\langle \tilde h_m, \tilde h_{m'} \rangle_{L^2(-\infty, 0)} + o(n^{-1/2})$:
+   - *Case 3 ($|s - 0.9| \le 12\sqrt{(\log n)/n}$ and $0 \le p - \frac{19}{20} \le \frac{2\log n}{n}$):* Here $\left(\frac{p(1-p)}{19/400}\right)^{n/2} \le 1$, $\left(\frac{p}{1-p}\right)^{m/2} = 19^{m/2}(1 + O(\frac{\log n}{n}))$ uniformly on $m \in B_2$, and by Lemma 3.4, $(R_{s, j}^{\mathrm{norm}})_{m', m} = \frac{c_0}{\sqrt{n}}(1 + o(1))$ uniformly over $m, m' \in B_2$ and $j \in \mathcal{J}_n$. Since $(L_2 L_2^*)_{m, m'} = \frac{1}{\sqrt{j}}\langle h_{j, m}, h_{j, m'} \rangle = \frac{c_0}{K_{\mathrm{th}}(0, 0)\sqrt{n}}\langle \tilde h_m, \tilde h_{m'} \rangle_{L^2(-\infty, 0)}(1 + o(1))$ identically by Löwdin orthonormalization:
      $$
      \frac{n}{h_n} \operatorname{Tr}\!\big((L_2 L_2^*) S_j|_{B_2}\big) \le P_s(j) \cdot \left[\frac{c_0^2}{K_{\mathrm{th}}(0, 0)} \left\|\sum_{m \in B_2} 19^{m/2} e^{-i\phi m} \tilde h_m\right\|_{L^2(-\infty, 0)}^2 + o(1)\right] \le P_s(j) \left(L_* + \frac{\epsilon}{3} + o(1)\right).
      $$
@@ -471,6 +571,8 @@ $$
 \sup_{\sigma \in \mathcal{C}} \frac{n}{h_n} \operatorname{Tr}(M_n \sigma^{\otimes n}) \le \left(\sqrt{L_* + \frac{\epsilon}{3} + o(1)} + \min\!\left(\frac{\epsilon}{16(\sqrt{L_*}+1)}, \sqrt{\frac{\epsilon}{16}}\right) + o(1)\right)^2 \le L_* + \epsilon.
 $$
 Since $\epsilon > 0$ was arbitrary, $\limsup_{n \text{ even}} n\beta_n / h_n \le L_*$. Together with Section 5, this completes the proof of Theorem 1. $\square$
+
+*Remark (Finite-$j$ scaling of the explicit projection $M_{n, j}$).* For any fixed strictly feasible continuum witness with boosted multiplier $\tau_{\mathrm{fixed}} > \tau_*$ and continuum limit $L_{\mathrm{cont}}(\tau_{\mathrm{fixed}}) > L_*$, the $O(1/j)$ contraction in $(I + L_2^* L_2)^{-1} = I - L_2^* L_2 + O(1/j)$ yields $\operatorname{Tr}(M_{n, j} R_j^{\mathrm{norm}}) = \frac{1}{2} + \frac{c_1(\tau_{\mathrm{fixed}})}{\sqrt{j}} - \frac{c_2}{j} + O(j^{-3/2})$ (which crosses above $\frac{1}{2}$ once $j$ exceeds $(c_2/c_1)^2$) while $n_{\mathrm{eff}} \max_\phi \mathrm{FA}_j$ approaches its own limit $L_{\mathrm{cont}}(\tau_{\mathrm{fixed}})$ from below as $(I + L_2^* L_2)^{-1} \to I$. Conversely, adjusting $\tau_j \downarrow \tau_*$ at each finite $j$ to maintain exact power $\operatorname{Tr}(M_{n, j} R_j^{\mathrm{norm}}) \ge \frac{1}{2}$ gives an explicit sequence of valid orthogonal projections whose false acceptance decreases monotonically toward $L_*$ across all finite $j$ (verified directly in Suite 3C of `verify_all.py`).
 
 ---
 
@@ -484,5 +586,13 @@ All analytical identities, interval certifications, finite-$n$ convergence check
    0.3367296557995251715523 < L_* < 0.3367296557995776632504 \qquad (\text{width } 5.25 \times 10^{-14}),
    $$
    with primal constraint certified $\le -1.74 \times 10^{-21} < 0$ and $\tau_* \approx 1.231003970330338$. Top eigenvalues and boundary weights of $R_-$: $\gamma_0 = 0.48986224$ ($p_0 = 0.96494350$), $\gamma_1 = 0.009943974$ ($p_1 = 0.034186481$), $\gamma_2 = 0.0001901275$ ($p_2 = 0.000850589$).
-3. **Finite-$n$ Convergence & Explicit Graph-Projection Check:** Single-block general-$\phi$ values ($j = 80 \dots 1280$) peak near $0.3396$ at $j = 160$ and descend at rate $O(1/\sqrt{j})$ toward $L_* = 0.336730$; full multi-block dual lower bounds ($n = 20 \dots 320$) track the same curve; the explicit Section 6 double-graph projection $M_j$ achieves $\operatorname{Tr}(M_j R_j) > 0.5$ with $n_{\mathrm{eff}} \max_\phi \mathrm{FA} < 0.41$; off-shell spin weights $P_s(j \in \mathcal{J}_n)$ ($s \in \{0, 0.3, 0.6, 1\}$) and interior cap bounds $g_m(p) \le e^{-9 n(p - 19/20)}$ pass uniformly.
+3. **Finite-$n$ Convergence & Explicit Double-Graph Projection Check (Suite 3):**
+   - *Dual lower bounds (3A–3B):* Single-block general-$\phi$ values ($j = 80 \dots 1280$) peak near $0.3396$ at $j = 160$ and descend at rate $O(1/\sqrt{j})$ toward $L_* = 0.336730$ ($0.338535$ at $j = 1280$); full multi-block dual lower bounds ($n = 20 \dots 320$) track the same curve.
+   - *Explicit Section 6 double-graph projection $M_j$ (3C):* Lemma 3.3's thermal diagonal bound ($C_{\mathrm{ret}}(1/5) = \sqrt{25\pi/48}$), Lemma 6.1's exact low-mode polynomial reproduction ($< 10^{-10}$) and explicit row-norm bound ($C_1 = 256 e^2$), and exact orthogonal projection validity ($\|W^T W - I\|_\infty < 10^{-12}$) are all asserted directly.
+     - *Continuum truncation progression (3C-1):* Increasing $(K_0, s_0, M_0)$ while tightening the boost drives the truncated witness's continuum limit monotonically down to $L_*$: $0.438248$ at $(2,3,3,1.25) \to 0.357059$ at $(3,4,4,1.05) \to 0.353798$ at $(4,4,4,1.04) \to 0.338637$ at $(5,6,6,1.005) \to 0.337126$ at $(6,7,7,1.001)$ (within $4 \times 10^{-4}$ of $L_*$).
+     - *Finite-$j$ convergence at exact power $\operatorname{Tr}(M_j R_j) \ge \frac{1}{2}$ (3C-2):* For the Löwdin-orthonormalized Krawtchouk construction ($K_0 = 4, s_0 = 4, M_0 = 4, d_0 = 3$), every tested spin size $j \in \{400, 1600, 6400, 25600\}$ achieves exact null power $\operatorname{Tr}(M_j R_j) = 0.50000010 \ge \frac{1}{2}$ (asserted at every $j$), while $\tau_j$ decreases monotonically toward $\tau_* \approx 1.2310$ ($2.0661 \to 1.4836 \to 1.3240 \to 1.2698$) and $n_{\mathrm{eff}} \max_\phi \mathrm{FA}$ decreases monotonically toward $L_* = 0.336730$:
+       $$0.482969\ (j=400) \;\to\; 0.374372\ (j=1600) \;\to\; 0.348685\ (j=6400) \;\to\; 0.341053\ (j=25600),$$
+       within $+0.00432$ ($1.28\%$) of $L_*$ at $j = 25600$.
+     - *Fixed un-retuned witness and cap checks (3C-3):* With zero $j$-dependent tuning, the fixed continuum witness $(K_0 = 4, s_0 = 4, M_0 = 4, \text{boost} = 1.04)$ achieves $\operatorname{Tr}(M_j R_j) = 0.50000888 > \frac{1}{2}$ and $n_{\mathrm{eff}}\max_\phi \mathrm{FA} = 0.343500 < L_{\mathrm{cont}} = 0.353798$ at $j = 25600$. Directly evaluating the explicit $j = 6400$ projection $M_j$ against an interior cap state ($p = 0.9502$) yields $6.53 \times 10^{-13}$ (exponentially suppressed), and perturbed purities $s \in \{0.89, 0.91\}$ yield $0.34673, 0.35061$ (uniformly controlled).
+   - *Spin concentration & cap decay (3D):* Off-shell spin weights $P_s(j \in \mathcal{J}_n)$ ($n = 50000$, $s \in \{0, 0.3, 0.6, 0.7, 1\}$) are all $< 10^{-10}$, and interior cap bounds $g_m(p) \le e^{-9 n(p - 19/20)}$ pass uniformly.
 4. **Negative Controls (all 5 passed):** Under-powered primal witness rejected ($\mathcal{G} > 0$); uniform-phase prior strictly suboptimal ($L_{\mathrm{unif}} = 0.189459 \ll L_*$); unwindowed small-$j$ test fails against diagonal $s = 0$; corrupted dual witness gives strictly looser valid lower bound; corrupted boundary Hermite derivative caught by commutator check.

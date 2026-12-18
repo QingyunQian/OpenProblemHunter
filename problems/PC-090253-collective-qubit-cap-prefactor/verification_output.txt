@@ -18,7 +18,7 @@ PC-90253 Verification & Rigorous Certification Suite
   Primal constraint certified <= -1.73962e-21 (< 0)
   CERTIFIED LOWER BOUND L_low  = 0.3367296557995251715523
   CERTIFIED UPPER BOUND L_high = 0.3367296557995776632504
-  CERTIFIED BRACKET WIDTH      = 5.24917e-14  (elapsed 49.1s)
+  CERTIFIED BRACKET WIDTH      = 5.24917e-14  (elapsed 40.2s)
   Optimal Lagrange multiplier  = 1.23100397033033774
   [PASS] Rigorous mpmath.iv bracket L_low < L_* < L_high certified (< 1e-13 width).
 
@@ -35,10 +35,20 @@ PC-90253 Verification & Rigorous Certification Suite
     n= 80: p_in=1.0000000000, n*LB_multi/h = 0.33554687 (diff to L_* = -0.001183)
     n=160: p_in=1.0000000000, n*LB_multi/h = 0.33877832 (diff to L_* = +0.002049)
     n=320: p_in=1.0000000000, n*LB_multi/h = 0.33968554 (diff to L_* = +0.002956)
-  [3C] Explicit Krawtchouk graph-projection M_j = P_{graph(L2 over G1)} (Section 6, K0=2, boost=1.25):
-    j= 400 (n_eff=  888.9): Tr(M_j R_j)=0.49670835, n_eff*max_phi FA=0.352372
-    j=1600 (n_eff= 3555.6): Tr(M_j R_j)=0.49993600, n_eff*max_phi FA=0.382446
-    j=6400 (n_eff=14222.2): Tr(M_j R_j)=0.50026249, n_eff*max_phi FA=0.400507
+  [3C-1] Continuum limit L_cont(K0, s0, M0, boost) of truncated witnesses approaching L_*:
+    (K0=2, s0=3, M0=3, boost=1.250): L_cont = 0.438248 (diff to L_* = +0.101519)
+    (K0=3, s0=4, M0=4, boost=1.050): L_cont = 0.357059 (diff to L_* = +0.020329)
+    (K0=4, s0=4, M0=4, boost=1.040): L_cont = 0.353798 (diff to L_* = +0.017068)
+    (K0=5, s0=6, M0=6, boost=1.005): L_cont = 0.338637 (diff to L_* = +0.001908)
+    (K0=6, s0=7, M0=7, boost=1.001): L_cont = 0.337126 (diff to L_* = +0.000396)
+  [3C-2] Explicit Section 6 double-graph projection M_j (Löwdin Krawtchouk, K0=4, s0=4, M0=4, d0=3):
+    j=  400 (n_eff=  888.9): tau_j=2.066053, Tr(M_j R_j)=0.50000010 (>=0.5), n_eff*max_phi FA=0.482969 (diff=+0.146239)
+    j= 1600 (n_eff= 3555.6): tau_j=1.483604, Tr(M_j R_j)=0.50000010 (>=0.5), n_eff*max_phi FA=0.374372 (diff=+0.037642)
+    j= 6400 (n_eff=14222.2): tau_j=1.323986, Tr(M_j R_j)=0.50000010 (>=0.5), n_eff*max_phi FA=0.348685 (diff=+0.011955)
+    j=25600 (n_eff=56888.9): tau_j=1.269772, Tr(M_j R_j)=0.50000010 (>=0.5), n_eff*max_phi FA=0.341053 (diff=+0.004324)
+  [3C-3] Fixed un-retuned witness (K0=4, s0=4, M0=4, boost=1.04) at j=25600: Tr(M_j R_j)=0.50000888 (>0.5), n_eff*max_phi FA=0.343500 (< L_cont=0.353798)
+         Explicit M_j (j=6400) cap check: interior p=0.9502 -> 6.53e-13 (suppressed); s=0.89 -> 0.34673, s=0.91 -> 0.35061 (uniformly controlled)
+  [PASS] Explicit Section 6 double-graph projection verified (Tr >= 0.5 at every j, FA -> L_*).
   [PASS] Spin-window concentration (n=50000, J_n=[20294,24706], p_null_out=0.00e+00, all off-shell s in {0,0.3,0.6,0.7,1} < 1e-10) and cap-interior decay verified.
 
 === SUITE 4: Five Adversarial Negative Controls ===
@@ -49,6 +59,6 @@ PC-90253 Verification & Rigorous Certification Suite
   [PASS] Neg-5: Corrupted boundary Hermite derivative caught (Gram error 0.1672 > 0.1).
 
 ========================================================================
-ALL 4 VERIFICATION SUITES PASSED (total elapsed: 69.9s)
+ALL 4 VERIFICATION SUITES PASSED (total elapsed: 65.5s)
 Certified limit: 0.33672965579952517155 < L_* < 0.33672965579957766325
 ========================================================================
