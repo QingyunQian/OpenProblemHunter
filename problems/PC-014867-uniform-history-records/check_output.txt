@@ -1,0 +1,1 @@
+n=2..12: exact recording and interference example. n=2..6: all signs checked
