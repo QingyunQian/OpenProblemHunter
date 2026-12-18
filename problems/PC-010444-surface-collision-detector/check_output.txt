@@ -1,0 +1,5 @@
+4 bins at unit time: survival error less than 1/4
+16 bins at unit time: survival error less than 1/16
+64 bins at unit time: survival error less than 1/64
+256 bins at unit time: survival error less than 1/256
+test kappa 28/15
