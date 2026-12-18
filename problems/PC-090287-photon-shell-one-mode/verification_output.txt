@@ -1,0 +1,102 @@
+Physics Commons PC-90287 — Standalone Zero-Network Verification Suite
+Python 3.11.5, mpmath 1.3.0, SymPy 1.14.0, NumPy 2.1.1
+
+==============================================================================
+SECTION 1: EXACT SYMBOLIC VERIFICATION OF ANALYTIC IDENTITIES (SYMPY)
+==============================================================================
+[PASS 1.1] Zero-Ricci derivative identity: r*beta' = -beta + 2*gamma + beta*gamma - beta^2 + (a^2 - 1)
+[PASS 1.2] Exact cancellation: chi_{*,r} - c0*v*J_* == (a/v)*(1 - beta)  [Q-independent factor!]
+[PASS 1.3] Theorem 2 exact instability integrand: a^2 - 1 - 4*beta - beta^2 == -(2*beta + beta^2 + 8*pi*r^2*a^2*p0) < 0
+[PASS 1.4] Exact 3-line Master Identity tilde{eta}^2 coefficient: a^2 - 1 - beta - beta^2 + 3*gamma
+[PASS 1.5] Theorem 4b scaling pair (Z_1, W_1): Z_1'=A*W_1-8*pi*r^2*rho0, W_1'=-B*Z_1+8*pi*r*al*a^3*p0, and exact Wronskian cross-term
+[PASS 1.6] Theorem 4c thin-shell exact identities: beta = 2*a - 2, RQ_thin = -32/(729 M^2), g(a) = (a-1)(3-a)/(2a^2), L_thin Z_* = 0
+[PASS 1.7] Exact closed-form kinetic integrals & 2*A'(u)==B(u) for k=2, k=3, and rational plateau verified symbolically!
+
+==============================================================================
+SECTION 2: RIGOROUS mpmath.iv INTERVAL-ARITHMETIC CERTIFICATES OF ind(H) = 1
+           IN THE FULL INFINITE-DIMENSIONAL HILBERT SPACE
+==============================================================================
+[CERTIFIED] E1: Wide near-lip k=2 polytrope (C = 3/40)  (216 steps, 3.23s)
+   s1          in [0.56180317, 0.56240317]
+   Gamma       in [0.827750237, 0.828152543]   (horizonless b_min >= 0.17184746)
+   Z_c         in [2.2440684, 2.2491591],   u1/M^2 in [27.280037, 27.376587] > 27
+   Single well :  u'>0 on (0,0.2814], u''<0 on [0.2814,0.2894], u'<0 on [0.2894,s1+]
+   Sturm zeros :  Z>0 on (0,0.3774], Z'<0 crossing on [0.3774,0.3814], Z<0 on [0.3814,s1+]
+   End state   :  Zhat(s1) in [-0.7242031, -0.7236019] < 0,  What(s1) in [-1.216076, -1.192487]
+   Thm 2 bound :  lambda_0 <= RQ(psi_*) in [-0.05541436, -0.03546904]  (certified lambda_0 <= -0.03546904 < 0)
+   VERDICT     :  ind(L) = 1  ==>  EXACTLY ONE UNSTABLE MODE ind(H) = 1 IN FULL INFINITE-DIMENSIONAL SPACE!
+
+[CERTIFIED] E2: Intermediate thick k=2 polytrope (C = 1/2)  (184 steps, 2.93s)
+   s1          in [0.286467281, 0.286567281]
+   Gamma       in [0.849118586, 0.849347595]   (horizonless b_min >= 0.15065241)
+   Z_c         in [2.1464371, 2.1482137],   u1/M^2 in [33.125157, 33.169383] > 27
+   Single well :  u'>0 on (0,0.175066], u''<0 on [0.175066,0.179066], u'<0 on [0.179066,s1+]
+   Sturm zeros :  Z>0 on (0,0.241066], Z'<0 crossing on [0.241066,0.243066], Z<0 on [0.243066,s1+]
+   End state   :  Zhat(s1) in [-0.605879, -0.6047746] < 0,  What(s1) in [-4.769022, -4.75552]
+   Thm 2 bound :  lambda_0 <= RQ(psi_*) in [-0.05297708, -0.03696996]  (certified lambda_0 <= -0.03696996 < 0)
+   VERDICT     :  ind(L) = 1  ==>  EXACTLY ONE UNSTABLE MODE ind(H) = 1 IN FULL INFINITE-DIMENSIONAL SPACE!
+
+[CERTIFIED] E3: Compact near-Buchdahl k=2 polytrope (C = 200)  (208 steps, 2.48s)
+   s1          in [0.05144, 0.05188]
+   Gamma       in [0.880533039, 0.88082857]   (horizonless b_min >= 0.11917143)
+   Z_c         in [2.0217056, 2.0344908],   u1/M^2 in [42.597685, 43.010553] > 27
+   Single well :  u'>0 on (0,0.0348], u''<0 on [0.0348,0.0356], u'<0 on [0.0356,s1+]
+   Sturm zeros :  Z>0 on (0,0.0488], Z'<0 crossing on [0.0488,0.0496], Z<0 on [0.0496,s1+]
+   End state   :  Zhat(s1) in [-0.5614986, -0.3964738] < 0,  What(s1) in [-8.286425, -8.12623]
+   Thm 2 bound :  lambda_0 <= RQ(psi_*) in [-0.05421289, -0.03564745]  (certified lambda_0 <= -0.03564745 < 0)
+   VERDICT     :  ind(L) = 1  ==>  EXACTLY ONE UNSTABLE MODE ind(H) = 1 IN FULL INFINITE-DIMENSIONAL SPACE!
+
+[CERTIFIED] E4: Low-compactness smooth rational plateau (C = 11/125, alpha = 9/10, Gamma < 4/5)  (330 steps, 22.77s)
+   s1          in [0.626253546, 0.626403546]
+   Gamma       in [0.795041057, 0.79510249]   (horizonless b_min >= 0.20489751)
+   Z_c         in [2.4827097, 2.4838903],   u1/M^2 in [27.380145, 27.398886] > 27
+   Single well :  u'>0 on (0,0.299329], u''<0 on [0.299329,0.304329], u'<0 on [0.304329,s1+]
+   Sturm zeros :  Z>0 on (0,0.479329], Z'<0 crossing on [0.479329,0.481829], Z<0 on [0.481829,s1+]
+   End state   :  Zhat(s1) in [-1.077322, -1.077133] < 0,  What(s1) in [-2.363631, -2.359547]
+   Thm 2 bound :  lambda_0 <= RQ(psi_*) in [-0.04744171, -0.04129949]  (certified lambda_0 <= -0.04129949 < 0)
+   VERDICT     :  ind(L) = 1  ==>  EXACTLY ONE UNSTABLE MODE ind(H) = 1 IN FULL INFINITE-DIMENSIONAL SPACE!
+
+   [BONUS] E4 also rigorously certifies Gamma <= 0.79510249 < 4/5 for a C^1/C^infty-interior shell with ind(H) = 1!
+
+[CERTIFIED] E5: Smooth C^1/C^2-interior bimodal core-halo (C1 = 1/10, C2 = 100, qa = 5/4)  (416 steps, 5.35s)
+   s1          in [0.265088242, 0.272588242]
+   Gamma       in [0.861666217, 0.863842645]   (horizonless b_min >= 0.13615736)
+   Z_c         in [1.994346, 2.130228],   u1/M^2 in [31.08856, 34.590533] > 27
+   Single well :  u'>0 on (0,0.172133], u''<0 on [0.172133,0.174533], u'<0 on [0.174533,s1+]
+   Sturm zeros :  Z>0 on (0,0.198533], Z'<0 crossing on [0.198533,0.203833], Z<0 on [0.203833,s1+]
+   End state   :  Zhat(s1) in [-0.8799305, -0.2277436] < 0,  What(s1) in [-5.269447, -2.313261]
+   Thm 2 bound :  lambda_0 <= RQ(psi_*) in [-0.06534437, -0.02969584]  (certified lambda_0 <= -0.02969584 < 0)
+   VERDICT     :  ind(L) = 1  ==>  EXACTLY ONE UNSTABLE MODE ind(H) = 1 IN FULL INFINITE-DIMENSIONAL SPACE!
+
+==============================================================================
+SECTION 3: INDEPENDENT 2D RITZ CHECKS, GUNDLACH BENCHMARKS, MASTER IDENTITY,
+           THIN-SHELL SPECTRUM, AND NEGATIVE CONTROL
+==============================================================================
+--- 3.1 Gundlach (2017) Section IV.E (IV.5) Benchmark Reproduction ---
+  [PASS] k=1.0, u1/M^2=27.00108: alpha_c=0.296842 (Gundlach: 0.2968), lambda_0=-0.044652 (Gundlach: -0.0446), sigma=1.4048 (Gundlach: 1.41), rG/M=2.3749 > 9/8
+  [PASS] k=0.5, u1/M^2=27.00008: alpha_c=0.287415 (Gundlach: 0.2874), lambda_0=-0.044517 (Gundlach: -0.0445), sigma=1.3622 (Gundlach: 1.36), rG/M=2.3822 > 9/8
+
+--- 3.2 Independent 2D Ritz Spectral Cross-Check on Certified Equilibria E1-E5 ---
+  [PASS] E1: Gamma=0.827764 (in cert), rG/M=2.3557 > 9/8, mG/M=0.9750 > 1/2, 2D Ritz ev[:3]=[-0.044631  0.0415    0.063158], Thm2 RQ_upper=-0.035469
+  [PASS] E2: Gamma=0.849135 (in cert), rG/M=2.3313 > 9/8, mG/M=0.9898 > 1/2, 2D Ritz ev[:3]=[-0.044491  0.113999  0.134505], Thm2 RQ_upper=-0.036970
+  [PASS] E3: Gamma=0.880578 (in cert), rG/M=2.2697 > 9/8, mG/M=0.9993 > 1/2, 2D Ritz ev[:3]=[-0.04394   0.696866  0.781871], Thm2 RQ_upper=-0.035647
+  [PASS] E4: Gamma=0.795042 (in cert), rG/M=2.4138 > 9/8, mG/M=0.9595 > 1/2, 2D Ritz ev[:3]=[-0.044626  0.032477  0.044725], Thm2 RQ_upper=-0.041299
+  [PASS] E5: Gamma=0.862554 (in cert), rG/M=2.2874 > 9/8, mG/M=0.9865 > 1/2, 2D Ritz ev[:3]=[-0.040451  0.12781   0.161168], Thm2 RQ_upper=-0.029696
+
+--- 3.3 Exact 3-Line Master Identity Verification on Arbitrary 2D eta(r, Q) ---
+  [PASS] Direct <psi, H psi> = -6.084132161473e-02, Master 3-line = -6.084132161475e-02, rel err = 3.33e-13
+
+--- 3.4 Exact Thin-Shell Sturm-Liouville Spectrum Verification (Theorem 4c) ---
+  [PASS] Thin-shell k=1 (theta=3/5)   : lambda_1 = 1.000007 (exact 1), lambda_2 = 3.363368 > 2.68
+  [PASS] Thin-shell k=2 (theta=5/7)   : lambda_1 = 1.000002 (exact 1), lambda_2 = 3.091215 > 2.68
+  [PASS] Thin-shell k=5 (theta=11/13) : lambda_1 = 1.000000 (exact 1), lambda_2 = 2.870306 > 2.68
+  [PASS] Thin-shell k->inf (theta=1)  : lambda_1 = 1.000000 (exact 1), lambda_2 = 2.688197 > 2.68
+
+--- 3.5 Negative Control: Separated Two-Shell Equilibrium (Theorem 2 => ind(H) >= 2) ---
+  [PASS] Separated two-shell equilibrium constructed: inner shell on [r1-/M1=1.829, r1+/M1=2.436], vacuum gap to r2-/M1=500, outer shell s1_out=0.28702, b1_out=0.17971 in (1/9, 1/3).
+         Disjointly supported Theorem 2 trial modes psi_{*,1}, psi_{*,2} yield a strictly negative-definite
+         diagonal 2x2 Ritz matrix => ind(H) >= 2 (confirming single-shell hypothesis is essential!).
+
+==============================================================================
+ALL CHECKS PASSED SUCCESSFULLY in 40.45s (exit code 0).
+==============================================================================
