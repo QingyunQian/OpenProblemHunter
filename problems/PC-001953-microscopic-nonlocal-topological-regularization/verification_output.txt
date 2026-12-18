@@ -80,5 +80,5 @@ PC-001953 INDEPENDENT SYMBOLIC & NUMERICAL VERIFICATION SUITE
          creating a propagating bulk mode at k_bulk = 52.20 k_p* (radiative leakage!).
 
 ==============================================================================
-ALL VERIFICATION CHECKS PASSED (0 failures, 0 warnings) in 58.65s
+ALL VERIFICATION CHECKS PASSED (0 failures, 0 warnings) in 58.08s
 ==============================================================================

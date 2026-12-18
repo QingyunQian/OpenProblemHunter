@@ -51,5 +51,5 @@ MODULE 6: Regime 3 -- Autonomous 3-Qubit Coherent Fridge + Thermal Clock (Thm 7)
   [PASS] Joint Fridge x Clock (D=14, A=2.0, M=1): s_bar=0.8248 (>0.5 const-rate cl; <1.0 clock-gated perm), cool_gain=1.505x over Gamma_inc=1e4, full-system COP_gain=1.467x, Sigma_tot=28.030 > 0.
 
 ==============================================================================
-ALL VERIFICATION CHECKS PASSED (elapsed: 8.64s, 0 failures, 0 warnings)
+ALL VERIFICATION CHECKS PASSED (elapsed: 9.01s, 0 failures, 0 warnings)
 ==============================================================================
