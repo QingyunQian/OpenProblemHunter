@@ -1,0 +1,1 @@
+word bounds through 25 and spin checks passed. Certified example floor >= 35/382205952
