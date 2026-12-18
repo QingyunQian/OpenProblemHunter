@@ -1,0 +1,9 @@
+nonzero conditional determinants by support size 1 through 4: [0, 0, 0, 256]
+3 4 outcomes 12 assignment extensions 0 loss 0 W marginal uniform in all cuts
+3 5 outcomes 60 assignment extensions 0 loss 0 W marginal uniform in all cuts
+4 4 outcomes 48 assignment extensions 0 loss 0 W marginal uniform in all cuts
+4 5 outcomes 240 assignment extensions 0 loss 0 W marginal uniform in all cuts
+5 6 outcomes 1800 assignment extensions 0 loss 0 W marginal uniform in all cuts
+2 9 outcomes 336 assignment extensions 0 zero coherent mass outcomes 168
+2 10 outcomes 3360 assignment extensions 0 zero coherent mass outcomes 1680
+all exact checks passed
