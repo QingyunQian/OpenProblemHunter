@@ -15,9 +15,10 @@ MODULE 1: Independent Cross-Checks & Time-Domain Quantum FDT
 [1c] Time-domain quantum FDT max errors: g_Omega=1.46e-07, D_Omega=4.62e-06
 
 ==============================================================================
-MODULE 2: Microscopic Unitary Lattice Hamiltonian (Exact Normal Modes)
+MODULE 2: Strictly Local Current-Coupled Gaussian Lattice (Exact Normal Modes)
 ==============================================================================
 [2a] Discrete unitary bath self-energy check: num=1.046980-1.932886j, exact=1.046980-1.932886j, rel_err=5.48e-12
+[2b] Direct symplectic H_local vs dual M(k) (M_B=40, k in {0.5,1.7,3.0}): max|dw|=1.41e-09, max|dR_k(t=2.5)|=1.89e-11
 [2b] Microscopic unitary lattice (L=400, M_B=400, dx=0.2, wc=30.0, gamma=5.0, t=15.0):
      a_c = 0.4166, a_M = 0.5528
           a |    T*Psi_mic    T*Psi_EFT |        C_mic        C_EFT |        F_mic        F_EFT

@@ -1,2 +1,4 @@
 union bound 0.000371160
+stage3 gain-offset tolerance du_min -0.390427
 all 64 baseline width kernels checked
+free-running feedback u=0: sd(z)=0.100250 sd(p)=0.025000 P(w1=1)=0.498750 P(w1=2)=0.250625 bnd_mass=1.20e-32
