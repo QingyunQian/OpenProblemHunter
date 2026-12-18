@@ -1,0 +1,86 @@
+PC-004095 INDEPENDENT VERIFICATION SUITE (EXACT SYMBOLIC + MICROSCOPIC FMO 2DES)
+==============================================================================
+SUITE 1: EXACT SYMBOLIC PROOFS (SYMPY)
+==============================================================================
+[PASS] Theorem 1.1: W_CS(a,b,c,d) == (1/12) (a x b).(c x d) == (1/2)(W_xyxy - W_xyyx)
+[PASS] Corollary 1.1: P_CS weights: TypeI(aabb)=0, TypeII(abab)=sin(theta)**2/12, TypeIII(abba)=-sin(theta)**2/12
+[PASS] Prop. 1.2: Nonadiabatic GSB dipole cross-product = (-s_eff/2 - 1/2)*sin(2*phi)*sin(theta) (!= 0 for sin(2*phi)!=0)
+[PASS] Theorem 2.1: W_P(a,b,c,d) == W_P(b,a,d,c) identically for ALL polarization sequences P
+[PASS] Theorem 2.2: Exact KMS-GSB L2 linewidth bound E_rel(Gamma, dg) = sqrt(2)*delta_gamma/(2*Gamma + delta_gamma)
+[PASS] Theorem 3.2: Exact vibronic protection sigma_vib^2 == sin^4(phi)*sigma_el^2 and kappa_vib == sin^4(phi)*kappa_el
+
+==============================================================================
+SUITE 2: 7-SITE FMO HAMILTONIAN, SPECTRAL DENSITIES & STATIC-DISORDER MC
+==============================================================================
+[PASS] Spectral densities: S_AR=0.2900, lam_AR=22.70, lam_L=209.33, lam_FMO=232.02, lam_CG=224.72 cm^-1
+       Zero-freq Ohmic slopes: J_AR'(0)=0.0000, J_L'(0)=0.00739, J_Dr60'(0)=0.3820, J_CG'(0)=0.4835
+
+7-site FMO (Adolphs-Renger 2006) exciton pairs & static-disorder inhomogeneous ceiling:
+    Pair |   Delta |  kappa |   beta | sin2th | sig_1st |  sig_MC |  tau_inh
+  (1,2)  |   111.7 |  0.516 |  0.781 |  0.978 |    20.5 |    19.0 |   394 fs
+  (3,6)  |   212.5 |  0.635 |  0.815 |  0.956 |    30.4 |    28.2 |   266 fs
+  (2,5)  |   178.0 |  0.337 |  0.764 |  0.943 |    21.6 |    23.3 |   323 fs
+  (1,3)  |   185.1 |  1.238 |  0.233 |  0.742 |    35.6 |    33.6 |   223 fs
+  (2,4)  |   163.1 |  0.675 |  0.626 |  0.766 |    30.9 |    24.1 |   312 fs
+  Refined 2025 H_FMO pair (1,2): Delta=169.2 cm^-1, sig_1st=15.0, sig_MC=16.8 cm^-1, tau_inh=448 fs
+
+Purely electronic interexciton coherence lifetimes (pair (1,2) & (3,6)) and optical tau_opt(E1):
+  Model A: J_AR(S0=0.29)   |  77K | tau_opt=1482fs | (1,2): hom=317fs, ens=214fs, @1ps=1.4e-04 | (3,6): hom=243fs, ens=156fs, @1ps=3.4e-08
+  Model A: J_AR(S0=0.29)   | 300K | tau_opt= 122fs | (1,2): hom= 87fs, ens= 84fs, @1ps=1.7e-07 | (3,6): hom= 93fs, ens= 85fs, @1ps=3.4e-10
+  Model B: J_AR+Drude(60)  |  77K | tau_opt= 126fs | (1,2): hom= 91fs, ens= 87fs, @1ps=8.7e-09 | (3,6): hom= 80fs, ens= 75fs, @1ps=5.4e-13
+  Model B: J_AR+Drude(60)  | 300K | tau_opt=  48fs | (1,2): hom= 34fs, ens= 33fs, @1ps=2.1e-23 | (3,6): hom= 39fs, ens= 38fs, @1ps=6.7e-26
+  Duan-17: J_CG            |  77K | tau_opt=  91fs | (1,2): hom= 60fs, ens= 58fs, @1ps=2.0e-10 | (3,6): hom= 40fs, ens= 39fs, @1ps=3.6e-17
+  Duan-17: J_CG            | 300K | tau_opt=  31fs | (1,2): hom= 21fs, ens= 21fs, @1ps=1.5e-30 | (3,6): hom= 21fs, ens= 21fs, @1ps=2.9e-35
+[PASS] Theorem 3A: Purely electronic ensemble coherence decays below 5e-4 by t2=1 ps in ALL models at 77 K & 300 K.
+
+==============================================================================
+SUITE 3: EXACT TCL2-STRANG VIBRONIC LIOUVILLE DYNAMICS (77 K & 300 K)
+==============================================================================
+[PASS] TCL2-Strang physicality: max|Tr-1|=4.22e-15, max|rho-rho^dag|=2.38e-16, min_eig=-2.94e-17
+
+FMO BChl 3-4 dimer (Delta=153.5 cm^-1, N_dis=50): Early [0,0.3ps] vs Late [0.5,1.5ps] AC-RMS:
+  Pure electronic (s=0)         | Model A (J_AR)      |  77K | Single L/E=0.1384 | Ens L/E=0.0278 (late_rms=0.00697, f_pk= -166 cm^-1)
+  Pure electronic (s=0)         | Model A (J_AR)      | 300K | Single L/E=0.0023 | Ens L/E=0.0006 (late_rms=0.00010, f_pk=   +0 cm^-1)
+  Pure electronic (s=0)         | Model B (J_AR+Dr60) |  77K | Single L/E=0.0000 | Ens L/E=0.0001 (late_rms=0.00001, f_pk=   +0 cm^-1)
+  Pure electronic (s=0)         | Model B (J_AR+Dr60) | 300K | Single L/E=0.0000 | Ens L/E=0.0000 (late_rms=0.00000, f_pk=   +0 cm^-1)
+  Resonant 180 cm^-1 (s=0.041)  | Model A (J_AR)      |  77K | Single L/E=0.1604 | Ens L/E=0.0708 (late_rms=0.01759, f_pk= -199 cm^-1)
+  Resonant 180 cm^-1 (s=0.041)  | Model A (J_AR)      | 300K | Single L/E=0.0060 | Ens L/E=0.0039 (late_rms=0.00070, f_pk= -199 cm^-1)
+  Resonant 180 cm^-1 (s=0.041)  | Model B (J_AR+Dr60) |  77K | Single L/E=0.0253 | Ens L/E=0.0224 (late_rms=0.00369, f_pk= -199 cm^-1)
+  Resonant 180 cm^-1 (s=0.041)  | Model B (J_AR+Dr60) | 300K | Single L/E=0.0002 | Ens L/E=0.0001 (late_rms=0.00001, f_pk= -199 cm^-1)
+  High-freq 770 cm^-1 (s=0.018) | Model A (J_AR)      |  77K | Single L/E=0.1394 | Ens L/E=0.0304 (late_rms=0.00741, f_pk= -763 cm^-1)
+  High-freq 770 cm^-1 (s=0.018) | Model A (J_AR)      | 300K | Single L/E=0.0030 | Ens L/E=0.0030 (late_rms=0.00052, f_pk= -763 cm^-1)
+  High-freq 770 cm^-1 (s=0.018) | Model B (J_AR+Dr60) |  77K | Single L/E=0.0180 | Ens L/E=0.0159 (late_rms=0.00222, f_pk= -763 cm^-1)
+  High-freq 770 cm^-1 (s=0.018) | Model B (J_AR+Dr60) | 300K | Single L/E=0.0021 | Ens L/E=0.0013 (late_rms=0.00011, f_pk= -763 cm^-1)
+[PASS] Theorem 3B: Full TCL2-Strang vibronic ensemble persistence hierarchy verified at 77 K & 300 K.
+
+==============================================================================
+SUITE 4: FULL MICROSCOPIC TIME-DOMAIN 3D 2DES (g+S1+S2) & KMS-CS-ESA PROTOCOL
+==============================================================================
+[PASS] Exact 3-component Binet-Cauchy factorization matches direct 4-index sum (rel_err=3.63e-15)
+
+[PASS] T= 77K (exact vib_lw=False, Blackman-Harris [0.5,1.5]ps): KMS_R_err/Bp=9.02e-06 (err/Bm=2.61e-04), KMS_NR_err/Bm=5.20e-06 (err/Bp=1.50e-04)
+  Disorder-averaged (N=25, vib_lw=True) [0.5,1.5]ps @ 180 cm^-1:
+    ||GSB_PAR(+w)||=1.508e-04 -> ||GSB_CS(+w)||=1.368e-06 (CS supp=110.3x) -> ||KMS_CS(GSB)||=1.372e-09 (TOTAL supp=109934x)
+    Observed ||KMS_CS(GSB)||/||GSB_CS(+w)|| = 1.0029e-03 <= Analytical bound 1.7887e-03
+    ||KMS_CS(EXC)||=5.341e-05 | Excited-to-GSB-Leakage Ratio = 38931.1x | Upper-left ESA window EXC/GSB = 943.3x
+
+[PASS] T=300K (exact vib_lw=False, Blackman-Harris [0.5,1.5]ps): KMS_R_err/Bp=3.61e-05 (err/Bm=8.56e-05), KMS_NR_err/Bm=3.17e-05 (err/Bp=7.52e-05)
+  Disorder-averaged (N=25, vib_lw=True) [0.5,1.5]ps @ 180 cm^-1:
+    ||GSB_PAR(+w)||=9.664e-06 -> ||GSB_CS(+w)||=3.778e-07 (CS supp=25.6x) -> ||KMS_CS(GSB)||=2.367e-09 (TOTAL supp=4084x)
+    Observed ||KMS_CS(GSB)||/||GSB_CS(+w)|| = 6.2648e-03 <= Analytical bound 9.1705e-03
+    ||KMS_CS(EXC)||=3.313e-07 | Excited-to-GSB-Leakage Ratio = 140.0x | Upper-left ESA window EXC/GSB = 3.6x
+[PASS] Suite 4: Full 3D time-domain 2DES verifies P_CS + KMS total GSB suppression and ESA isolation.
+
+==============================================================================
+SUITE 5: NEGATIVE CONTROL (0% FPR), BLIND LIFETIME RECOVERY & CRAMER-RAO BOUNDS
+==============================================================================
+[PASS] Negative Control H0 (T= 77K, SNR=200): Naive P_CS FPR = 100/100 (FAILS!) | Bias-Corrected KMS-CS FPR = 0/100 (0%!)
+[PASS] Blind Lifetime Recovery (Model A, T= 77K, SNR=200): tau_true=1325 fs, tau_recovered=1324 fs (rel_err=0.1%)
+       CRLB @ SNR=200: rel_std(tau_hat) >= 0.39% | Matched-Filter 5-sigma SNR_min (Model A, 180 cm^-1) = 11.6
+[PASS] Negative Control H0 (T=300K, SNR=500): Naive P_CS FPR = 100/100 (FAILS!) | Bias-Corrected KMS-CS FPR = 0/100 (0%!)
+[PASS] Blind Lifetime Recovery (Model A, T=300K, SNR=1000): tau_true=305 fs, tau_recovered=305 fs (rel_err=0.1%)
+       CRLB @ SNR=1000: rel_std(tau_hat) >= 0.23% | Matched-Filter 5-sigma SNR_min (Model A, 180 cm^-1) = 255.7
+
+==============================================================================
+ALL 5 VERIFICATION SUITES PASSED WITH ZERO FAILURES (elapsed 105.2 s)
+==============================================================================
