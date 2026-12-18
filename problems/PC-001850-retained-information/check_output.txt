@@ -1,0 +1,1 @@
+All 12 two-window models passed exact path marginal and nearest-snapshot factorization
