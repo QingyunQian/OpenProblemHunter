@@ -1,0 +1,85 @@
+
+==============================================================================
+TEST 1: Symbolic Congruence, Complex-k Breakdown, & No-Go Counterexamples
+==============================================================================
+[PASS] 1a. Hydrodynamic Schur complement S(w,k) = -w * eps_L(w,k) (exact 0)
+[PASS] 1b. Two-spectral-point complex-k congruence holds identically (exact 0)
+[PASS] 1c. Exact evanescent identity: Psi^H M Psi = d(w eps_L)/dw |E|^2 + 2i*kappa Psi^H L_z d_w T E (exact 0)
+[PASS] 1d(i). On-shell evanescent mode (w < wp): true=2*eps0, naive AG=2*eps0*w**2/wp**2 (missing compressional energy)
+[PASS] 1d(ii). Off-shell evanescent mode (w=0.1*wp, beta*kappa=0.5*wp): naive AG/eps0 = -2.5503 < 0, true/eps0 = 4.8462 > 0
+[PASS] 1d(iii). Nodal-plane No-Go: E(0,t)=H(0,t)=0 for all t, yet u_true(0,t) = E0**2*beta**2*eps0*kL**2*cos(t*sqrt(beta**2*kL**2 + wp**2))**2/(2*wp**2) > 0, and d_t u + d_z S = 0
+
+==============================================================================
+TEST 2: Symbolic Gauge Equivalence (LL <-> Bianisotropic Brillouin Limit)
+==============================================================================
+[PASS] 2a. Exact gauge equivalence of stored energy: W_AG(LL gauge) == W_Brillouin(bianisotropic H'-gauge) (exact 0)
+[PASS] 2b. Exact gauge equivalence of energy flux (x,y,z): S_AG(LL gauge) == Re(E x H'^*) (exact 0)
+
+==============================================================================
+TEST 3: Bounded Hydrodynamic Slab (Multi-Branch, Evanescent, & Reactive ABC)
+==============================================================================
+[PASS] Above wp (4 prop waves), FK ABC          | err_unit=3.8e-16 err_flux=1.1e-15 err_Foster=9.7e-14 err_WS=1.3e-13
+[PASS] Above wp (4 prop waves), Pekar ABC       | err_unit=5.1e-16 err_flux=8.3e-16 err_Foster=1.9e-13 err_WS=1.8e-13
+[PASS] Above wp (4 prop waves), Cap ABC uG>0    | err_unit=1.3e-16 err_flux=3.2e-16 err_Foster=8.4e-14 err_WS=1.1e-13 | U_Gamma/U_tot=0.0076 (err without u_G=7.619e-03)
+[PASS] Below wp (4 evan tunneling), FK ABC      | err_unit=3.8e-16 err_flux=3.8e-16 err_Foster=3.8e-14 err_WS=2.6e-13
+[PASS] Below wp (4 evan tunneling), Cap ABC     | err_unit=2.6e-16 err_flux=6.4e-17 err_Foster=5.7e-13 err_WS=2.1e-13 | U_Gamma/U_tot=0.0249 (err without u_G=2.486e-02)
+[PASS] Hybrid (T evan + L prop), Cap ABC        | err_unit=1.3e-16 err_flux=4.5e-16 err_Foster=6.2e-14 err_WS=4.0e-14 | U_Gamma/U_tot=0.0240 (err without u_G=2.402e-02)
+[PASS] Instantaneous 2-frequency broadband 2D balance |d_t u + div(S_EM+S_SD)| = 6.77e-13
+[PASS] Naive AG error on oblique evanescent L-mode (w=0.72*wp, kx=0.4): 47.203% (exact analytical=47.203%)
+[PASS] Complex-k conjugate evanescent tunneling flux (L+/L-): exact 2-pt identity err = 2.34e-16
+
+==============================================================================
+TEST 4: Bounded Loaded Wire Medium (Multi-Branch, Patch Termination, & Group Vel)
+==============================================================================
+[PASS] 4a. Wire branch 1 (kz=0.8640): v_g match err=3.49e-13, S_SD/S_tot=0.881
+[PASS] 4a. Wire branch 2 (kz=1.6266): v_g match err=3.91e-13, S_SD/S_tot=0.119
+[PASS] 4b. Wire slab (2 prop branches), open ABC      | err_unit=2.8e-16 err_Foster=2.3e-13
+[PASS] 4b. Wire slab (2 prop branches), short ABC     | err_unit=1.4e-16 err_Foster=2.5e-13
+[PASS] 4b. Wire slab (2 prop branches), patch C_end   | err_unit=1.4e-16 err_Foster=9.0e-14 | U_Gamma/U_tot=0.1147 (err without u_G=1.147e-01)
+[PASS] 4b. Wire slab (1 prop + 1 evan), patch C_end   | err_unit=2.8e-16 err_Foster=9.8e-14 | U_Gamma/U_tot=0.0211 (err without u_G=2.111e-02)
+
+==============================================================================
+TEST 5: Bounded Exciton-Polariton Slab (6-Wave beta_T!=beta_L, Robin ABC)
+==============================================================================
+[PASS] 6-wave above wL (all prop), Robin gR=0.8     | err_unit=3.2e-16 err_Foster=4.6e-13 | U_Gamma/U_tot=0.0163 (err without u_G=1.633e-02)
+[PASS] 6-wave in Reststrahlen (T2/L evan), gR=1.5   | err_unit=1.6e-16 err_Foster=2.1e-13 | U_Gamma/U_tot=0.0423 (err without u_G=4.230e-02)
+[PASS] 6-wave Neumann/Fuchs-Kliewer gR=0.0          | err_unit=6.4e-16 err_Foster=2.2e-13
+
+==============================================================================
+TEST 6: Full-Wave Microscopic 2N-Layer Periodic Metamaterial Slab
+==============================================================================
+[PASS] Sym  N= 4 (a=0.3750) | micro-Foster=3.0e-13 | err(bulk only)=1.479e-02
+[PASS] Asym N= 4 (a=0.3750) | micro-Foster=3.6e-13 | err(bulk only)=9.115e-02 | err(bulk+u_BL)=2.153e-02
+[PASS] Sym  N=32 (a=0.0469) | micro-Foster=3.1e-13 | err(bulk only)=2.036e-04
+[PASS] Asym N=32 (a=0.0469) | micro-Foster=3.9e-13 | err(bulk only)=1.244e-02 | err(bulk+u_BL)=2.028e-04
+[PASS] Sym  N=64 (a=0.0234) | micro-Foster=5.2e-13 | err(bulk only)=5.082e-05
+[PASS] Asym N=64 (a=0.0234) | micro-Foster=3.7e-13 | err(bulk only)=6.287e-03 | err(bulk+u_BL)=4.791e-05
+[PASS] Termination scaling (N=32->64): Sym=4.01 O(a^2) | Asym bulk-only=1.98 O(a) -> Asym+u_BL=4.23 O(a^2)!
+
+==============================================================================
+TEST 7: Finite N-Cell Discrete Nonlocal Metamaterial Lattice vs Continuum
+==============================================================================
+    Continuum wavevectors: k1 = 0.7166+0.0000j, k2 = 3.0477+0.0000j (strong SD; U_Gamma/U_tot = 0.1082)
+[PASS] N=10 | micro-Foster err=7.3e-13 | |U_micro-(U_bulk+U_G)|/U=1.258e-01 | err_flux=8.836e-02 | err(no u_G)=1.759e-02
+[PASS] N=20 | micro-Foster err=7.4e-13 | |U_micro-(U_bulk+U_G)|/U=3.372e-02 | err_flux=2.430e-02 | err(no u_G)=7.446e-02
+[PASS] N=40 | micro-Foster err=4.6e-13 | |U_micro-(U_bulk+U_G)|/U=8.568e-03 | err_flux=6.217e-03 | err(no u_G)=9.961e-02
+[PASS] N=80 | micro-Foster err=2.4e-13 | |U_micro-(U_bulk+U_G)|/U=2.151e-03 | err_flux=1.563e-03 | err(no u_G)=1.060e-01
+[PASS] Convergence (N=40->80): Energy ratio=3.984, Flux ratio=3.977 (exact O((ka)^2)); omitting u_G stalls at 10.60%!
+
+==============================================================================
+TEST 8: Strongly Spatially Dispersive 2D Metasurface (Bulk, Guided, & Finite Edges)
+==============================================================================
+[PASS] 8a. Symbolic 2D nonlocal bianisotropic + normal-dipole sheet AG identities (exact 0)
+[PASS] 8b. Nonlocal bianisotropic sheet: err_unit=0.0e+00, Sheet-Foster err=3.8e-13, inst 2-wave balance=3.5e-13
+[PASS] 8c. Guided surface polariton v_g=0.461338: exact err=3.88e-13 (S_sheet/S_tot=0.331, err without S_sheet=33.1%)
+[PASS] 8d. Finite-edge nonlocal strip: Strip-Foster err=3.7e-13 (U_edge/U=0.154); N-atom convergence ratio=4.061 (O((ka)^2), err@128=6.56e-03)
+
+==============================================================================
+TEST 9: Time-Domain Transient Pulse Conservation & Weak-SD Brillouin Envelope
+==============================================================================
+[PASS] 9a. Time-domain broadband transient pulse: max |U_tot(t)-U0|/U0 = 1.36e-14 (peak U_SD/U0=0.363, peak U_Gamma/U0=0.0581)
+[PASS] 9b. Quasi-monochromatic Brillouin/AG envelope limit: error ratio (dk/2) U=4.000, S=4.000 (exact O((dk)^2), err@dk=0.02: U=1.08e-05, S=1.54e-05)
+
+==============================================================================
+ALL 9 INDEPENDENT VERIFICATION SUITES PASSED (0 failures, 8.92s)
+==============================================================================

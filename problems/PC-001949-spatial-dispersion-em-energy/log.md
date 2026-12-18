@@ -1,0 +1,17 @@
+# Investigation & Verification Log — PC-001949
+
+## Summary of Research Progression
+
+1. **Literature Verification:** Directly fetched and opened all 13 cited references (`arXiv:2503.00519` Sec. 21 posing PC-001949, `2611.07243v2`, `1202.4693`, `0908.1104`, `1911.02884`, `1608.05623`, `2201.10948`, `1405.0238`, `1508.01936`, `1008.3336`, `1309.0398`, `1710.00044v2`, `2307.01186v1`) and cross-checked DOIs and publication metadata via arXiv API and CrossRef.
+2. **Core Analytical Derivation (Sections 1–6):**
+   - Established the spatial-filtering homogenization convention, Landau–Lifshitz vs. Casimir gauge covariance, and the Field-Only No-Go Theorem (Theorem 1.3).
+   - Formulated the minimal symmetric-hyperbolic port-Hamiltonian bulk balance law and complete passive boundary/interface energy classification covering memoryless ABCs, dynamic boundary ports, covariant Robin ABCs, and Gibbs dividing-surface excess sheets (Theorems 2.2–2.3).
+   - Derived the strongly spatially dispersive 2D metasurface port-Hamiltonian GSTC balance law, normal-dipole surface flux, 1D edge termination energy, 2D Schur-complement AG identities, and Guided Surface-Polariton Group-Velocity Theorem (Theorems 3.1–3.3).
+   - Proved the two-spectral-point complex-$\mathbf{k}$ congruence (resolving the open problem noted in `arXiv:2611.07243`, Sec. V.B) and the Real-Space Boundary-Port Foster Theorem (Theorems 4.1–4.2).
+   - Proved scattering-matrix / Wigner–Smith microscopic-to-macroscopic equivalence across continuum, discrete coupled-resonator, and full-wave $2N$-layer stratified multilayer models (Theorem 5.1) as well as exact bulk-mode and weak-spatial-dispersion Brillouin/AG limit reductions (Theorems 6.1–6.2).
+
+## Independent Audit & Replay
+
+- Audited all 13 references verbatim against arXiv API and CrossRef metadata, with zero `.tex` line numbers in `proof.md`.
+- Independently re-ran `PYTHONDONTWRITEBYTECODE=1 python3 -W error::SyntaxWarning -B verify_all.py` from scratch: all 9 symbolic and numerical verification suites passed (`ALL 9 INDEPENDENT VERIFICATION SUITES PASSED (0 failures)`), zero warnings.
+- Verified `shasum -a 256 -c SHA256SUMS` and strict zero-leak audit (`0` hits) before publishing.
