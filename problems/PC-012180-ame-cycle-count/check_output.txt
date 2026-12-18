@@ -1,0 +1,5 @@
+Bell trace 1 2
+Bell trace 2 2
+Bell trace 3 8/5
+one-pair traces 21
+interpolation supports 2 through 7
