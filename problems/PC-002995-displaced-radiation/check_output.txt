@@ -1,0 +1,8 @@
+2 loss 15.0 total 1.8 upper error 0.264
+4 loss 15.0 total 1.984615384615 upper error 0.019
+8 loss 15.0 total 1.999990875996 upper error 1.02e-05
+12 loss 15.0 total 1.999999999232 upper error 8.32e-10
+16 loss 15.0 total 2.0 upper error 3.87e-14
+evolution 3 0.9835741513219483 residual-only bound 2.2983084264787474
+evolution 7 0.9999928040147353 residual-only bound 0.051741952306477275
+evolution 12 0.9999999999599993 residual-only bound 0.00015934226029437935
