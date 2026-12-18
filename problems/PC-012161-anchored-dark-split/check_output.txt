@@ -1,0 +1,5 @@
+-2 opposite signs, equal total and contrast
+-1 opposite signs, equal total and contrast
+0 opposite signs, equal total and contrast
+1 opposite signs, equal total and contrast
+2 opposite signs, equal total and contrast
