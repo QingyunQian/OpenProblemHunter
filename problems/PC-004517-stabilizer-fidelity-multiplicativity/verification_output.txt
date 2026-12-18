@@ -1,0 +1,32 @@
+========================================================================
+Verification Suite for PC-004517 Refutation
+========================================================================
+[Check 1] Lemma 1: V_f is at the 3rd level of the Clifford hierarchy...
+  PASS: All exhaustive n=4 pure cubics, random RM(3, 3..5), and V_f (x) V_f verified in C_3.
+[Check 2] Lemma 2: Bell-pair Clifford unitary and exact squared overlap 2^{-n}...
+  PASS: Single-pair Clifford conjugation verified identically; exact overlap 2^{-n} verified for n=1..6.
+[Check 3] Lemmas 3 & 4: Exhaustive stabilizer states (n=1,2,3) & real reduction...
+  n=1: all 6 stabilizer states match Lemma 3 canonical form exactly.
+  n=2: all 60 stabilizer states match Lemma 3 canonical form exactly.
+  n=3: all 1080 stabilizer states match Lemma 3 canonical form exactly.
+  PASS: Lemma 4 verified with exact equality across all 256 functions in RM(3, 3) (F(|CCZ>) = 9/16).
+[Check 4] Lemma 5: Exhaustive minimum relative weight of RM(3, 3) and RM(3, 4)...
+  k=3: exhaustive over all 255 nonzero codewords -> min rel weight = 1/8.
+  k=4: exhaustive over all 32767 nonzero codewords -> min rel weight = 1/8.
+  PASS: Lemma 5 verified exhaustively.
+[Check 5] Lemmas 6 & 7: Pairwise independence, cocycle, kernel dim, and bias tail...
+  PASS: Pairwise independence, cocycle, exact kernel dims (k=4,5,6), Chebyshev, and RM(3,4) verified.
+[Check 6] Theorems 1, 2, 3: Exact rational Master Bound & algebraic inequalities...
+  Theorem 1 (n=74, d=37): exact rational Pr[F(|V_f>) >= 2^-37] <= 2.430865e-63 (< 2^-207)
+  Theorem 1 (n=75, d=37): exact rational Pr[F(|V_f>) >= 2^-38] <= 7.629395e-06 (< 2^-16)
+  Theorem 1 (n=76, d=38): exact rational Pr[F(|V_f>) >= 2^-38] <= 1.679469e-139 (< 2^-460)
+  Theorem 1 verified for ALL n in [74, 250] (max bad prob = 7.629395e-06 at n=75).
+  Theorem 2 (n=116, d= 57): F < 2^-59, ratio > 2^2, log2(bad prob) ~= -10763 (< -2242)
+  Theorem 2 (n=150, d= 66): F < 2^-84, ratio > 2^18, log2(bad prob) ~= -15248 (< -3750)
+  Theorem 2 (n=200, d= 79): F < 2^-121, ratio > 2^42, log2(bad prob) ~= -25275 (< -6666)
+  Theorem 2 (n=300, d=102): F < 2^-198, ratio > 2^96, log2(bad prob) ~= -51197 (< -15000)
+  Theorem 2 (n=400, d=122): F < 2^-278, ratio > 2^156, log2(bad prob) ~= -80937 (< -26666)
+  PASS: Exact rational Master Bound & all algebraic inequalities verified.
+========================================================================
+ALL CHECKS PASSED (exit code 0).
+========================================================================
