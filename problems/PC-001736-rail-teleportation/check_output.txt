@@ -1,0 +1,3 @@
+power, certified threshold, levels, padded calls per location, failure bound 2 8.000160003200064e-10 4 6250000000000000000 2.8413184111183256e-15
+power, certified threshold, levels, padded calls per location, failure bound 3 2.19095595880898e-07 2 2500000000 1.8833490532741982e-28
+ratio 273.86401746122544
