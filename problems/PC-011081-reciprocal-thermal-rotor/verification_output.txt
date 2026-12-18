@@ -1,0 +1,76 @@
+
+================================================================================
+PART 1: EXACT SYMBOLIC VERIFICATION (SYMPY)
+================================================================================
+[PASS] 1.1a: 3x3 reciprocal dipole matrix obeys T2^T = P T2 P identically.
+[PASS] 1.1b: Exact dipole commutator identity:
+             -4i Tr(Lz [K, H]) = -2 Tr(Lz [T2, T2^dag]) = -4(|T2_{+1,-1}|^2 - |T2_{-1,+1}|^2 + |T2_{+1,0}|^2 - |T2_{0,+1}|^2)
+[PASS] 1.1c: Full O(T1^2) dipole trace equals -4 u^2 (|T2_{+1,-1}|^2 - |T2_{-1,+1}|^2 + |T2_{+1,0}|^2 - |T2_{0,+1}|^2) identically (v cancels!).
+[PASS] 1.2:  Exact S^2 angular integrals: tangential = 2/5, radial = -8/5.
+[PASS] 1.3a: Exact closed-form 3D bulk radial integral I(y) satisfies -dI/dy = -(8/5)(xi_1/y)^2 + (2/5)(xi_1')^2 identically.
+[PASS] 1.3b: Exact quasistatic limit I(y) ~ 2/5/y^3, exact prefactor = -576/25.
+[PASS] 1.4:  Exact causal Lorentz cross-imaginary identity:
+             Im(chi_A^*(w) chi_B(w)) = gamma*omega*omega_pA**2*omega_pB**2*(omega_0A**2 - omega_0B**2)/((gamma**2*omega**2 + (-omega**2 + omega_0A**2)**2)*(gamma**2*omega**2 + (-omega**2 + omega_0B**2)**2)) > 0 for all w > 0 when w_0A > w_0B.
+
+================================================================================
+PART 2: 50-DIGIT MPMATH CERTIFICATION (EXACT RATIONAL GAUNT MATRICES)
+================================================================================
+[PASS] 2.1:  Built exact rational SymPy Gaunt matrices for L_max=3 (N_modes=30) with zero quadrature error.
+[PASS] 2.2:  50-digit 3D VSW certification (L_max=3, N=30):
+             ||S1^T - P S1 P||_inf = 0.0
+             ||S2^T - P S2 P||_inf = 5.90603e-52
+             min eig(I - S1^dag S1) = 2.324632e-05 > 0,  min eig(I - S2^dag S2) = 1.925857e-01 > 0
+             Equilibrium cancellation |J_2^(1) + J_1^(1)| = 9.18763e-52
+             H(w) = 2.0411012657541731221493470214583669
+             J(w) = -0.0015174074706396474781966726915096136
+[PASS] 2.3:  50-digit symmetry controls:
+             Mirror-symmetric control |J|    = 1.04405e-53
+             Chirality flip |J(+) + J(-)|    = 1.33116e-51
+[PASS] 2.4:  50-digit asymptotic match at R1=1e-4, delta=1e-4:
+             J_exact / J_analytic = 1.0000000199152  (diff from 1: 1.99152e-8)
+
+================================================================================
+PART 3: DIRECT 3D MAXWELL STRESS TENSOR & POYNTING SURFACE INTEGRALS
+================================================================================
+[PASS] 3.1:  Finite-thickness 3D bulk shell (L_max=4): rec_err=3.04e-16, min_pass=1.721e-02
+  3D Finite-Thickness Bulk Shell: Trace H = 1.95843345763162, Trace J = -1.52253565116406e-03
+    r=0.85: Poynting H = 1.95843345763162 (diff 6.44e-15), Stress J = -1.52253565122918e-03 (diff 6.51e-14)
+    r=1.15: Poynting H = 1.95843345763161 (diff 6.66e-15), Stress J = -1.52253565120265e-03 (diff 3.86e-14)
+[PASS] 3.2:  Direct 3D Maxwell stress-tensor and Poynting-vector surface integrals match trace formulas at BOTH vacuum radii to 13-14 digits!
+
+================================================================================
+PART 4: 3D BULK ASYMPTOTICS & FREQUENCY-INTEGRATED CAUSAL TORQUE (300 K / 600 K)
+================================================================================
+4.1: Retarded 3D bulk ODE (R3=10) vs closed-form analytical theorem:
+     R1=0.10, mod=0.10: J_ODE=-2.5214222748e-10, J_ana=-2.4774696098e-10, ratio=1.01774095, rec=2.48e-16
+     R1=0.05, mod=0.05: J_ODE=-9.7231839678e-13, J_ana=-9.6776156634e-13, ratio=1.00470863, rec=4.48e-16
+     R1=0.02, mod=0.02: J_ODE=-6.3471235532e-16, J_ana=-6.3423222012e-16, ratio=1.00075703, rec=3.36e-16
+[PASS] 4.1:  All-orders 3D bulk ODE matches closed-form semi-infinite bulk formula to < 0.08% at R1=mod=0.02.
+[PASS] 4.2:  Quasistatic limit (-576/25): J_ret(k0=1e-4) / J_QS = 1.0000003609
+4.3: Multipole & ODE-step convergence at peak frequency u = 2.0:
+     u=2.0, L_max=3, N_steps=40: H=6.0293326885, J=-8.7403183623e-03, rec=4.85e-16, pass=1.46e-01
+     u=2.0, L_max=3, N_steps=80: H=6.0293326829, J=-8.7403188724e-03, rec=3.78e-16, pass=1.46e-01
+     u=2.0, L_max=4, N_steps=40: H=6.0415405994, J=-9.0208233461e-03, rec=7.22e-16, pass=1.45e-01
+     u=2.0, L_max=4, N_steps=80: H=6.0415405879, J=-9.0208238794e-03, rec=6.72e-16, pass=1.45e-01
+     u=2.0, L_max=5, N_steps=40: H=6.0434817588, J=-9.0869496190e-03, rec=6.75e-16, pass=1.18e-01
+4.4: Full frequency-integrated 3D causal bulk torque (T1=300 K, T2=600 K, R1=3 um, R2=7 um, R3=10 um):
+     L_max=3 (56 pts, u<=10): H_int=3.73173566, J_int=-2.06389271e-03, all J(u)<0: True, max_rec=9.16e-16
+     L_max=4 (56 pts, u<=10): H_int=3.77990830, J_int=-2.09280610e-03, all J(u)<0: True, max_rec=1.05e-15
+     L_max=4 (78 pts, u<=12): H_int=3.78537717, J_int=-2.09281028e-03, all J(u)<0: True, max_rec=9.49e-16
+     Physical heat transfer H^(1)  = 2.284057e-07 W
+     Physical steady torque tau_z  = -2.106090e-24 N*m
+     Angular acceleration (rho=2500 kg/m^3): |tau_z|/I_z = 2.069 rad/s^2
+[PASS] 4.4:  Frequency-integrated steady torque is strictly negative across ALL frequencies and converged to < 1e-5!
+
+================================================================================
+PART 5: SINGLE-MATERIAL HOMOGENEOUS BULK CORRUGATED ENCLOSURE (MÜLLER-KRESS BIE)
+================================================================================
+  N=64, M=10, alpha=+pi/2: cond=10.8, rec=1.77e-08, pass=1.08e-06, H=2.885527853732, J=-1.171885741128e-02
+  N=96, M=10, alpha=+pi/2: cond=10.8, rec=6.38e-14, pass=1.08e-06, H=2.885527853738, J=-1.171885741319e-02
+  N=96, M=10, alpha=0.0  : rec=2.29e-14, H=2.875593052964, J=+5.54e-13 (mirror control)
+  N=96, M=10, alpha=-pi/2: rec=6.45e-14, H=2.885527853736, J=+1.171885741802e-02 (chirality flip)
+[PASS] 5.1:  Single-material homogeneous bulk C2 chiral cavity yields J = -1.17188574e-02 (J/H = -4.06e-3)!
+
+================================================================================
+ALL VERIFICATIONS PASSED SUCCESSFULLY IN 63.2 s!
+================================================================================
