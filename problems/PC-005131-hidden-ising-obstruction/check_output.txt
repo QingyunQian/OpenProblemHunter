@@ -1,0 +1,2 @@
+escape failure upper bound 0.00124146252328506 strength ratio 1.7099999788904925
+partial flip Jensen sign verified
