@@ -1,0 +1,10 @@
+# Work log · 18 December 2026 UTC
+
+[Selected command and output excerpts](trace/commands.jsonl) accompany this record of the OpenAI Codex session. UTC ranges are approximate for tools without printed clocks. The extract omits unrelated tasks, private data, transport details and repeated connectivity errors. Source writes refer to the accompanying files. This is a partial technical extract. The scratch index called hunt loads the official problem list by number and the contributions data.
+
+- 10:40–10:47. Searched the Founding Collection and all GitHub issue states for PC-13216, annular clustering and arXiv:2509.15204. Reviewed the definitions and low-temperature question there, Condition 1 and Theorem 31 of arXiv:1910.09071 and the abstracts of arXiv:2610.27938 and 2611.26626. Public searches included stable clustering, analytic free energy, low-temperature Ising systems, weak links and annular counterexamples. All sources used in the proof are listed there.
+- 10:47–10:49. Wrote the connected geometry, the exact bridge covariance and the component bound for a free square. The product of corner spins can be generated entirely inside the exterior. Retained the full square grid and the symmetric interactions at zero central coupling to test the full perturbation hypothesis.
+- 10:49–10:51. The expansion groups overlapping perturbation events, joins their odd active charges by short paths and pays for touched strong bonds. The deletion induction proves nonvanishing. A separate insertion argument bounds spin signs by the footprints close to the marks or neck, which also covers distant sites in a fixed-size postselection.
+- 10:52–10:54. Remote access resumed. Checked the four moment sums as polynomials in two edge weights and the metric. For the ordered quantum words, used the known two factors of the imaginary unit to keep all bookkeeping integral. The literal and reduced slice coefficients agree with both orderings.
+
+Only the analytical proof is needed for the conclusion. The finite checks are regression tests.

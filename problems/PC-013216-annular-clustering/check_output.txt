@@ -1,0 +1,6 @@
+L 2 active spin configurations: 512 four polynomials agree
+L 3 active spin configurations: 524288 four polynomials agree
+L 4 all ordered active vertex pairs: 1089
+L 13 all ordered active vertex pairs: 114921
+two ordered event words: exact slice coefficients agree, opposite signs
+passed
