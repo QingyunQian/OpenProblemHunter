@@ -1,0 +1,102 @@
+========================================================================
+BLOCK 1: Analytic Real-Linear Frechet Jacobian Verification (All 4 Models)
+========================================================================
+  Model I   : max |J_analytic - J_fd| = 2.42e-08
+  Model IIb : max |J_analytic - J_fd| = 2.88e-08
+  Model IIa : max |J_analytic - J_fd| = 4.87e-08
+  Model Isat: max |J_analytic - J_fd| = 1.17e-08
+  PASS: All 4 analytic Jacobians verified to < 5e-8.
+
+========================================================================
+BLOCK 2: Theorem 1 & Theorem 3.1 / Failure F1 (Orbital-Selective Kerr Model IIa)
+========================================================================
+  Model IIa (u=-1.5, g=-1.5, w=1.0, |g|w=1.5 > t=1):
+    Lower Bloch branch: C_NL(w) = -1.000000, min direct gap = 1.7321, max residual = 1.79e-15
+    State k0=(0,0):   s_z=-1.0000, u_eff=-0.7500 => Bott=-1.000000, C_L=-1 (mu=0.7023)
+    State k1=(pi,pi): s_z=+1.0000, u_eff=-2.2500 => Bott=+0.000000, C_L=+0 (mu=0.4126)
+    Swallowtail threshold at dz=0: |g|w_sw = 2*dp_min = sqrt(3) = 1.732051; at |g|w=2.0 extra roots m=+/-0.500000 (res=0.00e+00)
+  PASS: Same smooth Bloch branch yields C_eff = -1 vs C_eff = 0 depending on k0.
+
+========================================================================
+BLOCK 3: Theorem 2 (Strong-Nonlinearity Recovery via Saturated Homotopy)
+========================================================================
+  Model I-sat (u=-2.5, g_sat=1.8 > t=1, c=50.0, w_avg=1.0, pure OBC strip):
+    C_lin = 0, u_bulk_eff = -0.7353 => C_NL(w) = -1, Bloch gap = [-0.7353, +0.7353]
+    Chiral left-edge branch spans E in [-0.81391, +0.81391] (crosses ENTIRE Bloch gap!), max res = 9.82e-14, mirror res = 7.28e-14
+    In-gap E=+0.20 crossing: ky=+0.201204, ef(x<=3)=0.9998, smin(J_E)=4.0000e-01, sgn(det J_E)=+1, res=5.55e-15
+  PASS: Saturated strong nonlinearity recovers exact bulk-boundary spectral flow.
+
+========================================================================
+BLOCK 4: Theorem 3.2 / Failure F2 (Exact Cubic Map & Flip Bifurcation at |g_eff|w_c = t)
+========================================================================
+  Model I   (g=1.0, g_eff=1.0):
+    |mu|=1.6 < 2:   uniform tail y_inf=0.6000, F'(y_inf)=-0.20, tail err=0.00e+00, strip res=9.61e-16
+    |mu|=2.0 = 2:   exact flip bifurcation at g_eff*w_c = t = 1.0, F'(y_inf)=-1.00
+    |mu|=2.2 > 2:   period-2 tail yA=1.558258, yB=0.641742, (F^2)'=-0.68, strip res=1.33e-15
+                    exact PBC period-2 bulk state at E=0 (w_bar=1.10, u+g_eff*w_bar=-2.10 => C_NL=0): res=2.83e-15
+    |mu|=2.7 > 3sqrt(3)/2: exact 2-site compact edge mode (y1=0.63031, y2=2.70000, y_{x>=3}=0): full strip res=7.85e-17
+  Model IIb (g=2.0, g_eff=1.0):
+    |mu|=1.6 < 2:   uniform tail y_inf=0.6000, F'(y_inf)=-0.20, tail err=0.00e+00, strip res=9.61e-16
+    |mu|=2.0 = 2:   exact flip bifurcation at g_eff*w_c = t = 1.0, F'(y_inf)=-1.00
+    |mu|=2.2 > 2:   period-2 tail yA=1.558258, yB=0.641742, (F^2)'=-0.68, strip res=1.33e-15
+                    exact PBC period-2 bulk state at E=0 (w_bar=1.10, u+g_eff*w_bar=-2.10 => C_NL=0): res=2.83e-15
+    |mu|=2.7 > 3sqrt(3)/2: exact 2-site compact edge mode (y1=0.63031, y2=2.70000, y_{x>=3}=0): full strip res=7.85e-17
+  PASS: Exact cubic map period-doubling cascade and non-Bloch bulk/compact states verified.
+
+========================================================================
+BLOCK 5: Theorem 3.3 / Failure F3 (False Positive: C_NL = C_lin = 0, Persistent Chiral Edge)
+========================================================================
+  Model I (u=-2.5, g=1.0, W=2.5, Lx=14, w_avg=0.1786):
+    C_lin = 0, u+g*w_avg = -2.3214 < -2 => C_NL(w_avg) = 0, linear gap = [-0.5, +0.5]
+    Self-induced left-edge branch spans E in [-0.9258, +0.9258] (symmetry partner res = 7.21e-16)
+    In-gap crossing E=+0.25: ky=+0.102708, ef(x<=2)=0.8644, smin(J_E)=3.2389e-01, sgn(det)=+1, res=4.63e-16
+    Self-induced domain wall: u_eff(x=1)=-0.6271 in (-2,0) [topological] vs u_eff(bulk)=-2.4949 < -2 [trivial]
+    Under disorder eps=0.05 at E=0: persists at ky=-0.008161, smin(J_E0)=8.5386e-03, sgn(det)=-1, res=9.30e-16
+  PASS: Nonzero real-space edge degree & persistent chiral crossing despite C_NL = C_lin = 0.
+
+========================================================================
+BLOCK 6: Theorem 3.4 / Failure F4 & Theorem 4B Sharpness (Model IIa Folds & Snaking Escape)
+========================================================================
+  Model IIa (u=-1.0, g=-1.5, W=1.2, Lx=14; C_lin = -1, C_NL(w=1) = -1, linear gap = [-1, +1]):
+    Traced 212 arclength points: global E_max = +0.88205 < +1.0 (NEVER reaches upper bulk band!)
+    Clean crossing at E=0.0: ky=+1.02792, smin=4.1876e-01, sgn(det)=+1, res=7.25e-14
+    In-gap double E-fold at E_hi=+0.41720, E_lo=+0.41641:
+      At E=+0.41680: 3 crossings, signs=[1, -1, 1], net degree=+1
+        ky=+2.36773, sgn=+1, smin=5.511e-03, ef=0.9924, res=3.76e-16
+        ky=+2.52784, sgn=-1, smin=2.733e-03, ef=0.9906, res=2.65e-16
+        ky=+2.69452, sgn=+1, smin=5.355e-03, ef=0.9887, res=2.36e-16
+      Under tiny shift delta H = -0.002*I: fold pair (+1,-1) annihilates => 1 crossing remains (degree conserved!)
+    First ky-fold at step 67: ky=+3.38453, E=+0.59204, ef=0.9671
+    Homoclinic-snaking detachment across dOmega_left at step 119: ky=+2.09851, E=+0.86876, ef=0.1834 -> final ef=0.0000
+    => For E in (+0.89, +1.00) strictly inside the bulk gap, left-edge spectral flow terminates (d_left = 0)!
+  PASS: Coexisting bulk-soliton escape channel & fold annihilation verified.
+
+========================================================================
+BLOCK 7: Theorem 4A (Real-Space Spectral Localizer Filtering Exact 2D Bulk Soliton & Disorder)
+========================================================================
+  Exact 12x12 Model IIa 2D bulk soliton at E=0.0 (u=-1.5, g=-1.5):
+    Newton res = 5.58e-16, W_sol = 5.48394, peak = 1.69089, edge_max = 4.34e-04
+    H_eff(psi_sol) on PBC: closest eigenvalue to E=0 = 8.15e-16 (GLOBAL BULK GAP = 0!)
+    Spectral localizer (kappa=0.25) on OBC:
+      Soliton core (6,6):        C_L = +0, mu_kappa = 0.0850 (local trivial bubble)
+      Bulk collar (clean, 4 pts): C_L = [-1, -1, -1, -1], min mu_kappa = 0.2150
+      Bulk collar (dis 0.10):     C_L = [-1, -1, -1, -1], min mu_kappa = 0.2100
+      Exterior vacuum (-3,5.5):  C_L = +0, mu_kappa = 0.8102
+    Disordered 12x12 cylinder with bulk soliton: exact left-edge flux spectral flow SF = +1 (matches |C_L|=1)
+    Nonlinear back-action test (eps=0.01): ||Delta H_eff|| = 0.0010 < mu_collar = 0.2150 => C_L = -1 (mu=0.3240)
+  PASS: Real-space localizer collar filters exact bulk soliton & predicts disordered boundary spectral flow.
+
+========================================================================
+BLOCK 8: Theorem 4B (Quantitative Persistence Under Random U(1)-Equivariant Perturbations)
+========================================================================
+  Model I-sat (bulk-driven, E=0.20, |g_sat|=1.8):
+    Unperturbed: smin(J_E) = 4.0000e-01, sgn(det J_E) = +1
+    10/10 random linear+Kerr perturbations (eps=0.02): ALL persist with identical degree +1
+    max res = 1.47e-14, max ||dx|| = 7.3743e-02, mean ||dx(eps)||/||dx(eps/2)|| = 1.9998 (expected 2.0)
+  Model I FP  (self-induced, E=0.25, C_NL=0):
+    Unperturbed: smin(J_E) = 3.2389e-01, sgn(det J_E) = +1
+    10/10 random linear+Kerr perturbations (eps=0.02): ALL persist with identical degree +1
+    max res = 3.62e-14, max ||dx|| = 2.8858e-02, mean ||dx(eps)||/||dx(eps/2)|| = 2.0028 (expected 2.0)
+  PASS: Uniform Frechet transversality guarantees quantitative persistence across all trials.
+
+ALL 8 VERIFICATION BLOCKS PASSED WITH MACHINE-PRECISION RESIDUALS.

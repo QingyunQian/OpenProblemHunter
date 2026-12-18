@@ -1,0 +1,151 @@
+==============================================================================
+PC-014073 INDEPENDENT VERIFICATION SUITE
+==============================================================================
+
+[TEST 1] Exact Kac Fourier spectrum f_l^(L)(alpha), sum rule, and Abel bounds
+  alpha=0.20 (C_Abel=2.99):
+    L=  16: f1=0.0203, max(|f|*l^(1-a))=0.4934, S2=0.086, S2/L=0.00540
+    L=  64: f1=0.0959, max(|f|*l^(1-a))=0.4524, S2=0.052, S2/L=0.00081
+    L= 256: f1=0.1183, max(|f|*l^(1-a))=0.4406, S2=0.052, S2/L=0.00020
+    L=1024: f1=0.1255, max(|f|*l^(1-a))=0.4369, S2=0.058, S2/L=0.00006
+  alpha=0.30 (C_Abel=2.95):
+    L=  16: f1=0.0653, max(|f|*l^(1-a))=0.4682, S2=0.113, S2/L=0.00708
+    L=  64: f1=0.1557, max(|f|*l^(1-a))=0.4195, S2=0.106, S2/L=0.00166
+    L= 256: f1=0.1857, max(|f|*l^(1-a))=0.4041, S2=0.135, S2/L=0.00053
+    L=1024: f1=0.1965, max(|f|*l^(1-a))=0.3987, S2=0.165, S2/L=0.00016
+  alpha=0.50 (C_Abel=2.83):
+    L=  16: f1=0.1571, max(|f|*l^(1-a))=0.4116, S2=0.207, S2/L=0.01296
+    L=  64: f1=0.2812, max(|f|*l^(1-a))=0.3477, S2=0.333, S2/L=0.00520
+    L= 256: f1=0.3308, max(|f|*l^(1-a))=0.3308, S2=0.551, S2/L=0.00215
+    L=1024: f1=0.3531, max(|f|*l^(1-a))=0.3531, S2=0.819, S2/L=0.00080
+  alpha=0.70 (C_Abel=2.60):
+    L=  16: f1=0.2493, max(|f|*l^(1-a))=0.3511, S2=0.363, S2/L=0.02270
+    L=  64: f1=0.4098, max(|f|*l^(1-a))=0.4098, S2=0.795, S2/L=0.01242
+    L= 256: f1=0.4832, max(|f|*l^(1-a))=0.4832, S2=1.653, S2/L=0.00646
+    L=1024: f1=0.5225, max(|f|*l^(1-a))=0.5225, S2=3.164, S2/L=0.00309
+  alpha=0.85 (C_Abel=2.34):
+    L=  16: f1=0.3171, max(|f|*l^(1-a))=0.3171, S2=0.524, S2/L=0.03277
+    L=  64: f1=0.5040, max(|f|*l^(1-a))=0.5040, S2=1.361, S2/L=0.02127
+    L= 256: f1=0.5947, max(|f|*l^(1-a))=0.5947, S2=3.328, S2/L=0.01300
+    L=1024: f1=0.6472, max(|f|*l^(1-a))=0.6472, S2=7.785, S2/L=0.00760
+  [PASS] Exact sum rule, strict contraction |f_l|<1, Abel bound, and S_2 scaling verified.
+
+[TEST 2] Exact LMG Gauss-AGM frequency and global Kolmogorov twist Omega_0'(I_0) != 0
+  FERRO (all h<2J0, Emin<E<-h): min(dT/dE)=+1.576115e+00, max(Omega_0'(I_0))=-2.001880e+00
+  PARA  (all h>0,   -h<E<+h):   max(dT/dE)=-2.384426e-02, min(Omega_0'(I_0))=+2.691788e-01
+  [PASS] Global Kolmogorov nondegeneracy Omega_0'(I_0) != 0 verified everywhere away from separatrix.
+
+[TEST 3] Floquet monodromy U_l(T_cl), accumulation at bar_omega, compactness gap & resonances
+  NONRES_PARA  a=0.3 L=128: E=-0.6613, Om0=2.52752, bw=0.97501, max|TrU|=1.54347, Lambda_KS=0.00000, |om_UV - bw_fold|=1.15e-02
+  NONRES_PARA  a=0.7 L=128: E=-0.6613, Om0=2.52752, bw=0.97501, max|TrU|=1.62141, Lambda_KS=0.00000, |om_UV - bw_fold|=3.72e-02
+  NONRES_FERRO a=0.3 L=128: E=-1.0304, Om0=1.89950, bw=1.96533, max|TrU|=1.97440, Lambda_KS=0.00000, |om_UV - bw_fold|=2.15e-03
+  NONRES_FERRO a=0.7 L=128: E=-1.0304, Om0=1.89950, bw=1.96533, max|TrU|=1.99784, Lambda_KS=0.00000, |om_UV - bw_fold|=6.98e-03
+  NEAR_SEP_RES a=0.3 L=128: E=-0.4267, Om0=0.56411, bw=0.65496, max|TrU|=3.39752, Lambda_KS=0.26858, |om_UV - bw_fold|=1.55e-02
+  NEAR_SEP_RES a=0.7 L=128: E=-0.4267, Om0=0.56411, bw=0.65496, max|TrU|=4.38676, Lambda_KS=1.52625, |om_UV - bw_fold|=4.64e-02
+  Compactness-lemma nonresonance gap gamma_r across L (NONRES_PARA, th0=1.70, a=0.3):
+    L= 32: gamma_1 = 0.513355, gamma_2 = 1.026710
+    L= 64: gamma_1 = 0.539378, gamma_2 = 1.039184
+    L=128: gamma_1 = 0.554512, gamma_2 = 0.997310
+    L=256: gamma_1 = 0.563522, gamma_2 = 0.972244
+  [PASS] Uniform-in-L compactness gap, UV frequency accumulation, and Lambda_KS dichotomy verified.
+
+[TEST 4] Level-1 S-SCSW (exact symplectic) vs truncated DLP & L-scaling beyond T_sw
+  --- Nonresonant Para (J0=1, h=2.5, th0=1.70), alpha=0.3, Tmax=400 ---
+    L= 16 (T_sw=  7.0): SYMP max|dH|=2.83e-10, max_eps=0.005533, max|dE_bare|=6.28e-02 | DLP: max|dH|=2.36e-04, max_eps=0.00541
+    L= 32 (T_sw= 11.3): SYMP max|dH|=7.65e-10, max_eps=0.002666, max|dE_bare|=3.15e-02
+    L= 64 (T_sw= 18.4): SYMP max|dH|=9.95e-10, max_eps=0.001456, max|dE_bare|=1.57e-02 | DLP: max|dH|=1.55e-05, max_eps=0.00146
+    L=128 (T_sw= 29.9): SYMP max|dH|=1.66e-09, max_eps=0.000832, max|dE_bare|=7.90e-03
+  --- Nonresonant Para (J0=1, h=2.5, th0=1.70), alpha=0.5, Tmax=400 ---
+    L= 16 (T_sw=  4.0): SYMP max|dH|=7.81e-10, max_eps=0.010345, max|dE_bare|=6.39e-02 | DLP: max|dH|=4.14e-04, max_eps=0.00992
+    L= 32 (T_sw=  5.7): SYMP max|dH|=4.59e-10, max_eps=0.006273, max|dE_bare|=3.19e-02
+    L= 64 (T_sw=  8.0): SYMP max|dH|=6.39e-10, max_eps=0.004532, max|dE_bare|=1.63e-02 | DLP: max|dH|=4.21e-05, max_eps=0.00469
+    L=128 (T_sw= 11.3): SYMP max|dH|=5.16e-10, max_eps=0.003083, max|dE_bare|=8.14e-03
+  --- Nonresonant Para (J0=1, h=2.5, th0=1.70), alpha=0.7, Tmax=400 ---
+    L= 16 (T_sw=  2.3): SYMP max|dH|=2.87e-09, max_eps=0.019016, max|dE_bare|=6.66e-02 | DLP: max|dH|=6.83e-04, max_eps=0.01748
+    L= 32 (T_sw=  2.8): SYMP max|dH|=1.71e-09, max_eps=0.015391, max|dE_bare|=3.39e-02
+    L= 64 (T_sw=  3.5): SYMP max|dH|=1.24e-09, max_eps=0.012184, max|dE_bare|=2.03e-02 | DLP: max|dH|=9.40e-05, max_eps=0.01198
+    L=128 (T_sw=  4.3): SYMP max|dH|=8.84e-10, max_eps=0.008428, max|dE_bare|=1.40e-02
+  Quasiperiodic FFT (L=32, a=0.3, T=1000): main peak omega=2.52553 (power in >1% discrete lines = 99.990%)
+  --- Resonant breakdown check (NEAR_SEP_RES: J0=1, h=0.5, th0=2.15, alpha=0.7) ---
+    L= 16: stopped at t=6.45, max_eps=0.4992 (O(1) blowup on T_Ehr ~ log L!)
+    L= 32: stopped at t=4.95, max_eps=0.4999 (O(1) blowup on T_Ehr ~ log L!)
+    L= 64: stopped at t=16.40, max_eps=0.4998 (O(1) blowup on T_Ehr ~ log L!)
+  [PASS] Level-1 exact symplecticity, L^{-gamma_alpha} scaling, discrete quasiperiodic spectrum, and resonant blowup verified.
+
+[TEST 5] Level-2 Exact Wigner-Eckart CG formulas & k-independent collective closure
+  S= 5: q=2: 0.797724 (err=1.1e-16), q=1: 0.738549 (err=2.2e-16), q=0: 0.759555 (err=1.1e-16)
+  S=10: q=2: 0.899735 (err=2.2e-16), q=1: 0.860383 (err=1.1e-16), q=0: 0.866596 (err=2.2e-16)
+  S=20: q=2: 0.949968 (err=1.1e-16), q=1: 0.927700 (err=0.0e+00), q=0: 0.929402 (err=1.1e-16)
+  S=50: q=2: 0.979998 (err=0.0e+00), q=1: 0.970443 (err=1.1e-16), q=0: 0.970731 (err=2.2e-16)
+  Exact k-independent closure on (C^2)^6: comm_err=5.96e-15, evol_err=3.15e-14
+  Exact k-independent closure on (C^2)^8: comm_err=1.49e-14, evol_err=1.00e-13
+  [PASS] Exact CG closed forms and exact k-independent Heisenberg closure verified.
+
+[TEST 6] Level-2 Exact Many-Spin ED (k=0, R=+1 sector) up to L=16, T=10^4 & T=infinity
+  Full 2^8 vs sym-reduced cross-check: |dmx|=1.03e-14, |dS(0)|=9.49e-19
+  Full 2^10 vs sym-reduced cross-check: |dmx|=3.07e-14, |dS(0)|=8.82e-18
+  Symmetry sector (k=0, R=+1) dim(L= 8) = 30 (vs 2^L=256)
+  Symmetry sector (k=0, R=+1) dim(L=10) = 78 (vs 2^L=1024)
+  Symmetry sector (k=0, R=+1) dim(L=12) = 224 (vs 2^L=4096)
+  Symmetry sector (k=0, R=+1) dim(L=14) = 687 (vs 2^L=16384)
+  Symmetry sector (k=0, R=+1) dim(L=16) = 2250 (vs 2^L=65536)
+
+  --- Exact Many-Spin ED: NONRES_PARA (J0=1.0, h=2.5, th0=1.7) ---
+    a=0.3 L= 8 (T_sw= 4.3): max_t<=1e4 <dS>=0.0074 (dS/L=0.00092), <dS>_inf=0.0043 (<dS>_inf/L=0.00053)
+    a=0.3 L=10 (T_sw= 5.0): max_t<=1e4 <dS>=0.0095 (dS/L=0.00095), <dS>_inf=0.0056 (<dS>_inf/L=0.00056)
+    a=0.3 L=12 (T_sw= 5.7): max_t<=1e4 <dS>=0.0113 (dS/L=0.00094), <dS>_inf=0.0067 (<dS>_inf/L=0.00056)
+    a=0.3 L=14 (T_sw= 6.3): max_t<=1e4 <dS>=0.0129 (dS/L=0.00092), <dS>_inf=0.0077 (<dS>_inf/L=0.00055)
+    a=0.3 L=16 (T_sw= 7.0): max_t<=1e4 <dS>=0.0142 (dS/L=0.00089), <dS>_inf=0.0086 (<dS>_inf/L=0.00054)
+    a=0.5 L= 8 (T_sw= 2.8): max_t<=1e4 <dS>=0.0225 (dS/L=0.00282), <dS>_inf=0.0126 (<dS>_inf/L=0.00157)
+    a=0.5 L=10 (T_sw= 3.2): max_t<=1e4 <dS>=0.0303 (dS/L=0.00303), <dS>_inf=0.0170 (<dS>_inf/L=0.00170)
+    a=0.5 L=12 (T_sw= 3.5): max_t<=1e4 <dS>=0.0372 (dS/L=0.00310), <dS>_inf=0.0210 (<dS>_inf/L=0.00175)
+    a=0.5 L=14 (T_sw= 3.7): max_t<=1e4 <dS>=0.0435 (dS/L=0.00310), <dS>_inf=0.0247 (<dS>_inf/L=0.00176)
+    a=0.5 L=16 (T_sw= 4.0): max_t<=1e4 <dS>=0.0491 (dS/L=0.00307), <dS>_inf=0.0281 (<dS>_inf/L=0.00176)
+    a=0.7 L= 8 (T_sw= 1.9): max_t<=1e4 <dS>=0.0478 (dS/L=0.00597), <dS>_inf=0.0259 (<dS>_inf/L=0.00324)
+    a=0.7 L=10 (T_sw= 2.0): max_t<=1e4 <dS>=0.0668 (dS/L=0.00668), <dS>_inf=0.0363 (<dS>_inf/L=0.00363)
+    a=0.7 L=12 (T_sw= 2.1): max_t<=1e4 <dS>=0.0846 (dS/L=0.00705), <dS>_inf=0.0461 (<dS>_inf/L=0.00384)
+    a=0.7 L=14 (T_sw= 2.2): max_t<=1e4 <dS>=0.1011 (dS/L=0.00722), <dS>_inf=0.0554 (<dS>_inf/L=0.00396)
+    a=0.7 L=16 (T_sw= 2.3): max_t<=1e4 <dS>=0.1163 (dS/L=0.00727), <dS>_inf=0.0641 (<dS>_inf/L=0.00401)
+
+  --- Exact Many-Spin ED: NONRES_FERRO (J0=1.0, h=0.5, th0=1.5) ---
+    a=0.3 L= 8 (T_sw= 4.3): max_t<=1e4 <dS>=0.0048 (dS/L=0.00061), <dS>_inf=0.0036 (<dS>_inf/L=0.00045)
+    a=0.3 L=10 (T_sw= 5.0): max_t<=1e4 <dS>=0.0035 (dS/L=0.00035), <dS>_inf=0.0034 (<dS>_inf/L=0.00034)
+    a=0.3 L=12 (T_sw= 5.7): max_t<=1e4 <dS>=0.0050 (dS/L=0.00042), <dS>_inf=0.0033 (<dS>_inf/L=0.00027)
+    a=0.3 L=14 (T_sw= 6.3): max_t<=1e4 <dS>=0.0058 (dS/L=0.00042), <dS>_inf=0.0038 (<dS>_inf/L=0.00027)
+    a=0.3 L=16 (T_sw= 7.0): max_t<=1e4 <dS>=0.0056 (dS/L=0.00035), <dS>_inf=0.0047 (<dS>_inf/L=0.00030)
+    a=0.5 L= 8 (T_sw= 2.8): max_t<=1e4 <dS>=0.0074 (dS/L=0.00092), <dS>_inf=0.0051 (<dS>_inf/L=0.00064)
+    a=0.5 L=10 (T_sw= 3.2): max_t<=1e4 <dS>=0.0087 (dS/L=0.00087), <dS>_inf=0.0060 (<dS>_inf/L=0.00060)
+    a=0.5 L=12 (T_sw= 3.5): max_t<=1e4 <dS>=0.0089 (dS/L=0.00074), <dS>_inf=0.0071 (<dS>_inf/L=0.00059)
+    a=0.5 L=14 (T_sw= 3.7): max_t<=1e4 <dS>=0.0142 (dS/L=0.00101), <dS>_inf=0.0095 (<dS>_inf/L=0.00068)
+    a=0.5 L=16 (T_sw= 4.0): max_t<=1e4 <dS>=0.0174 (dS/L=0.00109), <dS>_inf=0.0124 (<dS>_inf/L=0.00078)
+    a=0.7 L= 8 (T_sw= 1.9): max_t<=1e4 <dS>=0.0098 (dS/L=0.00123), <dS>_inf=0.0072 (<dS>_inf/L=0.00091)
+    a=0.7 L=10 (T_sw= 2.0): max_t<=1e4 <dS>=0.0127 (dS/L=0.00127), <dS>_inf=0.0088 (<dS>_inf/L=0.00088)
+    a=0.7 L=12 (T_sw= 2.1): max_t<=1e4 <dS>=0.0145 (dS/L=0.00121), <dS>_inf=0.0108 (<dS>_inf/L=0.00090)
+    a=0.7 L=14 (T_sw= 2.2): max_t<=1e4 <dS>=0.0197 (dS/L=0.00141), <dS>_inf=0.0140 (<dS>_inf/L=0.00100)
+    a=0.7 L=16 (T_sw= 2.3): max_t<=1e4 <dS>=0.0249 (dS/L=0.00156), <dS>_inf=0.0177 (<dS>_inf/L=0.00111)
+
+  --- Exact Many-Spin ED: NEAR_SEP_RES (J0=1.0, h=0.5, th0=2.15) ---
+    a=0.3 L= 8 (T_sw= 4.3): max_t<=1e4 <dS>=0.2888 (dS/L=0.03609), <dS>_inf=0.2284 (<dS>_inf/L=0.02855)
+    a=0.3 L=10 (T_sw= 5.0): max_t<=1e4 <dS>=0.4340 (dS/L=0.04340), <dS>_inf=0.3207 (<dS>_inf/L=0.03207)
+    a=0.3 L=12 (T_sw= 5.7): max_t<=1e4 <dS>=0.5603 (dS/L=0.04669), <dS>_inf=0.4723 (<dS>_inf/L=0.03936)
+    a=0.3 L=14 (T_sw= 6.3): max_t<=1e4 <dS>=0.6982 (dS/L=0.04987), <dS>_inf=0.5435 (<dS>_inf/L=0.03882)
+    a=0.3 L=16 (T_sw= 7.0): max_t<=1e4 <dS>=0.8935 (dS/L=0.05585), <dS>_inf=0.8243 (<dS>_inf/L=0.05152)
+    a=0.5 L= 8 (T_sw= 2.8): max_t<=1e4 <dS>=0.4395 (dS/L=0.05494), <dS>_inf=0.3257 (<dS>_inf/L=0.04072)
+    a=0.5 L=10 (T_sw= 3.2): max_t<=1e4 <dS>=0.6074 (dS/L=0.06074), <dS>_inf=0.4568 (<dS>_inf/L=0.04568)
+    a=0.5 L=12 (T_sw= 3.5): max_t<=1e4 <dS>=0.8651 (dS/L=0.07209), <dS>_inf=0.7456 (<dS>_inf/L=0.06214)
+    a=0.5 L=14 (T_sw= 3.7): max_t<=1e4 <dS>=1.3717 (dS/L=0.09798), <dS>_inf=1.2089 (<dS>_inf/L=0.08635)
+    a=0.5 L=16 (T_sw= 4.0): max_t<=1e4 <dS>=1.5343 (dS/L=0.09589), <dS>_inf=1.4531 (<dS>_inf/L=0.09082)
+    a=0.7 L= 8 (T_sw= 1.9): max_t<=1e4 <dS>=0.5703 (dS/L=0.07129), <dS>_inf=0.4326 (<dS>_inf/L=0.05408)
+    a=0.7 L=10 (T_sw= 2.0): max_t<=1e4 <dS>=0.7735 (dS/L=0.07735), <dS>_inf=0.6961 (<dS>_inf/L=0.06961)
+    a=0.7 L=12 (T_sw= 2.1): max_t<=1e4 <dS>=1.1170 (dS/L=0.09309), <dS>_inf=1.0134 (<dS>_inf/L=0.08445)
+    a=0.7 L=14 (T_sw= 2.2): max_t<=1e4 <dS>=1.4938 (dS/L=0.10670), <dS>_inf=1.3748 (<dS>_inf/L=0.09820)
+    a=0.7 L=16 (T_sw= 2.3): max_t<=1e4 <dS>=1.8856 (dS/L=0.11785), <dS>_inf=1.8142 (<dS>_inf/L=0.11339)
+
+  --- Finite-L Accidental Resonance Check (L=14, alpha=0.7, J0=0.5, scanning h) ---
+    h=1.01 (J0=0.5): max scar <dS>=0.0360, median scar <dS>=0.0186, quench|+x> <dS>_inf=0.0592
+    h=1.02 (J0=0.5): max scar <dS>=1.1541, median scar <dS>=0.0184, quench|+x> <dS>_inf=0.1743
+    h=1.03 (J0=0.5): max scar <dS>=0.0303, median scar <dS>=0.0183, quench|+x> <dS>_inf=0.0563
+
+==============================================================================
+ALL 6 VERIFICATION SUITES PASSED WITH ZERO ERRORS (232.9s)
+==============================================================================
