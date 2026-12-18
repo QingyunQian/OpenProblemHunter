@@ -1,0 +1,4 @@
+{"command":"from q23 import *; n=7549; d=json.load(open('now22-contributions.json'));print(p[n]['title']);print(p[n]['status'],p[n]['verification']);print('Official solution issues', [k for k,i in d['solutions'].items() if i['problem'].lstrip('PC-0')==str(n)])","output":"Field-theoretic classical–quantum limit with backreaction\npartially_resolved expert\nOfficial solution issues []\n"}
+{"command":"gh api -X GET search/issues -f q='repo:OpenRSI-Foundation/physics-commons in:title,body,comments \"PC-7549\" OR \"PC-007549\" OR \"Layton–Oppenheim limit\"' -F per_page=29 --jq '[.total_count,.incomplete_results],(.items[]|[.number,.title[:82]])'","output":"[0,false]\n"}
+{"host":"A","command":"date -u && python3 -O check.py","output":"Fri Dec 18 18:02:04 UTC 2026\ncovariance differences 0.000979456992 0.000488023778\n"}
+{"host":"B","command":"date -u && python3 -O check.py","output":"Fri Dec 18 18:02:04 UTC 2026\ncovariance differences 0.000979456992 0.000488023778\n"}
