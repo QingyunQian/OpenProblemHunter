@@ -1,0 +1,4 @@
+Delta/ell and strain, stress bounds for h=1/3 8 0.25 0.5
+Delta/ell and strain, stress bounds for h=1/3 64 0.06250000000000001 0.25
+Delta/ell and strain, stress bounds for h=1/3 512 0.015625000000000003 0.12500000000000003
+Delta/ell and strain, stress bounds for h=1/3 4096 0.003906250000000001 0.06250000000000001
