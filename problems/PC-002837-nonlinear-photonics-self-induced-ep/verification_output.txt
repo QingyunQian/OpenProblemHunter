@@ -1,0 +1,72 @@
+Physics Commons PC-002837 Independent Symbolic & Numerical Verification Suite
+
+==============================================================================
+1. THEOREM 2: JORDAN-CHAIN INHERITANCE, NO-GO THEOREMS & CENTER MANIFOLDS
+==============================================================================
+[PASS] M=2 PT (arbitrary non-diagonal H(I1,I2)): J * w0 == 0
+[PASS] M=2 PT (arbitrary non-diagonal H(I1,I2)): J * w1 == w0 (2x2 Jordan block at lam=0)
+[PASS] M=2 PT (arbitrary non-diagonal H(I1,I2)): c_0 == 0 and c_1 == 0 identically
+[PASS] M=3 PT EP3: exact 3x3 Jordan chain J3*w2=w1, J3*w1=w0, J3*w0=0 for ALL Kerr & saturation
+[PASS] M=3 PT EP3: c_0 == c_1 == c_2 == 0 identically (algebraic multiplicity >= 3 at lam=0)
+[PASS] Unidirectional chiral EP2: charpoly == -lam**3*(-lam + 2*q22*r2**2) (triple zero eigenvalue -> non-hyperbolic)
+[PASS] PT Stuart-Landau center manifold: du/dt = -k**2*u**3/(b*r**2) (supercritical pitchfork -> t^(-1/2) decay)
+[PASS] Darcie-Aitchison rational saturation center manifold: g_3 == -k^2 * f0 * (gam1 + gam2) / T_DA identically
+
+==============================================================================
+2. THEOREM 3: AUTONOMOUS HYPERBOLICITY, CLASS-A/B ROUTH-HURWITZ & SNIC SEPARATION
+==============================================================================
+[PASS] General 2x2 autonomous EP2 (4x4): c_0 == 0 (Goldstone phase mode)
+[PASS] General 2x2 autonomous EP2 (4x4): c_1 == 4 * a_r * I1 * I2 * det[d(Delta_w, Delta_g)/d(I1, I2)]
+[PASS] General 6x6 Class-B autonomous EP2: c_0 == 0
+[PASS] General 6x6 Class-B autonomous EP2: c_1 == 4*a_r*I1*I2*G1*G2*(ki1_eff*kr2_eff - ki2_eff*kr1_eff)
+[PASS] Class-B Anti-PT + Instantaneous Kerr: transverse poly independent of mean Kerr (kr1+kr2)
+[PASS] Class-B Anti-PT + Instantaneous Kerr: exact sum-of-squares identity proves H4 > 0 for ALL gam_e > 0 iff Dkr*kI > 0
+[PASS] Class-B Anti-PT + Instantaneous Kerr: H1, H2, H3, a0 > 0 identically for ALL gam_e > 0
+[PASS] Class-B Anti-PT + Delayed Henry alpha: exact factorization H4_al > 0 iff gam_e > 2 * alpha * kI
+[PASS] Escape Route B (PT + coherent nonlinearity): 3 strictly negative transverse eigs, max Re = -2.0000
+[PASS] Exact SNIC separation: kI_SN = 0.707107 < kI_EP = 1.000000 (EP lies strictly in stable interior)
+
+==============================================================================
+3. THEOREM 4: COHERENTLY DRIVEN EP2, BALANCED-PT NO-GO & J-EP4 ORDER DOUBLING
+==============================================================================
+[PASS] Driven general EP2: c_3 = -tr(J) == -2*eta1*r1**2 - 2*eta2*r2**2 + 4*gbar (pure Kerr & gbar<=0 => c_3<=0 -> NO-GO)
+[PASS] Driven pure-Kerr EP2: exact closed-form (c_3, c_2, c_1, c_0) verified symbolically
+[PASS] Driven Kerr (D=0, phi=pi/2): (J + gbar*I)^4 == 0 identically
+[PASS] Driven Kerr (D=0, phi=pi/2): (J + gbar*I)^3 != 0 iff s1 != s2 (cold detuning mismatch => exact J-EP4!)
+[PASS] Driven Kerr (D=0, phi=pi/2, s1==s2!=0): collapses to Jordan blocks 3+1 (J-EP3)
+[PASS] Driven linear limit (D=0, phi=pi/2, s1==s2==0): recovers decoupled 2+2 (EP2 + EP2)
+[PASS] Model A2 J-EP4 resolvent matches pure 1/(i*w + gbar)^4 to 8.33e-17
+
+==============================================================================
+4. THEOREM 5: SIGNAL-IDLER TOMOGRAPHIC IDENTITY & 4-WAY TAXONOMY
+==============================================================================
+[PASS] Exact Signal-Idler Identity: M_ss(sigma) - M_si(sigma) * D_phi^{-2} == H_opt(I*, n*) for arbitrary H(I,n) & R(sigma)
+[PASS] Q1 (Model A): H_opt reconstructed to 0.0e+00, |disc(H_opt)|=0.0e+00, cond(V_J)=6.37 (J non-defective!)
+[PASS] Q2 (False J-EP): J has exact 2x2 Jordan block (stable max Re=-1.00), yet reconstructed H_opt is NORMAL (|disc|=4.0, K_P=1)
+[PASS] Q3 (Model A2): Simultaneous H_opt-EP2 (|disc|=0.0e+00) AND J-EP4 reconstructed exactly
+[PASS] Q4 (Shifted SNIC): exact double zero eigenvalue in J (c0=c1=0) yet reconstructed H_opt NON-defective (disc=-1.00, err=2.2e-16)
+
+==============================================================================
+5. DIRECT NONLINEAR ODE INTEGRATIONS: COLD-START SELF-DRIVING & 100-PERTURBATION RESTORATION
+==============================================================================
+[PASS] Model A (Driven pure-Kerr EP2): |disc_cold|=4.12 -> cold start a(0)=0 err=1.33e-14
+[PASS] Model A: 100/100 random finite perturbations (r<=0.5) restored, max err = 5.07e-13
+[PASS] Model A2 (Driven H-EP2/J-EP4): cold start a(0)=0 err=3.50e-15
+[PASS] Model A2: 100/100 random finite perturbations (r<=0.25) restored, max err = 1.63e-13
+[PASS] Model B (Driven balanced-PT gain-sat EP2): cold start a(0)=0 err=5.73e-14
+[PASS] Model B: 100/100 random finite perturbations (r<=0.4) restored, max err = 1.08e-12
+[PASS] Model C (Class-A Auto Anti-PT + Asym Kerr, ZERO cold detuning): noise start err=5.61e-14
+[PASS] Model C (Class A): 100/100 random finite perturbations (r<=0.4) restored, max err = 1.43e-11
+[PASS] Model C (Class B, gam_tot=0.25): 100/100 random finite perturbations (r<=0.2) restored, max err = 5.90e-10
+[PASS] Model C (Ultra-slow Class B, gam_tot=0.05, ZERO cold detuning): noise start err=3.25e-09
+[PASS] Model D1 (3-mode Driven Pure-Kerr EP3): exact 3x3 Jordan block, cold start a(0)=0 err=1.11e-14
+[PASS] Model D1 (EP3): 100/100 random finite perturbations (r<=0.4) restored, max err = 4.82e-13
+[PASS] Model D2 (3-mode Auto Anti-PT + Kerr EP3): noise start err=1.63e-13
+[PASS] Model D2 (EP3): 100/100 random finite perturbations (r<=0.35) restored, max err = 1.81e-11
+[PASS] Counterexample 2 (PT pitchfork): algebraic decay |u(500)|=0.030165 matches u0/sqrt(1+2u0^2 t)=0.030151 (rel err=4.55e-04)
+[PASS] Counterexample 3 (Pure-sat Anti-PT SNIC): tiny +0.05 kick escapes to macroscopic 2*pi phase slip (max |u|=6.2665)
+[PASS] Counterexample 4 (Delayed Henry alpha, crit gam_e=2.0): gam_e=1.5 unstable (err=1.093), gam_e=3.0 stable (err=3.78e-13)
+
+==============================================================================
+ALL SYMBOLIC AND NUMERICAL VERIFICATION CHECKS PASSED (100%)
+==============================================================================
