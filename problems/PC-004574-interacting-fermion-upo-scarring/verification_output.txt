@@ -1,0 +1,92 @@
+==============================================================================
+PC-004574 VERIFICATION SUITE: UPO SCARRING OF THERMAL FERMION EIGENSTATES
+==============================================================================
+Model: 2-leg periodic interacting spinless fermion ladder at half-filling nu=1/2
+Parameters: t_par=1.0, t2=0.3, t_perp=1.2, Delta=0.4, U=1.0, V=-1.8
+
+--- PART 1: EXACT TDHF INVARIANT SPHERES ON Gr(N, 2R) ---
+  R=6: TI inv_err=0.00e+00, ds_err=5.09e-16 | Metallic(f1=0.67) inv_err=5.33e-15, ds_err=1.19e-15, ||P_off||_F=1.291, <n_A n_B>=0.1389
+  R=8: TI inv_err=0.00e+00, ds_err=5.09e-16 | Metallic(f1=0.75) inv_err=8.26e-15, ds_err=7.02e-16, ||P_off||_F=1.323, <n_A n_B>=0.1094
+
+--- PART 2: UPO SYMPLECTIC MONODROMY & LINEAR INSTABILITY ---
+  [Cross-check R=6] Q-block lam=0.581000 vs Full 72x72 lam=0.581000 (diff=5.55e-16, |det(M)-1|=3.91e-07, |mu_max*mu_min-1|=3.57e-09)
+  TI UPO R=6: T=1.9542, omega=3.2152, lam_UPO=0.5810, lam/omega=0.1807, min_Q lam=0.0383, max_Q lam=0.5810
+  TI UPO R=7: T=1.9542, omega=3.2152, lam_UPO=0.5810, lam/omega=0.1807, min_Q lam=0.2849, max_Q lam=0.5810
+  TI UPO R=8: T=1.9542, omega=3.2152, lam_UPO=0.5810, lam/omega=0.1807, min_Q lam=0.2013, max_Q lam=0.5810
+  TI UPO R=9: T=1.9542, omega=3.2152, lam_UPO=0.5810, lam/omega=0.1807, min_Q lam=0.0259, max_Q lam=0.5810
+  [Negative control U=V=0, R=6] T_free=2.5824, lam_UPO=-1.08e-10 (neutrally stable)
+
+--- PART 3: CHAOTIC TDHF NEIGHBORHOOD ON Gr(R, 2R) ---
+  R=6 (dim Gr= 72): lam_chaos=0.2656 > 0, |dE|=7.59e-08, ||P^2-P||=1.05e-06, ||P_off||_F: 0.0062 -> 1.348
+  R=7 (dim Gr= 98): lam_chaos=0.2092 > 0, |dE|=3.95e-08, ||P^2-P||=1.53e-06, ||P_off||_F: 0.0063 -> 1.620
+  R=8 (dim Gr=128): lam_chaos=0.1891 > 0, |dE|=1.21e-07, ||P^2-P||=9.99e-07, ||P_off||_F: 0.0070 -> 1.381
+  R=9 (dim Gr=162): lam_chaos=0.1936 > 0, |dE|=1.41e-07, ||P^2-P||=1.10e-06, ||P_off||_F: 0.0066 -> 1.628
+
+--- PART 4 & 5: SYMMETRY-RESOLVED ED, SCARRING, VOLUME-LAW EE & MICROCANONICAL ETH ---
+  [Negative control ED U=V=0, R=8] D_sec=850, <r>=0.2354 (integrable/Poisson-like << 0.53)
+
+  [R=6, M=12, N=6] Sector (K=pi, Pi=-1): D_tot=924, D_sec=92, <r>=0.3834, t=2.6s
+    UPO: E_HF=-3.715 (E_mid=-3.715), T=1.9409, omega=3.237, lam=0.5880 (lam/omega=0.182), ||P_sec|Phi>||^2=1.0000
+    Typ Slater control: mean ||P_sec|Phi>||^2=0.1005 (~1/2R=0.0833), real_param=0.046 (UPO=0.000)
+    IPR (D*sum c^2):  UPO=5.68 vs TypSlater=2.16 (2.63x) vs RungProd=3.83
+    LDOS-norm IPR:    UPO=5.42 vs TypSlater=2.04 (2.65x) vs RungProd=3.62
+    Memory Qbar_ret/Qbar_cross=5.88x | Revival F(t_pk1=0.82T)=0.3199 (5.2x F_inf, 2.3x RungProd, 7.4x TypSlater) | pk2(1.61T)=0.0585 (0.9x)
+    Tail P(x>5),P(x>8) in mid50: UPO=(0.0815, 0.0285) vs TypSlater=(0.0120, 0.0000) vs RungProd=(0.0377, 0.0101)
+    Orbit scar weight I_n (mid50): max=12.11 (Haar p90=1.91, p99=3.12), count>p99=6/46 (expected 0.5), excess chi99=+0.1204, M_scar99=5.5
+    Volume-law EE S_{L/2} (top 6 scarred, mean I_n=6.64): scarred=3.0904 vs bulk=3.2673 (local mc diff=-0.1469, rms=0.2539 vs bulk rms=0.1415)
+    Microcanonical ETH RMS dev (scarred vs bulk): <nA-nB>=(0.0237 vs 0.0364), <nA nB>=(0.0683 vs 0.0332; mean=0.1797), <cA^d cB>=(0.1420 vs 0.0948), <c_j^d c_{j+1}>=(0.1293 vs 0.1027)
+    Heller comb local peaks dE(mean I_n): -1.25(4.24), +2.25(2.59)
+
+  [R=7, M=14, N=7] Sector (K=0, Pi=-1): D_tot=3432, D_sec=266, <r>=0.5053, t=2.8s
+    UPO: E_HF=-4.308 (E_mid=-4.308), T=1.9393, omega=3.240, lam=0.5888 (lam/omega=0.182), ||P_sec|Phi>||^2=1.0000
+    Typ Slater control: mean ||P_sec|Phi>||^2=0.0774 (~1/2R=0.0714), real_param=0.014 (UPO=0.000)
+    IPR (D*sum c^2):  UPO=4.92 vs TypSlater=2.08 (2.36x) vs RungProd=4.25
+    LDOS-norm IPR:    UPO=4.77 vs TypSlater=2.05 (2.33x) vs RungProd=3.96
+    Memory Qbar_ret/Qbar_cross=4.94x | Revival F(t_pk1=0.84T)=0.2952 (16.0x F_inf, 5.6x RungProd, 24.2x TypSlater) | pk2(1.64T)=0.0994 (5.4x)
+    Tail P(x>5),P(x>8) in mid50: UPO=(0.0251, 0.0070) vs TypSlater=(0.0090, 0.0008) vs RungProd=(0.0118, 0.0020)
+    Orbit scar weight I_n (mid50): max=8.12 (Haar p90=1.88, p99=3.28), count>p99=7/133 (expected 1.3), excess chi99=+0.0426, M_scar99=5.7
+    Volume-law EE S_{L/2} (top 6 scarred, mean I_n=5.55): scarred=3.7645 vs bulk=3.8184 (local mc diff=-0.1023, rms=0.1592 vs bulk rms=0.0539)
+    Microcanonical ETH RMS dev (scarred vs bulk): <nA-nB>=(0.0104 vs 0.0223), <nA nB>=(0.0278 vs 0.0160; mean=0.2161), <cA^d cB>=(0.0751 vs 0.0644), <c_j^d c_{j+1}>=(0.1070 vs 0.0744)
+    Heller comb local peaks dE(mean I_n): -0.25(2.29), +3.25(2.99)
+
+  [R=8, M=16, N=8] Sector (K=pi, Pi=+1): D_tot=12870, D_sec=850, <r>=0.5315, t=5.1s
+    UPO: E_HF=-4.906 (E_mid=-4.906), T=1.9384, omega=3.241, lam=0.5893 (lam/omega=0.182), ||P_sec|Phi>||^2=1.0000
+    Typ Slater control: mean ||P_sec|Phi>||^2=0.0667 (~1/2R=0.0625), real_param=0.003 (UPO=0.000)
+    IPR (D*sum c^2):  UPO=6.02 vs TypSlater=2.04 (2.95x) vs RungProd=3.23
+    LDOS-norm IPR:    UPO=5.85 vs TypSlater=2.01 (2.92x) vs RungProd=3.22
+    Memory Qbar_ret/Qbar_cross=5.75x | Revival F(t_pk1=0.84T)=0.2446 (34.6x F_inf, 11.1x RungProd, 83.6x TypSlater) | pk2(1.70T)=0.0635 (9.0x)
+    Tail P(x>5),P(x>8) in mid50: UPO=(0.0288, 0.0178) vs TypSlater=(0.0068, 0.0006) vs RungProd=(0.0139, 0.0035)
+    Orbit scar weight I_n (mid50): max=18.26 (Haar p90=1.87, p99=3.29), count>p99=20/425 (expected 4.2), excess chi99=+0.0371, M_scar99=15.7
+    Volume-law EE S_{L/2} (top 21 scarred, mean I_n=7.82): scarred=4.7680 vs bulk=4.7989 (local mc diff=-0.0271, rms=0.0669 vs bulk rms=0.0380)
+    Microcanonical ETH RMS dev (scarred vs bulk): <nA-nB>=(0.0129 vs 0.0119), <nA nB>=(0.0148 vs 0.0080; mean=0.2277), <cA^d cB>=(0.0354 vs 0.0340), <c_j^d c_{j+1}>=(0.0304 vs 0.0433)
+    Heller comb local peaks dE(mean I_n): -3.25(2.19), +0.75(2.74)
+
+  [R=9, M=18, N=9] Sector (K=0, Pi=+1): D_tot=48620, D_sec=2774, <r>=0.5314, t=21.0s
+    UPO: E_HF=-5.533 (E_mid=-5.533), T=1.9390, omega=3.240, lam=0.5890 (lam/omega=0.182), ||P_sec|Phi>||^2=1.0000
+    Typ Slater control: mean ||P_sec|Phi>||^2=0.0576 (~1/2R=0.0556), real_param=0.002 (UPO=0.000)
+    IPR (D*sum c^2):  UPO=4.48 vs TypSlater=2.02 (2.22x) vs RungProd=2.58
+    LDOS-norm IPR:    UPO=4.38 vs TypSlater=2.00 (2.19x) vs RungProd=2.62
+    Memory Qbar_ret/Qbar_cross=4.40x | Revival F(t_pk1=0.84T)=0.2017 (124.9x F_inf, 25.3x RungProd, 168.5x TypSlater) | pk2(1.65T)=0.0323 (20.0x)
+    Tail P(x>5),P(x>8) in mid50: UPO=(0.0306, 0.0125) vs TypSlater=(0.0073, 0.0002) vs RungProd=(0.0098, 0.0012)
+    Orbit scar weight I_n (mid50): max=18.78 (Haar p90=1.91, p99=3.17), count>p99=85/1387 (expected 13.9), excess chi99=+0.0513, M_scar99=71.1
+    Volume-law EE S_{L/2} (top 69 scarred, mean I_n=6.52): scarred=5.2460 vs bulk=5.2543 (local mc diff=-0.0039, rms=0.0160 vs bulk rms=0.0124)
+    Microcanonical ETH RMS dev (scarred vs bulk): <nA-nB>=(0.0069 vs 0.0074), <nA nB>=(0.0050 vs 0.0038; mean=0.2367), <cA^d cB>=(0.0182 vs 0.0196), <c_j^d c_{j+1}>=(0.0217 vs 0.0194)
+    Heller comb local peaks dE(mean I_n): -2.25(2.06), +1.75(2.38)
+
+  [Volume-law EE scaling] dS/dR (R=6..9): scarred=0.7470/rung vs bulk=0.6941/rung (even-R exact half-cut R=6->8: scarred=0.8388/rung vs bulk=0.7658/rung; exact Page limit = ln(2)=0.6931/rung)
+
+--- PART 6: DELOCALIZED METALLIC FERMI-SEA UPO CONFIRMATION (R=8, M=16, N=8) ---
+  Sector (phase_T=+1, Pi=-1): D_sec=814, <r>=0.5383, E_HF=-4.826 (E_mid=-4.826)
+  Orbit properties: ||P_off||_F=1.323 > 0, <n_A n_B>_UPO=0.1094 > 0, T=1.8914, lam=0.3265 (lam/omega=0.0983, |det-1|=7.28e-06)
+  Scarring: IPR=7.45 (vs RMT 2.00), max(I50)=23.01 (Haar p99=4.20), chi99=+0.0563, revival pk1@0.85T=0.2579 (28.2x F_inf)
+  Thermal bulk coexistence (top 20 scarred vs 40 bulk): EE=4.7765±0.0969 vs 4.7732±0.0663, <n_A n_B>=0.2339 vs 0.2389
+
+==============================================================================
+SUMMARY TABLE (FIXED HALF-FILLING nu = 1/2, TI UPO FAMILY)
+  R   M   N   D_sec   <r>     IPR/Typ  Qbar_mem  chi_99   M_scar99  S_scar   S_bulk
+   6  12   6     92  0.3834    2.63x     5.88x  +0.1204      5.5    3.0904   3.2673
+   7  14   7    266  0.5053    2.36x     4.94x  +0.0426      5.7    3.7645   3.8184
+   8  16   8    850  0.5315    2.95x     5.75x  +0.0371     15.7    4.7680   4.7989
+   9  18   9   2774  0.5314    2.22x     4.40x  +0.0513     71.1    5.2460   5.2543
+==============================================================================
+ALL VERIFICATION ASSERTIONS PASSED in 52.74s.
