@@ -1,0 +1,3 @@
+K 50 variance 0.20837943 P(abs(log ratio)<.25) 0.28978062
+K 100 variance 0.07143090 P(abs(log ratio)<.25) 0.55539117
+K 500 variance 0.02655549 P(abs(log ratio)<.25) 0.74726750

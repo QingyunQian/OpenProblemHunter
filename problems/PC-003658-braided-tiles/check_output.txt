@@ -1,0 +1,7 @@
+dual maps have 81 distinct input and output pairs
+transport, exchange and neutral phases pass
+64 rounding 0.00383115 cut bound 0.01855469
+256 rounding 0.00094851 cut bound 0.00454712
+1024 rounding 0.00006018 cut bound 0.00113010
+4096 rounding 0.00001467 cut bound 0.00028211
+timelike product equals omega times sorted word on 729 basis vectors

@@ -1,0 +1,7 @@
+r 0.02 threshold 0.929273 exponent -0.084189 derivative 2.636241 saturation 1.152221
+r 0.10 threshold 0.743333 exponent 0.031400 derivative 0.917353 saturation 1.690583
+r 0.40 threshold 0.506667 exponent 0.173633 derivative 0.260265 saturation 2.947368
+r 1.00 threshold 0.433333 exponent 0.251249 derivative 0.051748 saturation 3.615385
+r 2.00 threshold 0.472727 exponent 0.252417 derivative -0.031454 saturation 3.230769
+r 4.00 threshold 0.638095 exponent 0.137716 derivative -0.073193 saturation 2.134328
+r 8.00 threshold 1.019512 exponent -0.200000 derivative -0.090909 saturation 0.961722
