@@ -1,0 +1,8 @@
+0 evolution percent 0.0 H bias percent 5.0
+0.2 evolution percent 0.8147 H bias percent 5.9369
+0.5 evolution percent 1.691 H bias percent 7.162
+1 evolution percent 2.773 H bias percent 8.4982
+2 evolution percent 4.1728 H bias percent 9.5546
+4 evolution percent 5.5577 H bias percent 9.9938
+6 evolution percent 6.2398 H bias percent 10.0766
+log H0 conditional standard error 0.0012638 anchored half 0.0017873
