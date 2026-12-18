@@ -1,0 +1,229 @@
+==============================================================================
+PC-004757 FULL SYMBOLIC & NUMERICAL VERIFICATION SUITE
+==============================================================================
+
+==============================================================================
+MODULE 1: SymPy Exact Symbolic Verification (Single-Mode PF & Two-hbar)
+==============================================================================
+  [PASS] Coulomb-gauge Hopfield characteristic polynomial exact
+  [PASS] Dipole-gauge Pauli-Fierz characteristic polynomial identical
+  [PASS] Exact trace identity: w_+^2 + w_-^2 = w0^2 + wc^2 + Om^2
+  [PASS] Exact determinant identity: w_+ * w_- = w0 * wc
+  [PASS] Exact sum identity: w_+ + w_- = sqrt((w0+wc)^2 + Om^2)
+  [PASS] Exact splitting identity: w_+ - w_- = sqrt((w0-wc)^2 + Om^2)
+  [PASS] Exact Matsubara identity: (xi^2+w_+^2)(xi^2+w_-^2)/[(xi^2+w0^2)(xi^2+wc^2)] = [eps(i*xi)*xi^2 + wc^2]/(xi^2 + wc^2)
+  [PASS] Exact T=0 single-mode chemical potential: d(Delta E_0)/dN_F = hbar*g^2 / sqrt((w0+wc)^2 + Om^2)
+  [PASS] Exact T=0 Matsubara integral reproduces hbar*g^2/(w_+ + w_-)
+  [PASS] Exact concavity of u(x) = ln(1 - e^{-e^x}): u''(x) < 0 => Delta F_th^1m(T) < 0 strictly
+  [PASS] Exact convexity of v(x) = ln(2 sinh(e^x/2)): v''(x) = y(sinh y - y)/(4 sinh^2(y/2)) > 0 => Delta F_Q^1m(T) > 0
+  [PASS] Exact Wigner-Kirkwood high-T harmonic expansion: b*Om^2/24 - b^3*Om^2*(Om^2+2w0^2+2wc^2)/2880
+  [PASS] Exact weak-coupling thermal reduction function Phi_1(x_T) = coth(x_T/2) - x_T/[2 sinh^2(x_T/2)]
+  [PASS] Exact small-xT expansion: Phi_1(x_T) = x_T/3 - x_T^3/90 + O(x_T^5)
+  [PASS] Two-hbar Coulomb-gauge symplectic polynomial exact
+  [PASS] Two-hbar Dipole-gauge symplectic polynomial exact
+  [PASS] Physical QED (hL = hM = hbar): exact gauge invariance restored
+  [PASS] Minimal-coupling classical-EM limit (hL -> 0, hM = hbar fixed): Delta E_0^Coul -> 0 identically
+  [PASS] Naive dipole-gauge hL -> 0 leaves spurious DSE artifact (hbar/2)[sqrt(w0^2+Om^2)-w0] > 0
+
+==============================================================================
+MODULE 2: Sun & Ribeiro (2024) S_N2 Single-Mode Benchmark & Crossovers
+==============================================================================
+  [PASS] Single-mode Matsubara vs normal-mode exact at T=50 K (rel err=2.75e-13)
+  [PASS] Single-mode Matsubara vs normal-mode exact at T=150 K (rel err=1.12e-14)
+  [PASS] Single-mode Matsubara vs normal-mode exact at T=300 K (rel err=1.76e-15)
+  [PASS] Single-mode Matsubara vs normal-mode exact at T=1000 K (rel err=3.16e-15)
+
+  Exact weak-coupling single-mode resonant crossover (M1): x_T* = 1.6323065927
+  [PASS] Exact single-mode crossover constant x_T* = 1.6323065927 (residual=2.1e-15)
+
+  Single-mode crossover x_T*(eta) at resonance (wc = w0):
+   eta=Om/w0 |   xT*_M1(mu) |    xT*_M1(F)
+      0.0001 |   1.63230659 |   1.63230671
+      0.0500 |   1.63188296 |   1.63209476
+      0.1000 |   1.63061405 |   1.63146000
+      0.2000 |   1.62556814 |   1.62893229
+      0.5000 |   1.59152226 |   1.61172598
+      1.0000 |   1.48547553 |   1.55633770
+
+  Sun & Ribeiro (2024) S_N2 benchmark modes at T = 300 K (g = 10 cm^-1, N_F = 50 -> Om = 141.4 cm^-1):
+  Mode                  | nu(cm-1) |     xT |  dmu0(kJ/m) | dmuth(kJ/m) |  dmuQ(kJ/m) | |Q|/|th| |     F_Pol
+  CBr Str (R, C2H5Br)   |    583.0 |  2.796 |  1.0185e-03 | -2.6015e-04 |  7.5834e-04 |    2.915 |  1.000304
+  [PASS] Single-mode S_N2 CBr Str (R, C2H5Br): ZPF > 0, thermal < 0, |delta_vac^M1| > |thermal| at 300 K
+  CCl Str (P, C2H5Cl)   |    677.0 |  3.247 |  8.7872e-04 | -1.6835e-04 |  7.1037e-04 |    4.220 |  0.999715
+  [PASS] Single-mode S_N2 CCl Str (P, C2H5Cl): ZPF > 0, thermal < 0, |delta_vac^M1| > |thermal| at 300 K
+  CC Str  (R, C2H5Br)   |    964.0 |  4.623 |  6.1881e-04 | -4.5056e-05 |  5.7375e-04 |   12.734 |  1.000230
+  [PASS] Single-mode S_N2 CC Str  (R, C2H5Br): ZPF > 0, thermal < 0, |delta_vac^M1| > |thermal| at 300 K
+  CC Str  (P, C2H5Cl)   |    974.0 |  4.671 |  6.1249e-04 | -4.3030e-05 |  5.6946e-04 |   13.234 |  0.999772
+  [PASS] Single-mode S_N2 CC Str  (P, C2H5Cl): ZPF > 0, thermal < 0, |delta_vac^M1| > |thermal| at 300 K
+  [PASS] Single-mode T=0 shift is strictly monotonic in wc (no resonance peak at wc = w0)
+
+  Simultaneous 4-mode S_N2 single-mode benchmark (g=10 cm^-1, N_R=N_P=50, T=300 K):
+    ddF_rxn(T=0)  = -7.893146e-05 kJ/mol  (favors products because w_CBr < w_CCl)
+    ddF_rxn(th)   = +5.197958e-05 kJ/mol  (opposes ZPF shift)
+    ddF_rxn(300K) = -2.695188e-05 kJ/mol  (|Q|/|th| = 0.519)
+  [PASS] Simultaneous 4-mode S_N2 shifts toward products with opposing thermal correction
+
+==============================================================================
+MODULE 3: Anharmonic & Double-Well Exact Diagonalization Verification
+==============================================================================
+  [PASS] Anharmonic QED Dipole vs Coulomb gauge invariance (10 levels max diff=1.00e-13)
+
+  3A. Anharmonic quartic oscillator (w0=wc=1, lam4=0.08, Om=0.25):
+    beta |   dF_Q(dip) |  dF_Q(coul) |       dF_th |  M1(Coul-cl) | Naive(Dip-cl)
+   10.00 |   0.0071460 |   0.0071460 |  -0.0000031 |   -2.220e-17 |     0.0109189
+  [PASS] Anharmonic free-energy gauge invariance at beta=10.0 (diff=0.00e+00)
+  [PASS] Anharmonic matched classical EM (M1) vanishes identically at beta=10.0
+  [PASS] Anharmonic sign hierarchy (0 < dF_Q < dF_0, dF_th < 0, naive dipole artifact > dF_Q) at beta=10.0
+    5.00 |   0.0068628 |   0.0068628 |  -0.0002864 |   -2.220e-16 |     0.0087759
+  [PASS] Anharmonic free-energy gauge invariance at beta=5.0 (diff=6.66e-16)
+  [PASS] Anharmonic matched classical EM (M1) vanishes identically at beta=5.0
+  [PASS] Anharmonic sign hierarchy (0 < dF_Q < dF_0, dF_th < 0, naive dipole artifact > dF_Q) at beta=5.0
+    3.00 |   0.0057764 |   0.0057764 |  -0.0013728 |   -6.661e-16 |     0.0065167
+  [PASS] Anharmonic free-energy gauge invariance at beta=3.0 (diff=4.44e-15)
+  [PASS] Anharmonic matched classical EM (M1) vanishes identically at beta=3.0
+  [PASS] Anharmonic sign hierarchy (0 < dF_Q < dF_0, dF_th < 0, naive dipole artifact > dF_Q) at beta=3.0
+    1.50 |   0.0035672 |   0.0035672 |  -0.0035820 |   -1.258e-14 |     0.0036954
+  [PASS] Anharmonic free-energy gauge invariance at beta=1.5 (diff=4.34e-11)
+  [PASS] Anharmonic matched classical EM (M1) vanishes identically at beta=1.5
+  [PASS] Anharmonic sign hierarchy (0 < dF_Q < dF_0, dF_th < 0, naive dipole artifact > dF_Q) at beta=1.5
+
+  3B. Multi-molecule anharmonic N-scaling at fixed collective Om = 0.20 (beta = 3.0):
+     N |  dF_tot(T=0) |  dF_tot/N(T=0) |  dF_tot(b=3) |  dF_tot/N(b=3)
+     1 |   0.00458054 |     0.00458054 |   0.00369829 |     0.00369829
+     2 |   0.00458024 |     0.00229012 |   0.00369824 |     0.00184912
+     3 |   0.00458014 |     0.00152671 |   0.00369823 |     0.00123274
+  [PASS] Anharmonic N-scaling: per-molecule shift scales as 1/N (ratio N=1 to N=3 = 3.0003 ~ 3)
+
+  3C. Asymmetric double-well isomerization R <=> P (w_R=2.052, w_P=1.789, g=0.15):
+    beta |    dF_rxn^0 |    ddF_rxn^Q |   ddF_rxn^M1 | ddF_rxn^DipCl
+    8.00 |   +0.294825 | +9.455425e-04 |   -3.886e-14 | +4.043132e-03
+  [PASS] Double-well matched classical EM (M1) vanishes identically at beta=8.0
+    4.00 |   +0.425619 | +9.016761e-04 |   -6.617e-14 | +1.727637e-03
+  [PASS] Double-well matched classical EM (M1) vanishes identically at beta=4.0
+    2.00 |   +0.479611 | +6.303091e-04 |   -6.106e-14 | +7.869849e-04
+  [PASS] Double-well matched classical EM (M1) vanishes identically at beta=2.0
+    1.00 |   +0.501653 | +3.873053e-04 |   -5.884e-15 | +4.132497e-04
+  [PASS] Double-well matched classical EM (M1) vanishes identically at beta=1.0
+  [PASS] Double-well quantized-field reaction shift is largest at low T and thermally suppressed at high T
+
+==============================================================================
+MODULE 4: Exact Casimir-Polder Spatial Integral vs Lifshitz Derivative
+==============================================================================
+  [PASS] Exact Green-tensor spatial integral: int_0^L G_cav - 2 int_0^inf G_wall = -rp(1-rp^2)e^{-2qL}/(1-rp^2 e^{-2qL})
+  [PASS] Exact j=0 metallic mirror (rp=1) bulk cancellation identity = 0
+  [PASS] Exact equivalence: non-retarded Lifshitz derivative = -(cavity-excess Casimir-Polder spatial integral)
+  [PASS] Exact retarded PEC kernel: K_PEC(L; i*xi) = (xi^2 / (2*pi*c^2)) * [-ln(1 - exp(-2*sqrt(e3)*xi*L/c))]
+
+==============================================================================
+MODULE 5: 3D Multimode Fabry-Perot Lifshitz-Matsubara Verification
+==============================================================================
+  [PASS] Analytic K_FP matches finite-difference dF_CL/de3 for PEC           (rel err=6.60e-10)
+  [PASS] Analytic K_FP matches finite-difference dF_CL/de3 for Drude_Au      (rel err=3.91e-10)
+  [PASS] Analytic K_FP matches finite-difference dF_CL/de3 for Drude_IR      (rel err=3.92e-10)
+  [PASS] Analytic K_FP matches finite-difference dF_CL/de3 for Dielectric_Si (rel err=8.47e-11)
+  [PASS] Exact Abel-Plana thermal formula matches Matsubara-minus-T0 (rel err=7.10e-13)
+  [PASS] Non-retarded dielectric thermal law dQ/d0 = coth(xT/2) (1.13004 vs 1.13004)
+  [PASS] Non-retarded dielectric classical j=0 fraction = 2/xT (0.71527 vs 0.71530)
+  [PASS] Local midplane PEC non-retarded CP matches exact -(7 zeta(3)/(16 pi L^3)) hbar w0 alpha0/eps0 (-1.9388e-02 vs -1.9392e-02 kJ/mol)
+
+  5.5 Full S_N2 Reaction (C2H5Br + Cl- <=> C2H5Cl + Br-) in 3D Drude-Au Fabry-Perot Cavity:
+      n_R = n_P = 0.5 M, Om_each = 58.3 cm^-1 (eta_CBr = 0.10), L_res(C-Br) = 8.576 um
+     L (um) |  ddF_0(kJ/m) | ddF_th(300K) |  ddF_Q(300K) |  Q/0(300K) |   ddF_Q(77K) |   Q/0(77K)
+     0.0010 |  -2.3358e-07 |  +7.4245e-08 |  -1.5934e-07 | 6.8214e-01 |  -2.3087e-07 | 9.8839e-01
+  [PASS] Drude-Au classical j=0 shift identically zero at L=0.001 um
+     0.0020 |  -3.2031e-08 |  +1.0407e-08 |  -2.1624e-08 | 6.7510e-01 |  -3.1665e-08 | 9.8858e-01
+  [PASS] Drude-Au classical j=0 shift identically zero at L=0.002 um
+     0.0100 |  -4.8617e-10 |  +1.7189e-10 |  -3.1428e-10 | 6.4644e-01 |  -4.8126e-10 | 9.8990e-01
+  [PASS] Drude-Au classical j=0 shift identically zero at L=0.01 um
+     0.1000 |  -4.8691e-12 |  +2.0256e-12 |  -2.8436e-12 | 5.8400e-01 |  -4.8295e-12 | 9.9185e-01
+  [PASS] Drude-Au classical j=0 shift identically zero at L=0.1 um
+     0.5000 |  -2.7004e-13 |  +1.5346e-13 |  -1.1658e-13 | 4.3170e-01 |  -2.6640e-13 | 9.8652e-01
+  [PASS] Drude-Au classical j=0 shift identically zero at L=0.5 um
+     1.0000 |  -6.5188e-14 |  +4.5880e-14 |  -1.9308e-14 | 2.9619e-01 |  -6.3644e-14 | 9.7632e-01
+  [PASS] Drude-Au classical j=0 shift identically zero at L=1.0 um
+     2.0000 |  -1.2609e-14 |  +1.1019e-14 |  -1.5900e-15 | 1.2610e-01 |  -1.1943e-14 | 9.4722e-01
+  [PASS] Drude-Au classical j=0 shift identically zero at L=2.0 um
+     5.0000 |  -9.0725e-16 |  +9.0295e-16 |  -4.2979e-18 | 4.7373e-03 |  -7.1504e-16 | 7.8814e-01
+  [PASS] Drude-Au classical j=0 shift identically zero at L=5.0 um
+     8.5760 |  -1.4802e-16 |  +1.4801e-16 |  -6.8059e-21 | 4.5980e-05 |  -7.5557e-17 | 5.1046e-01
+  [PASS] Drude-Au classical j=0 shift identically zero at L=8.576 um
+    12.8640 |  -3.4030e-17 |  +3.4030e-17 |  -3.8127e-24 | 1.1204e-07 |  -7.7299e-18 | 2.2715e-01
+  [PASS] Drude-Au classical j=0 shift identically zero at L=12.864 um
+  [PASS] 3D Fabry-Perot S_N2 reaction shift is strictly monotonic across L_res=8.576 um (no resonance peak!)
+  [PASS] At resonant L_res=8.576 um and 300 K, >99.9% of ZPF shift is cancelled by thermal correction!
+
+  5.6 Collective Density-Screening Audit at fixed L = 1.0 um, T = 0 K (C-Br mode, fixed alpha0/eps0):
+    eta = 0.01 (eps(0) =  1.00): dmu_0 = 5.966478e-13 kJ/mol
+  [PASS] Collective dielectric screening suppresses dmu_0 as eta increases to 0.01
+    eta = 0.10 (eps(0) =  1.01): dmu_0 = 5.954675e-13 kJ/mol
+  [PASS] Collective dielectric screening suppresses dmu_0 as eta increases to 0.1
+    eta = 0.30 (eps(0) =  1.09): dmu_0 = 5.861473e-13 kJ/mol
+  [PASS] Collective dielectric screening suppresses dmu_0 as eta increases to 0.3
+    eta = 0.60 (eps(0) =  1.36): dmu_0 = 5.572122e-13 kJ/mol
+  [PASS] Collective dielectric screening suppresses dmu_0 as eta increases to 0.6
+    eta = 1.00 (eps(0) =  2.00): dmu_0 = 5.002787e-13 kJ/mol
+  [PASS] Collective dielectric screening suppresses dmu_0 as eta increases to 1.0
+
+==============================================================================
+MODULE 6: Exact Quantitative Regime Boundaries (Thermal & Uncertainty)
+==============================================================================
+  Universal retarded PEC crossover: tau_L* = L*/lambda_T = 2.2277191502
+  At fundamental resonance L_res = pi*c/(w0*sqrt(eps_bg)):
+    x_T*(FP retarded) = 2*pi^2 / tau_L* = 8.86072591  (vs single-mode 1.63230659 -> 5.43x stricter!)
+  [PASS] Universal retarded PEC crossover tau_L* = 2.22771915
+
+  Thermal wavelength lambda_T(300 K) = 1.2148 um
+
+  Exact Multimode M1 Thermal Crossovers (|delta_vac^M1| > |delta_th|):
+  Benchmark                            | Mirror        | L_res(um) | L*(300K)um | T*(L_res)K | xT*(L_res)
+  S_N2 C-Br (583 cm^-1, eps_bg=1)      | Drude_Au      |     8.576 |     1.3841 |      83.82 |     10.007
+  [PASS] S_N2 C-Br (583 cm^-1, eps_bg=1) (Drude_Au): L_res > L*(300K) requires T < T*=83.8 K for ZPF dominance
+  S_N2 C-Br (583 cm^-1, eps_bg=1)      | PEC           |     8.576 |     1.4329 |      84.27 |      9.953
+  [PASS] S_N2 C-Br (583 cm^-1, eps_bg=1) (PEC): L_res > L*(300K) requires T < T*=84.3 K for ZPF dominance
+  S_N2 C-Br (583 cm^-1, eps_bg=1)      | Drude_IR      |     8.576 |     0.9058 |      78.91 |     10.630
+  [PASS] S_N2 C-Br (583 cm^-1, eps_bg=1) (Drude_IR): L_res > L*(300K) requires T < T*=78.9 K for ZPF dominance
+  S_N2 C-Br (583 cm^-1, eps_bg=1)      | Dielectric_Si |     8.576 |     2.9772 |     155.23 |      5.404
+  [PASS] S_N2 C-Br (583 cm^-1, eps_bg=1) (Dielectric_Si): exact M1 crossover computed (L*=2.977 um, T*=155.2 K)
+  S_N2 C-C  (964 cm^-1, eps_bg=1)      | Drude_Au      |     5.187 |     1.8284 |     138.21 |     10.035
+  [PASS] S_N2 C-C  (964 cm^-1, eps_bg=1) (Drude_Au): L_res > L*(300K) requires T < T*=138.2 K for ZPF dominance
+  S_N2 C-C  (964 cm^-1, eps_bg=1)      | PEC           |     5.187 |     1.8764 |     139.35 |      9.953
+  [PASS] S_N2 C-C  (964 cm^-1, eps_bg=1) (PEC): L_res > L*(300K) requires T < T*=139.3 K for ZPF dominance
+  S_N2 C-C  (964 cm^-1, eps_bg=1)      | Drude_IR      |     5.187 |     1.3292 |     125.89 |     11.017
+  [PASS] S_N2 C-C  (964 cm^-1, eps_bg=1) (Drude_IR): L_res > L*(300K) requires T < T*=125.9 K for ZPF dominance
+  S_N2 C-C  (964 cm^-1, eps_bg=1)      | Dielectric_Si |     5.187 |     4.2256 |     256.67 |      5.404
+  [PASS] S_N2 C-C  (964 cm^-1, eps_bg=1) (Dielectric_Si): exact M1 crossover computed (L*=4.226 um, T*=256.7 K)
+  Condensed C=O (1700 cm^-1, eps_bg=2) | Drude_Au      |     2.080 |     1.5813 |     240.99 |     10.150
+  [PASS] Condensed C=O (1700 cm^-1, eps_bg=2) (Drude_Au): L_res > L*(300K) requires T < T*=241.0 K for ZPF dominance
+  Condensed C=O (1700 cm^-1, eps_bg=2) | PEC           |     2.080 |     1.6288 |     245.67 |      9.956
+  [PASS] Condensed C=O (1700 cm^-1, eps_bg=2) (PEC): L_res > L*(300K) requires T < T*=245.7 K for ZPF dominance
+  Condensed C=O (1700 cm^-1, eps_bg=2) | Drude_IR      |     2.080 |     1.0712 |     196.39 |     12.454
+  [PASS] Condensed C=O (1700 cm^-1, eps_bg=2) (Drude_IR): L_res > L*(300K) requires T < T*=196.4 K for ZPF dominance
+  Condensed C=O (1700 cm^-1, eps_bg=2) | Dielectric_Si |     2.080 |     2.0439 |     295.74 |      8.271
+  [PASS] Condensed C=O (1700 cm^-1, eps_bg=2) (Dielectric_Si): exact M1 crossover computed (L*=2.044 um, T*=295.7 K)
+
+  Exact Regime Thresholds to Exceed BOTH Thermal Correction AND Reaction Uncertainty sigma_rxn:
+  (S_N2 C-Br a0/eps0 = 33.21 A^3, net |Delta_r alpha(0)|/eps0 = 8.58 A^3;
+   strong IR C=O benchmark: |Delta_r alpha(0)|/eps0 = 30.0 A^3)
+
+  Single-Mode / Localized Nanocavity Thresholds (T = 300 K, resonant wc = w_v):
+  Reaction / Mode            | sigma(kJ/m) | g1_min(cm-1) |   g1/w_v | V_eff_max(nm3) | (M/N)_min(eta=.2)
+  S_N2 C-Br only (583 cm-1)  |         0.1 |      114.552 |   0.1965 |     2.1506e-01 |        3.8607e+00
+  S_N2 C-Br only (583 cm-1)  |        0.01 |       36.224 |   0.0621 |     2.1506e+00 |        3.8607e-01
+  S_N2 C-Br only (583 cm-1)  |      0.0001 |        3.622 |   0.0062 |     2.1506e+02 |        3.8607e-03
+  S_N2 net (CBr vs CCl)      |         0.1 |      633.178 |   1.0861 |     7.0389e-03 |        1.1795e+02
+  S_N2 net (CBr vs CCl)      |        0.01 |      200.229 |   0.3434 |     7.0389e-02 |        1.1795e+01
+  S_N2 net (CBr vs CCl)      |      0.0001 |       20.023 |   0.0343 |     7.0389e+00 |        1.1795e-01
+  Strong IR C=O (1700 cm-1)  |         0.1 |      168.936 |   0.0994 |     7.5948e-01 |        9.8752e-01
+  Strong IR C=O (1700 cm-1)  |        0.01 |       53.422 |   0.0314 |     7.5948e+00 |        9.8752e-02
+  Strong IR C=O (1700 cm-1)  |      0.0001 |        5.342 |   0.0031 |     7.5948e+02 |        9.8752e-04
+
+  3D Planar Cavity Gap Threshold L_max (nm) at T = 300 K (Strong IR mode 1700 cm^-1, da0 = 30 A^3):
+  Model                          |  L=1 nm (kJ/m) |  L=2 nm (kJ/m) |  L_max(1e-2) |  L_max(1e-4)
+  Bulk Lifshitz (Drude Au)       |     2.2056e-04 |     2.7963e-05 |     < 0.3 nm |     1.303 nm
+  Bulk Lifshitz (Drude IR)       |     1.5748e-03 |     1.9624e-04 |     0.540 nm |     2.503 nm
+  Local Midplane CP (Drude Au)   |     7.3597e-02 |     9.1980e-03 |     1.945 nm |     9.021 nm
+  [PASS] All quantitative regime boundaries computed without warnings
+
+==============================================================================
+ALL 92 INDEPENDENT VERIFICATION CHECKS PASSED (elapsed 76.37 s)
+==============================================================================
