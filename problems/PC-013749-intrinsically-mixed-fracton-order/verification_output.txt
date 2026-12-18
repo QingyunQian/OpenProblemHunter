@@ -1,0 +1,71 @@
+PC-013749 Exact Verification Suite: Intrinsically Mixed Fracton Order
+==============================================================================
+SUITE 1: Dual-Framing Fermionic Gauge Algebra & Finite-Depth Local Channel
+==============================================================================
+  [PASS] Twisted Haah: M+M^dag=f f^dag, r_inf=1, channel depth <= 54 (stride 3)
+         B_tilde weights: 38 X, 6 Y, 2 Z (total 46); |L1|=17, |L2|=7
+  [PASS] Fermionic X-Cube: M+M^dag=f f^dag, r_inf=1, channel depth <= 81 (stride 3)
+         B_tilde^x,y,z weights: (12, 20, 12), 0 Y-factors, B^x B^y B^z = +I
+  [PASS] All exact local commutations [L,L~]=0, [A,B~]=0, [B~,B~]=0, [L~,B~]=0, [L,B~]=0 verified.
+
+==============================================================================
+SUITE 2: Periodic 3-Torus T^3 Stabilizer, Logical & Strong-Detector Audit
+==============================================================================
+  [PASS] Twisted Haah T^3 (2x2x2): N=  16, r_A=  5, r_B=  5, k_pure= 6, k_cl= 6, k_q=0, -I_absent=True
+  [PASS] Twisted Haah T^3 (3x3x3): N=  54, r_A= 26, r_B= 26, k_pure= 2, k_cl= 2, k_q=0, -I_absent=True
+  [PASS] Twisted Haah T^3 (4x4x4): N= 128, r_A= 57, r_B= 57, k_pure=14, k_cl=14, k_q=0, -I_absent=True
+  [PASS] Twisted Haah T^3 (5x5x5): N= 250, r_A=124, r_B=124, k_pure= 2, k_cl= 2, k_q=0, -I_absent=True
+  [PASS] Twisted Haah T^3 (6x6x6): N= 432, r_A=213, r_B=213, k_pure= 6, k_cl= 6, k_q=0, -I_absent=True
+  [PASS] Twisted Haah T^3 (7x7x7): N= 686, r_A=342, r_B=342, k_pure= 2, k_cl= 2, k_q=0, -I_absent=True
+  [PASS] Twisted Haah T^3 (8x8x8): N=1024, r_A=497, r_B=497, k_pure=30, k_cl=30, k_q=0, -I_absent=True
+  [PASS] Fermionic X-Cube T^3 (3, 3, 3): N= 81, r_A= 20, r_B= 46, k_pure=15, k_cl=15, k_q=0, -I_absent=True
+  [PASS] Fermionic X-Cube T^3 (4, 3, 3): N=108, r_A= 28, r_B= 63, k_pure=17, k_cl=17, k_q=0, -I_absent=True
+  [PASS] Fermionic X-Cube T^3 (4, 4, 4): N=192, r_A= 54, r_B=117, k_pure=21, k_cl=21, k_q=0, -I_absent=True
+  [PASS] Fermionic X-Cube T^3 (5, 4, 3): N=180, r_A= 50, r_B=109, k_pure=21, k_cl=21, k_q=0, -I_absent=True
+  [PASS] Fermionic X-Cube T^3 (5, 5, 5): N=375, r_A=112, r_B=236, k_pure=27, k_cl=27, k_q=0, -I_absent=True
+
+==============================================================================
+SUITE 3: Fractal & Foliated Windmill Self-Statistics + Planon T-Junctions
+==============================================================================
+  [PASS] Twisted Haah yz-plane fractal windmill (l=2,4): M_i^2=+I, {M_i,M_j}=0, U_theta = -1
+  [PASS] Twisted Haah zx-plane fractal windmill (l=2,4): M_i^2=+I, {M_i,M_j}=0, U_theta = -1
+  [PASS] Twisted Haah xy-plane fractal windmill (l=2,4): M_i^2=+I, {M_i,M_j}=0, U_theta = -1
+  [PASS] Fermionic X-Cube windmill [xyz]  : theta_f = -1
+  [PASS] Fermionic X-Cube windmill [x-y-z]: theta_f = -1
+  [PASS] Fermionic X-Cube windmill [-xy-z]: theta_f = -1
+  [PASS] Fermionic X-Cube windmill [-x-yz]: theta_f = -1
+  [PASS] Fermionic X-Cube x-dipole planon T-junction: theta = +1 (bosonic)
+  [PASS] Fermionic X-Cube y-dipole planon T-junction: theta = +1 (bosonic)
+  [PASS] Fermionic X-Cube z-dipole planon T-junction: theta = +1 (bosonic)
+
+==============================================================================
+SUITE 4: Exact Full-Pauli Origin-Cleaning & Windmill Breakability Obstruction
+==============================================================================
+  [PASS] Twisted Haah N32: |S_ij|=46 B_tilde factors, full-Pauli min L_inf dist = 3
+  [PASS] Twisted Haah N13: |S_ij|=64 B_tilde factors, full-Pauli min L_inf dist = 3
+  [PASS] Twisted Haah N21: |S_ij|=64 B_tilde factors, full-Pauli min L_inf dist = 3
+  [PASS] Twisted Haah exact identity: N_32 N_13 N_21 = - S_32 S_13 S_21
+  [PASS] Fermionic X-Cube Nx32: |S_ij|=99 B_tilde factors, full-Pauli min L_inf dist = 2
+  [PASS] Fermionic X-Cube Nx13: |S_ij|=126 B_tilde factors, full-Pauli min L_inf dist = 2
+  [PASS] Fermionic X-Cube Nx21: |S_ij|=81 B_tilde factors, full-Pauli min L_inf dist = 2
+  [PASS] Fermionic X-Cube exact identity: N_32 N_13 N_21 = - S_32 S_13 S_21
+  [PASS] Breakable 6-step finite-light-cone windmill check (7-qubit entangled FDLUC): <psi|M3 M2 M1 M3 M2 M1|psi> = +1.000000000000 (contradicts -1)
+
+==============================================================================
+SUITE 5: Algebraic Proof Verification of Haah's No-Strings & 2D-Slab Exactness
+==============================================================================
+  [PASS] R/I is an integral domain (bar(f_2) irreducible over F_2[x,y]).
+  [PASS] Exact F_4[t] homomorphism phi(x)=t, phi(y)=w^2(t+w^2), phi(z)=w(t+w) satisfies
+         f_1(phi)=0 and f_2(phi)=0 identically, with distinct roots {0, w^2, w} in F_4
+         => x^{t_x} y^{t_y} z^{t_z} = 1 in R/I iff t_x=t_y=t_z=0 (Haah No-Strings Theorem).
+  [PASS] 2D-slab local exactness verified: all 222 slab ker(partial_A) vectors match im(partial_B) on interior [-1..1]^2 x {0} (0 nontrivial 2D membrane operators).
+
+==============================================================================
+SUITE 6: Exact Verification of the Local Twirling / Commutant Lemma (Theorem A)
+==============================================================================
+  [PASS] Twisted Haah Local Twirling Lemma on U=[-2..2]^3 (N_U=250): all 446 commutant basis Paulis match prod(L_sigma) identically on U^oo!
+  [PASS] Fermionic X-Cube Local Twirling Lemma on U=[-2..2]^3 (N_U=375): all 669 commutant basis Paulis match prod(L_sigma) identically on U^oo!
+
+==============================================================================
+ALL 6 VERIFICATION SUITES PASSED EXACTLY (elapsed: 1.12s)
+==============================================================================
