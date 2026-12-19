@@ -21,3 +21,9 @@
 4. **Independent Clean Replay (`verify_all.py`) & Integrity Audit**:
    - Independently replayed all 5 verification checks on Linux multi-core CPU under `python -I -W error` with single-threaded BLAS per worker (`OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1`); all 5 checks passed with 0 errors and 0 warnings (`verification_output.txt`).
    - Verified zero leaks across all tracked files including the redacted trajectory and regenerated & verified `SHA256SUMS`.
+
+## Revision 2 (Address Review — Full `N_sfv` Audit, `gamma=0.05` Drift Decomposition & Scope Narrowing)
+- Instrumented `verify_all.py` (preserving all simulation seeds identically; adding optional `PC_WORKERS` env var) to report `N_sfv` (mean, max, run 0), median minimum corner density, counts with `min_d > 0.20 nbar`, `n_min/nbar`, contrast `C`, and `zeta_HLM` for every sampling criterion (`lin`, `nlA28`, `nl75`), including per-`tau_Q` tables for `nl75`.
+- Re-ran all 5 suites under `python3 -W error -B verify_all.py` (64 workers): `EXIT_CODE=0`, 0 warnings, 0 failures in `33.6 s`; archived verbatim stdout in `verification_output.txt`.
+- Corrected `N_sfv` claims across `proof.md`, `README.md`, and the issue body (confirming run 0 counts `130` for `gamma=0` and `62` for `gamma=0.05` at `nl75`, `tau_Q=55`, identifying them as low-density inter-stripe trough phase slips with `med_min_d = 0.067 / 0.038 nbar`, `max(d>0.2n) = 1 / 0`).
+- Explained the `gamma=0.05` exponents (`-0.6243` at `A=0.28`, `-0.5860` at `nl75`) and `n_dis*l_par*l_perp` drift (`0.1651 -> 0.1928`) quantitatively via `zeta_n = -(zeta_lpar + zeta_lperp) + zeta_HLM`, qualified as numerical evidence rather than proof, removed overclaiming language (`full solution`, `exact`, `proving that realistic finite-temperature dipolar gases obey z=1`), scoped strictly to the homogeneous periodic mean-field c-field eGPE / SP-eGPE model, and relabeled the issue `### Claim` to `partial result`.

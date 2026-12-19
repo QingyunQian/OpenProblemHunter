@@ -760,6 +760,10 @@ def _extract_c4_snapshot(psi: np.ndarray, t: float, g: dict) -> dict:
     Nx, Ny = g["Nx"], g["Ny"]
     dens = psi.real**2 + psi.imag**2
     nbar = float(np.mean(dens))
+    n_min_rel = float(np.min(dens) / max(nbar, 1e-30))
+    n_max = float(np.max(dens))
+    n_min = float(np.min(dens))
+    C_global = float((n_max - n_min) / max(n_max + n_min, 1e-30))
     dn_k = sfft.fft2(dens - nbar, workers=1)
     Phi_k = np.where(g["rot_mask"], dn_k, 0.0)
     P = np.abs(Phi_k) ** 2
@@ -770,7 +774,32 @@ def _extract_c4_snapshot(psi: np.ndarray, t: float, g: dict) -> dict:
     A2 = Phi.real**2 + Phi.imag**2
     kurt = float(np.mean(A2**2) / max(np.mean(A2) ** 2, 1e-30))
     ndis, chg = count_plaquette_vortices(Phi)
-    sfv, _ = count_plaquette_vortices(psi)
+
+    # Full plaquette winding audit of arg(psi), recording corner density distribution
+    ang = np.angle(psi)
+    def _wrap(d):
+        return (d + np.pi) % (2.0 * np.pi) - np.pi
+    d1 = _wrap(np.roll(ang, -1, axis=0) - ang)
+    d2 = _wrap(np.roll(np.roll(ang, -1, axis=0), -1, axis=1) - np.roll(ang, -1, axis=0))
+    d3 = _wrap(np.roll(ang, -1, axis=1) - np.roll(np.roll(ang, -1, axis=0), -1, axis=1))
+    d4 = _wrap(ang - np.roll(ang, -1, axis=1))
+    w_psi = np.rint((d1 + d2 + d3 + d4) / (2.0 * np.pi)).astype(int)
+    w_mask = w_psi != 0
+    sfv = int(np.sum(w_mask))
+    if sfv > 0:
+        p_min_d = np.minimum.reduce([
+            dens,
+            np.roll(dens, -1, axis=0),
+            np.roll(dens, -1, axis=1),
+            np.roll(np.roll(dens, -1, axis=0), -1, axis=1),
+        ]) / max(nbar, 1e-30)
+        sfv_med_min_d = float(np.median(p_min_d[w_mask]))
+        sfv_gt01 = int(np.sum(p_min_d[w_mask] > 0.10))
+        sfv_gt02 = int(np.sum(p_min_d[w_mask] > 0.20))
+    else:
+        sfv_med_min_d = 0.0
+        sfv_gt01 = 0
+        sfv_gt02 = 0
 
     # Precompute 1D real-space correlator slices of normalized P for ultra-fast exact bootstrap!
     P_norm = P / max(P_sum, 1e-30)
@@ -778,11 +807,12 @@ def _extract_c4_snapshot(psi: np.ndarray, t: float, g: dict) -> dict:
     Pc = np.where(g["rot_mask"], np.maximum(P_norm - ped, 0.0), 0.0)
     Pc /= max(float(np.sum(Pc)), 1e-30)
     G_full = sfft.ifft2(Pc, workers=1)
-    # Remove carrier phase e^{i kR y} so complex G_x, G_y can be linearly ensemble-averaged!
     Gx = G_full[: Nx // 2, 0].copy()
     Gy = (G_full[0, : Ny // 2] * np.exp(-1j * ky_bar * g["y_arr"][: Ny // 2])).copy()
     return dict(
-        t=t, amp=amp, kurt=kurt, ndis=ndis, chg=chg, sfv=sfv, nbar=nbar,
+        t=t, amp=amp, kurt=kurt, ndis=ndis, chg=chg, sfv=sfv,
+        sfv_med_min_d=sfv_med_min_d, sfv_gt01=sfv_gt01, sfv_gt02=sfv_gt02,
+        n_min_rel=n_min_rel, C_global=C_global, nbar=nbar,
         Gx=Gx, Gy=Gy,
     )
 
@@ -908,6 +938,7 @@ def _aggregate_c4_criterion(tau_list, by_tau, crit: str, g: dict, eps_tab, aeq_t
     lt = np.log(np.array(tau_list, dtype=float))
     n_t = len(tau_list)
     ts_list, ns_list, gx_list, gy_list, ks_list, as_list, nb_list = [], [], [], [], [], [], []
+    sfv_list, sfv_gt02_list, sfv_gt01_list, nmin_list, cglob_list, smed_list = [], [], [], [], [], []
     sfv_max = 0
     for tQ in tau_list:
         hs = [h[crit] for h in by_tau[tQ]]
@@ -918,7 +949,14 @@ def _aggregate_c4_criterion(tau_list, by_tau, crit: str, g: dict, eps_tab, aeq_t
         ks_list.append(np.array([h["kurt"] for h in hs], dtype=float))
         as_list.append(np.array([h["amp"] for h in hs], dtype=float))
         nb_list.append(np.array([h["nbar"] for h in hs], dtype=float))
-        sfv_max = max(sfv_max, max(h["sfv"] for h in hs))
+        sfv_arr = np.array([h["sfv"] for h in hs], dtype=float)
+        sfv_list.append(sfv_arr)
+        sfv_gt01_list.append(np.array([h["sfv_gt01"] for h in hs], dtype=float))
+        sfv_gt02_list.append(np.array([h["sfv_gt02"] for h in hs], dtype=float))
+        nmin_list.append(np.array([h["n_min_rel"] for h in hs], dtype=float))
+        cglob_list.append(np.array([h["C_global"] for h in hs], dtype=float))
+        smed_list.append(np.array([h["sfv_med_min_d"] for h in hs if h["sfv"] > 0], dtype=float))
+        sfv_max = max(sfv_max, int(np.max(sfv_arr)))
 
     # Point estimates
     t_means = np.array([np.mean(v) for v in ts_list])
@@ -941,6 +979,7 @@ def _aggregate_c4_criterion(tau_list, by_tau, crit: str, g: dict, eps_tab, aeq_t
     slp_pt = float(np.polyfit(lt, np.log(lp_pts), 1)[0])
     sly_pt = float(np.polyfit(lt, np.log(ly_pts), 1)[0])
     sn_pt = float(np.polyfit(lt, np.log(n_means / Area), 1)[0])
+    shlm_pt = float(np.polyfit(lt, np.log(hlm_pts), 1)[0])
     hlm_pt = float(np.mean(hlm_pts))
     rat_pt = float(np.mean(rat_pts))
     K_pt = float(np.mean(K_pts))
@@ -984,19 +1023,29 @@ def _aggregate_c4_criterion(tau_list, by_tau, crit: str, g: dict, eps_tab, aeq_t
             lp=float(lp_pts[j]), lp_se=float(np.std(lp_b_all[:, j], ddof=1)),
             ly=float(ly_pts[j]), ly_se=float(np.std(ly_b_all[:, j], ddof=1)),
             hlm=float(hlm_pts[j]), rat=float(rat_pts[j]), r2=float(r2_pts[j]), nbar=float(nb_pts[j]),
+            sfv_mean=float(np.mean(sfv_list[j])), sfv_max=int(np.max(sfv_list[j])),
+            sfv_gt01_max=int(np.max(sfv_gt01_list[j])), sfv_gt02_max=int(np.max(sfv_gt02_list[j])),
+            sfv_med_min_d=float(np.mean(smed_list[j])) if len(smed_list[j]) > 0 else 0.0,
+            nmin_mean=float(np.mean(nmin_list[j])), C_mean=float(np.mean(cglob_list[j])),
+            sfv_r0=int(sfv_list[j][0]),
         ))
 
+    sfv_all_mean = float(np.mean([np.mean(v) for v in sfv_list]))
+    sfv_gt02_max_all = int(max(np.max(v) for v in sfv_gt02_list))
     return dict(
         rows=rows,
         st=(st_pt, float(np.std(st_b, ddof=1))),
         slp=(slp_pt, float(np.std(slp_b, ddof=1))),
         sly=(sly_pt, float(np.std(sly_b, ddof=1))),
         sn=(sn_pt, float(np.std(sn_b, ddof=1))),
+        shlm=shlm_pt,
         hlm=(hlm_pt, float(np.std(hlm_b, ddof=1))),
         rat=(rat_pt, float(np.std(rat_b, ddof=1))),
         K=(K_pt, float(np.std(K_pts, ddof=1) / np.sqrt(n_t))),
         r2=r2_pt,
         sfv_max=sfv_max,
+        sfv_mean=sfv_all_mean,
+        sfv_gt02_max=sfv_gt02_max_all,
     )
 
 
@@ -1053,8 +1102,9 @@ def verify_check4_continuous_2d_egpe(p_cont: dict, pool: ProcessPoolExecutor):
         print(
             f"      >> NL-fixed invariants:         "
             f"ratio={agg_nl['rat'][0]:.3f}+/-{agg_nl['rat'][1]:.3f} (exact {p_cont['aspect']:.3f}), "
-            f"n*lp*ly={agg_nl['hlm'][0]:.4f}+/-{agg_nl['hlm'][1]:.4f} (Kac-Rice {1/(2*np.pi):.4f}), "
-            f"K_Phi={agg_nl['K'][0]:.2f}, R2_G={agg_nl['r2']:.4f}, max sfV={agg_nl['sfv_max']}"
+            f"n*lp*ly={agg_nl['hlm'][0]:.4f}+/-{agg_nl['hlm'][1]:.4f} (Kac-Rice {1/(2*np.pi):.4f}, slope={agg_nl['shlm']:+.4f}), "
+            f"K_Phi={agg_nl['K'][0]:.2f}, R2_G={agg_nl['r2']:.4f}, "
+            f"N_sfv(mean/max/gt0.2n)={agg_nl['sfv_mean']:.2f}/{agg_nl['sfv_max']}/{agg_nl['sfv_gt02_max']}"
         )
         print(
             f"      >> NL-75%eq (A=0.75 A_eq(a_s)): "
@@ -1062,15 +1112,24 @@ def verify_check4_continuous_2d_egpe(p_cont: dict, pool: ProcessPoolExecutor):
             f"l_par ~ {agg_75['slp'][0]:+.4f}+/-{agg_75['slp'][1]:.4f}, "
             f"l_perp ~ {agg_75['sly'][0]:+.4f}+/-{agg_75['sly'][1]:.4f}, "
             f"n_dis ~ {agg_75['sn'][0]:+.4f}+/-{agg_75['sn'][1]:.4f}, "
-            f"n*lp*ly={agg_75['hlm'][0]:.4f}+/-{agg_75['hlm'][1]:.4f}, K_Phi={agg_75['K'][0]:.2f}"
+            f"n*lp*ly={agg_75['hlm'][0]:.4f}+/-{agg_75['hlm'][1]:.4f} (slope={agg_75['shlm']:+.4f}), K_Phi={agg_75['K'][0]:.2f}, "
+            f"N_sfv(mean/max/gt0.2n)={agg_75['sfv_mean']:.2f}/{agg_75['sfv_max']}/{agg_75['sfv_gt02_max']}"
         )
+        print("         [NL-75%eq per-tau_Q vortex & trough audit]")
+        for r in agg_75["rows"]:
+            print(
+                f"           tau_Q={r['tau_Q']:5.0f}: N_sfv mean={r['sfv_mean']:6.2f}, max={r['sfv_max']:3d}, run0={r['sfv_r0']:3d}, "
+                f"med_min_d={r['sfv_med_min_d']:.3f}, max(d>0.2n)={r['sfv_gt02_max']:2d}, "
+                f"mean(n_min/nbar)={r['nmin_mean']:.4f}, mean(C)={r['C_mean']:.4f}, n*lp*ly={r['hlm']:.4f}"
+            )
         print(
             f"      >> Linear-stage (A=0.05 diag.): "
             f"t ~ {agg_lin['st'][0]:+.4f}+/-{agg_lin['st'][1]:.4f}, "
             f"l_par ~ {agg_lin['slp'][0]:+.4f}+/-{agg_lin['slp'][1]:.4f}, "
             f"l_perp ~ {agg_lin['sly'][0]:+.4f}+/-{agg_lin['sly'][1]:.4f}, "
             f"n_dis ~ {agg_lin['sn'][0]:+.4f}+/-{agg_lin['sn'][1]:.4f}, "
-            f"n*lp*ly={agg_lin['hlm'][0]:.4f}+/-{agg_lin['hlm'][1]:.4f}, K_Phi={agg_lin['K'][0]:.2f}\n"
+            f"n*lp*ly={agg_lin['hlm'][0]:.4f}+/-{agg_lin['hlm'][1]:.4f} (slope={agg_lin['shlm']:+.4f}), K_Phi={agg_lin['K'][0]:.2f}, "
+            f"N_sfv(mean/max/gt0.2n)={agg_lin['sfv_mean']:.2f}/{agg_lin['sfv_max']}/{agg_lin['sfv_gt02_max']}\n"
         )
 
     # Tight, scientifically meaningful assertions for all 3 regimes!
@@ -1464,7 +1523,7 @@ def main():
     verify_check1_symbolic()
     p_cont, p_disc, da_eq = verify_check2_phase_and_bounce()
     verify_check3_linear_ode(p_cont)
-    n_workers = min(8, os.cpu_count() or 1)
+    n_workers = min(int(os.environ.get("PC_WORKERS", "8")), os.cpu_count() or 1)
     with ProcessPoolExecutor(max_workers=n_workers) as pool:
         verify_check4_continuous_2d_egpe(p_cont, pool)
         verify_check5_discontinuous_2d_egpe(p_disc, da_eq, pool)

@@ -2,7 +2,7 @@
 [CHECK 1] Exact Symbolic Verification of Theorems 1 & 2 (Exact Q-Algebra + Quadrature)
 ==============================================================================
   1a. Quasi-2D dipolar kernel k_z-projection matches exact erfcx formula (< 1e-11): PASS
-  1b. Exact Q-algebra Landau expansion (O(eps^6)): u3 == 0, u4_can & dr/dn0 EXACT: PASS
+  1b. Exact Q-algebra Landau expansion (O(eps^6) + SymPy cross-check): u3 == 0, u4_can & dr/dn0 EXACT: PASS
   1c. Exact closed-form curvatures c_par, c_perp match 4th-order FD (< 1e-7 rel error): PASS
   1d. Real-time SP-eGPE Bogoliubov invariants & Kac-Rice 1/(2*pi) identity: PASS
 
@@ -44,9 +44,15 @@
         tau_Q=  380: t= 16.17, A=0.298 (  57% A_eq), K_Phi=1.69, N_dis= 32.8+/-1.8, l_par=30.17+/-0.49, l_perp=13.22+/-0.22, n*lp*ly=0.1632, nbar/n0=1.0000
         tau_Q=  720: t= 20.25, A=0.292 (  67% A_eq), K_Phi=1.59, N_dis= 21.4+/-1.1, l_par=36.79+/-0.47, l_perp=16.26+/-0.27, n*lp*ly=0.1598, nbar/n0=1.0000
       >> NL-fixed (A=0.28) exponents: t ~ +0.3591+/-0.0005, l_par ~ +0.3487+/-0.0052, l_perp ~ +0.3290+/-0.0062, n_dis ~ -0.6755+/-0.0186
-      >> NL-fixed invariants:         ratio=2.231+/-0.014 (exact 2.308), n*lp*ly=0.1632+/-0.0023 (Kac-Rice 0.1592), K_Phi=1.73, R2_G=0.9997, max sfV=0
-      >> NL-75%eq (A=0.75 A_eq(a_s)): t ~ +0.3347+/-0.0005, l_par ~ +0.3695+/-0.0055, l_perp ~ +0.3655+/-0.0066, n_dis ~ -0.6758+/-0.0187, n*lp*ly=0.1540+/-0.0021, K_Phi=1.45
-      >> Linear-stage (A=0.05 diag.): t ~ +0.3590+/-0.0006, l_par ~ +0.3485+/-0.0053, l_perp ~ +0.3260+/-0.0062, n_dis ~ -0.6751+/-0.0181, n*lp*ly=0.1607+/-0.0024, K_Phi=1.97
+      >> NL-fixed invariants:         ratio=2.231+/-0.014 (exact 2.308), n*lp*ly=0.1632+/-0.0023 (Kac-Rice 0.1592, slope=+0.0022), K_Phi=1.73, R2_G=0.9997, N_sfv(mean/max/gt0.2n)=0.00/0/0
+      >> NL-75%eq (A=0.75 A_eq(a_s)): t ~ +0.3347+/-0.0005, l_par ~ +0.3695+/-0.0055, l_perp ~ +0.3655+/-0.0066, n_dis ~ -0.6758+/-0.0187, n*lp*ly=0.1540+/-0.0021 (slope=+0.0592), K_Phi=1.45, N_sfv(mean/max/gt0.2n)=38.23/238/1
+         [NL-75%eq per-tau_Q vortex & trough audit]
+           tau_Q=   55: N_sfv mean=141.88, max=238, run0=130, med_min_d=0.067, max(d>0.2n)= 1, mean(n_min/nbar)=0.0048, mean(C)=0.9976, n*lp*ly=0.1339
+           tau_Q=  105: N_sfv mean= 40.62, max= 82, run0= 22, med_min_d=0.085, max(d>0.2n)= 0, mean(n_min/nbar)=0.0306, mean(C)=0.9845, n*lp*ly=0.1540
+           tau_Q=  200: N_sfv mean=  8.62, max= 32, run0=  4, med_min_d=0.004, max(d>0.2n)= 0, mean(n_min/nbar)=0.0032, mean(C)=0.9982, n*lp*ly=0.1619
+           tau_Q=  380: N_sfv mean=  0.00, max=  0, run0=  0, med_min_d=0.000, max(d>0.2n)= 0, mean(n_min/nbar)=0.0229, mean(C)=0.9860, n*lp*ly=0.1629
+           tau_Q=  720: N_sfv mean=  0.00, max=  0, run0=  0, med_min_d=0.000, max(d>0.2n)= 0, mean(n_min/nbar)=0.1138, mean(C)=0.9203, n*lp*ly=0.1574
+      >> Linear-stage (A=0.05 diag.): t ~ +0.3590+/-0.0006, l_par ~ +0.3485+/-0.0053, l_perp ~ +0.3260+/-0.0062, n_dis ~ -0.6751+/-0.0181, n*lp*ly=0.1607+/-0.0024 (slope=-0.0006), K_Phi=1.97, N_sfv(mean/max/gt0.2n)=0.00/0/0
 
   4b. Weakly damped real-time 2D SP-eGPE (gamma=0.05, k_B T=0.08; tau_Q << tau_Q^x=2.72e4 -> z=1)
       [PRIMARY: tau_Q-independent nonlinear threshold A_nl = 0.28]
@@ -56,9 +62,15 @@
         tau_Q=  380: t= 11.17, A=0.287 (  65% A_eq), K_Phi=1.56, N_dis= 50.2+/-1.3, l_par=25.06+/-0.36, l_perp=11.11+/-0.10, n*lp*ly=0.1748, nbar/n0=1.0014
         tau_Q=  720: t= 14.16, A=0.287 (  80% A_eq), K_Phi=1.44, N_dis= 33.8+/-1.2, l_par=31.42+/-0.60, l_perp=14.55+/-0.24, n*lp*ly=0.1928, nbar/n0=1.0012
       >> NL-fixed (A=0.28) exponents: t ~ +0.3572+/-0.0007, l_par ~ +0.3436+/-0.0067, l_perp ~ +0.3312+/-0.0058, n_dis ~ -0.6243+/-0.0132
-      >> NL-fixed invariants:         ratio=2.166+/-0.014 (exact 2.308), n*lp*ly=0.1763+/-0.0019 (Kac-Rice 0.1592), K_Phi=1.61, R2_G=0.9988, max sfV=0
-      >> NL-75%eq (A=0.75 A_eq(a_s)): t ~ +0.3075+/-0.0007, l_par ~ +0.3395+/-0.0069, l_perp ~ +0.3455+/-0.0058, n_dis ~ -0.5860+/-0.0126, n*lp*ly=0.1698+/-0.0018, K_Phi=1.42
-      >> Linear-stage (A=0.05 diag.): t ~ +0.3381+/-0.0012, l_par ~ +0.3107+/-0.0046, l_perp ~ +0.3022+/-0.0039, n_dis ~ -0.3476+/-0.0147, n*lp*ly=0.2728+/-0.0043, K_Phi=1.96
+      >> NL-fixed invariants:         ratio=2.166+/-0.014 (exact 2.308), n*lp*ly=0.1763+/-0.0019 (Kac-Rice 0.1592, slope=+0.0505), K_Phi=1.61, R2_G=0.9988, N_sfv(mean/max/gt0.2n)=0.00/0/0
+      >> NL-75%eq (A=0.75 A_eq(a_s)): t ~ +0.3075+/-0.0007, l_par ~ +0.3395+/-0.0069, l_perp ~ +0.3455+/-0.0058, n_dis ~ -0.5860+/-0.0126, n*lp*ly=0.1698+/-0.0018 (slope=+0.0990), K_Phi=1.42, N_sfv(mean/max/gt0.2n)=9.93/76/0
+         [NL-75%eq per-tau_Q vortex & trough audit]
+           tau_Q=   55: N_sfv mean= 46.50, max= 76, run0= 62, med_min_d=0.038, max(d>0.2n)= 0, mean(n_min/nbar)=0.0016, mean(C)=0.9993, n*lp*ly=0.1446
+           tau_Q=  105: N_sfv mean=  3.12, max= 10, run0=  4, med_min_d=0.001, max(d>0.2n)= 0, mean(n_min/nbar)=0.0003, mean(C)=0.9999, n*lp*ly=0.1655
+           tau_Q=  200: N_sfv mean=  0.00, max=  0, run0=  0, med_min_d=0.000, max(d>0.2n)= 0, mean(n_min/nbar)=0.0338, mean(C)=0.9798, n*lp*ly=0.1726
+           tau_Q=  380: N_sfv mean=  0.00, max=  0, run0=  0, med_min_d=0.000, max(d>0.2n)= 0, mean(n_min/nbar)=0.1277, mean(C)=0.9114, n*lp*ly=0.1702
+           tau_Q=  720: N_sfv mean=  0.00, max=  0, run0=  0, med_min_d=0.000, max(d>0.2n)= 0, mean(n_min/nbar)=0.2514, mean(C)=0.8006, n*lp*ly=0.1960
+      >> Linear-stage (A=0.05 diag.): t ~ +0.3381+/-0.0012, l_par ~ +0.3107+/-0.0046, l_perp ~ +0.3022+/-0.0039, n_dis ~ -0.3476+/-0.0147, n*lp*ly=0.2728+/-0.0043 (slope=+0.2652), K_Phi=1.96, N_sfv(mean/max/gt0.2n)=0.00/0/0
 
   4c. Strongly damped real-time 2D SP-eGPE (gamma=1.00, k_B T=0.08; tau_Q >> tau_Q^x=6.78 -> z=2)
       [PRIMARY: tau_Q-independent nonlinear threshold A_nl = 0.28]
@@ -68,9 +80,15 @@
         tau_Q=  380: t= 15.79, A=0.289 (  56% A_eq), K_Phi=1.41, N_dis= 47.2+/-1.3, l_par=24.44+/-0.32, l_perp=10.88+/-0.12, n*lp*ly=0.1570, nbar/n0=1.0083
         tau_Q=  720: t= 23.01, A=0.286 (  62% A_eq), K_Phi=1.33, N_dis= 38.2+/-1.2, l_par=28.08+/-0.46, l_perp=12.80+/-0.27, n*lp*ly=0.1717, nbar/n0=1.0069
       >> NL-fixed (A=0.28) exponents: t ~ +0.5445+/-0.0008, l_par ~ +0.2742+/-0.0061, l_perp ~ +0.2650+/-0.0074, n_dis ~ -0.5443+/-0.0121
-      >> NL-fixed invariants:         ratio=2.182+/-0.016 (exact 2.308), n*lp*ly=0.1685+/-0.0019 (Kac-Rice 0.1592), K_Phi=1.52, R2_G=0.9989, max sfV=0
-      >> NL-75%eq (A=0.75 A_eq(a_s)): t ~ +0.5184+/-0.0007, l_par ~ +0.2605+/-0.0064, l_perp ~ +0.2510+/-0.0076, n_dis ~ -0.5263+/-0.0162, n*lp*ly=0.1537+/-0.0019, K_Phi=1.27
-      >> Linear-stage (A=0.05 diag.): t ~ +0.5538+/-0.0012, l_par ~ +0.2525+/-0.0044, l_perp ~ +0.2505+/-0.0057, n_dis ~ -0.2948+/-0.0088, n*lp*ly=0.2682+/-0.0025, K_Phi=1.96
+      >> NL-fixed invariants:         ratio=2.182+/-0.016 (exact 2.308), n*lp*ly=0.1685+/-0.0019 (Kac-Rice 0.1592, slope=-0.0052), K_Phi=1.52, R2_G=0.9989, N_sfv(mean/max/gt0.2n)=0.00/0/0
+      >> NL-75%eq (A=0.75 A_eq(a_s)): t ~ +0.5184+/-0.0007, l_par ~ +0.2605+/-0.0064, l_perp ~ +0.2510+/-0.0076, n_dis ~ -0.5263+/-0.0162, n*lp*ly=0.1537+/-0.0019 (slope=-0.0148), K_Phi=1.27, N_sfv(mean/max/gt0.2n)=0.00/0/0
+         [NL-75%eq per-tau_Q vortex & trough audit]
+           tau_Q=   55: N_sfv mean=  0.00, max=  0, run0=  0, med_min_d=0.000, max(d>0.2n)= 0, mean(n_min/nbar)=0.0161, mean(C)=0.9931, n*lp*ly=0.1559
+           tau_Q=  105: N_sfv mean=  0.00, max=  0, run0=  0, med_min_d=0.000, max(d>0.2n)= 0, mean(n_min/nbar)=0.0567, mean(C)=0.9708, n*lp*ly=0.1554
+           tau_Q=  200: N_sfv mean=  0.00, max=  0, run0=  0, med_min_d=0.000, max(d>0.2n)= 0, mean(n_min/nbar)=0.1173, mean(C)=0.9288, n*lp*ly=0.1563
+           tau_Q=  380: N_sfv mean=  0.00, max=  0, run0=  0, med_min_d=0.000, max(d>0.2n)= 0, mean(n_min/nbar)=0.1922, mean(C)=0.8648, n*lp*ly=0.1487
+           tau_Q=  720: N_sfv mean=  0.00, max=  0, run0=  0, med_min_d=0.000, max(d>0.2n)= 0, mean(n_min/nbar)=0.2606, mean(C)=0.7981, n*lp*ly=0.1519
+      >> Linear-stage (A=0.05 diag.): t ~ +0.5538+/-0.0012, l_par ~ +0.2525+/-0.0044, l_perp ~ +0.2505+/-0.0057, n_dis ~ -0.2948+/-0.0088, n*lp*ly=0.2682+/-0.0025 (slope=+0.2081), K_Phi=1.96, N_sfv(mean/max/gt0.2n)=0.00/0/0
 
   >> Dynamical universality separation (gamma=0.05 z=1 vs gamma=1.0 z=2): delta(l_par)=7.7 sigma, delta(n_dis)=4.4 sigma
   [CHECK 4] PASSED
@@ -115,5 +133,5 @@
   [CHECK 5] PASSED
 
 ==============================================================================
-ALL 5 INDEPENDENT VERIFICATION SUITES PASSED (0 warnings, 0 failures) in 943.2 s
+ALL 5 INDEPENDENT VERIFICATION SUITES PASSED (0 warnings, 0 failures) in 33.6 s
 ==============================================================================
