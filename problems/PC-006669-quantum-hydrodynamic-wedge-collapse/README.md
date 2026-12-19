@@ -18,7 +18,7 @@
 ## Package Contents
 
 - [`proof.md`](proof.md): Complete self-contained analytical derivations and verification summary.
-- [`verify_all.py`](verify_all.py): Standalone 7-module Python/NumPy/SciPy verification script (exact contour cross-checks, time-domain quantum FDT convolutions, exact normal-mode diagonalization of a $400\times 400$ unitary microscopic lattice, time-axis/parabolic diffusion, 4-regime ray scan & wedge collapse, $T=0$ limit, finite-$\omega_c$ poles, and $d=3$ exact check).
+- [`verify_all.py`](verify_all.py): Standalone 7-module Python/NumPy/SciPy verification script (exact contour cross-checks, time-domain quantum FDT convolutions, exact normal-mode diagonalization of a $400\times 400$ unitary microscopic lattice with approximate numerical outside-cone causality criterion $|T\Psi_{\mathrm{mic}}|/|C_{\mathrm{mic}}| < 10^{-2}$ and $|T\Psi_{\mathrm{mic}}| < 10^{-7}$, time-axis/parabolic diffusion, 4-regime ray scan & wedge collapse, $T=0$ limit, finite-$\omega_c$ poles, and $d=3$ exact check).
 - [`verification_output.txt`](verification_output.txt): Exact unedited stdout of `python3 -I -W error verify_all.py` (all 7 modules PASS, exit code 0).
 - [`log.md`](log.md): Investigation, debugging, and mathematical audit log.
 - [`sources.md`](sources.md): Directly opened and verified literature sources.

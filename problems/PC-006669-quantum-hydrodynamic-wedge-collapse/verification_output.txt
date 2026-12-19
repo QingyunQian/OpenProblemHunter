@@ -29,6 +29,7 @@ MODULE 2: Strictly Local Current-Coupled Gaussian Lattice (Exact Normal Modes)
       0.653 |  +1.1438e-04  +1.1271e-04 |  +2.3966e-05  +2.0249e-05 |  +1.5725e-04  +1.5637e-04
       0.853 |  +5.6204e-06  +4.9123e-06 |  -6.0741e-05  -6.2506e-05 |  +3.1095e-05  +3.0637e-05
       1.147 |  +4.7418e-11  +0.0000e+00 |  -2.9524e-06  -2.7810e-06 |  +2.1800e-06  +2.1132e-06
+     [outside cone a=1.147] |T*Psi_mic|=4.74e-11, |T*Psi_mic|/|C_mic|=1.61e-05
 
 ==============================================================================
 MODULE 3: Diffusion Near Time Axis & Sub-Planckian vs Planckian Onset

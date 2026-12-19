@@ -82,8 +82,12 @@ This makes the screening bookkeeping completely explicit:
 $$
 \chi_{XX}^{\mathrm{full}}(0) = \chi_{XX}^{\mathrm{eff}}(0) = \left(1 + \frac{\|F_L\|^2}{1 + (\eta^2/\Omega_e^2)\|F_L\|^2}\right)^{-1}.
 $$
-At dynamic frequency squared $s = (\omega + i0)^2$ with $|s| \le S < K_{YY}$, exact Schur algebra gives $G_{\mathrm{full}}(s)^{-1} - G_{\mathrm{eff}}(s)^{-1} = \bigl[(K_{\mathrm{full}} - sI)^{-1}\bigr]_{RR} - (K_{\mathrm{eff}} - sI_3)^{-1}$ via the inverse-matrix resolvent difference
+At dynamic frequency squared $s = (\omega + i0)^2$ with $|s| \le S < K_{YY}$, exact Schur algebra compares the **effective inverse operators** (the static reduced inverse $K_{\mathrm{eff}} - sI_3$ versus the exact frequency-dependent Schur complement $M(s) - sI_3 := K_{RR} - sI_3 - K_{RY}(K_{YY} - s)^{-1}K_{YR}$):
 $$
-(K_{\mathrm{eff}} - sI_3) - (K_{\mathrm{eff}}^{\mathrm{exact}}(s) - sI_3) = \frac{s}{K_{YY}(K_{YY}-s)} K_{RY} K_{RY}^T,
+(K_{\mathrm{eff}} - sI_3) - (M(s) - sI_3) = \frac{s}{K_{YY}(K_{YY}-s)} K_{RY} K_{RY}^T,
 $$
-whose operator norm is bounded identically by $\frac{6\eta^2 |s|}{K_{YY}(K_{YY}-|s|)} = O(|s|/\Omega_e^4)$ (since $\|K_{RY}\|_2^2 = 6\eta^2$). For concrete parameters $\Omega_e^2 = 100, \eta = 2$ ($K_{YY} = 108$, verified in exact `Fraction` arithmetic in `check.py`), $\varepsilon_{L,\infty} = 263/250$, $\chi_{XX}(0) = 263/588$ identically in both the $4\times 4$ full and $3\times 3$ reduced models, and the dynamical effective-operator discrepancy over $|s| \le 6$ is bounded by $\frac{24\cdot 6}{108\cdot 102} = \frac{2}{153} \approx 0.0131$.
+whose operator norm is bounded identically by $\frac{6\eta^2 |s|}{K_{YY}(K_{YY}-|s|)} = O(|s|/\Omega_e^4)$ (since $\|K_{RY}\|_2^2 = 6\eta^2$). *Important clarification:* this `2/153` bound controls the difference of the **effective inverse operators**, **not** the resolvent (Green's function) difference $[(K_{\mathrm{full}} - sI)^{-1}]_{RR} - (K_{\mathrm{eff}} - sI_3)^{-1}$, which diverges near the slightly shifted polariton poles inside $|s| \le 6$ (e.g., $\approx 3.1365$ vs. $3.1397$).
+
+**Pole-position consequence (Weyl's inequality).** Every real low-energy pole $s_* \in [0, 6]$ of $K_{\mathrm{full}}$ satisfies $\det(M(s_*) - s_* I_3) = 0$, i.e., $s_*$ is an eigenvalue of the symmetric $3\times 3$ matrix $M(s_*)$. Since $\|K_{\mathrm{eff}} - M(s_*)\|_2 \le \frac{6\eta^2 s_*}{K_{YY}(K_{YY}-s_*)} \le \frac{2}{153}$ for all $s_* \in [0, 6]$, **Weyl's inequality** implies that every real low-energy pole $s_* \in [0, 6]$ of $K_{\mathrm{full}}$ lies within distance at most $\frac{2}{153}$ of an eigenvalue of $K_{\mathrm{eff}}$ (verified directly in `check.py` via exact rational characteristic-polynomial bracketing).
+
+For concrete parameters $\Omega_e^2 = 100, \eta = 2$ ($K_{YY} = 108$, verified in exact `Fraction` arithmetic in `check.py`), $\varepsilon_{L,\infty} = 263/250$, $\chi_{XX}(0) = 263/588$ identically in both the $4\times 4$ full and $3\times 3$ reduced models, and the dynamical effective-inverse-operator discrepancy (and hence real low-energy pole shift on $[0, 6]$) is bounded by $\frac{24\cdot 6}{108\cdot 102} = \frac{2}{153} \approx 0.0131$.

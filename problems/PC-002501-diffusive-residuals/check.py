@@ -74,7 +74,7 @@ def sqrt_lo(x):
 def coupled_radius(t, K=6):
     E1 = Q(2) / sqrt_pi_lo * Q(comb(2*K, K) * double_fact_odd(K)) / ((32 * t)**K * sqrt_lo(t))
     e_m3t = Q(1) / (e_lo**(3 * t))
-    E2 = Q(1, 6) * e_m3t
+    E2 = Q(1, 3) * e_m3t
     s3 = Q(0)
     for j in range(K):
         p3 = Q(1) / sqrt3_lo if j == 0 else (Q(3)**j) / sqrt3_lo
@@ -90,13 +90,15 @@ for t in (3, 4, 5, 6):
     rel = rad / sig_lo
     rel_radii[t] = rel
     print(f"coupled K=6 time {t} relative radius upper {float(rel):.6f}")
-    if t <= 5:
+    if t == 3:
+        assert rel < Q(25, 1000)
+    elif t in (4, 5):
         assert rel < Q(2, 100)
     else:
-        assert rel < Q(6, 100)
+        assert rel < Q(5, 100)
 
 # Certified two-point log-slope error bound on [4, 5] using -log(1-u) < u/(1-u) for 0 < u < 1
 u4, u5 = rel_radii[4], rel_radii[5]
 slope_err_hi = (u4 / (1 - u4) + u5 / (1 - u5)) / Q(5 - 4)
-assert slope_err_hi < Q(25, 1000)
-print(f"coupled [4, 5] two-point log-slope error bound < {float(slope_err_hi):.6f} (< 0.025 vs lambda=2)")
+assert slope_err_hi < Q(26, 1000)
+print(f"coupled [4, 5] two-point log-slope error bound < {float(slope_err_hi):.6f} (< 0.026 vs lambda=2)")

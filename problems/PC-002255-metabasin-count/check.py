@@ -133,3 +133,50 @@ for tau_s in (1, 10):
     H2_lo = -math.log(min(1.0, C_hi + u_hi * u_hi))
     H2_hi = -math.log(C_lo)
     print(f"toy_mc tau={tau_s} certified={chosen} C_hat={same/N_eq:.4f} u_hat={unass/N_eq:.4f} H2=[{H2_lo:.4f},{H2_hi:.4f}]")
+
+# 3. Finite-sample Shannon (H1) vs Renyi-2 (H2) bracket on unequal-weight 4-state toy chain
+# Group weights p = (0.8, 0.2) => exact H1 = 0.5004 > H2 = 0.3857
+def h_atom(x):
+    return 0.0 if x <= 0.0 else -x * math.log(x)
+
+def h_min(lo, hi):
+    return min(h_atom(lo), h_atom(hi))
+
+def h_max(lo, hi):
+    e_inv = math.exp(-1.0)
+    if lo <= e_inv <= hi:
+        return h_atom(e_inv)
+    return max(h_atom(lo), h_atom(hi))
+
+pi_uneq = [0.4, 0.4, 0.1, 0.1]
+groups_uneq = [(0, 1), (2, 3)]
+N_h1 = 4000
+counts = [0, 0, 0]  # g0, g1, unassigned
+for _ in range(N_h1):
+    r = rng.random()
+    acc = 0.0
+    st = 3
+    for i, pr in enumerate(pi_uneq):
+        acc += pr
+        if r <= acc:
+            st = i
+            break
+    if st in groups_uneq[0]:
+        counts[0] += 1
+    elif st in groups_uneq[1]:
+        counts[1] += 1
+    else:
+        counts[2] += 1
+rad_h1 = math.sqrt(math.log(2.0 * 3 / 0.05) / (2.0 * N_h1))
+p_ints = [(max(0.0, c / N_h1 - rad_h1), min(1.0, c / N_h1 + rad_h1)) for c in counts]
+H1_lo = sum(h_min(lo, hi) for lo, hi in p_ints)
+M_res = 2  # explicit finite-dictionary residual group bound
+u_lo, u_hi = p_ints[2]
+def res_max(u):
+    return 0.0 if u <= 0.0 else u * math.log(M_res / u)
+H1_hi = sum(h_max(lo, hi) for lo, hi in p_ints[:2]) + max(res_max(u_lo), res_max(u_hi))
+H1_true = -(0.8 * math.log(0.8) + 0.2 * math.log(0.2))
+H2_true = -math.log(0.8 ** 2 + 0.2 ** 2)
+assert H1_lo <= H1_true <= H1_hi, (H1_lo, H1_true, H1_hi)
+assert H2_true < H1_true
+print(f"toy_uneq_H1 true_H1={H1_true:.4f} true_H2={H2_true:.4f} H1_bracket=[{H1_lo:.4f},{H1_hi:.4f}]")

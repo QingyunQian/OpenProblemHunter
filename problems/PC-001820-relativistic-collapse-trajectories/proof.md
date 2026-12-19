@@ -12,6 +12,7 @@ We investigate whether the noise-averaged density-operator dynamics of the Gundh
 Our partial resolution establishes a sharp structural separation between two mathematically inequivalent regimes:
 
 1. **Single-Surface Born-Rule Ensembles (Theorem 1 — Single-Surface Construction, NOT a Trajectory Unraveling):**
+   *(Relation to Wiseman & Gambetta [6]: In the non-relativistic setting, Wiseman and Gambetta [6], Phys. Rev. Lett. **101**, 140401 (2008), `arXiv:0806.3101`, already established that non-Markovian stochastic Schrödinger equations can yield valid conditioned pure states at each single time that fail to join into consistent pure-state trajectories. The new content of Theorems 1–2 below is the extension of that dichotomy to **Lorentz-invariant GDC/Pearle kernels** on **arbitrary spacelike Cauchy surfaces** with Tomonaga–Schwinger integrability, together with the **$\operatorname{ess\,inf}_q \mathcal{G}(q) = 0$ spectral argument** forcing $S \equiv G$ for linear Gaussian unravelings.)*
    If requirement (ii) asks only that on each individual Cauchy surface $\Sigma \succeq \Sigma_0$ the normalized pure states $|\psi_\Sigma[\phi]\rangle$ weighted by the surface-dependent Born-rule ("cooked") probability measure $d\mathbb{P}_\Sigma[\phi] = \|\,|\tilde\psi_\Sigma[\phi]\rangle\,\|^2 d\mathbb{Q}[\phi]$ reproduce $\Phi_{\Sigma_0}^{\Sigma}(\rho_0)$, then an explicit, manifestly Lorentz-covariant, all-orders, foliation-independent family of localizing single-surface ensembles $\hat V_{\Sigma_0}^{\Sigma}[\phi; S]$ exists (Theorem 1, extending Diósi and Ferialdi to arbitrary spacelike Cauchy surfaces). However, because each surface uses a separate Born-rule measure $\mathbb{P}_\Sigma$ that does **not** combine across surfaces into one probability space of trajectories (Theorem 2), Theorem 1 does **not** satisfy the trajectory consistency required by conditions (ii)–(iii) of PC-001820 and is **not** a YES answer for consistent trajectories.
 
 2. **Partial Trajectory No-Go Across Four Specific Unraveling Classes (Theorems 2–5):**
@@ -26,7 +27,7 @@ Our partial resolution establishes a sharp structural separation between two mat
 | Random unitary $\hat U_{\Sigma_0}^\Sigma[\xi]$ ($S = +G$) | **No** | Yes | Yes | Yes | Yes |
 | Linear functional $\hat V_{\Sigma_0}^\Sigma[\phi; S]$ ($S \neq G$, cooked $\mathbb{P}_\Sigma$) | **Yes** | **Yes** | **No** (Thm. 2) | **Yes** (Thm. 1) | **Yes** |
 | Fixed-measure Girsanov nonlinear TS SDE | **Yes** | Yes (per foliation) | Yes (fixed $\mathbb{Q}$) | **No** (Thm. 3) | Yes |
-| Arbitrary adapted martingale-consistent Kraus $\{K_\Sigma[\omega]\}$ | **Blocked** (Thm. 4) | Yes | Yes | Yes | Yes |
+| State-independent linear adapted martingale-consistent Kraus $\{K_\Sigma[\omega]\}$ (thin-bubble / quasi-static $\|\rho_{12}\|\to 1$ or single-wavenumber recoherence settings) | **Blocked in stated regimes** (Thm. 4; general regimes open) | Yes | Yes | Yes | Yes |
 | Causal auxiliary-qubit dilation (when $G = g * \tilde g$ exists) | Yes (joint space) | Yes | Yes | Yes | **No** (Mixed, Thm. 5) |
 
 ---

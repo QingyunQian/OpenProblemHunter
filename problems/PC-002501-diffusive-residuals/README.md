@@ -20,6 +20,6 @@ No earlier solution found for PC-2501. The resolution criterion concerns inferen
 
 I checked the catalogue and searched the submission archive, including closed issues and comments. The command extract uses the local copy of the official founding index in q21 and the public contributions snapshot in s21.json. It omits transport, private data, repeated searches and unrelated work. OpenAI Codex assisted with literature review, mathematical development, checks and writing.
 
-An exact resolution test for exponential relaxation under diffusive tails. When extraction is possible, precise ambiguity and window sensitivity, and the relation to a tolerance-defined onset. The argument is analytic. Run `python3 -O check.py` with Python 3.10 or later for the accompanying finite checks. These use the standard library and were repeated on a second CPU host. The outputs should match check_output.txt. There is no official checking program for this problem.
+An exact resolution test for exponential relaxation under diffusive tails. When extraction is possible, precise ambiguity and window sensitivity, and the relation to a tolerance-defined onset. The argument is analytic. Run `python3 check.py` (without `-O` so assertions are enabled) with Python 3.10 or later for the accompanying finite checks. These use the standard library and were repeated on a second CPU host. The outputs should match check_output.txt. There is no official checking program for this problem.
 
 Text and data are licensed under CC BY 4.0 and code under Apache-2.0.

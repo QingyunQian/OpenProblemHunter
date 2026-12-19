@@ -2,4 +2,6 @@ squared frequency bracket 681769/524288 340885/262144
 squared frequency bracket 212279/65536 3396467/1048576
 squared frequency bracket 2862877/524288 5725757/1048576
 static screened inverse stiffness 10/23
-electronic-background static match 263/588 dynamic operator diff bound on |s|<=6: 2/153
+electronic-background static match 263/588 effective inverse-operator diff bound on |s|<=6: 2/153
+Weyl pole 0: full=1.299192 eff=1.299207 |shift|=0.000015 <= 0.013072
+Weyl pole 1: full=3.136514 eff=3.139657 |shift|=0.003142 <= 0.013072

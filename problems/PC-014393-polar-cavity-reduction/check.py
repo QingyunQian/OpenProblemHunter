@@ -71,4 +71,49 @@ for s in (F(0),F(1),F(3),F(6)):
 bound_S6=6*eta*eta*6/(Kyy*(Kyy-6))
 if bound_S6!=F(2,153):
     raise ArithmeticError("bound mismatch")
-print("electronic-background static match",inv_eff[0][0],"dynamic operator diff bound on |s|<=6:",bound_S6)
+print("electronic-background static match",inv_eff[0][0],"effective inverse-operator diff bound on |s|<=6:",bound_S6)
+
+# Weyl pole-position check: compare low-energy eigenvalues of Kfull vs Keff in [0, 6]
+def mat_det(M):
+    n=len(M)
+    A=[[F(M[i][j]) for j in range(n)] for i in range(n)]
+    det_val=F(1)
+    for col in range(n):
+        piv=next((r for r in range(col,n) if A[r][col]!=0),None)
+        if piv is None:
+            return F(0)
+        if piv!=col:
+            A[col],A[piv]=A[piv],A[col]
+            det_val=-det_val
+        d=A[col][col]
+        det_val*=d
+        for r in range(col+1,n):
+            if A[r][col]!=0:
+                f=A[r][col]/d
+                for c in range(col,n):
+                    A[r][c]-=f*A[col][c]
+    return det_val
+
+def bisect_root(fn,lo,hi,iters=40):
+    a,b=F(lo),F(hi)
+    fa=fn(a)
+    assert fa*fn(b)<0, (a,b,fa,fn(b))
+    for _ in range(iters):
+        m=(a+b)/2
+        fm=fn(m)
+        if fa*fm>0:
+            a,fa=m,fm
+        else:
+            b=m
+    return (a+b)/2
+
+def char_val(M,s):
+    n=len(M)
+    return mat_det([[M[i][j]-(s if i==j else F(0)) for j in range(n)] for i in range(n)])
+
+for idx,(lo,hi) in enumerate(((F(0),F(2)),(F(2),F(5)))):
+    s_full=bisect_root(lambda s: char_val(Kfull,s),lo,hi)
+    s_eff=bisect_root(lambda s: char_val(Keff,s),lo,hi)
+    shift=abs(s_full-s_eff)
+    assert shift<=bound_S6, (shift,bound_S6)
+    print(f"Weyl pole {idx}: full={float(s_full):.6f} eff={float(s_eff):.6f} |shift|={float(shift):.6f} <= {float(bound_S6):.6f}")

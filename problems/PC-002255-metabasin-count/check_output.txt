@@ -1,3 +1,4 @@
 exact_groups [(0, 1), (2, 3)] 50/23 200/91 20/9
 toy_mc tau=1 certified=[(0, 1), (2, 3)] C_hat=0.4950 u_hat=0.0000 H2=[0.6364,0.7724]
 toy_mc tau=10 certified=[] C_hat=0.0000 u_hat=1.0000 H2=[-0.0000,20.7233]
+toy_uneq_H1 true_H1=0.5004 true_H2=0.3857 H1_bracket=[0.4661,0.6415]
