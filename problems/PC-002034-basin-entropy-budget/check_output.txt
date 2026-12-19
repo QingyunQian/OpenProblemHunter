@@ -1,2 +1,3 @@
 -1.0 anchor ratio, slope (1.0, 0.47338869431120323) minimax error C/log(10)=1 0.4210237563162214
 1.0 anchor ratio, slope (1.0, -0.6754066759173938) minimax error C/log(10)=1 0.19778705196790214
+18 partitions and temperatures, equal calorimetry, opposite ratio trends

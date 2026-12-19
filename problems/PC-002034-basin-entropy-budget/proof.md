@@ -27,3 +27,13 @@ $$\frac{\max y}{r_*}\max_T\left|\int_{\log T_*}^{\log T}
 One can bound the integrand by envelopes between sample points. For example at $y=15$ a two percent relative drift from the calibration ratio already costs .30 decades. For uncertain inputs take the intersection over the allowed input set as well to certify a robust fit.
 
 Measure $X$ by anchoring to the fusion entropy and integrating the heat-capacity difference. At matched temperatures measure mean intrastate entropy relative to the crystal including residual and anharmonic contributions, or estimate restricted entropies by basin thermodynamic integration. Then use $A=X-V$. The covariance prediction is independently testable by recording enthalpy and entropy **in the same basins** with equilibrium weights. Validate the configurational relaxation law on held-out temperatures before attributing a failed substitution to the ratio. These tests quantify applicability for a specified decomposition; they cannot extract that decomposition from calorimetry alone.
+
+## What even exact calorimetry cannot identify
+
+Take a four-state cell with enthalpies $0,0,E,E$ and unit microstate weights, against a single crystal level at zero. Put $p=(1+e^{E/T})^{-1}$, $H(p)=-p\log p-(1-p)\log(1-p)$. Three fixed partitions of exactly the same partition function $2(1+e^{-E/T})$ give the following results throughout a nonzero window.
+
+* Group by energy. Then $A=H(p)$, $B=M=0$, $D=(E/T)^2p(1-p)$.
+* Put one state of each energy into each of two basins. Then $A=\log 2$, $M=D=0$, $B=(E/T)^2p(1-p)$.
+* Isolate one excited state. It has weight $p/2$, enthalpy $E$ and zero entropy. The other basin has smaller enthalpy and strictly positive entropy. Consequently $M<0$ and $A=H(p/2)$.
+
+All three have $X=\log2+H(p)$ with exactly the same excess heat capacity. Their configurational ratios can even move in opposite directions as $T$ rises. The first increases and the second decreases. This ambiguity concerns an inference without basin labels. It does not authorize changing a fixed physical quench convention part way through a calculation. It shows why the covariance and intrabasin heat response cannot be supplied by an arbitrarily accurate calorimetric curve alone. No material-specific estimate of those terms is claimed.
