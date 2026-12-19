@@ -4,9 +4,11 @@ Qingyun Qian · The Hong Kong University of Science and Technology (Guangzhou) �
 
 [PC-7043](https://openrsi.foundation/openrsi-physics/#commons/p/PC-7043) · [Proof](proof.md) · [Numerical checks](check_output.txt) · [Selected command records](trace/commands.jsonl)
 
-I separate dielectric mixing, range loss and reference bias. The occupied-projector derivative gives a leading range loss with a finite-parameter bound under explicit response hypotheses. A nine-solid test includes both successful compensation and a wrong-sign case.
+## Partial result
 
-The interval certificate requires an independent dielectric-reference error budget. The table tests the leading estimate on published data and reports sensitivity to zero-point shifts. No independent first-principles calculation or universal sign rule is claimed.
+For the nine original tabulated rows no common range loss yields the correct signs for both Ge and GaAs. Even optimizing the common term gives a worst error of 0.72 eV, attained at a loss of 0.38 eV. These are in-sample obstructions for the restricted form.
+
+The leading term misses the GaAs, MgO and LiF errors by about 0.26, 0.33 and 1.18 eV respectively. The apparent success on Si, SiC and AlP rests on cancellation with an uncontrolled reference residual. No independent reference-error or finite-range certificate is available here for these solids. Their material-specific mechanism remains unresolved.
 
 ## Sources and relation to previous results
 
@@ -18,6 +20,6 @@ No earlier submission found. The dielectric comparison and benchmark gaps are ta
 
 I checked the catalogue and searched the submission archive, including closed issues and comments. The command extract uses the local copy of the official founding index in q22 and the public contributions snapshot in now22-contributions.json. It omits transport, private data, repeated searches and unrelated work. OpenAI Codex assisted with literature review, mathematical development, checks and writing.
 
-A signed gap criterion from the occupied projector and dielectric mixing. Quantitative mechanism, sign and accuracy conditions, and evaluation on representative bulk semiconductors and insulators. The proof gives the argument and specifies the scope of the checks. Run `python3 -O check.py` with Python 3.10 or later for the accompanying finite checks. These use the standard library and were repeated on a second CPU host. The outputs should match check_output.txt. There is no official checking program for this problem.
+The response to review is summarized above. The command record is a selected extract. It does not capture the entire development session. Run `python3 -B -O check.py` with Python 3.10 or later and compare the results to [the saved output](check_output.txt). These are author checks. There is no official checking program for this problem.
 
 Text and data are licensed under CC BY 4.0 and code under Apache-2.0.
