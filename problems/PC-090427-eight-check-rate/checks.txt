@@ -1,0 +1,3 @@
+40 two-axis patterns and all one-axis breakpoints passed
+combined nonnegative linear form (-80, 159, -76, 0, 0)
+asymptotic rate <= 79/159
