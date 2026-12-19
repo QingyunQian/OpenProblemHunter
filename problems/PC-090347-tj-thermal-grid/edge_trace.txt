@@ -1,0 +1,5 @@
+maximum duplicated parent block discrepancy 2.1871393585115584e-14
+20 2 records 142 max measured residuals [8.850005e-13, 6.295793e-13]
+20 0 records 140 max measured residuals [2.799194e-12, 1.983908e-12]
+direct endpoint J=0.31684 delta-.25=+0.000028187439 error=0.000000262
+direct endpoint J=0.316939 delta-.25=-0.000005325996 error=0.000000262
