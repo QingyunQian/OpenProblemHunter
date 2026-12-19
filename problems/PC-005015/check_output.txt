@@ -1,0 +1,13 @@
+O8 dressed [1, 36, 402, 3064, 18351, 93300]
+heavy indices 7 11 closed (-,+) 0 1 open n=0,1,2 0 66 136
+heavy indices 27 41 closed (-,+) 0 1 open n=0,1,2 0 66 136
+heavy indices 71 90 closed (-,+) 0 1 open n=0,1,2 0 66 136
+two-trace heavy-only tests 153 PASS
+Ford x -4 expected 0 abs error 4.80748e-22 tail <= 1.34366e-20
+Ford x -2 expected 0 abs error 4.26235e-22 tail <= 1.34037e-20
+Ford x -1 expected 1 abs error 5.6517e-22 tail <= 1.33873e-20
+Ford x 0 expected 24 abs error 2.89114e-23 tail <= 1.33709e-20
+Ford x 1 expected 324 abs error 8.06548e-23 tail <= 1.33873e-20
+Ford x 2 expected 3200 abs error 1.93643e-23 tail <= 1.34037e-20
+Ford x 3 expected 25650 abs error 5.92117e-22 tail <= 1.34201e-20
+PASS
