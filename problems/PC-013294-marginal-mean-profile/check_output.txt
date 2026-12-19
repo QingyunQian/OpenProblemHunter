@@ -1,2 +1,7 @@
 j 1 bulk 47.91658410 log friction difference 0.06596160
 j 2 bulk 42.95813504 log friction difference 0.06492818
+spread, envelope tolerance, corrected tolerance 1.0 2.7755575615628914e-17 0.0
+spread, envelope tolerance, corrected tolerance 1.01 0.002842366940436658 0.004975124378109458
+spread, envelope tolerance, corrected tolerance 1.1 0.027172033190061895 0.04761904761904766
+spread, envelope tolerance, corrected tolerance 2.0 0.19288682865259082 0.3333333333333333
+spread, envelope tolerance, corrected tolerance 10.0 0.5588357868299675 0.8181818181818182

@@ -31,3 +31,13 @@ by exchanging the area and shear integrals. Thus an overlap error bound is obtai
 Let $F(R)>0$ be the reference bulk curve, and assume each actual curve is within $|\log(U_b^+/F)|\le\epsilon$ over the compared range. At matched $Re_b=R U_b^+$, if $d\log(RF)/d\log R\ge\mu>0$, each $|\log(R/R_{\rm ref})|\le\epsilon/\mu$ by the mean-value theorem. For $C_f=2(R/Re_b)^2$, two such solutions differ in log friction by at most $4\epsilon/\mu$. This conversion avoids silently matching friction Reynolds numbers instead of bulk Reynolds numbers.
 
 The predicted agreement fails when extension or concentration caps $m$ too early, degradation or shear thinning changes inner matching, Reynolds number leaves no shared overlap, or $E/K$ stays large in a different elastic regime. Equal means alone cannot identify the dynamics. The script checks both area weights using an explicit matched profile and verifies the friction comparison.
+
+## A sharp common-slope falsification test
+
+The common value of $a/c$ within the chosen tolerance is an **unproven input** across polymer species, concentrations and sizes. The effective viscosity momentum and energy balances including the two dissipative terms and $W=c^2 K$ are adapted from [Benzi et al. (2005), Eqs. (7), (8), (10)](https://arxiv.org/abs/nlin/0505010), as is the marginal-state selection mechanism. The finite-residual envelope, the two bulk averaging weights and the matched bulk Reynolds number comparison are the extensions here.
+
+For a collection of overlap measurements let $q_i=y_i S_i/\sqrt{t_i}>0$. Write $l=(1-\delta)^2$, $u=(1+\delta)^{3/2}$. The envelope implies the necessary interval
+$$
+ \max_i q_i/u\le A\le \min_i q_i/l.
+$$
+Thus $q_{\max}/q_{\min}>u/l$ rejects the postulated tolerance regardless of a fitted common slope. The smallest tolerance allowed by these inequalities alone is the unique root in $[0,1)$ of $(1+\delta)^{3/2}/(1-\delta)^2=q_{\max}/q_{\min}$ by strict monotonicity. Passing this necessary test does not establish the microscopic closure. If independent residual measurements give $e_i$ and $W_i/t_i$, correct $q_i$ by dividing by $\sqrt{(1-W_i/t_i)(1+e_i)}$. For these corrected positive ratios $r_i$ the exact minimal relative tolerance on a common $A$ is $(r_{\max}-r_{\min})/(r_{\max}+r_{\min})$, attained at the arithmetic midpoint of the two extremes. Hence measured residuals can separate a failure of the slope assumption from a failure of small residuals.
