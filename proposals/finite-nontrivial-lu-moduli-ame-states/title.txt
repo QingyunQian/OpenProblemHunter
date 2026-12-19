@@ -1,0 +1,1 @@
+[New problem] Can an AME(N, d) family have finitely many (> 1) local-unitary classes?

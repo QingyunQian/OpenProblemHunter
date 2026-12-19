@@ -1,0 +1,56 @@
+==============================================================================
+SECTION 1: Singleton Moduli Regimes (|M_{N,d}| = 1)
+==============================================================================
+  AME(2, 2) Bell state: cuts=2, norm_err=2.22e-16, max_frob_err=1.57e-16
+  AME(2, 3) Bell state: cuts=2, norm_err=2.22e-16, max_frob_err=1.92e-16
+  AME(2, 4) Bell state: cuts=2, norm_err=0.00e+00, max_frob_err=0.00e+00
+  AME(3, 2) GHZ state: cuts=3, max_frob_err=1.57e-16, phase-deformed I_3=0.250000 (const 1/4)
+  AME(4, 3) IrOA(9,4,3,2): cuts=6, max_frob_err=0.00e+00, exact incidence rank=9/9 (0 free phases), diagonal-LU absorption err=6.75e-16
+  AME(6, 2) 5-wheel graph state: cuts=20, norm_err=0.00e+00, max_frob_err=0.00e+00
+  PASS: All singleton-moduli benchmarks verified.
+
+==============================================================================
+SECTION 2: Infinite-Moduli Regimes (|M_{N,d}| = infinity) & LU Invariants
+==============================================================================
+  2a. AME(3, d) 1-parameter phase family (Ramadas-Lakshminarayan Theorem 2):
+    d=2: Psi(th=0,pi/3,pi/2,pi) = [0.25, 0.25, 0.25, 0.25] (span=0.000000e+00, exact Eq.(40) & random-LU match <1e-12)
+    d=3: Psi(th=0,pi/3,pi/2,pi) = [0.1111111, 0.1028807, 0.0946502, 0.0781893] (span=3.292181e-02, exact Eq.(40) & random-LU match <1e-12)
+    d=4: Psi(th=0,pi/3,pi/2,pi) = [0.0625, 0.0581055, 0.0537109, 0.0449219] (span=1.757812e-02, exact Eq.(40) & random-LU match <1e-12)
+
+  2b. AME(4, 4) IrOA(16,4,4,2) over F_4 (Rather et al. 2023; Ramadas-Lakshminarayan 2025):
+    Exact incidence rank=13/16 (3 essential phase parameters); Klein-4 invariant (29+3cos(th))/8192 = [0.0039062, 0.0037231, 0.00354, 0.0031738] (span=7.324219e-04)
+
+  2c. AME(5, 2) ((5,2,3)) code & binary-tetrahedral transversal group (Tan 2026):
+    Transversal group |W|=24, projective |W/{+-I}|=12 (=|A_4|); J(0,{1,2},{3,4}) = (7+cos(8th))/16 on [0,pi/4] = [0.5, 0.46875, 0.40625, 0.375, 0.5] (random-LU match <1e-12)
+
+  2d. AME(5, 3) 27-term 1-parameter family (Ramadas-Lakshminarayan Theorem 3, Eqs. 45-46):
+    AME(5, 3) cuts=10 verified (<1e-14); degree-3 Eq.(46) invariant = [0.0123457, 0.0105167, 0.0086877] (span=3.657979e-03)
+  PASS: All infinite-moduli families & polynomial LU invariants verified.
+
+==============================================================================
+SECTION 3: Open Frontier Calibration (N >= 6, d >= 3) & Minimal-Support Threshold
+==============================================================================
+  Corollary 2 threshold d^{floor(N/2)} > N*d - (N - 1) (where IrOA minimal-support => |M|=inf):
+    N \ d |  2      3      4      5      6      7
+    ------+------------------------------------------
+       3  |no (-2)no (-4)no (-6)no (-8)no (-10)no (-12)
+       4  |no (-1)no (+0)YES(+3)YES(+8)YES(+15)YES(+24)
+       5  |no (-2)no (-2)no (+0)YES(+4)YES(+10)YES(+18)
+       6  |YES(+1)YES(+14)YES(+45)YES(+100)YES(+185)YES(+306)
+       7  |no (+0)YES(+12)YES(+42)YES(+96)YES(+180)YES(+300)
+       8  |YES(+7)YES(+64)YES(+231)YES(+592)YES(+1255)YES(+2352)
+
+  Explicit AME(6, 3) F_3 graph state (smallest open cell): cuts=20, norm_err=0.00e+00, max_frob_err=1.21e-16
+  Pandya (2026) isolated AME(9, 6) LU-orbit real dimension: N*d^2 - (N - 1) = 316 (exact match).
+  PASS: Open-frontier benchmarks calibrated.
+
+==============================================================================
+SECTION 4: Negative Controls (Non-AME States Correctly Rejected)
+==============================================================================
+  3-qubit |W_3> vs AME(3, 2): max_frob_err=0.235702 (exact sqrt(2)/6 = 0.235702 > 0, rejected)
+  4-qubit |GHZ_4> vs AME(4, 2): max_frob_err=0.500000 (exact 1/2 > 0, rejected)
+  PASS: All negative controls behaved as expected.
+
+==============================================================================
+ALL CHECKS PASSED in 0.8088 s (pure Python 3 standard library).
+==============================================================================
