@@ -1,6 +1,8 @@
 # A recurrent source in a primitive two-dimensional thermal dynamics
 
-There is an affirmative construction if local thermal dynamics may have local kinetic selection rules. The chain below is reversible and ergodic even on logical sectors. It is inhomogeneous. The energy-changing bath is concentrated at a source, while energy-neutral diffusion acts everywhere. There is no size-dependent rate prefactor. The distinction from a uniformly positive pair-creation rate on every edge is essential.
+**Partial result.** A toric code with an inhomogeneous equilibrium bath has a constant energy barrier and a final recovery with infidelity at most 8t/(⌊L/4⌋−1). Pair exchange is active on a fraction 1−O(1/L) of the edges. Every winding route uses a narrow, diffusive passage. At every diverging sequence of readout times the syndrome density converges in probability to the positive Gibbs density.
+
+First consider the restricted one-source construction. It does not settle thermal protection at bulk defect density. The chain below is reversible and ergodic even on logical sectors. It is inhomogeneous. The energy-changing bath is concentrated at a source, while energy-neutral diffusion acts everywhere. There is no size-dependent rate prefactor. The distinction from a uniformly positive pair-creation rate on every edge is essential.
 
 ## Local construction
 
@@ -29,3 +31,31 @@ This is protection by a bath-dependent trajectory bottleneck. It does not give a
 ## Regression
 
 Check connectivity including winding parities on small tori for one graph. The second graph is isomorphic.
+
+## Separating slow injection from a rare winding path
+
+The single bond on each graph has a serious limitation. By time $t$ one graph has expected population at most $2e^{-2\beta}t$ when started empty, whereas the Gibbs population is asymptotic to $L^2/(1+e^\beta)$. Thus the first construction stays dilute at $t=O(L^2/\log L)$ at fixed temperature. Locality and the KMS ratio concern support and reversibility. They do not guarantee comparable thermalization rates in space. The single-spin coupling in [Eq. (19) and the following discussion](https://arxiv.org/pdf/1601.01324#page=4) motivates the stronger comparison. The following modification separates the injection objection from the geometry of the bath.
+
+### A bath with extensive sources and two passages
+
+On each of the two syndrome graphs keep the full open square $D=\{1,\ldots,L-1\}^2$ with all internal bonds, the horizontal and vertical periodic circles through $o=(0,0)$, and just one attachment $p=(1,0)$ to $(1,1)$. Omit other edges. On $D$ use all three rates of the previous model. On the circles and attachment allow only the rate-one neutral swap. Use the same dephasing. Independent projected couplings for the two species are local even when they share spins. The active fraction for pair exchange is $(L-1)(L-2)/L^2$. The modifications occupy only $O(L)$ bonds. This graph is connected. All the earlier primitivity and detailed-balance arguments hold. In particular one endpoint of a pair can stay in the square while the other walks through the attachment, around either cycle and back, at energy two throughout the excursion.
+
+Let $H=\{o,p\}$. Mark as dangerous either vertical vertex at circle distance $R=\lfloor L/4\rfloor$ from $o$, or the vertices at distance $R$ from the corresponding ends of the long horizontal arc from $p$ to $o$ (exclude their direct edge). On each graph there are four directed departures from $H$ towards these targets. Following a stirring label until return to $H$ or its first target gives a symmetric nearest-neighbor walk on $[0,R]$ starting at 1. Other labels do not change its clocks. It reaches $R$ first with probability $1/R$ by the linear harmonic function. This counts even eventual successes of departures initiated before readout. Each departure edge rings at rate one. Hence the probability of any hit on either graph by time $t$ is at most $8t/R$, which implies the slightly looser stated bound for $R>1$.
+
+Before a hit, every error is represented inside $D$ with a tree attached. Fictitious transpositions of identical occupations cancel modulo two, including at unoccupied target edges. All cycles in this support are homologically trivial in the torus. At readout pair the defects using the connected safe graph independently on the two species, and use any fallback on unreachable syndromes. Pairing leaves only stabilizers on the good event. The estimate is independent of the number of created pairs and holds for entangled inputs. Taking $t=\sqrt L$ gives vanishing error. Taking $t$ a sufficiently small fixed multiple of $L$ gives any prescribed fixed positive error budget.
+
+### The bulk actually reaches its thermal defect density
+
+Here is a relative-entropy proof valid at **every** $t_L\to\infty$. Use one graph, put $N=L^2$, and let $\pi$ be product Bernoulli of parameter $p_\beta=(1+e^\beta)^{-1}$, without conditioning on total parity. It is invariant even though our law $\mu_t$ has even parity. Let $D(t)=D(\mu_t\Vert\pi)$. Then $D(0)=N\log(1+e^{-\beta})$ and the entropy production $-D'(t)$ is the sum of nonnegative edge contributions by reversibility.
+
+Tile the bulk with disjoint $k$ by $k$ squares for fixed $k\ge2$. The leftover set has size $O(kL)$. The chain rule and reduction of conditional entropy under further conditioning bound $D(t)$ above by the sum of block divergences conditioned on the whole complement, averaged over that complement, plus $O_\beta(kL)$ for leftover sites. In a block the parity is fixed by the complement. Replacing the block product reference by its conditional parity law costs at most
+$C_\beta=-\log(\min(p_\beta,1-p_\beta))$, since either parity has probability at least that minimum.
+
+Internal transitions on this finite block are irreducible within either parity. Its divergence from parity equilibrium is bounded by $C_{k,\beta}$ times its internal entropy production. For a direct proof let $f$ be a density relative to the finite equilibrium distribution. Then $\mathrm{Ent}(f)\le\mathrm{Var}(f)$ by $\log f\le f-1$. The finite reversible gap bounds the variance by the Dirichlet form divided by the gap. Since $f$ is bounded by the inverse smallest equilibrium mass, the Dirichlet form is at most this same inverse mass times the entropy production, by the mean value inequality for $\log$. Use limits at zero. Averaging conditional internal productions gives exactly their terms in the global production, as an internal flip never changes the conditioning variables. Therefore
+$$
+ D(t)\le C_\beta N/k^2+O_\beta(kL)+C_{k,\beta}[-D'(t)] .
+$$
+Average from zero to $t_L$ and use monotonicity to bound $D(t_L)$ by that average. Divide by $N$, first send $L\to\infty$, then $k\to\infty$. This gives $D(t_L)=o(N)$. For any fixed density deviation event $A$ the product-law probability is exponentially small in $N$, while binary data processing gives
+$\mu_{t_L}(A)\log(1/\pi(A))\le D(t_L)+\log2$. This proves the density claim, including during the growing storage window. It asserts neither global equilibration in trace distance nor equilibrium of the logical sectors.
+
+The protection is kinetic. The contact bottleneck here is built into the allowed moves and the gambler's-ruin factor comes from path probabilities. It is not an intrinsic property of the toric-code Hamiltonian under generic thermal coupling. The [collar example](https://github.com/OpenRSI-Foundation/physics-commons/issues/3144) retains hopping everywhere and uses a finite-time displacement estimate instead.

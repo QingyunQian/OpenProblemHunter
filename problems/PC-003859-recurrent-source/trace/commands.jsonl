@@ -2,3 +2,4 @@
 {"command":"gh api -X GET search/issues -f q='repo:OpenRSI-Foundation/physics-commons in:title,body,comments \"PC-3859\" OR \"PC-003859\" OR \"Two-dimensional quantum self-correction\"' -F per_page=100 --jq '[.total_count,.incomplete_results],(.items[]|[.number,.title[:82]])'","output":"[0,false]\n"}
 {"host":"A","command":"date -u && python3 -O check.py","output":"Fri Dec 18 15:27:07 UTC 2026\n2 32\n3 1024\n"}
 {"host":"B","command":"date -u && python3 -O check.py","output":"Fri Dec 18 15:27:07 UTC 2026\n2 32\n3 1024\n"}
+{"stage":"additional tests for #3145","command":"date -u; nice -n 18 python3 -B -O check.py >check_output.txt; tail -4 check_output.txt","output_tail":"Sat Dec 19 13:54:42 UTC 2026\n2 32\n3 1024\n33 passage graphs, harmonic probabilities and safe lifts passed\n"}
