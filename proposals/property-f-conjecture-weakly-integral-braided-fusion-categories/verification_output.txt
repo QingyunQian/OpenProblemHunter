@@ -1,0 +1,19 @@
+[1] Ising UMTC (weakly integral: FPdim(C) = 4 in Z)
+  FPdim(sigma) = 1.414213562373 (sqrt(2)), FPdim(Ising) = 4.000000000000
+  B_3: unitarity_err=6.29e-16, braid_err=2.42e-16, |rho_3(B_3)|=192, projective_order=24 (|S_4|)
+  B_4 (Majorana C^4): max_braid_err=1.92e-16, |rho_4(B_4)|=1536, projective_order=192 (|2^3 x| S_4|, finite)
+[2] Z_3-Metaplectic / SO(3)_2 UMTC (weakly integral: FPdim(C) = 12 in Z)
+  FPdim(X_1) = 1.732050807569 (sqrt(3)), FPdim(SO(3)_2) = 12.000000000000
+  B_3 (Gaussian 3x3): unitarity_err=9.86e-16, braid_err=7.59e-16, |rho_3(B_3)|=24 (|SL(2, F_3)|), projective_order=24 (finite)
+[3] Fibonacci UMTC (NOT weakly integral: FPdim(C) = (5 + sqrt(5))/2 not in Z)
+  FPdim(tau) = 1.618033988750 (phi), FPdim(Fib) = 3.618033988750 (irrational)
+  B_3: unitarity_err=2.33e-16, braid_err=3.60e-16, det(s1*s2^-1)=1.000000000000
+  Kronecker proof: Tr(s1*s2^-1) = 0.381966011250 = (3 - sqrt(5))/2, Galois conjugate = 2.618033988750 > 2 => NOT root of unity => INFINITE ORDER!
+  Direct power check: min_{1<=k<=5000} ||w^k - I||_F = 7.852099e-04 > 0
+[4] Weakly integral braided FPdim taxonomy (ENO 2011 + Dong 2026 + Green-Nikshych 2021)
+  Covered dimensions in [1, 1799]: 1799 / 1799 (100% by ENO + Dong criteria)
+  Smallest uncovered integer FPdim: 1800 = 2^3 * 3^2 * 5^2
+  Next uncovered integer FPdims: [2700, 3528, 3600, 4500]
+  Smallest uncovered odd integer FPdim: 33075 = 3^3 * 5^2 * 7^2
+Elapsed: 0.3106 s
+ALL CHECKS PASSED

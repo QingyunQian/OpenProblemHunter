@@ -1,0 +1,19 @@
+[1] Single-mode pure-loss channel E_gamma trace preservation & unencoded Fock-01 baseline
+  Pure-loss Kraus completeness (gamma=0.1, dim=72, n<=45): err=3.43e-14
+  Unencoded Fock-01 (nbar=0.5, gamma=0.1): 1 - F_id = 0.050658, 1 - F_Petz = 0.093188 (satisfies 1/2*(1-F_Petz) <= 1-F_id <= 1-F_Petz)
+[2] Canonical single-mode bosonic qubit codes under pure loss (gamma = 0.10)
+  Binomial code (L=1, nbar=2.0, rank 4): 1-F_Petz(0.10)=3.161631e-02, 1-F_Petz(0.01)=3.581190e-04 (ratio=88.3 -> O(gamma^2))
+  Cat (N=2, alpha=1.537, nbar=2.321):   1-F_Petz(0.10) = 4.830872e-02
+  Cat (N=3, alpha=sqrt5, nbar=5.058):   1-F_Petz(0.10) = 3.196926e-02
+  Binomial (L=2, nbar=4.500):           1-F_Petz(0.10) = 1.998789e-02
+  Square GKP (nbar=4.9999):             1-F_Petz(0.10) = 1.080350e-03
+  Hexagonal GKP (nbar=4.9999):          1-F_Petz(0.10) = 5.816743e-04
+  Verified strict ordering at gamma=0.10, nbar<=5: Hex-GKP < Sq-GKP < Bin(L=2) < Cat(N=3) < Fock-01 (Sq/Hex ratio = 1.857x)
+[3] Infinite-energy GKP dual-lattice theta series (Zheng et al. 2024 Eq. 22) & 2D lattice packing
+  gamma=0.10: eps_sq=7.2495e-07 (-g ln eps=1.41372), eps_hex=1.2206e-07 (-g ln eps=1.59187)
+  gamma=0.05: eps_sq=1.0925e-13 (-g ln eps=1.49226), eps_hex=1.6194e-15 (-g ln eps=1.70284)
+  gamma=0.02: eps_sq=3.7392e-34 (-g ln eps=1.53938), eps_hex=3.7815e-39 (-g ln eps=1.76941)
+  Exact asymptotic exponents: c_sq = pi/2 = 1.57079633, c_hex = pi/sqrt(3) = 1.81379936 (ratio 1.154701)
+  2D symplectic lattice packing max (Thue): max |Lambda_0|_min^2 = 1.15470054 = 2/sqrt(3) at tau=(-0.500, 0.866025)
+Elapsed: 0.3698 s
+ALL CHECKS PASSED

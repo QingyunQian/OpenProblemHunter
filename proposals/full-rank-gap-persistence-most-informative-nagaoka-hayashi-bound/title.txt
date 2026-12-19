@@ -1,0 +1,1 @@
+[New problem] Does the full-rank gap persistence theorem hold between the most informative and Nagaoka-Hayashi multiparameter estimation bounds?

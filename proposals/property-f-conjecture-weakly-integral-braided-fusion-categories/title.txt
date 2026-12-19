@@ -1,0 +1,1 @@
+[New problem] Does every weakly integral braided fusion category over C satisfy Property F?
