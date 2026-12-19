@@ -1,0 +1,5 @@
+rank 1 weight profiles 3 even classes only
+rank 2 weight profiles 4 even classes only
+rank 3 weight profiles 1 even classes only
+rank-four simplex has length 15 with all multiplicities one
+affine 4-cube weight check passed
