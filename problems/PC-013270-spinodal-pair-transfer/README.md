@@ -6,7 +6,7 @@ Qingyun Qian · The Hong Kong University of Science and Technology (Guangzhou) �
 
 ## Partial result
 
-I derive the harmonic attenuation factor and correct the event variance to 1/[M(M−1)]. With 32 accepted particles and a million events in each sample the null standard error is 4.49 × 10⁻⁵. I extend the variance to multiplicity-weighted samples and exhibit flow with identical one-particle marginals that mimics the signal.
+The added result is the combined clump-to-final-state harmonic attenuation law $\Delta_k = |B_k|^2 C_k^{\rm source}$ in an independent linear tracer transport model, combining clump angular width, blast-wave freeze-out, angular diffusion, Poisson deflections, isotropization, acceptance cancellation, and flow-mimicry counterexamples with identical one-particle marginals. The two-particle $Q$-cumulant estimator $(|Q_k|^2-M)/[M(M-1)]$ with event weight $M(M-1)$ (and its uncorrelated-null variance $1/[M(M-1)]$, giving standard error $4.49\times 10^{-5}$ at $M=32$ and $10^6$ events per sample) follows Bilandzic, Snellings, and Voloshin (`arXiv:1010.0233`, Eqs. (9) and (16)), and the radial Boltzmann factor $I_k(\kappa)/I_0(\kappa)$ is the standard blast-wave Bessel result (`arXiv:hep-ph/0101136`, Eq. (2)); neither is claimed as new.
 
 The transfer factor uses independent tracer transport. I compare the observable to moving thermal sources, mixed events and the small count-fluctuation effects seen in UrQMD. A matched cascade calibration with correlated backgrounds is still missing. The corrected variance is checked by exhaustive enumeration using phases with the required first two moments.
 
@@ -14,7 +14,9 @@ The transfer factor uses independent tracer transport. I compare the observable 
 
 No prior solution issue found. I use a pair-weighted azimuthal statistic and propagate its amplitude through an explicitly solvable hadronic stage.
 
-[Spinodal signals](https://arxiv.org/abs/nucl-th/0406031), [momentum discrimination](https://arxiv.org/abs/1906.06562), [proton fluctuations](https://arxiv.org/abs/2211.13200).
+- A. Bilandzic, R. Snellings, and S. Voloshin, *Flow analysis with cumulants: Direct calculations*, *Phys. Rev. C* 83, 044913 (2011), https://arxiv.org/abs/1010.0233 (Eqs. (9) and (16)).
+- P. Huovinen, P. F. Kolb, U. Heinz, P. V. Ruuskanen, and S. Voloshin, *Radial and elliptic flow at RHIC: further predictions*, *Phys. Lett. B* 503, 58–64 (2001), https://arxiv.org/abs/hep-ph/0101136 (Eq. (2)).
+- [Spinodal signals](https://arxiv.org/abs/nucl-th/0406031), [momentum discrimination](https://arxiv.org/abs/1906.06562), [proton fluctuations](https://arxiv.org/abs/2211.13200).
 
 [Randrup, Sec. III](https://arxiv.org/abs/nucl-th/0406031) and [the UrQMD fluctuation study](https://arxiv.org/abs/2211.13200).
 
