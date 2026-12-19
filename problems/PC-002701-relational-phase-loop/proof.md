@@ -28,3 +28,13 @@ $$\Delta_{\rm hold}=\frac{GMmT}{\hbar}\left(\frac2R-\frac1{R+d}-\frac1{R-d}\righ
 The relative separations make the branches inequivalent even if isolated source metrics would be related by translation. Use a distant massive support with recoil and field included in the branch data. Its mixed gradient must be bounded or subtracted. The displayed term is the point-source contribution, not an assertion that the support has no field. Take the difference at two hold durations with matched smooth ramps to remove ramp phases. Establish each stationary field causally before the hold, wait for transients to pass, and recombine sufficiently slowly to limit radiative distinguishability. Residual radiation and recoil enter $\eta_j$. No instantaneous remote change of the field is used.
 
 The prescription applies to a specified coherent sector. Without access to phase-preserving recombination, every block-diagonal measurement has exactly the same probabilities in the mixture.
+
+## Scope, attribution and a support error budget
+
+The four-branch combination is the same mixed Newtonian phase used in [Bose et al. (2017)](https://arxiv.org/abs/1707.06050) in a source–probe assignment. Its reading via different proper times is shared with [Christodoulou and Rovelli (2019)](https://arxiv.org/abs/1808.05842). What is added here is a prescribed reference-field pullback with matched-duration differencing and an explicit loss of interference through the record overlap. This does not construct a background-independent quantum theory of reference bodies.
+
+For a quantitative sufficient support test, pair each support mass element $dm$ between the two source branches during the hold. Suppose its paired positions differ by at most $a(dm)$ and the straight interpolation between positions stays at distance at least $R_s(dm)>0$ from every point on the segment between the two probe arms. The Newtonian kernel $1/|x-y|$ has Hessian eigenvalues $(2,-1,-1)/|x-y|^3$. Integrating the mixed derivative along both segments bounds the absolute support contribution per unit time by
+$$
+ \frac{2Gm d}{\hbar}\int\frac{a(dm)}{R_s(dm)^3}\,dm .
+$$
+For rigid compensation of center-of-mass recoil by a support of mass $M_s$ with displacement $Md/M_s$ and separation at least $R_s$, the ratio to the displayed source signal is at most $R(R^2-d^2)/R_s^3$. This gives a geometry test, independent of simply making the support heavy. For time-varying supports integrate the bound over the two unmatched time intervals. Without a position pairing and distance bounds no small support error is claimed. The calculation assumes a prescribed coherent sector, static weak fields, a test probe and leading order only. Recoil which labels the path can still destroy the visibility.
