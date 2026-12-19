@@ -1,0 +1,1 @@
+radial gain 76.260736941 response [0.3 0.4]

@@ -1,0 +1,4 @@
+sharp cosmic lower bound 9/20
+midpoint branch 1/2
+midpoint branch 16/25
+midpoint branch 32/49
