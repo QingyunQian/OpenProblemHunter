@@ -14,3 +14,22 @@ for theta,d in ((0,0),(.15,.4)):
         if abs(D-(theta*(z-U)+w-C)/(S+U))>1e-12:raise ArithmeticError
         if not theta and D!=0:raise ArithmeticError
         if h in (1,5,10):print("growth",h,D)
+
+from fractions import Fraction as Fr
+def deviations(kappa):
+    th,b,d=Fr(1,2),Fr(1,2),-Fr(1,2)
+    a=th-kappa
+    V=Fr(3,4)/(1-d*d)
+    C=b*d*V/(1-a*d)
+    U=(b*b*V+2*a*b*C+Fr(3,14))/(1-a*a)
+    x,y=U,C
+    slopes=[]
+    for h in range(1,41):
+        x,y=a*x+b*y,d*y
+        slopes.append((th*(x-U)+y-C)/(4+U))
+    return (5+th*U+C)/(4+U),slopes
+base,slopes=deviations(Fr(3,4))
+if base!=Fr(35,32) or any(slopes):raise ArithmeticError
+for kappa in (Fr(2,3),Fr(4,5)):
+    if not any(deviations(kappa)[1]):raise ArithmeticError
+print("nonzero elasticity level slope",base,"40 exact zero slopes and two broken balances")

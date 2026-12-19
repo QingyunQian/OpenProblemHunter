@@ -6,3 +6,4 @@ level 1.1844711777063905
 growth 1 -0.0036830435358775884
 growth 5 -0.00696597515117095
 growth 10 -0.007243309408235989
+nonzero elasticity level slope 35/32 40 exact zero slopes and two broken balances

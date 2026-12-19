@@ -32,3 +32,16 @@ For an exact case set $\theta=d=0$ with $0<\rho<1$. Positive productivity shocks
 ## Discrimination
 
 Estimate persistent capacity from independent infrastructure, supported employment and pre-period city data, not current output. Estimate $\theta$ from exogenous resident changes at fixed capacity, the cost response from housing and consumption costs, and $a,b,d$ from lagged population deviations and productivity innovations. Test the restrictions on $a,b$ independently of $B,D_h$. The exact example predicts positive migration after an unexpected productivity premium, transitory population dilution of per-resident pay, and no persistent output gain from population innovations. Estimate $S,U,C$ with independent population-error controls. For bin separation $l$ in log size and tolerance $\delta$ in log growth require $|D_h|l\le\delta$ together with the level inequality. Noncapitalized permanent rents, common regional shocks correlated with size and boundary changes call for new estimates.
+
+## A case where the migration and cost coefficients matter
+
+In the original $\theta=d=0$ case the growth cancellation holds for *any* stable migration rule of the specified form. This is an independence assumption on the productivity innovation. Here is a different cancellation in which both elasticities enter. Take $\theta>0,U>0,b>0$. Under the stated stability conditions,
+$$
+ D_h=0\text{ for every positive integer }h
+ \quad\Longleftrightarrow\quad C=-\theta U,\qquad a=d+\theta b .
+$$
+Indeed taking $h\to\infty$ gives the first equality, then $h=1$ gives the second. Conversely the row vector $(\theta,1)$ is a left eigenvector of the transition matrix with eigenvalue $a$. Future output deviations therefore have covariance $a^h(\theta U+C)$ with $u_t$, proving sufficiency. Since $C=bdV/(1-ad)$ this mechanism requires negatively autocorrelated productivity shocks for $V>0$.
+
+Take $\mu=1,\rho=1/2,\kappa=3/4,\theta=1/2,d=-1/2$ and innovation variances $\sigma_\zeta^2=3/4,\sigma_\xi^2=3/14$. Then $a=-1/4,b=1/2,V=1,C=-2/7,U=4/7$. For $\beta=5/4,S=4$ the level slope is $35/32$ while every growth slope vanishes. At fixed shock parameters changing the crowding cost changes $a$ but not $d+\theta b$, hence breaks exact all-horizon equality. This is a testable restriction, not a generic consequence of migration.
+
+[Bettencourt (2020)](https://doi.org/10.1126/sciadv.aat8812) already connects stochastic growth and preservation of scaling through income and cost balancing. Here the increment is an explicit horizon-by-horizon conditional projection, including an if-and-only-if cancellation test for the two-state dynamics. Superlinear capacity productivity, capitalization of persistent rents, fixed capacities and the common trend are all assumed. Neither the origin of the common trend nor the empirical validity of the negative shock persistence is established here.
