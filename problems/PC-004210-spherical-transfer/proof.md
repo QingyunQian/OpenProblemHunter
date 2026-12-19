@@ -6,7 +6,7 @@ The outward total energy flux is $\Pi=\frac12\sum_\pm F(z^\mp,z^\pm,z^\pm)$ by t
 $$ F(p,t,t)+F(t,p,t)+F(t,t,p)+F(p,p,t)+F(p,t,p)+F(t,p,p)+F(p,p,p) $$
 with the first index carrying the opposite sign. This is a closed diagnostic from third moments, allowing imbalance and phase cancellations. In particular $F(t,p,p)$ can be leading even for strictly perpendicular gradients. Small parallel derivatives only suppress advection by a purely parallel **first** entry.
 
-Here is a sufficient test requiring no third moments of the omitted polarizations. For a smooth convolution with kernel $G_\ell$ instead measure filtered resolved energy ($P$ on both contributing factors). Write $a_3=\sup_{r\in\mathrm{supp}\,G_\ell}\|\delta_r a\|_3$ with normalized spatial norms, using a smooth compact kernel of unit mass, nonnegative. Integration by parts gives $F=-\langle\nabla Pc:[P(a\otimes b)-Pa\otimes Pb]\rangle$ with the advective index contracted against the derivative. Subtracting resolved advection costs zero. The bracket is a covariance of increments and has norm at most $2a_3 b_3$ in $L^{3/2}$ by Hölder. Thus with $T=\max t_3^\pm$, $U=\max p_3^\pm$,
+Here is a sufficient test requiring no third moments of the omitted polarizations. For a smooth convolution with kernel $G_\ell$ instead measure filtered resolved energy ($P$ on both contributing factors). Write $a_3=\sup_{r\in\mathrm{supp}\,G_\ell}\|\delta_r a\|_3$ with normalized spatial norms, using a smooth compact kernel of unit mass, nonnegative. For $b=c$, integration by parts gives $F=-\langle\nabla Pc:[P(a\otimes b)-Pa\otimes Pb]\rangle$ with the advective index contracted against the derivative. For different $b,c$ this identity holds **only after symmetrizing** those two slots, because the discarded resolved terms sum to $\langle Pa\cdot\nabla(Pb\cdot Pc)\rangle=0$. The expanded total contains every required partner with identical advector, so this justifies applying the covariance estimate to that sum. The bracket is a covariance of increments and has norm at most $2a_3 b_3$ in $L^{3/2}$ by Hölder. Thus with $T=\max t_3^\pm$, $U=\max p_3^\pm$,
 $$|\Pi-\Pi_T|\le 2\|\nabla G_\ell\|_1[(T+U)^3-T^3].$$
 A small right side compared to measured $|\Pi_T|$ suffices. In a scale family with toroidal efficiency $|\Pi_T|\ell/T^3$ bounded below, $U/T=o(1)$ suffices. Weak efficiency from alignment demands a stronger check. At finite amplitude one should use the signed seven-term sum if the bound fails. Near constant strength imposes $2B_0\delta b_\parallel=\delta|B|^2-\delta|b|^2$ with scalar $B_0$ the mean magnitude of the reference vector. Thus small fluctuations of strength alone give no small increment parameter.
 
@@ -19,3 +19,36 @@ $$\partial_t\langle(Pc)^2/2\rangle=\langle c\,v\cdot\nabla Pc\rangle=-4VA\langle
 The odd cross term vanishes by reflection. Both strict signs follow by conditioning on the other coordinate, since the square root decreases strictly with the corresponding cosine of double argument and that cosine has zero mean. The whole forward flux here is due to the mandatory parallel component. Rescaling both coordinates by an integer moves the example to arbitrarily high wavenumber. This instantaneous transfer example is not a claim of a stationary cascade or of universal flux fractions. The statistical comparison above is what applies to a stationary ensemble.
 
 The check computes the signed integral by two independent trigonometric forms.
+
+## A stationary finite-amplitude criterion without small parallel polarization
+
+The previous norm estimate loses useful cancellations. Here is a different estimate for statistically stationary counter-propagating fields. Assume equal viscosity and magnetic diffusivity $\nu$, a fixed direction of the uniform mean field, periodic smooth fields with finite moments, and forcing $f^\pm$ in both Elsasser equations. Take the orthogonal cutoff as above. Brackets now include a stationary average. Use the same solenoidal polarizations for the forcing. The same calculation applies to Galerkin truncations retaining the selected modes. Let
+$$
+ I_p=\tfrac12\sum_\pm\langle Pp^\pm\cdot Pf^\pm\rangle,\qquad
+ D_p=\tfrac{\nu}{2}\sum_\pm\langle|\nabla Pp^\pm|^2\rangle.
+$$
+For each sign test the Elsasser equation with its low-pass poloidal component. The mean energy derivative vanishes, the propagation term is skew, and orthogonality removes pressure and the toroidal diffusion contribution. Hence
+$$
+ \tfrac12\sum_\pm F(z^\mp,z^\pm,p^\pm)=I_p-D_p.
+$$
+The toroidal-output remainder after subtracting the purely toroidal transfer is exactly
+$$
+ R=\tfrac12\sum_\pm [F(p^\mp,t^\pm,t^\pm)+F(z^\mp,p^\pm,t^\pm)].
+$$
+Resolve vectors into components along and perpendicular to the mean field, denoted by $\parallel,\perp$. With joint space and ensemble $L^3$ norms define
+$$
+ B=\tfrac12\sum_\pm\big[
+ \|Pt^\pm\|_3(\|p^\mp_\perp\|_3\|\nabla_\perp t^\pm\|_3+
+               \|p^\mp_\parallel\|_3\|\partial_\parallel t^\pm\|_3)
+ +\|p^\pm_\perp\|_3\|z^\mp\|_3\|\nabla Pt^\pm\|_3\big].
+$$
+Indeed the first term follows by resolving the advector. For the second, integrate by parts to put the derivative on $Pt^\pm$, which has no parallel component. Hölder yields $|R|\le B$. Consequently
+$$
+ \Pi-\Pi_T=I_p-D_p+R,\qquad
+ \max(0,|I_p-D_p|-B)\le|\Pi-\Pi_T|\le |I_p-D_p|+B.
+$$
+Thus even for order-one parallel increments, toroidal transfer is leading along any inertial-range family with $B+|I_p-D_p|=o(|\Pi|)$. If only the prediction is available, a bound by $\delta|\Pi_T|$ for $\delta<1$ gives relative error at most $\delta/(1-\delta)$. Conversely a net poloidal input exceeding $B$ forces a discrepancy of at least the difference. The norms are deliberately global and can be pessimistic at large Reynolds number. Small parallel wavenumber alone is insufficient if perpendicular gradients compensate that smallness.
+
+For exactly perpendicular spatial dependence with means removed, $p$ is axial and $B=0$. The two signed contributions then equal the respective injections less resolved dissipation exactly. In particular, below forcing scales with negligible resolved dissipation, a finite fraction of input into the axial variables persists as a finite fraction of the total flux. For magnetic fluctuations preserving magnitude, $p_b=(p^+-p^-)/2$ is the required solenoidal completion of $t_b$ once the parallel component and the mean field are specified (on nonaxial modes). Velocity polarization can also contribute, so the budget is for the completed fields and does not ascribe every poloidal contribution to magnetic geometry. Stationarity and the measured inputs are substantive hypotheses. This does not predict these joint moments from field strength or establish that a specific forced ensemble realizes them.
+
+The added check manufactures stationary Galerkin fields by balancing the projected Fourier nonlinearity, linear propagation and diffusion mode by mode with forcing. It compares the total flux, the toroidal flux, input less dissipation for $p$, and the two cross terms for three tilts and three filters. It replaces each $L^3$ norm by the upper bound given by the sum of Fourier coefficient magnitudes. The forcing serves only to check the budget. These nine cases are not a simulation of developed turbulence.

@@ -1,3 +1,12 @@
 0.2 outward flux 0.000104188 0.000104188
 0.5 outward flux 0.005278538 0.005278538
 0.68 outward flux 0.027759236 0.027759235
+tilt, cutoff squared, total, toroidal, p input less dissipation, remainder 0 1 0.4096 0.064 0.3456 0.0
+tilt, cutoff squared, total, toroidal, p input less dissipation, remainder 0 4 0.2464 0.016 0.2304 0.0
+tilt, cutoff squared, total, toroidal, p input less dissipation, remainder 0 5 0.016 0.016 -0.0 0.0
+tilt, cutoff squared, total, toroidal, p input less dissipation, remainder 1 1 0.375616 0.064 0.331776 -0.02016
+tilt, cutoff squared, total, toroidal, p input less dissipation, remainder 1 5 0.105952 0.016 0.106752 -0.0168
+tilt, cutoff squared, total, toroidal, p input less dissipation, remainder 1 6 0.001696 0.016 -0.017664 0.00336
+tilt, cutoff squared, total, toroidal, p input less dissipation, remainder 2 1 0.272512 0.064 0.317952 -0.10944
+tilt, cutoff squared, total, toroidal, p input less dissipation, remainder 2 8 -0.236672 0.016 -0.118272 -0.1344
+tilt, cutoff squared, total, toroidal, p input less dissipation, remainder 2 9 -0.13184 0.016 -0.00768 -0.14016

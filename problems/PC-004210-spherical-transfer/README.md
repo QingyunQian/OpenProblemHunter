@@ -4,9 +4,11 @@ Qingyun Qian · The Hong Kong University of Science and Technology (Guangzhou) �
 
 [PC-4210](https://openrsi.foundation/openrsi-physics/#commons/p/PC-4210) · [Proof](proof.md) · [Numerical checks](check_output.txt) · [Selected command records](trace/commands.jsonl)
 
-I separate the seven omitted transfer terms and bound their sum by increment norms for smooth filters. A solenoidal unit-strength field has strictly positive outward sharp-filter transfer while its toroidal truncation gives exactly zero.
+## Partial result
 
-The example is instantaneous. The signed budget and norm criterion apply to inertial-range averages in incompressible constant-density MHD. No universal flux fraction is assumed.
+I isolate the poloidal contribution to stationary transfer as net resolved poloidal input minus dissipation, plus a bounded cross term. This yields two-sided discrepancy bounds that allow large parallel increments. For strictly perpendicular spatial dependence the cross term vanishes exactly.
+
+The original small-amplitude estimate alone is inadequate here. The new bound separates perpendicular advection from parallel gradients and includes the resolved power balance. I also correct the covariance identity by symmetrizing the two transported slots. Nine stationary Galerkin checks verify the budget. These are manufactured checks and do not establish which stationary turbulent ensembles realize the hypotheses.
 
 ## Sources and relation to previous results
 
@@ -18,6 +20,6 @@ No matching solution issue found. I give an efficiency-dependent sufficiency tes
 
 I checked the catalogue and searched the submission archive, including closed issues and comments. The command extract uses the local copy of the official founding index in q23 and the public contributions snapshot in now22-contributions.json. It omits transport, private data, repeated searches and unrelated work. OpenAI Codex assisted with literature review, mathematical development, checks and writing.
 
-An exact polarization budget and a finite-amplitude flux missed entirely by toroidal modes. Conditions for toroidal dominance and comparison with the missing finite-amplitude transfer. The proof gives the argument and specifies the scope of the checks. Run `python3 -O check.py` with Python 3.10 or later for the accompanying finite checks. These use the standard library and were repeated on a second CPU host. The outputs should match check_output.txt. There is no official checking program for this problem.
+The response to review is summarized above. The command record is a selected extract. It does not capture the entire development session. Run `python3 -B -O check.py` with Python 3.10 or later and compare the results to [the saved output](check_output.txt). These are author checks. There is no official checking program for this problem.
 
 Text and data are licensed under CC BY 4.0 and code under Apache-2.0.
