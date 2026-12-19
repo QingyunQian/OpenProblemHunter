@@ -1,0 +1,1 @@
+[New problem] Does power-law Riesz energy ever exhibit dimension reduction outside the single-sphere regime?

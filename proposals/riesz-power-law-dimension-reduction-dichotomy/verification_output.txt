@@ -1,0 +1,31 @@
+=== 1. Exact c_{s,d} and b_d vs direct spherical potential U_s^{sigma_1}(e_1) ===
+  Exact rational check (d=5, s=-1): c_{-1,5} = 1.371428571428571 (48/35 = 1.371428571428571), alpha_{-1,5} = 1.846153846153848 (24/13 = 1.846153846153846)
+  d= 5, s=-1.0: U_s^{sigma_1}(e_1) quad=-1.371428571429, exact=-1.371428571429, err=1.55e-15
+  d= 5, s= 1.0: U_s^{sigma_1}(e_1) quad=+0.800000000000, exact=+0.800000000000, err=4.44e-16
+  d= 6, s= 0.0: U_s^{sigma_1}(e_1) quad=-0.291666666667, exact=-0.291666666667, err=1.67e-16
+  d= 6, s= 1.0: U_s^{sigma_1}(e_1) quad=+0.776069817743, exact=+0.776069817743, err=4.44e-16
+  d=10, s=-1.0: U_s^{sigma_1}(e_1) quad=-1.394776129868, exact=-1.394776129868, err=1.55e-15
+  d=10, s= 2.0: U_s^{sigma_1}(e_1) quad=+0.285714285714, exact=+0.285714285714, err=1.11e-16
+
+=== 2. Sharp crossover at s = d - 4 (alpha_{d-4,d} = 2) ===
+  d= 5, s=d-4= 1.0: branch_orig=2.000000000000, branch_loc=2.000000000000, alpha_{s,d}=2.000000000000
+  d= 6, s=d-4= 2.0: branch_orig=2.000000000000, branch_loc=2.000000000000, alpha_{s,d}=2.000000000000
+  d= 8, s=d-4= 4.0: branch_orig=2.000000000000, branch_loc=2.000000000000, alpha_{s,d}=2.000000000000
+  d=10, s=d-4= 6.0: branch_orig=2.000000000000, branch_loc=2.000000000000, alpha_{s,d}=2.000000000000
+
+=== 3. Frostman verification inside single-sphere regime (alpha >= alpha_{s,d}) ===
+  d= 5, s=-1.0, alpha=2.00 >= 1.8462: R_*=0.68571429, min(Phi-C)=+0.00e+00, |E_num-E_exact|=8.88e-16
+  d= 6, s= 0.0, alpha=2.50 >= 1.7143: R_*=0.75785828, min(Phi-C)=+0.00e+00, |E_num-E_exact|=3.33e-16
+  d=10, s= 2.0, alpha=1.50 >= 1.3333: R_*=0.69912042, min(Phi-C)=+0.00e+00, |E_num-E_exact|=4.44e-16
+
+=== 4. Certified Frostman failure outside single-sphere regime (alpha < alpha_{s,d}) ===
+  Origin branch (d=5, s=-1, alpha=1.5 < 1.846154): R_*=0.470204, Phi(0) - Phi(R_*) = -0.04030321 < 0 (sphere fails at origin)
+  Local branch  (d=5, s=1.5, alpha=3.0 < 3.750000): R_*=0.805166, Phi''(R_*) = -0.569714 < 0 (sphere locally unstable)
+
+=== 5. Discretized radial energy check at d=5, s=-1, alpha=3/2 (Fig. 2 benchmark) ===
+  E(single sphere R_*) = -0.21495044, E(radial FW) = -0.22458634 (drop = 0.009636)
+  Mass partition: core (r <= 0.20) = 0.2674, outer shell (0.50 <= r <= 0.66) = 0.7318
+  Origin non-atom check (s=-1, alpha=1.5, m0=0.01, r=1e-4): -m0*r + V(r) = -3.333e-07 < 0
+
+Elapsed: 0.1270 s
+ALL CHECKS PASSED

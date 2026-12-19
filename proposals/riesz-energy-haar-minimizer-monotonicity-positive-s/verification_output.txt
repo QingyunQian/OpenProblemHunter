@@ -1,0 +1,32 @@
+=== 1. Bilyk-Grabner (arXiv:2410.22104) Table 1 reproduction: -log(theta) ===
+  RP^2 (D= 2, a=0.0, b=-0.5, norm=1.000000000000): all > 0 (n=1..14)
+  RP^3 (D= 3, a=0.5, b=-0.5, norm=1.000000000000): all > 0 (n=1..14)
+  RP^4 (D= 4, a=1.0, b=-0.5, norm=1.000000000000): c_8=-8.992e-04, c_10=-1.558e-03, c_12=-1.737e-03
+  CP^2 (D= 4, a=1.0, b= 0.0, norm=1.000000000000): all > 0 (n=1..14)
+  CP^3 (D= 6, a=2.0, b= 0.0, norm=1.000000000000): c_6=-1.132e-03, c_8=-1.293e-03, c_10=-1.142e-03
+  HP^2 (D= 8, a=3.0, b= 1.0, norm=1.000000000000): c_10=-5.899e-06, c_12=-2.744e-05, c_14=-3.029e-05
+  OP^2 (D=16, a=7.0, b= 3.0, norm=1.000000000000): c_6=-2.891e-05, c_8=-1.706e-05, c_10=-8.742e-06
+
+=== 2. Haar-instability perturbation identity (Eq. (18) of arXiv:2410.22104) on RP^4 ===
+  RP^4 (n=8): max|P_8|=9.000000, eps=0.055556 (density >= 0.5), P_8(1)=9.0, m_8=1785.0, F_hat(8)=-8.991729e-04
+  Exact energy drop E_0(mu_z) - E_0(sigma) = -6.349643e-10 < 0 (Haar measure is NOT minimal at s=0)
+
+=== 3. Positive-exponent phase transition on RP^4 (D=4): geodesic vs chordal ===
+  RP^4 CHORDAL  s=-1.0: min_{1<=n<=12} F_hat(n) = +3.585440e-04 > 0
+  RP^4 CHORDAL  s=+0.0: min_{1<=n<=12} F_hat(n) = +6.054131e-03 > 0
+  RP^4 CHORDAL  s=+1.0: min_{1<=n<=12} F_hat(n) = +7.696744e-02 > 0
+  RP^4 CHORDAL  s=+2.5: min_{1<=n<=12} F_hat(n) = +3.145118e+00 > 0
+  RP^4 GEODESIC c_8(s) zero crossing at s_cross = 0.02521972 > 0 (c_8(0)=-8.992e-04)
+  RP^4 GEODESIC s=+0.5: min_{1<=n<=14} F_hat(n) = +6.317527e-03 > 0
+  RP^4 GEODESIC s=+1.0: min_{1<=n<=14} F_hat(n) = +6.275150e-02 > 0
+  RP^4 GEODESIC s=+2.0: min_{1<=n<=14} F_hat(n) = +1.773916e+00 > 0
+  RP^4 GEODESIC s=+3.0: min_{1<=n<=14} F_hat(n) = +6.023289e+00 > 0
+
+=== 4. Schoenberg closed-geodesic obstruction (1 < gamma <= 2) ===
+  gamma=1.00: Q(-theta^gamma; +-1,+-1) = +0.00000000 | Q(-sin^2(theta)) = -0.00000000
+  gamma=1.25: Q(-theta^gamma; +-1,+-1) = -1.11915387 | Q(-sin^2(theta)) = -0.00000000
+  gamma=1.50: Q(-theta^gamma; +-1,+-1) = -2.30647698 | Q(-sin^2(theta)) = -0.00000000
+  gamma=2.00: Q(-theta^gamma; +-1,+-1) = -4.93480220 | Q(-sin^2(theta)) = -0.00000000
+
+Elapsed: 0.0702 s
+ALL CHECKS PASSED

@@ -1,0 +1,1 @@
+[New problem] Does the local Demuth–Hansmann–Katriel Lieb–Thirring bound hold for complex potentials when 0 < gamma < 1?

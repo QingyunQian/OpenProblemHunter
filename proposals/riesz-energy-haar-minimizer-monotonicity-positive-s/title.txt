@@ -1,0 +1,1 @@
+[New problem] Does Haar-measure optimality for positive Riesz exponents propagate to all larger integrable exponents on spheres and projective spaces?

@@ -1,0 +1,35 @@
+=== 1. Exact 1s_{1/2} Dirac-Coulomb ground state (arXiv:2203.13484v2 Eq. (7)) ===
+  nu=0.10: lambda_1(D_0 - nu/|x|) = 0.994987437107, max ODE residual = 4.44e-16
+  nu=0.30: lambda_1(D_0 - nu/|x|) = 0.953939201417, max ODE residual = 4.44e-16
+  nu=0.60: lambda_1(D_0 - nu/|x|) = 0.800000000000, max ODE residual = 4.44e-16
+  nu=0.85: lambda_1(D_0 - nu/|x|) = 0.526782687643, max ODE residual = 4.44e-16
+  nu=0.99: lambda_1(D_0 - nu/|x|) = 0.141067359797, max ODE residual = 4.44e-16
+  nu=1.00: lambda_1(D_0 - nu/|x|) = 0.000000000000, max ODE residual = 8.88e-16
+
+=== 2. Radial contraction monotonicity on spherical shells mu_R = nu sigma_R ===
+  nu=0.60 (exact united-atom sqrt(1-nu^2) = 0.8000000000, DES R=0 = 0.8000000000):
+    R=2.00: lambda_1(D_0 - V_R) = 0.8810215571 (above united atom by +8.102156e-02)
+    R=1.00: lambda_1(D_0 - V_R) = 0.8474387562 (above united atom by +4.743876e-02)
+    R=0.50: lambda_1(D_0 - V_R) = 0.8234008187 (above united atom by +2.340082e-02)
+    R=0.20: lambda_1(D_0 - V_R) = 0.8074016458 (above united atom by +7.401646e-03)
+    R=0.05: lambda_1(D_0 - V_R) = 0.8010074558 (above united atom by +1.007456e-03)
+  nu=0.85 (exact united-atom sqrt(1-nu^2) = 0.5267826876, DES R=0 = 0.5267826876):
+    R=2.00: lambda_1(D_0 - V_R) = 0.7969249581 (above united atom by +2.701423e-01)
+    R=1.00: lambda_1(D_0 - V_R) = 0.7209064873 (above united atom by +1.941238e-01)
+    R=0.50: lambda_1(D_0 - V_R) = 0.6529794558 (above united atom by +1.261968e-01)
+    R=0.20: lambda_1(D_0 - V_R) = 0.5896557097 (above united atom by +6.287302e-02)
+    R=0.05: lambda_1(D_0 - V_R) = 0.5451135732 (above united atom by +1.833089e-02)
+
+=== 3. Exact Pauli-Hardy inequality (Eq. (11) of arXiv:2203.13484v2; nu_1 = 1 via Ammari-Qiu) ===
+  Point nucleus trial G(r)=r^0.500 e^{-r}: Pauli-Hardy ratio = 1.25000000 -> 1 (Tix LB^2=0.820903)
+  Point nucleus trial G(r)=r^0.100 e^{-r}: Pauli-Hardy ratio = 1.05000000 -> 1 (Tix LB^2=0.820903)
+  Point nucleus trial G(r)=r^0.010 e^{-r}: Pauli-Hardy ratio = 1.00500000 -> 1 (Tix LB^2=0.820903)
+  Point nucleus trial G(r)=r^0.001 e^{-r}: Pauli-Hardy ratio = 1.00050000 -> 1 (Tix LB^2=0.820903)
+
+=== 4. Two-center Esteban-Lewin-Sere Theorem 3 endpoints & NR comparison ===
+  theta=(0.3,0.3): Dirac [united=0.800000 < sep=0.953939] | NR [united=-0.180000 < sep=-0.045000]
+  theta=(0.4,0.5): Dirac [united=0.435890 < sep=0.866025] | NR [united=-0.405000 < sep=-0.125000]
+  theta=(0.5,0.5): Dirac [united=0.000000 < sep=0.866025] | NR [united=-0.500000 < sep=-0.125000]
+
+Elapsed: 0.6637 s
+ALL CHECKS PASSED
