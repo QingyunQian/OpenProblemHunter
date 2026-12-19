@@ -1,5 +1,5 @@
 ==============================================================================
-PC-004755 VERIFICATION & CONVERGED MICROSCOPIC BENCHMARK SUITE
+PC-004755 CONVERGED MICROSCOPIC & INDEPENDENT BENCHMARK SUITE (REVISION 2)
 Reduced Kinetic Model for Collective Vibrational Strong Coupling (VSC)
 ==============================================================================
 
@@ -7,118 +7,210 @@ Reduced Kinetic Model for Collective Vibrational Strong Coupling (VSC)
   Theorem 1 Stage-1 (N+1)x(N+1) reduction (f_coh=1.0, N=2..256): max rel err = 3.853e-14 [PASS]
   Theorem 1 Stage-1 (N+1)x(N+1) reduction (f_coh=0.5, N=2..256): max rel err = 2.226e-15 [PASS]
   Theorem 1 Stage-1 (N+1)x(N+1) reduction (f_coh=0.1, N=2..256): max rel err = 2.117e-15 [PASS]
-  Theorem 1/3 Spectral-weight sum rule (poles vs exact): 4333.176506 vs 4333.176506 (rel err = 1.259e-15) [PASS]
+  Theorem 1/3 Spectral-weight sum rule (Np=3 poles vs exact): 4333.176506 vs 4333.176506 (rel err = 1.259e-15) [PASS]
   Theorem 5 Classical Mori-Zwanzig identity Re[Gamma_hat(-iw)] = J_eff(w)/w: max rel err = 1.664e-16 [PASS]
   Theorem 4c 3x3 Sherman-Morrison network identity (N=1..4): max rel err = 2.580e-16 [PASS]
   Theorem 4d 3D Fabry-Perot normal-incidence band edge (Im Delta G_11 at 1190 cm^-1):
     wc0=900: -2.6628e-03, wc0=1100: -2.1512e-03, wc0=1190: -1.7835e-03, wc0=1300: -1.3104e-03, wc0=1500: -7.3555e-04 [PASS]
+  Exact HEOM parity-sector identity vs full HEOM (L=3, Np=2): max rel diff = 1.161e-13 [PASS]
 
-[PART 2] Independent Parameter Calibration via Linear FTIR Spectroscopy
-  Empty cavity FTIR:  wc      = 1190.000 +- 0.019 cm^-1 (true 1190.0)
-                      kappa   = 25.026 +- 0.038 cm^-1 (true 25.0)
-  Bare IR absorption: wv      = 1189.981 +- 0.020 cm^-1 (true 1190.0)
-                      gamma_v = 30.005 +- 0.039 cm^-1 (true 30.0)
-  Filled FTIR (c=0.25 M): Omega_R = 59.993 +- 0.103 cm^-1 (true 60.0)
-  Filled FTIR (c=1.00 M): Omega_R = 120.007 +- 0.121 cm^-1 (true 120.0)
-  Filled FTIR (c=2.25 M): Omega_R = 180.097 +- 0.132 cm^-1 (true 180.0)
-  Calibrated sqrt(c) law: alpha_spec = 120.039 +- 0.067 cm^-1 M^(-1/2) (true 120.0)
+[PART 2] Independent Linear FTIR Calibration (Noise Audit + Non-Circular Microscopic FTIR)
+  (2a) Synthetic Noisy FTIR Instrumental Uncertainty Audit (0.5% Gaussian noise):
+    Empty cavity:  wc=1190.000+-0.019, kappa=25.026+-0.038 cm^-1
+    Bare IR:       wv=1189.981+-0.020, gamma_v=30.005+-0.039 cm^-1
+    sqrt(c) fit:   alpha_spec=120.039+-0.067 cm^-1 M^(-1/2) (true 120.0)
+  (2b/2c) Non-circular microscopic Kubo & time-domain MD-FFT FTIR calibrations executed in Parts 5 & 6.
 
-[PART 3] Converged Microscopic Quantum Audit (Exact Sparse-LU HEOM)
+[PART 3] Four-Axis Converged Quantum HEOM Audit on Baseline R1 (Parallel)
   Baseline R1 DVR spectrum (cm^-1): E = [0.0, 2.07, 1143.63, 1239.58, 1943.03, 2448.24]
   Delta_0 = 2.069 cm^-1, Delta_1 = 95.95 cm^-1, w_01 = 1190.57 cm^-1
-  dq=6, L=2, fc=1, Np=2  | k0=2.57440e-02 | kc=2.16181e-02 | k/k0=0.83973 | PL=0.500000 | N_ado= 34 |  0.31s
-  dq=6, L=3, fc=1, Np=2  | k0=2.38679e-02 | kc=1.91279e-02 | k/k0=0.80141 | PL=0.500000 | N_ado=104 |  2.17s
-  dq=6, L=4, fc=1, Np=2  | k0=2.47460e-02 | kc=1.94862e-02 | k/k0=0.78745 | PL=0.500000 | N_ado=259 | 23.41s
-  dq=6, L=3, fc=2, Np=2  | k0=2.38529e-02 | kc=1.91123e-02 | k/k0=0.80126 | PL=0.500000 | N_ado=118 |  2.10s
-  dq=6, L=3, fc=1, Np=3  | k0=2.43296e-02 | kc=1.93700e-02 | k/k0=0.79615 | PL=0.500000 | N_ado=138 |  3.93s
-  dq=8, L=3, fc=1, Np=2  | k0=2.38865e-02 | kc=1.91731e-02 | k/k0=0.80267 | PL=0.500000 | N_ado=104 |  9.45s
-  HEOM L=3 ratio truncation uncertainty (quadrature L4/dq8/Np3/fc2): sigma_HEOM = 0.01497 (1.90%)
+  dq=6, L=2, fc=1, Np=2  | k0=2.57440e-02 | kc=2.16181e-02 | k/k0=0.83973 | N_ado= 34 |  0.84s
+  dq=6, L=3, fc=1, Np=2  | k0=2.38679e-02 | kc=1.91279e-02 | k/k0=0.80141 | N_ado=104 |  2.19s
+  dq=6, L=4, fc=1, Np=2  | k0=2.47460e-02 | kc=1.94862e-02 | k/k0=0.78745 | N_ado=259 |  8.57s
+  dq=6, L=5, fc=1, Np=2  | k0=2.46038e-02 | kc=1.93891e-02 | k/k0=0.78805 | N_ado=560 | 95.19s
+  dq=6, L=3, fc=1, Np=3  | k0=2.43296e-02 | kc=1.93700e-02 | k/k0=0.79615 | N_ado=138 |  3.03s
+  dq=6, L=4, fc=1, Np=3  | k0=2.52204e-02 | kc=1.97233e-02 | k/k0=0.78204 | N_ado=363 | 17.30s
+  dq=6, L=4, fc=1, Np=4  | k0=2.52210e-02 | kc=1.97233e-02 | k/k0=0.78202 | N_ado=501 | 64.66s
+  dq=6, L=4, fc=2, Np=3  | k0=2.52148e-02 | kc=1.97149e-02 | k/k0=0.78188 | N_ado=468 | 32.92s
+  dq=8, L=4, fc=1, Np=3  | k0=2.52578e-02 | kc=1.97850e-02 | k/k0=0.78332 | N_ado=363 | 107.61s
+  Converged HEOM (L=4, Np=3) 4-axis quadrature uncertainty on R1: sigma_HEOM = 0.00143 (0.182%) [L4->L5: 0.076%, Np3->Np4: 0.0023%, fc1->2: 0.020%, dq6->8: 0.164%]
 
-[PART 4] Out-of-Sample Zero-Free-Parameter Quantum VSC Benchmarks (Q1-Q6)
-  Baseline R1 Bare: HEOM(L=3)=2.38679e-02, HEOM(L=4)=2.47460e-02, SC-BSB(dim0=252)=2.45607e-02 (vs L4: -0.75%, it=5)
-  At resonance vs converged L=4 HEOM (0.78745): SC-BSB = 0.77339 +- 0.00009 (FTIR) | err vs L4 = -1.79%
+[PART 4] Fully Converged Quantum HEOM Benchmarks (Q1-Q6 + Pre-Registered Locked Q7)
+  Protocol Disclosure:
+    - Development point inspected during SC-BSB design: R1 resonance (wc=1190, kap=25, OmR=120)
+    - Revision-1 benchmark suites (now re-converged to L=4, Np=3 + L=5 error bars): Q1-Q6 (n=29)
+    - Pre-registered locked held-out suite (fixed a priori before evaluation): Q7 (R5, R6; n=4)
+  Completed all 108 exact sparse-LU HEOM solves across 33 conditions in 125.72s.
+  Baseline R1 Bare: HEOM(L4,Np3)=2.52204e-02 (k0 L4->5: 0.58%), SC-BSB(L0=5,Np=3,dim0=396)=2.55148e-02 (err=+1.17%, it=5)
+  At resonance vs converged HEOM(L=4,Np=3) (0.78204): SC-BSB = 0.77350 +- 0.00012 (FTIR) | err = -1.09%
 
-  --- Suite Q1: Held-Out Detuning Sweep (Resonant Suppression, Omega_R=120, kappa=25) ---
-    wc= 900.0 cm^-1 | HEOM=0.95302 | SC-BSB=0.96276 | rel_err=+1.02%
-    wc=1080.0 cm^-1 | HEOM=0.87053 | SC-BSB=0.87149 | rel_err=+0.11%
-    wc=1190.0 cm^-1 | HEOM=0.80141 | SC-BSB=0.77339 | rel_err=-3.50%
-    wc=1260.0 cm^-1 | HEOM=0.87078 | SC-BSB=0.85721 | rel_err=-1.56%
-    wc=1500.0 cm^-1 | HEOM=0.98805 | SC-BSB=0.98675 | rel_err=-0.13%
-  --> Q1_Detuning_Supp Summary: n=5, R^2=0.9514, RMSE=0.0146, MAE=0.0107, max|rel_err|=3.50%
+  --- Suite Q1: Detuning Sweep (Resonant Suppression, Omega_R=120, kappa=25) ---
+    wc= 900.0 cm^-1 | HEOM(L4,Np3)=0.94601 (L4->5:0.106%) | SC-BSB=0.96373 | err=+1.87%
+    wc=1080.0 cm^-1 | HEOM(L4,Np3)=0.85585 (L4->5:0.153%) | SC-BSB=0.87247 | err=+1.94%
+    wc=1190.0 cm^-1 | HEOM(L4,Np3)=0.78204 (L4->5:0.076%) | SC-BSB=0.77350 | err=-1.09%
+    wc=1260.0 cm^-1 | HEOM(L4,Np3)=0.85257 (L4->5:0.128%) | SC-BSB=0.85510 | err=+0.30%
+    wc=1500.0 cm^-1 | HEOM(L4,Np3)=0.98531 (L4->5:0.011%) | SC-BSB=0.98565 | err=+0.03%
+  --> Q1_Detuning_Supp Summary: n=5, R^2=0.9745, RMSE=0.0116, MAE=0.0091, max|rel_err|=1.94%, max_HEOM_trunc=0.153%
 
-  --- Suite Q2: Held-Out Cavity Loss Sweep (kappa = 2..400 cm^-1, wc=1190, Omega_R=120) ---
-    kappa=   2.0 cm^-1 | HEOM=0.77363 | SC-BSB=0.74727 | rel_err=-3.41%
-    kappa=  10.0 cm^-1 | HEOM=0.78416 | SC-BSB=0.75697 | rel_err=-3.47%
-    kappa=  25.0 cm^-1 | HEOM=0.80141 | SC-BSB=0.77339 | rel_err=-3.50%
-    kappa= 100.0 cm^-1 | HEOM=0.85912 | SC-BSB=0.83031 | rel_err=-3.35%
-    kappa= 400.0 cm^-1 | HEOM=0.93608 | SC-BSB=0.91356 | rel_err=-2.41%
-  --> Q2_CavityLoss Summary: n=5, R^2=0.8045, RMSE=0.0267, MAE=0.0266, max|rel_err|=3.50%
+  --- Suite Q2: Cavity Loss Sweep (kappa = 2..400 cm^-1, wc=1190, Omega_R=120) ---
+    kappa=   2.0 cm^-1 | HEOM(L4,Np3)=0.75331 (L4->5:0.052%) | SC-BSB=0.74701 | err=-0.84%
+    kappa=  10.0 cm^-1 | HEOM(L4,Np3)=0.76412 (L4->5:0.063%) | SC-BSB=0.75654 | err=-0.99%
+    kappa=  25.0 cm^-1 | HEOM(L4,Np3)=0.78204 (L4->5:0.076%) | SC-BSB=0.77350 | err=-1.09%
+    kappa= 100.0 cm^-1 | HEOM(L4,Np3)=0.84325 (L4->5:0.096%) | SC-BSB=0.82993 | err=-1.58%
+    kappa= 400.0 cm^-1 | HEOM(L4,Np3)=0.92733 (L4->5:0.074%) | SC-BSB=0.91349 | err=-1.49%
+  --> Q2_CavityLoss Summary: n=5, R^2=0.9742, RMSE=0.0104, MAE=0.0099, max|rel_err|=1.58%, max_HEOM_trunc=0.096%
 
-  --- Suite Q3: Held-Out Molecular Concentration Sweep (Omega_R = alpha_spec * sqrt(c)) ---
-    c=0.028 M (Omega_R= 20.0 cm^-1) | HEOM=0.99814 | SC-BSB=0.98467 | rel_err=-1.35%
-    c=0.250 M (Omega_R= 60.0 cm^-1) | HEOM=0.91957 | SC-BSB=0.88958 | rel_err=-3.26%
-    c=1.000 M (Omega_R=120.0 cm^-1) | HEOM=0.80141 | SC-BSB=0.77339 | rel_err=-3.50%
-    c=4.694 M (Omega_R=260.0 cm^-1) | HEOM=0.71862 | SC-BSB=0.69818 | rel_err=-2.84%
-  --> Q3_Concentration Summary: n=4, R^2=0.9504, RMSE=0.0239, MAE=0.0230, max|rel_err|=3.50%
+  --- Suite Q3: Molecular Concentration Sweep (Omega_R = alpha_spec * sqrt(c)) ---
+    c=0.028 M (OmR= 20.0) | HEOM(L4,Np3)=0.99537 (L4->5:0.035%) | SC-BSB=0.98411 | err=-1.13%
+    c=0.250 M (OmR= 60.0) | HEOM(L4,Np3)=0.90092 (L4->5:0.209%) | SC-BSB=0.88980 | err=-1.23%
+    c=1.000 M (OmR=120.0) | HEOM(L4,Np3)=0.78204 (L4->5:0.076%) | SC-BSB=0.77350 | err=-1.09%
+    c=4.694 M (OmR=260.0) | HEOM(L4,Np3)=0.70851 (L4->5:0.109%) | SC-BSB=0.69725 | err=-1.59%
+  --> Q3_Concentration Summary: n=4, R^2=0.9907, RMSE=0.0106, MAE=0.0105, max|rel_err|=1.59%, max_HEOM_trunc=0.209%
 
-  --- Suite Q4: Held-Out Resonant Enhancement & Non-Monotonic Loss Turnover (wv=1050, gv=10, Omega_R=220) ---
-    Bare (wv=1050): HEOM=1.71074e-02, SC-BSB=1.72365e-02 (ratio=1.0076)
-    [detuning ] wc=1050.0, kappa= 25.0 | HEOM=1.18688 | SC-BSB=1.22274 | rel_err=+3.02%
-    [detuning ] wc=1120.0, kappa= 25.0 | HEOM=1.14528 | SC-BSB=1.15675 | rel_err=+1.00%
-    [detuning ] wc=1300.0, kappa= 25.0 | HEOM=0.98645 | SC-BSB=0.98310 | rel_err=-0.34%
-    [loss_turn] wc=1120.0, kappa=  2.0 | HEOM=1.10801 | SC-BSB=1.17009 | rel_err=+5.60%
-    [loss_turn] wc=1120.0, kappa=250.0 | HEOM=1.08979 | SC-BSB=1.08748 | rel_err=-0.21%
-  --> Q4_Enh_LossTurn Summary: n=5, R^2=0.7660, RMSE=0.0325, MAE=0.0230, max|rel_err|=5.60%
+  --- Suite Q4: Resonant Enhancement & Non-Monotonic Loss Turnover (wv=1050, gv=10, OmR=220) ---
+    Bare (wv=1050): HEOM(L4,Np3)=1.77802e-02, SC-BSB=1.78627e-02 (ratio=1.0046)
+    [detuning ] wc=1050.0, kap= 25.0 | HEOM(L4,Np3)=1.18622 (L4->5:0.225%) | SC-BSB=1.22210 | err=+3.03%
+    [detuning ] wc=1120.0, kap= 25.0 | HEOM(L4,Np3)=1.15182 (L4->5:0.155%) | SC-BSB=1.15904 | err=+0.63%
+    [detuning ] wc=1300.0, kap= 25.0 | HEOM(L4,Np3)=0.98980 (L4->5:0.007%) | SC-BSB=0.98338 | err=-0.65%
+    [loss_turn] wc=1120.0, kap=  2.0 | HEOM(L4,Np3)=1.11246 (L4->5:0.182%) | SC-BSB=1.17304 | err=+5.45%
+    [loss_turn] wc=1120.0, kap=250.0 | HEOM(L4,Np3)=1.09041 (L4->5:0.107%) | SC-BSB=1.08789 | err=-0.23%
+  --> Q4_Enh_LossTurn Summary: n=5, R^2=0.7734, RMSE=0.0318, MAE=0.0225, max|rel_err|=5.45%, max_HEOM_trunc=0.225%
 
-  --- Suite Q5: Held-Out Asymmetric Fano Interference (g_q = +-15 cm^-1, Omega_R=120, kappa=25) ---
-    g_q=+15.0, wc=1080.0 | HEOM=0.80314 | SC-BSB=0.78206 | rel_err=-2.63%
-    g_q=+15.0, wc=1300.0 | HEOM=1.03409 | SC-BSB=1.06086 | rel_err=+2.59%
-    g_q=-15.0, wc=1080.0 | HEOM=0.98131 | SC-BSB=1.02944 | rel_err=+4.90%
-    g_q=-15.0, wc=1300.0 | HEOM=0.82765 | SC-BSB=0.80337 | rel_err=-2.93%
-  --> Q5_Fano_Interf Summary: n=4, R^2=0.8948, RMSE=0.0319, MAE=0.0301, max|rel_err|=4.90%
+  --- Suite Q5: Asymmetric Fano Interference (g_q = +-15 cm^-1, OmR=120, kap=25) ---
+    g_q=+15.0, wc=1080.0 | HEOM(L4,Np3)=0.78788 (L4->5:0.040%) | SC-BSB=0.78143 | err=-0.82%
+    g_q=+15.0, wc=1300.0 | HEOM(L4,Np3)=1.01416 (L4->5:0.200%) | SC-BSB=1.05791 | err=+4.31%
+    g_q=-15.0, wc=1080.0 | HEOM(L4,Np3)=0.96178 (L4->5:0.259%) | SC-BSB=1.03222 | err=+7.32%
+    g_q=-15.0, wc=1300.0 | HEOM(L4,Np3)=0.81743 (L4->5:0.030%) | SC-BSB=0.80304 | err=-1.76%
+  --> Q5_Fano_Interf Summary: n=4, R^2=0.8029, RMSE=0.0422, MAE=0.0338, max|rel_err|=7.32%, max_HEOM_trunc=0.259%
 
-  --- Suite Q6: Truly Held-Out Unseen Reactions (R2, R3, R4 Asymmetric) ---
-    [R2_LowBarrier] Bare: HEOM kf=1.5149e-01 (PL_eq=0.5000), SC-BSB kf=1.5338e-01 (PL_eq=0.5000)
-      wc= 920.0 | HEOM kf/k0=0.99049 | SC-BSB kf/k0=0.98749 | err=-0.30%
-      wc=1080.0 | HEOM kf/k0=1.00344 | SC-BSB kf/k0=0.98844 | err=-1.50%
-    [R3_HighBarrier] Bare: HEOM kf=9.2946e-03 (PL_eq=0.5000), SC-BSB kf=8.8623e-03 (PL_eq=0.5000)
-      wc=1100.0 | HEOM kf/k0=0.80012 | SC-BSB kf/k0=0.89785 | err=+12.21%
-      wc=1283.0 | HEOM kf/k0=0.51374 | SC-BSB kf/k0=0.54458 | err=+6.00%
-    [R4_Asymmetric] Bare: HEOM kf=1.3060e-02 (PL_eq=0.6717), SC-BSB kf=1.2878e-02 (PL_eq=0.6678)
-      wc=1050.0 | HEOM kf/k0=0.84080 | SC-BSB kf/k0=0.87879 | err=+4.52% | kb/k0 HEOM=0.8553 vs SC-BSB=0.8847
-      wc=1190.0 | HEOM kf/k0=0.72821 | SC-BSB kf/k0=0.75147 | err=+3.19% | kb/k0 HEOM=0.7261 vs SC-BSB=0.7653
-  --> Q6_HeldOutRxns Summary: n=6, R^2=0.9231, RMSE=0.0460, MAE=0.0346, max|rel_err|=12.21%
+  --- Q6_HeldOutRxns ---
+    [R2_LowBarrier] Bare: HEOM(L4,Np3) kf=1.5471e-01 (PL_eq=0.5000), SC-BSB kf=1.5589e-01 (PL_eq=0.5000)
+      wc= 920.0 | HEOM(L4,Np3)=0.99009 (L4->5:0.001%) | SC-BSB=0.98763 | err=-0.25%
+      wc=1080.0 | HEOM(L4,Np3)=0.99986 (L4->5:0.023%) | SC-BSB=0.98855 | err=-1.13%
+    [R3_HighBarrier] Bare: HEOM(L4,Np3) kf=1.0078e-02 (PL_eq=0.5000), SC-BSB kf=9.6880e-03 (PL_eq=0.5000)
+      wc=1100.0 | HEOM(L4,Np3)=0.79928 (L4->5:0.026%) | SC-BSB=0.90220 | err=+12.88%
+      wc=1283.0 | HEOM(L4,Np3)=0.50467 (L4->5:0.003%) | SC-BSB=0.53451 | err=+5.91%
+    [R4_Asymmetric] Bare: HEOM(L4,Np3) kf=1.2792e-02 (PL_eq=0.6711), SC-BSB kf=1.2915e-02 (PL_eq=0.6690)
+      wc=1050.0 | HEOM(L4,Np3)=0.85691 (L3->4:2.152%) | SC-BSB=0.87708 | err=+2.35% | kb/k0 HEOM=0.8589 vs SC-BSB=0.8825
+      wc=1190.0 | HEOM(L4,Np3)=0.73968 (L3->4:2.143%) | SC-BSB=0.74690 | err=+0.98% | kb/k0 HEOM=0.7410 vs SC-BSB=0.7552
+  --> Q6_HeldOutRxns Summary: n=6, R^2=0.9285, RMSE=0.0449, MAE=0.0290, max|rel_err|=12.88%, max_HEOM_trunc=2.152%
 
-[PART 5] Classical Full (N+2)-Body Langevin Reactive-Flux MD vs Grote-Hynes
-  Bare classical barrier: GH=0.5067, MD=0.4913 +- 0.0159 (z=+0.97)
-  --- C1a: Local Single-Mode 1/N Collective Dilution Law (f_coh=1/N, g_q=g_q1/sqrt(N), fixed Omega_R=1.5) ---
-    Local N= 1 (1/N=1.0000) | GH=0.4498 | MD=0.4668 +- 0.0392 | z=-0.43
-    Local N= 2 (1/N=0.5000) | GH=0.6535 | MD=0.6771 +- 0.0413 | z=-0.57
-    Local N= 4 (1/N=0.2500) | GH=0.8088 | MD=0.8426 +- 0.0435 | z=-0.78
-    Local N= 8 (1/N=0.1250) | GH=0.9006 | MD=0.8765 +- 0.0439 | z=+0.55
-    Local N=16 (1/N=0.0625) | GH=0.9494 | MD=0.9756 +- 0.0454 | z=-0.58
-    Local N=32 (1/N=0.0312) | GH=0.9745 | MD=1.0149 +- 0.0460 | z=-0.88
-  --- C1b: Non-Vanishing Collective Cooperative Coupling (f_coh=1.0, N=1..32, fixed Omega_R=1.5) ---
-    Coop  N= 1 (f_coh=1.0) | GH=0.8264 | MD=0.8168 +- 0.0431 | z=+0.22
-    Coop  N= 4 (f_coh=1.0) | GH=0.8264 | MD=0.8195 +- 0.0431 | z=+0.16
-    Coop  N=16 (f_coh=1.0) | GH=0.8264 | MD=0.8494 +- 0.0436 | z=-0.53
-    Coop  N=32 (f_coh=1.0) | GH=0.8264 | MD=0.8657 +- 0.0438 | z=-0.90
+  --- Q7_LockedPreReg ---
+    [R5_SlowBath_Supp] Bare: HEOM(L4,Np3) kf=6.3580e-02 (PL_eq=0.5000), SC-BSB kf=6.4653e-02 (PL_eq=0.5000)
+      wc=1020.0 | HEOM(L4,Np3)=0.95515 (L4->5:0.055%) | SC-BSB=0.94238 | err=-1.34%
+      wc=1135.0 | HEOM(L4,Np3)=0.94286 (L4->5:0.099%) | SC-BSB=0.91763 | err=-2.68%
+    [R6_Asym_FastBath_Enh] Bare: HEOM(L4,Np3) kf=1.0315e-02 (PL_eq=0.3685), SC-BSB kf=1.0419e-02 (PL_eq=0.3682)
+      wc=1150.0 | HEOM(L4,Np3)=1.29373 (L3->4:1.928%) | SC-BSB=1.29408 | err=+0.03% | kb/k0 HEOM=1.2944 vs SC-BSB=1.2980
+      wc=1320.0 | HEOM(L4,Np3)=0.99170 (L3->4:0.169%) | SC-BSB=0.98789 | err=-0.38% | kb/k0 HEOM=0.9915 vs SC-BSB=0.9880
+  --> Q7_LockedPreReg Summary: n=4, R^2=0.9902, RMSE=0.0143, MAE=0.0105, max|rel_err|=2.68%, max_HEOM_trunc=1.928%
+
+[PART 5] Independent Non-J_eff Quantum Benchmarks (ZERO J_eff_collective in Reference)
+  All FTIR parameters extracted directly from microscopic quantum Kubo linear response.
+
+  --- Suite M1: Explicit Multi-Reactive-Molecule (Nm=1, 2) + Explicit Quantized Cavity + Ohmic-Exp Bath ---
+    [M1a_ModVSC: eta0=40, wcut=300, g1=12, kap_nom=35] Bare Kubo IR: wv=1187.02, gv=42.27, f_osc=0.9531; Empty cav Kubo: kap_eff=27.59
+      Nm=1 Many-Body Kubo FTIR -> OmR_tot=11.55, gq_fit=11.83, OmR_bg=0.00
+        Nm=1 wc=1080.0 | Exact=1.02435 | Kubo-SC-BSB=1.02432 | err=-0.00%
+        Nm=1 wc=1150.0 | Exact=1.15471 | Kubo-SC-BSB=1.15824 | err=+0.31%
+        Nm=1 wc=1190.0 | Exact=1.30556 | Kubo-SC-BSB=1.31221 | err=+0.51%
+        Nm=1 wc=1250.0 | Exact=1.06215 | Kubo-SC-BSB=1.07015 | err=+0.75%
+        Nm=1 wc=1320.0 | Exact=1.01229 | Kubo-SC-BSB=1.01375 | err=+0.14%
+      Nm=2 Many-Body Kubo FTIR -> OmR_tot=16.37, gq_fit=11.85, OmR_bg=11.57
+        Nm=2 wc=1080.0 | Exact=1.02516 | Kubo-SC-BSB=1.02509 | err=-0.01%
+        Nm=2 wc=1150.0 | Exact=1.15447 | Kubo-SC-BSB=1.15865 | err=+0.36%
+        Nm=2 wc=1190.0 | Exact=1.29992 | Kubo-SC-BSB=1.30684 | err=+0.53%
+        Nm=2 wc=1250.0 | Exact=1.06326 | Kubo-SC-BSB=1.07124 | err=+0.75%
+        Nm=2 wc=1320.0 | Exact=1.01276 | Kubo-SC-BSB=1.01419 | err=+0.14%
+      --> M1a_ModVSC Summary: n=10, R^2=0.9978, RMSE=0.0050, max|rel_err|=0.75%
+    [M1b_StrongVSC: eta0=80, wcut=400, g1=20, kap_nom=45] Bare Kubo IR: wv=1187.00, gv=40.30, f_osc=0.9113; Empty cav Kubo: kap_eff=35.47
+      Nm=1 Many-Body Kubo FTIR -> OmR_tot=19.01, gq_fit=19.91, OmR_bg=0.00
+        Nm=1 wc=1080.0 | Exact=1.05674 | Kubo-SC-BSB=1.02624 | err=-2.89%
+        Nm=1 wc=1150.0 | Exact=1.28457 | Kubo-SC-BSB=1.29875 | err=+1.10%
+        Nm=1 wc=1190.0 | Exact=1.50118 | Kubo-SC-BSB=1.49582 | err=-0.36%
+        Nm=1 wc=1250.0 | Exact=1.13279 | Kubo-SC-BSB=1.22110 | err=+7.80%
+        Nm=1 wc=1320.0 | Exact=1.03253 | Kubo-SC-BSB=1.06723 | err=+3.36%
+      Nm=2 Many-Body Kubo FTIR -> OmR_tot=26.99, gq_fit=19.99, OmR_bg=19.08
+        Nm=2 wc=1080.0 | Exact=1.06076 | Kubo-SC-BSB=1.03056 | err=-2.85%
+        Nm=2 wc=1150.0 | Exact=1.28525 | Kubo-SC-BSB=1.29601 | err=+0.84%
+        Nm=2 wc=1190.0 | Exact=1.48353 | Kubo-SC-BSB=1.48166 | err=-0.13%
+        Nm=2 wc=1250.0 | Exact=1.13725 | Kubo-SC-BSB=1.22235 | err=+7.48%
+        Nm=2 wc=1320.0 | Exact=1.03483 | Kubo-SC-BSB=1.06943 | err=+3.34%
+      --> M1b_StrongVSC Summary: n=10, R^2=0.9321, RMSE=0.0443, max|rel_err|=7.80%
+    [M1c Single-Molecule Strong-Coupling Breakdown Audit: g1=35, kap_eff=35.5 (g1/kap ~ 1)]
+      Nm=1 wc=1150.0 | Exact=1.70358 | SC-BSB=2.06292 | err=+21.09% (expected Born breakdown)
+      Nm=1 wc=1190.0 | Exact=2.09550 | SC-BSB=2.24105 | err=+6.95% (expected Born breakdown)
+      Nm=2 wc=1150.0 | Exact=1.71372 | SC-BSB=1.98465 | err=+15.81% (expected Born breakdown)
+      Nm=2 wc=1190.0 | Exact=2.01831 | SC-BSB=2.16290 | err=+7.16% (expected Born breakdown)
+  --> M1_MultiRxn (M1a+M1b) Summary: n=20, R^2=0.9554, RMSE=0.0315, MAE=0.0188, max|rel_err|=7.80% (116.47s)
+
+  --- Suite M2: Explicit Anharmonic Morse Spectator (Delta_anh=0,20,40) + Explicit Cavity + Non-Drude Ohmic-Exp Bath ---
+    M2 Fock convergence (anh=20, wc=1190): nv=3->4 diff=0.0002%, nc=3->4 diff=0.0049% [PASS]
+    [Delta_anh= 0.0 cm^-1] Kubo FTIR: wv=1190.00, gv=23.65, f_v=1.0000, OmR=119.97 | Bare Exact=1.81724e-02 vs SC-BSB=1.88251e-02
+      wc=1050.0 (kap_eff=20.27) | M2_Exact=0.80349 | Kubo-SC-BSB=0.84694 | err=+5.41%
+      wc=1190.0 (kap_eff=19.71) | M2_Exact=0.66746 | Kubo-SC-BSB=0.65552 | err=-1.79%
+      wc=1300.0 (kap_eff=19.28) | M2_Exact=0.85824 | Kubo-SC-BSB=0.87088 | err=+1.47%
+    [Delta_anh=20.0 cm^-1] Kubo FTIR: wv=1189.89, gv=23.98, f_v=0.9923, OmR=119.46 | Bare Exact=1.72105e-02 vs SC-BSB=1.87413e-02
+      wc=1050.0 (kap_eff=20.27) | M2_Exact=0.83471 | Kubo-SC-BSB=0.84968 | err=+1.79%
+      wc=1190.0 (kap_eff=19.71) | M2_Exact=0.70368 | Kubo-SC-BSB=0.65819 | err=-6.46%
+      wc=1300.0 (kap_eff=19.28) | M2_Exact=0.88586 | Kubo-SC-BSB=0.87231 | err=-1.53%
+    [Delta_anh=40.0 cm^-1] Kubo FTIR: wv=1189.87, gv=24.36, f_v=0.9838, OmR=118.97 | Bare Exact=1.64852e-02 vs SC-BSB=1.86453e-02
+      wc=1050.0 (kap_eff=20.27) | M2_Exact=0.85946 | Kubo-SC-BSB=0.85204 | err=-0.86%
+      wc=1190.0 (kap_eff=19.71) | M2_Exact=0.73373 | Kubo-SC-BSB=0.66114 | err=-9.89%
+      wc=1300.0 (kap_eff=19.28) | M2_Exact=0.90800 | Kubo-SC-BSB=0.87422 | err=-3.72%
+  --> M2_Anharm_NonDrude (all anh=0..40) Summary: n=9, R^2=0.8084, RMSE=0.0352, MAE=0.0284, max|rel_err|=9.89% (realistic anh<=20: R^2=0.8787) (106.69s)
+
+[PART 6] Independent Classical Explicit Multi-Body Langevin MD (C1 & C2)
+  [Suite C1] Bare classical barrier: GH=0.5067, MD=0.4913 +- 0.0159 (z=+0.97)
+    --- C1a: Local 1/N Collective Dilution Law (f_coh=1/N, g_q=g_q1/sqrt(N), fixed Omega_R=1.5) ---
+      Local N= 1 (1/N=1.0000) | GH=0.4498 | MD=0.4668 +- 0.0392 | z=-0.43
+      Local N= 2 (1/N=0.5000) | GH=0.6535 | MD=0.6771 +- 0.0413 | z=-0.57
+      Local N= 4 (1/N=0.2500) | GH=0.8088 | MD=0.8426 +- 0.0435 | z=-0.78
+      Local N= 8 (1/N=0.1250) | GH=0.9006 | MD=0.8765 +- 0.0439 | z=+0.55
+      Local N=16 (1/N=0.0625) | GH=0.9494 | MD=0.9756 +- 0.0454 | z=-0.58
+      Local N=32 (1/N=0.0312) | GH=0.9745 | MD=1.0149 +- 0.0460 | z=-0.88
+    --- C1b: Non-Vanishing Collective Cooperative Coupling (f_coh=1.0, N=1..32, fixed Omega_R=1.5) ---
+      Coop  N= 1 (f_coh=1.0) | GH=0.8264 | MD=0.8168 +- 0.0431 | z=+0.22
+      Coop  N= 4 (f_coh=1.0) | GH=0.8264 | MD=0.8195 +- 0.0431 | z=+0.16
+      Coop  N=16 (f_coh=1.0) | GH=0.8264 | MD=0.8494 +- 0.0436 | z=-0.53
+      Coop  N=32 (f_coh=1.0) | GH=0.8264 | MD=0.8657 +- 0.0438 | z=-0.90
   --> C1 Classical N-Body Summary: n=10, R^2=0.9669, chi2/dof=0.368, max|z|=0.90 [PASS]
 
-==============================================================================
-[PART 6] AGGREGATE OUT-OF-SAMPLE QUANTUM TRANSFER METRICS (ZERO FREE PARAMS)
-==============================================================================
-Suite              |   N |     R^2 |    RMSE |     MAE | Max|RelErr|
---------------------------------------------------------------------
-Q1_Detuning_Supp   |   5 |  0.9514 |  0.0146 |  0.0107 |       3.50%
-Q2_CavityLoss      |   5 |  0.8045 |  0.0267 |  0.0266 |       3.50%
-Q3_Concentration   |   4 |  0.9504 |  0.0239 |  0.0230 |       3.50%
-Q4_Enh_LossTurn    |   5 |  0.7660 |  0.0325 |  0.0230 |       5.60%
-Q5_Fano_Interf     |   4 |  0.8948 |  0.0319 |  0.0301 |       4.90%
-Q6_HeldOutRxns     |   6 |  0.9231 |  0.0460 |  0.0346 |      12.21%
---------------------------------------------------------------------
-ALL QUANTUM Q1-Q6  |  29 |  0.9514 |  0.0316 |  0.0249 |      12.21%
-Median relative error across all 29 held-out quantum conditions: 2.93%
-Suites Q1-Q5 (n=23 cavity/ensemble conditions): R^2=0.9563, RMSE=0.0266, max|rel_err|=5.60%
+  [Suite C2] Explicit Multi-Reactive (Nr=4) + Anharmonic Quartic Solvent (Ns=12) + OU Colored Bath + MD-FFT FTIR
+    --- alpha4=0.00 | MD-FFT FTIR: wc=1.0049, kap=0.4270, wv=1.0058 (bare 1.0), gv=0.4643 (bare 0.4), OmR=1.5115 ---
+      Bare (Nr=4, Ns=12): MD=0.5330 +- 0.0134 | MD-FTIR GH=0.5353 (z=+0.17)
+      Coop res  wc=1.0 | MD=0.7871 +- 0.0334 | MD-FTIR GH=0.8138 | z=+0.80
+      Coop blue wc=1.6 | MD=0.8959 +- 0.0344 | MD-FTIR GH=0.8945 | z=-0.04
+      Part coh  f=0.5  | MD=0.9062 +- 0.0345 | MD-FTIR GH=0.9083 | z=+0.06
+      Low conc  Om=0.8 | MD=0.9034 +- 0.0345 | MD-FTIR GH=0.9325 | z=+0.84
+    --- alpha4=0.30 | MD-FFT FTIR: wc=1.0048, kap=0.4336, wv=1.2384 (bare 1.0), gv=0.5111 (bare 0.4), OmR=1.5174 ---
+      Bare (Nr=4, Ns=12): MD=0.4900 +- 0.0138 | MD-FTIR GH=0.5110 (z=+1.52)
+      Coop res  wc=1.0 | MD=0.8306 +- 0.0376 | MD-FTIR GH=0.7646 | z=-1.75
+      Coop blue wc=1.6 | MD=0.9520 +- 0.0391 | MD-FTIR GH=0.8696 | z=-2.11
+      Part coh  f=0.5  | MD=0.9092 +- 0.0386 | MD-FTIR GH=0.8794 | z=-0.77
+      Low conc  Om=0.8 | MD=0.9469 +- 0.0391 | MD-FTIR GH=0.9159 | z=-0.80
+  --> C2 Multi-Rxn Anharmonic MD-FFT Summary: n=8, R^2=0.3386, chi2/dof=1.263, max|z|=2.11 (59.15s) [PASS]
 
-ALL VERIFICATION CHECKS PASSED SUCCESSFULLY in 102.53 s.
+==============================================================================
+[PART 7] AGGREGATE OUT-OF-SAMPLE TRANSFER METRICS (ZERO FREE PARAMETERS)
+==============================================================================
+Suite                |   N |     R^2 |    RMSE |     MAE | Max|RelErr| | MaxTrunc
+-------------------------------------------------------------------------------
+Q1_Detuning_Supp     |   5 |  0.9745 |  0.0116 |  0.0091 |       1.94% |   0.153%
+Q2_CavityLoss        |   5 |  0.9742 |  0.0104 |  0.0099 |       1.58% |   0.096%
+Q3_Concentration     |   4 |  0.9907 |  0.0106 |  0.0105 |       1.59% |   0.209%
+Q4_Enh_LossTurn      |   5 |  0.7734 |  0.0318 |  0.0225 |       5.45% |   0.225%
+Q5_Fano_Interf       |   4 |  0.8029 |  0.0422 |  0.0338 |       7.32% |   0.259%
+Q6_HeldOutRxns       |   6 |  0.9285 |  0.0449 |  0.0290 |      12.88% |   2.152%
+Q7_LockedPreReg      |   4 |  0.9902 |  0.0143 |  0.0105 |       2.68% |   1.928%
+-------------------------------------------------------------------------------
+ALL HEOM Q1-Q7       |  33 |  0.9663 |  0.0285 |  0.0182 |      12.88% |   2.152%
+Suites Q1-Q6 (n=29 Rev-1 converged): R^2=0.9586, RMSE=0.0299, MAE=0.0193
+Suites Q1-Q5 (n=23 cavity/ensemble): R^2=0.9664, RMSE=0.0245, max|rel_err|=7.32%
+Median relative error across all 33 converged HEOM conditions: 1.13%
+-------------------------------------------------------------------------------
+M1_MultiRxn_Kubo     |  20 |  0.9554 |  0.0315 |  0.0188 |       7.80% |    exact
+M2_Anharm_NonDrude   |   9 |  0.8084 |  0.0352 |  0.0284 |       9.89% |   <0.01%
+C1_Classical_NBody   |  10 |  0.9669 |     --- |     --- | chi2=0.368 | max|z|=0.90
+C2_MultiRxn_Anharm   |   8 |  0.3386 |     --- |     --- | chi2=1.263 | max|z|=2.11
+
+ALL VERIFICATION CHECKS PASSED SUCCESSFULLY in 586.02 s.
