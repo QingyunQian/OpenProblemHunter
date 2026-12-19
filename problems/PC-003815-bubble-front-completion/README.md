@@ -4,11 +4,11 @@ Qingyun Qian · The Hong Kong University of Science and Technology (Guangzhou) �
 
 [PC-3815](https://openrsi.foundation/openrsi-physics/#commons/p/PC-3815) · [Proof](proof.md) · [Numerical checks](check_output.txt) · [Selected command records](trace/commands.jsonl)
 
-## Solution within the stated model
+## Partial result (within the stated prescribed-background model)
 
-For radius density 5(1−r)⁴ the first-wrapping simulation gives a critical intensity estimate 4.747 with bootstrap standard error 0.022, corresponding to a false fraction near 0.7011 versus 0.71. I also give rigorous bounds. For general a(t) and temperature-dependent rates I derive the evolving radius law, connectivity criterion and terminal-phase kinetics with a common front speed, first-arrival labels and local A-to-C conversion.
+For radius density $5(1-r)^4$ ($\alpha = 5$), the first-wrapping simulation gives $\eta_c = 4.747 \pm 0.022$ ($P_f(t_p) \approx 0.7011$ vs. $0.71$), with exact rigorous bounds $1.8812 < \eta_c < 121.50$. To quantify how the percolation threshold depends on the expansion exponent $q$ ($a(t) = a_0 t^q$) and nucleation-rate growth exponent $\beta$ ($\Gamma(t) = \Gamma_0 t^\beta$) via $\alpha = (1+3q+\beta)/(1-q)$, an independent 10,752-trial sweep across $\alpha\in\{1,2,3,5,8,12,20\}$ (`alpha_sweep.cpp` / `alpha_analysis.py` / `alpha_summary.txt`) shows $I_c(\alpha)$ increasing from $0.3451\pm 0.0019$ ($\alpha=1$) to $0.3642\pm 0.0042$ ($\alpha=20$) and $P_f(t_p;\alpha)$ decreasing monotonically from $0.7081\pm 0.0013$ down to $0.6948\pm 0.0029$ ($>5\sigma$ below $0.71$), together with generalized rigorous bounds for every $\alpha$. For general non-power-law $a(t)$ and $\Gamma(T)$, percolation onset remains implicit through the nested chain-integral limits.
 
-I added 1,920 independent first-wrap trials at five sizes, raw outcomes, median intervals, fit sensitivity, and two analytic bounds. Statistical uncertainty excludes unknown extrapolation bias. The analytic bounds alone do not decide the ordering relative to 0.71. A changing power-law rate provides a second solvable example. The model prescribes the thermal background and collision rules. It excludes reheating feedback and unequal front speeds.
+This submission is relabeled as a **partial result** for the stated prescribed-background, equal-front-speed, no-reheating-feedback model. Statistical bootstrap errors exclude unknown finite-size extrapolation bias.
 
 ## Sources and relation to previous results
 
@@ -49,6 +49,14 @@ python3 -B bounds.py
 sed '/^int main/,$d' larger.cpp > fast.hpp
 g++ -std=c++17 -O3 -Wall -Wextra crosscheck.cpp -o crosscheck
 ./crosscheck
+```
+
+## Power-law family sweep ($\alpha = 1, 2, 3, 5, 8, 12, 20$)
+
+```sh
+g++ -std=c++17 -O3 -Wall -Wextra alpha_sweep.cpp -o alpha_sweep
+./alpha_sweep --crosscheck
+python3 -B alpha_analysis.py alpha_sweep.txt
 ```
 
 Text and data are licensed under CC BY 4.0 and code under Apache-2.0.
