@@ -1,0 +1,2 @@
+[PASS] Valid normalized state tau (min_eig=-1.237e-20), exact (1/2)||tau - psi_r||_1 = 0.16490538 <= eps=0.16492142, p=0.83220006
+[PASS] PPT negativity consistency holds: 0.88757871 <= 2.24000000
