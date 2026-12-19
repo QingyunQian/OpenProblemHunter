@@ -1,0 +1,89 @@
+=== 1. Negative Controls ===
+REJECT constant           | shift (1,), inputs (0,) and (1,) give (0,)
+REJECT local_2x_mod25     | shift (4,), inputs (0,) and (4,) give (15,)
+REJECT torsion            | shift (1,), inputs (0,) and (1,) give (1,)
+REJECT range              | invalid target coordinate(s) at f[2]
+REJECT boolean            | invalid target coordinate(s) at f[1]
+REJECT shape              | require |A| >= 2 and exactly |A| values
+REJECT mutated_34_74      | shift (2,), inputs (0,) and (11,) give (0, 2)
+REJECT mutated_38_82      | shift (2,), inputs (24,) and (37,) give (0, 39)
+REJECT mutated_C2xC10_37  | shift (0, 1), inputs (0, 4) and (0, 5) give (25,)
+REJECT duplicate_key      | duplicate JSON field
+
+=== 2. Explicit New Witnesses & Theorem 2 Verification ===
+PASS Thm1_sharp_2->4         | A=[2] B=[4] d=  2 n=  4 E=    6 | fourth=48 var=8
+PASS Thm1_sharp_4->6         | A=[4] B=[6] d=  4 n=  6 E=   28 | fourth=672 var=96
+PASS NonCyclic_C2xC10->C37   | A=[2, 10] B=[37] d= 20 n= 37 E=  780 | fourth=577200 var=129200
+PASS Thm2_rec_34->C2xC37     | A=[34] B=[2, 37] d= 34 n= 74 E= 2278 | fourth=5731448 var=1525920
+PASS Antiper_34->C75         | A=[34] B=[75] d= 34 n= 75 E= 2278 | fourth=5808900 var=1564068
+PASS Thm2_rec_38->C2xC41     | A=[38] B=[2, 41] d= 38 n= 82 E= 2850 | fourth=8880600 var=2350832
+PASS Antiper_38->C95         | A=[38] B=[95] d= 38 n= 95 E= 2850 | fourth=10288500 var=3045396
+PASS Thm2_rec_76->C2xF81     | A=[76] B=[2, 3, 3, 3, 3] d= 76 n=162 E=11476 | energy_exact
+PASS Thm2_rec_92->C2xC97     | A=[92] B=[2, 97] d= 92 n=194 E=16836 | energy_exact
+PASS Thm2_rec_94->C2xC97     | A=[94] B=[2, 97] d= 94 n=194 E=17578 | energy_exact
+PASS Thm2_rec_104->C2xC113   | A=[104] B=[2, 113] d=104 n=226 E=21528 | energy_exact
+PASS Thm2_rec_110->C2xC113   | A=[110] B=[2, 113] d=110 n=226 E=24090 | energy_exact
+PASS Thm2_rec_115->C2xF121   | A=[115] B=[2, 11, 11] d=115 n=242 E=26335 | energy_exact
+PASS Thm2_rec_117->C2xF121   | A=[117] B=[2, 11, 11] d=117 n=242 E=27261 | energy_exact
+PASS Thm2_rec_118->C2xF121   | A=[118] B=[2, 11, 11] d=118 n=242 E=27730 | energy_exact
+PASS Thm2_rec_122->C2xF125   | A=[122] B=[2, 5, 5, 5] d=122 n=250 E=29646 | energy_exact
+PASS Thm2_rec_123->C2xF125   | A=[123] B=[2, 5, 5, 5] d=123 n=250 E=30135 | energy_exact
+PASS Thm2_dp_C3xC9->C2xC31   | A=[3, 9] B=[2, 31] d= 27 n= 62 E= 1431 | fourth=2395494 var=663390
+PASS Thm2_dp_C5xC15->C2xF81  | A=[5, 15] B=[2, 3, 3, 3, 3] d= 75 n=162 E=11175 | energy_exact
+
+PASS Theorem 2 explicit check on all 91 dimensions (all 2<=d<=60 and all open d<=125)
+Open dimensions d<=125 where Thm 2 beats MG (28) and beats BOTH MG & RS (12):
+  d= 34 (v2= 2): Thm2 2q= 74 (q=37     ) < min(MG=111, RS= 103)
+  d= 38 (v2= 2): Thm2 2q= 82 (q=41     ) < min(MG=111, RS= 191)
+  d= 76 (v2= 4): Thm2 2q=162 (q=81=3^4 ) < min(MG=237, RS= 229)
+  d= 92 (v2= 4): Thm2 2q=194 (q=97     ) < min(MG=291, RS= 277)
+  d= 94 (v2= 2): Thm2 2q=194 (q=97     ) < min(MG=291, RS= 283)
+  d=104 (v2= 8): Thm2 2q=226 (q=113    ) < min(MG=309, RS= 313)
+  d=110 (v2= 2): Thm2 2q=226 (q=113    ) < min(MG=327, RS= 331)
+  d=115 (v2= 1): Thm2 2q=242 (q=121=11^2) < min(MG=254, RS= 461)
+  d=117 (v2= 1): Thm2 2q=242 (q=121=11^2) < min(MG=254, RS= 937)
+  d=118 (v2= 2): Thm2 2q=242 (q=121=11^2) < min(MG=381, RS= 709)
+  d=122 (v2= 2): Thm2 2q=250 (q=125=5^3) < min(MG=381, RS= 367)
+  d=123 (v2= 1): Thm2 2q=250 (q=125=5^3) < min(MG=254, RS= 739)
+
+=== 3. Theorem 1 (Even d, n = d + 2) & Proposition 3 (Antiperiodicity) ===
+PASS Theorem 1 identity check on sharpness witness C_2 -> C_4 (k=2, m=1)
+PASS Theorem 1 identity check on sharpness witness C_4 -> C_6 (k=1, m=3)
+Open even d <= 250: total=60, excluded by Cor 1.1 (k=1)=27, excluded by Cor 1.2 (k>=2)=5, remaining=28
+  Cor 1.1 first 12: [20, 44, 56, 68, 76, 84, 92, 104, 116, 132, 140, 152]
+  Cor 1.2 all <=250: [(114, 'k=2,p=3^1'), (154, 'k=2,p=7^1'), (182, 'k=3,p=7^1'), (186, 'k=2,p=3^1'), (230, 'k=3,p=23^1')]
+PASS Proposition 3 antiperiodic collision identity verified on C2^2, C2xC4, C2xC6, C2xC10
+
+=== 4. Pure-Python Exact 2-Adic Quotient-Lifting Exclusion: d = 20 -> |B| = 24 ===
+EXCLUDE d=20 A=both  B=C2^2xC6 | analytic |B[2]|=8 > 24-20=4
+EXCLUDE d=20 A=C2xC10 B=C2xC12 | bin= 12 c4=   4 h8=0
+EXCLUDE d=20 A=C2xC10 B=C24    | bin= 37 c4=  74 h8=0
+EXCLUDE d=20 A=C20    B=C2xC12 | bin=203 c4= 468 h8=0
+EXCLUDE d=20 A=C20    B=C24    | bin=436 c4=1256 h8=0
+PASS pure-Python d=20 -> |B|=24 full exclusion (9.35s)
+
+=== 5. Automorphism Group & Stabilizer Soundness Audit ===
+PASS Aut(C23  ) verified exact order   22 (homomorphisms + full closure)
+PASS Aut(C25  ) verified exact order   20 (homomorphisms + full closure)
+PASS Aut(C5^2 ) verified exact order  480 (homomorphisms + full closure)
+PASS Aut(C26  ) verified exact order   12 (homomorphisms + full closure)
+PASS Aut(C27  ) verified exact order   18 (homomorphisms + full closure)
+PASS Aut(C3xC9) verified exact order  108 (homomorphisms + full closure)
+PASS Aut(C3^3 ) = GL(3,3) verified exact order 11232
+PASS excl_21_blocks stabilizer subgroup audit (C21->C31 + 4 nontrivial stabilizers in C25/C5^2)
+
+=== 6. C++ Solver Cross-Check & Live Positive Controls ===
+COMPILED cpp/excl_20_24_quot.cpp
+COMPILED cpp/excl_20_blocks.cpp
+COMPILED cpp/excl_21_blocks.cpp
+CPP  EXCLUDE d=20 A=C2xC10 B=C2xC12 | bin=12 c4=4 h8=0
+CPP  EXCLUDE d=20 A=C2xC10 B=C24 | bin=37 c4=74 h8=0
+CPP  EXCLUDE d=20 A=C20 B=C2xC12 | bin=203 c4=468 h8=0
+CPP  EXCLUDE d=20 A=C20 B=C24 | bin=436 c4=1256 h8=0
+PASS C++ excl_20_24_quot matches pure-Python counts bit-for-bit
+CPP  POS_CTRL PASS C20->C31 | thresh=4317 u1=8 dfs_nodes=33
+CPP  POS_CTRL PASS C2xC10->C37 | thresh=4229 u1=2 dfs_nodes=119
+CPP  POS_CTRL PASS C21->C31 | thresh=1 u1=12 dfs_nodes=63
+
+Total verification time: 14.94s
+ALL CHECKS PASSED
