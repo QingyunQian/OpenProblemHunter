@@ -1,0 +1,15 @@
+=== CALIBRATION: Commuting Controlled-Phase Routing on 2D Grids and Trees ===
+[PASS] Check 1: P_3 K_3 exact separation: SWAP/GS baseline = 7 CX vs proved optimal parity = 5 CX (1.40x)
+  [W= 8, n=  64] 6n floor=  384 | base=   3309 | rec=   1603 | rec/n^(3/2)=3.131 | 2.06x
+  [W=12, n= 144] 6n floor=  864 | base=  11115 | rec=   5210 | rec/n^(3/2)=3.015 | 2.13x
+  [W=16, n= 256] 6n floor= 1536 | base=  26918 | rec=  12228 | rec/n^(3/2)=2.985 | 2.20x
+  [W=32, n=1024] 6n floor= 6144 | base= 223006 | rec= 113706 | rec/n^(3/2)=3.470 | 1.96x
+  [W=64, n=4096] 6n floor=24576 | base=1179305 | rec=1021186 | rec/n^(3/2)=3.896 | 1.15x
+[PASS] Check 2: cycle_matching_v1 3-regularity verified & W=8..64 croute records scale as Theta(n^{3/2})
+  [QSST m=2, n= 5] all 10 pairs met in 7 parallel swap steps (ratio st/n^(3/2) = 0.626)
+  [QSST m=3, n=10] all 45 pairs met in 32 parallel swap steps (ratio st/n^(3/2) = 1.012)
+  [QSST m=4, n=17] all 136 pairs met in 83 parallel swap steps (ratio st/n^(3/2) = 1.184)
+[PASS] Check 3: Path optimal MT(P_n, K_n) = n-2 and QSST_n O(n^{3/2}) parallel swap schedule verified
+[PASS] Check 4: Negative controls rejected (Layer 0: uncoupled CX(0,2); Layer 0: sites do not hold single logical qubits at boundary)
+Calibration completed in 0.0092s
+ALL CHECKS PASSED

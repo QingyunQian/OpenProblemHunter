@@ -1,0 +1,14 @@
+=== CALIBRATION: Reversible Reed-Solomon Error Locator & DQI Decoding ===
+[PASS] Check 1: Closed-form PGZ t=2 error locator verified exhaustively on all 23,851 weight <= 2 patterns over GF(16)
+[PASS] Check 2: GF(32) t=2, GF(16) t=3, and DQI OPI [4095,4025,71]_{2^12} (t=35) BM + Chien + Forney verified
+[PASS] Check 3: Reversible GF(16) Karatsuba mul (9 Toffolis, 256/256 pairs) & Itoh-Tsujii inv (18 Toffolis fwd, 16/16 elts) verified
+[PASS] Check 4: Negative control confirmed weight-3 error outside t=2 promise fails locator recovery (roots=[] != [1, 2, 4])
+  rslocator rs-q16-t2-a64     : baseline= 488 -> record= 88 Toffolis (5.55x reduction)
+  rslocator rs-q16-t2-a64-mx  : baseline= 449 -> record= 53 Toffolis (8.47x reduction)
+  rslocator rs-q32-t2-a96     : baseline= 941 -> record=128 Toffolis (7.35x reduction)
+  rslocator rs-q32-t2-a96-mx  : baseline= 882 -> record= 77 Toffolis (11.45x reduction)
+  rslocator rs-q16-t3-a160    : baseline=1622 -> record=240 Toffolis (6.76x reduction)
+  rslocator rs-q16-t3-a160-mx : baseline=1540 -> record=177 Toffolis (8.70x reduction)
+  DQI OPI [4095,4025,71]_(2^12): Khattar et al. EEA 5.1e6 Toffolis -> Gu et al. BM 4.4e5 Toffolis (11.59x)
+[PASS] Check 5: All benchmarks calibrated in 0.0819s
+ALL CHECKS PASSED

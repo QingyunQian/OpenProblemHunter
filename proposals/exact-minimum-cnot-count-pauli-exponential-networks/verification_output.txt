@@ -1,0 +1,16 @@
+=== CALIBRATION: Pauli-Exponential & Parity-Network CNOT Complexity ===
+[PASS] Check 1: Exact BFS in GL(3,F_2): C_CX^id({ZZI,ZZZ,IZZ}) = 4 (= |S|+1 tight), C_CX^id({ZZI,ZIZ,IZZ}) = 5 (= |S|+2); both verified in Sp(6,F_2)
+[PASS] Check 2: Sub-unity 0.50 CX/term (2 CX for 4 weight-2 non-commuting Paulis {ZZ,ZY,XX,YX}) verified in Sp(4,F_2) & U(4) (err=4.00e-16)
+  [LABS N=18] |S|=  444 (w2=72, w4=372) | floor=  445 | rec=  514 (+70 = 3.89N above |S|)
+  [LABS N=32] |S|= 2600 (w2=240, w4=2360) | floor= 2601 | rec= 2666 (+66 = 2.06N above |S|)
+  [LABS N=40] |S|= 5130 (w2=380, w4=4750) | floor= 5131 | rec= 5214 (+84 = 2.10N above |S|)
+  [LABS N=64] |S|=21328 (w2=992, w4=20336) | floor=21329 | rec=21466 (+138 = 2.16N above |S|)
+[PASS] Check 3: Exact LABS phase-operator term counts & near-floor excess verified (N=18,32,40,64)
+  [Hubbard 4x4] 2L^2= 32 qubits, 112 2+/JW terms | pytket= 405 | rec= 242 (15.12 CX/site)
+  [Hubbard 6x6] 2L^2= 72 qubits, 276 2+/JW terms | pytket=1258 | rec= 609 (16.92 CX/site)
+  [Hubbard 8x8] 2L^2=128 qubits, 512 2+/JW terms | pytket=2690 | rec=1137 (17.77 CX/site)
+  [HamLib Na2-JW24] 6508 terms | Symphony=11933 (1.834/term) | rec=4417 (0.679/term, 2.70x)
+[PASS] Check 4: Hubbard 2D JW & HamLib Na2-JW24 sub-unity CX/term benchmark calibrated
+[PASS] Check 5: Negative controls rejected (Anticommuting pair (0,1) reordered; Trailing Clifford frame did not cancel to identity)
+Calibration completed in 0.1663s
+ALL CHECKS PASSED

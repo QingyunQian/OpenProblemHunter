@@ -1,0 +1,30 @@
+=== CALIBRATION: Quantum Constant Addition (Toffoli-Ancilla Tradeoff) ===
+[PASS] Check 1: Gidney carry-complement identity carry(~(x+c), c) = carry(x, c) verified for n=4,6,8
+  [n= 4, c=0xb] linear-ancilla: anc=2, Toffoli=2 (<= n-2=2) -> OK
+  [n= 6, c=0x2b] linear-ancilla: anc=4, Toffoli=4 (<= n-2=4) -> OK
+  [n= 8, c=0xa5] linear-ancilla: anc=6, Toffoli=6 (<= n-2=6) -> OK
+  [n=10, c=0x2d7] linear-ancilla: anc=8, Toffoli=8 (<= n-2=8) -> OK
+[PASS] Check 2: Linear-ancilla Gidney (2018) constant adder verified exhaustively (all 2^n states + MX phases)
+  [add  n= 6, c=0x2b] Gidney-2025: anc=3, Toffoli=15 (2.50n <= 4n) -> OK
+  [cadd n= 6, c=0x2b] Gidney-2025: anc=3, Toffoli=18 (3.00n <= 4n) -> OK
+  [add  n= 8, c=0xa5] Gidney-2025: anc=3, Toffoli=23 (2.88n <= 4n) -> OK
+  [cadd n= 8, c=0xa5] Gidney-2025: anc=3, Toffoli=26 (3.25n <= 4n) -> OK
+  [add  n=10, c=0x2d7] Gidney-2025: anc=3, Toffoli=31 (3.10n <= 4n) -> OK
+  [cadd n=10, c=0x2d7] Gidney-2025: anc=3, Toffoli=34 (3.40n <= 4n) -> OK
+  [n=12, c=0x9b7] Gidney-2025 synthesized: plain=39 Toffolis (3.25n), ctrl=42 Toffolis (3.50n)
+  [n=12, c=0x945] Gidney-2025 synthesized: plain=39 Toffolis (3.25n), ctrl=42 Toffolis (3.50n)
+  [n=12, c=0xc29] Gidney-2025 synthesized: plain=39 Toffolis (3.25n), ctrl=42 Toffolis (3.50n)
+  [n=20, c=0xd6b5b] Gidney-2025 synthesized: plain=71 Toffolis (3.55n), ctrl=74 Toffolis (3.70n)
+  [n=20, c=0xa308d] Gidney-2025 synthesized: plain=71 Toffolis (3.55n), ctrl=74 Toffolis (3.70n)
+  [n=20, c=0xe638d] Gidney-2025 synthesized: plain=71 Toffolis (3.55n), ctrl=74 Toffolis (3.70n)
+[PASS] Check 3: Gidney (2025) 3-clean-ancilla plain & controlled adders verified exhaustively + scaling <= 4n
+[PASS] Check 4: Exact ANF degree of MSB((x+c) mod 2^n) equals n-1 for odd c (n=4,6,8,10)
+[PASS] Check 5: Negative control rejected missing PZ phase repair (Measurement record 2 has input-dependent phase)
+  frontier add12-945-a3    : baseline= 35, record= 20 (1.67n, 1.75x improvement)
+  frontier cadd12-945-a3   : baseline= 38, record= 23 (1.92n, 1.65x improvement)
+  frontier add20-d6b5b-a1  : baseline=522, record=192 (9.60n, 2.72x improvement)
+  frontier add20-d6b5b-a3  : baseline= 67, record= 54 (2.70n, 1.24x improvement)
+  frontier cadd20-d6b5b-a3 : baseline= 70, record= 58 (2.90n, 1.21x improvement)
+  frontier add20-d6b5b-a10 : baseline= 67, record= 25 (1.25n, 2.68x improvement)
+[PASS] Check 6: Live QArena constadd frontier calibrated in 0.0145s
+ALL CHECKS PASSED
