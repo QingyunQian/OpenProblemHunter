@@ -16,3 +16,11 @@ for M in (32,128,512):
         if v>=prev or abs(v-cos(x*t)**M)>1e-12:raise ArithmeticError
         prev=v
     print(M,"relative amplitude",d/(M+5.5),"turn",l,"final overlap",prev,"limit",exp(-.32*pi*pi))
+
+from math import pi,cos,exp
+for c in (.2,.5,1.):
+    for T in (.2,.6,1.,1.4):
+        ratio=exp(-c*c*pi*(pi-2*T)/2)
+        if not 0<ratio<1 or abs(cos(2*T)-cos(2*(pi-T)))>1e-12:raise ArithmeticError
+        if abs(ratio-exp(-c*c*(pi-T)**2/2)/exp(-c*c*T*T/2))>1e-12:raise ArithmeticError
+print("12 equal-size pairs distinguished by radiation time")
