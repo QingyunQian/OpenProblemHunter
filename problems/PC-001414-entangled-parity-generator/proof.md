@@ -35,6 +35,9 @@ $$N\ge 2\sqrt{(D^2-1)/D}\,[2/3-1/(D^2-1)] = \Omega(2^{n/2}).$$
 ## References
 
 - S. Chen, J. Cotler, H.-Y. Huang, and J. Li, *Exponential separations between learning with and without quantum memory*, [arXiv:2111.05881](https://arxiv.org/abs/2111.05881), Sec. 5 (Theorem 5.5 and Corollary 5.9).
+- H.-Y. Huang, M. Broughton, J. Cotler, S. Chen et al., *Quantum advantage in learning from experiments*, [arXiv:2112.00778](https://arxiv.org/abs/2112.00778).
+- H.-Y. Huang, R. Kueng, and J. Preskill, *Information-theoretic bounds on quantum advantage in machine learning*, [arXiv:2101.02464](https://arxiv.org/abs/2101.02464).
+- H.-Y. Huang, M. Broughton, N. Eassa, H. Neven et al., *Generative quantum advantage for classical and quantum problems*, [arXiv:2509.09033](https://arxiv.org/abs/2509.09033).
 
 ## Finite check
 
