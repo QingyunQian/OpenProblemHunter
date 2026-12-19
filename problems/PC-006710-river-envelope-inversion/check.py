@@ -50,3 +50,59 @@ if det!=1:raise ArithmeticError
 M,N=Fr(7,3),Fr(11,3)
 if ((d*M-b*N)/det,(a*N-c*M)/det)!=(1,Fr(4,3)):raise ArithmeticError
 print("sup window, initial line, dated inversion and two-knot rank verified")
+
+# Independent finite candidate check of the obstacle and witness formulas.
+# Quarter-unit integer heights, unit time mesh. Minima and comparisons exact.
+from itertools import product
+def trial(sign,lo,hi,records,direct):
+    n=4
+    times=range(5)
+    def cone(h):return min(lo*h,hi*h)
+    def passes(g):
+        return (all(d<=g[t]<=e for t,d,e in direct) and
+                all(l<=min(g[t]+c[t] for t in c)<=u for c,l,u in records))
+    curves=[]
+    for rates in product(range(lo,hi+1),repeat=n):
+        curve=[0]
+        for v in rates:curve.append(curve[-1]+v)
+        if passes(curve):curves.append(curve)
+    lower=[(t,d) for t,d,e in direct]+[(t,l-c[t]) for c,l,u in records for t in c]
+    G=[max(d+cone(z-t) for t,d in lower) for z in times]
+    if passes(G)!=bool(curves):raise ArithmeticError("feasibility")
+    if not curves:return False
+    top=[]
+    for z in times:
+        caps=[e-cone(t-z) for t,d,e in direct]
+        for c,l,u in records:
+            caps.append(max(u-c[t]-cone(t-z) for t in c if G[t]+c[t]<=u))
+        top.append(min(caps))
+        if (G[z],top[z])!=(min(q[z] for q in curves),max(q[z] for q in curves)):
+            raise ArithmeticError("point")
+        for pin in range(G[z],top[z]+1):
+            if not passes([max(G[t],pin+cone(t-z)) for t in times]):
+                raise ArithmeticError("witness")
+    for x in times:
+        for y in range(x+1,n+1):
+            expected=sorted(set(q[y]-q[x] for q in curves))
+            if expected!=list(range(max(lo*(y-x),G[y]-top[x]),min(hi*(y-x),top[y]-G[x])+1)):
+                raise ArithmeticError("increment")
+    return True
+for sign in (1,-1):
+    lo,hi=sorted((sign,3*sign))
+    yes=no=0
+    for i,j,k in product(range(-2,3),range(-2,3),range(3)):
+        obs=[]
+        for factor,noise in [(1,i),(2,j)]:
+            # Positions have x^2=12*factor for n=2 and x=1/factor
+            # for n=1/2. Every signed cost is integral in quarter units.
+            c=({t:Fr(12*factor,t) for t in range(1,5)} if sign==1 else
+               {t:Fr(t*t*factor) for t in range(5)})
+            if any(v.denominator!=1 for v in c.values()):raise ArithmeticError
+            c={t:int(v) for t,v in c.items()}
+            base=min(2*sign*t+c[t] for t in c)+noise
+            obs.append((c,base,base+k))
+        ok=trial(sign,lo,hi,obs,[(0,0,0),(4,8*sign-1,8*sign+1)])
+        if ok:yes+=1
+        else:no+=1
+    if not yes*no:raise ArithmeticError
+    print("signed branch, feasible, rejected, all point and increment checks",sign,yes,no)

@@ -1,2 +1,4 @@
 convex and concave characteristics, shock and missing ages verified
 sup window, initial line, dated inversion and two-knot rank verified
+signed branch, feasible, rejected, all point and increment checks 1 45 30
+signed branch, feasible, rejected, all point and increment checks -1 24 51
