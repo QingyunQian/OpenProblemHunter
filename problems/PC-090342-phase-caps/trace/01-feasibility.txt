@@ -1,0 +1,5 @@
+2026-12-19T20:51:07Z
+Traceback (most recent call last):
+  File "scout.py", line 1, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'

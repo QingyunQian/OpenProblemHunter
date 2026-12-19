@@ -1,0 +1,7 @@
+2026-12-19T20:53:33Z
+Separated bound passed
+L floor 20 cases 80 cells 24807 minimum signed margin 0.00023405710260153445
+L floor 30 cases 96 cells 14757 minimum signed margin 7.457123605747141e-05
+Exact policies verified
+-rw-rw-r-- 1 [owner omitted] 104K Dec 20 04:53 boxes.json.gz
+2026-12-19T20:53:36Z

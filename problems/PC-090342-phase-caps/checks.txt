@@ -1,0 +1,6 @@
+Separated bound passed
+L floor 12 cases 52 cells 89182 minimum signed margin 0.0001503426282969256
+L floor 15 cases 65 cells 39637 minimum signed margin 0.0006584888055161589
+L floor 20 cases 65 cells 14952 minimum signed margin 0.00023405710260153445
+L floor 30 cases 78 cells 9530 minimum signed margin 7.457123605747141e-05
+Exact policies verified

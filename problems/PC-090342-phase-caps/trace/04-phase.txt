@@ -1,0 +1,13 @@
+2026-12-19T20:54:36Z
+Separated bound passed
+Python 3.12.3 NumPy 2.4.3 SciPy 1.17.1
+(12, 2, 2) [8, 10, 8, 10, 10, 12, 10, 10, 10, 10, 10, 12, 10]
+(12, 3, 3) [8, 12, 10, 12, 12, 12, 15, 15, 15, 15, 15, 15, 12]
+(12, 4, 6) [12, 15, 15, 15, 18, 22, 22, 22, 22, 22, 26, 34, 22]
+Traceback (most recent call last):
+  File "generate.py", line 31, in <module>
+    n,rows=create(key)
+           ^^^^^^^^^^^
+  File "generate.py", line 27, in create
+    raise ArithmeticError(key)
+ArithmeticError: (12, 7, 15, 220, 240)
