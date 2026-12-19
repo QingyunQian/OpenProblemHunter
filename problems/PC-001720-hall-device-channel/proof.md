@@ -1,5 +1,7 @@
 # A device-level error channel for disordered Ising anyons
 
+**Partial result.** The revised calculation uses three explicit disordered hopping paths with long jumps, solves the absorbing equations for winding probabilities and dwell times, and combines rare completed windings with a commuting neutral splitting. It reports illustrative rates in inverse seconds and entanglement errors per operation.
+
 Consider a dilute Moore–Read-type device with four computational Ising anyons and fixed computational parity. Compute error **after undoing the intended braid**. The following is a calibratable effective theory. Spatial samples or a specified disorder ensemble and kinetic prefactors are required. Two bulk gaps alone cannot determine a number in inverse seconds.
 
 ## Charged process
@@ -31,4 +33,12 @@ For example if two statistically independent paths produce completed logical Z w
 
 ## Check
 
-The example evaluates a three-corridor random walk between even and odd fusion endpoints and compares Poisson parity summation with the closed form. Inputs are illustrative.
+The initial regression checks a single four-site nearest-neighbor chain and a Poisson identity in dimensionless units. The separate example below adds three paths.
+
+## A dimensioned example of the commuting approximation
+
+Use nm, seconds, and kelvin for energy divided by $k_B$. These inputs are hypothetical. On three independent corridors use sites $0,1,2,3$ at spacing $a=50$ nm, with endpoints denoting even and odd return. For this example use a bounded pair-energy variation instead of the Gaussian ensemble. Interior energies are $\Delta_c+W s_i$ with $\Delta_c=0.24$ K, $W=0.02$ K, and fixed sign pairs $(+,+),(+,-),(-,+)$. These are specified realizations, with no inference of correlation length. Endpoint energies are zero. Attempt frequency is $10^9$ per second, localization length $80$ nm and $T=0.020$ K. Allow a launch from endpoint zero to either interior site. Each interior site can hop to the other or either endpoint with the above distance and energy rule. Paths ending at 3 implement a logical $Z$, those at 0 the identity.
+
+Set $G_{ii}$ to the total outgoing rate and $G_{ij}=-w_{ij}$ on the two transient sites. Then $Gp=w_{\cdot3}$ and $Gt=\mathbf1$ follow by conditioning on the first waiting time and hop. For launch vector $b_i=w_{0i}$ the rare-completion approximation uses $r=\sum b^T p$. The dimensionless sum $\sum b^T t$ is the expected number of in-flight paths in an independent stationary Poisson launch model. A small value supports neglect of overlap but does not validate a given device or remove endpoint transients.
+
+Use one detuned neutral dimer in frequency units with $\Delta_n/h=2\cdot10^9$ Hz and effective tunnelling to each end $t/h=10^6$ Hz. Here $h$ denotes Planck's constant. The static Schur term has magnitude $\omega/(2\pi)=(t/h)^2/(\Delta_n/h)=500$ Hz. Assume commuting winding errors and intended $Z$ rotations with unchanged channels. The program prints the contrast envelope rate $2r$ and entanglement error after a $1$ microsecond operation in this reduced model. No sample comparison or simulation of general non-Abelian jumps is implied.

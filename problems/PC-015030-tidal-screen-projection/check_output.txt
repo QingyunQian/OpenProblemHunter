@@ -1,2 +1,17 @@
 determinant, E, Q, third-shell residual 1.5508159725305724 3.0 -7.000000000000134 1.2009698649395524e-15
 determinant, E, Q, third-shell residual 0.572537104522945 3.0000000000000004 -6.999999999997986 5.997959687552044e-14
+(1.2, 1.6, 2.0) 1e-07 False lambda 4.185004334e-16 residual 8.47e-16
+(1.2, 1.6, 2.0) 1e-07 True lambda 0.5 residual 7.2e-16
+(1.2, 1.6, 2.0) 1e-09 False lambda -1.634767318e-16 residual 1.23e-16
+(1.2, 1.6, 2.0) 1e-09 True lambda 0.5 residual 3.56e-16
+nonresponsive + r^4 (1.2, 1.6, 2.0) lambda -0.0012144807 residual 0.00120091
+(1.5, 2.3, 2.7) 1e-07 False lambda 6.840912747e-16 residual 7.64e-16
+(1.5, 2.3, 2.7) 1e-07 True lambda 0.5 residual 5.55e-16
+(1.5, 2.3, 2.7) 1e-09 False lambda 5.344463084e-16 residual 5.97e-16
+(1.5, 2.3, 2.7) 1e-09 True lambda 0.5 residual 4.76e-16
+nonresponsive + r^4 (1.5, 2.3, 2.7) lambda -0.0086748976 residual 0.00176291
+(1.2, 2.7, 1.6) 1e-07 False lambda -4.562646432e-16 residual 8.39e-16
+(1.2, 2.7, 1.6) 1e-07 True lambda 0.5 residual 5.61e-16
+(1.2, 2.7, 1.6) 1e-09 False lambda -5.346851287e-16 residual 2.8e-16
+(1.2, 2.7, 1.6) 1e-09 True lambda 0.5 residual 2.37e-17
+nonresponsive + r^4 (1.2, 2.7, 1.6) lambda -0.0049016151 residual 0.00341177

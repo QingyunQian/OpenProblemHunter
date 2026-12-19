@@ -15,3 +15,13 @@ for e in [.01,.02,.04]:
     W=(1+.001/e)**.5
     if abs(e*(W*W-1)-.001)>1e-14: raise ArithmeticError
     print("fraction",e,"detection W %.7f"%W)
+
+from math import log
+gamma=log((1+exp(2))/2)
+if not 1/gamma<.8<1: raise ArithmeticError
+for lam in (.5,.8,1.):
+    ratio=exp(gamma-1/lam)
+    # Enumerate 10 blocks independently of the moment formula.
+    direct=sum(exp(2*bin(i).count("1")-10/lam) for i in range(1024))/1024
+    if abs(direct-ratio**10)>1e-10*(1+direct):raise ArithmeticError
+    print("lambda %.3f mean threshold %.7f ratio %.7f"%(lam,1/gamma,ratio))

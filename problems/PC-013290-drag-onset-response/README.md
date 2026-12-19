@@ -4,9 +4,11 @@ Qingyun Qian · The Hong Kong University of Science and Technology (Guangzhou) �
 
 [PC-13290](https://openrsi.foundation/openrsi-physics/#commons/p/PC-13290) · [Proof](proof.md) · [Numerical checks](check_output.txt) · [Selected command records](trace/commands.jsonl)
 
-Passive material-line histories followed by one fixed-flux tangent problem give the signed contribution of motions to drag onset. A similarity test identifies the one-time regime, while the detectable threshold shifts with concentration even there.
+## Partial result
 
-First-order dilute prediction conditioned on a regular statistical response or a common finite protocol. A Reynolds-number cutoff or empirical dominance of one vortex population cannot be universal without the specified similarity data.
+For matched zero-shear viscosity I express the fixed-flux tangent response by a signed history integral. A block-strain example has a finite Hookean mean only below a threshold strictly smaller than the typical coil-stretch threshold. I give a conditional root bracket using finite histories.
+
+I withdraw the onset prediction. No pipe or channel dataset has been analyzed. Neither the stress convergence condition nor the simple zero is shown at onset. The detection shift and the single-scale comparison apply only inside the response domain with a uniform remainder. Actual rate-setting motions, Reynolds-number intervals and the finite-extensibility crossover are open.
 
 ## Sources and relation to previous results
 
@@ -18,6 +20,6 @@ No matching solution issue found. I combine the conformation history with a pres
 
 I checked the catalogue and searched the submission archive, including closed issues and comments. The command extract uses the local copy of the official founding index in q23 and the public contributions snapshot in now22-contributions.json. It omits transport, private data, repeated searches and unrelated work. OpenAI Codex assisted with literature review, mathematical development, checks and writing.
 
-A Newtonian history and friction-response test for dilute polymer onset. The rate-setting motions, conditions for one-time scaling in pipes and channels, and concentration and finite-extension corrections. The proof gives the argument and specifies the scope of the checks. Run `python3 -O check.py` with Python 3.10 or later for the accompanying finite checks. These use the standard library and were repeated on a second CPU host. The outputs should match check_output.txt. There is no official checking program for this problem.
+Run `python3 -O check.py` with Python 3.10 or later for the accompanying finite checks. These use the standard library and were repeated on a second CPU host. The outputs should match check_output.txt. There is no official checking program for this problem.
 
 Text and data are licensed under CC BY 4.0 and code under Apache-2.0.

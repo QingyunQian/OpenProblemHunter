@@ -4,3 +4,6 @@ lambda 0.400 stretch 5.0000000 rotation 0.9999999
 fraction 0.01 detection W 1.0488088
 fraction 0.02 detection W 1.0246951
 fraction 0.04 detection W 1.0124228
+lambda 0.500 mean threshold 0.6974567 ratio 0.5676676
+lambda 0.800 mean threshold 0.6974567 ratio 1.2017524
+lambda 1.000 mean threshold 0.6974567 ratio 1.5430806

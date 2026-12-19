@@ -4,9 +4,11 @@ Qingyun Qian · The Hong Kong University of Science and Technology (Guangzhou) �
 
 [PC-1504](https://openrsi.foundation/openrsi-physics/#commons/p/PC-1504) · [Proof](proof.md) · [Numerical checks](check_output.txt) · [Selected command records](trace/commands.jsonl)
 
-**Partial result (rigorous error-certified Gaussian benchmark).** Provides computable, non-perturbative two-cutoff upper and lower spectral-gap enclosures ($e_K$ for omitted angular-momentum shells $l > K$ and $\eta_N$ for omitted Fock-space occupation states $H_0 > N$) for a free real conformal scalar on $\mathbb{R} \times S^{d-1}_R$ ($d = 3, 4$) deformed by a smooth spatially varying mass $0 < v \le V(x) \le B$.
+## Partial result
 
-**Scope and relation to `arXiv:1409.1581`.** Because the mass deformation $\frac{1}{2}\int V(x):\phi^2(x):$ is quadratic, the deformed theory is **Gaussian** and exactly solvable by one-particle diagonalization; this submission does **not** settle interacting QFTs or UV counterterms. Using the free massive scalar flow as a controlled Hamiltonian-truncation test with known exact spectrum was already done by **Hogervorst, Rychkov, and van Rees** (*Phys. Rev. D* **91**, 025005 (2015), `arXiv:1409.1581`, Sec. 6). The new certified element here is the explicit non-perturbative two-cutoff gap enclosure $(e_K, \eta_N)$ covering spatially varying mass profiles $V(x)$ in $d = 3, 4$.
+For the first gap with V=0.1+0.02 x_d on a unit sphere, the coupled two-cutoff calculation now evaluates e_K, M and eta_N and checks the resulting enclosure against an independent rational bracket for the infinite harmonic problem. I add a parity-resolved residual bound. At the largest tested Fock cutoff its numerical interval has width below 4e-6 in each dimension.
+
+The original script only treated one oscillator. I retain this as a separate regression and add all constant and degree-one harmonics, four Fock cutoffs and checks on both retained energies. The original a priori bounds are very loose. I derive the sharper residual estimate in the proof. The independent reference bracket uses rational arithmetic. The Ritz tests use floating point and do not certify rounding. The result remains Gaussian, with no claim for an interacting QFT.
 
 ## Sources and relation to previous results
 
