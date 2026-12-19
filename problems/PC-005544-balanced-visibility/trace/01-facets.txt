@@ -1,0 +1,7 @@
+2026-12-19T20:03:39Z
+two settings X,Z on each side: 16 vertices, threshold squared 1/2
+m 2 chart points 25 two-setting upper rounding 3/4
+m 4 chart points 81 two-setting upper rounding 3/4
+m 8 chart points 289 two-setting upper rounding 23/32
+m 16 chart points 1089 two-setting upper rounding 91/128
+2026-12-19T20:03:39Z
