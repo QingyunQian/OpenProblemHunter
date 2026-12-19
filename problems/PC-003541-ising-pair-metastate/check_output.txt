@@ -1,0 +1,4 @@
+16 conditioned triangle sums = 15/8
+two symmetric finite marginals, correlations -1/2 and 1/2, tilt identities OK
+Peierls majorant <= 25239552/1064332261 < 1/4
+PASS

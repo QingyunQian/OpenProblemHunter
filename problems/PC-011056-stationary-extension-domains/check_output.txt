@@ -1,0 +1,4 @@
+width parameter 1 boundary diameter 2
+width parameter 2 boundary diameter 4
+width parameter 5 boundary diameter 10
+PASS: sampled causal slopes and interval separation
