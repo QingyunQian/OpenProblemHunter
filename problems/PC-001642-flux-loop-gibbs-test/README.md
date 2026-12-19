@@ -4,9 +4,11 @@ Qingyun Qian · The Hong Kong University of Science and Technology (Guangzhou) �
 
 [PC-1642](https://openrsi.foundation/openrsi-physics/#commons/p/PC-1642) · [Proof](proof.md) · [Numerical checks](check_output.txt) · [Selected command records](trace/commands.jsonl)
 
-A stationary conditional-current identity bounds histogram distance and spectral bias in terms of unmatched transfer and damping. I give a scale-separation criterion, an opposite-work failure case and a circulating Gibbs state.
+## Partial result
 
-The quantitative test requires conditional transfer information and regularity. It does not infer a mixing law from the forcing wave number alone.
+I correct the sign of the score term in the effective bath. The reviewer’s Ornstein–Uhlenbeck example now has residual −3x and KL divergence about 0.216, below the bound 2/3. I derive an explicit residual bound in a driven two-band exchange model and exhibit cancellation of opposite currents at unequal variances.
+
+The corrected term is −(D−D₀)∇log p. The added calculations include the reviewer’s counterexample, stationary covariance checks and opposite currents. The scale dependence is derived for a specified transfer filter. Classifying the regimes of general turbulent forcing still requires a dynamical transfer estimate.
 
 ## Sources and relation to previous results
 
@@ -18,6 +20,6 @@ No prior solution for this card found. The contribution is a common current-resi
 
 I checked the catalogue and searched the submission archive, including closed issues and comments. The command extract uses the local copy of the official founding index in q23 and the public contributions snapshot in now22-contributions.json. It omits transport, private data, repeated searches and unrelated work. OpenAI Codex assisted with literature review, mathematical development, checks and writing.
 
-Conditional transfer and a quantitative Gibbs test beyond zero mean flux. Sufficient regimes and quantitative diagnostics for the stationary large scales and limitations for transfer observables. The proof gives the argument and specifies the scope of the checks. Run `python3 -O check.py` with Python 3.10 or later for the accompanying finite checks. These use the standard library and were repeated on a second CPU host. The outputs should match check_output.txt. There is no official checking program for this problem.
+The response to review is summarized above. The command record is a selected extract. It does not capture the entire development session. Run `python3 -B -O check.py` with Python 3.10 or later and compare the results to [the saved output](check_output.txt). These are author checks. There is no official checking program for this problem.
 
 Text and data are licensed under CC BY 4.0 and code under Apache-2.0.
