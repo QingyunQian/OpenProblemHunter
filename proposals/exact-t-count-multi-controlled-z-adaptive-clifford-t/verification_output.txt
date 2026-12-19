@@ -1,0 +1,18 @@
+=== Calibration Suite: Exact Adaptive Clifford+T T-Count of C^{N-1}Z ===
+[PASS] Jones-Gidney 4-T CCZ: exact C^2Z on all 2^3=8 basis states x 2 outcomes, T-count=4, max_err=1.63e-17
+[PASS] Gidney-Jones 6-T CCCZ: exact C^3Z on all 2^4=16 basis states x 2 outcomes, T-count=6, max_err=9.95e-17
+[PASS] |C^2Z> (N=3): exact Prop. 4.2 Pauli spectrum verified (4^3=64 Paulis), nu=3, mu_2=1
+[PASS] |C^3Z> (N=4): exact Prop. 4.2 Pauli spectrum verified (4^4=256 Paulis), nu=4, mu_2=2
+[PASS] |C^4Z> (N=5): exact Prop. 4.2 Pauli spectrum verified (4^5=1024 Paulis), nu=5, mu_2=3
+[PASS] |C^5Z> (N=6): exact Prop. 4.2 Pauli spectrum verified (4^6=4096 Paulis), nu=6, mu_2=4
+
+=== Upper/Lower Bound & Benchmark Calibration Table ===
+N | Lower (nu) | Jones/Gidney (a=N-2) | Gidney-Jones (a=N-3) | Khattar-Gidney Toffolis (a=1) | QArena best (a=1 / a=2 / a=N-3)
+3 |          3 |                    4 |                    4 |                             1 |   4 /   - /   4
+4 |          4 |                    8 |                    6 |                             3 |   6 /   - /   6
+5 |          5 |                   12 |                   10 |                             5 |  14 /  10 /  10
+6 |          6 |                   16 |                   14 |                             7 |  22 /  18 /  14
+7 |          7 |                   20 |                   18 |                             9 |   - /   - /  18
+
+Elapsed: 0.0129s
+ALL CHECKS PASSED
