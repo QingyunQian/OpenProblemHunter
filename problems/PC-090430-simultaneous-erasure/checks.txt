@@ -1,0 +1,10 @@
+registers 1 truncated cost 7/4 lost mass 1/4
+registers 2 truncated cost 97/16 lost mass 3/16
+registers 3 truncated cost 687/64 lost mass 5/16
+registers 4 truncated cost 9921/256 lost mass 33/128
+registers 5 truncated cost 72783/1024 lost mass 357/1024
+registers 6 truncated cost 1085089/4096 lost mass 303/1024
+half erasure 20 tail 0.13158798217773438
+half erasure 60 tail 0.04623049053646187
+half erasure 120 tail 0.011041357904852153
+half erasure 240 tail 0.0007544271832895514
