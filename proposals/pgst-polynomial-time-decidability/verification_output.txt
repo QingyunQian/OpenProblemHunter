@@ -1,0 +1,7 @@
+=== CALIBRATION: Polynomial-Time Decidability of Pretty Good State Transfer ===
+[PASS] Check 1: Exact PST verified on P_2 (|U(pi/2)_0,1|=1.000000000000) and P_3 (|U(pi/sqrt(2))_0,2|=1.000000000000)
+[PASS] Check 2: Endpoint PGST (no PST) verified with explicit times: P_4 |U(305pi)|=0.9999993, P_5 |U(209pi)|=0.9999984, P_6 |U(356.54)|=0.9992732
+[PASS] Check 3: Negative control P_8 strongly cospectral yet Kronecker fails (ell.theta=2.2e-16, sum_minus=-3 odd); certified exact bound sup_t |U(t)_0,7| <= 0.958038 < 1 (scan max=0.956856)
+[PASS] Check 4: Non-bipartite 6-vertex strongly cospectral test graph verified (triangles=3, |Phi_0|=6, all 6 eigenvalues irrational, spectral asymmetry=1.2197 > 0)
+Calibration completed in 0.0964s
+ALL CHECKS PASSED

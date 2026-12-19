@@ -1,0 +1,1 @@
+[New problem] Do the undecorated spin-2 AKLT models on the 2D square and 3D diamond lattices have a uniform spectral gap?

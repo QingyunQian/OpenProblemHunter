@@ -1,0 +1,1 @@
+[New problem] Does the 3D attractive Fermi-Hubbard model exhibit superconducting off-diagonal long-range order at positive temperature?

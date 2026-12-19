@@ -1,0 +1,8 @@
+=== CALIBRATION: Undecorated Spin-2 AKLT Spectral Gap (2D Square & 3D Diamond) ===
+[PASS] Check 1: Spin-2 projector P^(4) = (x^4+14x^3+63x^2+90x)/2520 verified (poly err=1.1e-16, idemp err=2.2e-16, Tr=9.0, SU(2) err=1.8e-15)
+[PASS] Check 2: 4-regular K_5 spin-2 AKLT (5 sites, 10 edges, dim=3125) has unique frustration-free VBS ground state (E0=9.21e-16, <Sz^2>=3.23e-30, gap=0.600000)
+[PASS] Check 3: Spin-2 local star patches verified: 3-leaf star (dim=625) has exact VBS kernel dim=128 (2*4^3) and local gap=0.191584; 4-leaf square/diamond vertex star is frustration-free (E0=-5.95e-16)
+[PASS] Check 4: 1D spin-1 AKLT Knabe criterion baseline: n=2: gamma=0.5000 (thr=1.0000, LB=-1.0000), n=3: gamma=0.4490 (thr=0.5000, LB=-0.0766), n=4: gamma=0.4132 (thr=0.3333, LB=+0.1065), n=5: gamma=0.3985 (thr=0.2500, LB=+0.1856)
+[PASS] Check 5: Negative control pairwise-singlet Hamiltonian sum(I - P^(0)) on K_3 (dim=125) is strictly frustrated (E0=1.600000 > 0)
+Calibration completed in 0.3219s
+ALL CHECKS PASSED

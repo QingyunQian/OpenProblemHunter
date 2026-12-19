@@ -1,0 +1,7 @@
+=== CALIBRATION: 3D Attractive Fermi-Hubbard Positive-Temperature ODLRO ===
+[PASS] Check 1: Exact L=4 bipartite Shiba unitary map verified (||U H_rep U^dag - (H_att - LU/2)||_max = 0.00e+00, thermal Neel-vs-pairing corr error at beta=2.0: 7.77e-16)
+[PASS] Check 2: Yang SU(2)_pseudospin verified (||[H_att, eta^+]||=0.0e+00) & exact eta-pairing ODLRO eigenvalues M=1:1.000, M=2:1.500, M=3:1.500 match M(L-M+1)/L
+[PASS] Check 3: Lieb S=0 unique half-filled ground state verified (gap=0.2963, <S^2>=2.5e-31); lambda_max(rho^(2)) grows with beta: half-filled [0.304, 0.503, 0.896, 1.068], doped (n=0.500) [0.269, 0.327, 0.589, 0.664]
+[PASS] Check 4: Negative control (non-bipartite triangle K_3) breaks Shiba isospectrality (max eval diff=1.0000) and all sign choices of [H_att, eta^+] (min norm=2.0000)
+Calibration completed in 1.6592s
+ALL CHECKS PASSED

@@ -1,0 +1,6 @@
+=== CALIBRATION: 2D Spin-1/2 Quantum XY Model BKT Phase ===
+[PASS] Check 1: U(1) symmetry verified (||[H, S_tot^z]||=0.0e+00); bipartite 4x2 FM<->AFM unitary error=0.0e+00; negative control non-bipartite 3x3 E0(FM)=-5.1735 vs E0(AFM)=-2.7296
+[PASS] Check 2: Exact helicity modulus d^2F/dtheta^2 == Kubo formula verified (4x2 max err=1.78e-10; 3x3 beta=4 err=1.85e-10, Upsilon_3x3(4)=0.28108)
+[PASS] Check 3: Thermal crossover across Harada-Kawashima T_KT/J=0.3427 (beta_KT=2.918, NK jump (2/pi)T_KT=0.2182): 4x2 C_perp(d=3)=[0.0007, 0.0106, 0.0625, 0.1678, 0.1915], 4x2 Upsilon=[0.0003, 0.0047, 0.0415, 0.1642, 0.2015]; 3x3 Upsilon(beta=0.2)=0.00377 -> Upsilon(beta=4.0)=0.28108 > NK jump
+Calibration completed in 1.2368s
+ALL CHECKS PASSED
