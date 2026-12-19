@@ -6,15 +6,16 @@ Qingyun Qian · The Hong Kong University of Science and Technology (Guangzhou) �
 
 ## Partial result
 
-For matched zero-shear viscosity I express the fixed-flux tangent response by a signed history integral. A block-strain example has a finite Hookean mean only below a threshold strictly smaller than the typical coil-stretch threshold. I give a conditional root bracket using finite histories.
+Beyond the known pre-threshold divergence of Hookean polymer moments (E. Balkovsky, A. Fouxon, and V. Lebedev, *Phys. Rev. Lett.* 84, 4765 (2000)), this submission: (i) expresses the matched-zero-shear-viscosity fixed-flux tangent friction response as a signed Lagrangian stretch-history integral $R = \mathcal{L}(S_\lambda)$ with masked motion-class attribution and a checkable single-timescale collapse test, (ii) separates the ideal sign onset $W_c$ from the concentration-dependent detection threshold $W_{\det} = W_c + \delta/(\epsilon R'(W_c)) + O((\delta/\epsilon)^2 + \epsilon)$, and (iii) gives a finite-age truncation error bound $b_T$ and conditional root bracket strictly inside the integrable-history domain. The block-strain example explicitly illustrates Balkovsky–Fouxon–Lebedev's known power-tail moment-divergence effect within this framework rather than presenting it as a new result.
 
 I withdraw the onset prediction. No pipe or channel dataset has been analyzed. Neither the stress convergence condition nor the simple zero is shown at onset. The detection shift and the single-scale comparison apply only inside the response domain with a uniform remainder. Actual rate-setting motions, Reynolds-number intervals and the finite-extensibility crossover are open.
 
 ## Sources and relation to previous results
 
-No matching solution issue found. I combine the conformation history with a pressure-gradient sensitivity and distinguish detectability from the stretch and sign thresholds.
+No matching solution issue found. I combine the conformation history with a pressure-gradient sensitivity and distinguish detectability from the stretch and sign thresholds. The pre-threshold Hookean moment divergence is a known consequence of the power-tail extension PDF below the coil-stretch transition established by Balkovsky, Fouxon, and Lebedev (2000); the block-strain calculation serves as an explicit illustration of that result.
 
-[Review of polymer drag reduction](https://arxiv.org/abs/1912.11524).
+- E. Balkovsky, A. Fouxon, and V. Lebedev, *Turbulent Dynamics of Polymer Solutions*, *Phys. Rev. Lett.* 84, 4765–4768 (2000), https://doi.org/10.1103/PhysRevLett.84.4765.
+- [Review of polymer drag reduction](https://arxiv.org/abs/1912.11524).
 
 ## Reproduction and work log · December 2026
 

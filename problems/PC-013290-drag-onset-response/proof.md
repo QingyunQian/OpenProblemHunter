@@ -1,6 +1,6 @@
 # A conditional friction diagnostic from stretch histories
 
-**Partial result.** For matched zero-shear viscosity I express the fixed-flux tangent response by a signed history integral. A block-strain example has a finite Hookean mean only below a threshold strictly smaller than the typical coil-stretch threshold. I give a conditional root bracket using finite histories.
+**Partial result.** What this submission adds beyond the known pre-threshold divergence of Hookean polymer moments (E. Balkovsky, A. Fouxon, and V. Lebedev, *Phys. Rev. Lett.* 84, 4765 (2000)) is: (i) expressing the matched-zero-shear-viscosity fixed-flux tangent friction response as a signed Lagrangian stretch-history integral $R = \mathcal{L}(S_\lambda)$ with masked motion-class attribution and a checkable single-timescale collapse test, (ii) separating the ideal sign onset $W_c$ from the concentration-dependent detection threshold $W_{\det} = W_c + \delta/(\epsilon R'(W_c)) + O((\delta/\epsilon)^2 + \epsilon)$, and (iii) giving a finite-age truncation error bound $b_T$ and conditional root bracket strictly inside the integrable-history domain. The block-strain example below explicitly illustrates Balkovsky, Fouxon, and Lebedev's power-tail moment-divergence effect within this history integral rather than claiming it as a new result.
 
 Consider a fixed-flux channel or pipe. Here is a proposed dilute-response test for Newtonian flow data with explicit conditions on its applicability. It distinguishes a stretching instability, a change in sign of friction response, and a detectable change. They need not coincide.
 
@@ -30,7 +30,9 @@ With FENE-P replace $C-I$ in the force and relaxation by $fC-I$, $f=(L^2-3)/(L^2
 
 The check verifies the distinction between extension and rotation at equal gradient norm, and the detection shift for a specified smooth response.
 
-## A failure before typical coil stretch
+## A failure before typical coil stretch (illustration of Balkovsky–Fouxon–Lebedev 2000)
+
+E. Balkovsky, A. Fouxon, and V. Lebedev, *Turbulent Dynamics of Polymer Solutions*, *Phys. Rev. Lett.* 84, 4765–4768 (2000) (DOI: 10.1103/PhysRevLett.84.4765), established that below the coil-stretch transition the polymer extension PDF exhibits a power tail $R^{-\alpha-1}$ with $\alpha \to 0$ at the transition, so Hookean moments diverge strictly before the typical coil-stretch threshold. The block-strain example below is an explicit elementary illustration of that known mechanism inside our history-integral domain, not a new result.
 
 If the almost-sure line growth rate is $\chi$ then, for any $\eta>0$, $\|F(s)\|\ge e^{(\chi-\eta)s}$ with probability tending to one. This forces the second moment growth exponent to be at least $2\chi$. No Hookean mean convergence guarantee based on the strict inequality extends to $2\lambda\chi=1$. Equality at a general exponent needs a separate tail analysis.
 
