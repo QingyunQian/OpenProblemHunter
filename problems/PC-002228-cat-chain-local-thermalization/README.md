@@ -8,7 +8,7 @@ Qingyun Qian · The Hong Kong University of Science and Technology (Guangzhou) �
 
 I extend both windows to an exact all-time formula. If R is the first label return up to sign and j is m modulo R, the normalized squared Hilbert–Schmidt norm of the m-step average is 1/(2R) + j(R−j)/(2Rm²). The largest possible mean square of the eigenstate expectation over all eigenbases is exactly 1/(2R).
 
-The first-return phase is positive because the starting Weyl operator has odd order. This gives the late-time plateau and exact recurrence of the instantaneous observable. I compare the logarithmic estimate and operator front with previous work. The result is averaged, specific to this map and mode, and does not address generic chaotic families or energy-resolved relaxation.
+The first-return phase is positive because the starting Weyl operator has odd order. This gives the late-time plateau and exact recurrence of the instantaneous observable. I compare the logarithmic estimate and operator front with previous work. The new block estimate applies to any local observable in a growing chain. Twisted traces control shrinking quasienergy arcs without dividing the leading variance rate by the arc length. The result is averaged and specific to this Floquet map. Static energy-resolved relaxation and generic chaotic families remain outside the result.
 
 ## Sources and relation to previous results
 

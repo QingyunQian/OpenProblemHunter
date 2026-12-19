@@ -72,3 +72,36 @@ For a constructive finite-resolution example use $n=2$ with the skipped interval
 For a dated cumulative erosion endpoint with $B_r\ge b_*>0$, error $e$ in the integral gives age error at most $e/b_*$ for fixed $B_r$. For two recovered calendar knots with errors $e_i,e_{i+1}$ a guaranteed ordered bin requires duration larger than their sum. With exact numerator $Q$ and duration $T$ the mean-rate error is at most $|Q|(e_i+e_{i+1})/[T(T-e_i-e_{i+1})]$. For linear measurements with noise norm $\delta$ the least-squares knot error is bounded by $\delta/\sigma_{\min}$ on a full-column-rank design. This makes the attainable temporal resolution depend explicitly on dating density, spatial sampling, signal and kernel conditioning.
 
 [Royden and Perron (2013)](https://doi.org/10.1002/jgrf.20031) describe slope-patch information loss at migrating knickpoints. [Goren (2016)](https://doi.org/10.1002/2016GL070451) develops a time-dependent climatic and tectonic response and inversion framework. The contribution here is the contact characterization including inactive ages, together with data sufficiency and lower bounds for joint recovery at a specified resolution.
+
+## Sharp inversion with interval data
+
+The contact description has a constructive version which returns exact ranges without estimating slopes from noisy data. Fix a horizon $H$, uniform uplift and the initial profile on each path (or restrict to demonstrated outlet control). In this section allow absolutely continuous $F$ with known rate bounds $0<r_-\le F'\le r_+<\infty$ almost everywhere. These are additional priors for computing uncertainty intervals. The value formula extends to these histories by approximation of the time forcing in $L^1$, since changing its primitive uniformly by $\delta$ changes each candidate by at most $\delta$.
+
+Use $\sigma=1$ for $n>1$ and $-1$ for $n<1$. Put $G=\sigma F$ with $\alpha\le G'\le\beta$ using the sorted signed bounds. At each observation $i$ sort the signed data endpoints into $l_i,u_i$. The forward test becomes
+$$ l_i\le \min_{s\in[0,H]}(G(s)+c_i(s))\le u_i.$$
+For $0<s<H$, $c_i(s)=\sigma sL(x_i/s)$. At $H$ take the minimum over the signed outlet and initial costs, excluding the common $G(H)$. Include the age-zero limiting cost ($+\infty$ in the convex case and zero in the signed concave case at $x_i>0$). Omit the known outlet $x_i=0$ after checking its datum. These extended costs are lower semicontinuous, so the minima are attained. The formulas also apply to a finite candidate list in a discretized inverse problem. Treat that list as its own model.
+
+Let $\mathcal D$ be a list of direct constraints $d_j\le G(t_j)\le e_j$ including $G(0)=0$. Define the propagation cone $k(h)=\min(\alpha h,\beta h)$, the minimum change on displacement $h$. Form
+$$
+ G_0(t)=\max\left\{\sup_j[d_j+k(t-t_j)],
+       \sup_{i,s}[l_i-c_i(s)+k(t-s)]\right\}.
+$$
+Check the upper direct constraints and the upper sample tests on $G_0$. These tests are necessary and sufficient for feasibility. Indeed the cone inequality $G(t)\ge G(s)+k(t-s)$ is equivalent to the derivative box for absolutely continuous functions. Supremizing translates preserves the inequality, since $k(h+h')\ge k(h)+k(h')$. Thus $G_0$ meets all lower bounds and is the least such function. If it fails any upper test, increasing it cannot help.
+
+For feasible data set $C_i=\{s:G_0(s)+c_i(s)\le u_i\}$. The sharp attainable upper endpoint at an age $t$ is
+$$
+ G_*(t)=\min\left\{\inf_j[e_j-k(t_j-t)],
+   \inf_i\max_{s\in C_i}[u_i-c_i(s)-k(s-t)]\right\}.
+$$
+To see this, require $G(t)\ge v$. The least candidate is now
+$G_v(s)=\max(G_0(s),v+k(s-t))$. A sample still admits a witness precisely when some $s\in C_i$ satisfies $v\le u_i-c_i(s)-k(s-t)$. Compactness and upper semicontinuity give attainment. Different samples may choose different witnesses of the same function. Direct bounds give the first term. Thus **every** value in $[G_0(t),G_*(t)]$ occurs, with explicit witness $G_v$. The pointwise upper endpoint need not be jointly feasible as a curve. The identified cumulative ages are precisely those with zero interval width.
+
+For two ages $x<y$ write $h=y-x$. Even the bin increment has an exact interval:
+$$
+ \max\{\alpha h,G_0(y)-G_*(x)\}
+ \ \le G(y)-G(x)\le\
+ \min\{\beta h,G_*(y)-G_0(x)\}.
+$$
+For the upper extreme keep the value at $x$ minimal and raise the lower bound at $y$ to $\min(G_*(y),G_0(x)+\beta h)$. Its added cone does not raise $x$. For the lower extreme keep $y$ minimal and raise $x$ to $\min(G_*(x),G_0(y)-\alpha h)$. Vary each bound continuously from its minimum to obtain all intermediate increments. Undo the sign, sorting endpoints when needed. Given a dated duration, division gives sharp bounds on mean uplift. These results require no choice of active characteristic at a shock. For an unknown horizon or initial profile take the union of the resulting feasible sets, which need not be an interval. For spatially patterned uplift the earlier path characterization still applies, but the scalar cone argument need not.
+
+**Examples in continuous time.** Take $H=2$, $1\le F'\le3$, and the outlet-controlled problem. For $n=2$, $x=2$ and exact datum $Z=2$, the minimum of $s+1/s$ is attained only at one. Necessarily $F(1)=1$. The entire first unit interval is fixed, whereas $F(2)$ ranges from 2 to 4. The extremizers are linear after age one with slopes 1 and 3. For $n=1/2$, $x=1/2$ and exact datum $Z=1/2$, the reward $F(s)-s^2/2$ forces $F(1)=1$ as well. At age two the feasible range is now $[2,5/2]$. The upper value is realized by $F(s)=(1+s^2)/2$ after one. Thus even the same rate prior and the same first pinned age can give different identifiable increments on the two branches.

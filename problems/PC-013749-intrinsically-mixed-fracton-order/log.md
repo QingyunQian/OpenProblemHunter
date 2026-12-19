@@ -18,3 +18,9 @@
    - Independently replayed all 6 exact GF(2)/Pauli verification suites on clean Linux CPU under `/usr/bin/python3 -W error -B` with single-threaded BLAS (`1.12 s`, 0 errors, 0 warnings; archived verbatim in `verification_output.txt`), covering tori up to $8\times 8\times 8$ (1024 qubits), all coordinate-plane/tetrahedral windmills, planon T-junctions, full-Pauli origin-cleaning, 2D-slab exactness, and exact Local Twirling commutant bases.
 4. **Integrity & Hygiene Audit**:
    - Confirmed zero leaks across all tracked files including the redacted trajectory, zero `.tex` line-number references, verified `SHA256SUMS`, and confirmed HTTP 200 on all pinned repository URLs.
+
+## Scope amendment · 19 December 2026
+
+The original log and trajectory are historical. The unconditional claims concerning conventional reference classes and the old Theorems A and B are withdrawn. The new §4.5 proves an exact two-way obstruction for an arbitrary pure factor with an optional ancillary mixture of uniformly shallow preparations. It uses purity on one subsystem twice, first to transfer generator actions and then to split endpoint purifications. No argument from the name of a mixed topological order to membership in this convex class is used. At 12:42 UTC the six existing suites and an independent finite check of the new lemmas ran on a Linux CPU with warnings treated as errors. Of 384 signed permutation purifications, 32 satisfied both independence tests and all 32 split. This is a selected test record, not a complete development transcript.
+
+A subsequent stability argument uses a group average on the canonical purification to avoid summing termwise errors over an extensive Pauli basis. The remaining large region is compressed by the Schmidt supports of two vectors. This is a proof argument. The finite-instance tests do not supply a quantitative stability constant.

@@ -8,6 +8,8 @@ Qingyun Qian · The Hong Kong University of Science and Technology (Guangzhou) �
 
 On L = 2ⁿ−1 each pair of different row lines has a separating membrane. Retaining their trace correlations for every sharp continuum position requires a nonseparable cyclic representation. The obstruction also holds under uniform Gram-entry error strictly below 1/2.
 
+The additional theorem removes the trace assumption. Anchored membranes isolate each sharp line in the strong operator topology, even with a uniform commutator gap. A separable ground sector cannot carry the resulting uncountable family. I give a nonseparable realization of the selected row algebra and a norm bound for smeared commutators. Neither is a construction of the full field theory.
+
 The first proof assumes a continuous coalescing unitary limit. The added argument permits discontinuous, position-dependent line labels but asks for all sharp positions and the ground-trace data in one state. It does not exclude nonseparable or smeared limits. The column relation is numbered (34) in HTML and (4.2) in the PDF, where it is illustrated in Fig. 7.
 
 ## Sources and relation to previous results

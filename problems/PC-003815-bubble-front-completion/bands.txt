@@ -1,0 +1,9 @@
+L, N, median, ranks, interval 20 512 4.7635923 226 287 4.7347267 4.7821556
+wraps at static eta, exact upper 93 0.226 void at median, reversed interval 0.7002514 0.6992798 0.701765
+median tail 0.0069630076359779945
+L, N, median, ranks, interval 28 512 4.7490258 226 287 4.7319141 4.7682727
+wraps at static eta, exact upper 42 0.1156 void at median, reversed interval 0.7010148 0.7000063 0.7019126
+median tail 0.0069630076359779945
+L, N, median, ranks, interval 40 256 4.7522947 107 150 4.7383408 4.7667241
+wraps at static eta, exact upper 13 0.0936 void at median, reversed interval 0.7008434 0.7000874 0.7015753
+median tail 0.007081274057885294

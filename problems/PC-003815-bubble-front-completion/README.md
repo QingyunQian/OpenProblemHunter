@@ -33,4 +33,22 @@ python3 -B threshold.py
 
 The simulator uses a separate deterministic seed per side length. The exact wrap times may differ at the last digits across math libraries. The fit script uses the archived trials and resamples sizes separately. It also checks the rational operator bound.
 
+## Additional geometric and finite-size checks
+
+The two-step geodesic bound and triangular-site comparison give 1.88 < ηc < 122. See [bounds](bounds.txt) and the [triangular-site threshold](https://www.unige.ch/~smirnov/papers/smw-j.pdf). The [1,280 new trials](larger.txt) use fresh streams. At side 40 only 13 of 256 trials wrapped by the static intensity. See the [simultaneous finite-box bounds](bands.txt) and the [independent winding check](crosscheck.txt). This comparison does not require a fit. It leaves the infinite-volume extrapolation error open.
+
+```sh
+g++ -std=c++17 -O3 -Wall -Wextra larger.cpp -o larger
+for side in 20 28 40
+do
+    ./larger "$side"
+done > larger.replay
+cmp larger.txt larger.replay
+python3 -B bands.py
+python3 -B bounds.py
+sed '/^int main/,$d' larger.cpp > fast.hpp
+g++ -std=c++17 -O3 -Wall -Wextra crosscheck.cpp -o crosscheck
+./crosscheck
+```
+
 Text and data are licensed under CC BY 4.0 and code under Apache-2.0.

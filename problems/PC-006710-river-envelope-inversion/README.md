@@ -8,6 +8,8 @@ Qingyun Qian Â· The Hong Kong University of Science and Technology (Guangzhou) Â
 
 I characterize the inverse set by path action inequalities and contacts. For uniform uplift, topography samples one envelope in erosional time. Tributaries extend the sampled range. Even a known calendar leaves uplift freedom at strictly inactive ages. I give sharp counts of independent measurements for a finite knot model and resolution bounds under dating or integral errors.
 
+The last section constructs the least compatible signed history and gives sharp ranges for every cumulative age and every bin increment from interval-valued data, conditional on rate bounds, uniform forcing, a fixed horizon and known initial contribution or outlet control. Two continuous examples and a separate rational exhaustive test illustrate the distinction between the two exponents.
+
 The boundary-value lemma treats both viscosity branches, outlet and initial data, and the record horizon. Each point uses its own downstream path for patterned uplift. I spell out the roles of dated markers, erosion averages, cooling kernels and varying drainage area. The exact characterization assumes detachment-limited monotone evolution with specified base level. The finite measurement counts are conditional on the stated parametrization and active set. No finite universal sampling rate is claimed.
 
 ## Sources and relation to previous results
