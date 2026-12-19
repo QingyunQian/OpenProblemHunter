@@ -1,0 +1,37 @@
+=== Secret-Key Capacity of Thermal Attenuators & Amplifiers Calibration Suite ===
+
+[1] TMSV covariance invariants & exact finite-energy EB threshold (tilde_nu_- = 1/2):
+  eta=0.25 (kappa=4.0000), b_EB=0.333333: max|tilde_nu_- - 1/2|=0.00e+00; at b=0.5*b_EB, N=1e6: |I_RC - lim|=1.39e-07, |I_c - lim|=1.67e-07
+  eta=0.50 (kappa=2.0000), b_EB=1.000000: max|tilde_nu_- - 1/2|=5.55e-17; at b=0.5*b_EB, N=1e6: |I_RC - lim|=2.54e-07, |I_c - lim|=2.13e-07
+  eta=0.75 (kappa=1.3333), b_EB=3.000000: max|tilde_nu_- - 1/2|=5.55e-17; at b=0.5*b_EB, N=1e6: |I_RC - lim|=3.65e-07, |I_c - lim|=2.34e-07
+
+[2] Exact reciprocal Braunstein-Kimble simulation (Laurenza et al. 2018 Sec. 6):
+  mu=   2.0: att->amp eps=2.679e-01 (||tau||_1=2.629e-01, err=4.44e-16); amp->att eps'=5.359e-01 (||tau||_1=4.491e-01, err=4.44e-16)
+  mu=  10.0: att->amp eps=5.013e-02 (||tau||_1=5.712e-02, err=1.78e-15); amp->att eps'=1.003e-01 (||tau||_1=1.101e-01, err=9.99e-16)
+  mu= 100.0: att->amp eps=5.000e-03 (||tau||_1=5.895e-03, err=3.91e-14); amp->att eps'=1.000e-02 (||tau||_1=1.174e-02, err=5.04e-14)
+  mu=1000.0: att->amp eps=5.000e-04 (||tau||_1=5.915e-04, err=2.24e-13); amp->att eps'=1.000e-03 (||tau||_1=1.183e-03, err=4.17e-14)
+
+[3] Quantum-limited (b = 0) exact closure & finite-energy convergence:
+  eta=0.25 (kappa=4.0000): K(b=0)=0.415037 bits; K_att(N=1)=0.275851, K_att(N=1e4)=0.415013; K_amp(N=1)=0.206806, K_amp(N=1e4)=0.414995
+  eta=0.50 (kappa=2.0000): K(b=0)=1.000000 bits; K_att(N=1)=0.622556, K_att(N=1e4)=0.999928; K_amp(N=1)=0.490225, K_amp(N=1e4)=0.999892
+  eta=0.75 (kappa=1.3333): K(b=0)=2.000000 bits; K_att(N=1)=1.097590, K_att(N=1e4)=1.999784; K_amp(N=1)=0.926906, K_amp(N=1e4)=1.999730
+
+[4] Noisy non-EB benchmarks (0 < b < eta/(1-eta)): Gaussian RCI vs MLG25 vs PLOB:
+  At eta=0.50: Gaussian RCI vanishes at b_RCI = 0.293815 vs b_EB = 1.000000
+  At b=10.00:  Gaussian RCI vanishes at eta_RCI = 0.964951 (kappa_CI = 1.036322)
+  (eta=0.5000, b= 0.050): RCI=0.709995, MLG_att=0.047797 (1, 0.643, 2), MLG_amp=0.067935, PLOB=0.759995, gap=0.050000
+  (eta=0.5000, b= 0.294): RCI=0.000000, MLG_att=0.007790 (1, 0.745, 3), MLG_amp=0.010229, PLOB=0.293815, gap=0.283586
+  (eta=0.5000, b= 0.500): RCI=0.000000, MLG_att=0.001010 (1, 0.76, 5), MLG_amp=0.001555, PLOB=0.122556, gap=0.121001
+  (eta=0.5000, b= 0.800): RCI=0.000000, MLG_att=0.000008 (1, 0.789, 8), MLG_amp=0.000013, PLOB=0.016063, gap=0.016050
+  (eta=0.7500, b= 0.250): RCI=1.097590, MLG_att=0.293400 (2, 0.65, 0), MLG_amp=0.271131, PLOB=1.201349, gap=0.103759
+  (eta=0.7500, b= 1.000): RCI=0.000000, MLG_att=0.033232 (2, 0.703, 2), MLG_amp=0.036607, PLOB=0.415037, gap=0.378431
+  (eta=0.9000, b= 2.000): RCI=0.567041, MLG_att=0.202405 (2, 0.647, 0), MLG_amp=0.202230, PLOB=0.871047, gap=0.304006
+  (eta=0.9650, b=10.000): RCI=0.000000, MLG_att=0.070474 (3, 0.637, 1), MLG_amp=0.069681, PLOB=0.514730, gap=0.444256
+
+[5] Entanglement-breaking negative controls (K = 0):
+  (eta=0.50, b=1.00 >= b_EB=1.0000): PLOB=0.000000, MLG=0.000000, tilde_nu_-(N=10)=0.500000 >= 0.5
+  (eta=0.50, b=1.50 >= b_EB=1.0000): PLOB=0.000000, MLG=0.000000, tilde_nu_-(N=10)=0.660363 >= 0.5
+  (eta=0.75, b=3.00 >= b_EB=3.0000): PLOB=0.000000, MLG=0.000000, tilde_nu_-(N=10)=0.500000 >= 0.5
+  (eta=0.25, b=0.50 >= b_EB=0.3333): PLOB=0.000000, MLG=0.000000, tilde_nu_-(N=10)=0.597831 >= 0.5
+
+ALL CHECKS PASSED (elapsed: 0.9152 s)
