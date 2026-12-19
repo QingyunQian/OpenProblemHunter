@@ -1,0 +1,72 @@
+=== [1] Sign conventions: Ric(g) = Lam * g on AdS_5 and S^5 ===
+  AdS_5: Ric(g) - (-4/L^2) g = 0 (all 15 components)
+  S^5:   Ric(g) - (+4)     g = 0 (all 15 components)
+
+=== [2] Exact 3D horizon Einstein equation reduction ===
+  det(gamma) = 1, div(beta) = 0 (exact Hodge decomposition)
+  All 6 components of 3D horizon Einstein equation == 0 modulo ODE system
+  Master ODE: d/dx(Q^3/Gam * Gam''') = 10 Lam Q^2 Gam'' verified
+  d/dx(Gam^2 * P^4 * w'^2) == 0 identically modulo ODE system
+
+=== [3] Full 5D near-horizon Ricci tensor (all 15 components) ===
+  5D det(g) = -Gam(x)^2
+  All 15 components of 5D Ric(g) - Lam g == 0 identically modulo ODE system
+  Equal-spin extremal Kerr-(A)dS_5 (arbitrary Lam): all 15 components == 0
+
+=== [4] Local Kerr-(A)dS_5 invariant and Lambda > 0 linear-Gamma analysis ===
+    5D Ric(g)-Lam*g==0 verified (all 15 comps): Kerr-dS5 ext BH (A=1, k^2=576)
+    5D Ric(g)-Lam*g==0 verified (all 15 comps): Kerr-dS5 ultracold (A=0, k^2=144)
+    5D Ric(g)-Lam*g==0 verified (all 15 comps): Kerr-dS5 rot Nariai (A=-1/2, k^2=45)
+    5D Ric(g)-Lam*g==0 verified (all 15 comps): Kerr-AdS5 unequal (A=6, k^2=1440)
+    HHT bijection verified: df(r0^2) = 0, d2f(r0^2)/A = (x0*x1 + x0*x2 + x1*x2)/(2*x0*x1*x2)
+    Equal-spin Kerr-dS_5 bijection & fixed-Lambda scale isometry verified
+  d/dx[Gamma^2(h^2+Lam)] = (1/Q) d/dx(Q^2 Gamma'') verified
+  div_gamma(h - d(h^2)/(2(h^2+Lam))) = -(1/2) Delta_gamma log(Gamma^2(h^2+Lam)) verified
+  Linear-Gamma: P = A x - c2/x, h^2 = -Lam + c1/x^2, k^2 = -4 c2 (A c1 - Lam c2)
+  Lambda > 0 (all A in R): complete classification via IBP -> Kerr-dS_5 (incl. ultracold & Nariai)
+
+=== [5] S^6 Laplacian, Jacobi P_n^(2,2) spectrum, and Green's operator ===
+  n=1: lam_n= 6, s1=  8/19, g^2 r_+^2=  3/16, g^2 a^2= 33/128, C2=  14/3, P0=  22/3, U0=  19/3, deg(J1)=3
+  n=2: lam_n=14, s1= 12/31, g^2 r_+^2=  7/24, g^2 a^2=133/288, C2=  26/7, P0=  38/7, U0=  31/7, deg(J1)=4
+  n=3: lam_n=24, s1= 17/46, g^2 r_+^2=  6/17, g^2 a^2=174/289, C2= 41/12, P0=  29/6, U0=  23/6, deg(J1)=5
+  n=4: lam_n=36, s1= 23/64, g^2 r_+^2=  9/23, g^2 a^2=369/529, C2= 59/18, P0=  41/9, U0=  32/9, deg(J1)=6
+  n=5: lam_n=50, s1=  6/17, g^2 r_+^2=  5/12, g^2 a^2=  55/72, C2=  16/5, P0=  22/5, U0=  17/5, deg(J1)=7
+  S^6 zonal Laplacian, Jacobi spectrum (n=0..8), and Dirichlet Green's operator verified
+
+=== [6] Exact perturbative expansions for n=1 (pitchfork) and n=2 (transcritical) ===
+  n=1 (pitchfork, Lam=-1): C2(ep) = 14/3 + (4417/4633200) ep^2 + O(ep^3)  [coeff=0.00095334]
+    k^2(ep) = 7744/27 - 127762*ep**2/26325  (d/dx == 0)
+    div_gamma(h - d(h^2)/(2(h^2+Lam))) = -50*ep*x*(5*x**2 - 3)/57 + O(ep^2)
+  n=2 (transcritical, Lam=-1): C2(ep) = 26/7 + (-415/12012) ep + O(ep^2)  [coeff=-0.03454878]
+    div_gamma(h - d(h^2)/(2(h^2+Lam))) = -25*ep*(35*x**4 - 30*x**2 + 3)/434 + O(ep^2)
+
+=== [7] High-precision Chebyshev spectral continuation (M=48, Lam=-1) ===
+  Mode n=1 (lam_n=6, C2_0=4.66666667):
+    amp=+0.10 C2=4.6666760 G=[0.9836,1.0166] Pmin=7.2562 k^2=286.76727(rel 3.3e-13) 5DRicErr=5.8e-13 dw=0.6299 max|div_inv|=0.1738 tail=1.1e-20
+    amp=+0.50 C2=4.6668822 G=[0.9223,1.0808] Pmin=6.9611 k^2=285.71834(rel 5.1e-13) 5DRicErr=5.4e-13 dw=0.6309 max|div_inv|=0.8424 tail=7.4e-20
+    amp=+1.00 C2=4.6674500 G=[0.8543,1.1568] Pmin=6.6196 k^2=282.83534(rel 3.8e-13) 5DRicErr=1.1e-12 dw=0.6339 max|div_inv|=1.6365 tail=7.6e-20
+    amp=+2.00 C2=4.6692878 G=[0.7414,1.2960] Pmin=6.0153 k^2=273.56408(rel 2.3e-13) 5DRicErr=8.2e-13 dw=0.6436 max|div_inv|=3.1659 tail=4.1e-19
+    amp=+3.00 C2=4.6716741 G=[0.6514,1.4206] Pmin=5.4980 k^2=261.66316(rel 4.9e-13) 5DRicErr=9.9e-13 dw=0.6569 max|div_inv|=4.8859 tail=1.1e-19
+  Mode n=2 (lam_n=14, C2_0=3.71428571):
+    amp=+0.05 C2=3.7125565 G=[0.9991,1.0007] Pmin=5.4116 k^2=100.76112(rel 1.9e-13) 5DRicErr=2.4e-13 dw=0.6828 max|div_inv|=0.0231 tail=1.3e-20
+    amp=+0.20 C2=3.7073476 G=[0.9964,1.0028] Pmin=5.3608 k^2=99.92838(rel 3.1e-13) 5DRicErr=2.2e-13 dw=0.6845 max|div_inv|=0.0930 tail=8.5e-20
+    amp=+0.50 C2=3.6968300 G=[0.9910,1.0068] Pmin=5.2593 k^2=98.25190(rel 1.3e-13) 5DRicErr=1.9e-13 dw=0.6882 max|div_inv|=0.2356 tail=2.1e-19
+    amp=+1.00 C2=3.6789849 G=[0.9818,1.0133] Pmin=5.0903 k^2=95.42405(rel 1.8e-13) 5DRicErr=2.5e-13 dw=0.6946 max|div_inv|=0.4826 tail=1.6e-19
+    amp=+1.50 C2=3.6607051 G=[0.9723,1.0195] Pmin=4.9213 k^2=92.55169(rel 2.0e-13) 5DRicErr=1.4e-13 dw=0.7014 max|div_inv|=0.7432 tail=8.7e-19
+  Mode n=2 (lam_n=14, C2_0=3.71428571):
+    amp=-0.05 C2=3.7160114 G=[0.9993,1.0009] Pmin=5.4283 k^2=101.31428(rel 1.8e-13) 5DRicErr=1.5e-13 dw=0.6816 max|div_inv|=0.0230 tail=6.2e-21
+    amp=-0.20 C2=3.7211678 G=[0.9972,1.0036] Pmin=5.4273 k^2=102.14106(rel 1.9e-13) 5DRicErr=4.9e-13 dw=0.6799 max|div_inv|=0.0914 tail=1.0e-19
+    amp=-0.50 C2=3.7313909 G=[0.9929,1.0088] Pmin=5.4251 k^2=103.78412(rel 3.1e-13) 5DRicErr=3.1e-13 dw=0.6766 max|div_inv|=0.2258 tail=3.8e-19
+    amp=-1.00 C2=3.7481792 G=[0.9856,1.0175] Pmin=5.4204 k^2=106.49215(rel 3.2e-13) 5DRicErr=4.5e-13 dw=0.6714 max|div_inv|=0.4434 tail=1.2e-18
+  M=48 vs M=64 spectral convergence check:
+    n=1, amp=+3.00: max rel diff (C2, k^2, dw, max|J|) = 1.18e-12 [C2=0.0e+00, k2=5.4e-15, dw=1.6e-15, J=1.2e-12]
+    n=2, amp=+1.50: max rel diff (C2, k^2, dw, max|J|) = 2.27e-13 [C2=0.0e+00, k2=3.1e-16, dw=3.3e-16, J=2.3e-13]
+
+=== [8] Unequal-spin (a1 != 0) extension of the n=1 bifurcation curve (Lam=-1) ===
+  a1=0.0: C2_crit=4.666667, P0min=7.3333, w2P2min=5.3333, k^2=286.8148 (rel 2.0e-13)
+  a1=0.2: C2_crit=4.672888, P0min=6.9458, w2P2min=3.1958, k^2=276.1009 (rel 2.0e-13)
+  a1=0.4: C2_crit=4.691549, P0min=6.5137, w2P2min=1.8560, k^2=243.5900 (rel 1.4e-13)
+  a1=0.6: C2_crit=4.722632, P0min=5.7377, w2P2min=0.9834, k^2=188.1602 (rel 3.0e-13)
+  a1=0.8: C2_crit=4.766111, P0min=4.3628, w2P2min=0.3993, k^2=107.8936 (rel 1.4e-09)
+
+ALL 8 VERIFICATION SUITES PASSED!
