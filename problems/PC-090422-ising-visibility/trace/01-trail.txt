@@ -1,0 +1,6 @@
+2026-12-19T19:32:34Z
+torus ranks [(0, 75460), (1, 111224), (2, 75460)]
+even sets 1024
+complete marked histories 6912 all residual completions and second trails agree
+PASS
+2026-12-19T19:32:40Z
