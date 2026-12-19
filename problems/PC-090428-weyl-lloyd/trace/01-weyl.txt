@@ -1,0 +1,4 @@
+2026-12-19T19:44:05Z
+Composite cyclic symplectic character fibers passed
+57000 parameter checks, 411 square discriminants
+2026-12-19T19:44:05Z

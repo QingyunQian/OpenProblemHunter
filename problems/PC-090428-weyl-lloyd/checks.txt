@@ -1,0 +1,2 @@
+Composite cyclic symplectic character fibers passed
+57000 parameter checks, 411 square discriminants
