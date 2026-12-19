@@ -45,3 +45,19 @@ for v in (.5,1,2):
     if v==1 and abs(t/(J*log(k))-1)>.08:raise ArithmeticError
     if v==2 and not (0<t<1):raise ArithmeticError
 print("row and endpoint checks passed")
+
+from fractions import Fraction as Fr
+for m in (2,4,8):
+    for b in (1,2,m):
+        for s in (Fr(1,8),Fr(1,3),Fr(3,4)):
+            law={}
+            for row in product((0,1),repeat=m//b):
+                j=sum(row)
+                law[b*j]=law.get(b*j,0)+s**j*(1-s)**(m//b-j)
+            mean=sum(x*y for x,y in law.items())
+            var=sum((x-mean)**2*y for x,y in law.items())
+            hit=1-law[0]
+            if hit!=1-(1-s)**(m//b) or var>m*b*s:raise ArithmeticError
+            if not mean==m*s or not 1/(1+var/mean**2)<=hit<=min(1,mean):
+                raise ArithmeticError
+print("27 exact corridor checks including lockstep and independence")
