@@ -1,0 +1,15 @@
+2026-12-19T19:10:38Z
+kept/tap parity and norm tests 0.1 PASS
+kept/tap parity and norm tests 1 PASS
+kept/tap parity and norm tests 3 PASS
+kept/tap parity and norm tests 7 PASS
+kept/tap parity and norm tests 16 PASS
+kept/tap parity and norm tests 100 PASS
+kept/tap parity and norm tests 1000 PASS
+bins 2 conditional limiting yield 0.625 rate limit for fixed L 0.325
+bins 8 conditional limiting yield 0.87548828125 rate limit for fixed L 0.37509765625
+bins 32 conditional limiting yield 0.968750000007276 rate limit for fixed L 0.3937500000014552
+bins 128 conditional limiting yield 0.9921875 rate limit for fixed L 0.3984375
+bins 1024 conditional limiting yield 0.9990234375 rate limit for fixed L 0.3998046875
+PASS
+2026-12-19T19:10:38Z

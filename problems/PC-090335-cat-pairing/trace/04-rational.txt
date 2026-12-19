@@ -1,0 +1,7 @@
+2026-12-19T19:11:30Z
+alpha^2 >= 100 bins 8 certified lower tick (1e-6) 357581
+alpha^2 >= 400 bins 16 certified lower tick (1e-6) 387158
+alpha^2 >= 1024 bins 32 certified lower tick (1e-6) 393727
+alpha^2 >= 4096 bins 128 certified lower tick (1e-6) 398413
+PASS
+2026-12-19T19:11:30Z
