@@ -1,0 +1,35 @@
+=== Calibration Suite: Two-Way Secret-Key Capacity of the Qubit Amplitude-Damping Channel ===
+[1] Channel algebra & exact capacity-bound identities (99 points on (0, 1)):
+    max_kraus_err = 0.000e+00, max_comp_err = 3.103e-17
+    max |L_RCI(p) - Q(A_{p/(1+p)})| = 4.441e-16
+    max |U_sq(p) - Q(A_{p/2})|       = 0.000e+00
+    max |E_max(A_p,0) - log2(2-p)|   = 2.220e-16
+    max |B_sec_ana - B_sec_opt|      = 3.331e-16
+    min_{p in 0.01..0.99} [min(U_PLOB, E_max, U_sq) - B_sec] = 2.710650e-03 > 0  [PASS]
+
+[2] Canonical p = 1/2 Secret-Key Benchmarks:
+    Unassisted Q(A_{1/2})          = 0.0000000000 (antidegradable)
+    L_RCI(1/2) = -log2(2(sqrt2-1)) = 0.2715533032
+    AJSS26 Y_HW2(6, 1/2)           = 0.2729477827
+    #3269 exact weight-2 W_6(1/2)  = 0.2948673165
+    Recursive sector DP (n<=12, root (10, 4)) = 0.3020344631 (93.82% of B_sec)
+    #3269 full recursive LOCC ref  = 0.3049031682 (94.71% of B_sec)
+    Pirandola B_sec(1/2)=log2(5/4) = 0.3219280949
+    U_sq(1/2) at u*=4/9=log2(4/3)  = 0.4150374993 (vs. u=1/2 value 0.4108695597)
+    KSW20 E_max(1/2) = log2(3/2)   = 0.5849625007
+    U_PLOB(1/2)                    = 1.0000000000  [PASS]
+
+[3] Damping Profile Table across p in [0, 1]:
+        p   Q_unass     L_RCI       R_3  DP(n<=12)     B_sec      U_sq     E_max  Gap(B-DP)
+     0.00  1.000000  1.000000  0.528321   1.000000  1.000000  1.000000  1.000000   0.000000
+     0.10  0.709418  0.730085  0.475489   0.730085  0.762848  0.831125  0.925999   0.032764
+     0.25  0.415037  0.506215  0.396241   0.506780  0.558239  0.654958  0.807355   0.051458
+     0.50  0.000000  0.271553  0.264160   0.302034  0.321928  0.415037  0.584963   0.019894
+     0.75  0.000000  0.115066  0.132080   0.140127  0.144658  0.202414  0.321928   0.004531
+     0.90  0.000000  0.042302  0.052832   0.054070  0.054837  0.080445  0.137504   0.000768
+     1.00  0.000000  0.000000  0.000000   0.000000  0.000000  0.000000  0.000000   0.000000
+
+[4] High-damping asymptotics (p -> 1^-):
+    R_3(0.9999) / B_sec(0.9999) = 0.99541448 -> e*ln(3)/3 = 0.99544594 < 1  [PASS]
+[5] Candidate checker controls: 7/7 passed (3 positive, 4 negative)  [PASS]
+ALL CHECKS PASSED in 0.0291 s.

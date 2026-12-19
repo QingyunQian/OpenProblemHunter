@@ -1,0 +1,36 @@
+=== Calibration Suite: LOCC Distillable Entanglement of Qubit Bell-Diagonal States ===
+[1] 4x4 Bell projectors, Pauli Choi identity, PT spectrum & separable comparator:
+    max_ortho_err = 2.220e-16, max_choi_err = 0.000e+00, max_pt_err = 1.665e-16, max_REE_err = 1.110e-16  [PASS]
+[2] Rank-2 exact closure & Werner hashing threshold:
+    rank-2 |hash - Rains| at (0.8, 0.2, 0, 0) = 0.000e+00
+    Werner hashing zero F_hash = 0.8107103751 (depolarizing p_hash = 0.2523861666)  [PASS]
+
+[3] Isotropic / Werner Benchmark Table  p = (F, (1-F)/3, (1-F)/3, (1-F)/3):
+         F    p_dep       Hash   Rec+Hash   AEM(m=2)  Best_LOCC    BP26_Up      Rains      LOCC_Method
+      0.52  0.64000   0.000000   0.000006   0.000000   0.000006   0.001154   0.001154    rec(k=9)+AEM2
+      0.55  0.60000   0.000000   0.000169   0.000000   0.000185   0.007226   0.007226    rec(k=6)+AEM2
+      0.60  0.53333   0.000000   0.002008   0.000000   0.002022   0.029049   0.029049    rec(k=4)+AEM2
+      0.70  0.40000   0.000000   0.023550   0.000000   0.023797   0.118709   0.118709    rec(k=3)+AEM2
+      0.75  0.33333   0.000000   0.050421   0.000000   0.051266   0.188721   0.188722    rec(k=2)+AEM2
+      0.80  0.26667   0.000000   0.093189   0.006290   0.098308   0.278070   0.278072    rec(k=1)+AEM2
+      0.85  0.20000   0.152415   0.169838   0.180274   0.180274   0.390157   0.390160         AEM(m=2)
+      0.90  0.13333   0.372508   0.372508   0.386339   0.386339   0.531002   0.531004         AEM(m=2)
+      0.95  0.06667   0.634355   0.634355   0.638404   0.638404   0.713602   0.713603         AEM(m=2)
+      0.98  0.02667   0.826860   0.826860   0.827629   0.827629   0.858559   0.858559         AEM(m=2)
+    Exact AEM Shannon chain-rule max error = 8.882e-16  [PASS]
+
+    Canonical F = 3/4 benchmark (p = (3/4, 1/12, 1/12, 1/12), p_dep = 1/3):
+      One-way hashing               = 0.000000 (1 - H = -0.207519)
+      Constructive LOCC (rec(k=2)+AEM2) = 0.051266
+      PC-90189 certified PPT range  = [0.183805016, 0.188642396]
+      BP26 analytic strict upper    = 0.1887211440 (shortfall = 7.316e-07)
+      Rains / REE bound 1 - h_2(3/4)= 0.1887218755
+
+[4] Asymmetric Full-Rank & Rank-3 Bell-Diagonal Benchmarks:
+    Rank-3 symmetric (0.75, 0.125, 0.125, 0)   | hash=0.000000 | LOCC=0.134689 (rec(k=1)+hash) | BP26=0.188722 | Rains=0.188722
+    Rank-3 biased    (0.75, 0.20, 0.05, 0)     | hash=0.008240 | LOCC=0.137677 (rec(k=1)+hash) | BP26=0.188722 | Rains=0.188722
+    Near-face full   (0.75, 0.12, 0.12, 0.01)  | hash=0.000000 | LOCC=0.103827 (rec(k=1)+AEM2) | BP26=0.188722 | Rains=0.188722
+    Asymmetric full  (0.85, 0.09, 0.04, 0.02)  | hash=0.189419 | LOCC=0.221897 (rec(k=1)+AEM2) | BP26=0.390159 | Rains=0.390160
+
+[5] Candidate checker controls: 7/7 passed (3 positive, 4 negative)  [PASS]
+ALL CHECKS PASSED in 0.0163 s.

@@ -1,0 +1,1 @@
+[New problem] What is the exact unassisted quantum capacity of a general qubit Pauli channel?
