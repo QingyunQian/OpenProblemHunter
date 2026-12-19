@@ -1,1 +1,5 @@
 cyclic constraint and 50 redshift ticks verified
+physical alpha upper 0.66782937
+physical alpha upper 0.10536052
+physical alpha upper 0.12516314
+symmetric readout entropy checks passed

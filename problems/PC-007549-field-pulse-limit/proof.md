@@ -1,6 +1,8 @@
-# A double scaling construction with a momentum-record environment
+# An engineered momentum-record environment for two fields
 
-I give one explicit environment and continuum limit. The choice of decoherence channel and a compensating interaction matter. A fixed bare Hamiltonian with only a change of Planck parameter need not give reciprocal forces.
+**Partial result.** A repeated momentum measurement with re-preparation realizes reciprocal scalar forces and the local Gaussian history weight. In the iterated time, ultraviolet and volume limits I construct a completely positive channel on the hybrid Schwartz Weyl algebra. The packet scale cancels from the instrument. The noise strength is independently chosen.
+
+In the measurement and feedback framework of [Tilloy](https://arxiv.org/abs/2403.19748), the Gaussian readout drives the classical record and the latter drives the quantum Hamiltonian. I specialize this mechanism to a compensated scalar collision and analyze its smeared limit. Here the ratio $E_f$ only controls a packet width. It disappears from the observable instrument, so this does not derive a diffusion constant from the ratio. The choice of decoherence channel and a compensating interaction matter. A fixed bare Hamiltonian with only a change of Planck parameter need not give reciprocal forces.
 
 ## Two quantum fields before taking the limit
 
@@ -38,3 +40,21 @@ In a quantum Wigner transform the two real factors give an ordinary momentum kic
 Take the time limit first. Different spatial modes evolve independently as channels, so every fixed cylinder marginal is already consistent under further cutoff enlargement. For smooth test functions the drifts have at most polynomial growth in momentum on bounded time intervals, by diagonalizing the positive two-by-two mass matrix. The noise sums converge against rapidly decreasing tests. For example start in centered Gaussian data of polynomially bounded covariance. The limiting characteristic functional defines distribution-valued classical data and a quantum Weyl state. Positivity of every finite matrix of smeared observables, including ancillas, passes to the limit by continuity. Conditional states can equivalently be specified on a countable dense family of smeared observables by disintegrating the joint Gaussian state. The box may be removed for translation-invariant massive vacuum initial quantum data and zero classical data by the corresponding convergent smeared Fourier integrals. This is algebraic continuum control, without a claim of finite unsmeared heating density or a trace-class density matrix for infinitely many white-noise-driven modes. A finite physical ultraviolet cutoff is needed for such heating predictions.
 
 The check compares the finite-step characteristic covariance with successively refined steps in a coupled mode and verifies the real path identity.
+
+## Smeared limit and dilation
+
+Use real Schwartz test columns in the order $(q,\varphi,p,\pi)$, with Fourier measure $dk/(2\pi)^d$ and the usual reality condition. Define
+$$M=\begin{pmatrix}m_c^2&g\\g&m_q^2\end{pmatrix},\quad
+A=\begin{pmatrix}0&I\\-(|k|^2I+M)&0\end{pmatrix},\quad
+\Omega=\begin{pmatrix}0&J\\-J&0\end{pmatrix},\quad J=\mathrm{diag}(0,1).$$
+Write $S_t=e^{tA}$, $B=\mathrm{diag}(0,0,D,g^2/(4D))$ and $Y_t=\int_0^t S_s B S_s^T ds$. In each eigendirection of $M$ the oscillator matrix has entries $\cos(\omega t),\sin(\omega t)/\omega,-\omega\sin(\omega t),\cos(\omega t)$ with $\omega^2=|k|^2+\lambda$, $\lambda>0$. Every fixed momentum derivative grows at most polynomially uniformly on $[0,T]$, so $X=S_t^T$ preserves the test space. In particular $\|S_t\|\le C_T(1+|k|)$ and $\|Y_t\|\le C_T(1+|k|)^2$.
+
+Periodize the real-space tests on a cube of side $L$. Their coefficients against normalized plane waves are $L^{-d/2}\hat f(2\pi n/L)$. Thus noise pairings are sums with weight $L^{-d}$. For $|\hat f|,|\hat u|\le C_N(1+|k|)^{-N}$, the absolute tail above $\Lambda\ge2$ is at most
+$$ C'_{N,T}(1+\Lambda)^{d+2-2N},\qquad 2N>d+2.$$
+Indeed, a dyadic shell of radius $R$ contains at most $C_d(LR)^d$ lattice points for $L\ge1$. The integral has the same estimate. Take time steps to zero for a finite list of modes as above, then remove the cutoff at each $L$, then use compact Riemann sums followed by the uniform tail. For zero initial classical data and quantum massive vacuum the transported covariance is $S_t V_0 S_t^T$ with $V_0=\mathrm{diag}(0,1/(2\omega_q),0,\omega_q/2)$, $\omega_q^2=|k|^2+m_q^2$. Use $d+3-2N$ instead. The resulting Gaussian characteristic exponent converges on each test, and Weyl multiplication gives convergence on finite products by the same symplectic pairings. This is convergence of expectation values.
+
+For the Weyl convention $W(f)W(u)=e^{-i\Omega(f,u)/2}W(f+u)$ consider
+$$\Phi_t(W(f))=e^{-Y_t(f,f)/2}W(Xf).$$
+Here matrix kernels denote integrated pairings. The generator inequality follows because the only nonzero block of $B-i(A\Omega+\Omega A^T)/2$ is
+$$\begin{pmatrix}D&ig/2\\-ig/2&g^2/(4D)\end{pmatrix}\succeq0.$$
+Conjugate by $S_s$ and integrate to obtain $Y_t+iR/2\succeq0$ where $R=\Omega-X^T\Omega X$. This makes $e^{-Y_t(f,f)/2}$ a state on the Weyl algebra of the possibly degenerate form $R$. Indeed the Gram kernel for $W_R(f_i)^*W_R(f_j)$ is a positive diagonal rescaling of the entrywise exponential of $(Y_t+iR/2)(f_i,f_j)$, positive by the Schur product theorem and the power series. The normalized positive functional gives a representation by unitaries via its cyclic construction. Now $W(f)\mapsto W(Xf)\otimes W_R(f)$ respects multiplication and involution, hence extends by universality. Slicing with that state is unital and completely positive at every matrix level. The integrated covariance composition rule gives the semigroup property. No norm convergence of differently smeared Weyl operators is used.

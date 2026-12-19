@@ -1,6 +1,8 @@
 # A mass-coupled record medium and three linked observables
 
-This is a candidate microscopic theory in a preferred frame. It extends the conditional pointer idea in [my PC-1805 construction](https://github.com/OpenRSI-Foundation/physics-commons/issues/3164) to a spatial medium with a finite clock period and a radiation test. I specify the additional ontology. A Hermitian field alone would only give an ensemble decomposition.
+**Partial result.** The same prepared pointer stream links static localization, the acceleration cross-spectrum and dipole radiation. I derive the stationary renewal generalization for variable layer durations. The normalized spectrum determines a size-biased duration moment, and exact spectral zeros require a common lattice of dwell times.
+
+This is a phenomenological candidate in a preferred frame. It extends the conditional pointer idea in [my PC-1805 construction](https://github.com/OpenRSI-Foundation/physics-commons/issues/3164) to a spatial medium with a finite clock period and a radiation test. I specify the additional ontology. A Hermitian field alone would only give an ensemble decomposition.
 
 ## Microscopic postulates
 
@@ -25,7 +27,7 @@ Gaussian third absolute moments give $O(h^{3/2})$ weak step remainders. On a fin
 ## Predictions at finite transit time
 
 1. For one mass separated by $d$, $\Gamma(d)=\gamma(m/m_0)^2[1-C(d)]$, $C(d)=e^{-d^2/(4r^2)}$. Extended bodies use the full squared profile difference.
-2. For ensemble mechanics one can integrate in the **momentum** basis, since pointer momenta commute with the pulse and all matter operators. The equivalent classical potential per mass is a stationary box-held Gaussian process with covariance $(\hbar/m_0)^2\gamma C(d)(1-|t|/h)_+/h$. The triangular factor is the probability two times share a layer, divided by $h$. This force representation concerns unconditioned observables. It is distinct from the conditioned position-record innovations. For two nearly fixed point masses the two-sided angular-frequency acceleration cross-spectrum is
+2. For ensemble mechanics one can integrate in the **momentum** basis, since pointer momenta commute with the pulse and all matter operators. The equivalent classical potential per mass is a stationary mixture of box-held processes (Gaussian conditional on the clock) with covariance $(\hbar/m_0)^2\gamma C(d)(1-|t|/h)_+/h$. The triangular factor is the probability two times share a layer, divided by $h$. This force representation concerns unconditioned observables. It is distinct from the conditioned position-record innovations. For two nearly fixed point masses the two-sided angular-frequency acceleration cross-spectrum is
 $$S_{ij}(\omega,d)={\hbar^2\gamma\over m_0^2}
 \left({\delta_{ij}\over2r^2}-{d_i d_j\over4r^4}\right) C(d)\,\mathrm{sinc}^2(\omega h/2).$$
 It follows by differentiating in the two positions. Multiply by both masses for force. In particular $S_{ii}(0,0)=\hbar^2\Gamma''(0)/m^2$ for one component without summation.
@@ -34,3 +36,14 @@ $$dP/d\omega={q^2\over6\pi^2\epsilon_0 c^3}\sum_i S_{ii}(\omega,0).$$
 This uses Larmor power and the two-sided convention $\langle a^2\rangle=\int S\,d\omega/(2\pi)$. Equivalently a prescribed linear force drives radiation modes into coherent states with this classical excess energy. Use wavelengths long compared with the wavepacket, negligible recoil and displacements small compared with $r$ during force sampling. Divide by $\hbar\omega$ for photon rate. Binding requires a susceptibility, and neutral composites require charge interference. Do not extrapolate white noise to unlimited frequency.
 
 Spatial saturation fixes $r$ and $\gamma$ at known mass. Force correlations predict a longitudinal sign reversal at $\sqrt2r$ and the same spectral zeros as radiation at $2\pi n/h$ for positive integers in the applicable band. Comparing shielded separated devices, neutral masses and free charges tests these relations against independent apparatus backgrounds. The theory predicts the functional forms and cross-normalization from microscopic parameters, not their numerical values from gravity. The script checks overlap, force curvature and finite-band spectral shape.
+
+## Prior ingredients and a finite-clock test
+
+Sequential Gaussian meters follow [Caves and Milburn](https://doi.org/10.1103/PhysRevA.36.5543). Conditioning on actual bath variables has a precedent in [Gambetta and Wiseman](https://doi.org/10.1103/PhysRevA.68.062104). Multiplying white-noise emission by the temporal spectrum is already in [Bassi et al., Eq. (227)](https://arxiv.org/pdf/1204.4325). I use all three ingredients. The gain, response profile and source of prepared layers remain postulates.
+
+To see which joint predictions survive clock disorder, take iid positive durations $H$ independent of the meters with finite mean, bounded away from zero. Use a stationary renewal clock and set each layer's integrated gain to $2\sqrt{\gamma H}$. For frozen profiles every completed layer contributes log coherence loss $\gamma H\|\Delta A\|^2/2$ so the long-time rate conditional on a typical clock is unchanged (endpoint durations divided by elapsed time vanish almost surely). An observation time samples the length-biased law $H\,dP/EH$, with uniform phase. For the potential covariance this cancels the $1/H$ pulse variance. Distinct layers are uncorrelated. The temporal factor and its Fourier transform become
+$$K(t)=\frac{E[(1-|t|/H)_+]}{EH},\qquad
+F(\omega)=\frac{E[H\,\mathrm{sinc}^2(\omega H/2)]}{EH}.$$
+In particular $F(0)=1$. The integrated triangle has area $H$, justifying the exchange. At any nonzero frequency a zero occurs iff $H$ belongs almost surely to $(2\pi/|\omega|)\mathbb N$. For finite third moment, $F''(0)=-E[H^3]/(6EH)$ by the second time moment of the triangles. Thus $-6F''(0)\ge (EH)^2$, with equality only for a fixed clock.
+
+In the common point-particle, free-response band, both $m^2S_{ii}(\omega,0)/(\hbar^2\Gamma''(0))$ and $2\pi^2\epsilon_0 c^3 m^2(dP/d\omega)/(q^2\hbar^2\Gamma''(0))$ must equal $F(\omega)$ for the same test mass and nonzero charge. This eliminates the free amplitude. Timing dispersion can fill the sharp zeros while leaving static localization and the lateral sign test intact. Agreement alone would not establish a universal collapse mechanism.

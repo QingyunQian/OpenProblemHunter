@@ -1,6 +1,8 @@
 # Matching the null slowness across recycling interfaces
 
-Positive expansion **inside** the phases is insufficient without information about the crossings. Here is an exact criterion, including the case of continuous matching. It is kinematic and does not assign a distribution to bubble walls.
+**Partial result.** I derive a matched null-frequency series, distinguish a change of observers from a coordinate boost, and give a sufficient conditional moment test for dependent transitions. The de Sitter construction illustrates a reset of the reference congruence only.
+
+For freely specified congruences, interior expansion alone leaves the wall contribution unspecified. Here is an exact criterion, including the case of continuous matching. It is kinematic and does not assign a distribution to bubble walls.
 
 ## One affine normalization
 
@@ -22,7 +24,7 @@ For a phase of forward growth $r_i=a_{\rm late}/a_{\rm early}$ and late slowness
 $$f_1\sum_{i\ge1} I_i\prod_{j<i}(D_j/r_j)$$
 plus any wall lengths. The same rule works with a resolved wall's endpoint frequency ratio. This tests the affine length itself; failure of the sufficient BGV bound alone never proves completeness.
 
-## Cancellation is kinematically attainable
+## Kinematic test in a single vacuum, without bubble nucleation
 
 With fixed $r>1$, equal de Sitter rate $H$ and $D_i=r$, the length per phase is $f_1(1-1/r)/H$, and every wall cancels the preceding increase of $F$ in the full forward sum. This involves a finite relative rapidity $\log r$ opposing the photon. No singular choice of affine parameter is involved.
 
@@ -31,3 +33,13 @@ For a geometric realization take a complete null ray in global de Sitter and equ
 One can instead leave short wall intervals and interpolate the timelike velocity smoothly along the ray, matching the neighboring fields near the ends. This prescription along a null curve extends locally to a geodesic observer field: take a hypersurface containing the ray transverse to the prescribed timelike vectors, extend the data smoothly on it and shoot timelike geodesics. The inverse function theorem gives a tube about the ray, shrinking its radius if needed. The integrated wall contribution is exactly the endpoint difference. This illustrates that even continuous matching allows adverse **resolved** intervals, while a mere change of coordinates does not.
 
 The example tests the logical implication from interior expansion and matching. It is not a proposed instanton or a claim of nonzero probability for these boosts in a particular landscape. To conclude for a particular nucleation and wall law one must bound the matched boosts or evaluate the positive series. Almost-sure finite length in a more restrictive model is fully compatible with the criterion.
+
+## Comparison with a physical crossing calculation
+
+In [Vilenkin and Zhang, Sec. IV](https://arxiv.org/pdf/1403.1599) the geometric estimates including Eq. (32) give a bounded normalized cycle contribution in their model. The remaining sum is bounded using products of their $\alpha$ factors. With independent, identically distributed multipliers of mean below one, the geometric expectation in Eq. (38) gives the finite mean length bound of Eq. (39). Finite mean for a positive length implies finiteness almost surely.
+
+Here $D_i/r_i$ transports the late-end slowness into the previous phase. To compare conventions, group phases into cycles with starting slowness $f_{a_j}$. The local length in cycle $j$ divided by $f_{a_j}$ is a sum of $I_i$ times the within-cycle prefix products, with any resolved wall lengths added in the same normalization. The multiplier to the next cycle is $\prod_{i=a_j}^{a_{j+1}-1}D_i/r_i$. Changing the local normalization to $c_j f_{a_j}$ multiplies the transfer by $c_{j+1}/c_j$ and divides the normalized cycle length by $c_j$. Thus the product series has the same structure. It would be unjustified to identify an individual $D_i$ with a cone-matching factor in their calculation.
+
+For example let $B_j$ be normalized cycle lengths and $U_j>0$ the transfers in a fixed convention, $j\ge1$. Given the information $\mathcal F_{j-1}$ before the cycle, suppose $E[B_j^s|\mathcal F_{j-1}]\le M$ and $E[U_j^s|\mathcal F_{j-1}]\le b<1$ for $0<s\le1$. The $s$ power of the sum of normalized length contributions is bounded by the sum of their $s$ powers. Iterated conditioning, first on the cycle with $B_j$, bounds its expectation by $\sum_j M b^{j-1}=M/(1-b)$. No independence of successive walls or of $B_j,U_j$ is necessary. Merely requiring each transfer to be strictly below one fails as an abstract test. For $B_j=1,U_j=j/(j+1)$ the length series is harmonic.
+
+Neither the harmonic example nor the congruence resets supply a physical bubble wall with these multipliers. A junction calculation or a law of crossing data is needed to apply this criterion to recycling.

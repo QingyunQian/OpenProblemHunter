@@ -5,3 +5,12 @@ energy 1.00 period 4.44288294 width 2.00000000
 4 4.0
 6 4.5
 10 5.0
+shear -0.320 energy 0.10 mean -0.0480000 center -0.0320000
+shear -0.320 energy 0.50 mean -0.2400000 center -0.1600000
+shear -0.320 energy 1.00 mean -0.4800000 center -0.3200000
+shear 0.000 energy 0.10 mean 0.0000000 center 0.0000000
+shear 0.000 energy 0.50 mean 0.0000000 center 0.0000000
+shear 0.000 energy 1.00 mean 0.0000000 center 0.0000000
+shear 0.200 energy 0.10 mean 0.0300000 center 0.0200000
+shear 0.200 energy 0.50 mean 0.1500000 center 0.1000000
+shear 0.200 energy 1.00 mean 0.3000000 center 0.2000000

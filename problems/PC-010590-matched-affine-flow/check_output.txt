@@ -2,3 +2,4 @@ D, length, matched average 1 4095/4096 1
 D, length, matched average 2 6 0
 D, length, matched average 3 527345/4096 -1
 expanding slicings verified
+conditional mean upper bound 7/8 50-step expected product 3.8791476e-05
