@@ -1,0 +1,8 @@
+p 101/100 250 rational sign and derivative checks
+p 3/2 250 rational sign and derivative checks
+p 2 250 rational sign and derivative checks
+p 4 250 rational sign and derivative checks
+p 10 250 rational sign and derivative checks
+p 100 250 rational sign and derivative checks
+p 10000 250 rational sign and derivative checks
+First 49 coefficient identities passed
