@@ -1,0 +1,15 @@
+import numpy as np
+rate=np.array([.03,.4,1.2]); d=np.array([.12,.3,.55])
+F=np.array([.3,.5,.2])
+P=F/rate;P/=P.sum()
+M=P*d*d;N=-.5*M*(1-d*d)
+V=np.exp(-np.arange(1,4)[:,None]*rate)
+m,n=np.linalg.solve(V,np.stack((V@M,V@N),axis=1)).T
+rec=np.sqrt(1+2*n/m)
+f=rate*m/rec**2;f/=f.sum()
+assert np.allclose(rec,d) and np.allclose(f,F)
+for x in d:
+    for u in (x,-x):
+        t=1+u
+        assert abs(t*(1-1.5*t+.5*t*t)+u*(1-u*u)/2)<1e-13
+print("known rate grid, recovered contrasts and renewal weights",rec,f)

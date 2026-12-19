@@ -1,0 +1,3 @@
+coefficients [Fraction(-7, 221), Fraction(7, 17), Fraction(-21, 17), 1]
+1 -248/161109
+2 -41/14144

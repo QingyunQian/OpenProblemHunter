@@ -1,0 +1,3 @@
+uncertainty multiplier 0 combined residual floor Hz 29117
+uncertainty multiplier 1 combined residual floor Hz 29064
+uncertainty multiplier 3 combined residual floor Hz 28958

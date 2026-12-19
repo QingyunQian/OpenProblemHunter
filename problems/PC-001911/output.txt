@@ -1,0 +1,5 @@
+width over t, D over A 1 0.48226264252845163
+width over t, D over A 4 0.2994769986957551
+width over t, D over A 10 0.055332263277566976
+width over t, D over A 20 0.002658981222232981
+positive kernel area 1.2011324240031107
