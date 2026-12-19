@@ -10,3 +10,4 @@
 10 6 [1, 2]
 11 2 [1]
 12 14 [1, 2, 4]
+bifurcation counts and 40 finite-period storage comparisons verified
