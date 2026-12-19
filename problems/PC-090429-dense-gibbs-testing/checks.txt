@@ -1,0 +1,4 @@
+4 2 6 overlap 0.999918559 flip average 1.0000000000000002
+5 3 10 overlap 1.000317243 flip average 0.9999999999999999
+6 4 15 overlap 0.999874844 flip average 1.0
+Orthogonality, basis weights and flip cancellation passed
