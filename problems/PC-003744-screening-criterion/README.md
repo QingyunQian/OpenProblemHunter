@@ -6,15 +6,17 @@ Qingyun Qian · The Hong Kong University of Science and Technology (Guangzhou) �
 
 ## Partial result
 
-I distinguish the real minimum from the leading visible screening singularity. With positive limiting stiffness and the stated isolation assumptions, the endpoint pole is nonoscillatory. A second family approaching zero stiffness gives explicit oscillation and attenuation scales proportional to the fourth root of the endpoint mass parameter.
+The contribution of this submission is the contour-sheet / visible-pole criterion distinguishing a real-momentum moat from leading visible screening singularities, together with explicit separation examples in one CK-symmetric coupled effective family (including a moat with nonoscillatory leading screening, and oscillatory leading screening without a moat).
 
-The expansion around a moat giving damped oscillations is prior work. The separation examples and vanishing-stiffness scaling are conditional constructions. Establishing the conditions for the actual QCD chiral, density and Polyakov-loop channel requires its momentum-dependent correlators.
+The positive-stiffness endpoint form ($z = -r/Z_* + o(r)$, nonoscillatory leading decay) is the standard Ornstein–Zernike behavior near a critical point, and the vanishing-stiffness quadratic family (stiffness $\propto \sqrt{rC}$, lengths $\propto (C/r)^{1/4}$, disorder line $d = 1$) is the known Gaussian (Landau) theory near a Lifshitz point (Hornreich, Luban, and Shtrikman, *PRL* 35, 1678 (1975); Diehl, `arXiv:cond-mat/0205284`); both are recalled as known background. The expansion around a moat giving damped oscillations is also prior work. Establishing the conditions for the actual QCD chiral, density and Polyakov-loop channel requires its momentum-dependent correlators.
 
 ## Sources and relation to previous results
 
 No earlier issue found. I combine channel visibility and competing singularities with a common mixed family reaching a homogeneous critical endpoint.
 
-[QCD moat](https://arxiv.org/abs/2412.15949), [correlations](https://arxiv.org/abs/2609.32563), [CK disorder lines](https://doi.org/10.1103/PhysRevD.91.054004).
+- R. M. Hornreich, M. Luban, and S. Shtrikman, *Phys. Rev. Lett.* 35, 1678–1681 (1975), https://doi.org/10.1103/PhysRevLett.35.1678 (Lifshitz-point Gaussian theory background).
+- H. W. Diehl, *Critical Behavior at M-Axial Lifshitz Points*, *Acta Phys. Slovaca* 52 (4), 271–283 (2002), https://arxiv.org/abs/cond-mat/0205284.
+- [QCD moat](https://arxiv.org/abs/2412.15949), [correlations](https://arxiv.org/abs/2609.32563), [CK disorder lines](https://doi.org/10.1103/PhysRevD.91.054004).
 
 [Dissecting the moat regime at low energies II, Sec. III, Eqs. (23)–(26)](https://arxiv.org/abs/2609.32563).
 
