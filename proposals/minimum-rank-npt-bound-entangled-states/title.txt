@@ -1,0 +1,1 @@
+[New problem] What is the minimum density-matrix rank of an NPT bound-entangled bipartite state?
