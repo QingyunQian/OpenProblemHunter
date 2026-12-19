@@ -1258,6 +1258,9 @@ def run_suite_6():
     print("=" * 84)
 
     # 6.1 Phase-sign convention diagnostic (SR830 e^{+iwt} vs Maxwell e^{-iwt})
+    print("  Phase conjugation is a hypothesis. RC/RL checks were reported. No wiring or sign mistake is established.")
+    print("  Sign-dependent residuals are conditional on the phasor mapping and the adopted error model.")
+    gains = []
     phi_raw = []
     phi_conj = []
     c2_im_raw = 0.0
@@ -1271,6 +1274,13 @@ def run_suite_6():
         c2_im_conj += ((-B_th.imag - y_i) ** 2) / (dy_i * dy_i + sig_i * sig_i)
         p_ex = np.degrees(np.arctan2(y_i, y_r))
         p_th = np.degrees(np.angle(B_th))
+        # Conservative per-row gain intervals, allowing the entire
+        # specified 1-unit error budget on both sides of the comparison.
+        a0 = abs(B_th)
+        err = np.hypot(0.5 * abs(abs(B_p) - abs(B_m)), .006 * a0)
+        assert a0 > err and y_a > dy_a
+        gains.append((y_a/a0, (y_a-dy_a)/(a0+err), (y_a+dy_a)/(a0-err),
+                      (int(f_hz), int(h_mm), int(x_mm))))
         phi_raw.append(abs(p_ex - p_th))
         phi_conj.append(abs(p_ex + p_th))
     n = len(DHITAL_COMPLEX)
@@ -1279,6 +1289,16 @@ def run_suite_6():
     print(f"  Im(B_x^(r)) chi2/dof: raw = {c2_im_raw/n:.1f}  -->  sign-flipped = {c2_im_conj/n:.1f}  ({c2_im_raw/c2_im_conj:.1f}x reduction!)")
     assert np.median(phi_conj) < 1.1 and (c2_im_raw / c2_im_conj) > 100.0
 
+    assert len(gains)==150
+    rl,rh=min(t[0] for t in gains),max(t[0] for t in gains)
+    scale = 2*rl*rh/(rl+rh)
+    gap = (rh-rl)/(rh+rl)
+    left, right = max(gains,key=lambda t:t[1]),min(gains,key=lambda t:t[2])
+    assert abs(max(abs(scale/t[0]-1) for t in gains)-gap)<1e-12
+    print("  Gain profile (observed/model min max, optimal gain, max relative residual):",
+          *(f"{x:.8f}" for x in (rl,rh,scale,gap)))
+    print("  Simultaneous gain interval endpoints and witness rows (Hz, mm, mm):",
+          f"{left[1]:.8f}",left[3],f"{right[2]:.8f}",right[3])
     # Also test all 60 directly measured Fig. 5 phase points (h = 42, 62 mm) against published 67% CL phase errors:
     c2_phi_raw = 0.0
     c2_phi_conj = 0.0
@@ -1468,19 +1488,19 @@ def run_suite_8():
         ("KF Quantum (Landau)",   "YES",     "YES",      "NO (shift ~3e-7, Im<0)",       "NO (-0.002%..-0.074% vs Drude)"),
         ("KM Phenom (2022)",      "NO",      "NO!",      "NO (chi2=845.5, +41..117%)",   "YES (30/30, 30/30, 40/40)"),
         ("Local Plasma",          "NO",      "Lossless", "NO (chi2=845.5, +41..117%)",   "YES (30/30, 30/30, 40/40)"),
-        ("ANY Passive Planar*",   "General", "YES",      "NO (Thm 2-3: >=18.6-405.5s)",  "Regime-dependent"),
+        ("Passivity classes*",   "General", "YES",      "Raw phase only (Thm 2-3)",  "Regime-dependent"),
     ]
     print(f"  {'Model':<22s} | {'1st-Pr':<7s} | {'Passive':<8s} | {'Dhital 2026 (10^7-10^9)':<28s} | {'Casimir Au-Au (10^2-10^4)':<30s}")
     print("  " + "-" * 105)
     for r in rows:
-        print(f"  {r[0]:<22s} | {r[1]:<7s} | {r[2]:<8s} | {r[3]:<28s} | {r[4]:<30s}")
-    print("\n  *Theorem 2 (nonmagnetic passive) excludes Dhital Im(Bx)>0 by 4.1x-649.1x at 12Hz (116.8-405.5 sigma at 50Hz);")
-    print("   Theorem 3 excludes ALL passive Im(Rs)>=0 bounded by M<=1e6 by >=18.6 sigma (12Hz) to >=101.7 sigma (50Hz).")
+        print(f"  {r[0]:<22s} | {r[1]:<7s} | {r[2]:<8s} | {r[3]:<28s} | {r[4]}")
+    print("\n  *Theorems 2 and 3 test the reported sign as written. Residuals use the stated error prescription.")
+    print("   The amplitude discrepancy and metallic Casimir mismatch remain unexplained.")
 
 
 def main():
     t0 = time.perf_counter()
-    print("PC-002390 COMPLETE NUMERICAL & SYMBOLIC VERIFICATION SUITE")
+    print("PC-002390 NUMERICAL CHECKS FOR A PARTIAL NEGATIVE RESULT")
     run_suite_1()
     run_suite_2()
     run_suite_3()
