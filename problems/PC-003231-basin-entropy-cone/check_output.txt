@@ -7,3 +7,4 @@
 0.1 k*t 1.21185773
 0.3 k*t 2.33334713
 0.5 plateau
+six approximate-decoder entropy checks verified

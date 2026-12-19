@@ -27,3 +27,19 @@ Conversely entropy alone cannot exclude fast decorrelation. For an explicit exci
 Measure on the same equilibrium sequence the finite-size basin mixing entropy, reproducibility and spatial range of local basin decoding, residual structural variance and both basin and unquenched overlap decay. A persistent basin plateau with fast raw decay and sufficient residual variance supports the excitation route. Finite decay of a locally decodable basin pattern with fixed amplitude would instead rule out zero entropy density under these locality hypotheses. Dielectric fits alone distinguish neither. Deterministic Hamiltonian dynamics with no fresh local noise is outside this proof.
 
 The test checks the conditional variance identity and entropy inequality on a correlated reversible refresh chain, plus the excitation threshold.
+
+## Approximate decoding and relation to static lengths
+
+[Montanari and Semerjian, Theorem 1](https://arxiv.org/abs/cond-mat/0603018) connect relaxation and a static point-to-set scale with a lower bound linear in length for local dynamics. [Bouchaud and Biroli](https://arxiv.org/abs/cond-mat/0406317) relate configurational entropy to a mosaic scale. The causal-volume estimate here directly compares basin entropy density and decorrelation, without deriving or measuring a point-to-set scale. It gives only a ballistic-type power in $s_N^{-1/3}$ for fixed $l,r$, not an activated barrier law.
+
+A quantitative extension allows a basin-determined symbol $Y_i$ from an alphabet of $q\ge2$ values in $[-1,1]$ and a local decoder $Z_i$ of radius $l$ with mean site error $\epsilon$. The decoder need not be basin determined. Conditional independence of the $Z_i(X_t)$ in a color class gives
+$$
+ \sum_{i\in C}H(Z_i(X_t)|X_0)
+ \le H(B_t)+\sum_{i\in C}H(Z_i(X_t)|Y_i(X_t)).
+$$
+Encode the error indicator and one of $q-1$ wrong symbols. By concavity and summing over colors the second term costs at most $N[h_2(\epsilon)+\epsilon\log(q-1)]$ in total, without a color multiplier. The variance argument applied to the decoder and two uses of the triangle inequality therefore give
+$$
+ \sqrt{D_Y(2t)}\le 4\sqrt{\epsilon}
+  +2\sqrt{K s_N+h_2(\epsilon)+\epsilon\log(q-1)} .
+$$
+For binary symbols this gives a directly testable necessary error floor at vanishing entropy density if decorrelation stays positive. A growing decoding radius or insufficiently accurate decoder can invalidate a divergence inference. Actual supercooled liquids need not have these decoders. Both bounds require the stated reversible stochastic local dynamics with fresh noise, not deterministic Newtonian evolution.

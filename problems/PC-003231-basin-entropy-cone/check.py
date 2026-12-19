@@ -20,3 +20,13 @@ for p in [.1,.3,.5]:
         if abs(p+(1-p)*exp(-t)-exp(-1))>1e-14: raise ArithmeticError
         print(p,"k*t %.8f"%t)
     else: print(p,"plateau")
+
+from math import log,sqrt
+# Independent equilibrium refresh of a binary error flag conditional
+# on a frozen basin symbol, with flip probability eps.
+for eps in (.001,.01,.03,.1,.25,.5):
+    h=-eps*log(eps)-(1-eps)*log(1-eps)
+    dz=sum(p*q*(x-y)**2 for x,p in ((1,1-eps),(-1,eps))
+           for y,q in ((1,1-eps),(-1,eps)))
+    if abs(dz-8*eps*(1-eps))>1e-14 or dz>4*h:raise ArithmeticError
+print("six approximate-decoder entropy checks verified")
