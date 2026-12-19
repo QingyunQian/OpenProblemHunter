@@ -1,0 +1,52 @@
+==============================================================================
+CALIBRATION & VERIFICATION: PRIVACY-AMPLIFICATION RELATIVE-ENTROPY EXPONENT
+Catalog pointer: op_58610efec5dbe564
+==============================================================================
+
+[1] LYH23 Sec. IV-B Example 1: Bernoulli(1/3, 2/3) (upper bound e_U loose)
+    H(A|E)      = 0.918296 bits (exact h(1/3)      = 0.918296)
+    H~_2(A|E)   = 0.847997 bits (exact log2(9/5)   = 0.847997)
+    R_crit      = 0.784963 bits (exact (5log2 3-4)/5 = 0.784963)
+    H_min(A|E)  = 0.584963 bits (exact log2(3/2)   = 0.584963)
+    R = 0.850000: e_H = 0.015747, e_U =   0.015747  [high-rate (exact)]
+    R = 0.784963: e_H = 0.063034, e_U =   0.063034  [high-rate (exact)]
+    R = 0.700000: e_H = 0.147997, e_U =   0.185074  [low-rate (open)]
+    R = 0.584963: e_H = 0.263034, e_U =   0.584963  [low-rate (open)]
+    R = 0.300000: e_H = 0.547997, e_U =       +inf  [low-rate (open)]
+    Parity + Pinsker universal upper bound (all R > 0): e_I <= log2(9) = 3.169925 < +inf = e_U(R<log2(3/2))
+    Exhaustive M=2, n=1 (  2 hashes): min TV = 0.166667 (= 1/(2*3^1)), min D = 8.170417e-02 >= Pinsker 8.014972e-02, -(1/n)log2(min D) = 3.613447
+    Exhaustive M=2, n=2 (  8 hashes): min TV = 0.055556 (= 1/(2*3^2)), min D = 8.923940e-03 >= Pinsker 8.905525e-03, -(1/n)log2(min D) = 3.404052
+    Exhaustive M=2, n=3 (128 hashes): min TV = 0.018519 (= 1/(2*3^3)), min D = 9.897291e-04 >= Pinsker 9.895028e-04, -(1/n)log2(min D) = 3.326893
+
+[2] LYH23 Sec. IV-B Example 2: Uniform 4-symbol source (lower bound e_H loose)
+    n=1, M=2 global balanced S_4 partition: Pr[coll] = 0.333333 (= 1/3 < 1/2), E_F[D] = 0.000e+00
+    n=2, M= 4 (R=1): global balanced Pr[coll] = 0.200000 < 1/M = 0.250000 (2-universal, D=0 => e_I=+inf > e_H(1)=1); product (f o Pi)^n H-dist-1 Pr[coll] = 0.333333 > 1/M (FAILS 2-univ)
+    n=3, M= 8 (R=1): global balanced Pr[coll] = 0.111111 < 1/M = 0.125000 (2-universal, D=0 => e_I=+inf > e_H(1)=1); product (f o Pi)^n H-dist-1 Pr[coll] = 0.333333 > 1/M (FAILS 2-univ)
+    n=4, M=16 (R=1): global balanced Pr[coll] = 0.058824 < 1/M = 0.062500 (2-universal, D=0 => e_I=+inf > e_H(1)=1); product (f o Pi)^n H-dist-1 Pr[coll] = 0.333333 > 1/M (FAILS 2-univ)
+
+[3] Noncommuting pure-state c-q benchmark: |0>, |pi/3>, p = (1/2, 1/2)
+    Max |H~_{1+s}(num) - H~_{1+s}(analytic)| over 8 orders = 3.192e-15
+    H(A|E)     = 0.188722 bits (exact 1 - h(1/4) = 0.188722)
+    H~_2(A|E)  = 0.100031 bits (exact 1 - log2(1+sqrt(3)/2) = 0.100031)
+    R_crit     = 0.052429 bits,  H_min(A|E) = 0.000000 bits
+    R = 0.150000: e_H = 0.002552, e_U = 0.002552, gap = 0.000000  [high-rate (exact)]
+    R = 0.052429: e_H = 0.047603, e_U = 0.047603, gap = 0.000000  [high-rate (exact)]
+    R = 0.040000: e_H = 0.060031, e_U = 0.061771, gap = 0.001740  [low-rate (finite gap)]
+    R = 0.020000: e_H = 0.080031, e_U = 0.095868, gap = 0.015836  [low-rate (finite gap)]
+    R = 0.010000: e_H = 0.090031, e_U = 0.124319, gap = 0.034288  [low-rate (finite gap)]
+
+[4] Mixed noncommuting c-q benchmark & exact finite-n GF(2) affine 2-universal hashing
+    ||[rho_E^0, rho_E^1]||_F = 0.346482 (genuinely noncommuting)
+    H(A|E) = 0.734553, H~_2 = 0.575688 > H^Petz_2 = 0.538367, R_crit = 0.460493, H_min = 0.185339
+    n=1 (dim E^n=2, |F|= 4, v=2): E_F[D] = 0.632723 <= log2(E_F[Q_2]) = 0.740683 <= Hayashi-Petz = 3.973468 (|E_F[Q_2]-exact|=1.11e-15)
+    n=2 (dim E^n=4, |F|= 8, v=3): E_F[D] = 0.403512 <= log2(E_F[Q_2]) = 0.536248 <= Hayashi-Petz = 4.103895 (|E_F[Q_2]-exact|=2.22e-16)
+    n=3 (dim E^n=8, |F|=16, v=4): E_F[D] = 0.259100 <= log2(E_F[Q_2]) = 0.380803 <= Hayashi-Petz = 3.767647 (|E_F[Q_2]-exact|=1.33e-15)
+    Max relative-entropy decomposition error |D - (I+D_Z)|, |D - (log2 M - H(Z|E))| = 5.551e-16
+
+[5] Candidate checker self-test (in-memory JSON schema checks)
+    Valid low-rate candidate (R=0.02, exp=0.085): bracket=[0.080031, 0.095868], in_bracket=True
+    Out-of-bracket candidate (R=0.70, exp=0.900): bracket=[0.147997, 0.185074], in_bracket=False
+
+==============================================================================
+ALL CHECKS PASSED DETERMINISTICALLY in 0.2579 s
+==============================================================================
