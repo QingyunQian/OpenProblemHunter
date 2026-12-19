@@ -1,5 +1,7 @@
 # Three resolutions of the scalar inverse problem
 
+**Partial result.** For a single oscillatory well I separate the width measured by the period from the common branch displacement. A second Abel inversion using a hypothetical signed cycle mean recovers that displacement with an explicit stability bound away from the minimum. A one-sign force inequality also limits the integrated slope given endpoint speeds.
+
 I treat this as identifiability from expansion and linear perturbation observables. There is no specified data vector, covariance or prior from which to assign numerical posterior odds for a plateau.
 
 ## Resolved history
@@ -32,3 +34,17 @@ Together with $\delta\rho_\phi=\dot\phi\delta\dot\phi-\dot\phi^2\Phi+V_\phi\delt
 For finite bandpowers and growth data, let $R$ be the matrix of derivatives of predicted observables with respect to flexible potential coefficients, $D$ the nuisance derivative matrix, both whitened by the data covariance. Minimize the linearized squared residual over nuisance shifts. Orthogonal projection leaves information matrix $R^t(I-DD^+)R$ where $+$ is the Moore–Penrose inverse. A first-order feature functional is identifiable exactly when its gradient lies in this matrix's range. Null directions are unlimited as the basis expands at fixed data dimension. At a regular point of constant rank the level-set theorem also gives actual local degeneracies. In particular a plateau claim requires resolving the slope functional or a finite-interval bound after this projection. Finite projected spectra are not direct measurements of $E''$. These conclusions distinguish what can be inferred in principle from what a fit with a specific shape prior supplies.
 
 The check integrates the inverse-width formula for a sheared quadratic well and tests dilution powers.
+
+## Which information would break the shear ambiguity?
+
+The expansion reconstruction follows [Starobinsky](https://arxiv.org/abs/astro-ph/9810431), the monomial dilution exponent follows [Turner](https://doi.org/10.1103/PhysRevD.28.1243) and period-to-width inversion is the classical argument of Landau and Lifshitz, *Mechanics*, §12. The following diagnostic supplements that argument. It is formulated for idealized frozen cycles, without identifying the extra observable with a CMB measurement.
+
+Suppose the signed first moment $X(E)=P(E)\langle\phi\rangle_E$ were known as well, with a fixed origin. Let $C=(\phi_++\phi_-)/2$. Change variables separately on both branches in the time integral of $\phi$. For absolutely continuous branches with finite period,
+$$X(E)=\sqrt2\int_0^E\frac{(CW)'(v)}{\sqrt{E-v}}dv,\qquad CW=(\phi_+^2-\phi_-^2)/2.$$
+Since $W(0)=0$, applying the same Abel kernel a second time yields
+$$ C(v)=\frac{\int_0^v X(E)(v-E)^{-1/2}dE}{\int_0^v P(E)(v-E)^{-1/2}dE},\qquad \phi_\pm=C\pm W/2.$$
+The integral swap is absolutely convergent by local integrability of the branch derivatives and the beta integral. A field translation adds the same constant to $C$. On any range with $W(v)\ge w>0$, let $b=2\sqrt v/(\pi\sqrt2)$ and take uniform errors $\eta_X,\eta_P$ on $[0,v]$. Triangle inequalities for the ratio give
+$$|\widehat C-C|\le b(\eta_X+|C|\eta_P)/(w-b\eta_P)$$
+when the denominator is positive. This bound alone offers no uniform guarantee at a vanishing width.
+
+In the family $\phi_\pm=\pm\sqrt v+\epsilon v$, the same period $\pi\sqrt2$ coexists with $\langle\phi\rangle_E=3\epsilon E/2$. This distinguishes the examples once the extra signed information is supplied. A transfer calculation is still required to say which such differences affect actual cosmological data.
