@@ -6,9 +6,9 @@ Qingyun Qian · The Hong Kong University of Science and Technology (Guangzhou) �
 
 ## Partial result
 
-In the Newtonian limit I extract the response of a homogeneous fluid sphere to a point companion by projecting the full angular tide and the induced surface field. The inferred deformability agrees with R^5/2 in G=1 units across shell pairs. I quantify the drift of this estimate under an extra radial term and exhibit contamination invisible to the third shell.
+In both the Newtonian limit (homogeneous fluid sphere, $\lambda = R^5/2$) and fully relativistic static tidally perturbed $n=1$ TOV polytropes at compactnesses $C = 0.15$ ($\lambda_{\mathrm{Hinderer}} = 4285.37$) and $C = 0.18$ ($\lambda_{\mathrm{Hinderer}} = 2132.77$), evaluating the 4D electric Weyl curvature on proper-distance screens with areal-radius labelling and fitting to the relativistic Schwarzschild $A/B$ columns matches Hinderer's $\lambda$ across all four shell pairs (relative error $2.3\times 10^{-7}$ to $3.2\times 10^{-5}$, third-shell residual $\le 4.0\times 10^{-7}$, $\max r^2|R_{\mu\nu}| \le 7.1\times 10^{-8}$, perturbed Schwarzschild BH $k_2 = 0$ recovered as $-5.5\times 10^{-7}$ with third-shell residual $1.7\times 10^{-9}$), while naive Newtonian columns suffer $324\%$–$1902\%$ bias on the same data. I also quantify the drift under an extra radial term and exhibit contamination invisible to the third shell.
 
-I withdraw the full claim. The new calculation tests a leading weak-field spacetime, with the pressure maximum as center. The script evaluates the companion Hessian directly and computes the stellar perturbation from the free surface. The nonstatic and nonlinear contributions in an actual binary remain unbounded without more input. No numerical-relativity dataset was used.
+This remains a **partial result** for static calibration; nonstatic and nonlinear contributions in an actual binary merger remain unbounded without more input. No numerical-relativity dataset was used.
 
 ## Sources and relation to previous results
 

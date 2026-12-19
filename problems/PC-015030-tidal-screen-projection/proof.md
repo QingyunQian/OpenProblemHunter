@@ -44,6 +44,34 @@ The new check starts from the full companion potential $-m/\sqrt{D^2+r^2-2rD\mu}
 $$T=(1-\mu^2)\partial_\mu^2 U/r^2.$$
 It includes the exact point potential derivative and the induced multipoles up to degree 18 computed from the surface equation. For $P_2$ the corresponding tensor difference is $Z=3(1-\mu^2)$. Integrate $2r^2\int TZ\,d\mu/\int Z^2\,d\mu$. Tensor orthogonality (associated Legendre order two) annihilates every omitted higher harmonic in the exact projection. The script varies the angular order, forcing and radii. It also tests a nonresponding monopole with the same companion. These are checks of the weak-field limit alone.
 
+## Relativistic test on a static tidally perturbed TOV star and Schwarzschild exterior
+
+To test the full relativistic convention—proper-distance screens, areal-radius labelling $r_i(\ell_i)$, the 4D electric Weyl curvature tensor $C(e_{\hat A}, u, e_{\hat B}, u)$, and the Schwarzschild $A(r)/B(r)$ basis columns—`check.py` integrates the static TOV equations and Hinderer's exact $\ell = 2$ interior perturbation ODE ([arXiv:0711.2420](https://arxiv.org/abs/0711.2420), Eq. (15)) for relativistic $n = 1$ polytropes ($p = K\rho_0^2$, $\varepsilon = \rho_0 + p$, $K = 100$ in $G = c = 1$ units) tuned to compactnesses $C = M/R = 0.15$ and $0.18$, evolving rest-mass density $\rho_0$ directly so the ODE is smooth through $p(R) = 0$ (RK4 step-halving relative error $\le 2.5 \times 10^{-8}$). The exterior vacuum continuation uses $H(r) = A(r) E + B(r) Q$ with $Q = -\lambda_{\mathrm{Hinderer}} E$, $\lambda_{\mathrm{Hinderer}} = \frac{2}{3} k_2 R^5$ (Eq. (23) of Hinderer 2008), and the exact algebraic vacuum function
+$$
+ K(r)=\frac{(r^2 - Mr - M^2)H(r) + \frac{1}{2}Mr(r-2M)H'(r)}{r(r-2M)},
+$$
+which satisfies $K'(r) = H'(r) + \frac{2M}{r(r-2M)}H(r)$ identically. The closed-form expression
+$$
+ B(r)=\frac{15}{16M^3}\left[3(X^2-1)\ln\frac{X-1}{X+1}+\frac{6X^3-10X}{X^2-1}\right]
+$$
+matches the reduction-of-order quadrature to $< 10^{-7}$ relative error.
+
+Four proper-distance screens $\ell_i$ are placed at isolated areal radii $r_i/R \in \{1.5, 2.0, 2.6, 3.3\}$ via $\ell(r) = \ell(R) + \int_R^r (1-2M/r')^{-1/2}\,dr'$. At each screen and Gauss–Legendre polar angle $\theta_q$ ($n = 24, 48$), the full 4D perturbed static metric $g_{\mu\nu}(r,\theta;\epsilon)$ is evaluated at the *perturbed* proper-distance geodesic endpoint $r_{\mathrm{pert}}(\ell_i,\theta_q) = r_i + \epsilon\,\delta r(\ell_i) P_2(\cos\theta_q)$ ($\delta r(\ell_i) = \frac{1}{2}\sqrt{1-2M/r_i}\int_0^{r_i} H(1-2m/r)^{-1/2}\,dr$, $\epsilon = 10^{-6}$), and the orthonormal electric curvature difference $E_{\hat\theta\hat\theta}-E_{\hat\phi\hat\phi}$ and 4D vacuum Ricci tensor $R_{\mu\nu}$ are computed directly from the metric via 4th-order central finite differences (confirming $\max r^2|R_{\mu\nu}| \le 7.1\times 10^{-8}$, so $C_{\alpha\beta\gamma\delta} = R_{\alpha\beta\gamma\delta}$). Fitting the projected screen coefficients $2r_i^2 b_{i0}$ to the Schwarzschild $A/B$ columns across four shell pairs yields:
+
+| Model ($C, M, R, k_2, \lambda_{\mathrm{Hinderer}}$) | Shell pair $(r_1, r_2;\, r_3)$ | Proper radii $(\ell_1, \ell_2)$ | $\lambda_{\mathrm{scr}}$ (rel. err.) | 3rd-shell res. | Finite-$\epsilon$ err. (res.) | Naive Newt. bias (res.) |
+|---|---|---|---:|---:|---:|---:|
+| $C=0.15$ ($M=1.459, R=9.724, k_2=0.07393, \lambda=4285.37$) | $(1.5R, 2.0R;\, 2.6R)$ | $(1.69R, 2.24R)$ | $4285.44$ ($1.6\times 10^{-5}$) | $2.5\times 10^{-7}$ | $1.1\times 10^{-5}$ ($4.0\times 10^{-7}$) | $324\%$ ($2.7\times 10^{-2}$) |
+| | $(1.5R, 2.6R;\, 3.3R)$ | $(1.69R, 2.88R)$ | $4285.41$ ($8.1\times 10^{-6}$) | $2.4\times 10^{-7}$ | $2.0\times 10^{-6}$ ($1.4\times 10^{-6}$) | $464\%$ ($2.3\times 10^{-2}$) |
+| | $(2.0R, 2.6R;\, 3.3R)$ | $(2.24R, 2.88R)$ | $4285.24$ ($3.2\times 10^{-5}$) | $1.9\times 10^{-7}$ | $6.6\times 10^{-5}$ ($1.3\times 10^{-6}$) | $1098\%$ ($1.7\times 10^{-2}$) |
+| | $(1.5R, 3.3R;\, 2.0R)$ | $(1.69R, 3.62R)$ | $4285.38$ ($7.1\times 10^{-7}$) | $4.0\times 10^{-7}$ | $4.4\times 10^{-5}$ ($1.4\times 10^{-6}$) | $574\%$ ($4.1\times 10^{-2}$) |
+| $C=0.18$ ($M=1.627, R=9.041, k_2=0.05296, \lambda=2132.77$) | $(1.5R, 2.0R;\, 2.6R)$ | $(1.74R, 2.30R)$ | $2132.77$ ($2.3\times 10^{-7}$) | $7.1\times 10^{-8}$ | $3.9\times 10^{-5}$ ($7.0\times 10^{-7}$) | $588\%$ ($3.3\times 10^{-2}$) |
+| | $(1.5R, 2.6R;\, 3.3R)$ | $(1.74R, 2.96R)$ | $2132.76$ ($2.6\times 10^{-6}$) | $5.3\times 10^{-8}$ | $6.6\times 10^{-5}$ ($8.7\times 10^{-7}$) | $821\%$ ($2.8\times 10^{-2}$) |
+| | $(2.0R, 2.6R;\, 3.3R)$ | $(2.30R, 2.96R)$ | $2132.73$ ($1.7\times 10^{-5}$) | $4.0\times 10^{-8}$ | $2.1\times 10^{-4}$ ($7.4\times 10^{-7}$) | $1902\%$ ($2.1\times 10^{-2}$) |
+| | $(1.5R, 3.3R;\, 2.0R)$ | $(1.74R, 3.71R)$ | $2132.76$ ($4.6\times 10^{-6}$) | $1.0\times 10^{-7}$ | $9.9\times 10^{-5}$ ($1.3\times 10^{-6}$) | $1003\%$ ($5.1\times 10^{-2}$) |
+| Schwarzschild BH ($M=1, k_2=0$) | $(3M, 4M;\, 5.2M)$ | — | $-5.5\times 10^{-7}$ | $1.7\times 10^{-9}$ | — | — |
+
+The relativistic $A/B$ proper-distance screen fit matches Hinderer's $\lambda$ to $2.3\times 10^{-7}$–$3.2\times 10^{-5}$ (limited only by the 4th-order finite-difference floor of the numerical 4D curvature evaluator) with third-shell residuals $\le 4.0\times 10^{-7}$, confirms zero bias from the $O(\epsilon)$ perturbed proper-distance endpoint shift, and recovers $\lambda_{\mathrm{scr}} = 0$ for the perturbed Schwarzschild black hole—whereas naive Newtonian columns $(r^2, -3/r^3)$ suffer $324\%$–$1902\%$ bias and $O(10^{-2})$ third-shell residuals on the same relativistic data. This remains a static linear-tide relativistic validation; nonstatic and nonlinear binary-merger contributions remain open.
+
 ## Finite-strength ambiguity
 
 In a single aligned component let $a,b$ be the two radial columns and add a contaminating term $c_i$ to shell $i$. With $\Delta=a_1 b_2-a_2 b_1$,

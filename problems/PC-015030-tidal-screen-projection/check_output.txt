@@ -15,3 +15,23 @@ nonresponsive + r^4 (1.5, 2.3, 2.7) lambda -0.0086748976 residual 0.00176291
 (1.2, 2.7, 1.6) 1e-09 False lambda -5.346851287e-16 residual 2.8e-16
 (1.2, 2.7, 1.6) 1e-09 True lambda 0.5 residual 2.37e-17
 nonresponsive + r^4 (1.2, 2.7, 1.6) lambda -0.0049016151 residual 0.00341177
+
+=== RELATIVISTIC TOV + SCHWARZSCHILD EXTERIOR PROPER-DISTANCE SCREEN TESTS ===
+Exact closed-form B(r) matches reduction-of-order quadrature (< 1e-7 rel): PASS
+
+TOV n=1 polytrope: C=0.150000, M=1.458641, R=9.724272, y=0.839824, k2=0.07392553, lam_Hinderer=4285.373692
+  RK4 step-halving rel err=1.91e-08, max 4D vacuum r^2|R_ab|=7.03e-08 (O(eps^2) nonlinear + FD)
+  shells (1.5R,2.0R; 3rd=2.6R) l=(1.69R,2.24R): lam_scr=4285.442366 (rel err=1.60e-05, 3rd res=2.47e-07) | finite-eps err=1.08e-05, res=3.97e-07 | Newt-bias=3.242, res=2.67e-02
+  shells (1.5R,2.6R; 3rd=3.3R) l=(1.69R,2.88R): lam_scr=4285.408250 (rel err=8.06e-06, 3rd res=2.37e-07) | finite-eps err=1.97e-06, res=1.37e-06 | Newt-bias=4.638, res=2.27e-02
+  shells (2.0R,2.6R; 3rd=3.3R) l=(2.24R,2.88R): lam_scr=4285.238023 (rel err=3.17e-05, 3rd res=1.89e-07) | finite-eps err=6.57e-05, res=1.29e-06 | Newt-bias=10.979, res=1.72e-02
+  shells (1.5R,3.3R; 3rd=2.0R) l=(1.69R,3.62R): lam_scr=4285.376742 (rel err=7.12e-07, 3rd res=3.96e-07) | finite-eps err=4.43e-05, res=1.43e-06 | Newt-bias=5.739, res=4.13e-02
+
+TOV n=1 polytrope: C=0.180000, M=1.627361, R=9.040897, y=1.029088, k2=0.05296364, lam_Hinderer=2132.770298
+  RK4 step-halving rel err=2.46e-08, max 4D vacuum r^2|R_ab|=6.74e-08 (O(eps^2) nonlinear + FD)
+  shells (1.5R,2.0R; 3rd=2.6R) l=(1.74R,2.30R): lam_scr=2132.770785 (rel err=2.28e-07, 3rd res=7.08e-08) | finite-eps err=3.88e-05, res=6.98e-07 | Newt-bias=5.883, res=3.28e-02
+  shells (1.5R,2.6R; 3rd=3.3R) l=(1.74R,2.96R): lam_scr=2132.764860 (rel err=2.55e-06, 3rd res=5.33e-08) | finite-eps err=6.62e-05, res=8.72e-07 | Newt-bias=8.210, res=2.77e-02
+  shells (2.0R,2.6R; 3rd=3.3R) l=(2.30R,2.96R): lam_scr=2132.733939 (rel err=1.70e-05, 3rd res=3.98e-08) | finite-eps err=2.09e-04, res=7.39e-07 | Newt-bias=19.018, res=2.11e-02
+  shells (1.5R,3.3R; 3rd=2.0R) l=(1.74R,3.71R): lam_scr=2132.760561 (rel err=4.57e-06, 3rd res=1.03e-07) | finite-eps err=9.92e-05, res=1.29e-06 | Newt-bias=10.027, res=5.13e-02
+
+Perturbed Schwarzschild BH (M=1, k2=0, shells 3M,4M; 3rd=5.2M): lam_scr=-5.492e-07, 3rd res=1.672e-09
+ALL RELATIVISTIC TOV + SCHWARZSCHILD TESTS PASSED
