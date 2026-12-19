@@ -20,3 +20,19 @@ For independent domains with known maximum volume $v_*$ in site units and field 
 $$\partial_h\langle\bar s\rangle=\frac{\mathrm{Var}(\sum s_i)}{TV}
 \le v_*/T.$$
 Sum the individual variance bounds $v_i^2$ and use $\sum v_i=V$. A symmetric coexistence mixture with separated typical means $\pm m$ has variance of total spin of order $m^2V^2$ and violates this bound for sufficiently large $V$. Requires equilibrium reservoir exchange and sampling both phases. This is a quantitative rejection test for a bounded class, not proof against arbitrary correlated templates or active feedback. Independent evidence fixing interaction range **and its continuation across template boundaries**, or observations beyond the largest possible cooperative unit, can remove the ambiguity. If phase separation is instead defined as a finite operational signature, that signature cannot also uniquely certify the bulk property in this class.
+
+## A finite test and its domain of validity
+
+As in [Yang and Lee (1952)](https://doi.org/10.1103/PhysRev.87.404), singular behavior in the bulk must be distinguished from the finite system. Here at positive temperature a finite partition function is a finite sum of positive analytic terms on the real field axis, so its log is locally analytic. The example above uses something stronger than analyticity yet narrower in scope. On every available box the two models are literally the same process. Their continuations differ outside the observed range. Analyticity alone would not imply indistinguishability for two distinct finite Hamiltonians.
+
+Let $X=\bar s\in[-1,1]$ and assume equilibrium exchange with a reservoir, including visits to both phases. Suppose two exhaustive classes have probabilities $w,1-w$ and conditional means separated by at least $2m$. The law of total variance gives $\operatorname{Var}(X)\ge 4w(1-w)m^2$. To separate this lower bound from the independent-domain upper bound it suffices that
+$$
+ V>\frac{v_*}{4w(1-w)m^2}.
+$$
+At equal weights this is $V>v_*/m^2$. Because $m\le1$, this criterion requires sizes beyond the largest cooperative domain, precisely the extra information excluded in the negative example. A conserved composition in a closed box, single-phase sampling, active feedback or unrestricted interdomain correlations invalidate this comparison.
+
+There is also a finite-replicate certificate. Use $2n$ independent equilibrium records and $Y_j=(X_{2j}-X_{2j-1})^2/2$. These are in $[0,2]$ with expectation $\operatorname{Var}(X)$. With $\bar Y$ their mean, reject the bounded independent-domain model if
+$$
+ \bar Y>v_*/V+\sqrt{2\log(1/\delta)/n}.
+$$
+Hoeffding gives type-I probability at most $\delta$. For positive gap $g=4w(1-w)m^2-v_*/V$ the choice $n>8\log(1/\delta)/g^2$ also bounds type-II probability by $\delta$ under the separated alternative. The paired records must be independent draws, not successive images of an unequilibrated trajectory. This is a rejection test for the specified class and does not give a universal intracellular diagnostic.

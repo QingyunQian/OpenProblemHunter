@@ -16,3 +16,18 @@ m=30000
 v=sum(f((i+.5)/m) for i in range(m))/m
 if abs(v-s)>1e-8: raise ArithmeticError
 print("strength %.9f entropy %.9f integral %.9f"%(r,s,v))
+
+from math import log,log1p,sqrt
+for n in (4,16,64,256):
+    for k in (1,int(sqrt(n)),n):
+        us=[.6/(1+(j%3)) for j in range(k)]
+        Q=sum(us)
+        S=0
+        for u in us:
+            r=sqrt(1-u)
+            x=(1/r-1)/2
+            S+=(1+x)*log1p(x)-x*log(x)
+        h=sum(u*(1-log(u)) for u in us)
+        if not Q<=h<=Q*(1+log(n/Q))+1e-12:raise ArithmeticError
+        if not .1*h<=S<=2*h:raise ArithmeticError
+print("12 conditioned leakage trace and rank examples verified")

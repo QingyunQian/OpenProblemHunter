@@ -4,9 +4,11 @@ Qingyun Qian · The Hong Kong University of Science and Technology (Guangzhou) �
 
 [PC-2034](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2034) · [Proof](proof.md) · [Numerical checks](check_output.txt) · [Selected command records](trace/commands.jsonl)
 
-I separate changes in the sampled basin population from intrabasin heat capacities. A signed covariance controls the ratio drift. A two-temperature extremal formula gives the optimal worst-case error in decades after recalibrating the Adam–Gibbs constant.
+## Partial result
 
-Fixed basin convention and metastable equilibrium. The test assumes the configurational Adam–Gibbs law and does not infer it from excess entropy. The two-basin calculation is illustrative.
+I give a four-state example with three fixed basin partitions yielding identical excess entropy and heat capacity throughout a temperature interval. The enthalpy-entropy covariance and intrabasin response differ. The configurational-to-excess ratio can even have opposite temperature slopes.
+
+The covariance identity and the minimax test specify what to measure. The added example shows why the calorimetric curve alone cannot supply those measurements. It does not estimate the missing terms for a particular glass former or explain an empirical success without a physical basin assignment.
 
 ## Sources and relation to previous results
 
@@ -18,6 +20,6 @@ No prior solution issue found. Beyond a small vibrational fraction at one temper
 
 I checked the catalogue and searched the submission archive, including closed issues and comments. The command extract uses the local copy of the official founding index in q23 and the public contributions snapshot in now22-contributions.json. It omits transport, private data, repeated searches and unrelated work. OpenAI Codex assisted with literature review, mathematical development, checks and writing.
 
-A basin enthalpy covariance and a sharp tolerance for the calorimetric Adam–Gibbs substitution. Physical origin of the temperature dependence and a sharp decision test for substituting the calorimetric entropy. The proof gives the argument and specifies the scope of the checks. Run `python3 -O check.py` with Python 3.10 or later for the accompanying finite checks. These use the standard library and were repeated on a second CPU host. The outputs should match check_output.txt. There is no official checking program for this problem.
+The response to review is summarized above. The command record is a selected extract. It does not capture the entire development session. Run `python3 -B -O check.py` with Python 3.10 or later and compare the results to [the saved output](check_output.txt). These are author checks. There is no official checking program for this problem.
 
 Text and data are licensed under CC BY 4.0 and code under Apache-2.0.

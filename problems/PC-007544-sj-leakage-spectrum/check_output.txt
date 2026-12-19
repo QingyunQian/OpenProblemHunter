@@ -1,1 +1,2 @@
 strength 0.816496581 entropy 0.364101194 integral 0.364101195
+12 conditioned leakage trace and rank examples verified

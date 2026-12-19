@@ -3,3 +3,4 @@
 4 response per site 2.9432889681851973 2.9432889681851973
 8 response per site 2.9432889681852004 4.418328339401887
 12 response per site 2.9432889681852217 5.240839561886387
+6 exact paired moments and positive finite-record margins verified
