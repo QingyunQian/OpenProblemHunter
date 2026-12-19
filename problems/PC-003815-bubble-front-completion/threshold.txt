@@ -1,0 +1,18 @@
+operator cap 0.17030074602919495 threshold bounds 1.4018283548617965 1175.8372703289378 void bounds 6.34962957898653e-39 0.9004537142492461
+static eta 4.578758152915782
+L 5 median / order 173,212 4.780491 4.706206 4.877984
+L 7 median / order 173,212 4.734028 4.660035 4.812778
+L 10 median / order 173,212 4.773864 4.718287 4.83379
+L 14 median / order 173,212 4.758707 4.723642 4.797903
+L 20 median / order 173,212 4.746816 4.724016 4.765509
+two-sided median tail 0.04642671979853852
+exponent 1.14 minimum side 5 intercept, bootstrap SD, central 95% 4.746694 0.022301 4.695592 4.783714
+exponent 1.14 minimum side 7 intercept, bootstrap SD, central 95% 4.764862 0.02962 4.704885 4.814838
+exponent 1.14 minimum side 10 intercept, bootstrap SD, central 95% 4.724641 0.032868 4.659903 4.787016
+exponent 0.9 minimum side 5 intercept, bootstrap SD, central 95% 4.744033 0.027793 4.680002 4.789187
+exponent 0.9 minimum side 7 intercept, bootstrap SD, central 95% 4.766424 0.037776 4.691158 4.829702
+exponent 0.9 minimum side 10 intercept, bootstrap SD, central 95% 4.715617 0.041977 4.632692 4.795241
+exponent 1.4 minimum side 5 intercept, bootstrap SD, central 95% 4.748484 0.018877 4.705788 4.779689
+exponent 1.4 minimum side 7 intercept, bootstrap SD, central 95% 4.763785 0.0242 4.712795 4.805465
+exponent 1.4 minimum side 10 intercept, bootstrap SD, central 95% 4.730892 0.026726 4.679344 4.782731
+void estimate, fits envelope 0.701137 0.700103 0.702769
