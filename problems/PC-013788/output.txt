@@ -1,0 +1,3 @@
+recovered degrees 0.29999999999999866
+recovered degrees -0.30000000000000027
+conditional worst error in degrees 0.06706380008032536

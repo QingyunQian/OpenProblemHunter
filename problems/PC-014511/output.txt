@@ -1,0 +1,2 @@
+K exponent 2.6666666666666665 rank 5 ranks omitting one row [5, 4, 4, 4, 5, 4]
+K exponent 1 rank 5 ranks omitting one row [5, 4, 4, 4, 5, 4]

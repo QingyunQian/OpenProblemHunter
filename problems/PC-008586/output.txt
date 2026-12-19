@@ -1,0 +1,6 @@
+(10, 10) [Fraction(0, 1), Fraction(1, 1)]
+(11, 4) [Fraction(1, 2)]
+(5, 4) [Fraction(0, 1)]
+(22, 21) [Fraction(1, 1)]
+min 7/37 including up to 10 percent blind 63/370
+max 15/37 including up to 10 percent blind 86/185

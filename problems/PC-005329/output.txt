@@ -1,0 +1,1 @@
+configurations 327 uniform-weight local real parts -26/109 1
