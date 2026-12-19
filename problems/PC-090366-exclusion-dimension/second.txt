@@ -1,0 +1,4 @@
+Sat Dec 19 09:15:13 UTC 2026
+L 6 ordered lifted pairs checked 800
+L 8 ordered lifted pairs checked 9800
+L 10 ordered lifted pairs checked 127008

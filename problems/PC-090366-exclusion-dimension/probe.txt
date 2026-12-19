@@ -1,0 +1,4 @@
+Sat Dec 19 09:10:47 UTC 2026
+L 6 Fourier mean discrepancy 5.40e-17, probe difference 0.0800192, inversion error 2.55e-16
+L 8 Fourier mean discrepancy 1.60e-17, probe difference 0.0184327, inversion error 2.24e-16
+L 10 Fourier mean discrepancy 1.95e-17, probe difference 0.0189579, inversion error 3.33e-16
