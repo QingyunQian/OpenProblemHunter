@@ -1,0 +1,5 @@
+p 5/9 old weight 6784/6125 new 30528/30625
+p 4/7 old weight 1015/1024 new 1827/2048
+p 3/5 old weight 23840/29403 new 2384/3267
+p 2/3 old weight 1/2 new 9/20
+All inequalities and scalar spot checks passed
