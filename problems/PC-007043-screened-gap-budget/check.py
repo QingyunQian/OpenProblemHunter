@@ -53,3 +53,21 @@ if lo!=budgets['LiF'] or hi!=budgets['GaAs']:raise ArithmeticError
 mid=(lo+hi)/2
 if mid!=Fr(38,100) or max(abs(mid-v) for v in budgets.values())!=Fr(72,100):raise ArithmeticError
 print("no common sign correction, best common loss and worst error",float(mid),float((hi-lo)/2))
+
+# Sensitivity to experimental ZPR from Table 1 of Miglio et al. (2020), arXiv:2011.12765:
+# Ge: -52 meV, GaAs: -60 meV (E_static = E_exp - ZPR, so HSE06 - E_static = obs + ZPR).
+zpr_miglio={'Ge':Fr(-52,1000),'GaAs':Fr(-60,1000)}
+budgets_zpr={}
+obs_zpr={}
+for name,g0,gd,gh,ge in cases:
+    g0,gd,gh,ge=[Fr(str(x)) for x in (g0,gd,gh,ge)]
+    gap=g0-gd
+    ez=gh-(ge-zpr_miglio.get(name,Fr(0)))
+    obs_zpr[name]=ez
+    budgets_zpr[name]=gap-ez
+if obs_zpr['Ge']!=Fr(-22,1000) or obs_zpr['GaAs']!=Fr(-110,1000):raise ArithmeticError
+if not all(v<0 for v in obs_zpr.values()):raise ArithmeticError
+lo_z,hi_z=min(budgets_zpr.values()),max(budgets_zpr.values())
+mid_z=(lo_z+hi_z)/2
+if mid_z!=Fr(41,100) or (hi_z-lo_z)/2!=Fr(75,100):raise ArithmeticError
+print("after Miglio 2020 ZPR (Ge -52 meV, GaAs -60 meV): Ge, GaAs static errors",float(obs_zpr['Ge']),float(obs_zpr['GaAs']),"all negative; minimax common loss, worst error",float(mid_z),float((hi_z-lo_z)/2))

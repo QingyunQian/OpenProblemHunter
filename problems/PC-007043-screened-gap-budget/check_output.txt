@@ -16,3 +16,4 @@ AlP vs alternate reference and estimated static reference -0.24 -0.26
 MgO vs alternate reference and estimated static reference -1.3 -1.83
 accounting and Gaussian remainder checks passed
 no common sign correction, best common loss and worst error 0.38 0.72
+after Miglio 2020 ZPR (Ge -52 meV, GaAs -60 meV): Ge, GaAs static errors -0.022 -0.11 all negative; minimax common loss, worst error 0.41 0.75
