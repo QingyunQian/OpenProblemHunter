@@ -1,0 +1,118 @@
+=== PC-90420: Regularized Robustness of Magic of the Hadamard Magic State ===
+[1/8] Exact Number Field Q(a*), Minimal Polynomials & Outward-Rounded Intervals
+  sqrt(2) = [1.414213562373095048801688, 1.414213562373095048801689]
+  a*      = [1.903487510820973610566167, 1.903487510820973610566168]  (exact minpoly 9 a^6 - 32 a^4 - 8 = 0)
+  d*      = [2.704663113487935030818468, 2.704663113487935030818469]  (exact (d*)^4 = 1 + 4 (a*)^4)
+  alpha*  = [1.283640726946197978102576, 1.283640726946197978102577]  (exact palindromic deg-6 minpoly for (alpha*)^2)
+  LB      = [1.276142374915396699201125, 1.276142374915396699201126]  ((1 + 2*sqrt(2))/3)
+  [PASS] All exact field identities in Q(a*) and Cardano radical verified with zero residual.
+
+[2/8] Exact Two-Square SOS Global Optimality Certificate Over Q(a*)
+  lam_1 = [0.735722770260, 0.735722770261] > 0
+  lam_+ = [0.215398053035, 0.215398053036] > 0
+  lam_- = [0.048879176704, 0.048879176705] > 0  (exact sum == 1 in Q(a*))
+  A     = [0.216896045633, 0.216896045634] > 0,  q0 = [0.211810840433, 0.211810840434] > 0
+  [PASS] ZERO-RESIDUAL two-square identity verified in Q(a*)[x, y]:
+         H(x,y) == A*(x^2 + y^2 + beta1*x + beta0)^2 + q0*(x - a*)^2 >= 0, unique zeros z = a*(1 +- i).
+
+[3/8] Theorem 1: Stabilizer-Code Second-Moment Bound Phi_u(C) <= max((1+u)^2, 1+2u^2)^n
+  n=1: checked ALL    7 signed [[1,k]] codes at u=1,2,3; at u=2 exact max Phi = 9^1 = 9 for every k=0..1
+  n=2: checked ALL   91 signed [[2,k]] codes at u=1,2,3; at u=2 exact max Phi = 9^2 = 81 for every k=0..2
+  n=3: checked ALL 2467 signed [[3,k]] codes at u=1,2,3; at u=2 exact max Phi = 9^3 = 729 for every k=0..3
+  Exact Theorem 1 lower bound: R_reg(H) >= (1/3 + 2/3*sqrt(2)) = [1.2761423749153966, 1.2761423749153967]
+  Strict improvement over Howard-Campbell (1+sqrt(2))/2: +0.0690355937
+
+[4/8] Theorem 2 & Exact Q(sqrt(2)) Finite-n Certificates for Q_n^H (n = 4, 24, 32, 40, 46)
+  n= 4: exact Q(sqrt(2)) zero-residual r_4^H =       2.862742, (r_4^H)^(1/ 4) <= 1.300755111038, C_4 = r_4^H/(alpha*)^4 = 1.05440684
+  n=24: exact Q(sqrt(2)) zero-residual r_24^H =     419.253676, (r_24^H)^(1/24) <= 1.286085583405, C_24 = r_24^H/(alpha*)^24 = 1.04672639
+  n=32: exact Q(sqrt(2)) zero-residual r_32^H =    3065.034403, (r_32^H)^(1/32) <= 1.285141963630, C_32 = r_32^H/(alpha*)^32 = 1.03811088
+  n=40: exact Q(sqrt(2)) zero-residual r_40^H =   22332.294947, (r_40^H)^(1/40) <= 1.284468132304, C_40 = r_40^H/(alpha*)^40 = 1.02610982
+  n=46: exact Q(sqrt(2)) zero-residual r_46^H =   99569.006016, (r_46^H)^(1/46) <= 1.284265669447, C_46 = r_46^H/(alpha*)^46 = 1.02264225
+
+[5/8] Theorem 3: Exact Rational-Interval & Q(a*) Certification of |P_sigma(z*)|^2 <= (d*)^{2k} (k = 1..7)
+  k=1: enumerated ALL    6 states ( 3 distinct orbits); 1 exact extremizers, all strictly certified <= (d*)^2
+  k=2: enumerated ALL   60 states ( 9 distinct orbits); 3 exact extremizers, all strictly certified <= (d*)^4
+  k=3: enumerated ALL 1080 states (28 distinct orbits); 3 exact extremizers, all strictly certified <= (d*)^6
+  k=5: certified ALL  441 distinct orbits;  6 exact Q(a*) extremizers, sub-extremal max |P(z*)| = 139.323116 < (d*)^5 = 144.732442 (gap = 5.409326)
+  k=6: certified ALL 2766 distinct orbits; 10 exact Q(a*) extremizers, sub-extremal max |P(z*)| = 380.532432 < (d*)^6 = 391.452498 (gap = 10.920066)
+  k=7: verified all 10 unique extremizer B-tuples (65,536 of 81,284,860,800 states) equal b_+^i b_-^j p_+^{7-2i-2j}
+       with EXACT |P_B(z*)|^2 - (d*)^{14} == 0 in Q(a*) (strict IEEE-754 sub-extremal gap 29.535 >> 1e-9).
+
+[6/8] Theorem 4: Exact Q(sqrt(2)) Closed Forms & Primal-Dual Certificates for R(H^5) and R(H^6)
+  n=5: EXACT R(H^5) = (1075/944 + 1701/944*sqrt(2)) = 3.687052192369316, R^(1/5) = 1.298182818916
+       Verified 6 concrete Pauli-generator stabilizer states + zero-residual primal=dual across all 441 orbits.
+  n=6: EXACT R(H^6) = (5451/3098 + 26107/12392*sqrt(2)) = 4.738934269922079, R^(1/6) = 1.296025204265
+       Verified 7 concrete Pauli-generator stabilizer states + zero-residual primal=dual across all 2766 orbits.
+
+[7/8] Positive and Negative Controls
+  [PASS PosCtrl] Magic state H has Phi_2(H) = (9 + 4*sqrt(2)) = 14.656854 > 9 (certifies non-stabilizerness)
+  [PASS NegCtrl] Sub-critical u = 3/2 fails (1+u)^2 = 25/4 > 1+2u^2 = 11/2 (correctly rejected)
+  [PASS NegCtrl] Perturbed (alpha)^4 = (alpha*)^4 - 1e-3 yields H(a*, a*) = -0.053512 < 0 (correctly rejected)
+  [PASS NegCtrl] Anticommuting stabilizer generators ['+XI', '+ZI'] rejected
+  [PASS NegCtrl] Invalid dual witness y=(0, 2) gives |y.v| = (0 + 1*sqrt(2)) > 1 (correctly rejected)
+
+[8/8] Summary of Proved Asymptotic Bracket for PC-90420
+  Previous published bracket (2017-2026): [1.2071067812, 1.2860855834]  (width = 0.07897880)
+  New proved rigorous bracket:            [1.2761423749, 1.2836407269]  (width = 0.00749835)
+  Gap reduction factor:                   10.53x (90.51% gap closed)
+  Exact k-body subpolytope limits (k=2..7): lim (r_n^(k))^(1/n) = alpha* = 1.283640726946198
+
+ALL CHECKS PASSED in 5.087 s
+
+=== Proposer Standalone Checker (verify.py --check-json) ===
+--- pjson/dual_thm1_n3.json ---
+{
+  "mode": "dual_n_le_3",
+  "n": 3,
+  "valid": true,
+  "max_abs_on_S_n": 1.0000000000000002,
+  "dual_lb": 2.0782480878595595
+}
+--- pjson/primal_qh_n32.json ---
+{
+  "mode": "primal_qh",
+  "n": 32,
+  "valid": true,
+  "max_rel_err": 1.580957587066223e-13,
+  "l1_norm": 3065.0344033636397,
+  "implied_asymptotic_ub": 1.285141963629909
+}
+--- pjson/primal_qh_n40.json ---
+{
+  "mode": "primal_qh",
+  "n": 40,
+  "valid": true,
+  "max_rel_err": 3.754580691934396e-13,
+  "l1_norm": 22332.29494720819,
+  "implied_asymptotic_ub": 1.2844681323039036
+}
+--- pjson/primal_qh_n46.json ---
+{
+  "mode": "primal_qh",
+  "n": 46,
+  "valid": true,
+  "max_rel_err": 1.1333156635373598e-12,
+  "l1_norm": 99569.00601624085,
+  "implied_asymptotic_ub": 1.2842656694467072
+}
+
+=== C++17 Exhaustive Verifier (verify_exhaustive_n6_n7 --all --json data/certificates_data.json) ===
+[n=5] Checked 2423520 / 2423520 stabilizer states in 0.16s: 441 distinct exact B-tuples, rem_err=0
+[n=6] Checked 315057600 / 315057600 stabilizer states in 2.36s: 2766 distinct exact B-tuples, rem_err=0
+[PASS] Exact regenerated n=5 (441) and n=6 (2766) orbit tables match data/certificates_data.json identically!
+[n=7] Strict IEEE-754 exhaustive scan completed in 36.57s
+  Total states checked: 81284860800 (exact |S_7|)
+  gmax       = 1058.747131628078 vs (d*)^7 = 1058.747131628077
+  second_max = 1029.212031951257 (spectral gap = 29.535099676820)
+  States within 0.01 of (d*)^7: 65536, unique exact integer B-tuples: 10
+    B = (1, 1, -6, -6, 12, 12, -8, -8)
+    B = (1, 1, -2, -2, -4, -4, 8, 8)
+    B = (1, 1, 2, 2, -4, -4, -8, -8)
+    B = (1, 1, 6, 6, 12, 12, 8, 8)
+    B = (1, 3, -1, -11, -8, 8, 12, 4)
+    B = (1, 3, 3, 1, -4, -12, -12, -4)
+    B = (1, 3, 7, 13, 16, 16, 12, 4)
+    B = (1, 5, 8, 0, -15, -19, -10, -2)
+    B = (1, 5, 12, 20, 25, 21, 10, 2)
+    B = (1, 7, 21, 35, 35, 21, 7, 1)
+CPP EXHAUSTIVE VERIFICATION PASSED
