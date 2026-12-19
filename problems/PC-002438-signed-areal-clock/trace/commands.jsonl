@@ -2,3 +2,4 @@
 {"command":"gh api -X GET search/issues -f q='repo:OpenRSI-Foundation/physics-commons in:title,body,comments \"PC-2438\" OR \"PC-002438\" OR \"quantum-gravitational avoidance\"' -F per_page=100 --jq '[.total_count,.incomplete_results],(.items[]|[.number,.title[:82]])'","output":"[0,false]\n"}
 {"host":"A","command":"date -u && python3 -O check.py","output":"Fri Dec 18 16:10:36 UTC 2026\n2000 -2.338816217 1.0\n4000 -2.338819622 1.0\n8000 -2.338820474 1.0\n"}
 {"host":"B","command":"date -u && python3 -O check.py","output":"Fri Dec 18 16:10:36 UTC 2026\n2000 -2.338816217 1.0\n4000 -2.338819622 1.0\n8000 -2.338820474 1.0\n"}
+{"stage":"revision after review #3162","command":"date -u; nice -n 18 python3 -B -O check.py >check_output.txt; tail -4 check_output.txt","output":"Sat Dec 19 11:54:35 UTC 2026\n2000 -2.338816217 1.0\n4000 -2.338819622 1.0\n8000 -2.338820474 1.0\n24 Gaussian moments and seven scalar tail comparisons verified\n"}

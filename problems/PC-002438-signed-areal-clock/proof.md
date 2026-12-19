@@ -39,3 +39,17 @@ This applies uniformly to coherent Gaussian incoming packets with centers in a c
 ## Check
 
 Check a nonzero Fourier-mode symplectic evolution across the endpoint by reversible drift and kick steps at two resolutions.
+
+## Regulator dependence and an improved Gaussian tail
+
+The replacement $b(T)=\sqrt{T^2+\ell^2}$ is an input in **both** the constraint and curvature operator. Even at the classical level each regulated trajectory on a compact interval has finite $L$, hence finite $|K|\le p^2\ell^{-3/2}e^{-L/2}$. This is not a state-independent ceiling on curvature. The earlier probability bound uses Chebyshev. [Martín-Benito, Garay and Mena Marugán](https://arxiv.org/abs/0804.1098) already give singularity resolution in a hybrid loop/Fock quantization of linearly polarized Gowdy cosmology. The present finite-mode regulated model instead tests clock coverage, propagation on a single signed time line and tails of a particular relational observable. No derivation from their operator or claim of regulator independence is intended.
+
+For the Gaussian family one can improve the tail at fixed cutoffs. Express $L$ in centered canonical variables $Z_i-\langle Z_i\rangle$ as a finite sum of ordered words of degree at most two, including the identity. Let $A$ bound the sum of absolute coefficients over the compact family and interval, and $D\ge1$ bound the absolute ordered two-point functions. Take $C=\max(1,AD)$. By the Gaussian pairing rule in the given operator order, each term of $L^{2m}$ has at most $(4m-1)!!$ pairings (odd moments vanish), each bounded by $D^{2m}$. Thus
+$$
+ \langle L^{2m}\rangle\le(4mC)^{2m}.
+$$
+This argument keeps operator order and uses Schwartz vectors in the domains of the powers. For $u=2\log(R/R_0)>0$, $R_0=p^2\ell^{-3/2}>0$, choose $m=\lfloor u/(8C)\rfloor$. Markov gives a bound of $4^{-m}$ for $|L|>u$ when $m\ge1$, and the trivial bound one suffices otherwise. In particular
+$$
+ \sup_{T\in I}\Pr(|K(T)|>R)\le\min\{1,4(R/R_0)^{-\log(4)/(4C)}\}.
+$$
+This is a power tail, with a cutoff- and state-family-dependent exponent. It neither proves finiteness of the curvature mean for every packet nor justifies removing the cutoffs.

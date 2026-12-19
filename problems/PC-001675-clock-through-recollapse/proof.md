@@ -25,3 +25,13 @@ The nonzero reduced eigenvalues are $(1\pm|\cos(\chi T)|^M)/2$ by the two-vector
 A product condition imposed instead at $T_b$ gives overlap $|\cos(\chi(T-T_b))|^M$ after choosing the geometric state there equal to its sector-zero evolution from zero. The other sector then rotates from that same packet. Entropy increases away from the imposed boundary in either direction within a half-period. Choosing $T_b$ near the far small-size end reverses the observed orientation. A symmetric two-end condition of equal reduced entropies cannot yield strict increase throughout. If the perturbation starts in a number eigenstate, or is included in the system, this entropy is constant. Tracing geometry instead gives the identical entropy by purity. These observations distinguish boundary asymmetry from a claim that recollapse itself mandates reversal. Finite clocks and spectra here allow later recoherence.
 
 The numerical check evaluates the overlap directly from basis coefficients and locates the joint turn independently.
+
+## Equal sizes on opposite legs
+
+In the scaling limit above the two sectors have the same normalized size curve. For $0<T<\pi/2$, the times $T$ and $\pi-T$ give equal limiting size but overlap ratio
+$$
+ \frac{d(\pi-T)}{d(T)}=\exp[-c_0^2\pi(\pi-2T)/2]<1.
+$$
+The corresponding reduced state is more entropic on the contracting leg. At the two small-size ends the limiting entropies are zero and $H_2((1+e^{-c_0^2\pi^2/2})/2)$, where $H_2$ is binary entropy in the chosen units. The latter approaches its maximum for large $c_0$, but is not maximal for arbitrary coupling. Even if one drops the clock reading, the two distinct states cannot be represented by a single-valued entropy of size alone.
+
+Relative to [Kiefer and Zeh](https://arxiv.org/abs/gr-qc/9402036) this realizes the asymmetric alternative. Only the $T=0$ end has product data. The branch label is supplied by monotone radiation time, including at the turning point of the size. This does not show how to match branches with size as the only clock or impose a common low-entropy condition over the entire small-size region. The direction is a property of the stated subsystem, boundary choice and nonminimal dispersive coupling.

@@ -4,3 +4,6 @@
 2000 [0.1, 0.1, 0.1, 0.1]
 2000 [0.25, 0.25, 0.25, 0.25]
 2000 [0.5, 0.5, 0.5, 0.5]
+atom,lower and intermediate creep records 0.1 (None, 0.04) (None, 0.057777777777777775)
+atom,lower and intermediate creep records 0.25 (None, 0.04) (0.25, 0.1)
+atom,lower and intermediate creep records 0.5 (None, 0.04) (0.5, 0.1)
