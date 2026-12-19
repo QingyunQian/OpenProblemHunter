@@ -1,0 +1,1 @@
+[New problem] What is the maximum logical dimension of an 11-qubit distance-4 quantum code?
