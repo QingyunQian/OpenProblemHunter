@@ -17,3 +17,20 @@ for n in range(20):
     X.append(a*X[n]+sum(b*E**(n-1-j)*c*X[j] for j in range(n)))
     if abs(v[0]-X[-1])>1e-13: raise ArithmeticError
 print("hidden mode recursion %.10f"%X[-1])
+
+# Three retained sidebands, g0=beta=1. J_m by its power series.
+from itertools import product
+from math import factorial
+def bessel(m,x):
+    return sum((-1)**k*(x/2)**(2*k+m)/(factorial(k)*factorial(k+m)) for k in range(22))
+J,Om,x=.4,5.,.8
+def rate(nu):
+    return sum(bessel(abs(k),x)**2/(1+exp(-nu-k*Om)) for k in (-1,0,1))
+rminus,rzero,rplus=[rate(y) for y in (-4*J,0,4*J)]
+if abs(rminus+rplus-2*rzero)>1e-14:raise ArithmeticError
+for L in (4,5,8):
+    for spins in product((-1,1),repeat=L):
+        out=sum(-2*s*rate(-2*J*s*(spins[j-1]+spins[(j+1)%L]))
+                for j,s in enumerate(spins))
+        if abs(out+2*rminus*sum(spins))>1e-12:raise ArithmeticError
+    print("Ising configurations, kinetic decay coefficient",2**L,round(2*rminus,12))
