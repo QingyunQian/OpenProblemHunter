@@ -1,0 +1,1 @@
+[New problem] When do the nonnegative, completely positive, and cpsd ranks of a quantum-walk average mixing matrix achieve extremal values?

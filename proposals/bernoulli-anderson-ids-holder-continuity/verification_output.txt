@@ -1,0 +1,7 @@
+=== CALIBRATION: Holder Continuity of the IDS in the d >= 2 Bernoulli-Anderson Model ===
+[PASS] Check 1: 1D Bernoulli-Anderson (L=200, lambda=6.0) spectrum inside [0, 4] U [6, 10] with 0 eigenvalues in gap (4, 6)
+[PASS] Check 2: 1D strong-disorder (lambda=20) two-cluster splittings m=1..4: ['9.90e-02', '4.94e-03', '2.46e-04', '1.23e-05'] (ratios ['20.05', '20.05', '20.05']), Halperin exponent ceiling ln(2)/ln(20)=0.2314 < 1
+[PASS] Check 3: 2D Bernoulli-Anderson (20x20): lambda=10 exact gap (8,10) has 0 evals; lambda=2 (12 samples) Lifshitz edge=0.0002 << bulk=0.0798, max IDS increments(0.25,0.10,0.05)=(0.0419,0.0179,0.0096)
+[PASS] Check 4: Clean 2D Laplacian Van Hove singularity at E=4 verified (inc / [(eps/pi^2)(ln(16/eps)+1)] ratios=['1.012', '1.025', '1.071'] -> non-Lipschitz, all alpha<1)
+Calibration completed in 0.2743s
+ALL CHECKS PASSED

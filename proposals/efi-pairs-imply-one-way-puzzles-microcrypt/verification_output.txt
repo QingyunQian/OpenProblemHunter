@@ -1,0 +1,7 @@
+=== CALIBRATION: EFI Pairs vs. One-Way Puzzles in Quantum Microcrypt ===
+[PASS] Check 1: Subspace EFI pair (rho_0(H), rho_1(H)) verified for n=8, 16, 32 (exact TD=1.000000, ||rho_0 rho_1||_F < 1e-13, purity=2/n)
+[PASS] Check 2: Orthogonal-complement involution H <-> H^perp yields exact zero bias for challenge-only k-copy states (n=8: TD_1=0.00e+00, TD_2=0.00e+00)
+[PASS] Check 3: Reference+challenge SWAP-test bias matches exact 1/n (n=8: 0.12500, n=16: 0.06250, n=32: 0.03125; Tr(S(r0 x r0))=2/n=0.3333, Tr(S(r0 x r1))=-6.94e-18)
+[PASS] Check 4: Toy OWPuzz-to-EFI forward-direction check (M=64): TV(P_real, P_ind)=0.984375 == 1 - Pr_ind[Ver=1]=0.984375
+Calibration completed in 0.0117s
+ALL CHECKS PASSED

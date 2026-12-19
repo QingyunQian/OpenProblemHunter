@@ -1,0 +1,7 @@
+=== CALIBRATION: Conic Ranks of the Average Mixing Matrix in CTQW ===
+[PASS] Check 1: Universal cpsd Gram realization Tr(X_u X_v)=M_hat verified across 6 graphs (max err=8.88e-16, P_4 time-avg err=0.0016)
+[PASS] Check 2: Simple-spectrum CP factor M_hat=B B^T verified on P_3..P_6 and asymmetric G_6 (min eval gap=0.3659, rank(M_hat(G_6))=5=n-1, CP residual=5.55e-17)
+[PASS] Check 3: Complete graphs K_4, K_5, K_6 exact formula M_hat=((n-2)/n)I+(2/n^2)J verified; full rank=rank_+=cp-rank=n via strictly positive square root B=aI+bJ
+[PASS] Check 4: Petersen graph (n=10, eigenspace dims=[1, 4, 5]) has full rank=rank_+=cp-rank=10 (diag=21/50, adj=49/450, nonadj=19/450, min(M_hat^(1/2))=0.021850 > 0; cpsd-rank in [4, 10])
+Calibration completed in 0.1704s
+ALL CHECKS PASSED
