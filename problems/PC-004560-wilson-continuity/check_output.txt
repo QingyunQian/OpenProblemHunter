@@ -8,3 +8,10 @@ all off-diagonal row pairs have separating membranes 3
 all off-diagonal row pairs have separating membranes 7
 all off-diagonal row pairs have separating membranes 15
 all off-diagonal row pairs have separating membranes 31
+anchored identity pairing and triangle checks 3 2
+anchored identity pairing and triangle checks 7 6
+anchored identity pairing and triangle checks 15 14
+anchored identity pairing and triangle checks 31 30
+anchored identity pairing and triangle checks 63 62
+anchored identity pairing and triangle checks 127 126
+finite subset representation and anchor sign verified through seven pairs
