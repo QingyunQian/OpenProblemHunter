@@ -15,3 +15,14 @@ for n in (2000,4000,8000):
     if old and abs(old-a)>1e-4:raise ArithmeticError
     old=a
     print(n,round(a,9),round(a*d-b*c,10))
+
+from math import log,exp,erfc,sqrt
+# Scalar Gaussian word L=-Z^2 for standard normal Z, C=1.
+for m in range(1,25):
+    moment=1
+    for j in range(1,4*m,2):moment*=j
+    if moment>(4*m)**(2*m):raise ArithmeticError
+for u in (.1,7.9,8,17,42,100,300):
+    if erfc(sqrt(u/2))>4**(-int(u/8)) or 4**(-int(u/8))>4*exp(-log(4)*u/8):
+        raise ArithmeticError
+print("24 Gaussian moments and seven scalar tail comparisons verified")
