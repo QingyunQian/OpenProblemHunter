@@ -56,3 +56,13 @@ For Si the full-range excess .80 nearly matches the leading .844 loss. At actual
 The definition of the experimental target matters. Use a bulk addition/removal gap, correcting optical onsets for exciton binding and matching spin-orbit treatment, structure, temperature and nuclear motion. To gauge the last effect use the experimental gaps and magnitudes of zero-point reductions in [Table II here](https://arxiv.org/pdf/1901.00824). Comparing the same HSE values to those alternative references **plus** the reported zero-point magnitudes gives approximately −.07, −.52, −.26, −.26 and −1.83 eV for Si, diamond, SiC, AlP and MgO. This sensitivity calculation illustrates a substantial change for diamond. It is not a full experimental reanalysis. For a static-lattice prediction the corresponding shift belongs in the reference residual budget if the original benchmark is uncorrected.
 
 The reproduction script uses the cited tables, checks the signed accounting, reports the target sensitivity and tests the range-integral inequality on a two-site projector. It performs no new electronic-structure simulation.
+
+## A table-level obstruction even after optimizing a common range loss
+
+The leading term $cu=0.844381$ eV misses the tabulated range loss by about 0.10–0.30 eV. Its predicted error $D=S-cu$ misses the observed HSE06 gap error by about 0.26 eV for GaAs (opposite sign), 0.33 for MgO and 1.18 for LiF. The apparent precision for Si, SiC and AlP relies on cancellation with the uncontrolled reference residual. The calculation supplies no independent bound on that residual or the finite-range remainder for these solids.
+
+There is a stronger negative test for the entire *common-loss* ansatz on the original table. Write $e_i$ for the observed HSE06 error and replace $cu$ by an arbitrary common scalar $c_*$. To obtain the correct nonzero signs for Ge and GaAs requires respectively $c_*<0.99$ and $c_*>1.05$ eV, an impossibility. For accuracy rather than sign, set $a_i=S_i-e_i=L_i-B_i$. Then
+$$
+ \inf_{c_*}\max_i|S_i-c_*-e_i|=(\max_i a_i-\min_i a_i)/2.
+$$
+The midpoint attains the lower bound from the extremes. For these nine table entries LiF and GaAs give $-0.34$ and $1.10$ eV, hence the optimal common correction is 0.38 eV with worst error 0.72 eV. This is an in-sample diagnostic of the restricted form, not a fitted predictive rule. The sign test is sensitive to the experimental reference because the two observed errors are small. Neither test excludes a material-dependent correction.

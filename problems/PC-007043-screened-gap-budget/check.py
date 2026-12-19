@@ -34,3 +34,22 @@ for d in (.5,2.,8.):
         r=sum(1-exp(-((i+.5)*mu*d/n)**2) for i in range(n))/n
         if not 0<=r<=(mu*d)**2/3:raise ArithmeticError
 print("accounting and Gaussian remainder checks passed")
+
+# Use rational decimal table values for the two obstruction certificates.
+from fractions import Fraction as Fr
+budgets={}
+pos=[]
+neg=[]
+for name,g0,gd,gh,ge in cases:
+    g0,gd,gh,ge=[Fr(str(x)) for x in (g0,gd,gh,ge)]
+    gap=g0-gd
+    obs=gh-ge
+    budgets[name]=gap-obs
+    if obs>0:pos.append(gap)
+    if obs<0:neg.append(gap)
+if not min(pos)==Fr(99,100)<max(neg)==Fr(105,100):raise ArithmeticError
+lo,hi=min(budgets.values()),max(budgets.values())
+if lo!=budgets['LiF'] or hi!=budgets['GaAs']:raise ArithmeticError
+mid=(lo+hi)/2
+if mid!=Fr(38,100) or max(abs(mid-v) for v in budgets.values())!=Fr(72,100):raise ArithmeticError
+print("no common sign correction, best common loss and worst error",float(mid),float((hi-lo)/2))
