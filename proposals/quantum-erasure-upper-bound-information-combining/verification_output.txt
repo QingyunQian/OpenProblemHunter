@@ -1,0 +1,31 @@
+=== Calibration: Quantum Erasure-Channel Upper Bound for Information Combining ===
+Problem: Hirche & Reeb (IEEE TIT 2018, Conjecture VII.2; QIQCOP op_d2e499b973f792e7)
+Conjecture: H(X_1 xor X_2 | B_1 B_2) <= s_1 + s_2 - s_1 s_2  (base-2 bits)
+
+[PASS] 1. Exact BEC(e1) x BEC(e2) saturation across 49 pairs:
+          max |H(Z|B1B2) - (s1+s2-s1*s2)| = 5.551e-16
+          max |H(X2|Z,B1B2) - s1*s2|      = 9.437e-16
+          max |H_check + H_var - (s1+s2)| = 6.661e-16
+
+[PASS] 2. Symmetric benchmark at s1 = s2 = 0.500000 bits:
+          Trivial bound min(1, s1+s2)  = 1.000000 bits (gap to BEC: 0.250000)
+          Conjectured BEC upper bound  = 0.750000 bits (Holevo I = 0.250000 = I1*I2)
+          BSC(p=0.110028) value    = 0.713537 bits (margin below BEC: 0.036463)
+          Pure-state (c=0.779944)   = 0.713537 bits (matches BSC at s1+s2=1 seam)
+
+[PASS] 3. Channel-duality self-duality verification (BSC <-> Pure-State duals):
+          max |H(W1[*]W2) + H(W1^perp(o)W2^perp) - 1| & gap invariance = 2.776e-16
+          Pure-state interior strictly below BEC bound (worst gap = 0.003849 bits)
+
+[PASS] 4. Order-2 sandwiched Renyi identity (arXiv:2305.02589, Proposition V.3):
+          max |H~_2^downarrow(Z|B1B2) - RHS_PropV3| across 5 noncommuting pairs = 2.220e-15
+
+[PASS] 5. Noncommuting stress suite (160 seeded full-rank/low-rank/near-BEC pairs):
+          0 violations; smallest observed margin = 4.508692e-04 bits (d=(2,2), rk=(1,2), s=(0.0427,0.8600), H=0.8655)
+
+[PASS] 6. Candidate validator controls:
+          BEC(0.4) x BEC(0.3) -> SATISFIES_BOUND (margin = 6.661e-16)
+          Non-PSD control     -> INVALID (rho0_1: not positive semidefinite (min eig = -2.000e-01))
+          Non-Hermitian ctrl  -> INVALID (rho0_1: not Hermitian (max |A - A^dag| = 4.000e-01 > 1e-09))
+
+ALL CHECKS PASSED in 0.4228 s.

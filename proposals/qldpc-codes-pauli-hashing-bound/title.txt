@@ -1,0 +1,1 @@
+[New problem] For which Pauli channels can quantum LDPC stabilizer codes attain the hashing bound?

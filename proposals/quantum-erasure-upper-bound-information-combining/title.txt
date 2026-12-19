@@ -1,0 +1,1 @@
+[New problem] Does the quantum erasure-channel upper bound hold for binary information combining?
