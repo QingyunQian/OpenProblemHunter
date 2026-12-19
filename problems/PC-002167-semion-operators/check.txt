@@ -1,0 +1,9 @@
+Sat Dec 19 10:55:32 UTC 2026
+L 1 states 2 max residual 0
+L 2 states 4 max residual 4.44e-16
+L 3 states 8 max residual 6.47e-16
+L 4 states 16 max residual 5.33e-15
+L 5 states 32 max residual 3.55e-15
+L 6 states 64 max residual 2.35e-14
+L 7 states 128 max residual 4.09e-14
+L 8 states 256 max residual 5.68e-14
