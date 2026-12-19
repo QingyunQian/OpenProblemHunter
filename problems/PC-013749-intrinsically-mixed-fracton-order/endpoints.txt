@@ -1,0 +1,4 @@
+Paulis, dual generators, survivors 256 50 1
+Paulis, dual generators, survivors 4096 45 1
+two full forward supports passed
+signed two-qubit permutations satisfying both gaps / failing 32 352

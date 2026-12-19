@@ -67,5 +67,5 @@ SUITE 6: Exact Verification of the Local Twirling / Commutant Lemma (Theorem A)
   [PASS] Fermionic X-Cube Local Twirling Lemma on U=[-2..2]^3 (N_U=375): all 669 commutant basis Paulis match prod(L_sigma) identically on U^oo!
 
 ==============================================================================
-ALL 6 VERIFICATION SUITES PASSED EXACTLY (elapsed: 1.12s)
+ALL 6 VERIFICATION SUITES PASSED EXACTLY (elapsed: 0.98s)
 ==============================================================================
