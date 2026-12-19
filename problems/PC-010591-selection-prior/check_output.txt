@@ -3,3 +3,4 @@
 10 9/11
 100 99/101
 one e-fold TV 0.3358352066209856
+five endpoint selection converses and grid comparisons
