@@ -12,3 +12,4 @@ line 2 1000 0.3480923
 line 2 10000 0.3484245
 line 2 100000 0.3484578
 row and endpoint checks passed
+27 exact corridor checks including lockstep and independence

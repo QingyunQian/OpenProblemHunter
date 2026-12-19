@@ -9,8 +9,8 @@ Use independent real velocity coordinates $x$ for the unforced band $|k|\le k_0<
 In a smooth stationary distribution $p$ denote by $T(x)$ the conditional mean force from all remaining triads and any nonthermal drive, and by $-\Gamma x$ the drag. If white forcing in this band has covariance rate $2D_0$, then
 $$\nabla\cdot[(B+T-\Gamma x)p-D_0\nabla p]=0.$$
 This follows by testing the full dynamics against functions of $x$ alone; no Markov approximation of its paths is needed. The same identity holds with $D_0=0$. To handle transfer that acts like an effective bath, choose a constant $D>0$ and write
-$$T-\Gamma x=(D-D_0)\nabla\log p-D A x+J+R,\qquad \nabla\cdot(gJ)=0.$$
-This is an estimable decomposition; the score term cannot simply be assumed from the energy flux. A stirring closure can instead supply drift and diffusivity with a residual in the stationary current. For directly thermalized modes choose $D=D_0$. Nonzero circulation $J$ is allowed.
+$$T-\Gamma x=-(D-D_0)\nabla\log p-D A x+J+R,\qquad \nabla\cdot(gJ)=0.$$
+Indeed subtracting $D_0\nabla p$ now gives $(B+J+R)p-Dp\nabla\log(p/g)$. In one dimension with $A=D_0=1$ and $D=3/2$, the erroneous positive sign would allow $p=N(0,1/3)$ at zero residual. With the corrected sign and the same physical drift $-3x$, the residual is $-3x$ and the entropy bound is nonzero. This is an estimable decomposition; the score term cannot simply be assumed from the energy flux. A stirring closure can instead supply drift and diffusivity with a residual in the stationary current. For directly thermalized modes choose $D=D_0$. Nonzero circulation $J$ is allowed.
 
 ## Error bound
 
@@ -28,3 +28,27 @@ Thus all mode histograms including joint amplitudes obey an explicit tolerance. 
 * Conversely a skew linear rotation between equal-precision coordinates preserves the Gaussian exactly but produces time-antisymmetric lag correlations. Equal-time spectra and amplitudes can be Gibbs while conditional transfers, response or path asymmetry still require a driven description. A quadratic covariance test and a histogram test do not identify probability currents.
 
 The result is a criterion in terms of forcing, damping and conditional transfer. A prediction from nominal forcing amplitude and scale ratio alone would require a dynamical estimate of the eliminated triads.
+
+## A derived scale-separation estimate for an explicit bath
+
+Consider a forced Galerkin model with $d$ whitened low coordinates $X$ and $d$ driven coordinates $Y$,
+$$
+ dX=(B(X)-\gamma X+\omega Y)dt+\sqrt{2\gamma T_l}\,dW_l,\quad
+ dY=(-\omega X-\nu Y)dt+\sqrt{2\nu T_f}\,dW_f .
+$$
+Use independent noises, $\gamma,\nu,T_l,T_f>0$, and a smooth divergence-free energy-tangent low drift $B$ of at most quadratic growth. One may take a Galerkin Euler drift in energy coordinates. The added skew exchange conserves total energy. It is a specified linear coupling to the high band. This is a driven bath model, with no assertion that Navier–Stokes triads reduce to a linear skew block. A quadratic energy Lyapunov bound and ellipticity give a nonexplosive process with a smooth invariant density. The same Lyapunov computation with a small exponential of energy gives tail control.
+
+Take $A=I/T_l$, $D=D_0=\gamma T_l I$. Then the residual is exactly $\omega E[Y|X]$. Stationarity of total energy gives $\gamma E|X|^2+\nu E|Y|^2=d(\gamma T_l+\nu T_f)$. Conditional Jensen therefore yields
+$$
+ D_{\rm KL}(p_X\|g_l)\le
+ \frac{d\omega^2(\gamma T_l+\nu T_f)}{2\gamma^2 T_l\nu}.
+$$
+This follows without a stationary score fit. For a low-pass coupling with Fourier multiplier $\omega=\omega_0/[1+(k_f/k_0)^2]$ (the response of $1-\Delta/k_0^2$ inverted on a mode of length in wave-number space $k_f$), the entropy bound decays as $(k_0/k_f)^4$ for fixed remaining parameters. If low damping is simultaneously removed, the bound need not vanish. The input is a specified exchange law, not an assumed decay estimate on the unknown stationary conditional current.
+
+For $B=0$ solve the covariance equations exactly. With $z=\omega^2/(\gamma+\nu)$, the high-to-low energy current per coordinate is
+$$
+ j=\frac{z(T_f-T_l)}{1+z(1/\gamma+1/\nu)},\quad
+ E X_i^2=T_l+j/\gamma,\quad E Y_i^2=T_f-j/\nu,\quad
+ \omega E X_iY_i=j .
+$$
+The first two follow from the diagonal energy equations and the third from stationarity of $X_iY_i$. Using two high bath temperatures $T_l\pm\Delta T$ gives opposite currents and exactly cancelling net flux, while the two low histograms have different variances. At fixed $\omega,\nu$ as $\gamma\downarrow0$ the separate currents even tend to zero and the variance offsets tend to $\pm\Delta T$. Thus an averaged shell energy can agree exactly with a Gibbs prediction when the two joint coordinates do not. This does not identify turbulent forcing regimes for a general fluid without a transfer law.

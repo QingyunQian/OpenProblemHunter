@@ -1,1 +1,2 @@
 convex and concave characteristics, shock and missing ages verified
+sup window, initial line, dated inversion and two-knot rank verified

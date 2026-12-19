@@ -16,3 +16,16 @@ for t in (1,2,4,8):
     if abs(f+a+b+z-1)>1e-7 or a>.6*(exp(-t/2)+exp(-I/16)):raise ArithmeticError
     print("time, false, A, B, C",t,f,a,b,z)
 print("third radius moment",r)
+
+# Direct quadrature of the Poisson void exponent with nonconstant
+# rates, using time rather than the radius-law integration variable.
+for q,beta in ((1/3,4/3),(.6,.2),(.4,-.1)):
+    alpha=(1+3*q+beta)/(1-q)
+    for t in (.4,1.,2.):
+        eta=t**(4+beta)/((1+3*q+beta)*(1-q)**3)
+        direct=(4*pi/3)*t*integ(lambda u:(u*t)**(beta+3*q)*
+                   ((t**(1-q)-(t*u)**(1-q))/(1-q))**3)
+        theory=8*pi*eta/((alpha+1)*(alpha+2)*(alpha+3))
+        if abs(direct/theory-1)>1e-7:raise ArithmeticError
+        if q==1/3 and abs(alpha-5)>1e-13:raise ArithmeticError
+print("9 time-domain integrals with evolving rates verified")

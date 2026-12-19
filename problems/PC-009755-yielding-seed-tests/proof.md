@@ -39,7 +39,7 @@ A complementary disorder test separates broadening by random thresholds from wit
 ## When the descriptions agree
 
 * If each active block makes precisely two forward cells eligible, the first kick saturates eligibility, cells have independent fixed thresholds, and all older or backward transfers are subthreshold for the decision, the elastic update reduces exactly to the directed-site recursion. Restricting to a single eligible child yields a one-path product, not generic two-dimensional spreading. A coarse-grained universality claim with long-range elastic tails requires an additional relevance analysis.
-* The collective fold can release a seed whose ensuing motion follows either rule. For a single released seed with independent propagation disorder the probability of a spanning event by strain $\gamma$ is $\int^{\gamma} S_L(g)\,dG(g)$, counting no retries. More generally use survival conditional on the trigger. If there are $m$ independent candidate corridors at the fold, the conditional failure probability is $(1-S_L)^m$. When $mS_L\to\infty$ this vanishes. If pre-fold nucleation is negligible, the macroscopic failure threshold then follows the fold even though propagation statistics follow the elastic or directed law. Independence requires separate disorder domains, not simply $m$ nearby seeds.
+* The collective fold can release a seed whose ensuing motion follows either rule. For a single released seed with independent propagation disorder the probability of a spanning event by strain $\gamma$ is $\int^{\gamma} S_L(g)\,dG(g)$, counting no retries. More generally use survival conditional on the trigger. If there are $m$ independent candidate corridors at the fold, the probability of **no** spanning corridor is $(1-S_L)^m$. Thus the conditional probability of sample failure by a span is $1-(1-S_L)^m$. It tends to one when $mS_L\to\infty$ since the complement is at most $\exp(-mS_L)$. This uses the separate slip-budget assumption below. If pre-fold nucleation is negligible, the macroscopic failure threshold then follows the fold even though propagation statistics follow the elastic or directed law. Independence requires separate disorder domains, not simply $m$ nearby seeds.
 * To identify spanning with a macroscopic stress drop under strain control also test the slip budget. In a square with uniform modulus the stress decrease is the modulus times summed plastic engineering strain divided by the number of cells. One line of $O(L)$ unit slips gives only $O(1/L)$ drop. A sustained band needs repeated slip or comparable total release of order $L^2$. Measure this after the first-pass statistics.
 
 These comparisons give falsifiable predictions for specified closures and a test for their coexistence. They do not assign a unique mechanism to an unspecified glass.
@@ -47,3 +47,14 @@ These comparisons give falsifiable predictions for specified closures and a test
 ## Reproduction
 
 The script propagates complete row laws, cross-checks a shallow cone by exhaustive occupancy enumeration, and tests the three endpoint regimes and the matched contrast.
+
+## Allowing dependence between corridors
+
+Condition on the trigger and on preparation. Let $N$ be the number of spanning corridors, each having conditional marginal $S_L$. If $mS_L\to0$, the union bound alone rules out typical propagation there. For $mS_L>0$, Cauchy–Schwarz gives
+$$
+ \frac{1}{1+\operatorname{Var}(N)/(m S_L)^2}
+ \le \Pr(N>0) \le \min(1,mS_L).
+$$
+For example, if each corridor shares disorder with at most $d$ others and has zero covariance with the rest, then $\operatorname{Var}(N)\le m(d+1) S_L$ since every cross covariance is bounded above by $S_L$. Thus $(d+1)/(mS_L)\to0$ suffices for propagation with probability tending to one. For blocks of $b$ perfectly locked corridors with independent blocks and $b$ dividing $m$, the actual probability is $1-(1-S_L)^{m/b}$. At $b=m$ this is just $S_L$, even when $m S_L$ diverges. This supplies a dependence diagnostic for interpreting a coincidence between the trigger and macroscopic failure.
+
+[Pollard and Fielding](https://arxiv.org/abs/2103.06782) give the seed-weighted survival calculation in Eq. (28) and a cumulative kick product for propagation in Eqs. (29)–(33). The endpoint classification, matched directed-spreading comparison and the dependence test above concern specified closures. Independent margins, a prescribed axial kick, directed site occupation and a one-mode instability are assumptions. Neither particle simulations nor measurements validate the closures here.

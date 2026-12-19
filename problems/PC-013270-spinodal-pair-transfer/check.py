@@ -12,4 +12,20 @@ b=.9*a*c*exp(-.015*k*k)
 source=8*5*4/(80*79)*exp(-k*k*.15**2)
 if not 0<b*b*source<source:raise ArithmeticError
 print("source, transfer, final excess",source,b,source*b*b)
-print("two ensemble null SE at M=32 and 1 million events each",2/sqrt(32*31*1e6))
+print("two ensemble null SE at M=32 and 1 million events each",sqrt(2/(32*31*1e6)))
+
+from itertools import product
+from fractions import Fraction
+roots=(1,1j,-1,-1j)
+for m in range(2,7):
+    vals=[]
+    for row in product(roots,repeat=m):
+        z=sum(row)
+        vals.append(int(z.real**2+z.imag**2)-m)
+    if sum(vals) or sum(x*x for x in vals)!=len(vals)*m*(m-1):
+        raise ArithmeticError
+    if Fraction(sum(x*x for x in vals),len(vals)*(m*(m-1))**2)!=Fraction(1,m*(m-1)):
+        raise ArithmeticError
+v=sqrt(source*b*b)
+if not 0<v<.5 or abs(v*v-source*b*b)>1e-14:raise ArithmeticError
+print("exact uniform-null checks M=2..6 and mimicking flow",v)

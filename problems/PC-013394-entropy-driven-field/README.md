@@ -4,9 +4,11 @@ Qingyun Qian · The Hong Kong University of Science and Technology (Guangzhou) �
 
 [PC-13394](https://openrsi.foundation/openrsi-physics/#commons/p/PC-13394) · [Proof](proof.md) · [Numerical checks](check_output.txt) · [Selected command records](trace/commands.jsonl)
 
-A local autonomous link-oscillator model produces a curved two-dimensional expanding spatial geometry. A product-state error estimate and entropy continuity establish reconstruction, and the low modes converge to Klein–Gordon propagation on that same metric.
+## Partial result
 
-A designed constitutive relation, fixed square topology and ordered large-link then continuum limits. The matter sector is low energy relative to a coherent geometry. No Einstein dynamics is claimed.
+Matter follows the entropy metric because F is chosen equal to the binary entropy H₂ on the operating interval. Unit lapse and zero shift are imposed, and the driven background has vanishing backreaction in the limit N → ∞ taken first. The spatial slices are flat while the 2+1 dimensional spacetime is curved during expansion.
+
+A second coupling preserves the limiting link entropies while changing the time-dependent propagation speed and damping. Thus the first agreement is engineered. The example does not reconstruct lapse, shift or coupled spacetime dynamics from entanglement.
 
 ## Sources and relation to previous results
 
@@ -18,6 +20,6 @@ No prior submission found. The example ties both kinetic and mass coefficients t
 
 I checked the catalogue and searched the submission archive, including closed issues and comments. The command extract uses the local copy of the official founding index in q22 and the public contributions snapshot in now22-contributions.json. It omits transport, private data, repeated searches and unrelated work. OpenAI Codex assisted with literature review, mathematical development, checks and writing.
 
-A time-independent link model giving one metric for cut entropy and field propagation. An explicit microscopic system with entropy geometry and induced propagating quantum matter in a controlled semiclassical regime. The proof gives the argument and specifies the scope of the checks. Run `python3 -O check.py` with Python 3.10 or later for the accompanying finite checks. These use the standard library and were repeated on a second CPU host. The outputs should match check_output.txt. There is no official checking program for this problem.
+The response to review is summarized above. The command record is a selected extract. It does not capture the entire development session. Run `python3 -B -O check.py` with Python 3.10 or later and compare the results to [the saved output](check_output.txt). These are author checks. There is no official checking program for this problem.
 
 Text and data are licensed under CC BY 4.0 and code under Apache-2.0.

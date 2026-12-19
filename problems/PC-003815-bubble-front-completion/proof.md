@@ -32,3 +32,47 @@ $$f_B=(1-p)(1-e^{-I}),\quad f_A=p\int_0^t e^{-\mu(t-s)}I'(s)e^{-I(s)}ds.$$
 In particular $f_A\le p(e^{-\mu t/2}+e^{-I(t/2)})$. The terminal set B and C completes with vanishing physical residual, while C alone takes limiting fraction $p$. The connected set here is the union of converted phases; connectivity of an individual color is different. Unequal front speeds, correlated thermal feedback and invading secondary fronts require a different growth process.
 
 The script checks the radius integral, volume threshold and competing fractions.
+
+## Revision · nonstationary thermal rates and a quantitative threshold
+
+Let $a(t)>0$ be prescribed, with front speed $v(t)$ common to all colors and $0<v(t)<1$. A specified cooling law $T(t)$ may enter arbitrary nonnegative locally integrable $\Gamma_i(T(t),t)$. Assume the comoving birth measure is finite up to each time and the conformal travel distance from switch-on is finite. Use the same local conversion rules as above. Put
+$$
+ R(s,t)=\int_s^t v(u)/a(u)\,du,\quad
+ \Lambda(t)=\sum_i\int^t\Gamma_i(s)a^3(s)\,ds,\quad
+ I_i(t)=\frac{4\pi}3\int^t \Gamma_i(s)a^3(s) R(s,t)^3\,ds.
+$$
+As before the additivity of $R$ gives exact containment. For $\Lambda>0$ let $\nu_t$ be the pushforward of normalized comoving birth measure under $s\mapsto R(s,t)$. At each time use intensity $\Lambda$ and law $\nu_t$ in the nested chain integrals, enlarging the search window by twice the maximum radius. The onset is the infimum of times giving positive infinite-chain probability, or infinity if none. The converted set is nested even though the normalized radius law changes. Thus at finite onset the void fraction is $\exp(-\sum I_i(t_p))$ by continuity. A single scalar threshold extrapolated from a fixed mark distribution generally does not apply.
+
+With $I=\sum I_i$, $I_i'=4\pi(v/a)\int^t\Gamma_i a^3R^2 ds$. The tolerance condition is $I>\log(1/\varepsilon)$ and the physical false volume shrinks where $I'>3\dot a/a$, with eventual shrinkage requiring the comparison throughout the tail. It tends to zero iff $I-3\log a\to+\infty$. For a time-dependent local hazard $\mu$ use
+$$
+ f_A(t)=\int^t e^{-I(s)}I_A'(s)\exp[-\int_s^t\mu(u)du]\,ds,\quad
+ f_B(t)=\int^t e^{-I(s)}I_B'(s)ds,\quad f_C=1-e^{-I}-f_A-f_B.
+$$
+Thus residual mass for the terminal set $\{B,C\}$ is $e^{-I}+f_A$, including the finite-time tolerance test. Its physical volume derivative divided by $a^3$ is $3(\dot a/a)(e^{-I}+f_A)-e^{-I}I_B'-\mu f_A$. If $I\to\infty$ and the cumulative relaxation hazard diverges, dominated convergence proves comoving completion. For C alone add $f_B$ to the residual. No conversion of B into C is implicit.
+
+For example take $a=a_0t^q$, $0<q<1$, $\Gamma=\Gamma_0 (T/T_0)^{-\beta/q}=\Gamma_0t^\beta$ in time units with $T/T_0=t^{-q}$, $\beta+3q>-1$, and constant speed. The maximum comoving radius is $v t^{1-q}/[a_0(1-q)]$. In units of this radius the law is $\alpha(1-r)^{\alpha-1}$, $\alpha=(1+3q+\beta)/(1-q)$, by changing variable to $1-(s/t)^{1-q}$. The intensity and void exponent are
+$$
+ \eta=\frac{\Gamma_0v^3t^{4+\beta}}{(1+3q+\beta)(1-q)^3},\qquad
+ I=\frac{8\pi\eta}{(\alpha+1)(\alpha+2)(\alpha+3)}.
+$$
+The same radius law as in the example occurs along $\beta=4-8q$, including a genuinely changing thermal rate at $q=1/3$. Physical shrinkage starts above $I=3q/(4+\beta)$. These statements require prescribed expansion and cooling, with no feedback of the converted fraction on nucleation.
+
+### Two rigorous bounds for the original law
+
+For radius density $5(1-r)^4$, the expected number of ordered distinct length-$k$ paths from a planted center of radius $r$ is given by iterating $(4\pi/3)\eta K$, where $Kf(r)=\int(r+s)^3 f(s)\,d\nu(s)$. This follows from Poisson factorial moments, dropping any additional exclusions. On polynomials of degree at most three the entry in row $j$, column $k$, starting at zero, is $\binom 3j/\binom{8-j+k}5$. Take the coefficient vector $u=K^{18}(1,1,1,1)^T$. Exact rational multiplication gives $Ku\le0.170301 u$ coefficientwise. Since a multiple of this positive polynomial dominates one, the path expectation decays below $3/(4\pi\cdot0.170301)$. Local finiteness and the first-moment formula for planted centers then exclude an infinite cluster.
+
+Conversely retain radii at least $3/8$ and use one planar layer of disjoint cubes of side $b=0.75/\sqrt6$. Sites in adjacent cubes connect, and vacancy is independent with probability $q_0=\exp[-\eta b^3(5/8)^5]$. A finite occupied component of the origin in the square lattice is surrounded by a star-connected circuit of vacant sites: trace the exterior boundary of its edge-connected unit squares, taking the exterior neighbors of successive edges and erasing loops to obtain a separating circuit. A circuit of $m$ sites intersects the positive horizontal ray within $m$ steps, so at most $(m+1)8^m$ walks suffice. Even summing from $m=3$, $\sum_{m\ge3}(m+1)(8/25)^m<1-1/25$. Hence $q_0\le1/25$ suffices for positive probability of percolation. Together these give $1.4018<\eta_c<1176$ and approximately $6.2\times10^{-39}<P_f(t_p)<0.9005$. These intentionally conservative rigorous bounds do not resolve the difference from 0.71.
+
+### Simulation and uncertainty
+
+[wrap.cpp](wrap.cpp) inserts balls in order of Poisson intensity on a periodic cube. Interarrival times are independent exponentials of rate $L^3$ and $r=1-U^{1/5}$. A weighted union-find stores integer periodic image offsets. A closing edge with inconsistent offsets creates a winding cycle, tested in any direction. Since the diameter is below half the smallest box width, the nearest overlapping image is unique. A contractible cluster straddling a face does not by itself count. Tests include a winding ring and a contractible seam triangle. Each run records the first wrap intensity once.
+
+| Side | Median of 384 trials | Order statistics 173 and 212 |
+|---:|---:|---:|
+|5|4.78049|4.70621–4.87798|
+|7|4.73403|4.66004–4.81278|
+|10|4.77386|4.71829–4.83379|
+|14|4.75871|4.72364–4.79790|
+|20|4.74682|4.72402–4.76551|
+
+The individual median intervals have 95.36% coverage under independent continuous sampling by the binomial tail. A working extrapolation of the median as $\eta_c+bL^{-1.14}$ by unweighted least squares gives **4.747**, with bootstrap standard error **0.022** and central bootstrap interval 4.696–4.784 (1,500 independent within-size resamples). The power is a trial scaling assumption. Varying it over 0.9, 1.14 and 1.4 and omitting the first zero, one or two sizes gives intercepts 4.716–4.767. These errors do not bound unknown finite-size bias. The corresponding nominal void estimate is **0.7011**, about 0.0089 below 0.71. The 0.71 prescription corresponds to $\eta=4.57876$. Propagating the primary bootstrap endpoints gives about 0.699–0.704. No rigorous inequality relative to 0.71 is inferred. [Raw trials](wrap.txt) and [all fits](threshold.txt) are included.

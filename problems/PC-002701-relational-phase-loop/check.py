@@ -8,3 +8,10 @@ for R,d in ((4,1),(3,.2),(10,1.5)):
             p=abs(1+exp(1j*(j*z-beta)))**2/8
             if abs(p-(1+exp(1j*(j*z-beta)).real)/4)>1e-14:raise ArithmeticError
     print(R,d,"mixed phase at unit prefactor",z)
+
+for mass in (1.,10.,100.):
+    for dist in (10.,20.,40.):
+        d=1.; dx=d/mass
+        val=mass*(1/dist-1/(dist+d)-1/(dist+dx)+1/(dist+d+dx))
+        if not 0<val<=2*d*d/dist**3+1.e-13:raise ArithmeticError
+print("9 exact collinear recoil contributions within support bounds")

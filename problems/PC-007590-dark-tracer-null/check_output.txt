@@ -3,3 +3,4 @@
 0.7 -0.06825073
 0.9 -0.29403316
 1.0 -0.48380074
+one source sign crossing between .527 and .528, 61 samples checked

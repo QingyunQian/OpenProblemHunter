@@ -14,3 +14,13 @@ for b in (.2,.1,.05):
     d=1-4*sin(b/2)**2/b**2
     if not 0<d<=b*b/12:raise ArithmeticError
     print(b,d)
+
+lam=.5
+ratios=[]
+for p in (.15,.25,.35):
+    a=F(p)
+    f=a*(1+lam*a)
+    ratios.append((a/f)**2)
+    if abs(ratios[-1]-(1+lam*a)**(-2))>1e-13:raise ArithmeticError
+if not 0<ratios[2]<ratios[1]<ratios[0]<1:raise ArithmeticError
+print("same entropies, changed propagation ratios",ratios)

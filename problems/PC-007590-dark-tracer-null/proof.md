@@ -1,6 +1,6 @@
 # A crossing pair with an exact tracer-dependent null experiment
 
-The observable called "matter clustering" is decisive. Here is a crossing model with an exact nonlinear degeneracy for one prescription, and a sign-definite tomographic residual for another. Use GR on a finite interval before velocity shell crossing.
+The observable called "matter clustering" is decisive. Here is a crossing model with an exact nonlinear degeneracy for one prescription, and a tomographic residual with a calculable sign reversal for another. Use GR on a finite interval before velocity shell crossing.
 
 ## Two dynamics
 
@@ -34,3 +34,13 @@ The distinction is thus conditional on the actual tracer response and energy-tra
 ## Check
 
 The regression evaluates the response at crossing and verifies the signed exchange identity by finite differentiation.
+
+## Attribution, sign change and a test without cancellation
+
+The gravitational equivalence is the [dark degeneracy of Kunz](https://arxiv.org/abs/astro-ph/0702615). The split into interacting vacuum and matter uses the construction of [Wands, De-Santiago and Wang](https://arxiv.org/abs/1203.6776). The specific addition here is a regular crossing example with a signed tomographic consistency residual **conditional on an independent nongravitational cold-mass calibration**. Distances, conserved tracers and lensing alone cannot implement this test.
+
+In the example
+$$
+ \frac{dp}{d\ln a}=s x(a) [4a-3a_*-3s(a-a_*)^2].
+$$
+The bracket increases strictly on $[0.4,1]$ with derivative $4-0.6(a-0.7)$. It vanishes once between 0.527 and 0.528. Consequently $-\dot p/\bar b$ is positive at 0.4 and negative throughout $[0.6,1]$. For a positive overdensity the definite-sign two-epoch argument is valid, for example, on $[0.6,1]$. A single integral straddling the zero may cancel. Instead retain disjoint bins on the two sides or use a weight $w=-p'_{\ln a}/\bar b$ in the integral of the differential residual in log scale factor. Its prediction in B is $\int w^2\delta_b\,d\ln a>0$ for a strictly positive growing overdensity over a window of nonzero width. In A it vanishes. This weighted observable needs resolved contrasts or integration by parts including the endpoint terms. It does not break the exact degeneracy using the originally named gravitational probes.

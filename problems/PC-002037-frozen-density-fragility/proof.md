@@ -26,6 +26,29 @@ Vary only $\lambda$ keeping $E,d,K_0,G_0,A,\nu$ fixed. Parameterize by $R$ and s
 $$m/L=1+x(1-p_g)(R/R_0-1).$$
 This is strictly increasing on the physical branch since $p_g$ decreases with $x$. At fixed $R$ check $0\le(1-R_0/R)/p_g<1$. The fitted scattering slope rises too provided
 $$-d\log[S_f/(\rho A)]/d\log R>R/(R+4/3)$$
-for fixed $L$. For instance a frozen random reference dilation field with independent longitudinal cells and variance proportional to $T_g/K_0$ gives $S_f=b\rho T_g/K_0$. This follows by freezing a Gaussian preferred volume strain mode with free energy $VK_0|e|^2/(2b)$ and $\delta\rho_q=-Ne$. Take that preferred strain fixed during vibrations, with no coupling to the shear gate. Then $\alpha=R/[b(R+4/3)]$ is increasing. The frozen variance is an independent test of the mechanism. The Poisson ratio $(3R-2)/(6R+2)$ is also increasing.
+for fixed $L$. As an illustrative additional assumption, a frozen random reference dilation field with independent longitudinal cells and variance proportional to $T_g/K_0$ gives $S_f=b\rho T_g/K_0$. This follows by freezing a Gaussian preferred volume strain mode with free energy $VK_0|e|^2/(2b)$ and $\delta\rho_q=-Ne$. Take that preferred strain fixed during vibrations, with no coupling to the shear gate. Then $\alpha=R/[b(R+4/3)]$ is increasing. The frozen variance is an independent test of the mechanism. The Poisson ratio $(3R-2)/(6R+2)$ is also increasing.
 
 With the same shear gates but constant $S_f/\rho$, the $\alpha$ correlation reverses. Changing $E$ and compensating $d$ to keep $p_g$ fixed leaves both fast observables and $T_g$ fixed yet changes $m$. A broader breakdown test for the activated ansatz is to compare $m/L-1$ with $-T_g\,d\log G/dT$ on the equilibrated side. A varying activation volume adds $-T_g\,d\log A/dT$ with fixed prefactor. Changing the quench protocol can alter frozen scattering without changing equilibrium kinetics. These tests distinguish the proposed mechanism from a universal mapping of glass observables into fragility. The model gives sufficient and falsifiable family conditions, not a fit to any particular glass.
+
+## Deriving the frozen variance rather than fitting a family coefficient
+
+A closed version replaces the illustrative independent dilation field above. Use the same $K_0$ and the motif shear modulus at arrest $G_g$, and set $B=4G_g/3$. For a real longitudinal mode let $e$ be total dilation and $h$ a slow reference coordinate for the deviatoric part of its uniaxial strain. Take
+$$
+ {\cal H}_q=\frac{V}{2}\{K_0 e^2+B(e-h)^2\}.
+$$
+In isotropic elasticity a longitudinal strain $e\hat q\hat q$ has deviatoric squared norm $2e^2/3$. Replacing that deviator by $(e-h)(\hat q\hat q-I/3)$ gives the second term. A relaxing reference strain removes static shear resistance in the liquid, while the volume term stays elastic. For example overdamped coordinates with drifts $-\mu_i\partial_i{\cal H}_q$ and independent noise variances per unit time $2\mu_i T$ have the Gibbs law by zero current. Take the fast mobility much greater than the slow one. Equilibrate at $T_g$, then set the mobility and noise of $h$ to zero, keeping $e$ mobile. This specifies both a preparation protocol and a liquid with relaxed longitudinal modulus $K_0$. Use the self-averaging gate bath of the preceding section, with a negligible number of probe modes per motif so their free energies do not shift its occupation.
+
+Completing the square gives
+$$
+ {\cal H}_q=\frac V2\{M(e-Bh/M)^2+(K_0 B/M)h^2\},\qquad M=K_0+B .
+$$
+The frozen marginal has variance $T_g M/(V K_0 B)$. After cooling to $T$, the conditional mean of $e$ is $Bh/M$ and its conditional variance is $T/(VM)$. Multiplying the variance of that mean by the particle number gives
+$$
+ S_f=\rho T_g(1/K_0-1/M),\qquad
+ \alpha=K_0/(M-K_0)=3R/4 .
+$$
+No shared constant $b$ or regression on $m$ enters. Hence for this explicit freeze protocol **both** correlations are increasing on the physical gate family. The low-temperature scattering fit uses the arrested unrelaxed moduli held constant after the quench. A distinct freezing temperature for the reference mode, unrelaxed elastic drift, or residual static shear can invalidate this conclusion. If the slow variance is prepared at $T_f$ with unchanged coefficients, $\alpha$ acquires the factor $T_g/T_f$. Comparing this predicted shift with measured fictive-temperature dependence falsifies the single-mode freezing rule independently of the kinetic test.
+
+## Attribution and limits
+
+The activated derivative is the shoving-model relation, [Dyre (2006), Eq. 9](https://doi.org/10.1103/RevModPhys.78.953), with 16 replaced by the chosen logarithmic time span. The fast and frozen terms implement the vibrational and relaxational compressibility distinction of [Buchenau and Wischnewski (2004)](https://doi.org/10.1103/PhysRevB.70.092201). The relaxed-minus-unrelaxed variance is a consequence of that thermodynamic split. The additions are the two-conformation gate with its adjustable softening, the explicit freezing protocol coupled to the same moduli, the family threshold for departures from this protocol, and the compensation experiment at equal fast observables. This is a sufficient microscopic model. Establishing its relevance to a given material requires an independent test of the gate and preparation assumptions.
