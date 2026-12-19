@@ -1,6 +1,8 @@
 # A passive two-dimensional code with asymptotically full bath coverage
 
-Use the local-bath quantifier literally. The Hamiltonian is translation invariant; the bath has narrow collars in which both anyon types can hop but cannot be born in pairs. The fraction of edges lacking ordinary pair coupling tends to **zero**. All nonzero rates are independent of size. The construction is not stable to filling in the missing bath channels.
+**Partial result.** Consider the unperturbed toric code with unit hopping everywhere and ordinary pair rates in the bulk. In collars of width O(L^(3/4)) multiply both pair rates by λ_L. Even strictly positive λ_L = L^(−13/4) permits a storage time of order L^(3/2)/log L with vanishing infidelity. The static band stability statement is separate.
+
+First take zero pair rates on the collars.  The Hamiltonian is translation invariant; the bath has narrow collars in which both anyon types can hop but cannot be born in pairs. The fraction of edges lacking ordinary pair coupling tends to **zero**. All nonzero rates are independent of size. The argument below extends to vanishing positive collar rates. It gives no robustness to an arbitrary fixed filling rate.
 
 ## Hamiltonian and thermalization
 
@@ -25,3 +27,25 @@ The two requirements are separate. The thermal statement concerns the specified 
 ## Check
 
 The script checks the collar arithmetic and exponential margin.
+
+## Positive collar rates and their budget
+
+Write $b=e^{-2\beta}$. On every edge outside the internal square restore the two missing transitions with rates $\lambda_L b$ and $\lambda_L$. This respects detailed balance with the same Gibbs state. The number of exceptional edges on both graphs is
+$$ M=4[L^2-(L-4w)(L-4w-1)]\le 36Lw .$$
+Use a Poisson proposal of rate $\lambda_L$ there, accepting annihilation on 11, birth with probability $b$ on 00 and doing nothing otherwise. Coupling to the original process until the first such proposal yields
+$$
+ 1-F_e(t)\le 32L^{-14}t+1-e^{-M\lambda_Lt}
+ \le 32L^{-14}t+36Lw\lambda_L t,
+ \qquad t\le w^2/(128\log L).
+$$
+The first term uses the maximal escape estimate through the end of the window with the birth count up to $t$. Unobserved state-dependent waiting factors are scalar on each syndrome block and do not reveal the logical input. Thus the comparison is valid for the recovered entanglement fidelity. More generally one can replace $M\lambda_L$ by a sum of exceptional proposal rates. For $w=\lceil L^{3/4}\rceil$ and $\lambda_L=L^{-13/4}$ the second term is $O(1/\log L)$. All rates are now positive at each size. This bound is sufficient only, with no threshold claim for larger rates.
+
+## Extensive thermal activity
+
+Removing every pair source would leave an initially empty defect gas empty forever, with no primitive dynamics. Here even the zero-collar-rate version has order $L^2$ ordinary sources. More strongly, for every $t_L\to\infty$ its defect fraction converges in probability to $p=(1+e^\beta)^{-1}$ for each species. The following short proof includes the positive-rate case.
+
+Let $D(t)$ be the syndrome law's relative entropy to the unconstrained Bernoulli product law at density $p$ on one graph. It starts at $O_\beta(L^2)$ and decreases by the sum of reversible edge productions. Tile the ordinary square by disjoint fixed $k$ by $k$ blocks. The chain rule, conditioning each block on all other sites, bounds $D(t)$ above by the sum of these expected conditional divergences and $O_\beta(Lw+kL)$ for uncovered sites. Each block's conditioned parity is fixed. The product measure assigns it probability at least $p$, costing at most $-\log p$ per block. Within the parity sector the internal chain is finite and irreducible by swaps and one pair source. Its divergence is bounded by a finite constant times internal entropy production. Indeed for a relative density $f$, entropy is bounded by variance, variance by the Dirichlet form divided by the gap, and the form by $\max f$ times the production using the slope of $\log$. The maximum is bounded by the reciprocal smallest sector probability. Internal productions average to the corresponding global terms. This gives
+$$ D(t)\le (-\log p)L^2/k^2+O_\beta(Lw+kL)+C_{k,\beta}[-D'(t)]. $$
+Average over $[0,t_L]$, use monotonicity, divide by $L^2$ and take $L\to\infty$ before $k\to\infty$. Thus $D(t_L)=o(L^2)$. A fixed density deviation has product probability at most $2\exp(-cL^2)$, so its actual probability vanishes by binary relative entropy. In particular this holds at diverging times inside the storage window. This density argument is shared with [the companion analysis](https://github.com/OpenRSI-Foundation/physics-commons/issues/3145).
+
+[Landon-Cardinal et al.](https://arxiv.org/pdf/1501.04112) discuss suppressing thermal faults by modifying excitation energetics or motion, including coupling to gapless bosons and the stability problems of tuned models. Here the energy of a separated pair stays two, hopping is unchanged and it is the local spectral weight for changing particle number that is tuned. This is a kinetic restriction with a shrinking tolerance. Criterion (iii) of their introduction also requires thermal protection to survive generic local static perturbations. Spectral band stability alone provides no such control over the perturbed jump operators. That part remains unresolved.
