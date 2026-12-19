@@ -22,3 +22,17 @@ for r in (F(2),F(3),F(7,3)):
     if dot(N,N)!=0 or dot(N,X)!=-1 or dot(N,K)!=-r or dot(N,Y)!=-r: raise ArithmeticError
     if dot(N,Y)/dot(N,K)!=1 or dot(N,X)/dot(N,K)!=1/r: raise ArithmeticError
 print("expanding slicings verified")
+
+prod=F(1)
+for j in range(1,201):
+    if prod!=F(1,j):raise ArithmeticError
+    prod*=F(j,j+1)
+# Two dependent Markov types. Average next transfer by row.
+P=[[F(3,4),F(1,4)],[F(1,2),F(1,2)]]
+U=[F(1,4),F(3,2)]
+w=[F(1),F(0)]
+b=max(sum(a*u for a,u in zip(row,U)) for row in P)
+for j in range(50):
+    if sum(w)>b**j or b>=1:raise ArithmeticError
+    w=[U[t]*sum(w[q]*P[q][t] for q in range(2)) for t in range(2)]
+print("conditional mean upper bound",b,"50-step expected product %.8g"%float(sum(w)))
