@@ -1,0 +1,31 @@
+=== Calibration Suite: Quantum Capacity of Higher-Dimensional Depolarizing Channels (d >= 3) ===
+[1] Direct Weyl-Heisenberg Kraus CPTP & complementary-channel coherent information check:
+    Tested (d, r, p) across d in {3, 4, 5}: max CPTP trace error = 4.441e-16, max |I_c(direct) - I_c(formula)| = 1.776e-15
+[2] Ganesan (Oct 2026, doi:10.5281/zenodo.23492159) rank-2 subspace advantage (strictly d >= 3):
+    d = 3 hashing zero: p_h(3) = 0.2870866652,  rank-2 zero: p_2(3) = 0.29106723603359972 (35-digit Decimal verified in [0.29106723603359969, 0.29106723603359988], gain = +0.0039805709)
+    At p = 0.2910672: I_c(sigma_2) = 9.240904e-08 bits > 0 vs I_c(I_3/3) = -0.0160351 bits < 0
+    Verified p_2(d) > p_h(d) for ALL 3 <= d <= 64 (min gain = 3.980571e-03); at d = 2, p_2(2) - p_h(2) = 0.0e+00.
+[3] Benchmark lower/upper bounds (hashing, rank-2, KFG22 flagged extension, no-cloning):
+    d= 3, p=0.10 (lam=0.90): hash=0.885546, rank2=0.570198 | KFG22=0.949551, NC=1.162306 | gap=0.064005
+    d= 3, p=0.20 (lam=0.80): hash=0.376438, rank2=0.249682 | KFG22=0.578172, NC=0.739649 | gap=0.201734
+    d= 3, p=0.28 (lam=0.72): hash=0.028784, rank2=0.028606 | KFG22=0.374214, NC=0.401524 | gap=0.345430
+    d= 4, p=0.15 (lam=0.85): hash=0.864720, rank2=0.454990 | KFG22=1.005099, NC=1.250000 | gap=0.140379
+    d= 4, p=0.25 (lam=0.75): hash=0.298762, rank2=0.171577 | KFG22=0.616792, NC=0.750000 | gap=0.318029
+    d= 4, p=0.30 (lam=0.70): hash=0.044039, rank2=0.042414 | KFG22=0.466343, NC=0.500000 | gap=0.422305
+    d= 5, p=0.20 (lam=0.80): hash=0.735979, rank2=0.348893 | KFG22=0.969157, NC=1.207403 | gap=0.233178
+    d=10, p=0.25 (lam=0.75): hash=0.873871, rank2=0.322187 | KFG22=1.222701, NC=1.494868 | gap=0.348831
+[4] EMC23 large-d scaling at fixed replacement noise p = 0.20 (1 - 2p = 0.60, h_2(0.20) = 0.721928):
+    d=     3: Q_hash/log2(d)=0.237506, Q_nc/log2(d)=0.466667, norm_gap=0.229161, ABSOLUTE gap (qubits) = 0.363211 (-> h_2(p)=0.721928)
+    d=    10: Q_hash/log2(d)=0.388752, Q_nc/log2(d)=0.560000, norm_gap=0.171248, ABSOLUTE gap (qubits) = 0.568874 (-> h_2(p)=0.721928)
+    d=   100: Q_hash/log2(d)=0.491389, Q_nc/log2(d)=0.596000, norm_gap=0.104611, ABSOLUTE gap (qubits) = 0.695018 (-> h_2(p)=0.721928)
+    d=  1000: Q_hash/log2(d)=0.527560, Q_nc/log2(d)=0.599600, norm_gap=0.072040, ABSOLUTE gap (qubits) = 0.717937 (-> h_2(p)=0.721928)
+    d=100000: Q_hash/log2(d)=0.556536, Q_nc/log2(d)=0.599996, norm_gap=0.043460, ABSOLUTE gap (qubits) = 0.721862 (-> h_2(p)=0.721928)
+[5] Unified December 2026 threshold & exact-capacity summary (p = 1 - lambda):
+    d = 3: exact Q = hashing for p in [0, 0.057964657] (Correia 2026 / Mao-Fang 2026);
+           positivity frontier: p_h=0.2870867 < p_2=0.2910672 < BBL26(14-qutrit)~0.2914077 < Pirinen(2026)=0.31500 < p_ad=0.37500
+    d = 4: exact Q = hashing for p in [0, 0.055194343] (Correia 2026 / Mao-Fang 2026);
+           positivity frontier: p_h=0.3089806 < p_2=0.3170689 < p_ad=0.40000
+    d = 10: p_h=0.362645, p_2=0.387582, Pirinen 1/2-3/d=0.200000 < p_ad=0.454545 (remaining window 0.066964)
+    d =100: p_h=0.425985, p_2=0.476513, Pirinen 1/2-3/d=0.470000 < p_ad=0.495050 (remaining window 0.018536)
+[6] Negative controls: claiming Q = 0 at (d=3, p=0.2910672) contradicts I_c(sigma_2) = +9.24e-8 > 0 (REJECTED).
+ALL CHECKS PASSED in 0.0307 s.

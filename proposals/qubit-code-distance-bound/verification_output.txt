@@ -1,0 +1,24 @@
+=== Calibration Suite: Asymptotic Relative Distance of Qubit Quantum Codes ===
+[1] Asymptotic relative-distance hierarchy (zero-rate limit R -> 0, dim Q_j >= 2):
+    CSS Gilbert-Varshamov (2 H_2(d) = 1):             0.1100278644
+    Quantum stabilizer GV (H_2(d) + d log2(3) = 1):   0.1892896249  [best known achievable]
+    Rains 2003 shadow bound (3 - sqrt(3)) / 4:        0.3169872981  [TARGET UPPER BOUND]
+    Rains 1999 shadow bound (1 / 3):                  0.3333333333
+    Rains 2003 non-shadow q=2 bound (3 / 8):          0.3750000000
+    Nondegenerate quantum Hamming (2 * delta_GV):     0.3785792498
+    Quantum Singleton bound (1 / 2):                  0.5000000000
+    Open gap [delta_GV, (3-sqrt(3))/4]:               width = 0.1276976732
+[2] Exact rational verification of Shor-Laflamme, shadow S >= 0, and Rains (2003) Lemma 5.4 invariants:
+    [[5,1,3]]_2 perfect     : n= 5, K=2, d=3, d/n = 0.600000, S_min = 0, T(C)=C & T(D)=-D & nu(C-D)=3 VERIFIED
+    [[7,1,3]]_2 Steane      : n= 7, K=2, d=3, d/n = 0.428571, S_min = 0, T(C)=C & T(D)=-D & nu(C-D)=3 VERIFIED
+    [[11,1,5]]_2 dodecacode : n=11, K=2, d=5, d/n = 0.454545, S_min = 0, T(C)=C & T(D)=-D & nu(C-D)=5 VERIFIED
+    [[23,1,7]]_2 Golay CSS  : n=23, K=2, d=7 (even stab min_wt=8), d/n = 0.304348
+[3] Finite-n quantum Gilbert-Varshamov distance convergence (K = 2, rate R = 1/n -> 0):
+    n =   100: d_GV =   20 (d/n = 0.200000), Theta(n)-boosted d =   22 (d/n = 0.220000, diff = 0.020000)
+    n =   500: d_GV =   96 (d/n = 0.192000), Theta(n)-boosted d =   99 (d/n = 0.198000, diff = 0.006000)
+    n =  2000: d_GV =  380 (d/n = 0.190000), Theta(n)-boosted d =  383 (d/n = 0.191500, diff = 0.001500)
+    n = 10000: d_GV = 1895 (d/n = 0.189500), Theta(n)-boosted d = 1899 (d/n = 0.189900, diff = 0.000400)
+[4] Exact Rains (2003) Theorem 5.5 generating-function root check (q = 2 -> d/n <= 3/8):
+    At m = 50 (n = 101): [t^j](C-D) multiplier turns strictly positive at j = 40, j/(2m+1) = 0.396040 (asymptotic limit 3/8 = 0.375000).
+[5] Negative control: ((10, 2, 6))_2 has log2(K)=1 > n-2(d-1)=0 (violates quantum Singleton -> REJECTED).
+ALL CHECKS PASSED in 0.1041 s.

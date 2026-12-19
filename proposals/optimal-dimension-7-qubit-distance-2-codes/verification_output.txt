@@ -1,0 +1,31 @@
+=== Calibration Suite: Seven-Qubit Distance-Two Quantum Codes ((7, K, 2))_2 ===
+[1a] Pure ((5, 6, 2))_2 CWS code on C_5:
+     codewords = [0, 3, 12, 22, 27, 29]
+     max_gram_err = 0.0e+00, max_kl_err = 0.0e+00, pure = True
+     weight-2 distance witness = Z0Z1 (violation = 1.000000)
+[1b] Rains Lemma 5 lifted pure ((7, 24, 2))_2 code in (C^2)^7 (dim 128):
+     rank K = 24, max_gram_err = 0.0e+00, max_kl_err = 0.0e+00, pure = True
+     weight-2 distance witness = Z0Z1 (violation = 1.000000) -> exact distance d = 2
+[2] Stabilizer ceiling at n = 7, d = 2:
+    Explicit [[7, 4, 2]]_2 code (K = 16): max_kl_err = 0.0e+00, pure = False (max |c_E| = 1.0)
+    Parity obstruction for [[7, 5, 2]]_2: detecting X_q, Y_q, Z_q on all 7 qubits with 2 generators
+    forces local anticommutation on all 7 qubits (odd), impossible -> K_stab^(2)(7, 2) = 16.
+[3] Exact fractions.Fraction Rains Theorem 2 shadow-LP dual certificates:
+    n =  5 (m = 2): K <= 6 (int <= 6), excl K = 7 (a0=16, a1=80/7)
+    n =  7 (m = 3): K <= 80/3 (int <= 26), excl K = 27 (a0=8, a1=520/27)
+    n =  9 (m = 4): K <= 112 (int <= 112), excl K = 113 (a0=32, a1=3104/113)
+    n = 11 (m = 5): K <= 2304/5 (int <= 460), excl K = 461 (a0=8, a1=16392/461)
+[4] Exact pure shadow-LP feasibility at n = 7 for K in {24, 25, 26} (and infeasibility at K = 27):
+    K = 24: shadow-LP valid = True, A_6 = 1344, A_7 = 1152, S_0 = 6
+    K = 25: shadow-LP valid = True, A_6 = 1225, A_7 = 1350, S_0 = 125/32
+    K = 26: shadow-LP valid = True, A_6 = 1092, A_7 = 1560, S_0 = 13/8
+    K = 27: shadow-LP valid = False, A_6 = 945, A_7 = 1782, S_0 = -27/32
+[5] Nested subcode sanity check: 23-dim subcode of ((7, 24, 2))_2 has max_kl_err = 0.0e+00
+[6] Xiang (Dec 2026) two-copy shadow polynomials at n = 7 (m = 3):
+    K = 24 (x = 3/2): Q_3(x) = 15/2 (7.5000 > 0), P_3(x) = 849/4 (212.2500 > 0)
+    K = 25 (x = 25/16): Q_3(x) = 239/64 (3.7344 > 0), P_3(x) = 125627/1024 (122.6826 > 0)
+    K = 26 (x = 13/8): Q_3(x) = 1/16 (0.0625 > 0), P_3(x) = 3341/128 (26.1016 > 0)
+    (Confirms 2-copy polynomial Q_3(26/16) = +1/16 > 0 cannot rule out K = 26; 3-copy SDP is needed.)
+[7] Negative control (appending orthogonal X_0|v_0> to form K = 25 subspace):
+    max_gram_err = 0.0e+00 (orthonormal), max_kl_err = 64.0 (REJECTED as expected)
+ALL CHECKS PASSED in 0.9616 s.
