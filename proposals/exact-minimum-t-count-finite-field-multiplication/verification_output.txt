@@ -1,0 +1,9 @@
+[OK] GF(2^1) mult (n= 3, triples= 1): r= 7 T gates >= 6m+1= 7, rank=3 [proved optimum, tight with 6m+1]
+[OK] GF(2^2) mult (n= 6, triples= 5): r=17 T gates >= 6m+1=13, rank=6 [proved optimum (Z3, AlphaTensor-Quantum)]
+[OK] GF(2^3) mult (n= 9, triples=12): r=29 T gates >= 6m+1=19, rank=9 [best reproduced (open <= 29)]
+[OK] GF(2^4) mult (n=12, triples=22): r=39 T gates >= 6m+1=25, rank=12 [proved optimum (Lean 4 M4Opt)]
+[OK] Modulus invariance verified at m=4: x^4+x+1 -> y^4+y^3+1 preserves exact 39-T witness
+[OK] Algebraic descent F_4 -> F_16 verified: 3 * 17 = 51 T gates (reduces to 51 T gates after duplicate-pair cancellation)
+[OK] Negative controls passed (truncated m=3 and bit-flipped m=4 witnesses rejected)
+Elapsed: 0.0027s
+ALL CHECKS PASSED

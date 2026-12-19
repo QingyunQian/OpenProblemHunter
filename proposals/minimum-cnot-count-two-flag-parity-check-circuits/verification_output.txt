@@ -1,0 +1,13 @@
+[OK] t=1 optimum w=6: 8 CX, 2 ancillas, 1 flag
+[OK] Chamberland-Beverland 2-flag w= 4:  6 CX (2w-2), 2 ancillas, 1 flags, unflagged_1=60, unflagged_2=1925
+[OK] Chamberland-Beverland 2-flag w= 6: 10 CX (2w-2), 3 ancillas, 2 flags, unflagged_1=80, unflagged_2=3540
+[OK] Chamberland-Beverland 2-flag w= 8: 14 CX (2w-2), 4 ancillas, 3 flags, unflagged_1=100, unflagged_2=5459
+[OK] Chamberland-Beverland 2-flag w=12: 22 CX (2w-2), 5 ancillas, 5 flags, unflagged_1=140, unflagged_2=10529
+[OK] Chamberland-Beverland 2-flag w=16: 30 CX (2w-2), 5 ancillas, 7 flags, unflagged_1=180, unflagged_2=17199
+[OK] Interval-family optimum w=12: 20 CX, 4 ancillas, 4 flags
+[OK] Interval-family optimum w=16: 26 CX, 4 ancillas, 5 flags
+[OK] w=12 data-coupled record: 18 CX, 4 ancillas, 3 flags, unflagged_1=128, unflagged_2=9048
+[OK] w=16 data-coupled record: 24 CX, 4 ancillas, 4 flags, unflagged_1=162, unflagged_2=14320
+[OK] Negative controls passed (unflagged w=4 rejected at t=1; gap>=3 single-collector circuits rejected at t=2)
+Elapsed: 0.0604s
+ALL CHECKS PASSED

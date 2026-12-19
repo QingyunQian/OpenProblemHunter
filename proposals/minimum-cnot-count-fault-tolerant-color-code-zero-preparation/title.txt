@@ -1,0 +1,1 @@
+[New problem] What is the minimum CNOT count for two-fault-tolerant preparation of logical zero in the [[17, 1, 5]] and [[19, 1, 5]] color codes?
