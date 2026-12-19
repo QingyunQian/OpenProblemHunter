@@ -1,0 +1,5 @@
+[Check 1] Round 2-sphere S^2 (K=+1) Hormander saturation: l=1000 peak=12.618816, peak/lambda^(1/2)=0.39894231 -> (2*pi)^(-1/2)=0.39894228 (PASS)
+[Check 2] Flat torus T^2 (K=0) negative control: N=32045 direct r_2=64; N=157163452745 (lambda=396438.46) has r_2=1024, ||psi_N||_inf=5.092958 (effective exponent log||psi||/log(lambda)=0.1263) (PASS)
+[Check 3] Hyperbolic plane H^2 (K=-1) radial eigenfunction: ODE residual at (lambda=12.0, r=1.1) = 1.97e-09; dispersive crest |phi_lambda(r)|*sqrt(lambda*sinh r) at lambda=100 = 0.797559 (asymptotic sqrt(2/pi)=0.797885) (PASS)
+[Check 4] Asymptotic benchmark hierarchy at lambda=1e12: Hormander lambda^(1/2)=1.000e+06 > Berard lambda^(1/2)/sqrt(log lambda)=1.902e+05 > Iwaniec-Sarnak (arithmetic) lambda^(5/12)=1.000e+05 > random-wave sqrt(log lambda)=5.257 (PASS)
+ALL CHECKS PASSED

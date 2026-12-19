@@ -1,0 +1,1 @@
+[New problem] What is the exact maximum violation of the entanglement-assisted quantum Singleton bound beyond linear stabilizer codes and in multi-qudit high-defect regimes?

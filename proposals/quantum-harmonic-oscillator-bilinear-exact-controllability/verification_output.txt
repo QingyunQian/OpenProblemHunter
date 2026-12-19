@@ -1,0 +1,5 @@
+[Check 1] Dipolar obstruction (Mirrahimi-Rouchon 2004): CCR max err=5.19e-14, |alpha(T)|=0.809475, coherent fidelity=0.999999999990, |<1|psi(T)>|^2=0.340280 <= 1/e=0.367879 (PASS)
+[Check 2] Exact step-potential Hermite coupling identity <phi_k, 1_[a,inf) phi_0> = phi_0(a)*phi_{k-1}(a)/sqrt(2k) at a=0.37: max |num - exact| over k=1..12 = 9.71e-17; parity negative control a=0 max even |<phi_2m, 1_[0,inf) phi_0>| = 5.98e-17 (PASS)
+[Check 3] Nyquist minimal-time threshold (2M-1=23 conjugate transitions): HO at T=pi: lmin=3.141593 (cond=1.000000); T=1.2*pi: lmin=3.1416; T=0.75*pi < pi: lmin=5.95e-07 (cond=5.28e+06); Square-well contrast at T=0.25: lmin=0.1944 (cond=1.720) (PASS)
+[Check 4] Step-potential Lie-algebra generation on N=6 Hermite modes (a=0.37): dim Lie(iH, i*1_[a,inf)) = 36 == 36 = dim u(6), non-tridiagonal coupling norm = 0.358872 (PASS)
+ALL CHECKS PASSED

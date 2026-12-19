@@ -1,0 +1,1 @@
+[New problem] What is the exact p-logarithmic Sobolev constant (0 < p < 1) and reverse-hypercontractivity threshold of the bosonic quantum Ornstein–Uhlenbeck semigroup?

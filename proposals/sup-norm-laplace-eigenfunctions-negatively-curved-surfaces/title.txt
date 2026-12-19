@@ -1,0 +1,1 @@
+[New problem] Do Laplace eigenfunctions on compact negatively curved surfaces satisfy a power-saving sup-norm bound or the Iwaniec–Sarnak conjecture?
