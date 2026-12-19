@@ -1,0 +1,34 @@
+3 lines: extra Hz required for zero force in (lo,hi] 81.248046875 81.25
+4 lines: extra Hz required for zero force in (lo,hi] 81.248046875 81.25
+5 lines: extra Hz required for zero force in (lo,hi] 81.248046875 81.25
+6 lines: extra Hz required for zero force in (lo,hi] 140.1328125 140.134765625
+k,extra_Hz,D_percent,m_eV, intervals: 1 0 0 1 []
+k,extra_Hz,D_percent,m_eV, intervals: 1 0 0 100 []
+k,extra_Hz,D_percent,m_eV, intervals: 1 0 0 10000 []
+k,extra_Hz,D_percent,m_eV, intervals: 1 0 0 1000000 []
+k,extra_Hz,D_percent,m_eV, intervals: 1 0 0 100000000 []
+k,extra_Hz,D_percent,m_eV, intervals: 3 0 0 1 [(-7.341987338558162e-12, -5.287077726029723e-12)]
+k,extra_Hz,D_percent,m_eV, intervals: 3 0 0 100 [(-7.319330194637242e-12, -5.270942878876561e-12)]
+k,extra_Hz,D_percent,m_eV, intervals: 3 0 0 10000 [(-4.881989526151521e-11, -3.533482376487156e-11)]
+k,extra_Hz,D_percent,m_eV, intervals: 3 0 0 1000000 [(1.2072628391229657e-09, 1.6698408337916854e-09)]
+k,extra_Hz,D_percent,m_eV, intervals: 3 0 0 100000000 [(2.135428905613206e-06, 2.9518480782808088e-06)]
+k,extra_Hz,D_percent,m_eV, intervals: 3 0 20 1 [(-2.38144844656889e-11, -2.333075372319521e-12), (1.986570273772316e-11, 4.813706891516158e-11)]
+k,extra_Hz,D_percent,m_eV, intervals: 3 0 20 100 [(-2.3819328852662275e-11, -2.3349228414801495e-12), (2.047463373251294e-11, 4.8254404430921566e-11)]
+k,extra_Hz,D_percent,m_eV, intervals: 3 0 20 10000 [(-1.0529300818241663e-10, -2.299571855622364e-11)]
+k,extra_Hz,D_percent,m_eV, intervals: 3 0 20 1000000 [(-inf, -4.077850965061428e-10), (2.433734201188e-10, inf)]
+k,extra_Hz,D_percent,m_eV, intervals: 3 0 20 100000000 [(-inf, -6.423467730139681e-07), (4.0106337884574577e-07, inf)]
+k,extra_Hz,D_percent,m_eV, intervals: 3 100 20 1 [(-3.64198080470334e-11, 5.215388591735458e-11)]
+k,extra_Hz,D_percent,m_eV, intervals: 3 100 20 100 [(-3.6409849326715104e-11, 5.228238728347078e-11)]
+k,extra_Hz,D_percent,m_eV, intervals: 3 100 20 10000 [(-1.987186072341087e-10, 1.7623423547922484e-11)]
+k,extra_Hz,D_percent,m_eV, intervals: 3 100 20 1000000 [(-inf, inf)]
+k,extra_Hz,D_percent,m_eV, intervals: 3 100 20 100000000 [(-inf, inf)]
+five exact determinant cross-checks passed
+S7 1 eV percent, infimum extra Hz for any coupling (bracket) 0 106.62109375 106.625
+S7 percent, extra Hz, intervals 0 0 []
+S7 percent, extra Hz, intervals 0 100 []
+S7 percent, extra Hz, intervals 0 141 [(-2.7445398522745124e-11, 3.921414899976887e-13)]
+S7 1 eV percent, infimum extra Hz for any coupling (bracket) 20 0.0 0.0
+S7 percent, extra Hz, intervals 20 0 [(-inf, -6.491046773058311e-12), (1.627884840303376e-11, 8.903241719565847e-11), (3.394454425057845e-10, inf)]
+S7 percent, extra Hz, intervals 20 100 [(-inf, -1.5421270170133134e-12), (4.1209609840756916e-12, 1.0086336278685542e-10), (1.059544638562989e-10, inf)]
+S7 percent, extra Hz, intervals 20 141 [(-inf, inf)]
+S7 breakdown for unbounded tails, percent bracket 19.3463134765625 19.346923828125

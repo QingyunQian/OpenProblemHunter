@@ -1,0 +1,4 @@
+allowed site/divergence labels 1487
+beta, nonzero triality probability, equal-time deficit, static-source real part 0.1 0.499968619 0.749952929 0.25005136
+beta, nonzero triality probability, equal-time deficit, static-source real part 1 0.456585047 0.68487757 0.31615849
+beta, nonzero triality probability, equal-time deficit, static-source real part 3 0.233477071 0.350215606 0.666209624

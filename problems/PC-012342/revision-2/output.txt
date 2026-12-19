@@ -1,0 +1,14 @@
+L beta MI doubled_entropy Gaussian_cap residual_rank 2 0.3 0.024602 0.0738919 0.1152897 2
+L beta MI doubled_entropy Gaussian_cap residual_rank 2 2 0.381209 0.6260798 0.8604092 2
+L beta MI doubled_entropy Gaussian_cap residual_rank 2 12 0.7146246 0.8152807 1.0588546 2
+L beta MI doubled_entropy Gaussian_cap residual_rank 3 0.3 0.0246023 0.0738928 0.1152913 2
+L beta MI doubled_entropy Gaussian_cap residual_rank 3 2 0.3839467 0.6301408 0.866401 2
+L beta MI doubled_entropy Gaussian_cap residual_rank 3 12 0.712665 0.855426 1.0958671 2
+L beta MI doubled_entropy Gaussian_cap residual_rank 4 0.3 0.0246023 0.0738928 0.1152913 2
+L beta MI doubled_entropy Gaussian_cap residual_rank 4 2 0.3837469 0.6298286 0.8658131 2
+L beta MI doubled_entropy Gaussian_cap residual_rank 4 12 0.7060444 0.8461568 1.0942335 2
+XX half_length beta MI cross_lower 16 1089 1.6936373 0.9940998
+XX half_length beta MI cross_lower 32 4225 1.9428725 1.1656226
+XX half_length beta MI cross_lower 64 16641 2.1833077 1.3253551
+XX half_length beta MI cross_lower 128 66049 2.4191211 1.4772691
+XX half_length beta MI cross_lower 256 263169 2.6525698 1.6243468
