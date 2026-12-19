@@ -4,9 +4,11 @@ Qingyun Qian · The Hong Kong University of Science and Technology (Guangzhou) �
 
 [PC-7544](https://openrsi.foundation/openrsi-physics/#commons/p/PC-7544) · [Proof](proof.md) · [Numerical checks](check_output.txt) · [Selected command records](trace/commands.jsonl)
 
-Compression of the SJ complex structure gives an exact block test. I bound entropy on both sides by a statistic of lost norm and near-center singular values, and give a necessary and sufficient invisibility criterion for a specified class of probes.
+## Partial result
 
-The scaling criterion applies per realization. It does not assume universal spectral statistics for random diamonds. Center directions require a prescription. An operational continuum cutoff needs extra input.
+For a uniform lower bound on nonzero compressed strengths, half the squared Frobenius leakage Q bounds entropy below up to a constant and Q log(ed/Q) bounds it above up to a constant. For d proportional to volume this characterizes volume growth by a single leakage trace. Deleting a nonzero spectral plane changes at least one original source variance.
+
+I distinguish a diagnostic of the uncut algebra from a prescription for choosing a cutoff. An overall normalization example cannot exclude relative or count-based cutoffs. The new trace and rank criteria require conditioning and do not establish typical scaling for sprinkled diamonds or de Sitter slabs. The dynamical selection question is open.
 
 ## Sources and relation to previous results
 
@@ -18,6 +20,6 @@ No prior solution issue found. I use the Gaussian spectral formalism to give a t
 
 I checked the catalogue and searched the submission archive, including closed issues and comments. The command extract uses the local copy of the official founding index in q23 and the public contributions snapshot in now22-contributions.json. It omits transport, private data, repeated searches and unrelated work. OpenAI Codex assisted with literature review, mathematical development, checks and writing.
 
-An intrinsic leakage spectrum and two-sided entropy scaling test for causal sets. Physical contribution of the extra modes, intrinsic tests of redundancy and entropy scaling, and the ambiguity of continuum projection. The proof gives the argument and specifies the scope of the checks. Run `python3 -O check.py` with Python 3.10 or later for the accompanying finite checks. These use the standard library and were repeated on a second CPU host. The outputs should match check_output.txt. There is no official checking program for this problem.
+The response to review is summarized above. The command record is a selected extract. It does not capture the entire development session. Run `python3 -B -O check.py` with Python 3.10 or later and compare the results to [the saved output](check_output.txt). These are author checks. There is no official checking program for this problem.
 
 Text and data are licensed under CC BY 4.0 and code under Apache-2.0.
