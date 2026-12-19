@@ -1,0 +1,51 @@
+=== QIQCOP op_0d94cb670442ccdc: Hadamard Magic State Regularized Robustness Suite ===
+[1/6] Hadamard State H, Clifford Equivalence to T|+>, and Face State |F> Contrast
+  Bloch(H) = (0.707107, 0.000000, 0.707107), ||U_H|h> - |h>|| = 1.24e-16
+  Clifford equivalence ||C H C^dag - T|+><+|T^dag||_F = 9.61e-17 (exact R(H^n) = R(T_gate^n))
+  Single-qubit benchmarks: R(H) = sqrt(2) = 1.414214, D(H) = (1+sqrt(2))/2 = 1.207107
+  Octahedron-face state |F> contrast: R(F) = sqrt(3) = 1.732051, D(F) = (1+sqrt(3))/2 = 1.366025
+
+[2/6] Exhaustive Stabilizer Enumeration (n = 1, 2, 3) & Exact Q(sqrt(2)) Primal-Dual Certificates
+  |S_n| formula verified against HG19 Table 1 for n = 1..9 (|S_9| = 42,866,709,330,931,200)
+  n=1: |S_1|=   6 (D(sigma)=1 err=0.0e+00), exact primal=dual=(0 + 1*sqrt(2)) = 1.4142135624, R^(1/1)=1.41421356, max|y.v|=1.000000000000
+  n=2: |S_2|=  60 (D(sigma)=1 err=0.0e+00), exact primal=dual=(1/3 + 1*sqrt(2)) = 1.7475468957, R^(1/2)=1.32194814, max|y.v|=1.000000000000
+  n=3: |S_3|=1080 (D(sigma)=1 err=0.0e+00), exact primal=dual=(1/3 + 4/3*sqrt(2)) = 2.2189514165, R^(1/3)=1.30431533, max|y.v|=1.000000000000
+  Full 4x4 H^2 reconstruction (10 pure stabilizers): ||sum c_j sigma_j - H^2||_F = 1.21e-16, ||c||_1 = 1.7475468957
+
+[3/6] Howard-Campbell Lower Bounds & Stabilizer Extent Comparison
+  Stabilizer fidelity F_stab(H) = cos^2(pi/8) = 0.8535533906; extent xi(H) = 4 - 2*sqrt(2) = 1.1715728753
+  Howard-Campbell multiplicative Pauli-norm bound D(H) = (1+sqrt(2))/2 = 1.2071067812
+  n= 1: HC tighter LB =     1.414214, (LB)^(1/ 1) = 1.41421356 (D(H)^n =     1.207107)
+  n= 2: HC tighter LB =     1.609476, (LB)^(1/ 2) = 1.26865114 (D(H)^n =     1.457107)
+  n= 3: HC tighter LB =     1.867295, (LB)^(1/ 3) = 1.23141473 (D(H)^n =     1.758883)
+  n= 4: HC tighter LB =     2.198038, (LB)^(1/ 4) = 1.21761160 (D(H)^n =     2.123160)
+  n= 5: HC tighter LB =     2.613297, (LB)^(1/ 5) = 1.21181895 (D(H)^n =     2.562881)
+  n= 9: HC tighter LB =     5.450099, (LB)^(1/ 9) = 1.20732086 (D(H)^n =     5.441407)
+  n=26: HC tighter LB =   133.471315, (LB)^(1/26) = 1.20710678 (D(H)^n =   133.471313)
+
+[4/6] Heinrich-Gross Q_n^H Bell-Product Subpolytope Upper Bounds (n = 1..10, 20, 24)
+  n= 1: |W_n^H|= 2, r_n^H=  1.414214, (r_n^H)^(1/ 1)=1.41421356, rel_err=1.11e-16
+  n= 2: |W_n^H|= 4, r_n^H=  1.747547, (r_n^H)^(1/ 2)=1.32194814, rel_err=2.22e-16
+  n= 3: |W_n^H|= 6, r_n^H=  2.218951, (r_n^H)^(1/ 3)=1.30431533, rel_err=2.22e-16
+  n= 4: |W_n^H|= 9, r_n^H=  2.862742, (r_n^H)^(1/ 4)=1.30075511, rel_err=2.22e-16
+  n= 5: |W_n^H|=12, r_n^H=  3.689298, (r_n^H)^(1/ 5)=1.29834092, rel_err=6.66e-16
+  n= 6: |W_n^H|=16, r_n^H=  4.740719, (r_n^H)^(1/ 6)=1.29610652, rel_err=4.44e-16
+  n= 7: |W_n^H|=20, r_n^H=  6.076493, (r_n^H)^(1/ 7)=1.29404812, rel_err=1.69e-16
+  n= 8: |W_n^H|=25, r_n^H=  7.789424, (r_n^H)^(1/ 8)=1.29252267, rel_err=7.77e-16
+  n= 9: |W_n^H|=30, r_n^H=  9.975091, (r_n^H)^(1/ 9)=1.29119181, rel_err=1.11e-15
+  n=10: |W_n^H|=36, r_n^H= 12.763351, (r_n^H)^(1/10)=1.29002009, rel_err=2.44e-15
+  Exact Q(sqrt(2)) n= 4: R(H^4) = (3/5 + 8/5*sqrt(2)) = 2.8627416998, R^(1/4) = 1.30075511
+  Exact Q(sqrt(2)) n=20: r_20^H = 154.7251975435, (r_20^H)^(1/20) = 1.28670223 (zero-residual certificate)
+  Exact Q(sqrt(2)) n=24: r_24^H = 419.2536758690, (r_24^H)^(1/24) = 1.28608558 (zero-residual certificate)
+  Rigorous asymptotic bracket: (1+sqrt(2))/2 = 1.20710678 <= lim R(H^n)^(1/n) <= 1.28608558 (HG19 fit ~1.283 +/- 0.002)
+
+[5/6] Positive and Negative Controls
+  [PASS PosCtrl] Stabilizer state |0>: R(|0><0|) = 1.0000000000 (exact 1)
+  [PASS NegCtrl] Over-scaled dual witness y=(0, 2): max|y.v| = 1.414214 > 1 (correctly rejected)
+  [PASS NegCtrl] Face state |F> has R(F) = 1.732051 != R(H) = 1.414214 (distinct magic orbit)
+
+[6/6] In-Memory Candidate Checker (--check-json logic) Tests
+  Positive JSON check (primal n=2): valid=True, l1=1.74754690, ub=1.32194814
+  Negative JSON check (dual n=2): valid=False, max_abs_on_S_2=1.914214 > 1
+
+ALL CHECKS PASSED in 0.7455 s

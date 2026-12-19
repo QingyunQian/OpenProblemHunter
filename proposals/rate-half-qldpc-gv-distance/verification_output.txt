@@ -1,0 +1,31 @@
+=== QIQCOP op_787284adc73c8f63: Rate-1/2 Quantum LDPC GV Distance Calibration Suite ===
+[1/5] Exact Rate-1/2 Quantum GV Threshold delta_* & Coding Benchmarks
+  Exact rate-1/2 quantum GV root delta_* = 0.074389600469 (residual = 5.55e-16, f'(delta_*) = 5.222195)
+  Rate-1/2 CSS GV benchmark delta_CSS    = 0.041692690274 (strictly < delta_* by 0.032697)
+  Rate-1/2 classical binary GV delta_cl  = 0.110027864438
+  Rate-1/2 non-deg quantum Hamming UB    = 0.148779200938 (= 2 * delta_*)
+  Rate-1/2 quantum Singleton UB          = 0.250000000000 (= (1 - R)/2)
+
+[2/5] Finite-Blocklength Non-Degenerate Stabilizer GV Convergence
+  n=  20, k= 10 (R=0.500): exact stabilizer GV distance d_GV >=   2, d_GV/n = 0.100000 (gap to delta_* = -0.025610)
+  n=  50, k= 25 (R=0.500): exact stabilizer GV distance d_GV >=   5, d_GV/n = 0.100000 (gap to delta_* = -0.025610)
+  n= 100, k= 50 (R=0.500): exact stabilizer GV distance d_GV >=   8, d_GV/n = 0.080000 (gap to delta_* = -0.005610)
+  n= 200, k=100 (R=0.500): exact stabilizer GV distance d_GV >=  16, d_GV/n = 0.080000 (gap to delta_* = -0.005610)
+  n= 500, k=250 (R=0.500): exact stabilizer GV distance d_GV >=  38, d_GV/n = 0.076000 (gap to delta_* = -0.001610)
+  n=1000, k=500 (R=0.500): exact stabilizer GV distance d_GV >=  76, d_GV/n = 0.076000 (gap to delta_* = -0.001610)
+
+[3/5] Kasai (arXiv:2603.24588v3) Balanced Regular Triples & Hidden-Variable Compression
+  Certified T_GV count: 56 triples (32 even j_Z, 24 odd j_Z) -- exact match to Sec. 6
+  Rate-1/2 triples in T_GV: [(4, 12, 16), (5, 15, 20), (6, 18, 24), (7, 21, 28)]; all yield CSS GV threshold 0.041693 < delta_* = 0.074390
+  Hidden-variable compression demo (n=16): extended max row weight = 2, CSS orthogonality H_Z H_X^T = 0 verified, yet compressed physical weights blow up to w(H_Z) = 15 (B^{-1} max weight = 16), w(H_X) = 7
+
+[4/5] Exact Symplectic Stabilizer Benchmarks ([[5,1,3]], [[7,1,3]], [[4,2,2]])
+  [[5,1,3]] code:  comm=True, k=1, d=3, w=4, R=0.200, d/n=0.600
+  [[7,1,3]] code:  comm=True, k=1, d=3, w_row=4, w_col=6, w=6, R=0.143, d/n=0.429
+  [[4,2,2]] code:  comm=True, k=2, d=2, w=4, R=0.500, d/n=0.500 (> delta_* at finite n=4)
+
+[5/5] In-Memory Candidate Checker (--check-json logic) Tests
+  Positive JSON check ([[4,2,2]]): commuting=True, w=4, R=0.500, d/n=0.500
+  Negative JSON check (anticommuting X0, Z0): commuting=False
+
+ALL CHECKS PASSED in 0.0012 s

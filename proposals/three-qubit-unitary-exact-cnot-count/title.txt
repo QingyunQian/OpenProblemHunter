@@ -1,0 +1,1 @@
+[New problem] What is the exact worst-case CNOT count for synthesizing an arbitrary three-qubit unitary?

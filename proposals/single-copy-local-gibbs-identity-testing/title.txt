@@ -1,0 +1,1 @@
+[New problem] What is the minimax copy complexity of single-copy identity testing for k-local Gibbs states?

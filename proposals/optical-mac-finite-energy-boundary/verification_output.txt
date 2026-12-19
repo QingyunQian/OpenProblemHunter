@@ -1,0 +1,38 @@
+=== QIQCOP op_f6b3fc288ec9e053: Two-User Optical MAC Finite-Energy Boundary Suite ===
+[1/6] Beam-Splitter Unitary, Canonical Commutation Relations & Fock-Space Check
+  CCR & orthogonal symplectic matrix M_eta verified; |alpha>x|beta> -> |gamma>x|delta> max amp err = 5.594e-17
+  Mean photon conservation on N_cut=12: <n_C>+<n_D> = 0.86000000 vs |alpha|^2+|beta|^2 = 0.86000000
+
+[2/6] Yen-Shapiro (2005) Fig. 2 & Fig. 5 Benchmark (eta = 1/2, N_A = 10, N_B = 8)
+  Homodyne inner (bits):  R_A <= 2.196159, R_B <= 2.043731, R_A+R_B <= 2.604727
+  Heterodyne inner (bits):R_A <= 2.584963, R_B <= 2.321928, R_A+R_B <= 3.321928
+  Coherent joint (bits):  R_A <= 3.900135, R_B <= 3.609640, R_A+R_B <= 4.689956 (3.250830 nats)
+  Outer bound (bits):     R_A <= 4.834467, R_B <= 4.529325, R_A+R_B <= 4.689956
+  Effective single-user ceiling min(g(N_i), g_sum): R_A <= 4.689956, R_B <= 4.529325
+  YS05 Eq. (66) matched squeezing (n_sq = 49/32 = 1.531250):
+    R_A <= 4.088619 (+0.188485 vs coh), R_B <= 3.837126 (+0.227485 vs coh), R_A+R_B <= 4.689956 (exact sum cap!)
+
+[3/6] General Single-Mode Gaussian Optimization & Finite-Energy Corner Gap
+  (eta=0.50, N_A=10.0, N_B= 8.0): coh_A=3.900135 < Gauss_A=4.421177 < ceil_A=4.689956 (gap=0.268779 bits); coh_B=3.609640 < Gauss_B=4.129050 < ceil_B=4.529325 (gap=0.400275 bits)
+  (eta=0.50, N_A= 1.0, N_B= 1.0): coh_A=1.377444 < Gauss_A=1.626104 < ceil_A=2.000000 (gap=0.373896 bits); coh_B=1.377444 < Gauss_B=1.626104 < ceil_B=2.000000 (gap=0.373896 bits)
+  (eta=0.25, N_A= 2.0, N_B= 2.0): coh_A=1.377444 < Gauss_A=2.047538 < ceil_A=2.754888 (gap=0.707350 bits); coh_B=2.427376 < Gauss_B=2.573351 < ceil_B=2.754888 (gap=0.181536 bits)
+
+[4/6] Asymmetric Single-User Threshold (YS05 Thm. 1 Eq. 79), High-Energy Limit & AB22 Thermal Case
+  Asymmetric threshold (eta=0.5, N_B=1): N_thresh = 3.828427; at N_A=5 > N_thresh:
+    Alice hits exact sum-rate ceiling R_A = 3.245112 = g(3) (3.245112), while Bob Gauss_B = 1.627698 < g(1) = 2.000000
+  Mutual exclusivity verified: N_thresh(eta, N_B) > N_B, so both users cannot exceed thresholds simultaneously
+  YS05 Eqs. (81)-(84) high-photon squeezed-homodyne ratio R_1 / g(N_A): N_A=100 -> 0.94486, N_A=10000 -> 0.96994, N_A=1000000 -> 0.97929, N_A=100000000 -> 0.98420
+  AB22 Fig. 3 thermal-noise check (eta1=0.25, eta2=0.9, N_A=1, N_B=1000, N_T=1):
+    Coherent R_A = 0.581477 bits -> Squeezed (r_A=0, r_B=3) R_A = 0.719896 bits (+0.138419)
+
+[5/6] Positive and Negative Controls
+  [PASS PosCtrl] Single-user limit N_B=0 (eta=0.4, N_A=7): Gauss_A = 3.159603 = g(eta N_A) = 3.159603
+  [PASS PosCtrl] g(0)=0, g(1)=2.000000 (exact 2 bits), strict concavity verified
+  [PASS NegCtrl] Over-budget squeezing sinh^2(2) > N_A=1 cleanly rejected
+
+[6/6] In-Memory Candidate Checker (--check-json logic) Tests
+  Coherent JSON check (3.5, 1.0): status=achievable_coherent_state
+  Open-gap JSON check (4.55, 0.0): status=open_gap_beyond_single_mode_gaussian_envelope
+  Negative JSON check (3.0, 2.0, sum=5.0 > g(9)=4.69): status=infeasible_violates_outer_bound
+
+ALL CHECKS PASSED in 0.8505 s

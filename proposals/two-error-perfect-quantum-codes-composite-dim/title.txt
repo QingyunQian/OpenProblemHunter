@@ -1,0 +1,1 @@
+[New problem] Does a nontrivial pure perfect two-error-correcting quantum code exist over a composite non-prime-power local dimension?

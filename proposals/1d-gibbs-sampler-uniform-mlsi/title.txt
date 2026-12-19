@@ -1,0 +1,1 @@
+[New problem] Do one-dimensional Chen–Kastoryano–Gilyén Gibbs samplers satisfy a uniform modified log-Sobolev inequality at every finite temperature?

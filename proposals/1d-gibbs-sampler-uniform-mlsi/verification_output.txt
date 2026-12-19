@@ -1,0 +1,31 @@
+=== QIQCOP op_92fc12b81d55a704: 1D CKG Gibbs Sampler Uniform MLSI Calibration Suite ===
+[1/5] Exact CKG Gaussian Kernel Identity, Stationarity & KMS vs. GNS Symmetry
+  CKG Eq. (69) kernel identity max |alpha(nu1,nu2)e^{beta(nu1+nu2)/2} - alpha(-nu2,-nu1)| = 1.110e-16
+  n=1 tilted Ising (||H_b||=0.2915, beta=1.0): ||L_*(rho)||_F=2.49e-16, ||L(I)||_F=2.29e-16, KMS_err=3.14e-16, GNS_asym=0.0000
+  n=2 tilted Ising (||H_b||=0.8195, beta=1.0): ||L_*(rho)||_F=4.66e-16, ||L(I)||_F=6.62e-16, KMS_err=9.18e-16, GNS_asym=1.7414
+
+[2/5] Exact H = 0 Depolarizing Benchmark (Uniform-in-n Spectral Gap & MLSI)
+  H=0, n=1: lambda_KMS = lambda_GNS = 2.202781 (exact 2*sqrt(2)*e^(-1/4) = 2.202781); min_sample hat_alpha = 2.203739 >= 1.101391
+  H=0, n=2: lambda_KMS = lambda_GNS = 2.202781 (exact 2*sqrt(2)*e^(-1/4) = 2.202781); min_sample hat_alpha = 3.018970 >= 1.101391
+
+[3/5] Noncommuting 1D Chains (n=1,2,3): Gaps, Differential MLSI & Time Decay
+  n=1, beta=0.5: lKMS=2.17942, lBKM=2.17942, lGNS=2.17942, C(E)=2.338, GG_LB=0.46599 <= min_hat_a=2.17941
+  n=2, beta=0.5: lKMS=1.73818, lBKM=1.73817, lGNS=1.73657, C(E)=6.270, GG_LB=0.13848 <= min_hat_a=1.73817
+  n=1, beta=1.0: lKMS=2.10988, lBKM=2.10988, lGNS=2.10988, C(E)=2.792, GG_LB=0.37790 <= min_hat_a=2.09969
+  n=2, beta=1.0: lKMS=1.33927, lBKM=1.33915, lGNS=1.32865, C(E)=10.553, GG_LB=0.06295 <= min_hat_a=1.33915
+  n=1, beta=2.0: lKMS=1.84205, lBKM=1.84205, lGNS=1.84205, C(E)=4.210, GG_LB=0.21878 <= min_hat_a=1.75884
+  n=2, beta=2.0: lKMS=0.97163, lBKM=0.97098, lGNS=0.93133, C(E)=34.836, GG_LB=0.01337 <= min_hat_a=0.97096
+  Time-evolution check (n=2, beta=1.0, D0=1.888046): t=0.25: D=0.516516 (alpha_eff=2.5924), t=0.50: D=0.154462 (alpha_eff=2.5033), t=1.00: D=0.013199 (alpha_eff=2.4816)
+  n=3 tilted Ising (beta=1.0, ||H_b||=0.7006): ||L_*(rho)||_F=2.85e-16, C(E)=42.0364 > 2^3=8, min_5 hat_alpha=3.783438
+
+[4/5] Pimsner-Popa Order Constant C(E) = lambda_min(rho_beta)^{-1} >= d^n Scaling
+  1D Ising chain (||H_b||=1, beta=0.5): n=2: C(E)=7.437e+00 (d^n=4), n=5: C(E)=3.823e+02 (d^n=32), n=10: C(E)=2.717e+05 (d^n=1024), n=20: C(E)=1.373e+11 (d^n=1048576)
+  1D Ising chain (||H_b||=1, beta=1.0): n=2: C(E)=1.678e+01 (d^n=4), n=5: C(E)=9.906e+03 (d^n=32), n=10: C(E)=4.116e+08 (d^n=1024), n=20: C(E)=7.105e+17 (d^n=1048576)
+  1D Ising chain (||H_b||=1, beta=2.0): n=2: C(E)=1.112e+02 (d^n=4), n=5: C(E)=1.911e+07 (d^n=32), n=10: C(E)=1.015e+16 (d^n=1024), n=20: C(E)=2.865e+33 (d^n=1048576)
+  Exact formula cross-check at n=4, beta=1.0: C(E)_num = 1180.780824 vs exact = 1180.780824
+
+[5/5] In-Memory Candidate Checker (--check-json logic) Tests
+  Positive JSON check (n=2, claimed_alpha=0.05): hat_alpha=2.799762, satisfies=True
+  Negative JSON check (n=2, claimed_alpha=5.00): hat_alpha=2.799762 < 5.0, satisfies=False
+
+ALL CHECKS PASSED in 0.4425 s
