@@ -1,0 +1,1 @@
+[New problem] Are all Arnold-stable steady 2D Euler flows on compact domains with boundary free of L^2 conjugate points?

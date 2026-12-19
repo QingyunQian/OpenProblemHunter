@@ -1,0 +1,1 @@
+[New problem] Can a partial Boolean function have constant approximate degree yet unbounded quantum query complexity?

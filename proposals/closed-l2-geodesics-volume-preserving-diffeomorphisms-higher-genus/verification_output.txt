@@ -1,0 +1,14 @@
+[Check 1] Low-genus closed L^2 geodesics vs. differential-rotation shear obstruction
+  Solid-body rotation on D^2: steady Euler exact, closes at T = 2*pi/Omega = 3.695991
+  Differential rotation Omega(r)=1+r^2: steady Euler exact, shear prevents closure for all T > 0
+[Check 2] Bochner-Killing & Hurwitz obstruction on hyperbolic surfaces (g >= 2)
+  g=2: chi= -2, Area(K=-1)=12.566371, |Isom(M_g)| <= 84 (zero Killing fields)
+  g=3: chi= -4, Area(K=-1)=25.132741, |Isom(M_g)| <= 168 (zero Killing fields)
+  g=5: chi= -8, Area(K=-1)=50.265482, |Isom(M_g)| <= 336 (zero Killing fields)
+[Check 3] Discrete Hodge-Kelvin uniqueness on a 2-holed planar domain (chi=-1, b_1=2)
+  2-holed planar mesh: V=48, E=82, F=33, chi=-1, dim H^1 = 2 (exact)
+  d1*d0 max entry = 0.0e+00, Kelvin-Hodge velocity reconstruction err = 1.11e-15
+[Check 4] Finite-dimensional SO(3) Euler-Arnold periodic geodesic contrast
+  SO(3) Euler-Arnold trajectory: period=9.168746, |dE|=1.37e-13, |d|M|^2|=2.92e-13
+Completed in 0.053s
+ALL CHECKS PASSED

@@ -1,0 +1,1 @@
+[New problem] Does the area-preserving diffeomorphism group of a higher-genus surface admit a nontrivial closed L^2 geodesic?

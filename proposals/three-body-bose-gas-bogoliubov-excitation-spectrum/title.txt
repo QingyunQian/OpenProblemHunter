@@ -1,0 +1,1 @@
+[New problem] Does the 3D Gross–Pitaevskii Bose gas with three-body interactions obey the universal Bogoliubov excitation spectrum?
