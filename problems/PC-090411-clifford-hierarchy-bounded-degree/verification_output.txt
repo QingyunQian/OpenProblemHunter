@@ -1,0 +1,27 @@
+[CHECK 1] Exact unitary oracle vs symplectic block algebra & V_0 commuting test (Lemma 1)
+  PASS: 100 random full-Pauli sequences verified (30 with a_0=0, 70 with a_0=1) + 4-factor V_0 commutation exact.
+[CHECK 2] Symbolic Minimum-Length Lemma & Alternating-Q_1 Lemma (r = 2..6)
+  r=2: min_len(K_r - I)=2, |W_r|=5, |K_r - I|=5, Alternating-Q_1 PASS
+  r=3: min_len(K_r - I)=3, |W_r|=10, |K_r - I|=11, Alternating-Q_1 PASS
+  r=4: min_len(K_r - I)=5, |W_r|=17, |K_r - I|=19, Alternating-Q_1 PASS
+  r=5: min_len(K_r - I)=9, |W_r|=26, |K_r - I|=29, Alternating-Q_1 PASS
+  r=6: min_len(K_r - I)=17, |W_r|=37, |K_r - I|=41, Alternating-Q_1 PASS
+  PASS: Minimum-Length Lemma and Alternating-Q_1 Lemma symbolically exact for r = 2..6.
+[CHECK 3] Homogeneous clause ABP & full d = 3 SAT/UNSAT reduction (Theorem 1)
+  PASS: Clause ABP exact across all 10 clause patterns x 16 inputs.
+  [1-var 2-clause UNSAT] n=408, r=9: deg(pi)=deg(pi^-1)=3, pi o pi^-1=id, UNSAT ell_n <= 11 PASS (all 2 P_2 assignments + a_0=0)!
+  [2-var 4-clause UNSAT] n=809, r=10: deg(pi)=deg(pi^-1)=3, pi o pi^-1=id, UNSAT ell_n <= 12 PASS (all 4 P_2 assignments + a_0=0)!
+  [2-var 3-clause SAT] n=737, r=10: deg(pi)=deg(pi^-1)=3, pi o pi^-1=id, SAT exact ell_n = 13 PASS!
+  [3-var 5-clause SAT] n=1394, r=11: deg(pi)=deg(pi^-1)=3, pi o pi^-1=id, SAT exact ell_n = 14 PASS!
+  [3-var 8-clause UNSAT] n=1610, r=11: deg(pi)=deg(pi^-1)=3, pi o pi^-1=id, UNSAT ell_n <= 13 PASS (all 8 P_2 assignments + a_0=0)!
+[CHECK 4] Sylow-Triangularization & O(n^{d+3}) Greedy Flag-Extraction (Theorem 2)
+  PASS: Greedy Flag-Extraction verified on all 8 benchmarks (incl. HRT26 U_3 & U_3^-1) and 2/4 affine classes of S_8.
+[CHECK 5] Exact d = 2 algebraic level formula & O(n^7) C_4(n) test (Theorem 3)
+  PASS: Theorem 3 & O(n^7) C_4(n) match exact unitary oracle on all n=3,4 cases (incl. singular L) and Xu-Wang n=3..7.
+[CHECK 6] Controlled-affine O(n^4 log n) algorithm & GF family breakdown (Theorem 4)
+  PASS: Controlled-affine O(n^4 log n) matches Xu-Wang ell_n = ceil(log2(n-1)) + 2 for n = 3..33.
+  PASS: Noncommuting UT(5,2) (ell_7=5), GL(4,2) (outside), and nonzero-A0/q(c) n=4 (ell_4=4 == exact oracle) verified!
+  PASS: GF family (L=3,4,8) verified; at L=4 (n=13), all single-basis B_i N_p B_i N_q = 0 yet cross-term != 0 and ell_13 = 5.
+
+Verification completed cleanly in 9.54s.
+ALL CHECKS PASSED
