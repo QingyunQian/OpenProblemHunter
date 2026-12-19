@@ -26,3 +26,29 @@ for x in D:
         err=max(err,abs(lhs-rhs))
 if err>1e-12:raise ArithmeticError
 print("modular windows passed; full WU=UW' max error",err)
+
+from fractions import Fraction as Fr
+for L,n in ((3,3),(3,5),(4,3),(4,9),(5,3)):
+    r=[1]+[0]*(L-1);s=[0]*L
+    def key():
+        return min(tuple(x%n for x in r+s),tuple(-x%n for x in r+s))
+    first=key()
+    orbit=set()
+    # Exact lifts modulo 2N retain the sign of the symmetric phase.
+    while key() not in orbit:
+        orbit.add(key())
+        s=[x%(2*n) for x in add(s,add(r,r))]
+        r=[x%(2*n) for x in add(r,B(s))]
+    R=len(orbit)
+    if key()!=first or dot(r,s)%(2*n)!=0:raise ArithmeticError
+    counts={}
+    for m in range(1,3*R+3):
+        counts[key()]=counts.get(key(),0)+1
+        if m in (1,R-1,R,R+1,2*R,3*R+2):
+            j=m%R
+            lhs=Fr(sum(x*x for x in counts.values()),2*m*m)
+            rhs=Fr(1,2*R)+Fr(j*(R-j),2*R*m*m)
+            if lhs!=rhs:raise ArithmeticError
+        s=[x%(2*n) for x in add(s,add(r,r))]
+        r=[x%(2*n) for x in add(r,B(s))]
+    print("L,N,first signed return, maximal eigenbasis variance",L,n,R,Fr(1,2*R))
