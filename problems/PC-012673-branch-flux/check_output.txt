@@ -5,3 +5,7 @@
 10 expected H^-2 norm squared 0.196316159
 100 expected H^-2 norm squared 0.198533637
 1000 expected H^-2 norm squared 0.198558136
+moving mode and tilted flux 2 1.0
+moving mode and tilted flux 3 1.0
+moving mode and tilted flux 9 1.0
+moving mode and tilted flux 37 1.0

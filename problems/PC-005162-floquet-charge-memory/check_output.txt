@@ -1,2 +1,5 @@
 sideband population 0.172756047 rate 1.813249882
 hidden mode recursion 0.0007979227
+Ising configurations, kinetic decay coefficient 16 0.504288942642
+Ising configurations, kinetic decay coefficient 32 0.504288942642
+Ising configurations, kinetic decay coefficient 256 0.504288942642
