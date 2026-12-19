@@ -1,0 +1,1 @@
+[New problem] Can HSW pretty-good decoders be implemented uniformly in polynomial cost?

@@ -1,0 +1,44 @@
+=== Uniformly Efficient HSW Pretty-Good Decoding: Calibration Suite ===
+
+[1] Single-letter Holevo information vs. single-copy accessible information
+  Pure binary cq (theta=pi/6 , overlap=0.8660): chi=0.354579 bits, I_acc=0.188722 bits, collective gap=0.165857 bits
+  Pure binary cq (theta=pi/4 , overlap=0.7071): chi=0.600876 bits, I_acc=0.399124 bits, collective gap=0.201752 bits
+  Pure binary cq (theta=pi/3 , overlap=0.5000): chi=0.811278 bits, I_acc=0.645421 bits, collective gap=0.165857 bits
+  Pure binary cq (theta=2pi/5, overlap=0.3090): chi=0.929977 bits, I_acc=0.834139 bits, collective gap=0.095838 bits
+  Depolarizing (p=0.20) on {|0>,|+>}: chi=0.285947 bits, S(rho_bar)=0.754943, Helstrom p_err=0.217157, I_acc(Helstrom)=0.245057 bits
+  PASS: strict collective-decoding advantage calibrated across pure and mixed ensembles.
+
+[2] Exact finite-blocklength HSW typical-projector square-root POVM & Hayashi-Nagaoka check
+  n=2, M=2 (R=0.500), dim=4, rank(Pi_bar)=3, rank(G_n)=2/4, lam_min^+(G_n)=0.750000, lam_max=1.125000, kappa=1.3333
+    avg_err(HSW-PGM)=0.071971 (p_succ=0.928029), HN_bound(c=1)=0.382813, raw_PGM_err=0.015877, POVM_comp_err=0.00e+00, HN_min_eig=1.33e-01
+  n=3, M=4 (R=0.667), dim=8, rank(Pi_bar)=4, rank(G_n)=4/8, lam_min^+(G_n)=0.562500, lam_max=1.687500, kappa=1.7778
+    avg_err(HSW-PGM)=0.212771 (p_succ=0.787229), HN_bound(c=1)=1.525391, raw_PGM_err=0.039134, POVM_comp_err=0.00e+00, HN_min_eig=4.32e-01
+  n=4, M=6 (R=0.646), dim=16, rank(Pi_bar)=11, rank(G_n)=6/16, lam_min^+(G_n)=0.562500, lam_max=2.089005, kappa=1.7778
+    avg_err(HSW-PGM)=0.104077 (p_succ=0.895923), HN_bound(c=1)=1.277374, raw_PGM_err=0.053268, POVM_comp_err=4.42e-16, HN_min_eig=2.55e-01
+  PASS: exact HSW square-root POVM, completeness, rank deficiency, and Hayashi-Nagaoka verified.
+
+[3] Asymptotic complexity barrier: Gilyen et al. (PRL 128, 220502, Thm. 1) vs. succinct target
+  Ensemble: binary pure-state (theta=pi/3), chi=S(rho_bar)=0.811278 bits, R=0.50, delta=0.05
+  n= 10: M_n=2^ 5.0 (3.200e+01), dim(Pi_bar)~3.915e+02, sqrt(d_E)=5.657e+00, succinct_len= 24.97, sqrt(d_E)/len=2.266e-01
+  n= 20: M_n=2^10.0 (1.024e+03), dim(Pi_bar)~1.533e+05, sqrt(d_E)=3.200e+01, succinct_len= 39.97, sqrt(d_E)/len=8.007e-01
+  n= 40: M_n=2^20.0 (1.049e+06), dim(Pi_bar)~2.349e+10, sqrt(d_E)=1.024e+03, succinct_len= 69.97, sqrt(d_E)/len=1.464e+01
+  n= 80: M_n=2^40.0 (1.100e+12), dim(Pi_bar)~5.516e+20, sqrt(d_E)=1.049e+06, succinct_len=129.97, sqrt(d_E)/len=8.068e+03
+  n=100: M_n=2^50.0 (1.126e+15), dim(Pi_bar)~8.454e+25, sqrt(d_E)=3.355e+07, succinct_len=159.97, sqrt(d_E)/len=2.098e+05
+  PASS: exponential gap between generic Petz/PGM sqrt(M_n) scaling and poly(n, log M_n, log(1/eps)) calibrated.
+
+[4] Threshold-regularized pseudoinverse approximation error Delta_n(tau) (n=4, M=6 instance)
+  Nonzero eigenvalues of G_4: [0.5625, 0.653183, 0.703125, 0.84375, 0.84375, 2.089005]
+  tau=  1e-12: kept_eigs=6/6, Delta_n=0.000000, avg_err=0.104077 (ideal=0.104077), avg_fail=0.050781
+  tau=    0.5: kept_eigs=6/6, Delta_n=0.000000, avg_err=0.104077 (ideal=0.104077), avg_fail=0.050781
+  tau=    0.6: kept_eigs=5/6, Delta_n=0.213555, avg_err=0.317633 (ideal=0.104077), avg_fail=0.144531
+  tau=   0.75: kept_eigs=3/6, Delta_n=0.559034, avg_err=0.663111 (ideal=0.104077), avg_fail=0.370583
+  tau=    0.9: kept_eigs=1/6, Delta_n=0.837384, avg_err=0.941461 (ideal=0.104077), avg_fail=0.651833
+  tau=    2.5: kept_eigs=0/6, Delta_n=0.949219, avg_err=1.000000 (ideal=0.104077), avg_fail=1.000000
+  PASS: exact support-aware recovery at tau->0 and threshold-induced TVD breakdown verified.
+
+[5] Candidate verifier self-tests (positive and negative controls)
+  Positive control (exact HSW-PGM): PASS (Delta_n=0.000000e+00 (eps=1.000000e-06), ideal_err=0.104077, cand_err=0.104077)
+  Negative control 1 (trivial fail POVM): REJECTED as expected (Delta_n=9.492188e-01 (eps=5.000000e-02), ideal_err=0.104077, cand_err=1.000000)
+  Negative control 2 (incomplete POVM): REJECTED as expected (POVM does not sum to identity (err=2.00e+00).)
+
+ALL 5 CALIBRATION CHECKS PASSED in 0.2115 s.

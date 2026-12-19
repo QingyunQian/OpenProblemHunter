@@ -1,0 +1,1 @@
+[New problem] Does simultaneous message identification capacity equal classical capacity?
