@@ -29,3 +29,19 @@ For a double well choose $A=Z$, $H=\Delta(I-X)/2$ and initial $X=+1$. One ideal 
 ## Check
 
 Directly sum the one-pulse two-level transition probabilities, including endpoint shifts, and compare the energy ledger and overlap estimate.
+
+## A smoother battery with prefix error of order 1/K
+
+For the same support prepare a sine profile
+$$
+ \beta_{J+l-1}=\sqrt{2/(K+1)}\sin(\pi l/(K+1)),\quad 1\le l\le K.
+$$
+Extend by zero to the integer line and denote translation by $S$. The adjacent overlap is $\cos(\pi/(K+1))$ by the Dirichlet path eigenvector equation. Thus $\|(S^d-I)\beta\|\le |d|\pi/(K+1)$ by telescoping. In fact this profile minimizes the unit-shift error among normalized vectors on that support: the real part of the overlap is the Rayleigh quotient for the path adjacency divided by two, whose sine eigenvectors have eigenvalues $\cos(j\pi/(K+1))$.
+
+Let $j_*=\lfloor J/2\rfloor$ and $D=\sum_j P_j\otimes S^{j-j_*}$ for matter-energy projectors $P_j$. The physical lifted circuit at every prefix agrees on the given initial states with $D^\dagger (U_{\rm pref}\otimes I)D$, where $U_{\rm pref}$ includes the ideal matter dynamics and pointer motions. The shifts cancel at intermediate steps and the occupied physical total sectors are complete. The infinite line serves only to compare vectors, with final shifts at most $J$ on the finite ladder. For every unshifted product of the battery with an arbitrary matter–pointer state the norm error under either controlled shift is at most $\lceil J/2\rceil\pi/(K+1)$ by orthogonality. Inserting the unshifted input and output in the factored expression gives the improved bound
+$$
+ \eta_{\rm sine}=2\lceil J/2\rceil\pi/(K+1).
+$$
+This also bounds record TV and joint record–matter trace distance, with the same factor of two for the mean conditional comparison. It holds for the first $M$ steps regardless of prefix length. It does not renew the finite pointer supply.
+
+The lift follows [Åberg's ladder construction](https://arxiv.org/abs/1304.1060). Environmental hidden variables in stochastic wavefunction descriptions are discussed by [Gambetta and Wiseman](https://arxiv.org/abs/quant-ph/0307078), and conditional wavefunctions by [Dürr, Goldstein and Zanghì](https://arxiv.org/abs/quant-ph/0308039). Here these ideas are combined in a finite prepared ring with an explicit prefix estimate and an energy ledger. This is conditional localization of a bounded observable. It does not produce a spatial mass-density noise law, CSL or Diósi–Penrose dynamics.
