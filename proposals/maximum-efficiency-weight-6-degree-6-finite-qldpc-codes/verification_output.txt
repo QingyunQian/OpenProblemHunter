@@ -1,0 +1,35 @@
+=== Bravyi et al. (Nature 2024) Weight-6, Degree-6 Bivariate Bicycle Codes ===
+  [[72,12,6]]             : n= 72, k=12, d= 6, w_check=6, deg_q=6, kd^2/n =      6 (6.0000) | explicit X-logical witness wt=6 verified
+  [[108,8,10]]            : n=108, k= 8, d=10, w_check=6, deg_q=6, kd^2/n = 200/27 (7.4074)
+  [[144,12,12]] gross     : n=144, k=12, d=12, w_check=6, deg_q=6, kd^2/n =     12 (12.0000) | explicit X-logical witness wt=12 verified
+  [[288,12,18]] two-gross : n=288, k=12, d=18, w_check=6, deg_q=6, kd^2/n =   27/2 (13.5000)
+
+=== 2D Toric Code Baseline (BPT Local Scaling kd^2/n = 1) ===
+  Toric L= 4: [[ 32, 2,  4]], w_check=4, deg_q=4, kd^2/n = 1
+  Toric L= 6: [[ 72, 2,  6]], w_check=4, deg_q=4, kd^2/n = 1
+  Toric L=12: [[288, 2, 12]], w_check=4, deg_q=4, kd^2/n = 1
+
+=== Unstructured Quantum Upper Bounds vs Weight-6, Degree-6 Frontier ===
+  N <= 144:
+    Published baseline :      12 ( 12.000) — [[144,12,12]] gross (two-block max, Lee 2026)
+    Best exact CSS(6,6):    64/5 ( 12.800) — [[120,24,8]] maxdeg=5 (QArena exact)
+    Nondeg Q-Hamming UB: 380.278 (at [[144,40,37]])
+    Q-Singleton UB     : 800.333 (at [[144,48,49]])
+    Unstructured/LDPC gap: 62.5x (Singleton), 29.7x (Hamming)
+  N <= 288:
+    Published baseline :   128/9 ( 14.222) — [[288,16,16]] (two-block max, Lee 2026)
+    Best exact CSS(6,6):    50/3 ( 16.667) — [[228,38,10]] maxdeg=5 (QArena exact)
+    Nondeg Q-Hamming UB: 1443.271 (at [[288,78,73]])
+    Q-Singleton UB     : 3136.333 (at [[288,96,97]])
+    Unstructured/LDPC gap: 188.2x (Singleton), 86.6x (Hamming)
+  N <= 512:
+    Published baseline :   169/7 ( 24.143) — [[434,62,13]] (qLDPC Challenge exact)
+    Best exact CSS(6,6):      28 ( 28.000) — [[448,64,14]] maxdeg=6 (QArena exact)
+    Nondeg Q-Hamming UB: 4425.049 (at [[512,145,125]])
+    Q-Singleton UB     : 9823.148 (at [[512,172,171]])
+    Unstructured/LDPC gap: 350.8x (Singleton), 158.0x (Hamming)
+
+  Cross-check Liang et al. [[340,16,18]]: kd^2/n = 1296/85 (15.2471)
+
+Elapsed: 0.369 s
+ALL CHECKS PASSED

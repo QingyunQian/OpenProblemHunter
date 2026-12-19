@@ -1,0 +1,1 @@
+[New problem] Exact X-distance of the [[480, 15]] magic tricycle quantum LDPC code

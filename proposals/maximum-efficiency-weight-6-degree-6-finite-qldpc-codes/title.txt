@@ -1,0 +1,1 @@
+[New problem] Maximum finite-length rate-distance efficiency kd²/n of weight-6, degree-6 CSS quantum LDPC codes

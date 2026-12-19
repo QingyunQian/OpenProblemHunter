@@ -1,0 +1,18 @@
+[Code structure] [[480, 15]] magic tricycle over Z_4 x Z_5 x Z_8 (|G|=160)
+  H_X: (160, 480), wt_row=12, wt_col=4, rank=155
+  H_Z: (480, 480), wt_row=8, wt_col=8, rank=310
+  M_Z: (160, 480), wt_row=12, rank=155, M_Z H_Z = 0 mod 2 (single-shot metachecks)
+  CSS H_X H_Z^T = 0 mod 2: True | k = 15 | canonical SHA-256: dabd886263c59f35...
+[Symmetry] Verified full Z_4 x Z_5 x Z_8 (order 160) check-set translation invariance (3 qubit orbits)
+[Parity theorem] 1^480 in rowspace(H_Z): True | 1^480 in rowspace(H_X): True | block-1^160 in rowspace(H_Z): [True, True, True]
+  -> Every X-logical has EVEN support on each 160-qubit block (hence d_X is EVEN); every Z-logical has EVEN weight (hence d_Z is EVEN)
+[Exact low-weight check] All 480 columns of H_Z and H_X are nonzero and pairwise distinct -> combined with parity, d_X >= 4 (even), d_Z >= 4 (even)
+[Logical basis] Verified all 15 linearly independent X-logicals (RREF basis min weight = 80); negative control (HX[0]): rejected (trivial stabilizer (lies in rowspace(H_X)))
+
+=== Benchmark & Literature Calibration ([[480, 15]] Magic Tricycle) ===
+  Menon et al. (PRX 16, 021014, 2026; arXiv:2508.10714, Table I): Monte Carlo UB d_X <= 48, d_Z <= 14
+  QArena lightop (tricycle-480-15, Nov 2026, yicheng):            Verified explicit X-logical UB d_X <= 40
+  Current certified lower bound on d_X:                           None published beyond trivial low-weight exclusions
+
+Elapsed: 0.085 s
+ALL CHECKS PASSED
