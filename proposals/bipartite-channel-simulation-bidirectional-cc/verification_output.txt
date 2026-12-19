@@ -1,0 +1,31 @@
+=== Calibration Suite: Bidirectional Bipartite Channel Simulation (op_6006e574028a48fd) ===
+[Check 1] Canonical bidirectional classical swap channel Upsilon_m (ZZW25 Eqs. (49), (54))
+  m=2: E'_m in NS (ns_ab=0.00e+00, ns_ba=0.00e+00), -H_min(A|B) = D_max^(<->) = S_(<->,0)^(1) = log2(2) = 1.000000 bits (min_eig(m*J_E - J_ups)=0.00e+00)
+  m=3: E'_m in NS (ns_ab=0.00e+00, ns_ba=0.00e+00), -H_min(A|B) = D_max^(<->) = S_(<->,0)^(1) = log2(3) = 1.584963 bits (min_eig(m*J_E - J_ups)=0.00e+00)
+  m=4: E'_m in NS (ns_ab=0.00e+00, ns_ba=0.00e+00), -H_min(A|B) = D_max^(<->) = S_(<->,0)^(1) = log2(4) = 2.000000 bits (min_eig(m*J_E - J_ups)=0.00e+00)
+
+[Check 2] Depolarized two-qubit SWAP channel N_p (ZZW25 Section 7, Eq. (116) at alpha=1)
+  p=0.0: -H_min = D_max^(<->) = log2(4-3p) = 2.000000 bits | Thm10 m_SDP = 4.000000 -> S_(<->,0)^(1) = 2.000000 bits (eq_err=0.00e+00, ns_err=0.00e+00)
+  p=0.2: -H_min = D_max^(<->) = log2(4-3p) = 1.765535 bits | Thm10 m_SDP = 3.400000 -> S_(<->,0)^(1) = 2.000000 bits (eq_err=1.78e-15, ns_err=5.55e-17)
+  p=0.4: -H_min = D_max^(<->) = log2(4-3p) = 1.485427 bits | Thm10 m_SDP = 2.800000 -> S_(<->,0)^(1) = 1.584963 bits (eq_err=2.22e-16, ns_err=0.00e+00)
+  p=0.6: -H_min = D_max^(<->) = log2(4-3p) = 1.137504 bits | Thm10 m_SDP = 2.200000 -> S_(<->,0)^(1) = 1.584963 bits (eq_err=4.44e-16, ns_err=2.78e-17)
+  p=0.8: -H_min = D_max^(<->) = log2(4-3p) = 0.678072 bits | Thm10 m_SDP = 1.600000 -> S_(<->,0)^(1) = 1.000000 bits (eq_err=2.22e-16, ns_err=1.73e-17)
+  p=1.0: -H_min = D_max^(<->) = log2(4-3p) = 0.000000 bits | Thm10 m_SDP = 1.000000 -> S_(<->,0)^(1) = 0.000000 bits (eq_err=0.00e+00, ns_err=0.00e+00)
+  Verified ZZW25 Sec. 7 benchmark at p=0.4: log2(2.8) = 1.485427 < log2(3) = 1.584963 bits
+
+[Check 3] Two-qubit CNOT, directional asymmetry, and Lemma 13 / Lemma 5 checks
+  CNOT: E_cnot in NS (ns_ab=0.00e+00, ns_ba=0.00e+00), -H_min(A|B) = -H_min(B|A) = D_max^(<->) = 1.000000 bit
+  Asymmetric id_(A->B) x D_0.6(B->A): -H_min(A|B) = 2.000000 bits, -H_min(B|A) = 1.137504 bits, D_max^(<->) = 2.000000 bits
+  Two-copy CNOT^{x2}: -H_min(A|B) = 2.000000 = 2 * 1.000000 (Lemma 13 additive); D_max^(<->)(CNOT^{x2}) <= 2.000000 (Lemma 5 subadditive)
+
+[Check 4] Point-to-point reduction (ZZW25 Eqs. (88)-(90); Duan-Winter 2016)
+  Qubit depolarizing D_0.00: exact NS simulation cost = log2(4.00) = 2.000000 bits
+  Qubit depolarizing D_0.25: exact NS simulation cost = log2(3.25) = 1.700440 bits
+  Qubit depolarizing D_0.50: exact NS simulation cost = log2(2.50) = 1.321928 bits
+  Qubit depolarizing D_1.00: exact NS simulation cost = log2(1.00) = 0.000000 bits
+  Qubit erasure E_0.00:      exact NS simulation cost = log2(4.00) = 2.000000 bits
+  Qubit erasure E_0.25:      exact NS simulation cost = log2(3.25) = 1.700440 bits
+  Qubit erasure E_0.50:      exact NS simulation cost = log2(2.50) = 1.321928 bits
+  Qubit erasure E_1.00:      exact NS simulation cost = log2(1.00) = 0.000000 bits
+
+ALL CHECKS PASSED (elapsed: 0.5082 s)

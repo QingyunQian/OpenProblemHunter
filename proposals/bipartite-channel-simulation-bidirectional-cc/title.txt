@@ -1,0 +1,1 @@
+[New problem] What is the asymptotic bidirectional classical cost of simulating a bipartite channel?

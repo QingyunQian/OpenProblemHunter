@@ -1,0 +1,25 @@
+=== Calibration Suite: Regularized Zero-Error PPT Distillable Entanglement (op_75b91a20dd384110) ===
+[Check 1] Exact rational verification of Zhu-Wang Theorem 3.1 (arXiv:2608.12135v1)
+  Exact rational diff1 = (1791/5000)^2 - sigma_1^2 = 3219/160000000 > 0
+  Exact rational diff2 = (1029/5000)^2 - sigma_2^2 = 863/30625000 > 0
+  Exact rational det((R-P)|_H01) = 2133/90400000 > 0; det((R-P)|_H02) = 0 >= 0
+  Exact rational m^2 - (2r^2 + e^2) = 17/390625 > 0; lambda_max(R) = 81/80 > 1 (R !<= I)
+  Exact rational product bound: (391/250)*(6393/10000) = 2499663/2500000 < 1
+
+[Check 2] Full 9x9 & 81x81 numerical verification + Section 4 reduced optima
+  9x9 matrix check: ||PT - T||_max = 2.78e-17, |Tr(T)-1| = 0.00e+00, ||T - T^dag||_F = 0.258679 > 0
+  ||T^Gamma||_1 = 1.5639034408, ||R^Gamma||_inf = 0.6393000000, product = 0.9998034697 < 1
+  Strict separation: log2||T^Gamma||_1 = 0.645151 < log2(391/250) = 0.645241 < -log2(6393/10000) = 0.645435 <= R_min(rho) (gap >= 0.000284 bits)
+  2-copy (81x81) witness tensorization: ||(T^{x2})^Gamma||_1 = 2.4457939723 vs mu^2 = 2.4457939723
+  Section 4 reduced optima: mu_opt = 1.563903435 (ZW26 Eq.(4.9): 1.563903435), m_opt = 0.639249331 (ZW26 Eq.(4.15): 0.639249331)
+
+[Check 3] Exact tight benchmarks where E_{0,PPT}^inf(rho) = R_min(rho)
+  Pure Bell state (1/2, 1/2): W_0(P) = M(P) = 0.500000 -> E_{0,PPT}^inf = R_min = H_min(A) = 1.000000 bits
+  Pure Skewed 2-qubit (0.7, 0.3): W_0(P) = M(P) = 0.700000 -> E_{0,PPT}^inf = R_min = H_min(A) = 0.514573 bits
+  Pure Skewed 2-qutrit (0.5, 0.3, 0.2): W_0(P) = M(P) = 0.500000 -> E_{0,PPT}^inf = R_min = H_min(A) = 1.000000 bits
+  Full-rank two-qubit state (P = I_4): W_0(I_4) = M(I_4) = 1.000000 -> E_{0,PPT}^inf = R_min = 0.000000 bits
+  Antisymmetric C^2 x C^2 (rank 1): W_0 = M = 2/4 = 0.500000 -> E_{0,PPT}^inf = R_min = 1.000000 bits (1-copy=1.000, 2-copy/2=1.000)
+  Antisymmetric C^3 x C^3 (rank 3): W_0 = M = 3/5 = 0.600000 -> E_{0,PPT}^inf = R_min = 0.736966 bits (1-copy=0.000, 2-copy/2=0.500)
+  Antisymmetric C^4 x C^4 (rank 6): W_0 = M = 4/6 = 0.666667 -> E_{0,PPT}^inf = R_min = 0.584963 bits (1-copy=0.000, 2-copy/2=0.500)
+
+ALL CHECKS PASSED (elapsed: 0.0068 s)

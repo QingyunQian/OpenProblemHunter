@@ -1,0 +1,1 @@
+[New problem] Does generalized quantum asymptotic equipartition admit an O(sqrt(n)) remainder?

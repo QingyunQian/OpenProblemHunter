@@ -1,0 +1,33 @@
+=== Calibration Suite: Generalized Quantum AEP Square-Root Remainder (op_eb5ca2d40deb7a38) ===
+[Check 1] Exact i.i.d. second-order expansion (Li 2014; Tomamichel-Hayashi 2013)
+  Binary i.i.d. pair Bern(0.75) || Bern(0.25): D = 0.792481 bits, V = 1.884080 bits^2
+  eps=0.05: sqrt(V)*Phi^-1(eps) = -2.25776 | (D_H-nD)/sqrt(n): n=100:-1.6799, n=1e3:-2.0266, n=1e4:-2.1636 | 3rd-order O(1) rem(n=1e4)=+2.774
+  eps=0.20: sqrt(V)*Phi^-1(eps) = -1.15522 | (D_H-nD)/sqrt(n): n=100:-0.6755, n=1e3:-0.9318, n=1e4:-1.0692 | 3rd-order O(1) rem(n=1e4)=+1.961
+  eps=0.50: sqrt(V)*Phi^-1(eps) = +0.00000 | (D_H-nD)/sqrt(n): n=100:+0.4335, n=1e3:+0.1893, n=1e4:+0.0765 | 3rd-order O(1) rem(n=1e4)=+1.003
+  eps=0.80: sqrt(V)*Phi^-1(eps) = +1.15522 | (D_H-nD)/sqrt(n): n=100:+1.6809, n=1e3:+1.3783, n=1e4:+1.2407 | 3rd-order O(1) rem(n=1e4)=+1.901
+  eps=0.95: sqrt(V)*Phi^-1(eps) = +2.25776 | (D_H-nD)/sqrt(n): n=100:+2.8313, n=1e3:+2.4930, n=1e4:+2.3467 | 3rd-order O(1) rem(n=1e4)=+2.249
+
+[Check 2] Noncommuting qubit i.i.d. exact D_H^eps via Helstrom duality (n = 1..6)
+  ||[rho, sigma]||_F = 0.212132 > 0; D = 0.485591 bits, V = 1.268027 bits^2
+  n=1: n*D=0.48559, D_H^0.1=0.45191 (diff=-0.03368), D_H^0.9=4.52031 (diff=+4.03471)
+  n=2: n*D=0.97118, D_H^0.1=0.97347 (diff=+0.00229), D_H^0.9=5.71868 (diff=+4.74750)
+  n=3: n*D=1.45677, D_H^0.1=1.19166 (diff=-0.26511), D_H^0.9=6.91706 (diff=+5.46029)
+  n=4: n*D=1.94236, D_H^0.1=1.56132 (diff=-0.38104), D_H^0.9=8.11544 (diff=+6.17307)
+  n=5: n*D=2.42795, D_H^0.1=1.97658 (diff=-0.45137), D_H^0.9=9.31381 (diff=+6.88586)
+  n=6: n*D=2.91354, D_H^0.1=2.17545 (diff=-0.73810), D_H^0.9=10.41976 (diff=+7.50622)
+
+[Check 3] Polar tensor-stability Assumption 24 (A.4): positive and negative controls
+  [PASS] Incoherent states (Table 2): polar tensor stability verified (max excess = 0.00e+00)
+  [PASS] Rains set (Table 2): multiplicative dual norm ||(X x Y)^Gamma||_inf <= 1 (max excess = 8.88e-16)
+  [CTRL] Separable states on C^3 x C^3 FAIL (A.4): X = 2 P_asym in (SEP_1)_+^o (sup_prod = 0.997909 <= 1), yet Tr[(X x X)(Phi_3^+ x Phi_3^+)] = 1.333333 = 4/3 > 1
+
+[Check 4] Composite-hypothesis benchmark: A_n = {rho^{xn}} vs B_n = incoherent states
+  Asymmetric coherent qubit rho2 vs B_1 (incoherent): D_M(A_1||B_1) = 0.415761 < D(A_1||B_1) = D^inf = 0.491614 bits (strict gap = 0.075853 <= FFF26 Eq.(71) bound 19.0196)
+  Scale comparison (sqrt(n) vs FFF26 Theorem 25 n^{2/3} log2(n)):
+    n=    10: sqrt(n) =     3.16, n^(2/3)*log2(n) =      15.42, ratio =    4.88x
+    n=   100: sqrt(n) =    10.00, n^(2/3)*log2(n) =     143.14, ratio =   14.31x
+    n=  1000: sqrt(n) =    31.62, n^(2/3)*log2(n) =     996.58, ratio =   31.51x
+    n= 10000: sqrt(n) =   100.00, n^(2/3)*log2(n) =    6167.61, ratio =   61.68x
+    n=100000: sqrt(n) =   316.23, n^(2/3)*log2(n) =   35784.39, ratio =  113.16x
+
+ALL CHECKS PASSED (elapsed: 0.3449 s)

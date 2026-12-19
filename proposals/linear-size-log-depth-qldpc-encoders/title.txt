@@ -1,0 +1,1 @@
+[New problem] Do asymptotically good quantum LDPC codes admit linear-size log-depth encoders?
