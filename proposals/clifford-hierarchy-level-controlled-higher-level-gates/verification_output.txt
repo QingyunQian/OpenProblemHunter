@@ -1,0 +1,56 @@
+==============================================================================
+CALIBRATION SUITE: Clifford-Hierarchy Level of Controlled Higher-Level Gates
+QIQCOP op_e432fc5ff73e63be | Pure Python 3 standard library
+==============================================================================
+
+[Check 1] m = 0 closure and Clifford jump criterion l_{n+1}(CU) = m(U) + 2
+  1-qubit Pauli targets (m=0): C(+-I) in C_1, C(+-iI, X, Y, Z) in C_2\C_1 => L(n,k,0) = 2  [OK]
+  H (n=1)                                   : l_1(U)=2, m(U)=1, l_2(CU)=3 (= m+2)  [OK]
+  S (n=1)                                   : l_1(U)=2, m(U)=1, l_2(CU)=3 (= m+2)  [OK]
+  exp(i*pi/4)*I (n=1)                       : l_1(U)=2, m(U)=1, l_2(CU)=3 (= m+2)  [OK]
+  exp(i*pi/8)*I (n=1)                       : l_1(U)=2, m(U)=2, l_2(CU)=4 (= m+2)  [OK]
+  exp(i*pi/16)*I (n=1, phase-caveat)        : l_1(U)=2, m(U)=3, l_2(CU)=5 (= m+2)  [OK]
+  CX (n=2)                                  : l_2(U)=2, m(U)=1, l_3(CU)=3 (= m+2)  [OK]
+  CZ (n=2)                                  : l_2(U)=2, m(U)=1, l_3(CU)=3 (= m+2)  [OK]
+  S_1 * CX_{0->1} (n=2, saturates Thm 4)    : l_2(U)=2, m(U)=2, l_3(CU)=4 (= m+2)  [OK]
+  U_JB3 = CX_{1->2} CX_{0->1} (n=3, Cor 2)  : l_3(U)=2, m(U)=2, l_4(CU)=4 (= m+2)  [OK]
+  HS (n=1, order 3 mod phase, err=2.48e-16): m(HS)=inf, C(HS) not in C_5(2)  [OK]
+  Symplectic orders: ord(F(S_1 CX_{0->1}))=4, ord(F(U_JB3))=4  [OK]
+
+[Check 2] Universal lower bound & diagonal non-Clifford benchmarks (CGK17 Thm 3)
+  Control-X conjugation identity on T (n=1)     : max_err = 0.000e+00  [OK]
+  Control-X conjugation identity on CCZ (n=3)   : max_err = 0.000e+00  [OK]
+  Control-X conjugation identity on U_JB3 (n=3) : max_err = 0.000e+00  [OK]
+  Z^{1/2} = S (k=2, m=1)        : l_1(U)=2, m=1, l_2(CU)=3 (matrix & CGK17 match)  [OK]
+  Z^{1/4} = T (k=3, m=2)        : l_1(U)=3, m=2, l_2(CU)=4 (matrix & CGK17 match)  [OK]
+  Z^{1/8} (k=4, m=3)            : l_1(U)=4, m=3, l_2(CU)=5 (matrix & CGK17 match)  [OK]
+  CZ (k=2, m=1)                 : l_2(U)=2, m=1, l_3(CU)=3 (matrix & CGK17 match)  [OK]
+  CCZ (k=3, m=1)                : l_3(U)=3, m=1, l_4(CU)=4 (matrix & CGK17 match)  [OK]
+  exp(i*pi/8)*CCZ (k=3, m=2)    : l_3(U)=3, m=2, l_4(CU)=4 (matrix & CGK17 match)  [OK]
+  Hybrid diagonal lower bound L(n, k, m) >= max(m+2, k+1) for n >= k, m >= 1:
+    k=3 (n=3): m=1->l=4, m=2->l=4, m=3->l=5, m=4->l=6  [OK]
+    k=4 (n=4): m=1->l=5, m=2->l=5, m=3->l=5, m=4->l=6  [OK]
+    k=5 (n=5): m=1->l=6, m=2->l=6, m=3->l=6, m=4->l=6  [OK]
+
+[Check 3] He-Robitaille-Tan C_3 permutation family U_r (n = 2^r - 1 qubits)
+  U_3 (n= 7,   6 Toffolis, exhaustive   128 states): ord(U_3)=4, m(U_3)=2, deg(U_3)>=3 (coeff=1), inv top-coeff=0  [OK]
+  U_4 (n=15,  25 Toffolis, exhaustive 32768 states): ord(U_4)=4, m(U_4)=2, deg(U_4)>=4 (coeff=1), inv top-coeff=0  [OK]
+  U_5 (n=31,  90 Toffolis): cycle_len(singletons)=4 => m(U_5)>=2, U_5^4(x)!=x: False, top-monomial coeff(U_5)=1  [OK]
+  U_6 (n=63, 301 Toffolis): cycle_len(singletons)=8 => m(U_6)>=3, U_6^4(x)!=x: True, top-monomial coeff(U_6)=1  [OK]
+
+[Check 4] De Silva-Lautsch 5-qubit counterexample U_dSL (dSL26 Thms 8.1 & 8.2)
+  U_dSL (32x32 unitary, err=2.22e-16): ||U^8 - I||=8.88e-16, U^4 not in P_5 => m(U_dSL)=3  [OK]
+  T = Delta_{X_d}(Delta_{X_c}(U_dSL^dag)) blocks match K_0, K_1 (err <= 0.00e+00); ord(M_R)=6, M_R|_E = [[0,1],[1,1]] (order 3) => U_dSL^dag not in C_inf(5), CU_dSL not in C_inf(6)  [OK]
+  Target Cliffords: ord(F_A)=2, ord(F_B)=8, ord(F_AB)=8 (all powers of 2, consistent with U_dSL^8 = I)  [OK]
+
+[Summary]
+  Settled regimes:
+    - k = 2 (Clifford targets): L(n, 2, m) = m + 2 for all n >= 1, m >= 0 (XW26 Thm 3).
+    - m = 0 (Pauli targets):    L(n, k, 0) = 2 for all n >= 1, k >= 2.
+  Open regime (k >= 3, m >= 1):
+    - Universal lower bound:    l_{n+1}(CU) >= max(m(U)+2, l_n(U)+1, l_n(U^dag)+1) when CU in C_inf.
+    - Explicit diagonal bound:  L(n, k, m) >= max(m+2, k+1) for n >= k, m >= 1.
+    - HRT26 dichotomy (k=3):    either CU_r not in C_inf(2^r) or l_{2^r}(CU_r) >= r+2 (m(U_3)=m(U_4)=2).
+    - Necessity of CU in C_inf: U_dSL in C_5(5) has m=3 yet U_dSL^dag not in C_inf(5) => CU_dSL not in C_inf(6).
+
+ALL CHECKS PASSED in 6.1436 s.
