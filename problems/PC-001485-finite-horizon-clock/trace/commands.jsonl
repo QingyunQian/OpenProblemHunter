@@ -2,3 +2,4 @@
 {"command":"gh api -X GET search/issues -f q='repo:OpenRSI-Foundation/physics-commons in:title,body,comments \"PC-1485\" OR \"PC-001485\" OR \"relational scale-factor clock\"' -F per_page=100 --jq '[.total_count,.incomplete_results],(.items[]|[.number,.title[:82]])'","output":"[0,false]\n"}
 {"host":"A","command":"date -u && python3 -O check.py","output":"Fri Dec 18 15:33:17 UTC 2026\ncyclic constraint and 50 redshift ticks verified\n"}
 {"host":"B","command":"date -u && python3 -O check.py","output":"Fri Dec 18 15:33:17 UTC 2026\ncyclic constraint and 50 redshift ticks verified\n"}
+{"stage":"additional tests for #3148","command":"date -u; nice -n 18 python3 -B -O check.py >check_output.txt; tail -4 check_output.txt","output_tail":"Sat Dec 19 14:17:12 UTC 2026\nphysical alpha upper 0.66782937\nphysical alpha upper 0.10536052\nphysical alpha upper 0.12516314\nsymmetric readout entropy checks passed\n"}
