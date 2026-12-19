@@ -25,3 +25,13 @@ An external anchor can be included as extra rows of the experiment. Arbitrary co
 For a transparent ET-sized idealization assign 20000 independent events to each of five distance bins at redshifts .2, .5, 1, 2, 4 with known channel labels and log scatter .18, holding matter fraction fixed. For log $H_0$ the score of each center is $I/(I+(1+z)/E)$ with $I=\int_0^z dx/E$. The conditional standard error is .001264. Allowing free drift for half the events in each bin and anchoring the other half gives .001787 instead. These are illustrative Gaussian information limits, not ET precision forecasts. The exact equivalence needs no Gaussian approximation.
 
 The script checks the redshift inversions at two quadrature resolutions and reproduces the information calculation.
+
+## Observable selection and attribution
+
+[Ezquiaga and Holz (2022)](https://doi.org/10.1103/PhysRevLett.129.061102) already identify coherent displacement of all mass features along the distance relation as the dangerous evolution. Profiling a Gaussian score over nuisance directions is standard Fisher information. The contribution here is the explicit pushforward equivalence for joint attributes, including the intensity Jacobian, and the worked tuned flat-cosmology example.
+
+Selection alone need not break the equivalence. For example on the latent detector catalogue space let the two candidate finite intensity measures be $\lambda,\lambda'$ and let the known selection probability satisfy $0<\epsilon\le s\le1$ on their common analysis region. With perfect measurement of the selected marks, the observed measures are $s\lambda,s\lambda'$. For total variation **norm of signed measures**,
+$$
+ \epsilon\|\lambda-\lambda'\|\le\|s\lambda-s\lambda'\|\le\|\lambda-\lambda'\|.
+$$
+This follows by multiplying both Jordan parts by the same positive function. Thus on such a region exact equality is equivalent before and after selection, and a radius of ambiguity can inflate by at most $1/\epsilon$. A blind set permits an arbitrary additional finite rate there. Normalizing away the count permits an overall scale as well. A noisy likelihood need not be invertible. This is a stability statement under ideal observations, not a calibration of the five-bin numerical example. Its metallicity law is deliberately tuned. Realistic delayed or multiple formation channels, survey selection and the resulting ET-scale bias remain to be evaluated.

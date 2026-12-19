@@ -6,3 +6,4 @@
 4 evolution percent 5.5577 H bias percent 9.9938
 6 evolution percent 6.2398 H bias percent 10.0766
 log H0 conditional standard error 0.0012638 anchored half 0.0017873
+343 signed count-measure selection bounds verified
