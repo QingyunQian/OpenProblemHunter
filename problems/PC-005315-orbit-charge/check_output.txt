@@ -1,3 +1,4 @@
 1/2 unit-charge residual 1/4
 1/5 unit-charge residual 4/25
 9/10 unit-charge residual 9/100
+posterior risk and clipped-tail bounds verified 255
