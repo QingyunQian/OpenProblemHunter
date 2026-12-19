@@ -1,0 +1,1 @@
+[New problem] Minimum exchange-pulse count for an exact CNOT between linear three-spin qubits

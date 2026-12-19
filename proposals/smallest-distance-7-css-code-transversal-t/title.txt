@@ -1,0 +1,1 @@
+[New problem] Smallest distance-7 binary CSS code supporting a transversal T gate

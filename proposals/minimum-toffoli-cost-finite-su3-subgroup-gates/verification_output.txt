@@ -1,0 +1,11 @@
+=== Finite SU(3) Crystal Subgroup Primitive Gate Complexity Calibration ===
+[PASS] Exact Sigma(216x3) in Z[zeta_9]/3 verified: order=648, center=3, conjugacy_classes=24, all 648 matrices unitary with det=1
+[PASS] Exact Sigma(360x3) in Z[zeta_15]/2 verified: order=1080, center=3, conjugacy_classes=17 [1, 1, 1, 45, 45, 45, 72, 72, 72, 72, 72, 72, 90, 90, 90, 120, 120], all 1080 matrices unitary with det=1
+[PASS] Hyperoval stabilizer Stab_SL(3,4)(H) verified: order=1080, conjugacy spectrum matches Sigma(360x3) ~= 3.A_6 exactly
+[PASS] Published arXiv:2611.08161 Table 11/13 Sigma(216x3) reference calibrated: 2548 T (364 Toffoli) mul + 2065 T (295 Toffoli) inv -> 12*364 + 6*295 = 6138 Toffoli/link/step
+[PASS] Self-contained Sigma(216x3) pure-Toffoli algebraic circuit verified on all 419904 pairs: score=1500 Toffoli/link/step (mul=102, inv=46, ops=3006, workspace=1)
+[PASS] Self-contained Sigma(216x3) MX/RZ/PCZ measured-uncompute circuit verified on all 419904 pairs: score=1236 Toffoli/link/step (mul=84, inv=38, ops=3534, workspace=1, phase signs input-independent)
+[PASS] Negative control (dropped PCZ fixup): rejected by mul: Rule 6a/8a (input-dependent measurement phase on record 0)
+[PASS] Negative control (corrupted inversion gate): rejected by Rule 7 (inv output mismatch on wire 0)
+
+ALL CHECKS PASSED in 2.3318 s (exact cyclotomic + bit-sliced exhaustive verification).

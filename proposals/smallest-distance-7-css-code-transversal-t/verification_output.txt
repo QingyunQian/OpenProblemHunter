@@ -1,0 +1,11 @@
+=== Smallest Distance-7 Binary CSS Code with Transversal T Calibration ===
+[PASS] [[15,1,3]] punctured RM (d=3 proved optimum): r=4, exact d_Z=3 (witness [0, 1, 2]), all 32 coset phases exact
+[PASS] [[49,1,5]] Bravyi-Cross doubled color code (d=5 proved optimum): r=13, a_i=1, exact d_Z=5 (witness [0, 1, 9, 10, 13])
+[PASS] [[95,1,7]] Sullivan / Jain-Albert doubled Golay code (d=7 record): n=95, r=25, a_i=7, verified zero Z-logicals of weight <= 6, exact d_Z=7 (witness [0, 1, 2, 3, 9, 12, 21])
+[PASS] [[127,1,7]] punctured RM*(2,7) benchmark: n=127, r=28, a_i=7, exact d_Z=7 (witness [0, 1, 2, 3, 4, 5, 6])
+[PASS] Shortening obstruction on [[95,1,7]]: shortening qubit 0 preserves Rule 3 but drops d_Z to 6
+[PASS] Puncturing obstruction on [[95,1,7]]: GF(2)-rank of triple products = 95/95 (no nonempty puncturing preserves Rule 3)
+[PASS] Negative controls: Steane [[7,1,3]] rejected by Rule 3 (logical T); [[49,1,5]] rejected at d=7 (min_wt=5)
+[PASS] Open window calibrated: 56 <= n_min(d=7) <= 95 (doubling floor 2*23 + 49 = 95)
+
+ALL CHECKS PASSED in 1.1857 s (exact GF(2) and mod-8/4/2 integer arithmetic).

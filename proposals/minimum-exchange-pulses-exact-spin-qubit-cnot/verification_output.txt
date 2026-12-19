@@ -1,0 +1,12 @@
+=== Exchange-Only Spin-Qubit Exact CNOT Calibration & Verification ===
+[PASS] 3-spin DFS encoding verified: {'encoded_dim': 16, 'hilbert_dim': 64, 'leakage_dim': 48, 'sz_sectors_2Sz': {2: 4, 0: 8, -2: 4}}
+[PASS] Fong-Wandzura (2011) Fig. 1 exact CNOT verified in Q(sqrt2+sqrt3): pulses=22, layers=13, gauge_is_scalar_identity=True
+[PASS] Galois conjugate alpha=sqrt3-sqrt2 in [0,1] preserves sqrt3>0: accepted=True, pulses=22, layers=13
+[PASS] Negative control (Galois conjugate [-4,-3] flips sqrt3): rejected by Rule 5 (orientation)
+[PASS] Negative control (Zeuch-Bonesteel 18-pulse, 11-layer locally-equivalent core): zero leakage, rejected by Rule 4 (logical form)
+[PASS] Negative control (reversed B singlet convention q1=B1): rejected by Rule 5 (orientation)
+[PASS] Negative control (21-pulse deletion of pulse 0): rejected by Rule 4 (logical form)
+[PASS] Negative control (non-unit-circle phase): rejected by Rule 2 (unit circle)
+[PASS] Fong-Wandzura support check: active spins=['A1', 'A2', 'B1', 'B2', 'B3'] (A3 untouched)
+
+ALL CHECKS PASSED in 2.4847 s (exact Q(sqrt2+sqrt3) arithmetic, zero floating-point decisions).
