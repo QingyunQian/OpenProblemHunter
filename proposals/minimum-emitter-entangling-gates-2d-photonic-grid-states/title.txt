@@ -1,0 +1,1 @@
+[New problem] What is the minimum number of emitter-emitter entangling gates to deterministically generate 2D photonic grid graph states?

@@ -1,0 +1,9 @@
+=== Calibration Suite: [[90, 8, 10]] Bivariate Bicycle Depth-7 Circuit Distance ===
+[OK] [[72, 12, 6]] (bb72-d7): n=72, rank(H_X)=30, rank(H_Z)=30, k=12, CSS-orthogonal, weight-6 X-logical verified
+[OK] [[90, 8, 10]] (bb90-d7): n=90, rank(H_X)=41, rank(H_Z)=41, k=8, CSS-orthogonal, weight-10 X-logical verified
+[OK] IBM standard schedule (d_circ=8 on BB90, d_circ=6 on BB72): rules 1-3 + 7-layer Pauli propagation PASS | X-hooks(L,R)=[(1, 0), (1, 1), (2, 1), (2, 0), (1, 0)], Z-hooks(L,R)=[(0, 1), (0, 2), (2, 1), (1, 1), (0, 1)]
+[OK] Cheng-Guo-Pan uniform d_circ=9 schedule on BB90: rules 1-3 + 7-layer Pauli propagation PASS | X-hooks(L,R)=[(0, 1), (1, 1), (2, 1), (1, 1), (0, 1)], Z-hooks(L,R)=[(1, 0), (1, 1), (2, 1), (1, 1), (1, 0)]
+[OK] Negative controls rejected cleanly (parity: Odd crossing parity between X[0] and Z[8]; collision: Data qubit 52 layer 0 collision)
+[OK] Exhaustive uniform schedule count (BB90 / BB72): depth-6 = 0 (impossible), depth-7 = 8496 (matches Cheng-Guo-Pan Supp. Table 9)
+Elapsed: 0.16s
+ALL CHECKS PASSED

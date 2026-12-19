@@ -1,0 +1,11 @@
+=== Calibration Suite: Minimum Type-I Fusion Photon Cost for 2D Cluster States ===
+[OK] State-vector Kraus verification of Type-I fusion (common-neighbor cancellation + failure deletion)
+[OK] Exact Browne-Rudolph policies verified: P_2=(2,0,2), P_3=(8,2,4), P_5=(28,10,7)
+[OK] Negative control rejected cleanly (State 0 success snapshot mismatch -> state 1)
+[OK] 4x4 grid edge-by-edge baselines (J=32 fusions): Restart=25,693,182,888, Keep-one-edge=21,398,215,594 photons
+[OK] Supermartingale potential certified (P_5 photons): lower bound >= 28 (28.0000)
+[OK] Supermartingale potential certified (P_5 fusions): lower bound >= 10 (10.0000)
+[OK] Supermartingale potential certified (4x4 grid (N=16) photons): lower bound >= 2021/12 (168.4167)
+[OK] Universal linear supermartingale potential certified: E*(G) >= 12*N - 32 for ALL connected N-photon graphs (N >= 5)
+Elapsed: 0.00s
+ALL CHECKS PASSED

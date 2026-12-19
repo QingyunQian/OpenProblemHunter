@@ -1,0 +1,1 @@
+[New problem] Does a depth-7 one-ancilla syndrome schedule for the [[90, 8, 10]] bivariate bicycle code attain full circuit distance 10?
