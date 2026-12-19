@@ -1,0 +1,1 @@
+[New problem] Does the three-dimensional ferromagnetic three-state Potts model undergo a strictly first-order phase transition?

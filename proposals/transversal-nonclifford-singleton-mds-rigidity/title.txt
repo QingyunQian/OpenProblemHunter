@@ -1,0 +1,1 @@
+[New problem] Does equality in the degree-3 transversal Singleton bound for non-Clifford CSS codes force the code to be MDS and Reed–Solomon?

@@ -1,0 +1,21 @@
+[1/5] Static kink ODE, Bogomol'nyi energy, and Lorentz-boosted invariants
+  Static kink ODE max residual  = 2.220e-16
+  E[H] numeric vs 2*sqrt(2)/3   = 0.942809041582 vs 0.942809041582
+  Lorentz-boosted E[H_c] and P[H_c] verified for c in {0.0, 0.3, -0.6}
+[2/5] Linearized Poschl-Teller spectral triple and threshold resonance
+  Discrete eigenvalues: lambda_0 = -1.904848e-05 (even), lambda_1 = 1.499963 (odd)
+  First continuum box mode: lambda_2 = 2.005139 > 2.000000
+  Even threshold resonance (L-2)R max residual = 1.332e-15, R(+/-inf) = 1.000000000000
+[3/5] Exact reflectionless distorted Fourier mode & non-zero Fermi Golden Rule
+  Second-harmonic wavenumber k_0 = 2.0 (2*omega_0 = sqrt(6) > sqrt(2))
+  Distorted Fourier eigenfunction (L - 6)e_k max residual = 2.197e-14
+  Non-zero FGR coupling |<H * psi_1^2, e_{k_0}>| = 0.12802095 > 0
+[4/5] Negative control: Chen-Li-Yang (2026) eta-perturbed phi^4 bifurcation
+  eta =  0.00: lambda_1 = 0.749986 (exact 0.750000), lambda_2 = 1.000758
+  eta = +0.02: lambda_1 = 0.762161 (slope = 0.6088 vs exact 3/5 = 0.6000), lambda_2 = 1.001238 > 1 (resonance gone)
+  eta = -0.10: lambda_2 = 0.994906 < 1 (bifurcated EVEN bound state, parity err = 1.64e-12)
+[5/5] Symplectic nonlinear PDE calibration: odd vs. unrestricted perturbation
+  Odd data:     E0 = 0.943888, |dE|/E0 = 5.824e-08, ||even(w)|| = 6.722e-15 (invariant)
+  General data: E0 = 0.943991, |dE|/E0 = 1.717e-06, ||even(w)|| = 0.216298 (active)
+Elapsed: 0.413s
+ALL CHECKS PASSED

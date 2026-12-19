@@ -1,0 +1,19 @@
+[1/5] Exact Fortuin-Kasteleyn partition & correlation identity on 2x2x2 cube (q = 3)
+  Z_Potts(beta=0.55, q=3) = 92306.2257855434, rel |Z_Potts - Z_FK|/Z = 6.306e-15
+  P(sigma_0 = sigma_7) = 0.3665409985, 1/3 + (2/3)*phi(0<->7) = 0.3665409985 (err 1.09e-14)
+[2/5] Exact mean-field (Curie-Weiss) dichotomy: continuous q=2 vs. first-order q=3
+  q = 2 (Ising): beta_c^MF = 2.000000, unique minimum at m = 0 (continuous, latent heat = 0)
+  q = 3 (Potts): beta_c^MF = 4 ln 2 = 2.77258872, f(0) = f(1/2) = -1.5607104090,
+    barrier f(1/4) - f(0) = 1.129253e-03 > 0, latent heat Delta_u = 0.083333 > 0
+[3/5] Exact 2D square-lattice benchmark (Baxter 1973; Duminil-Copin et al. 2017, 2021)
+  2D critical p_c(2,3) = sqrt(3)/(1+sqrt(3)) = 0.63397460, Delta_e(q=3,4) = 0
+  2D first-order latent heats: Delta_e(q=5) = 0.052919, Delta_e(q=6) = 0.201464, Delta_e(q=10) = 0.696049
+[4/5] 3D simple-cubic Watson integral and large-q rigorous reflection-positivity gap
+  3D simple-cubic Watson integral I_SC = 0.505462019717 (ref 0.505462019717)
+  3D infrared fluctuation excess (3*I_SC - 1) = 0.516386 (obstructs naive RP proof at q = 3)
+[5/5] Deterministic 3D Swendsen-Wang calibration across beta_c ~ 0.550565 (L = 6)
+  beta = 0.4800 (disordered): <m> = 0.1666, <e_bond> = 0.4761
+  beta = 0.5506 (near beta_c): <m> = 0.4361, <e_bond> = 0.5927
+  beta = 0.6200 (ordered):    <m> = 0.8420, <e_bond> = 0.8288
+Elapsed: 0.315s
+ALL CHECKS PASSED

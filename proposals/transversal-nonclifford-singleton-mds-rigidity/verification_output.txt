@@ -1,0 +1,19 @@
+[1/5] Exact Reed-Solomon transversal non-Clifford codes meeting 2 K_tau + 3(d_Z - 1) = N + 1
+  F_ 7 full RS (a=1, b=2): N= 7, K_tau=1, d_Z=3, 2K_tau+3(d_Z-1)=8 == N+1, dim(H*H)=5 == 2*dim(H)-1
+  F_11 full RS (a=1, b=4): N=11, K_tau=3, d_Z=3, 2K_tau+3(d_Z-1)=12 == N+1, dim(H*H)=9 == 2*dim(H)-1
+  F_13 full RS (a=1, b=5): N=13, K_tau=4, d_Z=3, 2K_tau+3(d_Z-1)=14 == N+1, dim(H*H)=11 == 2*dim(H)-1
+  F_13 full RS (a=3, b=4): N=13, K_tau=1, d_Z=5, 2K_tau+3(d_Z-1)=14 == N+1, dim(H*H)=9 == 2*dim(H)-1
+  F_11 punctured RS (N=10, a=2, b=3): K_tau=1, d_Z=4, 2K_tau+3(d_Z-1)=11 == N+1, dim(H*H)=7 == 2*dim(H)-1
+[2/5] Negative control 1: binary [[8, 3, 2]] code saturates bound at d_Z = 2 with N = 8 > q + 1
+  [[8, 3, 2]]_2: K_tau=3, d_Z=2, 2K_tau+3(d_Z-1)=9 == N+1 (EXACT!)
+    Yet N=8 > q+1=3 and d(H)=4 < 5 (non-MDS), proving d_Z >= 3 is essential!
+[3/5] Negative control 2: binary [[15, 1, 3]] Bravyi-Haah / punctured RM(1, 4) code
+  [[15, 1, 3]]_2: K_tau=1, d_Z=3, dim(H)=5, dim(H*H)=11 > 2*dim(H)-1=9, deficit (N+1) - (2K_tau+3(d_Z-1)) = 8 > 0
+[4/5] General degree-t transversal Singleton bound (t-1)K_tau + t(d_Z - 1) <= N + t - 2
+  F_17 degree t=4 RS (a=3, b=4): K_tau=1, d_Z=5, dim(H^*3)=13 == 3*dim(H)-2
+  (t-1)K_tau + t(d_Z-1) = 19 == N + t - 2 = 19 (EXACT!)
+[5/5] Asymptotic TVZ line (Prakash 2026 Thm. 5.4) vs. transversal & quantum Singleton
+  Transversal Singleton (t=3): 2R + 3*delta_Z <= 1 (max R = 1/2, max delta_Z = 1/3)
+  TVZ achievable RHS over F_{l^2}: l=7 -> 0.3333, l=11 -> 0.6000, l=32 -> 0.8710 -> 1.0000
+Elapsed: 0.032s
+ALL CHECKS PASSED

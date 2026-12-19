@@ -1,0 +1,17 @@
+[1/5] Subextremal Kerr-Newman horizon geometry, Smarr formula, and first law
+  Smarr identity & Christodoulou-Ruffini first law verified to < 1e-9 on 3 subextremal geometries
+[2/5] Direct tensor residual check of 3+1 Einstein-Maxwell equations on Kerr-Newman
+  At (M,a,Q)=(1.0,0.6,0.5), (r,th)=(3.2,1.1):
+    |R| = 2.120e-11, max|G_{mn} - 2 T_{mn}| = 8.983e-11, max|nabla_m F^{mn}| = 4.013e-12
+    Gauss flux charge = 0.50000000 (exact Q = 0.50000000)
+[3/5] Reissner-Nordstrom decoupled gravito-EM potentials V_+/-(r) positivity
+  V_+(r), V_-(r) > 0 strictly verified on (r_+, inf) for Q in {0, 0.5, 0.95}, l in {2, 3, 4}
+  Exact Q -> 0 limit matches spin-2 Regge-Wheeler and spin-1 Maxwell potentials to < 1e-15
+[4/5] Equatorial photon-sphere trapping radii and superradiant band on Kerr-Newman
+  (M,a,Q)=(1.0,0.6,0.5): r_+ = 1.624500 < r_ph^+ (prograde) = 1.937311 < r_ph^- (retrograde) = 3.476208
+  Superradiant band for m=2: 0 < omega < 2*Omega_H = 0.400133 (absent at a=0 RN)
+[5/5] Negative controls: extremal degeneration (kappa_+ -> 0) and naked singularity
+  Extremal approach kappa_+ = [0.151128, 0.022203, 0.000734] -> 0 (redshift vanishes)
+  Superextremal (a=0.6, Q=0.85): min Delta(r) = 0.082500 > 0 (naked singularity)
+Elapsed: 0.216s
+ALL CHECKS PASSED
