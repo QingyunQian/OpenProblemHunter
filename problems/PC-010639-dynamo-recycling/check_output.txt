@@ -1,7 +1,30 @@
-r 0.02 threshold 0.929273 exponent -0.084189 derivative 2.636241 saturation 1.152221
-r 0.10 threshold 0.743333 exponent 0.031400 derivative 0.917353 saturation 1.690583
-r 0.40 threshold 0.506667 exponent 0.173633 derivative 0.260265 saturation 2.947368
-r 1.00 threshold 0.433333 exponent 0.251249 derivative 0.051748 saturation 3.615385
-r 2.00 threshold 0.472727 exponent 0.252417 derivative -0.031454 saturation 3.230769
-r 4.00 threshold 0.638095 exponent 0.137716 derivative -0.073193 saturation 2.134328
-r 8.00 threshold 1.019512 exponent -0.200000 derivative -0.090909 saturation 0.961722
+=== Part 1: Two-population closure checks ===
+marginal_optimum r_*=1.064911 s_c(r_*)=0.432982
+r 0.02 sc 0.929273 lam -0.084189 dlam/dr +2.636241 M* 1.152221 f_rec 0.0217 tr -0.3824 det 0.1094
+r 0.10 sc 0.743333 lam +0.031400 dlam/dr +0.917353 M* 1.690583 f_rec 0.1031 tr -0.6744 det 0.1401
+r 0.40 sc 0.506667 lam +0.173633 dlam/dr +0.260265 M* 2.947368 f_rec 0.3421 tr -1.2752 det 0.2270
+r 1.00 sc 0.433333 lam +0.251249 dlam/dr +0.051748 M* 3.615385 f_rec 0.6154 tr -2.0518 det 0.4073
+r 2.00 sc 0.472727 lam +0.252417 dlam/dr -0.031454 M* 3.230769 f_rec 0.8077 tr -3.1755 det 0.7942
+r 4.00 sc 0.638095 lam +0.137716 dlam/dr -0.073193 M* 2.134328 f_rec 0.9254 tr -5.3129 det 1.8250
+r 8.00 sc 1.019512 lam -0.200000 dlam/dr -0.090909 M* 0.961722 f_rec 0.9761 tr -9.4260 det 4.0984
+
+=== Part 2: GKS22 tearing scaling identities (n=1 Harris, n=2 sinusoidal) ===
+n=1: kinematic and nonlinear tearing scaling identities verified to <1e-12
+n=2: kinematic and nonlinear tearing scaling identities verified to <1e-12
+
+=== Part 3: GKS22 Table I runs (n=2) mapped to two-population closure ===
+calibration: c_k=c_d=1, c_r/c_d=0.1667, l=0.2 | Xi_cross(q=0.05)=157.30, Xi_cross(q=0.25)=15.19
+run  Pm      Re     Rm      Xi lam*/le r/d_le q_crit q=0.05 q=0.25 GKS22        
+a2   10    76.0    760    4.27   1.787  0.382 0.4188  facil  facil laminar      
+b2   10   189.0   1890    7.73   2.266  0.536 0.3389  facil  facil laminar      
+c1    1 10400.0  10400   57.36   5.052  1.686 0.1109  facil  suppr tearing      
+c2   10   940.0   9400   23.03   3.507  1.001 0.1999  facil  suppr marginal     
+c3   50   163.0   8200   12.77   2.770  0.714 0.2722  facil  facil laminar      
+c4  100    82.0   8200   10.50   2.562  0.639 0.2978  facil  facil laminar      
+c7  500    22.0  11200    7.66   2.258  0.533 0.3402  facil  facil laminar(visc)
+d1    1 50000.0  50000  158.57   7.587  3.014 0.0497  suppr  suppr tearing      
+d2   10  4800.0  48000   61.80   5.205  1.759 0.1051  facil  suppr tearing      
+d3   50   870.0  43000   33.30   4.064  1.235 0.1601  facil  suppr marginal     
+d4  100   430.0  43000   20.74   3.363  0.942 0.2120  facil  suppr weak/onset   
+viscous_suppression_check: Rm(c7)=11200 > Rm(c2)=9400, yet Xi(c7)=7.66 < Xi(c2)=23.03
+ALL CHECKS PASSED

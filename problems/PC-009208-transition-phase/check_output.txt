@@ -1,5 +1,10 @@
-step 0.001 phase 0.407917262 target 0.407917089
-step 0.0001 phase 0.407917090 target 0.407917089
-step 1e-05 phase 0.407917089 target 0.407917089
-calibrated -0.003 -0.0012187824
-calibrated 0.003 0.0012287295
+2x2 step 0.001 phase 0.407917262 target 0.407917089
+2x2 step 0.0001 phase 0.407917090 target 0.407917089
+2x2 step 1e-05 phase 0.407917089 target 0.407917089
+2x2 calibrated -0.003 -0.0012187824
+2x2 calibrated 0.003 0.0012287295
+3x3 Jordan calibrated -0.003 -4.57038e-05
+3x3 Jordan calibrated 0.003 4.65265e-05
+3x3 Jordan non-diag norm 0.408 slope 0.015371335 target 0.015371335
+sheet shift delta_v 4.398229715 expected 4.398229715
+contour check max_rho 0.001457 actual_err 0.000112153 bound 0.000564523

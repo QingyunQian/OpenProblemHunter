@@ -2,5 +2,10 @@ recovered 105 bins
 [8.5] [0, 63, 132, 205, 272, 315, 308, 217, 0, 879, 1673, 2330, 2790, 2985, 2839, 2268]
 [13.5, 8.5, 4.5] [0, 21, 36, 35, 0, 167, 292, 341, 272, 954, 1513, 1893, 2030, 1852, 3106, 3945]
 [4.5, 8.5, 13.5] [0, 138, 297, 485, 702, 940, 1183, 1407, 1580, 1662, 1605, 1353, 842, 0, 1254, 2093]
-coupled network [1, 1, -1, 1]
-coupled network [1, 1, -1, 1]
+slope jump A=8.0 num=37.699991 exact=37.700000
+slope jump A=5.0 num=27.024994 exact=27.025000
+slope jump A=2.5 num=15.624996 exact=15.625000
+small-coupling network [1, 1, -1, 1]
+small-coupling network [1, 1, -1, 1]
+frustrated RPM violation: tp1=(-1, -1) tp2=(1, -1) | 4-readout=(0,10,10,10) bin_mass=-10
+frustrated RPM violation: tp1=(-1, -1) tp2=(1, -1) | 4-readout=(0,10,10,10) bin_mass=-10

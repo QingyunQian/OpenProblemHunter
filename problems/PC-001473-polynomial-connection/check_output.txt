@@ -1,1 +1,16 @@
+=== PART 1: Exact integer checks (degrees 1..9) ===
 degrees 1..9, translations, jet derivatives and torsion cancellation passed
+
+=== PART 2: 3+1D curved, torsionful spacetime verification (m=1 dipole, m=2 quadrupole) ===
+background(x=0): |R_omega|=0.7629 |T_e|=0.9415 |dn|=0.2342
+frame_checks: e'=Re err=6.66e-16, composition err=6.66e-16
+m=1 curved+torsion: comp=4.44e-16 U=7.77e-16 H=-DU=8.88e-16 H_cov=8.88e-16 raw_DB_fail=0.270 actU=1.78e-15 actH=2.00e-15 unitary=0.00e+00
+m=1 generic_matter: phi_comp=5.47e-16 Dt_phi=1.00e-15 Da_shift=1.26e-15 D2_cov=2.59e-15 L_mat_inv=5.12e-15 Dtilde=9.16e-16 dress=1.14e-15
+m=2 curved+torsion: comp=1.30e-15 U=1.11e-15 H=-DU=1.11e-15 H_cov=1.78e-15 raw_DB_fail=0.344 actU=1.33e-15 actH=7.11e-15 unitary=0.00e+00
+m=2 generic_matter: phi_comp=7.02e-16 Dt_phi=1.65e-15 Da_shift=2.71e-15 D3_cov=2.80e-15 L_mat_inv=1.42e-13 Dtilde=1.94e-15 dress=1.13e-15
+
+=== PART 3: Explicit flat-limit reductions (d=3, X=0, e^i=dx^i, omega=0, R=0) ===
+flat_dipole(m=1): var=0.00e+00 H_inv=4.44e-16 locked_dA=0.00e+00 Pretko_EB=0.00e+00 D2_flat=5.33e-16 inv_Higgs=0.00e+00
+flat_quadrupole(m=2): var=0.00e+00 H_inv=4.44e-16 locked_dA3=0.00e+00 Quad_EB=0.00e+00 D3_flat=8.01e-16 inv_Higgs=0.00e+00
+
+ALL PC-1473 VERIFICATION CHECKS PASSED

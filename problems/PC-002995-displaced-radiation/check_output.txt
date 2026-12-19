@@ -1,8 +1,40 @@
-2 loss 15.0 total 1.8 upper error 0.264
-4 loss 15.0 total 1.984615384615 upper error 0.019
-8 loss 15.0 total 1.999990875996 upper error 1.02e-05
-12 loss 15.0 total 1.999999999232 upper error 8.32e-10
-16 loss 15.0 total 2.0 upper error 3.87e-14
-evolution 3 0.9835741513219483 residual-only bound 2.2983084264787474
-evolution 7 0.9999928040147353 residual-only bound 0.051741952306477275
-evolution 12 0.9999999999599993 residual-only bound 0.00015934226029437935
+=== PART 1: Analytically soluble conserved-source overlap sanity test ===
+source K= 2 loss=15.0 total=1.8 upper_error=0.264
+source K= 4 loss=15.0 total=1.984615384615 upper_error=0.019
+source K= 8 loss=15.0 total=1.999990875996 upper_error=1.02e-05
+source K=12 loss=15.0 total=1.999999999232 upper_error=8.32e-10
+source K=16 loss=15.0 total=2.0 upper_error=3.87e-14
+constant_force K= 3 n_res=0.983574151322 residual_bound=2.298308e+00
+constant_force K= 7 n_res=0.999992804015 residual_bound=5.174195e-02
+constant_force K=12 n_res=0.999999999960 residual_bound=1.593423e-04
+
+=== PART 2A: Dynamical Dirac matter (Nf=2, df=6, M=1, alpha0=3.0, T=4.0) ===
+exact_undisplaced(N_raw=80,dim=486): m=-1.15885656+2.34984024j N_tot=7.71629838 n_conn=0.85160070 loss_mf=2.24206744 (23.73%) top_weight=6.62e-35
+rk4_step_check(K=16, nsteps=800 vs 1600): dN=1.60e-08 dLoss=1.98e-08
+M=1 K= 4 dim= 30 B2=[0.2333,0.6738] intB=2.7011 R=3.115e-01 (e=1.485e-01) W=9.886e-01 (we=3.359e-01) errN=4.96e-02<=9.41e+00 errL=9.62e-02<=8.72e+00 Ebal=8.16e-02
+M=1 K= 6 dim= 42 B2=[0.2333,0.6738] intB=2.7006 R=8.864e-02 (e=2.341e-02) W=3.180e-01 (we=5.446e-02) errN=2.77e-03<=2.78e+00 errL=9.92e-04<=2.37e+00 Ebal=2.72e-04
+M=1 K= 8 dim= 54 B2=[0.2333,0.6738] intB=2.7006 R=2.118e-02 (e=4.951e-03) W=8.344e-02 (we=1.338e-02) errN=4.33e-04<=7.01e-01 errL=1.35e-04<=5.78e-01 Ebal=2.18e-04
+M=1 K=10 dim= 66 B2=[0.2333,0.6738] intB=2.7006 R=4.649e-03 (e=7.404e-04) W=1.946e-02 (we=2.188e-03) errN=1.72e-05<=1.61e-01 errL=1.73e-06<=1.31e-01 Ebal=5.74e-06
+M=1 K=12 dim= 78 B2=[0.2333,0.6738] intB=2.7006 R=8.138e-04 (e=9.682e-05) W=3.616e-03 (we=3.133e-04) errN=5.21e-07<=2.96e-02 errL=6.31e-10<=2.40e-02 Ebal=1.38e-07
+M=1 K=16 dim=102 B2=[0.2333,0.6738] intB=2.7006 R=1.611e-05 (e=9.831e-07) W=7.903e-05 (we=3.661e-06) errN=9.14e-10<=6.38e-04 errL=1.40e-09<=5.17e-04 Ebal=1.43e-09
+
+=== PART 2B: Two-mode overlapping radiation (Nf=2, df=6, M=2, omega=[1.05,1.13]) ===
+M=2 K= 4 dim= 90 loss=2.22834 N1=7.65672(conn=0.8065) N2=0.17541(coh=0.0256,conn=0.1498) B2max=0.7948 R=3.777e-01(e=1.815e-01) W=1.227e+00 errN1=3.07e-02<=1.19e+01 errN2=8.67e-03<=2.90e+00
+M=2 K= 6 dim=168 loss=2.31724 N1=7.61793(conn=0.8528) N2=0.18346(coh=0.0260,conn=0.1575) B2max=0.7948 R=1.214e-01(e=3.607e-02) W=4.455e-01 errN1=8.06e-03<=3.92e+00 errN2=6.12e-04<=7.10e-01
+M=2 K= 8 dim=270 loss=2.31568 N1=7.62484(conn=0.8580) N2=0.18401(coh=0.0258,conn=0.1582) B2max=0.7948 R=3.395e-02(e=8.765e-03) W=1.360e-01 errN1=1.15e-03<=1.14e+00 errN2=6.55e-05<=1.75e-01
+M=2 K=10 dim=396 loss=2.31523 N1=7.62592(conn=0.8586) N2=0.18407(coh=0.0257,conn=0.1583) B2max=0.7948 R=8.499e-03(e=1.570e-03) W=3.612e-02 errN1=6.43e-05<=2.97e-01 errN2=4.88e-06<=4.27e-02
+M=2 K=12 dim=546 loss=2.31521 N1=7.62599(conn=0.8586) N2=0.18407(coh=0.0257,conn=0.1583) B2max=0.7948 R=1.725e-03(e=2.425e-04) W=7.761e-03 errN1=2.55e-06<=6.31e-02 errN2=2.23e-07<=8.95e-03
+
+=== PART 2C: Matter-basis scaling (M=1, K=12, Nf=1..4; timed without reference) ===
+Nf=1 df= 2 dim=  26 work=      592 t=0.295s loss=1.1781 (12.5%) n_conn=0.3615 B2max=0.1702 R=7.347e-07 W=3.006e-06 bndN=2.297e-05
+Nf=2 df= 6 dim=  78 work=     5328 t=0.302s loss=2.2421 (23.7%) n_conn=0.8516 B2max=0.6738 R=8.138e-04 W=3.616e-03 bndN=2.957e-02
+Nf=3 df=20 dim= 260 work=    59200 t=0.354s loss=3.3021 (34.9%) n_conn=1.4990 B2max=1.5465 R=1.502e-02 W=7.167e-02 bndN=6.165e-01
+Nf=4 df=70 dim= 910 work=   725200 t=1.366s loss=4.0974 (43.4%) n_conn=2.1835 B2max=2.8213 R=4.980e-02 W=2.453e-01 bndN=2.225e+00
+
+=== PART 2D: Radiation-mode scaling (Nf=2, df=6, K=8, M=1..4; timed without reference) ===
+M=1 nb=  9 dim=  54 work=     3600 t=0.264s loss=2.2422 n_conn_tot=0.8513 B2max=0.6738 R=2.118e-02 W=8.344e-02 bndN1=7.005e-01 [verified err_e=4.95e-03<=R, errN1=4.33e-04<=bndN1]
+M=2 nb= 45 dim= 270 work=    27216 t=0.594s loss=2.3157 n_conn_tot=1.0162 B2max=0.7948 R=3.395e-02 W=1.360e-01 bndN1=1.141e+00 [verified err_e=8.76e-03<=R, errN1=1.15e-03<=bndN1]
+M=3 nb=165 dim= 990 work=   127440 t=1.574s loss=2.3781 n_conn_tot=1.1539 B2max=0.9065 R=4.716e-02 W=1.917e-01 bndN1=1.608e+00 [verified err_e=1.29e-02<=R, errN1=2.23e-03<=bndN1]
+M=4 nb=495 dim=2970 work=   451440 t=4.921s loss=2.4254 n_conn_tot=1.2651 B2max=1.0102 R=6.012e-02 W=2.475e-01 bndN1=2.075e+00
+
+ALL PC-2995 VERIFICATION CHECKS PASSED

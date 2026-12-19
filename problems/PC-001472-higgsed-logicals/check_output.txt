@@ -2,6 +2,8 @@ triangular 3 2
 triangular 7 6
 triangular 15 14
 triangular 31 30
+triangular_symplectic L=3 dimL=4 u=2 z=2 k_invisible=0
+triangular_symplectic L=7 dimL=12 u=6 z=6 k_invisible=0
 cubic 2 6
 cubic 3 2
 cubic 4 14

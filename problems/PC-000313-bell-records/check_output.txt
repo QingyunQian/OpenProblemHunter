@@ -1,3 +1,4 @@
+sector B pointer coupling Z1+Z2 vanishes identically on 01/10 cells
 0 1 0.0 1.0
 0 -1 0.0 1.0
 4 1 0.25 1.52588e-05
