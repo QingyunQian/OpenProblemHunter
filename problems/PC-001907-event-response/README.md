@@ -4,9 +4,11 @@ Qingyun Qian · The Hong Kong University of Science and Technology (Guangzhou) �
 
 [PC-1907](https://openrsi.foundation/openrsi-physics/#commons/p/PC-1907) · [Proof](proof.md) · [Numerical checks](check_output.txt) · [Selected command records](trace/commands.jsonl)
 
-For a specified driven amorphous layer I derive the complete tensor response and explicit radial and angular shear kernels. Rate changes the direct stress envelope and the permanent strain spectrum differently.
+## Partial result
 
-An effective small-strain material with independently calibratable Poisson renewal and substrate drag. This is a conditional material prediction, not a measurement on an atomistic specimen.
+For two Fourier orientations I separate the decay due to renewal from that due to substrate drag. The pair of normalized shear signals identifies λ and G/ζ in the ideal model, with explicit bounds for relative measurement errors.
+
+The model prescribes λ = 1/τ₀ + |r|/γ_c. The new angular restrictions can test this input. No independent calibration, off-center comparison or validation of the rate law in an actual particle glass is supplied.
 
 ## Sources and relation to previous results
 
@@ -18,6 +20,6 @@ No earlier submission found. Starting from the diffusive regime studied by Puosi
 
 I checked the catalogue and searched the submission archive, including closed issues and comments. The command extract uses the local copy of the official founding index in q22 and the public contributions snapshot in now22-contributions.json. It omits transport, private data, repeated searches and unrelated work. OpenAI Codex assisted with literature review, mathematical development, checks and writing.
 
-A rate-resolved direct shear-transformation kernel with a renewal length. Space, direction, time and rate dependence for a stated material and preparation, separating cascade and loading contributions. The proof gives the argument and specifies the scope of the checks. Run `python3 -O check.py` with Python 3.10 or later for the accompanying finite checks. These use the standard library and were repeated on a second CPU host. The outputs should match check_output.txt. There is no official checking program for this problem.
+The response to review is summarized above. The command record is a selected extract. It does not capture the entire development session. Run `python3 -B -O check.py` with Python 3.10 or later and compare the results to [the saved output](check_output.txt). These are author checks. There is no official checking program for this problem.
 
 Text and data are licensed under CC BY 4.0 and code under Apache-2.0.

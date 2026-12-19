@@ -21,3 +21,13 @@ Primes denote Euclidean proper time. Until the equator $f\ge1$ and $f'>0$ for $m
 For the expanding branch $u>0$, $\partial_{q_f}(S_{\rm real}/h)=-\sqrt{x}/h$. Its real momentum solves the constraint and $da/dt_{\rm proper}=\sqrt{H^2a^2-1}$, giving $a=H^{-1}\cosh(Ht_{\rm proper})$, $\phi=\phi_c$. The branch amplitude has the form constant times $x^{-1/4}|w(u)|$ to leading order. With $|\partial_u\log |w||\le M$ on the chosen compact segment, the ratio of log-amplitude to phase gradients is bounded at this order by
 $$hH^2[1/(4x^{3/2})+M/(2x)].$$
 It tends to zero uniformly away from the fold, with the usual smooth stationary phase corrections there. Require this quantity small and $x\gg(hH^2)^{2/3}$. No such classicality assertion is made inside the Airy layer or for the phase of the entire real standing wave. The test checks the constraint, cap closure and scale dependence of the first term.
+
+## Scope, attribution and extra scalar modes
+
+The regular $p_0=-i$ cap, de Sitter saddles and fold are prior ingredients of [Di Tucci and Lehners](https://arxiv.org/abs/1903.06757). The classicality test uses the WKB comparison of [Hartle, Hawking and Hertog](https://arxiv.org/abs/0803.1663). Here the Wronskian test checks when the scalar determinant adds no second zero mode. The background is pure de Sitter. The final scalar is a stationary point with nonnegative Hessian and higher even couplings do not enter this order. Generic rolling data are outside the calculation.
+
+The same check extends mode by mode to a finite number of free spectators and fixed angular cutoffs on the three-sphere. Diagonalize their constant nonnegative mass matrix orthogonally. A harmonic of degree $l$ then has Euclidean equation
+$$
+ (a^3 f')'=a^3[m^2+l(l+2)/a^2] f .
+$$
+Choose the regular solution with positive leading coefficient $f\sim\tau^l$ at the pole. Its flux vanishes there. For $l>0$ the integrand is strictly positive as long as $f>0$, so $f,f'$ are positive up to the equator. The continuation has conserved nonzero current exactly as above. In a massless constant harmonic the regular solution stays constant. Thus no retained mode supplies a zero, including for the angular excitations of a massless spectator. This argument does not construct a determinant after removing the cutoff or address metric backreaction.

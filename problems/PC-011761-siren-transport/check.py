@@ -22,3 +22,12 @@ for z in (.2,.5,1,2,4):
     g.append(v/(v+(1+z)/E(z,.3)))
 sd=.18/sqrt(20000*sum(x*x for x in g))
 print("log H0 conditional standard error",round(sd,7),"anchored half",round(sqrt(2)*sd,7))
+
+from itertools import product
+from fractions import Fraction as Fr
+selection=[Fr(1,5),Fr(1,2),Fr(1)]
+for delta in product(range(-3,4),repeat=3):
+    raw=sum(abs(x) for x in delta)
+    selected=sum(abs(x)*s for x,s in zip(delta,selection))
+    if not raw*min(selection)<=selected<=raw:raise ArithmeticError
+print("343 signed count-measure selection bounds verified")

@@ -17,3 +17,11 @@ def change(n,p,q):
 for n in [20,100,200,600,1000,1500]:
     print(n,"cloud-rich %.6f clear-rich %.6f"%(change(n,.5,.1),change(n,.05,.9)))
 if not (change(200,.5,.1)<0<change(200,.05,.9) and change(1500,.5,.1)>0 and change(20,.5,.1)>0): raise ArithmeticError
+
+from itertools import product
+for high in (120,400):
+    corners=list(product((100,high),(.4,.8),(600,800)))
+    for x in range(0,1501,10):
+        allpass=all(n<f*x<h for n,f,h in corners)
+        if allpass!=(high/.4<x<600/.8):raise ArithmeticError
+print("302 dose checks for nonempty and empty robust windows")

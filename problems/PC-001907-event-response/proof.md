@@ -30,3 +30,14 @@ At fixed time, increasing $|r|$ attenuates the entire direct stress by $\exp[-\D
 ## Check
 
 The script integrates the center kernel numerically and tests the full angular projection against direct matrix action on a shear.
+
+## What an independent response measurement could identify
+
+This is conditional on an overdamped substrate, a Maxwell closure and a prescribed Poisson renewal rate. No steady-state drag or waiting law has been measured for an actual glass here. The assumed additive rate is the only rate-dependent input to the kernel.
+
+There is a way to *test* the parameters independently of a fit at the center. For an imposed shear source with resolved wavevector, record the transverse shear $s_{xy}$ relative to its value just after the jump. At wavevectors making angles $0$ and $\pi/4$ with the axis, the source is respectively compatible and orthogonal to the compatible projector. Hence for the same wavenumber magnitude $k$,
+$$
+ C_0(k,t)=e^{-(Dk^2+\lambda)t},\qquad
+ C_{\pi/4}(k,t)=e^{-\lambda t}.
+$$
+These are deviatoric shear components. The pressure does not enter them. Thus $-\log C_{\pi/4}/t$ identifies $\lambda$ and $\log(C_{\pi/4}/C_0)/(tk^2)$ identifies $D$. If the modulus is measured separately this gives the drag. If each measured ratio has relative error bounded by $0\le\delta<1$, the respective parameter errors are bounded by $-\log(1-\delta)/t$ and $\log[(1+\delta)/(1-\delta)]/(tk^2)$. The first estimate must be wavevector independent and affine in $|r|$ for the proposed rate law. The second must be constant across rates in this model. This gives falsifiable angular restrictions without claiming an actual rate calibration or validating the off-center response of a particle glass.

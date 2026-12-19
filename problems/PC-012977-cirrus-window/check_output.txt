@@ -5,3 +5,4 @@ threshold per litre 74.500368952
 600 cloud-rich -4.912045 clear-rich 14.758993
 1000 cloud-rich 1.970773 clear-rich 17.736957
 1500 cloud-rich 3.562878 clear-rich 19.881746
+302 dose checks for nonempty and empty robust windows

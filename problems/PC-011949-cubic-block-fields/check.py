@@ -42,3 +42,12 @@ for L in range(1,13):
     if any(dim(L,b)!=d for b in bs): raise ArithmeticError
     if L in (1,2,4,8) and d!=2*L-1: raise ArithmeticError
     print(L,2*d,bs)
+
+copies=0
+for r in range(1,11):
+    copies=1+2*copies
+    b=2**r
+    if 2+4*copies!=4*b-2:raise ArithmeticError
+    for m in (1,2,4,8):
+        if m**3*(2+4*copies)<4*m*b-2:raise ArithmeticError
+print("bifurcation counts and 40 finite-period storage comparisons verified")
