@@ -1,0 +1,7 @@
+Sat Dec 19 09:53:18 UTC 2026
+SymPy 1.14.0
+Two scans, invariant identities and moment formulas OK
+degrees 2 2 gcd 1
+degrees 1 1 gcd 1
+degrees 5 4 gcd 1
+Divided differences and all projective exclusions OK
