@@ -52,3 +52,45 @@ for L,n in ((3,3),(3,5),(4,3),(4,9),(5,3)):
         s=[x%(2*n) for x in add(s,add(r,r))]
         r=[x%(2*n) for x in add(r,B(s))]
     print("L,N,first signed return, maximal eigenbasis variance",L,n,R,Fr(1,2*R))
+
+# All two-component block modes, including nonprimitive ones.
+tested=0
+for L,n,ell in ((15,3,3),(15,9,2),(13,15,1),(17,5,2)):
+    for label in product(range(n),repeat=2*ell):
+        if not any(label): continue
+        r=list(label[:ell])+[0]*(L-ell)
+        s=list(label[ell:])+[0]*(L-ell)
+        for t in range(1,1+(L-ell)//2):
+            s=[x%n for x in add(s,add(r,r))]
+            r=[x%n for x in add(r,B(s))]
+            if t>ell:
+                if not any(r[ell:]+s[ell:]):raise ArithmeticError
+                tested+=1
+print("late block exclusion tests",tested)
+
+# Exhaustive fixed labels versus the recurrence bound for a four-site ring.
+fixed=0
+for w0 in product(range(3),repeat=8):
+    r=list(w0[:4])
+    s=list(w0[4:])
+    s=[x%3 for x in add(s,add(r,r))]
+    r=[x%3 for x in add(r,B(s))]
+    fixed+=tuple(r+s)==w0
+if not 1<=fixed<=3**4:raise ArithmeticError
+# Evaluate every twisted trace on that ring using the position kernel.
+# The Fourier sum in the diagonal is a product of four one-site sums.
+D4=list(product(range(3),repeat=4))
+def tr_bound():
+    peak=0
+    for s in D4:
+        drift=1
+        for a0 in s:
+            drift*=sum(exp(w*(k*a0-k*k)) for k in range(3))/3
+        yy=[exp(w*dot(x,B(x))/2) for x in D4]
+        for r in D4:
+            val=drift*sum(phi*exp(w*dot(x,r)) for phi,x in zip(yy,D4))
+            peak=max(peak,abs(val)**2)
+    return peak
+peak=tr_bound()
+if abs(peak-fixed)>1e-8:raise ArithmeticError
+print("four-site fixed labels and rounded maximum twisted squared trace",fixed,round(peak))
