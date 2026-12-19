@@ -1,0 +1,33 @@
+==============================================================================
+CALIBRATION SUITE: Average-Case Hardness of Random Cubic Polynomial Gaps
+==============================================================================
+
+[1] Exact IQP circuit correspondence & Parseval identity
+  n=4 witness: <0^4|C_f|0^4> = -0.250000, ngap(f) = -0.250000, |diff| = 0.000e+00
+  All 16 Walsh shifts <y|C_f|0^4> == ngap(f + y.x) max |diff| = 0.000e+00
+  Parseval probability sum sum_y ngap(f + y.x)^2              = 1.000000000000000
+
+[2] Exact exhaustive moments & anticoncentration over P_3(n) (n = 2, 3, 4)
+   n  |P_3(n)|  E[ngap^2]*2^n  E[ngap^4]*2^(2n)  Exact 3-2^(1-n)  Pr[>=2^(-n-1)]    PZ LB
+   2         8   1.0000000000      2.5000000000     2.5000000000        0.625000  0.10000
+   3       128   1.0000000000      2.7500000000     2.7500000000        0.726562  0.09091
+   4     16384   1.0000000000      2.8750000000     2.8750000000        0.607239  0.08696
+  Degree-<=2 vs degree-3 structural transition verified: 0 non-power-of-2 gaps for deg<=2 vs nonzero for deg=3.
+  Minimal cubic witness f(x)=x_1 x_2 x_3 (n=3): gap=6, ngap^2=0.562500 (= 9/16)
+
+[3] Seeded Monte Carlo calibration for n = 6, 8, 10 (exact linear-part FWHT averaging)
+  n= 6 ( 32768 polys): E[ngap^2]*2^n=1.000000, E[ngap^4]*2^(2n)=2.944946 (theory 2.968750), Pr[>=2^(-n-1)]=0.456268 (>= 1/12=0.08333)
+  n= 8 ( 65536 polys): E[ngap^2]*2^n=1.000000, E[ngap^4]*2^(2n)=3.015625 (theory 2.992188), Pr[>=2^(-n-1)]=0.441498 (>= 1/12=0.08333)
+  n=10 ( 65536 polys): E[ngap^2]*2^n=1.000000, E[ngap^4]*2^(2n)=3.003906 (theory 2.998047), Pr[>=2^(-n-1)]=0.448364 (>= 1/12=0.08333)
+
+[4] BMS16 Theorem 6 / Proposition 8 constants, direct-sum amplification & a>=1 triviality
+  BMS16 Corollary 10 -> Theorem 6: alpha=0.5, p=1/12, eps_L1=1/192, delta=1/24 => (a, b) = (1/4, 1/24)
+  BMS16 Proposition 8 bisection threshold: eps=0.4999 valid=True, eps=0.5000 valid=False
+  Direct-sum amplification (k=2 on n=3 -> n=6): |ngap(f+f)^2 - ngap(f)^4| = 0.000e+00; a=0.9 -> k=4 copies suffice for <1/2
+  Trivial estimator Q_tilde=0 on n=4: pass fraction at a=1.0 is 1.0000, at a=0.99 is 0.3928 (fails whenever ngap!=0)
+
+[5] Positive and negative candidate controls
+  Regime control (a=1/4, b=1/24) accepted: True; (a=1.0) rejected: True (Invalid relative error a=1.0: must satisfy 0 < a < 1 (for a >= 1, Q_tilde = 0 is trivial).)
+  Case control exact accepted: True; trivial-zero rejected: True (Pass fraction 0.000000 (0/1) below required b=1.000000 at a=0.25.)
+
+ALL CHECKS PASSED in 0.7844 s.

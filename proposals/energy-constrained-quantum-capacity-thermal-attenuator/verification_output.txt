@@ -1,0 +1,46 @@
+==============================================================================
+CALIBRATION SUITE: Energy-Constrained Quantum Capacity of Thermal Attenuator
+==============================================================================
+
+[1] Channel physics: Fock-space Kraus action & symplectic entropy check
+  Phi_(0.8, 0.25) = A_(G,0) o Phi_(eta',0) on Fock |0>..|3> (cutoff=50):
+    trace-preservation max |Tr - 1|          = 1.110e-16
+    mean photon number max |<n_out> - exact| = 4.441e-16
+  Symplectic 4x4 covariance vs closed-form I_th max |diff| = 7.994e-15
+
+[2] Exact boundaries: pure-loss (nu=0) and antidegradability (eta <= eta_AD)
+  Pure-loss closure (nu=1e-12 vs exact WQ18, U1, U4) max err = 3.462e-11
+  Exact antidegradability threshold vanishing U4(eta_AD)    = 0.000e+00
+
+[3] Dec 2026 exact thermal-optimality regions: Pirandola (r=2) vs Zhuang (r=phi)
+  Algebraic identity Pirandola B_(N_S) == Zhuang F_2 max diff = 1.332e-15
+  Limiting nu->0+ high-energy transmissivities: eta_phi = 0.703009 < eta_2 = 0.719224
+  Limiting nu->0+ N_S=1 transmissivities:       eta_phi(1) = 0.794029 < eta_2(1) = 0.806064
+  Limiting nu->0+ energy thresholds at eta=0.8: E_phi = 0.900347 < E_2 = 1.125000
+  Zhuang exact cutoff at (eta=0.8, N_S=1):      nu_max = 0.00146889
+  Separation at (0.8, 0.001, 1.0): Pirandola B_1=1.112615 (>1) vs Zhuang F_phi=0.989958 (<=1), exact Q=0.999469
+  Below-threshold (0.9, 0.1, N_S=0.25): N*_Pir=0.338418, N*_Zhuang=0.303308
+    I_th=0.590925, U_tan(Pir)=0.601281 (6.29x tighter than U1=0.656037), U_tan(Zhuang)=0.595051
+
+[4] Beyond single-mode thermal inputs: NPJ20 time-sharing & MCFGL26 Fock comb
+  NPJ20 (eta=0.81, nu=1, N_S=1): I_th(1)=0.000385 < R_TS=0.015299 at x*=0.406841 (n*=2.457961, boost=39.75x)
+  Uniform-gap check: SWAT18 1/ln(2)=1.442695 vs Zhuang(eta=0.8, nu=0.1)=0.035978
+  MCFGL26 Fock comb rho_* at (eta=0.8, nu=1): <n>_0=2.666667, <n>_1=3.666667, N_S=<n>=3.333333 (= 10/3)
+    Certified non-Gaussian I_c >= 5.000e-04 while all multimode Gaussian inputs give 0 (eta_G(1)=0.800000)
+
+[5] Benchmark lower/upper gap table across unresolved (eta, nu, N_S) points
+  (eta, nu, N_S)          eta_AD  Exact?   LB (best)   UB (best)         Gap  Tightest UB
+  (0.90, 0.1, 0.25)       0.5455      no    0.590925    0.595051    0.004126   Zhuang_Tan
+  (0.80, 0.001, 0.001)    0.5005      no    0.005913    0.006273    0.000360  Zhuang_Unif
+  (0.80, 0.1, 1)          0.5455      no    0.783384    0.819361    0.035978  Zhuang_Unif
+  (0.75, 0.1, 1)          0.5455      no    0.576241    0.632858    0.056617  Zhuang_Unif
+  (0.81, 1, 1)            0.7500      no    0.015299    0.325640    0.310342  Zhuang_Unif
+  (0.80, 1, 3.33)         0.7500      no    0.000500    0.333886    0.333386  Zhuang_Unif
+  (0.85, 1, 2)            0.7500      no    0.323256    0.529774    0.206518  Zhuang_Unif
+  (0.90, 2, 3)            0.8333      no    0.298458    0.979145    0.680687      SWAT_U4
+
+[6] Positive and negative controls
+  Positive control accepted: True (errors=0)
+  Negative control rejected: True (pt[0]: Q=0.00038490 below certified lower bound 0.01529855)
+
+ALL CHECKS PASSED in 0.0217 s.

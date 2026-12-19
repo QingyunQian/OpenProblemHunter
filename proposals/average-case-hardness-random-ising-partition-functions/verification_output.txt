@@ -1,0 +1,32 @@
+==============================================================================
+CALIBRATION SUITE: Average-Case Hardness of Random Ising Partition Functions
+==============================================================================
+
+[1] Exact spin-to-IQP transformation, mod-4 edge invariance & Parseval identity
+  Spin-sum vs BMS16 IQP transform (25 random n=4 instances) max |diff| = 1.401e-14
+  Parseval probability sum over 16 hiding shifts max |sum - 1|         = 4.441e-16
+  Full n=2 {0..7}^3 check (512 inst): E[|Z|^2]=4.0000000000, E[|Z|^4]=28.0000000000 (exact 4, 28)
+
+[2] Exact exhaustive moments & anticoncentration over I_n (n = 2, 3)
+   n Reduced |I_n|  E[|Z|^2]/2^n  E[|Z|^4]/2^(2n)  Exact 2-2^(-n)  Pr[>=2^(n-1)]    PZ LB
+   2           256  1.0000000000     1.7500000000    1.7500000000       0.777344  0.14286
+   3         32768  1.0000000000     1.8750000000    1.8750000000       0.682220  0.13333
+
+[3] Seeded Monte Carlo calibration for n = 5, 7, 9 (exact hiding-shift FWHT averaging)
+  n= 5 ( 16384 inst): E[|Z|^2]/2^n=1.000000, E[|Z|^4]/2^(2n)=1.987000 (theory 1.968750), Pr[|Z|^2>=2^(n-1)]=0.642517 (>= 1/8=0.1250 > 1/12)
+  n= 7 ( 32768 inst): E[|Z|^2]/2^n=1.000000, E[|Z|^4]/2^(2n)=1.976837 (theory 1.992188), Pr[|Z|^2>=2^(n-1)]=0.615753 (>= 1/8=0.1250 > 1/12)
+  n= 9 ( 32768 inst): E[|Z|^2]/2^n=1.000000, E[|Z|^4]/2^(2n)=2.000732 (theory 1.998047), Pr[|Z|^2>=2^(n-1)]=0.611542 (>= 1/8=0.1250 > 1/12)
+
+[4] Clifford (theta=pi/4, FP) vs non-Clifford (theta=pi/8, #P-hard) & k-copy amplification
+  theta=pi/4 (200 random n=3): non-power-of-2 |Z|^2 count = 0 (all affine-type FP)
+  theta=pi/8 (200 random n=3): irrational |Z|^2 count     = 126/200 (in Z[sqrt(2)])
+  n=2 exact witness (w_01=1, v=0): |Z|^2 = 13.6568542495 (= 8 + 4*sqrt(2) = 13.6568542495, err=0.00e+00)
+  k=2 disconnected union (n=4):    |Z(G+G)|^2 = 186.5096679919, |Z(G)|^4 = 186.5096679919 (err=5.68e-14)
+  BMS16 Theorem 7 (E[|Z|^4]<=3*2^(2n)): eps_L1=1/192 => (a=1/4, b=1/24)
+  Tighter exact moment (E[|Z|^4]<2*2^(2n)): eps_L1=1/128 => (a=1/4, b=1/16)
+
+[5] Positive and negative candidate controls
+  Regime control (a=1/4, b=1/24) accepted: True; (a=1.0) rejected: True (Invalid relative error a=1.0: must satisfy 0 < a < 1 (for a >= 1, Q_tilde = 0 is trivial).)
+  Instance control exact accepted: True; trivial-zero rejected: True (Pass fraction 0.000000 (0/1) below required b=1.000000 at a=0.25.)
+
+ALL CHECKS PASSED in 0.1929 s.
