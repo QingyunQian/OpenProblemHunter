@@ -65,10 +65,59 @@ for tilt in (0,1,2):
                 forcing=add(add(N,mul(-dot(k,N)/dot(k,k),k)),
                             mul(.125*dot(k,k)-1j*s*k[2],z[s][k]))
                 net+=(ip(forcing,v)-.125*dot(k,k)*ip(v,v))/2
-            bound+=(major(low(t[s]))*(major(p[-s],slice(2))*major(t[s],der=slice(2))+
-                     major(p[-s],slice(2,3))*major(t[s],der=slice(2,3)))+
+            bound+=(major(t[s])*(major(p[-s],slice(2))*major(low(t[s]),der=slice(2))+
+                     major(p[-s],slice(2,3))*major(low(t[s]),der=slice(2,3)))+
                      major(p[s],slice(2))*major(z[-s])*major(low(t[s]),der=slice(None)))/2
+            # Verify exact integration by parts: <Pt.(p.grad t)> = -<t.(p.grad Pt)>
+            ibp = -sum(ip(adv(p[-s], low(t[s]), k), w) for k, w in t[s].items())
+            if abs(F(p[-s], t[s], t[s]) - ibp) > 1e-12: raise ArithmeticError
         if abs(total-toroidal-net-rem)>1e-10 or abs(rem)>bound+1e-10:raise ArithmeticError
         if not tilt and (bound!=0 or abs(rem)>1e-10):raise ArithmeticError
-        print("tilt, cutoff squared, total, toroidal, p input less dissipation, remainder",
-              tilt,cutoff2,*(round(x,7) for x in (total,toroidal,net,rem)))
+        print("tilt, cutoff squared, total, toroidal, p input less dissipation, remainder, bound_IBP",
+              tilt,cutoff2,*(round(x,7) for x in (total,toroidal,net,rem,bound)))
+
+# UV-invariance check: add a fixed-amplitude high-|k| toroidal mode strictly above cutoff^2
+# and verify the revised IBP bound B is strictly invariant across k_hi = 10, 100, 1000,
+# while the old unfiltered-gradient bound diverges linearly with k_hi.
+tilt = 1
+cutoff2 = 5 + tilt**2
+base_t = {1:{},-1:{}}
+base_p = {1:{},-1:{}}
+base_z = {1:{},-1:{}}
+for s in (1,-1):
+    for j,(x,y,h) in enumerate(((1,0,0),(0,2,tilt),(1,2,tilt),(2,2,tilt))):
+        for e in (1,-1):
+            k=(e*x,e*y,e*h)
+            base_t[s][k]=mul((s+j+1+1j*e*(s-j))*.1,(-y,x,0))
+            base_p[s][k]=mul((s-j+2+1j*e*(s+j+1))*.06,(-h*x,-h*y,x*x+y*y))
+            base_z[s][k]=add(base_t[s][k],base_p[s][k])
+new_bounds = []
+old_bounds = []
+for k_hi in (10, 100, 1000):
+    t = {s: dict(base_t[s]) for s in (1,-1)}
+    p = {s: dict(base_p[s]) for s in (1,-1)}
+    z = {s: dict(base_z[s]) for s in (1,-1)}
+    for s in (1,-1):
+        for e in (1,-1):
+            kh = (e*k_hi, 0, e*k_hi)
+            # Solenoidal toroidal mode along B0 x kh = (0, e*k_hi, 0) with fixed unit-ish amplitude 0.05
+            t[s][kh] = (0j, 0.05*e + 0j, 0j)
+            z[s][kh] = t[s][kh]
+            assert abs(dot(kh, z[s][kh])) < 1e-12
+    def low(x):
+        return {k:v for k,v in x.items() if dot(k,k)<=cutoff2}
+    def major(x,comp=slice(None),der=None):
+        return sum(norm(u[comp])*(norm(k[der]) if der else 1) for k,u in x.items())
+    b_new = b_old = 0.0
+    for s in (1,-1):
+        b_new += (major(t[s])*(major(p[-s],slice(2))*major(low(t[s]),der=slice(2))+
+                  major(p[-s],slice(2,3))*major(low(t[s]),der=slice(2,3)))+
+                  major(p[s],slice(2))*major(z[-s])*major(low(t[s]),der=slice(None)))/2
+        b_old += (major(low(t[s]))*(major(p[-s],slice(2))*major(t[s],der=slice(2))+
+                  major(p[-s],slice(2,3))*major(t[s],der=slice(2,3)))+
+                  major(p[s],slice(2))*major(z[-s])*major(low(t[s]),der=slice(None)))/2
+    new_bounds.append(b_new)
+    old_bounds.append(b_old)
+if max(abs(b - new_bounds[0]) for b in new_bounds) > 1e-12: raise ArithmeticError
+if not (old_bounds[2] > 5 * old_bounds[0]): raise ArithmeticError
+print("UV-invariance (k_hi=10,100,1000): B_new =", [round(b,6) for b in new_bounds], "B_old =", [round(b,3) for b in old_bounds])

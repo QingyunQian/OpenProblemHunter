@@ -35,20 +35,26 @@ The toroidal-output remainder after subtracting the purely toroidal transfer is 
 $$
  R=\tfrac12\sum_\pm [F(p^\mp,t^\pm,t^\pm)+F(z^\mp,p^\pm,t^\pm)].
 $$
-Resolve vectors into components along and perpendicular to the mean field, denoted by $\parallel,\perp$. With joint space and ensemble $L^3$ norms define
+Resolve vectors into components along and perpendicular to the mean field, denoted by $\parallel,\perp$. Because $p^\mp$ is solenoidal ($\nabla\cdot p^\mp = 0$), integrating by parts in the first term of $R$ moves the derivative onto the low-pass filtered field $Pt^\pm$:
+$$
+ F(p^\mp,t^\pm,t^\pm)=\langle Pt^\pm\cdot(p^\mp\cdot\nabla t^\pm)\rangle
+ =-\langle t^\pm\cdot(p^\mp\cdot\nabla Pt^\pm)\rangle
+ =-\langle t^\pm\cdot(p^\mp_\perp\cdot\nabla_\perp Pt^\pm+p^\mp_\parallel\partial_\parallel Pt^\pm)\rangle.
+$$
+With joint space and ensemble $L^3$ norms (using the Frobenius norm for $|\nabla Pt^\pm|$ and $|\nabla_\perp Pt^\pm|$) define the Reynolds-number-independent bound
 $$
  B=\tfrac12\sum_\pm\big[
- \|Pt^\pm\|_3(\|p^\mp_\perp\|_3\|\nabla_\perp t^\pm\|_3+
-               \|p^\mp_\parallel\|_3\|\partial_\parallel t^\pm\|_3)
+ \|t^\pm\|_3(\|p^\mp_\perp\|_3\|\nabla_\perp Pt^\pm\|_3+
+             \|p^\mp_\parallel\|_3\|\partial_\parallel Pt^\pm\|_3)
  +\|p^\pm_\perp\|_3\|z^\mp\|_3\|\nabla Pt^\pm\|_3\big].
 $$
-Indeed the first term follows by resolving the advector. For the second, integrate by parts to put the derivative on $Pt^\pm$, which has no parallel component. Hölder yields $|R|\le B$. Consequently
+For the second term of $R$, integrating by parts similarly puts the derivative on $Pt^\pm$, which has no parallel component. Hölder yields $|R|\le B$. Every gradient in $B$ now acts **solely on the low-pass filtered field $Pt^\pm$**, bounded at the fixed inertial-range filter scale $\ell$ independently of the Reynolds number $\mathrm{Re}$, while unfiltered fields enter only through undifferentiated $L^3$ norms (which remain bounded uniformly as $\mathrm{Re}\to\infty$ when outer-scale third moments are finite). Consequently
 $$
  \Pi-\Pi_T=I_p-D_p+R,\qquad
  \max(0,|I_p-D_p|-B)\le|\Pi-\Pi_T|\le |I_p-D_p|+B.
 $$
-Thus even for order-one parallel increments, toroidal transfer is leading along any inertial-range family with $B+|I_p-D_p|=o(|\Pi|)$. If only the prediction is available, a bound by $\delta|\Pi_T|$ for $\delta<1$ gives relative error at most $\delta/(1-\delta)$. Conversely a net poloidal input exceeding $B$ forces a discrepancy of at least the difference. The norms are deliberately global and can be pessimistic at large Reynolds number. Small parallel wavenumber alone is insufficient if perpendicular gradients compensate that smallness.
+Thus even for order-one parallel increments, toroidal transfer is leading along any inertial-range family with $B+|I_p-D_p|=o(|\Pi|)$, with a bound $B$ that does not blow up with unfiltered small-scale gradients as $\mathrm{Re}\to\infty$. If only the prediction is available, a bound by $\delta|\Pi_T|$ for $\delta<1$ gives relative error at most $\delta/(1-\delta)$. Conversely a net poloidal input exceeding $B$ forces a discrepancy of at least the difference. The global $L^3$ norms remain conservative unless perpendicular poloidal amplitudes and filtered parallel gradients are small relative to $|\Pi|$.
 
 For exactly perpendicular spatial dependence with means removed, $p$ is axial and $B=0$. The two signed contributions then equal the respective injections less resolved dissipation exactly. In particular, below forcing scales with negligible resolved dissipation, a finite fraction of input into the axial variables persists as a finite fraction of the total flux. For magnetic fluctuations preserving magnitude, $p_b=(p^+-p^-)/2$ is the required solenoidal completion of $t_b$ once the parallel component and the mean field are specified (on nonaxial modes). Velocity polarization can also contribute, so the budget is for the completed fields and does not ascribe every poloidal contribution to magnetic geometry. Stationarity and the measured inputs are substantive hypotheses. This does not predict these joint moments from field strength or establish that a specific forced ensemble realizes them.
 
-The added check manufactures stationary Galerkin fields by balancing the projected Fourier nonlinearity, linear propagation and diffusion mode by mode with forcing. It compares the total flux, the toroidal flux, input less dissipation for $p$, and the two cross terms for three tilts and three filters. It replaces each $L^3$ norm by the upper bound given by the sum of Fourier coefficient magnitudes. The forcing serves only to check the budget. These nine cases are not a simulation of developed turbulence.
+The added check manufactures stationary Galerkin fields by balancing the projected Fourier nonlinearity, linear propagation and diffusion mode by mode with forcing. It compares the total flux, the toroidal flux, input less dissipation for $p$, and the two cross terms for three tilts and three filters, verifies the integration-by-parts identity $F(p^\mp,t^\pm,t^\pm)=-\langle t^\pm\cdot(p^\mp\cdot\nabla Pt^\pm)\rangle$, and confirms the revised bound $B$ is strictly invariant under adding fixed-amplitude high-$|k|$ toroidal modes ($k_{\rm hi}\in\{10,100,1000\}$) above the filter cutoff (whereas the previous unfiltered-gradient bound grew linearly in $k_{\rm hi}$). It replaces each $L^3$ norm by the upper bound given by the sum of Fourier coefficient magnitudes. The forcing serves only to check the budget. These nine cases are not a simulation of developed turbulence.
