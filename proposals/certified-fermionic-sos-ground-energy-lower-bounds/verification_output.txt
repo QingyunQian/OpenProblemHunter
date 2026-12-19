@@ -1,0 +1,24 @@
+[CHECK 1] 2-site Hubbard dimer (U=4t, n_up=n_dn=1):
+          Exact E_0 = -0.8284271247 t (= 2 - 2*sqrt(2))
+          Full-Fock D_ab SOS residual on H_(1,1) = 1.78e-15, min_eig(SOS_full) = -8.96e-16
+          Quantized integer-factor Gershgorin bound = -0.8284331341 t (loss = 6.01 micro-t)
+[CHECK 2] 4-site periodic Fermi-Hubbard ring (U=4t, n_up=n_dn=2, dim=36):
+          Exact FCI E_0 = -2.1027484835 t
+          Rubin-Low-DePrince Eq.(154) bound = -8.000000 t
+          Exact full-Fock P1+Q1+D_ab SOS bound = -4.000000 t (identity err=3.55e-15)
+          Convex P1+Q1 + bond-SOS bound = -3.4641016151 t (= -2*sqrt(3) t, full-Fock err=3.55e-15, gap=1.361353 t)
+[CHECK 3] Three-body T1 and T2' anticommutator cancellation (M=6 spin-orbitals, dim=64):
+          T1  = C^dag C + C C^dag: min_eig = -1.68e-14, >=3-body residual = 0.00e+00
+          T2' = E^dag E + E E^dag: min_eig = 6.57e+00, >=3-body residual = 0.00e+00
+[CHECK 4a] Exact dense three-body N-representability matrix dimensions:
+          [2Fe-2S] (N=20): dense T2'(alpha) dim = 11,820, T1(aab) dim = 3,800
+          [4Fe-4S] (N=36): dense T2'(alpha) dim = 69,372, T1(aab) dim = 22,680
+[CHECK 4] Published & live QArena chemlower energy brackets:
+          [4Fe-4S] (54e/36o): cert=-328.606776 Ha, fp-SOS=-327.931 Ha, ref=-327.239395 Ha [DMRG D=4000 (Kumar et al. 2026)]
+            certified gap = 1.367381 Ha (1367.38 mHa); fp-SOS gap = 0.6916 Ha
+          [2Fe-2S] (30e/20o): cert=-116.756475 Ha, fp-SOS=-116.887 Ha, ref=-116.605609 Ha [Exact FCI (Zenodo 17066718)]
+            certified gap = 0.150866 Ha (150.87 mHa); fp-SOS gap = 0.2814 Ha
+          4x4 Hubbard (U=4t, 8+8): cert=-14.967711 t, ref=-13.62192 t [Exact (Qin-Shi-Zhang PRB 2016)]
+            certified gap = 1.345791 t
+Elapsed: 2.605 s
+ALL CHECKS PASSED

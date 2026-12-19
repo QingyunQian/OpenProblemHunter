@@ -1,0 +1,1 @@
+[New problem] Can compact fermionic sum-of-squares certificates close the ground-state energy lower-bound gap of [4Fe-4S], [2Fe-2S], and the 4x4 Fermi-Hubbard lattice?

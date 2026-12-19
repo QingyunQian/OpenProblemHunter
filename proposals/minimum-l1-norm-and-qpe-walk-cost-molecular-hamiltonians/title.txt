@@ -1,0 +1,1 @@
+[New problem] What is the minimum LCU 1-norm and qubitization QPE walk cost for active-space electronic-structure Hamiltonians (FeMoco, P450, [4Fe-4S])?

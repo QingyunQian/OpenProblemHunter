@@ -1,0 +1,1 @@
+[New problem] What is the minimum certified second-order Suzuki-Trotter gate complexity for active-space molecular Hamiltonians via BLISS-shifted Cartan-subalgebra decompositions?

@@ -1,0 +1,15 @@
+[CHECK 1] N=4 centered Hamiltonian & N-hat BLISS (dim_Fock=256, dim_eta=70):
+          Centered-form error = 2.22e-15, BLISS sector-zero error = 0.00e+00
+          Half-spectral-width floor = 4.024211 <= BLISS lambda = 5.552438 < unshifted lambda = 5.976207
+[CHECK 2] Full-Fock operator-norm certificate on truncated DF:
+          Exact ||Delta H_2||_op = 0.064803 <= (N/2)||Delta G_sym||_* = 0.107849 (ratio = 1.66x)
+[CHECK 3] Exact DF == DFTHC (C_r=1) and rank-1 DF == diagonal-THC 1-norm identities verified.
+[CHECK 4] Exact QROAM walk-cost formula reproduction:
+          FeMoco (N=54, M=1485) BLISS-THC C_walk = 21,112, ceil(lambda*C_walk) = 2,403,869
+          P450   (N=58, M=1711) BLISS-THC C_walk = 24,024, ceil(lambda*C_walk) = 3,500,609
+[CHECK 5] Published 1-norm gap to Cortes et al. (PRA 2024) symmetry-aware spectral bounds:
+          FeMoco (54e/54o): spectral floor = 38.8 Ha | Deka-Zak (2024) = 57.9 Ha (1.49x) | QArena 10mHa cert = 57.53 Ha (1.48x)
+          FeMoco QPE walk cost: 2023 BLISS-DF 5,602,888 -> BEIT SCDF 2,332,225 -> live record 1,444,933 (1.61x below BEIT)
+          P450   (63e/58o): spectral floor = 49.9 Ha | Deka-Zak (2024) = 82.8 Ha (1.66x) | QArena 10mHa cert = 93.31 Ha (1.87x)
+Elapsed: 0.898 s
+ALL CHECKS PASSED
