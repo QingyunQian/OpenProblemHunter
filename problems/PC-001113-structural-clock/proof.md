@@ -25,3 +25,14 @@ It is strictly decreasing for a nonconstant signal. Calibrate its inverse from e
 * A curing or driven system need not have reversible structural kinetics. The proof still applies to a passive orientation sector whose generator is multiplied by a structural scalar. If that sector itself has three-state cyclic rates $a_+,a_-$ with uniform stationary law, the oriented neighbor-pair asymmetry is $(a_+-a_-)\Delta\xi/3+O(\Delta\xi^2)$. No increasing clock can remove it for a resolving observable.
 
 Thus the directly testable microscopic restriction is a common change of activation barriers within a sector whose equilibrium measure is not shifted by preparation. The model predicts selective reversibility even when calorimetry on the same specimen is irreversible.
+
+## A centered diagnostic and the simulation comparison
+
+Let $X_i$ denote the split binary probe at two ordered times, $p_i$ its instantaneous mean and $Y_i=X_i-p_i$. In material time let $\ell=\xi_2-\xi_1>0$. For this two-state model $\mathbb E(Y_2\mid X_1)=e^{-a\ell}Y_1$ and $Y_i^2=(1-2p_i)Y_i+p_i(1-p_i)$. Therefore
+$$
+ \mathbb E(Y_1^2Y_2-Y_1Y_2^2)
+ =2(p_2-p_1)e^{-a\ell}p_1(1-p_1).
+$$
+It measures directional asymmetry of the centered probe even if equal-time means are removed. For a raw energy signal multiply by $e^3$. For a sum of $n$ independent copies divided by $\sqrt n$ this third-moment statistic decreases as $n^{-1/2}$ because all cross terms with a singleton centered factor vanish. This dilution does not explain a reversible single-particle signal.
+
+[The simulations in Sec. VI, Fig. 5m–r](https://arxiv.org/abs/2312.02395) report material-time reversibility for individual and summed potential-energy fluctuations in an ageing binary Lennard-Jones liquid. The energy-split example with a finite population change does **not** model that result. Its directional prediction is a possible rejection test, not evidence for the mechanism in that liquid. No noise floor or power of their particular test has been estimated here. Likewise no identification of the optical observable of the molecular, colloidal or curing samples with the passive orientation sector is made. Degeneracy, an initially invariant orientation law, one common rate multiplier and absence of backreaction are sufficient conditions imposed on that sector. Structural evolution itself remains irreversible.

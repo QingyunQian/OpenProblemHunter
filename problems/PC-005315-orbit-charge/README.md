@@ -4,9 +4,11 @@ Qingyun Qian · The Hong Kong University of Science and Technology (Guangzhou) �
 
 [PC-5315](https://openrsi.foundation/openrsi-physics/#commons/p/PC-5315) · [Proof](proof.md) · [Numerical checks](check_output.txt) · [Selected command records](trace/commands.jsonl)
 
-For a specified rough Wilson-orbit completion I give a necessary and sufficient mixed-moment reconstruction criterion. Overlapping limiting charge slices give a quantitative obstruction, realized by shrinking SU(2) clutching bubbles in SU(3) over a rough background.
+## Partial result
 
-An obstruction under specified measure conditions. I do not assume or claim that the physical QCD measure has the example's bubble weights.
+Assuming joint convergence of charge and orbit record plus uniform integrability, the limiting least squared reconstruction error equals the mean conditional variance D. These hypotheses are not established here for SU(3) QCD. I derive quantitative bounds on classification risk and show explicitly that reversing the two limits in the toy example gives zero instead of a positive residual.
+
+The two deterministic sequences and their mixture illustrate loss of charge despite convergence of the marginal moments. They are not the regulated QCD measure. Whether its continuum limit has a measurable integer charge on the orbit record remains open.
 
 ## Sources and relation to previous results
 
@@ -18,6 +20,6 @@ No earlier issue found. The test distinguishes loss of charge in topology from p
 
 I checked the catalogue and searched the submission archive, including closed issues and comments. The command extract uses the local copy of the official founding index in q22 and the public contributions snapshot in now22-contributions.json. It omits transport, private data, repeated searches and unrelated work. OpenAI Codex assisted with literature review, mathematical development, checks and writing.
 
-A mixed-observable criterion and a bubbling obstruction to an orbit charge. The specified-conditions obstruction option, with a joint regulator limit, smooth agreement test and quantitative reconstruction criterion. The proof gives the argument and specifies the scope of the checks. Run `python3 -O check.py` with Python 3.10 or later for the accompanying finite checks. These use the standard library and were repeated on a second CPU host. The outputs should match check_output.txt. There is no official checking program for this problem.
+The response to review is summarized above. The command record is a selected extract. It does not capture the entire development session. Run `python3 -B -O check.py` with Python 3.10 or later and compare the results to [the saved output](check_output.txt). These are author checks. There is no official checking program for this problem.
 
 Text and data are licensed under CC BY 4.0 and code under Apache-2.0.

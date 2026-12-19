@@ -29,3 +29,15 @@ With $U$ the expected measure of reset times, the full density is $K_t f+\int_{(
 Changing $f,g$ alone preserves the exponent. Changing the active event intensity or stress marks relative to loading changes it. For example $\sigma/v=1$ gives $1/4$ and $\sqrt3$ gives $1/3$. To see why existence itself needs an assumption, allow persistent local response amplitudes on marked probes, choosing $\theta_j=1/4+1/(10j)$ with probabilities $2^{-j}$, $j\ge1$, by setting $\sigma_j/v=\tan(\pi\theta_j)$. Keep $f=g=xe^{-x}$. The transformed bounds are uniform on this compact parameter interval. So are the renewal bounds, since there is a common positive probability of starting above two and moving less than one over a sufficiently short interval by stable scaling with bounded coefficients. The mixture divided by $x^{1/4}$ tends to zero by dominated convergence, while divided by $x^{1/4+\delta}$ it diverges for every $\delta>0$ by a single sufficiently large $j$. There is no pure power with finite positive coefficient, although a logarithmic slope in the sense $\log P/\log x$ exists.
 
 This extends the known Cauchy drift mechanism of [Lin and Wyart](https://arxiv.org/abs/1506.03639) to the finite-age question under explicit statistical hypotheses. Spatial correlations in event generation, a resolved core and time-dependent activity require separate control. Fitted pre-yield powers alone cannot determine which preparation parameter changed. The script checks the stable characteristic factor and the harmonic boundary equation $\sigma\cot(\pi\theta)=v$.
+
+## Relation to previous exponents and a quantitative mixture bound
+
+With $A=C$ for the one-sided kick coefficient above, $\sigma=\pi A$. Thus $\theta=\arctan(\sigma/v)/\pi$ equals [Lin and Wyart, Eq. (19)](https://arxiv.org/abs/1506.03639). Their Eq. (20) already predicts a strain-dependent transient exponent using the stress–strain response. No novelty is claimed for the exponent or for considering transient loading. The result here is a fixed-positive-strain limit with a finite nonzero coefficient under the stated independent marked-source law, including arbitrary numbers of probe resets, and an example with no pure power after mixing.
+
+For the discrete mixture, the uniform transformed and renewal bounds above give $P_{t,j}(x)\le C_t x^{\theta_j}$. Write $y=\log(1/x)>0$. Then
+$$
+ \frac{P_t^{\rm mix}(x)}{x^{1/4}}
+ \le C_t \sum_{j\ge1}\exp[-j\log 2-y/(10j)]
+ \le \frac{C_t}{\sqrt2-1}\exp[-\sqrt{y\log 2/5}].
+$$
+Indeed reserve half the geometric weight for summation and apply the arithmetic-geometric mean bound to the other two terms. Since any one component gives a positive lower bound of order $x^{1/4+1/(10j)}$ for sufficiently small $x$, the correction vanishes faster than every inverse power of $\log(1/x)$ yet more slowly than every positive power of $x$. No rate uniform in strain is implied. The event intensity and marks are inputs, not the output of an interacting elastoplastic dynamics. Whether real coupled rearrangements obey these assumptions or retain a pure power remains open.

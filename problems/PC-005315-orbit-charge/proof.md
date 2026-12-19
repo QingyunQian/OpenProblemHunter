@@ -27,3 +27,17 @@ Here is a geometric realization of the obstruction hypotheses. In one chart choo
 Choose a point outside the chart and off all the countably many loop images. In a shrinking ball about it insert a clutching map $S^3\to SU(2)\subset SU(3)$ of degree one, leaving the exterior connection unchanged. In the inner trivialization take the pure-gauge matching form $g^{-1}dg$ near the boundary multiplied by a radial cutoff vanishing near the center. This is smooth on the new bundle with charge shifted by one by the clutching formula. Under rescaling curvature grows as inverse radius squared but its integrated squared norm stays bounded in four dimensions. Each fixed recorded loop eventually misses the ball. Both sequences therefore converge to the same rough record. Mixing them with fixed probabilities realizes the positive obstruction and convergent moments at every order. Independent sign choices or additional disjoint balls allow other integer distributions.
 
 This example is a regulator **scenario**, not a construction of the QCD functional measure. For a proposed QCD continuum law one must test the mixed charge-orbit correlations or provide an orbit-measurable smoothing with vanishing residual. Marginal charge moments or a discontinuous small-instanton sequence alone cannot answer the probability question.
+
+## Quantitative recovery and why the order of limits matters
+
+Joint convergence with the orbit record and the required uniform integrability are hypotheses, not known here for the QCD measure. Under those hypotheses let $R$ be the minimum probability of misclassifying $Z$ using $X$. Choose a posterior mode with a fixed enumeration to break ties. For a posterior $(p_k)$ the disagreement probability of two conditional draws satisfies
+$$
+ 1-\max_k p_k\le 1-\sum_k p_k^2\le 2(1-\max_k p_k).
+$$
+Distinct integer values differ by at least one, so $R\le2D$. If all charges lie in an interval of length $H>0$, the reverse estimate $D/H^2\le R$ follows as well. Both constants are sharp: two adjacent equally probable charges attain the first bound and a vanishingly rare second charge at separation $H$ approaches equality in the second. For unbounded charges clip both draws to $[-K,K]$. The triangle inequality for their $L^2$ difference gives
+$$
+ \sqrt D \le 2K\sqrt R + \sqrt{\mathbb E (|Z|-K)_+^2}.
+$$
+Indeed the clipped disagreement probability is at most $2R$ and half the mean squared difference of two conditional draws of the discarded tails is their mean conditional variance. This isolates the additional tail input needed for a quantitative lower bound.
+
+In the two-sequence obstruction, the smooth record distinguishes the two connections at each fixed regulator because it determines the smooth orbit. A bounded continuous cylinder can separate two distinct records, hence the best fixed-regulator squared error is zero. Taking the limit of these unconstrained minima gives zero, whereas the prescribed order gives $p(1-p)$ for unit charge separation. This is a concrete failure of exchanging the limits. The mixture is deliberately constructed and is not the regulated SU(3) path measure. The continuum QCD question remains open.
