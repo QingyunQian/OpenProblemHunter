@@ -1,6 +1,8 @@
-# A two-cutoff certificate in spacetime dimensions three and four
+# Partial Result: A two-cutoff error-certified Gaussian benchmark in $d = 3, 4$ (PC-1504)
 
-This is an existence answer for a specified UV CFT and deformation, including a spatially varying mass which couples different harmonics. Both excluded harmonics and omitted occupation states are controlled. The result is for gaps, not an absolute vacuum energy. It does not settle interacting gauge theories.
+**Scope and relation to prior work (Partial Result).** This submission is a **partial result** — a rigorous, non-perturbative **error-certified Gaussian benchmark** — not a full solution to PC-1504:
+1. **Gaussian/quadratic scope.** The mass deformation $\frac{1}{2}\int V(x):\phi^2(x):$ of the free conformal scalar is strictly quadratic, so the deformed theory is Gaussian and exactly solvable from one-particle diagonalization. It does **not** address general interacting perturbations from a UV CFT, UV counterterms, or interacting gauge theories, and it bounds spectral gaps rather than absolute vacuum energy.
+2. **Relation to Hogervorst, Rychkov, and van Rees (`arXiv:1409.1581`, Sec. 6).** Using the free massive scalar flow as a controlled Hamiltonian-truncation benchmark with a known exact spectrum was already introduced in *A cheap alternative to the lattice?* (*Phys. Rev. D* **91**, 025005 (2015), `arXiv:1409.1581`, Sec. 6). What is added here is the **explicit, computable, non-perturbative two-cutoff gap enclosure** ($e_K$ for omitted harmonics $l > K$ and $\eta_N$ for Fock-space truncation $H_0 \le N$) handling spatially varying mass profiles $V(x)$ that couple distinct angular-momentum modes in $d = 3, 4$.
 
 ## Data and the exact target
 
@@ -32,10 +34,12 @@ $$0\le\mu_j-\Lambda_j\le
 \eta_N=\frac{(\sqrt U+\sqrt{cM/N})^2}{1-U/N}-U.$$
 Here the expansion of the excess at $\Lambda_j$ is increasing in $\Lambda_j\le U$. Subtracting the vacuum gives
 $$\mu_j-\mu_0-\eta_N-e_K\le g_j\le\mu_j-\mu_0+\eta_N.$$
-Choose $K$ first then increase $N$ to the prescribed tolerance, or use any diagonal sequence with both error terms tending to zero. The intermediate one-particle matrices make this benchmark deliberately checkable. They can be used directly for a cheaper calculation.
+Choose $K$ first then increase $N$ to the prescribed tolerance, or use any diagonal sequence with both error terms tending to zero. The intermediate one-particle diagonalization was used strictly to compute certified bounds $e_K, \eta_N$ for the UV-truncated matrix $\Pi H \Pi$, illustrating rigorous error certification on a solvable Gaussian testbed (`arXiv:1409.1581`, Sec. 6).
 
-For constant $V=m^2$ the flat-volume gap tends to $m$ with finite-radius error at most $(d-2)^2/(8mR^2)$. More generally for the displayed varying mass the minimum tends to $\sqrt{m^2(1-|\epsilon|)}$: use a smooth normalized bump of physical radius $\sqrt R$ in fixed units at the minimizing pole. Its gradient cost and excess potential are both $O(R^{-1})$ in squared frequency, by spherical scaling and quadratic departure from the pole. The lower bound is immediate. No conclusion for QCD is inferred from Gaussian solvability.
+## References
+
+- M. Hogervorst, S. Rychkov, and B. C. van Rees, *A cheap alternative to the lattice?*, Phys. Rev. D **91**, 025005 (2015), [arXiv:1409.1581](https://arxiv.org/abs/1409.1581), Sec. 6.
 
 ## Check
 
-For $K=0$ the actual UV occupation matrix is tridiagonal in each parity. The script uses Sturm bisection on the two parity blocks for a constant deformation, and checks the decreasing occupation errors and the harmonic certificate scale in both dimensions.
+Verify convergence of the two-cutoff certified gap bound on the two-dimensional spatial-mass testbed in $d=3$ and $d=4$, plus the Schur harmonic bound $\delta$ at $K=16, E=4$.

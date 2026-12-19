@@ -1,12 +1,12 @@
-# Fault-tolerant resource trade-off between amplitude estimation and error-mitigated shallow-circuit sampling
+# Partial result: Fault-tolerant resource trade-off between amplitude estimation and error-mitigated shallow-circuit sampling
 
 Qingyun Qian · The Hong Kong University of Science and Technology (Guangzhou) · [Profile](https://github.com/QingyunQian)
 
 [PC-5039](https://openrsi.foundation/openrsi-physics/#commons/p/PC-5039) · [Proof](proof.md) · [Numerical checks](check_output.txt) · [Selected command records](trace/commands.jsonl)
 
-I give fixed-confidence schedules, including a phase-unwrapping bound and exact direct mitigation under a specified logical noise model. Over two workloads and two hardware noise settings the optimized time and volume winners can differ. A width cap changes the coherent factory optimum.
+I give fixed-confidence schedules, including a phase-unwrapping bound and exact direct mitigation under a stipulated global-replacement model, alongside a probabilistic-error-cancellation (PEC) sensitivity mode for Pauli logical noise. Over two workloads and two hardware noise settings the optimized time and volume winners can differ, and switching from global replacement to PEC shifts the direct-sampling shot overhead and winners at modest-to-large $p$. A width cap changes the coherent factory optimum.
 
-Model-based discrete optimization of specified certified schedules. The residual replacement law, connectivity, controller assumptions and factory throughput are inputs, not hardware measurements.
+**Scope (partial result).** This model-based discrete optimization compares specified certified schedules under a stipulated global-replacement noise model (plus a Pauli probabilistic-error-cancellation sensitivity check) on two synthetic workloads ($R$ and $P$). It does **not** reproduce the surface-code mixed-field Ising baseline of FLASQ (`arXiv:2511.08508`, Sec. IV) and does not settle the comparison across all hardware architectures or noise models; the residual replacement law, connectivity, controller assumptions, and factory throughput are inputs rather than hardware measurements.
 
 ## Sources and relation to previous results
 

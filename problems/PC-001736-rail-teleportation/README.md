@@ -1,23 +1,23 @@
-# Universal fault-tolerant gates that preserve amplitude-damping error structure
+# A fixed-depth-per-level erasure construction under ideal heralding (Partial Result)
 
 Qingyun Qian · The Hong Kong University of Science and Technology (Guangzhou) · [Profile](https://github.com/QingyunQian)
 
 [PC-1736](https://openrsi.foundation/openrsi-physics/#commons/p/PC-1736) · [Proof](proof.md) · [Numerical checks](check_output.txt) · [Selected command records](trace/commands.jsonl)
 
-For equal-rate damping I give a continuous number-preserving implementation, scalar no-jump evolution, and a recursive universal Clifford and T construction using multiplexed resources. Explicit schedules give a positive threshold and a cubic failure bound versus a quadratic bound for a specified generic single-error policy.
+**Partial result (under ideal instantaneous heralding).** Constructs a concatenated Steane teleportation circuit on dual-rail encoded wires obeying a cubic failure recursion $p_{j+1} \le \binom{M}{3} p_j^3$ and positive threshold $p < \binom{M}{3}^{-1/2}$ under **ideal, instantaneous, zero-miss total-number checks** at every slot boundary.
 
-Requires ideal loss flags, instantaneous boundary measurements with specified detector loss, free classical control and routing. The comparison is of certified budgets on matched hardware, not of optimal thresholds.
+**Explicit limitations.** (1) The proof relies critically on zero missed flags: because resource copies are prepared by a non-fault-tolerant encoder and rejected only on flags, any nonzero missed-flag rate breaks the cubic recursion. Modeling finite-duration checks with damping, missed flags, and false flags—as in the erasure-qubit framework of **Kubica et al. (*Phys. Rev. X* **13**, 041022 (2023), `arXiv:2208.05461`, Sec. II.3)**—and proving a surviving threshold with verified resources remains open. (2) No advantage over generic single-rail fault-tolerant schemes is claimed: the comparator simply withholds erasure flags from the same dual-rail Steane circuit (restating distance-3 erasure vs. error correction under matched padded budgets).
 
 ## Sources and relation to previous results
 
-No earlier solution found on this card. Erasure conversion, CSS measurements and teleportation are established. I combine these with a timed recursive three-copy schedule, local Clifford frame closure and a conservative matched comparison.
-
-[Fault tolerance review](https://arxiv.org/abs/2210.15844), [amplitude-damping Bacon–Shor](https://arxiv.org/abs/2503.22108), [dual rail](https://arxiv.org/abs/2212.12077), [bias-preserving gates](https://arxiv.org/abs/2607.00786). Uses standard Steane CSS encoding and gate teleportation.
+No earlier submission found on PC-1736. Builds on:
+- A. Kubica, A. Haim, Y. Vaknin, F. Brandão, and A. Retzker, *Erasure qubits: Overcoming the $T_1$ limit in superconducting circuits*, Phys. Rev. X **13**, 041022 (2023), [arXiv:2208.05461](https://arxiv.org/abs/2208.05461), Sec. II.3.
+- [Steane / concatenated FT background](https://arxiv.org/abs/quant-ph/0504218).
 
 ## Reproduction and work log · December 2026
 
-I checked the catalogue and searched the submission archive, including closed issues and comments. The command extract uses the local copy of the official founding index in q22 and the public contributions snapshot in s22.json. It omits transport, private data, repeated searches and unrelated work. OpenAI Codex assisted with literature review, mathematical development, checks and writing.
+I checked the catalogue and searched the submission archive, including closed issues and comments. OpenAI Codex assisted with literature review, mathematical development, checks and writing; subsequent revision relabeled the submission as a partial result restricted to ideal instantaneous heralding, cited Kubica et al. (`arXiv:2208.05461`, Sec. II.3), and removed claims of advantage over generic single-rail FT schemes.
 
-A rail-preserving Steane teleportation circuit with a cubic flagged-failure recursion. A specified channel-adapted universal circuit construction with continuous fault support, no-jump analysis, positive threshold and resource comparison. The proof gives the argument and specifies the scope of the checks. Run `python3 -O check.py` with Python 3.10 or later for the accompanying finite checks. These use the standard library and were repeated on a second CPU host. The outputs should match check_output.txt. There is no official checking program for this problem.
+Run `python3 -O check.py` with Python 3.10 or later (standard library only). The outputs should match `check_output.txt`. There is no official checking program for this problem.
 
 Text and data are licensed under CC BY 4.0 and code under Apache-2.0.

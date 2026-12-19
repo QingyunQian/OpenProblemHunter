@@ -1,23 +1,23 @@
-# Efficient Gibbs-state preparation for practically motivated semidefinite programs
+# Two-template fidelity SDP reducing to Forrelation (Partial Result)
 
 Qingyun Qian · The Hong Kong University of Science and Technology (Guangzhou) · [Profile](https://github.com/QingyunQian)
 
 [PC-1415](https://openrsi.foundation/openrsi-physics/#commons/p/PC-1415) · [Proof](proof.md) · [Numerical checks](check_output.txt) · [Selected command records](trace/commands.jsonl)
 
-A common-fidelity certification SDP has a symmetry-fixed dual mixture. I give Gibbs preparation including nearly dependent templates, the complete scalar extraction budget and a Forrelation reduction separating coherent and classical indexed access at constant accuracy.
+**Partial result.** Evaluates the two-template common-fidelity SDP $\max\{t : X \succeq 0, \operatorname{tr} X = 1, \operatorname{tr}(PX), \operatorname{tr}(QX) \ge t\}$ for $P = |u\rangle\langle u|, Q = |v\rangle\langle v|$ via explicit Gibbs-state preparation $\rho = e^{\beta(P+Q)/2}/Z$ and constructs a query-separation instance using $u = f/\sqrt{N}, v = H^{\otimes n}g/\sqrt{N}$.
 
-The speedup is in the specified value-oracle model. Loading fresh classical arrays can erase it. The Gibbs route is sufficient but an overlap calculation is simpler for this family.
+**Explicit scope & input-model caveats.** (1) The SDP optimum equals the elementary closed form $(1+|z|)/2$ of a single overlap $z = \langle u,v\rangle$, which equals the two-fold **Forrelation** quantity of **Aaronson and Ambainis (`arXiv:1411.5729`)**; therefore the query separation is a **direct corollary** of their theorem, and neither Gibbs-state preparation nor SDP structure contributes to the speedup. (2) The classical $\Omega(\sqrt{N}/\log N)$ lower bound holds because the classical solver receives the sign arrays $(f, g)$ rather than direct entries of the SDP input matrices ($v = H^{\otimes n}g/\sqrt{N}$ requires a Hadamard transform of $g$), unlike the standard matrix-entry/sparse-access and quantum-state/block-encoding input models in the SDP-solver literature. No practical motivation is claimed for this artificial promise family.
 
 ## Sources and relation to previous results
 
-No earlier submission found for this card. I use the established Forrelation separation via a common-pass SDP and give a positive-weight thermal sampler with explicit truncation error.
-
-[Forrelation theorem](https://arxiv.org/abs/1411.5729), [SDP background](https://doi.org/10.22331/q-2018-08-06-79), [classical sparse solver](https://arxiv.org/abs/2609.40302), [structured SDP work](https://arxiv.org/abs/2510.08292).
+No earlier submission found on PC-1415. Builds directly on:
+- S. Aaronson and A. Ambainis, *Forrelation: A problem that optimally separates quantum from classical computing*, [arXiv:1411.5729](https://arxiv.org/abs/1411.5729).
+- [Quantum SDP-solver background](https://arxiv.org/abs/1609.05104).
 
 ## Reproduction and work log · December 2026
 
-I checked the catalogue and searched the submission archive, including closed issues and comments. The command extract uses the local copy of the official founding index in q22 and the public contributions snapshot in s22.json. It omits transport, private data, repeated searches and unrelated work. OpenAI Codex assisted with literature review, mathematical development, checks and writing.
+I checked the catalogue and searched the submission archive, including closed issues and comments. OpenAI Codex assisted with literature review, mathematical development, checks and writing; subsequent revision relabeled the submission as a partial result, stated explicitly that the speedup is a direct corollary of Forrelation (not Gibbs/SDP structure), clarified the input model vs. standard SDP-solver access models, and removed unsupported claims of practical motivation.
 
-A two-template fidelity SDP with explicit thermal preparation and an oracle separation. One practically motivated family with full preparation, other solver steps, output cost and an explicit regime with genuine dimension speedup. The proof gives the argument and specifies the scope of the checks. Run `python3 -O check.py` with Python 3.10 or later for the accompanying finite checks. These use the standard library and were repeated on a second CPU host. The outputs should match check_output.txt. There is no official checking program for this problem.
+Run `python3 -O check.py` with Python 3.10 or later (standard library only). The outputs should match `check_output.txt`. There is no official checking program for this problem.
 
 Text and data are licensed under CC BY 4.0 and code under Apache-2.0.

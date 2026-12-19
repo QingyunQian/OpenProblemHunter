@@ -1184,39 +1184,57 @@ def verify_part6_london_dispersion():
     k_ns_free = nonsecular_fluctuating_rate(gamma_vib_cm, gamma_vib_cm)
     rng_s = np.random.default_rng(123)
     OmR_target = 25.0  # Strictly fixed collective Rabi splitting Omega_R = 25.0 cm^-1 across ALL N!
-    print(f"\n6E. Exact Non-Secular Schur-Complement Scaling up to N=65,536 (strictly fixed OmR={OmR_target:.1f} cm^-1, xi=5.6e-4 a.u.):")
+    n_real = 40
+    # Analytical continuum N_* from Eq. (31) for graw = U(-1,1)*sin(pi*U(0.1,0.9)), w_j ~ N(550, 5^2):
+    # E[sin^2(pi*X)] = 0.5 + sin(0.2*pi)/(1.6*pi) for X ~ U(0.1,0.9), E[U^2] = 1/3
+    eg2_mean = (1.0 / 3.0) * (0.5 + np.sin(0.2 * np.pi) / (1.6 * np.pi))
+    im_pi_cont = (0.25 * OmR_target**2) * np.sqrt(0.5 * np.pi) / 5.0 * np.exp(-0.5 * ((549.96 - 550.0) / 5.0)**2)
+    N_star_theory = (1.0 / eg2_mean) * (0.5 * OmR_target**2 / gamma_vib_cm) / (0.5 * kappa_cm + im_pi_cont)
+    print(f"\n6E. Exact Non-Secular Schur-Complement Scaling up to N=65,536 "
+          f"(strictly fixed OmR={OmR_target:.1f} cm^-1, xi=5.6e-4 a.u., n_real={n_real} disorder realizations, "
+          f"Eq.(31) continuum N_*={N_star_theory:.1f}):")
     for N in [2, 8, 32, 128, 512, 2048, 8192, 65536]:
-        freqs = np.empty(N); freqs[0] = 549.96; freqs[1] = 555.23
-        graw = np.ones(N)
-        if N > 2:
-            freqs[2:] = rng_s.normal(550.0, 5.0, size=N - 2)
-            graw[2:] = rng_s.uniform(-1.0, 1.0, size=N - 2) * np.sin(np.pi * rng_s.uniform(0.1, 0.9, size=N - 2))
-        # Normalize gvec so 2 * sqrt(sum g_i^2) == OmR_target identically for every N
-        gvec = graw * (0.5 * OmR_target / np.sqrt(np.sum(graw**2)))
-        OmR_N = 2.0 * np.sqrt(np.sum(gvec**2))
-        # Exact Schur-complement self-energies Sigma_A(w_A), Sigma_B(w_B)
-        Pi_A = np.sum(gvec[1:]**2 / (freqs[0] - freqs[1:] + 0.5j * gamma_vib_cm))
-        Pi_B = gvec[0]**2 / (freqs[1] - freqs[0] + 0.5j * gamma_vib_cm) + (
-            np.sum(gvec[2:]**2 / (freqs[1] - freqs[2:] + 0.5j * gamma_vib_cm)) if N > 2 else 0.0
-        )
-        SigA_res = gvec[0]**2 / (freqs[0] - 550.0 + 0.5j * kappa_cm - Pi_A)
-        SigB_res = gvec[1]**2 / (freqs[1] - 550.0 + 0.5j * kappa_cm - Pi_B)
-        SigA_off = gvec[0]**2 / (freqs[0] - 450.0 + 0.5j * kappa_cm - Pi_A)
-        SigB_off = gvec[1]**2 / (freqs[1] - 450.0 + 0.5j * kappa_cm - Pi_B)
-        dgamA_res = float(-2.0 * np.imag(SigA_res))
-        dgamB_res = float(-2.0 * np.imag(SigB_res))
-        dgamA_off = float(-2.0 * np.imag(SigA_off))
-        dgamB_off = float(-2.0 * np.imag(SigB_off))
-        k_res_ns = nonsecular_fluctuating_rate(gamma_vib_cm + dgamA_res, gamma_vib_cm + dgamB_res)
-        k_off_ns = nonsecular_fluctuating_rate(gamma_vib_cm + dgamA_off, gamma_vib_cm + dgamB_off)
-        assert k_res_ns > k_off_ns, f"Resonant non-secular rate must exceed off-resonant control at N={N}!"
-        print(f"    N={N:5d} | OmR={OmR_N:5.1f} | dgamA/gv={dgamA_res/gamma_vib_cm:9.3e} | "
-              f"N*dgamA/gv={N*dgamA_res/gamma_vib_cm:6.1f} | k_res/k_free={k_res_ns/k_ns_free:.6f} | "
-              f"k_off/k_free={k_off_ns/k_ns_free:.6f}")
+        ratios_dg = np.empty(n_real)
+        ratios_kr = np.empty(n_real)
+        ratios_ko = np.empty(n_real)
+        for r in range(n_real):
+            freqs = np.empty(N); freqs[0] = 549.96; freqs[1] = 555.23
+            graw = np.ones(N)
+            if N > 2:
+                freqs[2:] = rng_s.normal(550.0, 5.0, size=N - 2)
+                graw[2:] = rng_s.uniform(-1.0, 1.0, size=N - 2) * np.sin(np.pi * rng_s.uniform(0.1, 0.9, size=N - 2))
+            # Normalize gvec so 2 * sqrt(sum g_i^2) == OmR_target identically for every N
+            gvec = graw * (0.5 * OmR_target / np.sqrt(np.sum(graw**2)))
+            # Exact Schur-complement self-energies Sigma_A(w_A), Sigma_B(w_B)
+            Pi_A = np.sum(gvec[1:]**2 / (freqs[0] - freqs[1:] + 0.5j * gamma_vib_cm))
+            Pi_B = gvec[0]**2 / (freqs[1] - freqs[0] + 0.5j * gamma_vib_cm) + (
+                np.sum(gvec[2:]**2 / (freqs[1] - freqs[2:] + 0.5j * gamma_vib_cm)) if N > 2 else 0.0
+            )
+            SigA_res = gvec[0]**2 / (freqs[0] - 550.0 + 0.5j * kappa_cm - Pi_A)
+            SigB_res = gvec[1]**2 / (freqs[1] - 550.0 + 0.5j * kappa_cm - Pi_B)
+            SigA_off = gvec[0]**2 / (freqs[0] - 450.0 + 0.5j * kappa_cm - Pi_A)
+            SigB_off = gvec[1]**2 / (freqs[1] - 450.0 + 0.5j * kappa_cm - Pi_B)
+            dgamA_res = float(-2.0 * np.imag(SigA_res))
+            dgamB_res = float(-2.0 * np.imag(SigB_res))
+            dgamA_off = float(-2.0 * np.imag(SigA_off))
+            dgamB_off = float(-2.0 * np.imag(SigB_off))
+            ratios_dg[r] = dgamA_res / gamma_vib_cm
+            ratios_kr[r] = nonsecular_fluctuating_rate(gamma_vib_cm + dgamA_res, gamma_vib_cm + dgamB_res) / k_ns_free
+            ratios_ko[r] = nonsecular_fluctuating_rate(gamma_vib_cm + dgamA_off, gamma_vib_cm + dgamB_off) / k_ns_free
+        dg_m = float(np.mean(ratios_dg))
+        dg_se = float(np.std(ratios_dg, ddof=1) / np.sqrt(n_real)) if n_real > 1 else 0.0
+        kr_m = float(np.mean(ratios_kr))
+        kr_se = float(np.std(ratios_kr, ddof=1) / np.sqrt(n_real)) if n_real > 1 else 0.0
+        ko_m = float(np.mean(ratios_ko))
+        assert kr_m > ko_m, f"Mean resonant non-secular rate must exceed off-resonant control at N={N}!"
+        print(f"    N={N:5d} | OmR={OmR_target:5.1f} | dgamA/gv={dg_m:9.3e}+/-{dg_se:7.1e} | "
+              f"N*dgamA/gv={N*dg_m:6.1f}+/-{N*dg_se:4.1f} | k_res/k_free={kr_m:.6f}+/-{kr_se:.6f} | "
+              f"k_off/k_free={ko_m:.6f}")
         if N == 65536:
-            assert abs(k_res_ns / k_ns_free - 1.0) < 2e-3, "Non-secular collective rate must collapse as O(N_*/N)!"
-    print("[PASS 6] Exact non-secular London dispersion analysis verified (reproduces N=2 & Fig. 8, "
-          "proves O(N_*/N) collapse for N >> N_* ~ 350).")
+            assert abs(kr_m - 1.0) < 2e-3, "Non-secular collective rate must collapse as O(N_*/N)!"
+            assert abs(N * dg_m - N_star_theory) / N_star_theory < 0.20, "N*dgamA/gv must converge to Eq.(31) N_*!"
+    print(f"[PASS 6] Exact non-secular London dispersion analysis verified (reproduces N=2 & Fig. 8, "
+          f"converges to Eq.(31) N_*={N_star_theory:.1f} within 20%, proves O(N_*/N) collapse).")
 
 
 # ===========================================================================

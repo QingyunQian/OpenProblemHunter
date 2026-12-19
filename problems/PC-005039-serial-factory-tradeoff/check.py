@@ -16,7 +16,7 @@ def costs(name,n,g,t,b,rate):
     for budget in (None,300000):
         for mode in ('time','volume'):
             winners=[]
-            for kind,(c,u),q in [('D',direct,n),('A',ae,2*n)]:
+            for kind,(c,u),q in [('D',direct,n),('D_PEC',direct,n),('A',ae,2*n)]:
                 choices=[]
                 for d in range(3,62,2):
                     for f in (1,2,4,8):
@@ -29,17 +29,23 @@ def costs(name,n,g,t,b,rate):
                         if kind=='A':
                             if p>D('.05'):continue
                             shots=3
-                        else:
+                        elif kind=='D':
                             if p>=1:continue
                             shots=up(D('7.38')/(eps*(1-p))**2)
+                        else:
+                            # Standard circuit-level Pauli PEC overhead gamma^2 = exp(4p)
+                            # (using the same validity window p < 1 for direct comparison)
+                            if p>=1:continue
+                            shots=up(D('7.38')*(D(4)*p).exp()/(eps*eps))
                         time=d*slots*shots
                         score=time if mode=='time' else width*time
                         choices.append((score,width,time,d,f,shots))
                 winners.append(min(choices) if choices else None)
-            a,best=winners
+            a,apec,best=winners
             win='-' if not a or not best else ('D' if a[0]<best[0] else 'A')
-            if "--all" in sys.argv or (name,rate,k,budget,mode) in {("R",".1",5,None,"time"),("R",".1",10,None,"time"),("R",".1",10,None,"volume"),("R",".1",15,None,"volume"),("P",".1",25,300000,"time")}:
-                print(name,rate,k,budget or 'free',mode,win,a,best)
+            win_pec='-' if not apec or not best else ('D_PEC' if apec[0]<best[0] else 'A')
+            if "--all" in sys.argv or (name,rate,k,budget,mode) in {("R",".1",5,None,"time"),("R",".1",10,None,"time"),("R",".1",10,None,"volume"),("R",".1",15,None,"volume"),("P",".1",25,300000,"time")} or win != win_pec:
+                print(name,rate,k,budget or 'free',mode,win,win_pec,a,apec,best)
 for name,n,g,t in [('R',16,240,80),('P',33,420,224)]:
     for rate in ('.1','.01'):
         for b in (5,10,15,20,25):
