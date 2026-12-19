@@ -1,6 +1,8 @@
 # A finite-radius obstruction to a conical escape from mass pairing
 
-I give the obstruction alternative for one class of asymptotically Minkowski theories. The argument needs neither a limiting supercharge on the full Hilbert space nor convergence of its action on a particle state. It separates a geometric issue from a spectral one.
+**Partial result.** Assume the stated norm sum rule and small mass leakage for regulated odd charges. A rank shortfall of k in the opposite-parity mass band forces a squared Hilbert–Schmidt leakage of at least k w²(m−a_R). No derivation of either hypothesis in a gravitational theory is claimed.
+
+This is a necessary spectral test under two substantial hypotheses on the massive sector. Neither estimate is derived in a concrete model of gravity. The argument needs neither a limiting supercharge on the full Hilbert space nor convergence of its action on a particle state. It separates a geometric issue from a spectral one.
 
 ## Class
 
@@ -29,4 +31,18 @@ This rules out the proposed split in the specified quantum and boundary class, i
 
 ## Check
 
-Verify the bandwidth inequality on rotating two-component vectors and illustrate why convergence of the map is unnecessary.
+The replacement check constructs the operators and the projection explicitly. It includes the finite-rank shortfall and the continuous-spectrum exception.
+
+## What the conditional test adds
+
+[Witten's discussion](https://arxiv.org/pdf/hep-th/9409111) contrasts the four-dimensional pairing argument when symmetry charges act on particle states with the obstruction from asymptotic geometry in three dimensions. The estimate here is a finite-regulator diagnostic conditional on approximate Ward data. It gives no argument that the vacuum symmetry extends to the massive sector. In particular the decay estimate on a supercurrent is a sufficient extra input, not a consequence of the spin-connection estimate.
+
+Write $d=\dim E$, let the opposite-parity band have rank $r<d$, and assume $a_R<m$. Even if only the **total squared** mass residual $B_R^2=\|(M_F-m)Q_R\|_{\rm HS}^2$ is controlled, the number of missing states is bounded:
+$$
+ (d-r) w^2(m-a_R)\le B_R^2.
+$$
+Take $d-r$ orthonormal vectors in the kernel of $\Pi_w Q_R$ and sum the spectral lower bounds outside the band. If the Ward estimate too is available only in aggregate, put $A_R=\|Q_R^\dagger Q_R-mI\|_1$ with the unnormalized trace norm. The same sum yields
+$$ (d-r)m\le A_R+B_R^2/w^2. $$
+This formulation can bound the missing fraction in large multiplets without requiring an operator-norm estimate uniform in their dimensions. It is tight in the limit of $d-r$ missing images placed just outside the two band edges and the others at the central mass.
+
+For $M_F=m+x$ on $L^2(0,1)$, take $Q_R(1)=\sqrt{mR}\,\mathbf 1_{(0,1/R)}$. Direct integration gives $a_R=0$, $b_R^2=m/(3R^2)$ and band weight $m\min(1,Rw)$. This family has no strongly converging subsequence as $R\to\infty$, since it converges weakly to zero at fixed positive norm. Even a positive lower bound in every fixed band need not identify a particle.

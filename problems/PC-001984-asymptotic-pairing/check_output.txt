@@ -1,4 +1,5 @@
-4 1.4921875
-10 1.9198
-100 1.99919998
-1000 1.999991999998
+strict band bounds and rank defects 200 100
+continuum R and integrated residual squared 2 1/6
+continuum R and integrated residual squared 8 1/96
+continuum R and integrated residual squared 32 1/1536
+continuum R and integrated residual squared 128 1/24576
