@@ -1,5 +1,7 @@
 # Research & Verification Log — PC-013749
 
+**Revision after review.** The original scope statements below are historical. The current claim is partial. The revised §4.4 uses a three-pair deficit valid on each shallow component and hence on their convex hull. This avoids applying clustering to classical mixtures. The arbitrary pure-factor and conventional-order comparison is left open.
+
 ## Problem Identification
 - **Problem ID**: `PC-013749`
 - **Title**: *Intrinsically mixed fracton order produced by local decoherence*
