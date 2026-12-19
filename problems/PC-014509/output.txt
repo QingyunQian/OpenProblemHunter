@@ -1,0 +1,1 @@
+third log shift, log rate threshold, rate ratio 0.4444444444444464 0.5546067993745032 1.7412561871295376

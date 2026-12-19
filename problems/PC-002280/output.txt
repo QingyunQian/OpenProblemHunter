@@ -1,0 +1,1 @@
+occupation 4/25 2/5 00, 01, 10, 11 [Fraction(3971, 5000), Fraction(399, 5000), Fraction(399, 5000), Fraction(231, 5000)]

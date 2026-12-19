@@ -1,0 +1,7 @@
+frequency, mean loss, mean inverse loss, Kerr inverse 0.5 1.0699999999999998 0.9354086779875143 0.9345794392523366
+frequency, mean loss, mean inverse loss, Kerr inverse 0.7 1.0699999999999998 0.9369676409454722 0.9345794392523366
+frequency, mean loss, mean inverse loss, Kerr inverse 0.9 1.0699999999999998 0.9505418498365699 0.9345794392523366
+frozen unit-width band error, bound (W=1) 0.0008448929107290578 0.0017019895606574995
+cycles, exact-grid and secular post-fit RMS 20 1.5108614549501396 0.44805923559932376
+cycles, exact-grid and secular post-fit RMS 200 0.4685955872509935 0.44805923559932376
+cycles, exact-grid and secular post-fit RMS 800 0.44705827179200236 0.44805923559932376
