@@ -1,0 +1,9 @@
+2026-12-19T20:21:44Z
+eta 1/10 single-photon event 9/50
+eta 1/4 single-photon event 3/8
+eta 1/3 single-photon event 4/9
+eta 49/100 single-photon event 2499/5000
+eta=1/4, signal 0.0001 Fock lower / E log(1/E) 0.3838205969706298
+eta=1/4, signal 1e-08 Fock lower / E log(1/E) 0.37941068015605045
+eta=1/4, signal 1e-16 Fock lower / E log(1/E) 0.37720534009711026
+2026-12-19T20:21:44Z
