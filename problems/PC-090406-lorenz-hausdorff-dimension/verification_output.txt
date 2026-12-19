@@ -1,0 +1,53 @@
+--- STAGE 1: C++17 IEEE-754 OUTWARD-ROUNDED VERIFIER (g++, OpenMP=ON) ---
+[CERT 1: TRAPPING BAND N^-] PASS! max_V = -0.14067602879 < -0.10, max_fz = -15.5020213263 < -10, P'(U) in [-0.365141488866, 0.137128389595], min(1 - C^s*C^u) = 0.62496937258 > 0.3
+[CERT 2: LOCAL ORIGIN CYLINDER C] PASS!
+  W^s Banach fixed point: RHS = 0.00346192862347 < 0.015625, Lip L_s = 0.173761396688 < 1
+  W^u Banach fixed point: RHS = (9.69315228417e-06, 0.00518834721492) < (0.0001220703125, 0.0078125), Lip = (0.0796357478361, 0.000895953442043) < 1
+  Entry z=3.5: u in [-0.0791657354558, 0.0792283704835], v in [-0.00317944669082, 0.00318372960232], T_in in [0.763912909171, 0.764333686011]
+  Cube: T_cube >= 0.0130441999952, w_exit <= 3.38292751526, v_exit <= 0.00743854172065, kappa_exit <= 0.0782777798789
+  Diagonal dominance for e2 (d_xi=0): (-21.2787228614, -2.4937178412) < 0
+  DF^{-1}(C^s) on S\Gamma: [-0.00184435231031, 0.00332559233287] subset int(C^s)
+  Exit 100 sub-boxes [-0.03125, 3.40292751526] -> z=27:
+    U1 in [-7.52542544192, -6.66727399087], U(p+) in [-7.52542544192, -7.51585897483]
+    max |V1-P(U1)| = 0.00064327692052 < 0.01171875, max |sl-P'(U1)| = 0.241008621801 < 0.25
+    lamU >= 303.239935134, mu_max <= 7.28958472124e-12
+[CERT 3: ALL 1107 MICRO-CELLS & 1108 BOUNDARY SEGMENTS] PASS!
+  Regular sub-cells = 7974 (max per cell = 167)
+  max |V1-P(U1)| = 0.011635168454 < 0.01171875, global max mu = 0.00102891381341 < 0.005
+  U1 in [-7.52542544192, 7.27619627047], C^s-boundary margin = (0.0370745580785, 0.0675537295306) > 0.0351325403317
+[CERT 4: DISJOINTNESS GAP Delta_split > 0] PASS! (ODE first-return injectivity + N^- cap N^+ = empty + C^s-convexity)
+[CERT 5: TRANSITIVITY / PURE HORIZONTAL C^u L.E.O.] PASS!
+  Global adapted expansion Lambda_* >= 1.04999917294 > 1.0
+  Cut-zone (|U-U_gam|<=0.25) expansion Lambda_cut >= 3.85740181695 > 2.0
+  Self-covering base cell r_self = 437, bounded-step backward return to [-6.5, +6.5] certified.
+  Certified U(p+) <= -7.51585897483 < -6.5, F([p+, Gamma-]) covers [-7.51585897483, 7.19635563109] supset [-6.5, +6.5] (J_L: 7 steps, J_R: 7 steps).
+[CERT 6: RIGOROUS k=8 UPPER BOUND] PASS!
+  Macro-bins Mb = 48 (with both S_L, S_R singular branches), raw = 2.0648753003
+  CERTIFIED U = 20651/10000 = 2.0651 (max row ratio = 0.980828715679 < 1.0)
+[CERT 7: RIGOROUS k=8 LOWER BOUND] PASS!
+  Macro-boxes Kq = 47 (active = 40, edges = 9486, 100% pairwise distinct itineraries), raw = 2.06071467088
+  CERTIFIED L = 20605/10000 = 2.0605 (min col ratio = 1.01953926235 > 1.0)
+
+========================================================================
+FINAL RIGOROUS THEOREM (PC-90406, Classical Lorenz Attractor Lambda):
+  20605/10000  <=  dim_H(Lambda)  <=  20651/10000
+  [2.0605, 2.0651]  (width U - L = 0.0046 < 0.01, Milestone 4 achieved!)
+  Wall time: 37.208406937 s
+ALL C++ INTERVAL-ARITHMETIC CERTIFICATES PASSED
+========================================================================
+
+--- STAGE 2: INDEPENDENT PURE-PYTHON INTERVAL-ARITHMETIC RE-VERIFICATION ---
+[PY-CERT 1] PASS! max_V=-0.1406760288 < -0.10, max_fz=-15.5020213263 < -10, min(1-Cs*Cu)=0.6249693726 > 0.3
+[PY-CERT 2 ANALYTIC + ENTRY ODE] PASS! Ws Lip=0.173761<1, Wu Lip=(0.079636,0.000896)<1, e2 dom=(-21.2787,-2.4937)<0, entry u in [-0.079166,0.079228]
+[PY-CERT 3 ODE AUDIT] PASS! Independently re-integrated 28 stratified micro-cells (including boundary tips and near-Gamma cells) in pure Python order-14 Taylor-Lohner (100% overlap & cone/Liouville agreement).
+[PY-CERT 5] PASS! Lambda_*=1.04999917 > 1, Lambda_cut=3.85740182 > 2, r_self=437, J_L:7, J_R:7
+[PY-CERT 6 UPPER BOUND] PASS! U = 20651/10000 = 2.0651 (pure-Python max row ratio = 0.9808287157 < 1.0)
+[PY-CERT 7 LOWER BOUND] PASS! L = 20605/10000 = 2.0605 (active=40, edges=9486, 100% distinct itineraries, pure-Python min col ratio = 1.0195392624 > 1.0)
+Pure-Python independent audit wall time: 100.11 s
+
+========================================================================
+DUAL-ENGINE VERIFIED RESULT (C++17 + Independent Pure Python):
+  20605/10000  <=  dim_H(Lambda)  <=  20651/10000
+  [2.0605, 2.0651]  (width = 0.0046 < 0.01)
+ALL CHECKS PASSED
+========================================================================
