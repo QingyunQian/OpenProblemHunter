@@ -4,3 +4,7 @@
 32 31 (0, 30)
 64 63 (0, 62)
 128 127 (0, 126)
+all off-diagonal row pairs have separating membranes 3
+all off-diagonal row pairs have separating membranes 7
+all off-diagonal row pairs have separating membranes 15
+all off-diagonal row pairs have separating membranes 31

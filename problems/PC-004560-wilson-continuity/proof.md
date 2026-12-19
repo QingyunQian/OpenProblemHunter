@@ -4,7 +4,7 @@ The obstruction is to a faithful continuum limit of the closed symmetry operator
 
 ## Microscopic input
 
-On the periodic ground space the same-sublattice vertical Pauli lines are commuting involutions. By the product of stabilizers in a column [Eq. (4.2) of the model paper](https://arxiv.org/abs/2406.19275),
+On the periodic ground space the same-sublattice vertical Pauli lines are commuting involutions. By the product of stabilizers in a column [Eq. (34) in the HTML rendering](https://arxiv.org/html/2406.19275v2), corresponding to [Eq. (4.2) on PDF page 14](https://arxiv.org/pdf/2406.19275v2#page=14) and Fig. 7 of the same paper,
 $$W_i W_{i+e} W_{i+f}=1$$
 for the three corners of an elementary triangle (choose the appropriate orientation on each sublattice). In an anomalous sector some closed membrane $M$ anticommutes with a line $W_i$. Translating a nontrivial pair lets the line pass through a chosen site. These are ground-space relations, not identities on arbitrary excited states.
 
@@ -29,3 +29,15 @@ Thus a continuum theory satisfying the stated operator assumptions cannot retain
 ## Check
 
 Binary elimination checks the fixed-row dimensions directly.
+
+## Discontinuous or position-dependent labels
+
+Continuity is a real restriction. It would be natural for a bounded line transported by a strongly continuous unitary representation of translations, but should not be imposed by default on exotic theories such as [Seiberg and Shao](https://arxiv.org/abs/2004.00015). A different obstruction uses only two-point data in a specified state. It does not require convergence of the operators, or even continuity of the labels.
+
+Use $L=2^n-1\ge3$ and a fixed row on one sublattice. Let $\tau_L$ be normalized trace on the entire ground space. For any two distinct row positions $i,j$ there is a permitted membrane row flipping just one of the two. Indeed the image of $1+x$ is the full even-parity subspace by the dimension argument above. Choose support on $i$ and a third site, then propagate the row around the torus. Conjugation by this membrane negates $W_iW_j$. Consequently
+$$
+ \tau_L(W_i^\dagger W_j)=\delta_{ij}.
+$$
+Now take a continuum circle of positions, using the nearest lattice site to each position at each size. Each fixed distinct pair eventually has distinct representatives. If the limiting theory represents all these two-point data in one state, its cyclic representation must contain uncountably many orthogonal unit vectors $W(x)\Omega$. In particular no normal state on a separable Hilbert space can do this. For a density operator $\rho$, the vectors $W(x)\sqrt{\rho}$ would form the same orthonormal family in the separable Hilbert–Schmidt space. The conclusion even survives a uniform absolute error less than $1/2$ in each Gram entry, since it leaves uncountably many vectors at a fixed positive mutual distance.
+
+This obstruction permits arbitrary label discontinuities but assumes retention of the entire continuum of sharp positions and the normalized ground-trace correlations. A nonseparable cyclic representation, a singular state with such a representation, a countable selected set of labels or a smeared algebra can evade this test. The result does not decide which of these possibilities realizes the microscopic dynamics.
