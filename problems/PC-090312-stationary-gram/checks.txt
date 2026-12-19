@@ -1,0 +1,7 @@
+r,p 4 7 threshold 207/2 sufficient 104 previous 140
+r,p 4 6 threshold 99 sufficient 99 previous 135
+r,p 3 5 threshold 56 sufficient 56 previous 74
+r,p 3 4 threshold 52 sufficient 52 previous 70
+r,p 3 3 threshold 48 sufficient 48 previous 66
+restricted real trace 84
+restricted real trace 240
