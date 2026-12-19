@@ -1,0 +1,1 @@
+[New problem] Can the exact n-qubit quantum Fourier transform be implemented in O(n) gates?

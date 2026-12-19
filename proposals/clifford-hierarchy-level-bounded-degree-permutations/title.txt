@@ -1,0 +1,1 @@
+[New problem] Is the Clifford-hierarchy level of bounded-degree permutations computable in P?

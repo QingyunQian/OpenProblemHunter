@@ -1,0 +1,18 @@
+=== Calibration Suite: Addressable Transversal T Gates on Good qLDPC Codes ===
+[PASS] Benchmark 1 (RM15 [[15,1,3]]): [[15,1,3]] (dX=7, dZ=3), max_wX=8, max_wZ=4, max_deg_total=11, targets_verified=8 (all 32 coset basis states exact mod 8)
+[PASS] Benchmark 2 (Connected punctured-RM(1,5) [[30,2,2]]): [[30,2,2]] (dX=14, dZ=2), X_Tanner_components=1, max_wX=16, targets_verified=64/64 (all 64 basis states per target exact mod 8)
+[PASS] Benchmark 3 (Direct-sum RM15x2 [[30,2,3]]): [[30,2,3]] (dX=7, dZ=3), max_wX=8, max_wZ=4, X_Tanner_components=2, targets_verified=64/64
+[PASS] Negative control (Steane [[7,1,3]]): T^7 |0>_L phases mod 8 = [0, 4] (leaves codespace); S^7 exact logical phase mod 8 = 6 (S^dagger); exhaustive N_8 search (32 valid vectors) yields only Clifford logical phases [0, 2, 4, 6] (never odd / never T)
+[PASS] LWC26 Corollary D.1 (dense CSS): R = 1/241804 = 4.13558088e-06, dX/N >= 92500/241804 = 0.382541, dZ/N >= 1/241804 = 4.13558088e-06
+[PASS] WLC26 Theorems 1-3 (h=3, dense cyclic): poly-AG LB = 52/2025 = 0.025679, counting LB = 0.0734 (2.86x), universal UB = 0.282653, cyclic UB = 0.094218 (1.28x counting)
+[PASS] Mei26 Theorem 4 (Quaternion Pauli-LDPC, k=2, wX<=24, wZ<=6, vanishing rate):
+       M= 11: n=   2662, k=2, R=7.513e-04, d_lb= 2, d/n^(1/3)=0.1443, d/n=7.513e-04
+       M= 21: n=  18522, k=2, R=1.080e-04, d_lb= 4, d/n^(1/3)=0.1512, d/n=2.160e-04
+       M= 51: n= 265302, k=2, R=7.539e-06, d_lb=10, d/n^(1/3)=0.1556, d/n=3.769e-05
+       M=101: n=2060602, k=2, R=9.706e-07, d_lb=19, d/n^(1/3)=0.1493, d/n=9.221e-06
+[PASS] Mei26 Theorem 5 (Sparse non-Pauli protected subsystem, m/n=1/2, d0/n=0.1):
+       n_base=  100: N=    350000, K_prot=    2500, R_prot=0.007143, d=  10, d/sqrt(N)=0.016903, d/N=2.857e-05
+       n_base= 1000: N=  35000000, K_prot=  250000, R_prot=0.007143, d= 100, d/sqrt(N)=0.016903, d/N=2.857e-06
+       n_base=10000: N=3500000000, K_prot=25000000, R_prot=0.007143, d=1000, d/sqrt(N)=0.016903, d/N=2.857e-07
+[PASS] Candidate verifier self-check passed (positive control RM15).
+ALL CHECKS PASSED in 0.2443 s.

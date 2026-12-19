@@ -1,0 +1,22 @@
+=== Calibration Suite: Clifford-Hierarchy Level of Bounded-Degree Permutations ===
+[PASS] Elementary controls (n=3): translation -> level 1 (C_1); affine CNOT chain -> level 2 (C_2).
+[PASS] Xu-Wang Jordan-block controlled-CNOT quadratic family (deg(pi) = deg(pi^{-1}) = 2):
+       n= 3 (m= 2): deg(pi)=2, deg(pi^-1)=2, Pauli periodicity t=1, exact level l_n = 3, exact unitary oracle = C_3 \ C_2
+       n= 4 (m= 3): deg(pi)=2, deg(pi^-1)=2, Pauli periodicity t=2, exact level l_n = 4, exact unitary oracle = C_4 \ C_3
+       n= 5 (m= 4): deg(pi)=2, deg(pi^-1)=2, Pauli periodicity t=2, exact level l_n = 4
+       n= 6 (m= 5): deg(pi)=2, deg(pi^-1)=2, Pauli periodicity t=3, exact level l_n = 5
+       n= 9 (m= 8): deg(pi)=2, deg(pi^-1)=2, Pauli periodicity t=3, exact level l_n = 5
+       n=10 (m= 9): deg(pi)=2, deg(pi^-1)=2, Pauli periodicity t=4, exact level l_n = 6
+       n=17 (m=16): deg(pi)=2, deg(pi^-1)=2, Pauli periodicity t=4, exact level l_n = 6
+       n=18 (m=17): deg(pi)=2, deg(pi^-1)=2, Pauli periodicity t=5, exact level l_n = 7
+       n=33 (m=32): deg(pi)=2, deg(pi^-1)=2, Pauli periodicity t=5, exact level l_n = 7
+[PASS] Quadratic non-member (n=3, U_pi = TOF_{1,2,3} TOF_{1,3,2}): deg(pi)=2, deg(pi^-1)=2, target V(a,b)=(a+b,a) has order 3 (2^t mod 3 cycles 1 -> 2 -> 1, never 0), exact oracle confirms U_pi not in C_4(3), AW24 Cor 2.4.1 excludes all C_k(3).
+[PASS] HRT26 Sec. 5.3 / Prop. 5.8 (n=7 staircase U_3): deg(pi)=3, deg(pi^-1)=2, max deg(tau_i)=1 => U_3 in C_3(7); inverse U_3^-1 has deg((pi^-1)^-1)=3 => U_3^-1 not in C_3(7) (Lemma 2.13).
+[PASS] 4-qubit C^3 X benchmark: deg(pi)=deg(pi^-1)=3, polytime C_3 test rejects, exact unitary oracle = C_4(4) \ C_3(4).
+[PASS] Input-size bound (Eq. 2, d=2) vs. Anderson (2024) App. D black-box queries at l_n = ceil(log2(n-1))+2:
+       n= 5: max ANF monomials <=     160, l_n=4, Anderson perm queries = 2^7.3, general queries = 2^13.3
+       n= 9: max ANF monomials <=     828, l_n=5, Anderson perm queries = 2^21.2, general queries = 2^40.2
+       n=17: max ANF monomials <=    5236, l_n=6, Anderson perm queries = 2^55.1, general queries = 2^107.1
+       n=33: max ANF monomials <=   37092, l_n=7, Anderson perm queries = 2^137.0, general queries = 2^270.0
+       n=65: max ANF monomials <=  278980, l_n=8, Anderson perm queries = 2^331.0, general queries = 2^657.0
+ALL CHECKS PASSED in 0.9880 s.
