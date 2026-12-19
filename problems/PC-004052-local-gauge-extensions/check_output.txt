@@ -5,3 +5,6 @@ modulus 3 point labels True all-fixed 1 off-point-fixed 3
 modulus 5 point labels False all-fixed 1 off-point-fixed 1
 modulus 5 point labels True all-fixed 1 off-point-fixed 5
 finite coefficient tests passed
+distinct translated neutral characters 5
+distinct translated neutral characters 11
+distinct translated neutral characters 31

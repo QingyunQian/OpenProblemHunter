@@ -13,3 +13,13 @@ for p in (2,3,5):
         if point and {sum(h)%p for h in sub}!=set(range(p)):raise ArithmeticError
         print("modulus",p,"point labels",point,"all-fixed",len(inv),"off-point-fixed",len(sub))
 print("finite coefficient tests passed")
+
+# Finite residue analogue for the zero-total character used in the argument.
+for n in (5,11,31):
+    h=[1,-1]+[0]*(n-2)
+    for a in range(1,n):
+        delta=[(h[(i-a)%n]-h[i])%n for i in range(n)]
+        if not any(delta) or sum(delta)%n: raise ArithmeticError
+        k=next(z for z in delta if z)
+        if sorted((k*j)%n for j in range(n))!=list(range(n)):raise ArithmeticError
+    print("distinct translated neutral characters",n)
