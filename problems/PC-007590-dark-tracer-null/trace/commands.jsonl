@@ -2,3 +2,4 @@
 {"command":"gh api -X GET search/issues -f q='repo:OpenRSI-Foundation/physics-commons in:title,body,comments \"PC-7590\" OR \"PC-007590\" OR \"interaction-induced phantom\"' -F per_page=100 --jq '[.total_count,.incomplete_results],(.items[]|[.number,.title[:82]])'","output":"[0,false]\n"}
 {"host":"A","command":"date -u && python3 -O check.py","output":"Fri Dec 18 16:13:09 UTC 2026\n0.4 0.00937705\n0.6 -0.01830475\n0.7 -0.06825073\n0.9 -0.29403316\n1.0 -0.48380074\n"}
 {"host":"B","command":"date -u && python3 -O check.py","output":"Fri Dec 18 16:13:09 UTC 2026\n0.4 0.00937705\n0.6 -0.01830475\n0.7 -0.06825073\n0.9 -0.29403316\n1.0 -0.48380074\n"}
+{"stage":"revision after review #3163","command":"date -u; nice -n 18 python3 -B -O check.py >check_output.txt; tail -4 check_output.txt","output":"Sat Dec 19 11:15:44 UTC 2026\n0.7 -0.06825073\n0.9 -0.29403316\n1.0 -0.48380074\none source sign crossing between .527 and .528, 61 samples checked\n"}
