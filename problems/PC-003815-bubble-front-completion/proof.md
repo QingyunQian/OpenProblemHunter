@@ -76,3 +76,44 @@ Conversely retain radii at least $3/8$ and use one planar layer of disjoint cube
 |20|4.74682|4.72402–4.76551|
 
 The individual median intervals have 95.36% coverage under independent continuous sampling by the binomial tail. A working extrapolation of the median as $\eta_c+bL^{-1.14}$ by unweighted least squares gives **4.747**, with bootstrap standard error **0.022** and central bootstrap interval 4.696–4.784 (1,500 independent within-size resamples). The power is a trial scaling assumption. Varying it over 0.9, 1.14 and 1.4 and omitting the first zero, one or two sizes gives intercepts 4.716–4.767. These errors do not bound unknown finite-size bias. The corresponding nominal void estimate is **0.7011**, about 0.0089 below 0.71. The 0.71 prescription corresponds to $\eta=4.57876$. Propagating the primary bootstrap endpoints gives about 0.699–0.704. No rigorous inequality relative to 0.71 is inferred. [Raw trials](wrap.txt) and [all fits](threshold.txt) are included.
+
+## Geometric bounds without a finite-size ansatz
+
+The following bounds improve both sides of the first comparison. For the scaled law $\nu(dr)=5(1-r)^4dr$ they give
+$$
+                         1.88<\eta_c<122 .
+$$
+They pertain to the infinite Poisson model. The empirical comparison with 0.71 remains separate.
+
+**Lower bound by geodesics.** An infinite locally finite overlap component has arbitrarily long shortest graph paths from any of its vertices. In each successive two-edge block of such a path the endpoints cannot overlap. Count ordered distinct paths enforcing only these disjoint blocks of shortcut exclusions. Write the three radii as $r,s,u$. For the two step displacements the volume allowed by this test, divided by $(4\pi/3)^2$, is
+$$
+ P(r,s,u)=s^6+3s^5(r+u)+3s^4(r^2+3ru+u^2)+6s^3ru(r+u).
+$$
+Indeed the sum displacement has length $d>r+u$. For fixed sum the intermediate center lies in the intersection of two balls of radii $r+s$ and $u+s$. With $A=r+u+2s$ and $D=r-u$ the lens volume is $\pi(A-d)^2(d^2+2Ad-3D^2)/(12d)$ for $|D|\le d\le A$, by adding the two spherical caps (the separating plane is at distance $(d^2+(r+s)^2-(u+s)^2)/(2d)$ from the first center, signed toward the second). Integrate against $4\pi d^2\,dd$ from $r+u$ to $A$.
+
+Define $Tf(r)=\iint P(r,s,u) f(u)\,\nu(ds)\nu(du)$. By Poisson factorial moments the expected relaxed count for $2j$ edges is $[(4\pi\eta/3)^2 T]^j 1$ at the root radius. In the basis $1,r,r^2$ the entries are nonnegative rationals using $\mathbb E r^k=1/\binom{k+5}5$. With $v=T^{12}(1+r+r^2)$ the maximum coefficient ratio $(Tv)_a/v_a$ is below 0.016105. The operator on counts is strictly subcritical even at 1.88. Counting possible roots in any bounded box and then exhausting space proves the lower bound with strict slack.
+
+**Upper bound by independent sites.** Put a planar triangular grid of spacing $2b$, $b=5/32$, in space. Associate to each site the centers within horizontal distance $b$ whose radius $r\ge2b$ and whose vertical coordinate has magnitude at most $h(r)=\sqrt{4b(r-2b)}$. The sets for different sites are disjoint up to null boundaries, giving independent occupations. Centers above adjacent sites have horizontal separation at most $4b$. Their three-dimensional distance is at most
+$$
+ \|(2b,h(r))+(2b,h(s))\|_2\le r+s,
+$$
+since $4b^2+h(r)^2\le r^2$. Thus neighboring occupied sites give overlapping balls. The one-site mean count is $\eta V$, with
+$$
+ V=2\pi b^2\int_{2b}^1 h(r)\,\nu(dr)
+ =20\pi b^{5/2}(1-2b)^{11/2}\operatorname B(3/2,5).
+$$
+The occupation probability exceeds one half when $\eta>\log(2)/V$. Independent triangular-lattice site percolation then has an infinite cluster, by the threshold result recalled in [Smirnov and Werner, introduction](https://www.unige.ch/~smirnov/papers/smw-j.pdf). This gives the upper bound. [Exact checks](bounds.py) include the lens integration on 343 triples by a degree-five quadrature, coefficient comparison and outward rational bounds on both thresholds.
+
+## Larger boxes and a comparison at the static prescription
+
+A second run used independent pseudorandom streams (one per side, seed $48135423+L$) and no fit. The two observables at each side are the population median of the first-wrap intensity and the probability of wrapping by $\eta_{.71}=-42\log(.71)/\pi$. The latter uses the infinite-space void law only to define the test intensity. It is a finite-torus event.
+
+| Side | Trials | Median | Median interval | Wraps by $\eta_{.71}$ | Upper probability bound |
+|---:|---:|---:|---:|---:|---:|
+|20|512|4.76359|4.73472–4.78216|93|0.2260|
+|28|512|4.74903|4.73191–4.76828|42|0.1156|
+|40|256|4.75229|4.73834–4.76673|13|0.0936|
+
+Under independent continuous trials these six statements together have coverage at least 95% by a union bound. For each median take ranks $j,n-j+1$, with $j$ maximal such that $2\Pr(\mathrm{Bin}(n,1/2)<j)\le1/120$. For each observed count $k$ invert $\Pr(\mathrm{Bin}(n,p)\le k)=1/120$ for a one-sided upper endpoint. The script verifies its outward rounding by integer arithmetic. Endpoints in the table are rounded outwards. The side-40 median maps to a void fraction of 0.70084 with an interval inside [0.70008, 0.70158]. This result shows that the static prescription lies earlier than the median wrap in all three finite boxes under the sampling model. It supplies no finite-size theorem locating the infinite-volume threshold.
+
+For a separate implementation test, [crosscheck.cpp](crosscheck.cpp) constructs all overlapping pairs by minimum-image distance, then propagates integer image coordinates by breadth-first search. A conflicting coordinate on revisiting a vertex is a winding cycle. In 24 trials each at sides 5, 6 and 8 this independent test found no winding just before the fast algorithm stopped and a winding immediately after. Monotonicity makes this a test of the first stopping index. The simulator and the check share the point stream for these tests.

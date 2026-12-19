@@ -1,0 +1,3 @@
+L 5 all 24 before/after comparisons passed
+L 6 all 24 before/after comparisons passed
+L 8 all 24 before/after comparisons passed
