@@ -26,3 +26,13 @@ For area-time fractions $p$ of eligible existing cloud and $q$ of eligible clear
 ## Example
 
 Use $s_i=.10,s_h=.40,aT=.50$, $N_b=0$, $f=1$, $kT=0.01$ litre, $N_H=1000$ per litre. For clear parcels take $aT=.15$. Use fixed mass in each type, optical depth one at 1000 per litre in the cloudy type and 0.4 in the formerly clear type. For illustration use $d=\min(1,(n/1000)^{2/3})$ in the former and unity in the latter, $L=80,S=40$ in watts per square metre, $b=1,c=2$. The check brackets the threshold and computes the scene change. It also tests excess nuclei and a mostly clear scene. Independent calibration of activation, fall speeds, mass and radiation is necessary before using any dimensional example for a particular location. Long-term dynamical feedbacks are outside this instantaneous and residence-weighted test.
+
+## Attribution and an uncertainty test
+
+[Gierens (2003)](https://acp.copernicus.org/articles/3/437/2003/) derives a critical concentration for suppression of homogeneous freezing in terms of atmospheric and activation conditions. The existence of that threshold is prior work. The inequality $pB>qJ$ is simply sign accounting of the mean scene change. At the illustrative 200 per litre the scene sign comparison is determined by the chosen fractions, not an atmospheric inference. The finite-duration solution, simultaneous upper number constraint and sensitivity to newly cloudy parcels are conditional tests.
+
+For example, suppose calibration only bounds $N_*\in[l,u]$, $f\in[f_-,f_+]$ with $0<f_-\le f_+$, and $N_H\in[H_-,H_+]$ at fixed $N_b<l$. To guarantee both suppression and fewer crystals for every independent combination in the box, the exact robust open interval for added concentration is
+$$
+ (u-N_b)/f_- < N_{\rm added}< H_-/f_+.
+$$
+The two extreme choices are necessary by the strict inequalities and sufficient by monotonicity. Even when each parameter choice allows an interval, their common intersection may be empty. If benefits and costs are nonnegative and only bounds $B\ge B_-,J\le J_+$ are available at that dose, the additional test $p B_->q J_+$ suffices. None of these bounds supplies the missing atmospheric data. The real scene conditions and concentrations giving net top-of-atmosphere cooling remain unknown here.
