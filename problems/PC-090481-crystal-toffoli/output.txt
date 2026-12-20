@@ -1,0 +1,18 @@
+4795.json: OK
+4796.json: OK
+sigma216x3.json: OK
+sigma360x3.json: OK
+Order 648
+mul input CCX 57 eliminated 14 kept 43 wires added 14 operations 474
+inv input CCX 28 eliminated 5 kept 23 wires added 5 operations 195
+Order 1080
+mul input CCX 168 eliminated 15 kept 153 wires added 15 operations 1767
+inv input CCX 107 eliminated 12 kept 95 wires added 12 operations 1151
+mul inputs 419904 CCX 43 measurements 21 ancillas 16 constant phase masks 22
+inv inputs 648 CCX 23 measurements 7 ancillas 7 constant phase masks 8
+sigma216x3 joint cost 654
+Rejected missing phase correction
+mul inputs 1166400 CCX 153 measurements 36 ancillas 34 constant phase masks 37
+inv inputs 1080 CCX 95 measurements 47 ancillas 33 constant phase masks 48
+sigma360x3 joint cost 2406
+Rejected missing phase correction
