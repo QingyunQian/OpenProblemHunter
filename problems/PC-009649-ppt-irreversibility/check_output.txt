@@ -1,0 +1,2 @@
+d=2..31: gap > 8q at q=2^-40
+Nonnormal sample: both moduli and their partial transposes positive
