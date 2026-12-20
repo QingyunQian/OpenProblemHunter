@@ -1,0 +1,1 @@
+150 strict witnesses, 81 label tables and 32 CHSH tables passed
