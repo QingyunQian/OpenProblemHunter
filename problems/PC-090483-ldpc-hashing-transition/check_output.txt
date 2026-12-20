@@ -1,0 +1,2 @@
+whole, packed, selected pair floor: 0.30077877 0.23060495 0.16127742
+p=37/200, check weight 8192 certified ratio > 2^38
