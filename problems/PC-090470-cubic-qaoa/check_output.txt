@@ -1,0 +1,52 @@
+Sun Dec 20 08:24:45 UTC 2026
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+Copyright (C) 2023 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+Python 3.12.3
+tree 0.7923984287635134 gradient approx [-2.6374889e-12, 1.18204497e-12, 1.56179244e-12, 8.7335628e-13, -2.5167557e-12, 3.77296759e-12]
+Passed. Gradient upper bound 315110147/25000000000000000000 Hessian margin 1/5 ball radius 1/20000000
+negative last curvature 0.736620678484956 last row norm squared 0.2168509504409136
+third Frobenius squared bound 48.96915427124236 evaluations CacheInfo(hits=144, misses=304, maxsize=None, currsize=304)
+-0.4329134385141929241 -0.2980132449956218335 -0.0000595980549049001 0.7923984287635134455
+largest difference 1.1657341758564144e-15
+500/8800 time 3.31
+1000/8800 time 5.63
+1500/8800 time 8.09
+2000/8800 time 10.41
+2500/8800 time 12.85
+3000/8800 time 15.59
+3500/8800 time 18.29
+4000/8800 time 20.89
+4500/8800 time 23.44
+5000/8800 time 25.82
+5500/8800 time 28.29
+6000/8800 time 30.56
+6500/8800 time 32.68
+7000/8800 time 34.66
+7500/8800 time 36.60
+8000/8800 time 38.49
+8500/8800 time 41.05
+depth 0 samples 8800 tests 24268 refine 124 err 1.295148e-02
+depth 1 samples 124 tests 666 refine 25 err 2.296026e-04
+depth 2 samples 25 tests 607 refine 31 err 7.768676e-05
+depth 3 samples 31 tests 689 refine 30 err 3.898930e-06
+depth 4 samples 30 tests 522 refine 35 err 1.593131e-06
+depth 5 samples 35 tests 893 refine 48 err 3.849738e-07
+depth 6 samples 48 tests 984 refine 47 err 5.557399e-08
+depth 7 samples 47 tests 1025 refine 42 err 3.498651e-08
+depth 8 samples 42 tests 978 refine 53 err 3.369979e-08
+depth 9 samples 53 tests 1211 refine 66 err 3.361937e-08
+depth 10 samples 66 tests 1810 refine 209 err 3.361435e-08
+depth 11 samples 209 tests 2785 refine 141 err 2.224078e-09
+depth 12 samples 114 tests 2212 refine 46 err 2.070019e-09
+depth 13 samples 0 tests 0 refine 0 err 0.000000e+00
+cells [0,8800) of 8800 within neighborhood 73 unresolved 0 seconds 42.396
+passed 123 skeletons 930449 cones min slack 0.000019997502285 largest uncut charge 0.791990006
+statevector crosschecks 347 maximum error 6.8305e-18
+common 0 ordered skeletons 29713 ordered extensions 195530041475
+common 1 ordered skeletons 126 ordered extensions 220193
+common 2 ordered skeletons 4 ordered extensions 12
+All skeleton signatures and 123 independent extension counts agree.
+Sun Dec 20 08:26:04 UTC 2026

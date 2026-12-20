@@ -1,0 +1,34 @@
+Sat Dec 19 14:20:48 UTC 2026
+500/8800 time 1.47
+1000/8800 time 2.86
+1500/8800 time 4.29
+2000/8800 time 5.72
+2500/8800 time 7.17
+3000/8800 time 8.93
+3500/8800 time 10.57
+4000/8800 time 12.24
+4500/8800 time 13.83
+5000/8800 time 15.38
+5500/8800 time 17.04
+6000/8800 time 18.74
+6500/8800 time 20.45
+7000/8800 time 21.76
+7500/8800 time 22.88
+8000/8800 time 23.94
+8500/8800 time 25.08
+depth 0 samples 8800 tests 24268 refine 124 err 1.295148e-02
+depth 1 samples 124 tests 666 refine 25 err 2.296026e-04
+depth 2 samples 25 tests 607 refine 31 err 7.768676e-05
+depth 3 samples 31 tests 689 refine 30 err 3.898930e-06
+depth 4 samples 30 tests 522 refine 35 err 1.593131e-06
+depth 5 samples 35 tests 893 refine 48 err 3.849738e-07
+depth 6 samples 48 tests 984 refine 47 err 5.557399e-08
+depth 7 samples 47 tests 1025 refine 42 err 3.498651e-08
+depth 8 samples 42 tests 978 refine 53 err 3.369979e-08
+depth 9 samples 53 tests 1211 refine 66 err 3.361937e-08
+depth 10 samples 66 tests 1810 refine 209 err 3.361435e-08
+depth 11 samples 209 tests 2785 refine 141 err 2.224078e-09
+depth 12 samples 114 tests 2212 refine 46 err 2.070019e-09
+depth 13 samples 0 tests 0 refine 0 err 0.000000e+00
+cells [0,8800) of 8800 within neighborhood 73 unresolved 0 seconds 25.897
+Sat Dec 19 14:21:18 UTC 2026
