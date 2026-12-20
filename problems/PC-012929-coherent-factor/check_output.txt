@@ -1,0 +1,9 @@
+Sun Dec 20 18:51:48 UTC 2026
+Python 3.12.3
+64 local compression identities and replacements passed
+product sheet extremality, residual constraint rank 4
+leakage and polar correction 0.015543789 0.007802333
+leakage and polar correction 0.000099997 0.000050000
+leakage and polar correction 0.000001000 0.000000500
+all checks passed
+Sun Dec 20 18:51:49 UTC 2026
