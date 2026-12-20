@@ -2,10 +2,12 @@
 [OK] State-vector Kraus verification of Type-I fusion (common-neighbor cancellation + failure deletion)
 [OK] Exact Browne-Rudolph policies verified: P_2=(2,0,2), P_3=(8,2,4), P_5=(28,10,7)
 [OK] Negative control rejected cleanly (State 0 success snapshot mismatch -> state 1)
-[OK] 4x4 grid edge-by-edge baselines (J=32 fusions): Restart=25,693,182,888, Keep-one-edge=21,398,215,594 photons
+Exact all-restart upper bound 25693182888
+Row costs [104, 104, 104, 20] 4x4 restart tree 84992 ratio 1019904/2021
+Bell edge indices in binary assembly tree (((((1,), ((0,), (3,))), (((2,), (5,)), ((4,), (6,)))), (((8,), ((7,), (10,))), (((9,), (12,)), ((11,), (13,))))), ((((15,), ((14,), (17,))), (((16,), (19,)), ((18,), (20,)))), ((21,), ((22,), (23,)))))
 [OK] Supermartingale potential certified (P_5 photons): lower bound >= 28 (28.0000)
 [OK] Supermartingale potential certified (P_5 fusions): lower bound >= 10 (10.0000)
 [OK] Supermartingale potential certified (4x4 grid (N=16) photons): lower bound >= 2021/12 (168.4167)
 [OK] Universal linear supermartingale potential certified: E*(G) >= 12*N - 32 for ALL connected N-photon graphs (N >= 5)
-Elapsed: 0.00s
+Elapsed: 0.01s
 ALL CHECKS PASSED

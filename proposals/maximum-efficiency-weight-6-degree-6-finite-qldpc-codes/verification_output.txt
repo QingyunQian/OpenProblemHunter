@@ -8,28 +8,19 @@
   Toric L= 4: [[ 32, 2,  4]], w_check=4, deg_q=4, kd^2/n = 1
   Toric L= 6: [[ 72, 2,  6]], w_check=4, deg_q=4, kd^2/n = 1
   Toric L=12: [[288, 2, 12]], w_check=4, deg_q=4, kd^2/n = 1
+Reference distances for published examples are inputs, logical witnesses only certify upper bounds.
+cap 144 benchmark (120, 24, 8) 64/5
+pure Hamming (Fraction(3610, 9), 144, 40, 38) ratio 9025/288 31.3368
+locality (Fraction(21689, 36), 144, 41, 46) ratio 108445/2304 47.0681
+Singleton (Fraction(2401, 3), 144, 48, 49) ratio 12005/192 62.526
+cap 288 benchmark (228, 38, 10) 50/3
+pure Hamming (Fraction(17797, 12), 288, 78, 74) ratio 17797/200 88.985
+locality (Fraction(74529, 32), 288, 81, 91) ratio 223587/1600 139.7419
+Singleton (Fraction(9409, 3), 288, 96, 97) ratio 9409/50 188.18
+cap 512 benchmark (512, 64, 16) 32
+pure Hamming (Fraction(575505, 128), 512, 145, 126) ratio 575505/4096 140.5042
+locality (Fraction(461563, 64), 512, 134, 166) ratio 461563/2048 225.3726
+Singleton (Fraction(1257363, 128), 512, 172, 171) ratio 1257363/4096 306.9734
 
-=== Unstructured Quantum Upper Bounds vs Weight-6, Degree-6 Frontier ===
-  N <= 144:
-    Published baseline :      12 ( 12.000) — [[144,12,12]] gross (two-block max, Lee 2026)
-    Best exact CSS(6,6):    64/5 ( 12.800) — [[120,24,8]] maxdeg=5 (QArena exact)
-    Nondeg Q-Hamming UB: 380.278 (at [[144,40,37]])
-    Q-Singleton UB     : 800.333 (at [[144,48,49]])
-    Unstructured/LDPC gap: 62.5x (Singleton), 29.7x (Hamming)
-  N <= 288:
-    Published baseline :   128/9 ( 14.222) — [[288,16,16]] (two-block max, Lee 2026)
-    Best exact CSS(6,6):    50/3 ( 16.667) — [[228,38,10]] maxdeg=5 (QArena exact)
-    Nondeg Q-Hamming UB: 1443.271 (at [[288,78,73]])
-    Q-Singleton UB     : 3136.333 (at [[288,96,97]])
-    Unstructured/LDPC gap: 188.2x (Singleton), 86.6x (Hamming)
-  N <= 512:
-    Published baseline :   169/7 ( 24.143) — [[434,62,13]] (qLDPC Challenge exact)
-    Best exact CSS(6,6):      28 ( 28.000) — [[448,64,14]] maxdeg=6 (QArena exact)
-    Nondeg Q-Hamming UB: 4425.049 (at [[512,145,125]])
-    Q-Singleton UB     : 9823.148 (at [[512,172,171]])
-    Unstructured/LDPC gap: 350.8x (Singleton), 158.0x (Hamming)
-
-  Cross-check Liang et al. [[340,16,18]]: kd^2/n = 1296/85 (15.2471)
-
-Elapsed: 0.369 s
+Elapsed: 0.289 s
 ALL CHECKS PASSED

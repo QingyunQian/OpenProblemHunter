@@ -1,1 +1,1 @@
-[New problem] What is the minimum expected photon cost of adaptive Type-I linear-optical fusion policies for 2D cluster states?
+[New problem] Sharp Type-I fusion photon cost for the 4 by 4 cluster and asymptotic square grids

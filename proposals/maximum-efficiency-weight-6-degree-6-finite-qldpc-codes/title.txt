@@ -1,1 +1,1 @@
-[New problem] Maximum finite-length rate-distance efficiency kd²/n of weight-6, degree-6 CSS quantum LDPC codes
+[New problem] Finite efficiency kd²/n of weight-six, degree-six CSS codes through 144, 288 and 512 qubits

@@ -1,1 +1,1 @@
-[New problem] Minimum single-qubit Pauli measurement settings for k-body quantum overlapping tomography
+[New problem] Pauli settings for overlapping tomography at strengths three and four

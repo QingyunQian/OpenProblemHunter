@@ -1,33 +1,4 @@
-#!/usr/bin/env python3
-"""
-Independent calibration and verification script for:
-  Minimum single-qubit Pauli measurement settings for k-body quantum
-  overlapping tomography (phi_k(n) = CAN(k, n, 3)).
-
-Checks performed (pure Python 3 standard library, < 0.2s runtime):
-1. Exact deterministic Pauli covering-array verifier using bitset intersections
-   over all C(n, k) qubit subsets and all 3^k local Pauli strings in {X, Y, Z}^k,
-   plus negative control rejecting an array missing a single Pauli observable.
-2. Construct and verify optimal orthogonal-array Pauli measurement sets attaining
-   the 3^k lower bound:
-   - k = 2, n = 4:  9 settings (phi_2(4) = 9)
-   - k = 3, n = 4: 27 settings (phi_3(4) = 27)
-   - k = 4, n = 5: 81 settings (phi_4(5) = 81)
-3. Construct and verify the recursive product construction of Hansenne et al.
-   (PRL 135, 060801, 2025, Eq. 11) and de Caen / Bonet-Monroig-Babbush-O'Brien
-   (PRX 10, 031064, 2020) logarithmic construction for k = 2 (e.g., n = 16 in 17
-   settings and n = 27 in 21 settings), plus the explicit optimal CA(11; 2, 5, 3)
-   confirming phi_2(5) <= 11.
-4. Compute exact asymptotic and finite-n analytical bounds for k = 2, 3, 4:
-   - Gargano-Korner-Vaccaro (1993) exact asymptotic constant d(2,3) = 3/(2 ln 2);
-   - Deletion lower bounds on d(k,3) = liminf phi_k(n)/ln(n) and finite-n bounds
-     phi_3(40) >= 45 and phi_4(100) >= 135 (from Kokkala et al. 2020 phi_2(11)=15);
-   - Godbole-Skipper-Sunley LLL and Sarkar-Colbourn (2017) Frobenius upper bounds
-     on d(3, 3) and d(4, 3);
-   - Benchmark calibration against Hansenne et al. (PRL 2025), Sitjar (2026) /
-     ca-tools, and live QArena pcover records (85 for k=3, n=40; 604 for k=4, n=100).
-"""
-
+"""Exact Pauli coverage, benchmark input checks and affine block counts."""
 from __future__ import annotations
 
 import argparse
@@ -41,9 +12,14 @@ ALPHABET = ("X", "Y", "Z")
 
 def verify_pauli_cover(settings: list[str], k: int) -> tuple[bool, str]:
     """Exact bitset-intersection check that every k-local Pauli string is covered."""
+    if type(k) is not int or k not in (2,3,4):
+        return False, "unsupported strength"
+    if not isinstance(settings,list) or not all(isinstance(x,str) for x in settings):
+        return False, "expected a list of strings"
     if not settings:
         return False, "empty settings list"
     n = len(settings[0])
+    if n < k: return False, "n below strength"
     m = len(settings)
     for row in settings:
         if len(row) != n or any(ch not in ALPHABET for ch in row):
@@ -169,20 +145,32 @@ def build_ca2_5_11() -> list[str]:
     return raw
 
 
+def benchmark(obj,k):
+    targets={3:40,4:100}
+    if k not in targets or not isinstance(obj,dict):
+        return False,"expected strength 3 (40) or 4 (100)"
+    if obj.get("n",targets[k])!=targets[k] or obj.get("k",k)!=k or obj.get("strength",k)!=k:
+        return False,"inconsistent metadata"
+    settings=obj.get("settings")
+    if not isinstance(settings,list) or not settings or any(not isinstance(row,str) or len(row)!=targets[k] for row in settings):
+        return False,"wrong benchmark width"
+    return verify_pauli_cover(settings,k)
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--check-json", type=str, default=None, help="Verify {'settings': [...]} JSON")
-    parser.add_argument("--strength", type=int, default=3, help="Strength k for --check-json")
+    parser.add_argument("--strength", type=int, choices=(3,4), help="Strength k for --check-json")
     args = parser.parse_args()
 
     t0 = time.perf_counter()
     if args.check_json:
         with open(args.check_json) as f:
             obj = json.load(f)
-        ok, msg = verify_pauli_cover(obj["settings"], args.strength)
+        ok, msg = benchmark(obj, args.strength)
         print(f"[Candidate check] {ok}: {msg}")
         if not ok:
             raise SystemExit(1)
+        return
 
     # 1. Verify exact optimal orthogonal-array Pauli sets saturating 3^k
     print("=== Exact Optimal Pauli Measurement Sets (Saturating 3^k Lower Bound) ===")
@@ -214,37 +202,25 @@ def main():
         dc = 6 * math.ceil(math.log(n_chk, 3)) + 3
         print(f"  de Caen / Bonet-Monroig k=2 UB at n={n_chk:3d}: 6*ceil(log_3 n) + 3 = {dc}")
 
-    # 3. Exact asymptotic constant bounds d(k, 3) = lim phi_k(n) / ln(n)
-    print("\n=== Asymptotic Leading Constant d(k, 3) = lim phi_k(n) / ln(n) ===")
-    d2_exact = 3.0 / (2.0 * math.log(2.0))
-    print(f"  k = 2: EXACT d(2, 3) = 3 / (2 ln 2) = {d2_exact:.6f} (Gargano-Korner-Vaccaro 1993)")
-    for k in (3, 4):
-        # Deletion lower bound: phi_k(n) >= 3^{k-2} * phi_2(n - k + 2)
-        lb = (3 ** (k - 2)) * d2_exact
-        slj_ub = k / math.log((3**k) / (3**k - 1))
-        gss_ub = (k - 1) / math.log((3**k) / (3**k - 1))
-        sc_frob_ub = 6.0 * (k - 1) / math.log((3 ** (k - 1)) / (3 ** (k - 1) - 2))
-        assert lb < sc_frob_ub < gss_ub < slj_ub
-        print(
-            f"  k = {k}: deletion LB = {lb:7.4f} | Sarkar-Colbourn Frobenius UB = {sc_frob_ub:8.4f} "
-            f"| GSS LLL UB = {gss_ub:8.4f} | SLJ UB = {slj_ub:8.4f} (gap {sc_frob_ub/lb:.2f}x)"
-        )
+    for obj,k in [({"settings":["X"]},4),({"settings":linear_oa_pauli(4)},4),
+                  ({"settings":["X"*40]},4),({"settings":["X"*100],"k":3},4),
+                  ({"settings":["X"*40]},3),({"settings":["X"*100]},4)]:
+        assert not benchmark(obj,k)[0]
+    assert not verify_pauli_cover(["X"],4)[0]
+    print("Short, mismatched and incomplete schedules rejected")
+    for r,miss in ((2,25),(3,5929)):
+        from itertools import product
+        xs=list(product(range(3),repeat=r))
+        target=(1,)+(0,)*(r-1)
+        dots={row:[sum(a*b for a,b in zip(row,x))%3 for x in xs] for row in xs}
+        fails=0
+        for rows in product(xs,repeat=r):
+            fails += target not in zip(*(dots[row] for row in rows))
+        assert fails==miss
+        total=3**(r*r)
+        print("k",r+1,"miss",fails,total,"limsup upper",3*r*(3**r-1)/math.log(total/fails))
+    assert [m for m in range(135,143) if 200*m<=m*m+199*(m-135)**2]==[142]
+    print("Gram bound excludes 135..141; benchmarks [45,85], [142,604]")
 
-    # 4. Finite-n benchmark calibration (using Kokkala et al. 2020 proved phi_2(n) >= 15 for n >= 11)
-    print("\n=== Finite-n Benchmark Calibration (QArena pcover & Published Literature) ===")
-    phi2_lb_11 = 15  # Proved by Kokkala et al. (J. Comb. Des. 2020): CAN(2, 10, 3)=14, CAN(2, 11..20, 3)=15
-    lb_3_40 = 3 * phi2_lb_11     # 45
-    lb_4_100 = 9 * phi2_lb_11    # 135
-    assert lb_3_40 == 45 and lb_4_100 == 135
-    assert lb_3_40 < 85 < 86
-    assert lb_4_100 < 604 < 633
-    print(f"  k=3, n=40  (9,880 triples, 266,760 Paulis):   deletion LB >= {lb_3_40:3d} | QArena pcover <= 85 | ca-tools pub <= 86")
-    print(f"  k=4, n=100 (3,921,225 4-sets, 317.6M Paulis): deletion LB >= {lb_4_100:3d} | QArena pcover <= 604 | Sitjar 2026 pub <= 633")
-
-    dt = time.perf_counter() - t0
-    print(f"\nElapsed: {dt:.3f} s")
-    print("ALL CHECKS PASSED")
-
-
-if __name__ == "__main__":
+if __name__=="__main__":
     main()

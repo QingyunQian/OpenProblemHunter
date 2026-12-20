@@ -9,15 +9,7 @@
   de Caen / Bonet-Monroig k=2 UB at n= 16: 6*ceil(log_3 n) + 3 = 21
   de Caen / Bonet-Monroig k=2 UB at n= 40: 6*ceil(log_3 n) + 3 = 27
   de Caen / Bonet-Monroig k=2 UB at n=100: 6*ceil(log_3 n) + 3 = 33
-
-=== Asymptotic Leading Constant d(k, 3) = lim phi_k(n) / ln(n) ===
-  k = 2: EXACT d(2, 3) = 3 / (2 ln 2) = 2.164043 (Gargano-Korner-Vaccaro 1993)
-  k = 3: deletion LB =  6.4921 | Sarkar-Colbourn Frobenius UB =  47.7489 | GSS LLL UB =  52.9937 | SLJ UB =  79.4906 (gap 7.35x)
-  k = 4: deletion LB = 19.4764 | Sarkar-Colbourn Frobenius UB = 233.8846 | GSS LLL UB = 241.4969 | SLJ UB = 321.9959 (gap 12.01x)
-
-=== Finite-n Benchmark Calibration (QArena pcover & Published Literature) ===
-  k=3, n=40  (9,880 triples, 266,760 Paulis):   deletion LB >=  45 | QArena pcover <= 85 | ca-tools pub <= 86
-  k=4, n=100 (3,921,225 4-sets, 317.6M Paulis): deletion LB >= 135 | QArena pcover <= 604 | Sitjar 2026 pub <= 633
-
-Elapsed: 0.001 s
-ALL CHECKS PASSED
+Short, mismatched and incomplete schedules rejected
+k 3 miss 25 81 limsup upper 40.83114067243528
+k 4 miss 5929 19683 limsup upper 195.01629128627957
+Gram bound excludes 135..141; benchmarks [45,85], [142,604]

@@ -1,29 +1,4 @@
-#!/usr/bin/env python3
-"""
-Independent calibration and verification script for:
-  Maximum finite-length rate-distance efficiency kd^2/n of weight-6, degree-6
-  CSS quantum LDPC codes at benchmark block lengths n <= 144, 288, 512.
-
-Checks performed (< 1s runtime):
-1. Construct four canonical weight-6, degree-6 bivariate bicycle (BB) CSS codes
-   from Bravyi et al. (Nature 627, 778-782, 2024; arXiv:2308.07915, Table 3):
-   [[72, 12, 6]], [[108, 8, 10]], [[144, 12, 12]] (gross code), and [[288, 12, 18]]
-   (two-gross code); verify exact check weight 6, total qubit degree 6 (3 X + 3 Z),
-   CSS orthogonality H_X H_Z^T = 0 mod 2, and exact GF(2) ranks (k = 12, 8, 12, 12).
-2. Verify explicit minimum-weight logical operators for [[72, 12, 6]] (weight 6)
-   and [[144, 12, 12]] (weight 12), and certify exact non-existence of any weight-<= 5
-   logical operator for [[72, 12, 6]] (confirming exact d = 6 and kd^2/n = 6).
-3. Verify the 2D toric/surface code baseline [[2 L^2, 2, L]] (check weight 4,
-   total qubit degree 4, kd^2/n = 1 independent of L, exemplifying the BPT
-   2D geometric ceiling kd^2/n = O(1)).
-4. Compute exact unstructured quantum Singleton bounds and nondegenerate quantum
-   Hamming bounds on kd^2/n at N = 144, 288, 512, quantifying the vast open gap
-   between unstructured quantum coding bounds and weight-6, degree-6 qLDPC codes.
-5. Exact rational arithmetic calibration of the two-block exhaustive ceilings
-   (Lee, arXiv:2610.13880) versus general weight-6, degree-6 CSS codes (Unitary
-   Foundation qLDPC Challenge and QArena qldpcopen exact-distance records).
-"""
-
+"""Finite CSS structure, logical witnesses and exact integer relaxations."""
 from __future__ import annotations
 
 import argparse
@@ -134,6 +109,8 @@ def verify_css_json(path: str):
     hx_rows = obj["HX"]
     hz_rows = obj["HZ"]
     d = int(obj["d"])
+    assert type(obj["n"]) is int and type(obj["d"]) is int and 1<=d<=n<=512
+    assert all(type(i) is int and 0<=i<n for row in hx_rows+hz_rows for i in row)
     HX = np.zeros((len(hx_rows), n), dtype=np.uint8)
     HZ = np.zeros((len(hz_rows), n), dtype=np.uint8)
     for i, r in enumerate(hx_rows):
@@ -151,6 +128,7 @@ def verify_css_json(path: str):
     assert k >= 1
     supp = obj["logical"]["support"]
     ltype = obj["logical"]["type"]
+    assert ltype in ("X","Z") and all(type(i) is int and 0<=i<n for i in supp)
     assert len(supp) == d and len(set(supp)) == d
     v = np.zeros(n, dtype=np.uint8)
     v[supp] = 1
@@ -161,7 +139,7 @@ def verify_css_json(path: str):
         assert np.all(((HX.astype(int) @ v.astype(int)) % 2) == 0)
         assert not in_rowspace_rref(hz_rref, hz_pivs, v)
     eff = Fraction(k * d * d, n)
-    print(f"[Candidate JSON] [[{n}, {k}, <= {d}]], maxdeg={int(tot_deg.max())}, kd^2/n = {eff} ({float(eff):.4f})")
+    print(f"[Candidate JSON] [[{n}, {k}, <= {d}]], maxdeg={int(tot_deg.max())}, witness only, kd^2/n <= {eff} ({float(eff):.4f})")
 
 
 def quantum_singleton_max_eff(N: int) -> tuple[Fraction, int, int, int]:
@@ -196,15 +174,20 @@ def quantum_hamming_nondeg_max_eff(N: int) -> tuple[Fraction, int, int, int]:
             k = n - (vol - 1).bit_length()
             if k < 1:
                 break
-            # Odd distance d = 2t + 1 and even d = 2t + 2 share the same packing radius t;
-            # use d = 2t + 1 for the standard odd-distance packing bound
-            d = 2 * t + 1
-            eff = Fraction(k * d * d, n)
-            if eff > best:
-                best = eff
-                best_params = (n, k, d)
-    return best, *best_params
+            # At fixed radius and k take the larger available distance.
+            d = min(n,2*t+2)
+            eff=Fraction(k*d*d,n)
+            if eff>best: best,best_params=eff,(n,k,d)
+    return best,*best_params
 
+def locality(N):
+    best=(Fraction(1),1,1,1)
+    for n in range(1,N+1):
+        for d in range(2,(n+1)//2+1):
+            b=n-2*(d-1)-(n-d+1)//10
+            k=b-b//10
+            if k>0: best=max(best,(Fraction(k*d*d,n),n,k,d))
+    return best
 
 def main():
     parser = argparse.ArgumentParser()
@@ -251,28 +234,20 @@ def main():
         assert eff_tc == 1
         print(f"  Toric L={L_val:2d}: [[{n_tc:3d}, {k_tc}, {d_tc:2d}]], w_check=4, deg_q=4, kd^2/n = {eff_tc}")
 
-    # 3. Unstructured quantum bounds vs weight-6, degree-6 frontier
-    print("\n=== Unstructured Quantum Upper Bounds vs Weight-6, Degree-6 Frontier ===")
-    frontier = [
-        (144, Fraction(12, 1), "[[144,12,12]] gross (two-block max, Lee 2026)", Fraction(64, 5), "[[120,24,8]] maxdeg=5 (QArena exact)"),
-        (288, Fraction(128, 9), "[[288,16,16]] (two-block max, Lee 2026)", Fraction(50, 3), "[[228,38,10]] maxdeg=5 (QArena exact)"),
-        (512, Fraction(169, 7), "[[434,62,13]] (qLDPC Challenge exact)", Fraction(28, 1), "[[448,64,14]] maxdeg=6 (QArena exact)"),
-    ]
-    for N_cap, pub_eff, pub_desc, qa_eff, qa_desc in frontier:
-        s_eff, sn, sk, sd = quantum_singleton_max_eff(N_cap)
-        h_eff, hn, hk, hd = quantum_hamming_nondeg_max_eff(N_cap)
-        assert pub_eff < qa_eff < h_eff < s_eff
-        print(f"  N <= {N_cap:3d}:")
-        print(f"    Published baseline : {str(pub_eff):>7s} ({float(pub_eff):7.3f}) — {pub_desc}")
-        print(f"    Best exact CSS(6,6): {str(qa_eff):>7s} ({float(qa_eff):7.3f}) — {qa_desc}")
-        print(f"    Nondeg Q-Hamming UB: {float(h_eff):7.3f} (at [[{hn},{hk},{hd}]])")
-        print(f"    Q-Singleton UB     : {float(s_eff):7.3f} (at [[{sn},{sk},{sd}]])")
-        print(f"    Unstructured/LDPC gap: {float(s_eff / qa_eff):.1f}x (Singleton), {float(h_eff / qa_eff):.1f}x (Hamming)")
-
-    # Cross-check Liang et al. (PRX Quantum 2025) [[340, 16, 18]]
-    eff_liang = Fraction(16 * 18 * 18, 340)
-    assert eff_liang == Fraction(1296, 85)
-    print(f"\n  Cross-check Liang et al. [[340,16,18]]: kd^2/n = {eff_liang} ({float(eff_liang):.4f})")
+    print("Reference distances for published examples are inputs, logical witnesses only certify upper bounds.")
+    for N,params,expect_h,expect_l in [
+        (144,(120,24,8),Fraction(3610,9),Fraction(21689,36)),
+        (288,(228,38,10),Fraction(17797,12),Fraction(74529,32)),
+        (512,(512,64,16),Fraction(575505,128),Fraction(461563,64))]:
+        n,k,d=params
+        low=Fraction(k*d*d,n)
+        h=quantum_hamming_nondeg_max_eff(N)
+        l=locality(N)
+        s=quantum_singleton_max_eff(N)
+        assert h[0]==expect_h and l[0]==expect_l and h[3]%2==0
+        print("cap",N,"benchmark",params,low)
+        for name,t in [("pure Hamming",h),("locality",l),("Singleton",s)]:
+            print(name,t,"ratio",t[0]/low,round(float(t[0]/low),4))
 
     dt = time.perf_counter() - t0
     print(f"\nElapsed: {dt:.3f} s")

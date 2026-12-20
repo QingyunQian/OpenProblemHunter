@@ -1,24 +1,4 @@
-#!/usr/bin/env python3
-"""Independent exact rational calibration and policy verification suite for
-adaptive Type-I linear-optical fusion preparation of 2D photonic cluster states.
-
-Pure Python 3 standard library only (no third-party dependencies).
-Verifies:
-  1. Exact stabilizer-group derivation on small graphs confirming the Browne-Rudolph
-     Type-I fusion update rules (symmetric difference of neighborhoods on success,
-     two-vertex deletion on failure).
-  2. Exact rational Markov policy verification for the proved-optimal Browne-Rudolph
-     constructions on P_2 (2, 0, 2), P_3 (8, 2, 4), and P_5 (28, 10, 7), plus
-     exact naive repeat-until-success and keep-one-edge edge-by-edge expectations
-     on the 4x4 open grid (25,693,182,888 and 21,398,215,594 photons).
-  3. Exact rational supermartingale potential-function lower-bound certificates:
-     - N = 5: E*(P_5) >= 28, F*(P_5) >= 10 (tight!);
-     - N = 16: E*(G) >= 2021/12 ~= 168.4167 for every connected 16-photon graph
-       state (including the 4x4 open grid);
-     - All N >= 5: closed-form potential proving E*(G) >= 12*N - 32 unconditionally.
-  4. Negative controls and a --check-json CLI verifier for arbitrary finite-state
-     adaptive policies.
-"""
+"""Type-I graph policies, component potentials and binary assembly tree."""
 from fractions import Fraction
 import argparse
 import json
@@ -330,7 +310,7 @@ def verify_universal_linear_potential() -> None:
     # LHS = 12(a+b-1)-32 + 12(a-1)-32 + 12(b-1)-32 = 24(a+b) - 132
     # RHS = 2*(12a-32 + 12b-32) = 24(a+b) - 128  (slack = +4 > 0 identically!)
     # Superadditivity for a, b >= 5: (12a-32)+(12b-32) = 12(a+b)-64 < 12(a+b)-32.
-    # For a in {2,3,4,5}, b >= 6: verified algebraically because coeff of b is 24 on both sides and constant slack >= +1!
+    # For a in {2,3,4,5}, b >= 6: verified algebraically because coeff of b is 24 on both sides and constant slack >= 0.
     for a in (2, 3, 4, 5):
         const_lhs = (12 * (a - 1) - 32) + w(a - 1) + (-12 - 32)
         const_rhs = 2 * (w(a) - 32)
@@ -339,7 +319,7 @@ def verify_universal_linear_potential() -> None:
 
 
 def verify_naive_grid4x4_baselines() -> None:
-    """Compute exact integer expectations for edge-by-edge Restart and Keep-one-edge on 4x4 grid."""
+    """Exact all-restart expectation for the 4x4 grid."""
     N, edges = grid_edges(4, 4)
     # Track which vertices are already in the growing single cluster (lexicographic edge order)
     # First edge uses 1 Bell pair (cost 2, 0 fusions). Each new edge adds 1 Bell pair (cost 2):
@@ -365,12 +345,54 @@ def verify_naive_grid4x4_baselines() -> None:
     assert J == 2 * len(edges) - N == 32
     # Restart policy: E_0 = sum_{i=0}^{J-1} c_i * 2^{J - i}
     e_restart = sum(c * (1 << (J - i)) for i, c in enumerate(step_costs))
-    # Keep-one-edge saves 2^J - 2 photons (Wait: verify QArena exact numbers 25,693,182,888 and 21,398,215,594!)
-    # Notice 25,693,182,888 - 21,398,215,594 = 4,294,967,294 = 2^32 - 2!!
-    e_keep1 = e_restart - ((1 << J) - 2)
-    assert e_restart == 25693182888, f"Unexpected restart cost {e_restart}"
-    assert e_keep1 == 21398215594, f"Unexpected keep-one-edge cost {e_keep1}"
-    print(f"[OK] 4x4 grid edge-by-edge baselines (J={J} fusions): Restart={e_restart:,}, Keep-one-edge={e_keep1:,} photons")
+    assert e_restart == 25693182888
+    print("Exact all-restart upper bound", e_restart)
+    assert grid_certificate()==84992
+
+# Build row fragments, fuse all shared labels, restart only the affected subtree.
+def grid_certificate():
+    from functools import lru_cache
+    N,edges=grid_edges(4,4)
+    @lru_cache(None)
+    def verts(group):
+        return frozenset(q for i in group for q in edges[i])
+    @lru_cache(None)
+    def solve(g):
+        if len(g)==1:
+            return 2,g
+        best=None
+        for m in range(1,1<<(len(g)-1)):
+            a=tuple(x for j,x in enumerate(g) if m>>j&1)
+            b=tuple(x for x in g if x not in a)
+            c,t=solve(a)
+            d,u=solve(b)
+            cost=(c+d)<<len(verts(a)&verts(b))
+            if best is None or cost<best[0]:
+                best=cost,(t,u)
+        return best
+    def replay(t):
+        if len(t)==1:
+            return 2,edges[t[0]],apply_bell([])
+        A,left,la=replay(t[0])
+        B,right,ra=replay(t[1])
+        s=sorted(set(left)&set(right))
+        labels=left+right
+        adj=la+[a<<len(left) for a in ra]
+        for v in s:
+            u,w=[j for j,q in enumerate(labels) if q==v]
+            adj,_=apply_type1_fusion(adj,u,w)
+            labels.pop(w)
+        return (A+B)<<len(s),labels,adj
+    rows=[tuple(j for j,(u,v) in enumerate(edges) if u//4==r) for r in range(4)]
+    a,b,c,d=[solve(g)[1] for g in rows]
+    cost,labels,adj=replay(((a,b),(c,d)))
+    assert sorted(labels)==list(range(N))
+    assert apply_keep(adj,[labels.index(i) for i in range(N)])==edges_to_adj(N,edges)
+    print("Row costs", [solve(g)[0] for g in rows], "4x4 restart tree", cost, "ratio",Fraction(cost*12,2021))
+    print("Bell edge indices in binary assembly tree",((a,b),(c,d)))
+    assert Fraction(1,1)-Fraction(1,2)**3==Fraction(7,8)
+    assert Fraction(7,8)**2>Fraction(3,4)
+    return cost
 
 
 def run_calibration() -> None:
