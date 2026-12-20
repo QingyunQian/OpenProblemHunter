@@ -1,24 +1,4 @@
-#!/usr/bin/env python3
-"""
-Deterministic calibration and verification suite for:
-  Discreteness of all minimizers of the p-frame energy on spheres for non-even p > 2
-  (Bilyk, arXiv:2504.04845 Sec. 4 Conjecture 4.1; Bilyk-Glazyrin-Matzke-Park-Vlasiuk,
-   J. Funct. Anal. 280 (2021) & Rev. Mat. Iberoam. 38 (2022); Park, arXiv:2609.32973v1).
-
-Pure Python 3 standard library. Verifies:
-  1. Exact uniform-measure p-frame energy I_p(sigma_{S^{d-1}}) via Beta/Gamma formula
-     against direct Gauss-Legendre quadrature across d in {2, 3, 4, 8}.
-  2. Exact tight-design / Welch-Sidelnikov attainment at even integers p = 2, 4, 6:
-     orthonormal bases, Mercedes-Benz 3-frame (S^1), 6 icosahedral lines (S^2),
-     12 D_4 root lines (S^3), and 60 600-cell lines (S^3, projective 5-design!).
-  3. Strict sub-uniform energy I_p(mu_discrete) < I_p(sigma) at odd/non-even p > 2:
-     p = 3 on S^1, S^2, S^3 and p = 5 on S^3 (600-cell).
-  4. Exact Gegenbauer expansion sign flip on S^2: first negative even Legendre
-     coefficient occurs at degree 2*floor(p/2) + 4, proving sigma is not a minimizer.
-  5. Park (arXiv:2609.32973v1) Lemma 2.1 PSD centered Gram matrix on the icosahedron
-     at p = 3, plus Theorem 1.1 denominator threshold b >= d and lift bound R_{d,a}.
-"""
-
+"""Energy comparisons and explicit checks of the scope of sufficient criteria."""
 from __future__ import annotations
 
 import itertools
@@ -240,7 +220,7 @@ def main() -> None:
     print(f"  S^1 Mercedes-Benz (3 lines):  I_2 = {discrete_p_frame_energy(mb3,2):.12f} == 1/2")
     print(f"  S^2 Icosahedron   (6 lines):  I_4 = {discrete_p_frame_energy(ico6,4):.12f} == 1/5")
     print(f"  S^3 D_4 roots    (12 lines):  I_4 = {discrete_p_frame_energy(d4_12,4):.12f} == 1/8")
-    print(f"  S^3 600-cell     (60 lines):  exact projective 5-design (matches I_{{2k}}(sigma) for k=1..5; I_6={discrete_p_frame_energy(cell60,6):.12f} == 5/64)")
+    print(f"  S^3 600-cell     (60 lines):  projective 5-design moment calibration (matches I_{{2k}}(sigma) for k=1..5; I_6={discrete_p_frame_energy(cell60,6):.12f} == 5/64)")
 
     print("\n=== 3. Strict sub-uniform energy at non-even p > 2 ===")
     cases = [
@@ -263,7 +243,7 @@ def main() -> None:
     assert e_c7 > e_s7
     print(f"  S^3 (d=4), p=7, 600-cell (alternating!)   : I_7(600-cell)={e_c7:.10f} > I_7(sigma)={e_s7:.10f} (diff={e_c7 - e_s7:+.3e})")
 
-    print("\n=== 4. Exact Legendre/Gegenbauer sign flip on S^2 (d=3) for non-even p > 2 ===")
+    print("\n=== 4. Numerical Legendre/Gegenbauer sign flip on S^2 (d=3) for non-even p > 2 ===")
     # For |t|^p on S^2, c_{2k}(p) = (4k+1) * int_0^1 t^p P_{2k}(t) dt has sign matching
     # prod_{j=0}^{k-1} (p - 2j), so c_{2k}(p) > 0 for 2k <= 2*floor(p/2) + 2 and
     # first turns strictly negative at 2k = 2*floor(p/2) + 4!
@@ -283,7 +263,7 @@ def main() -> None:
         c_str = ", ".join(f"c_{deg}={val:+.3e}" for deg, val in coeffs)
         print(f"  p={p:4.2f} (first neg deg={first_neg:2d}): {c_str}")
 
-    print("\n=== 5. Park (arXiv:2609.32973v1) Lemma 2.1 PSD test & Theorem 1.1 regime map ===")
+    print("\n=== 5. Park (arXiv:2609.32973v1) Lemma 2.1 PSD test & selected sufficient criteria ===")
     E_ico3 = discrete_p_frame_energy(ico6, 3.0)
     G_centered = [
         [abs(sum(a * b for a, b in zip(ico6[i], ico6[j]))) ** 3.0 - E_ico3 for j in range(6)]
@@ -291,17 +271,33 @@ def main() -> None:
     ]
     lam_min = jacobi_min_eig(G_centered)
     assert lam_min >= -1e-13
-    print(f"  Icosahedron p=3 centered Gram (|x_i.x_j|^3 - E): min_eig = {lam_min:+.3e} >= 0 (Lemma 2.1 PSD verified)")
-    for d, a, b in [(3, 3, 1), (3, 7, 2), (3, 10, 3), (4, 5, 1), (4, 13, 4)]:
-        assert math.gcd(a, b) == 1
-        D_m = math.comb(d + a - 1, a) if a % 2 == 0 else math.comb(d + 2 * a - 1, 2 * a)
-        status = "SOLVED by Park Thm 1.1(2) (b >= d)" if b >= d else "OPEN (b < d)"
-        print(f"  d={d}, p={a}/{b}: R_{{d,a}}={D_m:5d} | {status}")
-
-    dt = time.perf_counter() - t0
-    print(f"\nElapsed: {dt:.4f} s")
+    print(f"  Icosahedron p=3 centered Gram (|x_i.x_j|^3 - E): min_eig = {lam_min:+.3e} >= 0 (support PSD numerical check)")
+    from fractions import Fraction as F
+    for x in d4_12:
+        dots=[abs(sum(u*v for u,v in zip(x,y))) for y in d4_12]
+        assert len(dots)==12
+        assert [sum(abs(t-q)<1e-12 for t in dots) for q in (0,.5,1)]==[3,8,1]
+    roots=(1+8*F(1,2)**5)/12
+    assert roots==F(5,48)>F(32,315)  # pi > 3
+    assert abs(discrete_p_frame_energy(d4_12,5)-float(roots))<1e-12
+    assert abs(uniform_p_frame_energy(4,5)-32/(105*math.pi))<1e-12
+    print("D4 twelve lines at p=5 excluded:",roots,"> 32/(105*pi)")
+    print("24 projective points for (4,6) in Table 1: conjectural")
+    def checks(d,a,b):
+        p=F(a,b)
+        if d<2 or p<=2 or p%2==0: return ["outside question"]
+        found=[]
+        if d==2:found.append("circle")
+        if d==3 and 2<p<4: found.append("icosahedral tight design")
+        if p.denominator>=d:found.append("denominator")
+        return found or ["no conclusion from these tests"]
+    for d,a,b in [(2,5,1),(3,3,1),(3,7,2),(3,10,3),(4,5,1),(4,13,4),(4,8,2)]:
+        print(d,F(a,b),checks(d,a,b))
+    assert checks(3,3,1)==checks(3,7,2)==["icosahedral tight design"]
+    assert checks(4,13,4)==["denominator"]
+    assert checks(2,5,1)==["circle"]
+    assert checks(3,6,2)==checks(3,3,1)
     print("ALL CHECKS PASSED")
 
-
-if __name__ == "__main__":
+if __name__=="__main__":
     main()

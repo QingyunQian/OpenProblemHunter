@@ -9,7 +9,7 @@
   S^1 Mercedes-Benz (3 lines):  I_2 = 0.500000000000 == 1/2
   S^2 Icosahedron   (6 lines):  I_4 = 0.200000000000 == 1/5
   S^3 D_4 roots    (12 lines):  I_4 = 0.125000000000 == 1/8
-  S^3 600-cell     (60 lines):  exact projective 5-design (matches I_{2k}(sigma) for k=1..5; I_6=0.078125000000 == 5/64)
+  S^3 600-cell     (60 lines):  projective 5-design moment calibration (matches I_{2k}(sigma) for k=1..5; I_6=0.078125000000 == 5/64)
 
 === 3. Strict sub-uniform energy at non-even p > 2 ===
   S^1 (d=2), p=3, Mercedes-Benz (3 lines)   : I_p(disc)=0.4166666667 < I_p(sigma)=0.4244131816 (gap=7.747e-03)
@@ -19,19 +19,21 @@
   S^3 (d=4), p=9, 600-cell (60 lines)       : I_p(disc)=0.0470154862 < I_p(sigma)=0.0470345344 (gap=1.905e-05)
   S^3 (d=4), p=7, 600-cell (alternating!)   : I_7(600-cell)=0.0646909641 > I_7(sigma)=0.0646724848 (diff=+1.848e-05)
 
-=== 4. Exact Legendre/Gegenbauer sign flip on S^2 (d=3) for non-even p > 2 ===
+=== 4. Numerical Legendre/Gegenbauer sign flip on S^2 (d=3) for non-even p > 2 ===
   p=3.00 (first neg deg= 6): c_2=+6.250e-01, c_4=+1.406e-01, c_6=-2.031e-02, c_8=+6.641e-03, c_10=-2.930e-03, c_12=+1.526e-03
   p=3.50 (first neg deg= 6): c_2=+5.983e-01, c_4=+1.900e-01, c_6=-1.307e-02, c_8=+3.419e-03, c_10=-1.311e-03, c_12=+6.147e-04
   p=5.00 (first neg deg= 8): c_2=+5.208e-01, c_4=+2.813e-01, c_6=+3.385e-02, c_8=-3.162e-03, c_10=+7.324e-04, c_12=-2.422e-04
   p=7.25 (first neg deg=10): c_2=+4.287e-01, c_4=+3.307e-01, c_6=+1.089e-01, c_8=+1.096e-02, c_10=-5.563e-04, c_12=+8.994e-05
 
-=== 5. Park (arXiv:2609.32973v1) Lemma 2.1 PSD test & Theorem 1.1 regime map ===
-  Icosahedron p=3 centered Gram (|x_i.x_j|^3 - E): min_eig = +4.718e-16 >= 0 (Lemma 2.1 PSD verified)
-  d=3, p=3/1: R_{d,a}=   28 | OPEN (b < d)
-  d=3, p=7/2: R_{d,a}=  120 | OPEN (b < d)
-  d=3, p=10/3: R_{d,a}=   66 | SOLVED by Park Thm 1.1(2) (b >= d)
-  d=4, p=5/1: R_{d,a}=  286 | OPEN (b < d)
-  d=4, p=13/4: R_{d,a}= 3654 | SOLVED by Park Thm 1.1(2) (b >= d)
-
-Elapsed: 0.0397 s
+=== 5. Park (arXiv:2609.32973v1) Lemma 2.1 PSD test & selected sufficient criteria ===
+  Icosahedron p=3 centered Gram (|x_i.x_j|^3 - E): min_eig = +4.718e-16 >= 0 (support PSD numerical check)
+D4 twelve lines at p=5 excluded: 5/48 > 32/(105*pi)
+24 projective points for (4,6) in Table 1: conjectural
+2 5 ['circle']
+3 3 ['icosahedral tight design']
+3 7/2 ['icosahedral tight design']
+3 10/3 ['icosahedral tight design', 'denominator']
+4 5 ['no conclusion from these tests']
+4 13/4 ['denominator']
+4 4 ['outside question']
 ALL CHECKS PASSED

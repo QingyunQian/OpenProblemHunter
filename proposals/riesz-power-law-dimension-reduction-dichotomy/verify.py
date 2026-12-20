@@ -1,25 +1,4 @@
-#!/usr/bin/env python3
-"""
-Deterministic calibration and verification suite for:
-  Power-law Riesz energy dimension-reduction dichotomy
-  (Womersley & Saff, arXiv:2504.04845 Sec. 1; Chafai-Matzke-Saff-Vu-Womersley,
-   Potential Analysis 63, 705-738 (2025), arXiv:2405.00120).
-
-Pure Python 3 standard library. Verifies:
-  1. Exact Gauss hypergeometric constants c_{s,d} and digamma constants b_d
-     against direct numerical integration of U_s^{sigma_1}(e_1) on S^{d-1}.
-  2. Exact Chafai-Matzke-Saff-Vu-Womersley Theorem 1.2 threshold alpha_{s,d},
-     crossover at s = d - 4 (alpha_{d-4,d} = 2), equilibrium radius R_*, and
-     closed-form energy I_{s,V}(sigma_{R_*}) (Eq. (1.8)).
-  3. Frostman variational conditions (Eq. (1.3)) inside the single-sphere regime
-     (alpha >= alpha_{s,d}) and certified Frostman violations outside it:
-       - origin violation (s < d - 4, alpha < alpha_{s,d}), e.g. d=5, s=-1, alpha=3/2;
-       - local radial concavity violation (d - 4 < s < d - 3, alpha < alpha_{s,d}).
-  4. Non-atom-at-origin obstruction for -2 < s < 0, alpha > -s, plus radial
-     Frank-Wolfe energy minimization at d=5, s=-1, alpha=3/2 strictly beating
-     any single-sphere measure and displaying core + outer-sphere structure.
-"""
-
+"""Single-sphere checks and finite-grid numerical calibration."""
 from __future__ import annotations
 
 import math
@@ -137,7 +116,7 @@ def main() -> None:
     # Check exact rational value for d=5, s=-1: c_{-1,5} = 48/35.
     assert abs(c_sd(-1.0, 5) - 48.0 / 35.0) < 1e-14
     assert abs(alpha_sd(-1.0, 5) - 24.0 / 13.0) < 1e-14
-    print(f"  Exact rational check (d=5, s=-1): c_{{-1,5}} = {c_sd(-1.0, 5):.15f} (48/35 = {48/35:.15f}), "
+    print(f"  Floating comparison to rational values (d=5, s=-1): c_{{-1,5}} = {c_sd(-1.0, 5):.15f} (48/35 = {48/35:.15f}), "
           f"alpha_{{-1,5}} = {alpha_sd(-1.0, 5):.15f} (24/13 = {24/13:.15f})")
 
     max_rel_err = 0.0
@@ -161,7 +140,7 @@ def main() -> None:
         assert abs(branch_loc - 2.0) < 1e-12
         assert abs(a_val - 2.0) < 1e-12
 
-    print("\n=== 3. Frostman verification inside single-sphere regime (alpha >= alpha_{s,d}) ===")
+    print("\n=== 3. Sampled potential calibration inside single-sphere regime (alpha >= alpha_{s,d}) ===")
     for d, s, alpha, gamma in [(5, -1.0, 2.0, 1.0), (6, 0.0, 2.5, 1.0), (10, 2.0, 1.5, 1.0)]:
         a_thr = alpha_sd(s, d)
         assert alpha >= a_thr
@@ -182,7 +161,7 @@ def main() -> None:
         print(f"  d={d:2d}, s={s:4.1f}, alpha={alpha:.2f} >= {a_thr:.4f}: R_*={R_star:.8f}, "
               f"min(Phi-C)={min_excess:+.2e}, |E_num-E_exact|={abs(E_num-E_exact):.2e}")
 
-    print("\n=== 4. Certified Frostman failure outside single-sphere regime (alpha < alpha_{s,d}) ===")
+    print("\n=== 4. Numerical potential and finite-difference calibration outside single-sphere regime (alpha < alpha_{s,d}) ===")
     # Case 4a: Origin instability (s < d - 4): d = 5, s = -1, alpha = 3/2 < 24/13 (Womersley-Saff Fig. 2)
     d, s, alpha, gamma = 5, -1.0, 1.5, 1.0
     a_thr = alpha_sd(s, d)
@@ -205,7 +184,7 @@ def main() -> None:
     d2_phi = (phi_p - 2.0 * phi_0 + phi_m) / (eps * eps)
     assert d2_phi < -1e-2, f"Expected negative radial curvature near R_*, got {d2_phi}"
     print(f"  Local branch  (d=5, s=1.5, alpha=3.0 < {a_thr2:.6f}): R_*={R2:.6f}, "
-          f"Phi''(R_*) = {d2_phi:+.6f} < 0 (sphere locally unstable)")
+          f"finite difference near R_* = {d2_phi:+.6f} < 0 (numerical sign only)")
 
     print("\n=== 5. Discretized radial energy check at d=5, s=-1, alpha=3/2 (Fig. 2 benchmark) ===")
     # Pure-Python 41-bin radial Frank-Wolfe optimization on r in [0, 0.8]
@@ -236,16 +215,16 @@ def main() -> None:
     assert E_fw < E_single - 1e-3, f"Expected energy drop, got {E_single - E_fw}"
     assert core_mass > 0.15 and shell_mass > 0.60
     print(f"  E(single sphere R_*) = {E_single:+.8f}, E(radial FW) = {E_fw:+.8f} (drop = {E_single - E_fw:.6f})")
-    print(f"  Mass partition: core (r <= 0.20) = {core_mass:.4f}, outer shell (0.50 <= r <= 0.66) = {shell_mass:.4f}")
+    print(f"  Fixed grid masses: core (r <= 0.20) = {core_mass:.4f}, outer shell (0.50 <= r <= 0.66) = {shell_mass:.4f}")
 
-    # Non-atom-at-origin analytic check for -2 < s < 0, alpha > -s:
-    # For any m0 > 0, potential of m0*delta_0 + (1-m0)*mu_rest + (gamma/alpha)*r^alpha
-    # has radial increment (-m0/|s|) r^{|s|} + O(r^alpha) + O(r^2) < 0 as r -> 0+ whenever alpha > |s|.
-    m0 = 0.01
-    r_small = 1e-4
-    delta_phi = -m0 * (r_small ** 1.0) + (1.0 / 1.5) * (r_small ** 1.5)
-    assert delta_phi < 0.0
-    print(f"  Origin non-atom check (s=-1, alpha=1.5, m0=0.01, r=1e-4): -m0*r + V(r) = {delta_phi:.3e} < 0")
+    from fractions import Fraction as F
+    c=F(48,35)
+    R=(c/2)**2
+    diff=R*(c-1-c/3)
+    assert c/(2*c-2)==F(24,13) and diff==-3*R/35<0
+    assert abs(float(diff)-(Phi_0-C_val))<1e-9
+    print("Exact origin difference for the stationary sphere", diff)
+    print("Numerical grid masses do not determine continuum support.")
 
     dt = time.perf_counter() - t0
     print(f"\nElapsed: {dt:.4f} s")

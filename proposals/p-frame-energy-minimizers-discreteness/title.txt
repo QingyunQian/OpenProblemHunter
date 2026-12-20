@@ -1,1 +1,1 @@
-[New problem] Must every minimizer of the p-frame energy on the sphere have finite support for non-even p > 2?
+[New problem] Finite support of every non-even p-frame energy minimizer beyond known design and denominator cases

@@ -1,1 +1,1 @@
-[New problem] Does power-law Riesz energy ever exhibit dimension reduction outside the single-sphere regime?
+[New problem] Hausdorff dimension of power-law Riesz equilibrium supports outside the single-sphere regime
