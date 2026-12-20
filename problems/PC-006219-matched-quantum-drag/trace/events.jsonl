@@ -1,0 +1,3 @@
+{"utc":"2026-12-20T17:51:04Z","command":"python3 - (rational radial moments of the two angular components)","excerpt":"63 -45"}
+{"utc":"2026-12-20T17:54:51Z","command":"python3 - (Drude dispersion signs)","excerpt":"0.002 8e-10 5.555437678496679e-09 -7.999918286067687e-05"}
+{"utc":"2026-12-20T17:56:41Z","command":"python3 -B verify.py","output":"63 - 45 = 18, angle checks and zeta(5) interval passed\nDrude growth slope between 0.577 and 0.578 in three infrared checks"}

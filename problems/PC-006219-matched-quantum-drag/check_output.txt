@@ -1,0 +1,2 @@
+63 - 45 = 18, angle checks and zeta(5) interval passed
+Drude growth slope between 0.577 and 0.578 in three infrared checks
