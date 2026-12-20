@@ -1,0 +1,2 @@
+Sun Dec 20 17:10:10 UTC 2026
+PC-11223. Nonlinear cascade. Compare turnover-time local laws, memory of past sign triples, and sink effects. No universal attraction on unrestricted laws.
