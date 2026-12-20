@@ -1,0 +1,28 @@
+Sun Dec 20 12:01:13 UTC 2026
+Python 3.12.3
+energies eV [21.22159782  0.60220917]
+Maxwell power per branch W [6.11649656e-09 1.90517256e-13]
+Maxwell loss frequencies per second [1.79892999e+09 1.97458831e+06]
+quantum rates per second [1.79892999e+09 1.97458831e+06]
+relative Maxwell vs quantum total 1.5805357e-11
+main line vs NIST 1.66722483e-05
+weak parameter Gamma/omega_min 1.96838074e-06
+P0 1 max quantum error 2.486264e-08 population-energy residual 9.992e-15
+free after 1 ns [0.16514941 0.83393522 0.00091537]
+free after 8 ns [5.53370757e-07 9.98903005e-01 1.09644189e-03 9.98902197e-01
+ 1.09644100e-03 8.07431226e-07 8.86273655e-10]
+emitted eV [2.11983178e+01 6.60287358e-04] total 21.19897812
+atomic residual eV above 1S 0.02261970481
+P0 0.5 max quantum error 1.243132e-08 population-energy residual 5.329e-15
+P0 0.03 max quantum error 7.458791e-10 population-energy residual 3.955e-16
+P0 0 max quantum error 0 population-energy residual 0
+coupling 1.0 fit 1800905066.8 ratio 1.00000027
+coupling 0.5 fit 450226152.62 ratio 1.000000017
+coupling 0.25 fit 112556536.37 ratio 1.000000001
+delay 250 P(.5,1,8ns) [0.40638542 0.79978515 0.25131578] first return error None drift 2.149e-13
+delay 500 P(.5,1,8ns) [0.40638572 0.79978388 0.25131765] first return error 2.219660442115412e-07 drift 8.58e-13
+delay 1000 P(.5,1,8ns) [0.40638579 0.79978356 0.25131812] first return error 5.549144743710599e-08 drift 7.594e-14
+delay 2000 P(.5,1,8ns) [0.40638581 0.79978348 0.25131824] first return error 1.3872891946320465e-08 drift 2.947e-13
+half-ns grid refinement [2.80758833e-06 7.01878490e-07 1.75468287e-07]
+OK
+Sun Dec 20 12:01:16 UTC 2026
