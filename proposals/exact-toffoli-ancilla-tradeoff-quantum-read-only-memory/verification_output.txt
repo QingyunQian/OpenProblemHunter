@@ -1,18 +1,21 @@
-[CHECK 1] Exact bit-sliced QROM verification (reversible & -mx phase-checked):
-          Gray-code [0,1,3,2]: 0 Toffolis, 3 gates (proved optimal)
-          Unary iteration (a=2..5): exact 2N-4 (rev) and N-2 (-mx) Toffolis on all 2^a addresses
-          4-buffer SelectSwap (a=4,5; b=4): exact N-8+6b Toffolis, s=4b+a-3 clean ancillas
-          Berry et al. (2019) 2^12 x 32 wide formula: N-8+6b = 4,280 Toffolis; Draper SU(3) M=1518: 1,516 (-mx) / 3,032 (rev)
-[CHECK 2] Qubit-constrained space-T constant c_QROM = liminf (q * Gamma) / (b * N):
-          LKS (Quantum 2024, Eq. 14) counting floor:         c >= 0.50 T-gates
-          Dirty SelectSwap (2018/2024):                      c <= 8.00
-          Clean SelectSwap (2019) / Motlagh-Pocrnic (5/26):  c <= 4.00
-          Motlagh dense X/Z encoding (arXiv:2610.02321):     c <= 2.00 (still 4.0x above counting floor)
-          Example (N=2^20, b=32, lam=16, q=564): LKS T-floor=29,747 vs Motlagh-Oct26 ~135,168 T (33,792 Toff)
-[CHECK 3] Live QArena qrom benchmark frontier (Dec 19, 2026):
-          pair08-b16-small (2^8x16, s<=7): rev 508 -> 195 (2.61x) | -mx 158 -> 129 (1.22x)
-          pair12-b32-wide  (2^12x32, s<=139): rev 4,280 -> 869 (4.93x) | -mx 1,326 -> 1,244 (1.07x)
-          pair16-b16-wide  (2^16x16 rand, s<=79): rev 131,068 -> 9,462 (13.85x) | -mx 16,816 -> 9,434 (1.78x)
-          su3-addr-t6      (1518 keys, s<=1000): rev 3,032 -> 131 (23.15x) | -mx 1,516 -> 83 (18.27x)
-Elapsed: 0.002 s
-ALL CHECKS PASSED
+Passed Gray code, reversible and MX unary circuits (a=2..5),
+and four-buffer reversible SelectSwap (a=4,5). Formula check: 4280
+Three rectangular phase-table erasures passed all address and outcome coefficients.
+j, clean adaptive T ratio, dirty CCX ratio, dirty T implementation ratio
+2 8.8125000000 12.4218750000 49.6875000000
+4 1.9046173096 4.6907844543 18.7631378174
+8 1.0368818471 3.5327123887 14.1308495550
+16 1.0001373771 3.5001069714 14.0004278855
+32 1.0000000021 3.5000000016 14.0000000065
+64 1.0000000000 3.5000000000 14.0000000000
+Dirty example above is outside the required routing-negligible subregime.
+Dirty sequence N=2^(6j), L=2^(2j)
+2 3.1677246094 12.6708984375
+4 0.7390276641 2.9561106563
+8 0.5050936783 2.0203747132
+16 0.5000152936 2.0000611744
+32 0.5000000002 2.0000000009
+b=a, a = 8 reversible affine-counting lower bound 22
+b=a, a = 16 reversible affine-counting lower bound 7317
+b=a, a = 32 reversible affine-counting lower bound 478881340
+b=a, a = 64 reversible affine-counting lower bound 2053202818638976117

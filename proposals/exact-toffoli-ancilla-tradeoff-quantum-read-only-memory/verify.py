@@ -1,33 +1,8 @@
 #!/usr/bin/env python3
-"""
-Independent calibration and verification script for:
-  Exact minimum Toffoli count and space-time tradeoff for coherent quantum
-  read-only memory (QROM / QROAM / quantum table lookup).
-
-Verifies from first principles (pure Python 3 standard library, < 0.2 s):
-  1. Exact bit-sliced simulator for both purely reversible {X, CX, CCX} circuits
-     and measurement-assisted (-mx: adding MX, RZ, PZ, PCZ with exact branch-phase
-     verification (-1)^{p_0(x) + sum r_j p_{j+1}(x)} across all 2^a addresses).
-  2. First-principles construction and exact verification on all 2^a addresses of:
-     - Gray-code linear table [0, 1, 3, 2] (0 Toffolis, proved optimal);
-     - Babbush et al. (PRX 2018) reversible unary iteration (2N - 4 Toffolis, s = a - 1);
-     - Measurement-assisted unary iteration with MX+PCZ+RZ uncomputation (N - 2 Toffolis, s = a - 1);
-     - Low-Kliuchnikov-Schaeffer (Quantum 2024) / Berry et al. (Quantum 2019) clean 4-buffer
-       SelectSwap QROAM (N - 8 + 6b Toffolis, s = 4b + a - 3), verifying both exact bit-sliced
-       correctness on a=4, b=4 and the exact published count 4,280 for 2^12 x 32 bits.
-  3. Exact verification of Low-Kliuchnikov-Schaeffer Eq. (14) space-T counting lower bound
-     2 q Gamma + O(q^2) >= b N (leading constant 1/2) against 2018-2026 upper bounds:
-     SelectSwap (2 N/lambda), Motlagh-Pocrnic (May 2026, (1+1/b) N/lambda), and
-     Motlagh dense X/Z encoding (Oct 2026, (1/2)(1+1/b) N/lambda -> 4x gap to counting floor).
-  4. Calibration of live QArena qrom benchmark records (pair08, pair12, pair16, and
-     Draper arXiv:2608.17115 SU(3) B=6 promised-key lookup).
-"""
-
+"""Small exact circuits and resource accounting. No optimality inference from samples."""
 from __future__ import annotations
 
 import hashlib
-import math
-import time
 
 
 def verify_qrom_circuit(
@@ -282,79 +257,85 @@ def verify_small_qrom_circuits() -> None:
     # N = 2^12 = 4,096, b = 32, 4 buffers => N - 8 + 6b = 4096 - 8 + 192 = 4,280 Toffolis!
     t_4096_32_wide = (1 << 12) - 8 + 6 * 32
     assert t_4096_32_wide == 4280
-    # And Draper (arXiv:2608.17115) sparse unary tree for M = 1,518 listed SU(3) keys:
-    M_su3 = 1518
-    assert M_su3 - 2 == 1516 and 2 * (M_su3 - 2) == 3032
 
-    print("[CHECK 1] Exact bit-sliced QROM verification (reversible & -mx phase-checked):")
-    print("          Gray-code [0,1,3,2]: 0 Toffolis, 3 gates (proved optimal)")
-    print("          Unary iteration (a=2..5): exact 2N-4 (rev) and N-2 (-mx) Toffolis on all 2^a addresses")
-    print("          4-buffer SelectSwap (a=4,5; b=4): exact N-8+6b Toffolis, s=4b+a-3 clean ancillas")
-    print(f"          Berry et al. (2019) 2^12 x 32 wide formula: N-8+6b = {t_4096_32_wide:,} Toffolis; Draper SU(3) M=1518: {M_su3-2:,} (-mx) / {2*(M_su3-2):,} (rev)")
+    print("Passed Gray code, reversible and MX unary circuits (a=2..5),")
+    print("and four-buffer reversible SelectSwap (a=4,5). Formula check:", t_4096_32_wide)
 
+from fractions import Fraction as F
 
-def verify_spacetime_constant_gap_and_records() -> None:
-    """
-    Verify Low-Kliuchnikov-Schaeffer Eq. (14) counting lower bound vs 2018-2026
-    qubit-constrained QROM upper bounds (SelectSwap, Motlagh-Pocrnic May 2026,
-    Motlagh dense X/Z encoding Oct 2026) and calibrate live QArena qrom records.
-    """
-    # Qubit-constrained regime: N entries of b bits, workspace q ~ b*lambda with N >> b*lambda^2.
-    # Low-Kliuchnikov-Schaeffer (Quantum 8, 1375, 2024, Eq. 14):
-    #   Unique Clifford+T circuits on q qubits with Gamma T-gates <= 4^{q*Gamma + O(q^2)} = 2^{2*q*Gamma + O(q^2)}.
-    #   Comparing with 2^{b*N} distinct tables => q * Gamma >= (1/2) b*N - O(q^2),
-    #   so c_QROM := liminf (q * Gamma) / (b * N) >= 1/2 (in T-gates; or 1/8 Toffoli-equiv at 4 T/Toffoli).
-    c_lower_T = 0.5
-    # Upper bounds at 4 T-gates per Toffoli (Gidney 2018 temporary AND / measurement uncomputation)
-    # with q ~ b * lambda dirty qubits:
-    #   1. Dirty SelectSwap (LKS 2018/2024):     2 N/lambda Toffolis   => q * Gamma / (b N) -> 8
-    #   2. Clean SelectSwap (Berry et al. 2019): 1 N/lambda Toffolis   => q * Gamma / (b N) -> 4
-    #   3. Motlagh-Pocrnic (arXiv:2605.20334):  (1 + 1/b) N/lambda Tof => q * Gamma / (b N) -> 4(1 + 1/b)
-    #   4. Motlagh dense X/Z (arXiv:2610.02321):(1/2)(1+1/b) N/lam Tof => q * Gamma / (b N) -> 2(1 + 1/b)
-    c_upper_dirty_ss = 8.0
-    c_upper_clean_ss = 4.0
-    c_upper_motlagh26 = 2.0  # large-b limit
-    gap_factor = c_upper_motlagh26 / c_lower_T
-    assert abs(gap_factor - 4.0) < 1e-12
+def test_erase():
+    # After undoing selection, the buffer contents depend only on the high
+    # address. Exercise the whole record polynomial for that subroutine.
+    for row_bits, col_bits, width in [(1,2,8),(2,2,12),(2,3,16)]:
+        a=row_bits+col_bits
+        table=make_pseudorandom_table(a,width,"erase")
+        s,ops=build_unary_qrom(a,width,table,use_mx=True)
+        rec=sum(op[0]=="MX" for op in ops)
+        start=a+1  # one dummy zero output, followed by clean workspace
+        def shift(op):
+            n={"X":1,"CX":2,"CCX":3,"MX":1,"RZ":1,"PCZ":2}[op[0]]
+            return (op[0],)+tuple(w+(w>=a) for w in op[1:n+1])+op[n+1:]
+        circuit=[shift(op) for op in ops]
+        for i in range(width):
+            circuit += [("MX",start+i),("RZ",start+i)]
+        def indicators(base,depth,first):
+            gates=[("X",base)]
+            for d in range(depth):
+                for i in range(1<<d):
+                    left=base+i
+                    right=left+(1<<d)
+                    gates += [("CCX",left,first+d,right),("CX",right,left)]
+            return gates
+        columns=indicators(start,col_bits,0)
+        rows=indicators(start+(1<<col_bits),row_bits,col_bits)
+        gates=columns+rows
+        circuit.extend(gates)
+        for x,w in enumerate(table):
+            col=x%2**col_bits
+            row=x>>col_bits
+            bits=[rec+i for i in range(width) if (w>>i)&1]
+            circuit.append(("PCZ",start+col,start+2**col_bits+row,bits,1))
+        circuit.extend(reversed(gates))
+        # Materialize both sets of indicators only for the small test.
+        assert 2**col_bits+2**row_bits <= width
+        t,_=verify_qrom_circuit(a,1,s+width, [0]*(1<<a),circuit)
+        assert t==2**a-2+2*(2**col_bits+2**row_bits-2)
+    print("Three rectangular phase-table erasures passed all address and outcome coefficients.")
 
-    # Concrete finite-size check at N = 2^20, b = 32, lambda = 16 (q_dirty = 512):
-    N_ex, b_ex, lam_ex = 1 << 20, 32, 16
-    q_ex = 20 + b_ex + b_ex * lam_ex
-    # Exact Eq. (14) T-count floor (neglecting O(q^2) << bN = 33.55M):
-    t_floor_ex = (b_ex * N_ex) / (2.0 * q_ex)
-    tof_ss_dirty = 2 * (N_ex // lam_ex) + 4 * b_ex * (lam_ex - 1)
-    tof_mp26 = (1 + 1 / b_ex) * (N_ex / lam_ex)
-    tof_m26_dense = 0.5 * (1 + 1 / b_ex) * (N_ex / lam_ex)
-    assert 4 * tof_m26_dense > t_floor_ex
-
-    print("[CHECK 2] Qubit-constrained space-T constant c_QROM = liminf (q * Gamma) / (b * N):")
-    print(f"          LKS (Quantum 2024, Eq. 14) counting floor:         c >= {c_lower_T:.2f} T-gates")
-    print(f"          Dirty SelectSwap (2018/2024):                      c <= {c_upper_dirty_ss:.2f}")
-    print(f"          Clean SelectSwap (2019) / Motlagh-Pocrnic (5/26):  c <= {c_upper_clean_ss:.2f}")
-    print(f"          Motlagh dense X/Z encoding (arXiv:2610.02321):     c <= {c_upper_motlagh26:.2f} (still {gap_factor:.1f}x above counting floor)")
-    print(f"          Example (N=2^20, b=32, lam=16, q={q_ex}): LKS T-floor={t_floor_ex:,.0f} vs Motlagh-Oct26 ~{4*tof_m26_dense:,.0f} T ({tof_m26_dense:,.0f} Toff)")
-
-    # Live QArena qrom finite-instance benchmark table (checked Dec 19, 2026)
-    records = [
-        ("pair08-b16-small (2^8x16, s<=7)", 508, 195, 158, 129),
-        ("pair12-b32-wide  (2^12x32, s<=139)", 4280, 869, 1326, 1244),
-        ("pair16-b16-wide  (2^16x16 rand, s<=79)", 131068, 9462, 16816, 9434),
-        ("su3-addr-t6      (1518 keys, s<=1000)", 3032, 131, 1516, 83),
-    ]
-    print("[CHECK 3] Live QArena qrom benchmark frontier (Dec 19, 2026):")
-    for lbl, b_rev, r_rev, b_mx, r_mx in records:
-        assert r_rev < b_rev and r_mx < b_mx
-        print(f"          {lbl}: rev {b_rev:,} -> {r_rev:,} ({b_rev/r_rev:.2f}x) | -mx {b_mx:,} -> {r_mx:,} ({b_mx/r_mx:.2f}x)")
-
-
-def main() -> None:
-    t0 = time.perf_counter()
-    verify_small_qrom_circuits()
-    verify_spacetime_constant_gap_and_records()
-    dt = time.perf_counter() - t0
-    print(f"Elapsed: {dt:.3f} s")
-    print("ALL CHECKS PASSED")
-
+def check_constants():
+    print("j, clean adaptive T ratio, dirty CCX ratio, dirty T implementation ratio")
+    for j in (2,4,8,16,32,64):
+        a, b = 4*j, 2**j
+        N, lam = 2**a, b
+        L = b*lam
+        q = a+b+L+2*a+4
+        assert N == L**2 and N%(2*L)==0
+        assert L + (a-2*j) <= q-a-b
+        assert max(a-2*j-1,2*j+1)+1 <= 2*a+4
+        t = (b+4)*(N//L)+4*L+2*b-12
+        d = (b+1)*(N//(2*L)+L-3)+2*L*(b+1)
+        clean, dirty = F(q*t,b*N), F(q*d,b*N)
+        assert clean == F(q,L)*(1+F(8,b)+F(2*b-12,b*L))
+        assert dirty == F(q,L)*F(b+1,b)*(F(7,2)-F(3,L))
+        print(j, *(format(float(x),'.10f') for x in (clean,dirty,4*dirty)))
+    print("Dirty example above is outside the required routing-negligible subregime.")
+    print("Dirty sequence N=2^(6j), L=2^(2j)")
+    for j in (2,4,8,16,32):
+        a,b=6*j,2**j
+        N,L=2**a,b*b
+        q=a+b+L+2*a+4
+        d=(b+1)*(N//(2*L)+L-3)+2*L*(b+1)
+        dirty=F(q*d,b*N)
+        assert dirty == F(q,L)*F(b+1,b)*(F(1,2)+F(3*L*(L-1),N))
+        print(j,format(float(dirty),'.10f'),format(float(4*dirty),'.10f'))
+    for a in (8,16,32,64):
+        q=3*a-1
+        num=a*2**a-q*q-q
+        count=(num+3*q+1)//(3*q+2)
+        assert (count-1)*(3*q+2)<num<=count*(3*q+2)
+        print("b=a, a =",a,"reversible affine-counting lower bound",count)
 
 if __name__ == "__main__":
-    main()
+    verify_small_qrom_circuits()
+    test_erase()
+    check_constants()

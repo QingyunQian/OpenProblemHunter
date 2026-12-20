@@ -1,18 +1,5 @@
-[CHECK 1] Exact rational Signed-Cayley orthogonality over Q:
-          N=4, Q=17, det(U) = -1.000000000000, exact rational ||U^T U - I|| = 0
-[CHECK 2] N=3 (eta=2, dim=15) CSA fast-forwardability & N-hat BLISS invariance:
-          All rotated n_tilde_k commute pairwise (< 1e-13); BLISS invariance err = 8.88e-16
-[CHECK 3] Exact S_2(t=0.25) Trotter error vs Childs et al. (PRX 2021) bounds:
-          Unshifted DF (5 frags): err=5.399464e-03 <= exact_comm*t^3=6.977005e-03 <= tel*t^3=8.774179e-03
-          BLISS-DF     (5 frags): err=5.161694e-03 <= exact_comm*t^3=6.399109e-03 <= tel*t^3=7.763861e-03
-          BLISS telescoping reduction: 1.13x; telescoping/empirical ratio = 1.5x
-          Fragment-order sensitivity (BLISS forward vs reversed alpha_2^tel): 0.4969 vs 1.2924
-[CHECK 4] Exact Givens+ZZ/Z fragment cost & live QArena chemtrotter frontier (t=1, eps=1.6 mHa):
-          Full-rank N=36 two-body fragment cost C_frag = 3,816 rotations
-          [2Fe-2S] (20o/30e): baseline     190,545,520 -> record      92,818,912 (2.05x reduction)
-          [4Fe-4S] (36o/54e): baseline   8,680,020,480 -> record   6,099,693,712 (1.42x reduction)
-          FeMoco   (54o/54e): baseline 179,712,287,820 -> record 151,177,468,671 (1.19x reduction)
-          Ru XVIII (56o/64e): baseline 156,501,593,024 -> record 118,524,990,019 (1.32x reduction)
-          P450     (58o/63e): baseline 310,700,729,772 -> record 252,068,842,740 (1.23x reduction)
-Elapsed: 0.026 s
-ALL CHECKS PASSED
+Signed Cayley: exact U^T U = I over Q for N=4, Q=17
+Z, ZZ, support and Givens costs passed. N=36 dense beta only: 3816
+Nonunit signed times, minimum step, strict budget and interval ceilings passed
+Synthetic two-fragment score: 6 * (2 * 7 + 30) = 264
+No molecular score, optimization or leaderboard replay.

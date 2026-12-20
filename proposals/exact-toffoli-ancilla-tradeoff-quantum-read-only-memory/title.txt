@@ -1,1 +1,1 @@
-[New problem] What is the exact minimum Toffoli count and space-time tradeoff for coherent quantum read-only memory (QROM)?
+[New problem] Sharp space–T and space–Toffoli constants for coherent dense table lookup
