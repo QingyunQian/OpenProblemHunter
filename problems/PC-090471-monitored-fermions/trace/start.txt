@@ -1,0 +1,3 @@
+Sun Dec 20 08:56:49 UTC 2026
+Python 3.12.3
+Research check. Target PC-90471. Test coherent sum over histories by tracing the unique disagreement component between final sites. Move and creation grouped in trace norm, annihilation cost 2. Proposed threshold 4(1+sqrt(2)) J. Also test current-corrected density modes and half-chain Fourier weights.

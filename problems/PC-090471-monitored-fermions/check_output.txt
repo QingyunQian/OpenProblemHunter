@@ -1,0 +1,16 @@
+Sun Dec 20 08:57:35 UTC 2026
+Python 3.12.3
+grouped local hopping maps 8
+ring, order, counts (marked, unmarked) 4 1 [((1, 0), 8)]
+ring, order, counts (marked, unmarked) 4 2 [((2, 0), 16)]
+ring, order, counts (marked, unmarked) 4 3 [((1, 2), 160), ((3, 0), 96)]
+ring, order, counts (marked, unmarked) 4 4 [((2, 2), 320), ((4, 0), 192)]
+ring, order, counts (marked, unmarked) 4 5 [((1, 4), 4736), ((3, 2), 2304), ((5, 0), 1152)]
+ring, order, counts (marked, unmarked) 6 1 [((1, 0), 12)]
+ring, order, counts (marked, unmarked) 6 2 [((2, 0), 24)]
+ring, order, counts (marked, unmarked) 6 3 [((1, 2), 528), ((3, 0), 144)]
+ring, order, counts (marked, unmarked) 6 4 [((2, 2), 1632), ((4, 0), 768)]
+ring, order, counts (marked, unmarked) 6 5 [((1, 4), 24768), ((3, 2), 12576), ((5, 0), 6048)]
+turn counts and majorants pass through order 15
+maximum distance reconstruction error 1.1795009413617663e-12
+Sun Dec 20 08:57:36 UTC 2026
