@@ -1,0 +1,3 @@
+{"utc":"2026-12-20T16:40:56Z","command":"OMP_NUM_THREADS=12 ./bell","excerpt":"n 8 maximum excess 0"}
+{"utc":"2026-12-20T16:41:11Z","command":"OMP_NUM_THREADS=32 time ./bell11","excerpt":"n 11 maximum excess 0"}
+{"utc":"2026-12-20T16:45:25Z","command":"OMP_NUM_THREADS=30 python3 -B verify.py","excerpt":"n 1 maximum excess 0\nn 2 maximum excess 0\nn 3 maximum excess 0\nn 4 maximum excess 0\nn 5 maximum excess 0\nn 6 maximum excess 0\nn 7 maximum excess 0\nn 8 maximum excess 0\nn 9 maximum excess 0\nn 10 maximum excess 0\nn 11 maximum excess 0\ndirect all-split all-setting tests through four passed"}

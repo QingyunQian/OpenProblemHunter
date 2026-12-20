@@ -1,0 +1,12 @@
+n 1 maximum excess 0
+n 2 maximum excess 0
+n 3 maximum excess 0
+n 4 maximum excess 0
+n 5 maximum excess 0
+n 6 maximum excess 0
+n 7 maximum excess 0
+n 8 maximum excess 0
+n 9 maximum excess 0
+n 10 maximum excess 0
+n 11 maximum excess 0
+direct all-split all-setting tests through four passed
