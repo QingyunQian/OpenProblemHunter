@@ -1,0 +1,2 @@
+Sun Dec 20 09:23:30 UTC 2026
+PC-13255. Compare GHZ on separated rows, graph states and delayed spectators. Verify cycle-state erasure for two small windows, distinguish dephasing by changing the orthogonal partner alone, and test Fourier clock localization between samples.

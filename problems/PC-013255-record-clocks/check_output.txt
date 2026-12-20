@@ -1,0 +1,9 @@
+Sun Dec 20 09:23:53 UTC 2026
+Python 3.12.3
+r 7 integer block tests 87 visible probability gap 1/4
+r 9 integer block tests 138 visible probability gap 1/4
+r 11 integer block tests 201 visible probability gap 1/4
+period 31 largest sampled (d-1) tail 0.1474655465761043
+period 100 largest sampled (d-1) tail 0.17676389402434603
+period 257 largest sampled (d-1) tail 0.1887122377138375
+Sun Dec 20 09:23:54 UTC 2026
