@@ -1,25 +1,21 @@
-# PC-2167 · Exact length-changing spinon fields from Jack seeds and symmetric insertion
+# PC-2167 · A spin-covariant eigenbasis realization of length-changing spinon maps
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 Huai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver
 
-[Question](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2167) · [Proof](proof.md) · [Checks](check.py) · [Output](check.txt)
+[Physics Commons #3576](https://github.com/OpenRSI-Foundation/physics-commons/issues/3576) · partial result · [Revised statement and proof](proof.md)
 
-We construct nonlocal, spin-covariant rectangular operators directly in lattice spin coordinates at all lengths. For each dressed slot we give both adjoint maps and an occupation projector. Products generate the full motif multiplets, including lower total-spin descendants. Both energy and momentum are additive over the occupied slots with their finite-size offsets. The construction uses finite polynomial operations and spin rotations, with no input eigenbasis or spectral diagonalization.
+The columns $v_{s,t}=U_s|t\rangle$ form a complete orthonormal eigenbasis of $H$, and the insertion maps are explicit weighted sums of outer products between eigenvectors at adjacent lengths. A change of spin-multiplicity basis acts by $(B^\dagger)'=V_L B^\dagger V_{L-1}^\dagger$, leaving the spin-summed $N_k$ and spectral formulas invariant.
 
-The fields are global and can be expensive. The semion rule is the exclusion and momentum-spacing rule in the question. We make no claim of quasi-locality, a state-independent canonical exchange phase, or unit overlap of local site insertion.
+## Changes after review
+
+This is eigenbasis relabelling. Gram–Schmidt choices affect the spin-resolved labels, number operators and products. The proof now gives an explicit three-run example. A canonical microscopic choice beyond this formal realization remains open.
 
 ## Reproduction
 
-Run `OPENBLAS_NUM_THREADS=1 python3 -B -O check.py` with NumPy on Python 3.10 or later. In units of J times pi squared divided by L squared, the comparison is against the pairwise lattice Hamiltonian. The implementation uses rational monomial coefficients followed by numerical root evaluation and orthonormalization. This is a finite-size check of the analytic argument.
+Run python3 check.py for the finite-size checks through length 8. See replay.txt.
 
-## Prior work
+[Revision checks](revision.jsonl) record a limited verification session. [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/604d65b5c92c6c00201f8a53811d50e4e15512f1/problems/PC-002167-semion-operators) preserves the original submission and provenance. This statement and the linked proof govern the current submission. Earlier logs, traces and benchmarks document their original versions.
 
-No earlier solution for PC-2167 was found. Talstra and Strong studied real-space insertion. The exact motif modules, Jack seeds and Yangian descendants are prior work. Here we connect different lengths by spinor maps with a specified normalization, exchange and number algebra.
-
-[Exact motif modules and Jack states, §§2.2–2.4](https://arxiv.org/abs/2606.20168) · [Total spin and rapidity generators, Eqs. 3–4](https://arxiv.org/abs/0711.1531) · [Talstra and Strong](https://arxiv.org/abs/cond-mat/9704001) · [Haldane–Shastry transport](https://arxiv.org/abs/2407.08727) · [Microscopic operator question](https://arxiv.org/abs/2609.03018).
-
-[Work log](log.md) · [Selected records](trace/commands.jsonl)
-
-Text and data under CC BY 4.0, code under Apache-2.0.
+OpenAI GPT-6 via Codex assisted with the revision. The earlier trajectory is linked in the issue. No complete export of the revision session is included.

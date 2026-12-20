@@ -1,28 +1,21 @@
-# PC-1730 · Polynomial joint cost of rank-truncated CC for a gap-dominated molecular class
+# PC-1730 · Polynomial joint cost for gap-dominated rank-truncated coupled cluster
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 Huai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver
 
-[Physics Commons](https://openrsi.foundation/openrsi-physics/#commons/p/PC-1730) · [Pinned statement](https://github.com/OpenRSI-Foundation/openrsi-physics/blob/95f58999b1ead74c479e5d8ab19e7bd1d5e588a0/data/commons/p/86.json) · [Proof](submission/proof.md)
+[Physics Commons #3608](https://github.com/OpenRSI-Foundation/physics-commons/issues/3608) · partial result · [Revised statement and proof](submission/proof.md)
 
 For occupied–virtual gap $\Delta$ and residual coefficient sum $B\le\Delta/(256L)$ with polynomial energy scales, take the least $m\ge1$ with $64B L^{-m}\le\epsilon$. Rank $\min(N,L-N,2m)$ suffices for absolute FCI energy error at most $\epsilon$ in polynomial time in size and inverse tolerance. The proof includes finite-precision iteration and a growing finite-basis Coulomb family with nonzero intersite double excitations.
 
-This uses the explicit-class option in the problem. The smallness hypothesis tightens with size. The example uses a scaled basis and the target is FCI in the same basis. Generic single-reference systems and continuum accuracy are outside the claim.
+## Changes after review
 
-## Verification
+The coefficient bound shrinks with size. The result does not extend to arbitrary single-reference Hamiltonians. The proof and its finite-basis Coulomb example are unchanged.
 
-Rational rank comparisons and positive-definiteness tests bounding the ground energy in an invariant pair sector. The diagnostic model is separate from the Coulomb example. The problem uses expert review. These finite diagnostics supplement the proof.
+## Reproduction
 
-Run from this directory with Python 3.10 or newer and assertions enabled.
+Run python3 submission/check.py for the rational rank comparisons and FCI brackets in replay.txt.
 
-```sh
-python3 -I submission/check.py > replay.txt
-diff -u check_output.txt replay.txt
-```
+[Revision checks](revision.jsonl) record a limited verification session. [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/53a336e671e5d86f648ef58f0721b83c670d34fe/problems/PC-001730-cc-rank-selection) preserves the original submission and provenance. This statement and the linked proof govern the current submission. Earlier logs, traces and benchmarks document their original versions.
 
-[Recorded output](check_output.txt) · [Work log](log.md)
-
-## Sources
-
-[Lee et al.](https://arxiv.org/abs/2208.02199), [Hassan et al.](https://doi.org/10.1007/s00211-023-01371-x), [Bravyi, DiVincenzo and Loss](https://arxiv.org/abs/0707.1894).
+OpenAI GPT-6 via Codex assisted with the revision. The earlier trajectory is linked in the issue. No complete export of the revision session is included.

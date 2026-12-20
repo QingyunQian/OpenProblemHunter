@@ -1,3 +1,5 @@
+> Illustration only. The constraints prohibit decoded logical errors by construction. This example is excluded from the answer.
+
 # PC-4505 · B. Contacts with decaying time correlations
 
 This second construction makes a different tradeoff from [A](proof.md). It uses local constraints on *when* an error is allowed. It has a continuum of bath frequencies, a finite-time trace-distance revival uniform in system size and an exact logical subsystem. It illustrates why specifying which transitions are compulsory matters.

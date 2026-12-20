@@ -1,0 +1,10 @@
+B: sectors 256 Paulis 27 patterns 21
+B: exact raising arrows by energy [(1, 184), (2, 99), (3, 10), (4, 1)]
+A: contacts 43 sector arrows 6912
+A: largest squared commutator at unit coupling 406016/531441 bound 210156040/43046721
+swap: gt 0.00000000 trace distance 1.0000000000
+swap: gt 1.57079633 trace distance 0.0000000000
+swap: gt 3.14159265 trace distance 1.0000000000
+B: conservative revival gap > 0.905751
+B: free boundary mass, mean and variance checked at 16,64,256 sites
+PASS (finite checks only)

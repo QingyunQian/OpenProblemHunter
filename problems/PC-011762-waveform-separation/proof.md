@@ -2,7 +2,7 @@
 
 ## Scope and open physical problem (partial result)
 
-This note presents a **partial / methodological result** for PC-11762: a generic look-elsewhere-controlled geometric separation test (with explicit Gaussian sufficiency and impossibility bounds) together with a finite-sample matched-null catalogue rank calibration that remains valid under non-Gaussian noise and glitch artefacts.
+This note presents a **partial / methodological result** for PC-11762: a generic look-elsewhere-controlled geometric separation test (with a Gaussian sufficient condition and a separate simple-pair power calculation) together with a finite-sample matched-null catalogue rank calibration that remains valid under non-Gaussian noise and glitch artefacts.
 
 We state explicitly what remains **open**:
 - This submission does **not** establish the full Einstein Telescope (ET) physical and signal-to-noise conditions across realistic **precessing, eccentric, higher-mode** binary waveforms and **embedded (macro-lensed)** lens environments.
@@ -36,9 +36,13 @@ Let $z_p = \Phi^{-1}(1 - p)$ be the upper-tail standard normal quantile. Across 
 - **Family false-alarm bound:** under any true null mean $\mu_0$ covered by some ball $B(u_{j^*}, r_{j^*})$, every $i$ satisfies $(\mu_0 - u_{j^*}, e_{ij^*}) \le r_{j^*}$, so $\min_j [(x - u_j, e_{ij}) - r_j] \le (n, e_{ij^*})$ where $(n, e_{ij^*}) \sim \mathcal{N}(0, 1)$. A union bound over the $K$ alternatives and $L$ trials gives familywise false-alarm probability $\le \alpha$ without requiring independence across bank points or trials.
 - **Sufficient detection condition:** for any lensed mean $\mu_1 \in B(v_{i^*}, s_{i^*})$, $( \mu_1 - u_j, e_{i^* j} ) - r_j \ge D_{i^* j} - r_j - s_{i^*}$ for all $j$. A union bound over the $M$ null balls guarantees miss probability $\le \beta$ whenever
   $$\min_{1 \le j \le M}(D_{i^* j} - r_j - s_{i^*}) \ge q + z_{\beta/M}.$$
-- **SNR condition and impossibility boundary:** writing minimum center separation as $\rho\eta$ and total fractional error radius ($r_j + s_i$) as $\rho\epsilon$, the sufficient condition requires
+- **Sufficient SNR condition:** writing minimum center separation as $\rho\eta$ and maximum combined error radius ($r_j + s_i$) as $\rho\epsilon$, the sufficient condition requires
   $$\eta > \epsilon \qquad\text{and}\qquad \rho \ge \frac{q + z_{\beta/M}}{\eta - \epsilon}.$$
-  If $\eta \le \epsilon$, uncertainty balls intersect and no finite SNR certifies uniform separation. Conversely, even for a single known pair at distance $d = \rho\eta$, the Neyman–Pearson most powerful Gaussian level-$\alpha$ test has power $\Phi(\rho\eta - z_\alpha)$, bounding the impossibility regime from below.
+  If $\eta\le\epsilon$ the displayed sufficient condition fails. Even the pair realizing the minimum center distance need not realize the maximum combined radius. Overlap of a particular pair of covers also says nothing decisive about the actual families. Take singleton means $0$ and $0.015\rho$ on a whitened line with radii $0.01\rho$ each. The balls overlap at every positive SNR, yet the most powerful level-$\alpha$ test has power $\Phi(0.015\rho-z_\alpha)\to1$. If the **admissible families** share a mean under the same noise law, power there cannot exceed size. These are distinct statements.
+
+### A sharper certificate using directional supports
+
+For prespecified nonempty compact convex covers $U_j,V_i$ (including convex hulls in a finite sampled space), choose any fixed unit $e_{ij}$ and use $(x,e_{ij})-h_{U_j}(e_{ij})$ in the same max-min statistic, where $h_U(e)=\max_{u\in U}(u,e)$. The null mean term is again nonpositive for its covering $j$. For an alternative in $V_i$ the mean term is at least $-h_{V_i}(-e_{ij})-h_{U_j}(e_{ij})$. Thus the same two union bounds apply with this gap replacing the ball margin. If the covers are disjoint the best gap equals their distance. For closest points $u_*,v_*$ take $e=(v_*-u_*)/\|v_*-u_*\|$. Differentiating squared distance along every feasible segment at the minimum gives $(u-u_*,e)\le0$ and $(v-v_*,e)\ge0$, proving attainment. No direction beats this by Cauchy–Schwarz applied to the closest pair. This recovers the singleton separation above and can exploit thin waveform sets even when spherical outer bounds overlap. Intersection of outer convex hulls again only defeats this positive-margin argument. Directions must be selected independently of the test noise.
 
 ## Non-Gaussian matched-null catalogue calibration
 

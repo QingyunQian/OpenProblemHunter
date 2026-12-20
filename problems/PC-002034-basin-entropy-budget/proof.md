@@ -34,7 +34,7 @@ Measure $X$ by anchoring to the fusion entropy and integrating the heat-capacity
 
 ## Material-specific analysis: 3D Kob–Andersen 80:20 binary Lennard-Jones
 
-To answer why the substitution succeeds in a concrete glass former where the Adam–Gibbs relation is widely tested, I apply the canonical (constant-volume) identity to the standard 3D Kob–Andersen 80:20 binary Lennard-Jones mixture (`KA80:20`: $\epsilon_{AA}=1.0$, $\epsilon_{AB}=1.5$, $\epsilon_{BB}=0.5$, $\sigma_{AA}=1.0$, $\sigma_{AB}=0.8$, $\sigma_{BB}=0.88$, $m_A=m_B=1.0$, density $\rho=1.2$, $N=250$ with $N_A=200$, $N_B=50$, box half-length $L/2=2.964>r_{c,AA}=2.5$) with a smooth shifted-force cutoff at $r_{c,\alpha\beta}=2.5\sigma_{\alpha\beta}$ so forces and Hessians are continuous at $r_c$. All energies and entropies below are per particle ($k_B=1$, $\hbar=1$).
+As a fixed-density diagnostic I apply the canonical (constant-volume) identity to the standard 3D Kob–Andersen 80:20 binary Lennard-Jones mixture (`KA80:20`: $\epsilon_{AA}=1.0$, $\epsilon_{AB}=1.5$, $\epsilon_{BB}=0.5$, $\sigma_{AA}=1.0$, $\sigma_{AB}=0.8$, $\sigma_{BB}=0.88$, $m_A=m_B=1.0$, density $\rho=1.2$, $N=250$ with $N_A=200$, $N_B=50$, box half-length $L/2=2.964>r_{c,AA}=2.5$) with a smooth shifted-force cutoff at $r_{c,\alpha\beta}=2.5\sigma_{\alpha\beta}$ with continuous forces at $r_c$. All energies and entropies below are per particle ($k_B=1$, $\hbar=1$).
 
 ### Protocol and crystal reference
 
@@ -63,15 +63,23 @@ with slope ratio $b/a=-0.6567$. Directly measured $N\,\mathrm{Var}(e_{\mathrm{IS
 | 0.90 | 15.11 | 0.139 ± 0.016 | −0.066 ± 0.009 | +0.384 | 0.763 | 1.110 | 0.687 | 0.776 | 1.415 | 0.548 | +0.063 | +0.066 | −0.211 | −0.058 |
 | 1.00 | 20.02 | 0.166 ± 0.020 | −0.047 ± 0.019 | +0.450 | 0.770 | 1.115 | 0.690 | 0.762 | 1.443 | 0.528 | +0.078 | +0.047 | −0.237 | −0.078 |
 
-Three physical conclusions follow directly from the identity $\dot r=[(1-r)D-M-rB]/X$:
 
-1. **The vibrational fraction is large, not small.** Across $T\in[0.50,1.00]$, $r_a\in[0.502,0.558]$ (and $r_h\in[0.552,0.690]$), so $V/X\approx 0.44\text{–}0.50$ (comparable to the $\sim 0.30$ excess-vibrational fraction inferred experimentally for ortho-terphenyl, salol, and glycerol by Corezzi, Comez, and Fioretto, `arXiv:cond-mat/0211379`). Near-constancy cannot be attributed to $V\ll A$.
-2. **At constant density, $-M$ reinforces $(1-r)D$ rather than cancelling it.** Because $\alpha_s<0$, $M_h<0$ and therefore $-M_h>0$ adds to $(1-r_a)D_{\mathrm{IS}}>0$. In the purely harmonic budget ($B=0$), the two terms reinforce across the whole window, driving $r_h$ monotonically upward by $\Delta r_h=+0.1387$ ($22.01\%$ relative spread).
-3. **Anharmonic intrabasin heat-capacity contrast $B_a>0$ cancels $(1-r_a)D-M$ and stabilizes the ratio.** Both dense constant-volume crystal phases exhibit negative quartic anharmonic heat capacity ($c_{\mathrm{anh},x}<0$), while the supercooled liquid gains positive anharmonic heat capacity with increasing $T$. Thus $B_a=c_{\mathrm{anh}}^{\mathrm{liq}}-c_{\mathrm{anh},x}$ grows from $+0.168$ ($T=0.50$) to $+0.450$ ($T=1.00$). The negative term $-r_a B_a$ (from $-0.084$ to $-0.237$) cancels $(1-r_a)D_{\mathrm{IS}}-M_h>0$, changing $\dot r_{\mathrm{id}}$ from positive below $T\approx 0.65$ to slightly negative above $T\approx 0.70$, producing a broad plateau $r_a\approx 0.53\text{–}0.56$. Integrating the identity using the Gaussian-PEL fits ($D=0.0891/T^2$, $M=-0.0585/T$) gives $\int_{\ln 0.50}^{\ln 1.00}\dot r_{\mathrm{PEL}}\,d\ln T=+0.0144$, agreeing with the observed net drift $\Delta r_a=+0.0260$ (versus $+0.1387$ when $B$ is omitted).
+### How well do the estimated derivatives close?
 
-By contrast, as noted by Sastry (2001), **constant-pressure** liquids expand upon heating so that higher-energy basins are softer ($\alpha_s>0$, hence $M>0$). In that experimental regime $-M<0$ already opposes $(1-r)D>0$ even in the harmonic limit. The same identity therefore unifies both regimes: near-constancy occurs because the competing terms in $(1-r)D-M-rB$ cancel—via $B>0$ in constant-density `KA80:20`, and with help from $M>0$ in expanding isobaric glass formers.
+Use the identical log-temperature trapezoid rule for each column. Write $u_j=\log T_j$ and $d_j=[(1-r_j)D_j-M_j-r_j B_j]/X_j$. We estimate the change by $\sum_{j=1}^8 (u_{j+1}-u_j)(d_j+d_{j+1})/2$. The [reanalysis](check.py) prints every interval and [its output](replay.txt) includes the two totals. It works from archived summary and inherent-structure data, without resimulating trajectories.
 
-### Minimax error in decades
+| Fixed density, primary fit, 0.50 to 1.00 | Change in ratio | Difference from endpoint estimate |
+|---|---:|---:|
+| Endpoint subtraction | +0.0260 | — |
+| Direct sample covariance and variance proxies | −0.00466 | −0.0307 |
+| Smoothed potential energy landscape (PEL) estimates | +0.0144 | −0.0116 |
+
+The direct estimate has the wrong sign. Even the smoother fit captures only about 55% of the endpoint change. Both miss much of the initial rise (0.50 to 0.52 gives +0.01889 by subtraction versus +0.00575 direct and +0.00688 smoothed). Direct moments use inherent energies and harmonic basin entropies. They omit basin-dependent anharmonic covariance and are not exact restricted moments. Discretization, sampling, smoothing and model error are confounded. I cannot identify the residual as a measurement of any missing covariance.
+
+The observed ratio turns over. The comparison with the smoothed estimate is qualitative only. The negative harmonic covariance contributes with positive sign to the derivative at fixed density. There is no demonstrated isobaric cancellation in this material. Matching a crystal pressure at one temperature, or varying a reference along the liquid isochore, does not give a constant-pressure liquid path. The isobaric formula and tolerance criterion above are analytic results. Material-specific fixed-pressure validation remains open.
+
+
+### Minimax error in decades on the sampled grid
 
 | Decomposition | Window | $r$ range | Spread | $k_{\mathrm{opt}}$ | $\delta_*(C/\ln 10=1)$ | $\delta_*(y_{\max}=15)$ |
 |---|---|---:|---:|---:|---:|---:|
@@ -87,9 +95,3 @@ By contrast, as noted by Sastry (2001), **constant-pressure** liquids expand upo
 | Pressure-matched `deg2` (sens.) | $[0.50,1.00]$ | $[0.5053,0.5451]$ | 7.48% | 0.5288 | 0.06921 | 0.283 dec |
 | Pressure-matched `deg2` (sens.) | $[0.55,1.00]$ | $[0.5053,0.5451]$ | 7.46% | 0.5303 | 0.06194 | 0.315 dec |
 | Pressure-matched `deg2` (sens.) | $[0.50,0.80]$ | $[0.5188,0.5451]$ | 4.89% | 0.5288 | 0.06921 | 0.283 dec |
-
-Omitting $B$ leaves a $0.930$-decade minimax error when rescaled to $y_{\max}=15$ decades; including $B$ cuts the spread by more than half across $[0.50,1.00]$ ($0.546$ dec primary `deg2`, $0.283$ dec pressure-matched `deg2`, $0.183$ dec `deg3`), and to $0.289$ dec ($5.52\%$ spread) on the diffusive supercooled window $[0.55,1.00]$.
-
-### Scope and caveats
-
-The simulation uses a shifted-force cutoff ($r_c=2.5\sigma_{\alpha\beta}$), $N=250$, and equilibrium liquid temperatures $T\in[0.50,1.00]$ above the mode-coupling crossover; quantitative values shift slightly with cutoff choice, system size, and the functional form used to extrapolate $e_{\mathrm{anh}}^{\mathrm{liq}}(T)$ to $T=0$ (`deg2` vs. `deg3`, which shifts the level of $r$ between $\sim 0.53$ and $\sim 0.62$ without changing the cancellation mechanism). The qualitative mechanism is robust across all three sensitivity checks.

@@ -2,16 +2,11 @@
 
 Qingyun Qian ([https://github.com/QingyunQian](https://github.com/QingyunQian)) and Huai-Ming Yu ([https://github.com/hmyuuu](https://github.com/hmyuuu))
 
-## Question and answer
+## Partial result for an engineered reservoir
 
-The [statement of PC-4505](https://github.com/OpenRSI-Foundation/openrsi-physics/blob/95f58999b1ead74c479e5d8ab19e7bd1d5e588a0/data/commons/p/225.json) asks for existence with a specified microscopic reservoir. We give two affirmative constructions with different tradeoffs. Neither establishes stability against arbitrary environments.
+Only construction A is submitted. It uses a separate exactly resonant two-level spin for each Bohr-frequency-resolved local contact (the zero-frequency spin is degenerate), with non-decaying free correlations. Its proof relies on exact conservation of $H_S+H_B$. Generic microscopic thermal reservoirs with memory, as discussed in [the original open question](https://arxiv.org/abs/2611.21749), remain outside the result. Use $\hbar=k_B=1$ and unit check energy.
 
-* **A.** A local spin reservoir allows single-qubit Pauli errors on every syndrome background. For $M=O(L^3)$ contacts of strength $g$, at fixed sufficiently low positive temperature the entanglement infidelity is at most
-  $$3 M g^2 t^2 \exp[-c_F(\beta-\beta_c)(L^3)^\eta].$$
-  The free reservoir is resonant, with persistent correlations. Exact conservation of the sum of the two bare energies is essential to this proof.
-* **B.** Independent semi-infinite spin chains have integrable contact correlations. We also give a version with exponentially decaying contact correlations. Local kinetic constraints permit genuine energy exchange and make decoded fidelity exactly one. The extra protection in B comes from engineered constraints. In particular B would work for much less protective codes as well.
-
-Both reduced dynamics exhibit information backflow. All couplings, temperatures and bath parameters are independent of size. No intermediate recovery, resetting, measurements, time-dependent control or weak-coupling limit is used. We set $\hbar=k_B=1$ and a check violation costs one.
+**Illustration only.** In [B](decaying.md) the kinetic constraints force $W_{s'}^\dagger R W_s=e^{i\theta}I$ on the logical space for every permitted transition. Multiplication along any path telescopes, leaving only a scalar on the decoded qubit. This precludes logical error for any code admitting those constraints, independently of its energy barrier. Decaying contact correlations in that example do not answer the nontrivial-error-channel requirement.
 
 ## 1. Input about the memory
 

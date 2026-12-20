@@ -2,7 +2,7 @@
 1. Analytic two-basin contrast (exact derivative + sharp minimax test).
 2. Material-specific 3D Kob-Andersen 80:20 binary Lennard-Jones (rho=1.2, N=250,
    shifted-force cutoff rc=2.5*sigma_ab) entropy budget:
-   - Exact thermodynamic integration from the ideal gas at T=5.0.
+   - Numerical thermodynamic integration from the ideal gas at T=5.0.
    - Coexisting crystal reference (0.60 FCC-A + 0.40 CsCl-AB) at matched
      pressure P_liq(0.60)=6.185, plus pressure-matched sensitivity check.
    - Direct covariance M_harm = N*Cov(e_IS, s0)/T, variance D_IS = N*Var(e_IS)/T^2,
@@ -323,6 +323,14 @@ int_pel = 0.0
 for i in range(1, len(sc_Ts)):
     dlogt = math.log(sc_Ts[i] / sc_Ts[i - 1])
     int_pel += 0.5 * (rdot_pel_list[i - 1] + rdot_pel_list[i]) * dlogt
+print("lo hi endpoint_change direct_quadrature PEL_quadrature")
+direct = 0.0
+for i in range(1,len(sc_Ts)):
+    step = math.log(sc_Ts[i]/sc_Ts[i-1])
+    inc = step*(rdot_id_list[i-1]+rdot_id_list[i])/2
+    direct += inc
+    print(sc_Ts[i-1],sc_Ts[i],round(r_a_list[i]-r_a_list[i-1],7),round(inc,7),round(step*(rdot_pel_list[i-1]+rdot_pel_list[i])/2,7))
+print(f"Direct integral = {direct:+.7f}")
 dr_obs = r_a_list[-1] - r_a_list[0]
 print(f"\nIntegral identity check on [0.50, 1.00] (deg2, PEL D,M): observed dr={dr_obs:+.4f}, "
       f"int rdot_PEL dlogT={int_pel:+.4f} (harmonic-only dr={r_h_list[-1]-r_h_list[0]:+.4f})")

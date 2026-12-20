@@ -1,0 +1,3 @@
+six oriented adjacent holes, all four sectors, entropy cancellations and bridge shielding PASS
+local entropy mixed differences with and without the middle cell PASS
+4096 truncations, 100 perforated larger masks and 44032 separated singleton identities PASS

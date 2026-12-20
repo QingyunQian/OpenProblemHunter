@@ -1,25 +1,21 @@
-# PC-4505 · Storage under local spin reservoirs with memory
+# PC-4505 · A storage bound for exactly resonant spin contacts on a welded memory
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 Huai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver
 
-We answer the existence question in [Physics Commons PC-4505](https://openrsi.foundation/openrsi-physics/#commons/p/PC-4505). Both examples use a full Gibbs distribution over realizable syndromes, a separate thermal bath, fixed positive temperature, fixed weak contact strengths and a single final readout.
+[Physics Commons #3589](https://github.com/OpenRSI-Foundation/physics-commons/issues/3589) · partial result · [Revised statement and proof](submission/proof.md)
 
-* [A. Resonant spin contacts](submission/proof.md) allow all single-qubit Pauli moves on every syndrome. Their system operators generate the full matrix algebra. Conservation of the bare energy makes a thermal commutator estimate valid throughout the exact joint evolution. With $M=O(L^3)$ contacts of maximum strength $g$ and unsafe Gibbs weight $p$, the decoded entanglement infidelity is at most $3Mg^2t^2p$. The resulting lifetime is superpolynomial. Free bath correlations persist.
-* [B. Independent spin chains](submission/decaying.md) give exact preservation through a local rule that allows the addition and removal of isolated defect components. Bounded chains have integrable contact correlations. An alternative with unbounded internal chain coefficients has exponentially decaying contact correlations and bounded system–bath coupling.
+For $M=O(L^3)$ contacts with one exactly resonant two-level spin per resolved contact and all single-qubit Pauli moves available, $1-F_e(t)\le 3Mg^2t^2\exp[-c_F(\beta-\beta_c)(L^3)^\eta]$ for $\eta>0$ at fixed $\beta>\beta_c$. This yields superpolynomial storage for this engineered model.
 
-The two sets of assumptions are separate. Both admit physical-spin trace-distance revivals in a size-independent time window. The bounds concern the asymptotic family. They give no practical size threshold or robustness to generic detuning.
+## Changes after review
 
-## Inputs and reproduction
+Free correlations do not decay and the argument requires exact conservation of $H_S+H_B$. Generic reservoir stability remains open. Construction B is illustrative only. Its constraints make $W_{s'}^\dagger R W_s$ a pure phase times the logical identity. Any code admitting those constraints is protected by construction.
 
-The [problem record](https://github.com/OpenRSI-Foundation/openrsi-physics/blob/95f58999b1ead74c479e5d8ab19e7bd1d5e588a0/data/commons/p/225.json) specifies expert verification. The primary mathematical input is P. Hayden, [Robust Passive Quantum Memory in Three Dimensions, Part I](https://arxiv.org/pdf/2611.21749v1#page=48), Proposition 5.7. See the two proofs for the argument and [log.md](log.md) for the checks and provenance.
+## Reproduction
 
-From this directory on a compute host, using Python 3.10 or newer with assertions enabled, run
+Run python3 submission/check.py. See replay.txt for finite checks only. The decaying-bath example is excluded.
 
-```sh
-python3 -I submission/check.py > replay.txt
-diff -u check_output.txt replay.txt
-```
+[Revision checks](revision.jsonl) record a limited verification session. [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/81269b4fee8c85c94afe15fcc94de616f4484d4b/problems/PC-004505-welded-reservoir) preserves the original submission and provenance. This statement and the linked proof govern the current submission. Earlier logs, traces and benchmarks document their original versions.
 
-The [diagnostic](submission/check.py) uses standard-library arithmetic on a nine-qubit Shor code, an isolated swap and finite chain modes. The [recorded output](check_output.txt) is from CPython 3.12.3. These checks exercise the algebra on small examples. The asymptotic estimate is analytic and the diagnostic has no official checker status.
+OpenAI GPT-6 via Codex assisted with the revision. The earlier trajectory is linked in the issue. No complete export of the revision session is included.

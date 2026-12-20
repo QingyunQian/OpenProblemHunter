@@ -1,0 +1,6 @@
+m 1 full energy -4.65661287308e-10 FCI bracket radius 33/1048576 rank-2 difference 0
+m 2 full energy -4.65661287281e-10 FCI bracket radius 33/16777216 rank-2 difference 0
+m 3 full energy -4.65661287281e-10 FCI bracket radius 33/268435456 rank-2 difference 1.551e-25
+m 4 full energy -4.65661287281e-10 FCI bracket radius 33/4294967296 rank-2 difference 1.551e-25
+m 5 full energy -4.65661287281e-10 FCI bracket radius 33/68719476736 rank-2 difference 1.551e-25
+PASS: rational rank comparisons and exact FCI brackets

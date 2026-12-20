@@ -23,7 +23,7 @@ Verifies:
           Benchmarks (L=4, N_pade=3 with explicit per-point L=4->L=5 / L=3->L=4
           truncation uncertainties) across Q1-Q6 (29 points) plus Brand-New
           Pre-Registered Locked Held-Out Suite Q7 (R5, R6; 4 points).
-  Part 5: Truly Independent Non-J_eff Quantum Microscopic Benchmarks (ZERO
+  Part 5: Explicit-system second-order Bloch-Redfield comparisons (ZERO
           calls to J_eff_collective or decompose_C_eff in reference dynamics;
           calibrated strictly from microscopic Kubo FTIR):
           - Suite M1: Explicit Multi-Reactive-Molecule Pauli-Fierz Dynamics
@@ -695,7 +695,7 @@ def S_ohmic_exp(omega, eta, w_cut, beta=BETA_300K):
 
 
 def build_full_redfield_dense(H_tot, bath_ops, beta=BETA_300K):
-    """Exact non-secular Bloch-Redfield Liouvillian in eigenbasis of H_tot."""
+    """Second-order non-secular Bloch-Redfield Liouvillian in eigenbasis of H_tot."""
     evals, evecs = linalg.eigh(H_tot)
     evals = evals - evals[0]
     N = len(evals)
@@ -749,7 +749,7 @@ def build_morse_anharmonic_osc(wv, anh_shift_cm=20.0, n_states=4, Ngrid=81):
 
 
 def kubo_G_microscopic(L_eig, A_site, evecs, rho_eq_eig, omegas):
-    """Exact microscopic quantum Kubo retarded Green's function:
+    """Model Kubo retarded Green's function:
        G_AA^R(w) = -i <A | (L + i w I)^{-1} | [A, rho_eq]>."""
     A_eig = evecs.T @ A_site @ evecs
     rhs = (A_eig @ rho_eq_eig - rho_eq_eig @ A_eig).ravel()
@@ -833,7 +833,7 @@ def measure_filled_spectator_kubo(wc, kappa, wv, gv, anh, OmR, nv=4, nc=3):
 
 
 def solve_M1_explicit(ev_q, Q_q, eta0, wcut, Nm, g_tilde, wc, kappa, nc=3):
-    """Exact full-Hilbert-space quantum master equation for Nm EXPLICIT
+    """Second-order non-secular Bloch-Redfield equation for Nm EXPLICIT
     anharmonic double-well reactive molecules + explicit quantized cavity mode."""
     dq = len(ev_q)
     a_c = np.diag(np.sqrt(np.arange(1, nc)), 1)
@@ -872,7 +872,7 @@ def solve_M1_explicit(ev_q, Q_q, eta0, wcut, Nm, g_tilde, wc, kappa, nc=3):
 
 
 def solve_M2_explicit(ev_q, Q_q, P_q, eta0, wcut, wv, gv, anh, gloc, wc, kappa, OmR, nv=3, nc=3):
-    """Exact full-Hilbert-space quantum master equation for reactive DW + explicit
+    """Second-order non-secular Bloch-Redfield equation for reactive DW + explicit
     quantized anharmonic Morse spectator + explicit quantized cavity Fock mode."""
     dq = len(ev_q)
     Hv, Qv, _ = build_morse_anharmonic_osc(wv, anh_shift_cm=anh, n_states=nv)
@@ -1748,7 +1748,7 @@ def main():
                 r_red = kc_red / k0_b
                 recs_reg.append((r_ex, r_red))
                 m1_all_recs.append((r_ex, r_red))
-                print(f"        Nm={Nm} wc={wc:6.1f} | Exact={r_ex:.5f} | Kubo-SC-BSB={r_red:.5f} | err={100*(r_red/r_ex-1):+.2f}%")
+                print(f"        Nm={Nm} wc={wc:6.1f} | BR2={r_ex:.5f} | Kubo-SC-BSB={r_red:.5f} | err={100*(r_red/r_ex-1):+.2f}%")
         m_a = np.array([x[0] for x in recs_reg]); p_a = np.array([x[1] for x in recs_reg])
         r2_r = 1.0 - float(np.sum((p_a - m_a) ** 2) / np.sum((m_a - np.mean(m_a)) ** 2))
         print(f"      --> {rtag} Summary: n={len(recs_reg)}, R^2={r2_r:.4f}, "
@@ -1770,7 +1770,7 @@ def main():
             kc_red, _ = mod_80.predict_rate(hw_80, hgv_80, 0.0, 1.0, hw_ct, hkap_t,
                                             35.0 * np.sqrt((Nm - 1) * hf_80), g_q=35.0)
             r_red = kc_red / k0_b80
-            print(f"      Nm={Nm} wc={wc:6.1f} | Exact={r_ex:.5f} | SC-BSB={r_red:.5f} | err={100*(r_red/r_ex-1):+.2f}% (expected Born breakdown)")
+            print(f"      Nm={Nm} wc={wc:6.1f} | BR2={r_ex:.5f} | SC-BSB={r_red:.5f} | err={100*(r_red/r_ex-1):+.2f}% (expected Born breakdown)")
     m1_m = np.array([x[0] for x in m1_all_recs]); m1_p = np.array([x[1] for x in m1_all_recs])
     r2_m1 = 1.0 - float(np.sum((m1_p - m1_m) ** 2) / np.sum((m1_m - np.mean(m1_m)) ** 2))
     rmse_m1 = float(np.sqrt(np.mean((m1_p - m1_m) ** 2)))
@@ -1821,7 +1821,7 @@ def main():
         k0_ex, pl0 = m2_res[f"M2_a{anh:.0f}_bare"]
         k0_red, _ = mod_m2.predict_rate(hw_v, hgv, gloc_eff, 1.0, hw_c_m2, hkap_m2, 0.0)
         print(f"    [Delta_anh={anh:4.1f} cm^-1] Kubo FTIR: wv={hw_v:.2f}, gv={hgv:.2f}, f_v={hf_v:.4f}, OmR={hOmR:.2f} | "
-              f"Bare Exact={k0_ex:.5e} vs SC-BSB={k0_red:.5e}")
+              f"Bare BR2={k0_ex:.5e} vs SC-BSB={k0_red:.5e}")
         for wc_t in [1050.0, 1190.0, 1300.0]:
             hw_ct, hkap_t = measure_empty_cavity_kubo(wc_t, kap_m2)
             kc_ex, plc = m2_res[f"M2_a{anh:.0f}_{wc_t:.0f}"]
@@ -1830,7 +1830,7 @@ def main():
             m2_recs_all.append((rm, rp))
             if anh <= 20.0:
                 m2_recs_phys.append((rm, rp))
-            print(f"      wc={wc_t:6.1f} (kap_eff={hkap_t:.2f}) | M2_Exact={rm:.5f} | Kubo-SC-BSB={rp:.5f} | err={100*(rp/rm-1):+.2f}%")
+            print(f"      wc={wc_t:6.1f} (kap_eff={hkap_t:.2f}) | M2_BR2={rm:.5f} | Kubo-SC-BSB={rp:.5f} | err={100*(rp/rm-1):+.2f}%")
     m2_m = np.array([x[0] for x in m2_recs_all]); m2_p = np.array([x[1] for x in m2_recs_all])
     r2_m2 = 1.0 - float(np.sum((m2_p - m2_m) ** 2) / np.sum((m2_m - np.mean(m2_m)) ** 2))
     rmse_m2 = float(np.sqrt(np.mean((m2_p - m2_m) ** 2)))
@@ -1991,7 +1991,7 @@ def main():
     print(f"Suites Q1-Q5 (n={n_q15} cavity/ensemble): R^2={r2_15:.4f}, RMSE={rmse_15:.4f}, max|rel_err|={100*max_re_15:.2f}%")
     print(f"Median relative error across all {len(all_m)} converged HEOM conditions: {100*med_re:.2f}%")
     print("-" * 79)
-    print(f"{'M1_MultiRxn_Kubo':20s} | {len(m1_m):3d} | {r2_m1:7.4f} | {rmse_m1:7.4f} | {mae_m1:7.4f} | {100*maxre_m1:10.2f}% | {'exact':>8s}")
+    print(f"{'M1_MultiRxn_Kubo':20s} | {len(m1_m):3d} | {r2_m1:7.4f} | {rmse_m1:7.4f} | {mae_m1:7.4f} | {100*maxre_m1:10.2f}% | {'BR2':>8s}")
     print(f"{'M2_Anharm_NonDrude':20s} | {len(m2_m):3d} | {r2_m2:7.4f} | {rmse_m2:7.4f} | {mae_m2:7.4f} | {100*maxre_m2:10.2f}% | {'<0.01%':>8s}")
     print(f"{'C1_Classical_NBody':20s} | {len(c1_z):3d} | {r2_c1:7.4f} | {'---':>7s} | {'---':>7s} | chi2={chi2_c1:.3f} | max|z|={np.max(np.abs(c1_z)):.2f}")
     print(f"{'C2_MultiRxn_Anharm':20s} | {len(c2_z):3d} | {r2_c2:7.4f} | {'---':>7s} | {'---':>7s} | chi2={chi2_c2:.3f} | max|z|={np.max(np.abs(c2_z)):.2f}")

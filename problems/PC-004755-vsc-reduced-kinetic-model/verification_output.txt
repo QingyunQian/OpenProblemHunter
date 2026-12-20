@@ -110,53 +110,53 @@ Reduced Kinetic Model for Collective Vibrational Strong Coupling (VSC)
   --- Suite M1: Explicit Multi-Reactive-Molecule (Nm=1, 2) + Explicit Quantized Cavity + Ohmic-Exp Bath ---
     [M1a_ModVSC: eta0=40, wcut=300, g1=12, kap_nom=35] Bare Kubo IR: wv=1187.02, gv=42.27, f_osc=0.9531; Empty cav Kubo: kap_eff=27.59
       Nm=1 Many-Body Kubo FTIR -> OmR_tot=11.55, gq_fit=11.83, OmR_bg=0.00
-        Nm=1 wc=1080.0 | Exact=1.02435 | Kubo-SC-BSB=1.02432 | err=-0.00%
-        Nm=1 wc=1150.0 | Exact=1.15471 | Kubo-SC-BSB=1.15824 | err=+0.31%
-        Nm=1 wc=1190.0 | Exact=1.30556 | Kubo-SC-BSB=1.31221 | err=+0.51%
-        Nm=1 wc=1250.0 | Exact=1.06215 | Kubo-SC-BSB=1.07015 | err=+0.75%
-        Nm=1 wc=1320.0 | Exact=1.01229 | Kubo-SC-BSB=1.01375 | err=+0.14%
+        Nm=1 wc=1080.0 | BR2=1.02435 | Kubo-SC-BSB=1.02432 | err=-0.00%
+        Nm=1 wc=1150.0 | BR2=1.15471 | Kubo-SC-BSB=1.15824 | err=+0.31%
+        Nm=1 wc=1190.0 | BR2=1.30556 | Kubo-SC-BSB=1.31221 | err=+0.51%
+        Nm=1 wc=1250.0 | BR2=1.06215 | Kubo-SC-BSB=1.07015 | err=+0.75%
+        Nm=1 wc=1320.0 | BR2=1.01229 | Kubo-SC-BSB=1.01375 | err=+0.14%
       Nm=2 Many-Body Kubo FTIR -> OmR_tot=16.37, gq_fit=11.85, OmR_bg=11.57
-        Nm=2 wc=1080.0 | Exact=1.02516 | Kubo-SC-BSB=1.02509 | err=-0.01%
-        Nm=2 wc=1150.0 | Exact=1.15447 | Kubo-SC-BSB=1.15865 | err=+0.36%
-        Nm=2 wc=1190.0 | Exact=1.29992 | Kubo-SC-BSB=1.30684 | err=+0.53%
-        Nm=2 wc=1250.0 | Exact=1.06326 | Kubo-SC-BSB=1.07124 | err=+0.75%
-        Nm=2 wc=1320.0 | Exact=1.01276 | Kubo-SC-BSB=1.01419 | err=+0.14%
+        Nm=2 wc=1080.0 | BR2=1.02516 | Kubo-SC-BSB=1.02509 | err=-0.01%
+        Nm=2 wc=1150.0 | BR2=1.15447 | Kubo-SC-BSB=1.15865 | err=+0.36%
+        Nm=2 wc=1190.0 | BR2=1.29992 | Kubo-SC-BSB=1.30684 | err=+0.53%
+        Nm=2 wc=1250.0 | BR2=1.06326 | Kubo-SC-BSB=1.07124 | err=+0.75%
+        Nm=2 wc=1320.0 | BR2=1.01276 | Kubo-SC-BSB=1.01419 | err=+0.14%
       --> M1a_ModVSC Summary: n=10, R^2=0.9978, RMSE=0.0050, max|rel_err|=0.75%
     [M1b_StrongVSC: eta0=80, wcut=400, g1=20, kap_nom=45] Bare Kubo IR: wv=1187.00, gv=40.30, f_osc=0.9113; Empty cav Kubo: kap_eff=35.47
       Nm=1 Many-Body Kubo FTIR -> OmR_tot=19.01, gq_fit=19.91, OmR_bg=0.00
-        Nm=1 wc=1080.0 | Exact=1.05674 | Kubo-SC-BSB=1.02624 | err=-2.89%
-        Nm=1 wc=1150.0 | Exact=1.28457 | Kubo-SC-BSB=1.29875 | err=+1.10%
-        Nm=1 wc=1190.0 | Exact=1.50118 | Kubo-SC-BSB=1.49582 | err=-0.36%
-        Nm=1 wc=1250.0 | Exact=1.13279 | Kubo-SC-BSB=1.22110 | err=+7.80%
-        Nm=1 wc=1320.0 | Exact=1.03253 | Kubo-SC-BSB=1.06723 | err=+3.36%
+        Nm=1 wc=1080.0 | BR2=1.05674 | Kubo-SC-BSB=1.02624 | err=-2.89%
+        Nm=1 wc=1150.0 | BR2=1.28457 | Kubo-SC-BSB=1.29875 | err=+1.10%
+        Nm=1 wc=1190.0 | BR2=1.50118 | Kubo-SC-BSB=1.49582 | err=-0.36%
+        Nm=1 wc=1250.0 | BR2=1.13279 | Kubo-SC-BSB=1.22110 | err=+7.80%
+        Nm=1 wc=1320.0 | BR2=1.03253 | Kubo-SC-BSB=1.06723 | err=+3.36%
       Nm=2 Many-Body Kubo FTIR -> OmR_tot=26.99, gq_fit=19.99, OmR_bg=19.08
-        Nm=2 wc=1080.0 | Exact=1.06076 | Kubo-SC-BSB=1.03056 | err=-2.85%
-        Nm=2 wc=1150.0 | Exact=1.28525 | Kubo-SC-BSB=1.29601 | err=+0.84%
-        Nm=2 wc=1190.0 | Exact=1.48353 | Kubo-SC-BSB=1.48166 | err=-0.13%
-        Nm=2 wc=1250.0 | Exact=1.13725 | Kubo-SC-BSB=1.22235 | err=+7.48%
-        Nm=2 wc=1320.0 | Exact=1.03483 | Kubo-SC-BSB=1.06943 | err=+3.34%
+        Nm=2 wc=1080.0 | BR2=1.06076 | Kubo-SC-BSB=1.03056 | err=-2.85%
+        Nm=2 wc=1150.0 | BR2=1.28525 | Kubo-SC-BSB=1.29601 | err=+0.84%
+        Nm=2 wc=1190.0 | BR2=1.48353 | Kubo-SC-BSB=1.48166 | err=-0.13%
+        Nm=2 wc=1250.0 | BR2=1.13725 | Kubo-SC-BSB=1.22235 | err=+7.48%
+        Nm=2 wc=1320.0 | BR2=1.03483 | Kubo-SC-BSB=1.06943 | err=+3.34%
       --> M1b_StrongVSC Summary: n=10, R^2=0.9321, RMSE=0.0443, max|rel_err|=7.80%
     [M1c Single-Molecule Strong-Coupling Breakdown Audit: g1=35, kap_eff=35.5 (g1/kap ~ 1)]
-      Nm=1 wc=1150.0 | Exact=1.70358 | SC-BSB=2.06292 | err=+21.09% (expected Born breakdown)
-      Nm=1 wc=1190.0 | Exact=2.09550 | SC-BSB=2.24105 | err=+6.95% (expected Born breakdown)
-      Nm=2 wc=1150.0 | Exact=1.71372 | SC-BSB=1.98465 | err=+15.81% (expected Born breakdown)
-      Nm=2 wc=1190.0 | Exact=2.01831 | SC-BSB=2.16290 | err=+7.16% (expected Born breakdown)
+      Nm=1 wc=1150.0 | BR2=1.70358 | SC-BSB=2.06292 | err=+21.09% (expected Born breakdown)
+      Nm=1 wc=1190.0 | BR2=2.09550 | SC-BSB=2.24105 | err=+6.95% (expected Born breakdown)
+      Nm=2 wc=1150.0 | BR2=1.71372 | SC-BSB=1.98465 | err=+15.81% (expected Born breakdown)
+      Nm=2 wc=1190.0 | BR2=2.01831 | SC-BSB=2.16290 | err=+7.16% (expected Born breakdown)
   --> M1_MultiRxn (M1a+M1b) Summary: n=20, R^2=0.9554, RMSE=0.0315, MAE=0.0188, max|rel_err|=7.80% (116.47s)
 
   --- Suite M2: Explicit Anharmonic Morse Spectator (Delta_anh=0,20,40) + Explicit Cavity + Non-Drude Ohmic-Exp Bath ---
     M2 Fock convergence (anh=20, wc=1190): nv=3->4 diff=0.0002%, nc=3->4 diff=0.0049% [PASS]
-    [Delta_anh= 0.0 cm^-1] Kubo FTIR: wv=1190.00, gv=23.65, f_v=1.0000, OmR=119.97 | Bare Exact=1.81724e-02 vs SC-BSB=1.88251e-02
-      wc=1050.0 (kap_eff=20.27) | M2_Exact=0.80349 | Kubo-SC-BSB=0.84694 | err=+5.41%
-      wc=1190.0 (kap_eff=19.71) | M2_Exact=0.66746 | Kubo-SC-BSB=0.65552 | err=-1.79%
-      wc=1300.0 (kap_eff=19.28) | M2_Exact=0.85824 | Kubo-SC-BSB=0.87088 | err=+1.47%
-    [Delta_anh=20.0 cm^-1] Kubo FTIR: wv=1189.89, gv=23.98, f_v=0.9923, OmR=119.46 | Bare Exact=1.72105e-02 vs SC-BSB=1.87413e-02
-      wc=1050.0 (kap_eff=20.27) | M2_Exact=0.83471 | Kubo-SC-BSB=0.84968 | err=+1.79%
-      wc=1190.0 (kap_eff=19.71) | M2_Exact=0.70368 | Kubo-SC-BSB=0.65819 | err=-6.46%
-      wc=1300.0 (kap_eff=19.28) | M2_Exact=0.88586 | Kubo-SC-BSB=0.87231 | err=-1.53%
-    [Delta_anh=40.0 cm^-1] Kubo FTIR: wv=1189.87, gv=24.36, f_v=0.9838, OmR=118.97 | Bare Exact=1.64852e-02 vs SC-BSB=1.86453e-02
-      wc=1050.0 (kap_eff=20.27) | M2_Exact=0.85946 | Kubo-SC-BSB=0.85204 | err=-0.86%
-      wc=1190.0 (kap_eff=19.71) | M2_Exact=0.73373 | Kubo-SC-BSB=0.66114 | err=-9.89%
-      wc=1300.0 (kap_eff=19.28) | M2_Exact=0.90800 | Kubo-SC-BSB=0.87422 | err=-3.72%
+    [Delta_anh= 0.0 cm^-1] Kubo FTIR: wv=1190.00, gv=23.65, f_v=1.0000, OmR=119.97 | Bare BR2=1.81724e-02 vs SC-BSB=1.88251e-02
+      wc=1050.0 (kap_eff=20.27) | M2_BR2=0.80349 | Kubo-SC-BSB=0.84694 | err=+5.41%
+      wc=1190.0 (kap_eff=19.71) | M2_BR2=0.66746 | Kubo-SC-BSB=0.65552 | err=-1.79%
+      wc=1300.0 (kap_eff=19.28) | M2_BR2=0.85824 | Kubo-SC-BSB=0.87088 | err=+1.47%
+    [Delta_anh=20.0 cm^-1] Kubo FTIR: wv=1189.89, gv=23.98, f_v=0.9923, OmR=119.46 | Bare BR2=1.72105e-02 vs SC-BSB=1.87413e-02
+      wc=1050.0 (kap_eff=20.27) | M2_BR2=0.83471 | Kubo-SC-BSB=0.84968 | err=+1.79%
+      wc=1190.0 (kap_eff=19.71) | M2_BR2=0.70368 | Kubo-SC-BSB=0.65819 | err=-6.46%
+      wc=1300.0 (kap_eff=19.28) | M2_BR2=0.88586 | Kubo-SC-BSB=0.87231 | err=-1.53%
+    [Delta_anh=40.0 cm^-1] Kubo FTIR: wv=1189.87, gv=24.36, f_v=0.9838, OmR=118.97 | Bare BR2=1.64852e-02 vs SC-BSB=1.86453e-02
+      wc=1050.0 (kap_eff=20.27) | M2_BR2=0.85946 | Kubo-SC-BSB=0.85204 | err=-0.86%
+      wc=1190.0 (kap_eff=19.71) | M2_BR2=0.73373 | Kubo-SC-BSB=0.66114 | err=-9.89%
+      wc=1300.0 (kap_eff=19.28) | M2_BR2=0.90800 | Kubo-SC-BSB=0.87422 | err=-3.72%
   --> M2_Anharm_NonDrude (all anh=0..40) Summary: n=9, R^2=0.8084, RMSE=0.0352, MAE=0.0284, max|rel_err|=9.89% (realistic anh<=20: R^2=0.8787) (106.69s)
 
 [PART 6] Independent Classical Explicit Multi-Body Langevin MD (C1 & C2)
@@ -208,7 +208,7 @@ Suites Q1-Q6 (n=29 Rev-1 converged): R^2=0.9586, RMSE=0.0299, MAE=0.0193
 Suites Q1-Q5 (n=23 cavity/ensemble): R^2=0.9664, RMSE=0.0245, max|rel_err|=7.32%
 Median relative error across all 33 converged HEOM conditions: 1.13%
 -------------------------------------------------------------------------------
-M1_MultiRxn_Kubo     |  20 |  0.9554 |  0.0315 |  0.0188 |       7.80% |    exact
+M1_MultiRxn_Kubo     |  20 |  0.9554 |  0.0315 |  0.0188 |       7.80% |      BR2
 M2_Anharm_NonDrude   |   9 |  0.8084 |  0.0352 |  0.0284 |       9.89% |   <0.01%
 C1_Classical_NBody   |  10 |  0.9669 |     --- |     --- | chi2=0.368 | max|z|=0.90
 C2_MultiRxn_Anharm   |   8 |  0.3386 |     --- |     --- | chi2=1.263 | max|z|=2.11

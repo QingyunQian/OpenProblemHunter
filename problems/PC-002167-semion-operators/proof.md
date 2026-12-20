@@ -1,6 +1,6 @@
 # Spinor insertions on all lengths of the Haldane–Shastry ring
 
-We use the spin Hilbert space and the normalization in [PC-2167](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2167). The construction is nonlocal. Its inputs are the lattice spin matrices, roots of unity and finite polynomials. In particular no list of eigenvectors of the Hamiltonian is needed.
+We use the spin Hilbert space and the normalization in [PC-2167](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2167). The construction is nonlocal. Its inputs are the lattice spin matrices, roots of unity and finite polynomials. The algorithm constructs a complete orthonormal Hamiltonian eigenbasis $v_{s,t}$ internally. Section 3 is a weighted outer-product sum in that basis. This is a formal eigenbasis relabelling and a partial answer. It does not supply a basis-independent microscopic spinon field.
 
 ## 1. Microscopic input
 
@@ -76,3 +76,11 @@ $$
 Indeed $F_L(m)+F_L(m+1)=m(L-m)$ and $\sum F_L(k)=L(L^2+2)/12$. The all-up energy is $g_L L(L^2-1)/24$ by the cosecant-square sum (differentiate the cotangent multiplication identity). Subtract the paired contributions using §1. Likewise the translation angle modulo $2\pi$ is $\pi L/2-\sum_k \pi(k-1/2)N_k/L$ since each pair contributes $2m$ to the sum of its two half-shifted coordinates. Both identities hold on the whole ring by completeness. For odd lengths the displayed scalar is a reference energy, not itself a level. Changing length also changes the momentum grid and shifts the slots to the right of insertion, so a constant-energy commutator across lengths is not implied.
 
 The cost of the construction can grow exponentially. It answers the stated operator and generation conditions, without giving a quasi-local experimental insertion protocol.
+
+## Dependence on multiplicity bases
+
+Fix the order and Gram–Schmidt choices in §2 for the calculation. For any other spin intertwiner on the same motif let $V_L=\bigoplus_s U'_s U_s^\dagger$ on length $L$. This is unitary, preserves each motif and commutes with total spin, energy and translation. It can rotate equivalent spin copies within a motif. Substitution in §3 gives
+$$
+(B^\dagger_{k\sigma})'=V_L B^\dagger_{k\sigma}V_{L-1}^\dagger .
+$$
+Intermediate unitaries cancel in products, leaving the endpoint changes. Spin-resolved number matrices are likewise conjugated. For example in three separate one-spin runs, swapping the first two spin factors is an allowed spin intertwiner and exchanges their up-counts. Spin-resolved occupations and created vectors are therefore conventional. The spin-summed slot projector $N_k$ is scalar on each motif, hence unchanged, as are the spectral formulas. No physical choice of Yangian intertwiner is asserted.
