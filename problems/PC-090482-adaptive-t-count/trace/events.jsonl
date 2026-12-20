@@ -1,0 +1,7 @@
+{"utc":"2026-12-20T16:19:42Z","command":"python3 - [raw multiset counts]","excerpt":"9 53296124269245 2643656957"}
+{"utc":"2026-12-20T16:24:05Z","command":"./magic 6 2; ./magic 9 4","excerpt":"full 293 ordered 5693490 denominator 293 survivors 1\nfull 43138019 ordered 71212305224780697600 denominator 21901052 survivors 0"}
+{"utc":"2026-12-20T16:24:57Z","command":"./more 10 4","excerpt":"full 606277405 ordered 18163124249065307769600 denominator 303750293 survivors 0"}
+{"utc":"2026-12-20T16:25:21Z","command":"./other 9 4","excerpt":"full 43138019 ordered 71212305224780697600 denominator 0 survivors 0"}
+{"utc":"2026-12-20T16:30:33Z","command":"./other 10 4","excerpt":"full 606277405 ordered 18163124249065307769600 denominator 0 survivors 0"}
+{"utc":"2026-12-20T16:32:12Z","command":"OMP_NUM_THREADS=16 python3 -B verify.py","excerpt":"./walsh 10 4 classes 606277405 ordered 18163124249065307769600 survivors 0\n./alternative 10 4 classes 606277405 ordered 18163124249065307769600 survivors 0"}
+{"utc":"2026-12-20T16:40:38Z","command":"date -u","excerpt":"Sun Dec 20 16:40:38 UTC 2026"}

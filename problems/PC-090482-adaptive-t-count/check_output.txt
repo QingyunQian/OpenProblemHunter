@@ -1,0 +1,6 @@
+./walsh 6 2 classes 293 ordered 5693490 survivors 1
+./walsh 9 4 classes 43138019 ordered 71212305224780697600 survivors 0
+./walsh 10 4 classes 606277405 ordered 18163124249065307769600 survivors 0
+./alternative 6 2 classes 293 ordered 5693490 survivors 1
+./alternative 9 4 classes 43138019 ordered 71212305224780697600 survivors 0
+./alternative 10 4 classes 606277405 ordered 18163124249065307769600 survivors 0
