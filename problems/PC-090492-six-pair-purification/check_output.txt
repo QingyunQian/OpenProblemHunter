@@ -1,0 +1,13 @@
+Sun Dec 20 14:16:47 UTC 2026
+13.3.0
+pairs 6 histories solved 1 measurements 4095
+pairs 5 histories solved 12 measurements 12276
+pairs 4 histories solved 99 measurements 25245
+pairs 3 histories solved 542 measurements 34146
+pairs 2 histories solved 68292 measurements 1024380
+pairs 1 histories solved 2048760 measurements 0
+vertices 11
+endpoints 679704704 674782528 ; 688746304 681410720
+support 282550 J - 207131 P <= 49871888242176 in counts
+OK
+Sun Dec 20 14:16:50 UTC 2026

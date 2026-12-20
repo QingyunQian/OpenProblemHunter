@@ -1,0 +1,2 @@
+Sun Dec 20 14:15:52 UTC 2026
+PC-90492. Compute the complete acceptance and fidelity frontier for adaptive bilocal Clifford measurements on six pairs using integer arithmetic. Cross-check by a separate support bound and branch replay.
