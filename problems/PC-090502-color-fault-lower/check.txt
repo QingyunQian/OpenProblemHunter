@@ -1,0 +1,8 @@
+Support, checks, short subcode 512 256 128
+Outside short subcode [((8, 3), 112), ((12, 7), 16)]
+Extra mixed, three-color, dimension cap for degree-two supports [(0, 4, 5), (0, 5, 6), (0, 6, 7), (1, 4, 6), (1, 5, 7), (2, 4, 7)]
+Full six with repeated line, dimension cap 7
+CX lower bound 32
+Fig. 8, copies / erases / zero control / mixed / three-color 14 6 0 28 49
+Colors / color incidence rank / projection dimension 43 36 10
+Data rank / mixed-only data rank 8 4
