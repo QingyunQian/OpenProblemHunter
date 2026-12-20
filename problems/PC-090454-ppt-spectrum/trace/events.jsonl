@@ -1,0 +1,11 @@
+{"time_utc":"2026-12-20T02:06Z","activity":"Read the official entry and GitHub issue 3591","result":"Question 2 asks for an existence proof at common F. The target error is on the whole block. The two partial transposes conjugating the channel must give a CPTP map."}
+{"time_utc":"2026-12-20T02:07Z","activity":"Source audit","result":"Read arXiv:2612.27193 on the broadcast characterization and the qubit isotropic LP. The LOCC result in arXiv:2610.00187 concerns a different operation class."}
+{"time_utc":"2026-12-20T02:11Z","activity":"Exploratory numerical comparison of half-disk estimates","result":"The linear correction near unit fidelity was too large for the proposed separation. See log.md."}
+{"time_utc":"2026-12-20T02:12:18Z","activity":"Pointwise numerical check of the disk-slit estimate and the type bound","output_excerpt":"0.8837078899861099, 0.8790296335733946"}
+{"time_utc":"2026-12-20T02:15:27Z","command":"python3 -B verify.py","output_excerpt":"slope threshold 31/1024 > 3/100\ndephased lower expression 0.883707889986110\nisotropic upper expression 0.879029633573395\nstrict gap > 0.00467825"}
+{"time_utc":"2026-12-20T02:18:16Z","command":"python3 testiso.py","output_excerpt":"300 0.8802265119260881 0.8838664737322758 None\nneg 88 [130, 131, 140, 141, 142]"}
+{"time_utc":"2026-12-20T02:18:29Z","command":"python3 fit.py","output_excerpt":"300 20 0.8829338037160548 [(4, 0.874), (5, 0.881), (6, 0.874)]"}
+{"time_utc":"2026-12-20T02:18:36Z","command":"sed -e 's/range(100,701,100)/(300,)/' -e 's/(20,40)/(20,)/' -e '/print(n,d/i\\        L=[(1000*x+2**564-1)//2**564 for x in m];print(L,sum(L))' fit.py | python3","output_excerpt":"[0, 0, 0, 1, 272, 1288, 280, 0, 1, 0, 0] 1842"}
+{"time_utc":"2026-12-20T02:18:58Z","command":"python3 -B broadcast.py","output_excerpt":"m = 300, Bx and By verified in two ways, 301/301 rows feasible\nsum y = 1902 * 2^264 / 1000 < 2^265, rate < 53/60"}
+{"time_utc":"2026-12-20T02:21:28Z","command":"python3 -B verify.py && python3 -B broadcast.py","stdout_file":"../check_output.txt"}
+{"time_utc":"2026-12-20T02:22:10Z","command":"date -u && nice -n17 python3 -B testiso.py && nice -n17 python3 -B fit.py","stdout_file":"replay.txt"}

@@ -1,0 +1,9 @@
+slope threshold 31/1024 > 3/100
+dephased lower expression 0.883707889986110
+isotropic upper expression 0.879029633573395
+strict gap > 0.00467825
+isotropic DFT and both partially transposed Choi blocks verified for n = 2
+isotropic DFT and both partially transposed Choi blocks verified for n = 3
+coarse strict separation also checked with exp(12.5) < (11/4)^13
+m = 300, Bx and By verified in two ways, 301/301 rows feasible
+sum y = 1902 * 2^264 / 1000 < 2^265, rate < 53/60
