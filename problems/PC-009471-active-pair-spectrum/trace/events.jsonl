@@ -1,0 +1,3 @@
+{"date":"2026-12-20","tool":"web.run","input":"arXiv:2308.03625, 2604.26601","result":"Background on the entropy-production problem."}
+{"date":"2026-12-20","tool":"gh issue list --state all","search":"PC-9471","output":[]}
+{"utc":"2026-12-20T08:47:25Z","command":"python3 -B verify.py","output":"90 rational mode tests, pair supports for N=2..10"}

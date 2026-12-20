@@ -1,0 +1,1 @@
+90 rational mode tests, pair supports for N=2..10
