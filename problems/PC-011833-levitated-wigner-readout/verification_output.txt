@@ -1,0 +1,94 @@
+PC-11833 SELF-CONTAINED OFFLINE VERIFICATION SUITE
+Problem: Levitated-Optomechanics Motional Wigner Negativity Readout Protocol
+
+==============================================================================
+STAGE 0: EXACT SYMBOLIC VERIFICATION (SymPy)
+==============================================================================
+[PASS] Exact I_flat(d) = 3d/2 - 2sin(d) + sin(2d)/4 = d^5/20 - d^7/168 + O(d^9)
+[PASS] Exact S_opt(eta,d) and V_SQL(eta,d) = d/(2*sqrt(5*eta)) + O(d^3/sqrt(eta)) + V_tech
+[PASS] #2997/#3341 benchmark confirmed: V = 0.06779023, D_{sqrt(10)} = 0.71251727
+[PASS] Exact anisotropic importance-sampling normalization: (1/pi)*int_0^pi dth/(A cos^2 + B sin^2) = 1/sqrt(AB)
+[PASS] Exact Fourier L^1 bounds: |psi|<=1 (at 0), |psi'|<=sqrt(pi/2), |u*psi'|<=4/e, |2psi+u*psi'|<=2
+[PASS] Exact Fock+thermal formula: B_sigma = 4*s^2/(1+2*n_th+2*s^2)^2 * (1/2 + n_th + s^2 - p)
+[PASS] Exact anisotropic even cat formula verified symbolically + 25-digit quadrature (err < 1e-22)
+[PASS] Exact tail IBP constant for |psi(u)|: (2 + 4*e^(-3/2))/u^2 = 2.892521/u^2
+Stage 0 complete in 2.73 s.
+
+==============================================================================
+STAGE 1: RIGOROUS 30-DIGIT mpmath.iv CERTIFICATION OF GLOBAL DAWSON CONSTANTS
+==============================================================================
+[PASS] Certified on u in [0, 8*sqrt(2)] and analytically on [8*sqrt(2), +oo):
+       min_R psi(u)      in [-0.2855851635, -0.2839139193]  (tail <= 0.02260)
+       R_psi = 1 - min   in [1.283913919, 1.285585163]
+       C_off  = sup|psi'| in [1.035370722, 1.037799398]  (tail <= 0.09792)
+       C_gain = sup|u*psi'| in [1.040790367, 1.044135554]  (tail <= 0.31250)
+       C_var  = sup|2psi+u*psi'| == 2 (exact Fourier proof; interval scan <= 2.0)
+Stage 1 complete in 1.22 s.
+
+==============================================================================
+STAGE 2: OPTIMAL TEMPORAL FILTER + FULL PARAMETRIC FEASIBILITY REGION
+==============================================================================
+[PASS] Temporal filter d=0.05: flat_SQL*sqrt(eta)=0.011181, opt_h_SQL*sqrt(eta)=0.011113 (ratio=0.9939)
+[PASS] Temporal filter d=0.10: flat_SQL*sqrt(eta)=0.022366, opt_h_SQL*sqrt(eta)=0.022228 (ratio=0.9938)
+[PASS] Temporal filter d=0.20: flat_SQL*sqrt(eta)=0.044764, opt_h_SQL*sqrt(eta)=0.044481 (ratio=0.9937)
+[PASS] Temporal filter d=0.50: flat_SQL*sqrt(eta)=0.112475, opt_h_SQL*sqrt(eta)=0.111644 (ratio=0.9926)
+
+--- Parametric Detector Operating Region (V_tech = 0.01) ---
+  eta=0.05: d=0.03: S*=333.4, V=0.0400, p_min=0.5400 | d=0.05: S*=200.0, V=0.0600, p_min=0.5600 | d=0.10: S*=100.1, V=0.1100, p_min=0.6100 | d=0.20: S*= 50.1, V=0.2102, p_min=0.7102
+  eta=0.10: d=0.03: S*=235.7, V=0.0312, p_min=0.5312 | d=0.05: S*=141.4, V=0.0454, p_min=0.5454 | d=0.10: S*= 70.8, V=0.0807, p_min=0.5807 | d=0.20: S*= 35.4, V=0.1516, p_min=0.6516
+  eta=0.15: d=0.03: S*=192.5, V=0.0273, p_min=0.5273 | d=0.05: S*=115.5, V=0.0389, p_min=0.5389 | d=0.10: S*= 57.8, V=0.0677, p_min=0.5677 | d=0.20: S*= 28.9, V=0.1256, p_min=0.6256
+  eta=0.24: d=0.03: S*=152.2, V=0.0237, p_min=0.5237 | d=0.05: S*= 91.3, V=0.0328, p_min=0.5328 | d=0.10: S*= 45.7, V=0.0557, p_min=0.5557 | d=0.20: S*= 22.9, V=0.1014, p_min=0.6014
+  eta=0.50: d=0.03: S*=105.4, V=0.0195, p_min=0.5195 | d=0.05: S*= 63.3, V=0.0258, p_min=0.5258 | d=0.10: S*= 31.6, V=0.0416, p_min=0.5416 | d=0.20: S*= 15.8, V=0.0733, p_min=0.5733
+
+--- Certified Fock + Thermal Table at V = 0.067790 (eta=0.15, S=60, d=0.10, with full cal budget) ---
+[PASS] Fock p=0.97, n_th=0.00 (s^2=0.215): B in [-0.10724,-0.10724], Delta_sys <= 0.00211, R_Z <= 1.878, N_cert(99%/99%) =     3,521
+[PASS] Fock p=0.90, n_th=0.00 (s^2=0.195): B in [-0.08276,-0.08276], Delta_sys <= 0.00236, R_Z <= 1.971, N_cert(99%/99%) =     6,759
+[PASS] Fock p=0.80, n_th=0.00 (s^2=0.165): B in [-0.05037,-0.05037], Delta_sys <= 0.00296, R_Z <= 2.182, N_cert(99%/99%) =    25,547
+[PASS] Fock p=0.75, n_th=0.00 (s^2=0.146): B in [-0.03638,-0.03638], Delta_sys <= 0.00364, R_Z <= 2.400, N_cert(99%/99%) =    72,011
+[PASS] Fock p=0.70, n_th=0.00 (s^2=0.128): B in [-0.02337,-0.02337], Delta_sys <= 0.00477, R_Z <= 2.733, N_cert(99%/99%) =   413,737
+[PASS] Fock p=0.85, n_th=0.10 (s^2=0.148): B in [-0.02698,-0.02698], Delta_sys <= 0.00355, R_Z <= 2.372, N_cert(99%/99%) =   150,780
+[PASS] Fock p=0.90, n_th=0.15 (s^2=0.149): B in [-0.02357,-0.02357], Delta_sys <= 0.00351, R_Z <= 2.359, N_cert(99%/99%) =   214,912
+[PASS] Fock p=1.00, n_th=0.25 (s^2=0.150): B in [-0.01852,-0.01852], Delta_sys <= 0.00346, R_Z <= 2.346, N_cert(99%/99%) =   433,997
+
+--- Certified Decohered Schrodinger Cat Table (with full cal budget) ---
+[PASS] Cat (V=0.0678) x0=2.0, v=1.0, nth=0.00 (sx2=0.43,sp2=0.124): B in [-0.04621,-0.04621], Delta_sys <= 0.00620, N_cert =    40,144
+[PASS] Cat (V=0.0678) x0=2.0, v=0.7, nth=0.00 (sx2=0.33,sp2=0.124): B in [-0.02893,-0.02893], Delta_sys <= 0.00631, N_cert =   182,970
+[PASS] Cat (V=0.0678) x0=2.5, v=0.7, nth=0.00 (sx2=0.48,sp2=0.110): B in [-0.03400,-0.03400], Delta_sys <= 0.00732, N_cert =   141,849
+[PASS] Cat (V=0.0678) x0=2.5, v=0.5, nth=0.00 (sx2=0.43,sp2=0.110): B in [-0.02266,-0.02266], Delta_sys <= 0.00736, N_cert =   858,465
+[PASS] Cat (V=0.0678) x0=2.5, v=0.8, nth=0.05 (sx2=0.38,sp2=0.116): B in [-0.02105,-0.02105], Delta_sys <= 0.00676, N_cert =   905,915
+[PASS] Cat (V=0.0256) x0=2.5, v=0.5, nth=0.00 (sx2=0.45,sp2=0.062): B in [-0.03128,-0.03128], Delta_sys <= 0.00642, N_cert =    98,638
+[PASS] Cat (V=0.0256) x0=3.0, v=0.6, nth=0.00 (sx2=0.70,sp2=0.055): B in [-0.03944,-0.03944], Delta_sys <= 0.00751, N_cert =    61,147
+Stage 2 complete in 0.07 s.
+
+==============================================================================
+STAGE 3: DISCRETE-ANGLE 7-POINT HEXAGONAL BOCHNER SOS WITNESS (6 ANGLES)
+==============================================================================
+[PASS] 7-pt Hexagonal SOS identity verified: K_hex = 5/2 + 3*sum_3 cos(r X_j) + sum_3 cos(sqrt(3)r Y_j) + (1/2)*sum_3 cos(2r X_j) >= 0
+[PASS] 7-pt Hex SOS (p=0.97, r=2.2, c=+1/2, 6 angles): B in [-1.69627,-1.69627], L1 <= 18.403, N_ideal(99%/99%) = 4,990
+[PASS] 7-pt Hex SOS (p=0.90, r=2.2, c=+1/2, 6 angles): B in [-1.19318,-1.19318], L1 <= 18.403, N_ideal(99%/99%) = 10,084
+[PASS] 7-pt Hex SOS (p=0.80, r=2.2, c=+1/2, 6 angles): B in [-0.47447,-0.47447], L1 <= 18.403, N_ideal(99%/99%) = 63,767
+[PASS] 7-pt Hex SOS (p=0.75, r=2.2, c=+1/2, 6 angles): B in [-0.11512,-0.11512], L1 <= 18.403, N_ideal(99%/99%) = 1,083,258
+Stage 3 complete in 0.00 s.
+
+==============================================================================
+STAGE 4: END-TO-END MONTE CARLO & ADVERSARIAL NULL STRESS TESTS
+==============================================================================
+[PASS] Stress 4A (Classical bimodal cat-marginal null, 20 trials x 50000): 0/20 false certifications (last mean=+0.00919)
+[PASS] Stress 4B (Titov #3341 m=1000, 0.05% gain attack): unguarded #2997=-2.0 (fooled!), adaptive penalty=+2.0 (blocked!), Gaussian-Dawson mean=-0.000001 (bound=0.00089, 100% immune!)
+[PASS] Stress 4C (Miscalibrated V_true=0.00 vs V_nom=0.0678): mean=+0.00114 (> 0, 0 false certs)
+[PASS] Stress 4C (Miscalibrated V_true=0.25 vs V_nom=0.0678): mean=+0.01796 (> 0, 0 false certs)
+[PASS] Quantum 4D-1 (Lossy Fock p=0.80, N=35,000, V=0.0678 + cal errors): mean=-0.05070, upper_99%_CI=-0.02801 < 0 (CERTIFIED!)
+[PASS] Quantum 4D-2 (Decohered Cat x0=2.5, v=0.7, N=80,000, V=0.0678 + cal errors): mean=-0.03446, upper_99%_CI=-0.01289 < 0 (CERTIFIED!)
+Stage 4 complete in 0.26 s.
+
+==============================================================================
+STAGE 5: NEGATIVE CONTROLS
+==============================================================================
+[PASS] Control 1 (non-negative Fock mixture p=0.50): B_sigma > 0 strictly for all sigma > 0
+[PASS] Control 2 (noisy detector V=0.30 >= p-1/2=0.25): B_sigma > 0 strictly (correctly rejected)
+[PASS] Control 3 (classical bimodal cat v=0): B = 0.007554 > 0 strictly (correctly rejected)
+Stage 5 complete in 0.00 s.
+
+==============================================================================
+ALL STAGES (0-5) PASSED SUCCESSFULLY IN 4.29 s!
+==============================================================================
