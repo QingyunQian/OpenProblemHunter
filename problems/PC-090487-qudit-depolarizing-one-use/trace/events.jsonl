@@ -1,0 +1,3 @@
+{"utc":"2026-12-20T17:25:57Z","command":"python3 - (floating rank crossings)","excerpt":"3 [(0.2870866651760962, 3), (0.29106723603359974, 2)]"}
+{"utc":"2026-12-20T17:27:55Z","command":"OPENBLAS_NUM_THREADS=1 python3 spectrum487.py","excerpt":"random spectral and pair tests 1728"}
+{"utc":"2026-12-20T17:28:26Z","command":"python3 -B verify.py","output":"rank comparisons 3..63: D_j(j)-D_2(j) > 0.015\nqutrit 29106723603/100000000000 rank-two sign +\nqutrit 7276680901/25000000000 rank-two sign -"}

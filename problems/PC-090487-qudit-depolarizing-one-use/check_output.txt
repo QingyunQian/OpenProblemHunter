@@ -1,0 +1,3 @@
+rank comparisons 3..63: D_j(j)-D_2(j) > 0.015
+qutrit 29106723603/100000000000 rank-two sign +
+qutrit 7276680901/25000000000 rank-two sign -
