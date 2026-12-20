@@ -1,0 +1,33 @@
+# Ten cross-field Physics Commons submissions
+
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver\
+Huai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver
+
+This supplement connects the submitted versions with selected public research records from 20 December 2026 UTC. Each pinned version contains the statement of scope, citations, derivation, reproduction instructions and original log. These are submissions for expert review. The archive makes no claim about acceptance or grading.
+
+| Submission | Submitted version | Session excerpts |
+|---|---|---|
+| [PC-3508](https://github.com/OpenRSI-Foundation/physics-commons/issues/4347) | [Window laws for polar and nematic fluids with a logarithmic wet regime](https://github.com/QingyunQian/OpenProblemHunter/tree/b628eafd20f0b5d5814b64020c356131c1d0e505/problems/PC-003508-active-window-laws) | [5 records](../../problems/PC-003508-active-window-laws/trace/research-commands.jsonl) |
+| [PC-2134](https://github.com/OpenRSI-Foundation/physics-commons/issues/4351) | [Matched retinal heat peaks, held-out dependence and the limit of latent-drive identification](https://github.com/QingyunQian/OpenProblemHunter/tree/85df7c4f0623e194517f358cf824175503efdfe8/problems/PC-002134-retinal-peak-controls) | [8 records](../../problems/PC-002134-retinal-peak-controls/trace/research-commands.jsonl) |
+| [PC-6219](https://github.com/OpenRSI-Foundation/physics-commons/issues/4354) | [An infrared Drude instability and matched quantum drag in the stable order of limits](https://github.com/QingyunQian/OpenProblemHunter/tree/7431e02332b47e0965d164128dbbfa98a4673600/problems/PC-006219-matched-quantum-drag) | [7 records](../../problems/PC-006219-matched-quantum-drag/trace/research-commands.jsonl) |
+| [PC-10401](https://github.com/OpenRSI-Foundation/physics-commons/issues/4356) | [Minimal chemical current fields and an exact fluctuating closure for hidden fuel consumption](https://github.com/QingyunQian/OpenProblemHunter/tree/130c750571d9b96a8bd0f14b644c524ceb1d39bc/problems/PC-010401-hidden-fuel-currents) | [5 records](../../problems/PC-010401-hidden-fuel-currents/trace/research-commands.jsonl) |
+| [PC-2187](https://github.com/OpenRSI-Foundation/physics-commons/issues/4359) | [An out-of-year commuter-flow test of workplace pair scaling in 182 Massachusetts municipalities](https://github.com/QingyunQian/OpenProblemHunter/tree/ea4222a4b2bcbeceb37d7beb7e917124d11277e6/problems/PC-002187-municipal-workplace-pairs) | [9 records](../../problems/PC-002187-municipal-workplace-pairs/trace/research-commands.jsonl) |
+| [PC-6724](https://github.com/OpenRSI-Foundation/physics-commons/issues/4361) | [Shared residential access and expanding labor catchments predict opposite urban elasticities](https://github.com/QingyunQian/OpenProblemHunter/tree/041546a0ad3129b490290a9fb9e5647b521535fa/problems/PC-006724-urban-network-geometry) | [12 records](../../problems/PC-006724-urban-network-geometry/trace/research-commands.jsonl) |
+| [PC-9920](https://github.com/OpenRSI-Foundation/physics-commons/issues/4364) | [Identifying isolated thresholds, response times and signed tipping links with split weak moments](https://github.com/QingyunQian/OpenProblemHunter/tree/29d5d66e3508d8ac69e64390223cbabc523f64e6/problems/PC-009920-split-sensor-tipping) | [5 records](../../problems/PC-009920-split-sensor-tipping/trace/research-commands.jsonl) |
+| [PC-4662](https://github.com/OpenRSI-Foundation/physics-commons/issues/4365) | [Three shear delays and distinct onset exponents from a single multistage damage clock](https://github.com/QingyunQian/OpenProblemHunter/tree/f2a373dcf1e291c13d5a3b5140ac3820b8878556/problems/PC-004662-common-damage-clock) | [5 records](../../problems/PC-004662-common-damage-clock/trace/research-commands.jsonl) |
+| [PC-2527](https://github.com/OpenRSI-Foundation/physics-commons/issues/4367) | [Shear-memory carriers near loss of rigidity and two distinct erasure laws](https://github.com/QingyunQian/OpenProblemHunter/tree/172eb9b184b803c709f317ad3f3cfcc299808aab/problems/PC-002527-spatial-shear-memory) | [6 records](../../problems/PC-002527-spatial-shear-memory/trace/research-commands.jsonl) |
+| [PC-2604](https://github.com/OpenRSI-Foundation/physics-commons/issues/4369) | [Separating cooperative activation from facilitated transport by a backward growth experiment](https://github.com/QingyunQian/OpenProblemHunter/tree/8c9733d99bc8b7462cf818f0b46b1ec1202afe00/problems/PC-002604-mosaic-passage-sensitivities) | [5 records](../../problems/PC-002604-mosaic-passage-sensitivities/trace/research-commands.jsonl) |
+
+## Further test for PC-6219
+
+[Infrared branch and finite-size scaling](../../problems/PC-006219-matched-quantum-drag/infrared-scaling.md) derives the cutoff and peak growth with a transfer matrix and includes a separate numerical experiment. This was done after submission. The original proof remains at the pinned link.
+
+## Reading the records
+
+The JSONL entries are selected, redacted excerpts of Codex command executions. They include priority searches, early calculations or simulations, diagnostics, changes of method and checks. Some contain failed runs. The source order is the index in a filtered command stream, shared searches may occur in more than one file and concurrent jobs can finish out of timestamp order. Dates printed by the programs and shell are preserved. Entries without a recorded timestamp are not assigned an inferred time.
+
+The excerpts omit host connections, personal paths, unrelated work and other private material. Some commands include shell-escaped strings from the session export. Run the source files in the pinned materials to reproduce results. The exit code belongs to the original command, which may have included additional operations. The sourceTruncated flag concerns the originating tool record, independently of selection and redaction. These are not complete transcripts.
+
+For PC-6219 the earlier moment calculation and check predate the long-wave dispersion test. The final version distinguishes the two orders of limits. For PC-2134 a pilot run precedes the recorded revision of the population analysis. For PC-2187 and PC-6724 the rejected joins and earlier geometry specifications precede the final aggregations. For PC-2527 and PC-2604 the pilots expose finite-sample variability and a numerical failure. The submitted programs and work logs describe what was retained.
+
+Original text and data under CC BY 4.0. Original code under Apache-2.0. Referenced data and publications remain subject to their own terms.

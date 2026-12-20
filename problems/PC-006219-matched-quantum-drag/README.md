@@ -30,3 +30,7 @@ diff -u check_output.txt actual.txt
 - [Stable-to-unstable transition in quantum friction](https://arxiv.org/abs/2402.09074)
 
 Original text and data under CC BY 4.0. Original code under Apache-2.0.
+
+## Additional checks after submission
+
+The [infrared scaling supplement](infrared-scaling.md) derives the low-speed edge of the unstable parallel TM branch and its peak growth. It includes a [field transfer calculation](skin.py) and [twelve test cases](skin-output.txt). The [redacted research records](trace/research-commands.jsonl) and [archive guide](../../evidence/2026-12-20-cross-field/README.md) give additional context on the work leading to the original submission.
