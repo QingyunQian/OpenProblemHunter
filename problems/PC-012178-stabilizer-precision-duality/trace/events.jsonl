@@ -1,0 +1,2 @@
+{"utc":"2026-12-20T17:16:25Z","command":"python3 - (three summands, enumeration of Bernoulli masks)","excerpt":"1/2 25/8 0.27734375\n1 33/16 0.80859375\n2 33/32 735/256"}
+{"utc":"2026-12-20T17:17:25Z","command":"python3 -B verify.py","output":"1/2 25/8 71/256\n1 33/16 207/256\n2 33/32 735/256"}
