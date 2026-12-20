@@ -1,0 +1,2 @@
+(700, 280, 10, 10) center x 1e6 in (-7299, -7298) two-use rate x 1e8 in (215382, 215383)
+(684, 300, 8, 8) center x 1e6 in (-7328, -7327) two-use rate x 1e8 in (133283, 133284)
