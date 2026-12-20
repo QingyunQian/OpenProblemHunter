@@ -1,0 +1,3 @@
+{"date":"2026-12-20","tool":"web.run","input":"find weakly causal in arXiv:2106.09027","result":"Eq. (16) and the time-slice step use commutation with the earlier region."}
+{"date":"2026-12-20","tool":"gh issue list --state all","search":"PC-011822","output":[]}
+{"utc":"2026-12-20T08:34:24Z","command":"python3 -B verify.py","output":"probe implications 31432\ntwo-sided shadow, 9 slices"}

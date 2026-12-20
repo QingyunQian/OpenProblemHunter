@@ -1,0 +1,2 @@
+probe implications 31432
+two-sided shadow, 9 slices
