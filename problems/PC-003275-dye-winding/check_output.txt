@@ -1,0 +1,18 @@
+Sun Dec 20 18:26:38 UTC 2026
+Python 3.12.3
+post norm decay gap 0.394448725
+drive K=5 top real parts 1.8032214 -0.3662073
+drive K=20 top real parts 1.3176116 -0.4876995
+drive K=80 top real parts 1.2749291 -0.4992195
+M=3 q=+1 seed=11 K=20 tau=0 V=0 global=0 wind 1 1 1 L(0,4,12), margin, final frac 1.3069064 1.0000000 1.0000000 0.1479740 1.0000000
+M=3 q=+1 seed=18 K=20 tau=0 V=0 global=0 wind 1 1 1 L(0,4,12), margin, final frac 1.3069051 1.0000000 1.0000000 0.1479766 1.0000000
+M=3 q=+1 seed=37 K=20 tau=0 V=0 global=0 wind 1 1 1 L(0,4,12), margin, final frac 1.3069052 1.0000000 1.0000000 0.1479765 1.0000000
+M=3 q=-1 seed=11 K=20 tau=0 V=0.12 global=0 wind -1 -1 -1 L(0,4,12), margin, final frac -1.3069052 -1.0000000 -0.9991941 0.1479765 0.9995959
+M=3 q=+0 seed=11 K=20 tau=0 V=0 global=0 wind 0 0 0 L(0,4,12), margin, final frac -0.0000000 -0.0000000 0.0000000 0.9998103 1.0000000
+M=3 q=+1 seed=11 K=20 tau=0 V=0.12 global=1 wind 1 0 0 L(0,4,12), margin, final frac 1.3250048 0.0321154 0.0000000 -1.0014716 0.0000000
+M=3 q=+1 seed=11 K=20 tau=0 V=0.12 global=0 wind 1 1 1 L(0,4,12), margin, final frac 1.3069064 1.0000000 0.9991941 0.1479740 0.9995959
+M=5 q=+1 seed=11 K=20 tau=0 V=0.12 global=0 wind 1 1 1 L(0,4,12), margin, final frac 1.3068756 1.0000000 0.9991941 0.1466449 0.9995959
+M=5 q=+1 seed=11 K=20 tau=0 V=0.12 global=0 wind 1 1 1 L(0,4,12), margin, final frac 1.3068756 1.0000000 0.9991941 0.1466449 0.9995959
+tolerance effect 1.448e-09, cutoff effect 1.329e-03
+M=3 q=+1 seed=11 K=20 tau=0.005 V=0.12 global=0 wind 1 1 1 L(0,4,12), margin, final frac 1.3019986 1.0000000 0.9991455 0.1594052 0.9995716
+Sun Dec 20 18:27:01 UTC 2026
