@@ -1,0 +1,3 @@
+sector 1 1 1/3 1/3 5/9
+sector -3 -1 1 1 1/3
+only surviving count vector through nine (0, 2, 3, 2, 2)
