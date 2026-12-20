@@ -627,6 +627,7 @@ def _validate_and_simulate_ops(
     ops: Sequence[Sequence[object]],
     init_bitplanes: List[int],
     n_inputs: int,
+    signature=None,
 ) -> Tuple[bool, str, List[int], int]:
     """Validate gate syntax/lifecycle and simulate bit-sliced over n_inputs simultaneously.
 
@@ -653,6 +654,8 @@ def _validate_and_simulate_ops(
     for op_idx, op in enumerate(ops):
         if not isinstance(op, (list, tuple)) or len(op) < 2:
             return False, f"Rule 3 (bad op at {op_idx})", [], 0
+        if any(type(i) is not int for a in op[1:] for i in (a if type(a) in (tuple,list) else [a])):
+            return False, "invalid integer", [], 0
         tag = op[0]
         if tag == "X":
             if len(op) != 2:
@@ -746,6 +749,15 @@ def _validate_and_simulate_ops(
         if rc != 0 and rc != all_mask:
             return False, f"Rule 6a/8a (input-dependent measurement phase on record {r_idx})", [], 0
 
+    # Once constant within this block, compare to the FIRST valid input globally.
+    if signature is not None:
+        bits = [int(p0 != 0)] + [int(rc != 0) for rc in record_coefs]
+        if not signature:
+            signature.extend(bits)
+        elif signature != bits:
+            pos = next(i for i,(a,b) in enumerate(zip(signature,bits)) if a != b)
+            tag = 'p0' if pos == 0 else f'record {pos-1}'
+            return False, f'Rule 6a/8a (cross-block phase on {tag})', [], 0
     return True, "ok", wires, toffoli_count
 
 
@@ -763,6 +775,10 @@ def verify_group_circuits(
     mul_tab = group_info["mul_tab"]
     inv_tab = group_info["inv_tab"]
 
+    if any(type(a) is not int for a in (mul_anc,inv_anc,block_size)) or block_size<=0:
+        return {"accepted":False,"failed_rule":"invalid register or block size"}
+    if not isinstance(code,(list,tuple)) or any(type(c) is not int for c in code):
+        return {"accepted":False,"failed_rule":"invalid code"}
     if len(code) != N or any(not isinstance(c, int) or not (0 <= c < 2048) for c in code) or len(set(code)) != N:
         return {"accepted": False, "failed_rule": "Rule 2 (code)"}
 
@@ -801,6 +817,7 @@ def verify_group_circuits(
     all_h_mask = (1 << N) - 1
 
     g_per_block = max(1, block_size // N)
+    signature = []
     mul_toff = 0
     for g0 in range(0, N, g_per_block):
         g1 = min(N, g0 + g_per_block)
@@ -827,7 +844,7 @@ def verify_group_circuits(
             for b in range(11):
                 exp_planes[b] |= ep[b] << shift
 
-        ok, msg, wires_mul, mul_toff = _validate_and_simulate_ops(22, mul_anc, mul_ops, in_planes, n_pairs)
+        ok, msg, wires_mul, mul_toff = _validate_and_simulate_ops(22, mul_anc, mul_ops, in_planes, n_pairs, signature)
         if not ok:
             return {"accepted": False, "failed_rule": f"mul: {msg}"}
         for b in range(11):
@@ -1259,6 +1276,8 @@ def check_json_candidate(path: str, group_name: str) -> Dict[str, object]:
     with open(path, "r", encoding="utf-8") as f:
         data = json.load(f)
     grp_key = str(data.get("group", group_name)).lower()
+    if grp_key != group_name:
+        return {"accepted":False,"failed_rule":"conflicting group selectors"}
     if grp_key == "sigma216x3":
         grp = build_sigma216x3()
     elif grp_key == "sigma360x3":
@@ -1268,9 +1287,9 @@ def check_json_candidate(path: str, group_name: str) -> Dict[str, object]:
     return verify_group_circuits(
         grp,
         data["code"],
-        int(data["mul"]["ancillas"]),
+        data["mul"]["ancillas"],
         data["mul"]["ops"],
-        int(data["inv"]["ancillas"]),
+        data["inv"]["ancillas"],
         data["inv"]["ops"],
     )
 

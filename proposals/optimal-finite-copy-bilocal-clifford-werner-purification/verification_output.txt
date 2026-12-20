@@ -4,7 +4,7 @@
 [PASS] [[5,1,3]] 5->1 (F0=9/10): trivial-syn p=1996/3375 (0.591407), F=12456/12475 (0.998477); det ML F=155333/168750 (0.920492)
 [PASS] Two-round DEJMPS 4->1 (F0=9/10): p_acc=0.665383, F_out=0.988764
 
-=== Exact Rains / FWTD PPT LP Upper Bounds (F0 = 0.9) ===
+=== Numerical Rains / FWTD PPT LP Upper Bounds (F0 = 0.9) ===
   Deterministic PPT max fidelity ( 1 -> 1, F0=0.9): 0.90000000
   Deterministic PPT max fidelity ( 2 -> 1, F0=0.9): 0.90000000
   Deterministic PPT max fidelity ( 3 -> 1, F0=0.9): 0.94800000
@@ -13,10 +13,11 @@
   Deterministic PPT max fidelity (14 -> 2, F0=0.9): 0.99817824
 
 === Probabilistic PPT LP Upper Bounds vs Bilocal-Clifford Records (F0 = 0.9) ===
-  2->1 (F_tar=BBPSSW=0.926396): BBPSSW=0.875556 < PPT_LP=0.938095
-  bp-6to1-f90        ( 6->1, F>=0.99): QArena bC_multi=0.773258 < PPT_LP=1.000000 (gap=0.226742)
-  bp-12to2-f90       (12->2, F>=0.99): QArena bC_multi=0.717142 < PPT_LP=1.000000 (gap=0.282858)
-  bp-14to2-f90-t999  (14->2, F>=0.999): QArena bC_multi=0.687421 < PPT_LP=0.999723 (gap=0.312302)
+  2->1 (F_tar=BBPSSW=0.926396): BBPSSW=0.875556 < PPT_LP=0.9069053708
+  bp-6to1-f90        ( 6->1, F>=0.99): reported=0.773258, PPT_LP=1.0000000000 (gap=0.226742)
+  bp-12to2-f90       (12->2, F>=0.99): reported=0.717142, PPT_LP=1.0000000000 (gap=0.282858)
+  bp-14to2-f90-t999  (14->2, F>=0.999): reported=0.687421, PPT_LP=0.9986614144 (gap=0.311240)
+randomized BBPSSW and discard-one mixture at .91 225/548 130/137
 
-Elapsed: 0.0268s
+Elapsed: 0.0453s
 ALL CHECKS PASSED

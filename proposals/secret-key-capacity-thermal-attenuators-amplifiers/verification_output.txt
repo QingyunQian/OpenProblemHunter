@@ -1,4 +1,6 @@
 === Secret-Key Capacity of Thermal Attenuators & Amplifiers Calibration Suite ===
+Gaussian achievable benchmark 0.051440536348883015 eta_d 0.69246 RCI 0.0
+eta_d=.8 0.04853379423107107
 
 [1] TMSV covariance invariants & exact finite-energy EB threshold (tilde_nu_- = 1/2):
   eta=0.25 (kappa=4.0000), b_EB=0.333333: max|tilde_nu_- - 1/2|=0.00e+00; at b=0.5*b_EB, N=1e6: |I_RC - lim|=1.39e-07, |I_c - lim|=1.67e-07
@@ -16,9 +18,9 @@
   eta=0.50 (kappa=2.0000): K(b=0)=1.000000 bits; K_att(N=1)=0.622556, K_att(N=1e4)=0.999928; K_amp(N=1)=0.490225, K_amp(N=1e4)=0.999892
   eta=0.75 (kappa=1.3333): K(b=0)=2.000000 bits; K_att(N=1)=1.097590, K_att(N=1e4)=1.999784; K_amp(N=1)=0.926906, K_amp(N=1e4)=1.999730
 
-[4] Noisy non-EB benchmarks (0 < b < eta/(1-eta)): Gaussian RCI vs MLG25 vs PLOB:
-  At eta=0.50: Gaussian RCI vanishes at b_RCI = 0.293815 vs b_EB = 1.000000
-  At b=10.00:  Gaussian RCI vanishes at eta_RCI = 0.964951 (kappa_CI = 1.036322)
+[4] Noisy non-EB benchmarks (0 < b < eta/(1-eta)): RCI baseline vs MLG25 vs PLOB:
+  At eta=0.50: RCI baseline vanishes at b_RCI = 0.293815 vs b_EB = 1.000000
+  At b=10.00:  RCI baseline vanishes at eta_RCI = 0.964951 (kappa_CI = 1.036322)
   (eta=0.5000, b= 0.050): RCI=0.709995, MLG_att=0.047797 (1, 0.643, 2), MLG_amp=0.067935, PLOB=0.759995, gap=0.050000
   (eta=0.5000, b= 0.294): RCI=0.000000, MLG_att=0.007790 (1, 0.745, 3), MLG_amp=0.010229, PLOB=0.293815, gap=0.283586
   (eta=0.5000, b= 0.500): RCI=0.000000, MLG_att=0.001010 (1, 0.76, 5), MLG_amp=0.001555, PLOB=0.122556, gap=0.121001
@@ -34,4 +36,4 @@
   (eta=0.75, b=3.00 >= b_EB=3.0000): PLOB=0.000000, MLG=0.000000, tilde_nu_-(N=10)=0.500000 >= 0.5
   (eta=0.25, b=0.50 >= b_EB=0.3333): PLOB=0.000000, MLG=0.000000, tilde_nu_-(N=10)=0.597831 >= 0.5
 
-ALL CHECKS PASSED (elapsed: 0.9152 s)
+ALL CHECKS PASSED (elapsed: 0.5597 s)

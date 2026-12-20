@@ -1,33 +1,3 @@
-=== Endpoint Holevo-Werner Two-Way Capacity Calibration Suite ===
-
-[1] Channel W_d, normalized Choi state rho_d, and partial transpose rho_d^{T_B}:
-  d=3: Tr(rho S)=-0.200000 (-1/5), lambda_min(rho^TB)=-0.066667 (-1/15), E_N(rho_d)=0.180572 bits, choi_err=0.00e+00, pt_err=0.00e+00
-  d=4: Tr(rho S)=-0.285714 (-2/7), lambda_min(rho^TB)=-0.071429 (-1/14), E_N(rho_d)=0.192645 bits, choi_err=0.00e+00, pt_err=0.00e+00
-  d=5: Tr(rho S)=-0.333333 (-1/3), lambda_min(rho^TB)=-0.066667 (-1/15), E_N(rho_d)=0.180572 bits, choi_err=6.94e-18, pt_err=0.00e+00
-  d=6: Tr(rho S)=-0.363636 (-4/11), lambda_min(rho^TB)=-0.060606 (-2/33), E_N(rho_d)=0.165059 bits, choi_err=0.00e+00, pt_err=0.00e+00
-
-[2] Teleportation covariance check W_d(U X U^dagger) = conj(U) W_d(X) U^T:
-  d=3: 12 seeded U in U(3) x random density matrices -> max_err = 5.551e-16
-  d=4: 12 seeded U in U(4) x random density matrices -> max_err = 1.725e-16
-  d=5: 12 seeded U in U(5) x random density matrices -> max_err = 3.886e-16
-
-[3] Finite-copy Schmidt-rank-2 criterion q_k(-1/2, C) >= 0 (k = 1, 2, 3):
-  k=2 explicit-vs-partial-trace identity (d=3, 10 witnesses): max_err = 4.547e-13
-  k=1 (d=3): rank-2 saturation q1(-1/2, P2)=+0.000e+00; alpha=-0.51 control=-0.040000 < 0; rank-3 control q1(-1/2, I3)=-1.500000 < 0
-  k=2 (d=3): exact saturation q2(-1/2, P2 otimes |0><0|)=+0.000e+00, q2(-1/2, |00><00|+|11><11|)=+1.000000; min over 60 seeded complex rank-2 = +0.515214 >= 0; alpha=-0.51 control=-0.019600 < 0
-  k=3 (d=3): exact saturation q3(-1/2, P2 otimes |00><00|)=+0.000e+00, GHZ-diagonal |000><000|+|111><111|=+0.000e+00 (alpha=-0.51: -0.030004 < 0); min over 30 seeded nonnormal rank-2 = +0.516860 >= 0; alpha=-0.51 control=-0.009604 < 0
-
-[4] Exact rational calibration of all-copy NPT bound-entangled Werner thresholds (Faisal 2026 & Blakaj et al. 2026):
-  Faisal Table 1 (d=3,4)           : t=543/1579   (0.343889), p=25/2097    (0.011922), gap 1/2-t=0.156111, endpoint p=0.200000
-  Faisal Table 1 (d=5,6)           : t=5/23       (0.217391), p=1/55       (0.018182), gap 1/2-t=0.282609, endpoint p=0.333333
-  Faisal Table 1 (d=7)             : t=3/17       (0.176471), p=1/29       (0.034483), gap 1/2-t=0.323529, endpoint p=0.384615
-  Faisal Table 1 (d>=8)            : t=4427/25000 (0.177080), p=496/9313   (0.053259), gap 1/2-t=0.322920, endpoint p=0.400000
-  Faisal Thm 2(b) hand-check (d=8) : t=6/47       (0.127660), p=1/370      (0.002703), gap 1/2-t=0.372340, endpoint p=0.400000
-  Blakaj et al. zero-key (d=8)     : t=3/23       (0.130435), p=1/181      (0.005525), gap 1/2-t=0.369565, endpoint p=0.400000
-  Faisal Thm 2(a) analytic (d=128) : t=1/127      (0.007874), p=1/16255    (0.000062), gap 1/2-t=0.492126, endpoint p=0.494118
-  Faisal Thm 5 universal limit window: c in [496/9313 (0.053259), 1/2 (0.500000)]
-  Finite-copy dimension-free bounds:
-    BGH26: gamma_3 = 1/6 (0.166667), asymptotic k*gamma_k -> ln(phi) = 0.481212 (odd-binomial check at k=100: 0.481727)
-    Tomar (2026): k=3 sharp t=1/2 (0.500000); k=4 t>=79/160 (0.493750, d=3: 0.497900); k=5 t>=9/20 (0.450000, d=3: 0.470000); k>=6 t>=11/(5k) (const 2.200000)
-
-ALL CHECKS PASSED (elapsed: 0.0550 s)
+Tiny rank-three input rejected, two-term saturation exact
+Tomar reported sufficient upper endpoints for t=-alpha
+k=4 t<=79/160 (d=3: 4979/10000), k=5 t<=9/20 (d=3: 47/100), k>=6 t<=11/(5k)

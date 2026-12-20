@@ -1,1 +1,1 @@
-[New problem] What is the exact minimum T-count of the N-qubit multi-controlled-Z gate under adaptive Clifford+T synthesis?
+[New problem] Exact adaptive T cost of multi-controlled Z beyond four qubits

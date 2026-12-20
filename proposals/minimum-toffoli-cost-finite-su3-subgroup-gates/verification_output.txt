@@ -8,4 +8,9 @@
 [PASS] Negative control (dropped PCZ fixup): rejected by mul: Rule 6a/8a (input-dependent measurement phase on record 0)
 [PASS] Negative control (corrupted inversion gate): rejected by Rule 7 (inv output mismatch on wire 0)
 
-ALL CHECKS PASSED in 2.3318 s (exact cyclotomic + bit-sliced exhaustive verification).
+ALL CHECKS PASSED in 2.7944 s (exact cyclotomic + bit-sliced exhaustive verification).
+weighted cost 10812
+131072 {'accepted': False, 'failed_rule': 'mul: Rule 6a/8a (cross-block phase on record 18)'}
+419904 {'accepted': False, 'failed_rule': 'mul: Rule 6a/8a (input-dependent measurement phase on record 18)'}
+constant term {'accepted': False, 'failed_rule': 'mul: Rule 6a/8a (cross-block phase on p0)'}
+selectors, valid control and cross-block regressions passed

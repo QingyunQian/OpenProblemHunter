@@ -1,0 +1,2 @@
+648 inversion fixed points 10 pairs 319 square subgroup order 648 multiplication floor 10
+1080 inversion fixed points 46 pairs 517 square subgroup order 1080 multiplication floor 11

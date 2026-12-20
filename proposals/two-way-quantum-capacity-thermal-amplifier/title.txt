@@ -1,1 +1,1 @@
-[New problem] What is the exact two-way quantum capacity of a single-mode bosonic thermal amplifier?
+[New problem] Exact common two-way capacity of a thermal attenuator and reciprocal amplifier (PC-90134 extension)

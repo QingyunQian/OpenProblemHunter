@@ -1,3 +1,4 @@
+Fixed Zhang-Cui plans, p=1/2 0.30490316821204466
 === Calibration Suite: Two-Way Secret-Key Capacity of the Qubit Amplitude-Damping Channel ===
 [1] Channel algebra & exact capacity-bound identities (99 points on (0, 1)):
     max_kraus_err = 0.000e+00, max_comp_err = 3.103e-17
@@ -32,4 +33,4 @@
 [4] High-damping asymptotics (p -> 1^-):
     R_3(0.9999) / B_sec(0.9999) = 0.99541448 -> e*ln(3)/3 = 0.99544594 < 1  [PASS]
 [5] Candidate checker controls: 7/7 passed (3 positive, 4 negative)  [PASS]
-ALL CHECKS PASSED in 0.0291 s.
+ALL CHECKS PASSED in 0.0194 s.

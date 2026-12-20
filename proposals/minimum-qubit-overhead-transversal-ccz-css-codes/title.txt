@@ -1,1 +1,1 @@
-[New problem] What is the minimum physical-qubit overhead per logical CCZ gate from a single transversal physical CCZ layer across three CSS blocks?
+[New problem] Minimum physical overhead for distance-three transversal CCZ with at most 486 qubits

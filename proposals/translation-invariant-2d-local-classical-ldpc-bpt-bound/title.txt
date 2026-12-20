@@ -1,1 +1,1 @@
-[New problem] Can translation-invariant 2D geometrically local classical LDPC codes saturate the Bravyi-Poulin-Terhal bound k sqrt(d) = Theta(n)?
+[New problem] Can a fixed binary translation-invariant cell saturate the classical two-dimensional locality bound?

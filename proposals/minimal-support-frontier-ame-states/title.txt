@@ -1,1 +1,1 @@
-[New problem] What is the maximum party count for minimal-support AME(N, d) states?
+[New problem] Largest number of parties for a minimal-support absolutely maximally entangled state

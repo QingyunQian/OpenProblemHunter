@@ -1,32 +1,50 @@
-# Minimum Exact Classical Circuit Depth for the 2D Hidden Linear Function Problem (`hlfdepth`)
+# Exact worst-case Boolean depth for the vector-output 2D hidden linear function
 
-This directory contains a Physics Commons `[New problem]` proposal and exact bit-sliced verification/calibration suite for determining the exact minimum depth $D_{\mathrm{exact}}(R, C)$ of a bounded-fan-in (two-input gate) deterministic classical circuit solving the two-dimensional Hidden Linear Function (2D HLF) problem of Bravyi, Gosset, and König (*Science* **362**, 308, 2018) across all $2^s$ grid-supported symmetric binary matrices on an $R \times C$ planar grid.
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | proposer
 
-## Problem Summary
+[Physics Commons #3693](https://github.com/OpenRSI-Foundation/physics-commons/issues/3693) · [Prior version and historical materials](https://github.com/QingyunQian/OpenProblemHunter/tree/5c8c269b12f8626a6f707038a2f8e8142522ea51/proposals/minimum-exact-classical-circuit-depth-2d-hlf)
 
-On an $R \times C$ planar grid with $n = RC$ vertices, $m = R(C-1) + C(R-1)$ nearest-neighbor edges, and $s = n + m$ input bits specifying a grid-supported symmetric binary matrix $A \in \{0,1\}^{n\times n}$, the 2D HLF relation asks for a binary vector $z \in \{0,1\}^n$ satisfying $x^T A x \equiv 2 z \cdot x \pmod 4$ for every $x \in \ker_{\mathbb{F}_2}(A)$. While a constant-depth 2D quantum circuit solves every instance with probability $1$, Bravyi, Gosset, and König's asymptotic lower bound ($\ge \log(N)/(8 \log K)$ for success probability $> 7/8$) only becomes nontrivial at enormous grid sizes. In *Science* **394**, 870 (2026) (`arXiv:2512.02284`), Google Quantum AI executed 2D HLF on Willow processors from $n = 9$ ($3\times 3$) up to $n = 105$ qubits and benchmarked against a conjectured classical depth lower bound $L_{\mathrm{classical}} = \log_2(s)$.
+## Question
 
-- **Open question:** Determine the exact minimum two-input classical circuit depth $D_{\mathrm{exact}}(R, C)$ (and tight asymptotic scaling $D_{\mathrm{exact}}(N, N)$) solving 2D HLF identically on all $2^s$ matrices—specifically closing the concrete small-grid gaps on $2 \times 3$ ($3 \le D_{\mathrm{exact}} \le 4$), $2 \times 4$ ($3 \le D_{\mathrm{exact}} \le 7$), and Google's smallest Willow grid $3 \times 3$ ($3 \le D_{\mathrm{exact}} \le 13$, where $\log_2 21 \approx 4.39$ and Willow achieved $4.118$ effective layers), and deciding whether $D_{\mathrm{exact}}(R, C) \ge \log_2(s)$ holds beyond $2\times 2$ (where $D_{\mathrm{exact}}(2, 2) = 2 < \log_2 8 = 3$ already refutes the unqualified formula!).
-- **Best known result (checked December 19, 2026):** Combining QArena's `hlfdepth` upper bounds and `hlfdepthlb` LRAT-certified lower bounds:
-  - $2 \times 2$ ($s = 8$): **closed** at $D_{\mathrm{exact}}(2,2) = 2$ (exact $8$-gate circuit $z_v = \neg d_v \land (e_{vu}\land e_{vw})$ vs. exhaustive depth-$1$ refutation).
-  - $2 \times 3$ ($s = 13$): $3 \le D_{\mathrm{exact}}(2,3) \le 4$ ($38$ gates).
-  - $2 \times 4$ ($s = 18$): $3 \le D_{\mathrm{exact}}(2,4) \le 7$ ($389$ gates).
-  - $3 \times 3$ ($s = 21$): $3 \le D_{\mathrm{exact}}(3,3) \le 13$ ($533$ gates).
+Let $G = (V, E)$ be an $R \times C$ planar grid graph with $n = |V| = RC$ vertices, $m = |E| = R(C-1) + C(R-1)$ nearest-neighbor edges, and $s := n + m$ binary input bits specifying a symmetric grid-supported matrix $A \in \{0, 1\}^{n \times n}$ with diagonal entries $A_{vv} = d_v \in \{0, 1\}$, off-diagonal edge entries $A_{uv} = A_{vu} = a_{\{u,v\}} \in \{0, 1\}$ for $\{u, v\} \in E$, and $A_{uv} = 0$ otherwise. Define the $\mathbb{Z}_4$-valued quadratic form
+$$q_A(x) := x^T A x = \sum_{v \in V} d_v x_v + 2 \sum_{\{u,v\} \in E} a_{\{u,v\}} x_u x_v \pmod 4, \qquad x \in \{0, 1\}^n.$$
+On the binary kernel $\mathcal{L}_A := \{x \in \{0, 1\}^n : A x \equiv 0 \pmod 2\}$, $q_A(x)$ is always even and $x \mapsto \frac{1}{2} q_A(x) \bmod 2$ is $\mathbb{F}_2$-linear, so there always exists at least one bitstring $z \in \{0, 1\}^n$ satisfying
+$$x^T A x \equiv 2\,(z \cdot x) \pmod 4 \qquad \forall\, x \in \mathcal{L}_A.$$
+This search relation is the **2D Hidden Linear Function (2D HLF)** problem introduced by Bravyi, Gosset, and König (*Science* **362**, 308–311, 2018; `arXiv:1704.00690`).
 
-## Files
+Consider deterministic classical Boolean circuits $C : \{0, 1\}^s \to \{0, 1\}^n$ built from arbitrary two-input, one-output Boolean gates (all $16$ truth tables permitted, unrestricted fan-out, inputs and constants at depth $0$, and unary NOT/copy operations adding $0$ to depth and gate count; any gate depending essentially on both inputs adds $+1$ to depth). Define the **exact minimum classical circuit depth** $D_{\mathrm{exact}}(R, C)$ as the smallest depth of a two-input classical circuit $C$ whose output $z = C(A)$ satisfies $x^T A x \equiv 2\,(z \cdot x) \pmod 4$ for all $x \in \mathcal{L}_A$, simultaneously across **all $2^s$ matrices** $A$ supported on the $R \times C$ grid.
 
-- `verify.py`: Pure Python 3 standard-library exact bit-sliced exhaustive verifier (covering all $2^{21} = 2{,}097{,}152$ matrices on $3\times 3$), zero-heuristic $2\times 2$ depth-$1$ impossibility proof, explicit depth-$2$ $8$-gate $2\times 2$ circuit, oblivious Gauss–Jordan compiler, exact $2\times 2$ quantum circuit simulator, and `--check-json` candidate verifier.
-- `verification_output.txt`: Verbatim output of `python3 -B verify.py`.
-- `title.txt` / `issue.md`: Draft Physics Commons issue title and exact 12-heading body matching `.github/ISSUE_TEMPLATE/submit-problem.yml`.
+Determine the asymptotic order of $D_{\rm exact}(N,N)$. As a separate finite target, decide whether $D_{\rm exact}(R,C)\ge\lceil\log_2 s\rceil$ for all $R,C\ge2$ with at least one dimension greater than two, or give a counterexample in that domain. These are unrestricted vector-output circuits with no promise of individual output dependence. One-dimensional grids are excluded.
 
-## Usage
+## Results and scope after review
 
-Run the deterministic exhaustive verification suite:
-```bash
-python3 -B verify.py
-```
+For fan-in two the Bravyi–Gosset–König theorem gives $\log_2 N/8=\log_2 n/16$ for sufficiently large $N$. That expression is about 1.246 at one million vertices and exceeds four only for $n>2^{64}$. This substitution does not establish that the sufficient-size condition holds at a million vertices.
 
-Verify a candidate circuit JSON file:
-```bash
-python3 -B verify.py --check-json candidate.json --rows 3 --cols 3
-```
+Use the stronger baseline $\log_2 N/4$ from their Sec. 4.2 argument as pointed out in review. If depth is smaller, each output has backward cone smaller than $N^{1/4}$. Counting incidences leaves at most $N^{2+1/4-3/8}=o(N^2)$ vertices with forward cone above $N^{3/8}$. For each good vertex its forward cone meets at most $O(N^{1+3/8})$ of the side-$\sqrt N$ boxes. The probability of hitting a random path from the disjoint family is $O(N^{3/8-1/2})$. Both union bounds of Claims 6–7 still vanish, leaving their cycle contradiction intact. The standard parallel linear algebra upper bound is $O(\log^2 n)$.
+
+For $2\times2$, $z_v=\neg d_v\land(e_{vu}\land e_{vw})$ uses both incident edges. This depth-two solution depends collectively on all eight inputs. Any **single** output depending on all $s$ inputs already forces $\lceil\log_2s\rceil$ by fan-in. These two dependency statements are different. The restricted-domain finite question above is a testable formulation, with no extra input-dependence premise attributed to the experimental authors.
+
+## Motivation
+
+For 3 by 3, a depth-five lower bound would be numerically above Willow’s reported 4.118 average effective CZ layers. A rigorous separation requires matching the success criterion, resource costs and averaging convention.
+
+## Evaluation and reproduction
+
+For asymptotic resolution give matching growth-order bounds, accounting for the strengthened baseline. For the finite question give a general lower proof or an exact verified shallower circuit. The script checks the small relation and the 2 by 2 formula over all inputs. A partial lower bound needs an independently replayable certificate or proof.
+
+Run python3 verify.py in this directory under Python 3.12. See [recorded output](verification_output.txt).
+
+The current checker and scope supersede the previous version. Historical work logs document earlier attempts. A numerical test alone does not establish a new record or resolve the problem.
+
+## Sources
+
+- S. Bravyi, D. Gosset, and R. König, *Quantum advantage with shallow circuits*, Science **362**, 308–311 (2018), https://doi.org/10.1126/science.aar3106, https://arxiv.org/abs/1704.00690 (2D HLF definition, Theorems 1 and 2).
+- S. Kumar, E. Rosenberg, A. Grajales Dau, R. G. Cortiñas, D. Maslov, R. Oliver, et al. (Google Quantum AI and collaborators), *Quantum-classical separation in bounded-resource tasks arising from measurement contextuality*, Science **394**, 870–874 (2026), https://doi.org/10.1126/science.aec3042, https://arxiv.org/abs/2512.02284 (Fig. 4, main-text $\log_2(s)$ conjecture, and Supplement Eq. S45; experimental dataset https://doi.org/10.5281/zenodo.18059876).
+- S. Zhang, J. Bao, Y. Sun, L. Li, H. Sun, and X. Zhang, *High-performance parallel classical scheme for simulating shallow quantum circuits* (2021), https://arxiv.org/abs/2103.00693.
+- S. Bravyi, D. Gosset, R. König, and M. Tomamichel, *Quantum advantage with noisy shallow circuits*, Nature Physics **16**, 1040–1045 (2020), https://doi.org/10.1038/s41567-020-0948-z, https://arxiv.org/abs/1904.01502.
+- Historical comparisons with QArena `hlfdepth` (upper bounds, https://qarena.ai/b/hlfdepth/) and `hlfdepthlb` (LRAT-certified lower bounds, https://qarena.ai/b/hlfdepthlb/), verified December 19, 2026: $2\times 2$ closed at $2$; $2\times 3 \in [3, 4]$; $2\times 4 \in [3, 7]$; $3\times 3 \in [3, 13]$.
+- [Review and suggested corrections](https://github.com/OpenRSI-Foundation/physics-commons/issues/3693#issuecomment-7882871454).
+
+## Preparation
+
+Original proposal and original trajectory prepared with Antigravity. OpenAI GPT-6 via Codex assisted with the literature review, revised statement, mathematics and tests. Revised programs ran on a remote CPU using Python. The original trajectory linked on GitHub covers earlier work. The revision has no complete session export.

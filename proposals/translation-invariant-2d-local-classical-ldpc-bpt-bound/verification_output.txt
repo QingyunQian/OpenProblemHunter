@@ -1,18 +1,17 @@
-=== Calibration Suite: 2D Local Classical LDPC-Cat Codes & BPT Bound ===
-[PASS] BPT (2010) Lemma 3 Rule-90 CA: exact d(2^p) = 3^p verified for p=1..6 (and exhaustive width-8 min_wt=27); exponent log2(3)/2 = 0.792481, k*sqrt(d) ~ n^0.896241
-[PASS] Weight-4 additive CA (1+u+u^2): exact Frobenius collapse w(2^m)=3 for m=0..7; W(256)=14080 << 256^2=65536 (log2 step exponents=[1.7004, 1.6919, 1.6951, 1.6939])
-[PASS] 3-tap CA 4x4 (4x4 open grid): [16, 4, 7], maxdeg=4, kd/n=7/4 (1.7500x over repetition)
-[PASS] 2-row CA 6x5 (6x5 open grid): [30, 12, 4], maxdeg=4, kd/n=8/5 (1.6000x over repetition)
-[PASS] Strip bound check (60x8, H=8): Ruiz et al. (2025) [429,100,22]            kd/n=  200/39 (5.1282) <= 2H=16 (finite d<=56)
-[PASS] Strip bound check (60x8, H=8): QArena shunyaekam [424,16,175]             kd/n=  350/53 (6.6038) <= 2H=16 (finite d<=480)
-[PASS] Strip bound check (60x8, H=8): QArena christopherhamilton_r [423,16,172]  kd/n=2752/423 (6.5059) <= 2H=16 (finite d<=480)
-
-=== Ruiz et al. (2025) vs Live QArena catldpc Calibration ===
-  n016-grid4x4   : QArena basalt [16,5,8]             kd/n=2.5000
-  n064-grid8x8   : QArena [62,16,16]                  kd/n=4.1290
-  n192-grid12x16 : QArena [168,18,52]                 kd/n=5.5714 vs Ruiz ref=3.6235 (1.5376x)
-  n256-grid16x24 : QArena [230,18,78]                 kd/n=6.1043 vs Ruiz ref=4.4295 (1.3781x)
-  n429-grid60x8  : QArena shunyaekam [424,16,175]     kd/n=6.6038 vs Ruiz ref=5.1282 (1.2877x)
-
-Elapsed: 0.0009s
-ALL CHECKS PASSED
+3 3
+fixed x0=0 3 5
+4 2
+5 5
+fixed x0=0 5 11
+6 3
+7 7
+fixed x0=0 7 19
+8 4
+9 9
+fixed x0=0 9 29
+10 5
+11 11
+fixed x0=0 11 37
+12 6
+13 13
+fixed x0=0 13 49

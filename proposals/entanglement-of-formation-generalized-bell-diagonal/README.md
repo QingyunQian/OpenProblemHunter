@@ -1,32 +1,51 @@
-# Entanglement of Formation of Generalized Bell-Diagonal States (`op_a3a8680c50800797`)
+# Exact single-copy entanglement of formation on the Weyl–Bell simplex
 
-This directory contains a Physics Commons `[New problem]` proposal and deterministic calibration/verification suite for **QIQCOP `op_a3a8680c50800797`**: determining an evaluable exact formula and optimal pure-state ensemble for the entanglement of formation $E_F(\rho_{\mathbf{p}})$ of an arbitrary Weyl–Bell-diagonal bipartite qudit state in every local dimension $d \ge 3$.
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | proposer
 
-## Problem Summary
+[Physics Commons #3616](https://github.com/OpenRSI-Foundation/physics-commons/issues/3616) · [Prior version and historical materials](https://github.com/QingyunQian/OpenProblemHunter/tree/194856a46b13381ce094ef847a002d6bb2d56df7/proposals/entanglement-of-formation-generalized-bell-diagonal)
 
-For local dimension $d \ge 3$ and $\omega_d := e^{2\pi i / d}$, define the generalized Pauli (Weyl–Heisenberg) shift and clock operators $X|j\rangle = |j + 1 \bmod d\rangle$, $Z|j\rangle = \omega_d^j |j\rangle$, and the generalized Bell basis $|\Phi_{a,b}\rangle := (I \otimes X^a Z^b)|\Phi_d\rangle$ ($a, b \in \mathbb{Z}_d$), where $|\Phi_d\rangle := d^{-1/2}\sum_{j=0}^{d-1}|j, j\rangle$. A **Weyl–Bell-diagonal state** (a point in the $d$-dimensional magic simplex $\mathcal{M}_d$) is
-$$\rho_{\mathbf{p}} := \sum_{a, b \in \mathbb{Z}_d} p_{a, b} |\Phi_{a, b}\rangle\langle\Phi_{a, b}|, \qquad p_{a, b} \ge 0,\quad \sum_{a, b \in \mathbb{Z}_d} p_{a, b} = 1.$$
-Its **entanglement of formation** (in bits) is the convex roof $E_F(\rho_{\mathbf{p}}) := \inf_{\rho_{\mathbf{p}} = \sum_i q_i |\psi_i\rangle\langle\psi_i|} \sum_i q_i S(\operatorname{Tr}_B |\psi_i\rangle\langle\psi_i|)$.
+## Question
 
-- **Open question:** For every local dimension $d \ge 3$ and every probability array $\mathbf{p}$ on $\mathbb{Z}_d^2$, determine an evaluable exact formula and optimal pure-state ensemble for $E_F(\rho_{\mathbf{p}})$—equivalently, evaluate Vollbrecht and Werner's phase minimum $\varepsilon_d(\mathbf{p}) := \min_{\boldsymbol{\theta} \in [0, 2\pi)^{d^2}} S(\operatorname{Tr}_B |\psi_{\mathbf{p}, \boldsymbol{\theta}}\rangle\langle\psi_{\mathbf{p}, \boldsymbol{\theta}}|)$ and its lower convex envelope $E_F(\rho_{\mathbf{p}}) = \operatorname{co}\varepsilon_d(\mathbf{p})$.
-- **Best known results (as of December 2026):**
-  - *Exact $d = 2$ and isotropic $d \ge 3$ subfamilies:* Wootters (1998) solved all two-qubit states ($d = 2$). For $d \ge 3$, Terhal and Vollbrecht (2000) and Fei and Li-Jost (2006) solved the one-parameter isotropic line $p_{0,0} = F$, $p_{a,b} = (1-F)/(d^2-1)$ (whose convex hull develops a nonanalytic linear tail on $F \in [\frac{4(d-1)}{d^2}, 1]$), and Fang (`arXiv:2610.00187v2`, December 13, 2026) proved $E_C = E_F$ along the isotropic line (while Adesso–Fang `arXiv:2612.26557v1` proved $E_C = E_F$ for all $2 \times d$ states).
-  - *Unresolved general simplex ($d \ge 3$):* Beyond the one-dimensional isotropic slice and trivial separable Weyl-line mixtures, neither $\varepsilon_d(\mathbf{p})$ nor $\operatorname{co}\varepsilon_d(\mathbf{p})$ is known. Even the exact zero locus $E_F(\rho_{\mathbf{p}}) = 0$ (the separable boundary inside $\mathcal{M}_d$) remains unresolved: Popp and Hiesmayr (*Sci. Rep.* **13**, 2037, 2023) left $22.6\%$ of sampled PPT Bell-diagonal ququart ($d = 4$) states unclassified between separable and bound entangled. Meanwhile, Chen–Albeverio–Fei (2005) lower bounds via partial-transpose and Fourier realignment norms already certify strictly positive $E_F > 0$ on explicit PPT bound-entangled qutrit states (such as the symmetric cross state $p_{0,0} = 1/6$, $p_{0,1}=p_{0,2}=p_{1,0}=p_{2,0}=5/24$, where $\lambda_{\min}(\rho^\Gamma) = +0.004719 > 0$ yet $\|\mathcal{R}(\rho)\|_1 = 7/6 > 1$, yielding $E_F \in [0.035675, 0.434915]$ bits).
+For each $d\ge3$ take $|\Phi_{ab}\rangle=(I\otimes X^aZ^b)d^{-1/2}\sum_j|jj\rangle$, where $X$ is cyclic shift and $Z|j\rangle=e^{2\pi i j/d}|j\rangle$. For all probability arrays $p$ evaluate the single-copy convex roof
+$$E_F(\rho_p)=\min_{\rho_p=\sum_j w_j|\psi_j\rangle\langle\psi_j|}\sum_j w_j S(\operatorname{Tr}_B|\psi_j\rangle\langle\psi_j|),\qquad \rho_p=\sum_{ab}p_{ab}|\Phi_{ab}\rangle\langle\Phi_{ab}|.$$
+The entropy is in bits. An exact formula or constructive evaluation with an attaining ensemble and matching lower bound suffices. Computing the phase minimum $\epsilon_d(p)$ for a pure superposition with amplitudes $\sqrt{p_{ab}}e^{i\theta_{ab}}$ everywhere is **optional**. The Weyl twirl leads to its lower convex envelope.
 
-## Files
+## Results and scope after review
 
-- `verify.py`: Pure Python 3 standard library calibration suite (Weyl–Bell basis and finite-Weyl twirl verification, exact $d = 2$ Wootters and $d = 3, 4$ isotropic benchmarks, exact Fourier-vs-SVD realignment and Jacobi partial-transpose checks, PPT bound-entangled qutrit cross-state certification, non-isotropic $d = 3, 4$ EoF brackets, and `--check-json` checker).
-- `verification_output.txt`: Verbatim output of `python3 -B verify.py`.
-- `title.txt` / `issue.md`: Physics Commons `[New problem]` issue title and exact 12-heading submission body.
+The two-qubit and isotropic formulas are known. At the isotropic qutrit point $F=17/18$ the pure-state overlap constraint gives the Terhal–Vollbrecht lower bound $1.4188772$ on the phase minimum. The convex roof there is $\log_2 3+3(F-1)=1.4182958$.
 
-## Usage
+All rank-two qutrit Weyl edges are equivalent by Weyl and Clifford relabeling to weights $t,1-t$ on the identity and clock. For $a=\sqrt{t(1-t)}$ the phase minimum is the Shannon entropy of $((1-2a)/3,(1+a)/3,(1+a)/3)$. Indeed the three probabilities are $(1+2a\cos(\theta+2\pi j/3))/3$. Their sum and sum of squares are fixed. The entropy increases with their product because its derivative with respect to the product is minus the second divided difference of the concave logarithm, up to a positive factor. The minimum product occurs at $\cos(3\theta)=-1$. The edge roof joins the central arc to endpoint tangents at $t_*\simeq0.088205$ and $1-t_*$. At $0.7/0.3$ the result is about $1.155553$ bits. These are established benchmarks, not proposed open cases.
 
-Run the deterministic calibration suite:
-```bash
-python3 -B verify.py
-```
+Another known slice is $p_{00}=F$, $p_{01}=p_{02}=(1-F)/2$ with other entries zero, for $F\ge1/3$. Isotropic twirling gives the lower bound. Permuting the Schmidt amplitudes of the aligned optimizing vectors in the maximally correlated subspace and mixing on the linear segment attains it. See Hellmund, Eqs. (35), (48)–(50).
 
-Check a candidate generalized Bell-diagonal state, phase vector, or proposed $E_F$ value:
-```bash
-python3 -B verify.py --check-json candidate.json
-```
+## Motivation
+
+The issue is the convex roof for general distributions beyond the known symmetry slices. It does not ask for regularized entanglement cost.
+
+## Evaluation and reproduction
+
+Check the ensemble average, its entropy cost and the matching global lower certificate. Lower affine supports must apply to arbitrary pure states. The script computes the edge tangency and isotropic calibration numerically. It makes no global certification.
+
+Run python3 verify.py in this directory under Python 3.12. See [recorded output](verification_output.txt).
+
+The current checker and scope supersede the previous version. Historical work logs document earlier attempts. A numerical test alone does not establish a new record or resolve the problem.
+
+## Sources
+
+- K. G. H. Vollbrecht and R. F. Werner, *Entanglement measures under symmetry*, Phys. Rev. A **64**, 062307 (2001), https://doi.org/10.1103/PhysRevA.64.062307, https://arxiv.org/abs/quant-ph/0010095 (Sections II–III, Example 6).
+- B. M. Terhal and K. G. H. Vollbrecht, *Entanglement of Formation for Isotropic States*, Phys. Rev. Lett. **85**, 2625–2628 (2000), https://doi.org/10.1103/PhysRevLett.85.2625, https://arxiv.org/abs/quant-ph/0005062 (Lemmas 1–2, Theorem 1).
+- W. K. Wootters, *Entanglement of Formation of an Arbitrary State of Two Qubits*, Phys. Rev. Lett. **80**, 2245–2248 (1998), https://doi.org/10.1103/PhysRevLett.80.2245, https://arxiv.org/abs/quant-ph/9709029.
+- K. Chen, S. Albeverio, and S.-M. Fei, *Entanglement of Formation of Bipartite Quantum States*, Phys. Rev. Lett. **95**, 210501 (2005), https://doi.org/10.1103/PhysRevLett.95.210501, https://arxiv.org/abs/quant-ph/0511155.
+- S.-M. Fei and X. Li-Jost, *$R$ function related to entanglement of formation*, Phys. Rev. A **73**, 024302 (2006), https://doi.org/10.1103/PhysRevA.73.024302, https://arxiv.org/abs/quant-ph/0602137.
+- B. Baumgartner, B. C. Hiesmayr, and H. Narnhofer, *State space for two qutrits has a phase space structure in its core*, Phys. Rev. A **74**, 032327 (2006), https://doi.org/10.1103/PhysRevA.74.032327.
+- B. Baumgartner, B. C. Hiesmayr, and H. Narnhofer, *A special simplex in the state space for entangled qudits*, J. Phys. A: Math. Theor. **40**, 7919–7938 (2007), https://doi.org/10.1088/1751-8113/40/28/S03, https://arxiv.org/abs/quant-ph/0610100.
+- C. Popp and B. C. Hiesmayr, *Comparing bound entanglement of bell diagonal pairs of qutrits and ququarts*, Scientific Reports **13**, 2037 (2023), https://doi.org/10.1038/s41598-023-29211-w, https://arxiv.org/abs/2209.15267.
+- K. Fang, *Entanglement cost of quantum depolarization* (preprint, v2 December 13, 2026), https://arxiv.org/abs/2610.00187.
+- G. Adesso and K. Fang, *Entanglement cost of all qubit-qudit states* (preprint, December 16, 2026), https://arxiv.org/abs/2612.26557.
+- Catalog pointer: QIQCOP `op_a3a8680c50800797`, https://qiqc-op.com/problem/op_a3a8680c50800797/.
+- Hellmund, [arXiv:1206.6269](https://arxiv.org/abs/1206.6269).
+- [Review and suggested corrections](https://github.com/OpenRSI-Foundation/physics-commons/issues/3616#issuecomment-7879695491).
+
+## Preparation
+
+Original proposal and original trajectory prepared with Antigravity. OpenAI GPT-6 via Codex assisted with the literature review, revised statement, mathematics and tests. Revised programs ran on a remote CPU using Python. The original trajectory linked on GitHub covers earlier work. The revision has no complete session export.

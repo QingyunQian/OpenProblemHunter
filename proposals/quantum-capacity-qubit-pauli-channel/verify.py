@@ -1,34 +1,3 @@
-#!/usr/bin/env python3
-"""Deterministic calibration and candidate-checking suite for:
-Quantum capacity of a general qubit Pauli channel (QIQCOP op_43d4aca67bd52554).
-
-Pure Python 3 standard library. Verifies:
-  1. Exact Pauli-simplex antidegradability surface & quartic factorization identity:
-       2(sum_i p_i^2 - 4 sqrt(p_0 p_1 p_2 p_3) - 1/2)
-       = (sqrt(p_0) - sqrt(p_1) - sqrt(p_2) - sqrt(p_3)) * prod(three positive factors),
-     equivalently beta(p) = sum_{1<=i<j<=3} (sqrt(p_i) + sqrt(p_j))^2 = 1,
-     with 1 - beta(p) = p_max - (sum_{j != max} sqrt(p_j))^2 (Cerf 2000; CJK+14; ZZW24; KBK+26).
-     Certifies exact thresholds across all four canonical strata:
-       - Depolarizing ray: q = 1/4 (p_I = 3/4);
-       - Equal-rate XZ curve: r = (2 - sqrt(2))/4 = 0.1464466094;
-       - Rank-3 two-Pauli face (1-p, p/2, 0, p/2): p = 1/3 (p_I = 2/3);
-       - Degradable rank-2 edge (1-p, 0, 0, p): p = 1/2.
-  2. Exact closed-form m-qubit repetition-code coherent information cross-checked
-     against brute-force 16x16 density-matrix diagonalization at m = 3 (error < 1e-15).
-  3. Superadditivity of coherent information beyond hashing across distinct strata:
-       - Depolarizing ray (DSS98): q = 0.1903 -> hash = -0.003717 < 0 < m=5 rate +0.00002448;
-       - Biased-noise Pauli channels outside PC-000248 & PC-008724:
-         p = (0.700, 0.280, 0.010, 0.010) -> hash = -0.007299 < 0 < m=5 rate +0.00785096;
-         p = (0.684, 0.300, 0.008, 0.008) -> hash = -0.007328 < 0 < m=7 rate +0.00754246.
-  4. Simplex-wide converse bounds & 2026 milestones:
-       - Regularized channel Rains bound 1 - h_2(p_max) vs. KBK+26 exponential strong
-         converse 1 - beta(p), reproducing their exact depolarizing crossover delta = 0.156421;
-       - Exact rank-2 degradable edge closure Q = 1 - h_2(p_max);
-       - Mao-Fang (arXiv:2612.20522v2) low-noise single-letter depolarizing interval p_H(2)
-         and Khodaiemehr-Feng (arXiv:2612.27233v1) plastic-number local-maximality boundary q_b.
-  5. Positive/negative controls and --check-json candidate verification.
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -216,6 +185,12 @@ def check_candidate(data: dict) -> Tuple[bool, str]:
     p = [float(x) for x in p]
     if any(x < -1e-12 for x in p) or abs(sum(p) - 1.0) > 1e-9:
         return False, f"Invalid probability vector p={p}."
+    if not math.isfinite(rate) or any(not math.isfinite(v) or v<0 for v in p):
+        return False,"invalid finite-domain data"
+    a,b,c,d=sorted(p)
+    if a+b+c <= .0444 or (c<.5 and a+b <= (1-2*c)**8/1100):
+        target=1-H_dist(p)
+        return abs(rate-target)<=1e-9, f"exact hashing comparison to {target:.12g}"
     if is_antidegradable(p):
         if abs(rate) <= 1e-12:
             return True, f"PASS: antidegradable Pauli channel (1-beta={one_minus_beta_compact(p):+.6e} <= 0) has exact Q = 0."
@@ -290,7 +265,7 @@ def main() -> int:
         f"    closed_form = {r_ana:+.12f}, matrix = {r_bf:+.12f}, err = {m3_err:.3e}  [PASS]"
     )
 
-    # 3. Exact hashing thresholds across 3 strata & degenerate-code superadditivity
+    # 3. Exact hashing thresholds across 3 strata & degenerate-code gain above hashing
     def bisect_root(f, lo, hi):
         for _ in range(80):
             mid = 0.5 * (lo + hi)
@@ -334,7 +309,7 @@ def main() -> int:
     simplex_cases = [
         ("Edge dephasing (0.85,0,0,0.15)", (0.85, 0.0, 0.0, 0.15)),
         ("Depol low-noise q=0.04", (0.96, 0.04 / 3, 0.04 / 3, 0.04 / 3)),
-        ("Depol superadd q=0.1903", (0.8097, 0.1903 / 3, 0.1903 / 3, 0.1903 / 3)),
+        ("Depol gain q=0.1903", (0.8097, 0.1903 / 3, 0.1903 / 3, 0.1903 / 3)),
         ("Equal-XZ r=0.10", (0.81, 0.09, 0.01, 0.09)),
         ("Rank-3 Two-Pauli p=0.20", (0.80, 0.10, 0.0, 0.10)),
         ("Rank-3 Two-Pauli p=0.25", (0.75, 0.125, 0.0, 0.125)),
@@ -351,7 +326,7 @@ def main() -> int:
         assert low <= up + 1e-12
         print(f"    {name:32s} {h_raw:+10.6f} {low:10.6f} {m_b:3d} {omb:+10.6f} {rb:10.6f} {up:10.6f}")
 
-    # Certify strict superadditivity beyond hashing on both depolarizing and biased interior channels
+    # Certify strict gain above hashing beyond hashing on both depolarizing and biased interior channels
     r_dep_sup = repetition_code_rate_axis((0.8097, 0.1903 / 3, 0.1903 / 3, 0.1903 / 3), 5)
     r_bias1 = repetition_code_rate_axis((0.700, 0.280, 0.010, 0.010), 5)
     r_bias2 = repetition_code_rate_axis((0.684, 0.300, 0.008, 0.008), 7)
@@ -359,7 +334,7 @@ def main() -> int:
     assert r_bias1 > 0.0078 and 1.0 - H_dist((0.700, 0.280, 0.010, 0.010)) < -0.0072
     assert r_bias2 > 0.0075 and 1.0 - H_dist((0.684, 0.300, 0.008, 0.008)) < -0.0073
     print(
-        f"\n    Certified superadditivity (1 - H < 0 < I_c^(m)):\n"
+        f"\n    Positive coherent information above hashing (1 - H < 0 < I_c^(m)):\n"
         f"      Depol q=0.1903 (m=5)                 : hash = -0.003717 -> rate = {r_dep_sup:+.8f}\n"
         f"      Biased (0.700,0.280,0.010,0.010) m=5 : hash = -0.007299 -> rate = {r_bias1:+.8f}\n"
         f"      Biased (0.684,0.300,0.008,0.008) m=7 : hash = -0.007328 -> rate = {r_bias2:+.8f}  [PASS]"

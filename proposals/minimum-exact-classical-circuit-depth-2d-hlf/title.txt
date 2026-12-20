@@ -1,1 +1,1 @@
-[New problem] Minimum exact classical circuit depth for the 2D hidden linear function problem
+[New problem] Exact worst-case Boolean depth for the vector-output 2D hidden linear function

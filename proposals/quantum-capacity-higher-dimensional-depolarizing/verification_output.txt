@@ -21,11 +21,11 @@
     d=  1000: Q_hash/log2(d)=0.527560, Q_nc/log2(d)=0.599600, norm_gap=0.072040, ABSOLUTE gap (qubits) = 0.717937 (-> h_2(p)=0.721928)
     d=100000: Q_hash/log2(d)=0.556536, Q_nc/log2(d)=0.599996, norm_gap=0.043460, ABSOLUTE gap (qubits) = 0.721862 (-> h_2(p)=0.721928)
 [5] Unified December 2026 threshold & exact-capacity summary (p = 1 - lambda):
-    d = 3: exact Q = hashing for p in [0, 0.057964657] (Correia 2026 / Mao-Fang 2026);
-           positivity frontier: p_h=0.2870867 < p_2=0.2910672 < BBL26(14-qutrit)~0.2914077 < Pirinen(2026)=0.31500 < p_ad=0.37500
-    d = 4: exact Q = hashing for p in [0, 0.055194343] (Correia 2026 / Mao-Fang 2026);
+    d = 3: approximate low-noise endpoint ~ 0.057964657 (Correia 2026 / Mao-Fang 2026);
+           positivity frontier: p_h=0.2870867 < p_2=0.2910672 < BBL26(14-qutrit)~0.2914077 < Pirinen reported witness 0.31500 < p_ad=0.37500
+    d = 4: approximate low-noise endpoint ~ 0.055194343 (Correia 2026 / Mao-Fang 2026);
            positivity frontier: p_h=0.3089806 < p_2=0.3170689 < p_ad=0.40000
     d = 10: p_h=0.362645, p_2=0.387582, Pirinen 1/2-3/d=0.200000 < p_ad=0.454545 (remaining window 0.066964)
     d =100: p_h=0.425985, p_2=0.476513, Pirinen 1/2-3/d=0.470000 < p_ad=0.495050 (remaining window 0.018536)
 [6] Negative controls: claiming Q = 0 at (d=3, p=0.2910672) contradicts I_c(sigma_2) = +9.24e-8 > 0 (REJECTED).
-ALL CHECKS PASSED in 0.0307 s.
+ALL CHECKS PASSED in 0.0184 s.

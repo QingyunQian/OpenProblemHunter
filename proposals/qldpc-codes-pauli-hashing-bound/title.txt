@@ -1,1 +1,1 @@
-[New problem] For which Pauli channels can quantum LDPC stabilizer codes attain the hashing bound?
+[New problem] Exact hashing-rate attainment with uniformly bounded Pauli stabilizer checks

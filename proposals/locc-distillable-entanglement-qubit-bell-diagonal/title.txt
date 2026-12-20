@@ -1,1 +1,1 @@
-[New problem] What is the exact LOCC distillable entanglement of qubit Bell-diagonal states?
+[New problem] Exact two-way LOCC distillable entanglement of qubit Bell-diagonal states

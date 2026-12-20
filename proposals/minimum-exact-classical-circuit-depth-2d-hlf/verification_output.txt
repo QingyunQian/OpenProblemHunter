@@ -1,15 +1,2 @@
-=== Minimum Exact Classical Circuit Depth for 2D HLF Calibration ===
-[PASS] All-zero control on 2x2 (s=8, 2^s=256): fails on 14 matrices (trivially valid on 94.53%)
-[PASS] All-zero control on 2x3 (s=13, 2^s=8192): fails on 701 matrices (trivially valid on 91.44%)
-[PASS] All-zero control on 2x4 (s=18, 2^s=262144): fails on 30358 matrices (trivially valid on 88.42%)
-[PASS] All-zero control on 3x3 (s=21, 2^s=2097152): fails on 281721 matrices (trivially valid on 86.57%)
-[PASS] Exhaustive 2x2 depth-1 impossibility proved: 298 depth-1 functions -> cands=[49, 49, 49, 49], pairs=(749, 749) -> 0 solutions
-[PASS] Explicit 2x2 exact circuit verified on all 256 matrices: depth=2 (< log2(8)=3.0), gates=8, failing_matrices=0 (each output depends on 3 of 8 inputs)
-[PASS] Exact constant-depth quantum circuit on 2x2: 256/256 matrices, 2621 nonzero outcomes, 100% valid
-[PASS] Compiled oblivious Gauss-Jordan on 2x2 (2^8=256 matrices): depth=43, gates=250, failing_matrices=0
-[PASS] Compiled oblivious Gauss-Jordan on 2x3 (2^13=8192 matrices): depth=69, gates=732, failing_matrices=0
-[PASS] Compiled oblivious Gauss-Jordan on 2x4 (2^18=262144 matrices): depth=106, gates=1557, failing_matrices=0
-[PASS] Compiled oblivious Gauss-Jordan on 3x3 (2^21=2097152 matrices): depth=120, gates=2036, failing_matrices=0
-[PASS] Negative control (corrupted 2x2 depth-2 gate): rejected with 16 failing matrices (first=54)
-
-ALL CHECKS PASSED in 1.1766 s (exact bit-sliced exhaustive verification).
+2 2 checked 256 instances
+BGK coefficient at n=10^6 1.2457230355827609

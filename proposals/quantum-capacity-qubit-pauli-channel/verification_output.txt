@@ -15,7 +15,7 @@
     Channel                              1-H(p)    Rep_Low   m     1-beta      Rains      Upper
     Edge dephasing (0.85,0,0,0.15)    +0.390160   0.390160   1  +0.700000   0.390160   0.390160
     Depol low-noise q=0.04            +0.694309   0.694309   1  +0.840000   0.757708   0.757708
-    Depol superadd q=0.1903           -0.003717   0.000024   5  +0.238800   0.297901   0.238800
+    Depol gain q=0.1903               -0.003717   0.000024   5  +0.238800   0.297901   0.238800
     Equal-XZ r=0.10                   +0.062009   0.062009   1  +0.320000   0.298529   0.298529
     Rank-3 Two-Pauli p=0.20           +0.078072   0.078072   1  +0.400000   0.278072   0.278072
     Rank-3 Two-Pauli p=0.25           -0.061278   0.000000   1  +0.250000   0.188722   0.188722
@@ -23,10 +23,10 @@
     Biased full (0.684,0.30,0.008^2)  -0.007328   0.007542   7  +0.156041   0.100022   0.100022
     Antidegradable (0.70,0.10^3)      -0.356780   0.000000   1  -0.200000   0.118709   0.000000
 
-    Certified superadditivity (1 - H < 0 < I_c^(m)):
+    Positive coherent information above hashing (1 - H < 0 < I_c^(m)):
       Depol q=0.1903 (m=5)                 : hash = -0.003717 -> rate = +0.00002448
       Biased (0.700,0.280,0.010,0.010) m=5 : hash = -0.007299 -> rate = +0.00785096
       Biased (0.684,0.300,0.008,0.008) m=7 : hash = -0.007328 -> rate = +0.00754246  [PASS]
 
 [5] Candidate checker controls: 7/7 passed (3 positive, 4 negative)  [PASS]
-ALL CHECKS PASSED in 0.0070 s.
+ALL CHECKS PASSED in 0.0032 s.

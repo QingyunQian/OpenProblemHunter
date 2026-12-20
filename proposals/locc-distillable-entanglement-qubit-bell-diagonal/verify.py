@@ -1,27 +1,3 @@
-#!/usr/bin/env python3
-"""Deterministic calibration and candidate-checking suite for:
-LOCC distillable entanglement of qubit Bell-diagonal states (QIQCOP op_b93eb7197c926d9e).
-
-Pure Python 3 standard library. Verifies:
-  1. Exact 4x4 Bell-diagonal state construction, partial-transpose spectrum,
-     entanglement criterion (F > 1/2), and Pauli-channel Choi equivalence.
-  2. Exact Rains / relative-entropy-of-entanglement bound 1 - h_2(F) certified by
-     an explicit separable comparator, rank-2 exact LOCC closure, rank-3 PPT vs.
-     LOCC contrast, and Barber-Pirandola (arXiv:2611.33317v2, Theorem 1(b))
-     analytic strict full-rank converse bound below 1 - h_2(F).
-  3. Constructive LOCC distillation lower bounds:
-       - One-way hashing rate max(0, 1 - H(p)) (BDSW96);
-       - Exact multi-round DEJMPS / Greedy recurrence + hashing (DEJMPS96, AJSS26),
-         certifying D_LOCC > 0 across F > 1/2 down to F = 0.52;
-       - Exact Vollbrecht-Verstraete m-copy parity-check recurrence-hashing
-         interpolation (VV05), verifying strict improvement over hashing even in
-         the high-fidelity regime (F = 0.85, 0.90, 0.95, 0.98).
-  4. Canonical benchmark table across isotropic/Werner states (including F = 3/4
-     contrasted with the PC-90189 PPT enclosure [0.183805016, 0.188642396]) and
-     asymmetric/rank-3 Bell-diagonal states.
-  5. Positive/negative controls and --check-json candidate verification.
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -370,6 +346,11 @@ def check_candidate(data: dict) -> Tuple[bool, str]:
     p = [float(x) for x in p]
     if any(x < -1e-12 for x in p) or abs(sum(p) - 1.0) > 1e-9:
         return False, f"Invalid probability vector p={p} (sum={sum(p)})."
+    if not math.isfinite(rate) or any(not math.isfinite(x) or x<0 for x in p):
+        return False,"invalid finite-domain data"
+    if max(abs(u-v) for u,v in zip(sorted(p),[1/12,1/12,1/12,.75]))<1e-14:
+        if rate < .0880237-1e-7 or rate >= .188642407:
+            return False,"outside reported Werner comparison range"
     F = max(p)
     if F <= 0.5 + 1e-12:
         if abs(rate) <= 1e-12:
@@ -489,7 +470,7 @@ def main() -> int:
     print("\n[3] Isotropic / Werner Benchmark Table  p = (F, (1-F)/3, (1-F)/3, (1-F)/3):")
     print(
         f"    {'F':>6s} {'p_dep':>8s} {'Hash':>10s} {'Rec+Hash':>10s} {'AEM(m=2)':>10s} "
-        f"{'Best_LOCC':>10s} {'BP26_Up':>10s} {'Rains':>10s} {'LOCC_Method':>16s}"
+        f"{'Test_LOCC':>10s} {'BP26_Up':>10s} {'Rains':>10s} {'LOCC_Method':>16s}"
     )
     werner_Fs = [0.52, 0.55, 0.60, 0.70, 0.75, 0.80, 0.85, 0.90, 0.95, 0.98]
     max_chain_err = 0.0
@@ -523,8 +504,8 @@ def main() -> int:
     print(
         f"\n    Canonical F = 3/4 benchmark (p = (3/4, 1/12, 1/12, 1/12), p_dep = 1/3):\n"
         f"      One-way hashing               = {hashing_rate(p_34):.6f} (1 - H = {1.0 - H_dist(p_34):+.6f})\n"
-        f"      Constructive LOCC ({m_34}) = {l_34:.6f}\n"
-        f"      PC-90189 certified PPT range  = [0.183805016, 0.188642396]\n"
+        f"      Calibration LOCC ({m_34}) = {l_34:.6f}\n"
+        f"      Eq. (G10) reported PPT range  = [0.18355862, 0.188642407)\n"
         f"      BP26 analytic strict upper    = {u_bp_34:.10f} (shortfall = {sf_34:.3e})\n"
         f"      Rains / REE bound 1 - h_2(3/4)= {rains_bound(p_34):.10f}"
     )
@@ -550,6 +531,7 @@ def main() -> int:
             f"BP26={u_bp:.6f} | Rains={rb:.6f}"
         )
 
+    print("At F=3/4 the in-script protocol is a calibration. Reported LOCC 0.0880237, PPT upper 0.188642407.")
     # 5. Built-in positive & negative controls for --check-json
     controls = [
         ("POS_werner_3_4_mid", {"p": [0.75, 1 / 12, 1 / 12, 1 / 12], "rate": 0.10}, True),

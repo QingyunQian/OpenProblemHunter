@@ -1,18 +1,18 @@
-=== Calibration Suite: Exact Adaptive Clifford+T T-Count of C^{N-1}Z ===
-[PASS] Jones-Gidney 4-T CCZ: exact C^2Z on all 2^3=8 basis states x 2 outcomes, T-count=4, max_err=1.63e-17
-[PASS] Gidney-Jones 6-T CCCZ: exact C^3Z on all 2^4=16 basis states x 2 outcomes, T-count=6, max_err=9.95e-17
-[PASS] |C^2Z> (N=3): exact Prop. 4.2 Pauli spectrum verified (4^3=64 Paulis), nu=3, mu_2=1
-[PASS] |C^3Z> (N=4): exact Prop. 4.2 Pauli spectrum verified (4^4=256 Paulis), nu=4, mu_2=2
-[PASS] |C^4Z> (N=5): exact Prop. 4.2 Pauli spectrum verified (4^5=1024 Paulis), nu=5, mu_2=3
-[PASS] |C^5Z> (N=6): exact Prop. 4.2 Pauli spectrum verified (4^6=4096 Paulis), nu=6, mu_2=4
-
-=== Upper/Lower Bound & Benchmark Calibration Table ===
-N | Lower (nu) | Jones/Gidney (a=N-2) | Gidney-Jones (a=N-3) | Khattar-Gidney Toffolis (a=1) | QArena best (a=1 / a=2 / a=N-3)
-3 |          3 |                    4 |                    4 |                             1 |   4 /   - /   4
-4 |          4 |                    8 |                    6 |                             3 |   6 /   - /   6
-5 |          5 |                   12 |                   10 |                             5 |  14 /  10 /  10
-6 |          6 |                   16 |                   14 |                             7 |  22 /  18 /  14
-7 |          7 |                   20 |                   18 |                             9 |   - /   - /  18
-
-Elapsed: 0.0129s
-ALL CHECKS PASSED
+3 X expectation 1/2 lower 4 clean-chain upper 4
+4 X expectation 3/4 lower 6 clean-chain upper 6
+5 X expectation 7/8 lower 7 clean-chain upper 10
+6 X expectation 15/16 lower 8 clean-chain upper 14
+7 X expectation 31/32 lower 9 clean-chain upper 18
+8 X expectation 63/64 lower 10 clean-chain upper 22
+9 X expectation 127/128 lower 11 clean-chain upper 26
+10 X expectation 255/256 lower 12 clean-chain upper 30
+11 X expectation 511/512 lower 14 clean-chain upper 34
+12 X expectation 1023/1024 lower 15 clean-chain upper 38
+13 X expectation 2047/2048 lower 16 clean-chain upper 42
+14 X expectation 4095/4096 lower 18 clean-chain upper 46
+15 X expectation 8191/8192 lower 19 clean-chain upper 50
+16 X expectation 16383/16384 lower 20 clean-chain upper 54
+17 X expectation 32767/32768 lower 22 clean-chain upper 58
+18 X expectation 65535/65536 lower 23 clean-chain upper 62
+19 X expectation 131071/131072 lower 24 clean-chain upper 66
+20 X expectation 262143/262144 lower 26 clean-chain upper 70

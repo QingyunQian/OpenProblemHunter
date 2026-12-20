@@ -1,0 +1,4 @@
+0.303 False below published midpoint floor
+nan False nonfinite data
+inf False nonfinite data
+0.31 True PASS: rate 0.3100000000 lies within numerical bracket [0.3049031682, 0.3219280949].

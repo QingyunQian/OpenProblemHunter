@@ -1,31 +1,3 @@
-#!/usr/bin/env python3
-"""Deterministic calibration and candidate-checking suite for:
-Two-way secret-key capacity of the qubit amplitude-damping channel (QIQCOP op_c4726b570e765f51).
-
-Pure Python 3 standard library. Verifies:
-  1. Exact Kraus completeness, Stinespring isometry, complementary channel A_p^c = A_{1-p},
-     degradability (p <= 1/2) vs. antidegradability (p >= 1/2), and Choi partial-transpose
-     negativity for all p in (0, 1).
-  2. Secret-key-valid converse bounds across p in (0, 1):
-       - PLOB pure-loss embedding bound U_PLOB(p) = min(1, -log_2(p)) (PLOB17 Supp. Eq. S211);
-       - Max-relative entropy of entanglement E_max(A_p) = log_2(2 - p) (KSW20 Prop. 10 &
-         Eqs. 205-207 at N = 0);
-       - Optimized balanced squashing bound U_sq(p) = max_u [h_2((1-p/2)u) - h_2(pu/2)]
-         = Q(A_{p/2}) (PLOB17 v25 Supp. Eqs. S228-S232; Pir26a), explicitly verifying
-         u = 4/9 -> log_2(4/3) = 0.4150374993 vs. u = 1/2 -> 0.4108695597 at p = 1/2;
-       - Pirandola sector-REE converse B_sec(p) = log_2[1 + (1-p) p^{p/(1-p)}]
-         = max_x [h_2((1-p)x) - x h_2(p)] (arXiv:2611.29650v2 Eq. 2 & Theorem 6, applying
-         to all four two-way capacities Q_2 = D_2 <= P_2 = K_2).
-  3. Constructive lower bounds on K_2(A_p) >= Q_2(A_p):
-       - Reverse coherent information L_RCI(p) = max_u [h_2(u) - h_2(pu)] = Q(A_{p/(1+p)});
-       - Triple-rail R_3(p) = ((1-p)/3) log_2(3) and HW2(n=6) channel reshaping (AJSS26);
-       - Zero-gap weight-2 partition bound W_{2d}(p) and exact recursive sector-splitting
-         LOCC DP (Zhang & Cui, Physics Commons PC-90327 accepted partial solution #3269,
-         independently certified up to n = 14 here, beating all baseline protocols at p = 1/2).
-  4. Endpoint closures K_2(A_0) = 1, K_2(A_1) = 0, strict gap B_sec(p) > L_best(p) on (0, 1),
-     and --check-json candidate checking with positive and negative controls.
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -264,12 +236,18 @@ def recursive_sector_rate(p: float, n_max: int, V: Dict[Tuple[int, int, int], fl
 # 4. Candidate checker (--check-json)
 # ---------------------------------------------------------------------------
 
+def fixed_rate(p):
+    from pathlib import Path
+    roots=json.loads(Path(__file__).with_name('roots.json').read_text())
+    return max(sum(math.comb(m,k)*(1-p)**k*p**(m-k)*v for k,v in enumerate(row))/n for n,m,row in roots)
 def check_candidate(data: dict, V_small: Dict[Tuple[int, int, int], float], n_small: int) -> Tuple[bool, str]:
     if "p" not in data or "rate" not in data:
         return False, "Missing required keys 'p' and 'rate'."
     p = float(data["p"])
     rate = float(data["rate"])
-    if p < -1e-12 or p > 1.0 + 1e-12:
+    if not math.isfinite(rate) or not math.isfinite(p):
+        return False, "nonfinite data"
+    if p < 0 or p > 1:
         return False, f"Invalid damping probability p={p} (must be in [0, 1])."
     p = max(0.0, min(1.0, p))
     if p <= 1e-12:
@@ -283,12 +261,14 @@ def check_candidate(data: dict, V_small: Dict[Tuple[int, int, int], float], n_sm
     upper = B_sec_analytic(p)
     _, r_rci = L_RCI(p)
     r_rec, nm = recursive_sector_rate(p, n_small, V_small)
-    lower = max(r_rci, R_triple_rail(p), Y_HW2_6(p), r_rec)
+    lower = max(r_rci, R_triple_rail(p), Y_HW2_6(p), r_rec,fixed_rate(p))
+    if p==.5 and rate<.3049031682:
+        return False,"below published midpoint floor"
     if rate < lower - 1e-9:
-        return False, f"REJECT: rate {rate:.10f} lies below certified LOCC lower bound {lower:.10f} (DP root {nm})."
+        return False, f"REJECT: rate {rate:.10f} lies below selected LOCC floor {lower:.10f} (including fixed plans)."
     if rate > upper + 1e-9:
         return False, f"REJECT: rate {rate:.10f} exceeds Pirandola sector-REE converse B_sec({p:.4f}) = {upper:.10f}."
-    return True, f"PASS: rate {rate:.10f} lies within certified bracket [{lower:.10f}, {upper:.10f}]."
+    return True, f"PASS: rate {rate:.10f} lies within numerical bracket [{lower:.10f}, {upper:.10f}]."
 
 
 def main() -> int:
@@ -306,6 +286,9 @@ def main() -> int:
         print(msg)
         return 0 if ok else 1
 
+    mid=fixed_rate(.5)
+    print("Fixed Zhang-Cui plans, p=1/2",mid)
+    assert .3049031682<mid<.3049031684
     t0 = time.perf_counter()
     print("=== Calibration Suite: Two-Way Secret-Key Capacity of the Qubit Amplitude-Damping Channel ===")
 

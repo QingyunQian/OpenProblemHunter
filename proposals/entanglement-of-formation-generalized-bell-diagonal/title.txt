@@ -1,1 +1,1 @@
-[New problem] What is the entanglement of formation of generalized Bell-diagonal states for d >= 3?
+[New problem] Exact single-copy entanglement of formation on the Weyl–Bell simplex

@@ -20,9 +20,7 @@ Pure Python 3 standard library. Verifies:
      coherent-information baseline gap (-b log_2 eta = b log_2 kappa).
   4. Exact MLG25 (Nature Photonics 19, 329-334, 2025; arXiv:2303.12867v4) Theorems S20 & S22
      non-Gaussian Fock-projection recurrence-and-hashing lower bounds for both L_{eta,b} and
-     A_{1/eta,b}, proving strictly positive secret-key rates across the region where the optimal
-     fully Gaussian single-mode measurement bound (Ortolano-Pirandola-Banchi 2025,
-     arXiv:2512.15502v1) vanishes identically.
+     A_{1/eta,b}. RCI and CI are baselines. The noisy-homodyne calculation is separate.
   5. Entanglement-breaking negative controls and --check-json candidate verification.
 """
 
@@ -70,12 +68,12 @@ def plob_amp(kappa: float, b: float) -> float:
 
 
 def rci_att(eta: float, b: float) -> float:
-    """Unconstrained reverse coherent information (= optimal fully Gaussian lower bound) for L_{eta,b}."""
+    """Unconstrained reverse coherent information for L_{eta,b}."""
     return max(0.0, -math.log2(1.0 - eta) - g2(b))
 
 
 def ci_amp(kappa: float, b: float) -> float:
-    """Unconstrained forward coherent information (= optimal fully Gaussian lower bound) for A_{kappa,b}."""
+    """Unconstrained forward coherent information for A_{kappa,b}."""
     return max(0.0, math.log2(kappa / (kappa - 1.0)) - g2(b))
 
 
@@ -407,6 +405,16 @@ def main() -> int:
     t0 = time.perf_counter()
     print("=== Secret-Key Capacity of Thermal Attenuators & Amplifiers Calibration Suite ===")
 
+    # Trusted-noise homodyne Gaussian lower bound, arXiv:1609.02169.
+    # eta=3/4, omega=3, detection variance=1. Grid provides a lower estimate.
+    def noisy(x):
+        y=(1-x)*.25
+        nu=math.sqrt(3*(x+3*y)/(3*x+y))
+        return .5*math.log2((3*x+y)/(.25*(.75*x+1-x)))+g2(max(0.,(nu-1)*.5))-g2(1)
+    best,x=max((noisy(i/100000),i/100000) for i in range(1,100000))
+    print("Gaussian achievable benchmark",best,"eta_d",x,"RCI",rci_att(.75,1))
+    print("eta_d=.8",noisy(.8))
+    assert .0485<noisy(.8)<.0486 and .0514<best<.0515
     # 1. Exact Gaussian TMSV covariance invariants and EB thresholds across finite photon budgets
     print("\n[1] TMSV covariance invariants & exact finite-energy EB threshold (tilde_nu_- = 1/2):")
     max_eb_err = 0.0
@@ -487,8 +495,8 @@ def main() -> int:
               f"K_att(N=1)={k_att_N1:.6f}, K_att(N=1e4)={k_att_N1e4:.6f}; "
               f"K_amp(N=1)={k_amp_N1:.6f}, K_amp(N=1e4)={k_amp_N1e4:.6f}")
 
-    # 4. Noisy non-EB benchmarks: Gaussian RCI vs MLG25 non-Gaussian lower bounds vs PLOB upper bound
-    print("\n[4] Noisy non-EB benchmarks (0 < b < eta/(1-eta)): Gaussian RCI vs MLG25 vs PLOB:")
+    # 4. Noisy non-EB benchmarks: RCI baseline vs MLG25 non-Gaussian lower bounds vs PLOB upper bound
+    print("\n[4] Noisy non-EB benchmarks (0 < b < eta/(1-eta)): RCI baseline vs MLG25 vs PLOB:")
     b_rci_half = b_rci_threshold(0.5)
     eta_rci_b10 = 1.0 - 2.0 ** (-g2(10.0))  # exact transmissivity where RCI vanishes at b = 10
     benchmarks = [
@@ -501,8 +509,8 @@ def main() -> int:
         (0.90, 2.00),       # high transmissivity, positive RCI (b_EB = 9.0)
         (eta_rci_b10, 10.0),# exact RCI vanishing point at b=10 (reciprocal of kappa_CI(10) ~ 1.036322)
     ]
-    print(f"  At eta=0.50: Gaussian RCI vanishes at b_RCI = {b_rci_half:.6f} vs b_EB = 1.000000")
-    print(f"  At b=10.00:  Gaussian RCI vanishes at eta_RCI = {eta_rci_b10:.6f} (kappa_CI = {1.0/eta_rci_b10:.6f})")
+    print(f"  At eta=0.50: RCI baseline vanishes at b_RCI = {b_rci_half:.6f} vs b_EB = 1.000000")
+    print(f"  At b=10.00:  RCI baseline vanishes at eta_RCI = {eta_rci_b10:.6f} (kappa_CI = {1.0/eta_rci_b10:.6f})")
     for eta, b in benchmarks:
         kappa = 1.0 / eta
         ub = plob_att(eta, b)

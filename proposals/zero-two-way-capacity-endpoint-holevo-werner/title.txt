@@ -1,1 +1,1 @@
-[New problem] Does every endpoint Holevo–Werner channel have zero two-way quantum capacity?
+[New problem] Zero two-way capacity at the Holevo–Werner endpoint for every finite dimension

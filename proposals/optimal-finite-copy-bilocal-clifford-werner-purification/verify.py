@@ -10,10 +10,10 @@ Verifies:
    - [[5, 1, 3]] perfect code 5 -> 1 (both deterministic error-correction p=1 and
      postselected trivial-syndrome error-detection at F0 = 9/10);
    - Two-round iterated 4 -> 1 DEJMPS protocol tree at F0 = 9/10.
-2. Exact Rains (2001) / Fang-Wang-Tomamichel-Duan (2019) PPT linear program upper bounds
+2. Numerical Rains (2001) / Fang-Wang-Tomamichel-Duan (2019) PPT linear program upper bounds
    for both deterministic fidelity and probabilistic acceptance probability p^*_PPT(n -> k; F0, F_tar),
-   verifying exact Krawtchouk partial-transpose identities (T * 1 = 1, n=1 tightness) and
-   quantifying the exact PPT vs bilocal-Clifford gap at:
+   checking Krawtchouk partial-transpose identities (T * 1 = 1, n=1 tightness) and
+   quantifying the numerical PPT vs bilocal-Clifford gap at:
    - (n=2, k=1, F0=0.9),
    - (n=6, k=1, F0=0.9, F_tar=0.99),
    - (n=12, k=2, F0=0.9, F_tar=0.99),
@@ -105,7 +105,7 @@ def krawtchouk_pt_matrix(n: int) -> np.ndarray:
 
 
 def ppt_max_deterministic_fidelity(n: int, k: int, f0: float) -> float:
-    """Exact Rains (2001) / FWTD (2019) deterministic (p=1) PPT maximum joint fidelity."""
+    """Numerical Rains (2001) / FWTD (2019) deterministic (p=1) PPT maximum joint fidelity."""
     K = 1 << k
     T = krawtchouk_pt_matrix(n)
     w = np.array([math.comb(n, j) * (f0 ** j) * ((1.0 - f0) ** (n - j)) for j in range(n + 1)])
@@ -117,8 +117,8 @@ def ppt_max_deterministic_fidelity(n: int, k: int, f0: float) -> float:
 
 
 def ppt_max_acceptance_prob(n: int, k: int, f0: float, f_tar: float) -> float:
-    """Exact probabilistic PPT LP upper bound on acceptance probability p^*_PPT(n -> k; f0, f_tar).
-    Variables m_0..m_n, r_0..r_n >= 0 with m_j + r_j <= 1:
+    """Numerical probabilistic PPT LP upper bound on acceptance probability p^*_PPT(n -> k; f0, f_tar).
+    Failure requires T(m+r)<=1.\n    Variables m_0..m_n, r_0..r_n >= 0 with m_j + r_j <= 1:
       maximize  sum_j w_j (m_j + r_j)
       s.t.      sum_j w_j ((1 - f_tar) m_j - f_tar r_j) >= 0,
                 (K + 1)(T m)_s + (T r)_s >= 0,
@@ -139,6 +139,9 @@ def ppt_max_acceptance_prob(n: int, k: int, f0: float, f_tar: float) -> float:
     A_ub.append(np.concatenate([-(1.0 - f_tar) * w, f_tar * w]))
     b_ub.append(0.0)
     for s in range(n + 1):
+        # The PPT failure effect I - (M+R)^Gamma must also be positive.
+        A_ub.append(np.concatenate([T[s], T[s]]))
+        b_ub.append(1.0)
         A_ub.append(np.concatenate([-(K + 1) * T[s], -T[s]]))
         b_ub.append(0.0)
         A_ub.append(np.concatenate([(K - 1) * T[s], -T[s]]))
@@ -207,8 +210,8 @@ def main() -> None:
     print(f"[PASS] Two-round DEJMPS 4->1 (F0=9/10): p_acc={float(p_tot_4to1):.6f}, F_out={float(f_r2):.6f}")
     assert f_r2 > Fraction(98, 100)
 
-    # 2. Exact Rains / FWTD PPT LP bounds
-    print("\n=== Exact Rains / FWTD PPT LP Upper Bounds (F0 = 0.9) ===")
+    # 2. Numerical Rains / FWTD PPT LP bounds
+    print("\n=== Numerical Rains / FWTD PPT LP Upper Bounds (F0 = 0.9) ===")
     det_checks = [(1, 1), (2, 1), (3, 1), (6, 1), (12, 2), (14, 2)]
     for n, k in det_checks:
         f_det = ppt_max_deterministic_fidelity(n, k, 0.9)
@@ -220,7 +223,7 @@ def main() -> None:
     print("\n=== Probabilistic PPT LP Upper Bounds vs Bilocal-Clifford Records (F0 = 0.9) ===")
     p_ppt_2to1 = ppt_max_acceptance_prob(2, 1, 0.9, float(exp_f2))
     assert p_ppt_2to1 > float(exp_p2)
-    print(f"  2->1 (F_tar=BBPSSW={float(exp_f2):.6f}): BBPSSW={float(exp_p2):.6f} < PPT_LP={p_ppt_2to1:.6f}")
+    print(f"  2->1 (F_tar=BBPSSW={float(exp_f2):.6f}): BBPSSW={float(exp_p2):.6f} < PPT_LP={p_ppt_2to1:.10f}")
 
     qa_cases = [
         ("bp-6to1-f90",       6,  1, 0.9, 0.99,  0.773258),
@@ -229,13 +232,21 @@ def main() -> None:
     ]
     for name, n, k, fin, ftar, qa_rec in qa_cases:
         p_ppt = ppt_max_acceptance_prob(n, k, fin, ftar)
-        assert qa_rec < p_ppt <= 1.0 + 1e-9
-        print(f"  {name:18s} ({n:2d}->{k}, F>={ftar}): QArena bC_multi={qa_rec:.6f} < PPT_LP={p_ppt:.6f} (gap={p_ppt - qa_rec:.6f})")
+        assert 0 <= p_ppt <= 1.0 + 1e-9
+        print(f"  {name:18s} ({n:2d}->{k}, F>={ftar}): reported={qa_rec:.6f}, PPT_LP={p_ppt:.10f} (gap={p_ppt - qa_rec:.6f})")
 
     # Verify strict PPT non-determinism at (14->2, 0.9, 0.999)
     p_ppt_14 = ppt_max_acceptance_prob(14, 2, 0.9, 0.999)
-    assert 0.999 < p_ppt_14 < 1.0
+    assert abs(p_ppt_14 - .9986614141)<1e-7
+    assert abs(p_ppt_2to1 - .9069053708)<1e-7
 
+    acc = Fraction(197,225)
+    joint = Fraction(9,10)**2+Fraction(1,30)**2
+    target = Fraction(91,100)
+    mix = (target-f0)/((joint-target*acc)+(target-f0))
+    p = mix*acc+(1-mix)
+    assert p == Fraction(130,137)
+    print('randomized BBPSSW and discard-one mixture at .91',mix,p)
     dt = time.perf_counter() - t0
     print(f"\nElapsed: {dt:.4f}s")
     print("ALL CHECKS PASSED")

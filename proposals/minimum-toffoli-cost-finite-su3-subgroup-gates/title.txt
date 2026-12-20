@@ -1,1 +1,1 @@
-[New problem] Minimum Toffoli cost of crystal-like finite SU(3) subgroup lattice-QCD gates
+[New problem] Joint multiplication and inversion Toffoli minima for two finite SU(3) subgroups

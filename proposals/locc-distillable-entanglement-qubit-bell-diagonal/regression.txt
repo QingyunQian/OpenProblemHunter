@@ -1,0 +1,4 @@
+0.06 False outside reported Werner comparison range
+0.1887 False outside reported Werner comparison range
+nan False invalid finite-domain data
+0.1 True PASS: rate 0.1000000000 is consistent with [0.0512664355 (rec(k=2)+AEM2), 0.1887211440 (BP26 upper)] (Rains=0.1887218755).

@@ -1,1 +1,1 @@
-[New problem] What is the optimal acceptance probability for finite-copy entanglement purification of Werner states under bilocal Clifford and LOCC protocols?
+[New problem] Optimal randomized bilocal Clifford acceptance for six Werner pairs to one at fidelity 0.99

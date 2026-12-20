@@ -1,26 +1,3 @@
-#!/usr/bin/env python3
-"""Deterministic calibration and candidate-checking suite for:
-Quantum LDPC stabilizer codes at the Pauli hashing bound
-(QIQCOP op_4830398d0c2feb5f).
-
-Pure Python 3 standard library implementation (no third-party dependencies).
-Verifies:
-  1. Pauli hashing rate R_hash(p) = max{0, 1 - H(p)} vs CSS separate-decoding rate
-     and finite-length benchmarks (depolarizing threshold, Kasai 2026 v2 point).
-  2. Exact fixed-weight dephasing obstruction R <= 1 - h_2(q)/h_w < 1 - h_2(q)
-     across (q, w) parameters, matching Guo (2026) QOP #41 item E.
-  3. Exact brute-force entropy chain-rule and degeneracy accounting on the
-     [[7, 1, 3]] Steane code under pure dephasing (128 errors) and depolarizing
-     noise (16,384 Pauli errors).
-  4. Exact 5-qubit repetition inner-code coherent information rate R_rep5(p)
-     on depolarizing noise (DiVincenzo-Shor-Smolin 1998), cross-checked against
-     brute-force enumeration of all 1,024 5-qubit Pauli errors, locating the
-     exact positive-hashing-rate crossover p* = 0.1891460254... where concatenated
-     qLDPC stabilizer codes already surpass R_hash(p) > 0.
-  5. Concatenation rate/locality parameter algebra (Hamada 2002 + Leverrier-Zemor
-     2022) and `--check-json` symplectic stabilizer / LDPC verifier with controls.
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -411,7 +388,7 @@ def run_calibration() -> int:
         f"H(E|S,L)={dep_res['H_E_given_SL']:.6f} (> 0), F_ML = {dep_res['F_ml']:.6f}"
     )
 
-    # 4. Exact 5-qubit repetition code beating R_hash(p) > 0 on depolarizing noise
+    # 4. Five-qubit coherent information beating R_hash(p) > 0 on depolarizing noise
     p_cross = find_root_bisect(
         lambda p: rep_m_coherent_rate_closed_form(5, p) - (1.0 - H_dist(depol_vec(p))),
         0.18,
@@ -428,20 +405,14 @@ def run_calibration() -> int:
     rh_mid = R_hash(depol_vec(p_mid))
     assert abs(r5_cf - r5_bf) < 1e-13
     assert r5_cf > rh_mid > 0.0
-    print("\n[PASS] 4. Exact 5-qubit repetition code beating positive R_hash(p) on depolarizing noise:")
+    print("\n[PASS] 4. Five-qubit coherent information beating positive R_hash(p) on depolarizing noise:")
     print(f"          Exact crossover p* (R_rep5 = R_hash > 0): p* = {p_cross:.10f}, R_hash(p*) = {r_cross:.10f}")
     print(f"          Zero-rate rep5 threshold (DSS 1998)     : p_rep5 = {p_rep5_zero:.10f} (f = {1-p_rep5_zero:.6f})")
     print(f"          At p = {p_mid}: R_hash = {rh_mid:.8f} < R_rep5 = {r5_cf:.8f} (bruteforce diff = {abs(r5_cf - r5_bf):.2e})")
-    print(f"          Positive-hashing-rate beating window: ({p_cross:.6f}, {p_hash_dep:.6f}) -> concatenated qLDPC > R_hash")
+    print(f"          Positive-hashing-rate beating window: ({p_cross:.6f}, {p_hash_dep:.6f}) (coherent information only)")
 
-    # 5. Concatenation parameter accounting + validator controls
-    # Example at p = 0.1892 with positive headroom Delta = r5_cf - rh_mid > 0:
-    delta_headroom = r5_cf - rh_mid
-    r_inner = r5_cf - 0.4 * delta_headroom
-    r_outer = (rh_mid + 0.2 * delta_headroom) / r_inner
-    assert 0.0 < r_outer < 1.0
-    assert r_inner * r_outer > rh_mid
-
+    # A rate per physical channel use does not specify a bounded-weight outer decoder.
+    print("inner code rate 1/5, no qLDPC achievability inference")
     # Validator controls: [[5, 1, 3]] perfect code (non-CSS!) vs anticommuting negative control
     five_hx = [
         [1, 0, 0, 1, 0],
@@ -465,8 +436,7 @@ def run_calibration() -> int:
     assert not ok_bad and "Anticommuting" in info_bad["reason"]
 
     elapsed = time.perf_counter() - t0
-    print("\n[PASS] 5. Concatenation algebra & symplectic stabilizer validator controls:")
-    print(f"          Headroom concat at p=0.1892: R_inner={r_inner:.8f}, R_outer={r_outer:.6f} -> R_tot={r_inner*r_outer:.8f} > R_hash={rh_mid:.8f}")
+    print("\n[PASS] 5. symplectic stabilizer validator controls:")
     print(f"          Non-CSS [[5, 1, 3]] check  : ok={ok5}, k={info5['k']}, w={info5['max_check_weight_w']}, v={info5['max_qubit_degree_v']}, (r_x,r_z)=({info5['r_x']},{info5['r_z']})")
     print(f"          Anticommuting neg. control : ok={ok_bad} ({info_bad['reason']})")
     print(f"\nALL CHECKS PASSED in {elapsed:.4f} s.")

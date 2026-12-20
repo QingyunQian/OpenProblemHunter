@@ -1,1 +1,1 @@
-[New problem] Average-case #P-hardness of random complex-temperature Ising partition functions
+[New problem] High-success average-case hardness of random complex Ising partition functions

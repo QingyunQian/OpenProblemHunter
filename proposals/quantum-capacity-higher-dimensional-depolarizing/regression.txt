@@ -1,0 +1,4 @@
+[(3, 0.2, 0.4), (3, 0.21, 0.42)] {'valid': False, 'errors': ['point 1: inconsistent or nonmonotone table']}
+[(5, 0.03, 2.0025434236742004)] {'valid': False, 'errors': ['point 0: low-noise hashing equality']}
+[(3, 0.2, nan)] {'valid': False, 'errors': ['point 0: invalid (d=3, p=0.2)']}
+[(5, 0.03, 2.0015434236742005)] {'valid': True, 'errors': []}

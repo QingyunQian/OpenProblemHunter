@@ -1,1 +1,1 @@
-[New problem] What is the unassisted quantum capacity of higher-dimensional depolarizing channels?
+[New problem] Unassisted quantum capacity of depolarizing channels in every dimension d ≥ 3

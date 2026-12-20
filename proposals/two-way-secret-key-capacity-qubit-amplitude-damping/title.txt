@@ -1,1 +1,1 @@
-[New problem] What is the exact two-way secret-key capacity of the qubit amplitude-damping channel?
+[New problem] Evaluate the optimized LOCC distillable key of amplitude-damping probe states

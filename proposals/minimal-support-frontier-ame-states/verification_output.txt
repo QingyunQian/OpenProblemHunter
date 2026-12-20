@@ -1,21 +1,6 @@
-=== Calibration Suite: Minimal-Support Frontier N(d) for AME(N, d) States ===
-[d=2] N(2) = 3: AME(3,2) verified (supp=2, rho_S max_err=0.0e+00); exhaustive check confirms 0 (4,4,3)_2 MDS codes.
-[d=3] N(3) = 4: AME(4,3) from (4,9,3)_3 RS code verified (6/6 minors, supp=9, rho_S max_err=0.0e+00); N(3) <= 2*3-2 = 4.
-[d=4] N(4) = 6 (= d+2 exceptional): AME(6,4) from (6,64,4)_4 F_4-hyperoval code verified
-      (20/20 3x3 minors, supp=64, min_dH=4, direct 20-marginal rho_S max_err=0.0e+00); N(4) <= 2*4-2 = 6.
-[d=5] N(5) = 6: AME(6,5) from (6,125,4)_5 RS code verified (20/20 minors, supp=125, min_dH=4);
-      Kokkala-Krotov-Ostergard (2015) + Bernal (2017) rule out (7,125,5)_5 => N(5) = 6.
-[d=6] N(6) = 3: AME(3,6) verified (supp=6, rho_S max_err=0.0e+00); Euler-Tarry (1901) rules out
-      2 MOLS(6) <=> minimal-support AME(4,6) (contrast: general non-minimal AME(4,6) and AME(7,6) exist!).
-[d=7] N(7) = 8: AME(8,7) from (8,2401,5)_7 RS code verified (70/70 4x4 minors, supp=2401, all 70 projections bijective);
-      Kokkala-Krotov-Ostergard (2015) + Bernal (2019) rule out (9,2401,6)_7 => N(7) = 8.
-[d=8] N(8) = 9: AME(9,8) from (9,4096,6)_8 RS code over F_8 verified (126/126 4x4 minors nonzero);
-      Kokkala-Ostergard (2016, arXiv:1504.06982 Table 4) proved 0 equivalence classes of (10,8^5,6)_8 => N(8) = 9.
-[d=9] OPEN (first unresolved prime power): AME(10,9) from (10,9^5,6)_9 RS code over F_9 verified (252/252 5x5 minors nonzero)
-      => 10 <= N(9) <= 16 (shortening bound 2d-2 = 16; Bernal conditional theorem gives N(9)=10 iff M(5,9)=10).
-[d=10] OPEN (first unresolved composite dimension): explicit 10x10 Graeco-Latin square yields
-       minimal-support AME(4,10) (supp=100, min_dH=3, all 6 bipartite projections bijective) => N(10) >= 4.
-       (Note: N(10) >= 5 <=> existence of 3 MOLS of order 10, a classic open combinatorial problem; Bernal 2019 gives N(10) <= 15.)
-[Conditional check] For all tested prime powers d in [8, 9, 11, 13, 16, 17, 19, 23, 25, 27, 32]: 3 < k_0 = floor((d+2)/2) < d - 1 holds.
-[Negative control] Perturbed (4,9,3)_3 support set: valid = False (projection onto (0, 3) has size 8 < 9) -> REJECTED as expected.
-ALL CHECKS PASSED in 0.2140 s.
+slice dimension 1 singular minors 0 []
+slice dimension 2 singular minors 0 []
+slice dimension 3 singular minors 8 [((0, 1, 3), (0, 1, 3))]
+slice dimension 4 singular minors 2 [((0, 1, 2, 4), (0, 2, 3, 4))]
+slice dimension 5 singular minors 0 []
+OA controls passed, N(2)=N(6)=3 from one MOLS plus GHZ

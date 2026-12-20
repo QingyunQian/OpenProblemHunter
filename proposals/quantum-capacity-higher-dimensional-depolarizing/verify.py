@@ -1,40 +1,3 @@
-#!/usr/bin/env python3
-"""Deterministic calibration & verification suite for the unassisted quantum capacity
-of higher-dimensional (d >= 3) depolarizing channels.
-
-Channel convention:
-  N_{d, lambda}(rho) = lambda * rho + (1 - lambda) * Tr(rho) * I_d / d,   0 <= lambda <= 1.
-Parameter dictionary:
-  - p := 1 - lambda                (replacement probability; EMC23, KFG22, Gan26, BBL26 q_dep, Pirinen q)
-  - q_Weyl := p * (1 - 1 / d^2)    (total nonidentity Weyl error probability; Mao-Fang 2026, Correia 2026)
-
-Verifies:
-1. Explicit discrete Weyl-Heisenberg Kraus operator realization of N_{d, 1-p} for d in {3, 4, 5}:
-   exact CPTP trace preservation, exact channel output, and direct Hermitian Jacobi
-   diagonalization of the d^2 x d^2 complementary-channel Gram matrix G_{ab} = Tr(K_a sigma_r K_b^dagger)
-   for both maximally mixed input I_d/d and rank-r uniform subspace input sigma_r = P_r/r,
-   confirming the closed-form single-letter coherent information formula to < 1e-13.
-2. Exact verification of Ganesan (Oct 2026, doi:10.5281/zenodo.23492159):
-   - Hashing zero p_h(3) = 0.2870866652... vs rank-2 subspace zero p_2(3) = 0.2910672360...
-   - Exact coherent information at p = 0.2910672: I_c(sigma_2) = 9.2409e-8 > 0 vs I_c(I_3/3) = -0.0160351 < 0.
-   - Verification that p_2(d) > p_h(d) strictly for EVERY 3 <= d <= 64 (and equals p_h(2) at d = 2,
-     highlighting a genuinely higher-dimensional d >= 3 phenomenon).
-3. Exact verification of upper bounds and asymptotic dimension limit (EMC23 & KFG22):
-   - Antidegradability / no-cloning bound Q_nc(d, p) = max{0, 1 - 2(d+1)p/d} log2(d) (zero at p_ad = d/(2(d+1))).
-   - Kianvash-Fanizza-Giovannetti (2022, arXiv:2008.02461 Sec. 5.4) one-parameter degradable
-     flagged-extension bound Q_fmin(d, p), verifying Q_hash <= Q_fmin and improvement over Q_nc.
-   - Exact EMC23 Theorem 1 / Corollary 1 limit: normalized gap (Q_nc - Q_hash)/log2(d) -> 0 as d -> inf,
-     while the ABSOLUTE gap in qubits converges to h_2(p) > 0 (does NOT vanish!).
-4. Calibration of December 2026 breakthroughs under a unified replacement-probability axis p = 1 - lambda:
-   - Mao-Fang (arXiv:2612.20522v2) & Correia (doi:10.5281/zenodo.25260795) exact low-noise additivity
-     intervals (d=3: p <= 0.057964657; d=4: p <= 0.055194343).
-   - Bhalerao-Bhatia-Leditzky (arXiv:2612.25015v1 Sec. 6.5): 14-qutrit permutation-invariant lower
-     bound positive up to p ~ 0.2914077.
-   - Pirinen (doi:10.5281/zenodo.25125540): unconditional O(1/d) lower bound p_th(d) > 1/2 - 3/d
-     and certified qutrit positivity at p = 0.31500 < p_ad(3) = 0.37500.
-5. Positive/negative controls and --check-json candidate checker.
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -287,14 +250,17 @@ def check_candidate_json(path: str) -> Dict[str, Any]:
     """Check a candidate capacity table or threshold claim against proved lower/upper bounds."""
     with open(path, "r", encoding="utf-8") as f:
         data = json.load(f)
-    tol = float(data.get("tol", 1e-10))
+    tol=1e-9
+    seen={}
+    if not data.get('points') and not data.get('thresholds'):
+        return dict(valid=False,errors=['empty'])
     errors = []
     # Optional points check: list of {d, p, Q}
     for idx, pt in enumerate(data.get("points", [])):
         d = int(pt["d"])
         p = float(pt["p"])
         q_val = float(pt["Q"])
-        if d < 3 or p < 0.0 or p > 1.0:
+        if type(pt["d"]) is not int or d < 3 or not math.isfinite(q_val) or not 0 <= p <= 1:
             errors.append(f"point {idx}: invalid (d={d}, p={p})")
             continue
         p_ad = d / (2.0 * (d + 1))
@@ -306,26 +272,29 @@ def check_candidate_json(path: str) -> Dict[str, Any]:
             errors.append(f"point {idx} (d={d}, p={p}): Q={q_val:.8f} < proved lower bound {lb:.8f}")
         if q_val > ub + tol:
             errors.append(f"point {idx} (d={d}, p={p}): Q={q_val:.8f} > proved upper bound {ub:.8f}")
-        # Check exact Correia (2026) low-noise equality intervals for d = 3, 4
-        if d == 3 and p <= 0.051524139572 * 9.0 / 8.0:
-            h_exact = hashing_rate(3, p)
-            if abs(q_val - h_exact) > tol:
-                errors.append(f"point {idx} (d=3, p={p}): violates exact low-noise additivity Q == h_3 = {h_exact:.8f}")
-        if d == 4 and p <= 0.051744696258 * 16.0 / 15.0:
-            h_exact = hashing_rate(4, p)
-            if abs(q_val - h_exact) > tol:
-                errors.append(f"point {idx} (d=4, p={p}): violates exact low-noise additivity Q == h_4 = {h_exact:.8f}")
+        # Conservative inner checks. Full theorem boundaries still require human review.
+        q=p*(1-1/d**2)
+        edge={3:.05152,4:.05174,5:.04768132,8:.04123829,10:.03750534,100:.00771899}.get(d,0.)
+        if q<=edge and abs(q_val-hashing_rate(d,p))>tol:
+            errors.append(f"point {idx}: low-noise hashing equality")
+        for x,y in seen.setdefault(d,[]):
+            if (p>=x and q_val>y+tol) or (p<=x and q_val<y-tol):
+                errors.append(f"point {idx}: inconsistent or nonmonotone table")
+        seen[d].append((p,q_val))
 
     # Optional thresholds check: list of {d, p_c}
     for idx, th in enumerate(data.get("thresholds", [])):
         d = int(th["d"])
         pc = float(th["p_c"])
+        if type(th['d']) is not int or d<3 or not 0<=pc<=1:
+            errors.append("invalid threshold")
+            continue
         p_ad = d / (2.0 * (d + 1))
         p2 = bisect_root(lambda x: rank_r_coherent_info(d, 2, x), 0.1, p_ad)
         p_pir = max(0.0, 0.5 - 3.0 / d)
         lb_th = max(p2, p_pir)
         if d == 3:
-            lb_th = max(lb_th, 0.31500)  # Pirinen (Dec 2026) certified qutrit witness
+            lb_th = max(lb_th, 0.31500)  # Pirinen, reported qutrit comparison
         if pc < lb_th - tol or pc > p_ad + tol:
             errors.append(f"threshold {idx} (d={d}): p_c={pc:.8f} outside [{lb_th:.8f}, {p_ad:.8f}]")
 
@@ -439,11 +408,11 @@ def main() -> int:
     print("[5] Unified December 2026 threshold & exact-capacity summary (p = 1 - lambda):")
     p_corr_3 = 0.051524139572 * 9.0 / 8.0
     p_corr_4 = 0.051744696258 * 16.0 / 15.0
-    print(f"    d = 3: exact Q = hashing for p in [0, {p_corr_3:.9f}] (Correia 2026 / Mao-Fang 2026);")
-    print(f"           positivity frontier: p_h={p_h3:.7f} < p_2={p_23:.7f} < BBL26(14-qutrit)~0.2914077 < Pirinen(2026)=0.31500 < p_ad={3/8:.5f}")
+    print(f"    d = 3: approximate low-noise endpoint ~ {p_corr_3:.9f} (Correia 2026 / Mao-Fang 2026);")
+    print(f"           positivity frontier: p_h={p_h3:.7f} < p_2={p_23:.7f} < BBL26(14-qutrit)~0.2914077 < Pirinen reported witness 0.31500 < p_ad={3/8:.5f}")
     p_h4 = bisect_root(lambda x: hashing_rate(4, x), 0.1, 0.4)
     p_24 = bisect_root(lambda x: rank_r_coherent_info(4, 2, x), 0.1, 0.4)
-    print(f"    d = 4: exact Q = hashing for p in [0, {p_corr_4:.9f}] (Correia 2026 / Mao-Fang 2026);")
+    print(f"    d = 4: approximate low-noise endpoint ~ {p_corr_4:.9f} (Correia 2026 / Mao-Fang 2026);")
     print(f"           positivity frontier: p_h={p_h4:.7f} < p_2={p_24:.7f} < p_ad={4/10:.5f}")
     for d in (10, 100):
         p_ad = d / (2.0 * (d + 1))
