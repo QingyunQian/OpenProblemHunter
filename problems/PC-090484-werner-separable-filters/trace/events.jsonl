@@ -1,0 +1,2 @@
+{"utc":"2026-12-20T17:01:15Z","command":"python3 - (rooted maximum clique check)","excerpt":"3 2 4\n4 2 4\n3 3 8"}
+{"utc":"2026-12-20T17:02:14Z","command":"python3 -B verify.py","output":"largest 3 2 4\nlargest 4 2 4\nlargest 5 2 5\nlargest 3 3 8\nlargest 4 3 8\nscaled entries 3 2 4 1296\nscaled entries 5 2 5 15625\nscaled entries 3 3 6 26244"}

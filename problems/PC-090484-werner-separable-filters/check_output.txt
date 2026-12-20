@@ -1,0 +1,8 @@
+largest 3 2 4
+largest 4 2 4
+largest 5 2 5
+largest 3 3 8
+largest 4 3 8
+scaled entries 3 2 4 1296
+scaled entries 5 2 5 15625
+scaled entries 3 3 6 26244
