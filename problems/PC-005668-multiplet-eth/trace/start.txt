@@ -1,0 +1,2 @@
+Sun Dec 20 15:08:55 UTC 2026
+PC-5668. Test the Schur-Weyl average, energy-slope constraints and the second-rank SU(3) channel against a finite multiplet. Separate the exact criterion from the regular phase expansion.

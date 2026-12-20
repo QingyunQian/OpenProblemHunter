@@ -1,0 +1,9 @@
+Sun Dec 20 15:11:15 UTC 2026
+Python 3.12.3
+qutrit N=5, irrep (2,0), energy multiplicities 6 x 6
+rank-two coefficients 0.46449396 -0.04945935 -0.06244972 -0.02572188 -0.02634733 -0.00051568
+multiplicity mean 0.05000000, exact 1/20
+conditional disjoint covariance -0.33333333; overlap cancellation OK
+m 3 pure cat quadrupole 1.00000000
+m 5 pure cat quadrupole 3.33333333
+Sun Dec 20 15:11:15 UTC 2026
