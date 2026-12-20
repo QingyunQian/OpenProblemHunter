@@ -1,0 +1,25 @@
+Sun Dec 20 10:13:47 UTC 2026
+T/K line half-visibility_um A_at_low_loss/m^-2 A_at_high_loss/m^-2 V_at_10mm
+4 solid 1558.952 285076 285065 0.00000
+4 dashed 843.331 1.10571e+06 814416 0.01120
+4 K dashed empirical Gaussian saturation fit, depth, length_m, max_abs_V_error 3.46285 0.0017984 0.0201425
+10 solid 99.753 6.95929e+07 6.95942e+07 0.00000
+10 dashed 50.513 2.72069e+08 2.70314e+08 0.00000
+300 solid 11.684 5.073e+09 5.07284e+09 0.00000
+300 dashed 6.027 1.97865e+10 1.79229e+10 0.00000
+solid/dashed low loss A 0.257822
+solid/dashed low loss A 0.255791
+solid/dashed low loss A 0.256387
+4 quadratic slope 285070.958 max_residual 4.9448e-05
+4 RI22 slope 1114644.67 max_residual 4.6322e-05
+10 quadratic slope 69591114.1 max_residual 6.8488e-05
+10 RI22 slope 272123223 max_residual 6.4896e-05
+300 quadratic slope 5.0729321e+09 max_residual 4.3389e-05
+300 RI22 slope 1.98356525e+10 max_residual 4.9879e-05
+4K calibration 4 solid 55 vertices max error 4.9449e-05
+4K calibration 4 dashed 62 vertices max error 4.6323e-05
+4K calibration 10 solid 54 vertices max error 8.8416e-05
+4K calibration 10 dashed 55 vertices max error 7.2153e-05
+4K calibration 300 solid 54 vertices max error 9.4788e-05
+4K calibration 300 dashed 57 vertices max error 7.927e-05
+Sun Dec 20 10:13:47 UTC 2026

@@ -1,0 +1,2 @@
+Sun Dec 20 10:07:35 UTC 2026
+PC-2836. Matched optical and path inputs, compare Eqs. 28-29 with B1, extract Figure 12 ratios and test a finite-distance recoil completion.
