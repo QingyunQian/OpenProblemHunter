@@ -1,0 +1,99 @@
+PC-90288 SELF-CONTAINED OFFLINE VERIFICATION SUITE
+Problem: OpenRSI-Foundation/physics-commons#2741
+
+==============================================================================
+STAGE 0: EXACT SYMBOLIC VERIFICATION (SymPy + Fraction)
+==============================================================================
+[PASS] Rationalizing identity: (1 - E)/eps == (G - xi^2 - T*l) / (h*(h+S))
+[PASS] Exact ODE system (u', G') verified from Einstein equations
+[PASS] Exact limiting first integral I = 3u + (1+Y)/u, Y = 3(U-u)(u-V), G' = 6 - 3(U+V)/u
+[PASS] Exact Gamma_*(a) = 1 - 1/(9(1-2M0/a)) = 2/3 + 2(a-3M0)/(9(a-2M0)), limits 2/3^+ and 8/9^-
+[PASS] Vacuum optical potential derivative: d/dr[(1-2M/r)/r^2] == 2(3M-r)/r^4
+[PASS] Polytrope k=l=2 exact constants: c_D = 256/10395, c_Y = 256/135135 (c_D/c_Y = 13)
+[PASS] Universal photon-sphere rescaling cancels all singular powers of delta identically
+Stage 0 complete in 0.92 s.
+
+==============================================================================
+STAGE 1: THEOREM 1 (C^INFINITY BUMP phi(t)=exp(-1/t)) IN 30-DIGIT mpmath.iv
+==============================================================================
+[PASS] C^inf bump at G=2.0: D=0.0497192751081, Y=0.00757339074605, |dY/dG - D/2|/(D/2) = 7.637e-13
+[PASS] C^inf bump at G=5.0: D=1.89499175715, Y=1.0570159487, |dY/dG - D/2|/(D/2) = 3.17e-13
+[PASS] a/M0=   3.5: U in [0.6546536707, 0.6546536707], Gamma_* in [0.7407407407, 0.7407407407], G'(s_*) in [-0.85714286, -0.85714286]
+[PASS] a/M0=   3.1: U in [0.5956833972, 0.5956833972], Gamma_* in [0.6868686869, 0.6868686869], G'(s_*) in [-0.19354839, -0.19354839]
+[PASS] a/M0=  3.01: U in [0.5792652007, 0.5792652007], Gamma_* in [0.6688668867, 0.6688668867], G'(s_*) in [-0.019933555, -0.019933555]
+[PASS] a/M0= 3.001: U in [0.5775426231, 0.5775426231], Gamma_* in [0.6668886669, 0.6668886669], G'(s_*) in [-0.0019993336, -0.0019993336]
+[PASS] a/M0=3.0001: U in [0.5773695132, 0.5773695132], Gamma_* in [0.6666888867, 0.6666888867], G'(s_*) in [-0.00019999333, -0.00019999333]
+Stage 1 complete in 8.06 s.
+
+==============================================================================
+STAGE 2: RIGOROUS 25-DIGIT mpmath.iv CONTINUOUS OPEN-WEDGE CERTIFICATION
+         Polytrope k=l=2, (delta, lam) in [0, 0.01] x [0, 0.01]
+==============================================================================
+Universal limiting return time  tau_* = 1.43345202947227
+Universal limiting peak        G_max  = 3.10637378955597
+delta = 0.01 corresponds to a_max/M0 in [3.02643768485, 3.02643768485]
+[PASS] Box 1/4 d=[0.0000,0.0050] l=[0.0000,0.0050]: p1=[0,0.7087], midG>=3.1000, p3=[0.7239,1.62], tau_ret in [1.41244,1.45294], uhat_min>=-0.01075, uhat_ret in [-0.01055,0.01071] (< 0.49892), G_end<=-0.8629
+[PASS] Box 2/4 d=[0.0050,0.0100] l=[0.0000,0.0050]: p1=[0,0.7138], midG>=3.1004, p3=[0.7290,1.62], tau_ret in [1.41244,1.45294], uhat_min>=-0.01106, uhat_ret in [-0.01087,0.01109] (< 0.49783), G_end<=-0.8625
+[PASS] Box 3/4 d=[0.0000,0.0050] l=[0.0050,0.0100]: p1=[0,0.7087], midG>=3.1032, p3=[0.7239,1.62], tau_ret in [1.41244,1.45294], uhat_min>=-0.01142, uhat_ret in [-0.01074,0.01095] (< 0.49892), G_end<=-0.8664
+[PASS] Box 4/4 d=[0.0050,0.0100] l=[0.0050,0.0100]: p1=[0,0.7138], midG>=3.1032, p3=[0.7290,1.62], tau_ret in [1.41244,1.45294], uhat_min>=-0.01170, uhat_ret in [-0.01104,0.01137] (< 0.49783), G_end<=-0.8655
+------------------------------------------------------------------------------
+[CERTIFIED GLOBAL WEDGE] (delta, lam) in [0, 0.01] x [0, 0.01] (3 < a/M0 <= 3.0264377):
+  tau_eps      in [1.41244, 1.45294]
+  uhat_min     >= -0.01170  (certified >= -0.012)
+  uhat(tau_ep) in [-0.01104, 0.01137]  (certified <= +0.012 << 0.4978)
+  mid_min_G    >= 3.1000 > 0,  G(1.62) <= -0.8625 < 0
+  1-param curve eps(a) = 0.01*delta(a)^2 has lam(a) <= 0.002424 < 0.01
+Stage 2 complete in 11.63 s.
+
+==============================================================================
+STAGE 3: 5 CONCRETE CERTIFIED FINITE-THICKNESS PHOTON SHELLS (25-DIGIT iv)
+         + INDEPENDENT UNRESCALED PHYSICAL-COORDINATE (r,m,mu) CROSS-CHECK
+==============================================================================
+[PASS] a/M0 = 3.5 (delta = 1.454786e-01, eps = 3.829997e-04):
+       R_1/M0       in [3.50732832603, 3.50740581977]  (phys RK4: 3.50736424709)
+       M_inf/M0     in [1.297808488, 1.299381626]  (phys RK4: 1.298599647)
+       Gamma_shell  in [0.740055317, 0.7410915509]  (phys RK4: 0.740659445)
+       2M_inf/R_1   in [0.740055317, 0.740936004]  (3M_inf/R_1 >= 1.110058 > 1)
+       r_out/M0     in [4.418367113, 4.431967009]  (> 3M_inf/M0 = 3.895785)
+       E_{0,eps}    in [0.507908588, 0.5087824133]  (trace err=6.52e-16, TOV err=2.97e-05)
+[PASS] a/M0 = 3.1 (delta = 3.610202e-02, eps = 3.621592e-05):
+       R_1/M0       in [3.10159815653, 3.10160949391]  (phys RK4: 3.10160365348)
+       M_inf/M0     in [1.065072, 1.065266055]  (phys RK4: 1.065169322)
+       Gamma_shell  in [0.6867891627, 0.6869509942]  (phys RK4: 0.686890627)
+       2M_inf/R_1   in [0.6867891627, 0.6869117839]  (3M_inf/R_1 >= 1.030180 > 1)
+       r_out/M0     in [3.296743795, 3.298047229]  (> 3M_inf/M0 = 3.195507)
+       E_{0,eps}    in [0.5592525043, 0.5593640541]  (trace err=7.30e-16, TOV err=2.87e-05)
+[PASS] a/M0 = 3.01 (delta = 3.823533e-03, eps = 8.105627e-07):
+       R_1/M0       in [3.01016430747, 3.0101654728]  (phys RK4: 3.01016473508)
+       M_inf/M0     in [1.006690608, 1.006708222]  (phys RK4: 1.006699436)
+       Gamma_shell  in [0.6688609027, 0.6688765081]  (phys RK4: 0.668870884)
+       2M_inf/R_1   in [0.6688609027, 0.6688723465]  (3M_inf/R_1 >= 1.003291 > 1)
+       r_out/M0     in [3.030064419, 3.03017457]  (> 3M_inf/M0 = 3.020098)
+       E_{0,eps}    in [0.5754052915, 0.5754154572]  (trace err=6.41e-16, TOV err=2.82e-05)
+[PASS] a/M0 = 3.001 (delta = 3.846438e-04, eps = 1.662909e-08):
+       R_1/M0       in [3.00101647935, 3.00101659622]  (phys RK4: 3.00101652152)
+       M_inf/M0     in [1.000671075, 1.000672822]  (phys RK4: 1.000671950)
+       Gamma_shell  in [0.6668880905, 0.6668896474]  (phys RK4: 0.666889088)
+       2M_inf/R_1   in [0.6668880905, 0.6668892289]  (3M_inf/R_1 >= 1.000332 > 1)
+       r_out/M0     in [3.003010619, 3.003021462]  (> 3M_inf/M0 = 3.002016)
+       E_{0,eps}    in [0.5771543006, 0.5771553093]  (trace err=7.00e-16, TOV err=2.81e-05)
+[PASS] a/M0 = 3.0001 (delta = 3.848745e-05, eps = 3.380661e-10):
+       R_1/M0       in [3.00010164842, 3.00010166012]  (phys RK4: 3.00010165264)
+       M_inf/M0     in [1.000067128, 1.000067302]  (phys RK4: 1.000067215)
+       Gamma_shell  in [0.6666888293, 0.6666889849]  (phys RK4: 0.666688929)
+       2M_inf/R_1   in [0.6666888293, 0.666688943]  (3M_inf/R_1 >= 1.000033 > 1)
+       r_out/M0     in [3.000301104, 3.000302187]  (> 3M_inf/M0 = 3.000202)
+       E_{0,eps}    in [0.5773306575, 0.5773307583]  (trace err=5.79e-16, TOV err=2.81e-05)
+Stage 3 complete in 22.19 s.
+
+==============================================================================
+STAGE 4: NEGATIVE CONTROLS & ADVERSARIAL SANITY CHECKS
+==============================================================================
+[PASS] Control 1 (a = 2.9 M0 < 3 M0): G'(0) = -0.2222 < 0, dh/dr = 0.00283 > 0 (correctly rejected)
+[PASS] Control 2 (unrefined wide box [0,0.05]x[0,0.05] at n=120): correctly rejected by interval verifier
+[PASS] Control 3 (sub-2/3 exterior edge R1=3.1 > 3*M_inf): correctly rejected by barrier certifier
+Stage 4 complete in 0.39 s.
+
+==============================================================================
+ALL STAGES (0-4) PASSED SUCCESSFULLY IN 43.18 s!
+==============================================================================
