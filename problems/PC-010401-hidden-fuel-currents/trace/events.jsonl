@@ -1,0 +1,2 @@
+{"utc":"2026-12-20T17:59:38Z","command":"python3 - (directed tree weights, invariant probabilities and stationary currents)","excerpt":"[42, 28, 28] [Fraction(3, 7), Fraction(2, 7), Fraction(2, 7)] [Fraction(4, 7), Fraction(4, 7), Fraction(4, 7)]"}
+{"utc":"2026-12-20T18:00:48Z","command":"python3 -B verify.py","output":"mean, second variance coefficient 12/7 -466/49"}
