@@ -1,0 +1,3 @@
+9 force, pair and spectral decompositions plus finite differences
+7 exact polynomial extractions
+40 infrared exponent checks

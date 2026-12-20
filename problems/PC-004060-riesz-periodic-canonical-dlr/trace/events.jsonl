@@ -1,0 +1,2 @@
+{"timestamp":"Sun Dec 20 20:18:20 UTC 2026","command":"python3 -B test4060.py","output":"9 force, pair and spectral decompositions plus finite differences\n7 exact polynomial extractions\n40 infrared exponent checks"}
+{"utc":"2026-12-20T20:20:35Z","command":"python3 -B verify.py","output":"9 force, pair and spectral decompositions plus finite differences\n7 exact polynomial extractions\n40 infrared exponent checks"}
