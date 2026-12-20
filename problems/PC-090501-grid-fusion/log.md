@@ -1,0 +1,9 @@
+# Computational log, 20 December 2026 UTC
+
+- 20:24–20:25. Rechecked the QArena leader and inspected the graph sequence of grayarealabs #32. The starting comparison was a 100-state protocol. Reviewed the issue and the allowed fusion and deletion rules.
+- 20:25–20:27. Tabulated balanced star preparations. A three-center design connecting three pairs produced a projected cost above 5,400. Changed to repeated parallel bridges between two stars. The star on the second successful bridge can fail without disturbing the first bridge. Computed reserve distributions and tried row-level restarts.
+- 20:28–20:29. Examined replenishment, selected balanced 8-leaf preparations, and kept four leaves after a local miss for the compact construction. The projected mean dropped from about 5,018 to about 4,518.
+- 20:31–20:32. Compiled the controller. The initial generator reused nested keys. Added the subtree size to distinguish them and independently replayed the resulting graph transitions. Explored variable reserves with horizontal reflections and two recovery sizes.
+- 20:33–20:34. Converted the adaptive calculation to fractions. Enumerated trial outcomes independently, compared the compact policy with a separate sparse solve and tested the row joins. Removing the last local complementations failed the target check as required.
+
+The trajectory contains timestamped Codex command events and their outputs from the computational search, including unsuccessful attempts. The clock is the original command completion time. Private paths, machine access details, unrelated environment checks, large third-party excerpts and routine packaging are omitted. Exploratory code includes discarded variants and intermediate estimates. Only the final proof and checks specify the claimed bounds. The QArena login-gated verifier was not run. The JSON replay uses the public graph rules.

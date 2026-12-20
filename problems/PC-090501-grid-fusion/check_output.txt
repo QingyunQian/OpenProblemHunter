@@ -1,0 +1,8 @@
+states, fusion branches, peak 225 448 74
+compact exact 2830383448064/626484375 4517.88354348662
+adaptive row pairs, individual successful link positions 2500 35800
+Single quadrant 61728/95 reserve law [(3, Fraction(13, 57)), (4, Fraction(4, 15)), (5, Fraction(16, 57)), (6, Fraction(64, 285))]
+Row acceptance 18552601/20793600 final acceptance 268951197382162549/352459779957965824
+Adaptive cost 1026722403316075069440/268951197382162549 3817.5044889544324
+Reduction relative to #32 (%) 27.94248622329611
+PASS
