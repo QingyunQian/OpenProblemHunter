@@ -1,0 +1,5 @@
+phase, optimal projector excess, X defect 0.0 0.0 0.0
+phase, optimal projector excess, X defect 0.01 0.0025 0.01
+phase, optimal projector excess, X defect 0.4 0.099335 0.397339
+phase, optimal projector excess, X defect 1.570796 0.353553 1.414214
+phase, optimal projector excess, X defect 3.141593 0.5 2.0
