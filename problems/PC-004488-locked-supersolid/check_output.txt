@@ -1,0 +1,33 @@
+Sun Dec 20 18:14:17 UTC 2026
+Python 3.12.3
+angle 0.0 drag False speeds [0.8664392 0.9294903 1.017605  1.1171035 1.7652947]
+angle 0.0 drag True speeds [0.8391255 0.8669315 1.0035894 1.0895264 1.7647304]
+even energy coordinates squared per branch
+[[0.1981532 0.0119194 0.011032  0.7106028 0.0682925]
+ [0.5579911 0.0019164 0.1932639 0.1181192 0.1287095]
+ [0.2236429 0.0127051 0.6517643 0.0561367 0.0557511]
+ [0.0027721 0.0085976 0.1347195 0.108374  0.7455367]
+ [0.0174407 0.9648615 0.0092202 0.0067674 0.0017102]]
+hot angle 0.0 speeds [0.7887676 0.8067516 0.9472311 1.0375194 1.7156087] damping [0.0360518 0.0240309 0.034075  0.0350166 0.0857535] zero diffusivity 0.22538641036323936
+k 0.04 maximum damping coefficient error 1.3625e-06
+k 0.01 maximum damping coefficient error 8.5181e-08
+k 0.0025 maximum damping coefficient error 5.3241e-09
+angle 0.5236 drag False speeds [0.9148178 1.0011955 1.0342588 1.1112659 1.7566552]
+angle 0.5236 drag True speeds [0.8332505 0.9879525 1.0259591 1.0844082 1.7563421]
+hot angle 0.5236 speeds [0.7940546 0.9160744 0.9599775 1.0265533 1.7090338] damping [0.0230184 0.0378792 0.0367159 0.0361083 0.0847749] zero diffusivity 0.22537836734814604
+k 0.04 maximum damping coefficient error 5.5057e-07
+k 0.01 maximum damping coefficient error 3.4410e-08
+k 0.0025 maximum damping coefficient error 2.1507e-09
+angle 1.5708 drag False speeds [0.9029058 0.9140737 1.0346624 1.0844408 1.8864015]
+angle 1.5708 drag True speeds [0.8458039 0.903225  1.0295408 1.0597148 1.8860273]
+hot angle 1.5708 speeds [0.8037563 0.824719  0.954321  1.0264816 1.823201 ] damping [0.0223728 0.0391879 0.0370535 0.0283899 0.092795 ] zero diffusivity 0.2276494027788113
+k 0.04 maximum damping coefficient error 2.7349e-07
+k 0.01 maximum damping coefficient error 1.7093e-08
+k 0.0025 maximum damping coefficient error 1.0683e-09
+hot smectic [1.0, 0.0] ideal kinematic rank 4
+hot smectic [0.0, 1.0] ideal kinematic rank 5
+hot smectic [0.6, 0.8] ideal kinematic rank 5
+bending k 0.2 frequency 0.030000000, omega/k^2 0.750000
+bending k 0.1 frequency 0.007500000, omega/k^2 0.750000
+bending k 0.05 frequency 0.001875000, omega/k^2 0.750000
+Sun Dec 20 18:14:18 UTC 2026

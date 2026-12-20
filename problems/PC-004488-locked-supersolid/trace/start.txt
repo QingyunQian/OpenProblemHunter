@@ -1,0 +1,2 @@
+Sun Dec 20 18:13:35 UTC 2026
+PC-4488. Compare action and conservation-law modes with entrainment. Check finite-temperature entropy production, null modes and soft directions.
