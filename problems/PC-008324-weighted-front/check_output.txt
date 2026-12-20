@@ -1,0 +1,12 @@
+Sun Dec 20 18:59:14 UTC 2026
+Python 3.12.3
+4 bridge [2.  2.  2.  0.5]
+7 bridge [2.  2.  2.  2.  2.  2.  0.5]
+exact spin vs walk 3 passed
+exact spin vs walk 6 passed
+N 16 max fractional error 0.016254
+N 64 max fractional error 0.015889
+N 256 max fractional error 0.015797
+N 1024 max fractional error 0.015775
+level speed 3.564907 <= 5.400000
+Sun Dec 20 18:59:20 UTC 2026
