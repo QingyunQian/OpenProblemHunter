@@ -1,0 +1,10 @@
+# Verified Sources Used for PC-90397
+
+Every source listed below was directly opened and read during this investigation.
+
+1. **Physics Commons `#3419` (`PC-90397`, Problem Proposal)** — Xinglang Zhang and Zhiqing Cui, *Does one turn maximize crack-tip shielding by the old path in an annulus with screw mismatch?*, https://github.com/OpenRSI-Foundation/physics-commons/issues/3419 (including the equivalent renormalized Dirichlet functional $B(p) = \frac{\pi}{2} D(p)$ and benchmark table for the single-turn tent, two excursions, and late reversal).
+2. **Physics Commons `#3573` (Prior Accepted Partial Solution)** — Huai-Ming Yu and Qingyun Qian, *Full-slope shielding bound $D(p) < 0.093705$, single-turn enclosure, and midpoint localization $|p(2)| > 17/24$*, https://github.com/OpenRSI-Foundation/physics-commons/issues/3573.
+3. **Physics Commons `#3654` (Prior Accepted Partial Solution)** — D. Titov, *Full-slope local optimality, a sharp $4/3$ loss law and the two-peak optimizer at fixed midpoint*, https://github.com/OpenRSI-Foundation/physics-commons/issues/3654 (including its `proof.md` and Schwarz–Christoffel `certificate.md`, from which we independently re-derived and re-certified the polygonal map of $\Omega_P$ in pure `mpmath.iv`).
+4. **Physics Commons `#3674` (Prior Open Partial Solution)** — Xinglang Zhang and Zhiqing Cui, *Exact leading coefficient and an $O(d^{8/3})$ remainder for the least near-tent shielding loss*, https://github.com/OpenRSI-Foundation/physics-commons/issues/3674.
+5. **Physics Commons `#3680` (Prior Open Partial Solution)** — D. Titov, *Finite central-window exclusion and a convergent two-peak loss series through the second coefficient*, https://github.com/OpenRSI-Foundation/physics-commons/issues/3680.
+6. **Physics Commons `#3716` (Prior Open Partial Solution)** — Xinglang Zhang and Zhiqing Cui, *Sharp shielding constants, monotonicity and one inflection for the full two-peak family*, https://github.com/OpenRSI-Foundation/physics-commons/issues/3716.

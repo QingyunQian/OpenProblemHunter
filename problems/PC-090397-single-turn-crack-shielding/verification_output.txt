@@ -1,0 +1,60 @@
+==========================================================================
+[STAGE 0] Pure-mpmath.iv Krawczyk Schwarz-Christoffel Certification (5.08s)
+==========================================================================
+  Self-certified 44-pt GL rule (T_0..T_87): max_Tk_err <= 2.166e-20
+  Krawczyk box radius = 1.0e-08, ||I - Y J(B)||_inf <= 3.650e-06, max |K(B)-x_c|/rad = 4.988e-01
+  STRICT CONTAINMENT K(B) subset int(B): True
+  Certified D(P) in [0.090809251280046, 0.090809334506743] (width 8.32e-08)
+  Certified B(P) in [0.14264283834969, 0.14264296908188]
+  Certified C_*  in [2.793526204464593, 2.793526204464593]
+
+==========================================================================
+[STAGE 1] Part B1: Transition Regime d in (1/512, 1/64] (mpmath.iv)
+==========================================================================
+  [B1 APEX+MID]  Lower >= 0.023822 d^(4/3) vs Upper <= 0.014231 d^(4/3)  (margin 1.67x)
+  [B1 LEFT m=2]  Lower >= 0.04879 vs Upper <= 0.03855  (margin 1.27x)
+  [B1 LEFT m=1]  Lower >= 0.17773 vs Upper <= 0.17117  (margin 1.04x)
+  [B1 RIGHT m=1] Lower >= 0.00623 vs Upper <= 0.00475  (margin 1.31x)
+  Certified corner modes: a1=0.269939361, a2=-0.21113629, b1=0.0630907696, c1=0.45857761
+
+==========================================================================
+[STAGE 2] Part B2: Asymptotic Regime d in (0, 1/512] (mpmath.iv)
+==========================================================================
+  [B2 APEX]      Lower >= 0.027543 d^(4/3) vs Upper <= 0.000222 d^(4/3)  (margin 124.3x)
+  [B2 DYADIC ALL s<=0.0625] Upper <= 2.0374*s^3 (0.000497 at s=0.0625)
+    LEFT  >= 0.00588*s^(1/3) (0.002334 at s=0.0625)  (margin >= 4.69x, grows as s^(-8/3) -> inf)
+    RIGHT >= 0.00329*s^(1/3) (0.001304 at s=0.0625)  (margin >= 2.62x, grows as s^(-8/3) -> inf)
+  [B2 LEFT m=3]  Lower >= 0.00423 vs Upper <= 0.00063  (margin 6.70x)
+  [B2 LEFT m=2]  Lower >= 0.04469 vs Upper <= 0.01998  (margin 2.24x)
+  [B2 LEFT m=1]  Lower >= 0.15761 vs Upper <= 0.09921  (margin 1.59x)
+  [B2 RIGHT m=2] Lower >= 0.00380 vs Upper <= 0.00013  (margin 28.86x)
+  [B2 RIGHT m=1] Lower >= 0.00564 vs Upper <= 0.00441  (margin 1.28x)
+  Stages 1 & 2 (ALL 0 < d <= 1/64) PASSED in 25.52s!
+
+==========================================================================
+[STAGE 3] Part A: Exact-Rational Sandwich-Domain Tree on d in [1/64, 1]
+==========================================================================
+  Slice 1 [3/64, 1]    (64x64):    220 leaves, max_exact_upper = 0.09069969 < 0.09080925 (margin +0.00010956)
+  Slice 2 [1/64, 3/64] (128x128):   18 leaves, max_exact_upper = 0.09076482 < 0.09080925 (margin +0.00004443)
+  Independent 25-digit mpmath.iv cross-check of worst-margin leaves (7.31s):
+    Slice 1 worst leaf: mpmath.iv <= 0.0906996835 vs float64 0.0906996935 (diff -1.000e-08)
+    Slice 2 worst leaf: mpmath.iv <= 0.0907648132 vs float64 0.0907648232 (diff -1.000e-08)
+  Stage 3 (ALL 238 leaves covering 100% of d in [1/64, 1]) PASSED in 13.58s!
+
+==========================================================================
+[STAGE 4] Negative Controls & Benchmark Consistency Checks
+==========================================================================
+  [Control 1] Tent P upper bound = 0.09115857 > D(P)_hi = 0.09080933 (excess +0.000349)  [PASS]
+  [Control 2] Straight crack p=0 upper bound = +2.615e-05 > 0  [PASS]
+  [Control 3] Truncated box tree rejected by exact coverage verifier  [PASS]
+  [Benchmark] Two excursions (+ - + -):         exact_upper = 0.051876 (#3419: (0.05091, 0.05161))  [PASS]
+  [Benchmark] Late reversal (+ + + - - - - +):  exact_upper = 0.075309 (#3419: (0.07462, 0.07511))  [PASS]
+  [Benchmark] Two-peak Q_d (d=0.05): exact_upper = 0.0902717 < D(P) (drop/d^(4/3) = 0.0292)  [PASS]
+  [Benchmark] Two-peak Q_d (d=0.10): exact_upper = 0.0892151 < D(P) (drop/d^(4/3) = 0.0343)  [PASS]
+  [Benchmark] Two-peak Q_d (d=0.20): exact_upper = 0.0862512 < D(P) (drop/d^(4/3) = 0.0390)  [PASS]
+
+==========================================================================
+ALL STAGES PASSED -- PC-90397 GLOBALLY CERTIFIED IN 44.89s
+Conclusion: B(p) <= B(P) for every admissible Lipschitz history p,
+with strict inequality B(p) < B(P) unless p = P or p = -P.
+==========================================================================
