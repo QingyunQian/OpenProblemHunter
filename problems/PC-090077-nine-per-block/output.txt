@@ -1,0 +1,42 @@
+Ranks verified, 12 logical coordinates per side
+Public rows and both weight-40 logicals verified
+X logical, total 49, sites 0 10 131 139 159 271 279 280 282 294 309 311 323 325 326 338 340 343 355 357 360 372 384 386 389 401 403 406 423 430 435 446 447 450 452 469 476 481 493 496 498 510 513 515 527 539 542 544 556
+Side 0 all lifts and completion labels checked
+Side 0 occupancy 0 minimum 135
+Side 0 occupancy 1 minimum 124
+Side 0 occupancy 2 minimum 100
+Side 0 occupancy 3 minimum 98
+Side 1 all lifts and completion labels checked
+X logical, total 58, sites 2 3 14 22 23 24 29 32 34 36 47 56 57 65 66 68 78 87 89 97 99 100 104 107 120 122 126 130 131 142 154 162 163 164 165 173 174 184 197 204 205 206 219 227 228 237 238 239 259 262 272 275 279 309 317 383 444 529
+Side 1 occupancy 0 minimum 135
+Side 1 occupancy 1 minimum 119
+Side 1 occupancy 2 minimum 108
+Side 1 occupancy 3 minimum 84
+X logical, total 56, sites 4 7 16 22 23 34 35 37 42 52 55 67 72 73 79 85 87 90 100 104 108 119 120 130 132 145 160 164 175 176 182 189 194 195 198 211 216 217 227 229 231 238 239 242 244 253 264 268 271 279 351 360 510 525 526 539
+side 0
+4 limit 80 rooted 899990 coverage 2231633880 survivors 888333 hits 42
+minimum 51 u 0 3 170 183 completion 8
+side 1
+4 limit 80 rooted 899990 coverage 2231633880 survivors 887755 hits 3
+minimum 75 u 0 16 138 253 completion 32
+side 0
+5 limit 80 rooted 50123150 coverage 122739863400 survivors 49002760 hits 7
+minimum 79 u 0 2 15 44 126 completion 33
+side 1
+5 limit 80 rooted 50123150 coverage 122739863400 survivors 48990075 hits 32
+minimum 72 u 0 2 80 116 154 completion 32
+side 0
+6 limit 58 rooted 2325959594 coverage 5605120428600 survivors 233581 hits 293
+minimum 49 u 0 1 14 139 141 154 completion 8
+side 1
+6 limit 58 rooted 2325959594 coverage 5605120428600 survivors 221694 hits 1
+minimum 58 u 0 3 104 111 128 151 completion 0
+side 0
+7 limit 60 rooted 92498699748 coverage 218599696715400 survivors 25546648 hits 0
+side 1
+7 limit 58 rooted 92498699748 coverage 218599696715400 survivors 2849075 hits 3
+minimum 56 u 0 9 58 87 120 152 225 completion 2
+side 0
+8 limit 40 rooted 3217806719468 coverage 7432389688323600 survivors 148015 hits 0
+side 1
+8 limit 40 rooted 3217806719468 coverage 7432389688323600 survivors 114566 hits 0
