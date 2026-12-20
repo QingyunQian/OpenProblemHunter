@@ -1,0 +1,8 @@
+3 walls entropy 0.386860 energy 0.109236 KL 0.496096
+3 periodic entropy 0.395922 energy 0.088346 KL 0.484269
+4 walls entropy 0.413288 energy 0.147379 KL 0.560667
+4 periodic entropy 0.419779 energy 0.131169 KL 0.550948
+5 walls entropy 0.424826 energy 0.178351 KL 0.603177
+5 periodic entropy 0.433948 energy 0.156038 KL 0.589986
+16 multiscale overlap tests
+negative exponent tests passed
