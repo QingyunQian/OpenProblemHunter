@@ -1,0 +1,3 @@
+mode pairs 10 boosted constraints and tensors 60
+joint effects 8 inverted entropies 3
+erasure matrix elements 64
