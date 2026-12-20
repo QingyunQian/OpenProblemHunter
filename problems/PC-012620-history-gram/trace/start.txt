@@ -1,0 +1,2 @@
+Sun Dec 20 12:12:06 UTC 2026
+PC-12620. Single quenched two-sector unitary. Derive overlap statistics for common tails, prove finite-family and empirical limits, test cross-pair residuals.

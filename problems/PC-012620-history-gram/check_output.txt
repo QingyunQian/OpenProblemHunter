@@ -1,0 +1,52 @@
+Sun Dec 20 12:12:43 UTC 2026
+Python 3.12.3
+d 64 N 128 contrast 0.700000
+frame min 0.131433 max 6.59678 zero eigenvalues 64
+suffix - F2 0.9795833 observed 1.0024755 meanMag 0.00627 norm4 2.06846 KS 0.02142
+suffix 0000 F2 0.9829861 observed 1.2082636 meanMag 0.37631 norm4 2.31282 KS 0.21712
+suffix 0101 F2 2.9395833 observed 3.8826684 meanMag 0.38825 norm4 3.17362 KS 0.18543
+suffix 1100 F2 1.4721354 observed 1.6739315 meanMag 0.32580 norm4 2.77764 KS 0.12581
+suffix 010101 F2 3.9195833 observed 1.4796453 meanMag 0.61441 norm4 0.14251 KS 0.68557
+sibling corr theory -0.816084 measured -0.828810-0.000687i
+d 128 N 4096 contrast 0.700000
+frame min 10.2123 max 70.3143 zero eigenvalues 3968
+suffix - F2 0.9795833 observed 0.9817076 meanMag 0.00716 norm4 2.00687 KS 0.00503
+suffix 0000 F2 0.9829861 observed 0.9825364 meanMag 0.01276 norm4 2.02689 KS 0.00985
+suffix 0101 F2 2.9395833 observed 2.8864281 meanMag 0.00635 norm4 1.87704 KS 0.00616
+suffix 1100 F2 1.4721354 observed 1.4982325 meanMag 0.00604 norm4 2.04162 KS 0.01297
+suffix 010101 F2 3.9195833 observed 3.7195834 meanMag 0.01019 norm4 1.82980 KS 0.04930
+sibling corr theory -0.816084 measured -0.815521+0.000131i
+d 256 N 4096 contrast 0.700000
+frame min 4.49867 max 37.5054 zero eigenvalues 3840
+suffix - F2 0.9795833 observed 0.9721377 meanMag 0.00123 norm4 1.95434 KS 0.00485
+suffix 0000 F2 0.9829861 observed 0.9704934 meanMag 0.00394 norm4 1.94691 KS 0.01054
+suffix 0101 F2 2.9395833 observed 2.9160867 meanMag 0.00874 norm4 1.94560 KS 0.00541
+suffix 1100 F2 1.4721354 observed 1.4572040 meanMag 0.00339 norm4 1.94846 KS 0.00861
+suffix 010101 F2 3.9195833 observed 3.8502156 meanMag 0.04041 norm4 1.88517 KS 0.01520
+sibling corr theory -0.816084 measured -0.811155-0.002601i
+d 512 N 4096 contrast 0.700000
+frame min 1.82973 max 20.7023 zero eigenvalues 3584
+suffix - F2 0.9795833 observed 0.9723764 meanMag 0.00770 norm4 1.95118 KS 0.00495
+suffix 0000 F2 0.9829861 observed 0.9989072 meanMag 0.00789 norm4 2.04760 KS 0.01207
+suffix 0101 F2 2.9395833 observed 2.9041716 meanMag 0.01775 norm4 1.92800 KS 0.00790
+suffix 1100 F2 1.4721354 observed 1.4488328 meanMag 0.00362 norm4 1.92288 KS 0.00873
+suffix 010101 F2 3.9195833 observed 3.8787352 meanMag 0.04796 norm4 2.01595 KS 0.02637
+sibling corr theory -0.816084 measured -0.814501-0.001855i
+d 256 N 4096 contrast 0.000000
+frame min 9.05453 max 24.8731 zero eigenvalues 3840
+suffix - F2 1.0000000 observed 0.9972132 meanMag 0.00492 norm4 1.96372 KS 0.00438
+suffix 0000 F2 1.0000000 observed 0.9936293 meanMag 0.00546 norm4 1.97515 KS 0.00824
+suffix 0101 F2 1.0000000 observed 1.0015889 meanMag 0.00830 norm4 1.99554 KS 0.00833
+suffix 1100 F2 1.0000000 observed 1.0046724 meanMag 0.00546 norm4 2.00839 KS 0.00845
+suffix 010101 F2 1.0000000 observed 1.0282913 meanMag 0.01112 norm4 2.12955 KS 0.03047
+sibling corr theory -1.000000 measured -1.000000+0.000000i
+d 256 N 4096 contrast 0.202073
+frame min 8.37886 max 26.2386 zero eigenvalues 3840
+suffix - F2 0.9982986 observed 0.9918163 meanMag 0.00466 norm4 1.94448 KS 0.00276
+suffix 0000 F2 0.9985822 observed 0.9926550 meanMag 0.00513 norm4 1.98403 KS 0.00771
+suffix 0101 F2 1.1616319 observed 1.1604228 meanMag 0.00565 norm4 1.96482 KS 0.01045
+suffix 1100 F2 1.0393446 observed 1.0391047 meanMag 0.00286 norm4 1.99356 KS 0.00645
+suffix 010101 F2 1.2432986 observed 1.2688678 meanMag 0.03333 norm4 2.13692 KS 0.01373
+sibling corr theory -0.980120 measured -0.980189-0.001707i
+OK
+Sun Dec 20 12:12:47 UTC 2026
