@@ -1,0 +1,3 @@
+nine first-law derivatives and three weighted dilations
+ground rank and optimal error 1 1/3
+ground rank and optimal error 2 1/12
