@@ -1,19 +1,11 @@
-# PC-4495 · Finite-box and grid checks for vortex dynamics in a dipolar stripe model
+# PC-4495 · Revised finite-window results
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Physics Commons #3130](https://github.com/OpenRSI-Foundation/physics-commons/issues/3130) · partial result · [Revised statement and proof](proof.md)
+[Original issue](https://github.com/OpenRSI-Foundation/physics-commons/issues/3130) · [Current proof and protocols](proof.md) · [Previous revision](https://github.com/QingyunQian/OpenProblemHunter/tree/5a86ff8a307f063bf6512b21c0129f66073cd91f/problems/PC-004495-dipolar-stripe-supersolid-vortices)
 
-For 6 and 8 stripes at 16 and 20 points per period the obstacle at speed 0.5 gave 14 vortices at 1.65 versus 2 at 1.55 on all four grids. The ridge-straddling configuration at 1.68 remained nonempty through time 42, while the 1.55 controls were first empty at 37 or 38.5. The same-trough control was still nonempty at 30 in the 10-stripe test.
+In the fixed oscillator-width axial Gaussian model with projected local LHY term, the obstacle protocol gives 14 detected vortices at 1.65 versus 2 at 1.55 on four grids. For the nominal 1.55 control, varying the common Gaussian width changes the uniform-state period-four stability bracket from +0.643 to −0.181. The finite-window pair data report first sampled empty configurations only, including new runs with matched initial separation 4 and damping 0.09.
 
-## Changes after review
+The control's physical phase assignment is uncertain. I withdraw the physical phase comparison and the claim of an angle dependence of the original pair lifetime. The previous ridge protocol had separation 4 and damping 0.09, versus 5.5 and zero damping for the same-trough protocol. The additional matched runs include signed detections, with no identity assignment through secondary creation.
 
-The 33-fold and 3.4-fold ratios are withdrawn. The sevenfold count is protocol-specific. No infinite lifetime or thermodynamic limit is inferred. Leggett-bound saturation for one-dimensional modulation is credited to Chauveau et al. The original solver is retained for function imports only.
-
-## Reproduction
-
-Use the commands and settings in proof.md. The raw logs and summary.csv provide the new box, grid and time-step evidence. The archived solver’s earlier headline conclusions are superseded.
-
-[Revision checks](revision.jsonl) record a limited verification session. [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/39239f3f21145e12cc1b8d2d095a49786ad1f867/problems/PC-004495-dipolar-stripe-supersolid-vortices) preserves the original submission and provenance. This statement and the linked proof govern the current submission. Earlier logs, traces and benchmarks document their original versions.
-
-OpenAI GPT-6 via Codex assisted with the revision. The earlier trajectory is linked in the issue. No complete export of the revision session is included.
+Run python3 matched.py with NumPy 2 and SciPy. The earlier logs record historical calculations. Only the scope in proof.md is claimed here. The revision used OpenAI GPT-6 via Codex and remote CPU simulations.

@@ -1,0 +1,11 @@
+epsilon, relaxed width, fixed and relaxed brackets 1.55 1.6368052303798797 0.6425011164542278 -0.18055128316290592
+epsilon, relaxed width, fixed and relaxed brackets 1.65 1.5966096802836445 -0.08393642936983126 -0.6098376718281604
+epsilon, relaxed width, fixed and relaxed brackets 1.68 1.5851853417487491 -0.28408208897285503 -0.7319710060710178
+6 16 1.55 x first empty 2.4 max count 2
+6 16 1.55 y first empty 36.9 max count 2
+6 16 1.68 x first empty 1.0 max count 2
+6 16 1.68 y first empty >42 max count 2
+8 16 1.55 x first empty 2.5 max count 2
+8 16 1.55 y first empty 38.2 max count 2
+8 16 1.68 x first empty 1.0 max count 2
+8 16 1.68 y first empty >42 max count 2
