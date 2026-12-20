@@ -1,0 +1,2 @@
+Sun Dec 20 15:34:03 UTC 2026
+PC-6303. Compute star-matched triangle and hexagon wire form factors, domain-weighted absolute intensities and invert a four-reflection design.
