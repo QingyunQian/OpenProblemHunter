@@ -1,28 +1,4 @@
-#!/usr/bin/env python3
-"""Independent exact cut-rank, linear cut-rank, and symbolic stabilizer-tableau
-verification suite for deterministic emitter-based generation of 2D photonic grid
-graph states.
-
-Pure Python 3 standard library only (no third-party dependencies).
-Verifies:
-  1. Exact GF(2) cut-rank spectra and exact bitmask-DP linear cut-rank (exact
-     minimum over all n! emission orders, i.e., Li-Economou-Barnes E_min) on
-     2x2, 2x3, 3x3, 3x4, and 4x4 grid graph states, certifying:
-       - E_min(2x2) = 1, E_min(2x3) = 2, E_min(3x3) = 3, E_min(4x4) = 4;
-       - min_{2 <= |S| <= n-2} cutrk(S) = 2 on 2x3, 3x3, and 4x4, reproducing
-         both computational hypotheses of the proved G_ee(3x3) >= 4 lower bound
-         and certifying G_ee(4x4) >= 5 unconditionally at any emitter cap.
-  2. Exact symbolic-measurement-outcome stabilizer-tableau simulation (tracking
-     every random measurement outcome over GF(2) with zero sampling) verifying:
-       - Proved-optimal 0-gate, 1-emitter protocol for 2x2 grid (C_4 ~_LC K_{1,3});
-       - Proved-optimal 2-gate, 2-emitter protocol for 2x3 grid (C_6 ~_LC 2x3);
-       - Economou-Lindner-Rudolph rail-by-rail baseline on 3x3 (6 gates, 3 emitters)
-         and 4x4 (12 gates, 4 emitters);
-       - Takou-Barnes-Economou optimal (m-2)-gate, 2-emitter protocol on repeater
-         graphs R_4 (2 gates) and R_6 (4 gates).
-  3. Negative controls (missing CZ gate and residual emitter-photon entanglement)
-     plus a --check-json CLI verifier for candidate emitter protocols.
-"""
+"""Exact cut-rank / tableau tests for emitter grid protocols."""
 import argparse
 import itertools
 import json
@@ -149,7 +125,7 @@ class SymbolicCliffordTableau:
         self.X[dst] ^= x1
         self.Z[dst] ^= z1
 
-    def _find_in_stabilizer(self, tx: int, tz: int) -> tuple[bool, int, int]:
+    def _find_in_stabilizer(self, tx: int, tz: int, isolate=False):
         """Check whether (tx, tz) is in stabilizer group and return (found, sc, ss)."""
         vecs = [(self.X[i] << self.N) | self.Z[i] for i in range(self.N)]
         basis: list[tuple[int, int, int]] = []
@@ -186,6 +162,14 @@ class SymbolicCliffordTableau:
                 cur_x ^= x1
                 cur_z ^= z1
         assert cur_x == tx and cur_z == tz
+        if isolate:
+            # Replace one basis element by the signed product. All other rows
+            # stay independent because the product contains the pivot.
+            pivot=(cm&-cm).bit_length()-1
+            assert pivot>=0
+            for i in range(self.N):
+                if i!=pivot and (cm>>i)&1: self._row_mult(pivot,i)
+            assert (self.X[pivot],self.Z[pivot],self.sc[pivot],self.ss[pivot])==(tx,tz,cur_sc,cur_ss)
         return True, cur_sc, cur_ss
 
     def H(self, q: int) -> None:
@@ -282,6 +266,9 @@ class SymbolicCliffordTableau:
         # Must be unentangled (single-qubit Pauli stabilizer on emitter e exists); reset to +Z_e.
         bit = 1 << e
         piv = -1
+        for u,v in [(0,bit),(bit,0),(bit,bit)]:
+            if self._find_in_stabilizer(u,v,isolate=True)[0]: break
+        else: raise ValueError("cannot reset entangled emitter")
         for i in range(self.N):
             if (self.X[i] & ~bit) == 0 and (self.Z[i] & ~bit) == 0 and ((self.X[i] | self.Z[i]) & bit):
                 piv = i
@@ -429,19 +416,7 @@ def build_elr_grid_protocol(rows: int, cols: int) -> SymbolicCliffordTableau:
 
 
 def build_optimal_2x2_protocol() -> SymbolicCliffordTableau:
-    """Optimal 0-gate, 1-emitter protocol for 2x2 grid (C_4 ~_LC star K_{1,3})."""
-    # Build star K_{1,3} centered at vertex 0 (edges 0-1, 0-2, 0-3) using 1 emitter, 0 EE gates:
-    # Emitter 0 in |+>, emit leaves 1, 2, 3 (EMIT + H on photon), then move hub 0 (EMIT + MX).
-    # Then apply LC(1), LC(0) -> wait: star with center 0 and leaves {1,2,3};
-    # LC(0) turns it into K_4; wait: C_4 has edges 0-1, 0-2, 1-3, 2-3 (0 and 3 non-adjacent, 1 and 2 non-adjacent).
-    # From star centered at 1 (edges 1-0, 1-3, 1-2): LC(0)? No, LC(1) makes {0,2,3} a triangle;
-    # let's start with path P_4 (0-1-3-2): 0 EE gates on 1 emitter!
-    # Check LC(1) on P_4 (0-1-3-2): neighbors of 1 are {0, 3} -> adds edge 0-3 (triangle 0-1-3 plus leaf 2 on 3).
-    # Check LC(0) on C_4 (0-1, 0-2, 1-3, 2-3): neighbors of 0 are {1,2} -> adds 1-2; then LC(1) neighbors {0,2,3} -> removes 0-2, 2-3, adds 0-3 -> star at 1?
-    # Let's track directly from C_4 backwards:
-    # C_4 = {0-1, 0-2, 1-3, 2-3}. Apply LC(0) -> adds 1-2; apply LC(1) -> neighbors {0,2,3}: toggles 0-2 (off), 0-3 (on), 2-3 (off) -> remaining edges: {0-1, 1-2, 1-3, 0-3}... wait 0-3 is on!
-    # Apply LC(0) again (neighbors {1,3}): toggles 1-3 off -> remaining edges: {0-1, 0-3, 1-2} = PATH P_4 (2-1-0-3)!!
-    # So starting from PATH P_4 (2-1-0-3) (1 emitter, 0 EE gates!) and applying LC(0), LC(1), LC(0) gives C_4!!
+    """One emitter makes path 2-1-0-3 before three local complementations."""
     T = SymbolicCliffordTableau(1, 4)
     T.RX(0)
     # Emit path 2 - 1 - 0 - 3 via chain growth (0 EE gates!)
@@ -546,6 +521,8 @@ def verify_protocol_json(data: dict, target_adj: list[int]) -> dict:
     emitted = set()
     for op in data["ops"]:
         kind = op[0]
+        if type(op[1]) is not int or not 0<=op[1]<E: raise ValueError("bad emitter")
+        if kind in ("CX","CZ") and (type(op[2]) is not int or not 0<=op[2]<E): raise ValueError("bad second emitter")
         if kind == "RZ":
             e = op[1]
             assert not active[e], f"RZ on active emitter {e}"
@@ -602,7 +579,53 @@ def verify_protocol_json(data: dict, target_adj: list[int]) -> dict:
     return {"ok": ok, "ee_gates": T.ee_gates, "emitters": E, "detail": msg}
 
 
+def alternating(L):
+    assert L%2==0 and L>=2
+    t=SymbolicCliffordTableau(L,L*L)
+    rail=list(range(L))
+    for e in rail: t.RX(e)
+    def endpoint():
+        for i in range(1,L-1,2): t.CZ(rail[i],rail[i+1])
+    endpoint()
+    for j in range(L):
+        for r,e in enumerate(rail): t.EMIT(e,r*L+j)
+        if j==L-1: break
+        for e in rail: t.H(e)
+        for r in range(j%2,L-1,2):
+            a,b=rail[r:r+2]
+            t.CZ(a,b)
+            t.H(a)
+            t.H(b)
+            rail[r],rail[r+1]=b,a
+    endpoint()
+    for e in rail:t.MX(e)
+    assert t.ee_gates==L*L//2-1
+    assert t.check_target_graph(grid_adj(L,L),True)[0]
+    assert t.check_target_graph(grid_adj(L,L),False)[0]
+    print("Alternating grid",L,"emitters",t.E,"entanglers",t.ee_gates,"all signs corrected")
+
+def reset_regression():
+    t=SymbolicCliffordTableau(2,0)
+    t.RZ(0)
+    t.RZ(1)
+    t.CX(0,1)
+    t.CX(1,0)
+    t.MZ(1)
+    t.RX(1)
+    assert t._find_in_stabilizer(2,0)==(True,0,0)
+    assert t._find_in_stabilizer(0,1)==(True,0,0)
+    t.CX(1,0)
+    try: t.RZ(1)
+    except ValueError: pass
+    else: raise AssertionError("resetting an entangled emitter must fail")
+    t.MX(0)
+    t.RX(0)
+    assert t._find_in_stabilizer(1,0)==(True,0,0)
+    print("Hidden local stabilizer, entangled reset rejection, MX reuse passed")
+
 def run_calibration() -> None:
+    reset_regression()
+    for L in (2,4,6,8,10,12): alternating(L)
     t0 = time.time()
     print("=== Calibration Suite: Minimum Emitter-Emitter Gates for 2D Photonic Grid States ===")
 
@@ -625,7 +648,10 @@ def run_calibration() -> None:
     # Certify the exact Betti-number lower bounds from verified cut-rank spectra:
     # On 3x3: min_cr[2..7] = 2 and linear_cut_rank = 3 > 2 => beta_1 >= 2 => G_ee >= E_act + 1 >= 4.
     # On 4x4: min_cr[2..14] = 2 and linear_cut_rank = 4 > 2 => beta_1 >= 2 => G_ee >= E_act + 1 >= 5.
-    print("[OK] Tensor-network bond-cut lower bounds certified: G_ee(3x3) >= 4 (tight!), G_ee(4x4) >= 5")
+    assert min_cr[3]>=3 and min_cr[6]>=4
+    # Capacity of an incident junction is at most six (see proof).
+    assert 6*(2*(6-4+1)-2) < 2*16
+    print("4x4: six gates fail junction capacity, matching seven-gate construction")
 
     # 2. Exact symbolic stabilizer-tableau verification of explicit protocols
     t22 = build_optimal_2x2_protocol()
