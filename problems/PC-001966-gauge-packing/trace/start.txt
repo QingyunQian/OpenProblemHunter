@@ -1,0 +1,2 @@
+Sun Dec 20 18:05:11 UTC 2026
+PC-1966. Check boundary-conditioned packing, SU(3) singlet counts and reversible local update alignment.

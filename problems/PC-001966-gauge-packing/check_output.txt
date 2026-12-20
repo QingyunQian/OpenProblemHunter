@@ -1,0 +1,11 @@
+Sun Dec 20 18:06:48 UTC 2026
+Python 3.12.3
+cube D 20899576 bits 25 max fixed-leg site dimension 2
+block sites 1 conditional max 2 all 42 bits 6 cube bits 48
+block sites 2 conditional max 12 all 594 bits 10 cube bits 40
+block sites 4 conditional max 687 all 40114 bits 16 cube bits 32
+link + joint-site code bits 32
+link + matter + multiplicity bits 48
+Fock sign checks 36864
+nested boundary routing through side 10 OK
+Sun Dec 20 18:06:49 UTC 2026
