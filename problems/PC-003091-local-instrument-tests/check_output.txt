@@ -1,0 +1,1 @@
+Effect test passes. Full binary witness has residual 1.

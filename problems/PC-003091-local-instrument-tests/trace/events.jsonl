@@ -1,0 +1,3 @@
+{"date":"2026-12-20","tool":"web.run","input":"arXiv:1810.06512, 2607.12976, 2508.21426","result":"Scattering setup and distinction between effects and instruments."}
+{"utc":"2026-12-20T08:57:46Z","tool":"gh issue list","search":"Fewster instrument","output":[]}
+{"utc":"2026-12-20T08:58:56Z","command":"python3 -B verify.py","output":"Effect test passes. Full binary witness has residual 1."}
