@@ -1,0 +1,1 @@
+N=12, minimum row weight 8, all 8 readouts passed

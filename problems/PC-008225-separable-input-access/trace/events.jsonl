@@ -1,0 +1,3 @@
+{"date":"2026-12-20","tool":"web.run","input":"quant-ph/0201143 and 2611.05046","result":"Pure-state bounded depth and one-clean-qubit context."}
+{"date":"2026-12-20","tool":"web.run","input":"Valiant Vazirani unique satisfiability reduction","result":"Unique search by hashing. The proof supplies the probability estimate directly."}
+{"utc":"2026-12-20T08:43:19Z","command":"python3 -B verify.py","output":"N=12, minimum row weight 8, all 8 readouts passed"}
