@@ -1,0 +1,19 @@
+Sun Dec 20 17:35:11 UTC 2026
+Python 3.12.3
+J = 1 outgoing entries checked 4 top nonzero 0 one lower-channel control sqrt(2)/3
+J = 3/2 outgoing entries checked 9 top nonzero 0 one lower-channel control sqrt(3)/4
+J = 2 outgoing entries checked 16 top nonzero 0 one lower-channel control 2/5
+J = 5/2 outgoing entries checked 25 top nonzero 0 one lower-channel control sqrt(5)/6
+J = 3 outgoing entries checked 36 top nonzero 0 one lower-channel control sqrt(6)/7
+J = 7/2 outgoing entries checked 49 top nonzero 0 one lower-channel control sqrt(7)/8
+both vertical seeds, J 1 counts H=2 to 6 [10, 28, 82, 244, 730]
+both vertical seeds, J 3/2 counts H=2 to 6 [16, 64, 256, 1024, 4096]
+both vertical seeds, J 2 counts H=2 to 6 [26, 126, 626, 3126, 15626]
+both vertical seeds, J 5/2 counts H=2 to 6 [36, 216, 1296, 7776, 46656]
+both vertical seeds, J 3 counts H=2 to 6 [50, 344, 2402, 16808, 117650]
+both vertical seeds, J 7/2 counts H=2 to 6 [64, 512, 4096, 32768, 262144]
+torus 4 4 J 1 sum of link Casimirs 56 two stars in twice spins (2, 2, 0, 2) (2, 2, 2, 0) center (+,+)
+torus 6 8 J 3/2 sum of link Casimirs 294 two stars in twice spins (3, 3, 0, 2) (3, 3, 2, 0) center (+,-)
+torus 8 8 J 3/2 sum of link Casimirs 392 two stars in twice spins (3, 3, 0, 2) (3, 3, 2, 0) center (+,+)
+torus 10 12 J 3 sum of link Casimirs 2220 two stars in twice spins (6, 6, 0, 2) (6, 6, 2, 0) center (+,+)
+Sun Dec 20 17:35:18 UTC 2026

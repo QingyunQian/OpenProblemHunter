@@ -1,0 +1,2 @@
+Sun Dec 20 17:32:19 UTC 2026
+PC-2265. Test exact spin-cutoff walls, center routing, narrow energy construction and maximal quench memory.
