@@ -1,0 +1,2 @@
+Sun Dec 20 17:51:42 UTC 2026
+PC-3957. Test the relational pulse interval, the reduced shell clock POVM and invariance under a time-dependent slicing change.

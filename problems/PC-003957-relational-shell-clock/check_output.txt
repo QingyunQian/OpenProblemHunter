@@ -1,0 +1,18 @@
+Sun Dec 20 17:52:21 UTC 2026
+Python 3.12.3
+R 1.0 mu 0.0004000 tau 62.9775940244 gauge delta -7.11e-15 naive delta 2.6329e-04 null delta 3.33e-12 linear error -5.9756e-06
+R 1.0 mu 0.0002000 tau 62.9887985064 gauge delta 0.00e+00 naive delta 1.3178e-04 null delta 4.18e-12 linear error -1.4936e-06
+R 1.0 mu 0.0001000 tau 62.9943996266 gauge delta 7.11e-15 naive delta 6.5926e-05 null delta 4.36e-12 linear error -3.7337e-07
+R 1.0 mu 0.0000500 tau 62.9971999067 gauge delta 0.00e+00 naive delta 3.2972e-05 null delta 6.15e-12 linear error -9.3338e-08
+R 2.0 mu 0.0004000 tau 62.9901983663 gauge delta -7.11e-15 naive delta 2.6345e-04 null delta 2.06e-12 linear error -1.6337e-06
+R 2.0 mu 0.0002000 tau 62.9950995916 gauge delta -7.11e-15 naive delta 1.3182e-04 null delta 2.10e-12 linear error -4.0837e-07
+R 2.0 mu 0.0001000 tau 62.9975498979 gauge delta 0.00e+00 naive delta 6.5936e-05 null delta 2.43e-12 linear error -1.0209e-07
+R 2.0 mu 0.0000500 tau 62.9987749745 gauge delta 0.00e+00 naive delta 3.2974e-05 null delta 5.34e-12 linear error -2.5521e-08
+branch intervals [62.9776 62.9902] total 1.000000000000
+source plus probability 0.9133812079, minus 0.0866187921
+source plus L1 difference from incoherent prediction 0.4270543017
+levels 8 outside 0.04 0.42498554
+levels 24 outside 0.04 0.09663962
+levels 96 outside 0.04 0.02526808
+levels 384 outside 0.04 0.00660483
+Sun Dec 20 17:52:24 UTC 2026
