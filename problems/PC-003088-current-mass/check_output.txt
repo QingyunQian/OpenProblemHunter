@@ -1,0 +1,12 @@
+Sun Dec 20 19:05:56 UTC 2026
+Python 3.12.3
+dense moments [(1, 1)] 8 64
+dense moments [(1, 3), (2, 1)] 104 4288
+Dirichlet identity 1 passed
+Dirichlet identity 7 passed
+Dirichlet identity 35 passed
+s 0.1 F 0.68499445
+s 0.01 F 0.70463753
+s 0.001 F 0.70685709
+s 0.0001 F 0.70708178
+Sun Dec 20 19:05:57 UTC 2026
