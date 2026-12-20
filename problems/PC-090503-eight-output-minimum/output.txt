@@ -1,0 +1,22 @@
+aff.cpp: OK
+bliss.zip: OK
+Distinct cubic classes 3486 orbit mass 18446744073709551616
+Weight, affine rank, counts [((48, 6, 'pointings'), 3), ((48, 6, 'supports'), 1), ((48, 7, 'pointings'), 1772), ((48, 7, 'supports'), 98), ((56, 7, 'pointings'), 7869), ((56, 7, 'supports'), 402)]
+Prior construction verified, 56 sites, rank 15, logical outputs 8, weight-three errors 224
+mode 8 jobs 1 accepted spaces 1
+mode 9 jobs 7869 accepted spaces 0
+mode 7 jobs 1772 accepted spaces 0
+mode 6 jobs 1772 accepted spaces 926277
+Local choices 300573, spaces 926277, compatible quadruples 746248
+Gram rank 0 count 0
+Gram rank 1 count 0
+Gram rank 2 count 0
+Gram rank 3 count 13465
+Gram rank 4 count 0
+Gram rank 5 count 732783
+Gram rank 6 count 0
+Gram rank 7 count 0
+Gram rank 8 count 0
+Gram rank 9 count 0
+Gram rank 10 count 0
+All checks passed.
