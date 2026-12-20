@@ -1,0 +1,16 @@
+Sun Dec 20 16:50:24 UTC 2026
+Python 3.12.3
+individual and combined traces 0.33616576145413796 0.4516984686878403 0.3939321150709891
+dimension block matched 2 4 24
+dimension block matched 2 31 105
+dimension block matched 2 124 384
+dimension block matched 2 511 1545
+dimension block matched 3 4 24
+dimension block matched 3 31 105
+dimension block matched 3 124 384
+dimension block matched 3 511 1545
+outer, low, middle bounds, high, inner 2.4607454080820816e-10 3.906249999999999e-09 1.1962890624999995e-08 6.274729708282565e-05 0.00025 0.0005625
+outer, low, middle bounds, high, inner 1.722574234008789e-05 0.000244140625 0.0007476806640625 0.0166168212890625 0.0625 0.140625
+outer, low, middle bounds, high, inner 0.000308990478515625 0.00390625 0.011962890625 0.070556640625 0.25 0.5625
+outer, low, middle bounds, high, inner 0.006103515625 0.0625 0.19140625 0.31640625 1.0 2.25
+Sun Dec 20 16:50:24 UTC 2026
