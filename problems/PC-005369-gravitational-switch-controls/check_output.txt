@@ -1,0 +1,4 @@
+wait, gate gap, least control separation 1000 1.003007 -0.996993
+wait, gate gap, least control separation 100000 100.300702 98.300702
+256 independent settings, opposite phase on tied X,Z
+4 shared-environment Kraus blocks
