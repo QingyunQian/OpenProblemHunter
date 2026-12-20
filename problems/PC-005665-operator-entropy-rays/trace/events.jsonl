@@ -1,0 +1,3 @@
+{"date":"2026-12-20","tool":"web.run","input":"arXiv:2603.05656, 2601.12446","result":"Operator entropies and spin-chain diagnostics."}
+{"utc":"2026-12-20T08:36:38Z","tool":"gh issue list","search":"\"operator entanglement\" in:title","output":[]}
+{"utc":"2026-12-20T08:43:08Z","command":"python3 -B verify.py","output":"1 periods, cross-cut Schmidt rank 1\n2 periods, cross-cut Schmidt rank 2\n3 periods, cross-cut Schmidt rank 4\n4 periods, cross-cut Schmidt rank 8\n5 periods, cross-cut Schmidt rank 16\n19 barrier tail tests passed"}

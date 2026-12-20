@@ -1,0 +1,6 @@
+1 periods, cross-cut Schmidt rank 1
+2 periods, cross-cut Schmidt rank 2
+3 periods, cross-cut Schmidt rank 4
+4 periods, cross-cut Schmidt rank 8
+5 periods, cross-cut Schmidt rank 16
+19 barrier tail tests passed
