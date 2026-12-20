@@ -1,0 +1,2 @@
+Sun Dec 20 16:01:11 UTC 2026
+PC-15025. Fixed 1.4+1.4, BSk22 and two hybrid families. Resolve both oscillator branches and compare all pairs.
