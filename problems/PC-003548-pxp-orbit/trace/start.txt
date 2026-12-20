@@ -1,0 +1,2 @@
+Sun Dec 20 10:25:55 UTC 2026
+PC-3548. Fixed orbit, leakage and varying variational stability. Test on the periodic PXP chain through length 32 and compare symmetry-reduced exact data and variational spectra.
