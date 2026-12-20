@@ -1,0 +1,2 @@
+Sun Dec 20 14:54:25 UTC 2026
+PC-3675. Compile local planar cube checks for a quadratic seven-bit evaluation code, include the repeated output and compare conditional logical error at nonzero circuit rates.

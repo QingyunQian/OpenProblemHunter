@@ -1,0 +1,12 @@
+Sun Dec 20 15:00:02 UTC 2026
+Python 3.12.3
+wires 952 independent checks 753 ticks 311 operations {'+': 753, '0': 14466, 'C': 34601, 'X': 753}
+active wire slots 85174 live idle slots 304869 max visits 11 footprint 112 x 38
+all 8 phase identities and degree-2 divisibility checked
+distance-four undetected nontrivial weight-four masks 8256
+conditional error floor (min over all 128 syndromes) 8.289106574576e-09
+dirty round bound 0.08822269, all dirty 1.73031088635e-15, q0 0.00020154, q 0.00120154
+7-block bad masks 7.47520370162e-15, output tail 2.35787192786e-35, no-fault acceptance bound 0.112332392307
+baseline conditional logical infidelity upper 8.19488875732e-14
+with additional faults 5.46441e-11, conditional upper 4.86532018227e-10
+Sun Dec 20 15:00:03 UTC 2026
