@@ -1,0 +1,2 @@
+29 kernel equations, 37 zero moments, right side 1
+path and product fiber tests passed for L=1..8

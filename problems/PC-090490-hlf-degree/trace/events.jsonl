@@ -1,0 +1,5 @@
+{"utc":"2026-12-20T16:26:12Z","command":"python3 grid.py","excerpt":"14976 constraints. 2 None, 3 None, 4 None. Degree 5 system solved."}
+{"utc":"2026-12-20T16:28:08Z","command":"python3 - [edge degree search]","excerpt":"0 False\n1 False\n2 False\n3 True"}
+{"utc":"2026-12-20T16:30:11Z","command":"python3 -B smallgrid.py","excerpt":"8 degree >= 3 diag 7 len 29"}
+{"utc":"2026-12-20T16:32:23Z","command":"python3 h8.py","excerpt":"Full 29-row relation exported in verify.py."}
+{"utc":"2026-12-20T16:35:32Z","command":"python3 -B verify.py","output":"29 kernel equations, 37 zero moments, right side 1\npath and product fiber tests passed for L=1..8"}
