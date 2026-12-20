@@ -1,0 +1,2 @@
+Sun Dec 20 11:40:50 UTC 2026
+PC-2575. Bound the full measurement instrument error using covariance interpolation, a damped Fock cutoff, and causal CP time steps. Test on parity-controlled photon counts.
