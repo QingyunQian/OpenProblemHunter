@@ -1,0 +1,16 @@
+r gates M w e n4 lower4 n3 lower3 test
+2 2 4 15 4 61 8 241 9 full orbit
+3 5 16 47 7 189 11 753 12 full orbit
+4 8 16 55 8 221 12 881 13 full orbit
+5 11 32 95 10 381 14 1521 15 full orbit
+6 14 32 103 11 413 15 1649 16 full orbit
+7 17 64 175 13 701 17 2801 18 full orbit
+8 20 64 183 14 733 18 2929 19 full orbit
+9 23 64 191 15 765 19 3057 20 full orbit
+12 32 64 215 18 861 22 3441 23 five increments
+20 56 128 407 27 1629 31 6513 32 five increments
+32 92 256 759 40 3037 44 12145 45 five increments
+r 2 k 4 word size 64 all four branches flip the high counter bit
+r 2 k 3 word size 128 all four branches flip the high counter bit
+r 3 k 4 word size 512 all four branches flip the high counter bit
+r 3 k 3 word size 1024 all four branches flip the high counter bit
