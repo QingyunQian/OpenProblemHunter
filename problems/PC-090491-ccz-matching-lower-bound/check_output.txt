@@ -1,0 +1,10 @@
+pairs tested 13203 survive necessary conditions 4729
+largest r 65
+minimum surviving ratio 237/32
+close cases before slack-two tests [(56, 138), (57, 140), (64, 158), (65, 160), (66, 162)]
+excluded m, k, degree 160 1 160
+excluded m, k, degree 160 2 79
+excluded m, k, degree 162 1 162
+excluded m, k, degree 162 2 80
+excluded m, k, degree 162 4 39
+remaining endpoint r=64, m=158, length sum=474 (necessary only)

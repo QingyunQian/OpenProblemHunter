@@ -1,0 +1,4 @@
+{"utc":"2026-12-20T15:23:53Z","command":"python3 -B ccz.py","excerpt":"2 66 [(Fraction(81, 11), 66, 7, 162), (Fraction(140, 19), 57, 6, 140), (Fraction(96, 13), 65, 7, 160)","stage":"Before the slack-two obstruction."}
+{"utc":"2026-12-20T15:28:18Z","command":"python3 - [filter with Fraction(3*m,r)<Fraction(141,19)]","excerpt":"64 7 158 2 237/32\n65 7 159 1 477/65\n65 7 160 2 96/13\n66 7 161 1 161/22\n66 7 162 2 81/11"}
+{"utc":"2026-12-20T15:29:36Z","command":"python3 -B - < verify.py","excerpt":"largest r 65\nminimum surviving ratio 237/32","error":"AssertionError at line 76 in the first expected list."}
+{"utc":"2026-12-20T15:29:52Z","command":"python3 -B - < verify.py","excerpt":"close cases before slack-two tests [(56, 138), (57, 140), (64, 158), (65, 160), (66, 162)]","exit":0}
