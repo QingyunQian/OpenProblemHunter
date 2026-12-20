@@ -1,1 +1,1 @@
-[New problem] Can a fixed binary translation-invariant cell saturate the classical two-dimensional locality bound?
+[New problem] Can fixed binary translation-invariant torus checks achieve linear dimension and quadratic distance?

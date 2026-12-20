@@ -1,1 +1,1 @@
-[New problem] What is the optimal expected T-count scaling for adaptive Clifford+T synthesis of single and parallel Z-rotations?
+[New problem] Sharp worst-angle expected T cost of adaptive single-qubit Z rotations

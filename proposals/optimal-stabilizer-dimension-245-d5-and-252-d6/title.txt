@@ -1,1 +1,1 @@
-[New problem] What is the maximum logical dimension of qubit stabilizer codes at (n, d) = (245, 5) and (252, 6)?
+[New problem] Maximum stabilizer logical qubit counts at (245,5) and (252,6)

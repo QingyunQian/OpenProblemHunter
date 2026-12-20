@@ -1,23 +1,4 @@
-#!/usr/bin/env python3
-"""Independent calibration and verification suite for adaptive Clifford+T synthesis of
-single and parallel Z-rotations R_z(theta)^{otimes m}.
-
-Verifies:
-1. Exact Repeat-Until-Success (RUS) circuit (Nielsen-Chuang Ex. 4.41; Paetznick-Svore 2014)
-   realizing R_z(theta) with cos(theta)=3/5, sin(theta)=4/5 (z = (3+4i)/5, equivalent to
-   (4+3i)/5 up to S) with exact success probability 5/8 on every input state, zero
-   approximation error on success, and exact Z recovery on failure.
-2. Exact Hamming-weight phasing (Gidney 2018; Kivlichan et al. 2020) identity on all 2^m
-   computational basis states for m = 1..8, verifying exact AND count m - w_H(m), T-count
-   4*(m - w_H(m)), and floor(log2(m)) + 1 binary-weighted angles.
-3. Exact Beverland et al. (2020, Prop. A.13) catalytic/parallel rotation reduction identity
-   for 2k+1 copies of exp(i theta |1><1|) -> 1 copy + k copies of exp(i 2 theta |1><1|) + k CCZ.
-4. Quantitative calibration of Motlagh & Azad (Dec 2026, arXiv:2612.13839v1, Theorem 1)
-   lower-bound coefficients 1/(2^{m+1} log2(1+sqrt(2))) for m = 0, 1, 3 catalysts,
-   confirming the strict catalyst separation 0.290 < 0.39322, alongside Ross-Selinger,
-   Bocharov-Roetteler-Svore, Kliuchnikov et al. (2023), and live QArena rotbank records.
-"""
-
+"""Numerical checks of finite identities and lower-bound constants."""
 from __future__ import annotations
 
 import cmath
@@ -166,8 +147,8 @@ def verify_beverland_prop_a13() -> None:
 
 
 def verify_motlagh_azad_bounds_and_calibration() -> None:
-    """Verify Motlagh & Azad (Dec 2026, arXiv:2612.13839v1, Theorem 1) lower bounds and
-    calibrate against all published upper bounds and live QArena rotbank records."""
+    """Evaluate Motlagh & Azad (Dec 2026, arXiv:2612.13839v1, Theorem 1) lower bounds and
+    display empirical references separately."""
     u = 1.0 + math.sqrt(2.0)
     log2_u = math.log2(u)
     print("\n=== Single-Qubit Adaptive Z-Rotation Leading Coefficient Calibration (per log2(1/eps)) ===")
@@ -181,22 +162,13 @@ def verify_motlagh_azad_bounds_and_calibration() -> None:
         assert abs(round(a_lb, 5) - ea) <= 1e-5, f"m={m_cat}: a_lb={a_lb} vs {ea}"
         print(f"  m={m_cat} catalysts (Motlagh-Azad 2026 Thm. 1): worst-case LB = {w_lb:.5f}, angle-avg LB = {a_lb:.5f}")
 
-    # Confirm strict provable separation between 3-catalyst upper bound (0.290) and catalyst-free worst-case LB (0.39322)
-    c_free_lb = 1.0 / (2.0 * log2_u)
-    assert 0.290 < c_free_lb < 0.53 < 1.0 < 1.15 < 3.0
-    assert (1.0 / 7.0) < (1.0 / 6.0) < c_free_lb
-    print(f"  [PASS] Strict hierarchy verified: 1/7 ({1/7:.4f}) < 1/6 ({1/6:.4f}) < 3-cat UB (0.290) < 0-cat LB ({c_free_lb:.5f}) < Kliuchnikov mixed-fallback (0.53) < BRS fallback (1.00) < BRS RUS (1.15) < Ross-Selinger unitary (3.00)")
-
-    # Calibrate QArena rotbank empirical scaling on rot4-ring-a3 (eps = 2^{-10}, 2^{-20}, 2^{-30})
-    ring_pts = [(10, 142.115088), (20, 222.417661), (30, 296.222966)]
-    slope_10_20 = (ring_pts[1][1] - ring_pts[0][1]) / 10.0
-    slope_20_30 = (ring_pts[2][1] - ring_pts[1][1]) / 10.0
-    print(f"\n=== Live QArena rotbank Calibration ===")
-    print(f"  rot4-repeat-a3 (z=(4+3i)/5, a<=3): det HWP baseline=218 -> QArena RUS=88.519628 at BOTH eps=2^-20 and 2^-30 (exact zero-error RUS)")
-    print(f"  rot4-ring-a3 (Z+ZZ ring, a<=3): 142.12 (2^-10) -> 222.42 (2^-20) -> 296.22 (2^-30) | incremental slopes: {slope_10_20:.2f}, {slope_20_30:.2f} T/bit")
-    assert 7.0 < slope_20_30 < slope_10_20 < 9.0
-
-
+    print("Empirical mean slopes only: 1.15, 0.53, 0.327, 0.290")
+    # Two-attempt retry check. The worst-state expected cost takes the
+    # largest eigenvalue of 3 I + 4 diag(1/4, 3/4).
+    costs=[3+4*Fraction(i,4) for i in (1,3)]
+    assert max(costs)==6 and sum(costs)/2==5
+    print("Worst input costs 6 versus mixed input 5")
+    
 def main() -> None:
     t0 = time.perf_counter()
     print("=== Calibration Suite: Adaptive Clifford+T Synthesis of Single & Parallel Z-Rotations ===")

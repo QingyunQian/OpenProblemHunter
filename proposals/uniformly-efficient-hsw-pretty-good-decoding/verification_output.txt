@@ -1,2 +1,3 @@
 4 support and failure normalization passed, target TV 0.0625
 8 support and failure normalization passed, target TV 0.015625
+Inclusive type ties and independent-flag clean block passed

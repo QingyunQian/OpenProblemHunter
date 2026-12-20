@@ -210,7 +210,7 @@ def pauli_to_str(x: int, z: int, n: int) -> str:
 def verify_stabilizer_code(generators: list[str], n: int, target_d: int) -> dict:
     """Check Rules 1-4 (format, commutation, GF(2) independence, exact distance >= target_d)."""
     m = len(generators)
-    if m < 1 or m > n:
+    if m < 1 or m >= n:
         return {"ok": False, "rule": "format", "detail": f"Invalid generator count m={m}"}
     try:
         gens = [parse_pauli(s, n) for s in generators]
@@ -408,9 +408,11 @@ def main() -> None:
     args = ap.parse_args()
     if args.check_json:
         data = json.load(open(args.check_json, encoding="utf-8"))
+        if (args.n,args.d) not in {(245,5),(252,6)}: ap.error("select one benchmark pair")
         res = verify_stabilizer_code(data["stabilizers"], args.n, args.d)
         print(json.dumps(res, indent=2))
         sys.exit(0 if res["ok"] else 1)
+    assert not verify_stabilizer_code(["Z"],1,1)["ok"]
     run_calibration()
 
 

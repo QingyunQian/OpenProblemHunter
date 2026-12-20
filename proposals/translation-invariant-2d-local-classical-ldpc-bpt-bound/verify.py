@@ -13,3 +13,10 @@ for L in range(3,14):
     if L%2==0:
         alt=sum(1<<i for i in range(0,L,2))
         assert update(alt)==0 and weight(alt)==L//2 and d<=L//2
+
+# All horizontal equality checks. Restriction loses the last row.
+for L in range(3,13):
+    word=((1<<L)-1)<<(L*(L-1))
+    assert all(((word>>i)^(word>>(i+1)))&1==0 for i in range(L*L) if i%L<L-1)
+    assert word.bit_count()==L and word&((1<<(L*(L-1)))-1)==0
+print("Open horizontal repetition: boundary word and restriction passed")

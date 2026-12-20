@@ -19,3 +19,22 @@ for n in [4,8]:
         povm=[float(S==0)]+[x/S if S else 0 for x in G]
         assert abs(sum(povm)-1)<1e-12
     print(n,"support and failure normalization passed, target TV",1/n**2)
+
+from fractions import Fraction as F
+# A dyadic test spectrum (1/2,1/4,1/4) has entropy 3/2.
+# Total surprisal of a length-n type with b rare letters is n+b.
+for n in [4,8,12]:
+    for b in range(n+1):
+        inside = abs(F(n+b,n)-F(3,2)) <= F(1,4)
+        assert inside == (n <= 4*b <= 3*n)
+    assert all(abs(F(n+b,n)-F(3,2))==F(1,4) for b in (n//4,3*n//4))
+# Noncommuting P,Q. A fresh flag per projection avoids coherent leakage back.
+P=np.diag([1.,0.])
+Q=np.ones((2,2))/2
+anc=np.eye(8)
+U=np.eye(16)
+for bit,A in enumerate([P,Q,P]):
+    U=(np.kron(A,anc)+np.kron(np.eye(2)-A,anc[:,np.arange(8)^(1<<bit)]))@U
+assert np.allclose(U.T@U,np.eye(16))
+assert np.linalg.norm(U[::8,::8]-P@Q@P,ord=2)==0
+print("Inclusive type ties and independent-flag clean block passed")
