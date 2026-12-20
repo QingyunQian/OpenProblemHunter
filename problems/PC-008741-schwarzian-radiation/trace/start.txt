@@ -1,0 +1,2 @@
+Sun Dec 20 11:07:47 UTC 2026
+PC-8741. Distinguish spherical JT data from neutral-channel inputs. Match area-normalized spectra, verify jump law and moments, test invisible Weyl invariant.
