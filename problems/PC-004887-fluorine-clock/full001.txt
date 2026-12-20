@@ -1,0 +1,8 @@
+Sun Dec 20 10:54:09 UTC 2026
+Python 3.12.3
+diagonalizing 0 (6144, 6144)
+0 min purity 1.0000000000 excluded trace 1.508205e-11
+diagonalizing 1 (4096, 4096)
+1 min purity 0.9999999876 excluded trace 3.527173e-09
+carrier missing weight 3.542255e-09 center_Hz 0.005015275
+Sun Dec 20 10:58:58 UTC 2026

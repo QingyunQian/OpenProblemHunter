@@ -1,0 +1,28 @@
+Sun Dec 20 10:59:00 UTC 2026
+Python 3.12.3
+core 0 rms 516.01091 mot4 9.3804221e+10
+axis 0 D* <= 29949.305 M <= 695.126 R <= 64865.962 threshold <= 20453.741
+alpha 60000.0 center gain lower 2.2151e-07 equivalent width drop lower Hz 0.0265812
+alpha 100000.0 center gain lower 4.75098e-08 equivalent width drop lower Hz 0.00950197
+full 0 lost=8.34e-08 C 0.986946 0.948617 0.805808 0.377409 0.053558 0.692610 W 1468.36/3 1789.36/1 2671.63/1
+axis 0 max real C discrepancy 8.87407e-05 W500 difference -0.00927929
+axis 0 scale 0 static W500 1802.004 dynamic W500 1791.640 C(0.2ms) 0.8050711
+axis 0 scale 0.01 static W500 1800.386 dynamic W500 1790.034 C(0.2ms) 0.8055913
+axis 0 scale 0.1 static W500 1799.811 dynamic W500 1789.464 C(0.2ms) 0.8057759
+axis 0 scale 0.5 static W500 1799.728 dynamic W500 1789.381 C(0.2ms) 0.8058028
+axis 0 scale 1 static W500 1799.717 dynamic W500 1789.370 C(0.2ms) 0.8058063
+axis 0 scale 2 static W500 1799.711 dynamic W500 1789.365 C(0.2ms) 0.8058081
+core 1 rms 1331.16248 mot4 1.329669e+13
+axis 1 D* <= 27366.488 M <= 1388.634 R <= 61647.718 threshold <= 38132.091
+alpha 60000.0 center gain lower 6.52349e-07 equivalent width drop lower Hz 0.0782819
+alpha 100000.0 center gain lower 1.80548e-07 equivalent width drop lower Hz 0.0361095
+full 1 lost=8.59e-07 C 0.919663 0.731060 0.319872 0.025849 0.067104 0.005880 W 2709.86/1 2995.72/1 3671.19/1
+axis 1 max real C discrepancy 2.8237e-05 W500 difference -0.00805435
+axis 1 scale 0 static W500 4939.422 dynamic W500 4381.391 C(0.2ms) 0.0767179
+axis 1 scale 0.01 static W500 3567.160 dynamic W500 3028.476 C(0.2ms) 0.3111232
+axis 1 scale 0.1 static W500 3546.587 dynamic W500 3001.672 C(0.2ms) 0.3182546
+axis 1 scale 0.5 static W500 3542.020 dynamic W500 2996.420 C(0.2ms) 0.3196814
+axis 1 scale 1 static W500 3541.416 dynamic W500 2995.729 C(0.2ms) 0.3198696
+axis 1 scale 2 static W500 3541.111 dynamic W500 2995.380 C(0.2ms) 0.3199646
+OK
+Sun Dec 20 10:59:05 UTC 2026

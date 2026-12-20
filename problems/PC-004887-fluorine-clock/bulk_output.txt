@@ -1,0 +1,41 @@
+Sun Dec 20 10:55:18 UTC 2026
+Python 3.12.3
+mom 0 1 rms 516.01091 Hz upper 9718.15725 st4 1.417965e+11 mot4 9.380422e+10 tc_us 268.143840
+mom 0 2 rms 662.84643 Hz upper 1689.37069 st4 5.049117e+11 mot4 5.338643e+12 tc_us 45.658075
+mom 0 4 rms 686.15921 Hz upper 764.05441 st4 5.907465e+11 mot4 7.044725e+12 tc_us 41.144616
+mom 0 8 rms 689.29531 Hz upper 695.12616 st4 6.029875e+11 mot4 7.151305e+12 tc_us 41.023510
+mom 0 16 rms 689.69653 Hz upper 690.23800 st4 6.045657e+11 mot4 7.15987e+12 tc_us 41.022829
+mom 0 24 rms 689.73711 Hz upper 689.88179 st4 6.047255e+11 mot4 7.16061e+12 tc_us 41.023123
+qscale 0 0 rms 690.6982 tc_us 41.0235
+qscale 0 0.01 rms 689.7057 tc_us 41.0235
+qscale 0 0.1 rms 689.3534 tc_us 41.0235
+qscale 0 0.5 rms 689.3020 tc_us 41.0235
+qscale 0 1 rms 689.2953 tc_us 41.0235
+qscale 0 2 rms 689.2919 tc_us 41.0235
+mom 1 1 rms 1331.16248 Hz upper 9778.30487 st4 7.994337e+12 mot4 1.329669e+13 tc_us 58.100440
+mom 1 2 rms 1377.02598 Hz upper 2074.19119 st4 9.358819e+12 mot4 2.72474e+13 tc_us 41.985537
+mom 1 4 rms 1384.67961 Hz upper 1424.74657 st4 9.600626e+12 mot4 2.915578e+13 tc_us 40.813809
+mom 1 8 rms 1385.73420 Hz upper 1388.63353 st4 9.634262e+12 mot4 2.934229e+13 tc_us 40.714871
+mom 1 16 rms 1385.86973 Hz upper 1386.13833 st4 9.638591e+12 mot4 2.936277e+13 tc_us 40.704653
+mom 1 24 rms 1385.88345 Hz upper 1385.95521 st4 9.639029e+12 mot4 2.936475e+13 tc_us 40.703681
+qscale 1 0 rms 1881.1621 tc_us 42.3475
+qscale 1 0.01 rms 1398.1615 tc_us 41.1686
+qscale 1 0.1 rms 1388.2161 tc_us 40.7697
+qscale 1 0.5 rms 1386.0242 tc_us 40.7211
+qscale 1 1 rms 1385.7342 tc_us 40.7149
+qscale 1 2 rms 1385.5878 tc_us 40.7117
+exterior 6 0 0 sigma 500 width 2070.632 intervals 1 C near .1 .2 .4 .8 ms [0.910187 0.682071 0.190678 0.004438]
+exterior 12 0 0 sigma 500 width 2072.244 intervals 1 C near .1 .2 .4 .8 ms [0.909953 0.68137  0.189895 0.004366]
+exterior 6 10 0 sigma 500 width 2062.977 intervals 1 C near .1 .2 .4 .8 ms [0.910438 0.683527 0.194555 0.003511]
+exterior 12 10 0 sigma 500 width 2064.604 intervals 1 C near .1 .2 .4 .8 ms [0.910204 0.682824 0.193756 0.003453]
+exterior 6 14 0 sigma 500 width 2055.951 intervals 1 C near .1 .2 .4 .8 ms [0.910722 0.685242 0.198105 0.00369 ]
+exterior 12 14 0 sigma 500 width 2057.587 intervals 1 C near .1 .2 .4 .8 ms [0.910488 0.684538 0.197292 0.00363 ]
+exterior 6 0 1 sigma 500 width 3678.947 intervals 1 C near .1 .2 .4 .8 ms [6.77987e-01 1.83245e-01 6.00000e-06 3.40860e-02]
+exterior 12 0 1 sigma 500 width 3679.628 intervals 1 C near .1 .2 .4 .8 ms [6.77869e-01 1.83118e-01 6.00000e-06 3.37070e-02]
+exterior 6 10 1 sigma 500 width 3147.452 intervals 1 C near .1 .2 .4 .8 ms [0.710047 0.284597 0.016148 0.009673]
+exterior 12 10 1 sigma 500 width 3148.313 intervals 1 C near .1 .2 .4 .8 ms [0.709923 0.284398 0.016103 0.009566]
+exterior 6 14 1 sigma 500 width 3147.400 intervals 1 C near .1 .2 .4 .8 ms [0.710405 0.288388 0.010067 0.004515]
+exterior 12 14 1 sigma 500 width 3148.220 intervals 1 C near .1 .2 .4 .8 ms [0.710281 0.288187 0.010039 0.004465]
+exterior 6 -14 1 sigma 500 width 3082.224 intervals 1 C near .1 .2 .4 .8 ms [0.712792 0.297379 0.017248 0.002166]
+exterior 12 -14 1 sigma 500 width 3083.107 intervals 1 C near .1 .2 .4 .8 ms [0.712668 0.297171 0.0172   0.002142]
+Sun Dec 20 10:55:21 UTC 2026

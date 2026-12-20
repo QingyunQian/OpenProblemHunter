@@ -1,0 +1,9 @@
+# Development record
+
+The [starting record](trace/start.txt) is dated 20 December 2026, 10:45:39 UTC. The site and line choices are described in [the calculation](proof.md). The [colloquium](https://arxiv.org/abs/2606.11048) motivates separating bath memory from static inhomogeneity. We used the nominal right-angle defect as a benchmark while keeping site assignment and broadening from other sources separate. [Li et al.](https://arxiv.org/abs/2610.04205) consider inhomogeneous linewidths and [Pimon et al.](https://arxiv.org/abs/2612.15403) discuss thermal fluorine motion. Our sites stay fixed. The dynamics here are nuclear spin flips and conditional phase evolution.
+
+The initial axial calculation exposed a magic-angle cancellation. A tilted field was added as the main test. The axial and tilted ten-spin nonsecular spectra were calculated separately. Conditional diagonalization then made the fourteen-spin comparison practical. In view of the difference between the finite core and the bulk fourth moment, we report a separate resolution-dependent sign bound valid with a moving exterior. We make no millisecond bulk convergence claim.
+
+The [selected tool record](trace/development.jsonl) contains code and text drafts, intermediate commands and captured outputs. It omits some patches and searches. The work paths and host identifiers are masked. Timestamps appear where the commands emitted them. Long jobs ran concurrently, so order of completion differs from start order. The final independent-directory replay started at 10:54:09 UTC and the verification driver finished at 10:59:05 UTC. Numerical tables and the figure were compared to the first run. The chart ordinate limit was expanded before the final rendering. Final files in this directory supersede early drafts.
+
+This is a retrospective summary. OpenAI Codex assisted with literature checks, derivations, code, testing and drafting. All computations and plotting ran on a remote CPU.
