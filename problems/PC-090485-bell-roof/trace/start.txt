@@ -1,0 +1,2 @@
+Sun Dec 20 14:30:44 UTC 2026
+PC-90485. Test a two-sided discretization on the occupied Weyl face, exact evaluation on two-point edges and a noncommuting qutrit triangle.
