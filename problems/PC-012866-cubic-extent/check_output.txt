@@ -1,0 +1,11 @@
+Sun Dec 20 09:53:13 UTC 2026
+Python 3.12.3
+all five-vertex cubic parts, m=1,2 [('blocks', 120), ('cosets', 1928)]
+seeded 8 2 [('cosets', 24)]
+seeded 17 2 [('pencil', 18)]
+seeded 26 3 [('pencil', 6)]
+matching 12 1 blocks
+matching 30 2 blocks
+matching 54 3 blocks
+OK
+Sun Dec 20 09:53:44 UTC 2026

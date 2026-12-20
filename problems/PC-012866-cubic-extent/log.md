@@ -1,0 +1,7 @@
+# Work record
+
+[The earlier scope challenge](https://github.com/OpenRSI-Foundation/physics-commons/issues/2954) by QingyunQian distinguishes extent from sampling. Our chosen target here is extent. The difficulty is that a large instance with slowly growing tensor complexity might still allow polynomial extent. The key was to find a much smaller induced witness. Low-rank contractions give disjoint blocks after restriction to radicals. In the high-rank case a triangular table can be cleared in the first argument alone. The separate higher-arity argument uses thinning and conditioning, with pair incidence needed only for the larger edges. Sources and comparison appear at the end of the [proof](proof.md).
+
+[Checkpoint](trace/start.txt) at 09:50:40 UTC on 20 December 2026. [Tests](check_output.txt) ran from 09:53:13 to 09:53:44 UTC on a remote CPU. All 1,024 cubic parts on five vertices were run at both parameters. The random and matching cases exercise the two branches of the diagonal construction. The checks cover cubic certificates. They do not implement the higher-arity induction.
+
+[Selected development records](trace/development.jsonl) include the checkpoint, code and proof writes and the test command with output. Machine identifiers and work paths are masked. Individual wall clock stamps are included where emitted. Other activity is omitted. This summary is retrospective. OpenAI Codex assisted with the mathematics, literature search, code and writing.
