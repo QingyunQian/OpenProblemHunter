@@ -1,0 +1,2 @@
+Sun Dec 20 17:23:43 UTC 2026
+PC-90499. Check inner typical compression and averaged outer Reed-Solomon pair errors, deterministic construction and uniform compilation.

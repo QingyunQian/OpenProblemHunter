@@ -1,0 +1,9 @@
+# PC-90499 · Work record
+
+The [proposal and revisions](https://github.com/OpenRSI-Foundation/physics-commons/issues/3523) specify an average TV comparison, a deterministic constructor and compulsory access circuits. The proposal already gives the point-mass comparison. We focused on the global conditional window because its width grows with the entire code length, including for competitors differing on very few inner blocks.
+
+* [Start record](trace/start.txt). Set up an independent test of the weight cap, the two rate constraints and the difference grouping on polynomial evaluations.
+* [Execution output](check_output.txt). Tested the rational rate inequalities including floors. Compared the matching expansion with all eight-label permutations through the third moment. Enumerated every pair over a four-element field at all four dimensions and compared the weighted sum with grouping by difference, using directed nonsymmetric entries. Checked a two-projection cap with a noncommuting qubit ensemble. These tests deliberately use small dimensions, including cases where a bound exceeds one.
+* [Written argument](proof.md). The packing estimate uses an average over actual messages at each fixed difference. A bounded moment of random perfect matchings permits deterministic relabeling. The rate choice equalizes the near and far error exponents. The operator proof charges the smoothing error only once. The physical decoder uses sequential short tests and interpolation.
+
+[Selected command records](trace/development.jsonl) include the code, run and drafting steps. The host alias and workspace were generalized. Timing information appears in the captured command output. The record is partial and does not contain a complete native chat export. There were no randomized searches or model fine-tuning. The computations were on a remote CPU.

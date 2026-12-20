@@ -1,0 +1,13 @@
+Sun Dec 20 17:25:20 UTC 2026
+Python 3.12.3
+exact rate and floor inequalities 31418
+matching total moment 1 462
+matching total moment 2 157214/5
+matching total moment 3 11012434/5
+permutation potential 11012434/5 -> 2054952 labeling (0, 1, 2, 4, 3, 5, 6, 7)
+GF4 K 1 buckets [(4, 3)] cross 106691/1073741824 support bound 5/16
+GF4 K 2 buckets [(3, 12), (4, 3)] cross 14410451/4294967296 support bound 25/128
+GF4 K 3 buckets [(2, 18), (3, 24), (4, 21)] cross 1482065477/17179869184 support bound 425/2048
+GF4 K 4 buckets [(1, 12), (2, 54), (3, 108), (4, 81)] cross 72482864625/68719476736 support bound 128945/65536
+noncommuting b=5 cap OK, mean at most 0.04513792, reference bound 0.35355339
+Sun Dec 20 17:25:25 UTC 2026
