@@ -1,0 +1,4 @@
+Sun Dec 20 19:46:58 UTC 2026
+Python 3.12.3
+blocks/L14-W3.npz 60
+Sun Dec 20 19:46:58 UTC 2026

@@ -1,0 +1,16 @@
+Sun Dec 20 19:34:32 UTC 2026
+Python 3.12.3
+blocks/L14-W1.npz 60
+L10-W0.6 rate bounds, frozen [0.04107 0.04209 0.04316 0.19856] valid 1.000 interval [0.04141 0.0428 ] max cross 0.0039
+L10-W1.5 rate bounds, frozen [    nan     nan     nan 0.58489] valid 0.000 interval - max cross 0.0144
+L10-W1 rate bounds, frozen [    nan 0.01102 0.01333 0.35682] valid 1.000 interval [0.0105  0.01144] max cross 0.0038
+L10-W2 rate bounds, frozen [    nan     nan     nan 0.74505] valid 0.000 interval - max cross 0.0022
+L10-W3 rate bounds, frozen [    nan     nan     nan 0.90377] valid 0.000 interval - max cross 0.0108
+L12-W0.6 rate bounds, frozen [0.02829 0.02927 0.03014 0.1052 ] valid 1.000 interval [0.02861 0.02978] max cross 0.0019
+L12-W1.5 rate bounds, frozen [    nan     nan     nan 0.51546] valid 0.000 interval - max cross 0.0339
+L12-W1 rate bounds, frozen [0.00887 0.01037 0.0116  0.23973] valid 1.000 interval [0.01001 0.01072] max cross 0.0038
+L12-W2 rate bounds, frozen [    nan     nan     nan 0.73002] valid 0.000 interval - max cross 0.0043
+L12-W3 rate bounds, frozen [   nan    nan    nan 0.9143] valid 0.000 interval - max cross 0.0049
+L14-W0.6 rate bounds, frozen [0.02037 0.02131 0.02214 0.04514] valid 1.000 interval [0.02045 0.02205] max cross 0.0129
+L14-W1 rate bounds, frozen [0.00724 0.00838 0.00936 0.12398] valid 1.000 interval [0.00792 0.0088 ] max cross 0.0062
+Sun Dec 20 19:34:34 UTC 2026

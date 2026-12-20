@@ -1,0 +1,8 @@
+Sun Dec 20 19:42:55 UTC 2026
+Python 3.12.3
+observable 1 width 8 blocks 18223 e 9.73258e+25 four-test bound 4.10991e-26
+observable 1 width 4 blocks 22950 e 2240.18 four-test bound 0.00178557
+observable 0 width 4 blocks 22950 e 450.321 four-test bound 0.00888256
+observable 2 width 8 blocks 18223 e 3.53553e+12 four-test bound 1.13137e-12
+mean e 2.43315e+25 global bound 4.10991e-26
+Sun Dec 20 19:43:44 UTC 2026

@@ -1,0 +1,6 @@
+Sun Dec 20 19:36:07 UTC 2026
+Python 3.12.3
+signed fraction 0.054697, conditional z 22.14075, two-test Chebyshev upper 0.004080
+signed fraction 0.054954, conditional z 22.24781, two-test Chebyshev upper 0.004041
+largest paired relaxation quadrature difference 0.00001393
+Sun Dec 20 19:36:38 UTC 2026

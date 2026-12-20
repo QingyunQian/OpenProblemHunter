@@ -1,0 +1,2 @@
+Sun Dec 20 19:11:46 UTC 2026
+PC-4547. Measure ramp, spectral plateau, coupled density relaxation and distinct-index loop tests on the same samples.
