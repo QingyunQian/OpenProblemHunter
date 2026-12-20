@@ -1,0 +1,12 @@
+AB ABCFGH AB
+A x C = C
+B x C = C
+C x C = ABC
+F x C = GH
+G x C = FH
+H x C = FG
+ABC ABC ABC
+A x C = C
+B x C = C
+C x C = ABC
+6 parity-channel tests
