@@ -1,0 +1,15 @@
+Sun Dec 20 17:58:24 UTC 2026
+Python 3.12.3
+continuum pulse area 0.1884955592 d 0.0897247359 remainder 0.0189361618, w squared norm 18.9629629630
+continuum p=0 up >= 0.508818134 down <= 0.112193581 ratio >= 4.535180434
+a 0.16 b/dk 1, Nbox 0.930193106, p0 cells 0.035111757 0.000966452, sector sums 0.909999305 0.020193801
+propagation differences 2.068e-06 1.369e-12, orthogonality residual 5.333e-13
+resonant area law 0.035111757
+a 0.16 b/dk 2, Nbox 0.035983487, p0 cells 0.001858670 0.000050650, sector sums 0.035066818 0.000916669
+propagation differences 9.454e-08 2.587e-13, orthogonality residual 8.403e-14
+a 1.20 b/dk 1, Nbox 25.950919265, p0 cells 0.975528258 0.012869891, sector sums 25.479174591 0.471744674
+propagation differences 2.917e-04 1.649e-11, orthogonality residual 5.978e-12
+resonant area law 0.975528258
+a 1.20 b/dk 2, Nbox 1.765388342, p0 cells 0.082674661 0.001873893, sector sums 1.724387600 0.041000741
+propagation differences 7.992e-06 1.383e-12, orthogonality residual 5.407e-13
+Sun Dec 20 17:58:31 UTC 2026

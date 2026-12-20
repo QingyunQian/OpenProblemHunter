@@ -1,0 +1,18 @@
+Sun Dec 20 17:58:53 UTC 2026
+Python 3.12.3
+a 0.16 area 0.188495559 mean upper 1.12004080e+04
+orders through 4 HS error <= 1.52873834e-02 mean error <= 3.23602182e+00
+orders through 8 HS error <= 1.93066741e-08 mean error <= 4.08652709e-06
+orders through 12 HS error <= 2.88683278e-15 mean error <= 6.11038459e-13
+orders through 16 HS error <= 1.07608168e-22 mean error <= 2.27767709e-20
+orders through 20 HS error <= 1.43088474e-30 mean error <= 3.02866731e-28
+orders through 24 HS error <= 8.38355912e-39 mean error <= 1.77449732e-36
+p<=.1 h 0.21703700 spinor correction 0.01246229 uniform lower 0.46808463 mean lower 1.96070833e-03
+a 1.2 area 1.413716694 mean upper 2.10345168e+07
+orders through 4 HS error <= 5.21229606e+02 mean error <= 5.05275293e+06
+orders through 8 HS error <= 1.71348911e+00 mean error <= 1.57202241e+04
+orders through 12 HS error <= 7.64416977e-04 mean error <= 7.01175326e+00
+orders through 16 HS error <= 8.76440586e-08 mean error <= 8.03930944e-04
+orders through 20 HS error <= 3.62673935e-12 mean error <= 3.32669212e-08
+orders through 24 HS error <= 6.65034144e-17 mean error <= 6.10014570e-13
+Sun Dec 20 17:58:53 UTC 2026
