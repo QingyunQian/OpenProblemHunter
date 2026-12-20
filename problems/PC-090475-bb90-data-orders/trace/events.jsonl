@@ -1,0 +1,3 @@
+{"utc":"2026-12-20T14:52:39Z","command":"CADICAL=[solver] bash run.sh > replay.log 2>&1","excerpt":"Verified empty clause 605691 from 121052 original clauses, 6285 variables","details":"See verification.txt for the five formula hashes and proofs. The negative control was then appended to run.sh."}
+{"utc":"2026-12-20T15:01:23Z","command":"grep -e '^Verified' -e '  case' replay.log |diff -u <(grep -e '^Verified' -e '  case' verification.txt) -","stdout":"","exit":0}
+{"utc":"2026-12-20T15:01:23Z","command":"head -n -1 case9.lrat > cut.lrat; ./check case9.cnf cut.lrat","stderr":"no empty clause","exit":1}

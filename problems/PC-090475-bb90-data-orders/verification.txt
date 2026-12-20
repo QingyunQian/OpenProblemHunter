@@ -1,0 +1,43 @@
+verified two ranks, two families of 558 logicals and every hook pair
+word file SHA256 96c7083ef77bcf78a285a9962e499fda7c65bdd104e674a21b7baf38361bc850
+data equality cases 48
+relaxed ancilla cases 14112 equality 1296
+All uniform schedules replayed with 9 faults, grouped by repair step Counter({0: 7056, 1: 1360, 2: 80})
+1 6285 117900
+9 3771 72336
+15 6285 120204
+16 6285 121052
+17 6285 121052
+Checking shift 1
+s UNSATISFIABLE
+Verified empty clause 460230 from 117900 original clauses, 6285 variables
+0c3cb0d77d7ab05760a2a588e50032b3c1c7cb3aba3d8a057a969f54ce08ea0c  case1.cnf
+8069e709f2ae2575550a22581e26556806b16b716c442d3744311942f363dfaa  case1.lrat
+Checking shift 9
+s UNSATISFIABLE
+Verified empty clause 230473 from 72336 original clauses, 3771 variables
+40c8600bb231b103b402193c25b4e42cbe97a0d11d7d535f9d3e77846fe07c37  case9.cnf
+106a4ecf7439f07c2f519519cb6e6289081932ebbeb33a75dbabbd6859b2ada0  case9.lrat
+Checking shift 15
+s UNSATISFIABLE
+Verified empty clause 374112 from 120204 original clauses, 6285 variables
+1def8dc129263cc7c81b0b685c0f9c38ce433b19b6d837fd608bcf60a96727a1  case15.cnf
+3ead3c639ba298c598f9c80f1f719e539c88a98f46f9b056b198ff2e64cd9157  case15.lrat
+Checking shift 16
+s UNSATISFIABLE
+Verified empty clause 634631 from 121052 original clauses, 6285 variables
+6ecc6906090f7d86d04ae352c9736080689813ff68450220b7ab9e6001aa966b  case16.cnf
+949443c225754c80ab093f6355e0a584a9a4be2a38b28a8f698f0a2b0d4be7ec  case16.lrat
+Checking shift 17
+s UNSATISFIABLE
+Verified empty clause 605691 from 121052 original clauses, 6285 variables
+00bad6f57479d8bbc92b4845f79b15217f6e0adca514462d22a2fe2a4f7263e3  case17.cnf
+88eae02ab2e0d1b51d9587dadf365cdd2b1e5456d2ca4002161d87a7a1781d83  case17.lrat
+Local clause checks
+data 0 orders 288 local clauses 498
+data 45 orders 288 local clauses 498
+check 0 orders and patterns 432 local clauses 446
+check 45 orders and patterns 432 local clauses 446
+Negative control, final LRAT line withheld
+no empty clause
+Truncated proof rejected, checker exit 1
