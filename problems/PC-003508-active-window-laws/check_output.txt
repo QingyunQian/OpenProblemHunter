@@ -1,0 +1,3 @@
+angular slope 0.12500
+angular slope 0.12500
+angular slope 0.12500
