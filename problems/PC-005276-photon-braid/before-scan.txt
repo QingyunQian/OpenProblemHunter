@@ -1,0 +1,20 @@
+Sun Dec 20 19:27:25 UTC 2026
+Python 3.12.3
+north True sites 339 dimension 18564 gap 0.260853519 Berry/2pi bare and dressed 3.2637056436 3.2637056472
+min pin occupations [-0. -0.]
+cap, deficits 0.72 [0.514691 0.481408]
+cap, deficits 0.78 [0.514691 0.497898]
+cap, deficits 0.85 [0.514691 0.526738]
+cap, deficits 0.92 [0.567967 0.549874]
+cap, deficits 1.0 [0.567967 0.567157]
+Emax Umax bmin c Wmax gaplower 17.720282077789307 127.45930275102378 0.9852330982685089 0.43016543322858497 1911.889541265357 0.022405985306620173
+rotation bound 108.0
+north False sites 339 dimension 18564 gap 0.260853519 Berry/2pi bare and dressed -3.2637056436 -3.2637056472
+min pin occupations [-0. -0.]
+cap, deficits 0.72 [0.514691 0.481408]
+cap, deficits 0.78 [0.514691 0.497898]
+cap, deficits 0.85 [0.514691 0.526738]
+cap, deficits 0.92 [0.567967 0.549874]
+cap, deficits 1.0 [0.567967 0.567157]
+relative/pi modulo two 1.054822589
+Sun Dec 20 19:29:23 UTC 2026

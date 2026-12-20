@@ -1,0 +1,11 @@
+Sun Dec 20 19:28:46 UTC 2026
+Python 3.12.3
+Emax, band condition, onsite max, gap lower 17.720282077789307 1.029976462945557 127.45930275102378 0.02240598530662018
+pin derivative, transported rms upper 110.57456016540526 2.202518370359985
+stationary reference 4.4811970613240365e-06 1402122.071668753 perturbed gap 0.02143804674137419
+phase error per arm 0.006371295911691631 spectral leakage weight 2.11961379232213e-07
+rate limits for loss 95% and additional coherence 98% 6.097102792020483e-09 1.4408665069707492e-08
+illustration U/(2pi)=1MHz, seconds 0.22315465852433075
+unassisted omega for error 0.01 1.7650360509905022e-10 period 35598056502.32238
+fast rotating measurement period and loss/coherence limits 2000.0 4.274441198962549e-06 1.0101353658759733e-05
+Sun Dec 20 19:28:47 UTC 2026

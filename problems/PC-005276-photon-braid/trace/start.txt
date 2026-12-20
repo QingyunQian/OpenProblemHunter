@@ -1,0 +1,2 @@
+Sun Dec 20 19:14:56 UTC 2026
+PC-5276. Check the finite spherical Laughlin braid, separation, gap, rotating frame and coherence budget.
