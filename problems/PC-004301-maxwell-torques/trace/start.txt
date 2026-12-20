@@ -1,0 +1,2 @@
+Sun Dec 20 18:20:04 UTC 2026
+PC-4301. Test sourced spin and orbital currents for both conventions and the Lorentz to dipole torque redistribution.

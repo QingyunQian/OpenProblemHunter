@@ -1,0 +1,26 @@
+Sun Dec 20 18:20:39 UTC 2026
+Python 3.12.3
+curl equation OK
+potential rate OK
+transverse potential OK
+spin equation OK
+orbital equation OK
+density improvement OK
+total Maxwell equation OK
+curl equation OK
+potential rate OK
+transverse potential OK
+spin equation OK
+orbital equation OK
+density improvement OK
+total Maxwell equation OK
+corrected rotated orbital equation OK
+dual total OK
+bound current OK
+bound charge OK
+dipole partition OK
+spin electric (37008, 356480, 486472)
+spin rotated (-407952, 70960, -196080)
+torque (5456368, 4486016, 1171888)
+dipole spin (86144, 215680, 571392)
+Sun Dec 20 18:20:57 UTC 2026
