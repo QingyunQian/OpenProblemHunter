@@ -1,0 +1,2 @@
+Sun Dec 20 09:10:33 UTC 2026
+PC-3546. Fourier-disordered action interactions and polar-inversion splitting. Target connected SFF 1+(1+4 u^2 (1+rho)^2)^(-1/2). Check orbit fibers, reflection-fixed states, and the two complex central limit contributions. Compare against a parametric calculation without inversion symmetry.
