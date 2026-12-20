@@ -1,0 +1,6 @@
+20 spin representations and 60 coherent overlaps
+6 dimer penalty tests for twice-spin 2, 3, 4
+Melnikov amplitude 1.365138901
+epsilon 0.00  multiplier 535.49166
+epsilon 0.01  multiplier 535.42437
+epsilon 0.15  multiplier 520.52643
