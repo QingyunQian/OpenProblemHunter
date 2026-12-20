@@ -1,0 +1,2 @@
+Sun Dec 20 09:33:08 UTC 2026
+PC-2697. Test the centered Taylor variance truncation using Gaussian pairing of moments. Compare a parity determinant and a grouped double excitation requiring log(n)/loglog(n) initial orders. Check against recent warm-start and Taylor surrogate results.

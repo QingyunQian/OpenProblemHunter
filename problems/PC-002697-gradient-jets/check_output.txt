@@ -1,0 +1,11 @@
+Sun Dec 20 09:36:17 UTC 2026
+Python 3.12.3
+statevector energy formula, max error 2.220446049250313e-16
+sine factors, coordinate, degree-8 SD error 2 0 6.177e-09
+sine factors, coordinate, degree-8 SD error 2 3 9.277e-09
+sine factors, coordinate, degree-8 SD error 3 0 5.743e-10
+sine factors, coordinate, degree-8 SD error 3 3 8.985e-10
+sine factors, coordinate, degree-8 SD error 4 0 9.277e-09
+sine factors, coordinate, degree-8 SD error 4 3 9.277e-09
+rational variance and homogeneous-tail checks passed
+Sun Dec 20 09:36:17 UTC 2026
