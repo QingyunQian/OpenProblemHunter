@@ -1,0 +1,2 @@
+Sun Dec 20 16:35:33 UTC 2026
+PC-4550. Match r near 0.46 for three open spin chains. Cross-check higher-order ratios, within-sample and intersample statistics. Primary statistic order-8 gap ratio.

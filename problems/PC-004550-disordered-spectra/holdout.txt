@@ -1,0 +1,4 @@
+914573 H 10 1.646 4096 independent
+914573 F 10 2.294 4096 independent
+914573 H 12 1.726 3072 independent
+914573 F 12 2.478 3072 independent
