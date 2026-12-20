@@ -1,0 +1,17 @@
+Sun Dec 20 16:27:49 UTC 2026
+Python 3.12.3
+interacting spin-vs-aux operator rank 2
+length, spin fixed algebra dimension, edge norm change 1 1 2.0
+length, spin fixed algebra dimension, edge norm change 2 1 0.8333333333333334
+length, spin fixed algebra dimension, edge norm change 3 1 0.34722222222222227
+length, spin fixed algebra dimension, edge norm change 4 1 0.14467592592592596
+writes, rank, diagonal 1 2 0.25
+writes, rank, diagonal 2 4 0.125
+writes, rank, diagonal 4 16 0.03125
+writes, rank, diagonal 6 64 0.0078125
+writes, rank, diagonal 8 256 0.001953125
+layers, protected length, signal floor, cutoff 1 7 0.001953125 20
+layers, protected length, signal floor, cutoff 64 11 0.0001220703125 24
+layers, protected length, signal floor, cutoff 4096 16 3.814697265625e-06 29
+layers, protected length, signal floor, cutoff 262144 21 1.1920928955078125e-07 34
+Sun Dec 20 16:27:50 UTC 2026

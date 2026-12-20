@@ -1,0 +1,2 @@
+Sun Dec 20 16:26:56 UTC 2026
+PC-9434. Controlled sweeps in a fragmented perturbation of a free edge circuit. Test exact ranks, commutants and relative error scales.
