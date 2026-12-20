@@ -1,0 +1,13 @@
+Sun Dec 20 16:15:05 UTC 2026
+Python 3.12.3
+cells and interior nodes 1734 19230
+q, omega, mass RMS residual, ratio 1.6 1.594845132029128 3.0805635302534e-05 None
+q, omega, mass RMS residual, ratio 0.8 0.7993589071992243 2.422386611786592e-07 127.1705975943031
+q, omega, mass RMS residual, ratio 0.4 0.3999199658260698 1.8956211523405647e-09 127.78854091154335
+q, omega, mass RMS residual, ratio 0.2 0.19998999893187971 1.48469569240618e-11 127.67741982657849
+q, omega, mass RMS residual, ratio 0.1 0.09999874996661982 7.725507464242711e-13 19.21809925468393
+distance, scaled radial transform 16.0 3.812500000000005
+distance, scaled radial transform 32.0 3.953124999985003
+distance, scaled radial transform 64.0 3.9882812493085846
+distance, scaled radial transform 128.0 3.997070314163672
+Sun Dec 20 16:15:06 UTC 2026
