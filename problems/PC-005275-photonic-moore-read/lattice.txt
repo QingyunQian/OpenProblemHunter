@@ -1,0 +1,9 @@
+Sun Dec 20 19:21:06 UTC 2026
+Python 3.12.3
+flux 4 sites 25 frame extremes [0.00620313 0.03579489] F gap lower 0.00196432568807012
+filter duration for conditional error probability below 1e-3 4427.73660109924
+Hamiltonian gap lower in U3 units at detuning 10 0.0011473052691383001
+flux 6 sites 49 frame extremes [0.00273894 0.01756478] F gap lower 0.000693865312903876
+sine ladder condition number 2437.5816478461093 coefficients [ 7.45219656e+00 -3.15179798e-01  8.03830758e-02 -1.98695298e-02
+  3.48199558e-03 -3.47094124e-04]
+Sun Dec 20 19:21:07 UTC 2026

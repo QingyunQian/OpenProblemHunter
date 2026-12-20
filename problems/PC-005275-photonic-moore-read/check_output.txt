@@ -1,0 +1,24 @@
+Sun Dec 20 19:20:25 UTC 2026
+Python 3.12.3
+cutoff 24 second magnitude 0.0226430444462 energies [-0.          0.00027995  0.0010748   0.00257887  0.00495011]
+cutoff 40 second magnitude 0.0226430444462 energies [0.         0.00027995 0.0010748  0.00257887 0.00495011]
+cutoff 60 second magnitude 0.0226430444463 energies [0.         0.00027995 0.0010748  0.00257887 0.00495011]
+U3/bare 0.000279946474287307 W(n)/C(n,3)/U3 [np.float64(1.0), np.float64(0.95983), np.float64(0.9212), np.float64(0.88412)]
+ladder ratios [1.013377  1.0133769 1.0132313 1.0129635 1.0125949 1.0121447]
+relative knob shift, W2/U3 0.0001 -0.00079701
+relative knob shift, W2/U3 0.001 -0.00797002
+d,dim,nullity,gap 3 84 0 1.9285714285714286
+d,dim,nullity,gap 4 210 1 0.9506493506493465
+root overlap probability 0.16793002915451893
+summed V0 pair contact 3.920116618075802
+max Fock seed (0, 0, 2, 2, 4, 4) 0.16793002915451893
+d,dim,nullity,gap 5 462 10 0.807721391635909
+d,dim,nullity,gap 6 924 50 0.7677833226937267
+steps 40 projective commutator trace 0.384160825 min reduced gap 0.215151988 worst Zeno probability 0.6741316
+steps 80 projective commutator trace 0.385986673 min reduced gap 0.215142477 worst Zeno probability 0.8210934
+maximum matrix change 0.003221689
+steps 160 projective commutator trace 0.38644231 min reduced gap 0.215098089 worst Zeno probability 0.9061473
+maximum matrix change 0.000804401
+steps 320 projective commutator trace 0.386556168 min reduced gap 0.215098089 worst Zeno probability 0.9519184
+maximum matrix change 0.000201037
+Sun Dec 20 19:20:38 UTC 2026
