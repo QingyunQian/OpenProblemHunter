@@ -1,0 +1,3 @@
+{"utc":"2026-12-20T17:48:05Z","command":"OPENBLAS_NUM_THREADS=1 python3 population.py retina (exploratory, separate evaluation samples)","excerpt":"12 data 0.94000 0.67474 0.66108 -4.73187 -4.81357"}
+{"utc":"2026-12-20T17:48:24Z","command":"OPENBLAS_NUM_THREADS=1 python3 population.py retina (common holdout, block boundaries)","excerpt":"12 data 0.94000 0.67474 0.66108 -4.73142 -4.79952"}
+{"utc":"2026-12-20T17:49:36Z","command":"python3 -B verify.py","output":"96 11/16"}
