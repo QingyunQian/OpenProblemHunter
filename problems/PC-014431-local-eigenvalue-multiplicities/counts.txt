@@ -1,0 +1,4 @@
+3 reduced samples 8 repeated 1/4 block union 1/4 first moment 1/4
+4 reduced samples 64 repeated 1/4 block union 13/64 first moment 25/64
+5 reduced samples 1024 repeated 61/256 block union 101/512 first moment 85/256
+6 reduced samples 32768 repeated 1847/8192 block union 2047/16384 first moment 215/1024
