@@ -4,6 +4,8 @@
 
 The step that makes the classification apply is to prove the MDS property of the **radical** first. A rank defect in a restriction of the radical would force the complementary restriction of the outer code to be injective. A word in the radical makes the same complement totally isotropic, giving the opposite dimension bound.
 
+**Beyond equality.** The [field-size and defect bounds](defect.md) hold without diagonalizability. If $t\ge3$ and $s=N-[(t-1)K_\tau+t(d_Z-1)-(t-2)]$, then $(t-1)K_\tau+t+2\le(q^{2+\lfloor s/t\rfloor}-1)/(q-1)$. The supplement also gives the binary length obstruction, a sharp family and a cubic near-equality test.
+
 ## Equality data
 
 Write $k=\dim H$, $Y=H*H$, $r=d_Z-1\ge2$, and

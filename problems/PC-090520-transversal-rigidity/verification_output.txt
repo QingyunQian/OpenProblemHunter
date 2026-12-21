@@ -1,0 +1,11 @@
+p n k r 7 7 3 2 dZ dR dH dY 3 6 5 3
+restriction and complement checks 128
+p n k r 2 8 4 1 dZ dR dH dY 2 8 4 2
+restriction and complement checks 256
+scaled copy n 8 dZ 3 magic 1 defect 1 pivot choices 1 retained / cancelled classes (7, 0)
+zero sum n 9 dZ 3 magic 1 defect 2 pivot choices 1 retained / cancelled classes (7, 1)
+two pivots n 13 dZ 5 magic 1 defect 0 pivot choices 78 retained / cancelled classes (11, 0)
+two active blocks n 14 dZ 3 magic 2 defect 5 pivot choices 1 retained / cancelled classes (14, 0)
+binary degree 3 n 15 dZ 3 magic 1 defect 8 pivot choices 1 retained / cancelled classes (15, 0)
+binary degree 4 n 31 dZ 3 magic 1 defect 22 pivot choices 1 retained / cancelled classes (31, 0)
+A false proportionality of outer columns was rejected.

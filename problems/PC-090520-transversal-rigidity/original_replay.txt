@@ -1,0 +1,4 @@
+p n k r 7 7 3 2 dZ dR dH dY 3 6 5 3
+restriction and complement checks 128
+p n k r 2 8 4 1 dZ dR dH dY 2 8 4 2
+restriction and complement checks 256
