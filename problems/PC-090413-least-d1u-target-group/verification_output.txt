@@ -23,16 +23,19 @@ PASS Thm2_rec_92->C2xC97     | A=[92] B=[2, 97] d= 92 n=194 E=16836 | energy_exa
 PASS Thm2_rec_94->C2xC97     | A=[94] B=[2, 97] d= 94 n=194 E=17578 | energy_exact
 PASS Thm2_rec_104->C2xC113   | A=[104] B=[2, 113] d=104 n=226 E=21528 | energy_exact
 PASS Thm2_rec_110->C2xC113   | A=[110] B=[2, 113] d=110 n=226 E=24090 | energy_exact
-PASS Thm2_rec_115->C2xF121   | A=[115] B=[2, 11, 11] d=115 n=242 E=26335 | energy_exact
-PASS Thm2_rec_117->C2xF121   | A=[117] B=[2, 11, 11] d=117 n=242 E=27261 | energy_exact
+PASS Thm2_tie_115->C2xF121   | A=[115] B=[2, 11, 11] d=115 n=242 E=26335 | energy_exact
+PASS Thm2_tie_117->C2xF121   | A=[117] B=[2, 11, 11] d=117 n=242 E=27261 | energy_exact
 PASS Thm2_rec_118->C2xF121   | A=[118] B=[2, 11, 11] d=118 n=242 E=27730 | energy_exact
 PASS Thm2_rec_122->C2xF125   | A=[122] B=[2, 5, 5, 5] d=122 n=250 E=29646 | energy_exact
-PASS Thm2_rec_123->C2xF125   | A=[123] B=[2, 5, 5, 5] d=123 n=250 E=30135 | energy_exact
+PASS Thm2_tie_123->C2xF125   | A=[123] B=[2, 5, 5, 5] d=123 n=250 E=30135 | energy_exact
 PASS Thm2_dp_C3xC9->C2xC31   | A=[3, 9] B=[2, 31] d= 27 n= 62 E= 1431 | fourth=2395494 var=663390
 PASS Thm2_dp_C5xC15->C2xF81  | A=[5, 15] B=[2, 3, 3, 3, 3] d= 75 n=162 E=11175 | energy_exact
 
 PASS Theorem 2 explicit check on all 91 dimensions (all 2<=d<=60 and all open d<=125)
-Open dimensions d<=125 where Thm 2 beats MG (28) and beats BOTH MG & RS (12):
+Open dimensions d<=125 where Thm 2 beats MG (24) and beats BOTH MG & RS (9):
+PASS order d+1 exceptions and q=d=3
+MG comparison [14, 20, 34, 38, 44, 50, 54, 56, 62, 68, 74, 76, 84, 86, 90, 92, 94, 98, 104, 110, 114, 116, 118, 122]
+Both comparison [34, 38, 76, 92, 94, 104, 110, 118, 122]
   d= 34 (v2= 2): Thm2 2q= 74 (q=37     ) < min(MG=111, RS= 103)
   d= 38 (v2= 2): Thm2 2q= 82 (q=41     ) < min(MG=111, RS= 191)
   d= 76 (v2= 4): Thm2 2q=162 (q=81=3^4 ) < min(MG=237, RS= 229)
@@ -40,11 +43,8 @@ Open dimensions d<=125 where Thm 2 beats MG (28) and beats BOTH MG & RS (12):
   d= 94 (v2= 2): Thm2 2q=194 (q=97     ) < min(MG=291, RS= 283)
   d=104 (v2= 8): Thm2 2q=226 (q=113    ) < min(MG=309, RS= 313)
   d=110 (v2= 2): Thm2 2q=226 (q=113    ) < min(MG=327, RS= 331)
-  d=115 (v2= 1): Thm2 2q=242 (q=121=11^2) < min(MG=254, RS= 461)
-  d=117 (v2= 1): Thm2 2q=242 (q=121=11^2) < min(MG=254, RS= 937)
   d=118 (v2= 2): Thm2 2q=242 (q=121=11^2) < min(MG=381, RS= 709)
   d=122 (v2= 2): Thm2 2q=250 (q=125=5^3) < min(MG=381, RS= 367)
-  d=123 (v2= 1): Thm2 2q=250 (q=125=5^3) < min(MG=254, RS= 739)
 
 === 3. Theorem 1 (Even d, n = d + 2) & Proposition 3 (Antiperiodicity) ===
 PASS Theorem 1 identity check on sharpness witness C_2 -> C_4 (k=2, m=1)
@@ -60,7 +60,7 @@ EXCLUDE d=20 A=C2xC10 B=C2xC12 | bin= 12 c4=   4 h8=0
 EXCLUDE d=20 A=C2xC10 B=C24    | bin= 37 c4=  74 h8=0
 EXCLUDE d=20 A=C20    B=C2xC12 | bin=203 c4= 468 h8=0
 EXCLUDE d=20 A=C20    B=C24    | bin=436 c4=1256 h8=0
-PASS pure-Python d=20 -> |B|=24 full exclusion (9.35s)
+PASS pure-Python d=20 -> |B|=24 full exclusion (27.13s)
 
 === 5. Automorphism Group & Stabilizer Soundness Audit ===
 PASS Aut(C23  ) verified exact order   22 (homomorphisms + full closure)
@@ -85,5 +85,5 @@ CPP  POS_CTRL PASS C20->C31 | thresh=4317 u1=8 dfs_nodes=33
 CPP  POS_CTRL PASS C2xC10->C37 | thresh=4229 u1=2 dfs_nodes=119
 CPP  POS_CTRL PASS C21->C31 | thresh=1 u1=12 dfs_nodes=63
 
-Total verification time: 14.94s
+Total verification time: 44.74s
 ALL CHECKS PASSED

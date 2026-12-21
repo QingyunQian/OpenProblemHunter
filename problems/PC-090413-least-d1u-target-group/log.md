@@ -50,3 +50,5 @@
 - Executed `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -B -IS -W error verify_all.py > verification_output.txt`: completed in `14.94s`, exit code `0`, ending with `ALL CHECKS PASSED`.
 - Executed `--python-only` mode: completed in `9.84s`, exit code `0`, ending with `ALL CHECKS PASSED`.
 - Piped all $19$ explicit witnesses through the proposal's standalone checker (`hmyuuu/OP` commit `c69c0c2ad698e907a82ca092f3fd0a089de5f190`, `verify_all.py --check-map -`): all $19$ returned `PASS d1u` with exit code `0`.
+
+Revision of #3920. The historical comparison omitted the odd prime-power lift. Tables 3–4 and block_replay.txt supersede historical search counts. All shape denominators match the completed counts. The default verifier now tests both order-d+1 counterexamples, the q=d=3 example, and the comparison lists.

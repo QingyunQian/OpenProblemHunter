@@ -357,7 +357,12 @@ def least_mg_bound(d):
     p = max(3, d - 1)
     while not is_prime(p):
         p += 1
-    return (2 if d % 2 == 1 else 3) * p
+    # MG Prop. 8 on RS Prop. IV.3 at domain length q-1.
+    # For odd d the parity lift gives 2q even for nonprime fields.
+    q=d
+    while prime_power_factors(q) is None:
+        q+=1
+    return min(2*p,2*q) if d%2 else 3*p
 
 
 def least_rs_bound(d):
@@ -462,11 +467,11 @@ def run_witness_checks():
         ("Thm2_rec_94->C2xC97", w94_194, False),
         ("Thm2_rec_104->C2xC113", w104_226, False),
         ("Thm2_rec_110->C2xC113", w110_226, False),
-        ("Thm2_rec_115->C2xF121", w115_242, False),
-        ("Thm2_rec_117->C2xF121", w117_242, False),
+        ("Thm2_tie_115->C2xF121", w115_242, False),
+        ("Thm2_tie_117->C2xF121", w117_242, False),
         ("Thm2_rec_118->C2xF121", w118_242, False),
         ("Thm2_rec_122->C2xF125", w122_250, False),
-        ("Thm2_rec_123->C2xF125", w123_250, False),
+        ("Thm2_tie_123->C2xF125", w123_250, False),
         ("Thm2_dp_C3xC9->C2xC31", w_dp_27, True),
         ("Thm2_dp_C5xC15->C2xF81", w_dp_75, False),
     ]
@@ -493,6 +498,15 @@ def run_witness_checks():
                 beats_both.append((d, 2 * q, q, mg, rs))
     print(f"\nPASS Theorem 2 explicit check on all {len(all_tested)} dimensions (all 2<=d<=60 and all open d<=125)")
     print(f"Open dimensions d<=125 where Thm 2 beats MG ({len(beats_mg)}) and beats BOTH MG & RS ({len(beats_both)}):")
+    assert len(beats_mg)==24
+    assert [e[0] for e in beats_both]==[34,38,76,92,94,104,110,118,122]
+    assert [least_mg_bound(d) for d in (115,117,123)]==[242,242,250]
+    for d0,g in [(12,2),(42,3)]:
+        check_map({"A":[d0],"B":[d0+1],"f":[pow(g,j,d0+1) for j in range(d0)]})
+    check_map({"A":[3],"B":[2,3],"f":[[0,1],[1,2],[0,1]]})
+    print("PASS order d+1 exceptions and q=d=3")
+    print('MG comparison' , [r[0] for r in beats_mg])
+    print('Both comparison', [r[0] for r in beats_both])
     for d, n2, q, mg, rs in beats_both:
         pf = prime_power_factors(q)
         q_str = f"{q}={pf[0]}^{pf[1]}" if pf[1] > 1 else str(q)

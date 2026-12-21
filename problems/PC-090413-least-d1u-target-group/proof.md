@@ -9,14 +9,14 @@ whenever neither $d$ nor $d + 1$ is a prime power, alongside the cyclic-domain p
 This package establishes four main advances—two general structural theorems (covering natural density $1$ of even dimensions for lower bounds and natural density $1$ of all dimensions for upper bounds), a structural obstruction on non-cyclic domains with an explicit witness, and exact computer-assisted lower-bound breakthroughs in the open benchmark dimensions $d = 20$ and $d = 21$:
 
 1. **Theorem 1 (Universal $n = d + 2$ Cyclotomic-Character Obstruction for Even $d$).** If $d \ge 2$ is even and $f : A \to B$ is d1u with $|B| = d + 2 = 2^k m$ ($m$ odd, $k \ge 1$), then $B \cong C_{2^k} \times B_{\mathrm{odd}}$ has a unique involution $t$, and for every faithful character $\eta_0$ of $C_{2^k}$, every $\chi \in \widehat{B_{\mathrm{odd}}}$, and every real character $\psi : A \to \{\pm 1\}$, the character sum $S_{\psi,\chi} = \sum_{x \in A} \psi(x)\eta_0(f_2(x))\chi(f_{\mathrm{odd}}(x))$ satisfies $|S_{\psi,\chi}|^2 = d$. Consequently:
-   - **Corollary 1.1:** If $d \equiv 0 \pmod 4$ ($k = 1$), then $\eta_0 \circ f_2 : A \to \{\pm 1\}$ defines a Menon–Hadamard difference set in $A$ and $d$ must be a perfect square. Hence **$N(d) \ge d + 3$ for every non-square $d \equiv 0 \pmod 4$** (covering every open $d \equiv 0 \pmod 4$ below $144$: $20, 44, 56, 68, 76, 84, 92, 104, 116, 132, 140, \dots$).
-   - **Corollary 1.2:** If $d \equiv 2 \pmod 4$ ($k \ge 2$), then $v_p(d)$ must be even for every odd prime $p \equiv -1 \pmod{2^k}$. In particular, $d \equiv 2 \pmod 8$ ($k = 2$) must be a sum of two squares (excluding open $d = 114, 154, 186, \dots$), and $d \equiv 6 \pmod{16}$ ($k = 3$) must have even exponent at every prime $p \equiv 7 \pmod 8$ (excluding open $d = 182, 230, \dots$).
+   - **Corollary 1.1.** At target order $d+2$, if $4\mid d$ then $d$ must be a square.
+   - **Corollary 1.2:** At target order $d+2$, if $d \equiv 2 \pmod 4$ ($k \ge 2$), then $v_p(d)$ must be even for every odd prime $p \equiv -1 \pmod{2^k}$. In particular, $d \equiv 2 \pmod 8$ ($k = 2$) must be a sum of two squares (excluding open $d = 114, 154, 186, \dots$), and $d \equiv 6 \pmod{16}$ ($k = 3$) must have even exponent at every prime $p \equiv 7 \pmod 8$ (excluding open $d = 182, 230, \dots$).
    - **Corollary 1.3:** **$N(d) \ge d + 3$ holds for natural density $1$ of all even integers $d \ge 2$.** Both $k = 1$ ($C_4 \to C_6$) and $k = 2$ ($C_2 \to C_4$) are sharp.
 
 2. **Theorem 2 (Universal $2q$ Upper-Bound Construction).** Write $d = h t$ with $t$ odd (in particular $h = 2^e$, the exact $2$-part of $d$). For any prime power $q \ge d + 1$ with $h \mid (q - 1)$, the explicit map $f : C_d \to C_2 \times \mathbb{F}_q^+$ given by $f(j t + u) = (u \bmod 2,\; \omega^j r^u)$ ($0 \le j < h$, $0 \le u < t$, $r$ a generator of $\mathbb{F}_q^\times$, $\omega = r^{(q-1)/h}$) is d1u, and the same formula without carry is d1u on $C_h \times C_t \to C_2 \times \mathbb{F}_q^+$. Consequently:
    - **Corollary 2.2:** For every $d \equiv 2 \pmod 4$, $N(d) \le C(d) \le 2q$ for the least odd prime power $q \ge d + 1$, slashing McConnell–Gross's $3p$ bound by a factor of $3/2$.
    - **Corollary 2.3:** **$N(d) \le C(d) \le (2 + o(1))d$ on a set of natural density $1$ of all integers $d \ge 2$.**
-   - **New Upper-Bound Records:** Among open dimensions $d \le 125$, Theorem 2 improves on McConnell–Gross in $28$ dimensions and strictly beats **both** McConnell–Gross and Roy–Scott (including all prime-power fields $q \equiv 1 \pmod d$) in **$12$ open dimensions**: $d = 34$ ($N \le \mathbf{74}$, beating `#3243`'s $79$), $d = 38$ ($N \le \mathbf{82}$, beating `#3243`'s $97$), $d = 76$ ($N \le \mathbf{162}$ via $\mathbb{F}_{81}$), $d = 92$ ($N \le \mathbf{194}$), $d = 94$ ($N \le \mathbf{194}$), $d = 104$ ($N \le \mathbf{226}$), $d = 110$ ($N \le \mathbf{226}$), $d = 115$ ($N \le \mathbf{242}$ via $\mathbb{F}_{121}$), $d = 117$ ($N \le \mathbf{242}$), $d = 118$ ($N \le \mathbf{242}$), $d = 122$ ($N \le \mathbf{250}$ via $\mathbb{F}_{125}$), and $d = 123$ ($N \le \mathbf{250}$). We also supply explicit cyclic-target antiperiodic witnesses $C_{34} \to C_{75}$ and $C_{38} \to C_{95}$.
+   - Among open dimensions $d\le125$, the construction improves the general McConnell–Gross comparison in 24 cases and strictly improves both explicit comparison families at $34,38,76,92,94,104,110,118,122$. Here $h=1$ is McConnell–Gross Proposition 8 applied to Roy–Scott Proposition IV.3 on a cyclic group of size $q-1$. In particular $242,242,250$ for $115,117,123$ are ties. For odd open $d$ the comparison takes the minimum of the prime-based bound and twice the smallest prime power $q\ge d$.
 
 3. **Proposition 3 (Antiperiodicity Obstruction for $\operatorname{rank}_2(A) \ge 2$ & Explicit Non-Cyclic Witness).** No d1u map on an abelian domain $A$ with $\operatorname{rank}_2(A) \ge 2$ can satisfy $f(x + a_0) = -f(x)$ for any involution $a_0 \in A$. For the first non-cyclic domain in the open range, $A = C_2 \times C_{10}$ ($d = 20$), we provide an explicit d1u witness into $C_{37}$.
 
@@ -43,7 +43,7 @@ By Roy and Scott [1, Theorem 4.2], every d1u map $f : A \to B$ produces a weight
 *Proof.* Since $2a = 0$, $D_a f(x + a) = f(x) - f(x + a) = -D_a f(x)$ for every $x \in A$. If $D_a f(x) \in B[2]$, then $-D_a f(x) = D_a f(x)$, so $D_a f(x + a) = D_a f(x)$ with $x + a \ne x$, contradicting injectivity of $D_a f$. Since $|D_a f(A)| = d$, disjointness from $B[2]$ yields $n \ge d + |B[2]|$. $\square$
 
 **Baseline prior to this work (`#3543`, `#3243`, `#3301`):**
-- General bounds when neither $d$ nor $d + 1$ is a prime power: $d + 2 \le N(d) \le C(d) \le 2p$ ($d$ odd) and $3p$ ($d$ even), where $p$ is the least odd prime $\ge d - 1$ (McConnell–Gross [2]; lower bound $d + 2$ from Blokhuis–Jungnickel–Schmidt [3], Rubio–Torres [4], and Zhang–Cui `#3041`). In addition, Roy–Scott [1, Proposition 4.4] gives $N(d) \le C(d) \le q$ for every prime power $q \equiv 1 \pmod d$ (using $f(x) = g^{(q-1)x/d} \in \mathbb{F}_q^+$ for a generator $g$ of $\mathbb{F}_q^\times$).
+- General bounds when neither $d$ nor $d + 1$ is a prime power: $d + 2 \le N(d) \le C(d) \le 2p$ ($d$ odd) and $3p$ ($d$ even), where $p$ is the least odd prime $\ge d - 1$ (McConnell–Gross [2]; lower bound $d + 2$ from Blokhuis–Jungnickel–Schmidt [3], Rubio–Torres [4], and Zhang–Cui `#3041`). In addition, Roy–Scott [1, Proposition IV.3] gives $N(d) \le C(d) \le q$ for every prime power $q \equiv 1 \pmod d$ (using $f(x) = g^{(q-1)x/d} \in \mathbb{F}_q^+$ for a generator $g$ of $\mathbb{F}_q^\times$).
 - Exact and benchmark intervals: $N(14) = 20$; $23 \le N(20) \le 31$; $25 \le N(21) \le 31$; $35 \le N(33) \le 61$; plus `#3243` cyclotomic witnesses giving $N(34) \le 79$ and $N(38) \le 97$.
 
 ---
@@ -83,15 +83,17 @@ In the off-zero sum, each involution $a$ contributes $0$, and every non-involuti
 
 ### Corollaries of Theorem 1
 
-**Corollary 1.1 (All non-square $d \equiv 0 \pmod 4$).** *If $d \equiv 0 \pmod 4$ is not a perfect square, then $N(d) \ge d + 3$.*
+**Corollary 1.1.** For a nonsquare multiple $d$ of four, target order $d+2$ is impossible.
 
 *Proof.* Here $d + 2 \equiv 2 \pmod 4$, so $k = 1$ and $\eta_0 : C_2 \to \{\pm 1\}$ is real-valued. Hence $\operatorname{Im}(\eta_0(u_a)) = 0$, so $R_{\eta_0}(a) = 0$ identically for **every** $a \in A \setminus \{0\}$. Taking $\chi = 1$, for **every** character $\psi \in \widehat{A}$ (real or complex), $|\sum_{x \in A} \psi(x)\eta_0(f_2(x))|^2 = d$ (so $f_2^{-1}(1)$ is a Menon–Hadamard difference set in $A$). In particular, at $\psi = 1$, $S_{1, 1} = \sum_{x \in A} \eta_0(f_2(x)) \in \mathbb{Z}$ satisfies $S_{1, 1}^2 = d$, forcing $d$ to be a perfect square. $\square$
 
-Corollary 1.1 immediately implies $N(d) \ge d + 3$ for every open $d \equiv 0 \pmod 4$ below $144$ ($d = 20, 44, 56, 68, 76, 84, 92, 104, 116, 132, 140, \dots$), as well as every odd power of $2$ ($d = 8, 32, 128, \dots$, though $d = 2^r$ already has $N(d) = d + 1$ only when $d+1$ is a Fermat prime, and $N(d) = d$ is impossible for $2^r$ since no planar function exists in characteristic $2$).
+The two obstructions concern **target order $d+2$**. For even $d$, order $d$ is impossible by the involution argument, but $d+1$ must also be ruled out separately before concluding $N(d)\ge d+3$. Indeed $2^x\bmod 13$ for $d=12$ and $3^x\bmod 43$ for $d=42$ each attain $d+1$ (the respective bases have orders 12 and 42, so every nonzero derivative is a nonzero multiple of an injective exponential).
+
+For $d=2^r$ with odd $r\ge3$, the nonsquare obstruction still excludes exactly the proposed order $d+2$. The relevant exception at $d+1$ is a prime **power**, e.g. $8+1=9$. In this case a generator of the multiplicative group of the field of order 9 gives the order-nine witness. For $d+1$ not a prime power, use the $d+1$ obstruction cited in Section 1.
 
 **Corollary 1.2 (Cyclotomic prime-splitting obstruction for $d \equiv 2 \pmod 4$).** *Let $d \ge 2$ be even with $2^k \parallel (d + 2)$ and $k \ge 2$. If there exists a d1u map $f : A \to B$ with $|A| = d$ and $|B| = d + 2$, then $v_p(d)$ is even for every odd prime $p \equiv -1 \pmod{2^k}$. Consequently:*
-- *For $d \equiv 2 \pmod 8$ ($k = 2$), $d$ must be a sum of two integer squares ($v_p(d)$ even for all $p \equiv 3 \pmod 4$); thus $N(d) \ge d + 3$ for open $d = 114, 154, 186, \dots$*
-- *For $d \equiv 6 \pmod{16}$ ($k = 3$), $v_p(d)$ must be even for all $p \equiv 7 \pmod 8$; thus $N(d) \ge d + 3$ for open $d = 182, 230, \dots$*
+- *For $d \equiv 2 \pmod 8$ ($k = 2$), $d$ must be a sum of two integer squares ($v_p(d)$ even for all $p \equiv 3 \pmod 4$); thus $N(d) \ge d + 3$ with order $d+1$ excluded, as for open $d = 114, 154, 186, \dots$*
+- *For $d \equiv 6 \pmod{16}$ ($k = 3$), $v_p(d)$ must be even for all $p \equiv 7 \pmod 8$; thus $N(d) \ge d + 3$ with order $d+1$ excluded, as for open $d = 182, 230, \dots$*
 
 *Proof.* Taking $\psi = 1, \chi = 1$ in Theorem 1 yields $\alpha := S_{1, 1} \in \mathbb{Z}[\zeta_{2^k}]$ with $\alpha \bar{\alpha} = d$. The ring of integers of $K = \mathbb{Q}(\zeta_{2^k})$ is $\mathcal{O}_K = \mathbb{Z}[\zeta_{2^k}]$, and $\operatorname{Gal}(K/\mathbb{Q}) \cong (\mathbb{Z}/2^k\mathbb{Z})^\times$, where $r \bmod 2^k$ acts by $\sigma_r(\zeta_{2^k}) = \zeta_{2^k}^r$ and complex conjugation is $\sigma_{-1}$. Let $p$ be an odd prime with $p \equiv -1 \pmod{2^k}$. Since $p \nmid 2^k$, $p$ is unramified in $K$, and the decomposition group of every prime ideal $\mathfrak{p} \subset \mathcal{O}_K$ lying above $p$ is generated by the Frobenius automorphism $\operatorname{Frob}_p = \sigma_p = \sigma_{-1}$. Hence $\overline{\mathfrak{p}} = \sigma_{-1}(\mathfrak{p}) = \mathfrak{p}$, and taking $\mathfrak{p}$-adic valuations of the ideal factorization $(\alpha)(\bar{\alpha}) = (d)$ gives
 $$v_p(d) = v_{\mathfrak{p}}(d) = v_{\mathfrak{p}}(\alpha) + v_{\mathfrak{p}}(\bar{\alpha}) = v_{\mathfrak{p}}(\alpha) + v_{\overline{\mathfrak{p}}}(\alpha) = 2\,v_{\mathfrak{p}}(\alpha),$$
@@ -107,7 +109,7 @@ The tail $\bigcup_{k > K} S_k = \{d > 0 : d \equiv -2 \pmod{2^{K+1}}\}$ has asym
   $$\limsup_{X \to \infty} \frac{|E \cap S_k \cap [1, X]|}{X} \le \prod_{p \in F} \left(1 - \frac{p - 1}{p^2}\right) \le \exp\!\left(-\sum_{p \in F} \left(\frac{1}{p} - \frac{1}{p^2}\right)\right).$$
   Since $\sum_{p \in \mathcal{P}_k} \frac{1}{p} = \infty$ while $\sum_p \frac{1}{p^2} < \infty$, letting $F$ exhaust $\mathcal{P}_k$ forces $\lim_{X \to \infty} |E \cap S_k \cap [1, X]| / X = 0$.
 
-Therefore $\limsup_{X \to \infty} |E \cap [1, X]| / (X/2) \le 2^{-K}$ for every $K \ge 1$. Letting $K \to \infty$ gives $\lim_{X \to \infty} |E \cap [1, X]| / (X/2) = 0$. $\square$
+Therefore $\limsup_{X \to \infty} |E \cap [1, X]| / (X/2) \le 2^{-K}$ for every $K \ge 1$. Letting $K \to \infty$ gives $\lim_{X \to \infty} |E \cap [1, X]| / (X/2) = 0$. There is a second exceptional set $P=\{d:d+1\text{ is a prime power}\}$. Its size up to $X$ is bounded by $\pi(X+1)+\sqrt{X+1}\log_2(X+1)=o(X)$. Outside $E\cup P$, orders below $d$ fail by counting, $d$ by the involution, $d+1$ by the cited prime-power condition, and $d+2$ by the preceding argument. This proves the density claim. $\square$
 
 **Remark 1.4 (Sharpness of Theorem 1).** Both $k = 1$ and $k = 2$ are sharp: $d = 4 = 2^2$ admits the d1u map $f = [0, 0, 1, 4] : C_4 \to C_6$ ($k = 1, m = 3$), and $d = 2 = 1^2 + 1^2$ admits $f = [0, 1] : C_2 \to C_4$ ($k = 2, m = 1$). Both witnesses are verified (including direct checks of $u_a + v_a = t$, $R_\eta(a) \in i\mathbb{R}$, $|S_{\psi,\chi}|^2 = d$, and zero off-zero autocorrelation on $B_{\mathrm{odd}}$) in `verify_all.py`.
 
@@ -139,7 +141,9 @@ Combining Cases 1 and 2 proves $D_a f$ is injective on $C_d$ for every $a \ne 0$
 
 **(2) Direct-product domain $C_h \times C_t$.** For any nonzero shift $(k, s) \in C_h \times C_t$, Case 1 ($0 \le u < t - s$) is identical. In Case 2 ($t - s \le u < t$, $s \ge 1$), there is no carry into $j$, so the multiplier is $c_2' = \omega^k r^{s - t} - 1$ with exponent $kM + s - t$. If $k = 0$, then $-(q - 2) \le -(t - 1) \le s - t \le -1$, so $r^{s - t} \ne 1$. If $1 \le k \le h - 1$, then $1 \le M + 1 - t \le kM + s - t \le (h - 1)M - 1 < q - 1$, so $r^{kM + s - t} \ne 1$. Again the first coordinate $(s - t) \bmod 2 \ne s \bmod 2$ separates the two cases, so $D_{(k, s)} f_{\mathrm{dp}}$ is injective. $\square$
 
-**Remark 2.1 (Optimal choice of $h$ and sharpness of $q \ge d + 1$).** Taking $h = 2^e$ (the exact $2$-part of $d$, so $t = d / 2^e$ is odd) imposes the weakest divisibility condition $2^e \mid (q - 1)$ on $q$. The threshold $q \ge d + 1$ is sharp for this formula: if $q \le d$ and $h \mid (q - 1)$, then $M = (q - 1)/h \le t - 1$, so $\omega^0 r^M = \omega^1 r^0$, causing $f(M) = f(t)$ (or at shift $a = t$, $D_t f(0)$ and $D_t f(M)$ collide whenever $M$ is even, and in fact $(0, M)$ and $(1, 0)$ share the same $\mathbb{F}_q$-coordinate).
+**Remark 2.1.** The exact two-part of $d$ is the smallest eligible $h$ and imposes the weakest divisibility requirement. The size condition $q\ge d+1$ is sufficient for the proof. It need not be necessary. At $h=1,d=q=3$ the values are $(0,1),(1,2),(0,1)$ and the shift-one differences $(1,1),(1,2),(0,0)$ are distinct, as are their negatives for the other shift.
+
+Among open dimensions $d\le125$, the construction improves the general McConnell–Gross comparison in 24 cases and strictly improves both explicit comparison families at $34,38,76,92,94,104,110,118,122$. Here $h=1$ is McConnell–Gross Proposition 8 applied to Roy–Scott Proposition IV.3 on a cyclic group of size $q-1$. In particular $242,242,250$ for $115,117,123$ are ties. For odd open $d$ the comparison takes the minimum of the prime-based bound and twice the smallest prime power $q\ge d$.
 
 ### Corollaries and New Record Witnesses from Theorem 2
 
@@ -151,7 +155,7 @@ Combining Cases 1 and 2 proves $D_a f$ is injective on $C_d$ for every $a \ne 0$
 
 *Proof.* Fix $\delta > 0$ and $\varepsilon > 0$, and choose $K \ge 1$ such that $2^{-K} < \varepsilon$. Partition $\mathbb{Z}_{\ge 2} = \bigsqcup_{e=0}^{K-1} T_e \sqcup T_{\ge K}$, where $T_e = \{d \ge 2 : v_2(d) = e\}$ and $T_{\ge K} = \{d \ge 2 : 2^K \mid d\}$ has natural density $2^{-K}$. For each fixed $0 \le e < K$, the prime number theorem in arithmetic progressions modulo $2^e$ gives $\pi(x; 2^e, 1) \sim \frac{1}{\varphi(2^e)} \frac{x}{\ln x}$, so $\pi((1 + \delta)x; 2^e, 1) - \pi(x; 2^e, 1) \to \infty$ as $x \to \infty$. Hence there exists $X_e(\delta)$ such that every $d \in T_e$ with $d \ge X_e(\delta)$ admits a prime $q \equiv 1 \pmod{2^e}$ in $[d + 1, (1 + \delta)d]$, giving $C(d) \le 2q \le (2 + 2\delta)d$ by Theorem 2. Letting $X_0 = \max_{0 \le e < K} X_e(\delta)$, for all $X \ge X_0$ the fraction of $d \in [2, X]$ violating $C(d) \le (2 + 2\delta)d$ is at most $\frac{X_0}{X} + 2^{-K} + \frac{1}{X}$. Taking $X \to \infty$ and then $\varepsilon \to 0$ (and replacing $\delta$ by $\delta/2$) proves the claim. $\square$
 
-**Table 1 — All 12 Open Dimensions $d \le 125$ Where Theorem 2 Strictly Beats Both McConnell–Gross and Roy–Scott.**
+**Table 1 — Nine Open Dimensions $d \le 125$ Where Theorem 2 Strictly Beats Both McConnell–Gross and Roy–Scott.**
 Every entry below is explicitly constructed and verified in `verify_all.py` and independently passed the proposal checker `verify_all.py --check-map`:
 
 | Open $d$ | $2^e = v_2$-part | Theorem 2 target $B$ | **New bound $2q$** | Previous best (MG / RS / `#3243`) | Improvement |
@@ -163,11 +167,9 @@ Every entry below is explicitly constructed and verified in `verify_all.py` and 
 | 94 | 2 | $C_2 \times C_{97}$ | **194** | 283 (RS), 291 (MG) | $-89$ |
 | 104 | 8 | $C_2 \times C_{113}$ | **226** | 309 (MG), 313 (RS) | $-83$ |
 | 110 | 2 | $C_2 \times C_{113}$ | **226** | 327 (MG), 331 (RS) | $-101$ |
-| 115 | 1 | $C_2 \times C_{11}^2$ ($\mathbb{F}_{121}$) | **242** | 254 (MG), 461 (RS) | $-12$ (odd $d$, non-prime $q$) |
-| 117 | 1 | $C_2 \times C_{11}^2$ ($\mathbb{F}_{121}$) | **242** | 254 (MG), 937 (RS) | $-12$ (odd $d$, non-prime $q$) |
 | 118 | 2 | $C_2 \times C_{11}^2$ ($\mathbb{F}_{121}$) | **242** | 381 (MG), 709 (RS) | $-139$ |
 | 122 | 2 | $C_2 \times C_5^3$ ($\mathbb{F}_{125}$) | **250** | 367 (RS), 381 (MG) | $-117$ |
-| 123 | 1 | $C_2 \times C_5^3$ ($\mathbb{F}_{125}$) | **250** | 254 (MG), 739 (RS) | $-4$ (odd $d$, non-prime $q$) |
+
 
 *(Note: At $d = 62$, Theorem 2 gives $134 < 183$ (MG), while Roy–Scott already yields $125 = 5^3 \equiv 1 \pmod{62}$; similarly at $d = 119$, Theorem 2 gives $242 < 254$ (MG), while Roy–Scott yields $239 \equiv 1 \pmod{119}$. Those dimensions are therefore omitted from Table 1.)*
 
@@ -281,26 +283,26 @@ preserving the d1u property and mapping each block $F_i$ independently by the sa
    - Inter-block ($r \in \{1, 2\}$, covering $r \in \{3, 4\}$ by negation): for $b > a$, let $r = b - a$. If $r \le 2$, the shift $(a, t) \to (b, s)$ is $(r, s - t)$ with difference $f(b, s) - f(a, t)$; if $r \ge 3$, the reversed shift $(b, s) \to (a, t)$ is $(5 - r, t - s)$ with difference $f(a, t) - f(b, s)$. Bitmasks `sh_m[ri][m]` forbid both collisions with prior blocks and same-step collisions across different $a < b$.
    - Sound lookahead at $(b, 0)$ for $b \ge 3$: `inter_allowed(st, b, s2, FULL)` checks whether at least one candidate remains for $(b, s_2)$ ($s_2 \in \{1, 2, 3\}$) against the **already placed** blocks $0 \le a < b$ alone; because this mask is completely independent of $f(b, 0)$, returning when it is empty is $100\%$ sound.
 
-5. **Validation.** Live positive controls inside `cpp/excl_20_blocks.cpp --pos-ctrl` normalize and rediscover both `C20 -> C31` (`thresh=4317, u1=8, dfs_nodes=33`) and `C2xC10 -> C37` (`thresh=4229, u1=2, dfs_nodes=119`). Additionally, `C20 -> C23` was cross-checked across two independent C++ programs (with lookahead: `1,468,544,905` nodes; without lookahead: `1,513,804,332` nodes; both `found = 0`).
+5. **Validation.** Live positive controls inside `cpp/excl_20_blocks.cpp --pos-ctrl` normalize and rediscover both `C20 -> C31` (`thresh=4317, u1=8, dfs_nodes=33`) and `C2xC10 -> C37` (`thresh=4229, u1=2, dfs_nodes=119`). Current node counts and all completed shapes appear in [the raw replay](block_replay.txt). Historical timings and counts in the original development log do not describe the distributed build.
 
 **Table 3 — Complete Exhaustive Exclusion Results for $d = 20$, $|B| \in \{23, 25, 26, 27\}$ (`cpp/excl_20_blocks.cpp`):**
 
-| Target $B$ | $|\operatorname{Aut}(B)|$ | Domain $A$ | Canonical shapes | Root tasks | DFS nodes visited | Wall time (multi-core) | Solutions |
-|:---|---:|:---|---:|---:|---:|---:|---:|
-| $C_{23}$ | 22 | $C_2 \times C_{10}$ | 15 | 345 | 417,558,739 | 2.97s | **0** |
-| $C_{23}$ | 22 | $C_{20}$ | 50 | 1,150 | 1,468,544,905 | 1.87s | **0** |
-| $C_5^2$ | 480 | $C_2 \times C_{10}$ | 3 | 75 | 573,221,859 | 11.94s | **0** |
-| $C_5^2$ | 480 | $C_{20}$ | 7 | 175 | 1,249,493,738 | 6.49s | **0** |
-| $C_{25}$ | 20 | $C_2 \times C_{10}$ | 22 | 550 | 3,509,192,622 | 21.97s | **0** |
-| $C_{25}$ | 20 | $C_{20}$ | 74 | 1,850 | 12,843,765,235 | 14.49s | **0** |
-| $C_{26}$ | 12 | $C_2 \times C_{10}$ | 33 | 858 | 5,581,824,306 | 27.06s | **0** |
-| $C_{26}$ | 12 | $C_{20}$ | 127 | 3,302 | 41,080,831,590 | 98.82s | **0** |
-| $C_3^3$ | 11,232 | $C_2 \times C_{10}$ | 2 | 54 | 3,985,200,139 | 84.09s | **0** |
-| $C_3^3$ | 11,232 | $C_{20}$ | 3 | 81 | 6,146,973,413 | 61.47s | **0** |
-| $C_3 \times C_9$ | 108 | $C_2 \times C_{10}$ | 14 | 378 | 9,119,275,054 | 96.04s | **0** |
-| $C_3 \times C_9$ | 108 | $C_{20}$ | 34 | 918 | 31,743,341,495 | 113.59s | **0** |
-| $C_{27}$ | 18 | $C_2 \times C_{10}$ | 34 | 918 | 27,519,028,021 | 68.74s | **0** |
-| $C_{27}$ | 18 | $C_{20}$ | 108 | 2,916 | 101,903,103,687 | 291.44s | **0** |
+| Domain | Target invariant factors | All shapes completed | DFS nodes | Solutions |
+|---|---|---:|---:|---:|
+| C2 × C10 | (23) | 15 | 404,753,025 | 0 |
+| C20 | (23) | 50 | 1,468,544,905 | 0 |
+| C2 × C10 | (5,5) | 3 | 569,317,336 | 0 |
+| C20 | (5,5) | 7 | 1,240,816,081 | 0 |
+| C2 × C10 | (25) | 22 | 3,485,467,307 | 0 |
+| C20 | (25) | 74 | 12,759,602,561 | 0 |
+| C2 × C10 | (26) | 33 | 5,567,458,027 | 0 |
+| C20 | (26) | 127 | 40,984,678,726 | 0 |
+| C2 × C10 | (3,3,3) | 2 | 3,985,200,139 | 0 |
+| C20 | (3,3,3) | 3 | 6,146,973,413 | 0 |
+| C2 × C10 | (3,9) | 14 | 9,119,275,054 | 0 |
+| C20 | (3,9) | 34 | 31,743,341,495 | 0 |
+| C2 × C10 | (27) | 34 | 27,519,028,021 | 0 |
+| C20 | (27) | 108 | 101,903,103,687 | 0 |
 
 Combined with Section 5.1 ($|B| = 24$), this exhausts every abelian pair $(A, B)$ with $|A| = 20$ and $|B| \le 27$, proving **$N(20) \ge 28$**.
 
@@ -323,13 +325,13 @@ For $d = 21$, $A = C_{21} \cong C_7 \times C_3$ is unique up to isomorphism. Dec
 
 **Table 4 — Complete Exhaustive Exclusion Results for $d = 21$ (`cpp/excl_21_blocks.cpp`):**
 
-| Target $B$ | $|\operatorname{Aut}(B)|$ | Canonical shapes | Depth-2 root tasks | DFS nodes visited | Wall time (multi-core) | Solutions | Status |
-|:---|---:|---:|---:|---:|---:|---:|:---|
-| $C_{23}$ | 22 | 4 | 1,840 | 3,102,459,618 | 2.90s | **0** | Reproduces `#3543` |
-| $C_5^2$ | 480 | 2 | 462 | 12,090,343,113 | 12.04s | **0** | **New exclusion** |
-| $C_{25}$ | 20 | 6 | 2,948 | 27,851,091,169 | 40.02s | **0** | **New exclusion** |
-| $C_{26}$ | 12 | 10 | 5,980 | 108,751,895,784 | 181.64s | **0** | **New exclusion** |
-| $C_3^3$ | 11,232 | 2 | 264 | 75,233,264,066 | 123.87s | **0** | **New (partial at 27)** |
+| Domain | Target invariant factors | All shapes completed | DFS nodes | Solutions |
+|---|---|---:|---:|---:|
+| C21 | (23) | 4 | 3,102,459,618 | 0 |
+| C21 | (5,5) | 2 | 12,090,343,113 | 0 |
+| C21 | (25) | 6 | 27,851,091,169 | 0 |
+| C21 | (26) | 10 | 108,751,895,784 | 0 |
+| C21 | (3,3,3) | 2 | 75,233,264,066 | 0 |
 
 Because $C_5^2$ and $C_{25}$ are the only abelian groups of order $25$ and $C_{26}$ is the unique abelian group of order $26$, this proves **$N(21) \ge 27$** (and leaves only $C_3 \times C_9$ and $C_{27}$ open at order $27$).
 
@@ -343,14 +345,13 @@ Because $C_5^2$ and $C_{25}$ are the only abelian groups of order $25$ and $C_{2
 | 21 | $25 \le N(21) \le 31$ | **$27 \le N(21) \le 31$** | Thm 4 (+ $C_3^3$ excluded at order $27$) |
 | 34 | $36 \le N(34) \le 79$ | **$36 \le N(34) \le 74$** | Thm 2 ($C_2 \times C_{37}$; also cyclic $C_{75}$) |
 | 38 | $40 \le N(38) \le 97$ | **$40 \le N(38) \le 82$** | Thm 2 ($C_2 \times C_{41}$; also cyclic $C_{95}$) |
-| 44, 56, 68, 84, $\dots$ | $d + 2 \le N(d)$ | **$d + 3 \le N(d)$** | Thm 1 Cor. 1.1 (all non-square $d \equiv 0 \pmod 4$) |
+| 44, 56, 68, 84, $\dots$ | $d + 2 \le N(d)$ | **$d + 3 \le N(d)$** | Thm 1 Cor. 1.1 (order $d+1$ separately excluded, non-square $d \equiv 0 \pmod 4$) |
 | 76 | $78 \le N(76) \le 229$ | **$79 \le N(76) \le 162$** | Thm 1 Cor. 1.1 + Thm 2 ($C_2 \times \mathbb{F}_{81}^+$) |
 | 92 | $94 \le N(92) \le 277$ | **$95 \le N(92) \le 194$** | Thm 1 Cor. 1.1 + Thm 2 ($C_2 \times C_{97}$) |
 | 94 | $96 \le N(94) \le 283$ | **$96 \le N(94) \le 194$** | Thm 2 ($C_2 \times C_{97}$) |
 | 104 | $106 \le N(104) \le 309$ | **$107 \le N(104) \le 226$** | Thm 1 Cor. 1.1 + Thm 2 ($C_2 \times C_{113}$) |
 | 110, 118, 122 | $d + 2 \le N(d) \le \min(\text{MG}, \text{RS})$ | **$N \le 226, 242, 250$** | Thm 2 ($q = 113, 121, 125$) |
 | 114, 154, 182, 186, 230 | $d + 2 \le N(d)$ | **$d + 3 \le N(d)$** | Thm 1 Cor. 1.2 (cyclotomic $p \equiv -1 \pmod{2^k}$) |
-| 115, 117, 123 (odd) | $d + 2 \le N(d) \le 254$ | **$N \le 242, 242, 250$** | Thm 2 (non-prime odd $q = 121, 125$) |
 | Density $1$ of even $d$ | $d + 2 \le N(d) \le (3 + o(1))d$ | **$d + 3 \le N(d) \le (2 + o(1))d$** | Thm 1 Cor. 1.3 + Thm 2 Cor. 2.3 |
 
 **Open problems highlighted by this work:**

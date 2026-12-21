@@ -1,0 +1,23 @@
+POS_CTRL PASS C20->C31 | thresh=4317 u1=8 dfs_nodes=33
+POS_CTRL PASS C2xC10->C37 | thresh=4229 u1=2 dfs_nodes=119
+POS_CTRL PASS C21->C31 | thresh=1 u1=12 dfs_nodes=63
+DONE d=20 A=nc B=23 shapes=15/15 found=0 nodes=404753025
+DONE d=20 A=cyc B=23 shapes=50/50 found=0 nodes=1468544905
+DONE d=21 B=23 shapes=4/4 found=0 nodes=3102459618
+DONE d=20 A=nc B=5,5 shapes=3/3 found=0 nodes=569317336
+DONE d=20 A=cyc B=5,5 shapes=7/7 found=0 nodes=1240816081
+DONE d=21 B=5,5 shapes=2/2 found=0 nodes=12090343113
+DONE d=20 A=nc B=25 shapes=22/22 found=0 nodes=3485467307
+DONE d=20 A=cyc B=25 shapes=74/74 found=0 nodes=12759602561
+DONE d=21 B=25 shapes=6/6 found=0 nodes=27851091169
+DONE d=20 A=nc B=26 shapes=33/33 found=0 nodes=5567458027
+DONE d=20 A=cyc B=26 shapes=127/127 found=0 nodes=40984678726
+DONE d=21 B=26 shapes=10/10 found=0 nodes=108751895784
+DONE d=20 A=nc B=3,3,3 shapes=2/2 found=0 nodes=3985200139
+DONE d=20 A=cyc B=3,3,3 shapes=3/3 found=0 nodes=6146973413
+DONE d=21 B=3,3,3 shapes=2/2 found=0 nodes=75233264066
+DONE d=20 A=nc B=3,9 shapes=14/14 found=0 nodes=9119275054
+DONE d=20 A=cyc B=3,9 shapes=34/34 found=0 nodes=31743341495
+DONE d=20 A=nc B=27 shapes=34/34 found=0 nodes=27519028021
+DONE d=20 A=cyc B=27 shapes=108/108 found=0 nodes=101903103687
+DONE
