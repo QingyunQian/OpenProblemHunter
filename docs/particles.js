@@ -98,7 +98,7 @@
       float y = -1.15 + .2 * w + .5 * near * step(-5., pointer.x);
       size = .12 * (1. + .35 * w);
       glow = (.5 + .3 * w + .45 * near) * smoothstep(29., 6., z) * smoothstep(2.2, 7., z);
-      return vec4(p.x * 1.5 / view.x, y * 1.5 + .42 * z, 0., z);
+      return vec4(p.x * 1.5 / view.x, y * 1.5 + .62 * z, 0., z);
     }
 
     vec4 solid(vec3 p, out float size, out float glow) {
