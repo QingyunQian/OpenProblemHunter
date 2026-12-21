@@ -1,0 +1,24 @@
+rank 2 m 5 K 301/30
+rank 2 m 6 K 49/4
+rank 2 m 7 K 241/14
+rank 2 m 8 K 319/16
+rank 2 m 9 K 409/18
+rank 2 m 10 K 509/20
+rank 2 m 11 K 621/22
+rank 3 m 6 K 133/12
+rank 3 m 7 K 2741/210
+rank 3 m 8 K 769/48
+rank 3 m 9 K 302/15
+rank 3 m 10 K 1151/50
+rank 3 m 11 K 611/22
+rank 3 m 12 K 745/24
+rank 3 m 13 K 2657/78
+rank 4 m 8 K 14089/960
+rank 4 m 9 K 1337/78
+rank 4 m 10 K 835/38
+rank 4 m 11 K 5210/209
+rank 4 m 12 K 1585/57
+rank 4 m 13 K 769/24
+rank 4 m 14 K 6893/196
+rank 4 m 15 K 401/10
+directed-edge first-hitting comparisons passed
