@@ -1,0 +1,8 @@
+rank 2 cores 3 matrix entries 22 first-hit tests 1
+rank 3 cores 15 matrix entries 378 first-hit tests 1
+rank 4 cores 111 matrix entries 5972 first-hit tests 5
+rank 4 m 64 terminal R 3/2 K/(mr) 6429/8192
+rank 5 m 125 terminal R 2 K/(mr) 53506/78125
+rank 8 m 512 terminal R 7/2 K/(mr) 1105711/2097152
+rank 12 m 1728 terminal R 11/2 K/(mr) 1302691/2985984
+rank 20 m 8000 terminal R 19/2 K/(mr) 46365083/128000000

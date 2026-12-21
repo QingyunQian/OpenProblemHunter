@@ -6,6 +6,8 @@ We give a uniform **finite formula** for every rank $r\ge4$ and every admissible
 
 For context, [Li, Sun and Yang, §6 and Lemma 2.1](https://arxiv.org/pdf/2612.12817v1) give the fixed-rank problem and characteristic-polynomial identity. The [Omega Institute rank-three result](https://the-omega-institute.github.io/trureturing-mdbook/Problems/li-sun-yang-2026-nonbacktracking-kemeny.html) already uses core suppression and a homogeneous edge-length quadratic. We credit that reduction and give a derivation for clarity. The new ingredient here is a uniform strong concavity estimate for **all** cores, which confines every integer winner to a bounded neighborhood of an explicitly computable affine center. No bound on the order or guessing of a winning graph family is needed.
 
+**Growing rank.** A separate [electrical identity and sharp asymptotic](resistance.md) give $B_r(n)\sim mr/4$ when $r\to\infty$ and $r=o(n)$. The upper bound uses a tree connecting sampled terminals. Chains of cycles attain the leading coefficient. [Exact checks](verification_output.txt) compare the identity with every entry of the score matrices through rank four.
+
 ## 1. Objects in the formula
 
 Put $m=n+r-1$. Form the following finite list depending only on $r$.
