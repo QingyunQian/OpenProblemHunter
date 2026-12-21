@@ -1,5 +1,7 @@
 # PC-5551 · A terminating Bell-locality reduction on perfectly correlated support faces
 
+The original separability-or-witness promise has an existing decision method. The revised test admits convex mixtures of product-channel images of a single all-POVM-local Werner pair at the leaves, certified by finite polynomial constraints. A two-qutrit family is entangled and local, and any sufficiently small nonzero inter-flag coherence makes it nonlocal. This strictly enlarges the original halting promise.
+
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver\
 Huai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver
 

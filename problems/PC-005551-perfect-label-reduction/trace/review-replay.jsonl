@@ -1,0 +1,1 @@
+{"command": "python3 -B verify.py && python3 -B boundary.py", "started": "2026-12-21T21:12:00.792456+00:00", "ended": "2026-12-21T21:12:00.948688+00:00", "exit": 0, "output": "150 strict witnesses, 81 label tables and 32 CHSH tables passed\n99 exact NPT, positivity, and strict witness tests passed\n", "err": ""}

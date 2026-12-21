@@ -36,6 +36,22 @@ For a precise decidable subclass fix a bound $M$ on the number of settings and o
 
 For example on the face spanned by $|ii\rangle$ for two parties the test is simply diagonality. With spectators and one-dimensional paired sectors one needs in addition the exact locality status of each spectator state. More generally the rule allows different pairs at different nodes and treats local boundary points without asking for a white-noise margin.
 
+## Prior implications and a larger effective domain
+
+We retract the suggestion that either the coherence implication or increasing the witness-size cutoff on the original promise gives a new decision procedure. The nonzero shield-matrix argument of [Augusiak et al., Eqs. 4–7](https://arxiv.org/pdf/0911.3274) gives a nonzero matrix element on product vectors. Group two labels, pad unequal sectors with zeros, and restrict to the two selected branches. The arbitrary populations are covered by [Zhao et al., Section II, Eq. 8](https://arxiv.org/pdf/1107.5217). Keeping the spectator outputs in the inequality is the lifting of [Pironio, Section IV.1, Eq. 16](https://arxiv.org/pdf/quant-ph/0503179). The explicit witness above is a synthesis of these steps. The arbitrary-rank test also treats the **diagonal** blocks: perfect agreement forces deterministic shared flags, so every populated block has a local model if the whole state does, and local blocks combine by a classical flag. This yields a recursive reduction with no assumption of a classical flag at the other parties.
+
+On a tree with only separable or finitely nonlocal terminal states, a local root must have exclusively separable leaves and hence be fully separable. Exact separability testing by quantifier elimination, as in [Ioannou, Section 2.1.1](https://arxiv.org/pdf/quant-ph/0603199), and enumeration of finite Bell violations already decide that promise. We therefore enlarge the terminal set.
+
+**Additional local certificates.** Admit the two-qubit singlet Werner state $W_v=v|\psi^-\rangle\langle\psi^-|+(1-v)I/4$ for $0\le v\le2/5$. The interval lies within the all-POVM bound in [Designolle et al., Eq. 6](https://arxiv.org/pdf/2302.04721). More generally accept convex mixtures of product-channel images of one such pair on any two parties with product ancillary states on the remaining parties. Ordinary trace-preserving local channels are essential. Their adjoints send every finite POVM to a POVM, preserving Bell locality. Convexity preserves it too. We do not tensor multiple Werner resources.
+
+For output dimension $D$ in total, at most $D^2$ terms are needed by the affine dimension bound. For each term choose the pair from a finite list. Quantify over $v$, positive semidefinite Choi matrices with output partial trace equal to identity, local spectator density matrices, and simplex weights. These are bounded-size polynomial constraints for each fixed dimension. Thus the recursive test with these additional local leaves is still semialgebraic at every cutoff and halts on the enlarged promise. No uniform cutoff for all states is inferred.
+
+**Strict enlargement on the local boundary.** Give both parties a direct sum of a qubit and one extra vector $|2\rangle$. The state
+$$
+ \rho_p=pW_{2/5}\oplus(1-p)|22\rangle\langle22|,\qquad 0<p<1,
+$$
+has zero weight on the mismatched sectors. It is local by the two certificates, yet its partial transpose has eigenvalue $-p/20$. It is therefore outside the earlier halting promise. The unit product vector $|00\rangle$ has eigenvalue $3p/20$. Adding $\epsilon(|00\rangle\langle22|+|22\rangle\langle00|)$ preserves positivity exactly for $|\epsilon|\le\sqrt{3p(1-p)/20}$ by the two-dimensional minor. Every nonzero permitted perturbation violates the lifted witness above. Trace distance from the local boundary point is exactly $|\epsilon|$. This gives algebraic entangled local boundary instances of the enlarged algorithm, even arbitrarily close to nonlocal instances.
+
 ## Sources
 
 - [PC-5551](https://openrsi.foundation/openrsi-physics/#commons/p/PC-5551)
