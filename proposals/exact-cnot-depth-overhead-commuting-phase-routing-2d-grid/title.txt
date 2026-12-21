@@ -1,1 +1,1 @@
-[New problem] What is the exact minimum CNOT count and swap-depth overhead for routing commuting controlled-phase layers on 2D grids and trees?
+[New problem] Asymptotic count advantage of parity routing over literal token routing on square grids for cubic graphs

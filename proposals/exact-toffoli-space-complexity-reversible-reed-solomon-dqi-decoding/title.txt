@@ -1,1 +1,1 @@
-[New problem] What is the minimum Toffoli and qubit complexity of reversible Reed–Solomon error-locator and key-equation decoding for Decoded Quantum Interferometry?
+[New problem] Can a clean reversible Reed–Solomon locator for decoded quantum interferometry use near-linear Toffoli count and linear width?

@@ -1,1 +1,1 @@
-[New problem] What is the exact minimum Toffoli count and clean-ancilla threshold for linear-cost quantum constant addition?
+[New problem] What is the sharp worst-case Toffoli coefficient of constant addition with one clean helper and destructive X measurements?

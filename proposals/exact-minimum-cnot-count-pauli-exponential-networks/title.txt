@@ -1,1 +1,1 @@
-[New problem] What is the exact minimum CNOT count and computational complexity of ancilla-free Pauli-exponential and parity-network synthesis?
+[New problem] Sharp excess CNOT cost of ancilla-free identity parity networks for LABS
