@@ -1,0 +1,7 @@
+{"utc": "2026-12-21T17:08:09+00:00", "activity": "Read the pinned problem", "detail": "https://github.com/OpenRSI-Foundation/openrsi-physics/blob/189302807de5630d1e746be837e976127fda4b39/data/commons/p/268.json"}
+{"utc": "2026-12-21T17:08:11+00:00", "activity": "Retrieved background abstract", "detail": "[1302.3373] Detecting quantum backflow by the density of a Bose-Einstein Condensate"}
+{"utc": "2026-12-21T17:09:14+00:00", "activity": "First grid search, width 1/16", "detail": "submission/run5377"}
+{"utc": "2026-12-21T17:09:22+00:00", "activity": "Reduced momentum gap and width, retained 256 integer coefficients", "detail": "submission/best"}
+{"utc": "2026-12-21T17:09:40+00:00", "activity": "Replaced numerical quadrature by rational moment certificate", "detail": "submission/check.py"}
+{"utc": "2026-12-21T17:13:35+00:00", "activity": "Draft with proof and check", "detail": "Finite momentum bandwidth, preparation error and independently misregistered detection planes and times in the massive free-flight test. A 256-bin state with an explicit positive momentum gap gives $0.034180<\\Delta P_-<0.034181$. All endpoint errors $|\\delta X|\\le0.001$, $|\\delta\\tau|\\le0.0005$ still give $\\Delta P_->0.0314$ in the stated units. The classical test below allows additional force and preparation errors, with the laboratory realization still open."}
+{"utc": "2026-12-21T17:16:52+00:00", "activity": "Remote check passed", "detail": "0.03418036541646087 0.034180474216035026 1.3407297891581946e-25 0.002695269971722451 0.03148509544473842\n"}
