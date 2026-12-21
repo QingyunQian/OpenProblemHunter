@@ -1,0 +1,4 @@
+strip 3 2 errors 131072 failure counts [(1, 2), (2, 53), (3, 353), (4, 1213), (5, 3053), (6, 6173), (7, 9809), (8, 12213), (9, 12097), (10, 9639), (11, 6203), (12, 3135), (13, 1167), (14, 327), (15, 83), (16, 15), (17, 1)]
+five-qubit lift 229 gauge rank 388 center rank 68 logical qubits 1
+strip 2 1 errors 128 failure counts [(1, 4), (2, 12), (3, 16), (4, 16), (5, 12), (6, 4)]
+dressed distance 3, all 687 single Paulis recovered, 512 quotient checks

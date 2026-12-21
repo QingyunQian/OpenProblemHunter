@@ -1,0 +1,3 @@
+joint outcomes 128 inclusion tests 16384
+joint = marginal = 576459103038078975/151115727451828646838272 joint bound = 7569/1827904
+joint > marginal squared, exact comparison passed

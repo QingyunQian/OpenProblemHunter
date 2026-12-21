@@ -8,6 +8,8 @@ Thus $kd^2/n=\Omega(N/\log^2 N)$. For sufficiently small fixed independent depol
 
 [Baspin and Williamson, Wire Codes](https://quantum-journal.org/papers/q-2026-04-24-2083/) give the local gauge wire approach and discuss the obstacle for growing wire length in [their threshold discussion](https://arxiv.org/pdf/2410.10194v2). We replace a path by a narrow rectangular grid. Its face parities are center checks. They allow inference of one parity along the wire with a small error uniform in its length. Corner ambiguity remains, but the original code corrects errors on a small fraction of incidences. The proof below includes the gauge reduction because preserving ordinary parameters alone would not establish the requested threshold.
 
+**Extension.** [A joint-witness proof](correlated.md) gives the same block threshold for local stochastic Pauli noise, including correlations between distant strips. At $N\ge128$ and $p\le1/576$, the effective data noise is local stochastic with parameter at most $(1+96D)p$. See [the verification log](trace/revision.jsonl) for the original and correlated controls.
+
 ## 1. Graphs, generators and layout
 
 Use [Panteleev and Kalachev, Theorem 2](https://arxiv.org/pdf/2111.03654) over the binary field for a family with $k_0\ge R N$, $d_0\ge\delta N$ for fixed $R,\delta>0$, and constant upper bounds on check weight and degree. Choose an independent subset spanning its stabilizer $S_0$. Write its generators $P_a=\prod_{i\in I_a}P_{ai}$ as products of one-site Paulis, with at most $D$ incidences at any data site. There are at most $N$ checks.
