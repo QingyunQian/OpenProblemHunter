@@ -1,0 +1,37 @@
+period 8 inverse norm < 9 mean x 10^18 in 80982337032399370 80982337032399372
+local residual >= 9/10 times squared distance
+initial cover 1795915
+cover, edges 22947 69935
+patch transitions 12081
+potential 69935 inequalities checked, min -2047705709
+all invariant measures: PASS
+potential 68399 inequalities checked, min -133996099
+period 8 inverse norm < 9 mean x 10^18 in 80982337032399370 80982337032399372
+period 16 inverse norm < 9 mean x 10^18 in 80982337032399370 80982337032399372
+period 24 inverse norm < 9 mean x 10^18 in 80982337032399370 80982337032399372
+period 25 inverse norm < 27 mean x 10^18 in 84605386133212742 84605386133212743
+period 24 inverse norm < 9 mean x 10^18 in 84240019920539742 84240019920539743
+length, boxes, isolated leaves 8 1 1
+length, boxes, isolated leaves 9 1 0
+length, boxes, isolated leaves 16 27 1
+length, boxes, isolated leaves 17 17 0
+length, boxes, isolated leaves 24 67 4
+length, boxes, isolated leaves 25 129 5
+length, boxes, isolated leaves 26 1 0
+gap x 10^18 in 3257682888140370 3257682888140372
+threshold through period 30: PASS
+independent shooting and polynomial checks passed
+mesh 400 cells 16862 arcs 51475
+independent global check passed, iterations 43
+period 8 inverse norm < 9 mean x 10^18 in 80982337032399370 80982337032399372
+period 16 inverse norm < 9 mean x 10^18 in 80982337032399370 80982337032399372
+period 24 inverse norm < 9 mean x 10^18 in 80982337032399370 80982337032399372
+period 25 inverse norm < 27 mean x 10^18 in 84605386133212742 84605386133212743
+period 24 inverse norm < 9 mean x 10^18 in 84240019920539742 84240019920539743
+second mesh -140 17 5 0
+second mesh -140 25 27 2
+second mesh -140 26 1 0
+second mesh -127 8 1 1
+second mesh -127 16 29 1
+second mesh -127 24 71 4
+secant check passed
