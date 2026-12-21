@@ -1,0 +1,6 @@
+A per incoming block (75189770542567, 75189770542568) law (Fraction(547, 688), Fraction(41, 2064), Fraction(41, 2064), Fraction(3, 688), Fraction(41, 2064), Fraction(41, 2064), Fraction(41, 2064), Fraction(3, 688), Fraction(41, 2064), Fraction(41, 2064), Fraction(41, 2064), Fraction(3, 688), Fraction(3, 688), Fraction(3, 688), Fraction(3, 688), Fraction(41, 2064))
+C per incoming block (47677754256119, 47677754256120) law (Fraction(841, 932), Fraction(41, 932), Fraction(41, 932), Fraction(9, 932))
+B per incoming block (20105888327952, 20105888327953) law (Fraction(41, 52), Fraction(9, 52), Fraction(1, 52), Fraction(1, 52))
+per original pair times 10^14 (9500961329185, 9500961329186)
+A, B routing weights 43/108 65/162
+seed entropy < 0.93
