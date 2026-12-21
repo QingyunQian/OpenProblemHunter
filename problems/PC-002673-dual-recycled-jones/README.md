@@ -1,5 +1,7 @@
 # PC-2673 · Dual recycling, mirror birefringence and classical force noise
 
+The [two-sided extension](proof.md#two-sided-coating-perturbation-at-fixed-substrate) includes a common coating drive in both reflection blocks and reciprocal transmission. The original spectra are the arm-side specialization. See [additional checks](both.txt).
+
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 Huai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver

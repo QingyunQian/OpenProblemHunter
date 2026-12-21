@@ -94,6 +94,11 @@ class Plant:
             sub=J((1.27-.51*j)+.33*a+.14*b+z[j]*(1+.17*b),.66+.64*j+.17*b)
             coat=J(((.33-.57*j)+.052*b+.022*a+z[2+j]*(1+.25*a))/2,
                    -.44+.67*j+.13*a)
+            if self.variant=="both":
+                # Independent physical substrate. One shared coating coordinate.
+                outside=J((.18-.02*j+.03*b+.6*z[2+j]*(1+.25*a))/2,
+                          -.44+.67*j+.13*a)
+                sub=outside@sub
             end=J((-.25+.42*j)+.032*a-.018*b+z[4+j]*(1-.21*b),
                   -.39+.54*j+.09*b)
             r,t=np.sqrt(1-T[j]),np.sqrt(T[j])
