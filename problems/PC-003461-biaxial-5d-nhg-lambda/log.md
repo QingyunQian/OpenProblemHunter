@@ -30,3 +30,5 @@
 ## 5. Independent Verification Fixes & Final Run
 - Fixed one algebraic reduction assertion in Section 2 (`eq_P_from_E` with $h_x = -\Gamma'/\Gamma$), replaced the partial substitution in Section 3 with the exact identity $E_{vv} - r^2 E_{\phi_1\phi_1} + C^2 r^2 E_{vr} = 0$, corrected the sign of $-c_2/x$ in `P_p_fact` in Section 4, added strict symbolic verification of the HHT Kerr–dS$_5$ bijection and fixed-$\Lambda$ scale isometry, and replaced the mesh-dependent discrete $L^2$ projection in Section 7 with the exact endpoint pinning condition $y(1) = \mathrm{amp}$.
 - Parallelized all 8 suites in `verify_all.py` with `ProcessPoolExecutor` and ran `python3 -W error -B verify_all.py`: all 8 suites passed in 22.00 s (exit code `0`), with full 5D Ricci residuals $\le 1.2\times 10^{-12}$ and $M = 48$ vs $M = 64$ relative agreement of $1.18\times 10^{-12}$ ($n=1$, `amp=+3.00`) and $2.27\times 10^{-13}$ ($n=2$, `amp=+1.50`).
+
+Revision of #3829. Corrected the Dirichlet sign and both primitive axis periods, replaced interval derivative assumptions by spherical chart estimates and limited the global classification to the positive sign.

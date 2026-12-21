@@ -1,8 +1,8 @@
-# Complete Resolution of PC-003461: Classification of Biaxial Five-Dimensional Vacuum Near-Horizon Geometries with Locally Spherical Sections and Nonzero Cosmological Constant
+# PC-003461 · Positive cosmological constant rigidity and negative cosmological constant bifurcation
 
 ## Summary of Results
 
-We completely resolve **PC-003461** (Kunduri & Lucietti 2013, Sec. 4.4; Lucietti 2018, concluding paragraph) for **both** signs of the cosmological constant $\Lambda \neq 0$, covering all smooth compact nonstatic $U(1)^2$-invariant vacuum near-horizon geometries ($\mathrm{Ric}(g) = \Lambda g$) with locally $S^3$ horizon cross-sections $H$ (i.e., $H \cong S^3$ and all smooth lens-space quotients $H \cong L(p,q)$):
+Partial result. For positive cosmological constant we obtain the classification below. For negative cosmological constant we prove existence of additional local branches. Neither global continuation nor a list of all negative-curvature solutions up to isometry is asserted.
 
 - **Theorem 1 ($\Lambda > 0$ — Complete Classification & Affine-$\Gamma$ Rigidity).** For every $\Lambda > 0$, every smooth nonstatic $U(1)^2$-invariant vacuum near-horizon geometry on a compact locally $S^3$ cross-section — across **all** 2D base curvatures $A \in \mathbb{R}$ ($\mathrm{AdS}_2$, $\mathbb{R}^{1,1}$, $\mathrm{dS}_2$) and both pole regimes (Case A: $P > 0$ on $[x_0, x_1]$; Case B: $P$ vanishing at one pole) — satisfies $\Gamma''(x) \equiv 0$. Exhaustive root classification establishes a closed-form global bijection onto the complete degenerate 5D **Kerr–dS$_5$** family (Hawking, Hunter & Taylor-Robinson 1999): equal-spin and doubly-spinning extremal black holes, ultracold horizons, doubly-spinning rotating Nariai horizons, and the Case B singly-spinning rotating Nariai limit ($k = 0$, $x_2 = -x_1$), together with all compatible smooth lens-space quotients $L(p,q)$ ($\gcd(p,q)=1$).
 - **Theorem 2 (Coordinate-Free Local Kerr–(A)dS$_5$ Obstruction Invariant).** On every solution of the reduced system,
@@ -67,7 +67,9 @@ For $H$ compact with universal cover $S^3$, the orbit space is a closed interval
   Linear independence of $e_0, e_1$ (required for $S^3$ / $L(p,q)$ topology rather than $S^1 \times S^2$) holds if and only if $\Delta w = w(x_1) - w(x_0) \neq 0$, which is guaranteed whenever $k^2 > 0$.
 - **Case B ($P$ vanishes simply at one pole, say $x_1$, while $P(x_0) > 0$):** From (3), finiteness of $w'$ requires $k = 0$ (hence $w \equiv 0$, static twist). The fiber metric is $P(x)\,d\phi_1^2 + \frac{Q(x)}{\Gamma(x)P(x)}\,d\phi_2^2$. At $x_1$, $Q(x_1) = P(x_1) = 0$ with $Q'(x_1) < 0$, $P'(x_1) < 0$, so $\frac{Q}{\Gamma P}$ stays strictly positive and finite while $P$ vanishes simply; the shrinking Killing vector is $e_1 = d_1\partial_{\phi_1}$ with $d_1 = \frac{2\sqrt{\Gamma(x_1)}}{\sqrt{(-Q'(x_1))(-P'(x_1))}} > 0$. At $x_0$, $e_0 = d_0\partial_{\phi_2}$ with $d_0 = \frac{2\Gamma(x_0)\sqrt{P(x_0)}}{Q'(x_0)} > 0$. (If $P$ vanished at *both* poles, $e_0$ and $e_1$ would both be multiples of $\partial_{\phi_1}$, giving $S^1 \times S^2$ topology instead of locally $S^3$; hence both-pole vanishing is excluded by topology.)
 
-In either case, whenever $e_0, e_1$ are linearly independent, the torus identification lattice $\Lambda_{S^3} = \operatorname{span}_{\mathbb{Z}}\{2\pi e_0, 2\pi e_1\}$ produces a smooth compact $H \cong S^3$, and for every pair of coprime integers $(p, q)$ with $p \ge 1$, the index-$p$ sublattice $\Lambda_{L(p,q)} = \operatorname{span}_{\mathbb{Z}}\bigl\{2\pi e_0,\, \frac{2\pi}{p}(e_0 + q e_1)\bigr\}$ produces a smooth compact lens space $H \cong L(p,q)$.
+In either case, whenever $e_0, e_1$ are linearly independent, the torus identification lattice $\Lambda_{S^3} = \operatorname{span}_{\mathbb{Z}}\{2\pi e_0, 2\pi e_1\}$ produces a smooth compact $H \cong S^3$, and for every pair of coprime integers $(p, q)$ with $p \ge 1$, use the superlattice
+$$\Lambda_{L(p,q)}=\Lambda_{S^3}+\mathbb Z\,\frac{2\pi}{p}(e_0+q e_1).$$
+Its quotient by the original period lattice is cyclic of order $p$. For a vector in this new lattice to lie on the first axis, the multiple $m$ of the new generator must satisfy $mq=0\bmod p$, hence $p\mid m$. On the second axis $m=0\bmod p$ is immediate. Both periods thus remain primitive and no nonidentity deck element has a fixed point even at the poles. This gives the smooth quotient $L(p,q)$ in the convention of phase weights $(1,q)$.
 
 ---
 
@@ -185,8 +187,8 @@ Introduce the gauge-fixed variable $y(x) \equiv \Gamma''(x)$ via
 $$\Gamma(x) = 1 + (\mathcal{G}_2 y)(x), \qquad (\mathcal{G}_2 y)(x) \equiv \int_0^x (x - t)\,y(t)\,dt,$$
 and solve (1) with Dirichlet boundary conditions $Q(\pm 1) = 0$ uniquely using the Dirichlet Green's operator $\mathcal{G}_D$ of $-d^2/dx^2$ on $[-1, 1]$:
 $$(\mathcal{G}_D f)(x) \equiv \frac{1-x}{2}\int_{-1}^x (1+t)f(t)\,dt + \frac{1+x}{2}\int_x^1 (1-t)f(t)\,dt,$$
-$$Q(x) = \alpha(1 - x^2) + 6\,\bigl(\mathcal{G}_D(\mathcal{G}_2 y)\bigr)(x) \equiv (1 - x^2)\bigl[\alpha - 6\tilde{q}(x)\bigr],$$
-where $\tilde{q}(x) \equiv -\bigl(\mathcal{G}_D(\mathcal{G}_2 y)\bigr)(x)/(1 - x^2)$. Dividing the master ODE (4) by $Q^2$ (with $\Lambda = -1$) gives the exact nonlinear operator equation
+$$Q(x) = \alpha(1 - x^2) - 6\,\bigl(\mathcal{G}_D(\mathcal{G}_2 y)\bigr)(x) \equiv (1 - x^2)\bigl[\alpha - 6\tilde{q}(x)\bigr],$$
+where $\tilde{q}(x) \equiv \bigl(\mathcal{G}_D(\mathcal{G}_2 y)\bigr)(x)/(1 - x^2)$. Indeed $Q''=-2\alpha+6(\Gamma-1)=-2A+6\Gamma$. Dividing the master ODE (4) by $Q^2$ (with $\Lambda = -1$) gives the exact nonlinear operator equation
 $$F(\alpha, y) \;\equiv\; Q y'' + \left(3 Q' - \frac{Q\Gamma'}{\Gamma}\right)y' + 10\Gamma y = 0. \tag{6}$$
 
 Identify $x = \cos\theta \in [-1, 1]$ with the polar coordinate on the compact smooth unit 6-sphere $S^6$, whose Laplace–Beltrami operator acting on $SO(6)$-invariant (zonal) functions $f(\cos\theta)$ is
@@ -195,12 +197,13 @@ $$\Delta_{S^6} f = \frac{1}{\sin^5\theta}\frac{d}{d\theta}\!\left(\sin^5\theta\,
 $$F(\alpha, y) = (\alpha - 6\tilde{q})\!\left[\Delta_{S^6} y - \langle\nabla_{S^6}\log\Gamma, \nabla_{S^6} y\rangle_{S^6}\right] - 18\,\langle\nabla_{S^6}\tilde{q}, \nabla_{S^6} y\rangle_{S^6} + 10\Gamma y = 0. \tag{7}$$
 
 **Step 2 (Crandall–Rabinowitz bifurcation on $C^{2,\alpha}_{\mathrm{zonal}}(S^6) \to C^{0,\alpha}_{\mathrm{zonal}}(S^6)$).**  
-Fix any Hölder exponent $\beta \in (0, 1)$, and let $X = C^{2,\beta}_{\mathrm{zonal}}(S^6)$ and $Y = C^{0,\beta}_{\mathrm{zonal}}(S^6)$ be the Banach spaces of $SO(6)$-invariant Hölder functions on $S^6$. For any $y \in X$ in a small ball $B_\delta(0)$ around $0$:
-- $\Gamma = 1 + \mathcal{G}_2 y$ is smooth in $y$ (affine), strictly positive, and lies in $C^{4,\beta}_{\mathrm{zonal}}(S^6)$ (in particular $X$);
-- $u = \mathcal{G}_D(\Gamma - 1)$ vanishes at $x = \pm 1$ and lies in $C^{6,\beta}([-1,1])$, so by two applications of Hadamard's lemma, $\tilde{q} = -u/(1-x^2)$ lies in $C^{4,\beta}([-1,1])$ (hence in $X$ with $\nabla_{S^6}\tilde{q} \in C^{1,\beta}_{\mathrm{zonal}}(S^6)$);
-- $\alpha - 6\tilde{q} > 0$ uniformly on $S^6$.
+Fix any Hölder exponent $\beta \in (0, 1)$, and let $X = C^{2,\beta}_{\mathrm{zonal}}(S^6)$ and $Y = C^{0,\beta}_{\mathrm{zonal}}(S^6)$ be the Banach spaces of $SO(6)$-invariant Hölder functions on $S^6$. We need estimates in spherical charts. For an integer $m\ge0$ write $Z_m=C^{m,\beta}_{\rm zonal}(S^6)$. The primitive $If(x)=\int_0^x f(t)\,dt$ maps $Z_m$ boundedly to $Z_{m+1}$. Its sup norm is controlled by that of $f$ and $d(If)=f\,dx$ as a one-form on the sphere, including at a pole by the ordinary chain rule for a continuous integrand. This gains one spherical derivative per primitive. Thus $\Gamma-1=I^2y\in Z_{m+2}$ and $u=\mathcal G_D I^2 y$ is $-I^4y$ plus an affine function fixed by the endpoints. In particular $u\in Z_{m+4}$, with the two coefficients bounded by the sup norm of $y$.
 
-Hence for each integer $n \ge 1$, the map $F : (\alpha_n - \delta, \alpha_n + \delta) \times B_\delta(0) \subset \mathbb{R} \times X \to Y$ is **real-analytic**, with trivial branch $F(\alpha, 0) \equiv 0$. Its Fréchet derivative at $(\alpha, 0)$ is
+Near either pole use the smooth chart $z$ given by the first six Euclidean coordinates, $x=\pm\sqrt{1-|z|^2}$. Since $u(0)=0$ in this chart and its first derivatives vanish there by rotational invariance, division by $|z|^2$ is bounded into $C^{m+2,\beta}$ for these radial functions. Indeed writing $U(z)=u(x(z))$, the radial Laplacian gives
+$$\frac{U(z)}{|z|^2}=\int_0^1 t\,dt\int_0^1 s^5(\Delta_{\mathbb R^6}U)(stz)\,ds.$$
+This follows by integrating $(r^5 U_r)'=r^5\Delta U$ twice, and dilations on the chart ball have bounded Hölder norms uniformly down to zero. Away from the poles division is smooth. Consequently $\tilde q=u/(1-x^2)\in Z_{m+2}$ boundedly. No sixth derivative with respect to $x$ is invoked.
+
+For $m=2$, shrink the neighborhood around $(\alpha_n,0)$ so that both $\Gamma$ and $\alpha-6\tilde q$ are bounded below by positive constants. Equation (7) uses bounded linear operators, products in Hölder spaces and inversion on this open positive set (locally a convergent geometric series). Hence for each integer $n \ge 1$, the map $F : (\alpha_n - \delta, \alpha_n + \delta) \times B_\delta(0) \subset \mathbb{R} \times X \to Y$ is **real-analytic**, with trivial branch $F(\alpha, 0) \equiv 0$. Its Fréchet derivative at $(\alpha, 0)$ is
 $$L(\alpha) \equiv D_y F(\alpha, 0) = \alpha\,\Delta_{S^6} + 10 : X \to Y.$$
 The $SO(6)$-invariant spectrum of $-\Delta_{S^6}$ on $S^6$ is **purely discrete and simple**, consisting of the eigenvalues $\lambda_n = n(n+5)$ ($n = 0, 1, 2, \dots$) with unique (up to scaling) eigenfunctions given by the Jacobi polynomials $\phi_n(x) = P_n^{(2,2)}(x)$, which satisfy
 $$-\frac{d}{dx}\!\left[(1-x^2)^3\frac{d}{dx}P_n^{(2,2)}(x)\right] = n(n+5)(1-x^2)^2 P_n^{(2,2)}(x).$$
@@ -214,7 +217,7 @@ $$-\frac{d}{dx}\!\left[(1-x^2)^3\frac{d}{dx}P_n^{(2,2)}(x)\right] = n(n+5)(1-x^2
 
 By the **Crandall–Rabinowitz (1971)** theorem on bifurcation from simple eigenvalues (Theorem 1.7; analytic version via the implicit function theorem), for every integer $n \ge 1$ there exists $\varepsilon_0 > 0$ and a real-analytic curve
 $$(-\varepsilon_0, \varepsilon_0) \ni \varepsilon \;\longmapsto\; \bigl(\alpha^{(n)}(\varepsilon),\, y^{(n)}(\varepsilon)\bigr) \in \mathbb{R} \times X$$
-with $\alpha^{(n)}(0) = \alpha_n$, $y^{(n)}(\varepsilon) = \varepsilon\,\phi_n + O(\varepsilon^2)$, and $F\bigl(\alpha^{(n)}(\varepsilon), y^{(n)}(\varepsilon)\bigr) \equiv 0$. By elliptic regularity on compact $S^6$, every solution on the branch is $C^\infty_{\mathrm{zonal}}(S^6)$ (hence smooth in $x = \cos\theta$ up to both poles $x = \pm 1$).
+with $\alpha^{(n)}(0) = \alpha_n$, $y^{(n)}(\varepsilon) = \varepsilon\,\phi_n + O(\varepsilon^2)$, and $F\bigl(\alpha^{(n)}(\varepsilon), y^{(n)}(\varepsilon)\bigr) \equiv 0$. For $y\in Z_m$, $m\ge2$, divide (7) by its strictly positive leading coefficient. The right side for $\Delta y$ lies in $C^{m-1,\beta}$ by the estimates just proved. Compact interior Schauder regularity in sphere charts therefore gives $y\in Z_{m+1}$ and iteration gives smoothness. In either pole chart the restriction to a diameter is smooth and even, hence smooth in $r^2=1-x^2$ up to zero. Indeed each application of $(2r)^{-1}\partial_r$ preserves smooth even germs by integrating the next derivative along the radius. Since $d(1-x^2)/dx$ is nonzero at the poles this gives smoothness as a function of $x$ up to both endpoints.
 
 **Step 3 (Global smoothness on $S^3$ and all $L(p,q)$ quotients).**  
 At $\varepsilon = 0$, the background satisfies $\Gamma_0 \equiv 1 > 0$, $P_0 = 2(\alpha_n + 2) > 4 > 0$, $Q_0/(1-x^2) = \alpha_n > 0$, $k_0^2 = 8 P_0^2(\alpha_n + 1) > 0$, and $U_0 = P_0 - 1 = 2\alpha_n + 3 > 3 > 0$. By uniform continuity on the compact interval $[-1, 1]$, for all sufficiently small $|\varepsilon| < \varepsilon_1 \le \varepsilon_0$, the perturbed solution strictly preserves:

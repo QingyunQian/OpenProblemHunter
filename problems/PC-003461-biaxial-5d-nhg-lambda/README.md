@@ -1,6 +1,6 @@
-# PC-003461: Classification of Biaxial 5D Vacuum Near-Horizon Geometries with Locally Spherical Sections and $\Lambda \neq 0$
+# PC-003461 · Rigidity and local bifurcation
 
-Complete resolution of Physics Commons problem **PC-003461** (full solution for both $\Lambda > 0$ and $\Lambda < 0$):
+Partial result. The negative cosmological constant analysis gives local branches and nonuniqueness. Exhaustiveness for this sign is open. The revised proof uses a positive Dirichlet inverse, zonal chart estimates, and the smooth lens superlattice.
 
 1. **$\Lambda > 0$ (Complete Classification — Theorem 1):** Every smooth compact nonstatic $U(1)^2$-invariant vacuum near-horizon geometry ($\mathrm{Ric}(g) = \Lambda g$) with locally $S^3$ horizon cross-section ($S^3$ or any lens space $L(p,q)$), for arbitrary base curvature $A \in \mathbb{R}$ and both pole regimes (Case A and Case B), satisfies $\Gamma''(x) \equiv 0$ via exact integration by parts of the master ODE. Exhaustive root analysis yields a closed-form global bijection onto the complete degenerate 5D Kerr–dS$_5$ family (equal-spin and doubly-spinning extremal black holes, ultracold horizons, rotating Nariai horizons, and the singly-spinning rotating Nariai limit at $x_2 = -x_1, k = 0$) and its smooth lens-space quotients $L(p,q)$.
 2. **Coordinate-Free Obstruction Invariant (Theorem 2):** The intrinsic scalar $\mathcal{J} = \operatorname{div}_\gamma(h - \frac{d(h^2)}{2(h^2+\Lambda)}) = -\frac{1}{2}\Delta_\gamma\log[\Gamma^2(h^2+\Lambda)]$ vanishes identically on the entire 5D Kerr–(A)dS$_5$ family.
