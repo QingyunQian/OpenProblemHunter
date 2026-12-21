@@ -219,8 +219,28 @@ def main():
         assert fails==miss
         total=3**(r*r)
         print("k",r+1,"miss",fails,total,"limsup upper",3*r*(3**r-1)/math.log(total/fails))
-    assert [m for m in range(135,143) if 200*m<=m*m+199*(m-135)**2]==[142]
-    print("Gram bound excludes 135..141; benchmarks [45,85], [142,604]")
+    from fractions import Fraction as F
+    from math import comb
+    for k,expected in ((3,F(368,1521)),(4,F(237289,864000))):
+        cnt={0:1}
+        for _ in range(k):
+            nxt={}
+            for r,v in cnt.items():
+                nxt[r]=nxt.get(r,0)+v*(3**r-1)
+                nxt[r+1]=nxt.get(r+1,0)+v*(3**k-3**r)
+            cnt=nxt
+        assert sum(cnt.values())==(3**k-1)**k
+        miss=sum(v*(1-F(3**r,3**k)) for r,v in cnt.items())/sum(cnt.values())
+        assert miss==expected
+        print("Shifted block",k,miss,"upper",3**k*(k-1)/math.log(1/miss))
+    def prob(a,b,c):
+        return (F(2,comb(a+b,a))+F(2,comb(a+c,a))-F(2,comb(16,a))
+                -F(2,comb(16,a)*comb(b+c,b)))
+    least=min((prob(a,b,16-a-b),a,b,16-a-b) for a in range(1,6)
+              for b in range(a,(16-a)//2+1))
+    assert least==(F(361,30576),5,5,6) and 98*least[0]>1
+    assert [m for m in range(153,160) if 200*m<=m*m+199*(m-153)**2]==[159]
+    print("Minimum permutation mass",least,"Gram excludes 153..158, intervals [45,85], [159,604]")
 
 if __name__=="__main__":
     main()

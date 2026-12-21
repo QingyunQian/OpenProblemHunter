@@ -12,4 +12,6 @@
 Short, mismatched and incomplete schedules rejected
 k 3 miss 25 81 limsup upper 40.83114067243528
 k 4 miss 5929 19683 limsup upper 195.01629128627957
-Gram bound excludes 135..141; benchmarks [45,85], [142,604]
+Shifted block 3 368/1521 upper 38.05388609587164
+Shifted block 4 237289/864000 upper 188.037712226652
+Minimum permutation mass (Fraction(361, 30576), 5, 5, 6) Gram excludes 153..158, intervals [45,85], [159,604]

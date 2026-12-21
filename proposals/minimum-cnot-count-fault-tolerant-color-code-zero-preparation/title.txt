@@ -1,1 +1,1 @@
-[New problem] What is the minimum CNOT count for two-fault-tolerant preparation of logical zero in the [[17, 1, 5]] and [[19, 1, 5]] color codes?
+[New problem] Minimum CNOT counts for strict two-fault-tolerant logical zero preparation on the 17- and 19-qubit color codes

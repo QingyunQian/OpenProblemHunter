@@ -141,6 +141,12 @@ def verify_ft_zero_prep(
     accept_eqs: list[dict],
 ) -> dict:
     """Strictly verify a postselected t-FT logical |0>_L preparation circuit."""
+    if type(qubits) is not int or qubits<n or not isinstance(ops,list) or not isinstance(accept_eqs,list):
+        raise ValueError("invalid circuit schema")
+    for op in ops:
+        if (not isinstance(op,(list,tuple)) or not op or type(op[0]) is not str
+            or len(op)!=(3 if op[0]=="CX" else 2) or any(type(q) is not int for q in op[1:])):
+            raise ValueError("invalid operation or unsupported conditional slot")
     hx = rows_to_masks(hx_rows)
     hz = rows_to_masks(hz_rows)
     hx_basis = gf2_basis(hx)
@@ -179,6 +185,14 @@ def verify_ft_zero_prep(
     for q in range(n):
         if not live[q]:
             raise ValueError(f"Data qubit {q} is not live at the end of the circuit")
+
+    for eq in accept_eqs:
+        if (not isinstance(eq,dict) or set(eq)!={"bits","value"} or type(eq["value"]) is not int
+            or eq["value"] not in (0,1) or not isinstance(eq["bits"],list)):
+            raise ValueError("invalid parity equation")
+        bits=eq["bits"]
+        if any(type(b) is not int or not 0<=b<meas_count for b in bits) or len(set(bits))!=len(bits):
+            raise ValueError("duplicate or out-of-range parity index")
 
     # --- Step 2: Exact noiseless affine-sign stabilizer simulation ---
     # Each generator: [x_mask, z_mask, const_bit, rand_mask]
@@ -345,7 +359,7 @@ def verify_ft_zero_prep(
     for eq_idx, eq in enumerate(accept_eqs):
         bit = 1 << eq_idx
         for b in eq["bits"]:
-            meas_to_eq_mask[b] |= bit
+            meas_to_eq_mask[b] ^= bit
 
     # Precompute syndrome lookup tables for X errors (modulo row(HX)) and Z errors (modulo ker(HX))
     syn_q_x, syn_wt_x = build_syndrome_weight_table(n, ker_hx_basis, t)
@@ -613,6 +627,8 @@ def main() -> None:
     if args.check_json:
         n, t, h = code_map[args.code]
         d = json.load(open(args.check_json, encoding="utf-8"))
+        if not isinstance(d,dict) or set(d)!={"qubits","ops","accept"}:
+            raise ValueError("expected exactly qubits, ops, accept")
         res = verify_ft_zero_prep(n, t, h, h, d["qubits"], d["ops"], d["accept"])
         print("CANDIDATE ACCEPTED:", res)
         return
@@ -649,6 +665,16 @@ def main() -> None:
     )
 
     # 3. Verify Schmid & Wille's 48-CNOT 2-FT [[17, 1, 5]] preparation
+    ref=SW_COLOR17_48CX
+    assert ref["ops"][10]==["RZ",8] and ref["accept"][-1]=={"bits":[6],"value":0}
+    for bits in ([6,6],[-1],[7],[True],[6.0],["6"]):
+        try:
+            verify_ft_zero_prep(17,2,COLOR17_H,COLOR17_H,ref["qubits"],ref["ops"],
+                                ref["accept"][:-1]+[{"bits":bits,"value":0}])
+        except ValueError as e:
+            if "parity index" not in str(e):raise
+        else:raise RuntimeError("malformed parity accepted")
+    print("[OK] [6,6]=0 bypass and five invalid indices rejected")
     r17 = verify_ft_zero_prep(
         17, 2, COLOR17_H, COLOR17_H,
         SW_COLOR17_48CX["qubits"], SW_COLOR17_48CX["ops"], SW_COLOR17_48CX["accept"]

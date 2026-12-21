@@ -18,18 +18,16 @@ For $k=3,4$ determine this limsup and separately ask whether the liminf agrees. 
 
 ### Best known result
 
-**Asymptotic benchmarks (natural logarithms).** Deletion gives $\phi_k(n)\ge3^{k-2}\phi_2(n-k+2)$, hence even the liminf is at least $3^{k-1}/(2\ln 2)$. Francetić and Stevens, Lemma 14 and Table 1, give upper constants about 46.21 and 228.88. The stronger block construction in the linked review yields
-$$d(3,3)\le48/\ln(81/25)<40.832,\qquad d(4,3)\le234/\ln(19683/5929)<195.017.$$
+**Asymptotic benchmarks (natural logarithms).** Deletion gives $\phi_k(n)\ge3^{k-2}\phi_2(n-k+2)$, hence even the liminf is at least $3^{k-1}/(2\ln 2)$. For each independent block of $3^k$ rows $x\in\mathbb F_3^k$, column i has entries $v_i\cdot x+b_i$ with independent uniform nonzero vectors and uniform ternary shifts. For k prescribed columns of rank r a fixed pattern is missed with probability $1-3^{r-k}$. Starting at rank zero each next column has $3^r-1$ choices keeping the rank and $3^k-3^r$ raising it. This gives unconditional miss probabilities $368/1521,237289/864000$. Events on disjoint columns are independent. Dependency degree $O(n^{k-1})$ for the missing-pattern events and the symmetric local lemma give
+$$d(3,3)\le54/\ln(1521/368),\qquad d(4,3)\le243/\ln(864000/237289).$$
 
-Include three constant settings. For each independent block draw one independent uniform point per column in $\mathbb F_3^{k-1}$ and take all $3(3^{k-1}-1)$ nonconstant affine functions as rows. For any prescribed nonconstant pattern on $k$ columns subtract its first symbol and the first point from the others. The resulting matrix is uniform and the required difference vector is nonzero. Solvability is equivalent to membership in its column space. By symmetry fix the vector to the first basis vector. Exact enumeration below gives miss probabilities $q=25/81,5929/19683$. After $B$ blocks a missing-pattern event has probability $q^B$ and is independent of all events on disjoint columns, with dependency degree $O(n^{k-1})$. The symmetric local lemma thus needs only $B=((k-1)\ln n+O(1))/\ln(1/q)$ blocks, rounded up.
+ $\phi_3(14)=45$ is recorded in arXiv:2510.17596 Sec. 2. Deleting one column and conditioning on each symbol requires at least 15 rows per class for 11 or more remaining columns by arXiv:1901.03594 Sec. 4. Monotonicity gives $\phi_3(12)=\phi_3(13)=45$ too. Use $45\le\phi_3(40)\le85$ and $159\le\phi_4(100)\le604$, with upper schedules reported on QArena.
 
-**Finite benchmarks.** $\phi_3(14)=45$ is recorded in arXiv:2510.17596 Sec. 2. Deleting one column and conditioning on each symbol requires at least 15 rows per class for 11 or more remaining columns by arXiv:1901.03594 Sec. 4. Monotonicity gives $\phi_3(12)=\phi_3(13)=45$ too. Use $45\le\phi_3(40)\le85$ and $142\le\phi_4(100)\le604$, with upper schedules reported on QArena.
+Fix any pair-symbol cell for strength four. The remaining 98 columns must have strength two there. If there were at most 16 rows, pad by repetition to 16. For each column order its three classes by sizes $a\le b\le c$. In a random permutation consider the event that the smallest class is entirely before or entirely after at least one other class. Such events for distinct columns are disjoint. Indeed for two ordered class pairs the two opposite cross intersections contain rows that would have to precede one another. Inclusion-exclusion gives
+$$2/\binom{a+b}a+2/\binom{a+c}a-2/\binom{16}a-2/(\binom{16}a\binom{b+c}b).$$
+The subtractions correspond to the smallest class extreme against both others, or wholly between them. The minimum over positive sizes is $361/30576$ at $(5,5,6)$, impossible for 98 disjoint events. Thus each cell needs at least 17 rows.
 
-For the last lower bound each of nine cells on any column pair needs at least 15 rows by strength two on the remaining 98 columns. Encode symbols by unit planar vectors 120 degrees apart and concatenate 100 vectors per row.
-
-For the $M\times200$ real matrix of encoded rows, each diagonal $2\times2$ block of the column Gram matrix is $67.5 I_2$ plus a positive semidefinite remainder of trace $M-135$ (each symbol occurs at least 45 times). Its squared norm is at most $(M^2+(M-135)^2)/2$. Off-diagonal blocks have Frobenius norm at most $M-135$ because the 15 complete copies of the nine cells cancel. Rank at most $M$ and trace $100M$ give
-$$10000 M\le 50(M^2+(M-135)^2)+9900(M-135)^2.$$
-Thus $200M\le M^2+199(M-135)^2$, excluding 135 through 141.
+Encode each symbol by a planar unit vector at 120 degrees and concatenate the 100 vectors in each row. In the column Gram matrix each diagonal block is at least $76.5 I$ since each symbol occurs at least 51 times. Its trace is M, so its squared norm is at most $(M^2+(M-153)^2)/2$. Each off-diagonal block has Frobenius norm at most $M-153$ by cancellation of 17 complete copies. Trace $100M$ and rank at most M give $200M\le M^2+199(M-153)^2$, excluding 153 through 158.
 
 ### Why it matters
 
@@ -37,9 +35,7 @@ The rows count distinct product bases needed for complete marginal coverage. Rep
 
 ### How an answer can be checked
 
-For exact finite answers supply schedules and matching lower bounds. For partial results improve a stated endpoint strictly. Use `python3 verify.py --check-json candidate.json --strength 3` for 40 columns, or strength 4 for 100. Input is a JSON object with `settings` an array of XYZ strings. The verifier checks coverage and dimensions. Compare the number of rows to the stated records separately. For the limsup give matching bounds, or improve the deletion or affine-block constants with proof.
-
-From the pinned Materials directory run `python3 verify.py` with Python 3.12. See `verification_output.txt` for the recorded checks.
+For exact finite answers supply schedules and matching lower bounds. For partial results improve a stated endpoint strictly. Use `python3 verify.py --check-json candidate.json --strength 3` for 40 columns, or strength 4 for 100. Input is a JSON object with `settings` an array of XYZ strings. The verifier checks coverage and dimensions. Compare the number of rows to the stated records separately. For the limsup give matching bounds, or improve the deletion or shifted nonzero-column block constants with proof.
 
 ### Sources
 
