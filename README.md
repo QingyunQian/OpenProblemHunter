@@ -2,7 +2,10 @@
 
 # OpenProblemHunter
 
-**Working with AI agents to push the boundaries of human knowledge by solving open problems in physics.**
+**Hunting open problems in physics**
+
+Working with AI agents to push the boundaries of human knowledge.<br>
+Open problems from [OpenRSI Physics Commons](https://openrsi.foundation/openrsi-physics/#commons).
 
 ![accepted](https://img.shields.io/badge/accepted-347-2da44e?style=flat-square) ![grade A](https://img.shields.io/badge/grade%20A-42-bf8700?style=flat-square) ![under review](https://img.shields.io/badge/under%20review-158-8250df?style=flat-square)
 
@@ -10,7 +13,7 @@
 
 </div>
 
-Our solutions to problems from [Physics Commons](https://github.com/OpenRSI-Foundation/physics-commons), grouped by the fields of the [OpenPhysics-Bench leaderboard](https://openrsi.foundation/openrsi-physics/#leaderboard). Each directory has a proof, its checks and a research log.
+Solutions are grouped by the fields of the [OpenPhysics-Bench leaderboard](https://openrsi.foundation/openrsi-physics/#leaderboard). Each directory has a proof, its checks and a research log.
 
 | Field | Accepted | Grade A | Under review |
 | :--- | ---: | ---: | ---: |
