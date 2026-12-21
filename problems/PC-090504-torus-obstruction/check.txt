@@ -1,0 +1,18 @@
+support [(0, 0), (1, 0), (0, 1)]
+odd 15 projector 78 filtered 78 unfolded product 82
+odd 31 projector 240 filtered 240 unfolded product 244
+odd 63 projector 726 filtered 726 unfolded product 740
+odd 127 projector 2184 filtered 2184 unfolded product 2198
+odd 255 projector 6558 filtered 6558 unfolded product 6572
+support [(0, 0), (1, 1), (2, 1), (1, 2)]
+odd 15 projector 153 filtered 96 unfolded product 162
+odd 31 projector 721 filtered 312 unfolded product 486
+odd 63 projector 3249 filtered 1260 unfolded product 1952
+odd 127 projector 13945 filtered 3840 unfolded product 5840
+odd 255 projector 58473 filtered 11628 unfolded product 17504
+branch 8 weight 16 area 64
+branch 16 weight 64 area 256
+branch 32 weight 192 area 1024
+branch 64 weight 640 area 4096
+branch 128 weight 2048 area 16384
+branch 256 weight 6656 area 65536
