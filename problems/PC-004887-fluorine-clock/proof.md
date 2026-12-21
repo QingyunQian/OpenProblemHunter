@@ -62,7 +62,29 @@ The ten-spin core consists of the two interstitials and the eight regular corner
 |[001]|14 A frozen|.94582|.79553|.35434|.05693|.36114|1818.03|
 |[001]|14 A evolving|.94638|.79923|.36814|.04734|.43384|1798.82|
 
-A separate test multiplies the core coherence by the frozen product for the other regular ions in a box of $24^3$ host sites. For this test we analyze the symmetric part of the line (real coherence). The [111] widths are 3679.63 Hz for everything frozen, 3148.31 Hz with ten evolving, 3148.22 Hz with core A, 3083.11 Hz with core B. For [001] the first three widths are 2072.24, 2064.60 and 2057.59 Hz. See [both box sizes](bulk_output.txt). Varying *which* spins evolve matters more than doubling the exterior box in this comparison. A static exterior omits all exchange across the core boundary. In particular the near equality of the 10 and 14 A widths is **not** evidence of dynamical convergence. At $\sigma=200$ Hz the [111] core A frozen line has three separate half-height intervals while the evolving one has one. This change of shape and the reduction of the late revival provide discriminants beyond an apparent decay rate.
+**Decoupled static spectators only.** A separate test multiplies the core coherence by the frozen product for the other regular ions in a box of $24^3$ host sites. For this test we analyze the symmetric part of the line (real coherence). The [111] widths are 3679.63 Hz for everything frozen, 3148.31 Hz with ten evolving, 3148.22 Hz with core A, 3083.11 Hz with core B. For [001] the first three widths are 2072.24, 2064.60 and 2057.59 Hz. See [both box sizes](bulk_output.txt). Varying *which* spins evolve matters more than doubling the exterior box in this comparison. The factorization drops both exchange and the longitudinal core–exterior interaction. Being frozen alone would not justify it. In particular the near equality of the 10 and 14 A widths is **not** evidence of dynamical convergence. At $\sigma=200$ Hz the [111] core A frozen line has three separate half-height intervals while the evolving one has one. This change of shape and the reduction of the late revival provide discriminants beyond an apparent decay rate.
+
+### A frozen shell with the longitudinal interaction retained
+
+For a matched comparison keep the same fourteen locations of cluster A. Evolve the first ten and hold the four outer spins fixed. For each of their sixteen configurations $z\in\{-1/2,1/2\}^4$ add
+$$
+ \sum_{i\in C} \left(\sum_{j\in S}D_{ij}z_j\right) I_i^z+
+ \left(\sum_{j\in S}A_{sj}z_j\right)1
+$$
+to **each** core Hamiltonian $H_s$, $s=g,e$. The shell–shell diagonal energy is a common scalar and cancels. The first term is common too but need not commute with exchange. Average the transition measures with weight $1/16$ before extracting the linewidth. Our control deletes only the first term. This is an interacting core with four decoupled static spectators. Neither calculation exchanges spins across the boundary.
+
+For the same 500 Hz Gaussian standard deviation, [the shell calculation](exterior_test.py) gives the following results. The full fourteen-spin values use the earlier table.
+
+| axis | model | real coherence at 0.2 ms | FWHM in Hz |
+|---|---|---:|---:|
+| [111] | decoupled shell | 0.316196 | 3011.52 |
+| [111] | longitudinal shell | 0.304429 | 3095.68 |
+| [111] | fourteen evolving | 0.32041 | 3020.55 |
+| [001] | decoupled shell | 0.797227 | 1807.87 |
+| [001] | longitudinal shell | 0.797232 | 1807.78 |
+| [001] | fourteen evolving | 0.79923 | 1798.82 |
+
+The [111] shift from the longitudinal shell alone is about +84.16 Hz. The further change on allowing all spins to evolve has opposite sign. The code checks total mass and unbinned second moments and compares 0.25 and 0.125 Hz grids. [Output](exterior.txt) includes the six times. These differences quantify sensitivity for this shell only. They give no bound on the omitted infinite-bath dynamics. All resolved linewidths and time traces here are finite-model results. Only the separate moment and coarse-resolution statements below are uniform in the exterior.
 
 ### Detuning test
 

@@ -6,7 +6,7 @@ Huai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://gith
 
 [Question](https://openrsi.foundation/openrsi-physics/#commons/p/PC-4887) · [Proof](proof.md) · [Work record](log.md) · [Trace](trace/development.jsonl) · [Check output](check_output.txt)
 
-[Model and predictions](proof.md) for a nominal 90-degree defect, 77 K, 0.20 T and a specified quadrupole branch. The Ramsey calculation distinguishes static from dynamic broadening by measuring both the second and fourth spectral moments and comparing resolved lines. The infinite exterior is controlled for the rms width. A finite evolving core with a frozen exterior estimates the finer line shape.
+[Model and predictions](proof.md) for a nominal 90-degree defect, 77 K, 0.20 T and a specified quadrupole branch. The Ramsey calculation distinguishes static from dynamic broadening by measuring both the second and fourth spectral moments and comparing resolved lines. The infinite exterior is controlled for the rms width. The large-box product treats the exterior as decoupled static spectators. The new [finite-shell test](exterior_test.py) includes longitudinal backaction in both branches. Run python3 -B exterior_test.py to reproduce [these results](exterior.txt).
 
 ![Finite spin cluster comparison](clock.png)
 
