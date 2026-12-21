@@ -1,25 +1,5 @@
 #!/usr/bin/env python3
-"""
-Independent calibration and verification script for:
-  Certified ground-state energy lower bounds for strongly correlated electronic
-  and Fermi-Hubbard Hamiltonians via fermionic sum-of-squares (SOS) relaxations.
-
-Verifies from first principles (stdlib + NumPy/SciPy, < 1 s):
-  1. Exact 2-site Hubbard dimer (U = 4t, half filling): exact diagonalization vs
-     closed-form ground energy 2 - 2*sqrt(2), and an explicit exact-rational
-     purely two-body fermionic SOS dual certificate (D+Q+G+P1+Q1 + sector ideal)
-     certifying E_SOS == E_0 to machine precision.
-  2. Exact 4-site periodic 2x2 Fermi-Hubbard plaquette (U = 4t, n_up=2, n_dn=2,
-     dim = 36): exact FCI ground energy, Rubin-Low-DePrince analytical 1-body
-     SOS bound, and an explicit certified integer-factor SOS dual lower bound
-     with exact integer Gershgorin residual absorption proving E_cert <= E_0.
-  3. Exact Fock-space algebraic verification of three-body T1 = C^dag C + C C^dag
-     and T2' = E^dag E + E E^dag anticommutator positivity and exact cancellation
-     of all cubic (3-body) normal-ordered terms on 6 spin-orbitals (dim = 64).
-  4. Exact dense T1/T2' matrix dimension scaling O(N^3) on [2Fe-2S] (N=20) and
-     [4Fe-4S] (N=36), plus calibration of published (Rubin-Low-DePrince 2026,
-     Kumar et al. 2026, Qin-Shi-Zhang 2016) and live QArena chemlower brackets.
-"""
+"""Small Hubbard and CAR checks. No benchmark energy is certified by this script."""
 
 from __future__ import annotations
 
@@ -34,7 +14,7 @@ def popcount(x: int) -> int:
 
 
 def apply_annihilate(state: int, orb: int) -> tuple[int, int] | None:
-    """Apply a_orb to occupation bitmask state; returns (sign, new_state) or None."""
+    """Small Hubbard and CAR checks. No benchmark energy is certified by this script."""
     if not ((state >> orb) & 1):
         return None
     sign = -1 if (popcount(state & ((1 << orb) - 1)) & 1) else 1
@@ -42,7 +22,7 @@ def apply_annihilate(state: int, orb: int) -> tuple[int, int] | None:
 
 
 def apply_create(state: int, orb: int) -> tuple[int, int] | None:
-    """Apply a^dag_orb to occupation bitmask state; returns (sign, new_state) or None."""
+    """Small Hubbard and CAR checks. No benchmark energy is certified by this script."""
     if (state >> orb) & 1:
         return None
     sign = -1 if (popcount(state & ((1 << orb) - 1)) & 1) else 1
@@ -50,7 +30,7 @@ def apply_create(state: int, orb: int) -> tuple[int, int] | None:
 
 
 def build_creation_matrices(m_spin_orb: int) -> list[np.ndarray]:
-    """Build exact 2^M x 2^M creation matrices a^dag_i in Jordan-Wigner occupation basis."""
+    """Small Hubbard and CAR checks. No benchmark energy is certified by this script."""
     dim = 1 << m_spin_orb
     mats = []
     for orb in range(m_spin_orb):
@@ -65,7 +45,7 @@ def build_creation_matrices(m_spin_orb: int) -> list[np.ndarray]:
 
 
 def sector_indices(n_spatial: int, n_up: int, n_dn: int) -> list[int]:
-    """Return bitmask indices in the fixed (n_up, n_dn) sector (alpha: 0..N-1, beta: N..2N-1)."""
+    """Small Hubbard and CAR checks. No benchmark energy is certified by this script."""
     mask_a = (1 << n_spatial) - 1
     out = []
     for st in range(1 << (2 * n_spatial)):
@@ -79,7 +59,7 @@ def sector_indices(n_spatial: int, n_up: int, n_dn: int) -> list[int]:
 def build_hubbard_hamiltonian(
     n_sites: int, edges: list[tuple[int, int]], t: float, u: float, adag: list[np.ndarray]
 ) -> np.ndarray:
-    """Build full Fock-space Fermi-Hubbard Hamiltonian H = -t sum_{<i,j>,s} (a^dag_is a_js + h.c.) + U sum_i n_ia n_ib."""
+    """Small Hubbard and CAR checks. No benchmark energy is certified by this script."""
     dim = 1 << (2 * n_sites)
     H = np.zeros((dim, dim), dtype=np.float64)
     a = [m.T for m in adag]
@@ -95,10 +75,7 @@ def build_hubbard_hamiltonian(
 
 
 def verify_hubbard_dimer_exact_sos() -> None:
-    """
-    Model A: 2-site Hubbard dimer (N=2, t=1, U=4, n_up=1, n_dn=1).
-    Constructs an exact closed-form two-body SOS certificate matching E_0 = 2 - 2*sqrt(5).
-    """
+    """Small Hubbard and CAR checks. No benchmark energy is certified by this script."""
     n_sites = 2
     t, u = 1.0, 4.0
     adag = build_creation_matrices(2 * n_sites)
@@ -195,12 +172,7 @@ def verify_hubbard_dimer_exact_sos() -> None:
 
 
 def verify_2x2_hubbard_sos_and_rubin_bound() -> None:
-    """
-    Model B: 4-site periodic 2x2 Fermi-Hubbard lattice (t=1, U=4, half filling n_up=n_dn=2).
-    In 2x2 with PBC (degree 4 per site if counting double-wrapped periodic edges, or C_4 ring with degree 2).
-    Here we use the 4-site ring (1D PBC L=4, degree 2, hopping spectrum {-2t, 0, 0, +2t}) so Rubin-Low-DePrince
-    Eq. (154) E_SOS = max(-2*t*eta, 2*t*eta - 4*L*t) applies directly, AND also compute 2x2 periodic plaquette.
-    """
+    """Small Hubbard and CAR checks. No benchmark energy is certified by this script."""
     n_sites = 4
     t, u = 1.0, 4.0
     ring_edges = [(0, 1), (1, 2), (2, 3), (3, 0)]
@@ -307,13 +279,7 @@ def verify_2x2_hubbard_sos_and_rubin_bound() -> None:
 
 
 def verify_t1_t2prime_cubic_cancellation() -> None:
-    """
-    Verify on M = 6 spin-orbitals (N = 3 spatial, full Fock dim = 64) that:
-      - T1(C) = C^dag C + C C^dag with C = sum_{i<j<k} c_{ijk} a^dag_i a^dag_j a^dag_k
-      - T2'(E) = E^dag E + E E^dag with E = sum_{i<j,k} T_{ijk} a^dag_i a^dag_j a_k
-    are unconditionally PSD on the full 64-dim Fock space AND reduce algebraically
-    to purely <= 2-body operators (all 3-body terms cancel identically via CAR).
-    """
+    """Small Hubbard and CAR checks. No benchmark energy is certified by this script."""
     m = 6
     adag = build_creation_matrices(m)
     a = [mat.T for mat in adag]
@@ -377,57 +343,27 @@ def verify_t1_t2prime_cubic_cancellation() -> None:
 
     err_t1 = check_purely_two_body(T1, "T1")
 
+    # E is the adjoint of C+L. Augment only the first square.
     # Random T2' operator E = sum_{i<j, k} T_{ijk} a^dag_i a^dag_j a_k + sum_i d_i a^dag_i
     E = np.zeros((dim, dim), dtype=np.float64)
+    linear = np.zeros_like(E)
     for i in range(m):
-        E += float(rng.integers(-2, 3)) * adag[i]
+        linear += float(rng.integers(-2, 3)) * adag[i]
         for j in range(i + 1, m):
             for k in range(m):
                 val = float(rng.integers(-2, 3))
                 if val != 0.0:
                     E += val * (adag[i] @ adag[j] @ a[k])
-    T2p = E.T @ E + E @ E.T
+    # C=E.T, L=linear.T in this real example.
+    T2p = (E+linear) @ (E+linear).T + E.T @ E
+    assert np.linalg.norm(T2p-((E+linear) @ (E+linear).T+(E+linear).T @ (E+linear)))>1e-6
     min_eig_t2p = float(np.linalg.eigvalsh(T2p)[0])
     assert min_eig_t2p >= -1e-13
     err_t2p = check_purely_two_body(T2p, "T2'")
 
     print(f"[CHECK 3] Three-body T1 and T2' anticommutator cancellation (M=6 spin-orbitals, dim=64):")
     print(f"          T1  = C^dag C + C C^dag: min_eig = {min_eig_t1:.2e}, >=3-body residual = {err_t1:.2e}")
-    print(f"          T2' = E^dag E + E E^dag: min_eig = {min_eig_t2p:.2e}, >=3-body residual = {err_t2p:.2e}")
-
-
-def verify_benchmark_scaling_and_gaps() -> None:
-    """Calibrate exact O(N^3) T1/T2' dimensions and published / QArena chemlower gaps."""
-    # Exact spin-sector T2' (aab sector: N*(N-1)/2 * N? Actually a^dag_ia a^dag_ja a_kb has C(N,2)*N,
-    # and a^dag_ia a^dag_jb a_ka has N^2 * N = N^3! Check QArena chemlower reported dense dims:
-    # For N spatial orbitals, T2' spin-sector dim for (a) is C(N,2)*N + N^2*N + N? Let's compute exact binomials:
-    # a^dag_i_alpha a^dag_j_alpha a_k_alpha (i<j): C(N,2)*N; a^dag_i_alpha a^dag_j_beta a_k_beta: N^3; plus d_i a^dag_i_alpha: N
-    # Total for spin-alpha T2' block: C(N,2)*N + N^3 + N = N*(3N^2 - N + 2)/2!
-    for name, N, expected_t2_dim in [("[2Fe-2S]", 20, 11820), ("[4Fe-4S]", 36, 69372)]:
-        dim_t2_alpha = math.comb(N, 2) * N + (N**3) + N
-        assert dim_t2_alpha == expected_t2_dim, f"{name}: got {dim_t2_alpha} vs {expected_t2_dim}"
-        dim_t1_aab = math.comb(N, 2) * N
-        print(f"          {name} (N={N}): dense T2'(alpha) dim = {dim_t2_alpha:,}, T1(aab) dim = {dim_t1_aab:,}")
-
-    # Calibrate published vs certified gaps (energies in Ha for clusters, t for Hubbard)
-    records = [
-        # (system, cert_exact, fp_sos, upper_ref, upper_label, unit)
-        ("[4Fe-4S] (54e/36o)", -328.606776, -327.931, -327.2393952, "DMRG D=4000 (Kumar et al. 2026)", "Ha"),
-        ("[2Fe-2S] (30e/20o)", -116.756475, -116.887, -116.6056091, "Exact FCI (Zenodo 17066718)", "Ha"),
-        ("4x4 Hubbard (U=4t, 8+8)", -14.967711, None, -13.62192, "Exact (Qin-Shi-Zhang PRB 2016)", "t"),
-    ]
-    print("[CHECK 4] Published & live QArena chemlower energy brackets:")
-    for sys_name, e_cert, e_fp, e_up, up_lbl, unit in records:
-        gap_cert = e_up - e_cert
-        assert gap_cert > 0.0
-        if e_fp is not None:
-            gap_fp = e_up - e_fp
-            assert gap_fp > 0.0
-            print(f"          {sys_name}: cert={e_cert:.6f} {unit}, fp-SOS={e_fp:.3f} {unit}, ref={e_up:.6f} {unit} [{up_lbl}]")
-            print(f"            certified gap = {gap_cert:.6f} {unit} ({gap_cert*1000:.2f} m{unit}); fp-SOS gap = {gap_fp:.4f} {unit}")
-        else:
-            print(f"          {sys_name}: cert={e_cert:.6f} {unit}, ref={e_up:.5f} {unit} [{up_lbl}]")
-            print(f"            certified gap = {gap_cert:.6f} {unit}")
+    print(f"          T2' = (C+L)^dag (C+L) + C C^dag: min_eig = {min_eig_t2p:.2e}, >=3-body residual = {err_t2p:.2e}")
 
 
 def main() -> None:
@@ -435,8 +371,6 @@ def main() -> None:
     verify_hubbard_dimer_exact_sos()
     verify_2x2_hubbard_sos_and_rubin_bound()
     verify_t1_t2prime_cubic_cancellation()
-    print("[CHECK 4a] Exact dense three-body N-representability matrix dimensions:")
-    verify_benchmark_scaling_and_gaps()
     dt = time.perf_counter() - t0
     print(f"Elapsed: {dt:.3f} s")
     print("ALL CHECKS PASSED")

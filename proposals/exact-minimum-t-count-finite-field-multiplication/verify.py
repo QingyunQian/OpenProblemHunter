@@ -9,9 +9,9 @@ Verifies using pure exact integer / GF(2) arithmetic (Python 3 stdlib only):
    alpha = beta and alpha = beta = gamma) for:
    - m = 1: 7 T gates (exact optimum, tight with universal lower bound 6m + 1);
    - m = 2: 17 T gates (exact optimum, Z3-certified in AlphaTensor-Quantum, arXiv:2402.14396);
-   - m = 3: 29 T gates (best reproduced decomposition, AlphaTensor-Quantum / Khoruzhii et al. 2026);
+   - m = 3: 29 T gates (reproduced decomposition, AlphaTensor-Quantum / Khoruzhii et al. 2026);
    - m = 4: 39 T gates (exact optimum, AlphaTensor-Quantum upper bound + Lean 4 lower bound M4Opt).
-3. Exact proof-check of the universal linear-algebraic lower bound T_diag(F_{2^m}) >= 6m + 1:
+3. Exact proof-check of the elementary weaker lower bound T_diag(F_{2^m}) >= 6m + 1:
    for every verified matrix A in F_2^{3m x r}, verifies full row rank 3m, self-orthogonality
    A A^T = 0 (mod 2), and 1 in row(A)^perp \\ row(A).
 4. Exact basis/modulus independence check at m = 4: constructs an explicit field isomorphism
@@ -327,7 +327,7 @@ def main() -> None:
     for m, cols, note in [
         (1, COLS_M1_7, "proved optimum, tight with 6m+1"),
         (2, COLS_M2_17, "proved optimum (Z3, AlphaTensor-Quantum)"),
-        (3, COLS_M3_29, "best reproduced (open <= 29)"),
+        (3, COLS_M3_29, "reproduced upper witness, 23 disputed"),
         (4, COLS_M4_39, "proved optimum (Lean 4 M4Opt)"),
     ]:
         res = verify_tcount_witness(m, DEFAULT_MODULI[m], cols)
@@ -352,6 +352,7 @@ def main() -> None:
         nb = [sum(MT[i][j] * yb[j] for j in range(4)) & 1 for i in range(4)]
         nc = [sum(Minv[i][j] * yc[j] for j in range(4)) & 1 for i in range(4)]
         cols_m4_alt.append("".join(str(b) for b in (na + nb + nc)))
+    print("External lower comparisons (not proved by these tests): 7m, and 21,36,44 for m=3,5,6")
     res_alt = verify_tcount_witness(4, 0b11001, cols_m4_alt)  # y^4 + y^3 + 1
     assert res_alt["r"] == 39
     print("[OK] Modulus invariance verified at m=4: x^4+x+1 -> y^4+y^3+1 preserves exact 39-T witness")

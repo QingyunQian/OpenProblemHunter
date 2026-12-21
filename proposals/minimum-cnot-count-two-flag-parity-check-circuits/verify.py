@@ -15,8 +15,8 @@ Verifies using pure exact integer bitmask arithmetic (Python 3 stdlib only):
 3. Published and live record constructions:
    - Chamberland-Beverland (Quantum 2, 53, 2018, Sec. 3.3) general 2-flag interval family
      (2w - 2 CNOTs) at w = 4 (6 CX), w = 6 (10 CX), w = 8 (14 CX), w = 12 (22 CX), w = 16 (30 CX);
-   - Optimal single-collector interval flag circuits at w = 12 (20 CX, 4 flags) and w = 16 (26 CX, 5 flags);
-   - Data-coupled flag circuits breaking the interval optimum: w = 12 (18 CX, 3 flags) and w = 16 (24 CX, 4 flags);
+   - Feasible single-collector interval flag circuits at w = 12 (20 CX, 4 flags) and w = 16 (26 CX, 5 flags);
+   - Data-coupled flag circuits below the displayed interval counts: w = 12 (18 CX, 3 flags) and w = 16 (24 CX, 4 flags);
    - Exact t = 1 comparison at w = 6 (8 CX = w + 2).
 4. Exact verification of the single-collector gap-3 hook obstruction (any 3 consecutive data
    CNOTs on a single collector without an intervening flag CNOT fail t = 2 via ZZ + IZ).
@@ -490,11 +490,11 @@ def main() -> None:
 
     t0 = time.perf_counter()
 
-    # 1. Verify t = 1 optimum at w = 6 (8 CX = w + 2)
+    # 1. Verify t = 1 witness at w = 6 (8 CX = w + 2)
     a, ops, syn = build_interval_circuit(6, [(0, 5)])
     r_t1 = verify_flag_circuit(6, 1, a, ops, syn)
     assert r_t1["cx"] == 8 and r_t1["ancillas"] == 2
-    print(f"[OK] t=1 optimum w=6: {r_t1['cx']} CX, {r_t1['ancillas']} ancillas, {r_t1['flags']} flag")
+    print(f"[OK] t=1 witness w=6: {r_t1['cx']} CX, {r_t1['ancillas']} ancillas, {r_t1['flags']} flag")
 
     # 2. Verify Chamberland-Beverland (2018) general 2-flag family (2w - 2 CX)
     for w in [4, 6, 8, 12, 16]:
@@ -517,11 +517,11 @@ def main() -> None:
         res = verify_flag_circuit(w, 2, a, ops, syn)
         assert res["cx"] == exp_cx and res["ancillas"] == exp_a
         print(
-            f"[OK] Interval-family optimum w={w:2d}: {res['cx']:2d} CX, "
+            f"[OK] Interval-family witness w={w:2d}: {res['cx']:2d} CX, "
             f"{res['ancillas']} ancillas, {res['flags']} flags"
         )
 
-    # 4. Verify data-coupled 2-flag records breaking the interval optimum: w=12 (18 CX), w=16 (24 CX)
+    # 4. Verify data-coupled 2-flag records below the displayed interval counts: w=12 (18 CX), w=16 (24 CX)
     for name, rec, exp_cx, exp_f in [
         ("w=12 data-coupled record", LYRATNG_W12_18CX, 18, 3),
         ("w=16 data-coupled record", LYRATNG_W16_24CX, 24, 4),

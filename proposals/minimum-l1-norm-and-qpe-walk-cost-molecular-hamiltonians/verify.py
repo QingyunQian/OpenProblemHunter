@@ -1,22 +1,5 @@
 #!/usr/bin/env python3
-"""
-Independent calibration and verification script for:
-  Minimum LCU 1-norm and qubitization QPE walk cost of block-encoded
-  active-space molecular Hamiltonians (FeMoco, P450, [4Fe-4S], Ru XVIII).
-
-Verifies from first principles (stdlib + NumPy, < 1 s):
-  1. Exact equivalence between normal-ordered and centered spin-summed molecular
-     Hamiltonians on a strongly correlated N=4 spatial orbital (256-dim Fock space,
-     70-dim eta=4 sector) electronic Hamiltonian with 8-fold symmetric integrals.
-  2. Exact N-hat BLISS symmetry-shift invariance K(s1, O)|_{H_eta} == 0,
-     exact Loaiza et al. (2023) half-spectral-width floor lambda >= (E_max - E_min)/2,
-     and explicit BLISS 1-norm reduction on the N=4 model.
-  3. Exact full-Fock operator-norm error enclosure ||Delta H_2||_{op,Fock} <= (N/2)||Delta G_sym||_*
-     verified directly against exact 256x256 matrix singular values for truncated DF and THC.
-  4. Exact identity of DF, THC (diagonal zeta), and DFTHC (C_r=1 orthonormal) 1-norms
-     and QROAM walk-cost formulas, reproducing published & QArena chemfactor benchmark
-     numbers and exact ratios to Cortes et al. (PRA 2024) symmetry-aware spectral bounds.
-"""
+"""Small Fock-space and QROAM calibrations, not sector energy or admissibility certificates."""
 
 from __future__ import annotations
 
@@ -43,7 +26,7 @@ def pair_index(n: int) -> list[tuple[int, int]]:
 
 
 def tensor_to_gsym(g: np.ndarray) -> np.ndarray:
-    """Isometric map from 8-fold symmetric 4-tensor g_{pqrs} to symmetric M_pair x M_pair matrix G_sym."""
+    """Small Fock-space and QROAM calibrations, not sector energy or admissibility certificates."""
     n = g.shape[0]
     pairs = pair_index(n)
     m = len(pairs)
@@ -60,7 +43,7 @@ def nuclear_norm(mat: np.ndarray) -> float:
 
 
 def make_synthetic_molecule(n: int, seed: int = 42) -> tuple[np.ndarray, np.ndarray]:
-    """Generate a realistic 8-fold symmetric chemistry-like (h, g) from positive Cholesky leaves."""
+    """Small Fock-space and QROAM calibrations, not sector energy or admissibility certificates."""
     rng = np.random.default_rng(seed)
     A = rng.normal(size=(n, n))
     h = 0.5 * (A + A.T)
@@ -246,7 +229,7 @@ def cl2(x: int) -> int:
 
 
 def qroam(D: int, w: int) -> int:
-    """Exact integer QROAM lookup cost: 0 if D<=1 else min_{k>=1} (ceil(D/k) + w*(k-1))."""
+    """Small Fock-space and QROAM calibrations, not sector energy or admissibility certificates."""
     if D <= 1:
         return 0
     best = D  # k = 1
@@ -303,27 +286,8 @@ def verify_qroam_and_literature_frontier() -> None:
     cost_thc_p450 = math.ceil(145.712983 * cw_thc_p450)
     assert abs(cost_thc_p450 - 3500609) <= 1
 
-    # Calibrate published 1-norm gaps to Cortes et al. (PRA 110, 022420, 2024) spectral lower bounds
-    # and Deka & Zak (arXiv:2412.01338, Table 1) + live QArena chemfactor records (Dec 19, 2026)
-    femoco_spec = 38.8
-    femoco_deka = 57.9
-    femoco_scdf_qarena = 65.216992
-    femoco_live_lam = 57.533663  # submission #33 (qpe_cost 1,492,711); #34 reaches qpe_cost 1,444,933
-    assert math.ceil(femoco_scdf_qarena * 35761) == 2332225
-    assert math.ceil(femoco_live_lam * 25945) == 1492711
-
-    p450_spec = 49.9
-    p450_deka = 82.8
-    p450_live_lam = 93.312395
-    assert math.ceil(p450_live_lam * 33191) == 3097132
-
-    print("[CHECK 4] Exact QROAM walk-cost formula reproduction:")
-    print(f"          FeMoco (N=54, M=1485) BLISS-THC C_walk = {cw_thc_femoco:,}, ceil(lambda*C_walk) = {cost_thc_femoco:,}")
-    print(f"          P450   (N=58, M=1711) BLISS-THC C_walk = {cw_thc_p450:,}, ceil(lambda*C_walk) = {cost_thc_p450:,}")
-    print("[CHECK 5] Published 1-norm gap to Cortes et al. (PRA 2024) symmetry-aware spectral bounds:")
-    print(f"          FeMoco (54e/54o): spectral floor = {femoco_spec:.1f} Ha | Deka-Zak (2024) = {femoco_deka:.1f} Ha ({femoco_deka/femoco_spec:.2f}x) | QArena 10mHa cert = {femoco_live_lam:.2f} Ha ({femoco_live_lam/femoco_spec:.2f}x)")
-    print(f"          FeMoco QPE walk cost: 2023 BLISS-DF 5,602,888 -> BEIT SCDF 2,332,225 -> live record 1,444,933 ({2332225/1444933:.2f}x below BEIT)")
-    print(f"          P450   (63e/58o): spectral floor = {p450_spec:.1f} Ha | Deka-Zak (2024) = {p450_deka:.1f} Ha ({p450_deka/p450_spec:.2f}x) | QArena 10mHa cert = {p450_live_lam:.2f} Ha ({p450_live_lam/p450_spec:.2f}x)")
+    print("[CHECK 4] THC walk cost calibration only",cw_thc_femoco,cw_thc_p450)
+    print("Fixed-spin estimates and differently constrained factorizations excluded from score tests.")
 
 
 def main() -> None:

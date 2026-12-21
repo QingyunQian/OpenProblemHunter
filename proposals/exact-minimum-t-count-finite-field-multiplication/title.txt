@@ -1,1 +1,1 @@
-[New problem] Exact minimum CNOT+T T-count (symmetric F_2-tensor rank) of finite-field GF(2^m) multiplication
+[New problem] Exact asymptotic T-count slope of ancilla-free phase-polynomial field multiplication

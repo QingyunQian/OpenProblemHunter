@@ -1,1 +1,1 @@
-[New problem] What is the minimum CNOT count of a two-flag fault-tolerant parity-check circuit for weight-w stabilizers?
+[New problem] How few live ancillas can attain the optimal unrestricted CNOT count for two-flag parity measurement?
