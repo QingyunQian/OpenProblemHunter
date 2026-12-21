@@ -1,1 +1,6 @@
 occupation 4/25 2/5 00, 01, 10, 11 [Fraction(3971, 5000), Fraction(399, 5000), Fraction(399, 5000), Fraction(231, 5000)]
+null 0.1, occupancy tail and total error bound 0.02765828447069797 0.03765828447069797
+one-sided lower bracket 0.10894064186140895 0.10894064209423959
+reference counts, angular influence radius mas 26.082466398053448 17.742544022999997
+ideal trigger probability, background tail 0.9955933036130196 2.999822612537173e-13
+PASS prospective design and dark augmentation

@@ -5,11 +5,9 @@
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver  
 Huai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver
 
-I derive the exact occupation interval from two equal-depth visits with a calibrated contaminant probability, allowing arbitrary persistent heterogeneity of active fractions. I give a simultaneous cutoff test and show when an arbitrarily large quiescent population remains hidden. The example has observationally equivalent host fractions of 16% and 40%.
+A prospective two-visit design at $M_{\rm BH}\ge10^6 M_\odot$ tests a cutoff below $10^9 M_\odot$ in stellar mass. If 6 of 24 independent selected hosts pass the specified nuclear mass confirmations with joint false-confirmation budget 0.01, a bin occupation fraction at most 10% is excluded at one-sided 5% level. This conditional operating point allows completely dark nuclei ($a=0$). There are no new observed detections.
 
-Decontaminate both the single and paired detection probabilities. An occupied galaxy contributes two moments of one latent probability, giving an attainable interval tighter than the bound from the fraction seen at least once.
-
-The bound assumes conditional independence between visits and a calibrated response above a chosen black-hole mass floor. The two-visit example is synthetic. Published single-catalog estimates are not reinterpreted as repeated observations.
+The moment interval is the degree-two Hausdorff criterion of Curto and Fialkow. The two-list lower bound and occupancy precedents are credited in the revision. The application separates the calibration needed to exploit paired flags from a weaker mass-confirmed union test that permits arbitrary visit dependence and persistent contaminants. Its conclusion is restricted to the optically selected population. Survey counts are hypothetical, and the required dynamical classification accuracy has not been demonstrated for a sample.
 
 [Proof and sources](proof.md) · [Code](check.py) · [Saved output](output.txt) · [Work log](log.md)
 
@@ -20,6 +18,12 @@ Run the following with assertions enabled in this directory.
 The reference environment is Python 3.12 on CPU with NumPy 2.5.5 and SciPy 1.18.1 available. Calculations in the note are derived or illustrative unless a measurement is explicitly attributed. Codex assisted with research, writing and checks.
 
 ## References
+
+- [Curto and Fialkow (1991), Theorem 4.3 and Remark 4.4](https://hjm.math.uzh.ch/v017n4/0603CURTO.pdf)
+- [Brittain and Böhning (2009), §3.2](https://www.personal.soton.ac.uk/dab1f10/Brittain_Boehning.pdf)
+- [Royle (2006), §5](https://doi.org/10.1111/j.1541-0420.2005.00439.x)
+- [Royle and Link (2006), p. 840](https://pubmed.ncbi.nlm.nih.gov/16676527/)
+- [Miller et al., X-ray constraints on local occupation](https://arxiv.org/abs/1403.4246)
 
 - [Central Massive Black Holes Are Not Ubiquitous in Local Low-Mass Galaxies](https://arxiv.org/abs/2510.05252)
 
