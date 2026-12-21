@@ -1,3 +1,7 @@
+# Revision to the sample and estimand
+
+We retired the uncalibrated prospective design, used the five names in Nguyen et al. (2018) §3, cross-checked the reported mass endpoints against the later dynamical studies, and tested the floor inclusivity, older mass models and failure budgets by enumeration. The earlier notes below document the preceding proposal only.
+
 # Work log for PC-2280
 
 Decontaminate both the single and paired detection probabilities. An occupied galaxy contributes two moments of one latent probability, giving an attainable interval tighter than the bound from the fraction seen at least once.

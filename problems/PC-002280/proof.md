@@ -1,6 +1,68 @@
-# Sharp occupation bounds from two X-ray visits with heterogeneous accretion
+# Nuclear occupation at specified mass floors in a five-host dynamical sample
 
-[PC-2280 · Central massive black hole occupation fraction in dwarf galaxies and host-galaxy mass threshold](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2280) · Partial result
+[PC-2280](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2280) · Qingyun Qian and Huai-Ming Yu · Partial result
+
+## What is estimated
+
+We withdraw the previous prospective six-in-24 operating point and its assumed joint error allowance. No qualifying null calibration was available. We replace it with a reanalysis of a named, already observed dynamical sample. The estimand is the realized fraction of these galaxies with a nuclear black hole of mass at least $m$, conditional on explicit mass ranges. We report a sensitivity analysis with no nominal confidence level. It does not turn literature errors into validated coverage.
+
+### Selection and measurements
+
+Use the five named early types in Nguyen et al. (2018), §3. Their parent check uses the updated nearby galaxy catalogue, distance within 3.5 Mpc, numerical Hubble type $T\le0$, and total stellar mass proxy from $K_s$ light with mass-to-light ratio approximately one, between $5\times10^8$ and $10^{10}$ solar masses. We freeze their list, including the companion systems, without requiring X-ray emission, a black-hole detection, or a second visit. Use weight one per galaxy and normalize within each bin. There is no assumption of independent draws across galaxies in a group. The five galaxies are a historical finite frame. There is no extrapolation to another group, a complete modern volume, or later morphologies.
+
+For subdivision only, use the reported photometric stellar proxies in Nguyen et al. (2018), Table 4, and the NGC 404 stellar proxy in Greene, Strader and Ho, Table 4. These are heterogeneous measured labels. Split strictly below $10^9$ versus at least $10^9$ solar masses. In particular the rounded M32 proxy belongs to the latter. All entries below are in solar masses, with the host column in millions.
+
+| Galaxy | Host proxy | Working nuclear range | Source of nuclear estimate |
+|---|---:|---:|---|
+| NGC 404 | 850 | 170000–960000 | Davis et al. (2020), molecular gas |
+| NGC 205 | 974 | 100–102400 | Nguyen et al. (2019) |
+| M32 | 1000 | 1500000–3100000 | Nguyen et al. (2018), default JAM |
+| NGC 5206 | 2400 | 357000–737000 | Nguyen et al. (2019) |
+| NGC 5102 | 6000 | 759000–1096000 | Nguyen et al. (2019) |
+
+The nuclear ranges are arithmetic endpoints of the reported asymmetric errors (Davis 99% and the Nguyen $3\sigma$ summaries). No Gaussian or simultaneous interpretation is made. The 2019 estimates use stellar population spectroscopy to revise stellar mass-to-light maps in the dynamical fits. NGC 404 uses the later gas-based result, with molecular mass included in the potential. The earlier NGC 404 upper limit in the review is not silently combined as an independent measurement. The assumption that the fitted central masses represent black holes rather than another unresolved component is substantive. Stellar remnants, a nuclear cluster, the point-spread function, stellar mass normalization, inclination and gas motions can change the mapping. We vary or discard ranges below.
+
+### Exact finite-frame identification
+
+For working mass intervals $[l_i,u_i]$ in a bin of size $N$, take a multiplicative sensitivity factor $r\ge1$ and permit up to $k$ **arbitrary** invalid intervals in that bin. For a positive floor $m$ define
+$$
+ L=\#\{i:l_i/r\ge m\},\qquad H=\#\{i:r u_i\ge m\}.
+$$
+Every integer count from $\max(0,L-k)$ to $\min(N,H+k)$ is feasible and no other count is. Without failures each straddling interval permits both outcomes. Endpoints are attained by assigning all lower or all upper masses. To go below $L$ spend a failure on each required positive to be removed, allowing zero. Above $H$ spend a failure on each additional positive. Thus even a mass infinitesimally below the inclusive floor cannot be treated as a forced detection from a straddling interval. Divide by $N$ to get the fraction. These are pointwise sharp bounds under the rectangular model. With $k=0$ the two entire curves are attained simultaneously at the endpoint vectors. With a single global failure budget across bins, charge the required violations across bins jointly.
+
+For $r=1,k=0$ the recovered **counts** are
+
+| Floor | Lower stellar bin (2) | Higher stellar bin (3) | All (5) |
+|---:|---:|---:|---:|
+| 100000 | 1–2 | 3 | 4–5 |
+| 130000 | 1 | 3 | 4 |
+| 1000000 | 0 | 1–2 | 1–2 |
+
+At one million only M32 is forced and NGC 5102 straddles. In particular the data give no positive lower bound in the lower stellar bin at that floor. In the named sample a zero lower bin is compatible with the one-million floor, yet impossible at 130000 under the displayed inputs. The latter witness is NGC 404, so a strict cutoff excluding all represented hosts below $10^9$ is incompatible with these fixed labels and ranges. Neither result discriminates a universal population cutoff from a gradual trend.
+
+### A floor band and its failure points
+
+For every
+$$
+ 102400 r < m \le 170000/r
+$$
+the same four galaxies are forced and NGC 205 excluded. This band exists exactly for $r^2<170000/102400$. At $r=5/4$ it is $(128000,136000]$. This is a data-derived stability range of the deterministic count, not a pre-registered discovery threshold. The factor is a stress test, with no assertion that it bounds instrumental errors. At the one-million floor this same widening admits NGC 404 and gives one to three of five.
+
+Three further challenges quantify sensitivity.
+
+* Allow one arbitrary failed mass interval. At 130000 the all-host count widens to 3–5 and the lower bin can have zero qualifying nuclei. No trigger or contaminant assumption can repair that single-host fragility without new information.
+* Take the hull with older estimates. Include zero through 150000 for NGC 404 (Greene et al., Table 4) and zero through 70000 for NGC 205 (Nguyen 2018, §6.1.2). Include the older default JAM ranges for NGC 5206 and 5102 (Nguyen 2018, Table 6). The 130000 count becomes 3–4, including 0–1 below the host split. This is a check of documented model changes, not a bound on all systematics.
+* Keep the five names but let each stellar proxy move by a factor from 0.8 to 1.25. At 130000 the nonempty low bin can have fraction zero or one. For instance retain only NGC 205 there or retain only NGC 404. Even in the original parent mass and distance screen there were 17 galaxies including the 12 later types. Leaving these 12 completely unmeasured gives only 4–16 of 17 at the same floor and base inputs.
+
+The pressure to choose the most favorable mass floor is avoided by reporting the full interval rule, its endpoints and the original million-solar-mass comparison. The code enumerates all binary assignments at every break and in every intervening region under all possible failure counts. We make no claim of a new dynamical detection.
+
+### Why no calibrated trigger claim survives
+
+All five enter from the optical frame, so sample entry for this calculation is unchanged by arbitrarily weak accretion, a completely dark population or false nuclear X-ray matches. We neither infer a mass from a flag nor count an X-ray non-detection as empty. At fixed mass one may assign any joint distribution to the two X-ray flags without changing these deterministic bounds. Conversely without an emission or false-source model a given flag distribution can be produced at any occupation by assigning the same flag law to all categories. The two-visit calculation below is a separate conditional statement and is not used to shrink the empirical intervals.
+
+A uniform false-confirmation constraint is especially restrictive near the floor. If the law of the entire measurement record (including selection and calibration data) is continuous in total variation as a mass tends to $m$ from below, then the probability of any fixed confirmation event at $m$ is the limit of its below-floor probabilities. A uniform 0.01 bound below $m$ limits the power at the boundary to 0.01 and at an alternative to 0.01 plus its total variation distance from the boundary law. This follows from the event definition of total variation. A recovery calculation at a single well-separated alternative cannot establish the original promise. We have no joint coverage validation for these instruments and claim no such error guarantee.
+
+## Separate conditional X-ray model
 
 ## Two-visit identification
 
@@ -22,29 +84,15 @@ For $a=0.1,b=0.8,\mu=0.08,s=0.04$ the identified interval is $[0.16,0.40]$. The 
 
 ## Priority and relation to existing methods
 
-For the positive measure of occupied objects on $[a,b]$ the moments are $(f,\mu,s)$. Positive semidefiniteness of the two-by-two moment matrix and $(a+b)\mu-s-abf\ge0$ are the degree-two Hausdorff conditions of Curto and Fialkow (1991), Theorem 4.3 and Remark 4.4. The lower ratio is the equal-marginal version of the two-source bound in Brittain and Böhning (2009), §3.2. Heterogeneous detection and false declaration are established occupancy issues (Royle 2006, §5 and Royle and Link 2006, p. 840). The application here is to bound a mass-defined occupation curve after explicit contaminant correction and to distinguish which exclusion survives loss of the joint response calibration.
+For the positive measure of occupied objects on $[a,b]$ the moments are $(f,\mu,s)$. Positive semidefiniteness of the two-by-two moment matrix and $(a+b)\mu-s-abf\ge0$ are the degree-two Hausdorff conditions of Curto and Fialkow (1991), Theorem 4.3 and Remark 4.4. The lower ratio is the equal-marginal version of the two-source bound in Brittain and Böhning (2009), §3.2. Heterogeneous detection and false declaration are established occupancy issues (Royle 2006, §5 and Royle and Link 2006, p. 840). The application here is to bound a mass-defined occupation curve after explicit contaminant correction when the response is independently specified.
 
-## Prospective survey and one exclusion that survives dependence
-
-**Population.** Fix the floor at $10^6 M_\odot$ and target $10^{8.5}\le M_\star/M_\odot<10^9$, distance at most 20 Mpc, central stellar velocity dispersion at most 50 km/s, an optically localized nucleus and sufficient central absorption-line surface brightness for stellar kinematics. Prespecify the optical quality cut by mock recovery at the floor before inspecting the X-rays. Use one randomly selected host per independent group, with 24 independent draws from the same selected population as a design target. This is a group-weighted target. Keep nondetections and inconclusive follow-ups in the denominator. Actual completeness, sample availability, and errors scattering galaxies across the mass bin need checking before use. This design is motivated by the local X-ray occupation work of Miller et al. and the nuclear-source contamination analysis in arXiv:2510.05252. No single-epoch catalogue is converted to paired detections.
-
-**Sensitivity and follow-up.** Use two matched on-axis 20 ks visits one year apart, a registered nuclear aperture of radius 0.5 arcsec and a 15-count trigger per visit, with a nominal background of one count. As an exposure calculation only, a $10^{39}$ erg/s isotropic point source at 20 Mpc gives about 26 counts at 2 keV for 200 square centimetres net collecting area including aperture loss. This uses $LAt/(4\pi D^2 E_\gamma)$, neglecting absorption. The Poisson illustration in the code does not include nuclear binaries. At 20 Mpc the aperture spans about 48 pc in radius. A luminosity or source position alone cannot establish the floor.
-
-For any triggered host obtain separate central stellar kinematics with a design resolution of 10 milliarcseconds. The nominal influence radius $GM/\sigma^2$ at the floor and maximum dispersion is 1.72 pc, about 17.7 milliarcseconds at the distance limit. Resolution is a necessary design check only. Require a one-sided lower confidence bound above the floor for a central black hole after allowing for distance, registration, stellar mass-to-light gradients, anisotropy, nuclear clusters, dark remnants and instrumental blurring. Calibrate the whole selection and fitting procedure on injections spanning the subfloor null including no hole, with matched stellar backgrounds and blind controls. Require per-host false confirmation probability at most $0.01/24$ uniformly under this null, including the triggering rule. Use conservative coverage over the nuisance family, including simulation uncertainty. For example, if an unresolved compact cluster cannot be excluded, do not count the host. This is a design requirement, not an achieved error rate. Mass confirmation establishes host occupation even if the X-rays came from a binary. It does not identify the emitter as the central hole.
-
-**Two different inferential levels.** For the sharp moment calculation one needs actual above-floor accretion labels or a calibrated observation law for them. Measure joint completeness by paired source injection with the two response maps, fit the false-flag table with paired offset apertures, nuclear binary populations and subfloor control hosts, and include persistent sources. Neither visit separation nor offset counts alone justify conditional independence. If false flags are independent of the true pair but correlated across visits, write $r_i$ and $r_{00}$ for their single and joint *absence* probabilities. For OR contamination divide the observed marginal and joint absence probabilities by the corresponding positive $r_i,r_{00}$, then reconstruct the true table by inclusion-exclusion. Propagate calibration intervals before projection. The moment argument still requires conditional independence of the true pair given its common propensity. The mass-confirmed count test below needs neither that assumption nor a particular false X-ray table.
-
-**Operating point.** For example, consider a prospective flag table $(00,01,10,11)=(18,2,2,2)$ with all six unique triggered hosts subsequently mass confirmed. In the ideal case of genuine, clean signals the corresponding population frequencies are feasible with $f=1/3$ and $p=1/2$ in occupied hosts. Adding dark hosts gives any $f$ from $1/3$ to one with the same probabilities. This is an illustration of identifiability, not a confidence interval. Set $a=0$ and $b=1$ when dark or always-detectable sources are allowed.
-
-For the actual design test, if $f\le0.10$ then observing at least six distinct mass confirmations requires at least six occupied hosts or at least one false confirmation. Its probability is at most
-$$\sum_{h=6}^{24}\binom{24}{h}0.1^h 0.9^{24-h}+0.01<0.05.$$
-This uses only the binomial sampling model for occupancy and the familywise error budget. It excludes a hard zero throughout this bin or any decline to at most 10% **in the selected population**, at that prospective outcome. Dark nuclei preclude a nontrivial upper limit without extra assumptions. If the calibration is unavailable this exclusion cannot be reported. The check gives the exact rational tail and inverts it at 0.04. With uncertain bin membership one must also reserve an error budget for that selection or define the bin by the measured optical quantities, as here.
-
-## Scope
-
-The bound assumes conditional independence between visits and a calibrated response above a chosen black-hole mass floor. The two-visit example is synthetic. Published single-catalog estimates are not reinterpreted as repeated observations.
 
 ## Sources
+
+- [Nguyen et al. (2018), §3, Tables 4 and 6, §6.1](https://arxiv.org/pdf/1711.04314)
+- [Nguyen et al. (2019), revised dynamical estimates](https://arxiv.org/abs/1901.05496)
+- [Davis et al. (2020), NGC 404 molecular gas dynamics](https://arxiv.org/abs/2007.05536)
+- [Greene, Strader and Ho, Table 4 and discussion of dynamical samples](https://arxiv.org/pdf/1911.09678)
 
 - [Central Massive Black Holes Are Not Ubiquitous in Local Low-Mass Galaxies](https://arxiv.org/abs/2510.05252)
 

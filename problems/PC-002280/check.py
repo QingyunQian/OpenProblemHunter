@@ -11,37 +11,66 @@ L=table([(1-lo,0),(lo,s/m)])
 assert U==L and sum(U)==1
 print("occupation",lo,hi,"00, 01, 10, 11",U)
 
-from math import comb, pi, exp, factorial
-n,k=24,6
-def sf(theta):
-    return sum(comb(n,h)*theta**h*(1-theta)**(n-h) for h in range(k,n+1))
-budget=F(1,100)
-q=sf(F(1,10))
-assert q+budget<F(5,100)
-print("null 0.1, occupancy tail and total error bound",float(q),float(q+budget))
-lo,hi=F(0),F(1)
-for _ in range(32):
-    mid=(hi+lo)/2
-    if sf(mid)<F(4,100): lo=mid
-    else: hi=mid
-print("one-sided lower bracket",float(lo),float(hi))
-D=20*1e6*3.08567758e18
-counts=1e39/(4*pi*D**2)*200*20000/(2*1.602176634e-9)
-angle=4.30091e-3*1e6/50**2/(20e6)*206265e3
-print("reference counts, angular influence radius mas",counts,angle)
-assert counts>25 and angle>17
-# Illustrative detection cut. This is a sensitivity computation only.
-def below15(mean):
-    return exp(-mean)*sum(mean**k/factorial(k) for k in range(15))
-print("ideal trigger probability, background tail",1-below15(counts+1),1-below15(1))
-assert 1-below15(counts+1)>.98
-# A population compatible with the prospective two-visit table.
-# f=1/3, p=1/2 gives 1/12 in each nonempty cell.
-assert [v*24 for v in table([(F(2,3),0),(F(1,3),F(1,2))])] != [18,2,2,2]  # old c is positive
-c=F(0)
-assert [v*24 for v in table([(F(2,3),0),(F(1,3),F(1,2))])]==[18,2,2,2]
-for occupied in [F(1,3), F(2,3), F(1)]:
-    dark=occupied-F(1,3)
-    latent=[(1-occupied,0),(dark,0),(F(1,3),F(1,2))]
-    assert [24*v for v in table(latent)]==[18,2,2,2]
-print("PASS prospective design and dark augmentation")
+
+import csv
+from itertools import product
+from pathlib import Path
+with Path(__file__).with_name("frame.csv").open() as fh:
+    rows=list(csv.DictReader(fh))
+assert len(rows)==5 and len(set(r['galaxy'] for r in rows))==5
+def frame(prefix='',r=F(1)):
+    out=[]
+    for row in rows:
+        l=int(row[prefix+'lower'])
+        u=int(row[prefix+'upper'])
+        assert 0<=l<=u and r>=1
+        out.append((F(l)/r,r*u))
+    return out
+def counts(box,m,k=0):
+    L=sum(l>=m for l,u in box)
+    H=sum(u>=m for l,u in box)
+    return max(0,L-k),min(len(box),H+k)
+def brute(box,m,k):
+    return {sum(v) for v in product([0,1],repeat=len(box))
+            if sum(not (hi>=m if b else lo<m)
+                   for b,(lo,hi) in zip(v,box))<=k}
+low=[j for j,row in enumerate(rows) if int(row['stellar_millions'])<1000]
+assert low==[0,1]
+def report(B,m):
+    return (counts(B[:2],m),counts(B[2:],m),counts(B,m))
+Z=frame()
+wide=frame('',F(5,4))
+old=frame('stress_')
+for name,B in [('base',Z),('factor 1.25',wide),('older envelope',old)]:
+    for m in [100000,130000,1000000]:
+        print(name,m,'low/2, high/3, all/5',report(B,m))
+    endpoints=sorted({v for pair in B for v in pair})
+    tests=set(endpoints+[endpoints[-1]+1]+[v/2 for v in endpoints if v>0]+[(u+v)/2 for u,v in zip(endpoints,endpoints[1:])])
+    for m in tests:
+        if m<=0:continue
+        for k in range(6):
+            lo,hi=counts(B,m,k)
+            assert brute(B,m,k)==set(range(lo,hi+1))
+assert report(Z,100000)==((1,2),(3,3),(4,5))
+assert report(Z,1000000)==((0,0),(1,2),(1,2))
+assert report(wide,1000000)==((0,1),(1,2),(1,3))
+assert report(old,130000)==((0,1),(3,3),(3,4))
+assert counts(Z,130000,1)==(3,5)
+rho2=F(170000,102400)
+assert F(5,4)**2<rho2<F(13,10)**2
+for group in (Z,wide):
+    lo=group[1][1]
+    hi=min(l for j,(l,_) in enumerate(group) if j!=1)
+    assert lo<hi and lo<130000<=hi
+    assert counts(group,lo)[1]==5 and counts(group,hi)==(4,4)
+    print('four forced, one excluded on floor interval',lo,'open to',hi,'closed')
+# Allow independent stellar mass movements by factors 4/5 to 5/4.
+choices=[]
+for row in rows:
+    x=int(row['stellar_millions'])
+    choices.append(([0] if 5*x>=4000 else [])+([1] if 4*x<5000 else []))
+subsets=[[p for p,v in zip(wide,s) if v] for s in product(*choices)]
+frac={F(v,len(sub)) for sub in subsets if sub for v in counts(sub,130000)}
+assert min(frac)==0 and max(frac)==1
+print('Movable host proxies, nonempty low-bin extrema',min(frac),max(frac))
+print('PASS inclusive floors, model stress, calibration, all failure counts')
