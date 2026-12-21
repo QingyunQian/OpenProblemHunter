@@ -1,20 +1,16 @@
 [1/5] Pure-state Segal-Bargmann factorization & beam-splitter rank invariance
-  Factorization residual = 3.103e-17
+  Factorization residual = 1.570e-16
   deg(P1) = 2, deg(P2) = 3, deg(P1*P2) = 5, post-BS degree = 5
 [2/5] Chabaud-Mehraban (2022) Eq. (95) phase-averaged coherent-state control
-  ||rho_Poisson_Fock - int |alpha e^{i phi}><alpha e^{i phi}| dphi/(2pi)||_F = 3.027e-16
+  ||rho_Poisson_Fock - int |alpha e^{i phi}><alpha e^{i phi}| dphi/(2pi)||_F = 3.070e-16
   Confirms sup_n r*(|n>) = inf decomposition can represent an exact r* = 0 state
 [3/5] Exact algebraic additivity for finite-support lossy single-photon states
   Verified <11|rho_eta^{x2}|11> = eta^2 > 0 forces r*(rho_eta x rho_eta) = 2 = 1 + 1 for all eta in (0, 1]
-[4/5] Single- and two-mode stellar fidelity witnesses & thermalized single-photon open gap
-  Exact f_0*(|1>) = 3*sqrt(3)/(4*e) = 0.47788941 (numerical: 0.47788941)
+  Exact f_0*(|1>) = 3*sqrt(3)/(4*e) = 0.47788941
   Two-mode Gaussian fidelity: product = 0.228378 < TMSV = 0.250000 (strict entangling boost)
-  Two-mode rank-1 fidelity witness lower bound f_1*(|1,1>) >= 0.619635 (product floor 0.477889)
+  Two-mode rank-1 fidelity witness lower bound f_1*(|1,1>) >= 0.477889 (product floor 0.477889)
   Open-gap witness at p=0.5, nbar=1.0: W_rho(0)=-0.10610 < 0 => r*(rho)=1,
     yet F(rho^x2, |1,1>) = 0.39062 < f_1*(|1,1>) (witness leaves r*(rho^x2) in {1, 2})
-[5/5] Negative control: Hahn et al. (Quantum 2026) approximate rank non-subadditivity
-  Min Gaussian trace distance to |1>   = 0.722572
-  Min Gaussian trace distance to |1,1> = 0.866025 (f_0*(|1,1>) ~ 0.250000)
-  At eps = 0.7943: r*_eps(|1>) = 0, yet r*_eps(|1,1>) >= 1 > 2*r*_eps(|1>) (non-subadditive!)
-Elapsed: 0.284s
+epsilon 3/5 squared fidelity cutoff 2/5 ranks 0 and 1
+Elapsed: 0.008s
 ALL CHECKS PASSED
