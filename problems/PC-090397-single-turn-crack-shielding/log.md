@@ -1,3 +1,7 @@
+# Correction to the original work log
+
+The historical log below contains superseded claims. See proof.md for the corrected theorem. After reproducing the lower-wall discrepancy we abandoned the clipped grid, inserted exact kinks, graded the transverse mesh and refined the original boxes. Direct trial testing on the old partition was insufficient. We replaced both small-deficit regimes with a restricted tube estimate using the weak equation. The full problem remains open in this work.
+
 # Research Log — PC-90397 (Global Optimality of the Single-Turn Crack History)
 
 ## 1. Review of Prior Submissions and Open Gap
