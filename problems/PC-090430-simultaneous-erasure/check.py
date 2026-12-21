@@ -20,3 +20,11 @@ for n in (20,60,120,240):
     assert mass<=2**cutoff*(2**n-f)
     print('half erasure',n,'tail',float(F(f,2**n)))
 
+# A classical-output channel with noncommuting effects. For a rank-one
+# effect its norm equals its trace. The full tetrahedral qubit POVM has
+# four rank-one effects of trace 1/2 and sums to I. Keep a fraction 1-q.
+for q in [F(0), F(1,3), F(1)]:
+    L=4*(1-q)*F(1,2)
+    trace_V=L+q
+    assert trace_V==2-q and trace_V<=L+1
+    print("tetrahedral effect cost, lost mass, completion",L,q,trace_V)

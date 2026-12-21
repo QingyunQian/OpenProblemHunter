@@ -2,7 +2,23 @@
 
 For [PC-90430](https://github.com/OpenRSI-Foundation/physics-commons/issues/3524), take an input of finitely many registers of dimensions $d_i$. Independently of the input choose a subset $S$ by an arbitrary fixed distribution, output its quantum registers intact together with the subset flag, and discard all others. The simultaneous ID capacity and ordinary transmission capacity are both
 $$\sum_i\Pr(i\in S)\log_2 d_i,$$
-with a strong converse for simultaneous identification. This includes the quantum erasure channel with capacity $(1-p)\log_2 d$ in this task. For any finite mixture of channels factoring through systems of dimensions $b_s$ we obtain the upper bound $\sum_s p_s\log_2 b_s$, with or without output flags. In particular for the unflagged depolarizer $(1-p)\rho+pI/d$ the bound is $(1-p)\log_2 d$ for arbitrary joint decoders. It improves the bare dimension bound but need not be sharp.
+with a strong converse for simultaneous identification. This includes the quantum erasure channel with capacity $(1-p)\log_2 d$ in this task. For any finite mixture of channels factoring through systems of dimensions $b_s$ we rederive the upper bound $\sum_s p_s\log_2 b_s$, with or without output flags. In particular for the unflagged depolarizer $(1-p)\rho+pI/d$ the bound is $(1-p)\log_2 d$ for arbitrary joint decoders. It improves the bare dimension bound but need not be sharp.
+
+## Priority and comparison with Singh
+
+The mixture converse and the flagged-register equality already follow from Singh's results combined with the standard coding lower bound. The contribution offered here is a direct, two-stage matrix-sampling proof of an effect-packing estimate, and its application to this family. It gives a common finite alphabet followed by short test-specific empirical averages. It does not improve the earlier one-shot estimate.
+
+To see the overlap, write $A_y$ for the pulled-back submeasurement after discarding atypical branches. Complete it with $A_\perp=I-\sum_y A_y$ and never accept on $\perp$. For the resulting classical-output channel $\mathcal M$ the unnormalized Choi matrix has blocks $A_y^T,A_\perp^T$. For $V$ diagonal with their respective operator norms on its diagonal,
+$$J_{\mathcal M}\le I\otimes V,\qquad 2^{I_{\max}(\mathcal M)}\le\mathrm{Tr}(V)=L+\|A_\perp\|_\infty\le L+1.$$
+This is a feasible point of Singh's Eq. (3.2). Dephasing the output of any feasible point shows equality at the middle cost. In the independent branch truncation here $A_\perp$ is the discarded probability times the identity.
+
+The original simultaneous code is now an ordinary ID code on **one use** of this completed block channel of input dimension $D$. The discarded mass increases the first error by at most that amount and cannot increase false acceptance. For any fixed positive $\zeta$ strictly below the residual gap, Theorem 2.10 of arXiv:2608.11000v1 with block count one and Lemma 3.2 give
+$$\log_2 M \le O(\zeta^{-2}\log(2D))\,\mu^*(\mathcal M)
+\le O(\zeta^{-2}\log(2D))(L+1).$$
+Here $\mu^*$ is the optimized Euclidean quantity in Singh's earlier Gaussian converse (arXiv:2606.05032v1, Theorem 5.2). The one-use form matters because the common POVM can change with blocklength. For a sequence with error sum bounded away from one, $\zeta$ can be held fixed for large $n$. The typical branch cost below is $L\le2^{n(\sum p_s\log_2 b_s+\delta)}$ and $\log D$ grows at most linearly. Taking the second logarithm, dividing by $n$ and sending $\delta$ to zero proves the same strong converse. The matching classical code below gives the flagged equality. The same argument applies along a subsequence with a fixed error gap.
+
+- [Singh, arXiv:2608.11000v1](https://arxiv.org/abs/2608.11000v1), Theorem 2.10, Eq. (3.2) and Lemma 3.2
+- [Singh, arXiv:2606.05032v1](https://arxiv.org/abs/2606.05032v1), Theorem 5.2
 
 ## Compressing the common measurement
 
