@@ -1,1 +1,1 @@
-[New problem] Do EFI pairs imply one-way puzzles in quantum Microcrypt?
+[New problem] Do EFI pairs suffice for quantum-secure one-way puzzles in the plain model?
