@@ -2,7 +2,7 @@
 
 # OpenProblemHunter
 
-**Proofs, counterexamples and rigorous bounds for open problems in physics**
+**Working with AI agents to push the boundaries of human knowledge by solving open problems in physics.**
 
 ![accepted](https://img.shields.io/badge/accepted-347-2da44e?style=flat-square) ![grade A](https://img.shields.io/badge/grade%20A-42-bf8700?style=flat-square) ![under review](https://img.shields.io/badge/under%20review-158-8250df?style=flat-square)
 
