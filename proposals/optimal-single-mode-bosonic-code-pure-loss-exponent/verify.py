@@ -2,7 +2,7 @@
 """
 Independent calibration and verification script for:
   Optimal Single-Mode Bosonic Qubit Entanglement Fidelity Under Pure Photon Loss
-  and Asymptotic Optimality of the Hexagonal GKP Code.
+  and theta-series comparisons, without an optimality inference.
 
 Verifies from first principles (stdlib + NumPy, < 1.5 s):
   1. Single-mode pure-loss channel E_gamma in truncated Fock space:
@@ -22,11 +22,11 @@ Verifies from first principles (stdlib + NumPy, < 1.5 s):
      - Finite-energy square and hexagonal GKP codes constructed directly in Fock
        space via e^{-Delta^2 n} envelope acting on symplectic lattice displacement
        eigenstates: verifies mean photon number nbar ~ 1/(e^{2 Delta^2} - 1) and
-       confirms strict performance hierarchy hexagonal GKP > square GKP > binomial
+       illustrates a finite-sample ordering hexagonal GKP > square GKP > binomial
        > cat > unencoded Fock-01 at gamma = 0.10, nbar ~ 5.
   3. Infinite-energy GKP dual-lattice theta-series (Zheng-He-Lee-Noh-Jiang 2024,
      arXiv:2412.06715, Eq. (22) & Lemma 15):
-     - Computes exact 2D dual-lattice sums for square (|Lambda^perp|_min^2 = 1/2,
+     - Truncates the perturbative 2D dual-lattice sums for square (|Lambda^perp|_min^2 = 1/2,
        m = 4, exponent c_sq = pi/2 = 1.5707963) and hexagonal (|Lambda^perp|_min^2
        = 1/sqrt(3), m = 6, exponent c_hex = pi/sqrt(3) = 1.8137994) qubit GKP codes.
      - Verifies Thue's 2D lattice-packing optimality over the SL(2, R) fundamental
@@ -263,7 +263,7 @@ def verify_infinite_energy_exponents_and_packing() -> None:
     # For single-mode qubit GKP (d_L = 2), symplectic dual lattice Lambda^perp has det = 1/2:
     #   Square:    basis (1/sqrt(2), 0), (0, 1/sqrt(2)) => |x_min|^2 = 1/2, kissing m = 4
     #   Hexagonal: basis (1/3^{1/4}, 0), (1/(2*3^{1/4}), sqrt(3)/(2*3^{1/4})) => |x_min|^2 = 1/sqrt(3), m = 6
-    def theta_infidelity(lattice: str, gamma: float, R: int = 8) -> float:
+    def theta_proxy(lattice: str, gamma: float, R: int = 8) -> float:
         factor = math.pi * (1.0 - gamma) / gamma
         if lattice == "square":
             b1 = (1.0 / math.sqrt(2.0), 0.0)
@@ -283,11 +283,15 @@ def verify_infinite_energy_exponents_and_packing() -> None:
                 tot += math.exp(-factor * r2)
         return 0.25 * tot
 
+    # Cell area pi, so nearest-neighbor length squared is 2*pi/sqrt(3).
+    length2=2*math.pi/math.sqrt(3)
+    assert abs(length2*math.sqrt(3)/2-math.pi)<1e-12
+    print("Finite-packet infimum bound, Gaussian tail coefficient",length2/8)
     c_sq_exact = math.pi / 2.0
     c_hex_exact = math.pi / math.sqrt(3.0)
     for g in (0.10, 0.05, 0.02):
-        e_sq = theta_infidelity("square", g)
-        e_hx = theta_infidelity("hexagonal", g)
+        e_sq = theta_proxy("square", g)
+        e_hx = theta_proxy("hexagonal", g)
         assert e_hx < e_sq
         eff_sq = -g * math.log(e_sq)
         eff_hx = -g * math.log(e_hx)
@@ -297,9 +301,9 @@ def verify_infinite_energy_exponents_and_packing() -> None:
         )
     # Check convergence to pi/2 and pi/sqrt(3) at gamma = 0.005
     g_small = 0.005
-    assert abs(-g_small * math.log(theta_infidelity("square", g_small)) - c_sq_exact) < 0.02
-    assert abs(-g_small * math.log(theta_infidelity("hexagonal", g_small)) - c_hex_exact) < 0.02
-    print(f"  Exact asymptotic exponents: c_sq = pi/2 = {c_sq_exact:.8f}, c_hex = pi/sqrt(3) = {c_hex_exact:.8f} (ratio {c_hex_exact/c_sq_exact:.6f})")
+    assert abs(-g_small * math.log(theta_proxy("square", g_small)) - c_sq_exact) < 0.02
+    assert abs(-g_small * math.log(theta_proxy("hexagonal", g_small)) - c_hex_exact) < 0.02
+    print(f"  Perturbative theta exponents only: c_sq = pi/2 = {c_sq_exact:.8f}, c_hex = pi/sqrt(3) = {c_hex_exact:.8f} (ratio {c_hex_exact/c_sq_exact:.6f})")
 
     # Verify Thue's 2D lattice packing optimality over SL(2, R) fundamental domain:
     # Any unimodular 2D lattice is represented by tau = x + i y with |x| <= 1/2, |tau| >= 1, y > 0.

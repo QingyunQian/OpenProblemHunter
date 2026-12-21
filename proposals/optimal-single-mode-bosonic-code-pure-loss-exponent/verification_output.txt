@@ -10,10 +10,11 @@
   Hexagonal GKP (nbar=4.9999):          1-F_Petz(0.10) = 5.816743e-04
   Verified strict ordering at gamma=0.10, nbar<=5: Hex-GKP < Sq-GKP < Bin(L=2) < Cat(N=3) < Fock-01 (Sq/Hex ratio = 1.857x)
 [3] Infinite-energy GKP dual-lattice theta series (Zheng et al. 2024 Eq. 22) & 2D lattice packing
+Finite-packet infimum bound, Gaussian tail coefficient 0.45344984105855446
   gamma=0.10: eps_sq=7.2495e-07 (-g ln eps=1.41372), eps_hex=1.2206e-07 (-g ln eps=1.59187)
   gamma=0.05: eps_sq=1.0925e-13 (-g ln eps=1.49226), eps_hex=1.6194e-15 (-g ln eps=1.70284)
   gamma=0.02: eps_sq=3.7392e-34 (-g ln eps=1.53938), eps_hex=3.7815e-39 (-g ln eps=1.76941)
-  Exact asymptotic exponents: c_sq = pi/2 = 1.57079633, c_hex = pi/sqrt(3) = 1.81379936 (ratio 1.154701)
+  Perturbative theta exponents only: c_sq = pi/2 = 1.57079633, c_hex = pi/sqrt(3) = 1.81379936 (ratio 1.154701)
   2D symplectic lattice packing max (Thue): max |Lambda_0|_min^2 = 1.15470054 = 2/sqrt(3) at tau=(-0.500, 0.866025)
-Elapsed: 0.3698 s
+Elapsed: 0.0296 s
 ALL CHECKS PASSED

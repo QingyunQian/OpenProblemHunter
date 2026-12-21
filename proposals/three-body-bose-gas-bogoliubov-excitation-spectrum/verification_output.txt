@@ -1,13 +1,4 @@
-[Check 1] Flat 3-torus Bogoliubov dispersion and renormalized vacuum sum
-  Sound speed c_s = sqrt(b_M) = 1.78885438 (b_M=3.2)
-  Renormalized vacuum sums (|n|<=6,10,14): 0.009230, 0.009768, 0.010006
-[Check 2] 3D harmonic-trap quintic GP minimizer & radial Bogoliubov spectrum
-  b= 0.0: e_GP=2.99308, mu=2.99308, virial_err=4.65e-03, ||Du_0||=9.98e-15, e_1..e_3=[3.9722, 7.922, 11.8494]
-  b= 2.0: e_GP=2.99517, mu=2.99934, virial_err=4.62e-03, ||Du_0||=4.94e-14, e_1..e_3=[3.9758, 7.9238, 11.85]
-  b=10.0: e_GP=3.00336, mu=3.02349, virial_err=4.49e-03, ||Du_0||=1.73e-13, e_1..e_3=[3.9891, 7.9303, 11.8523]
-[Check 3] GP energy-scale hierarchy (why Brooks O(N^(1/4)) does not resolve O(1) gap)
-  N=10^ 4: lead~1.0e+04 >> 2nd~1.0e+02 >> Brooks_err~1.0e+01 >> gap~1.0e+00
-  N=10^ 8: lead~1.0e+08 >> 2nd~1.0e+04 >> Brooks_err~1.0e+02 >> gap~1.0e+00
-  N=10^12: lead~1.0e+12 >> 2nd~1.0e+06 >> Brooks_err~1.0e+03 >> gap~1.0e+00
-Completed in 0.336s
-ALL CHECKS PASSED
+Interaction blocks Matrix([[2*b*r**4, 0], [0, 0]]) A and B b + k**2 b
+Dispersion sqrt(2*b*k**2 + k**4) continuum slope sqrt(2)*sqrt(b)
+UV residual times k^4 tends to b**3/2
+PASS torus Hessian, not a many-body spectral certificate

@@ -1,1 +1,1 @@
-[New problem] Does the hexagonal GKP code achieve the optimal single-mode pure-loss infidelity exponent?
+[New problem] What is the exact finite small-loss reliability exponent for one qubit in one bosonic mode?
