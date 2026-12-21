@@ -1,0 +1,2 @@
+word count minimum 139/9009
+ordered triples 45 minimum global trace 793400/4909
