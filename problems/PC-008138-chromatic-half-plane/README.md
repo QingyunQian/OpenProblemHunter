@@ -1,0 +1,70 @@
+# A subdivision criterion and a finite half-plane audit
+
+For [PC-8138](https://openrsi.foundation/openrsi-physics/#commons/p/PC-8138) we give a sufficient condition valid at arbitrary order and an exact finite check. These do not resolve the general conjecture. See [the 2025 chromatic zeros paper](https://arxiv.org/pdf/2505.04366) for context. The [counterexamples involving one exceptional vertex](https://arxiv.org/abs/2204.10038) concern a different degree condition. The first argument uses the standard connected-set expansion for a Potts partition function.
+
+## 1. Arbitrary order
+
+Take any loopless multigraph of maximum degree $D\ge3$, replacing its edges by internally disjoint paths of lengths at least $h$. Put
+
+$$t=\frac{D}{(D-1)^h-1}.$$
+
+If $t(1+t)^{D-1}\le 1/7$, the chromatic polynomial of the subdivision has **no zero even on or outside the circle** $|q-1|=D-1$. This includes the following minimum path lengths.
+
+|Maximum degree|Sufficient minimum length|
+|---|---:|
+|3|5|
+|4|4|
+|5 through 23|3|
+|24 and above|2|
+
+Indeed $t$ and $(D-1)t$ are decreasing in $D\ge3$ at fixed $h\ge2$, since the reciprocal of the latter is $[(D-1)^h-1]/[D(D-1)]$, an increasing function by differentiation. At each initial degree the stronger inequality $t\exp((D-1)t)<1/7$ is checked with rational bounds in the script.
+
+For a path of length $l$, the counts with two specified different endpoint colors and with two specified equal endpoint colors are respectively
+
+$$b_l=\frac{(q-1)^l-(-1)^l}{q},\qquad b_l+(-1)^l.$$
+
+Use the two eigenspaces of the all-ones matrix minus identity, then polynomial continuation. In the indicated region $q$ and all $b_l$ are nonzero. After removing the factors $b_l$ we have a Potts model on the original graph with edge weights $v_e=(-1)^l/b_l$. Setting $w=t/D$ gives
+
+$$|v_e/q|\le w,\qquad |v_e|\le t,$$
+
+using that $(R+1)/(R^h-1)$ decreases for $R=|q-1|\ge D-1$.
+
+For a subset $U$ of original vertices, normalize the induced partition function by $q^{|U|}$ and denote it by $Z(U)$. Expansion over selected edges gives a sum over disjoint vertex sets $A$ of size at least two, with one factor per set
+
+$$z(A)=q^{1-|A|}\sum_{F\subseteq E(A),\ (A,F)\ {\rm connected}}\ \prod_{e\in F}v_e.$$
+
+Indeed the surviving equality constraints leave a free color per connected component. For $|A|=k+1$, overcount each connected set of edges by marking any one spanning tree. If $\tau(A)$ denotes the number of such trees in the induced multigraph, we obtain
+
+$$|z(A)|\le \tau(A)w^k(1+t)^{D(k+1)/2-k}\le\tau(A)[w(1+t)^{D-1}]^k.$$
+
+We prove inductively $|Z(U)/Z(U\setminus u)-1|\le 1/3$ for every $u\in U$, starting with the empty partition function one. Separate out the set containing $u$. The induction hypothesis bounds the quotient $|Z(U\setminus A)/Z(U\setminus u)|$ by $(3/2)^k$, deleting one other vertex at a time. It remains to bound the sum over all nontrivial trees rooted at $u$ with weight $x^k$, $x=3w(1+t)^{D-1}/2$.
+
+Order the incident edges at each vertex and embed each rooted tree by the ordered edge choices along its paths into a tree with $D$ labeled child slots per node. The embedding determines the original tree even for parallel edges. Dropping collisions and all restrictions yields the depth recursion $F_0=1,\ F_{j+1}=(1+x F_j)^D$ including the trivial tree. It stays at most $4/3$, because $Dx\le3/14$ and $\exp(2/7)<4/3$. Subtract one, proving the induction. This proves nonvanishing. Every original degree is retained and the new degrees are two, so the claimed half-plane follows.
+
+## 2. Every graph through nine vertices
+
+For the 273191 connected simple classes on 3 through 9 vertices, every root satisfies $\operatorname{Re}q\le\Delta$. In fact all except cliques and cycles satisfy $\operatorname{Re}q\le\Delta-1/4$. For maximum degree at least three and excluding cliques only 20 cases required using the quarter-unit step instead of a half-unit step in this audit. Components multiply, graphs through two vertices are immediate, and parallel edges can be deleted down to one without affecting the polynomial or increasing degree. The weaker conjectured bound therefore holds for every loopless graph through order nine.
+
+The same unrestricted bound holds for arbitrary clique sums of these examples and the subdivision family above. When two pieces meet in a clique and have no other cross edges the chromatic polynomial is their product divided by the falling factorial of the clique size. This follows by conditioning on the clique colors, and division cannot add a root. The maximum degree cannot decrease when retaining both pieces.
+
+### Reproducible certificate
+
+The graph generator incorporates the one from [our mixing-matrix audit](https://github.com/QingyunQian/OpenProblemHunter/tree/e4fb9b92a3a4e42e7855154715ee61eb0a01789e/problems/PC-090548-rational-mixing). Deleting a minimum-degree vertex proves coverage by induction. Disconnected intermediates are retained. Canonicalization orders refined degree and neighbor colors and minimizes the adjacency tuple over permutations in remaining classes, skipping permutations only of interchangeable twins.
+
+Count partitions into $j$ independent sets to get the falling-factorial coefficients $a_j$. Choose the block containing the first remaining vertex and recurse on the complement. Each partition occurs once. For a trial boundary $h/k$, form the integer polynomial $k^n\chi(h/k+z)$ by nested multiplication and remove all powers of $z$, which correspond to allowed real boundary zeros. For the remainder apply the [Routh criterion](https://control.asu.edu/Classes/MAE318/318Lecture10.pdf). In descending order take alternate coefficients for the first two rows $u,v$. The next row uses $v_0 u_i-u_0 v_i$ for $i\ge1$ with zero padding, up to positive scaling by removing the gcd. Only strictly positive first columns certify success. Singular cases never count as successes. No roots are approximated.
+
+Run with Python 3.12, standard library, assertions enabled.
+
+```
+python3 audit.py 9 >counts.txt
+python3 crosscheck.py
+```
+
+The [counts](counts.txt) lines with numeric fields list order, degree, type, largest successful tested step $j$ for boundary $\Delta-j/4$ with $j$ from four down to zero, and multiplicity. The cross-check also compares 564 evaluations through six vertices with direct coloring counts and verifies the exponential estimates by rational Taylor bounds. These checks concern the stated sufficient conditions and finite range only.
+
+## Contributors
+
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver<br>
+Huai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver
+
+Text and original data under CC BY 4.0. Code under Apache-2.0. External sources retain their respective terms. The trajectory records selected commands and results in UTC with third-party excerpts and unrelated material omitted.
