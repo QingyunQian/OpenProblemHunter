@@ -19,7 +19,7 @@ Sections verified:
         n = 3 (2,467 codes), plus exact lower bound R_reg(H) >= (1 + 2*sqrt(2))/3.
   [4/8] Theorem 2 & finite-n Q_n^H exact Q(sqrt(2)) primal+dual certificates for
         n = 4, 24, 32, 40, 46 (zero residual), confirming monotone approach to alpha*.
-  [5/8] Theorem 3 (k-body entangled subpolytopes k = 2..7): exact rational-interval
+  [5/8] Theorem 3 (k-body entangled subpolytopes examples only, see run_graph.sh for coverage): exact rational-interval
         certification of |P_sigma(z*)|^2 <= (d*)^{2k} across all enumerated k = 1,2,3
         orbits, all 441 n = 5 orbits, all 2,766 n = 6 orbits, and all 10 exact n = 7
         extremizer B-tuples (exact zero residual in Q(a*) on every extremizer).
@@ -948,7 +948,7 @@ def _eval_P_zstar_sq_interval(B, a_iv, sqrt2_iv):
 
 
 def verify_section_5(ctx, cert_data):
-    print("\n[5/8] Theorem 3: Exact Rational-Interval & Q(a*) Certification of |P_sigma(z*)|^2 <= (d*)^{2k} (k = 1..7)")
+    print("\n[5/8] Theorem 3: Exact Rational-Interval & Q(a*) Certification of |P_sigma(z*)|^2 <= (d*)^{2k} (selected cases, see run_graph.sh for coverage)")
     a_iv = ctx["a_iv"]
     sqrt2_iv = ctx["sqrt2_iv"]
     d2_iv = ctx["d2_iv"]
@@ -1053,8 +1053,8 @@ def verify_section_5(ctx, cert_data):
     assert set(n7_extremizers) == expected_n7_set
     for B in n7_extremizers:
         assert (d2_7_qa - _eval_P_zstar_sq_QA(B)).is_zero()
-    print("  k=7: verified all 10 unique extremizer B-tuples (65,536 of 81,284,860,800 states) equal b_+^i b_-^j p_+^{7-2i-2j}")
-    print("       with EXACT |P_B(z*)|^2 - (d*)^{14} == 0 in Q(a*) (strict IEEE-754 sub-extremal gap 29.535 >> 1e-9).")
+    print("  k=7: verified all 10 unique extremizer B-tuples equal b_+^i b_-^j p_+^{7-2i-2j}")
+    print("       with EXACT |P_B(z*)|^2 - (d*)^{14} == 0 in Q(a*).")
 
 
 # ===========================================================================
@@ -1221,7 +1221,7 @@ def main():
     print(f"  Previous published bracket (2017-2026): [1.2071067812, 1.2860855834]  (width = {old_gap:.8f})")
     print(f"  New proved rigorous bracket:            [{lb_f:.10f}, {ub_f:.10f}]  (width = {new_gap:.8f})")
     print(f"  Gap reduction factor:                   {old_gap / new_gap:.2f}x ({100.0 * (1.0 - new_gap / old_gap):.2f}% gap closed)")
-    print(f"  Exact k-body subpolytope limits (k=2..7): lim (r_n^(k))^(1/n) = alpha* = {ub_f:.15f}")
+    print(f"  Predicted block rate (run run_graph.sh separately for exhaustive coverage through 8): lim (r_n^(k))^(1/n) = alpha* = {ub_f:.15f}")
 
     elapsed = time.perf_counter() - t0
     print(f"\nALL CHECKS PASSED in {elapsed:.3f} s")

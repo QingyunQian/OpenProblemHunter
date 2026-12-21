@@ -1,0 +1,34 @@
+1 graphs up to permutation: 1 representatives: 1
+2 graphs up to permutation: 2 representatives: 2
+3 graphs up to permutation: 4 representatives: 3
+4 graphs up to permutation: 11 representatives: 6
+5 graphs up to permutation: 34 representatives: 11
+n=5 distinct tuples 441
+5 441 6 926647540 (1, 1, 0, 0, 4, 4)
+1 graphs up to permutation: 1 representatives: 1
+2 graphs up to permutation: 2 representatives: 2
+3 graphs up to permutation: 4 representatives: 3
+4 graphs up to permutation: 11 representatives: 6
+5 graphs up to permutation: 34 representatives: 11
+6 graphs up to permutation: 156 representatives: 26
+n=6 distinct tuples 2766
+6 2766 10 944985655 (1, 0, 0, 0, 0, 0, -8)
+1 graphs up to permutation: 1 representatives: 1
+2 graphs up to permutation: 2 representatives: 2
+3 graphs up to permutation: 4 representatives: 3
+4 graphs up to permutation: 11 representatives: 6
+5 graphs up to permutation: 34 representatives: 11
+6 graphs up to permutation: 156 representatives: 26
+7 graphs up to permutation: 1044 representatives: 59
+n=7 distinct tuples 26129
+7 26129 10 944985655 (1, 1, 0, 0, 0, 0, 8, 8)
+1 graphs up to permutation: 1 representatives: 1
+2 graphs up to permutation: 2 representatives: 2
+3 graphs up to permutation: 4 representatives: 3
+4 graphs up to permutation: 11 representatives: 6
+5 graphs up to permutation: 34 representatives: 11
+6 graphs up to permutation: 156 representatives: 26
+7 graphs up to permutation: 1044 representatives: 59
+8 graphs up to permutation: 12346 representatives: 182
+n=8 distinct tuples 386571
+8 386571 15 963660057 (1, 0, 0, 0, -4, 0, 0, 0, 16)

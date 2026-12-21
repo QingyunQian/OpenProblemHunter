@@ -46,3 +46,9 @@
 - Pure-Python verification suite (`python3 -B -IS -W error verify_all.py`) ran in ~5.1 s with zero external dependencies and passed all 8 sections (`ALL CHECKS PASSED`).
 - Proposer's standalone checker (`verify.py --check-json`) returned `"valid": true` on all 4 exported certificates (`dual_thm1_n3.json`, `primal_qh_n32.json`, `primal_qh_n40.json`, `primal_qh_n46.json`).
 - C++17 + OpenMP exhaustive verifier (`cpp/verify_exhaustive_n6_n7.cpp`, compiled strictly without `-ffast-math`) independently regenerated the exact $n=5$ ($441$) and $n=6$ ($2{,}766$) orbit tables with zero remainder error and exact set equality against `data/certificates_data.json`, and completed the strict IEEE-754 + exact-integer $n=7$ scan over all $81{,}284{,}860{,}800$ states.
+
+## Revision following the first review
+
+The general dictionary statement now distinguishes the physical and projected spans, with a projective maximum and an affine supremum. The all-block result also records why the complete two-site dictionary gives the same projected cost.
+
+The rounding estimate for the original floating-point seven-site scan omitted butterfly additions. We withdraw that estimate. The old scan remains part of the historical record only. In the revision we used recursive vertex extension and local complementations for graph coverage. The smaller tables matched the independent original integer tables. The new Walsh transform packs signed coefficients in radix 1024. A separate exact test isolates the cubic root and compares squared moduli. This worked through eight sites. No state multiplicity from the original numerical screen is needed. The revision command log covers the final tests. The earlier native trajectory is unchanged.

@@ -1,10 +1,12 @@
+// Historical experiment, superseded by cpp/graph.cpp and graph_verify.py.
+// The floating-point pass below is not a certificate. The old error estimate was incomplete.
 // Self-contained C++17 + OpenMP exhaustive verifier for PC-90420:
 //   1. Exact integer extraction of all distinct H-projected signed weight-enumerator
 //      B-tuples for n = 5 (all 2,423,520 pure stabilizer states -> 441 orbits) and
 //      n = 6 (all 315,057,600 pure stabilizer states -> 2,766 orbits), with exact
 //      divisibility checks (rem_err == 0) and optional comparison against
 //      data/certificates_data.json.
-//   2. Strict IEEE-754 (compile WITHOUT -ffast-math) exhaustive certification of
+//   2. Historical floating-point screen of
 //      |P_sigma(z*)| <= (d*)^7 across all 81,284,860,800 pure 7-qubit stabilizer
 //      states, recording the spectral gap below (d*)^7 and recovering exact integer
 //      B-tuples for every state within 0.01 of (d*)^7.

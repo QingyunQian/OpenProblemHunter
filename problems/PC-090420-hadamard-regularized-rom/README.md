@@ -12,7 +12,7 @@ We tighten the rigorous asymptotic bracket on $\mathcal{R}_{\mathrm{reg}}(H) = \
 | Universal lower bound on $\mathcal{R}_{\mathrm{reg}}(H)$ | $\frac{1+\sqrt{2}}{2} \approx 1.20710678$ (HC17) | **$\frac{1+2\sqrt{2}}{3} \approx 1.2761423749$** (Theorem 1) |
 | Upper bound on $\mathcal{R}_{\mathrm{reg}}(H)$ | $(r_{24}^H)^{1/24} \approx 1.28608558$ (HG19) | **$\alpha^* \approx 1.2836407269$** (Theorem 2, exact limit of $Q_n^H$) |
 | Rigorous bracket width | $0.078979$ | **$0.007498$** ($10.53\times$ narrower) |
-| Exact $k$-body subpolytope limits ($k = 2..7$) | Empirical fit $1.2829 \pm 0.0017$ ($k=2$) | **$\lim_{n\to\infty} (r_n^{(k)})^{1/n} = \alpha^*$** (Theorems 2 & 3) |
+| Exact $k$-body subpolytope limits ($k = 2..8$) | Empirical fit $1.2829 \pm 0.0017$ ($k=2$) | **$\lim_{n\to\infty} (r_n^{(k)})^{1/n} = \alpha^*$** (Theorems 2 & 3) |
 | Exact $\mathcal{R}(H^{\otimes 5}), \mathcal{R}(H^{\otimes 6})$ | 5-digit floats (`3.68705`, `4.73894`) | **$\frac{1075+1701\sqrt{2}}{944}$**, **$\frac{21804+26107\sqrt{2}}{12392}$** (Theorem 4) |
 
 Here $\alpha^* = \sqrt{\frac{1 + 2a^* + 2(a^*)^2}{1 + \sqrt{2}\,a^* + (a^*)^2}} = 1.283640726946197978102576\dots$, where $a^* \approx 1.90348751082097361057$ is the unique positive root of $9 a^6 - 32 a^4 - 8 = 0$ (Cardano radical $(a^*)^2 = \frac{1}{27}(32 + \sqrt[3]{41516 + 756\sqrt{1137}} + \sqrt[3]{41516 - 756\sqrt{1137}})$), and $u = (\alpha^*)^2$ satisfies $9 u^6 - 30 u^5 + 535 u^4 - 1156 u^3 + 535 u^2 - 30 u + 9 = 0$.
@@ -21,21 +21,23 @@ Here $\alpha^* = \sqrt{\frac{1 + 2a^* + 2(a^*)^2}{1 + \sqrt{2}\,a^* + (a^*)^2}} 
 
 - [`proof.md`](proof.md): Complete self-contained mathematical proofs of Theorems 1–4.
 - [`verify_all.py`](verify_all.py): Deterministic, zero-dependency Python 3 verification suite (exact arithmetic over $\mathbb{Q}$, $\mathbb{Q}(\sqrt{2})$, $\mathbb{Q}(a^*)$, and outward-rounded rational intervals; ~5 s).
-- [`cpp/verify_exhaustive_n6_n7.cpp`](cpp/verify_exhaustive_n6_n7.cpp): Standard C++17 + OpenMP exhaustive verifier regenerating all $n=5$ ($441$) and $n=6$ ($2{,}766$) exact integer orbits and certifying all $81{,}284{,}860{,}800$ pure 7-qubit stabilizer states in strict IEEE-754 arithmetic plus exact integer extremizer recovery.
-- [`data/certificates_data.json`](data/certificates_data.json): Exact integer orbit tables for $n = 5, 6$, concrete Pauli stabilizer generator sets for $\mathcal{R}(H^{\otimes 5})$ and $\mathcal{R}(H^{\otimes 6})$, and exact $\mathbb{Q}(\sqrt{2})$ optimal bases for $r_{32}^H, r_{40}^H, r_{46}^H$.
-- [`verification_output.txt`](verification_output.txt): Captured verification logs from `verify_all.py`, the proposer's standalone `--check-json` checker, and `cpp/verify_exhaustive_n6_n7.cpp`.
-- [`log.md`](log.md): Chronological research and verification log.
+- [Graph enumeration](cpp/graph.cpp) and [integer enclosures](graph_verify.py) certify all block sizes through eight. The previous seven-site floating-point screen is superseded. Its butterfly rounding estimate was incomplete. No floating-point assumption enters the replacement.
+- [Exact data](data/certificates_data.json) for the Bell cost and the five- and six-site linear programs.
+- [Algebraic checks](verification_output.txt), [graph checks](graph_output.txt), [original research log](log.md), [original trajectory](trace/session_trajectory_redacted.jsonl) and [revision checks](trace/revision.jsonl).
 
-## Quick Reproduction
+## Reproduction
+
+Run both commands from this directory with Python 3 and a C++17 compiler supporting signed 128-bit integers (GCC on x86-64). The shell script uses bash and g++.
 
 ```bash
-# 1. Pure-Python exact verification (~5 s, standard library only)
 python3 -B -IS -W error verify_all.py
-
-# 2. Optional: export JSON certificates for the proposer's standalone --check-json checker
-python3 -B -IS -W error verify_all.py --export-proposer-json ./exported_json
-
-# 3. Optional: compile and run C++17 exhaustive verifier (strict IEEE-754, NO -ffast-math)
-g++ -O3 -std=c++17 -fopenmp cpp/verify_exhaustive_n6_n7.cpp -o verify_exhaustive_n6_n7
-./verify_exhaustive_n6_n7 --all --json data/certificates_data.json
+bash run_graph.sh
 ```
+
+The first program covers the original algebraic checks. The second enumerates graph representatives, computes signed coefficients with exact butterflies and encloses the squared ratios using integers. Its last line for each size gives the size, number of distinct coefficient vectors, equality count, upward-rounded bound on the largest remaining squared ratio in billionths and a maximizing vector for the computed upper bounds.
+
+The general theorem now concerns projected dictionary costs. It recovers physical costs for the full symmetric block families and takes the supremum over the affine chart, equivalently a maximum on the projective line. See [§4 of the proof](proof.md).
+
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+
+Huai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver
