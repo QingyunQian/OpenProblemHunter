@@ -1,0 +1,11 @@
+$ python3 -IB verify.py
+Identity coefficients: [6, -34, -16, -24, -7, -7, 0, 0, 0, 0, 0, 0]
+1 site reduced rank at least 2
+2 site reduced rank at least 3
+3 site reduced rank at least 6
+4 site reduced rank at least 9
+5 site reduced rank at least 18
+
+$ python3 -IB structure.py
+Gram multiplicities Counter({2: 495, 4: 33})
+Four-site parity checks passed. Dimension-seven weight-four cap = 42.
