@@ -2,7 +2,19 @@
 
 Qingyun Qian and Huai-Ming Yu
 
-We use the compact-smearing generated algebras of the question. We use free fields with their usual unconstrained Cauchy data (complex Klein–Gordon and CAR, including the self-dual description). For polynomial fields CP means complete positivity on the unital star algebra, in particular positivity on finite matrices of squares. For CAR the maps below are also norm-continuous UCP maps. We assume the stated Haag property, including for regions with several components.
+We use the compact-smearing generated algebras of the question. We use free fields with their usual unconstrained Cauchy data (complex Klein–Gordon and CAR, including the self-dual description). For the scalar part use only the inherited cones defined below. For CAR the maps below are also norm-continuous UCP maps. We assume the stated Haag property, including for regions with several components.
+
+## Which matrix order?
+
+**Unconditional scope.** The answer claimed here concerns the parity-even CAR net under the hypotheses of the question. The finite CAR subalgebras carry the usual matrix order, also on their even parts. A finite set of generators lies in a finite-mode algebra stable under parity. A positive invariant matrix in that algebra has its positive square root there and the square root is again invariant by uniqueness. Thus the inherited matrix order there agrees with the intrinsic sums-of-squares order. Embedding into the two-copy CAR algebra and slicing by the even auxiliary state preserves this order at every matrix size. These are contractive maps in the CAR norm and extend by continuity.
+
+**Conditional scalar statement.** Write $\mathcal F$ for the full polynomial CCR field algebra and $\mathcal A=\mathcal F^{U(1)}$. For each $k$, take
+$$
+ C_k=M_k(\mathcal A)\cap\{\textstyle\sum_l X_l^*X_l:X_l\in M_{s_l,k}(\mathcal F)\}.
+$$
+Use the same prescription on every local algebra. This is the order for an observable realized inside the field algebra, allowing charged factors in a square whose result is neutral. It is positive in restrictions of field states. It is an additional choice. With this order the substitution into two copies is a star homomorphism. For any rectangular factor after substitution, write $X=\sum_i A_i\otimes b_i$. The slice of $X^*X$ is $\sum_{ij}\sigma(b_i^*b_j) A_i^* A_j$, a sum of matrix squares in the first field algebra by factoring the finite positive Gram matrix. Diagonal gauge covariance and the invariant state make the sliced sum neutral. This proves complete positivity on $C_k$ for every $k$. The argument does not factor the result into neutral squares.
+
+**Why this qualification matters.** The [reviewer's example](https://github.com/OpenRSI-Foundation/physics-commons/issues/4205#issuecomment-7923372412) uses $N=Q_1(f)^2+Q_2(f)^2$, $R=Q_1(cf)^2+Q_2(cf)^2$, with $c=\cos\theta$ and $s=\sin\theta$. Put $a=\sigma(Q'_1(sf)^2)>0$ and $b=\sigma((Q'_1(sf)^2+Q'_2(sf)^2)^2)$. Invariance kills odd moments and makes the covariance scalar. Expanding gives the Schwarz defect $4aR+(b-4a^2)1$. Under the algebraic CCR substitution $Q\mapsto iQ,\ P\mapsto-iP$ the invariant polynomials, of even total degree, carry a star automorphism since the factors of $i$ give real coefficients in every even word. It sends $R$ to $-R$. Composing with field states of arbitrarily large $R$ expectation gives intrinsic states with negative expectation of the defect. Thus the scalar probe cannot be intrinsically UCP. Below, statements involving the scalar are only for the displayed inherited order.
 
 ## A localized probe
 

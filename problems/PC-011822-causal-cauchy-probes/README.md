@@ -1,11 +1,12 @@
 # PC-11822 · Weak causality implies past-support non-increase via local Cauchy-data swaps
 
+
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver\
 Huai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver
 
-Weak causality implies PSNI on the stated invariant polynomial nets for the complex Klein–Gordon and free CAR fields. Smooth two-copy rotations of Cauchy data give strongly causal probes whose fixed observables commute with every field on a smaller patch.
+We prove weak causality implies PSNI for the parity-even free CAR net under the stated Haag hypothesis. The charged scalar extension is conditional on the field-inherited matrix order. The intrinsic invariant-algebra case remains open.
 
-The argument also works on the even CAR norm completion. For the scalar polynomial algebra complete positivity is in the algebraic sense. No assertion about arbitrary nonnormal maps on a larger von Neumann completion is needed.
+For the even CAR algebra the probes are UCP, also on the norm completion. For the scalar field we specify the matrix cones explicitly and withdraw the claim of intrinsic complete positivity.
 
 [Proof](proof.md) · [Research log](log.md) · [Selected tool records](trace/events.jsonl)
 

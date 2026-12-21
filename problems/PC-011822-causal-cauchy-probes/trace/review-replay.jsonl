@@ -1,0 +1,1 @@
+{"command": "python3 -B verify.py", "started": "2026-12-21T21:11:21.493878+00:00", "ended": "2026-12-21T21:11:21.702920+00:00", "exit": 0, "output": "probe implications 31432\ntwo-sided shadow, 9 slices\n", "err": ""}
