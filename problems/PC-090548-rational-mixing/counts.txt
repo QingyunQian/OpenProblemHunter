@@ -1,0 +1,18 @@
+graphs 25000 failed 0
+graphs 50000 failed 0
+graphs 75000 failed 0
+graphs 100000 failed 0
+graphs 125000 failed 0
+graphs 150000 failed 0
+graphs 175000 failed 0
+graphs 200000 failed 0
+graphs 225000 failed 0
+graphs 250000 failed 0
+3 1 1 0 0 0
+4 3 3 0 0 0
+5 10 11 0 0 0
+6 58 46 2 6 0
+7 314 395 24 120 0
+8 3798 4068 258 2993 0
+9 51609 83979 3210 122282 0
+All connected classes processed: 273191
