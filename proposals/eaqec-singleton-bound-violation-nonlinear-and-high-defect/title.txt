@@ -1,1 +1,1 @@
-[New problem] Minimum entanglement cost for exact erasure correction and two finite-field Singleton attainment tests
+[New problem] Minimum entanglement cost for exact erasure correction and a high-defect Singleton attainment question

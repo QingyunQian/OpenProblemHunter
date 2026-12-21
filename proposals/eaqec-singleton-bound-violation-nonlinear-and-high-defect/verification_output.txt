@@ -2,4 +2,5 @@
 [Check 2] Binary degenerate [[9,1,6;1]]_2 exhaustive symplectic verification (384 vectors in C^perp_s \ Hull): d=6, dim(Hull)=7, sigma=3, BDH violation Delta=1 > 0 (within BWK bound (q-1)*sigma=3 & GHW c>=k) (PASS)
 [Check 3] Composite-alphabet non-F_121-linear additive counterexample ((10, 121^3, 7; 4))_121: explicit [10,4,7]_11 Euclidean-LCD GRS (v[:3]=[2, 2, 2], rank(G G^T)=4, exact d=7 over 1464 lines) tensored with [[10,2,7;2]]_11 -> k=3 > sigma=1 yet Delta=+1 > 0 (PASS)
 [Check 4] Grassl-Huber-Winter (2022) entropic Singleton region vs BDH bound: all 5 BDH-violating codes lie inside the GHW convex region, with ((10,121^3,7;4))_121 exactly saturating the GHW MDS-EAQ boundary line (k=3 == rhs=3.0) (PASS)
+[Check 5] Fixed-defect parameter identities and converse direction, 1440 cases (PASS)
 ALL CHECKS PASSED

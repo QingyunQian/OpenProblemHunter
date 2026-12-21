@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Calibration and negative-control suite for the exact maximum violation of
-the Brun-Devetak-Hsieh (BDH) entanglement-assisted quantum Singleton bound
-beyond F_q-linear stabilizer codes and in multi-qudit high-defect regimes.
+"""Parameter and distance checks on known EA-code examples.
+The examples are benchmarks outside the new high-defect target. The first
+checks do not assert optimality for arbitrary channel encoders.
 
 Verifies:
 1. Exact algebraic construction and exhaustive symplectic minimum-distance check of
@@ -20,8 +20,8 @@ Verifies:
    Euclidean-LCD [[10, 4, 7; 6]]_{11} code over F_{11} (verified det(G G^T) != 0 mod 11
    and exact distance d = 7 over all 1464 projective codewords). Certifies k = 3 > sigma = 1
    with Delta = +1 > 0, proving F_q-linearity is strictly necessary for Theorem 1 (k > sigma => Delta <= 0).
-4. Consistency check of Grassl-Huber-Winter entropic Singleton bounds vs. BDH bound
-   across d - 1 <= n/2 (where BDH holds universally) and d - 1 > n/2 (where BDH fails).
+4. Check the three high-erasure Grassl-Huber-Winter bounds on five examples.
+5. Test the parameter conversion for the strict high-defect range.
 """
 import itertools
 
@@ -325,11 +325,32 @@ def check_ghw_entropic_vs_bdh() -> None:
     )
 
 
+def check_high_defect_parameters() -> None:
+    # B here is a formal bound parameter. There is no claim about its value
+    # for a given field or the existence of codes with these parameters.
+    cases = 0
+    for k in range(2, 7):
+        for sigma in range(k + 1, k + 5):
+            for B in range(2 * sigma, 2 * sigma + 6):
+                for n in range(k + B, k + B + 12):
+                    d = n - k + 1 - sigma
+                    c = n - k - B
+                    assert d >= 1 and c >= 0
+                    assert 2 * (d - 1) - n + k - c == B - 2 * sigma
+                    for trial in (c - 1, c, c + 1):
+                        if trial >= 0:
+                            score = 2 * (d - 1) - n + k - trial
+                            assert (score <= B - 2 * sigma) == (trial >= c)
+                    cases += 1
+    print(f"[Check 5] Fixed-defect parameter identities and converse direction, {cases} cases (PASS)")
+
+
 def main() -> None:
     check_bwk_codes()
     check_binary_degenerate_9161()
     check_composite_field_counterexample()
     check_ghw_entropic_vs_bdh()
+    check_high_defect_parameters()
     print("ALL CHECKS PASSED")
 
 
