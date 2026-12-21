@@ -1,0 +1,5 @@
+direct Walsh tests 91
+odd-column counts through 13 verified
+144 37932 strict competitors, percent reduction 26.7923
+288 328287 strict competitors, percent reduction 27.6882
+512 1907473 strict competitors, percent reduction 27.2688
