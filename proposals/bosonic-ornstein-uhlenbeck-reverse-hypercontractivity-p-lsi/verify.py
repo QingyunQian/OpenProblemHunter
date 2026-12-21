@@ -1,26 +1,10 @@
 #!/usr/bin/env python3
-"""Calibration and negative-control suite for the p-logarithmic Sobolev constant
-(0 < p < 1) and reverse-hypercontractivity threshold of the bosonic quantum
-Ornstein-Uhlenbeck (thermal attenuator) semigroup.
+"""Numerical checks of the thermal attenuator conventions.
 
-Verifies:
-1. Exact Beigi-Rahimi-Keshari (Ann. Henri Poincare 2025) forward p-LSI formula
-   f_p(beta) = (p * phat / (4*beta)) * exp(beta/2) * (1 - exp(-beta/p)) * (1 - exp(-beta/phat))
-   for p >= 1: exact limits alpha_1(beta) = (1/2)*sinh(beta/2), alpha_2(beta) = 4*sinh^2(beta/4)/beta,
-   exact duality f_p = f_{phat}, and global minimum over p >= 1 at p = 2.
-2. Direct Fock-space matrix verification (N = 36, beta = 1.0) of:
-   (a) invariance L(sigma_beta) = 0, GNS/KMS symmetry, and exact spectral gap sinh(beta/2);
-   (b) exact displaced-thermal identity E_p(D(z) sigma_beta D(z)^dag) / D(rho_z || sigma_beta) = f_p(beta)
-       for p in {2.0, 1.5, 0.75, 0.5};
-   (c) exact thermal-state ratio R_p(beta, gamma) matching Fock-space matrix evaluation to < 1e-10.
-3. Exact analytical & numerical proof that the naive analytic continuation f_p(beta) FAILS
-   on 0 < p < 1: lim_{gamma->beta} R_p(beta, gamma) = sinh(beta/2) independent of p, whereas
-   f_p(beta) crosses above sinh(beta/2) at p_c(1) ~ 0.289 and diverges exponentially as p -> 0+;
-   moreover an interior thermal state gamma*(p, beta) strictly beats both f_p(beta) and sinh(beta/2)
-   (at beta=1, p=0.25: R_{0.25}(1, 0.786) = 0.502527 < sinh(1/2) = 0.521095 < f_{0.25}(1) = 0.643550).
-4. Negative control contrasting GNS-symmetric isotropic QOU (r_1 = r_2) against anisotropic
-   KMS-symmetric Gaussian QMS (r_1 != r_2, Liu-Wan-Wu 2026) and verifying the explicit
-   reverse-hypercontractivity curve for 1/2 < p < q < 1.
+The reverse thermal regression sums the individual spectral jump entries
+and compares them with the infinite geometric formulas. The noncommuting
+test compares matrix traces, spectral sums and the paired scalar kernel.
+The remaining finite cutoffs and numerical searches are diagnostics only.
 """
 import math
 import numpy as np
@@ -66,7 +50,7 @@ def check_forward_formula() -> None:
     print(
         f"[Check 1] Forward p-LSI benchmark (Beigi-Rahimi-Keshari 2025) at beta=1.0: "
         f"alpha_1={0.5*math.sinh(0.5):.6f}, alpha_2={4*math.sinh(0.25)**2:.6f}, "
-        f"duality f_p=f_phat & global min at p=2 verified across beta in {{0.5,1,2,4}} (PASS)"
+        f"duality and p=2 comparison on a finite grid across beta in {{0.5,1,2,4}} (PASS)"
     )
 
 
@@ -88,7 +72,7 @@ def check_fock_space_verification() -> None:
     inv_res = float(np.linalg.norm(L_schrod(np.diag(sig))[: N - 2, : N - 2]))
     assert inv_res < 1e-13
 
-    # Verify exact spectral gap 2*sinh(beta/2) on Fock-diagonal subspace F_0
+    # Check the predicted spectral gap 2*sinh(beta/2) on Fock-diagonal subspace F_0
     # (while global spectral gap on off-diagonal quadrature subspace F_{+/-1} is sinh(beta/2))
     L_diag = np.zeros((N, N), dtype=float)
     em = math.exp(-0.5 * beta)
@@ -106,7 +90,7 @@ def check_fock_space_verification() -> None:
     eigs_diag = np.sort(np.linalg.eigvalsh(0.5 * (S_mat + S_mat.T)))
     gap_diag_err = abs(eigs_diag[1] - 2.0 * math.sinh(0.5 * beta))
     assert abs(eigs_diag[0]) < 1e-13 and gap_diag_err < 1e-8
-    # Also verify global gap sinh(beta/2) directly on L^*(a) = sinh(beta/2) * a (interior block)
+    # Check the quadrature eigenvalue sinh(beta/2) directly on L^*(a) = sinh(beta/2) * a (interior block)
     L_star_a = em * (0.5 * (a @ ad @ a + a @ a @ ad) - a @ a @ ad) + ep * (0.5 * (ad @ a @ a + a @ ad @ a) - ad @ a @ a)
     gap_global_err = float(np.linalg.norm((L_star_a - math.sinh(0.5 * beta) * a)[: N - 3, : N - 3]))
     assert gap_global_err < 1e-11, f"gap_global_err={gap_global_err}"
@@ -157,7 +141,7 @@ def check_fock_space_verification() -> None:
     print(
         f"[Check 2] Fock-space matrix calibration (N={N}, beta={beta}): "
         f"||L(sigma)||={inv_res:.2e}, F_0 gap={eigs_diag[1]:.8f} (2*sinh(0.5)={2*math.sinh(0.5):.8f}), "
-        f"global L*(a)=sinh(0.5)*a err={gap_global_err:.2e}, "
+        f"interior L*(a)=sinh(0.5)*a err={gap_global_err:.2e}, "
         f"displaced-thermal max err vs f_p={max_disp_err:.2e}, "
         f"thermal-state max err vs closed form={max_th_err:.2e} (PASS)"
     )
@@ -172,11 +156,11 @@ def check_reverse_range_breakdown() -> None:
         assert abs(thermal_ratio(beta, p, 1e-6) - f_p(beta, p)) < 1e-4
         assert abs(thermal_ratio(beta, p, beta - 1e-5) - gap_lim) < 1e-4
 
-    # Exact crossing p_c(beta) where f_p(beta) = sinh(beta/2)
+    # Numerical crossing p_c(beta) where f_p(beta) = sinh(beta/2)
     p_cross = brentq(lambda p: f_p(beta, p) - gap_lim, 0.1, 0.9)
     assert 0.28 < p_cross < 0.30
 
-    # At p = 0.25 < p_cross, find exact minimizing thermal inverse temperature gamma^* in (0, beta)
+    # Search for a trial temperature, without asserting global optimality.
     res = minimize_scalar(lambda g: thermal_ratio(beta, 0.25, g), bounds=(1e-4, 2.0), method="bounded")
     g_star = float(res.x)
     r_star = float(res.fun)
@@ -195,9 +179,9 @@ def check_reverse_range_breakdown() -> None:
     print(
         f"[Check 3] Failure of analytic continuation f_p(beta) on 0 < p < 1 (beta={beta}): "
         f"crossing f_p=sinh(0.5) at p_c={p_cross:.6f}; "
-        f"at p=0.25: min_gamma R_p={r_star:.6f} (gamma*={g_star:.4f}) < sinh(0.5)={gap_lim:.6f} < f_p={f_025:.6f}; "
-        f"at p=0.35: min_gamma R_p={float(res_35.fun):.6f} vs f_p={f_035:.6f}; "
-        f"at p=0.10: min_gamma R_p={float(res_10.fun):.6f} << f_p={f_010:.4f} (PASS)"
+        f"at p=0.25: trial R_p={r_star:.6f} (gamma={g_star:.4f}) < sinh(0.5)={gap_lim:.6f} < f_p={f_025:.6f}; "
+        f"at p=0.35: trial R_p={float(res_35.fun):.6f} vs f_p={f_035:.6f}; "
+        f"at p=0.10: trial R_p={float(res_10.fun):.6f} << f_p={f_010:.4f} (PASS)"
     )
 
 
@@ -235,11 +219,84 @@ def check_anisotropic_negative_control() -> None:
     )
 
 
+def check_jump_order() -> None:
+    from decimal import Decimal as D, localcontext
+    with localcontext() as ctx:
+        ctx.prec = 70
+        beta, p = D(1), D('0.25')
+        h = p / (p - 1)
+        t = int(1 / p)
+        em, ep = (-beta / 2).exp(), (beta / 2).exp()
+        for gamma in [beta, D('0.8')]:
+            r = (-gamma).exp()
+            ng = r / (1 - r)
+            # Sum transitions i <-> i+1 of the infinite Gibbs distribution.
+            # The omitted positive tail relative to either closed sum is
+            # r**M * (1 + M*(1-r)), from differentiating the geometric tail.
+            M = 220
+            assert r**M * (1 + M * (1 - r)) < D('1e-72')
+            ja = jd = D(0)
+            for i in range(M):
+                ri = (1 - r) * r**i
+                rj = ri * r
+                ja += (i + 1) * ri**(1 - t) * rj**t
+                jd += (i + 1) * rj**(1 - t) * ri**t
+            assert abs(ja - (ng + 1) * (-gamma/p).exp()) < D('1e-64')
+            assert abs(jd - ng * (gamma/p).exp()) < D('1e-64')
+
+            def energy(a_jump, ad_jump):
+                return p*h/4 * (em*(ng+1-(beta/p).exp()*a_jump)
+                                + ep*(ng-(-beta/p).exp()*ad_jump))
+
+            u = beta - gamma
+            closed = p*h*em*(1-(u/p).exp())*(1-(u/h).exp())/(4*(1-r))
+            e = energy(ja, jd)
+            assert abs(e - closed) < D('1e-64')
+            assert abs(float(e) - thermal_dirichlet_p(float(beta),float(p),float(gamma))) < 1e-14
+            if gamma == beta:
+                assert closed == 0 and abs(e) < D('1e-64')
+                assert abs(energy(jd, ja)) > 1  # transposed convention fails
+                print('[Check 5a] E_p(sigma_beta)=0, direct sum residual < 1e-64, transposed jumps rejected (PASS)')
+            else:
+                entropy = ((1-r)/(1-(-beta).exp())).ln() + u*ng
+                ratio = e/entropy
+                assert abs(ratio - D('0.5024945979215522209190887')) < D('1e-25')
+                print(f'[Check 5b] beta=1 p=1/4 gamma=0.8 E={e:.15f} D={entropy:.15f} ratio={ratio:.15f} (PASS)')
+
+    # A finite non-diagonal input. Use a @ ad and ad @ a directly so that
+    # the truncated top state never relies on the infinite CCR.
+    U = np.fft.fft(np.eye(4), axis=0)/2
+    r = np.array([.42, .29, .18, .11])
+    a = np.diag(np.sqrt(np.arange(1., 4.)), 1)
+    ad = a.conj().T
+    rho = U @ np.diag(r) @ U.conj().T
+    X = math.exp(-.5)*r[:,None]
+    Y = math.exp(.5)*r[None,:]
+    weights = abs(U.conj().T @ a @ U)**2
+    def kernel(t):
+        return (X**(1-t)*Y**t + Y**(1-t)*X**t-X-Y)/(4*t*(t-1))
+    for t in [1.25, 2., 4.]:
+        V = U @ np.diag(r**(1-t)) @ U.conj().T
+        W = U @ np.diag(r**t) @ U.conj().T
+        def jump(b):
+            direct = np.trace(V @ b @ W @ b.conj().T)
+            spectral = np.sum(r[:,None]**(1-t)*r[None,:]**t * abs(U.conj().T @ b @ U)**2)
+            assert abs(direct-spectral) < 1e-11
+            return direct
+        tr = (math.exp(-.5)*(np.trace(rho @ a @ ad)-math.exp(t)*jump(a))
+              +math.exp(.5)*(np.trace(rho @ ad @ a)-math.exp(-t)*jump(ad)))/(4*t*(1-t))
+        assert abs(tr - np.sum(weights*kernel(t))) < 1e-10
+        for s in [1.1, 1.5, 2., 4.]:
+            assert np.all(kernel(t) + 1e-12 >= kernel(1/s))
+    print('[Check 5c] Noncommuting trace and spectral sum agree with paired coefficients, 12 forward comparisons (PASS)')
+
+
 def main() -> None:
     check_forward_formula()
     check_fock_space_verification()
     check_reverse_range_breakdown()
     check_anisotropic_negative_control()
+    check_jump_order()
     print("ALL CHECKS PASSED")
 
 

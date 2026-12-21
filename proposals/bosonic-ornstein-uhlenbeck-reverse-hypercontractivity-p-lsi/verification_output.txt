@@ -1,5 +1,8 @@
-[Check 1] Forward p-LSI benchmark (Beigi-Rahimi-Keshari 2025) at beta=1.0: alpha_1=0.260548, alpha_2=0.255252, duality f_p=f_phat & global min at p=2 verified across beta in {0.5,1,2,4} (PASS)
-[Check 2] Fock-space matrix calibration (N=36, beta=1.0): ||L(sigma)||=8.67e-17, F_0 gap=1.04219061 (2*sinh(0.5)=1.04219061), global L*(a)=sinh(0.5)*a err=1.15e-13, displaced-thermal max err vs f_p=7.74e-12, thermal-state max err vs closed form=9.36e-12 (PASS)
-[Check 3] Failure of analytic continuation f_p(beta) on 0 < p < 1 (beta=1.0): crossing f_p=sinh(0.5) at p_c=0.282059; at p=0.25: min_gamma R_p=0.502486 (gamma*=0.7955) < sinh(0.5)=0.521095 < f_p=0.643550; at p=0.35: min_gamma R_p=0.396086 vs f_p=0.395777; at p=0.10: min_gamma R_p=0.518813 << f_p=37.1041 (PASS)
+[Check 1] Forward p-LSI benchmark (Beigi-Rahimi-Keshari 2025) at beta=1.0: alpha_1=0.260548, alpha_2=0.255252, duality and p=2 comparison on a finite grid across beta in {0.5,1,2,4} (PASS)
+[Check 2] Fock-space matrix calibration (N=36, beta=1.0): ||L(sigma)||=8.67e-17, F_0 gap=1.04219061 (2*sinh(0.5)=1.04219061), interior L*(a)=sinh(0.5)*a err=1.15e-13, displaced-thermal max err vs f_p=7.74e-12, thermal-state max err vs closed form=9.36e-12 (PASS)
+[Check 3] Failure of analytic continuation f_p(beta) on 0 < p < 1 (beta=1.0): crossing f_p=sinh(0.5) at p_c=0.282059; at p=0.25: trial R_p=0.502486 (gamma=0.7955) < sinh(0.5)=0.521095 < f_p=0.643550; at p=0.35: trial R_p=0.396086 vs f_p=0.395777; at p=0.10: trial R_p=0.518813 << f_p=37.1041 (PASS)
 [Check 4] GNS-symmetric vs anisotropic Gaussian QMS control (beta=1.0, nu=2.1640): isotropic CMLSI=1.042191 == 4*alpha_1; anisotropic (r1=1.0, r2=0.2) CMLSI=0.297899 < 2*min(r1,r2)=0.4; Liu-Wan-Wu reverse curve stalls at p -> 1/2^+ (p(20)=0.500053) (PASS)
+[Check 5a] E_p(sigma_beta)=0, direct sum residual < 1e-64, transposed jumps rejected (PASS)
+[Check 5b] beta=1 p=1/4 gamma=0.8 E=0.012688345560298 D=0.025250710381325 ratio=0.502494597921552 (PASS)
+[Check 5c] Noncommuting trace and spectral sum agree with paired coefficients, 12 forward comparisons (PASS)
 ALL CHECKS PASSED
