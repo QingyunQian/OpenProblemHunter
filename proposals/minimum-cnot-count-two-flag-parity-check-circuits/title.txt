@@ -1,1 +1,1 @@
-[New problem] How few live ancillas can attain the optimal unrestricted CNOT count for two-flag parity measurement?
+[New problem] How few live ancillas suffice for two-flag parity measurement at a fixed CNOT budget?

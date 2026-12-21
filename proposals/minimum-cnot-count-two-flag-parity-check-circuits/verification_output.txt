@@ -6,8 +6,9 @@
 [OK] Chamberland-Beverland 2-flag w=16: 30 CX (2w-2), 5 ancillas, 7 flags, unflagged_1=180, unflagged_2=17199
 [OK] Interval-family witness w=12: 20 CX, 4 ancillas, 4 flags
 [OK] Interval-family witness w=16: 26 CX, 4 ancillas, 5 flags
+[OK] Prescribed B(12)=18, peak live=4, unused label and off-budget controls passed
 [OK] w=12 data-coupled record: 18 CX, 4 ancillas, 3 flags, unflagged_1=128, unflagged_2=9048
+[OK] Prescribed B(16)=24, peak live=4, unused label and off-budget controls passed
 [OK] w=16 data-coupled record: 24 CX, 4 ancillas, 4 flags, unflagged_1=162, unflagged_2=14320
 [OK] Negative controls passed (unflagged w=4 rejected at t=1; gap>=3 single-collector circuits rejected at t=2)
-Elapsed: 0.0650s
 ALL CHECKS PASSED

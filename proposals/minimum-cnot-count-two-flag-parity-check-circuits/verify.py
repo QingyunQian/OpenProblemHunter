@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 r"""Exact stabilizer Choi-state and Pauli-frame calibration verifier for:
-What is the minimum CNOT count of a two-flag fault-tolerant parity-check circuit for weight-w stabilizers?
+How few live ancillas suffice for two-flag parity measurement at a fixed CNOT budget?
 
 Verifies using pure exact integer bitmask arithmetic (Python 3 stdlib only):
 1. Noiseless projective measurement correctness via exact affine GF(2) stabilizer simulation
@@ -12,12 +12,12 @@ Verifies using pure exact integer bitmask arithmetic (Python 3 stdlib only):
    every single fault (s=1) and every pair of faults at distinct operations (s=2 for t=2)
    that flips zero flags must leave residual data Pauli error E with
    min(wt(E), wt(E * Z^{\otimes w})) <= s.
-3. Published and live record constructions:
+3. Reference circuits and comparison constructions:
    - Chamberland-Beverland (Quantum 2, 53, 2018, Sec. 3.3) general 2-flag interval family
      (2w - 2 CNOTs) at w = 4 (6 CX), w = 6 (10 CX), w = 8 (14 CX), w = 12 (22 CX), w = 16 (30 CX);
    - Feasible single-collector interval flag circuits at w = 12 (20 CX, 4 flags) and w = 16 (26 CX, 5 flags);
    - Data-coupled flag circuits below the displayed interval counts: w = 12 (18 CX, 3 flags) and w = 16 (24 CX, 4 flags);
-   - Exact t = 1 comparison at w = 6 (8 CX = w + 2).
+   - A t = 1 comparison at w = 6 (8 CX = w + 2).
 4. Exact verification of the single-collector gap-3 hook obstruction (any 3 consecutive data
    CNOTs on a single collector without an intervening flag CNOT fail t = 2 via ZZ + IZ).
 5. Negative controls and CLI candidate checker (`python3 verify.py --check-json candidate.json`).
@@ -27,7 +27,6 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-import time
 
 
 def verify_flag_circuit(w: int, t: int, ancillas: int, ops: list, syndrome_idx: int) -> dict:
@@ -37,6 +36,7 @@ def verify_flag_circuit(w: int, t: int, ancillas: int, ops: list, syndrome_idx: 
 
     # --- Step 1: Structural checks ---
     live = [True] * w + [False] * ancillas
+    live_count = peak = 0
     meas_count = 0
     cx_count = 0
     for idx, op in enumerate(ops):
@@ -46,6 +46,8 @@ def verify_flag_circuit(w: int, t: int, ancillas: int, ops: list, syndrome_idx: 
             if not (w <= q < n_qubits) or live[q]:
                 raise ValueError(f"Op {idx} {op}: invalid reset on wire {q}")
             live[q] = True
+            live_count += 1
+            peak = max(peak, live_count)
         elif kind == "CX":
             c, tgt = op[1], op[2]
             if not (0 <= c < n_qubits and 0 <= tgt < n_qubits and c != tgt):
@@ -58,6 +60,7 @@ def verify_flag_circuit(w: int, t: int, ancillas: int, ops: list, syndrome_idx: 
             if not (w <= q < n_qubits) or not live[q]:
                 raise ValueError(f"Op {idx} {op}: invalid measurement on wire {q}")
             live[q] = False
+            live_count -= 1
             meas_count += 1
         else:
             raise ValueError(f"Op {idx}: unsupported gate {kind}")
@@ -376,6 +379,7 @@ def verify_flag_circuit(w: int, t: int, ancillas: int, ops: list, syndrome_idx: 
         "t": t,
         "cx": cx_count,
         "ancillas": ancillas,
+        "peak_live": peak,
         "measurements": meas_count,
         "flags": meas_count - 1,
         "locations": len(ops),
@@ -476,19 +480,35 @@ LYRATNG_W16_24CX = {
 }
 
 
+def budget(w):
+    """The prescribed exact gate count. No minimality assumption."""
+    if not isinstance(w, int) or w < 6:
+        raise ValueError("The fixed-budget question requires integer w >= 6")
+    return w + 2 * ((w + 5) // 6) + 2
+
+
+def check_budget(w, t, result):
+    if t != 2 or result["cx"] != budget(w):
+        raise ValueError("Need two-fault protection and exactly B(w) CNOTs")
+    return result["peak_live"]
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check-json", type=str, default=None, help="Verify candidate JSON")
     parser.add_argument("--w", type=int, default=12, help="Weight w for --check-json")
     parser.add_argument("--t", type=int, default=2, help="Fault order t for --check-json")
+    parser.add_argument("--fixed-budget", action="store_true", help="Require t=2 and exactly B(w) CNOTs for the supplied witness")
     args = parser.parse_args()
     if args.check_json:
         d = json.load(open(args.check_json, encoding="utf-8"))
         res = verify_flag_circuit(args.w, args.t, d["ancillas"], d["ops"], d["syndrome"])
-        print("CANDIDATE ACCEPTED:", res)
+        if args.fixed_budget:
+            print("Peak live ancillas at the stipulated budget:", check_budget(args.w, args.t, res))
+        print("WITNESS CHECKED:", res)
         return
 
-    t0 = time.perf_counter()
+
 
     # 1. Verify t = 1 witness at w = 6 (8 CX = w + 2)
     a, ops, syn = build_interval_circuit(6, [(0, 5)])
@@ -528,6 +548,17 @@ def main() -> None:
     ]:
         res = verify_flag_circuit(rec["w"], 2, rec["ancillas"], rec["ops"], rec["syndrome"])
         assert res["cx"] == exp_cx and res["flags"] == exp_f and res["ancillas"] == 4
+        assert check_budget(rec["w"], 2, res) == 4
+        # A deliberately unused fifth label must not inflate peak space.
+        padded = verify_flag_circuit(rec["w"], 2, 5, rec["ops"], rec["syndrome"])
+        assert check_budget(rec["w"], 2, padded) == 4
+        for delta in [-1, 1]:
+            try:
+                check_budget(rec["w"], 2, dict(res, cx=exp_cx+delta))
+            except ValueError:
+                continue
+            raise AssertionError("Off-budget count accepted")
+        print(f"[OK] Prescribed B({rec['w']})={exp_cx}, peak live={res['peak_live']}, unused label and off-budget controls passed")
         print(
             f"[OK] {name}: {res['cx']} CX, {res['ancillas']} ancillas, {res['flags']} flags, "
             f"unflagged_1={res['unflagged_1']}, unflagged_2={res['unflagged_2']}"
@@ -564,8 +595,7 @@ def main() -> None:
 
     print("[OK] Negative controls passed (unflagged w=4 rejected at t=1; gap>=3 single-collector circuits rejected at t=2)")
 
-    dt = time.perf_counter() - t0
-    print(f"Elapsed: {dt:.4f}s")
+
     print("ALL CHECKS PASSED")
 
 
