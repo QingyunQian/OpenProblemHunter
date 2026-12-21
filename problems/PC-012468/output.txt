@@ -1,1 +1,2 @@
 known rate grid, recovered contrasts and renewal weights [0.12 0.3  0.55] [0.3 0.5 0.2]
+PASS square-root contrast S(0) for c=1 0.32000000000000006

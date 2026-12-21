@@ -15,10 +15,14 @@ Necessity follows by comparing a pair. Sufficiency follows by choosing at each i
 For a resolved positive-energy wave band use mean power densities. Let $C$ be net nonlinear inflow from the cascade, $G$ gross particle drive into the band, $D$ gross particle damping and $S$ the sum of wave storage rate and outward spatial transport, with other sinks explicitly removed. Require $C,G,D\ge0$. Then
 $$J_{\rm net}=D-G,\qquad C=S+J_{\rm net}.$$
 A work measurement cannot distinguish $(D,G)$ from $(D+x,G+x)$. For independently bounded $J_{\rm net}\in[j_-,j_+]$, $S\in[s_-,s_+]$ and $G\in[g_-,g_+]$ with $j_-\ge0$, sharp bounds on $C-G$ are
-$$[\max(0,j_-+s_-)-g_+,\ j_++s_+-g_-]$$
-provided the boxes are feasible. Choose endpoint sums or a zero crossing for $C$, then set $D=J_{\rm net}+G$. Thus an interval crossing zero leaves the attribution ambiguous. For the measured contrast, **if** other species, field components and filter-to-mode corrections are negligible and $S=0$, a drive bound below 7.8694 would certify cascade dominance at central values.
+$$[\max(0,j_-+s_-)-g_+,\ j_++s_+-\max(0,g_-)]$$
+provided the ordered boxes are feasible, i.e. $j_++s_+\ge0$ and $g_+\ge\max(0,g_-)$. Intersect the gross-drive interval with the nonnegative axis before taking endpoints. Choose endpoint sums or a zero crossing for $C$, then set $D=J_{\rm net}+G$. Thus an interval crossing zero leaves the attribution ambiguous. For the measured contrast, **if** other species, field components and filter-to-mode corrections are negligible and $S=0$, a drive bound below 7.8694 would put local net nonlinear convergence above gross drive in this partition at central values.
 
 A measurement design needs simultaneous ion and electron distributions and fields, wave-vector and polarization separation, and a multispacecraft energy-flux divergence estimate. In a weak-growth positive-wave-energy model independently estimate $G$ by summing $2W_k(\gamma_{ks})_+$ over resolved driving species or beams using linear response about measured distributions. Compute $D$ from the negative parts with the same partition. Bound nonlinear and transport errors by comparison with independently measured scale flux and budget closure. Positive parts of noisy velocity pixels alone cannot replace species-resolved growth. Apply the test to these matched quantities. The printed controls keep net work fixed and vary a known input drive across the dominance threshold with uncertainty of one unit in that drive.
+
+## Interpretation
+
+Net convergence is nonlinear inflow minus outflow in the specified band, location and averaging window. Equal additions to inflow and outflow leave it unchanged, just as equal additions to gross drive and damping leave net work unchanged. This comparison cannot recover gross cascade inflow or the origin of waves that may have propagated into the volume. Changing the species or beam partition can change gross drive. The two assigned budgets are algebraic examples of the test. Independent physical validation of the budget terms and their mapping to the MMS1 filter contrast remains open.
 
 ## Scope
 

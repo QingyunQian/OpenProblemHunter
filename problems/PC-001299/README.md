@@ -5,11 +5,9 @@
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver  
 Huai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver
 
-Reanalysis of the 16 published Fig. 8 values gives a 0.2-to-0.9 Hz filter contrast of 7.8694 pW per cubic metre and a minimum uniform monotonicity correction of 0.2185 pW per cubic metre. I give a sharp conditional dominance criterion allowing simultaneous damping and drive and test it on two separately budgeted controls.
+Reanalysis of the 16 published Fig. 8 values gives a 0.2-to-0.9 Hz filter contrast of 7.8694 pW per cubic metre and a minimum uniform monotonicity correction of 0.2185 pW per cubic metre. The sharp comparison is between local net nonlinear convergence and gross particle drive for the same resolved partition. For feasible rectangular uncertainties with $j_-\ge0$ the sharp upper endpoint for $C-G$ is $j_++s_+-\max(0,g_-)$. Two assigned budgets illustrate the algebra.
 
-A low-cutoff reversal tests the assumption of positive nested dissipation. Separately, retaining gross damping and particle drive in the interval balance exposes a null direction that survives even exact net work measurements.
-
-The cutoff difference is a filter contrast. It is neither an ideal spectral bin nor an independent cascade measurement. The published ion-work curve by itself cannot certify the dominant wave source. The control budgets are constructed cases.
+Net convergence is nonlinear inflow minus outflow in the specified band, location and averaging window. Equal additions to inflow and outflow leave it unchanged, just as equal additions to gross drive and damping leave net work unchanged. This comparison cannot recover gross cascade inflow or the origin of waves that may have propagated into the volume. Changing the species or beam partition can change gross drive. The two assigned budgets are algebraic examples of the test. Independent physical validation of the budget terms and their mapping to the MMS1 filter contrast remains open.
 
 [Proof and sources](proof.md) · [Code](check.py) · [Saved output](output.txt) · [Work log](log.md)
 

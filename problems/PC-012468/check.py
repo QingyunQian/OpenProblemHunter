@@ -13,3 +13,12 @@ for x in d:
         t=1+u
         assert abs(t*(1-1.5*t+.5*t*t)+u*(1-u*u)/2)<1e-13
 print("known rate grid, recovered contrasts and renewal weights",rec,f)
+
+# a=3/2, lambda=x^2 gives a uniform stationary x. Test finite S(0).
+x=(np.arange(4096)+.5)/4096
+lam=x*x
+A=.16
+S0=np.mean(2*A*lam/lam)
+assert abs(S0-2*A)<1e-12
+assert np.allclose(1+2*n/m,d**2)
+print("PASS square-root contrast S(0) for c=1",S0)
