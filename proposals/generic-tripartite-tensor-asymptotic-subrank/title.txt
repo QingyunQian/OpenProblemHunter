@@ -1,1 +1,1 @@
-[New problem] Does a generic tripartite complex tensor in C^n ⊗ C^n ⊗ C^n have maximal asymptotic subrank n?
+[New problem] Is the asymptotic subrank of a generic complex n by n by n tensor equal to n?

@@ -1,5 +1,5 @@
 [Check 1] Exact ABL/TBT quadratic root uniqueness & E=0 closed-form stability exponent (lim_(a->0+) = 1, strictly > 1 on (0,1)): a=0.2:1.8251, a=0.4:3.5672, a=0.6:8.3908, a=0.8:33.4891, a=0.9:131.4399 (PASS)
 [Check 2] Symmetric Levy matrix transition (alpha=0.6, N=240, 10 draws): center |E|<1: <r>=0.5291, med_IPR=0.0647; tail |E|>10: <r>=0.3580 (Poisson=0.3863), med_IPR=0.4941 (ratio=7.6x) (PASS)
 [Check 3] GOE (alpha=2) negative control (N=240, 10 draws): inner bulk <r>=0.5411, med_IPR=0.0123; outer bulk <r>=0.5287, med_IPR=0.0123 (uniform delocalization, 3/N=0.0125) (PASS)
-[Check 4] ABL asymptotic mobility-edge regimes: |log a|^(-2/a) at a=0.1 -> 5.698e-08, a=0.2 -> 8.575e-03; (1-a)^(-1) at a=0.9 -> 10.0, a=0.95 -> 20.0 (PASS)
+[Check 4] Illustrative functions, no computed edge: |log a|^(-2/a) at a=0.1 -> 5.698e-08, a=0.2 -> 8.575e-03; (1-a)^(-1) at a=0.9 -> 10.0, a=0.95 -> 20.0 (PASS)
 ALL CHECKS PASSED

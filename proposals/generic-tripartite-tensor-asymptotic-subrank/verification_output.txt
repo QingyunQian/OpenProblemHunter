@@ -2,6 +2,6 @@
 [PASS] Check 1: Generic 2x2x2 tensor |Delta_Cayley|=30.5345 > 0, explicit GL_2^3 restriction to <2> residual=5.92e-16 (Q(2)=asymp-Q(2)=2)
 [PASS] Check 2: Generic 3x3x3 explicit restriction to <2> residual=3.53e-15, 3-slice commutator ||[M,N]||_F=7.2193 > 0 (Q(3)=2 < 3); W_3 control Delta=0, asymp-Q(W_3)=3/2^(2/3)=1.889882 < 2
 [PASS] Check 3: Tripartite Kempf-Ness scaling hits uniform marginals I_n/n (n=3 err=9.84e-14 in 187 iters; n=4 err=7.46e-14 in 88 iters), certifying F^theta(T)=n for all theta
-[PASS] Check 4: Exact separation Q(n)=floor(sqrt(3n-2)) < n^(2/3) holds starting at n=3 (n=3: 2 < 2.0801; n=27: 8 < 9.0 < 27); <2,2,2> (4x4x4) exact uniform marginals verified (asymp-Q=4)
-Calibration completed in 0.1133s
+[PASS] Check 4: First strict inequality at 3, reverses at n=4, checked strict on 26..499 (n=3: 2 < 2.0801; n=27: 8 < 9.0 < 27); <2,2,2> (4x4x4) exact uniform marginals verified (asymp-Q=4)
+Calibration completed in 0.0631s
 ALL CHECKS PASSED

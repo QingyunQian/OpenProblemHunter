@@ -14,7 +14,7 @@ Verifies:
    drives all three single-party reduced density matrices to I_n / n, directly
    verifying Christandl-Vrana-Zuiddam's theorem that every quantum functional
    F^theta(T) evaluates to the trivial ceiling n.
-4. Exact crossover table between single-copy generic subrank Q(n) = floor(sqrt(3n-2))
+4. Finite comparisons between single-copy generic subrank Q(n) = floor(sqrt(3n-2))
    and Strassen's asymptotic lower bound n^(2/3), plus the 4x4x4 matrix
    multiplication tensor <2,2,2> benchmark.
 """
@@ -165,6 +165,7 @@ def main() -> None:
     # Check 4: Exact separation Q(n) = floor(sqrt(3n-2)) vs Strassen bound n^(2/3)
     # Find largest n with Q(n) >= n^(2/3) and verify strict gap for all n >= 26
     crossover_violations = [n for n in range(26, 500) if math.isqrt(3 * n - 2) >= n ** (2.0 / 3.0)]
+    assert math.isqrt(3*4-2)**3 > 4**2
     assert not crossover_violations
     assert math.isqrt(3 * 25 - 2) == 8 and 25 ** (2.0 / 3.0) > 8.549
     # Wait: check exact smallest n where Q(n) < n^(2/3)
@@ -181,7 +182,7 @@ def main() -> None:
         M_ax = np.moveaxis(MM2, axis, 0).reshape(4, -1)
         assert np.linalg.norm(M_ax @ M_ax.conj().T - np.eye(4) / 4.0) < 1e-14
     print(
-        f"[PASS] Check 4: Exact separation Q(n)=floor(sqrt(3n-2)) < n^(2/3) holds starting at n={first_strict} "
+        f"[PASS] Check 4: First strict inequality at {first_strict}, reverses at n=4, checked strict on 26..499 "
         f"(n=3: 2 < {3**(2/3):.4f}; n=27: {math.isqrt(79)} < {27**(2/3):.1f} < 27); "
         f"<2,2,2> (4x4x4) exact uniform marginals verified (asymp-Q=4)"
     )

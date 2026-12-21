@@ -1,1 +1,1 @@
-[New problem] When do the nonnegative, completely positive, and cpsd ranks of a quantum-walk average mixing matrix achieve extremal values?
+[New problem] Can a simple-spectrum connected graph have an average mixing matrix of nonnegative rank n?

@@ -1,26 +1,6 @@
 #!/usr/bin/env python3
-"""Calibration script for Holder Continuity of the IDS in the d >= 2 Bernoulli-Anderson Model.
-
-Verifies:
-1. Exact discrete spectrum support sigma(H_omega) = [0, 4d] U [lambda, 4d + lambda]
-   for H_omega = -Delta + lambda * V_omega on Z^d (d = 1, 2) with Bernoulli(1/2)
-   site potentials V_omega(x) in {0, 1}, including exact spectral gap (4d, lambda)
-   when lambda > 4d.
-2. Exact 1D strong-disorder two-cluster tunneling mechanism (Halperin 1967;
-   Martinelli-Micheli 1987): two isolated 0-sites separated by m sites of
-   potential lambda = 20 exhibit geometric eigenvalue splitting Delta_E_m ~ 2 / lambda^m
-   while pair density scales as 2^(-m), certifying why Bernoulli IDS fails Lipschitz
-   continuity (and any alpha > ln(2)/ln(lambda) at strong coupling, in sharp
-   contrast to C^infty smoothness for uniform continuous disorder).
-3. 2D discrete Bernoulli-Anderson finite-volume IDS on 20x20 periodic boxes
-   (N = 400 sites, averaged over 12 realizations) at lambda = 2.0 and lambda = 10.0:
-   verifies exact spectral gap (8, 10) at lambda = 10.0, band-edge Lifshitz sparsity,
-   and modulus of continuity bounded by the Craig-Simon / Bourgain-Klein universal
-   log-Holder envelope C / log(1/eps).
-4. Clean 2D discrete Laplacian (lambda = 0) negative control: verifies the exact
-   Van Hove logarithmic density singularity at E = 4 where
-   N_0(4+eps) - N_0(4-eps) ~ (1/pi^2) * eps * log(1/eps), Holder for all alpha < 1
-   but non-Lipschitz.
+"""Finite periodic spectra, sampled increments and clean density calibration.
+No finite sample certifies infinite-volume regularity.
 """
 
 import math
@@ -84,12 +64,12 @@ def main() -> None:
             ratios.append(splittings[-2] / splittings[-1])
     # Splitting shrinks geometrically by factor ~ (lam_hi + 2 - E_0) ~ lam_hi = 20 per barrier site
     assert all(17.0 < r < 23.0 for r in ratios), f"Unexpected tunneling ratios: {ratios}"
-    alpha_ceiling = math.log(2.0) / math.log(lam_hi)
-    assert alpha_ceiling < 0.25  # strictly < 1 -> cannot be Lipschitz at strong coupling!
+    alpha_ceiling = 2*math.log(2.0) / math.acosh(1+lam_hi/2)
+    assert alpha_ceiling < 1.0  # strictly < 1 -> cannot be Lipschitz at strong coupling!
     print(
         f"[PASS] Check 2: 1D strong-disorder (lambda=20) two-cluster splittings "
         f"m=1..4: {[f'{x:.2e}' for x in splittings]} (ratios {[f'{r:.2f}' for r in ratios]}), "
-        f"Halperin exponent ceiling ln(2)/ln(20)={alpha_ceiling:.4f} < 1"
+        f"Halperin exponent ceiling 2 ln(2)/acosh(11)={alpha_ceiling:.4f} < 1"
     )
 
     # Check 3: 2D discrete Bernoulli-Anderson finite-volume IDS (20x20 periodic box)

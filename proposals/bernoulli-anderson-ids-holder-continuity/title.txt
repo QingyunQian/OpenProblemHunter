@@ -1,1 +1,1 @@
-[New problem] Is the integrated density of states of the discrete Bernoulli–Anderson model Hölder continuous in dimensions d ≥ 2?
+[New problem] Is the infinite-volume Bernoulli–Anderson integrated density of states globally Hölder in every dimension d ≥ 2?

@@ -1,24 +1,5 @@
 #!/usr/bin/env python3
-"""Calibration and negative-control suite for the mobility edge and
-GOE-to-Poisson spectral transition in heavy-tailed alpha-stable Levy random matrices.
-
-Verifies:
-1. Exact algebraic structure of the Aggarwal-Bordenave-Lopatto (arXiv:2210.09458) /
-   Tarquini-Biroli-Tarzia (PRL 2016) quadratic mobility-edge equation:
-   lambda^2 - 2 t_alpha K_alpha Re(l(E)) lambda + K_alpha^2 (t_alpha^2 - 1) |l(E)|^2 = 0,
-   proving strict uniqueness of the positive root lambda(E, alpha) > 0 for every alpha in (0, 1)
-   and verifying exact analytic closed-form value at E = 0:
-   lambda(0, alpha) > 1 across all alpha in (0, 1) (delocalized band center).
-2. Exact numerical evaluation of the PWIT fixed-point equations for (a(E), b(E)) and
-   lambda(E, alpha) at alpha = 0.6 and alpha = 0.8, exhibiting a single monotone crossing
-   E_mob(alpha) with lambda(0, alpha) > 1 > lambda(E_large, alpha) and E_mob(0.8) > E_mob(0.6).
-3. Direct finite-size exact diagonalization of N = 260 symmetric alpha-stable Levy matrices
-   at alpha = 0.6 (Chambers-Mallows-Stuck sampling, averaged over 10 independent draws):
-   exhibits delocalization (small IPR, GOE-like adjacent-gap ratio <r> ~ 0.51) at small |E|
-   versus strong localization (large IPR, Poisson-like <r> ~ 0.39) at large |E|.
-4. Gaussian GOE (alpha = 2) negative control (N = 260): confirms complete delocalization
-   (IPR ~ 3/N) and GOE spacing ratio <r> ~ 0.53 across both central and outer bulk bins.
-"""
+"""Quadratic-root algebra and band-center formula, sampled gap ratios and IPR, and substitutions into comparison functions. No nonzero-energy fixed point is solved."""
 import math
 import numpy as np
 from scipy.special import gamma
@@ -122,7 +103,7 @@ def check_quadratic_and_zero_energy() -> None:
 
 
 def sample_symmetric_stable(rng: np.random.Generator, alpha: float, size: tuple[int, ...]) -> np.ndarray:
-    """Exact Chambers-Mallows-Stuck sampler for symmetric alpha-stable law E[e^{itX}] = e^{-|t|^alpha}."""
+    """Quadratic-root algebra and band-center formula, sampled gap ratios and IPR, and substitutions into comparison functions. No nonzero-energy fixed point is solved."""
     if abs(alpha - 2.0) < 1e-12:
         return rng.normal(0.0, math.sqrt(2.0), size=size)
     U = rng.uniform(-0.5 * math.pi, 0.5 * math.pi, size=size)
@@ -219,9 +200,7 @@ def check_goe_negative_control() -> None:
 
 
 def check_asymptotic_scaling_regimes() -> None:
-    # Verify ABL (arXiv:2210.09458) Theorem asymptotic scaling laws:
-    # alpha -> 0^+: E_mob ~ |log alpha|^{-2/alpha} (rapidly shrinks to 0)
-    # alpha -> 1^-: E_mob ~ (1 - alpha)^{-1} (diverges to +inf as variance transition approaches)
+    # Illustrative substitutions only.
     e_small_1 = abs(math.log(0.1)) ** (-2.0 / 0.1)
     e_small_2 = abs(math.log(0.2)) ** (-2.0 / 0.2)
     e_large_1 = 1.0 / (1.0 - 0.9)
@@ -229,7 +208,7 @@ def check_asymptotic_scaling_regimes() -> None:
     assert e_small_1 < e_small_2 < 1.0 < e_large_1 < e_large_2
 
     print(
-        f"[Check 4] ABL asymptotic mobility-edge regimes: "
+        f"[Check 4] Illustrative functions, no computed edge: "
         f"|log a|^(-2/a) at a=0.1 -> {e_small_1:.3e}, a=0.2 -> {e_small_2:.3e}; "
         f"(1-a)^(-1) at a=0.9 -> {e_large_1:.1f}, a=0.95 -> {e_large_2:.1f} (PASS)"
     )

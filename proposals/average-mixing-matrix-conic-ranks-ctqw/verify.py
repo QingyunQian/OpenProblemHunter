@@ -8,7 +8,7 @@ Verifies:
    P_2, P_3, P_4, P_5, K_4, C_5, Petersen (n=10), and an asymmetric 7-vertex tree.
 2. Simple-eigenvalue graphs (paths P_3..P_6 and asymmetric tree T_7): explicit
    completely positive factorization M_hat = B B^T (B_{u,r} = v_{r,u}^2 >= 0),
-   rank(M_hat(P_n)) = ceil(n/2) <= n - 1, and saturation rank(M_hat(T_7)) = 6 = n - 1.
+   rank(M_hat(P_n)) = ceil(n/2) <= n - 1, and saturation rank(M_hat(G_6)) = 5 = n - 1.
 3. Full-rank degenerate complete graphs K_n (n = 4, 5, 6): exact closed form
    M_hat(K_n) = ((n-2)/n) I_n + (2/n^2) J_n, rank = rank_+ = n, and explicit
    strictly positive symmetric square root B = a I_n + b J_n certifying
@@ -198,7 +198,7 @@ def main() -> None:
     assert abs(adj_vals[0] - 49.0 / 450.0) < 1e-12
     assert abs(nonadj_vals[0] - 19.0 / 450.0) < 1e-12
     # Verify symmetric square root of M_pet is entrywise strictly positive -> certifies cp-rank = 10 = n
-    # even though Petersen has degenerate spectrum [1, 4, 5], while cpsd-rank remains in [4, 10]!
+    # even though Petersen has degenerate spectrum [1, 4, 5], outside the simple spectrum target.
     ev_p, V_p = np.linalg.eigh(M_pet)
     sqrt_M_pet = (V_p * np.sqrt(ev_p)) @ V_p.T
     min_sqrt_entry = float(np.min(sqrt_M_pet))
@@ -206,7 +206,7 @@ def main() -> None:
     assert np.max(np.abs(sqrt_M_pet @ sqrt_M_pet.T - M_pet)) < 1e-13
     print(
         f"[PASS] Check 4: Petersen graph (n=10, eigenspace dims={dims_pet}) has full rank=rank_+=cp-rank=10 "
-        f"(diag=21/50, adj=49/450, nonadj=19/450, min(M_hat^(1/2))={min_sqrt_entry:.6f} > 0; cpsd-rank in [4, 10])"
+        f"(diag=21/50, adj=49/450, nonadj=19/450, min(M_hat^(1/2))={min_sqrt_entry:.6f} > 0)"
     )
 
     dt = time.perf_counter() - t0
