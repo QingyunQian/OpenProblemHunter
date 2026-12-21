@@ -1,4 +1,4 @@
-# Certified second-order CSA simulation of frozen molecular Hamiltonians at fixed particle number
+# Can frozen v2 Fe4S4 simulation use fewer than one billion certified rotations?
 
 ### Field
 
@@ -6,7 +6,7 @@ Quantum Information & Computation — Quantum Simulation & Product-Formula Compl
 
 ### Statement
 
-**Question 1.** Can one give an ordered CSA decomposition with a certified score **strictly below** $10^9$ rotations for `trot-fe4s4-36o` or $2\times10^{10}$ for `trot-femoco-54o`? Each threshold is an independent target. A rigorous lower bound excluding the threshold for all admissible files also resolves that instance. A claim of a global minimum requires a matching lower bound and feasible witness. The other three cells below are comparison cases.
+**Primary question.** Does an admissible ordered CSA decomposition for the frozen v2 cell trot-fe4s4-36o exist with certified score strictly below $10^9$ rotations? Completion means deciding this single inequality, either with a passing witness or a universal exclusion over admissible files. No global minimizer is required. All other cells are comparison cases.
 
 **Fixed inputs.** Use QArena `chemtrotter` verifier **v2, 13 December 2026**, including its instance pins and validation rules. For ID `i` the authoritative input is `instances/chemtrotter/i.json` and the unique compressed FCIDUMP in `instances/sciup/` selected by its `fcidump_ref` (path, name, byte length and full SHA-256). Require the verifier's instance-field and file checks. The abbreviated SHA-256 labels below identify the public rows only. Changing orbitals, re-exporting integrals or substituting a molecule of the same name changes the input.
 
@@ -46,13 +46,13 @@ Use lower and upper interval endpoints separately. The lower residual reaching t
 $$C_m=C_G+4\#\{i<j:\beta_{ij}\ne0\}+\#\{i:\beta_{ii}\ne0\}+2\#\{i:\alpha_i\ne0\}.$$
 Use exact zeros. In particular each nonzero linear coefficient contributes two single-qubit $Z$ rotations. Score $R=r(2\sum_m C_m-C_M)$ without fusion across steps.
 
-**Question 2 (independent analytic target).** Give a polynomial-time, rigorously checkable bound $A'$ for ordered number-conserving CSA/DF sums of the displayed form (polynomial in orbitals, fragment count, input bit length and requested precision). It must certify
+**Optional analytic extension (does not resolve the primary question).** Give a polynomial-time, rigorously checkable bound $A'$ for ordered number-conserving CSA/DF sums of the displayed form (polynomial in orbitals, fragment count, input bit length and requested precision). It must certify
 $$\|e^{-itH_{\rm sim}}-S_2(t/r)^r\|_{\mathcal H_\eta}\le A' |t|^3/r^2\quad (0<|t|\le1,\ r\in\mathbb N_{>0}).$$
 Demonstrate $A'\le A/2$ for at least one explicitly supplied v2-accepted decomposition of Fe4S4 with $R\le7\times10^9$ or FeMoco with $R\le1.6\times10^{11}$, requiring $A>0$ and a nonzero commutator. Compare to the same ordered fragments, shift and full sector, using an upper enclosure for $A'$ and a lower enclosure for $A$. Keep reconstruction error separate. The score caps constrain the comparison to competitive decompositions. An analytic improvement by itself does not change the v2 leaderboard score.
 
 ### Best known result
 
-Childs et al., Proposition 10, supplies the nested-commutator bound underlying the reference. Historical QArena scores recorded on 19 December 2026 were 6,099,693,712 for Fe4S4 and 151,177,468,671 for FeMoco. They are feasible comparisons as reported by the board. No optimality or current-record claim is intended. Morgan et al. examined long-time errors for Hartree–Fock initial states. Reported factors of $10^2$–$10^4$ in such comparisons cannot be assumed for the full-sector operator norm or this time window. The factor two above is a proposed test.
+Childs et al., Proposition 10, supplies the nested-commutator bound underlying the reference. Historical QArena scores recorded on 19 December 2026 were 6,099,693,712 for Fe4S4 and 151,177,468,671 for FeMoco. The FeMoco number is solely the historical v1 score of submission #10. There is no assertion of acceptance or score preservation under v2. Only a fresh v2 run is admissible as evidence for an extension. No optimality or current-record claim is intended. Morgan et al. examined long-time errors for Hartree–Fock initial states. Reported factors of $10^2$–$10^4$ in such comparisons cannot be assumed for the full-sector operator norm or this time window. The factor two above is a proposed test.
 
 ### Why it matters
 
@@ -60,7 +60,7 @@ Rotations per step and a certified number of steps can favor different decomposi
 
 ### How an answer can be checked
 
-Supply the file, full FCIDUMP digest, v2 verifier identity, enclosures, step count and cost breakdown. Replay in the official bundle with `python3 -I verifiers/run_one.py chemtrotter CELL FILE.json`. For Question 2 include the proof, complexity analysis and a reproducible interval comparison. A search failure cannot rule out a feasible file.
+Supply the file, full FCIDUMP digest, v2 verifier identity, enclosures, step count and cost breakdown. Replay in the official bundle with `python3 -I verifiers/run_one.py chemtrotter CELL FILE.json`. For a negative answer prove that every admissible file scores at least the threshold. For the optional extension include the proof, complexity analysis and a reproducible interval comparison. A search failure cannot rule out a feasible file.
 
 The accompanying checks use rational examples for orthogonality, support, signed times and exact ceiling boundaries. The bundle download requires a verified QArena account. This proposal uses the published instance references and rules. No compressed molecular data were downloaded or redistributed, and no molecular score was independently replayed.
 
@@ -81,7 +81,7 @@ From the pinned Materials directory run `python3 verify.py` with Python 3.12. Se
 - E. Leal-Sánchez, F. Vain, J.-K. Ha, and R. J. MacDonell, *Symmetry conservation with Trotterization and Quantum Phase Estimation* (2026), https://arxiv.org/abs/2607.01560.
 - J. Morgan, S. Aktar, A. Jayakumar, and S. Eidenbenz, *Prediction of Trotter Errors in Long-Time Molecular Hamiltonian Simulation via Spectral Analysis* (2026), https://arxiv.org/abs/2612.19465.
 - Benchmark active-space molecular integral datasets: Zenodo 17066718 (supplement to Low et al., *Phys. Rev. X* **15**, 041016, 2025), https://doi.org/10.5281/zenodo.17066718; Zenodo 4769113 (supplement to von Burg et al., *Phys. Rev. Research* **3**, 033055, 2021), https://doi.org/10.5281/zenodo.4769113.
-- Live certified Trotter rotation-cost benchmark record: QArena `chemtrotter` leaderboard (`[4Fe-4S]`: `6,099,693,712`; FeMoco: `151,177,468,671`; `[2Fe-2S]`: `92,818,912`, accessed December 19, 2026), https://qarena.ai/b/chemtrotter.
+- Historical scores: QArena `chemtrotter` leaderboard (`[4Fe-4S]`: `6,099,693,712`; FeMoco (v1 only) `151,177,468,671`; `[2Fe-2S]`: `92,818,912`, accessed December 19, 2026), https://qarena.ai/b/chemtrotter.
 - [Frozen instance IDs and rules](https://qarena.ai/b/chemtrotter) and [verifier version history, v2](https://qarena.ai/b/chemtrotter/verifier#v2).
 - [Earlier small-sector experiments](https://github.com/QingyunQian/OpenProblemHunter/tree/b3f74e202da0d26050ffe214ad47f9ee33a50eb5/proposals/optimal-commutator-scaled-trotter-complexity-molecular-hamiltonians). The scoring conventions above supersede the original calibration.
 - [Review and mathematical corrections](https://github.com/OpenRSI-Foundation/physics-commons/issues/3745#issuecomment-7890257032).

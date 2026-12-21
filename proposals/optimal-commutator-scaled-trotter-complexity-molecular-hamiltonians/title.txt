@@ -1,1 +1,1 @@
-[New problem] Certified second-order CSA simulation of frozen molecular Hamiltonians at fixed particle number
+[New problem] Can frozen v2 Fe4S4 simulation use fewer than one billion certified rotations?

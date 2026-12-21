@@ -189,6 +189,25 @@ def locality(N):
             if k>0: best=max(best,(Fraction(k*d*d,n),n,k,d))
     return best
 
+def css_ceiling(N):
+    # Optimize d once for each classical length m and dimension k.
+    from math import comb
+    best=(Fraction(0),)
+    for m in range(1,N+1):
+        caps=[]
+        V=0
+        for w in range(m//2+1):
+            V+=comb(m,w)
+            caps.append((V,2*w*(m-w)))
+        for k in range(max(1,2*m-N),m+1):
+            n=2*m-k
+            bound=m-k+1
+            for V,B in caps:
+                if V>1<<(m-k):
+                    bound=min(bound,(B*V)//(m*(V-(1<<(m-k)))))
+            best=max(best,(Fraction(k*bound**2,n),n,k,bound))
+    return best
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--check-json", type=str, default=None)
@@ -237,10 +256,13 @@ def main():
     print("Reference distances for published examples are inputs, logical witnesses only certify upper bounds.")
     for N,params,expect_h,expect_l in [
         (144,(120,24,8),Fraction(3610,9),Fraction(21689,36)),
-        (288,(228,38,10),Fraction(17797,12),Fraction(74529,32)),
+        (288,(252,36,12),Fraction(17797,12),Fraction(74529,32)),
         (512,(512,64,16),Fraction(575505,128),Fraction(461563,64))]:
         n,k,d=params
         low=Fraction(k*d*d,n)
+        u=css_ceiling(N)
+        assert u=={144:(Fraction(1539,8),144,38,27),288:(Fraction(31213,48),288,78,49),512:(Fraction(120185,64),512,130,86)}[N]
+        print('CSS ceiling',u,'ratio',u[0]/low,float(u[0]/low))
         h=quantum_hamming_nondeg_max_eff(N)
         l=locality(N)
         s=quantum_singleton_max_eff(N)

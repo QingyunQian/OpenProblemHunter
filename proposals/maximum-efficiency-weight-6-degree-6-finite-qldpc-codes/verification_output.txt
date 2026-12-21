@@ -9,18 +9,21 @@
   Toric L= 6: [[ 72, 2,  6]], w_check=4, deg_q=4, kd^2/n = 1
   Toric L=12: [[288, 2, 12]], w_check=4, deg_q=4, kd^2/n = 1
 Reference distances for published examples are inputs, logical witnesses only certify upper bounds.
+CSS ceiling (Fraction(1539, 8), 144, 38, 27) ratio 7695/512 15.029296875
 cap 144 benchmark (120, 24, 8) 64/5
 pure Hamming (Fraction(3610, 9), 144, 40, 38) ratio 9025/288 31.3368
 locality (Fraction(21689, 36), 144, 41, 46) ratio 108445/2304 47.0681
 Singleton (Fraction(2401, 3), 144, 48, 49) ratio 12005/192 62.526
-cap 288 benchmark (228, 38, 10) 50/3
-pure Hamming (Fraction(17797, 12), 288, 78, 74) ratio 17797/200 88.985
-locality (Fraction(74529, 32), 288, 81, 91) ratio 223587/1600 139.7419
-Singleton (Fraction(9409, 3), 288, 96, 97) ratio 9409/50 188.18
+CSS ceiling (Fraction(31213, 48), 288, 78, 49) ratio 218491/6912 31.61038773148148
+cap 288 benchmark (252, 36, 12) 144/7
+pure Hamming (Fraction(17797, 12), 288, 78, 74) ratio 124579/1728 72.0943
+locality (Fraction(74529, 32), 288, 81, 91) ratio 57967/512 113.2168
+Singleton (Fraction(9409, 3), 288, 96, 97) ratio 65863/432 152.4606
+CSS ceiling (Fraction(120185, 64), 512, 130, 86) ratio 120185/2048 58.68408203125
 cap 512 benchmark (512, 64, 16) 32
 pure Hamming (Fraction(575505, 128), 512, 145, 126) ratio 575505/4096 140.5042
 locality (Fraction(461563, 64), 512, 134, 166) ratio 461563/2048 225.3726
 Singleton (Fraction(1257363, 128), 512, 172, 171) ratio 1257363/4096 306.9734
 
-Elapsed: 0.289 s
+Elapsed: 3.512 s
 ALL CHECKS PASSED

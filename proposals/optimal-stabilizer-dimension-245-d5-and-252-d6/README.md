@@ -9,11 +9,11 @@ Quantum Error Correction / Quantum Coding Theory
 Work in the phase-free binary space $\mathbb F_2^{2n}$ with symplectic pairing $\langle(x,z),(x',z')\rangle=x\cdot z'+z\cdot x'$. A stabilizer is an isotropic subspace $S$ of dimension $n-k$, with $1\le k\le n$. Its distance is the minimum of $|\{i:(x_i,z_i)\ne(0,0)\}|$ over $(x,z)\in S^\perp\setminus S$ using this pairing. Allow degeneracy and non-CSS codes. Write $K(n,d)$ for the largest such $k$ with distance at least $d$.
 
 1. Determine $K(245,5)$. The first constructive improvement would be $k\ge222$. The first converse improvement would be $K\le225$.
-2. Independently determine $K(252,6)$. The corresponding milestones are $k\ge221$ or $K\le230$.
+2. Independently determine $K(252,6)$. The corresponding milestones are $k\ge223$ or $K\le230$.
 
 ### Best known result
 
-The working intervals are **$221\le K(245,5)\le226$** and **$220\le K(252,6)\le231$**. Girard reported $k=220$ at both lengths. Quantavane reports a quasi-cyclic $[[245,221,5]]$ found on 14 November 2026, also independently confirmed according to the linked review. This is prior work. The suite below certifies the numerical upper bounds, without claiming to reproduce that external construction.
+The working intervals are **$221\le K(245,5)\le226$** and **$222\le K(252,6)\le231$**. Zixuan He gives an explicit $[[252,222,6]]$ code, so neither 221 nor 222 improves this length. Girard reported $k=220$ at both lengths. Quantavane reports a quasi-cyclic $[[245,221,5]]$ found on 14 November 2026, also independently confirmed according to the linked review. This is prior work. The suite below certifies the numerical upper bounds, without claiming to reproduce that external construction.
 
 - **Certified unconditional LP upper bounds ($k \le 226$ and $k \le 231$; pure or degenerate):** Let $A_j$ and $B_i = 2^{k-n}\sum_{j=0}^n A_j P_i^{(n)}(j)$ be the Shor–Laflamme stabilizer and normalizer weight enumerators (`Phys. Rev. Lett.` **78**, 1600, 1997), where $P_i^{(n)}(x) = [z^i](1+3z)^{n-x}(1-z)^x$ are the quaternary Krawtchouk polynomials and $B_i = A_i$ for $0 \le i < d$ with $A_0 = B_0 = 1$. Taking $r = d - 5$ and the degree-$(d-1)$ nonnegative polynomial
   $$f(x) := (n - x)^r \big(P_0^{(n-r)}(x) + P_1^{(n-r)}(x) + P_2^{(n-r)}(x)\big)^2 = \sum_{i=0}^{d-1} c_i P_i^{(n)}(x),$$
@@ -43,6 +43,7 @@ From the pinned Materials directory run `python3 verify.py` with Python 3.12. Se
 - Live verification benchmark record: QArena `codetable` board (`ct-n245-d5` and `ct-n252-d6`, both at $k = 220$ as of December 19, 2026), https://qarena.ai/b/codetable.
 - [Quantavane record](https://quantavane.com/achievements/quantum-codes/qubit-245-221-5/), found 14 November 2026.
 - [Review and mathematical corrections](https://github.com/OpenRSI-Foundation/physics-commons/issues/3707#issuecomment-7883854071).
+- Zixuan He, [An explicit binary [[252, 222, 6]] stabilizer code](https://api.datacite.org/dois/10.5281/zenodo.24777146), DOI 10.5281/zenodo.24777146.
 
 ### Provenance
 

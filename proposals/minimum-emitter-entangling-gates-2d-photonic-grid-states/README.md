@@ -15,7 +15,7 @@ For a simple graph $G = (V, E_G)$ on $n = |V|$ vertices, let $|G\rangle$ denote 
 
 Let $g_L$ minimize the total number of CX and CZ gates between emitters for $P_L\square P_L$ with unrestricted emitter count. The gate schedule is fixed apart from Pauli frame corrections. Count every emission exactly once. Determine $g_6$ and $g_8$, with upper bounds 17 and 31, respectively. Separately determine
 $$c_{\rm grid}=\liminf_{L\to\infty}g_L/L^2,\qquad 2/5\le c_{\rm grid}\le1/2.$$
-In particular, can one strictly beat density $1/2$ along an unbounded sequence?
+Is $c_{\rm grid}<1/2$? Equivalently, is there a **fixed** $\epsilon>0$ for which $g_L/L^2\le 1/2-\epsilon$ for infinitely many $L$? Pointwise strict improvement tending to zero, as in the supplied even-size construction, does not suffice. A negative answer requires $g_L\ge (1/2-o(1))L^2$.
 
 ### Best known result
 

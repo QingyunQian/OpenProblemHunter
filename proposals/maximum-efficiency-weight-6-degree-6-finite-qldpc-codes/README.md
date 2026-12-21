@@ -16,17 +16,23 @@ Motivated by the Bravyi–Poulin–Terhal (BPT) 2D locality invariant $k d^2 / n
 $$E_{6,6}(N) := \max \left\{ \frac{k d^2}{n} : \exists\text{ weight-6, degree-6 CSS code } [[n, k, d]]_2 \text{ with } 1 \le n \le N \right\}.$$
 
 
-Determine $E_{6,6}(N)$ separately for $N=144,288,512$. A construction must strictly improve the respective benchmark $64/5,50/3,32$ for partial credit. A converse must cover all lengths through the chosen cap and improve the corresponding locality ceiling $21689/36,74529/32,461563/64$ (and account for any stronger certified bound available there).
+Determine $E_{6,6}(N)$ separately at $N=144,288,512$. For partial credit a construction must strictly exceed $64/5,144/7,32$ respectively. A universal converse must cover all allowed lengths through the cap, including degenerate codes, and be strictly below $1539/8,31213/48,120185/64$ respectively, or improve any tighter established bound.
 
 ### Best known result
 
-**Constructions.** The first two baselines use reported $[[120,24,8]]$ and $[[228,38,10]]$ codes. For 512 the QEC Challenge entry dated 2026-12-02 reports the pair-partition CPM code $[[512,64,16]]$, check weight and total degree 6, with exact X and Z distances 16. This gives 32, superseding 28. The external solver verdict is attributed to that entry. This calibration recomputes the efficiency, without rerunning its full distance search.
+**Constructions.** The first two baselines are the reported $[[120,24,8]]$ and the 2026-12-01 QEC Challenge $[[252,36,12]]$ pair-partition code (exact X and Z distances 12, maximum check weight and total degree 6). The latter gives $36\cdot12^2/252=144/7$ and supersedes $50/3$. For 512 the QEC Challenge entry dated 2026-12-02 reports the pair-partition CPM code $[[512,64,16]]$, check weight and total degree 6, with exact X and Z distances 16. This gives 32, superseding 28. The external solver verdict is attributed to that entry. This calibration recomputes the efficiency, without rerunning its full distance search.
 
-**Locality.** At distance at least two each nonfrozen coordinate needs both an X and a Z check, since otherwise a single-site Pauli would commute and be logical unless it is itself stabilized. A frozen site is locally preparable. The two checks overlap evenly, hence their union has size at most $6+6-2=10$. Use Corollary 34 and Theorem 35 of arXiv:2311.08653 with locality 10. Set $a=\lfloor(n-d+1)/10\rfloor$, $b=n-2(d-1)-a$. The ceiling on $k$ is $b-\lfloor b/10\rfloor$. The script maximizes the resulting integer relaxation over all lengths and distances (distance one separately), obtaining the three ceilings above.
+**Locality.** At distance at least two each nonfrozen coordinate needs both an X and a Z check, since otherwise a single-site Pauli would commute and be logical unless it is itself stabilized. A frozen site is locally preparable. The two checks overlap evenly, hence their union has size at most $6+6-2=10$. Use Corollary 34 and Theorem 35 of arXiv:2311.08653 with locality 10. Set $a=\lfloor(n-d+1)/10\rfloor$, $b=n-2(d-1)-a$. The ceiling on $k$ is $b-\lfloor b/10\rfloor$. The script maximizes the resulting integer relaxation over all lengths and distances (distance one separately), obtaining $21689/36,74529/32,461563/64$, all weaker than the following test.
 
 **Check-weight LP.** A further test is the CSS weight enumerator relaxation of arXiv:2601.15446, Theorems IV.3–IV.5, optimizing over the two constituent dimensions. In particular for either check span of rank $r$ with check-span distribution $A$, independent generator products imply $\sum_{i=0}^{6m} A_i\ge\sum_{j=0}^m\binom{r}{j}$ for $0\le m\le\lfloor n/6\rfloor$. These necessary constraints supplement duality, nesting and distance. They do not enforce total degree. No numerical optimum of this LP is asserted here.
 
-**Packing comparison.** The pure-code Hamming relaxation uses both $2t+1$ and $2t+2$ at packing radius $t$. Its maxima are $3610/9,17797/12,575505/128$. Ratios to the constructive benchmarks are about 31.34, 88.99 and 140.50 respectively. Purity is not assumed in the problem.
+**Universal CSS converse.** Use the classical projection behind Sarvepalli and Klappenecker, Lemma 2 and Theorem 5. Write $r_X,r_Z$ for the two ranks and assume $r_X\ge r_Z$ by exchange. In $\ker H_Z$ clear the $r_X$ pivot coordinates using the rows of $H_X$, then delete the zero positions. This gives a binary linear $[m,k,\ge d]$ code for $m=n-r_X$ because a nonzero cleared vector cannot be an X stabilizer. Hence $2m-k\le n\le N$, even for degenerate codes.
+
+Average over translates of a classical Hamming ball of radius $w\le m/2$ and volume $V$. Some translate contains $M\ge V/2^{m-k}$ words. After translating to zero let $a_j$ be their column sums. Summing ordered pair distances and using concavity with $\sum a_j\le Mw$ gives
+$$M(M-1)d\le 2\sum_j a_j(M-a_j)\le 2M^2 w(m-w)/m.$$
+Thus whenever $V>2^{m-k}$,
+$$d\le\left\lfloor\frac{2w(m-w)V}{m(V-2^{m-k})}\right\rfloor.$$
+Take the minimum with $m-k+1$ and over all such radii. Maximize $k d_{\rm bound}^2/(2m-k)$ over $1\le k\le m$, $2m-k\le N$. Exact integer enumeration yields the three thresholds in the statement, with relaxed maximizers $(2m-k,k,d_{\rm bound})=(144,38,27),(288,78,49),(512,130,86)$. These restrictions improve the review's sphere-packing comparison $225,7252/9,19375/8$. The relaxed tuples are not code constructions. Upper-to-lower ratios are about 15.03, 31.61 and 58.68 respectively.
 
 ### Why it matters
 
@@ -55,6 +61,8 @@ From the pinned Materials directory run `python3 verify.py` with Python 3.12 and
 - [arXiv:2311.08653](https://arxiv.org/abs/2311.08653), Corollary 34 and Theorem 35.
 - [arXiv:2601.15446](https://arxiv.org/abs/2601.15446), Theorems IV.3–IV.5.
 - [Review and mathematical corrections](https://github.com/OpenRSI-Foundation/physics-commons/issues/3719#issuecomment-7888037505).
+- [Sarvepalli and Klappenecker, Lemma 2 and Theorem 5](https://arxiv.org/abs/0812.2674).
+- [QEC Challenge 252-36-12 entry](https://qecchallenge.com/codes/252-36-12.html), 2026-12-01.
 
 ### Provenance
 
