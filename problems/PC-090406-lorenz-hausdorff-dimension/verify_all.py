@@ -14,7 +14,7 @@ Two independent verification layers:
            Taylor exp/ln/pow, and order-14 Taylor-Lohner ODE/variational solver:
              - Cert 1 (all 400 intervals covering N^-)
              - Cert 2 (all analytic Banach fixed-point / Cauchy majorant /
-                       inwardness / cone / trapping-rectangle / diagonal-dominance
+                       inwardness / cone / trapping-rectangle / raw-variation cone
                        checks + pure-Python ODE re-integration of entry S -> z=3.5
                        and exit boxes k=0, 99)
              - Cert 3 (pure-Python order-14 Taylor-Lohner ODE re-integration of
@@ -855,7 +855,7 @@ def run_pure_python_audit(dump_path: str, n_samples: int):
     assert max_V < -0.10 and max_fz < -10.0 and trans_global.lo > 0.3
     print(f"[PY-CERT 1] PASS! max_V={max_V:.10f} < -0.10, max_fz={max_fz:.10f} < -10, min(1-Cs*Cu)={trans_global.lo:.10f} > 0.3")
 
-    # --- PY CERT 2 (All analytic Banach / Cauchy / inwardness / trapping-rectangle / diagonal-dominance checks) ---
+    # --- PY CERT 2 (All analytic Banach / Cauchy / inwardness / trapping-rectangle / raw-variation cone checks) ---
     sq = iv_sqrt(Iv(1201.0))
     lam1 = (Iv(-11.0) + sq) / Iv(2.0)
     lam3 = (Iv(-11.0) - sq) / Iv(2.0)
@@ -941,12 +941,15 @@ def run_pure_python_audit(dump_path: str, n_samples: int):
     qw_force = (a1 + a3 + Iv(2.0) * a3 * phiv1_iv + c * phiw1_iv * phiw1_iv + c * W_C * phiw2_iv) * s_iv + c * (Iv(1.0) + phiv1_iv) * phiw1_iv + c * (U_C + phiv_iv) * phiw2_iv
     assert (Iv(qv_diag.hi) * Iv(Qv) + Iv(qv_cross.mag()) * Iv(Qw) + Iv(qv_force.mag())).hi < 0.0
     assert (Iv(qw_diag.hi) * Iv(Qw) + Iv(qw_cross.mag()) * Iv(Qv) + Iv(qw_force.mag())).hi < 0.0
-    gam_u = (psi_v + psi_w) / (Iv(1.0) - psi_v * phiv_1 - psi_w * phiw_1)
-    Fv_e2 = (c * (Iv(1.0) + phiv1_iv) * phiw1_iv + c * W_C * phiv2_iv) * etav_C + (c * (Iv(1.0) + phiv1_iv) * (Iv(1.0) + phiv1_iv) + c * (U_C + phiv_iv) * phiv2_iv) * etaw_C
-    Fw_e2 = (a1 + a3 + Iv(2.0) * a3 * phiv1_iv + c * phiw1_iv * phiw1_iv + c * W_C * phiw2_iv) * etav_C + (c * (Iv(1.0) + phiv1_iv) * phiw1_iv + c * (U_C + phiv_iv) * phiw2_iv) * etaw_C
-    row1_dom = Iv(g22.hi) + Iv(qv_cross.mag()) + Iv(Fv_e2.mag()) * gam_u
-    row2_dom = Iv((g33 + c * phiw1_iv * etav_C).hi) + Iv(qw_cross.mag()) + Iv(Fw_e2.mag()) * gam_u
-    assert row1_dom.hi < 0.0 and row2_dom.hi < 0.0
+    # Raw variational cone at the exit-selected tangent.
+    K = Iv(.125)
+    row1_dom = lam3+c*W_C + Iv((c*W_C).mag())*K + Iv((c*(U_C+V_C)).mag())
+    row2_dom = lam2+Iv(((a1+a3)*U_C+Iv(2.)*a3*V_C).mag())+Iv((Iv(2.)*a1*U_C+(a1+a3)*V_C).mag())*K
+    out_u = (lam1-c*W_C)*K-Iv((c*W_C).mag())-Iv((c*(U_C+V_C)).mag())
+    assert row1_dom.hi<0 and row2_dom.hi<0 and out_u.lo>0
+    vs,ws=Iv(-1/256,1/256),Iv(-1/32,1/32)
+    assert (lam3*Iv(1/256)+c*(U_C+Iv(1/256))*ws).hi<0
+    assert (lam2*Iv(1/32)+Iv(((U_C+vs)*(a1*U_C+a3*vs)).mag())).hi<0
 
     # Pure-Python order-14 Taylor-Lohner re-integration of Cert 2 singular entry S -> {z = 3.5}
     V_gam_mid = poly_eval(Iv(U_GAM)).mid()
@@ -1018,7 +1021,7 @@ def run_pure_python_audit(dump_path: str, n_samples: int):
             break
     assert hit_top and u_hit_py.mag() < r_u and v_hit_py.mag() < r_v
     assert (Iv(u_hit_py.mag()) + psi_0).hi < (ru_iv - psi_0).lo
-    print(f"[PY-CERT 2 ANALYTIC + ENTRY ODE] PASS! Ws Lip={L_s.hi:.6f}<1, Wu Lip=({L_u1.hi:.6f},{L_u2.hi:.6f})<1, e2 dom=({row1_dom.hi:.4f},{row2_dom.hi:.4f})<0, entry u in [{u_hit_py.lo:.6f},{u_hit_py.hi:.6f}]")
+    print(f"[PY-CERT 2 ANALYTIC + ENTRY ODE] PASS! Ws Lip={L_s.hi:.6f}<1, Wu Lip=({L_u1.hi:.6f},{L_u2.hi:.6f})<1, raw cone rows=({row1_dom.hi:.4f},{row2_dom.hi:.4f})<0, entry u in [{u_hit_py.lo:.6f},{u_hit_py.hi:.6f}]")
 
     # --- Load dumped certificate ---
     with open(dump_path, "r") as f:

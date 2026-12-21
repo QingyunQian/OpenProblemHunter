@@ -532,8 +532,11 @@ OriginCert verify_origin_cylinder(
             Vec3 wV_e = mtV.proj(M_tan);
             du_in = wU_e[0] + Cu_S * wV_e[0];
             dv_in = wU_e[1] + Cu_S * wV_e[1];
-            // Direction e2 = (s0, 1) tangent to level sets of xi = u - psi(v, r_w) inside S (including Gamma!)
-            s0_slope = -(wV_e[0] - psiv_iv * wV_e[1]) / (wU_e[0] - psiv_iv * wU_e[1]);
+            // Include the graph tangent for Gamma and the exit-selected direction.
+            Iv sr(-max(psi_v.hi,0.125),max(psi_v.hi,0.125));
+            Iv de = wU_e[0] - sr*wU_e[1];
+            if (!(de.lo > 0.0 || de.hi < 0.0)) { cerr << "FAIL: entry transversal\n"; return cert; }
+            s0_slope = -(wV_e[0] - sr * wV_e[1]) / de;
             dv_e2_in = s0_slope * wU_e[1] + wV_e[1];
             hit_top = true; break;
         }
@@ -591,24 +594,26 @@ OriginCert verify_origin_cylinder(
     Iv mu_cube_exp = -lor.neg_div - Iv(du_rate.lo) - Iv(etaw_rate.lo);
     if (!(mu_cube_exp.hi < -15.0)) { cerr << "FAIL: mu_cube_exp\n"; return cert; }
 
-    // 3F-bis. Diagonal-dominance contraction of e2 = (s0, 1) (delta_xi = 0) through C -> backward C^s invariance on S!
-    Iv gam_u_den = Iv(1.0) - psi_v * phiv_1 - psi_w * phiw_1;
-    if (gam_u_den.lo <= 0.0) { cerr << "FAIL: gam_u_den\n"; return cert; }
-    Iv gam_u = (psi_v + psi_w) / gam_u_den;
-    Iv Fv_e2 = (c*(Iv(1.0)+phiv1_iv)*phiw1_iv + c*W_C*phiv2_iv)*etav_C
-             + (c*(Iv(1.0)+phiv1_iv)*(Iv(1.0)+phiv1_iv) + c*(U_C+phiv_iv)*phiv2_iv)*etaw_C;
-    Iv Fw_e2 = (a1 + a3 + Iv(2.0)*a3*phiv1_iv + c*phiw1_iv*phiw1_iv + c*W_C*phiw2_iv)*etav_C
-             + (c*(Iv(1.0)+phiv1_iv)*phiw1_iv + c*(U_C+phiv_iv)*phiw2_iv)*etaw_C;
-    Iv row1_dom = Iv(g22.hi) + Iv(qv_cross.mag()) + Iv(Fv_e2.mag()) * gam_u;
-    Iv G33_e2   = g33 + c * phiw1_iv * etav_C;
-    Iv row2_dom = Iv(G33_e2.hi) + Iv(qw_cross.mag()) + Iv(Fw_e2.mag()) * gam_u;
-    if (!(row1_dom.hi < 0.0 && row2_dom.hi < 0.0)) {
-        cerr << "FAIL: e2 diagonal dominance (" << row1_dom.hi << ", " << row2_dom.hi << ")\n"; return cert;
+    // 3F-bis. In raw (u,v,w) variation coordinates choose the line with
+    // fixed-time du(T)=0. The cone |du| <= K max(|dv|,|dw|) is backward invariant.
+    Iv K(0.125);
+    Iv row1_dom=lam3+c*W_C + iv_abs(c*W_C)*K + iv_abs(c*(U_C+V_C));
+    Iv row2_dom=lam2 + iv_abs((a1+a3)*U_C+Iv(2.0)*a3*V_C)
+                     + iv_abs(Iv(2.0)*a1*U_C+(a1+a3)*V_C)*K;
+    Iv out_u=(lam1-c*W_C)*K-iv_abs(c*W_C)-iv_abs(c*(U_C+V_C));
+    if (!(row1_dom.hi<0.0 && row2_dom.hi<0.0 && out_u.lo>0.0)) {
+        cerr << "FAIL: raw cone\n"; return cert;
     }
-    // Since N(t) = max(|d_etav|, |d_etaw|) strictly decreases in C, N(T_cube) <= N(0).
-    Iv N0_e2 = Iv(max((Iv(1.0) + phiv_1 * psi_v).hi, (phiw_1 * psi_v).hi)) * iv_abs(dv_e2_in);
-    Iv dv_ex_e2 = (Iv(1.0) + iv_abs(g22 * s_iv + g23) * etaw_exit_max / udot_exit * gam_u) * N0_e2;
-    Iv dw_ex_e2 = (Iv(1.0) + iv_abs(g32 * s_iv + g33) * etaw_exit_max / udot_exit * gam_u) * N0_e2;
+    // Entry dw=0, exit du=0 so no exit time correction on this line.
+    Iv dv_ex_e2=iv_abs(dv_e2_in), dw_ex_e2=iv_abs(dv_e2_in);
+    // Small forward seed around zero, with smaller v,w faces.
+    Iv vb(1.0/256.0), wb(1.0/32.0), vs(-vb.hi,vb.hi), ws(-wb.hi,wb.hi);
+    Iv box_v = lam3*vb + c*(U_C+vb)*ws;
+    Iv box_w = iv_abs((U_C+vs)*(a1*U_C+a3*vs)) + lam2*wb;
+    if (!(box_v.hi<0.0 && box_w.hi<0.0 && vb.hi<v_exit_max.hi &&
+          wb.hi<w_exit_max.hi && wb.hi<=r_wm)) {
+        cerr << "FAIL: small seed\n"; return cert;
+    }
 
     // 3G. Integrate exit face u = +r_u, w in [-r_wm, W_EX_HI] back to z = 27!
     double W_EX_HI = up(w_exit_max.hi + 0.02);
@@ -625,7 +630,7 @@ OriginCert verify_origin_cylinder(
     for (int k = 0; k < NW; ++k) {
         double wL = (k == 0) ? w_lo_all : (w_lo_all + k * dw_step);
         double wR = (k + 1 == NW) ? W_EX_HI : (w_lo_all + (k + 1) * dw_step);
-        double wm = 0.5 * (wL + wR), hw = up(0.5 * (wR - wL));
+        double wm = 0.5 * (wL + wR), hw = up(max(wR-wm,wm-wL));
         double v_rad_box = (wL >= 0.0) ? up(v_exit_max.hi) : r_v;
         Doubleton De;
         De.xhat = {r_u, a1m * r_u, wm};
@@ -776,7 +781,8 @@ OriginCert verify_origin_cylinder(
          << "], T_in in [" << T_in.lo << ", " << T_in.hi << "]\n"
          << "  Cube: T_cube >= " << T_cube_min.lo << ", w_exit <= " << w_exit_max.hi
          << ", v_exit <= " << v_exit_max.hi << ", kappa_exit <= " << kappa_exit.hi << "\n"
-         << "  Diagonal dominance for e2 (d_xi=0): (" << row1_dom.hi << ", " << row2_dom.hi << ") < 0\n"
+         << "  Raw cone outward lower = " << out_u.lo << ", seed upper = " << box_v.hi << ", " << box_w.hi << "\n"
+         << "  Raw transverse rows for du(T)=0: (" << row1_dom.hi << ", " << row2_dom.hi << ") < 0\n"
          << "  DF^{-1}(C^s) on S\\Gamma: [" << s_pre_S.lo << ", " << s_pre_S.hi << "] subset int(C^s)\n"
          << "  Exit 100 sub-boxes [-0.03125, " << W_EX_HI << "] -> z=27:\n"
          << "    U1 in [" << U1_all.lo << ", " << U1_all.hi << "], U(p+) in [" << Up_encl.lo << ", " << Up_encl.hi << "]\n"
@@ -1145,7 +1151,7 @@ int main(int argc, char** argv) {
                  << " intRet=" << interior_return_ok << " fullR=" << full_right_lo << "\n";
             return 1;
         }
-        cout << "[CERT 5: TRANSITIVITY / PURE HORIZONTAL C^u L.E.O.] PASS!\n"
+        cout << "[CERT 5: COVERING / PURE HORIZONTAL C^u L.E.O.] PASS!\n"
              << "  Global adapted expansion Lambda_* >= " << min_w_exp << " > 1.0\n"
              << "  Cut-zone (|U-U_gam|<=0.25) expansion Lambda_cut >= " << min_w_cut << " > 2.0\n"
              << "  Self-covering base cell r_self = " << r_self << ", bounded-step backward return to [-6.5, +6.5] certified.\n"
