@@ -1,1 +1,3 @@
 180 exact spectral checks passed
+Exact comparisons, root enclosure, hashing and telescoping constants passed
+1001 projection and 2002 recurrence identities passed
