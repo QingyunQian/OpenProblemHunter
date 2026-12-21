@@ -1,0 +1,4 @@
+Exact constants and all 16 CZ phase tables passed
+1 6 rays 15 pairs, orthogonal then by k: [3, 12]
+2 60 rays 1770 pairs, orthogonal then by k: [450, 360, 960]
+3 1080 rays 582660 pairs, orthogonal then by k: [170100, 15120, 120960, 276480]
