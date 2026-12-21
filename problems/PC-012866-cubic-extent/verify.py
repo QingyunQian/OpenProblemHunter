@@ -118,7 +118,7 @@ def check(n,edges,m,small=False):
         for i,j,k in product(range(m),repeat=3):
             assert D(X[i],Y[j],Z[k]) == int(i==j==k)
         supp = reduce(int.__or__,[*X,*Y,*Z],0)
-        assert supp.bit_count() <= 3*m*(6*m**3+m*m+1)
+        assert supp.bit_count() <= 6*m**3+3*m*(m*m+1)
         g,_ = forms([e for e in edges if all(supp & 1<<i for i in e)])
         for i,j,k in product(range(m),repeat=3):
             assert plus(g(v) for v in span([X[i],Y[j],Z[k]])) == int(i==j==k)

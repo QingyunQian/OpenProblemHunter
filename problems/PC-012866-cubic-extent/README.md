@@ -1,5 +1,7 @@
 # PC-12866 · When hereditary cubic hypergraph states have polynomial stabilizer extent
 
+**Revision.** The cubic equivalence and the stronger existential obstruction follow by combining earlier results. [The amended proof](proof.md) separates those deductions from the explicit algorithm, its improved cubic support bound and the bounded-pair higher-arity theorem.
+
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 Huai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver

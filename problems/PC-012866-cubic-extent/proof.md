@@ -2,6 +2,20 @@
 
 We address the **stabilizer extent** alternative in [PC-12866](https://openrsi.foundation/openrsi-physics/#commons/p/PC-12866). The classification is complete for maximum edge size three. The extension in §5 allows every fixed maximum edge size under a restriction on edges of size at least four. No sparseness assumption is imposed on triples. The sampling implication is one-sided, as the example in [#2954](https://github.com/OpenRSI-Foundation/physics-commons/issues/2954) makes important.
 
+## Priority and improved support bound
+
+**What follows from prior work.** Use binary logarithms. Write $M_x(y,z)=T(x,y,z)$. The order-two Pauli moment is $\mathbb E_x 2^{-\mathrm{rank} M_x}$ by [Kagamihara and Tsuchiya, Theorem 1, Eq. 12](https://arxiv.org/pdf/2602.23687v2). Adding degree at most two is a diagonal Clifford. Averaging $(-1)^{T(x,y,z)}$ first over $z$ and then over $y$ identifies that same moment with the bias, $2^{-\mathrm{AR}(T)}$. Hence [Haug, Lee and Kim, Eq. 10 at order two](https://arxiv.org/pdf/2305.19152v3) and the finite-field estimate in [Moshkovitz and Zhu, Section 1.2](https://arxiv.org/pdf/2603.11038v1) give
+$$
+\log_2\xi\ \ge\ \mathrm{AR}(T)/4\ \ge\ \mathrm{SR}(T)/20\ \ge\ c(T)/20 .
+$$
+For the last inequality, intersect the kernels of the linear factors in a slice decomposition across the three slots. Combined with the coset upper bound in Section 2 this already gives constant extent iff $c$ is bounded. Moreover [Draisma and Karam, Theorem 1.1 and Corollary 4.3](https://arxiv.org/pdf/2303.03485v1) give a stronger induced obstruction. For each growing integer $u$ choose a tensor exceeding the rank threshold $G_3(u)$. This is possible if $c$ is unbounded. Partition rank equals slice rank for triples. A coordinate restriction to $O(u^{3/2})$ positions per slot has slice rank above $u$. Take the union of the three sets. Its induced tensor still has rank above $u$ by restriction monotonicity. Its size $s$ tends to infinity since rank is at most $s$. Thus the induced examples have extent $\exp(\Omega(s^{2/3}))$, excluding polynomial growth. We credit the hereditary cubic equivalence and this stronger existential estimate to that combination.
+
+**Constructive contribution.** Section 3 returns actual binary maps giving the identity tensor or an explicit annihilating subspace, in $2^{O(m^2)}\mathrm{poly}(n)$ time. A high-slice-rank restriction alone does not supply either output. We can sharpen the support guarantee for those maps to
+$$
+ S'\le 6m^3+3m(m^2+1).
+$$
+Keep previously imposed rows first in elimination, extending the pivot list only when a new constraint is independent. Old pivot positions thus persist. In the low-rank branch, every saved vector is supported on the current pivots and at most $r+1$ free coordinates, $r=m^2$. Across all $3m$ selected vectors the union of pivot coordinates costs at most $6mr$ once. In the pencil branch all $x_i$, including after back substitution, share the initial $b+r+1$ coordinates. Each new $y_i,z_i$ costs at most $r+1$ coordinates. Since $1+2m\le3m$, this also satisfies the displayed bound. The code appends rows in this order and checks the tighter union bound. Thus the constructive alternative alone yields induced extent $\exp(\Omega(s^{1/3}))$ along a sequence when $c$ is unbounded. This remains weaker than the existential exponent above. The fixed-parameter maps and the pair-incidence theorem in Section 5 are the contributions claimed here. The latter uses restrictions of the higher-degree phase and a link argument beyond the cubic rank comparison.
+
 ## 1. Structural test
 
 Work over the binary field, using the algebraic normal form
