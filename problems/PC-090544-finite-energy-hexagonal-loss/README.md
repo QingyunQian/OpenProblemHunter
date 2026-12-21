@@ -7,7 +7,11 @@ $$1-F_e^{\rm opt}(g;V_g)=\left(\frac32+o(1)\right)
 
 In particular $c_*\ge\pi/\sqrt3$, four times the conservative achievable exponent in the question. The matching lower bound on error here is for these packets. A uniform converse for general encoders at this exponent is open.
 
-The theta-series prediction, including the six shortest vectors and factor $1/4$, is prior work of [Zheng, He, Lee, Noh and Jiang, Eqs. (14), (15), (22), (178)](https://arxiv.org/pdf/2412.06715v1). We give a direct proof for finite-energy states on a single joint small-loss/large-energy path. The argument bounds relative operators on the environment in operator norm and uses one bounded test for the converse. It requires no truncation of a perturbative fidelity series.
+The theta-series prediction, including the six shortest vectors and factor $1/4$, is prior work of [Zheng, He, Lee, Noh and Jiang, Eqs. (14), (15), (21), (22)](https://arxiv.org/pdf/2412.06715v1). We give a direct proof for finite-energy states on a single joint small-loss/large-energy path. The argument bounds relative operators on the environment in operator norm and uses one bounded test for the converse. It requires no truncation of a perturbative fidelity series.
+
+## Extension to varying energy
+
+The [energy-scaling theorem](energy.md) proves a joint formula for $0<1-t^2\le C_0g$ with fixed $C_0$. The same leading prefactor is achieved using $O(\log(1/g)/g^2)$ energy and the same exponent using $O(\log(1/g)/g)$ energy. At damping $1-t^2=cg$ for fixed $c>0$ the exact exponent for these encoders is $2A/(1+c+\sqrt{1+c})$. The proof uses a bounded thermal observable and a dimension-independent estimate on purification distance.
 
 ## Joint reference and input
 

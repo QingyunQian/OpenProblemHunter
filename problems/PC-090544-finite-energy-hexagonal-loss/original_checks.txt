@@ -1,0 +1,8 @@
+18 Fock/Kraus checks, maximum entry tolerance 1e-10
+comb 0.63 largest eigenvalue 1.0013386191615892 other magnitudes <= 1.827036960431851e-16
+comb 0.82 largest eigenvalue 0.9927721020639062 other magnitudes <= 1.9361661166250454e-14
+loss 0.1  relative tail 5.74e-07  overlap 0.956225274  squared-amplitude ratio 1.175608481
+loss 0.03  relative tail 2.14e-25  overlap 0.986505988  squared-amplitude ratio 1.054150810
+loss 0.01  relative tail 6.33e-78  overlap 0.995476435  squared-amplitude ratio 1.018116993
+loss 0.003  relative tail 9.86e-262  overlap 0.998640594  squared-amplitude ratio 1.005439767
+loss 0.001  relative tail 0  overlap 0.999546654  squared-amplitude ratio 1.001813626

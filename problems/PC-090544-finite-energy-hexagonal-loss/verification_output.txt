@@ -1,0 +1,6 @@
+12 finite oscillator comparisons passed
+lambda 0 scaled overlap 0.9999955 limit 1.0
+lambda 0.1 scaled overlap 0.9590333 limit 0.9590332
+lambda 1.0 scaled overlap 0.7558399 limit 0.7558377
+lambda 2.0 scaled overlap 0.6447515 limit 0.6447464
+5 linear damping exponent checks passed
