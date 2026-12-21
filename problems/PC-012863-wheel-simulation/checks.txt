@@ -1,0 +1,5 @@
+1024 boundary tensor entries passed
+43 complex contractions passed, including W7 joined to Q3
+15 phase retrievals passed, including zeros on the grid
+28 overlapping clique toggle sums passed
+12 three-child contractions passed
