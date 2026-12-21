@@ -1,0 +1,1 @@
+{"command": "python3 -B verify.py | diff -u check_output.txt - && python3 -B bounds.py", "started": "2026-12-21T21:24:35.064616+00:00", "ended": "2026-12-21T21:24:35.219773+00:00", "exit": 0, "output": "Advanced kernel lower bound 175/512 operator upper bound 1/1280 u/F lower bound 1638397/6553596\n", "err": ""}

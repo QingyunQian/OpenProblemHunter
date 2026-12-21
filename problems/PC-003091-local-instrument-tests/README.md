@@ -1,5 +1,9 @@
 # PC-3091 · Exact dual tests for prescribed instruments with restricted Fewster-Verch readout
 
+For fixed normal scattering data we give a readout criterion using known POVM duality. The new result is a quantitative obstruction for two massive Klein–Gordon fields with a specified compact bilinear coupling in 1+1 dimensions. A local readout receives a signal from one coupling region. For an independent mixture of two coherent preparations every such readout annihilates a particular unitary input on each branch, although the prescribed branches do not. The total channel and both effects are simultaneously realizable. Over this family the best branch map error can approach 1/2, the sharp coin upper bound.
+
+See the comparison with decision theory and the two-site obstruction in [the proof](proof.md). Run python3 -B bounds.py for the rational inequalities. The field result is analytic.
+
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver\
 Huai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver
 
