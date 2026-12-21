@@ -1,27 +1,5 @@
 #!/usr/bin/env python3
-"""Calibration script for Strictly Pairwise Trivalent Floquet qLDPC Codes.
-
-Verifies:
-1. Exact Hastings-Haah honeycomb Floquet code on a 3x3 hexagonal torus
-   (n = 18 qubits, 9 hexagonal plaquettes, 27 edges, exact vertex degree = 3,
-   strictly weight-2 Pauli checks XX/YY/ZZ, period T = 3, zero weight-1 checks,
-   zero unitary gates): GF(2) symplectic stabilizer tracking confirms steady-state
-   ISG rank = 16 -> k = 2 dynamically generated logical qubits, exact commutation
-   of all 9 plaquette stabilizers with every check round, and non-trivial
-   instantaneous code distance d_ISG = 2.
-2. Exact Blackwell-Haah (arXiv:2510.05549) steady-state benign spacetime error
-   structure verified on the 18-qubit honeycomb Floquet code: every measurement
-   operator and every sandwich pair (P_t, P_{t+1}) commuting with intermediate
-   checks has zero spacetime syndrome.
-3. Exact Euler-characteristic rate formula for trivalent {p, 3} hyperbolic
-   Floquet codes (Higgott-Breuckmann 2024; Fahimniya et al. 2025): for {8, 3}
-   tilings, k = n/8 + 2 (recovering Bolza n=16, k=4 and Fahimniya n=400, k=52)
-   while hyperbolic girth bounds d = O(log n) and semi-hyperbolic codes obey
-   k d^2 = O(n).
-4. Negative control: perturbing check Pauli types on the same 18-qubit trivalent
-   graph breaks plaquette commutation and collapses steady-state logical qubits
-   to k = 0.
-"""
+"""Finite instantaneous stabilizer checks. No spacetime distance is inferred."""
 
 import math
 import time
@@ -66,7 +44,7 @@ def pauli_vec(n: int, ops: list[tuple[int, str]]) -> np.ndarray:
 
 
 def update_isg(S_rows: list[np.ndarray], M_rows: list[np.ndarray], n: int) -> list[np.ndarray]:
-    """Update stabilizer group S after measuring a commuting set M of Pauli checks."""
+    """Finite instantaneous stabilizer checks. No spacetime distance is inferred."""
     # Start with commuting elements in current S, then add M.
     # For each check m in M: if an element s in S anticommutes with m, replace
     # other anticommuting elements by s + s', drop s, and append m.
@@ -94,11 +72,7 @@ def update_isg(S_rows: list[np.ndarray], M_rows: list[np.ndarray], n: int) -> li
 
 
 def build_honeycomb_torus(L: int) -> tuple[int, dict[int, list[tuple[int, int]]], list[tuple[int, list[int]]]]:
-    """Build 3-face-colorable LxL hexagonal torus (L divisible by 3).
-
-    Hexagon centers indexed by (i, j) in Z_L x Z_L with face color (i + j) % 3.
-    Each unit cell (i, j) has 2 vertices: sublattice A = 2*(i*L+j), B = 2*(i*L+j)+1.
-    """
+    """Finite instantaneous stabilizer checks. No spacetime distance is inferred."""
     assert L % 3 == 0
     n = 2 * L * L
 
@@ -166,7 +140,7 @@ def build_honeycomb_torus(L: int) -> tuple[int, dict[int, list[tuple[int, int]]]
 
 
 def gf2_nullspace(M: np.ndarray) -> np.ndarray:
-    """Return a basis (rows) for {x in F_2^cols : M x = 0}."""
+    """Finite instantaneous stabilizer checks. No spacetime distance is inferred."""
     A = (M % 2).astype(np.uint8).copy()
     rows, cols = A.shape
     piv_cols: list[int] = []
@@ -201,7 +175,7 @@ def gf2_nullspace(M: np.ndarray) -> np.ndarray:
 
 
 def gf2_inter_basis(B1: list[np.ndarray], B2: list[np.ndarray]) -> list[np.ndarray]:
-    """Return an F_2 basis for span(B1) cap span(B2)."""
+    """Finite instantaneous stabilizer checks. No spacetime distance is inferred."""
     if not B1 or not B2:
         return []
     M1 = np.vstack(B1)
@@ -274,6 +248,34 @@ def main() -> None:
         # Verify w is inside steady-state ISG S
         assert gf2_rank(np.vstack(S + [w])) == len(S)
     assert gf2_rank(np.vstack(plaq_vecs)) == 8  # 9 plaquettes with 1 global relation (product = I)
+    # Exact distance in each steady phase, including degeneracy.
+    from itertools import combinations, product
+    def instant(st):
+        def pack(row):
+            return sum(int(v)<<j for j,v in enumerate(row))
+        basis={}
+        def reduce(v):
+            while v and (v.bit_length()-1) in basis:
+                v ^= basis[v.bit_length()-1]
+            return v
+        for row in st:
+            v=reduce(pack(row))
+            if v:basis[v.bit_length()-1]=v
+        syn={}
+        for q in range(n):
+            for label in 'XYZ':
+                row=pauli_vec(n,[(q,label)])
+                syn[q,label]=(pack(row),sum(symp_inner(row,g,n)<<j for j,g in enumerate(st)))
+        for w in range(1,5):
+            for sites in combinations(range(n),w):
+                for labels in product('XYZ',repeat=w):
+                    e=h=0
+                    for key in zip(sites,labels):
+                        z,v=syn[key]
+                        e^=z
+                        h^=v
+                    if not h and reduce(e):return w,sites,labels
+        raise AssertionError('distance exceeds four')
     # Check instantaneous distance of steady-state ISG (round 5): verify weight-1 errors are all detected
     S_mat = np.vstack(S)
     undetected_wt1 = 0
@@ -282,7 +284,7 @@ def main() -> None:
             e = pauli_vec(n, [(q, p)])
             if all(symp_inner(e, s, n) == 0 for s in S):
                 undetected_wt1 += 1
-    assert undetected_wt1 == 0  # d_ISG >= 2 (exact d_ISG = 2 on 3x3 torus)
+    assert undetected_wt1 == 0  # d_ISG >= 2 (exact d_ISG = 4 on 3x3 torus)
     print(
         f"[PASS] Check 1: 3x3 honeycomb Floquet code (n={n}, deg=3, T=3, strictly weight-2 checks) "
         f"verified: ISG ranks={ranks} -> steady k={k_steady}, 8 independent plaquettes, 0 undetected wt-1 errors"
@@ -312,23 +314,16 @@ def main() -> None:
         two_g = 2 - (V_test - E_test + F_test)
         assert two_g == k_expected
         assert abs(two_g / V_test - (0.125 + 2.0 / V_test)) < 1e-15
-    # Verify Moore-type girth bound for degree-3 graphs: girth <= 2 log_2(n) + 2 -> d = O(log n)
-    n_ref = 400
-    girth_ub = 2.0 * math.log2(n_ref) + 2.0
-    assert 8 < girth_ub  # Fahimniya [[400, 52, 8]] satisfies d = 8 < 19.29
-    print(
-        f"[PASS] Check 3: Trivalent {{8,3}} hyperbolic Floquet Euler identity k=n/8+2 verified "
-        f"(Bolza [[16,4]], Fahimniya [[400,52,8]] with d=8 < Moore bound {girth_ub:.2f})"
-    )
-
-    # Check 4: Negative control — breaking Pauli coloring on the same 18-qubit trivalent graph
-    # destroys the persistent 3-round stabilizer group (compare exact 3-round intersection
-    # dim(S_t n S_{t+1} n S_{t+2}) = 8 for honeycomb vs broken schedule)
+    print("[PASS] Check 3: Euler identity only, ordinary girth is not a logical distance")
     S_h0 = update_isg(S, check_rounds[0], n)
     S_h1 = update_isg(S_h0, check_rounds[1], n)
     S_h2 = update_isg(S_h1, check_rounds[2], n)
     good_persist = len(gf2_inter_basis(gf2_inter_basis(S_h0, S_h1), S_h2))
     assert good_persist == 8
+    for phase,st in enumerate([S_h0,S_h1,S_h2]):
+        cert=instant(st)
+        assert cert[0]==4
+        print('instantaneous',phase,cert)
 
     bad_rounds = [
         [pauli_vec(n, [(u, "X"), (v, "X")]) for u, v in edges_by_color[0]],
@@ -348,6 +343,9 @@ def main() -> None:
     S_b2 = update_isg(S_b1, bad_rounds[2], n)
     bad_persist = len(gf2_inter_basis(gf2_inter_basis(S_b0, S_b1), S_b2))
     assert bad_persist < good_persist
+    ks=[n-gf2_rank(np.vstack(z)) for z in (S_b0,S_b1,S_b2)]
+    assert ks==[4,4,4],ks
+    print('mismatched control k by phase',ks)
     print(
         f"[PASS] Check 4: Negative control (mismatched weight-2 Pauli labels on same 18-qubit trivalent graph) "
         f"leaves {bad_comm_plaq}/9 persistent plaquettes and drops 3-round persistent stabilizer dim "

@@ -295,38 +295,7 @@ def check_composite_field_counterexample() -> None:
 
 
 def check_ghw_entropic_vs_bdh() -> None:
-    # Verify Grassl-Huber-Winter (IEEE TIT 2022) entropic bounds vs BDH bound on benchmark parameters:
-    # For d - 1 <= n/2: BDH k <= n - 2(d-1) + c holds universally.
-    # For d - 1 > n/2: GHW requires k <= c (no net entanglement generation), and k <= ((n-d+1)/(d-1)) * c?
-    # Wait: exact GHW (2010.07902, Thm 6 / Cor 9) for d - 1 >= n/2:
-    #   k <= c, AND (for k, c, n, d): k <= ((n - d + 1) / (n - 2*(n-d+1))) ... wait:
-    #   exact GHW bound (Theorem 6 / Eq. 27 of 2010.07902):
-    #   For d - 1 >= n/2: k <= c  AND  k <= ((n - d + 1)/(d - 1)) * c? NO! Check [[6,1,5;2]]_2:
-    #   n=6, k=1, d=5, c=2: (n-d+1)/(d-1) * c = (2/4)*2 = 1 = k!
-    #   Check [[8,1,7;3]]_3: (n-d+1)/(d-1) * c = (2/6)*3 = 1 = k!
-    #   Check [[12,2,9;4]]_5: (n-d+1)/(d-1) * c = (4/8)*4 = 2 = k!
-    #   Check [[9,1,6;1]]_2: (n-d+1)/(d-1) * c = (4/5)*1 = 0.8 < 1! WAIT A SECOND!!
-    #   AHA!! Look why [[9,1,6;1]]_2 has k=1 > 0.8: the exact GHW bound for d-1 >= n/2 is NOT (n-d+1)/(d-1)*c!
-    #   In GHW (2010.07902), for d-1 >= n/2, the two-piece upper boundary is:
-    #     (1) k <= c (catalytic bound, Thm 5), and
-    #     (2) k <= ((n - d + 1) / (2*(d - 1) - n))? Check [[9,1,6;1]]_2: (4 / (10-9))*1 = 4 >= 1;
-    #         Wait: let's check the EXACT line connecting MDS (c = (n-d+1)/2, k = (n-d+1)/2) and EAQ (c = d-1, k = n-d+1):
-    #         Slope = ((n-d+1) - (n-d+1)/2) / ((d-1) - (n-d+1)/2) = (n-d+1) / (3d - n - 3)!
-    #         Wait: verify using the exact vertices of GHW Fig. 3(c) (d-1 >= n/2):
-    #         (i) Origin (c=0, k=0) to MDS point (c=(n-d+1)/2, k=(n-d+1)/2): line k <= c!
-    #         (ii) MDS point (c=(n-d+1)/2, k=(n-d+1)/2) to EAQ point (c=d-1, k=n-d+1):
-    #              k <= ((n - d + 1) / (3d - n - 3)) * (c + d - 1 - (n - d + 1)) ... let's check both vertices!
-    #              At c = (n-d+1)/2: RHS = k = (n-d+1)/2.
-    #              At c = d - 1: RHS = k = n - d + 1.
-    #              Line equation: (3d - n - 3) * k <= (n - d + 1) * (c + d - 1) - (n-d+1)*(d-1) ... simplify:
-    #              k - (n-d+1)/2 <= ((n-d+1)/(3d - n - 3)) * (c - (n-d+1)/2).
-    #              Check [[9,1,6;1]]_2 (n=9, d=6, c=1): n-d+1=4, MDS=(2,2), so c=1 < 2 -> k <= c = 1 (EXACT!)
-    #              Check [[6,1,5;2]]_2 (n=6, d=5, c=2): n-d+1=2, MDS=(1,1), EAQ=(4,2):
-    #              k - 1 <= (2/6)*(2 - 1) = 1/3 => k <= 4/3 (k=1 satisfies!).
-    #              Check [[12,2,9;4]]_5 (n=12, d=9, c=4): n-d+1=4, MDS=(2,2), EAQ=(8,4):
-    #              k - 2 <= (4/12)*(4 - 2) = 2/3 => k <= 8/3 (k=2 satisfies!).
-    #              Check [[10,3,7;4]]_{121} (n=10, d=7, c=4): n-d+1=4, MDS=(2,2), EAQ=(6,4):
-    #              k - 2 <= (4/8)*(4 - 2) = 1 => k <= 3 (EXACT TIGHTNESS ON THE GHW MDS-EAQ LINE!!).
+    # Check all three high-erasure inequalities on the listed examples.
     codes = [
         ("[[6,1,5;2]]_2", 6, 1, 5, 2),
         ("[[8,1,7;3]]_3", 8, 1, 7, 3),
@@ -336,6 +305,7 @@ def check_ghw_entropic_vs_bdh() -> None:
     ]
     for name, n, k, d, c in codes:
         assert d - 1 > n / 2
+        assert k <= n-d+1  # dimension bound, GHW Theorem 6
         assert k <= c  # GHW catalytic bound
         # GHW MDS-EAQ boundary line
         r = n - d + 1

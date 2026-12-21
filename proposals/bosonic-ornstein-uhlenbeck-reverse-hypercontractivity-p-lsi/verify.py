@@ -207,10 +207,11 @@ def check_anisotropic_negative_control() -> None:
     # GNS-symmetric iff r1 = r2; exact CMLSI constant = r1 + r2 - (nu / sqrt(nu^2 - 1)) * |r1 - r2|.
     beta = 1.0
     nu = 1.0 / math.tanh(0.5 * beta)
-    # Isotropic (GNS-symmetric): r1 = r2 = sinh(beta/2)/2 -> CMLSI = sinh(beta/2) = 2 * alpha_1
-    r_iso = 0.5 * math.sinh(0.5 * beta)
+    # Isotropic (GNS-symmetric): r1 = r2 = sinh(beta/2) -> CMLSI = 2*sinh(beta/2) = 4 * alpha_1
+    r_iso = math.sinh(0.5 * beta)
     cmlsi_iso = 2.0 * r_iso
-    assert abs(cmlsi_iso - 2.0 * f_p(beta, 1.0)) < 1e-14
+    assert abs(cmlsi_iso-1.04219061)<5e-9
+    assert abs(cmlsi_iso - 4.0 * f_p(beta, 1.0)) < 1e-14
 
     # Anisotropic (non-GNS-symmetric) negative control: r1 = 1.0, r2 = 0.2
     r1, r2 = 1.0, 0.2
@@ -228,7 +229,7 @@ def check_anisotropic_negative_control() -> None:
 
     print(
         f"[Check 4] GNS-symmetric vs anisotropic Gaussian QMS control (beta={beta}, nu={nu:.4f}): "
-        f"isotropic CMLSI={cmlsi_iso:.6f} == 2*alpha_1; "
+        f"isotropic CMLSI={cmlsi_iso:.6f} == 4*alpha_1; "
         f"anisotropic (r1=1.0, r2=0.2) CMLSI={cmlsi_aniso:.6f} < 2*min(r1,r2)=0.4; "
         f"Liu-Wan-Wu reverse curve stalls at p -> 1/2^+ (p(20)={p_late:.6f}) (PASS)"
     )

@@ -1,7 +1,11 @@
 === CALIBRATION: Strictly Pairwise Trivalent Floquet qLDPC Codes ===
 [PASS] Check 1: 3x3 honeycomb Floquet code (n=18, deg=3, T=3, strictly weight-2 checks) verified: ISG ranks=[9, 12, 14, 16, 16, 16] -> steady k=2, 8 independent plaquettes, 0 undetected wt-1 errors
 [PASS] Check 2: Blackwell-Haah benign spacetime error invariants verified (round-t measurement insertions and commuting sandwich pairs produce zero net syndrome)
-[PASS] Check 3: Trivalent {8,3} hyperbolic Floquet Euler identity k=n/8+2 verified (Bolza [[16,4]], Fahimniya [[400,52,8]] with d=8 < Moore bound 19.29)
+[PASS] Check 3: Euler identity only, ordinary girth is not a logical distance
+instantaneous 0 (4, (0, 1, 3, 4), ('Y', 'Y', 'Y', 'Y'))
+instantaneous 1 (4, (0, 1, 3, 4), ('Y', 'Y', 'Y', 'Y'))
+instantaneous 2 (4, (0, 1, 2, 4), ('Z', 'Z', 'Z', 'Z'))
+mismatched control k by phase [4, 4, 4]
 [PASS] Check 4: Negative control (mismatched weight-2 Pauli labels on same 18-qubit trivalent graph) leaves 0/9 persistent plaquettes and drops 3-round persistent stabilizer dim from 8 (honeycomb) to 5
-Calibration completed in 0.0930s
+Calibration completed in 0.1826s
 ALL CHECKS PASSED

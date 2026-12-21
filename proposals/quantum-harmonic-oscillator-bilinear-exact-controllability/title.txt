@@ -1,1 +1,1 @@
-[New problem] Is the one-dimensional bilinear quantum harmonic oscillator locally or globally exactly controllable?
+[New problem] Small-control local exact reachability of the harmonic oscillator ground state with a step potential

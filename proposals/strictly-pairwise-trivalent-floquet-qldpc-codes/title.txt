@@ -1,1 +1,1 @@
-[New problem] Do strictly two-body Pauli measurement Floquet codes on trivalent graphs achieve constant rate and linear spacetime distance?
+[New problem] Can fixed-label trivalent three-round Pauli measurements support positive rate and polynomial spacetime distance?

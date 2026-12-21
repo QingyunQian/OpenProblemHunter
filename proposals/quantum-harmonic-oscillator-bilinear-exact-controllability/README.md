@@ -1,18 +1,45 @@
-# Local and Global Exact Controllability of the One-Dimensional Bilinear Quantum Harmonic Oscillator
+# Small-control local exact reachability of the harmonic oscillator ground state with a step potential
 
-This proposal formalizes the longstanding infinite-dimensional quantum control open problem of whether the one-dimensional **bilinear quantum harmonic oscillator**
-$$i\partial_t \psi(t, x) = (-\partial_{xx} + x^2)\psi(t, x) + u(t)\,\mu(x)\,\psi(t, x), \qquad x \in \mathbb{R},$$
-driven by a scalar real control $u \in L^2(0, T; \mathbb{R})$ and a non-quadratic bounded spatial coupling potential $\mu(x)$ (such as a step potential $\mu = \mathbf{1}_{[a, +\infty)}$ or smooth localized potential), is **locally or globally exactly controllable** on the $L^2(\mathbb{R})$ unit sphere in a dense Hermite–Sobolev space (such as the weighted Hermite space $H_{h, a}$ of Boussaïd and Duca, `arXiv:2504.16641`, 2025, where global exact controllability of the *linearized* system holds for $T > \pi$, yet nonlinear exact controllability remains open because the harmonic eigenvalues $\lambda_k = 2k + 1$ are uniformly spaced rather than quadratically growing as in the 1D infinite square well).
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | proposer
 
-## Contents
+## Statement
 
-- `title.txt` — Proposal issue title.
-- `issue.md` — Full 12-heading Physics Commons `[New problem]` submission matching `submit-problem.yml`.
-- `verify.py` — Exact analytical and numerical calibration verifying: (1) the Mirrahimi–Rouchon (2004) dipolar non-controllability obstruction ($\mu(x) = x$, CCR error `5.19e-14`, coherent-state fidelity `0.999999999990`, $|\langle 1|\psi(T)\rangle|^2 = 0.340280 \le e^{-1} = 0.367879$); (2) the exact step-potential Hermite coupling identity $\langle \phi_k, \mathbf{1}_{[a, \infty)} \phi_0 \rangle = \phi_0(a)\phi_{k-1}(a)/\sqrt{2k}$ verified to `9.71e-17` over $k = 1..12$ at $a = 0.37$, plus the $a = 0$ parity-decoupling negative control (`5.98e-17`); (3) the exact Nyquist minimal-time threshold $T_* = \pi$ of the linearized harmonic-oscillator moment problem (`lmin = pi`, `cond = 1.000000` at $T = \pi$ vs. `lmin = 5.95e-07`, `cond = 5.28e+06` at $T = 0.75\pi$) contrasted with the 1D infinite square well (`lmin = 0.1944`, `cond = 1.720` even at $T = 0.25$); and (4) full $\mathfrak{u}(6)$ Lie-algebra generation (`dim = 36`) by $\{iH, i\mathbf{1}_{[a, \infty)}\}$ on 6 Hermite modes (`< 1.4 s`).
-- `verification_output.txt` — Captured deterministic stdout from running `verify.py`.
+Let $H=-\partial_x^2+x^2$ on the line, with normalized real Hermite functions $\phi_j$ of eigenvalues $2j+1$, $j\ge0$. Use the single step $\mu=1_{[\pi,\infty)}$ and the mild equation $i\dot\psi=(H+u(t)\mu)\psi$, $\psi(0)=\phi_0$, with real $u\in L^2(0,T)$. Set $b_j=\langle\phi_j,\mu\phi_0\rangle$. In the space $Y$ of vectors with finite norm $\|z\|_Y^2=\sum_{j\ge0}|z_j/b_j|^2$ use the physical $L^2$ unit sphere and keep the global phase.
 
-## Running the verification suite
+For every fixed $T>\pi$ and every $\epsilon>0$, is there a $\delta>0$ such that every unit vector $z\in Y$ with $\|z-e^{-iT}\phi_0\|_Y<\delta$ is exactly $\psi(T)$ for some $\|u\|_2<\epsilon$? No extra frequency control is available.
 
-```bash
-python3 -W error -B verify.py
-```
+## Best known result
+
+Integration gives $b_j=\phi_0(\pi)\phi_{j-1}(\pi)/\sqrt{2j}$ for $j\ge1$, nonzero by transcendence of the endpoint, and $b_0>0$. The derivative in interaction coordinates has entries $-i b_j\int_0^T u(t)e^{2ijt}dt$. After adjoining conjugate negative frequencies the real Fourier series on $[0,\pi]$ solves the full tangent moment problem, and extension by zero covers larger T. For shorter T the zero extension must vanish on a nonempty interval and cannot realize arbitrary Fourier data. Thus the linear threshold is inclusive. This refines the time convention in the comparison with Boussaïd and Duca §5 and says nothing decisive about nonlinear surjectivity.
+
+For smooth bounded couplings with all derivatives bounded the ground-state flow preserves all Hermite orders, obstructing a full finite-order target neighborhood. Even potentials preserve parity. Approximate-control results need the corresponding coupling and spectral hypotheses. Beauchard–Pozzoli Theorem 2 uses an additional frequency input. The Beauchard–Laurent square-well comparison uses $x^2$ (Remark 2) since $x$ misses odd excited indices in the one-based convention.
+
+## Why it matters
+
+The resonant oscillator admits a transparent linear moment inversion but the step multiplier has poor regularity. A local inverse for the actual state, including the phase, would address a different issue from density of reachable states.
+
+## How an answer can be checked
+
+Prove the displayed assertion or give one fixed T above π and a positive control budget for which there are unreachable unit targets arbitrarily close in Y. Failure of differentiability in Y alone would not refute reachability. Global control and the nonlinear minimum time are outside this question.
+
+## Sources
+
+- J. M. Ball, J. E. Marsden, and M. Slemrod, *Controllability for distributed bilinear systems*, SIAM J. Control Optim. **20**(4), 575–597 (1982), https://doi.org/10.1137/0320042.
+- M. Mirrahimi and P. Rouchon, *Controllability of quantum harmonic oscillators*, IEEE Trans. Autom. Control **49**(5), 745–747 (2004), https://doi.org/10.1109/tac.2004.825966.
+- K. Beauchard, *Local controllability of a 1-D Schrödinger equation*, J. Math. Pures Appl. **84**(7), 851–956 (2005), https://doi.org/10.1016/j.matpur.2005.02.005.
+- K. Beauchard and J.-M. Coron, *Controllability of a quantum particle in a moving potential well*, J. Funct. Anal. **232**(2), 328–389 (2006), https://doi.org/10.1016/j.jfa.2005.03.021.
+- R. Illner, H. Lange, and H. Teismann, *Limitations on the control of Schrödinger equations*, ESAIM: Control Optim. Calc. Var. **12**(4), 615–635 (2006), https://doi.org/10.1051/cocv:2006014.
+- T. Chambrion, P. Mason, M. Sigalotti, and U. Boscain, *Controllability of the discrete-spectrum Schrödinger equation driven by an external field*, Ann. Inst. Henri Poincaré C, Anal. Non Linéaire **26**(1), 329–349 (2009), https://doi.org/10.1016/j.anihpc.2008.05.001, https://arxiv.org/abs/0801.4893.
+- K. Beauchard and C. Laurent, *Local controllability of 1D linear and nonlinear Schrödinger equations with bilinear control*, J. Math. Pures Appl. **94**(5), 520–554 (2010), https://doi.org/10.1016/j.matpur.2010.04.001, https://arxiv.org/abs/1001.3288.
+- U. Boscain, M. Caponigro, T. Chambrion, and M. Sigalotti, *A weak spectral condition for the controllability of the bilinear Schrödinger equation with application to the control of a rotating planar molecule*, Commun. Math. Phys. **311**(2), 423–455 (2012), https://doi.org/10.1007/s00220-012-1441-z.
+- N. Boussaïd, M. Caponigro, and T. Chambrion, *Weakly coupled systems in quantum control*, IEEE Trans. Autom. Control **58**(9), 2205–2216 (2013), https://doi.org/10.1109/tac.2013.2255948.
+- K. Beauchard and M. Morancey, *Local controllability of 1D Schrödinger equations with bilinear control and minimal time*, Math. Control Relat. Fields **4**(2), 125–160 (2014), https://doi.org/10.3934/mcrf.2014.4.125, https://arxiv.org/abs/1208.5393.
+- U. Boscain, M. Sigalotti, and D. Sugny, *Introduction to the Pontryagin Maximum Principle for quantum optimal control*, PRX Quantum **2**(3), 030203 (2021), https://doi.org/10.1103/prxquantum.2.030203, https://arxiv.org/abs/2010.09368.
+- K. Beauchard and E. Pozzoli, *Examples of small-time controllable Schrödinger equations* (2024), https://arxiv.org/abs/2407.05698.
+- N. Boussaïd and A. Duca, *$H^1$ local exact controllability of some one-dimensional bilinear Schrödinger equations* (2025), https://arxiv.org/abs/2504.16641.
+
+## Reproduction
+
+Codex assisted with research, reformulation and Python calibration. The accompanying checks illustrate the stated baselines and do not decide the question.
+
+Run `python3 -B verify.py` in this directory with the dependencies imported in that file. Earlier trajectory files, where present, document the original investigation. This revision supersedes earlier claims.
