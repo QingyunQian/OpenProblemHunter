@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenProblemHunter</title>
+<meta name="description" content="Proofs, counterexamples and rigorous bounds for open problems in physics.">
+<meta name="theme-color" content="#070b09">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M8 2h16l6 6v16l-6 6H8l-6-6V8z' fill='%2300f554'/><circle cx='16' cy='16' r='6' fill='%23070b09'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500&family=Hanken+Grotesk:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="particles" aria-hidden="true"></canvas>
+
+<header>
+  <a class="brand" href="#top">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 2h16l6 6v16l-6 6H8l-6-6V8z"/><circle cx="16" cy="16" r="5"/></svg>
+    <span>OpenProblemHunter</span>
+  </a>
+  <nav id="nav" aria-label="Fields"></nav>
+  <a class="button" href="https://github.com/QingyunQian/OpenProblemHunter">GitHub</a>
+</header>
+
+<main id="top">
+  <section class="hero" data-shape="wave">
+    <h1><em>Settling open problems</em> in physics</h1>
+    <p>Proofs, counterexamples and rigorous bounds, from quantum codes to black holes.</p>
+    <a class="button" href="#qi">See the results <span aria-hidden="true">→</span></a>
+  </section>
+  <dl class="stats" id="stats"></dl>
+  <div id="fields"></div>
+</main>
+
+<footer data-shape="wave">
+  <p>Text and data CC BY 4.0. Code Apache-2.0.</p>
+  <p><a href="https://github.com/QingyunQian/OpenProblemHunter">Repository</a> <a href="https://github.com/OpenRSI-Foundation/physics-commons">Physics Commons</a></p>
+</footer>
+
+<script src="data.js"></script>
+<script src="page.js"></script>
+<script src="particles.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMath()"></script>
+</body>
+</html>
