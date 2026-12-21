@@ -1,5 +1,7 @@
 # PC-90447 · Linear growth from a fixed target level and period
 
+The [redacted original-session export](trace/original-session.jsonl) supplements the work log. See [event index](trace/README.md) for scope and omissions.
+
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver\
 Huai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver
 
