@@ -1,0 +1,4 @@
+Ordered small cluster checks 26656
+144 1518 98 968/9 reduction 23629/1000 percent
+288 6357 303 51984/143 reduction 22691/1000 percent
+512 20675 859 8381/8 reduction 23297/1000 percent

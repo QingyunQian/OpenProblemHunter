@@ -1,0 +1,3 @@
+144 968/9 {'ball': 1420, 'cases': 1518, 'origin': 31, 'sparse': 67}
+288 51984/143 {'ball': 6054, 'cases': 6357, 'origin': 92, 'sparse': 211}
+512 8381/8 {'ball': 19816, 'cases': 20675, 'origin': 286, 'sparse': 573}
