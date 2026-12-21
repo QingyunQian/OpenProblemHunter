@@ -12,7 +12,7 @@ STAGE 0: EXACT SYMBOLIC VERIFICATION (SymPy)
 [PASS] Exact Fock+thermal formula: B_sigma = 4*s^2/(1+2*n_th+2*s^2)^2 * (1/2 + n_th + s^2 - p)
 [PASS] Exact anisotropic even cat formula verified symbolically + 25-digit quadrature (err < 1e-22)
 [PASS] Exact tail IBP constant for |psi(u)|: (2 + 4*e^(-3/2))/u^2 = 2.892521/u^2
-Stage 0 complete in 2.73 s.
+Stage 0 complete in 7.19 s.
 
 ==============================================================================
 STAGE 1: RIGOROUS 30-DIGIT mpmath.iv CERTIFICATION OF GLOBAL DAWSON CONSTANTS
@@ -23,7 +23,7 @@ STAGE 1: RIGOROUS 30-DIGIT mpmath.iv CERTIFICATION OF GLOBAL DAWSON CONSTANTS
        C_off  = sup|psi'| in [1.035370722, 1.037799398]  (tail <= 0.09792)
        C_gain = sup|u*psi'| in [1.040790367, 1.044135554]  (tail <= 0.31250)
        C_var  = sup|2psi+u*psi'| == 2 (exact Fourier proof; interval scan <= 2.0)
-Stage 1 complete in 1.22 s.
+Stage 1 complete in 2.88 s.
 
 ==============================================================================
 STAGE 2: OPTIMAL TEMPORAL FILTER + FULL PARAMETRIC FEASIBILITY REGION
@@ -52,13 +52,13 @@ STAGE 2: OPTIMAL TEMPORAL FILTER + FULL PARAMETRIC FEASIBILITY REGION
 
 --- Certified Decohered Schrodinger Cat Table (with full cal budget) ---
 [PASS] Cat (V=0.0678) x0=2.0, v=1.0, nth=0.00 (sx2=0.43,sp2=0.124): B in [-0.04621,-0.04621], Delta_sys <= 0.00620, N_cert =    40,144
-[PASS] Cat (V=0.0678) x0=2.0, v=0.7, nth=0.00 (sx2=0.33,sp2=0.124): B in [-0.02893,-0.02893], Delta_sys <= 0.00631, N_cert =   182,970
-[PASS] Cat (V=0.0678) x0=2.5, v=0.7, nth=0.00 (sx2=0.48,sp2=0.110): B in [-0.03400,-0.03400], Delta_sys <= 0.00732, N_cert =   141,849
-[PASS] Cat (V=0.0678) x0=2.5, v=0.5, nth=0.00 (sx2=0.43,sp2=0.110): B in [-0.02266,-0.02266], Delta_sys <= 0.00736, N_cert =   858,465
-[PASS] Cat (V=0.0678) x0=2.5, v=0.8, nth=0.05 (sx2=0.38,sp2=0.116): B in [-0.02105,-0.02105], Delta_sys <= 0.00676, N_cert =   905,915
-[PASS] Cat (V=0.0256) x0=2.5, v=0.5, nth=0.00 (sx2=0.45,sp2=0.062): B in [-0.03128,-0.03128], Delta_sys <= 0.00642, N_cert =    98,638
-[PASS] Cat (V=0.0256) x0=3.0, v=0.6, nth=0.00 (sx2=0.70,sp2=0.055): B in [-0.03944,-0.03944], Delta_sys <= 0.00751, N_cert =    61,147
-Stage 2 complete in 0.07 s.
+[PASS] Cat (V=0.0678) x0=2.0, v=0.7, nth=0.00 (sx2=0.33,sp2=0.124): B in [-0.02908,-0.02908], Delta_sys <= 0.00631, N_cert =   179,497
+[PASS] Cat (V=0.0678) x0=2.5, v=0.7, nth=0.00 (sx2=0.48,sp2=0.110): B in [-0.03402,-0.03402], Delta_sys <= 0.00732, N_cert =   141,561
+[PASS] Cat (V=0.0678) x0=2.5, v=0.5, nth=0.00 (sx2=0.43,sp2=0.110): B in [-0.02268,-0.02268], Delta_sys <= 0.00736, N_cert =   853,762
+[PASS] Cat (V=0.0678) x0=2.5, v=0.8, nth=0.05 (sx2=0.38,sp2=0.116): B in [-0.02106,-0.02106], Delta_sys <= 0.00676, N_cert =   903,964
+[PASS] Cat (V=0.0256) x0=2.5, v=0.5, nth=0.00 (sx2=0.45,sp2=0.062): B in [-0.03131,-0.03131], Delta_sys <= 0.00642, N_cert =    98,316
+[PASS] Cat (V=0.0256) x0=3.0, v=0.6, nth=0.00 (sx2=0.70,sp2=0.055): B in [-0.03944,-0.03944], Delta_sys <= 0.00751, N_cert =    61,137
+Stage 2 complete in 0.17 s.
 
 ==============================================================================
 STAGE 3: DISCRETE-ANGLE 7-POINT HEXAGONAL BOCHNER SOS WITNESS (6 ANGLES)
@@ -68,27 +68,30 @@ STAGE 3: DISCRETE-ANGLE 7-POINT HEXAGONAL BOCHNER SOS WITNESS (6 ANGLES)
 [PASS] 7-pt Hex SOS (p=0.90, r=2.2, c=+1/2, 6 angles): B in [-1.19318,-1.19318], L1 <= 18.403, N_ideal(99%/99%) = 10,084
 [PASS] 7-pt Hex SOS (p=0.80, r=2.2, c=+1/2, 6 angles): B in [-0.47447,-0.47447], L1 <= 18.403, N_ideal(99%/99%) = 63,767
 [PASS] 7-pt Hex SOS (p=0.75, r=2.2, c=+1/2, 6 angles): B in [-0.11512,-0.11512], L1 <= 18.403, N_ideal(99%/99%) = 1,083,258
-Stage 3 complete in 0.00 s.
+Stage 3 complete in 0.01 s.
 
+phase pi/3 gain only, V 0.0 ideal 2.7284841053187847e-12 unguarded mean -1.9999999999932476
+phase pi/3 gain only, V 0.06779 ideal 2.7284841053187847e-12 unguarded mean -1.9999179675327348
+all 9 settings checked, clipped score span 36.806389977835245
 ==============================================================================
 STAGE 4: END-TO-END MONTE CARLO & ADVERSARIAL NULL STRESS TESTS
 ==============================================================================
-[PASS] Stress 4A (Classical bimodal cat-marginal null, 20 trials x 50000): 0/20 false certifications (last mean=+0.00919)
+[PASS] Stress 4A (Classical bimodal null, 20 trials x 50000): 0/20 false certifications (last mean=+0.00919)
 [PASS] Stress 4B (Titov #3341 m=1000, 0.05% gain attack): unguarded #2997=-2.0 (fooled!), adaptive penalty=+2.0 (blocked!), Gaussian-Dawson mean=-0.000001 (bound=0.00089, 100% immune!)
 [PASS] Stress 4C (Miscalibrated V_true=0.00 vs V_nom=0.0678): mean=+0.00114 (> 0, 0 false certs)
 [PASS] Stress 4C (Miscalibrated V_true=0.25 vs V_nom=0.0678): mean=+0.01796 (> 0, 0 false certs)
 [PASS] Quantum 4D-1 (Lossy Fock p=0.80, N=35,000, V=0.0678 + cal errors): mean=-0.05070, upper_99%_CI=-0.02801 < 0 (CERTIFIED!)
 [PASS] Quantum 4D-2 (Decohered Cat x0=2.5, v=0.7, N=80,000, V=0.0678 + cal errors): mean=-0.03446, upper_99%_CI=-0.01289 < 0 (CERTIFIED!)
-Stage 4 complete in 0.26 s.
+Stage 4 complete in 0.59 s.
 
 ==============================================================================
 STAGE 5: NEGATIVE CONTROLS
 ==============================================================================
 [PASS] Control 1 (non-negative Fock mixture p=0.50): B_sigma > 0 strictly for all sigma > 0
 [PASS] Control 2 (noisy detector V=0.30 >= p-1/2=0.25): B_sigma > 0 strictly (correctly rejected)
-[PASS] Control 3 (classical bimodal cat v=0): B = 0.007554 > 0 strictly (correctly rejected)
+[PASS] Control 3 (classical bimodal cat v=0): B = 0.007568 > 0 strictly (correctly rejected)
 Stage 5 complete in 0.00 s.
 
 ==============================================================================
-ALL STAGES (0-5) PASSED SUCCESSFULLY IN 4.29 s!
+ALL STAGES (0-5) PASSED SUCCESSFULLY IN 10.85 s!
 ==============================================================================

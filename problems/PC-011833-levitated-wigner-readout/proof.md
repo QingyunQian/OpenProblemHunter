@@ -1,29 +1,13 @@
 # PC-11833: Gain-Robust, Noise-Miscalibration-Immune Quantum Readout Protocol for Motional Wigner Negativity in Levitated Optomechanics
 
-**Problem:** Physics Commons `PC-11833` ([openrsi.foundation/openrsi-physics/#commons/p/PC-11833](https://openrsi.foundation/openrsi-physics/#commons/p/PC-11833))  
+**Problem:** Physics Commons `PC-11833` ([openrsi.foundation/openrsi-physics/#commons/p/PC-11833](https://openrsi.foundation/openrsi-physics/#commons/p/PC-11833))
 **Contributors:** Qingyun Qian (The Hong Kong University of Science and Technology (Guangzhou)), Huai-Ming Yu (Independent researcher)
 
 ---
 
-## 1. Executive Summary and Advances Beyond Earlier Submission `#2997`
+## 1. Scope of the design
 
-We formulate and completely analyze a rigorous, calibration-robust pulsed homodyne readout and non-asymptotic statistical certification protocol for extracting motional Wigner negativity $W(x, p) < 0$ of a single centre-of-mass mode of an optically levitated nanoparticle in high vacuum ($[X, P] = i$, vacuum variances $\frac{1}{2}$, time $u = \omega_m t$ in mechanical radians).
-
-Earlier accepted submission `#2997` (independently confirmed in review `#3341`) introduced a finite-window pulsed homodyne shot-noise and photon-recoil model paired with a four-setting cosine witness $(1 + \cos(tX))(1 + \cos(tP))$, but had three concrete limitations identified in review:
-1. It analyzed only a single operating point ($d = 0.10$, $S = 60$, $\eta = 0.15$, $N = 200{,}000$) rather than the full parametric feasibility region over $(\eta, S, d, V_{\mathrm{tech}}, N)$.
-2. Its four-setting cosine witness fails for all lossy Fock mixtures $p|1\rangle\langle 1| + (1 - p)|0\rangle\langle 0|$ with $p \le 0.88$, forcing it to rely on the unrealistic $0.97|1\rangle\langle 1| + 0.03|0\rangle\langle 0|$ planning state, with no analysis of thermal admixtures or decohered Schrödinger cat states.
-3. As shown in `#3341`, periodic cosine witnesses are vulnerable to arbitrarily small multiplicative gain errors $\delta_g = 1/(2m)$ on classical bimodal states placed at large amplitude $(\pi/t, \pm 2\pi m/t)$, flipping the apparent witness from $0$ to $-2$ unless a priori range/moment constraints are imposed on the unknown classical state.
-
-Here we resolve **all three limitations simultaneously** via four main theorems:
-- **Theorem 1 (Exact Finite-Window Pulsed SQL & Near-Optimality of Flat Readout):** Exact closed-form readout variance $V_{\mathrm{flat}}(\eta, S, d, V_{\mathrm{tech}})$, exact optimal pulse strength $S_{\mathrm{opt}}(\eta, d)$, exact pulsed Standard Quantum Limit $V_{\mathrm{SQL}}^{\mathrm{flat}}(\eta, d) = \frac{1}{a(d)^2}\sqrt{\frac{I_{\mathrm{flat}}(d)}{\eta d^3}} + V_{\mathrm{tech}} = \frac{d}{2\sqrt{5\eta}} + O(d^3/\sqrt{\eta}) + V_{\mathrm{tech}}$, and variational verification that flat boxcar filtering achieves $> 99.2\%$ of the unconstrained optimal continuous causal temporal filter $h^* \in L^2([-d/2, d/2])$ for $d \le 0.50$.
-- **Theorem 2 (Exact Deconvolved Anisotropic Gaussian–Dawson Witness, Noise-Miscalibration Immunity, and Unconditional State-Independent Gain Robustness):** Using the exact bounded Dawson kernel $\psi(u) := 1 - \sqrt{2}\,u\,F_D(u/\sqrt{2}) \in [-0.28475, 1]$ sampled at randomized readout delays $\theta \in [0, \pi)$, we prove:
-  1. **Exactness & Optimal Threshold:** Certifies lossy/thermal Fock states all the way to the fundamental quantum-noise threshold $V(\eta, S, d, V_{\mathrm{tech}}) < p - \frac{1}{2} - \bar{n}_{\mathrm{th}}$ (e.g., at `#2997`'s detector $V = 0.06779$, lowers the detectable Fock threshold from $p > 0.88$ to $p > 0.5678$, cuts `#2997`'s $p = 0.97$ sample count by **$56\times$** to $N = 3{,}521$ with full calibration budget, certifies realistic $p = 0.80$ in $25{,}547$ shots, $p = 0.75$ in $72{,}011$ shots, $p = 0.70$ in $413{,}737$ shots, thermal-Fock $(p=0.85, \bar{n}_{\mathrm{th}}=0.10)$ in $150{,}780$ shots, and decohered Schrödinger cat states $x_0 \in [2.0, 3.0]$ down to visibility $v = 0.5$ in $40{,}144$–$858{,}465$ shots at $V = 0.0678$, or $61{,}147$–$98{,}638$ shots at $V = 0.0256$).
-  2. **Complete Immunity to Isotropic/Elliptic Noise-Variance Miscalibration:** For **every** positive classical Wigner function $W(x, p) \ge 0$ and **every** independent additive readout noise $(\eta_x, \eta_p)$ of **any** law on $\mathbb{R}^2$ (including **any** miscalibrated isotropic variance $V_{\mathrm{true}} \ge 0$, **any** positive semidefinite anisotropic covariance $\Sigma \succeq 0$, or **any** non-Gaussian additive technical noise), $\mathbb{E}[\widetilde{Z}] \ge 0$ holds **identically with zero false-positive bias**!
-  3. **Unconditional State-Independent Calibration Bounds (Closing `#3341` Completely):** Because $\sup_{u \in \mathbb{R}} |\psi'(u)| \le 1.037800$, $\sup_{u \in \mathbb{R}} |u\psi'(u)| \le 1.044136$, $R_\psi \le 1.285586$, and $\sup_{u \in \mathbb{R}} |2\psi(u) + u\psi'(u)| = 2$ (certified in 30-digit `mpmath.iv` over all of $\mathbb{R}$), multiplicative gain error, additive offset error, phase distortion, non-elliptic variance ripple, and quantum anharmonic dilation error have explicit state-independent worst-case bounds valid for **every** probability distribution on $\mathbb{R}^2$—completely eliminating Titov's `#3341` large-$m$ gain loophole with zero prior range or moment assumptions!
-- **Theorem 3 (Full Parametric Feasibility Region & Non-Asymptotic Finite-Sample Law):** Explicit analytic regions in $(\eta, S, d, V_{\mathrm{tech}}, N)$ certifying false-positive probability $\le \alpha = 0.01$ over all classical positive (including bimodal anharmonic-trap) Wigner functions and power $\ge 1 - \beta = 0.99$ across realistic Fock, thermal-Fock, and decohered cat states.
-- **Theorem 4 (Discrete-Angle 7-Point Hexagonal Bochner SOS Protocol with Data-Adaptive Gain Penalty):** For apparatuses restricted to a small discrete set of angles (only 6 homodyne angles, 9 settings), we construct an exact rational hexagonal sum-of-squares kernel $K_{\mathrm{hex}}(x, p) \ge 0$ that certifies $p = 0.97$ in $N_{\mathrm{ideal}} = 4{,}990$ shots, $p = 0.90$ in $10{,}084$ shots, extends discrete-angle certification down to $p = 0.80$ ($63{,}767$ shots) and $p = 0.75$ ($1{,}083{,}258$ shots), and closes `#3341`'s gain loophole for periodic cosines via the bounded empirical penalty $\hat{\Delta}_{\mathrm{gain}} = \frac{1}{N}\sum_{i=1}^N \min(2, k\epsilon_g |Y_i|)$.
-
----
+This revises the pulsed witness of [#2997](https://github.com/OpenRSI-Foundation/physics-commons/issues/2997), taking account of [#3341](https://github.com/OpenRSI-Foundation/physics-commons/issues/3341). The SQL is a statement about a linear detector. Equation (4.4) is an ideal-width criterion. The statistical claims use the separate conditions in Section 4. The hexagonal protocol uses the weighted, clipped score in Section 5.
 
 ## 2. Finite-Window Optomechanical Readout Dynamics and Pulsed SQL (Theorem 1)
 
@@ -91,23 +75,37 @@ On each independent experimental shot $i = 1, \dots, N$:
 
 ---
 
-## 4. Decision Rule, Full Parametric Feasibility Region, and Realistic States (Theorem 3)
+## 4. Conditional decision and power guarantees
+
+Use independent fresh preparations and iid settings with parameters fixed before the data. The displayed count targets are conditional on a joint independent calibration contract. No apparatus-specific probability for meeting it has been measured here. On that event use Section 3's error bounds and assume an independent centered additive Gaussian readout with actual pre-gain variance within $\epsilon_{V,\mathrm{rip}}$ of $V_{\rm nom}$ at **each** phase, valid total-variation error bounds on the sampling law, the stated gain and offset bounds, and the stated bound on phase-map distortion including its Jacobian. This is required for the claimed power against the tabulated states. General projected additive noise preserving the null need not preserve that power. For unit calibration success replace the calibration budget by zero in the error accounting. For unconditional 99% guarantees the joint calibration-failure probability must separately be shown at most 0.005.
+
+The sufficient calibrated operating region for this rule requires a chosen width pair with $\min_i(\sigma_i^2-V_{\rm nom})=\tau_{\min}^2>\epsilon_{V,\mathrm{rip}}$, $B<0$, $|B|>2\Delta_{\rm sys}$, and the shot inequality (4.2). To avoid equality at a strict threshold use the next larger integer if the right side is integral. The direction-only threshold in (4.4) does not check any of these margins.
 
 Fix confidence level $1 - \alpha$ (allocated as calibration failure $\alpha_{\mathrm{cal}} = \alpha/2$ and statistical error $\alpha_{\mathrm{stat}} = \alpha/2$; e.g., $\alpha = 0.01 \implies \alpha_{\mathrm{cal}} = \alpha_{\mathrm{stat}} = 0.005$) and fixed sample size $N$. Reject the classical-positivity null ($W \ge 0$) if and only if
 $$\overline{Z}_N + \Delta_{\mathrm{sys}} + R_Z \sqrt{\frac{\log(1/\alpha_{\mathrm{stat}})}{2N}} \;<\; 0, \qquad \overline{Z}_N := \frac{1}{N}\sum_{i=1}^N \widetilde{Z}_i. \tag{4.1}$$
-By one-sided Hoeffding's inequality on $\widetilde{Z}_i \in [-0.28475 M, M]$ (span $R_Z = M R_\psi$) plus the union bound over calibration failure, the false-certification probability is $\le \alpha$ for **every** positive classical Wigner function $W(x, p) \ge 0$. Conversely, for any quantum state $\rho$ with $B(\rho) < -2\Delta_{\mathrm{sys}}$, choosing
+By one-sided Hoeffding's inequality on $\widetilde{Z}_i \in [-0.285586 M, M]$ (span $R_Z = M R_\psi$) plus the union bound over calibration failure, the false-certification probability is $\le \alpha$ for **every** positive classical Wigner function $W(x, p) \ge 0$. Conversely, for any quantum state $\rho$ with $B(\rho) < -2\Delta_{\mathrm{sys}}$, choosing
 $$N \;\ge\; \frac{2 R_Z^2 \log(2/\alpha)}{\big(|B(\rho)| - 2\Delta_{\mathrm{sys}}\big)^2} \tag{4.2}$$
 guarantees detection power $\ge 1 - \alpha$ (e.g., $99\%$ power at $99\%$ confidence for $\alpha = 0.01$, including calibration failure!).
 
 ### 4.1 Exact Closed-Form Detection Thresholds and Parametric Region
 1. **Lossy & Thermal Fock States** $\rho_{p, \bar{n}_{\mathrm{th}}}$ (characteristic function $\chi(k) = (1 - \frac{p}{2} k^2) e^{-\frac{1 + 2\bar{n}_{\mathrm{th}}}{4} k^2}$, isotropic $\sigma_x = \sigma_p = \sigma$, center $(0, 0)$):
    $$B_\sigma(\rho_{p, \bar{n}_{\mathrm{th}}}) = \frac{4\sigma^2}{(1 + 2\bar{n}_{\mathrm{th}} + 2\sigma^2)^2}\left(\frac{1}{2} + \bar{n}_{\mathrm{th}} + \sigma^2 - p\right) \;<\; 0 \quad \Longleftrightarrow \quad \sigma^2 < p - \frac{1}{2} - \bar{n}_{\mathrm{th}}. \tag{4.3}$$
-   Since $\sigma^2 > V(\eta, S, d, V_{\mathrm{tech}})$ is the sole requirement, the **exact necessary and sufficient detector feasibility condition** is
+   For this centered isotropic witness with exactly known Gaussian noise, existence of a width giving negative ideal mean requires and is implied by
    $$V(\eta, S, d, V_{\mathrm{tech}}) \;<\; p - \frac{1}{2} - \bar{n}_{\mathrm{th}}, \qquad \text{i.e. at } S = S_{\mathrm{opt}}(\eta, d):\;\; \frac{1}{a(d)^2}\sqrt{\frac{I_{\mathrm{flat}}(d)}{\eta\, d^3}} + V_{\mathrm{tech}} \;<\; p - \frac{1}{2} - \bar{n}_{\mathrm{th}}. \tag{4.4}$$
 2. **Decohered Even Schrödinger Cat States** $\rho_{\mathrm{cat}}(x_0, v, \bar{n}_{\mathrm{th}})$ (peaks at $x = \pm x_0 = \pm\sqrt{2}\alpha$, fringe visibility $v \in (0, 1]$, additive thermal phonons $\bar{n}_{\mathrm{th}}$), centered at the exact negative fringe $x_0^{\mathrm{ctr}} = 0$, $p_0 = \frac{2 A_p \pi}{x_0}$ where $A_x = \frac{\sigma_x^2}{2} + \frac{1}{4} + \frac{\bar{n}_{\mathrm{th}}}{2}$ and $A_p = \frac{\sigma_p^2}{2} + \frac{1}{4} + \frac{\bar{n}_{\mathrm{th}}}{2}$:
-   $$B_{\sigma_x, \sigma_p} = \frac{\sigma_x \sigma_p}{2\sqrt{A_x A_p}(1 + e^{-x_0^2})}\left[\exp\!\left(-\frac{x_0^2}{4 A_x} - \frac{p_0^2}{4 A_p}\right) - v \exp\!\left(-x_0^2 + \frac{x_0^2 - p_0^2}{4 A_p}\right)\right]. \tag{4.5}$$
+   $$B_{\sigma_x, \sigma_p} = \frac{\sigma_x \sigma_p}{2\sqrt{A_x A_p}(1 + v e^{-x_0^2})}\left[\exp\!\left(-\frac{x_0^2}{4 A_x} - \frac{p_0^2}{4 A_p}\right) - v \exp\!\left(-x_0^2 + \frac{x_0^2 - p_0^2}{4 A_p}\right)\right]. \tag{4.5}$$
 
-### 4.2 Certified Parametric Operating Region & Realistic State Tables (Stage 2)
+**Definition of the state in (4.5).** Put $\alpha=x_0/\sqrt{2}$ real. Before thermal displacement the density matrix is
+$$
+\frac{|\alpha\rangle\langle\alpha|+|-\alpha\rangle\langle-\alpha|
++v(|\alpha\rangle\langle-\alpha|+|-\alpha\rangle\langle\alpha|)}
+{2(1+v e^{-x_0^2})}.
+$$
+The coefficient matrix has eigenvalues proportional to $1\pm v$ and the overlap is $e^{-x_0^2}$. Then apply independent centered random Gaussian displacements with variance $\bar n_{\rm th}$ per quadrature. Stage 0 checks the trace and integral, Stage 2 uses the same denominator and Stage 4 rejection-samples the normalized marginal before adding detector noise. The zero-visibility control uses denominator one after grouping the two equally weighted peaks.
+
+### 4.2 Ideal width table and conditional shot targets
+
+In the following tables the decimal means and errors are rounded for display. Use the interval results in the program for shot counts. In the last two cat rows the faster design takes $V_{\rm tech}=0.005$.
 
 #### A. Parametric Detector Operating Region ($V_{\mathrm{tech}} = 0.01$, $S = S_{\mathrm{opt}}(\eta, d)$)
 
@@ -137,12 +135,12 @@ guarantees detection power $\ge 1 - \alpha$ (e.g., $99\%$ power at $99\%$ confid
 | Detector $V$ | Cat $(x_0, v, \bar{n}_{\mathrm{th}})$ | $(\sigma_x^2, \sigma_p^2)$ | Certified $B_{\sigma_x, \sigma_p}$ | Certified $\Delta_{\mathrm{sys}}$ | Certified $N_{99/99}$ |
 |---|---|---|---|---|---|
 | $0.0678$ ($\eta=0.15, d=0.10$) | $(2.0, 1.0, 0.00)$ | $(0.43, 0.124)$ | $-0.04621$ | $\le 0.00620$ | **$40{,}144$** |
-| $0.0678$ | $(2.0, 0.7, 0.00)$ | $(0.33, 0.124)$ | $-0.02893$ | $\le 0.00631$ | **$182{,}970$** |
-| $0.0678$ | $(2.5, 0.7, 0.00)$ | $(0.48, 0.110)$ | $-0.03400$ | $\le 0.00732$ | **$141{,}849$** |
-| $0.0678$ | $(2.5, 0.5, 0.00)$ | $(0.43, 0.110)$ | $-0.02266$ | $\le 0.00736$ | **$858{,}465$** |
-| $0.0678$ | $(2.5, 0.8, 0.05)$ | $(0.38, 0.116)$ | $-0.02105$ | $\le 0.00676$ | **$905{,}915$** |
-| $0.0256$ ($\eta=0.20, d=0.045, S=110$) | $(2.5, 0.5, 0.00)$ | $(0.45, 0.062)$ | $-0.03128$ | $\le 0.00642$ | **$98{,}638$** |
-| $0.0256$ | $(3.0, 0.6, 0.00)$ | $(0.70, 0.055)$ | $-0.03944$ | $\le 0.00751$ | **$61{,}147$** |
+| $0.0678$ | $(2.0, 0.7, 0.00)$ | $(0.33, 0.124)$ | $-0.02908$ | $\le 0.00631$ | **$179{,}497$** |
+| $0.0678$ | $(2.5, 0.7, 0.00)$ | $(0.48, 0.110)$ | $-0.03402$ | $\le 0.00732$ | **$141{,}561$** |
+| $0.0678$ | $(2.5, 0.5, 0.00)$ | $(0.43, 0.110)$ | $-0.02268$ | $\le 0.00736$ | **$853{,}762$** |
+| $0.0678$ | $(2.5, 0.8, 0.05)$ | $(0.38, 0.116)$ | $-0.02106$ | $\le 0.00676$ | **$903{,}964$** |
+| $0.0256$ ($\eta=0.20, d=0.045, S=110$) | $(2.5, 0.5, 0.00)$ | $(0.45, 0.062)$ | $-0.03131$ | $\le 0.00642$ | **$98{,}316$** |
+| $0.0256$ | $(3.0, 0.6, 0.00)$ | $(0.70, 0.055)$ | $-0.03944$ | $\le 0.00751$ | **$61{,}137$** |
 
 ---
 
@@ -152,10 +150,17 @@ For experimental setups preferring a fixed discrete set of homodyne angles, defi
 $$B_{\mathrm{hex}} = \frac{5}{2} + 3\sum_{a=0}^2 C_{\theta_a}(r) + \sum_{a=0}^2 C_{\phi_a}(\sqrt{3}r) + \frac{1}{2}\sum_{a=0}^2 C_{\theta_a}(2r) \;\ge\; 0 \quad \text{for all } W \ge 0. \tag{5.1}$$
 At `#2997`'s detector ($V = 0.06779$), $B_{\mathrm{hex}}$ achieves $N_{\mathrm{ideal}} = 4{,}990$ shots at $p = 0.97$ ($B = -1.69627$), $10{,}084$ shots at $p = 0.90$ ($B = -1.19318$), $63{,}767$ shots at $p = 0.80$ ($B = -0.47447$, where `#2997` fails completely), and $1{,}083{,}258$ shots at $p = 0.75$ ($B = -0.11512$).
 
-Furthermore, to close Titov's `#3341` large-$m$ gain loophole for **any** periodic cosine witness without range assumptions on the unknown state, observe the pointwise bound $|\cos(k(1+\delta_g) y) - \cos(k y)| \le \min(2,\; k \epsilon_g |y|) \in [0, 2]$ for all $|\delta_g| \le \epsilon_g$ and $y \in \mathbb{R}$. Because the protocol records the quadrature value $Y_i$ on every shot, augmenting the test statistic with the bounded **data-adaptive empirical gain penalty** $\hat{\Delta}_{\mathrm{gain}} = \frac{1}{N}\sum_{i=1}^N \min(2,\; k_i \epsilon_g |Y_i|)$ adds $+2$ automatically on Titov's $m = 1000$ adversarial state (blocking the false positive unconditionally) while adding only $O(k \epsilon_g) \sim 10^{-3}$ on localized quantum states!
+**Recorded gain and a bounded statistic.** Index the nine terms in (5.1) by $j$, with coefficients $c_j=3,1,1/2$ according to the corresponding band. Here assume exact angles, known independent pre-gain Gaussian noise variance $V$, and no offset. Put $w_j=c_j e^{Vk_j^2/2}$ and $L=\sum w_j$. Draw a setting with probability $\pi_j=w_j/L$. If $X$ is its noisy pre-gain outcome and the recorded value is $Y=(1+\delta_j)X$ with $|\delta_j|\le\epsilon_g<1$, use
+$$
+ p_j(Y)=\min\{2, |k_j Y|\epsilon_g/(1-\epsilon_g)\},\qquad
+ Z=5/2+\frac{w_j}{\pi_j}\min\{1,\cos(k_jY)+p_j(Y)\}.
+$$
+Indeed $|Y-X|\le |Y|\epsilon_g/(1-\epsilon_g)$. Before clipping the penalty carries the full coefficient $w_j/\pi_j$. Clipping at one preserves domination of the ideal cosine. The ideal mean after known-noise deconvolution is (5.1) and the score span is at most $2L$. For independent trials reject only if $\bar Z+2L\sqrt{\log(1/\alpha_{\rm stat})/(2N)}<0$. Hoeffding controls the null without any range assumption on $X$. An independent failure allowance for the calibration contract is added to the error probability.
 
----
+Power requires a separate margin. The increase in the mean is at most $D=2\sum_j w_j\,\mathbb E[p_j(Y)\mid j]$. If an alternative supplies a prior upper bound $D_0$ for this quantity, use (4.2) with span $2L$ and denominator $(|B_{\rm hex}|-D_0)^2$ for $B_{\rm hex}<-D_0$. The ideal counts above assume zero gain error. The observed penalty alone is not an a priori power bound.
 
-## 6. Verification Summary
+**Regression.** Take a positive point mass at $((4m+1)\pi/r,0)$ with $m=1000$. Its ideal hexagonal score is zero. Multiply only the $\pi/3$ readout by $1+1/(4m+1)$ at both frequencies. Without readout noise the unguarded mean becomes $-2$. With $V=0.06779$ before the gain and nominal deconvolution it is approximately $-1.999918$. [The phase-specific check](hex_guard.py) computes both expectations and tests the pointwise comparison in all nine settings. The proof of domination holds for every recorded value.
 
-All six stages (Stages 0–5) of `verify_all.py` run offline with exit code `0`, verifying all symbolic identities, 30-digit `mpmath.iv` global Dawson constants on all of $\mathbb{R}$, variational temporal filter optimality, full parametric feasibility tables, 7-point hexagonal SOS certification, end-to-end deterministic Monte Carlo stress tests (classical bimodal cat-marginal null, Titov `#3341` $m = 1000$ gain-error attack, severe noise-variance miscalibration $V_{\mathrm{true}} \in \{0, 0.25\}$, and realistic lossy Fock $p = 0.80$ and decohered cat $x_0 = 2.5, v = 0.7$ certification), and negative controls.
+## 6. Reproduction
+
+Run **python3 -B verify_all.py** with the companion file **hex_guard.py**. See [the revised output](verification_output.txt). Monte Carlo examples exercise the implementation. Calibration coverage is an external assumption.

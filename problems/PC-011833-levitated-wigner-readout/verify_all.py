@@ -135,8 +135,9 @@ def run_stage0():
     I_diag_p = sp.sqrt(sp.pi / Ap) * sp.exp(-p0**2 / (4 * Ap))
     I_cross_x = sp.sqrt(sp.pi / Ax)
     I_cross_p = sp.exp(-x0**2 + x0**2 / (4 * Ap)) * sp.cos(x0 * p0 / (2 * Ap)) * sp.sqrt(sp.pi / Ap) * sp.exp(-p0**2 / (4 * Ap))
-    B_cat_sym = sp.sqrt(sx2 * sp2) / (2 * sp.pi * (1 + sp.exp(-x0**2))) * (I_diag_x * I_diag_p + vis * I_cross_x * I_cross_p)
-    B_cat_exp = sp.sqrt(sx2 * sp2) / (2 * sp.sqrt(Ax * Ap) * (1 + sp.exp(-x0**2))) * (
+    assert sp.simplify((2+2*vis*sp.exp(-x0**2))/(2*(1+vis*sp.exp(-x0**2)))-1)==0
+    B_cat_sym = sp.sqrt(sx2 * sp2) / (2 * sp.pi * (1 + vis * sp.exp(-x0**2))) * (I_diag_x * I_diag_p + vis * I_cross_x * I_cross_p)
+    B_cat_exp = sp.sqrt(sx2 * sp2) / (2 * sp.sqrt(Ax * Ap) * (1 + vis * sp.exp(-x0**2))) * (
         sp.exp(-x0**2 / (4 * Ax) - p0**2 / (4 * Ap))
         + vis * sp.exp(-x0**2 + (x0**2 - p0**2) / (4 * Ap)) * sp.cos(x0 * p0 / (2 * Ap))
     )
@@ -418,6 +419,7 @@ def run_stage2(consts):
         tmin = iv.sqrt(tmin2)
         tx_tp = iv.sqrt(tx2 * tp2)
         M = iv.sqrt(sx2 * sp2) / tx_tp
+        assert float(tmin2.a)>float(eps_V_rip.b)
         term_V = eps_V_rip / (tmin2 - eps_V_rip)
         term_g = C_gain * iv.log(1 / (1 - eps_g))
         term_o = C_off * (eps_0 + eps_g * y0_max + eps_th * y0_max) / tmin
@@ -481,7 +483,7 @@ def run_stage2(consts):
         Ax = sx2 / 2 + iv.mpf("0.25") + nth / 2
         Ap = sp2 / 2 + iv.mpf("0.25") + nth / 2
         p0 = 2 * Ap * iv.pi / x0
-        norm = 1 + iv.exp(-x0 * x0)
+        norm = 1 + vis * iv.exp(-x0 * x0)
         pref = iv.sqrt(sx2 * sp2) / (2 * iv.sqrt(Ax * Ap) * norm)
         diag = iv.exp(-x0 * x0 / (4 * Ax) - p0 * p0 / (4 * Ap))
         cross = vis * iv.exp(-x0 * x0 + (x0 * x0 - p0 * p0) / (4 * Ap)) * iv.cos(x0 * p0 / (2 * Ap))
@@ -601,8 +603,8 @@ def run_stage4(consts):
         th = np.arctan2(math.sqrt(tx2) * np.sin(math.pi * u), math.sqrt(tp2) * np.cos(math.pi * u))
         return np.mod(th, math.pi)
 
-    # Test 4A: Classical Bimodal Anharmonic-Trap Null matched to cat x0=2.5 position marginal!
-    # Classical mixture (1/2) N((+x0, 0), 0.5 I) + (1/2) N((-x0, 0), 0.5 I) has IDENTICAL X-marginal to cat!
+    # Test 4A: Classical Bimodal Anharmonic-Trap Null using cat x0=2.5 peak positions.
+    # Classical mixture (1/2) N((+x0, 0), 0.5 I) + (1/2) N((-x0, 0), 0.5 I) shares the incoherent peaks, without the interference contribution.
     N_null = 50000
     sx2_c, sp2_c, x0_c = 0.48, 0.110, 2.5
     Ap_c = 0.5 * sp2_c + 0.25
@@ -619,7 +621,7 @@ def run_stage4(consts):
         if np.mean(Z) + thresh < 0.0:
             false_pos_bimodal += 1
     assert false_pos_bimodal == 0
-    print(f"[PASS] Stress 4A (Classical bimodal cat-marginal null, 20 trials x {N_null}): 0/20 false certifications (last mean={np.mean(Z):+.5f})")
+    print(f"[PASS] Stress 4A (Classical bimodal null, 20 trials x {N_null}): 0/20 false certifications (last mean={np.mean(Z):+.5f})")
 
     # Test 4B: Denis Titov (#3341) Adversarial Large-m (m=1000) Gain-Error Null!
     # Equal mass at (pi/t, +-2*pi*m/t) with t = sqrt(5), m = 1000, gain error delta_g = +1/(2*m) = +0.0005 on P!
@@ -697,14 +699,8 @@ def run_stage4(consts):
     # 2. Exact marginal sampler for decohered even cat state (x0=2.5, v=0.7) at arbitrary angle theta!
     #    Exact quadrature PDF P_theta(y) of even cat (x0, vis):
     #      P_theta(y) = [ (1/2) N(y; +x0 cos th, 1/2) + (1/2) N(y; -x0 cos th, 1/2)
-    #                   + vis * exp(-x0^2 cos^2 th) * N(y; 0, 1/2) * cos(2 x0 sin th * y) ] / (1 + exp(-x0^2))!
-    #    Wait: check integral of P_theta(y) over y:
-    #      int N(y; 0, 1/2) cos(2 x0 sin th * y) dy = exp(-x0^2 sin^2 th)!
-    #      Multiply by exp(-x0^2 cos^2 th) => exp(-x0^2)! Wait: with vis < 1, norm is 1 + vis*exp(-x0^2) (here x0=2.5 => exp(-6.25)=0.00193)!
-    #    Wait: exact cat decoherence (dephasing of |+alpha><-alpha| by vis):
-    #      rho = (|a><a| + |-a><-a| + vis*(|a><-a| + |-a><a|)) / (2*(1 + exp(-x0^2)))? No, Tr(|a><-a|) = exp(-x0^2), so norm is 1 + vis*exp(-x0^2)
-    #      (Wait: in exact dephasing channel, <a|-a> = exp(-x0^2) stays orthogonal? No, Tr(|a><-a|) = exp(-x0^2), so Tr(rho) = (2 + 2*vis*exp(-x0^2)) / (2*(1+vis*exp(-x0^2))) = 1!)
-    #      Even simpler: rejection sampling from envelope 2 * (1/2 N(+x0 c, 1/2) + 1/2 N(-x0 c, 1/2) + N(0, 1/2))!
+    #                   + vis * exp(-x0^2 cos^2 th) * N(y; 0, 1/2) * cos(2 x0 sin th * y) ] / (1 + vis*exp(-x0^2)).
+    # Rejection normalizes the target with integral 1 + vis*exp(-x0^2).
     N_cat = 80000
     thetas_c = sample_thetas(N_cat, sx2_c - V_nom, sp2_c - V_nom)
     x0_val, vis_val = 2.5, 0.7
@@ -776,7 +772,7 @@ def run_stage5():
     Ax = sx2 / 2 + iv.mpf("0.25")
     Ap = sp2 / 2 + iv.mpf("0.25")
     p0 = 2 * Ap * iv.pi / x0
-    B_cl_cat = iv.sqrt(sx2 * sp2) / (2 * iv.sqrt(Ax * Ap) * (1 + iv.exp(-x0 * x0))) * iv.exp(-x0 * x0 / (4 * Ax) - p0 * p0 / (4 * Ap))
+    B_cl_cat = iv.sqrt(sx2 * sp2) / (2 * iv.sqrt(Ax * Ap) * 1) * iv.exp(-x0 * x0 / (4 * Ax) - p0 * p0 / (4 * Ap))
     assert float(B_cl_cat.a) > 0
     print(f"[PASS] Control 3 (classical bimodal cat v=0): B = {float(B_cl_cat.a):.6f} > 0 strictly (correctly rejected)")
     print(f"Stage 5 complete in {time.time() - t0:.2f} s.\n")
@@ -790,6 +786,8 @@ def main():
     consts = run_stage1()
     run_stage2(consts)
     run_stage3()
+    import hex_guard
+    hex_guard.regression()
     run_stage4(consts)
     run_stage5()
     print("=" * 78)
