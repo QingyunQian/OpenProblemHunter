@@ -4,6 +4,23 @@ Qingyun Qian and Huai-Ming Yu
 
 Let $v_*(d)$ be the largest visibility in PC-8711. Here is one exact function of $d$, using only integer operations and a uniformly convergent sum. It gives certified digits at a prescribed precision. The size bound is for decidability of separated instances, not numerical efficiency.
 
+## Priority and a smaller precision grid
+
+Finite measurement menus, lower bounds by contraction and convergence are inherited from [Hirsch et al., Lemma 2 and Appendix F, Lemma 3](https://arxiv.org/pdf/1512.00262v2). Testing positivity on a finite set of pure directions to form an outer POVM polytope is also prior work, see [Oszmaniec et al., Eqs. 63–67 and p. 16](https://arxiv.org/pdf/1609.06139v2). The quantitative point here is an explicit rational discretization for every dimension with a specified bit-precision target. The same outer game controls both endpoints by a scalar change in the visibility. We give a smaller grid below. The original menu remains valid.
+
+**Coordinate charts.** For any $m\ge1$ set
+$$
+ R=\left\lceil\sqrt{d(d-1)2^m}\right\rceil,\qquad
+ \gamma=(d-1)/(2R^2),\qquad s'=1-d\gamma .
+$$
+Replace the old positivity tests by just the following directions. For each choice of pivot coordinate put $z_j=R$ and let the other real and imaginary parts range independently from $-R$ to $R$ in integer steps. Keep the trace inequalities. There are at most $d(2R+1)^{2d-2}$ tests per outcome plus the trace test.
+
+For a unit minimum eigenvector $x$, choose a largest-modulus entry $x_j$. Round the nonpivot coordinates of $Rx/x_j$ to the grid. The squared distance of $x$ to the resulting complex line is at most $|x_j|^2(d-1)/(2R^2)\le\gamma$. If the least eigenvalue is $-a<0$ and the largest is $M$, positivity on this line gives $a\le\gamma M/(1-\gamma)$. Since $\operatorname{Tr}E\ge M-(d-1)a$, this implies $a\le\gamma\operatorname{Tr}E/(1-d\gamma)$. In particular the polytope is bounded and $s'E+(1-s')\operatorname{Tr}(E)I/d$ is positive. Its vertices and the associated menu remain rational. With $b=d^2$ the revised menu size satisfies
+$$
+ J'\le {b(1+d(2R+1)^{2d-2})\choose (b-1)d^2}.
+$$
+The same LP with this menu gives $(s')^2U'_m\le v_*\le U'_m$ with width at most $1-(s')^2\le 2d\gamma\le2^{-m}$. For fixed $d$ the bound on the number of directions per effect now grows as $O_d(2^{(d-1)m})$, compared with $O_d(2^{2dm})$ for the original full box. This counts positivity tests, not the running time of the LP. The revised one-sided bracket has width at most $2^{-m-1}$.
+
 ## The rational numbers in the formula
 
 Use $b=d^2$ labeled outcomes including zeros. At level $m\ge1$ set
@@ -61,7 +78,7 @@ Keep the menu on Alice only. Use one probability vector $p_f$ over $b^J$ Alice s
 $$
  \sum_{f(x)=a} w_{fc}=P_u(a,c|D^x,B).
 $$
-This is a first-order real closed field test with rational coefficients, so its maximum $W_m$ is computable algebraic. Compactness gives attainment. For a fixed Bob menu the constraints exactly encode locality by sampling $f$ then using conditional responses. If every finite Bob menu works, the closed feasible subsets of the Alice simplex have the finite intersection property and thus a common point. Conversely such a point works for every finite choice. In fact Helly's theorem in dimension $b^J-1$ gives at most $b^J$ Bob settings witnessing infeasibility. The same contraction argument on Alice alone gives $sW_m\le v_*(d)\le W_m$. The proof uses only finite-dimensional convexity. The underlying shrinkage approach is related to Hirsch et al. The explicit grid, normalization, common-game formula and precision rule specify the representation here.
+This is a first-order real closed field test with rational coefficients, so its maximum $W_m$ is computable algebraic. Compactness gives attainment. For a fixed Bob menu the constraints exactly encode locality by sampling $f$ then using conditional responses. If every finite Bob menu works, the closed feasible subsets of the Alice simplex have the finite intersection property and thus a common point. Conversely such a point works for every finite choice. In fact Helly's theorem in dimension $b^J-1$ gives at most $b^J$ Bob settings witnessing infeasibility. The same contraction argument on Alice alone gives $sW_m\le v_*(d)\le W_m$. Use the stronger cutoff $b^J-J(b-1)$ of [Zambrini Cruzeiro and Gisin, Theorem 1(3)](https://arxiv.org/pdf/2611.37893v1) for these nonsignalling data. Indeed the Alice marginals fix $J(b-1)$ independent expectations on the strategy simplex. Independence follows by varying one setting of a deterministic strategy at a time, using its last output as reference. The feasible sets in the preceding Helly argument therefore live in affine dimension at most $b^J-1-J(b-1)$. This recovers the cited cutoff and implies the looser one above. We claim no new general setting bound. For the isotropic family this combines with the rational charts to give a finite test with an explicit absolute error and a computable algebraic endpoint. With $J'$ chart settings, any physical visibility above $v_*+2^{-m-1}$ has a witness with at most $(b^{J'}-J'(b-1))$ Bob settings since it exceeds the chart value $W'_m$.
 
 ## Sources
 

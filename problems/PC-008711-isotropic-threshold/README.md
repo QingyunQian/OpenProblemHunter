@@ -1,5 +1,7 @@
 # PC-8711 · A rational series for the all-POVM isotropic Bell threshold with a uniform stopping rule
 
+The [revised proof](proof.md) credits the earlier finite-menu, outer-polytope and setting-saturation results. A smaller rational chart grid now attains the same error guarantee.
+
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver\
 Huai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver
 
