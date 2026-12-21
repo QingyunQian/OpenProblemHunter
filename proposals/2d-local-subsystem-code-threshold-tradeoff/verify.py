@@ -13,13 +13,13 @@ Verifies from first principles via exact F_2 linear algebra:
   2. Explicit concrete codes:
      - Standard LxL Bacon-Shor codes (L=3,4,5): [[L^2, 1, L]] with kd^2/n = 1
        and stabilizer weight w_S = 2L.
-     - Explicit 7x7 cyclic [7,3,4] simplex-code BBS matrix A yielding an exact
+     - Unaugmented 7x7 cyclic [7,3,4] simplex-code BBS matrix A yielding an exact
        [[28, 3, 4]] subsystem code with kd^2/n = 48/28 = 1.714 > 1 and
-       minimum stabilizer weight w_S = 12.
+       a finite-size ratio only.
   3. Exact Yoder (PRA 99, 052333, 2019) gauge-fixing of [[9, 1, 3]] Bacon-Shor
      into the [[9, 1, 3]] rotated surface code (all stabilizers weight <= 4,
      2D local), verifying all commutation relations and distance preservation.
-  4. Quantitative stabilizer-weight syndrome breakdown for growing w_S = Theta(sqrt(n))
+  4. Quantitative stabilizer-weight marginal parity calculation for growing w_S = Theta(sqrt(n))
      under i.i.d. noise rate p, plus negative control rejecting non-commuting
      putative gauge-fixing choices.
 """
@@ -221,7 +221,7 @@ def main():
     print("[PASS] Check 1: Standard Bacon-Shor codes verified: " + ", ".join(bs_info))
 
     # -------------------------------------------------------------------------
-    # Check 2: Explicit 7x7 cyclic [7,3,4] simplex-code BBS matrix -> [[28, 3, 4]]
+    # Check 2: Unaugmented 7x7 cyclic [7,3,4] simplex-code BBS matrix -> [[28, 3, 4]]
     # -------------------------------------------------------------------------
     base_row = np.array([1, 1, 1, 0, 1, 0, 0], dtype=np.int64)
     A_simp = np.array([np.roll(base_row, shift) for shift in range(7)], dtype=np.int64)
@@ -237,7 +237,7 @@ def main():
     # Basis of GX has rank rGX = 28 - 4 - 3 = 21 => quotient Z(SZ)/GX has dim 3 = k
     assert ker_SZ.shape[0] - gf2_rank(res_simp["GX"]) == res_simp["k"]
     print(
-        f"[PASS] Check 2: Explicit 7x7 simplex BBS code verified: "
+        f"[PASS] Check 2: Unaugmented 7x7 simplex BBS code verified: "
         f"[[{res_simp['n']}, {res_simp['k']}, {res_simp['d']}]] with "
         f"kd^2/n = {kd2_ratio:.3f} > 1, kd/n = {res_simp['k']*res_simp['d']/res_simp['n']:.3f}, "
         f"min stabilizer weight w_S = {res_simp['w_SX']}"
@@ -291,9 +291,9 @@ def main():
     # Check 4: Stabilizer-weight syndrome saturation & non-commuting negative control
     # -------------------------------------------------------------------------
     p_phys = 0.01
-    # Probability of odd error weight on a weight-w_S stabilizer: (1 - (1 - 2p)^{w_S}) / 2
-    sat = [(L, 2 * L, 0.5 * (1.0 - (1.0 - 2.0 * p_phys) ** (2 * L))) for L in (5, 25, 100, 250)]
-    assert sat[0][2] < sat[1][2] < sat[2][2] < sat[3][2] and sat[-1][2] > 0.4999
+    # Probability of odd error weight on a weight-w_S stabilizer: (1 - (1 - 4p/3)^{w_S}) / 2
+    sat = [(L, 2 * L, 0.5 * (1.0 - (1.0 - 4.0 * p_phys / 3.0) ** (2 * L))) for L in (5, 25, 100, 250)]
+    assert sat[0][2] < sat[1][2] < sat[2][2] < sat[3][2] and sat[-1][2] > 0.499
     # Negative control: attempting to gauge-fix two overlapping non-commuting gauge ops
     # X_{0,1} and Z_{0,3} anticommute on qubit 0
     g_x = np.zeros(9, dtype=np.int64); g_x[[0, 1]] = 1
@@ -303,7 +303,7 @@ def main():
     print(
         "[PASS] Check 4: Growing stabilizer weight w_S=2L saturates syndrome flip prob at p=1% "
         + ", ".join(f"w_S={w}:{q:.4f}" for _, w, q in sat)
-        + f" (-> 0.5, no threshold); negative control anticommuting gauge check={symp}"
+        + f" (-> 0.5, marginal only); negative control anticommuting gauge check={symp}"
     )
 
     dt = time.perf_counter() - t0

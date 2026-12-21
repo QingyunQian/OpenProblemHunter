@@ -8,7 +8,7 @@
 [Check 3] Discrete Hodge-Kelvin uniqueness on a 2-holed planar domain (chi=-1, b_1=2)
   2-holed planar mesh: V=48, E=82, F=33, chi=-1, dim H^1 = 2 (exact)
   d1*d0 max entry = 0.0e+00, Kelvin-Hodge velocity reconstruction err = 1.11e-15
-[Check 4] Finite-dimensional SO(3) Euler-Arnold periodic geodesic contrast
-  SO(3) Euler-Arnold trajectory: period=9.168746, |dE|=1.37e-13, |d|M|^2|=2.92e-13
-Completed in 0.053s
+[Check 4] Finite-dimensional SO(3) reduced momentum recurrence only
+  SO(3) reduced momentum return, no attitude reconstruction, time=9.168746, |dE|=1.37e-13, |d|M|^2|=2.92e-13
+Completed in 0.029s
 ALL CHECKS PASSED

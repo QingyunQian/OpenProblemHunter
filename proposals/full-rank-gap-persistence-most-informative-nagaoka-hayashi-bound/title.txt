@@ -1,1 +1,1 @@
-[New problem] Does the full-rank gap persistence theorem hold between the most informative and Nagaoka-Hayashi multiparameter estimation bounds?
+[New problem] Does a strict most-informative versus Nagaoka–Hayashi gap persist at every finite copy number for faithful models?

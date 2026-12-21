@@ -1,1 +1,1 @@
-[New problem] Can 2D geometrically local quantum subsystem codes with a positive error threshold exceed the stabilizer bound kd^2 = O(n)?
+[New problem] Can 2D local subsystem codes with a syndrome-only depolarizing threshold have unbounded kd²/n?

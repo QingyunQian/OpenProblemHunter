@@ -1,1 +1,1 @@
-[New problem] Does the area-preserving diffeomorphism group of a higher-genus surface admit a nontrivial closed L^2 geodesic?
+[New problem] Does some closed oriented surface of genus at least two admit a nonconstant closed Euler geodesic?

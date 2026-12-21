@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """
 Calibration and exact finite-cluster spectral verification suite for:
-  Do the undecorated spin-2 AKLT models on the 2D square and 3D diamond
-  lattices have a uniform spectral gap?
+  Undecorated spin-2 AKLT on diamond. Square patches are controls only.
 
 Verifies from first principles:
   1. Exact spin-2 two-site projector P^{(4)} onto total spin J = 4:

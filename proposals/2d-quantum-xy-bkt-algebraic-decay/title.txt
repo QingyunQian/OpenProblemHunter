@@ -1,1 +1,1 @@
-[New problem] Does the 2D spin-1/2 quantum XY model exhibit a Berezinskii-Kosterlitz-Thouless phase with algebraic correlation decay at positive temperature?
+[New problem] Does the square-lattice spin-1/2 ferromagnetic quantum XY model have an algebraic lower bound at low positive temperature?

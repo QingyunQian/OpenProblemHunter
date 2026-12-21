@@ -1,1 +1,1 @@
-[New problem] Does the 3D attractive Fermi-Hubbard model exhibit superconducting off-diagonal long-range order at positive temperature?
+[New problem] Positive-temperature pair order at fixed quarter filling in the three-dimensional attractive Hubbard model

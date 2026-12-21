@@ -23,8 +23,8 @@ Checks performed (pure Python 3 standard library):
      precision < 1e-13), confirming why any L^2 geodesic loop with gamma(T)=id
      automatically closes smoothly with u(T) = u(0).
   4. Finite-dimensional contrast: RK4 integration of Euler-Arnold rigid-body
-     equations on SO(3) confirming exact Casimir/energy conservation and
-     periodic non-steady trajectories.
+     equations on SO(3) checking numerical Casimir and energy conservation and
+     reduced momentum recurrence only.
 """
 
 from __future__ import annotations
@@ -223,7 +223,7 @@ def check_3_discrete_hodge_kelvin_two_holes() -> None:
 
 
 def check_4_rigid_body_so3_contrast() -> None:
-    print("[Check 4] Finite-dimensional SO(3) Euler-Arnold periodic geodesic contrast")
+    print("[Check 4] Finite-dimensional SO(3) reduced momentum recurrence only")
     # Rigid body: dM/dt = M x (I^{-1} M), I = diag(1, 2, 3), conserving E = (1/2) M . I^{-1} M and C = |M|^2
     i1, i2, i3 = 1.0, 2.0, 3.0
     def rhs(m: tuple[float, float, float]) -> tuple[float, float, float]:
@@ -262,7 +262,7 @@ def check_4_rigid_body_so3_contrast() -> None:
     assert len(crossings) >= 2
     period = crossings[1] - crossings[0]
     assert 4.0 < period < 12.0
-    print(f"  SO(3) Euler-Arnold trajectory: period={period:.6f}, |dE|={abs(e_end-e0):.2e}, |d|M|^2|={abs(c_end-c0):.2e}")
+    print(f"  SO(3) reduced momentum return, no attitude reconstruction, time={period:.6f}, |dE|={abs(e_end-e0):.2e}, |d|M|^2|={abs(c_end-c0):.2e}")
 
 
 def main() -> None:
