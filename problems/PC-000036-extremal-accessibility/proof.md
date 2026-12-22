@@ -1,10 +1,24 @@
-# An entropy meter for Kerr–Newman equilibria and a separate finite-resource extremality test
+# Independent-product entropy thresholds for Kerr–Newman endpoints and a conditional leakage test
+
+Conditional partial result. The entropy coordinate is for independent products. No joint equilibrium calibration of coupled black-hole and field states, or physical certification of zero surface gravity by a projector, is assumed to have been derived.
+
+## Revision and scope
+
+### Extremal frontier at fixed entropy allowance
+
+For isolated work ledgers permit transfers of mass-energy, angular momentum and charge only when their changes balance the ledgers. Restrict to otherwise admissible comparisons in the calibrated preorder. Write $b=S_{\rm out,f}-S_{\rm out,i}$ and $h=(A_i/4-b)/\pi$. At an extremal endpoint,
+$$M_f^2=(Q_f^2+\sqrt{Q_f^4+4J_f^2})/2.$$
+For nonzero endpoint mass the ideal entropy comparison is then equivalent to
+$$Q_f^4+4J_f^2\ge [\max(h,0)]^2.$$
+This uses the positive mass root and the calibrated area in the next sections. No squaring of a negative right-hand threshold is allowed. Thus at specified final charge the minimum allowed $|J_f|$ is $\tfrac12\sqrt{[\max(h,0)^2-Q_f^4]_+}$, subject also to the ledger constraints. In particular an initial Schwarzschild mass one with unchanged exterior and final $Q_f=1$ needs $|J_f|\ge\sqrt{15}/2$, so equality with a rotating charged endpoint is permitted in the completed order. This criterion concerns ideal ordering only.
+
+The entropy-meter argument is indebted to Lieb and Yngvason, Theorem 1. The largest-eigenvalue projector optimization is the cooling argument of Ticozzi and Viola, Methods (13). The application here separates the charge-dependent extremal frontier from a certainty test. Even at the algebraic equality above, **if** a finite model assigns that endpoint a proper projector and the entire input including work and recording systems is faithful, the positive tail below precludes certainty. Neither premise follows from the Kerr–Newman area law. No P encoding actual zero surface gravity in quantum gravity has been constructed. In particular a pure unused register violates the complete-input assumption. The comparison does not decide reachability of actual extremal holes.
 
 Qingyun Qian and Huai-Ming Yu
 
 ## A comparison construction
 
-Use Planck units. An equilibrium object consists of isolated Kerr–Newman data and a regulated exterior quantum state, with independently exchangeable work, angular momentum and charge ledgers. Count the exterior once, including correlations among its parts. Composition means independent preparations with negligible mutual interactions. It is not a claim about the area of a merged spacetime. Impose any conservation restrictions on comparisons first, or balance them with reversible ledgers. For nonextremal objects postulate the following.
+Use Planck units. An equilibrium object is the independent product of isolated Kerr–Newman data and a separately calibrated regulated exterior quantum state, with independently exchangeable work, angular momentum and charge ledgers. Count the exterior once, including correlations among its parts. Composition means independent preparations with negligible mutual interactions. It is not a claim about the area of a merged spacetime. Impose any conservation restrictions on comparisons first, or balance them with reversible ledgers. For nonextremal objects postulate the following.
 
 * Adiabatic comparison is transitive and compatible with composition and cancellation of a common independent object. A reversible equivalence is comparison both ways.
 * An auxiliary ordinary entropy meter has states $R(t)$ with additive composition and comparison precisely by increasing t. Signed t means differences with a common positive offset. Each object X admits a reversible calibration against a common reference O, $(X,R(a))\sim(O,R(b))$. References compose. Meter equivalences and the resulting calibration vary continuously with equilibrium data.
@@ -41,3 +55,7 @@ More generally a faithful normal input stays faithful under a unitary and restri
 - [Lieb and Yngvason](https://arxiv.org/abs/cond-mat/9708200), [Saida on black-hole thermodynamics](https://arxiv.org/abs/1303.4462)
 - [Wreszinski and Abdalla on the third law](https://arxiv.org/abs/0710.4918), [quantum cooling](https://arxiv.org/abs/1911.06377)
 - [Charged collapse](https://arxiv.org/abs/2211.15742), [vacuum Kerr gluing](https://arxiv.org/abs/2610.35836), [quantum extremality discussion](https://arxiv.org/abs/2609.26875)
+
+### Additional sources for the revision
+
+[Lieb and Yngvason](https://arxiv.org/pdf/1403.0902) · [Ticozzi and Viola](https://www.nature.com/articles/srep05192)

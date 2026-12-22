@@ -1,4 +1,16 @@
-# A six-photon circuit construction with a four-hole test
+# Finite rotating-frame Moore–Read model and an ideal exchange-order discriminator
+
+Partial solution in the specified ideal finite rotating-frame model. Realization of the hopping and selective losses together with preparation, nondestructive tests and readout in one circuit remains open.
+
+## Revision and scope
+
+### What the commutator trace measures
+
+Use the two-dimensional pinned subspace and a two-dimensional noiseless reference. In the mathematical model prepare the maximally entangled vector $|\Phi\rangle$ in a known initial frame. Apply either $AD$ or $DA$ to the first factor, where $A,D$ are the two polar-unitary exchange products of Section 4. The output overlap in modulus is
+$$c=|\mathrm{Tr}[(AD)^\dagger DA]|/2=|\mathrm{Tr}(ADA^\dagger D^\dagger)|/2.$$
+Project onto the first predicted output and guess that order on success. Its error is zero for the first order and $c^2$ for the second. Thus the equal-prior success is $1-c^2/2$, above 0.925 for the reported 320-step value $c=0.386556$. Even an upper bound $c\le0.4$ would give 0.92. If each prepared output differs in trace distance by at most $e$ and the implemented binary effect differs in operator norm by at most $d$, the success decreases by at most $e+d$ by the variational definition of trace distance.
+
+This calculation separates a gauge-invariant logical prediction from physical feasibility. It presumes coherent reference preparation and a joint output projection. The polar products do not automatically describe a sequence of lossy projections with state-dependent success, and the reported numerical refinement is not a hardware error bound. We have not implemented these logical operations, a coherence-preserving occupation filter, or a compatible selective-loss circuit.
 
 This answers the theoretical construction in [PC-5275](https://openrsi.foundation/openrsi-physics/#commons/p/PC-5275). The array is a programmable two-dimensional spherical graph of resonators with complex links, including non-nearest links. It requires synthetic hopping, tunable nonlinearities and monitored loss or equivalent number filtering. We give the target rotating-frame model, a route to it, a heralded preparation, explicit errors to control and a noncommuting exchange diagnostic. This is a finite-device design and simulation, not an experimental claim or a thermodynamic gap claim.
 

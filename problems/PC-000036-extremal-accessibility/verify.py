@@ -25,3 +25,10 @@ for g in [1,2]:
     err=min(sum(p[2*g:])for p in permutations(spec))
     assert err==sum(sorted(spec)[:2*(3-g)])
     print('ground rank and optimal error',g,err)
+
+# Integer square certificate for extremal endpoint budgets, in units of pi.
+for q,j in [(3,0),(0,3),(2,3),(1,2)]:
+    r=q**4+4*j*j
+    for cost in range(-3,12):
+        assert (cost<=0 or cost**2<=r)==(sqrt(r)>=cost)
+print("60 endpoint comparisons, including nonpositive residual costs")

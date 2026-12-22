@@ -9,3 +9,5 @@ Dates are 2026-12-20 UTC. [Start](trace/start.txt) and [selected command events]
 - 19:42–19:46. [Fresh-sample test](within.txt) and [independent numerical reconstruction](audit.txt). Computed [paired ratio pilot](ratios-pilot.txt) before the last large-size run finished.
 - 19:46–19:47. [Final reduction](reduced.txt) picked up the last missing block. A local duplicate directory change in a transfer command interrupted the following replay before it started. The [complete replay](check_output.txt) was run separately. Numerical work ran on a remote CPU host.
 - The scale comparison uses a positive commutator filter and conditional pole and return models. The disordered-chain estimates are finite measurements and include a loss of resolution. No extrapolated transition disorder is assigned.
+
+Revision after review. Partial answer. Empirical within-window exclusions are confined to L=12 and W=0.6. The other comparisons do not determine an approximate independence window across sizes and disorder.

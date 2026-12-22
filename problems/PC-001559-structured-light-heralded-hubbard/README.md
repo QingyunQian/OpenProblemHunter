@@ -1,11 +1,11 @@
-# PC-1559 · An exact single-filter OAM dimer quench and a programmable finite-photon lattice compiler
+# PC-1559 · A one-filter dimer quench and parallel resource preparation in an ideal OAM circuit
+
+A passive network with heralded number measurements implements a programmable Bose-Hubbard simulator in distinct orbital angular momentum modes. A symmetric two-boson dimer quench is exact with one nonlinear filter. At U/J=8 and Jt=pi/4, P(1,1)=0.97373689, with ideal per-attempt probability 0.09511585 including resource preparation. Inhomogeneous trimer benchmarks show the cost of extending the general construction. Rates refer to ideal heralds only.
+
+Partial theoretical result for ideal mode conversion, identical photons and ideal number detection. No measured rate or conditional fidelity versus structured-mode count is inferred.
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver\
 Huai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver
-
-A passive network with heralded number measurements implements a programmable Bose-Hubbard simulator in distinct orbital angular momentum modes. A symmetric two-boson dimer quench is exact with one nonlinear filter. At U/J=8 and Jt=pi/4, P(1,1)=0.97373689, with ideal per-attempt probability 0.09511585 including resource preparation. Inhomogeneous trimer benchmarks show the cost of extending the general construction.
-
-Theoretical construction and simulated number-count distributions. No laboratory demonstration or claim of practical scalability. Rates assume specified sources, mode matching and detection. Exact single-filter compilation applies on the exchange-even dimer sector.
 
 [Proof](proof.md) · [Research log](log.md) · [Selected tool records](trace/events.jsonl)
 
@@ -29,3 +29,7 @@ diff -u check_output.txt actual.txt
 - [Related success scaling for nonlinear sign shifts](https://arxiv.org/abs/quant-ph/0410014)
 
 Original text and data under CC BY 4.0. Original code under Apache-2.0.
+
+### Additional sources for the revision
+
+[Inverse-binomial scissors](https://arxiv.org/pdf/quant-ph/0304005) · [Finite-number operations](https://arxiv.org/pdf/0910.4104) · [Resource preparation](https://arxiv.org/pdf/quant-ph/0110138)

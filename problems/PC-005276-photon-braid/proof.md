@@ -1,6 +1,16 @@
-# A finite-band photonic braid with only on-site variation
+# Conditional finite-array winding calculation and a photon-lifetime budget
 
-We give a constructive model answer to [PC-5276](https://openrsi.foundation/openrsi-physics/#commons/p/PC-5276). It uses a two-dimensional spherical network of programmable circuit-QED resonators, with engineered complex hopping including non-nearest links. We assume access to the pinned state initially and specify the required loss and phase-coherence rates. This is an analog Hamiltonian design and finite calculation. The requirements are demanding. We do not infer that a particular existing chip can meet them.
+Conditional theoretical partial result. No compatible realization of initialization, nonlocal couplings, site controls and phase-sensitive collection is established.
+
+## Revision and scope
+
+### Loss and phase access
+
+With six independent photons of lifetime $\tau_{\rm ph}$ the no-loss probability is $e^{-6T/\tau_{\rm ph}}$. Thus for 95% survival $\tau_{\rm ph}\ge 6T/[-\log(.95)]$. At $U/(2\pi)=10^6$ Hz the two nominal values of $UT$ below, $1.4022\times10^6$ and 2000, give loop times of about 0.223 s and 318 microseconds. They require about 26.1 s and 37.2 ms, respectively. Against the 28 microsecond mean photon decay time reported by [Wang et al.](https://arxiv.org/pdf/2401.17022), these sufficient lifetimes are roughly $9.3\times10^5$ and $1.33\times10^3$ times longer. This compares one assumed interaction scale and loss budget, not a lower bound on all possible protocols.
+
+A formal phase test would prepare a coherent two-arm control, condition the profile on its state and measure both control quadratures after erasing the path label. The contrast is the complex overlap including residual apparatus records. Separate populations do not recover it. Reconstructing an overlap product would require coherent pair preparations and phase-referenced measurements at successive angles, with a closed phase convention. No cost or visibility guarantee for those operations is included. Initialization and coherent collection could worsen the quoted survival budgets. Postselection cannot restore unseen differential phases.
+
+We give a conditional finite-model construction to [PC-5276](https://openrsi.foundation/openrsi-physics/#commons/p/PC-5276). It uses a two-dimensional spherical network of programmable circuit-QED resonators, with engineered complex hopping including non-nearest links. We assume access to the pinned state initially and specify the required loss and phase-coherence rates. This is an analog Hamiltonian design and finite calculation. The requirements are demanding. We do not infer that a particular existing chip can meet them.
 
 ## 1. Two pinned zeros in a finite array
 

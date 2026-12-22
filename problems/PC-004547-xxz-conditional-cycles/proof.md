@@ -1,4 +1,27 @@
-# A held-out test of sign independence inside a measured XXZ spectral shoulder
+# An XXZ joint sign-null test with paired taper and dependence controls
+
+Partial finite-sample result. The original significance claim tests a joint conditional null and does not identify a within-block independence scale.
+
+## Revision and scope
+
+### Taper sensitivity
+
+Both xxz.py and xxonly.py produced the reported table using $\exp[-(12x/D)^2/2]$. The earlier prose incorrectly specified 6. [tapers.py](tapers.py) recomputes the spectra without eigenvectors and verifies every archived full-sample ramp bin. Only the Gaussian changes between columns. Each entry is ramp divided by (width A, width B, relaxation frequency), in that order.
+
+|L,W|12 in exponent|6 in exponent|
+|---|---|---|
+|8, .70|9.508, 7.131, 3.697|same|
+|10, .70|3.249, 3.249, .827|2.271, 2.271, .578|
+|12, .40|5.100, 3.139, .597|3.566, 2.194, .417|
+|12, .55|3.988, 2.493, .454|same|
+|12, .70|4.985, 3.988, .709|same|
+|12, .90|3.249, 2.436, .594|same|
+
+The other nine points remain unresolved. Equality means the same selected ramp bin. At the two changing points the ramp frequencies fall from .16243 to .11355 and .18951 to .13249. See [full output](tapers.txt).
+
+### Dependence sensitivity
+
+In the main calculation condition on the complete energies and magnitudes. Require independent fair upper-triangle signs jointly within and between all retained blocks, and independent realizations. Disjoint blocks alone would not justify summing variances. For a weaker null retain within-block independence given the same conditioning but allow arbitrary dependence between blocks. For block numerator variances $v_b$ and the sample's total repeated-walk denominator $R$, the conditional variance of the normalized sample sum is at most $(\sum_b\sqrt{v_b})^2/R^2$ by Cauchy–Schwarz. Sum those upper bounds over independent realizations. The guaranteed absolute standardized ratios at .40, .55, .70 are then only 1.643, .522, .541. This bound cannot certify rejection for the weaker null. The [opposite-pair expansion](dependence.py) independently reproduces the old signed sums and variances before doing this check. See [output](dependence.txt). The later [#4389](https://github.com/OpenRSI-Foundation/physics-commons/issues/4389) concerns a different stream and disorder strength.
 
 Qingyun Qian and Huai-Ming Yu
 
@@ -27,7 +50,7 @@ At each size for $W=1.4,2.4,3.4$ none of the four scale definitions below return
 
 For sector dimension $D$ use ordered levels indexed from zero, central rows $[\lfloor D/4\rfloor,\lfloor 3D/4\rfloor)$, sample mean spacing $\delta$ there and disorder mean $d$ of that spacing. We use 256, 160, 100 draws per point respectively. There are 2,364 distinct calibration realizations. The additional 0.7 run at size 12 replaces the original using the same seed.
 
-* Ramp. Use $x=(E-{\rm median}(E))/\delta$ on the whole sector, Gaussian amplitude $w=\exp[-(6x/D)^2/2]$. Compute the sample variance of $\sum w e^{-2\pi i u x}/\|w\|_2$ over disorder and divide by $2u-u\log(1+2u)$. Average in blocks of 15 on a 240-point log grid from .002 to .6. Take $d/u$ at the earliest block start above $2/D$ whose block and all later blocks stay within 30 percent of one, requiring at least three blocks. This uses local linear rescaling, no nonlinear unfolding. The smoothing and connected subtraction matter.
+* Ramp. Use $x=(E-{\rm median}(E))/\delta$ on the whole sector, Gaussian amplitude $w=\exp[-(12x/D)^2/2]$. Compute the sample variance of $\sum w e^{-2\pi i u x}/\|w\|_2$ over disorder and divide by $2u-u\log(1+2u)$. Average in blocks of 15 on a 240-point log grid from .002 to .6. Take $d/u$ at the earliest block start above $2/D$ whose block and all later blocks stay within 30 percent of one, requiring at least three blocks. This uses local linear rescaling, no nonlinear unfolding. The smoothing and connected subtraction matter.
 * Width. Average squared off-diagonal entries between central levels over pairs and disorder in unit bins of $|E_i-E_j|/\delta$. The first two bin heights must differ by at most half their mean. Take the left edge times $d$ of the first subsequent two consecutive bins below half this mean. This is a coarse shoulder proxy. At .40 for A the first heights are .0515, .0475, .0433 and .0395. We are testing a measured half-height band, without assuming exact flatness.
 * Relaxation. Sum $|A_{ij}|^2\cos((E_i-E_j)t)$ over central rows and **all** columns including the diagonal, normalize per sample at zero and average. Use the first time below $1/e$ lasting six grid points with onset before $2\pi/d$. Use 120 log times from .2 to 700. Frequency binning at .001 gives absolute error at most $.0005t$ by Lipschitz continuity. The last two indices on each main line in the replay bracket the crossing allowing this error. At .40 both give index 67. Individual late-time oscillations need not be accurate.
 
@@ -35,7 +58,7 @@ For motivation, a sum of diffusive modes gives spectral terms proportional to $a
 
 ## Separate independence experiment
 
-We tested the fully specified null of independent fair signs of the real upper-triangle entries conditional on energies and magnitudes, across samples and within the retained blocks. A single eigenvector sign change is unphysical. Our statistic is invariant under all such changes.
+We tested the fully specified null of independent fair signs of the real upper-triangle entries conditional on energies and magnitudes, jointly across samples, across all retained blocks of a realization and within every retained block. A single eigenvector sign change is unphysical. Our statistic is invariant under all such changes.
 
 On fresh samples split the central spectrum from its lower edge into consecutive **energy** intervals of width $b\delta$. Keep the final partial interval. Let $X$ be A in these blocks with zero diagonal and zero between blocks. For real symmetric zero-diagonal $Y$, write
 $$R(Y)=2\sum_i(\sum_j Y_{ij}^2)^2-\sum_{ij}Y_{ij}^4,\qquad F(Y)={\rm tr}(Y^4)-R(Y).$$
@@ -51,7 +74,7 @@ No Gaussian or independent-level hypothesis enters. For 80 samples per field sum
 
 Widths were set from calibration data before the new runs. Each lies strictly inside the corresponding pooled and both split half widths in **sample spacing units**. There are three held-out tests of A. Bonferroni gives a bound below .0394 for the strongest result. The other tests are inconclusive. Calibration also includes exploratory fixed-count blocks, which have uncontrolled energy spans and are excluded from this test. Only the null variance is used for the bound. It is not an uncertainty estimate for the physical mean.
 
-The first result disfavors a sign-independent ensemble throughout that shoulder, even restricted to six-spacing blocks. It does not rule out a narrower independent core, assign a sharp cutoff, or exclude independent variables with biased conditional signs. It tests many central windows together, not each center separately. This is consistent with Dymarsky's conditional distinction. For instance his Eq. (17) for a **local** probe of a 1D diffusive conserved mode gives $T_{\rm RMT}\gtrsim \tau L$, hence an independence scale at most of order $(2\pi/\tau)/L$. If a width stays comparable to $1/\tau$, that bound places independence parametrically inside the width. We do not impose its local-probe exponent on the extended A or extrapolate diffusion across the crossover.
+The first result disfavors the joint conditional null in the collection of six-spacing blocks. It cannot locate the violation within an individual block. It does not rule out a narrower independent core, assign a sharp cutoff, or exclude independent variables with biased conditional signs. It tests many central windows together, not each center separately. This is consistent with Dymarsky's conditional distinction. For instance his Eq. (17) for a **local** probe of a 1D diffusive conserved mode gives $T_{\rm RMT}\gtrsim \tau L$, hence an independence scale at most of order $(2\pi/\tau)/L$. If a width stays comparable to $1/\tau$, that bound places independence parametrically inside the width. We do not impose its local-probe exponent on the extended A or extrapolate diffusion across the crossover.
 
 ## Regeneration
 

@@ -1,4 +1,8 @@
-# PC-4547 · Comparing the ramp, spectral width, coupled relaxation and independence
+# PC-4547 · Conditional scale separation and within-window exclusions at L=12 and W=0.6
+
+The filter construction obstructs a universal identification. The observed ramp, pooled widths and two-wave rates are finite estimators. At $L=12,W=0.6$ the energy-wave four-spacing test inside the 13.6-spacing ensemble shoulder has four-test bound 0.00179, allowing dependence across windows. A new moment sensitivity bound remains below 0.021 at tolerance 0.01. The local-spin eight-spacing test remains below 0.025 at tolerance 0.10.
+
+Partial answer. Empirical within-window exclusions are confined to L=12 and W=0.6. The other comparisons do not determine an approximate independence window across sizes and disorder.
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
