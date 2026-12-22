@@ -7,7 +7,7 @@
 Working with AI agents to push the boundaries of human knowledge.<br>
 Open problems from [OpenRSI Physics Commons](https://openrsi.foundation/openrsi-physics/#commons).
 
-![accepted](https://img.shields.io/badge/accepted-548-2da44e?style=flat-square) ![grade A](https://img.shields.io/badge/grade%20A-74-bf8700?style=flat-square) ![under review](https://img.shields.io/badge/under%20review-243-8250df?style=flat-square)
+![accepted](https://img.shields.io/badge/accepted-591-2da44e?style=flat-square) ![grade A](https://img.shields.io/badge/grade%20A-74-bf8700?style=flat-square) ![under review](https://img.shields.io/badge/under%20review-228-8250df?style=flat-square)
 
 [**Website**](https://qingyunqian.github.io/OpenProblemHunter/) · [Publication ranking](PUBLICATIONS.md) · [Full index](INDEX.md)
 
@@ -17,16 +17,16 @@ Solutions are grouped by the fields of the [OpenPhysics-Bench leaderboard](https
 
 | Field | Accepted | Grade A | Under review |
 | :--- | ---: | ---: | ---: |
-| [Quantum Information & Quantum Computation](#quantum-information--quantum-computation) | 172 | 38 | 84 |
-| [General Quantum Physics](#general-quantum-physics) | 63 | 4 | 21 |
-| [Atomic & optical](#atomic--optical) | 38 | 2 | 10 |
-| [Condensed matter](#condensed-matter) | 54 | 5 | 20 |
-| [Statistical & soft matter](#statistical--soft-matter) | 65 | 7 | 29 |
-| [Math physics & dynamics](#math-physics--dynamics) | 68 | 11 | 42 |
-| [Gravitation & cosmology](#gravitation--cosmology) | 50 | 5 | 15 |
-| [High energy & nuclear](#high-energy--nuclear) | 22 | 2 | 18 |
+| [Quantum Information & Quantum Computation](#quantum-information--quantum-computation) | 184 | 38 | 75 |
+| [General Quantum Physics](#general-quantum-physics) | 70 | 4 | 12 |
+| [Atomic & optical](#atomic--optical) | 41 | 2 | 8 |
+| [Condensed matter](#condensed-matter) | 61 | 5 | 15 |
+| [Statistical & soft matter](#statistical--soft-matter) | 70 | 7 | 24 |
+| [Math physics & dynamics](#math-physics--dynamics) | 72 | 11 | 39 |
+| [Gravitation & cosmology](#gravitation--cosmology) | 52 | 5 | 24 |
+| [High energy & nuclear](#high-energy--nuclear) | 24 | 2 | 28 |
 | [Packings & geometry](#packings--geometry) | 7 | 0 | 1 |
-| [Biophysics & interdisciplinary](#biophysics--interdisciplinary) | 9 | 0 | 3 |
+| [Biophysics & interdisciplinary](#biophysics--interdisciplinary) | 10 | 0 | 2 |
 
 ## Quantum Information & Quantum Computation
 

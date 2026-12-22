@@ -93,9 +93,32 @@
     // Lorenz attractor.
     dy: i => lorenz[i],
 
+    // A monitored quantum circuit: qubit worldlines run upward through a brickwork of two-qubit gates
+    // (both tag 4), and orange dots mark mid-circuit measurements (tag 8). The shader sweeps time upward.
+    qp: (() => {
+      const Q = 10, T = 8, x = q => (q - 4.5) * .22, y = t => (t - 3.5) * .26;
+      const gates = [], marks = [];
+      for (let t = 0; t < T; t++) {
+        for (let q = t % 2; q + 1 < Q; q += 2) gates.push([(x(q) + x(q + 1)) / 2, y(t)]);
+        for (let q = 0; q < Q; q++) if (Math.random() < .25) marks.push([x(q), y(t) + .13]);
+      }
+      const GATE = 230, MARK = 60, g = gates.length * GATE, m = g + marks.length * MARK;
+      return i => {
+        if (i < g) {
+          const [cx, cy] = gates[Math.floor(i / GATE)];
+          return [cx + rand(.15, -.15), cy + rand(.06, -.06), gauss(.02), 4];
+        }
+        if (i < m) {
+          const [cx, cy] = marks[Math.floor((i - g) / MARK)], a = rand(TAU), r = .045 * Math.sqrt(Math.random());
+          return [cx + r * Math.cos(a), cy + r * Math.sin(a), gauss(.01), 8];
+        }
+        return [x(i % Q) + gauss(.006), rand(1.1, -1.1), 0, 4];
+      };
+    })(),
+
     // Double slit: hits build up fringes on the screen (tag 5), particles fly through the slits (tag 6),
     // and tag 9 marks the barrier. The shader turns these tags only a little, so the screen stays in view.
-    qp: (() => {
+    am: (() => {
       const hit = () => {
         for (;;) {
           const w = rand(.75, -.75);
@@ -145,13 +168,6 @@
       return [r * Math.cos(b), .42 - .2 / r, r * Math.sin(b)];
     },
 
-    // Bose–Einstein condensate: a density plot of the atom cloud. The shader sets the height (tag 4).
-    // The grid is denser near the centre, where the condensate peak forms.
-    am: i => {
-      const g = k => { const u = k / 119 * 2 - 1; return 1.05 * (.35 * u + .65 * u * Math.abs(u)); };
-      return [g(i % 120), 0, g(Math.floor(i / 120)), 4];
-    },
-
     // Double helix with rungs.
     bi: i => {
       const y = rand(1, -1), a = y * 6;
@@ -168,13 +184,6 @@
     uniform vec2 pointer, view;
     varying float light, squash;
     varying vec3 low, high;
-
-    // Thermal cloud above the transition, a narrow elongated peak below it.
-    float density(vec2 q) {
-      float cold = smoothstep(-.6, .6, sin(time * .4));
-      float thermal = (.34 - .2 * cold) * exp(-dot(q, q) / mix(.32, .16, cold));
-      return thermal + cold * cold * exp(-q.x * q.x / .012 - q.y * q.y / .03);
-    }
 
     vec3 bench(float u, float w, float y) {
       return vec3(u * cos(1.) - w * sin(1.), y, u * sin(1.) + w * cos(1.));
@@ -194,7 +203,7 @@
       lo = vec3(0., .62, .22); hi = vec3(.40, 1., .50);
       if (tag == 1.) { lo = vec3(.80, .38, 0.); hi = vec3(1., .82, .40); }
       if (tag == 2.) { lo = vec3(.05, .35, .85); hi = vec3(.50, .80, 1.); }
-      if (tag == 7.) { lo = vec3(.85, .30, 0.); hi = vec3(1., .66, .22); }
+      if (tag == 7. || tag == 8.) { lo = vec3(.85, .30, 0.); hi = vec3(1., .66, .22); }
     }
 
     vec4 plane(vec3 p, out float size, out float glow) {
@@ -229,7 +238,10 @@
       }
       else if (tag == 1. || tag == 2.) boost = .2 + .4 * (.5 + .5 * sin(time * 1.6 + (tag - 1.) * 3.1416));
       else if (tag == 3. || tag == 9.) boost = .35;
-      else if (tag == 4.) { float h = density(p.xz); p.y = h - .45; boost = .25 + 1.3 * h; }
+      else if (tag == 4. || tag == 8.) {
+        float c = fract(time / 9.) * 2.6 - 1.3, done = step(p.y, c);
+        boost = tag == 4. ? mix(.15, .9, done) : done * (.7 + 2.5 * exp(-(c - p.y) * 12.));
+      }
       else if (tag == 5.) {
         float c = fract(time / 14.) * 1.15;
         boost = step(seed, c) * (.55 + 2. * exp(-(c - seed) * 60.)) * smoothstep(1.15, 1.05, c);
@@ -241,7 +253,7 @@
         boost = .45;
       }
       else if (tag == 7.) { float s = step(0., ising(p.xz)); p.y = .06 * s - .03; boost = mix(.12, 1., s); }
-      vec4 at = solid(p.xyz, tag == 5. || tag == 6. || tag == 9. ? .3 : 1., size, glow);
+      vec4 at = solid(p.xyz, tag == 4. || tag == 5. || tag == 6. || tag == 8. || tag == 9. ? .3 : 1., size, glow);
       glow *= boost;
       return at;
     }

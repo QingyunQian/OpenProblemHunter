@@ -66,7 +66,8 @@ h1 em { font-style: normal; color: var(--green); }
 .hero > p { max-width: 68ch; font-size: 20px; }
 .hero p a { color: var(--green); }
 .hero p a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.byline { margin-top: 12px; color: #d5dad7; }
+.byline { margin: -28px 0 auto; color: #d5dad7; text-shadow: 0 0 8px var(--bg), 0 0 18px var(--bg); }
+.byline p:first-child { font-size: 20px; }
 
 .stats {
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
