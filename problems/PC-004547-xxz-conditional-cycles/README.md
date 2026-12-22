@@ -1,11 +1,11 @@
-# PC-4547 · A held-out test of sign independence inside a measured XXZ spectral shoulder
+# PC-4547 · An XXZ joint sign-null test with paired taper and dependence controls
+
+Both original scripts used a Gaussian amplitude with standard deviation $D/12$ in spacing units. We reran 2,364 spectra with this and $D/6$ on the same draws. At $L=12,W=0.40$ the ramp/width-A ratio moves from 5.100 to 3.566. In the separate 80-sample stream the signed statistic is 8.733 joint-null standard deviations, giving a three-test Chebyshev bound below 0.0394 only under joint conditional fair-sign independence across as well as within blocks. The conservative bound allowing arbitrary cross-block covariance does not reject.
+
+Partial finite-sample result. The original significance claim tests a joint conditional null and does not identify a within-block independence scale.
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver\
 Huai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver
-
-For L=12, W=0.40 the spin shoulder half-height width is 8 mean spacings. In new disorder samples, within disjoint windows of width 6 sample spacings the signed cycle statistic is 8.73 conditional standard deviations from the independent fair-sign null. Even Chebyshev plus a three-test union bound gives p <= 0.0394. We also report null results and loss of scale resolution.
-
-Finite-size evidence only. The test concerns conditional sign independence for a specified density wave. It does not measure an asymptotic independence exponent or identify the slowest mixed energy and spin eigenmode. The ramp estimate is sensitive to convention and sampling.
 
 [Proof](proof.md) · [Research log](log.md) · [Selected tool records](trace/events.jsonl)
 

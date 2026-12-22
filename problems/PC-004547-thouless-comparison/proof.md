@@ -1,4 +1,20 @@
-# PC-4547 · What can be compared across a disorder crossover?
+# Conditional scale separation and within-window exclusions at L=12 and W=0.6
+
+Partial answer. Empirical within-window exclusions are confined to L=12 and W=0.6. The other comparisons do not determine an approximate independence window across sizes and disorder.
+
+## Revision and scope
+
+### Stability of the within-window exclusions
+
+For the four tests on the 300-realization stream below, relax the conditional null for a single window to $\mathbb E T\le r$ and $\mathbb E T^2\le1+r$, where $T$ is the same standardized cycle statistic as in Section 4. Condition on the levels and the window magnitudes. All four tuning parameters $\theta$ are positive. Replace each factor by
+$$
+\frac{(1+\theta T)^2}{1+2\theta r+\theta^2(1+r)}.
+$$
+Each conditional expectation is at most one. The same averaging over windows, multiplication over independent samples, mixing over tuning parameters and four-test adjustment therefore work with arbitrary within-sample dependence. For a missing window use a factor at most one. This tests bounded moment violations, not total variation from a product law.
+
+[robust.py](robust.py) evaluates [the grid](robust.txt) in table order below, with columns $r=0,.001,.005,.01,.02,.05,.1$. For the four-spacing energy test the adjusted bounds at .01 and .02 are 0.02019 and 0.19755. For the eight-spacing local spin test at .10 it is 0.02456. The grid is a sensitivity analysis of the same measurements. For each fixed $r$ the bound is valid, and the nested tests decrease in strength as $r$ grows. This does not locate a smaller passing width.
+
+The pooled shoulder averages over energies and samples. It need not be the width of an energy-resolved ETH function. A two-wave decay time misses modes outside the chosen projection and need not equal the slowest coupled pole. No empirical equality between these proxies and those microscopic scales, or extrapolation of the above exclusions to other parameters, is made.
 
 **Answer.** There is no common scale or fixed four-way ordering implied by the hypotheses of [the problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-4547). In particular, even holding the spectrum, the conserved poles seen by a probe and the entire joint law of its normalized ETH entries fixed, one can vary the low-frequency width parametrically. For probes with no such tuning, the useful comparison involves two different weights on the slow rates. One counts return modes and the other weights them by their contribution to the zero-frequency height. Below we give exact criteria within the linear relaxation description, followed by a joint measurement through the loss of resolution and a test of independence that allows arbitrary dependence between energy windows. The latter rejects the independent symmetric ETH model even in windows well inside the measured half-height width.
 
@@ -158,5 +174,4 @@ over its retained windows. Use factor one for a degenerate or empty test. Each f
 
 For the energy wave the first two normalized bins are 1 and 0.9988, and at 3.59 spacings the value is still 0.825. Its main-stream 10th percentile half-width is 0.05978 in physical units, compared with mean spacing 0.004592. The test is inside an **ensemble** half-height shoulder. It does not assume every realization has the same width or a perfectly flat top. The local test gives a particularly large separation. [audit.py](audit.py) changes the eigensolver driver, reconstructs energy matrix elements from the basis transitions and evaluates distinct vertices by opposite pairs instead of the trace subtraction. All 82,346 window instances match, with maximum absolute change below $8\cdot10^{-7}$ in $T$. See [audit output](audit.txt).
 
-Therefore even in a regime with a visible ramp and a broad local shoulder, independent symmetric entries already fail inside much narrower windows. This gives an upper exclusion for a nested independence criterion, without determining the first smaller width that would pass. A finite rejection cannot prove the asymptotic Dymarsky exponent. Conversely that asymptotic bound alone would not give these finite-window exclusions. The scale comparison above answers the general question at the level allowed by the stated hypotheses, with explicit additional conditions for quantitative ratios and a measured domain over which those ratios remain meaningful.
-
+Therefore even in a regime with a visible ramp and a broad local shoulder, independent symmetric entries already fail inside much narrower windows. This gives an upper exclusion for a nested independence criterion, without determining the first smaller width that would pass. A finite rejection cannot prove the asymptotic Dymarsky exponent. Conversely that asymptotic bound alone would not give these finite-window exclusions. The conditional comparison leaves the general empirical independence window and physical scale matching open.

@@ -1,4 +1,16 @@
-# A three-record test for Everettian credences with a dimension-free stability bound
+# Conditional Everettian ticket calibration with a finite three-record audit
+
+Conditional theorem. Why observers should use additive fair prices and accept payoff equivalence across inaccessible records is an additional normative question that remains open.
+
+## Revision and scope
+
+### Attribution and finite imperfect audits
+
+Wright and Weigert, Lemma 2 and (22–23), give a precedent for using three outcomes and halving. The uniform error estimate has the contraction mechanism of Baker's theorem, as restated by Badora, Theorem 1. We do not claim a new fixed-point principle. We implement comparisons with a sealed settlement register, a reversible change within each payoff subspace, and an explicit sequence of prices that can be checked for a specified initial ticket. Distinct menus need not define a single price function of weight before comparison.
+
+Suppose at step $j$ the two singleton comparisons have observed price gaps bounded by $g_{j1},g_{j2}$ and the actual union price differs from the singleton sum by at most $a_j$. Assume exact complements and matched weights. For the absolute deviation $e_j$ on the current ticket the triangle inequality gives $2e_j\le e_{j+1}+g_{j1}+g_{j2}+a_j$. Hence
+$$e_0\le 2^{-m}+\sum_{j=0}^{m-1}2^{-j-1}(g_{j1}+g_{j2}+a_j).$$
+For uniform bounds $g,a$ the limiting error is at most $2g+a$. This statement uses measured discrepancies, not an assumption that the observer is compelled to price tickets this way. An observer who values inaccessible branch structure may reject the comparison, as illustrated below.
 
 Qingyun Qian and Huai-Ming Yu
 
@@ -41,3 +53,7 @@ On each fully specified menu define instead $q_i=x_i^2/\sum_j x_j^2$. This chang
 - [Wallace on subjective likelihood](https://arxiv.org/abs/quant-ph/0312157) and [decision-theoretic assumptions](https://arxiv.org/abs/0906.2718)
 - [Sebens and Carroll on self-location](https://arxiv.org/abs/1405.7577)
 - [Zurek on environment-assisted invariance](https://arxiv.org/abs/quant-ph/0211037)
+
+### Additional sources for the revision
+
+[Wright and Weigert](https://arxiv.org/pdf/1808.08091) · [Badora, Theorem 1](https://doi.org/10.1007/s00025-022-01735-z)

@@ -1,4 +1,18 @@
-# An exact single-filter OAM dimer quench and a programmable finite-photon lattice compiler
+# A one-filter dimer quench and parallel resource preparation in an ideal OAM circuit
+
+Partial theoretical result for ideal mode conversion, identical photons and ideal number detection. No measured rate or conditional fidelity versus structured-mode count is inferred.
+
+## Revision and scope
+
+### Which operation is new?
+
+The unphased inverse-binomial resource and projection are present in Fiurášek, Massar and Cerf, Fig. 4 and (12–14). Fiurášek (30–31) already gives arbitrary finite-sector number transformations. Combining the earlier scissors and resource preparation of quant-ph/0110138, (4),(20), with the root bound below also gives the coarse probability interval. We do not claim that interval, programmability in general or number truncation as new.
+
+Here the phases enter the coefficients of a creation polynomial. The selected input columns are normalized together by the largest eigenvalue of a two-row Gram operator. This permits all resource photons to enter one passive dilation in parallel. Vacuum postselection on the extra ports prepares the phased resource without assuming the entangled input. More specifically, in the reflection-even two-boson sector the middle $Z$ rotation uses only one site because $(n_1-1)^2$ is one on both bunched states and zero on $|11\rangle$. This compiles an exact continuous dimer time evolution into a single nonlinear herald and passive pulses. No optimality among preparation circuits follows.
+
+### What rate would have to be measured?
+
+If the calibrated true-herald fraction per trial is $p$, the false-accept probability per trial is $f$ on disjoint events, and the true-herald state error in trace distance is $e$, the conditional error is bounded by $(pe+f)/(p+f)$ by convexity. At trial rate $R$ the useful rate is $Rp$. Even if $e=0$, a worst-case guarantee of error at most $\epsilon$ by this estimate requires $f\le p\epsilon/(1-\epsilon)$. The ideal probability below supplies neither $p$ nor $f$ under loss, imperfect overlap or spurious counts. These require a separate mode-resolved characterization.
 
 Qingyun Qian and Huai-Ming Yu
 
@@ -72,3 +86,7 @@ The replay prints $N,M,r$, reference and simulated correlations, count variation
 - [Optical truncation and teleportation](https://arxiv.org/abs/quant-ph/0512257)
 - [Resource-state implementation of gates](https://arxiv.org/abs/0908.1476)
 - [Related success scaling for nonlinear sign shifts](https://arxiv.org/abs/quant-ph/0410014)
+
+### Additional sources for the revision
+
+[Inverse-binomial scissors](https://arxiv.org/pdf/quant-ph/0304005) · [Finite-number operations](https://arxiv.org/pdf/0910.4104) · [Resource preparation](https://arxiv.org/pdf/quant-ph/0110138)

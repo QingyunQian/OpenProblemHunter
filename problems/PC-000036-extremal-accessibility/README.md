@@ -1,11 +1,11 @@
-# PC-36 · An entropy meter for Kerr–Newman equilibria and a separate finite-resource extremality test
+# PC-36 · Independent-product entropy thresholds for Kerr–Newman endpoints and a conditional leakage test
+
+For independently calibrated hole and exterior factors, a comparison to an ideal extremal endpoint at charges $Q_f,J_f$ requires a net exterior entropy increase of at least $A_i/4-\pi\sqrt{Q_f^4+4J_f^2}$. We give the exact charge and angular-momentum boundary at fixed exterior allowance. A separate finite apparatus model bounds leakage from a stipulated projector.
+
+Conditional partial result. The entropy coordinate is for independent products. No joint equilibrium calibration of coupled black-hole and field states, or physical certification of zero surface gravity by a projector, is assumed to have been derived.
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver\
 Huai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver
-
-A calibrated comparison preorder uses composition without splitting a black hole into scaled copies. It yields area/4 plus exterior entropy. Its continuous extension allows some extremal endpoints. For exact finite-resource transitions, a proper extremal sector has a strictly positive leakage floor given by a spectral tail, even if the entropy comparison permits the endpoint.
-
-An axiomatic semiclassical answer with a regulated exterior and a restricted faithful-input quantum apparatus. It assumes a proper extremal sector in that apparatus. It does not infer a spectrum of quantum gravity or prohibit classical collapse.
 
 [Proof](proof.md) · [Research log](log.md) · [Selected tool records](trace/events.jsonl)
 
@@ -26,3 +26,7 @@ diff -u check_output.txt actual.txt
 - [Charged collapse](https://arxiv.org/abs/2211.15742), [vacuum Kerr gluing](https://arxiv.org/abs/2610.35836), [quantum extremality discussion](https://arxiv.org/abs/2609.26875)
 
 Original text and data under CC BY 4.0. Original code under Apache-2.0.
+
+### Additional sources for the revision
+
+[Lieb and Yngvason](https://arxiv.org/pdf/1403.0902) · [Ticozzi and Viola](https://www.nature.com/articles/srep05192)
