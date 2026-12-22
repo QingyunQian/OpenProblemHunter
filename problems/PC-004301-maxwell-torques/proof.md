@@ -149,4 +149,4 @@ Several consequences follow.
 
 ### Additional sources for the revision
 
-[Stewart](https://doi.org/10.1155/2011/72835) · [Nienhuis](https://iopscience.iop.org/article/10.1088/2040-8978/18/6/064004) · [Mikhail et al.](https://arxiv.org/pdf/2511.22114) · [Crimin and Barnett](https://eprints.gla.ac.uk/333585/2/333585.pdf) · [Hashiyada and Tanaka](https://journals.aps.org/prresearch/abstract/10.1103/PhysRevResearch.7.L022052)
+[Stewart](https://doi.org/10.1155/2011/728350) · [Nienhuis](https://journals.aps.org/pra/abstract/10.1103/PhysRevA.93.023840) · [Mikhail et al.](https://arxiv.org/pdf/2511.22114) · [Crimin and Barnett](https://eprints.gla.ac.uk/333585/2/333585.pdf) · [Hashiyada and Tanaka](https://journals.aps.org/prresearch/abstract/10.1103/PhysRevResearch.7.L022052)
