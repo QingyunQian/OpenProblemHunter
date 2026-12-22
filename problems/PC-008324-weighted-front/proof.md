@@ -1,8 +1,22 @@
-# Weighted fronts for the simultaneous commutator criterion
+# Weighted fronts, prescribed plateaux and a fixed-interaction time dilation
+
+Partial result for order-one simultaneous targets. General autonomous logarithmic scrambling and the general fastest-drive problem remain open.
+
+## Revision and scope
+
+### Which optimization?
+
+Fix the normalized terms and probes and optimize over the allowed bounded coefficient functions of time, with no external slew constraint. Require the displayed targets, or a common lower bound $b_j\ge b_*>0$ independent of size **and competing drive**. The tree and bridge constructions below select terms realizing these costs. They do not assert that every microscopic realization attains them.
+
+For the tree axes, replace each quarter-turn by a tiny positive angle $\lambda<\pi/4$ and then turn off all couplings. At fixed finite size each path has a Pauli component propagated by selecting a sine at every path edge and cosines on all other edges. Different edge subsets give different X supports on the nonroot children, so this nonzero coefficient cannot cancel. Every target has positive final commutator, possibly arbitrarily small. The total duration tends to zero with $\lambda$. Bare positivity therefore gives a zero infimum.
+
+Use the passive extension below on the same enlarged space for all $s$, retaining the probes on the active factor. For coefficient histories $u_e(t)$ the active evolution is exactly that of the undilated terms at time $\tau=st$ with coefficients $u_e(\tau/s)$. Time ordering is preserved and the passive evolution factors out even if its own generators fail to commute. The inverse history map is $v_e(st)$. Pointwise strength constraints and plateau targets are preserved both ways. Hence the fixed-term infima obey $T_s^*=T_1^*/s$ including infinite values. We compare the same time-rescaled class of drives. A fixed absolute bandwidth or deadline could break this argument.
+
+For the finite autonomous path use the simultaneous tolerance for the entire first interval $[AN,2AN]$ of length $AN$, with $A$ chosen from the tolerance and the path cutoff then chosen as below. The window is certified before significant end reflection. Later recurrences are allowed. Neither a one-time crossing nor eternal pointwise convergence defines that window.
 
 ## What can be determined
 
-We use exactly the single-source, specified-probe criterion of [PC-8324](https://openrsi.foundation/openrsi-physics/#commons/p/PC-8324). This distinction matters even among static Hamiltonians. Here are the scaling conclusions.
+We use exactly the single-source, specified-probe criterion of [PC-8324](https://openrsi.foundation/openrsi-physics/#commons/p/PC-8324). This distinction matters even among static Hamiltonians. All sharp driven bounds below use the common plateau convention above.
 
 * With bounded incident strength and order-one plateaux, there are universal size, weighted layer and cut obstructions. They apply without any typicality assumption, including for static Hamiltonians. A sequence of single-edge bottlenecks costs the **sum of inverse strengths**, even at widely differing scales.
 * On every weighted tree the fastest admissible driven scaling, for suitable fixed two-site axes and local probes, is exactly the largest root-to-vertex sum of reciprocal edge weights, up to constants. For comparable order-one weights on any bounded-degree graph the answer is the source eccentricity. In particular logarithmic radius is then necessary and sufficient for permitting logarithmic scrambling. A parallel bridge example has a different sharp cost, the reciprocal Euclidean norm of its strengths.
@@ -78,7 +92,7 @@ $$
  M_j=\sum_{\lambda\ne\mu}\langle B_{j\mu},B_{j\lambda}\rangle\,\delta_{\lambda-\mu}.
 $$
 
-We use the infinite-time Cesàro value for finite autonomous systems. The necessary and sufficient simultaneous condition is $|\int e^{itx}dM_j|\le\epsilon b_j$ for all $j$, before recurrence. For a checkable sufficient bound, smooth each signed spectral measure by a centered Gaussian of width $1/T$. If the smoothed density has derivative of $L^1$ norm at most $\epsilon b_j T e^{-2}$ for every target, integration by parts and the Gaussian Fourier multiplier imply the condition on the entire interval $[T,2T]$. In particular, with order-one plateaux and bounded incident strength this at $T=O(\log N)$ suffices for static fast scrambling. This is a spectral condition on the actual local terms. It need not follow from expansion. The following static example instead evaluates the dynamics directly.
+We use the infinite-time Cesàro value for finite autonomous systems. At a given time the necessary and sufficient simultaneous condition is $|\int e^{itx}dM_j|\le\epsilon b_j$ for all $j$, before recurrence. For a checkable sufficient bound, smooth each signed spectral measure by a centered Gaussian of width $1/T$. If the smoothed density has derivative of $L^1$ norm at most $\epsilon b_j T e^{-2}$ for every target, integration by parts and the Gaussian Fourier multiplier imply the condition on the entire interval $[T,2T]$. In particular, with order-one plateaux and bounded incident strength this at $T=O(\log N)$ suffices for static fast scrambling. This is a spectral condition on the actual local terms. It need not follow from expansion. The following static example instead evaluates the dynamics directly.
 
 ### Autonomous propagation with a genuine plateau interval
 

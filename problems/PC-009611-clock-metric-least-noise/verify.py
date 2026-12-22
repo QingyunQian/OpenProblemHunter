@@ -35,3 +35,13 @@ def check(g1,g2,r):
 check(3,.8,0)
 check(3,.8,.5)
 check(1.5,2,-.3)
+
+# Two equiprobable eigenrecords M=+-(1,-1), V=diag(-2,-3),
+# Gamma=I and delta=1/4. Off-diagonal signal and record noise separated.
+from fractions import Fraction as F
+d=F(1,4)
+means=[(-2*d,3*d),(2*d,-3*d)]
+cov=[[d*int(i==j)*(i+2)**2+sum(m[i]*m[j] for m in means)/2
+      for j in range(2)] for i in range(2)]
+assert cov==[[F(5,4),F(-3,8)],[F(-3,8),F(45,16)]]
+print("Mixture covariance",cov)

@@ -1,4 +1,19 @@
-# A trace-preserving real-time ribbon theory for nonmodular mixed orders
+# Finite-mesh ribbon dynamics, closed probes and an exact S3 balancing test
+
+Conditional finite-regulator result. No matching to long-distance noise in a microscopic parent is established. We treat closed probes and invertible weak conjugations only.
+
+## Revision and scope
+
+The boundary states on each time contour carry dynamical labels in D only. An external simple object $a\in M$ outside D is allowed as a **closed** framed test ribbon inside the parent functor. Evaluate its endomorphism between D-labelled states and contract the bra and ket on the identical dynamical label and multiplicity indices. There is no free $a$ endpoint in the trace. We do not define independent external charged sectors on the contours, or a normalized noninvertible weak action. In particular $W\rho W^\dagger$ alone would require $W^\dagger W=I$ for trace preservation on all inputs. The noninvertible setting of [Song and Zhang](https://arxiv.org/pdf/2509.24179v3) needs additional physical data. No limit above the mesh scale is inferred.
+
+### Independent normalization test
+
+Write $T=6S$, $d_a=T_{0a}$. The twists, obtained by evaluating the centralizer representation on its flux, are $(1,1,1,1,-1,1,\omega,\omega^2)$ for $\omega=e^{2\pi i/3}$. On channel $c$ the double braid is $\theta_c/(\theta_a\theta_b)$. Thus
+$$
+\frac{T_{ab}}{d_a d_b}=
+\frac{\sum_c N_{ab}^c d_c\theta_c}{d_a d_b\theta_a\theta_b}.
+$$
+For example $G^2=A+B+G$, giving $(2+2\omega)/(4\omega^2)=-1/2$, and $GH=C+F$ gives one. The earlier column swap leaves the sum in Verlinde invariant. Holding the twists fixed breaks that ambiguity. The verifier works in the exact two-coordinate cyclotomic ring and also injects the former error as a negative control.
 
 Qingyun Qian and Huai-Ming Yu
 
@@ -48,3 +63,7 @@ In $D(S_3)$ denote trivial, sign and standard charges by A,B,C, the two transpos
 - [Replica and negativity comparison](https://arxiv.org/abs/2602.16597)
 - [Müger double centralizer](https://arxiv.org/abs/math/0201017)
 - [Cui, Hong and Wang on the S3 double](https://arxiv.org/abs/1401.7096)
+
+### Additional sources for the revision
+
+[Song and Zhang, noninvertible mixed-state symmetries](https://arxiv.org/pdf/2509.24179v3)
