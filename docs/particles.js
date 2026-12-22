@@ -29,12 +29,46 @@
     // Flat grid. The vertex shader adds the waves.
     wave: i => [(i % COLS - COLS / 2 + .5) * .3, 0, Math.floor(i / COLS) * .3],
 
-    // Torus, the surface behind the toric code.
-    qi: i => {
-      const u = (i % 160) / 160 * TAU, v = Math.floor(i / 160) / 90 * TAU;
-      const r = .78 + .36 * Math.cos(v);
-      return [r * Math.cos(u), .36 * Math.sin(v), r * Math.sin(u)];
-    },
+    // Toric code patch: qubits on the edges, X stars (tag 1) and Z plaquettes (tag 2) as blocks.
+    // The fourth number is a tag that the shader uses for colour and motion.
+    qi: (() => {
+      const L = 4, at = k => (k - L / 2) * .48, edges = [];
+      for (let x = 0; x <= L; x++) for (let y = 0; y <= L; y++) {
+        if (x < L) edges.push([x + .5, y, 1, 0]);
+        if (y < L) edges.push([x, y + .5, 0, 1]);
+      }
+      const stars = [[1, 3], [3, 1]], plaquettes = [[0, 0], [2, 2]];
+      const near = (x, y, cx, cy) => Math.abs(x - cx) + Math.abs(y - cy) === .5;
+      const tag = ([x, y]) => stars.some(([a, b]) => near(x, y, a, b)) ? 1
+        : plaquettes.some(([a, b]) => near(x, y, a + .5, b + .5)) ? 2 : 0;
+      // Each block is a faint fill with its letter drawn on top.
+      const s = .17, letters = {
+        1: [[-s, -s, s, s], [-s, s, s, -s]],
+        2: [[-s, s, s, s], [s, s, -s, -s], [-s, -s, s, -s]],
+      };
+      const BLOCK = 1500, QUBIT = 80, blocks = 4 * BLOCK, qubits = edges.length * QUBIT;
+      return i => {
+        if (i < blocks) {
+          const k = Math.floor(i / BLOCK), t = k < 2 ? 1 : 2;
+          const [cx, cy] = k < 2 ? stars[k] : plaquettes[k - 2].map(c => c + .5);
+          let dx, dy;
+          if (i % 4 === 0) {
+            const u = rand(.36, -.36), v = rand(.36, -.36);
+            [dx, dy] = t === 1 ? [(u + v) / 2, (u - v) / 2] : [u, v];
+          } else {
+            const g = letters[t], [x0, y0, x1, y1] = g[i % g.length], f = Math.random();
+            [dx, dy] = [x0 + (x1 - x0) * f + gauss(.02), y0 + (y1 - y0) * f + gauss(.02)];
+          }
+          return [at(cx + dx), at(cy + dy), gauss(.03), t];
+        }
+        if (i < blocks + qubits) {
+          const e = edges[Math.floor((i - blocks) / QUBIT)];
+          return [at(e[0]) + gauss(.05), at(e[1]) + gauss(.05), gauss(.05), tag(e)];
+        }
+        const [x, y, dx, dy] = edges[i % edges.length], t = rand(.5, -.5);
+        return [at(x + dx * t), at(y + dy * t), 0, 3];
+      };
+    })(),
 
     // Crystal: a small cluster of particles on every lattice site.
     cm: i => {
@@ -64,14 +98,11 @@
       return [r * Math.cos(b), .42 - .2 / r, r * Math.sin(b)];
     },
 
-    // d orbital: two lobes and a ring.
-    am: () => {
-      for (;;) {
-        const x = rand(1, -1), y = rand(1, -1), z = rand(1, -1), r = Math.hypot(x, y, z);
-        const angular = Math.abs(1.5 * (y / r) ** 2 - .5) ** 2.5;
-        const radial = Math.exp(-(((r - .58) / .2) ** 2));
-        if (r < 1 && Math.random() < angular * radial) return [x * 1.3, y * 1.3, z * 1.3];
-      }
+    // Bose–Einstein condensate: a density plot of the atom cloud. The shader sets the height (tag 4).
+    // The grid is denser near the centre, where the condensate peak forms.
+    am: i => {
+      const g = k => { const u = k / 119 * 2 - 1; return 1.05 * (.35 * u + .65 * u * Math.abs(u)); };
+      return [g(i % 120), 0, g(Math.floor(i / 120)), 4];
     },
 
     // Double helix with rungs.
@@ -84,11 +115,25 @@
   };
 
   const vertex = `
-    attribute vec3 a, b;
+    attribute vec4 a, b;
     attribute float seed;
     uniform float time, morph, flatA, flatB, height, narrow;
     uniform vec2 pointer, view;
     varying float light, squash;
+    varying vec3 low, high;
+
+    // Thermal cloud above the transition, a narrow elongated peak below it.
+    float density(vec2 q) {
+      float cold = smoothstep(-.6, .6, sin(time * .4));
+      float thermal = (.34 - .2 * cold) * exp(-dot(q, q) / mix(.32, .16, cold));
+      return thermal + cold * cold * exp(-q.x * q.x / .012 - q.y * q.y / .03);
+    }
+
+    void colours(float tag, out vec3 lo, out vec3 hi) {
+      lo = vec3(0., .62, .22); hi = vec3(.40, 1., .50);
+      if (tag == 1.) { lo = vec3(.80, .38, 0.); hi = vec3(1., .82, .40); }
+      if (tag == 2.) { lo = vec3(.05, .35, .85); hi = vec3(.50, .80, 1.); }
+    }
 
     vec4 plane(vec3 p, out float size, out float glow) {
       float z = p.z + .9 - mod(time * .25, .3);
@@ -113,9 +158,15 @@
       return vec4(p.x * zoom / view.x + mix(.46, 0., narrow) * z, p.y * zoom + mix(0., .42, narrow) * z, 0., z);
     }
 
-    vec4 place(vec3 p, float flatness, out float size, out float glow) {
-      if (flatness > .5) return plane(p, size, glow);
-      return solid(p, size, glow);
+    vec4 place(vec4 p, float flatness, out float size, out float glow) {
+      if (flatness > .5) return plane(p.xyz, size, glow);
+      float tag = floor(p.w + .5), boost = 1.;
+      if (tag == 1. || tag == 2.) boost = .2 + .4 * (.5 + .5 * sin(time * 1.6 + (tag - 1.) * 3.1416));
+      if (tag == 3.) boost = .35;
+      if (tag == 4.) { float h = density(p.xz); p.y = h - .45; boost = .25 + 1.3 * h; }
+      vec4 at = solid(p.xyz, size, glow);
+      glow *= boost;
+      return at;
     }
 
     void main() {
@@ -127,18 +178,23 @@
       gl_PointSize = clamp(mix(sa, sb, k) * height / gl_Position.w, 1.5, 64.);
       squash = mix(mix(1., .55, flatA), mix(1., .55, flatB), k);
       light = mix(ga, gb, k);
+      vec3 la, ha, lb, hb;
+      colours(floor(a.w + .5), la, ha);
+      colours(floor(b.w + .5), lb, hb);
+      low = mix(la, lb, k); high = mix(ha, hb, k);
     }`;
 
   const fragment = `
     precision mediump float;
     varying float light, squash;
+    varying vec3 low, high;
     void main() {
       vec2 p = abs(gl_PointCoord * 2. - 1.), box = vec2(.9, .9 * squash);
       float r = .55 * squash;
       float d = length(max(p - box + r, 0.)) - r;
       float alpha = (1. - smoothstep(-.12, .04, d)) * light;
       if (alpha < .01) discard;
-      gl_FragColor = vec4(mix(vec3(0., .62, .22), vec3(.40, 1., .50), clamp(light, 0., 1.)), alpha);
+      gl_FragColor = vec4(mix(low, high, clamp(light, 0., 1.)), alpha);
     }`;
 
   const program = gl.createProgram();
@@ -171,7 +227,9 @@
   const u = Object.fromEntries(['time', 'morph', 'flatA', 'flatB', 'height', 'narrow', 'pointer', 'view'].map(n => [n, uniform(n)]));
 
   const clouds = {};
-  for (const [name, point] of Object.entries(shapes)) clouds[name] = buffer(Array.from({ length: N }, (_, i) => point(i)).flat());
+  for (const [name, point] of Object.entries(shapes)) {
+    clouds[name] = buffer(Array.from({ length: N }, (_, i) => { const p = point(i); return p.length < 4 ? [...p, 0] : p; }).flat());
+  }
   attribute('seed', buffer(Array.from({ length: N }, () => Math.random())), 1);
 
   let from = 'wave', to = 'wave', morph = 1, last = 0, time = 0;
@@ -209,8 +267,8 @@
     }
     links.forEach(a => a.classList.toggle('on', a.hash === '#' + next));
 
-    attribute('a', clouds[from], 3);
-    attribute('b', clouds[to], 3);
+    attribute('a', clouds[from], 4);
+    attribute('b', clouds[to], 4);
     gl.uniform1f(u.time, time);
     gl.uniform1f(u.morph, morph);
     gl.uniform1f(u.flatA, from === 'wave' ? 1 : 0);
