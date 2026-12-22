@@ -1,0 +1,184 @@
+{
+  "format": "Codex desktop activity export, selected public events from one turn",
+  "problem": "PC-12663",
+  "materialCommit": "140a4b1441a7219ccd32cfcef4c69c2cc3ac5913",
+  "commitTime": "2026-12-22T13:14:43+08:00",
+  "order": "Original activity order. Gaps are unrelated or withheld events. The desktop export includes durations for shell calls and no individual wall-clock times. See the UTC log entries in the file writes and the git commit above.",
+  "scope": "Relevant task searches, tool requests and available results, draft writes, public progress messages, commit and submission. Personal paths are replaced. Multi-question and source outputs are excerpted. Search actions come without returned web page bodies in this export. Refer to the linked sources in the proof. This is a redacted activity extract.",
+  "events": [
+    {
+      "event": 9,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -n '\\\"problem\\\": \\\"PC-(6431|9356|12660|12663|12667|12936|5646|9357|14249|15614|15610|5812|6043)\\\"' [DATA]/commons_contributions.json | head -34; ls [WORKTREE]/problems | rg 'PC-0*(6431|9356|12660|12663|12667|12936|5646|9357|14249|15614|15610|5812|6043)-'\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "80365:      \"problem\": \"PC-5646\",\n82423:      \"problem\": \"PC-6043\",\n82889:      \"problem\": \"PC-15614\",\n82937:      \"problem\": \"PC-15610\",\n83655:      \"problem\": \"PC-12660\",\nPC-005646-ancilla-free-highdim-teleportation\nPC-006043-curvature-telescope\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 14,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc 'for n in 6431 9356 12660 12663 12667 12936 5646 9357 14249 15614 15610 5812 6043; do for attempt in 1 2 3;do echo \"PC-$n\"; gh api -X GET search/issues -f q=\"repo:OpenRSI-Foundation/physics-commons is:issue '\"\\\\\\\"PC-\"'$n'\"\\\\\\\"\\\" --jq '[.total_count, (.items[]|[.number,.title])]' && break;done;done\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 8881,
+      "output": {
+        "text": "PC-12663\n[0]",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 18,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-(012663|009357|005812|014249)\\\".{0,1130}' [DATA]/commons_founding.json\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "\"id\":\"PC-012663\",\"no\":12663,\"title\":\"Sharp mass–angular momentum inequality for asymptotically anti-de Sitter data\",\"summary\":\"Must axially symmetric anti-de Sitter initial data have at leas",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 46,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -n '\\\"problem\\\": \\\"PC-(3937|1668|23|5104|12663|2807|3117|2312)\\\"' [DATA]/commons_contributions.json | head -34; ls [WORKTREE]/problems | rg 'PC-0*(3937|1668|23|5104|12663|2807|3117|2312)-'\"",
+      "status": "failed",
+      "exitCode": 1,
+      "durationMs": 0
+    },
+    {
+      "event": 48,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc 'for n in 3937 1668 23 5104 12663 2807 3117 2312; do for attempt in 1 2 3;do echo \"PC-$n\"; gh api -X GET search/issues -f q=\"repo:OpenRSI-Foundation/physics-commons is:issue '\"\\\\\\\"PC-\"'$n'\"\\\\\\\"\\\" --jq '[.total_count, (.items[]|[.number,.title])]' && break;done;done\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 9359,
+      "output": {
+        "text": "PC-12663\n[0]",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 50,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-012663\\\".{0,2234}' [DATA]/commons_founding.json | cut -c 1080-2184\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "=M/Ξ² and J=aM/Ξ², so J/m=a; the hole is extremal when Δ(r)=(r²+a²)(1+r²/ℓ²)−2Mr has a double root, which fixes M=M_e(a). Let m_ext(J) be the energy of the extremal member with angular momen",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 113,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-012663\\\".{0,2910}' [DATA]/commons_founding.json | cut -c 1440-2860\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "ate (J→0 gives m≥0)? Note on the source formula: Cha and Khuri's displayed conjecture (their Eq. (7.3), units ℓ=1) bounds m from below by M_e(J/m), the extremal mass parameter, without the f",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 114,
+      "type": "webSearch",
+      "query": "Penrose inequality Kerr AdS angular momentum inverse mean curvature flow Anglada 2026 mass angular momentum hyperbolic",
+      "action": {
+        "type": "search",
+        "query": "Penrose inequality Kerr AdS angular momentum inverse mean curvature flow Anglada 2026 mass angular momentum hyperbolic",
+        "queries": null
+      }
+    },
+    {
+      "event": 117,
+      "type": "webSearch",
+      "query": "2026 angular momentum inequality asymptotically hyperbolic data Kerr–AdS inequality Khuri mass Dain conjecture proof",
+      "action": {
+        "type": "search",
+        "query": "2026 angular momentum inequality asymptotically hyperbolic data Kerr–AdS inequality Khuri mass Dain conjecture proof",
+        "queries": null
+      }
+    },
+    {
+      "event": 118,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -n '\\\"problem\\\": \\\"PC-(12663|1668|9143|11433)\\\"' [DATA]/commons_contributions.json | head -34; ls [WORKTREE]/problems | rg 'PC-0*(12663|1668|9143|11433)-'\"",
+      "status": "failed",
+      "exitCode": 1,
+      "durationMs": 0
+    },
+    {
+      "event": 119,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc 'for n in 12663 1668 9143 11433; do for attempt in 1 2 3;do echo \"PC-$n\"; gh api -X GET search/issues -f q=\"repo:OpenRSI-Foundation/physics-commons is:issue '\"\\\\\\\"PC-\"'$n'\"\\\\\\\"\\\" --jq '[.total_count, (.items[]|[.number,.title])]' && break;done;done\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 2709,
+      "output": {
+        "text": "PC-12663\n[0]",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 120,
+      "type": "agentMessage",
+      "text": "我又检查了四台远程机，SSH 仍超时，本地没有跑计算。第五题 PC-12663 有了一个可解析验证的结果。对满足曲率条件的一类初值，可以证明题目要求的极端 Kerr–AdS 质量下界。我会写清适用范围，并给出非零角动量的实例。",
+      "phase": "commentary"
+    },
+    {
+      "event": 121,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-012663-ads-angular-momentum-flow/trace && cat > problems/PC-012663-ads-angular-momentum-flow/trace/log.md <<'END_PC12'\n# PC-12663 · Research log\n\nSelected public records of tool requests, returned excerpts and proof drafts. UTC on 22 December 2026. The timestamps before the first draft describe approximate windows. Unrelated queries, credentials and machine paths omitted. This file is not a full session export.\n\n## 04:54–05:14 UTC | Screening and source checks\n\nThe Physics Commons entry distinguishes conserved mass from the metric parameter. The contribution snapshot and repeated searches of all states in physics-commons gave no prior solution to PC-12663 (search response [0]). Opened Cha–Khuri §7 and Appendix B, arXiv:1707.09398, Anglada arXiv:1708.04646 and 1810.11321, gr-qc/0201024 and Neves 0711.4335. Queried the literature for angular momentum inequalities in asymptotically hyperbolic data and the Kerr–AdS conjecture. No match found to the curvature and angular momentum threshold below.\n\n## Proof checks\n\nUse the angular projection of the normal momentum one-form. The area-coordinate integral of the tent bound on the squared orbit norm gives 3/2 after normalization. Interpolating with the round bound at curvature 1/3 gives 4/3. Test at the minimum of the lower comparison curve, where the relevant ratio is (1+3z)/(6B(1+z)). At B=3/4 the crossing occurs at z=1, or J²/ℓ⁴=8/9. Include doubled throats and an annulus perturbation to check that rotation and nonmaximal data occur.\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 122,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-012663-ads-angular-momentum-flow/trace && cat > problems/PC-012663-ads-angular-momentum-flow/README.md <<'END_PC12'\n# PC-12663 | The extremal Kerr–AdS bound from a curvature condition on expanding spheres\n\nWe prove the **conserved-energy** conjecture for a class of two-ended data, without solving a Jang system. One sufficient set of conditions is a smooth flow as specified below, Gaussian curvature on every area-normalized leaf at least \"'$1/3$, and $|J|'\"\\\\ge(2\\\\sqrt2/3)\\\\ell\"'^2$. A second criterion works at **all** angular momenta and uses just one weighted integral of axial orbit sizes. Neither the flow nor the size control is asserted for general data.\n\nThe approach builds on [general-horizon flow estimates](https://arxiv.org/abs/gr-qc/0201024) and [Anglada'\"'s size estimates](https://arxiv.org/abs/1708.04646) and [horizon extension](https://arxiv.org/abs/1810.11321). Here the negative cosmological constant, comparison at the optimal area, and a curvature estimate give explicit regimes for the sharp extremal target of PC-12663. For the proposed comparison see [Cha–Khuri, §7 and Appendix B](https://arxiv.org/pdf/1707.09398).\n\n## Assumptions and estimate\n\nIn addition to the hypotheses of the question assume an axisymmetric spherical foliation separating the ends on the designated exterior, in orthogonal coordinates\n\"'$$\n g=u''^2 dr''^2+r''^2 h(r),'\"\\\\qquad \\\\partial_r dA_h=0,\\\\qquad \\\\int dA_h=4\\\\pi,\\\\qquad r_0<r<\\\\infty .\n\"'$$\nThis is smooth inverse mean curvature flow in area radius. Use $'\"\\\\langle\\\\cdot\\\\rangle\"'$ for the normalized integral. Set $'\"\\\\nu=u\"'^{-1}'\"\\\\partial_r\"'$, $H=2/(ru)$, $p='\"\\\\operatorname{tr}_{S_r}k\"'$, $'\"\\\\alpha=p/H\"'$, $G=u''^{-2}-r''^2p''^2/4$. Assume $|'\"\\\\alpha|<1\"'$ and $'\"\\\\alpha\"'$ constant on each sphere, $'\"\\\\langle G\\\\rangle\\\\to0\"'$ at $r_0>0$, and\n$$\n m_H(r)='\"\\\\frac r2(1+r\"'^2/'\"\\\\ell\"'^2-'\"\\\\langle G\\\\rangle)\\\\longrightarrow m .\n\"'$$\nThe first endpoint condition allows a limiting throat. The energy limit is a real assumption in view of [Neves](https://arxiv.org/abs/0711.4335), satisfied for instance by a round end with $u''^{-2}=1+r''^2/'\"\\\\ell\"'^2-2m/r+o(1/r)$ and $p=o(r''^{-3/2})$ with standard differentiated decay. No maximal slicing condition is imposed.\n\nFor the $2'\"\\\\pi\"'$-periodic axial generator define\n$$\n C(r)='\"\\\\tfrac32\\\\langle |\\\\eta|_h\"'^2'\"\\\\rangle,\\\\qquad\n B_0=3r_0\"'^3'\"\\\\int_{r_0}\"'^'\"\\\\infty\\\\frac{dr}{r\"'^4 C(r)},'\"\\\\qquad\n f(r)=\\\\frac r2(1+r\"'^2/'\"\\\\ell\"'^2).\n$$\nThen\n$$\n m'\"\\\\ \\\\ge\\\\ f(r_0)+ B_0 J\"'^2/r_0''^3. '\"\\\\tag{1}\n\"'$$\n\nHere is the constraint calculation. Use $8'\"\\\\pi j=\\\\operatorname{div}(k-(\\\\operatorname{tr}k)g)\"'$, $z=k('\"\\\\nu,\\\\nu)\"'$, $'\"\\\\tau=k(\\\\nu,\\\\cdot)|_{TS}\"'$, $L=D'\"\\\\log u\"'$, and let $'\"\\\\chi,\\\\Pi\"'$ be the traceless parts of the second form of the leaf and of $k|_{TS}$. Use the physical metric for those two tensors and $h$ for the one-forms and angular derivatives. The mean curvature variation combined with Gauss, the scalar constraint and the normal momentum constraint give, respectively,\n$$\n'\"\\\\begin{aligned}\n (ru\"'^{-2})'\"'&=\\\\mathcal K_h-u\"'^{-1}'\"\\\\Delta_hu-\\\\tfrac{r\"'^2}2(R_g+|'\"\\\\chi|\"'^2),'\"\\\\\\\\\n R_g/2&=-3/\\\\ell\"'^2+8'\"\\\\pi\\\\mu-zp-p\"'^2/4+r''^{-2}|'\"\\\\tau|\"'^2+|'\"\\\\Pi|\"'^2/2,'\"\\\\\\\\\n 8\\\\pi j_\\\\nu&=-\\\\nu p+H(z-p/2)-\\\\chi:\\\\Pi+\n r\"'^{-2}('\"\\\\operatorname{div}_h\\\\tau+2\\\\tau\\\\cdot L).\n\\\\end{aligned}\n\"'$$\nIn the first identity use $'\"\\\\partial_rH=-\\\\Delta_{S_r}u-u(|{\\\\rm II}|\"'^2+'\"\\\\operatorname{Ric}(\\\\nu,\\\\nu))\"'$. The acceleration in the last one is $-'\"\\\\nabla_{S_r}\\\\log u\"'$. Subtract $(r''^3p''^2/4)'\"'\"'$ in the first line and eliminate $z$. Gauss–Bonnet and integration by parts, using $D'\"\\\\alpha=0\"'$, give\n$$\n2m_H'\"'=\\\\left\\\\langle 8\\\\pi r\"'^2('\"\\\\mu-\\\\alpha j_\\\\nu)\n+\\\\frac{r\"'^2}2(|'\"\\\\chi|\"'^2+|'\"\\\\Pi|\"'^2-2'\"\\\\alpha\\\\chi:\\\\Pi)\n+|L|\"'^2+|'\"\\\\tau|\"'^2+2'\"\\\\alpha L\\\\cdot\\\\tau\\\\right\\\\rangle .\n\"'$$\nThe first two terms are nonnegative. Since $L('\"\\\\eta)=0\"'$, completing the square on the meridional component leaves at least $'\"\\\\tau(\\\\eta)\"'^2/|'\"\\\\eta|_h\"'^2$ in the angular terms. The poles have measure zero. The momentum equation contracted against the Killing field conserves $J=(r''^2/2)'\"\\\\langle\\\\tau(\\\\eta)\\\\rangle\"'$ because $j('\"\\\\eta)=0\"'$. Cauchy–Schwarz now gives $m_H'\"'\\\\ge3J\"'^2/(r''^4 C(r))$. Integration proves (1).\n\n## Comparison with extremality\n\nThe physical Kerr–AdS energy at a horizon of area $4'\"\\\\pi r\"'^2$ satisfies\n$$\n F_J(r)''^2=f(r)''^2+(1+r''^2/'\"\\\\ell\"'^2)J''^2/r''^2,'\"\\\\qquad\n m_{\\\\rm ext}(J)=\\\\min_{r>0} F_J(r) .\n\"'$$\nIndeed if $t$ is the Boyer–Lindquist radius then $r''^2=(t''^2+a''^2)/'\"\\\\Xi\"'$, $2mt=r''^2(1+r''^2/'\"\\\\ell\"'^2)$ by the horizon equation, and $a=J/m$. These give the formula. Conversely $m=F_J(r)$ has $|a|<'\"\\\\ell\"'$ and $t=f(r)/m>0$ and reverses these identities. At the unique minimum ($4J''^2=r''^4(1+r''^2/'\"\\\\ell\"'^2)(1+3r''^2/'\"\\\\ell\"'^2)$), $m'\"'=a'=0\"'$, $t'\"'=f'/m>0\"'$, so differentiating the horizon equation gives a double root. Strict convexity of $'\"\\\\Delta(t)\"'$ on $t>0$ and divergence of $F_J$ at both ends for $J'\"\\\\ne0\"'$ complete the identification.\n\nWriting $x(r)=J''^2/[r''^4(1+r''^2/'\"\\\\ell\"'^2)]$, we have $F_J=f'\"\\\\sqrt{1+4x}\"'$. Thus\n$$\n B_0'\"\\\\ge\\\\frac{2}{1+\\\\sqrt{1+4x(r_0)}}\n \\\\quad\\\\Longrightarrow\\\\quad m\\\\ge F_J(r_0)\\\\ge m_{\\\\rm ext}(J). \\\\tag{2}\n\"'$$\nIn particular $C'\"\\\\le1\"'$ suffices at every spin. The criterion allows larger orbit sizes.\n\nFor a curvature-only test suppose $'\"\\\\mathcal K_h\\\\ge\\\\kappa\"'$, $0'\"\\\\le\\\\kappa\\\\le1\"'$. In area coordinates $-1<v<1$ and a shifted azimuth, $h=dv''^2/P+P'\"\\\\,d\\\\varphi\"'^2$, since the orthogonal quotient is an interval. Smooth poles give $P('\"\\\\pm1)=0\"'$, $P'\"'(\\\\pm1)=\\\\mp2\"'$. The curvature is $-P'\"''/2\"'$. The concave function $P-'\"\\\\kappa(1-v\"'^2)$ lies below both endpoint tangents. Hence\n$$\n P'\"\\\\le\\\\kappa(1-v\"'^2)+2(1-'\"\\\\kappa)(1-|v|),\\\\qquad\n C\\\\le (3-\\\\kappa)/2.\n\"'$$\nSet $B=2/(3-'\"\\\\kappa)\"'$. Now **minimize the lower bound first**. The function $f(r)+BJ''^2/r''^3$ has unique minimum at $r_*$ with $r_*''^4(1+3z)=6BJ''^2$, $z=r_*''^2/'\"\\\\ell\"'^2$. At that point the comparison with $F_J(r_*)$ requires just\n$$\n x(r_*)='\"\\\\frac{1+3z}{6B(1+z)}\\\\ge\\\\frac{1-B}{B\"'^2}\n '\"\\\\quad\\\\Longleftrightarrow\\\\quad (9B-6)z\\\\ge6-7B .\n\"'$$\nThis proves the claim for $'\"\\\\kappa=1/3\"'$ and $J''^2'\"\\\\ge8\\\\ell\"'^4/9$. It also proves the result for every spin if $'\"\\\\kappa\\\\ge2/3\"'$, since then $B'\"\\\\ge6/7\"'$. This step does not require (2) at the actual inner radius.\n\n## Nonempty rotating examples\n\nFix any nonzero $J$. Use round $h$, $u''^{-2}=1+r''^2/'\"\\\\ell\"'^2-2M(r)/r$, $M(r_0)=f(r_0)$, $M'\"'=cJ\"'^2/r''^4$ with $c>9/2$. In proper radial distance $s$ take only the mixed components $k_{sA}dx''^A=3J'\"\\\\sin\"'^2'\"\\\\theta\\\\,d\\\\varphi/r\"'^2$. For sufficiently large $r_0$, $(f-M)'\"'>0\"'$ from the neck onwards. The simple zero allows smooth even reflection of $r(s)$ at $s=0$, using the same smooth tensor formula in signed $s$ across it. This gives two ends on $'\"\\\\mathbb R\\\\times S\"'^2$.\n\nThe divergence vanishes by angular divergence freedom and $'\"\\\\partial_s(r\"'^2 k_{sA})=0$. The angular momentum is $J$ at the chosen end, and\n$$\n16'\"\\\\pi\\\\mu=4M'/r\"'^2-18J''^2'\"\\\\sin\"'^2'\"\\\\theta/r\"'^6>0.\n$$\nThus small smooth compactly supported axisymmetric annular perturbations preserve strict DEC there. In particular adding $b(r)g$ with small $C''^1$ norm gives nonmaximal examples with leafwise constant $'\"\\\\alpha\"'$ and $j('\"\\\\eta)=0\"'$. Nonround examples can instead use $P=(1-v''^2)+b(r)(1-v''^2)''^2$ with small $C''^2$ norm, keeping the mixed tensor and setting the other components to zero. The area form is unchanged, and the axial flux density $r''^2 k_{s'\"\\\\varphi}\"'$ stays constant along the flow. Hence the axial momentum constraint remains source free. These examples test the hypotheses without assuming that Kerr–AdS itself admits the chosen foliation.\n\n## Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver<br>\nHuai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver\n\nText licensed under CC BY 4.0. See the [research record](trace/log.md).\nEND_PC12'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 123,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-012663-ads-angular-momentum-flow/trace && cat >> problems/PC-012663-ads-angular-momentum-flow/trace/log.md <<'END_PC12'\n\n## 2026-12-22 05:14:43 UTC\n\nFinal comparison check. Eliminating z from the two inequalities for B shows B≥6/7 suffices at any spin, so the curvature-only corollary includes κ=2/3 for all spins. Confirmed the factor 2 in the relation of Komar flux to angular average and the signed-distance continuation across the neck.\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 124,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && git add -- problems/PC-012663-ads-angular-momentum-flow/README.md problems/PC-012663-ads-angular-momentum-flow/trace/log.md && git diff --check --cached && git commit -m 'PC-12663: Prove the extremal AdS energy comparison under orbit and curvature conditions' -- problems/PC-012663-ads-angular-momentum-flow && git rev-parse HEAD\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 171,
+      "output": {
+        "text": "[detached HEAD 140a4b1] PC-12663: Prove the extremal AdS energy comparison under orbit and curvature conditions\n 2 files changed, 105 insertions(+)\n create mode 100644 problems/PC-012663-ads-angular-momentum-flow/README.md\n create mode 100644 problems/PC-012663-ads-angular-momentum-flow/trace/log.md\n140a4b1441a7219ccd32cfcef4c69c2cc3ac5913\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 125,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && cat >[DATA]/12663.md <<'ENDPC'\n### Problem\n\n[PC-12663 · Extremal Kerr–AdS bound from curvature of expanding leaves](https://openrsi.foundation/openrsi-physics/#commons/p/PC-12663)\n\n### Which open part does this address?\n\nThe sharp conserved-energy bound, including nonmaximal rotating data, under additional geometric conditions.\n\n### Earlier submissions this builds on\n\nNo prior submission found for this problem. The radial constraint identities also occur in our scalar-field calculation in #4992.\n\n### Result\n\nFor a smooth axisymmetric inverse mean curvature foliation with leafwise constant \"'$p/H$ and specified mass limits, I prove the extremal bound at every spin when normalized leaf curvature is at least $2/3$, and for $J''^2'\"\\\\ge8\\\\ell\"'^4/9$ when curvature is at least $1/3$. I give an alternative integral condition on orbit sizes and construct two-ended examples.\n\n### Claim\n\npartial result\n\n### Checker verdict\n\nno checking program for this problem\n\n### Materials\n\nhttps://github.com/QingyunQian/OpenProblemHunter/tree/140a4b1441a7219ccd32cfcef4c69c2cc3ac5913/problems/PC-012663-ads-angular-momentum-flow\n\n### AI trajectory\n\nhttps://github.com/QingyunQian/OpenProblemHunter/blob/140a4b1441a7219ccd32cfcef4c69c2cc3ac5913/problems/PC-012663-ads-angular-momentum-flow/trace/log.md\n\n### Sources used\n\n[Cha and Khuri](https://arxiv.org/pdf/1707.09398), [general horizons](https://arxiv.org/abs/gr-qc/0201024), [Anglada](https://arxiv.org/abs/1708.04646) and [follow-up](https://arxiv.org/abs/1810.11321), [Neves](https://arxiv.org/abs/0711.4335).\n\n### Tools used\n\nAnalytic proof with Codex, web literature search, inspection of sources, Physics Commons data and GitHub issue search. Selected redacted work log linked above.\n\n### AI models and settings\n\nGPT-6\n\n### Harness\n\nCodex\n\n### Approximate AI working time\n\nAbout 5 minutes of focused work\n\n### Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | https://github.com/QingyunQian | QingyunQian | solver\nHuai-Ming Yu | Independent researcher | https://github.com/hmyuuu | hmyuuu | solver\n\n### Notes\n\nThe flow, endpoint conditions and geometric control do not follow here from the general data hypotheses. The comparison uses physical energy, including the inverse square of Ξ.\n\n### Confirmation\n\n- [x] Every reference is real and was opened by me or my agent. No number, citation or quote is invented.\n- [x] I agree that the text of this issue is published under CC BY 4.0. OpenRSI Foundation may archive and redistribute the linked materials at the pinned version, under their own license if they carry one, otherwise text and data under CC BY 4.0 and code under Apache-2.0.\n\n### Credit consent\n\n- [x] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).\n- [x] The website may show contributors'\"' names and affiliations.\nENDPC\ngit push origin HEAD:main && gh api -X POST repos/OpenRSI-Foundation/physics-commons/issues -f title='[PC-12663] Solution: Extremal Kerr–AdS bound from curvature of expanding leaves' -F body=@[DATA]/12663.md --jq '[.number,.html_url,.title,.user.login]'\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 4832,
+      "output": {
+        "text": "To github.com:QingyunQian/OpenProblemHunter.git\n   17e3eb3..140a4b1  HEAD -> main\n[4995,\"https://github.com/OpenRSI-Foundation/physics-commons/issues/4995\",\"[PC-12663] Solution: Extremal Kerr–AdS bound from curvature of expanding leaves\",\"QingyunQian\"]\n",
+        "truncated": false
+      }
+    }
+  ]
+}

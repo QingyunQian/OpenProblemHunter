@@ -1,0 +1,186 @@
+{
+  "format": "Codex desktop activity export, selected public events from one turn",
+  "problem": "PC-6244",
+  "materialCommit": "ee72ca2ed1029170371e286f91efc401718bbc0f",
+  "commitTime": "2026-12-22T13:21:45+08:00",
+  "order": "Original activity order. Gaps are unrelated or withheld events. The desktop export includes durations for shell calls and no individual wall-clock times. See the UTC log entries in the file writes and the git commit above.",
+  "scope": "Relevant task searches, tool requests and available results, draft writes, public progress messages, commit and submission. Personal paths are replaced. Multi-question and source outputs are excerpted. Search actions come without returned web page bodies in this export. Refer to the linked sources in the proof. This is a redacted activity extract.",
+  "events": [
+    {
+      "event": 145,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-(007469|006244|005733|005328|001686|003708|001815)\\\".{0,1300}' [DATA]/commons_founding.json\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "\"id\":\"PC-006244\",\"no\":6244,\"title\":\"Special-function basis for two-loop Feynman integrals with quadratic propagators\",\"summary\":\"Consider two-loop Feynman master integrals in four-dimensiona",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 146,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -n '\\\"problem\\\": \\\"PC-(7469|6244|5733|5328|1686|3708|1815)\\\"' [DATA]/commons_contributions.json | head -34; ls [WORKTREE]/problems | rg 'PC-0*(7469|6244|5733|5328|1686|3708|1815)-'\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "47781:      \"problem\": \"PC-1815\",\n80390:      \"problem\": \"PC-5328\",\n96540:      \"problem\": \"PC-5328\",\n97817:      \"problem\": \"PC-3708\",\nPC-005328-forward-hankel\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 147,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc 'for n in 7469 6244 5733 5328 1686 3708 1815; do for attempt in 1 2 3;do echo \"PC-$n\"; gh api -X GET search/issues -f q=\"repo:OpenRSI-Foundation/physics-commons is:issue '\"\\\\\\\"PC-\"'$n'\"\\\\\\\"\\\" --jq '[.total_count, (.items[]|[.number,.title])]' && break;done;done\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 6409,
+      "output": {
+        "text": "PC-6244\n[0]",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 148,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-006244\\\".{0,2960}' [DATA]/commons_founding.json | cut -c 1230-2910\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "als\",\"two-loop amplitudes\",\"elliptic multiple polylogarithms\",\"K3 surfaces\",\"hyperelliptic curves\",\"canonical differential equations\"],\"type\":\"construction\",\"status\":\"partially_resolved\",\"re",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 152,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-006244\\\".{0,3440}' [DATA]/commons_founding.json | cut -c 2810-3390\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "ill_open\":\"For two-loop master integrals in 4D local QFT with quadratic propagators, generic masses/invariants, and D = 4 - 2ε loop momenta, identify a common set of periods, kernels, and al",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 154,
+      "type": "webSearch",
+      "query": "general Feynman integral Gauss Manin epsilon regular basis Lee constant periods iterated integrals 2026 two-loop generic K3 kernels ...",
+      "action": {
+        "type": "search",
+        "query": null,
+        "queries": [
+          "general Feynman integral Gauss Manin epsilon regular basis Lee constant periods iterated integrals 2026 two-loop generic K3 kernels",
+          "integrated all color two loop nonplanar six point N=4 SYM 2026 integrated MHV dimensional reduction all multiplicity series"
+        ]
+      }
+    },
+    {
+      "event": 156,
+      "type": "webSearch",
+      "query": "twisted cohomology log de Rham Aomoto comparison non-positive residues Esnault Schechtman Viehweg arbitrary divisors logarithmic connection regular singular Deligne Gauss Manin Feynman",
+      "action": {
+        "type": "search",
+        "query": "twisted cohomology log de Rham Aomoto comparison non-positive residues Esnault Schechtman Viehweg arbitrary divisors logarithmic connection regular singular Deligne Gauss Manin Feynman",
+        "queries": null
+      }
+    },
+    {
+      "event": 157,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -n '\\\"problem\\\": \\\"PC-(6244|5733)\\\"' [DATA]/commons_contributions.json | head -34; ls [WORKTREE]/problems | rg 'PC-0*(6244|5733)-'\"",
+      "status": "failed",
+      "exitCode": 1,
+      "durationMs": 0
+    },
+    {
+      "event": 158,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc 'for n in 6244 5733; do for attempt in 1 2 3;do echo \"PC-$n\"; gh api -X GET search/issues -f q=\"repo:OpenRSI-Foundation/physics-commons is:issue '\"\\\\\\\"PC-\"'$n'\"\\\\\\\"\\\" --jq '[.total_count, (.items[]|[.number,.title])]' && break;done;done\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 2055,
+      "output": {
+        "text": "PC-6244\n[0]",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 160,
+      "type": "agentMessage",
+      "text": "第六题已投到 [#4997](https://github.com/OpenRSI-Foundation/physics-commons/issues/4997)。接下来两道题都涉及两圈积分。我查到了最新的六胶子符号结果，会在稿件里注明已有工作，并单独核对正则化、边界常数和非平面图的覆盖范围。",
+      "phase": "commentary"
+    },
+    {
+      "event": 161,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-006244-two-loop-relative-period-kernels/trace && cat > problems/PC-006244-two-loop-relative-period-kernels/trace/log.md <<'END_PC12'\n# PC-6244 · Research log\n\nSelected public records of tool requests, returned excerpts and proof drafts. UTC on 22 December 2026. The timestamps before the first draft describe approximate windows. Unrelated queries, credentials and machine paths omitted. This file is not a full session export.\n\n## 05:18–05:20 UTC | Scope and literature\n\nThe official PC-6244 record asks for coverage of uncut Laurent coefficients with generic masses. All-state issue searches returned [0] twice. No entry found in the downloaded contributions. Read arXiv:2512.13794 on the cut census, 2602.04371 on canonical equations, and 2611.26679 on connections and coaction. Looked for general epsilon-regular Gauss–Manin period systems and logarithmic de Rham comparison (Esnault–Viehweg). No claim to classify minimal pure periods.\n\n## Design checks\n\nKeep the simplex boundary as a relative divisor after using the sector monomials. With strictly positive masses both Symanziks have equal orders at cube zero faces. The twist exponent left on such a face is the order of U, so every genuinely singular endpoint admits regularization by a small circle. Take a lattice in the logarithmic complex before removing regulator torsion. The epsilon-zero system can be a subquotient in a jump of dimension. Normalize via ordinary periods and compute initial values by an explicit series for a spanning set of derivatives.\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 162,
+      "type": "webSearch",
+      "query": "Feynman integral sector decomposition geometric Newton polytope Kaneko Ueda arxiv ...",
+      "action": {
+        "type": "search",
+        "query": null,
+        "queries": [
+          "Feynman integral sector decomposition geometric Newton polytope Kaneko Ueda arxiv",
+          "Feynman periods relative cohomology families Gauss Manin connections Feynman integrals regular singularities Brown Dupont hypergeometric periods twisted"
+        ]
+      }
+    },
+    {
+      "event": 163,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-006244-two-loop-relative-period-kernels/trace && cat > problems/PC-006244-two-loop-relative-period-kernels/README.md <<'END_PC12'\n# PC-6244 | A common generating system from ordinary relative periods\n\nWe give a **redundant** answer to the function-space question. Its price is the use of ordinary *relative* period matrices of explicit polynomial complements. Its benefit is that no classification of the pure factors of those matrices, canonical basis conjecture or assumption on the maximal cut of a subsector is needed.\n\nThe output is a finite collection of matrices of dimension-independent periods, a finite list of one-forms up to rational multipliers, an explicit rule for the multipliers at every weight in the regulator, and scalar boundary series with no integrations left. Only ordinary one-dimensional iterated integration is needed after the period matrices and boundary data are supplied. This does not purport to give a minimal alphabet or a pure-weight grading.\n\n## 1. A finite list of polynomial pairs\n\nWork first with Euclidean invariants and positive generic masses. Strip Gamma and dimension-scale factors in the usual Gaussian parametrization. For a connected two-loop graph in a primary sector (largest Schwinger coordinate fixed to 1) the twist common to the top forms is\n\"'$$\n W''^'\"\\\\epsilon=(U\"'^3/F''^2)''^'\"\\\\epsilon .\n\"'$$\nHere $U$ is the spanning-tree polynomial and $F=U'\"\\\\sum m_i\"'^2'\"\\\\alpha_i+\\\\sum_T p_T\"'^2'\"\\\\prod_{e\\\\notin T}\\\\alpha_e\"'$ with the second sum over spanning two-forests and Euclidean momentum squares. Indeed the scalar exponents are $'\"\\\\nu-3D/2\"'$ and $D-'\"\\\\nu\"'$ for total power $'\"\\\\nu\"'$. Gaussian moments of polynomial numerators only change integer powers and rational coefficients, since each contraction uses an inverse quadratic matrix and the radial integration shifts by an integer. Positive integral dots contribute numerator monomials. Bridges can be factored out. Include one-loop factors with twist $U''^2/F$ and take products where needed.\n\nFor an explicit finite enumeration, choose tree chords as loop momenta. Each line has loop coefficients in $'\"\\\\{0,\\\\pm1\\\\}\"'^2$ and an arbitrary four-vector shift. There are at most eleven nonconstant scalar-product coordinates (three loop products and at most eight loop–external products). For more denominators a linear dependence of the nonconstant parts gives a nonzero constant for generic independent squared masses. Divide by that constant to express 1 as a combination of denominators and iterate to reduce the total positive powers. This works also if there is an earlier dependence. Thus at most eleven different loop denominators are needed. For the reduced lists one can equivalently form $U,F$ by completing the square, with $U='\"\\\\det\\\\sum\\\\alpha_i c_ic_i\"'^t$ for loop coefficients $c_i$. The Euclidean remainder times $U$ is a sum of squared augmented minors by Cauchy–Binet, with nonnegative coefficients. Rank loss giving an empty loop yields zero in dimensional regularization. This enumeration uses no planar embedding. Arbitrary shifts are parameters, with restrictions to lower external rank handled by taking the generic point on that stratum or by continuation.\n\nSubdivide the positive log-coordinate orthant of the remaining $d'\"\\\\le10\"'$ parameters into simplicial cones of simultaneous minimum monomials of $U,F$, using their finite supports. For integral independent ray generators $v_i$ use $'\"\\\\alpha_j=\\\\prod_i t_i\"'^{v_{ij}}$, $0<t_i<1$, including the absolute determinant Jacobian. This is the [geometric sector construction](https://arxiv.org/abs/1806.01086). On each cube\n$$\n U=t''^a u,'\"\\\\quad F=t\"'^a f,'\"\\\\quad W=t\"'^a u''^3/f''^2 .\n$$\nIndeed the fixed primary mass gives a term $m_*''^2U$ in $F$, and every other term of $F$ has at least the order of $U$ along each nonnegative ray (also immediate by adjoining an edge to a two-forest or expanding an augmented minor). Both $u,f$ have positive constant terms and no zeros on the Euclidean cube. A rational integrand can have coordinate poles only at $t_i=0$ with $a_i>0$. The one-loop rule has the same remaining exponent $a$. This equality of orders is why a second regulator is unnecessary here.\n\n## 2. The ordinary periods to use\n\nFor **each** cube in the list take the following algebraic pair over the field $K$ of rational kinematic parameters:\n$$\n X='\"\\\\mathbb A\"'^d'\"\\\\setminus\\\\{uf\\\\prod_{a_i>0}t_i=0\\\\},\\\\qquad\n B=X\\\\cap\\\\left(\\\\bigcup_i\\\\{t_i=1\\\\}\\\\cup\\\\bigcup_{a_i=0}\\\\{t_i=0\\\\}\\\\right).\n\"'$$\nUse **all degree $d$ ordinary relative periods of $(X,B)$**, for example integrate a de Rham basis in the alternating complex of $X$ and all intersections of the displayed faces over a relative Betti basis. This is a specification by polynomial data independent of dots, regulator order and master choices. It includes lower-dimensional face integrals. Matrices and inverses, or equivalently dual periods, are allowed. At generic momenta the list of supports, ray subdivisions and pairs is finite up to renaming variables. The relative periods here have no regulator and are algebraic-form periods on fixed finite-dimensional spaces.\n\nHere is the reason these particular periods suffice. Write $R=K['\"\\\\epsilon]_{(\\\\epsilon)}\"'$. Compactify the pair by resolving the boundary, keeping the smooth affine pair unchanged, over a smooth open set of parameters. Write $D_'\"\\\\infty\"'$ for the removed divisor and use the strict face intersections for the relative complex, resolving the diagram compatibly. Take the logarithmic de Rham complexes on these proper strata with differential\n$$\n '\"\\\\nabla=d+\\\\epsilon\\\\,d\\\\log W\\\\wedge\n\"'$$\nand simple logarithmic forms along the removed divisor. On a face restrict $W$. Use the alternating relative totalization with the ambient stratum in face degree zero. This is the ordinary logarithmic comparison construction, cf. [Esnault–Viehweg](https://page.mi.fu-berlin.de/esnault/books/esvibuch.pdf). We spell out the regulator issues.\n\n* Each term has finite coherent cohomology over $R$ by properness, hence total hypercohomology is finite over $R$. Inverting $'\"\\\\epsilon\"'$ gives the twisted affine relative cohomology. Locally, allowing higher poles one coordinate at a time adds graded pieces contracted by the normal Euler operator divided by $'\"\\\\epsilon\\\\,\\\\operatorname{ord}_D W-k\"'$ at extra pole order $k>0$. This is a unit even for zero residue. Equivalently one uses the logarithmic comparison theorem stratum by stratum. At zero twist the same argument gives ordinary relative cohomology.\n* The absolute logarithmic differential filtered by base degree gives the Gauss–Manin connection on this finite module **over $R$**. Indeed the relative normal crossings model gives the exact sequence modulo two base differentials with kernel base one-forms tensored with the relative complex shifted by one. Its connecting map is the connection, also on the alternating diagram. Flatness follows from the absolute differential squaring to zero. No inversion of $'\"\\\\epsilon\"'$ occurs.\n* Take degree $d$ modulo $R$-torsion. The result is free over the discrete valuation ring and stable under that connection, since base derivatives fix $'\"\\\\epsilon\"'$. Its specialization is a **subquotient** of the degree $d$ ordinary relative system. To see this, multiplication by $'\"\\\\epsilon\"'$ on the complex gives an injection of hypercohomology modulo $'\"\\\\epsilon\"'$ into the cohomology of the specialized complex. Passing from the module to its free quotient then takes a quotient of this image. These maps respect the connection. This step allows jumps in the dimension of cohomology.\n\nChoose an $R$-basis of the free module. The resulting period column $I$ satisfies $dI=A('\"\\\\epsilon) I\"'$ with entries rational in kinematics and $'\"\\\\epsilon\"'$, regular at zero regulator over $K$. This prescription uses finite algebraic operations on complexes, for instance a proper logarithmic model, coherent cohomology and lattice reduction over the DVR. Basis changes back to requested integrals may have poles. At zero regulator a fundamental matrix $Y$ for $A_0$ is obtained from the above ordinary periods: in horizontal coordinates take a constant basis for the indicated subspace at one nonsingular base point, transport by the ordinary matrix, then project and retain independent columns. Use duals if working on cohomology rather than its period columns. This construction uses only algebraic changes of frame and ordinary periods and their base values.\n\n## 3. Kernels and explicit prescription\n\nWrite\n$$\n A('\"\\\\epsilon)-A_0=\\\\frac{\\\\sum_{j=1}\"'^p'\"\\\\epsilon\"'^j N_j}\n {1+'\"\\\\sum_{j=1}\"'^q'\"\\\\epsilon\"'^j d_j}.\n$$\nUse as kernels the entries of $Y''^{-1}N_jY$, with the following rational prefactors. Set $b_0=1$, $b_k=-'\"\\\\sum_{j=1}\"'^{'\"\\\\min(k,q)}d_j b_{k-j}\"'$ and $b_k=0$ for $k<0$. The order-$s$ letter matrix is\n$$\n K_s='\"\\\\sum_{j=1}\"'^p b_{s-j}Y''^{-1}N_jY .\n$$\nAll $N_j$ are rational one-forms. This is a finite generator list over the rational function field, with a specified recursion for the actual letters. For $Z=Y''^{-1}I$,\n$$\n Z_m(x)=Z_m(x_*)+'\"\\\\int_{x_*}\"'^x'\"\\\\sum_{s\\\\ge1} K_s Z_{m-s}.\n\"'$$\nThe sum terminates at the lower Laurent order. It follows inductively that the answer consists of Chen iterates of these letters. Poles in rational reductions merely increase the order needed. One does not need to infer an uncut connection from a maximal cut, or assume that the curves of adjacent sectors are isogenous.\n\n## 4. Boundary data without a matching ansatz\n\nUse the positive branch at an ordinary algebraic Euclidean point avoiding frame poles. The column pairs the relative cocycles with a regularized cube. At each removed zero face extend a radial interval starting at a small positive cutoff by a circle at the cutoff with coefficient chosen to cancel its initial twisted boundary ($1/('\"\\\\exp(2\\\\pi i a_i\\\\epsilon)-1)\"'$ for the interval oriented outwards and positive circle). Take products of these replacements. The remaining boundaries lie on $B$. The units are nonvanishing in a neighborhood of the real cube. For large positive real regulator the small-circle integrals vanish in the shrinking limit for any fixed rational representative, and the relative pairing is ordinary cube and face integration with the alternating Stokes signs. Equivalently the cone chain consists of the cube together with its successive oriented faces, with signs dual to restriction. This proves the meromorphic continuation prescription for the projective integral, independently of its radial Gamma factor. The product circles also exhibit a finite pole bound at zero.\n\nOver $K('\"\\\\epsilon)\"'$ use the affine de Rham representatives on the face diagram. All terms there are global rational forms because the strata are affine. The degree-$d$ components are top forms on the respective faces. After expanding polynomial numerators they give monomials $t''^{k+a'\"\\\\epsilon}\"'$ times powers $u''^'\"\\\\lambda f\"'^'\"\\\\sigma\"'$ with affine regulator exponents, on the remaining cube. Pick positive $c_u,c_f$ so $|1-u/c_u|,|1-f/c_f|<1$ uniformly, e.g. the respective maxima. For each term use\n$$\n c_u''^'\"\\\\lambda c_f\"'^'\"\\\\sigma\n \\\\sum_{n,m\\\\ge0}\\\\frac{(-\\\\lambda)_n(-\\\\sigma)_m}{n\"'!m!}\n '\"\\\\sum_{\\\\beta}[t\"'^'\"\\\\beta](1-u/c_u)\"'^n(1-f/c_f)''^m\n '\"\\\\prod_i\\\\frac1{1+k_i+a_i\\\\epsilon+\\\\beta_i}. \\\\tag{1}\n\"'$$\nThe bracket extracts a coefficient of the entire polynomial product. The finite inner sum stays grouped. For large positive regulator this is the binomial theorem and monomial integration. On any bounded regulator disk subtract finitely many Taylor terms at each singular face until the remainder is integrable uniformly. The corresponding continued monomial functional, after clearing its finite pole factors, is bounded by a fixed finite differentiability norm on the cube. Indeed the Taylor terms give exactly the displayed linear denominators and the integral remainder is bounded by the next derivative. The indicated polynomial products in that norm decay geometrically times polynomial factors in $n,m$, by the strict uniform bounds. Thus (1) also gives normally convergent Laurent data after pole clearing. Standard Gamma series restore the radial normalization. There are no undetermined boundary constants.\n\nContinue the matrices and iterates along the same path in the smooth parameter locus, using the Feynman prescription from the Euclidean branch and changing local frames if necessary. Generic masses and nonsingular target points are understood as in the question. A singular massless specialization can change endpoint orders and is not justified by termwise substitution in (1).\n\nThe [two-loop maximal-cut census](https://arxiv.org/abs/2512.13794), [period rotations](https://arxiv.org/abs/2602.04371) and [canonical-system proposal](https://arxiv.org/abs/2611.26679) motivate the question. The larger relative-period system above trades compactness for coverage, including nonplanar sectors and their mixed subtopologies. It gives no claim that the named pure cut geometries alone generate all these periods.\n\n## Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver<br>\nHuai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver\n\nText licensed under CC BY 4.0. See the [research record](trace/log.md).\nEND_PC12'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 164,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-006244-two-loop-relative-period-kernels/trace && cat >> problems/PC-006244-two-loop-relative-period-kernels/trace/log.md <<'END_PC12'\n\n## 2026-12-22 05:21:45 UTC\n\nChecked the boundary evaluation independently of the Gauss–Manin lattice. A localized affine representative has only unit powers and singular coordinate powers at removed divisors. Subtracting a finite Taylor jet gives a continuous functional controlled by finitely many derivatives after clearing poles. Keep each polynomial coefficient sum grouped to preserve geometric convergence. Distinguish finite generators over rational functions from an epsilon-linear canonical alphabet.\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 165,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && git add -- problems/PC-006244-two-loop-relative-period-kernels/README.md problems/PC-006244-two-loop-relative-period-kernels/trace/log.md && git diff --check --cached && git commit -m 'PC-6244: Generate uncut two-loop coefficients by ordinary relative periods and rationally weighted kernels' -- problems/PC-006244-two-loop-relative-period-kernels && git rev-parse HEAD\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 166,
+      "output": {
+        "text": "[detached HEAD ee72ca2] PC-6244: Generate uncut two-loop coefficients by ordinary relative periods and rationally weighted kernels\n 2 files changed, 98 insertions(+)\n create mode 100644 problems/PC-006244-two-loop-relative-period-kernels/README.md\n create mode 100644 problems/PC-006244-two-loop-relative-period-kernels/trace/log.md\nee72ca2ed1029170371e286f91efc401718bbc0f\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 166,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && cat >[DATA]/6244.md <<'ENDPC'\n### Problem\n\n[PC-6244 · A common relative-period and kernel system for generic massive two-loop sectors](https://openrsi.foundation/openrsi-physics/#commons/p/PC-6244)\n\n### Which open part does this address?\n\nCoverage of uncut Laurent coefficients with generic masses and four-dimensional external kinematics, including mixed nonplanar sectors.\n\n### Earlier submissions this builds on\n\nNone.\n\n### Result\n\nI specify a finite collection of algebraic pairs from at most eleven denominators. An integral logarithmic Gauss–Manin lattice gives a specialization that is a subquotient of ordinary relative cohomology. Rotation by those periods gives a kernel recursion to every order. Grouped scalar series fix the boundary data.\n\n### Claim\n\nfull solution\n\n### Checker verdict\n\nno checking program for this problem\n\n### Materials\n\nhttps://github.com/QingyunQian/OpenProblemHunter/tree/ee72ca2ed1029170371e286f91efc401718bbc0f/problems/PC-006244-two-loop-relative-period-kernels\n\n### AI trajectory\n\nhttps://github.com/QingyunQian/OpenProblemHunter/blob/ee72ca2ed1029170371e286f91efc401718bbc0f/problems/PC-006244-two-loop-relative-period-kernels/trace/log.md\n\n### Sources used\n\n[Cut census](https://arxiv.org/abs/2512.13794), [period rotations](https://arxiv.org/abs/2602.04371), [canonical connections](https://arxiv.org/abs/2611.26679), [toric sectors](https://arxiv.org/abs/1806.01086), [logarithmic comparison](https://page.mi.fu-berlin.de/esnault/books/esvibuch.pdf).\n\n### Tools used\n\nAnalytic proof with Codex, web literature search, inspection of sources, Physics Commons data and GitHub issue search. Selected redacted work log linked above.\n\n### AI models and settings\n\nGPT-6\n\n### Harness\n\nCodex\n\n### Approximate AI working time\n\nAbout 5 minutes of focused work\n\n### Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | https://github.com/QingyunQian | QingyunQian | solver\nHuai-Ming Yu | Independent researcher | https://github.com/hmyuuu | hmyuuu | solver\n\n### Notes\n\nThis is a generating system. It is redundant, includes relative periods and allows rational multipliers of the finite kernel list. It does not assert a minimal pure alphabet or an epsilon-linear canonical basis.\n\n### Confirmation\n\n- [x] Every reference is real and was opened by me or my agent. No number, citation or quote is invented.\n- [x] I agree that the text of this issue is published under CC BY 4.0. OpenRSI Foundation may archive and redistribute the linked materials at the pinned version, under their own license if they carry one, otherwise text and data under CC BY 4.0 and code under Apache-2.0.\n\n### Credit consent\n\n- [x] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).\n- [x] The website may show contributors' names and affiliations.\nENDPC\ngit push origin HEAD:main && gh api -X POST repos/OpenRSI-Foundation/physics-commons/issues -f title='[PC-6244] Solution: A common relative-period and kernel system for generic massive two-loop sectors' -F body=@[DATA]/6244.md --jq '[.number,.html_url,.title,.user.login]'\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 5058,
+      "output": {
+        "text": "To github.com:QingyunQian/OpenProblemHunter.git\n   c54862c..ee72ca2  HEAD -> main\n[4999,\"https://github.com/OpenRSI-Foundation/physics-commons/issues/4999\",\"[PC-6244] Solution: A common relative-period and kernel system for generic massive two-loop sectors\",\"QingyunQian\"]\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 172,
+      "type": "agentMessage",
+      "text": "第七题 [#4999](https://github.com/OpenRSI-Foundation/physics-commons/issues/4999) 已提交。第八题 PC-5733 要处理无质量振幅，直接把上一题的质量设为零会改变积分端点的奇性。我会重新划分积分区域，并用六点九传播子的非平面图核对公式。",
+      "phase": "commentary"
+    }
+  ]
+}

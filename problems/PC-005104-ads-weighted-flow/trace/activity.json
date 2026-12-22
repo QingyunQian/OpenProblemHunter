@@ -1,0 +1,205 @@
+{
+  "format": "Codex desktop activity export, selected public events from one turn",
+  "problem": "PC-5104",
+  "materialCommit": "c37194c1eef3272f4b44cbeedbac98b7a9612366",
+  "commitTime": "2026-12-22T13:03:17+08:00",
+  "order": "Original activity order. Gaps are unrelated or withheld events. The desktop export includes durations for shell calls and no individual wall-clock times. See the UTC log entries in the file writes and the git commit above.",
+  "scope": "Relevant task searches, tool requests and available results, draft writes, public progress messages, commit and submission. Personal paths are replaced. Multi-question and source outputs are excerpted. Search actions come without returned web page bodies in this export. Refer to the linked sources in the proof. This is a redacted activity extract.",
+  "events": [
+    {
+      "event": 22,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -n '\\\"problem\\\": \\\"PC-(621|651|4429|6154|2807|2312|3117|10873|11711|13640|90050|90250|90259|5104|8414)\\\"' [DATA]/commons_contributions.json | head -34; ls [WORKTREE]/problems | rg 'PC-0*(621|651|4429|6154|2807|2312|3117|10873|11711|13640|90050|90250|90259|5104|8414)-'\"",
+      "status": "failed",
+      "exitCode": 1,
+      "durationMs": 0,
+      "output": {
+        "text": "44315:      \"problem\": \"PC-651\",\n47168:      \"problem\": \"PC-651\",\n47342:      \"problem\": \"PC-651\",\n47486:      \"problem\": \"PC-621\",\n47612:      \"problem\": \"PC-621\",\n47709:      \"problem\": \"PC-621\",\n53488:      \"problem\": \"PC-621\",\n57454:      \"problem\": \"PC-90050\",\n73245:      \"problem\": \"PC-6154\",\n73876:      \"problem\": \"PC-4429\",\n75720:      \"problem\": \"PC-90250\",\n76369:      \"problem\": \"PC-90259\",\n96719:      \"problem\": \"PC-13640\",\n96855:      \"problem\": \"PC-10873\",\n98124:      \"problem\": \"PC-13640\",\n98665:      \"problem\": \"PC-13640\",\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 23,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc 'for n in 621 651 4429 6154 2807 2312 3117 10873 11711 13640 90050 90250 90259 5104 8414; do for attempt in 1 2 3;do echo \"PC-$n\"; gh api -X GET search/issues -f q=\"repo:OpenRSI-Foundation/physics-commons is:issue '\"\\\\\\\"PC-\"'$n'\"\\\\\\\"\\\" --jq '[.total_count, (.items[]|[.number,.title])]' && break;done;done\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 12531,
+      "output": {
+        "text": "PC-5104\n[0]",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 24,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-(005104|008414|002807|003117)\\\".{0,1290}' [DATA]/commons_founding.json\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "\"id\":\"PC-005104\",\"no\":5104,\"title\":\"Validity of the AdS Penrose Inequality beyond spherical symmetry in gravitational theories with a global weak fake superpotential\",\"summary\":\"Consider fou",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 26,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-005104\\\".{0,2980}' [DATA]/commons_founding.json | cut -c 1280-2930\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "e four-dimensional Schwarzschild–AdS horizon area at the same mass. Prove the inequality without spherical symmetry or exhibit initial data obeying the hypotheses that violate it.\",\"field\":\"",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 27,
+      "type": "webSearch",
+      "query": "Penrose designer gravity scalar AdS positivity negative mass equivalence spherical Folkestad 2026 fake superpotential theorem necessary",
+      "action": {
+        "type": "search",
+        "query": "Penrose designer gravity scalar AdS positivity negative mass equivalence spherical Folkestad 2026 fake superpotential theorem necessary",
+        "queries": null
+      }
+    },
+    {
+      "event": 30,
+      "type": "webSearch",
+      "query": "https://arxiv.org/pdf/2611.21722",
+      "action": {
+        "type": "openPage",
+        "url": "https://arxiv.org/pdf/2611.21722"
+      }
+    },
+    {
+      "event": 32,
+      "type": "webSearch",
+      "query": "https://arxiv.org/pdf/2502.01723",
+      "action": {
+        "type": "openPage",
+        "url": "https://arxiv.org/pdf/2502.01723"
+      }
+    },
+    {
+      "event": 42,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"for i in 1 2;do gh api -X GET search/issues -f q='repo:OpenRSI-Foundation/physics-commons is:issue \\\"PC-5104\\\" OR \\\"PC-005104\\\"' --jq '[.total_count,.items[].title]' && break;done\"",
+      "status": "failed",
+      "exitCode": 1,
+      "durationMs": 373,
+      "output": {
+        "text": "Get \"https://api.github.com/search/issues?q=repo%3AOpenRSI-Foundation%2Fphysics-commons+is%3Aissue+%22PC-5104%22+OR+%22PC-005104%22\": EOF\nGet \"https://api.github.com/search/issues?q=repo%3AOpenRSI-Foundation%2Fphysics-commons+is%3Aissue+%22PC-5104%22+OR+%22PC-005104%22\": EOF\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 46,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -n '\\\"problem\\\": \\\"PC-(3937|1668|23|5104|12663|2807|3117|2312)\\\"' [DATA]/commons_contributions.json | head -34; ls [WORKTREE]/problems | rg 'PC-0*(3937|1668|23|5104|12663|2807|3117|2312)-'\"",
+      "status": "failed",
+      "exitCode": 1,
+      "durationMs": 0
+    },
+    {
+      "event": 48,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc 'for n in 3937 1668 23 5104 12663 2807 3117 2312; do for attempt in 1 2 3;do echo \"PC-$n\"; gh api -X GET search/issues -f q=\"repo:OpenRSI-Foundation/physics-commons is:issue '\"\\\\\\\"PC-\"'$n'\"\\\\\\\"\\\" --jq '[.total_count, (.items[]|[.number,.title])]' && break;done;done\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 9359,
+      "output": {
+        "text": "PC-5104\n[0]",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 53,
+      "type": "webSearch",
+      "query": "spherical scalar AdS Penrose inequality non spherical IMCF time symmetric weak fake superpotential scalar fields mass general initial data 2026 arxiv ...",
+      "action": {
+        "type": "search",
+        "query": null,
+        "queries": [
+          "spherical scalar AdS Penrose inequality non spherical IMCF time symmetric weak fake superpotential scalar fields mass general initial data 2026 arxiv",
+          "Penrose inequality spacetime Geroch energy inverse mean curvature Malec Mars Simon uniformly expanding flow arbitrary angular momentum axisymmetric with charge J arxiv",
+          "asymptotically anti de sitter angular momentum Kerr Penrose inequality general axisymmetry 2026 inverse mean curvature flow Cha Khuri J Anglada"
+        ]
+      }
+    },
+    {
+      "event": 54,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-005104-ads-weighted-flow/trace && cat > problems/PC-005104-ads-weighted-flow/trace/log.md <<'END_PC12'\n# PC-5104 · Research log\n\nSelected public records of tool requests, returned excerpts and proof drafts. UTC on 22 December 2026. The timestamps before the first draft describe approximate windows. Unrelated queries, credentials and machine paths omitted. This file is not a full session export.\n\n## 04:55–05:02 UTC | Selection and references\n\nRead the problem and arXiv:2611.21722 §§3.2–3.3, in particular the spherical coefficient r\"'^3 minus the horizon radius cubed. No solution in the contributions and two all-state issue-title checks returned [0] for PC-5104. Examined work on the generalized Geroch formula and inverse mean curvature flow including arXiv:gr-qc/0201024. The target is a nonspherical theorem with a checkable angular condition. Do not assume that arbitrary IMCF leaves give the correct asymptotic mass.\nEND_PC12'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 55,
+      "type": "agentMessage",
+      "text": "PC-8414 已按完整解答发布为 [#4991](https://github.com/OpenRSI-Foundation/physics-commons/issues/4991)。相关的 PC-5104 要求去掉球对称假设，我得到了一个可检验的角向条件，还会给出真正非球对称的例子，明确它覆盖的范围。",
+      "phase": "commentary"
+    },
+    {
+      "event": 56,
+      "type": "webSearch",
+      "query": "Neves insufficient convergence inverse mean curvature flow asymptotic hyperbolic Penrose mass nonround arxiv ...",
+      "action": {
+        "type": "search",
+        "query": null,
+        "queries": [
+          "Neves insufficient convergence inverse mean curvature flow asymptotic hyperbolic Penrose mass nonround arxiv",
+          "Penrose inequality angular momentum inverse mean curvature flow Anglada mass Mars Simon axisymmetric shape radius AdS cosmological constant 2026"
+        ]
+      }
+    },
+    {
+      "event": 58,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-005104-ads-weighted-flow/trace && cat >> problems/PC-005104-ads-weighted-flow/trace/log.md <<'END_PC12'\n\n## 2026-12-22 05:03:07 UTC\n\n## Angular and end checks\n\nRead Neves, arXiv:0711.4335, on the lack of automatic convergence of the mass in hyperbolic IMCF. Retain a round asymptotic chart explicitly. Checked the sign in the normal momentum constraint by including acceleration of the unit normal. The lapse and mixed extrinsic curvature terms complete two squares. A scalar supported in a fixed annulus of a round-leaf exterior supplies an angular test with a second-order gain versus a fourth-order cost.\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 59,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-005104-ads-weighted-flow/trace && cat > problems/PC-005104-ads-weighted-flow/README.md <<'END_PC12'\n# PC-5104 | A weighted flow inequality with angular scalar fields\n\nWe obtain the sharp Schwarzschild–AdS bound for a nonspherical class, including angularly varying scalar fields and also allowing extrinsic curvature. The extra hypotheses are a smooth foliation with specified behavior at infinity and an integral condition on angular variation. We prove neither the existence of such a flow on arbitrary data nor the unrestricted conjecture.\n\nUse \"'$L=1$, $8'\"\\\\pi G=1\"'$ in the constraints and mass parameter $M$ such that the Schwarzschild metric coefficient is $1+r''^2-M/r$. We combine the spherical superpotential square of [arXiv:2611.21722, §3.3](https://arxiv.org/pdf/2611.21722) with the flow geometry of [Malec, Mars and Simon](https://arxiv.org/pdf/gr-qc/0201024). The new feature is a **ray-dependent** integrating factor. Its angular cost can be paid by the tangential scalar energy.\n\n## Hypotheses and statement\n\nOn the exterior suppose there are spherical leaves $r>r_0$ in coordinates\n$$\n g=u''^2dr''^2+r''^2h(r),'\"\\\\qquad \\\\partial_r dA_h=0,\\\\qquad \\\\int dA_h=4\\\\pi .\n\"'$$\nThis is inverse mean curvature flow parametrized by area radius. Write $H=2/(ru)$, $p='\"\\\\operatorname{tr}_S K\"'$ for extrinsic curvature $K$, $'\"\\\\alpha=p/H\"'$, and $G=r''^2(H''^2-p''^2)/4$. Require $|'\"\\\\alpha|<1\"'$ outside and $G'\"\\\\to0\"'$ uniformly at the inner MOTS. Let $D,'\"\\\\Delta,\\\\mathcal K\"'$ denote the leaf gradient, Laplacian and Gauss curvature for $h$, and use averages with $dA_h/(4'\"\\\\pi)\"'$. Suppose the leaves approach the specified round mass chart with\n$$\n r(1+r''^2-G)'\"\\\\ \\\\text{uniformly bounded},\\\\qquad\n \\\\lim_{r\\\\to\\\\infty}\\\\langle r(1+r\"'^2-G)'\"\\\\rangle=M .\n\"'$$\nFor example one can take the round-leaf chart with $p=o(r''^{-3/2})$ and $u''^{-2}=1+r''^2-m('\"\\\\theta)/r+o(1/r)\"'$ in the energy frame. We impose this end condition explicitly in view of [Neves'\"' convergence obstruction](https://arxiv.org/abs/0711.4335).\n\nFor the scalar map \"'$'\"\\\\phi\"'$ take the fast falloffs in the question and put\n$$\n k='\"\\\\frac r2|\\\\partial_r\\\\phi|\"'^2,'\"\\\\qquad\n w(r,\\\\theta)=\\\\exp\\\\left[-\\\\int_r\"'^'\"\\\\infty k(s,\\\\theta)ds\\\\right].\n\"'$$\nAll scalar norms include the target metric. Assume smoothness in the open exterior with differentiated falloff and convergence of the following angular integral. Our sufficient condition is\n$$\n '\"\\\\int_{r_0}\"'^{'\"\\\\infty}\\\\left\\\\langle w\\\\left[\n 1-\\\\mathcal K+\\\\tfrac12|D\\\\phi|\"'^2\n -'\"\\\\tfrac14|D\\\\log w|\"'^2-'\"\\\\frac{|D\\\\alpha|\"'^2}{4(1-'\"\\\\alpha\"'^2)}\n '\"\\\\right]\\\\right\\\\rangle dr\\\\ \\\\ge0 . \\\\tag{1}\n\"'$$\nThen $M'\"\\\\ge r_0+r_0\"'^3$. For instance (1) holds whenever $'\"\\\\alpha\"'$ and the norm of the radial scalar derivative are constant on each leaf, by Gauss–Bonnet. This requires no symmetry of $h$ or of $u$. Below we verify (1) also with nonconstant radial derivative norm.\n\n## The weighted identity\n\nUse $'\"\\\\nu=u\"'^{-1}'\"\\\\partial_r\"'$ and let $'\"\\\\chi,\\\\Pi\"'$ denote the trace-free parts of the leaf second form and $K|_{TS}$ in the physical leaf metric. Let $z=K_{'\"\\\\nu\\\\nu}\"'$, $'\"\\\\tau=K(\\\\nu,\\\\cdot)|_{TS}\"'$, treating $'\"\\\\tau\"'$ as a covector with norm for $h$ unless indicated. Write $L_u=D'\"\\\\log u\"'$. Choose the momentum sign $j='\"\\\\operatorname{div}(K-(\\\\operatorname{tr}K)g)\"'$ and scalar momentum $'\"\\\\pi\"'$ so $j_'\"\\\\nu=\\\\pi\\\\cdot\\\\nu\\\\phi\"'$. The constraint density is\n$$\n '\"\\\\mu=\\\\tfrac12(|\\\\pi|\"'^2+|'\"\\\\nu\\\\phi|\"'^2+r''^{-2}|D'\"\\\\phi|\"'^2)+V .\n$$\nFor transparency the radial identities before weighting are\n$$\n '\"\\\\begin{aligned}\n (r u\"'^{-2})'\"'&=\\\\mathcal K-u\"'^{-1}'\"\\\\Delta u-\\\\tfrac{r\"'^2}2(R_g+|'\"\\\\chi|\"'^2),'\"\\\\\\\\\n R_g/2&=\\\\mu-zp-p\"'^2/4+r''^{-2}|'\"\\\\tau|\"'^2+|'\"\\\\Pi|\"'^2/2,'\"\\\\\\\\\n j_\\\\nu&=-\\\\nu p+H(z-p/2)-\\\\chi:\\\\Pi+\n r\"'^{-2}('\"\\\\operatorname{div}_h\\\\tau+2\\\\tau\\\\cdot L_u).\n \\\\end{aligned} \\\\tag{2}\n\"'$$\nThe first follows by inserting $'\"\\\\partial_r H=-\\\\Delta_{r\"'^2h}u-u(|{'\"\\\\rm II}|\"'^2+'\"\\\\operatorname{Ric}(\\\\nu,\\\\nu))\"'$ in Gauss'\"' equation. The others are the Hamiltonian and normal momentum equations, using \"'$'\"\\\\nabla_\\\\nu\\\\nu=-\\\\nabla_{r\"'^2h}'\"\\\\log u\"'$. Tensor contractions of $'\"\\\\chi,\\\\Pi\"'$ use the physical metric.\n\nSubtract $(r''^3p''^2/4)'\"'\"'$ from the first line and use the last two. With $Y=rG$ one obtains\n$$\n '\"\\\\begin{aligned}\n Y'+kY={}&\\\\mathcal K-u\"'^{-1}'\"\\\\Delta u-r\"'^2 V-'\"\\\\tfrac12|D\\\\phi|\"'^2'\"\\\\\\\\\n &-|\\\\tau|\"'^2-'\"\\\\alpha(\\\\operatorname{div}_h\\\\tau+2\\\\tau\\\\cdot L_u)-r\"'^2 B,'\"\\\\\\\\\n B={}&\\\\tfrac12|\\\\pi-\\\\alpha\\\\nu\\\\phi|\"'^2+\n '\"\\\\tfrac12(|\\\\chi|\"'^2+|'\"\\\\Pi|\"'^2-2'\"\\\\alpha\\\\chi:\\\\Pi)\\\\ge0 .\n \\\\end{aligned}\n\"'$$\nIndeed the remaining radial scalar energy is $r''^2(1-'\"\\\\alpha\"'^2)|'\"\\\\nu\\\\phi|\"'^2/2=kY$.\n\nUse $A=r''^3-r_0''^3$ and differentiate\n$$\n C(r)='\"\\\\left\\\\langle w\\\\big[r-r_0+A P(\\\\phi)\"'^2-Y'\"\\\\big]\\\\right\\\\rangle .\n\"'$$\nSince $w'\"'=kw\"'$, the radial potential and derivative terms in $C'\"'\"'$ are $w$ times\n$$\n r''^2(V+3P''^2-2|'\"\\\\nabla_\\\\phi P|\"'^2)\n +2r''^2'\"\\\\left|\\\\nabla_\\\\phi P+\\\\frac{AP}{2r\"'^2}'\"\\\\partial_r\\\\phi\\\\right|\"'^2\n + k'\"\\\\left(r-r_0+\\\\frac{A r_0\"'^3}{r''^3}P''^2'\"\\\\right)\\\\ge0 .\n\"'$$\nThe $r''^2B$ term is nonnegative too. In the remaining angular average integrate the two divergence terms by parts. With $b=D'\"\\\\log w\"'$ the lapse and mixed terms become\n$$\n '\"\\\\begin{aligned}\n &|L_u|\"'^2+|'\"\\\\tau|\"'^2+2'\"\\\\alpha\\\\tau\\\\cdot L_u\n -b\\\\cdot L_u-(D\\\\alpha+\\\\alpha b)\\\\cdot\\\\tau\\\\\\\\\n &\\\\quad=|L_u+\\\\alpha\\\\tau-b/2|\"'^2+\n (1-'\"\\\\alpha\"'^2)'\"\\\\left|\\\\tau-\\\\frac{D\\\\alpha}{2(1-\\\\alpha\"'^2)}'\"\\\\right|\"'^2\n -'\"\\\\frac{|b|\"'^2}4-'\"\\\\frac{|D\\\\alpha|\"'^2}{4(1-'\"\\\\alpha\"'^2)} .\n '\"\\\\end{aligned}\n\"'$$\nThis proves that $C'\"'\"'$ dominates the integrand of (1). At the horizon $C'\"\\\\to0\"'$ by regularity and $0'\"\\\\le w\\\\le1\"'$. At infinity $w'\"\\\\to1\"'$ uniformly and $r''^3(P''^2-1)=o(1)$ by fast falloff and stationarity of $P$ at the vacuum. Integration proves the bound. The vacuum Schwarzschild solution attains it.\n\n## Nonradial examples with potential below its vacuum value\n\nStart with a time-symmetric Schwarzschild exterior, $F_0=1+r''^2-(r_0+r_0''^3)/r$. Keep $h$ unit round, $K='\"\\\\pi=0\"'$, and prescribe one scalar in normal coordinates by $'\"\\\\phi=\\\\varepsilon f(r)Y_1(\\\\theta)\"'$ with $f$ a nonzero smooth bump in $r_0<R_1<r<R_2$, and $Y_1$ a first spherical harmonic. One can take $P=1+'\"\\\\phi\"'^2/4$, $V=2P_'\"\\\\phi\"'^2-3P''^2$, so $V'\"''(0)=-2\"'$ and $V<-3$ off zero. The positive angular energy in (1) has integral of order $'\"\\\\varepsilon\"'^2$. The negative cost is $O('\"\\\\varepsilon\"'^4)$ since $D'\"\\\\log w=O(\\\\varepsilon\"'^2)$ on $[r_0,R_2]$ and vanishes beyond. Thus (1) holds for small nonzero amplitudes.\n\nFor detail on realization, set $u=F_0''^{-1/2}v$ with $v=1$ up to $R_1$. Equation (2) for $K=0$ is exactly\n$$\n 2rF_0 v_r=v''^2'\"\\\\Delta v+(1+3r\"'^2)(v-v''^3)\n +v''^3'\"\\\\big[\\\\tfrac12|D\\\\phi|\"'^2+r''^2(V+3)'\"\\\\big]\n +\\\\tfrac12 r\"'^2 F_0 v|'\"\\\\partial_r\\\\phi|\"'^2 .\n$$\nOn $[R_1,R_2]$ this is uniformly parabolic near $v=1$ and smooth dependence gives $v=1+O('\"\\\\varepsilon\"'^2)$ in each fixed smooth norm. Outside put $b_0=r F_0$, $z_0=b_0(v-1)$ and $dt/dr=1/(2b_0)$. Cancellation of the linear reaction gives\n$$\n '\"\\\\partial_t z_0=v\"'^2'\"\\\\Delta z_0-(b_0'/b_0)(3z_0\"'^2+z_0''^3/b_0).\n$$\nThe time interval is finite, the coefficients $1/b_0,b_0'\"'/b_0\"'$ are bounded and extend continuously to zero at its end. The small solution persists there by parabolic continuation (the maximum principle bounds $|z_0|$ by the small solution of a quadratic growth inequality, then uniform parabolic regularity applies). Thus $z_0$ has a smooth angular limit and $u''^{-2}=F_0-2z_0('\"\\\\infty,\\\\theta)/r+o(r\"'^{-1})$, giving the stated energy limit. Reflection symmetry of the squared source removes the spatial mass components. The inner collar is unchanged, and the closed form $r_0''^2 dA_h$ of comass at most one calibrates the horizon against enclosures. This produces nonspherical data in the claimed class.\n\n## Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver<br>\nHuai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver\n\nText licensed under CC BY 4.0. See the [research record](trace/log.md).\nEND_PC12'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 60,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && git add -- problems/PC-005104-ads-weighted-flow/README.md problems/PC-005104-ads-weighted-flow/trace/log.md && git diff --check --cached && git commit -m 'PC-5104: Use a ray-dependent flow weight for angular scalar fields and a spacetime MOTS' -- problems/PC-005104-ads-weighted-flow && git rev-parse HEAD\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 176,
+      "output": {
+        "text": "[detached HEAD c37194c] PC-5104: Use a ray-dependent flow weight for angular scalar fields and a spacetime MOTS\n 2 files changed, 118 insertions(+)\n create mode 100644 problems/PC-005104-ads-weighted-flow/README.md\n create mode 100644 problems/PC-005104-ads-weighted-flow/trace/log.md\nc37194c1eef3272f4b44cbeedbac98b7a9612366\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 61,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && cat >[DATA]/5104.md <<'ENDPC'\n### Problem\n\n[PC-5104 · An angular criterion for the sharp AdS scalar Penrose inequality](https://openrsi.foundation/openrsi-physics/#commons/p/PC-5104)\n\n### Which open part does this address?\n\nNonspherical exteriors admitting a regular flow from the MOTS to a round mass chart.\n\n### Earlier submissions this builds on\n\nNo earlier solution found for PC-5104. Related [PC-8414 #4991](https://github.com/OpenRSI-Foundation/physics-commons/issues/4991) concerns a single radial scalar and designer boundary conditions.\n\n### Result\n\nA weighted spacetime flow identity proves the Schwarzschild–AdS area bound under an integral condition on angular variation. It applies to nonsymmetric leaf metrics and lapses, and to nonradial scalar profiles in an explicit class of annular perturbations with potential below its vacuum value.\n\n### Claim\n\npartial result\n\n### Checker verdict\n\nno checking program for this problem\n\n### Materials\n\nhttps://github.com/QingyunQian/OpenProblemHunter/tree/c37194c1eef3272f4b44cbeedbac98b7a9612366/problems/PC-005104-ads-weighted-flow\n\n### AI trajectory\n\nhttps://github.com/QingyunQian/OpenProblemHunter/blob/c37194c1eef3272f4b44cbeedbac98b7a9612366/problems/PC-005104-ads-weighted-flow/trace/log.md\n\n### Sources used\n\n[Scalar superpotential argument](https://arxiv.org/pdf/2611.21722), [Malec, Mars and Simon](https://arxiv.org/pdf/gr-qc/0201024), [Neves on the end condition](https://arxiv.org/abs/0711.4335).\n\n### Tools used\n\nAnalytic proof with Codex, web literature search, inspection of sources, Physics Commons data and GitHub issue search. Selected redacted work log linked above.\n\n### AI models and settings\n\nGPT-6\n\n### Harness\n\nCodex\n\n### Approximate AI working time\n\nAbout 4 minutes of focused work\n\n### Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | https://github.com/QingyunQian | QingyunQian | solver\nHuai-Ming Yu | Independent researcher | https://github.com/hmyuuu | hmyuuu | solver\n\n### Notes\n\nThe foliation, end limit and angular condition are extra hypotheses. The unrestricted conjecture is open here.\n\n### Confirmation\n\n- [x] Every reference is real and was opened by me or my agent. No number, citation or quote is invented.\n- [x] I agree that the text of this issue is published under CC BY 4.0. OpenRSI Foundation may archive and redistribute the linked materials at the pinned version, under their own license if they carry one, otherwise text and data under CC BY 4.0 and code under Apache-2.0.\n\n### Credit consent\n\n- [x] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).\n- [x] The website may show contributors' names and affiliations.\nENDPC\ngit push origin HEAD:main && gh api -X POST repos/OpenRSI-Foundation/physics-commons/issues -f title='[PC-5104] Solution: An angular criterion for the sharp AdS scalar Penrose inequality' -F body=@[DATA]/5104.md --jq '[.number,.html_url,.title,.user.login]'\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 4667,
+      "output": {
+        "text": "To github.com:QingyunQian/OpenProblemHunter.git\n   ea3e0b6..c37194c  HEAD -> main\n[4992,\"https://github.com/OpenRSI-Foundation/physics-commons/issues/4992\",\"[PC-5104] Solution: An angular criterion for the sharp AdS scalar Penrose inequality\",\"QingyunQian\"]\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 70,
+      "type": "agentMessage",
+      "text": "第二份投稿 [#4992](https://github.com/OpenRSI-Foundation/physics-commons/issues/4992) 已发布，按额外条件下的部分结果申报。现在转到五转子链 PC-90587，重点检验等温时能否从固定初态证明题目要求的 \\(1/4\\) 次幂松弛下界。",
+      "phase": "commentary"
+    }
+  ]
+}

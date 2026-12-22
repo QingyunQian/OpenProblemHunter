@@ -1,0 +1,181 @@
+{
+  "format": "Codex desktop activity export, selected public events from one turn",
+  "problem": "PC-5729",
+  "materialCommit": "17e3eb35fa143bbc0985e33eb741744ffc9ee279",
+  "commitTime": "2026-12-22T13:12:13+08:00",
+  "order": "Original activity order. Gaps are unrelated or withheld events. The desktop export includes durations for shell calls and no individual wall-clock times. See the UTC log entries in the file writes and the git commit above.",
+  "scope": "Relevant task searches, tool requests and available results, draft writes, public progress messages, commit and submission. Personal paths are replaced. Multi-question and source outputs are excerpted. Search actions come without returned web page bodies in this export. Refer to the linked sources in the proof. This is a redacted activity extract.",
+  "events": [
+    {
+      "event": 79,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -n '\\\"problem\\\": \\\"PC-(9471|2374|14846|14845|14844|6884|13254|5838|1682|12179|15534|5729|6228|8822|9263|12959|14454)\\\"' [DATA]/commons_contributions.json | head -34; ls [WORKTREE]/problems | rg 'PC-0*(9471|2374|14846|14845|14844|6884|13254|5838|1682|12179|15534|5729|6228|8822|9263|12959|14454)-'\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "46228:      \"problem\": \"PC-5838\",\n76133:      \"problem\": \"PC-13254\",\n77199:      \"problem\": \"PC-2374\",\n79587:      \"problem\": \"PC-14454\",\n79715:      \"problem\": \"PC-12179\",\n92112:      \"problem\": \"PC-12959\",\n101945:      \"problem\": \"PC-9471\",\nPC-009471-active-pair-spectrum\nPC-012179-nonadaptive-xz-pbc\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 85,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc 'for n in 9471 2374 14846 14845 14844 6884 13254 5838 1682 12179 15534 5729 6228 8822 9263 12959 14454; do for attempt in 1 2 3;do echo \"PC-$n\"; gh api -X GET search/issues -f q=\"repo:OpenRSI-Foundation/physics-commons is:issue '\"\\\\\\\"PC-\"'$n'\"\\\\\\\"\\\" --jq '[.total_count, (.items[]|[.number,.title])]' && break;done;done\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 13028,
+      "output": {
+        "text": "PC-5729\n[0]",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 90,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-(005729)\\\".{0,1680}' [DATA]/commons_founding.json\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "\"id\":\"PC-005729\",\"no\":5729,\"title\":\"Representation independence of the double-copy integrand in four-dimensional maximal supergravity\",\"summary\":\"Do different valid double-copy forms of two-",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 91,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-005729\\\".{0,3050}' [DATA]/commons_founding.json | cut -c 1580-3000\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "enue\":\"Phys. Rev. D\",\"year\":2019,\"url\":\"https://arxiv.org/abs/1812.11185\",\"role\":\"posed\"},{\"year\":2023,\"url\":\"https://arxiv.org/abs/2211.00638\",\"role\":\"progress\"},{\"title\":\"Global Bases for ",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 93,
+      "type": "webSearch",
+      "query": "two loop n=4 double box planar nonplanar numerators central jacobi s12 n=4 super-Yang-Mills 2 loop integrands gauge freedom double copy loop momentum relabeling 2026",
+      "action": {
+        "type": "search",
+        "query": "two loop n=4 double box planar nonplanar numerators central jacobi s12 n=4 super-Yang-Mills 2 loop integrands gauge freedom double copy loop momentum relabeling 2026",
+        "queries": null
+      }
+    },
+    {
+      "event": 94,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-005729-routed-double-copy/trace && cat > problems/PC-005729-routed-double-copy/trace/log.md <<'END_PC12'\n# PC-5729 · Research log\n\nSelected public records of tool requests, returned excerpts and proof drafts. UTC on 22 December 2026. The timestamps before the first draft describe approximate windows. Unrelated queries, credentials and machine paths omitted. This file is not a full session export.\n\n## 05:07–05:08 UTC | Problem and scope\n\nThe all-state search for PC-5729 returned [0]. The downloaded index lists progress on routing and gauge ambiguities and asks for an explicit identification of variables and a criterion on sums before integration. No earlier solution found in the contribution data. Target an actual two-loop four-point example, with the two color copies and the loop maps specified. Distinguish rational equality, equivalence after term-dependent rerouting and equality modulo terms invisible to cuts.\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 95,
+      "type": "webSearch",
+      "query": "arxiv \"are the numerators of the planar and nonplanar double-box\" two-loop supergravity N=4 2.12 half maximal",
+      "action": {
+        "type": "search",
+        "query": "arxiv \"are the numerators of the planar and nonplanar double-box\" two-loop supergravity N=4 2.12 half maximal",
+        "queries": null
+      }
+    },
+    {
+      "event": 96,
+      "type": "webSearch",
+      "query": "'(2.8)' in https://arxiv.org/pdf/1209.2472",
+      "action": {
+        "type": "findInPage",
+        "url": "https://arxiv.org/pdf/1209.2472",
+        "pattern": "(2.8)"
+      }
+    },
+    {
+      "event": 97,
+      "type": "webSearch",
+      "query": "https://arxiv.org/pdf/1209.2472",
+      "action": {
+        "type": "openPage",
+        "url": "https://arxiv.org/pdf/1209.2472"
+      }
+    },
+    {
+      "event": 98,
+      "type": "agentMessage",
+      "text": "第四题选了两圈超引力振幅 PC-5729。我找到了一个四点双盒图例子，可以明确区分雅可比恒等式直接消掉的项，以及必须先重标记环动量才能消掉的项。还会给出判断两份有理被积函数是否相等的检验方法。",
+      "phase": "commentary"
+    },
+    {
+      "event": 99,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-005729-routed-double-copy/trace && cat >> problems/PC-005729-routed-double-copy/trace/log.md <<'END_PC12'\n\n## 2026-12-22 05:10:09 UTC\n\n## Source and example checks\n\nRead arXiv:1812.11185 on gauge dependence, arXiv:1004.0476 on color-kinematics replacement, arXiv:2408.06686 §4.2 on global cut merging, and arXiv:1209.2472 Fig. 2 and (2.12) for the four-point two-loop numerator. The two resolutions with changed right-hand ordering preserve the shared physical cut after q is replaced by minus the channel momentum minus q. The bridge resolution has zero dual numerator. Check the pole at (q-k3)\"'^2 and retain a polynomial test for terms with no propagator poles.\nEND_PC12'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 100,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-005729-routed-double-copy/trace && cat > problems/PC-005729-routed-double-copy/README.md <<'END_PC12'\n# PC-5729 | What is invariant in the two-loop double copy?\n\n**Answer.** There is no unconditional rational equality in fixed graph-by-graph loop coordinates. Even a single generalized gauge move supported on a four-point Jacobi triple can change that sum. We give a fixed-coordinate equality test, isolate precisely the cancellation guaranteed by Jacobi, and give the scope of a reconstruction from on-shell data. A common prescription can select a representative. The on-shell data cannot force all input representatives to coincide.\n\nWe work at generic external kinematics, with overall coupling and phase stripped. Use complexified four-dimensional momenta and a rational spinor chart, componentwise for superamplitudes. A generalized gauge change is allowed to preserve the gauge amplitude by local graph identities with the common edge momenta identified, as usual for nonplanar integrands. We also treat the stronger convention of exact color equality in a single common chart. The distinction is relevant to the discussion in [arXiv:1812.11185](https://arxiv.org/pdf/1812.11185).\n\n## 1. An explicit pair\n\nStart with two copies of the ordinary two-loop four-point maximal SYM representation in [arXiv:1209.2472, Fig. 2 and (2.12)](https://arxiv.org/pdf/1209.2472). The planar and nonplanar numerators for ordering 1234 are \"'$s''^2 t A_4''^{'\"\\\\rm tree}\"'$, with the other orderings obtained by relabeling. Take all distinct labeled graphs once, with an orientation at each vertex. Include zero graphs. We change only one copy, so the other remains color-dual. No change to the graph routing convention between the two answers is made.\n\nLet $k_1+'\"\\\\cdots+k_4=0\"'$, $K=k_1+k_2$, $s=K''^2$. Collapse the central rung of the planar double box. The four half-edges leaving this contact have momenta\n$$\n p,'\"\\\\quad K-p,\\\\quad q,\\\\quad -K-q .\n\"'$$\nThe left path encounters legs 1 and 2 in that order from the $p$ end, the right path legs 3 and 4 from the $q$ end. Thus the six unaltered propagators have product\n$$\n D_{34}=p''^2(p-k_1)''^2(p-K)''^2'\"\\\\,q\"'^2(q-k_3)''^2(q+K)''^2 .\n$$\nResolve the contact three ways, pairing $p$ respectively with $q,-K-q,K-p$. Call these $A,B,C$. Their seventh inverse propagators are $(p+q)''^2,(p-K-q)''^2,s$. The third is a bridge between two triangles. Choose vertex signs so $c_A+c_B+c_C=0$. For the unchanged dual copy the numerators are $n_A=N$, $n_B=-N$, $n_C=0$, with $N$ the nonzero double-box numerator above up to orientation. This follows also from the zero triangle numerator and kinematic Jacobi.\n\nIn the other copy add $'\"\\\\Delta_i=d_i h\"'$ on the three graphs, with $d_i$ their seventh inverse propagator and $h$ a common nonzero external factor, for instance $st'\"\\\\widetilde A_4\"'^{'\"\\\\rm tree}\"'$. Orient reversed vertices by antisymmetry. These labeled graphs have no nontrivial automorphisms fixing their individual external legs. Equivalently if several identical labeled contributions are used one splits the change with their multiplicities. With the six shared lines identified, the color change is\n$$\n (c_A+c_B+c_C)h/D_{34}=0 .\n$$\nThe corresponding gravity change is $(N-N+0)h/D_{34}=0$. This is a local integrand identity and needs no integration by parts.\n\nNow fix the following equally legitimate coordinates **in both representations**. On either planar drawing start $p,q$ at the top left and top right paths measured outwards from the central rung. In $A$ the top right leg is 3. In $B$ it is 4, because the rung joins the other end of the right path. The bridge graph keeps the original coordinates. Thus when converting the aligned expression for $B$ to the drawing coordinates one substitutes $q'\"\\\\mapsto-K-q\"'$ in that term alone. Its seventh propagator becomes $(p+q)''^2$ and $D_{34}$ becomes $D_{43}$, obtained by replacing $(q-k_3)''^2$ by $(q-k_4)''^2$. The changed and original **gravity** sums in the fixed drawing coordinates differ by\n$$\n '\"\\\\boxed{\\\\quad Nh\\\\left(\\\\frac1{D_{34}}-\\\\frac1{D_{43}}\\\\right).\\\\quad} \\\\tag{1}\n\"'$$\nAll unmentioned terms are identical. This is a nonzero rational function, for example by its residue at the generic $(q-k_3)''^2=0$ divisor. Its two terms are exchanged by a unit-Jacobian affine substitution, so it represents zero under graph relabeling and in a shift-invariant integration scheme. This example uses a gauge-equivalent second SYM copy, as permitted by the one-dual-copy condition. It would be incorrect to advertise this particular shift as preserving the color sum pointwise in the drawing chart.\n\n## 2. Criteria for arbitrary multiplicity\n\nChoose two loop chords per graph and express each internal momentum in terms of the same two vector indeterminates and the external momenta, fixing the orientations, affine shifts and any change-of-variables factors. Let $w_i$ contain the inverse propagator product in the denominator and the combinatorial weight. With one unchanged dual copy the change is $'\"\\\\sum_i n_i d_i\"'$ where now $d_i=w_i'\"\\\\Delta_i\"'$ denotes a **weighted shift**. For a Jacobi move with common residual denominator and aligned routings this is zero by the linear identity on the three $n_i$. More generally, take the free graph space over the rational function field and quotient by the vertex signs and the Jacobi rows **valid with these exact arguments**. The shift vector is annihilated by every numerator assignment satisfying those rows if and only if it belongs to their span. This is the row-space/null-space duality theorem. This tests exactly what follows from the stated algebraic identities alone. Accidental relations in one Lie group or zeros of one helicity component need not be Jacobi consequences.\n\nFor the stronger convention of exact fixed-chart color equality, if the color kernel is generated by those aligned rows, every such shift cancels with the unchanged dual copy. For an individual dual assignment one need only test its contraction with the shift. One cannot use a row whose third numerator requires a loop substitution at a different argument. In an expansion as aligned moves indexed by $a$, let $f_{ai}$ be their gravity summands in the local charts, so $'\"\\\\sum_i f_{ai}=0\"'$. If $R_{ai}$ are the substitutions into the chosen chart, their entire residual is\n$$\n '\"\\\\sum_{a,i}(R_{ai}\"'^*-R_a''^*)f_{ai}\n$$\nwith any one common substitution $R_a$ per move. This gives a direct test for cancellation between different routing defects. It is the source of (1).\n\nFor two completely specified pairs $(n,m),(n'\"',m')\"'$, even with different dual copies, there is the following necessary and sufficient finite test. Form\n$$\n f_i=w_i'\"\\\\left((n'_i-n_i)m_i+n'_i(m'_i-m_i)\\\\right)\n\"'$$\non the union of graphs with zeros inserted. For each irreducible loop-dependent factor $b$ in any denominator let $e$ be its largest multiplicity. Reduce $'\"\\\\sum_i b\"'^e f_i$ modulo $b''^e$ in the localization at $(b)$, where all denominators prime to $b$ are invertible. Require zero for every factor. Then test the remaining polynomial part for zero, e.g. its coefficients after exact division. This works because the loop-coordinate polynomial ring over the external field is factorial. The first tests remove exactly all poles, including lower orders at repeated factors. If the sums decay along generic rays at infinity the polynomial test is automatic. The test can equivalently be implemented by clearing denominators **after** solving the four-dimensional kinematic constraints. It does not require that the two shifts separately preserve a fixed color chart or that both factors are dual. In particular, dropping the product of two shifts without a separate argument is unjustified.\n\n## 3. What on-shell input can fix\n\nThe invariant cuts use **physical cut momenta**, with all graphs contributing to a cut routed onto those same edges. In (1) the two right paths on such a cut must be matched starting at the same external leg. Their residual vanishes. A residue at fixed formal $q$ in a drawing is a different operation.\n\nHere is a precise reconstruction prescription. Use a common global integrand basis and cut merging, as in [arXiv:2408.06686, §4.2](https://arxiv.org/pdf/2408.06686), with a fixed ordering and loop routing of every parent and contact graph. Compute the cut input from summed products of physical on-shell gravity trees, or double-copy the trees using [color–kinematics replacement](https://arxiv.org/pdf/1004.0476). Include lower cuts for the contact terms. For any fixed multiplicity and finite allowed numerator degree this is linear algebra over the external field. Choose a spanning list of allowed terms, reduce algebraic dependencies, and let $C$ send their coefficients to the list of cut functions after merging. Rational identities on cut components are tested by coefficient comparison or generic evaluation over the function field. Select the first independent columns of $C$ in the fixed order. Solve for the cut input in these columns, setting the other coefficients to zero.\n\nIndeed correct input has a preimage by hypothesis, and the selected columns give a unique one in their span. It is the same rational output for either starting representation. Precisely the coset modulo $'\"\\\\ker C\"'$ is determined by the cuts. When all kernel terms are removable by the adopted integrand equivalences, this selects a representative of the amplitude. If the cut set is incomplete, the prescription fixes only the cut-visible part. One must give additional data for any physically relevant kernel, such as terms invisible to strictly four-dimensional cuts when reconstructing a dimensionally regulated amplitude. One can use dimensionally complete unitarity data where needed. No choice of gauge-invariant on-shell data alone can distinguish the two raw representatives in (1). The fixed routing and section of the cut map are essential to the uniqueness statement.\n\n## Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver<br>\nHuai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver\n\nText licensed under CC BY 4.0. See the [research record](trace/log.md).\nEND_PC12'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 101,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc 'cd [WORKTREE]; git status --short; cat problems/PC-005729-routed-double-copy/README.md'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 93,
+      "output": {
+        "text": "?? problems/PC-005729-routed-double-copy/\n# PC-5729 | What is invariant in the two-loop double copy?\n\n**Answer.** There is no unconditional rational equality in fixed graph-by-graph loop coordinates. Even a single generalized gauge move supported on a four-point Jacobi triple can change that sum. We give a fixed-coordinate equality test, isolate precisely the cancellation guaranteed by Jacobi, and give the scope of a reconstruction from on-shell data. A common prescription can select a representative. The on-shell data cannot force all input representatives to coincide.\n\nWe work at generic external kinematics, with overall coupling and phase stripped. Use complexified four-dimensional momenta and a rational spinor chart, componentwise for superamplitudes. A generalized gauge change is allowed to preserve the gauge amplitude by local graph identities with the common edge momenta identified, as usual for nonplanar integrands. We also treat the stronger convention of exact color equality in a single common chart. The distinction is relevant to the discussion in [arXiv:1812.11185](https://arxiv.org/pdf/1812.11185).\n\n## 1. An explicit pair\n\nStart with two copies of the ordinary two-loop four-point maximal SYM representation in [arXiv:1209.2472, Fig. 2 and (2.12)](https://arxiv.org/pdf/1209.2472). The planar and nonplanar numerators for ordering 1234 are $s^2 t A_4^{\\rm tree}$, with the other orderings obtained by relabeling. Take all distinct labeled graphs once, with an orientation at each vertex. Include zero graphs. We change only one copy, so the other remains color-dual. No change to the graph routing convention between the two answers is made.\n\nLet $k_1+\\cdots+k_4=0$, $K=k_1+k_2$, $s=K^2$. Collapse the central rung of the planar double box. The four half-edges leaving this contact have momenta\n$$\n p,\\quad K-p,\\quad q,\\quad -K-q .\n$$\nThe left path encounters legs 1 and 2 in that order from the $p$ end, the right path legs 3 and 4 from the $q$ end. Thus the six unaltered propagators have product\n$$\n D_{34}=p^2(p-k_1)^2(p-K)^2\\,q^2(q-k_3)^2(q+K)^2 .\n$$\nResolve the contact three ways, pairing $p$ respectively with $q,-K-q,K-p$. Call these $A,B,C$. Their seventh inverse propagators are $(p+q)^2,(p-K-q)^2,s$. The third is a bridge between two triangles. Choose vertex signs so $c_A+c_B+c_C=0$. For the unchanged dual copy the numerators are $n_A=N$, $n_B=-N$, $n_C=0$, with $N$ the nonzero double-box numerator above up to orientation. This follows also from the zero triangle numerator and kinematic Jacobi.\n\nIn the other copy add $\\Delta_i=d_i h$ on the three graphs, with $d_i$ their seventh inverse propagator and $h$ a common nonzero external factor, for instance $st\\widetilde A_4^{\\rm tree}$. Orient reversed vertices by antisymmetry. These labeled graphs have no nontrivial automorphisms fixing their individual external legs. Equivalently if several identical labeled contributions are used one splits the change with their multiplicities. With the six shared lines identified, the color change is\n$$\n (c_A+c_B+c_C)h/D_{34}=0 .\n$$\nThe corresponding gravity change is $(N-N+0)h/D_{34}=0$. This is a local integrand identity and needs no integration by parts.\n\nNow fix the following equally legitimate coordinates **in both representations**. On either planar drawing start $p,q$ at the top left and top right paths measured outwards from the central rung. In $A$ the top right leg is 3. In $B$ it is 4, because the rung joins the other end of the right path. The bridge graph keeps the original coordinates. Thus when converting the aligned expression for $B$ to the drawing coordinates one substitutes $q\\mapsto-K-q$ in that term alone. Its seventh propagator becomes $(p+q)^2$ and $D_{34}$ becomes $D_{43}$, obtained by replacing $(q-k_3)^2$ by $(q-k_4)^2$. The changed and original **gravity** sums in the fixed drawing coordinates differ by\n$$\n \\boxed{\\quad Nh\\left(\\frac1{D_{34}}-\\frac1{D_{43}}\\right).\\quad} \\tag{1}\n$$\nAll unmentioned terms are identical. This is a nonzero rational function, for example by its residue at the generic $(q-k_3)^2=0$ divisor. Its two terms are exchanged by a unit-Jacobian affine substitution, so it represents zero under graph relabeling and in a shift-invariant integration scheme. This example uses a gauge-equivalent second SYM copy, as permitted by the one-dual-copy condition. It would be incorrect to advertise this particular shift as preserving the color sum pointwise in the drawing chart.\n\n## 2. Criteria for arbitrary multiplicity\n\nChoose two loop chords per graph and express each internal momentum in terms of the same two vector indeterminates and the external momenta, fixing the orientations, affine shifts and any change-of-variables factors. Let $w_i$ contain the inverse propagator product in the denominator and the combinatorial weight. With one unchanged dual copy the change is $\\sum_i n_i d_i$ where now $d_i=w_i\\Delta_i$ denotes a **weighted shift**. For a Jacobi move with common residual denominator and aligned routings this is zero by the linear identity on the three $n_i$. More generally, take the free graph space over the rational function field and quotient by the vertex signs and the Jacobi rows **valid with these exact arguments**. The shift vector is annihilated by every numerator assignment satisfying those rows if and only if it belongs to their span. This is the row-space/null-space duality theorem. This tests exactly what follows from the stated algebraic identities alone. Accidental relations in one Lie group or zeros of one helicity component need not be Jacobi consequences.\n\nFor the stronger convention of exact fixed-chart color equality, if the color kernel is generated by those aligned rows, every such shift cancels with the unchanged dual copy. For an individual dual assignment one need only test its contraction with the shift. One cannot use a row whose third numerator requires a loop substitution at a different argument. In an expansion as aligned moves indexed by $a$, let $f_{ai}$ be their gravity summands in the local charts, so $\\sum_i f_{ai}=0$. If $R_{ai}$ are the substitutions into the chosen chart, their entire residual is\n$$\n \\sum_{a,i}(R_{ai}^*-R_a^*)f_{ai}\n$$\nwith any one common substitution $R_a$ per move. This gives a direct test for cancellation between different routing defects. It is the source of (1).\n\nFor two completely specified pairs $(n,m),(n',m')$, even with different dual copies, there is the following necessary and sufficient finite test. Form\n$$\n f_i=w_i\\left((n'_i-n_i)m_i+n'_i(m'_i-m_i)\\right)\n$$\non the union of graphs with zeros inserted. For each irreducible loop-dependent factor $b$ in any denominator let $e$ be its largest multiplicity. Reduce $\\sum_i b^e f_i$ modulo $b^e$ in the localization at $(b)$, where all denominators prime to $b$ are invertible. Require zero for every factor. Then test the remaining polynomial part for zero, e.g. its coefficients after exact division. This works because the loop-coordinate polynomial ring over the external field is factorial. The first tests remove exactly all poles, including lower orders at repeated factors. If the sums decay along generic rays at infinity the polynomial test is automatic. The test can equivalently be implemented by clearing denominators **after** solving the four-dimensional kinematic constraints. It does not require that the two shifts separately preserve a fixed color chart or that both factors are dual. In particular, dropping the product of two shifts without a separate argument is unjustified.\n\n## 3. What on-shell input can fix\n\nThe invariant cuts use **physical cut momenta**, with all graphs contributing to a cut routed onto those same edges. In (1) the two right paths on such a cut must be matched starting at the same external leg. Their residual vanishes. A residue at fixed formal $q$ in a drawing is a different operation.\n\nHere is a precise reconstruction prescription. Use a common global integrand basis and cut merging, as in [arXiv:2408.06686, §4.2](https://arxiv.org/pdf/2408.06686), with a fixed ordering and loop routing of every parent and contact graph. Compute the cut input from summed products of physical on-shell gravity trees, or double-copy the trees using [color–kinematics replacement](https://arxiv.org/pdf/1004.0476). Include lower cuts for the contact terms. For any fixed multiplicity and finite allowed numerator degree this is linear algebra over the external field. Choose a spanning list of allowed terms, reduce algebraic dependencies, and let $C$ send their coefficients to the list of cut functions after merging. Rational identities on cut components are tested by coefficient comparison or generic evaluation over the function field. Select the first independent columns of $C$ in the fixed order. Solve for the cut input in these columns, setting the other coefficients to zero.\n\nIndeed correct input has a preimage by hypothesis, and the selected columns give a unique one in their span. It is the same rational output for either starting representation. Precisely the coset modulo $\\ker C$ is determined by the cuts. When all kernel terms are removable by the adopted integrand equivalences, this selects a representative of the amplitude. If the cut set is incomplete, the prescription fixes only the cut-visible part. One must give additional data for any physically relevant kernel, such as terms invisible to strictly four-dimensional cuts when reconstructing a dimensionally regulated amplitude. One can use dimensionally complete unitarity data where needed. No choice of gauge-invariant on-shell data alone can distinguish the two raw representatives in (1). The fixed routing and section of the cut map are essential to the uniqueness statement.\n\n## Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver<br>\nHuai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver\n\nText licensed under CC BY 4.0. See the [research record](trace/log.md).\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 103,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc 'cat [WORKTREE]/problems/PC-005729-routed-double-copy/trace/log.md'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "# PC-5729 · Research log\n\nSelected public records of tool requests, returned excerpts and proof drafts. UTC on 22 December 2026. The timestamps before the first draft describe approximate windows. Unrelated queries, credentials and machine paths omitted. This file is not a full session export.\n\n## 05:07–05:08 UTC | Problem and scope\n\nThe all-state search for PC-5729 returned [0]. The downloaded index lists progress on routing and gauge ambiguities and asks for an explicit identification of variables and a criterion on sums before integration. No earlier solution found in the contribution data. Target an actual two-loop four-point example, with the two color copies and the loop maps specified. Distinguish rational equality, equivalence after term-dependent rerouting and equality modulo terms invisible to cuts.\n\n## 2026-12-22 05:10:09 UTC\n\n## Source and example checks\n\nRead arXiv:1812.11185 on gauge dependence, arXiv:1004.0476 on color-kinematics replacement, arXiv:2408.06686 §4.2 on global cut merging, and arXiv:1209.2472 Fig. 2 and (2.12) for the four-point two-loop numerator. The two resolutions with changed right-hand ordering preserve the shared physical cut after q is replaced by minus the channel momentum minus q. The bridge resolution has zero dual numerator. Check the pole at (q-k3)^2 and retain a polynomial test for terms with no propagator poles.\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 104,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && git add -- problems/PC-005729-routed-double-copy/README.md problems/PC-005729-routed-double-copy/trace/log.md && git diff --check --cached && git commit -m 'PC-5729: Separate local Jacobi identities from fixed-coordinate integrand equality' -- problems/PC-005729-routed-double-copy && git rev-parse HEAD\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 200,
+      "output": {
+        "text": "[detached HEAD 17e3eb3] PC-5729: Separate local Jacobi identities from fixed-coordinate integrand equality\n 2 files changed, 75 insertions(+)\n create mode 100644 problems/PC-005729-routed-double-copy/README.md\n create mode 100644 problems/PC-005729-routed-double-copy/trace/log.md\n17e3eb35fa143bbc0985e33eb741744ffc9ee279\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 105,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && cat >[DATA]/5729.md <<'ENDPC'\n### Problem\n\n[PC-5729 · Two-loop double copy in fixed loop coordinates](https://openrsi.foundation/openrsi-physics/#commons/p/PC-5729)\n\n### Which open part does this address?\n\nRational equality, the precise content of Jacobi cancellation and the freedom left by on-shell reconstruction.\n\n### Earlier submissions this builds on\n\nNone.\n\n### Result\n\nI give a four-point Jacobi shift of one copy with a dual spectator. In one fixed drawing convention its gravity residual is \"'$Nh(1/D_{34}-1/D_{43})$, nonzero by a single pole. I give the affine loop map that cancels it, a necessary and sufficient test at arbitrary multiplicity, and a common reconstruction by a section of the merged cut map.\n\n### Claim\n\nfull solution\n\n### Checker verdict\n\nno checking program for this problem\n\n### Materials\n\nhttps://github.com/QingyunQian/OpenProblemHunter/tree/17e3eb35fa143bbc0985e33eb741744ffc9ee279/problems/PC-005729-routed-double-copy\n\n### AI trajectory\n\nhttps://github.com/QingyunQian/OpenProblemHunter/blob/17e3eb35fa143bbc0985e33eb741744ffc9ee279/problems/PC-005729-routed-double-copy/trace/log.md\n\n### Sources used\n\n[1209.2472, Fig. 2 and (2.12)](https://arxiv.org/pdf/1209.2472), [1812.11185](https://arxiv.org/pdf/1812.11185), [1004.0476](https://arxiv.org/pdf/1004.0476), [2408.06686, §4.2](https://arxiv.org/pdf/2408.06686).\n\n### Tools used\n\nAnalytic proof with Codex, web literature search, inspection of sources, Physics Commons data and GitHub issue search. Selected redacted work log linked above.\n\n### AI models and settings\n\nGPT-6\n\n### Harness\n\nCodex\n\n### Approximate AI working time\n\nAbout 5 minutes of focused work\n\n### Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | https://github.com/QingyunQian | QingyunQian | solver\nHuai-Ming Yu | Independent researcher | https://github.com/hmyuuu | hmyuuu | solver\n\n### Notes\n\nThe example uses generalized gauge equivalence with shared line momenta. The proof treats the stronger pointwise color condition separately. Any cut-invisible physical kernel requires additional input.\n\n### Confirmation\n\n- [x] Every reference is real and was opened by me or my agent. No number, citation or quote is invented.\n- [x] I agree that the text of this issue is published under CC BY 4.0. OpenRSI Foundation may archive and redistribute the linked materials at the pinned version, under their own license if they carry one, otherwise text and data under CC BY 4.0 and code under Apache-2.0.\n\n### Credit consent\n\n- [x] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).\n- [x] The website may show contributors'\"' names and affiliations.\nENDPC\ngit push origin HEAD:main && gh api -X POST repos/OpenRSI-Foundation/physics-commons/issues -f title='[PC-5729] Solution: Two-loop double copy in fixed loop coordinates' -F body=@[DATA]/5729.md --jq '[.number,.html_url,.title,.user.login]'\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 5297,
+      "output": {
+        "text": "To github.com:QingyunQian/OpenProblemHunter.git\n   18b7d04..17e3eb3  HEAD -> main\n[4994,\"https://github.com/OpenRSI-Foundation/physics-commons/issues/4994\",\"[PC-5729] Solution: Two-loop double copy in fixed loop coordinates\",\"QingyunQian\"]\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 106,
+      "type": "agentMessage",
+      "text": "第四题的推导已写完。接下来我会核对两道费曼积分题的原始论文，尤其检查论文已有的结论和题目要求之间还差哪一步，避免把已知结果当成新解答。",
+      "phase": "commentary"
+    }
+  ]
+}

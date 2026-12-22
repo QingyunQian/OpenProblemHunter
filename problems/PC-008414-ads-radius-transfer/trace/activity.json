@@ -1,0 +1,226 @@
+{
+  "format": "Codex desktop activity export, selected public events from one turn",
+  "problem": "PC-8414",
+  "materialCommit": "ea3e0b6e2f557b01ad1299804a93989a1045431e",
+  "commitTime": "2026-12-22T13:00:14+08:00",
+  "order": "Original activity order. Gaps are unrelated or withheld events. The desktop export includes durations for shell calls and no individual wall-clock times. See the UTC log entries in the file writes and the git commit above.",
+  "scope": "Relevant task searches, tool requests and available results, draft writes, public progress messages, commit and submission. Personal paths are replaced. Multi-question and source outputs are excerpted. Search actions come without returned web page bodies in this export. Refer to the linked sources in the proof. This is a redacted activity extract.",
+  "events": [
+    {
+      "event": 22,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -n '\\\"problem\\\": \\\"PC-(621|651|4429|6154|2807|2312|3117|10873|11711|13640|90050|90250|90259|5104|8414)\\\"' [DATA]/commons_contributions.json | head -34; ls [WORKTREE]/problems | rg 'PC-0*(621|651|4429|6154|2807|2312|3117|10873|11711|13640|90050|90250|90259|5104|8414)-'\"",
+      "status": "failed",
+      "exitCode": 1,
+      "durationMs": 0,
+      "output": {
+        "text": "44315:      \"problem\": \"PC-651\",\n47168:      \"problem\": \"PC-651\",\n47342:      \"problem\": \"PC-651\",\n47486:      \"problem\": \"PC-621\",\n47612:      \"problem\": \"PC-621\",\n47709:      \"problem\": \"PC-621\",\n53488:      \"problem\": \"PC-621\",\n57454:      \"problem\": \"PC-90050\",\n73245:      \"problem\": \"PC-6154\",\n73876:      \"problem\": \"PC-4429\",\n75720:      \"problem\": \"PC-90250\",\n76369:      \"problem\": \"PC-90259\",\n96719:      \"problem\": \"PC-13640\",\n96855:      \"problem\": \"PC-10873\",\n98124:      \"problem\": \"PC-13640\",\n98665:      \"problem\": \"PC-13640\",\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 23,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc 'for n in 621 651 4429 6154 2807 2312 3117 10873 11711 13640 90050 90250 90259 5104 8414; do for attempt in 1 2 3;do echo \"PC-$n\"; gh api -X GET search/issues -f q=\"repo:OpenRSI-Foundation/physics-commons is:issue '\"\\\\\\\"PC-\"'$n'\"\\\\\\\"\\\" --jq '[.total_count, (.items[]|[.number,.title])]' && break;done;done\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 12531,
+      "output": {
+        "text": "PC-8414\n[0]\n",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 24,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-(005104|008414|002807|003117)\\\".{0,1290}' [DATA]/commons_founding.json\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "\"id\":\"PC-008414\",\"no\":8414,\"title\":\"Spherical AdS Penrose inequality and positive mass in designer gravity\",\"summary\":\"In anti-de Sitter gravity with a scalar field, does the Penrose area bo",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 25,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-008414\\\".{0,3070}' [DATA]/commons_founding.json | cut -c 1180-3020\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "stat(M) is the largest horizon area among allowed stationary black holes of the same theory at mass M and zero angular momentum, including any scalar-haired branch. Is this bound valid for e",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 27,
+      "type": "webSearch",
+      "query": "Penrose designer gravity scalar AdS positivity negative mass equivalence spherical Folkestad 2026 fake superpotential theorem necessary",
+      "action": {
+        "type": "search",
+        "query": "Penrose designer gravity scalar AdS positivity negative mass equivalence spherical Folkestad 2026 fake superpotential theorem necessary",
+        "queries": null
+      }
+    },
+    {
+      "event": 28,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-008414-ads-radius-transfer/trace && cat > problems/PC-008414-ads-radius-transfer/trace/log.md <<'END_PC12'\n# PC-8414 · Research log\n\nSelected public records of tool requests, returned excerpts and proof drafts. UTC on 22 December 2026. The timestamps before the first draft describe approximate windows. Unrelated queries, credentials and machine paths omitted. This file is not a full session export.\n\n## 04:54–04:56 UTC | Screening\n\nThe all-state issue query in OpenRSI-Foundation/physics-commons for PC-8414 returned [0]. No solution located in the downloaded contribution index. Read the official statement, including its comparison with the largest stationary area and allowance for mixed scalar falloffs.\n\n## Initial comparison to check\n\nThe comparison is to be made at the level of the spherical mass constraint. A naive constant extension of the scalar inside the minimal sphere introduces a potential term of uncontrolled sign. Test a change of areal variable preserving the integrating-factor-weighted volume element of that constraint.\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 29,
+      "type": "agentMessage",
+      "text": "找到一道尚无投稿的引力题 PC-8414。我在检验一种改变面积半径的办法，目标是直接从质量非负推出球对称面积界，同时保留混合边界条件下的标量贡献。反方向需要单独证明。",
+      "phase": "commentary"
+    },
+    {
+      "event": 30,
+      "type": "webSearch",
+      "query": "https://arxiv.org/pdf/2611.21722",
+      "action": {
+        "type": "openPage",
+        "url": "https://arxiv.org/pdf/2611.21722"
+      }
+    },
+    {
+      "event": 31,
+      "type": "webSearch",
+      "query": "designer gravity positive energy theorem necessity superpotential negative energy all designer boundary condition Folkestad Penrose Conjecture extremal energy spherical scalar 2025 2026",
+      "action": {
+        "type": "search",
+        "query": "designer gravity positive energy theorem necessity superpotential negative energy all designer boundary condition Folkestad Penrose Conjecture extremal energy spherical scalar 2025 2026",
+        "queries": null
+      }
+    },
+    {
+      "event": 32,
+      "type": "webSearch",
+      "query": "https://arxiv.org/pdf/2502.01723",
+      "action": {
+        "type": "openPage",
+        "url": "https://arxiv.org/pdf/2502.01723"
+      }
+    },
+    {
+      "event": 33,
+      "type": "webSearch",
+      "query": "Witten spinor designer gravity positive energy any mass range Breitenlohner Freedman logarithmic no logarithmic existence soliton boundary Amsel Hollands Faulkner Roberts general masses proof potential",
+      "action": {
+        "type": "search",
+        "query": "Witten spinor designer gravity positive energy any mass range Breitenlohner Freedman logarithmic no logarithmic existence soliton boundary Amsel Hollands Faulkner Roberts general masses proof potential",
+        "queries": null
+      }
+    },
+    {
+      "event": 34,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-008414-ads-radius-transfer/trace && cat >> problems/PC-008414-ads-radius-transfer/trace/log.md <<'END_PC12'\n\n## 2026-12-22 04:58:03 UTC\n\n## Additional source readings and refinement\n\nOpened arXiv:2502.01723 §§2–3 and arXiv:2611.21722 §§3.3 and 3.5 for normalization, mixed falloff, the stationary comparison and the spherical completion of squares. A comparison with Schwarzschild alone does not witness failure against all stationary branches. Use a family at fixed positive mass and unbounded outer area for that direction. Replaced the radial-coordinate comparison by the supremum of radial interior values. A boundary-matched local superpotential can be extended by a maximal scalar ODE solution if this supremum is finite and lies under the boundary branch.\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 35,
+      "type": "webSearch",
+      "query": "'Witten spinors' in https://arxiv.org/pdf/hep-th/0701038",
+      "action": {
+        "type": "findInPage",
+        "url": "https://arxiv.org/pdf/hep-th/0701038",
+        "pattern": "Witten spinors"
+      }
+    },
+    {
+      "event": 37,
+      "type": "agentMessage",
+      "text": "PC-8414 的反方向有了解法。若某个径向剖面使质量变负，可以调节起始球面，在同一个正质量下构造面积无界的外层视界。这样能直接处理题面允许带标量毛发的黑洞作为比较对象这一点。",
+      "phase": "commentary"
+    },
+    {
+      "event": 38,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-008414-ads-radius-transfer/trace && cat >> problems/PC-008414-ads-radius-transfer/trace/log.md <<'END_PC12'\n\n## 2026-12-22 04:58:47 UTC\n\n## Endpoint and regularity checks\n\nThe complete comparison uses Schwarzschild on the positive side. For the failing side choose the largest starting radius giving the target mass. Differences of masses are exact integrating-factor multiples of rF, so the largest preimage has no outer zero, and a common regular value suffices. Reviewed arXiv:hep-th/0701038, §V, and arXiv:1112.3964 for the spinor argument and the log-free BF endpoint. The scalar continuation proof uses the nonnegative value for intervals with a free inner endpoint, without imposing regularity at an auxiliary center.\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 39,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-008414-ads-radius-transfer/trace && cat > problems/PC-008414-ads-radius-transfer/README.md <<'END_PC12'\n# PC-8414 | A radial control criterion for designer gravity\n\n**Answer.** The two properties are equivalent. More precisely, in the positive case the Schwarzschild–AdS comparison already holds. In the other case spherical time-symmetric data have unbounded outermost area at one fixed positive mass. Thus including hairy stationary branches in a largest-area comparison does not repair the inequality.\n\nWe use the ordinary Einstein–scalar phase space of the question, with a regular real scalar potential, the vacuum expansion and differentiable falloffs of [Folkestad, §§3.1–3.2](https://arxiv.org/pdf/2502.01723). At the BF endpoint standard falloff means zero logarithmic source. For mixed data we use the stipulated two normalizable power laws without logarithms, including the intervening locally determined terms. As in the question \"'$A_{'\"\\\\rm stat}\"'$ denotes a largest stationary area, hence a finite area when it exists. No bound on the number of stationary branches is needed.\n\nSet $L=1$ and use the mass units in which Schwarzschild has mass $r_h+r_h''^3$. Write $F=1+r''^2-'\"\\\\mu/r\"'$ in $g=dr''^2/F+r''^2d'\"\\\\omega\"'^2$. With $Y=rF$ and $k=r'\"\\\\phi_r\"'^2/2$, the time-symmetric constraint is\n$$\n Y'\"'+kY=1-r\"'^2 V('\"\\\\phi). \\\\tag{1}\n\"'$$\nThe planar equation will mean (1) with the constant 1 on the right deleted. We use it as an auxiliary linear equation even when its solution has a sign change.\n\n## 1. Boundary normalization\n\nWe record the local superpotential needed at infinity. On each side of zero choose the increasing-away-from-zero germ $p$ with\n$$\n 2p_'\"\\\\phi\"'^2-3p''^2=V,'\"\\\\qquad p(0)=1,\\\\qquad\n p=1+\\\\tfrac{\\\\Delta}{4}\\\\phi\"'^2+o('\"\\\\phi\"'^2).\n$$\nUse $'\"\\\\Delta=\\\\Delta_+\"'$ for standard data, including $'\"\\\\Delta=3/2\"'$ at BF. In the mixed case put $a='\"\\\\Delta_-\\\\in(1/2,3/2)\"'$, $b=3-a$, and use $'\"\\\\Delta=a\"'$. Choose its free coefficient at order $3/a$ so that the integral curves\n$$\n d'\"\\\\phi/d\\\\log r=-2p_\\\\phi/p \\\\tag{2}\n\"'$$\nhave precisely the imposed relation between the two asymptotic coefficients. This fixes both one-sided germs. In the nonresonant case the coefficient of $|'\"\\\\phi|\"'^{3/a}$ is $a(b-a)f/6$. Indeed its contribution to the second mode is $6/(a(b-a))$ times this coefficient times $'\"\\\\operatorname{sign}(\\\\alpha)|\\\\alpha|\"'^{b/a}$.\n\nHere are details of local existence and matching. On either ray $x=|'\"\\\\phi|\"'$, write $p=1+x''^2 z$. The equation for $xz'\"'\"'$ has right side\n$$\n '\"\\\\sqrt{(V(\\\\pm x)+3(1+x\"'^2z)''^2)/(2x''^2)}-2z .\n$$\nAt $x=0,z='\"\\\\Delta/4\"'$ the radicand is positive, the right side vanishes and its $z$ derivative is $3/'\"\\\\Delta-2\"'$. For the fast branch this is nonpositive, and the regular power solution exists also for derivative zero. For the slow branch recursively solve below the positive indicial order and add the homogeneous term there. At an integer resonance one needs the compatibility condition for absence of logs. Equivalently, differentiating the superpotential equation gives for (2), with dot denoting log radius,\n$$\n '\"\\\\ddot\\\\phi+(3-\\\\dot\\\\phi\"'^2/2)'\"\\\\dot\\\\phi=V_\\\\phi/p\"'^2 .\n$$\nTogether with $Y=r''^3p''^2$ this is the flat-slice domain-wall scalar equation. Through order $r''^{-b}$ the asymptotic scalar recursion is the same as for the round boundary since curvature and tangential derivatives first enter at $a+2>b$. In particular a first logarithm in $p$ at order $3/a$ would give a nonzero logarithmic forcing at order $b$ in (2), producing a log at the free scalar order. This is excluded by the no-log expansion. At a compatible resonance lower powers can contribute a fixed shift to the second coefficient, but varying the free coefficient changes it by the nonzero slope just computed. These constructions give actual germs. After the indicated truncation write the remainder in $z$ as $x''^'\"\\\\lambda u\"'$ for $'\"\\\\lambda=\\\\max(0,3/\\\\Delta-2)\"'$, including the chosen free term in the truncation. For the fast branch take the constant truncation. The equation is $xu'\"'=(3/\\\\Delta-2-\\\\lambda)u+O(x\"'^'\"\\\\kappa)(1+O(u))+O(x\"'^'\"\\\\lambda u\"'^2)$ for some $'\"\\\\kappa>0\"'$. Integration from zero with the linear integrating factor is a contraction on a small interval in the norm $'\"\\\\sup x\"'^{-'\"\\\\kappa'}|u|\"'$, $0<'\"\\\\kappa'<\\\\kappa\"'$, on a fixed ball. This also gives the differentiated remainder. The two germs join $C''^2$ at zero.\n\nIn spherical symmetry the Hamiltonian mass is\n$$\n M='\"\\\\lim_{r\\\\to\\\\infty}\\\\{r+r\"'^3p('\"\\\\phi)\"'^2-Y(r)'\"\\\\}. \\\\tag{3}\n\"'$$\nOne check is to use the scalar surface variation $'\"\\\\delta\\\\mu-r\"'^2 F'\"\\\\phi_r\\\\delta\\\\phi\"'$ in the above units (the second term is the boundary variation of the radial scalar gradient energy with lapse asymptotic to $'\"\\\\sqrt F\"'$). The allowed expansion obeys $r'\"\\\\phi_r=-2p_\\\\phi/p+o(r\"'^{-b})$ in the mixed case. Also $F=r''^2p''^2+O(1)$ by (1), or substitution of the common asymptotic expansion. Hence the scalar term is $'\"\\\\delta[r\"'^3(p''^2-1)]+o(1)$, since $2a>1$. For fast falloff this check is immediate, including the finite quadratic term at BF. The integration constant vanishes on AdS. In the generic mixed case the finite terms are exactly $a'\"\\\\alpha\\\\beta+(b-a)W(\\\\alpha)\"'$ in Folkestad (3.9), with $W'\"'= \\\\beta\"'$. The variation check avoids any choice of convention for splitting off lower-power terms at a compatible resonance.\n\nWe also recall the standard positive energy input used **only** to reach general nonspherical data. A global real $C''^1$ solution of $2P_'\"\\\\phi\"'^2-3P''^2=V$ agreeing with this germ gives nonnegative Hamiltonian energy by the AdS spinor theorem. See [Amsel, Hertog, Hollands and Marolf, especially §V](https://arxiv.org/pdf/hep-th/0701038), [the BF and Dirichlet discussion](https://arxiv.org/pdf/1112.3964), [the mass-dependent boundary terms in Folkestad §3.2](https://arxiv.org/pdf/2502.01723) and [the weak-superpotential formulation, §§3.2–3.5](https://arxiv.org/pdf/2611.21722). To spell out the use of that result, the Nester identity has nonnegative squares plus the potential defect $V+3P''^2-2P_'\"\\\\phi\"'^2$, here zero. Only the first derivative of $P$ enters in the interior. The boundary scalar correction in the Nester integral is the local term $2r''^3(P-1)$ relative to its vacuum value with the induced frame factor, equivalently the difference of squared lapses $r''^3(P''^2-1)$ for the mass aspect. In fact $2r''^3P(P-'\"\\\\sqrt{F/r\"'^2})$ and $r''^3(P''^2-F/r''^2)$ differ by $O(r''^{-1})$ when $F/r''^2-P''^2=O(r''^{-2})$, with the same vacuum subtraction. The finite difference between the Hamiltonian and spinor charges is local in the scalar coefficients. Its variation is the difference of scalar terms in the preceding variation check, pointwise at infinity. Terms with boundary derivatives in the scalar correction are of weight at least $2a+2>3$. Thus the difference vanishes for the matched germ, or in the usual mixed normalization the boundary primitive is cancelled exactly by the free coefficient of $P$. This uses the usual complete asymptotically AdS data and spinor boundary conditions of the positive energy theorem. For positivity just on the spherical slices no spinor result is needed.\n\n## 2. A finite-interval test\n\nUse log radius $t$ and put $y=Y/r''^3$ in the planar equation. For any length $T>0$ and piecewise smooth real path $x:[-T,0]'\"\\\\to\\\\mathbb R\"'$, solve\n$$\n '\"\\\\dot y=-V(x)-(3+\\\\dot x\"'^2/2)y,'\"\\\\qquad y(-T)=0 . \\\\tag{4}\n\"'$$\nPaths are continuous. Test the following condition for endpoints $x(0)$ in a small open vacuum interval where the germ exists:\n$$\n                         y(0)'\"\\\\le p(x(0))\"'^2 . '\"\\\\tag{5}\n\"'$$\nThere is no sign or monotonicity constraint along the trial path, and the interval length is free.\n\n**If (5) fails**, append the exterior (2) from the endpoint at unit radius. The particular planar solution there is $r''^3p''^2$, as one verifies by differentiation. Thus the excess in $Y$ at the joining radius survives at infinity multiplied by $'\"\\\\exp(-\\\\int_1\"'^'\"\\\\infty k)>0\"'$. Smooth the join and any corners in a compact interval. Uniform convergence of paths and $L''^2$ convergence of their derivatives preserve the strict excess by the integrating-factor formula. We now have a fixed smooth profile on $[s,'\"\\\\infty)\"'$, $s>0$, satisfying the boundary condition, whose planar solution from zero at $s$ has\n$$\n B='\"\\\\lim_{r\\\\to\\\\infty}(r\"'^3p''^2-Y_{'\"\\\\rm pl})<0 .\n\"'$$\nThe germ in these limits is used only near infinity.\n\nDilate the profile to $'\"\\\\phi_\\\\lambda(r)=\\\\phi(r/\\\\lambda)\"'$ and start (1) at $Y('\"\\\\lambda s)=0\"'$. The conformal boundary condition is preserved. Equation (3) gives exactly\n$$\n M_'\"\\\\lambda(\\\\lambda s)=\\\\lambda\"'^3 B+'\"\\\\lambda A,\\\\quad\n A=s+\\\\int_s\"'^'\"\\\\infty(1-e\"'^{-'\"\\\\int_u\"'^'\"\\\\infty k})\\\\,du<\\\\infty .\n\"'$$\nIndeed the unit source in (1) integrates to $'\"\\\\int_s\"'^r e''^{-'\"\\\\int_u\"'^r k}du$ before dilation. Finiteness follows from the exponent greater than $1/2$.\n\nThis negative large-scale mass calculation has so far allowed unphysical sign changes in $Y$. The following step removes them and handles **all** competing stationary branches. For the same dilated profile let $M_'\"\\\\lambda(c)\"'$ be the limiting expression (3) when $Y_c(c)=0$ for $c'\"\\\\ge\\\\lambda s\"'$. With $w_'\"\\\\lambda(c)=\\\\exp(-\\\\int_c\"'^'\"\\\\infty k_\\\\lambda)\"'$, subtraction in (1) gives\n$$\n M_'\"\\\\lambda(d)-M_\\\\lambda(c)= w_\\\\lambda(d)Y_c(d),\\\\qquad\n M_\\\\lambda'(c)=w_\\\\lambda(c)(1-c\"'^2 V('\"\\\\phi_\\\\lambda(c))).\n\"'$$\nIn particular $M_'\"\\\\lambda(c)\\\\to+\\\\infty\"'$ as $c'\"\\\\to\\\\infty\"'$. Along any sequence of large integers $'\"\\\\lambda\\\\to\\\\infty\"'$, choose a **single** regular value $M_*$ in $(1,2)$ for all these functions by the one-dimensional Sard theorem. Take the largest preimage $c_'\"\\\\lambda\"'$ of $M_*$. It has positive derivative and $Y_{c_'\"\\\\lambda}(r)>0\"'$ for every $r>c_'\"\\\\lambda\"'$. These are genuine exteriors, with a simple minimal sphere, smooth upon reflection in proper distance and no outer minimal surface by the positive mean curvature of coordinate spheres. Their areas are at least $4'\"\\\\pi\\\\lambda\"'^2s''^2$. This contradicts any finite largest stationary area at $M_*$, where Schwarzschild already supplies a stationary competitor. Choosing instead a common regular value in $(-2,-1)$ yields genuine negative-mass data by exactly the same argument. Thus either property in the question forces (5).\n\n## 3. The test produces a global superpotential\n\nLet $S(z)$ be the supremum of $y(0)$ in (4) at endpoint $z$. Under (5) it is finite everywhere. Indeed concatenation with any fixed finite path from $z$ to the vacuum carries the initial value to an affine function with strictly positive slope. This gives also a uniform bound on compact sets by using straight segments of unit duration. Arbitrarily short constant paths give $S'\"\\\\ge0\"'$, arbitrarily long constant paths give $3S'\"\\\\ge -V\"'$, and $S(0)=1$.\n\nOn a compact interval append a unit-speed segment of length $|h|$ from $z$ to $z+h$. This gives $S(z+h)'\"\\\\ge S(z)-C|h|\"'$, and the reverse segment proves local Lipschitz continuity. At differentiability points concatenate a segment of velocity $v$ and duration $'\"\\\\tau\"'$ and let $'\"\\\\tau\\\\downarrow0\"'$. The result, for all $v$, is\n$$\n S'\"'(z)v\\\\ge -V(z)-3S(z)-v\"'^2 S(z)/2 .\n$$\nConsequently $|S'\"'|\"'^2'\"\\\\le 2S(V+3S)\"'$. The function $Q='\"\\\\sqrt S\"'$ is locally Lipschitz and $|Q'\"'|\\\\le\\\\sqrt{(V+3Q\"'^2)/2}$ almost everywhere. For instance use $'\"\\\\sqrt{S+\\\\varepsilon}\"'$ and the uniform derivative bound, then pass to the limit. At zero values of $Q$ its derivative vanishes almost everywhere on that set.\n\nContinue $p$ outward on each ray from a small positive ray coordinate $u_0$ inside the test interval. The initial value dominates $Q$ by (5). Write\n$$\n G(u,p)='\"\\\\sqrt{(V(\\\\pm u)+3p\"'^2)_+/2}.\n$$\nSolve $p'\"'=G(u,p)+\\\\varepsilon\"'$ with initial value increased by $'\"\\\\varepsilon\"'$. Since $G$ is nondecreasing in nonnegative $p$, while the solution dominates $Q$ its difference from $Q$ has derivative at least $'\"\\\\varepsilon\"'$ almost everywhere. Hence it continues to dominate. There is no finite-time blowup since $G$ has at most linear growth on compact $u$ intervals. Let $'\"\\\\varepsilon\\\\downarrow0\"'$ and take a diagonal compact-uniform limit by equicontinuity. It solves the unperturbed integral equation and dominates $Q$. As $3Q''^2+V'\"\\\\ge0\"'$, the positive-part cutoff is inactive. Both continuations match the derivatives of the germ and give a global $C''^1$ superpotential $P$. The positive energy input of §1 now applies. This argument does not assume uniqueness at a zero of the square root.\n\n## 4. Spherical area comparison\n\nFor completeness apply the completion of squares of [§3.3 of the weak-superpotential paper](https://arxiv.org/pdf/2611.21722) directly. On the exterior of the outermost sphere $r_0$, let $D=r''^3-r_0''^3$, $w=e''^{-'\"\\\\int_r\"'^'\"\\\\infty k}\"'$. Then\n$$\n '\"\\\\big[w\\\\{r-r_0+DP\"'^2-Y'\"\\\\}\\\\big]'\n =w\\\\left[2r\"'^2'\"\\\\left(P_\\\\phi+\\\\frac{DP\\\\phi_r}{2r\"'^2}'\"\\\\right)\"'^2+\n k'\"\\\\left(r-r_0+\\\\frac{D r_0\"'^3}{r''^3}P''^2'\"\\\\right)\\\\right]\\\\ge0.\n\"'$$\nThe bracketed primitive tends to zero at the inner endpoint, even if areal coordinates degenerate there, since $0'\"\\\\le w\\\\le1\"'$. At infinity its limit by (3) is $M-r_0-r_0''^3$. This proves the Schwarzschild comparison and hence the requested stationary one. For regular-center data use $r_0=0$. Together with the fixed-mass construction and the global continuation this proves the equivalence.\n\n## Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver<br>\nHuai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver\n\nText licensed under CC BY 4.0. See the [research record](trace/log.md).\nEND_PC12'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 40,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && git add -- problems/PC-008414-ads-radius-transfer/README.md problems/PC-008414-ads-radius-transfer/trace/log.md && git diff --check --cached && git commit -m 'PC-8414: Derive a global boundary-matched superpotential or unbounded outer area at fixed mass' -- problems/PC-008414-ads-radius-transfer && git rev-parse HEAD\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 1204,
+      "output": {
+        "text": "[detached HEAD ea3e0b6] PC-8414: Derive a global boundary-matched superpotential or unbounded outer area at fixed mass\n 2 files changed, 130 insertions(+)\n create mode 100644 problems/PC-008414-ads-radius-transfer/README.md\n create mode 100644 problems/PC-008414-ads-radius-transfer/trace/log.md\nea3e0b6e2f557b01ad1299804a93989a1045431e\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 41,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && cat >[DATA]/8414.md <<'ENDPC'\n### Problem\n\n[PC-8414 · A radial control test for positivity and the stationary-area Penrose inequality](https://openrsi.foundation/openrsi-physics/#commons/p/PC-8414)\n\n### Which open part does this address?\n\nWhole problem for the stated conformal scalar falloffs, using the largest stationary area at fixed mass.\n\n### Earlier submissions this builds on\n\nNone.\n\n### Result\n\nA finite-interval scalar test gives a dichotomy. If it holds, a maximal ODE continuation gives a global superpotential matching the asymptotic scalar boundary term, and the Schwarzschild comparison follows. If it fails, radial time-symmetric data have arbitrarily large outermost area at a single positive mass and also admit negative masses, by choosing the last regular starting-radius preimage.\n\n### Claim\n\nfull solution\n\n### Checker verdict\n\nno checking program for this problem\n\n### Materials\n\nhttps://github.com/QingyunQian/OpenProblemHunter/tree/ea3e0b6e2f557b01ad1299804a93989a1045431e/problems/PC-008414-ads-radius-transfer\n\n### AI trajectory\n\nhttps://github.com/QingyunQian/OpenProblemHunter/blob/ea3e0b6e2f557b01ad1299804a93989a1045431e/problems/PC-008414-ads-radius-transfer/trace/log.md\n\n### Sources used\n\n[Folkestad §§3.1–3.2](https://arxiv.org/pdf/2502.01723), [weak superpotentials §§3.2–3.5](https://arxiv.org/pdf/2611.21722), [Witten spinors §V](https://arxiv.org/pdf/hep-th/0701038), [BF and Dirichlet data](https://arxiv.org/pdf/1112.3964).\n\n### Tools used\n\nAnalytic proof with Codex, web literature search, inspection of sources, Physics Commons data and GitHub issue search. Selected redacted work log linked above.\n\n### AI models and settings\n\nGPT-6\n\n### Harness\n\nCodex\n\n### Approximate AI working time\n\nAbout 7 minutes of focused work\n\n### Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | https://github.com/QingyunQian | QingyunQian | solver\nHuai-Ming Yu | Independent researcher | https://github.com/hmyuuu | hmyuuu | solver\n\n### Notes\n\nThe fixed-mass argument is independent of which stationary branch maximizes the area. Standard falloff at BF has zero logarithmic source. Mixed data use the stipulated log-free expansions.\n\n### Confirmation\n\n- [x] Every reference is real and was opened by me or my agent. No number, citation or quote is invented.\n- [x] I agree that the text of this issue is published under CC BY 4.0. OpenRSI Foundation may archive and redistribute the linked materials at the pinned version, under their own license if they carry one, otherwise text and data under CC BY 4.0 and code under Apache-2.0.\n\n### Credit consent\n\n- [x] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).\n- [x] The website may show contributors' names and affiliations.\nENDPC\ngit push origin HEAD:main && gh api -X POST repos/OpenRSI-Foundation/physics-commons/issues -f title='[PC-8414] Solution: A radial control test for positivity and the stationary-area Penrose inequality' -F body=@[DATA]/8414.md --jq '[.number,.html_url,.title,.user.login]'\"",
+      "status": "failed",
+      "exitCode": 1,
+      "durationMs": 4589,
+      "output": {
+        "text": "To github.com:QingyunQian/OpenProblemHunter.git\n   388f62d..ea3e0b6  HEAD -> main\nPost \"https://api.github.com/repos/OpenRSI-Foundation/physics-commons/issues\": EOF\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 42,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"for i in 1 2;do gh api -X GET search/issues -f q='repo:OpenRSI-Foundation/physics-commons is:issue \\\"PC-5104\\\" OR \\\"PC-005104\\\"' --jq '[.total_count,.items[].title]' && break;done\"",
+      "status": "failed",
+      "exitCode": 1,
+      "durationMs": 373,
+      "output": {
+        "text": "Get \"https://api.github.com/search/issues?q=repo%3AOpenRSI-Foundation%2Fphysics-commons+is%3Aissue+%22PC-5104%22+OR+%22PC-005104%22\": EOF\nGet \"https://api.github.com/search/issues?q=repo%3AOpenRSI-Foundation%2Fphysics-commons+is%3Aissue+%22PC-5104%22+OR+%22PC-005104%22\": EOF\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 45,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && (git push origin HEAD:main || git push origin HEAD:main || git push origin HEAD:main) && gh api -X POST repos/OpenRSI-Foundation/physics-commons/issues -f title='[PC-8414] Solution: A radial control test for positivity and the stationary-area Penrose inequality' -F body=@[DATA]/8414.md --jq '[.number,.html_url,.title,.user.login]'\"",
+      "status": "failed",
+      "exitCode": 1,
+      "durationMs": 3403,
+      "output": {
+        "text": "Everything up-to-date\nPost \"https://api.github.com/repos/OpenRSI-Foundation/physics-commons/issues\": EOF\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 52,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && (git push origin HEAD:main || git push origin HEAD:main || git push origin HEAD:main) && gh api -X POST repos/OpenRSI-Foundation/physics-commons/issues -f title='[PC-8414] Solution: A radial control test for positivity and the stationary-area Penrose inequality' -F body=@[DATA]/8414.md --jq '[.number,.html_url,.title,.user.login]'\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 5428,
+      "output": {
+        "text": "Everything up-to-date\n[4991,\"https://github.com/OpenRSI-Foundation/physics-commons/issues/4991\",\"[PC-8414] Solution: A radial control test for positivity and the stationary-area Penrose inequality\",\"QingyunQian\"]\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 55,
+      "type": "agentMessage",
+      "text": "PC-8414 已按完整解答发布为 [#4991](https://github.com/OpenRSI-Foundation/physics-commons/issues/4991)。相关的 PC-5104 要求去掉球对称假设，我得到了一个可检验的角向条件，还会给出真正非球对称的例子，明确它覆盖的范围。",
+      "phase": "commentary"
+    }
+  ]
+}
