@@ -10,16 +10,20 @@ $$
 I(1/2,0,0)<0.10,\qquad I(1/2,1/2,0)\simeq0.25\pm0.11 .
 $$
 
-The latter is tentative. Retaining its central value is a conditional exercise. We use the paper's moment convention throughout for comparison to its inferred $0.014$ and $0.024\,\mu_B$ triangle scales in Sec. V. In particular for the equal-domain stripe the amplitude of an active $2\times2$ motif at the second reflection is $8m$ in the center approximation, with intensity weight $1/3$. Use
+The second signal is tentative. Here is the absolute scale for a sum $B$ of **physical** loop moments (in Bohr magnetons), including the normalized face transforms over the four primitive cells. Let $F_N$ be the primitive nuclear amplitude in Liège et al., Eqs. (10)–(12) and Tables III–IV. The experimental input is the count ratio corrected for resolution, multiplied by $|F_N|^2$ in consistent units. At an integer reference reflection the four translated copies add in phase. The nuclear amplitude of the common repeat is therefore $4F_N$ (neglecting structural changes to the reference). For $N$ primitive cells of volume $V$, the common repeat gives the common prefactor $(N/4)/(4V)$. Thus the integrated reference remains $(N/V)|F_N|^2$ apart from flux and resolution. In magnetic scattering the single-moment amplitude is $r_0/2$ per Bohr magneton with $r_0^2=290$ mbarn. Dividing the two intensities gives
 
 $$
-I(Q)=72.5\,|f(Q)|^2\,\frac{Q_\parallel^2}{Q_\parallel^2+Q_z^2}
-\sum_\alpha p_\alpha |B_\alpha(Q)|^2\quad{\rm mbarn}. \tag{1}
+\frac{I_{\rm mag}R_0(Q_N)}{I_B R_0(Q)} |F_N|^2
+= \frac{(r_0/2)^2 |f|^2 P_\perp\sum_\alpha p_\alpha |B_\alpha|^2}
+{|4F_N|^2}|F_N|^2
+=72.5\,|f|^2 P_\perp\sum_\alpha p_\alpha |B_\alpha/4|^2\ {\rm mbarn}. \tag{1}
 $$
 
-The magnetic length squared is $290/4$ mbarn for a squared moment in Bohr magnetons. The factor involving $Q$ projects a layer-normal moment perpendicular to $Q$ (total magnetic intensity, e.g. spin flip with incident polarization along $Q$). The $p_\alpha$ are incoherent domain fractions. $B$ is the signed motif sum in the same calibration as Eq. (14) of that paper. Do not mix a sum with an average: if converting the motif sum into a Fourier coefficient per primitive cell, divide the amplitude by four and transform the intensity prefactor consistently. If an independent nuclear refinement instead fixes 72.5 for the **averaged** coefficient, the same loop strengths would give 1/16 of the quoted intensities, and inferred motif moments must be multiplied by four. The ratios and the inversion rank below do not depend on the overall convention.
+The rounded count rows in Tables III and IV give limits 0.05969 and 0.09388 mbarn and estimates 0.23158 and 0.25980 mbarn respectively. For example the first second-star row gives $1000(10.1)(0.54)(3.6)/(77785\cdot1.09)$ mbarn.
 
-Take the quoted $|f|^2=0.95,0.85$ at the first and second points for a numerical comparison. For the finite loop model this is an explicit assumption of a common transverse smearing envelope in addition to the shape of each loop. A measured orbital envelope should replace it. We also give predictions divided by the envelope squared. The limits amount to rms motif amplitudes below $0.03810$ (rounded) and about $0.06369$ respectively at the central value. A different stacking or volume fraction rescales the inferred moments as described below.
+Here $P_\perp=Q_\parallel^2/(Q_\parallel^2+Q_z^2)$ for a layer-normal moment with incident polarization along $Q$, and $p_\alpha$ are incoherent fractions. The spin scattering length and the repeat normalization are separate factors. The near-$0.014$ and $0.024\,\mu_B$ center-model scales inferred using the bare motif convention in the benchmark cannot also be used for our unaveraged sums in (1). We find no compensating factor of 16 in the reference. We retain the calibrated intensity inputs and revise our physical moment estimates. In the uniform limit four equal physical moments give one moment per formula unit, as required.
+
+Take the quoted $|f|^2=0.95,0.85$ at the first and second points for a numerical comparison. For the finite loop model this is an explicit assumption of a common transverse smearing envelope in addition to the shape of each loop. A measured orbital envelope should replace it. We also give predictions divided by the envelope squared. The limits amount to rms amplitudes per primitive cell below $0.03810$ (rounded) and about $0.06369$ respectively at the central value. A different stacking or volume fraction rescales the inferred moments as described below.
 
 ## 2. A basis of currents and the neutron amplitude
 
@@ -63,16 +67,16 @@ An important experimental detail is that $M_1=(1/2,0)$ and $M_2=(1/2,1/2)$ belon
 
 For equal rotated domains, in-phase stacking and the nominal $I_2$:
 
-* A stripe of hexagon center moments $\pm m$ gives $I_1=72.5(0.95)(4m)^2/3$, limiting $m$ to $0.01650\,\mu_B$. It would require $I_1/I_2=0.95/0.85>1$, inconsistent at the central value. Finite hexagon wires increase the ratio by $[h(q_1)/h(q_2)]^2\simeq6.61$. The reported order-$0.01\,\mu_B$ per V bound is model dependent. A moment per loop and an atomic assignment are different quantities.
-* Equal-sign triangle pairs on a stripe, $U_R=D_R=m(-1)^{R_1+R_2}$, give $Z=8m$, $X=Y=0$ in the active domain. In the center model $|a_1|=1/2$, $|a_2|=1$. The inferred $m=0.01379\,\mu_B$ gives $I_1=0.06985$ mbarn. For actual straight wires $a_1=4/\pi-8/\pi^2$, $a_2=-8/\pi^2$. This gives **$m=0.01701\,\mu_B$ and $I_1=0.09103$ mbarn**. Propagating only the endpoints $0.14,0.36$ of the tentative $I_2$ interval gives $0.01273$ to $0.02042\,\mu_B$ before applying the first-point cut. The wire ratio $0.36414$ also requires $I_2<0.275$ mbarn for $I_1<0.10$. Geometry matters even at the same moment scale.
-* Another compatible distribution has equal up and down moments per cell, $m$ at one translation and $-m/3$ at the other three. Each nonzero parity then has $Z=8m/3$ up to sign. It gives the same ratio, with $m$ larger by $\sqrt3$ than the equal-domain stripe, about $0.02389$ for centers or $0.02947\,\mu_B$ for wires. These two patterns can give identical intensities on the entire M stars. Resolving domains or measuring correlations between different Fourier components is needed to tell them apart.
+* A stripe of hexagon center moments $\pm m$ gives $I_1=72.5(0.95)m^2/3$, limiting $m$ to $0.06600\,\mu_B$. It would require $I_1/I_2=0.95/0.85>1$, inconsistent at the central value. Finite hexagon wires increase the ratio by $[h(q_1)/h(q_2)]^2\simeq6.61$. The reported order-$0.01\,\mu_B$ per V bound is model dependent. A moment per loop and an atomic assignment are different quantities.
+* Equal-sign triangle pairs on a stripe, $U_R=D_R=m(-1)^{R_1+R_2}$, give $Z=8m$, $X=Y=0$ in the active domain. In the center model $|a_1|=1/2$, $|a_2|=1$. The inferred $m=0.05516\,\mu_B$ gives $I_1=0.06985$ mbarn. For actual straight wires $a_1=4/\pi-8/\pi^2$, $a_2=-8/\pi^2$. Thus $m=\sqrt{3I_2/(72.5\,|f_2|^2)}/(2|a_2|)$. This gives **$m=0.06805\,\mu_B$ and $I_1=0.09103$ mbarn**. Propagating only the endpoints $0.14,0.36$ of the tentative $I_2$ interval gives $0.05092$ to $0.08166\,\mu_B$ before applying the first-point cut. The wire ratio $0.36414$ also requires $I_2<0.275$ mbarn for $I_1<0.10$. Geometry matters even at the same moment scale.
+* Another compatible distribution has equal up and down moments per cell, $m$ at one translation and $-m/3$ at the other three. Each nonzero parity then has $Z=8m/3$ up to sign. It gives the same ratio, with $m$ larger by $\sqrt3$ than the equal-domain stripe, about $0.09554$ for centers or $0.11787\,\mu_B$ for wires. These two patterns can give identical intensities on the entire M stars. Resolving domains or measuring correlations between different Fourier components is needed to tell them apart.
 * An antisymmetric triangle pair alone has $Z=0$ and $b_2=0$, so it cannot produce the central signal. For triangle-only wires the two measurements bound $\sqrt{\langle Y^2\rangle/\langle Z^2\rangle}<0.180$ at nominal $I_2$, using $b_1=8/\pi^2$. With hexagons present, the real amplitude at $q_1$ can instead cancel at $X/Z=-a_1/h_1$, while $q_2$ remains bright. Hence weak currents and geometric suppression can coexist.
 
 These conclusions condition on long-range order. The reported intensity errors do not establish a nonzero ordered moment.
 
 ## 4. A four-point inversion and a direct null test
 
-Measure $q_1,q_2$ and two additional reflections $q_3=(3/2,-1/2)$ and $q_4=(3/2,-3/2)$ under the same domain conditions at $L=0$. They all select $s=(1,1)$. Define $J_j=I_j/(72.5|f_j|^2)$ in the units of (1). The wire transforms are
+Measure $q_1,q_2$ and two additional reflections $q_3=(3/2,-1/2)$ and $q_4=(3/2,-3/2)$ under the same domain conditions at $L=0$. They all select $s=(1,1)$. Define $J_j=16I_j/(72.5|f_j|^2)$ in the units of (1). The wire transforms are
 
 | $j$ | $\pi^2 h$ | $\pi^2 a$ | $\pi^2 b$ |
 |---|---:|---:|---:|
@@ -87,7 +91,7 @@ $$
 \boxed{\ J_3-J_2/9=\frac{256}{9\pi^4}\langle Y^2\rangle\ge0.\ }
 $$
 
-This isolates the inversion-odd triangle power even in an arbitrary correlated hexagon background. A significant negative value would falsify the common-envelope straight-bond model, subject to resolution and stacking checks. At the nominal stripe fit the predicted $I_3/|f_3|^2$ is $0.03268$ mbarn for wires and $0.07353$ for centers. The corresponding fourth-point predictions are $0.11849$ and $0.29412$ mbarn. The inversion is for finite wire geometry. A center model has different rows. Repeat on rotated stars if orientation populations are unknown. Unpolarized intensities alone cannot fix global current reversal or the sign of $Y$ relative to the other real amplitudes.
+The factor 16 in $J$ undoes the repeat average because $Y$ is a raw sum. This isolates the inversion-odd triangle power even in an arbitrary correlated hexagon background. A significant negative value would falsify the common-envelope straight-bond model, subject to resolution and stacking checks. At the nominal stripe fit the predicted $I_3/|f_3|^2$ is $0.03268$ mbarn for wires and $0.07353$ for centers. The corresponding fourth-point predictions are $0.11849$ and $0.29412$ mbarn. The inversion is for finite wire geometry. A center model has different rows. Repeat on rotated stars if orientation populations are unknown. Unpolarized intensities alone cannot fix global current reversal or the sign of $Y$ relative to the other real amplitudes.
 
 ## 5. Stacking
 

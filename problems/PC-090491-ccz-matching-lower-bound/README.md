@@ -24,3 +24,5 @@ diff -u check_output.txt actual.txt
 - [MIT 18.755 lecture notes, Sections 21–23, classification of reduced root systems](https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf)
 
 OpenAI Codex assisted with research, proof development, implementation and writing. Original text and data under CC BY 4.0 and original code under Apache-2.0.
+
+[Redacted session export](trace/session.jsonl) · [Event guide and scope](log.md#original-session-export-and-reading-guide)

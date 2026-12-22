@@ -46,15 +46,24 @@ for q in design:
 print("det %.12g condition %.7g"%(det,np.linalg.cond([row(q) for q in design])))
 print("matrix",np.array([row(q) for q in design]))
 for kind,r,s in [('center',.5,1),('wire',a,b)]:
-    m=sqrt(.25*3/(72.5*.85))/(8*s)
+    m=sqrt(.25*3/(72.5*.85))/(2*s)
+    # Explicit 2x2 sum compared with a nuclear peak in the same repeat.
+    for cells in (4, 16, 36):
+        Fn = 7.3
+        nmag = cells // 4
+        magnetic = nmag / 4 * 72.5 * .85 * (8*m*s)**2 / 3
+        nuclear = nmag / 4 * (4*Fn)**2
+        assert abs(nuclear-cells*Fn**2)<1e-10
+        assert abs(magnetic/nuclear*Fn**2-.25)<1e-12
+    print("single-translation peak",kind,m*sqrt(3))
     ratio=(r/s)**2*.95/.85
     print(kind,"moment %.9f endpoints %.9f %.9f ratio %.9f I1 %.9f"%
           (m,m*sqrt(.14/.25),m*sqrt(.36/.25),ratio,.25*ratio))
     for q in design:
         Z=np.exp(2j*pi*(U.mean(axis=0)@q)) if kind=='center' else poly(U,q)
-        print("  ",q,"I/f^2 %.9f"%(72.5*(8*m*Z.real)**2/3))
-print("M1 and M2 rms amplitudes (source convention)",sqrt(.1/72.5/.95),sqrt(.25/72.5/.85))
-print("hex stripe limit",sqrt(.1*3/72.5/.95)/4)
+        print("  ",q,"I/f^2 %.9f"%(72.5*(8*m*Z.real/4)**2/3))
+print("M1 and M2 rms amplitudes per primitive cell",sqrt(.1/72.5/.95),sqrt(.25/72.5/.85))
+print("hex stripe limit",sqrt(.1*3/72.5/.95))
 print("wire odd/even upper at nominal intensity",sqrt(.4*.85/.95-(a/b)**2))
 
 # Exact edge integration. Endpoints have phases that are multiples of pi/2.
@@ -83,3 +92,11 @@ assert sp.simplify(sp.Matrix(exact[2])-sp.Matrix(exact[1])/9-sp.Matrix([0,0,0,25
 for q in [(1,0),(1,1),(2,-1)]:
     assert abs(6*poly(H,q)+2*poly(U,q).real)<1e-13
 print("odd power identity and integer reciprocal tiling checked")
+
+# Counts rounded as in Tables III / IV. The first pair are limits.
+for Fn2, RN, IB, RM, IM, quoted in [(10.1,.54,154000,1.78,3,.06),
+     (11.3,.35,71000,1.78,3,.09),(10.1,.54,77785,1.09,3.6,.23),
+     (11.3,.62,89065,1.09,3.6,.26)]:
+    val=1000*Fn2*RN*IM/(IB*RM)
+    assert abs(val-quoted)<.006
+    print("reference ratio, mbarn",round(val,5))
