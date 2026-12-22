@@ -1,0 +1,10 @@
+# PC-8859 | Research record, 22 December 2026 UTC
+
+Approximate time windows. Analytic work with public PDF searches, no numerical simulation.
+
+* 01:13–01:15. Official founding and accepted collections and all-status submission screen. PC-8859 remained in the open-part pool.
+* 02:16–02:17. Read the point-source statement and density-one quantifier.
+* 02:24–02:28. Searched “point source density one translation surfaces all surfaces disjointness directions Chaika illumination”. Opened arXiv:1510.05955. Considered using cylinder return lengths on an arbitrary fixed surface. Checked uniform distribution of saddle connection lengths, arXiv:1806.10724. Its typical-surface setting did not give the needed sparse-time control on every fixed surface, so discarded this route.
+* 02:29–02:31. Re-read the founding record, including the non-Veech entry point and the progress citation. Searched all GitHub issue states for 8859, no hit. Searched “Pairs in discrete lattice orbits Chaika translation surface covers” and “weak illumination branched covers”. Read the Veech input in the appendix of arXiv:2211.14621. A product joining projects to the product on the base. Finite fibers imply absolute continuity, leaving a product ergodicity check.
+* 02:31–02:34. Checked Remark A.14 for the existing torus-cover observation. Used the product over the fiber to descend eigenfrequencies with the same multiplier. For explicit examples searched regular octagon translation surfaces and Veech dichotomy, inspected the Hubert–Schmidt notes and Smillie–Ulcigrai. A transcendental slit slope separates a saddle direction from every absolute period, while the original octagon periods obstruct a torus cover.
+* Proof audit. Strengthened the fixed-start conclusion to uniform mean square for direction-dependent starts and normalized square-integrable weights. Addressed the singular-ray issue by the finite-window compactness argument before taking joining limits. Checked the nested exceptional-time deletion and that the degree multiplier is common to the two directions. No assertion for an arbitrary surface lacking the disjointness input.
