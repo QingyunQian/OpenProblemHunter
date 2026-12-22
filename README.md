@@ -7,7 +7,7 @@
 Working with AI agents to push the boundaries of human knowledge.<br>
 Open problems from [OpenRSI Physics Commons](https://openrsi.foundation/openrsi-physics/#commons).
 
-![accepted](https://img.shields.io/badge/accepted-347-2da44e?style=flat-square) ![grade A](https://img.shields.io/badge/grade%20A-42-bf8700?style=flat-square) ![under review](https://img.shields.io/badge/under%20review-158-8250df?style=flat-square)
+![accepted](https://img.shields.io/badge/accepted-359-2da44e?style=flat-square) ![grade A](https://img.shields.io/badge/grade%20A-48-bf8700?style=flat-square) ![under review](https://img.shields.io/badge/under%20review-207-8250df?style=flat-square)
 
 [**Website**](https://qingyunqian.github.io/OpenProblemHunter/) · [Publication ranking](PUBLICATIONS.md) · [Full index](INDEX.md)
 
@@ -17,12 +17,12 @@ Solutions are grouped by the fields of the [OpenPhysics-Bench leaderboard](https
 
 | Field | Accepted | Grade A | Under review |
 | :--- | ---: | ---: | ---: |
-| [Quantum information](#quantum-information) | 145 | 27 | 88 |
-| [Condensed matter](#condensed-matter) | 64 | 6 | 26 |
-| [Packings & geometry](#packings--geometry) | 7 | 0 | 0 |
-| [Dynamics & math. physics](#dynamics--math-physics) | 19 | 2 | 15 |
-| [Fluids, plasmas & gravity](#fluids-plasmas--gravity) | 54 | 4 | 9 |
-| [Atomic, optical & fields](#atomic-optical--fields) | 49 | 3 | 17 |
+| [Quantum information](#quantum-information) | 154 | 33 | 91 |
+| [Condensed matter](#condensed-matter) | 65 | 6 | 35 |
+| [Dynamics & math. physics](#dynamics--math-physics) | 19 | 2 | 28 |
+| [Fluids, plasmas & gravity](#fluids-plasmas--gravity) | 54 | 4 | 18 |
+| [Atomic, optical & fields](#atomic-optical--fields) | 51 | 3 | 31 |
+| [Packings & geometry](#packings--geometry) | 7 | 0 | 1 |
 | [Biophysics & interdisciplinary](#biophysics--interdisciplinary) | 9 | 0 | 3 |
 
 ## Quantum information
@@ -31,9 +31,9 @@ Solutions are grouped by the fields of the [OpenPhysics-Bench leaderboard](https
 | :--- | :--- | :--- |
 | [PC&#8209;9809](problems/PC-009809-optimal-non-clifford-unitary-designs/) | **Unitary designs with few magic gates.** Adaptive unitary k-designs need only O(k log k) non-Clifford gates, close to the Ω(k) lower bound. | Grade&nbsp;A |
 | [PC&#8209;10052](problems/PC-010052-markov-stability/) | **No power law for Markov stability.** Small conditional mutual information does not give a uniform power-law bound on the distance to an exact quantum Markov state. | Grade&nbsp;A |
-| [PC&#8209;90470](problems/PC-090470-cubic-qaoa/) | **Depth-3 QAOA on every cubic graph.** One fixed set of angles guarantees a MaxCut ratio of at least 0.7923. | Accepted |
+| [PC&#8209;90470](problems/PC-090470-cubic-qaoa/) | **Depth-3 QAOA on every cubic graph.** One fixed set of angles guarantees a MaxCut ratio of at least 0.7923. | Grade&nbsp;A |
 | [PC&#8209;90411](problems/PC-090411-clifford-hierarchy-bounded-degree/) | **Clifford-hierarchy levels are hard to find.** For permutation pairs of degree three or more, finding the level is NP-hard and coNP-hard. | Grade&nbsp;A |
-| [PC&#8209;90420](problems/PC-090420-hadamard-regularized-rom/) | **How magic is the H state?** Its regularized robustness of magic lies between 1.27614 and 1.28364. | Accepted |
+| [PC&#8209;90420](problems/PC-090420-hadamard-regularized-rom/) | **How magic is the H state?** Its regularized robustness of magic lies between 1.27614 and 1.28364. | Grade&nbsp;A |
 | [PC&#8209;2114](problems/PC-002114-parallel-counterexample/) | **Parallel repetition fails.** Two uses of an explicit channel in non-local quantum computation cost a single Bell pair. | Grade&nbsp;A |
 | [PC&#8209;90072](problems/PC-090072-h33-distance/) | **Exact distances of qLDPC codes.** Thirteen code distances are settled, including 18 for the [[2970,1188]] lifted-product code. | Grade&nbsp;A |
 | [PC&#8209;13959](problems/PC-013959-self-dual-kicked-ising-odd-time-sff/) | **Spectral statistics of the kicked Ising chain.** Higher moments of the spectral form factor saturate at odd times in the self-dual chain. | Grade&nbsp;A |
@@ -48,15 +48,6 @@ Solutions are grouped by the fields of the [OpenPhysics-Bench leaderboard](https
 | [PC&#8209;90424](problems/PC-090424-last-droplet/) | **The last droplet.** The rescaled last-droplet time converges almost surely for every finite p > 1. | Grade&nbsp;A |
 | [PC&#8209;90366](problems/PC-090366-exclusion-dimension/) | **How many observations does exclusion need?** At fixed scaled time τ the least number grows as √(2 log L / τ). | Grade&nbsp;A |
 | [PC&#8209;90347](problems/PC-090347-tj-thermal-grid/) | **One hole in the t–J model.** Complete thermal grids on 18 and 20 sites, with the exchange crossings tightly bracketed. | Grade&nbsp;A |
-
-## Packings & geometry
-
-| Problem | Result | Status |
-| :--- | :--- | :--- |
-| [Problem 25](problems/Problem-25-tammes-spherical-codes/) | **400 points on a sphere.** A new best-known spherical code for N = 400, found from scratch and certified. | Grade&nbsp;B |
-| [PC&#8209;90185](problems/PC-090185-disk-large/) | **Charges in a disk.** Lower energies for five sizes up to N = 10,000, and a proof that the number of charges on the rim scales as N<sup>2/3</sup>. | Grade&nbsp;B |
-| [PC&#8209;90167](problems/PC-090167-block-overhang/) | **Stacks that reach further.** Balanced stacks with an overhang of 4.2018 from 100 blocks and 9.7550 from 1000. | Grade&nbsp;B |
-| [PC&#8209;90142](problems/PC-090142-truss-five-joints/) | **The best five-joint truss.** Its minimum volume is 43.5791, so the proposed target of 43.5449 is impossible. | Grade&nbsp;B |
 
 ## Dynamics & math. physics
 
@@ -89,6 +80,15 @@ Solutions are grouped by the fields of the [OpenPhysics-Bench leaderboard](https
 | [PC&#8209;3614](problems/PC-003614-nonreciprocal-kirchhoff-bounds/) | **Limits on breaking Kirchhoff’s law.** Maxwell bounds on how far absorption and emission can differ in a body of given volume. | Grade&nbsp;B |
 | [PC&#8209;3384](problems/PC-003384-daughter-regge-trajectories/) | **Daughter Regge trajectories.** No-go theorems for crossing-symmetric higher-spin amplitudes in every dimension d ≥ 3. | Grade&nbsp;B |
 | [PC&#8209;90115](problems/PC-090115-six-gluon-slp/) | **Six gluons in 41 multiplications.** One fewer multiplication or division than the previous best for the alternating amplitude. | Grade&nbsp;B |
+
+## Packings & geometry
+
+| Problem | Result | Status |
+| :--- | :--- | :--- |
+| [Problem 25](problems/Problem-25-tammes-spherical-codes/) | **400 points on a sphere.** A new best-known spherical code for N = 400, found from scratch and certified. | Grade&nbsp;B |
+| [PC&#8209;90185](problems/PC-090185-disk-large/) | **Charges in a disk.** Lower energies for five sizes up to N = 10,000, and a proof that the number of charges on the rim scales as N<sup>2/3</sup>. | Grade&nbsp;B |
+| [PC&#8209;90167](problems/PC-090167-block-overhang/) | **Stacks that reach further.** Balanced stacks with an overhang of 4.2018 from 100 blocks and 9.7550 from 1000. | Grade&nbsp;B |
+| [PC&#8209;90142](problems/PC-090142-truss-five-joints/) | **The best five-joint truss.** Its minimum volume is 43.5791, so the proposed target of 43.5449 is impossible. | Grade&nbsp;B |
 
 ## Biophysics & interdisciplinary
 
