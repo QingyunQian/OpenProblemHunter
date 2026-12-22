@@ -1,11 +1,11 @@
-# PC-5369 · When a distant clock resolves four interventions in a gravitational switch
+# PC-5369 · Conditional four-slot control and a refocusing bound for a gravitational switch
+
+With stipulated coherent routing and reciprocal or calibrated transport the slot construction realizes the switch for a tied finite menu of dilations. We quantify errors at the common output and distinguish intervention access from temporal resolution.
+
+Conditional circuit result. Physical refocusing and common delay compensation in two geometries remain assumptions. No general obstruction follows from the distant clock alone.
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver\
 Huai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver
-
-In a stationary two-branch weak-field implementation, the external control retarded times separate linearly with the proper waiting time while propagation offsets stay bounded. We give a finite-resolution condition, a four-slot acyclic network with the exact switch Kraus operators, and an obstruction for inaccessible or recorded slots. The distant reference alone does not decide the answer.
-
-An operational solution in a specified semiclassical two-geometry model. Requires reversible control and routing hardware. It does not assume that a spacetime theorem for a fixed order applies directly to superposed metrics, or that a closed proper-time lab grants external control.
 
 [Proof](proof.md) · [Research log](log.md) · [Selected tool records](trace/events.jsonl)
 

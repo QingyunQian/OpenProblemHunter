@@ -1,3 +1,4 @@
 D, minimum, real and imaginary multiplier 3.136 3.136 0.5313741 0.0537447
 D, minimum, real and imaginary multiplier 3.346814 3.136 0.5094356 0.0515257
 D, minimum, real and imaginary multiplier 4.0771031 3.136 0.4402073 0.0445238
+Mixture covariance [[Fraction(5, 4), Fraction(-3, 8)], [Fraction(-3, 8), Fraction(45, 16)]]

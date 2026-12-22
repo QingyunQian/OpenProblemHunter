@@ -1,4 +1,14 @@
-# A microscopic sufficient condition for late diffusion of a non-Abelian charge
+# Conditional current-string criteria for diffusive width and Gaussian scaling
+
+Conditional transport implication. The large-order hypothesis at fixed perturbation, and its joint small-momentum version for Gaussian scaling, remain unproved for the target physical regime.
+
+## Revision and scope
+
+### Attribution and separation of limits
+
+The linear-mass spectral equivalence in (1)–(3) is the index-one string case of [Kasahara, Theorem 2](https://doi.org/10.4099/math1924.1.67). The variational argument below spells out its normalization here. We do not claim a new string Tauberian theorem. [Lunt et al.](https://arxiv.org/pdf/2504.18311v3), Theorem 3 and (88)–(90), and [Linz et al.](https://arxiv.org/pdf/2502.18095v1), (64), (72)–(75), are precedents for extracting transport from recursion data. The limited point here is to use cumulative string mass, carry it to an ordinary-time width, and formulate the distinct moving-scale hypothesis (5) on the momentum-dependent tail.
+
+For example take an abstract string on integer points with masses $1+(-1)^n/2$ for $n>0$ and $m_0=1$. Its cumulative slope tends to one despite persistent alternation. Positive hoppings realizing it follow by setting $b_{2n+1}^2=1/m_n$, $b_{2n+2}^2=1/m_{n+1}$. For a family indexed by $k\ne0$, double just the masses between $\lceil1/k^2\rceil$ and $\lfloor2/k^2\rfloor$. Each fixed member still has asymptotic slope one and every fixed moment eventually agrees with the original string. Yet the left side of (5) tends to $y+\max(0,\min(y,2)-1)$ by summing the alternating sequence on that interval. This illustrates the missing uniformity at the recursion level. It is not a construction of a local spin Hamiltonian.
 
 We take the **conditions forcing diffusion** alternative of [PC-3088](https://openrsi.foundation/openrsi-physics/#commons/p/PC-3088). There is no hypothesis of a finite Green–Kubo integral, temporal decorrelation, spectral smoothness at zero frequency or stochastic quasiparticle decay. The condition is an asymptotic inequality/test on numbers obtained by finite-support commutators. It is sufficient, and could be hard to establish for a particular interaction. We also give a stronger version for the Gaussian hydrodynamic limit.
 
@@ -119,3 +129,7 @@ for fixed $p,t$, with the zero mode fixed by conservation. This is the diffusive
 For the $SU(2)$ chain with Pauli exchange strengths $(1)$ and $(3,1)$ at ranges one and two, the scripts compute the first six squared hoppings exactly. With $q=Z$ the latter current has $K=104$, $b_1^2=536/13$ and $b_2^2=528028/871$. A dense ring checks the first two current moments independently. The finite coefficients do **not** certify the infinite tail for either chain. No unconditional claim for the perturbed Heisenberg chain, or universal coupling exponent for its crossover time, is made. The criterion is to be applied at each fixed nonzero coupling. It need not hold uniformly as integrability is approached.
 
 [Hubbard spin transport](https://arxiv.org/abs/2306.11540) and [perturbed chain and ladder results](https://arxiv.org/abs/2501.08866) motivate the problem. [Recursion estimates for diffusion](https://arxiv.org/abs/2312.02656) and [Green-function approximation and product formulas](https://arxiv.org/abs/2505.00089) precede this work. The connection to strings is classical, see [Keich](https://www.cs.cornell.edu/~keich/papers/strings_CPAM.pdf) and [spectral asymptotics of canonical systems](https://arxiv.org/abs/1412.0277). We use that framework to obtain a cumulative commutator condition, an ordinary-time second-moment implication without a monotonicity hypothesis, and the projected finite-wave-number test (5).
+
+### Additional sources for the revision
+
+[Kasahara](https://doi.org/10.4099/math1924.1.67) · [Lunt et al.](https://arxiv.org/pdf/2504.18311v3) · [Linz et al.](https://arxiv.org/pdf/2502.18095v1)

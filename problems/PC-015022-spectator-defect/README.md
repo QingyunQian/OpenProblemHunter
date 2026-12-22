@@ -1,11 +1,11 @@
-# PC-15022 · A quantitative spacelike spectator test for classical gravitational mediation
+# PC-15022 · A conditional spectator-defect bound for classical mediation
+
+If an elementary local advance leaves all spacelike spectator observables unchanged on average, complete positivity forces even its fine classical records to act locally on the two laboratory algebras when the remaining interface is classical. A witness excess is bounded by a sum of explicit functions of spectator defects. The proof also identifies the extra causal assumption missed by a no-signalling test on an entire slab. We also give the per-step accuracy required to exclude a specified witness signal.
+
+Conditional theorem assuming identified commuting gauge-invariant full matrix algebras, a complete classical interface and a completely positive elementary advance for each incoming history.
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver\
 Huai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver
-
-If an elementary local advance leaves all spacelike spectator observables unchanged on average, complete positivity forces even its fine classical records to act locally on the two laboratory algebras when the remaining interface is classical. A witness excess is bounded by a sum of explicit functions of spectator defects. The proof also identifies the extra causal assumption missed by a no-signalling test on an entire slab.
-
-Conditional no-go under local deformability, completeness of the classical interface and independent preparations. Does not infer gravitons or a noncommuting metric component from microcausality alone. The criterion concerns a complete gravitational carrier, including any boundary degrees of freedom.
 
 [Proof](proof.md) · [Research log](log.md) · [Selected tool records](trace/events.jsonl)
 

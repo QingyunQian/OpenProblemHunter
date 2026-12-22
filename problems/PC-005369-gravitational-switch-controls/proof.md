@@ -1,4 +1,14 @@
-# When a distant clock resolves four interventions in a gravitational switch
+# Conditional four-slot control and a refocusing bound for a gravitational switch
+
+Conditional circuit result. Physical refocusing and common delay compensation in two geometries remain assumptions. No general obstruction follows from the distant clock alone.
+
+## Revision and scope
+
+### Admissible operations and an error budget
+
+Fix on each lab a finite classical alphabet of programmed isometries on the occupied target and a common outcome register, with one specified vacuum extension. The four settings may be chosen independently for the fine experiment. The tied experiment uses the same program and the same outcome basis at either date of a lab. The environment can retain the outcome and its correlations with the target. Only additional timing and routing information must be removed. This does not quantify over unknown single-use channels. The interval obstruction below applies to constant symbol commands with worst-case timing uncertainty. The diagonal-setting obstruction uses the sealed interface only.
+
+Let $V_b$ be the ideal branch isometry including both outcome registers. Suppose after a known phase correction each actual routed isometry is within operator norm $e_b$ of $V_b\otimes|E\rangle$, with a single unintended residual ray. For orthogonal branch flags the controlled isometry differs by at most $\max_b e_b$ by Pythagoras, also after tensoring a reference. Expanding the channel difference on the two sides gives diamond distance at most $2\max_b e_b$, capped at two. Isometric component errors add by telescoping. For a product environment depending only on the branch one may choose the first ray as reference and charge $\sqrt{2-2|\langle E_0|E_1\rangle|}$ to the second. A single overlap does not control input-dependent residuals. The echo below assumes a common exterior reversal and the same delays on both passes. We have no implementation proving those conditions or the error budget from metric data alone.
 
 Qingyun Qian and Huai-Ming Yu
 

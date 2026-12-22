@@ -1,4 +1,16 @@
-# A quantitative spacelike spectator test for classical gravitational mediation
+# A conditional spectator-defect bound for classical mediation
+
+Conditional theorem assuming identified commuting gauge-invariant full matrix algebras, a complete classical interface and a completely positive elementary advance for each incoming history.
+
+## Revision and scope
+
+### Accuracy required in a refinement
+
+Let $p$ be the success probability and $s$ the conditional positive witness excess with the unit norm convention below. For $n$ advances, put $D_n=\sum_j\delta_j$ with defects bounded uniformly over incoming histories. Cauchy–Schwarz in the telescoping bound gives
+$$p s\le 2\sqrt{2nD_n}+2D_n.$$
+For a uniform bound $d$ it suffices for exclusion of a measured signal to certify
+$$d<\tfrac12(\sqrt{1+p s/n}-1)^2.$$
+Indeed solve $2x+x^2=p s/n$ for $x=\sqrt{2d}$. A defect of order step size alone need not suffice. At fixed duration the present estimate vanishes for $d=o(n^{-2})$. This is a sufficient accuracy requirement for this estimate, with no claim of necessity for the physical process. Gauge constraints, state-dependent dressings and unobserved quantum memory may invalidate the assumptions before any numerical bound is applied. We have not established such accuracy or exact nondisturbance in a constrained gravity model.
 
 Qingyun Qian and Huai-Ming Yu
 
