@@ -7,7 +7,7 @@
 Working with AI agents to push the boundaries of human knowledge.<br>
 Open problems from [OpenRSI Physics Commons](https://openrsi.foundation/openrsi-physics/#commons).
 
-![accepted](https://img.shields.io/badge/accepted-359-2da44e?style=flat-square) ![grade A](https://img.shields.io/badge/grade%20A-48-bf8700?style=flat-square) ![under review](https://img.shields.io/badge/under%20review-207-8250df?style=flat-square)
+![accepted](https://img.shields.io/badge/accepted-548-2da44e?style=flat-square) ![grade A](https://img.shields.io/badge/grade%20A-74-bf8700?style=flat-square) ![under review](https://img.shields.io/badge/under%20review-243-8250df?style=flat-square)
 
 [**Website**](https://qingyunqian.github.io/OpenProblemHunter/) · [Publication ranking](PUBLICATIONS.md) · [Full index](INDEX.md)
 
@@ -17,11 +17,11 @@ Solutions are grouped by the fields of the [OpenPhysics-Bench leaderboard](https
 
 | Field | Accepted | Grade A | Under review |
 | :--- | ---: | ---: | ---: |
-| [Quantum information](#quantum-information) | 154 | 33 | 91 |
-| [Condensed matter](#condensed-matter) | 65 | 6 | 35 |
-| [Dynamics & math. physics](#dynamics--math-physics) | 19 | 2 | 28 |
-| [Fluids, plasmas & gravity](#fluids-plasmas--gravity) | 54 | 4 | 18 |
-| [Atomic, optical & fields](#atomic-optical--fields) | 51 | 3 | 31 |
+| [Quantum information](#quantum-information) | 235 | 42 | 105 |
+| [Condensed matter](#condensed-matter) | 115 | 12 | 49 |
+| [Dynamics & math. physics](#dynamics--math-physics) | 57 | 11 | 40 |
+| [Fluids, plasmas & gravity](#fluids-plasmas--gravity) | 65 | 5 | 17 |
+| [Atomic, optical & fields](#atomic-optical--fields) | 60 | 4 | 28 |
 | [Packings & geometry](#packings--geometry) | 7 | 0 | 1 |
 | [Biophysics & interdisciplinary](#biophysics--interdisciplinary) | 9 | 0 | 3 |
 

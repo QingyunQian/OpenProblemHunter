@@ -24,7 +24,7 @@ document.getElementById('fields').innerHTML = fields.map(f => `
     <p class="intro">${f.intro}</p>
     <div class="cards">${f.featured.map(card).join('')}</div>
     <details>
-      <summary>All ${f.accepted} results</summary>
+      <summary>All ${f.all.length} results</summary>
       <ul class="list">${f.all.map(row).join('')}</ul>
     </details>
   </section>`).join('');
