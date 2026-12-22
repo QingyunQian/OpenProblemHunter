@@ -1,0 +1,182 @@
+{
+  "format": "Codex desktop activity export, selected public events from one turn",
+  "problem": "PC-15018",
+  "materialCommit": "b2e8c4cd1abe211a8316cd058e716bf790001e11",
+  "commitTime": "2026-12-23T00:18:54+08:00",
+  "order": "Original activity order. Gaps are unrelated or withheld events. completedUTC records completion of the matching public event from the session log, not the start of a command. Search actions without an event timestamp are kept in their original position. Git times are author times prior to any rebase.",
+  "scope": "Relevant task searches, tool requests and available results, draft writes, public progress messages, commit and submission. Personal paths and machine aliases are replaced. Multi-question and source outputs are excerpted. Search actions come without returned web page bodies in this export. Refer to the linked sources in the proof. This is a redacted activity extract.",
+  "events": [
+    {
+      "event": 172,
+      "completedUTC": "2026-12-22T16:12:33.406Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-(015018|003375|016233|001824|001310)\\\".{0,1450}' [DATA]/commons_founding.json|sed -E 's/\"'^.*\"no\":([0-9]+).*\"statement\":\"/'\"\\\\1 /;s/\\\",\\\"field\\\".*\"'$//'\"'\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "15018 Can a calibrated detector measure a signal from passing gravitational radiation that rules out a classical, possibly fluctuating gravitational wave driving that same quantum detector? One candidate is the number of excitations registered i",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 174,
+      "completedUTC": "2026-12-22T16:12:44.359Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-015018\\\".{0,2800}' [DATA]/commons_founding.json | cut -c 905-2750\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "s and the detector’s own discrete energy levels.\",\"field\":\"gravitation\",\"sub\":\"quantum-gravity\",\"also\":[\"quantum_physics\",\"optics_photonics\"],\"tags\":[\"gravitational waves\",\"quantum sensing\",\"graviton counting\",\"nonclassical statistics\"],\"type\":\"",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 178,
+      "completedUTC": "2026-12-22T16:12:46.884Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [DATA]; rg -n '\\\"problem\\\": \\\"PC-0*(15018|3375|2557|7548)\\\"' commons_contributions.json |head -8; rg -i 'PC-0*(15018|3375|2557|7548)\\\\b' titles* archived|head -10;for q in 'PC-15018 PC-015018 PC-3375 PC-003375 PC-2557 PC-002557' 'PC-7548 PC-007548'; do echo \\\"\"'$q\";for retry in 1 2 3 4;do gh api -X GET search/issues -f q=\"repo:OpenRSI-Foundation/physics-commons is:issue '\"\\\\\\\"\"'${q// /'\"\\\\\\\" OR \\\\\\\"}\\\\\\\"\\\" --jq '[.total_count, (.items[]|[.number,.title])]' && break;done;done\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 2893,
+      "output": {
+        "text": "PC-15018 PC-015018 PC-3375 PC-003375 PC-2557 PC-002557\nGet \"https://api.github.com/search/issues?q=repo%3AOpenRSI-Foundation%2Fphysics-commons+is%3Aissue+%22PC-15018%22+OR+%22PC-015018%22+OR+%22PC-3375%22+OR+%22PC-003375%22+OR+%22PC-2557%22+OR+%22PC-002557%22\": EOF\n[0]",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 180,
+      "type": "webSearch",
+      "query": "gravitational wave graviton nonclassicality beam splitter click anti coincidence witness nonclassical gravity detector 2026",
+      "action": {
+        "type": "search",
+        "query": "gravitational wave graviton nonclassicality beam splitter click anti coincidence witness nonclassical gravity detector 2026",
+        "queries": null
+      }
+    },
+    {
+      "event": 181,
+      "completedUTC": "2026-12-22T16:13:10.216Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-015018\\\".{0,3720}' [DATA]/commons_founding.json | cut -c 2720-3670\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "ng a resonant bar and a conventional interferometer to look for departures from a coherent-state signal. Departures from a single coherent state can also arise from classical intensity fluctuations.\",\"url\":\"https://arxiv.org/abs/2505.11407\",\"loc",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 194,
+      "completedUTC": "2026-12-22T16:17:45.217Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"ssh -o ConnectTimeout=12 -o BatchMode=yes [CPU] 'export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1; nice -n 15 python3 -' <<'PY18'\nfrom fractions import Fraction as F\nfrom math import log,ceil\neta = F(1,5)\nd = F(1,100)\nc = 1-d\na = eta/2\nv = [((x-d)/c, (y-d)/c) for x in (0,1) for y in (0,1)]\nscores = [a*(x+y)-x*y-a*a for x,y in v]\nR = max(scores)-min(scores)\neps = F(1,10000)\nG = a*a-2*eps*R\nprint(scores,'range',R,'margin',G)\nassert G>0\nprint('fixed N', ceil(2*float(R/G)**2*log(100)))\nprint('critical threshold',float(eps*R)+float(R)*(log(100)/400000)**0.5)\nprint('lower alt.',float(a*a-eps*R))\nPY18\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 3960,
+      "output": {
+        "text": "[Fraction(-11881, 980100), Fraction(109, 1100), Fraction(109, 1100), Fraction(-81, 100)] range 10/11 margin 27/2750\nfixed N 78964\ncritical threshold 0.0031755183747341413\nlower alt. 0.009909090909090909\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 196,
+      "completedUTC": "2026-12-22T16:18:06.045Z",
+      "type": "agentMessage",
+      "text": "第 14 题的五点散射路径已经写完，并用有非零吸收部分的例子检查了两个端点。第 15 题做的是引力波非经典性检验，远端已算出一组假设参数下所需的试验次数。这项成果会按理论方案提交，实验观测仍待完成。",
+      "phase": "commentary"
+    },
+    {
+      "event": 197,
+      "completedUTC": "2026-12-22T16:18:53.585Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-015018-calibrated-click-witness/trace && cat > problems/PC-015018-calibrated-click-witness/trace/log.md <<'END_PC12'\n# PC-15018 · Research log\n\nSelected public records of tool requests, returned excerpts and proof drafts. UTC on 22 December 2026. The timestamps before the first draft describe approximate windows. Unrelated queries, credentials and machine paths omitted. This file is not a full session export.\n\n## Benchmark\n\nChecked the question, all-state issue search and the detector literature. A single transition is compatible with a classical wave. Used a split detector mode to turn the classical null into a pointwise inequality, then tested its range after dark-click subtraction.\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 198,
+      "completedUTC": "2026-12-22T16:18:53.627Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-015018-calibrated-click-witness/trace && cat > problems/PC-015018-calibrated-click-witness/check.py <<'END_PC12'\nfrom fractions import Fraction as F\nfrom math import log,ceil\neta = F(1,5)\nd = F(1,100)\nc = 1-d\na = eta/2\nv = [((x-d)/c, (y-d)/c) for x in (0,1) for y in (0,1)]\nscores = [a*(x+y)-x*y-a*a for x,y in v]\nR = max(scores)-min(scores)\neps = F(1,10000)\nG = a*a-2*eps*R\nprint(scores,'range',R,'margin',G)\nassert G>0\nprint('fixed N', ceil(2*float(R/G)**2*log(100)))\nprint('critical threshold',float(eps*R)+float(R)*(log(100)/400000)**0.5)\nprint('lower alt.',float(a*a-eps*R))\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 199,
+      "completedUTC": "2026-12-22T16:18:53.662Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-015018-calibrated-click-witness/trace && cat >> problems/PC-015018-calibrated-click-witness/trace/log.md <<'END_PC12'\n\n## 2026-12-22 16:18:53 UTC\n\nRemote Python gave score range 10/11 and gap 27/2750. The equal-error sufficient sample count rounded up to 78964. This is a hypothetical budget. Checked the imbalance term by completing the square and included error in both null and alternative.\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 200,
+      "completedUTC": "2026-12-22T16:18:53.700Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-015018-calibrated-click-witness/trace && cat > problems/PC-015018-calibrated-click-witness/README.md <<'END_PC12'\n# PC-15018 | A bounded witness using only threshold readouts\n\nThis is a conditional detection protocol and sensitivity theorem. All numbers below are design examples. There is no observation of a nonclassical gravitational signal here.\n\n## Same receiver under both hypotheses\n\nUse a cooled harmonic quadrupole mode \"'$b$. Linear tidal coupling in the detector frame is proportional to $R_{0i0j}(t)Q''^{ij}$ with the responsive quadrupole linear in $b+b''^'\"\\\\dagger\"'$. In the resonant passive regime the quantized coupling to a matched wave packet $a$ is a passive two-mode transfer, e.g. $H_I/'\"\\\\hbar=g(t)(a b\"'^'\"\\\\dagger+a\"'^'\"\\\\dagger b)\"'$ in a rotating frame for real $g$. Then $b_{'\"\\\\rm out}=b_{\\\\rm in}\\\\cos\\\\theta-i a_{\\\\rm in}\\\\sin\\\\theta\"'$ with $'\"\\\\theta=\\\\int g\\\\,dt\"'$. An orthogonal vacuum port models further passive loss. With a prescribed classical wave the receiver undergoes a displacement, since the commutator of linear classical drives is a scalar. A ground state becomes coherent, even for a complicated waveform. Thermal background expressible as a random displacement can be absorbed into the classical mixture.\n\nAfter disconnecting the wave, **split the receiver excitation**, not the wave in space, between two modes using a calibrated passive mixer with vacuum ancilla. Read each with a threshold counter. This enforces a common input for both arms. Balance effective efficiencies by attenuating the stronger arm. Include inefficiency before ideal thresholding. At fixed classical displacement the two output states are product coherent states. The no-dark click probability $p=1-'\"\\\\exp(-\\\\lambda)\"'$ is common, with $'\"\\\\lambda\"'$ the mean detected excitation per arm. Arbitrary pulse-to-pulse fluctuations, nonstationary intensity and phase, and classical memory are allowed.\n\nLet $X,Y$ be the raw binary clicks. For independent false-positive probabilities $d_i$ and true-click reporting probabilities $s_i>d_i$, set\n$$\nU=(X-d_1)/(s_1-d_1),'\"\\\\qquad V=(Y-d_2)/(s_2-d_2).\n\"'$$\nThen conditionally $E U=E V=p$ and $E UV=p''^2$. The threshold response already includes saturation at one click. This avoids treating the discrete detector itself as a source of sub-Poisson evidence.\n\n## A test valid without identically distributed pulses\n\nFix $a_0$ in $[0,1]$ before taking the test data, and score **every** window including the double blanks by\n$$\nW=a_0(U+V)-UV-a_0''^2.\n$$\nAt each fixed classical drive the expected score is $-(p-a_0)''^2'\"\\\\le0\"'$. Thus all classical mixtures satisfy the same bound conditional on past records. If ideal arms have $|p_1-p_2|'\"\\\\le b\"'$, the expectation is $-((p_1+p_2)/2-a_0)''^2+(p_1-p_2)''^2/4'\"\\\\le b\"'^2/4$. This gives a direct tolerance for imbalance. A relative mean mismatch $'\"\\\\lambda_2=(1+\\\\delta)\\\\lambda_1\"'$, $|'\"\\\\delta|\\\\le r<1\"'$, for instance gives $b'\"\\\\le r/[e(1-r)]\"'$ by maximizing $'\"\\\\lambda e\"'^{-(1-r)'\"\\\\lambda}\"'$.\n\nLet $R$ be the range of the four possible scores. Allow total variation error at most $'\"\\\\epsilon\"'$ **per conditional joint readout law** from the calibrated model. This includes residual crosstalk, miscalibration and bounded nonlinearity. The score shift is at most $'\"\\\\epsilon R\"'$. For a fixed number $N$ of windows reject when\n$$\n'\"\\\\overline W>b\"'^2/4+'\"\\\\epsilon R+R\\\\sqrt{\\\\log(1/\\\\alpha)/(2N)}.\n\"'$$\nIndeed the centered conditional log moment generating function is at most $t''^2R''^2/8$ by the bounded-variable Hoeffding lemma. Iteration and optimization over $t$ give type-I probability at most $'\"\\\\alpha\"'$. If calibration itself fails with probability $'\"\\\\gamma\"'$, the total guarantee is $'\"\\\\alpha+\\\\gamma\"'$. Optimizing $a_0$ on these same data without a trials penalty would invalidate the test.\n\n## A signal and a quantitative budget\n\nA single incident graviton in the matched mode with vacuum elsewhere produces one recorded excitation before reporting noise with total probability $'\"\\\\eta\"'$, including transfer, mode matching and losses. In a balanced receiver the ideal click probabilities are $'\"\\\\eta/2,\\\\eta/2\"'$ and the joint probability is zero. This follows by applying the passive transformation to one creation operator. Independent reporting errors cancel in the first and mixed moments of $U,V$. Consequently $E W=a_0'\"\\\\eta-a_0\"'^2$ and the choice $a_0='\"\\\\eta/2\"'$ gives $'\"\\\\eta\"'^2/4$. For an imperfect source vacuum admixture can be included in $'\"\\\\eta\"'$. More generally the test needs $a_0(p_1+p_2)-p_{12}-a_0''^2$ to exceed the error floor. Multiparticle contamination enters directly through $p_{12}$.\n\nIf the balanced single-quantum alternative has up to the same TV error, define $G='\"\\\\eta\"'^2/4-b''^2/4-2'\"\\\\epsilon R\"'$. For $G>0$, applying the same tail estimate in the other direction gives miss probability at most $'\"\\\\beta\"'$ whenever\n$$\nN'\"\\\\ \\\\ge\\\\ \\\\frac{R\"'^2}{2G''^2}\n('\"\\\\sqrt{\\\\log(1/\\\\alpha)}+\\\\sqrt{\\\\log(1/\\\\beta)})\"'^2 .\n$$\nFor the illustrative $'\"\\\\eta=1/5\"'$, $s_i=1$, $d_i=1/100$, $'\"\\\\epsilon=10\"'^{-4}$, $b=0$, the range is $10/11$ and $G=27/2750$. For both errors $0.01$, [check.py](check.py) gives 78,964 windows. This chosen transfer efficiency is **not** a sensitivity estimate for a present gravitational antenna. At small $'\"\\\\eta\"'$ even fixed calibration error can make the guarantee vacuous. With negligible slack the conservative budget scales as $'\"\\\\eta\"'^{-4}$ at fixed readout contrast.\n\n## Attribution conditions\n\nPreselect windows from an independent timing channel, reset and verify the two input modes, randomize blind sham and off-resonance controls, inject calibrated classical forces through the same quadrupole response, and bound false coincidences, anticorrelated readout vetoes and leakage from other quantized drives. A calibrated upper bound must cover the full accepted drive range. Out-of-range probability must be charged to the error budget, not discarded based on clicks. A finite collection of calibration pulses alone cannot prove a uniform error bound without a validated response model. For attribution one needs independent exclusion or a quantitative budget for nongravitational nonclassical inputs and detector-generated squeezing or blockade. If these controls fail, a positive score rejects the combined null only. No classical waveform data establish availability of the proposed nonclassical source.\n\nSee [graviton detection](https://arxiv.org/abs/2308.12988), [classical drive caveat](https://arxiv.org/abs/2408.00094) and [number-resolving detector proposals](https://arxiv.org/abs/2611.40959). The addition here is a bounded conditional test with explicit imbalance, reporting, calibration and finite-window allowances.\n\n## Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver<br>\nHuai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver\n\nText licensed under CC BY 4.0. See the [research record](trace/log.md).\nEND_PC12'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 201,
+      "completedUTC": "2026-12-22T16:18:54.109Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && git add -- problems/PC-015018-calibrated-click-witness/README.md problems/PC-015018-calibrated-click-witness/trace/log.md problems/PC-015018-calibrated-click-witness/check.py && git diff --check --cached && git commit -m 'PC-15018: A finite-sample two-click witness against arbitrary classical wave mixtures with calibration slack' -- problems/PC-015018-calibrated-click-witness && git rev-parse HEAD\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 249,
+      "output": {
+        "text": "[detached HEAD b2e8c4c] PC-15018: A finite-sample two-click witness against arbitrary classical wave mixtures with calibration slack\n 3 files changed, 80 insertions(+)\n create mode 100644 problems/PC-015018-calibrated-click-witness/README.md\n create mode 100644 problems/PC-015018-calibrated-click-witness/check.py\n create mode 100644 problems/PC-015018-calibrated-click-witness/trace/log.md\nb2e8c4cd1abe211a8316cd058e716bf790001e11\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 211,
+      "completedUTC": "2026-12-22T16:23:13.279Z",
+      "type": "commandExecution",
+      "command": "echo PC-15018; cd [WORKTREE] && cat >[DATA]/15018.md <<'ENDPC'\n### Problem\n\n[PC-15018 · A finite-sample two-click witness against arbitrary classical wave mixtures with calibration slack](https://openrsi.foundation/openrsi-physics/#commons/p/PC-15018)\n\n### Which open part does this address?\n\nA receiver-level signal that excludes classical random drives, with losses, discrete outcomes, calibration error and finite statistics.\n\n### Earlier submissions this builds on\n\nNone.\n\n### Result\n\nSplitting a single receiver mode gives a bounded two-click score whose conditional classical mean is nonpositive for every waveform. A single matched quantum gives a positive margin after passive loss. Explicit thresholds cover imbalance, readout and calibration uncertainty even with classical memory.\n\n### Claim\n\npartial result\n\n### Checker verdict\n\nno checking program for this problem\n\n### Materials\n\nhttps://github.com/QingyunQian/OpenProblemHunter/tree/b2e8c4cd1abe211a8316cd058e716bf790001e11/problems/PC-015018-calibrated-click-witness\n\n### AI trajectory\n\nhttps://github.com/QingyunQian/OpenProblemHunter/blob/b2e8c4cd1abe211a8316cd058e716bf790001e11/problems/PC-015018-calibrated-click-witness/trace/log.md\n\n### Sources used\n\n[Graviton detection](https://arxiv.org/abs/2308.12988), [classical drive](https://arxiv.org/abs/2408.00094), [number resolution](https://arxiv.org/abs/2611.40959).\n\n### Tools used\n\nAnalytic proof with Codex, web literature search, inspection of sources, Physics Commons data and GitHub issue search. Exact rational detector scores and an illustrative Hoeffding sample budget checked with Python 3 on a remote CPU. Selected redacted work log linked above.\n\n### AI models and settings\n\nGPT-6 family. Codex desktop thread settings show gpt-6.3-astra, max.\n\n### Harness\n\nCodex\n\n### Approximate AI working time\n\nAbout 4 minutes of focused work\n\n### Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | https://github.com/QingyunQian | QingyunQian | solver\nHuai-Ming Yu | Independent researcher | https://github.com/hmyuuu | hmyuuu | solver\n\n### Notes\n\nA protocol and sensitivity guarantee only. No measured data or claim of attainable gravitational efficiency.\n\n### Confirmation\n\n- [x] Every reference is real and was opened by me or my agent. No number, citation or quote is invented.\n- [x] I agree that the text of this issue is published under CC BY 4.0. OpenRSI Foundation may archive and redistribute the linked materials at the pinned version, under their own license if they carry one, otherwise text and data under CC BY 4.0 and code under Apache-2.0.\n\n### Credit consent\n\n- [x] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).\n- [x] The website may show contributors' names and affiliations.\nENDPC\ngh api -X POST repos/OpenRSI-Foundation/physics-commons/issues -f title='[PC-15018] Solution: A finite-sample two-click witness against arbitrary classical wave mixtures with calibration slack' -F body=@[DATA]/15018.md --jq '[.number,.html_url,.title,.user.login]'",
+      "status": "failed",
+      "exitCode": 1,
+      "durationMs": 3264,
+      "output": {
+        "text": "PC-15018\nPost \"https://api.github.com/repos/OpenRSI-Foundation/physics-commons/issues\": EOF",
+        "excerpted": true
+      },
+      "excerpted": true
+    },
+    {
+      "event": 218,
+      "completedUTC": "2026-12-22T16:23:49.427Z",
+      "type": "commandExecution",
+      "command": "echo PC-15018; cd [WORKTREE] && cat >[DATA]/15018.md <<'ENDPC'\n### Problem\n\n[PC-15018 · A finite-sample two-click witness against arbitrary classical wave mixtures with calibration slack](https://openrsi.foundation/openrsi-physics/#commons/p/PC-15018)\n\n### Which open part does this address?\n\nA receiver-level signal that excludes classical random drives, with losses, discrete outcomes, calibration error and finite statistics.\n\n### Earlier submissions this builds on\n\nNone.\n\n### Result\n\nSplitting a single receiver mode gives a bounded two-click score whose conditional classical mean is nonpositive for every waveform. A single matched quantum gives a positive margin after passive loss. Explicit thresholds cover imbalance, readout and calibration uncertainty even with classical memory.\n\n### Claim\n\npartial result\n\n### Checker verdict\n\nno checking program for this problem\n\n### Materials\n\nhttps://github.com/QingyunQian/OpenProblemHunter/tree/b2e8c4cd1abe211a8316cd058e716bf790001e11/problems/PC-015018-calibrated-click-witness\n\n### AI trajectory\n\nhttps://github.com/QingyunQian/OpenProblemHunter/blob/b2e8c4cd1abe211a8316cd058e716bf790001e11/problems/PC-015018-calibrated-click-witness/trace/log.md\n\n### Sources used\n\n[Graviton detection](https://arxiv.org/abs/2308.12988), [classical drive](https://arxiv.org/abs/2408.00094), [number resolution](https://arxiv.org/abs/2611.40959).\n\n### Tools used\n\nAnalytic proof with Codex, web literature search, inspection of sources, Physics Commons data and GitHub issue search. Exact rational detector scores and an illustrative Hoeffding sample budget checked with Python 3 on a remote CPU. Selected redacted work log linked above.\n\n### AI models and settings\n\nGPT-6 family. Codex desktop thread settings show gpt-6.3-astra, max.\n\n### Harness\n\nCodex\n\n### Approximate AI working time\n\nAbout 4 minutes of focused work\n\n### Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | https://github.com/QingyunQian | QingyunQian | solver\nHuai-Ming Yu | Independent researcher | https://github.com/hmyuuu | hmyuuu | solver\n\n### Notes\n\nA protocol and sensitivity guarantee only. No measured data or claim of attainable gravitational efficiency.\n\n### Confirmation\n\n- [x] Every reference is real and was opened by me or my agent. No number, citation or quote is invented.\n- [x] I agree that the text of this issue is published under CC BY 4.0. OpenRSI Foundation may archive and redistribute the linked materials at the pinned version, under their own license if they carry one, otherwise text and data under CC BY 4.0 and code under Apache-2.0.\n\n### Credit consent\n\n- [x] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).\n- [x] The website may show contributors' names and affiliations.\nENDPC\ngh api -X POST repos/OpenRSI-Foundation/physics-commons/issues -f title='[PC-15018] Solution: A finite-sample two-click witness against arbitrary classical wave mixtures with calibration slack' -F body=@[DATA]/15018.md --jq '[.number,.html_url,.title,.user.login]'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 3505,
+      "output": {
+        "text": "PC-15018\n[5172,\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5172\",\"[PC-15018] Solution: A finite-sample two-click witness against arbitrary classical wave mixtures with calibration slack\",\"QingyunQian\"]",
+        "excerpted": true
+      },
+      "excerpted": true
+    },
+    {
+      "event": 256,
+      "completedUTC": "2026-12-22T16:37:43.726Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"set -o pipefail; cd [WORKTREE] && git archive HEAD -- problems/PC-090599-heisenberg-renewal-witness problems/PC-090588-neel-patch-upper problems/PC-012107-circulation-box-power problems/PC-015018-calibrated-click-witness | ssh -o ConnectTimeout=18 [CPU] 'mkdir -p [JOB]/final-run && cd [JOB]/final-run && tar xf - && export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1; echo PC-90599 && nice -n 15 python3 -I problems/PC-090599-heisenberg-renewal-witness/check.py && echo PC-90588 && nice -n 15 [venv]/bin/python3 -I problems/PC-090588-neel-patch-upper/check.py && echo PC-12107 && nice -n 15 python3 -I problems/PC-012107-circulation-box-power/check.py && echo PC-15018 && nice -n 15 python3 -I problems/PC-015018-calibrated-click-witness/check.py'\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 9457,
+      "output": {
+        "text": "PC-90599\ncovered 13973/20000 through 3/2 in 15 intervals\nlargest upper bound, rounded upwards to 1e-9: -7938 / 1000000000\nPC-90588\nverified all 65536 rows, positive diagonal-dominance margin\nh = 115401/250000 c = 1049/2500 B = 167/250 bound c^2/3 = 1100401/18750000\nPC-12107\n52 cycles 15 contractible edges covered by squares\n(4, 0) 5\n(5, 1) 2\n(6, 0) 5\n(7, 1) 20\n(8, 0) 5\n(9, 1) 10\n(10, 0) 5\nPC-15018\n[Fraction(-11881, 980100), Fraction(109, 1100), Fraction(109, 1100), Fraction(-81, 100)] range 10/11 margin 27/2750\nfixed N 78964\ncritical threshold 0.0031755183747341413\nlower alt. 0.009909090909090909\n",
+        "truncated": false
+      }
+    }
+  ]
+}

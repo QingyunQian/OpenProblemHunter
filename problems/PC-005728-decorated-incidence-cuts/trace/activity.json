@@ -1,0 +1,140 @@
+{
+  "format": "Codex desktop activity export, selected public events from one turn",
+  "problem": "PC-5728",
+  "materialCommit": "fd15400880d0778a67cf6cddf96e049b5164bdf5",
+  "commitTime": "2026-12-22T23:46:09+08:00",
+  "order": "Original activity order. Gaps are unrelated or withheld events. completedUTC records completion of the matching public event from the session log, not the start of a command. Search actions without an event timestamp are kept in their original position. Git times are author times prior to any rebase.",
+  "scope": "Relevant task searches, tool requests and available results, draft writes, public progress messages, commit and submission. Personal paths and machine aliases are replaced. Multi-question and source outputs are excerpted. Search actions come without returned web page bodies in this export. Refer to the linked sources in the proof. This is a redacted activity extract.",
+  "events": [
+    {
+      "event": 48,
+      "completedUTC": "2026-12-22T15:32:36.022Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-(005728|007740|007973|007548|015355|009568|008732|016235)\\\".{0,1110}' [DATA]/commons_founding.json|sed -E 's/\"'^.*\"no\":([0-9]+).*\"statement\":\"/'\"\\\\1 /;s/\\\",\\\"field\\\".*\"'$//'\"'\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "5728 Take a perturbative generalized unitarity cut in a four-dimensional theory of massless particles with specified species, helicities and interaction vertices. Its on-shell function is obtained by gluing the tree amplitudes on the cut and sum",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 50,
+      "completedUTC": "2026-12-22T15:32:46.789Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-005728\\\".{0,1780}' [DATA]/commons_founding.json | cut -c 900-1730\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "idues and any remaining cut integration variables. Require agreement with the logarithmic form for planar maximally supersymmetric Yang–Mills theory. Determine what theory-dependent data are required for more general vertices and exchanged state",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 56,
+      "completedUTC": "2026-12-22T15:32:50.819Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [DATA]; rg -n '\\\"problem\\\": \\\"PC-0*(5728|15355|7740|7973|8732|16235|9568|7548)\\\"' commons_contributions.json |head -8; rg -i 'PC-0*(5728|15355|7740|7973|8732|16235|9568|7548)\\\\b' titles* archived|head -10;for q in 'PC-5728 PC-005728 PC-15355 PC-015355 PC-7740 PC-007740' 'PC-7973 PC-007973 PC-8732 PC-008732 PC-16235 PC-016235' 'PC-9568 PC-009568 PC-7548 PC-007548'; do echo \\\"\"'$q\";for retry in 1 2 3 4;do gh api -X GET search/issues -f q=\"repo:OpenRSI-Foundation/physics-commons is:issue '\"\\\\\\\"\"'${q// /'\"\\\\\\\" OR \\\\\\\"}\\\\\\\"\\\" --jq '[.total_count, (.items[]|[.number,.title])]' && break;done;done\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 3617,
+      "output": {
+        "text": "PC-5728 PC-005728 PC-15355 PC-015355 PC-7740 PC-007740\n[0]",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 79,
+      "type": "webSearch",
+      "query": "arXiv Grassmannian on shell functions higher point vertices scalar support beyond N=4 Yang Mills 2026 pushforward form residues ...",
+      "action": {
+        "type": "search",
+        "query": null,
+        "queries": [
+          "arXiv Grassmannian on shell functions higher point vertices scalar support beyond N=4 Yang Mills 2026 pushforward form residues",
+          "hyperelliptic pure kernels twisted cohomology integrals epsilon form genus 2 algebraic differentials 2026"
+        ]
+      }
+    },
+    {
+      "event": 88,
+      "completedUTC": "2026-12-22T15:44:21.389Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-005728\\\".{0,3260}' [DATA]/commons_founding.json | cut -c 1610-3210\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "D\",\"year\":2019,\"url\":\"https://arxiv.org/abs/1812.11185\",\"role\":\"posed\"},{\"venue\":\"arXiv\",\"year\":2026,\"url\":\"https://arxiv.org/abs/2610.10041\",\"role\":\"progress\"},{\"venue\":\"JHEP\",\"year\":2022,\"url\":\"https://arxiv.org/abs/2208.02262\",\"role\":\"restate",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 92,
+      "type": "webSearch",
+      "query": "Grassmannian on shell forms tree MHV bosonic delta identity 1212.5605 loop gluing bipartite weighted ...",
+      "action": {
+        "type": "search",
+        "query": null,
+        "queries": [
+          "Grassmannian on shell forms tree MHV bosonic delta identity 1212.5605 loop gluing bipartite weighted",
+          "plane wave double copy MHV coherent sandwich amplitudes graviton tails self-dual arxiv"
+        ]
+      }
+    },
+    {
+      "event": 93,
+      "completedUTC": "2026-12-22T15:46:09.330Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-005728-decorated-incidence-cuts/trace && cat > problems/PC-005728-decorated-incidence-cuts/trace/log.md <<'END_PC12'\n# PC-5728 · Research log\n\nSelected public records of tool requests, returned excerpts and proof drafts. UTC on 22 December 2026. The timestamps before the first draft describe approximate windows. Unrelated queries, credentials and machine paths omitted. This file is not a full session export.\n\n## Screening and first trial\n\nChecked the official question, prior work on nonplanar and less supersymmetric forms and both GitHub number formats. Tested the bare external-plane map on distinct four-scalar contact interactions. Reinserted vertex frames and checked the three independent determinant factors. Checked black and white trivalent charts and retention of free integration variables.\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 94,
+      "completedUTC": "2026-12-22T15:46:09.366Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-005728-decorated-incidence-cuts/trace && cat > problems/PC-005728-decorated-incidence-cuts/README.md <<'END_PC12'\n# PC-5728 | A relative Grassmannian form for a general cut\n\nThere are two versions of the map. A prescription exists on a graph **incidence** space keeping the internal spinors, with a vertex decoration. There is an obstruction to always descending to a form of the external plane alone with the usual evaluation constraints. It occurs even at a contact vertex.\n\n## A normalized chart identity\n\nWork on the complex cut, with algebraic deltas as residue constraints and a fixed ordering for the residue orientation. Write the two spinor matrices of an \"'$m$-valent vertex as $L,'\"\\\\widetilde L\"'$ of size $2'\"\\\\times m\"'$, all legs outgoing. Suppose $L$ has rank two and choose pivot columns $a,b$. Use a point $C$ of $'\"\\\\operatorname{Gr}(2,m)\"'$ with $C_{ab}=I$ in that chart. Let $R$ be a $2'\"\\\\times2\"'$ frame. For an auxiliary cyclic ordering set\n$$\n '\"\\\\Omega(C)=\\\\frac{\\\\bigwedge_{j\\\\ne a,b} d\"'^2C_j}\n {'\"\\\\prod_{j=1}\"'^m (j'\"\\\\,j+1)_C},\\\\qquad\n P(L)=\\\\prod_{j=1}\"'^m'\"\\\\langle j\\\\,j+1\\\\rangle .\n\"'$$\nThe product $d''^4R'\"\\\\,\\\\Omega(C)\"'$ evaluated with\n$'\"\\\\delta\"'^{2m}(L-RC)'\"\\\\delta\"'^4(C'\"\\\\widetilde L\"'^t)$\ngives exactly\n$$\n '\"\\\\frac{(\\\\det L_{ab})\"'^4}{P(L)}'\"\\\\,\\\\delta\"'^4(L'\"\\\\widetilde L\"'^t).\n$$\nIndeed the pivot fixes $R=L_{ab}$, the other columns give $('\"\\\\det R)\"'^{-(m-2)}$, the two momentum columns give $('\"\\\\det R)\"'^2$, and the cyclic minors give $('\"\\\\det R)\"'^m/P(L)$. This accounts for the frame factor that would otherwise change the little-group weights.\n\nCompute the stripped tree tensor $T_v$ for every assignment of the incident states from the specified vertices, including contact terms, statistics and any color tensors. Multiply the chart kernel by\n$$\n T_v'\"\\\\,P(L)/(\\\\det L_{ab})\"'^4 .\n$$\nOne may first cancel cyclic minors using $L=RC$ on the incidence space; auxiliary cyclic poles are removable. Use the parity-exchanged chart when $'\"\\\\widetilde L\"'$ has rank two instead. In particular these choices resolve the two three-point branches. Generic open charts determine the rational form, with rank-degenerate limits taken as residues or by deformation of the same cut. If an input distribution itself needs a prescription on an excess intersection, supply that prescription as part of the cut. The output does not prescribe a product of ill-defined delta distributions.\n\n## Graph space, state sums and residues\n\nUse the product of the vertex Grassmannians with frames, impose equality of the paired edge spinors with opposite momenta (for example $L'\"'=-L\"'$, $'\"\\\\widetilde L'=\\\\widetilde L\"'$ on that edge), and divide by one internal $'\"\\\\mathbb C\"'^'\"\\\\times\"'$ per edge. Include the induced null-cone measure $d''^2'\"\\\\lambda_e\\\\,d\"'^2'\"\\\\tilde\\\\lambda_e/{\\\\rm vol}\\\\,\\\\mathbb C\"'^'\"\\\\times\"'$ with the same normalization as the cut. Equivalently pivot this scaling by setting one nonzero spinor component to one and include its Faddeev–Popov factor. Impose the linear vertex incidences above. Each equation can be implemented by a Poincaré residue. The support is the union of the resulting components with nonzero state-summed weight. In polynomial elimination saturate the pivot denominators before taking closures and account for cancellations in the sum. Retain the original integration cycle on unlocalized edge variables.\n\nContract the decorations with the physical dual pairings on internal state spaces, including the crossing phases in the chosen spinor convention and the fermionic signs. This makes the product horizontal after the little-group quotient. Eliminating just the auxiliary vertex variables is a triangular residue calculation with the Jacobian already computed. It leaves the original product of trees and conservation distributions on the identical internal measure, **before** integrating any remaining parameter. Redundant overall momentum conservation is stripped just once. Changes of pivot and auxiliary ordering therefore agree after incidence reduction. Any further cut residue agrees as well, including multiplicities when branches coalesce by a regulated limit. One must not trace over an unintegrated positive-dimensional fiber. Finite fibers can be pushed down by summing local inverse Jacobians, with a sheet selector if the contour chooses only one.\n\nFor comparison with planar maximally supersymmetric Yang–Mills, the reference identity at a black trivalent vertex is the component with two negative-helicity pivots. Its stripped tree is $('\"\\\\det L_{ab})\"'^4/P(L)$, so the decoration cancels to one. Restoring the other components is exactly the fermionic delta polynomial in the pivot chart (or its Fourier dual at a white vertex). Berezin sewing implements the state pairing. Hence on trivalent on-shell diagrams this gives the usual glued product of logarithmic forms: in a trivalent pivot chart the two free minors give $du/u'\"\\\\wedge dv/v\"'$ up to orientation. Quotienting the monomial edge rescalings leaves the standard independent logarithmic coordinates. For a higher planar tree one can first use its on-shell recursion and sum those cells; equivalence to the direct decoration follows by the tree identity on each vertex. See [the positive Grassmannian construction](https://arxiv.org/abs/1212.5605).\n\n## Why a scalar external form alone fails\n\nConsider two four-scalar contact theories with ordered stripped vertices $1$ and $s_{12}$, realizable using distinct species and a derivative on fields 1 and 2. For generic momentum-conserving four-point data the ordinary incidence requires the row space of $L$ to lie in the plane and the row space of $'\"\\\\widetilde L\"'$ in its annihilator. Both have dimension two. Thus the plane is forced to be $L$ in $'\"\\\\operatorname{Gr}(2,4)\"'$. Any two scalar forms depending only on this plane with those evaluation constraints have ratio a function of $L$ alone; the common Jacobian cancels. Keeping $L$ fixed and scaling $'\"\\\\widetilde L\"'$ by a common nonzero factor preserves the constraints but multiplies $s_{12}$ by its square. This contradicts that ratio. The example can equally be used as a subamplitude with marked cut legs. Allowing spinor decorations, additional flag data or modified evaluation maps is substantive. Geometry of the external support alone cannot encode general vertices.\n\nRelated work on [poles at infinity](https://arxiv.org/abs/1812.11185), [nonplanar BCFW](https://arxiv.org/abs/2208.02262) and [graph forms](https://arxiv.org/abs/2610.10041) motivates distinguishing the form from its image.\n\n## Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver<br>\nHuai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver\n\nText licensed under CC BY 4.0. See the [research record](trace/log.md).\nEND_PC12'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 95,
+      "completedUTC": "2026-12-22T15:46:09.691Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && git add -- problems/PC-005728-decorated-incidence-cuts/README.md problems/PC-005728-decorated-incidence-cuts/trace/log.md && git diff --check --cached && git commit -m 'PC-5728: A vertex Grassmannian prescription and an obstruction to undecorated external forms' -- problems/PC-005728-decorated-incidence-cuts && git rev-parse HEAD\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 167,
+      "output": {
+        "text": "[detached HEAD fd15400] PC-5728: A vertex Grassmannian prescription and an obstruction to undecorated external forms\n 2 files changed, 53 insertions(+)\n create mode 100644 problems/PC-005728-decorated-incidence-cuts/README.md\n create mode 100644 problems/PC-005728-decorated-incidence-cuts/trace/log.md\nfd15400880d0778a67cf6cddf96e049b5164bdf5\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 103,
+      "completedUTC": "2026-12-22T15:49:08.110Z",
+      "type": "agentMessage",
+      "text": "振幅题 PC-5728 已把顶点信息、内部积分变量和留数都写进构造，还给出了只保留外部几何时会失败的四标量反例。下一题会检验高亏格曲线上的积分核能否保持对数奇性，并明确结果覆盖哪些积分族。",
+      "phase": "commentary"
+    },
+    {
+      "event": 118,
+      "completedUTC": "2026-12-22T15:53:13.210Z",
+      "type": "commandExecution",
+      "command": "echo PC-5728; cd [WORKTREE] && cat >[DATA]/5728.md <<'ENDPC'\n### Problem\n\n[PC-5728 · A vertex Grassmannian prescription and an obstruction to undecorated external forms](https://openrsi.foundation/openrsi-physics/#commons/p/PC-5728)\n\n### Which open part does this address?\n\nA direct graph incidence prescription for general massless cuts, or a precise obstruction to a form on the ordinary external Grassmannian.\n\n### Earlier submissions this builds on\n\nNone.\n\n### Result\n\nVertex Grassmannians with frame factors and state tensors reproduce the cut prior to residual integrations. Trivalent maximally supersymmetric vertices give the logarithmic prescription. A four-scalar ratio test obstructs any universal undecorated form on the external plane alone.\n\n### Claim\n\nfull solution\n\n### Checker verdict\n\nno checking program for this problem\n\n### Materials\n\nhttps://github.com/QingyunQian/OpenProblemHunter/tree/fd15400880d0778a67cf6cddf96e049b5164bdf5/problems/PC-005728-decorated-incidence-cuts\n\n### AI trajectory\n\nhttps://github.com/QingyunQian/OpenProblemHunter/blob/fd15400880d0778a67cf6cddf96e049b5164bdf5/problems/PC-005728-decorated-incidence-cuts/trace/log.md\n\n### Sources used\n\n[Positive Grassmannian](https://arxiv.org/abs/1212.5605), [amplitudes at infinity](https://arxiv.org/abs/1812.11185), [nonplanar BCFW](https://arxiv.org/abs/2208.02262), [graph forms](https://arxiv.org/abs/2610.10041).\n\n### Tools used\n\nAnalytic proof with Codex, web literature search, inspection of sources, Physics Commons data and GitHub issue search. Selected redacted work log linked above.\n\n### AI models and settings\n\nGPT-6 family. Codex desktop thread settings show gpt-6.3-astra, max.\n\n### Harness\n\nCodex\n\n### Approximate AI working time\n\nAbout 5 minutes of focused work\n\n### Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | https://github.com/QingyunQian | QingyunQian | solver\nHuai-Ming Yu | Independent researcher | https://github.com/hmyuuu | hmyuuu | solver\n\n### Notes\n\nThe universal construction is a relative form with spinor incidences and tree-tensor input. The obstruction concerns a scalar external form with the standard evaluation constraints. Singular input cuts require the same regulating prescription as their tree sewing.\n\n### Confirmation\n\n- [x] Every reference is real and was opened by me or my agent. No number, citation or quote is invented.\n- [x] I agree that the text of this issue is published under CC BY 4.0. OpenRSI Foundation may archive and redistribute the linked materials at the pinned version, under their own license if they carry one, otherwise text and data under CC BY 4.0 and code under Apache-2.0.\n\n### Credit consent\n\n- [x] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).\n- [x] The website may show contributors' names and affiliations.\nENDPC\ngh api -X POST repos/OpenRSI-Foundation/physics-commons/issues -f title='[PC-5728] Solution: A vertex Grassmannian prescription and an obstruction to undecorated external forms' -F body=@[DATA]/5728.md --jq '[.number,.html_url,.title,.user.login]'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 4015,
+      "output": {
+        "text": "PC-5728\n[5160,\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5160\",\"[PC-5728] Solution: A vertex Grassmannian prescription and an obstruction to undecorated external forms\",\"QingyunQian\"]",
+        "excerpted": true
+      },
+      "excerpted": true
+    }
+  ]
+}

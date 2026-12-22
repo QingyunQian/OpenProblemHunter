@@ -1,0 +1,191 @@
+{
+  "format": "Codex desktop activity export, selected public events from one turn",
+  "problem": "PC-90599",
+  "materialCommit": "d944feea2b6918c0c53f33fc622a5a08a0b26050",
+  "commitTime": "2026-12-22T23:29:21+08:00",
+  "order": "Original activity order. Gaps are unrelated or withheld events. completedUTC records completion of the matching public event from the session log, not the start of a command. Search actions without an event timestamp are kept in their original position. Git times are author times prior to any rebase.",
+  "scope": "Relevant task searches, tool requests and available results, draft writes, public progress messages, commit and submission. Personal paths and machine aliases are replaced. Multi-question and source outputs are excerpted. Search actions come without returned web page bodies in this export. Refer to the linked sources in the proof. This is a redacted activity extract.",
+  "events": [
+    {
+      "event": 5,
+      "completedUTC": "2026-12-22T15:22:59.087Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-090599\\\".{0,5050}' [DATA]/commons_founding.json | cut -c 1390-5000\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "the open window is 0.25 < β < 0.70.\\n\\n**Milestones.**\\n- Separable side: β₁ ≥ 0.3; ≥ 0.4; ≥ 0.5. (Whether the larger values are true is not known.)\\n- Entangled side, rigorous for all sufficiently large even L and all β ≥ β₂:\\n  - β₂ ≤ 1.26: ac",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 8,
+      "completedUTC": "2026-12-22T15:23:14.253Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-090599\\\".{0,7900}' [DATA]/commons_founding.json | cut -c 4960-7850\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "ses with β, this gives β₂ ≤ 1.26. We have not seen the certificate and could not reproduce a rigorous bound; we have asked for it. Our exact diagonalization agrees with the number: the singlet weight at β = 1.26 is 0.5005657, 0.5003969, 0.500380",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 10,
+      "completedUTC": "2026-12-22T15:23:16.237Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [DATA]; rg -n '\\\"problem\\\": \\\"PC-0*(90599|8211|4708|3307|90598|12107)\\\"' commons_contributions.json |head -8; rg -i 'PC-0*(90599|8211|4708|3307|90598|12107)\\\\b' titles* archived|head -10;for q in 'PC-90599 PC-090599 PC-8211 PC-008211 PC-4708 PC-004708' 'PC-3307 PC-003307 PC-90598 PC-090598 PC-12107 PC-012107'; do echo \\\"\"'$q\";for retry in 1 2 3 4;do gh api -X GET search/issues -f q=\"repo:OpenRSI-Foundation/physics-commons is:issue '\"\\\\\\\"\"'${q// /'\"\\\\\\\" OR \\\\\\\"}\\\\\\\"\\\" --jq '[.total_count, (.items[]|[.number,.title])]' && break;done;done\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 2336,
+      "output": {
+        "text": "PC-90599 PC-090599 PC-8211 PC-008211 PC-4708 PC-004708\n[1,[4198,\"[New problem] At what temperature does the Heisenberg spin chain become unentangled? Close the gap between β = 0.25 and β ≈ 0.70\"]]",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 12,
+      "type": "webSearch",
+      "query": "spin-1/2 Heisenberg thermal full separability threshold 0.6986 rigorous entanglement finite temperature susceptibility chain separable 0.3 2026 ...",
+      "action": {
+        "type": "search",
+        "query": null,
+        "queries": [
+          "spin-1/2 Heisenberg thermal full separability threshold 0.6986 rigorous entanglement finite temperature susceptibility chain separable 0.3 2026",
+          "random loop representation spin-1/2 antiferromagnetic Heisenberg chain projector Toth Ueltschi Aizenman Nachtergaele loops"
+        ]
+      }
+    },
+    {
+      "event": 14,
+      "completedUTC": "2026-12-22T15:23:56.297Z",
+      "type": "agentMessage",
+      "text": "新题 PC-90599 要求把海森堡链的可证纠缠阈值推进到 0.75，进阶目标是 0.70。我找到了一条用正权展开控制无限链尾项的路线，会先在远端做整数和有理数检验，重点检查它能否覆盖整个温度区间。",
+      "phase": "commentary"
+    },
+    {
+      "event": 17,
+      "completedUTC": "2026-12-22T15:25:00.463Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"ssh -o ConnectTimeout=12 -o BatchMode=yes [CPU] 'export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1; nice -n 15 python3 -' <<'PY18'\n# SPDX-License-Identifier: Apache-2.0\n\\\"\\\"\\\"Directed rational bounds for the collective spin test, PC-90599.\nRun with ordinary Python 3. No floating point is used in an assertion.\n\\\"\\\"\\\"\nfrom fractions import Fraction as F\nfrom math import comb, factorial\nfrom functools import lru_cache\nN,K=9,66\ndef open_chain(n):\n    # T=sum 2 P_i after changing the sign of down spins on one sublattice.\n    A=[0]*(K+1)\n    V=[0]*(K+1)\n    for k in range(n+1):\n        basis=[x for x in range(1<<n) if x.bit_count()==k]\n        seq={x:i for i,x in enumerate(basis)}\n        adj=[]\n        for x in basis:\n            adj.append([seq[x\"'^(3<<j)] for j in range(n-1)\n                        if ((x>>j)&3) in (1,2)])\n        d=len(basis)\n        for a in range(d):\n            row=[0]*d\n            row[a]=1\n            for t in range(K+1):\n                A[t]+=row[a]\n                V[t]+=(n-2*k)**2*row[a]\n                if t<K:\n                    row=[len(e)*row[i]+sum(row[j] for j in e)\n                         for i,e in enumerate(adj)]\n    return A,V\n\nP={}; C={}\nfor n in range(1,N+1):\n    A,V=open_chain(n)\n    P[n]=A[:],V[:]\n    for i in range(1,n):\n        a,b=C[i]\n        c,d=P[n-i]\n        for t in range(K+1):\n            for j in range(t+1):\n                u=comb(t,j)\n                A[t]-=u*a[j]*c[t-j]\n                V[t]-=u*(b[j]*c[t-j]+a[j]*d[t-j])\n    assert all(x>=0 and 0<=y<=n*x for x,y in zip(A,V))\n    assert not any(A[:n-1]) and A[n-1]>0\n    C[n]=A,V\n\n# Return rational polynomial enclosures at one argument, with positive\n# and negative contributions to 3V-2nA evaluated separately.\n@lru_cache(None)\ndef endpoint(x):\n    i,j=x.numerator, x.denominator\n    den=factorial(K)*(2*j)**K\n    W=[den]\n    for k in range(1,K+1):\n        W.append(W[-1]*i//(2*j*k))\n        assert W[-1]*factorial(k)*(2*j)**k==den*i**k\n    def tail(y):\n        return y**(K+1)/factorial(K+1)/(1-y/(K+2))\n    t=(F(sum((1<<k)*w for k,w in enumerate(W)),den)+tail(x)-1)/4\n    assert 0<t<1\n    low=[];high=[];pos=[];neg=[]\n    for n,(a,b) in C.items():\n        d=den<<n\n        s=F(sum(u*w for u,w in zip(a,W)),d)\n        r=tail(x*(n-1))\n        h=[(3*v-2*n*u)*w for u,v,w in zip(a,b,W)]\n        low.append(s)\n        high.append(s+r)\n        pos.append(F(sum(max(z,0) for z in h),d)+n*r)\n        neg.append(F(sum(min(z,0) for z in h),d))\n    def bound(z,upper):\n        f=high if upper else low\n        w=sum(c*z**n for n,c in enumerate(f,1))\n        if upper:\n            w+=z*(t*z)**N/(1-t*z)\n        return w\n    def root(upper):\n        l,h=F(0),F(1)\n        for unused in range(23):\n            z=(l+h)/2\n            if bound(z,upper)>1: h=z\n            else:l=z\n        return l if upper else h\n    return t,root(True),root(False),pos,neg\n\ndef check(l,h,depth=0):\n    _,_,hi,_,neg=endpoint(l)\n    t,lo,_,pos,_=endpoint(h)\n    q=t*hi\n    # (D/r) at the true root. Positive parts use upper powers.\n    u=sum(p*hi**j+a*lo**j for j,(p,a) in enumerate(zip(pos,neg)))\n    u+=q**N*((N+1)-N*q)/(1-q)**2\n    if u<0:\n        return 1,u\n    if depth>=19:\n        raise ValueError(float(l),float(h),float(u))\n    m=(l+h)/2\n    a,u=check(l,m,depth+1)\n    b,v=check(m,h,depth+1)\n    return a+b,max(u,v)\n\nleft=F(699,1000)\ncount,worst=check(left,F(3,2))\nprint(\"covered\", left, \"through 3/2 in\", count,\"intervals\")\nprint(\"largest upper bound, rounded upwards to 1e-9:\", -((-worst*10**9)//1),\"/ 1000000000\")\n\nPY18'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 5610,
+      "output": {
+        "text": "covered 699/1000 through 3/2 in 11 intervals\nlargest upper bound, rounded upwards to 1e-9: -343772 / 1000000000\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 20,
+      "completedUTC": "2026-12-22T15:25:20.854Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"ssh -o ConnectTimeout=12 -o BatchMode=yes [CPU] 'export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1; nice -n 15 python3 -' <<'PY18'\n# SPDX-License-Identifier: Apache-2.0\n\\\"\\\"\\\"Directed rational bounds for the collective spin test, PC-90599.\nRun with ordinary Python 3. No floating point is used in an assertion.\n\\\"\\\"\\\"\nfrom fractions import Fraction as F\nfrom math import comb, factorial\nfrom functools import lru_cache\nN,K=9,66\ndef open_chain(n):\n    # T=sum 2 P_i after changing the sign of down spins on one sublattice.\n    A=[0]*(K+1)\n    V=[0]*(K+1)\n    for k in range(n+1):\n        basis=[x for x in range(1<<n) if x.bit_count()==k]\n        seq={x:i for i,x in enumerate(basis)}\n        adj=[]\n        for x in basis:\n            adj.append([seq[x\"'^(3<<j)] for j in range(n-1)\n                        if ((x>>j)&3) in (1,2)])\n        d=len(basis)\n        for a in range(d):\n            row=[0]*d\n            row[a]=1\n            for t in range(K+1):\n                A[t]+=row[a]\n                V[t]+=(n-2*k)**2*row[a]\n                if t<K:\n                    row=[len(e)*row[i]+sum(row[j] for j in e)\n                         for i,e in enumerate(adj)]\n    return A,V\n\nP={}; C={}\nfor n in range(1,N+1):\n    A,V=open_chain(n)\n    P[n]=A[:],V[:]\n    for i in range(1,n):\n        a,b=C[i]\n        c,d=P[n-i]\n        for t in range(K+1):\n            for j in range(t+1):\n                u=comb(t,j)\n                A[t]-=u*a[j]*c[t-j]\n                V[t]-=u*(b[j]*c[t-j]+a[j]*d[t-j])\n    assert all(x>=0 and 0<=y<=n*x for x,y in zip(A,V))\n    assert not any(A[:n-1]) and A[n-1]>0\n    C[n]=A,V\n\n# Return rational polynomial enclosures at one argument, with positive\n# and negative contributions to 3V-2nA evaluated separately.\n@lru_cache(None)\ndef endpoint(x):\n    i,j=x.numerator, x.denominator\n    den=factorial(K)*(2*j)**K\n    W=[den]\n    for k in range(1,K+1):\n        W.append(W[-1]*i//(2*j*k))\n        assert W[-1]*factorial(k)*(2*j)**k==den*i**k\n    def tail(y):\n        return y**(K+1)/factorial(K+1)/(1-y/(K+2))\n    t=(F(sum((1<<k)*w for k,w in enumerate(W)),den)+tail(x)-1)/4\n    assert 0<t<1\n    low=[];high=[];pos=[];neg=[]\n    for n,(a,b) in C.items():\n        d=den<<n\n        s=F(sum(u*w for u,w in zip(a,W)),d)\n        r=tail(x*(n-1))\n        h=[(3*v-2*n*u)*w for u,v,w in zip(a,b,W)]\n        low.append(s)\n        high.append(s+r)\n        pos.append(F(sum(max(z,0) for z in h),d)+n*r)\n        neg.append(F(sum(min(z,0) for z in h),d))\n    def bound(z,upper):\n        f=high if upper else low\n        w=sum(c*z**n for n,c in enumerate(f,1))\n        if upper:\n            w+=z*(t*z)**N/(1-t*z)\n        return w\n    def root(upper):\n        l,h=F(0),F(1)\n        for unused in range(23):\n            z=(l+h)/2\n            if bound(z,upper)>1: h=z\n            else:l=z\n        return l if upper else h\n    return t,root(True),root(False),pos,neg\n\ndef check(l,h,depth=0):\n    _,_,hi,_,neg=endpoint(l)\n    t,lo,_,pos,_=endpoint(h)\n    q=t*hi\n    # (D/r) at the true root. Positive parts use upper powers.\n    u=sum(p*hi**j+a*lo**j for j,(p,a) in enumerate(zip(pos,neg)))\n    u+=q**N*((N+1)-N*q)/(1-q)**2\n    if u<0:\n        return 1,u\n    if depth>=19:\n        raise ValueError(float(l),float(h),float(u))\n    m=(l+h)/2\n    a,u=check(l,m,depth+1)\n    b,v=check(m,h,depth+1)\n    return a+b,max(u,v)\n\nleft=F(69865,100000)\ncount,worst=check(left,F(3,2))\nprint(\"covered\", left, \"through 3/2 in\", count,\"intervals\")\nprint(\"largest upper bound, rounded upwards to 1e-9:\", -((-worst*10**9)//1),\"/ 1000000000\")\n\nPY18'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 6677,
+      "output": {
+        "text": "covered 13973/20000 through 3/2 in 15 intervals\nlargest upper bound, rounded upwards to 1e-9: -7938 / 1000000000\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 24,
+      "completedUTC": "2026-12-22T15:26:04.146Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"ssh -o ConnectTimeout=12 -o BatchMode=yes [CPU] 'export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1; nice -n 15 python3 -' <<'PY18'\n# SPDX-License-Identifier: Apache-2.0\n\\\"\\\"\\\"Directed rational bounds for the collective spin test, PC-90599.\nRun with ordinary Python 3. No floating point is used in an assertion.\n\\\"\\\"\\\"\nfrom fractions import Fraction as F\nfrom math import comb, factorial\nfrom functools import lru_cache\nN,K=10,72\ndef open_chain(n):\n    # T=sum 2 P_i after changing the sign of down spins on one sublattice.\n    A=[0]*(K+1)\n    V=[0]*(K+1)\n    for k in range(n+1):\n        basis=[x for x in range(1<<n) if x.bit_count()==k]\n        seq={x:i for i,x in enumerate(basis)}\n        adj=[]\n        for x in basis:\n            adj.append([seq[x\"'^(3<<j)] for j in range(n-1)\n                        if ((x>>j)&3) in (1,2)])\n        d=len(basis)\n        for a in range(d):\n            row=[0]*d\n            row[a]=1\n            for t in range(K+1):\n                A[t]+=row[a]\n                V[t]+=(n-2*k)**2*row[a]\n                if t<K:\n                    row=[len(e)*row[i]+sum(row[j] for j in e)\n                         for i,e in enumerate(adj)]\n    return A,V\n\nP={}; C={}\nfor n in range(1,N+1):\n    A,V=open_chain(n)\n    P[n]=A[:],V[:]\n    for i in range(1,n):\n        a,b=C[i]\n        c,d=P[n-i]\n        for t in range(K+1):\n            for j in range(t+1):\n                u=comb(t,j)\n                A[t]-=u*a[j]*c[t-j]\n                V[t]-=u*(b[j]*c[t-j]+a[j]*d[t-j])\n    assert all(x>=0 and 0<=y<=n*x for x,y in zip(A,V))\n    assert not any(A[:n-1]) and A[n-1]>0\n    C[n]=A,V\n\n# Return rational polynomial enclosures at one argument, with positive\n# and negative contributions to 3V-2nA evaluated separately.\n@lru_cache(None)\ndef endpoint(x):\n    i,j=x.numerator, x.denominator\n    den=factorial(K)*(2*j)**K\n    W=[den]\n    for k in range(1,K+1):\n        W.append(W[-1]*i//(2*j*k))\n        assert W[-1]*factorial(k)*(2*j)**k==den*i**k\n    def tail(y):\n        return y**(K+1)/factorial(K+1)/(1-y/(K+2))\n    t=(F(sum((1<<k)*w for k,w in enumerate(W)),den)+tail(x)-1)/4\n    assert 0<t<1\n    low=[];high=[];pos=[];neg=[]\n    for n,(a,b) in C.items():\n        d=den<<n\n        s=F(sum(u*w for u,w in zip(a,W)),d)\n        r=tail(x*(n-1))\n        h=[(3*v-2*n*u)*w for u,v,w in zip(a,b,W)]\n        low.append(s)\n        high.append(s+r)\n        pos.append(F(sum(max(z,0) for z in h),d)+n*r)\n        neg.append(F(sum(min(z,0) for z in h),d))\n    def bound(z,upper):\n        f=high if upper else low\n        w=sum(c*z**n for n,c in enumerate(f,1))\n        if upper:\n            w+=z*(t*z)**N/(1-t*z)\n        return w\n    def root(upper):\n        l,h=F(0),F(1)\n        for unused in range(23):\n            z=(l+h)/2\n            if bound(z,upper)>1: h=z\n            else:l=z\n        return l if upper else h\n    return t,root(True),root(False),pos,neg\n\ndef check(l,h,depth=0):\n    _,_,hi,_,neg=endpoint(l)\n    t,lo,_,pos,_=endpoint(h)\n    q=t*hi\n    # (D/r) at the true root. Positive parts use upper powers.\n    u=sum(p*hi**j+a*lo**j for j,(p,a) in enumerate(zip(pos,neg)))\n    u+=q**N*((N+1)-N*q)/(1-q)**2\n    if u<0:\n        return 1,u\n    if depth>=19:\n        raise ValueError(float(l),float(h),float(u))\n    m=(l+h)/2\n    a,u=check(l,m,depth+1)\n    b,v=check(m,h,depth+1)\n    return a+b,max(u,v)\n\nleft=F(69861,100000)\ncount,worst=check(left,F(3,2))\nprint(\"covered\", left, \"through 3/2 in\", count,\"intervals\")\nprint(\"largest upper bound, rounded upwards to 1e-9:\", -((-worst*10**9)//1),\"/ 1000000000\")\n\nPY18'",
+      "status": "failed",
+      "exitCode": 1,
+      "durationMs": 13874,
+      "output": {
+        "text": "Traceback (most recent call last):\n  File \"<stdin>\", line 104, in <module>\n  File \"<stdin>\", line 99, in check\n  File \"<stdin>\", line 99, in check\n  File \"<stdin>\", line 99, in check\n  [Previous line repeated 16 more times]\n  File \"<stdin>\", line 97, in check\nValueError: (0.69861, 0.6986115285301209, 3.516209661575642e-05)\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 26,
+      "completedUTC": "2026-12-22T15:26:24.671Z",
+      "type": "agentMessage",
+      "text": "PC-90599 的有理数检验已覆盖 \\(0.69865\\leq\\beta\\leq1.5\\)，达到 0.70 的进阶目标。更强的 0.69861 没通过误差界，我会保留这次尝试的记录，只申报已通过的数值，并补上从无限链到充分大偶数环的证明。请保留本次会话，便于后续 Grade A 复核。",
+      "phase": "commentary"
+    },
+    {
+      "event": 28,
+      "completedUTC": "2026-12-22T15:28:27.155Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-090599-heisenberg-renewal-witness/trace && cat > problems/PC-090599-heisenberg-renewal-witness/trace/log.md <<'END_PC12'\n# PC-90599 · Research log\n\nSelected public records of tool requests, returned excerpts and proof drafts. UTC on 22 December 2026. The timestamps before the first draft describe approximate windows. Unrelated queries, credentials and machine paths omitted. This file is not a full session export.\n\n## Screening and iterations\n\nRead the new Commons problem, all-state issue search, proposal #4198 and comments. The review mentions an unpublished 0.75 entanglement threshold, so the target was the stricter 0.70. Checked the spin witness, loop representation and infrared bound sources. Used positive singlet-projector words split at unused bonds to avoid extrapolation from ring sizes. Bounded the fully occupied cycle separately. With nine sites and 66 Taylor orders the rational test passed from 0.699 in 11 cells and from 0.69865 in 15. Tried 0.69861 with ten sites and 72 orders, which did not close the interval test. Kept 0.69865.\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 29,
+      "completedUTC": "2026-12-22T15:28:27.191Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-090599-heisenberg-renewal-witness/trace && cat > problems/PC-090599-heisenberg-renewal-witness/check.py <<'END_PC12'\n# SPDX-License-Identifier: Apache-2.0\n\\\"\\\"\\\"Directed rational bounds for the collective spin test, PC-90599.\nRun with ordinary Python 3. No floating point is used in an assertion.\n\\\"\\\"\\\"\nfrom fractions import Fraction as F\nfrom math import comb, factorial\nfrom functools import lru_cache\nN,K=9,66\ndef open_chain(n):\n    # T=sum 2 P_i after changing the sign of down spins on one sublattice.\n    A=[0]*(K+1)\n    V=[0]*(K+1)\n    for k in range(n+1):\n        basis=[x for x in range(1<<n) if x.bit_count()==k]\n        seq={x:i for i,x in enumerate(basis)}\n        adj=[]\n        for x in basis:\n            adj.append([seq[x\"'^(3<<j)] for j in range(n-1)\n                        if ((x>>j)&3) in (1,2)])\n        d=len(basis)\n        for a in range(d):\n            row=[0]*d\n            row[a]=1\n            for t in range(K+1):\n                A[t]+=row[a]\n                V[t]+=(n-2*k)**2*row[a]\n                if t<K:\n                    row=[len(e)*row[i]+sum(row[j] for j in e)\n                         for i,e in enumerate(adj)]\n    return A,V\n\nP={}; C={}\nfor n in range(1,N+1):\n    A,V=open_chain(n)\n    P[n]=A[:],V[:]\n    for i in range(1,n):\n        a,b=C[i]\n        c,d=P[n-i]\n        for t in range(K+1):\n            for j in range(t+1):\n                u=comb(t,j)\n                A[t]-=u*a[j]*c[t-j]\n                V[t]-=u*(b[j]*c[t-j]+a[j]*d[t-j])\n    assert all(x>=0 and 0<=y<=n*x for x,y in zip(A,V))\n    assert not any(A[:n-1]) and A[n-1]>0\n    C[n]=A,V\n\n# Return rational polynomial enclosures at one argument, with positive\n# and negative contributions to 3V-2nA evaluated separately.\n@lru_cache(None)\ndef endpoint(x):\n    i,j=x.numerator, x.denominator\n    den=factorial(K)*(2*j)**K\n    W=[den]\n    for k in range(1,K+1):\n        W.append(W[-1]*i//(2*j*k))\n        assert W[-1]*factorial(k)*(2*j)**k==den*i**k\n    def tail(y):\n        return y**(K+1)/factorial(K+1)/(1-y/(K+2))\n    t=(F(sum((1<<k)*w for k,w in enumerate(W)),den)+tail(x)-1)/4\n    assert 0<t<1\n    low=[];high=[];pos=[];neg=[]\n    for n,(a,b) in C.items():\n        d=den<<n\n        s=F(sum(u*w for u,w in zip(a,W)),d)\n        r=tail(x*(n-1))\n        h=[(3*v-2*n*u)*w for u,v,w in zip(a,b,W)]\n        low.append(s)\n        high.append(s+r)\n        pos.append(F(sum(max(z,0) for z in h),d)+n*r)\n        neg.append(F(sum(min(z,0) for z in h),d))\n    def bound(z,upper):\n        f=high if upper else low\n        w=sum(c*z**n for n,c in enumerate(f,1))\n        if upper:\n            w+=z*(t*z)**N/(1-t*z)\n        return w\n    def root(upper):\n        l,h=F(0),F(1)\n        for unused in range(23):\n            z=(l+h)/2\n            if bound(z,upper)>1: h=z\n            else:l=z\n        return l if upper else h\n    return t,root(True),root(False),pos,neg\n\ndef check(l,h,depth=0):\n    _,_,hi,_,neg=endpoint(l)\n    t,lo,_,pos,_=endpoint(h)\n    q=t*hi\n    # (D/r) at the true root. Positive parts use upper powers.\n    u=sum(p*hi**j+a*lo**j for j,(p,a) in enumerate(zip(pos,neg)))\n    u+=q**N*((N+1)-N*q)/(1-q)**2\n    if u<0:\n        return 1,u\n    if depth>=19:\n        raise ValueError(float(l),float(h),float(u))\n    m=(l+h)/2\n    a,u=check(l,m,depth+1)\n    b,v=check(m,h,depth+1)\n    return a+b,max(u,v)\n\nleft=F(69865,100000)\ncount,worst=check(left,F(3,2))\nprint(\"covered\", left, \"through 3/2 in\", count,\"intervals\")\nprint(\"largest upper bound, rounded upwards to 1e-9:\", -((-worst*10**9)//1),\"/ 1000000000\")\nEND_PC12'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 30,
+      "completedUTC": "2026-12-22T15:29:20.919Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-090599-heisenberg-renewal-witness/trace && cat >> problems/PC-090599-heisenberg-renewal-witness/trace/log.md <<'END_PC12'\n\n## 2026-12-22 15:29:20 UTC\n\nRechecked the normalized spin factor, the last ring edge, and uniformity of the root gap. The nine-site run gave a largest upper enclosure of -7938/1000000000 after rounding upward. The high-beta endpoint uses the infrared lemma in the conventions recorded by the proposers.\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 31,
+      "completedUTC": "2026-12-22T15:29:20.956Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-090599-heisenberg-renewal-witness/trace && cat > problems/PC-090599-heisenberg-renewal-witness/README.md <<'END_PC12'\n# PC-90599 | The 0.70 milestone by a positive renewal calculation\n\nThere exists an even \"'$L_0$ such that for every even $L'\"\\\\ge L_0\"'$ and **every** $'\"\\\\beta\\\\ge13973/20000=0.69865\"'$ the Gibbs state is entangled. This proves the stronger of the two open entangled-side targets. It does not estimate the optimal separable-side endpoint. The [proposal discussion](https://github.com/OpenRSI-Foundation/physics-commons/issues/4198#issuecomment-7948704322) mentioned an unpublished 0.75 check.\n\nLet $M='\"\\\\sum_i\\\\sigma_i\"'^z$. A product state'\"'s sum of three total-spin variances in spin units is at least \"'$L/2$ by the Bloch ball constraint. Concavity of variance extends this to all separable mixtures. Rotation invariance therefore certifies entanglement if $'\"\\\\langle M\"'^2'\"\\\\rangle/L<2/3\"'$, as in [the spin-squeezing criterion](https://arxiv.org/abs/0806.1048). We bound this observable directly, without assuming it monotone in temperature.\n\n## Positive components\n\nDrop the constant $L/4$ from $H_L$, leaving minus the sum of singlet projectors $P_i$. A diagonal sign on every other site changes $P_i$ to the projector on $(|01'\"\\\\rangle+|10\\\\rangle)/\\\\sqrt2\"'$ and leaves $M$ unchanged. Use normalized trace. For an open interval of $n$ sites let $a_n,v_n$ be the weights in the series of $'\"\\\\exp(\\\\beta\\\\sum P_i)\"'$ from words using **every** internal edge, without and with the insertion $M_n''^2$. Include $a_1=v_1=1$. Distinct occupied components factor because shuffles cancel the exponential factorials. Spin reversal kills their linear insertions.\n\nWrite $t=(e''^'\"\\\\beta-1)/4\"'$. Then\n$$\n 0'\"\\\\le a_n\\\\le t\"'^{n-1},'\"\\\\qquad 0\\\\le v_n\\\\le n a_n .\n\"'$$\nHere are details of the loop estimate (background in [Ueltschi](https://arxiv.org/abs/1211.4141)). Trace a length-$k$ word by closing the time direction. At each event pair its two lower strands and its two upper strands horizontally; spins on each such pair are opposite. Each closed loop has two colorings since every horizontal passage changes sublattice. A diagram with $c$ loops weighs $2''^{c-n-k}$. Inserting an event changes the loop count by at most one. The first use of a path edge joins previously disjoint spatial components and decreases it by one. Thus each first use costs $1/4$ and other uses at most one. Summing all positive multiplicities per edge proves the first bound. On a ring using all edges the analogous bound is $4t''^L$, since only $L-1$ joins are forced.\n\nFor the second bound orient each loop arbitrarily. Its spin at the observation cut equals a fair independent loop sign times its direction through that cut, since each horizontal passage reverses both. Its contribution to $M_n$ is thus that sign times its temporal winding. On the **open** interval each loop is a simple closed curve in an annulus and has winding $0$ or $'\"\\\\pm1\"'$ (separate the two arcs at each event slightly). At most $n$ loops intersect the observation cut. Averaging signs proves the bound, coefficient by coefficient. For a fully occupied ring use only $M''^2'\"\\\\le L\"'^2$ on diagonal entries.\n\n## Uniform thermodynamic limit\n\nSet $A(z)='\"\\\\sum a_n z\"'^n$, $V(z)='\"\\\\sum v_n z\"'^n$. On the compact interval $[13973/20000,3/2]$ we have $t<1$. There is a simple positive root $r<1$ of $A(r)=1$, unique on its modulus circle since $a_1,a_2>0$. For words missing at least one edge the partition function and the $M''^2$ numerator on a labeled ring are respectively\n$$\n L[z''^L]'\"\\\\log(1-A)\"'^{-1},'\"\\\\qquad L[z\"'^L]V/(1-A).\n$$\nIndeed an ordered list of $j$ blocks can start at $L$ sites and counts each decomposition $j$ times. Marking one block for the insertion cancels this divisor. This includes a single block with exactly one missing edge.\n\nConsequently $'\"\\\\langle M\"'^2'\"\\\\rangle/L\"'$ converges uniformly to $V(r)/(rA'\"'(r))\"'$. To see uniformity, rescale $z=rw$. The functions are uniformly analytic on a disk larger than the unit disk by the geometric bounds. After dividing $1-A(rw)$ by $1-w$ the quotient has no zero on the closed unit disk. Compactness gives a common larger zero-free disk. Subtract the singular terms $-'\"\\\\log(1-w)\"'$ and $V(r)/(rA'\"'(r)(1-w))\"'$ respectively and use Cauchy'\"'s estimate on a slightly smaller disk. The fully occupied errors are at most \"'$4L''^2t''^L$ before rescaling and vanish uniformly. Thus a strict uniform margin suffices for one common $L_0$.\n\n## Rational certificate\n\n[check.py](check.py) uses Python 3 standard library integers and fractions. Run **python3 -I check.py** with assertions enabled. The quantity bounded above is\n$$\n D='\"\\\\sum_{n\\\\ge1}(3v_n-2n a_n)r\"'^{n-1}.\n$$\nFor $n'\"\\\\le9\"'$ it calculates integer traces of $T_n''^k$, $T_n=2'\"\\\\sum P_i\"'$, through $k=66$, separately by spin count. On each unlike neighboring pair the matrix adds the original and swapped strings. For the connected traces subtract the contribution from a first connected block of size $i<n$ and an arbitrary remaining interval, using $'\"\\\\binom{k}{j}\"'$ shuffles and placing the variance on either part. The physical coefficients divide by $2''^{n+k} k!$. The code checks positivity and the loop bound on these coefficients.\n\nFor the omitted orders the $a_n$ tail is bounded by the exponential tail at $y=(n-1)'\"\\\\beta\"'$ using $'\"\\\\|\\\\sum P_i\\\\|\\\\le n-1\"'$ and positivity of each word'\"'s trace. The first neglected term divided by \"'$1-y/68$ bounds that tail. For $3v_n-2n a_n$ use $n$ times this error as an upper bound. Enclose $r$ by bisection using the truncated $A$ below and adding these errors and $z(tz)''^9/(1-tz)$ above. The root decreases with $'\"\\\\beta\"'$. On each parameter interval evaluate positive and negative polynomial terms separately at the adverse endpoints and use the adverse powers of $r$. For $q=t_{'\"\\\\rm upper}r_{\\\\rm upper}\"'$ the remaining size tail in $D$ is bounded by\n$$\n '\"\\\\sum_{n>9}n q\"'^{n-1}=q''^9(10-9q)/(1-q)''^2 .\n$$\nAll comparisons use rationals, including the exponential upper bounds. The completed run returned\n\n    covered 13973/20000 through 3/2 in 15 intervals\n    largest upper bound, rounded upwards to 1e-9: -7938 / 1000000000\n\nSince $A'\"'(r)\"'$ is uniformly bounded, this gives the required strict margin.\n\nFinally for $'\"\\\\beta>3/2\"'$ use the infrared bound of [Björnberg and Ueltschi, Proposition 2.4 and Lemma 4.1](https://arxiv.org/pdf/2204.12896), as already noted in the proposal. Rotate one sublattice by $'\"\\\\pi\"'$ around the second spin axis. The third-component mode at $'\"\\\\pi\"'$ becomes the conserved uniform component of the original chain. The Duhamel and ordinary moments agree, and with nearest-neighbor coupling $1/2$ in the ordered-pair convention, $'\"\\\\varepsilon(\\\\pi)=2\"'$. This gives $'\"\\\\langle M\"'^2'\"\\\\rangle/L\\\\le 1/\\\\beta<2/3\"'$ for every even ring. Equality at the junction was covered by the certificate.\n\n## Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver<br>\nHuai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver\n\nText licensed under CC BY 4.0. See the [research record](trace/log.md).\nEND_PC12'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 32,
+      "completedUTC": "2026-12-22T15:29:21.312Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && git add -- problems/PC-090599-heisenberg-renewal-witness/README.md problems/PC-090599-heisenberg-renewal-witness/trace/log.md problems/PC-090599-heisenberg-renewal-witness/check.py && git diff --check --cached && git commit -m 'PC-90599: Entanglement for every beta at least 0.69865 on all sufficiently large even rings' -- problems/PC-090599-heisenberg-renewal-witness && git rev-parse HEAD\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 197,
+      "output": {
+        "text": "[detached HEAD d944fee] PC-90599: Entanglement for every beta at least 0.69865 on all sufficiently large even rings\n 3 files changed, 172 insertions(+)\n create mode 100644 problems/PC-090599-heisenberg-renewal-witness/README.md\n create mode 100644 problems/PC-090599-heisenberg-renewal-witness/check.py\n create mode 100644 problems/PC-090599-heisenberg-renewal-witness/trace/log.md\nd944feea2b6918c0c53f33fc622a5a08a0b26050\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 45,
+      "completedUTC": "2026-12-22T15:32:17.951Z",
+      "type": "commandExecution",
+      "command": "echo PC-90599; cd [WORKTREE] && cat >[DATA]/90599.md <<'ENDPC'\n### Problem\n\n[PC-90599 · Entanglement for every beta at least 0.69865 on all sufficiently large even rings](https://openrsi.foundation/openrsi-physics/#commons/p/PC-90599)\n\n### Which open part does this address?\n\nEntangled-side 0.70 milestone, uniformly in inverse temperature and for every sufficiently large even length.\n\n### Earlier submissions this builds on\n\n[Proposal review](https://github.com/OpenRSI-Foundation/physics-commons/issues/4198#issuecomment-7948704322) reports an unpublished 0.75 calculation. This gives a reproducible proof below 0.70. No earlier solution issue found.\n\n### Result\n\nI obtain beta_2 <= 13973/20000 = 0.69865. Positive projector words give a renewal equation and a winding bound on block variances. An exact-rational certificate covers the continuum of beta values through 3/2, followed by the infrared inequality.\n\n### Claim\n\nimprovement of the published record\n\n### Checker verdict\n\nno checking program for this problem\n\n### Materials\n\nhttps://github.com/QingyunQian/OpenProblemHunter/tree/d944feea2b6918c0c53f33fc622a5a08a0b26050/problems/PC-090599-heisenberg-renewal-witness\n\n### AI trajectory\n\nhttps://github.com/QingyunQian/OpenProblemHunter/blob/d944feea2b6918c0c53f33fc622a5a08a0b26050/problems/PC-090599-heisenberg-renewal-witness/trace/log.md\n\n### Sources used\n\n[Spin criterion](https://arxiv.org/abs/0806.1048), [loops](https://arxiv.org/abs/1211.4141), [infrared bound](https://arxiv.org/pdf/2204.12896), [proposal](https://github.com/OpenRSI-Foundation/physics-commons/issues/4198).\n\n### Tools used\n\nAnalytic proof with Codex, web literature search, inspection of sources, Physics Commons data and GitHub issue search. Exact integer traces and directed rational enclosures in Python 3 on a remote CPU. Selected redacted work log linked above.\n\n### AI models and settings\n\nGPT-6 family. Codex desktop thread settings show gpt-6.3-astra, max.\n\n### Harness\n\nCodex\n\n### Approximate AI working time\n\nAbout 7 minutes of focused work\n\n### Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | https://github.com/QingyunQian | QingyunQian | solver\nHuai-Ming Yu | Independent researcher | https://github.com/hmyuuu | hmyuuu | solver\n\n### Notes\n\nThe 0.70 target is met. No claim of optimality, explicit minimal chain length, or improvement of the separable side. Run python3 -I check.py. No external packages.\n\n### Confirmation\n\n- [x] Every reference is real and was opened by me or my agent. No number, citation or quote is invented.\n- [x] I agree that the text of this issue is published under CC BY 4.0. OpenRSI Foundation may archive and redistribute the linked materials at the pinned version, under their own license if they carry one, otherwise text and data under CC BY 4.0 and code under Apache-2.0.\n\n### Credit consent\n\n- [x] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).\n- [x] The website may show contributors' names and affiliations.\nENDPC\ngh api -X POST repos/OpenRSI-Foundation/physics-commons/issues -f title='[PC-90599] Solution: Entanglement for every beta at least 0.69865 on all sufficiently large even rings' -F body=@[DATA]/90599.md --jq '[.number,.html_url,.title,.user.login]'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 4989,
+      "output": {
+        "text": "PC-90599\n[5154,\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5154\",\"[PC-90599] Solution: Entanglement for every beta at least 0.69865 on all sufficiently large even rings\",\"QingyunQian\"]\n",
+        "truncated": false
+      },
+      "excerpted": true
+    },
+    {
+      "event": 256,
+      "completedUTC": "2026-12-22T16:37:43.726Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"set -o pipefail; cd [WORKTREE] && git archive HEAD -- problems/PC-090599-heisenberg-renewal-witness problems/PC-090588-neel-patch-upper problems/PC-012107-circulation-box-power problems/PC-015018-calibrated-click-witness | ssh -o ConnectTimeout=18 [CPU] 'mkdir -p [JOB]/final-run && cd [JOB]/final-run && tar xf - && export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1; echo PC-90599 && nice -n 15 python3 -I problems/PC-090599-heisenberg-renewal-witness/check.py && echo PC-90588 && nice -n 15 [venv]/bin/python3 -I problems/PC-090588-neel-patch-upper/check.py && echo PC-12107 && nice -n 15 python3 -I problems/PC-012107-circulation-box-power/check.py && echo PC-15018 && nice -n 15 python3 -I problems/PC-015018-calibrated-click-witness/check.py'\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 9457,
+      "output": {
+        "text": "PC-90599\ncovered 13973/20000 through 3/2 in 15 intervals\nlargest upper bound, rounded upwards to 1e-9: -7938 / 1000000000\nPC-90588\nverified all 65536 rows, positive diagonal-dominance margin\nh = 115401/250000 c = 1049/2500 B = 167/250 bound c^2/3 = 1100401/18750000\nPC-12107\n52 cycles 15 contractible edges covered by squares\n(4, 0) 5\n(5, 1) 2\n(6, 0) 5\n(7, 1) 20\n(8, 0) 5\n(9, 1) 10\n(10, 0) 5\nPC-15018\n[Fraction(-11881, 980100), Fraction(109, 1100), Fraction(109, 1100), Fraction(-81, 100)] range 10/11 margin 27/2750\nfixed N 78964\ncritical threshold 0.0031755183747341413\nlower alt. 0.009909090909090909\n",
+        "truncated": false
+      }
+    }
+  ]
+}

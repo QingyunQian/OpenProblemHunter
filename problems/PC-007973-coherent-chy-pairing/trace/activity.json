@@ -1,0 +1,186 @@
+{
+  "format": "Codex desktop activity export, selected public events from one turn",
+  "problem": "PC-7973",
+  "materialCommit": "17a2fbba55d760ab2105924a347bcc63d2ee80ab",
+  "commitTime": "2026-12-23T00:11:18+08:00",
+  "order": "Original activity order. Gaps are unrelated or withheld events. completedUTC records completion of the matching public event from the session log, not the start of a command. Search actions without an event timestamp are kept in their original position. Git times are author times prior to any rebase.",
+  "scope": "Relevant task searches, tool requests and available results, draft writes, public progress messages, commit and submission. Personal paths and machine aliases are replaced. Multi-question and source outputs are excerpted. Search actions come without returned web page bodies in this export. Refer to the linked sources in the proof. This is a redacted activity extract.",
+  "events": [
+    {
+      "event": 48,
+      "completedUTC": "2026-12-22T15:32:36.022Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-(005728|007740|007973|007548|015355|009568|008732|016235)\\\".{0,1110}' [DATA]/commons_founding.json|sed -E 's/\"'^.*\"no\":([0-9]+).*\"statement\":\"/'\"\\\\1 /;s/\\\",\\\"field\\\".*\"'$//'\"'\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "7973 Gravitational fluctuations on a curved spacetime can be targeted by two double-copy routes. In the gauge-background route, Yang–Mills fluctuations on flat spacetime around a nonzero background gauge field are double copied while the backgro",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 53,
+      "completedUTC": "2026-12-22T15:32:46.949Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-007973\\\".{0,1780}' [DATA]/commons_founding.json | cut -c 900-1730\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "wich plane waves at three points the comparison is known: squaring the gluon integrand computed on the fixed gravitational wave misses a shear-dependent tail of the graviton integrand, which the gauge-background route reproduces through its memo",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 56,
+      "completedUTC": "2026-12-22T15:32:50.819Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [DATA]; rg -n '\\\"problem\\\": \\\"PC-0*(5728|15355|7740|7973|8732|16235|9568|7548)\\\"' commons_contributions.json |head -8; rg -i 'PC-0*(5728|15355|7740|7973|8732|16235|9568|7548)\\\\b' titles* archived|head -10;for q in 'PC-5728 PC-005728 PC-15355 PC-015355 PC-7740 PC-007740' 'PC-7973 PC-007973 PC-8732 PC-008732 PC-16235 PC-016235' 'PC-9568 PC-009568 PC-7548 PC-007548'; do echo \\\"\"'$q\";for retry in 1 2 3 4;do gh api -X GET search/issues -f q=\"repo:OpenRSI-Foundation/physics-commons is:issue '\"\\\\\\\"\"'${q// /'\"\\\\\\\" OR \\\\\\\"}\\\\\\\"\\\" --jq '[.total_count, (.items[]|[.number,.title])]' && break;done;done\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 3617,
+      "output": {
+        "text": "PC-7973 PC-007973 PC-8732 PC-008732 PC-16235 PC-016235\n[0]",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 90,
+      "completedUTC": "2026-12-22T15:44:21.499Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-007973\\\".{0,2930}' [DATA]/commons_founding.json | cut -c 1600-2880\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": " metric plus a stated set of curvature-dependent corrections) gives the same tree-level graviton amplitudes as the gauge-background route. Otherwise prove that the two routes are inequivalent and identify the background information that the curv",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 133,
+      "completedUTC": "2026-12-22T16:02:23.782Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-(001483|004708|007973|012107|006604|009218|009590|010922|090567|008732|008717|007548|015015|007964)\\\".{0,1900}' [DATA]/commons_founding.json|sed -E 's/\"'^.*\"no\":([0-9]+).*\"statement\":\"/'\"\\\\1 /;s/\\\",\\\"field\\\".*\"'$//'\"'\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "7973 Gravitational fluctuations on a curved spacetime can be targeted by two double-copy routes. In the gauge-background route, Yang–Mills fluctuations on flat spacetime around a nonzero background gauge field are double copied while the backgro",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 138,
+      "completedUTC": "2026-12-22T16:02:40.726Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-007973\\\".{0,3050}' [DATA]/commons_founding.json | cut -c 1590-3000\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": " the fixed metric plus a stated set of curvature-dependent corrections) gives the same tree-level graviton amplitudes as the gauge-background route. Otherwise prove that the two routes are inequivalent and identify the background information tha",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 141,
+      "completedUTC": "2026-12-22T16:02:51.532Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-007973\\\".{0,4580}' [DATA]/commons_founding.json | cut -c 2980-4530\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "Thus the most naive curved-space double copy seems to fail: holding the gravitational background fixed and simply squaring the gluon result misses the shear-dependent contribution.\",\"url\":\"https://arxiv.org/abs/2608.23686\",\"locator\":\"§3.11.1, 'T",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 143,
+      "type": "webSearch",
+      "query": "transmutation EYM Yang Mills tree general polarization Cheung Shen Wen ...",
+      "action": {
+        "type": "search",
+        "query": null,
+        "queries": [
+          "transmutation EYM Yang Mills tree general polarization Cheung Shen Wen",
+          "KLT momentum kernel tree amplitude inverse biadjoint scalar matrix field theory"
+        ]
+      }
+    },
+    {
+      "event": 148,
+      "type": "webSearch",
+      "query": "EYM single trace CHY formula compact scattering equations Yang Mills graviton insertion Pfaffian 1409.8256",
+      "action": {
+        "type": "search",
+        "query": "EYM single trace CHY formula compact scattering equations Yang Mills graviton insertion Pfaffian 1409.8256",
+        "queries": null
+      }
+    },
+    {
+      "event": 155,
+      "type": "webSearch",
+      "query": "Einstein Yang Mills single trace proof all multiplicity CHY formula tree gluons gravitons",
+      "action": {
+        "type": "search",
+        "query": "Einstein Yang Mills single trace proof all multiplicity CHY formula tree gluons gravitons",
+        "queries": null
+      }
+    },
+    {
+      "event": 159,
+      "completedUTC": "2026-12-22T16:11:18.328Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-007973-coherent-chy-pairing/trace && cat > problems/PC-007973-coherent-chy-pairing/trace/log.md <<'END_PC12'\n# PC-7973 · Research log\n\nSelected public records of tool requests, returned excerpts and proof drafts. UTC on 22 December 2026. The timestamps before the first draft describe approximate windows. Unrelated queries, credentials and machine paths omitted. This file is not a full session export.\n\n## Screening and first trial\n\nSearched all issue states and the coherent and curved-background literature. Checked the distinction between a product of already integrated amplitudes and pairing at common punctures. Counted gluon forest components, kept pure metric subtrees, tested the one-mark factor at four hard legs, and required analytic cancellation before restriction to zero Pfaffians.\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 160,
+      "completedUTC": "2026-12-22T16:11:18.368Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-007973-coherent-chy-pairing/trace && cat > problems/PC-007973-coherent-chy-pairing/README.md <<'END_PC12'\n# PC-7973 | A curvature-dependent pairing before the scattering-equation integral\n\nThere is an affirmative comparison for an integrand prescription. The data used here are **marked**, so the statement is stronger in background order but requires more input than the integrated gluon S matrix at a single profile. It applies to the on-shell coherent-state option in the question.\n\n## Set-up and data retained\n\nTake flat asymptotic scattering data, for example a nonzero smooth incoming positive-helicity packet supported away from zero frequency in two small nonparallel angular caps, with outgoing coherent label zero. Use complex in-out classical solutions (positive frequency incoming data and the conjugate negative frequency outgoing data specified), vacuum-normalized connected trees and the same Feynman Green function for the particular solutions in both constructions. This is an asymptotically free radiative background in perturbation theory, not a finite null slab with exact compact support. Work as a formal series in the packet strength. Equivalently first use separately marked on-shell waves and then smear. Use generic momenta, keeping the amplitudes meromorphic until smearing, with the usual common boundary value at poles. No assertion of convergence for large real fields is needed.\n\nOn the gauge side use a colored coherent profile with the given scalar mode coefficients and vector polarizations \"'$e_a$. Keep color labels until doing the color replacement. On the metric side keep the scalar coefficient **once** and use $e_a'\"\\\\otimes e_a\"'$ with $e_a''^2=e_a'\"\\\\cdot k_a=0\"'$. This fixes pure graviton data and the linearized curvature is nonzero for a transverse physical packet. Pair the probe polarizations in the same way to make external gravitons. Take $n'\"\\\\ge4\"'$ hard legs $G$ and $m$ background legs $B$. Strip couplings, momentum delta functions and external packet coefficients before pairing. Restore a single common delta function, a single packet product, $1/m!$ and $('\"\\\\kappa/2)\"'^{n+m-2}$ in the standard stripped gravity convention.\n\nCompute the gluon response on the fixed Einstein background. In a trace ordering $'\"\\\\alpha\"'$ of the $n$ probes, retain its CHY integrand **at each marked order before integration**, in the single-trace representative below. To see why this is a curved gluon calculation, expand the classical vacuum metric with the given free radiation and insert it in the Yang–Mills action. Each insertion attaches a pure gravitational rooted tree, with all attachments at the same YM vertex included by the metric Taylor expansion. Conversely in a connected EYM tree at order $g''^{n-2}'\"\\\\kappa\"'^m$ the gluon lines must form one connected tree. A gluon forest of $c$ components would carry $g''^{n-2c}$ by counting gluon valences. Each remaining graviton branch can meet that tree only once, or it makes a loop. These are precisely the fixed-background diagrams including distortion of the external lines. This excludes backreaction exchanges linking two distinct gluon traces. The factorials agree by partitioning the marked labels among the rooted trees.\n\n## Rule\n\nWith punctures $'\"\\\\sigma_i\"'$, denote the Parke–Taylor cycle by $C_'\"\\\\alpha=\\\\prod_j(\\\\sigma_{\\\\alpha_j}-\\\\sigma_{\\\\alpha_{j+1}})\"'^{-1}$. Define\n$$\nD_B='\"\\\\operatorname{Pf}\\\\begin{pmatrix} A_B&-C_B\"'^T'\"\\\\\\\\ C_B&B_B\\\\end{pmatrix}\n\"'$$\nwhere off-diagonal entries are respectively $k_a'\"\\\\cdot k_b/\\\\sigma_{ab}, e_a\\\\cdot k_b/\\\\sigma_{ab}, e_a\\\\cdot e_b/\\\\sigma_{ab}\"'$ for $a,b'\"\\\\in B\"'$, in the order $A,C,B$. The $A,B$ diagonals vanish and **$C_{aa}=-'\"\\\\sum_{j\\\\in B\\\\cup G,\\\\ j\\\\ne a}e_a\\\\cdot k_j/\\\\sigma_{aj}\"'$**, including probes. Set $D_'\"\\\\varnothing=1\"'$. Choose Pfaffian and overall phases consistently with the stripped CHY single-trace formula. The inputs $I_'\"\\\\alpha,\\\\widetilde I_\\\\beta\"'$ are two such curved gluon integrands on the same marked metric, with independent choices of probe vectors. Use one set of $n+m$ punctures and one scattering-equation measure $d'\"\\\\mu_{n+m}\"'$. Pair by\n$$\n'\"\\\\mathcal P_B=\\\\int d\\\\mu_{n+m}\\\\,\n  \\\\frac{ I_\\\\alpha\\\\,\\\\widetilde I_\\\\beta }\n       {C_\\\\alpha C_\\\\beta D_B\"'^2}.\n$$\nThe curvature correction relative to removing just the two trace cycles is multiplication by $D_B''^{-2}$ **at matched marks**. Do not convolve the orders of the two series. This is a nonlocal momentum-space correction depending on the asymptotic radiative data of the metric. In transverse gauge these data can equally be read from the linearized radiation curvature by division by the nonzero frequency squared. Under a background gauge shift $e_a'\"\\\\mapsto e_a+c k_a\"'$ the relevant Pfaffian row operation holds on the scattering equations. The final pairing is independent of these gauge representatives.\n\nDivision means exact symbolic cancellation in this representative before restricting to helicities or roots. For example, already at one mark, for four probes,\n$$\n'\"\\\\mathcal P_{\\\\{5\\\\}}=\\\\int d\\\\mu_5\\\\,\n\\\\frac{I_{1234}\\\\widetilde I_{1324}}\n{C_{1234}C_{1324}(\\\\sum_{j=1}\"'^4 e_5'\"\\\\cdot k_j/\\\\sigma_{5j})\"'^2}.\n$$\nThe naive product carries two unwanted copies of this puncture-dependent square root factor. At higher orders the background-background contractions in the Pfaffian prevent treating the marks as independent one-leg corrections. The symbolic polynomial $D_B$ is nonzero before specialization (the all-diagonal product contains the monomial choosing probe 1 in every row). At zeros the **quotient after cancellation** defines the rule. Numerically dividing two evaluated zeros would be ill-defined.\n\n## Equality\n\nUse the [single-trace EYM formula](https://arxiv.org/abs/1409.8256) in the convention $I_'\"\\\\alpha=C_\\\\alpha D_B\\\\,\\\\operatorname{Pf}'\\\\Psi_{G\\\\cup B}\"'$, with the remaining polarization slot of each mark in the full matrix. The second input has the same $D_B$. Cancellation leaves exactly the product of the two full reduced Pfaffians. This proves both removability and independence of the chosen cycles. By the [tree scattering equations](https://arxiv.org/abs/1307.2199) this product is also the color-to-kinematics replacement on the all-gluon tree with the $m$ marked gluons. That replacement order by order with unchanged profiles is the perturbative [coherent gauge-background map](https://arxiv.org/abs/2505.16852). Extra dilaton and two-form modes do not change pure external graviton trees in Einstein frame, since every vertex involving these fields has at least two such legs and a finite internal subgraph of minimum degree two would contain a loop. Equality holds before smearing, hence coefficientwise wherever the same packet limit exists.\n\nThis construction uses the known EYM and gravity representations as identities in the proof. Its input does not require gravitational probe amplitudes or their differences from gluon squares. Changing the integrand by a term whose integral vanishes need not preserve this operation. It neither defines a product on integrated numbers nor repairs the local sandwich-wave square of [the plane-wave comparison](https://arxiv.org/abs/1706.08925) by fiat.\n\n## Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver<br>\nHuai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver\n\nText licensed under CC BY 4.0. See the [research record](trace/log.md).\nEND_PC12'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 161,
+      "completedUTC": "2026-12-22T16:11:18.780Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && git add -- problems/PC-007973-coherent-chy-pairing/README.md problems/PC-007973-coherent-chy-pairing/trace/log.md && git diff --check --cached && git commit -m 'PC-7973: A marked scattering-equation pairing on a radiative coherent background' -- problems/PC-007973-coherent-chy-pairing && git rev-parse HEAD\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 255,
+      "output": {
+        "text": "[detached HEAD 17a2fbb] PC-7973: A marked scattering-equation pairing on a radiative coherent background\n 2 files changed, 53 insertions(+)\n create mode 100644 problems/PC-007973-coherent-chy-pairing/README.md\n create mode 100644 problems/PC-007973-coherent-chy-pairing/trace/log.md\n17a2fbba55d760ab2105924a347bcc63d2ee80ab\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 169,
+      "completedUTC": "2026-12-22T16:12:07.145Z",
+      "type": "commandExecution",
+      "command": "echo PC-7973; cd [WORKTREE] && cat >[DATA]/7973.md <<'ENDPC'\n### Problem\n\n[PC-7973 · A marked scattering-equation pairing on a radiative coherent background](https://openrsi.foundation/openrsi-physics/#commons/p/PC-7973)\n\n### Which open part does this address?\n\nAn explicitly specified tree-level curved-background pairing versus the gauge-background map for nontrivial asymptotic coherent radiation.\n\n### Earlier submissions this builds on\n\nNone.\n\n### Result\n\nIn a marked single-trace CHY representation of the fixed-metric gluon response, divide out the two trace cycles and the square of a radiation Pfaffian before integration. A tree decomposition proves that these are the required fixed-metric data. Exact cancellation then gives equality with the coherent gauge double copy at every background order.\n\n### Claim\n\nfull solution\n\n### Checker verdict\n\nno checking program for this problem\n\n### Materials\n\nhttps://github.com/QingyunQian/OpenProblemHunter/tree/17a2fbba55d760ab2105924a347bcc63d2ee80ab/problems/PC-007973-coherent-chy-pairing\n\n### AI trajectory\n\nhttps://github.com/QingyunQian/OpenProblemHunter/blob/17a2fbba55d760ab2105924a347bcc63d2ee80ab/problems/PC-007973-coherent-chy-pairing/trace/log.md\n\n### Sources used\n\n[Coherent backgrounds](https://arxiv.org/abs/2505.16852), [EYM](https://arxiv.org/abs/1409.8256), [CHY](https://arxiv.org/abs/1307.2199), [plane waves](https://arxiv.org/abs/1706.08925).\n\n### Tools used\n\nAnalytic proof with Codex, web literature search, inspection of sources, Physics Commons data and GitHub issue search. Selected redacted work log linked above.\n\n### AI models and settings\n\nGPT-6 family. Codex desktop thread settings show gpt-6.3-astra, max.\n\n### Harness\n\nCodex\n\n### Approximate AI working time\n\nAbout 6 minutes of focused work\n\n### Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | https://github.com/QingyunQian | QingyunQian | solver\nHuai-Ming Yu | Independent researcher | https://github.com/hmyuuu | hmyuuu | solver\n\n### Notes\n\nFormal radiative in-out trees and a prescribed integrand representative with marks. Does not claim a product on integrated data or on arbitrary finite-strength sandwich waves.\n\n### Confirmation\n\n- [x] Every reference is real and was opened by me or my agent. No number, citation or quote is invented.\n- [x] I agree that the text of this issue is published under CC BY 4.0. OpenRSI Foundation may archive and redistribute the linked materials at the pinned version, under their own license if they carry one, otherwise text and data under CC BY 4.0 and code under Apache-2.0.\n\n### Credit consent\n\n- [x] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).\n- [x] The website may show contributors' names and affiliations.\nENDPC\ngh api -X POST repos/OpenRSI-Foundation/physics-commons/issues -f title='[PC-7973] Solution: A marked scattering-equation pairing on a radiative coherent background' -F body=@[DATA]/7973.md --jq '[.number,.html_url,.title,.user.login]'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 2758,
+      "output": {
+        "text": "PC-7973\n[5167,\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5167\",\"[PC-7973] Solution: A marked scattering-equation pairing on a radiative coherent background\",\"QingyunQian\"]\n",
+        "excerpted": true
+      },
+      "excerpted": true
+    },
+    {
+      "event": 170,
+      "completedUTC": "2026-12-22T16:12:09.328Z",
+      "type": "agentMessage",
+      "text": "第 10 至 12 篇的材料已推送。PC-7973 的双拷贝比较在保留背景波标记的树级被积式上逐阶成立。我把需要保留的输入写进了题解，因为只知道积分后的振幅，不能直接做这一步消去。",
+      "phase": "commentary"
+    }
+  ]
+}

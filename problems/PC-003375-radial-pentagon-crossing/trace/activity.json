@@ -1,0 +1,114 @@
+{
+  "format": "Codex desktop activity export, selected public events from one turn",
+  "problem": "PC-3375",
+  "materialCommit": "0b77313af71c2bd62273dbc566611b8fd02c1069",
+  "commitTime": "2026-12-23T00:17:27+08:00",
+  "order": "Original activity order. Gaps are unrelated or withheld events. completedUTC records completion of the matching public event from the session log, not the start of a command. Search actions without an event timestamp are kept in their original position. Git times are author times prior to any rebase.",
+  "scope": "Relevant task searches, tool requests and available results, draft writes, public progress messages, commit and submission. Personal paths and machine aliases are replaced. Multi-question and source outputs are excerpted. Search actions come without returned web page bodies in this export. Refer to the linked sources in the proof. This is a redacted activity extract.",
+  "events": [
+    {
+      "event": 172,
+      "completedUTC": "2026-12-22T16:12:33.406Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-(015018|003375|016233|001824|001310)\\\".{0,1450}' [DATA]/commons_founding.json|sed -E 's/\"'^.*\"no\":([0-9]+).*\"statement\":\"/'\"\\\\1 /;s/\\\",\\\"field\\\".*\"'$//'\"'\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "3375 In a relativistic quantum field theory with asymptotic scattering states, consider connected vacuum matrix elements of strings of incoming and outgoing creation and annihilation operators. Different orderings give scattering amplitudes, the",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 175,
+      "completedUTC": "2026-12-22T16:12:44.415Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-003375\\\".{0,2800}' [DATA]/commons_founding.json | cut -c 905-2750\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "s apart from the exclusive amplitudes. Can deformations of the complex external momenta that preserve each mass shell and total momentum connect such families? Exhibit a systematic path for a benchmark pair and show that the physical boundary va",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 178,
+      "completedUTC": "2026-12-22T16:12:46.884Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [DATA]; rg -n '\\\"problem\\\": \\\"PC-0*(15018|3375|2557|7548)\\\"' commons_contributions.json |head -8; rg -i 'PC-0*(15018|3375|2557|7548)\\\\b' titles* archived|head -10;for q in 'PC-15018 PC-015018 PC-3375 PC-003375 PC-2557 PC-002557' 'PC-7548 PC-007548'; do echo \\\"\"'$q\";for retry in 1 2 3 4;do gh api -X GET search/issues -f q=\"repo:OpenRSI-Foundation/physics-commons is:issue '\"\\\\\\\"\"'${q// /'\"\\\\\\\" OR \\\\\\\"}\\\\\\\"\\\" --jq '[.total_count, (.items[]|[.number,.title])]' && break;done;done\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 2893,
+      "output": {
+        "text": "PC-15018 PC-015018 PC-3375 PC-003375 PC-2557 PC-002557\nGet \"https://api.github.com/search/issues?q=repo%3AOpenRSI-Foundation%2Fphysics-commons+is%3Aissue+%22PC-15018%22+OR+%22PC-015018%22+OR+%22PC-3375%22+OR+%22PC-003375%22+OR+%22PC-2557%22+OR+%22PC-002557%22\": EOF\n[0]",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 179,
+      "type": "webSearch",
+      "query": "crossing beyond scattering amplitudes connect families five point split signature continuation conjugate 2026",
+      "action": {
+        "type": "search",
+        "query": "crossing beyond scattering amplitudes connect families five point split signature continuation conjugate 2026",
+        "queries": null
+      }
+    },
+    {
+      "event": 189,
+      "type": "webSearch",
+      "query": "massive internal crossing analyticity overall scaling Feynman graph kinematic invariants complex radial Mandelstam cuts massless probes conjugate",
+      "action": {
+        "type": "search",
+        "query": "massive internal crossing analyticity overall scaling Feynman graph kinematic invariants complex radial Mandelstam cuts massless probes conjugate",
+        "queries": null
+      }
+    },
+    {
+      "event": 190,
+      "completedUTC": "2026-12-22T16:17:27.051Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-003375-radial-pentagon-crossing/trace && cat > problems/PC-003375-radial-pentagon-crossing/trace/log.md <<'END_PC12'\n# PC-3375 · Research log\n\nSelected public records of tool requests, returned excerpts and proof drafts. UTC on 22 December 2026. The timestamps before the first draft describe approximate windows. Unrelated queries, credentials and machine paths omitted. This file is not a full session export.\n\n## Screening and first trial\n\nChecked all issue states and the crossing paper, including the connected T convention and disjoint five-point families. A tree with no cut would give a vacuous real test. Chose a complete massive-loop coefficient, checked the common parameter bound for every permutation and verified the discontinuity directly from the threshold trees.\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 191,
+      "completedUTC": "2026-12-22T16:17:27.090Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-003375-radial-pentagon-crossing/trace && cat > problems/PC-003375-radial-pentagon-crossing/README.md <<'END_PC12'\n# PC-3375 | A bridge for a five-point pair with an absorptive part\n\nChoose the five-point \"'$2'\"\\\\to3\"'$ amplitude and its Hermitian conjugate. Here is a perturbative benchmark in four spacetime dimensions. All five external particles are massless, all virtual lines in the benchmark are massive. One deformation works simultaneously for every ordering of a massive pentagon. It connects opposite physical boundary values even when there is a genuine two-particle cut. The useful freedom is to change the overall energy, keeping the shape of the event fixed.\n\n## What is continued\n\nUse the convention $S=1+iT$ for connected scattering and strip the common $(2'\"\\\\pi)\"'^4'\"\\\\delta\"'^4('\"\\\\sum p_i)\"'$ as in Eq. (1.6) of [Crossing beyond scattering amplitudes](https://arxiv.org/abs/2310.12199). The two quantities are $'\"\\\\langle345|T|12\\\\rangle\"'$ and $'\"\\\\langle12|T\"'^'\"\\\\dagger|345\\\\rangle\"'$, with that delta removed. For the raw connected strings restore $i$ on the first and $-i$ on the second according to the definition of $T''^'\"\\\\dagger\"'$. A fixed factor of $i$ in an externally chosen normalization is not analytically conjugated by changing momenta.\n\nTake real scalar probes $'\"\\\\phi_i\"'$, $1'\"\\\\le i\\\\le 5\"'$, and a massive real scalar $X$ of mass $M>0$ with vertices $-g_i'\"\\\\phi_i X\"'^2/2$. Work at the coefficient of $g_1'\"\\\\cdots g_5\"'$ in the connected scattering amplitude about the free theory, with tadpole subtraction. This coefficient can also be taken at degree zero in stabilizing quartics. It is a complete, UV and IR finite scattering coefficient. Each probe appears once, and the connected Wick contractions of the ten $X$ endpoints are precisely cycles through all five vertices. There are no missing gluings or external self-energy corrections at this order. All weights are real with the same sign after stripping $i$.\n\n## Common path\n\nTake real, signed all-outgoing null momenta $p_i$, with $'\"\\\\sum p_i=0\"'$ and $p_1,p_2$ past directed. Use mostly-minus signature. In the complex $z$ plane go from $1+i0$ to $r$ in the upper half-plane and back to $1-i0$ in the lower half-plane, for instance along the two halves of the circle of diameter $[r,1]$. Lift by\n$$\np_i(z)='\"\\\\sqrt z\\\\,p_i,\\\\qquad \\\\operatorname{Re}\\\\sqrt z>0.\n\"'$$\nThe momenta never vanish, retain every mass shell and conserve total momentum. All invariant ratios, including any real physical sign pattern at the endpoints, are preserved. The path need not exchange two legs or change energy signs.\n\nFor each ordering let $K_j$ be successive cumulative sums around the cycle. Up to common real normalization its Feynman-parameter integral is\n$$\nF(z)='\"\\\\int_{\\\\alpha_j\\\\ge0}\\\\\"'!'\"\\\\\"'!d''^5'\"\\\\alpha\\\\,\\\\delta(1-\\\\sum\\\\alpha)\n\\\\left[M\"'^2-z B('\"\\\\alpha)\\\\right]\"'^{-3},'\"\\\\qquad\nB=\\\\sum_{i<j}\\\\alpha_i\\\\alpha_j(K_i-K_j)\"'^2 .\n$$\nThis follows by combining the five denominators, completing the square and integrating a four-dimensional loop in the small-momentum domain. Write $L$ for the maximum absolute squared subset momentum over all subsets. Since $'\"\\\\sum_{i<j}\\\\alpha_i\\\\alpha_j\\\\le1/2\"'$, take e.g. $r=M''^2/(2M''^2+L)$. The integration simplex has a uniform gap at $r$ for every permutation. At nonreal $z$ the bracket cannot vanish, since its imaginary part could vanish only if $B=0$, when its real part is $M''^2$. Compactness on closed pieces gives holomorphy under the integral, including a neighborhood of the joining point. This argument controls subfaces as well as the interior.\n\nAt the physical endpoint the only possible zeros have $B=M''^2>0$. Thus the upper approach gives exactly $M''^2-B-i0$, including on every singular face. More explicitly one may factor out $z''^{-3}$ and take the boundary value of $M''^2/z-B$ with uniform negative imaginary part. The lower approach gives $+i0$. Since the weights are real, the first is the time-ordered amplitude and the second its adjoint, with bra and ket exchanged. This verifies the boundary values rather than just the connectivity of complex kinematics. Work away from exact threshold endpoints or take distributional boundary values.\n\n## Nontrivial check and range\n\nChoose center-of-mass squared energy $s$ slightly above $4M''^2$, with three final momenta of equal energies at mutual angles $120''^'\"\\\\circ\"'$, in the plane transverse to the beams. Then each final pair has squared mass $s/3$, and mixed incoming-outgoing pairs are spacelike. The total channel is the only open massive cut. Its two-$X$ cut is nonzero. At threshold $q=(M,'\"\\\\mathbf0)\"'$ on each side of the intermediate pair. On the two-probe side every exchanged denominator is $(q-k_i)''^2-M''^2=-2ME_i$ with $k_i$ the future-directed physical momentum. On the three-probe side the first and last such denominators give a positive product. Every ordering contributes with the same nonzero sign to the product of the two trees. Continuity and positive two-body phase space give a nonzero discontinuity just above threshold. Small generic event deformations preserve it. The path therefore does more than identify two real tree values.\n\nMore generally the same proof applies to any finite set of absolutely convergent massive scalar graphs with massless probes. On the positive parameter interior their second Symanzik polynomial divided by the first is $'\"\\\\sum\\\\alpha_e m_e\"'^2-z B_G$. The two-forest expression makes $B_G$ real and bounded on the normalized simplex. Indeed each two-forest can be extended by one edge to a tree, and its complementary monomial is that tree'\"'s complementary monomial times one \"'$'\"\\\\alpha_e\\\\le1\"'$. A finite graph-dependent multiple of the first polynomial bounds the sum. A positive mass minimum then gives a common small $r$, and absolute Euclidean convergence supplies domination on compact path pieces. This observation explains why the benchmark is insensitive to ordering.\n\nThe construction answers the benchmark alternative. Massless internal thresholds reaching zero can destroy the joining interval. No conclusion about those webs, inclusive cuts at six points, or a nonperturbative continuation of the full theory at finite probe coupling follows. See also [the asymptotic-observables discussion](https://arxiv.org/abs/2502.13021).\n\n## Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver<br>\nHuai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver\n\nText licensed under CC BY 4.0. See the [research record](trace/log.md).\nEND_PC12'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 192,
+      "completedUTC": "2026-12-22T16:17:27.467Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && git add -- problems/PC-003375-radial-pentagon-crossing/README.md problems/PC-003375-radial-pentagon-crossing/trace/log.md && git diff --check --cached && git commit -m 'PC-3375: An on-shell detour connecting a five-point amplitude and its conjugate through a common mass gap' -- problems/PC-003375-radial-pentagon-crossing && git rev-parse HEAD\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 217,
+      "output": {
+        "text": "[detached HEAD 0b77313] PC-3375: An on-shell detour connecting a five-point amplitude and its conjugate through a common mass gap\n 2 files changed, 49 insertions(+)\n create mode 100644 problems/PC-003375-radial-pentagon-crossing/README.md\n create mode 100644 problems/PC-003375-radial-pentagon-crossing/trace/log.md\n0b77313af71c2bd62273dbc566611b8fd02c1069\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 211,
+      "completedUTC": "2026-12-22T16:23:13.279Z",
+      "type": "commandExecution",
+      "command": "echo PC-3375; cd [WORKTREE] && cat >[DATA]/3375.md <<'ENDPC'\n### Problem\n\n[PC-3375 · An on-shell detour connecting a five-point amplitude and its conjugate through a common mass gap](https://openrsi.foundation/openrsi-physics/#commons/p/PC-3375)\n\n### Which open part does this address?\n\nThe requested five-point benchmark connecting the 2-to-3 amplitude and its adjoint.\n\n### Earlier submissions this builds on\n\nNone.\n\n### Result\n\nScaling all null momenta by a common complex square root carries the complete massive-pentagon scattering coefficient between the two physical rims through a subthreshold interval. A uniform Feynman-parameter estimate covers every ordering. A two-body cut checks that the endpoint values are genuinely different.\n\n### Claim\n\nfull solution\n\n### Checker verdict\n\nno checking program for this problem\n\n### Materials\n\nhttps://github.com/QingyunQian/OpenProblemHunter/tree/0b77313af71c2bd62273dbc566611b8fd02c1069/problems/PC-003375-radial-pentagon-crossing\n\n### AI trajectory\n\nhttps://github.com/QingyunQian/OpenProblemHunter/blob/0b77313af71c2bd62273dbc566611b8fd02c1069/problems/PC-003375-radial-pentagon-crossing/trace/log.md\n\n### Sources used\n\n[Crossing beyond scattering amplitudes](https://arxiv.org/abs/2310.12199), [asymptotic observables](https://arxiv.org/abs/2502.13021).\n\n### Tools used\n\nAnalytic proof with Codex, web literature search, inspection of sources, Physics Commons data and GitHub issue search. Selected redacted work log linked above.\n\n### AI models and settings\n\nGPT-6 family. Codex desktop thread settings show gpt-6.3-astra, max.\n\n### Harness\n\nCodex\n\n### Approximate AI working time\n\nAbout 5 minutes of focused work\n\n### Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | https://github.com/QingyunQian | QingyunQian | solver\nHuai-Ming Yu | Independent researcher | https://github.com/hmyuuu | hmyuuu | solver\n\n### Notes\n\nBenchmark as requested, at a specified full perturbative coefficient. Requires an internal gap for this path. Uses T and T-adjoint normalizations.\n\n### Confirmation\n\n- [x] Every reference is real and was opened by me or my agent. No number, citation or quote is invented.\n- [x] I agree that the text of this issue is published under CC BY 4.0. OpenRSI Foundation may archive and redistribute the linked materials at the pinned version, under their own license if they carry one, otherwise text and data under CC BY 4.0 and code under Apache-2.0.\n\n### Credit consent\n\n- [x] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).\n- [x] The website may show contributors' names and affiliations.\nENDPC\ngh api -X POST repos/OpenRSI-Foundation/physics-commons/issues -f title='[PC-3375] Solution: An on-shell detour connecting a five-point amplitude and its conjugate through a common mass gap' -F body=@[DATA]/3375.md --jq '[.number,.html_url,.title,.user.login]'",
+      "status": "failed",
+      "exitCode": 1,
+      "durationMs": 3264,
+      "output": {
+        "text": "PC-3375\n[5170,\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5170\",\"[PC-3375] Solution: An on-shell detour connecting a five-point amplitude and its conjugate through a common mass gap\",\"QingyunQian\"]",
+        "excerpted": true
+      },
+      "excerpted": true
+    }
+  ]
+}

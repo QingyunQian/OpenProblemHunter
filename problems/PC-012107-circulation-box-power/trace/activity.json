@@ -1,0 +1,169 @@
+{
+  "format": "Codex desktop activity export, selected public events from one turn",
+  "problem": "PC-12107",
+  "materialCommit": "a30b9a5675cf1572a8d15ad673e3a08829aa3c6d",
+  "commitTime": "2026-12-23T00:14:38+08:00",
+  "order": "Original activity order. Gaps are unrelated or withheld events. completedUTC records completion of the matching public event from the session log, not the start of a command. Search actions without an event timestamp are kept in their original position. Git times are author times prior to any rebase.",
+  "scope": "Relevant task searches, tool requests and available results, draft writes, public progress messages, commit and submission. Personal paths and machine aliases are replaced. Multi-question and source outputs are excerpted. Search actions come without returned web page bodies in this export. Refer to the linked sources in the proof. This is a redacted activity extract.",
+  "events": [
+    {
+      "event": 10,
+      "completedUTC": "2026-12-22T15:23:16.237Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [DATA]; rg -n '\\\"problem\\\": \\\"PC-0*(90599|8211|4708|3307|90598|12107)\\\"' commons_contributions.json |head -8; rg -i 'PC-0*(90599|8211|4708|3307|90598|12107)\\\\b' titles* archived|head -10;for q in 'PC-90599 PC-090599 PC-8211 PC-008211 PC-4708 PC-004708' 'PC-3307 PC-003307 PC-90598 PC-090598 PC-12107 PC-012107'; do echo \\\"\"'$q\";for retry in 1 2 3 4;do gh api -X GET search/issues -f q=\"repo:OpenRSI-Foundation/physics-commons is:issue '\"\\\\\\\"\"'${q// /'\"\\\\\\\" OR \\\\\\\"}\\\\\\\"\\\" --jq '[.total_count, (.items[]|[.number,.title])]' && break;done;done\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 2336,
+      "output": {
+        "text": "PC-3307 PC-003307 PC-90598 PC-090598 PC-12107 PC-012107\n[3,[5140,\"[PC-90598] Solution: a forbidden primitive Lorenz word of period 29\"],[4192,\"[New problem] The least forbidden period of the classical Lorenz return map: narrow 17 ≤ p* ≤ 39\"],[3312,\"[Solution review] #3307 — PC-90252: exact family confirmed, radius 0.045 and a fourth basis on an arc\"]]\n",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 133,
+      "completedUTC": "2026-12-22T16:02:23.782Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-(001483|004708|007973|012107|006604|009218|009590|010922|090567|008732|008717|007548|015015|007964)\\\".{0,1900}' [DATA]/commons_founding.json|sed -E 's/\"'^.*\"no\":([0-9]+).*\"statement\":\"/'\"\\\\1 /;s/\\\",\\\"field\\\".*\"'$//'\"'\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "12107 Consider perturbative scattering amplitudes in four-dimensional maximally supersymmetric Yang–Mills theory at finite color, with all color structures retained. An integrand is the rational function of the loop momenta before integration. A",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 152,
+      "completedUTC": "2026-12-22T16:09:03.732Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-012107\\\".{0,3050}' [DATA]/commons_founding.json | cut -c 1050-3000\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": " internal cycle has four edges and becomes shorter under any one-edge contraction. The extension has to admit the numerators needed by known higher-loop planar amplitudes as well as their full-color counterparts.\",\"field\":\"high_energy\",\"sub\":\"st",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 155,
+      "type": "webSearch",
+      "query": "Einstein Yang Mills single trace proof all multiplicity CHY formula tree gluons gravitons",
+      "action": {
+        "type": "search",
+        "query": "Einstein Yang Mills single trace proof all multiplicity CHY formula tree gluons gravitons",
+        "queries": null
+      }
+    },
+    {
+      "event": 182,
+      "completedUTC": "2026-12-22T16:13:34.804Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"ssh -o ConnectTimeout=12 -o BatchMode=yes [CPU] 'export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1; nice -n 15 python3 -' <<'PY18'\n\\\"\\\"\\\"Enumerate all undirected simple cycles in a pentagonal prism, one loop per face.\\\"\\\"\\\"\nfrom collections import Counter\nE = set()\ndef edge(i, j):\n    return (min(i,j),max(i,j))\nfor i in range(5):\n    j = (i+1)%5\n    E.update([edge(i,j),edge(5+i,5+j),edge(i,i+5)])\ncycles=set()\ndef extend(path):\n    a,b=path[0],path[-1]\n    for v in range(a,10):\n        if edge(b,v) not in E:\n            continue\n        if v==a and len(path)>=3:\n            cycles.add(frozenset(edge(x,y) for x,y in zip(path,path[1:]+[a])))\n        if v not in path:\n            extend(path+[v])\nfor a in range(10):\n    extend([a])\nsquares=[c for c in cycles if len(c)==4]\nassert min(map(len,cycles))==4\nassert set.union(*(set(c) for c in squares))==E\n# Dual velocities: exterior zero, side i from the outer edge, center\n# from the side plus or minus the flow across their common edge.\n# Mod-two winding detects a nonzero central shift on a simple cycle.\ntested=Counter()\nfor c in cycles:\n    winding=[(int(edge(5+i,5+(i+1)%5) in c)+int(edge(i,(i+1)%5) in c))%2 for i in range(5)]\n    assert len(set(winding))==1\n    assert 2*len(c)-2*winding[0]>=8\n    tested[(len(c),winding[0])]+=1\nprint(len(cycles),'cycles',len(E),'contractible edges covered by squares')\nfor key in sorted(tested):\n    print(key,tested[key])\n\nPY18\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 3468,
+      "output": {
+        "text": "52 cycles 15 contractible edges covered by squares\n(4, 0) 5\n(5, 1) 2\n(6, 0) 5\n(7, 1) 20\n(8, 0) 5\n(9, 1) 10\n(10, 0) 5\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 183,
+      "completedUTC": "2026-12-22T16:13:55.215Z",
+      "type": "agentMessage",
+      "text": "我在远端枚举了 PC-12107 六圈示例的全部 52 个简单回路，逐个检查大动量衰减。这个例子验证了新规则能容纳旧规则排除的一类分子。所有圈数、所有颜色结构的振幅是否都能这样表示，仍需证明。",
+      "phase": "commentary"
+    },
+    {
+      "event": 184,
+      "completedUTC": "2026-12-22T16:14:37.616Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-012107-circulation-box-power/trace && cat > problems/PC-012107-circulation-box-power/trace/log.md <<'END_PC12'\n# PC-12107 · Research log\n\nSelected public records of tool requests, returned excerpts and proof drafts. UTC on 22 December 2026. The timestamps before the first draft describe approximate windows. Unrelated queries, credentials and machine paths omitted. This file is not a full session export.\n\n## Test graph\n\nChecked the entries and all-state searches and compared the scalar-parent failure in section 4 of the basis paper. Chose a pentagonal prism and tested all simple cycles, including those enclosing the center with other faces.\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 185,
+      "completedUTC": "2026-12-22T16:14:37.649Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-012107-circulation-box-power/trace && cat > problems/PC-012107-circulation-box-power/check.py <<'END_PC12'\n\\\"\\\"\\\"Enumerate all undirected simple cycles in a pentagonal prism, one loop per face.\\\"\\\"\\\"\nfrom collections import Counter\nE = set()\ndef edge(i, j):\n    return (min(i,j),max(i,j))\nfor i in range(5):\n    j = (i+1)%5\n    E.update([edge(i,j),edge(5+i,5+j),edge(i,i+5)])\ncycles=set()\ndef extend(path):\n    a,b=path[0],path[-1]\n    for v in range(a,10):\n        if edge(b,v) not in E:\n            continue\n        if v==a and len(path)>=3:\n            cycles.add(frozenset(edge(x,y) for x,y in zip(path,path[1:]+[a])))\n        if v not in path:\n            extend(path+[v])\nfor a in range(10):\n    extend([a])\nsquares=[c for c in cycles if len(c)==4]\nassert min(map(len,cycles))==4\nassert set.union(*(set(c) for c in squares))==E\n# Dual velocities: exterior zero, side i from the outer edge, center\n# from the side plus or minus the flow across their common edge.\n# Mod-two winding detects a nonzero central shift on a simple cycle.\ntested=Counter()\nfor c in cycles:\n    winding=[(int(edge(5+i,5+(i+1)%5) in c)+int(edge(i,(i+1)%5) in c))%2 for i in range(5)]\n    assert len(set(winding))==1\n    assert 2*len(c)-2*winding[0]>=8\n    tested[(len(c),winding[0])]+=1\nprint(len(cycles),'cycles',len(E),'contractible edges covered by squares')\nfor key in sorted(tested):\n    print(key,tested[key])\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 186,
+      "completedUTC": "2026-12-22T16:14:37.687Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-012107-circulation-box-power/trace && cat >> problems/PC-012107-circulation-box-power/trace/log.md <<'END_PC12'\n\n## 2026-12-22 16:14:37 UTC\n\nRemote Python returned 52 cycles and all 15 edges covered by squares. Counts by length from 4 through 10 were 5, 2, 5, 20, 5, 10, 5. The simple-cycle run alone cannot prove a statement about all directions. Derived the separate partition-of-velocities identity and checked contraction by lifting a circulation.\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 187,
+      "completedUTC": "2026-12-22T16:14:37.722Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-012107-circulation-box-power/trace && cat > problems/PC-012107-circulation-box-power/README.md <<'END_PC12'\n# PC-12107 | A routing-independent filtration and a planar inclusion theorem\n\nUse the graph of propagators with arbitrary external attachments. Fix generic external momenta and work over their rational function field subject to the kinematics. Write \"'$k_e$ for a routing satisfying the vertex equations. Ignore edges fixed by external momenta. Orient edges once. Let $Z$ be the scalar circulation space, the kernel of the oriented incidence matrix.\n\n## Numerator rule\n\nFor **each** nonzero $v'\"\\\\in Z\"'$ impose the polynomial identity bound\n$$\n'\"\\\\deg_t N((k_e+t v_e u)_e)\\\\ \\\\le\\\\ 2|\\\\operatorname{supp}v|-8,\n\"'$$\nwhere $u$ is a generic four-vector. A negative bound forces zero. This is exactly generic inverse-eighth falloff under every one-loop variation obtainable by changing the loop basis. Each moving propagator supplies two powers, and the leading term is nonzero for generic $u$. The test includes directions where a subset of propagators stands still. Testing just one routing, or just a generic element of the whole circulation space, misses these strata.\n\nHere is a finite basis algorithm. In any cycle basis $b_j$, bound degree in each four-vector loop variable separately by $2|'\"\\\\operatorname{supp} b_j|-8\"'$ by taking $v=b_j$. Translation in an arbitrary vector detects the highest homogeneous part, proving finiteness. For every nonempty edge subset $T$ solve for $Z_T$ supported inside $T$. Skip it if some edge of $T$ is identically zero there. Substitute a symbolic linear combination of a basis of $Z_T$, and set the coefficients of all powers above $2|T|-8$ to zero as polynomials in its parameters, loop variables and $u$. These linear equations are necessary by Zariski density of exact support and sufficient by exhausting the supports. Four-dimensional dependencies can be imposed at the outset by using components. Intersect with any required covariant tensor space. This construction is independent of affine changes of loop routing.\n\nA non-loop edge contraction identifies circulation spaces by deleting the edge coordinate. The missing flow is uniquely recovered by conservation at one old endpoint. Multiplication of a daughter numerator by the canceled inverse propagator adds exactly two degrees when the missing edge moves and zero otherwise. Thus membership is equivalent on either side of this contact-term identification. A graph with a cycle shorter than four has zero space. One loop with four propagators gives constants.\n\n## Planar theorem\n\nSuppose a plane integrand is a product of signed powers of squared dual distances. Count a denominator with positive weight and a numerator with negative weight, including nonadjacent numerator pairs. Let each internal dual point have net weight four. For every nonempty set $S$ of internal points require\n$$\ne(S)'\"\\\\le 2(|S|-1)\n\"'$$\nfor the net weight of pairs inside it. Then the term passes **all** circulation tests. This includes the usual weight-four terms with at worst logarithmic simultaneous generic internal coincidences away from external points. Indeed scaling relative coordinates of $|S|$ points costs $4(|S|-1)$ dimensions against $2e(S)$ powers. The criterion is stated termwise and does not assume absence of a divergence canceled only after summation.\n\nEvery circulation is a difference of face potentials, zero on the exterior, by planar cycle duality. External dual points have fixed velocity zero. A subset shifted together has crossing net weight\n$$\nb(S)=4|S|-2e(S)'\"\\\\ge4.\n\"'$$\nFor arbitrary distinct nonzero velocities partition the moving set $S$ into $S_1,'\"\\\\ldots,S_r\"'$. Every pair with different velocities contributes weight once to\n$$\n'\"\\\\frac{b(S)+\\\\sum_j b(S_j)}2\\\\ge 2(1+r).\n\"'$$\nThis counts even the negative numerator pairs correctly. For generic $u$ each such pair changes degree by two. This proves the claim, including fine-tuned cancellations of edge velocities. For this weight-four distance class the subset test is also necessary, by translating exactly $S$.\n\n## A strict enlargement\n\nUse two pentagons joined by five spokes and attach one external leg to every outer vertex. The graph has six loops. Every edge is on a square, so contraction produces a triangle. Nevertheless the numerator $(x_{'\"\\\\rm center}-x_{\\\\rm ext})\"'^2$ is allowed. The five side faces have net weight four and the central pentagon now has weight four. For subsets consisting of $k$ sides alone the number of internal edges is at most $k-1$ for a proper nonempty subset of the ring, and five for the whole ring. Including the center adds $k$ edges, hence at most $2k$ in total. The planar theorem applies. The independent [enumeration](check.py) finds 52 simple cycles, five squares, and no cycle enclosing the center shorter than five. The proof above also handles non-simple variations.\n\nThis extends the example underlying Eq. (4.19) of [Building bases of loop integrands](https://arxiv.org/abs/2007.13905) from preferential routings to arbitrary circulation directions. For the distinction between existence of a representation and a power-counting basis see [full-color two-loop MHV integrands](https://arxiv.org/abs/1911.09106). No assertion is made that all nonplanar cuts at arbitrary order admit simultaneous matching inside this space. Proving that spanning assertion, or finding a cut that excludes it, remains necessary.\n\n## Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver<br>\nHuai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver\n\nText licensed under CC BY 4.0. See the [research record](trace/log.md).\nEND_PC12'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 188,
+      "completedUTC": "2026-12-22T16:14:38.131Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && git add -- problems/PC-012107-circulation-box-power/README.md problems/PC-012107-circulation-box-power/trace/log.md problems/PC-012107-circulation-box-power/check.py && git diff --check --cached && git commit -m 'PC-12107: An all-circulation box filtration admitting nonconstant scalar-parent numerators' -- problems/PC-012107-circulation-box-power && git rev-parse HEAD\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 246,
+      "output": {
+        "text": "[detached HEAD a30b9a5] PC-12107: An all-circulation box filtration admitting nonconstant scalar-parent numerators\n 3 files changed, 92 insertions(+)\n create mode 100644 problems/PC-012107-circulation-box-power/README.md\n create mode 100644 problems/PC-012107-circulation-box-power/check.py\n create mode 100644 problems/PC-012107-circulation-box-power/trace/log.md\na30b9a5675cf1572a8d15ad673e3a08829aa3c6d\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 211,
+      "completedUTC": "2026-12-22T16:23:13.279Z",
+      "type": "commandExecution",
+      "command": "echo PC-12107; cd [WORKTREE] && cat >[DATA]/12107.md <<'ENDPC'\n### Problem\n\n[PC-12107 · An all-circulation box filtration admitting nonconstant scalar-parent numerators](https://openrsi.foundation/openrsi-physics/#commons/p/PC-12107)\n\n### Which open part does this address?\n\nA finite routing-independent graph and numerator rule, with a planar inclusion test and explicit resolution of the scalar-parent obstruction.\n\n### Earlier submissions this builds on\n\nNone.\n\n### Result\n\nA finite linear filtration tests all supports of circulations. For planar net-weight-four distance products it reduces exactly to subset inequalities, admitting a loop-dependent numerator on a contraction-minimal six-loop graph. Remote enumeration independently checks every simple cycle.\n\n### Claim\n\npartial result\n\n### Checker verdict\n\nno checking program for this problem\n\n### Materials\n\nhttps://github.com/QingyunQian/OpenProblemHunter/tree/a30b9a5675cf1572a8d15ad673e3a08829aa3c6d/problems/PC-012107-circulation-box-power\n\n### AI trajectory\n\nhttps://github.com/QingyunQian/OpenProblemHunter/blob/a30b9a5675cf1572a8d15ad673e3a08829aa3c6d/problems/PC-012107-circulation-box-power/trace/log.md\n\n### Sources used\n\n[Basis construction](https://arxiv.org/abs/2007.13905), [two-loop color-dressed MHV](https://arxiv.org/abs/1911.09106).\n\n### Tools used\n\nAnalytic proof with Codex, web literature search, inspection of sources, Physics Commons data and GitHub issue search. Python 3 enumeration of all undirected simple cycles of a pentagonal prism on a remote CPU. Selected redacted work log linked above.\n\n### AI models and settings\n\nGPT-6 family. Codex desktop thread settings show gpt-6.3-astra, max.\n\n### Harness\n\nCodex\n\n### Approximate AI working time\n\nAbout 5 minutes of focused work\n\n### Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | https://github.com/QingyunQian | QingyunQian | solver\nHuai-Ming Yu | Independent researcher | https://github.com/hmyuuu | hmyuuu | solver\n\n### Notes\n\nAll-order full-color cut matching remains open.\n\n### Confirmation\n\n- [x] Every reference is real and was opened by me or my agent. No number, citation or quote is invented.\n- [x] I agree that the text of this issue is published under CC BY 4.0. OpenRSI Foundation may archive and redistribute the linked materials at the pinned version, under their own license if they carry one, otherwise text and data under CC BY 4.0 and code under Apache-2.0.\n\n### Credit consent\n\n- [x] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).\n- [x] The website may show contributors' names and affiliations.\nENDPC\ngh api -X POST repos/OpenRSI-Foundation/physics-commons/issues -f title='[PC-12107] Solution: An all-circulation box filtration admitting nonconstant scalar-parent numerators' -F body=@[DATA]/12107.md --jq '[.number,.html_url,.title,.user.login]'",
+      "status": "failed",
+      "exitCode": 1,
+      "durationMs": 3264,
+      "output": {
+        "text": "PC-12107\nPost \"https://api.github.com/repos/OpenRSI-Foundation/physics-commons/issues\": EOF",
+        "excerpted": true
+      },
+      "excerpted": true
+    },
+    {
+      "event": 218,
+      "completedUTC": "2026-12-22T16:23:49.427Z",
+      "type": "commandExecution",
+      "command": "echo PC-12107; cd [WORKTREE] && cat >[DATA]/12107.md <<'ENDPC'\n### Problem\n\n[PC-12107 · An all-circulation box filtration admitting nonconstant scalar-parent numerators](https://openrsi.foundation/openrsi-physics/#commons/p/PC-12107)\n\n### Which open part does this address?\n\nA finite routing-independent graph and numerator rule, with a planar inclusion test and explicit resolution of the scalar-parent obstruction.\n\n### Earlier submissions this builds on\n\nNone.\n\n### Result\n\nA finite linear filtration tests all supports of circulations. For planar net-weight-four distance products it reduces exactly to subset inequalities, admitting a loop-dependent numerator on a contraction-minimal six-loop graph. Remote enumeration independently checks every simple cycle.\n\n### Claim\n\npartial result\n\n### Checker verdict\n\nno checking program for this problem\n\n### Materials\n\nhttps://github.com/QingyunQian/OpenProblemHunter/tree/a30b9a5675cf1572a8d15ad673e3a08829aa3c6d/problems/PC-012107-circulation-box-power\n\n### AI trajectory\n\nhttps://github.com/QingyunQian/OpenProblemHunter/blob/a30b9a5675cf1572a8d15ad673e3a08829aa3c6d/problems/PC-012107-circulation-box-power/trace/log.md\n\n### Sources used\n\n[Basis construction](https://arxiv.org/abs/2007.13905), [two-loop color-dressed MHV](https://arxiv.org/abs/1911.09106).\n\n### Tools used\n\nAnalytic proof with Codex, web literature search, inspection of sources, Physics Commons data and GitHub issue search. Python 3 enumeration of all undirected simple cycles of a pentagonal prism on a remote CPU. Selected redacted work log linked above.\n\n### AI models and settings\n\nGPT-6 family. Codex desktop thread settings show gpt-6.3-astra, max.\n\n### Harness\n\nCodex\n\n### Approximate AI working time\n\nAbout 5 minutes of focused work\n\n### Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | https://github.com/QingyunQian | QingyunQian | solver\nHuai-Ming Yu | Independent researcher | https://github.com/hmyuuu | hmyuuu | solver\n\n### Notes\n\nAll-order full-color cut matching remains open.\n\n### Confirmation\n\n- [x] Every reference is real and was opened by me or my agent. No number, citation or quote is invented.\n- [x] I agree that the text of this issue is published under CC BY 4.0. OpenRSI Foundation may archive and redistribute the linked materials at the pinned version, under their own license if they carry one, otherwise text and data under CC BY 4.0 and code under Apache-2.0.\n\n### Credit consent\n\n- [x] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).\n- [x] The website may show contributors' names and affiliations.\nENDPC\ngh api -X POST repos/OpenRSI-Foundation/physics-commons/issues -f title='[PC-12107] Solution: An all-circulation box filtration admitting nonconstant scalar-parent numerators' -F body=@[DATA]/12107.md --jq '[.number,.html_url,.title,.user.login]'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 3505,
+      "output": {
+        "text": "PC-12107\n[5171,\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5171\",\"[PC-12107] Solution: An all-circulation box filtration admitting nonconstant scalar-parent numerators\",\"QingyunQian\"]",
+        "excerpted": true
+      },
+      "excerpted": true
+    },
+    {
+      "event": 256,
+      "completedUTC": "2026-12-22T16:37:43.726Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"set -o pipefail; cd [WORKTREE] && git archive HEAD -- problems/PC-090599-heisenberg-renewal-witness problems/PC-090588-neel-patch-upper problems/PC-012107-circulation-box-power problems/PC-015018-calibrated-click-witness | ssh -o ConnectTimeout=18 [CPU] 'mkdir -p [JOB]/final-run && cd [JOB]/final-run && tar xf - && export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1; echo PC-90599 && nice -n 15 python3 -I problems/PC-090599-heisenberg-renewal-witness/check.py && echo PC-90588 && nice -n 15 [venv]/bin/python3 -I problems/PC-090588-neel-patch-upper/check.py && echo PC-12107 && nice -n 15 python3 -I problems/PC-012107-circulation-box-power/check.py && echo PC-15018 && nice -n 15 python3 -I problems/PC-015018-calibrated-click-witness/check.py'\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 9457,
+      "output": {
+        "text": "PC-90599\ncovered 13973/20000 through 3/2 in 15 intervals\nlargest upper bound, rounded upwards to 1e-9: -7938 / 1000000000\nPC-90588\nverified all 65536 rows, positive diagonal-dominance margin\nh = 115401/250000 c = 1049/2500 B = 167/250 bound c^2/3 = 1100401/18750000\nPC-12107\n52 cycles 15 contractible edges covered by squares\n(4, 0) 5\n(5, 1) 2\n(6, 0) 5\n(7, 1) 20\n(8, 0) 5\n(9, 1) 10\n(10, 0) 5\nPC-15018\n[Fraction(-11881, 980100), Fraction(109, 1100), Fraction(109, 1100), Fraction(-81, 100)] range 10/11 margin 27/2750\nfixed N 78964\ncritical threshold 0.0031755183747341413\nlower alt. 0.009909090909090909\n",
+        "truncated": false
+      }
+    }
+  ]
+}

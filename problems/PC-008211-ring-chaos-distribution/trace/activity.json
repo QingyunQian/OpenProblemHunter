@@ -1,0 +1,101 @@
+{
+  "format": "Codex desktop activity export, selected public events from one turn",
+  "problem": "PC-8211",
+  "materialCommit": "2bcace82f39309d9a998b2cd26ad4095951dd21c",
+  "commitTime": "2026-12-22T23:37:12+08:00",
+  "order": "Original activity order. Gaps are unrelated or withheld events. completedUTC records completion of the matching public event from the session log, not the start of a command. Search actions without an event timestamp are kept in their original position. Git times are author times prior to any rebase.",
+  "scope": "Relevant task searches, tool requests and available results, draft writes, public progress messages, commit and submission. Personal paths and machine aliases are replaced. Multi-question and source outputs are excerpted. Search actions come without returned web page bodies in this export. Refer to the linked sources in the proof. This is a redacted activity extract.",
+  "events": [
+    {
+      "event": 6,
+      "completedUTC": "2026-12-22T15:22:59.139Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-008211\\\".{0,3600}' [DATA]/commons_founding.json | cut -c 1390-3550\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "xed point (lambda -> 0) and the strong-coupling periodic KPZ fixed point (lambda -> infinity).\",\"field\":\"statistical\",\"sub\":\"disordered-systems-and-spin-glasses\",\"also\":[\"mathematical_physics\",\"nonlinear_dynamics\"],\"tags\":[\"KPZ equation\",\"Edward",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 10,
+      "completedUTC": "2026-12-22T15:23:16.237Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [DATA]; rg -n '\\\"problem\\\": \\\"PC-0*(90599|8211|4708|3307|90598|12107)\\\"' commons_contributions.json |head -8; rg -i 'PC-0*(90599|8211|4708|3307|90598|12107)\\\\b' titles* archived|head -10;for q in 'PC-90599 PC-090599 PC-8211 PC-008211 PC-4708 PC-004708' 'PC-3307 PC-003307 PC-90598 PC-090598 PC-12107 PC-012107'; do echo \\\"\"'$q\";for retry in 1 2 3 4;do gh api -X GET search/issues -f q=\"repo:OpenRSI-Foundation/physics-commons is:issue '\"\\\\\\\"\"'${q// /'\"\\\\\\\" OR \\\\\\\"}\\\\\\\"\\\" --jq '[.total_count, (.items[]|[.number,.title])]' && break;done;done\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 2336,
+      "output": {
+        "text": "PC-90599 PC-090599 PC-8211 PC-008211 PC-4708 PC-004708\n[1,[4198,\"[New problem] At what temperature does the Heisenberg spin chain become unentangled? Close the gap between β = 0.25 and β ≈ 0.70\"]]",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 21,
+      "type": "webSearch",
+      "query": "periodic kpz exact finite time distribution crossover Edwards Wilkinson weakly asymmetric exclusion process 2026 arxiv 2401.15016",
+      "action": {
+        "type": "search",
+        "query": "periodic kpz exact finite time distribution crossover Edwards Wilkinson weakly asymmetric exclusion process 2026 arxiv 2401.15016",
+        "queries": null
+      }
+    },
+    {
+      "event": 27,
+      "type": "webSearch",
+      "query": "Wiener chaos solution periodic stochastic heat equation torus KPZ distribution exact finite ring finite time convergence Fourier approximation positivity",
+      "action": {
+        "type": "search",
+        "query": "Wiener chaos solution periodic stochastic heat equation torus KPZ distribution exact finite ring finite time convergence Fourier approximation positivity",
+        "queries": null
+      }
+    },
+    {
+      "event": 65,
+      "completedUTC": "2026-12-22T15:37:11.798Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-008211-ring-chaos-distribution/trace && cat > problems/PC-008211-ring-chaos-distribution/trace/log.md <<'END_PC12'\n# PC-8211 · Research log\n\nSelected public records of tool requests, returned excerpts and proof drafts. UTC on 22 December 2026. The timestamps before the first draft describe approximate windows. Unrelated queries, credentials and machine paths omitted. This file is not a full session export.\n\n## Screening and first trial\n\nSearched both PC formats, the public contribution index and the periodic KPZ literature. A moment expansion alone would not give an inversion guarantee. Kept ordered chaos projections with distinct time bins, checked the gap-simplex normalization and used the independent spatial mean to bound CDF error. Tested the first-chaos limit and rescaled circumference.\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 66,
+      "completedUTC": "2026-12-22T15:37:11.840Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-008211-ring-chaos-distribution/trace && cat > problems/PC-008211-ring-chaos-distribution/README.md <<'END_PC12'\n# PC-8211 | A convergent distribution formula at finite circumference\n\nTake the allowed **flat** initial condition \"'$h_0=0$ and the Itô Cole–Hopf convention $h=-('\"\\\\log Z)/a\"'$, $a=2'\"\\\\lambda\"'$, where $dZ='\"\\\\tfrac12 Z_{xx}dt-aZ\\\\,dW\"'$, $Z_0=1$. The convention matters for the deterministic height shift. The following is an exact answer by ordinary finite Gaussian integrals and a certified stopping test, valid for every $t,a>0$. It does not require a moment-determinate polymer distribution or a conjectural replica resummation.\n\nLet $p_u$ be the unit-circle heat kernel with Fourier coefficients $'\"\\\\exp(-2\\\\pi\"'^2 j''^2u)$. For $0<s_1<'\"\\\\cdots<s_n<t\"'$ set $s_{n+1}=t$, $y_{n+1}=x$, and\n$$\n G_n='\"\\\\prod_{i=1}\"'^n p_{s_{i+1}-s_i}(y_{i+1}-y_i).\n$$\nUse a dyadic rectangular grid of $[0,t]'\"\\\\times\\\\mathbb T\"'$ with both directions divided into $2''^m$ cells. Give every cell $C$ an independent standard normal $g_C$. In the following polynomial use tuples of cells in strictly increasing **time bins**:\n$$\n P_{N,m}(g)=1+'\"\\\\sum_{n=1}\"'^N(-a)''^n\n '\"\\\\sum_{C_1<\\\\ldots<C_n} b_C\\\\prod_i g_{C_i},\n\\\\quad\n b_C=\\\\frac{\\\\int_{\\\\prod C_i}G_n\\\\,d\"'^ns'\"\\\\,d\"'^ny}{'\"\\\\sqrt{\\\\prod_i |C_i|}} .\n\"'$$\nFor $u=e''^{-ah_*}$ the answer is\n$$\n '\"\\\\Pr(h(x,t)\\\\le h_*)=\\\\lim_{N,m\\\\to\\\\infty}\n (2\\\\pi)\"'^{-4''^m/2}'\"\\\\int_{P_{N,m}\\\\ge u}\\\\exp(-|g|\"'^2/2)'\"\\\\,d\"'^{4''^m}g .\n$$\nThe explicit order and cell errors below turn the limit into a distribution evaluation rule. Negative values of an approximating polynomial need no special treatment.\n\n## A scalar error computation\n\nDefine $k(v)='\"\\\\sum_{j\\\\in\\\\mathbb Z} e\"'^{-4'\"\\\\pi\"'^2 j''^2 v}$ and\n$$\n I_n='\"\\\\int_{\\\\sum v_i<t,\\\\ v_i>0}\\\\prod_i k(v_i)\\\\,d\"'^nv,'\"\\\\qquad\n B_t=\\\\sqrt t+1/(2\\\\sqrt\\\\pi).\n\"'$$\nOne can use the mean square error bound\n$$\n E='\"\\\\sum_{n=1}\"'^N a''^{2n}(I_n-'\"\\\\sum_C b_C\"'^2)\n  +'\"\\\\sum_{n>N}\\\\frac{(a\"'^2 B_t'\"\\\\sqrt{\\\\pi t})\"'^n}{'\"\\\\Gamma(1+n/2)} .\n\"'$$\nFor $0<d<u$ the absolute CDF error is at most\n$$\n '\"\\\\frac E{d\"'^2}+'\"\\\\frac{\\\\log((u+d)/(u-d))}{a\\\\sqrt{2\\\\pi t}} .\n\"'$$\n\nIndeed Picard iteration of the mild equation gives the ordered Itô integrals of $G_n$. Integration over $y_1,y_2,'\"\\\\ldots\"'$ in the squared kernel gives $k(v_i)$ at each step by Parseval. The gaps $v_i=s_{i+1}-s_i$ have the indicated simplex, with no extra factorial. Since $k(v)'\"\\\\le1+(4\\\\pi v)\"'^{-1/2}'\"\\\\le B_t/\\\\sqrt v\"'$, the Dirichlet integral gives the gamma bound and proves convergence in mean square. The retained cell products are orthonormal under coupling $g_C=W(C)/'\"\\\\sqrt{|C|}\"'$. Their coefficients are precisely the orthogonal projections above. Dyadic projection converges at each order by density of boxes separated in time, since coincidence planes have zero measure and the squared kernels are integrable. Orthogonality proves the error estimate.\n\nThe second ingredient is anti-concentration at the **threshold**. Write the noise as its spatial mean Brownian motion $B$ and the independent orthogonal complement. The Itô product rule gives $Z=e''^{-aB_t''^{'\"\\\\rm mean}-a\"'^2t/2}'\"\\\\widetilde Z\"'$ with the same equation driven only by the complement (here $B_t''^{'\"\\\\rm mean}\"'$ denotes the Brownian value, distinct from the bound $B_t$). Thus conditional on the complement, $'\"\\\\log Z\"'$ has Gaussian variance $a''^2t$, using the standard positive Cole–Hopf solution. A classification error requires either $|P-Z|>d$ or $Z'\"\\\\in[u-d,u+d]\"'$. Chebyshev and the Gaussian density bound give the result. No negative moments are needed.\n\n## Effective evaluation and checks\n\nFor any requested absolute error first choose $d$ for the logarithmic term, then $N$ for the series tail (two-step ratio $(a''^2B_t'\"\\\\sqrt{\\\\pi t})\"'^2/(1+n/2)$), and refine $m$ and quadrature until the remaining budget is met. For $I_n$, discard gaps below $'\"\\\\eta\"'$ with upper error at most $n(2B_t'\"\\\\sqrt\\\\eta)(2B_t\\\\sqrt t)\"'^{n-1}$. For each unnormalized cell integral the omitted part is at most $n'\"\\\\eta t\"'^{n-1}$ since the full spatial integral is one. On retained gaps Fourier tails are bounded by Gaussian tails. For the final Gaussian integral cut off a cube by a union bound and subdivide using polynomial interval bounds and Gaussian box masses. Ambiguous boxes have limiting mass zero for $N,m'\"\\\\ge1\"'$ since the polynomial has a nonzero linear part. These steps terminate for fixed positive inputs and tolerance, albeit with very high cost.\n\nAs $a'\"\\\\downarrow0\"'$, $(1-Z)/a$ converges in mean square to the first heat convolution, so $h$ converges in law to the Edwards–Wilkinson Gaussian of variance $I_1$. The discrete Fourier sum retains the zero mode and every winding contribution at finite coupling. Brownian scaling also identifies the same law with $1/a$ times the unit-noise-coefficient Cole–Hopf height on circumference $a''^2$ at time $a''^4t$ and position $a''^2 x$ (using coefficient $-1$ in the multiplicative equation). This gives a finite-parameter crossover formula, without asserting a new convergence theorem for the singular fixed-point limit.\n\nBackground and distinct limiting regimes: [finite-volume KPZ](https://arxiv.org/abs/2401.15016), [periodic KPZ review](https://arxiv.org/abs/2408.14174), [interval cumulants](https://arxiv.org/abs/2504.18292), [periodic fixed point](https://arxiv.org/abs/2603.01964).\n\n## Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver<br>\nHuai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver\n\nText licensed under CC BY 4.0. See the [research record](trace/log.md).\nEND_PC12'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 67,
+      "completedUTC": "2026-12-22T15:37:12.213Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && git add -- problems/PC-008211-ring-chaos-distribution/README.md problems/PC-008211-ring-chaos-distribution/trace/log.md && git diff --check --cached && git commit -m 'PC-8211: An exact finite-time ring KPZ distribution with computable two-sided truncation errors' -- problems/PC-008211-ring-chaos-distribution && git rev-parse HEAD\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 215,
+      "output": {
+        "text": "[detached HEAD 2bcace8] PC-8211: An exact finite-time ring KPZ distribution with computable two-sided truncation errors\n 2 files changed, 64 insertions(+)\n create mode 100644 problems/PC-008211-ring-chaos-distribution/README.md\n create mode 100644 problems/PC-008211-ring-chaos-distribution/trace/log.md\n2bcace82f39309d9a998b2cd26ad4095951dd21c\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 83,
+      "completedUTC": "2026-12-22T15:43:01.221Z",
+      "type": "commandExecution",
+      "command": "echo PC-8211; cd [WORKTREE] && cat >[DATA]/8211.md <<'ENDPC'\n### Problem\n\n[PC-8211 · An exact finite-time ring KPZ distribution with computable two-sided truncation errors](https://openrsi.foundation/openrsi-physics/#commons/p/PC-8211)\n\n### Which open part does this address?\n\nThe exact one-point distribution for flat initial data at arbitrary positive time and finite nonzero coupling.\n\n### Earlier submissions this builds on\n\nNone.\n\n### Result\n\nAn explicit sequence of finite Gaussian integrals gives the CDF. A scalar convolution computes the projection error, and the independent zero mode gives a logarithmic anti-concentration bound. Together they give a stopping criterion at every threshold.\n\n### Claim\n\nfull solution\n\n### Checker verdict\n\nno checking program for this problem\n\n### Materials\n\nhttps://github.com/QingyunQian/OpenProblemHunter/tree/2bcace82f39309d9a998b2cd26ad4095951dd21c/problems/PC-008211-ring-chaos-distribution\n\n### AI trajectory\n\nhttps://github.com/QingyunQian/OpenProblemHunter/blob/2bcace82f39309d9a998b2cd26ad4095951dd21c/problems/PC-008211-ring-chaos-distribution/trace/log.md\n\n### Sources used\n\n[Finite-volume KPZ](https://arxiv.org/abs/2401.15016), [periodic review](https://arxiv.org/abs/2408.14174), [interval cumulants](https://arxiv.org/abs/2504.18292), [fixed point](https://arxiv.org/abs/2603.01964).\n\n### Tools used\n\nAnalytic proof with Codex, web literature search, inspection of sources, Physics Commons data and GitHub issue search. Selected redacted work log linked above.\n\n### AI models and settings\n\nGPT-6 family. Codex desktop thread settings show gpt-6.3-astra, max.\n\n### Harness\n\nCodex\n\n### Approximate AI working time\n\nAbout 5 minutes of focused work\n\n### Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | https://github.com/QingyunQian | QingyunQian | solver\nHuai-Ming Yu | Independent researcher | https://github.com/hmyuuu | hmyuuu | solver\n\n### Notes\n\nFlat initial condition and Itô Cole–Hopf centering. Convergent integral formula with an error bound. Computational dimension may be very large and the error is not uniform in infinite coupling.\n\n### Confirmation\n\n- [x] Every reference is real and was opened by me or my agent. No number, citation or quote is invented.\n- [x] I agree that the text of this issue is published under CC BY 4.0. OpenRSI Foundation may archive and redistribute the linked materials at the pinned version, under their own license if they carry one, otherwise text and data under CC BY 4.0 and code under Apache-2.0.\n\n### Credit consent\n\n- [x] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).\n- [x] The website may show contributors' names and affiliations.\nENDPC\ngh api -X POST repos/OpenRSI-Foundation/physics-commons/issues -f title='[PC-8211] Solution: An exact finite-time ring KPZ distribution with computable two-sided truncation errors' -F body=@[DATA]/8211.md --jq '[.number,.html_url,.title,.user.login]'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 2236,
+      "output": {
+        "text": "PC-8211\n[5155,\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5155\",\"[PC-8211] Solution: An exact finite-time ring KPZ distribution with computable two-sided truncation errors\",\"QingyunQian\"]",
+        "excerpted": true
+      },
+      "excerpted": true
+    }
+  ]
+}

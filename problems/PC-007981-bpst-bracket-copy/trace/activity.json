@@ -1,0 +1,144 @@
+{
+  "format": "Codex desktop activity export, selected public events from one turn",
+  "problem": "PC-7981",
+  "materialCommit": "0fdaf22797da832bdb241fbfcd3e1b7a09c6c4aa",
+  "commitTime": "2026-12-23T00:26:19+08:00",
+  "order": "Original activity order. Gaps are unrelated or withheld events. completedUTC records completion of the matching public event from the session log, not the start of a command. Search actions without an event timestamp are kept in their original position. Git times are author times prior to any rebase.",
+  "scope": "Relevant task searches, tool requests and available results, draft writes, public progress messages, commit and submission. Personal paths and machine aliases are replaced. Multi-question and source outputs are excerpted. Search actions come without returned web page bodies in this export. Refer to the linked sources in the proof. This is a redacted activity extract.",
+  "events": [
+    {
+      "event": 212,
+      "completedUTC": "2026-12-22T16:23:19.728Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-(007981|007986|001868|002223|002610|007981|003927|002460|015015|002557)\\\".{0,1440}' [DATA]/commons_founding.json|sed -E 's/\"'^.*\"no\":([0-9]+).*\"statement\":\"/'\"\\\\1 /;s/\\\",\\\"field\\\".*\"'$//'\"'\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "7981 Let A be a smooth, finite-action SU(2) connection on flat Euclidean R^4 whose curvature is self-dual, F_A = *F_A, with nonzero instanton number k (its second Chern number). Gauge classes of such connections form the ADHM moduli spaces; the ",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 215,
+      "completedUTC": "2026-12-22T16:23:26.851Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-007981\\\".{0,2930}' [DATA]/commons_founding.json | cut -c 1280-2880\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "double copy can reach genuine instantons: either give an explicit gauge-to-gravity prescription of this colour-to-kinematics type that agrees with the known operator double copy where both apply, is defined on at least one nonzero-charge sector ",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 217,
+      "completedUTC": "2026-12-22T16:23:39.788Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [DATA]; rg -n '\\\"problem\\\": \\\"PC-0*(7981)\\\"' commons_contributions.json |head -8; rg -i 'PC-0*(7981)\\\\b' titles* archived|head -10;for q in 'PC-7981 PC-007981'; do echo \\\"\"'$q\";for retry in 1 2 3 4;do gh api -X GET search/issues -f q=\"repo:OpenRSI-Foundation/physics-commons is:issue '\"\\\\\\\"\"'${q// /'\"\\\\\\\" OR \\\\\\\"}\\\\\\\"\\\" --jq '[.total_count, (.items[]|[.number,.title])]' && break;done;done\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 755,
+      "output": {
+        "text": "PC-7981 PC-007981\n[0]\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 219,
+      "type": "webSearch",
+      "query": "BPST instanton kinematic Lie algebra volume preserving vector fields self dual Ashtekar Jacobson Smolin Nahm Taub NUT SU(2) Mason Newman Ward gravitational instanton double copy 2026 ...",
+      "action": {
+        "type": "search",
+        "query": null,
+        "queries": [
+          "BPST instanton kinematic Lie algebra volume preserving vector fields self dual Ashtekar Jacobson Smolin Nahm Taub NUT SU(2) Mason Newman Ward gravitational instanton double copy 2026",
+          "self dual Yang Mills volume preserving diffeomorphisms vector fields gravitational instantons Nahm equations SU(2) Eguchi Hanson"
+        ]
+      }
+    },
+    {
+      "event": 220,
+      "type": "webSearch",
+      "query": "BPST instanton double copy Eguchi Hanson instanton non-zero charge classical double copy gravity BPST SU2 papers 2026 ...",
+      "action": {
+        "type": "search",
+        "query": null,
+        "queries": [
+          "BPST instanton double copy Eguchi Hanson instanton non-zero charge classical double copy gravity BPST SU2 papers 2026",
+          "Ashtekar Jacobson Smolin equations Eguchi Hanson Euler Nahm SU(2) vector fields volume preserving arxiv hyperkähler"
+        ]
+      }
+    },
+    {
+      "event": 221,
+      "completedUTC": "2026-12-22T16:25:11.116Z",
+      "type": "agentMessage",
+      "text": "已核实 16 份投稿回执。接下来重点检查 PC-7981 的一个构造。它把一阶瞬子的径向方程化成 Nahm 方程，再替换展开中的颜色括号。我要核对所得引力度规是否光滑完备，以及尺度、中心和规范取向分别如何进入结果。",
+      "phase": "commentary"
+    },
+    {
+      "event": 222,
+      "type": "webSearch",
+      "query": "'operator' in https://arxiv.org/pdf/2205.02136",
+      "action": {
+        "type": "findInPage",
+        "url": "https://arxiv.org/pdf/2205.02136",
+        "pattern": "operator"
+      }
+    },
+    {
+      "event": 223,
+      "completedUTC": "2026-12-22T16:26:18.718Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-007981-bpst-bracket-copy/trace && cat > problems/PC-007981-bpst-bracket-copy/trace/log.md <<'END_PC12'\n# PC-7981 · Research log\n\nSelected public records of tool requests, returned excerpts and proof drafts. UTC on 22 December 2026. The timestamps before the first draft describe approximate windows. Unrelated queries, credentials and machine paths omitted. This file is not a full session export.\n\n## Screening and first trial\n\nChecked the problem and all-state issue search, literature on the operator copy, volume-preserving frames and Eguchi–Hanson geometry. Isotropic generator substitution gives flat space. Used a fixed unequal kinematic polarization at the scale slice before bracket reduction. Checked the first Lie terms, pole location, charge normalization on SU(2), closed triple and smooth period on SO(3).\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 224,
+      "completedUTC": "2026-12-22T16:26:18.757Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-007981-bpst-bracket-copy/trace && cat > problems/PC-007981-bpst-bracket-copy/README.md <<'END_PC12'\n# PC-7981 | A color replacement before evaluation of the radial Lie series\n\nHere is one nonunique prescription. The color-to-kinematics step acts on the **unevaluated nested commutators** in an initial-value expansion of the self-duality equations. It keeps every scalar integration kernel. The second copy is a specified frame of divergence-free differential operators. No harmonic scalar representation of the BPST field is required. The resulting complete space is ALE with link \"'$S''^3/'\"\\\\mathbb Z_2\"'$. The domain of the radial rule is the entire charge-one family.\n\n## 1. Recover the radial problem\n\nUse the center $x_0$ and scale $'\"\\\\rho>0\"'$ of the gauge class. These can be read off from the center and half-width of its action density proportional to $'\"\\\\rho\"'^4/(|x-x_0|''^2+'\"\\\\rho\"'^2)''^4$. Put $r=|x-x_0|$. In a singular gauge away from the center, write the BPST representative as\n$$\nA='\"\\\\sum_i F_i(r)\\\\sigma_i,\\\\qquad F_i=f T_i,\\\\qquad f=\\\\rho\"'^2/(r''^2+'\"\\\\rho\"'^2).\n$$\nHere $d'\"\\\\sigma_i=-\\\\sigma_j\\\\wedge\\\\sigma_k\"'$ for cyclic $(i,j,k)$, the unit sphere has metric $'\"\\\\sum\\\\sigma_i\"'^2/4$, and $[T_j,T_k]=T_i$. The orientation is $dr'\"\\\\wedge\\\\sigma_1\\\\wedge\\\\sigma_2\\\\wedge\\\\sigma_3\"'$. A constant gauge rotation just rotates the color basis used in the next step. The limiting pure gauge at zero is removed with the degree-one angular transition function. For a normalization check, with $'\"\\\\mathrm{tr}(T_i T_j)=-\\\\delta_{ij}/2\"'$,\n$$\n-'\"\\\\int\\\\mathrm{tr}(F_A\\\\wedge F_A)/(8\\\\pi\"'^2)\n=6'\"\\\\int_1\"'^0(f''^2-f)'\"\\\\,df=1 .\n\"'$$\nThis uses the full $SU(2)$ sphere of volume form $'\"\\\\sigma_1\\\\sigma_2\\\\sigma_3\"'$ with integral $16'\"\\\\pi\"'^2$ on the **gauge** side.\n\nThe radial self-duality equation and a change of variables are\n$$\nF_i'\"'=(2/r)([F_j,F_k]-F_i),\\\\qquad\n\\\\tau=-r\"'^{-2},'\"\\\\quad P_i=r\"'^2F_i,'\"\\\\quad\n\\\\dot P_i=[P_j,P_k].\n\"'$$\nIndeed the angular curvature is $[F_j,F_k]-F_i$ while $*(dr'\"\\\\wedge\\\\sigma_i)=r\\\\sigma_j\\\\wedge\\\\sigma_k/2\"'$. The gauge solution is $P_i=('\"\\\\rho\"'^{-2}-'\"\\\\tau)\"'^{-1}T_i$. At $'\"\\\\tau_0=-\\\\rho\"'^{-2}$ its three initial coefficients are all $p_0='\"\\\\rho\"'^2/2$.\n\n## 2. The replacement, including its extra choice\n\nStart with three free color letters $t_i$. Expand $P_i='\"\\\\sum_{m\\\\ge0} C_{im}(\\\\tau-\\\\tau_0)\"'^m$ using\n$$\nC_{i0}=p_0 t_i,'\"\\\\qquad\n(m+1) C_{i,m+1}=\\\\sum_{a+b=m}[C_{ja},C_{kb}].\n\"'$$\nEvaluation on $T_i$ is the gauge solution. For the kinematic evaluation take left-invariant vector fields $L_i$ dual to $'\"\\\\sigma_i\"'$ on $SO(3)$. They preserve Haar volume, descend from the double cover and obey $[L_j,L_k]=L_i$. Fix once for all\n$$\nc='\"\\\\operatorname{arcosh}2,\\\\qquad d=2c/\\\\sqrt3,\\\\qquad\n(t_1,t_2,t_3)\\\\longmapsto(dL_1,dL_2,2dL_3).\n\"'$$\nReplace each color bracket by the commutator of these differential operators. In this kinematic basis the cyclic structure coefficients are $2d,2d,d/2$, instead of $1,1,1$. They obey Jacobi. For instance the first-order terms for slots 1 and 3 become $2d''^2 p_0''^2 L_1$ and $d''^2 p_0''^2 L_3$. Thus applying a linear map **after** reducing the color brackets would give a different and incorrect answer. The rule acts on the free Lie trees, respects antisymmetry and Jacobi and is not a homomorphism of the already evaluated color quotient. The recurrence proves equality of the integration weights to every order. Its local series is convergent by analytic ODE theory. Continue the resulting solution along the real radial interval.\n\nThe axis ratio two is a fixed choice of kinematic polarization. Isotropic evaluation leaves the Euler top isotropic and gives a flat metric. The overall constant locates the outer pole at $'\"\\\\tau=0\"'$. Neither choice is inferred from the winding. Choosing a different privileged axis gives an isometric unmarked output. The basis $T_i$ is attached to the Maurer–Cartan coefficients, so a global rotation of the input does not rotate these coefficients relative to the replacement slots.\n\n## 3. Sum the kinematic trees and check gravity\n\nWrite the new triple as $(uL_1,uL_2,vL_3)$. Its equations are $'\"\\\\dot u=uv,\\\\ \\\\dot v=u\"'^2$. With $a=c'\"\\\\rho\"'^2$ the solution is\n$$\nu=a'\"\\\\,\\\\mathrm{csch}(-a\\\\tau),\\\\qquad v=a\\\\,\\\\coth(-a\\\\tau).\n\"'$$\nIt matches the three initial values since $'\"\\\\cosh c=2\"'$, $'\"\\\\sinh c=\\\\sqrt3\"'$. In particular $v''^2-u''^2=a''^2$ and $u,v$ are positive throughout $-'\"\\\\infty<\\\\tau<0\"'$.\n\nUse the volume-preserving-frame metric with $f_i=(u,u,v)$,\n$$\ng=f_1 f_2 f_3'\"\\\\left(d\\\\tau\"'^2+'\"\\\\sum_i\\\\sigma_i\"'^2/f_i''^2'\"\\\\right).\n\"'$$\nFor clarity, its anti-self-dual orthonormal-frame forms are\n$$\n'\"\\\\Omega_i=f_j f_k\\\\,d\\\\tau\\\\wedge\\\\sigma_i-f_i\\\\,\\\\sigma_j\\\\wedge\\\\sigma_k.\n\"'$$\nTheir exterior derivatives vanish precisely because $'\"\\\\dot f_i=f_j f_k\"'$. A closed orthonormal quaternionic triple is parallel. Indeed the induced skew connection has three one-form entries and the equations $'\"\\\\sum_j\\\\omega_{ij}\\\\wedge\\\\Omega_j=0\"'$ force them all zero by applying the Hodge star and the quaternion identities. Hence the metric is Ricci flat with self-dual curvature in this orientation. This also checks the determinant factor in the frame prescription.\n\nSet $R''^2=4v$, $R_0''^2=4a$, $W=1-R_0''^4/R''^4$. Using $dR/d'\"\\\\tau=2u\"'^2/R$ gives\n$$\ng='\"\\\\frac{dR\"'^2}{W}+'\"\\\\frac{R\"'^2}4('\"\\\\sigma_1\"'^2+'\"\\\\sigma_2\"'^2+W'\"\\\\sigma_3\"'^2).\n$$\nThe range is exactly $R_0<R<'\"\\\\infty\"'$. Infinity has infinite radial distance. Near the bolt take $s''^2=R_0(R-R_0)$. The normal part is $ds''^2+s''^2(d'\"\\\\psi+\\\\cos\\\\theta\\\\,d\\\\varphi)\"'^2$ to leading order, with smooth even corrections in $s$ to the radial and angular coefficients in polar form. The $SO(3)$ period $2'\"\\\\pi\"'$ removes the conical singularity. Adding the zero section of the circle bundle'\"'s associated disk bundle gives the complete Eguchi–Hanson space. The bolt is a totally geodesic two-sphere of area \"'$'\"\\\\pi R_0\"'^2=4'\"\\\\pi c\\\\rho\"'^2$, so the metric is nonflat and the scale survives up to isometry. Translation changes the choice of radial origin only. Global color orientation disappears. No quotient was applied to the original charge integral.\n\n## Relation to the operator version\n\nOn the harmonic operator domain retain the familiar replacement of the color factor in $-'\"\\\\bar\\\\eta\"'^a_{'\"\\\\mu\\\\nu}\\\\hat k\"'^'\"\\\\nu\\\\phi\"'$ by the second kinematic operator giving $h_{'\"\\\\mu\\\\nu}=-\\\\hat k\"'^a_'\"\\\\mu\\\\hat k\"'^a_'\"\\\\nu\\\\phi\"'$ in the conventions of the question. There the equations linearize and only the seed needs copying. The additional rule above uses the same principle of replacing color letters and their brackets **before** evaluating the solution, in a radial representation where higher trees survive. The known zero-winding operator family and smooth charge-one sector have no common gauge class, so there is no conflicting output on their union. This is an extension by a reduced dynamical prescription. It does not assert a universal spacetime-local operator, invariance under arbitrary changes of expansion, equality of gauge and gravitational topology, or a result at higher charge.\n\nSources for the [operator copy and winding issue](https://arxiv.org/abs/2205.02136), [volume-preserving frames and Nahm systems](https://arxiv.org/abs/hep-th/9610069) and [Eguchi–Hanson geometry](https://homes.luddy.indiana.edu/hansona/papers/EguchiHanson-AnnPhys1979.pdf). The new step here is the specified two evaluations of the same radial bracket expansion, including the polarization and global interval matching.\n\n## Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver<br>\nHuai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver\n\nText licensed under CC BY 4.0. See the [research record](trace/log.md).\nEND_PC12'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 225,
+      "completedUTC": "2026-12-22T16:26:19.134Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && git add -- problems/PC-007981-bpst-bracket-copy/README.md problems/PC-007981-bpst-bracket-copy/trace/log.md && git diff --check --cached && git commit -m 'PC-7981: A radial bracket-tree double copy from charge-one BPST data to a complete Eguchi–Hanson space' -- problems/PC-007981-bpst-bracket-copy && git rev-parse HEAD\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 216,
+      "output": {
+        "text": "[detached HEAD 0fdaf22] PC-7981: A radial bracket-tree double copy from charge-one BPST data to a complete Eguchi–Hanson space\n 2 files changed, 84 insertions(+)\n create mode 100644 problems/PC-007981-bpst-bracket-copy/README.md\n create mode 100644 problems/PC-007981-bpst-bracket-copy/trace/log.md\n0fdaf22797da832bdb241fbfcd3e1b7a09c6c4aa\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 230,
+      "completedUTC": "2026-12-22T16:27:30.876Z",
+      "type": "agentMessage",
+      "text": "PC-7981 已检查到全局光滑性。规范场的电荷在完整三维球面上计算，引力度规则需要不同的角周期才能消除锥奇点。下一题研究引力诱导的态坍缩，我会把模型假设、可独立测量的参数和由此推出的坍缩率分开写清。",
+      "phase": "commentary"
+    },
+    {
+      "event": 237,
+      "completedUTC": "2026-12-22T16:31:23.679Z",
+      "type": "commandExecution",
+      "command": "echo PC-7981; cd [WORKTREE] && cat >[DATA]/7981.md <<'ENDPC'\n### Problem\n\n[PC-7981 · A radial bracket-tree double copy from charge-one BPST data to a complete Eguchi–Hanson space](https://openrsi.foundation/openrsi-physics/#commons/p/PC-7981)\n\n### Which open part does this address?\n\nAn explicit color-to-kinematics prescription on the full BPST sector, including moduli dependence and global regularity.\n\n### Earlier submissions this builds on\n\nNone.\n\n### Result\n\nThe radial SDYM initial-value series has two evaluations of the same free Lie trees. Replacing color letters and brackets with a fixed anisotropic volume-preserving frame and its commutators gives an Euler top whose metric completes to Eguchi–Hanson. Its bolt area is 4π arcosh(2) times the squared BPST scale.\n\n### Claim\n\nfull solution\n\n### Checker verdict\n\nno checking program for this problem\n\n### Materials\n\nhttps://github.com/QingyunQian/OpenProblemHunter/tree/0fdaf22797da832bdb241fbfcd3e1b7a09c6c4aa/problems/PC-007981-bpst-bracket-copy\n\n### AI trajectory\n\nhttps://github.com/QingyunQian/OpenProblemHunter/blob/0fdaf22797da832bdb241fbfcd3e1b7a09c6c4aa/problems/PC-007981-bpst-bracket-copy/trace/log.md\n\n### Sources used\n\n[Operator copy](https://arxiv.org/abs/2205.02136), [Nahm and frames](https://arxiv.org/abs/hep-th/9610069), [Eguchi–Hanson](https://homes.luddy.indiana.edu/hansona/papers/EguchiHanson-AnnPhys1979.pdf).\n\n### Tools used\n\nAnalytic proof with Codex, web literature search, inspection of sources, Physics Commons data and GitHub issue search. Selected redacted work log linked above.\n\n### AI models and settings\n\nGPT-6 family. Codex desktop thread settings show gpt-6.3-astra, max.\n\n### Harness\n\nCodex\n\n### Approximate AI working time\n\nAbout 7 minutes of focused work\n\n### Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | https://github.com/QingyunQian | QingyunQian | solver\nHuai-Ming Yu | Independent researcher | https://github.com/hmyuuu | hmyuuu | solver\n\n### Notes\n\nA choice of kinematic polarization and radial Lie-series representation is part of the construction. It retains the known rule on the disjoint linearized domain. No all-charge or unique local operator is claimed.\n\n### Confirmation\n\n- [x] Every reference is real and was opened by me or my agent. No number, citation or quote is invented.\n- [x] I agree that the text of this issue is published under CC BY 4.0. OpenRSI Foundation may archive and redistribute the linked materials at the pinned version, under their own license if they carry one, otherwise text and data under CC BY 4.0 and code under Apache-2.0.\n\n### Credit consent\n\n- [x] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).\n- [x] The website may show contributors' names and affiliations.\nENDPC\ngh api -X POST repos/OpenRSI-Foundation/physics-commons/issues -f title='[PC-7981] Solution: A radial bracket-tree double copy from charge-one BPST data to a complete Eguchi–Hanson space' -F body=@[DATA]/7981.md --jq '[.number,.html_url,.title,.user.login]'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 2502,
+      "output": {
+        "text": "PC-7981\n[5174,\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5174\",\"[PC-7981] Solution: A radial bracket-tree double copy from charge-one BPST data to a complete Eguchi–Hanson space\",\"QingyunQian\"]",
+        "excerpted": true
+      },
+      "excerpted": true
+    }
+  ]
+}

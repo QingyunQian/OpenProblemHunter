@@ -1,0 +1,130 @@
+{
+  "format": "Codex desktop activity export, selected public events from one turn",
+  "problem": "PC-7740",
+  "materialCommit": "0f8565a7957baaf0b63c1c20b36c0dcbfa6dcaa1",
+  "commitTime": "2026-12-22T23:49:46+08:00",
+  "order": "Original activity order. Gaps are unrelated or withheld events. completedUTC records completion of the matching public event from the session log, not the start of a command. Search actions without an event timestamp are kept in their original position. Git times are author times prior to any rebase.",
+  "scope": "Relevant task searches, tool requests and available results, draft writes, public progress messages, commit and submission. Personal paths and machine aliases are replaced. Multi-question and source outputs are excerpted. Search actions come without returned web page bodies in this export. Refer to the linked sources in the proof. This is a redacted activity extract.",
+  "events": [
+    {
+      "event": 48,
+      "completedUTC": "2026-12-22T15:32:36.022Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-(005728|007740|007973|007548|015355|009568|008732|016235)\\\".{0,1110}' [DATA]/commons_founding.json|sed -E 's/\"'^.*\"no\":([0-9]+).*\"statement\":\"/'\"\\\\1 /;s/\\\",\\\"field\\\".*\"'$//'\"'\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "7740 Consider dimensionally regulated Feynman integrals whose maximal cut leaves a one-dimensional integral on a smooth hyperelliptic curve y² = P(x) of genus g greater than one at generic kinematics. Here a maximal cut takes residues at the fam",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 52,
+      "completedUTC": "2026-12-22T15:32:46.897Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-007740\\\".{0,1780}' [DATA]/commons_founding.json | cut -c 900-1730\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "the resulting basis should satisfy dM = ε A M with ε-independent kinematic connection A. The coefficients of the expansion in the dimensional regulator should realize the higher-genus counterpart of purity for elliptic iterated integrals, with l",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 56,
+      "completedUTC": "2026-12-22T15:32:50.819Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [DATA]; rg -n '\\\"problem\\\": \\\"PC-0*(5728|15355|7740|7973|8732|16235|9568|7548)\\\"' commons_contributions.json |head -8; rg -i 'PC-0*(5728|15355|7740|7973|8732|16235|9568|7548)\\\\b' titles* archived|head -10;for q in 'PC-5728 PC-005728 PC-15355 PC-015355 PC-7740 PC-007740' 'PC-7973 PC-007973 PC-8732 PC-008732 PC-16235 PC-016235' 'PC-9568 PC-009568 PC-7548 PC-007548'; do echo \\\"\"'$q\";for retry in 1 2 3 4;do gh api -X GET search/issues -f q=\"repo:OpenRSI-Foundation/physics-commons is:issue '\"\\\\\\\"\"'${q// /'\"\\\\\\\" OR \\\\\\\"}\\\\\\\"\\\" --jq '[.total_count, (.items[]|[.number,.title])]' && break;done;done\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 3617,
+      "output": {
+        "text": "PC-5728 PC-005728 PC-15355 PC-015355 PC-7740 PC-007740\n[0]",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 89,
+      "completedUTC": "2026-12-22T15:44:21.442Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-007740\\\".{0,3150}' [DATA]/commons_founding.json | cut -c 1570-3100\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": ":[{\"title\":\"From $\\\\mathrm{d} \\\\! \\\\log$ to $\\\\mathrm{d} \\\\mathcal{E}$: Canonical Elliptic Integrands and Modular Symbol Letters with Pure eMPLs\",\"year\":2025,\"url\":\"https://arxiv.org/abs/2512.19370\",\"role\":\"posed\"},{\"title\":\"Analytic two-loop co",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 91,
+      "type": "webSearch",
+      "query": "arxiv canonical epsilon form hyperelliptic integrals twisted periods dlog Lauricella Gauss Manin connection first kind second kind 2025 Duhr Porkert cohomology genus two ...",
+      "action": {
+        "type": "search",
+        "query": null,
+        "queries": [
+          "arxiv canonical epsilon form hyperelliptic integrals twisted periods dlog Lauricella Gauss Manin connection first kind second kind 2025 Duhr Porkert cohomology genus two",
+          "Feynman integrals Lauricella KZ epsilon form inverse period matrix hyperelliptic genus all split roots iterated integrals"
+        ]
+      }
+    },
+    {
+      "event": 96,
+      "type": "webSearch",
+      "query": "hyperelliptic pure integrands Gauss Manin epsilon Lauricella direct constant twist all genera natural basis logarithmic kernels 2026",
+      "action": {
+        "type": "search",
+        "query": "hyperelliptic pure integrands Gauss Manin epsilon Lauricella direct constant twist all genera natural basis logarithmic kernels 2026",
+        "queries": null
+      }
+    },
+    {
+      "event": 104,
+      "completedUTC": "2026-12-22T15:49:46.095Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-007740-odd-hyperelliptic-kernels/trace && cat > problems/PC-007740-odd-hyperelliptic-kernels/trace/log.md <<'END_PC12'\n# PC-7740 · Research log\n\nSelected public records of tool requests, returned excerpts and proof drafts. UTC on 22 December 2026. The timestamps before the first draft describe approximate windows. Unrelated queries, credentials and machine paths omitted. This file is not a full session export.\n\n## Screening and first trial\n\nChecked the current contributions and open and closed issues. Examined genus-two Lauricella constructions. Unweighted letters leave a regulator-dependent linear relation. Reweighted each letter by its exponent, checked both IBP pivots and the motion of each root, then removed the double poles upstairs by explicit twisted primitives.\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 105,
+      "completedUTC": "2026-12-22T15:49:46.133Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-007740-odd-hyperelliptic-kernels/trace && cat > problems/PC-007740-odd-hyperelliptic-kernels/README.md <<'END_PC12'\n# PC-7740 | An all-genus cut sector with explicit integrand representatives\n\nConsider the odd-degree Lauricella cut sector with \"'$m=2g+1$ distinct finite branch points, $g>1$,\n$$\n P='\"\\\\prod_{i=1}\"'^m(x-a_i),'\"\\\\quad y\"'^2=P,'\"\\\\quad\n W=\\\\prod_i(x-a_i)\"'^{'\"\\\\epsilon q_i},\\\\qquad\n F=W/y,\\\\quad \\\\alpha_i=-1/2+\\\\epsilon q_i .\n\"'$$\nThe $q_i$ are arbitrary constants. Take all rational numerators and denominators with poles only at the marked points and infinity, and flat twisted closed cycles (or regularized cycles with vanishing IBP boundary terms). This gives a general family of maximal-cut master integrands. The polynomial alone does not specify the dimensional twist or the lower sectors of an uncut integral.\n\n## Weighted letters and IBP\n\nUse the $m$ letters $J_i='\"\\\\alpha_i\\\\int F\\\\,dx/(x-a_i)\"'$. They lie in the **fixed** hyperplane $'\"\\\\sum_i J_i=0\"'$ because the sum is $'\"\\\\int dF\"'$. To reduce a higher pole apply\n$$\n D r=dr+r'\"\\\\sum_i\\\\alpha_i\\\\,d\\\\log(x-a_i).\n\"'$$\nAt order $k+1$ the leading coefficient of $D(x-a_i)''^{-k}$ is $'\"\\\\alpha_i-k\"'$. Polynomial powers are removed by $D x''^k$ with leading coefficient $k+'\"\\\\sum_i\\\\alpha_i\"'$ for $k'\"\\\\ge1\"'$. Both are invertible as formal series at zero. A rational primitive producing only simple fractions can consequently have neither poles nor positive polynomial degree; its constant part yields just the stated relation. This proves rank $2g$ and also specifies how to project master numerators. For example $D x$ gives $'\"\\\\int F\\\\,dx=-\\\\sum a_i J_i/(1+\\\\sum\\\\alpha_i)\"'$.\n\nFor $j'\"\\\\ne i\"'$, differentiation at fixed $x$ and partial fractions give\n$'\"\\\\partial_{a_j}J_i=-(\\\\alpha_j J_i-\\\\alpha_i J_j)/(a_i-a_j)\"'$. Translation invariance fixes the missing diagonal derivative. Hence\n$$\n dJ_i='\"\\\\sum_{j\\\\ne i}(\\\\alpha_jJ_i-\\\\alpha_iJ_j)d\\\\log(a_i-a_j)\n       =[(B_0+\\\\epsilon B_1)J]_i .\n\"'$$\nEach pair preserves the fixed hyperplane even for unequal $q_i$. Take any fixed coordinates on it. Let $T$ be the $2g$ by $2g$ matrix obtained at $'\"\\\\epsilon=0\"'$ on a homology basis of the compact curve. It is invertible: these odd differentials have zero residues, and a combination of zero periods has a single-valued meromorphic primitive. Taking its odd part writes it as $r/y$, whose derivative is covered by the preceding IBP argument. Then\n$$\n M=T''^{-1}J,'\"\\\\qquad dM=\\\\epsilon\\\\,T\"'^{-1}B_1 T'\"\\\\,M .\n\"'$$\nOnly the ordinary zero-regulator periods enter the normalization. For $g=2$ this is the four-component system obtained by taking $m=5$, replacing $J_5$ by $-'\"\\\\sum_{i=1}\"'^4 J_i$, and using the four periods on two A and two B cycles. No regulator-dependent change of hyperplane or integration of an auxiliary finite-regulator system is required.\n\n## Removing the apparent second-kind poles on the curve\n\nThe displayed IBP representatives themselves have double poles upstairs. Here is a smooth de Rham version of logarithmic letters, allowing nonholomorphic representatives. Write $'\"\\\\omega_i=\\\\alpha_i\\\\,dx/((x-a_i)y)\"'$, $'\"\\\\nabla=d+d\\\\log W\"'$. At $x=a_i+u''^2$, $y=u c_i(u''^2)$ with $c_i(0)'\"\\\\ne0\"'$. Pick disjoint branch disks and cutoffs $'\"\\\\chi_i\"'$ equal to one near the centers and zero outside. Use\n$$\n '\"\\\\widehat\\\\omega_i=\\\\omega_i-\\\\nabla\\\\left(\\\\frac{\\\\chi_i}{u c_i(0)}\\\\right).\n\"'$$\nThe principal coefficient of the subtraction is $(2'\"\\\\epsilon q_i-1)/c_i(0)=2\\\\alpha_i/c_i(0)\"'$, exactly the double-pole coefficient. Evenness of $c_i$ leaves a regular remainder. Other branch points and the odd-degree infinity are regular for $'\"\\\\omega_i\"'$. Cutoff derivatives are supported on ordinary annuli. The difference after multiplication by $W$ is exact. Apply the same linear combinations $T''^{-1}$ to the chosen independent representatives. The redundant sum need only vanish in twisted cohomology.\n\nIn particular there is a length grading *on the curve*: put $'\"\\\\eta=\\\\sum q_i\\\\,d\\\\log(x-a_i)\"'$, write $'\"\\\\widehat\\\\omega_i=\\\\omega_{i0}+\\\\epsilon\\\\omega_{i1}\"'$ and normalize $W$ to one at a path start. The order-$k$ coefficient of the primitive is the sum of the iterated integrals with words $'\"\\\\eta\"'^k'\"\\\\omega_{i0}\"'$ and, for $k'\"\\\\ge1\"'$, $'\"\\\\eta\"'^{k-1}'\"\\\\omega_{i1}\"'$ in chronological order. These are the components of a single twisted letter, with the explicit regulator in the second component counted once. Homotopy invariance is for their combination by twisted closedness. In kinematics the normalized transport starting at the identity has exactly length $k$ at order $k$ by its epsilon equation. Boundary constants for general periods are separate input. This distinction prevents assigning spurious purity to an arbitrary integration constant.\n\nThe construction concerns regularized cut periods on a smooth parameter patch. It does not give a meromorphic first-kind basis of full de Rham rank, control simultaneous degenerations of the kinematic period matrix, or establish epsilon form after adding arbitrary lower sectors. Compare the genus-two systems of [Canonical Differential Equations Beyond Genus One](https://arxiv.org/abs/2412.02300), the [elliptic integrand program](https://arxiv.org/abs/2512.19370), [leading-singularity analysis](https://arxiv.org/abs/2604.25270) and the [top-pair application](https://arxiv.org/abs/2610.32543).\n\n## Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver<br>\nHuai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver\n\nText licensed under CC BY 4.0. See the [research record](trace/log.md).\nEND_PC12'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 106,
+      "completedUTC": "2026-12-22T15:49:46.522Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && git add -- problems/PC-007740-odd-hyperelliptic-kernels/README.md problems/PC-007740-odd-hyperelliptic-kernels/trace/log.md && git diff --check --cached && git commit -m 'PC-7740: A weighted branch-letter basis and logarithmic representatives at arbitrary odd hyperelliptic degree' -- problems/PC-007740-odd-hyperelliptic-kernels && git rev-parse HEAD\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 230,
+      "output": {
+        "text": "[detached HEAD 0f8565a] PC-7740: A weighted branch-letter basis and logarithmic representatives at arbitrary odd hyperelliptic degree\n 2 files changed, 55 insertions(+)\n create mode 100644 problems/PC-007740-odd-hyperelliptic-kernels/README.md\n create mode 100644 problems/PC-007740-odd-hyperelliptic-kernels/trace/log.md\n0f8565a7957baaf0b63c1c20b36c0dcbfa6dcaa1\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 118,
+      "completedUTC": "2026-12-22T15:53:13.210Z",
+      "type": "commandExecution",
+      "command": "echo PC-7740; cd [WORKTREE] && cat >[DATA]/7740.md <<'ENDPC'\n### Problem\n\n[PC-7740 · A weighted branch-letter basis and logarithmic representatives at arbitrary odd hyperelliptic degree](https://openrsi.foundation/openrsi-physics/#commons/p/PC-7740)\n\n### Which open part does this address?\n\nPure normalized transport and logarithmic integration representatives for a class of higher-genus maximal cuts.\n\n### Earlier submissions this builds on\n\nNone.\n\n### Result\n\nFor arbitrary odd degree and independent exponent shifts, a weighted letter basis has a fixed relation and an affine regulator connection. Ordinary zero-regulator periods yield epsilon form. Local twisted subtractions remove every upstairs double pole.\n\n### Claim\n\npartial result\n\n### Checker verdict\n\nno checking program for this problem\n\n### Materials\n\nhttps://github.com/QingyunQian/OpenProblemHunter/tree/0f8565a7957baaf0b63c1c20b36c0dcbfa6dcaa1/problems/PC-007740-odd-hyperelliptic-kernels\n\n### AI trajectory\n\nhttps://github.com/QingyunQian/OpenProblemHunter/blob/0f8565a7957baaf0b63c1c20b36c0dcbfa6dcaa1/problems/PC-007740-odd-hyperelliptic-kernels/trace/log.md\n\n### Sources used\n\n[Genus two](https://arxiv.org/abs/2412.02300), [elliptic integrands](https://arxiv.org/abs/2512.19370), [integrand analysis](https://arxiv.org/abs/2604.25270), [top pair](https://arxiv.org/abs/2610.32543).\n\n### Tools used\n\nAnalytic proof with Codex, web literature search, inspection of sources, Physics Commons data and GitHub issue search. Selected redacted work log linked above.\n\n### AI models and settings\n\nGPT-6 family. Codex desktop thread settings show gpt-6.3-astra, max.\n\n### Harness\n\nCodex\n\n### Approximate AI working time\n\nAbout 5 minutes of focused work\n\n### Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | https://github.com/QingyunQian | QingyunQian | solver\nHuai-Ming Yu | Independent researcher | https://github.com/hmyuuu | hmyuuu | solver\n\n### Notes\n\nOdd-degree branch-power twists and rational insertions. Smooth logarithmic representatives, with purity defined for normalized transport. General uncut sector extensions remain open.\n\n### Confirmation\n\n- [x] Every reference is real and was opened by me or my agent. No number, citation or quote is invented.\n- [x] I agree that the text of this issue is published under CC BY 4.0. OpenRSI Foundation may archive and redistribute the linked materials at the pinned version, under their own license if they carry one, otherwise text and data under CC BY 4.0 and code under Apache-2.0.\n\n### Credit consent\n\n- [x] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).\n- [x] The website may show contributors' names and affiliations.\nENDPC\ngh api -X POST repos/OpenRSI-Foundation/physics-commons/issues -f title='[PC-7740] Solution: A weighted branch-letter basis and logarithmic representatives at arbitrary odd hyperelliptic degree' -F body=@[DATA]/7740.md --jq '[.number,.html_url,.title,.user.login]'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 4015,
+      "output": {
+        "text": "PC-7740\n[5161,\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5161\",\"[PC-7740] Solution: A weighted branch-letter basis and logarithmic representatives at arbitrary odd hyperelliptic degree\",\"QingyunQian\"]\n",
+        "excerpted": true
+      },
+      "excerpted": true
+    }
+  ]
+}

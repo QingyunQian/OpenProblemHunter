@@ -1,0 +1,101 @@
+{
+  "format": "Codex desktop activity export, selected public events from one turn",
+  "problem": "PC-15015",
+  "materialCommit": "37f2dffad349340a75fb4ddbeba1f200fa0d2495",
+  "commitTime": "2026-12-23T00:28:20+08:00",
+  "order": "Original activity order. Gaps are unrelated or withheld events. completedUTC records completion of the matching public event from the session log, not the start of a command. Search actions without an event timestamp are kept in their original position. Git times are author times prior to any rebase.",
+  "scope": "Relevant task searches, tool requests and available results, draft writes, public progress messages, commit and submission. Personal paths and machine aliases are replaced. Multi-question and source outputs are excerpted. Search actions come without returned web page bodies in this export. Refer to the linked sources in the proof. This is a redacted activity extract.",
+  "events": [
+    {
+      "event": 101,
+      "completedUTC": "2026-12-22T15:48:41.235Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [DATA]; rg -n '\\\"problem\\\": \\\"PC-0*(10657|9606|6604|10951|7964|15015|8717|7282)\\\"' commons_contributions.json |head -8; rg -i 'PC-0*(10657|9606|6604|10951|7964|15015|8717|7282)\\\\b' titles* archived|head -10;for q in 'PC-10657 PC-010657 PC-9606 PC-009606 PC-6604 PC-006604' 'PC-10951 PC-010951 PC-7964 PC-007964 PC-15015 PC-015015' 'PC-8717 PC-008717 PC-7282 PC-007282'; do echo \\\"\"'$q\";for retry in 1 2 3 4;do gh api -X GET search/issues -f q=\"repo:OpenRSI-Foundation/physics-commons is:issue '\"\\\\\\\"\"'${q// /'\"\\\\\\\" OR \\\\\\\"}\\\\\\\"\\\" --jq '[.total_count, (.items[]|[.number,.title])]' && break;done;done\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 2389,
+      "output": {
+        "text": "PC-10951 PC-010951 PC-7964 PC-007964 PC-15015 PC-015015\n[0]",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 226,
+      "completedUTC": "2026-12-22T16:26:43.418Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-015015\\\".{0,3130}' [DATA]/commons_founding.json | cut -c 950-3080\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "ike masses require short-distance regularization. Derive the noise and its coupling to matter, including the short-distance form that fixes the rate, from independently specified gravitational dynamics.\",\"field\":\"quantum_physics\",\"sub\":\"macrosco",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 227,
+      "type": "webSearch",
+      "query": "Diosi Penrose collapse noise gravity gravitational susceptibility damped oscillator scalar potential homodyne Newton kernel higher derivative gradient gravity Bopp Podolsky 2026 ...",
+      "action": {
+        "type": "search",
+        "query": null,
+        "queries": [
+          "Diosi Penrose collapse noise gravity gravitational susceptibility damped oscillator scalar potential homodyne Newton kernel higher derivative gradient gravity Bopp Podolsky 2026",
+          "second gradient Newtonian gravitation regularized potential point mass Lazar modified Poisson"
+        ]
+      }
+    },
+    {
+      "event": 230,
+      "completedUTC": "2026-12-22T16:27:30.876Z",
+      "type": "agentMessage",
+      "text": "PC-7981 已检查到全局光滑性。规范场的电荷在完整三维球面上计算，引力度规则需要不同的角周期才能消除锥奇点。下一题研究引力诱导的态坍缩，我会把模型假设、可独立测量的参数和由此推出的坍缩率分开写清。",
+      "phase": "commentary"
+    },
+    {
+      "event": 231,
+      "completedUTC": "2026-12-22T16:28:20.174Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-015015-loss-angle-gravity/trace && cat > problems/PC-015015-loss-angle-gravity/trace/log.md <<'END_PC12'\n# PC-15015 · Research log\n\nSelected public records of tool requests, returned excerpts and proof drafts. UTC on 22 December 2026. The timestamps before the first draft describe approximate windows. Unrelated queries, credentials and machine paths omitted. This file is not a full session export.\n\n## Screening and first trial\n\nChecked all-state submissions and the filtering, feedback, cutoff and higher-gradient gravity literature. A prescribed random potential fails to select a stationary branch. Solved the forced damped canonical mode, derived both the zero-frequency noise and the static susceptibility, and cross-checked the record information rate against the coherent-state overlap. Kept the balance condition and the primitive gravitational record explicit.\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 232,
+      "completedUTC": "2026-12-22T16:28:20.211Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-015015-loss-angle-gravity/trace && cat > problems/PC-015015-loss-angle-gravity/README.md <<'END_PC12'\n# PC-15015 | A weak-field model in which the static force and ringdown predict the reduction law\n\nThe existence question admits a model-dependent affirmative answer if the gravitational dynamics may include an objective classical output. I give such dynamics. Its independent inputs are a gradient field energy, canonical quantization, vacuum amplitude damping, and a law making one outgoing gravitational quadrature classical. The last postulate is essential. A closed unitary potential with no primitive record would give no objective branch selection by this argument.\n\n## Gravitational sector specified independently of the two branches\n\nUse a real orthonormal mode basis in a box, omitting the constant potential, first at finite cutoff. Write \"'$'\"\\\\Phi,\\\\Pi\"'$ for the canonical gravitational potential and momentum. Specify the free field by\n$$\nH_g='\"\\\\tfrac12(\\\\Phi,A\\\\Phi)+\\\\tfrac{\\\\Omega\"'^2}{2}('\"\\\\Pi,A\"'^{-1}'\"\\\\Pi),\\\\qquad\nA=\\\\frac{(-\\\\nabla\"'^2)(1-'\"\\\\ell\"'^2'\"\\\\nabla\"'^2)''^2}{4'\"\\\\pi G_0},\n\\\\qquad \\\\Omega,\\\\ell,G_0>0 .\n\"'$$\nThe static energy is the integral of $|'\"\\\\nabla\\\\Phi|\"'^2+2'\"\\\\ell\"'^2|'\"\\\\nabla\"'^2'\"\\\\Phi|\"'^2+'\"\\\\ell\"'^4|'\"\\\\nabla\\\\nabla\"'^2'\"\\\\Phi|\"'^2$ divided by $8'\"\\\\pi G_0\"'$. This is a particular second-gradient potential theory. The kinetic term gives the same free resonance to each mode. Couple matter by the ordinary potential energy $('\"\\\\hat\\\\rho,\\\\Phi)\"'$, where $'\"\\\\hat\\\\rho\"'$ is the unsmeared mass density. Canonical quantization fixes\n$$\n'\"\\\\Phi_j=\\\\hbar g_j(b_j+b_j\"'^'\"\\\\dagger),\\\\qquad\ng_j\"'^2='\"\\\\Omega/(2\\\\hbar A_j).\n\"'$$\nPostulate vacuum amplitude damping with output operators $L_j='\"\\\\sqrt{2\\\\gamma}\\\\, b_j\"'$, $'\"\\\\gamma>0\"'$. The free response has poles at $'\"\\\\pm\\\\Omega-i\\\\gamma\"'$. The field law declares one commuting real quadrature of each outgoing increment to be an actual classical gravitational variable, also in empty space. Equivalently after each time increment couple each mode to a fresh vacuum oscillator by a passive mixer of transmissivity $e''^{-2'\"\\\\gamma dt}\"'$, assign its outgoing quadrature a definite value with the Born density, and update by its quadrature Kraus operator. The real phase convention is the same for all modes, chosen along $-i/('\"\\\\gamma+i\\\\Omega)\"'$. This instrument defines a normalized CP dynamics with a record even for an isolated laboratory. It is applied to gravity, with no direct stochastic term acting on matter. No apparatus or observer is required in this model.\n\n## Solve for the force and fluctuations\n\nFor a stationary classical test density $r$ the mode equation for the mean is\n$$\n'\"\\\\dot\\\\alpha_j=-(\\\\gamma+i\\\\Omega)\\\\alpha_j-i g_j r_j.\n\"'$$\nThe steady field is $-'\"\\\\mathcal K r\"'$, where\n$$\n'\"\\\\mathcal K_j=\\\\frac{2\\\\hbar\\\\Omega g_j\"'^2}{'\"\\\\gamma\"'^2+'\"\\\\Omega\"'^2},'\"\\\\quad\n\\\\mathcal K(k)=\\\\frac{4\\\\pi G}{k\"'^2(1+'\"\\\\ell\"'^2 k''^2)''^2},'\"\\\\qquad\nG=G_0\\\\Omega\"'^2/('\"\\\\gamma\"'^2+'\"\\\\Omega\"'^2).\n$$\nThus $G,'\"\\\\ell\"'$ can in principle be determined by static force measurements, and $'\"\\\\gamma/\\\\Omega\"'$ by free ringdown, all without a superposition experiment. The vacuum symmetrized connected correlation of the potential is\n$$\nC_j(t)='\"\\\\hbar\"'^2g_j''^2 e''^{-'\"\\\\gamma|t|}\\\\cos(\\\\Omega t),\\\\qquad\n\\\\int_{\\\\mathbb R} C_j(t)\\\\,dt=\\\\hbar(\\\\gamma/\\\\Omega)\\\\mathcal K_j .\n\"'$$\nThis follows by propagating a vacuum fluctuation with the homogeneous damped equation, since future vacuum inputs have zero correlation with the initial mode. The output construction fixes its noise strength. In particular the spatial noise was not assigned a Newton covariance in the gravitational bath.\n\nPartial fractions in $k''^2$ give\n$$\n'\"\\\\mathcal K(R)=G\\\\frac{1-(1+R/(2\\\\ell))e\"'^{-R/'\"\\\\ell}}{R},\\\\qquad\n\\\\mathcal K(0)=G/(2\\\\ell).\n\"'$$\nThe high-momentum tail is $O(k''^{-6})$ and the low-momentum singularity is locally integrable in three dimensions. Quadratic forms for finite point measures therefore converge in the continuum limit, even with two extra powers of momentum. Force measurements that exclude this short-range law would exclude this model with that $'\"\\\\ell\"'$.\n\n## Actual selection and the numerical coefficient\n\nLet the branches be orthogonal stationary common density eigenstates with eigenvalues $r''^1,r''^2$, without transitions. Start the field in vacuum. In branch $s$ both the field and successive outputs are coherent by forced linear evolution and passive mixing, with\n$$\n'\"\\\\alpha\"'^s_j(t)='\"\\\\frac{-i g_j r\"'^s_j}{'\"\\\\gamma+i\\\\Omega}(1-e\"'^{-('\"\\\\gamma+i\\\\Omega)t}).\n\"'$$\nThus the record has the exact mixture law with initial branch probabilities $p_s$ and independent unit-variance Wiener increments about drifts\n$$\ndY_j=m''^s_j(t)dt+dW_j,'\"\\\\qquad\nm\"'^s_j(t)=2'\"\\\\sqrt{2\\\\gamma}\\\\,\\\\mathrm{Re}(e\"'^{-i'\"\\\\varphi}\\\\alpha\"'^s_j(t)).\n$$\nHere $'\"\\\\varphi=\\\\arg[-i/(\\\\gamma+i\\\\Omega)]\"'$. Orthogonality removes cross terms in the record law. In each individual realization the squared branch weights are the normalized likelihoods\n$$\np_s'\"\\\\exp\\\\left[\\\\sum_j\\\\int m\"'^s_j'\"\\\\,dY_j-\\\\tfrac12\\\\sum_j\\\\int (m\"'^s_j)''^2dt'\"\\\\right].\n\"'$$\nUnder component 1 the log odds in its favor equal the initial log odds plus $I(t)/2$ plus a time-changed Brownian motion of variance $I(t)='\"\\\\int_0\"'^t'\"\\\\sum_j(m_j\"'^1-m_j''^2)''^2dt'\"'\"'$. Under component 2 the sign of the drift reverses. For distinct profiles $I$ grows linearly, so the actual state tends almost surely to one branch with the initial Born probabilities. This proves more than loss of interference.\n\nFor comparison, tracing the outputs and the internal coherent states multiplies the off-diagonal magnitude by exactly\n$$\n'\"\\\\exp[-\\\\tfrac12\\\\|\\\\Delta\\\\alpha(t)\\\\|\"'^2-'\"\\\\gamma\\\\int_0\"'^t'\"\\\\|\\\\Delta\\\\alpha(t')\\\\|\"'^2dt'\"'] .\n\"'$$\nThis follows by multiplying coherent-state overlaps, with emitted amplitude $'\"\\\\sqrt{2\\\\gamma}\\\\alpha\\\\,\\\\sqrt{dt}\"'$. Consequently the long-time exponential decay rate and information rate are\n$$\n'\"\\\\Gamma=\\\\gamma\\\\sum_j\\\\frac{g_j\"'^2('\"\\\\Delta r_j)\"'^2}{'\"\\\\gamma\"'^2+'\"\\\\Omega\"'^2}\n='\"\\\\frac{\\\\gamma}{\\\\Omega}\\\\frac{(\\\\Delta r,\\\\mathcal K\\\\Delta r)}{2\\\\hbar},\n\\\\qquad \\\\lim I(t)/t=8\\\\Gamma .\n\"'$$\nOn slow timescales a white potential representing the dephasing has covariance $'\"\\\\hbar(\\\\gamma/\\\\Omega)\\\\mathcal K\\\\,\\\\delta(t-t')\"'$. The normalized record produces localization. A random Hamiltonian with this covariance alone would only randomize phases.\n\nThe balanced ringdown law $'\"\\\\gamma=\\\\Omega\"'$ therefore gives the regularized Diósi–Penrose coefficient. More generally the dynamics predicts a **measurable multiplicative departure**. For one point mass moved through distance $R$, $'\"\\\\Gamma=(\\\\gamma/\\\\Omega)m\"'^2['\"\\\\mathcal K(0)-\\\\mathcal K(R)]/\\\\hbar\"'$. For an exactly Markovian limit take $'\"\\\\gamma,\\\\Omega\"'$ to infinity at fixed ratio, $G,'\"\\\\ell\"'$ fixed. The initial overlap exponent is $O('\"\\\\Omega\"'^{-1})$ and the integrated transient is $O('\"\\\\Omega\"'^{-1})$ at fixed positive time. At finite bandwidth the displayed transient formula is the prediction.\n\nRelated work includes [gradient gravity](https://arxiv.org/abs/2009.09846), [DP regularization](https://arxiv.org/abs/1408.6460), [least decoherence](https://arxiv.org/abs/1706.01856) and [homodyne filtering](https://arxiv.org/abs/2601.17384). The independent ingredient here is a dynamical susceptibility fixing both the static force and the noise, including the loss-ratio test. Ordinary Newtonian gravity by itself supplies neither the irreversible record law nor a specific value of $'\"\\\\ell\"'$ or the loss ratio. No relativistic completion or experimental viability is assumed.\n\n## Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver<br>\nHuai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver\n\nText licensed under CC BY 4.0. See the [research record](trace/log.md).\nEND_PC12'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 233,
+      "completedUTC": "2026-12-22T16:28:20.609Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && git add -- problems/PC-015015-loss-angle-gravity/README.md problems/PC-015015-loss-angle-gravity/trace/log.md && git diff --check --cached && git commit -m 'PC-15015: Objective localization from a dissipative gradient potential with an independently measurable loss ratio' -- problems/PC-015015-loss-angle-gravity && git rev-parse HEAD\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 238,
+      "output": {
+        "text": "[detached HEAD 37f2dff] PC-15015: Objective localization from a dissipative gradient potential with an independently measurable loss ratio\n 2 files changed, 91 insertions(+)\n create mode 100644 problems/PC-015015-loss-angle-gravity/README.md\n create mode 100644 problems/PC-015015-loss-angle-gravity/trace/log.md\n37f2dffad349340a75fb4ddbeba1f200fa0d2495\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 237,
+      "completedUTC": "2026-12-22T16:31:23.679Z",
+      "type": "commandExecution",
+      "command": "echo PC-15015; cd [WORKTREE] && cat >[DATA]/15015.md <<'ENDPC'\n### Problem\n\n[PC-15015 · Objective localization from a dissipative gradient potential with an independently measurable loss ratio](https://openrsi.foundation/openrsi-physics/#commons/p/PC-15015)\n\n### Which open part does this address?\n\nExistence of weak-field dynamics with branch selection, a derived noise kernel and short-distance rate for two stationary mass profiles.\n\n### Earlier submissions this builds on\n\nNone.\n\n### Result\n\nA canonical gradient potential with an objective outgoing gravitational quadrature yields an exact record likelihood and almost sure Born localization. The decay rate is the regularized gravitational self-energy divided by ℏ times the independently measurable ringdown ratio γ/Ω. Balanced ringdown recovers the DP coefficient. Static response fixes the same short-distance kernel.\n\n### Claim\n\nfull solution\n\n### Checker verdict\n\nno checking program for this problem\n\n### Materials\n\nhttps://github.com/QingyunQian/OpenProblemHunter/tree/37f2dffad349340a75fb4ddbeba1f200fa0d2495/problems/PC-015015-loss-angle-gravity\n\n### AI trajectory\n\nhttps://github.com/QingyunQian/OpenProblemHunter/blob/37f2dffad349340a75fb4ddbeba1f200fa0d2495/problems/PC-015015-loss-angle-gravity/trace/log.md\n\n### Sources used\n\n[Gradient gravity](https://arxiv.org/abs/2009.09846), [regularization](https://arxiv.org/abs/1408.6460), [feedback](https://arxiv.org/abs/1706.01856), [filtering](https://arxiv.org/abs/2601.17384).\n\n### Tools used\n\nAnalytic proof with Codex, web literature search, inspection of sources, Physics Commons data and GitHub issue search. Selected redacted work log linked above.\n\n### AI models and settings\n\nGPT-6 family. Codex desktop thread settings show gpt-6.3-astra, max.\n\n### Harness\n\nCodex\n\n### Approximate AI working time\n\nAbout 6 minutes of focused work\n\n### Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | https://github.com/QingyunQian | QingyunQian | solver\nHuai-Ming Yu | Independent researcher | https://github.com/hmyuuu | hmyuuu | solver\n\n### Notes\n\nExistence in an explicitly postulated open gravitational theory. Its primitive classical output, loss law and gradient scale are extra physics. No selection of their values by Einstein gravity or evidence of experimental viability is claimed.\n\n### Confirmation\n\n- [x] Every reference is real and was opened by me or my agent. No number, citation or quote is invented.\n- [x] I agree that the text of this issue is published under CC BY 4.0. OpenRSI Foundation may archive and redistribute the linked materials at the pinned version, under their own license if they carry one, otherwise text and data under CC BY 4.0 and code under Apache-2.0.\n\n### Credit consent\n\n- [x] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).\n- [x] The website may show contributors' names and affiliations.\nENDPC\ngh api -X POST repos/OpenRSI-Foundation/physics-commons/issues -f title='[PC-15015] Solution: Objective localization from a dissipative gradient potential with an independently measurable loss ratio' -F body=@[DATA]/15015.md --jq '[.number,.html_url,.title,.user.login]'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 2502,
+      "output": {
+        "text": "PC-15015\n[5175,\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5175\",\"[PC-15015] Solution: Objective localization from a dissipative gradient potential with an independently measurable loss ratio\",\"QingyunQian\"]\n",
+        "excerpted": true
+      },
+      "excerpted": true
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "format": "Codex desktop activity export, selected public events from one turn",
+  "problem": "PC-10657",
+  "materialCommit": "b50a1d9c0099e6703a9cc41680d79720d5d2748f",
+  "commitTime": "2026-12-22T23:52:56+08:00",
+  "order": "Original activity order. Gaps are unrelated or withheld events. completedUTC records completion of the matching public event from the session log, not the start of a command. Search actions without an event timestamp are kept in their original position. Git times are author times prior to any rebase.",
+  "scope": "Relevant task searches, tool requests and available results, draft writes, public progress messages, commit and submission. Personal paths and machine aliases are replaced. Multi-question and source outputs are excerpted. Search actions come without returned web page bodies in this export. Refer to the linked sources in the proof. This is a redacted activity extract.",
+  "events": [
+    {
+      "event": 99,
+      "completedUTC": "2026-12-22T15:48:39.221Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-(010657|009606|006604|010951|007964|015015|008717|007282)\\\".{0,3400}' [DATA]/commons_founding.json |sed -E 's/,\\\"id\\\":\\\"PC-.*\"'$//;s/''^.*\"no\":([0-9]+).*\"sources\":/'\"\\\\1 /;s/,\\\"verification\\\".*\"'$//;s/,\"id\":\"PC-.*$//'\"'|cut -c 1-710\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "10657 [{\"title\":\"On the Construction of Quantum Field Theories with Factorizing S-Matrices\",\"year\":2006,\"url\":\"https://arxiv.org/abs/math-ph/0611050\",\"role\":\"posed\"},{\"title\":\"On convergence of form factor expansions in the infinite volume quant",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 101,
+      "completedUTC": "2026-12-22T15:48:41.235Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [DATA]; rg -n '\\\"problem\\\": \\\"PC-0*(10657|9606|6604|10951|7964|15015|8717|7282)\\\"' commons_contributions.json |head -8; rg -i 'PC-0*(10657|9606|6604|10951|7964|15015|8717|7282)\\\\b' titles* archived|head -10;for q in 'PC-10657 PC-010657 PC-9606 PC-009606 PC-6604 PC-006604' 'PC-10951 PC-010951 PC-7964 PC-007964 PC-15015 PC-015015' 'PC-8717 PC-008717 PC-7282 PC-007282'; do echo \\\"\"'$q\";for retry in 1 2 3 4;do gh api -X GET search/issues -f q=\"repo:OpenRSI-Foundation/physics-commons is:issue '\"\\\\\\\"\"'${q// /'\"\\\\\\\" OR \\\\\\\"}\\\\\\\"\\\" --jq '[.total_count, (.items[]|[.number,.title])]' && break;done;done\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 2389,
+      "output": {
+        "text": "PC-10657 PC-010657 PC-9606 PC-009606 PC-6604 PC-006604\n[0]",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 102,
+      "type": "webSearch",
+      "query": "2026 convergence higher Wightman functions bootstrap Kozlowski sinh-Gordon finite particle estimates distributions arxiv ...",
+      "action": {
+        "type": "search",
+        "query": null,
+        "queries": [
+          "2026 convergence higher Wightman functions bootstrap Kozlowski sinh-Gordon finite particle estimates distributions arxiv",
+          "deterministic measurement dependence singlet local model settings common source superdeterminism Bell detector dynamical mechanism Hall"
+        ]
+      }
+    },
+    {
+      "event": 109,
+      "completedUTC": "2026-12-22T15:50:08.067Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-010657\\\".{0,2660}' [DATA]/commons_founding.json | cut -c 1150-2610\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "ory\",\"form factors\",\"scattering bootstrap\",\"Wightman reconstruction\",\"spectral expansions\"],\"type\":\"construction\",\"status\":\"partially_resolved\",\"recently_solved\":false,\"year\":2006,\"evidence\":\"E3\",\"tier\":\"research_frontier\",\"checked\":\"2026-12-05\"",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 110,
+      "type": "webSearch",
+      "query": "massive Ising spin operator form factors Pfaffian vacuum energy bounds expansion local field Bostelmann Cadamuro Ising multipoint tempered convergence ...",
+      "action": {
+        "type": "search",
+        "query": null,
+        "queries": [
+          "massive Ising spin operator form factors Pfaffian vacuum energy bounds expansion local field Bostelmann Cadamuro Ising multipoint tempered convergence",
+          "QFT form factors factorizing models multipoint convergence 2026 convergence estimates polynomial bound smeared fields"
+        ]
+      }
+    },
+    {
+      "event": 111,
+      "type": "webSearch",
+      "query": "Ising spin form factors mixed crossing sinh coth principal value free fermion Ising spin field operator matrix element delta function infinite line principal value",
+      "action": {
+        "type": "search",
+        "query": "Ising spin form factors mixed crossing sinh coth principal value free fermion Ising spin field operator matrix element delta function infinite line principal value",
+        "queries": null
+      }
+    },
+    {
+      "event": 113,
+      "completedUTC": "2026-12-22T15:52:05.762Z",
+      "type": "agentMessage",
+      "text": "多点形状因子题有了一个可操作的判据。质量隙把给定能量内的粒子数限制在有限范围，所以可以先检查有限能量内的矩阵元增长，再证明任意快速衰减的测试函数都能控制高能尾项。我会用含交叉极点的例子检验这个判据。",
+      "phase": "commentary"
+    },
+    {
+      "event": 115,
+      "completedUTC": "2026-12-22T15:52:56.041Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-010657-spectral-box-pfaffian/trace && cat > problems/PC-010657-spectral-box-pfaffian/trace/log.md <<'END_PC12'\n# PC-10657 · Research log\n\nSelected public records of tool requests, returned excerpts and proof drafts. UTC on 22 December 2026. The timestamps before the first draft describe approximate windows. Unrelated queries, credentials and machine paths omitted. This file is not a full session export.\n\n## Screening and first trial\n\nChecked official data, all-state issues and existing two-point and conditional multipoint results. Distinguished common cutoffs from independently growing rectangles. Checked the Baire argument for early slabs and the Hilbert-transform normalization of the mixed pole. Used two different approximation ranks to control the determinant cost at low and high mode numbers.\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 116,
+      "completedUTC": "2026-12-22T15:52:56.086Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-010657-spectral-box-pfaffian/trace && cat > problems/PC-010657-spectral-box-pfaffian/README.md <<'END_PC12'\n# PC-10657 | Tempered summation without a particle-number factorial estimate\n\nAssume a positive mass gap per particle \"'$m$, finitely many species and well-defined fixed-sector terms, including the chosen prescriptions for disconnected contractions and crossing poles. First I give an equivalence applying also to interacting factorizing scattering. Then I verify a sufficient condition for a family of infinitely many nonzero crossed blocks.\n\n## Exact finite-window criterion\n\nUse intermediate **total two-momenta** $P_1,'\"\\\\ldots,P_{n-1}\"'$ as Fourier variables dual to consecutive coordinate differences. Translation invariance strips the overall delta. A Schwartz test of these variables is equivalent to a Schwartz test of the original coordinates after integration in the common translation direction (a continuous surjection with a Schwartz right inverse). Let $T_'\"\\\\nu\"'$ denote the spectral distribution for a tuple of intermediate particle counts. The support obeys $P_j''^0'\"\\\\ge m\\\\nu_j\"'$. Fix the exhaustion, for example all rectangles of particle cutoffs. Let $T_F$ be the finite sum at cutoff $F$.\n\nConvergence in tempered distributions against every Schwartz test is equivalent to existence of finite $C,k,d$ such that for every integer $R'\"\\\\ge1\"'$, every allowed cutoff and every smooth test supported in the Euclidean ball of radius $R$,\n$$\n |T_F(f)|'\"\\\\le C(1+R)\"'^d '\"\\\\max_{|\\\\alpha|\\\\le k}\\\\|\\\\partial\"'^'\"\\\\alpha f\\\\|_\\\\infty . \\\\tag{1}\n\"'$$\nThis is a family of finite tests: in this estimate clip every particle cutoff at $'\"\\\\lfloor R/m\\\\rfloor\"'$. For common scalar cutoffs necessity follows by uniform boundedness on Schwartz space. For rectangular convergence in the sense of independently summable series take boundedness over all rectangles as part of the regular convergence convention; for pure net convergence see below. Sufficiency follows by a smooth dyadic partition of unity. On each shell the sum stabilizes exactly. Bounds on the shell terms are $C_b 2''^{j(d-b)}$ times a Schwartz seminorm for arbitrary $b>d$. Thus one obtains convergence even uniformly on bounded Schwartz sets and a power tail in the minimum cutoff of any chosen order.\n\nFor pure rectangular net convergence, a convergent net need not be bounded on all its early slabs. The exact version is (1) **on some final quadrant**. Indeed the closed sets $'\"\\\\{f:\\\\sup_{F\\\\ge F_0}|T_F(f)|\\\\le b\\\\}\"'$ with integer $F_0,b$ cover Schwartz space. Baire gives one with interior, and subtraction and scaling give equicontinuity on that quadrant. This proves necessity in that convention as well. All fixed-cutoff functionals in this argument are assumed continuous on Schwartz space.\n\n## A block test that avoids summing estimates over rapidities\n\nLet $E_R$ cut the total energy at $R$. Suppose the point-field form factors define blocks\n$$\n '\"\\\\|E_R P_p\\\\,\\\\Phi(0)\\\\,P_q E_R\\\\|\\\\le C(1+R)\"'^b\n$$\nuniformly in counts $p,q$ for each insertion, in the physical scattering norm. This is a bound on the **whole crossed kernel**, with the disconnected terms included. Then (1) holds with absolute summation over count tuples. To prove it, put energy cutoffs at each intermediate slot for the supported test and Fourier-invert $f$ in its momentum arguments. Each Fourier character inserts a unitary translation between bounded blocks. Their product bounds the vacuum matrix element, independently of the translation parameters. For $D=2(n-1)$, integration by parts with $(1-'\"\\\\Delta)\"'^j$, $2j>D$, bounds $'\"\\\\|\\\\widehat f\\\\|_1\"'$ by a constant times $R''^D$ and derivatives through order $2j$. The number of tuples costs at most $(1+R/m)''^{n-1}$. The same shell proof now works with absolute values on each tuple. No replacement of a principal value by its absolute kernel is legitimate or needed.\n\n## An infinite-particle example with kinematic poles\n\nHere is an explicit sufficient class in the antisymmetric scattering convention, one-particle measure $d'\"\\\\theta\"'$. Use exterior-power kernel normalization (determinants act as exterior powers). Take crossed matrix elements given by the signed sum over pairings with same-side kernels $c_'\"\\\\pm\\\\tanh((\\\\theta-\\\\eta)/2)\"'$, and mixed kernel\n$$\n T('\"\\\\theta,\\\\eta)=\\\\frac{e\"'^{i'\"\\\\gamma}}{2\\\\pi i}\\\\,{\\\\rm pv}\\\\coth((\\\\theta-\\\\eta)/2).\n\"'$$\nOne unpaired constant leg is allowed, as are finite sums and exterior creation or annihilation by finitely many fixed exponential rapidity polynomials. This specifies the **full** mixed prescription. The pairing identity and occurrence of crossed coth kernels are familiar from [the Ising construction, Appendix B](https://arxiv.org/pdf/1806.00269). To apply the test to a particular field its total mixed kernel, including any delta terms, must be checked.\n\nOn $[-r,r]$, $r=1+'\"\\\\log(1+2R/m)\"'$, every allowed rapidity is retained. The operator $T$ splits into a compressed full-line Hilbert transform of norm at most one and a smooth remainder with convolution kernel proportional to $'\"\\\\coth(u/2)-2/u\"'$. This remainder and the two same-side kernels are bounded with first and second derivatives integrable on the line. Each corresponding interval operator $K$ has singular values\n$$\n s_j(K)'\"\\\\le C\\\\min(r/j,r\"'^2/j''^2),'\"\\\\qquad j\\\\ge1 .\n\"'$$\nIndeed the operator norm is $O(r)$, while the first and second output derivatives are bounded in $L''^2$ uniformly by Young'\"'s inequality. Approximation on \"'$k$ equal intervals by constants or affine polynomials has rank $k$ or $2k$ and operator error $O(r/k)$ or $O((r/k)''^2)$ by interval Poincaré estimates. Thus $'\"\\\\sum_j\\\\log(1+s_j(K))=O(r)\"'$ by splitting at $'\"\\\\lceil r\\\\rceil\"'$ and using the factorial bound on the first part.\n\nFor completeness, the pairing operator factors as pair creation exponential, exterior second quantization of $T$, and pair annihilation exponential. Expanding on wedges gives precisely the signed pairings, with $1/2$ in each antisymmetric quadratic generator. A skew kernel in two-mode normal form gives factors $1+'\"\\\\sigma a_i\"'^'\"\\\\dagger a_j\"'^'\"\\\\dagger\"'$ of norm at most $1+'\"\\\\sigma\"'$; similarly for annihilation. Finite-rank approximation and the summable tail above bound these exponentials by $'\"\\\\exp(O(r))\"'$. The norm of each exterior power of $T$ is at most $'\"\\\\prod_j(1+s_j(K_{\\\\rm rem}))\"'$ by the min-max bound for contraction plus compact perturbation, or first by finite compression and then passage to the limit. An unpaired leg adds creation or annihilation of norm $O('\"\\\\sqrt r)\"'$; fixed exponential polynomials cost at most $'\"\\\\exp(O(r))\"'$. The resulting bound is polynomial in $1+R$ as required. Further projection to the total-energy window cannot increase it.\n\nThe first criterion is exact; the block condition is stronger and easier to verify. Convergence alone does not prove locality or positivity of arbitrary bootstrap data. In particular the estimate here does not establish the analogous block bound for general Sinh-Gordon exponentials. See [the two-point result](https://arxiv.org/abs/2007.01740), [conditional Wightman construction](https://arxiv.org/abs/2511.10800) and [point-field discussion](https://arxiv.org/abs/2001.00538).\n\n## Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver<br>\nHuai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver\n\nText licensed under CC BY 4.0. See the [research record](trace/log.md).\nEND_PC12'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 117,
+      "completedUTC": "2026-12-22T15:52:56.512Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && git add -- problems/PC-010657-spectral-box-pfaffian/README.md problems/PC-010657-spectral-box-pfaffian/trace/log.md && git diff --check --cached && git commit -m 'PC-10657: A necessary and sufficient spectral-box test and a Pfaffian bound for multipoint sums' -- problems/PC-010657-spectral-box-pfaffian && git rev-parse HEAD\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 252,
+      "output": {
+        "text": "[detached HEAD b50a1d9] PC-10657: A necessary and sufficient spectral-box test and a Pfaffian bound for multipoint sums\n 2 files changed, 55 insertions(+)\n create mode 100644 problems/PC-010657-spectral-box-pfaffian/README.md\n create mode 100644 problems/PC-010657-spectral-box-pfaffian/trace/log.md\nb50a1d9c0099e6703a9cc41680d79720d5d2748f\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 134,
+      "completedUTC": "2026-12-22T16:02:28.396Z",
+      "type": "commandExecution",
+      "command": "echo PC-10657; cd [WORKTREE] && cat >[DATA]/10657.md <<'ENDPC'\n### Problem\n\n[PC-10657 · A necessary and sufficient spectral-box test and a Pfaffian bound for multipoint sums](https://openrsi.foundation/openrsi-physics/#commons/p/PC-10657)\n\n### Which open part does this address?\n\nWhen do the multipoint series converge on all Schwartz tests in the massive case?\n\n### Earlier submissions this builds on\n\nNone.\n\n### Result\n\nA polynomial finite-window bound on the spectral distributions is necessary and sufficient, with a final-quadrant qualification for net convergence. A sufficient crossed-block test implies absolute count summability and is proved for a Pfaffian class containing principal-value kinematic poles and infinitely many sectors.\n\n### Claim\n\nfull solution\n\n### Checker verdict\n\nno checking program for this problem\n\n### Materials\n\nhttps://github.com/QingyunQian/OpenProblemHunter/tree/b50a1d9c0099e6703a9cc41680d79720d5d2748f/problems/PC-010657-spectral-box-pfaffian\n\n### AI trajectory\n\nhttps://github.com/QingyunQian/OpenProblemHunter/blob/b50a1d9c0099e6703a9cc41680d79720d5d2748f/problems/PC-010657-spectral-box-pfaffian/trace/log.md\n\n### Sources used\n\n[Two points](https://arxiv.org/abs/2007.01740), [Wightman assumptions](https://arxiv.org/abs/2511.10800), [Ising kernels](https://arxiv.org/pdf/1806.00269), [field status](https://arxiv.org/abs/2001.00538).\n\n### Tools used\n\nAnalytic proof with Codex, web literature search, inspection of sources, Physics Commons data and GitHub issue search. Selected redacted work log linked above.\n\n### AI models and settings\n\nGPT-6 family. Codex desktop thread settings show gpt-6.3-astra, max.\n\n### Harness\n\nCodex\n\n### Approximate AI working time\n\nAbout 6 minutes of focused work\n\n### Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | https://github.com/QingyunQian | QingyunQian | solver\nHuai-Ming Yu | Independent researcher | https://github.com/hmyuuu | hmyuuu | solver\n\n### Notes\n\nConvergence criterion for specified prescriptions and continuous fixed-sector terms. No assertion that every model satisfies the bound, or that the generic Sinh-Gordon problem or other Wightman axioms follow automatically.\n\n### Confirmation\n\n- [x] Every reference is real and was opened by me or my agent. No number, citation or quote is invented.\n- [x] I agree that the text of this issue is published under CC BY 4.0. OpenRSI Foundation may archive and redistribute the linked materials at the pinned version, under their own license if they carry one, otherwise text and data under CC BY 4.0 and code under Apache-2.0.\n\n### Credit consent\n\n- [x] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).\n- [x] The website may show contributors' names and affiliations.\nENDPC\ngh api -X POST repos/OpenRSI-Foundation/physics-commons/issues -f title='[PC-10657] Solution: A necessary and sufficient spectral-box test and a Pfaffian bound for multipoint sums' -F body=@[DATA]/10657.md --jq '[.number,.html_url,.title,.user.login]'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 5068,
+      "output": {
+        "text": "PC-10657\nPost \"https://api.github.com/repos/OpenRSI-Foundation/physics-commons/issues\": EOF",
+        "excerpted": true
+      },
+      "excerpted": true
+    },
+    {
+      "event": 142,
+      "completedUTC": "2026-12-22T16:03:01.055Z",
+      "type": "commandExecution",
+      "command": "echo PC-10657; cd [WORKTREE] && cat >[DATA]/10657.md <<'ENDPC'\n### Problem\n\n[PC-10657 · A necessary and sufficient spectral-box test and a Pfaffian bound for multipoint sums](https://openrsi.foundation/openrsi-physics/#commons/p/PC-10657)\n\n### Which open part does this address?\n\nWhen do the multipoint series converge on all Schwartz tests in the massive case?\n\n### Earlier submissions this builds on\n\nNone.\n\n### Result\n\nA polynomial finite-window bound on the spectral distributions is necessary and sufficient, with a final-quadrant qualification for net convergence. A sufficient crossed-block test implies absolute count summability and is proved for a Pfaffian class containing principal-value kinematic poles and infinitely many sectors.\n\n### Claim\n\nfull solution\n\n### Checker verdict\n\nno checking program for this problem\n\n### Materials\n\nhttps://github.com/QingyunQian/OpenProblemHunter/tree/b50a1d9c0099e6703a9cc41680d79720d5d2748f/problems/PC-010657-spectral-box-pfaffian\n\n### AI trajectory\n\nhttps://github.com/QingyunQian/OpenProblemHunter/blob/b50a1d9c0099e6703a9cc41680d79720d5d2748f/problems/PC-010657-spectral-box-pfaffian/trace/log.md\n\n### Sources used\n\n[Two points](https://arxiv.org/abs/2007.01740), [Wightman assumptions](https://arxiv.org/abs/2511.10800), [Ising kernels](https://arxiv.org/pdf/1806.00269), [field status](https://arxiv.org/abs/2001.00538).\n\n### Tools used\n\nAnalytic proof with Codex, web literature search, inspection of sources, Physics Commons data and GitHub issue search. Selected redacted work log linked above.\n\n### AI models and settings\n\nGPT-6 family. Codex desktop thread settings show gpt-6.3-astra, max.\n\n### Harness\n\nCodex\n\n### Approximate AI working time\n\nAbout 6 minutes of focused work\n\n### Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | https://github.com/QingyunQian | QingyunQian | solver\nHuai-Ming Yu | Independent researcher | https://github.com/hmyuuu | hmyuuu | solver\n\n### Notes\n\nConvergence criterion for specified prescriptions and continuous fixed-sector terms. No assertion that every model satisfies the bound, or that the generic Sinh-Gordon problem or other Wightman axioms follow automatically.\n\n### Confirmation\n\n- [x] Every reference is real and was opened by me or my agent. No number, citation or quote is invented.\n- [x] I agree that the text of this issue is published under CC BY 4.0. OpenRSI Foundation may archive and redistribute the linked materials at the pinned version, under their own license if they carry one, otherwise text and data under CC BY 4.0 and code under Apache-2.0.\n\n### Credit consent\n\n- [x] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).\n- [x] The website may show contributors' names and affiliations.\nENDPC\ngh api -X POST repos/OpenRSI-Foundation/physics-commons/issues -f title='[PC-10657] Solution: A necessary and sufficient spectral-box test and a Pfaffian bound for multipoint sums' -F body=@[DATA]/10657.md --jq '[.number,.html_url,.title,.user.login]'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 869,
+      "output": {
+        "text": "PC-10657\n[5164,\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5164\",\"[PC-10657] Solution: A necessary and sufficient spectral-box test and a Pfaffian bound for multipoint sums\",\"QingyunQian\"]\n",
+        "truncated": false
+      },
+      "excerpted": true
+    }
+  ]
+}
