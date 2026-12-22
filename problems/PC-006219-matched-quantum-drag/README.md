@@ -1,11 +1,11 @@
-# PC-6219 · An infrared Drude instability and matched quantum drag in the stable order of limits
+# PC-6219 · Long-wave Drude instability and conditional drag coefficients in matched conventions
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver\
 Huai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver
 
-For identical local Drude half-spaces with full retardation, the infinitely extended system has an infrared obstruction to stationarity. In the symmetric frame there is an exponentially growing TM mode for every nonzero subluminal plate speed if arbitrarily long waves are allowed. Taking low speed at fixed infrared cutoff first instead gives explicit cubic coefficients with electric and magnetic losses. For the damped dipole we give intrinsic and induced coefficients with static dressing and the pairwise work balance.
+At imposed speeds the infinite retarded local Drude model admits a growing TM mode at arbitrarily small nonzero speed. We derive the parallel branch scaling. For a stationary regulated calculation we extract the cubic coefficient on a fixed wave-number annulus before removing cutoffs. A normalization audit identifies a factor four in the TE channel and splits the dilute dipole ratio $30/7$ into a noise factor $2$ and a spatial integral ratio $15/7$. A Cartesian derivative calculation checks the latter independently. We also compare intrinsic and induced dipole loss with the equilibrium-noise prescription.
 
-The instability concerns the linear, fully retarded infinite system at imposed velocities. The stationary plate coefficient uses the opposite order of limits. No stationary drag is assigned to a growing mode.
+The plate coefficient is conditional. We assume a stationary retarded solution for the retained modes at each sufficiently small speed, with a well-defined Drude field and current sector. We have not established stability for every retained wave vector. The infrared instability result does not use this assumption.
 
 [Proof](proof.md) · [Research log](log.md) · [Selected tool records](trace/events.jsonl)
 
@@ -34,3 +34,11 @@ Original text and data under CC BY 4.0. Original code under Apache-2.0.
 ## Additional checks after submission
 
 The [infrared scaling supplement](infrared-scaling.md) derives the low-speed edge of the unstable parallel TM branch and its peak growth. It includes a [field transfer calculation](skin.py) and [twelve test cases](skin-output.txt). The [redacted research records](trace/research-commands.jsonl) and [archive guide](../../evidence/2026-12-20-cross-field/README.md) give additional context on the work leading to the original submission.
+
+[Matched coefficients](matching.md) · [Exact checks](coefficients.py) · [Output](coefficients.txt). Run python3 -B coefficients.py with SymPy 1.14.0.
+
+- [Høye and Brevik, Eqs. 64–66](https://arxiv.org/pdf/1403.6635)
+- [Volokitin and Persson, Eqs. 22–23](https://arxiv.org/pdf/0807.1004)
+- [Dedkov, Eqs. 15–20](https://www.mdpi.com/2624-8174/6/1/2)
+- [Dipole comparison, version 2](https://arxiv.org/pdf/2501.17793v2)
+- [Dilute comparison, version 1](https://arxiv.org/pdf/2601.13265v1)

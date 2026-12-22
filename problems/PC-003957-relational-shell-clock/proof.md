@@ -1,6 +1,8 @@
 # PC-3957 · A pulse-defined quantum clock in a constrained weak field
 
-**Construction.** Reduce a nonradiating sector using material labels and a reference clock, then quantize the detector records. Both pulses, including their reception events, are part of the observable. The benchmark below has a quantum material source in a superposition of two spatial configurations and a finite quantum clock. It permits a joint phase-sensitive measurement as well as an elapsed-time distribution. The construction requires no unitary change of embedding on a matter-field Fock space.
+**Partial construction.** We establish the clock marginal for a stationary commuting source in a specified finite-clock model. The linearized static constraints determine the redshift. We assume the clock Hilbert space and its phase measurement. We do not derive their full quantum record algebra or a radius-changing physical instrument from the gravitational symplectic form.
+
+[Aharonov et al. (1990), Eqs. (19)–(20)](https://doi.org/10.1103/PhysRevLett.64.2965) already use different shell radii to control proper-time evolution and coherent recombination. [Móller et al. (2024), Sections 2.4–2.5](https://quantum-journal.org/papers/q-2024-02-12-1248/) already treat operationally defined events in superposed shell geometries. The addition here is a finite-radius reference protocol with two signal legs, an explicit cancellation of the variable travel delay and of the slicing endpoint contributions, and a finite-bandwidth clock response with a tail bound. The interference extension requires extra apparatus assumptions.
 
 Use $c=\hbar=1$, signature $-+++$ and keep first order in weak fields. The example uses stationary, narrow source packets, slow matter, a light test apparatus and ideal timing signals. We separate these approximations from linearization. The aim is a controlled sector in which all the indicated records are defined, without identifying independently gauge-fixed canonical wave functions.
 
@@ -73,28 +75,22 @@ The source phases are accumulated with the same apparatus section convention, e.
 ## 3. Probability law and classical limit
 
 Use levels $E_k=2\pi k/P$ for $0\le k<d$, and the phase readout
-$F(dt)=|t)(t|\,dt/P$ on $[0,P)$, with $|t)=\sum_k e^{-iE_k t}|k\rangle$. Integration gives the identity. Initialize the clock in $|0)/\sqrt d$, with the round ket meaning zero phase. For a source effect $Q$ and clock interval $B$, the physical effect pulled back to the start is
-
+$F(dt)=|t)(t|\,dt/P$ on $[0,P)$, with $|t)=\sum_k e^{-iE_k t}|k\rangle$. Integration gives the identity. Initialize the clock in $|0)/\sqrt d$, with the round ket meaning zero phase. For the operational claim restrict $Q$ to effects diagonal in the radius label, including $Q=I$. The adopted clock measurement and (2) give, for $A_s(t)=(Pd)^{-1/2}\sum_k e^{iE_k(t-\tau_s)}$,
 $$
-\mathcal E_{Q,B}=U_T^\dagger[Q\otimes F(B)]U_T .
-$$
-
-This defines positive normalized probabilities for all input density matrices. In the product preparation above, put
-$A_s(t)=(Pd)^{-1/2}\sum_k e^{iE_k(t-\tau_s)}$.
-The joint density and the elapsed-time marginal are
-
-$$
-p(Q,t)=\sum_{s,u} b_s b_u^*e^{-i(\theta_s-\theta_u)}Q_{us} A_s(t) A_u(t)^*,
-$$
-
-$$
-p(t)=\sum_s |b_s|^2
+p(t)=\sum_s |b_s|^2 |A_s(t)|^2
+=\sum_s |b_s|^2
 \frac{\sin^2[\pi d(t-\tau_s)/P]}
-{Pd\sin^2[\pi(t-\tau_s)/P]} .
-\tag{3}
+{Pd\sin^2[\pi(t-\tau_s)/P]} . \tag{3}
 $$
 
-The removable singularity is interpreted by continuity. A coherent source analysis in a rotated basis can reveal the cross term. Ignoring the source gives a mixture of translated response functions, generally different from a single response shifted by an average potential. The analogous ideal elapsed-time observable in this sector is $\sum_s\tau_sP_s$ and its spectral probabilities are the two weights. Equation (3) specifies the actual finite clock noise.
+**Conditional extension.** At a common station time after the later stop assume frozen clock storage, and normalized apparatus states $|g_s\rangle$ including both trigger times, emitted fields and any which-radius environment. Suppose the only residual action on the clock is (2) and these records do not resolve its internal level. Then the outgoing state has branches $b_se^{-i\theta_s}|s\rangle|g_s\rangle e^{-iH_C\tau_s}|0)/\sqrt d$. Include any accumulated storage, source transport and reference phases in $\theta_s$. Tracing out the records gives the hypothetical common-readout density
+$$
+p(Q,t)=\sum_{s,u} b_s b_u^*e^{-i(\theta_s-\theta_u)}
+  Q_{us}\langle g_u|g_s\rangle A_s(t)A_u(t)^* .
+$$
+An apparatus resolving the arrival times can make the records orthogonal. Then no rotation of the source alone restores the cross term. For a hypothetical coherent analyser use rows $(e^{i\vartheta_1},\pm e^{i\vartheta_2})/\sqrt2$ on the two radius branches at that same final time. The cross term contains the phase $\vartheta_1-\vartheta_2-\theta_1+\theta_2+\arg\langle g_2|g_1\rangle$ in addition to the input and clock phases. The ideal example takes equal records and $\vartheta_s=\theta_s$. A conditional eraser with effect $G$ replaces the overlap by $\langle g_u|G|g_s\rangle$ including its diagonal success factors, with normalization only after summing the successful outcomes. An unconditional unitary on orthogonal records alone cannot implement this erasure. We do not construct an analyser or eraser from the linearized constraints. Only (3) is needed for the clock readout.
+
+The removable singularity is interpreted by continuity. A common coherent analyser with nonzero record overlap can in principle reveal a cross term. Ignoring the source gives a mixture of translated response functions, generally different from a single response shifted by an average potential. The analogous ideal elapsed-time observable in this sector is $\sum_s\tau_sP_s$ and its spectral probabilities are the two weights. Equation (3) specifies the actual finite clock noise.
 
 For elapsed time rather than phase choose a period longer than the known interval range and fix an unwrapping window. Alternatively subtract the known reference advance and read the small signed residual within a single period. The chance of circular error exceeding $0<\eta<P/2$ on one branch is at most $1/[d\sin^2(\pi\eta/P)]$. Thus the response is an approximate identity, and a localized classical source gives a point at its ordinary proper time in the ideal-resolution limit. At finite bandwidth the same branch gives exactly the calibrated classical-interval response. The mathematical sharp-clock limit should be taken within the hierarchy, e.g. restoring $\hbar$ in the levels and taking $d\to\infty$ with $\hbar d$ bounded and with rate errors below the desired resolution. It would be inconsistent to grow clock gravitating energy without bound at fixed geometry.
 
@@ -112,7 +108,7 @@ In particular take a genuinely tilted slicing $t'=t+\xi^0_s(t,r)$, $r'=r$, vanis
 $1+\Phi_s(0)-\partial_t\xi^0_s$.
 The new endpoint separation includes $+\xi^0_s(t_1,0)-\xi^0_s(t_0,0)$, cancelling the integrated derivative. A computation holding the coordinate endpoints fixed misses that term. The argument allows branch-dependent changes, since both the lapse and the endpoints are then functions of the same commuting source projectors. The equality is an operator equality before taking expectations.
 
-More explicitly, the reduced coordinates are integration constants of the histories, with clock data on the first reception section. The material radius labels, reference interval and initial pointer are invariant under changes of intermediate embedding. In the unreduced histories the pullback of an effect to these data is constant along the gauge directions just checked. The free source phases can be defined by the reduced action between corresponding material sections, or by the stationary generator normalized to the same reference time as above. Under a new basis convention for endpoint kets $W_i,W_f$, the represented map is $W_f U_T W_i^\dagger$ and state and effects transform at their respective endpoints. All Born probabilities agree. One must transform a recombination effect too if the endpoint convention changes its phases. This is quantization on the same reduced record algebra, rather than a claim of unitary equivalence between arbitrary gauge-fixed field quantizations.
+The cancellation proves invariance of the two elapsed times and thus of (3) in the adopted apparatus model. Clock preparations, effects and any conditional analyser must be referred to matched material sections. A basis change $W_i,W_f$ at the endpoints represents the assumed evolution by $W_fU_TW_i^\dagger$, with corresponding transformation of states and effects. This elementary covariance is conditional on a single record model. It does not prove gauge invariance for independently quantized radius-changing effects.
 
 The [linearized-gravity discussion of gauge dependence](https://arxiv.org/abs/2103.08044) and [time and causality review](https://arxiv.org/abs/2609.22890) motivate this distinction. [Torre and Varadarajan](https://arxiv.org/abs/hep-th/9811222) show why generic spacelike embeddings cannot simply be represented by unitary functional evolution on one ordinary Fock space. No such step is needed. Only the finite set of relational degrees of freedom is quantized after reduction, and representatives of the constraints reconstruct spacetime fields in a chosen chart. This construction does not provide a functional evolution for propagating quantum fields or noncommuting, rapidly moving sources. [Quantum clock comparisons](https://arxiv.org/abs/2209.07638) and [the gravitational influence of clock energies](https://arxiv.org/abs/1507.01955) are relevant precedents.
 
@@ -120,5 +116,5 @@ The [linearized-gravity discussion of gauge dependence](https://arxiv.org/abs/21
 
 [The check](verify.py) integrates the central lapse and the transformed incoming null rays with $t'=t+\mu(1-r^2/D^2)^2\,2\sin(.41t+.17)$ in dimensionless units. It uses the metric with linear coefficients but performs the square roots and coordinate changes without expanding them, to test the order of the approximation. Those higher powers are not second-order gravity predictions.
 
-For $T=63,D=9,R_1=1,R_2=2,\mu=.0004$ the first-order intervals are $62.9776$ and $62.9902$. The transformed and original integrals agree to $10^{-11}$ or better, while fixing the old coordinate endpoints gives spurious changes about $0.000263$. Halving $\mu$ reduces the linearization error by about a factor four. A separate 24-level matrix exponential with a one-unit phase period and 4096 outcome bins checks the marginal, normalization and coherent joint formula. Here each bin is a discrete covariant phase sample, with the known whole-cycle reference advance restored separately. The phase-compensated plus probability is about $.91338$ for the specified superposition, versus $.5$ for its dephased counterpart. [Full output](check_output.txt) also tests the sharp-clock concentration. These are dimensionless consistency checks, without an experimental sensitivity claim.
+For $T=63,D=9,R_1=1,R_2=2,\mu=.0004$ the first-order intervals are $62.9776$ and $62.9902$. The transformed and original integrals agree to $10^{-11}$ or better, while fixing the old coordinate endpoints gives spurious changes about $0.000263$. Halving $\mu$ reduces the linearization error by about a factor four. A separate 24-level matrix exponential with a one-unit phase period and 4096 outcome bins checks the marginal, normalization and coherent joint formula. Here each bin is a discrete covariant phase sample, with the known whole-cycle reference advance restored separately. In the auxiliary model with equal gating records the phase-compensated plus probability is about $.91338$ for the specified superposition, versus $.5$ for its dephased counterpart. [Full output](check_output.txt) also tests the sharp-clock concentration. These are dimensionless consistency checks, without an experimental sensitivity claim.
 

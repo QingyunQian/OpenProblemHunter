@@ -1,0 +1,4 @@
+lateral 945/256 half space 135/256
+geometry ratio 15/7 combined 30/7
+TE 1/2048 Eq.20 1/8192
+induced 18 equilibrium 135/4 v2 135/2

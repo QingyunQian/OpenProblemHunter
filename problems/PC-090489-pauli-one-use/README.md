@@ -3,6 +3,8 @@
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver\
 Huai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver
 
+Earlier work stated the hashing optimum and supplied the ZZ code and its rate. See [the priority comparison](proof.md#priority-convention-and-proof-status). Our contribution is the all-directions radial upper bound, the extension to an individual multiqubit Pauli line and rational certificates at two supplied examples.
+
 For every qubit Pauli law $p$, the optimized one-use coherent information is exactly $\max(0,1-H(p))$. A positive-part trace representation makes the even environment entropy loss a mixture of binary entropy losses. The radial series then has at most one sign change. This also solves bias optimization along a single Pauli string in any multiqubit Pauli mixture. At $(.700,.280,.010,.010)$ and $(.684,.300,.008,.008)$, one use gives zero while two uses achieve over 0.00215382 and 0.00133283 bits/use respectively.
 
 The optimization is complete for one use. The general regularized quantum capacity remains open.
@@ -19,6 +21,9 @@ diff -u check_output.txt actual.txt
 ~~~
 
 ## Sources
+
+- [Bausch and Leditzky, v1, Eq. (32)](https://arxiv.org/pdf/1910.00471v1)
+- [Sidhardh, Alimuddin and Banik, v2, Eqs. (8), (11)–(12) and Fig. 6](https://arxiv.org/pdf/2201.03958v2)
 
 - [PC-90489](https://openrsi.foundation/openrsi-physics/#commons/p/PC-90489)
 - [Proposal #3647](https://github.com/OpenRSI-Foundation/physics-commons/issues/3647)

@@ -27,3 +27,5 @@ python3 -Bu sinks.py 24
 ```
 
 Text and data CC BY 4.0. Code Apache-2.0.
+
+Partial progress. The deterministic alternating mode and the analysis of convergence from two boundaries precede this work. The [comparison](proof.md#3-the-other-boundary-has-an-alternating-response) isolates the stochastic transfer corrections and history-tilt criterion. Tail triviality and the weighted boundary condition for the actual inertial-range laws remain unproved.

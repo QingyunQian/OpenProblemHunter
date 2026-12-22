@@ -24,6 +24,11 @@ a { color: inherit; text-decoration: none; }
 :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
 
 #particles { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; }
+#formula {
+  position: fixed; left: 73%; top: 24%; z-index: -1; transform: translateX(-50%);
+  color: #ffb347; font-size: 30px; white-space: nowrap; opacity: 0; transition: opacity .6s;
+}
+#formula.on { opacity: 1; }
 
 /* Header */
 header {
@@ -114,6 +119,7 @@ footer a:hover { color: var(--green); }
 
 @media (max-width: 800px) {
   .brand { font-size: 18px; }
+  #formula { left: 50%; top: 12%; font-size: 22px; }
   .stats { grid-template-columns: 1fr 1fr; }
   .stats div { padding: 22px var(--pad); }
   .field { padding: 52svh var(--pad) 60px; background: linear-gradient(transparent 36svh, var(--bg) 50svh); }

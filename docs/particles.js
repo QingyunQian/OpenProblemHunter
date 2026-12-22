@@ -194,6 +194,7 @@
       lo = vec3(0., .62, .22); hi = vec3(.40, 1., .50);
       if (tag == 1.) { lo = vec3(.80, .38, 0.); hi = vec3(1., .82, .40); }
       if (tag == 2.) { lo = vec3(.05, .35, .85); hi = vec3(.50, .80, 1.); }
+      if (tag == 7.) { lo = vec3(.85, .30, 0.); hi = vec3(1., .66, .22); }
     }
 
     vec4 plane(vec3 p, out float size, out float glow) {
@@ -313,6 +314,7 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const sections = [...document.querySelectorAll('[data-shape]')];
   const links = [...document.querySelectorAll('#nav a')];
+  const formula = document.getElementById('formula');
 
   function resize() {
     const ratio = Math.min(devicePixelRatio || 1, 2);
@@ -342,6 +344,7 @@
       from = to; to = next; morph = still.matches ? 1 : 0;
     }
     links.forEach(a => a.classList.toggle('on', a.hash === '#' + next));
+    formula.classList.toggle('on', to === 'st' && morph === 1);
 
     attribute('a', clouds[from], 4);
     attribute('b', clouds[to], 4);

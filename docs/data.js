@@ -1228,8 +1228,8 @@ window.RESULTS = {
   },
   {
    "key": "qp",
-   "name": "Quantum physics",
-   "nav": "Quantum physics",
+   "name": "General Quantum Physics",
+   "nav": "General quantum",
    "intro": "Quantum chaos, many-body scars, measurement and the quantum–classical boundary.",
    "accepted": 63,
    "gradeA": 4,

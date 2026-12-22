@@ -1,4 +1,4 @@
-# An infrared Drude instability and matched quantum drag in the stable order of limits
+# Long-wave Drude instability and conditional drag coefficients in matched conventions
 
 Qingyun Qian and Huai-Ming Yu
 
@@ -12,7 +12,9 @@ A bilinear exchange with harmonic time factor at frequency $K v$ creates two exc
 
 Count each unordered pair once. Momentum transfer is $\hbar K$ and the heat deposited in the two ports is $\hbar\omega$ and $\hbar\omega'$. Therefore the sum of the heat currents is exactly $v$ times the drag at this nonrelativistic order, including emission to vacuum. In a product of linear low-frequency losses each receives half by the symmetry of $\omega(Kv-\omega)$.
 
-## Two plates
+## Two plates under a stationary-sector hypothesis
+
+The plate coefficient is conditional. We assume a stationary retarded solution for the retained modes at each sufficiently small speed, with a well-defined Drude field and current sector. We have not established stability for every retained wave vector. The infrared instability result does not use this assumption.
 
 For each polarization use the evanescent surface response $r$ (Fresnel reflection), propagation $e^{-\kappa a}$ and the geometric series of round trips. With $k=|\mathbf k|$, $K=k_x>0$, $\kappa=\sqrt{k^2-\omega^2/c^2}$, the resulting leading-order integrand for stress is
 $$
@@ -29,7 +31,9 @@ $$
 $$
 Here $e^{-u}/(1-e^{-u})^2=\sum_{m\ge1}me^{-mu}$. Single traversal replaces $\zeta(5)$ by 1. Taking the electrostatic approximation first removes TE. These changes persist when those approximations are made, independently of microscopic versus macroscopic language.
 
-On a fixed annulus $0<k_{\min}\le k\le k_{\max}$ the expansion is uniform because $\omega\le kv$ and neither static denominator vanishes. This is also a prescription with a finite set of lateral modes in a periodic box without the uniform mode. The low-speed anomalous interval shrinks away from every finite-frequency resonance, with nonzero Drude relaxation. The coefficient integrals have infrared radial behavior $O(k^3)$ and $O(k)$ respectively and converge as the cutoffs are removed.
+Fix $0<k_{\min}\le k\le k_{\max}$. The steady input-output formula assumes stability of the retarded evolution, also outside the anomalous interval. It cannot be inferred from the static scattering denominators. The unpinned Drude polarization has a free displacement coordinate. For example, regularize its response by replacing $-\omega^2-i\nu\omega$ with $\Omega_p^2-\omega^2-i\nu\omega$ in the oscillator denominator, where $\Omega_p$ here is a pinning frequency. Prescribe the unpinned retarded response by taking $\Omega_p\downarrow0$ at each positive rest frequency, before the $v$ expansion. Take endpoint values by one-sided limits. Use only physical fields, charge and currents, factoring out static displacements invisible to them. We require the resulting stationary sector to exist. This is a prescription for the kernel, with no assertion of convergence of stationary states of pinned systems.
+
+Now set $\omega=sKv$, $0<s<1$. On this compact annulus the two Drude Fresnel expansions at zero frequency have bounded remainders (multiply the TM numerator and denominator by $1/\epsilon$). The TE static round-trip denominator is one and the TM one is bounded below by $1-e^{-2ak_{\min}}$. Thus the expansion of the kernel is uniform at fixed cutoffs including the endpoint limits. Only after extracting the coefficient do we integrate down to zero and up to infinity, using radial behavior $O(k^3)$ and $O(k)$ at zero and exponential decay at infinity. No uniform stability in $k_{\min}$ or infinite-system steady stress follows. See the [normalization audit](matching.md).
 
 ## An obstruction if infinite extent is imposed first
 

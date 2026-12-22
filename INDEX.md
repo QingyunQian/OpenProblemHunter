@@ -2,7 +2,7 @@
 
 Every directory in [`problems/`](problems/) by field, with its Physics Commons status on 22 December 2026, followed by our other graded or pending submissions. The scope that counts is the one stated in each directory.
 
-[Quantum Information & Quantum Computation](#quantum-information--quantum-computation) · [Quantum physics](#quantum-physics) · [Atomic & optical](#atomic--optical) · [Condensed matter](#condensed-matter) · [Statistical & soft matter](#statistical--soft-matter) · [Math physics & dynamics](#math-physics--dynamics) · [Gravitation & cosmology](#gravitation--cosmology) · [High energy & nuclear](#high-energy--nuclear) · [Packings & geometry](#packings--geometry) · [Biophysics & interdisciplinary](#biophysics--interdisciplinary) · [Independent checks](#independent-checks)
+[Quantum Information & Quantum Computation](#quantum-information--quantum-computation) · [General Quantum Physics](#general-quantum-physics) · [Atomic & optical](#atomic--optical) · [Condensed matter](#condensed-matter) · [Statistical & soft matter](#statistical--soft-matter) · [Math physics & dynamics](#math-physics--dynamics) · [Gravitation & cosmology](#gravitation--cosmology) · [High energy & nuclear](#high-energy--nuclear) · [Packings & geometry](#packings--geometry) · [Biophysics & interdisciplinary](#biophysics--interdisciplinary) · [Independent checks](#independent-checks)
 
 ## Quantum Information & Quantum Computation
 
@@ -275,7 +275,7 @@ Not in `problems/` (71). These link to their materials in other repositories or 
 | [PC-90486](https://github.com/hmyuuu/OP/tree/8bdff4f10e22a063d820ef467ec957f3a7aea78a/problems/PC-90486) | Exact order-nine minimal-support AME frontier N(9) = 10 | Under review | [#4587](https://github.com/OpenRSI-Foundation/physics-commons/issues/4587) |
 | [PC-90513](https://github.com/hmyuuu/OP/blob/8bdff4f10e22a063d820ef467ec957f3a7aea78a/problems/PC-90513/proof.md) | Constant bounded degree (exact <= 18, approximate <= 3) with polynomial quantum query complexity on binary inputs | Under review | [#4503](https://github.com/OpenRSI-Foundation/physics-commons/issues/4503) |
 
-## Quantum physics
+## General Quantum Physics
 
 | Problem | Result | Status | Submission |
 | :--- | :--- | :--- | :--- |
@@ -858,7 +858,9 @@ Not in `problems/` (5). These link to their materials in other repositories or i
 | [PC-6226](problems/PC-006226-gravity-cut-to-log/) | A double residue of the large-shift coefficient and a constraint on integrated scale logarithms | Under review | [#5009](https://github.com/OpenRSI-Foundation/physics-commons/issues/5009) |
 | [PC-6227](problems/PC-006227-chiral-cut-minor-rule/) | A projected-minor rule for gravity cuts at chiral infinity | Under review | [#5035](https://github.com/OpenRSI-Foundation/physics-commons/issues/5035) |
 | [PC-6238](problems/PC-006238-supergravity-double-copy-obstruction/) | A fixed analytic supergravity outside finite algebraic double copies | Grade B | [#1631](https://github.com/OpenRSI-Foundation/physics-commons/issues/1631) |
+| [PC-6240](problems/PC-006240-finite-order-double-copy-test/) | A recursive classification by obstruction matrices | No submission | — |
 | [PC-6244](problems/PC-006244-two-loop-relative-period-kernels/) | A common generating system from ordinary relative periods | Under review | [#4999](https://github.com/OpenRSI-Foundation/physics-commons/issues/4999) |
+| [PC-6588](problems/PC-006588-spinor-boundary-gravity/) | A residue geometry for Einstein trees | No submission | — |
 | [PC-7465](problems/PC-007465-boundary-residue-dual-reconstruction/) | Boundary coefficients from a dual of ordinary factorization | Under review | [#5002](https://github.com/OpenRSI-Foundation/physics-commons/issues/5002) |
 | [PC-7469](problems/PC-007469-traintrack-periods-all-loops/) | A twelve-cycle K3 answer and a period construction at arbitrary length | Under review | [#5001](https://github.com/OpenRSI-Foundation/physics-commons/issues/5001) |
 | [PC-8784](problems/PC-008784-type-ii-counterexample/) | A non-heterotic point with a finite leading trajectory | Under review | [#5043](https://github.com/OpenRSI-Foundation/physics-commons/issues/5043) |
@@ -867,6 +869,7 @@ Not in `problems/` (5). These link to their materials in other repositories or i
 | [PC-9586](problems/PC-009586-ads-frame-copy/) | A differential frame copy with a spin-two pairing | Under review | [#5045](https://github.com/OpenRSI-Foundation/physics-commons/issues/5045) |
 | [PC-12106](problems/PC-012106-six-point-finite-color/) | Analytic six-point superamplitudes at finite color by six gluon projections | Under review | [#5008](https://github.com/OpenRSI-Foundation/physics-commons/issues/5008) |
 | [PC-12437](problems/PC-012437-traintrack-k3-period-basis/) | A beta-series basis for the full three-loop traintrack cut | Under review | [#4997](https://github.com/OpenRSI-Foundation/physics-commons/issues/4997) |
+| [PC-12936](problems/PC-012936-regular-class-s-distance/) | A uniform distance bound for regular class S, including growing twist sectors | No submission | — |
 | [PC-13270](problems/PC-013270-spinodal-pair-transfer/) | A proton-pair harmonic with an explicit spinodal transfer through freeze-out and scattering | Grade C | [#3177](https://github.com/OpenRSI-Foundation/physics-commons/issues/3177) |
 | [PC-90115](problems/PC-090115-six-gluon-slp/) | 41 multiplications or divisions for the alternating six-gluon amplitude | Grade B | [#1686](https://github.com/OpenRSI-Foundation/physics-commons/issues/1686) |
 | [PC-90143](problems/PC-090143-conformal-interface-capacity/) | Asymmetric multi-scalar holography, disproof of Basu–Jejjala upper bound, K-brane closed form, multi-channel free CFTs, and CFT identities | No submission | — |
@@ -899,7 +902,7 @@ Not in `problems/` (3). These link to their materials in other repositories or i
 | Problem | Result | Status | Submission |
 | :--- | :--- | :--- | :--- |
 | [PC-793](problems/PC-000793-finite-coexistence-identifiability/) | Identical finite-cell records with and without bulk fluid coexistence | Grade C | [#3184](https://github.com/OpenRSI-Foundation/physics-commons/issues/3184) |
-| [PC-2134](problems/PC-002134-retinal-peak-controls/) | Matched retinal heat peaks, held-out dependence and the limit of latent-drive identification | Under review | [#4351](https://github.com/OpenRSI-Foundation/physics-commons/issues/4351) |
+| [PC-2134](problems/PC-002134-retinal-peak-controls/) | Retinal heat-peak matching and chronological scores in one recording | Under review | [#4351](https://github.com/OpenRSI-Foundation/physics-commons/issues/4351) |
 | [PC-2140](problems/PC-002140-finite-avalanche-contrasts/) | Three finite interventions separating four avalanche mechanisms on an idealized model array | Grade C | [#3101](https://github.com/OpenRSI-Foundation/physics-commons/issues/3101) |
 | [PC-2187](problems/PC-002187-municipal-workplace-pairs/) | An out-of-year commuter-flow test of workplace pair scaling in 182 Massachusetts municipalities | Under review | [#4359](https://github.com/OpenRSI-Foundation/physics-commons/issues/4359) |
 | [PC-4095](problems/PC-004095-fmo-2des-coherence-vs-vibrations/) | Model-level KMS-calibrated polarization beating-map separation and conditional persistence analysis of FMO 2DES coherences | Grade C | [#3099](https://github.com/OpenRSI-Foundation/physics-commons/issues/3099) |

@@ -6,3 +6,5 @@ The explicit alternating response was derived from the stationary energy current
 
 Selected setup, source, computation and test events are preserved with remote details masked. Wall-clock readings are in the outputs. The record is partial and omits paper retrieval, the final reporting-range edit and the full application transcript.
 The first split-half dispersion calculation also evaluated a held-out statistic on an empty subset when only six rows were supplied. This emitted a divide warning in an unused component. The final analysis splits any batch into two nonempty groups and was checked against the saved output. The reported twelve-trajectory split remains six against six.
+
+Revision. Isolated the prior deterministic mode from the exact stochastic transfer-factor correction. The history-tilt experiments remain finite diagnostics.
