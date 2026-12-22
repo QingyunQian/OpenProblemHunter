@@ -12,7 +12,7 @@ STAGE 0: EXACT SYMBOLIC VERIFICATION (SymPy)
 [PASS] Exact Fock+thermal formula: B_sigma = 4*s^2/(1+2*n_th+2*s^2)^2 * (1/2 + n_th + s^2 - p)
 [PASS] Exact anisotropic even cat formula verified symbolically + 25-digit quadrature (err < 1e-22)
 [PASS] Exact tail IBP constant for |psi(u)|: (2 + 4*e^(-3/2))/u^2 = 2.892521/u^2
-Stage 0 complete in 7.19 s.
+Stage 0 complete in 6.79 s.
 
 ==============================================================================
 STAGE 1: RIGOROUS 30-DIGIT mpmath.iv CERTIFICATION OF GLOBAL DAWSON CONSTANTS
@@ -23,15 +23,16 @@ STAGE 1: RIGOROUS 30-DIGIT mpmath.iv CERTIFICATION OF GLOBAL DAWSON CONSTANTS
        C_off  = sup|psi'| in [1.035370722, 1.037799398]  (tail <= 0.09792)
        C_gain = sup|u*psi'| in [1.040790367, 1.044135554]  (tail <= 0.31250)
        C_var  = sup|2psi+u*psi'| == 2 (exact Fourier proof; interval scan <= 2.0)
-Stage 1 complete in 2.88 s.
+Stage 1 complete in 2.85 s.
 
 ==============================================================================
-STAGE 2: OPTIMAL TEMPORAL FILTER + FULL PARAMETRIC FEASIBILITY REGION
+STAGE 2: DEGREE-13 FILTER GRID + FULL PARAMETRIC FEASIBILITY REGION
 ==============================================================================
-[PASS] Temporal filter d=0.05: flat_SQL*sqrt(eta)=0.011181, opt_h_SQL*sqrt(eta)=0.011113 (ratio=0.9939)
-[PASS] Temporal filter d=0.10: flat_SQL*sqrt(eta)=0.022366, opt_h_SQL*sqrt(eta)=0.022228 (ratio=0.9938)
-[PASS] Temporal filter d=0.20: flat_SQL*sqrt(eta)=0.044764, opt_h_SQL*sqrt(eta)=0.044481 (ratio=0.9937)
-[PASS] Temporal filter d=0.50: flat_SQL*sqrt(eta)=0.112475, opt_h_SQL*sqrt(eta)=0.111644 (ratio=0.9926)
+[PASS] Temporal filter d=0.05: flat_SQL*sqrt(eta)=0.011181, grid_h_SQL*sqrt(eta)=0.011113 (ratio=0.9939)
+[PASS] Temporal filter d=0.10: flat_SQL*sqrt(eta)=0.022366, grid_h_SQL*sqrt(eta)=0.022228 (ratio=0.9938)
+[PASS] Temporal filter d=0.20: flat_SQL*sqrt(eta)=0.044764, grid_h_SQL*sqrt(eta)=0.044481 (ratio=0.9937)
+[PASS] Temporal filter d=0.50: flat_SQL*sqrt(eta)=0.112475, grid_h_SQL*sqrt(eta)=0.111644 (ratio=0.9926)
+feasible cubic, d=0.50, alpha 4.632219269723492 coeffs [ 2.28580837 -0.26625987 -0.80118286  0.44429685] ratio 0.9925214176236572
 
 --- Parametric Detector Operating Region (V_tech = 0.01) ---
   eta=0.05: d=0.03: S*=333.4, V=0.0400, p_min=0.5400 | d=0.05: S*=200.0, V=0.0600, p_min=0.5600 | d=0.10: S*=100.1, V=0.1100, p_min=0.6100 | d=0.20: S*= 50.1, V=0.2102, p_min=0.7102
@@ -58,7 +59,7 @@ STAGE 2: OPTIMAL TEMPORAL FILTER + FULL PARAMETRIC FEASIBILITY REGION
 [PASS] Cat (V=0.0678) x0=2.5, v=0.8, nth=0.05 (sx2=0.38,sp2=0.116): B in [-0.02106,-0.02106], Delta_sys <= 0.00676, N_cert =   903,964
 [PASS] Cat (V=0.0256) x0=2.5, v=0.5, nth=0.00 (sx2=0.45,sp2=0.062): B in [-0.03131,-0.03131], Delta_sys <= 0.00642, N_cert =    98,316
 [PASS] Cat (V=0.0256) x0=3.0, v=0.6, nth=0.00 (sx2=0.70,sp2=0.055): B in [-0.03944,-0.03944], Delta_sys <= 0.00751, N_cert =    61,137
-Stage 2 complete in 0.17 s.
+Stage 2 complete in 0.52 s.
 
 ==============================================================================
 STAGE 3: DISCRETE-ANGLE 7-POINT HEXAGONAL BOCHNER SOS WITNESS (6 ANGLES)
@@ -82,7 +83,7 @@ STAGE 4: END-TO-END MONTE CARLO & ADVERSARIAL NULL STRESS TESTS
 [PASS] Stress 4C (Miscalibrated V_true=0.25 vs V_nom=0.0678): mean=+0.01796 (> 0, 0 false certs)
 [PASS] Quantum 4D-1 (Lossy Fock p=0.80, N=35,000, V=0.0678 + cal errors): mean=-0.05070, upper_99%_CI=-0.02801 < 0 (CERTIFIED!)
 [PASS] Quantum 4D-2 (Decohered Cat x0=2.5, v=0.7, N=80,000, V=0.0678 + cal errors): mean=-0.03446, upper_99%_CI=-0.01289 < 0 (CERTIFIED!)
-Stage 4 complete in 0.59 s.
+Stage 4 complete in 0.58 s.
 
 ==============================================================================
 STAGE 5: NEGATIVE CONTROLS
@@ -93,5 +94,5 @@ STAGE 5: NEGATIVE CONTROLS
 Stage 5 complete in 0.00 s.
 
 ==============================================================================
-ALL STAGES (0-5) PASSED SUCCESSFULLY IN 10.85 s!
+ALL STAGES (0-5) PASSED SUCCESSFULLY IN 10.77 s!
 ==============================================================================

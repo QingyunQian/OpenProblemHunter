@@ -11,7 +11,7 @@ Stages:
   Stage 1: Rigorous 30-digit mpmath.iv certification of global Dawson kernel constants over ALL
            u in (-oo, +oo): psi(u) in [-0.28474945, 1], R_psi, C_off = sup|psi'|,
            C_gain = sup|u*psi'|, and C_var = sup|2*psi + u*psi'| = 2.
-  Stage 2: Variational optimal continuous temporal filter benchmark vs flat boxcar + full
+  Stage 2: Degree-13 temporal filter grid benchmark vs flat boxcar + full
            parametric feasibility region over (eta, S, d, V_tech, N) with explicit calibration
            budgets for realistic lossy/thermal Fock states (down to p=0.65, n_th up to 0.25)
            and decohered Schrodinger cat states (x0=2.0..3.0, visibility v=0.5..1.0).
@@ -319,7 +319,7 @@ def run_stage1():
 
 
 # =============================================================================
-# Stage 2: Optimal Filter Benchmark + Full Parametric Feasibility Region
+# Stage 2: Polynomial grid benchmark + Full Parametric Feasibility Region
 # =============================================================================
 
 def V_flat_iv(eta, S, d, V_tech):
@@ -336,12 +336,12 @@ def S_opt_iv(eta, d):
 def run_stage2(consts):
     t0 = time.time()
     print("=" * 78)
-    print("STAGE 2: OPTIMAL TEMPORAL FILTER + FULL PARAMETRIC FEASIBILITY REGION")
+    print("STAGE 2: DEGREE-13 FILTER GRID + FULL PARAMETRIC FEASIBILITY REGION")
     print("=" * 78)
     mp.mp.dps = 25
     iv.dps = 25
 
-    # 2A. Variational optimal continuous temporal filter benchmark vs flat boxcar
+    # 2A. Degree-13 temporal filter grid benchmark vs flat boxcar
     for d_val in [0.05, 0.10, 0.20, 0.50]:
         L = 14
         M2 = 160
@@ -379,8 +379,22 @@ def run_stage2(consts):
                 best_opt = val
         ratio = best_opt / sql_flat
         assert 0.99 < ratio < 1.0
-        print(f"[PASS] Temporal filter d={d_val:.2f}: flat_SQL*sqrt(eta)={sql_flat:.6f}, opt_h_SQL*sqrt(eta)={best_opt:.6f} (ratio={ratio:.4f})")
+        print(f"[PASS] Temporal filter d={d_val:.2f}: flat_SQL*sqrt(eta)={sql_flat:.6f}, grid_h_SQL*sqrt(eta)={best_opt:.6f} (ratio={ratio:.4f})")
 
+    # A feasible cubic away from the alpha grid. This checks the limitation of that grid.
+    from scipy.optimize import minimize_scalar
+    def cubic(alpha, report=False):
+        Q = (d_val/(4*alpha))*A_imp[:4,:4] + (alpha/d_val)*B_ba[:4,:4]
+        C = Cmat[:,:4]
+        H = np.linalg.solve(Q,C.T)
+        h = H @ np.linalg.solve(C @ H, rhs_con)
+        assert np.linalg.norm(C@h-rhs_con)<2e-12
+        if report:
+            print("feasible cubic, d=0.50, alpha",alpha,"coeffs",h,"ratio",h@Q@h/sql_flat)
+        return float(h@Q@h/sql_flat)
+    assert d_val==0.50
+    fit=minimize_scalar(cubic,bounds=(1/d_val,5/d_val),method='bounded',options={'xatol':1e-11})
+    assert fit.success and cubic(fit.x,True)<ratio
     # 2B. Full Parametric Operating Region (eta, d, S_opt, V_tech) -> certified V, p_min = 1/2 + V
     print("\n--- Parametric Detector Operating Region (V_tech = 0.01) ---")
     V_tech = iv.mpf("0.01")
@@ -399,7 +413,7 @@ def run_stage2(consts):
     # Realistic RF-referenced levitated calibration contract (100 kHz trap):
     #   eps_g = 2e-4 (0.02% gain), eps_0 = 2e-4 (offset), eps_theta = 1e-4 rad (~0.16 ns timing at 100 kHz),
     #   eps_rot = 1e-4 (phase distortion derivative), eps_V_rip = 5e-5 (non-elliptic angle ripple only;
-    #   isotropic/elliptic V error gives ZERO null bias!), eps_q = 2e-4 (quantum residual anharmonicity).
+    #   isotropic/elliptic V error gives ZERO null bias!), eps_q = 2e-4 (complete residual setting-outcome TV budget).
     #   Calibration failure probability alpha_cal = 0.005; statistical alpha_stat = 0.005 => total alpha <= 0.01;
     #   statistical beta_stat = 0.005 => power >= 1 - (0.005 + 0.005) = 0.99!
     eps_g = iv.mpf("0.0002")
@@ -424,7 +438,7 @@ def run_stage2(consts):
         term_g = C_gain * iv.log(1 / (1 - eps_g))
         term_o = C_off * (eps_0 + eps_g * y0_max + eps_th * y0_max) / tmin
         # Exact AM-GM bound: max_theta |sin(2*theta)| / (tx2 cos^2 + tp2 sin^2) = 1 / (tx * tp)!
-        # So |Delta(tau^2)| / tau^2 <= |sx2 - sp2| * eps_th / (tx * tp)!
+        # The integrated transport bound is (2/pi) times the conservative anisotropy term.
         diff_s2 = abs(sx2 - sp2)
         term_aniso = diff_s2 * eps_th / tx_tp
         term_rot = eps_rot / (1 - eps_rot)

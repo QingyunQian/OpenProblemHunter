@@ -6,7 +6,7 @@ Huai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://gith
 
 [Question](https://openrsi.foundation/openrsi-physics/#commons/p/PC-4550) · [Proof](proof.md) · [Work record](log.md) · [Trace](trace/development.jsonl) · [Check output](check_output.txt)
 
-We test cross-model prediction of finite-size spectral observables at matched mean adjacent-gap ratio. An exact argument also distinguishes joint from marginal universality under general disorder laws.
+Partial progress. The matched data use a mixture of two widths per model, with iid site fields conditional on the width for H and F. The fixed-width holdouts evaluate an H-trained affine predictor at their own empirical means. The exact obstruction allows correlated fields. Fixed-width iid universality remains open.
 
 [Final estimates](results.txt) · [Full diagonalizations](production.txt) · [Fixed-disorder holdouts](holdout-log.txt) · [Pilot](pilot.txt) · [Intermediate estimates](interim.txt)
 
@@ -32,3 +32,5 @@ python3 -Bu holdout.py --raw
 ```
 
 Each batch line contains seed, model, length, width, realization count and destination. The seed derivation includes the realization index. No spectral files are needed to regenerate the data. Text and data CC BY 4.0, code Apache-2.0.
+
+Section 4 strengthens the obstruction. All proper subsets of fields can have the same joint law as under a fixed iid uniform box, yet a pair of adjacent ratios has a different joint law. The second input uses ten-site correlations.

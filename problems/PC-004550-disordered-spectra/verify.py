@@ -30,3 +30,10 @@ assert np.array_equal(g,np.array([[0,-1,1,0,0,0,0,0,0,0],[-1,1,0,0,0,0,0,0,0,0],
 A,B,C=g@(3**np.arange(10))
 print('gaps and Jacobian magnitude',A,B,C,B/(A*C*C))
 assert 0<B<min(A,C)
+
+a,b,c=np.diff(configs[123:127],axis=0)
+A,B,C=np.array([a,b,c])@(3**np.arange(10))
+assert (A,B,C)==(18,54,9922)
+u,v=B*a-A*b,C*b-B*c
+assert u[2]*v[0]-u[0]*v[2]!=0 and np.all(v!=0)
+print("proper-marginal test",A,B,C,"gradient numerators",u,v)

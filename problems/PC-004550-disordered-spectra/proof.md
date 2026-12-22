@@ -1,10 +1,8 @@
 # PC-4550 · A finite-size transfer test and an exact obstruction
 
-## Answer
+## Partial result and scope
 
-There is useful approximate transfer for coarse local statistics. At a given size and mean adjacent-gap ratio near 0.46 a curve calibrated on a nearest-neighbor random-field chain predicts five CDF values for an independently simulated frustrated chain to within 0.0035 absolute error in our fixed-strength tests. But matching size, symmetry class and mean ratio fails as a quantitative law for the joint spectrum. The same calibration systematically overpredicts the eighth-order ratio. A short-range unfolded fluctuation test gives a consistent difference. Furthermore, if arbitrary disorder laws are allowed, even matching the **entire** one-ratio distribution at every rank does not force the joint law, as shown in Section 4.
-
-The comparisons are at finite size. They do not decide the existence of an infinite-size localized phase, nor exclude useful laws with more scaling variables.
+Three statements have different domains. Section 2 concerns a calibrated mixture of two widths per model, with a single width draw for the entire chain. Section 3 evaluates one affine predictor on independent, fixed-width samples at their observed means. Section 4 proves non-identification for a larger class allowing correlated fields. The existence of a more general common law for fixed-width iid chains remains open, as does the thermodynamic question.
 
 ## 1. Model and comparison variables
 
@@ -26,7 +24,13 @@ These choices follow the finite-system question in [Sierant et al.](https://arxi
 
 ## 2. Matching and the principal test
 
-For each model and size let $A,B$ denote the sample averages at the lower and upper disorder amplitudes. Mix whole realizations with lower-amplitude probability $p=(.46-B_1)/(A_1-B_1)$. This specifies the interpolated ensemble literally. We need no assumption that an intermediate Hamiltonian has linearly interpolating statistics. Independent fixed-amplitude checks follow below. For each pair of amplitudes we use 2560 realizations **per endpoint** at 10 sites, 1664 at 12 and 160 at 14. The pilot is excluded.
+For each model and size let $A,B$ denote the sample averages at the lower and upper disorder amplitudes. Mix whole realizations with lower-amplitude probability $p=(.46-B_1)/(A_1-B_1)$. This defines a whole-chain mixture at fitted weight $p$. Matching is exact for the interpolated **sample means** and the fitted weight has sampling uncertainty. In H and F, conditional on $W$, the site fields $h_j$ are iid uniform on $[-W,W]$. Unconditionally, if $W$ equals $w_a,w_b$ with probabilities $p,1-p$, then for $j\ne k$
+$$
+\operatorname{Cov}(h_j^2,h_k^2)
+=\operatorname{Var}(W^2/3)
+=p(1-p)(w_a^2-w_b^2)^2/9>0
+$$
+for distinct positive widths and interior weights, by conditional independence. Thus even the nominally matched H–F comparison does not sample iid fields at a single intermediate width. Q has a shared random phase even at fixed width. We need no assumption that an intermediate Hamiltonian has linearly interpolating statistics. Independent fixed-amplitude checks follow below. For each pair of amplitudes we use 2560 realizations **per endpoint** at 10 sites, 1664 at 12 and 160 at 14. The pilot is excluded.
 
 |L|model|amplitudes|$p$|$R_4$|$R_8$|$R_{16}$|$\Pr(r^{(1)}\le .1)$|
 |---:|---|---|---:|---:|---:|---:|---:|
@@ -69,7 +73,7 @@ The input $x$ is the observed mean adjacent ratio of the new batch. No higher-or
 
 For each row the maximum CDF error plus the bootstrap 95th percentile of the maximum absolute centered change over the five ordinates is below .00487. This gives a useful precision scale for coarse transfer on the tested grid. Some differences are statistically resolved even when small. We do not claim equality of the CDFs or a bound between grid points.
 
-The predicted $R_8$ is consistent with independent H data but too large for F. Differencing the two test residuals gives H–F .00792 [.00618,.00961] and .00323 [.00214,.00435]. The raw unadjusted differences are .00712 and .00467. The same adjusted contrasts for $V_8$ are −.283 [−.342,−.222] and −.132 [−.174,−.093]. The lag-one unfolded gap covariances are also more negative for H, whereas the lag-eight contrast is unresolved at these sizes. Details are in [the numerical record](results.txt). Physically, equal nearest-level repulsion as summarized by one number leaves measurable room for differences in spectral rigidity. A variable sensitive to correlations across several levels is needed if this accuracy is the goal. The observed size drift precludes extrapolating these offsets to asymptotic sizes.
+The predicted $R_8$ is consistent with independent H data but too large for F. Differencing the two test residuals gives H–F .00792 [.00618,.00961] and .00323 [.00214,.00435]. The raw unadjusted differences are .00712 and .00467. The same adjusted contrasts for $V_8$ are −.283 [−.342,−.222] and −.132 [−.174,−.093]. The lag-one unfolded gap covariances are also more negative for H, whereas the lag-eight contrast is unresolved at these sizes. Details are in [the numerical record](results.txt). The fixed-width experiment tests only the H-trained affine rule at the observed holdout means. Writing $x_H,x_F$ for those means and $b$ for the fitted H slope, the adjusted contrast is exactly $(Y_H-Y_F)-b(x_H-x_F)$. Any other slope $b'$ changes it by $(b-b')(x_H-x_F)$. A common nonlinear curve could therefore produce unequal residuals. Without a curvature bound, holdout tests at unequal means cannot identify the contrast at a shared mean. The bootstrap quantifies sampling error for the specified prediction procedure only.
 
 ## 4. An exact obstruction for general disorder ensembles
 
@@ -87,6 +91,24 @@ Write $u=h_0,v=h_3$ and treat the other coordinates as parameters. List as scala
 
 At a point where $D$ is nonzero, the inverse function theorem for $G$ allows a smooth test $\psi$ of the pair with $D(\psi\circ G)\ne0$ there, by prescribing a finite jet in the two local coordinates. Take a nonnegative smooth bump $b$ supported where this expression has one strict sign. Add or subtract a sufficiently small multiple of $D^*b$ from the original density, with $D^*$ the formal Lebesgue adjoint. The results are nonnegative probability densities because the change has compact support in the positive patch and integrates to zero. Integration by parts preserves all listed scalar laws but changes the expectation of $\psi(G)$. Since the operator differentiates only $u,v$ and kills functions of either individually, the change even integrates out to zero conditional on all coordinates except $u$, and likewise for $v$. No nearest-neighbor pair contains both sites 0 and 3. Thus all nearest-neighbor field distributions agree. This establishes an exact limitation of marginal matching, independent of the particular interpolation used above.
 
+### Strengthening to all proper field marginals
+
+One of the two ensembles may even be **iid uniform at a single sufficiently large width**. The other can agree on the joint field law of every proper subset of the ten sites. Only the latter ensemble is correlated. This gives no pair of distinct iid ensembles at matched $R_1$.
+
+Use the half-filled basis in ascending binary order, with level indices starting at zero. Consider levels 123 through 126 (all inside the retained half). The leading gap coefficient rows in fields $h_0,\ldots,h_9$ are
+$$
+ a=(0,0,-1,1,0,0,0,0,0,0),\quad
+ b=(0,0,0,-1,1,0,0,0,0,0),\quad
+ c=(1,1,1,1,-1,-1,-1,-1,-1,1).
+$$
+At the scaled field $h/M=(1,3,\ldots,3^9)$ the gaps in units of $M$ limit to $18,54,9922$. Take the pair of consecutive adjacent ratios $G=(A/B,B/C)$ formed from these three gaps. The leading gradients in scaled fields are proportional to $54a-18b$ and $9922b-54c$. Their restriction to coordinates 2 and 0 has rank two, and the second gradient is nonzero in every coordinate. These open conditions persist on a patch for large finite $M$ by smooth perturbation of the simple spectrum of $H/M$. Pick any uniform box containing the patch in its interior.
+
+Use the same scalar list as above, with $N$ entries. Now take as prospective terms
+$$
+ \partial_0^j\partial_2^k\left(\prod_{\ell=0}^9\partial_\ell\right),\qquad j+k\le m .
+$$
+There are $(m+1)(m+2)/2$ terms against at most $N(m+10)$ constraints, so for large $m$ a nonzero smooth null operator exists as before. At a point of nonzero top order on the patch, its principal symbol on the span of $dG_1,dG_2$ is a nonzero polynomial. Indeed the ten linear factors are nonzero there by the second gradient, while the remaining nonzero homogeneous polynomial in coordinates 0 and 2 stays nonzero by rank two. Choose a linear combination of the two ratios where this symbol is nonzero, subtract its value at the point and raise to the operator order. This test annihilates lower jets and has nonzero image under the operator. A compact bump of the appropriate sign again yields a perturbation changing the pair law. Each term of its formal adjoint integrates to zero over **any one** field since it contains that derivative outside the product with the coefficient. Thus every proper marginal is unchanged. Starting from the uniform density, retain it as the first law and perturb only the second. The construction also works inside an everywhere-positive iid density. No assertion about the widths in the numerical table follows from this large-field construction.
+
 ## 5. Verification and boundaries
 
-[The independent implementation](verify.py) constructs tensor-product spin operators in the full space before projection. For one realization of each model at size 10, the maximum spectral difference from the bit-sector implementation is below $5\,10^{-14}$. It also checks the ordering used in Section 4. The main and holdout archives contain 26,304 and 14,336 realization rows respectively. The [reproduction instructions](README.md) include seeds, batch sizes and the fast analysis path. No GOE fit, disorder calibration to higher-order ratios or assumption about the thermodynamic transition is needed.
+The [independent implementation](verify.py) constructs tensor-product spin operators in the full space before projection. For one realization of each model at size 10, the maximum spectral difference from the bit-sector implementation is below $5\,10^{-14}$. It also checks the two orderings and derivative tests of Section 4. The main and holdout archives contain 26,304 and 14,336 realization rows respectively. The [reproduction instructions](README.md) include seeds, batch sizes and the fast analysis path.

@@ -10,3 +10,5 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 Huai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver
 
 Text and data CC BY 4.0. Original code Apache-2.0.
+
+The tables require the signed phase map and the joint setting/outcome TV contract in Section 3.3 for both classical and quantum inputs. The strength optimum is for flat integration. The separate degree-13 comparison is a finite grid benchmark, with a better off-grid cubic example.

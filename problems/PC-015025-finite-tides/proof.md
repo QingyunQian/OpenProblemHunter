@@ -1,6 +1,6 @@
 # PC-15025 · Duration, Fourier phase and three projections
 
-## Answer for fixed inputs
+## Partial single-mode benchmark for fixed inputs
 
 We take a nonspinning circular $1.4+1.4\,M_\odot$ binary and isolate one quadrupole resonance at a time, including the identical response of both stars. Each experiment holds the masses, orbital approximation, band and noise fixed. The comparison is at leading circular tidal torque order with linear stellar oscillators, quadrupole radiation reaction and restricted stationary-phase waveforms. No PN order, band, noise curve or width convention was prescribed. The results are conditional on these choices.
 
@@ -28,12 +28,26 @@ Use the one-sided test PSD $S_n(f)=S_0[(65/f)^4+1+(f/400)^2]$ on 80–1300 Hz, w
 |N2|1.699e−5 / 171.53|1.827e−5 / 165.42|8.627e−8 / 2407|
 |Q1|8.445e−4 / 24.33|9.779e−4 / 22.61|8.485e−6 / 242.75|
 
-Thus for this Q1 input at $\rho=23$ the impulse passes the requested test against 0 while F falls short. At $\rho=250$ both pass and F itself is distinguishable from I. The other five F–I pairs are below threshold there. The latter test isolates the error of using the sharp model. These are projected waveform separations at fixed intrinsic parameters. Detector-specific inference would also have to account for uncertainty in masses, tides and other parameters.
+## A common-advance test for Q1
+
+The table compares the **full analytic impulse prescription** with finite evolution. Both the profile and total advance change. At the tabulated Q1 coupling, the analytic impulse uses $D=0.373849$ ms. To hold a late-time observable fixed, regress the finite phase on an intercept and frequency by unweighted least squares on all grid points from 1200 to 1300 Hz inclusive. Set
+$$
+D_*=-\frac{\sum (f-\bar f)\Delta\Psi_F(f)}{2\pi\sum(f-\bar f)^2},
+\qquad \Delta\Psi_{I_*}(f)=-2\pi D_*(f-r)_+.
+$$
+Here the sums use that late window only. The fitted slope of the phase difference there vanishes. This convention measures a band-limited advance, without assuming the ringing has settled. Reoptimize time and phase in the original full match band. [Code](common.py) and [raw results](common.txt) give
+
+|Q1 overlap|analytic $D$ (ms)|fitted $D_*$ (ms)|$I_*$ vs 0 loss / threshold|F vs $I_*$ loss / threshold|
+|---|---:|---:|---:|---:|
+|$L$|0.373849|0.347982|$8.52444\,10^{-4}$ / 24.22|$2.86660\,10^{-6}$ / 417.64|
+|$L/\sqrt2$|0.186924|0.178177|$2.29927\,10^{-4}$ / 46.63|$7.44023\,10^{-7}$ / 819.77|
+
+For the first row, at SNR 23 the analytic impulse alone crosses the baseline threshold. At SNR 250 the finite and analytic impulse templates are distinguishable. **Neither contrast survives the matched-advance control** at those SNRs. In particular attributing the original 242.75 threshold solely to duration would be incorrect. Moving the fit start to 1100 or 1150 Hz yields thresholds 405.68 and 407.75 for finite versus matched impulse, leaving this conclusion unchanged. Changes in the three reported control metrics on halving the integration step parameters and grid spacing are below $5\times10^{-6}$ relative for the 1200 Hz start. These thresholds assume fixed intrinsic parameters.
 
 ## Where the overlaps enter
 
 1. B2, B1 and Bc use the nucleonic BSk22 $g_2,g_1,g_c$ poles of [Saketh et al., Table I](https://arxiv.org/pdf/2611.14077) at their quoted scale. In geometric km the $(\omega,\lambda)$ pairs are $(.0039057097,.36797),(.00577308945,2.18507),(.00643829,.0594)$ in inverse km and km to the fifth. We use $r=c\omega/(2\pi)$ and $L=\omega\sqrt{15\lambda/(4\pi m)}$ per [Gao and Steinhoff, Eq. 56](https://arxiv.org/pdf/2611.14243), with component mass $m$ in km.
-2. N1,N2 use the NL3$\omega\rho$ + CSS family and Q1 the QMF + CSS family with a slow first-order transition and discontinuity g-mode. We recover the effective coupling product from [Miao, Zhou and Li, Fig. 1 left and Eqs. 2–3](https://arxiv.org/pdf/2305.08401). The plotted total magnitude $H$ includes both stars. At this mass their rounded prescription gives $L/(12\,{\rm km})=.01(r/600)\sqrt{H/.24}$. We invert this relation once for the *input* to the oscillator. No plotted phase curve is used in the evolution. The high-transition-pressure examples are taken away from the large low-frequency shifts discussed in their Sec. 3.2. Viability here means candidate stellar models from these studies with resonances in band, without an independent reanalysis of the astrophysical constraints. The examples identify the mode data of particular plotted models, not a unique reconstruction of microscopic EOS parameters.
+2. N1,N2 use the NL3$\omega\rho$ + CSS family and Q1 the QMF + CSS family with a slow first-order transition and discontinuity g-mode. We recover the effective coupling product from [Miao, Zhou and Li, Fig. 1 left and Eqs. 2–3](https://arxiv.org/pdf/2305.08401). The plotted total magnitude $H$ includes both stars. At this mass their rounded prescription gives $L/(12\,{\rm km})=.01(r/600)\sqrt{H/.24}$. We invert this relation once for the *input* to the oscillator. No plotted phase curve is used in the evolution. N1, N2 and Q1 are marker-derived response inputs. They do not specify transition pressure, density jump, radius or a separate overlap. We cannot establish their membership in the region of Fig. 2. All hybrid estimates refer only to the displayed effective coupling, or to $L/\sqrt2$ where explicitly recomputed. This is a conditional single-mode benchmark. A viable-EOS survey and a physical overlap calibration remain open.
 
 For reproducibility, in the page SVG described in [the log](log.md), use the triangle centers (130.730754,211.771127), (144.958666,217.528901) with RGB percentages (66.80,86.20,19.63), and the cross (143.490214,189.615166) with (95.53,90.11,11.81). The horizontal ticks 500 and 1000 are at $x=54.316+0.57985u$ for $u=127.047297,208.210529$. The vertical ticks 1 and 10 are at $y=312.601-0.57985v$ for $v=218.246475,275.157746$. Interpolate linearly in $r$ and $\log_{10}H$. This gives $H\simeq.1662,.1112,.7798$. An offset of .01 page point changes $r$ by about .11 Hz and $H$ by .07%. Source normalization and mode physics are larger uncertainties than marker placement.
 

@@ -11,3 +11,5 @@ pdftocairo -f 3 -l 3 -svg 2305.08401.pdf f.svg
 ```
 
 Source PDF SHA-256 c48310299d34af1dc8354c0924720b531e1a04fb3019019dfeb81153a5f7ad22. No source paper is redistributed.
+
+After review, compared analytic and late-slope-matched impulses for Q1. Repeated both coupling scales and both grids with three fit windows. The original 23 and 250 SNR examples use the full analytic impulse, including its transfer magnitude.
