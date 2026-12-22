@@ -1,4 +1,24 @@
-# Minimal chemical current fields and an exact fluctuating closure for hidden fuel consumption
+# Observation-dependent fuel-current budgets and a joint marked filter on finite networks
+
+Partial finite-network result with specified thermodynamic edge data and endpoints. A physical-space derivation for a driven suspension remains open.
+
+## Revision and scope
+
+### What the observer sees
+
+For a block history alone a crossing current with increment $r(y,z)$ on a visible change $y\to z$ is known. It must vanish on invisible jumps and be identical on all unresolved channels with the same ordered block pair, up to any separately available endpoint contribution. This is necessary for arbitrary preparations by comparing one-jump records, and sufficient by summing along the observed path. If labels are observed, resolve by the ordered pair **and** label and allow recorded same-block events. The rank calculation below uses measured rows R only. Algebraic endpoint elimination does not turn an unknown boundary potential into an observation.
+
+### Joint test, smoothing and prediction
+
+Let $o$ denote an additional observed mark and $a$ the missing increment, with zero for no mark. Use a finite event alphabet, retaining events with $z\ne y$ or nonzero $(o,a)$. Form the nonnegative matrices $J^{yz}_{oa}$ of rates for precisely those events, including same-state marked events on the diagonal. For each initial block the row sums of **each** such matrix must be constant over hidden starting states for autonomous joint closure with all preparations. Equivalently use both counting fields in the test below, with distinguishable marks. Summing over $o$ alone can conceal a failure.
+
+Let $D_y$ contain only hidden transitions within $y$ with both marks zero and the negative total escape including all marked event hazards. Write $H_y(\lambda)=D_y+\sum_{a\ne0} e^{\lambda\cdot a}J^{yy}_{0a}$, and $B^{yz}_o(\lambda)=\sum_a e^{\lambda\cdot a}J^{yz}_{oa}$ for a visible event. In the product for $Z_\lambda$ below use $H$ between recorded events and the corresponding $B_o$ at each record. This includes $y=z,o\ne0$. Normalization at zero yields the conditional transform. The older block-only formula is its no-extra-label case.
+
+For causal generation retain the posterior row $p$ conditional on **all** events already generated. Given no joint event for $s$, normalize $p e^{sD_y}$, whose unnormalized mass is the survival probability. The joint next-event density is $p e^{sD_y}J^{yz}_{oa}\mathbf1$. After that event normalize the row before contraction with $\mathbf1$. Reusing the visible-only posterior would forget previous sampled marks. If a whole visible record has been fixed, use a backward suffix likelihood as well. Within a sojourn the suffix at time $u$ is formed with $H_y(0)$ and all remaining visible matrices. A candidate unobserved event at $u$ has conditional density proportional to the no-joint-event forward row times $J^{yy}_{0a}$ times that suffix, divided by the present conditional likelihood of the remaining record. The atom of no intervening hidden mark uses the specified visible matrix at the boundary or the final unit column. Iteration follows by disjoint first-event decomposition.
+
+### Relation to prior reductions
+
+Rao and Esposito give cycle-space thermodynamic reduction (8–11,36). Hillston et al. give labelled rate lumpability (Definition 7). Teza, Stella and GrandPre already treat hidden-loop fluctuations and memory (Appendix A, Fig. 3 and S22–S24). Our finite-network construction puts the observation-dependent quotient for selected budget rows, endpoint accounting and the joint marked conditional sampler together. Minimality is for real additive rows modulo available boundaries. It is not a minimal-state theorem for nonlinear predictors.
 
 Qingyun Qian and Huai-Ming Yu
 
@@ -64,3 +84,7 @@ This follows by differentiating $\pi e^{tL_\lambda}\mathbf1$ twice. The second c
 - [Thermodynamics of active matter with internal degrees of freedom](https://www.nature.com/articles/s42005-026-02662-z)
 - [Macroscopic Stochastic Thermodynamics](https://arxiv.org/abs/2307.12406)
 - [Coarse-grained entropy production](https://doi.org/10.1088/1367-2630/ab29c0)
+
+### Additional sources for the revision
+
+[Rao and Esposito](https://arxiv.org/pdf/1709.01951) · [Hillston et al.](https://eudl.eu/doi/10.4108/icst.valuetools.2013.254408) · [Teza, Stella and GrandPre](https://arxiv.org/pdf/2512.11974v1)

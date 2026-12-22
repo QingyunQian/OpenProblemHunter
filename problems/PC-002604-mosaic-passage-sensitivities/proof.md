@@ -1,4 +1,18 @@
-# Separating cooperative activation from facilitated transport by a backward growth experiment
+# Relaxation sensitivities in a specified stochastic mosaic model
+
+Partial model calculation for uniform spontaneous seeding, permanent facilitation and a fixed positive edge law. The physical inputs have not been determined independently in a glass former.
+
+## Revision and scope
+
+### Passage-shape contribution
+
+For a smooth coupling $D_j(x)$ of dimensionless passage histories across a cooling parameter, set $U=\sum_{D_j<y}\partial_x D_j$. Assume no atoms at $y$ and an integrable local majorant for these derivatives. At fixed $y$, the pathwise derivative of $V$ is $-U$. Differentiating the implicit persistence level as below gives
+$$
+(\log\tau)'=w A'+(1-w)P'+\frac{\mathbb E[WU]}{\mathbb E[WyM]}.
+$$
+The sign agrees with slower passage increasing the time. For a common dilation $D_j'=cD_j$, $U=c(yM-V)$ and the correction equals $c(1-w)$ as required. If whole histories instead have a differentiable density with score $S$, keep distances fixed under integration and use $\mathbb E[WS]/(\rho\,\mathbb E[WyM])$ in place of the pathwise correction. These representations are alternatives. Changes in graph topology or seeding rules need separate treatment.
+
+Aizenman and Jung (1.12–1.13, Section 3.2) give the backward-cluster survival identity and spontaneous-rate derivative. Fibich and Gibori (Sections 2–3,8) supply the irreversible additive adoption model and time rescaling. We use reverse first-passage histories with the implicit relaxation crossing, taking the ratio of two survival-weighted averages at that crossing and splitting the cooling slope. The numerical glassite interpretation is conditional on independent physical inputs which the simulations do not supply.
 
 Qingyun Qian and Huai-Ming Yu
 
@@ -67,3 +81,7 @@ To allocate a finite log-time increase without assigning interaction terms to wh
 - [Herrero and Berthier, direct propagation measurements](https://arxiv.org/html/2310.16935v2)
 - [Scalliet, Guiselin and Berthier, relaxation in swap-equilibrated liquids](https://arxiv.org/abs/2207.00491)
 - [Nucleation and growth context](https://pmc.ncbi.nlm.nih.gov/articles/PMC5448886/)
+
+### Additional sources for the revision
+
+[Aizenman and Jung](https://alea.impa.br/articles/v3/03-12.pdf) · [Fibich and Gibori](https://www.math.tau.ac.il/~fibich/Manuscripts/ABM_OR10.pdf)

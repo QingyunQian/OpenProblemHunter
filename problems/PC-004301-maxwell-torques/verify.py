@@ -72,3 +72,10 @@ for name,v in [('spin electric',se),('spin rotated',sm),('torque',torque),('dipo
     val=v.subs(p)
     print(name,tuple(val))
     assert val!=Z
+
+# Lorentz matter current vs shifted one. Explicit center kinetic force.
+fk=fd+P.diff(t).cross(B)+P.cross(B.diff(t))
+ck('kinetic center plus spin',torque-div(flux)-r.cross(fk)-P.cross(E))
+ck('compensated matter',torque-ell.diff(t)+div(r.cross(E)*P.T)-r.cross(fd)-P.cross(E))
+assert (r.cross(fk-fd)).subs(p)!=Z
+print("kinetic correction at test point",tuple((r.cross(fk-fd)).subs(p)))

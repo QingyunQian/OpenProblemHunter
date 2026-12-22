@@ -1,4 +1,18 @@
-# Identifying isolated thresholds, response times and signed tipping links with split weak moments
+# Synthetic recovery of tipping thresholds, response times and signed links
+
+Partial identification and recovery benchmark with synthetic reduced-model records. It does not calibrate a physical cascade or its model discrepancy.
+
+## Revision and scope
+
+### What is identified and how error enters
+
+Let $G\theta=h$ denote the clean moment system, with smallest singular value $s>0$. For the empirical system let $\|\widehat G-G\|\le u<s$, $\|\widehat h-h\|\le v$. For the full-column-rank least-squares estimate,
+$$
+\|\widehat\theta-\theta\|\le e=(v+u\|\theta\|)/(s-u).
+$$
+Apply the empirical pseudoinverse to $\widehat h-\widehat G\theta$ and use the singular-value perturbation bound. For $e<a_i$ the isolated threshold shifts by at most $2e/[3\sqrt3\,a_i(a_i-e)]$. A link larger than $e$ in magnitude retains its sign. If the clean equation has a residual, its norm must enter the numerator as well. This is an error propagation inequality, not a measured discrepancy bound or a confidence interval.
+
+Independent instruments and polynomial measurement corrections are established, including Kuang and Lin (4, Example 2) and PSI-SINDy (7, B.1). Shahrabi et al. study data-driven stability with higher-order interactions and Lohmann et al. compare causal inference methods for tipping systems. Our benchmark fixes the normal form and units, estimates an isolated forcing threshold jointly with an unknown time column and all signed incoming links, and tests rank failure, reused readouts and omitted shared forcing against planted coefficients. It does not infer the physical validity of the normal form from that recovery.
 
 Qingyun Qian and Huai-Ming Yu
 
@@ -61,3 +75,7 @@ Even the clean fit excluding T gives maximum link error .24756. Dropping all lin
 - [Wunderling et al., equations 1 and 2](https://esd.copernicus.org/articles/12/601/2021/)
 - [Review of interaction evidence](https://esd.copernicus.org/articles/15/41/2024/), [methods overview](https://arxiv.org/abs/2511.01168)
 - [Weak-form parameter estimation and identifiability](https://link.springer.com/article/10.1007/s11538-026-01639-x)
+
+### Additional sources for the revision
+
+[Kuang and Lin](https://proceedings.mlr.press/v331/kuang26a.html) · [PSI-SINDy](https://arxiv.org/pdf/2610.11486v1) · [Shahrabi et al.](https://www.nature.com/articles/s42005-025-02147-5) · [Lohmann et al.](https://npg.copernicus.org/articles/33/313/2026/)

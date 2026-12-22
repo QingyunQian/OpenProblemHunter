@@ -1,5 +1,3 @@
-Sun Dec 20 18:20:39 UTC 2026
-Python 3.12.3
 curl equation OK
 potential rate OK
 transverse potential OK
@@ -23,4 +21,6 @@ spin electric (37008, 356480, 486472)
 spin rotated (-407952, 70960, -196080)
 torque (5456368, 4486016, 1171888)
 dipole spin (86144, 215680, 571392)
-Sun Dec 20 18:20:57 UTC 2026
+kinetic center plus spin OK
+compensated matter OK
+kinetic correction at test point (1215648, 4045488, 2291776)

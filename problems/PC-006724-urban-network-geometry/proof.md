@@ -1,4 +1,24 @@
-# Shared residential access and expanding labor catchments predict opposite urban elasticities
+# District-held-out comparisons for Massachusetts local roads and employment
+
+Partial descriptive comparison. These data do not distinguish recruitment opportunities from realized jobs, or residential access from the delineation of census blocks.
+
+## Revision and scope
+
+### Matched negative controls
+
+The original fixed-unit-slope specification fits just a log offset. For a second specification let $x$ be log population, $y$ log outcome, $u$ log proxy. Within each training fold fit separate lines $a+bx$ for $y$ and $c+dx$ for each $u$. Regress the first residual on the second, obtaining $q$. Predict $a+bx+q(u-c-dx)$ on the omitted highway district. Thus competing proxies for the same outcome use exactly the same training population baseline and their own residual coefficients. Pool squared errors by municipality before taking the square root.
+
+|Outcome and proxy|Unit slope plus offset|Fitted residual|
+|---|---:|---:|
+|Employment, observed distinct links|0.2335531|0.2257758|
+|Employment, sum of S000|0.2310773|0.2231259|
+|Employment, shuffled links, mean over 24|0.2331146|0.2256873|
+|Local mileage, tree plus 0.1 B|0.2384648|0.2602690|
+|Local mileage, $\sqrt{AB}+0.1B$|0.2435692|0.2520867|
+
+Here B counts active home blocks and A is 2021 Gazetteer ALAND in square kilometres. Within each workplace municipality, expand the in-state JT01 main file to job slots and permute destination slots uniformly, leaving origins in place. Both block margins within each workplace municipality are exact. Recount distinct occupied pairs and refit in every replicate. Unit-slope RMSE ranges from 0.2321822 to 0.2339551 and fitted residual RMSE from 0.2249150 to 0.2265626. Both observed values fall within their respective ranges. This is a sensitivity test, not an independent validation of a causal mechanism. Land area and active block count themselves can encode prior road construction. Independent residence locations, unfilled opportunities and value added were not measured.
+
+Run [controls.py](controls.py) on the two aggregate CSVs for [the full table](controls.txt). For regeneration run [margins.py](margins.py) with the directory containing the two LODES files below and the unzipped 2021 national county subdivision Gazetteer text as arguments. It uses the Massachusetts rows and matches standardized names because four town/city codes changed. No individual job records are archived.
 
 Qingyun Qian and Huai-Ming Yu
 
@@ -32,7 +52,7 @@ Use the FY27 MassDOT formula inputs as one administrative cross section, and ear
 
 Entries are log slopes. In the full sample the access slope ranges from .270 to .406 over the d sweep. Residual slopes at 100 m are .942 and .869, correlations .812 and .909. A unit coefficient is approximate, especially for employment. Leaving out one entire highway district at a time, fit only the log level of each network rule on the other districts. Compare to fitting a free intercept and size slope on those districts. Pooled log RMSE falls from .448 to .238 for roads and .539 to .234 for jobs. This holds out the fits, not the exploratory choice of predictors. Network endpoints can also span districts.
 
-For comparison distribute residents evenly across active home points and define D as N times the fraction of ordered point pairs within 1 km including self. In a local opportunity model $Y=bND^\theta$, fit $\theta$ **only** via residuals off size. It is .064, predicting $1+.064\,s(D)\simeq1.064$, well short of 1.276. At 250 m and 2 km the same exercise gives .978 and 1.067. Thus in this proxy the recruitment network carries substantial extra information. The result cannot by itself distinguish recruitment causing job creation from employment revealing the recruitment links. Block delineation, including its dependence on streets, and Census disclosure protection also matter. The exercise identifies a measurable extensive margin and its observable restrictions.
+For comparison distribute residents evenly across active home points and define D as N times the fraction of ordered point pairs within 1 km including self. In a local opportunity model $Y=bND^\theta$, fit $\theta$ **only** via residuals off size. It is .064, predicting $1+.064\,s(D)\simeq1.064$, well short of 1.276. At 250 m and 2 km the same exercise gives .978 and 1.067. The realized link count improves on this particular proximity predictor. The new margin tests above give no evidence for an independent recruitment mechanism. The result cannot by itself distinguish recruitment causing job creation from employment revealing the recruitment links. Block delineation, including its dependence on streets, and Census disclosure protection also matter. The exercise identifies a measurable extensive margin and its observable restrictions.
 
 ## Files
 
@@ -50,3 +70,7 @@ f6ae976baf392757e85016cc6075eb1b80430dbe68f0d2b05c3f5f42278efacb  ma_xwalk.csv.g
 - [MassDOT Chapter 90](https://www.mass.gov/info-details/chapter-90-apportionment), [FY27 municipal inputs](https://www.mass.gov/files/csv/2026-02/dot-hwy-fy27-ch90-300m-apportionment.csv)
 - [Census JT01 2021](https://lehd.ces.census.gov/data/lodes/LODES8/ma/od/ma_od_main_JT01_2021.csv.gz), [block locations](https://lehd.ces.census.gov/data/lodes/LODES8/ma/ma_xwalk.csv.gz), [LODES definitions](https://lehd.ces.census.gov/data/lodes/LODES8/LODESTechDoc8.5.pdf)
 - [Urban scaling](https://doi.org/10.1073/pnas.0610172104), [spatial road building and interaction](https://www.nature.com/articles/s41467-017-01882-w), [geometry and scaling](https://arxiv.org/abs/1908.07470)
+
+### Additional sources for the revision
+
+[US Census Bureau 2021 Gazetteer, county subdivisions](https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.2021.html)
