@@ -1,6 +1,6 @@
 # PC-11223 · Clock bias, attraction and a two-boundary test
 
-**Conclusion.** The scale transformation on probability laws has no universal attracting fixed point. It does not even have a locally attracting fixed point on the unrestricted domain of finite local moments. A more selective mechanism works: a fixed law forgets all bounded changes of the incoming history, uniformly on each local test, exactly when its remote past tail is trivial. We give a quantitative version and test it on stationary samples of the nonlinear cascade. The data support this local forgetting and an interior collapse while resolving a separate alternating response to the sink. This answers the probability-map question and provides a finite-size test of the physical selection hypothesis. It leaves uniqueness or convergence of the infinite nonlinear stationary process as a distinct mathematical issue.
+**Partial result.** The scale transformation on probability laws has no universal attracting fixed point. It does not even have a locally attracting fixed point on the unrestricted domain of finite local moments. A more selective mechanism works: a fixed law forgets all bounded changes of the incoming history, uniformly on each local test, exactly when its remote past tail is trivial. We give a quantitative version and test it on stationary samples of the nonlinear cascade. The data support this local forgetting and an interior collapse while resolving a separate alternating response to the sink. This answers the probability-map question and provides a finite-size test of the physical selection hypothesis. It leaves uniqueness or convergence of the infinite nonlinear stationary process as a distinct mathematical issue.
 
 ## 1. What iteration actually does
 
@@ -46,6 +46,10 @@ For finite windows the same estimate is stable. If an input differs from a histo
 
 ## 3. The other boundary has an alternating response
 
+The alternating mode itself is known. [Mailybaev, Appendix 9.3, Eq. (9.8)](https://arxiv.org/pdf/2408.04659v2) gives the deterministic stationary profile with $\rho=-1/2$. In its exponent $\rho^N[(-1)^n2^n-1]=(-1/2)^{N-n}-(-1/2)^N$, so differencing adjacent log amplitudes removes the constant and exposes the same multiplier. [The two-boundary analysis, Sections IV.1 and V.3](https://arxiv.org/pdf/2302.01064) already studies exponential approach from forcing and cutoff sides in a related shell model. We do not infer new universal decay exponents from those observations.
+
+Our question is how a stochastic, nonlinear flux correction enters each step in the reconstruction, and how a clock-weighted local observable responds to a bounded change of incoming history. The uniform test around a fixed law and its finite versions are different from varying the distance to a physical boundary. The following analysis does not assume the nonlinear stationary laws have a trivial tail.
+
 There is an additional constraint from the **nonlinear** stationary equations. Write $c=\lambda^{-1/3},\ v_j=k_j^{1/3}u_j,\ a_j=\mathbb E_t|v_j|$, and take finite third moments. The mean current of half the energy across an interior bond is
 
 $$
@@ -72,6 +76,12 @@ The clock mean of the absolute next multiplier is $c a_{j+1}/a_j$. Comparing to 
 $$
 \Delta_j^{(0)}=-\frac{\log d}{2}(-1/2)^{N-j-1}.
 $$
+
+More explicitly, for two runs at identical noise and different sinks let $\delta_i$ be the difference of $\log G_i$. If $k=N-j$, then for $j<N$ set
+$$
+ C_j=-\frac{(-1/2)^k}{3}\delta_N-\frac12\sum_{a=0}^{k-1}(-1/2)^a\delta_{j+a},\qquad C_N=-\delta_N/3 .
+$$
+The departure of the log-ratio response from $\Delta_j^{(0)}$ is exactly $C_{j+1}-C_j$. It can be large even when the direct sink term is small. Thus the alternating geometric kernel alone cannot establish stochastic selection.
 
 The omitted term is explicitly the first difference of the remaining filter applied to $\Delta\log G$. It is at most $2\max_{i\ge j}|\Delta\log G_i|$ since each reconstruction has absolute kernel sum at most one. The response is exact for the deterministic positive stationary solution, where all $G_i=1$. The geometric filter is a mechanism for weakening of the sink signature, conditional on controlled local transfer factors. It does not independently guarantee those factors are universal. We test the zero-parameter leading term below.
 

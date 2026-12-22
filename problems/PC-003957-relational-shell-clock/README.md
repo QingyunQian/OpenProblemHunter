@@ -17,3 +17,5 @@ python3 -B verify.py
 The last few digits of numerical integration residuals can vary across platforms. All inputs are dimensionless. The procedure is a theoretical construction and numerical consistency test.
 
 Text and data CC BY 4.0. Code Apache-2.0.
+
+Partial construction. The operational result is the finite-clock marginal on stationary commuting branches. A hypothetical common source analyser depends on record overlaps and phases. No physical radius-changing effect is derived. See Section 3 for the additional assumptions.

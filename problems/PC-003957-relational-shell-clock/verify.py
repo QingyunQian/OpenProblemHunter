@@ -80,6 +80,16 @@ def joint():
     print('branch intervals',tau,'total %.12f'%p.sum())
     print('source plus probability %.10f, minus %.10f'%tuple(jointp.sum(axis=1)))
     print('source plus L1 difference from incoherent prediction %.10f'%np.linalg.norm(jointp[0]-.5*p,1))
+    # Directly attach normalized gating records and compare with the Gram formula.
+    for g in (0j,1+0j,.3+.4j):
+        rec=np.array([[g,sqrt(1-abs(g)**2)],[1,0]],complex)
+        wave=np.einsum('as,st,sr->atr',V,amp,rec)
+        traced=(abs(wave)**2).sum(axis=2)
+        law=np.einsum('as,st,au,ut,su->at',V,amp,V.conj(),amp.conj(),rec@rec.conj().T)
+        assert np.allclose(traced,law,atol=1e-13,rtol=0)
+        assert np.max(abs(traced.sum(axis=0)-p))<1e-13
+        if not g: assert np.max(abs(traced[0]-.5*p))<1e-13
+        print('record overlap',g,'plus',float(traced[0].sum()))
     for d in (8,24,96,384):
         # Use the periodic analytic ratio, stable around zero.
         y=(xs-tau[0]+.5)%1.-.5

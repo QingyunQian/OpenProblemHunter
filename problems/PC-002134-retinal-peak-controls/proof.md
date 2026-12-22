@@ -1,8 +1,10 @@
-# Matched retinal heat peaks, held-out dependence and the limit of latent-drive identification
+# Retinal heat-peak matching and chronological scores in one recording
 
 Qingyun Qian and Huai-Ming Yu
 
 ## What can be identified
+
+**Partial empirical reanalysis.** The new comparisons are the matched grid peaks and prediction scores in this recording. The latent representation below is established in [Wohrer (2019), Phys. Rev. E 99, 042147, Section II, Eqs. (4)–(9)](https://arxiv.org/pdf/1803.02598). We recall it to delimit what such comparisons identify.
 
 Consider a recorded vector $X$ of binary spikes per interval, an observed stimulus-history label $B$ and a possibly unobserved common cause. An unconditional pairwise maximum-entropy peak, even with exact moments and every possible recorded subsample, cannot decide between recurrent interactions and a latent drive. The following construction shows this even with one scalar Gaussian auxiliary variable in a standard near-critical example.
 
@@ -33,16 +35,13 @@ Fit all binary fields and unordered pairs with the exact $2^k$ partition sum, mi
 |8|1.01|1.01|0.815712, 0.083316, 0.061217|36.977|−3.75540 vs −3.77638 to −3.77355|
 |12|0.94|0.94|1.675405, 0.108709, 0.083639|34.919|−4.73142 vs −4.75901 to −4.75567|
 
-Thus the location near one survives the destruction of simultaneous within-history pairing. For 12 cells the peak height 0.67474 lies within the three controls' range 0.67389–0.67521. The residual and predictive score can distinguish the restricted null where the peak cannot. With 4 cells the small predictive contrast even reverses. Three controls are descriptive and not an estimate of a tail probability.
+Thus the location near one survives the destruction of simultaneous within-history pairing. For 12 cells the peak height 0.67474 lies within the three controls' range 0.67389–0.67521. At $h=6$ in the 12-cell population the one-sided Cantelli bound is below 0.00083. This rejects the **joint** conditional permutation null of cell independence, exchangeability within each stratum and independence across strata, for that comparison. It cannot identify which assumption fails. The fitted score comparison is descriptive. Neither procedure isolates cross-cell dependence from single-cell temporal structure. With 4 cells the small predictive contrast even reverses. Three controls are descriptive and not an estimate of a tail probability.
 
-## Estimation and interpretation
+## Why dependence cannot be attributed to a particular mechanism
 
-The raw 12-cell short-training score was −4.79952, against −4.73142 with longer training. To distinguish fitting effects from structure one must refit under the null and score out of sample. Formally, under independent training and testing from a common law $P$, for candidate model $Q_{\hat\theta}$ and population optimum $Q_*$ in the same family, the expected negative log score equals
-$$
-H(P)+D(P\Vert Q_*)+
-E[D(P\Vert Q_{\hat\theta})-D(P\Vert Q_*)].
-$$
-The last term is nonnegative for the unpenalized population optimum and includes regularization. Comparing sample sizes measures changes in this cost under stationarity. Drift also changes chronological scores, so the observed difference cannot be assigned entirely to bias. The conditional permutation test bypasses the pairwise fit altogether. These controls identify residual statistical dependence under the explicit null assumptions. They leave the unrestricted equivalence above intact.
+A finite negative control makes the interpretation concrete. In one even-sized stratum of $a$ bins, let two independent cells each pick a fair independent sign. Each fires only in the first half for one sign and only in the second half for the other. Each has count $a/2$ and constant marginal firing probability. There is no dependence between the two trains. Yet $T=\pm a/4$ with equal probability and the permutation standard deviation is $a/(4\sqrt{a-1})$. Thus the positive standardized statistic reaches $\sqrt{a-1}$ half the time. At $a=1222$ this is larger than 34.919. This example violates exchangeability. It illustrates logical ambiguity, without modeling the retina.
+
+The short and long training intervals end just before frames 4500 and 15000. On the same later holdout the 12-cell scores are −4.79952 and −4.73142 bits per row. These are descriptive chronological scores. Training length, stimulus composition and position in time change together. In particular this difference is not a finite-sample bias estimate. We have no dependence-adjusted uncertainty estimate for the contrast. The three shuffled fits are controls, not independent recordings. A test targeting cell interactions would require a validated conditional process for each train preserving its temporal dependence and a calibrated comparison across independent trials or blocks. No such separation is claimed here.
 
 ## Reproduce
 

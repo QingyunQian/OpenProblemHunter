@@ -1,11 +1,9 @@
-# PC-2134 · Matched retinal heat peaks, held-out dependence and the limit of latent-drive identification
+# PC-2134 · Retinal heat-peak matching and chronological scores in one recording
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver\
 Huai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver
 
-For a 12-cell population and 29,992 intervals, three independent within-history shuffles retained the same fitted heat-capacity grid peak at 0.94, while the original pairwise model scored 0.02425–0.02759 bits per interval better on common held-out observations. We derive an exact conditional variance, an estimation-error decomposition, a full equal-time equivalence construction, and a controlled intervention contrast that breaks that equivalence under explicit assumptions.
-
-This answers the identifiability and finite-sample comparison for the specified population. The recording cannot certify a causal synaptic mechanism or a thermodynamic transition. No intervention is attributed to the experiment.
+For a 12-cell population and 29,992 intervals, three independent within-history shuffles retained the same fitted heat-capacity grid peak at 0.94, while the original pairwise model scored 0.02425–0.02759 bits per interval better on common held-out observations. These are descriptive results from one recording. The permutation result rejects a conjunction of independence and exchangeability assumptions. It does not establish cross-cell dependence. The [Ising latent-field representation](https://arxiv.org/abs/1803.02598) is prior work. We add an exact two-cell negative control with temporal structure. The identification question remains open for restricted mechanistic models.
 
 [Proof](proof.md) · [Research log](log.md) · [Selected tool records](trace/events.jsonl)
 
