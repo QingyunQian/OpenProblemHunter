@@ -33,7 +33,7 @@ document.getElementById('fields').innerHTML = fields.map(f => `
   </section>`).join('');
 
 function renderMath() {
-  document.querySelectorAll('.list').forEach(el => renderMathInElement(el, {
+  document.querySelectorAll('.list, #formula').forEach(el => renderMathInElement(el, {
     delimiters: [{ left: '$', right: '$', display: false }], throwOnError: false,
   }));
 }

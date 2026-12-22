@@ -18,7 +18,7 @@ Solutions are grouped by the fields of the [OpenPhysics-Bench leaderboard](https
 | Field | Accepted | Grade A | Under review |
 | :--- | ---: | ---: | ---: |
 | [Quantum Information & Quantum Computation](#quantum-information--quantum-computation) | 172 | 38 | 84 |
-| [Quantum physics](#quantum-physics) | 63 | 4 | 21 |
+| [General Quantum Physics](#general-quantum-physics) | 63 | 4 | 21 |
 | [Atomic & optical](#atomic--optical) | 38 | 2 | 10 |
 | [Condensed matter](#condensed-matter) | 54 | 5 | 20 |
 | [Statistical & soft matter](#statistical--soft-matter) | 65 | 7 | 29 |
@@ -40,7 +40,7 @@ Solutions are grouped by the fields of the [OpenPhysics-Bench leaderboard](https
 | [PC&#8209;2114](problems/PC-002114-parallel-counterexample/) | **Parallel repetition fails.** Two uses of an explicit channel in non-local quantum computation cost a single Bell pair. | Grade&nbsp;A |
 | [PC&#8209;90072](problems/PC-090072-h33-distance/) | **Exact distances of qLDPC codes.** Thirteen code distances are settled, including 18 for the [[2970,1188]] lifted-product code. | Grade&nbsp;A |
 
-## Quantum physics
+## General Quantum Physics
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
