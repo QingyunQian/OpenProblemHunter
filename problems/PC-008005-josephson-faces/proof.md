@@ -4,6 +4,8 @@
 
 **Result.** Both candidates can produce a first-harmonic $\pi$ offset in a pair of inequivalent contacts. Neither has an intrinsic opposite-face $\pi$ offset under a full twofold rotation of the device in a single domain. A useful phase test uses mirror-related orientations **about a diagonal**: the two candidate laws differ by exactly $\pi$, even away from the diagonal. This test survives orbital mixing if the contacts are transformed as well. A direct comparison of two independently fabricated contacts has no such guarantee.
 
+**Scope.** This is a partial solution. The symmetry predictions are conditional on the stated operations on *both* contacts. The following models illustrate possible amplitudes. They do not determine the actual gap or interface of an experimental sample.
+
 ## 1. Define the measurement and the symmetry operation
 
 Let the in-plane normal into the counterelectrode be $n=(\cos\theta,\sin\theta)$, with axes along the crystal axes. Use the same bank-to-bank phase convention on both arms. For the first harmonic write $I=\operatorname{Im}(J e^{i\varphi})$, with current units absorbed into $J$. The measured relative phase is $\arg(J_2J_1^*)$ wherever both coefficients are nonzero. A zero has no assigned phase. Define
@@ -45,7 +47,18 @@ $$
 
 Thus an exact $\pi$ shift requires and suffices that $\operatorname{Im}(EO^*)=0$ and $|O|>|E|$. On a mirror axis with real amplitudes, dominance is an open inequality. Off axis, phase alignment matters even when the odd term is large. A residual asymmetry with $|O|<|E|$ cannot give even a negative real part. Merely breaking inversion at the surface does not ensure a nonzero $O$: a reconstruction rotating with the normal may be present on both faces and still satisfy the first row of the table.
 
-[Lindquist and Kee](https://arxiv.org/abs/2210.00554), Eqs. (18)–(24) and Fig. 3, discuss competing tunneling contributions from interorbital pairing and mirror-breaking hopping, including sign changes near nodal directions. Our distinction is between changing the normal or selected hopping terms and rotating **every** junction datum. Any opposite-face effect for the two $C_{2z}$-even states needs a contribution odd under the actual contact comparison, a different domain, or an additional phase bias. Local odd components transform along with the interface that induces them. We exhibit a separate orbital-selectivity mechanism below.
+### Comparison with Lindquist and Kee
+
+[Lindquist and Kee](https://arxiv.org/pdf/2210.00554), Section IV, discuss competition of the even first harmonic with the SOC-assisted first harmonic from an induced odd component in (18)–(24). They anticipate a $\pi$ shift for $d+ig$ for [110] by the nodal argument. Figure 3 treats other component examples explicitly. Here is the constraint on applying that argument to two devices.
+
+Use fixed laboratory $(xz,yz,xy)$ axes and one scalar electrode orbital. For $C_{2z}$ set $D_o=\mathrm{diag}(-1,-1,1)$ and $U_s=-i\sigma_z$. The normal and in-plane tangent reverse, $k_z$ stays fixed, and in fixed axes $(k_x,k_y)\mapsto(-k_x,-k_y)$. Spinful leads on both banks rotate by $U_s$. Rotate the termination and exchange opposite faces while keeping the phase difference defined by material, as in $\phi_A-\phi_C$. There is no extra minus from choosing a common laboratory direction for current.
+
+* In (4) and (A4) the spin-independent interface vector must obey $t_2(-k_x,k_z)=e^{i\chi}D_o t_1(k_x,k_z)$, where an electrode rephasing must also be applied to its gap. The constant and cosine functions in (A4) are even. Thus in a common orbital frame both the constant and cosine coefficients for $xz,yz$ reverse relative to $xy$. The Table I vector has nonzero entries of both kinds at generic momentum. Simply repeating the same signed coefficients on the two global faces fails this rotation test even allowing a common phase. In separately rotated local frames the same numbers could instead describe a rotated pair. One must transform the basis back before comparing.
+* Equation (5) can be fully covariant with the **same** scalar $\alpha$. The $yz$–$xy$ bilinear changes sign and so does $\sin k_x$. The $xz$–$xy$ bilinear changes sign and the oriented antisymmetric $y$ bond reverses after exchanging its endpoints and including the Hermitian conjugate. A perturbing polar field along $z$ is unchanged. Breaking the horizontal mirror alone need not break the twofold operation.
+* In (A1)–(A3) diagonal kinetic energies are even under simultaneous in-plane reversal. The $xz$–$yz$ mixing has even twofold parity (two in-plane odd factors for the sine product). Atomic SOC is invariant under joint rotation. In the $B_{2g}$ SOC terms the sine and bond difference both reverse, as do the mixed-orbital sign and the in-plane spin. In the $E_g$ terms the $\sin(k_x/2)\sin(k_z/2)$ factor with the even half-bond sum, or the $\cos(k_x/2)\sin(k_z/2)$ factor with the odd half-bond difference, is odd under this operation. The mixed-orbital sign compensates and $\sigma_z$ is unchanged.
+* The two candidate pair matrices are even under the full action $U\Delta(k)U^T$ with $U=D_o\otimes U_s$ and transformed momentum. This gives unitary equivalence of the rotated junction Hamiltonians at each material phase bias. Accordingly their free energies and harmonic coefficients agree. For a [110] normal the same sign bookkeeping applies to the reversed diagonal bonds. The formula (A4) for an axial termination does not fix the signed hopping of a reconstructed diagonal face.
+
+The odd-in-momentum factor in the induced gap by itself therefore cannot decide the sign of the fully contracted tunneling amplitude under a complete rotation. Keeping global hopping signs fixed is one distinct contact comparison in which the obstruction disappears. We have not inferred an unpublished second-face hopping convention or reproduced their numerical current curves. For a self-mirror [110] contact the first harmonic of $D$ vanishes, in which case an ordinary first-harmonic phase comparison is undefined. A nonzero diagonal signal needs a departure from that mirror assumption.
 
 ## 3. A three-orbital example with a closed angular response
 
@@ -83,6 +96,17 @@ J_D=\operatorname{Re}M_2+0.65i\operatorname{Im}M_4.
 $$
 
 The opposite coefficient is obtained by $v\mapsto-v$ at the same $\theta$ when $v$ is pinned. This isolates the cross terms linear in the pinned mixing. With $\eta=0.14$, $z=1.2025$ and $v=(0,0.45)$ the two axial contacts at $0,\pi$ have real amplitudes about $0.784,-0.932$ for $S$ and $0.202,-0.383$ for $D$. Both are $\pi$ pairs. At $30^\circ$ the opposite offsets are $175.14^\circ,171.48^\circ$, at $90^\circ$ they are $75.27^\circ,30.53^\circ$. With $v=(0.08,0.45)$ the axial shifts become $179.52^\circ,179.06^\circ$. The [verification](verify.py) independently integrates the projector formula and evaluates the finite Fourier expression on 360 normals per setting, including the symmetry-related control $v=0$. The numbers illustrate non-uniqueness. No interface parameters were fitted to Sr₂RuO₄.
+
+### Nodal variant and a finite contact range
+
+The first example uses a nodeless real $A_{1g}$ component. To model accidental nodes of the real component, as motivated by [Røising et al.](https://arxiv.org/abs/2209.03896), replace 0.2 by 1.2 in $G_S$ and in its moment formula. Its real part vanishes at $\cos4\phi=-5/6$. This circular harmonic illustrates a nodal $s'$ component. The imaginary component need not vanish there. It does not reproduce the sheet-resolved gap proposed in that work.
+
+Take the two axial faces with the same pinned $v=(0,w)$ and $\eta=0.14$. Put $X_\pm=(\pm1+w)^2$. Both amplitudes are real and equal to
+$$
+ J_\pm=(A-\eta B)X_\pm-A z,\qquad
+ (A,B)=(1.09,0.64)\quad\text{or}\quad(0.4,0.5375)
+$$
+for the nodal variant and $D$, respectively. These follow from $M_0,M_4$ or $M_2$. For $0.4\le w\le0.5$ and $1.17\le z\le1.23$ monotonicity bounds $J_+$ below by 0.620084 and 0.14451 respectively, and $J_-$ above by $-0.915156$ and $-0.35109$. The two contacts can choose independently within the box. The signs therefore persist for the indicated real, axial perturbations. A pair of forward contacts has its maximum at zero flux and a forward/backward pair has its minimum there for any positive arm areas. Exact cancellation additionally requires equal magnitudes after area weighting. An arbitrary complex perturbation can move the extrema. For $J_j=J_j^{(0)}+\delta J_j$ with $|\delta J_j|\le e_j|J_j^{(0)}|$, $e_j<1$, the phase shift away from its nominal value is at most $\arcsin e_1+\arcsin e_2$ by tangency to the two error disks. These statements assume a single domain, compensated flux, negligible inductance and first-harmonic dominance. They provide a compatibility window within an illustrative model.
 
 ## 4. Interference and discriminating measurements
 

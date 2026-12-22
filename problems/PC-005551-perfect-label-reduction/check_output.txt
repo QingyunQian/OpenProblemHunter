@@ -1,1 +1,4 @@
 150 strict witnesses, 81 label tables and 32 CHSH tables passed
+99 exact NPT, positivity, and strict witness tests passed
+255 diagonal supports, every shared binary order agreed
+729 deterministic tables, single-failure bound verified

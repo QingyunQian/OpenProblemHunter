@@ -1,6 +1,6 @@
 # PC-5551 · A terminating Bell-locality reduction on perfectly correlated support faces
 
-The original separability-or-witness promise has an existing decision method. The revised test admits convex mixtures of product-channel images of a single all-POVM-local Werner pair at the leaves, certified by finite polynomial constraints. A two-qutrit family is entangled and local, and any sufficiently small nonzero inter-flag coherence makes it nonlocal. This strictly enlarges the original halting promise.
+We give a choice-independent flag decomposition by linear solves and spectral cuts. An input of rank r has at most r terminal classifications. On the stated promise they have bounded local dimensions. One extra failure output per party lifts a leaf witness through any number of different flag pairs, with a linear penalty for imperfect flags. We withdraw our earlier increasing-cutoff novelty claim.
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver\
 Huai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver
@@ -17,10 +17,16 @@ Read the proof for the general result. The code checks exact coherence witnesses
 
 ~~~sh
 python3 -B verify.py > actual.txt
+python3 -B boundary.py >> actual.txt
+python3 -B flags.py >> actual.txt
 diff -u check_output.txt actual.txt
 ~~~
 
 ## Sources
+
+- [Błasiak et al., all-but-one criterion](https://arxiv.org/abs/2012.07285)
+- [Gutoski, Proposition 3](https://arxiv.org/abs/0805.2209)
+- [Zhang and Chitambar, Proposition 2](https://arxiv.org/abs/2309.09960)
 
 - [PC-5551](https://openrsi.foundation/openrsi-physics/#commons/p/PC-5551)
 - [Hirsch et al., Algorithmic construction of local hidden variable models for entangled quantum states](https://arxiv.org/abs/1512.00262)

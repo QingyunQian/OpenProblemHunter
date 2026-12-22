@@ -1,5 +1,3 @@
-Sun Dec 20 15:21:25 UTC 2026
-Python 3.12.3
 matched theta, S and D first harmonics, opposite shifts (degrees)
 0 -0.267137+0.000000i -0.156250+0.000000i -0.00000 -0.00000
 15 -0.237619-0.006987i -0.130770-0.008549i -0.00000 0.00000
@@ -27,4 +25,6 @@ tilted theta, S and D first harmonics, opposite shifts (degrees)
 75 +0.402648+0.114392i -0.100227-0.034617i 172.89470 169.49245
 90 +0.109520+0.040909i +0.005973-0.017690i 169.62130 79.15006
 angular harmonics, reflection, rotation and interference checks passed
-Sun Dec 20 15:21:25 UTC 2026
+S-nodal forward minimum, backward maximum 155021/250000 -228789/250000
+D forward minimum, backward maximum 14451/100000 -35109/100000
+rotated hopping and odd form factor checks passed

@@ -6,3 +6,5 @@
 2. Applied twofold and fourfold rotations, axial and diagonal reflections to the two component characters. Chose diagonal reflection for a test at nonzero first harmonic, since a null alone has no phase.
 3. Modeled a sign-changing orbital gap with two hybridized orbitals and a counterweight from the third. Compared a symmetric control, normal reversal at fixed mixing, and a tilted contact.
 4. Compared quadrature to Fourier moments at every integer angle, then checked the interference minima. The final text corrects the author label of the two-author source cited in the draft.
+
+Revision. Checked the transformation of Eqs. (4)–(5) and Appendix A of Lindquist and Kee in a single laboratory basis. Added a nodal harmonic example, rational box endpoints and direct band integration checks. The [110] conditional argument does not determine a real surface termination.
