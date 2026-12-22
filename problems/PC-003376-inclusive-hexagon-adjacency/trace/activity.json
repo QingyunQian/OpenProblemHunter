@@ -1,0 +1,248 @@
+{
+  "format": "Codex desktop activity export, selected public events from one turn",
+  "problem": "PC-3376",
+  "materialCommit": "832859c16ecb00fd5a1eddfcbc2f86d4aaf5f24d",
+  "commitTime": "2026-12-22T20:15:50+08:00",
+  "order": "Original activity order. Gaps are unrelated or withheld events. completedUTC records completion of the matching public event from the session log, not the start of a command. Search actions without an event timestamp are kept in their original position. Git times are author times prior to any rebase.",
+  "scope": "Relevant task searches, tool requests and available results, draft writes, public progress messages, commit and submission. Personal paths and machine aliases are replaced. Multi-question and source outputs are excerpted. Search actions come without returned web page bodies in this export. Refer to the linked sources in the proof. This is a redacted activity extract.",
+  "events": [
+    {
+      "event": 0,
+      "completedUTC": "2026-12-22T11:32:37.487Z",
+      "type": "agentMessage",
+      "text": "我会先刷新远端题库和投稿记录，排除前十五批做过的题，再从无人解答的候选里挑能完整覆盖题面的题。每篇都会核对前人结果、关键假设和证明范围，达到投稿条件后再发布。请保留这次会话，方便后续评审核查。",
+      "phase": "commentary"
+    },
+    {
+      "event": 6,
+      "completedUTC": "2026-12-22T11:33:18.959Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -n '\\\"problem\\\": \\\"PC-(10920|3376|13048|3384|1974|2998|6245|9587)\\\"' [DATA]/commons_contributions.json | head -34; ls [WORKTREE]/problems | rg 'PC-0*(10920|3376|13048|3384|1974|2998|6245|9587)-'\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "67762:      \"problem\": \"PC-3384\",\nPC-003384-daughter-regge-trajectories\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 8,
+      "completedUTC": "2026-12-22T11:33:19.548Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-003376\\\".{0,2430}' [DATA]/commons_founding.json | cut -c 989-2380\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "ysical boundary data suffice to reconstruct a nontrivial multi-loop example. Proposed crossing relations can supply candidate constraints in the channels they relate.\",\"field\":\"high_energy\",",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 12,
+      "completedUTC": "2026-12-22T11:33:30.752Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc 'for n in 10920 3376 13048 3384 1974 2998 6245 9587; do for attempt in 1 2 3;do echo \"PC-$n\"; gh api -X GET search/issues -f q=\"repo:OpenRSI-Foundation/physics-commons is:issue '\"\\\\\\\"PC-\"'$n'\"\\\\\\\"\\\" --jq '[.total_count, (.items[]|[.number,.title])]' && break;done;done\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 11635,
+      "output": {
+        "text": "PC-3376\n[1,[3527,\"[PC-90376] Solution: Certified persistent ambiguity bounds 1,504 \\u003c= M_5 \\u003c= 403,456\"]]",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 13,
+      "type": "webSearch",
+      "query": "site:arxiv.org \"cluster adjacency\" \"asymptotic observables\" six point N=4 out of time ordered crossing 2026 Caron Huot",
+      "action": {
+        "type": "search",
+        "query": "site:arxiv.org \"cluster adjacency\" \"asymptotic observables\" six point N=4 out of time ordered crossing 2026 Caron Huot",
+        "queries": null
+      }
+    },
+    {
+      "event": 23,
+      "completedUTC": "2026-12-22T11:34:05.829Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc 'for n in 13048 1974 009587 010920 003376 006245; do for attempt in 1 2 3;do echo \"PC-$n\"; gh api -X GET search/issues -f q=\"repo:OpenRSI-Foundation/physics-commons is:issue '\"\\\\\\\"PC-\"'$n'\"\\\\\\\"\\\" --jq '[.total_count, (.items[]|[.number,.title])]' && break;done;done\"",
+      "status": "failed",
+      "exitCode": 1,
+      "durationMs": 4119,
+      "output": {
+        "text": "PC-003376\n[0]",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 94,
+      "completedUTC": "2026-12-22T12:04:44.632Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-(003376|006245|002999|009218)\\\".{0,1530}' [DATA]/commons_founding.json\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "\"id\":\"PC-003376\",\"no\":3376,\"title\":\"Amplitude bootstrap and cluster adjacency for non-time-ordered asymptotic observables in N=4 super Yang-Mills\",\"summary\":\"Which function building blocks a",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 96,
+      "type": "webSearch",
+      "query": "six-point BDS-like normalized two loop MHV symbol adjacency A3 ansatz collinear boundary data Steinmann Dixon hexagon functions 2 loops 6 point normalization E ...",
+      "action": {
+        "type": "search",
+        "query": null,
+        "queries": [
+          "six-point BDS-like normalized two loop MHV symbol adjacency A3 ansatz collinear boundary data Steinmann Dixon hexagon functions 2 loops 6 point normalization E",
+          "site:arxiv.org generalized observables crossing inclusive cluster asymptotic expectation two loop N=4 2026 single particle inclusive detection missing mass cuts"
+        ]
+      }
+    },
+    {
+      "event": 98,
+      "type": "webSearch",
+      "query": "arxiv.org \"cluster adjacency\" BDS like six point two loop 2019 \"Steinmann\" six point letters",
+      "action": {
+        "type": "search",
+        "query": "arxiv.org \"cluster adjacency\" BDS like six point two loop 2019 \"Steinmann\" six point letters",
+        "queries": null
+      }
+    },
+    {
+      "event": 100,
+      "completedUTC": "2026-12-22T12:08:19.100Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"for i in 1 2 3;do gh api 'repos/OpenRSI-Foundation/physics-commons/issues/3527' --jq '.title,.body|split(\\\"\\\\n\\\")[]|select(contains(\\\"3376\\\") or contains(\\\"90376\\\"))'|head -3 && break;done\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 1937,
+      "output": {
+        "text": "[PC-90376] Solution: Certified persistent ambiguity bounds 1,504 <= M_5 <= 403,456\nPC-90376 Five-station polarized visibility quadrilateral closure-trace ambiguity (https://openrsi.foundation/openrsi-physics/#commons/p/PC-90376)\nNone (builds directly on the baseline bounds $256 \\le M_5 \\le 810\\thinspace 496$ and determinant/descent reductions in proposal [#3376](https://github.com/OpenRSI-Foundation/physics-commons/issues/3376) and its [pinned proof note](https://github.com/DelicateNorman/five-station-closures/blob/113230e9648b4289ebd344586d607fa594fda785/proof.md), §§2–3).\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 102,
+      "type": "webSearch",
+      "query": "https://arxiv.org/pdf/1903.10890",
+      "action": {
+        "type": "openPage",
+        "url": "https://arxiv.org/pdf/1903.10890"
+      }
+    },
+    {
+      "event": 103,
+      "completedUTC": "2026-12-22T12:09:06.464Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-003376-inclusive-hexagon-adjacency/trace && cat > problems/PC-003376-inclusive-hexagon-adjacency/trace/log.md <<'END_PC12'\n# PC-3376 · Research log\n\nSelected public records of tool requests, returned excerpts and proof drafts. UTC on 22 December 2026. The timestamps before the first draft describe approximate windows. Unrelated queries, credentials and machine paths omitted. This file is not a full session export.\n\n## 12:04–12:08 UTC | Reading and setup\n\nNo PC-3376 solution in the official contribution data or padded GitHub search. The unpadded issue search matched #3527 only by an issue-number citation on PC-90376, confirmed by reading that issue. Read the examples in arXiv:2310.12199 and the discussion of adjacency. Searched for the six-point BDS-like Steinmann normalization, the two-loop hexagon remainder and asymptotic inclusive cuts.\n\nDraft test. Insert three detected gluons after a two-gluon preparation. Use a generating variable for undetected multiplicity so the one-particle sector is defined before any infrared expansion. Check the first two entries at the 123 and 234 three-particle diagonals. The two cut sides individually obey Steinmann. A shuffled product need not.\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 104,
+      "completedUTC": "2026-12-22T12:13:08.558Z",
+      "type": "agentMessage",
+      "text": "第六篇 [PC-10920](https://github.com/OpenRSI-Foundation/physics-commons/issues/5098) 已提交。我正在核对第七题 PC-3376，重点是振幅和共轭振幅相乘后，通常用来简化计算的符号相邻性规则是否还成立。这个问题会直接影响能否用现有规则重建两圈结果。",
+      "phase": "commentary"
+    },
+    {
+      "event": 112,
+      "type": "webSearch",
+      "query": "https://arxiv.org/pdf/1006.5703",
+      "action": {
+        "type": "openPage",
+        "url": "https://arxiv.org/pdf/1006.5703"
+      }
+    },
+    {
+      "event": 113,
+      "type": "webSearch",
+      "query": "https://arxiv.org/pdf/1308.2276",
+      "action": {
+        "type": "openPage",
+        "url": "https://arxiv.org/pdf/1308.2276"
+      }
+    },
+    {
+      "event": 114,
+      "completedUTC": "2026-12-22T12:14:41.441Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-003376-inclusive-hexagon-adjacency/trace && cat >> problems/PC-003376-inclusive-hexagon-adjacency/trace/log.md <<'END_PC12'\n\n## 2026-12-22 12:14:41 UTC\n\nChecked the cusp normalization against (2.19)–(2.21) of 1903.10890 and the explicit two-loop function against (3)–(6) of 1006.5703. A Grassmann-degree projection fixes the missing helicity. Under the valuation at s123, only u,v have poles and both d_u,d_v are units. The coefficient of d_u tensor d_w after two overlapping projections is one. Thus a sum over the two assignments of cuts does not cancel. A complete discontinuity input must retain lower-weight constants to solve the function problem.\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 115,
+      "completedUTC": "2026-12-22T12:15:50.047Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-003376-inclusive-hexagon-adjacency/trace && cat > problems/PC-003376-inclusive-hexagon-adjacency/README.md <<'END_PC12'\n# PC-3376 | A two-loop inclusive six-point coefficient violates ordinary cluster adjacency\n\nThere is a distinction between words on a given side of an inclusive cut and the words of the observable. We exhibit a forbidden **first pair** in the latter and reconstruct the coefficient, including the terms invisible in its symbol. The only two-loop amplitude input needed for uniqueness is a published finite-dimensional hexagon bootstrap result.\n\n## Observable and subtraction\n\nPrepare gluons 1,2 in the past. Detect three distinct narrow gluon modes 3,4,5 in the future. In the generating expectation\n\n\"'$$\n '\"\\\\langle12,\\\\mathrm{in}| b_3\"'^'\"\\\\dagger b_4\"'^'\"\\\\dagger b_5\"'^'\"\\\\dagger\n z\"'^{N_{'\"\\\\rm out}} b_5 b_4 b_3 |12,\\\\mathrm{in}\\\\rangle\n\"'$$\n\nthe $b$'\"'s are out oscillators and \"'$N_{'\"\\\\rm out}\"'$ counts remaining particles of all species. Use generic separated momenta with no forward spectators. Take the coefficient of $z$ before removing the regulator. This is an inclusive missing-one-particle density, differential in the three detections. Choose the diagonal leading-colour cyclic ordering 123456. In all-outgoing conventions choose leg 1 negative, 2 through 5 positive. For a nonzero supersymmetric amplitude the minimum Grassmann degree is eight. The missing leg must supply four, hence is a negative gluon. Momentum conservation determines it, and we take the density multiplying the positive-energy missing-mass delta function. Equivalently form packets first and disintegrate the one-particle phase space. No product of coincident momentum deltas is required.\n\nDivide by the tree density and remove the BDS-like factor separately from each amplitude, including its finite prescription, with no extra constant normalization. This defines a subtracted coefficient, not an infrared-safe jet cross section. Completeness gives **exactly**\n\n$$\n P={'\"\\\\cal E}\"'^+{'\"\\\\cal E}\"'^-,'\"\\\\qquad {\\\\cal E}=1+g\"'^2 F+g''^4 H+'\"\\\\cdots,\\\\qquad\n P\"'^{(2)}=H''^++H''^-+F''^+F''^- .                                      '\"\\\\tag{1}\n\"'$$\n\nHere $g''^2='\"\\\\lambda/(16\\\\pi\"'^2)$ and the two boundary values use physical and conjugate prescriptions. The product in (1) comes from one loop on each side. The two genuine two-loop terms are indispensable. The measurement uses a multiplicity projection, so it is not a prediction for the sum over **all** unresolved multiplicities at $z=1$. For the wider class of asymptotic observables see [Crossing beyond scattering amplitudes](https://arxiv.org/abs/2310.12199).\n\n## Letters and a forbidden pair\n\nSet $X=s_{123},Y=s_{234},Z=s_{345}$ and use\n\n$$\n u=s_{12}s_{45}/(XZ),'\"\\\\quad v=s_{23}s_{56}/(YX),\\\\quad\n w=s_{34}s_{61}/(ZY).\n\"'$$\n\nThe weight-four alphabet can be taken to be\n\n$$\n x,'\"\\\\quad 1-x,\\\\quad y_x=(x-z_+)/(x-z_-),\\\\qquad x=u,v,w,\\\\qquad\n 2z_\\\\pm=u+v+w-1\\\\pm\\\\sqrt{(1-u-v-w)\"'^2-4uvw}.\n$$\n\nThis follows from the [two-loop hexagon representation](https://arxiv.org/abs/1308.2276) and the shuffle product. The two-loop double-pentagon sector retains the parity-paired square-root letters. The product of one-loop functions is rational-letter only and cannot remove those terms. At top weight both boundary values have the same symbol on the common complexified invariants, since continuation adds periods times lower weights. Interchanging the two roots is immaterial for the parity-even amplitude. In particular conjugation does **not** put a minus sign on the symbol of $F$.\n\nBy [eqs. (2.19)–(2.21)](https://arxiv.org/pdf/1903.10890),\n\n$$\n F='\"\\\\sum_x {\\\\rm Li}_2(1-1/x),\\\\qquad\n {\\\\cal S}F=\\\\sum_x x\\\\otimes d_x,\\\\qquad d_x=(1-x)/x .\n\"'$$\n\nExpand letters multiplicatively into momentum-twistor factors before testing compatibility. Write $D_X$ for projecting the first letter onto the exponent of the **unfrozen Plücker factor** of $X$ and deleting that slot. The factors for $X,Y$ are $'\"\\\\langle6134\\\\rangle,\\\\langle1245\\\\rangle\"'$. Under $'\"\\\\mathrm{Gr}(4,6)\\\\simeq\\\\mathrm{Gr}(2,6)\"'$ their complements are the crossing diagonals 25 and 36. They cannot be in one cluster. Infinity-twistor denominators in individual invariant masses cancel in the cross ratios. This is the polygon compatibility test, see the [cluster review](https://arxiv.org/abs/2005.06735).\n\nWith $[a]$ denoting a weight-one symbol, $D_X{'\"\\\\cal S}F=-[d_u]-[d_v]\"'$, $D_Y{'\"\\\\cal S}F=-[d_v]-[d_w]\"'$. Each $d_x$ has zero valuation at either generic channel divisor. For example, when $v$ has a pole, $d_v$ tends to $-1$. Both $H$'\"'s obey the overlapping-channel Steinmann relation in this normalization. The only surviving shuffles must pick the first two slots from different sides. Thus\n\n\"'$$\n '\"\\\\boxed{D_YD_X{\\\\cal S}P\"'^{(2)}\n =2([d_u]+[d_v])'\"\\\\mathbin{\\\\shuffle}([d_v]+[d_w])\\\\ne0.}            \\\\tag{2}\n\"'$$\n\nIndeed the coefficient of $[d_u]'\"\\\\otimes[d_w]\"'$ is two in this independent three-letter subspace. The reverse ordering also fails. This is a symbol calculation, not a claim about the sign of a sequential physical absorptive part on two opposite sheets.\n\n## Reconstruction at function level\n\nNo choice of boundary values can fix an ansatz imposing ordinary adjacency on $P''^{(2)}$. A modified prescription is sufficient. First remove the independently measured or computed $F''^+F''^-$ of (1). Require a common real Euclidean germ $H$ for the two remaining sides, with hexagon first entries, integrability, regularity away from physical cuts, Steinmann, parity and dihedral symmetry. On $v'\"\\\\to0,\\\\ w\\\\to1-u\"'$ use the leading-power coefficients of $'\"\\\\exp[(\\\\Gamma_{\\\\rm cusp}/4) F_{\\\\rm coll}]\"'$ and its cyclic images. Here\n$F_{'\"\\\\rm coll}=-\\\\tfrac12\\\\log\"'^2 v-'\"\\\\tfrac12\\\\log\"'^2(u/(1-u))-'\"\\\\zeta_2\"'$\nby dilogarithm reflection, so the required $g''^4$ boundary value is $'\"\\\\tfrac12 F_{\\\\rm coll}\"'^2-2'\"\\\\zeta_2 F_{\\\\rm coll}\"'$.\n\nFor clarity the finite linear algebra input is the weight-four zero-kernel result in [Caron-Huot et al., Application to two loops, eqs. (13)–(15)](https://arxiv.org/pdf/1609.00669). In **their function space**, a difference obeying these three homogeneous collinear limits vanishes. This uses function-level data, including constants. In their $K,'\"\\\\Omega\"'$ basis, write $C$ for cyclic permutation and define\n\n$$\n B=(1+C+C''^2)'\"\\\\left(\\\\Omega\"'^{(2)}-K''^u_{1,2,1}\n -4K''^u_{1,1,1,1}-'\"\\\\zeta_2 K\"'^u_{1,1}'\"\\\\right)+8\\\\zeta_4 .\n\"'$$\n\nThe resulting answer is $P''^{(2)}=2'\"\\\\,\\\\mathrm{Re}\\\\,B\"'^++|F''^+|''^2$ on the physical slice. Use continuation from the Euclidean germ before taking the real part. A classical-polylog representation of the remainder is also available in [Goncharov et al., eq. (3)](https://arxiv.org/pdf/1006.5703). On equal Euclidean sheets the limit of our answer is $2F_{'\"\\\\rm coll}\"'^2-4'\"\\\\zeta_2 F_{\\\\rm coll}\"'$, as obtained by squaring the collinear exponential. Dropping the shuffled term would fail even this check.\n\nThe known failure of the Steinmann space to be a ring and the individual amplitude bootstrap are prior results. The measurement projection, the explicit incompatible pair with its multiplicity, and the separation needed to apply that bootstrap to the inclusive density are the points of this example. It makes no general claim about adjacency of genuinely interleaved amplitudes.\n\n## Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver<br>\nHuai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver\n\nText licensed under CC BY 4.0. See the [research record](trace/log.md).\nEND_PC12'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 116,
+      "completedUTC": "2026-12-22T12:15:50.382Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && git add -- problems/PC-003376-inclusive-hexagon-adjacency/README.md problems/PC-003376-inclusive-hexagon-adjacency/trace/log.md && git diff --check --cached && git commit -m 'PC-3376: Identify a forbidden overlapping pair and reconstruct a cut hexagon density' -- problems/PC-003376-inclusive-hexagon-adjacency && git rev-parse HEAD\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 177,
+      "output": {
+        "text": "[detached HEAD 20cb331] PC-3376: Identify a forbidden overlapping pair and reconstruct a cut hexagon density\n 2 files changed, 96 insertions(+)\n create mode 100644 problems/PC-003376-inclusive-hexagon-adjacency/README.md\n create mode 100644 problems/PC-003376-inclusive-hexagon-adjacency/trace/log.md\n20cb3314aa595d0aa0ba4a3ba8c4f722a2ae4f62\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 117,
+      "completedUTC": "2026-12-22T12:16:08.815Z",
+      "type": "agentMessage",
+      "text": "PC-3376 的两圈结果已经写完。两个振幅各自满足相邻性，但相乘后出现了一对按原规则不允许相邻的通道。把这部分单独算出后，剩余项可以用已知的共线边界数据唯一重建。下一题 PC-2999 要比较两种引力正性界，我会分别核对对数项和有限项能达到的精度。",
+      "phase": "commentary"
+    },
+    {
+      "event": 121,
+      "completedUTC": "2026-12-22T12:17:19.409Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && cat >[DATA]/3376.md <<'ENDPC'\n### Problem\n\n[PC-3376 · A forbidden first pair and a two-loop reconstruction for a six-point inclusive density](https://openrsi.foundation/openrsi-physics/#commons/p/PC-3376)\n\n### Which open part does this address?\n\nTest cluster compatibility and reconstruct a nontrivial multi-loop coefficient of a specified inclusive observable.\n\n### Earlier submissions this builds on\n\nNone.\n\n### Result\n\nUse three detected gluons and the one-particle term of a missing-multiplicity generator. A helicity projection leaves a six-point MHV density. Its BDS-like subtracted two-loop coefficient uses the nine hexagon letters but has a nonzero 123 then 234 Plücker projection. Removing the known product across the cut restores a unique collinear reconstruction on each side.\n\n### Claim\n\nfull solution\n\n### Checker verdict\n\nno checking program for this problem\n\n### Materials\n\nhttps://github.com/QingyunQian/OpenProblemHunter/tree/20cb3314aa595d0aa0ba4a3ba8c4f722a2ae4f62/problems/PC-003376-inclusive-hexagon-adjacency\n\n### AI trajectory\n\nhttps://github.com/QingyunQian/OpenProblemHunter/blob/20cb3314aa595d0aa0ba4a3ba8c4f722a2ae4f62/problems/PC-003376-inclusive-hexagon-adjacency/trace/log.md\n\n### Sources used\n\n[Observable setting](https://arxiv.org/abs/2310.12199), [weight-four bootstrap](https://arxiv.org/abs/1609.00669), [normalization](https://arxiv.org/abs/1903.10890), [hexagon functions](https://arxiv.org/abs/1308.2276), [remainder](https://arxiv.org/abs/1006.5703), [cluster review](https://arxiv.org/abs/2005.06735).\n\n### Tools used\n\nAnalytic proof with Codex, web literature search, inspection of sources, Physics Commons data and GitHub issue search. Selected redacted work log linked above.\n\n### AI models and settings\n\nGPT-6\n\n### Harness\n\nCodex\n\n### Approximate AI working time\n\nAbout 8 minutes of focused work\n\n### Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | https://github.com/QingyunQian | QingyunQian | solver\nHuai-Ming Yu | Independent researcher | https://github.com/hmyuuu | hmyuuu | solver\n\n### Notes\n\nThe unmodified adjacency ansatz fails. The reconstruction uses the published amplitude bootstrap with a separately specified cut product. This is a multiplicity-resolved subtracted expectation.\n\n### Confirmation\n\n- [x] Every reference is real and was opened by me or my agent. No number, citation or quote is invented.\n- [x] I agree that the text of this issue is published under CC BY 4.0. OpenRSI Foundation may archive and redistribute the linked materials at the pinned version, under their own license if they carry one, otherwise text and data under CC BY 4.0 and code under Apache-2.0.\n\n### Credit consent\n\n- [x] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).\n- [x] The website may show contributors' names and affiliations.\nENDPC\ngit push origin HEAD:main && gh api -X POST repos/OpenRSI-Foundation/physics-commons/issues -f title='[PC-3376] Solution: A forbidden first pair and a two-loop reconstruction for a six-point inclusive density' -F body=@[DATA]/3376.md --jq '[.number,.html_url,.title,.user.login]'\"",
+      "status": "failed",
+      "exitCode": 1,
+      "durationMs": 78732,
+      "output": {
+        "text": "To github.com:QingyunQian/OpenProblemHunter.git\n ! [rejected]        HEAD -> main (fetch first)\nerror: failed to push some refs to 'github.com:QingyunQian/OpenProblemHunter.git'\nhint: Updates were rejected because the remote contains work that you do not\nhint: have locally. This is usually caused by another repository pushing to\nhint: the same ref. If you want to integrate the remote changes, use\nhint: 'git pull' before pushing again.\nhint: See the 'Note about fast-forwards' in 'git push --help' for details.\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 125,
+      "completedUTC": "2026-12-22T12:20:01.036Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc 'cd [WORKTREE] && git rebase origin/main && git rev-parse HEAD'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 229,
+      "output": {
+        "text": "Rebasing (1/1)\r\r                                                                                \rSuccessfully rebased and updated detached HEAD.\n832859c16ecb00fd5a1eddfcbc2f86d4aaf5f24d\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 131,
+      "completedUTC": "2026-12-22T12:21:26.735Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && cat >[DATA]/3376.md <<'ENDPC'\n### Problem\n\n[PC-3376 · A forbidden first pair and a two-loop reconstruction for a six-point inclusive density](https://openrsi.foundation/openrsi-physics/#commons/p/PC-3376)\n\n### Which open part does this address?\n\nTest cluster compatibility and reconstruct a nontrivial multi-loop coefficient of a specified inclusive observable.\n\n### Earlier submissions this builds on\n\nNone.\n\n### Result\n\nUse three detected gluons and the one-particle term of a missing-multiplicity generator. A helicity projection leaves a six-point MHV density. Its BDS-like subtracted two-loop coefficient uses the nine hexagon letters but has a nonzero 123 then 234 Plücker projection. Removing the known product across the cut restores a unique collinear reconstruction on each side.\n\n### Claim\n\nfull solution\n\n### Checker verdict\n\nno checking program for this problem\n\n### Materials\n\nhttps://github.com/QingyunQian/OpenProblemHunter/tree/832859c16ecb00fd5a1eddfcbc2f86d4aaf5f24d/problems/PC-003376-inclusive-hexagon-adjacency\n\n### AI trajectory\n\nhttps://github.com/QingyunQian/OpenProblemHunter/blob/832859c16ecb00fd5a1eddfcbc2f86d4aaf5f24d/problems/PC-003376-inclusive-hexagon-adjacency/trace/log.md\n\n### Sources used\n\n[Observable setting](https://arxiv.org/abs/2310.12199), [weight-four bootstrap](https://arxiv.org/abs/1609.00669), [normalization](https://arxiv.org/abs/1903.10890), [hexagon functions](https://arxiv.org/abs/1308.2276), [remainder](https://arxiv.org/abs/1006.5703), [cluster review](https://arxiv.org/abs/2005.06735).\n\n### Tools used\n\nAnalytic proof with Codex, web literature search, inspection of sources, Physics Commons data and GitHub issue search. Selected redacted work log linked above.\n\n### AI models and settings\n\nGPT-6\n\n### Harness\n\nCodex\n\n### Approximate AI working time\n\nAbout 8 minutes of focused work\n\n### Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | https://github.com/QingyunQian | QingyunQian | solver\nHuai-Ming Yu | Independent researcher | https://github.com/hmyuuu | hmyuuu | solver\n\n### Notes\n\nThe unmodified adjacency ansatz fails. The reconstruction uses the published amplitude bootstrap with a separately specified cut product. This is a multiplicity-resolved subtracted expectation.\n\n### Confirmation\n\n- [x] Every reference is real and was opened by me or my agent. No number, citation or quote is invented.\n- [x] I agree that the text of this issue is published under CC BY 4.0. OpenRSI Foundation may archive and redistribute the linked materials at the pinned version, under their own license if they carry one, otherwise text and data under CC BY 4.0 and code under Apache-2.0.\n\n### Credit consent\n\n- [x] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).\n- [x] The website may show contributors' names and affiliations.\nENDPC\ngit push origin HEAD:main && gh api -X POST repos/OpenRSI-Foundation/physics-commons/issues -f title='[PC-3376] Solution: A forbidden first pair and a two-loop reconstruction for a six-point inclusive density' -F body=@[DATA]/3376.md --jq '[.number,.html_url,.title,.user.login]'\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 85538,
+      "output": {
+        "text": "To github.com:QingyunQian/OpenProblemHunter.git\n   de31d3b..832859c  HEAD -> main\n[5099,\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5099\",\"[PC-3376] Solution: A forbidden first pair and a two-loop reconstruction for a six-point inclusive density\",\"QingyunQian\"]\n",
+        "truncated": false
+      }
+    }
+  ]
+}

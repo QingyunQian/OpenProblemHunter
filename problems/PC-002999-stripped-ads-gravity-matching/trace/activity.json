@@ -1,0 +1,266 @@
+{
+  "format": "Codex desktop activity export, selected public events from one turn",
+  "problem": "PC-2999",
+  "materialCommit": "4a5e7903b84f42173f5c0f3411fc548659699df5",
+  "commitTime": "2026-12-22T20:22:33+08:00",
+  "order": "Original activity order. Gaps are unrelated or withheld events. completedUTC records completion of the matching public event from the session log, not the start of a command. Search actions without an event timestamp are kept in their original position. Git times are author times prior to any rebase.",
+  "scope": "Relevant task searches, tool requests and available results, draft writes, public progress messages, commit and submission. Personal paths and machine aliases are replaced. Multi-question and source outputs are excerpted. Search actions come without returned web page bodies in this export. Refer to the linked sources in the proof. This is a redacted activity extract.",
+  "events": [
+    {
+      "event": 0,
+      "completedUTC": "2026-12-22T11:32:37.487Z",
+      "type": "agentMessage",
+      "text": "我会先刷新远端题库和投稿记录，排除前十五批做过的题，再从无人解答的候选里挑能完整覆盖题面的题。每篇都会核对前人结果、关键假设和证明范围，达到投稿条件后再发布。请保留这次会话，方便后续评审核查。",
+      "phase": "commentary"
+    },
+    {
+      "event": 24,
+      "completedUTC": "2026-12-22T11:34:06.966Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-(009591|010922|010923|013047|013049|090139|009218|002999)\\\".{0,1260}' [DATA]/commons_founding.json\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "\"id\":\"PC-002999\",\"no\":2999,\"title\":\"Quantitative flat-space recasting of finite-radius Anti-de Sitter positivity bounds\",\"summary\":\"Can sign constraints on a scalar interaction derived in la",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 25,
+      "completedUTC": "2026-12-22T11:34:07.007Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -n '\\\"problem\\\": \\\"PC-(9591|10922|10923|13047|13049|90139|9218|2999)\\\"' [DATA]/commons_contributions.json | head -34; ls [WORKTREE]/problems | rg 'PC-0*(9591|10922|10923|13047|13049|90139|9218|2999)-'\"",
+      "status": "failed",
+      "exitCode": 1,
+      "durationMs": 0,
+      "output": {
+        "text": "74528:      \"problem\": \"PC-90139\",\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 26,
+      "completedUTC": "2026-12-22T11:34:19.829Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc 'for n in 9591 10922 10923 13047 13049 90139 9218 2999; do for attempt in 1 2 3;do echo \"PC-$n\"; gh api -X GET search/issues -f q=\"repo:OpenRSI-Foundation/physics-commons is:issue '\"\\\\\\\"PC-\"'$n'\"\\\\\\\"\\\" --jq '[.total_count, (.items[]|[.number,.title])]' && break;done;done\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 12664,
+      "output": {
+        "text": "PC-2999\n[0]\n",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 32,
+      "completedUTC": "2026-12-22T11:34:41.967Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-002999\\\".{0,2350}' [DATA]/commons_founding.json | cut -c 1250-2300\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "ergy\",\"sub\":\"strings-amplitudes-and-quantum-gravity\",\"also\":[\"gravitation\",\"mathematical_physics\"],\"tags\":[\"positivity bounds\",\"Anti-de Sitter space\",\"flat-space limit\",\"effective field theo",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 94,
+      "completedUTC": "2026-12-22T12:04:44.632Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-(003376|006245|002999|009218)\\\".{0,1530}' [DATA]/commons_founding.json\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "\"id\":\"PC-002999\",\"no\":2999,\"title\":\"Quantitative flat-space recasting of finite-radius Anti-de Sitter positivity bounds\",\"summary\":\"Can sign constraints on a scalar interaction derived in la",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 99,
+      "type": "webSearch",
+      "query": "Bellazzini \"positivity with long-range interactions\" AdS flat E infrared log positivity scalar gravity bounds (R) finite terms ...",
+      "action": {
+        "type": "search",
+        "query": null,
+        "queries": [
+          "Bellazzini \"positivity with long-range interactions\" AdS flat E infrared log positivity scalar gravity bounds (R) finite terms",
+          "arxiv Caron Huot subtract graviton pole AdS four dimensional CFT dispersive sum rule positivity log MR g2 gravitational scattering flat constant"
+        ]
+      }
+    },
+    {
+      "event": 101,
+      "type": "webSearch",
+      "query": "https://arxiv.org/pdf/2106.10274",
+      "action": {
+        "type": "openPage",
+        "url": "https://arxiv.org/pdf/2106.10274"
+      }
+    },
+    {
+      "event": 107,
+      "type": "webSearch",
+      "query": "'logarithm' in https://arxiv.org/pdf/2106.10274",
+      "action": {
+        "type": "findInPage",
+        "url": "https://arxiv.org/pdf/2106.10274",
+        "pattern": "logarithm"
+      }
+    },
+    {
+      "event": 111,
+      "type": "webSearch",
+      "query": "https://arxiv.org/pdf/2106.10274",
+      "action": {
+        "type": "openPage",
+        "url": "https://arxiv.org/pdf/2106.10274"
+      }
+    },
+    {
+      "event": 117,
+      "completedUTC": "2026-12-22T12:16:08.815Z",
+      "type": "agentMessage",
+      "text": "PC-3376 的两圈结果已经写完。两个振幅各自满足相邻性，但相乘后出现了一对按原规则不允许相邻的通道。把这部分单独算出后，剩余项可以用已知的共线边界数据唯一重建。下一题 PC-2999 要比较两种引力正性界，我会分别核对对数项和有限项能达到的精度。",
+      "phase": "commentary"
+    },
+    {
+      "event": 118,
+      "type": "webSearch",
+      "query": "https://arxiv.org/pdf/2106.10274",
+      "action": {
+        "type": "openPage",
+        "url": "https://arxiv.org/pdf/2106.10274"
+      }
+    },
+    {
+      "event": 119,
+      "completedUTC": "2026-12-22T12:16:29.621Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc 'for n in 002999 006245 009218 012936; do for attempt in 1 2 3;do echo \"PC-$n\"; gh api -X GET search/issues -f q=\"repo:OpenRSI-Foundation/physics-commons is:issue '\"\\\\\\\"PC-\"'$n'\"\\\\\\\"\\\" --jq '[.total_count, (.items[]|[.number,.title])]' && break;done;done\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 4898,
+      "output": {
+        "text": "PC-002999\n[0]",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 120,
+      "type": "webSearch",
+      "query": "https://arxiv.org/pdf/2106.10274",
+      "action": {
+        "type": "openPage",
+        "url": "https://arxiv.org/pdf/2106.10274"
+      }
+    },
+    {
+      "event": 122,
+      "completedUTC": "2026-12-22T12:18:07.202Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-002999-stripped-ads-gravity-matching/trace && cat > problems/PC-002999-stripped-ads-gravity-matching/trace/log.md <<'END_PC12'\n# PC-2999 · Research log\n\nSelected public records of tool requests, returned excerpts and proof drafts. UTC on 22 December 2026. The timestamps before the first draft describe approximate windows. Unrelated queries, credentials and machine paths omitted. This file is not a full session export.\n\n## 12:10–12:17 UTC | Prior results and scope\n\nOfficial contributions and both forms of the all-state issue query returned no matching answer. Read arXiv:2106.10274, (5.55)–(5.64), and arXiv:2512.13780, sections 3–5, 7 and the appendices. The former already gives the effective cutoff 3/(2R). The latter distinguishes the detector scaling and the accuracy needed for the finite term. A sharp transfer cutoff can have a negative transform at very large spin. We need a separate argument for a controlled finite term on the stripped side.\n\nPlan. Take the same improved fixed-transfer functional. Separate off the UV tail beyond a large but finite log energy, use only full-support positivity on the lower interval and a quantitative forward Regge hypothesis for the rest. Compare each moment before dividing by the local one.\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 123,
+      "completedUTC": "2026-12-22T12:18:13.670Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"ssh -o ConnectTimeout=12 -o BatchMode=yes [CPU] 'export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1; nice -n 15 python3 -' <<'PY16'\n# SPDX-License-Identifier: Apache-2.0\n\\\"\\\"\\\"Tree pole moments for PC-2999. Run with Python 3 and mpmath.\\\"\\\"\\\"\nfrom fractions import Fraction as F\nfrom mpmath import mp as m\nm.dps=48\nb=(1310,1540,-10318,-4697,15680)\na=[sum((1,-2,1)[j]*b[i-j] for j in range(3) if 0<=i-j<len(b)) for i in range(7)]\nA=sum(F(c,i+2) for i,c in enumerate(a))\nB=sum(F(c,i+4) for i,c in enumerate(a))\nC=sum(F(c,i) for i,c in enumerate(a) if i)\nprint(a,A,B,C)\nprint(\\\"prefactor, flat, AdS\\\",*[m.nstr(y,13) for y in (m.mpf(a[0])/2/A,m.exp(m.mpf(C.numerator)/C.denominator/a[0]),m.exp(m.mpf(C.numerator)/C.denominator/a[0])*2/3)])\ndef f(p):\n    return m.polyval(a[::-1],p)*p\nfor r in [2,4,6]:\n    h=m.mpf(10)**(-r)\n    t=m.quad(lambda x:f(x)/(x*x+h*h),[0,h,m.sqrt(h),1])\n    u=m.quad(lambda x:f(x)/x**2,[h,m.sqrt(h),1])\n    slope=(t-u)/h\n    target=a[1]*(1-m.pi/2)\n    print(\\\"h, (AdS - flat) / h, predicted\\\",m.nstr(h,6),m.nstr(slope,12),m.nstr(target,12))\n    assert abs(slope-target)<3*abs(a[2])*h*m.log(1/h)\nPY16\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 6310,
+      "output": {
+        "text": "[1310, -1080, -12088, 17479, 14756, -36057, 15680] 557/15 0 -33101/15\nprefactor, flat, AdS 17.63913824057 0.1855317482309 0.1236878321539\nh, (AdS - flat) / h, predicted 0.01 944.223741366 616.460032938\nh, (AdS - flat) / h, predicted 0.0001 625.271125303 616.460032938\nh, (AdS - flat) / h, predicted 1.0e-6 616.603807863 616.460032938\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 126,
+      "completedUTC": "2026-12-22T12:20:11.454Z",
+      "type": "agentMessage",
+      "text": "PC-2999 的远端积分复现了文献中的常数，也检验了两种调节方式之间的首个差项。关键限制是，平直时空的硬截断会使部分高自旋贡献变负。我会把保证有限项可比所需的高能假设写清楚，并单独说明只用原题条件能得到什么。",
+      "phase": "commentary"
+    },
+    {
+      "event": 127,
+      "type": "webSearch",
+      "query": "flat AdS positivity finite log stripped gravitational matching fixed t improved sum rules Regge cutoff 2026 ...",
+      "action": {
+        "type": "search",
+        "query": null,
+        "queries": [
+          "flat AdS positivity finite log stripped gravitational matching fixed t improved sum rules Regge cutoff 2026",
+          "cosmological bootstrap Schrödinger hierarchy wavefunction loop reconstruction arbitrary tree hierarchy scalar wavefunction contact homogeneous cosmology unitarity"
+        ]
+      }
+    },
+    {
+      "event": 128,
+      "completedUTC": "2026-12-22T12:20:33.074Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-002999-stripped-ads-gravity-matching/trace && cat > problems/PC-002999-stripped-ads-gravity-matching/check.py <<'END_PC12'\n# SPDX-License-Identifier: Apache-2.0\n\\\"\\\"\\\"Tree pole moments for PC-2999. Run with Python 3 and mpmath.\\\"\\\"\\\"\nfrom fractions import Fraction as F\nfrom mpmath import mp as m\nm.dps=48\nb=(1310,1540,-10318,-4697,15680)\na=[sum((1,-2,1)[j]*b[i-j] for j in range(3) if 0<=i-j<len(b)) for i in range(7)]\nA=sum(F(c,i+2) for i,c in enumerate(a))\nB=sum(F(c,i+4) for i,c in enumerate(a))\nC=sum(F(c,i) for i,c in enumerate(a) if i)\nprint(a,A,B,C)\nprint(\\\"prefactor, flat, AdS\\\",*[m.nstr(y,13) for y in (m.mpf(a[0])/2/A,m.exp(m.mpf(C.numerator)/C.denominator/a[0]),m.exp(m.mpf(C.numerator)/C.denominator/a[0])*2/3)])\ndef f(p):\n    return m.polyval(a[::-1],p)*p\nfor r in [2,4,6]:\n    h=m.mpf(10)**(-r)\n    t=m.quad(lambda x:f(x)/(x*x+h*h),[0,h,m.sqrt(h),1])\n    u=m.quad(lambda x:f(x)/x**2,[h,m.sqrt(h),1])\n    slope=(t-u)/h\n    target=a[1]*(1-m.pi/2)\n    print(\\\"h, (AdS - flat) / h, predicted\\\",m.nstr(h,6),m.nstr(slope,12),m.nstr(target,12))\n    assert abs(slope-target)<3*abs(a[2])*h*m.log(1/h)\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 129,
+      "completedUTC": "2026-12-22T12:20:33.109Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-002999-stripped-ads-gravity-matching/trace && cat >> problems/PC-002999-stripped-ads-gravity-matching/trace/log.md <<'END_PC12'\n\n## 2026-12-22 12:20:33 UTC\n\nRemote single-thread Python with mpmath, 48 digits. Returned moments 557/15, 0 and -33101/15. The dimensionless prefactor and two exponential constants were 17.63913824057, 0.1855317482309 and 0.1236878321539. For effective cutoff ratios 1e-2, 1e-4 and 1e-6, the difference divided by that ratio was 944.223741366, 625.271125303 and 616.603807863 against the asymptotic 616.460032938. See check.py. These integrals check the regulator comparison only.\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 130,
+      "type": "webSearch",
+      "query": "\"stripped\" \"AdS\" Bellazzini bounds matching infrared gravity adS M fixed q 2026",
+      "action": {
+        "type": "search",
+        "query": "\"stripped\" \"AdS\" Bellazzini bounds matching infrared gravity adS M fixed q 2026",
+        "queries": null
+      }
+    },
+    {
+      "event": 132,
+      "completedUTC": "2026-12-22T12:22:33.630Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-002999-stripped-ads-gravity-matching/trace && cat > problems/PC-002999-stripped-ads-gravity-matching/README.md <<'END_PC12'\n# PC-2999 | Comparing a stripped fixed-transfer arc with an AdS bound through the finite term\n\n**Result.** At first order in a common weak tree coupling, for the same improved moment and the conventions below, the transfer threshold is \"'$E=3/(2R)$ through the constant under the logarithm. There is a computable mismatch at the next order. The finite-term comparison of *inequalities* needs more UV control than the comparison of pole integrals. We give an explicit sufficient tail estimate and a proof that does not assume positivity of a hard-cutoff kernel. In the general detector scaling theory only the leading logarithm has this accuracy.\n\n## Inputs and precision\n\nUse the massless limit (fixed light AdS dimension), subtract known additional light exchanges, and write the contact terms as $g_2(s''^2+t''^2+u''^2)+g_3stu$. Thus $'\"\\\\hat c_{2,0}=2g_2\"'$. Let $M$ be the same gap scale in both functionals, defined in physical units. Take the tree coefficient first, counting $GM''^2$, $g_2M''^4$, $g_3M''^6$ and the other scattering couplings at the same small order. In particular, stripping by the virtual factor of [Bellazzini et al., (7.2)](https://arxiv.org/pdf/2512.13780) leaves the tree coefficient unchanged. The factor begins at order $G$ and multiplies a connected amplitude already of first order. The lower endpoint of the **smearing** is a separate part of the resolution prescription.\n\nUse [Caron-Huot et al., (5.52)–(5.64)](https://arxiv.org/pdf/2106.10274) as input, including their assumptions on the gap, heavy functional positivity and EFT tails. Their effective cutoff and rounded AdS bound are prior results. Choose their improved fixed-transfer sum rule on both sides, with $p='\"\\\\nu/(MR)\"'$ in AdS and $p='\"\\\\sqrt{-u}/M\"'$ in flat space. Use the fixed-transfer stripped dispersion relation, permuting identical legs. At tree order improvements are the same linear combinations of higher arcs as for the unstripped tree coefficient. We assume these convergent improvements and the twice-subtracted dispersion at each nonzero transfer, or equivalently on every interval bounded away from zero. We do **not** equate a fixed-transfer functional to the separately optimized fully crossing-symmetric arc (7.3) of Bellazzini et al.\n\nPut $h=3/(2MR)$ and $e=E/M$. In units $8'\"\\\\pi G/M\"'^2$, write $b=2g_2M''^2/(8'\"\\\\pi G)\"'$ and $d=g_3M''^4/(8'\"\\\\pi G)\"'$. The light integrands before smearing are\n\n$$\n (p''^2+h''^2)''^{-1}+b+d p''^2 '\"\\\\quad (0<p<1),\\\\qquad\n p\"'^{-2}+b+d p''^2 '\"\\\\quad (e<p<1).\n\"'$$\n\nFor the former keep an additive remainder $'\"\\\\delta_R\"'$ in the dimensionless integrated arc. This includes curvature mixing in the definition of $g_2$. For example with fixed light dimension, a matched derivative expansion analytic in curvature and uniformly bounded integrated corrections of order $(MR)''^{-2}$, $'\"\\\\delta_R=O((MR)\"'^{-2})$. A term bounded by $C(MR)''^{-2}/(p''^2+h''^2)$ instead costs $O((MR)''^{-2}'\"\\\\log(MR))\"'$. A shift in the gap convention must also be propagated. The calculation below does not set an unknown curvature Wilson coefficient to zero.\n\n## Why the flat inequality can retain the constant\n\nHere are sufficient additional assumptions for a tree UV regime. Specify them on the *improved* arc in the above units. Use full-interval positivity (5.53) for each heavy state, with finite sums or convergent integrals below every finite energy. Above $s=M''^2'\"\\\\exp Y\"'$, suppose the integrated UV tail at fixed $0<p<p_0$ has form\n\n$$\n T_Y(p)='\"\\\\frac{r(p)}{p\"'^2}'\"\\\\exp[-Y\\\\beta(p)]+D_Y(p),\\\\quad\n |r(p)-1|\\\\le C p\"'^2,'\"\\\\quad c p\"'^2'\"\\\\le\\\\beta(p)\\\\le C p\"'^2,'\"\\\\quad\n |D_Y(p)|\\\\le C\\\\exp(-cY).\n\"'$$\n\nTake $p_0$ small enough that $f,r'\"\\\\ge0\"'$ there, and suppose $'\"\\\\int_{p_0}\"'^1|fT_Y|'\"\\\\,dp\\\\le C\\\\exp(-cY)\"'$. This is an integrated Regge hypothesis. For instance a leading density $r'\"\\\\beta\\\\exp(-y\\\\beta)/p\"'^2$ per $dy=d'\"\\\\log(s/M\"'^2)$ plus an exponentially integrable remainder gives it directly. It allows the nonuniform forward limit producing the pole. Meromorphy alone is not used to infer these estimates.\n\nLet $L_Y$ be the UV part below that energy. The dispersion relation gives $L_Y=1/p''^2+b+dp''^2-T_Y$. Since $1-'\"\\\\exp(-x)\\\\le x\"'$ for $x'\"\\\\ge0\"'$, on $0<p<e<p_0$,\n\n$$\n |L_Y|'\"\\\\le C'(1+|b|+|d|+Y).\n\"'$$\n\nNow $'\"\\\\int_0\"'^1 f L_Y'\"\\\\ge0\"'$ by full-interval positivity, while $'\"\\\\int_e\"'^1 fT_Y'\"\\\\ge-C\\\\exp(-cY)\"'$. Subtract the missing low-energy interval from the first inequality using $|f|'\"\\\\le C'p\"'$. Taking $Y=2'\"\\\\log(1/e)/c\"'$ gives\n\n$$\n '\"\\\\int_e\"'^1 f(p)(p''^{-2}+b+dp''^2)'\"\\\\,dp\n \\\\ge -O\\\\big(e\"'^2[1+|b|+|d|+'\"\\\\log(1/e)]\\\\big).                    \\\\tag{1}\n\"'$$\n\nThis split avoids extending the integral of the **whole** UV spectrum down to zero. The latter integral diverges. Nor is the transform with a sharp cutoff positive state by state, see (5.59) of the AdS paper. Equation (1) resolves precisely that sign problem under the stated tail condition.\n\n## Matching and the first power correction\n\nChoose (5.55), $f=p(1-p)''^2(1310+1540p-10318p''^2-4697p''^3+15680p''^4)$. Write $f=ap+kp''^2+'\"\\\\cdots\"'$ with $a=1310,k=-1080$. Direct integration gives\n\n$$\n A='\"\\\\int_0\"'^1f='\"\\\\frac{557}{15},\\\\qquad \\\\int_0\"'^1p''^2f=0,'\"\\\\qquad\n C_f=\\\\int_0\"'^1'\"\\\\frac{f-ap}{p\"'^2}'\"\\\\,dp=-\\\\frac{33101}{15}.\n\"'$$\n\nAt a finite lower endpoint the first two moments shift by $O(e''^2)$ and $O(e''^4)$ respectively. For the poles,\n\n$$\n I_R=a'\"\\\\log(1/h)+C_f-\\\\tfrac{\\\\pi}{2}k h+O(h\"'^2'\"\\\\log(1/h)),\\\\qquad\n I_E=a\\\\log(1/e)+C_f-k e+O(e\"'^2).\n$$\n\nIndeed the linear monomial gives $a'\"\\\\log(\\\\sqrt{1+h\"'^2}/h)$, the quadratic gives $k[1-h'\"\\\\arctan(1/h)]\"'$, and the remaining numerator is bounded by a constant times $p''^3$. Its difference from the zero-mass finite part costs at most a constant times $h''^2'\"\\\\int_0\"'^1 p'\"\\\\,dp/(p\"'^2+h''^2)$.\n\nConsequently both lower bounds on $g_2$ have the form\n\n$$\n -'\"\\\\frac{8\\\\pi G}{M\"'^2}'\"\\\\frac{a}{2A}\n \\\\left[\\\\log\\\\\"'!'\"\\\\left(\\\\frac{\\\\exp(C_f/a)}{x}\\\\right)\n          -\\\\frac{k}{a}\\\\gamma x\\\\right]\n\"'$$\n\nup to absolute errors in units $8'\"\\\\pi G/M\"'^2$ of order $x''^2'\"\\\\log(1/x)\"'$ for bounded contact ratios, plus $O(|'\"\\\\delta_R|)\"'$ on the AdS side. Here $(x,'\"\\\\gamma)=(h,\\\\pi/2)\"'$ or $(e,1)$. The prefactor $a/(2A)=17.63913824'\"\\\\ldots\"'$ multiplies $'\"\\\\log(0.1236878322\\\\,MR)\"'$ or $'\"\\\\log(0.1855317482\\\\,M/E)\"'$ at constant accuracy. Thus matching at $e=h$ is unique among constant rescalings. The difference $I_R-I_E=k(1-'\"\\\\pi/2)h+O(h\"'^2'\"\\\\log(1/h))\"'$ survives. If curvature errors are smaller than $h$, the next matching choice is $e=h+(k/a)('\"\\\\pi/2-1)h\"'^2+O(h''^3'\"\\\\log(1/h))\"'$ for these pole moments. [Exact rational moments and numerical checks](check.py) reproduce the constants.\n\nMore generally multiplying the flat integrand by a smooth resolution profile $W(p/e)$ in place of the step adds $a'\"\\\\int_0\"'^'\"\\\\infty[W(t)-{\\\\bf1}_{t>1}]\\\\,dt/t=aJ\"'$ at constant order for an absolutely integrable difference in this measure. This follows by dominated convergence with bounded $f(p)/p$. The pole matching becomes $E=3'\"\\\\exp(J)/(2R)\"'$. A changed profile also needs its own UV sign estimate. Changing the normalized slope $a/A$ changes even the logarithmic coefficient and no constant scale shift repairs that.\n\n## Limits\n\nFor $g=GM''^2$ and $L='\"\\\\log(M/E)\"'$ the log-enhanced gravitational correction to $M''^4 g_2$ can be of order $g''^2 L''^2$, see (7.4) of the stripped-amplitude paper. To resolve an order-$g$ constant in a joint limit one needs $gL''^2'\"\\\\ll1\"'$ and comparable control of other loop effects, or the sequential tree limit used here. In the general detector scaling with $gL$ held fixed, an allowed order-$g$ error in positivity alone shifts that constant arbitrarily. Consequently neither a universal finite conversion from just the low-energy Lagrangian nor a matching of all resummed optimal bounds follows. The explicit UV estimate, common functional and precision of the tree limit are essential to the finite-term statement.\n\n## Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver<br>\nHuai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver\n\nText licensed under CC BY 4.0. See the [research record](trace/log.md).\nEND_PC12'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 133,
+      "completedUTC": "2026-12-22T12:22:33.939Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && git add -- problems/PC-002999-stripped-ads-gravity-matching/README.md problems/PC-002999-stripped-ads-gravity-matching/trace/log.md problems/PC-002999-stripped-ads-gravity-matching/check.py && git diff --check --cached && git commit -m 'PC-2999: Control the finite tree term in a stripped arc under a forward tail estimate' -- problems/PC-002999-stripped-ads-gravity-matching && git rev-parse HEAD\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 150,
+      "output": {
+        "text": "[detached HEAD 4a5e790] PC-2999: Control the finite tree term in a stripped arc under a forward tail estimate\n 3 files changed, 121 insertions(+)\n create mode 100644 problems/PC-002999-stripped-ads-gravity-matching/README.md\n create mode 100644 problems/PC-002999-stripped-ads-gravity-matching/check.py\n create mode 100644 problems/PC-002999-stripped-ads-gravity-matching/trace/log.md\n4a5e7903b84f42173f5c0f3411fc548659699df5\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 139,
+      "completedUTC": "2026-12-22T12:24:17.120Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && cat >[DATA]/2999.md <<'ENDPC'\n### Problem\n\n[PC-2999 · Finite tree matching of an AdS bound and a stripped fixed-transfer arc](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2999)\n\n### Which open part does this address?\n\nCompare the logarithm, finite term and first regulator correction in a common improved moment, including the UV sign issue.\n\n### Earlier submissions this builds on\n\nNone.\n\n### Result\n\nAt tree order the sharp transfer prescription matches at E = 3/(2R) through the constant. I give a sufficient integrated Regge estimate controlling the negative error of the truncated flat functional by O(e² log(1/e)) for bounded contact ratios, e = E/M. The pole mismatch at the next order and the smooth resolution conversion are explicit.\n\n### Claim\n\npartial result\n\n### Checker verdict\n\nno checking program for this problem\n\n### Materials\n\nhttps://github.com/QingyunQian/OpenProblemHunter/tree/4a5e7903b84f42173f5c0f3411fc548659699df5/problems/PC-002999-stripped-ads-gravity-matching\n\n### AI trajectory\n\nhttps://github.com/QingyunQian/OpenProblemHunter/blob/4a5e7903b84f42173f5c0f3411fc548659699df5/problems/PC-002999-stripped-ads-gravity-matching/trace/log.md\n\n### Sources used\n\n[AdS bulk locality, especially (5.52)–(5.64)](https://arxiv.org/abs/2106.10274) already gives the effective pole cutoff. [Positivity with long-range interactions](https://arxiv.org/abs/2512.13780) supplies the stripping prescription and the distinction between detector and tree precision.\n\n### Tools used\n\nAnalytic proof with Codex, web literature search, inspection of sources, Physics Commons data and GitHub issue search and remote single-thread Python mpmath quadrature. Selected redacted work log linked above.\n\n### AI models and settings\n\nGPT-6\n\n### Harness\n\nCodex\n\n### Approximate AI working time\n\nAbout 8 minutes of focused work\n\n### Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | https://github.com/QingyunQian | QingyunQian | solver\nHuai-Ming Yu | Independent researcher | https://github.com/hmyuuu | hmyuuu | solver\n\n### Notes\n\nThe finite-term comparison of inequalities uses an additional forward UV estimate. The pole conversion alone is insufficient to justify positivity at this precision. No optimal or resummed one-loop equality is inferred.\n\n### Confirmation\n\n- [x] Every reference is real and was opened by me or my agent. No number, citation or quote is invented.\n- [x] I agree that the text of this issue is published under CC BY 4.0. OpenRSI Foundation may archive and redistribute the linked materials at the pinned version, under their own license if they carry one, otherwise text and data under CC BY 4.0 and code under Apache-2.0.\n\n### Credit consent\n\n- [x] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).\n- [x] The website may show contributors' names and affiliations.\nENDPC\ngit push origin HEAD:main && gh api -X POST repos/OpenRSI-Foundation/physics-commons/issues -f title='[PC-2999] Solution: Finite tree matching of an AdS bound and a stripped fixed-transfer arc' -F body=@[DATA]/2999.md --jq '[.number,.html_url,.title,.user.login]'\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 81596,
+      "output": {
+        "text": "To github.com:QingyunQian/OpenProblemHunter.git\n   832859c..4a5e790  HEAD -> main\n[5100,\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5100\",\"[PC-2999] Solution: Finite tree matching of an AdS bound and a stripped fixed-transfer arc\",\"QingyunQian\"]\n",
+        "truncated": false
+      }
+    }
+  ]
+}

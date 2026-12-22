@@ -1,0 +1,187 @@
+{
+  "format": "Codex desktop activity export, selected public events from one turn",
+  "problem": "PC-13048",
+  "materialCommit": "c83a89ef8dc129d45f91a930b6f2ac194b399ed0",
+  "commitTime": "2026-12-22T20:00:09+08:00",
+  "order": "Original activity order. Gaps are unrelated or withheld events. completedUTC records completion of the matching public event from the session log, not the start of a command. Search actions without an event timestamp are kept in their original position. Git times are author times prior to any rebase.",
+  "scope": "Relevant task searches, tool requests and available results, draft writes, public progress messages, commit and submission. Personal paths and machine aliases are replaced. Multi-question and source outputs are excerpted. Search actions come without returned web page bodies in this export. Refer to the linked sources in the proof. This is a redacted activity extract.",
+  "events": [
+    {
+      "event": 0,
+      "completedUTC": "2026-12-22T11:32:37.487Z",
+      "type": "agentMessage",
+      "text": "我会先刷新远端题库和投稿记录，排除前十五批做过的题，再从无人解答的候选里挑能完整覆盖题面的题。每篇都会核对前人结果、关键假设和证明范围，达到投稿条件后再发布。请保留这次会话，方便后续评审核查。",
+      "phase": "commentary"
+    },
+    {
+      "event": 6,
+      "completedUTC": "2026-12-22T11:33:18.959Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -n '\\\"problem\\\": \\\"PC-(10920|3376|13048|3384|1974|2998|6245|9587)\\\"' [DATA]/commons_contributions.json | head -34; ls [WORKTREE]/problems | rg 'PC-0*(10920|3376|13048|3384|1974|2998|6245|9587)-'\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "67762:      \"problem\": \"PC-3384\",\nPC-003384-daughter-regge-trajectories\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 9,
+      "completedUTC": "2026-12-22T11:33:19.597Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-013048\\\".{0,2430}' [DATA]/commons_founding.json | cut -c 989-2380\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "s and interactions for which this works in perturbation theory.\",\"field\":\"cosmology\",\"sub\":\"inflation-and-the-early-universe\",\"also\":[\"high_energy\",\"mathematical_physics\"],\"tags\":[\"de Sitter",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 21,
+      "completedUTC": "2026-12-22T11:34:01.552Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -n '\\\"problem\\\": \\\"PC-(13048|1974|009587|010920|003376|006245)\\\"' [DATA]/commons_contributions.json | head -34; ls [WORKTREE]/problems | rg 'PC-0*(13048|1974|009587|010920|003376|006245)-'\"",
+      "status": "failed",
+      "exitCode": 1,
+      "durationMs": 0
+    },
+    {
+      "event": 23,
+      "completedUTC": "2026-12-22T11:34:05.829Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc 'for n in 13048 1974 009587 010920 003376 006245; do for attempt in 1 2 3;do echo \"PC-$n\"; gh api -X GET search/issues -f q=\"repo:OpenRSI-Foundation/physics-commons is:issue '\"\\\\\\\"PC-\"'$n'\"\\\\\\\"\\\" --jq '[.total_count, (.items[]|[.number,.title])]' && break;done;done\"",
+      "status": "failed",
+      "exitCode": 1,
+      "durationMs": 4119,
+      "output": {
+        "text": "PC-13048\n[0]",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 68,
+      "type": "webSearch",
+      "query": "expanding patch de Sitter S matrix light complementary series renormalization future boundary asymptotic transition states prescription 2026 ...",
+      "action": {
+        "type": "search",
+        "query": null,
+        "queries": [
+          "expanding patch de Sitter S matrix light complementary series renormalization future boundary asymptotic transition states prescription 2026",
+          "site:arxiv.org 2026 \"de Sitter S-matrix\" light scalars boundary divergences \"counterterms\" perturbation expanding"
+        ]
+      }
+    },
+    {
+      "event": 75,
+      "completedUTC": "2026-12-22T11:55:09.151Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-(013048)\\\".{0,1250}' [DATA]/commons_founding.json\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "\"id\":\"PC-013048\",\"no\":13048,\"title\":\"A renormalized expanding-patch S-matrix for light de Sitter scalars\",\"summary\":\"For which masses and interactions can future-boundary corrections make li",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 76,
+      "type": "webSearch",
+      "query": "de Sitter S-matrix particle decay probability divergence large comoving momenta complementary series 1 to 2 decay amplitude future counterterms light fields 2026 unitarity ...",
+      "action": {
+        "type": "search",
+        "query": null,
+        "queries": [
+          "de Sitter S-matrix particle decay probability divergence large comoving momenta complementary series 1 to 2 decay amplitude future counterterms light fields 2026 unitarity",
+          "\"de Sitter\" \"complementary series\" decay probability wave packet scalar Bros Epstein Moschella Poincare decay products mass quantization",
+          "de Sitter expanding patch S matrix large momentum divergence light scalars soft on shell transition probability unitary free Fock past future arxiv"
+        ]
+      }
+    },
+    {
+      "event": 78,
+      "completedUTC": "2026-12-22T11:56:34.182Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-013048-light-scalar-state-obstruction/trace && cat > problems/PC-013048-light-scalar-state-obstruction/trace/log.md <<'END_PC12'\n# PC-13048 · Research log\n\nSelected public records of tool requests, returned excerpts and proof drafts. UTC on 22 December 2026. The timestamps before the first draft describe approximate windows. Unrelated queries, credentials and machine paths omitted. This file is not a full session export.\n\n## 11:53–11:56 UTC | Separate two questions\n\nOfficial contributions and a successful retry of the all-state issue search showed no matching PC-13048 answer. Read the light-field switch-off test in arXiv:2309.07092 and the correlator renormalization work 2312.17316. Searched “de Sitter S-matrix particle decay probability divergence large comoving momenta complementary series” and related work on decay. The specific issue is the validity of an interpretation as particle transitions after a local future subtraction.\n\nTest case. Fix one incoming packet and scale the relative outgoing momenta together. Use the slowest Bessel asymptotic of the incoming leg. Select the field with largest decay dimension as incoming to make all the other fast terms integrable at the leading soft order. For a potential, Schwinger parameters separate one gamma function from a finite positive average. Check a convergent, power-divergent and resonant cubic with remote quadrature.\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 79,
+      "completedUTC": "2026-12-22T11:56:42.104Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"ssh -o ConnectTimeout=12 -o BatchMode=yes [CPU] 'export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1; nice -n 15 python3 -' <<'PY16'\nfrom mpmath import mp as m\nm.dps=50\nfor n in [\\\"0.37\\\",\\\"0.8\\\",\\\"0.5\\\"]:\n    v=m.mpf(n); b=m.mpf(\\\"1.5\\\")-v; a=b-2*v\n    u=m.mpf(\\\"1e-16\\\")\n    c=(m.gamma(v)*2**(v-1))**2\n    I=m.quad(lambda z:m.exp(b*z)*m.besselk(v,m.exp(z))**2,[m.log(u),-10,-3,0,1,3,5])\n    fp=I+(c*u**a/a if a else c*m.log(u))\n    def J(p):\n        return 2**(p-3)*m.gamma(p/2)**2*m.gamma(p/2+v)*m.gamma(p/2-v)/m.gamma(p)\n    h=m.mpf(\\\"1e-14\\\")\n    ref=J(b) if a else (J(b+h)+J(b-h))/2\n    print(\\\"nu\\\",v,\\\"finite part\\\",m.nstr(fp,11),\\\"error\\\",m.nstr(abs(fp-ref),4))\n    assert abs(fp-ref)<m.mpf('1e-9')\nPY16\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 8345,
+      "output": {
+        "text": "nu 0.37 finite part 3.5488687457 error 3.405e-18\nnu 0.8 finite part -3.3983466574 error 3.011e-11\nnu 0.5 finite part -1.9954812913 error 3.142e-16\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 80,
+      "completedUTC": "2026-12-22T11:56:58.740Z",
+      "type": "agentMessage",
+      "text": "第三、四篇已提交。PC-13048 还发现了一个容易混淆的地方。边界反项能让固定动量的振幅有限，但把所有出射动量加起来后，态的范数仍可能发散。远端已核对三种质量下的三次相互作用积分，我会把两种结论和各自适用的条件分开写。",
+      "phase": "commentary"
+    },
+    {
+      "event": 81,
+      "completedUTC": "2026-12-22T11:58:12.994Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-013048-light-scalar-state-obstruction/trace && cat > problems/PC-013048-light-scalar-state-obstruction/README.md <<'END_PC12'\n# PC-13048 | A future subtraction and a particle-state obstruction\n\nThere are two distinct finiteness tests. Here is a negative result for **regular perturbative transitions on the free asymptotic particle space**. In particular, even after subtracting the future endpoint, every nonzero scalar potential monomial of degree at least three made of strictly complementary fields fails a one-particle test. This failure persists if disconnected vacuum production is discarded. We also give a subtraction criterion for individual elements, for which the answer is different.\n\nBy a regular perturbative transition we require the first variation of the outgoing state of a fixed smooth packet to be a Hilbert vector in each particle-number sector. Equivalently the order-two transition probability into that sector must be finite, with the usual free resolution of identity. Allow boundary counterterms local in spatial position with finitely many derivatives at each order, including local functions of both asymptotic canonical data. Coefficients may depend on the regulator and subtraction scale. Nonlocal changes of particle states, finite observation intervals and nonperturbative changes of representation are outside this test. Use time-independent covariant bulk couplings and the BD free mode convention. The motivation is the light-field question after (74) in [2309.07092](https://arxiv.org/pdf/2309.07092). The [equal-time renormalization problem](https://arxiv.org/pdf/2312.17316) has a different final-state sum.\n\n## 1. What can be subtracted\n\nSet \"'$H=1$, $h=d/2$, $'\"\\\\nu_i=\\\\sqrt{h\"'^2-m_i''^2}$, $'\"\\\\Delta_i=h-\\\\nu_i\"'$, with $0<'\"\\\\nu_i<h\"'$. For $u=-'\"\\\\eta\"'$ each external mode has two Frobenius series of weights $'\"\\\\Delta_i\"'$ and $d-'\"\\\\Delta_i\"'$ in increasing even steps, with logs in resonant cases. Their coefficients are local spatial derivatives of the slow and fast canonical boundary fields. For a contact potential put $'\"\\\\alpha=\\\\sum\\\\Delta_i-d\"'$. The unmodified integral converges at zero for $'\"\\\\alpha>0\"'$, and generically fails otherwise. More precisely every term has measure\n$$\nu''^{b-1}('\"\\\\log u)\"'^jdu,'\"\\\\qquad\nb=\\\\alpha+2a+2\\\\sum_{i\\\\in F}\\\\nu_i ,\n\"'$$\nwhere $F$ selects fast legs and $a'\"\\\\ge0\"'$. For local derivative vertices use the actual weight of each term after contraction, counting a physical spatial derivative as one power and $u'\"\\\\partial_u\"'$ as weight zero. Combine cancellations first. The necessary and sufficient contact endpoint test is absence of nonzero terms with $'\"\\\\Re b\\\\le0\"'$, with purely oscillatory endpoints interpreted according to the prescribed limiting convention.\n\nFor a cutoff $'\"\\\\epsilon\"'$, add the lower primitive $'\"\\\\partial_b\"'^j('\"\\\\epsilon\"'^b/b)$ for $b<0$ and $'\"\\\\log\"'^{j+1}'\"\\\\epsilon/(j+1)\"'$ for zero, times the local coefficient, with the integration oriented from $'\"\\\\epsilon\"'$ upward. Only finitely many terms contribute. This constructs the fixed-momentum finite part. At finite mode cutoff one can implement a real boundary generator to first order by symmetric ordering. If one insists on a phase in the slow field alone, divergent terms involving the independent fast field are an additional obstruction. These observations concern boundary divergences, with conventional bulk ultraviolet renormalization understood.\n\n## 2. A connected test for every complementary scalar potential\n\nTake a nonzero monomial of degree $n'\"\\\\ge3\"'$ with one leg $i$ of **largest** $'\"\\\\Delta_i\"'$ incoming. Keep its momentum $'\"\\\\mathbf k\"'$ in a compact set away from zero. Let the $r=n-1$ outgoing momenta sum to $'\"\\\\mathbf k\"'$, and take their relative scale $K'\"\\\\to\\\\infty\"'$ with magnitudes $Kq_j$ in a compact shape patch bounded away from zero. Use independent relative momenta and impose the last by momentum conservation. For two outgoing particles the limiting magnitudes agree. This still leaves an open set of directions and an unbounded radial integral.\n\nThe leading incoming slow mode is proportional to $k''^{-'\"\\\\nu_i}u\"'^{'\"\\\\Delta_i}\"'$. Rotate the outgoing modes to decaying $K_{'\"\\\\nu_j}\"'$ Bessel functions. This rotation is legal at large $K$ because the sum of outgoing magnitudes exceeds $k$ strictly. The incoming growing exponential after rotation is then dominated. Scaling the integration variable by $K$ gives the following hard contribution up to a nonzero constant phase and normalization:\n$$\nk''^{-'\"\\\\nu_i}K\"'^{'\"\\\\nu_i-h(n-2)}\n\\\\operatorname{FP}\\\\int_0\"'^'\"\\\\infty dz\\\\,z\"'^{'\"\\\\beta-1}\n\\\\prod_{j\\\\ne i} K_{\\\\nu_j}(q_jz),\\\\qquad\n\\\\beta=\\\\Delta_i+(r-2)h .\n\\\\tag{1}\n\"'$$\nHere $'\"\\\\beta-\\\\sum_{j\\\\ne i}\\\\nu_j=\\\\alpha\"'$. At logarithmic resonances (1) includes a polynomial in $'\"\\\\log K\"'$ as specified below. One can justify the expansion first in a Mellin regulator on the vertex measure by dominated convergence at infinity and a finite Frobenius subtraction on $(0,1)$. Incoming descendants or the incoming fast mode are smaller by positive powers of $K$ up to logs. The estimates hold uniformly on a smaller hard shape patch. This order of limits takes the renormalized amplitude at every finite momentum first.\n\n**Nonvanishing lemma.** Use\n$$\nK_'\"\\\\nu(x)=2\"'^{'\"\\\\nu-1}x\"'^{-'\"\\\\nu}\n\\\\int_0\"'^'\"\\\\infty da\\\\, a\"'^{'\"\\\\nu-1}e\"'^{-a-x''^2/(4a)} .\n$$\nThe meromorphically continued integral in (1) equals\n$$\n'\"\\\\frac12\\\\prod_{j\\\\ne i}(2\"'^{'\"\\\\nu_j-1}q_j\"'^{-'\"\\\\nu_j}\\\\Gamma(\\\\nu_j))\n\\\\ \\\\Gamma(\\\\alpha/2)\\\\ \\\\mathbb E\n\\\\left[\\\\left(\\\\sum_{j\\\\ne i}\\\\frac{q_j\"'^2}{4A_j}'\"\\\\right)\"'^{-'\"\\\\alpha/2}\\\\right],\n\\\\tag{2}\n\"'$$\nwhere the $A_j$ are independent unit-rate gamma variables of shapes $'\"\\\\nu_j\"'$. The identity follows first for positive regulator-shifted $'\"\\\\alpha\"'$. At the physical point the expectation is finite, strictly positive and analytic in a strip about that point. For $'\"\\\\alpha<0\"'$ the required inverse moments exist since for **every outgoing** $j$\n$$\n'\"\\\\alpha+2\\\\nu_j=\\\\sum_{\\\\ell\\\\ne j}\\\\Delta_\\\\ell-\\\\Delta_j>0 .\n\"'$$\nThis is why the choice of incoming species matters. For $'\"\\\\alpha\\\\ge0\"'$ ordinary gamma moments suffice. Thus (2) is nonzero unless it has a pole at $'\"\\\\alpha=0,-2,-4,\\\\ldots\"'$. At such a pole the residue is nonzero. Multiplication by $K''^{-'\"\\\\epsilon}\"'$ in a measure regulator $u''^'\"\\\\epsilon\"'$ gives an unavoidable $-'\"\\\\operatorname{Res}\\\\log K\"'$ term at that same power. Rotating the cutoff changes local finite terms only.\n\n**Local scheme independence.** Strip the product of outgoing slow coefficients, proportional to $K''^{-'\"\\\\sum_{j\\\\ne i}\\\\nu_j}\"'$. The hard term has remaining degree $-'\"\\\\alpha\"'$. A local boundary vertex built on outgoing slow fields is a polynomial in momenta. At fixed incoming momentum its expansion on a scaled, momentum-conserving family has integer powers. In the scalar rotation-invariant parity-even part, its leading nonvanishing hard polynomial of odd degree changes sign under reversal of all hard relative vectors. The Bessel coefficient is even under that reversal. Thus an odd degree cannot cancel it on the full patch and its reverse. At a nonnegative even degree the nonzero logarithm distinguishes it. Negative and noninteger degrees cannot supply the leading polynomial. A fast outgoing field adds $2'\"\\\\nu_j>-\\\\alpha\"'$ when $'\"\\\\alpha\\\\le0\"'$ and positive degree when $'\"\\\\alpha>0\"'$. In an independent basis of boundary jets, eliminate identities such as total derivatives before counting. More explicitly a local term with fast set $F$ is a polynomial times $'\"\\\\prod_{j\\\\in F}|p_j|\"'^{2'\"\\\\nu_j}\"'$, possibly with logarithms for integer indices. One must account for potential cancellations of their leading hard symbols.\n\nFor this last point one can avoid all large-symbol cancellation issues by extracting the **incoming slow coefficient** as $k/K'\"\\\\to0\"'$ at fixed total scaling degree. Scale all momenta, including $k$, first. Relative to all slow legs a local term has degree $a+2'\"\\\\sum_{j\\\\in F}\\\\nu_j\"'$ for an integer derivative degree $a'\"\\\\ge0\"'$. Every outgoing fast term is above the target degree. To see that different homogeneous degrees cannot conspire in the packet test, use an open interval of incoming magnitudes. At any fixed hard exponent $b$ the coefficient of a homogeneous degree $D$ has incoming homogeneity $D-b$ (after stripping the slow coefficients), up to powers of logarithms. This follows by scaling the independent momenta and then Taylor expanding in $k/K$ away from hard zeros. Distinct degrees are independent on that interval. At the target hard degree $b=-'\"\\\\alpha\"'$ and incoming degree zero only slow legs without incoming suppression can contribute. A fast incoming leg carries a strictly positive power of $k$ and cannot contribute there. Thus the only competing term is the polynomial already treated. Faster growing boundary terms, if left uncanceled, themselves fail the norm test.\n\n**The norm.** After smearing the incoming packet the spatial delta function sets its argument to total outgoing momentum. The volume of each dyadic hard shell in the other momenta scales as $K''^{d(n-2)}$. The square of (1) gives an integrated contribution of order\n$$\nK''^{d(n-2)}K''^{2'\"\\\\nu_i-2h(n-2)}=K\"'^{2'\"\\\\nu_i}\n\"'$$\non an open set where the coefficient survives, with additional squared logs in the resonant minimal scheme. Local scheme changes cannot make the leading surviving shell sum finite by the preceding independence argument. Choose the packet nonzero on the required incoming interval. This proves failure of regular perturbative unitarity already in the connected $1'\"\\\\to n-1\"'$ sector. The ordinary vacuum-volume divergence played no role.\n\n## 3. Scope beyond the monomial\n\nFor a polynomial potential, combine identical monomials in mass eigenfields first and normal order at the order being tested. At the first nonzero order the external species and multiplicity isolate a vertex. Thus **all** nonzero such purely complementary potentials, including those satisfying $'\"\\\\alpha>0\"'$, fail the free-state test. The positive switch-off criterion controls fixed momenta only.\n\nFor a more general local vertex the same shell argument supplies a direct further test. Strip the common dilation scaling $K''^{-h(n-2)}$ and expand its stripped incoming soft ratios. A surviving power $(k/K)''^'\"\\\\lambda\\\\log\"'^p(k/K)$ with $'\"\\\\Re\\\\lambda\\\\le0\"'$ and nonnegative integer $p$ obstructs the norm on that shape patch. Strictly positive exponents suffice for that hard region, without making any statement about other corners. Operators proportional to free equations of motion or total derivatives require removal of their pure boundary terms first. A full classification of all derivative cancellations, other asymptotic representations and nonperturbative resummation is not inferred from the potential theorem.\n\n## 4. Check in four spacetime dimensions\n\nFor equal fields and a cubic, $q_1=q_2=1$, $'\"\\\\beta=3/2-\\\\nu\"'$. The independent square integral is\n$$\n2''^{'\"\\\\beta-3}\\\\Gamma(\\\\beta/2)\"'^2\n'\"\\\\Gamma(\\\\beta/2+\\\\nu)\\\\Gamma(\\\\beta/2-\\\\nu)/\\\\Gamma(\\\\beta).\n\"'$$\nAt $'\"\\\\nu=1/2\"'$ the integrand is $'\"\\\\pi e\"'^{-2z}/(2z)$ and the log coefficient is nonzero. The finite part is $-'\"\\\\pi(\\\\gamma_E+\\\\log2)/2\"'$. Direct endpoint-subtracted quadrature is recorded in the log. These checks concern (1) and do not replace the state-space argument.\n\n## Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver<br>\nHuai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver\n\nText licensed under CC BY 4.0. See the [research record](trace/log.md).\nEND_PC12'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 82,
+      "completedUTC": "2026-12-22T12:00:08.840Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-013048-light-scalar-state-obstruction/trace && cat > problems/PC-013048-light-scalar-state-obstruction/check.py <<'END_PC12'\nfrom mpmath import mp as m\nm.dps=50\nfor n in [\\\"0.37\\\",\\\"0.8\\\",\\\"0.5\\\"]:\n    v=m.mpf(n); b=m.mpf(\\\"1.5\\\")-v; a=b-2*v\n    u=m.mpf(\\\"1e-16\\\")\n    c=(m.gamma(v)*2**(v-1))**2\n    I=m.quad(lambda z:m.exp(b*z)*m.besselk(v,m.exp(z))**2,[m.log(u),-10,-3,0,1,3,5])\n    fp=I+(c*u**a/a if a else c*m.log(u))\n    def J(p):\n        return 2**(p-3)*m.gamma(p/2)**2*m.gamma(p/2+v)*m.gamma(p/2-v)/m.gamma(p)\n    h=m.mpf(\\\"1e-14\\\")\n    ref=J(b) if a else (J(b+h)+J(b-h))/2\n    print(\\\"nu\\\",v,\\\"finite part\\\",m.nstr(fp,11),\\\"error\\\",m.nstr(abs(fp-ref),4))\n    assert abs(fp-ref)<m.mpf('1e-9')\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 83,
+      "completedUTC": "2026-12-22T12:00:08.872Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-013048-light-scalar-state-obstruction/trace && cat >> problems/PC-013048-light-scalar-state-obstruction/trace/log.md <<'END_PC12'\n\n## 2026-12-22 12:00:08 UTC\n\nRemote single-thread mpmath check, 50 decimal digits with a cutoff at 10\"'^(-16). File check.py. Returned\n\n```\nnu 0.37 finite part 3.5488687457 error 3.405e-18\nnu 0.8 finite part -3.3983466574 error 3.011e-11\nnu 0.5 finite part -1.9954812913 error 3.142e-16\n```\n\nChecked that α+2ν_j is strictly positive for each outgoing leg, and separated joint homogeneity from hard degree to handle cancellations between different local counterterms. The result concerns first-order state vectors and regular probability expansions.\nEND_PC12'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 84,
+      "completedUTC": "2026-12-22T12:00:09.226Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && git add -- problems/PC-013048-light-scalar-state-obstruction/README.md problems/PC-013048-light-scalar-state-obstruction/trace/log.md problems/PC-013048-light-scalar-state-obstruction/check.py && git diff --check --cached && git commit -m 'PC-13048: Separate boundary subtraction from the hard-shell norm of light scalar transitions' -- problems/PC-013048-light-scalar-state-obstruction && git rev-parse HEAD\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 197,
+      "output": {
+        "text": "[detached HEAD c83a89e] PC-13048: Separate boundary subtraction from the hard-shell norm of light scalar transitions\n 3 files changed, 115 insertions(+)\n create mode 100644 problems/PC-013048-light-scalar-state-obstruction/README.md\n create mode 100644 problems/PC-013048-light-scalar-state-obstruction/check.py\n create mode 100644 problems/PC-013048-light-scalar-state-obstruction/trace/log.md\nc83a89ef8dc129d45f91a930b6f2ac194b399ed0\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 87,
+      "completedUTC": "2026-12-22T12:01:32.508Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && cat >[DATA]/13048.md <<'ENDPC'\n### Problem\n\n[PC-13048 · Hard-shell obstruction to free-state transitions for complementary scalar potentials](https://openrsi.foundation/openrsi-physics/#commons/p/PC-13048)\n\n### Which open part does this address?\n\nWhen a future subtraction gives individual finite elements and whether they define regular transitions on the free asymptotic state space.\n\n### Earlier submissions this builds on\n\nNone.\n\n### Result\n\nFor every nonzero potential monomial of strictly complementary fields, choose a species of largest decay dimension as incoming. Schwinger parameters prove nonvanishing of the leading hard-shell coefficient or its resonance log. The outgoing norm squared grows on dyadic shells as a positive power even after endpoint subtraction, independently of disconnected vacuum production.\n\n### Claim\n\nnegative result\n\n### Checker verdict\n\nno checking program for this problem\n\n### Materials\n\nhttps://github.com/QingyunQian/OpenProblemHunter/tree/c83a89ef8dc129d45f91a930b6f2ac194b399ed0/problems/PC-013048-light-scalar-state-obstruction\n\n### AI trajectory\n\nhttps://github.com/QingyunQian/OpenProblemHunter/blob/c83a89ef8dc129d45f91a930b6f2ac194b399ed0/problems/PC-013048-light-scalar-state-obstruction/trace/log.md\n\n### Sources used\n\n[Light-field projection and switch-off test](https://arxiv.org/pdf/2309.07092), [boundary renormalization for correlators](https://arxiv.org/pdf/2312.17316).\n\n### Tools used\n\nAnalytic proof with Codex, web literature search, inspection of sources, Physics Commons data and GitHub issue search and remote single-thread Python mpmath quadrature. Selected redacted work log linked above.\n\n### AI models and settings\n\nGPT-6\n\n### Harness\n\nCodex\n\n### Approximate AI working time\n\nAbout 6 minutes of focused work\n\n### Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | https://github.com/QingyunQian | QingyunQian | solver\nHuai-Ming Yu | Independent researcher | https://github.com/hmyuuu | hmyuuu | solver\n\n### Notes\n\nThe state criterion requires finite probabilities order by order on normalized free packets. The complete exclusion is for potentials. I give a further test for derivative interactions and do not classify alternative asymptotic Hilbert spaces.\n\n### Confirmation\n\n- [x] Every reference is real and was opened by me or my agent. No number, citation or quote is invented.\n- [x] I agree that the text of this issue is published under CC BY 4.0. OpenRSI Foundation may archive and redistribute the linked materials at the pinned version, under their own license if they carry one, otherwise text and data under CC BY 4.0 and code under Apache-2.0.\n\n### Credit consent\n\n- [x] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).\n- [x] The website may show contributors' names and affiliations.\nENDPC\ngit push origin HEAD:main && gh api -X POST repos/OpenRSI-Foundation/physics-commons/issues -f title='[PC-13048] Solution: Hard-shell obstruction to free-state transitions for complementary scalar potentials' -F body=@[DATA]/13048.md --jq '[.number,.html_url,.title,.user.login]'\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 83123,
+      "output": {
+        "text": "To github.com:QingyunQian/OpenProblemHunter.git\n   5595ac2..c83a89e  HEAD -> main\n[5097,\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5097\",\"[PC-13048] Solution: Hard-shell obstruction to free-state transitions for complementary scalar potentials\",\"QingyunQian\"]\n",
+        "truncated": false
+      }
+    }
+  ]
+}

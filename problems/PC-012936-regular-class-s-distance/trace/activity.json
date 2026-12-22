@@ -1,0 +1,255 @@
+{
+  "format": "Codex desktop activity export, selected public events from one turn",
+  "problem": "PC-12936",
+  "materialCommit": "220033a3978424d41624493619f3446bb06d658d",
+  "commitTime": "2026-12-22T20:36:39+08:00",
+  "order": "Original activity order. Gaps are unrelated or withheld events. completedUTC records completion of the matching public event from the session log, not the start of a command. Search actions without an event timestamp are kept in their original position. Git times are author times prior to any rebase.",
+  "scope": "Relevant task searches, tool requests and available results, draft writes, public progress messages, commit and submission. Personal paths and machine aliases are replaced. Multi-question and source outputs are excerpted. Search actions come without returned web page bodies in this export. Refer to the linked sources in the proof. This is a redacted activity extract.",
+  "events": [
+    {
+      "event": 0,
+      "completedUTC": "2026-12-22T11:32:37.487Z",
+      "type": "agentMessage",
+      "text": "我会先刷新远端题库和投稿记录，排除前十五批做过的题，再从无人解答的候选里挑能完整覆盖题面的题。每篇都会核对前人结果、关键假设和证明范围，达到投稿条件后再发布。请保留这次会话，方便后续评审核查。",
+      "phase": "commentary"
+    },
+    {
+      "event": 105,
+      "completedUTC": "2026-12-22T12:13:16.255Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-(003376|002999|006245|009218|012936)\\\".{0,1850}' [DATA]/commons_founding.json\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 6,
+      "output": {
+        "text": "\"id\":\"PC-012936\",\"no\":12936,\"title\":\"Sharpened CFT distance bound at non-Lagrangian large-rank weak-gauge cusps\",\"summary\":\"In large-rank superconformal theories whose gauge couplings vanish",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 119,
+      "completedUTC": "2026-12-22T12:16:29.621Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc 'for n in 002999 006245 009218 012936; do for attempt in 1 2 3;do echo \"PC-$n\"; gh api -X GET search/issues -f q=\"repo:OpenRSI-Foundation/physics-commons is:issue '\"\\\\\\\"PC-\"'$n'\"\\\\\\\"\\\" --jq '[.total_count, (.items[]|[.number,.title])]' && break;done;done\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 4898,
+      "output": {
+        "text": "PC-012936\n[0]\n",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 136,
+      "type": "webSearch",
+      "query": "2026 sharpened CFT distance conjecture non Lagrangian flavor central charge lower bound 4d class S weak gauging bound alpha ≥ free 2608.28333 ...",
+      "action": {
+        "type": "search",
+        "query": null,
+        "queries": [
+          "2026 sharpened CFT distance conjecture non Lagrangian flavor central charge lower bound 4d class S weak gauging bound alpha ≥ free 2608.28333",
+          "N=2 flavor central charge c large N flavor bounds conformal gauging Argyres Douglas Dp G SCFT anomalies c g 4d"
+        ]
+      }
+    },
+    {
+      "event": 142,
+      "type": "webSearch",
+      "query": "class S regular punctures ADE effective n_v n_h orbit dimension puncture formulas Chacaltana Tachikawa 4d central charge n_h-n_v nilpotent puncture roots class S ...",
+      "action": {
+        "type": "search",
+        "query": null,
+        "queries": [
+          "class S regular punctures ADE effective n_v n_h orbit dimension puncture formulas Chacaltana Tachikawa 4d central charge n_h-n_v nilpotent puncture roots class S",
+          "class S punctures regular type g effective number of vector multiplets hypermultiplets anomaly defect formulas 1312.6685 twisted punctures"
+        ]
+      }
+    },
+    {
+      "event": 146,
+      "type": "webSearch",
+      "query": "2026 \"sharpDC\" swampland class S anomaly puncture weak gauging bounds ADE sharpened alpha",
+      "action": {
+        "type": "search",
+        "query": "2026 \"sharpDC\" swampland class S anomaly puncture weak gauging bounds ADE sharpened alpha",
+        "queries": null
+      }
+    },
+    {
+      "event": 152,
+      "completedUTC": "2026-12-22T12:30:17.426Z",
+      "type": "agentMessage",
+      "text": "第九篇已写完，包含一个可直接复算的四点一圈例子。第十题我在核对 PC-12936，原论文处理了无穿孔曲面的情形。我会检查加入一般规则穿孔后，不等式能否保留，以及这个结论能覆盖哪些非拉格朗日理论。",
+      "phase": "commentary"
+    },
+    {
+      "event": 153,
+      "type": "webSearch",
+      "query": "https://arxiv.org/abs/1203.2930",
+      "action": {
+        "type": "openPage",
+        "url": "https://arxiv.org/abs/1203.2930"
+      }
+    },
+    {
+      "event": 154,
+      "type": "webSearch",
+      "query": "class S central charge formulas untwisted twisted anomaly nh nv n_h n_v puncture dim centralizer nilpotent Chacaltana 4d arxiv genus ...",
+      "action": {
+        "type": "search",
+        "query": null,
+        "queries": [
+          "class S central charge formulas untwisted twisted anomaly nh nv n_h n_v puncture dim centralizer nilpotent Chacaltana 4d arxiv genus",
+          "N=2 conformal collider positivity 2a-c 4d SCFT N=2 Hofman Maldacena a c bound 1/2 proof arxiv"
+        ]
+      }
+    },
+    {
+      "event": 157,
+      "completedUTC": "2026-12-22T12:33:15.441Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -n '\\\"problem\\\": \\\"PC-(12936)\\\"' [DATA]/commons_contributions.json | head -34; ls [WORKTREE]/problems | rg 'PC-0*(12936)-'\"",
+      "status": "failed",
+      "exitCode": 1,
+      "durationMs": 0
+    },
+    {
+      "event": 158,
+      "completedUTC": "2026-12-22T12:33:16.396Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc 'for n in 12936; do for attempt in 1 2 3;do echo \"PC-$n\"; gh api -X GET search/issues -f q=\"repo:OpenRSI-Foundation/physics-commons is:issue '\"\\\\\\\"PC-\"'$n'\"\\\\\\\"\\\" --jq '[.total_count, (.items[]|[.number,.title])]' && break;done;done\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 794,
+      "output": {
+        "text": "PC-12936\n[0]\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 160,
+      "type": "webSearch",
+      "query": "anomaly class S twisted puncture A2n regular 3.19 n_h n_v local contributions Chacaltana-Wang 2025 twisted A2n twisted punctures anomalies",
+      "action": {
+        "type": "search",
+        "query": "anomaly class S twisted puncture A2n regular 3.19 n_h n_v local contributions Chacaltana-Wang 2025 twisted A2n twisted punctures anomalies",
+        "queries": null
+      }
+    },
+    {
+      "event": 161,
+      "completedUTC": "2026-12-22T12:34:19.992Z",
+      "type": "agentMessage",
+      "text": "PC-12936 的证明已经能处理扭曲穿孔。难点是单个扭曲穿孔可能让所需的不等式变弱，但它也会增加中心荷。我找到了同时控制这两项的估计，正在检查球面上穿孔数量随秩一起增长的情况。这个结果覆盖一大类理论，仍有其他理论未覆盖。",
+      "phase": "commentary"
+    },
+    {
+      "event": 163,
+      "completedUTC": "2026-12-22T12:34:49.805Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-012936-regular-class-s-distance/trace && cat > problems/PC-012936-regular-class-s-distance/trace/log.md <<'END_PC12'\n# PC-12936 · Research log\n\nSelected public records of tool requests, returned excerpts and proof drafts. UTC on 22 December 2026. The timestamps before the first draft describe approximate windows. Unrelated queries, credentials and machine paths omitted. This file is not a full session export.\n\n## 12:23–12:34 UTC | Literature and decision\n\nOrdinary and padded all-state searches returned zero results for PC-12936, with no contribution in the site data. Read arXiv:2608.28333 on the unpunctured family. Looked up the collider inequality and the general anomaly formula for class S in arXiv:1203.2930, table 1 and (3.16), (3.19). No matching uniform punctured result found in the searches.\n\nFirst test. Untwisted local contributions to n_h minus n_v are nonnegative. For twisted punctures a rank deficit can be negative. Instead compare that deficit to the lower bound on n_h from the same puncture. Separate genus zero because the bulk term subtracts. The threshold for possible failure there is t times the rank defect exceeding twice the parent rank.\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 164,
+      "type": "webSearch",
+      "query": "https://arxiv.org/pdf/1203.2930",
+      "action": {
+        "type": "openPage",
+        "url": "https://arxiv.org/pdf/1203.2930"
+      }
+    },
+    {
+      "event": 166,
+      "type": "webSearch",
+      "query": "\"twisted\" \"A2N\" formula \"n_h\" \"n_v\" half anomaly local contributions Chacaltana Distler 2024 A even punctures ...",
+      "action": {
+        "type": "search",
+        "query": null,
+        "queries": [
+          "\"twisted\" \"A2N\" formula \"n_h\" \"n_v\" half anomaly local contributions Chacaltana Distler 2024 A even punctures",
+          "twisted A even puncture n_h formula class S anomalies 1203.2930 A_2n twisted 6d"
+        ]
+      }
+    },
+    {
+      "event": 167,
+      "completedUTC": "2026-12-22T12:35:48.346Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-012936-regular-class-s-distance/trace && cat >> problems/PC-012936-regular-class-s-distance/trace/log.md <<'END_PC12'\n\n## 2026-12-22 12:35:48 UTC\n\nChecked the root normalizations. For the B_n and C_n defect algebras the pairing of the Weyl vector and the principal coweight is n(n+1)(4n-1)/12. This gives a per-twist floor T of order n\"'^3 for A_(2n-1) and exactly 2n(n+1) for D_(n+1). At genus zero the potentially dangerous regime needs at least four twists for A and more than 2(n+1) twists for D. Restrict the twist assertion to the rows in table 1. Do not extrapolate to irregular punctures or a different anomaly formula.\nEND_PC12'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 168,
+      "completedUTC": "2026-12-22T12:36:39.031Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-012936-regular-class-s-distance/trace && cat > problems/PC-012936-regular-class-s-distance/README.md <<'END_PC12'\n# PC-12936 | A uniform distance bound for regular class S, including growing twist sectors\n\n**Theorem.** Consider unitary four-dimensional \"'$'\"\\\\mathcal N=2\"'$ class S theories with parent $J$ of rank $r'\"\\\\to\\\\infty\"'$, ordinary regular defects, and the anomaly formulas specified below. Allow arbitrary untwisted defects for both classical simply-laced series and also the order-two twisted defects of $A_{2n-1}$ and $D_{n+1}$. Take any conformal weak gauging cusp preserving $'\"\\\\mathcal N=2\"'$, including partial degeneration. Write $D='\"\\\\dim G_{\\\\rm free}>0\"'$. Then\n\n$$\n '\"\\\\alpha\"'^2='\"\\\\frac{2c}{D}\\\\ \\\\ge\\\\ \\\\frac12-O(r\"'^{-2}) .\n$$\n\nThe estimate is uniform in genus, number and labels of punctures, and choice of weak gauge subgroup. In particular it needs no assumption that $D$ is comparable to the parent dimension. It applies to the fixed-number large-rank cusps in the question within these families. We assume the anomaly counts describe the actual SCFT, including decoupled sectors counted in $c$. We exclude bad fixtures to which naive anomaly addition does not apply.\n\n[Stress-Testing Swampland Bounds with Class S Theories, §3](https://arxiv.org/abs/2608.28333) analyzes, in particular, the closed $T_N$ gluing family and limits at fixed rank. Our argument bypasses the counting of tubes and controls the potentially negative local anomaly differences of twisted punctures, even on a sphere.\n\n## A cusp inequality\n\nSet $v=4(2a-c)$ and $h=4(5c-4a)$, so $12c=2v+h$. The conformal anomalies are constant along the conformal gauging. At zero coupling the $D$ free vector multiplets contribute $D$ to $v$, and each unitary matter sector contributes a nonnegative number by $a/c'\"\\\\ge1/2\"'$ for a supersymmetric sector (see [the conformal collider bounds](https://arxiv.org/abs/1603.03771)). Apply the bound to each irreducible sector, counting free fields directly. Hence $v'\"\\\\ge D\"'$. If $v-h'\"\\\\le\\\\epsilon h\"'$ with $h'\"\\\\ge0\"'$, this gives\n\n$$\n '\"\\\\alpha\"'^2='\"\\\\frac{2v+h}{6D}\\\\ \\\\ge\\\\\n \\\\frac13+\\\\frac1{6(1+\\\\epsilon)}\n =\\\\frac12-\\\\frac{\\\\epsilon}{6(1+\\\\epsilon)}.                         \\\\tag{1}\n\"'$$\n\nIn particular $h'\"\\\\ge v\"'$ suffices at any rank. Merely knowing $a-c$ is small compared to a **parent** anomaly would not suffice if large bulk and puncture terms cancel. We compare to the actual $h$ instead.\n\n## Local bounds\n\nUse the notation of [Chacaltana, Distler and Tachikawa, table 1 and (3.16), (3.19)](https://arxiv.org/pdf/1203.2930). Let $B=8|'\"\\\\rho_J|\"'^2='\"\\\\frac43 h_J\"'^'\"\\\\vee\\\\dim J\"'$, with $'\"\\\\rho\"'$ a Weyl vector and long roots normalized to squared length two. For genus $g$ the bulk contributions to $(h,v)$ are $(g-1)(B,B+r)$. At puncture $i$ let $'\"\\\\mathfrak k\"'$ be its Nahm algebra, $x$ the dominant half of the Dynkin element and $'\"\\\\mathfrak k_j\"'$ the grade-$j$ piece under $x$. The two useful local formulas are\n\n$$\n h_i=B-8'\"\\\\rho_{\\\\mathfrak k}\\\\cdot x+\\\\tfrac12\\\\dim\\\\mathfrak k_{1/2},\n \\\\qquad\n v_i-h_i=\\\\tfrac12(r-\\\\dim\\\\mathfrak k_0-\\\\dim\\\\mathfrak k_{1/2}).\n\"'$$\n\nThus $v_i-h_i'\"\\\\le (r-\\\\operatorname{rk}\\\\mathfrak k)/2\"'$ since grade zero contains the Cartan. Also $'\"\\\\alpha_j(x)\\\\le1\"'$ on every simple root by the $0,1,2$ weighted Dynkin labels. Summing the resulting inequality over positive roots yields\n$'\"\\\\rho_{\\\\mathfrak k}\\\\cdot x\\\\le\\\\rho_{\\\\mathfrak k}\\\\cdot\\\\rho_{\\\\mathfrak k}\"'^'\"\\\\vee\"'$, where the coweight on the right pairs to one with every simple root.\n\nUntwisted punctures therefore satisfy $h_i'\"\\\\ge0\"'$ and $v_i-h_i'\"\\\\le0\"'$. For a twist write $s=r-n$ for the rank loss and $T=B-8'\"\\\\rho_{\\\\mathfrak k}\\\\cdot\\\\rho_{\\\\mathfrak k}\"'^'\"\\\\vee\"'$. Both $B_n$ and $C_n$ give $'\"\\\\sum_{j=1}\"'^n j(j-'\"\\\\frac12)=n(n+1)(4n-1)/12\"'$ for this pairing. In $B_n$ use orthonormal coordinates with the two vectors having reversed components $j-'\"\\\\frac12\"'$ and $j$. In $C_n$ use squared coordinate length $1/2$ with components $j$ and $2j-1$. Substitution gives\n\n| Parent | Nahm algebra for twist | $s$ | $B$ | $T$ |\n|---|---|---|---|---|\n| $A_{2n-1}$ | $B_n$ | $n-1$ | $'\"\\\\frac43 n(4n\"'^2-1)$ | $'\"\\\\frac23 n(4n\"'^2-3n-1)$ |\n| $D_{n+1}$ | $C_n$ | $1$ | $'\"\\\\frac43 n(n+1)(2n+1)\"'$ | $2n(n+1)$ |\n\nFor $t$ twisted punctures this proves two simultaneous estimates\n\n$$\n h'\"\\\\ge(g-1)B+tT,\\\\qquad v-h\\\\le(g-1)r+ts/2.                          \\\\tag{2}\n\"'$$\n\nFor a purely untwisted surface set the twist terms to zero.\n\n## Uniformity, especially genus zero\n\n* For $g'\"\\\\ge1\"'$ take $'\"\\\\epsilon=\\\\max(r/B,s/(2T))\"'$ omitting the second ratio without twists. Multiply the first inequality in (2) by $'\"\\\\epsilon\"'$ to dominate the second. If both positive terms are absent, $v-h'\"\\\\le0\"'$ already.\n* On the sphere, $ts'\"\\\\le2r\"'$ immediately gives $v'\"\\\\le h\"'$. This includes all untwisted spheres. In both this case and the preceding zero-deficit case, $h'\"\\\\ge v\\\\ge D>0\"'$.\n* For $A_{2n-1}$ on a sphere with $ts>2r$ one has $t'\"\\\\ge4\"'$. For $n'\"\\\\ge4\"'$, $T/B'\"\\\\ge1/3\"'$ by the table. Thus $h'\"\\\\ge tT-B\\\\ge tT/4\"'$ and $v-h'\"\\\\le ts/2\\\\le(2s/T)h\"'$.\n* For $D_{n+1}$ on a sphere with $ts>2r$ one has $t>2(n+1)$. Now $B/(tT)<(2n+1)/(3(n+1))<2/3$, giving $h'\"\\\\ge tT/3\"'$ and $v-h'\"\\\\le 3h/(2T)\"'$.\n\nEvery displayed choice of $'\"\\\\epsilon\"'$ is $O(r''^{-2})$. Equation (1) proves the claim, including sequences in which the number of twisted punctures changes with rank. As checks, for a genus-one untwisted family the bound is exact as an inequality at finite rank. For an unpunctured $A_{N-1}$ surface with $g>1$ and all $3(g-1)$ tubes gauged weakly, direct substitution of $D=3(g-1)(N''^2-1)$ gives $'\"\\\\alpha\"'^2=(2N''^3-N-1)/(9(N''^2-1))$, the known example. The uniform estimate makes no prediction of saturation there.\n\n## Scope of the remaining question\n\nIn any $'\"\\\\mathcal N=2\"'$ weak gauging, a deficit $'\"\\\\alpha\"'^2'\"\\\\le1/2-\\\\delta\"'$ would require $v-h'\"\\\\ge3(v-D)+6\\\\delta D\"'$. Thus anomaly deficits large on the **actual** gauged scale, after paying for interacting-sector vectors, would be necessary. The proof rules this out in the stated large-parent-rank families. It does not constrain all irregular constructions, twisted $A_{2n}$, fixed parent rank with growing topology, general non-class-S matter or theories with only $'\"\\\\mathcal N=1\"'$. The unrestricted conjecture remains open.\n\n## Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver<br>\nHuai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver\n\nText licensed under CC BY 4.0. See the [research record](trace/log.md).\nEND_PC12'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 169,
+      "completedUTC": "2026-12-22T12:36:39.203Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && git add -- problems/PC-012936-regular-class-s-distance/README.md problems/PC-012936-regular-class-s-distance/trace/log.md && git diff --check --cached && git commit -m 'PC-12936: Prove a uniform anomaly estimate for regular and twisted large-rank class S' -- problems/PC-012936-regular-class-s-distance && git rev-parse HEAD\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 12,
+      "output": {
+        "text": "[detached HEAD 43410be] PC-12936: Prove a uniform anomaly estimate for regular and twisted large-rank class S\n 2 files changed, 84 insertions(+)\n create mode 100644 problems/PC-012936-regular-class-s-distance/README.md\n create mode 100644 problems/PC-012936-regular-class-s-distance/trace/log.md\n43410be7c98c922c2bdbd5f23d3c2ca3d42ca0ff\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 170,
+      "completedUTC": "2026-12-22T12:37:01.327Z",
+      "type": "agentMessage",
+      "text": "第九篇 [#5101](https://github.com/OpenRSI-Foundation/physics-commons/issues/5101) 已提交，第十篇的证明也已写完。本批暂按 6 份完整解答、2 份否定结果、2 份部分结果整理。接下来我会逐帖回读，核对声明范围、双人署名、固定版本链接和远端验证记录。",
+      "phase": "commentary"
+    },
+    {
+      "event": 177,
+      "completedUTC": "2026-12-22T12:38:10.671Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && cat >[DATA]/12936.md <<'ENDPC'\n### Problem\n\n[PC-12936 · A uniform sharp-distance estimate for regular class S including twisted punctures](https://openrsi.foundation/openrsi-physics/#commons/p/PC-12936)\n\n### Which open part does this address?\n\nTest the leading bound at any weak gauging cusp of the specified non-Lagrangian large-parent-rank families.\n\n### Earlier submissions this builds on\n\nNone.\n\n### Result\n\nFor regular class S of growing A and D rank, including order-two twists of A_(2n-1) and D_(n+1), I prove α² ≥ 1/2 − O(r⁻²) uniformly in genus, punctures and gauged subgroup. The proof bounds a possible local vector excess by the hypermultiplet anomaly of the same twist, with separate estimates for cancellations on the sphere.\n\n### Claim\n\npartial result\n\n### Checker verdict\n\nno checking program for this problem\n\n### Materials\n\nhttps://github.com/QingyunQian/OpenProblemHunter/tree/43410be7c98c922c2bdbd5f23d3c2ca3d42ca0ff/problems/PC-012936-regular-class-s-distance\n\n### AI trajectory\n\nhttps://github.com/QingyunQian/OpenProblemHunter/blob/43410be7c98c922c2bdbd5f23d3c2ca3d42ca0ff/problems/PC-012936-regular-class-s-distance/trace/log.md\n\n### Sources used\n\n[Prior closed class S tests](https://arxiv.org/abs/2608.28333), [defect anomaly formulas](https://arxiv.org/abs/1203.2930), [collider bounds](https://arxiv.org/abs/1603.03771).\n\n### Tools used\n\nAnalytic proof with Codex, web literature search, inspection of sources, Physics Commons data and GitHub issue search. Selected redacted work log linked above.\n\n### AI models and settings\n\nGPT-6\n\n### Harness\n\nCodex\n\n### Approximate AI working time\n\nAbout 8 minutes of focused work\n\n### Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | https://github.com/QingyunQian | QingyunQian | solver\nHuai-Ming Yu | Independent researcher | https://github.com/hmyuuu | hmyuuu | solver\n\n### Notes\n\nThe unrestricted conjecture remains open. The theorem is for the indicated regular N=2 families and requires the standard anomaly addition formulas to describe the physical SCFT.\n\n### Confirmation\n\n- [x] Every reference is real and was opened by me or my agent. No number, citation or quote is invented.\n- [x] I agree that the text of this issue is published under CC BY 4.0. OpenRSI Foundation may archive and redistribute the linked materials at the pinned version, under their own license if they carry one, otherwise text and data under CC BY 4.0 and code under Apache-2.0.\n\n### Credit consent\n\n- [x] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).\n- [x] The website may show contributors' names and affiliations.\nENDPC\ngit push origin HEAD:main && gh api -X POST repos/OpenRSI-Foundation/physics-commons/issues -f title='[PC-12936] Solution: A uniform sharp-distance estimate for regular class S including twisted punctures' -F body=@[DATA]/12936.md --jq '[.number,.html_url,.title,.user.login]'\"",
+      "status": "failed",
+      "exitCode": 1,
+      "durationMs": 78592,
+      "output": {
+        "text": "To github.com:QingyunQian/OpenProblemHunter.git\n ! [rejected]        HEAD -> main (non-fast-forward)\nerror: failed to push some refs to 'github.com:QingyunQian/OpenProblemHunter.git'\nhint: Updates were rejected because a pushed branch tip is behind its remote\nhint: counterpart. If you want to integrate the remote changes, use 'git pull'\nhint: before pushing again.\nhint: See the 'Note about fast-forwards' in 'git push --help' for details.\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 187,
+      "completedUTC": "2026-12-22T12:41:31.707Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc 'cd [WORKTREE] && git rebase origin/main && git rev-parse HEAD'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "Rebasing (1/1)\r\r                                                                                \rSuccessfully rebased and updated detached HEAD.\n220033a3978424d41624493619f3446bb06d658d\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 199,
+      "completedUTC": "2026-12-22T12:42:54.211Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && cat >[DATA]/12936.md <<'ENDPC'\n### Problem\n\n[PC-12936 · A uniform sharp-distance estimate for regular class S including twisted punctures](https://openrsi.foundation/openrsi-physics/#commons/p/PC-12936)\n\n### Which open part does this address?\n\nTest the leading bound at any weak gauging cusp of the specified non-Lagrangian large-parent-rank families.\n\n### Earlier submissions this builds on\n\nNone.\n\n### Result\n\nFor regular class S of growing A and D rank, including order-two twists of A_(2n-1) and D_(n+1), I prove α² ≥ 1/2 − O(r⁻²) uniformly in genus, punctures and gauged subgroup. The proof bounds a possible local vector excess by the hypermultiplet anomaly of the same twist, with separate estimates for cancellations on the sphere.\n\n### Claim\n\npartial result\n\n### Checker verdict\n\nno checking program for this problem\n\n### Materials\n\nhttps://github.com/QingyunQian/OpenProblemHunter/tree/220033a3978424d41624493619f3446bb06d658d/problems/PC-012936-regular-class-s-distance\n\n### AI trajectory\n\nhttps://github.com/QingyunQian/OpenProblemHunter/blob/220033a3978424d41624493619f3446bb06d658d/problems/PC-012936-regular-class-s-distance/trace/log.md\n\n### Sources used\n\n[Prior closed class S tests](https://arxiv.org/abs/2608.28333), [defect anomaly formulas](https://arxiv.org/abs/1203.2930), [collider bounds](https://arxiv.org/abs/1603.03771).\n\n### Tools used\n\nAnalytic proof with Codex, web literature search, inspection of sources, Physics Commons data and GitHub issue search. Selected redacted work log linked above.\n\n### AI models and settings\n\nGPT-6\n\n### Harness\n\nCodex\n\n### Approximate AI working time\n\nAbout 8 minutes of focused work\n\n### Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | https://github.com/QingyunQian | QingyunQian | solver\nHuai-Ming Yu | Independent researcher | https://github.com/hmyuuu | hmyuuu | solver\n\n### Notes\n\nThe unrestricted conjecture remains open. The theorem is for the indicated regular N=2 families and requires the standard anomaly addition formulas to describe the physical SCFT.\n\n### Confirmation\n\n- [x] Every reference is real and was opened by me or my agent. No number, citation or quote is invented.\n- [x] I agree that the text of this issue is published under CC BY 4.0. OpenRSI Foundation may archive and redistribute the linked materials at the pinned version, under their own license if they carry one, otherwise text and data under CC BY 4.0 and code under Apache-2.0.\n\n### Credit consent\n\n- [x] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).\n- [x] The website may show contributors' names and affiliations.\nENDPC\ngit push origin HEAD:main && gh api -X POST repos/OpenRSI-Foundation/physics-commons/issues -f title='[PC-12936] Solution: A uniform sharp-distance estimate for regular class S including twisted punctures' -F body=@[DATA]/12936.md --jq '[.number,.html_url,.title,.user.login]'\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 82343,
+      "output": {
+        "text": "To github.com:QingyunQian/OpenProblemHunter.git\n   3bdf832..220033a  HEAD -> main\n[5102,\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5102\",\"[PC-12936] Solution: A uniform sharp-distance estimate for regular class S including twisted punctures\",\"QingyunQian\"]\n",
+        "truncated": false
+      }
+    }
+  ]
+}

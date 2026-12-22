@@ -1,0 +1,3 @@
+mode identities, maximum relative residual 9.1440469e-39
+bubble R 0 relative residual 2.9552467e-39
+bubble R 0.62 relative residual 2.329659e-41
