@@ -1,0 +1,156 @@
+{
+  "format": "Codex desktop activity export, selected public events from one turn",
+  "problem": "PC-13701",
+  "materialCommit": "dc2c37e02be37fa866a13c3022d8d9abc3a45b43",
+  "commitTime": "2026-12-22T21:51:08+08:00",
+  "order": "Original activity order. Gaps are unrelated or withheld events. completedUTC records completion of the matching public event from the session log, not the start of a command. Search actions without an event timestamp are kept in their original position. Git times are author times prior to any rebase.",
+  "scope": "Relevant task searches, tool requests and available results, draft writes, public progress messages, commit and submission. Personal paths and machine aliases are replaced. Multi-question and source outputs are excerpted. Search actions come without returned web page bodies in this export. Refer to the linked sources in the proof. This is a redacted activity extract.",
+  "events": [
+    {
+      "event": 28,
+      "completedUTC": "2026-12-22T12:57:11.770Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-(012107|011987|013701|013707|012670|007539|007540|006473|014090)\\\".{0,1160}' [DATA]/commons_founding.json|sed -E 's/\"'^.*\"no\":([0-9]+).*\"statement\":\"/'\"\\\\1 /;s/\\\",\\\"field\\\".*\"'$//'\"'\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "13701 In four-dimensional Einstein gravity, restrict to closed homogeneous and isotropic geometries and a homogeneous minimally coupled scalar field with an analytic potential V(φ). Fix the radius and scalar value on a round final three-sphere a",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 59,
+      "completedUTC": "2026-12-22T13:09:25.258Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [DATA]; rg -n '\\\"problem\\\": \\\"PC-0*(11987|13701|13707|7539|7540|6473|12107|10922|12670|9564|7973|7974|9356|9590|9218)\\\"' commons_contributions.json |head -8; rg -i 'PC-0*(11987|13701|13707|7539|7540|6473|12107|10922|12670|9564|7973|7974|9356|9590|9218)\\\\b' titles* archived|head -10;for q in 'PC-11987 PC-011987 PC-13701 PC-013701 PC-13707 PC-013707' 'PC-7539 PC-007539 PC-7540 PC-007540 PC-6473 PC-006473' 'PC-12107 PC-012107 PC-10922 PC-010922 PC-12670 PC-012670' 'PC-9564 PC-009564 PC-7973 PC-007973 PC-7974 PC-007974' 'PC-9356 PC-009356 PC-9590 PC-009590 PC-9218 PC-009218'; do echo \\\"\"'$q\";for retry in 1 2 3 4;do gh api -X GET search/issues -f q=\"repo:OpenRSI-Foundation/physics-commons is:issue '\"\\\\\\\"\"'${q// /'\"\\\\\\\" OR \\\\\\\"}\\\\\\\"\\\" --jq '[.total_count, (.items[]|[.number,.title])]' && break;done;done\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 10827,
+      "output": {
+        "text": "PC-11987 PC-011987 PC-13701 PC-013701 PC-13707 PC-013707\n[0]",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 118,
+      "completedUTC": "2026-12-22T13:30:54.052Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-(011987|007539|013701|007540)\\\".{0,1880}' [DATA]/commons_founding.json|sed -E 's/\"'^.*\"no\":([0-9]+).*\"statement\":\"/'\"\\\\1 /;s/\\\",\\\"field\\\".*\"'$//'\"'\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "13701 In four-dimensional Einstein gravity, restrict to closed homogeneous and isotropic geometries and a homogeneous minimally coupled scalar field with an analytic potential V(φ). Fix the radius and scalar value on a round final three-sphere a",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 137,
+      "type": "webSearch",
+      "query": "Lehners Wave function simple universes analytic continuation from negative to positive potentials contour Airy regular saddle scalar 2021 arxiv ...",
+      "action": {
+        "type": "search",
+        "query": null,
+        "queries": [
+          "Lehners Wave function simple universes analytic continuation from negative to positive potentials contour Airy regular saddle scalar 2021 arxiv",
+          "minisuperspace Robin no boundary Hartle Hawking contour Dirichlet Airy lapse Stokes Halliwell Hartle 2026 wrong sign convergence saddle"
+        ]
+      }
+    },
+    {
+      "event": 140,
+      "completedUTC": "2026-12-22T13:37:26.520Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-013701\\\".{0,2730}' [DATA]/commons_founding.json | cut -c 1720-2680\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "iting the no-boundary proposal with a scalar field\",\"venue\":\"Physical Review D\",\"year\":2022,\"url\":\"https://arxiv.org/abs/2112.07986\",\"role\":\"progress\"},{\"title\":\"Review of the No-Boundary Wave Function\",\"venue\":\"Physics Reports\",\"year\":2023,\"url",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 152,
+      "type": "webSearch",
+      "query": "negative cosmological constant to positive continuation Airy Ai Bi Hartle Hawking contour mixed momentum origin q Lehners Airy no boundary thimbles uniqueness",
+      "action": {
+        "type": "search",
+        "query": "negative cosmological constant to positive continuation Airy Ai Bi Hartle Hawking contour mixed momentum origin q Lehners Airy no boundary thimbles uniqueness",
+        "queries": null
+      }
+    },
+    {
+      "event": 154,
+      "completedUTC": "2026-12-22T13:46:30.547Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-(011987|013701|013707|007540|007539)\\\".{0,2300}' [DATA]/commons_founding.json|sed -E 's/\"'^.*\"no\":([0-9]+).*\"statement\":\"/'\"\\\\1 /;s/\\\",\\\"field\\\".*\"'$//'\"'\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "13701 In four-dimensional Einstein gravity, restrict to closed homogeneous and isotropic geometries and a homogeneous minimally coupled scalar field with an analytic potential V(φ). Fix the radius and scalar value on a round final three-sphere a",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 159,
+      "type": "webSearch",
+      "query": "no-boundary wavefunction scalar field caustic turning radius perturbation Stokes Lehners AdS continuation Page caustic regular potential scalar mass ...",
+      "action": {
+        "type": "search",
+        "query": null,
+        "queries": [
+          "no-boundary wavefunction scalar field caustic turning radius perturbation Stokes Lehners AdS continuation Page caustic regular potential scalar mass",
+          "de sitter finite cutoff 3d sphere holography T2 partition function Airy zeros cosmological constant continuation round CFT reflection positivity"
+        ]
+      }
+    },
+    {
+      "event": 161,
+      "completedUTC": "2026-12-22T13:51:08.262Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-013701-backreacted-fold/trace && cat > problems/PC-013701-backreacted-fold/trace/log.md <<'END_PC12'\n# PC-13701 · Research log\n\nSelected public records of tool requests, returned excerpts and proof drafts. UTC on 22 December 2026. The timestamps before the first draft describe approximate windows. Unrelated queries, credentials and machine paths omitted. This file is not a full session export.\n\n## Screening and first trial\n\nChecked the Commons record and all-state issue search. Read the AdS continuation and scalar examples. Tested the constant-final-potential estimate against the Euclidean constraint and found a missing kinetic correction. Distinguished the two derivatives in the shooting map, verified the Jacobi field on both axes and checked the Airy action splitting from the boundary momentum.\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 162,
+      "completedUTC": "2026-12-22T13:51:08.295Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-013701-backreacted-fold/trace && cat > problems/PC-013701-backreacted-fold/README.md <<'END_PC12'\n# PC-13701 | Moving the no-boundary fold away from constant potential\n\nHere is a local semiclassical continuation theorem. It supplies a family, a region of final data and the connection rule there. It concerns the pair connected to the small and large spherical caps. In a full integral the result applies to that summand of the contour. I specify what is needed to identify it with the whole answer.\n\nUse \"'$8'\"\\\\pi G=1\"'$ and take $V='\"\\\\lambda U\"'$, with $U$ real analytic near zero,\n$U=3+'\"\\\\nu\\\\phi\"'^2/2+O('\"\\\\phi\"'^3)$, $0<'\"\\\\nu<9/4\"'$. Higher Taylor coefficients need no tuning. Continue $'\"\\\\lambda\"'$; write $X='\"\\\\lambda a_f\"'^2$, $h='\"\\\\phi_f\"'$. Consider bounded $X$ along the regular AdS small-cap sheet from a finite negative point towards zero, round zero, and then out along the subcritical interval to a neighborhood of 1. The bypass and any lateral Stokes prescription are fixed before perturbation. The following assertions hold for sufficiently small $|h|$ on compact such paths. Analytic saddle positions refer to a local sheet, with winding caps excluded.\n\n## Shooting map and discriminant\n\nUse Euclidean proper distance $'\"\\\\rho\"'$, $w='\"\\\\sqrt\\\\lambda\\\\,\\\\rho\"'$, $A='\"\\\\sqrt\\\\lambda\\\\,a\"'$. The regular initial conditions are $(A,A'\"',\\\\phi,\\\\phi')=(0,1,c,0)\"'$. The equations are\n$$\n A'\"''=-A(\\\\phi'\"'^2+U)/3,'\"\\\\quad (A\"'^3'\"\\\\phi')'=A\"'^3 U_'\"\\\\phi,\\\\qquad\n A'\"'^2=1+A''^2('\"\\\\phi'\"'^2/2-U)/3 .\n$$\nThe last equation is preserved by the first two. Regular shooting is analytic in $c,w$. Locally this follows by integrating the first two equations with $A/w$ close to 1. The apparent inverse cube in $'\"\\\\phi'\"'$ cancels against an integral of order $w''^4$; the resulting integral map for $A/w,'\"\\\\phi,\\\\phi'\"'$ is a contraction on a sufficiently short disk with bounded derivatives of $U$. Continue by ordinary analytic dependence away from further zeros of $A$.\n\nAt $c=0$, $A='\"\\\\sin w\"'$ and the scalar Jacobi field is\n$$\n f='\"\\\\partial_c\\\\phi={}_2F_1(\\\\Delta_+,\\\\Delta_-;2;\\\\sin\"'^2(w/2)),'\"\\\\quad\n \\\\Delta_\\\\pm=3/2\\\\pm\\\\sqrt{9/4-\\\\nu}.\n\"'$$\nSubstitution gives $f'\"''+3\\\\cot w\\\\, f'=\\\\nu f\"'$, $f(0)=1$. It is positive up to and just beyond the equator by integrating $('\"\\\\sin\"'^3 w f'\"')'\"'$. On $w=i y$ the hypergeometric argument is negative and the Euler integral with exponent parameter $'\"\\\\Delta_-\\\\in(0,2)\"'$ has positive integrand. There is therefore a thin continuation corridor free of scalar Dirichlet zero modes, including an arbitrarily small bypass near zero. These positivity tests matter because a fold of the radius alone need not be a fold of the joint projection.\n\nEliminate $c=h/f(w)+O(h''^2)$ and set $B(w,h)=A(w,c(w,h))''^2$. Away from the equator and origin the unperturbed small-cap derivative $'\"\\\\sin(2w)\"'$ is nonzero on the indicated axis segments. At the origin use $w''^2$ as coordinate. At the equator $B_w=0,'\"\\\\ B_{ww}=-2\"'$ when $h=0$. There is one simple critical point $w_c='\"\\\\pi/2+O(h\"'^2)$ nearby. At that point **the derivative at fixed initial scalar** $A'\"'\"'$ is only $O(h''^2)$, since $A_c=O(h)$ and $c_w=O(h)$. Hence its square contributes no quadratic term to the constraint. This gives the displaced caustic\n$$\n '\"\\\\boxed{X_c(h)=1-\\\\frac{\\\\nu-[f'(\\\\pi/2)/f(\\\\pi/2)]\"'^2}{6}'\"\\\\,h\"'^2+O(h''^3).}\n$$\nThe displacement is strictly inward. The logarithmic derivative $y=f'\"'/f\"'$ is positive and satisfies $y'\"'=\\\\nu-y\"'^2-3'\"\\\\cot w\\\\,y\"'$. Comparison with $'\"\\\\sqrt\\\\nu\\\\tanh(\\\\sqrt\\\\nu w)\"'$ gives $y('\"\\\\pi/2)<\\\\sqrt\\\\nu\"'$. In particular replacing $V$ by its final value alone would give the wrong coefficient.\n\n## Which saddles are counted\n\nFor $D=X_c(h)-X$ the two solutions split as $w_c'\"\\\\pm k(h)\\\\sqrt D+O(D)\"'$ with $k(0)=1$. They are real on the near subcritical side and a conjugate pair on the supercritical side for real data. Their on-shell exponent difference, with $'\"\\\\hbar\"'$ removed, has the form $D''^{3/2}g(D,h)$ with $g(0,0)'\"\\\\ne0\"'$ for fixed nonzero $'\"\\\\lambda\"'$. Indeed the derivative of the action in $X$ at fixed $h$ is a nonzero multiple of $A'\"'\"'$ near the equator by the gravitational boundary momentum. Its splitting is proportional to $'\"\\\\sqrt D\"'$ with nonzero coefficient since $A'\"''=-1\"'$ at the unperturbed fold. Integrate from coalescence. This argument keeps the scalar boundary term fixed.\n\nIn a gauge-fixed saddle integral with invertible transverse Hessian and regular nonzero measure, integrate out the transverse variables locally. The remaining phase has a simple fold (one null direction, two distinct critical points splitting as above). In Airy coordinates its variable part is $s''^3/3-'\"\\\\xi s\"'$, with $(4/3)'\"\\\\xi\"'^{3/2}$ the exponent difference, $'\"\\\\xi\"'$ real positive for $D>0$ at positive potential. This normal form follows by centering the cubic and matching the two critical values; the analytic coordinate extends at each simple stationary point by taking the square root of the phase difference there. At coalescence the cubic root is regular. Stokes rays satisfy $'\"\\\\arg\\\\xi=0,\\\\pm2\\\\pi/3\"'$; equal-magnitude rays have $'\"\\\\arg\\\\xi=\\\\pi,\\\\pm\\\\pi/3\"'$. For simultaneous continuation of $'\"\\\\lambda\"'$ its phase in $g$ must be retained.\n\nTake the transport of the AdS cycle that at $h=0$ yields the Ai contour on the positive-potential side, as in [Lehners](https://arxiv.org/abs/2105.12075). Deform this **cycle** in $h$ with fixed decay ends, without crossing a distant saddle connection, singularity or determinant zero. Its local coefficients are unchanged by homotopy in each lateral chamber. Explicitly the path joins the two cubic decay sectors about $'\"\\\\arg s=-\\\\pi/3,+\\\\pi/3\"'$. For $'\"\\\\xi>0\"'$ it descends through $+'\"\\\\sqrt\\\\xi\"'$ only (small cap, smaller exponential after removing the common factor). At $'\"\\\\xi<0\"'$ both saddles occur. With common amplitude frozen at the fold their combination is proportional to\n$|'\"\\\\xi|\"'^{-1/4}'\"\\\\sin(2|\\\\xi|\"'^{3/2}/(3'\"\\\\hbar)+\\\\pi/4)\"'$\noutside the $O('\"\\\\hbar\"'^{2/3})$ layer. For general prefactors use their respective saddle values, or retain the Airy integral inside the layer. The other lateral connections follow by rotating the cubic coordinate by $2'\"\\\\pi/3\"'$ and using that the sum of the three cyclically oriented sector-to-sector paths is zero. Thus one adds or subtracts the adjacent cycle with unit coefficient, without assigning discontinuous weights to a continuous integral.\n\nThis proves persistence and locates the transition in the isolated cap sector. It does not exclude other cycles for large sources, shifted singularities or additional globally connected saddles. In particular analyticity of $V$ alone says nothing about those intersection numbers. For the wider scalar saddle issue see [Jonas, Lehners and Meyer](https://arxiv.org/abs/2112.07986) and the [no-boundary review](https://arxiv.org/abs/2303.08802).\n\n## Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver<br>\nHuai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver\n\nText licensed under CC BY 4.0. See the [research record](trace/log.md).\nEND_PC12'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 163,
+      "completedUTC": "2026-12-22T13:51:08.565Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && git add -- problems/PC-013701-backreacted-fold/README.md problems/PC-013701-backreacted-fold/trace/log.md && git diff --check --cached && git commit -m 'PC-13701: Location and Stokes data of the backreacted cap fold for analytic potentials' -- problems/PC-013701-backreacted-fold && git rev-parse HEAD\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 110,
+      "output": {
+        "text": "[detached HEAD dc2c37e] PC-13701: Location and Stokes data of the backreacted cap fold for analytic potentials\n 2 files changed, 54 insertions(+)\n create mode 100644 problems/PC-013701-backreacted-fold/README.md\n create mode 100644 problems/PC-013701-backreacted-fold/trace/log.md\ndc2c37e02be37fa866a13c3022d8d9abc3a45b43\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 176,
+      "completedUTC": "2026-12-22T13:55:34.530Z",
+      "type": "commandExecution",
+      "command": "echo PC-13701; cd [WORKTREE] && cat >[DATA]/13701.md <<'ENDPC'\n### Problem\n\n[PC-13701 · Location and Stokes data of the backreacted cap fold for analytic potentials](https://openrsi.foundation/openrsi-physics/#commons/p/PC-13701)\n\n### Which open part does this address?\n\nHow does the first regular cap transition move for a nonconstant analytic potential, and what is the transported local cycle?\n\n### Earlier submissions this builds on\n\nNone.\n\n### Result\n\nFor an open mass interval and arbitrary analytic higher terms, the first cap fold shifts towards smaller radius. Its leading coefficient involves the scalar Dirichlet-to-Neumann map at the equator. The two-saddle Stokes graph and the Ai connection follow from the joint projection.\n\n### Claim\n\npartial result\n\n### Checker verdict\n\nno checking program for this problem\n\n### Materials\n\nhttps://github.com/QingyunQian/OpenProblemHunter/tree/dc2c37e02be37fa866a13c3022d8d9abc3a45b43/problems/PC-013701-backreacted-fold\n\n### AI trajectory\n\nhttps://github.com/QingyunQian/OpenProblemHunter/blob/dc2c37e02be37fa866a13c3022d8d9abc3a45b43/problems/PC-013701-backreacted-fold/trace/log.md\n\n### Sources used\n\n[AdS continuation](https://arxiv.org/abs/2105.12075), [scalar saddles](https://arxiv.org/abs/2112.07986), [review](https://arxiv.org/abs/2303.08802).\n\n### Tools used\n\nAnalytic proof with Codex, web literature search, inspection of sources, Physics Commons data and GitHub issue search. Selected redacted work log linked above.\n\n### AI models and settings\n\nGPT-6\n\n### Harness\n\nCodex\n\n### Approximate AI working time\n\nAbout 6 minutes of focused work\n\n### Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | https://github.com/QingyunQian | QingyunQian | solver\nHuai-Ming Yu | Independent researcher | https://github.com/hmyuuu | hmyuuu | solver\n\n### Notes\n\nLocal semiclassical theorem for small final scalar, with the original Ai cycle transported in an isolated pair sector. Global intersections with distant saddles and large-source data remain open.\n\n### Confirmation\n\n- [x] Every reference is real and was opened by me or my agent. No number, citation or quote is invented.\n- [x] I agree that the text of this issue is published under CC BY 4.0. OpenRSI Foundation may archive and redistribute the linked materials at the pinned version, under their own license if they carry one, otherwise text and data under CC BY 4.0 and code under Apache-2.0.\n\n### Credit consent\n\n- [x] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).\n- [x] The website may show contributors' names and affiliations.\nENDPC\ngh api -X POST repos/OpenRSI-Foundation/physics-commons/issues -f title='[PC-13701] Solution: Location and Stokes data of the backreacted cap fold for analytic potentials' -F body=@[DATA]/13701.md --jq '[.number,.html_url,.title,.user.login]'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 11817,
+      "output": {
+        "text": "PC-13701\n[5127,\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5127\",\"[PC-13701] Solution: Location and Stokes data of the backreacted cap fold for analytic potentials\",\"QingyunQian\"]",
+        "excerpted": true
+      },
+      "excerpted": true
+    }
+  ]
+}

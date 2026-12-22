@@ -1,0 +1,117 @@
+{
+  "format": "Codex desktop activity export, selected public events from one turn",
+  "problem": "PC-12223",
+  "materialCommit": "c70d07ee8ab099b01709c422a56419cdbc5b522c",
+  "commitTime": "2026-12-22T21:30:09+08:00",
+  "order": "Original activity order. Gaps are unrelated or withheld events. completedUTC records completion of the matching public event from the session log, not the start of a command. Search actions without an event timestamp are kept in their original position. Git times are author times prior to any rebase.",
+  "scope": "Relevant task searches, tool requests and available results, draft writes, public progress messages, commit and submission. Personal paths and machine aliases are replaced. Multi-question and source outputs are excerpted. Search actions come without returned web page bodies in this export. Refer to the linked sources in the proof. This is a redacted activity extract.",
+  "events": [
+    {
+      "event": 104,
+      "completedUTC": "2026-12-22T13:25:20.775Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-(010951|013736|012223|012895|013657)\\\".{0,1840}' [DATA]/commons_founding.json|sed -E 's/\"'^.*\"no\":([0-9]+).*\"statement\":\"/'\"\\\\1 /;s/\\\",\\\"field\\\".*\"'$//'\"'\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "12223 Consider a continuum of pressureless material particles moving in ℝᵈ with d ≥ 2 that travel freely with their velocity before collisions (following the multidimensional inviscid Burgers / pressureless Euler equations away from singularitie",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 105,
+      "completedUTC": "2026-12-22T13:25:43.829Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-(012223|012895|013736)\\\".{0,3400}' [DATA]/commons_founding.json |sed -E 's/,\\\"id\\\":\\\"PC-.*\"'$//;s/''^.*\"no\":([0-9]+).*\"sources\":/'\"\\\\1 /;s/,\\\"verification\\\".*\"'$//;s/,\"id\":\"PC-.*$//'\"'|cut -c 1-710\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "12223 [{\"title\":\"Geometric Hydrodynamics in Open Problems\",\"venue\":\"Archive for Rational Mechanics and Analysis (2023)\",\"year\":2022,\"url\":\"https://arxiv.org/abs/2205.01143\",\"role\":\"posed\"},{\"title\":\"Non-existence and Non-uniqueness for Multidime",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 106,
+      "completedUTC": "2026-12-22T13:25:45.870Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [DATA]; rg -n '\\\"problem\\\": \\\"PC-0*(12223|12895|13736|10951|13657|14090)\\\"' commons_contributions.json |head -8; rg -i 'PC-0*(12223|12895|13736|10951|13657|14090)\\\\b' titles* archived|head -10;for q in 'PC-12223 PC-012223 PC-12895 PC-012895 PC-13736 PC-013736' 'PC-10951 PC-010951 PC-13657 PC-013657 PC-14090 PC-014090'; do echo \\\"\"'$q\";for retry in 1 2 3 4;do gh api -X GET search/issues -f q=\"repo:OpenRSI-Foundation/physics-commons is:issue '\"\\\\\\\"\"'${q// /'\"\\\\\\\" OR \\\\\\\"}\\\\\\\"\\\" --jq '[.total_count, (.items[]|[.number,.title])]' && break;done;done\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 2412,
+      "output": {
+        "text": "PC-12223 PC-012223 PC-12895 PC-012895 PC-13736 PC-013736\n[0]",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 107,
+      "type": "webSearch",
+      "query": "multidimensional sticky pressureless particles vortical variational principle potential variational projection monotone maps 2026 Khesin Shnirelman Bressan analytic",
+      "action": {
+        "type": "search",
+        "query": "multidimensional sticky pressureless particles vortical variational principle potential variational projection monotone maps 2026 Khesin Shnirelman Bressan analytic",
+        "queries": null
+      }
+    },
+    {
+      "event": 109,
+      "type": "webSearch",
+      "query": "Natile Savare Wasserstein sticky particle system projection formula cone nondecreasing 2009 arxiv ...",
+      "action": {
+        "type": "search",
+        "query": null,
+        "queries": [
+          "Natile Savare Wasserstein sticky particle system projection formula cone nondecreasing 2009 arxiv",
+          "pressureless Euler non parallel lines sticky flow non potential shock surface exact solution multidimensional variational Bressan 2025"
+        ]
+      }
+    },
+    {
+      "event": 113,
+      "completedUTC": "2026-12-22T13:30:08.894Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-012223-moving-ruling-sticky-flow/trace && cat > problems/PC-012223-moving-ruling-sticky-flow/trace/log.md <<'END_PC12'\n# PC-12223 · Research log\n\nSelected public records of tool requests, returned excerpts and proof drafts. UTC on 22 December 2026. The timestamps before the first draft describe approximate windows. Unrelated queries, credentials and machine paths omitted. This file is not a full session export.\n\n## Screening and first trial\n\nChecked the official entries, all-state posts and literature including the one-dimensional projection theorem. A planar uniform shear example had infinite transverse mass. Replaced it by a compact sphere of labels with drifting skew rulings. Checked injectivity using the monotone radius equation and verified the convex-minorant chord by the odd cubic's signs.\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 114,
+      "completedUTC": "2026-12-22T13:30:08.931Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-012223-moving-ruling-sticky-flow/trace && cat > problems/PC-012223-moving-ruling-sticky-flow/README.md <<'END_PC12'\n# PC-12223 | A variational class with curved moving shocks\n\nHere is a class of smooth data in every dimension \"'$d'\"\\\\ge2\"'$. It includes vortical data with finite total mass, nonparallel collision directions, transverse motion and a shock born with zero mass which subsequently accretes from both sides. No scalar velocity potential is required. The restriction is that a moving family of material lines stays embedded through the time of interest.\n\n## Transport minimization\n\nTake a compact $(d-1)$-dimensional label manifold $Y$ with smooth volume $dy$, interval $I$, and smooth data $a(y),b(y),n(y)$ with $|n|=1$. Assume\n$$\n F_t(y,r)=a(y)+t b(y)+r n(y)\n$$\nis an embedding on the used strip for $0'\"\\\\le t\\\\le T\"'$. Enlarge the strip at the outset to include all free positions. Give the label $(y,r)$ mass $'\"\\\\mu=w(y,r)\\\\,dy\\\\,dr\"'$ and initial velocity $b(y)+u(y,r)n(y)$. The initial spatial density is $w/|'\"\\\\det DF_0|\"'$ in volume coordinates. Choose positive smooth weights in the interior tapering smoothly to zero at the ends.\n\nAt time $t$ minimize the squared transport error\n$$\n '\"\\\\frac12\\\\int |X(y,r)-F_0(y,r)-t(b(y)+u(y,r)n(y))|\"'^2'\"\\\\,d\\\\mu\n\"'$$\nover $X=F_t(y,R(y,r))$ with $R(y,'\"\\\\cdot)\"'$ nondecreasing. Use a closed strip or extend the scalar variable to the whole line. Projection cannot leave the interval of free scalar values. This is a closed convex set in the mass Hilbert space since $F_t$ is affine in its last variable. It specifies no shocks or collision times. The unique minimizer is the fiberwise weighted isotonic projection of $r+t u$. For direct evaluation take cumulative mass on each line, integrate the free scalar positions in that coordinate, take the greatest convex minorant and differentiate. This construction also shows measurability in $y$.\n\n## Why it is sticky in physical space\n\nUse the one-dimensional projection theorem of [Natile and Savaré](https://arxiv.org/abs/0902.4373) on almost every line, normalizing line mass if necessary. It states that for initially ordered material labels the projections of the ballistic maps give the sticky semigroup. Flat blocks cannot split, and the time derivative is the conditional average of the initial velocity over each current block. Equivalently for a discrete approximation, merge neighboring blocks whenever their free barycenters are out of order. A block moves at its averaged velocity until the next collision, and at a merger its barycenter is the average of the incoming barycenters. The continuous projection is the mass-coordinate limit.\n\nBy embedding, equality of two physical positions requires identical $y$ and the same projected radius. Hence the one-dimensional collision rule accounts for **all** encounters. On every block the physical velocity is $b+n'\"\\\\bar u\"'$. This is the full vector momentum divided by mass. Velocities stay constant before collision. The lost kinetic energy at a merger is half the incoming mass-weighted variance of the longitudinal velocities, since the transverse velocities coincide. Permanent sticking on each line is permanent sticking in space.\n\nFor completeness define $'\"\\\\rho_t=X_{t\\\\#}\\\\mu\"'$ and $v_t(X_t)='\"\\\\dot X_t\"'$. Then $v_t(X_t)='\"\\\\mathbb E_\\\\mu[v_0\\\\mid X_t]\"'$. Mass conservation follows by the chain rule on paths. For a smooth compact test $'\"\\\\varphi\"'$,\n$$\n '\"\\\\int v_t\\\\varphi\\\\,d\\\\rho_t=\\\\int v_0\\\\,\\\\varphi(X_t)\\\\,d\\\\mu,\\\\qquad\n \\\\frac{d}{dt}\\\\int v_0\\\\,\\\\varphi(X_t)\\\\,d\\\\mu=\n \\\\int v_t(v_t\\\\cdot\\\\nabla\\\\varphi)\\\\,d\\\\rho_t .\n\"'$$\nThe second equality uses the same conditional expectation. These are the weak pressureless equations including the singular momentum. A plateau $[r_-,r_+]$ at $R_*(t,y)$ produces a sheet $'\"\\\\Sigma_t(y)=F_t(y,R_*)\"'$ with surface density\n$$\n '\"\\\\sigma_t(\\\\Sigma_t(y))=\n \\\\frac{\\\\int_{r_-}\"'^{r_+}w(y,r)'\"\\\\,dr}{J_{d-1}\\\\Sigma_t(y)} .\n\"'$$\nThe Jacobian is relative to $dy$. This follows directly by the area formula wherever the sheet is a smooth graph.\n\n## Explicit formation from smooth vortical data\n\nUse $Y=S''^{d-1}$, $n(y)=y$, $a=0$, $b(y)='\"\\\\Omega y\"'$ for a constant skew matrix, $r=R+q$, $|q|<a_0<R$, and\n$$\n u(y,R+q)=c(y)-'\"\\\\lambda q+\\\\gamma q\"'^3,'\"\\\\qquad \\\\lambda,\\\\gamma>0.\n\"'$$\nUse $w(y,R+q)=w_0(y)w_1(q)$ with $w_1$ even, positive inside and smoothly supported on the closed interval. Take $T>1/'\"\\\\lambda\"'$ close enough that $s(T)<a_0$, where $s(t)='\"\\\\sqrt{(\\\\lambda t-1)/(\\\\gamma t)}\"'$ for $t>1/'\"\\\\lambda\"'$. Choose $R$ large compared with all displacements so all radii stay positive. Embedding is exact here. The equation $x=(rI+t'\"\\\\Omega)y\"'$ requires $|(rI+t'\"\\\\Omega)\"'^{-1}x|''^2=1$. In skew normal coordinates this is a sum of squared components divided by $r''^2+t''^2'\"\\\\omega_j\"'^2$, strictly decreasing for $r>0$. It gives a unique smooth inverse on the image.\n\nUntil $1/'\"\\\\lambda\"'$ the free scalar map is increasing. Afterwards replace the middle interval $|q|'\"\\\\le s(t)\"'$ by $R+t c(y)$ and leave the tails ballistic. Indeed the centered displacement $(1-'\"\\\\lambda t)q+\\\\gamma t q\"'^3$ is odd, positive on the left half of that interval and negative on the right. Its weighted primitive lies above the chord and meets it at the endpoints. The tails are increasing and meet the plateau continuously. This proves the projection formula, including the absence of other shocks in this time interval. The sheet is\n$$\n '\"\\\\Sigma_t(y)=(R+t c(y))y+t\\\\Omega y .\n\"'$$\nIts mass per solid angle is $w_0(y)'\"\\\\int_{-s(t)}\"'^{s(t)}w_1(q)dq$, strictly increasing and positive after formation. The incoming odd parts cancel and the material sheet velocity is $c(y)y+'\"\\\\Omega y\"'$.\n\nFor $'\"\\\\Omega=0\"'$ and constant $c$ the velocity is a gradient. In two dimensions a nonzero rotation with angular component $b_'\"\\\\theta=\\\\omega\"'$ gives curl $('\"\\\\omega-\\\\partial_\\\\theta c)/r\"'$, nonzero for generic profiles. In higher dimensions use a rotation in one coordinate plane or nonconstant $c$, whose radial drift alone has a nonzero transverse derivative. Nonconstant $c$ also allows nonspherical sheets. Initial data can be extended smoothly through the vacuum away from the annulus. The construction is for the occupied material continuum.\n\nThe [open problem](https://arxiv.org/abs/2205.01143) permits a restricted data class. The extra moving-line condition explains why this does not contradict [multidimensional nonexistence and nonuniqueness examples](https://arxiv.org/abs/1312.1636). The method ceases to certify the dynamics if distinct material lines encounter each other in the occupied strip.\n\n## Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver<br>\nHuai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver\n\nText licensed under CC BY 4.0. See the [research record](trace/log.md).\nEND_PC12'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 115,
+      "completedUTC": "2026-12-22T13:30:09.298Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && git add -- problems/PC-012223-moving-ruling-sticky-flow/README.md problems/PC-012223-moving-ruling-sticky-flow/trace/log.md && git diff --check --cached && git commit -m 'PC-12223: A transport projection for vortical sticking on moving nonparallel lines' -- problems/PC-012223-moving-ruling-sticky-flow && git rev-parse HEAD\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 206,
+      "output": {
+        "text": "[detached HEAD c70d07e] PC-12223: A transport projection for vortical sticking on moving nonparallel lines\n 2 files changed, 68 insertions(+)\n create mode 100644 problems/PC-012223-moving-ruling-sticky-flow/README.md\n create mode 100644 problems/PC-012223-moving-ruling-sticky-flow/trace/log.md\nc70d07ee8ab099b01709c422a56419cdbc5b522c\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 135,
+      "completedUTC": "2026-12-22T13:36:44.338Z",
+      "type": "commandExecution",
+      "command": "echo PC-12223; cd [WORKTREE] && cat >[DATA]/12223.md <<'ENDPC'\n### Problem\n\n[PC-12223 · A transport projection for vortical sticking on moving nonparallel lines](https://openrsi.foundation/openrsi-physics/#commons/p/PC-12223)\n\n### Which open part does this address?\n\nFind a transport variational principle for an appropriate smooth class including curl-free and vortical data and the birth of a codimension-one mass sheet.\n\n### Earlier submissions this builds on\n\nNone.\n\n### Result\n\nProject ballistic displacements onto monotone maps along embedded moving material lines. Injectivity converts one-dimensional block sticking into full vector momentum conservation. A finite-mass annular example with skew transverse drift has explicit nonzero curl, shock onset, accretion interval and surface density.\n\n### Claim\n\nfull solution\n\n### Checker verdict\n\nno checking program for this problem\n\n### Materials\n\nhttps://github.com/QingyunQian/OpenProblemHunter/tree/c70d07ee8ab099b01709c422a56419cdbc5b522c/problems/PC-012223-moving-ruling-sticky-flow\n\n### AI trajectory\n\nhttps://github.com/QingyunQian/OpenProblemHunter/blob/c70d07ee8ab099b01709c422a56419cdbc5b522c/problems/PC-012223-moving-ruling-sticky-flow/trace/log.md\n\n### Sources used\n\n[Problem collection](https://arxiv.org/abs/2205.01143), [one-dimensional projection](https://arxiv.org/abs/0902.4373), [general obstructions](https://arxiv.org/abs/1312.1636).\n\n### Tools used\n\nAnalytic proof with Codex, web literature search, inspection of sources, Physics Commons data and GitHub issue search. Selected redacted work log linked above.\n\n### AI models and settings\n\nGPT-6\n\n### Harness\n\nCodex\n\n### Approximate AI working time\n\nAbout 5 minutes of focused work\n\n### Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | https://github.com/QingyunQian | QingyunQian | solver\nHuai-Ming Yu | Independent researcher | https://github.com/hmyuuu | hmyuuu | solver\n\n### Notes\n\nNonparallel directions and transverse motion are allowed. Distinct occupied rulings must remain disjoint. This is an explicit restricted smooth class as requested.\n\n### Confirmation\n\n- [x] Every reference is real and was opened by me or my agent. No number, citation or quote is invented.\n- [x] I agree that the text of this issue is published under CC BY 4.0. OpenRSI Foundation may archive and redistribute the linked materials at the pinned version, under their own license if they carry one, otherwise text and data under CC BY 4.0 and code under Apache-2.0.\n\n### Credit consent\n\n- [x] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).\n- [x] The website may show contributors' names and affiliations.\nENDPC\ngh api -X POST repos/OpenRSI-Foundation/physics-commons/issues -f title='[PC-12223] Solution: A transport projection for vortical sticking on moving nonparallel lines' -F body=@[DATA]/12223.md --jq '[.number,.html_url,.title,.user.login]'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 9621,
+      "output": {
+        "text": "PC-12223\n[5115,\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5115\",\"[PC-12223] Solution: A transport projection for vortical sticking on moving nonparallel lines\",\"QingyunQian\"]",
+        "excerpted": true
+      },
+      "excerpted": true
+    }
+  ]
+}

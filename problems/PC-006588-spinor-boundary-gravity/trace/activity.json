@@ -1,0 +1,153 @@
+{
+  "format": "Codex desktop activity export, selected public events from one turn",
+  "problem": "PC-6588",
+  "materialCommit": "ecdd26e8eab75f0803c623be52ba8d7b0175a0f5",
+  "commitTime": "2026-12-22T21:03:13+08:00",
+  "order": "Original activity order. Gaps are unrelated or withheld events. completedUTC records completion of the matching public event from the session log, not the start of a command. Search actions without an event timestamp are kept in their original position. Git times are author times prior to any rebase.",
+  "scope": "Relevant task searches, tool requests and available results, draft writes, public progress messages, commit and submission. Personal paths and machine aliases are replaced. Multi-question and source outputs are excerpted. Search actions come without returned web page bodies in this export. Refer to the linked sources in the proof. This is a redacted activity extract.",
+  "events": [
+    {
+      "event": 19,
+      "completedUTC": "2026-12-22T12:55:48.511Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-(006240|006588|006234|007748|005304|001022|002356)\\\".{0,4600}' [DATA]/commons_founding.json |sed -E 's/\"'^.*\"no\":([0-9]+).*\"sources\":/'\"\\\\1 /;s/,\\\"verification\\\".*\"'$//;s/,\"id\":\"PC-.*$//'\"'|cut -c 1-710\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "6588 [{\"venue\":\"JHEP 04 (2021) 253\",\"year\":2020,\"url\":\"https://arxiv.org/abs/2012.15780\",\"role\":\"posed\"},{\"title\":\"Uniqueness of MHV Gravity Amplitudes\",\"venue\":\"Special volume on Positive Geometry, Le Matematiche 80 (1) (2025), 347 - 364\",\"year",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 20,
+      "completedUTC": "2026-12-22T12:55:53.470Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [DATA]; rg -n '\\\"problem\\\": \\\"PC-0*(6240|6588|6234|7748|5304|1022|2356|7548|1069|3373|5005|1974)\\\"' commons_contributions.json |head -8; rg -i 'PC-0*(6240|6588|6234|7748|5304|1022|2356|7548|1069|3373|5005|1974)\\\\b' titles* archived|head -10;for q in 'PC-6240 PC-006240 PC-6588 PC-006588 PC-6234 PC-006234' 'PC-7748 PC-007748 PC-5304 PC-005304 PC-1022 PC-001022' 'PC-2356 PC-002356 PC-7548 PC-007548 PC-1069 PC-001069' 'PC-3373 PC-003373 PC-5005 PC-005005 PC-1974 PC-001974'; do echo \\\"\"'$q\";for retry in 1 2 3 4;do gh api -X GET search/issues -f q=\"repo:OpenRSI-Foundation/physics-commons is:issue '\"\\\\\\\"\"'${q// /'\"\\\\\\\" OR \\\\\\\"}\\\\\\\"\\\" --jq '[.total_count, (.items[]|[.number,.title])]' && break;done;done\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 5333,
+      "output": {
+        "text": "PC-6240 PC-006240 PC-6588 PC-006588 PC-6234 PC-006234\n[0]",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 22,
+      "type": "webSearch",
+      "query": "graviton amplitude geometry beyond MHV scattering equations determinant gravity forms non-logarithmic holomorphic soft poles factorization amplituhedron arbitrary helicity 2026 ...",
+      "action": {
+        "type": "search",
+        "query": null,
+        "queries": [
+          "graviton amplitude geometry beyond MHV scattering equations determinant gravity forms non-logarithmic holomorphic soft poles factorization amplituhedron arbitrary helicity 2026",
+          "CHY graviton amplitudes twisted forms logarithmic differential forms factorizations reduced pfaffian  scattering equations soft residue"
+        ]
+      }
+    },
+    {
+      "event": 33,
+      "completedUTC": "2026-12-22T13:00:46.519Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-006588\\\".{0,2980}' [DATA]/commons_founding.json | cut -c 1210-2930\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "helicity\"],\"type\":\"construction\",\"status\":\"open\",\"recently_solved\":false,\"year\":2020,\"evidence\":\"E3\",\"tier\":\"research_frontier\",\"checked\":\"2026-12-01\",\"sources\":[{\"venue\":\"JHEP 04 (2021) 253\",\"year\":2020,\"url\":\"https://arxiv.org/abs/2012.15780\",",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 35,
+      "type": "webSearch",
+      "query": "gravity tree all helicity amplitudes geometric form reconstruction by residues holomorphic spinor little group soft blowup geometry gravituhedron 2026",
+      "action": {
+        "type": "search",
+        "query": "gravity tree all helicity amplitudes geometric form reconstruction by residues holomorphic spinor little group soft blowup geometry gravituhedron 2026",
+        "queries": null
+      }
+    },
+    {
+      "event": 37,
+      "completedUTC": "2026-12-22T13:01:29.739Z",
+      "type": "agentMessage",
+      "text": "PC-6240 已写成可逐阶执行的判据，补了四点不通过的例子和五点可通过的例子。下一题 PC-6588 我会从物理分解边界重建引力振幅，单独处理四点运动学的退化，检验软极限里高于一阶的极点。",
+      "phase": "commentary"
+    },
+    {
+      "event": 39,
+      "type": "webSearch",
+      "query": "https://arxiv.org/abs/hep-th/0702032",
+      "action": {
+        "type": "openPage",
+        "url": "https://arxiv.org/abs/hep-th/0702032"
+      }
+    },
+    {
+      "event": 40,
+      "completedUTC": "2026-12-22T13:03:12.934Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-006588-spinor-boundary-gravity/trace && cat > problems/PC-006588-spinor-boundary-gravity/trace/log.md <<'END_PC12'\n# PC-6588 · Research log\n\nSelected public records of tool requests, returned excerpts and proof drafts. UTC on 22 December 2026. The timestamps before the first draft describe approximate windows. Unrelated queries, credentials and machine paths omitted. This file is not a full session export.\n\n## Screening and first trial\n\nNo previous solution found in the official table, archive or all-state search. Read the gravity geometry question and MHV interpolation work, looked up the tree shift and soft theorems. Tried pure collinear interpolation first. Its known nonuniqueness motivates using every physical residue. Checked rank-one loci separately at n=4 and n>=5 and the extra Jacobian of the blowup.\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 41,
+      "completedUTC": "2026-12-22T13:03:12.986Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-006588-spinor-boundary-gravity/trace && cat > problems/PC-006588-spinor-boundary-gravity/README.md <<'END_PC12'\n# PC-6588 | A residue geometry for Einstein trees\n\nWe use a complex polar geometry, with a specified volume and helicity grading. Positivity of a real region is unnecessary for this version of the question. The boundary prescription is a system of linear equations on a **single** space for each multiplicity. There is no triangulation choice or distinguished momentum shift in that system.\n\n## Space and form\n\nLet \"'$X_n$ be the affine complete intersection $L R''^t=0$, where $L,R$ are the two $2'\"\\\\times n\"'$ spinor matrices. Use the Gorenstein volume\n$$\n '\"\\\\omega_n=\\\\mathop{\\\\rm Res}_{P=0}\n \\\\frac{\\\\bigwedge_i(d\"'^2'\"\\\\lambda_i\\\\wedge d\"'^2'\"\\\\tilde\\\\lambda_i)}\n {\\\\prod_{\\\\alpha,\\\\dot\\\\alpha}P_{\\\\alpha\\\\dot\\\\alpha}},\\\\qquad P=LR\"'^t ,\n$$\nwith fixed ordering of the four equations. Under $('\"\\\\lambda_i,\\\\tilde\\\\lambda_i)\\\\mapsto(t_i\\\\lambda_i,t_i\"'^{-1}'\"\\\\tilde\\\\lambda_i)\"'$ it is invariant. Work equivariantly, retaining the frames. The polar arrangement consists of the zeros of $s_I=('\"\\\\sum_{i\\\\in I}p_i)\"'^2$ for distinct unordered stable splits. Add the blowups of $'\"\\\\lambda_i=0\"'$ for positive helicity and $'\"\\\\tilde\\\\lambda_i=0\"'$ for negative helicity, in label order using proper transforms. Only generic exceptional divisors are needed. One may further resolve intersections and pull the form back without new choices of data.\n\nOn $X_n$ for $n'\"\\\\ge5\"'$ prescribe $'\"\\\\Omega_n=f_n\\\\omega_n\"'$ as follows.\n\n1. $f_n$ is Lorentz invariant, weight $-2h_i$ at leg $i$ with $h_i='\"\\\\pm2\"'$, and of degree four under simultaneous unit-degree scaling of **all spinors**. Remove powers of the gravitational coupling.\n2. Only simple poles along the reduced arrangement are allowed. At a generic component use the local channel coordinate $s_I$. The coefficient of the pole, in the trivialization $'\"\\\\omega_n\"'$, is\n$$\n (s_I f_n)|_{s_I=0}='\"\\\\sum_{h=\\\\pm2} f_{I\\\\cup\\\\{P\"'^h'\"\\\\}}\\\\,\n f_{I\"'^c'\"\\\\cup\\\\{(-P)\"'^{-h}'\"\\\\}},\\\\qquad P=-\\\\sum_{i\\\\in I}p_i .\n\"'$$\nHere and below use the stripped convention with positive propagator residue. Equivalently the top-form residue is this product times the Gelfand–Leray volume $'\"\\\\omega_n/ds_I\"'$. The internal frame cancels. Use the appropriate three-point branch on collinear components.\n3. Use the three-point seed $'\"\\\\langle12\\\\rangle\"'^6/('\"\\\\langle23\\\\rangle\"'^2'\"\\\\langle31\\\\rangle\"'^2)$ for $--+$ and its parity and label images, zero otherwise. To avoid any extra rank-one divisors at four points use the following finite seed rule. For two minus and two plus choose a minus $i$ and plus $j$, shift $'\"\\\\tilde\\\\lambda_i\\\\to\\\\tilde\\\\lambda_i-z\\\\tilde\\\\lambda_j,\\\\ \\\\lambda_j\\\\to\\\\lambda_j+z\\\\lambda_i\"'$. For each split separating them evaluate the two three-point seeds at the root of $s_I(z)=0$, sum the internal helicities and divide by **unshifted** $s_I$. Sum the splits. Other four-point helicities vanish. This is the four-point residue theorem using the [Einstein large-shift falloff](https://arxiv.org/abs/hep-th/0702032).\n\nThe output on the blown-up space is the pullback. Reading its coefficient in the pulled-back volume gives the stripped amplitude.\n\n## Why the prescription determines a form\n\nOn rank-two $L$ the space is a vector bundle of fiber dimension $2(n-2)$. Rank-one $L$ gives dimension $(n+1)+2(n-1)=3n-1$ and rank zero gives $2n$. For $n'\"\\\\ge5\"'$ the boundary of this chart has codimension at least two in expected dimension $4n-4$. No further component can live there, by the four-equation dimension bound. Thus the equations form a complete intersection, generically reduced, without embedded components. The full-rank chart is smooth and the complete intersection is Cohen–Macaulay, so Serre'\"'s criterion gives normality. The same dimension estimate holds for \"'$R$.\n\nOn the generic channel the partial momentum is a nonzero rank-one matrix. The simple transverse coordinate follows by varying the partial momentum freely with the other side compensating, since the differential of a spinor product sum is onto if either spinor matrix on that side has rank two. For a two-leg collinear split one of the two matrices still has rank two generically. More explicitly the two sides at fixed null momentum are products of spinor-sum fibers. For a side of $m'\"\\\\ge3\"'$ the full left rank fiber has dimension $4m-4$, and rank one at **fixed nonzero** momentum has dimension $3m-2$ (the column line is fixed). At $m=2$ the two branches have equal dimension. Zero partial momentum has smaller total dimension, since a zero fiber has dimension $4m-4$ for $m'\"\\\\ge3\"'$ and five for $m=2$. At $n'\"\\\\ge5\"'$ at most one side has size two. This also explains why separate generic collinear branches suffice. Distinct splits are independent as divisors since the two subconfigurations can vary freely subject to their own momentum sums, with the two-leg branch already fixed.\n\nTwo answers differ by a function regular in codimension one and hence polynomial on $X_n$. Each monomial in this weight space needs at least four spinors **per leg**, whereas total degree is four. The multigraded quotient cannot create such a monomial. This kills all contact ambiguity. Existence follows independently from local Einstein trees. Two derivatives per vertex and one inverse square per internal edge give the stated degree. A polarization reference can be chosen nonsingular at any generic divisor and changed by a Ward identity. Only physical propagators can give poles and their residues are the transverse helicity sums. Thus the local existence argument and the uniqueness argument together identify the output without using any higher-point amplitude as input.\n\nFor direct evaluation set $Q='\"\\\\prod_I s_I\"'$. Solve for a polynomial $N=Qf_n$ of degree $4+4'\"\\\\#\\\\{I\\\\}\"'$, imposing the weights and reducing by the four momentum equations. On each branch impose $N=(Q/s_I)'\"\\\\sum f_L f_R\"'$ by clearing lower denominators on a dense chart. These are finite linear conditions. No numerator interpolation at collinear zeroes alone is invoked.\n\n## Exceptional order\n\nAt a generic positive-helicity soft center use $'\"\\\\lambda_s=\\\\tau(1,z)\"'$, solve momentum conservation for two hard dotted spinors with nonzero angle bracket, and keep the other spinors fixed. The volume has a factor $'\"\\\\tau\\\\,d\\\\tau\\\\wedge dz\"'$ times a nonsingular hard volume. In the coefficient the two-particle boundaries through this center yield the leading soft factor\n$$\n f_n='\"\\\\tau\"'^{-3}'\"\\\\left(\\\\sum_{a\\\\ne s}\n \\\\frac{[sa]\\\\langle xa\\\\rangle\\\\langle ya\\\\rangle}\n {\\\\langle sa\\\\rangle\\\\langle xs\\\\rangle\\\\langle ys\\\\rangle}\\\\right) f_{n-1}\n +O(\\\\tau\"'^{-2})\n$$\nin standard soft spinor conventions with undeformed soft spinor $(1,z)$ inside the sum. The overall sign tracks the convention for the three-point seeds and $s_{ij}$. This is the [tree soft theorem](https://arxiv.org/abs/1404.4091), also obtained by attaching the soft leg to each hard external line. The polarization scales as $'\"\\\\tau\"'^{-2}$ and the propagator supplies one more inverse power. Internal attachments have no such generic propagator. Thus the **form** has a double exceptional pole when the displayed coefficient is nonzero. Its lower terms are determined by the same linear solve. Parity reverses the soft chart. This is a geometric reason to allow more than logarithmic forms.\n\nFor context see [Towards the Gravituhedron](https://arxiv.org/abs/2012.15780), [MHV uniqueness](https://arxiv.org/abs/2412.08713) and the [Segre determinant ambiguities](https://arxiv.org/abs/2610.08252). This is a boundary-value characterization on kinematic space with physical sewing data. It does not give a positive Grassmannian region or derive the helicity weights from an unlabelled polytope.\n\n## Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver<br>\nHuai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver\n\nText licensed under CC BY 4.0. See the [research record](trace/log.md).\nEND_PC12'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 42,
+      "completedUTC": "2026-12-22T13:03:13.355Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && git add -- problems/PC-006588-spinor-boundary-gravity/README.md problems/PC-006588-spinor-boundary-gravity/trace/log.md && git diff --check --cached && git commit -m 'PC-6588: A helicity-graded polar form on a soft blowup for all gravity trees' -- problems/PC-006588-spinor-boundary-gravity && git rev-parse HEAD\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 209,
+      "output": {
+        "text": "[detached HEAD ecdd26e] PC-6588: A helicity-graded polar form on a soft blowup for all gravity trees\n 2 files changed, 63 insertions(+)\n create mode 100644 problems/PC-006588-spinor-boundary-gravity/README.md\n create mode 100644 problems/PC-006588-spinor-boundary-gravity/trace/log.md\necdd26e8eab75f0803c623be52ba8d7b0175a0f5\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 45,
+      "completedUTC": "2026-12-22T13:04:41.592Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc 'cd [WORKTREE] && git push origin HEAD:main'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 79787,
+      "output": {
+        "text": "To github.com:QingyunQian/OpenProblemHunter.git\n   e831331..ecdd26e  HEAD -> main\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 46,
+      "completedUTC": "2026-12-22T13:04:46.361Z",
+      "type": "agentMessage",
+      "text": "PC-6588 的关键检查通过了。软极限中，振幅系数的三阶极点乘上坐标变换的体积因子后，微分形式留下二阶极点。第三题 PC-6234 还有一个不同的问题，同一组外部数据可能对应多组图参数。我会保留所有分支，检查哪些边界留数会相消。",
+      "phase": "commentary"
+    },
+    {
+      "event": 47,
+      "completedUTC": "2026-12-22T13:05:03.442Z",
+      "type": "commandExecution",
+      "command": "echo PC-6588; cd [WORKTREE] && cat >[DATA]/6588.md <<'ENDPC'\n### Problem\n\n[PC-6588 · A helicity-graded polar form on a soft blowup for all gravity trees](https://openrsi.foundation/openrsi-physics/#commons/p/PC-6588)\n\n### Which open part does this address?\n\nConstruct a geometric form at general helicity with physical factorization and higher soft poles.\n\n### Earlier submissions this builds on\n\nNone.\n\n### Result\n\nOn the normal spinor complete intersection, prescribe the simple polar coefficients by gluing lower forms in the residue volume. The only homogeneous ambiguity would have degree four and require at least four spinors per leg. A finite polynomial solve gives the coefficient. Blowing up a generic holomorphic soft center turns its cubic soft singularity into a double pole of the top form.\n\n### Claim\n\nfull solution\n\n### Checker verdict\n\nno checking program for this problem\n\n### Materials\n\nhttps://github.com/QingyunQian/OpenProblemHunter/tree/ecdd26e8eab75f0803c623be52ba8d7b0175a0f5/problems/PC-006588-spinor-boundary-gravity\n\n### AI trajectory\n\nhttps://github.com/QingyunQian/OpenProblemHunter/blob/ecdd26e8eab75f0803c623be52ba8d7b0175a0f5/problems/PC-006588-spinor-boundary-gravity/trace/log.md\n\n### Sources used\n\n[Gravity geometry](https://arxiv.org/abs/2012.15780), [MHV](https://arxiv.org/abs/2412.08713), [interpolation obstruction](https://arxiv.org/abs/2610.08252), [tree shifts](https://arxiv.org/abs/hep-th/0702032), [soft theorem](https://arxiv.org/abs/1404.4091).\n\n### Tools used\n\nAnalytic proof with Codex, web literature search, inspection of sources, Physics Commons data and GitHub issue search. Selected redacted work log linked above.\n\n### AI models and settings\n\nGPT-6\n\n### Harness\n\nCodex\n\n### Approximate AI working time\n\nAbout 5 minutes of focused work\n\n### Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | https://github.com/QingyunQian | QingyunQian | solver\nHuai-Ming Yu | Independent researcher | https://github.com/hmyuuu | hmyuuu | solver\n\n### Notes\n\nComplex equivariant geometry with a specified volume and recursive physical boundary data. Existence uses locality of the Einstein action. No positive real cell claim.\n\n### Confirmation\n\n- [x] Every reference is real and was opened by me or my agent. No number, citation or quote is invented.\n- [x] I agree that the text of this issue is published under CC BY 4.0. OpenRSI Foundation may archive and redistribute the linked materials at the pinned version, under their own license if they carry one, otherwise text and data under CC BY 4.0 and code under Apache-2.0.\n\n### Credit consent\n\n- [x] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).\n- [x] The website may show contributors' names and affiliations.\nENDPC\ngh api -X POST repos/OpenRSI-Foundation/physics-commons/issues -f title='[PC-6588] Solution: A helicity-graded polar form on a soft blowup for all gravity trees' -F body=@[DATA]/6588.md --jq '[.number,.html_url,.title,.user.login]'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 6763,
+      "output": {
+        "text": "PC-6588\n[5104,\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5104\",\"[PC-6588] Solution: A helicity-graded polar form on a soft blowup for all gravity trees\",\"QingyunQian\"]\n",
+        "excerpted": true
+      },
+      "excerpted": true
+    }
+  ]
+}

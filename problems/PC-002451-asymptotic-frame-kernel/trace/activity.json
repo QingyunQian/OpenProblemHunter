@@ -1,0 +1,144 @@
+{
+  "format": "Codex desktop activity export, selected public events from one turn",
+  "problem": "PC-2451",
+  "materialCommit": "d54e38de914011c600df2cbdc9f5bb82a7145858",
+  "commitTime": "2026-12-22T22:03:38+08:00",
+  "order": "Original activity order. Gaps are unrelated or withheld events. completedUTC records completion of the matching public event from the session log, not the start of a command. Search actions without an event timestamp are kept in their original position. Git times are author times prior to any rebase.",
+  "scope": "Relevant task searches, tool requests and available results, draft writes, public progress messages, commit and submission. Personal paths and machine aliases are replaced. Multi-question and source outputs are excerpted. Search actions come without returned web page bodies in this export. Refer to the linked sources in the proof. This is a redacted activity extract.",
+  "events": [
+    {
+      "event": 182,
+      "completedUTC": "2026-12-22T13:56:03.311Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-(002478|002461|002451|002355)\\\".{0,2050}' [DATA]/commons_founding.json|sed -E 's/\"'^.*\"no\":([0-9]+).*\"statement\":\"/'\"\\\\1 /;s/\\\",\\\"field\\\".*\"'$//'\"'\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "2451 Let Π_B send an asymptotically flat static vacuum exterior (g,u) on R³ minus a ball to its induced boundary metric γ and mean curvature H > 0, with the normal directed toward infinity. Use C^{m,α} weighted Hölder regularity with m ≥ 4 and d",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 183,
+      "completedUTC": "2026-12-22T13:56:05.770Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [DATA]; rg -n '\\\"problem\\\": \\\"PC-0*(14136|2478|2461|2451|2355|13736)\\\"' commons_contributions.json |head -8; rg -i 'PC-0*(14136|2478|2461|2451|2355|13736)\\\\b' titles* archived|head -10;for q in 'PC-14136 PC-014136 PC-2478 PC-002478 PC-2461 PC-002461' 'PC-2451 PC-002451 PC-2355 PC-002355 PC-13736 PC-013736'; do echo \\\"\"'$q\";for retry in 1 2 3 4;do gh api -X GET search/issues -f q=\"repo:OpenRSI-Foundation/physics-commons is:issue '\"\\\\\\\"\"'${q// /'\"\\\\\\\" OR \\\\\\\"}\\\\\\\"\\\" --jq '[.total_count, (.items[]|[.number,.title])]' && break;done;done\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 2299,
+      "output": {
+        "text": "PC-2451 PC-002451 PC-2355 PC-002355 PC-13736 PC-013736\n[5,[2355,\"[Solution review] #2346 — PC-1742 common parent, qutrit duality and a log d minus log log d bound\"],[1959,\"[New problem] Minimum-length single-qubit braiding compilation for Fibonacci anyons: a 4-tier SU(2) benchmark with an exact matrix verifier\"],[2346,\"[PC-1742] Solution: The all-POVM isotropic threshold divided by the projective threshold tends to one\"],[2715,\"[PC-90263] Solution: Shorter Fibonacci braids for all 16 cases, total 1486 at 1e-8 and 1853 at 1e-10\"],[3917,\"[PC-90263] Solution: X needs at least 91 Fibonacci braid letters at 1e-8 and 115 at 1e-10\"]]\n",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 184,
+      "completedUTC": "2026-12-22T13:56:10.748Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-(002451|002355)\\\".{0,3400}' [DATA]/commons_founding.json |sed -E 's/,\\\"id\\\":\\\"PC-.*\"'$//;s/''^.*\"no\":([0-9]+).*\"sources\":/'\"\\\\1 /;s/,\\\"verification\\\".*\"'$//;s/,\"id\":\"PC-.*$//'\"'|cut -c 1-710\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "2451 [{\"title\":\"The Bartnik quasi-local mass conjectures\",\"venue\":\"Beijing J. Pure Appl. Math. 1, 405-454 (2024)\",\"year\":2023,\"url\":\"https://arxiv.org/abs/2308.01202\",\"role\":\"posed\"}]",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 185,
+      "completedUTC": "2026-12-22T13:56:10.799Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-002451\\\".{0,2850}' [DATA]/commons_founding.json | cut -c 1020-2800\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": " to its first turning point and reach a nondegenerate fold of Π_B? At such a fold, the linearization has one-dimensional kernel and cokernel and the second derivative along a nonzero kernel vector has a nonzero projection to the cokernel, giving",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 186,
+      "type": "webSearch",
+      "query": "Bartnik static extension boundary diffeomorphisms asymptotically identity kernel rotation quotient asymptotic rigid motions An Huang Fredholm 6",
+      "action": {
+        "type": "search",
+        "query": "Bartnik static extension boundary diffeomorphisms asymptotically identity kernel rotation quotient asymptotic rigid motions An Huang Fredholm 6",
+        "queries": null
+      }
+    },
+    {
+      "event": 188,
+      "type": "webSearch",
+      "query": "'(2.4)' in https://arxiv.org/pdf/2308.01202",
+      "action": {
+        "type": "findInPage",
+        "url": "https://arxiv.org/pdf/2308.01202",
+        "pattern": "(2.4)"
+      }
+    },
+    {
+      "event": 191,
+      "type": "webSearch",
+      "query": "Bartnik boundary map static extension issue diffeomorphisms tending identity rotations asymptotic Killing unbounded kernel Anderson An Huang correction quotient arxiv",
+      "action": {
+        "type": "search",
+        "query": "Bartnik boundary map static extension issue diffeomorphisms tending identity rotations asymptotic Killing unbounded kernel Anderson An Huang correction quotient arxiv",
+        "queries": null
+      }
+    },
+    {
+      "event": 199,
+      "completedUTC": "2026-12-22T14:02:56.647Z",
+      "type": "agentMessage",
+      "text": "PC-2451 的关键在于题面规定的等价关系。按它引用的公式，允许消去的坐标变换必须在无穷远趋于恒等。这样会保留一组不改变边界数据的自由度，直接影响题目要求的一维核。我会把这个结论和采用更大等价群时仍待解决的问题分开。",
+      "phase": "commentary"
+    },
+    {
+      "event": 200,
+      "completedUTC": "2026-12-22T14:03:38.237Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-002451-asymptotic-frame-kernel/trace && cat > problems/PC-002451-asymptotic-frame-kernel/trace/log.md <<'END_PC12'\n# PC-2451 · Research log\n\nSelected public records of tool requests, returned excerpts and proof drafts. UTC on 22 December 2026. The timestamps before the first draft describe approximate windows. Unrelated queries, credentials and machine paths omitted. This file is not a full session export.\n\n## Screening and first trial\n\nChecked the official record and full-state issues. Compared the explicit decay in Anderson (2.4) with Definition 2.1 of arXiv:2206.00079 and the fixed gauge near Schwarzschild. Tested cut-off translations and rotations first at a sphere, then at every exterior. Addressed the loss of derivatives in the original AF chart by constructing the flow in an interior harmonic end chart.\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 201,
+      "completedUTC": "2026-12-22T14:03:38.277Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-002451-asymptotic-frame-kernel/trace && cat > problems/PC-002451-asymptotic-frame-kernel/README.md <<'END_PC12'\n# PC-2451 | A residual end frame precludes the proposed fold\n\n**Answer for the specified quotient: no, even for a single path.** There is a distinction between fixing the frame at infinity and dividing out changes of that frame. I use the boundary-fixing, asymptotic-to-identity condition in the question, explicitly (2.4) of [Anderson, arXiv:2308.01202v1](https://arxiv.org/pdf/2308.01202). In particular a map with a nonidentity limiting rotation is excluded. The distinction affects the hypothesis about the starting solution as well as the proposed endpoint of the lift.\n\n## Residual paths in every fiber\n\nLet \"'$(g,u)$ be any of the exteriors in the question. Work in an asymptotically Cartesian chart $y$ on the end. For $B'\"\\\\in\\\\mathfrak{so}(3)\"'$ and $a'\"\\\\in\\\\mathbb R\"'^3$, use the vector field\n$$\n X_{B,a}='\"\\\\chi(|y|)(By+a)\n\"'$$\nwith $'\"\\\\chi\"'$ zero on an inner collar of the chart and one sufficiently far out. Extend it by zero to the rest of the exterior. Its flow $F_'\"\\\\tau\"'$ is complete, fixes a neighborhood of the boundary and for bounded times sufficiently far out coincides with a Euclidean rigid motion. In particular\n$$\n (g_'\"\\\\tau,u_\\\\tau)=(F_\\\\tau\"'^*g,F_'\"\\\\tau\"'^*u)\n$$\nis static vacuum with the same normalization, decay rate, induced metric and oriented mean curvature. It stays in the same component. The metric decay is preserved since the rigid motion preserves the Euclidean leading term. There is no need for a global isometry of the solution.\n\nThese solutions really are distinct modulo the group in the question. If an allowed $'\"\\\\psi\"'$ identifies two pullbacks, composing with the two flows gives an isometry of $g$ fixing the boundary pointwise. Such an isometry fixes all tangential vectors at a boundary point and also the inward unit normal, since it preserves the interior. It is the identity by the normal exponential map and connectedness. Thus the rigid motions must agree at infinity. In particular a small open ball of rotations embeds set-theoretically in the fiber. This works even for an exactly spherical solution; a global rotation of a Schwarzschild metric does **not** fix its boundary pointwise.\n\n## Tangent calculation in the weighted topology\n\nFor clarity one can perform the construction in an end chart with two spare derivatives, avoiding any differentiation of translations acting on rough top-order Hölder data. Here are details of why this is harmless.\n\nLet $x$ be the initial AF chart of weight $'\"\\\\delta\\\\in(1/2,1)\"'$. One can take $y=x+O_{m+1,'\"\\\\alpha}(r\"'^{1-'\"\\\\delta})\"'$ harmonic for $'\"\\\\bar g=u\"'^2g$ on a smaller end. Indeed $'\"\\\\Delta_{\\\\bar g}x=O_{m-1,\\\\alpha}(r\"'^{-1-'\"\\\\delta})\"'$. For the flat inverse on this weight, extend the source across the inner ball with a cutoff and convolve with the Newton kernel with its value at $x=0$ subtracted. Splitting the integral at $2|x|$ gives growth $O(r''^{1-'\"\\\\delta})\"'$ because the far difference is $O(r/|z|''^2)$ and $0<'\"\\\\delta<1\"'$. Rescaled annular Schauder estimates give the derivative bounds. Extending the coefficient perturbation by cutoff at sufficiently large radius gives a small operator from weight $1-'\"\\\\delta\"'$ to $-1-'\"\\\\delta\"'$ relative to this bounded right inverse (use the corresponding inner radius as unit). The Neumann series solves the harmonic correction. Its derivative tends to zero so these are coordinates sufficiently far out.\n\nThe static equations in three dimensions give\n$'\"\\\\operatorname{Ric}_{\\\\bar g}=2\\\\,d\\\\log u\\\\otimes d\\\\log u\"'$ and $'\"\\\\Delta_{\\\\bar g}\\\\log u=0\"'$. In the harmonic chart this is an elliptic system with principal part the scalar metric Laplacian on the components and lower terms quadratic in first derivatives. Interior Schauder estimates on nested rescaled annuli bootstrap $'\"\\\\bar g-I,\\\\log u\"'$ to $O_{m+2,'\"\\\\alpha}(r\"'^{-'\"\\\\delta})\"'$ on the smaller end. Construct the flow there. Parameter differentiation up to twice preserves the required weight since each factor of $y$ from a rotation is paired with a derivative, and the flat part is invariant outside the transition annulus. Pullback by the fixed chart change is bounded at the original metric regularity. Thus the curves have the asserted first derivatives even when the input chart itself is rough. The end chart is used to construct tensor variations, with no assumption that the chart change is an allowed gauge transformation.\n\nThe variations\n$$\n (h,v)=('\"\\\\mathcal L_{X_{B,a}}g,X_{B,a}u)\n\"'$$\nare in the kernel of the boundary derivative. If a linear combination is zero modulo infinitesimal allowed gauge, $X_{B,a}-Y$ is Killing for some $Y$ vanishing at the boundary and decaying at infinity. A Killing field zero on the boundary has zero tangential derivatives there, and skew symmetry then forces all its derivatives there to vanish. Killing transport gives $X_{B,a}=Y$ throughout. But in $x$ coordinates the rotation has leading term $Bx+O(r''^{1-'\"\\\\delta})\"'$ and for $B=0$ the translation tends to $a$. Thus $B=a=0$. The kernel has dimension at least six with (2.4), and rotations alone give at least three even if bounded translations were allowed.\n\n## Consequence and scope\n\nThe one-dimensional kernel requirement fails everywhere. Moreover every nonzero frame direction integrates to a boundary-data-constant curve, so its second derivative contribution projects to zero in any cokernel by twice differentiating that curve. Precompactness up to the first turning time cannot repair either issue. If regularity at the Schwarzschild end means local invertibility on this quotient it is itself impossible. If it means surjectivity only, the kernel argument still rules out the proposed fold. The set of paths in the question is empty.\n\nThere is an important caveat when using this observation. [An and Huang, Definition 2.1](https://arxiv.org/pdf/2206.00079) explicitly allow an asymptotic rigid motion with a sublinear remainder. A gauge-fixed extension problem can likewise remove the residual freedom, as illustrated by the gauge discussion in [local theory near Schwarzschild spheres](https://arxiv.org/pdf/2509.03478). One cannot transfer local uniqueness for that convention to the literal decay condition above. This result resolves the framed formulation and leaves the geometric continuation and compactness problem on the larger quotient open.\n\n## Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver<br>\nHuai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver\n\nText licensed under CC BY 4.0. See the [research record](trace/log.md).\nEND_PC12'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 202,
+      "completedUTC": "2026-12-22T14:03:38.641Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && git add -- problems/PC-002451-asymptotic-frame-kernel/README.md problems/PC-002451-asymptotic-frame-kernel/trace/log.md && git diff --check --cached && git commit -m 'PC-2451: The stated framed Bartnik map has no simple fold at any exterior' -- problems/PC-002451-asymptotic-frame-kernel && git rev-parse HEAD\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 206,
+      "output": {
+        "text": "[detached HEAD d54e38d] PC-2451: The stated framed Bartnik map has no simple fold at any exterior\n 2 files changed, 52 insertions(+)\n create mode 100644 problems/PC-002451-asymptotic-frame-kernel/README.md\n create mode 100644 problems/PC-002451-asymptotic-frame-kernel/trace/log.md\nd54e38de914011c600df2cbdc9f5bb82a7145858\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 214,
+      "completedUTC": "2026-12-22T14:06:48.223Z",
+      "type": "commandExecution",
+      "command": "echo PC-2451; cd [WORKTREE] && cat >[DATA]/2451.md <<'ENDPC'\n### Problem\n\n[PC-2451 · The stated framed Bartnik map has no simple fold at any exterior](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2451)\n\n### Which open part does this address?\n\nCan the specified asymptotic-to-identity quotient have the required one-dimensional kernel at a first fold?\n\n### Earlier submissions this builds on\n\nNone.\n\n### Result\n\nFor the literal falloff (2.4), six independent end-frame motions survive in every fiber. They have constant boundary data and cannot be infinitesimal gauge, even at Schwarzschild. In particular there is no such path on this quotient.\n\n### Claim\n\nnegative result\n\n### Checker verdict\n\nno checking program for this problem\n\n### Materials\n\nhttps://github.com/QingyunQian/OpenProblemHunter/tree/d54e38de914011c600df2cbdc9f5bb82a7145858/problems/PC-002451-asymptotic-frame-kernel\n\n### AI trajectory\n\nhttps://github.com/QingyunQian/OpenProblemHunter/blob/d54e38de914011c600df2cbdc9f5bb82a7145858/problems/PC-002451-asymptotic-frame-kernel/trace/log.md\n\n### Sources used\n\n[Anderson, (2.4)](https://arxiv.org/pdf/2308.01202), [An and Huang, Definition 2.1](https://arxiv.org/pdf/2206.00079), [Schwarzschild gauge fixing](https://arxiv.org/pdf/2509.03478).\n\n### Tools used\n\nAnalytic proof with Codex, web literature search, inspection of sources, Physics Commons data and GitHub issue search. Selected redacted work log linked above.\n\n### AI models and settings\n\nGPT-6\n\n### Harness\n\nCodex\n\n### Approximate AI working time\n\nAbout 6 minutes of focused work\n\n### Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | https://github.com/QingyunQian | QingyunQian | solver\nHuai-Ming Yu | Independent researcher | https://github.com/hmyuuu | hmyuuu | solver\n\n### Notes\n\nThe distinction between a fixed frame and allowing asymptotic rotations is essential. The argument does not rule out a fold in the fully reduced extension problem.\n\n### Confirmation\n\n- [x] Every reference is real and was opened by me or my agent. No number, citation or quote is invented.\n- [x] I agree that the text of this issue is published under CC BY 4.0. OpenRSI Foundation may archive and redistribute the linked materials at the pinned version, under their own license if they carry one, otherwise text and data under CC BY 4.0 and code under Apache-2.0.\n\n### Credit consent\n\n- [x] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).\n- [x] The website may show contributors' names and affiliations.\nENDPC\ngh api -X POST repos/OpenRSI-Foundation/physics-commons/issues -f title='[PC-2451] Solution: The stated framed Bartnik map has no simple fold at any exterior' -F body=@[DATA]/2451.md --jq '[.number,.html_url,.title,.user.login]'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 8545,
+      "output": {
+        "text": "PC-2451\n[5130,\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5130\",\"[PC-2451] Solution: The stated framed Bartnik map has no simple fold at any exterior\",\"QingyunQian\"]\n",
+        "excerpted": true
+      },
+      "excerpted": true
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "format": "Codex desktop activity export, selected public events from one turn",
+  "problem": "PC-3373",
+  "materialCommit": "f1be66409d9523374e8f8cba045678b11606b093",
+  "commitTime": "2026-12-22T21:36:25+08:00",
+  "order": "Original activity order. Gaps are unrelated or withheld events. completedUTC records completion of the matching public event from the session log, not the start of a command. Search actions without an event timestamp are kept in their original position. Git times are author times prior to any rebase.",
+  "scope": "Relevant task searches, tool requests and available results, draft writes, public progress messages, commit and submission. Personal paths and machine aliases are replaced. Multi-question and source outputs are excerpted. Search actions come without returned web page bodies in this export. Refer to the linked sources in the proof. This is a redacted activity extract.",
+  "events": [
+    {
+      "event": 20,
+      "completedUTC": "2026-12-22T12:55:53.470Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [DATA]; rg -n '\\\"problem\\\": \\\"PC-0*(6240|6588|6234|7748|5304|1022|2356|7548|1069|3373|5005|1974)\\\"' commons_contributions.json |head -8; rg -i 'PC-0*(6240|6588|6234|7748|5304|1022|2356|7548|1069|3373|5005|1974)\\\\b' titles* archived|head -10;for q in 'PC-6240 PC-006240 PC-6588 PC-006588 PC-6234 PC-006234' 'PC-7748 PC-007748 PC-5304 PC-005304 PC-1022 PC-001022' 'PC-2356 PC-002356 PC-7548 PC-007548 PC-1069 PC-001069' 'PC-3373 PC-003373 PC-5005 PC-005005 PC-1974 PC-001974'; do echo \\\"\"'$q\";for retry in 1 2 3 4;do gh api -X GET search/issues -f q=\"repo:OpenRSI-Foundation/physics-commons is:issue '\"\\\\\\\"\"'${q// /'\"\\\\\\\" OR \\\\\\\"}\\\\\\\"\\\" --jq '[.total_count, (.items[]|[.number,.title])]' && break;done;done\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 5333,
+      "output": {
+        "text": "PC-3373 PC-003373 PC-5005 PC-005005 PC-1974 PC-001974\n[3,[1974,\"[Solution review] #1964 — Finite Gowdy train checked; unweighted C¹ tail and both signed scattering data\"],[1964,\"[PC-21] Solution: Rigorous separated finite bounce trains and BKL Kasner shadowing in 4D vacuum Gowdy spacetimes\"],[2301,\"[New problem] Maximum radially stable TOV mass for a two-phase causal equation of state with a first-order phase transition\"]]\n",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 54,
+      "completedUTC": "2026-12-22T13:07:51.108Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-(003373|005005|009564|007973|010922)\\\".{0,1390}' [DATA]/commons_founding.json|sed -E 's/\"'^.*\"no\":([0-9]+).*\"statement\":\"/'\"\\\\1 /;s/\\\",\\\"field\\\".*\"'$//'\"'\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "3373 In perturbative relativistic QFT with stable spin-zero bosonic external particles, consider A+2→D+3 with at least five external legs and momenta written as outgoing. Choose lightcone coordinates with p₃⁺=−p₂⁺ and p₃⁻=−p₂⁻. Keep the spectato",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 66,
+      "completedUTC": "2026-12-22T13:11:02.717Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-(003373|011987|013701|007539|007540|009564|010922|001069|012107|006473|013707)\\\".{0,3400}' [DATA]/commons_founding.json |sed -E 's/,\\\"id\\\":\\\"PC-.*\"'$//;s/''^.*\"no\":([0-9]+).*\"sources\":/'\"\\\\1 /;s/,\\\"verification\\\".*\"'$//;s/,\"id\":\"PC-.*$//'\"'|cut -c 1-710\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "3373 [{\"title\":\"Crossing beyond scattering amplitudes\",\"venue\":\"JHEP 04 (2024) 060\",\"year\":2023,\"url\":\"https://arxiv.org/abs/2310.12199\",\"role\":\"posed\"},{\"venue\":\"Springer Lecture Notes in Physics (2025)\",\"year\":2025,\"url\":\"https://arxiv.org/abs",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 68,
+      "type": "webSearch",
+      "query": "'retarded' in https://arxiv.org/pdf/2310.12199",
+      "action": {
+        "type": "findInPage",
+        "url": "https://arxiv.org/pdf/2310.12199",
+        "pattern": "retarded"
+      }
+    },
+    {
+      "event": 77,
+      "type": "webSearch",
+      "query": "multi-particle crossing amplitude conjecture proof cut crossing equation retarded analytic upper arc multi loop 2026 crossing beyond scattering amplitudes",
+      "action": {
+        "type": "search",
+        "query": "multi-particle crossing amplitude conjecture proof cut crossing equation retarded analytic upper arc multi loop 2026 crossing beyond scattering amplitudes",
+        "queries": null
+      }
+    },
+    {
+      "event": 95,
+      "completedUTC": "2026-12-22T13:23:06.990Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-003373\\\".{0,3080}' [DATA]/commons_founding.json | cut -c 1330-3030\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "hange of sheet or cut contribution.\",\"field\":\"high_energy\",\"sub\":\"strings-amplitudes-and-quantum-gravity\",\"also\":[\"mathematical_physics\",\"quantum_physics\"],\"tags\":[\"scattering amplitudes\",\"crossing symmetry\",\"asymptotic observables\",\"analyticity",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 99,
+      "type": "webSearch",
+      "query": "https://arxiv.org/pdf/2310.12199",
+      "action": {
+        "type": "openPage",
+        "url": "https://arxiv.org/pdf/2310.12199"
+      }
+    },
+    {
+      "event": 102,
+      "type": "webSearch",
+      "query": "https://arxiv.org/pdf/2310.12199",
+      "action": {
+        "type": "openPage",
+        "url": "https://arxiv.org/pdf/2310.12199"
+      }
+    },
+    {
+      "event": 127,
+      "type": "webSearch",
+      "query": "https://arxiv.org/pdf/2310.12199",
+      "action": {
+        "type": "openPage",
+        "url": "https://arxiv.org/pdf/2310.12199"
+      }
+    },
+    {
+      "event": 128,
+      "completedUTC": "2026-12-22T13:35:37.698Z",
+      "type": "agentMessage",
+      "text": "已有 7 篇投稿成功，流体和自旋两篇正在同步。第十题 PC-3373 我会给出一个能直接检查的解析性条件，用它证明交叉公式，并解释条件缺失时为什么可能落到另一个解析分支。这个条件需要逐个理论核实。",
+      "phase": "commentary"
+    },
+    {
+      "event": 130,
+      "completedUTC": "2026-12-22T13:36:25.310Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-003373-retarded-virtuality-strip/trace && cat > problems/PC-003373-retarded-virtuality-strip/trace/log.md <<'END_PC12'\n# PC-3373 · Research log\n\nSelected public records of tool requests, returned excerpts and proof drafts. UTC on 22 December 2026. The timestamps before the first draft describe approximate windows. Unrelated queries, credentials and machine paths omitted. This file is not a full session export.\n\n## Screening and first trial\n\nAll-state search hits referred to unrelated issues, including a Gowdy review. Compared the endpoint algebra and Appendix A in 2310.12199 with the 2026 crossing paper. A naive invocation of analyticity at individual points does not fix a common sheet. Expanded at negative virtuality, estimated the loss log sin(theta) on a finite strip and took the Taylor-order limit before extending the strip.\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 131,
+      "completedUTC": "2026-12-22T13:36:25.347Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-003373-retarded-virtuality-strip/trace && cat > problems/PC-003373-retarded-virtuality-strip/README.md <<'END_PC12'\n# PC-3373 | A two-variable continuation estimate for generalized crossing\n\nWe prove the equation under a sufficient real-energy collar condition. The continuation proof does **not** assume a common sheet along the desired complex on-shell semicircle. A pointwise statement that there is a regular local element near every point would leave precisely that sheet issue undecided.\n\nFix a perturbative order, smear spectator data where needed, and use stable scalar LSZ poles with unit residues. Keep the transverse data fixed. Put\n\"'$$\n p_3''^+=a z,'\"\\\\qquad p_3\"'^-='\"\\\\xi/z,\\\\qquad p_2\"'^'\"\\\\pm=-p_3\"'^'\"\\\\pm ,\n\"'$$\nwith $a>0$ and physical $'\"\\\\xi=b>0\"'$. Spectator momentum conservation is unaffected. Write $R(z,'\"\\\\xi)\"'$ for the amputated retarded product with leg 3 later than 2 between the spectator out bra and in ket. Use derivative contact terms in the LSZ product. We adopt [the conventions of (2.9)–(2.14) of Crossing beyond scattering amplitudes](https://arxiv.org/pdf/2310.12199).\n\n## Hypotheses\n\n* There is a retarded holomorphic element whenever $'\"\\\\Im z>0\"'$ and $'\"\\\\Im(\\\\xi/z)>0\"'$, at least in the subdisks below. This is the forward Fourier–Laplace tube of the causal commutator at fixed transfer. We assume the indicated restriction after amputation and spectator limits is defined.\n* For real $|z|'\"\\\\ge R_0\"'$, the two physical **upper-edge** germs are joined to this element at $'\"\\\\xi=-c\"'$ for some $c>0$ and extend in $'\"\\\\xi\"'$ to $|'\"\\\\xi+c|<r_*\"'$, where $r_*>c+b$. More precisely on every compact segment of these two real rays use joint holomorphic collars in $z$ on the appropriate local sheet for each smaller closed disk, agreeing with the retarded element near the center on the upper side. On shell these germs have the LSZ boundary values. The widths in $z$ and bounds on the functions may depend on the compact segment. No uniform growth bound at infinite energy is needed.\n\nThe second is a substantive no-obstruction condition in virtuality at real energies. It is not a consequence of the spectrum condition alone. Threshold endpoints must be avoided. The theorem also applies separately at every order satisfying these hypotheses, with a common arc for finitely many orders by increasing its radius.\n\n## A quantitative continuation lemma\n\nExpand $R='\"\\\\sum_{m\\\\ge0}A_m(z)(\\\\xi+c)\"'^m$. For $z='\"\\\\rho e\"'^{i'\"\\\\theta}\"'$ the tube contains $|'\"\\\\xi+c|<c\\\\sin\\\\theta\"'$. Thus the Taylor coefficients are single valued holomorphic functions in the upper half-plane. Fix $c+b<r<r_*$. In strip coordinates $w='\"\\\\log(z/R_0)=x+i\\\\theta\"'$ consider the subharmonic functions\n$$\n u_m(w)=m''^{-1}'\"\\\\log |r\"'^m A_m(R_0e''^w)|,'\"\\\\qquad m\\\\ge1.\n\"'$$\nUse $0<x<L$, $0<'\"\\\\theta<\\\\pi\"'$. On the horizontal sides $u_m'\"\\\\le O_L(1/m)\"'$ by the collar Cauchy bound. On both vertical sides\n$$\n u_m'\"\\\\le g(\\\\theta)+O_L(1/m),\\\\qquad\n g(\\\\theta)=\\\\log(2r/c)-\\\\log\\\\sin\\\\theta .\n\"'$$\nIndeed use the half-radius tube circle and compactness away from the ends, then the collars at the ends. All constants here may depend on $L$. The important fact is $g'\"\\\\in L\"'^1(0,'\"\\\\pi)\"'$ independently of $L$.\n\nThe Dirichlet majorant from one vertical side is the sine series with coefficients $g_j=2'\"\\\\int_0\"'^'\"\\\\pi g(\\\\theta)\\\\sin(j\\\\theta)d\\\\theta/\\\\pi\"'$ and multiplier $'\"\\\\sinh(j(L-x))/\\\\sinh(jL)\"'$. The other side uses $x'\"\\\\leftrightarrow L-x\"'$. This follows by separation of variables, or by positive harmonic measure with integrable side data. Corner singularities cause no problem since the coefficients are locally bounded there by the collars. As $|g_j|'\"\\\\le 2\\\\|g\\\\|_1/\\\\pi\"'$, for $x,L-x'\"\\\\ge1\"'$ the sum is bounded above by\n$$\n C_g(e''^{-x}+e''^{x-L})+O_L(1/m)\n$$\nusing the geometric series. First let $m'\"\\\\to\\\\infty\"'$ at fixed $L$ and only then take $L$ large. Locally uniformly at $x>1$ this gives\n$$\n '\"\\\\limsup_m |A_m(z)|\"'^{1/m}'\"\\\\le r\"'^{-1}'\"\\\\exp(C_g R_0/|z|).\n\"'$$\nThus for all sufficiently large radii the Taylor series reaches $'\"\\\\xi=b\"'$ with positive margin, normally along the entire semicircle. More explicitly choose the radius so $C_g R_0/|z|<'\"\\\\log(r/(b+c))\"'$. The series agrees with both physical collars by Taylor uniqueness. This is the needed sheet identification. The two-variable strategy has a four-point predecessor in Appendix A of the cited paper. The estimate here uses just the moving tube disks, the two real collars and a strip with integrable side loss, independently of spectator count or loop topology.\n\n## Endpoint algebra\n\nTake the plus momenta larger in magnitude than the **total** spectator plus momenta on either side, and use disjoint generic packets. With $a''^'\"\\\\dagger\"'$ an incoming creator, $b''^'\"\\\\dagger\"'$ an outgoing one and $A,D$ the spectator strings, the two endpoint reductions are\n$$\n R_+='\"\\\\langle0|D b_3 a_2\"'^'\"\\\\dagger A|0\\\\rangle,\\\\qquad\n R_-=-\\\\langle0|D a_{\\\\bar2} b_{\\\\bar3}\"'^'\"\\\\dagger A|0\\\\rangle .\n\"'$$\nFor clarity, integrating the amputating wave operator on the earlier retarded leg gives the past free surface, and on the later leg the future free surface. The commutator gives their two orders. At the positive endpoint the reversed order would annihilate more plus momentum than is present in the incoming spectators, and at the negative endpoint the opposite order is excluded by the same spectrum test. Commuting past a coincident spectator would add delta terms, excluded by the packets. The surviving minus sign is the second commutator order. This is the real reduction (2.14) of the cited paper, used as an input separately from the continuation.\n\nInsert an incoming resolution of identity just to the right of the out bra and an outgoing one just to the left of the in ket in the second expression. The middle matrix element is the overlap of an incoming bra with an outgoing ket. Consequently\n$$\n [S(D3'\"\\\\leftarrow2A)]\"'^{'\"\\\\rm upper\\\\ arc}\n =-\\\\sum_{X,Y}\\\\int S(D\\\\leftarrow Y)\\\\,\n S\"'^'\"\\\\dagger(Y\\\\bar2\\\\leftarrow\\\\bar3 X)\\\\, S(X\\\\leftarrow A).\n\"'$$\nUse complete on-shell measures including identical-particle factors, disconnected terms and all perturbative partitions of the order. This argument commutes with expansion as a formal series. It does not require convergence of the coupling expansion.\n\nIf a virtuality singularity separates a collar from the retarded center, the Taylor argument is unavailable. Continuation along a path differing from the physical return by a loop $'\"\\\\gamma\"'$ adds $(M_'\"\\\\gamma-1)R_-\"'$ in the endpoint trivialization, with $M_'\"\\\\gamma\"'$ its monodromy. For a single positive circuit of a local term $h'\"\\\\log w\"'$ with regular single-valued $h$ this is $2'\"\\\\pi i h\"'$. Local regularity all along an arc does not exclude that effect. No unconditional claim that every QFT has these collars is made. See also [The ABCs of Amplitudes, Bogoliubov and Crossing](https://arxiv.org/abs/2603.17903).\n\n## Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver<br>\nHuai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver\n\nText licensed under CC BY 4.0. See the [research record](trace/log.md).\nEND_PC12'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 132,
+      "completedUTC": "2026-12-22T13:36:25.712Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && git add -- problems/PC-003373-retarded-virtuality-strip/README.md problems/PC-003373-retarded-virtuality-strip/trace/log.md && git diff --check --cached && git commit -m 'PC-3373: An all-order crossing criterion from real virtuality collars' -- problems/PC-003373-retarded-virtuality-strip && git rev-parse HEAD\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 205,
+      "output": {
+        "text": "[detached HEAD f1be664] PC-3373: An all-order crossing criterion from real virtuality collars\n 2 files changed, 72 insertions(+)\n create mode 100644 problems/PC-003373-retarded-virtuality-strip/README.md\n create mode 100644 problems/PC-003373-retarded-virtuality-strip/trace/log.md\nf1be66409d9523374e8f8cba045678b11606b093\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 146,
+      "completedUTC": "2026-12-22T13:42:04.350Z",
+      "type": "commandExecution",
+      "command": "echo PC-3373; cd [WORKTREE] && cat >[DATA]/3373.md <<'ENDPC'\n### Problem\n\n[PC-3373 · An all-order crossing criterion from real virtuality collars](https://openrsi.foundation/openrsi-physics/#commons/p/PC-3373)\n\n### Which open part does this address?\n\nProve multiparticle crossing under explicit analyticity hypotheses and separate local regularity from identification of the endpoint sheet.\n\n### Earlier submissions this builds on\n\nNone.\n\n### Result\n\nThe retarded tube supplies a disk of radius c sin θ at negative virtuality. Uniform real-energy virtuality collars wider than the distance to the mass shell propagate across large semicircles by a subharmonic strip estimate. This proves the required common-sheet identification and hence the crossed completeness formula at any perturbative order satisfying the conditions.\n\n### Claim\n\nfull solution\n\n### Checker verdict\n\nno checking program for this problem\n\n### Materials\n\nhttps://github.com/QingyunQian/OpenProblemHunter/tree/f1be66409d9523374e8f8cba045678b11606b093/problems/PC-003373-retarded-virtuality-strip\n\n### AI trajectory\n\nhttps://github.com/QingyunQian/OpenProblemHunter/blob/f1be66409d9523374e8f8cba045678b11606b093/problems/PC-003373-retarded-virtuality-strip/trace/log.md\n\n### Sources used\n\n[Crossing beyond scattering amplitudes](https://arxiv.org/abs/2310.12199), [The ABCs of Amplitudes](https://arxiv.org/abs/2603.17903).\n\n### Tools used\n\nAnalytic proof with Codex, web literature search, inspection of sources, Physics Commons data and GitHub issue search. Selected redacted work log linked above.\n\n### AI models and settings\n\nGPT-6\n\n### Harness\n\nCodex\n\n### Approximate AI working time\n\nAbout 7 minutes of focused work\n\n### Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | https://github.com/QingyunQian | QingyunQian | solver\nHuai-Ming Yu | Independent researcher | https://github.com/hmyuuu | hmyuuu | solver\n\n### Notes\n\nThe real-energy collar condition is sufficient. It is stronger than pointwise regularity and has to be checked in each theory. No general absence theorem for anomalous thresholds.\n\n### Confirmation\n\n- [x] Every reference is real and was opened by me or my agent. No number, citation or quote is invented.\n- [x] I agree that the text of this issue is published under CC BY 4.0. OpenRSI Foundation may archive and redistribute the linked materials at the pinned version, under their own license if they carry one, otherwise text and data under CC BY 4.0 and code under Apache-2.0.\n\n### Credit consent\n\n- [x] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).\n- [x] The website may show contributors' names and affiliations.\nENDPC\ngh api -X POST repos/OpenRSI-Foundation/physics-commons/issues -f title='[PC-3373] Solution: An all-order crossing criterion from real virtuality collars' -F body=@[DATA]/3373.md --jq '[.number,.html_url,.title,.user.login]'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 1304,
+      "output": {
+        "text": "PC-3373\n[5123,\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5123\",\"[PC-3373] Solution: An all-order crossing criterion from real virtuality collars\",\"QingyunQian\"]\n",
+        "truncated": false
+      },
+      "excerpted": true
+    }
+  ]
+}

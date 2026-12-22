@@ -1,0 +1,173 @@
+{
+  "format": "Codex desktop activity export, selected public events from one turn",
+  "problem": "PC-7540",
+  "materialCommit": "15a9e7037e7dc4162da6cf4c37efbe9bfba34c41",
+  "commitTime": "2026-12-22T22:19:30+08:00",
+  "order": "Original activity order. Gaps are unrelated or withheld events. completedUTC records completion of the matching public event from the session log, not the start of a command. Search actions without an event timestamp are kept in their original position. Git times are author times prior to any rebase.",
+  "scope": "Relevant task searches, tool requests and available results, draft writes, public progress messages, commit and submission. Personal paths and machine aliases are replaced. Multi-question and source outputs are excerpted. Search actions come without returned web page bodies in this export. Refer to the linked sources in the proof. This is a redacted activity extract.",
+  "events": [
+    {
+      "event": 59,
+      "completedUTC": "2026-12-22T13:09:25.258Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [DATA]; rg -n '\\\"problem\\\": \\\"PC-0*(11987|13701|13707|7539|7540|6473|12107|10922|12670|9564|7973|7974|9356|9590|9218)\\\"' commons_contributions.json |head -8; rg -i 'PC-0*(11987|13701|13707|7539|7540|6473|12107|10922|12670|9564|7973|7974|9356|9590|9218)\\\\b' titles* archived|head -10;for q in 'PC-11987 PC-011987 PC-13701 PC-013701 PC-13707 PC-013707' 'PC-7539 PC-007539 PC-7540 PC-007540 PC-6473 PC-006473' 'PC-12107 PC-012107 PC-10922 PC-010922 PC-12670 PC-012670' 'PC-9564 PC-009564 PC-7973 PC-007973 PC-7974 PC-007974' 'PC-9356 PC-009356 PC-9590 PC-009590 PC-9218 PC-009218'; do echo \\\"\"'$q\";for retry in 1 2 3 4;do gh api -X GET search/issues -f q=\"repo:OpenRSI-Foundation/physics-commons is:issue '\"\\\\\\\"\"'${q// /'\"\\\\\\\" OR \\\\\\\"}\\\\\\\"\\\" --jq '[.total_count, (.items[]|[.number,.title])]' && break;done;done\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 10827,
+      "output": {
+        "text": "PC-7539 PC-007539 PC-7540 PC-007540 PC-6473 PC-006473\n[1,[3758,\"[PC-90387] Solution: Certified universal enclosure 0.7508113792 \\u003c T_* \\u003c= 0.7540 (width 0.003189) in 128-bit Arb and hardware FE_UPWARD interval arithmetic\"]]",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 118,
+      "completedUTC": "2026-12-22T13:30:54.052Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-(011987|007539|013701|007540)\\\".{0,1880}' [DATA]/commons_founding.json|sed -E 's/\"'^.*\"no\":([0-9]+).*\"statement\":\"/'\"\\\\1 /;s/\\\",\\\"field\\\".*\"'$//'\"'\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "7540 Consider closed, vacuum, diagonal Bianchi IX cosmology with a positive cosmological constant. Its spatial three-sphere has three directional scale factors. Keep the overall volume and both independent homogeneous shape variables in the dyna",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 134,
+      "completedUTC": "2026-12-22T13:36:35.269Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-007540\\\".{0,2650}' [DATA]/commons_founding.json | cut -c 1270-2600\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": ":\"open\",\"recently_solved\":false,\"year\":2018,\"evidence\":\"E2\",\"tier\":\"open_problem\",\"checked\":\"2026-12-05\",\"sources\":[{\"venue\":\"Physical Review D\",\"year\":2018,\"url\":\"https://arxiv.org/abs/1808.02032\",\"role\":\"posed\"},{\"title\":\"NUTs, Bolts and Stoke",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 154,
+      "completedUTC": "2026-12-22T13:46:30.547Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-(011987|013701|013707|007540|007539)\\\".{0,2300}' [DATA]/commons_founding.json|sed -E 's/\"'^.*\"no\":([0-9]+).*\"statement\":\"/'\"\\\\1 /;s/\\\",\\\"field\\\".*\"'$//'\"'\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "7540 Consider closed, vacuum, diagonal Bianchi IX cosmology with a positive cosmological constant. Its spatial three-sphere has three directional scale factors. Keep the overall volume and both independent homogeneous shape variables in the dyna",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 175,
+      "type": "webSearch",
+      "query": "anisotropic Bianchi IX tunneling wave function cosmological constant Wheeler DeWitt scattering outward Vilenkin singular superspace boundary shape anisotropy Lorentzian path integral",
+      "action": {
+        "type": "search",
+        "query": "anisotropic Bianchi IX tunneling wave function cosmological constant Wheeler DeWitt scattering outward Vilenkin singular superspace boundary shape anisotropy Lorentzian path integral",
+        "queries": null
+      }
+    },
+    {
+      "event": 228,
+      "completedUTC": "2026-12-22T14:11:15.479Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [DATA]; rg -n '\\\"problem\\\": \\\"PC-0*(9357|9356|9564|7540)\\\"' commons_contributions.json |head -8; rg -i 'PC-0*(9357|9356|9564|7540)\\\\b' titles* archived|head -10;for q in 'PC-9357 PC-009357 PC-9356 PC-009356 PC-9564 PC-009564' 'PC-7540 PC-007540'; do echo \\\"\"'$q\";for retry in 1 2 3 4;do gh api -X GET search/issues -f q=\"repo:OpenRSI-Foundation/physics-commons is:issue '\"\\\\\\\"\"'${q// /'\"\\\\\\\" OR \\\\\\\"}\\\\\\\"\\\" --jq '[.total_count, (.items[]|[.number,.title])]' && break;done;done\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 3085,
+      "output": {
+        "text": "PC-7540 PC-007540\n[1,[3758,\"[PC-90387] Solution: Certified universal enclosure 0.7508113792 \\u003c T_* \\u003c= 0.7540 (width 0.003189) in 128-bit Arb and hardware FE_UPWARD interval arithmetic\"]]\n",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 240,
+      "completedUTC": "2026-12-22T14:17:22.436Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-007540\\\".{0,2430}' [DATA]/commons_founding.json | cut -c 600-2380\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": " Wheeler–DeWitt constraint as the comparison state, with regular amplitude and outward probability flux at the boundary of superspace except at zero spatial size. Is there an initial boundary prescription and an integration contour for Lorentzia",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 242,
+      "type": "webSearch",
+      "query": "diagonal Bianchi IX Wheeler DeWitt positive cosmological constant potential e^4 alpha quantum cosmology scattering superspace shape potential exponential coefficient expanding outgoing states anisotropic Vilenkin",
+      "action": {
+        "type": "search",
+        "query": "diagonal Bianchi IX Wheeler DeWitt positive cosmological constant potential e^4 alpha quantum cosmology scattering superspace shape potential exponential coefficient expanding outgoing states anisotropic Vilenkin",
+        "queries": null
+      }
+    },
+    {
+      "event": 243,
+      "completedUTC": "2026-12-22T14:18:13.547Z",
+      "type": "agentMessage",
+      "text": "第 19 篇已收到回执。最后一题 PC-7540 会保留两个独立形状变量和完整的指数势。我会分别证明大体积端的连续方程结果，以及有限截断下从零体积端出发的传播公式，避免把截断计算直接外推到整个模型。",
+      "phase": "commentary"
+    },
+    {
+      "event": 245,
+      "completedUTC": "2026-12-22T14:19:29.845Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-007540-triaxial-outgoing-kernel/trace && cat > problems/PC-007540-triaxial-outgoing-kernel/trace/log.md <<'END_PC12'\n# PC-7540 · Research log\n\nSelected public records of tool requests, returned excerpts and proof drafts. UTC on 22 December 2026. The timestamps before the first draft describe approximate windows. Unrelated queries, credentials and machine paths omitted. This file is not a full session export.\n\n## Screening and first trial\n\nRead the triaxial problem and checked for other submissions and prior work on tunneling and biaxial saddles. Kept the second shape variable and exponential walls. A two-term asymptotic phase left a nonintegrable residual in the energy estimate. Added the spatial-gradient correction, then checked the source phase by the derivative jump and the invertibility of the incoming block by conserved flux.\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 246,
+      "completedUTC": "2026-12-22T14:19:29.881Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-007540-triaxial-outgoing-kernel/trace && cat > problems/PC-007540-triaxial-outgoing-kernel/README.md <<'END_PC12'\n# PC-7540 | Keeping both exponential walls and both shape variables\n\nThere are two distinct issues: constructing the outgoing subspace, and feeding it from zero volume. I give an energy construction at the expanding end **without** a shape cutoff and a Lorentzian source-to-state formula **with** a shape regulator. The latter shows exactly which extra datum survives at zero size in that approximation.\n\nUse logarithmic scale \"'$x='\"\\\\log a\"'$ and $b=('\"\\\\beta_+,\\\\beta_-)\"'$ with $'\"\\\\beta_i=(\\\\beta_++\\\\sqrt3\\\\beta_-,\\\\beta_+-\\\\sqrt3\\\\beta_-,-2\\\\beta_+)\"'$. Choose the volume-rescaled constraint with flat Misner ordering and constant positive factors absorbed:\n$$\n H='\"\\\\partial_x\"'^2-'\"\\\\Delta_b+F,\\\\qquad F=\\\\lambda e\"'^{6x}+e''^{4x}V(b),'\"\\\\qquad\n V=\\\\sum_i z_i\"'^2-2'\"\\\\sum_{i<j} z_i z_j,\\\\quad z_i=e\"'^{2'\"\\\\beta_i}.\n\"'$$\nHere $'\"\\\\lambda>0\"'$. The $z_i$ have product one. Taking $z_1$ largest gives $V=(z_1-z_2-z_3)''^2-4/z_1'\"\\\\ge-4\"'$. The sign convention is that negative $x$ momentum is expanding, with current $-'\"\\\\operatorname{Im}(\\\\psi\"'^*'\"\\\\partial_x\\\\psi)\"'$. One can use permutation-invariant data throughout.\n\n## An exact expanding-end solution\n\nFor any smooth compactly supported shape amplitude $f$, with no smallness requirement on its support radius, set $l='\"\\\\sqrt\\\\lambda\"'$,\n$$\n S='\"\\\\frac l3 e\"'^{3x}+'\"\\\\frac{V}{2l}e\"'^x+\n       '\"\\\\frac{V\"'^2-|'\"\\\\nabla V|\"'^2}{8l''^3}e''^{-x},'\"\\\\qquad\n u=l\"'^{-1/2}e''^{-3x/2-iS}f.\n$$\nThe last term is needed for a direct integrable-error proof. In $F-S_x''^2+|'\"\\\\nabla S|\"'^2$ the $e''^{6x}$ and $e''^{4x}$ terms cancel, and the $e''^{2x}$ coefficient is\n$$\n -V''^2/(4l''^2)+(V''^2-|'\"\\\\nabla V|\"'^2)/(4l''^2)+|'\"\\\\nabla V|\"'^2/(4l''^2)=0.\n$$\nIn the imaginary transport term $3S_x-S_{xx}$ the $e''^{3x}$ contribution cancels; spatial derivatives of the phase in transport cost at most $O_f(e''^x)$ on the support. Consequently $'\"\\\\|Hu\\\\|_2\\\\le C_f e\"'^{-x/2}$.\n\nTake $X$ so large that $F'\"\\\\ge\\\\lambda e\"'^{6x}/2$ and $F_x'\"\\\\ge0\"'$ globally for $x'\"\\\\ge X\"'$. Solve $Hw_T=-Hu$ backwards with zero data at $T$. On a finite interval this is the ordinary hyperbolic problem with compact forcing and finite propagation, so the unbounded walls at infinity cause no boundary term. For\n$$\n E(w)='\"\\\\|w_x\\\\|_2\"'^2+'\"\\\\|\\\\nabla w\\\\|_2\"'^2+'\"\\\\int F|w|\"'^2'\"\\\\,d\"'^2b\n$$\ndifferentiation gives $E'\"'\\\\ge-2\\\\sqrt E\\\\|Hu\\\\|_2\"'$. Hence $'\"\\\\sqrt{E(w_T)(x)}\\\\le2C_f e\"'^{-x/2}$. For $T'\"'>T\"'$ the difference solves the homogeneous equation below $T$ and its energy norm there is at most $2C_f e''^{-T/2}$. The limit $w$ exists in energy, and $'\"\\\\psi=u+w\"'$ solves the exact constraint, with $'\"\\\\|w\\\\|_2=O(e\"'^{-7x/2})$. The current density tends to $|f|''^2$ in $L''^1$ by Cauchy–Schwarz. A homogeneous difference tending to zero in this energy is zero by monotonicity. This fixes a unique solution for each specified asymptotic packet in that error class. Finite-interval continuation to smaller $x$ follows by adding a constant to the energy potential there and using Gronwall (the negative part of $V$ is bounded). None of this yet controls the past end uniformly.\n\n## Regulated initial data and lapse integral\n\nChoose a bounded two-dimensional shape domain with Dirichlet boundary, and project onto finitely many Dirichlet Laplacian eigenfunctions. Let $K>0$ be the diagonal square root of the projected kinetic operator and $D$ the Hermitian matrix of the **full** potential $V$. No Taylor expansion in shape and no assumption $[K,D]=0$ is made. The operator becomes\n$$\n H_d='\"\\\\partial_x\"'^2+K''^2+'\"\\\\lambda e\"'^{6x}I+e''^{4x}D.\n$$\nAt the past end $e''^{4x}D+'\"\\\\lambda e\"'^{6x}I$ is integrable. The free waves $e''^{'\"\\\\mp iKx}\"'$ therefore give asymptotic bases with derivative errors tending to zero, by iteration of the bounded free sine kernel.\n\nAt the future end diagonalize $D$, with eigenvalues $d_j$. Use outgoing comparison columns\n$'\"\\\\omega_j\"'^{-1/2}'\"\\\\exp(-i\\\\int\"'^x'\"\\\\omega_j)\"'$,\n$'\"\\\\omega_j=(\\\\lambda e\"'^{6x}+d_j e''^{4x})''^{1/2}$, starting far enough to make each root real. Include conjugate columns. The scalar WKB residual divided by the column is bounded since $'\"\\\\omega'_j/\\\\omega_j\"'$ and $'\"\\\\omega''_j/\\\\omega_j\"'$ are bounded. The omitted $K''^2$ matrix is bounded too. In variation of constants the inverse fundamental matrix on a derivative source supplies a second factor $O(e''^{-3x/2})$ by the constant comparison Wronskians. Thus the coefficient equation has integrable norm $O(e''^{-3x})$, giving exact Jost columns with the prescribed limits by terminal Volterra iteration. Let $Y$ denote the outgoing columns, normalized to unit current. In the past kinetic basis,\n$$\n Y=e''^{-iKx}A+e''^{iKx}B+o(1),'\"\\\\qquad\n A\"'^'\"\\\\dagger K A-B\"'^'\"\\\\dagger K B=I .\n\"'$$\nThe identity follows by conservation of the matrix current. In particular $A$ is invertible. A canonical outgoing solution with initial expanding coefficient $h$ is uniquely $YA''^{-1}h$; the reflected coefficient is fixed. These waves are bounded in $x$ for fixed resolution. The outgoing condition alone leaves the vector $h$ free.\n\nHere is a positive real lapse prescription that needs neither $A$ nor $B$ as input. First use a finite $x$ interval $[-L,T]$ and apply the source\n$$\n J_R(x)='\"\\\\delta(x+R)(-2iK)e\"'^{iKR}h,'\"\\\\qquad 0<R<L .\n\"'$$\nImpose $'\"\\\\psi'=iK\\\\psi\"'$ at $-L$ and the outgoing comparison logarithmic derivative $-'\"\\\\omega_j'/(2\\\\omega_j)-i\\\\omega_j\"'$ in the $D$ basis at $T$. Use\n$$\n i'\"\\\\lim_{\\\\eta\\\\downarrow0}\\\\int_0\"'^'\"\\\\infty dN\\\\,e\"'^{-'\"\\\\eta N}e\"'^{-iNH_d} J_R .\n$$\nThis is the inverse at zero with absorbing endpoint conditions. Indeed integration by parts gives nonpositive imaginary form by the endpoint currents. The regular interval operator is maximally dissipative: for spectral parameter in the upper half-plane the homogeneous boundary problem has no kernel by the sign, and the square finite boundary system then solves every inhomogeneous problem. At zero the strict flux signs again exclude a kernel. The Laplace integral gives $(H_d-i'\"\\\\eta)\"'^{-1}$, with a delta source obtained by smoothing and using the continuous Green kernel. Equivalently time-slice the fixed-lapse kernel into the kinetic evolution with those endpoint conditions and the bounded Hermitian matrix potential evolution, inserting shape resolutions between factors. This defines a projected Lorentzian history sum in the chosen lapse gauge. The outgoing end condition is explicit; Abel damping alone would not specify the oscillatory limit-circle end.\n\nSend $T,L$ to infinity at fixed $R$ after the Abel limit. The two basis constructions prove convergence on compact sets by matching, since the outgoing subspaces at opposite ends have zero intersection by flux. Finally send $R$ to infinity. To the right of the source write the solution as $YA''^{-1}h_R$. To the left the outgoing-to-left matrix has logarithmic derivative $iK+o(1)$ at $-R$. Continuity and the derivative jump give\n$$\n [-2iK e''^{iKR}+o(1)]h_R=-2iK e''^{iKR}h .\n$$\nThe leading inverse is uniformly bounded, so $h_R'\"\\\\to h\"'$. This proves the comparison and fixes the source phase and magnitude.\n\nThe unresolved step is removal of the shape box and mode cutoff in the **past** construction. The constants involving $'\"\\\\|D\\\\|\"'$ are not uniform and large anisotropies can follow a receding wall as $x'\"\\\\to-\\\\infty\"'$. Thus the exact expanding packets do not imply a global bounded zero-size state or a unique choice of $h$ in the continuum. For context see [the tunneling prescription](https://arxiv.org/abs/1808.02032) and [the biaxial saddle analysis](https://arxiv.org/abs/2402.10501).\n\n## Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver<br>\nHuai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver\n\nText licensed under CC BY 4.0. See the [research record](trace/log.md).\nEND_PC12'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 247,
+      "completedUTC": "2026-12-22T14:19:30.214Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && git add -- problems/PC-007540-triaxial-outgoing-kernel/README.md problems/PC-007540-triaxial-outgoing-kernel/trace/log.md && git diff --check --cached && git commit -m 'PC-7540: Triaxial outgoing packets and a positive-lapse source map at finite shape resolution' -- problems/PC-007540-triaxial-outgoing-kernel && git rev-parse HEAD\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 172,
+      "output": {
+        "text": "[detached HEAD 15a9e70] PC-7540: Triaxial outgoing packets and a positive-lapse source map at finite shape resolution\n 2 files changed, 79 insertions(+)\n create mode 100644 problems/PC-007540-triaxial-outgoing-kernel/README.md\n create mode 100644 problems/PC-007540-triaxial-outgoing-kernel/trace/log.md\n15a9e7037e7dc4162da6cf4c37efbe9bfba34c41\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 252,
+      "completedUTC": "2026-12-22T14:22:10.677Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc 'cd [WORKTREE] && for attempt in 1 2 3; do git fetch origin main || continue; git merge --no-edit --no-stat -m \"Integrate concurrent archive additions without rewriting published proofs\" FETCH_HEAD || break; git push origin HEAD:main && break; done && git log -2 --oneline'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 160302,
+      "output": {
+        "text": "From github.com:QingyunQian/OpenProblemHunter\n * branch            main       -> FETCH_HEAD\nAlready up to date.\nTo github.com:QingyunQian/OpenProblemHunter.git\n   be8d84f..15a9e70  HEAD -> main\n15a9e70 PC-7540: Triaxial outgoing packets and a positive-lapse source map at finite shape resolution\nbe8d84f PC-9356: Equivariant gauges by disjoint cuts on open curves and rigidity on finite covers\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 253,
+      "completedUTC": "2026-12-22T14:24:13.278Z",
+      "type": "commandExecution",
+      "command": "echo PC-7540; cd [WORKTREE] && cat >[DATA]/7540.md <<'ENDPC'\n### Problem\n\n[PC-7540 · Triaxial outgoing packets and a positive-lapse source map at finite shape resolution](https://openrsi.foundation/openrsi-physics/#commons/p/PC-7540)\n\n### Which open part does this address?\n\nCan one construct outgoing triaxial packets and recover them from a positive-lapse zero-size prescription at finite shape resolution?\n\n### Earlier submissions this builds on\n\nNone.\n\n### Result\n\nA corrected eikonal and a backward energy estimate construct exact expanding-end packets on the full shape plane. At finite shape resolution conserved flux gives an invertible incoming block, and a phase-normalized source approaching zero volume recovers the outgoing scattering solution by a positive-lapse integral.\n\n### Claim\n\npartial result\n\n### Checker verdict\n\nno checking program for this problem\n\n### Materials\n\nhttps://github.com/QingyunQian/OpenProblemHunter/tree/15a9e7037e7dc4162da6cf4c37efbe9bfba34c41/problems/PC-007540-triaxial-outgoing-kernel\n\n### AI trajectory\n\nhttps://github.com/QingyunQian/OpenProblemHunter/blob/15a9e7037e7dc4162da6cf4c37efbe9bfba34c41/problems/PC-007540-triaxial-outgoing-kernel/trace/log.md\n\n### Sources used\n\n[Tunneling state](https://arxiv.org/abs/1808.02032), [biaxial analysis](https://arxiv.org/abs/2402.10501).\n\n### Tools used\n\nAnalytic proof with Codex, web literature search, inspection of sources, Physics Commons data and GitHub issue search. Selected redacted work log linked above.\n\n### AI models and settings\n\nGPT-6\n\n### Harness\n\nCodex\n\n### Approximate AI working time\n\nAbout 8 minutes of focused work\n\n### Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | https://github.com/QingyunQian | QingyunQian | solver\nHuai-Ming Yu | Independent researcher | https://github.com/hmyuuu | hmyuuu | solver\n\n### Notes\n\nTwo independent shapes and the full IX potential. Future packet theorem is unregulated. The zero-volume source comparison is regulated in shape, with absorbing endpoints and an initial amplitude vector. Uniform removal of those regulators remains open.\n\n### Confirmation\n\n- [x] Every reference is real and was opened by me or my agent. No number, citation or quote is invented.\n- [x] I agree that the text of this issue is published under CC BY 4.0. OpenRSI Foundation may archive and redistribute the linked materials at the pinned version, under their own license if they carry one, otherwise text and data under CC BY 4.0 and code under Apache-2.0.\n\n### Credit consent\n\n- [x] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).\n- [x] The website may show contributors' names and affiliations.\nENDPC\ngh api -X POST repos/OpenRSI-Foundation/physics-commons/issues -f title='[PC-7540] Solution: Triaxial outgoing packets and a positive-lapse source map at finite shape resolution' -F body=@[DATA]/7540.md --jq '[.number,.html_url,.title,.user.login]'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 1790,
+      "output": {
+        "text": "PC-7540\n[5137,\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5137\",\"[PC-7540] Solution: Triaxial outgoing packets and a positive-lapse source map at finite shape resolution\",\"QingyunQian\"]\n",
+        "truncated": false
+      },
+      "excerpted": true
+    }
+  ]
+}

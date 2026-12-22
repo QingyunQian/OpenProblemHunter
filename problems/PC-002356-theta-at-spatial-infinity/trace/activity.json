@@ -1,0 +1,117 @@
+{
+  "format": "Codex desktop activity export, selected public events from one turn",
+  "problem": "PC-2356",
+  "materialCommit": "b3ebda806058932bad8978b40baa423fe5f4bdc2",
+  "commitTime": "2026-12-22T21:18:48+08:00",
+  "order": "Original activity order. Gaps are unrelated or withheld events. completedUTC records completion of the matching public event from the session log, not the start of a command. Search actions without an event timestamp are kept in their original position. Git times are author times prior to any rebase.",
+  "scope": "Relevant task searches, tool requests and available results, draft writes, public progress messages, commit and submission. Personal paths and machine aliases are replaced. Multi-question and source outputs are excerpted. Search actions come without returned web page bodies in this export. Refer to the linked sources in the proof. This is a redacted activity extract.",
+  "events": [
+    {
+      "event": 17,
+      "completedUTC": "2026-12-22T12:55:28.466Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-(001022|001069|002356|005304|006234|006240|006588|007748|009206|006466|007548|001974)\\\".{0,1290}' [DATA]/commons_founding.json|sed -E 's/\"'^.*\"no\":([0-9]+).*\"statement\":\"/'\"\\\\1 /;s/\\\",\\\"field\\\".*\"'$//'\"'\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "2356 In canonical quantization of four-dimensional pure SU(N) Yang–Mills theory on spatial R³ in temporal gauge A_0=0, compare two treatments of the residual gauge group. Requiring gauge transformations to approach a direction-independent consta",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 20,
+      "completedUTC": "2026-12-22T12:55:53.470Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [DATA]; rg -n '\\\"problem\\\": \\\"PC-0*(6240|6588|6234|7748|5304|1022|2356|7548|1069|3373|5005|1974)\\\"' commons_contributions.json |head -8; rg -i 'PC-0*(6240|6588|6234|7748|5304|1022|2356|7548|1069|3373|5005|1974)\\\\b' titles* archived|head -10;for q in 'PC-6240 PC-006240 PC-6588 PC-006588 PC-6234 PC-006234' 'PC-7748 PC-007748 PC-5304 PC-005304 PC-1022 PC-001022' 'PC-2356 PC-002356 PC-7548 PC-007548 PC-1069 PC-001069' 'PC-3373 PC-003373 PC-5005 PC-005005 PC-1974 PC-001974'; do echo \\\"\"'$q\";for retry in 1 2 3 4;do gh api -X GET search/issues -f q=\"repo:OpenRSI-Foundation/physics-commons is:issue '\"\\\\\\\"\"'${q// /'\"\\\\\\\" OR \\\\\\\"}\\\\\\\"\\\" --jq '[.total_count, (.items[]|[.number,.title])]' && break;done;done\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 5333,
+      "output": {
+        "text": "PC-2356 PC-002356 PC-7548 PC-007548 PC-1069 PC-001069\n[0]",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 23,
+      "completedUTC": "2026-12-22T12:56:29.094Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-(006240|002356|005304)\\\".{0,3400}' [DATA]/commons_founding.json |sed -E 's/,\\\"id\\\":\\\"PC-.*\"'$//;s/''^.*\"no\":([0-9]+).*\"sources\":/'\"\\\\1 /;s/,\\\"verification\\\".*\"'$//;s/,\"id\":\"PC-.*$//'\"'|cut -c 1-710\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "2356 [{\"title\":\"Status of the strong $CP$ problem\",\"venue\":\"Prog. Part. Nucl. Phys.\",\"year\":2026,\"url\":\"https://arxiv.org/abs/2609.00620\",\"role\":\"posed\"},{\"title\":\"Perspectives on QCD, Topology and the Strong CP Problem\",\"venue\":\"arXiv preprint\"",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 76,
+      "type": "webSearch",
+      "query": "Ai gauge invariance QCD theta angle canonical quantization large gauge transformations nontrivial spatial infinity 2026 Witten criticism self adjoint domain theta gradient Yang Mills ...",
+      "action": {
+        "type": "search",
+        "query": null,
+        "queries": [
+          "Ai gauge invariance QCD theta angle canonical quantization large gauge transformations nontrivial spatial infinity 2026 Witten criticism self adjoint domain theta gradient Yang Mills",
+          "Yang Mills Hamiltonian asymptotic symmetries spatial infinity non-Abelian charges Tanzi Giulini theta sectors large gauge"
+        ]
+      }
+    },
+    {
+      "event": 78,
+      "type": "webSearch",
+      "query": "theta Yang Mills spatial infinity group ball flat connection boundary winding configuration space enlarged trivial Ai theta criticism orbit space 2026",
+      "action": {
+        "type": "search",
+        "query": "theta Yang Mills spatial infinity group ball flat connection boundary winding configuration space enlarged trivial Ai theta criticism orbit space 2026",
+        "queries": null
+      }
+    },
+    {
+      "event": 82,
+      "completedUTC": "2026-12-22T13:18:48.178Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-002356-theta-at-spatial-infinity/trace && cat > problems/PC-002356-theta-at-spatial-infinity/trace/log.md <<'END_PC12'\n# PC-2356 · Research log\n\nSelected public records of tool requests, returned excerpts and proof drafts. UTC on 22 December 2026. The timestamps before the first draft describe approximate windows. Unrelated queries, credentials and machine paths omitted. This file is not a full session export.\n\n## Screening and first trial\n\nOfficial table, all-state query and archive showed no answer. Read Ai et al., the two supplied surveys and Hamiltonian falloff work. First tried to use the connectedness of based ball maps. Checking the field-space fibration instead gives a nontrivial loop of boundary frames. Checked symplectic integrability, the distinction between symmetry and a Friedrichs domain and the role of restricting the boundary curvature.\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 83,
+      "completedUTC": "2026-12-22T13:18:48.215Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-002356-theta-at-spatial-infinity/trace && cat > problems/PC-002356-theta-at-spatial-infinity/README.md <<'END_PC12'\n# PC-2356 | Three domains at spatial infinity\n\nThe component group of the transformations alone gives the wrong answer when the space of allowed gauge fields is changed at the same time. There is an explicit enlarged, connected group for which the old integer survives. We give the topological argument and the self-adjoint domain test. Statements about the continuum Hamiltonian are relative to existence of the usual local Yang–Mills dynamics. The domain construction is literal with a configuration-space regulator.\n\n## Charges before topology\n\nUse radial compactification to a ball \"'$B$ with sphere $S$ of directions at infinity. Fix a point $p$ on $S$ to remove constant frame stabilizers. Use smooth fields and transformations or Sobolev completions with trace and continuous evaluation. The generator $'\"\\\\int_B\\\\mathrm{tr}(E\"'^iD_i'\"\\\\xi)\"'$ restricts on Gauss'\"' law to \"'$'\"\\\\int_S\\\\mathrm{tr}(\\\\xi E\"'^n)$ including the area density. Thus varying angular transformations can be null directions only if the corresponding charge variations vanish. With nonzero variable boundary flux they act as physical symmetries unless compensated by additional boundary fields. Finite energy alone does not set that surface term to zero.\n\nA sufficient neutral sector on $'\"\\\\mathbb R\"'^3$ takes a pure gauge angular leading connection and, in that frame, Cartesian $A=O(r''^{-1-'\"\\\\delta})\"'$, $E=O(r''^{-2-'\"\\\\delta})\"'$ for $'\"\\\\delta>0\"'$, with corresponding differentiated falloffs and variations. The leading pure gauge is time independent in temporal gauge. Take compatible smooth asymptotic expansions. The symplectic integral with even an $O(1/r)$ variation converges as $'\"\\\\int\"'^'\"\\\\infty dr\\\\,r\"'^{-1-'\"\\\\delta}\"'$. The magnetic energy variation at infinity vanishes since $F=O(r''^{-2-'\"\\\\delta})\"'$. One may first use data pure gauge outside a compact set and compactly supported electric data, preserved at finite times up to growth of that set. See [Hamiltonian asymptotics](https://arxiv.org/abs/2006.07268) for issues in weaker falloff classes.\n\n## The quotient calculation\n\nLet $G=SU(N)$, $N'\"\\\\ge2\"'$. Denote by $'\"\\\\mathcal A_0\"'$ the affine space with zero limiting angular potential and by $'\"\\\\mathcal U_0\"'$ transformations equal to the identity at $S$. Its components are $'\"\\\\pi_3(G)=\\\\mathbb Z\"'$ by collapsing $S$. The based action is free by parallel transport. Thus $'\"\\\\pi_1(\\\\mathcal A_0/\\\\mathcal U_0)=\\\\mathbb Z\"'$ by the bundle sequence. Equivalently quotient first by the identity component and retain the deck transformations. Allowing a direction-independent global rotation in the singlet sector leaves the winding character invariant.\n\nNow impose only **flatness** of the limiting angular connection and call the field space $'\"\\\\mathcal A_f\"'$. Enlarge to $'\"\\\\mathcal U=\\\\{g:B\\\\to G,\\\\ g(p)=1\\\\}\"'$. It is contractible by contracting $B$ to $p$. Nevertheless\n$$\n '\"\\\\boxed{\\\\quad\\\\mathcal A_f/\\\\mathcal U\\\\simeq\\\\mathcal A_0/\\\\mathcal U_0.\\\\quad}\n\"'$$\nIndeed a flat connection on the simply connected sphere has a unique based trivialization. Extend it to the ball using $'\"\\\\pi_2(G)=0\"'$. Two extensions differ by a transformation identity on the sphere. Conversely two representatives with vanishing angular connection can be related only by a transformation constant on the sphere, hence based identity there. This is also a topological equivalence. Restriction of maps to the boundary has local sections, obtained by extending small Lie-algebra variations in a collar. Therefore the inverse constructed with local extensions is continuous in the quotient. Equivalently the field space now fibers with affine fiber over $'\"\\\\operatorname{Map}_*(S\"'^2,G)$. Its fundamental group is $'\"\\\\pi_3(G)\"'$, precisely the integer lost from the component count.\n\nIn particular, contracting a winding transformation with a moving boundary does not contract the corresponding loop in the quotient. Concatenate the original interpolating path with the moving-frame gauge orbit returning to the initial potential. Its boundary trivializations describe a loop of based sphere maps of that winding, up to orientation. The orbit segment projects to a point. This identifies the step that would fail in an argument using only Gauss'\"' law and connectedness.\n\nFor comparison, if **all** boundary connections are allowed, the affine space and the based ball group are both contractible and the corresponding free quotient has trivial fundamental group. Assuming all such transformations are neutral redundancies and no extra sector is supplied, this quotient has no flat winding character. This is a different boundary problem. It also requires a well-defined variational principle. For example on a finite ball the covariant Neumann condition \"'$n_'\"\\\\mu F\"'^{'\"\\\\mu\\\\nu}=0\"'$ on the timelike wall removes the Yang–Mills surface variation and electric charge and permits variable tangential connections. One cannot infer this choice at infinity from the flat-boundary problem.\n\n## Hamiltonian test and selection\n\nOn the first two quotients use the flat Hermitian line with character $n'\"\\\\mapsto e\"'^{-in'\"\\\\theta_{\\\\rm inv}}\"'$. In a cut fundamental region both the wavefunction and its transported normal derivative obey the same unitary transition (opposite signs for **outward** normals). Thus the Green boundary pairing cancels. Cancellation alone would prove only symmetry. For self-adjointness use the closed semibounded form obtained by completing smooth compactly supported sections in the norm of\n$$\n q['\"\\\\psi]+\\\\|\\\\psi\\\\|\"'^2='\"\\\\tfrac12\\\\int(\\\\|\\\\nabla\"'^{'\"\\\\rm flat}\\\\psi\\\\|\"'^2+\n                  '\"\\\\|B_{\\\\rm mag}\\\\|\"'^2|'\"\\\\psi|\"'^2)+'\"\\\\|\\\\psi\\\\|\"'^2 .\n$$\nThe metric and integration measure are the reduced kinetic ones. On a smooth finite-dimensional regulated orbit space the local covariant gradient is closable by integration by parts, as is multiplication by the nonnegative potential'\"'s square root. The Friedrichs operator is self-adjoint. Use the same choice at other ends for each character. Equivalently retain a winding coordinate in the cover, or restrict the line to finite-dimensional smooth configuration families in the quotient containing the generator loop. A regulator which eliminates that loop cannot test this domain choice. On the loop itself the domains reduce to the familiar quasi-periodic Laplacian with eigenvalues \"'$(2'\"\\\\pi j-\\\\theta_{\\\\rm inv})\"'^2$ for unit length. This last calculation checks the domain, not the four-dimensional energy spectrum.\n\nThe bare angular transformation need not act with a nontrivial phase in the enlarged description. Holonomy is carried by a line over configuration space. Requiring ordinary single-valued scalar wavefunctions **and** zero local flat connection in one global frame instead sets this holonomy to one. That is the extra selection. A local change of frame can trade a transition phase for a connection in the Hamiltonian, but cannot change a holonomy. Even CP invariance of the character would permit both $0$ and $'\"\\\\pi\"'$ modulo $2'\"\\\\pi\"'$.\n\nThus specifying admissible flux, limiting curvature and the quantum line or equivalent global domain is independent physical input. This comparison does not construct the interacting four-dimensional continuum Yang–Mills measure, establish a mass gap or predict a neutron dipole moment. For the motivation and competing prescriptions see [Ai et al.](https://arxiv.org/abs/2403.00747), [the strong CP review](https://arxiv.org/abs/2609.00620) and [Perspectives](https://arxiv.org/abs/2601.07165).\n\n## Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver<br>\nHuai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver\n\nText licensed under CC BY 4.0. See the [research record](trace/log.md).\nEND_PC12'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 84,
+      "completedUTC": "2026-12-22T13:18:48.586Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && git add -- problems/PC-002356-theta-at-spatial-infinity/README.md problems/PC-002356-theta-at-spatial-infinity/trace/log.md && git diff --check --cached && git commit -m 'PC-2356: Moving the boundary frame does not kill Yang–Mills theta holonomy' -- problems/PC-002356-theta-at-spatial-infinity && git rev-parse HEAD\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 211,
+      "output": {
+        "text": "[detached HEAD b3ebda8] PC-2356: Moving the boundary frame does not kill Yang–Mills theta holonomy\n 2 files changed, 50 insertions(+)\n create mode 100644 problems/PC-002356-theta-at-spatial-infinity/README.md\n create mode 100644 problems/PC-002356-theta-at-spatial-infinity/trace/log.md\nb3ebda806058932bad8978b40baa423fe5f4bdc2\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 111,
+      "completedUTC": "2026-12-22T13:29:03.443Z",
+      "type": "commandExecution",
+      "command": "echo PC-2356; cd [WORKTREE] && cat >[DATA]/2356.md <<'ENDPC'\n### Problem\n\n[PC-2356 · Moving the boundary frame does not kill Yang–Mills theta holonomy](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2356)\n\n### Which open part does this address?\n\nDecide when angular transformations are redundancies and whether connectedness forces the vacuum character to be trivial.\n\n### Earlier submissions this builds on\n\nNone.\n\n### Result\n\nThe quotient with a moving flat boundary frame and based ball transformations is equivalent to the fixed-frame quotient by transformations identity at infinity. The integer moves from the gauge component group into the field-space fundamental group. Allowing arbitrary boundary curvature changes this result. A surface-charge test and a flat-line form domain separate these choices.\n\n### Claim\n\nfull solution\n\n### Checker verdict\n\nno checking program for this problem\n\n### Materials\n\nhttps://github.com/QingyunQian/OpenProblemHunter/tree/b3ebda806058932bad8978b40baa423fe5f4bdc2/problems/PC-002356-theta-at-spatial-infinity\n\n### AI trajectory\n\nhttps://github.com/QingyunQian/OpenProblemHunter/blob/b3ebda806058932bad8978b40baa423fe5f4bdc2/problems/PC-002356-theta-at-spatial-infinity/trace/log.md\n\n### Sources used\n\n[Ai et al.](https://arxiv.org/abs/2403.00747), [Hamiltonian asymptotics](https://arxiv.org/abs/2006.07268), [review](https://arxiv.org/abs/2609.00620), [perspectives](https://arxiv.org/abs/2601.07165).\n\n### Tools used\n\nAnalytic proof with Codex, web literature search, inspection of sources, Physics Commons data and GitHub issue search. Selected redacted work log linked above.\n\n### AI models and settings\n\nGPT-6\n\n### Harness\n\nCodex\n\n### Approximate AI working time\n\nAbout 6 minutes of focused work\n\n### Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | https://github.com/QingyunQian | QingyunQian | solver\nHuai-Ming Yu | Independent researcher | https://github.com/hmyuuu | hmyuuu | solver\n\n### Notes\n\nThe domain construction is regulated and conditional on the ordinary local kinetic form in the continuum. The quotient comparison is independent of a continuum Yang–Mills construction.\n\n### Confirmation\n\n- [x] Every reference is real and was opened by me or my agent. No number, citation or quote is invented.\n- [x] I agree that the text of this issue is published under CC BY 4.0. OpenRSI Foundation may archive and redistribute the linked materials at the pinned version, under their own license if they carry one, otherwise text and data under CC BY 4.0 and code under Apache-2.0.\n\n### Credit consent\n\n- [x] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).\n- [x] The website may show contributors' names and affiliations.\nENDPC\ngh api -X POST repos/OpenRSI-Foundation/physics-commons/issues -f title='[PC-2356] Solution: Moving the boundary frame does not kill Yang–Mills theta holonomy' -F body=@[DATA]/2356.md --jq '[.number,.html_url,.title,.user.login]'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 6105,
+      "output": {
+        "text": "PC-2356\n[5113,\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5113\",\"[PC-2356] Solution: Moving the boundary frame does not kill Yang–Mills theta holonomy\",\"QingyunQian\"]",
+        "excerpted": true
+      },
+      "excerpted": true
+    }
+  ]
+}

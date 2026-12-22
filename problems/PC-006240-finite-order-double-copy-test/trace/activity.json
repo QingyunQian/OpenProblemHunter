@@ -1,0 +1,145 @@
+{
+  "format": "Codex desktop activity export, selected public events from one turn",
+  "problem": "PC-6240",
+  "materialCommit": "1a0acdb67413c02e4b92fe290e48da4d17bb1625",
+  "commitTime": "2026-12-22T20:58:59+08:00",
+  "order": "Original activity order. Gaps are unrelated or withheld events. completedUTC records completion of the matching public event from the session log, not the start of a command. Search actions without an event timestamp are kept in their original position. Git times are author times prior to any rebase.",
+  "scope": "Relevant task searches, tool requests and available results, draft writes, public progress messages, commit and submission. Personal paths and machine aliases are replaced. Multi-question and source outputs are excerpted. Search actions come without returned web page bodies in this export. Refer to the linked sources in the proof. This is a redacted activity extract.",
+  "events": [
+    {
+      "event": 20,
+      "completedUTC": "2026-12-22T12:55:53.470Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [DATA]; rg -n '\\\"problem\\\": \\\"PC-0*(6240|6588|6234|7748|5304|1022|2356|7548|1069|3373|5005|1974)\\\"' commons_contributions.json |head -8; rg -i 'PC-0*(6240|6588|6234|7748|5304|1022|2356|7548|1069|3373|5005|1974)\\\\b' titles* archived|head -10;for q in 'PC-6240 PC-006240 PC-6588 PC-006588 PC-6234 PC-006234' 'PC-7748 PC-007748 PC-5304 PC-005304 PC-1022 PC-001022' 'PC-2356 PC-002356 PC-7548 PC-007548 PC-1069 PC-001069' 'PC-3373 PC-003373 PC-5005 PC-005005 PC-1974 PC-001974'; do echo \\\"\"'$q\";for retry in 1 2 3 4;do gh api -X GET search/issues -f q=\"repo:OpenRSI-Foundation/physics-commons is:issue '\"\\\\\\\"\"'${q// /'\"\\\\\\\" OR \\\\\\\"}\\\\\\\"\\\" --jq '[.total_count, (.items[]|[.number,.title])]' && break;done;done\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 5333,
+      "output": {
+        "text": "PC-6240 PC-006240 PC-6588 PC-006588 PC-6234 PC-006234\n[0]",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 21,
+      "type": "webSearch",
+      "query": "higher derivative interactions double copy all multiplicity constructive classification BCJ EFT contact operators polynomial module amplitude color kinematics higher derivative 2026 ...",
+      "action": {
+        "type": "search",
+        "query": null,
+        "queries": [
+          "higher derivative interactions double copy all multiplicity constructive classification BCJ EFT contact operators polynomial module amplitude color kinematics higher derivative 2026",
+          "BCJ generalized color kinematics double copy symmetric algebra generalized identity gauge invariant criterion matrix excess poles KLT higher derivative amplitudes 2026"
+        ]
+      }
+    },
+    {
+      "event": 23,
+      "completedUTC": "2026-12-22T12:56:29.094Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-(006240|002356|005304)\\\".{0,3400}' [DATA]/commons_founding.json |sed -E 's/,\\\"id\\\":\\\"PC-.*\"'$//;s/''^.*\"no\":([0-9]+).*\"sources\":/'\"\\\\1 /;s/,\\\"verification\\\".*\"'$//;s/,\"id\":\"PC-.*$//'\"'|cut -c 1-710\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "6240 [{\"title\":\"Snowmass TF04 Report: Scattering Amplitudes and their Applications\",\"venue\":\"arXiv\",\"year\":2022,\"url\":\"https://arxiv.org/abs/2210.03146\",\"role\":\"posed\"},{\"venue\":\"arXiv\",\"year\":2026,\"url\":\"https://arxiv.org/abs/2601.09815\",\"role\"",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 24,
+      "completedUTC": "2026-12-22T12:56:29.148Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-006240\\\".{0,2990}' [DATA]/commons_founding.json | cut -c 1420-2940\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "ype\":\"construction\",\"status\":\"partially_resolved\",\"recently_solved\":false,\"year\":2022,\"evidence\":\"E3\",\"tier\":\"research_frontier\",\"checked\":\"2026-12-01\",\"sources\":[{\"title\":\"Snowmass TF04 Report: Scattering Amplitudes and their Applications\",\"ven",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 26,
+      "type": "webSearch",
+      "query": "https://arxiv.org/abs/2601.09815",
+      "action": {
+        "type": "openPage",
+        "url": "https://arxiv.org/abs/2601.09815"
+      }
+    },
+    {
+      "event": 27,
+      "completedUTC": "2026-12-22T12:57:11.671Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-006240-finite-order-double-copy-test/trace && cat > problems/PC-006240-finite-order-double-copy-test/trace/log.md <<'END_PC12'\n# PC-6240 · Research log\n\nSelected public records of tool requests, returned excerpts and proof drafts. UTC on 22 December 2026. The timestamps before the first draft describe approximate windows. Unrelated queries, credentials and machine paths omitted. This file is not a full session export.\n\n## 12:54–12:56 UTC | Search and design\n\nThe official contribution records, archive directory names, all issue titles and a fresh all-state GitHub search in both number formats yielded no earlier solution. Read the PC statement, the marked four-point result and the literature on KLT rank tests, tree double copies and higher derivatives. The distinction between rational and polynomial numerators matters at general multiplicity.\n\nFirst attempt. Membership in the propagator matrix image leaves a denominator issue for polynomials and a sewing issue for enlarged color spaces. Use graded finite coefficient spaces, quotient by actual null amplitudes, and project residual contact tensors only after imposing lower-order factorization. Test a five-point deformation against a four-point non-example.\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 29,
+      "completedUTC": "2026-12-22T12:57:26.863Z",
+      "type": "agentMessage",
+      "text": "第一轮筛选已排除官方有成果、GitHub 标题命中和仓库中已做过的题。先攻 PC-6240，题面要求的是任意给定阶数都能使用的判据。我会把“存在有理式解”“存在局域多项式解”和“能正确分解到低点振幅”分开检验，避免把其中一步当成完整答案。",
+      "phase": "commentary"
+    },
+    {
+      "event": 30,
+      "completedUTC": "2026-12-22T12:58:58.700Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-006240-finite-order-double-copy-test/trace && cat >> problems/PC-006240-finite-order-double-copy-test/trace/log.md <<'END_PC12'\n\n## 2026-12-22 12:58:58 UTC\n\nChecked the four-point kernel against s+t+u=0. At five points each physical denominator divides the product over all pairs, and the deformed tensor-product amplitude has vanishing residues at the first deformed arity. Retain the same lower Wilson data for all subsequent sewings.\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 31,
+      "completedUTC": "2026-12-22T12:58:58.733Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-006240-finite-order-double-copy-test/trace && cat > problems/PC-006240-finite-order-double-copy-test/README.md <<'END_PC12'\n# PC-6240 | A recursive classification by obstruction matrices\n\nHere is an algorithm returning polynomial conditions on the Wilson coefficients at **any input multiplicity and order**, with witnesses when the conditions hold. It also distinguishes rational duality from polynomial duality and a single pair of theories from sums of unrelated products. Its size can grow very rapidly. We work at tree level with finitely many species and a finite presentation of the color tensors and their sewing at each requested arity. A Wilson expansion is formal. Conditions through arity \"'$N$ impose no automatic extension to $N+1$.\n\n## Kinematic quotient and recursive input\n\nUse labelled cubic refinements including every allowed internal species. A contact interaction may be put over a tree denominator by multiplying by missing inverse propagators. If elementary higher-valent color tensors are needed, include their own graphs with only actual propagators. Quotient graph labels by the specified **constant linear** color identities, including signs and permutations. Write the color column of graph $i$ as $w_i$ in an independent basis, $W=(w_1,'\"\\\\ldots,w_b)\"'$, and its denominator as $d_i$. Resolve tensor multiplicities as distinct labels. Use formal color unless finite-group identities are part of the input.\n\nUse components of momenta and polarization tensors in the specified dimension. Work modulo momentum conservation, on-shell conditions and polarization relations on the Zariski closure of the generic physical configurations, using complex three-point branches. Operationally take the radical ideal after saturation by the denominators defining the open chart. Check all relevant components and charts. This incorporates dimension-dependent Gram and antisymmetrization relations. Use linearity in each physical wavefunction and the linear Ward tests on amplitudes. Numerators need not separately be gauge invariant. These operations in finite grades use only polynomial reduction and linear algebra. Use a separate field of fractions on each irreducible component for rational tests. A single polynomial lift must work on their union.\n\nStart with three-point amplitudes. At each successive multiplicity and grade make a common square-free channel denominator $Q$, including the factors of each $d_i$ once in the generic invariant notation. Use an lcm with actual multiplicities after restriction if necessary. Expand $QA$ in a basis of local covariants of the required degree, imposing Bose or Fermi statistics. Impose on each channel $s$ the polynomial identity\n$$\n (QA)|_{s=0}=(Q/s)|_{s=0}'\"\\\\sum_\\\\lambda A_L(\\\\lambda) A_R(\\\\bar\\\\lambda).\n\"'$$\nSum also over intermediate species and contract the color tensors. The right side at deformation order $p$ uses all partitions $p_L+p_R=p$. In exceptional kinematics impose equality of the full principal parts in local coordinates instead. One can equivalently use any local pole lift from lower vertices and add all local contact covariants, which avoids divisibility assumptions at singular points. Impose locality by membership in the span of allowed tree pole lifts and polynomial contacts. A specified action supplies the lift directly. If classifying actions, use a complete list of local vertices up to the given degree and arity, with the free propagator fixed and quadratic insertions removed perturbatively. Contracting indices with metrics and, where allowed, volume tensors and distributing derivatives is a finite enumeration. Identify two lists by equality of their reduced physical amplitudes at all tested grades. This last quotient also removes redundant field coordinates. The independent contact directions in each homogeneous solution are on-shell Wilson coordinates.\n\n## The obstruction and the unique bilinear\n\nFor one factor form the **polynomial** matrix\n$$\n B='\"\\\\sum_i (Q/d_i) w_i w_i\"'^t,'\"\\\\qquad a=QA .\n\"'$$\nEvery vector of graph numerators obeying the color identities is $W''^t x$. Indeed it annihilates $'\"\\\\ker W\"'$, and row reduction of the constant matrix gives the assertion over any coefficient ring here. Matching the amplitude is precisely $Bx=a$.\n\n* For rational numerators compute any generalized inverse $H$ over the fraction field with $BHB=B$, for example by a nonzero maximal minor. The obstruction is $(1-BH)a=0$.\n* For local numerators expand $x$ in **all** allowed polynomial monomials of the required grade before reducing modulo the kinematic ideal. Expand multiplication by $B$ into an ordinary numerical matrix $L$. The obstruction vector is $Za$, in coefficient coordinates, for rows $Z$ spanning the left nullspace of $L$. A pivot solve supplies $x$. For cubic graphs at homogeneous momentum degree $p$ of the amplitude the degree of $x$ is $p+2(n-3)$. More generally use graded labels or separate by degree in the numerator equations. If no degree cap is imposed and different graph degrees mix, use polynomial module membership in the columns of $B$ plus the ideal times each coordinate vector. This is a terminating Gröbner reduction. Impose any required common polynomial tensor transformation law in the graded test. Finite permutation covariance can be restored by averaging compatible lifts.\n\nFor the same identity space in both factors the stripped double copy is fixed even when the numerators are not:\n$$\n {'\"\\\\cal M}=\\\\frac{x\"'^t B'\"\\\\tilde x}{Q}\n          =\\\\frac{a\"'^t H'\"\\\\tilde a}{Q}.                               \\\\tag{1}\n\"'$$\nThe first equality follows graph by graph. The second uses symmetry and $BHB=B$. Every kernel shift drops out. Sum over the prescribed order splittings of the **same two factors**. With a fixed state projector apply it to external tensor products and use the prescribed internal state sum in the next test.\n\nReduce (1) against the desired gravitational amplitude, or subtract a local pole lift built from the previous gravitational answers and require that the difference belong to the allowed contact space. In practice clear **all** denominators including the pivot minor and project off the columns of that contact space multiplied by the same denominator. This checks spurious poles, factorization, Ward identities and contact restrictions at once. In particular a zero gauge obstruction alone is insufficient for arbitrary enlarged color rules.\n\nIf the two presentations or the graph pairing differ, retain affine lifts $x=x_0+Kz$, $'\"\\\\tilde x=\\\\tilde x_0+\\\\tilde K\\\\tilde z\"'$. For a proposed bilinear matrix $P$, independence from arbitrary allowed lifts on the entire admissible space holds exactly when the two kernel spaces annihilate the opposite admissible spaces under $P$. Test this on bases. If the definition only asks for a pair of local witnesses, retain the free variables and impose the contact projection on the bilinear itself. For distinct rational identity spaces a lift-independent prescription still uses pivot solutions. We do not claim a field-valued nonlinear existence algorithm for arbitrary lift-dependent rational pairings.\n\n## Output and proof of completeness\n\nAt fixed truncation the coefficient equations above are polynomial in the lower-order Wilson coordinates and linear in each new single-factor contact vector. For real algebraic inputs, eliminate auxiliary real coefficients by real quantifier elimination, or keep the equations with witnesses. Eliminating by a complex Zariski closure alone could admit unattained values. Every admissible double copy gives zero obstructions by the row-space argument and tree sewing. Conversely take the pivot lifts or the simultaneous witnesses. They realize the two gauge amplitudes, obey every presented identity, and their product has precisely the recursively fixed pole part and allowed local remainder. Induction from arity three proves sufficiency. For an all-arity formal theory apply the tests to one compatible sequence of coefficients and witnesses. A collection of unrelated finite fits is insufficient.\n\n## Two checks\n\nFor four adjoint graphs in the usual three-channel presentation take $w_s=(1,0)$, $w_t=(0,1)$, $w_u=(-1,-1)$. The matrix $B/Q$ has rows $(1/s+1/u,1/u)$ and $(1/u,1/t+1/u)$. Its null vector is $(s,t)$ by $s+t+u=0$. A contact increment $(K,0)$ with no lower deformation thus fails for any generically nonzero $K$, even rationally. This is a labelled component test.\n\nAt five points put $P_5='\"\\\\prod_{i<j}s_{ij}\"'$. For any ordinary adjoint Yang–Mills tree $A''^0$ with a dual representation, add $'\"\\\\lambda P_5 A\"'^0_5$ leaving lower arities fixed. Every five-point pole splits off a pair, hence the increment is local, crossing covariant and obeys the Ward tests. The dual lift is $P_5$ times the original lift. Pairing with an undeformed second copy gives precisely $'\"\\\\lambda P_5{\\\\cal M}\"'^0_5$, a contact term. More generally the same construction uses the product over distinct channels at the first deformed arity. The contact projection at the **next** arity has a nonzero sewing source in general. This example does not assume it vanishes.\n\nThe propagator-matrix method and ordinary double copy are established inputs, see [the review](https://arxiv.org/abs/1909.01358), [tree double copy](https://arxiv.org/abs/1004.0476) and [KLT bootstrap](https://arxiv.org/abs/2106.12600). The detailed [four-point classification](https://arxiv.org/abs/2601.09815) is prior work. The construction here gives nested coefficient obstructions with a separate polynomial-lift test and a pole-lift quotient for general finite presentations. It is a criterion, not a low-cost enumeration of the surviving operators.\n\n## Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver<br>\nHuai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver\n\nText licensed under CC BY 4.0. See the [research record](trace/log.md).\nEND_PC12'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 32,
+      "completedUTC": "2026-12-22T12:58:59.748Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && git add -- problems/PC-006240-finite-order-double-copy-test/README.md problems/PC-006240-finite-order-double-copy-test/trace/log.md && git diff --check --cached && git commit -m 'PC-6240: A finite graded obstruction test for tree double copies' -- problems/PC-006240-finite-order-double-copy-test && git rev-parse HEAD\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 858,
+      "output": {
+        "text": "[detached HEAD 1a0acdb] PC-6240: A finite graded obstruction test for tree double copies\n 2 files changed, 69 insertions(+)\n create mode 100644 problems/PC-006240-finite-order-double-copy-test/README.md\n create mode 100644 problems/PC-006240-finite-order-double-copy-test/trace/log.md\n1a0acdb67413c02e4b92fe290e48da4d17bb1625\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 45,
+      "completedUTC": "2026-12-22T13:04:41.592Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc 'cd [WORKTREE] && git push origin HEAD:main'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 79787,
+      "output": {
+        "text": "To github.com:QingyunQian/OpenProblemHunter.git\n   e831331..ecdd26e  HEAD -> main\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 47,
+      "completedUTC": "2026-12-22T13:05:03.442Z",
+      "type": "commandExecution",
+      "command": "echo PC-6240; cd [WORKTREE] && cat >[DATA]/6240.md <<'ENDPC'\n### Problem\n\n[PC-6240 · A finite graded obstruction test for tree double copies](https://openrsi.foundation/openrsi-physics/#commons/p/PC-6240)\n\n### Which open part does this address?\n\nGive a constructive criterion at general input arity and derivative order for the adjoint and specified enlarged color identities.\n\n### Earlier submissions this builds on\n\nNone.\n\n### Result\n\nTwo finite obstructions separate existence of color-dual lifts from gravitational sewing. A graded cokernel tests polynomial locality, an inverse on the image fixes the amplitude pairing, and a second projection onto the quotient by local contacts enforces the recursive pole content. A five-point contact family illustrates the test.\n\n### Claim\n\nfull solution\n\n### Checker verdict\n\nno checking program for this problem\n\n### Materials\n\nhttps://github.com/QingyunQian/OpenProblemHunter/tree/1a0acdb67413c02e4b92fe290e48da4d17bb1625/problems/PC-006240-finite-order-double-copy-test\n\n### AI trajectory\n\nhttps://github.com/QingyunQian/OpenProblemHunter/blob/1a0acdb67413c02e4b92fe290e48da4d17bb1625/problems/PC-006240-finite-order-double-copy-test/trace/log.md\n\n### Sources used\n\n[Color–kinematics review](https://arxiv.org/abs/1909.01358), [tree double copy](https://arxiv.org/abs/1004.0476), [KLT bootstrap](https://arxiv.org/abs/2106.12600), [four-point classification](https://arxiv.org/abs/2601.09815).\n\n### Tools used\n\nAnalytic proof with Codex, web literature search, inspection of sources, Physics Commons data and GitHub issue search. Selected redacted work log linked above.\n\n### AI models and settings\n\nGPT-6\n\n### Harness\n\nCodex\n\n### Approximate AI working time\n\nAbout 5 minutes of focused work\n\n### Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | https://github.com/QingyunQian | QingyunQian | solver\nHuai-Ming Yu | Independent researcher | https://github.com/hmyuuu | hmyuuu | solver\n\n### Notes\n\nFinite input per grade. For all orders the same compatible sequence is required. Generalizations must specify the identities, sewing and pairing. No finite stopping theorem for infinite completion.\n\n### Confirmation\n\n- [x] Every reference is real and was opened by me or my agent. No number, citation or quote is invented.\n- [x] I agree that the text of this issue is published under CC BY 4.0. OpenRSI Foundation may archive and redistribute the linked materials at the pinned version, under their own license if they carry one, otherwise text and data under CC BY 4.0 and code under Apache-2.0.\n\n### Credit consent\n\n- [x] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).\n- [x] The website may show contributors' names and affiliations.\nENDPC\ngh api -X POST repos/OpenRSI-Foundation/physics-commons/issues -f title='[PC-6240] Solution: A finite graded obstruction test for tree double copies' -F body=@[DATA]/6240.md --jq '[.number,.html_url,.title,.user.login]'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 6763,
+      "output": {
+        "text": "PC-6240\n[5103,\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5103\",\"[PC-6240] Solution: A finite graded obstruction test for tree double copies\",\"QingyunQian\"]",
+        "excerpted": true
+      },
+      "excerpted": true
+    }
+  ]
+}

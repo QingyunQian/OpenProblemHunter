@@ -1,0 +1,215 @@
+{
+  "format": "Codex desktop activity export, selected public events from one turn",
+  "problem": "PC-2355",
+  "materialCommit": "20256cd729393248cc0b54e07d445bb9c9c627d6",
+  "commitTime": "2026-12-22T22:10:18+08:00",
+  "order": "Original activity order. Gaps are unrelated or withheld events. completedUTC records completion of the matching public event from the session log, not the start of a command. Search actions without an event timestamp are kept in their original position. Git times are author times prior to any rebase.",
+  "scope": "Relevant task searches, tool requests and available results, draft writes, public progress messages, commit and submission. Personal paths and machine aliases are replaced. Multi-question and source outputs are excerpted. Search actions come without returned web page bodies in this export. Refer to the linked sources in the proof. This is a redacted activity extract.",
+  "events": [
+    {
+      "event": 182,
+      "completedUTC": "2026-12-22T13:56:03.311Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-(002478|002461|002451|002355)\\\".{0,2050}' [DATA]/commons_founding.json|sed -E 's/\"'^.*\"no\":([0-9]+).*\"statement\":\"/'\"\\\\1 /;s/\\\",\\\"field\\\".*\"'$//'\"'\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "2355 In four-dimensional Euclidean quantum chromodynamics (QCD) with massive quarks and vacuum angle theta, normalized correlation functions of local operators on R^4 involve two noncommuting limiting operations: taking the spacetime volume Omeg",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 183,
+      "completedUTC": "2026-12-22T13:56:05.770Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [DATA]; rg -n '\\\"problem\\\": \\\"PC-0*(14136|2478|2461|2451|2355|13736)\\\"' commons_contributions.json |head -8; rg -i 'PC-0*(14136|2478|2461|2451|2355|13736)\\\\b' titles* archived|head -10;for q in 'PC-14136 PC-014136 PC-2478 PC-002478 PC-2461 PC-002461' 'PC-2451 PC-002451 PC-2355 PC-002355 PC-13736 PC-013736'; do echo \\\"\"'$q\";for retry in 1 2 3 4;do gh api -X GET search/issues -f q=\"repo:OpenRSI-Foundation/physics-commons is:issue '\"\\\\\\\"\"'${q// /'\"\\\\\\\" OR \\\\\\\"}\\\\\\\"\\\" --jq '[.total_count, (.items[]|[.number,.title])]' && break;done;done\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 2299,
+      "output": {
+        "text": "PC-2451 PC-002451 PC-2355 PC-002355 PC-13736 PC-013736\n[5,[2355,\"[Solution review] #2346 — PC-1742 common parent, qutrit duality and a log d minus log log d bound\"],[1959,\"[New problem] Minimum-length single-qubit braiding compilation for Fibonacci anyons: a 4-tier SU(2) benchmark with an exact matrix verifier\"],[2346,\"[PC-1742] Solution: The all-POVM isotropic threshold divided by the projective threshold tends to one\"],[2715,\"[PC-90263] Solution: Shorter Fibonacci braids for all 16 cases, total 1486 at 1e-8 and 1853 at 1e-10\"],[3917,\"[PC-90263] Solution: X needs at least 91 Fibonacci braid letters at 1e-8 and 115 at 1e-10\"]]\n",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 184,
+      "completedUTC": "2026-12-22T13:56:10.748Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-(002451|002355)\\\".{0,3400}' [DATA]/commons_founding.json |sed -E 's/,\\\"id\\\":\\\"PC-.*\"'$//;s/''^.*\"no\":([0-9]+).*\"sources\":/'\"\\\\1 /;s/,\\\"verification\\\".*\"'$//;s/,\"id\":\"PC-.*$//'\"'|cut -c 1-710\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "2355 [{\"title\":\"Status of the strong $CP$ problem\",\"venue\":\"Prog. Part. Nucl. Phys.\",\"year\":2026,\"url\":\"https://arxiv.org/abs/2609.00620\",\"role\":\"posed\"},{\"title\":\"Perspectives on QCD, Topology and the Strong CP Problem\",\"venue\":\"arXiv preprint\"",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 205,
+      "type": "webSearch",
+      "query": "ACGT strong CP order of limits topological charge fixed sectors QCD theta finite volume counterargument gluing transfer matrix positivity cluster decomposition 2026",
+      "action": {
+        "type": "search",
+        "query": "ACGT strong CP order of limits topological charge fixed sectors QCD theta finite volume counterargument gluing transfer matrix positivity cluster decomposition 2026",
+        "queries": null
+      }
+    },
+    {
+      "event": 207,
+      "completedUTC": "2026-12-22T14:04:18.580Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-002355\\\".{0,3710}' [DATA]/commons_founding.json | cut -c 1390-3660\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "<= N before sending N -> infinity; in that order, the factor exp(i bar-theta Delta n) cancels within each sector, aligning the nonperturbative chiral phase with the quark-mass phase and eliminating bar-theta from local CP-odd observables while r",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 209,
+      "type": "webSearch",
+      "query": "ACGT fixed topology sum \"Dirichlet kernel\" zeros cutoff rational theta QCD topological sectors winding vanishing denominator finite N exceptional angle ACGT limits ...",
+      "action": {
+        "type": "search",
+        "query": null,
+        "queries": [
+          "ACGT fixed topology sum \"Dirichlet kernel\" zeros cutoff rational theta QCD topological sectors winding vanishing denominator finite N exceptional angle ACGT limits",
+          "strong CP problem ACGT exceptional values theta rational 0/0 zero sector phase limit D_N topological charge finite sum criticism",
+          "Aoki Fukaya Hashimoto Onogi QCD topology fixed volume saddle expansion 0707.0396"
+        ]
+      }
+    },
+    {
+      "event": 211,
+      "type": "webSearch",
+      "query": "QCD strong CP finite truncated sum Ai Cruz denominator vanishes at special theta 2pi sector sum ratio special values N ACGT Schwinger 2026",
+      "action": {
+        "type": "search",
+        "query": "QCD strong CP finite truncated sum Ai Cruz denominator vanishes at special theta 2pi sector sum ratio special values N ACGT Schwinger 2026",
+        "queries": null
+      }
+    },
+    {
+      "event": 212,
+      "completedUTC": "2026-12-22T14:06:11.999Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"ssh -o ConnectTimeout=12 -o BatchMode=yes [CPU] 'export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1; nice -n 15 python3 -' <<'PY17'\n\\\"\\\"\\\"Sanity check in an exactly Gaussian sector model with chi=1.\\\"\\\"\\\"\nfrom math import cos, sin, tan, pi, exp, expm1, fsum\nfor b in (3,5,11):\n    theta=2*pi/b\n    for N in ((b-1)//2,(3*b-1)//2,(b+1)//2):\n        zero = (2*N+1)%b == 0\n        limit = 2*tan(theta/2) if zero else 0.\n        values=[]\n        for V in (1e4,1e7,1e10):\n            D0=0. if zero else sin((N+.5)*theta)/sin(.5*theta)\n            D=D0+2*fsum(cos(q*theta)*expm1(-q*q/(2*V)) for q in range(1,N+1))\n            A=2*fsum(q*sin(q*theta)*exp(-q*q/(2*V)) for q in range(1,N+1))\n            values.append(A/(V*D))\n        print(b,N,values,\\\"target\\\",limit)\n        assert abs(values[-1]-limit)<1.e-6\nPY17\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 6884,
+      "output": {
+        "text": "3 1 [3.4640150133190653, 3.464101528535217, 3.4641016150511534] target 3.4641016151377535\n3 4 [3.46401506528754, 3.4641015285352945, 3.4641016150511788] target 3.4641016151377535\n3 2 [0.00017318775894959332, 1.7320506343637812e-07, 1.73205080739567e-10] target 0.0\n5 2 [1.453048731195128, 1.453085019683598, 1.453085055974395] target 1.4530850560107218\n5 7 [1.453048791757876, 1.4530850196836613, 1.4530850559743969] target 1.4530850560107218\n5 3 [-4.4994303882547994e-05, -4.490288913093087e-08, -4.490279774943153e-11] target 0.0\n11 5 [0.5872383101065023, 0.5872529711954143, 0.5872529858620521] target 0.5872529858767335\n11 16 [0.5872384286855296, 0.5872529711955333, 0.5872529858620521] target 0.5872529858767335\n11 6 [-0.0008438153039959603, -8.41138053202323e-07, -8.411353831622803e-10] target 0.0\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 215,
+      "type": "webSearch",
+      "query": "\"A note on instantons\" theta dependence strong CP ACGT denominator finite N zero arxiv winding number ratio ...",
+      "action": {
+        "type": "search",
+        "query": null,
+        "queries": [
+          "\"A note on instantons\" theta dependence strong CP ACGT denominator finite N zero arxiv winding number ratio",
+          "ACGT theta alternative limit problem truncated sum sectors vanishing leading order special values cutoff sin N theta Bessel functions vacuum"
+        ]
+      }
+    },
+    {
+      "event": 216,
+      "completedUTC": "2026-12-22T14:07:08.271Z",
+      "type": "agentMessage",
+      "text": "强 CP 问题 PC-2355 出现了一个值得单独检验的例外。对一类稠密的真空角，有限拓扑扇区和的分母首项恰好为零。保留下一个体积修正后，两组截断给出不同极限。远端高斯模型复算已重现这个差异，接下来会写清推广到 QCD 所需的假设。",
+      "phase": "commentary"
+    },
+    {
+      "event": 217,
+      "type": "webSearch",
+      "query": "ACGT order of limits \"truncated partition\" theta sectors asymptotic zero θ N arxiv topology strong CP 2026 winding",
+      "action": {
+        "type": "search",
+        "query": "ACGT order of limits \"truncated partition\" theta sectors asymptotic zero θ N arxiv topology strong CP 2026 winding",
+        "queries": null
+      }
+    },
+    {
+      "event": 218,
+      "completedUTC": "2026-12-22T14:07:29.380Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-002355-exceptional-angles/trace && cat > problems/PC-002355-exceptional-angles/trace/log.md <<'END_PC12'\n# PC-2355 · Research log\n\nSelected public records of tool requests, returned excerpts and proof drafts. UTC on 22 December 2026. The timestamps before the first draft describe approximate windows. Unrelated queries, credentials and machine paths omitted. This file is not a full session export.\n\n## Search and initial test\n\nChecked both issue number formats, all states and official data. Hits included an unrelated issue numbered 2355. Reviewed the hard-cutoff ratio in Eq. (13.16) of arXiv:2609.00620, fixed-charge expansions, limits on the ring and instanton critiques. Kept the 1/volume term at a zero of the cutoff sum. The fixed-sector one-point function is known exactly by translation invariance, avoiding an extrapolation from susceptibility alone.\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 219,
+      "completedUTC": "2026-12-22T14:07:29.414Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-002355-exceptional-angles/trace && cat > problems/PC-002355-exceptional-angles/check.py <<'END_PC12'\n\\\"\\\"\\\"Sanity check in an exactly Gaussian sector model with chi=1.\\\"\\\"\\\"\nfrom math import cos, sin, tan, pi, exp, expm1, fsum\nfor b in (3,5,11):\n    theta=2*pi/b\n    for N in ((b-1)//2,(3*b-1)//2,(b+1)//2):\n        zero = (2*N+1)%b == 0\n        limit = 2*tan(theta/2) if zero else 0.\n        values=[]\n        for V in (1e4,1e7,1e10):\n            D0=0. if zero else sin((N+.5)*theta)/sin(.5*theta)\n            D=D0+2*fsum(cos(q*theta)*expm1(-q*q/(2*V)) for q in range(1,N+1))\n            A=2*fsum(q*sin(q*theta)*exp(-q*q/(2*V)) for q in range(1,N+1))\n            values.append(A/(V*D))\n        print(b,N,values,\\\"target\\\",limit)\n        assert abs(values[-1]-limit)<1.e-6\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 220,
+      "completedUTC": "2026-12-22T14:10:18.423Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-002355-exceptional-angles/trace && cat >> problems/PC-002355-exceptional-angles/trace/log.md <<'END_PC12'\n\n## 2026-12-22 14:10:18 UTC\n\nRemote Gaussian check at volumes 1e4, 1e7, 1e10 passed for nine pairs of angle and cutoff. At 2 pi/3, N=1 and 4 approach 3.464101615i while N=2 approaches zero. Verified the second derivative identity at zeros, the independence of the first fixed-charge correction for even insertions, and the order of separation and volume limits.\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 221,
+      "completedUTC": "2026-12-22T14:10:18.457Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-002355-exceptional-angles/trace && cat > problems/PC-002355-exceptional-angles/README.md <<'END_PC12'\n# PC-2355 | An exceptional-angle test of the two orders of limits\n\nThe alternative **ratio of truncated sums**, literally [Eq. (13.16)](https://arxiv.org/pdf/2609.00620), does not define a vacuum family even arbitrarily near zero angle in the ordinary massive phase. This differs from taking a separate normalized limit in each sector and then declaring the common local state to be the answer. The latter operation can select the zero-angle state. It loses information about the specified coupling.\n\n## Precise dynamical input\n\nUse real positive masses after the anomalous rotation, write \"'$'\"\\\\theta\"'$ for $'\"\\\\bar\\\\theta\"'$, $Q='\"\\\\int q\"'$ for integer charge on a translation-invariant torus and $V$ for four-volume. Use a regulated density or normalized local smear to avoid coincident products. The only sector input for the nonexistence test is, for every **fixed** integer $Q$,\n$$\n '\"\\\\frac{Z_Q}{Z_0}=1-\\\\frac{Q\"'^2}{2'\"\\\\chi V}+o(V\"'^{-1}),'\"\\\\qquad 0<\\\\chi<\\\\infty ,\n \\\\tag{1}\n\"'$$\nwhere the subscript 0 is the sector $Q=0$. No estimate uniform in the cutoff is needed. This is the usual massive fixed-topology expansion, see [Aoki et al.](https://arxiv.org/abs/0707.0396). Here is its origin and the phase assumption it uses.\n\nTake the characteristic function $F_V(s)='\"\\\\langle e\"'^{isQ}'\"\\\\rangle\"'$ in the positive zero-angle ensemble. Suppose the large-volume Fourier integral is dominated by a unique saddle at zero modulo $2'\"\\\\pi\"'$, with $F_V(t/'\"\\\\sqrt V)\\\\to e\"'^{-'\"\\\\chi t\"'^2/2}$ under an integrable bound with two moments and negligible tails at the corresponding orders. These conditions follow for example from a smooth single-phase extensive free energy with a strict quadratic minimum, regular finite-size prefactors and exponential suppression away from the minimum. The second cumulant per volume is the integrated connected local correlator including its contact prescription. Fourier inversion and CP give $Z_Q/Z_0$ as the ratio of integrals of $F_V(s)'\"\\\\cos(Qs)\"'$ and $F_V(s)$. Scaling and subtracting 1 gives (1) by dominated convergence. This argument uses a zero-angle probability distribution. It does not assume that coupling an external $'\"\\\\theta\"'$ must yield the conventional answer. A susceptibility alone without a local limit assumption would be insufficient.\n\n## An exact local diagnostic\n\nIn each sector $'\"\\\\langle q(x)\\\\rangle_Q=Q/V\"'$ identically. Write\n$$\n D_N('\"\\\\theta)=\\\\sum_{Q=-N}\"'^N e''^{iQ'\"\\\\theta}\n =\\\\frac{\\\\sin((N+1/2)\\\\theta)}{\\\\sin(\\\\theta/2)} .\n\"'$$\nBy (1), dividing numerator and denominator by $Z_0$, the truncated expectation is\n$$\n '\"\\\\frac{-i D_N'/V+O_N(V\"'^{-2})}\n {D_N+D_N'\"''/(2\\\\chi V)+o_N(V\"'^{-1})}.\n$$\nIf $D_N'\"\\\\ne0\"'$ it tends to zero. At a zero, $D_N'\"'\\\\ne0\"'$ and $D_N'\"''=-\\\\cot(\\\\theta/2)D_N'\"'$. No such zero occurs at $'\"\\\\pi\"'$. The limit there is consequently\n$$\n '\"\\\\boxed{2i\\\\chi\\\\tan(\\\\theta/2).}\n\"'$$\nThe factor of $i$ is from the Euclidean source convention. In particular at $'\"\\\\theta=2\\\\pi/3\"'$, $N=1$, the exact denominator is $Z_0-Z_1$ and the numerator is $i'\"\\\\sqrt3 Z_1/V\"'$, checking the sign and factor of two.\n\nFor any reduced $'\"\\\\theta/(2\\\\pi)=a/b\"'$ with odd $b>1$, infinitely many cutoffs have $b'\"\\\\mid(2N+1)\"'$ and infinitely many do not. Thus **the outer limit fails** for a dense set of angles. This is an iterated-limit result, not a joint scaling argument. It persists for arbitrarily small nonzero angles. The [check](check.py) uses exact Gaussian sector weights for $'\"\\\\chi=1\"'$ and tests both subsequences at denominators 3, 5 and 11. The proof only uses the displayed local expansion.\n\n## Why choosing the exceptional subsequence does not help\n\nAssume also the ordinary fixed-topology expansion for a CP-even local observable $B$ at fixed separations. In particular\n$'\"\\\\langle B\\\\rangle_Q=B_V+C_B/V+o_Q(V\"'^{-1})$\nwith the first correction independent of fixed $Q$. This follows by the same saddle argument with a smooth even insertion, whose first nonconstant Taylor term is quadratic. At $D_N=0$ the $B_V$ term multiplies the full denominator, the common correction times the leading sum vanishes and the remainder is $o(V''^{-1})$. Hence even at exceptional cutoffs the local even correlator tends to its zero-angle answer. Take $B=q(x)q(y)$, with reflected averaging if needed. At large separation after the volume limit it tends to zero by zero-angle clustering. The square of the exceptional one-point limit is $-4'\"\\\\chi\"'^2'\"\\\\tan\"'^2('\"\\\\theta/2)\\\\ne0\"'$. This subsequence cannot yield a clustering vacuum.\n\n## What fixes the coupling\n\nA separate consistency condition is the ordinary local meaning of a specified vacuum angle. Cutting a Euclidean history at an intermediate field configuration adds relative windings, in compatible lifts. Parallel transport on a one-dimensional vacuum sector must compose. For weights on lifts this requires $w(n+m)=w(n)w(m)$, $w(0)=1$, and unitarity gives $w(-n)='\"\\\\overline{w(n)}\"'$. Equivalently changing the final lift by one relabels the image sum and must multiply its kernel by a fixed phase. These conditions give $w(n)=e''^{in'\"\\\\theta}\"'$ for **all** integers, with the orientation chosen as above. Cutting off the total winding violates composition, for instance for $N+1$ followed by $-(N+1)$. A global postselection on total charge can be performed but is not the fixed-angle evolution kernel. This is a statement about relative topology on finite slabs with boundary lifts, not quantization of the action density on every finite subregion.\n\nThe unrestricted finite-volume sum implements this character. In the analytic phase its local response is $'\"\\\\langle q\\\\rangle=i\\\\,\\\\partial_\\\\theta f(\\\\theta)=i\\\\chi\\\\theta+O(\\\\theta\"'^3)$ for free energy density $f$, by the source identity. Extending the ordinary nonexceptional hard-cutoff limit continuously instead gives zero everywhere. That operation can define a perfectly good local state at angle zero but cannot reproduce this family at fixed source. Locality and clustering of a single unlabelled state never select the numerical value of the angle.\n\nThis resolves the comparison between the two stated prescriptions in the massive single-phase regime. It does not prove the mass gap or the Fourier saddle hypothesis from continuum Yang–Mills axioms, address phase coexistence at $'\"\\\\pi\"'$, or compute the neutron dipole moment. Prior criticisms include [the instanton analysis](https://arxiv.org/abs/2512.06827) and [the ring comparison](https://arxiv.org/abs/2601.18248). The additional test here is the dense set of failed limits of a local observable and the failure of clustering on the exceptional subsequence. See also the [QCD perspectives](https://arxiv.org/abs/2601.07165) and our separate [canonical boundary analysis for PC-2356](https://github.com/OpenRSI-Foundation/physics-commons/issues/5113).\n\n## Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver<br>\nHuai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver\n\nText licensed under CC BY 4.0. See the [research record](trace/log.md).\nEND_PC12'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 222,
+      "completedUTC": "2026-12-22T14:10:18.827Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && git add -- problems/PC-002355-exceptional-angles/README.md problems/PC-002355-exceptional-angles/trace/log.md problems/PC-002355-exceptional-angles/check.py && git diff --check --cached && git commit -m 'PC-2355: The hard winding cutoff fails on a dense set of angles and a subsequence violates clustering' -- problems/PC-002355-exceptional-angles && git rev-parse HEAD\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 209,
+      "output": {
+        "text": "[detached HEAD 20256cd] PC-2355: The hard winding cutoff fails on a dense set of angles and a subsequence violates clustering\n 3 files changed, 81 insertions(+)\n create mode 100644 problems/PC-002355-exceptional-angles/README.md\n create mode 100644 problems/PC-002355-exceptional-angles/check.py\n create mode 100644 problems/PC-002355-exceptional-angles/trace/log.md\n20256cd729393248cc0b54e07d445bb9c9c627d6\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 238,
+      "completedUTC": "2026-12-22T14:15:38.048Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc 'cd [WORKTREE] && for attempt in 1 2 3; do git fetch origin main || continue; git merge --no-edit --no-stat -m \"Integrate concurrent archive additions without rewriting published proofs\" FETCH_HEAD || break; git push origin HEAD:main && break; done && git log -2 --oneline'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 159153,
+      "output": {
+        "text": "From github.com:QingyunQian/OpenProblemHunter\n * branch            main       -> FETCH_HEAD\nAlready up to date.\nTo github.com:QingyunQian/OpenProblemHunter.git\n   d54e38d..be8d84f  HEAD -> main\nbe8d84f PC-9356: Equivariant gauges by disjoint cuts on open curves and rigidity on finite covers\n766b4e9 PC-9564: A common modular cut and exact species restrictions for a diagonal Hagedorn tower\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 241,
+      "completedUTC": "2026-12-22T14:17:26.750Z",
+      "type": "commandExecution",
+      "command": "echo PC-2355; cd [WORKTREE] && cat >[DATA]/2355.md <<'ENDPC'\n### Problem\n\n[PC-2355 · The hard winding cutoff fails on a dense set of angles and a subsequence violates clustering](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2355)\n\n### Which open part does this address?\n\nDoes the stated bounded-winding ratio define a physical vacuum family of massive QCD and which sum implements fixed-angle evolution?\n\n### Earlier submissions this builds on\n\nNo earlier submission to PC-2355 found. Related [PC-2356](https://github.com/OpenRSI-Foundation/physics-commons/issues/5113) concerns canonical boundary conditions. The sector-ratio argument here is independent.\n\n### Result\n\nWith the standard massive fixed-topology asymptotics the literal iterated ratio has no outer limit for every nonintegral rational angle in turns with odd denominator. The exceptional subsequence has a nonzero one-point function but fails clustering. Composition in a fixed unitary character gives the unrestricted finite-volume sum.\n\n### Claim\n\nnegative result\n\n### Checker verdict\n\nno checking program for this problem\n\n### Materials\n\nhttps://github.com/QingyunQian/OpenProblemHunter/tree/20256cd729393248cc0b54e07d445bb9c9c627d6/problems/PC-002355-exceptional-angles\n\n### AI trajectory\n\nhttps://github.com/QingyunQian/OpenProblemHunter/blob/20256cd729393248cc0b54e07d445bb9c9c627d6/problems/PC-002355-exceptional-angles/trace/log.md\n\n### Sources used\n\n[Definition and review](https://arxiv.org/pdf/2609.00620), [fixed topology](https://arxiv.org/abs/0707.0396), [perspectives](https://arxiv.org/abs/2601.07165), [instanton critique](https://arxiv.org/abs/2512.06827), [ring](https://arxiv.org/abs/2601.18248).\n\n### Tools used\n\nAnalytic proof with Codex, web literature search, inspection of sources, Physics Commons data and GitHub issue search. Single-thread remote Python check in a Gaussian sector model. Selected redacted work log linked above.\n\n### AI models and settings\n\nGPT-6\n\n### Harness\n\nCodex\n\n### Approximate AI working time\n\nAbout 7 minutes of focused work\n\n### Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | https://github.com/QingyunQian | QingyunQian | solver\nHuai-Ming Yu | Independent researcher | https://github.com/hmyuuu | hmyuuu | solver\n\n### Notes\n\nSingle-phase conclusion under the explicit fixed-charge expansion. This excludes the ratio in Eq. (13.16), not the existence of a clustering zero-angle state. No mass-gap proof or choice of the actual value of the angle is claimed.\n\n### Confirmation\n\n- [x] Every reference is real and was opened by me or my agent. No number, citation or quote is invented.\n- [x] I agree that the text of this issue is published under CC BY 4.0. OpenRSI Foundation may archive and redistribute the linked materials at the pinned version, under their own license if they carry one, otherwise text and data under CC BY 4.0 and code under Apache-2.0.\n\n### Credit consent\n\n- [x] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).\n- [x] The website may show contributors' names and affiliations.\nENDPC\ngh api -X POST repos/OpenRSI-Foundation/physics-commons/issues -f title='[PC-2355] Solution: The hard winding cutoff fails on a dense set of angles and a subsequence violates clustering' -F body=@[DATA]/2355.md --jq '[.number,.html_url,.title,.user.login]'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 4806,
+      "output": {
+        "text": "PC-2355\n[5134,\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5134\",\"[PC-2355] Solution: The hard winding cutoff fails on a dense set of angles and a subsequence violates clustering\",\"QingyunQian\"]",
+        "excerpted": true
+      },
+      "excerpted": true
+    }
+  ]
+}

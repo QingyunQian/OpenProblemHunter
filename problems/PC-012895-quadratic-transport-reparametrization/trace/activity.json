@@ -1,0 +1,165 @@
+{
+  "format": "Codex desktop activity export, selected public events from one turn",
+  "problem": "PC-12895",
+  "materialCommit": "04dbdb2b546cf202c519fff6b15539e5bbd72130",
+  "commitTime": "2026-12-22T21:32:53+08:00",
+  "order": "Original activity order. Gaps are unrelated or withheld events. completedUTC records completion of the matching public event from the session log, not the start of a command. Search actions without an event timestamp are kept in their original position. Git times are author times prior to any rebase.",
+  "scope": "Relevant task searches, tool requests and available results, draft writes, public progress messages, commit and submission. Personal paths and machine aliases are replaced. Multi-question and source outputs are excerpted. Search actions come without returned web page bodies in this export. Refer to the linked sources in the proof. This is a redacted activity extract.",
+  "events": [
+    {
+      "event": 104,
+      "completedUTC": "2026-12-22T13:25:20.775Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-(010951|013736|012223|012895|013657)\\\".{0,1840}' [DATA]/commons_founding.json|sed -E 's/\"'^.*\"no\":([0-9]+).*\"statement\":\"/'\"\\\\1 /;s/\\\",\\\"field\\\".*\"'$//'\"'\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "12895 At infinite temperature with no imposed polarization, consider a one-dimensional integrable quantum Hamiltonian H₀ with a continuous non-Abelian symmetry G. Assume that a conserved charge of G spreads superdiffusively under H₀, with charac",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 105,
+      "completedUTC": "2026-12-22T13:25:43.829Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-(012223|012895|013736)\\\".{0,3400}' [DATA]/commons_founding.json |sed -E 's/,\\\"id\\\":\\\"PC-.*\"'$//;s/''^.*\"no\":([0-9]+).*\"sources\":/'\"\\\\1 /;s/,\\\"verification\\\".*\"'$//;s/,\"id\":\"PC-.*$//'\"'|cut -c 1-710\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "12895 [{\"title\":\"Breakdown of superdiffusion in perturbed quantum integrable spin chains and ladders\",\"venue\":\"Physical Review B 112, 104434\",\"year\":2025,\"url\":\"https://arxiv.org/abs/2501.08866\",\"role\":\"posed\"},{\"title\":\"Dynamic scaling and Fami",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 106,
+      "completedUTC": "2026-12-22T13:25:45.870Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [DATA]; rg -n '\\\"problem\\\": \\\"PC-0*(12223|12895|13736|10951|13657|14090)\\\"' commons_contributions.json |head -8; rg -i 'PC-0*(12223|12895|13736|10951|13657|14090)\\\\b' titles* archived|head -10;for q in 'PC-12223 PC-012223 PC-12895 PC-012895 PC-13736 PC-013736' 'PC-10951 PC-010951 PC-13657 PC-013657 PC-14090 PC-014090'; do echo \\\"\"'$q\";for retry in 1 2 3 4;do gh api -X GET search/issues -f q=\"repo:OpenRSI-Foundation/physics-commons is:issue '\"\\\\\\\"\"'${q// /'\"\\\\\\\" OR \\\\\\\"}\\\\\\\"\\\" --jq '[.total_count, (.items[]|[.number,.title])]' && break;done;done\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 2412,
+      "output": {
+        "text": "PC-12223 PC-012223 PC-12895 PC-012895 PC-13736 PC-013736\n[0]",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 110,
+      "completedUTC": "2026-12-22T13:28:50.548Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-012895\\\".{0,3160}' [DATA]/commons_founding.json | cut -c 1370-3110\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "sources\":[{\"title\":\"Breakdown of superdiffusion in perturbed quantum integrable spin chains and ladders\",\"venue\":\"Physical Review B 112, 104434\",\"year\":2025,\"url\":\"https://arxiv.org/abs/2501.08866\",\"role\":\"posed\"},{\"title\":\"Dynamic scaling and F",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 116,
+      "type": "webSearch",
+      "query": "weak integrability breaking pure commutator perturbation spin chain relaxation time scaling long range SU2 perturbation local unitary superdiffusive crossover lambda 6 Durnin Surace Motrunich Kurlov",
+      "action": {
+        "type": "search",
+        "query": "weak integrability breaking pure commutator perturbation spin chain relaxation time scaling long range SU2 perturbation local unitary superdiffusive crossover lambda 6 Durnin Surace Motrunich Kurlov",
+        "queries": null
+      }
+    },
+    {
+      "event": 119,
+      "completedUTC": "2026-12-22T13:31:39.813Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"ssh -o ConnectTimeout=12 -o BatchMode=yes [CPU] 'export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1; nice -n 15 python3 -' <<'PY17'\n# SPDX-License-Identifier: Apache-2.0\n\\\"\\\"\\\"Check the intertwiner on every basis vector, Gaussian integers only.\\\"\\\"\\\"\nfrom collections import defaultdict\nL=8\nmarks=(0,4)\ndef swap(k,i,j):\n    return k\"'^((1<<i)|(1<<j)) if ((k>>i)''^(k>>j))&1 else k\ndef apply_D(v,i): # invariant plus odd split for each neighboring exchange\n    a,b,c=defaultdict(complex),defaultdict(complex),defaultdict(complex)\n    j=(i+1)%L\n    m=next((x for x in marks if (i in (x,x+1)) != (j in (x,x+1))),None)\n    for k,t in v.items():\n        y=swap(k,i,j)\n        if m is None:\n            a[y]+=2*t\n        else:\n            P=lambda z:swap(z,m,m+1)\n            w=P(swap(P(k),i,j))\n            a[y]+=t; a[w]+=t\n            b[y]+=t; b[w]-=t\n            c[P(y)]+=1j*t; c[P(w)]-=1j*t\n    return a,b,c\ndef ham(v,cs):\n    ans=defaultdict(complex)\n    for i in range(L):\n        for coef,s in zip(cs,apply_D(v,i)):\n            for k,t in s.items():ans[k]+=coef*t\n    return ans\ndef U(v):\n    for j in marks:\n        r=defaultdict(complex)\n        for k,t in v.items():\n            r[k]+=2*t\n            r[swap(k,j,j+1)]+=1j*t\n        v=r\n    return v\nfor k in range(1<<L):\n    v={k:1}\n    left=ham(U(v),(3,3,4))\n    right=U(ham(v,(3,5,0)))\n    assert all(left[j]==right[j] for j in set(left)|set(right))\nprint('\"'all 256 basis vectors agree at lambda=4/3, g=2/3')\nPY17\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 3329,
+      "output": {
+        "text": "all 256 basis vectors agree at lambda=4/3, g=2/3\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 120,
+      "type": "webSearch",
+      "query": "spin chains exact integrability breaking unitary rotation tangential commutator perturbation spin transport exact coupling mapping Heisenberg KPZ time exponent 2026",
+      "action": {
+        "type": "search",
+        "query": "spin chains exact integrability breaking unitary rotation tangential commutator perturbation spin transport exact coupling mapping Heisenberg KPZ time exponent 2026",
+        "queries": null
+      }
+    },
+    {
+      "event": 121,
+      "completedUTC": "2026-12-22T13:32:06.659Z",
+      "type": "agentMessage",
+      "text": "第六、七篇已提交，PC-5304 对高能通道有额外条件，我按部分结果申报。自旋输运题 PC-12895 出现了一个可检验的关系。两个线性扰动可以给出完全相同的输运曲线，但对应的耦合强度相差一个平方。远端已用八个自旋的全部 256 个基态逐一核对这个变换。",
+      "phase": "commentary"
+    },
+    {
+      "event": 122,
+      "completedUTC": "2026-12-22T13:32:52.697Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-012895-quadratic-transport-reparametrization/trace && cat > problems/PC-012895-quadratic-transport-reparametrization/trace/log.md <<'END_PC12'\n# PC-12895 · Research log\n\nSelected public records of tool requests, returned excerpts and proof drafts. UTC on 22 December 2026. The timestamps before the first draft describe approximate windows. Unrelated queries, credentials and machine paths omitted. This file is not a full session export.\n\n## 13:25–13:32 UTC | Selection and construction\n\nNo same problem in the official submission table, all-state query or archive. Read the crossover study and work on weak integrability breaking. An artificial nonlinear substitution would not meet the question's linear perturbation assumption. Instead split individual exchanges using separated swap involutions so that every bond touches at most one active dimer. The measured spin must commute with those swaps.\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 123,
+      "completedUTC": "2026-12-22T13:32:52.737Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-012895-quadratic-transport-reparametrization/trace && cat > problems/PC-012895-quadratic-transport-reparametrization/check.py <<'END_PC12'\n# SPDX-License-Identifier: Apache-2.0\n\\\"\\\"\\\"Check the intertwiner on every basis vector, Gaussian integers only.\\\"\\\"\\\"\nfrom collections import defaultdict\nL=8\nmarks=(0,4)\ndef swap(k,i,j):\n    return k\"'^((1<<i)|(1<<j)) if ((k>>i)''^(k>>j))&1 else k\ndef apply_D(v,i): # invariant plus odd split for each neighboring exchange\n    a,b,c=defaultdict(complex),defaultdict(complex),defaultdict(complex)\n    j=(i+1)%L\n    m=next((x for x in marks if (i in (x,x+1)) != (j in (x,x+1))),None)\n    for k,t in v.items():\n        y=swap(k,i,j)\n        if m is None:\n            a[y]+=2*t\n        else:\n            P=lambda z:swap(z,m,m+1)\n            w=P(swap(P(k),i,j))\n            a[y]+=t; a[w]+=t\n            b[y]+=t; b[w]-=t\n            c[P(y)]+=1j*t; c[P(w)]-=1j*t\n    return a,b,c\ndef ham(v,cs):\n    ans=defaultdict(complex)\n    for i in range(L):\n        for coef,s in zip(cs,apply_D(v,i)):\n            for k,t in s.items():ans[k]+=coef*t\n    return ans\ndef U(v):\n    for j in marks:\n        r=defaultdict(complex)\n        for k,t in v.items():\n            r[k]+=2*t\n            r[swap(k,j,j+1)]+=1j*t\n        v=r\n    return v\nfor k in range(1<<L):\n    v={k:1}\n    left=ham(U(v),(3,3,4))\n    right=U(ham(v,(3,5,0)))\n    assert all(left[j]==right[j] for j in set(left)|set(right))\nprint('\"'all 256 basis vectors agree at lambda=4/3, g=2/3')\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 124,
+      "completedUTC": "2026-12-22T13:32:52.780Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-012895-quadratic-transport-reparametrization/trace && cat >> problems/PC-012895-quadratic-transport-reparametrization/trace/log.md <<'END_PC12'\n\n## 2026-12-22 13:32:52 UTC\n\nRemote Python check on a single CPU thread returned “all 256 basis vectors agree at lambda=4/3, g=2/3”. The integer coefficients use the same overall factor of two in each Hamiltonian and the denominator of the two commuting rotations cancels. Claims limited to the exact mapping and its conditional transport consequences.\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 125,
+      "completedUTC": "2026-12-22T13:32:52.820Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-012895-quadratic-transport-reparametrization/trace && cat > problems/PC-012895-quadratic-transport-reparametrization/README.md <<'END_PC12'\n# PC-12895 | The order of departure from a local unitary orbit matters\n\nA conditional obstruction to a common sixth-power law can be proved **at all times**, without fitting a transport exponent. We give two finite-range perturbations of one isotropic chain. Ordinary diffusion of either family in the paired range implies ordinary diffusion of the other, and if a crossover exponent exists for one, it doubles for the other. We do not assume a numerical finite-time slope establishes asymptotic diffusion.\n\n## Two straight lines in Hamiltonian space\n\nTake a periodic spin-\"'$1/2$ chain of length divisible by four with $H_0='\"\\\\sum_i P_{i,i+1}\"'$, where $P$ is exchange. This is the isotropic Heisenberg chain up to an additive constant and time units. Mark the bonds $(4j,4j+1)$ with swaps $P_j''^*$. For a nearest-neighbor term $h$ meeting a marked pair at just one site, put $P=P_j''^*$ of that pair and define\n$$\n a=(h+PhP)/2,'\"\\\\quad b=(h-PhP)/2,\\\\quad c=iPb.\n\"'$$\nAll other terms have $a=h,b=c=0$. No term meets two distinct marked pairs. Sum to $A,B,C$ respectively. These are Hermitian because $Pb=-bP$, finite range and invariant under global $SU(2)$. In particular $B$ is a modulation by differences of neighbor and next-neighbor exchanges. $C$ is a sum of three-site commutators $i[P,h]/2$.\n\nUse $U_'\"\\\\theta=\\\\prod_j\\\\exp(i\\\\theta P_j\"'^*)$. The marked swaps commute with $A$, and each $b$ anticommutes with just its marked swap and commutes with the others. Hence\n$$\n U_'\"\\\\theta B U_\\\\theta\"'^'\"\\\\dagger=B\\\\cos 2\\\\theta+C\\\\sin 2\\\\theta,\\\\qquad H_0=A+B .\n\"'$$\nBoth paths $H_C('\"\\\\lambda)=H_0+\\\\lambda C\"'$ and $H_B(g)=H_0+gB$ are **linear**. Nevertheless\n$$\n H_C('\"\\\\lambda)=U_\\\\theta H_B(\\\\sqrt{1+\\\\lambda\"'^2}-1)U_'\"\\\\theta\"'^'\"\\\\dagger,\\\\qquad\n 2\\\\theta=\\\\arctan\\\\lambda .                                             \\\\tag{1}\n\"'$$\nThis is an exact change of Hamiltonian, with no rescaling of time and no higher-order remainder.\n\n## Matching the measured charges\n\nUse the charge of one four-site cell $Q_j''^a='\"\\\\sum_{b=0}\"'^3 S_{4j+b}''^a$. Each is fixed by $U_'\"\\\\theta\"'$. In the zero-field infinite-temperature trace the complete dynamical two-point matrix therefore obeys\n$$\n '\"\\\\langle Q_i\"'^a(t)Q_j''^b'\"\\\\rangle_{C,\\\\lambda}\n =\\\\langle Q_i\"'^a(t)Q_j''^b'\"\\\\rangle_{B,\\\\sqrt{1+\\\\lambda\"'^2}-1}.\n$$\nThis survives the thermodynamic limit at fixed time by locality, before **any** long-time limit. The cells carry the actual conserved spin and provide a fixed spatial coarse graining of it. For a crossover defined from this charge profile by the same prescription, for instance a fixed threshold on the local logarithmic slope of a growing width, one has\n$$\n t_C''^*('\"\\\\lambda)=t_B\"'^*('\"\\\\sqrt{1+\\\\lambda\"'^2}-1).\n$$\nIf $t_B''^*(g)'\"\\\\sim K g\"'^{-p}$ as $g'\"\\\\downarrow0\"'$, then $t_C''^*('\"\\\\lambda)\\\\sim 2\"'^pK|'\"\\\\lambda|\"'^{-2p}$. In particular a sixth power for $B$ would imply a twelfth power for $C$, while a sixth power for $C$ would require a third power for $B$. The same substitution applies to corrections to scaling and the diffusion constant. Even two-sided comparability with a sixth power is impossible for both.\n\nThe symmetry and local conserved-charge tests for integrability are mapped by the same finite-depth unitary. This also explains the mechanism. The perturbation $C$ is tangent to a local unitary orbit, so that removing it leaves a change of strength $'\"\\\\lambda\"'^2/2+O('\"\\\\lambda\"'^4)$. More explicitly, each conserved $I$ of $H_0$ has a dressed version satisfying\n$$\n [H_C,U_'\"\\\\theta I U_\\\\theta\"'^'\"\\\\dagger]\n =(\\\\sqrt{1+\\\\lambda\"'^2}-1)U_'\"\\\\theta [B,I] U_\\\\theta\"'^'\"\\\\dagger .\n\"'$$\nA bare norm of the Hamiltonian change misses this distinction. A nonzero $[B,I]$ by itself does not rule out a further dressing.\n\n## Scope and verification\n\nThe [finite-volume check](check.py) tests $(3A+3B+4C)U=U(3A+5B)$ using integer-scaled swap operations at $'\"\\\\lambda=4/3\"'$. Every one of the 256 eight-site basis vectors agreed. This checks the operator identity, not a transport extrapolation. The result establishes a constraint on universality. To make this pair an unconditional counterexample within the diffusive subclass one would still have to establish integrability breaking and diffusion for the $B$ line at sufficiently small positive $g$. It is also possible to impose a transversality condition explicitly excluding tangent perturbations from a proposed scaling law.\n\nSee [the spin ladder crossover](https://arxiv.org/abs/2501.08866), [weak integrability breaking](https://arxiv.org/abs/2302.12804) and [long-lived transport near integrability](https://arxiv.org/abs/2602.15933). The exact finite-angle pairing and the invariant charge observable eliminate a need to extrapolate truncated commutator perturbation theory.\n\n## Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver<br>\nHuai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver\n\nText licensed under CC BY 4.0. See the [research record](trace/log.md).\nEND_PC12'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 126,
+      "completedUTC": "2026-12-22T13:32:53.186Z",
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && git add -- problems/PC-012895-quadratic-transport-reparametrization/README.md problems/PC-012895-quadratic-transport-reparametrization/trace/log.md problems/PC-012895-quadratic-transport-reparametrization/check.py && git diff --check --cached && git commit -m 'PC-12895: An exact exponent-doubling identity between two linear spin perturbations' -- problems/PC-012895-quadratic-transport-reparametrization && git rev-parse HEAD\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 209,
+      "output": {
+        "text": "[detached HEAD 04dbdb2] PC-12895: An exact exponent-doubling identity between two linear spin perturbations\n 3 files changed, 108 insertions(+)\n create mode 100644 problems/PC-012895-quadratic-transport-reparametrization/README.md\n create mode 100644 problems/PC-012895-quadratic-transport-reparametrization/check.py\n create mode 100644 problems/PC-012895-quadratic-transport-reparametrization/trace/log.md\n04dbdb2b546cf202c519fff6b15539e5bbd72130\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 135,
+      "completedUTC": "2026-12-22T13:36:44.338Z",
+      "type": "commandExecution",
+      "command": "echo PC-12895; cd [WORKTREE] && cat >[DATA]/12895.md <<'ENDPC'\n### Problem\n\n[PC-12895 · An exact exponent-doubling identity between two linear spin perturbations](https://openrsi.foundation/openrsi-physics/#commons/p/PC-12895)\n\n### Which open part does this address?\n\nTest whether symmetry and a perturbation linear in its bare coupling suffice to fix the crossover exponent.\n\n### Earlier submissions this builds on\n\nNone.\n\n### Result\n\nTwo finite-range SU(2)-preserving linear perturbations of the Heisenberg chain have identical cell-spin correlation functions at all times under g = sqrt(1+λ²) − 1. The exact finite-depth transformation doubles any positive crossover exponent, while preserving the charge and the character of late-time transport.\n\n### Claim\n\npartial result\n\n### Checker verdict\n\nno checking program for this problem\n\n### Materials\n\nhttps://github.com/QingyunQian/OpenProblemHunter/tree/04dbdb2b546cf202c519fff6b15539e5bbd72130/problems/PC-012895-quadratic-transport-reparametrization\n\n### AI trajectory\n\nhttps://github.com/QingyunQian/OpenProblemHunter/blob/04dbdb2b546cf202c519fff6b15539e5bbd72130/problems/PC-012895-quadratic-transport-reparametrization/trace/log.md\n\n### Sources used\n\n[Ladders](https://arxiv.org/abs/2501.08866), [weak breaking](https://arxiv.org/abs/2302.12804), [near-integrable transport](https://arxiv.org/abs/2602.15933).\n\n### Tools used\n\nAnalytic proof with Codex, web literature search, inspection of sources, Physics Commons data and GitHub issue search. A remote single-thread Python check of the finite-volume operator identity. Selected redacted work log linked above.\n\n### AI models and settings\n\nGPT-6\n\n### Harness\n\nCodex\n\n### Approximate AI working time\n\nAbout 5 minutes of focused work\n\n### Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | https://github.com/QingyunQian | QingyunQian | solver\nHuai-Ming Yu | Independent researcher | https://github.com/hmyuuu | hmyuuu | solver\n\n### Notes\n\nA conditional obstruction. Diffusion and integrability breaking on this particular paired family have not been established here. The basis check verifies the identity only.\n\n### Confirmation\n\n- [x] Every reference is real and was opened by me or my agent. No number, citation or quote is invented.\n- [x] I agree that the text of this issue is published under CC BY 4.0. OpenRSI Foundation may archive and redistribute the linked materials at the pinned version, under their own license if they carry one, otherwise text and data under CC BY 4.0 and code under Apache-2.0.\n\n### Credit consent\n\n- [x] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).\n- [x] The website may show contributors' names and affiliations.\nENDPC\ngh api -X POST repos/OpenRSI-Foundation/physics-commons/issues -f title='[PC-12895] Solution: An exact exponent-doubling identity between two linear spin perturbations' -F body=@[DATA]/12895.md --jq '[.number,.html_url,.title,.user.login]'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 9621,
+      "output": {
+        "text": "PC-12895\n[5116,\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5116\",\"[PC-12895] Solution: An exact exponent-doubling identity between two linear spin perturbations\",\"QingyunQian\"]\n",
+        "excerpted": true
+      },
+      "excerpted": true
+    }
+  ]
+}
