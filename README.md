@@ -17,15 +17,18 @@ Solutions are grouped by the fields of the [OpenPhysics-Bench leaderboard](https
 
 | Field | Accepted | Grade A | Under review |
 | :--- | ---: | ---: | ---: |
-| [Quantum information](#quantum-information) | 235 | 42 | 105 |
-| [Condensed matter](#condensed-matter) | 115 | 12 | 49 |
-| [Dynamics & math. physics](#dynamics--math-physics) | 57 | 11 | 40 |
-| [Fluids, plasmas & gravity](#fluids-plasmas--gravity) | 65 | 5 | 17 |
-| [Atomic, optical & fields](#atomic-optical--fields) | 60 | 4 | 28 |
+| [Quantum Information & Quantum Computation](#quantum-information--quantum-computation) | 172 | 38 | 84 |
+| [Quantum physics](#quantum-physics) | 63 | 4 | 21 |
+| [Atomic & optical](#atomic--optical) | 38 | 2 | 10 |
+| [Condensed matter](#condensed-matter) | 54 | 5 | 20 |
+| [Statistical & soft matter](#statistical--soft-matter) | 65 | 7 | 29 |
+| [Math physics & dynamics](#math-physics--dynamics) | 68 | 11 | 42 |
+| [Gravitation & cosmology](#gravitation--cosmology) | 50 | 5 | 15 |
+| [High energy & nuclear](#high-energy--nuclear) | 22 | 2 | 18 |
 | [Packings & geometry](#packings--geometry) | 7 | 0 | 1 |
 | [Biophysics & interdisciplinary](#biophysics--interdisciplinary) | 9 | 0 | 3 |
 
-## Quantum information
+## Quantum Information & Quantum Computation
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
@@ -36,20 +39,49 @@ Solutions are grouped by the fields of the [OpenPhysics-Bench leaderboard](https
 | [PC&#8209;90420](problems/PC-090420-hadamard-regularized-rom/) | **How magic is the H state?** Its regularized robustness of magic lies between 1.27614 and 1.28364. | Grade&nbsp;A |
 | [PC&#8209;2114](problems/PC-002114-parallel-counterexample/) | **Parallel repetition fails.** Two uses of an explicit channel in non-local quantum computation cost a single Bell pair. | Grade&nbsp;A |
 | [PC&#8209;90072](problems/PC-090072-h33-distance/) | **Exact distances of qLDPC codes.** Thirteen code distances are settled, including 18 for the [[2970,1188]] lifted-product code. | Grade&nbsp;A |
+
+## Quantum physics
+
+| Problem | Result | Status |
+| :--- | :--- | :--- |
 | [PC&#8209;13959](problems/PC-013959-self-dual-kicked-ising-odd-time-sff/) | **Spectral statistics of the kicked Ising chain.** Higher moments of the spectral form factor saturate at odd times in the self-dual chain. | Grade&nbsp;A |
+| [PC&#8209;90208](problems/PC-090208-gap-sdp/) | **A convergent bound on spectral gaps.** The local translation-invariant gap SDP converges at rate O(log n / n) for injective MPS spin chains. | Grade&nbsp;A |
+| [PC&#8209;1201](problems/PC-001201-cut-dependence/) | **Where to put the Heisenberg cut.** Exact criteria for the cut, and sharp support thresholds, for two friends and one Wigner. | Grade&nbsp;B |
+| [PC&#8209;3066](problems/PC-003066-exact-scar-towers-forced-invariant-sectors/) | **Exact scar towers.** Fixed-range irreducibility is fully characterized, and exact scar towers force exponentially many invariant blocks. | Grade&nbsp;B |
+| [PC&#8209;4574](problems/PC-004574-interacting-fermion-upo-scarring/) | **Scars of unstable orbits.** Unstable periodic orbits scar thermal eigenstates of an interacting fermion lattice model. | Grade&nbsp;B |
+
+## Atomic & optical
+
+| Problem | Result | Status |
+| :--- | :--- | :--- |
+| [PC&#8209;11081](problems/PC-011081-reciprocal-thermal-rotor/) | **A torque from thermal light.** A reciprocal axisymmetric rotor in a non-axisymmetric enclosure feels a steady thermal torque. | Grade&nbsp;A |
+| [PC&#8209;3614](problems/PC-003614-nonreciprocal-kirchhoff-bounds/) | **Limits on breaking Kirchhoff’s law.** Maxwell bounds on how far absorption and emission can differ in a body of given volume. | Grade&nbsp;B |
+| [PC&#8209;1963](problems/PC-001963-vector-maxwell-landscape/) | **Where light localizes.** A polarization-dependent localization landscape for 3D electromagnetic waves in dense dielectrics. | Grade&nbsp;B |
+| [PC&#8209;12504](problems/PC-012504-chiral-edge-phase-locked-comb/) | **Frequency combs on a topological edge.** Phase-locked optical frequency combs on the chiral edge of a photonic Haldane lattice. | Grade&nbsp;B |
+| [PC&#8209;11833](problems/PC-011833-four-phase-wigner/) | **Seeing Wigner negativity.** A four-phase negativity witness that tolerates finite recoil, with a calibrated one-percent test. | Grade&nbsp;B |
 
 ## Condensed matter
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
 | [PC&#8209;10557](problems/PC-010557-3d-fermionic-toric-code-thermal-lre/) | **Entanglement that survives heat.** Thermal long-range entanglement in the 3D fermionic toric code is stable under small local perturbations. | Grade&nbsp;A |
+| [PC&#8209;90347](problems/PC-090347-tj-thermal-grid/) | **One hole in the t–J model.** Complete thermal grids on 18 and 20 sites, with the exchange crossings tightly bracketed. | Grade&nbsp;A |
+| [PC&#8209;90471](problems/PC-090471-monitored-fermions/) | **Watched fermions stay local.** Free fermions under strong monitoring obey a uniform area law. | Grade&nbsp;B |
+| [PC&#8209;2676](problems/PC-002676-square-skin-limits/) | **The skin effect on a square.** Identical square cuts can have distinct weak limits, with extensive scale-free skin families. | Grade&nbsp;B |
+| [PC&#8209;1911](problems/PC-001911/) | **Bounding an energy filter.** A two-temperature conductivity contrast bounds the width of a bulk energy filter. | Grade&nbsp;B |
+
+## Statistical & soft matter
+
+| Problem | Result | Status |
+| :--- | :--- | :--- |
 | [PC&#8209;13173](problems/PC-013173-arctic-circle/) | **An arctic circle for symmetric tilings.** Fully symmetric lozenge tilings freeze outside a circle, as Ayyer and Chhita conjectured. | Grade&nbsp;A |
-| [PC&#8209;90422](problems/PC-090422-ising-visibility/) | **Sparse samples of the Ising model.** The exact decay rate of phase visibility for a sparse sample of the ordered 2D model. | Grade&nbsp;B |
 | [PC&#8209;90424](problems/PC-090424-last-droplet/) | **The last droplet.** The rescaled last-droplet time converges almost surely for every finite p > 1. | Grade&nbsp;A |
 | [PC&#8209;90366](problems/PC-090366-exclusion-dimension/) | **How many observations does exclusion need?** At fixed scaled time τ the least number grows as √(2 log L / τ). | Grade&nbsp;A |
-| [PC&#8209;90347](problems/PC-090347-tj-thermal-grid/) | **One hole in the t–J model.** Complete thermal grids on 18 and 20 sites, with the exchange crossings tightly bracketed. | Grade&nbsp;A |
+| [PC&#8209;90278](problems/PC-090278-catenoid-force/) | **Pulling a catenoid.** The relaxed diffuse-interface catenoidal pull has a unique nondegenerate minimum at every phase contrast. | Grade&nbsp;A |
+| [PC&#8209;90422](problems/PC-090422-ising-visibility/) | **Sparse samples of the Ising model.** The exact decay rate of phase visibility for a sparse sample of the ordered 2D model. | Grade&nbsp;B |
+| [PC&#8209;90165](problems/PC-090165-planar-ising/) | **A hotter critical Ising network.** A degree-nine periodic Ising network with a certified critical temperature above 4.48975999. | Grade&nbsp;B |
 
-## Dynamics & math. physics
+## Math physics & dynamics
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
@@ -59,7 +91,7 @@ Solutions are grouped by the fields of the [OpenPhysics-Bench leaderboard](https
 | [PC&#8209;2810](problems/PC-002810-positive-density-lt-3halves/) | **Lieb–Thirring at positive density.** Sharp periodic bounds carry over to the relative inequality for γ ≥ 3/2. | Grade&nbsp;B |
 | [PC&#8209;90205](problems/PC-090205-atom-plate-ionization-bootstrap/) | **Atoms near a metal plate.** Sharper bounds on the energy needed to remove each electron. | Grade&nbsp;B |
 
-## Fluids, plasmas & gravity
+## Gravitation & cosmology
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
@@ -70,15 +102,15 @@ Solutions are grouped by the fields of the [OpenPhysics-Bench leaderboard](https
 | [PC&#8209;90141](problems/PC-090141-parity-odd-third-order-lovelock/) | **Parity-odd gravity, classified.** All parity-odd third-order metric field equations, in every dimension from three up. | Grade&nbsp;A |
 | [PC&#8209;3461](problems/PC-003461-biaxial-5d-nhg-lambda/) | **Five-dimensional horizons.** A complete classification of biaxial near-horizon geometries for Λ > 0. | Grade&nbsp;B |
 
-## Atomic, optical & fields
+## High energy & nuclear
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
 | [PC&#8209;1976](problems/PC-001976-einstein-graviton-uniqueness/) | **Einstein gravity is unique.** With bounded-spin exchange, the four-graviton amplitude in D = 4, 5, 6 must be Einstein’s. | Grade&nbsp;A |
 | [PC&#8209;4387](problems/PC-004387-sugra-exponential-completion/) | **Only strings complete the amplitude.** Non-string exponential amplitudes in 4D N = 8 supergravity have no consistent higher-point completion. | Grade&nbsp;A |
-| [PC&#8209;11081](problems/PC-011081-reciprocal-thermal-rotor/) | **A torque from thermal light.** A reciprocal axisymmetric rotor in a non-axisymmetric enclosure feels a steady thermal torque. | Grade&nbsp;A |
-| [PC&#8209;3614](problems/PC-003614-nonreciprocal-kirchhoff-bounds/) | **Limits on breaking Kirchhoff’s law.** Maxwell bounds on how far absorption and emission can differ in a body of given volume. | Grade&nbsp;B |
 | [PC&#8209;3384](problems/PC-003384-daughter-regge-trajectories/) | **Daughter Regge trajectories.** No-go theorems for crossing-symmetric higher-spin amplitudes in every dimension d ≥ 3. | Grade&nbsp;B |
+| [PC&#8209;2370](problems/PC-002370-photon-graviton-halfspace/) | **Positivity for photons and gravitons.** Infrared-finite positivity bounds on photon–graviton couplings, tied to charged black-hole extremality. | Grade&nbsp;B |
+| [PC&#8209;1970](problems/PC-001970-chiral-fixed-point/) | **A chiral fixed point in the ultraviolet.** A controlled chiral fixed point with a fundamental Higgs and two running gauge couplings. | Grade&nbsp;B |
 | [PC&#8209;90115](problems/PC-090115-six-gluon-slp/) | **Six gluons in 41 multiplications.** One fewer multiplication or division than the previous best for the alternating amplitude. | Grade&nbsp;B |
 
 ## Packings & geometry

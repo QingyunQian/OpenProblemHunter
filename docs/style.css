@@ -39,7 +39,7 @@ header {
 }
 .brand svg { width: 34px; fill: none; stroke: currentColor; stroke-width: 1.3; }
 .brand g { fill: currentColor; stroke: none; }
-nav { display: flex; gap: 22px; font: 400 14px/1 var(--label); }
+nav { display: flex; gap: 18px; font: 400 14px/1 var(--label); }
 nav a { padding: 8px 0; color: var(--muted); white-space: nowrap; }
 nav a:hover, nav a.on { color: var(--green); }
 
@@ -99,6 +99,7 @@ summary:hover { text-decoration: underline; text-underline-offset: 4px; }
 .list a > span { color: var(--muted); font: 400 13px/1.6 var(--label); }
 .list a > span:last-child { text-align: right; }
 .list div { min-width: 0; overflow-wrap: anywhere; }
+.list .sub { padding: 22px 16px 8px; border-bottom: 1px solid var(--line); color: var(--green); font: 500 13px/1.4 var(--label); letter-spacing: .04em; }
 
 footer {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 40px;
@@ -108,6 +109,7 @@ footer a { margin-left: 20px; color: var(--text); }
 footer a:first-child { margin-left: 0; }
 footer a:hover { color: var(--green); }
 
+@media (max-width: 1440px) { nav { gap: 13px; font-size: 13px; } }
 @media (max-width: 1240px) { nav { display: none; } }
 
 @media (max-width: 800px) {

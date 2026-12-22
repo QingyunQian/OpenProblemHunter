@@ -8,6 +8,9 @@
   const rand = (a = 1, b = 0) => b + Math.random() * (a - b);
   const gauss = s => s * (Math.random() + Math.random() + Math.random() - 1.5);
 
+  // The double-slit bench: u runs along the beam, w across it. The shader's bench() must match.
+  const bench = (u, w, y) => [u * Math.cos(1) - w * Math.sin(1), y, u * Math.sin(1) + w * Math.cos(1)];
+
   // Points spread evenly over a unit sphere.
   const fibonacci = (i, n) => {
     const y = 1 - 2 * (i + .5) / n, r = Math.sqrt(1 - y * y), a = i * 2.399963;
@@ -90,8 +93,52 @@
     // Lorenz attractor.
     dy: i => lorenz[i],
 
+    // Double slit: hits build up fringes on the screen (tag 5), particles fly through the slits (tag 6),
+    // and tag 9 marks the barrier. The shader turns these tags only a little, so the screen stays in view.
+    qp: (() => {
+      const hit = () => {
+        for (;;) {
+          const w = rand(.75, -.75);
+          if (Math.random() < Math.cos(Math.PI * w / .17) ** 2 * Math.exp(-w * w / .12)) return w;
+        }
+      };
+      return i => {
+        if (i < 7000) return [...bench(.95, hit(), rand(.45, -.45)), 5];
+        if (i < 10700) return [...bench(.95, hit(), rand(.45, -.45)), 6];
+        if (i < 14000) {
+          let w;
+          do w = rand(.75, -.75); while (Math.abs(Math.abs(w) - .14) < .035);
+          return [...bench(-.2, w, rand(.5, -.5)), 9];
+        }
+        return [...bench(-1.1, gauss(.06), gauss(.06)), 0];
+      };
+    })(),
+
+    // Ising spins on a square lattice; the shader picks each spin's sign (tag 7).
+    st: i => [(i % 120 / 119 - .5) * 2.2, 0, (Math.floor(i / 120) / 119 - .5) * 2.2, 7],
+
+    // A collision seen along the beam: tracks curl in the magnetic field and two jets fly apart.
+    // Tag 10 + f marks a point a fraction f along its track, so the shader can draw tracks outward.
+    he: (() => {
+      const points = [], TRACKS = 64, RING = 1400, per = Math.floor((N - RING) / TRACKS);
+      for (let k = 0; k < TRACKS; k++) {
+        const jet = k < 22, q = Math.random() < .5 ? 1 : -1;
+        const phi = jet ? (k % 2 ? .6 : .6 + Math.PI) + gauss(.3) : rand(TAU);
+        const R = jet ? rand(8, 3) : Math.exp(rand(Math.log(3), Math.log(.18))), dip = gauss(jet ? .3 : .9);
+        const at = a => [R * q * (Math.sin(phi + q * a) - Math.sin(phi)), R * q * (Math.cos(phi) - Math.cos(phi + q * a)), dip * R * a];
+        let end = 0;
+        while (end < 3 * Math.PI && Math.hypot(...at(end).slice(0, 2)) < 1 && Math.abs(at(end)[2]) < 1.1) end += .01 / R;
+        for (let j = 0; j < per; j++) points.push([...at(end * j / per), 10 + .98 * j / per]);
+      }
+      while (points.length < N) {
+        const a = rand(TAU);
+        points.push([1.08 * Math.cos(a), 1.08 * Math.sin(a), rand(.5, -.5), 3]);
+      }
+      return i => points[i];
+    })(),
+
     // Gravitational well with a ring of light.
-    fl: i => {
+    gr: i => {
       const a = rand(TAU);
       if (i % 6 === 0) { const r = .42 + gauss(.03); return [r * Math.cos(a), .32 + gauss(.02), r * Math.sin(a)]; }
       const r = .16 + 1.15 * Math.floor(i / 120) / (N / 120), b = (i % 120) / 120 * TAU;
@@ -129,6 +176,20 @@
       return thermal + cold * cold * exp(-q.x * q.x / .012 - q.y * q.y / .03);
     }
 
+    vec3 bench(float u, float w, float y) {
+      return vec3(u * cos(1.) - w * sin(1.), y, u * sin(1.) + w * cos(1.));
+    }
+
+    // A drifting field with structure on many scales. Its sign is the spin.
+    float ising(vec2 q) {
+      float f = 0.;
+      for (int i = 0; i < 12; i++) {
+        float k = 2.5 * pow(1.35, float(i)), a = float(i) * 2.39996;
+        f += sin(dot(q, vec2(cos(a), sin(a))) * k + time * (.25 + .04 * float(i)) + float(i) * 1.7) / sqrt(k);
+      }
+      return f;
+    }
+
     void colours(float tag, out vec3 lo, out vec3 hi) {
       lo = vec3(0., .62, .22); hi = vec3(.40, 1., .50);
       if (tag == 1.) { lo = vec3(.80, .38, 0.); hi = vec3(1., .82, .40); }
@@ -146,8 +207,8 @@
       return vec4(p.x * 1.5 / view.x, y * 1.5 + .62 * z, 0., z);
     }
 
-    vec4 solid(vec3 p, out float size, out float glow) {
-      float s = .9 * sin(time * .22) + pointer.x * .25 * step(-5., pointer.x), t = .38;
+    vec4 solid(vec3 p, float sway, out float size, out float glow) {
+      float s = sway * (.9 * sin(time * .22) + pointer.x * .25 * step(-5., pointer.x)), t = .38;
       p.xz = mat2(cos(s), sin(s), -sin(s), cos(s)) * p.xz;
       p.yz = mat2(cos(t), sin(t), -sin(t), cos(t)) * p.yz;
       p += .012 * sin(time * 1.3 + seed * 40. + p.yzx * 4.);
@@ -161,10 +222,25 @@
     vec4 place(vec4 p, float flatness, out float size, out float glow) {
       if (flatness > .5) return plane(p.xyz, size, glow);
       float tag = floor(p.w + .5), boost = 1.;
-      if (tag == 1. || tag == 2.) boost = .2 + .4 * (.5 + .5 * sin(time * 1.6 + (tag - 1.) * 3.1416));
-      if (tag == 3.) boost = .35;
-      if (tag == 4.) { float h = density(p.xz); p.y = h - .45; boost = .25 + 1.3 * h; }
-      vec4 at = solid(p.xyz, size, glow);
+      if (p.w > 9.75) {
+        float f = p.w - 10., c = fract(time / 6.) * 1.3;
+        boost = step(f, c) * (.35 + 1.6 * exp(-(c - f) * 30.)) * smoothstep(1.3, 1.12, c);
+      }
+      else if (tag == 1. || tag == 2.) boost = .2 + .4 * (.5 + .5 * sin(time * 1.6 + (tag - 1.) * 3.1416));
+      else if (tag == 3. || tag == 9.) boost = .35;
+      else if (tag == 4.) { float h = density(p.xz); p.y = h - .45; boost = .25 + 1.3 * h; }
+      else if (tag == 5.) {
+        float c = fract(time / 14.) * 1.15;
+        boost = step(seed, c) * (.55 + 2. * exp(-(c - seed) * 60.)) * smoothstep(1.15, 1.05, c);
+      }
+      else if (tag == 6.) {
+        float f = fract(time * .25 + seed * 9.);
+        vec3 slit = bench(-.2, seed < .5 ? -.14 : .14, p.y * .44);
+        p.xyz = f < .45 ? mix(bench(-1.1, 0., 0.), slit, f / .45) : mix(slit, p.xyz, (f - .45) / .55);
+        boost = .45;
+      }
+      else if (tag == 7.) { float s = step(0., ising(p.xz)); p.y = .06 * s - .03; boost = mix(.12, 1., s); }
+      vec4 at = solid(p.xyz, tag == 5. || tag == 6. || tag == 9. ? .3 : 1., size, glow);
       glow *= boost;
       return at;
     }

@@ -6,7 +6,7 @@ document.getElementById('stats').innerHTML = [
 ].map(([n, label]) => `<div><dt>${label}</dt><dd>${n}</dd></div>`).join('');
 
 document.getElementById('nav').innerHTML = fields
-  .map(f => `<a href="#${f.key}">${f.name.split(/[,&]/)[0].trim()}</a>`).join('');
+  .map(f => `<a href="#${f.key}">${f.nav}</a>`).join('');
 
 const card = r => `
   <a class="card" href="${r.url}">
@@ -17,6 +17,9 @@ const card = r => `
 
 const row = r => `<li><a href="${r.url}"><span>${r.id}</span><div>${r.text}</div><span>${r.status}</span></a></li>`;
 
+// Results arrive sorted by Physics Commons subfield; a heading opens each one.
+const rows = list => list.map((r, i) => (i && list[i - 1].sub === r.sub ? '' : `<li class="sub">${r.sub}</li>`) + row(r)).join('');
+
 document.getElementById('fields').innerHTML = fields.map(f => `
   <section class="field" id="${f.key}" data-shape="${f.key}">
     <h2>${f.name}</h2>
@@ -25,7 +28,7 @@ document.getElementById('fields').innerHTML = fields.map(f => `
     <div class="cards">${f.featured.map(card).join('')}</div>
     <details>
       <summary>All ${f.all.length} results</summary>
-      <ul class="list">${f.all.map(row).join('')}</ul>
+      <ul class="list">${rows(f.all)}</ul>
     </details>
   </section>`).join('');
 
