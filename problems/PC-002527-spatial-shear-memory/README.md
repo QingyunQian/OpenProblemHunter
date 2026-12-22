@@ -1,11 +1,11 @@
-# PC-2527 · Shear-memory carriers near loss of rigidity and two distinct erasure laws
+# PC-2527 · Retention of the original paired signal on a one-dimensional pinned strand
+
+In a pinned strand of cooperative switching zones, the trained cusp has weight 1−A and the length of its carriers grows as 1/|log A| toward yield. After n cycles a per-site thermal reset hazard λ adds nλ to the inverse length. Random drive instead multiplies the cusp by F(A)^n and can erase it without changing that length. At A=0.95 the simulated five-site retention ratio changes from 0.7734 to 0.5336 under thermal resets and to 0.7729 under drive noise alone. Locked anchors retain information about training after loss of the paired signal.
+
+Partial one-dimensional pinned-strand calculation. The erasure factors apply only to the paired original-state difference for shared drive, frozen geometry and a reset rate proportional to segment length.
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver\
 Huai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver
-
-In a pinned strand of cooperative switching zones, the trained cusp has weight 1−A and the length of its carriers grows as 1/|log A| toward yield. After n cycles a per-site thermal reset hazard λ adds nλ to the inverse length. Random drive instead multiplies the cusp by F(A)^n and can erase it without changing that length. At A=0.95 the simulated five-site retention ratio changes from 0.7734 to 0.5336 under thermal resets and to 0.7729 under drive noise alone.
-
-Model-specific solution using a prepared gel strand with fixed domains during retention. The length refers to cooperative rearrangements carrying the readout, not an unconditioned scattering length. No claim that all gels share this yield law.
 
 [Proof](proof.md) · [Research log](log.md) · [Selected tool records](trace/events.jsonl)
 

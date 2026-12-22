@@ -1,4 +1,8 @@
-# PC-6273 · Equipartition crossover and a quartic work balance
+# PC-6273 · Finite-chain equipartition times and a signed equal-leg work budget
+
+At 2400 moving sites the fitted log slopes for g from 0.15 to 1, 1 to 8 and 8 to 64 are −0.688, −0.620 and −0.534. At g=0.25 the crossing changes by 14.3% between 2400 and 6560 sites. We give the intermediate grid, finite-sample comparisons and equal-leg net work. The one-high versus three-high contrast is unresolved at (1330,4) and (440,16).
+
+Finite-size numerical partial result. Neither infinite-chain convergence nor a unique redistribution mechanism is inferred.
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 

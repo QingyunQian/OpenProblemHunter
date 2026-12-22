@@ -1,4 +1,20 @@
-# PC-4301 · Two sourced extensions of the improved Maxwell angular currents
+# Paired sourced Maxwell currents with compensating matter flux and kinetic support torque
+
+Local balance in a specified transverse-potential convention with an electric dipole realization. The mechanical force is distinguished from the source of the reassigned angular current.
+
+## Revision and scope
+
+### Material completion of Section 3
+
+Write $C=\mathbf r\times(P\times B)$, $F=(\mathbf r\times E)\otimes P$ and take divergence on the spatial (second) index. Equation (5) says the Lorentz torque on the bound matter is $\mathbf r\times f_d+P\times E+\dot C-\mathrm{div} F$. The field orbital changes $(+C,-F)$ in Section 3 must be paired with matter orbital changes $(-C,+F)$. Adding $\partial_t(-C)+\mathrm{div}F$ to the Lorentz matter equation cancels both improvements pointwise. The spin equation is unchanged. Total density, total flux and all boundary contributions are then unchanged, including at a finite surface treated as a smooth layer.
+
+For a stationary electric dipole distribution, group the Lorentz forces by their actual centers. The center force density is
+$$ f_{\mathrm{kin}}=(P\cdot\nabla)E+\dot P\times B=f_d+\partial_t(P\times B). $$
+This follows from the electric field difference across the two charges and the polarization current, followed by Faraday's law. Hence the torque applied to their translational supports is $\mathbf r\times f_{\mathrm{kin}}$. A rigid external clamp supplies its negative to keep the centers still, with the separately transmitted bath and orienting torques included if attached to that clamp. A free charge adds its ordinary force. Equivalently, keep the Lorentz field density, move just $F$ to the matter flux with its opposite on the field side, and use the kinetic source plus $P\times E$. The time derivative is generally nonzero even on a fixed substrate. The verifier tests both balances and that nonvanishing term.
+
+### Scope of priority
+
+The transverse densities have precedents in Stewart (6–8,17). The transverse spin source and flux are related to Nienhuis (21,23–24), and the complementary magnetic balance to Mikhail et al. (10, App. G). We use the established dipole force identity of Crimin and Barnett (5). Hashiyada and Tanaka (2–10) give sourced derivative-field balances. Our comparison uses instantaneous transverse potentials, including the spatially nonlocal longitudinal projection. We supply the charge-dependent orbital dyads and complementary longitudinal stress in the same undifferentiated angular momentum balance, and explicitly keep the opposite matter improvement through dispersive polarization dynamics. We claim neither a first sourced conservation law nor uniqueness under conserved improvements.
 
 **Result.** A charge contribution to the orbital density and two transport terms in its flux restore the full local Lorentz torque in a transverse-potential formulation. The complementary magnetic formulation uses a transverse projection and a longitudinal stress correction. Averaging produces the dual-symmetric vacuum limit without assuming matter is dual symmetric. We also give an explicit split into mechanical dipole spin and orbital torque in a dispersive, potentially absorbing medium.
 
@@ -116,7 +132,7 @@ $$
 \dot\ell_{\rm dip}=P\times E-
 \sum_\alpha P_\alpha\times(\Gamma_\alpha\dot P_\alpha+K_\alpha P_\alpha).
 $$
-The last two torques go to the damping bath and orienting matrix, respectively. Add the opposite signs to their balances and include the center force $f_d$ on the material supports. In this convention $t_s=P\times E$, $t_o=\mathbf r\times(f_{\rm free}+f_d)$ for spinless free charges, and $\chi=s+P\times E$ in the two field equations. Adding material and field gives a closed angular balance including the support, or an external torque if the support is held by an external agent.
+The last two torques go to the damping bath and orienting matrix, respectively. Add the opposite signs to their balances and use the shifted material current given above. The load on a fixed support must include the kinetic derivative term, even though the shifted local source uses $f_d$. In this convention $t_s=P\times E$, $t_o=\mathbf r\times(f_{\rm free}+f_d)$ for spinless free charges, and $\chi=s+P\times E$ in the two field equations. Adding material and field gives a closed angular balance including the support, or an external torque if the support is held by an external agent.
 
 Several consequences follow.
 
@@ -131,3 +147,6 @@ Several consequences follow.
 
 [Dispersive optical momentum](https://arxiv.org/abs/1706.05493) and [angular balances in gauge-field QED](https://arxiv.org/abs/2405.02143) give context. The construction here concerns real classical fields, a specified force convention and a time-domain material model. It does not require a monochromatic field or a claim about unique photon spin operators.
 
+### Additional sources for the revision
+
+[Stewart](https://doi.org/10.1155/2011/72835) · [Nienhuis](https://iopscience.iop.org/article/10.1088/2040-8978/18/6/064004) · [Mikhail et al.](https://arxiv.org/pdf/2511.22114) · [Crimin and Barnett](https://eprints.gla.ac.uk/333585/2/333585.pdf) · [Hashiyada and Tanaka](https://journals.aps.org/prresearch/abstract/10.1103/PhysRevResearch.7.L022052)

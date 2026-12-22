@@ -1,4 +1,14 @@
-# Shear-memory carriers near loss of rigidity and two distinct erasure laws
+# Retention of the original paired signal on a one-dimensional pinned strand
+
+Partial one-dimensional pinned-strand calculation. The erasure factors apply only to the paired original-state difference for shared drive, frozen geometry and a reset rate proportional to segment length.
+
+## Revision and scope
+
+### A surviving structural record
+
+Let $R$ be the fraction of surviving anchors on $m$ independent gaps. Even when the paired write signal vanishes, $\widehat A=1-R$ has expectation $A$ and variance $A(1-A)/m$ across preparations. Indeed the survival indicators remain independent Bernoulli variables of parameter $1-A$. The chance of an absolute error exceeding $u$ is at most $2e^{-2mu^2}$ by Hoeffding. This readout is unaffected by the shared drive or resets specified below. Thus the model itself rules out interpreting loss of that paired signal as erasure of all amplitude information.
+
+A segment rate $s\lambda$ follows only from independent equal-rate attempts and a single hit resetting the whole segment. Arrhenius temperature dependence would require a common activation barrier and attempt rate. A boundary-only rate $2\lambda$ would instead leave the size distribution of the surviving carriers unchanged. Multidimensional load paths and evolving anchors also need separate dynamics. No such geometry or barrier distribution is inferred from a measured material.
 
 Qingyun Qian and Huai-Ming Yu
 

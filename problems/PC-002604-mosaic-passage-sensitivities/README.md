@@ -1,11 +1,11 @@
-# PC-2604 · Separating cooperative activation from facilitated transport by a backward growth experiment
+# PC-2604 · Relaxation sensitivities in a specified stochastic mosaic model
+
+For a cooperative mosaic with both boundary and elastic facilitation, one-source passage histories determine both the bulk persistence and a pair of complementary control coefficients for its relaxation time. In the simulated cooling protocol the activation share of the local log-time slope falls from 0.578 to 0.468. Integrated over the colder interval, activation adds 2.378 and propagation 2.561 to log time. Both control the slowdown in this example. We prove why bulk time data alone cannot identify the split. A separate sensitivity term is needed if the shape of the passage law changes.
+
+Partial model calculation for uniform spontaneous seeding, permanent facilitation and a fixed positive edge law. The physical inputs have not been determined independently in a glass former.
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver\
 Huai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver
-
-For a cooperative mosaic with both boundary and elastic facilitation, one-source passage histories determine both the bulk persistence and a pair of complementary control coefficients for its relaxation time. In the simulated cooling protocol the activation share of the local log-time slope falls from 0.578 to 0.468. Integrated over the colder interval, activation adds 2.378 and propagation 2.561 to log time. Both control the slowdown in this example. We prove why bulk time data alone cannot identify the split.
-
-The determination is for a specified computational glassite model. The parameter choices test coexistence, with no claim to have fitted a particular atomistic liquid or inferred its shares from bulk relaxation alone.
 
 [Proof](proof.md) · [Research log](log.md) · [Selected tool records](trace/events.jsonl)
 
@@ -28,3 +28,7 @@ diff -u check_output.txt actual.txt
 - [Nucleation and growth context](https://pmc.ncbi.nlm.nih.gov/articles/PMC5448886/)
 
 Original text and data under CC BY 4.0. Original code under Apache-2.0.
+
+### Additional sources for the revision
+
+[Aizenman and Jung](https://alea.impa.br/articles/v3/03-12.pdf) · [Fibich and Gibori](https://www.math.tau.ac.il/~fibich/Manuscripts/ABM_OR10.pdf)
