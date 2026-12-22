@@ -9,3 +9,5 @@
 [Recorded commands](trace/development.jsonl) contain source code, drafting commands and outputs with remote timestamps. The machine and directory are generalized. This is a partial trajectory without a complete native chat export.
 
 Revision after review. Local balance in a specified transverse-potential convention with an electric dipole realization. The mechanical force is distinguished from the source of the reassigned angular current. Section 3 now distinguishes the physical kinetic torque from the shifted source. Opposite improvements leave the total density and flux unchanged.
+
+Corrected bibliography links for Stewart and Nienhuis after checking the publishers. Equations and checks are unchanged.
