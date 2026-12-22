@@ -1,0 +1,196 @@
+{
+  "format": "Codex desktop activity export, selected public events from one turn",
+  "problem": "PC-3684",
+  "materialCommit": "8d52b4dbdf050e706e22167fb810ccf0dab73e95",
+  "commitTime": "2026-12-22T14:56:27+08:00",
+  "order": "Original activity order. Gaps are unrelated or withheld events. The desktop export includes durations for shell calls and no individual wall-clock times. See the UTC log entries in the file writes and the git commit above.",
+  "scope": "Relevant task searches, tool requests and available results, draft writes, public progress messages, commit and submission. Personal paths are replaced. Multi-question and source outputs are excerpted. Search actions come without returned web page bodies in this export. Refer to the linked sources in the proof. This is a redacted activity extract.",
+  "events": [
+    {
+      "event": 4,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [DATA]; for file in commons_founding.json commons_contributions.json commons/index.json; do (for attempt in 1 2 3; do gh api -H 'Accept: application/vnd.github.raw+json' \\\"repos/OpenRSI-Foundation/openrsi-physics/contents/data/\"'$file?ref=cab254617d65a5fd38ec5424c38e2c8f66618d9b\" > \"${file:t}\" && break; done;head -c 345 \"${file:t}\"; echo) & done; (for i in 1 2 3; do gh api -H '\"'Accept: application/vnd.github.raw+json' repos/OpenRSI-Foundation/physics-commons/contents/join.txt > join.txt && gh api -H 'Accept: application/vnd.github.raw+json' repos/OpenRSI-Foundation/physics-commons/contents/.github/ISSUE_TEMPLATE/submit-solution.yml > sol.yml && break;done;git diff --no-index ../ga14-data/sol.yml sol.yml |head -35;git diff --no-index ../ga14-data/join.txt join.txt|head -20;head -13 join.txt) & wait\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 21091,
+      "output": {
+        "text": "{\"about\":\"Physics Commons problems with a literature check and independent review, plus the taxonomy used by the site navigator. The full problem statement is authoritative. When a checker c",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 153,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -n '\\\"problem\\\": \\\"PC-(4385|5328|5015|3684|4191|7974|9586|2344)\\\"' [DATA]/commons_contributions.json | head -34; ls [WORKTREE]/problems | rg 'PC-0*(4385|5328|5015|3684|4191|7974|9586|2344)-'\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "48631:      \"problem\": \"PC-4385\",\n80390:      \"problem\": \"PC-5328\",\n96540:      \"problem\": \"PC-5328\",\n96688:      \"problem\": \"PC-5015\",\nPC-005328-forw",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 154,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-(004385|005328|005015|003684|004191|007974|009586)\\\".{0,1040}' [DATA]/commons_founding.json\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "\"id\":\"PC-003684\",\"no\":3684,\"title\":\"Existence of an enhanced-crossing factorization for positive s–t symmetric S-matrices\",\"summary\":\"Is there a locally uniformly convergent ordered factoriz",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 155,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-003684\\\".{0,3070}' [DATA]/commons_founding.json | cut -c 965-3020\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "_n[(s−f_n(t))A_n(t) B_n(s,t)], with B_n nowhere-zero entire in both variables, for which ∏_{n=1}^N B_n(s,t)/B_n(t,s) tends uniformly to 1 over the full complex (s,t) plane? Prove existence o",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 160,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc 'for n in 4385 5328 5015 3684 4191 7974 9586 2344; do for attempt in 1 2 3;do echo \"PC-$n\"; gh api -X GET search/issues -f q=\"repo:OpenRSI-Foundation/physics-commons is:issue '\"\\\\\\\"PC-\"'$n'\"\\\\\\\"\\\" --jq '[.total_count, (.items[]|[.number,.title])]' && break;done;done\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 35845,
+      "output": {
+        "text": "PC-3684\n[0]",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 177,
+      "type": "webSearch",
+      "query": "Gadde Jain \"enhanced crossing\" factorization counterexample positive symmetric scattering amplitude Weierstrass analytic zeros 2026",
+      "action": {
+        "type": "search",
+        "query": "Gadde Jain \"enhanced crossing\" factorization counterexample positive symmetric scattering amplitude Weierstrass analytic zeros 2026",
+        "queries": null
+      }
+    },
+    {
+      "event": 180,
+      "type": "webSearch",
+      "query": "https://arxiv.org/pdf/2502.18033",
+      "action": {
+        "type": "openPage",
+        "url": "https://arxiv.org/pdf/2502.18033"
+      }
+    },
+    {
+      "event": 181,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -n '\\\"problem\\\": \\\"PC-(3684|003684)\\\"' [DATA]/commons_contributions.json | head -34; ls [WORKTREE]/problems | rg 'PC-0*(3684|003684)-'\"",
+      "status": "failed",
+      "exitCode": 1,
+      "durationMs": 0
+    },
+    {
+      "event": 182,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc 'for n in 3684 003684; do for attempt in 1 2 3;do echo \"PC-$n\"; gh api -X GET search/issues -f q=\"repo:OpenRSI-Foundation/physics-commons is:issue '\"\\\\\\\"PC-\"'$n'\"\\\\\\\"\\\" --jq '[.total_count, (.items[]|[.number,.title])]' && break;done;done\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 4443,
+      "output": {
+        "text": "PC-3684\n[0]",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 183,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-003684-ordered-crossing-obstruction/trace && cat > problems/PC-003684-ordered-crossing-obstruction/trace/log.md <<'END_PC12'\n# PC-3684 · Research log\n\nSelected public records of tool requests, returned excerpts and proof drafts. UTC on 22 December 2026. The timestamps before the first draft describe approximate windows. Unrelated queries, credentials and machine paths omitted. This file is not a full session export.\n\n## 06:53–06:55 UTC | Definition and construction\n\nRead PC-3684 and checked both spellings against the official and GitHub records. No earlier submission located. Opened Gadde and Jain, arXiv:2502.18033, especially the definition following (6.7) and the prescribed cancellation factors in §6. Searched for counterexamples to enhanced crossing.\n\nRecorded test. Whole-plane uniform convergence forces symmetry of every sufficiently late B by boundedness and the diagonal. Compare a single normalized zero factor at swapped arguments. A polynomial in p_n(s)p_n(t) can be almost one on compact sets yet have two exponentially separated root scales. Choose p_n with double zeros at the first n masses so the multiplication preserves both polynomiality and the residue signs.\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 184,
+      "type": "agentMessage",
+      "text": "第七题 [#5043](https://github.com/OpenRSI-Foundation/physics-commons/issues/5043) 已提交。PC-3684 也找到了反例思路。题目要求在整个复平面上一致收敛，这会迫使足够靠后的每个修正因子都对称。我正在检查构造能否同时保留每一层留数的多项式性和正性。",
+      "phase": "commentary"
+    },
+    {
+      "event": 185,
+      "type": "webSearch",
+      "query": "\"Gadde\" \"enhanced crossing\" S matrices counterexample 2026 \"zeros\" crossing symmetry conjecture entire functions ...",
+      "action": {
+        "type": "search",
+        "query": null,
+        "queries": [
+          "\"Gadde\" \"enhanced crossing\" S matrices counterexample 2026 \"zeros\" crossing symmetry conjecture entire functions",
+          "\"enhanced crossing\" counterexample \"PC-3684\" Physics Commons zeros ordered Weierstrass"
+        ]
+      }
+    },
+    {
+      "event": 186,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-003684-ordered-crossing-obstruction/trace && cat > problems/PC-003684-ordered-crossing-obstruction/README.md <<'END_PC12'\n# PC-3684 | Whole-plane enhanced crossing fails for an ordered product\n\nThe answer for the stated uniformity and the individual zero factors of [Gadde and Jain, §6, (6.7) and Definition 6](https://arxiv.org/pdf/2502.18033) is **no**. The construction uses the residue positivity of their Definition 3. No Regge or partial-wave bound is claimed.\n\n## 1. A necessary two-point test\n\nWrite \"'$L_i(s,t)=(s-f_i(t))A_i(t)$. Suppose that an ordered factorization as in the question exists. For all sufficiently large $k$ the function\n$$\nR_k(s,t)='\"\\\\prod_{i\\\\le k} B_i(s,t)/B_i(t,s)\n\"'$$\nis bounded on $'\"\\\\mathbb C\"'^2$ by uniform convergence there. It is entire since each denominator is a unit. By Liouville in each variable it is constant, and it equals one on the diagonal. Taking successive quotients shows that **every sufficiently late $B_i$ is symmetric**.\n\nAt any fixed pair $(a,b)$ and its transpose where the numerator is nonzero, convergence of the ordered partial products implies that each individual corrected factor tends to one at both points, by division of consecutive products. Hence\n$$\n'\"\\\\left|L_i(a,b)/L_i(b,a)\\\\right|\\\\longrightarrow 1. \\\\tag{1}\n\"'$$\nMultiplicative constants and branch phases of the prescribed pole cancellations do not affect this test.\n\n## 2. A positive amplitude\n\nTake massless external particles. For integers $n'\"\\\\ge 2\"'$ set\n$$\nd=2n,'\"\\\\quad p_n(x)=\\\\prod_{j=1}\"'^n(x-j)''^2,'\"\\\\quad\n\\\\epsilon_n=e\"'^{-n''^4},'\"\\\\quad V_n(x)=(1+x/n)\"'^{nd}.\n$$\nWith $X=p_n(s)p_n(t)$ define\n$$\nP_n(s,t)=1+'\"\\\\epsilon_n V_n(t) X+\\\\epsilon_n\"'^4 X''^2,\n'\"\\\\qquad\nM(s,t)=-\\\\frac{\\\\Gamma(1-s)\\\\Gamma(1-t)}{\\\\Gamma(2-s-t)}\n\\\\prod_{n=2}\"'^'\"\\\\infty P_n(s,t)P_n(t,s).\n\"'$$\nThe multiplier is symmetric, real analytic and entire. On each compact bidisk $|X|'\"\\\\le(n+C)\"'^{4n}$ and $|V_n|'\"\\\\le e\"'^{Cd}$ for a fixed $C$, so the series of suprema of $|P_n-1|$ converges, also after transposition. There are no extra zeros from the infinite tail.\n\nAt $s=j'\"\\\\ge1\"'$ every block with $n'\"\\\\ge j\"'$ is identically one. The residue is the polynomial\n$$\n'\"\\\\frac{\\\\prod_{k=0}\"'^{j-2}(t+k)}{(j-1)!}\n'\"\\\\prod_{2\\\\le n<j}P_n(j,t)P_n(t,j),\n\"'$$\nwith empty products one. It is strictly positive for $t>0$, since the inserted factors are at least one for real arguments. This verifies all poles by crossing. Multiplication by $D(s)D(t)$ with $D(x)=1/'\"\\\\Gamma(1-x)\"'$ leaves $-1/'\"\\\\Gamma(2-s-t)\"'$ times the entire multiplier. There is no constant zero line. For the polynomial factors this follows also by setting the other argument to 1, when all are one. All moving zeros are lines or algebraic branches of individual polynomials, with only isolated singularities of finite branching on each component. Generic germs on one component stay on it under analytic continuation. Intersections do not allow a jump to a different irreducible component.\n\n## 3. Root scales and unavoidable failure of (1)\n\nConsider **just** the $s$-zeros of $P_n(s,t)$, for each $n$. Abbreviate $'\"\\\\epsilon=\\\\epsilon_n\"'$, $p=p_n$, $V=V_n$. At finite $t$ the two roots in $X$ solve\n$$\n1+'\"\\\\epsilon V(t) X+\\\\epsilon\"'^4 X''^2=0.\n$$\nThey are finite and nonzero everywhere, including at the zeros of $p(t)$. At $t=j'\"\\\\in\\\\{1,\\\\ldots,n\\\\}\"'$ every branch solving $p(f(t))=X(t)/p(t)$ goes to infinity with exponent $2/d$ since $p$ is monic of degree $d$. There are no other finite poles. Thus the §6 cancellation for **each** of these branches has modulus $|p(t)|''^{1/d}$ up to a constant. Finite-valued algebraic branch points require no pole factors.\n\nAt $x=0,1/2$ the two $X$ values have the asymptotics\n$$\nX_-(x)=-'\"\\\\frac{1+o(1)}{\\\\epsilon V(x)},\\\\qquad\nX_+(x)=-\\\\epsilon\"'^{-3}V(x)(1+o(1)).\n$$\nThis follows by the quadratic formula or the product of roots, since $'\"\\\\epsilon\"'^2/V(x)''^2'\"\\\\to0\"'$. Every associated $f(x)$ has modulus much larger than $n$. Indeed $|X/p(x)|''^{1/d}$ grows at least as $e''^{n''^3/2-O('\"\\\\log n)}\"'$, and lies between $|f(x)|-n$ and $|f(x)|+n$. For bounded $y$ we obtain, uniformly over these branches and with a common constant per branch suppressed,\n$$\n|(y-f(x))A(x)|=(1+o(1))\n'\"\\\\begin{cases}\ne\"'^{n''^3/2}(1+x/n)''^{-n},& X_-,'\"\\\\\\\\\ne\"'^{3n''^3/2}(1+x/n)''^n,& X_+.\n'\"\\\\end{cases}\n\"'$$\nThe numerator is nonzero at $(0,1/2)$ and its transpose. Comparing the two points for any branch, the same scale gives limiting modulus ratio $e''^{-1/2}$ or $e''^{1/2}$, and opposite scales give a ratio tending to zero or infinity. This even allows a permutation of the sheets between the two evaluations. All alternatives stay uniformly away from one for large $n$.\n\nEvery ordered enumeration must include infinitely many such factors at arbitrarily late positions, counted with their zero multiplicities. This contradicts (1) independently of the placement of the transposed blocks and the gamma zeros. Other symmetric choices of the pole-clearing units do not change the moving zeros or the nonvanishing at the test points.\n\n## 4. Why grouping the roots would change the test\n\nThe displayed polynomial blocks already converge in symmetric pairs. One can also normalize individual roots to obtain ordinary compact convergence on the standard cut charts without the enhanced condition. Here are details to separate these issues.\n\nUse $'\"\\\\zeta=p(t)\"'^{1/d}$ and $y='\"\\\\zeta s\"'$. The polynomial in $y$ determining a root of either scale is $'\"\\\\prod_{j=1}\"'^n(y-j'\"\\\\zeta)\"'^2=X_'\"\\\\pm\"'$. On any fixed compact $t$-disk, for sufficiently large $n$, $V$ has no zeros and the above quadratic asymptotics hold uniformly with relative error $O('\"\\\\epsilon\"'^2/|V|''^2)$. Since $|'\"\\\\zeta|\\\\le n+C\"'$, the roots in $y$ are exponentially close in **relative** error to the $d$ respective roots\n$$\nw_-(1+t/n)''^{-n},'\"\\\\quad w_+(1+t/n)\"'^n,'\"\\\\qquad\nw_-\"'^d=-'\"\\\\epsilon\"'^{-1},'\"\\\\quad w_+\"'^d=-'\"\\\\epsilon\"'^{-3}.\n$$\nFor instance on relative circles of radius $e''^{-n}$ about these model roots, the normalized leading binomial has modulus at least $d e''^{-n}/2$, while shifting its linear factors by $j'\"\\\\zeta\"'$ changes it by $O(d n(n+C)/|y|)$ there. Rouché gives one root per circle. These estimates include the limiting scaled roots at the poles of $f$.\n\nMultiply each scaled linear factor by $(-w_'\"\\\\pm)\"'^{-1}'\"\\\\exp(\\\\mp H_n(t))\"'$, taking the negative exponent for the plus scale, where $H_n$ is the degree-$n$ Taylor polynomial at zero of $n'\"\\\\log(1+t/n)\"'$. Its error on each fixed disk is eventually below $e''^{-n}$. The normalized factors differ from one by $O_C(e''^{-n})$ on compact bidisks. Their product is exactly $P_n$ since the exponential factors cancel and the constants multiply to $'\"\\\\epsilon\"'^4$.\n\nFor the transposed block use $D'\"'=d(n+1)\"'$, $'\"\\\\xi=p(t)\"'^{1/D'\"'}\"'$, $y='\"\\\\xi s\"'$. Its equation becomes\n$$\n1+'\"\\\\epsilon n\"'^{-nd}'\"\\\\prod_j(y-j\\\\xi)\"'^2(y+n'\"\\\\xi)\"'^{nd}\n+'\"\\\\epsilon\"'^4'\"\\\\xi\"'^{2D'\"'-2d}\\\\prod_j(y-j\\\\xi)\"'^4=0 .\n$$\nHere the first product runs over $j$ only on the factors $(y-j'\"\\\\xi)\"'^2$. The model roots satisfy $w''^{D'\"'}=-n\"'^{nd}/'\"\\\\epsilon\"'$ and $'\"\\\\log|w|=n\"'^4/D'\"'+O(\\\\log n)\"'$. Again the relative circles of radius $e''^{-n}$ work. The middle term changes by $O(D'\"'n(n+C)/|w|)\"'$ from its leading monomial on them, and the final term is at most $'\"\\\\exp(-4n\"'^4+O_C(n''^3+n''^2'\"\\\\log n))\"'$. The constants $(-w)''^{-1}$ now suffice and multiply to $'\"\\\\epsilon n\"'^{-nd}$. There are only $O(n''^2)$ factors per block. Enumerate in blocks and use the ordinary symmetric Weierstrass factors for $1/'\"\\\\Gamma(2-s-t)\"'$ interleaved between blocks. On each compact, sufficiently late roots can be labeled by the disjoint model circles on the cut sheets continued from zero. The completed blocks extend across cuts. This explains the role of the nonsymmetric entire normalizations. The impossibility in §§1–3 needs no particular construction of an ordinary ordering.\n\n## Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver<br>\nHuai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver\n\nText licensed under CC BY 4.0. See the [research record](trace/log.md).\nEND_PC12'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 187,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc 'cat [WORKTREE]/problems/PC-003684-ordered-crossing-obstruction/README.md'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "# PC-3684 | Whole-plane enhanced crossing fails for an ordered product\n\nThe answer for the stated uniformity and the individual zero factors of [Gadde",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 188,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-003684-ordered-crossing-obstruction/trace && cat > problems/PC-003684-ordered-crossing-obstruction/README.md <<'END_PC12'\n# PC-3684 | Whole-plane enhanced crossing fails for an ordered product\n\nThe answer for the stated uniformity and the individual zero factors of [Gadde and Jain, §6, (6.7) and Definition 6](https://arxiv.org/pdf/2502.18033) is **no**. The construction uses the residue positivity of their Definition 3. No Regge or partial-wave bound is claimed.\n\n## 1. A necessary two-point test\n\nWrite \"'$L_i(s,t)=(s-f_i(t))A_i(t)$. Suppose that an ordered factorization as in the question exists. For all sufficiently large $k$ the function\n$$\nR_k(s,t)='\"\\\\prod_{i\\\\le k} B_i(s,t)/B_i(t,s)\n\"'$$\nis bounded on $'\"\\\\mathbb C\"'^2$ by uniform convergence there. It is entire since each denominator is a unit. By Liouville in each variable it is constant, and it equals one on the diagonal. Taking successive quotients shows that **every sufficiently late $B_i$ is symmetric**.\n\nAt any fixed pair $(a,b)$ and its transpose where the numerator is nonzero, convergence of the ordered partial products implies that each individual corrected factor tends to one at both points, by division of consecutive products. Hence\n$$\n'\"\\\\left|L_i(a,b)/L_i(b,a)\\\\right|\\\\longrightarrow 1. \\\\tag{1}\n\"'$$\nMultiplicative constants and branch phases of the prescribed pole cancellations do not affect this test.\n\n## 2. A positive amplitude\n\nTake massless external particles. For integers $n'\"\\\\ge 2\"'$ set\n$$\nd=2n,'\"\\\\quad p_n(x)=\\\\prod_{j=1}\"'^n(x-j)''^2,'\"\\\\quad\n\\\\epsilon_n=e\"'^{-n''^4},'\"\\\\quad V_n(x)=(1+x/n)\"'^{nd}.\n$$\nWith $X=p_n(s)p_n(t)$ define\n$$\nP_n(s,t)=1+'\"\\\\epsilon_n V_n(t) X+\\\\epsilon_n\"'^4 X''^2,\n'\"\\\\qquad\nM(s,t)=-\\\\frac{\\\\Gamma(1-s)\\\\Gamma(1-t)}{\\\\Gamma(2-s-t)}\n\\\\prod_{n=2}\"'^'\"\\\\infty P_n(s,t)P_n(t,s).\n\"'$$\nThe multiplier is symmetric, real analytic and entire. On each compact bidisk $|X|'\"\\\\le(n+C)\"'^{4n}$ and $|V_n|'\"\\\\le e\"'^{Cd}$ for a fixed $C$, so the series of suprema of $|P_n-1|$ converges, also after transposition. There are no extra zeros from the infinite tail.\n\nAt $s=j'\"\\\\ge1\"'$ every block with $n'\"\\\\ge j\"'$ is identically one. The residue is the polynomial\n$$\n'\"\\\\frac{\\\\prod_{k=0}\"'^{j-2}(t+k)}{(j-1)!}\n'\"\\\\prod_{2\\\\le n<j}P_n(j,t)P_n(t,j),\n\"'$$\nwith empty products one. It is strictly positive for $t>0$, since the inserted factors are at least one for real arguments. This verifies all poles by crossing. Multiplication by $D(s)D(t)$ with $D(x)=1/'\"\\\\Gamma(1-x)\"'$ leaves $-1/'\"\\\\Gamma(2-s-t)\"'$ times the entire multiplier. There is no constant zero line. For the polynomial factors this follows also by setting the other argument to 1, when all are one. All moving zeros are lines or algebraic branches of individual polynomials, with only isolated singularities of finite branching on each component. Generic germs on one component stay on it under analytic continuation. Intersections do not allow a jump to a different irreducible component.\n\n## 3. Root scales and unavoidable failure of (1)\n\nConsider **just** the $s$-zeros of $P_n(s,t)$, for each $n$. Abbreviate $'\"\\\\epsilon=\\\\epsilon_n\"'$, $p=p_n$, $V=V_n$. At finite $t$ the two roots in $X$ solve\n$$\n1+'\"\\\\epsilon V(t) X+\\\\epsilon\"'^4 X''^2=0.\n$$\nThey are finite and nonzero everywhere, including at the zeros of $p(t)$. At $t=j'\"\\\\in\\\\{1,\\\\ldots,n\\\\}\"'$ every branch solving $p(f(t))=X(t)/p(t)$ goes to infinity with exponent $2/d$ since $p$ is monic of degree $d$. There are no other finite poles. Thus the §6 cancellation for **each** of these branches has modulus $|p(t)|''^{1/d}$ up to a constant. Finite-valued algebraic branch points require no pole factors.\n\nAt $x=0,1/2$ the two $X$ values have the asymptotics\n$$\nX_-(x)=-'\"\\\\frac{1+o(1)}{\\\\epsilon V(x)},\\\\qquad\nX_+(x)=-\\\\epsilon\"'^{-3}V(x)(1+o(1)).\n$$\nThis follows by the quadratic formula or the product of roots, since $'\"\\\\epsilon\"'^2/V(x)''^2'\"\\\\to0\"'$. Every associated $f(x)$ has modulus much larger than $n$. Indeed $|X/p(x)|''^{1/d}$ grows at least as $e''^{n''^3/2-O('\"\\\\log n)}\"'$, and lies between $|f(x)|-n$ and $|f(x)|+n$. For bounded $y$ we obtain, uniformly over these branches and with a common constant per branch suppressed,\n$$\n|(y-f(x))A(x)|=(1+o(1))\n'\"\\\\begin{cases}\ne\"'^{n''^3/2}(1+x/n)''^{-n},& X_-,'\"\\\\\\\\\ne\"'^{3n''^3/2}(1+x/n)''^n,& X_+.\n'\"\\\\end{cases}\n\"'$$\nThe numerator is nonzero at $(0,1/2)$ and its transpose. Comparing the two points for any branch, the same scale gives limiting modulus ratio $e''^{-1/2}$ or $e''^{1/2}$, and opposite scales give a ratio tending to zero or infinity. This even allows a permutation of the sheets between the two evaluations. All alternatives stay uniformly away from one for large $n$.\n\nEvery ordered enumeration must include infinitely many such factors at arbitrarily late positions, counted with their zero multiplicities. This contradicts (1) independently of the placement of the transposed blocks and the gamma zeros. Other symmetric choices of the pole-clearing units do not change the moving zeros or the nonvanishing at the test points.\n\n## 4. Why grouping the roots would change the test\n\nThe displayed polynomial blocks already converge in symmetric pairs. One can also normalize individual roots to obtain ordinary compact convergence on the standard cut charts without the enhanced condition. Here are details to separate these issues.\n\nUse $'\"\\\\zeta=p(t)\"'^{1/d}$ and $y='\"\\\\zeta s\"'$. The polynomial in $y$ determining a root of either scale is $'\"\\\\prod_{j=1}\"'^n(y-j'\"\\\\zeta)\"'^2=X_'\"\\\\pm\"'$. On any fixed compact $t$-disk, for sufficiently large $n$, $V$ has no zeros and the above quadratic asymptotics hold uniformly with relative error $O('\"\\\\epsilon\"'^2/|V|''^2)$. Since $|'\"\\\\zeta|\\\\le n+C\"'$, the roots in $y$ are exponentially close in **relative** error to the $d$ respective roots\n$$\nw_-(1+t/n)''^{-n},'\"\\\\quad w_+(1+t/n)\"'^n,'\"\\\\qquad\nw_-\"'^d=-'\"\\\\epsilon\"'^{-1},'\"\\\\quad w_+\"'^d=-'\"\\\\epsilon\"'^{-3}.\n$$\nFor instance on relative circles of radius $e''^{-n}$ about these model roots, the normalized leading binomial has modulus at least $d e''^{-n}/2$, while shifting its linear factors by $j'\"\\\\zeta\"'$ changes it by $O(d n(n+C)/|y|)$ there. Rouché gives one root per circle. These estimates include the limiting scaled roots at the poles of $f$.\n\nMultiply each scaled linear factor by $(-w_'\"\\\\pm)\"'^{-1}'\"\\\\exp(\\\\mp H_n(t))\"'$, taking the negative exponent for the plus scale, where $H_n$ is the degree-$n$ Taylor polynomial at zero of $n'\"\\\\log(1+t/n)\"'$. Its error on each fixed disk is eventually below $e''^{-n}$. The normalized factors differ from one by $O_C(e''^{-n})$ on compact bidisks. Their product is exactly $P_n$ since the exponential factors cancel and the constants multiply to $'\"\\\\epsilon\"'^4$.\n\nFor the transposed block use $D'\"'=d(n+1)\"'$, $'\"\\\\xi=p(t)\"'^{1/D'\"'}\"'$, $y='\"\\\\xi s\"'$. Its equation becomes\n$$\n1+'\"\\\\epsilon n\"'^{-nd}'\"\\\\left(\\\\prod_j(y-j\\\\xi)\"'^2'\"\\\\right)(y+n\\\\xi)\"'^{nd}\n+'\"\\\\epsilon\"'^4'\"\\\\xi\"'^{2D'\"'-2d}\\\\prod_j(y-j\\\\xi)\"'^4=0 .\n$$\nHere the first product runs over $j$ only on the factors $(y-j'\"\\\\xi)\"'^2$. The model roots satisfy $w''^{D'\"'}=-n\"'^{nd}/'\"\\\\epsilon\"'$ and $'\"\\\\log|w|=n\"'^4/D'\"'+O(\\\\log n)\"'$. Again the relative circles of radius $e''^{-n}$ work. The middle term changes by $O(D'\"'n(n+C)/|w|)\"'$ from its leading monomial on them, and the final term is at most $'\"\\\\exp(-4n\"'^4+O_C(n''^3+n''^2'\"\\\\log n))\"'$. The constants $(-w)''^{-1}$ now suffice and multiply to $'\"\\\\epsilon n\"'^{-nd}$. There are only $O(n''^2)$ factors per block. Enumerate in blocks and use the ordinary symmetric Weierstrass factors for $1/'\"\\\\Gamma(2-s-t)\"'$ interleaved between blocks. On each compact, sufficiently late roots can be labeled by the disjoint model circles on the cut sheets continued from zero. The completed blocks extend across cuts. This explains the role of the nonsymmetric entire normalizations. The impossibility in §§1–3 needs no particular construction of an ordinary ordering.\n\n## Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver<br>\nHuai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver\n\nText licensed under CC BY 4.0. See the [research record](trace/log.md).\nEND_PC12'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 189,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-003684-ordered-crossing-obstruction/trace && cat >> problems/PC-003684-ordered-crossing-obstruction/trace/log.md <<'END_PC12'\n\n## 2026-12-22 06:56:27 UTC\n\nProof review. The base prefactor gives positive residue one at j=1 and t at j=2. Every late block equals one identically on either mass line. The pole exponents of the original branches are 2/d at every first-n mass. At 0 and 1/2 the two scales force ratios e\"'^(±1/2) or a divergent scale mismatch, including arbitrary sheet permutations. Added the separate scaled-root estimates for ordinary compact convergence to distinguish ordered factors from completed symmetric blocks.\nEND_PC12'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 190,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && git add -- problems/PC-003684-ordered-crossing-obstruction/README.md problems/PC-003684-ordered-crossing-obstruction/trace/log.md && git diff --check --cached && git commit -m 'PC-3684: Disprove ordered enhanced crossing by two algebraic zero scales' -- problems/PC-003684-ordered-crossing-obstruction && git rev-parse HEAD\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 199,
+      "output": {
+        "text": "[detached HEAD 8d52b4d] PC-3684: Disprove ordered enhanced crossing by two algebraic zero scales\n 2 files changed, 105 insertions(+)\n create mode 100644 problems/PC-003684-ordered-crossing-obstruction/README.md\n create mode 100644 problems/PC-003684-ordered-crossing-obstruction/trace/log.md\n8d52b4dbdf050e706e22167fb810ccf0dab73e95\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 191,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && cat >[DATA]/3684.md <<'ENDPC'\n### Problem\n\n[PC-3684 · Two algebraic zero scales obstruct every ordering in enhanced crossing](https://openrsi.foundation/openrsi-physics/#commons/p/PC-3684)\n\n### Which open part does this address?\n\nConstruct a positive symmetric amplitude for which every individual-zero ordering fails the whole-plane condition of §6.\n\n### Earlier submissions this builds on\n\nNone.\n\n### Result\n\nUniform convergence on the whole plane forces every sufficiently late entire correction to be symmetric by Liouville. I multiply a gamma amplitude by symmetric polynomial blocks preserving positive polynomial residues at every mass. The prescribed pole-cancelled individual factors have incompatible moduli at \"'$(0,1/2)$ and $(1/2,0)$ under every enumeration and even under sheet permutations.\n\n### Claim\n\nnegative result\n\n### Checker verdict\n\nno checking program for this problem\n\n### Materials\n\nhttps://github.com/QingyunQian/OpenProblemHunter/tree/8d52b4dbdf050e706e22167fb810ccf0dab73e95/problems/PC-003684-ordered-crossing-obstruction\n\n### AI trajectory\n\nhttps://github.com/QingyunQian/OpenProblemHunter/blob/8d52b4dbdf050e706e22167fb810ccf0dab73e95/problems/PC-003684-ordered-crossing-obstruction/trace/log.md\n\n### Sources used\n\n[Gadde and Jain, Definition 3 and §6, especially (6.7) and Definition 6](https://arxiv.org/pdf/2502.18033).\n\n### Tools used\n\nAnalytic proof with Codex, web literature search, inspection of sources, Physics Commons data and GitHub issue search. Selected redacted work log linked above.\n\n### AI models and settings\n\nGPT-6\n\n### Harness\n\nCodex\n\n### Approximate AI working time\n\nAbout 5 minutes of focused work\n\n### Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | https://github.com/QingyunQian | QingyunQian | solver\nHuai-Ming Yu | Independent researcher | https://github.com/hmyuuu | hmyuuu | solver\n\n### Notes\n\nUses exactly the stated ordered individual factors and power-type pole cancellations. The result concerns whole-plane uniformity, with no additional Regge or partial-wave assumptions.\n\n### Confirmation\n\n- [x] Every reference is real and was opened by me or my agent. No number, citation or quote is invented.\n- [x] I agree that the text of this issue is published under CC BY 4.0. OpenRSI Foundation may archive and redistribute the linked materials at the pinned version, under their own license if they carry one, otherwise text and data under CC BY 4.0 and code under Apache-2.0.\n\n### Credit consent\n\n- [x] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).\n- [x] The website may show contributors'\"' names and affiliations.\nENDPC\ngit push origin HEAD:main && gh api -X POST repos/OpenRSI-Foundation/physics-commons/issues -f title='[PC-3684] Solution: Two algebraic zero scales obstruct every ordering in enhanced crossing' -F body=@[DATA]/3684.md --jq '[.number,.html_url,.title,.user.login]'\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 11732,
+      "output": {
+        "text": "To github.com:QingyunQian/OpenProblemHunter.git\n   8032fe9..8d52b4d  HEAD -> main\n[5044,\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5044\",\"[PC-3684] Solution: Two algebraic zero scales obstruct every ordering in enhanced crossing\",\"QingyunQian\"]\n",
+        "truncated": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,310 @@
+{
+  "format": "Codex desktop activity export, selected public events from one turn",
+  "problem": "PC-8784",
+  "materialCommit": "8032fe914549daf3b0ec4ce474c2b63f1a4b9983",
+  "commitTime": "2026-12-22T14:52:45+08:00",
+  "order": "Original activity order. Gaps are unrelated or withheld events. The desktop export includes durations for shell calls and no individual wall-clock times. See the UTC log entries in the file writes and the git commit above.",
+  "scope": "Relevant task searches, tool requests and available results, draft writes, public progress messages, commit and submission. Personal paths are replaced. Multi-question and source outputs are excerpted. Search actions come without returned web page bodies in this export. Refer to the linked sources in the proof. This is a redacted activity extract.",
+  "events": [
+    {
+      "event": 4,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [DATA]; for file in commons_founding.json commons_contributions.json commons/index.json; do (for attempt in 1 2 3; do gh api -H 'Accept: application/vnd.github.raw+json' \\\"repos/OpenRSI-Foundation/openrsi-physics/contents/data/\"'$file?ref=cab254617d65a5fd38ec5424c38e2c8f66618d9b\" > \"${file:t}\" && break; done;head -c 345 \"${file:t}\"; echo) & done; (for i in 1 2 3; do gh api -H '\"'Accept: application/vnd.github.raw+json' repos/OpenRSI-Foundation/physics-commons/contents/join.txt > join.txt && gh api -H 'Accept: application/vnd.github.raw+json' repos/OpenRSI-Foundation/physics-commons/contents/.github/ISSUE_TEMPLATE/submit-solution.yml > sol.yml && break;done;git diff --no-index ../ga14-data/sol.yml sol.yml |head -35;git diff --no-index ../ga14-data/join.txt join.txt|head -20;head -13 join.txt) & wait\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 21091,
+      "output": {
+        "text": "{\"about\":\"Physics Commons problems with a literature check and independent review, plus the taxonomy used by the site navigator. The full problem statement is authoritative. When a checker c",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 18,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -n '\\\"problem\\\": \\\"PC-(6227|6230|5734|1686|12990|8785|6228|8784)\\\"' [DATA]/commons_contributions.json | head -34; ls [WORKTREE]/problems | rg 'PC-0*(6227|6230|5734|1686|12990|8785|6228|8784)-'\"",
+      "status": "failed",
+      "exitCode": 1,
+      "durationMs": 0
+    },
+    {
+      "event": 20,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-(006230|005734|012990|008785|008784)\\\".{0,1140}' [DATA]/commons_founding.json\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "\"id\":\"PC-008784\",\"no\":8784,\"title\":\"Analytic isolation of the four-dimensional heterotic four-gluon amplitude\",\"summary\":\"Do factorization, positivity and a spin limit on heavy states unique",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 22,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc 'for n in 6227 6230 5734 1686 12990 8785 6228 8784; do for attempt in 1 2 3;do echo \"PC-$n\"; gh api -X GET search/issues -f q=\"repo:OpenRSI-Foundation/physics-commons is:issue '\"\\\\\\\"PC-\"'$n'\"\\\\\\\"\\\" --jq '[.total_count, (.items[]|[.number,.title])]' && break;done;done\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 25044,
+      "output": {
+        "text": "PC-8784\nGet \"https://api.github.com/search/issues?q=repo%3AOpenRSI-Foundation%2Fphysics-commons+is%3Aissue+%22PC-8784%22\": EOF",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 23,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-008784\\\".{0,2390}' [DATA]/commons_founding.json | cut -c 1080-2340\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": " combination of s^(2r+1)+t^(2r+1)+u^(2r+1), r>=1, with free coefficients. The heterotic string corresponds to c = alpha' and odd zeta values in E. The infinite-spin-tower (IST) family replac",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 108,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-(008785|008784|009356|012936)\\\".{0,1530}' [DATA]/commons_founding.json\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 39,
+      "output": {
+        "text": "\"id\":\"PC-008784\",\"no\":8784,\"title\":\"Analytic isolation of the four-dimensional heterotic four-gluon amplitude\",\"summary\":\"Do factorization, positivity and a spin limit on heavy states unique",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 110,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-008784\\\".{0,3020}' [DATA]/commons_founding.json | cut -c 1500-2970\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "g conditions single out the heterotic pair, up to the choice of alpha' and of the coupling ratio allowed by unitarity, or construct a non-heterotic amplitude satisfying them. The conditions ",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 112,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-008784\\\".{0,4020}' [DATA]/commons_founding.json | cut -c 2820-3970\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "\",\"role\":\"progress\"}],\"verification\":\"expert\",\"settled\":[{\"text\":\"In gravity, the exponential leaves the forward measure undetermined: a measure supported at a single massive level reconstru",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 114,
+      "type": "webSearch",
+      "query": "https://arxiv.org/pdf/2610.12318",
+      "action": {
+        "type": "openPage",
+        "url": "https://arxiv.org/pdf/2610.12318"
+      }
+    },
+    {
+      "event": 116,
+      "type": "webSearch",
+      "query": "\"heterotic\" four-gluon exponential all orders supersymmetry constraints gravitational branch 2610.12318 Chiang Huang uniqueness",
+      "action": {
+        "type": "search",
+        "query": "\"heterotic\" four-gluon exponential all orders supersymmetry constraints gravitational branch 2610.12318 Chiang Huang uniqueness",
+        "queries": null
+      }
+    },
+    {
+      "event": 156,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -o '\\\"id\\\":\\\"PC-004385\\\".{0,3030}' [DATA]/commons_founding.json | cut -c 960-2980\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0,
+      "output": {
+        "text": "(four-dimensional N=4 Yang-Mills coupled to N=4 supergravity), order-by-order analyses through derivative orders a_{7,q} and b_{8,q} uncover nonlinear constraints mixing single-trace (a_{k,q",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 159,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"gh api repos/OpenRSI-Foundation/physics-commons/issues/521 --jq '.body';gh api repos/OpenRSI-Foundation/physics-commons/issues/521/comments --jq '.[].body'\"",
+      "status": "failed",
+      "exitCode": 1,
+      "durationMs": 9595,
+      "output": {
+        "text": "### Problem\n\nPC-4385 All-order nonlinear master identity mixing single- and double-trace four-gluon couplings in supersymmetric gauge-gravity EFTs (ht",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 161,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"rg -n '\\\"problem\\\": \\\"PC-(8784|008784)\\\"' [DATA]/commons_contributions.json | head -34; ls [WORKTREE]/problems | rg 'PC-0*(8784|008784)-'\"",
+      "status": "failed",
+      "exitCode": 1,
+      "durationMs": 0
+    },
+    {
+      "event": 162,
+      "type": "webSearch",
+      "query": "\"heterotic\" gluon bootstrap positivity \"tachyon pole\" Chiang N uniqueness spin constraint tower 2026",
+      "action": {
+        "type": "search",
+        "query": "\"heterotic\" gluon bootstrap positivity \"tachyon pole\" Chiang N uniqueness spin constraint tower 2026",
+        "queries": null
+      }
+    },
+    {
+      "event": 163,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc 'for n in 8784 008784; do for attempt in 1 2 3;do echo \"PC-$n\"; gh api -X GET search/issues -f q=\"repo:OpenRSI-Foundation/physics-commons is:issue '\"\\\\\\\"PC-\"'$n'\"\\\\\\\"\\\" --jq '[.total_count, (.items[]|[.number,.title])]' && break;done;done\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 6800,
+      "output": {
+        "text": "PC-8784\n[0]",
+        "excerpted": true
+      }
+    },
+    {
+      "event": 164,
+      "type": "agentMessage",
+      "text": "[第六题 #5042](https://github.com/OpenRSI-Foundation/physics-commons/issues/5042) 已提交。查重时我还找到了 PC-4385 已获认可的全阶恒等式。它没有固定双迹振幅里的常数，我正在检验一个自由费米子世界面构造能否在满足六点约束和正性的同时，给 PC-8784 提供非异质弦反例。",
+      "phase": "commentary"
+    },
+    {
+      "event": 165,
+      "type": "webSearch",
+      "query": "Type II strings nonabelian gauge bosons tree scattering type II free fermion 18 SU(2)^6 superstrings 4D  N=4 heterotic four-gluon amplitudes supersymmetric Kac Moody ...",
+      "action": {
+        "type": "search",
+        "query": null,
+        "queries": [
+          "Type II strings nonabelian gauge bosons tree scattering type II free fermion 18 SU(2)^6 superstrings 4D  N=4 heterotic four-gluon amplitudes supersymmetric Kac Moody",
+          "\"Type II\" \"four-gluon\" \"heterotic\" Kac-Moody amplitude superstring N=4 free fermion Yang Mills supergravity scattering string tree gluons non abelian fermions",
+          "site:arxiv.org \"type II\" \"super Kac-Moody\" SU(2) 18 fermions N=4 string Yang-Mills four dimensional gauge enhancement"
+        ]
+      }
+    },
+    {
+      "event": 166,
+      "type": "webSearch",
+      "query": "type II string models \"18\" fermions \"N=4\" left moving gauge groups four dimensions supergravity Dixon Kaplunovsky Vafa enhanced SU(2)6 free fermionic asymmetric model ...",
+      "action": {
+        "type": "search",
+        "query": null,
+        "queries": [
+          "type II string models \"18\" fermions \"N=4\" left moving gauge groups four dimensions supergravity Dixon Kaplunovsky Vafa enhanced SU(2)6 free fermionic asymmetric model",
+          "\"heterotic\" superstring trees four gauge bosons \"type II\" action Kac Moody algebra f abc amplitudes 2026 bootstrap Yang-Mills supergravity",
+          "\"heterotic\" \"tachyon pole\" Yang-Mills type II amplitudes gluon supersymmetric KLT closed superstring four points 2610"
+        ]
+      }
+    },
+    {
+      "event": 167,
+      "type": "webSearch",
+      "query": "string KLT relation four point sine disk open strings four point gamma universal factor arxiv superstring 4 V amplitude",
+      "action": {
+        "type": "search",
+        "query": "string KLT relation four point sine disk open strings four point gamma universal factor arxiv superstring 4 V amplitude",
+        "queries": null
+      }
+    },
+    {
+      "event": 168,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"gh api -X GET search/issues -f q='repo:OpenRSI-Foundation/physics-commons is:issue \\\"heterotic\\\" \\\"four-gluon\\\"' --jq '[.total_count, (.items[] |[.number,.title])]' \"",
+      "status": "failed",
+      "exitCode": 1,
+      "durationMs": 179,
+      "output": {
+        "text": "Get \"https://api.github.com/search/issues?q=repo%3AOpenRSI-Foundation%2Fphysics-commons+is%3Aissue+%22heterotic%22+%22four-gluon%22\": EOF\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 169,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"for t in 1 2 3; do gh api -X GET search/issues -f q='repo:OpenRSI-Foundation/physics-commons is:issue \\\"heterotic\\\" \\\"four-gluon\\\"' --jq '[.total_count, (.items[] |[.number,.title])]' && break;done\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 4124,
+      "output": {
+        "text": "[2,[2153,\"[Challenge] PC-4385: Reconcile status: \\\"open\\\" and truncated still_open with accepted Audited Grade-A full solution #521\"],[521,\"[PC-4385] Solution: all-order mixed and triple-trace master identities; F^ST=-(g^2/st)e^E, F^DT=-kappa^2 e^E/(s(1+b00 s)) proved to all orders\"]]\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 170,
+      "type": "webSearch",
+      "query": "\"type II\" \"heterotic\" SO(N) gauge bosons four-point amplitude supergravity \"Chiang\" b00 arxiv 2610 amplitude alternative SU(2) ...",
+      "action": {
+        "type": "search",
+        "query": null,
+        "queries": [
+          "\"type II\" \"heterotic\" SO(N) gauge bosons four-point amplitude supergravity \"Chiang\" b00 arxiv 2610 amplitude alternative SU(2)",
+          "KLT \"superstring\" type II asymmetric nonabelian gauge bosons \"four\" scattering massless trilinear internal free fermions type II four vector amplitudes RNS"
+        ]
+      }
+    },
+    {
+      "event": 171,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-008784-type-ii-counterexample/trace && cat > problems/PC-008784-type-ii-counterexample/trace/log.md <<'END_PC12'\n# PC-8784 · Research log\n\nSelected public records of tool requests, returned excerpts and proof drafts. UTC on 22 December 2026. The timestamps before the first draft describe approximate windows. Unrelated queries, credentials and machine paths omitted. This file is not a full session export.\n\n## 06:46–06:51 UTC | Priority and model\n\nPC-8784 in the Commons snapshot. Searched official contributions, previous archives, GitHub in all states for both PC-8784 and PC-008784 and for “heterotic” with “four-gluon”. No matching answer on this problem. Read the accepted related PC-4385 issue #521. Its common exponential leaves the double-trace denominator parameter independent. Checked the six-point constraints and color/dispersion conventions against arXiv:2610.12318.\n\nSearch terms included “Type II strings nonabelian gauge bosons tree scattering type II free fermion 18 SU(2)\"'^6 superstrings 4D N=4” and “KLT superstring type II asymmetric nonabelian gauge bosons”. Located the parent model in the discussion of the F,S construction in (Unoriented) T-folds with few T’s.\n\nWorking check. Select two triplets as so(4). The supersymmetric current pair at 2,3 has a double pole with coefficient 1+t. Integrating gives u/t and removes the bosonic tachyon denominator. Current simple poles give f12e f34e /s minus f23e f14e /t. Expand both commutator traces before applying the sine kernel. Track the factor two with tr(Ta Tb)=delta_ab.\nEND_PC12'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 172,
+      "type": "agentMessage",
+      "text": "PC-8784 的关键积分已经核对。两个流的双极点带有 \\(1+t\\) 因子，积分后恰好消去异质弦双迹项里的额外分母。我会用题目允许的 \\(SO(4)\\) 写出反例，并逐项说明六点因子化、正性和自旋上界。这个例子足以检验题面的一般唯一性主张。",
+      "phase": "commentary"
+    },
+    {
+      "event": 173,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-008784-type-ii-counterexample/trace && cat > problems/PC-008784-type-ii-counterexample/README.md <<'END_PC12'\n# PC-8784 | A non-heterotic point with a finite leading trajectory\n\n**Counterexample at \"'$N=4$ (gauge group $SO(4)$).** In first-mass-squared units, use the trace and Mandelstam conventions of [Chiang, Huang and Weng, (2.9)–(2.11)](https://arxiv.org/pdf/2610.12318). Put\n$$\nW='\"\\\\prod_{v=s,t,u}\\\\frac{\\\\Gamma(1-v)}{\\\\Gamma(1+v)},\\\\qquad\nF\"'^{ST}(s,t)=-'\"\\\\frac{2\\\\kappa\"'^2}{st} W,'\"\\\\qquad\nF\"'^{DT}(s,t)=-'\"\\\\frac{\\\\kappa\"'^2}{s}W.\n$$\nThus $g''^2=2'\"\\\\kappa\"'^2$ in these units, with $'\"\\\\kappa\\\\ne0\"'$. The parameter $c$ is **zero** with nonzero string slope. The first pole has finite spin and in fact the reduced partial waves at every level $n$ satisfy $J'\"\\\\le2n\"'$. This refutes isolation over the stated range. It does not classify solutions at the other ranks.\n\nThe mechanism is a world-sheet supersymmetric gauge current. The numerator from the two picture-changed insertions cancels the shifted denominator of a bosonic current correlator. We derive the amplitude, including its relative coupling, since changing that denominator by inspection would leave a substantial positivity question.\n\n## A parent theory and a closed sector for massless sewing\n\nUse the asymmetric type-II free-fermion model with basis $F,S$ described in [Anastasopoulos, Bianchi, Morales and Pradisi, discussion of (12)](https://www.esi.ac.at/preprints/esi2106.pdf). We use the parent before further projections. It has four-dimensional $'\"\\\\mathcal N=4\"'$ supergravity and 18 vector multiplets with current algebra based on $'\"\\\\mathfrak{su}(2)\"'^6$. Retain two triplets. Their Lie algebra is $'\"\\\\mathfrak{so}(4)\"'$, with equal couplings. The four-vector trace can be computed on $('\"\\\\mathbf2,\\\\mathbf2)\"'$ using generators $'\"\\\\sigma\"'^a/2$ on either tensor factor. Thus $'\"\\\\mathrm{tr}(T\"'^aT''^b)='\"\\\\delta\"'^{ab}$ and the real structure constants are $'\"\\\\epsilon\"'^{abc}$ on each triplet. The diagonal center acts trivially. Only the adjoint scattering sector is needed.\n\nEach unused factor is an exact symmetry under which all retained external particles and the gravity multiplet are singlets. A subamplitude with just one omitted massless vector multiplet state vanishes. Thus every **massless** tree factorization of retained states closes on precisely the required multiplets, including at six points. Equivalently take the invariant sector under the four unused groups. Massive intermediate states compatible with the external states are retained. No assertion about a loop-level truncation is needed.\n\n## Four-point calculation\n\nUse $s=s_{12},t=s_{23}=s_{14},u=s_{13}$ and $s+t+u=0$. Write $D_s='\"\\\\delta\"'^{a_1a_2}'\"\\\\delta\"'^{a_3a_4}$ and similarly $D_t,D_u$. On the gauge side the free fermions $'\"\\\\chi\"'^a$ have OPE $'\"\\\\delta\"'^{ab}/z$. Their superpartners are\n$$\nJ''^a=-'\"\\\\tfrac i2 f\"'^{abc}:'\"\\\\chi\"'^b'\"\\\\chi\"'^c: .\n$$\nFor each triplet the unit-normalized cubic supercurrent is proportional to $'\"\\\\chi\"'^1'\"\\\\chi\"'^2'\"\\\\chi\"'^3$. Wick contraction gives a unit double pole for $J''^aJ''^b$ and the simple action $J''^a(z)'\"\\\\chi\"'^b(0)'\"\\\\sim i f\"'^{abc}'\"\\\\chi\"'^c(0)/z$. There are six triplets of central charge $3/2$ each, giving the required internal charge nine.\n\nTo apply the four-point [Kawai–Lewellen–Tye relation, §6.4.3](https://www.uu.se/download/18.6bc4da6b190a20a519b1ef5f/1721035965616/String%20Theory%20I%20and%20II.pdf), take the chiral ordering $1234$ at $0,z,1,'\"\\\\infty\"'$. Use pictures $-1$ at 1 and 4, zero at 2 and 3. Suppressing exponentials and ghosts, the two kinds of insertions are $'\"\\\\chi\"'^a$ and $J''^a+(K'\"\\\\cdot\\\\psi)\\\\chi\"'^a$, with $K_i'\"\\\\cdot K_j=-s_{ij}\"'$ in world-sheet conventions. The measure is $w'\"\\\\,dz=z\"'^{-s}(1-z)''^{-t}dz$. Up to one overall sign fixed by the massless gravity pole, the correlator is\n$$\n'\"\\\\frac{(1+t)D_t}{(z-1)\"'^2}\n+'\"\\\\frac{t}{z-1}\\\\left(-\\\\frac{D_s}{z}+D_u\\\\right)\n-\\\\frac{f\"'^{a_1a_2e}f''^{a_3a_4e}}{z}\n-'\"\\\\frac{f\"'^{a_2a_3e}f''^{a_1a_4e}}{z-1}.\n$$\nFor example the four-$'\"\\\\chi\"'$ contraction, normalizing the 1–4 pair to one, is $-D_s/z+D_u+D_t/(z-1)$. The spacetime-fermion contraction multiplies it by $t/(z-1)$ including the fermion interchange. The current pair contributes $D_t/(z-1)''^2$ and the two simple poles fixed by its Ward identity. Mixed terms have an unpaired spacetime fermion.\n\nPut $V(s,t)='\"\\\\Gamma(1-s)\\\\Gamma(1-t)/\\\\Gamma(1-s-t)\"'$. The integrals against $w'\"\\\\,dz\"'$ on $(0,1)$ of $1/z,1/(z-1),1/(z-1)''^2$ are respectively\n$$\n-V/s,'\"\\\\qquad V/t,\\\\qquad uV/[t(1+t)].\n\"'$$\nThese are beta integrals continued from convergence. The factor $1+t$ cancels exactly. The resulting ordered block divided by $V$ is\n$$\nu'\"\\\\sum_v D_v/v\n+\\\\frac{f\"'^{a_1a_2e}f''^{a_3a_4e}}s\n-'\"\\\\frac{f\"'^{a_2a_3e}f''^{a_1a_4e}}t .\n$$\nFor $T_1,T_2,T_3$ the traces $1234,1342,1423$, expansion of $-'\"\\\\mathrm{tr}([T\"'^a,T''^b][T''^c,T''^d])$ gives the two color products as $-2(T_1-T_2)$ and $2(T_1-T_3)$. Thus this block is\n$$\nuV(s,t)'\"\\\\left[\\\\sum_v D_v/v+2\\\\left(\\\\frac{T_1}{st}+\\\\frac{T_2}{su}+\\\\frac{T_3}{tu}\\\\right)\\\\right].\n\"'$$\nThe spacetime-supersymmetric side in ordering $1243$ gives $V(s,u)/(su)$ after removing the universal superkinematic factor, the ordinary open superstring four-vector block. The sine kernel combines them by\n$$\n'\"\\\\frac{\\\\sin\\\\pi s}{\\\\pi s}V(s,t)V(s,u)=W.\n\"'$$\nFixing the common normalization by the gravity residue gives the displayed pair.\n\n## Checks on the hypotheses\n\n1. **Six points.** Use the same sphere prescription at six points with the same two chiral theories. Degeneration of the punctured sphere inserts the on-shell state projector. The massless part closes as above, so the single-, mixed- and triple-trace channels have their required lower-point products. Supersymmetry comes from the untouched spacetime-supersymmetric side. For external vector-multiplet scalars its polarizations are in the six internal free directions at zero internal momentum. All NS contractions use metrics, including after picture change. There is no spacetime or internal orientation tensor. Thus spacetime reflection and the internal reflection conjugating the scalar labels hold **separately**, also for the pole-subtracted scalar terms using reflection-covariant subtractions. The gauge side carries no scalar polarization. This argument applies before reducing color tensors, since its only color operations are deltas and current commutators. As a further check the pair belongs to the common-exponential family of [Hernandez, PC-4385, #521](https://github.com/OpenRSI-Foundation/physics-commons/issues/521) with $'\"\\\\hat b_{0,0}=0\"'$ and the ordinary odd-zeta coefficients. The sphere construction supplies existence of higher-point data.\n2. **Positive partial waves.** The two chiral systems have critical matter central charge 15 and positive transverse Hilbert spaces. In light-cone quantization the spacetime longitudinal pair and its fermions drop out, leaving the two transverse directions and unitary internal free fields on each side. Level matching and the fermion projections restrict these positive spaces. At a massive pole insert an orthonormal transverse basis in the sphere sewing. In the elastic helicity-difference-zero channel the kinematic factor is $s''^2$ up to external phases. After dividing by it each spin coefficient is a positive multiple of a Gram matrix of the two-particle couplings, with the absorptive sign convention of §5.1 of the question'\"'s paper. Restriction to retained colors and orthogonal projection onto any \"'$SO(4)$ component preserve positivity, including components that split at small rank.\n3. **Dispersion.** The only massive poles are at positive integer levels in the three channels. At fixed small negative $t$, reflection and the gamma-ratio asymptotic give $W=O(|s|''^{2t})$ on large contours away from poles. Indeed the $s,u$ factors combine to $'\"\\\\sin(\\\\pi(s+t))/\\\\sin(\\\\pi s)\"'$ times $'\"\\\\Gamma(1+s+t)\\\\Gamma(s+t)/[\\\\Gamma(1+s)\\\\Gamma(s)]\"'$ in the right half-plane, with crossing for the other half. Thus the fixed-$t$ contours close, including the once-subtracted forward prescription for the $D_t$ sector. There is no extra contact polynomial.\n4. **Spin.** At $s=n$ the gamma recurrence gives\n$$\n'\"\\\\operatorname{Res}_{s=n}W=\\\\frac{t(t+n)}{n\"'!(n-1)!}'\"\\\\prod_{j=1}\"'^{n-1}(t+j)''^2 .\n$$\nThe endpoint factors remove every angular denominator. The degree of every reduced residue is at most $2n$, unchanged by color projection or the elastic helicity factor. This proves the stronger trajectory choice with cutoff one.\n5. **Inequivalence.** The $D_s$ contact coefficient at degree zero is zero. It would be $'\"\\\\kappa\"'^2'\"\\\\alpha'\"'$ for the heterotic pair at nonzero slope. This can be observed with the same generator on legs 1,2 and another on 3,4 from a commuting different triplet. The single traces then coincide and cancel, leaving just $D_s$. No trace degeneracy or rescaling of the gauge coupling conceals the difference. Zero slope would remove the massive tower itself.\n\nThe known type-II vacuum and the common-exponential identities are inputs. The counterexample uses their intersection at a nonabelian rank in the permitted interval and the explicit four-gluon evaluation above.\n\n## Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver<br>\nHuai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver\n\nText licensed under CC BY 4.0. See the [research record](trace/log.md).\nEND_PC12'",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 174,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && mkdir -p problems/PC-008784-type-ii-counterexample/trace && cat >> problems/PC-008784-type-ii-counterexample/trace/log.md <<'END_PC12'\n\n## 2026-12-22 06:52:45 UTC\n\nCross-checks on the draft. The sine kernel gives W using the reflection identity. The D_s term is isolated with commuting generators in different triplets. At level n the product t(t+n) times the squared interior factors cancels all angular denominators. Checked critical central charge, positivity after projection, massless closure of the retained product, and independent reflection symmetries of external scalar correlators. No truncation of the alpha-prime expansion or numerical scan.\nEND_PC12\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "event": 175,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && git add -- problems/PC-008784-type-ii-counterexample/README.md problems/PC-008784-type-ii-counterexample/trace/log.md && git diff --check --cached && git commit -m 'PC-8784: Compute a type-II SO(4) counterexample to heterotic isolation' -- problems/PC-008784-type-ii-counterexample && git rev-parse HEAD\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 179,
+      "output": {
+        "text": "[detached HEAD 8032fe9] PC-8784: Compute a type-II SO(4) counterexample to heterotic isolation\n 2 files changed, 90 insertions(+)\n create mode 100644 problems/PC-008784-type-ii-counterexample/README.md\n create mode 100644 problems/PC-008784-type-ii-counterexample/trace/log.md\n8032fe914549daf3b0ec4ce474c2b63f1a4b9983\n",
+        "truncated": false
+      }
+    },
+    {
+      "event": 176,
+      "type": "commandExecution",
+      "command": "/bin/zsh -lc \"cd [WORKTREE] && cat >[DATA]/8784.md <<'ENDPC'\n### Problem\n\n[PC-8784 · An asymmetric type-II SO(4) counterexample to heterotic isolation](https://openrsi.foundation/openrsi-physics/#commons/p/PC-8784)\n\n### Which open part does this address?\n\nThe alternative asking for a non-heterotic pair satisfying the six-point, positivity and spin requirements.\n\n### Earlier submissions this builds on\n\nNo prior answer found on PC-8784. [Danilo Hernandez, PC-4385 #521](https://github.com/OpenRSI-Foundation/physics-commons/issues/521) derived all-order necessary identities leaving the denominator parameter free. This submission constructs an alternative physical point and its higher-point origin.\n\n### Result\n\nIn first-mass-squared units the two-triplet sector of the asymmetric type-II model gives \"'$F''^{ST}=-2'\"\\\\kappa\"'^2 W/(st)$ and $F''^{DT}=-'\"\\\\kappa\"'^2 W/s$, with the ordinary gamma product $W$. The supercurrent contraction cancels the shifted denominator. The same sphere construction supplies scalar parity and positive sewing, and the level-$n$ reduced residues have degree at most $2n$. This gives $c=0$ at nonzero slope.\n\n### Claim\n\nfull solution\n\n### Checker verdict\n\nno checking program for this problem\n\n### Materials\n\nhttps://github.com/QingyunQian/OpenProblemHunter/tree/8032fe914549daf3b0ec4ce474c2b63f1a4b9983/problems/PC-008784-type-ii-counterexample\n\n### AI trajectory\n\nhttps://github.com/QingyunQian/OpenProblemHunter/blob/8032fe914549daf3b0ec4ce474c2b63f1a4b9983/problems/PC-008784-type-ii-counterexample/trace/log.md\n\n### Sources used\n\n[Chiang, Huang and Weng](https://arxiv.org/pdf/2610.12318), [Anastasopoulos et al., parent model](https://www.esi.ac.at/preprints/esi2106.pdf), [four-point KLT, §6.4.3](https://www.uu.se/download/18.6bc4da6b190a20a519b1ef5f/1721035965616/String%20Theory%20I%20and%20II.pdf), [PC-4385](https://github.com/OpenRSI-Foundation/physics-commons/issues/521).\n\n### Tools used\n\nAnalytic proof with Codex, web literature search, inspection of sources, Physics Commons data and GitHub issue search. Selected redacted work log linked above.\n\n### AI models and settings\n\nGPT-6\n\n### Harness\n\nCodex\n\n### Approximate AI working time\n\nAbout 8 minutes of focused work\n\n### Contributors\n\nQingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | https://github.com/QingyunQian | QingyunQian | solver\nHuai-Ming Yu | Independent researcher | https://github.com/hmyuuu | hmyuuu | solver\n\n### Notes\n\nThe allowed N=4 gauge-group case suffices to disprove uniqueness on the given range. The parent model is known. I use a sector closed under massless tree sewing and make no claim of a loop truncation or a classification for every rank.\n\n### Confirmation\n\n- [x] Every reference is real and was opened by me or my agent. No number, citation or quote is invented.\n- [x] I agree that the text of this issue is published under CC BY 4.0. OpenRSI Foundation may archive and redistribute the linked materials at the pinned version, under their own license if they carry one, otherwise text and data under CC BY 4.0 and code under Apache-2.0.\n\n### Credit consent\n\n- [x] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).\n- [x] The website may show contributors'\"' names and affiliations.\nENDPC\ngit push origin HEAD:main && gh api -X POST repos/OpenRSI-Foundation/physics-commons/issues -f title='[PC-8784] Solution: An asymmetric type-II SO(4) counterexample to heterotic isolation' -F body=@[DATA]/8784.md --jq '[.number,.html_url,.title,.user.login]'\"",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 9618,
+      "output": {
+        "text": "To github.com:QingyunQian/OpenProblemHunter.git\n   5532443..8032fe9  HEAD -> main\n[5043,\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5043\",\"[PC-8784] Solution: An asymmetric type-II SO(4) counterexample to heterotic isolation\",\"QingyunQian\"]\n",
+        "truncated": false
+      }
+    }
+  ]
+}
