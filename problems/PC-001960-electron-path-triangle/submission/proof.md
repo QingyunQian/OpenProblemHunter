@@ -29,3 +29,7 @@ Measure $(ww^\dagger)^{T_A}$ by local path tomography using populations and each
 [Physics Commons PC-1960](https://openrsi.foundation/openrsi-physics/#commons/p/PC-1960) · [Frozen statement](https://github.com/OpenRSI-Foundation/openrsi-physics/blob/a851eff66c1b9560eb593a9d3864fe82782ea6aa/data/commons/p/98.json)
 
 Background abstract — Roadmap for Quantum Nanophotonics with Free Electrons (https://arxiv.org/abs/2503.14678)
+
+## Follow-up
+
+[Noisy channels, arbitrary finite-energy mode states and two triangular path sets](channel.md) gives a complementary extraction theorem and a thermal-loss example.

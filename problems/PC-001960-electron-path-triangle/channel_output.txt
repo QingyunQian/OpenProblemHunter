@@ -1,0 +1,13 @@
+det X, det Y, coefficient 0.6400000 0.3600000 -0.2600000
+det X, det Y, coefficient 0.2500000 1.5625000 0.0000000
+det X, det Y, coefficient 0.2500000 1.5876000 0.0025000
+det X, det Y, coefficient 1.2500000 0.2500000 -0.4375000
+det X, det Y, coefficient 1.0000000 0.0000000 -0.2656250
+det X, det Y, coefficient -0.3600000 1.8496000 0.1800000
+det X, det Y, coefficient 0.0000000 1.0000000 0.0000000
+g=.2 t=.8 y=.6 1.0 -0.009638951
+g=.2 t=.8 y=.6 5.0 -0.006156144
+g=.2 t=.8 y=.6 one -0.008599174
+g=.2 t=.8 y=.6 sq -0.007090880
+beam splitter Fock cutoff 12 witness -0.011078664
+beam splitter Fock cutoff 18 witness -0.011078664

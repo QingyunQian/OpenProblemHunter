@@ -2,3 +2,10 @@
 {"utc": "2026-12-23T21:16:36+00:00", "activity": "Retrieved background abstract", "detail": "[2503.14678] Roadmap for Quantum Nanophotonics with Free Electrons"}
 {"utc": "2026-12-23T21:28:54+00:00", "activity": "Draft with proof and check", "detail": "Minimum number of coherent paths for the second electron in a single-pass controlled mediator architecture with no optical herald. Any two-path final controlled unitary yields a separable electron pair after tracing a previously correlated mediator. I give a two-by-three vacuum displacement protocol with a negative partial-transpose witness at arbitrarily weak nonzero coupling. The distinction is exact for this architecture, with microscope implementation open."}
 {"utc": "2026-12-23T21:31:31+00:00", "activity": "Remote check passed", "detail": "0.001 -4.9999974998467e-07 -6.180329435958556e-07\n0.09 -0.004032762884278713 -0.004937734507905701\n0.2 -0.019502765379177736 -0.023075551017667843\n0.4 -0.06818425688776426 -0.07367406872730783\n0.6 -0.10093322843566031 -0.10412713422031143\n"}
+{"utc": "2026-12-23T21:52:36+00:00", "activity": "PC-1960 extension", "detail": "Three-by-three thermal noise scan, including both sides of a candidate loss boundary"}
+{"utc": "2026-12-23T21:52:38+00:00", "activity": "PC-1960 extension", "detail": "Recorded the small and finite coupling scores in thermal_scan.txt"}
+{"utc": "2026-12-23T21:54:53+00:00", "activity": "PC-1960 extension", "detail": "Retrieved arXiv:0802.0235 on the Gaussian boundary"}
+{"utc": "2026-12-23T21:54:56+00:00", "activity": "PC-1960 extension", "detail": "Retrieved arXiv:0910.1458 on optical benchmarks"}
+{"utc": "2026-12-23T21:55:40+00:00", "activity": "PC-1960 extension", "detail": "Matched triangle calculation, anisotropic channels and Fock circuit"}
+{"utc": "2026-12-23T21:55:42+00:00", "activity": "PC-1960 extension", "detail": "Tested the witness expansion and independent beam splitter path matrix"}
+{"utc": "2026-12-23T21:56:51+00:00", "activity": "PC-1960 extension", "detail": "Wrote the one-mode channel proof including experimental limitations"}

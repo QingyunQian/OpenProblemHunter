@@ -13,3 +13,9 @@ Any two-path final controlled unitary yields a separable electron pair after tra
 The derivation is in `submission/proof.md`. The executable check and its output are included separately. The GitHub all-state issue snapshot through #5973 and the official solution index showed no earlier matching solution at review time.
 
 The [initial parameter scan](submission/explore.py) and its [recorded output](submission/explore.txt) precede the final verification. Only the scoped results in the proof are claimed.
+
+## Noisy mediator extension
+
+The initial [thermal scan](submission/thermal_scan.py) and its [output](thermal_scan.txt) tested an unscaled pair of triangles with a transmission-dependent witness. Its leading coefficient agreed at three initial thermal variances. The finite-coupling examples include failures of that witness for hot modes. The [extended proof](submission/channel.md) instead scales the first triangle and fixes the witness, allowing anisotropic noise. The second test includes a separate circuit simulation.
+
+Search terms included controlled displacement, free-electron entanglement, thermal mediator, Gaussian entanglement breaking and three coherent states. The sources on Gaussian classification and optical benchmarking are listed in the extension. The all-state Physics Commons search still returned only the original #6003 on this problem. Event times for the extension are file snapshots and test outputs. This remains a scoped public record.
