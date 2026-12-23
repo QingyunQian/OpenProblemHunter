@@ -1,6 +1,21 @@
-# PC-3376 | A two-loop inclusive six-point coefficient violates ordinary cluster adjacency
+# A collinear boundary check and adjacency failure for the projected six-gluon modulus square
 
-There is a distinction between words on a given side of an inclusive cut and the words of the observable. We exhibit a forbidden **first pair** in the latter and reconstruct the coefficient, including the terms invisible in its symbol. The only two-loop amplitude input needed for uniqueness is a published finite-dimensional hexagon bootstrap result.
+## Revised result
+
+This projection reduces to the exclusive modulus square. The shuffle produces a forbidden adjacent pair there. The two-loop amplitude is taken from the published bootstrap. Neither the radiation-inclusive cross section nor a genuinely interleaved observable is reconstructed.
+
+### Scope and corrected boundary constants
+
+With $z^1$, ordering 123456 and the helicity projection below, conservation fixes the last momentum. Stripping $\delta^+(p_6^2)$ leaves neither a phase-space integral nor an unobserved-state sum. The resulting object is $|E_6^{\rm MHV}|^2$. Setting $z=1$ would restore other multiplicities. See [the interleaved case, §2.1](https://arxiv.org/abs/2310.12199) and [the exclusive result, eq. (15) and §IV item 3](https://arxiv.org/abs/1609.00669).
+
+Put $L=L_2^v=(\log^2v+\log^2(u/(1-u)))/2$. For $x>0$, $\mathrm{Li}_2(-x)+\mathrm{Li}_2(-1/x)=-\zeta_2-\log^2(x)/2$, by differentiation and evaluation at one. The $u,1-u$ terms therefore supply one constant and the large negative argument from $v$ supplies another. At leading power $F_{\rm coll}=-L-2\zeta_2$. With $\zeta_2^2=5\zeta_4/2$ the corrected limits are
+$$
+B_{\rm coll}=\tfrac12 L^2+4\zeta_2 L+15\zeta_4,\qquad
+P^{(2)}_{\rm coll}=2L^2+12\zeta_2 L+40\zeta_4
+$$
+on the equal Euclidean sheet. Indeed $P^{(2)}=2B+F^2$ there. Using only one constant in $F$ loses $\zeta_2 L+35\zeta_4/4$ and $4\zeta_2 L+25\zeta_4$ respectively. These discrepancies have vanishing maximal symbol, so the adjacency test alone cannot catch them.
+
+There is a distinction between words on a given side of an inclusive cut and the words of the projected modulus square. We exhibit a forbidden **first pair** in the latter and reconstruct the coefficient, including the terms invisible in its symbol. The only two-loop amplitude input needed for uniqueness is a published finite-dimensional hexagon bootstrap result.
 
 ## Observable and subtraction
 
@@ -11,7 +26,7 @@ $$
  z^{N_{\rm out}} b_5 b_4 b_3 |12,\mathrm{in}\rangle
 $$
 
-the $b$'s are out oscillators and $N_{\rm out}$ counts remaining particles of all species. Use generic separated momenta with no forward spectators. Take the coefficient of $z$ before removing the regulator. This is an inclusive missing-one-particle density, differential in the three detections. Choose the diagonal leading-colour cyclic ordering 123456. In all-outgoing conventions choose leg 1 negative, 2 through 5 positive. For a nonzero supersymmetric amplitude the minimum Grassmann degree is eight. The missing leg must supply four, hence is a negative gluon. Momentum conservation determines it, and we take the density multiplying the positive-energy missing-mass delta function. Equivalently form packets first and disintegrate the one-particle phase space. No product of coincident momentum deltas is required.
+the $b$'s are out oscillators and $N_{\rm out}$ counts remaining particles of all species. Use generic separated momenta with no forward spectators. Take the coefficient of $z$ before removing the regulator. This projects onto a single missing-one-particle density, differential in the three detections. Choose the diagonal leading-colour cyclic ordering 123456. In all-outgoing conventions choose leg 1 negative, 2 through 5 positive. For a nonzero supersymmetric amplitude the minimum Grassmann degree is eight. The missing leg must supply four, hence is a negative gluon. Momentum conservation determines it, and we take the density multiplying the positive-energy missing-mass delta function. Equivalently form packets first and disintegrate the one-particle phase space. No product of coincident momentum deltas is required.
 
 Divide by the tree density and remove the BDS-like factor separately from each amplitude, including its finite prescription, with no extra constant normalization. This defines a subtracted coefficient, not an infrared-safe jet cross section. Completeness gives **exactly**
 
@@ -61,7 +76,7 @@ Indeed the coefficient of $[d_u]\otimes[d_w]$ is two in this independent three-l
 ## Reconstruction at function level
 
 No choice of boundary values can fix an ansatz imposing ordinary adjacency on $P^{(2)}$. A modified prescription is sufficient. First remove the independently measured or computed $F^+F^-$ of (1). Require a common real Euclidean germ $H$ for the two remaining sides, with hexagon first entries, integrability, regularity away from physical cuts, Steinmann, parity and dihedral symmetry. On $v\to0,\ w\to1-u$ use the leading-power coefficients of $\exp[(\Gamma_{\rm cusp}/4) F_{\rm coll}]$ and its cyclic images. Here
-$F_{\rm coll}=-\tfrac12\log^2 v-\tfrac12\log^2(u/(1-u))-\zeta_2$
+$F_{\rm coll}=-\tfrac12\log^2 v-\tfrac12\log^2(u/(1-u))-2\zeta_2$
 by dilogarithm reflection, so the required $g^4$ boundary value is $\tfrac12 F_{\rm coll}^2-2\zeta_2 F_{\rm coll}$.
 
 For clarity the finite linear algebra input is the weight-four zero-kernel result in [Caron-Huot et al., Application to two loops, eqs. (13)–(15)](https://arxiv.org/pdf/1609.00669). In **their function space**, a difference obeying these three homogeneous collinear limits vanishes. This uses function-level data, including constants. In their $K,\Omega$ basis, write $C$ for cyclic permutation and define
@@ -73,7 +88,9 @@ $$
 
 The resulting answer is $P^{(2)}=2\,\mathrm{Re}\,B^++|F^+|^2$ on the physical slice. Use continuation from the Euclidean germ before taking the real part. A classical-polylog representation of the remainder is also available in [Goncharov et al., eq. (3)](https://arxiv.org/pdf/1006.5703). On equal Euclidean sheets the limit of our answer is $2F_{\rm coll}^2-4\zeta_2 F_{\rm coll}$, as obtained by squaring the collinear exponential. Dropping the shuffled term would fail even this check.
 
-The known failure of the Steinmann space to be a ring and the individual amplitude bootstrap are prior results. The measurement projection, the explicit incompatible pair with its multiplicity, and the separation needed to apply that bootstrap to the inclusive density are the points of this example. It makes no general claim about adjacency of genuinely interleaved amplitudes.
+The known failure of the Steinmann space to be a ring and the individual amplitude bootstrap are prior results. The measurement projection, the explicit incompatible pair with its multiplicity, and the separation needed to apply that bootstrap to the fixed-multiplicity density are the points of this example. It makes no general claim about adjacency of genuinely interleaved amplitudes.
+
+[Revision checks](revision_check.py) · [Expected output](revision_output.txt) · [Revision record](trace/revision.jsonl)
 
 ## Contributors
 

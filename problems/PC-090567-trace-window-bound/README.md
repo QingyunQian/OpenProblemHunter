@@ -1,4 +1,14 @@
-# PC-90567 | From finite entropy loss to a test for all scaling subsequences
+# Dyadic thermal trace bounds and a conditional vacuum criterion
+
+## Revised result
+
+Finite entropy loss bounds a sum of thermal windows. The old iterated-limit assumption was equivalent to the desired vacuum decay. The revised sufficient condition requires uniformity down to a fixed observation scale. Its derivation and general IR uniqueness remain open.
+
+### Logical strength of the comparison
+
+Write $I(K,R)$ for the normalized thermal average in condition 1. For fixed $K\ge2v$ the estimate below forces $I\to0$. For $A=R^2 C_\infty(vR)\ge0$ and any fixed $M>0$ one has $0\le A-[A-MI]_+\le MI$. Thus taking the large-$R$ limsup and then sending $K$ to infinity gave precisely the vacuum condition, even with an error vanishing in the same iterated sense. The revised supremum uses the **same** $R_0$ for all $K$. It compares temperatures even at finite separation. It is a separate hypothesis, not a consequence of the integral estimate.
+
+[Kusuki, eq. (27)](https://arxiv.org/abs/2612.21074) already obtains $D(B)\to0$. For $a\le v\le b$ and $KR\le B\le2KR$, $K\ge2b$, the pointwise bound below gives $R^2 C_B(vR)\le3K D(B)/(4a^3)$. This proves decay throughout each fixed-$K$ window. In contrast the integral proof needs no third-derivative estimate as in eq. (26). Summing the window bound at $R_j=2^j R$ telescopes to at most $3K e(KR)/(4a^3)$, rather than estimating each term by the same entropy tail. [Friedan and Konechny, §4, eqs. (25) and (47)](https://arxiv.org/abs/hep-th/0512023) already give the passage from vacuum decay and a local unitary limit to scalar trace and conformality. The connected-cluster argument below concerns the additional uniqueness question.
 
 There are two separate issues, gluing of subsequential limits and uniqueness of the resulting boundary data. Here is an unconditional window estimate in the gradient-formula regime, a conditional criterion addressing both issues, and a demonstration of the limitation of a gradient-only argument.
 
@@ -31,11 +41,11 @@ The following extra conditions can be tested on correlation functions. They make
 
 1. **Thermal comparison.** For each fixed $v>0$ the vacuum trace obeys
 $$
-\lim_{K\to\infty}\limsup_{R\to\infty}
+\lim_{K\to\infty}\sup_{R\ge R_0}
 \left[R^2 C_\infty(vR)
 -\frac{1}{\log 2}\int_{KR}^{2KR} R^2 C_B(vR)\,\frac{dB}{B}\right]_+=0.
 $$
-An upper bound by any fixed finite multiple of the average plus a vanishing error works too. Only one direction of comparison is needed. This is a condition on a two-point function, not convergence of all rescaled bulk data.
+Here the fixed lower cutoff is independent of K. This uniform comparison is an extra assumption. Only one direction of comparison is needed. This is a condition on a two-point function, not convergence of all rescaled bulk data.
 2. **Local scaling compactness.** The rescaled vacuum data are relatively compact for separated correlators, with a continuous scale trajectory. Every cluster has a local unitary boundary reconstruction with the same bulk, including the rescaled boundary trace and the stress Ward identity away from contacts. The reconstruction may have finitely many vacuum sectors. Use centered trace differences if the identity counterterm diverges.
 3. **Separation of endpoints.** The allowed conformal cluster data in the bulk correlator topology form a totally disconnected set. Countably many possible sets of data suffice in the metrizable topology of local uniform convergence. This condition may fail for moduli spaces.
 
@@ -50,6 +60,8 @@ $$
 \dot r=\dot\phi=r e^{-r},\qquad -\dot s=r^2e^{-2r}.
 $$
 It approaches $r=0$ at the ultraviolet end with a limiting angle. In the infrared $r\to\infty$, entropy loss is finite and speed tends to zero, but the bounded analytic observable $e^{i\phi}$ has the entire circle as cluster set. This example is **not a boundary CFT**. It shows precisely why even a smooth finite-dimensional gradient estimate and a finite ultraviolet endpoint do not prove the requested assertion. Deriving the thermal comparison and local reconstruction from the original hypotheses, and controlling wandering on conformal moduli, remain open.
+
+[Revision checks](revision_check.py) · [Expected output](revision_output.txt) · [Revision record](trace/revision.jsonl)
 
 ## Contributors
 

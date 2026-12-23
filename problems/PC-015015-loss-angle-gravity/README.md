@@ -1,4 +1,20 @@
-# PC-15015 | A weak-field model in which the static force and ringdown predict the reduction law
+# Conditional localization in an engineered gravitational output model
+
+## Revised result
+
+The model postulates reduction by measuring the gravitational quadrature at phase arg[-i/(γ+iΩ)] with the Born law. Its engineered nonlocal kinetic term gives equal bare frequencies and uniform damping is imposed. The Diósi–Penrose coefficient requires γ=Ω, so ζ=Q=1/√2 and G=G₀/2. Neither the instrument nor this tuning follows from Einstein or closed unitary dynamics.
+
+### Cost of the record and its phase dependence
+
+The poles give natural frequency $\sqrt{\Omega^2+\gamma^2}$, damping ratio $\zeta=\gamma/\sqrt{\Omega^2+\gamma^2}$ and $Q=1/(2\zeta)$. The bare annihilator is used even with the source present. Thus the zero-frequency symmetrized noise below is nonzero whereas the absorptive response vanishes at zero frequency. This violates equilibrium zero-temperature fluctuation-dissipation for that response. Counting bare quanta gives outgoing power $2\gamma\hbar\Omega\sum_j|\alpha^s_j(\infty)|^2=\gamma(r^s,\mathcal K r^s)$, linear in $\Omega$ in the proposed fixed-ratio limit. This is a singular energy budget. Damping the displaced $d_j=b_j+g_j r_j/\Omega$ instead relaxes to its vacuum and leaves no stationary output signal.
+
+Let $z_j^s=\sqrt{2\gamma}\,e^{-i\varphi}\alpha_j^s$. Relative to the vacuum Gaussian for $dY$, the coherent increment wavefunction multiplies the branch amplitude by
+$$
+\exp\{z\,dY-(z^2+|z|^2)dt/2\}.
+$$
+This follows by expanding the coherent ket in number states and summing the Hermite generating function. Its squared modulus is $\exp(m\,dY-m^2dt/2)$ with $m=2\Re z$. Its phase is $\Im z(dY-\Re z\,dt)$, producing relative kicks during transients even at the aligned phase. Rotation by $\Delta\varphi$ changes the limiting information rate to $8\Gamma\cos^2\Delta\varphi$. At quadrature offset $\pi/2$ only exponentially decaying drift differences remain, so the finite log odds have a finite random limit for nonzero priors. There is no almost-sure selection.
+
+In a periodic box, distinct profiles must differ by more than a constant because the zero mode is absent. Equal total mass ensures this for distinct profiles. In the continuum a finite signed mass measure has Fourier amplitude bounded by its total variation. The spectral integral of the positive kernel is $\mathcal K(0)=G/(2\ell)$, hence the energy is at most $\mathcal K(0)\|r\|_{\rm TV}^2$. Indeed the contributions from $|k|<a$ and $|k|>b$ are respectively $O(a)$ and $O(b^{-3})$. The same bounds hold uniformly for the nonzero lattice sums by grouping integer radii into shells with $O(j^2)$ sites and including the volume element. On compact annuli the Fourier transform is continuous, so Riemann sums converge (periodize fixed sources). Thus on finite times the drifts are square-summable in space-time since $|1-e^{-(\gamma+i\Omega)t}|\le2$. The noise integrals converge in mean square by Itô isometry, and their drift parts by Cauchy–Schwarz. The same estimates on cross terms give convergence of the Gaussian likelihood laws, without claiming convergence of unweighted white noise in mode norm.
 
 The existence question admits a model-dependent affirmative answer if the gravitational dynamics may include an objective classical output. I give such dynamics. Its independent inputs are a gradient field energy, canonical quantization, vacuum amplitude damping, and a law making one outgoing gravitational quadrature classical. The last postulate is essential. A closed unitary potential with no primitive record would give no objective branch selection by this argument.
 
@@ -58,7 +74,7 @@ Here $\varphi=\arg[-i/(\gamma+i\Omega)]$. Orthogonality removes cross terms in t
 $$
 p_s\exp\left[\sum_j\int m^s_j\,dY_j-\tfrac12\sum_j\int (m^s_j)^2dt\right].
 $$
-Under component 1 the log odds in its favor equal the initial log odds plus $I(t)/2$ plus a time-changed Brownian motion of variance $I(t)=\int_0^t\sum_j(m_j^1-m_j^2)^2dt'$. Under component 2 the sign of the drift reverses. For distinct profiles $I$ grows linearly, so the actual state tends almost surely to one branch with the initial Born probabilities. This proves more than loss of interference.
+Under component 1 the log odds in its favor equal the initial log odds plus $I(t)/2$ plus a time-changed Brownian motion of variance $I(t)=\int_0^t\sum_j(m_j^1-m_j^2)^2dt'$. Under component 2 the sign of the drift reverses. For profiles distinct modulo the omitted constant mode at the stated phase $I$ grows linearly, so the actual state tends almost surely to one branch with the initial Born probabilities. This proves more than loss of interference.
 
 For comparison, tracing the outputs and the internal coherent states multiplies the off-diagonal magnitude by exactly
 $$
@@ -72,9 +88,11 @@ $$
 $$
 On slow timescales a white potential representing the dephasing has covariance $\hbar(\gamma/\Omega)\mathcal K\,\delta(t-t')$. The normalized record produces localization. A random Hamiltonian with this covariance alone would only randomize phases.
 
-The balanced ringdown law $\gamma=\Omega$ therefore gives the regularized Diósi–Penrose coefficient. More generally the dynamics predicts a **measurable multiplicative departure**. For one point mass moved through distance $R$, $\Gamma=(\gamma/\Omega)m^2[\mathcal K(0)-\mathcal K(R)]/\hbar$. For an exactly Markovian limit take $\gamma,\Omega$ to infinity at fixed ratio, $G,\ell$ fixed. The initial overlap exponent is $O(\Omega^{-1})$ and the integrated transient is $O(\Omega^{-1})$ at fixed positive time. At finite bandwidth the displayed transient formula is the prediction.
+The balanced ringdown law $\gamma=\Omega$ therefore gives the regularized Diósi–Penrose coefficient. More generally the dynamics predicts a **measurable multiplicative departure**. For one point mass moved through distance $R$, $\Gamma=(\gamma/\Omega)m^2[\mathcal K(0)-\mathcal K(R)]/\hbar$. For a formal Markovian limit of the record and dephasing only take $\gamma,\Omega$ to infinity at fixed ratio, $G,\ell$ fixed. The initial overlap exponent is $O(\Omega^{-1})$ and the integrated transient is $O(\Omega^{-1})$ at fixed positive time. At finite bandwidth the displayed transient formula is the prediction.
 
 Related work includes [gradient gravity](https://arxiv.org/abs/2009.09846), [DP regularization](https://arxiv.org/abs/1408.6460), [least decoherence](https://arxiv.org/abs/1706.01856) and [homodyne filtering](https://arxiv.org/abs/2601.17384). The independent ingredient here is a dynamical susceptibility fixing both the static force and the noise, including the loss-ratio test. Ordinary Newtonian gravity by itself supplies neither the irreversible record law nor a specific value of $\ell$ or the loss ratio. No relativistic completion or experimental viability is assumed.
+
+[Revision checks](revision_check.py) · [Expected output](revision_output.txt) · [Revision record](trace/revision.jsonl)
 
 ## Contributors
 

@@ -22,3 +22,18 @@ for theta in (1.e-4,1.e-3,0.01,0.1,1.,2.8):
     assert ratio<1.e-11
 print("crossover estimate from contraction",(4*L)**.25)
 print("conservative relative error for coefficients <= 1e4 g",1.e4*g*sum((2*sin(.5e-4)**2)**(-i) for i in range(3)))
+
+from math import sin,pi,log1p
+def verify_budget():
+    g=1.e-30
+    x=2*sin(5.e-5)**2
+    a=1/(4*pi*pi)
+    r,p=[-z*log1p(4/z)/(16*pi*pi) for z in (2*g,4*g)]
+    delta=(g-p)/2
+    u=2.435e27*1.e-54/(.2*2.435e27)**3
+    numbers=[3*delta,-6*r,x*x/a,1e-8/a,x*x/(12*a),x*x/(6*a),2*x/3,u,u*x**3]
+    for v,b0 in zip(numbers,[4.12e-30,5.30e-30,9.87e-16,3.95e-7,8.22e-17,1.64e-16,3.33e-9,2.11e-107,2.64e-132]):
+        if abs(v/b0-1)>.01:raise ArithmeticError(v)
+    print("matching, sensitivities and gravity budgets",numbers)
+    print("shifted linear and quadratic",6*(r-p)+3*delta**2,-6*r+3*delta)
+verify_budget()

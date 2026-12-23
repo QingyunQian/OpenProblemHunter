@@ -1,4 +1,16 @@
-# PC-12223 | A variational class with curved moving shocks
+# Surface density for sticky projections on prescribed moving straight lines
+
+## Revised result
+
+The constraint set prescribes F_t(y,r)=a(y)+t b(y)+r n(y). Each ruling has common transverse velocity, so collisions reduce to independent one-dimensional projections. A positive surface Jacobian gives the density of the simultaneously formed annular sheet. Cross-ruling collisions and generic two-dimensional first singularities are excluded.
+
+### Completion of the projection and surface calculation
+
+This restriction excludes the mechanism in [Bressan and Nguyen](https://arxiv.org/abs/1312.1636). A potential flow would have $D^2\psi\,n=u_r n$ along the straight rulings, a special eigenvector geometry. The constant-$\lambda$ threshold occurs on the entire sphere at once, outside the generic scenario of Bressan, Chen and Huang, CMP 406 (2025) 288, Thm. 5.1 (A1)–(A2).
+
+Assume a compact occupied strip and bounded smooth velocities. Normalize each nonempty fiber and use cumulative mass coordinates. The inverse distribution is jointly measurable by its rational sublevel tests. Integrate the free scalar map from zero in this coordinate. Its greatest convex minorant is the supremum over rational slopes $p$ of the lines with intercept $\inf_z(H(z)-pz)$, where $H$ is this primitive and rational $z$ including endpoints suffice by continuity. The right derivative by difference quotients gives a jointly measurable version of the projection up to null endpoints. Use right time derivatives in the mass-space sense of [Natile and Savaré, Thm. 2.6](https://arxiv.org/abs/0902.4373), two-sided almost everywhere. Projection is nonexpansive, so the fiber norm of any difference quotient is bounded by the initial velocity norm plus the translation bound. Conditional expectation also bounds speeds by the initial supremum. These estimates and finite mass allow differentiation of smooth test integrals by dominated convergence. As $t\downarrow0$ position converges in mass norm and the conditional momentum formula below converges to initial momentum by the same bound.
+
+Choose $R>a_0+T\max_{y,|q|\le a_0}|c(y)-\lambda q+\gamma q^3|$. In the skew normal sum each rotation plane contributes $|x_{\rm plane}|^2/(r^2+t^2\omega_j^2)$ and every kernel coordinate contributes $x_k^2/r^2$, including the extra one in odd dimension. Also $(s^2)'=1/(\gamma t^2)>0$ after onset. For a tangent orthonormal frame $E$ put $A=R+tc$, $D=(AI+t\Omega)E+t y(\nabla_S c)^TE$. The area factor is $\sqrt{\det(D^TD)}$. If $Dz=0$, multiplication by $(Ez)^T$ gives $A|z|^2=0$, proving strict positivity. In the plane it equals $\sqrt{A^2+t^2(c'-\omega)^2}$. The curl cannot vanish everywhere for $\omega\ne0$ because the period integral of $c'$ vanishes.
 
 Here is a class of smooth data in every dimension $d\ge2$. It includes vortical data with finite total mass, nonparallel collision directions, transverse motion and a shock born with zero mass which subsequently accretes from both sides. No scalar velocity potential is required. The restriction is that a moving family of material lines stays embedded through the time of interest.
 
@@ -18,7 +30,7 @@ over $X=F_t(y,R(y,r))$ with $R(y,\cdot)$ nondecreasing. Use a closed strip or ex
 
 ## Why it is sticky in physical space
 
-Use the one-dimensional projection theorem of [Natile and Savaré](https://arxiv.org/abs/0902.4373) on almost every line, normalizing line mass if necessary. It states that for initially ordered material labels the projections of the ballistic maps give the sticky semigroup. Flat blocks cannot split, and the time derivative is the conditional average of the initial velocity over each current block. Equivalently for a discrete approximation, merge neighboring blocks whenever their free barycenters are out of order. A block moves at its averaged velocity until the next collision, and at a merger its barycenter is the average of the incoming barycenters. The continuous projection is the mass-coordinate limit.
+Use the one-dimensional projection theorem of [Natile and Savaré](https://arxiv.org/abs/0902.4373) on almost every line, normalizing line mass if necessary. It states that for initially ordered material labels the projections of the ballistic maps give the sticky semigroup. Flat blocks cannot split, and the time derivative is the conditional average of the initial velocity over each current block. Equivalently for a discrete approximation, merge neighboring blocks whenever their free barycenters are out of order. A block moves at its averaged velocity until the next collision, and at a merger its barycenter is the mass-weighted average of the incoming barycenters. The continuous projection is the mass-coordinate limit.
 
 By embedding, equality of two physical positions requires identical $y$ and the same projected radius. Hence the one-dimensional collision rule accounts for **all** encounters. On every block the physical velocity is $b+n\bar u$. This is the full vector momentum divided by mass. Velocities stay constant before collision. The lost kinetic energy at a merger is half the incoming mass-weighted variance of the longitudinal velocities, since the transverse velocities coincide. Permanent sticking on each line is permanent sticking in space.
 
@@ -49,9 +61,11 @@ $$
 $$
 Its mass per solid angle is $w_0(y)\int_{-s(t)}^{s(t)}w_1(q)dq$, strictly increasing and positive after formation. The incoming odd parts cancel and the material sheet velocity is $c(y)y+\Omega y$.
 
-For $\Omega=0$ and constant $c$ the velocity is a gradient. In two dimensions a nonzero rotation with angular component $b_\theta=\omega$ gives curl $(\omega-\partial_\theta c)/r$, nonzero for generic profiles. In higher dimensions use a rotation in one coordinate plane or nonconstant $c$, whose radial drift alone has a nonzero transverse derivative. Nonconstant $c$ also allows nonspherical sheets. Initial data can be extended smoothly through the vacuum away from the annulus. The construction is for the occupied material continuum.
+For $\Omega=0$ and constant $c$ the velocity is a gradient. In two dimensions a nonzero rotation with angular component $b_\theta=\omega$ gives curl $(\omega-\partial_\theta c)/r$, nonzero somewhere for every smooth periodic profile when the rotation is nonzero. In higher dimensions use a rotation in one coordinate plane or nonconstant $c$, whose radial drift alone has a nonzero transverse derivative. Nonconstant $c$ also allows nonspherical sheets. Initial data can be extended smoothly through the vacuum away from the annulus. The construction is for the occupied material continuum.
 
 The [open problem](https://arxiv.org/abs/2205.01143) permits a restricted data class. The extra moving-line condition explains why this does not contradict [multidimensional nonexistence and nonuniqueness examples](https://arxiv.org/abs/1312.1636). The method ceases to certify the dynamics if distinct material lines encounter each other in the occupied strip.
+
+[Revision checks](revision_check.py) · [Expected output](revision_output.txt) · [Revision record](trace/revision.jsonl)
 
 ## Contributors
 

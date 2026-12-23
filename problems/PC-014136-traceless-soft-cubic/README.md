@@ -1,6 +1,21 @@
-# PC-14136 | A radiatively controlled scalar completion over a finite dilution interval
+# Matching sensitivity of a softly broken four-dimensional scalar model
 
-Here is a microscopic **matter QFT** answer. The light field is a compact Goldstone coordinate. It need not be a string axion. The price is a very weak, isolated scalar sector, a specific breaking tensor and a small superrenormalizable input. I specify the matching assumption because generic symmetry violation at the Planck scale would invalidate the construction. The hierarchy is radiatively stable within the model; its absolute size is an input.
+## Revised result
+
+The small inputs g=10⁻³⁰, M_c²=4gf², t=g²f³ and κ≈2.05×10⁻⁸¹ eV (8.4×10⁻¹⁰⁹ reduced Planck masses), absence of lower soft terms and exact traceless orientation remain assumptions. Gravity protection at f=0.2 reduced Planck masses is unresolved. A generic dimension-five term needs |c₅| below about 2.1×10⁻¹⁰⁷ on the potential scale and 2.6×10⁻¹³² at θ=10⁻⁴.
+
+### Matching audit
+
+For $x=1-\cos\theta$ write the potential in units $m^2f^2$. The contraction coefficients $(L,Q,C)$ below become $(L+3\delta^2,Q+3\delta,C)$ on adding the tree displacement, retaining the squared displacement as a sensitivity term rather than a complete two-loop calculation. Here $3\delta\simeq4.12\,10^{-30}$ versus $Q\simeq5.30\,10^{-30}$. For a common Euclidean cutoff $2f$ put $A=4/(16\pi^2)$. The following first variations isolate the power-divergent terms, one perturbation at a time.
+
+* Changing $-6$ to $-6+\varepsilon$ restores $\varepsilon A x$. Equality in magnitude with $x^3$ occurs at $|\varepsilon|=x^2/A\simeq9.87\,10^{-16}$ at the lower endpoint. Defining the positive induced small-angle mass by $m_b^2/m_a^2=A\varepsilon$ with $m_a=m$, a ratio $10^{-4}$ requires $\varepsilon\simeq3.95\,10^{-7}$.
+* The coefficients of the common variance from $b,s,c$ are $3,3,-6$. A fractional cutoff shift $u$ changes the variance by $2Au$. Thus the magnitudes of the linear coefficients are $12A|u|$ for $c$ alone and $6A|u|$ for its doublet. Thresholds are $8.22\,10^{-17}$ and $1.64\,10^{-16}$, before independently retuning radial stationarity.
+* A bare squared-radius difference $v_2^2/v_1^2-1=d$ induces $\delta\simeq d/2$ at tree level. The first variation $3dx^2/2$ equals the tree term at $|d|=2x/3\simeq3.33\,10^{-9}$. Higher displacement powers matter there. For positive $d$ the exact fractional change after constant subtraction is about $4/3$ at this estimate.
+* Comparing the unsuppressed amplitude $|c_5| f^5/M_{\rm Pl,red}$ to $m^2 f^2$ gives the bound in the summary. Multiplying by $x^3$ gives the local budget for an untuned contribution. This compares amplitudes, not a universal Taylor expansion of every possible breaking phase.
+
+[Kojima and Okubo, §4](https://arxiv.org/abs/2205.13777) already realize the sextic shape in a 5D gauge model with degenerate mass, 15 charge-one complex scalars, three charge-two fermions and a charge-three complex scalar (charges in units of the first, up to signs). Their scale $M^2M_c^2 e^{-M/M_c}/(4\pi^2)$ and estimated two-loop distortion $\widetilde g_D^2/(4\pi^2)<10^{-10}$ at $M_c/M_P=10^{-6}$ supply a different mechanism. Four dimensions and a short scalar field list here cost the extremely small input and the matching sensitivities just quantified.
+
+Here is a restricted **matter QFT** example. The light field is a compact Goldstone coordinate. It need not be a string axion. The price is a very weak, isolated scalar sector, a specific breaking tensor and a small superrenormalizable input. I specify the matching assumption because generic symmetry violation at the Planck scale would invalidate the construction. The hierarchy is radiatively stable within the model; its absolute size is an input.
 
 ## Microscopic degrees of freedom
 
@@ -41,6 +56,8 @@ For a concrete benchmark use $m=10^{-27}$ eV, $f=0.2\,M_{\rm Pl,red}$ and $g=10^
 In the small-angle rapid-oscillation regime the sextic virial relation gives $w=1/2$, $\rho\propto a^{-9/2}$ and amplitude $\propto a^{-3/4}$. Starting at amplitude $0.1$, the quoted window allows a scale-factor increase $10^4$ in this approximation. During a zero crossing compare the correction to the **turning energy**; throughout the orbit each lower monomial is bounded by its turning value. Equivalently the difference of its values at turning and at a fraction $y$ of the turning amplitude carries $1-y^{2j}$, bounded by $1-y^6$ for $j=1,2$. Thus the period and virial integrals are stable too. Eventually a lower power can dominate. The exact cosine shape, not the sextic virial law, should be used at order-one amplitude.
 
 The construction supplies the scalar microscopic ingredients and matching, without predicting the small input or solving the cosmological constant problem. It assumes the stated matter symmetries and breaking pattern at the matching scale, minimal semiclassical gravity and no independent gravity-induced breaking. Generic additional soft tensors or symmetry-violating higher operators are dangerous. This is not a compactification or a UV completion of quantum gravity. For target scales and other microscopic routes see [Type IIB EDE](https://arxiv.org/abs/2303.03414), [string constructions](https://arxiv.org/abs/2209.00011) and [higher-dimensional gauge theory](https://arxiv.org/abs/2205.13777).
+
+[Revision checks](revision_check.py) · [Expected output](revision_output.txt) · [Revision record](trace/revision.jsonl)
 
 ## Contributors
 
