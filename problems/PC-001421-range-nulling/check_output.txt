@@ -1,0 +1,2 @@
+conservative quantum bound, coherent homodyne error 0.008294736415208897 0.0008126333962837906
+equal-energy wide-band design 0.0006159503793894233 0.0008126333962837906
