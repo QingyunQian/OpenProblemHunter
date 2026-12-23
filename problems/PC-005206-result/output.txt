@@ -1,0 +1,1 @@
+All signed paths and spins through length seven, every prefix gain checked
