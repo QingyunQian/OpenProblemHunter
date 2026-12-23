@@ -1,0 +1,1 @@
+Dyadic kernel majorant checked at 680 scale pairs
