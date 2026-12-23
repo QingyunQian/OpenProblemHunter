@@ -1,0 +1,4 @@
+full lattice upper bound -0.624 12870
+ladder lower bound -0.5862 3432
+three-site mask lower bound -0.6143 11822
+thresholds 6.05 and 7.45 passed
