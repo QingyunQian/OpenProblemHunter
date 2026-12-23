@@ -1,0 +1,39 @@
+================================================================================
+PC-90312 VERIFICATION SUITE: TWO-MESSAGE LOCC THRESHOLD d >= 75 (73, 44, 42)
+================================================================================
+=== PILLAR 1: EXACT ALGEBRAIC LEMMAS & OUTWARD-ROUNDED INTERVAL CERTIFICATION ===
+  [PASS] Exact rational checks: w_i t_i = 1/3 - (3t_i-1)^2/(3(6t_i+1)) <= 1/3; min num(g'(u)) = 5/18 > 0.
+  [PASS] All triples (m <= 6) (r=4, p=7): d >= 75 (was 88, -13) | certified UB = 74.9724023 < 75 (outer=59.04, 33 boxes, 0.017s) | sharpness at d-1=74: sym max = 74.55282 > 74
+  [PASS] m <= 5               (r=4, p=6): d >= 73 (was 86, -13) | certified UB = 72.9962579 < 73 (outer=57.41, 95 boxes, 0.052s) | sharpness at d-1=72: sym max = 72.90962 > 72
+  [PASS] m <= 4               (r=3, p=5): d >= 44 (was 46, - 2) | certified UB = 43.9936743 < 44 (outer=34.76, 31 boxes, 0.017s) | sharpness at d-1=43: sym max = 43.68983 > 43
+  [PASS] m <= 3               (r=3, p=4): d >= 42 (was 44, - 2) | certified UB = 41.9999999 < 42 (outer=33.14, 5637 boxes, 3.059s) | sharpness at d-1=41: sym max = 42.00686 > 41
+
+=== PILLAR 2: LEMMA 1 BALANCED-ISOMETRY EXISTENCE ON REAL UNITARY TRIPLES ===
+  [PASS] Nathanson even d=16 (r=4, p=7)  : p=4, ||X0^*X0-I||_F=2.76e-16, max|tr(B_j X0X0^*)|=1.11e-16, c^2(X0)=2.6901 <= 8
+  [PASS] Generic Haar d=20 (r=4, p=7)    : p=7, ||X0^*X0-I||_F=8.39e-16, max|tr(B_j X0X0^*)|=6.35e-15, c^2(X0)=1.1562 <= 8
+  [PASS] Generic Haar d=42 (r=3, p=5)    : p=5, ||X0^*X0-I||_F=8.75e-16, max|tr(B_j X0X0^*)|=7.29e-17, c^2(X0)=0.4262 <= 6
+  [PASS] Generic Haar d=44 (r=3, p=5)    : p=5, ||X0^*X0-I||_F=4.24e-16, max|tr(B_j X0X0^*)|=5.55e-17, c^2(X0)=0.3527 <= 6
+  [PASS] Generic Haar d=73 (r=4, p=7)    : p=7, ||X0^*X0-I||_F=7.24e-16, max|tr(B_j X0X0^*)|=2.08e-17, c^2(X0)=0.4099 <= 8
+  [PASS] Generic Haar d=75 (r=4, p=7)    : p=7, ||X0^*X0-I||_F=6.14e-16, max|tr(B_j X0X0^*)|=3.12e-17, c^2(X0)=0.4678 <= 8
+
+=== PILLAR 3: ANISOTROPIC Phi_{alpha,l}, SKEW-COMPRESSION & KY FAN IDENTITIES ===
+  [PASS] (d= 8, r=4, p=7, alpha=12.0): Phi=2.33372=alpha(r-t), ||MX||_F=5.13e-08, all k=1..4 V_k trace & Ky Fan identities exact (<1e-10).
+  [PASS] (d= 7, r=3, p=5, alpha=10.0): Phi=1.21859=alpha(r-t), ||MX||_F=4.74e-08, all k=1..3 V_k trace & Ky Fan identities exact (<1e-10).
+
+=== PILLAR 4: ADVERSARIAL MONTE CARLO CHECK OF DUAL-CONE & COUPLING INEQUALITIES ===
+  [PASS] r=3 (2500 trials): max violations: ext(i)=-1.99e-04, ext(ii)=-1.01e-05, golden-Weyl=-1.98e-02, 2D-CS=-7.66e-01
+  [PASS] r=4 (2500 trials): max violations: ext(i)=-3.61e-04, ext(ii)=-1.36e-04, golden-Weyl=-3.29e-02, 2D-CS=-8.51e-01
+
+=== PILLAR 5: COMPLETE END-TO-END TWO-MESSAGE LOCC PROTOCOL VERIFICATION ===
+  [PASS] Protocol A (d=8 singular-support rank-5 W, exact St(8,2) isometries): leaves=108, min_leaf_ev=-2.22e-16, comp_err=8.21e-15, disc_err=8.88e-16
+  [PASS] Protocol B (d=6 Haar-conjugated non-Bell, Fillmore/Walgate zero-diag): leaves=48, min_leaf_ev=-3.50e-16, comp_err=1.02e-14, disc_err=4.44e-16
+  [PASS] Negative controls: 3/3 invalid candidates cleanly rejected.
+
+=== PILLAR 6: PC-90312 REFERENCE BENCHMARKS (NATHANSON 2005 / 2013 PPT) ===
+  [PASS] d=3: Nathanson Thm 4 min_ev(M_i^{T_B}) = -0.032216 [NPT negative control (< 0 as expected)]
+  [PASS] d=4: Nathanson Thm 4 min_ev(M_i^{T_B}) = +0.063661 [PPT (>= +0.0000)]
+  [PASS] d=5: Nathanson Thm 4 min_ev(M_i^{T_B}) = +0.113696 [PPT (>= +0.0667)]
+  [PASS] d=6: Nathanson Thm 4 min_ev(M_i^{T_B}) = +0.141695 [PPT (>= +0.1111)]
+================================================================================
+ALL 6 VERIFICATION PILLARS PASSED IN 9.11s (ZERO FAILURES).
+================================================================================
