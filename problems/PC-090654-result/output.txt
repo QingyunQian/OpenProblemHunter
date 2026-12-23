@@ -1,0 +1,1 @@
+weighted tree sums through six cycles and polynomial integration checks passed
