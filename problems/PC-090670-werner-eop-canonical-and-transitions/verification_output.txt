@@ -1,0 +1,91 @@
+====================================================================================
+SUITE 1: BASELINE IDENTITIES & GLOBAL QUADRATIC UHLMANN BOUND (LEMMA 2.1)
+====================================================================================
+  C(1/4)  = 0.000000000000000 (exact 0)
+  C(1/64) = 0.849252983833371 (matches arXiv:2610.03630v1 Eq. A.7)
+  Global Quadratic Uhlmann bound (100000 samples x 7 f-values): max viol = -1.289e-07 -> PASS
+
+====================================================================================
+SUITE 2: THEOREM 1 — SHARP LOWER EXTENSION [f_low, 1/4] (50-DIGIT IV CERTIFICATES)
+====================================================================================
+  Certified t_low in [5.016283414574904304637067695652, 5.016283414574904304637067695652]
+  Certified u_low in [9.306088629908916408155333130979, 9.306088629908916408155333130980]
+  Certified c_low in [0.214679987467606705317567819541, 0.214679987467606705317567819541]
+  Certified f_low in [0.011521874254772943014008152899, 0.011521874254772943014008152899]
+  C(f_low) = 0.9011236323399142 < 1 (strictly, margin 0.098876)
+  Case (1,2,1) on (1, 6] (120 slices): max c_121 <= 0.166922 < c_low = 0.214680 -> PASS
+  Case (1,2,1) analytic tail t >= 6: margin >= 0.151585 > 0 (c_121 < 0) -> PASS
+  Case (1,1,2) Zone 1 (1, 1.90]:    max c_112 <= 0.212131 < c_low -> PASS
+  Case (1,1,2) Zone 2 [1.90, 4.95]: 80 IV boxes, min (H112 - C) >= 1.344247e-04 > 0 -> PASS
+  Case (1,1,2) Zone 3 [4.95, 5.10]: max c' <= -0.005739 < 0, max D' <= -0.002091 < 0 -> PASS
+  Case (1,1,2) Zone 4 [5.10, 30]:   max c_112 <= 0.214088 < c_low -> PASS
+  Case (1,1,2) Zone 5 [30, inf):    slope(U1) >= 1.361508 > 1.32, tail margin >= 0.069738 > 0 -> PASS
+  Certified f_*  in [0.017085955590703439349922, 0.017085955590703439349922]
+  Nonadditivity interval [f_low, f_*) width expansion: 3.808522x (3.81x) -> PASS
+
+====================================================================================
+SUITE 3: THEOREM 2 — FIRST RIGOROUS CANONICAL OPTIMALITY ABOVE 1/4: [1/4, 2/5]
+====================================================================================
+  [3A] 50-digit IV envelopes on [1/4, 2/5] (1000 slices): CERTIFIED PASS!
+       min(47/500 - beta) >= 1.580410e-04 > 0
+       min(C1 - l1)       >= 4.026853e-03 > 0
+       min(l3 - C3)       >= 3.044684e-03 > 0
+  [3B] 100% Exact Rational (fractions.Fraction) Bernstein + SOS Certificates:
+       Mode B B1 ep0(beta=0)     : deg=(4, 8, 4), 225 exact rational coeffs, #pos=0, max=0 at (0, 0, 0) -> PASS
+       Mode B B1 ep1(beta=47/500): deg=(4, 8, 4), 225 exact rational coeffs, #pos=0, max=0 at (0, 0, 0) -> PASS
+       Mode B B2 ep0(beta=0)     : deg=(4, 8, 4), 225 exact rational coeffs, #pos=0, max=0 at (0, 0, 0) -> PASS
+       Mode B B2 ep1(beta=47/500): deg=(4, 8, 4), 225 exact rational coeffs, #pos=0, max=0 at (0, 0, 0) -> PASS
+       Mode A B1 ep0(beta=0)     : deg=(4, 8, 4), 225 exact rational coeffs, #pos=0, max=0 at (0, 0, 0) -> PASS
+       Mode A B1 ep1(beta=47/500): deg=(4, 8, 4), 225 exact rational coeffs, #pos=0, max=0 at (0, 0, 0) -> PASS
+       Mode A B2 ep0(beta=0)     : deg=(4, 8, 4), 225 exact rational coeffs, #pos=0, max=0 at (0, 0, 0) -> PASS
+       Mode A B2 ep1(beta=47/500): deg=(4, 8, 4), 225 exact rational coeffs, #pos=0, max=0 at (0, 0, 0) -> PASS
+       TOTAL: 1800 exact rational Bernstein coefficients verified <= 0 (0 positive)!
+  [3C] Generalized Lemma IV.2 (gamma=2/25): c(2/5)=0.96481913 > 0.964
+       t in (1, 10] (400 IV slices): min(LHS - RHS) >= 2.422453e-02 > 0 -> PASS
+       Analytic tail t >= 10: M_u >= 4.917398 > 4.9, margin >= 0.542372 > 0 -> PASS
+  [3D] 2,000 random complex purifications across (2,2),(2,3),(3,3),(4,4):
+       max(||Z_tilde||_F^2 - R^2) = -1.477e-04 <= 0 -> PASS
+       max(z1+z2 - L12)           = -1.325e-04 <= 0 -> PASS
+       max(half-space violation)  = -1.293e-01 <= 0 -> PASS
+       max(C(f) - H(p))           = -7.185e-01 <= 0 -> PASS
+
+====================================================================================
+SUITE 4: THEOREMS 3 & 4 — ACHIEVABLE BOUNDS, BIFURCATION f_2, & ADVERSARIAL CHECK
+====================================================================================
+  [4A] Closed-form rank-2 purifications on (0,1/4) and (1/4,1): max|Tr_A'B'-W|=2.22e-16, max|spec err|=4.44e-16
+       Refutation of F(0.004)=1 folklore: F(0.004) <= h2(1.032/2.016) = 0.999591034189 < 1 -> PASS
+  [4B] Full matrix purification & partial-trace check (Type I, Canon, IIIb, Type IV): PASS (err < 1e-14)
+  [4C] Bifurcation phi(r): min on [1.01,2] >= 0.9473 > 0, max phi' on [2,4.25] <= -10.4878 < 0 -> PASS
+       Certified r_2 in [2.116162863259898034954321502266, 2.116162863259898034954321502266]
+       Certified f_2 in [0.598831007668955240330326849600, 0.598831007668955240330326849600]
+       Proves F(f) < C(f) strictly for ALL f in (f_2, 1)!
+  [4D] Crossover f_1 (I <-> Canon)   = 0.005428014570690, F(f_1) = 0.999238443942980
+       Crossover f_3 (IIIb <-> IV)   = 0.680703262883750, F(f_3) = 0.943677642423237
+  [4E] Adversarial unrestricted complex (4,4) L-BFGS (20 f-values x 40 restarts = 800 runs, 3.4s):
+              f |      U(1) upper |    Unrest.(4,4) |  (4,4)-U(1) | Regime          | Status
+       --------------------------------------------------------------------------------
+       0.001000 |  0.999974075638 |  0.999974076102 |  +4.633e-10 | Regime-I(2p)    | NUM. MATCH
+       0.003000 |  0.999767136368 |  0.999767136371 |  +2.664e-12 | Regime-I(2p)    | NUM. MATCH
+       0.005000 |  0.999353751588 |  0.999353751590 |  +2.273e-12 | Regime-I(2p)    | NUM. MATCH
+       0.005400 |  0.999246280896 |  0.999246280897 |  +1.046e-12 | Regime-I(2p)    | NUM. MATCH
+       0.006000 |  0.988275266552 |  0.988275266552 |  -2.220e-16 | Canonical       | NUM. MATCH
+       0.011600 |  0.900058648200 |  0.900058648200 |  -7.772e-16 | Canonical       | PROVED OPTIMAL
+       0.015625 |  0.849252983833 |  0.849252983833 |  -3.331e-16 | Canonical       | PROVED OPTIMAL
+       0.050000 |  0.560551034992 |  0.560551034992 |  -1.887e-15 | Canonical       | PROVED OPTIMAL
+       0.150000 |  0.141953599351 |  0.141953599351 |  -1.721e-15 | Canonical       | PROVED OPTIMAL
+       0.260000 |  0.002094980724 |  0.002094980724 |  -1.017e-15 | Canonical       | PROVED OPTIMAL
+       0.330000 |  0.078051144787 |  0.078051144787 |  -1.360e-15 | Canonical       | PROVED OPTIMAL
+       0.400000 |  0.213325233574 |  0.213325233574 |  -1.332e-15 | Canonical       | PROVED OPTIMAL
+       0.500000 |  0.460751258191 |  0.460751258191 |  -1.998e-15 | Canonical       | NUM. MATCH
+       0.580000 |  0.686019551615 |  0.686019551615 |  +3.331e-16 | Canonical       | NUM. MATCH
+       0.620000 |  0.801274630551 |  0.801274630551 |  -6.661e-16 | Regime-IIIb(1p) | NUM. MATCH
+       0.660000 |  0.899635176982 |  0.899635176982 |  +8.882e-16 | Regime-IIIb(1p) | NUM. MATCH
+       0.685000 |  0.945776374335 |  0.945776374335 |  +3.331e-16 | Regime-IV(1p)   | NUM. MATCH
+       0.750000 |  0.970357664838 |  0.970357664838 |  +1.221e-15 | Regime-IV(1p)   | NUM. MATCH
+       0.850000 |  0.991038513551 |  0.991038513551 |  +1.887e-15 | Regime-IV(1p)   | NUM. MATCH
+       0.950000 |  0.999141879529 |  0.999141879529 |  +3.442e-15 | Regime-IV(1p)   | NUM. MATCH
+       Worst (Unrestricted(4,4) - U(1) upper) = -1.998e-15 -> PASS!
+
+====================================================================================
+ALL VERIFICATION SUITES PASSED WITH ZERO ERRORS (7.08s).
+====================================================================================
