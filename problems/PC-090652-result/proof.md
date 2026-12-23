@@ -62,7 +62,7 @@ M=\lfloor D/A^3\rfloor,\quad K=\lceil10 M A\rceil,\quad z=e^{-1/M},\qquad c=(1-1
 We claim simultaneously for every $`1\le j\le N`$
 
 ```math
-Z_j\ge c\sum_{b\le\min(j,K)} Z_{j-b}/b. \tag{1}
+Z_j\ge \sum_{b\le\min(j,K)} c_b Z_{j-b}/b,\quad c_b=c\ (b\le M),\quad c_b=1/(2p)\ (M<b\le K). \tag{1}
 ```
 
 All length sums start at one. Since $`\sum_{b=1}^M z^b/b\ge\log M-1`$ by $`1-z^b\le b/M`$, the weights $`c z^b/b`$ up to $`M`$ have sum at least one for large $`D`$ by the bound on $`p`$.
@@ -75,9 +75,9 @@ Z_{r-l}/Z_r\le \max(1,eM/c)\,z^l. \tag{2}
 
 Indeed $`u_i=z^i Z_{r-l+i}/Z_{r-l}`$, $`u_0=1`$, satisfies the lower convolution inequality with weights $`c z^b/b`$ up to $`\min(i,M)`$. For $`1\le i\le M`$ the single $`b=i`$ term gives at least $`c z^i/i\ge c/(eM)`$. For $`i>M`$ induction preserves this lower floor (capped at one) because the weights sum to at least one.
 
-Consequently the old-cycle sum in Section 2 is at most $`C A`$ uniformly in $`r`$ for large boxes. Through $`K`$ its harmonic part is at most $`1/c`$ directly by (1), and $`\beta K/V\le1`$. Above $`K`$ bound the whole tail by $`C(1+MA) M e^{-K/M}`$ using (2) and $`\beta/V\le1`$. In particular the cross estimate does not lose a power of $`M`$ at short lengths.
+Consequently the old-cycle sum in Section 2 is at most $`C A`$ uniformly in $`r`$ for large boxes. Through $`K`$ its harmonic part is at most $`2p`$ directly by (1), and $`\beta K/V\le1`$. Above $`K`$ bound the whole tail by $`C(1+MA) M e^{-K/M}`$ using (2) and $`\beta/V\le1`$. In particular the cross estimate does not lose a power of $`M`$ at short lengths.
 
-Now at step $`j`$ every insertion with $`k\le\min(j,K)`$ sees an old ensemble of size $`r=j-k<j`$. Its failure probability is at most $`C K A/D=o(1/A)`$ by the preceding argument with the scales specified here. Hence the marked-cycle identity restricted to these lengths gives (1), using $`Q_k/j\ge 1/(kp)`$. The empty ensemble starts the induction.
+Now at step $`j`$ every insertion with $`k\le\min(j,K)`$ sees an old ensemble of size $`r=j-k<j`$. Its failure probability is at most $`C k A/D`$. For $`k\le M`$ this is $`O(A^{-2})\le 1/A`$ for large $`A`$. For $`M<k\le K`$ it is $`O(A^{-1})\le1/2`$. Only the first range supplies the renewal weights, while both ranges control the harmonic sum. Hence the marked-cycle identity restricted to these lengths gives (1), using $`Q_k/j\ge 1/(kp)`$. The empty ensemble starts the induction.
 
 ## 4. Arbitrarily high temperatures and winding
 

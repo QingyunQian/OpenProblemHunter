@@ -10,8 +10,8 @@ for M in range(2,12):
     Z=[R(1)]
     floor=min(R(1),c*z**M/M)
     for r in range(1,45):
-        Z.append(c*sum(Z[r-b]/b for b in range(1,min(K,r)+1))+R(r%5,31))
-        check(sum(Z[r-b]/Z[r]/b for b in range(1,min(K,r)+1))<=1/c)
+        Z.append(sum((c if b<=M else c/2)*Z[r-b]/b for b in range(1,min(K,r)+1))+R(r%5,31))
+        check(sum(Z[r-b]/Z[r]/b for b in range(1,min(K,r)+1))<=2/c)
         for l in range(1,r+1):
             check(Z[r-l]/Z[r]*floor<=z**l)
 print("Exact recurrence checks, ten renewal scales and all backward ratios passed")
