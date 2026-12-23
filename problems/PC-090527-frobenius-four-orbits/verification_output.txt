@@ -1,0 +1,57 @@
+=== 1. Self-contained Python certificate verifier (automorphism-reduced exact) ===
+$ python3 verify.py
+[OK] Parameters: [[252, 224, >=6]]_2 (r=28 independent mutually commuting checks, Gram rank=0)
+[OK] Automorphism subgroup verified: Z/63Z x F_4* x C_3 (order 567) preserves S
+[OK] Purity & distance >= 6 verified (automorphism-reduced exact): 285391 distinct wt<=2 syndromes, 440577 wt-3 checks, 0 collisions
+[OK] Exact d = 6 witness verified: X_0 X_1 X_2 Y_75 Z_84 Z_95 (weight 6, commutes with S, rank 28 -> 29)
+[OK] Corollary [[252, 223, 6]]_2 subcode verified (29 independent commuting checks)
+[OK] Negative controls passed
+[OK] Artifact files match exactly (elapsed 0.19s). PASS
+
+=== 2. Self-contained Python certificate verifier (full unreduced 71,158,500 wt-3 pass) ===
+$ python3 verify.py --full-unreduced
+[OK] Parameters: [[252, 224, >=6]]_2 (r=28 independent mutually commuting checks, Gram rank=0)
+[OK] Automorphism subgroup verified: Z/63Z x F_4* x C_3 (order 567) preserves S
+[OK] Purity & distance >= 6 verified (unreduced full 71,158,500): 285391 distinct wt<=2 syndromes, 71158500 wt-3 checks, 0 collisions
+[OK] Exact d = 6 witness verified: X_0 X_1 X_2 Y_75 Z_84 Z_95 (weight 6, commutes with S, rank 28 -> 29)
+[OK] Corollary [[252, 223, 6]]_2 subcode verified (29 independent commuting checks)
+[OK] Negative controls passed
+[OK] Artifact files match exactly (elapsed 10.48s). PASS
+
+=== 3. Independent C++17 exact 2^28 Gray-code enumerator and MacWilliams transform ===
+$ g++ -O3 -std=c++17 -Wall -Wextra -Werror spectrum.cpp -o /tmp/pc90527-spectrum-serial
+(compiled cleanly with zero warnings)
+$ g++ -O3 -fopenmp -std=c++17 -Wall -Wextra -Werror spectrum.cpp -o /tmp/pc90527-spectrum
+$ /tmp/pc90527-spectrum
+Enumerated 2^28 = 268435456 stabilizers (A[0]=1, all odd A[w]=0)
+Stabilizer minimum nonzero weight: A[154] = 756
+Stabilizer maximum weight: A[252] = 6
+Normalizer counts B_0..B_6: 1 0 0 0 0 0 1103004
+Weight-6 logical witness X_0 X_1 X_2 Y_75 Z_84 Z_95 verified outside S
+PASS
+
+=== 4. Official pinned problem verifier from #3707 on [[252, 224, 6]] ===
+$ python3 cal527.py --check-json stabilizers_252_224_6.json --n 252 --d 6
+{
+  "ok": true,
+  "n": 252,
+  "k": 224,
+  "m": 28,
+  "d_at_least": 6,
+  "pure": true,
+  "stored": 285391,
+  "streamed": 71158500
+}
+
+=== 5. Official pinned problem verifier from #3707 on companion [[252, 223, 6]] ===
+$ python3 cal527.py --check-json stabilizers_252_223_6.json --n 252 --d 6
+{
+  "ok": true,
+  "n": 252,
+  "k": 223,
+  "m": 29,
+  "d_at_least": 6,
+  "pure": true,
+  "stored": 285391,
+  "streamed": 71158500
+}

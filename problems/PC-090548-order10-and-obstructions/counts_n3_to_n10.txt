@@ -1,0 +1,43 @@
+PC-90548 Exact Integer Auditor (nmax=10, threads=60)
+Order n= 2: total_unlabeled=2  connected=1  (gen=0.15s)
+Order n= 3: total_unlabeled=4  connected=2  (gen=0.01s)
+RESULT n= 3: repeated=1 bipartite=1 equal=0 cone=0 star=0 rational=0 FAILED=0 (audit=0.01s)
+Order n= 4: total_unlabeled=11  connected=6  (gen=0.02s)
+RESULT n= 4: repeated=3 bipartite=1 equal=2 cone=0 star=0 rational=0 FAILED=0 (audit=0.01s)
+Order n= 5: total_unlabeled=34  connected=21  (gen=0.02s)
+RESULT n= 5: repeated=10 bipartite=3 equal=8 cone=0 star=0 rational=0 FAILED=0 (audit=0.01s)
+Order n= 6: total_unlabeled=156  connected=112  (gen=0.02s)
+RESULT n= 6: repeated=58 bipartite=4 equal=42 cone=0 star=2 rational=6 FAILED=0 (audit=0.02s)
+Order n= 7: total_unlabeled=1044  connected=853  (gen=0.02s)
+RESULT n= 7: repeated=314 bipartite=20 equal=378 cone=0 star=24 rational=117 FAILED=0 (audit=0.02s)
+Order n= 8: total_unlabeled=12346  connected=11117  (gen=0.03s)
+RESULT n= 8: repeated=3798 bipartite=27 equal=4048 cone=0 star=254 rational=2990 FAILED=0 (audit=0.09s)
+Order n= 9: total_unlabeled=274668  connected=261080  (gen=0.16s)
+RESULT n= 9: repeated=51609 bipartite=293 equal=83755 cone=0 star=3200 rational=122223 FAILED=0 (audit=3.29s)
+Order n=10: total_unlabeled=12005168  connected=11716571  (gen=5.25s)
+  [n=10 progress] 500000 / 11716571 (4.3%) elapsed=10.7s unresolved=0
+  [n=10 progress] 1000000 / 11716571 (8.5%) elapsed=20.6s unresolved=0
+  [n=10 progress] 1500000 / 11716571 (12.8%) elapsed=30.9s unresolved=0
+  [n=10 progress] 2000000 / 11716571 (17.1%) elapsed=41.0s unresolved=0
+  [n=10 progress] 2500000 / 11716571 (21.3%) elapsed=51.0s unresolved=0
+  [n=10 progress] 3000000 / 11716571 (25.6%) elapsed=61.5s unresolved=0
+  [n=10 progress] 3500000 / 11716571 (29.9%) elapsed=71.6s unresolved=0
+  [n=10 progress] 4000000 / 11716571 (34.1%) elapsed=81.6s unresolved=0
+  [n=10 progress] 4500000 / 11716571 (38.4%) elapsed=91.7s unresolved=0
+  [n=10 progress] 5000000 / 11716571 (42.7%) elapsed=101.8s unresolved=0
+  [n=10 progress] 5500000 / 11716571 (46.9%) elapsed=111.7s unresolved=0
+  [n=10 progress] 6000000 / 11716571 (51.2%) elapsed=120.0s unresolved=0
+  [n=10 progress] 6500000 / 11716571 (55.5%) elapsed=127.9s unresolved=0
+  [n=10 progress] 7000000 / 11716571 (59.7%) elapsed=135.8s unresolved=0
+  [n=10 progress] 7500000 / 11716571 (64.0%) elapsed=143.8s unresolved=0
+  [n=10 progress] 8000000 / 11716571 (68.3%) elapsed=151.7s unresolved=0
+  [n=10 progress] 8500000 / 11716571 (72.5%) elapsed=159.3s unresolved=0
+  [n=10 progress] 9000000 / 11716571 (76.8%) elapsed=167.0s unresolved=0
+  [n=10 progress] 9500000 / 11716571 (81.1%) elapsed=174.7s unresolved=0
+  [n=10 progress] 10000000 / 11716571 (85.3%) elapsed=182.3s unresolved=0
+  [n=10 progress] 10500000 / 11716571 (89.6%) elapsed=190.2s unresolved=0
+  [n=10 progress] 11000000 / 11716571 (93.9%) elapsed=197.9s unresolved=0
+  [n=10 progress] 11500000 / 11716571 (98.2%) elapsed=206.2s unresolved=0
+Wrote 300 stratified n=10 cross-check samples to sample_n10.txt
+RESULT n=10: repeated=1716267 bipartite=529 equal=2613605 cone=0 star=64763 rational=7321407 FAILED=0 (audit=210.44s)
+ALL ORDERS 3..10 CERTIFIED WITH 0 UNRESOLVED IN 219.61s!
