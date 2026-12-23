@@ -409,7 +409,8 @@
         float gap = fract(time / 60.) * 1.02 - (p.w - 50.) / 8., lit = step(0., gap) * exp(-gap * 110.);
         lo = mix(lo, hi, lit); hi = mix(hi, vec3(.92, 1., .94), lit);
         drift = .003;
-        vec4 put = solid(p.xyz * .92, .4, .2, size, glow);
+        vec4 put = solid(p.xyz * .88, .4, .2, size, glow);
+        put.y -= .07 * put.w; // room for the equations
         size *= .8 + 1.1 * lit * lit; glow = glow * .6 + lit;
         return put;
       }
@@ -543,7 +544,7 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const sections = [...document.querySelectorAll('[data-shape]')];
   const links = [...document.querySelectorAll('#nav a')];
-  const formula = document.getElementById('formula');
+  const formulas = [...document.querySelectorAll('.formula')];
 
   function resize() {
     const ratio = Math.min(devicePixelRatio || 1, 2);
@@ -573,7 +574,7 @@
       from = to; to = next; morph = still.matches ? 1 : 0;
     }
     links.forEach(a => a.classList.toggle('on', a.hash === '#' + next));
-    formula.classList.toggle('on', to === 'st' && morph === 1);
+    formulas.forEach(f => f.classList.toggle('on', to === f.dataset.for && morph === 1));
 
     attribute('a', clouds[from], 4);
     attribute('b', clouds[to], 4);
