@@ -12,7 +12,7 @@ The exact finite maximum of #4340 yields an extensive-rank crossover at fixed no
 
 Use nats, $0<p<1$, $A=d(1-p)/p$, $b=p/d$. By (1) of #4340 the one-use optimum is the maximum of zero and $bT_j$ for $2\le j\le d$, where, including $T_1=0$,
 $$T_j=(A-d)\log j-\int_{1/j}^j(1+\log(A+x))dx+(j+1/j)\log j.$$
-Here $j$ is the rank of a uniform projector input.
+Here $j$ is the rank of a uniform projector input. Write $p_2(d)$ for the rank-two zero of coherent information. We use [Ganesan (2026), Theorem 1 and Remark 4](https://doi.org/10.5281/zenodo.23492159) for the rank-two formula and the observation that this threshold tends to one half. The all-rank reduction is from #4340.
 
 **Fixed $0<p<1/2$.** Put $\alpha=(1-p)/p>1$, $x=j/d$. Uniformly over integer ranks, integration gives
 $$bT_j=(1-2p)\log d+p\,G_\alpha(x)+O_p(\log d/d),$$
@@ -30,3 +30,15 @@ increase strictly and diverge. The maximizing rank switches from $j$ to $j+1$ at
 ## Reproducibility
 
 Run `python3 check.py` here. The test checks finite examples or numerical consequences. The argument above carries the general claim.
+
+## Priority and subleading term for the rank-two corollary
+
+The leading rate in the preceding corollary has prior coverage. [Pirinen (2026)](https://doi.org/10.5281/zenodo.25125539), [v1.0.0](https://doi.org/10.5281/zenodo.25125540), appeared concurrently, about 10–11 days before this submission (publication December 11, Zenodo creation December 12). Equation (3) states the tighter remainder
+$1/2-p_2(d)=3\log_2(d)/(8d)+O(1/d)$ without a printed derivation. Theorem 1 and Proposition 1 report multi-use thresholds beyond the one-use critical window. The AI-authored preprint describes human direction and explicitly states that the proofs and computations have not been human-verified. It is unrefereed. We make no priority claim on the $p_2(d)$ rate and do not rely on the reported multi-use results. Our main statement concerns the entire optimizing rank staircase, including changing ranks.
+
+For clarity, one can extract the constant at the next order directly. Set $z=A-d$ at $T_2=0$. Then $z=O(\log d)$ by the corollary above. Over $x\in[1/2,2]$ we have $\log(A+x)=\log d+O((\log d)/d)$ uniformly. The equation for $T_2$ gives
+$$z=\frac{3\log d+3}{2\log 2}-\frac52+O((\log d)/d).$$
+Substitute $1/2-p_2=z/[2(2d+z)]$ to obtain
+$$\frac12-p_2(d)=\frac{3\log_2 d}{8d}+\frac{3/\log 2-5}{8d}
++O((\log d)^2/d^2).$$
+This derivation uses natural logarithms except where subscripted. The remainder is for this single-use threshold only.
