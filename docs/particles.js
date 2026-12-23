@@ -109,9 +109,9 @@
       };
     })(),
 
-    // Double slit: a laser (tag 18) sends particles (tag 6) through two slits in a barrier (tag 9),
-    // and hits build up fringes on the screen (tag 5). Slits at ±.3, wavelength .13. Tags 5, 6 and 9
-    // hold (across, up); the shader's bench() turns that into space.
+    // Double slit: a laser (tag 18) lights two slits in a barrier (tag 9) and hits build up fringes on
+    // the screen (tag 5). The light in between (tag 6) alternates between a wave and photons: its points
+    // hold a place in the wave (along, across) and where the photon lands. Slits at ±.3, wavelength .13.
     am: (() => {
       const intensity = w => {
         const a = Math.hypot(1.15, w - .3), b = Math.hypot(1.15, w + .3);
@@ -124,8 +124,13 @@
         }
       };
       return i => {
-        if (i < 10000) return [hit(), rand(.45, -.45), 0, i < 7000 ? 5 : 6];
-        if ((i -= 10000) < 3000) {
+        if (i < 4500) return [hit(), rand(.45, -.45), 0, 5];
+        if ((i -= 4500) < 4500) return [-.18 + 1.11 * Math.floor(i / 75) / 59, (i % 75 / 74 - .5) * 1.5, hit(), 6];
+        if ((i -= 4500) < 1000) {
+          const f = Math.floor(i / 25) / 39;
+          return [-.93 + .71 * f, (i % 25 / 24 - .5) * (.12 + .64 * f), hit(), 6];
+        }
+        if ((i -= 1000) < 3000) {
           const w = (i % 75 / 74 - .5) * 1.5, y = (Math.floor(i / 75) / 39 - .5);
           const off = Math.abs(w) - .3; // points in a slit move to its edge
           return [Math.abs(off) < .035 ? Math.sign(w) * (.3 + (off < 0 ? -.035 : .035)) : w, y, 0, 9];
@@ -207,7 +212,7 @@
     varying vec3 low, high;
 
     vec3 bench(float u, float w, float y) {
-      return vec3(u * cos(.6) - w * sin(.6), y, u * sin(.6) + w * cos(.6));
+      return vec3(u * cos(.75) - w * sin(.75), y, u * sin(.75) + w * cos(.75));
     }
 
     // A drifting field with structure on many scales. Its sign is the spin.
@@ -284,8 +289,9 @@
       return vec4(p.x * 1.5 / view.x, y * 1.5 + .62 * z, 0., z);
     }
 
+    float drift = .012;
     vec4 project(vec3 p, out float size, out float glow) {
-      p += .012 * sin(time * 1.3 + seed * 40. + p.yzx * 4.);
+      p += drift * sin(time * 1.3 + seed * 40. + p.yzx * 4.);
       float z = 3.4 - p.z;
       size = .019 * (.7 + .6 * seed) * mix(1., .6, narrow);
       glow = clamp(.5 + .45 * p.z, .1, 1.) * mix(1., .8, narrow);
@@ -301,6 +307,7 @@
     }
 
     vec4 place(vec4 p, float flatness, out float size, out float glow, out vec3 lo, out vec3 hi) {
+      drift = .012;
       colours(floor(p.w + .5), lo, hi);
       if (flatness > .5) return plane(p.xyz, size, glow);
       float tag = floor(p.w + .5), boost = 1.;
@@ -340,27 +347,35 @@
       }
       if (tag == 5. || tag == 6. || tag == 9. || tag == 18.) {
         vec3 at;
+        float cycle = fract(time / 16.), photon = smoothstep(.44, .54, cycle) * (1. - smoothstep(.94, 1., cycle));
         if (tag == 5.) {
-          float c = fract(time / 14.) * 1.15;
+          float c = cycle * 1.1;
           at = bench(.95, p.x, p.y);
-          boost = step(seed, c) * (.6 + 2. * exp(-(c - seed) * 60.)) * smoothstep(1.15, 1.05, c);
+          boost = step(seed, c) * (.6 + 2. * exp(-(c - seed) * 60.)) * smoothstep(1.1, 1.03, c);
         } else if (tag == 9.) {
           at = bench(-.2, p.x, p.y);
           float edge = step(abs(abs(p.x) - .3), .036) * exp(-7. * p.y * p.y);
           boost = .42 + 1.6 * edge;
           lo = mix(lo, vec3(.40, 1., .50), edge); hi = mix(hi, vec3(.80, 1., .84), edge);
         } else if (tag == 6.) {
-          float f = fract(time * .25 + seed * 9.);
-          vec3 slit = bench(-.2, seed < .5 ? -.3 : .3, p.y * .39);
-          at = f < .4 ? mix(bench(-.95, 0., 0.), slit, f / .4) : mix(slit, bench(.95, p.x, p.y), (f - .4) / .6);
-          boost = .5;
+          float k = 48.3, t = time * 6., wave, one = length(p.xy - vec2(-.2, .3)), two = length(p.xy - vec2(-.2, -.3));
+          if (p.x < -.2) wave = cos(k * length(p.xy + vec2(1.1, 0.)) - t);
+          else wave = .5 * (cos(k * one - t) / sqrt(one + .15) + cos(k * two - t) / sqrt(two + .15)) * exp(-p.y * p.y * 1.2);
+          // Photons fill the whole beam. The barrier stops those that miss the slits.
+          float f = fract(time * .25 + seed * 9.), a = seed * 977., r = .42 * sqrt(fract(seed * 313.)), up = fract(seed * 71.) - .5;
+          bool through = fract(seed * 57.) < .35;
+          vec3 from = bench(-.95, 0., 0.), gate = through ? bench(-.2, fract(seed * 131.) < .5 ? -.3 : .3, up * .35) : bench(-.2, r * cos(a), r * sin(a));
+          vec3 fly = f < .4 ? mix(from, gate, f / .4) : through ? mix(gate, bench(.95, p.z, up * .9), (f - .4) / .6) : gate;
+          at = mix(bench(p.x, p.y, .03 * wave), fly, photon);
+          float seen = f < .4 ? (through ? .3 : .8) : through ? .9 : .8 * exp(-(f - .4) * 40.);
+          boost = mix(.05 + 1.5 * pow(max(0., wave), 2.), seen, photon);
         } else {
           vec3 n = bench(0., cos(p.y), sin(p.y));
           at = bench(p.x, 0., 0.) + n * p.z;
           boost = p.z < .1 ? 2.5 : step(0., dot(n, vec3(0., .4, .92))) * (.5 + 2.2 * max(0., dot(n, vec3(-.2, .72, .66))));
           if (p.z < .1) { lo = vec3(.40, 1., .50); hi = vec3(.92, 1., .94); }
         }
-        vec4 put = solid(at, .2, .58, size, glow);
+        vec4 put = solid(at, .1, .58, size, glow);
         size *= .8; glow *= boost;
         return put;
       }
@@ -380,11 +395,23 @@
         size *= 1.2; glow *= boost;
         return put;
       }
+      if (tag == 7.) {
+        // Up spins stand higher and brighter. The walls between domains, which carry the energy, glow.
+        float f = ising(p.xz), slope = length(vec2(ising(p.xz + vec2(.01, 0.)), ising(p.xz + vec2(0., .01))) - f) * 100.;
+        float off = f / slope, up = smoothstep(-.012, .012, off), wall = exp(-off * off * 2500.); // off: distance to the wall
+        drift = .003;
+        vec4 put = solid(vec3(p.x, .09 * up - .045, p.z) * .87, 1., .42, size, glow);
+        hi = mix(hi, vec3(1., .93, .72), wall);
+        size *= .92 + .12 * wall; glow = glow * mix(.15, 1.15, up) + .4 * wall;
+        return put;
+      }
       if (p.w > 49.) {
         float gap = fract(time / 60.) * 1.02 - (p.w - 50.) / 8., lit = step(0., gap) * exp(-gap * 110.);
         lo = mix(lo, hi, lit); hi = mix(hi, vec3(.92, 1., .94), lit);
-        vec4 put = solid(p.xyz, .5, .2, size, glow);
-        size *= .85 + .9 * lit; glow = glow * .6 + lit;
+        drift = .003;
+        vec4 put = solid(p.xyz * .88, .4, .2, size, glow);
+        put.y -= .07 * put.w; // room for the equations
+        size *= .8 + 1.1 * lit * lit; glow = glow * .6 + lit;
         return put;
       }
       if (tag > 33.5) {
@@ -446,7 +473,6 @@
         float c = fract(time / 9.) * 2.6 - 1.3, done = step(p.y, c);
         boost = tag == 4. ? mix(.15, .9, done) : done * (.7 + 2.5 * exp(-(c - p.y) * 12.));
       }
-      else if (tag == 7.) { float s = step(0., ising(p.xz)); p.y = .06 * s - .03; boost = mix(.12, 1., s); }
       vec4 at = solid(p.xyz, tag == 4. || tag == 8. ? .3 : 1., .38, size, glow);
       glow *= boost;
       return at;
@@ -518,7 +544,7 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const sections = [...document.querySelectorAll('[data-shape]')];
   const links = [...document.querySelectorAll('#nav a')];
-  const formula = document.getElementById('formula');
+  const formulas = [...document.querySelectorAll('.formula')];
 
   function resize() {
     const ratio = Math.min(devicePixelRatio || 1, 2);
@@ -548,7 +574,7 @@
       from = to; to = next; morph = still.matches ? 1 : 0;
     }
     links.forEach(a => a.classList.toggle('on', a.hash === '#' + next));
-    formula.classList.toggle('on', to === 'st' && morph === 1);
+    formulas.forEach(f => f.classList.toggle('on', to === f.dataset.for && morph === 1));
 
     attribute('a', clouds[from], 4);
     attribute('b', clouds[to], 4);
