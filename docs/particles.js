@@ -8,9 +8,6 @@
   const rand = (a = 1, b = 0) => b + Math.random() * (a - b);
   const gauss = s => s * (Math.random() + Math.random() + Math.random() - 1.5);
 
-  // The double-slit bench: u runs along the beam, w across it. The shader's bench() must match.
-  const bench = (u, w, y) => [u * Math.cos(1) - w * Math.sin(1), y, u * Math.sin(1) + w * Math.cos(1)];
-
   // Points spread evenly over a unit sphere.
   const fibonacci = (i, n) => {
     const y = 1 - 2 * (i + .5) / n, r = Math.sqrt(1 - y * y), a = i * 2.399963;
@@ -23,7 +20,7 @@
     for (let i = -2000; i < N; i++) {
       const dx = 10 * (y - x), dy = x * (28 - z) - y, dz = x * y - 8 / 3 * z;
       x += dx * dt; y += dy * dt; z += dz * dt;
-      if (i >= 0) path.push([x / 22, (z - 25) / 22, y / 26]);
+      if (i >= 0) path.push([(x + y) / 31, (z - 25) / 23, (y - x) / 31, 50 + 8 * i / N]); // wings face the viewer
     }
     return path;
   })();
@@ -73,24 +70,20 @@
       };
     })(),
 
-    // Crystal: a small cluster of particles on every lattice site.
+    // Two-band model with Dirac cones at kx = ±π/2: points hold (kx, 0, kz). The shader computes the
+    // energy of the upper (tag 14) and lower (tag 15) band and of the two edge modes (tags 16, 17).
     cm: i => {
-      const s = i % 343, at = k => (k - 3) * .27;
-      return [at(s % 7) + gauss(.04), at(Math.floor(s / 7) % 7) + gauss(.04), at(Math.floor(s / 49)) + gauss(.04)];
+      if (i < 1400) return [rand(Math.PI / 2, -Math.PI / 2), gauss(.02), gauss(.03), 16 + i % 2];
+      const j = i - 1400, g = j >> 1;
+      return [(g % 100 / 99 - .5) * 5.2, 0, (Math.floor(g / 100) / 64 - .5) * 2.4, 14 + j % 2];
     },
 
-    // Circular caps packed on a sphere.
-    pk: i => {
-      const caps = 72, c = fibonacci(i % caps, caps), k = Math.floor(i / caps) / (N / caps);
-      const len = Math.hypot(c[0], c[2]), t = [c[2] / len, 0, -c[0] / len];
-      const b = [c[1] * t[2], c[2] * t[0] - c[0] * t[2], -c[1] * t[0]];
-      const r = .175 * Math.sqrt(k), a = Math.floor(i / caps) * 2.399963;
-      const p = c.map((v, j) => v + r * (Math.cos(a) * t[j] + Math.sin(a) * b[j]));
-      const m = 1.05 / Math.hypot(...p);
-      return p.map(v => v * m);
-    },
+    // Kissing spheres: twelve unit balls touch a central one. Points hold the surface normal and
+    // 20 + the ball's number; the shader moves the balls, shades them and hides what lies behind.
+    pk: i => [...fibonacci(Math.floor(i / 13), Math.ceil(N / 13)), 20 + i % 13],
 
-    // Lorenz attractor.
+    // Lorenz attractor. The fourth number is 50 + 8 × the position along the path, so the shader can
+    // send one light along it.
     dy: i => lorenz[i],
 
     // A monitored quantum circuit: qubit worldlines run upward through a brickwork of two-qubit gates
@@ -116,24 +109,33 @@
       };
     })(),
 
-    // Double slit: hits build up fringes on the screen (tag 5), particles fly through the slits (tag 6),
-    // and tag 9 marks the barrier. The shader turns these tags only a little, so the screen stays in view.
+    // Double slit: a laser (tag 18) lights two slits in a barrier (tag 9), the wave behind them
+    // interferes (tag 6), and hits build up fringes on the screen (tag 5). Positions are along the
+    // beam and across it; the shader's bench() turns them into space. Slits at ±.3, wavelength .13.
     am: (() => {
+      const intensity = w => {
+        const a = Math.hypot(1.15, w - .3), b = Math.hypot(1.15, w + .3);
+        return Math.cos(Math.PI * (a - b) / .13) ** 2 * Math.exp(-w * w * 2.5);
+      };
       const hit = () => {
         for (;;) {
           const w = rand(.75, -.75);
-          if (Math.random() < Math.cos(Math.PI * w / .17) ** 2 * Math.exp(-w * w / .12)) return w;
+          if (Math.random() < intensity(w)) return w;
         }
       };
       return i => {
-        if (i < 7000) return [...bench(.95, hit(), rand(.45, -.45)), 5];
-        if (i < 10700) return [...bench(.95, hit(), rand(.45, -.45)), 6];
-        if (i < 14000) {
-          let w;
-          do w = rand(.75, -.75); while (Math.abs(Math.abs(w) - .14) < .035);
-          return [...bench(-.2, w, rand(.5, -.5)), 9];
+        if (i < 4700) return [hit(), rand(.45, -.45), 0, 5];
+        if ((i -= 4700) < 3000) {
+          const w = (i % 75 / 74 - .5) * 1.5, y = (Math.floor(i / 75) / 39 - .5);
+          const off = Math.abs(w) - .3; // points in a slit move to its edge
+          return [Math.abs(off) < .035 ? Math.sign(w) * (.3 + (off < 0 ? -.035 : .035)) : w, y, 0, 9];
         }
-        return [...bench(-1.1, gauss(.06), gauss(.06)), 0];
+        if ((i -= 3000) < 4500) return [-.18 + 1.11 * Math.floor(i / 75) / 59, (i % 75 / 74 - .5) * 1.5, 0, 6];
+        if ((i -= 4500) < 1000) {
+          const f = Math.floor(i / 25) / 39;
+          return [-.93 + .71 * f, (i % 25 / 24 - .5) * (.12 + .64 * f), 0, 6];
+        }
+        return i % 6 === 0 ? [-.95, rand(TAU), .07 * Math.sqrt(Math.random()), 18] : [rand(-.95, -1.35), rand(TAU), .11, 18];
       };
     })(),
 
@@ -160,21 +162,33 @@
       return i => points[i];
     })(),
 
-    // Gravitational well with a ring of light.
+    // Black hole: an accretion disk (tag 12) and the photon ring (tag 13), in Schwarzschild radii.
+    // Points hold (radius, angle, image), where image 1 is the light that went around the far side.
     gr: i => {
-      const a = rand(TAU);
-      if (i % 6 === 0) { const r = .42 + gauss(.03); return [r * Math.cos(a), .32 + gauss(.02), r * Math.sin(a)]; }
-      const r = .16 + 1.15 * Math.floor(i / 120) / (N / 120), b = (i % 120) / 120 * TAU;
-      return [r * Math.cos(b), .42 - .2 / r, r * Math.sin(b)];
+      if (i < 1100) return [2.6 + Math.abs(gauss(.03)), rand(TAU), 0, 13];
+      const second = i < 3400;
+      return [3 + (second ? 3 : 6.2) * Math.random() ** 1.5, rand(TAU), second ? 1 : 0, 12];
     },
 
-    // Double helix with rungs.
-    bi: i => {
-      const y = rand(1, -1), a = y * 6;
-      if (i % 4) { const s = i % 2 ? 0 : Math.PI; return [.42 * Math.cos(a + s) + gauss(.05), y * 1.15, .42 * Math.sin(a + s) + gauss(.05)]; }
-      const q = Math.round(y * 13) / 13, k = rand(.42, -.42);
-      return [k * Math.cos(q * 6), q * 1.15, k * Math.sin(q * 6)];
-    },
+    // B-form DNA being transcribed. Points hold (height, angle or width, fraction across the pair).
+    // Tags: 34 and 35 the backbones, 36-39 bases A T G C on strand one, 40-43 on strand two,
+    // 44 hydrogen bonds, 45 the new RNA. The shader builds the helix and moves the open bubble.
+    bi: (() => {
+      const PAIRS = 25, STEP = .116, pairs = Array.from({ length: PAIRS }, () => Math.floor(rand(4)));
+      return i => {
+        if (i < 8000) return [rand(1.45, -1.45), rand(TAU), 0, 34 + i % 2];
+        if (i < 9000) return [Math.random(), rand(TAU), 0, 45];
+        const k = i % PAIRS, base = pairs[k], y = (k - (PAIRS - 1) / 2) * STEP, large = base % 2 === 0;
+        const meet = large ? .57 : .43, kind = Math.random();
+        if (kind < .07) {
+          const bonds = base < 2 ? 2 : 3, b = Math.floor(rand(bonds)) - (bonds - 1) / 2;
+          return [y, b * .045 + gauss(.004), meet + rand(.035, -.035), 44];
+        }
+        const first = kind < .07 + .93 * meet, t = first ? rand(meet - .04, .05) : rand(.95, meet + .04);
+        const wide = Math.abs(t - (first ? 0 : 1)) < .16 ? .018 : .065;
+        return [y + rand(.012, -.012), rand(wide, -wide), t, first ? 36 + base : 40 + (base ^ 1)];
+      };
+    })(),
   };
 
   const vertex = `
@@ -186,7 +200,7 @@
     varying vec3 low, high;
 
     vec3 bench(float u, float w, float y) {
-      return vec3(u * cos(1.) - w * sin(1.), y, u * sin(1.) + w * cos(1.));
+      return vec3(u * cos(.6) - w * sin(.6), y, u * sin(.6) + w * cos(.6));
     }
 
     // A drifting field with structure on many scales. Its sign is the spin.
@@ -199,11 +213,57 @@
       return f;
     }
 
+    // Where light from the disk point q = (radius, angle, image) reaches the viewer's sky.
+    // The bending angle uses Beloborodov's approximation for the Schwarzschild metric.
+    vec2 lensed(vec3 q, float tilt) {
+      float r = q.x, away = -sin(q.y) * sin(tilt), k = 1. - 1. / r;
+      vec2 dir = normalize(vec2(cos(q.y), sin(q.y) * cos(tilt)));
+      float c = 1. - (1. - away) * k, b = r * sqrt(max(0., 1. - c * c) / k);
+      if (q.z < .5) return dir * b;
+      float far = 1. - 2. * k, ring = r * sqrt((1. - far * far) / k);
+      return -dir * mix(2.62, ring, exp(-2.5 * (3.1416 - acos(away))));
+    }
+
+    // Centre of ball k. The twelve outer balls sit at (0, ±s, ±c) and its cyclic permutations: s² = 1/2
+    // is the cuboctahedron of the densest packing, and the icosahedron lies on the way to s = 1/2.
+    vec3 ball(float k, float s, float c) {
+      if (k < .5) return vec3(0.);
+      float g = floor((k - 1.) / 4.), m = mod(k - 1., 4.), late = k * .012;
+      float u = mod(m, 2.) < .5 ? s : -s, v = (m < 1.5 ? 1. : -1.) * sqrt(1. - s * s);
+      float away = 1. - smoothstep(late, late + .14, c) + smoothstep(.88, .99, c);
+      return (g < .5 ? vec3(0., u, v) : g < 1.5 ? vec3(v, 0., u) : vec3(u, v, 0.)) * (1. + .8 * away);
+    }
+
+    vec3 tumble(vec3 q) {
+      float a = time * .3, t = .5;
+      q.xz = mat2(cos(a), sin(a), -sin(a), cos(a)) * q.xz;
+      q.yz = mat2(cos(t), sin(t), -sin(t), cos(t)) * q.yz;
+      return q;
+    }
+
+    // Right-handed helix with unequal grooves: strand two is 2.5 radians behind, not half a turn.
+    vec3 strand(float y, float which, out vec3 side) {
+      float a = y * 5.2 + time * .5 + which * 2.5;
+      side = vec3(sin(a), 0., cos(a));
+      return .42 * side + vec3(0., y, 0.);
+    }
+
     void colours(float tag, out vec3 lo, out vec3 hi) {
       lo = vec3(0., .62, .22); hi = vec3(.40, 1., .50);
       if (tag == 1.) { lo = vec3(.80, .38, 0.); hi = vec3(1., .82, .40); }
       if (tag == 2.) { lo = vec3(.05, .35, .85); hi = vec3(.50, .80, 1.); }
-      if (tag == 7. || tag == 8.) { lo = vec3(.85, .30, 0.); hi = vec3(1., .66, .22); }
+      if (tag == 9. || tag == 18.) { lo = vec3(.16, .30, .34); hi = vec3(.72, .92, .90); }
+      if (tag == 12.) { lo = vec3(.90, .28, .02); hi = vec3(1., .80, .45); }
+      if (tag == 13.) { lo = vec3(1., .62, .25); hi = vec3(1., .95, .82); }
+      if (tag == 15.) { lo = vec3(.05, .35, .85); hi = vec3(.50, .80, 1.); }
+      if (tag > 24.5 && tag < 28.5) { lo = vec3(.05, .35, .85); hi = vec3(.50, .80, 1.); }
+      if (tag > 28.5 && tag < 32.5) { lo = vec3(.42, .20, .85); hi = vec3(.85, .70, 1.); }
+      if (tag > 33.5 && tag < 35.5 || tag == 44.) { lo = vec3(.10, .50, .48); hi = vec3(.78, 1., .94); }
+      if (tag == 37. || tag == 41.) { lo = vec3(.85, .45, 0.); hi = vec3(1., .84, .35); }
+      if (tag == 38. || tag == 42.) { lo = vec3(.05, .35, .85); hi = vec3(.50, .80, 1.); }
+      if (tag == 39. || tag == 43.) { lo = vec3(.50, .20, .85); hi = vec3(.85, .65, 1.); }
+      if (tag == 45.) { lo = vec3(.90, .20, .25); hi = vec3(1., .70, .58); }
+      if (tag == 7. || tag == 8. || tag == 16. || tag == 17. || tag == 20.) { lo = vec3(.85, .30, 0.); hi = vec3(1., .66, .22); }
     }
 
     vec4 plane(vec3 p, out float size, out float glow) {
@@ -217,10 +277,7 @@
       return vec4(p.x * 1.5 / view.x, y * 1.5 + .62 * z, 0., z);
     }
 
-    vec4 solid(vec3 p, float sway, out float size, out float glow) {
-      float s = sway * (.9 * sin(time * .22) + pointer.x * .25 * step(-5., pointer.x)), t = .38;
-      p.xz = mat2(cos(s), sin(s), -sin(s), cos(s)) * p.xz;
-      p.yz = mat2(cos(t), sin(t), -sin(t), cos(t)) * p.yz;
+    vec4 project(vec3 p, out float size, out float glow) {
       p += .012 * sin(time * 1.3 + seed * 40. + p.yzx * 4.);
       float z = 3.4 - p.z;
       size = .019 * (.7 + .6 * seed) * mix(1., .6, narrow);
@@ -229,31 +286,149 @@
       return vec4(p.x * zoom / view.x + mix(.46, 0., narrow) * z, p.y * zoom + mix(0., .42, narrow) * z, 0., z);
     }
 
-    vec4 place(vec4 p, float flatness, out float size, out float glow) {
+    vec4 solid(vec3 p, float sway, float t, out float size, out float glow) {
+      float s = sway * (.9 * sin(time * .22) + pointer.x * .25 * step(-5., pointer.x));
+      p.xz = mat2(cos(s), sin(s), -sin(s), cos(s)) * p.xz;
+      p.yz = mat2(cos(t), sin(t), -sin(t), cos(t)) * p.yz;
+      return project(p, size, glow);
+    }
+
+    vec4 place(vec4 p, float flatness, out float size, out float glow, out vec3 lo, out vec3 hi) {
+      colours(floor(p.w + .5), lo, hi);
       if (flatness > .5) return plane(p.xyz, size, glow);
       float tag = floor(p.w + .5), boost = 1.;
+      if (tag == 12. || tag == 13.) {
+        vec2 sky;
+        if (tag == 13.) { sky = p.x * vec2(cos(p.y), sin(p.y)); boost = .75; }
+        else {
+          float tilt = 1.4 + .06 * sin(time * .25), speed = sqrt(.5 / (p.x - 1.));
+          p.y += time * 2.2 * pow(3. / p.x, 1.5);
+          sky = lensed(p.xyz, tilt);
+          // Hot inner edge, and the side turning towards us is brighter.
+          float doppler = 1. / (1. + speed * cos(p.y) * sin(tilt));
+          boost = 1.5 * pow(3. / p.x, 1.05) * pow(doppler, 2.) * (p.z > .5 ? .5 : 1.);
+        }
+        float roll = -.16;
+        sky = mat2(cos(roll), sin(roll), -sin(roll), cos(roll)) * sky * .125;
+        vec4 at = project(vec3(sky, 0.), size, glow);
+        size *= tag == 13. ? .55 : .8; glow *= boost;
+        return at;
+      }
+      if (tag == 5. || tag == 6. || tag == 9. || tag == 18.) {
+        vec3 at;
+        if (tag == 5.) {
+          float c = fract(time / 14.) * 1.15;
+          at = bench(.95, p.x, p.y);
+          boost = step(seed, c) * (.6 + 2. * exp(-(c - seed) * 60.)) * smoothstep(1.15, 1.05, c);
+        } else if (tag == 9.) {
+          at = bench(-.2, p.x, p.y);
+          float edge = step(abs(abs(p.x) - .3), .036) * exp(-7. * p.y * p.y);
+          boost = .42 + 1.6 * edge;
+          lo = mix(lo, vec3(.40, 1., .50), edge); hi = mix(hi, vec3(.80, 1., .84), edge);
+        } else if (tag == 6.) {
+          float k = 48.3, t = time * 6., wave, one = length(p.xy - vec2(-.2, .3)), two = length(p.xy - vec2(-.2, -.3));
+          if (p.x < -.2) wave = cos(k * length(p.xy + vec2(1.1, 0.)) - t);
+          else wave = .5 * (cos(k * one - t) / sqrt(one + .15) + cos(k * two - t) / sqrt(two + .15)) * exp(-p.y * p.y * 1.2);
+          at = bench(p.x, p.y, .03 * wave);
+          boost = .05 + 1.5 * pow(max(0., wave), 2.);
+        } else {
+          vec3 n = bench(0., cos(p.y), sin(p.y));
+          at = bench(p.x, 0., 0.) + n * p.z;
+          boost = p.z < .1 ? 2.5 : step(0., dot(n, vec3(0., .4, .92))) * (.5 + 2.2 * max(0., dot(n, vec3(-.2, .72, .66))));
+          if (p.z < .1) { lo = vec3(.40, 1., .50); hi = vec3(.92, 1., .94); }
+        }
+        vec4 put = solid(at, .2, .58, size, glow);
+        size *= .8; glow *= boost;
+        return put;
+      }
+      if (tag > 19.5 && tag < 32.5) {
+        float s = .6036 - .1035 * cos(time * .7), c = fract(time / 18.), me = tag - 20., spark = 0., seen = 1.;
+        vec3 n = tumble(p.xyz), at = tumble(ball(me, s, c)) * .62 + n * .31, eye = normalize(vec3(0., 0., 3.4) - at);
+        for (int i = 0; i < 13; i++) {
+          if (abs(float(i) - me) < .5) continue;
+          vec3 to = tumble(ball(float(i), s, c)) * .62 - at;
+          float along = dot(to, eye);
+          if (along > 0. && length(to - eye * along) < .31) seen = 0.;
+          spark = max(spark, exp(-60. * abs(length(to) - .31)));
+        }
+        float facing = dot(n, eye);
+        boost = seen * step(0., facing) * (.12 + 1.1 * max(0., dot(n, vec3(-.45, .72, .53))) + .5 * pow(1. - abs(facing), 3.) + 1.6 * spark);
+        vec4 put = project(at, size, glow);
+        size *= 1.2; glow *= boost;
+        return put;
+      }
+      if (p.w > 49.) {
+        float gap = fract(time / 60.) * 1.02 - (p.w - 50.) / 8., lit = step(0., gap) * exp(-gap * 110.);
+        lo = mix(lo, hi, lit); hi = mix(hi, vec3(.92, 1., .94), lit);
+        vec4 put = solid(p.xyz, .5, .2, size, glow);
+        size *= .85 + .9 * lit; glow = glow * .6 + lit;
+        return put;
+      }
+      if (tag > 33.5) {
+        float c = fract(time / 14.), bubble = mix(-1.75, 1.75, c), y = p.x, shade = 1.;
+        vec3 at, out1, out2;
+        if (tag > 44.5) {
+          // RNA: the new end sits in the bubble on strand one, the older part trails away.
+          float back = p.x * 1.05, leave = smoothstep(.22, .8, back);
+          y = bubble + .16 - min(back, .42);
+          at = strand(y, 0., out1) * vec3(.62, 1., .62);
+          at += vec3(.62, -.35, .25) * leave * back + .05 * leave * vec3(sin(back * 11. - time * 2.), cos(back * 9. - time * 1.6), sin(back * 7.));
+          float bead = .016 + .014 * pow(abs(sin(back * 27.)), .6);
+          at += bead * vec3(cos(p.y), sin(p.y), 0.);
+          shade = step(back, (bubble + 1.45) * .75) * (.8 + .8 * exp(-back * 9.));
+          y = clamp(y, -1.2, 1.2);
+        } else {
+          float open = exp(-pow((y - bubble) / .27, 2.));
+          vec3 one = strand(y, 0., out1), two = strand(y, 1., out2);
+          if (tag < 35.5) {
+            vec3 side = tag < 34.5 ? out1 : out2, along = normalize(vec3(side.z * 2.1, 1., -side.x * 2.1)), n;
+            n = cos(p.y) * side + sin(p.y) * cross(along, side);
+            float bead = fract(y / .116) * 2. - 1.;
+            at = (tag < 34.5 ? one : two) + side * open * .2 + n * (.02 + .036 * sqrt(max(0., 1. - bead * bead * 1.3)));
+            shade = step(0., n.z) * (.15 + 1.1 * max(0., dot(n, vec3(-.45, .55, .70))) + .5 * pow(1. - abs(n.z), 3.)) + .5 * open;
+          } else {
+            vec3 across = two - one;
+            at = one + across * p.z + p.y * normalize(cross(across, vec3(0., 1., 0.)));
+            if (tag > 43.5) shade = 1.6 * (1. - smoothstep(.1, .5, open));
+            else { at += (tag < 39.5 ? out1 : out2) * open * .2; shade = .75 + .9 * open; }
+          }
+        }
+        float roll = -.32;
+        at.xy = mat2(cos(roll), sin(roll), -sin(roll), cos(roll)) * at.xy;
+        at = at * .78 - vec3(0., .08, 0.);
+        vec4 put = project(at, size, glow);
+        size *= .72; glow *= shade * smoothstep(1.45, 1.15, abs(y));
+        return put;
+      }
+      if (tag >= 14.) {
+        // Trivial insulator, then gapless cones, then a Chern insulator whose edge modes cross the gap.
+        float c = fract(time / 16.), trivial = 1. - smoothstep(.10, .30, c) + smoothstep(.96, 1., c);
+        float chern = smoothstep(.38, .56, c) * (1. - smoothstep(.90, .95, c)), e;
+        if (tag > 15.5) {
+          float way = tag == 16. ? 1. : -1.;
+          e = way * .5 * chern * sin(p.x) + p.y;
+          boost = chern * (.7 + 1.6 * pow(.5 + .5 * sin(p.x * 3. - way * time * 4.), 4.));
+        } else {
+          float mass = .5 * trivial + .5 * chern * sin(p.x);
+          e = length(vec3(1. - cos(p.x) - cos(p.z), sin(p.z), mass)) * (tag == 14. ? 1. : -1.);
+          boost = .3 + .7 * exp(-2.5 * abs(e));
+        }
+        vec4 at = solid(vec3(p.x * .42, e * .46, p.z * .5), .45, .2, size, glow);
+        glow *= boost;
+        return at;
+      }
       if (p.w > 9.75) {
         float f = p.w - 10., c = fract(time / 6.) * 1.3;
         boost = step(f, c) * (.35 + 1.6 * exp(-(c - f) * 30.)) * smoothstep(1.3, 1.12, c);
       }
       else if (tag == 1. || tag == 2.) boost = .2 + .4 * (.5 + .5 * sin(time * 1.6 + (tag - 1.) * 3.1416));
-      else if (tag == 3. || tag == 9.) boost = .35;
+      else if (tag == 3.) boost = .35;
       else if (tag == 4. || tag == 8.) {
         float c = fract(time / 9.) * 2.6 - 1.3, done = step(p.y, c);
         boost = tag == 4. ? mix(.15, .9, done) : done * (.7 + 2.5 * exp(-(c - p.y) * 12.));
       }
-      else if (tag == 5.) {
-        float c = fract(time / 14.) * 1.15;
-        boost = step(seed, c) * (.55 + 2. * exp(-(c - seed) * 60.)) * smoothstep(1.15, 1.05, c);
-      }
-      else if (tag == 6.) {
-        float f = fract(time * .25 + seed * 9.);
-        vec3 slit = bench(-.2, seed < .5 ? -.14 : .14, p.y * .44);
-        p.xyz = f < .45 ? mix(bench(-1.1, 0., 0.), slit, f / .45) : mix(slit, p.xyz, (f - .45) / .55);
-        boost = .45;
-      }
       else if (tag == 7.) { float s = step(0., ising(p.xz)); p.y = .06 * s - .03; boost = mix(.12, 1., s); }
-      vec4 at = solid(p.xyz, tag == 4. || tag == 5. || tag == 6. || tag == 8. || tag == 9. ? .3 : 1., size, glow);
+      vec4 at = solid(p.xyz, tag == 4. || tag == 8. ? .3 : 1., .38, size, glow);
       glow *= boost;
       return at;
     }
@@ -262,14 +437,12 @@
       float k = clamp(morph * 1.6 - seed * .6, 0., 1.);
       k = k * k * (3. - 2. * k);
       float sa, sb, ga, gb;
-      vec4 pa = place(a, flatA, sa, ga), pb = place(b, flatB, sb, gb);
+      vec3 la, ha, lb, hb;
+      vec4 pa = place(a, flatA, sa, ga, la, ha), pb = place(b, flatB, sb, gb, lb, hb);
       gl_Position = mix(pa, pb, k);
       gl_PointSize = clamp(mix(sa, sb, k) * height / gl_Position.w, 1.5, 64.);
       squash = mix(mix(1., .55, flatA), mix(1., .55, flatB), k);
       light = mix(ga, gb, k);
-      vec3 la, ha, lb, hb;
-      colours(floor(a.w + .5), la, ha);
-      colours(floor(b.w + .5), lb, hb);
       low = mix(la, lb, k); high = mix(ha, hb, k);
     }`;
 
