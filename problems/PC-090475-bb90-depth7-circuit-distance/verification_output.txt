@@ -1,0 +1,312 @@
+=== STEP 1: Standalone Python 3 stdlib verification & deterministic 48-CNF emission ===
+[1] Code & 558 weight-10 logicals verified (0.00s): ranks=41,41 (k=8), 1^90 in row(H_Z) & row(H_X) (even logical weights), |W cap X_0|={0: 298, 1: 156, 2: 96, 3: 8}
+[2] Exact Automorphism Group verified (1.11s): |Aut_CSS|=360, |Aut_st|=720, 558-word invariance=OK, order-2 classes=15 (11 trivial / 111 elts: {'time_rev_fixed_check': 16, 'spatial_fixed_qubit_swap': 15, 'duality_overlap_swap': 80}; 4 realizable / 80 elts: sizes [45,15,15,5]), pair orbits mod G x <rho_y,phi_x> = 11 ([1, 3, 4, 6, 7, 9, 10, 15, 16, 18, 19])
+[3] Exact 4^8 Repair Basis & 100% Soundness Audit verified (7.05s): minimal clauses per check-dir: len1=0, len2=266, len3=1626, len4=7884; independently certified 1892/1892 clauses across 7036 local orderings!
+[4] ex3 CNF Structural & Decoupling Audit verified (0.14s): 18,855 vars, 506,160 clauses, 0 cross-check nx/w coupling clauses (data-order folding 100% sound)!
+[5] Physical Schedule & Non-Vacuity Controls verified (1.17s): sched_aperiodic_w7 valid (|Stab|=1, L=[26, 19], bL=[0, 45]), all 4 inv_class{1,5,6,8} schedules physically valid & symmetric, uniform schedules: 8,496 valid / 1,440 local-potential (720 XR + 720 XL)!
+[6] Emitted all 48 deterministic theorem CNFs into repro_tmp/cnfs
+  CNF TRANS_shift1     | thm_trans_1.cnf        | vars= 6285 | cls=168540 | sha256=9a114854cf9e9f92bc4b9300088bba00d8db9a5f21b14e2b9c914147c0af1b21
+  CNF TRANS_shift9     | thm_trans_9.cnf        | vars= 3771 | cls=101748 | sha256=41a9691baa5f1120df79b1f3f164a5005c7dff15b3758cd4d9862411ee5cd0ac
+  CNF TRANS_shift15    | thm_trans_15.cnf       | vars= 6285 | cls=171204 | sha256=df1f6de5539de81823e6deb04c8893409277b940b8198859567dd656b6732aa3
+  CNF TRANS_shift16    | thm_trans_16.cnf       | vars= 6285 | cls=172772 | sha256=7c917b3235a15fb8c485cfec959dd286bc208d4d24217009c30c06629a2dd8fb
+  CNF TRANS_shift17    | thm_trans_17.cnf       | vars= 6285 | cls=172772 | sha256=da726decfcba59e1b12ae02eb93d0369f7cd17f0a19dc3516f1bb6915a1ffc1e
+  CNF INV_class1       | thm_inv_1.cnf          | vars=18855 | cls=513234 | sha256=f5e4a86abf82b34250c1476b71ba28448514f95f9ef664bfcb166113f518ad57
+  CNF INV_class5       | thm_inv_5.cnf          | vars=18855 | cls=513234 | sha256=3c09e5880a4b65ecde9a0efb82565195346955435a35c39731c5b6e27638e8c0
+  CNF INV_class6       | thm_inv_6.cnf          | vars=18855 | cls=513234 | sha256=fd5ebde6b99a4e764164adcbe9b8af1efb3ee5e3abc15a6d63888b822edb3fa8
+  CNF INV_class8       | thm_inv_8.cnf          | vars=18855 | cls=513234 | sha256=dbaa6e3e9ca46919759ff9558627f31f97e943aaaccfa9a50aa2daa3c36feb46
+  CNF MIX_L_m0         | thm_mixL_m0.cnf        | vars=18855 | cls=506250 | sha256=512d62bd59c11af5db906c4db3cfbc8bea681ead24a67e7fe6e02222fe8f98d6
+  CNF MIX_L_m1         | thm_mixL_m1.cnf        | vars=18945 | cls=506426 | sha256=2094695a3d64306f1a3f0f7d8dcedd986b75f57173385fc6bcd7264653f92900
+  CNF MIX_L_m2_u1      | m2_L_u1.cnf            | vars=18945 | cls=506427 | sha256=527e0c25a2312d94c05755b91f25ffdb2961745237ea017e87f2d9036c06ee40
+  CNF MIX_L_m2_u3      | m2_L_u3.cnf            | vars=18945 | cls=506427 | sha256=18def8510093ffc4b82898b90663d1d1e860ec00209b9c1ce9419a2f6e241493
+  CNF MIX_L_m2_u4      | m2_L_u4.cnf            | vars=18945 | cls=506427 | sha256=9fdcd46c4a7e9e4ecad2e55ee1c4ed1315d359bb9b56a88d267de2eb3b3ddd9c
+  CNF MIX_L_m2_u6      | m2_L_u6.cnf            | vars=18945 | cls=506427 | sha256=5d3985921905847c5a4a2257667a5e7b9495b975a95eeb5fe61299662cc97de8
+  CNF MIX_L_m2_u7      | m2_L_u7.cnf            | vars=18945 | cls=506427 | sha256=d68e4964c2cf4c436be7b42a9464b4129405970fa04387e6236761a8f2ea0fe5
+  CNF MIX_L_m2_u9      | m2_L_u9.cnf            | vars=18945 | cls=506427 | sha256=9183661e8136a304235b940f9ca9d75df331c488c03ffe3bf918bce3a8adc7c8
+  CNF MIX_L_m2_u10     | m2_L_u10.cnf           | vars=18945 | cls=506427 | sha256=3d1c802841882c451a911998f7e7b4e262244a9ae668290fef33f806b84c6c08
+  CNF MIX_L_m2_u15     | m2_L_u15.cnf           | vars=18945 | cls=506427 | sha256=23a6d48735d5677f775fcb37e19f5da52169231d2c2809d53436feed7ebe9c87
+  CNF MIX_L_m2_u16     | m2_L_u16.cnf           | vars=18945 | cls=506427 | sha256=3f4a471325221f0f4a6b60043782a7406abaebb225d56136108d13d7eba9f5a6
+  CNF MIX_L_m2_u18     | m2_L_u18.cnf           | vars=18945 | cls=506427 | sha256=b2658813a511a21f4928b0892d686254c2dea4b9915b7cc49312fd42558f2245
+  CNF MIX_L_m2_u19     | m2_L_u19.cnf           | vars=18945 | cls=506427 | sha256=15758036577844ce5b30c8cd400badc8a121bea3c560d445fca52022b68f85e3
+  CNF MIX_blkXR_m0     | thm_mixblkXR_m0.cnf    | vars=18945 | cls=506790 | sha256=0e861e8463d179750a2ff3eaafe1a31c658d4e80bd8b37f6ded5758c7f22b847
+  CNF MIX_blkXR_m1     | thm_mixblkXR_m1.cnf    | vars=19035 | cls=506966 | sha256=dae508011f0816d671fac016298f1c1a24f3ab92e0bf42eb31295bd8c32b2d49
+  CNF MIX_blkXR_m3_u1  | m3_blkXR_u1.cnf        | vars=19123 | cls=507140 | sha256=64a05e791b10b1181434410771f0f11b2dea2b881fbbb82533e93857cad5ea95
+  CNF MIX_blkXR_m3_u3  | m3_blkXR_u3.cnf        | vars=19123 | cls=507140 | sha256=6e2d88f2479b9eaec969b9f5d529a6e6ad7c9c7bb6b474ca56b009a5b370e263
+  CNF MIX_blkXR_m3_u4  | m3_blkXR_u4.cnf        | vars=19123 | cls=507140 | sha256=05dd45598125c4cdaf2a9015f81336b0eede556ec2ba708264c4247dd261e569
+  CNF MIX_blkXR_m3_u6  | m3_blkXR_u6.cnf        | vars=19123 | cls=507140 | sha256=a41bdf70c659b5167492570f445ce9b37739882d274f49860debd3aeef16647a
+  CNF MIX_blkXR_m3_u7  | m3_blkXR_u7.cnf        | vars=19123 | cls=507140 | sha256=ce16312d0bc7d030b8ad884e8494db85516b5010613874f745347cfe11d80db6
+  CNF MIX_blkXR_m3_u9  | m3_blkXR_u9.cnf        | vars=19123 | cls=507140 | sha256=1227f95ff4340a0d60a0dc9b848226d9d84a81319b0fb3033b61d65a290242a3
+  CNF MIX_blkXR_m3_u10 | m3_blkXR_u10.cnf       | vars=19123 | cls=507140 | sha256=4bf5d75210ec51bd8c3835456975edc3c4b06b461177c27465ce52809949474e
+  CNF MIX_blkXR_m3_u15 | m3_blkXR_u15.cnf       | vars=19123 | cls=507140 | sha256=b4c16f08f2344619e3a996ec7520f397e10323264a6c485d9f19e8117f7e1004
+  CNF MIX_blkXR_m3_u16 | m3_blkXR_u16.cnf       | vars=19123 | cls=507140 | sha256=e83e82b7df66b91a21ab1dbc324788d4818abacbfc1fec42202af898458883fb
+  CNF MIX_blkXR_m3_u18 | m3_blkXR_u18.cnf       | vars=19123 | cls=507140 | sha256=5fd52b49c449cb394fdb99a0ff1ef7fcf20328ef62318a7a4e96b15ee83c7562
+  CNF MIX_blkXR_m3_u19 | m3_blkXR_u19.cnf       | vars=19123 | cls=507140 | sha256=bb9b3daf346cef36f57cae30e61d883e78debbc30b2ee81612cf5b0862241beb
+  CNF MIX_blkXL_m0     | thm_mixblkXL_m0.cnf    | vars=18945 | cls=506790 | sha256=62ec573f97bf617f6df81b4091d9a3356667636931d38cc81cb8b1fc8dd853b9
+  CNF MIX_blkXL_m1     | thm_mixblkXL_m1.cnf    | vars=19035 | cls=506966 | sha256=031e9a7b685afac9485e6f8b42ce5be046d32d679945b0693f3e83e5bba4f355
+  CNF MIX_blkXL_m3_u1  | m3_blkXL_u1.cnf        | vars=19123 | cls=507140 | sha256=f5bb75764ce75830c07f655eed4e88027ea443b38474d7bfba4af32a974be8f5
+  CNF MIX_blkXL_m3_u3  | m3_blkXL_u3.cnf        | vars=19123 | cls=507140 | sha256=ddef00665f762eab8b367fb46deb9161e867925ce7b523edc21cc3acd2045ea6
+  CNF MIX_blkXL_m3_u4  | m3_blkXL_u4.cnf        | vars=19123 | cls=507140 | sha256=8930cb763c7b8bbbd76e2481dd968b6981c679a00b717b17f2f14e64416deecf
+  CNF MIX_blkXL_m3_u6  | m3_blkXL_u6.cnf        | vars=19123 | cls=507140 | sha256=fdac25ec8fa16c3143b62fd97d4be6a65b36de5d1462c751b81596a62e85f992
+  CNF MIX_blkXL_m3_u7  | m3_blkXL_u7.cnf        | vars=19123 | cls=507140 | sha256=c4e72dfa3fd60be4a1e15f18076d068287e767e82cbc8ace98562588094a72e7
+  CNF MIX_blkXL_m3_u9  | m3_blkXL_u9.cnf        | vars=19123 | cls=507140 | sha256=4432f7d07615cb5d2753982072bdcbaec45642e94c5cf4071066aa7ecbf8c522
+  CNF MIX_blkXL_m3_u10 | m3_blkXL_u10.cnf       | vars=19123 | cls=507140 | sha256=c0bb69ea212cd5572233d50f303236f5425611ead3bbfc10193be1f57b9276c2
+  CNF MIX_blkXL_m3_u15 | m3_blkXL_u15.cnf       | vars=19123 | cls=507140 | sha256=592912d8a969d897c35fbe0bfdd8e53516b3330e02a9203132e3e390dd64bff1
+  CNF MIX_blkXL_m3_u16 | m3_blkXL_u16.cnf       | vars=19123 | cls=507140 | sha256=d374728b22a50197164ab7e473b4ec04aee045ddcf616e9ce59e933b9c9f0d88
+  CNF MIX_blkXL_m3_u18 | m3_blkXL_u18.cnf       | vars=19123 | cls=507140 | sha256=0fa873c6782b225f67b0e50e1ce98f99e2fac39e15f827a7f48191dd21348cfe
+  CNF MIX_blkXL_m3_u19 | m3_blkXL_u19.cnf       | vars=19123 | cls=507140 | sha256=36f80052ce24388971a4d42e47ac8d53719eb3e9413c6126030a1a42fa41a837
+ALL CHECKS PASSED in 24.42s!
+
+=== STEP 2: Compile standalone C++20 verifiers (enum_log, check_lrat, bb90_dem) ===
+
+=== STEP 3: Exhaustive low-weight logical enumeration (w <= 11) ===
+rank(H_X) = 41 (k = 8)
+Weight  1 distinct X-logicals: 0
+Weight  2 distinct X-logicals: 0
+Weight  3 distinct X-logicals: 0
+Weight  4 distinct X-logicals: 0
+Weight  5 distinct X-logicals: 0
+Weight  6 distinct X-logicals: 0
+Weight  7 distinct X-logicals: 0
+Weight  8 distinct X-logicals: 0
+Weight  9 distinct X-logicals: 0
+Weight 10 distinct X-logicals: 558
+Weight 11 distinct X-logicals: 0
+Overlap distribution of 558 weight-10 X-logicals with X_0:
+  |W cap X_0| = 0: 1 subsets, total = 298
+  |W cap X_0| = 1: 6 subsets, total = 156
+  |W cap X_0| = 2: 15 subsets, total = 96
+  |W cap X_0| = 3: 8 subsets, total = 8
+VERIFIED: words.txt matches all 558 weight-10 X-logicals identically!
+
+=== STEP 4: Exact 6-cycle circuit-level DEM calibrations & witness checks ===
+Schedule bb72-ibm (bb72-d7, N=36, k=12, threads=48)
+  Basis Z: 252 detectors, 2232 merged columns (max_deg=6)
+    w=1: count=0 (0.00s)
+    w=2: count=0 (0.00s)
+    w=3: count=0 (0.00s)
+    w=4: count=0 (0.00s)
+    w=5: count=0 (0.00s)
+    w=6: count=912 (0.07s)
+  => Basis Z CERTIFIED d_Z = 6 (count=912, total 0.10s)
+  Basis X: 252 detectors, 2232 merged columns (max_deg=6)
+    w=1: count=0 (0.00s)
+    w=2: count=0 (0.00s)
+    w=3: count=0 (0.00s)
+    w=4: count=0 (0.00s)
+    w=5: count=0 (0.01s)
+    w=6: count=1524 (0.07s)
+  => Basis X CERTIFIED d_X = 6 (count=1524, total 0.09s)
+Schedule ibm (bb90-d7, N=45, k=8, threads=48)
+  Basis Z: 315 detectors, 2790 merged columns (max_deg=6)
+    w=1: count=0 (0.00s)
+    w=2: count=0 (0.00s)
+    w=3: count=0 (0.00s)
+    w=4: count=0 (0.00s)
+    w=5: count=0 (0.01s)
+    w=6: count=0 (0.07s)
+    w=7: count=0 (0.87s)
+    w=8: count=1665 (11.03s)
+  => Basis Z CERTIFIED d_Z = 8 (count=1665, total 12.01s)
+  Basis X: 315 detectors, 2790 merged columns (max_deg=6)
+    w=1: count=0 (0.00s)
+    w=2: count=0 (0.00s)
+    w=3: count=0 (0.00s)
+    w=4: count=0 (0.00s)
+    w=5: count=0 (0.00s)
+    w=6: count=0 (0.06s)
+    w=7: count=0 (0.92s)
+    w=8: count=3240 (12.90s)
+  => Basis X CERTIFIED d_X = 8 (count=3240, total 13.91s)
+Schedule cgp (bb90-d7, N=45, k=8, threads=48)
+  Basis Z: 315 detectors, 2790 merged columns (max_deg=5)
+    w=1: count=0 (0.00s)
+    w=2: count=0 (0.00s)
+    w=3: count=0 (0.00s)
+    w=4: count=0 (0.00s)
+    w=5: count=0 (0.00s)
+    w=6: count=0 (0.04s)
+    w=7: count=0 (0.48s)
+    w=8: count=0 (6.14s)
+    w=9: count=7470 (78.88s)
+  => Basis Z CERTIFIED d_Z = 9 (count=7470, total 85.58s)
+  Basis X: 315 detectors, 2790 merged columns (max_deg=5)
+    w=1: count=0 (0.00s)
+    w=2: count=0 (0.00s)
+    w=3: count=0 (0.00s)
+    w=4: count=0 (0.00s)
+    w=5: count=0 (0.00s)
+    w=6: count=0 (0.05s)
+    w=7: count=0 (0.56s)
+    w=8: count=0 (6.61s)
+    w=9: count=9135 (84.02s)
+  => Basis X CERTIFIED d_X = 9 (count=9135, total 91.28s)
+Schedule sched_aperiodic_w7.json (bb90-d7, N=45, k=8, threads=48)
+  Basis Z: 315 detectors, 2790 merged columns (max_deg=5)
+    w=1: count=0 (0.00s)
+    w=2: count=0 (0.01s)
+    w=3: count=0 (0.00s)
+    w=4: count=0 (0.00s)
+    w=5: count=0 (0.00s)
+    w=6: count=0 (0.04s)
+    w=7: count=6 (0.48s)
+  => Basis Z CERTIFIED d_Z = 7 (count=6, total 0.57s)
+     Sample weight-7 fault set:
+       - cyc5:L4:CNOT(X0,D1)[ctrl] (det_deg=4, data_wt=2)
+       - cyc5:L6:CNOT(D23,Z29)[ctrl] (det_deg=3, data_wt=1)
+       - cyc5:L3:CNOT(X2,D29)[ctrl] (det_deg=5, data_wt=3)
+       - cyc5:L6:CNOT(D44,Z5)[ctrl] (det_deg=3, data_wt=1)
+       - cyc5:L2:CNOT(D64,Z20)[ctrl] (det_deg=3, data_wt=1)
+       - cyc5:L0:CNOT(D6,Z27)[ctrl] (det_deg=3, data_wt=1)
+       - cyc4:L6:CNOT(D12,Z18)[ctrl] (det_deg=3, data_wt=1)
+     => Final logical residue weight = 10
+  Basis X: 315 detectors, 2790 merged columns (max_deg=5)
+    w=1: count=0 (0.00s)
+    w=2: count=0 (0.00s)
+    w=3: count=0 (0.00s)
+    w=4: count=0 (0.00s)
+    w=5: count=0 (0.00s)
+    w=6: count=0 (0.04s)
+    w=7: count=0 (0.47s)
+    w=8: count=1157 (5.87s)
+  => Basis X CERTIFIED d_X = 8 (count=1157, total 6.42s)
+     Sample weight-8 fault set:
+       - cyc4:rst_X37 (det_deg=2, data_wt=0)
+       - cyc4:L6:CNOT(X22,D88)[targ] (det_deg=3, data_wt=1)
+       - cyc4:L2:CNOT(X4,D49)[targ] (det_deg=3, data_wt=1)
+       - cyc4:L2:CNOT(D73,Z10)[targ] (det_deg=5, data_wt=3)
+       - cyc4:L2:CNOT(D59,Z12)[targ] (det_deg=4, data_wt=4)
+       - cyc4:L0:CNOT(X29,D80)[targ] (det_deg=3, data_wt=1)
+       - cyc4:L5:CNOT(X3,D5)[targ] (det_deg=3, data_wt=1)
+       - cyc4:L6:CNOT(X8,D74)[targ] (det_deg=3, data_wt=1)
+     => Final logical residue weight = 12
+Schedule nonvac_schedules.json:inv_class1 (bb90-d7, N=45, k=8, threads=48)
+  Basis Z: 315 detectors, 2790 merged columns (max_deg=6)
+    w=1: count=0 (0.00s)
+    w=2: count=0 (0.01s)
+    w=3: count=0 (0.00s)
+    w=4: count=0 (0.00s)
+    w=5: count=0 (0.00s)
+    w=6: count=0 (0.04s)
+    w=7: count=0 (0.52s)
+    w=8: count=19 (0.78s)
+  => Basis Z CERTIFIED d_Z = 8 (count=19, total 1.38s)
+  Basis X: 315 detectors, 2790 merged columns (max_deg=6)
+    w=1: count=0 (0.00s)
+    w=2: count=0 (0.00s)
+    w=3: count=0 (0.00s)
+    w=4: count=0 (0.00s)
+    w=5: count=0 (0.00s)
+    w=6: count=0 (0.04s)
+    w=7: count=0 (0.52s)
+    w=8: count=16 (1.00s)
+  => Basis X CERTIFIED d_X = 8 (count=16, total 1.60s)
+Schedule nonvac_schedules.json:inv_class5 (bb90-d7, N=45, k=8, threads=48)
+  Basis Z: 315 detectors, 2790 merged columns (max_deg=6)
+    w=1: count=0 (0.00s)
+    w=2: count=0 (0.00s)
+    w=3: count=0 (0.00s)
+    w=4: count=0 (0.00s)
+    w=5: count=0 (0.00s)
+    w=6: count=0 (0.04s)
+    w=7: count=1 (0.09s)
+  => Basis Z CERTIFIED d_Z = 7 (count=1, total 0.17s)
+  Basis X: 315 detectors, 2790 merged columns (max_deg=6)
+    w=1: count=0 (0.00s)
+    w=2: count=0 (0.00s)
+    w=3: count=0 (0.00s)
+    w=4: count=0 (0.00s)
+    w=5: count=0 (0.00s)
+    w=6: count=0 (0.04s)
+    w=7: count=2 (0.09s)
+  => Basis X CERTIFIED d_X = 7 (count=2, total 0.17s)
+Schedule nonvac_schedules.json:inv_class6 (bb90-d7, N=45, k=8, threads=48)
+  Basis Z: 315 detectors, 2790 merged columns (max_deg=6)
+    w=1: count=0 (0.00s)
+    w=2: count=0 (0.00s)
+    w=3: count=0 (0.00s)
+    w=4: count=0 (0.00s)
+    w=5: count=0 (0.00s)
+    w=6: count=0 (0.04s)
+    w=7: count=2 (0.10s)
+  => Basis Z CERTIFIED d_Z = 7 (count=2, total 0.17s)
+  Basis X: 315 detectors, 2790 merged columns (max_deg=6)
+    w=1: count=0 (0.00s)
+    w=2: count=0 (0.00s)
+    w=3: count=0 (0.00s)
+    w=4: count=0 (0.00s)
+    w=5: count=0 (0.00s)
+    w=6: count=0 (0.04s)
+    w=7: count=1 (0.09s)
+  => Basis X CERTIFIED d_X = 7 (count=1, total 0.17s)
+Schedule nonvac_schedules.json:inv_class8 (bb90-d7, N=45, k=8, threads=48)
+  Basis Z: 315 detectors, 2790 merged columns (max_deg=6)
+    w=1: count=0 (0.00s)
+    w=2: count=0 (0.00s)
+    w=3: count=0 (0.00s)
+    w=4: count=0 (0.00s)
+    w=5: count=0 (0.00s)
+    w=6: count=0 (0.04s)
+    w=7: count=1 (0.09s)
+  => Basis Z CERTIFIED d_Z = 7 (count=1, total 0.17s)
+  Basis X: 315 detectors, 2790 merged columns (max_deg=6)
+    w=1: count=0 (0.00s)
+    w=2: count=0 (0.00s)
+    w=3: count=0 (0.00s)
+    w=4: count=0 (0.00s)
+    w=5: count=0 (0.00s)
+    w=6: count=0 (0.04s)
+    w=7: count=1 (0.07s)
+  => Basis X CERTIFIED d_X = 7 (count=1, total 0.15s)
+
+=== STEP 5: Solve & LRAT-verify all 48 theorem CNFs (JOBS=48) ===
+  [m2_L_u1           ] solve= 27.22s check= 1.78s ( 105.3 MB) | VERIFIED UNSAT: empty clause 876423 (369996 RUP steps) from 506427 original clauses, 18945 variables
+  [m2_L_u10          ] solve= 28.72s check= 1.89s ( 104.9 MB) | VERIFIED UNSAT: empty clause 862226 (355799 RUP steps) from 506427 original clauses, 18945 variables
+  [m2_L_u15          ] solve= 29.34s check= 1.90s ( 112.2 MB) | VERIFIED UNSAT: empty clause 880277 (373850 RUP steps) from 506427 original clauses, 18945 variables
+  [m2_L_u16          ] solve= 33.57s check= 2.13s ( 122.5 MB) | VERIFIED UNSAT: empty clause 934709 (428282 RUP steps) from 506427 original clauses, 18945 variables
+  [m2_L_u18          ] solve= 34.05s check= 2.20s ( 129.1 MB) | VERIFIED UNSAT: empty clause 942739 (436312 RUP steps) from 506427 original clauses, 18945 variables
+  [m2_L_u19          ] solve= 31.87s check= 2.08s ( 118.3 MB) | VERIFIED UNSAT: empty clause 928351 (421924 RUP steps) from 506427 original clauses, 18945 variables
+  [m2_L_u3           ] solve= 27.52s check= 1.86s ( 106.3 MB) | VERIFIED UNSAT: empty clause 881590 (375163 RUP steps) from 506427 original clauses, 18945 variables
+  [m2_L_u4           ] solve= 29.43s check= 1.90s ( 110.6 MB) | VERIFIED UNSAT: empty clause 877797 (371370 RUP steps) from 506427 original clauses, 18945 variables
+  [m2_L_u6           ] solve= 30.50s check= 2.05s ( 117.7 MB) | VERIFIED UNSAT: empty clause 917069 (410642 RUP steps) from 506427 original clauses, 18945 variables
+  [m2_L_u7           ] solve= 27.18s check= 1.81s ( 104.6 MB) | VERIFIED UNSAT: empty clause 861754 (355327 RUP steps) from 506427 original clauses, 18945 variables
+  [m2_L_u9           ] solve= 34.63s check= 2.18s ( 127.7 MB) | VERIFIED UNSAT: empty clause 939677 (433250 RUP steps) from 506427 original clauses, 18945 variables
+  [m3_blkXL_u1       ] solve=  7.13s check= 0.50s (  33.4 MB) | VERIFIED UNSAT: empty clause 670158 (163018 RUP steps) from 507140 original clauses, 19123 variables
+  [m3_blkXL_u10      ] solve= 74.96s check= 3.25s ( 194.5 MB) | VERIFIED UNSAT: empty clause 1039347 (532207 RUP steps) from 507140 original clauses, 19123 variables
+  [m3_blkXL_u15      ] solve= 89.58s check= 3.59s ( 221.1 MB) | VERIFIED UNSAT: empty clause 1202988 (695848 RUP steps) from 507140 original clauses, 19123 variables
+  [m3_blkXL_u16      ] solve= 91.41s check= 3.59s ( 224.8 MB) | VERIFIED UNSAT: empty clause 1086935 (579795 RUP steps) from 507140 original clauses, 19123 variables
+  [m3_blkXL_u18      ] solve= 18.84s check= 0.89s (  61.4 MB) | VERIFIED UNSAT: empty clause 788724 (281584 RUP steps) from 507140 original clauses, 19123 variables
+  [m3_blkXL_u19      ] solve=  7.30s check= 0.51s (  34.7 MB) | VERIFIED UNSAT: empty clause 676770 (169630 RUP steps) from 507140 original clauses, 19123 variables
+  [m3_blkXL_u3       ] solve= 91.90s check= 3.70s ( 239.0 MB) | VERIFIED UNSAT: empty clause 1145689 (638549 RUP steps) from 507140 original clauses, 19123 variables
+  [m3_blkXL_u4       ] solve= 89.73s check= 3.48s ( 218.0 MB) | VERIFIED UNSAT: empty clause 1124851 (617711 RUP steps) from 507140 original clauses, 19123 variables
+  [m3_blkXL_u6       ] solve= 92.61s check= 3.58s ( 231.3 MB) | VERIFIED UNSAT: empty clause 1140313 (633173 RUP steps) from 507140 original clauses, 19123 variables
+  [m3_blkXL_u7       ] solve= 93.56s check= 3.99s ( 248.9 MB) | VERIFIED UNSAT: empty clause 1173569 (666429 RUP steps) from 507140 original clauses, 19123 variables
+  [m3_blkXL_u9       ] solve= 79.31s check= 3.27s ( 198.8 MB) | VERIFIED UNSAT: empty clause 990473 (483333 RUP steps) from 507140 original clauses, 19123 variables
+  [m3_blkXR_u1       ] solve=108.15s check= 4.26s ( 266.9 MB) | VERIFIED UNSAT: empty clause 1074002 (566862 RUP steps) from 507140 original clauses, 19123 variables
+  [m3_blkXR_u10      ] solve= 96.82s check= 3.45s ( 222.2 MB) | VERIFIED UNSAT: empty clause 1028987 (521847 RUP steps) from 507140 original clauses, 19123 variables
+  [m3_blkXR_u15      ] solve=  9.04s check= 0.61s (  41.2 MB) | VERIFIED UNSAT: empty clause 712895 (205755 RUP steps) from 507140 original clauses, 19123 variables
+  [m3_blkXR_u16      ] solve= 82.09s check= 3.21s ( 194.9 MB) | VERIFIED UNSAT: empty clause 1017606 (510466 RUP steps) from 507140 original clauses, 19123 variables
+  [m3_blkXR_u18      ] solve= 21.73s check= 1.05s (  72.9 MB) | VERIFIED UNSAT: empty clause 810125 (302985 RUP steps) from 507140 original clauses, 19123 variables
+  [m3_blkXR_u19      ] solve=101.12s check= 3.88s ( 240.6 MB) | VERIFIED UNSAT: empty clause 1031665 (524525 RUP steps) from 507140 original clauses, 19123 variables
+  [m3_blkXR_u3       ] solve= 22.77s check= 1.17s (  77.1 MB) | VERIFIED UNSAT: empty clause 828097 (320957 RUP steps) from 507140 original clauses, 19123 variables
+  [m3_blkXR_u4       ] solve=151.09s check= 6.02s ( 370.0 MB) | VERIFIED UNSAT: empty clause 1229677 (722537 RUP steps) from 507140 original clauses, 19123 variables
+  [m3_blkXR_u6       ] solve=  9.36s check= 0.62s (  43.0 MB) | VERIFIED UNSAT: empty clause 703109 (195969 RUP steps) from 507140 original clauses, 19123 variables
+  [m3_blkXR_u7       ] solve= 89.08s check= 3.40s ( 210.4 MB) | VERIFIED UNSAT: empty clause 1057563 (550423 RUP steps) from 507140 original clauses, 19123 variables
+  [m3_blkXR_u9       ] solve= 16.67s check= 0.89s (  60.7 MB) | VERIFIED UNSAT: empty clause 776019 (268879 RUP steps) from 507140 original clauses, 19123 variables
+  [thm_inv_1         ] solve= 93.26s check= 5.71s ( 368.9 MB) | VERIFIED UNSAT: empty clause 1488819 (975585 RUP steps) from 513234 original clauses, 18855 variables
+  [thm_inv_5         ] solve= 75.97s check= 4.95s ( 286.4 MB) | VERIFIED UNSAT: empty clause 1422955 (909721 RUP steps) from 513234 original clauses, 18855 variables
+  [thm_inv_6         ] solve=161.72s check= 9.85s ( 627.9 MB) | VERIFIED UNSAT: empty clause 1829651 (1316417 RUP steps) from 513234 original clauses, 18855 variables
+  [thm_inv_8         ] solve=109.15s check= 6.24s ( 395.2 MB) | VERIFIED UNSAT: empty clause 1547320 (1034086 RUP steps) from 513234 original clauses, 18855 variables
+  [thm_mixL_m0       ] solve=  2.81s check= 0.26s (  10.2 MB) | VERIFIED UNSAT: empty clause 589368 (83118 RUP steps) from 506250 original clauses, 18855 variables
+  [thm_mixL_m1       ] solve= 70.56s check= 4.49s ( 258.3 MB) | VERIFIED UNSAT: empty clause 1044995 (538569 RUP steps) from 506426 original clauses, 18945 variables
+  [thm_mixblkXL_m0   ] solve=  5.58s check= 0.80s (  49.8 MB) | VERIFIED UNSAT: empty clause 857746 (350956 RUP steps) from 506790 original clauses, 18945 variables
+  [thm_mixblkXL_m1   ] solve=115.37s check= 9.30s ( 611.1 MB) | VERIFIED UNSAT: empty clause 1137454 (630488 RUP steps) from 506966 original clauses, 19035 variables
+  [thm_mixblkXR_m0   ] solve=  1.89s check= 0.34s (  17.4 MB) | VERIFIED UNSAT: empty clause 674369 (167579 RUP steps) from 506790 original clauses, 18945 variables
+  [thm_mixblkXR_m1   ] solve= 79.60s check= 4.61s ( 289.9 MB) | VERIFIED UNSAT: empty clause 1072082 (565116 RUP steps) from 506966 original clauses, 19035 variables
+  [thm_trans_1       ] solve=  6.97s check= 0.79s (  47.9 MB) | VERIFIED UNSAT: empty clause 353595 (185055 RUP steps) from 168540 original clauses, 6285 variables
+  [thm_trans_15      ] solve=  6.60s check= 0.72s (  41.5 MB) | VERIFIED UNSAT: empty clause 326344 (155140 RUP steps) from 171204 original clauses, 6285 variables
+  [thm_trans_16      ] solve= 13.66s check= 1.39s (  80.9 MB) | VERIFIED UNSAT: empty clause 427541 (254769 RUP steps) from 172772 original clauses, 6285 variables
+  [thm_trans_17      ] solve= 13.30s check= 1.38s (  79.1 MB) | VERIFIED UNSAT: empty clause 421085 (248313 RUP steps) from 172772 original clauses, 6285 variables
+  [thm_trans_9       ] solve=  1.31s check= 0.18s (   9.7 MB) | VERIFIED UNSAT: empty clause 155466 (53718 RUP steps) from 101748 original clauses, 3771 variables
+TOTAL VERIFIED: 48/48 LRAT proofs passed (total LRAT size=8139.4 MB)
+NEGATIVE CONTROL (truncated LRAT): rc=1 | REJECTED: no empty clause derived
+
+ALL REPRODUCTION & VERIFICATION STAGES PASSED!
