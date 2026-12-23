@@ -1,6 +1,31 @@
-# A subdivision criterion and a finite half-plane audit
+# A subdivision specialization of Jackson–Procacci–Sokal and a finite half-plane audit
 
-For [PC-8138](https://openrsi.foundation/openrsi-physics/#commons/p/PC-8138) we give a sufficient condition valid at arbitrary order and an exact finite check. These do not resolve the general conjecture. See [the 2025 chromatic zeros paper](https://arxiv.org/pdf/2505.04366) for context. The [counterexamples involving one exceptional vertex](https://arxiv.org/abs/2204.10038) concern a different degree condition. The first argument uses the standard connected-set expansion for a Potts partition function.
+## Revised result
+
+The general JPS theorem already covers the previous subdivision criterion, including length two at degree 19. Direct optimization also certifies degree 18 at length two. The separate finite contribution checks every connected simple graph on three through nine vertices against its own degree.
+
+### Substitution in the earlier theorem
+
+Use $v_e$ below and write $M_e=\max(1,|1+v_e|)$, $P=1+t$. In [Jackson, Procacci and Sokal, Theorem 1.2 and Eqs. 1.5–1.7d](https://arxiv.org/abs/0810.4703v3) one has $\Psi\le P^D$. For an edge xy incident at x the minimized weight is $|v_e|/M_e$. The product at y contributes $\sqrt{M_e}$ from that edge, so the summand is at most $|v_e| P^{(D-1)/2}$. Consequently $\widehat\Delta/|q|\le tP^{(D-1)/2}$. Using this estimate alone in (1.7d) gives $t(4P^{D-1/2}+3P^{(D-1)/2})$. For the original criterion we use only
+$$
+ |v_e|/(|q|\sqrt{M_e})\le 1/((D-1)^h-1).
+$$
+For the original small-t test the preceding coarse expression is already bounded by $7tP^{D-1}$ whenever $4\sqrt P+3P^{-(D-1)/2}\le7$. For $D\ge3$ and $1\le P\le8/7$ this follows from $4\sqrt P+3/P\le7$ by differentiation. Thus the old sufficient condition follows entirely from JPS. At D=19 and h=2, $t=1/17$ and the coarse expression is below 0.973.
+
+### Strengthening the length-two comparison
+
+For every path length l the effective weight satisfies $1+v_e=(q-1)((q-1)^{l-1}-(-1)^{l-1})/((q-1)^l-(-1)^l)$. Hence
+$$
+ \frac{|v_e|}{|q|\sqrt{M_e}}\le
+ [(R^l-1)R(R^{l-1}-1)]^{-1/2},\quad R=|q-1|.
+$$
+At $h=2$ this improves the preceding scaled degree bound to $tP^{(D-2)/2}$, since $P=(D-1)/(D-2)$. Use Eq. 1.7b with $y=31/25$, giving the sufficient test
+$$
+ t P^{(D-2)/2}\,y < (1-P^{D/2}(y-1))\log y .
+$$
+The rational check below uses the positive first three terms of the atanh series for the logarithm at D=18. For monotonicity use the product rather than its individual factors. With $m=D-2$ the product $tP^{m/2}$ decreases because the logarithmic derivative is $-1/m+(\log(1+1/m)-1/(m+1))/2<0$. The derivative for $P^{(m+2)/2}$ is negative by $\log(1+1/m)<1/m$. This proves the extension through all $D\ge18$. It is a corollary of JPS. The elementary expansion below is an alternative derivation of the older weaker table. Its proof alone does not certify degree 18. The finite audit uses no subdivision assumption.
+
+[Revision checks](revision_check.py) · [Expected output](revision_output.txt) · [Revision record](trace/revision.jsonl)
 
 ## 1. Arbitrary order
 

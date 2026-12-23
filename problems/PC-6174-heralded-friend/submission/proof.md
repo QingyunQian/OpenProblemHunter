@@ -1,8 +1,30 @@
-# Optimal branch visibility versus herald rate with an inaccessible record
+# Equal-success quantum erasure and an explicit noncommuting qubit frontier
 
-Quantifying environmental leakage in a heralded reversal followed by a specified interference test.
+## Revised result
 
-At fixed equal branch success, the visibility ceiling is a fidelity maximization over two dominated environment states. For commuting records I solve the entire curve by two scalar clipping equations, including the largest rate allowing perfect fringes. Testing a genuine observer and calibrating actual reversal remain open.
+The commuting curve specializes the density-band theorem of Fauß and Zoubir. The additional result is a geometric closed form for equal-spectrum, generally noncommuting qubit records, including their exact perfect-fringe threshold. This is an ideal conditional erasure model.
+
+### Relation to prior results
+
+Throughout the spaces are finite dimensional, $0<s\le1$, and fidelity means $\|\sqrt X\sqrt Y\|_1$, without a square. The deterministic endpoint is the limited-access erasure ceiling of [Miatto et al., II–III](https://arxiv.org/abs/1410.2313) and [their Eqs. 4–6](https://arxiv.org/abs/1502.07030), expressed here for balanced branches. Their outcome averaging is nonselective. Here a contraction can depend coherently on the branch and the two success probabilities must coincide. At unit success the order constraints force the original two marginals. Schmidt filtering and purification alignment below are standard.
+
+For classical records put $u=x/s,v=y/s$. The bands are $[0,p/s],[0,q/s]$. Maximizing affinity minimizes squared Hellinger divergence, an f-divergence. The two clipped vectors below are precisely the zero-lower-bound specialization of [Fauß and Zoubir, Theorem 4, Eq. 22](https://arxiv.org/abs/1510.04524v2) with mixing parameter zero and constants a,b above the common-mass threshold, in the common-support regime. That theorem gives simultaneous f-divergence optimality. Positive mixing handles zero coordinates. If either scalar clipping equation cannot attain s with zero mixing, fill the unmatched mass on the other distribution's zero set, where affinity vanishes, as detailed below. The commuting optimization is not a novelty claim.
+
+### A quantum frontier beyond common eigenbases
+
+For equal-spectrum qubits a common basis rotation puts the Bloch vectors at $(\pm a,0,c)$, $a,c\ge0$, $r^2=a^2+c^2\le1$. For $ac>0$ the two density operators need not commute. Joint concavity of root fidelity (equivalently its positive block matrix maximization), complex conjugation and exchange combined with conjugation by Z allow an optimizer with subnormalized Bloch vectors $(\pm u,0,z)$ and trace s. For the block formulation, maximize the real trace of the off-diagonal block of a positive matrix with diagonal blocks X,Y. Factor that block as $\sqrt X K\sqrt Y$ for a contraction K by the Schur complement, using limits for singular blocks. Polar decomposition gives root fidelity. Thus averaging these symmetries cannot decrease the objective.
+
+The normalized visibility is $\sqrt{1-u^2/s^2}$ by the two-dimensional identity $F^2=\mathrm{tr}(XY)+2\sqrt{\det X\det Y}$. The allowed point lies in the two disks
+$$u^2+z^2\le s^2,\qquad (a-u)^2+(c-z)^2\le (1-s)^2.$$
+Reflection of negative u to positive only helps. The optimum is the smallest nonnegative u in their intersection. In particular perfect fringes occur exactly up to
+$$
+ s_*=\begin{cases}1-a,& c\le1-a,\\
+ (1-r^2)/(2(1-c)),& c>1-a.
+ \end{cases}
+$$
+Indeed at zero u use $z=\min(c,s)$ and solve the second inequality. For $s>s_*$, if $(a+s-1,c)$ is in the first disk with nonnegative first coordinate, take this leftmost point of the second disk. Otherwise use
+$$u=(a h-c\sqrt{s^2-h^2})/r,\qquad h=(r^2+2s-1)/(2r).$$
+Both circles must then bind, since the leftmost point of the first disk is negative, the intersection contains $(sa,sc)$, and it misses the vertical axis. Subtract their equations and take the smaller projected coordinate. The identical-state case $r=0$ is already covered. For $(a,c)=(3/5,7/10)$ the threshold is $1/4$, strictly below $1-a=2/5$. This example distinguishes operator domination from merely using trace distance.
 
 ## Operational assumptions
 

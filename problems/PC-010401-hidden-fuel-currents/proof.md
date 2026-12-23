@@ -1,4 +1,23 @@
-# Observation-dependent fuel-current budgets and a joint marked filter on finite networks
+# Two coupled fuel cycles with an observed shared edge and exact heat filtering
+
+## Revised result
+
+The current count is a relative version of cycle-space reduction. The filtering machinery is established marked-chain theory. In a coupled network observing the shared edge reduces the extra real fuel count from two to one. A three-jump bridge has a nondegenerate heat distribution even after observing this edge.
+
+### Provenance of the two ingredients
+
+[Polettini et al., Eqs. 8–11](https://arxiv.org/abs/1602.06555) map independent microscopic cycles to physical currents and take the rank of that map. Here one restricts further to cycles invisible to R. In a cycle basis C the incremental rank is the rank of the vertical stack of RC and AC minus the rank of RC, by rank-nullity. The marked matrix kernels are the generating-matrix method of [He and Neuts, Eqs. 4 and 6–8](https://www.sciencedirect.com/science/article/pii/S0304414997001099). Products alternating within-block propagators and observed jump matrices are the likelihood recursion in [Mark and Ephraim, Eqs. 9–10 and 16–19](https://arxiv.org/abs/1107.2446), with an extra counter weight kept even on silent jumps. The following application shows what is lost by ignoring that last dependence.
+
+### A shared-edge bridge
+
+Use directed representatives $01,12,20,13,30$ with forward rates $2,2,2,3,2$ and all reverse rates one. Use unit temperature and edge heat equal to the log rate ratio. Fix both endpoints to 0 over duration T, with zero state-energy boundary difference. Take R to be the first coordinate and A the second and fourth coordinates. Conservation forces $j=(x+y,x,x,y,y)$. Thus the two independent fuel coordinates without observations reduce to one with R and to zero with R and the second coordinate. The two cycle heats are $\log 8,\log 12$. For measured shared current m the heat is $m\log12+x\log(2/3)$.
+
+For the entire bridge define a row matrix L with ordinary escape diagonals. Multiply the forward rates on edges 01,12,13 by $z,u,v$ respectively and their reverse rates by the reciprocal factors. The conditional generating function is
+$$
+ \frac{[z^m](e^{T L(z,u,v)})_{00}}
+ {[z^m](e^{T L(z,1,1)})_{00}}.
+$$
+This follows by the ordered jump expansion, with absolutely convergent Laurent coefficients on each finite positive torus by domination by a Poisson series. Substitution $u=8^\theta,v=12^\theta$ gives the conditional heat transform. For the finer record of exactly one forward shared jump at time s, delete both 01 jump entries while retaining the escape diagonals, giving K. Replace the numerator by $(e^{sK}2E_{01} e^{(T-s)K})_{00}$ and normalize at unit marks. On additionally conditioning on exactly three jumps the two paths are 0120 and 0130. Even the holding rates at 2 and 3 agree (both 3), so the common waiting-time integral cancels. Their probabilities are $2/5,3/5$. Hence the conditional heat variance is $6\log^2(3/2)/25$, strictly positive. One additional counter removes that uncertainty exactly. These are path-budget statements for specified thermodynamics, without a continuum constitutive claim.
 
 Partial finite-network result with specified thermodynamic edge data and endpoints. A physical-space derivation for a driven suspension remains open.
 

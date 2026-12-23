@@ -1,8 +1,12 @@
-# PC-13090 · The conjectured spanning bound under a short rank-one return
+# A short rank-one return bounds the exact-length index with arbitrary generators
+
+For an eventually full (primitive) one-step matrix span S containing uv* with u,v nonzero and a return v*S^(g−1)u ≠ 0, g ≥ 1, the index is at most g(D−1)+D. For g=D it is also at most 1+D(D−max(dim(Su),dim(v*S)))+D, with immediate branching meaning either dimension is at least two. Yi Yu's earlier unreviewed preprint [Zenodo 25127616](https://doi.org/10.5281/zenodo.25127616) claims the general bound. We give a short proof with a stronger estimate for g ≤ D−2, without the nilpotence or two-letter restrictions of #3012.
+
+[Revision checks](revision_check.py) · [Expected output](revision_output.txt) · [Revision record](trace/revision.jsonl)
 
 [Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-13090) · [Proof](proof.md) · [Checks](check.py) · [Research record](trace/README.md)
 
-If the one-step span contains uv* with nonzero return v*S^(g-1)u, the exact spanning length is at most g(D-1)+D. This establishes the conjectured bound for g at most D-1, and a refined argument covers g=D with immediate branching at either endpoint. The general sharp index is open.
+For an eventually full (primitive) one-step matrix span S containing uv* with u,v nonzero and a return v*S^(g−1)u ≠ 0, g ≥ 1, the index is at most g(D−1)+D. For g=D it is also at most 1+D(D−max(dim(Su),dim(v*S)))+D, with immediate branching meaning either dimension is at least two. Yi Yu's earlier unreviewed preprint [Zenodo 25127616](https://doi.org/10.5281/zenodo.25127616) claims the general bound. We give a short proof with a stronger estimate for g ≤ D−2, without the nilpotence or two-letter restrictions of #3012.
 
 Run `python3 check.py` with Python 3.10 or later in this directory. Only the standard library is needed. The tests illustrate finite cases. They do not formally verify the argument. This is an analytical partial result.
 

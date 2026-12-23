@@ -1,6 +1,10 @@
-# PC-1559 · A one-filter dimer quench and parallel resource preparation in an ideal OAM circuit
+# Exact reflection-even dimer pulses with two alternative heralded filters
 
-A passive network with heralded number measurements implements a programmable Bose-Hubbard simulator in distinct orbital angular momentum modes. A symmetric two-boson dimer quench is exact with one nonlinear filter. At U/J=8 and Jt=pi/4, P(1,1)=0.97373689, with ideal per-attempt probability 0.09511585 including resource preparation. Inhomogeneous trimer benchmarks show the cost of extending the general construction. Rates refer to ideal heralds only.
+The dimer pulse sequence requires one nonlinear phase operation in the reflection-even sector. The phased resource is a specialization of VanMeter et al. At the quoted quench the one-auxiliary-photon implementation from Sparrow et al. has ideal success 0.16, better than 0.09511585 with our parallel preparation. No optical efficiency record is claimed.
+
+[Revision checks](revision_check.py) · [Expected output](revision_output.txt) · [Revision record](trace/revision.jsonl)
+
+The dimer pulse sequence requires one nonlinear phase operation in the reflection-even sector. The phased resource is a specialization of VanMeter et al. At the quoted quench the one-auxiliary-photon implementation from Sparrow et al. has ideal success 0.16, better than 0.09511585 with our parallel preparation. No optical efficiency record is claimed.
 
 Partial theoretical result for ideal mode conversion, identical photons and ideal number detection. No measured rate or conditional fidelity versus structured-mode count is inferred.
 

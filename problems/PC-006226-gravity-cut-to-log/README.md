@@ -1,5 +1,12 @@
-# PC-6226 | A double residue of the large-shift coefficient and a constraint on integrated scale logarithms
+# A two-loop double-box residue test for cancellation of a formal quartic scale term
 
+## Revised result
+
+Equation (3) tests the formal quartic scale logarithm in the minimally Laurent-subtracted finite part of an ansatz with an uncancelled fourth-order infrared pole. This pole cancels in physical two-loop N=8 supergravity, leaving leading order 1/ε². No residual physical quartic log, pure Einstein result or loop orders 3–7 are asserted.
+
+### Subtraction convention
+
+[The two-loop relation, Eqs. 2.14–2.19](https://arxiv.org/abs/0805.2347) supplies the known dimensional amplitude and soft cancellation. The coefficient of the fourth log power below comes from expanding the scale exponential against a possible fourth-order pole before enforcing those cancellations. A diagnostic for a wrong relative weight can be nonzero even though the physical coefficient vanishes. In particular the integrated implication here does not reconstruct finite hard functions. The algebraic increment is selecting this known cancellation by the specified cut within the restricted scalar ansatz.
 There is an integrated consequence in the actual two-loop four-graviton $\mathcal N=8$ example. In the dimensionally complete scalar double-box representation, a **single type of double residue of the missing power** forces equal planar and crossed weights channel by channel, with the standard quadratic dependence. On integration this eliminates a quartic scale logarithm in the minimally pole-subtracted answer. We identify which extra input makes this inference safe.
 
 The improved scaling and the determination of numerators by UV constraints are prior results of [Edison et al., (3.9)–(3.11) and §4](https://arxiv.org/pdf/1909.02003). The integrated amplitude and its softer infrared poles are also known. The point here is a direct map from two coefficients of the directional cancellation to an integrated restriction, with a test of nontriviality and a failure criterion if the dimensional hypothesis is dropped.
@@ -49,6 +56,8 @@ and likewise in the other channels. The overall factor needs an ordinary normali
 
 ## 3. Integration and subtraction
 
+Here the scale logarithm of degree four is a diagnostic of an uncancelled fourth-order infrared pole in the ansatz. It vanishes in the physical sum. It is not a logarithm of the UV-renormalized, infrared-subtracted observable.
+
 Denote by $\mathcal P$ the integrated sum of the two planar orderings in each channel with weights $s^2$ and permutations, and by $\mathcal N$ the analogous crossed sum. Use the scalar integrals with the same measure and relative sign as [0805.2347, (2.14)–(2.20)](https://arxiv.org/pdf/0805.2347). At this loop order the actual dimensional sewing has no separate evanescent function or independent higher-order-in-$\epsilon$ numerators. This is an independent fact from the cited dimensional construction. Thus (2) selects $A(\mathcal P+\mathcal N)$ also in the integrated representation.
 
 To see that this restricts a nontrivial integrated direction, let $p$ be the coefficient of $\epsilon^{-4}$ in $\mathcal P$. A planar scalar box pair in the $s$ channel has leading coefficient proportional to $s^{-2}(1/t+1/u)$ with a common nonzero proportionality constant, by the planar integral (2.15). Therefore $p$ is proportional to $- (s^2+t^2+u^2)/(stu)$ and is generically nonzero. For the crossed sum the coefficient is $-p$, as follows from the integrated cancellation in (2.14)–(2.20). In particular this uses an evaluated integral identity, independent of taking any large-momentum limit under an integral sign.
@@ -62,6 +71,8 @@ $$
 where the sums on the left are measured at $\mu_0$. It vanishes by (2). In fact the known integrated sum has no pole above order two, so the cubic scale term vanishes as well in this representation. Equation (3) already distinguishes the selected combination from, for instance, the planar sum. The scale statement is for the specified finite part. It is not an assertion of a new scheme-independent UV beta function.
 
 Even regular $O(\epsilon)$ changes of the scalar coefficients could not affect (3), since these scalar integrals have at most fourth-order poles. They could affect lower logarithms. More generally, given extra dimensionally invisible sectors $E$, the exact correction to (3) is $2^4[\epsilon^{-4}]E/4!$ for the same two-loop scale convention. Invisible terms cannot just be discarded: e.g. an $\epsilon$ times a scalar integral with a fourth-order pole changes the cubic logarithm despite being zero on every strict four-dimensional cut. The full dimensional support result above is what excludes that ambiguity for the actual example. No extrapolation of (2) or (3) to the seven-loop divergence follows.
+
+[Revision checks](revision_check.py) · [Expected output](revision_output.txt) · [Revision record](trace/revision.jsonl)
 
 ## Contributors
 

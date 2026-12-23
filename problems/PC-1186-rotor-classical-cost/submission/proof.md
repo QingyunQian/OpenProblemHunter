@@ -1,8 +1,19 @@
-# Exact classical simulation cost of the entire free-rotor alignment revival trace
+# Free-rotor alignment with a calibrated speed law and sharp classical cost
 
-Distinguishing a measured alignment recurrence from a classical ensemble using independent preparation controls.
+## Revised result
 
-Every free linear-rotor mean alignment trace admits an exact classical simulation if arbitrary angular speeds and phases are allowed. I determine the minimum mean squared speed of any such simulator and a finite-time witness using independent speed calibration. This leaves the matched-preparation experiment open.
+Doubled-speed correspondence has precedents. The increment is a simultaneous positive realization for arbitrary rotor states, its sharp quadratic speed cost and an exact feasibility criterion for a specified classical speed law. These are theoretical controls for an experiment.
+
+### Prior correspondence and an exact calibration test
+
+Compare [Child (2003)](https://doi.org/10.1080/0026897021000024342), [Hartmann and Boulet (2012)](https://doi.org/10.1063/1.4705264), and in particular [Hartmann et al. (2020), Section V.B and Eq. 1](https://doi.org/10.1103/PhysRevResearch.2.023247). The classical rotation description and the comparison of classical and coherent rotor alignment precede this work. The doubled angular speed is explicit in the last reference. The factor two itself carries no novelty. What requires proof is that all coherences of an arbitrary density operator can be represented simultaneously with nonnegative mass, that the required atoms minimize a cost, and that an independent calibration can rule out this representation.
+
+In fact let $\mu$ be the calibrated distribution of absolute angular speeds, possibly with atoms. For the trace below put $B=\sum b_j$ and $m_0=\mu(\{0\})$. A necessary and sufficient condition in the classical model allowing arbitrary plane and phase conditional on speed is
+$$
+ \mu(\{\Omega_j/2\})\ge 2b_j\quad\text{for every j},\qquad
+ B\le D\le(1+m_0)/2 .
+$$
+Necessity follows from the Fourier atom argument below and the fact that a moving axis contributes at most half its mass to the constant, a stationary one at most its full mass. Conversely allocate the indicated atoms with maximal projection and phases chosen to match each harmonic. This spends B in the constant. With the other moving axes use uniform phase and vary their squared projection continuously in $[0,1]$. With stationary axes vary the alignment in the same interval. Their combined available constant is $(1-m_0-2B)/2+m_0$, giving precisely the remaining range. Thus a purely continuous calibrated law cannot generate even one nonzero harmonic forever. The three-time bound below instead applies to finite observations and requires no inference of exact atoms.
 
 ## Entire-trace simulation
 

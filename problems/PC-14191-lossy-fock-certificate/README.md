@@ -1,8 +1,12 @@
-# PC-14191 · Sharp single-phonon floor from two inefficient no-click settings without a cutoff
+# Sharp single-phonon floor for two independently tunable inefficient settings
+
+The increment over balanced HBT calibration is an explicit tight floor and finite-support attainment at zero for arbitrary independent miss probabilities 0 < a < b < 1. An off-balanced example gives 0.80. The readout and Gaussian ceiling are established results, and the experiment remains open.
+
+[Revision checks](revision_check.py) · [Expected output](revision_output.txt) · [Revision record](trace/revision.jsonl)
 
 Qingyun Qian and Huai-Ming Yu
 
-**Partial result.** Two calibrated nonunit-efficiency vacuum tests give an exact minimum possible single-phonon occupation for every feasible pair of noiseless rates. I combine this with a Gaussian ceiling and finite error margins. State preparation and experimental validation remain open.
+
 
 [Read the argument](submission/proof.md) · [Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-14191) · [Research log](log.md)
 

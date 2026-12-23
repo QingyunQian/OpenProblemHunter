@@ -1,0 +1,2 @@
+Both bridge weights and identical holding factors checked
+Issue 4356 revision checks passed

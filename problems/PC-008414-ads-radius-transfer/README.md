@@ -1,6 +1,13 @@
-# PC-8414 | A radial control criterion for designer gravity
+# A spherical time-symmetric equivalence and fixed-mass area construction in designer gravity
 
-**Answer.** The two properties are equivalent. More precisely, in the positive case the Schwarzschild–AdS comparison already holds. In the other case spherical time-symmetric data have unbounded outermost area at one fixed positive mass. Thus including hairy stationary branches in a largest-area comparison does not repair the inequality.
+## Revised result
+
+The radial construction and square completion give a spherical time-symmetric result under the falloffs below. General positivity would additionally require a regular Witten spinor, a suitable maximal slice and a full Nester charge calculation. Those inputs are not proved. The original session excerpt for the area construction is included in this same revision.
+
+### Scope of positivity
+
+For a general nonspherical implication we would have to assume existence and adequate regularity of the spinor and a transverse maximal slice for the actual $C^1$ superpotential, and equality of the renormalized spinor and Hamiltonian charges including all boundary terms. [Amsel et al., V.1](https://arxiv.org/abs/hep-th/0701038) do not by themselves justify passing a smooth parametrix to this regularity. [Section 3.5](https://arxiv.org/abs/2611.21722) deals with $\Delta_-=1$, and [Eq. A.11](https://arxiv.org/abs/1006.2387) does not cover the full cubic or slow regime. Without the induced frame factor the difference between the two proposed subtractions is $r^3(P-1)^2$, of order $r^{3-4\Delta_-}$ when the quadratic coefficient is nonzero. It need not vanish at $3/4$ and diverges below. We do not claim the extension for cubic interactions or unequal one-sided fifth-order terms at $3/5$. The spherical argument below uses neither a spinor nor that substitution. The [original selected activity record](trace/activity.json) is now in this pin alongside the construction. It is an excerpt, not a complete transcript.
+**Spherical, time-symmetric statement.** The radial properties are equivalent. More precisely, in the positive case the Schwarzschild–AdS comparison already holds. In the other case spherical time-symmetric data have unbounded outermost area at one fixed positive mass. Thus including hairy stationary branches in a largest-area comparison does not repair the inequality.
 
 We use the ordinary Einstein–scalar phase space of the question, with a regular real scalar potential, the vacuum expansion and differentiable falloffs of [Folkestad, §§3.1–3.2](https://arxiv.org/pdf/2502.01723). At the BF endpoint standard falloff means zero logarithmic source. For mixed data we use the stipulated two normalizable power laws without logarithms, including the intervening locally determined terms. As in the question $A_{\rm stat}$ denotes a largest stationary area, hence a finite area when it exists. No bound on the number of stationary branches is needed.
 
@@ -38,8 +45,6 @@ $$
  M=\lim_{r\to\infty}\{r+r^3p(\phi)^2-Y(r)\}. \tag{3}
 $$
 One check is to use the scalar surface variation $\delta\mu-r^2 F\phi_r\delta\phi$ in the above units (the second term is the boundary variation of the radial scalar gradient energy with lapse asymptotic to $\sqrt F$). The allowed expansion obeys $r\phi_r=-2p_\phi/p+o(r^{-b})$ in the mixed case. Also $F=r^2p^2+O(1)$ by (1), or substitution of the common asymptotic expansion. Hence the scalar term is $\delta[r^3(p^2-1)]+o(1)$, since $2a>1$. For fast falloff this check is immediate, including the finite quadratic term at BF. The integration constant vanishes on AdS. In the generic mixed case the finite terms are exactly $a\alpha\beta+(b-a)W(\alpha)$ in Folkestad (3.9), with $W'= \beta$. The variation check avoids any choice of convention for splitting off lower-power terms at a compatible resonance.
-
-We also recall the standard positive energy input used **only** to reach general nonspherical data. A global real $C^1$ solution of $2P_\phi^2-3P^2=V$ agreeing with this germ gives nonnegative Hamiltonian energy by the AdS spinor theorem. See [Amsel, Hertog, Hollands and Marolf, especially §V](https://arxiv.org/pdf/hep-th/0701038), [the BF and Dirichlet discussion](https://arxiv.org/pdf/1112.3964), [the mass-dependent boundary terms in Folkestad §3.2](https://arxiv.org/pdf/2502.01723) and [the weak-superpotential formulation, §§3.2–3.5](https://arxiv.org/pdf/2611.21722). To spell out the use of that result, the Nester identity has nonnegative squares plus the potential defect $V+3P^2-2P_\phi^2$, here zero. Only the first derivative of $P$ enters in the interior. The boundary scalar correction in the Nester integral is the local term $2r^3(P-1)$ relative to its vacuum value with the induced frame factor, equivalently the difference of squared lapses $r^3(P^2-1)$ for the mass aspect. In fact $2r^3P(P-\sqrt{F/r^2})$ and $r^3(P^2-F/r^2)$ differ by $O(r^{-1})$ when $F/r^2-P^2=O(r^{-2})$, with the same vacuum subtraction. The finite difference between the Hamiltonian and spinor charges is local in the scalar coefficients. Its variation is the difference of scalar terms in the preceding variation check, pointwise at infinity. Terms with boundary derivatives in the scalar correction are of weight at least $2a+2>3$. Thus the difference vanishes for the matched germ, or in the usual mixed normalization the boundary primitive is cancelled exactly by the free coefficient of $P$. This uses the usual complete asymptotically AdS data and spinor boundary conditions of the positive energy theorem. For positivity just on the spherical slices no spinor result is needed.
 
 ## 2. A finite-interval test
 
@@ -87,7 +92,7 @@ Continue $p$ outward on each ray from a small positive ray coordinate $u_0$ insi
 $$
  G(u,p)=\sqrt{(V(\pm u)+3p^2)_+/2}.
 $$
-Solve $p'=G(u,p)+\varepsilon$ with initial value increased by $\varepsilon$. Since $G$ is nondecreasing in nonnegative $p$, while the solution dominates $Q$ its difference from $Q$ has derivative at least $\varepsilon$ almost everywhere. Hence it continues to dominate. There is no finite-time blowup since $G$ has at most linear growth on compact $u$ intervals. Let $\varepsilon\downarrow0$ and take a diagonal compact-uniform limit by equicontinuity. It solves the unperturbed integral equation and dominates $Q$. As $3Q^2+V\ge0$, the positive-part cutoff is inactive. Both continuations match the derivatives of the germ and give a global $C^1$ superpotential $P$. The positive energy input of §1 now applies. This argument does not assume uniqueness at a zero of the square root.
+Solve $p'=G(u,p)+\varepsilon$ with initial value increased by $\varepsilon$. Since $G$ is nondecreasing in nonnegative $p$, while the solution dominates $Q$ its difference from $Q$ has derivative at least $\varepsilon$ almost everywhere. Hence it continues to dominate. There is no finite-time blowup since $G$ has at most linear growth on compact $u$ intervals. Let $\varepsilon\downarrow0$ and take a diagonal compact-uniform limit by equicontinuity. It solves the unperturbed integral equation and dominates $Q$. As $3Q^2+V\ge0$, the positive-part cutoff is inactive. Both continuations match the derivatives of the germ and give a global $C^1$ superpotential $P$. This supplies the radial input needed in §4. This argument does not assume uniqueness at a zero of the square root.
 
 ## 4. Spherical area comparison
 
@@ -97,7 +102,9 @@ $$
  =w\left[2r^2\left(P_\phi+\frac{DP\phi_r}{2r^2}\right)^2+
  k\left(r-r_0+\frac{D r_0^3}{r^3}P^2\right)\right]\ge0.
 $$
-The bracketed primitive tends to zero at the inner endpoint, even if areal coordinates degenerate there, since $0\le w\le1$. At infinity its limit by (3) is $M-r_0-r_0^3$. This proves the Schwarzschild comparison and hence the requested stationary one. For regular-center data use $r_0=0$. Together with the fixed-mass construction and the global continuation this proves the equivalence.
+The bracketed primitive tends to zero at the inner endpoint, even if areal coordinates degenerate there, since $0\le w\le1$. At infinity its limit by (3) is $M-r_0-r_0^3$. For this spherical class this proves the Schwarzschild comparison and hence the requested stationary one. For regular-center data use $r_0=0$. Together with the fixed-mass construction and the global continuation this proves the equivalence.
+
+[Revision checks](revision_check.py) · [Expected output](revision_output.txt) · [Revision record](trace/revision.jsonl)
 
 ## Contributors
 

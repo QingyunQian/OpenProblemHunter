@@ -1,0 +1,2 @@
+Both dictionaries and all joint failure intervals on a 20-count grid checked
+Issue 4817 revision checks passed

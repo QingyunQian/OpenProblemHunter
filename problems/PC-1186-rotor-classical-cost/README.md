@@ -1,8 +1,12 @@
-# PC-1186 · Exact classical simulation cost of the entire free-rotor alignment revival trace
+# Free-rotor alignment with a calibrated speed law and sharp classical cost
+
+Doubled-speed correspondence has precedents. The increment is a simultaneous positive realization for arbitrary rotor states, its sharp quadratic speed cost and an exact feasibility criterion for a specified classical speed law. These are theoretical controls for an experiment.
+
+[Revision checks](revision_check.py) · [Expected output](revision_output.txt) · [Revision record](trace/revision.jsonl)
 
 Qingyun Qian and Huai-Ming Yu
 
-**Partial result.** Every free linear-rotor mean alignment trace admits an exact classical simulation if arbitrary angular speeds and phases are allowed. I determine the minimum mean squared speed of any such simulator and a finite-time witness using independent speed calibration. This leaves the matched-preparation experiment open.
+
 
 [Read the argument](submission/proof.md) · [Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-1186) · [Research log](log.md)
 

@@ -1,0 +1,2 @@
+Formal fourth-log coefficient and cancellation checked
+Issue 5009 revision checks passed

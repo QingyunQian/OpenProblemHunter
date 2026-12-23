@@ -1,8 +1,14 @@
-# Sharp single-phonon floor from two inefficient no-click settings without a cutoff
+# Sharp single-phonon floor for two independently tunable inefficient settings
 
-Certifying high target-state population and exclusion of every Gaussian mixture on the same herald ensemble.
+## Revised result
 
-Two calibrated nonunit-efficiency vacuum tests give an exact minimum possible single-phonon occupation for every feasible pair of noiseless rates. I combine this with a Gaussian ceiling and finite error margins. State preparation and experimental validation remain open.
+The increment over balanced HBT calibration is an explicit tight floor and finite-support attainment at zero for arbitrary independent miss probabilities 0 < a < b < 1. An off-balanced example gives 0.80. The readout and Gaussian ceiling are established results, and the experiment remains open.
+
+### Prior bounds and the independent-settings case
+
+[Zhang et al.](https://doi.org/10.1103/PhysRevA.80.043807) and [Fiurášek, Lachman and Filip, Eq. 1](https://arxiv.org/abs/2107.09380) use attenuation and no-click data. [Fiurášek, Eqs. 3 and 26](https://arxiv.org/abs/2503.17480v2) provides the tunable formulation and unit-efficiency comparison. [Sekatski et al., Sections 3.1.1, 3.2 and Appendix D](https://arxiv.org/abs/2112.11370v2) already obtain the balanced floor. On $b=(1+a)/2$ the formula below specializes to that result. In particular at $a=0,b=1/2$ the limit is $\max(0,4B-3A-1)$. The earlier 0.87 example is on this balanced line. Appendix D Eq. 70 also uses the asymmetric HBT event counts, subtracting the coincidence probability times the two-photon single-to-coincidence response ratio from the corresponding single-click probability and dividing by its one-photon response. One takes the stronger arm. That experiment can use a third independent statistic. We optimize only over the two supplied moments and do not claim to dominate a three-statistic bound. [Bemani et al., Eq. 9, Table 1 and Supplement III](https://doi.org/10.1038/s41534-025-01077-y) supply the optical readout and a 0.4779 benchmark. The exact Gaussian ceiling below is also in [Chabaud et al., Section III.2](https://doi.org/10.1103/PRXQuantum.2.020333).
+
+Take $a=1/5,b=7/10$, hence $b\ne(1+a)/2$. With probabilities $(1,8,1)/10$ on $0,1,2$, the data are $A=33/125,B=709/1000$. Then $h=17/32,d=1/8$ and the witness gives $4/5$. The displayed population attains it. At the same settings a half mixture of 0 and 3 has $(A,B)=(63/125,1343/2000)$ and certifies a realizable zero minimum. These examples require no upper cutoff promise on the competing states.
 
 ## Two moments
 

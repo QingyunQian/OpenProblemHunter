@@ -1,8 +1,12 @@
-# PC-12862 · Sharp two-basis diamond certificate for a randomized four-mode parity instrument
+# Two flag-pooled product tests for a randomized ZZ parity measurement
+
+The subsystem twirl and the exact distance formula are prior results. For ZZ parity the two product-basis tests give the sharp interval [max(z,x), min(1,z+x)] from just the two recorded failure rates. I give the coordinate dictionary and extremizing distributions. No physical Majorana implementation is claimed.
+
+[Revision checks](revision_check.py) · [Expected output](revision_output.txt) · [Revision record](trace/revision.jsonl)
 
 Qingyun Qian and Huai-Ming Yu
 
-**Partial result.** An ideal-preserving randomization converts any trace-preserving two-qubit binary instrument into a mixture of 16 orthogonal instrument errors. Two product-basis tests then give sharp lower and upper bounds on half diamond distance to the flagged Lüders instrument. Physical Majorana realization is outstanding.
+
 
 [Read the argument](submission/proof.md) · [Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-12862) · [Research log](log.md)
 

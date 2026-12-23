@@ -1,6 +1,10 @@
-# PC-10401 · Observation-dependent fuel-current budgets and a joint marked filter on finite networks
+# Two coupled fuel cycles with an observed shared edge and exact heat filtering
 
-For incidence B, measured current map R and reservoir budget rows A, the missing number of real additive current fields modulo endpoints is rank([B;R;A]) minus rank([B;R]). We distinguish reconstructing a mean from preserving the full path budget. A marked-rate block test decides whether local noise without internal memory suffices for every preparation. Otherwise a tilted conditional evolution restores hidden heat, including silent cycles during waiting times. We specify the joint instrument for observed and sampled missing marks, including events that keep the observed block unchanged.
+The current count is a relative version of cycle-space reduction. The filtering machinery is established marked-chain theory. In a coupled network observing the shared edge reduces the extra real fuel count from two to one. A three-jump bridge has a nondegenerate heat distribution even after observing this edge.
+
+[Revision checks](revision_check.py) · [Expected output](revision_output.txt) · [Revision record](trace/revision.jsonl)
+
+The current count is a relative version of cycle-space reduction. The filtering machinery is established marked-chain theory. In a coupled network observing the shared edge reduces the extra real fuel count from two to one. A three-jump bridge has a nondegenerate heat distribution even after observing this edge.
 
 Partial finite-network result with specified thermodynamic edge data and endpoints. A physical-space derivation for a driven suspension remains open.
 

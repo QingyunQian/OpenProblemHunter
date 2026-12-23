@@ -1,8 +1,14 @@
-# Sharp two-basis diamond certificate for a randomized four-mode parity instrument
+# Two flag-pooled product tests for a randomized ZZ parity measurement
 
-Certifying preservation of unknown states inside both parity sectors while retaining the classical outcome.
+## Revised result
 
-An ideal-preserving randomization converts any trace-preserving two-qubit binary instrument into a mixture of 16 orthogonal instrument errors. Two product-basis tests then give sharp lower and upper bounds on half diamond distance to the flagged Lüders instrument. Physical Majorana realization is outstanding.
+The subsystem twirl and the exact distance formula are prior results. For ZZ parity the two product-basis tests give the sharp interval [max(z,x), min(1,z+x)] from just the two recorded failure rates. I give the coordinate dictionary and extremizing distributions. No physical Majorana implementation is claimed.
+
+### Identification of the stochastic instrument
+
+Change coordinates by CNOT from wire 1 to 2, sending $(i,j)$ to $(i,i\oplus j)$. The measured observable ZZ becomes $I\otimes Z$. The four input Pauli bits become $(x_1,x_1\oplus x_2,z_1\oplus z_2,z_2)$ and the separate parity-dephasing coin becomes an extra Z on the measured input. The four bits transform invertibly and the fifth is independent. Equivalently the two measured Z signs before and after are independent since one is their extra XOR. Thus the 32 choices are bijective with the subsystem compilation twirl of [Beale and Wallman, Fig. 3, Eq. 17, Theorem 2 and Eqs. 53–55](https://arxiv.org/abs/2304.06599v1). In the conventions there and in [Hines and Proctor, Eqs. 4–13](https://arxiv.org/abs/2406.09299v2), the unmeasured Pauli is $X^{e_1}Z^u$, the pre-flip is $a=t$ and the post-flip is $b=e_1\oplus e_2\oplus t$. Indeed the reported parity is shifted by t, the outgoing parity by $e_1\oplus e_2$. This also gives the inverse dictionary and exactly 16 errors. The stochastic form and equality between half diamond distance and nonidentity mass are prior results, see [McLaren, Graydon and Wallman, Eq. 15, Corollary 1 and Theorem 3](https://arxiv.org/abs/2306.07418v1). The verification below fixes the convention.
+
+Unlike full Pauli transfer learning or mid-circuit benchmarking after Eq. 17 in Hines and Proctor, these two pooled rates cannot identify the intersection of failure events. [Hofmann, Eqs. 5 and 14–16](https://arxiv.org/abs/quant-ph/0409083v3) bounds process fidelity to a unitary using complementary tests. Here the output includes an irreversible classical flag. The X test purposely ignores it, the Z test retains it. The stochastic-instrument theorem permits a diamond statement and the joint Bernoulli construction proves sharpness for this information restriction.
 
 ## Protocol
 

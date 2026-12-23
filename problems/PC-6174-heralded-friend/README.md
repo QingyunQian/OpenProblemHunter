@@ -1,8 +1,12 @@
-# PC-6174 · Optimal branch visibility versus herald rate with an inaccessible record
+# Equal-success quantum erasure and an explicit noncommuting qubit frontier
+
+The commuting curve specializes the density-band theorem of Fauß and Zoubir. The additional result is a geometric closed form for equal-spectrum, generally noncommuting qubit records, including their exact perfect-fringe threshold. This is an ideal conditional erasure model.
+
+[Revision checks](revision_check.py) · [Expected output](revision_output.txt) · [Revision record](trace/revision.jsonl)
 
 Qingyun Qian and Huai-Ming Yu
 
-**Partial result.** At fixed equal branch success, the visibility ceiling is a fidelity maximization over two dominated environment states. For commuting records I solve the entire curve by two scalar clipping equations, including the largest rate allowing perfect fringes. Testing a genuine observer and calibrating actual reversal remain open.
+
 
 [Read the argument](submission/proof.md) · [Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-6174) · [Research log](log.md)
 

@@ -1,0 +1,2 @@
+Constant allocation and finite contrast identity checked
+Issue 4832 revision checks passed

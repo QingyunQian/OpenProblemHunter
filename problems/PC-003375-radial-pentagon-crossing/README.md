@@ -1,5 +1,12 @@
-# PC-3375 | A bridge for a five-point pair with an absorptive part
+# A radial two-rim continuation for a fixed massive-pentagon coefficient
 
+## Revised result
+
+The on-shell radial lift joins the two physical rims only at the specified perturbative coefficient. At finite coupling massless external-field loops can open cuts at zero in the same model, removing the joining interval. Massive external states, massless internal loops and six-point inclusive observables remain open.
+
+### What is inherited from crossing theory
+
+[Mizera, Bounds on Crossing Symmetry](https://arxiv.org/abs/2101.08266), Eqs. 9, 14 and 19–24, gives the uniform two-forest estimate $G_{ij}\le1/4$ and the all-loop subthreshold continuation under the stated mass assumptions. Section I includes massless external and massive internal particles. Taking the auxiliary momenta to zero specializes the linear invariant deformation to $p_i\cdot p_j=z\,p_i^{(1)}\cdot p_j^{(1)}$. The common square root below is a four-dimensional on-shell lift. Pairing the subthreshold interval with Schwarz reflection and checking a nonzero cut in this scalar example is the limited contribution. This is no new all-loop path theorem. The massless fields $\phi_i$ can themselves run in loops beyond the fixed order.
 Choose the five-point $2\to3$ amplitude and its Hermitian conjugate. Here is a perturbative benchmark in four spacetime dimensions. All five external particles are massless, all virtual lines in the benchmark are massive. One deformation works simultaneously for every ordering of a massive pentagon. It connects opposite physical boundary values even when there is a genuine two-particle cut. The useful freedom is to change the overall energy, keeping the shape of the event fixed.
 
 ## What is continued
@@ -32,7 +39,9 @@ Choose center-of-mass squared energy $s$ slightly above $4M^2$, with three final
 
 More generally the same proof applies to any finite set of absolutely convergent massive scalar graphs with massless probes. On the positive parameter interior their second Symanzik polynomial divided by the first is $\sum\alpha_e m_e^2-z B_G$. The two-forest expression makes $B_G$ real and bounded on the normalized simplex. Indeed each two-forest can be extended by one edge to a tree, and its complementary monomial is that tree's complementary monomial times one $\alpha_e\le1$. A finite graph-dependent multiple of the first polynomial bounds the sum. A positive mass minimum then gives a common small $r$, and absolute Euclidean convergence supplies domination on compact path pieces. This observation explains why the benchmark is insensitive to ordering.
 
-The construction answers the benchmark alternative. Massless internal thresholds reaching zero can destroy the joining interval. No conclusion about those webs, inclusive cuts at six points, or a nonperturbative continuation of the full theory at finite probe coupling follows. See also [the asymptotic-observables discussion](https://arxiv.org/abs/2502.13021).
+This addresses only the fixed perturbative coefficient. Massless internal thresholds reaching zero can destroy the joining interval. No conclusion about those webs, inclusive cuts at six points, or a nonperturbative continuation of the full theory at finite probe coupling follows. See also [the asymptotic-observables discussion](https://arxiv.org/abs/2502.13021).
+
+[Revision checks](revision_check.py) · [Expected output](revision_output.txt) · [Revision record](trace/revision.jsonl)
 
 ## Contributors
 

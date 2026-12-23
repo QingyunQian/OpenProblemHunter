@@ -1,0 +1,2 @@
+Spherical completion of squares at 32 rational tuples checked
+Issue 4991 revision checks passed
