@@ -1,0 +1,52 @@
+=== [1/6] Exact Rational & Geometric Coverage Audit ===
+  U = 521643105/536870912 = 0.97163599915802478790283203125
+  U < 0.971636           : PASS (margin = 8.419752e-10)
+  U < 63/64 < 2          : PASS (covers [U, 63/64] strictly inside [U, 2])
+  IEEE-754 exactness     : PASS (U, s_g, -1/32, 1/2, 2 all bit-exact)
+  Sheared coverage       : PASS (min u needed = -0.0197388669 >= -0.03125)
+
+=== [2/6] Algebraic Verification of Theorem 1 (Symmetry & Sturm Criterion) ===
+  R_0^2 = id and R_0 o T_K o R_0 = T_K^{-1} : PASS (max err = 4.41e-69)
+  Fix(R_0) contains {x = 0} pointwise        : PASS
+  Analytic exclusion K >= 2 (xi_1 <= 0)      : PASS
+
+=== [3/6] 60-Digit Decimal Audit of pc090617_engine.hpp Constants ===
+  Scalar directional bounds (PI_UP, TWO_PI_UP, INV_2PI_UP/DN): PASS
+  IEEE-754 RND_UP/RND_DN outward-rounding inequality         : PASS
+  |DD_TWO_PI  - 2pi|       = 5.990e-33 (< 1e-31)         : PASS
+  |DD_INV_2PI - 1/(2pi)|   = 5.361e-34 (< 1e-32)      : PASS
+  |DD_SQRT2_2 - sqrt(2)/2| = 2.069e-33 (< 1e-31)         : PASS
+  max rel err DD_INV_FACT  = 3.583e-33 (< 1e-31)    : PASS
+
+=== [4/6] Exact Rational Certificate Structure & Area Audit ===
+  Certificate file size  : 78,383 bytes
+  Exact preorder parse   : PASS (78,295 nodes, 39,148 leaves, 0 trailing bytes)
+  Exact rational area    : PASS (sum - expected == 0/1 exactly)
+  Max dyadic bit-lengths : u=56 bits (<=104), K=59 bits (<=104) : PASS
+  Tier leaf counts       : T0=1296, T1=10097, T2=17441, T3=8203, T4=2111
+
+=== [5/6] Independent C++20 Trig Accuracy & Negative-Control Audit ===
+  BOUNDARY_K2 PASS (k_t0=1, k_t1=1, k_at_2=2)
+  NEG_CTRL_09716 PASS (k_neg1=0, k_neg2=0)
+  NEG_CTRL_0971635 PASS (k_neg3=0)
+  dd_sincos_2pi vs 60-digit Decimal (200 pts): max sin err=1.75e-32, max cos err=1.45e-32 << 1e-28 : PASS
+
+=== [6/6] Full C++20 Certificate Verification Replay ===
+Verifying certificate: cert_pc090617.bin
+  Exact rational U   = 521643105 / 536870912 = 0.97163599915802478790283203125 (< 0.971636)
+  Exact dyadic s_g   = 21104505495 / 1099511627776 = 0.01919443593124015024
+  Sheared root box   : u in [-0.03125000, 0.50000000], K in [0.97163599915802479, 2.00000000000000000]
+  Certificate nodes  : 78295 (header leaves: 39148)
+  Exact tree parse   : OK (39148 leaves, rel area diff = 0.000e+00)
+  Verification result: PASS (100% VERIFIED)
+  Failed leaves      : 0 / 39148
+  Tier breakdown     : T0=1296, T1(D2)=10097, T2(D4)=17441, T3(D6)=8203, T4(D8)=2111
+  Max kill step N    : 1002528
+  Total orbit steps  : 982564084
+  Min box widths     : min_du=2.359e-16, min_dK=9.577e-10
+  Wall time          : 230.605s (OpenMP max_threads=80)
+
+*** CERTIFIED THEOREM: T_K has NO rotational invariant circle for ANY K >= 521643105/536870912 (0.971635999158025 < 0.971636)! ***
+*** Hence K* <= 521643105/536870912 < 0.971636 (strictly achieving the PC-090617 six-digit upper milestone). ***
+
+ALL INDEPENDENT AUDITS PASSED.
