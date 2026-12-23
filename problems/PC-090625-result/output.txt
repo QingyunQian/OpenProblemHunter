@@ -1,0 +1,2 @@
+4 temperatures, 15 spectral pairs, midpoint, energy variation and Matsubara integrals passed
+64 graph states, forced contact, common shift, all 6 conditional derivatives passed
