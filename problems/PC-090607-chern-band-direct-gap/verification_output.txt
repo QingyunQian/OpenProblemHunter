@@ -1,0 +1,70 @@
+==============================================================================
+PART 1: Exact Rational Verification of Theorem 1 (h >= 4, H = h^2 >= 16)
+==============================================================================
+  [PASS] Case 1 (0 <= k2 <= k1 <= 1/4):         E2 - E1 >= 4
+  [PASS] Case 2a (k1 >= 1/4, k2 <= 3/8):        E2 - E1 >= 0.745854 > 7/10
+  [PASS] Case 2b-i (H|kappa| >= 1/10):          E2 - E1 >= 0.094448 > 9/100
+  [PASS] Case 2b-ii (H|k|<=1/10, B<=3*pi/4):    E2 - E1 >= 0.220052 > 21/100
+  [PASS] Case 2b-iii (H|k|<=1/10, B>=3*pi/4):   E2 - E1 >= (1/4)*sqrt((pi-B)^2 + 16*h^4*|k|^2)
+         (exact coefficients: B-slope >= 0.2660 > 1/4, k-slope >= 1.2972 > 1)
+  [PASS] B = pi isolation at (1/2, 1/2):        E3 - E1 >= sqrt(2) - 2/117 > 13/10
+  [PASS] Global h >= 4 direct gap bound:        E2 - E1 >= (9/100) * cos(B/2)
+
+==============================================================================
+PART 2: C++20 Directed-Rounding CAP Verification on h in [1/5, 4]
+==============================================================================
+  Compiling: g++ -O2 -frounding-math -fno-fast-math -fopenmp -std=c++20 certify_cap_affine.cpp
+  Running CAP binary on h in [0.20, 4.00], B in [0, pi], k in [0, 1)^2 (threads=72)...
+    [BENCHMARK PASS=1] h=3/10, B=pi/2, k=(1/2,1/2): E2-E1 in [0.097652551222, 0.097652551223] (subset of (0.09765253, 0.09765256))
+    === PC-90607 Rigorous C++20 Directed-Rounding CAP (v4: Cubic Weyl Cone + 4D Affine Convexity) ===
+    Range: h in [0.2, 4], B in [0, pi], k in [0, 1)^2, threads=72
+    [STAGE 1 PASS] 1352 cone slices certified in 2.37s!
+      Global certified minimums across h in [0.2000, 4.0000]:
+        v_lo >= 3.723338e-03, b_lo >= 2.313032e-04, gamma3_lo >= 1.880009e-01, c_cone >= 5.675919e-01
+        min rk = 9.5427e-03, min rB = 1.8289e-03
+    Stage 2 initial worklist: 3232 boxes across 47 p0-slabs...
+    
+    [STAGE 2 PASS] time=23.80s (total=26.17s)
+      Boxes certified (complement): 22800
+      Boxes skipped (inside cone):  574
+      Failed boxes:                 0
+      Max subdivision depth:        25
+      Certified min (E2-E1)/cos(B/2) on [0.1999, 4.0000]: 5.615863e-05
+      Certified min (E2-E1)/cos(B/2) on [1.0000, 4.0000]: 2.047858e-02
+  [PASS] All CAP assertions verified: h in [1/5, 4] certified with 0 failed boxes!
+
+==============================================================================
+PART 3: Exact Rational Verification of Theorem 3 (Small-h Magnetic FEM)
+==============================================================================
+  [PASS] D_kin (q=0) / B^2 >= 1.040897e-02 > 0 on B in [0, 3/5]
+  [PASS] D_mass(q=0) / B^2 >= 3.463324e-03 > 0 on B in [0, 3/5]
+  [PASS] D_kin (q=1) / B^2 >= 6.249070e-03 > 0 on B in [0, 3/5]
+  [PASS] D_mass(q=1) / B^1 >= 7.847039e-03 > 0 on B in [0, 3/5]
+  [PASS] D_kin (q=2) / B^0 >= 6.653662e-01 > 0 on B in [0, 3/5]
+  [PASS] D_mass(q=2) / B^0 >= 1.093299e-01 > 0 on B in [0, 3/5]
+  [PASS] D_kin (q=3) / B^1 >= 3.332064e-01 > 0 on B in [0, 3/5]
+  [PASS] D_mass(q=3) / B^1 >= 6.929560e-02 > 0 on B in [0, 3/5]
+  [PASS] Poisson bound: tail <= 0.01736*omega^2 < (1/18)*omega^2 => E_1 + 2 < omega
+  [PASS] Denominator bound: D(h, B) <= 1.55800 < 8/5
+  [PASS] Wedge h <=   1/5, B <= (6/5)*h^(2/3): N/h^(4/3) >= 0.0485 >= 1/25 => E2-E1 >= (1/40)*h^(4/3)
+  [PASS] Wedge h <=   1/5, B <= (1)*h^(2/3): N/h^(4/3) >= 0.2968 >= 1/4 => E2-E1 >= (5/32)*h^(4/3)
+  [PASS] Wedge h <= 1/100, B <= (9/5)*h^(2/3): N/h^(4/3) >= 0.0926 >= 1/20 => E2-E1 >= (1/32)*h^(4/3)
+
+==============================================================================
+PART 4: Independent Numerical Cross-Checks (Symmetries, FEM, Eigenvalues)
+==============================================================================
+  [PASS] Anti-unitary symmetry T = exp(i*pi*(xy+y)) K verified (max err = 2.14e-13)
+  [PASS] Exact traceless cancellation of all 6 quadratic Schur terms (max err = 4.46e-14)
+  [PASS] 4x4 FEM circulant Maclaurin series vs 16-pt Gauss-Legendre (max err = 3.33e-16)
+  [PASS] Benchmark #4485                 : E2-E1 = 0.0976525512 > proved lb = 9.765e-02
+  [PASS] Thm 1 (h=4, B=pi*phi)           : E2-E1 = 0.6451695908 > proved lb = 5.082e-02
+  [PASS] Thm 1 (h=5, B=0.99*pi)          : E2-E1 = 0.0110995681 > proved lb = 1.414e-03
+  [PASS] Thm 2 (h=1.0, B=pi/sqrt(2))     : E2-E1 = 0.3911863593 > proved lb = 8.880e-03
+  [PASS] Thm 2 (h=0.20, B=0.95*pi)       : E2-E1 = 0.0000922339 > proved lb = 4.359e-06
+  [PASS] Thm 2 (h=0.20, B=2*pi/3)        : E2-E1 = 0.0245561959 > proved lb = 2.778e-05
+  [PASS] Thm 3 (h=0.10, B=1.2*h^(2/3))   : E2-E1 = 0.0615974821 > proved lb = 1.160e-03
+  [PASS] Thm 3 (h=0.05, B=1.2*h^(2/3))   : E2-E1 = 0.0262755321 > proved lb = 4.605e-04
+
+==============================================================================
+ALL VERIFICATION SUITES (PARTS 1, 2, 3, 4) PASSED WITH 0 ERRORS!
+==============================================================================
