@@ -16,14 +16,25 @@ For the original small-t test the preceding coarse expression is already bounded
 
 ### Strengthening the length-two comparison
 
-For every path length l the effective weight satisfies $1+v_e=(q-1)((q-1)^{l-1}-(-1)^{l-1})/((q-1)^l-(-1)^l)$. Hence
-
+Here all lengths are at least two, $D\ge18$, $z=q-1$, $R=|z|\ge D-1$, $t=1/(D-2)$, and $P=1+t$. Keep **the same** $z$ at every incidence. The former independent pointwise estimate for length two was insufficient. Put
 $$
- \frac{|v_e|}{|q|\sqrt{M_e}}\le
- [(R^l-1)R(R^{l-1}-1)]^{-1/2},\quad R=|q-1|.
+ s=|z-1|,\quad A=\max(1,R/s),\quad U=1+\frac1{(D-1)(D-2)},\quad B=\max(A,U).
 $$
+A length-two edge has $v=1/(z-1)$ and $M=A$. Every longer edge has $M\le1+(R+1)/(R^3-1)\le U$, since $(R+1)R(R-1)=R^3-R$. Thus $B\le P$ and $\Psi\le P^D$. By JPS (1.5) the scaled contribution per incidence is at most
+$$
+ \frac{|v|}{|q|M} B^{D/2}.
+$$
+This retains the whole product at the opposite vertex, including the edge itself. We bound **each** such expression times $D$ by $t P^{(D-2)/2}$, so mixed lengths require no homogeneity hypothesis.
 
-At $h=2$ this improves the preceding scaled degree bound to $tP^{(D-2)/2}$, since $P=(D-1)/(D-2)$. Use Eq. 1.7b with $y=31/25$, giving the sufficient test
+* For length at least three use $DP^{D/2}/(R^3-1)$ and $D(D-1)\le (D-1)^3-1$.
+* At length two with $A\le U$, use $D/|z^2-1|\le t$ and $U^{D/2}\le P^{(D-2)/2}$. Indeed $U^2\le P$ follows on putting $m=D-2$ from $m(m+1)^2-2m(m+1)-1=m^3-m-1>0$.
+* At length two with $A>U$, use $B=R/s$ and $sM=R$. The bound times $D$ is
+$$
+ \frac{D(R/s)^{D/2}}{R\sqrt{2(R^2+1)-s^2}} .
+$$
+For $R-1\le s<R$ its logarithmic derivative in $s$ is $-D/(2s)+s/(2(R^2+1)-s^2)<0$, since $s^2<2(R^2+1)-s^2$. The maximum at $s=R-1$ is $D(R/(R-1))^{D/2}/(R(R+1))$, decreasing in $R$. At $R=D-1$ this is exactly $tP^{(D-2)/2}$.
+
+Hence $\widehat\Delta/|q|\le tP^{(D-2)/2}$. Use Eq. 1.7b with $y=31/25$, giving the sufficient test
 
 $$
  t P^{(D-2)/2}\,y < (1-P^{D/2}(y-1))\log y .

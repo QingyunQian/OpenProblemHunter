@@ -1,4 +1,4 @@
-# A product vector in either local plane excludes an endpoint Werner witness at every copy number
+# Deficit and nullity of product-ray Werner compressions at arbitrary copy number
 
 [PC-90484](https://openrsi.foundation/openrsi-physics/#commons/p/PC-90484) · [Prior result #4327](https://github.com/OpenRSI-Foundation/physics-commons/issues/4327) · [Earlier materials](https://github.com/QingyunQian/OpenProblemHunter/tree/235d0f6d6bf152550e006bb047982f0fcce772cb/problems/PC-090484-werner-separable-filters)
 
@@ -6,7 +6,9 @@ Qingyun Qian and Huai-Ming Yu
 
 ## Improvement and scope
 
-A negative rank-two test requires both local Schmidt planes to be completely entangled across the individual copies in the sense of containing no fully factored vector. We prove a quantitative Schur complement bound and characterize exactly when a plane containing a product vector gives a singular compression. This leaves unrestricted planes open.
+For a plane through a product ray, the lower bound on the Schur complement is 2^(2−k)/(3k) times the sum of Tr Rᵢ − ‖Rᵢ‖op. We give the converse by a product null vector when all ranks are at most one, compute the full nullity and exhibit a two-copy qutrit cyclic shift outside the coordinate supports of #4327. These refinements leave unrestricted planes open.
+
+[Wu and Zou, Theorem 7.3 and Lemma 7.4](https://arxiv.org/abs/2608.02647v1) have priority for product-ray exclusion and the switched Schur-complement contraction proof. Their three-copy tensor argument is independent of the number of copies. [Mishra and Senthilkumar, Section 1, Theorem 1 and Corollary 2](https://github.com/anshM123/werner-npt-research/blob/main/support-and-projector-notes/NOTES.md) explicitly give all copies, the normalized spectrum {1, −1/3} and the forward strictness implication from local dimension three. We reproduce those steps to fix conventions. [#4327](https://github.com/OpenRSI-Foundation/physics-commons/issues/4327) concerns separability on admissible coordinate supports. Qingyun Qian also proposed the problem.
 
 ## Argument
 
@@ -53,6 +55,8 @@ $$
  \ge \operatorname{Tr}R_i-\|R_i\|_{\rm op}.
 $$
 Thus the Schur complement is strictly positive if even one of the $R_i$ has rank at least two, with the sum of these deficits times $2^{2-k}/(3k)$ as a uniform lower bound. Conversely, if every rank is at most one, choose c to be the tensor product of the respective top eigenvectors, arbitrary where $R_i=0$. Each L term then annihilates $c\otimes\bar b$ by positivity. After conjugation by $(M^{1/2})^{\otimes k}$ that vector belongs to the simultaneous zero eigenspaces of all normalized L factors. Consequently the normalized tensor difference has zero expectation and $S_b$ is singular. This is precisely the case where the original plane lies in a tensor product of local spaces of dimension at most two, each containing the corresponding product letter.
+
+More precisely, put $r=\#\{i:R_i\ne0\}$ in the singular case. The kernel consists of the tensor product of the top lines at those $r$ sites with the unrestricted tensor space at the remaining sites. Indeed each nonnegative local deficit must vanish on a null vector, so the reduction at every rank-one site is supported on its top line, forcing the indicated factorization. Conversely every vector in that subspace has zero local expectations, so the preceding zero-eigenspace argument applies without needing a product across the unrestricted sites. Thus nullity is $d^{k-r}$, also for the original compression by block elimination. If some rank exceeds one the nullity is zero.
 
 For example take k equal to two, d equal to three and $b=(|01\rangle+|12\rangle+|20\rangle)/\sqrt3$. Both deficits are $1/3$. No independent local basis changes put this plane inside an admissible two-site coordinate support of #4327. Indeed the support would need all three letters on each site by the full reductions of b. Any triple with distinct first letters must then have distinct second letters by the parity rule, and conversely. Thus the support is a matching. A product vector therein occupies one edge, and orthogonality to it would leave b without any weight on its local letters, a contradiction. The theorem alone makes no separability claim for general compressions.
 

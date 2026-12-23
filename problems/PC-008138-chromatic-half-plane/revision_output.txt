@@ -1,2 +1,3 @@
+Coupled length two, long and mixed comparisons verified for D=18 through 100
 Degree 18 by the variational formula and degree 19 by the coarse JPS estimate checked
 Issue 4761 revision checks passed

@@ -1,2 +1,3 @@
 Scalar covariances and all clipped cells for 325 windows checked
 PC-14873 passed
+30 Gaussian box transfer tests passed

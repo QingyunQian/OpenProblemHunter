@@ -6,7 +6,9 @@ Qingyun Qian and Huai-Ming Yu
 
 ## Improvement and scope
 
-For the specified Neumann ensemble the exact scalar Gaussian shift has standard deviation of order N^(−3/4). At any fixed energy the nearest-level mark law differs in total variation by o(1) from a gap-weighted window law for windows of half-width o(N^(−3/4)), including widths much larger than N^(−1). A scalar-mode-removed Voronoi formula gives an equivalent test at the crossover width. Identification with the proposed intensity law remains open.
+For critical bandwidth the independent shift has standard deviation σ of order N^(−3/4). The shifted-out matrix K gives an exact Gaussian-weighted Voronoi identity. Clipped box averages for the original H have total variation error at most φ(1)(w/σ)²/3 at half-width w, with φ the standard normal density. At width comparable to σ it is the two incommensurate box averages for H at all rational scaled offsets that characterize locally uniform convergence. The proposed limiting intensity law is still open.
+
+[Patrick Lopatto, Supersymmetric Analysis of a Random Band Matrix at Criticality, Volume II](https://hexagonmath.org/pdf/2611.00367v2), Lemmas 7.1 and 7.4, already gives positivity of the Neumann profile, the diagonal lower bound, and in the complex Hermitian case the inverse-variance shift, its independence, the bound σ⁻² ≤ N√(1+4W²) and the Gaussian translation estimate (7.10)–(7.11). We use that argument as input and include a derivation for notation. The additions here are the factor two in the real diagonal variances, a matching upper estimate on the diagonal profile, clipped-cell transfer with explicit error and the two-width uniqueness test.
 
 ## Argument
 
@@ -39,6 +41,8 @@ $$
  \left\|P_E-\mathbb E_H\sum_j\frac{|I\cap C_j(H)|}{2w}\delta_{m_j}\right\|_{\rm TV}
  \le\frac{w}{2\sqrt{2\pi}\sigma}.
 $$
+Symmetric averaging gives a sharper error. For a probability density $g$ with integrable second derivative, the central second difference at displacement $u$ has $L^1$ norm at most $u^2\|g''\|_1$, by integrating against the triangular kernel. Integrating the two shifts from $0$ to $w$, dividing by $2w$ and taking half the resulting norm for total variation gives $w^2\|g''\|_1/12$. For the centered Gaussian of deviation $\sigma$ this derivative norm is $4\phi(1)/\sigma^2$, by splitting at the two inflection points. Conditioning on $K$ and pushing both scalar laws through the nearest-mark map proves the quadratic bound above. Thus the example below also has the stronger $O(N^{-1/4})$ error.
+
 This time the matrix in the window is the **original** matrix H, not K. For example $w=N^{-7/8}$ gives an $O(N^{-1/8})$ transfer error with a window spanning order $N^{1/8}$ nominal bulk spacings. No theorem on the actual number of levels in that window is required. For interior cells the weights are the sums of adjacent gaps divided by $4w$. Cells meeting the boundary must be clipped, including those whose eigenvalues lie outside I. Thus proving convergence of this weighted measure to the proposed law is necessary and sufficient at the fixed energy. Convergence for an unweighted eigenvalue selected in the window would not by itself establish the assertion.
 
 ### A scale-exact uniqueness criterion
