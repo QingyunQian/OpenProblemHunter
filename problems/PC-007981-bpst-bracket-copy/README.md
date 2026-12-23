@@ -1,10 +1,18 @@
-# PC-7981 | A color replacement before evaluation of the radial Lie series
+# Pole matching in a biaxial Nahm rewrite of the charge-one radial ansatz
 
-Here is one nonunique prescription. The color-to-kinematics step acts on the **unevaluated nested commutators** in an initial-value expansion of the self-duality equations. It keeps every scalar integration kernel. The second copy is a specified frame of divergence-free differential operators. No harmonic scalar representation of the BPST field is required. The resulting complete space is ALE with link $S^3/\mathbb Z_2$. The domain of the radial rule is the entire charge-one family.
+## Revised result
+
+Changing the initial triple in the same three-dimensional Lie algebra produces an Eguchi–Hanson metric after a choice of pole location. The bolt scale depends on that choice. This does not establish a color-to-kinematics map compatible with the operator prescription.
+
+### What is chosen and what is forced
+
+Fix singular gauge, a basis, a preferred axis and the radial charge-one ansatz. Both generated algebras are isomorphic to $\mathfrak{su}(2)$. In particular the evaluation below is a change of initial data, not a realization of the full area-preserving algebra in [eq. (78)](https://arxiv.org/abs/2205.02136). Retaining equal entries gives $u=v$, hence $W=1$ on the flat quotient after placing the pole. Nor does adjoining the rule in eqs. (58),(61) on a disjoint domain derive agreement with it. The BPST potential is of order $\rho^2/r^3$, linear in the seed at fixed radius. At large metric radius $R$ the deformation $W-1=-16a^2/R^4$ starts at order $\rho^4$. In the asymptotic convention $R\sim2r$ this gives $-c^2\rho^4/r^4$. The linear weak-field scalings do not match.
+
+More generally set $\tau_0=-\alpha/\rho^2$ and take the triple $(d,d,\lambda d)$ times $p_0=\rho^2/(1+\alpha)$ with $\lambda>1$. Conservation of $v^2-u^2=a^2$ gives $a=d p_0\sqrt{\lambda^2-1}$ and $a(\tau_*-\tau_0)=c=\operatorname{arcosh}\lambda$. Imposing $\tau_*=0$ gives $d=c(1+\alpha)/(\alpha\sqrt{\lambda^2-1})$. Choosing $\alpha=1$ sets the slice at the half value of the gauge profile. Choosing $\lambda=2$ is arbitrary. At this slice the bolt area is $\pi R_0^2=4\pi c\rho^2$, varying continuously with anisotropy. Keeping $d=2c/\sqrt{\lambda^2-1}$ fixed instead gives $a=2c\rho^2/(1+\alpha)$ and $\tau_*=(1-\alpha)/(2\rho^2)$. A positive pole leaves the metric truncated at the end of the interval and a negative pole occurs at finite gauge radius. Thus there is no slice invariance or demonstrated extension to other representatives or charges.
 
 ## 1. Recover the radial problem
 
-Use the center $x_0$ and scale $\rho>0$ of the gauge class. These can be read off from the center and half-width of its action density proportional to $\rho^4/(|x-x_0|^2+\rho^2)^4$. Put $r=|x-x_0|$. In a singular gauge away from the center, write the BPST representative as
+Use the center $x_0$ and scale $\rho>0$ of the gauge class. These can be read off from the center and fitted width parameter of its action density proportional to $\rho^4/(|x-x_0|^2+\rho^2)^4$. Put $r=|x-x_0|$. In a singular gauge away from the center, write the BPST representative as
 $$
 A=\sum_i F_i(r)\sigma_i,\qquad F_i=f T_i,\qquad f=\rho^2/(r^2+\rho^2).
 $$
@@ -63,11 +71,9 @@ g=\frac{dR^2}{W}+\frac{R^2}4(\sigma_1^2+\sigma_2^2+W\sigma_3^2).
 $$
 The range is exactly $R_0<R<\infty$. Infinity has infinite radial distance. Near the bolt take $s^2=R_0(R-R_0)$. The normal part is $ds^2+s^2(d\psi+\cos\theta\,d\varphi)^2$ to leading order, with smooth even corrections in $s$ to the radial and angular coefficients in polar form. The $SO(3)$ period $2\pi$ removes the conical singularity. Adding the zero section of the circle bundle's associated disk bundle gives the complete Eguchi–Hanson space. The bolt is a totally geodesic two-sphere of area $\pi R_0^2=4\pi c\rho^2$, so the metric is nonflat and the scale survives up to isometry. Translation changes the choice of radial origin only. Global color orientation disappears. No quotient was applied to the original charge integral.
 
-## Relation to the operator version
-
-On the harmonic operator domain retain the familiar replacement of the color factor in $-\bar\eta^a_{\mu\nu}\hat k^\nu\phi$ by the second kinematic operator giving $h_{\mu\nu}=-\hat k^a_\mu\hat k^a_\nu\phi$ in the conventions of the question. There the equations linearize and only the seed needs copying. The additional rule above uses the same principle of replacing color letters and their brackets **before** evaluating the solution, in a radial representation where higher trees survive. The known zero-winding operator family and smooth charge-one sector have no common gauge class, so there is no conflicting output on their union. This is an extension by a reduced dynamical prescription. It does not assert a universal spacetime-local operator, invariance under arbitrary changes of expansion, equality of gauge and gravitational topology, or a result at higher charge.
-
 Sources for the [operator copy and winding issue](https://arxiv.org/abs/2205.02136), [volume-preserving frames and Nahm systems](https://arxiv.org/abs/hep-th/9610069) and [Eguchi–Hanson geometry](https://homes.luddy.indiana.edu/hansona/papers/EguchiHanson-AnnPhys1979.pdf). The new step here is the specified two evaluations of the same radial bracket expansion, including the polarization and global interval matching.
+
+[Revision checks](revision_check.py) · [Expected output](revision_output.txt) · [Revision record](trace/revision.jsonl)
 
 ## Contributors
 

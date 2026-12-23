@@ -1,4 +1,36 @@
-# PC-7740 | An all-genus cut sector with explicit integrand representatives
+# Logarithmic growth of a full-period rotation at a branch collision
+
+## Revised result
+
+The full period rotation separates ε but generically creates a log-enhanced simple pole. A convergent local matrix recurrence evaluates the rotated connection and exhibits its monodromy and a nonconstant dual intersection pairing. The cutoff representatives do not construct global logarithmic kernels.
+
+### Collision calculation
+
+Use the weighted letters below, now also allowing $g=1$. Put $a_1=0,a_2=x$ and keep all other $a_j$ fixed and nonzero. Matrices act on the zero-sum hyperplane $V$ with its induced Euclidean bilinear form. Define
+$$
+R_{ij}(b)=(e_i-e_j)(b_j e_i^t-b_i e_j^t),\quad P=(e_1-e_2)(e_1-e_2)^t/2,\quad Q=I-P.
+$$
+Here the local $P$ denotes a projector, distinct from the curve polynomial below. The coefficient of $dx$ in the unrotated system is
+$$
+B_0=-P/x+H,\quad B_1=R_{12}(q)/x+K,\quad
+(H,K)=\sum_{j>2}(R_{2j}(-\mathbf1/2),R_{2j}(q))/(x-a_j).
+$$
+With $D=Q+P/x$ one obtains $D^{-1}B_0D-D^{-1}D'=N/x+G(x)$ where $N=QH(0)P$, $N^2=0$, and $G$ is analytic. Explicitly the transformed matrix is $QHP/x+QHQ+PHP+xPHQ$. Take
+$$
+T=D U(x)(I+N\log x),\quad U_0=I,\qquad
+U_k=(k-\mathrm{ad}_N)^{-1}\sum_{j=0}^{k-1} G_j U_{k-1-j}.
+$$
+The inverse is $1/k+\mathrm{ad}_N/k^2+\mathrm{ad}_N^2/k^3$ since the cube vanishes. Convergence near zero follows by majorizing the inverse norm by $C/k$ and comparing with the scalar equation $u'=C(\sum\|G_j\|x^j)u$, $u(0)=1$. This local fundamental matrix differs from the period basis by a constant right factor on a slit neighborhood. Thus numerical entries in different period conventions need not agree.
+
+Write $s=q_1+q_2$, $S=sP+QK(0)P$. Then $xD^{-1}B_1D=S+O(x)$ since the collision residue maps into $P$. Using $SN=0$, $NS=sN$ gives
+$$
+xT^{-1} B_1 T = S-sN\log x+O(x(1+|\log x|^2)).
+$$
+For $a_j=j-2$ the $j$th entry of $N(e_1-e_2)$ is $1/(2a_j)$ for $j>2$. This shows the log in both ranks 2 and 4, and in all higher ranks. The original regular singular connection has a simple pole. In the rotated frame the coefficient is generally multivalued and fails the meromorphic Fuchsian test. One turn multiplies $T$ on the right by $I+2\pi iN$ and conjugates the rotated matrix accordingly. The unrotated residue eigenvalues are $-1+\epsilon s,0,\ldots,0$ with nonresonant distinct blocks for generic small $\epsilon$ and $s\ne0$, so the local monodromy eigenvalues are $e^{2\pi i\epsilon s},1,\ldots,1$.
+
+In dual logarithmic bases with common pairing sign and $2\pi i$ stripped, the cohomology intersection is $C=\mathrm{diag}(\alpha)-\alpha\alpha^t/\sum\alpha_i$. Indeed the local primitive at each puncture divides the logarithmic residue by the local exponent. Finite residues yield the diagonal and infinity contributes the rank-one subtraction. The zero-regulator dual fundamental matrix can be $T^{-t}$ since $B_0$ is symmetric. The rotated pairing is $T^{-1} C T$, whose derivative is $T^{-1}[C,B_0]T$. For unequal first two weights and a nonzero third weight the commutator with $P$ is nonzero for generic regulator. It is constant at zero regulator only as a consequence of the scalar restriction there.
+
+This uses the classical twisted-cohomology reductions of the Aomoto–Kita, Matsumoto and Brown–Dupont programs discussed in [the intersection analysis, §5.2](https://arxiv.org/abs/2509.17787). Unlike the semi-simple/unipotent separation in [§§2.3 and 4.1](https://arxiv.org/abs/2412.02300), this rotation absorbs the entire period ratio or Siegel period matrix. Order-by-order transport length is automatic and proves no canonical weight statement. The smooth subtraction below depends on arbitrary bump functions. The differential $\eta$ still has simple poles at marked points with nonzero weights. These forms are not global meromorphic kernels of the [elliptic type](https://arxiv.org/abs/2512.19370).
 
 Consider the odd-degree Lauricella cut sector with $m=2g+1$ distinct finite branch points, $g>1$,
 $$
@@ -39,6 +71,8 @@ The principal coefficient of the subtraction is $(2\epsilon q_i-1)/c_i(0)=2\alph
 In particular there is a length grading *on the curve*: put $\eta=\sum q_i\,d\log(x-a_i)$, write $\widehat\omega_i=\omega_{i0}+\epsilon\omega_{i1}$ and normalize $W$ to one at a path start. The order-$k$ coefficient of the primitive is the sum of the iterated integrals with words $\eta^k\omega_{i0}$ and, for $k\ge1$, $\eta^{k-1}\omega_{i1}$ in chronological order. These are the components of a single twisted letter, with the explicit regulator in the second component counted once. Homotopy invariance is for their combination by twisted closedness. In kinematics the normalized transport starting at the identity has exactly length $k$ at order $k$ by its epsilon equation. Boundary constants for general periods are separate input. This distinction prevents assigning spurious purity to an arbitrary integration constant.
 
 The construction concerns regularized cut periods on a smooth parameter patch. It does not give a meromorphic first-kind basis of full de Rham rank, control simultaneous degenerations of the kinematic period matrix, or establish epsilon form after adding arbitrary lower sectors. Compare the genus-two systems of [Canonical Differential Equations Beyond Genus One](https://arxiv.org/abs/2412.02300), the [elliptic integrand program](https://arxiv.org/abs/2512.19370), [leading-singularity analysis](https://arxiv.org/abs/2604.25270) and the [top-pair application](https://arxiv.org/abs/2610.32543).
+
+[Revision checks](revision_check.py) · [Expected output](revision_output.txt) · [Revision record](trace/revision.jsonl)
 
 ## Contributors
 

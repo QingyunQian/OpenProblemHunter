@@ -1,4 +1,16 @@
-# PC-11987 | Opposite classical phases survive even a local kinetic-sign test
+# An exact straight-time threshold and a strictly allowable complex-time saddle curve
+
+## Revised result
+
+The straight-time local volume sign fails for x>1, or λQ>2. An explicit monotone-volume representative passes the strict KSW test for each saddle at every positive x. Reality up to a common phase leaves both standing-wave cycles.
+
+### Prior results and what the sign does not select
+
+[Halliwell and Hartle (1990)](https://doi.org/10.1103/PhysRevD.41.1815) already found residual contour freedom with constraints, convergence, classicality and sign restrictions. See [Di Tucci, Lehners and Sberna](https://arxiv.org/abs/1911.06701), [Witten](https://arxiv.org/abs/2111.06514), [Lehners §II](https://arxiv.org/abs/2105.12075), the [review §§3.6,5.4](https://arxiv.org/abs/2303.08802) and [earlier numerical deformations](https://arxiv.org/abs/2111.07816). The competing contours and the possibility of restoring allowability by bending time are known. The calculation here locates an exact threshold and supplies the algebraic curve and inequalities below. It excludes a Dirichlet initial radius, coupled matter, anisotropies and general gravitational fluctuations. Local scalar and form damping on the saddle does not make the entire thimble allowable off shell, as in [the complex metric analysis](https://arxiv.org/abs/2205.15332) and review Fig. 48.
+
+Orient the thimbles so that $J_++J_-$ gives Ai and $J_+-J_-$ gives $i$ Bi up to normalization and sign. This follows by joining the cubic decay sectors or taking the sum and difference of the conjugate traveling waves. Both combinations are regular classical superpositions at large $Q$. Reality up to phase excludes either traveling wave alone and permits both standing waves. At $Q=0$, $s_0=(\hbar\lambda)^{-2/3}$, and after multiplication by $e^{2/(3\hbar\lambda)}$ their leading magnitudes for small $\hbar\lambda$ are $(\hbar\lambda)^{1/6}/(2\sqrt\pi)$ and $(\hbar\lambda)^{1/6}e^{4/(3\hbar\lambda)}/\sqrt\pi$. Additional boundedness in this parameter would distinguish them.
+
+The straight-curve sign concerns the local, contour-dependent density $\Re(iq\,d\zeta/\lambda)$. Integrating the polynomial below gives $[1-x^2+(3x^2-1)/3]/\lambda^2=2/(3\lambda^2)$ for either branch. This is not an action-sign test. At the final endpoint of the deformed curve $\theta=0$, so the angle sum is $2\alpha<\pi$. As $u\downarrow0$, $b=1-u\sqrt{1+2/(3x^2)}+O(u^2)$, giving the limiting sum $4\arctan(1/\sqrt{1+2/(3x^2)})<\pi$.
 
 There are two versions of the saddle test depending on the treatment of complex time. Here is a counterexample to universal selection, with a positive contour-selection theorem if one adds a boundary condition. I use the convergence of the reduced lapse integral and a **saddle** sign test as in the question. Requiring every off-shell metric in a many-field integral to be allowable would be a different problem.
 
@@ -45,6 +57,8 @@ Consequently $r\tan(\theta/2)<1$ and $2\alpha\ge\theta$. Positivity of the real 
 For example impose absence of the growing solution on continuation into the negative-$Q$ forbidden ray. With $s=(1-\lambda Q)/(\hbar\lambda)^{2/3}$ the two solutions are Ai and Bi. Only Ai decays as $s\to+\infty$. Independence above then fixes the relative cycle up to normalization and gives equal standing-wave weights at large positive $Q$. This is an extra state postulate involving data beyond the physical interval. Neither the endpoint constraint nor damping at the saddles implies it. Thus one cannot deduce a universal selector from the listed requirements, and a sign imposed before specifying the time-representation convention can even rule out the entire classical sector.
 
 The mixed Airy setup and complex-metric criterion have antecedents in [Lehners](https://arxiv.org/abs/2105.12075), [allowability in minisuperspace](https://arxiv.org/abs/2111.07816) and the [review](https://arxiv.org/abs/2303.08802). The comparison here uses an explicit monotone-volume representative and the rank of the surviving cycle space.
+
+[Revision checks](revision_check.py) · [Expected output](revision_output.txt) · [Revision record](trace/revision.jsonl)
 
 ## Contributors
 

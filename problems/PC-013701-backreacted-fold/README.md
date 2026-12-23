@@ -1,6 +1,26 @@
-# PC-13701 | Moving the no-boundary fold away from constant potential
+# An inward displacement of the regular cap fold and conditional Airy transport
 
-Here is a local semiclassical continuation theorem. It supplies a family, a region of final data and the connection rule there. It concerns the pair connected to the small and large spherical caps. In a full integral the result applies to that summand of the contour. I specify what is needed to identify it with the whole answer.
+## Revised result
+
+The fold coefficient is determined by a scalar Jacobi solution. The Ai connection assumes a single complex lateral AdS thimble. Continuation of the real Bi cycle retains a second saddle. Neither the transverse functional determinant nor a global gravitational cycle is determined.
+
+### Boundary problem and choice of cycle
+
+Use Euclidean $ds^2=N^2dt^2+a^2d\Omega_3^2$, $0\le t\le1$, constant complex proper lapse after fixing $\dot N=0$. Including the final Dirichlet Gibbons–Hawking term gives the action
+$$
+2\pi^2\int_0^1[-3a\dot a^2/N-3Na+a^3\dot\phi^2/(2N)+Na^3 V]dt .
+$$
+Fix $a_f,\phi_f$. At the regular cap $a=0$, $\dot a/N=1$, $\dot\phi/N=0$. The momenta $-12\pi^2 a\dot a/N,2\pi^2 a^3\dot\phi/N$ vanish there. For initial momentum data add the initial Legendre term $p_a(0)a(0)+p_\phi(0)\phi(0)$, zero here. Lapse variation gives the constraint below.
+
+For the integral take only a reduced analytic cubic phase with regular nonzero amplitude or a finite-dimensional analytic Morse splitting with uniformly invertible transverse Hessian. Assume fixed cubic decay sectors, no other saddle or singularity crossing and uniform integrable decay on the ends. Local analyticity of $U$ cannot supply these global assumptions or invertibility of a functional Hessian.
+
+Write $z_0$ for the negative-potential argument of [Lehners, eqs. (21)–(22)](https://arxiv.org/abs/2105.12075), $z$ for the positive-potential argument and $\omega=e^{2\pi i/3}$. On the upper path $\arg\Lambda:\pi\to0$, $z_0\to\omega z$. A single sheet of the real Bi choice continues to
+$$
+\mathrm{Bi}(\omega z)=e^{-i\pi/6}\mathrm{Ai}(z)+e^{i\pi/6}\mathrm{Ai}(\omega^{-1}z).
+$$
+Choose instead $\mathrm{Bi}(z_0)-i\mathrm{Ai}(z_0)=2e^{-i\pi/6}\mathrm{Ai}(\omega^{-1}z_0)$, giving pure Ai after transport. On the lower path conjugate everything. Both identities follow by matching values and derivatives at zero in the Airy ODE. The initial lateral contour is complex and differs from the real regular AdS prescription. The growing large-cap term survives continuous single-branch transport of Bi.
+
+Here is a local semiclassical continuation theorem. It supplies a family, a region of final data and the connection rule there. It concerns the pair connected to the small and large spherical caps. Its application to a functional integral would require a separate transverse analysis. I specify what is needed to identify it with the whole answer.
 
 Use $8\pi G=1$ and take $V=\lambda U$, with $U$ real analytic near zero,
 $U=3+\nu\phi^2/2+O(\phi^3)$, $0<\nu<9/4$. Higher Taylor coefficients need no tuning. Continue $\lambda$; write $X=\lambda a_f^2$, $h=\phi_f$. Consider bounded $X$ along the regular AdS small-cap sheet from a finite negative point towards zero, round zero, and then out along the subcritical interval to a neighborhood of 1. The bypass and any lateral Stokes prescription are fixed before perturbation. The following assertions hold for sufficiently small $|h|$ on compact such paths. Analytic saddle positions refer to a local sheet, with winding caps excluded.
@@ -33,11 +53,13 @@ For $D=X_c(h)-X$ the two solutions split as $w_c\pm k(h)\sqrt D+O(D)$ with $k(0)
 
 In a gauge-fixed saddle integral with invertible transverse Hessian and regular nonzero measure, integrate out the transverse variables locally. The remaining phase has a simple fold (one null direction, two distinct critical points splitting as above). In Airy coordinates its variable part is $s^3/3-\xi s$, with $(4/3)\xi^{3/2}$ the exponent difference, $\xi$ real positive for $D>0$ at positive potential. This normal form follows by centering the cubic and matching the two critical values; the analytic coordinate extends at each simple stationary point by taking the square root of the phase difference there. At coalescence the cubic root is regular. Stokes rays satisfy $\arg\xi=0,\pm2\pi/3$; equal-magnitude rays have $\arg\xi=\pi,\pm\pi/3$. For simultaneous continuation of $\lambda$ its phase in $g$ must be retained.
 
-Take the transport of the AdS cycle that at $h=0$ yields the Ai contour on the positive-potential side, as in [Lehners](https://arxiv.org/abs/2105.12075). Deform this **cycle** in $h$ with fixed decay ends, without crossing a distant saddle connection, singularity or determinant zero. Its local coefficients are unchanged by homotopy in each lateral chamber. Explicitly the path joins the two cubic decay sectors about $\arg s=-\pi/3,+\pi/3$. For $\xi>0$ it descends through $+\sqrt\xi$ only (small cap, smaller exponential after removing the common factor). At $\xi<0$ both saddles occur. With common amplitude frozen at the fold their combination is proportional to
+Take the single complex contour specified above. Deform this **cycle** in $h$ with fixed decay ends, without crossing a distant saddle connection, singularity or determinant zero. Its local coefficients are unchanged by homotopy in each lateral chamber. Explicitly the path joins the two cubic decay sectors about $\arg s=-\pi/3,+\pi/3$. For $\xi>0$ it descends through $+\sqrt\xi$ only (small cap, smaller exponential after removing the common factor). At $\xi<0$ both saddles occur. With common amplitude frozen at the fold their combination is proportional to
 $|\xi|^{-1/4}\sin(2|\xi|^{3/2}/(3\hbar)+\pi/4)$
 outside the $O(\hbar^{2/3})$ layer. For general prefactors use their respective saddle values, or retain the Airy integral inside the layer. The other lateral connections follow by rotating the cubic coordinate by $2\pi/3$ and using that the sum of the three cyclically oriented sector-to-sector paths is zero. Thus one adds or subtracts the adjacent cycle with unit coefficient, without assigning discontinuous weights to a continuous integral.
 
 This proves persistence and locates the transition in the isolated cap sector. It does not exclude other cycles for large sources, shifted singularities or additional globally connected saddles. In particular analyticity of $V$ alone says nothing about those intersection numbers. For the wider scalar saddle issue see [Jonas, Lehners and Meyer](https://arxiv.org/abs/2112.07986) and the [no-boundary review](https://arxiv.org/abs/2303.08802).
+
+[Revision checks](revision_check.py) · [Expected output](revision_output.txt) · [Revision record](trace/revision.jsonl)
 
 ## Contributors
 
