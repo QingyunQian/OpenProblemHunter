@@ -1,0 +1,1 @@
+Both strict exponential inequalities and the coefficient comparison passed over Q
