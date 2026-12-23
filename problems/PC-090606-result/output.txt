@@ -1,0 +1,5 @@
+degree 3 fifth order slack 5/12
+degree 4 fifth order slack 1/4
+degree 2 six-site systems 75
+degree 3 six-site systems 330
+degree 4 six-site systems 780
