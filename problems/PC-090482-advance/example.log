@@ -1,0 +1,7 @@
+N 12 first not excluded 17
+N 20 first not excluded 28
+N 50 first not excluded 71
+N 100 first not excluded 142
+Exact entropy bracket and target spectra through seven qubits checked
+All stabilizer mask quotients on two and three qubits checked
+PC-90482 passed
