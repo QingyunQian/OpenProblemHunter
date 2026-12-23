@@ -1,0 +1,1 @@
+overlap normalization, energy allowance, mesh margins, shells and toy LP passed
