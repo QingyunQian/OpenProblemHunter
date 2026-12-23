@@ -1,0 +1,2 @@
+one generic point and eight deletion divisors inverted exactly
+Issue 5106 revision checks passed

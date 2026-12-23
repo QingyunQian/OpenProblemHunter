@@ -1,0 +1,2 @@
+A=B=2, three unit frequencies 4723/5760000
+Issue 5108 revision checks passed

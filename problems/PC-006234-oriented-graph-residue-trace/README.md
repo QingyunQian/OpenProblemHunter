@@ -1,54 +1,46 @@
-# PC-6234 | Oriented images with a complete boundary calculation
+# A birational nonplanar six-leg example and limits of the oriented trace rule
 
-Use the oriented generalization allowed in the question. The data retained over the Grassmannian image are the maps of the oriented boundary strata, including multiplicity. We give a criterion for this version at arbitrary $k,n$, **without** requiring injectivity of boundary measurement. The stronger assertion that the unweighted set of positive points alone is a positive geometry is not needed.
+## Revised result
 
-## Objects and test
+A six-leg graph has an explicit rational inverse, a single-sheet logarithmic form and eight checked deletion residues. For general maps the algebraic trace and the signed real multiplicity are distinct operations. No general classification of positive images is claimed.
 
-Use the edge-weight torus modulo internal gauges, with its saturated character lattice. In an oriented integral coordinate basis $x_1,\ldots,x_d$ the graph form upstairs is $\eta=\bigwedge_i d\log x_i$. Use the boundary measurement $f$ with the signs of the chosen diagram. The rational map can also be computed by eliminating internal linear relations in the network. We use the graph-form convention of [Non-planar on-shell diagrams](https://arxiv.org/abs/1502.02034) and [the mathematical treatment, §5](https://arxiv.org/abs/2610.10041). In particular for a finite-degree graph the on-shell form means the sum over the algebraic sheets as in Remark 5.9 of the latter. A contour selecting one root must retain that sheet.
+### Two notions of pushforward
 
-Take the following oriented object over the image $Y$.
+Let $`f:X\to Y`$ be dominant generically finite between smooth irreducible varieties of equal dimension in characteristic zero, using a resolved graph when necessary. The rational trace of a top form is the sum of pullbacks by all inverse branches on an étale patch. In coordinates $`y`$ and ordered log coordinates $`x`$, its coefficient is the trace of $`1/J`$ with $`J=\det(\partial y/\partial\log x)`$. This follows from the inverse function theorem and separability. A real chamber instead gives a signed count of its real sheets in ordinary chain homology. These cannot in general be identified: $`y=x^2`$ on the positive half-line has one positive inverse with form $`dy/(2y)`$ but the field trace from both algebraic sheets is $`dy/y`$. The correction is to retain the algebraic covering data, or to work on a real patch where the one regular inverse is the entire algebraic fiber. The example below uses the latter. We withdraw a general identification through folds, real blowups, or indeterminacies.
 
-* Compactify by $(\mathbb P^1)^d$ with the oriented positive cube $[0,\infty]^d$. Resolve the rational map to a smooth projective model of $Y$ over the reals, keeping the toric boundary normal crossing. Take the closure of the positive chamber from the isomorphism locus. Its image with local orientation degrees is a semialgebraic chain. Concretely subdivide by the discriminant, images of boundary and exceptional strata and the critical values. On each open piece count positive preimages with Jacobian signs in oriented charts. Equivalently use the proper push of the triangulated chamber. Include maps of its logarithmic boundary strata as below. One can use real blowups with sides distinguished for this chain.
-* Retain the algebraic maps of these strata, adding with the residue orientation whenever they cover the same divisor. The dimension-zero prescription is signed multiplicity. The form in higher dimension is specified by their recursive residues, with no poles elsewhere **on the smooth model**. Null boundaries and a zero total form are allowed. The sign convention is outward residue in the logarithmic coordinate, $+1$ at zero and $-1$ at infinity for $dx/x$.
-* The test for a generically finite oriented object is $\dim Y=d$, or rank $d$ of the measurement differential over the function field. This is automatic for reduced graphs in the dimension definition. A positive-dimensional generic fiber obstructs transferring a $d$-form to the smaller image as a top form by finite pushforward. One then needs further data such as a fiber contour. For a **nonzero** oriented form impose in addition the finite trace test below.
+For a birational chart take the orientation induced by the ordered log coordinates. For any compactly supported top test form in the regular image its integral on the transported chain is the change-of-variables integral, with orientation sign $`\mathrm{sgn} J`$ relative to the displayed target order. The rational form on that chart pulls back to $`\bigwedge dx_i/x_i`$, including the Jacobian sign. At $`x_j=0`$ its residue is $`(-1)^{j-1}`$ times the remaining wedge. This follows by moving that differential first, and negating once more at infinity. Use only the component where the inverse stays regular at the generic face. We do not infer that the entire real positive image is an ordinary positive geometry.
 
-The real chain indicates the regions. The extra incidence data matter. A front of the real image produced by a fold need not be a pole. Counting the absolute number of real inverse branches or replacing the chain by its support generally implements neither the residue convention nor the graph form.
+### A nonplanar on-shell diagram computed in both directions
 
-## Boundary algorithm and proof
+Use four black trivalent vertices with ordered incident white vertices
 
-On a log resolution of the source, mark the components with nonzero residue. Initially they are the coordinate faces. When a smooth permissible center of codimension $c$ lies in $b$ polar components, the exceptional order is at least $c-1-b$, by the Jacobian of the blowup. Thus a new pole is possible only for $b=c$. Generically this is the blowup of a full polar stratum. In the chart $x_1=t,\ x_j=t u_j$ for $2\le j\le c$ the local polar product becomes
+```math
+(1,2,3),\ (3,4,5),\ (5,6,1),\ (2,4,6).
+```
 
-$$
- d\log t\wedge d\log u_2\wedge\cdots\wedge d\log u_c .
-$$
+Every white vertex has one external leg of its own label. Contracting the white paths gives $`K_4`$ with one boundary attachment on each edge. It cannot be embedded with all these attachments in one exterior face: every face of the planar tetrahedron meets only three edges. There are 18 edges and 10 internal gauges. Fix the six external edges by the white scalings and then the first incidence at each black vertex by its black scaling. Each pivot has exponent one, so the oriented torus coordinates are the two remaining weights per black vertex. Use the signed linear-relation convention with rows $`r_a=e_i+x_a e_j+y_a e_k`$, absorbing any fixed edge signs into weights. Boundary values span the two-plane annihilated by these four relations. Indeed each white equality identifies the incident variables with its boundary datum and the black relation gives the displayed equation. This is the incidence version of [nonplanar boundary measurement](https://arxiv.org/abs/1502.02034).
 
-Keep its residue with the ordering sign. With a regular prefactor restrict that prefactor as well. In particular this rule sees boundaries from simultaneous rates of approach even when no single original face maps dominantly to them. Inductively the polar divisors are birational to rational strata or projective bundles over such strata, and their logarithmic flags have positive real sectors. Indeed the only new polar blowups subdivide toric corners generically. Centers involving extra nonpolar equations introduce no new pole and leave generic old polar strata unchanged.
+Let $`C`$ be a rank-two matrix for that plane and write $`p_{ij}`$ for its ordered minors. On the locus where the four rows have rank four and the four $`p_{jk}`$ are nonzero, the inverse is
 
-For a prime divisor $D$ on the target model, discard source divisors not dominating it. The prescription is
+```math
+x_a=p_{ki}/p_{jk},\qquad y_a=p_{ij}/p_{jk}.
+```
 
-$$
- \operatorname{Res}_D\Omega
-   =\sum_{E\to D}\operatorname{Tr}_{E/D}\operatorname{Res}_E\eta.       \tag{1}
-$$
+The relation follows by the three-column determinant identity, and the normalization makes it unique. Conversely the rows reconstructed from a plane annihilate it, hence recover it when independent. The program gives one rational point and a point on each deletion face meeting these conditions. Nonvanishing therefore holds generically. The image has dimension eight, hence is dense in $`\mathrm{Gr}(2,6)`$. The extension has degree one and the trace is just
 
-There is **no ramification multiplier**. At the generic point use a transverse uniformizer $y=t^e$ after an étale change absorbing a unit. A term $a(t)\,dt/t$ becomes $a(t)\,dy/(e y)$. Summing over the $e$ roots retains only powers divisible by $e$ and cancels the factor $1/e$ in the constant term. The tangential coefficient is then traced over the residue fields. Regular terms have zero residue and no pole. This argument applies after normalization in the finite function-field extension, since above the generic point of a target divisor all extending valuations appear on a proper smooth source mapping to the target. It also works after any further target resolution. Thus the field trace of $\eta$ exists with exactly the recursive data (1), including cancellations. Repeat on the dominating faces using smooth models for their images. The procedure lowers dimension at every residue.
+```math
+\bigwedge_{a=1}^4\left[d\log(p_{ki}/p_{jk})\wedge d\log(p_{ij}/p_{jk})\right] .
+```
 
-Uniqueness follows since the difference with identical residues and at most simple poles is a global holomorphic top form. The target is unirational and in positive dimension such a form vanishes. Indeed pull it back along a resolved dominant generically finite parametrization by a rational variety. Pullback is injective at the generic point in characteristic zero, while regular top forms on a smooth projective rational variety vanish. The same proof applies to the lower targets dominated by polar strata. This gives a boundary characterization, in addition to a map defining the form. Proper pushes compose and the valuation formula is invariant under further blowups. On a singular image the prescription is interpreted on its normalization and models, with the flags retained.
+There is no cancellation between sheets. At each $`p_{ki}=0`$ in its inverse chart omit the first differential of block $`a`$ with plus sign. At $`p_{ij}=0`$ omit the second with minus sign. The other seven ratios remain free by the same inverse, so all eight residues are nonzero. For example $`p_{31}=0`$ leaves $`d\log(p_{12}/p_{23})`$ followed by blocks 2–4. The statements are for generic points of these divisors. Base loci, exceptional valuations, non-Plücker factors and boundaries outside the given charts need separate analysis.
 
-## Direct evaluation without rational inversion
+### Algebraic calculation beyond the example
 
-Choose separating local coordinates $z_1,\ldots,z_d$ on $Y$ (a separating transcendence basis suffices). In the generic fiber algebra over $\mathbb C(Y)$ impose **all** the chart coordinates of $f(x)$, invert all nonzero torus variables and chart denominators and put
+Over an effective characteristic-zero field, saturate the graph equations by the product of all nonzero chart denominators, implemented by $`tD-1`$, and eliminate source coordinates to obtain the implicit prime ideal on the chosen irreducible branch. Work over the fraction field of the resulting target ring. A Gröbner basis for the generic fiber has finitely many standard monomials when zero dimensional. Reduce products on that basis and sum diagonal entries of multiplication by $`1/J`$. For a generically finite boundary map repeat over the function field of its image, retaining the full residue-field extension. For a transverse uniformizer $`y=t^e`$ after absorbing a unit étale locally, $`dt/t=dy/(ey)`$. Summing the conjugate roots gives exactly the constant Laurent coefficient with no extra $`e`$. Then take the residue-field trace. This is a statement at an already specified divisorial valuation, not a terminating prescription for enumerating every real resolved boundary.
 
-$$
- J=\det\left(x_j\frac{\partial f^*z_i}{\partial x_j}\right),\qquad
- \Omega=\operatorname{tr}(m_{J^{-1}})\,dz_1\wedge\cdots\wedge dz_d .
-$$
+[Brown and Dupont](https://arxiv.org/abs/2501.03202) provide the broader relative-homology, modification, residue and functorial framework. [The graph toric treatment](https://arxiv.org/abs/2610.10041) supplies a perfect-matching compactification and the algebraic sheet convention. Our calculation provides explicit coordinates and a check in a specific graph. It does not compute their degree-two example or supply a general real resolution algorithm.
 
-Here $m$ is multiplication on the finite algebra, computed by ordinary polynomial reduction. Separability ensures invertibility generically. Using only $d$ coordinates to *define the fiber* would count the degree of the chosen projection as well. The displayed expression follows by the change of variables on each local sheet. It tests vanishing and reproduces the on-shell differential before imposing external delta constraints. It applies in particular to the degree-two situation of Example 2.13 of the mathematical treatment. In a quadratic fiber $u^2+b u+c=0$, reduction $J^{-1}=A+B u$ gives $2A-bB$ immediately.
-
-For a check on cancellations, $z=x+1/x$ has $J=x-1/x$. The trace of its reciprocal vanishes, the two residues over infinity cancel, and the fold at $z=2$ contributes no pole. By contrast $z=x^m$ gives $J=mz$ and exactly $dz/z$, not $m\,dz/z$. These are local map checks, not claims that these maps themselves represent particular graphs.
-
-The torus pushforward is prior work. The result here is the resolved oriented realization, the zero/nonzero test and the recursive rule including exceptional boundaries. Compare [ordinary positive geometries](https://arxiv.org/abs/1703.04541), [nonadjacent BCFW cells](https://arxiv.org/abs/2208.02262) and [the MHV construction](https://arxiv.org/abs/2512.25005). A single unweighted positive geometry would additionally need ordinary positive boundary recursion on its support. In particular a nonzero residue off that boundary, a zero form on a nonempty proposed positive region or an incorrectly normalized terminal residue obstructs that more restrictive interpretation.
+[Revision checks](revision_check.py) · [Expected output](revision_output.txt) · [Revision record](trace/revision.jsonl)
 
 ## Contributors
 

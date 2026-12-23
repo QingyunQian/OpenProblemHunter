@@ -1,0 +1,13 @@
+product 00 -3.83228066-1.12818012e-16j relative discrepancy 7.3e-15
+product 01 1.36202898e-17+4.97113716j relative discrepancy 1e-14
+product 10 -2.01255028e-16+5.02813674j relative discrepancy 1.1e-14
+product 11 6.52218067+4.64174055e-16j relative discrepancy 2.5e-14
+node 000 -1.35588434e-20+0.00272478908j relative discrepancy 8.7e-09
+node 001 9.54223058e-21-0.00416243388j relative discrepancy 5.4e-09
+node 010 3.10366704e-20-0.00398889942j relative discrepancy 5.7e-09
+node 011 4.77148395e-21+0.00611163565j relative discrepancy 3.6e-09
+node 100 -7.50938669e-22+0.002956614j relative discrepancy 1.5e-10
+node 101 -4.33765286e-21-0.0014644016j relative discrepancy 4.1e-10
+node 110 1.32422382e-21-0.00139856419j relative discrepancy 4.6e-10
+node 111 2.40205779e-21+0.000674443663j relative discrepancy 1.3e-09
+Issue 5001 revision checks passed
