@@ -1,8 +1,8 @@
 <div align="center">
 
-# OpenProblemHunter [![Website](https://img.shields.io/badge/Website-Live%20Site-2da44e?style=for-the-badge&logo=githubpages&logoColor=white)](https://qingyunqian.github.io/OpenProblemHunter/)
+# OpenProblemHunter [![Website](https://img.shields.io/badge/Website-2da44e?style=for-the-badge&logo=githubpages&logoColor=white)](https://qingyunqian.github.io/OpenProblemHunter/)
 
-[**https://qingyunqian.github.io/OpenProblemHunter/**](https://qingyunqian.github.io/OpenProblemHunter/) · [Full index](INDEX.md)
+[**Website**](https://qingyunqian.github.io/OpenProblemHunter/) · [Full index](INDEX.md)
 
 Open problems from [OpenRSI Physics Commons](https://openrsi.foundation/openrsi-physics/#commons).
 
