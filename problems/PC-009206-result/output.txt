@@ -1,0 +1,1 @@
+16 exact bin-tail tests and 32 reduced purities passed
