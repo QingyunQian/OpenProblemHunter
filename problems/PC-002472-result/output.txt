@@ -1,0 +1,1 @@
+signed phase coefficient -4/105 strict absolute-lapse fidelity bound passed
