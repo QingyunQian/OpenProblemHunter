@@ -1,0 +1,85 @@
+========================================================================
+PART 1: Exhaustive Exact Integer Audit (C++17, Orders n = 3..10)
+Command: g++ -O3 -march=native -fopenmp audit_exact.cpp -o audit_exact && ./audit_exact 10 60 sample_n10.txt
+========================================================================
+PC-90548 Exact Integer Auditor (nmax=10, threads=60)
+Order n= 2: total_unlabeled=2  connected=1  (gen=0.15s)
+Order n= 3: total_unlabeled=4  connected=2  (gen=0.01s)
+RESULT n= 3: repeated=1 bipartite=1 equal=0 cone=0 star=0 rational=0 FAILED=0 (audit=0.01s)
+Order n= 4: total_unlabeled=11  connected=6  (gen=0.02s)
+RESULT n= 4: repeated=3 bipartite=1 equal=2 cone=0 star=0 rational=0 FAILED=0 (audit=0.01s)
+Order n= 5: total_unlabeled=34  connected=21  (gen=0.02s)
+RESULT n= 5: repeated=10 bipartite=3 equal=8 cone=0 star=0 rational=0 FAILED=0 (audit=0.01s)
+Order n= 6: total_unlabeled=156  connected=112  (gen=0.02s)
+RESULT n= 6: repeated=58 bipartite=4 equal=42 cone=0 star=2 rational=6 FAILED=0 (audit=0.02s)
+Order n= 7: total_unlabeled=1044  connected=853  (gen=0.02s)
+RESULT n= 7: repeated=314 bipartite=20 equal=378 cone=0 star=24 rational=117 FAILED=0 (audit=0.02s)
+Order n= 8: total_unlabeled=12346  connected=11117  (gen=0.03s)
+RESULT n= 8: repeated=3798 bipartite=27 equal=4048 cone=0 star=254 rational=2990 FAILED=0 (audit=0.09s)
+Order n= 9: total_unlabeled=274668  connected=261080  (gen=0.16s)
+RESULT n= 9: repeated=51609 bipartite=293 equal=83755 cone=0 star=3200 rational=122223 FAILED=0 (audit=3.29s)
+Order n=10: total_unlabeled=12005168  connected=11716571  (gen=5.25s)
+  [n=10 progress] 500000 / 11716571 (4.3%) elapsed=10.7s unresolved=0
+  [n=10 progress] 1000000 / 11716571 (8.5%) elapsed=20.6s unresolved=0
+  [n=10 progress] 1500000 / 11716571 (12.8%) elapsed=30.9s unresolved=0
+  [n=10 progress] 2000000 / 11716571 (17.1%) elapsed=41.0s unresolved=0
+  [n=10 progress] 2500000 / 11716571 (21.3%) elapsed=51.0s unresolved=0
+  [n=10 progress] 3000000 / 11716571 (25.6%) elapsed=61.5s unresolved=0
+  [n=10 progress] 3500000 / 11716571 (29.9%) elapsed=71.6s unresolved=0
+  [n=10 progress] 4000000 / 11716571 (34.1%) elapsed=81.6s unresolved=0
+  [n=10 progress] 4500000 / 11716571 (38.4%) elapsed=91.7s unresolved=0
+  [n=10 progress] 5000000 / 11716571 (42.7%) elapsed=101.8s unresolved=0
+  [n=10 progress] 5500000 / 11716571 (46.9%) elapsed=111.7s unresolved=0
+  [n=10 progress] 6000000 / 11716571 (51.2%) elapsed=120.0s unresolved=0
+  [n=10 progress] 6500000 / 11716571 (55.5%) elapsed=127.9s unresolved=0
+  [n=10 progress] 7000000 / 11716571 (59.7%) elapsed=135.8s unresolved=0
+  [n=10 progress] 7500000 / 11716571 (64.0%) elapsed=143.8s unresolved=0
+  [n=10 progress] 8000000 / 11716571 (68.3%) elapsed=151.7s unresolved=0
+  [n=10 progress] 8500000 / 11716571 (72.5%) elapsed=159.3s unresolved=0
+  [n=10 progress] 9000000 / 11716571 (76.8%) elapsed=167.0s unresolved=0
+  [n=10 progress] 9500000 / 11716571 (81.1%) elapsed=174.7s unresolved=0
+  [n=10 progress] 10000000 / 11716571 (85.3%) elapsed=182.3s unresolved=0
+  [n=10 progress] 10500000 / 11716571 (89.6%) elapsed=190.2s unresolved=0
+  [n=10 progress] 11000000 / 11716571 (93.9%) elapsed=197.9s unresolved=0
+  [n=10 progress] 11500000 / 11716571 (98.2%) elapsed=206.2s unresolved=0
+Wrote 300 stratified n=10 cross-check samples to sample_n10.txt
+RESULT n=10: repeated=1716267 bipartite=529 equal=2613605 cone=0 star=64763 rational=7321407 FAILED=0 (audit=210.44s)
+ALL ORDERS 3..10 CERTIFIED WITH 0 UNRESOLVED IN 219.61s!
+
+========================================================================
+PART 2: Independent Pure-Python Exact Verification (verify_independent.py)
+Command: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 verify_independent.py
+========================================================================
+=== [1] Verifying Theorem 1 (Bipartite paired-eigenvector CP bound) ===
+  PASS: Verified all 29 connected simple-spectrum bipartite graphs on n=3..7 have explicit ceil(n/2)-column CP factorization.
+
+=== [2] Verifying Theorem 2a & 2b (Inscribed-cone CP-rank <= n-1 bounds) ===
+  P_3: max(diag(M))=0.500000 <= 0.666667, closed-form min(S Q0)=0.119573 >= 0, ||R R^T - M||=1.03e-15
+  P_4: max(diag(M))=0.300000 <= 0.375000, closed-form min(S Q0)=0.112322 >= 0, ||R R^T - M||=5.03e-16
+  PASS: Theorem 2a (closed-form S Q0 >= 0) and Theorem 2b (weighted cone inequality) verified.
+
+=== [3] Verifying Theorem 3 (Bipartite Spanning-Tree Transport) vs Double-Star on n=6, 7 ===
+  n=6: double_star=2, NEW_spanning_tree_only=2 (total_tree=4), remaining=4
+  n=7: double_star=25, NEW_spanning_tree_only=32 (total_tree=57), remaining=84
+  PASS: All Theorem 3 spanning-tree factorizations explicitly verified in exact Fraction arithmetic.
+
+=== [4] Verifying Proposition 4a (rank_+(B)=4 yet cp-rank(M)=rank_+(M)=3) ===
+  Part (i) SymPy exact check PASSED: V4 in O(4), rank(B4)=3, Area(S_L)=1/2 => rank_+(B4)=4, R4>=0 with R4 R4^T = M4 => cp-rank(M4)=3.
+  Part (ii) Integer simple-spectrum A_int PASSED: disc(chi) > 0, exact rational rank_+(M)=3 certified,
+    60-digit projected B columns = [(0.000142, 0.488269), (0.999857, 0.511903), (0.395215, 0.989054), (0.603866, 0.011022)] => rank_+(B)=4.
+
+=== [5] Verifying Proposition 4b (8x8 orthostochastic V8: rank=5, rank_+=6, cp-rank=8) ===
+  PASS: V8 in O(8), rank(B8)=5, exact integer L2 @ R6 == 16*M8 (rank_+(M8)<=6), and symbolic moment identity p(tau)+p(-tau)=P_same/4 verified (cp-rank(M8)=8).
+
+=== [6] Independent Pure-Python Cross-Check of sample_n10.txt ===
+  PASS: Independently certified all 300 stratified n=10 graphs in pure Python integer/Fraction arithmetic!
+    Category breakdown: repeated=50, bipartite=50, equal=50, star=50, rational=100 (of which low-rank rank(M)<=8: 50).
+
+=== [7] Verifying counts_n3_to_n10.txt against OEIS A000088, A001349, and #4714 ===
+  PASS: Exact OEIS A000088/A001349 and #4714 match for all orders 3..10!
+    Total connected graphs (n=3..10): 11,989,762
+    Total simple-spectrum connected (n=3..10): 10,217,702
+    Total exact integer Bareiss rational certificates (n=3..10): 7,446,743
+    Total unresolved: 0
+
+ALL INDEPENDENT EXACT VERIFICATION CHECKS PASSED WITH ZERO ERRORS!
