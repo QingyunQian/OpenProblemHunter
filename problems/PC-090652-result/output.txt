@@ -1,0 +1,1 @@
+Exact recurrence checks, ten renewal scales and all backward ratios passed
