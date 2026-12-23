@@ -1,0 +1,14 @@
+OpenProblemHunter is dual-licensed unless a subdirectory states otherwise:
+
+- Source code (including `.py`, `.cpp`, `.c`, `.cu`, `.h`, `.hpp`, `.sh`,
+  `.js`, `.html`, `.css`, `.lean`, and workflow scripts) is licensed under
+  the Apache License, Version 2.0 (SPDX: Apache-2.0). See `LICENSE-CODE`.
+
+- Text and data (including mathematical proofs, Markdown documentation,
+  research logs, certificates, saved outputs, and datasets) are licensed
+  under the Creative Commons Attribution 4.0 International License
+  (SPDX: CC-BY-4.0). See `LICENSE-CONTENT`.
+
+Individual subdirectories may include their own `LICENSE`, `NOTICE`, or
+attribution notes; where present, those notices govern third-party or
+subdirectory-specific materials.

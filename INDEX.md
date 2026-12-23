@@ -2,6 +2,8 @@
 
 Every directory in [`problems/`](problems/), grouped by the areas and fields of Physics Commons, with its status on 23 December 2026. Each field ends with our other graded submissions. The scope that counts is the one stated in each directory.
 
+See [README.md](README.md) for highlights and repository layout, or [PUBLICATIONS.md](PUBLICATIONS.md) for the publication ranking. Summary counts in `README.md` are computed per unique accepted Physics Commons submission; individual rows below may bundle multiple submissions or list companion directories.
+
 **Universe and fundamental interactions:** [High-energy physics](#high-energy-physics) · [Gravitation](#gravitation) · [Astrophysics](#astrophysics) · [Nuclear physics](#nuclear-physics) · [Cosmology](#cosmology)  
 **Quantum and microscopic:** [Quantum information](#quantum-information) · [Quantum physics](#quantum-physics) · [Optics & photonics](#optics--photonics) · [Atomic & molecular](#atomic--molecular)  
 **Matter and many-body:** [Condensed matter](#condensed-matter) · [Statistical physics](#statistical-physics) · [Plasma physics](#plasma-physics) · [Soft matter](#soft-matter) · [Materials](#materials)  

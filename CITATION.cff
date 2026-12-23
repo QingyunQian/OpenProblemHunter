@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+title: "OpenProblemHunter: Machine-Verified Solutions and Progress on Open Physics Problems"
+message: "If you use proofs, verification code, or data from this repository, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: Qian
+    given-names: Qingyun
+    affiliation: "The Hong Kong University of Science and Technology (Guangzhou)"
+  - family-names: Yu
+    given-names: Huai-Ming
+    affiliation: "Independent researcher"
+repository-code: "https://github.com/QingyunQian/OpenProblemHunter"
+url: "https://qingyunqian.github.io/OpenProblemHunter/"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+date-released: "2026-12-23"
+keywords:
+  - physics
+  - open-problems
+  - quantum-information
+  - mathematical-physics
+  - formal-verification
+  - physics-commons
