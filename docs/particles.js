@@ -289,8 +289,9 @@
       return vec4(p.x * 1.5 / view.x, y * 1.5 + .62 * z, 0., z);
     }
 
+    float drift = .012;
     vec4 project(vec3 p, out float size, out float glow) {
-      p += .012 * sin(time * 1.3 + seed * 40. + p.yzx * 4.);
+      p += drift * sin(time * 1.3 + seed * 40. + p.yzx * 4.);
       float z = 3.4 - p.z;
       size = .019 * (.7 + .6 * seed) * mix(1., .6, narrow);
       glow = clamp(.5 + .45 * p.z, .1, 1.) * mix(1., .8, narrow);
@@ -306,6 +307,7 @@
     }
 
     vec4 place(vec4 p, float flatness, out float size, out float glow, out vec3 lo, out vec3 hi) {
+      drift = .012;
       colours(floor(p.w + .5), lo, hi);
       if (flatness > .5) return plane(p.xyz, size, glow);
       float tag = floor(p.w + .5), boost = 1.;
@@ -393,11 +395,22 @@
         size *= 1.2; glow *= boost;
         return put;
       }
+      if (tag == 7.) {
+        // Up spins stand higher and brighter. The walls between domains, which carry the energy, glow.
+        float f = ising(p.xz), slope = length(vec2(ising(p.xz + vec2(.01, 0.)), ising(p.xz + vec2(0., .01))) - f) * 100.;
+        float off = f / slope, up = smoothstep(-.012, .012, off), wall = exp(-off * off * 2500.); // off: distance to the wall
+        drift = .003;
+        vec4 put = solid(vec3(p.x, .09 * up - .045, p.z) * .87, 1., .42, size, glow);
+        hi = mix(hi, vec3(1., .93, .72), wall);
+        size *= .92 + .12 * wall; glow = glow * mix(.15, 1.15, up) + .4 * wall;
+        return put;
+      }
       if (p.w > 49.) {
         float gap = fract(time / 60.) * 1.02 - (p.w - 50.) / 8., lit = step(0., gap) * exp(-gap * 110.);
         lo = mix(lo, hi, lit); hi = mix(hi, vec3(.92, 1., .94), lit);
-        vec4 put = solid(p.xyz, .5, .2, size, glow);
-        size *= .85 + .9 * lit; glow = glow * .6 + lit;
+        drift = .003;
+        vec4 put = solid(p.xyz * .92, .4, .2, size, glow);
+        size *= .8 + 1.1 * lit * lit; glow = glow * .6 + lit;
         return put;
       }
       if (tag > 33.5) {
@@ -459,7 +472,6 @@
         float c = fract(time / 9.) * 2.6 - 1.3, done = step(p.y, c);
         boost = tag == 4. ? mix(.15, .9, done) : done * (.7 + 2.5 * exp(-(c - p.y) * 12.));
       }
-      else if (tag == 7.) { float s = step(0., ising(p.xz)); p.y = .06 * s - .03; boost = mix(.12, 1., s); }
       vec4 at = solid(p.xyz, tag == 4. || tag == 8. ? .3 : 1., .38, size, glow);
       glow *= boost;
       return at;
