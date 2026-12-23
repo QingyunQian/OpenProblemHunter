@@ -8,31 +8,31 @@ Open problems from [OpenRSI Physics Commons](https://openrsi.foundation/openrsi-
 
 **Hunting open problems in physics.** Working with AI agents to push the boundaries of human knowledge.
 
-![accepted](https://img.shields.io/badge/accepted-800-2da44e?style=flat-square) ![grade A](https://img.shields.io/badge/grade%20A-95-bf8700?style=flat-square) ![license](https://img.shields.io/badge/license-Apache--2.0%20%2F%20CC%20BY%204.0-blue?style=flat-square)
+![accepted](https://img.shields.io/badge/accepted-822-2da44e?style=flat-square) ![grade A](https://img.shields.io/badge/grade%20A-95-bf8700?style=flat-square) ![license](https://img.shields.io/badge/license-Apache--2.0%20%2F%20CC%20BY%204.0-blue?style=flat-square)
 
 By [Qingyun Qian](https://github.com/QingyunQian) (The Hong Kong University of Science and Technology (Guangzhou)), with contributions and collaboration from [Huai-Ming Yu](https://github.com/hmyuuu).
 
 </div>
 
-Results are grouped by the areas and fields of [Physics Commons](https://openrsi.foundation/openrsi-physics/#commons). Counts reflect **800 accepted submissions** (**95 Grade A**) spanning **735 distinct open problems** (counted per accepted Physics Commons submission, including collaborative entries hosted in partner or standalone repositories linked in [INDEX.md](INDEX.md), alongside the self-contained directories stored directly under `problems/`). Each directory contains a write-up or proof, and most include automated verification scripts, saved outputs, and redacted research logs.
+Results are grouped by the areas and fields of [Physics Commons](https://openrsi.foundation/openrsi-physics/#commons). Counts reflect **822 accepted submissions** (**95 Grade A**) spanning **748 distinct open problems** (counted per accepted Physics Commons submission, including collaborative entries hosted in partner or standalone repositories linked in [INDEX.md](INDEX.md), alongside the self-contained directories stored directly under `problems/`). Each directory contains a write-up or proof, and most include automated verification scripts, saved outputs, and redacted research logs.
 
 | Area | Field | Accepted | Grade A |
 | :--- | :--- | ---: | ---: |
-| Universe and fundamental interactions | [High-energy physics](#high-energy-physics) | 33 | 2 |
+| Universe and fundamental interactions | [High-energy physics](#high-energy-physics) | 34 | 2 |
 |  | [Gravitation](#gravitation) | 43 | 5 |
 |  | [Astrophysics](#astrophysics) | 10 | 0 |
 |  | [Nuclear physics](#nuclear-physics) | 4 | 0 |
 |  | [Cosmology](#cosmology) | 16 | 0 |
-| Quantum and microscopic | [Quantum information](#quantum-information) | 264 | 53 |
-|  | [Quantum physics](#quantum-physics) | 83 | 4 |
+| Quantum and microscopic | [Quantum information](#quantum-information) | 279 | 53 |
+|  | [Quantum physics](#quantum-physics) | 85 | 4 |
 |  | [Optics & photonics](#optics--photonics) | 37 | 1 |
 |  | [Atomic & molecular](#atomic--molecular) | 12 | 1 |
-| Matter and many-body | [Condensed matter](#condensed-matter) | 77 | 5 |
+| Matter and many-body | [Condensed matter](#condensed-matter) | 79 | 5 |
 |  | [Statistical physics](#statistical-physics) | 76 | 9 |
 |  | [Plasma physics](#plasma-physics) | 4 | 0 |
 |  | [Soft matter](#soft-matter) | 13 | 1 |
 |  | [Materials](#materials) | 3 | 0 |
-| Mathematical and classical | [Mathematical physics](#mathematical-physics) | 91 | 13 |
+| Mathematical and classical | [Mathematical physics](#mathematical-physics) | 93 | 13 |
 |  | [Fluid dynamics](#fluid-dynamics) | 13 | 0 |
 |  | [Nonlinear dynamics](#nonlinear-dynamics) | 8 | 1 |
 | Life and interdisciplinary | [Biophysics](#biophysics) | 5 | 0 |
@@ -42,7 +42,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 
 ### High-energy physics
 
-33 accepted, 2 grade A. All of them are in the [full index](INDEX.md#high-energy-physics).
+34 accepted, 2 grade A. All of them are in the [full index](INDEX.md#high-energy-physics).
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
@@ -99,7 +99,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 
 ### Quantum information
 
-264 accepted, 53 grade A. All of them are in the [full index](INDEX.md#quantum-information).
+279 accepted, 53 grade A. All of them are in the [full index](INDEX.md#quantum-information).
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
@@ -113,7 +113,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 
 ### Quantum physics
 
-83 accepted, 4 grade A. All of them are in the [full index](INDEX.md#quantum-physics).
+85 accepted, 4 grade A. All of them are in the [full index](INDEX.md#quantum-physics).
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
@@ -150,7 +150,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 
 ### Condensed matter
 
-77 accepted, 5 grade A. All of them are in the [full index](INDEX.md#condensed-matter).
+79 accepted, 5 grade A. All of them are in the [full index](INDEX.md#condensed-matter).
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
@@ -202,7 +202,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 
 ### Mathematical physics
 
-91 accepted, 13 grade A. All of them are in the [full index](INDEX.md#mathematical-physics).
+93 accepted, 13 grade A. All of them are in the [full index](INDEX.md#mathematical-physics).
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |

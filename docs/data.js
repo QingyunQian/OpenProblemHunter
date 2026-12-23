@@ -1,14 +1,14 @@
 window.RESULTS = {
- "total": 800,
+ "total": 822,
  "gradeA": 95,
- "problems": 735,
+ "problems": 748,
  "fields": [
   {
    "key": "qi",
    "name": "Quantum Information & Quantum Computation",
    "nav": "Quantum info",
    "intro": "Codes, channels, magic states and the cost of quantum computation.",
-   "accepted": 265,
+   "accepted": 280,
    "gradeA": 53,
    "featured": [
     {
@@ -1506,6 +1506,13 @@ window.RESULTS = {
     },
     {
      "id": "PC-90487",
+     "text": "Optimal one-use rank in the bulk and the critical window of qudit depolarization",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090487-extension",
+     "sub": "Other"
+    },
+    {
+     "id": "PC-90487",
      "text": "Exact one-use optimization and the rank-two positivity frontier for all qudit depolarizing channels",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090487-qudit-depolarizing-one-use",
@@ -1736,6 +1743,104 @@ window.RESULTS = {
      "sub": "Other"
     },
     {
+     "id": "PC-90632",
+     "text": "Exact low-energy logarithmic coefficient for loss and dephasing at gamma at least ln 9",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090632-advance",
+     "sub": "Other"
+    },
+    {
+     "id": "PC-90299",
+     "text": "A polynomial-loss-free adaptive Pauli tomography lower bound with explicit rank and accuracy",
+     "status": "Accepted",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090299-advance",
+     "sub": "Other"
+    },
+    {
+     "id": "PC-90307",
+     "text": "An exact exclusion exponent under coupled coverage across several qubit sectors",
+     "status": "Accepted",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090307-advance",
+     "sub": "Other"
+    },
+    {
+     "id": "PC-90477",
+     "text": "Finite-input-energy amplifier protocols improving 13 LOCC rates over #3626",
+     "status": "Accepted",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090477-finite-energy-reciprocal",
+     "sub": "Other"
+    },
+    {
+     "id": "PC-90536",
+     "text": "A large slice and a full corner for generic tripartite tensors",
+     "status": "Accepted",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090536-generic-corner-degeneration",
+     "sub": "Other"
+    },
+    {
+     "id": "PC-90545",
+     "text": "Chronological entropy charging lifts the one-helper increment lower coefficient above 1.0859",
+     "status": "Accepted",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090545-advance",
+     "sub": "Other"
+    },
+    {
+     "id": "PC-90574",
+     "text": "One coarse query on a full-rank state with near-maximal coherent information suffices",
+     "status": "Accepted",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090574-advance",
+     "sub": "Other"
+    },
+    {
+     "id": "PC-90575",
+     "text": "Fourth-root and square-root robustness for connected fixed-occupation states",
+     "status": "Accepted",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090575-advance",
+     "sub": "Other"
+    },
+    {
+     "id": "PC-90577",
+     "text": "A blocked Loewner test beyond every single-site product rescaling",
+     "status": "Accepted",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090577-advance",
+     "sub": "Other"
+    },
+    {
+     "id": "PC-90578",
+     "text": "Exponential strong converse above one half after one-sided rank-two filtering",
+     "status": "Accepted",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090578-advance",
+     "sub": "Other"
+    },
+    {
+     "id": "PC-90584",
+     "text": "A four-sign correction polytope for five synchronous binary questions",
+     "status": "Accepted",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090584-advance",
+     "sub": "Other"
+    },
+    {
+     "id": "PC-90585",
+     "text": "A unique optimizer transition and small-p expansion for the one-mode reverse log-Sobolev constant",
+     "status": "Accepted",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090585-advance",
+     "sub": "Other"
+    },
+    {
+     "id": "PC-90586",
+     "text": "A finite criterion for linear attainment and infinite exclusions",
+     "status": "Accepted",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090586-hull-classification",
+     "sub": "Other"
+    },
+    {
+     "id": "PC-90630",
+     "text": "Exact multimode entanglement of purification on a passive region and an excess-port bound",
+     "status": "Accepted",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090630-advance",
+     "sub": "Other"
+    },
+    {
      "id": "PC-852",
      "text": "Exact three-outcome Bell separators for lossy singlets with rational settings",
      "status": "Grade C",
@@ -1875,7 +1980,7 @@ window.RESULTS = {
    "name": "General Quantum Physics",
    "nav": "General quantum",
    "intro": "Quantum chaos, many-body scars, measurement and the quantum–classical boundary.",
-   "accepted": 83,
+   "accepted": 85,
    "gradeA": 4,
    "featured": [
     {
@@ -2413,6 +2518,13 @@ window.RESULTS = {
      "sub": "Other"
     },
     {
+     "id": "PC-6525",
+     "text": "Loss-aware Reid steering design certificate and preregistered coincidence protocol for electron-CL pairs",
+     "status": "Grade B",
+     "url": "https://github.com/hmyuuu/OP/tree/1e464c01a90fd61f06d74ccd30e8e8d5e2bb01c1/problems/PC-006525-cathodoluminescence-reid-steering",
+     "sub": "Other"
+    },
+    {
      "id": "PC-6633",
      "text": "Simultaneous six-mode feedback cooling NA threshold, collection bound, and calibration test for a levitated nanoparticle",
      "status": "Grade B",
@@ -2473,6 +2585,13 @@ window.RESULTS = {
      "text": "Local indistinguishability can fail at the original diameter cutoff along a uniformly gapped path",
      "status": "Grade C",
      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2172",
+     "sub": "Other"
+    },
+    {
+     "id": "PC-5962",
+     "text": "200 keV coherent two-port electron beamsplitter throughput, loss budget, and Raman-Nath vacuum bound",
+     "status": "Grade C",
+     "url": "https://github.com/hmyuuu/OP/tree/1e464c01a90fd61f06d74ccd30e8e8d5e2bb01c1/problems/PC-005962-electron-beam-splitter-200kev",
      "sub": "Other"
     },
     {
@@ -2858,7 +2977,7 @@ window.RESULTS = {
    "name": "Condensed matter",
    "nav": "Condensed",
    "intro": "Topological order, monitored and correlated electrons, and the skin effect.",
-   "accepted": 78,
+   "accepted": 80,
    "gradeA": 5,
    "featured": [
     {
@@ -2966,6 +3085,13 @@ window.RESULTS = {
      "text": "Conditional nonlinear bulk-edge degree theorem, Kerr QWZ obstruction, and bulk-indistinguishable boundary flows",
      "status": "Grade B",
      "url": "https://github.com/hmyuuu/OP/tree/52a2117632f6d9bd0276c5066324867805874a74/problems/PC-005030-nonlinear-topological-bulk-edge",
+     "sub": "Topological phases"
+    },
+    {
+     "id": "PC-6290",
+     "text": "General second-lift variation formula, lower-skeletal evaluations, and antiunitary narrowing for (3+1)D Kitaev-chain fSPTs",
+     "status": "Grade B",
+     "url": "https://github.com/hmyuuu/OP/tree/1e464c01a90fd61f06d74ccd30e8e8d5e2bb01c1/problems/PC-006290-fermionic-spt-second-lift-phase",
      "sub": "Topological phases"
     },
     {
@@ -3085,6 +3211,13 @@ window.RESULTS = {
      "text": "Conserved CuO5-pyramid bilayer loop-current model for detwinned YBCO6.6 neutron diffraction",
      "status": "Grade B",
      "url": "https://github.com/hmyuuu/OP/tree/main/problems/PC-004260-bilayer-cuprate-loop-currents",
+     "sub": "Superconductivity"
+    },
+    {
+     "id": "PC-6544",
+     "text": "Conditional geometric strain target, rotation obstruction, and M-point electronic gap in trilayer nickelate films",
+     "status": "Grade C",
+     "url": "https://github.com/hmyuuu/OP/tree/1e464c01a90fd61f06d74ccd30e8e8d5e2bb01c1/problems/PC-006544-nickelate-trilayer-strain-obstruction",
      "sub": "Superconductivity"
     },
     {
@@ -4128,7 +4261,7 @@ window.RESULTS = {
    "name": "Math physics & dynamics",
    "nav": "Math physics",
    "intro": "Vortices, chaotic attractors, fluids and sharp inequalities for quantum systems.",
-   "accepted": 100,
+   "accepted": 102,
    "gradeA": 14,
    "featured": [
     {
@@ -4285,6 +4418,13 @@ window.RESULTS = {
      "text": "A local resonance law for twisted normal bundles",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-009141-normal-resonance-bands",
+     "sub": "Spectral theory & quantum chaos"
+    },
+    {
+     "id": "PC-9138",
+     "text": "The sign of the heat remainder and a quantized Fourier tail",
+     "status": "Accepted",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-009138-signed-heat-tail",
      "sub": "Spectral theory & quantum chaos"
     },
     {
@@ -4656,6 +4796,13 @@ window.RESULTS = {
      "text": "The 0.70 milestone by a positive renewal calculation",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090599-heisenberg-renewal-witness",
+     "sub": "Math physics: other"
+    },
+    {
+     "id": "PC-90588",
+     "text": "Finite-volume exponential tails for the staggered spin and a quantitative second-moment bound",
+     "status": "Accepted",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090588-advance",
      "sub": "Math physics: other"
     },
     {
@@ -5384,7 +5531,7 @@ window.RESULTS = {
    "name": "High energy & nuclear",
    "nav": "High energy",
    "intro": "Scattering amplitudes, gauge fixed points and the structure of hadrons.",
-   "accepted": 37,
+   "accepted": 38,
    "gradeA": 2,
    "featured": [
     {
@@ -5590,6 +5737,13 @@ window.RESULTS = {
      "text": "A beta-series basis for the full three-loop traintrack cut",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-012437-traintrack-k3-period-basis",
+     "sub": "Strings, amplitudes & quantum gravity"
+    },
+    {
+     "id": "PC-3684",
+     "text": "Whole-plane enhanced crossing fails for an ordered product",
+     "status": "Accepted",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-003684-ordered-crossing-obstruction",
      "sub": "Strings, amplitudes & quantum gravity"
     },
     {
