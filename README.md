@@ -1,8 +1,8 @@
 <div align="center">
 
-# OpenProblemHunter
+# OpenProblemHunter [![Website](https://img.shields.io/badge/Website-Live%20Site-2da44e?style=for-the-badge&logo=githubpages&logoColor=white)](https://qingyunqian.github.io/OpenProblemHunter/)
 
-[**Website**](https://qingyunqian.github.io/OpenProblemHunter/) · [Full index](INDEX.md) · [Publication ranking](PUBLICATIONS.md)
+[**https://qingyunqian.github.io/OpenProblemHunter/**](https://qingyunqian.github.io/OpenProblemHunter/) · [Full index](INDEX.md)
 
 Open problems from [OpenRSI Physics Commons](https://openrsi.foundation/openrsi-physics/#commons).
 
@@ -262,7 +262,6 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 | [`docs/`](docs/) | Static GitHub Pages website ([live site](https://qingyunqian.github.io/OpenProblemHunter/)) |
 | [`scripts/`](scripts/) | Repository integrity and hygiene checker (`check_repo.py`) |
 | [`INDEX.md`](INDEX.md) | Complete index across all 5 areas and 19 fields |
-| [`PUBLICATIONS.md`](PUBLICATIONS.md) | Curated publication ranking and manuscript readiness notes |
 
 ## Check a result
 
