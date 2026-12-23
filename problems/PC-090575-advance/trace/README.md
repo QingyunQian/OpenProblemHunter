@@ -1,0 +1,1 @@
+Redacted tool input excerpts from a longer Codex session and timestamped review of selected search records and verification runs. These are excerpts only. Private details, unrelated work and some exploratory steps are omitted. Only proof.md states the submitted result.
