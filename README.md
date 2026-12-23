@@ -2,17 +2,19 @@
 
 # OpenProblemHunter
 
-[**Website**](https://qingyunqian.github.io/OpenProblemHunter/) · [Full index](INDEX.md)
+[**Website**](https://qingyunqian.github.io/OpenProblemHunter/) · [Full index](INDEX.md) · [Publication ranking](PUBLICATIONS.md)
 
 Open problems from [OpenRSI Physics Commons](https://openrsi.foundation/openrsi-physics/#commons).
 
 **Hunting open problems in physics.** Working with AI agents to push the boundaries of human knowledge.
 
-![accepted](https://img.shields.io/badge/accepted-800-2da44e?style=flat-square) ![grade A](https://img.shields.io/badge/grade%20A-95-bf8700?style=flat-square)
+![accepted](https://img.shields.io/badge/accepted-800-2da44e?style=flat-square) ![grade A](https://img.shields.io/badge/grade%20A-95-bf8700?style=flat-square) ![license](https://img.shields.io/badge/license-Apache--2.0%20%2F%20CC%20BY%204.0-blue?style=flat-square)
+
+By [Qingyun Qian](https://github.com/QingyunQian) (The Hong Kong University of Science and Technology (Guangzhou)), with contributions and collaboration from [Huai-Ming Yu](https://github.com/hmyuuu).
 
 </div>
 
-Results are grouped by the areas and fields of [Physics Commons](https://openrsi.foundation/openrsi-physics/#commons). Each directory has a proof, its checks and a research log.
+Results are grouped by the areas and fields of [Physics Commons](https://openrsi.foundation/openrsi-physics/#commons). Counts reflect **800 accepted submissions** (**95 Grade A**) spanning **735 distinct open problems** (counted per accepted Physics Commons submission, including collaborative entries hosted in partner or standalone repositories linked in [INDEX.md](INDEX.md), alongside the self-contained directories stored directly under `problems/`). Each directory contains a write-up or proof, and most include automated verification scripts, saved outputs, and redacted research logs.
 
 | Area | Field | Accepted | Grade A |
 | :--- | :--- | ---: | ---: |
@@ -70,9 +72,9 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
-| [PC&#8209;8586](problems/PC-008586/) | Sharp selection-corrected seed fractions with common growth and pairing delays | Grade&nbsp;B |
-| [PC&#8209;14756](problems/PC-014756/) | Separating shell thickness from conductivity by the curvature of the dipole response | Grade&nbsp;B |
-| [PC&#8209;14758](problems/PC-014758/) | A two-direction inverse for Ganymede with an affine external field on each pass | Grade&nbsp;B |
+| [PC&#8209;8586](problems/PC-008586/) | **Light vs. heavy black-hole seeds.** Sharp selection-corrected seed fraction bounds under two-component growth envelopes and pairing delays. | Grade&nbsp;B |
+| [PC&#8209;14756](problems/PC-014756/) | **Probing Europa’s ocean.** Global uniqueness for separating ocean thickness from electrical conductivity via the curvature of the induced dipole response. | Grade&nbsp;B |
+| [PC&#8209;14758](problems/PC-014758/) | **Mapping Ganymede’s magnetic field.** Four radii along two nonparallel radial passes separate internal quadrupole moments, a permanent dipole, and ocean induction. | Grade&nbsp;B |
 
 ### Nuclear physics
 
@@ -80,8 +82,8 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
-| [PC&#8209;2018](problems/PC-002018-dvcs/) | Exact finite-scale shadows, sharp coupled D-term uncertainties and optimal auxiliary spin | Grade&nbsp;B |
-| [PC&#8209;5329](problems/PC-005329/) | Integer and fractional local carriers with identical pressure at every uniform BQS source | Grade&nbsp;B |
+| [PC&#8209;2018](problems/PC-002018-dvcs/) | **Separating quark D-term coefficients.** Leading-log scale evolution alone leaves a model-independent shadow, while independent moments yield sharp uncertainty regions. | Grade&nbsp;B |
+| [PC&#8209;5329](problems/PC-005329/) | **Hadronic vs. partonic carriers.** Explicit integer and fractional local carriers produce identical pressure at every uniform baryon–charge–strangeness source. | Grade&nbsp;B |
 
 ### Cosmology
 
@@ -89,9 +91,9 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
-| [PC&#8209;9590](problems/PC-009590-patch-vacuum-obstruction/) | An obstruction already in the first vacuum column | Grade&nbsp;B |
-| [PC&#8209;10920](problems/PC-010920-positive-regge-partial-waves/) | A crossing-symmetric Regge sum of positive split waves | Grade&nbsp;B |
-| [PC&#8209;13048](problems/PC-013048-light-scalar-state-obstruction/) | A future subtraction and a particle-state obstruction | Grade&nbsp;B |
+| [PC&#8209;9590](problems/PC-009590-patch-vacuum-obstruction/) | **Patch vs. global vacuum dictionary.** A cubic scalar contact vertex on the expanding patch exhibits a Fock-space obstruction already in the first vacuum column. | Grade&nbsp;B |
+| [PC&#8209;10920](problems/PC-010920-positive-regge-partial-waves/) | **Positive Regge partial waves.** An explicit crossing-symmetric bootstrap correlator built from linear daughter trajectories with a positive reflected-pair form. | Grade&nbsp;B |
+| [PC&#8209;13048](problems/PC-013048-light-scalar-state-obstruction/) | **Light scalars in de Sitter space.** A future-boundary subtraction and an obstruction to regular perturbative transitions on the free asymptotic particle space. | Grade&nbsp;B |
 
 ## Quantum and microscopic
 
@@ -139,9 +141,10 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
-| [PC&#8209;365](problems/PC-000365-dipolar-rotor/) | Finite droplet coherence and a dipolar rotor ordering criterion | Grade&nbsp;B |
-| [PC&#8209;4488](problems/PC-004488-locked-supersolid/) | Locked multicomponent supersolid hydrodynamics | Grade&nbsp;B |
-| [PC&#8209;13888](problems/PC-013888/) | A box-certified residual floor for a neutron-linear force in the Yb ion shift data | Grade&nbsp;B |
+| [PC&#8209;90370](https://github.com/hmyuuu/OP/tree/6e4b2c769a37f316632465ef65d370e60023d576/problems/PC-090370-rydberg-cz-exposure-floor) | **Rydberg CZ exposure floor.** Exact two-site Rydberg exposure lower bound C > 2.931542 exceeds the previously conjectured global floor. | Grade&nbsp;A |
+| [PC&#8209;365](problems/PC-000365-dipolar-rotor/) | **Dipolar rotor ordering.** Analytic thermodynamic bounds for finite droplet coherence and a dipolar rotor ordering criterion. | Grade&nbsp;B |
+| [PC&#8209;4488](problems/PC-004488-locked-supersolid/) | **Locked multicomponent supersolids.** Zero-temperature action and finite-temperature hydrodynamics with positive dissipation for locked supersolids. | Grade&nbsp;B |
+| [PC&#8209;13888](problems/PC-013888/) | **Fifth-force bounds in ytterbium shifts.** A box-certified residual floor for a neutron-linear force across 4,096 extremal corners of the PTB isotope-shift data. | Grade&nbsp;B |
 
 ## Matter and many-body
 
@@ -175,7 +178,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
-| [PC&#8209;4211](problems/PC-004211-local-frame-rmhd/) | Local-field reduced MHD with a moving-frame and filtering error budget | Grade&nbsp;B |
+| [PC&#8209;4211](problems/PC-004211-local-frame-rmhd/) | **Local-field reduced MHD.** A moving-frame, compact-radial-filter RMHD formulation keeping the full high-pass field with an explicit RMS error budget. | Grade&nbsp;B |
 
 ### Soft matter
 
@@ -184,8 +187,8 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 | Problem | Result | Status |
 | :--- | :--- | :--- |
 | [PC&#8209;90278](problems/PC-090278-catenoid-force/) | **Pulling a catenoid.** The relaxed diffuse-interface catenoidal pull has a unique nondegenerate minimum at every phase contrast. | Grade&nbsp;A |
-| [PC&#8209;2527](problems/PC-002527-spatial-shear-memory/) | Retention of the original paired signal on a one-dimensional pinned strand | Grade&nbsp;B |
-| [PC&#8209;3256](problems/PC-003256/) | Moving the reduced boson peak at fixed quartic tail and fixed pinching stiffness | Grade&nbsp;B |
+| [PC&#8209;2527](problems/PC-002527-spatial-shear-memory/) | **Shear memory on a pinned strand.** Exact cusp weight 1−A, carrier length scaling 1/\|log A\|, and paired-signal retention on a 1D cooperative switching strand. | Grade&nbsp;B |
+| [PC&#8209;3256](problems/PC-003256/) | **Shifting the reduced boson peak.** An explicit coupled-mode family moves the reduced boson peak while preserving the quartic tail, mode count, and pinching stiffness. | Grade&nbsp;B |
 
 ### Materials
 
@@ -217,7 +220,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
-| [PC&#8209;11223](problems/PC-011223-cascade-attraction/) | What a cascade shift can and cannot attract | Grade&nbsp;B |
+| [PC&#8209;11223](problems/PC-011223-cascade-attraction/) | **What a cascade shift attracts.** Separates unrestricted probability maps from physical law attraction in shell-model cascades, backed by C++ trajectory checks. | Grade&nbsp;B |
 
 ### Nonlinear dynamics
 
@@ -225,7 +228,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
-| [PC&#8209;90173](problems/PC-090173-rotor-words/) | Three additional forbidden patterns, an infinite family of periodic codes and exact counts at lengths 8 and 9 | Grade&nbsp;B |
+| [PC&#8209;90173](problems/PC-090173-rotor-words/) | **Periodic codes of three rotors.** Three new forbidden patterns, an infinite periodic family, and exact block counts (354 at length 8, 678 at length 9) at energy 11/2. | Grade&nbsp;B |
 
 ## Life and interdisciplinary
 
@@ -247,15 +250,40 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 | [PC&#8209;6710](problems/PC-006710-river-envelope-inversion/) | **Reading uplift from rivers.** What river topography can and cannot reveal about past uplift and rainfall. | Grade&nbsp;B |
 | [PC&#8209;12977](problems/PC-012977-cirrus-window/) | **Seeding cirrus clouds.** The window of ice-nuclei doses that allows net cooling, which can be empty. | Grade&nbsp;C |
 
+## Repository layout
+
+| Path | Contents |
+| :--- | :--- |
+| [`problems/`](problems/) | Solution, partial-result, and review directories (700+ entries) |
+| [`proposals/`](proposals/) | 154 proposed open problems with calibration verifiers and logs |
+| [`challenges/`](challenges/) | 52 formal problem and checker challenge bundles |
+| [`verifiers/`](verifiers/) | 40 standalone verifier packages for Physics Commons problems |
+| [`evidence/`](evidence/) | 3 dated cross-field evidence and review bundles |
+| [`docs/`](docs/) | Static GitHub Pages website ([live site](https://qingyunqian.github.io/OpenProblemHunter/)) |
+| [`scripts/`](scripts/) | Repository integrity and hygiene checker (`check_repo.py`) |
+| [`INDEX.md`](INDEX.md) | Complete index across all 5 areas and 19 fields |
+| [`PUBLICATIONS.md`](PUBLICATIONS.md) | Curated publication ranking and manuscript readiness notes |
+
 ## Check a result
 
-Read `README.md` and `proof.md` in the directory, then run its script (`verify_all.py`, `verify.py` or `check.py`):
+Most Python verifiers require Python 3.10+ (some numerical or symbolic checks also use `numpy`, `scipy`, or `sympy`, and select combinatorial/qLDPC certificates use C++20/OpenMP or CUDA). Read `README.md` and `proof.md` in the directory, verify checksums when a `SHA256SUMS` manifest is present, then run its script (`verify_all.py`, `verify.py`, or `check.py`):
 
 ```bash
 cd problems/PC-009809-optimal-non-clifford-unitary-designs
+shasum -a 256 -c SHA256SUMS
 python3 -B verify_all.py
 ```
 
+To run the repository-wide integrity checks from the root:
+
+```bash
+python3 scripts/check_repo.py
+```
+
+## Citation
+
+If you use proofs, verification code, or data from this repository, please cite it via [`CITATION.cff`](CITATION.cff) (or GitHub’s **Cite this repository** button).
+
 ## License
 
-Text and data are under CC BY 4.0 and code is under Apache-2.0, unless a directory says otherwise.
+Unless a directory states otherwise, source code is licensed under **Apache-2.0** ([`LICENSE-CODE`](LICENSE-CODE)) and text and data are licensed under **CC BY 4.0** ([`LICENSE-CONTENT`](LICENSE-CONTENT)). See [`LICENSE`](LICENSE) for the summary.
