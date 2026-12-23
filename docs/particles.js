@@ -73,10 +73,12 @@
       };
     })(),
 
-    // Crystal: a small cluster of particles on every lattice site.
+    // Two-band model with Dirac cones at kx = ±π/2: points hold (kx, 0, kz). The shader computes the
+    // energy of the upper (tag 14) and lower (tag 15) band and of the two edge modes (tags 16, 17).
     cm: i => {
-      const s = i % 343, at = k => (k - 3) * .27;
-      return [at(s % 7) + gauss(.04), at(Math.floor(s / 7) % 7) + gauss(.04), at(Math.floor(s / 49)) + gauss(.04)];
+      if (i < 1400) return [rand(Math.PI / 2, -Math.PI / 2), gauss(.02), gauss(.03), 16 + i % 2];
+      const j = i - 1400, g = j >> 1;
+      return [(g % 100 / 99 - .5) * 5.2, 0, (Math.floor(g / 100) / 64 - .5) * 2.4, 14 + j % 2];
     },
 
     // Circular caps packed on a sphere.
@@ -160,12 +162,12 @@
       return i => points[i];
     })(),
 
-    // Gravitational well with a ring of light.
+    // Black hole: an accretion disk (tag 12) and the photon ring (tag 13), in Schwarzschild radii.
+    // Points hold (radius, angle, image), where image 1 is the light that went around the far side.
     gr: i => {
-      const a = rand(TAU);
-      if (i % 6 === 0) { const r = .42 + gauss(.03); return [r * Math.cos(a), .32 + gauss(.02), r * Math.sin(a)]; }
-      const r = .16 + 1.15 * Math.floor(i / 120) / (N / 120), b = (i % 120) / 120 * TAU;
-      return [r * Math.cos(b), .42 - .2 / r, r * Math.sin(b)];
+      if (i < 1100) return [2.6 + Math.abs(gauss(.03)), rand(TAU), 0, 13];
+      const second = i < 3400;
+      return [3 + (second ? 3 : 6.2) * Math.random() ** 1.5, rand(TAU), second ? 1 : 0, 12];
     },
 
     // Double helix with rungs.
@@ -199,11 +201,25 @@
       return f;
     }
 
+    // Where light from the disk point q = (radius, angle, image) reaches the viewer's sky.
+    // The bending angle uses Beloborodov's approximation for the Schwarzschild metric.
+    vec2 lensed(vec3 q, float tilt) {
+      float r = q.x, away = -sin(q.y) * sin(tilt), k = 1. - 1. / r;
+      vec2 dir = normalize(vec2(cos(q.y), sin(q.y) * cos(tilt)));
+      float c = 1. - (1. - away) * k, b = r * sqrt(max(0., 1. - c * c) / k);
+      if (q.z < .5) return dir * b;
+      float far = 1. - 2. * k, ring = r * sqrt((1. - far * far) / k);
+      return -dir * mix(2.62, ring, exp(-2.5 * (3.1416 - acos(away))));
+    }
+
     void colours(float tag, out vec3 lo, out vec3 hi) {
       lo = vec3(0., .62, .22); hi = vec3(.40, 1., .50);
       if (tag == 1.) { lo = vec3(.80, .38, 0.); hi = vec3(1., .82, .40); }
       if (tag == 2.) { lo = vec3(.05, .35, .85); hi = vec3(.50, .80, 1.); }
-      if (tag == 7. || tag == 8.) { lo = vec3(.85, .30, 0.); hi = vec3(1., .66, .22); }
+      if (tag == 12.) { lo = vec3(.90, .28, .02); hi = vec3(1., .80, .45); }
+      if (tag == 13.) { lo = vec3(1., .62, .25); hi = vec3(1., .95, .82); }
+      if (tag == 15.) { lo = vec3(.05, .35, .85); hi = vec3(.50, .80, 1.); }
+      if (tag == 7. || tag == 8. || tag > 15.5) { lo = vec3(.85, .30, 0.); hi = vec3(1., .66, .22); }
     }
 
     vec4 plane(vec3 p, out float size, out float glow) {
@@ -217,10 +233,7 @@
       return vec4(p.x * 1.5 / view.x, y * 1.5 + .62 * z, 0., z);
     }
 
-    vec4 solid(vec3 p, float sway, out float size, out float glow) {
-      float s = sway * (.9 * sin(time * .22) + pointer.x * .25 * step(-5., pointer.x)), t = .38;
-      p.xz = mat2(cos(s), sin(s), -sin(s), cos(s)) * p.xz;
-      p.yz = mat2(cos(t), sin(t), -sin(t), cos(t)) * p.yz;
+    vec4 project(vec3 p, out float size, out float glow) {
       p += .012 * sin(time * 1.3 + seed * 40. + p.yzx * 4.);
       float z = 3.4 - p.z;
       size = .019 * (.7 + .6 * seed) * mix(1., .6, narrow);
@@ -229,9 +242,50 @@
       return vec4(p.x * zoom / view.x + mix(.46, 0., narrow) * z, p.y * zoom + mix(0., .42, narrow) * z, 0., z);
     }
 
+    vec4 solid(vec3 p, float sway, float t, out float size, out float glow) {
+      float s = sway * (.9 * sin(time * .22) + pointer.x * .25 * step(-5., pointer.x));
+      p.xz = mat2(cos(s), sin(s), -sin(s), cos(s)) * p.xz;
+      p.yz = mat2(cos(t), sin(t), -sin(t), cos(t)) * p.yz;
+      return project(p, size, glow);
+    }
+
     vec4 place(vec4 p, float flatness, out float size, out float glow) {
       if (flatness > .5) return plane(p.xyz, size, glow);
       float tag = floor(p.w + .5), boost = 1.;
+      if (tag == 12. || tag == 13.) {
+        vec2 sky;
+        if (tag == 13.) { sky = p.x * vec2(cos(p.y), sin(p.y)); boost = .75; }
+        else {
+          float tilt = 1.4 + .06 * sin(time * .25), speed = sqrt(.5 / (p.x - 1.));
+          p.y += time * 2.2 * pow(3. / p.x, 1.5);
+          sky = lensed(p.xyz, tilt);
+          // Hot inner edge, and the side turning towards us is brighter.
+          float doppler = 1. / (1. + speed * cos(p.y) * sin(tilt));
+          boost = 1.5 * pow(3. / p.x, 1.05) * pow(doppler, 2.) * (p.z > .5 ? .5 : 1.);
+        }
+        float roll = -.16;
+        sky = mat2(cos(roll), sin(roll), -sin(roll), cos(roll)) * sky * .125;
+        vec4 at = project(vec3(sky, 0.), size, glow);
+        size *= tag == 13. ? .55 : .8; glow *= boost;
+        return at;
+      }
+      if (tag >= 14.) {
+        // Trivial insulator, then gapless cones, then a Chern insulator whose edge modes cross the gap.
+        float c = fract(time / 16.), trivial = 1. - smoothstep(.10, .30, c) + smoothstep(.96, 1., c);
+        float chern = smoothstep(.38, .56, c) * (1. - smoothstep(.90, .95, c)), e;
+        if (tag > 15.5) {
+          float way = tag == 16. ? 1. : -1.;
+          e = way * .5 * chern * sin(p.x) + p.y;
+          boost = chern * (.7 + 1.6 * pow(.5 + .5 * sin(p.x * 3. - way * time * 4.), 4.));
+        } else {
+          float mass = .5 * trivial + .5 * chern * sin(p.x);
+          e = length(vec3(1. - cos(p.x) - cos(p.z), sin(p.z), mass)) * (tag == 14. ? 1. : -1.);
+          boost = .3 + .7 * exp(-2.5 * abs(e));
+        }
+        vec4 at = solid(vec3(p.x * .42, e * .46, p.z * .5), .45, .2, size, glow);
+        glow *= boost;
+        return at;
+      }
       if (p.w > 9.75) {
         float f = p.w - 10., c = fract(time / 6.) * 1.3;
         boost = step(f, c) * (.35 + 1.6 * exp(-(c - f) * 30.)) * smoothstep(1.3, 1.12, c);
@@ -253,7 +307,7 @@
         boost = .45;
       }
       else if (tag == 7.) { float s = step(0., ising(p.xz)); p.y = .06 * s - .03; boost = mix(.12, 1., s); }
-      vec4 at = solid(p.xyz, tag == 4. || tag == 5. || tag == 6. || tag == 8. || tag == 9. ? .3 : 1., size, glow);
+      vec4 at = solid(p.xyz, tag == 4. || tag == 5. || tag == 6. || tag == 8. || tag == 9. ? .3 : 1., .38, size, glow);
       glow *= boost;
       return at;
     }

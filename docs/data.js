@@ -8,7 +8,7 @@ window.RESULTS = {
    "name": "Quantum Information & Quantum Computation",
    "nav": "Quantum info",
    "intro": "Codes, channels, magic states and the cost of quantum computation.",
-   "accepted": 264,
+   "accepted": 265,
    "gradeA": 53,
    "featured": [
     {
@@ -1860,6 +1860,13 @@ window.RESULTS = {
      "status": "Grade C",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090573-separability-testing",
      "sub": "Other"
+    },
+    {
+     "id": "PC-90191",
+     "text": "A stronger feedback converse by integrating the two-sign information metric",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090191-feedback-metric",
+     "sub": "Other"
     }
    ]
   },
@@ -3430,7 +3437,7 @@ window.RESULTS = {
    "name": "Statistical & soft matter",
    "nav": "Statistical",
    "intro": "Tilings, spin models, interacting particles and soft interfaces.",
-   "accepted": 93,
+   "accepted": 92,
    "gradeA": 10,
    "featured": [
     {
@@ -3947,13 +3954,6 @@ window.RESULTS = {
      "sub": "Statistical: other"
     },
     {
-     "id": "PC-90049",
-     "text": "Certifying continuous families of periodic binary discs by exact Bernstein subdivision",
-     "status": "Grade C",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/6c2e6fcd11d6ecbbb10d6ead147e0580f26b3c00/verifiers/PC-090049",
-     "sub": "Statistical: other"
-    },
-    {
      "id": "PC-90064",
      "text": "Exact reflected-word certificates for robust dissipation at finite TV error",
      "status": "Grade C",
@@ -4128,7 +4128,7 @@ window.RESULTS = {
    "name": "Math physics & dynamics",
    "nav": "Math physics",
    "intro": "Vortices, chaotic attractors, fluids and sharp inequalities for quantum systems.",
-   "accepted": 107,
+   "accepted": 100,
    "gradeA": 14,
    "featured": [
     {
@@ -4456,13 +4456,6 @@ window.RESULTS = {
      "sub": "Math physics: other"
     },
     {
-     "id": "PC-90166",
-     "text": "Eight new mono-monostable polyhedra (C = 522, V = 141) and certified single-face deletion exclusions for Granaria-112 & Mikkola-112",
-     "status": "Grade B",
-     "url": "https://github.com/hmyuuu/OP/tree/main/problems/PC-090166-mono-monostable-polyhedron-bounds",
-     "sub": "Math physics: other"
-    },
-    {
      "id": "PC-90200",
      "text": "A partial-trace convergence test through five and a sharp threshold for symmetry breaking",
      "status": "Grade B",
@@ -4596,13 +4589,6 @@ window.RESULTS = {
      "sub": "Math physics: other"
     },
     {
-     "id": "PC-90498",
-     "text": "Sharp maximum 20 for triangular enclosures of 60-degree spherical equilateral triangles and quantitative packing obstructions",
-     "status": "Grade B",
-     "url": "https://github.com/hmyuuu/OP/tree/8bdff4f10e22a063d820ef467ec957f3a7aea78a/problems/PC-90498",
-     "sub": "Math physics: other"
-    },
-    {
      "id": "PC-90509",
      "text": "Squared X-rays, one-potential uniqueness, and generic Schwartz injectivity in 3D finite-band scattering",
      "status": "Grade B",
@@ -4673,13 +4659,6 @@ window.RESULTS = {
      "sub": "Math physics: other"
     },
     {
-     "id": "PC-841",
-     "text": "Exact homothetic optimum, contacts and strict density test for periodic octahedron motifs",
-     "status": "Grade C",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/b006db0413fba3e4e164a31d15e7133fdd6dad8d/verifiers/PC-000841",
-     "sub": "Math physics: other"
-    },
-    {
      "id": "PC-849",
      "text": "Certified global finite-resolution Bloch nets for the random hopping spectrum",
      "status": "Grade C",
@@ -4691,13 +4670,6 @@ window.RESULTS = {
      "text": "Two-cutoff UV Hamiltonian truncation with spectral enclosures in three and four dimensions",
      "status": "Grade C",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-001504-two-cutoff-spectrum",
-     "sub": "Math physics: other"
-    },
-    {
-     "id": "PC-90003",
-     "text": "Exact translated-pair and density certificates for periodic regular-heptagon packings",
-     "status": "Grade C",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/29b71e31df62981b2ac90a7dfb94718a30a1e83e/verifiers/PC-090003",
      "sub": "Math physics: other"
     },
     {
@@ -4719,27 +4691,6 @@ window.RESULTS = {
      "text": "Rigorous two-sided refined BMV gap certificates for complex Hermitian inputs",
      "status": "Grade C",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/c78deda7e2a71b75956c6e9ac2c3c3cb2272ee35/verifiers/PC-090046",
-     "sub": "Math physics: other"
-    },
-    {
-     "id": "PC-90112",
-     "text": "Exact free-cluster contact counts and exhaustive small FCC comparisons",
-     "status": "Grade C",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/6c382086611ad7ad0a677d775245f1e226eade9f/verifiers/PC-090112",
-     "sub": "Math physics: other"
-    },
-    {
-     "id": "PC-90122",
-     "text": "Certified 4,321-point d=16 near miss (c < 0.5052508703, >56.5% excess cut) and sharp Barnes–Wall / Latin-cube insertion bounds",
-     "status": "Grade C",
-     "url": "https://github.com/hmyuuu/OP/tree/main/problems/PC-090122-kissing-d16-4321-near-miss",
-     "sub": "Math physics: other"
-    },
-    {
-     "id": "PC-90124",
-     "text": "Improved 842-point d = 12 near miss (c < 0.500899960641) and certified basin obstructions",
-     "status": "Grade C",
-     "url": "https://github.com/hmyuuu/OP/tree/2a072f1203dc9bd6e4e31c2204f5c69ab9b55284/problems/PC-090124-kissing-d12-842-near-miss",
      "sub": "Math physics: other"
     },
     {
@@ -5743,10 +5694,10 @@ window.RESULTS = {
   },
   {
    "key": "pk",
-   "name": "Packings & geometry",
-   "nav": "Packings",
-   "intro": "Points on spheres, charges in disks, stacked blocks and optimal trusses.",
-   "accepted": 8,
+   "name": "Geometry",
+   "nav": "Geometry",
+   "intro": "Packings, kissing numbers, polyhedra, stacked blocks and optimal trusses.",
+   "accepted": 16,
    "gradeA": 0,
    "featured": [
     {
@@ -5780,60 +5731,116 @@ window.RESULTS = {
    ],
    "all": [
     {
-     "id": "PC-90185",
-     "text": "Four certified disk record improvements and a proof of the two-thirds boundary exponent",
-     "status": "Grade B",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090185-disk-700",
-     "sub": "Other"
-    },
-    {
-     "id": "PC-90185",
-     "text": "Four certified disk record improvements and a proof of the two-thirds boundary exponent",
-     "status": "Grade B",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090185-disk-large",
-     "sub": "Other"
-    },
-    {
      "id": "PC-6138",
      "text": "Macroscopic compactness for a positive-width planar well with an infinite attractive tail",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-006138-long-tail-compactness",
-     "sub": "Packing & optimal configurations"
+     "sub": "Packings & point configurations"
     },
     {
      "id": "PC-6506",
      "text": "A body-centered orthorhombic phase for steep Mie potentials",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-006506-orthorhombic",
-     "sub": "Packing & optimal configurations"
+     "sub": "Packings & point configurations"
     },
     {
-     "id": "PC-90167",
-     "text": "Balanced stacks reach 4.2018681072 with 100 blocks and 9.7550584339 with 1000",
+     "id": "PC-90185",
+     "text": "Four certified disk record improvements and a proof of the two-thirds boundary exponent",
      "status": "Grade B",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090167-block-overhang",
-     "sub": "Other"
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090185-disk-700",
+     "sub": "Packings & point configurations"
+    },
+    {
+     "id": "PC-90185",
+     "text": "Four certified disk record improvements and a proof of the two-thirds boundary exponent",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090185-disk-large",
+     "sub": "Packings & point configurations"
+    },
+    {
+     "id": "PC-90498",
+     "text": "Sharp maximum 20 for triangular enclosures of 60-degree spherical equilateral triangles and quantitative packing obstructions",
+     "status": "Grade B",
+     "url": "https://github.com/hmyuuu/OP/tree/8bdff4f10e22a063d820ef467ec957f3a7aea78a/problems/PC-90498",
+     "sub": "Packings & point configurations"
+    },
+    {
+     "id": "PC-841",
+     "text": "Exact homothetic optimum, contacts and strict density test for periodic octahedron motifs",
+     "status": "Grade C",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/b006db0413fba3e4e164a31d15e7133fdd6dad8d/verifiers/PC-000841",
+     "sub": "Packings & point configurations"
+    },
+    {
+     "id": "PC-90003",
+     "text": "Exact translated-pair and density certificates for periodic regular-heptagon packings",
+     "status": "Grade C",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/29b71e31df62981b2ac90a7dfb94718a30a1e83e/verifiers/PC-090003",
+     "sub": "Packings & point configurations"
+    },
+    {
+     "id": "PC-90049",
+     "text": "Certifying continuous families of periodic binary discs by exact Bernstein subdivision",
+     "status": "Grade C",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/6c2e6fcd11d6ecbbb10d6ead147e0580f26b3c00/verifiers/PC-090049",
+     "sub": "Packings & point configurations"
+    },
+    {
+     "id": "PC-90112",
+     "text": "Exact free-cluster contact counts and exhaustive small FCC comparisons",
+     "status": "Grade C",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/6c382086611ad7ad0a677d775245f1e226eade9f/verifiers/PC-090112",
+     "sub": "Packings & point configurations"
+    },
+    {
+     "id": "PC-90122",
+     "text": "Certified 4,321-point d=16 near miss (c < 0.5052508703, >56.5% excess cut) and sharp Barnes–Wall / Latin-cube insertion bounds",
+     "status": "Grade C",
+     "url": "https://github.com/hmyuuu/OP/tree/main/problems/PC-090122-kissing-d16-4321-near-miss",
+     "sub": "Packings & point configurations"
+    },
+    {
+     "id": "PC-90124",
+     "text": "Improved 842-point d = 12 near miss (c < 0.500899960641) and certified basin obstructions",
+     "status": "Grade C",
+     "url": "https://github.com/hmyuuu/OP/tree/2a072f1203dc9bd6e4e31c2204f5c69ab9b55284/problems/PC-090124-kissing-d12-842-near-miss",
+     "sub": "Packings & point configurations"
     },
     {
      "id": "PC-90142",
      "text": "The five-joint truss target is impossible, with the global minimum volume isolated",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090142-truss-five-joints",
-     "sub": "Other"
+     "sub": "Structures & polyhedra"
+    },
+    {
+     "id": "PC-90166",
+     "text": "Eight new mono-monostable polyhedra (C = 522, V = 141) and certified single-face deletion exclusions for Granaria-112 & Mikkola-112",
+     "status": "Grade B",
+     "url": "https://github.com/hmyuuu/OP/tree/main/problems/PC-090166-mono-monostable-polyhedron-bounds",
+     "sub": "Structures & polyhedra"
+    },
+    {
+     "id": "PC-90167",
+     "text": "Balanced stacks reach 4.2018681072 with 100 blocks and 9.7550584339 with 1000",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090167-block-overhang",
+     "sub": "Structures & polyhedra"
     },
     {
      "id": "Problem 25",
      "text": "Spherical codes for ten Tammes sizes, with a new best-known code for N = 400",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/Problem-25-tammes-spherical-codes",
-     "sub": "Benchmark problems"
+     "sub": "Structures & polyhedra"
     },
     {
      "id": "Issue 1774",
      "text": "Four-joint trusses cannot beat the proposed Michell cantilever threshold",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/issue-1774-truss-four-joints",
-     "sub": "Benchmark problems"
+     "sub": "Structures & polyhedra"
     }
    ]
   },
@@ -5842,7 +5849,7 @@ window.RESULTS = {
    "name": "Biophysics & interdisciplinary",
    "nav": "Biophysics",
    "intro": "Rivers, clouds and light harvesting.",
-   "accepted": 12,
+   "accepted": 11,
    "gradeA": 0,
    "featured": [
     {
@@ -5922,13 +5929,6 @@ window.RESULTS = {
      "text": "An out-of-year commuter-flow test of workplace pair scaling in 182 Massachusetts municipalities",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-002187-municipal-workplace-pairs",
-     "sub": "Interdisc.: other"
-    },
-    {
-     "id": "PC-90191",
-     "text": "A stronger feedback converse by integrating the two-sign information metric",
-     "status": "Grade B",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090191-feedback-metric",
      "sub": "Interdisc.: other"
     },
     {
