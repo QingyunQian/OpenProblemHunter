@@ -1,0 +1,1 @@
+deficient tuples 833 signed levels 32 cluster strictness passed
