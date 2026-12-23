@@ -1,0 +1,10 @@
+Atomic upper ceiling in millionths 1051047
+Atomic upper ceiling in millionths 1180949
+Atomic upper ceiling in millionths 1343902
+7/5 3 1 9/20 2781
+7/5 2 2 28/25 845
+17/20 3 2 28/25 10363
+17/20 4 2 28/25 3871
+17/20 5 2 28/25 2423
+17/20 6 2 28/25 1959
+33/25 2 1 999/2000 133857
