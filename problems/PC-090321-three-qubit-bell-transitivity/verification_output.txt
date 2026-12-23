@@ -1,0 +1,62 @@
+============================================================================
+CHECK 1: Theorem 1 (Canonical Weakest-Edge Identity & 2-Sym Extendibility)
+============================================================================
+  [PASS] Purity identity ||T_AB||_F^2 = 1 + 2||c||^2 - ||a||^2 - ||b||^2
+         tested on 10000 Haar 3-qubit pure states: max_err = 1.998e-15
+  [PASS] Sum identity sum_e ||T_e||_F^2 = 3: max_err = 3.553e-15
+  [PASS] Canonical edge e* achieves min_e ||T_e||_F^2 <= 1 (max = 0.99484313)
+  [PASS] Explicit pure two-sided 2-symmetric extension of tau_3 is |W_3><W_3| (err < 1e-14)
+  [PASS] Explicit IVT two-sided 2-symmetric extensions verified on 200 Haar states (400 sides):
+         min_eig = -4.129e-16, max_sym_err = 1.803e-15, max_marg_err = 9.992e-16
+  [PASS] Sharpness on |W_3> marginal tau_3: max_{<11|rho|11>=0} Tr(rho M_3) = 3.46410162 = 2*sqrt(3) < 4
+         => tau_3 has NO k-symmetric extension for any k >= 3 (k <= 9/4 is sharp).
+
+============================================================================
+CHECK 2: Lemma 2.1 (Minkowski Positivity), 4322 Facets & Positive Controls
+============================================================================
+  [PASS] Minkowski Positivity Lemma a_z^2 + ||T^T x_A||^2 <= 1 (10,000 random states, ranks 1..4):
+         max LHS = 0.999999999993 <= 1
+  [PASS] I_4322^1: exact deterministic local bound = 0 (24/128 saturating vertices)
+  [PASS] I_4322^2: exact deterministic local bound = 0 (26/128 saturating vertices)
+  [PASS] I_4322^3: exact deterministic local bound = 0 (24/128 saturating vertices)
+  [PASS] Exact correlator identities vs direct Born rule (200 random states): max_err = 6.661e-16
+  [PASS] Positive control I_4322^3 on |Phi^+>: 0.4364916731 == (sqrt(15)-3)/2 (err < 1e-13)
+  [PASS] Positive control I_4322^1 on |Phi^+>: 0.2320508076 == sqrt(3)-3/2 > 0
+  [PASS] Positive control I_4322^2 on |Phi^+>: 0.2223534806 > 0 (exact violation)
+
+============================================================================
+CHECK 3: Theorem 2A — Complete Exact Certification of I_4322^3 <= 0
+============================================================================
+  [PASS] Region 1 (alpha >= d, delta = 0): exact rational SOS identities verified (residual = 0/1)
+  [PASS] Region 2A (alpha in [-d, d]) SW : EXACT INTEGER BERNSTEIN min = 0 >= 0 (shape=(7, 4, 4), depth=0, 1 box, exact Fraction err=0/1)
+  [PASS] Region 2A (alpha in [-d, d]) RW2: EXACT INTEGER BERNSTEIN min = 0 >= 0 (shape=(13, 7, 7), depth=0, 1 box, exact Fraction err=0/1)
+  [PASS] Region 2A (alpha in [-d, d]) P  : EXACT INTEGER BERNSTEIN min = 0 >= 0 (shape=(25, 13, 13), depth=0, 1 box, exact Fraction err=0/1)
+  [PASS] Region 2B (alpha in [-1, -d]) SW : EXACT INTEGER BERNSTEIN min = 0 >= 0 (shape=(7, 4, 4), depth=0, 1 box, exact Fraction err=0/1)
+  [PASS] Region 2B (alpha in [-1, -d]) RW2: EXACT INTEGER BERNSTEIN min = 0 >= 0 (shape=(13, 7, 7), depth=0, 1 box, exact Fraction err=0/1)
+  [PASS] Region 2B (alpha in [-1, -d]) P  : EXACT INTEGER BERNSTEIN min = 0 >= 0 (shape=(25, 13, 13), depth=0, 1 box, exact Fraction err=0/1)
+  [PASS] Direct stress test of I_4322^3 (5,000 random ||T||_F<=1 states, exact Alice opt):
+         max(AB) = -0.0961211217, max(BA) = -0.0655674641 (<= 0)
+
+============================================================================
+CHECK 4: Theorem 2B — Triangle Perimeter Lemma & Centered I_4322^{1,2}
+============================================================================
+  [PASS] Triangle Perimeter Lemma sum_{i<j} ||T(v_i-v_j)|| <= 4 ||T||_F (20,000 random tests):
+         max ratio = 3.9033199917 <= 4 (sharp at right-angled / collinear triangles)
+  [PASS] Centered I_4322^1 (c <= 1/2, 5,000 states, exact Bob opt):   max = -0.0563123551 <= 0
+  [PASS] Centered I_4322^2 (d <= 1/3, 5,000 states, exact Alice opt): max = -0.0521767075 <= 0
+
+============================================================================
+CHECK 5: Theorem 3 — Correlation Polytope P(v_W), tau_3 & Rank-2 Barrier
+============================================================================
+  [PASS] Hirsch et al. 2017 (v_W=0.6829): tau_3 gauge = 0.95951893 < 1 (lam = [0.0000, 0.4714, 0.4881])
+  [PASS] Designolle et al. 2023 (v_W=11/16): tau_3 gauge = 0.95625301 < 1 (lam = [0.0000, 0.4714, 0.4848])
+  [PASS] Exact rational inequality: gauge(tau_3) = 16/33 + sqrt(2)/3 < 1  <=>  2 < (17/11)^2 = 289/121
+  [INFO] Haar 3-qubit pure states (10000 samples): 92.79% have canonical edge e* in P(11/16) (max_g=1.0588)
+  [PASS] Spherical-integral bound g_NV: (1,0,0)->1.0000, (1/sqrt2,1/sqrt2,0)->1.1107 (pi/(2sqrt2)), (1/sqrt3)^3->1.1547 (2/sqrt3)
+  [PASS] Rank-2 kernel barrier verified on tau_3 for ALL eta < 1:
+         isotropic xi=I/2:    <11|sigma|11> = -(1-eta)/(6*eta) < 0
+         pure xi=|0><0|:      det_{01,10}(sigma) = -(1-eta)/(9*eta^2) < 0
+
+============================================================================
+ALL VERIFICATION CHECKS PASSED WITH ZERO ERRORS!
+============================================================================
