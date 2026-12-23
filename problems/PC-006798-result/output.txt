@@ -1,0 +1,1 @@
+Factor exponents, Gaussian and both one-electron circle averages passed
