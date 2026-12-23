@@ -1,0 +1,1 @@
+30 heterogeneous mixtures passed derivative, entropy and endpoint checks
