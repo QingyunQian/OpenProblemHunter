@@ -1,4 +1,28 @@
-# PC-7465 | Boundary coefficients from a dual of ordinary factorization
+# Factorization duals on the subspace regular along a deformation
+
+## Revised result
+
+The dual Laurent rule applies after intersecting the pole space with the local ring at the generic curve point. For cuts the regularity test is applied to the summed form. An explicit five-gluon system illustrates why individual basis jets can fail.
+
+### Correction to the domain of both jet formulas
+
+Use the irreducible coordinate domain $R$ of the chosen generic component, a finite affine chart, and the prime $\mathfrak p$ of the closure of the test curve. All data for the algorithm are exact effective polynomials or rational functions. The tree dimension $4-n$ assumes dimensionless couplings. If all chosen denominators avoid $\mathfrak p$, the termwise formulas below apply directly. Otherwise take common denominator $D$ and numerator $N$ **on the ambient component**, before restriction. The precise test is
+$$
+N\in (D)R_{\mathfrak p}\quad\Longleftrightarrow\quad ((D):N)\not\subseteq\mathfrak p.
+$$
+Indeed a witness $h\notin\mathfrak p$ yields $hN=gD$, hence a valid restriction $g/h$. To compute the regular subspace of a finite ansatz, take a primary decomposition of $(D)$ in $R$ and intersect only components whose radicals are contained in $\mathfrak p$. This is the contraction of the localized ideal: each other component contains a power of a unit of the localization. Set the normal form of $N$ modulo this intersection to zero. These are linear conditions on ansatz coefficients. For each basis element of their kernel find the witness by ideal quotient with representations. Use this reduced basis for both the finite factorization matrix and the Laurent row. Injectivity is preserved on restriction to a subspace.
+
+For the cut first reconstruct the tree coefficients by finite channel matching in generic variables. Pull to a generically transverse cut chart where all needed factors are rational, multiply the residue Jacobian and state/color factors there, and form a common numerator for the **sum**. Apply the same quotient test to the coefficient of the ordered differential. If the generic cut itself lies in a constituent pole, first combine on the ambient chart before taking the cut residues and require that these exist. No prescription for an undefined product of distributions is implied. A failure of the regularity test means no regular specialization by this rule. After successful restriction write the resulting differential as $w^{a-b}u(w)/v(w)\,dw$, $u(0)v(0)\ne0$, including the coordinate Jacobian in the orders. A zero numerator gives no pole. Otherwise the order is $\max(0,b-a)$ and only terms through $b-a-1$ of the unit quotient can affect a residue. Compute by triangular series division. No jet of a pole identically containing the curve is evaluated.
+
+### Five gluons
+
+Take $A=\langle12\rangle^4/\prod_i\langle i,i+1\rangle$ and the trial space $(A,A s_{34}/s_{12})$. This two-column example contains the MHV solution. In the holomorphic cyclic ansatz the degree-four numerator is forced by the two negative weights. On $[21]=0$ at generic angles, the factorization residue is zero (the two negative legs require the holomorphic three-point vertex, leaving a one-negative four-point amplitude). Normalize the residue of the second column to one. On $\langle45\rangle=0$ write $\lambda_4=a\lambda_P,\lambda_5=b\lambda_P$. The positive-pair splitting factor after stripping this pole is $1/(ab)$ multiplying the four-point MHV seed, exactly the first column residue by substitution. Normalize by it. At a generic sample with $s_{34}/s_{12}=r$ the rows are $(0,1),(1,r)$ and the data are $(0,1)^t$. Thus the coefficients are $(1,0)^t$.
+
+Now use the reviewer's angle spinors $(1+z,0),(-z,1),(1,2),(1,3),(1,4)$ and square spinors $(1,0),(1,0),(-1,1),(-1,-2),(1,1)$. Here the first condition for regularity eliminates column two because $[21]$ vanishes identically. On the one-dimensional regular space the dual row for the second channel is $-3/16$, since
+$$
+-A(1/w)/w=-(1+w)^2/[4w^2(2+w)] .
+$$
+Thus the double pole and its residue are fixed even here. [Zhou and Qiao, §II and n.3](https://arxiv.org/abs/1410.5042) already reconstruct rational amplitudes by global factorization. The distinction is computing a specified functional by the transposed system and restricting that functional to a computable regular subspace. Neither uniqueness by factorization nor the MHV amplitude is claimed as new.
 
 We give an on-shell prescription. It can use many finite channels to compute one coefficient at infinity. In particular it need not be local on a single subdiagram. It works even when **none** of the physical channels moves under the shift being studied.
 
@@ -35,7 +59,7 @@ For four external gluons or gravitons use an auxiliary good BCFW shift at the **
 
 ## 2. The boundary rule
 
-Let $\phi_i$ be any of the finite basis functions above. At a proposed infinity use $w=1/z$ and expand each $-\phi_i(p(1/w))/w$ in the specified external data. Denote the row of coefficients of $w^j$ by $b_j$. Solve once for a left inverse $L$ of $F$ on its image by independent rows. Then the answer at each negative order is
+Let $\phi_i$ be any of the finite basis functions above. At a proposed infinity use $w=1/z$ and on the regular subspace described above expand each $-\phi_i(p(1/w))/w$ in the specified external data. Denote the row of coefficients of $w^j$ by $b_j$. Solve once for a left inverse $L$ of $F$ on its image by independent rows. Then the answer at each negative order is
 $$
  \boxed{\quad c_j=(b_j L)\,\mathcal R,\qquad j<0,\quad} \tag{1}
 $$
@@ -77,6 +101,8 @@ $$
 Indeed the angle denominators of the two trees are $u(x+u)$ and $-u(a-x)(b-a)(x+u-b)$ up to crossing conventions. Thus the pole is fourth order for generic $x,a,b$. The residue is the third $u$ derivative of the displayed regular fraction at zero divided by $3!$, times $dx$ with the same normalization. It is generically nonzero: its fourth-order pole in $x-b$ can arise only from differentiating $1/(x+u-b)$ three times and the remaining numerator at $x=b$ is $2b^4(a-b)^4$. Dropping the cut measure would give a different derivative.
 
 The prescription allows arbitrary multiplicities, helicities and loop orders within these cut and deformation classes. It does not reconstruct an off-shell integrand from incomplete cuts or make a universal local factorization claim at infinity.
+
+[Revision checks](revision_check.py) · [Expected output](revision_output.txt) · [Revision record](trace/revision.jsonl)
 
 ## Contributors
 

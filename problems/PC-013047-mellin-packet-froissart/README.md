@@ -1,4 +1,19 @@
-# PC-13047 | A finite-curvature Froissart bound for dilation packets
+# A conditional partial-wave bound and an obstruction to packet convergence
+
+## Revised result
+
+The truncation is conditional. An exchange term with nonzero imaginary-power coefficient obstructs a width-independent packet limit. The heat-kernel estimate is purely a resolution bound. No interacting de Sitter Froissart theorem or uniform flat limit is established.
+
+### A test of the missing packet hypothesis
+
+[The exchange expressions, eqs. (4.91)–(4.92)](https://arxiv.org/abs/2404.05712) include a nonanalytic principal-series contribution even with the indicated zero choice of the homogeneous parameter. Test a nonzero coefficient of $P^{2i\mu}$, $\mu>0$, against a wavepacket with constant probability density on the three-ball of radius $\epsilon$ in total momentum. Its matrix element is multiplied by
+$$
+3\epsilon^{-3}\int_0^\epsilon P^{2+2i\mu}\,dP
+=\frac{3\epsilon^{2i\mu}}{3+2i\mu}.
+$$
+Smooth approximations preserve nonvanishing since the multiplier has modulus one. Rescaling by $\lambda$ multiplies this by $e^{2i\mu\log\lambda}$. The conjugate term gives the other harmonic. Both coefficients must vanish in a convergent finite sum at this frequency: use sequences differing by arbitrary fixed offsets in log width and Fourier uniqueness. This rules out the packet assumption order by order for uncancelled exchanges of this type. It does not establish failure after nonperturbative resummation. Principal-series mass alone does not ensure stable particles, see [decay in de Sitter](https://arxiv.org/abs/0812.3513) and [particle stability](https://arxiv.org/abs/2402.05999).
+
+The standard Froissart truncation below takes as inputs the analogues of Martin's fixed transfer analyticity and Jin–Martin polynomial control. The free WKB comparison supplies neither convergence of interacting matrix elements nor bounds uniform in curvature. Even the sequence $b_\ell=1$ illustrates the resolution effect: the heat sum is of order $1/\delta$ as $\delta\downarrow0$ by summing through $\lfloor1/\sqrt\delta\rfloor$ for a lower bound. Taking $\sqrt\delta=M/p$ yields area of order $1/M^2$, whereas $M/(p\log R)$ builds in a logarithmically growing length by hand. No dynamical constraint follows from that choice.
 
 A useful high-energy observable is the absorptive part **per normalized center-of-mass dilation packet**. Here is a bound for it at fixed $H$, with an explicit angular locality assumption and a resolution-dependent version without it. The fixed-background mass assumption alone does not supply the angular hypothesis. This is a statement about on-shell transition probabilities and their forward sum. It does not assume a conserved Poincaré-patch energy or divide by a time delta function.
 
@@ -74,6 +89,8 @@ On smooth compact radial packets this converges to multiplication by the flat ce
 For a dynamical flat limit require convergence of the phase-matched compressed transition matrix elements to the flat elastic ones and uniform angular bounds with $\tau_H$ bounded below and $C_H,N$ bounded above. The spectral-window convergence then gives convergence of each fixed partial wave averaged in the window. The tail in (1) is uniformly small at fixed energy, so the forward sum also passes to the limit. The resulting bound is the usual Froissart order $\log^2 E$ for area or $E^2\log^2 E$ for forward absorptive strength. If the ellipse collapses with $H$, (1) explicitly shows why uniformity can fail. A different flat extraction from a total-energy scaling limit is studied in [2511.22623](https://arxiv.org/abs/2511.22623).
 
 **Conclusion.** The unsmeared result is a theorem with stated angular and packet assumptions. It is not an inference of an ellipse, a unitary Fock representation or a uniform flat limit for every local de Sitter model. The resolution bound needs none of the ellipse assumptions.
+
+[Revision checks](revision_check.py) · [Expected output](revision_output.txt) · [Revision record](trace/revision.jsonl)
 
 ## Contributors
 

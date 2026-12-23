@@ -1,58 +1,39 @@
-# PC-5304 | A channel-space quantization condition above the four-body threshold
+# A path expansion for a multichannel finite-volume Schur kernel
 
-We give an off-energy-shell version. It trades a minimal on-shell parametrization for a larger set of infinite-volume kernels and a particularly simple treatment of simultaneous subchannels. The theorem below states the locality and gap requirements explicitly. A physical threshold separation by itself is not a proof of a gap for an arbitrary projected Hamiltonian.
+## Revised result
 
-## Channel space
+In a regulated lattice class a linked path expansion bounds finite-volume wrapping in operator norm, including disconnected spectator pieces with a common denominator. Zeros are bracketed in Hausdorff distance on interior energy windows. This is not an on-shell or frame-covariant QCD quantization condition.
 
-Use a local massive hadron Hamiltonian representation with a UV regulator, renormalized one-particle masses and asymptotic stable species. Fix total momentum $\mathbf P$ and the internal quantum numbers. Let $P$ denote the model-space projection onto the direct sum of **entire** free channels needed on a compact energy interval $I$. Include all permitted multiplicities and internal labels, and any necessary stable bound-particle channels with double counting removed. Keep off-energy-shell relative momenta. Let $Q=1-P$. Free channel energies are $e_a(k)=\sum_j\sqrt{m_j^2+\mathbf k_j^2}$ with $\mathbf k_{n_a}=\mathbf P-\sum_{j<n_a}\mathbf k_j$. Use delta normalization with $2\omega$ factors absorbed into states. In a labelled symmetric convention use measure
+### Explicit restricted class
+
+Use a cubic lattice of unit spacing, spatial period $L$, and four conserved constituent labels. A channel is a partition into co-located composite labels, with one position per block. Equivalently repeat that position for every constituent in a block. Keep open channels $P$ including four singles and a dimer with two singles. Use any finite additional heavy channels $Q$. Distinguish internal types by a discrete flag. The configuration distance is the maximum over the four labeled constituent lattice distances and the discrete channel distance (minimum over simultaneous allowed matchings for identical particles). This is a metric on the quotient since permutations act isometrically. Balls have at most $C(1+r)^{12}$ sites. Work first on tagged particles and project to exchange symmetry at the end.
+
+Assume the Hamiltonian is built from translation-invariant local moves: a move reads and changes coordinates in a bounded cluster of diameter at most $b$, displaced at most $b$, and identity on spectators. Resolve each finite-range coefficient as a sum of such terms, including each reverse with conjugate weight. Take $QHQ=M I+V$ and suppose the absolute row and column sums **before combining moves** are at most $v$ for $V$ and $w$ for each endpoint $PHQ,QHP$, with $d=\inf_{E\in I}(M-E)>v$ on the real window. Direct $PHP$ has the same bounded-lift property. Then the gap is at least $d-v$. For example, take four independent nearest-neighbor hoppings of strength $1/10$, a single heavy copy of the four singles with the same hopping and one on-site pair interaction of strength $1/2$. Allow a local type change to that copy on particle 1 with amplitude $1/4$ and a contact dimer conversion within $P$. With $M=20$ and $E\le 8$, $v\le 24/10+1/2=2.9$ and $w=1/4$ suffice. Choosing light on-site energies zero puts four-particle states in the window. No vacuum-changing vertices occur.
+
+### Coupled propagation and sampling
+
+Eliminate the closed component by its unique resolvent. The exact box equation is the zero eigenvalue condition on
 $$
- d\mu_a=\frac{1}{S_a}\prod_{j<n_a}\frac{d^3k_j}{(2\pi)^3}
+F_L(E)=E-PH_LP-U_L(E),\quad
+U_L=PH_LQ\sum_{j\ge0}\frac{(QV_LQ)^j}{(E-M)^{j+1}}QH_LP .
 $$
-where $S_a$ is the product of identical-particle factorials and the identity kernel includes the corresponding permutation sum. Equivalently work on normalized occupation states. Use the same convention in every convolution.
+Here $V_L$ denotes the heavy hopping and interaction part. The Schur complement equivalence holds in both directions by reconstructing the eliminated component. In an arbitrary localized comparison the actual defect for a lift $J$ is $J^\dagger A_{\rm cov}-A_{\rm box}J^\dagger$. For resolvents it is sandwiched by the box and cover resolvents, by multiplying through by $E-A$. In this narrower setting one can avoid any commutator bound by expanding the paths themselves.
 
-Define the infinite-volume driving operator
+For a word of $j+2$ local moves, join labels that occur in a common cluster, including any initial or final composite blocks. Connected components permit independent simultaneous spatial translations. Fix one root per component. In infinite volume sum over intermediate positions and Fourier transform the relative input and output positions and the root displacements. **Keep the one common denominator for the word.** Disjoint components need no artificial factorization of the resolvent. For periodic sampling keep the Fourier coefficients on grid momenta, replacing each component's total-momentum conservation by its Kronecker delta. With normalized one-block waves $L^{-3/2} e^{ikx}$ each component with $n_{\rm in},n_{\rm out}$ blocks gives the factor $L^{3(1-(n_{\rm in}+n_{\rm out})/2)}$ times that delta and the relative transform. This follows by summing the root origin first. For identical constituents sum over distinct initial and final tagged representatives with their statistics signs and divide by the square root of the product of orbit sizes (omit forbidden stabilizers). This is compression by the normalized orbit vectors.
+
+Use this rule for words of length $j+2\le L/(16b)$ only, defining $U^{[L]}$. Direct terms are periodized exactly. The length restriction is part of the prescription. To see equality term by term, form a space-time graph with the four trajectories and the cluster links at each step. Between successive times at most four displacement edges and three spanning cluster edges are needed, with initial and final zero-length identifications. Each simple cycle has total length at most $7b(j+2)<L$, so a cycle closing modulo the box has zero winding. Thus lifting a root lifts its whole component consistently. Conversely reduction modulo the box and forgetting independent root origins recovers the tagged path. No conditions on proximity of *different* components are imposed: an interaction is a selected move, not a prohibition of other possible moves. This proves the Fourier rule including disconnected pieces. Reversal preserves the cutoff and gives Hermiticity.
+
+For $J_*=\lfloor L/(16b)\rfloor-2\ge0$ the omitted tail has absolute row and column sums bounded by
 $$
- U(z)=PHP-H_{0P}+PHQ(z-QHQ)^{-1}QHP .                          \tag{1}
+\varepsilon_L=\frac{w^2}{d-v}(v/d)^{J_*+1}.
 $$
-The **parameters** can be the kernels of (1) themselves, resolved into terms with spectator delta functions, with no reference to the eliminated Hamiltonian in fitting or in recovering scattering. Their definition prohibits any intermediate complete $P$ state. This is stronger than irreducibility under cutting just four lines. In particular it removes a propagating pair with two spectators. Retain terms with one or more untouched particles, and disconnected cluster kernels if induced by the elimination. No pairwise-force assumption is made.
+Schur's norm test, unitary discrete Fourier transformation and compression to the selected total momentum cannot enlarge the bound. The exact pencil has derivative $I+PH_LQ(E-QH_LQ)^{-2}QH_LP\ge I$. By min-max every ordered eigenvalue increases at speed at least one. At an exact zero the corresponding approximate eigenvalue has opposite weak signs at the two endpoints displaced by $\varepsilon_L$. At an approximate zero the exact eigenvalue is within $\varepsilon_L$ of zero and has the same bracketing property. Continuity gives two-sided distance control for roots whose brackets stay in the window. No uniqueness assertion for approximate crossings follows from this norm estimate alone.
 
-## Quantization and scattering
+### Limitations
 
-To obtain $U^{[L]}$ sample each reduced kernel at box momenta, replacing $(2\pi)^3\delta^3(k-k')$ by $L^3\delta_{kk'}$ for each independent spectator delta. Use the box measure $\prod_{j<n_a}L^{-3}/S_a$. In orthonormal matrix coordinates put a square root of the quadrature weight on each side. The quantization condition is
-$$
- 0\in\operatorname{spec}\,[E-H_{0P,L}-U^{[L]}(E)].                 \tag{2}
-$$
-With finite basis use a determinant. For channels 2 and 4 its diagonal blocks are $E-e_2-U_{22}^{[L]}$ and $E-e_4-U_{44}^{[L]}$, the off-diagonals $-U_{24}^{[L]},-U_{42}^{[L]}$. Additional open channels enlarge this very matrix. In particular the four-body sector has three independent momentum sums. A spectator delta in a two-body interaction reduces these sums before iteration. Keeping the inverse-free form (2) retains free levels at zeros of the interaction. Near an isolated crossing with energy-independent mixing $v$ it yields $(E-E_2)(E-E_4)-|v|^2=0$ in the two-state compression. Dropping either channel would miss the leading splitting.
+The stronger path hypothesis replaces a general [Combes–Thomas estimate](https://cir.nii.ac.jp/crid/1360588384233489664). The elimination is standard [Feshbach theory](https://inspirehep.net/literature/33542), see [Griesemer and Hasler on the Bach–Fröhlich–Sigal map](https://arxiv.org/abs/0704.3244), [Wu et al.](https://arxiv.org/abs/1402.4868) and [Agadjanov et al.](https://arxiv.org/abs/1603.07205). Bare Fock projections with vacuum creation allow disconnected moves at arbitrarily many sites. The gap need not be uniform and may collapse with volume. Unbounded particle multiplicity invalidates the fixed row and shell estimates. No independent bound-particle channel is added on top of the same physical states.
 
-For the infinite-volume answer solve with the **same** kernels
-$$
- T_{ab}(z;k',k)=U_{ab}(z;k',k)+
- \sum_c\int d\mu_c(l)\,
- \frac{U_{ac}(z;k',l)\,T_{cb}(z;l,k)}{z-e_c(l)} .                 \tag{3}
-$$
-Take $z=E+i0$, then $e_b(k)=E=e_a(k')$. The convention is $S=1-2\pi i\,\delta(E_f-E_i)T$ with total momentum delta restored. Remove spectator and disconnected cluster distributions for the connected amplitude and restore external relativistic state factors if desired. Hermiticity on the real interval gives $T-T^\dagger=-2\pi i T^\dagger\delta(E-H_{0P})T$ by subtracting the two boundary resolvent equations. Derivatives of $U$ enter pole normalization, not this jump.
-
-## Proof and controlled range
-
-Exact block elimination in the box gives (2) with $U_L^{\rm exact}$ defined by (1) in the box. Given a null vector $v$, the missing component is $(E-QH_LQ)^{-1}QH_LPv$. Conversely an eigenvector projects to a nonzero null vector if the eliminated block has no spectrum on $I$. The same elimination in infinite volume gives
-$P(z-H)^{-1}P=G_0+G_0TG_0$ with $G_0=(z-H_{0P})^{-1}$ and (3). These are resolvent identities, with no expansion in the coupling. Projecting onto asymptotic states assumes the standard stable-particle scattering identification in this representation.
-
-Here is a sufficient, verifiable short-range hypothesis for replacing $U_L^{\rm exact}$. After factoring untouched translations, suppose the direct local terms periodize, and the eliminated block including its endpoint vertices admits a local configuration-space regulator with the following properties.
-
-* The eliminated resolvents in the cover and box have distance at least $\delta>0$ from their spectra on $I$. The hopping has bounded weighted row and column sums with an exponential weight in configuration distance, uniformly in $L$.
-* Local patches of radius proportional to $L$ lift to the cover, allowing independent translations of separated clusters. Interior matrix elements agree under these lifts up to exponentially small tails. The number of configurations in distance shells and the number of relevant external labels grow at most polynomially, or the corresponding weighted norm estimates hold. Apply this condition to each cluster piece, with vacuum and disconnected translations removed.
-
-For clarity, the gap gives a resolvent bound $1/\delta$. Conjugate the eliminated operator by $\exp(\mu f)$ with $f$ a truncated distance function. By the weighted sums the perturbation has norm at most $C\mu$ for small $\mu$. Choose $C\mu<\delta/2$. The resolvent identity bounds the conjugated resolvent by $2/\delta$, giving exponential decay on separation. Cut both lifted resolvents off in a common patch. Their difference between inner endpoints is a product of resolvents with a commutator with the cutoff, plus the local mismatch. The commutator is a distance of order $L$ from the inner endpoints for finite-range hopping, and the longer hops cost an exponential by the same weighted estimate. Thus short paths give the periodized kernel. Contributions not captured by a local lift have a long leg. Summing the tails, with polynomial losses absorbed into a smaller exponent, gives
-$$
- \|U_L^{\rm exact}-U^{[L]}\|\le C'e^{-\mu' L}.                  \tag{4}
-$$
-Equivalently one can take exponential wrapping of the irreducible cluster kernels as the input to the channel theorem. No such estimate is imposed on propagation in $P$.
-
-For the exact pencil its derivative is $1+PH_LQ(E-QH_LQ)^{-2}QH_LP\ge1$ on $P$. Ordered eigenvalues therefore cross zero with slope at least one in the min-max sense. Equation (4) brackets the ordered zero crossings to the same exponential accuracy away from the ends of $I$, including near degeneracies. This proves retention of all power laws. No expansion in $E-E_{\rm threshold}$ occurs.
-
-If an eliminated pole lies in the interval, expose that degree of freedom as a new block, or retain the full exact box block equation. Discarding a singular Schur complement can lose states. For massless exchange, nonlocal sharp cutoffs or missing thresholds one must keep additional wrapping terms. A continuum use requires matched kernels and control of (4) in the regulator limit. The construction does not establish such uniformity for arbitrary microscopic QCD projections. This is the limitation of the off-shell approach.
-
-For comparison see [relativistic three-body quantization](https://arxiv.org/abs/1408.5933), [coupled two and three channels](https://arxiv.org/abs/1701.07465) and [perturbative four-pion effects](https://arxiv.org/abs/2603.23609). The present formulation addresses the unrestricted channel matrix under the explicit short-range conditions, without reducing it to a minimal four-hadron on-shell kernel.
+[Revision checks](revision_check.py) · [Expected output](revision_output.txt) · [Revision record](trace/revision.jsonl)
 
 ## Contributors
 
