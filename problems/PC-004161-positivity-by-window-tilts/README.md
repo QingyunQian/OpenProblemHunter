@@ -1,8 +1,8 @@
 # PC-4161 | Positivity from finite configuration tilts
 
-**Yes.** Under the all-cluster no-isolated-points hypothesis of PC-4161, almost surely every cluster overlap of two independent pure draws from the same sampled Gibbs state is nonnegative. The overlap spectrum can be arbitrary. In fact indecomposability is unnecessary.
+**Yes.** Under the all-cluster no-isolated-points hypothesis of PC-4161, almost surely every cluster overlap of two independent pure draws from the same sampled Gibbs state is nonnegative. The overlap spectrum can be arbitrary. In fact indecomposability is unnecessary. **Scope note:** finite-range models, including the nearest-neighbor Edwards–Anderson model, are **not** covered by this result, because the proof requires the marginal coupling law on **every** nonempty finite subset $X\subset\mathbb{Z}^d$ to have support without isolated points.
 
-We use the mixed model of [Read, §II and the positivity question around p. 58](https://arxiv.org/pdf/2406.13071). In particular the coupling law on **each nonempty finite set** has support without isolated points. This matters for symmetric differences of translated clusters. A deterministic zero coupling would have singleton support, so this is not a nearest-neighbor-only theorem.
+We use the mixed model of [Read, §II and the positivity question around p. 58](https://arxiv.org/pdf/2406.13071). In particular the coupling law on **each nonempty finite set** has support without isolated points. This matters for symmetric differences of translated clusters. A deterministic zero coupling has singleton support $\{0\}$ (an isolated point), so finite-range models—including the nearest-neighbor Edwards–Anderson model—are excluded from the hypotheses of the theorem.
 
 [PC-4160 #1810](https://github.com/OpenRSI-Foundation/physics-commons/issues/1810) and [review #1818](https://github.com/OpenRSI-Foundation/physics-commons/issues/1818) use finite probes and obtain much more structure under Gaussian-component assumptions. Here we prove the sign assertion under the weaker support assumption, directly from [Panchenko's uniform form of Talagrand positivity, Theorem 1](https://arxiv.org/pdf/0708.2453). The key is to leave the Gaussian perturbation on the **finite configuration vectors**, and transfer only the limiting event. We do not need a Gaussian component in the disorder or a cascade theorem.
 
@@ -63,4 +63,4 @@ Take a countable intersection over rational thresholds and clusters and use the 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver<br>
 Huai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver
 
-Text licensed under CC BY 4.0. See the [research record](trace/log.md).
+Text licensed under CC BY 4.0. See the [redacted session record](trace/session_trajectory_redacted.jsonl) and [research log](trace/log.md).

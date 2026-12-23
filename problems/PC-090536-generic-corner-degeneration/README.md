@@ -67,4 +67,4 @@ Run **python3 check.py**. It brackets each two-thirds power using integer cubes 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver<br>
 Huai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver
 
-Text and original data under CC BY 4.0. Code under Apache-2.0. External sources retain their respective terms. The trajectory records selected commands and results in UTC with third-party excerpts and unrelated material omitted.
+Text and original data under CC BY 4.0. Code under Apache-2.0. External sources retain their respective terms. See the [redacted original session record](trace/session_trajectory_redacted.jsonl), [trajectory notes](trace/log.md), and standalone [`check.py` event record](trace/events.jsonl).

@@ -58,12 +58,12 @@ Multiply by a smooth cutoff in $y-T(x)$ equal to one near zero and supported in 
 
 ## 3. Sharp smoothing on a compact patch
 
-Let $h$ be a smooth nonnegative subdensity supported in a compact patch off zero with $\sqrt h\in H^1$. Let $k$ be a smooth probability density positive in a ball, zero outside its closure, with smooth square root. Write $k_\delta(v)=\delta^{-3}k(v/\delta)$ and $H_\delta=h*k_\delta$. The joint density
+Let $h$ be a smooth nonnegative subdensity supported in a compact patch off zero with $\sqrt h\in H^1$. Let $k$ be a smooth probability density positive in the open ball $B_R(0)$, zero outside its closure $\overline{B_R(0)}$, with $\sqrt k\in C_c^\infty(\mathbb R^3)$. Write $k_\delta(v)=\delta^{-3}k(v/\delta)$ and $H_\delta=h*k_\delta$. The joint density
 $$
- g_\delta(x,z)=h(x)h(z)\int
+ g_\delta(x,z)=h(x)h(z)\int_{\{H_\delta(w)>0\}}
  \frac{k_\delta(w-x)k_\delta(w-z)}{H_\delta(w)}\,dw \tag{3}
 $$
-has both marginals $h$ by direct integration. Zero denominators contribute zero. Equivalently mix two independent posterior draws with the observation measure $H_\delta(w)dw$. Its support has $|x-z|\le 2R\delta$ for kernel radius $R$. Let $p_\delta$ be the pushforward by $(x,z)\mapsto(x,T(z))$. Its marginals are $h$ and $T_\#h$. Set
+has both marginals $h$ by direct integration, with the convention that the integrand is zero outside the open set $\Omega_\delta^+=\{w\in\mathbb R^3: H_\delta(w)>0\}$ (since $\int h(x)\int_{\{H_\delta=0\}}k_\delta(w-x)\,dw\,dx=\int_{\{H_\delta=0\}}H_\delta(w)\,dw=0$). Equivalently mix two independent posterior draws with the observation measure $H_\delta(w)dw$. Its support has $|x-z|\le 2R\delta$ for kernel radius $R$. Let $p_\delta$ be the pushforward by $(x,z)\mapsto(x,T(z))$. Its marginals are $h$ and $T_\#h$. Set
 $$
  l(q)=\int k(v)k(v-q)\,dv,\qquad
  M=I+A^{-1}A^{-t},\quad K=A^t C_y A .
@@ -76,12 +76,41 @@ $$
  \tfrac12\int q^t K(x)q\,l(q)\,dq\right]dx . \tag{4}
 $$
 
-**Interior calculation.** In coordinates $q=(z-x)/\delta$ write $a_\delta=\delta^3 g_\delta(x,x+\delta q)$. Its formula is
+**Interior calculation, regularization, and Lipschitz regularity across $|q|=2R$.** In coordinates $q=(z-x)/\delta$ write $a_\delta(x,q)=\delta^3 g_\delta(x,x+\delta q)$. Its formula is
 $$
- a_\delta=h(x)h(x+\delta q)\int
+ a_\delta(x,q)=h(x)h(x+\delta q)\int
  \frac{k(v)k(v-q)}{H_\delta(x+\delta v)}\,dv.
 $$
-On compact subsets of $h(x)>0$ denominators are bounded below for small $\delta$, uniformly on the kernel support. There $a_\delta\to h(x)l(q)$ with first derivatives. The scaled gradients of the square root in the original $x,z$ slots, after absorbing the volume factor, are
+Let $U_0\subset\subset\{h>0\}$ be an open set with $\overline{U_0}\subset\{h>0\}$, so $h\ge c_0>0$ on an $r_0$-neighborhood of $U_0$. For $0<\delta<r_0/(2R)$, whenever $x\in U_0$, $|v|\le R$, and $|q|\le 2R$, both $h(x+\delta q)$ and $H_\delta(x+\delta v)$ are bounded below by $c_0$. Define
+$$
+ f_\delta(x,q;v)=\sqrt{\frac{h(x)h(x+\delta q)}{H_\delta(x+\delta v)}}\,\sqrt{k(v)}\,\sqrt{k(v-q)},
+$$
+so that $\sqrt{a_\delta(x,q)}=\|f_\delta(x,q;\cdot)\|_{L^2(dv)}$. Because $\sqrt k\in C_c^\infty(\mathbb R^3)$ vanishes identically outside $|v|<R$ and $|v-q|<R$, the function $f_\delta$ is smooth on $U_0\times\mathbb R^3\times\mathbb R^3$, is supported in $\overline{B_{2R}(0)}\times\overline{B_R(0)}$ in $(q,v)$, and has uniformly bounded first derivatives in $(x,q)$ for small $\delta$. By the reverse triangle inequality in $L^2(dv)$,
+$$
+ \big|\sqrt{a_\delta(x_1,q_1)}-\sqrt{a_\delta(x_2,q_2)}\big|
+ \le \|f_\delta(x_1,q_1;\cdot)-f_\delta(x_2,q_2;\cdot)\|_{L^2(dv)},
+$$
+so $\sqrt{a_\delta}$ is **Lipschitz on $U_0\times\mathbb R^3$**, including across the boundary sphere $|q|=2R$. Hence $\sqrt{a_\delta}\in W^{1,\infty}(U_0\times\mathbb R^3)$ has **no boundary contribution at $|q|=2R$** to its weak derivative, and its weak gradient vanishes almost everywhere on $\{|q|\ge 2R\}$ (where $a_\delta\equiv 0$).
+
+To justify the derivative-norm bound where $a_\delta$ can vanish, regularize for $\varepsilon>0$ by
+$$
+ u_\varepsilon(x,q)=\sqrt{\|f_\delta(x,q;\cdot)\|_{L^2(dv)}^2+\varepsilon^2}=\sqrt{a_\delta(x,q)+\varepsilon^2}\in C^\infty(U_0\times\mathbb R^3).
+$$
+Differentiating under the integral sign and applying Cauchy–Schwarz in $L^2(dv)$ gives, for every coordinate derivative $\partial\in\{\partial_{x_j},\partial_{q_j}\}$,
+$$
+ |\partial u_\varepsilon(x,q)|
+ =\left|\frac{\int_{\mathbb R^3} f_\delta(x,q;v)\,\partial f_\delta(x,q;v)\,dv}{\sqrt{\|f_\delta(x,q;\cdot)\|_{L^2(dv)}^2+\varepsilon^2}}\right|
+ \le \frac{\|f_\delta\|_{L^2(dv)}\,\|\partial f_\delta\|_{L^2(dv)}}{\sqrt{\|f_\delta\|_{L^2(dv)}^2+\varepsilon^2}}
+ \le \|\partial f_\delta(x,q;\cdot)\|_{L^2(dv)}.
+$$
+As $\varepsilon\downarrow 0$, $u_\varepsilon\to\sqrt{a_\delta}$ uniformly on $U_0\times\mathbb R^3$, while $\{\nabla_{x,q}u_\varepsilon\}$ is uniformly bounded in $L^2(D)$ on every bounded open $D\subset U_0\times\mathbb R^3$. Passing to a weak $L^2(D)$ limit identifies the distributional gradient $\nabla_{x,q}\sqrt{a_\delta}$, and weak lower semicontinuity on arbitrary measurable subsets $B\subset U_0\times\mathbb R^3$ yields
+$$
+ |\partial\sqrt{a_\delta}(x,q)|^2\le \int_{\mathbb R^3}|\partial f_\delta(x,q;v)|^2\,dv
+ \qquad\text{for a.e. }(x,q)\in U_0\times\mathbb R^3,
+$$
+and summing over coordinates gives $|\nabla_{x,q}\sqrt{a_\delta}|^2\le\int_{\mathbb R^3}|\nabla_{x,q}f_\delta|^2\,dv$ a.e., uniformly bounded on $U_0\times\overline{B_{2R}(0)}$ and zero for $|q|>2R$. The identical argument with $f(q;v)=\sqrt{k(v)}\sqrt{k(v-q)}$ shows that $\sqrt l$ is Lipschitz across $|q|=2R$ with $|\nabla\sqrt l(q)|^2\le\int k(v)|\nabla\sqrt k(v-q)|^2\,dv$ a.e.
+
+On $U_0\times\{|q|<2R\}$, both $a_\delta$ and $l$ are strictly positive and smooth, and $a_\delta\to h(x)l(q)$ together with its first derivatives pointwise. The scaled gradients of the square root in the original $x,z$ slots, after absorbing the volume factor, are
 $$
  \delta\nabla_x\sqrt{a_\delta}-\nabla_q\sqrt{a_\delta},\qquad
  \nabla_q\sqrt{a_\delta}.
@@ -91,16 +120,38 @@ $$
  DT(z)^{-t}\left(\nabla_q\sqrt{a_\delta}-
  \tfrac\delta2\sqrt{a_\delta}\,\nabla\log|\det DT(z)|\right),
 $$
-where the gradient of the log determinant is in $z$. These expressions converge almost everywhere on this interior to the two terms giving the kinetic form in (4). To justify integration even near zeros of $l$, write $\sqrt{a_\delta}$ as the $L^2(dv)$ norm of the square root of the integrand including the prefactors. Its first derivatives are bounded by the corresponding derivative norms, uniformly bounded on that interior by smoothness of $\sqrt k$ and the positive lower bounds. Outside $|q|<2R$ both kernels have no common interior. This proves dominated convergence. Also $\delta^{-2}W(x,T(x+\delta q))\to q^t K(x)q/2$ uniformly on the compact patch for bounded $q$.
+where the gradient of the log determinant is in $z$. These expressions converge pointwise on $U_0\times\{|q|<2R\}$ to the two terms giving the kinetic form in (4), vanish a.e. on $\{|q|\ge 2R\}$ (with no boundary term on $|q|=2R$), and are dominated uniformly in small $\delta$ by a constant multiple of $\mathbf{1}_{|q|\le 2R}$. Dominated convergence gives the kinetic limit on $U_0$. Also $\delta^{-2}W(x,T(x+\delta q))\to q^t K(x)q/2$ uniformly on the compact patch for bounded $q$.
 
-**No kinetic loss at patch edges.** For a set $E$ of $x$ values and $E^a$ its closed $a$-neighborhood, the mixture in (3) and Cauchy–Schwarz give
+**Global $H^1$ regularity via difference quotients and no kinetic loss at patch edges.** Because $H_\delta$ can vanish outside $\Omega_\delta^+$, we prove $\sqrt{g_\delta}\in H^1(\mathbb R^6)$ and the localized bound (5) via difference quotients rather than differentiating under the integral sign. Write $\sqrt{g_\delta(x,z)}=\|\Phi_\delta(x,z;\cdot)\|_{L^2(\Omega_\delta^+)}$ with
+$$
+ \Phi_\delta(x,z;w)=\mathbf{1}_{\Omega_\delta^+}(w)\frac{\sqrt{h(x)k_\delta(w-x)}\,\sqrt{h(z)k_\delta(w-z)}}{\sqrt{H_\delta(w)}}.
+$$
+For any coordinate unit vector $e_j$ ($j=1,2,3$) and nonzero shift $t\in\mathbb R\setminus\{0\}$, set $D_{x_j}^t u(x,z)=(u(x+te_j,z)-u(x,z))/t$. By the reverse triangle inequality in $L^2(\Omega_\delta^+,dw)$,
+$$
+ \big|D_{x_j}^t\sqrt{g_\delta}(x,z)\big|^2
+ \le \int_{\Omega_\delta^+}\big|D_{x_j}^t\big(\sqrt{h(x)}\sqrt{k_\delta(w-x)}\big)\big|^2
+ \frac{h(z)k_\delta(w-z)}{H_\delta(w)}\,dw.
+$$
+Integrating first over $z\in\mathbb R^3$ by Tonelli gives $\int_{\mathbb R^3}\frac{h(z)k_\delta(w-z)}{H_\delta(w)}\,dz=1$ for every $w\in\Omega_\delta^+$, so the potentially singular denominator $H_\delta(w)$ cancels identically before sending $t\to 0$. Applying the discrete product rule
+$$
+ D_{x_j}^t\big(\sqrt{h(x)}\sqrt{k_\delta(w-x)}\big)
+ =\big(D_j^t\sqrt{h}(x)\big)\sqrt{k_\delta(w-x-te_j)}
+ +\sqrt{h(x)}\,D_{x_j}^t\big(\sqrt{k_\delta(w-\cdot)}\big)(x),
+$$
+using $(a+b)^2\le 2a^2+2b^2$, enlarging $\Omega_\delta^+$ to $\mathbb R^3$, integrating $w$ via $\int k_\delta=1$ and translation invariance, and invoking the standard $L^2$ difference-quotient bound $\|D_j^t v\|_{L^2(\mathbb R^3)}\le\|\partial_j v\|_{L^2(\mathbb R^3)}$ for $v\in H^1(\mathbb R^3)$ yields, for every measurable set $E\subset\mathbb R^3$ and every $t\ne 0$,
+$$
+ \sum_{j=1}^3\int_{x\in E}\int_{\mathbb R^3}\big|D_{x_j}^t\sqrt{g_\delta}(x,z)\big|^2 dx\,dz
+ \le 2\int_{\mathbb R^3}|\nabla\sqrt h|^2
+ + 2\delta^{-2}\!\left(\int_{\mathbb R^3}|\nabla\sqrt k|^2\right)\int_E h.
+$$
+Taking $E=\mathbb R^3$ gives a uniform $L^2(\mathbb R^6)$ bound on $D_{x_j}^t\sqrt{g_\delta}$ independent of $t$, and by symmetry $g_\delta(x,z)=g_\delta(z,x)$ the same bound holds for $D_{z_j}^t\sqrt{g_\delta}$. Since $\iint g_\delta=\int h<\infty$, the difference-quotient characterization of Sobolev spaces yields $\sqrt{g_\delta}\in H^1(\mathbb R^6)$, with $D_{x_j}^t\sqrt{g_\delta}\to\partial_{x_j}\sqrt{g_\delta}$ and $D_{z_j}^t\sqrt{g_\delta}\to\partial_{z_j}\sqrt{g_\delta}$ strongly in $L^2(\mathbb R^6)$ as $t\to 0$. Letting $t\to 0$ in the localized bound above gives the $\nabla_x$ contribution on $E\times\mathbb R^3$. For $\nabla_z\sqrt{g_\delta}$, because $g_\delta(x,z)=0$ whenever $|x-z|>2R\delta$, Stampacchia's lemma implies $\mathbf{1}_{x\in E}|\nabla_z\sqrt{g_\delta}|^2\le \mathbf{1}_{z\in E^{2R\delta}}|\nabla_z\sqrt{g_\delta}|^2$ a.e., where $E^a$ denotes the closed $a$-neighborhood of $E$. Applying the symmetric bound on $z\in E^{2R\delta}$, summing the $x$- and $z$-estimates, and multiplying by $\delta^2$ gives
 $$
  \delta^2\int_{x\in E} (|\nabla_x\sqrt{g_\delta}|^2+
  |\nabla_z\sqrt{g_\delta}|^2)\,dx\,dz
  \le 4\delta^2\int|\nabla\sqrt h|^2+
  4\left(\int|\nabla\sqrt k|^2\right)\int_{E^{2R\delta}} h . \tag{5}
 $$
-Indeed for the first derivative apply the gradient inequality for a mixture and differentiate only $\sqrt{h(x)k_\delta(w-x)}$, as the posterior normalization depends on $w$ alone. Integrating the other posterior gives one. The product rule squared costs a factor two. For the second derivative replace the restriction by $z\in E^{2R\delta}$ before integrating out the first posterior and use the same estimate. This norm inequality also gives weak Sobolev derivatives by viewing the square root as a Hilbert-space norm. All coordinate change factors on the patch are bounded and the Jacobian correction has scaled squared norm $O(\delta^2)$.
+All coordinate change factors on the patch are bounded and the Jacobian correction has scaled squared norm $O(\delta^2)$.
 
 Apply (5) to $E=\{h\le\tau\}$. First send $\delta$ to zero with $\tau>0$ fixed. The limiting upper bound for this part is at most a patch constant times $\int_{h\le\tau}h$, tending to zero as $\tau\downarrow0$. The potential part has the same control directly from its uniform bound and the first marginal. This finishes (4).
 
@@ -121,17 +172,62 @@ by the norm inequality. The right side and $l_R$ have Gaussian envelopes. Thus b
 
 ## 5. A bound independent of the cutoff for the remainder
 
-Suppose the unused part of the first marginal is $h_0\le\mu$ and put $h_1=T_\#h_0\le\mu$. Assume both square roots have finite Dirichlet integral, as arranged below. Write $m_0=\int h_0=\int h_1$. Start with the graph subplan $(x,T(x))_\# h_0$, meaning the law of $(x,T(x))$ with $x$ of density $h_0$. In each physical coordinate independently, given its old value $a$, draw $w$ with density $k_\delta(w-a)$, then draw $a'$ with posterior density
+Suppose the unused part of the first marginal is $h_0\le\mu$ and put $h_1=T_\#h_0\le\mu$. Assume both square roots have finite Dirichlet integral, as arranged below. Write $m_0=\int h_0=\int h_1$. Fix a single smooth compact probability kernel $k$ positive on $B_1(0)$, vanishing outside $\overline{B_1(0)}$, with $\sqrt k\in C_c^\infty(\mathbb R^3)$, and set $k_\delta(v)=\delta^{-3}k(v/\delta)$. Define the convolved marginals $H_{i,\delta}=h_i*k_\delta$ ($i=0,1$), the joint observation density of the graph subplan $(x,T(x))_\#h_0$,
 $$
- \frac{h_i(a') k_\delta(w-a')}{(h_i*k_\delta)(w)}.
+ \nu_\delta(w_0,w_1)=\int_{\mathbb R^3} h_0(x)\,k_\delta(w_0-x)\,k_\delta(w_1-T(x))\,dx,
 $$
-Here a single fixed smooth compact kernel of radius one suffices. Each new marginal is exactly $h_i$, and each displacement is at most $2\delta$. Call the new joint density $p_{0,\delta}$. Its support stays off collisions for $4\delta<d_*/2$. The same product-rule estimate as in (5), now mixing over the two possibly correlated observations and using their individual marginals, gives
+and the open positivity set
+$$
+ \Omega_\delta=\big\{(w_0,w_1)\in\mathbb R^3\times\mathbb R^3:\ H_{0,\delta}(w_0)>0,\ H_{1,\delta}(w_1)>0\big\}.
+$$
+By Tonelli's theorem and $h_1=T_\#h_0$, the marginals of $\nu_\delta$ are
+$$
+ \int_{\mathbb R^3}\nu_\delta(w_0,w_1)\,dw_1 = H_{0,\delta}(w_0),\qquad
+ \int_{\mathbb R^3}\nu_\delta(w_0,w_1)\,dw_0 = H_{1,\delta}(w_1).
+$$
+In particular, $\nu_\delta(w_0,w_1)=0$ identically outside $\Omega_\delta$: if $H_{0,\delta}(w_0)=0$ then $h_0(x)k_\delta(w_0-x)=0$ for a.e. $x$, and if $H_{1,\delta}(w_1)=0$ then $h_1(y)k_\delta(w_1-y)=0$ for a.e. $y$, so $h_0(x)k_\delta(w_1-T(x))=0$ for a.e. $x$ because $T$ is a diffeomorphism on $\mathbb R^3\setminus\{0\}$.
+
+Define the remainder density $p_{0,\delta}$ explicitly by
+$$
+ p_{0,\delta}(x',y')=\iint_{\Omega_\delta}\nu_\delta(w_0,w_1)\,
+ \frac{h_0(x')\,k_\delta(w_0-x')}{H_{0,\delta}(w_0)}\,
+ \frac{h_1(y')\,k_\delta(w_1-y')}{H_{1,\delta}(w_1)}\,dw_0\,dw_1,
+$$
+with the zero-denominator convention that the integrand is set to $0$ outside $\Omega_\delta=\{H_{0,\delta}(w_0)>0,\,H_{1,\delta}(w_1)>0\}$. Probabilistically, starting from $(x,T(x))$ with density $h_0(x)$, one draws independent noisy observations $w_0\sim k_\delta(\cdot-x)$ and $w_1\sim k_\delta(\cdot-T(x))$ and then resamples $(x',y')$ from the two independent posteriors.
+
+**Exact marginals.** Integrating $p_{0,\delta}(x',y')$ over $y'\in\mathbb R^3$ by Tonelli gives $\int_{\mathbb R^3}\frac{h_1(y')k_\delta(w_1-y')}{H_{1,\delta}(w_1)}\,dy'=1$ for every $(w_0,w_1)\in\Omega_\delta$. Next, because $\nu_\delta(w_0,w_1)=0$ whenever $H_{1,\delta}(w_1)=0$, integrating over $\{H_{1,\delta}(w_1)>0\}$ yields $\int_{\mathbb R^3}\nu_\delta(w_0,w_1)\,dw_1=H_{0,\delta}(w_0)$, canceling $H_{0,\delta}(w_0)$ and leaving
+$$
+ \int_{\mathbb R^3} p_{0,\delta}(x',y')\,dy'
+ = h_0(x')\int_{\{H_{0,\delta}(w_0)>0\}} k_\delta(w_0-x')\,dw_0.
+$$
+Since $\int_{\mathbb R^3} h_0(x')\int_{\{H_{0,\delta}(w_0)=0\}} k_\delta(w_0-x')\,dw_0\,dx'=\int_{\{H_{0,\delta}=0\}} H_{0,\delta}(w_0)\,dw_0=0$, the remaining integral equals $1$ for a.e. $x'$ with $h_0(x')>0$ (and everywhere when $h_0$ is continuous), so the first marginal is identically $h_0$. By the exact same calculation integrating $x'$ and $w_0$ first, the second marginal is identically $h_1$.
+
+**Kinetic bound.** Write $\sqrt{p_{0,\delta}(x',y')}=\|\Psi_\delta(x',y';\cdot,\cdot)\|_{L^2(\Omega_\delta,\,\nu_\delta\,dw_0\,dw_1)}$ where
+$$
+ \Psi_\delta(x',y';w_0,w_1)
+ = \frac{\sqrt{h_0(x')\,k_\delta(w_0-x')}}{\sqrt{H_{0,\delta}(w_0)}}\,
+   \frac{\sqrt{h_1(y')\,k_\delta(w_1-y')}}{\sqrt{H_{1,\delta}(w_1)}}.
+$$
+Applying the same difference-quotient argument as in Section 3 to $D_{x'_j}^t\sqrt{p_{0,\delta}}$ ($j=1,2,3$, $t\ne 0$), the reverse triangle inequality in $L^2(\Omega_\delta,\,\nu_\delta\,dw_0\,dw_1)$ gives
+$$
+ \big|D_{x'_j}^t\sqrt{p_{0,\delta}}(x',y')\big|^2
+ \le \iint_{\Omega_\delta}\nu_\delta(w_0,w_1)\,
+ \frac{\big|D_{x'_j}^t\big(\sqrt{h_0(x')}\sqrt{k_\delta(w_0-x')}\big)\big|^2}{H_{0,\delta}(w_0)}\,
+ \frac{h_1(y')\,k_\delta(w_1-y')}{H_{1,\delta}(w_1)}\,dw_0\,dw_1.
+$$
+Integrating over $y'\in\mathbb R^3$ eliminates the second factor, and integrating over $\{H_{1,\delta}(w_1)>0\}$ replaces $\nu_\delta$ by $H_{0,\delta}(w_0)$, canceling both denominators identically before sending $t\to 0$. Enlarging $\{H_{0,\delta}>0\}$ to $\mathbb R^3$ and applying the discrete product rule and $L^2$ difference-quotient bounds just as in Section 3 gives, uniformly in $t\ne 0$,
+$$
+ \sum_{j=1}^3\iint_{\mathbb R^6}\big|D_{x'_j}^t\sqrt{p_{0,\delta}}(x',y')\big|^2 dx'\,dy'
+ \le 2\int_{\mathbb R^3}|\nabla\sqrt{h_0}|^2 + 2\delta^{-2}m_0\int_{\mathbb R^3}|\nabla\sqrt k|^2,
+$$
+and symmetrically for $D_{y'_j}^t\sqrt{p_{0,\delta}}$ with $h_1$ in place of $h_0$. Sending $t\to 0$ establishes $\sqrt{p_{0,\delta}}\in H^1(\mathbb R^6)$ and
 $$
  \delta^2\int|\nabla\sqrt{p_{0,\delta}}|^2
  \le 2\delta^2\sum_{i=0}^1\int|\nabla\sqrt{h_i}|^2+
  4m_0\int|\nabla\sqrt k|^2 .
 $$
-For the potential use a Taylor expansion from the old graph point. The Coulomb Hessian is uniformly bounded on the connecting segment. Each dual remainder at an old point $a\ne0$ is bounded by $C\delta^2(1+1/|a|)$. Indeed for $|a|\ge4\delta$ this follows from (1), and otherwise Lipschitz continuity bounds the remainder by $C\delta\le4C\delta^2/|a|$. All first derivatives cancel at the old graph point. Consequently
+
+**Potential bound.** Substituting $\nu_\delta$ into the displayed formula for $p_{0,\delta}$ shows that every nonzero contribution satisfies $|w_0-x|<\delta$, $|w_0-x'|<\delta$, $|w_1-T(x)|<\delta$, and $|w_1-y'|<\delta$, hence $|x'-x|<2\delta$ and $|y'-T(x)|<2\delta$. In particular, the support of $p_{0,\delta}$ stays off collisions for $4\delta<d_*/2$. For the potential use a Taylor expansion from the old graph point $(x,T(x))$. The Coulomb Hessian is uniformly bounded on the connecting segment. Each dual remainder at an old point $a\ne0$ is bounded by $C\delta^2(1+1/|a|)$. Indeed for $|a|\ge4\delta$ this follows from (1), and otherwise Lipschitz continuity bounds the remainder by $C\delta\le4C\delta^2/|a|$. All first derivatives cancel at the old graph point. Integrating against $h_0(x)\,dx$ (and using $h_1=T_\#h_0$) gives
 $$
  \limsup_{\delta\downarrow0} E_\delta(p_{0,\delta})
  \le C_3\sum_{i=0}^1\int(1+1/|a|)h_i(a)\,da . \tag{6}
@@ -158,4 +254,4 @@ Run `python3 check.py` using standard Python 3. The script checks the directiona
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver<br>
 Huai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver
 
-Text and original data under CC BY 4.0. Code under Apache-2.0. Third-party materials retain their original terms. The trajectory contains time-stamped remote commands and results selected for this problem, including development and verification. Unrelated work and session metadata are omitted.
+Text and original data under CC BY 4.0. Code under Apache-2.0. Third-party materials retain their original terms. See the [redacted Codex session trajectory](trace/session_trajectory_redacted.jsonl) (and the earlier remote-command extract [trace/events.jsonl](trace/events.jsonl)) for time-stamped reasoning summaries, literature consultations, remote commands, and verification results selected for this problem, with unrelated work, provider-encrypted reasoning blobs, and private paths omitted/redacted.

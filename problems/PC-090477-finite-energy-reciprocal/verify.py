@@ -213,11 +213,62 @@ def certify(row,H):
         w,p=dilute(mass(eta,F(1,2*H-1),d,a,j,coeff[0],coeff[j+1]))
         gain+=w*dist(p,k)[0]
     return int(gain*10**10)
+def bosonic_h(q):
+    # Outward enclosure of h(q) = (q+1)log2(q+1) - q*log2(q) in SCALE units.
+    assert q>=0
+    if q==0:return 0,0
+    p,r=q.numerator,q.denominator
+    lo,hi=entropy([p,r])
+    return lo//r,-((-hi)//r)
+def mlg_S53_interval(eta,b,Ns):
+    # Outward enclosure of Mele-Lami-Giovannetti (arXiv:2303.12867v4, Eq. (S53))
+    # coherent information I_c(Id_A \otimes Phi_{g,b}(|Psi_{Ns}><Psi_{Ns}|)) at x=1 in Eq. (S52),
+    # with g = 1/eta, using the cancellation-free identity D'^2 = (X+1)^2 + 4(g-1)b*Ns.
+    g=1/eta
+    gm1=g-1
+    X=gm1*(Ns+b+1)
+    Xp1=X+1
+    rad=Xp1*Xp1+4*gm1*b*Ns
+    S_mlg=10**32
+    m_lo=isqrt(int(rad*S_mlg*S_mlg))
+    m_hi=m_lo+1
+    assert F(m_lo*m_lo,S_mlg*S_mlg)<=rad<=F(m_hi*m_hi,S_mlg*S_mlg)
+    Dp_lo,Dp_hi=F(m_lo,S_mlg),F(m_hi,S_mlg)
+    t1=g*Ns+gm1*(b+1)
+    t3_lo=2*gm1*b*Ns/(Dp_hi+Xp1)
+    t3_hi=2*gm1*b*Ns/(Dp_lo+Xp1)
+    t2_lo,t2_hi=X+t3_lo,X+t3_hi
+    h1_lo,h1_hi=bosonic_h(t1)
+    h2_lo,h2_hi=bosonic_h(t2_lo)[0],bosonic_h(t2_hi)[1]
+    h3_lo,h3_hi=bosonic_h(t3_lo)[0],bosonic_h(t3_hi)[1]
+    return h1_lo-h2_hi-h3_hi,h1_hi-h2_lo-h3_lo
+def mlg_floor_1e10(eta,b,Ns):
+    lo,hi=mlg_S53_interval(eta,b,Ns)
+    if hi<0:
+        return 0
+    assert lo>0
+    return lo*10**10//SCALE
 if __name__=='__main__':
     rows=[json.loads(s) for s in Path(__file__).with_name('params.txt').read_text().splitlines()]
     assert [r[0] for r in rows]==[50,*range(55,78,2)]
+    M1=F((1000-1)**2,2*1000-1)
+    M2=F((10**10-1)**2,2*10**10-1)
+    assert M1<500 and M2<5*10**9
     for row in rows:
+        eta=F(row[0],100)
+        b_th=F(1,2) if eta==F(1,2) else F(1)
         a=certify(row,1000)
         b=certify(row,10**10)
-        print(row[0],row[1],a,b,flush=True)
+        m100=mlg_floor_1e10(eta,b_th,F(100))
+        mM1=mlg_floor_1e10(eta,b_th,M1)
+        mM2=mlg_floor_1e10(eta,b_th,M2)
+        print(row[0],row[1],a,b,m100,mM1,mM2,flush=True)
         assert min(a,b)>row[1]
+        if row[0]<=75:
+            # Unconstrained hashing limit -h(b)+log2(1/(1-eta)) <= 0 and finite-energy Ic < 0.
+            assert (16<27) if row[0]==50 else (eta<=F(3,4))
+            assert m100==0 and mM1==0 and mM2==0
+        else:
+            # At eta=0.77, b=1, MLG Eqs. (S52)-(S53) already exceeds both submitted rates at Ns=100.
+            assert m100>=1181624291 and m100>max(a,b)
+            assert mM1>m100 and mM2>mM1

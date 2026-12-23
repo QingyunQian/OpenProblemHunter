@@ -1,8 +1,8 @@
 # PC-2946 | Almost-sure window frequencies along all SK sizes
 
-**Yes.** Under the single infinite Gaussian array coupling in [PC-2946](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2946), the empirical measure on every fixed window converges almost surely to the uniform law on spin-flip pairs. Its mass at any given pair has mean-square error $O_M(L^{-4/15}\log L)$.
+**Yes.** Under the single infinite Gaussian array coupling in [PC-2946](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2946), the empirical measure on every fixed window converges almost surely to the uniform law on spin-flip pairs, and its mass at any given pair has mean-square error $O_M(L^{-4/15}\log L)$. **Dependency note:** this result relies on Theorem 1.3 of the unrefereed preprint [Aronow and Lopatto (arXiv:2609.09103)](https://arxiv.org/abs/2609.09103), which itself invokes Theorem 1.1 of the unrefereed preprint [Lopatto (arXiv:2607.11756)](https://arxiv.org/abs/2607.11756) on the interval-support property of the Parisi measure.
 
-We use the ground-energy variance upper bound in [Aronow and Lopatto, arXiv:2609.09103, Theorem 1.3](https://arxiv.org/pdf/2609.09103). This is a recent preprint, whose theorem uses an interval-support result. We take the stated theorem as input. The argument below would give the almost-sure conclusion with **any** fixed power saving in that upper bound. For the metastate setting see [Read](https://arxiv.org/abs/1407.4136) and [arXiv:2108.11849](https://arxiv.org/abs/2108.11849).
+Specifically, we take the ground-energy variance upper bound $\operatorname{Var} G_N\le C N^{7/15}$ of [Aronow and Lopatto (arXiv:2609.09103, Theorem 1.3)](https://arxiv.org/abs/2609.09103) (relying on [Lopatto, arXiv:2607.11756, Theorem 1.1](https://arxiv.org/abs/2607.11756)) as input. The argument below would give the almost-sure conclusion with **any** fixed power saving in that upper bound. For the metastate setting see [Read (arXiv:1407.4136)](https://arxiv.org/abs/1407.4136) and [arXiv:2108.11849](https://arxiv.org/abs/2108.11849).
 
 ## 1. A bound on prediction from an induced subarray
 
@@ -68,4 +68,4 @@ Finally, at $L=j^5$ these mean-square errors are summable. Borel–Cantelli give
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver<br>
 Huai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver
 
-Text licensed under CC BY 4.0. See the [research record](trace/log.md).
+Text licensed under CC BY 4.0. See the [redacted session record](trace/session_trajectory_redacted.jsonl) and [research log](trace/log.md).

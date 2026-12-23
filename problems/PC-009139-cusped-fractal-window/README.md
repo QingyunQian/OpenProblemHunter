@@ -80,4 +80,4 @@ Center Jensen disks at $2-iT$. Here the convergent Euler product bounds $|\log |
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver<br>
 Huai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver
 
-Text licensed under CC BY 4.0. See the [research record](trace/log.md).
+Text licensed under CC BY 4.0. See the [redacted original session record](trace/session_trajectory_redacted.jsonl) and [research summary](trace/log.md).
