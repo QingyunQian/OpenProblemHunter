@@ -39,11 +39,14 @@ There are three additional hypotheses. None is implied by cancelling the marked 
 3. Assume the amputated Feynman boundary values and on-shell LSZ limits exist as continuous distributions on the specified incoming Schwartz packets with the required soft and collinear singularities excluded or regulated consistently. Assume the order-by-order smearing and cutoff limits agree with LSZ. In particular the outgoing conjugate coherent datum vanishes in the incoming-only specialization. We make no distributional assertion for general long-range tails.
 
 For precision fix all-outgoing momentum conventions for the vacuum kernel, with positive energies in $d\Pi(k)=d^3k/((2\pi)^3 2k^0)$. Let $\Delta Q$ denote outgoing minus incoming hard momentum. Strip overall tree couplings and the common S-matrix phase before applying the algebraic cancellation. Our canonical tree normalization assigns $g^{n-2}(\kappa/2)^m$ to each $n$-gluon, $m$-graviton single-trace EYM kernel and $(\kappa/2)^{n+m-2}$ to its gravity target. In other conventions absorb leg and phase factors into the stripped kernels, with the same choice at every order. Thus the two EYM couplings are removed separately, not multiplied into the gravity coupling. Define $\mathcal G$ as the stripped gravity kernel including the usual amplitude phase in the chosen S-matrix convention, excluding the momentum delta. In the identical-helicity graviton sector its CHY integrand is the cancelled product. The projected incoming profile is
+
 $$
  \beta_P(k)=\sum_{a,s}C^s_P\alpha_s^a(k),
  \qquad \beta'_P(k)=\sum_{a,s}C^s_P\alpha_s^{\prime a}(k)
 $$
+
 as in (3.12), with any fixed color projection included in the choice of profiles. Use the conjugated coefficients for outgoing waves. In the convention of (2.30)–(2.34), put
+
 $$
  {\cal M}_{[m]}=(\kappa/2)^{n+m-2}
  \sum_{r=0}^m\frac{1}{r!(m-r)!}
@@ -53,10 +56,13 @@ $$
  (2\pi)^4\delta^4(\Delta Q+\sum_{j\le r} k_j-\sum_{j>r} k_j)
  {\cal G}(\bar1,\ldots,\bar r,r+1,\ldots,m).
 $$
+
 A bar means $+k_j$ with conjugate polarization, an incoming entry means $-k_j$ with the incoming polarization. When $\beta'=0$ only $r=0$ survives. There is one factor $\beta_{P_j}$ per marked wave and the weight is $1/m!$ from the incoming exponential. For normalized coherent states multiply the sum of the relevant connected contributions by the single overlap
+
 $$
  \exp\{-\|\beta'\|^2/2-\|\beta\|^2/2+\langle\beta',\beta\rangle\},
 $$
+
 where the scalar product uses the same on-shell measure and is antilinear in its first argument. This is the factor of (2.31)–(2.32). If one divides the matrix element by the coherent overlap this factor is absent. For a Taylor coefficient of the entire normalized matrix element the overlap must itself be expanded. The displayed grading counts explicit wave insertions before that expansion.
 
 The unconditional conclusion is the algebraic identity for a chosen representative. It does not establish any of the three identifications above.
