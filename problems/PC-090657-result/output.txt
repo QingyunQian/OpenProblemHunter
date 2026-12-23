@@ -1,0 +1,1 @@
+Negative Fourier lobe and contrast margins checked
