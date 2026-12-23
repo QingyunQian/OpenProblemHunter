@@ -1,26 +1,33 @@
-# PC-90477 · Finite-input-energy amplifier protocols improving 13 LOCC bounds
+# PC-90477 · Finite-input-energy amplifier protocols improving 13 LOCC rates over #3626
 
-[Proposal #3565](https://github.com/OpenRSI-Foundation/physics-commons/issues/3565) · Record improvement, with the exact optimum still open
+[Proposal #3565](https://github.com/OpenRSI-Foundation/physics-commons/issues/3565) · Certified protocol improvements over [#3626](https://github.com/OpenRSI-Foundation/physics-commons/issues/3626), benchmarked against the finite-energy amplifier hashing bound ([Mele, Lami and Giovannetti, arXiv:2303.12867v4, Eqs. (S52)–(S53)](https://arxiv.org/abs/2303.12867v4)); exact capacity still open
 
-For the amplifier of gain $\kappa=1/\eta$ and bath occupation $b$, the following achievable two-way rates are in ebits per use, without preshared entanglement. Even the first budget uses less than **500** photons on average in each physical amplifier input. The second uses less than $5\cdot10^9$. Both budgets are fixed independently of coding length. The first column of rates gives the **upper endpoints for the previous protocol**, taken from [#3626](https://github.com/OpenRSI-Foundation/physics-commons/issues/3626) and its [pinned output](https://github.com/hmyuuu/OP/blob/d01e7dbaecbf1e05d40f3fcc3b736d7b8587eb62/problems/PC-090134-thermal-attenuator-locc-rates/verification_output.txt). These are not upper bounds on capacity.
+For the amplifier of gain $\kappa=1/\eta$ and bath occupation $b$, the following achievable two-way rates are in ebits per use, without preshared entanglement. Even the first budget uses $M_1=(H-1)^2/(2H-1)=999^2/1999\approx 499.25<500$ photons on average in each physical amplifier input ($H=1000$). The second uses $M_2=(10^{10}-1)^2/(2\cdot 10^{10}-1)<5\cdot 10^9$ ($H=10^{10}$). Both budgets are fixed independently of coding length.
 
-| η | b | Previous | H = 1,000 | H = 10¹⁰ |
-|---:|---:|---:|---:|---:|
-| 0.50 | 0.5 | 0.0068871872 | 0.0090728590 | 0.0091543522 |
-| 0.55 | 1 | 0.0001035962 | 0.0001276356 | 0.0001308678 |
-| 0.57 | 1 | 0.0004264080 | 0.0004650326 | 0.0004706702 |
-| 0.59 | 1 | 0.0010955709 | 0.0012883599 | 0.0013020636 |
-| 0.61 | 1 | 0.0023752791 | 0.0025473549 | 0.0025697526 |
-| 0.63 | 1 | 0.0045669204 | 0.0068006747 | 0.0068688975 |
-| 0.65 | 1 | 0.0097201463 | 0.0126030809 | 0.0126952507 |
-| 0.67 | 1 | 0.0159509473 | 0.0184759623 | 0.0185852893 |
-| 0.69 | 1 | 0.0253904958 | 0.0281615002 | 0.0282966106 |
-| 0.71 | 1 | 0.0357513863 | 0.0403127791 | 0.0405275641 |
-| 0.73 | 1 | 0.0504832854 | 0.0552933381 | 0.0555745246 |
-| 0.75 | 1 | 0.0763216160 | 0.0791505228 | 0.0794886251 |
-| 0.77 | 1 | 0.1025455293 | 0.1039228945 | 0.1043139892 |
+All thirteen entries are presented as **certified protocol improvements over [#3626](https://github.com/OpenRSI-Foundation/physics-commons/issues/3626)** (whose upper endpoints for the previous explicit protocol, taken from its [pinned output](https://github.com/hmyuuu/OP/blob/d01e7dbaecbf1e05d40f3fcc3b736d7b8587eb62/problems/PC-090134-thermal-attenuator-locc-rates/verification_output.txt), appear in the `#3626` column; these are not upper bounds on capacity), rather than as an overall published-record claim across all 13 rows. For direct comparison against the published finite-energy Gaussian amplifier hashing bound, the final three columns list certified lower bounds on the finite-energy coherent-information / NPJ bound recalled in [Mele, Lami and Giovannetti (arXiv:2303.12867v4, Eqs. (S52)–(S53))](https://arxiv.org/abs/2303.12867v4) evaluated at $x=1$ for $N_s=100$, $N_s=M_1\approx 499.25$, and $N_s=M_2\approx 5\cdot 10^9$ mean input photons per physical amplifier use:
+$$Q_2(\Phi_{g,b},N_s)\ge \sup_{x\in[0,1]} x\,I_c\!\left(\mathrm{Id}_A\otimes \Phi_{g,b}(|\Psi_{N_s/x}\rangle\langle\Psi_{N_s/x}|)\right),$$
+$$I_c\!\left(\mathrm{Id}_A\otimes \Phi_{g,b}(|\Psi_{N_s}\rangle\langle\Psi_{N_s}|)\right) = h\!\bigl(gN_s+(g-1)(b+1)\bigr) - h\!\left(\frac{D'+(g-1)(N_s+b+1)-1}{2}\right) - h\!\left(\frac{D'-(g-1)(N_s+b+1)-1}{2}\right),$$
+where $g=\kappa=1/\eta$, $h(y)=(y+1)\log_2(y+1)-y\log_2 y$, and $D'=\sqrt{((g+1)N_s+(g-1)(b+1)+1)^2-4gN_s(N_s+1)}=\sqrt{(X+1)^2+4(g-1)bN_s}$ with $X=(g-1)(N_s+b+1)$.
 
-At gain 2 and $b=1/2$, the first budget improves on the comparison by over 31.7 percent. At $\eta=0.63$ the second improves by over 50 percent. We give one set of results for the common capacity identified by [Pirandola, (20)](https://arxiv.org/pdf/2612.25094v1), with no separate claim of priority for a reciprocal attenuator.
+| η | b | #3626 (prev.) | H = 1,000 | H = 10¹⁰ | MLG (S52–S53), N_s = 100 | MLG (S52–S53), N_s = M₁ | MLG (S52–S53), N_s = M₂ |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0.50 | 0.5 | 0.0068871872 | 0.0090728590 | 0.0091543522 | 0 | 0 | 0 |
+| 0.55 | 1 | 0.0001035962 | 0.0001276356 | 0.0001308678 | 0 | 0 | 0 |
+| 0.57 | 1 | 0.0004264080 | 0.0004650326 | 0.0004706702 | 0 | 0 | 0 |
+| 0.59 | 1 | 0.0010955709 | 0.0012883599 | 0.0013020636 | 0 | 0 | 0 |
+| 0.61 | 1 | 0.0023752791 | 0.0025473549 | 0.0025697526 | 0 | 0 | 0 |
+| 0.63 | 1 | 0.0045669204 | 0.0068006747 | 0.0068688975 | 0 | 0 | 0 |
+| 0.65 | 1 | 0.0097201463 | 0.0126030809 | 0.0126952507 | 0 | 0 | 0 |
+| 0.67 | 1 | 0.0159509473 | 0.0184759623 | 0.0185852893 | 0 | 0 | 0 |
+| 0.69 | 1 | 0.0253904958 | 0.0281615002 | 0.0282966106 | 0 | 0 | 0 |
+| 0.71 | 1 | 0.0357513863 | 0.0403127791 | 0.0405275641 | 0 | 0 | 0 |
+| 0.73 | 1 | 0.0504832854 | 0.0552933381 | 0.0555745246 | 0 | 0 | 0 |
+| 0.75 | 1 | 0.0763216160 | 0.0791505228 | 0.0794886251 | 0 | 0 | 0 |
+| 0.77 | 1 | 0.1025455293 | 0.1039228945 | 0.1043139892 | 0.1181624291 | 0.1198635266 | 0.1202942336 |
+
+On the twelve rows with $\eta\le 0.75$, the unconstrained coherent-information limit $[-h(b)+\log_2(1/(1-\eta))]_+$ vanishes (at $b=1$ the threshold is $\eta=1-2^{-h(1)}=3/4$, and at $\eta=b=1/2$, $2^4<3^3$ gives $h(1/2)>1$), and `verify.py` certifies $I_c<0$ at $N_s\in\{100,M_1,M_2\}$. On the $\eta=0.77$, $b=1$ row, however, the published finite-energy amplifier hashing benchmark of Eqs. (S52)–(S53) already achieves over $0.1181624291$ ebits/use at $N_s=100$ mean input photons (and over $0.1198635266$ at $M_1$ and $0.1202942336$ at $M_2$), strictly exceeding both of our non-Gaussian protocol rates (`0.1039228945` and `0.1043139892`); thus our $\eta=0.77$ row improves on the explicit discrete-comb protocol of [#3626](https://github.com/OpenRSI-Foundation/physics-commons/issues/3626) but is **not** a published record at that parameter point.
+
+At gain 2 and $b=1/2$, the first budget improves on [#3626](https://github.com/OpenRSI-Foundation/physics-commons/issues/3626) by over 31.7 percent. At $\eta=0.63$ the second improves on [#3626](https://github.com/OpenRSI-Foundation/physics-commons/issues/3626) by over 50 percent. We give one set of results for the common capacity identified by [Pirandola, (20)](https://arxiv.org/pdf/2612.25094v1), with no separate claim of priority for a reciprocal attenuator.
 
 ## Ingredients and changes
 
@@ -62,7 +69,7 @@ For a negative node use a clean ebit to accumulate a linear parity by bilateral 
 
 ## 4. Replay
 
-Run `python3 -I -B verify.py` with standard-library Python 3.11 or later. Compare [check.txt](check.txt), which lists $100\eta$, previous upper endpoint, and both new lower bounds in units of $10^{-10}$. All square-root amplitudes are enclosed by integer square roots at scale $10^{32}$ with coefficient signs respected. After dilution the remaining laws use integer weights and exact fractions. The logarithm routine extracts powers of two and encloses $\ln y$ on $[1,2]$ using $2\sum_{j\ \mathrm{odd}} z^j/j$, $z=(y-1)/(y+1)\le1/3$, through degree 67. The remaining tail is at most $3z^{69}$. Integer rounding is outward, including when converting to base two. The checker compares the rate floors to the previous protocol's reported upper endpoints. Floating-point search does not enter the proof.
+Run `python3 -I -B verify.py` with standard-library Python 3.11 or later. Compare [check.txt](check.txt), which lists $100\eta$, the `#3626` upper endpoint, both new lower bounds ($H=1000$ and $H=10^{10}$), and the certified lower bounds for the finite-energy amplifier hashing benchmark of Mele, Lami and Giovannetti (arXiv:2303.12867v4, Eqs. (S52)–(S53)) at $N_s=100$, $N_s=M_1$, and $N_s=M_2$, all in units of $10^{-10}$. All square-root amplitudes (including $D'$ via the cancellation-free identity $D'^2=(X+1)^2+4(g-1)bN_s$ and $t_3=2(g-1)bN_s/(D'+X+1)$) are enclosed by integer square roots at scale $10^{32}$ with coefficient signs respected. After dilution the remaining laws use integer weights and exact fractions. The logarithm routine extracts powers of two and encloses $\ln y$ on $[1,2]$ using $2\sum_{j\ \mathrm{odd}} z^j/j$, $z=(y-1)/(y+1)\le1/3$, through degree 67. The remaining tail is at most $3z^{69}$. Integer rounding is outward, including when converting to base two and enclosing $h(p/r)$ via `entropy([p,r])/r`. The checker verifies that both new rate floors exceed `#3626`'s upper endpoint on all 13 rows, that the MLG hashing benchmark vanishes on the 12 rows with $\eta\le 0.75$, and that on $\eta=0.77, b=1$ the MLG hashing benchmark already exceeds `0.1181624291` at $N_s=100$. Floating-point search does not enter the proof.
 
 ## Contributors
 

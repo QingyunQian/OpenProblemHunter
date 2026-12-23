@@ -1,6 +1,6 @@
 # PC-9138 · Research log
 
-Selected public records of tool requests, returned excerpts and proof drafts. UTC on 22 December 2026. The timestamps before the first draft describe approximate windows. Unrelated queries, credentials and machine paths omitted. This file is not a full session export.
+Brief summary of the PC-9138 workflow (22 December 2026 UTC). The redacted problem-scoped slice of the original Codex session rollout is provided in [`session_trajectory_redacted.jsonl`](session_trajectory_redacted.jsonl) (68 JSONL records), preserving the initiating prompt, tool calls, returned excerpts from Smith–Zworski (`arXiv:1411.5420` §§2–3) and Dyatlov–Zworski, intermediate parity, normalization, and Tauberian notes, assistant progress notes, full proof drafting, and timestamps, with provider-encrypted internal reasoning blobs (`encrypted_content`), unrelated problems, credentials, and private host/path metadata removed.
 
 ## 04:00–04:01 UTC | Screening
 

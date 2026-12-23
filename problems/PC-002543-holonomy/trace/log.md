@@ -1,6 +1,6 @@
 # PC-2543 · Research log
 
-Selected public records of tool requests, returned excerpts and proof drafts. UTC on 22 December 2026. The timestamps before the first draft describe approximate windows. Unrelated queries, credentials and machine paths omitted. This file is not a full session export.
+Brief summary of the PC-2543 workflow (22 December 2026 UTC). The redacted problem-scoped slice of the original Codex session rollout is provided in [`session_trajectory_redacted.jsonl`](session_trajectory_redacted.jsonl) (89 JSONL records), preserving the initiating prompt, tool calls, returned excerpts (`arXiv:2407.10778`, `arXiv:2209.07941`, `arXiv:2202.06379`, and Wright's survey), intermediate assistant progress notes and derivation logs, full proof drafting, and timestamps, with provider-encrypted internal reasoning blobs (`encrypted_content`), unrelated problems, credentials, and private host/path metadata removed.
 
 ## 02:47–02:50
 

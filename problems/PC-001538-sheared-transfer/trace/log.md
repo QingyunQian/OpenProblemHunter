@@ -1,6 +1,6 @@
 # PC-1538 · Research log
 
-Selected public records of tool requests, returned excerpts and proof drafts. UTC on 22 December 2026. The timestamps before the first draft describe approximate windows. Unrelated queries, credentials and machine paths omitted. This file is not a full session export.
+Selected public records of tool requests, returned excerpts, and proof drafts. UTC on 22 December 2026. The full redacted problem-scoped Codex session slice showing the intermediate derivation steps, source searches, reasoning summaries, tool calls, tool outputs, assistant commentary, and draft writes is archived in [`session_trajectory_redacted.jsonl`](session_trajectory_redacted.jsonl) (with provider-encrypted reasoning blocks, unrelated problems, credentials, and private paths omitted/redacted).
 
 ## 03:02–03:05
 

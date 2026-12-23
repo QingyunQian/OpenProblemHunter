@@ -1,6 +1,6 @@
 # PC-3684 | Whole-plane enhanced crossing fails for an ordered product
 
-The answer for the stated uniformity and the individual zero factors of [Gadde and Jain, §6, (6.7) and Definition 6](https://arxiv.org/pdf/2502.18033) is **no**. The construction uses the residue positivity of their Definition 3. No Regge or partial-wave bound is claimed.
+The answer for the stated uniformity and the individual zero factors of [Gadde and Jain, §6, (6.7) and Definition 6](https://arxiv.org/pdf/2502.18033) is **no**. The construction satisfies their Definition 3 (positive $S$-matrix: polynomial residues strictly positive for $t>0$), and explicitly does **not** claim partial-wave unitarity (Definition 1 Gegenbauer positivity of partial-wave coefficients) or Regge boundedness.
 
 ## 1. A necessary two-point test
 
@@ -89,4 +89,4 @@ Here the first product runs over $j$ only on the factors $(y-j\xi)^2$. The model
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver<br>
 Huai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver
 
-Text licensed under CC BY 4.0. See the [research record](trace/log.md).
+Text licensed under CC BY 4.0. See the [redacted session trajectory](trace/session_trajectory_redacted.jsonl) and [research log](trace/log.md).

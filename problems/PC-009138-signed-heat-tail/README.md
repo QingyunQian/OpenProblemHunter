@@ -76,4 +76,4 @@ For $V\in H^{m+1/2}$ the displayed tail tends to zero by comparison with the tai
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver<br>
 Huai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver
 
-Text licensed under CC BY 4.0. See the [research record](trace/log.md).
+Text licensed under CC BY 4.0. See the [redacted original session record](trace/session_trajectory_redacted.jsonl) and [research summary](trace/log.md).
