@@ -109,9 +109,9 @@
       };
     })(),
 
-    // Double slit: a laser (tag 18) lights two slits in a barrier (tag 9), the wave behind them
-    // interferes (tag 6), and hits build up fringes on the screen (tag 5). Positions are along the
-    // beam and across it; the shader's bench() turns them into space. Slits at ±.3, wavelength .13.
+    // Double slit: a laser (tag 18) sends particles (tag 6) through two slits in a barrier (tag 9),
+    // and hits build up fringes on the screen (tag 5). Slits at ±.3, wavelength .13. Tags 5, 6 and 9
+    // hold (across, up); the shader's bench() turns that into space.
     am: (() => {
       const intensity = w => {
         const a = Math.hypot(1.15, w - .3), b = Math.hypot(1.15, w + .3);
@@ -124,16 +124,11 @@
         }
       };
       return i => {
-        if (i < 4700) return [hit(), rand(.45, -.45), 0, 5];
-        if ((i -= 4700) < 3000) {
+        if (i < 10000) return [hit(), rand(.45, -.45), 0, i < 7000 ? 5 : 6];
+        if ((i -= 10000) < 3000) {
           const w = (i % 75 / 74 - .5) * 1.5, y = (Math.floor(i / 75) / 39 - .5);
           const off = Math.abs(w) - .3; // points in a slit move to its edge
           return [Math.abs(off) < .035 ? Math.sign(w) * (.3 + (off < 0 ? -.035 : .035)) : w, y, 0, 9];
-        }
-        if ((i -= 3000) < 4500) return [-.18 + 1.11 * Math.floor(i / 75) / 59, (i % 75 / 74 - .5) * 1.5, 0, 6];
-        if ((i -= 4500) < 1000) {
-          const f = Math.floor(i / 25) / 39;
-          return [-.93 + .71 * f, (i % 25 / 24 - .5) * (.12 + .64 * f), 0, 6];
         }
         return i % 6 === 0 ? [-.95, rand(TAU), .07 * Math.sqrt(Math.random()), 18] : [rand(-.95, -1.35), rand(TAU), .11, 18];
       };
@@ -142,22 +137,34 @@
     // Ising spins on a square lattice; the shader picks each spin's sign (tag 7).
     st: i => [(i % 120 / 119 - .5) * 2.2, 0, (Math.floor(i / 120) / 119 - .5) * 2.2, 7],
 
-    // A collision seen along the beam: tracks curl in the magnetic field and two jets fly apart.
-    // Tag 10 + f marks a point a fraction f along its track, so the shader can draw tracks outward.
+    // A collision seen along the beam: tracks curl in the magnetic field, two jets fly apart and the
+    // calorimeter around them records the energy. The fourth number is -(kind + fraction), where kind
+    // is 1 track, 2 jet track, 3 calorimeter tower, 4 detector frame, 5 the collision point.
     he: (() => {
-      const points = [], TRACKS = 64, RING = 1400, per = Math.floor((N - RING) / TRACKS);
+      const points = [], TRACKS = 64, PER = 160, CELLS = 72, towers = {};
       for (let k = 0; k < TRACKS; k++) {
         const jet = k < 22, q = Math.random() < .5 ? 1 : -1;
         const phi = jet ? (k % 2 ? .6 : .6 + Math.PI) + gauss(.3) : rand(TAU);
         const R = jet ? rand(8, 3) : Math.exp(rand(Math.log(3), Math.log(.18))), dip = gauss(jet ? .3 : .9);
         const at = a => [R * q * (Math.sin(phi + q * a) - Math.sin(phi)), R * q * (Math.cos(phi) - Math.cos(phi + q * a)), dip * R * a];
         let end = 0;
-        while (end < 3 * Math.PI && Math.hypot(...at(end).slice(0, 2)) < 1 && Math.abs(at(end)[2]) < 1.1) end += .01 / R;
-        for (let j = 0; j < per; j++) points.push([...at(end * j / per), 10 + .98 * j / per]);
+        while (end < 3 * Math.PI && Math.hypot(...at(end).slice(0, 2)) < 1 && Math.abs(at(end)[2]) < .62) end += .01 / R;
+        for (let j = 0; j < PER; j++) points.push([...at(end * j / PER), -(jet ? 2 : 1) - .98 * j / PER]);
+        const [x, y, z] = at(end);
+        if (Math.hypot(x, y) < .98) continue;
+        const cell = [Math.round(Math.atan2(y, x) / TAU * CELLS), Math.round(z / .16)];
+        towers[cell] = Math.min(.42, (towers[cell] || 0) + (jet ? rand(.34, .18) : rand(.16, .08)));
       }
+      const cells = Object.entries(towers).map(([key, tall]) => [...key.split(',').map(Number), tall]);
+      for (let i = 0; i < 2600; i++) {
+        const [cell, slice, tall] = cells[i % cells.length], f = Math.random();
+        const a = (cell + rand(.2, -.2)) * TAU / CELLS, r = 1.09 + tall * f;
+        points.push([r * Math.cos(a), r * Math.sin(a), (slice + rand(.12, -.12)) * .16, -3 - .98 * f]);
+      }
+      for (let i = 0; i < 300; i++) points.push([gauss(.1), gauss(.1), gauss(.1), -5]);
       while (points.length < N) {
         const a = rand(TAU);
-        points.push([1.08 * Math.cos(a), 1.08 * Math.sin(a), rand(.5, -.5), 3]);
+        points.push([1.05 * Math.cos(a), 1.05 * Math.sin(a), (points.length % 3 - 1) * .62, -4]);
       }
       return i => points[i];
     })(),
@@ -297,6 +304,23 @@
       colours(floor(p.w + .5), lo, hi);
       if (flatness > .5) return plane(p.xyz, size, glow);
       float tag = floor(p.w + .5), boost = 1.;
+      if (p.w < -.5) {
+        float kind = floor(-p.w), f = -p.w - kind, c = fract(time / 7.) * 1.5, fade = smoothstep(1.5, 1.32, c);
+        if (kind < 2.5) boost = step(f, c) * (.4 + 1.6 * exp(-(c - f) * 25.)) * fade;
+        else if (kind < 3.5) {
+          float grow = smoothstep(.94, 1.12, c), r = length(p.xy);
+          p.xy *= (1.09 + (r - 1.09) * grow) / r;
+          boost = grow * (.5 + .7 * f) * fade;
+        }
+        else if (kind < 4.5) boost = .4;
+        else { p.xyz *= 1. + 9. * c; boost = 2.5 * exp(-c * 9.); }
+        if (kind == 2.) { lo = vec3(.85, .30, 0.); hi = vec3(1., .72, .30); boost *= 1.3; }
+        if (kind == 3.) { lo = vec3(.05, .35, .85); hi = vec3(.50, .80, 1.); }
+        if (kind == 5.) { lo = vec3(1., .72, .30); hi = vec3(1., .97, .88); }
+        vec4 put = solid(p.xyz * .85, .8, .3, size, glow);
+        size *= .85; glow *= boost;
+        return put;
+      }
       if (tag == 12. || tag == 13.) {
         vec2 sky;
         if (tag == 13.) { sky = p.x * vec2(cos(p.y), sin(p.y)); boost = .75; }
@@ -326,11 +350,10 @@
           boost = .42 + 1.6 * edge;
           lo = mix(lo, vec3(.40, 1., .50), edge); hi = mix(hi, vec3(.80, 1., .84), edge);
         } else if (tag == 6.) {
-          float k = 48.3, t = time * 6., wave, one = length(p.xy - vec2(-.2, .3)), two = length(p.xy - vec2(-.2, -.3));
-          if (p.x < -.2) wave = cos(k * length(p.xy + vec2(1.1, 0.)) - t);
-          else wave = .5 * (cos(k * one - t) / sqrt(one + .15) + cos(k * two - t) / sqrt(two + .15)) * exp(-p.y * p.y * 1.2);
-          at = bench(p.x, p.y, .03 * wave);
-          boost = .05 + 1.5 * pow(max(0., wave), 2.);
+          float f = fract(time * .25 + seed * 9.);
+          vec3 slit = bench(-.2, seed < .5 ? -.3 : .3, p.y * .39);
+          at = f < .4 ? mix(bench(-.95, 0., 0.), slit, f / .4) : mix(slit, bench(.95, p.x, p.y), (f - .4) / .6);
+          boost = .5;
         } else {
           vec3 n = bench(0., cos(p.y), sin(p.y));
           at = bench(p.x, 0., 0.) + n * p.z;
@@ -417,11 +440,7 @@
         glow *= boost;
         return at;
       }
-      if (p.w > 9.75) {
-        float f = p.w - 10., c = fract(time / 6.) * 1.3;
-        boost = step(f, c) * (.35 + 1.6 * exp(-(c - f) * 30.)) * smoothstep(1.3, 1.12, c);
-      }
-      else if (tag == 1. || tag == 2.) boost = .2 + .4 * (.5 + .5 * sin(time * 1.6 + (tag - 1.) * 3.1416));
+      if (tag == 1. || tag == 2.) boost = .2 + .4 * (.5 + .5 * sin(time * 1.6 + (tag - 1.) * 3.1416));
       else if (tag == 3.) boost = .35;
       else if (tag == 4. || tag == 8.) {
         float c = fract(time / 9.) * 2.6 - 1.3, done = step(p.y, c);
