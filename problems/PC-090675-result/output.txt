@@ -1,0 +1,1 @@
+q=2..40: pair identity, admissibility, balance and contraction bounds passed
