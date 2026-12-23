@@ -2,33 +2,102 @@
 
 # OpenProblemHunter
 
-**Hunting open problems in physics**
+[**Website**](https://qingyunqian.github.io/OpenProblemHunter/) · [Full index](INDEX.md)
 
-Working with AI agents to push the boundaries of human knowledge.<br>
 Open problems from [OpenRSI Physics Commons](https://openrsi.foundation/openrsi-physics/#commons).
 
-![accepted](https://img.shields.io/badge/accepted-591-2da44e?style=flat-square) ![grade A](https://img.shields.io/badge/grade%20A-74-bf8700?style=flat-square) ![under review](https://img.shields.io/badge/under%20review-228-8250df?style=flat-square)
+**Hunting open problems in physics.** Working with AI agents to push the boundaries of human knowledge.
 
-[**Website**](https://qingyunqian.github.io/OpenProblemHunter/) · [Publication ranking](PUBLICATIONS.md) · [Full index](INDEX.md)
+![accepted](https://img.shields.io/badge/accepted-800-2da44e?style=flat-square) ![grade A](https://img.shields.io/badge/grade%20A-95-bf8700?style=flat-square)
 
 </div>
 
-Solutions are grouped by the fields of the [OpenPhysics-Bench leaderboard](https://openrsi.foundation/openrsi-physics/#leaderboard). Each directory has a proof, its checks and a research log.
+Results are grouped by the areas and fields of [Physics Commons](https://openrsi.foundation/openrsi-physics/#commons). Each directory has a proof, its checks and a research log.
 
-| Field | Accepted | Grade A | Under review |
-| :--- | ---: | ---: | ---: |
-| [Quantum Information & Quantum Computation](#quantum-information--quantum-computation) | 184 | 38 | 75 |
-| [General Quantum Physics](#general-quantum-physics) | 70 | 4 | 12 |
-| [Atomic & optical](#atomic--optical) | 41 | 2 | 8 |
-| [Condensed matter](#condensed-matter) | 61 | 5 | 15 |
-| [Statistical & soft matter](#statistical--soft-matter) | 70 | 7 | 24 |
-| [Math physics & dynamics](#math-physics--dynamics) | 72 | 11 | 39 |
-| [Gravitation & cosmology](#gravitation--cosmology) | 52 | 5 | 24 |
-| [High energy & nuclear](#high-energy--nuclear) | 24 | 2 | 28 |
-| [Packings & geometry](#packings--geometry) | 7 | 0 | 1 |
-| [Biophysics & interdisciplinary](#biophysics--interdisciplinary) | 10 | 0 | 2 |
+| Area | Field | Accepted | Grade A |
+| :--- | :--- | ---: | ---: |
+| Universe and fundamental interactions | [High-energy physics](#high-energy-physics) | 33 | 2 |
+|  | [Gravitation](#gravitation) | 43 | 5 |
+|  | [Astrophysics](#astrophysics) | 10 | 0 |
+|  | [Nuclear physics](#nuclear-physics) | 4 | 0 |
+|  | [Cosmology](#cosmology) | 16 | 0 |
+| Quantum and microscopic | [Quantum information](#quantum-information) | 264 | 53 |
+|  | [Quantum physics](#quantum-physics) | 83 | 4 |
+|  | [Optics & photonics](#optics--photonics) | 37 | 1 |
+|  | [Atomic & molecular](#atomic--molecular) | 12 | 1 |
+| Matter and many-body | [Condensed matter](#condensed-matter) | 77 | 5 |
+|  | [Statistical physics](#statistical-physics) | 76 | 9 |
+|  | [Plasma physics](#plasma-physics) | 4 | 0 |
+|  | [Soft matter](#soft-matter) | 13 | 1 |
+|  | [Materials](#materials) | 3 | 0 |
+| Mathematical and classical | [Mathematical physics](#mathematical-physics) | 91 | 13 |
+|  | [Fluid dynamics](#fluid-dynamics) | 13 | 0 |
+|  | [Nonlinear dynamics](#nonlinear-dynamics) | 8 | 1 |
+| Life and interdisciplinary | [Biophysics](#biophysics) | 5 | 0 |
+|  | [Interdisciplinary](#interdisciplinary) | 8 | 0 |
 
-## Quantum Information & Quantum Computation
+## Universe and fundamental interactions
+
+### High-energy physics
+
+33 accepted, 2 grade A. All of them are in the [full index](INDEX.md#high-energy-physics).
+
+| Problem | Result | Status |
+| :--- | :--- | :--- |
+| [PC&#8209;1976](problems/PC-001976-einstein-graviton-uniqueness/) | **Einstein gravity is unique.** With bounded-spin exchange, the four-graviton amplitude in D = 4, 5, 6 must be Einstein’s. | Grade&nbsp;A |
+| [PC&#8209;4387](problems/PC-004387-sugra-exponential-completion/) | **Only strings complete the amplitude.** Non-string exponential amplitudes in 4D N = 8 supergravity have no consistent higher-point completion. | Grade&nbsp;A |
+| [PC&#8209;3384](problems/PC-003384-daughter-regge-trajectories/) | **Daughter Regge trajectories.** No-go theorems for crossing-symmetric higher-spin amplitudes in every dimension d ≥ 3. | Grade&nbsp;B |
+| [PC&#8209;2370](problems/PC-002370-photon-graviton-halfspace/) | **Positivity for photons and gravitons.** Infrared-finite positivity bounds on photon–graviton couplings, tied to charged black-hole extremality. | Grade&nbsp;B |
+| [PC&#8209;1970](problems/PC-001970-chiral-fixed-point/) | **A chiral fixed point in the ultraviolet.** A controlled chiral fixed point with a fundamental Higgs and two running gauge couplings. | Grade&nbsp;B |
+| [PC&#8209;90115](problems/PC-090115-six-gluon-slp/) | **Six gluons in 41 multiplications.** One fewer multiplication or division than the previous best for the alternating amplitude. | Grade&nbsp;B |
+
+### Gravitation
+
+43 accepted, 5 grade A. All of them are in the [full index](INDEX.md#gravitation).
+
+| Problem | Result | Status |
+| :--- | :--- | :--- |
+| [PC&#8209;90282](problems/PC-090282-photon-shell-four-fifths-refutation/) | **The 4/5 compactness conjecture is false.** Certified photon shells exceed the bound conjectured by Andréasson, Fajman and Thaller. | Grade&nbsp;A |
+| [PC&#8209;90280](problems/PC-090280-vlasov-compactness/) | **How compact can matter be?** A sharp bound for Einstein–Vlasov matter with a positive cosmological constant. | Grade&nbsp;A |
+| [PC&#8209;90281](problems/PC-090281-extremal-vlasov/) | **Reaching the extremal limit.** Charged Einstein–Vlasov equilibria approach extremal Reissner–Nordström for every fixed particle charge above one. | Grade&nbsp;A |
+| [PC&#8209;90288](problems/PC-090288-photon-shell/) | **Shells at the photon sphere.** Photon shells around a black hole approach the photon sphere with compactness 2/3. | Grade&nbsp;B |
+| [PC&#8209;90141](problems/PC-090141-parity-odd-third-order-lovelock/) | **Parity-odd gravity, classified.** All parity-odd third-order metric field equations, in every dimension from three up. | Grade&nbsp;A |
+| [PC&#8209;3461](problems/PC-003461-biaxial-5d-nhg-lambda/) | **Five-dimensional horizons.** A complete classification of biaxial near-horizon geometries for Λ > 0. | Grade&nbsp;B |
+
+### Astrophysics
+
+10 accepted, 0 grade A. All of them are in the [full index](INDEX.md#astrophysics).
+
+| Problem | Result | Status |
+| :--- | :--- | :--- |
+| [PC&#8209;8586](problems/PC-008586/) | Sharp selection-corrected seed fractions with common growth and pairing delays | Grade&nbsp;B |
+| [PC&#8209;14756](problems/PC-014756/) | Separating shell thickness from conductivity by the curvature of the dipole response | Grade&nbsp;B |
+| [PC&#8209;14758](problems/PC-014758/) | A two-direction inverse for Ganymede with an affine external field on each pass | Grade&nbsp;B |
+
+### Nuclear physics
+
+4 accepted, 0 grade A. All of them are in the [full index](INDEX.md#nuclear-physics).
+
+| Problem | Result | Status |
+| :--- | :--- | :--- |
+| [PC&#8209;2018](problems/PC-002018-dvcs/) | Exact finite-scale shadows, sharp coupled D-term uncertainties and optimal auxiliary spin | Grade&nbsp;B |
+| [PC&#8209;5329](problems/PC-005329/) | Integer and fractional local carriers with identical pressure at every uniform BQS source | Grade&nbsp;B |
+
+### Cosmology
+
+16 accepted, 0 grade A. All of them are in the [full index](INDEX.md#cosmology).
+
+| Problem | Result | Status |
+| :--- | :--- | :--- |
+| [PC&#8209;9590](problems/PC-009590-patch-vacuum-obstruction/) | An obstruction already in the first vacuum column | Grade&nbsp;B |
+| [PC&#8209;10920](problems/PC-010920-positive-regge-partial-waves/) | A crossing-symmetric Regge sum of positive split waves | Grade&nbsp;B |
+| [PC&#8209;13048](problems/PC-013048-light-scalar-state-obstruction/) | A future subtraction and a particle-state obstruction | Grade&nbsp;B |
+
+## Quantum and microscopic
+
+### Quantum information
+
+264 accepted, 53 grade A. All of them are in the [full index](INDEX.md#quantum-information).
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
@@ -40,7 +109,9 @@ Solutions are grouped by the fields of the [OpenPhysics-Bench leaderboard](https
 | [PC&#8209;2114](problems/PC-002114-parallel-counterexample/) | **Parallel repetition fails.** Two uses of an explicit channel in non-local quantum computation cost a single Bell pair. | Grade&nbsp;A |
 | [PC&#8209;90072](problems/PC-090072-h33-distance/) | **Exact distances of qLDPC codes.** Thirteen code distances are settled, including 18 for the [[2970,1188]] lifted-product code. | Grade&nbsp;A |
 
-## General Quantum Physics
+### Quantum physics
+
+83 accepted, 4 grade A. All of them are in the [full index](INDEX.md#quantum-physics).
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
@@ -50,7 +121,9 @@ Solutions are grouped by the fields of the [OpenPhysics-Bench leaderboard](https
 | [PC&#8209;3066](problems/PC-003066-exact-scar-towers-forced-invariant-sectors/) | **Exact scar towers.** Fixed-range irreducibility is fully characterized, and exact scar towers force exponentially many invariant blocks. | Grade&nbsp;B |
 | [PC&#8209;4574](problems/PC-004574-interacting-fermion-upo-scarring/) | **Scars of unstable orbits.** Unstable periodic orbits scar thermal eigenstates of an interacting fermion lattice model. | Grade&nbsp;B |
 
-## Atomic & optical
+### Optics & photonics
+
+37 accepted, 1 grade A. All of them are in the [full index](INDEX.md#optics--photonics).
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
@@ -60,7 +133,21 @@ Solutions are grouped by the fields of the [OpenPhysics-Bench leaderboard](https
 | [PC&#8209;12504](problems/PC-012504-chiral-edge-phase-locked-comb/) | **Frequency combs on a topological edge.** Phase-locked optical frequency combs on the chiral edge of a photonic Haldane lattice. | Grade&nbsp;B |
 | [PC&#8209;11833](problems/PC-011833-four-phase-wigner/) | **Seeing Wigner negativity.** A four-phase negativity witness that tolerates finite recoil, with a calibrated one-percent test. | Grade&nbsp;B |
 
-## Condensed matter
+### Atomic & molecular
+
+12 accepted, 1 grade A. All of them are in the [full index](INDEX.md#atomic--molecular).
+
+| Problem | Result | Status |
+| :--- | :--- | :--- |
+| [PC&#8209;365](problems/PC-000365-dipolar-rotor/) | Finite droplet coherence and a dipolar rotor ordering criterion | Grade&nbsp;B |
+| [PC&#8209;4488](problems/PC-004488-locked-supersolid/) | Locked multicomponent supersolid hydrodynamics | Grade&nbsp;B |
+| [PC&#8209;13888](problems/PC-013888/) | A box-certified residual floor for a neutron-linear force in the Yb ion shift data | Grade&nbsp;B |
+
+## Matter and many-body
+
+### Condensed matter
+
+77 accepted, 5 grade A. All of them are in the [full index](INDEX.md#condensed-matter).
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
@@ -68,20 +155,51 @@ Solutions are grouped by the fields of the [OpenPhysics-Bench leaderboard](https
 | [PC&#8209;90347](problems/PC-090347-tj-thermal-grid/) | **One hole in the t–J model.** Complete thermal grids on 18 and 20 sites, with the exchange crossings tightly bracketed. | Grade&nbsp;A |
 | [PC&#8209;90471](problems/PC-090471-monitored-fermions/) | **Watched fermions stay local.** Free fermions under strong monitoring obey a uniform area law. | Grade&nbsp;B |
 | [PC&#8209;2676](problems/PC-002676-square-skin-limits/) | **The skin effect on a square.** Identical square cuts can have distinct weak limits, with extensive scale-free skin families. | Grade&nbsp;B |
-| [PC&#8209;1911](problems/PC-001911/) | **Bounding an energy filter.** A two-temperature conductivity contrast bounds the width of a bulk energy filter. | Grade&nbsp;B |
+| [PC&#8209;90185](problems/PC-090185-disk-large/) | **Charges in a disk.** Lower energies for five sizes up to N = 10,000, and a proof that the number of charges on the rim scales as N<sup>2/3</sup>. | Grade&nbsp;B |
 
-## Statistical & soft matter
+### Statistical physics
+
+76 accepted, 9 grade A. All of them are in the [full index](INDEX.md#statistical-physics).
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
 | [PC&#8209;13173](problems/PC-013173-arctic-circle/) | **An arctic circle for symmetric tilings.** Fully symmetric lozenge tilings freeze outside a circle, as Ayyer and Chhita conjectured. | Grade&nbsp;A |
 | [PC&#8209;90424](problems/PC-090424-last-droplet/) | **The last droplet.** The rescaled last-droplet time converges almost surely for every finite p > 1. | Grade&nbsp;A |
 | [PC&#8209;90366](problems/PC-090366-exclusion-dimension/) | **How many observations does exclusion need?** At fixed scaled time τ the least number grows as √(2 log L / τ). | Grade&nbsp;A |
-| [PC&#8209;90278](problems/PC-090278-catenoid-force/) | **Pulling a catenoid.** The relaxed diffuse-interface catenoidal pull has a unique nondegenerate minimum at every phase contrast. | Grade&nbsp;A |
 | [PC&#8209;90422](problems/PC-090422-ising-visibility/) | **Sparse samples of the Ising model.** The exact decay rate of phase visibility for a sparse sample of the ordered 2D model. | Grade&nbsp;B |
 | [PC&#8209;90165](problems/PC-090165-planar-ising/) | **A hotter critical Ising network.** A degree-nine periodic Ising network with a certified critical temperature above 4.48975999. | Grade&nbsp;B |
 
-## Math physics & dynamics
+### Plasma physics
+
+4 accepted, 0 grade A. All of them are in the [full index](INDEX.md#plasma-physics).
+
+| Problem | Result | Status |
+| :--- | :--- | :--- |
+| [PC&#8209;4211](problems/PC-004211-local-frame-rmhd/) | Local-field reduced MHD with a moving-frame and filtering error budget | Grade&nbsp;B |
+
+### Soft matter
+
+13 accepted, 1 grade A. All of them are in the [full index](INDEX.md#soft-matter).
+
+| Problem | Result | Status |
+| :--- | :--- | :--- |
+| [PC&#8209;90278](problems/PC-090278-catenoid-force/) | **Pulling a catenoid.** The relaxed diffuse-interface catenoidal pull has a unique nondegenerate minimum at every phase contrast. | Grade&nbsp;A |
+| [PC&#8209;2527](problems/PC-002527-spatial-shear-memory/) | Retention of the original paired signal on a one-dimensional pinned strand | Grade&nbsp;B |
+| [PC&#8209;3256](problems/PC-003256/) | Moving the reduced boson peak at fixed quartic tail and fixed pinching stiffness | Grade&nbsp;B |
+
+### Materials
+
+3 accepted, 0 grade A. All of them are in the [full index](INDEX.md#materials).
+
+| Problem | Result | Status |
+| :--- | :--- | :--- |
+| [PC&#8209;1911](problems/PC-001911/) | **Bounding an energy filter.** A two-temperature conductivity contrast bounds the width of a bulk energy filter. | Grade&nbsp;B |
+
+## Mathematical and classical
+
+### Mathematical physics
+
+91 accepted, 13 grade A. All of them are in the [full index](INDEX.md#mathematical-physics).
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
@@ -90,44 +208,43 @@ Solutions are grouped by the fields of the [OpenPhysics-Bench leaderboard](https
 | [PC&#8209;90398](problems/PC-090398-strain-moments/) | **Stability of strain scans.** A sharp ninth-power stability bound for two cubic strain scans. | Grade&nbsp;A |
 | [PC&#8209;2810](problems/PC-002810-positive-density-lt-3halves/) | **Lieb–Thirring at positive density.** Sharp periodic bounds carry over to the relative inequality for γ ≥ 3/2. | Grade&nbsp;B |
 | [PC&#8209;90205](problems/PC-090205-atom-plate-ionization-bootstrap/) | **Atoms near a metal plate.** Sharper bounds on the energy needed to remove each electron. | Grade&nbsp;B |
-
-## Gravitation & cosmology
-
-| Problem | Result | Status |
-| :--- | :--- | :--- |
-| [PC&#8209;90282](problems/PC-090282-photon-shell-four-fifths-refutation/) | **The 4/5 compactness conjecture is false.** Certified photon shells exceed the bound conjectured by Andréasson, Fajman and Thaller. | Grade&nbsp;A |
-| [PC&#8209;90280](problems/PC-090280-vlasov-compactness/) | **How compact can matter be?** A sharp bound for Einstein–Vlasov matter with a positive cosmological constant. | Grade&nbsp;A |
-| [PC&#8209;90281](problems/PC-090281-extremal-vlasov/) | **Reaching the extremal limit.** Charged Einstein–Vlasov equilibria approach extremal Reissner–Nordström for every fixed particle charge above one. | Grade&nbsp;A |
-| [PC&#8209;90288](problems/PC-090288-photon-shell/) | **Shells at the photon sphere.** Photon shells around a black hole approach the photon sphere with compactness 2/3. | Grade&nbsp;B |
-| [PC&#8209;90141](problems/PC-090141-parity-odd-third-order-lovelock/) | **Parity-odd gravity, classified.** All parity-odd third-order metric field equations, in every dimension from three up. | Grade&nbsp;A |
-| [PC&#8209;3461](problems/PC-003461-biaxial-5d-nhg-lambda/) | **Five-dimensional horizons.** A complete classification of biaxial near-horizon geometries for Λ > 0. | Grade&nbsp;B |
-
-## High energy & nuclear
-
-| Problem | Result | Status |
-| :--- | :--- | :--- |
-| [PC&#8209;1976](problems/PC-001976-einstein-graviton-uniqueness/) | **Einstein gravity is unique.** With bounded-spin exchange, the four-graviton amplitude in D = 4, 5, 6 must be Einstein’s. | Grade&nbsp;A |
-| [PC&#8209;4387](problems/PC-004387-sugra-exponential-completion/) | **Only strings complete the amplitude.** Non-string exponential amplitudes in 4D N = 8 supergravity have no consistent higher-point completion. | Grade&nbsp;A |
-| [PC&#8209;3384](problems/PC-003384-daughter-regge-trajectories/) | **Daughter Regge trajectories.** No-go theorems for crossing-symmetric higher-spin amplitudes in every dimension d ≥ 3. | Grade&nbsp;B |
-| [PC&#8209;2370](problems/PC-002370-photon-graviton-halfspace/) | **Positivity for photons and gravitons.** Infrared-finite positivity bounds on photon–graviton couplings, tied to charged black-hole extremality. | Grade&nbsp;B |
-| [PC&#8209;1970](problems/PC-001970-chiral-fixed-point/) | **A chiral fixed point in the ultraviolet.** A controlled chiral fixed point with a fundamental Higgs and two running gauge couplings. | Grade&nbsp;B |
-| [PC&#8209;90115](problems/PC-090115-six-gluon-slp/) | **Six gluons in 41 multiplications.** One fewer multiplication or division than the previous best for the alternating amplitude. | Grade&nbsp;B |
-
-## Packings & geometry
-
-| Problem | Result | Status |
-| :--- | :--- | :--- |
 | [Problem 25](problems/Problem-25-tammes-spherical-codes/) | **400 points on a sphere.** A new best-known spherical code for N = 400, found from scratch and certified. | Grade&nbsp;B |
-| [PC&#8209;90185](problems/PC-090185-disk-large/) | **Charges in a disk.** Lower energies for five sizes up to N = 10,000, and a proof that the number of charges on the rim scales as N<sup>2/3</sup>. | Grade&nbsp;B |
 | [PC&#8209;90167](problems/PC-090167-block-overhang/) | **Stacks that reach further.** Balanced stacks with an overhang of 4.2018 from 100 blocks and 9.7550 from 1000. | Grade&nbsp;B |
-| [PC&#8209;90142](problems/PC-090142-truss-five-joints/) | **The best five-joint truss.** Its minimum volume is 43.5791, so the proposed target of 43.5449 is impossible. | Grade&nbsp;B |
 
-## Biophysics & interdisciplinary
+### Fluid dynamics
+
+13 accepted, 0 grade A. All of them are in the [full index](INDEX.md#fluid-dynamics).
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
-| [PC&#8209;6710](problems/PC-006710-river-envelope-inversion/) | **Reading uplift from rivers.** What river topography can and cannot reveal about past uplift and rainfall. | Grade&nbsp;B |
+| [PC&#8209;11223](problems/PC-011223-cascade-attraction/) | What a cascade shift can and cannot attract | Grade&nbsp;B |
+
+### Nonlinear dynamics
+
+8 accepted, 1 grade A. All of them are in the [full index](INDEX.md#nonlinear-dynamics).
+
+| Problem | Result | Status |
+| :--- | :--- | :--- |
+| [PC&#8209;90173](problems/PC-090173-rotor-words/) | Three additional forbidden patterns, an infinite family of periodic codes and exact counts at lengths 8 and 9 | Grade&nbsp;B |
+
+## Life and interdisciplinary
+
+### Biophysics
+
+5 accepted, 0 grade A. All of them are in the [full index](INDEX.md#biophysics).
+
+| Problem | Result | Status |
+| :--- | :--- | :--- |
 | [PC&#8209;4097](problems/PC-004097-detuning-activated-excitonic-coherence/) | **Coherence in light harvesting.** When energy detuning creates excitonic coherence, worked out channel by channel. | Grade&nbsp;B |
+
+### Interdisciplinary
+
+8 accepted, 0 grade A. All of them are in the [full index](INDEX.md#interdisciplinary).
+
+| Problem | Result | Status |
+| :--- | :--- | :--- |
+| [PC&#8209;90142](problems/PC-090142-truss-five-joints/) | **The best five-joint truss.** Its minimum volume is 43.5791, so the proposed target of 43.5449 is impossible. | Grade&nbsp;B |
+| [PC&#8209;6710](problems/PC-006710-river-envelope-inversion/) | **Reading uplift from rivers.** What river topography can and cannot reveal about past uplift and rainfall. | Grade&nbsp;B |
 | [PC&#8209;12977](problems/PC-012977-cirrus-window/) | **Seeding cirrus clouds.** The window of ice-nuclei doses that allows net cooling, which can be empty. | Grade&nbsp;C |
 
 ## Check a result
