@@ -1,0 +1,1 @@
+7 quaternion loop identities and 28 moving-check paths passed
