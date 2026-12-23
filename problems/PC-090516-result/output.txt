@@ -1,0 +1,2 @@
+Nonhook dimensions checked: 7037
+Binomial transport passed through n=24
