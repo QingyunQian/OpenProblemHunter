@@ -1,0 +1,1 @@
+four exact exterior-square Casimir tests and nonaffine controls passed
