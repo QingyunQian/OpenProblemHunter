@@ -1,0 +1,1 @@
+99 barrier and checkerboard tests plus 999 torus separation tests passed
