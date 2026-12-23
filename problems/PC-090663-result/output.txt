@@ -1,0 +1,1 @@
+cycle counts, spin norm sums and logarithmic kernel increment passed
