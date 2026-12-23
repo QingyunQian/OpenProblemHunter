@@ -6,25 +6,29 @@ We also give an order-independent sufficient condition in terms of a signed depe
 
 ## 1. Exact mixing matrices without algebraic eigenvalues
 
-Put $D_{ij}=(A^i)_{jj}$ for $0\le i<n$, and $G_{ik}=\operatorname{Tr}A^{i+k}$. These are integer matrices. Write $V_{ij}=\lambda_j^i$ for the eigenvalue Vandermonde, with repeated columns when there are multiplicities. Since $G=VV^T$, nonsingularity is exactly the simple-spectrum test. In that case, writing $B_{ij}$ for squared orthonormal eigenvector entries, $D=VB^T$ and
+Put $`D_{ij}=(A^i)_{jj}`$ for $`0\le i<n`$, and $`G_{ik}=\operatorname{Tr}A^{i+k}`$. These are integer matrices. Write $`V_{ij}=\lambda_j^i`$ for the eigenvalue Vandermonde, with repeated columns when there are multiplicities. Since $G=VV^T$, nonsingularity is exactly the simple-spectrum test. In that case, writing $`B_{ij}`$ for squared orthonormal eigenvector entries, $D=VB^T$ and
 
-$$M=BB^T=D^TG^{-1}D.$$
+$$
+M=BB^T=D^TG^{-1}D.
+$$
 
 Indeed the long-time average kills all nonzero frequency differences. The computation keeps a positive common denominator implicit. Since the graph has zero diagonal, the row of $D$ indexed by power one vanishes. Thus an integral $w\ne0$ with $Dw=0$ exists, and $Mw=0$. Equal columns of $D$ imply equal rows of $M$, in which case simply duplicate a row in an identity selector times the other $n-1$ rows.
 
 ## 2. A two-center sufficient criterion
 
-For any symmetric nonnegative $M$ annihilating $w$, put $P=\{i:w_i>0\}$ and $N=\{j:w_j<0\}$, here both nonempty by the constant row of $D$. For a column $x$ of $M$ let $t=\sum_{i\in P}w_i x_i=\sum_{j\in N}|w_j|x_j$. If there is a fixed $i\in P,j\in N$ for which
+For any symmetric nonnegative $M$ annihilating $w$, put $`P=\{i:w_i>0\}`$ and $`N=\{j:w_j<0\}`$, here both nonempty by the constant row of $D$. For a column $x$ of $M$ let $`t=\sum_{i\in P}w_i x_i=\sum_{j\in N}|w_j|x_j`$. If there is a fixed $i\in P,j\in N$ for which
 
-$$w_i x_i+|w_j|x_j\ge t$$
+$$
+w_i x_i+|w_j|x_j\ge t
+$$
 
-for every column, then $\operatorname{rank}_+M\le n-1$. Indeed transport $w_k x_k$ from each other positive coordinate $k$ to $j$, and $|w_l| x_l$ from $i$ to each other negative coordinate $l$. The remaining mass on edge $ij$ is the nonnegative left side minus $t$. Each edge $ab$ of this double star supplies one fixed generator $e_a/w_a+e_b/|w_b|$ with $a\in P,b\in N$. Include the unit vectors at zeros of $w$. This gives exactly $n-1$ generators for all the columns. In particular a dependence with a single positive or single negative coordinate always suffices.
+for every column, then $`\operatorname{rank}_+M\le n-1`$. Indeed transport $`w_k x_k`$ from each other positive coordinate $k$ to $j$, and $`|w_l| x_l`$ from $i$ to each other negative coordinate $l$. The remaining mass on edge $ij$ is the nonnegative left side minus $t$. Each edge $ab$ of this double star supplies one fixed generator $`e_a/w_a+e_b/|w_b|`$ with $a\in P,b\in N$. Include the unit vectors at zeros of $w$. This gives exactly $n-1$ generators for all the columns. In particular a dependence with a single positive or single negative coordinate always suffices.
 
 ## 3. Rational certificates for the remaining graphs
 
 The numerical stage searches for a strictly positive basis with nonnegative combination coefficients. It uses a square-root factor from a numerical eigendecomposition and alternates clipping and orthogonal Procrustes steps. This stage may fail to propose a usable basis. No tolerance in it certifies a factorization.
 
-The accepted witness is computed as follows for the **integer** numerator $C$ of $M$. Round the proposed basis at scale $10^{13}$ to integer matrix $T$ of shape $n\times(n-1)$. Choose $j$ with maximal $|w_j|$ and orient $w_j>0$. Take $U_i=w_jT_i$ at all other rows and $U_j=-\sum_{i\ne j}w_iT_i$. Check entrywise nonnegativity. Reduce the augmented matrix $[U\mid C]$ by integer row operations, eliminating in the first $n-1$ columns only. Demand a positive diagonal left block of size $n-1$, a fully zero last row, and entrywise nonnegative right block. Dividing each pivot row on the right by its positive pivot gives $V\ge0$ with $UV=C$. Divide by the common denominator for $M$. No algebraic approximations enter the acceptance test.
+The accepted witness is computed as follows for the **integer** numerator $C$ of $M$. Round the proposed basis at scale $10^{13}$ to integer matrix $T$ of shape $`n\times(n-1)`$. Choose $j$ with maximal $`|w_j|`$ and orient $`w_j>0`$. Take $`U_i=w_jT_i`$ at all other rows and $`U_j=-\sum_{i\ne j}w_iT_i`$. Check entrywise nonnegativity. Reduce the augmented matrix $`[U\mid C]`$ by integer row operations, eliminating in the first $n-1$ columns only. Demand a positive diagonal left block of size $n-1$, a fully zero last row, and entrywise nonnegative right block. Dividing each pivot row on the right by its positive pivot gives $V\ge0$ with $UV=C$. Divide by the common denominator for $M$. No algebraic approximations enter the acceptance test.
 
 ## 4. Coverage
 

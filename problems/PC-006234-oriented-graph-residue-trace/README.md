@@ -17,16 +17,20 @@ The real chain indicates the regions. The extra incidence data matter. A front o
 ## Boundary algorithm and proof
 
 On a log resolution of the source, mark the components with nonzero residue. Initially they are the coordinate faces. When a smooth permissible center of codimension $c$ lies in $b$ polar components, the exceptional order is at least $c-1-b$, by the Jacobian of the blowup. Thus a new pole is possible only for $b=c$. Generically this is the blowup of a full polar stratum. In the chart $x_1=t,\ x_j=t u_j$ for $2\le j\le c$ the local polar product becomes
+
 $$
  d\log t\wedge d\log u_2\wedge\cdots\wedge d\log u_c .
 $$
+
 Keep its residue with the ordering sign. With a regular prefactor restrict that prefactor as well. In particular this rule sees boundaries from simultaneous rates of approach even when no single original face maps dominantly to them. Inductively the polar divisors are birational to rational strata or projective bundles over such strata, and their logarithmic flags have positive real sectors. Indeed the only new polar blowups subdivide toric corners generically. Centers involving extra nonpolar equations introduce no new pole and leave generic old polar strata unchanged.
 
 For a prime divisor $D$ on the target model, discard source divisors not dominating it. The prescription is
+
 $$
  \operatorname{Res}_D\Omega
    =\sum_{E\to D}\operatorname{Tr}_{E/D}\operatorname{Res}_E\eta.       \tag{1}
 $$
+
 There is **no ramification multiplier**. At the generic point use a transverse uniformizer $y=t^e$ after an étale change absorbing a unit. A term $a(t)\,dt/t$ becomes $a(t)\,dy/(e y)$. Summing over the $e$ roots retains only powers divisible by $e$ and cancels the factor $1/e$ in the constant term. The tangential coefficient is then traced over the residue fields. Regular terms have zero residue and no pole. This argument applies after normalization in the finite function-field extension, since above the generic point of a target divisor all extending valuations appear on a proper smooth source mapping to the target. It also works after any further target resolution. Thus the field trace of $\eta$ exists with exactly the recursive data (1), including cancellations. Repeat on the dominating faces using smooth models for their images. The procedure lowers dimension at every residue.
 
 Uniqueness follows since the difference with identical residues and at most simple poles is a global holomorphic top form. The target is unirational and in positive dimension such a form vanishes. Indeed pull it back along a resolved dominant generically finite parametrization by a rational variety. Pullback is injective at the generic point in characteristic zero, while regular top forms on a smooth projective rational variety vanish. The same proof applies to the lower targets dominated by polar strata. This gives a boundary characterization, in addition to a map defining the form. Proper pushes compose and the valuation formula is invariant under further blowups. On a singular image the prescription is interpreted on its normalization and models, with the flags retained.
@@ -34,10 +38,12 @@ Uniqueness follows since the difference with identical residues and at most simp
 ## Direct evaluation without rational inversion
 
 Choose separating local coordinates $z_1,\ldots,z_d$ on $Y$ (a separating transcendence basis suffices). In the generic fiber algebra over $\mathbb C(Y)$ impose **all** the chart coordinates of $f(x)$, invert all nonzero torus variables and chart denominators and put
+
 $$
  J=\det\left(x_j\frac{\partial f^*z_i}{\partial x_j}\right),\qquad
  \Omega=\operatorname{tr}(m_{J^{-1}})\,dz_1\wedge\cdots\wedge dz_d .
 $$
+
 Here $m$ is multiplication on the finite algebra, computed by ordinary polynomial reduction. Separability ensures invertibility generically. Using only $d$ coordinates to *define the fiber* would count the degree of the chosen projection as well. The displayed expression follows by the change of variables on each local sheet. It tests vanishing and reproduces the on-shell differential before imposing external delta constraints. It applies in particular to the degree-two situation of Example 2.13 of the mathematical treatment. In a quadratic fiber $u^2+b u+c=0$, reduction $J^{-1}=A+B u$ gives $2A-bB$ immediately.
 
 For a check on cancellations, $z=x+1/x$ has $J=x-1/x$. The trace of its reciprocal vanishes, the two residues over infinity cancel, and the fold at $z=2$ contributes no pole. By contrast $z=x^m$ gives $J=mz$ and exactly $dz/z$, not $m\,dz/z$. These are local map checks, not claims that these maps themselves represent particular graphs.

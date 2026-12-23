@@ -13,10 +13,12 @@ Assume the Hamiltonian is built from translation-invariant local moves: a move r
 ### Coupled propagation and sampling
 
 Eliminate the closed component by its unique resolvent. The exact box equation is the zero eigenvalue condition on
+
 $$
 F_L(E)=E-PH_LP-U_L(E),\quad
 U_L=PH_LQ\sum_{j\ge0}\frac{(QV_LQ)^j}{(E-M)^{j+1}}QH_LP .
 $$
+
 Here $V_L$ denotes the heavy hopping and interaction part. The Schur complement equivalence holds in both directions by reconstructing the eliminated component. In an arbitrary localized comparison the actual defect for a lift $J$ is $J^\dagger A_{\rm cov}-A_{\rm box}J^\dagger$. For resolvents it is sandwiched by the box and cover resolvents, by multiplying through by $E-A$. In this narrower setting one can avoid any commutator bound by expanding the paths themselves.
 
 For a word of $j+2$ local moves, join labels that occur in a common cluster, including any initial or final composite blocks. Connected components permit independent simultaneous spatial translations. Fix one root per component. In infinite volume sum over intermediate positions and Fourier transform the relative input and output positions and the root displacements. **Keep the one common denominator for the word.** Disjoint components need no artificial factorization of the resolvent. For periodic sampling keep the Fourier coefficients on grid momenta, replacing each component's total-momentum conservation by its Kronecker delta. With normalized one-block waves $L^{-3/2} e^{ikx}$ each component with $n_{\rm in},n_{\rm out}$ blocks gives the factor $L^{3(1-(n_{\rm in}+n_{\rm out})/2)}$ times that delta and the relative transform. This follows by summing the root origin first. For identical constituents sum over distinct initial and final tagged representatives with their statistics signs and divide by the square root of the product of orbit sizes (omit forbidden stabilizers). This is compression by the normalized orbit vectors.
@@ -24,9 +26,11 @@ For a word of $j+2$ local moves, join labels that occur in a common cluster, inc
 Use this rule for words of length $j+2\le L/(16b)$ only, defining $U^{[L]}$. Direct terms are periodized exactly. The length restriction is part of the prescription. To see equality term by term, form a space-time graph with the four trajectories and the cluster links at each step. Between successive times at most four displacement edges and three spanning cluster edges are needed, with initial and final zero-length identifications. Each simple cycle has total length at most $7b(j+2)<L$, so a cycle closing modulo the box has zero winding. Thus lifting a root lifts its whole component consistently. Conversely reduction modulo the box and forgetting independent root origins recovers the tagged path. No conditions on proximity of *different* components are imposed: an interaction is a selected move, not a prohibition of other possible moves. This proves the Fourier rule including disconnected pieces. Reversal preserves the cutoff and gives Hermiticity.
 
 For $J_*=\lfloor L/(16b)\rfloor-2\ge0$ the omitted tail has absolute row and column sums bounded by
+
 $$
 \varepsilon_L=\frac{w^2}{d-v}(v/d)^{J_*+1}.
 $$
+
 Schur's norm test, unitary discrete Fourier transformation and compression to the selected total momentum cannot enlarge the bound. The exact pencil has derivative $I+PH_LQ(E-QH_LQ)^{-2}QH_LP\ge I$. By min-max every ordered eigenvalue increases at speed at least one. At an exact zero the corresponding approximate eigenvalue has opposite weak signs at the two endpoints displaced by $\varepsilon_L$. At an approximate zero the exact eigenvalue is within $\varepsilon_L$ of zero and has the same bracketing property. Continuity gives two-sided distance control for roots whose brackets stay in the window. No uniqueness assertion for approximate crossings follows from this norm estimate alone.
 
 ### Limitations

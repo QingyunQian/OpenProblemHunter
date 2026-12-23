@@ -1,7 +1,11 @@
 # A weight-15 obstruction for individually addressed transverse T gates
 
 For [PC-90433](https://github.com/OpenRSI-Foundation/physics-commons/issues/3548) take any qubit stabilizer code with the specified identities, parameters $[[n,k,d]]$ and **any** stabilizer generating list. Let $w_X(g)$ count X and Y factors only. Then
-$$k\le \lfloor n/d\rfloor+\sum_{g:w_X(g)\ge15}w_X(g).$$
+
+$$
+k\le \lfloor n/d\rfloor+\sum_{g:w_X(g)\ge15}w_X(g).
+$$
+
 In particular if every generator has at most 14 X/Y sites, $kd\le n$. For a good family with bounded weight $w$, every such presentation needs linearly many checks with at least 15 X/Y sites. This does not assume CSS, a Clifford encoder, nondegeneracy or a participation bound.
 
 ## From gate identities to local binary tests
@@ -9,16 +13,27 @@ In particular if every generator has at most 14 X/Y sites, $kd\le n$. For a good
 Work over binary vector spaces. Let $A$ consist of all stabilizer bit flips, and $C$ be the orthogonal complement of the binary pure-Z stabilizers. Then $A\subset C$. Computational strings in the code support are exactly $x_0+C$ for an offset fixed by pure-Z signs. Indeed the diagonal of the stabilizer average is a constant positive there and zero elsewhere. Along each translation by $a\in A$ the amplitudes of a codeword are related by a fixed nonzero phase from the corresponding stabilizer.
 
 A diagonal physical gate preserving the code must therefore have equal entries on $x$ and $x+a$ throughout this affine support. For row $b$ of the address matrix this gives
-$$\sum_{i:a_i=1} b_i(1-2x_i)=0\pmod8.$$
+
+$$
+\sum_{i:a_i=1} b_i(1-2x_i)=0\pmod8.
+$$
+
 Take the mixed finite difference under binary translations $u,v\in C$ and divide by four modulo two to obtain
-$$\sum_{i:a_i=1}(b_i\bmod2) u_i v_i=0.\tag{1}$$
+
+$$
+\sum_{i:a_i=1}(b_i\bmod2) u_i v_i=0.\tag{1}
+$$
 
 Group physical sites by the nonzero coordinate functionals $c:i\mapsto (x\mapsto x_i)$ on $C$, meaning sites are equivalent precisely when their evaluations on $C$ agree. Zero functionals have fixed bits and can be discarded. Choose one representative for each class $c$. Its **label** $\lambda_c\in\mathbb F_2^k$ is the column sum modulo two of the address matrix over the class. The labels span the entire logical binary space: the fourth powers of the physical gates implement the independent logical $Z_j$ up to scalars, and merging equal coordinates in a Z product changes it only by a scalar on the support. A binary dependence of the merged rows would give a scalar nonempty logical Z product on the fixed encoding.
 
 ## A small support calculation
 
 Fix a generator with flip $a$. On the classes $c$ satisfying $c(a)=1$, consider the binary row code of words $(s\cdot\lambda_c)_c$ for $s\in\mathbb F_2^k$. Each word's support $D$ is a set of distinct points in an affine hyperplane, with
-$$\sum_{c\in D}c(u)c(v)=0\quad(u,v\in C)$$
+
+$$
+\sum_{c\in D}c(u)c(v)=0\quad(u,v\in C)
+$$
+
 by (1). In particular its size is even. For a nonempty support the evaluation space of $C$ on $D$ contains the all-ones vector and is self-orthogonal. Its dimension $l$ is at most $|D|/2$. Choosing a basis starting with one, the columns are distinct, so $|D|\le2^{l-1}$. This excludes weights 2, 4 and 6.
 
 Weight 10 is also impossible. Then $l\le5$, so the points embed in the four-cube, with all affine coordinate functions in the evaluation space. Their indicator is orthogonal to every multilinear monomial of degree at most two by the displayed identity. The orthogonal complement is exactly the five-dimensional affine function space: the eleven monomials are independent and products with an affine function have degree at most three, hence even sum. Affine weights are 0, 8 and 16.

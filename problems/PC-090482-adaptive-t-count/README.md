@@ -3,7 +3,7 @@
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver\
 Huai-Ming Yu | Independent researcher | [https://github.com/hmyuuu](https://github.com/hmyuuu) | hmyuuu | solver
 
-The exact worst-branch adaptive cost satisfies $T^*(5)=10$ and $11\le T^*(6)\le14$. Even a single postselected preparation branch from nine T states for the five-qubit target, or ten for the six-qubit target, is impossible. There is no bound on the number of clean stabilizer ancillas in these exclusions.
+The exact worst-branch adaptive cost satisfies $`T^*(5)=10`$ and $`11\le T^*(6)\le14`$. Even a single postselected preparation branch from nine T states for the five-qubit target, or ten for the six-qubit target, is impossible. There is no bound on the number of clean stabilizer ancillas in these exclusions.
 
 This is a full resolution of the five-qubit milestone and a partial result on the general problem. The two implementations share the orbit search. They use different orderings and compute the signed Pauli tests independently. No postselection is used for the upper bounds.
 

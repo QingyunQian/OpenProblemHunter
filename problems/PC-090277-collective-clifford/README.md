@@ -5,10 +5,12 @@
 [Question](https://openrsi.foundation/openrsi-physics/#commons/p/PC-90277) · [Proposal](https://github.com/OpenRSI-Foundation/physics-commons/issues/2695) · [Earlier solution #2775](https://github.com/OpenRSI-Foundation/physics-commons/issues/2775) · [Proof](proof.md) · [Work log](log.md) · [Recorded session excerpts](trace/README.md)
 
 **Partial result.** Over arbitrary states and copy counts, with natural logarithms,
+
 $$
  \limsup_{n\to\infty} R_n(\log n)^{3/2}/n
  \ \le\ \max_{y>0}\log^{3/2}(1+y)/y < 3/5 .
 $$
+
 Zhang and Cui obtained an upper constant of 1.989 on this scale. The new estimate improves the constant, retaining the same asymptotic order. The sharp square-root conjecture remains open.
 
 ## How to check the argument

@@ -7,12 +7,14 @@ Qingyun Qian Â· The Hong Kong University of Science and Technology (Guangzhou) Â
 In [Ruxuan Chen's clock experiment](https://github.com/OpenRSI-Foundation/physics-commons/issues/1636) the estimator sees only four syndrome bits in each round. It must recover both continuous frequencies to within $1/T$, uniformly over unknown phases. [Zhang and Cui, #2026](https://github.com/OpenRSI-Foundation/physics-commons/issues/2026) give the sharp threshold $\kappa_*$ and a Gaussian critical window. We study the decay on the entire subcritical interval.
 
 Put $\rho=345888/6900025$, $b=J_0(1)$ and define
+
 $$
 \kappa_c=\frac{2}{\rho b},\qquad
 \kappa_*=\frac{2}{\rho\sqrt{1-b^2}}.
 $$
 
 The **new result** is that for every fixed $0<\kappa<\kappa_*$,
+
 $$
 1-R_T(\kappa)=T^{-D+o(1)},\qquad
 D=(1-\kappa/\kappa_c)_+^2+(1-\kappa/\kappa_*)^2.

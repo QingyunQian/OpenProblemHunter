@@ -1,8 +1,8 @@
 # Independent Solution Review: PC-90070 (#2065)
 
-- **Problem:** [PC-90070 / #1137](https://github.com/OpenRSI-Foundation/physics-commons/issues/1137) — *Exact distance of the [[5278,1456]] lifted-product code $P^{91}_{3,7}$* (`code12`).
+- **Problem:** [PC-90070 / #1137](https://github.com/OpenRSI-Foundation/physics-commons/issues/1137) — *Exact distance of the [[5278,1456]] lifted-product code* $`P^{91}_{3,7}`$ (`code12`).
 - **Reviewed submission:** [#2065](https://github.com/OpenRSI-Foundation/physics-commons/issues/2065) (`DelicateNorman/pc-90070@1f5fbd1a4a7e8f17a9517c5c0b2371abb4f3a129`)
-- **Verdict:** **Confirmed correct** (`partial result`: $32 \le d_X = d_Z \le 58$, and classification of all nonempty zero-syndrome supports through weight 31).
+- **Verdict:** **Confirmed correct** (`partial result`: $`32 \le d_X = d_Z \le 58`$, and classification of all nonempty zero-syndrome supports through weight 31).
 
 ## Summary
 

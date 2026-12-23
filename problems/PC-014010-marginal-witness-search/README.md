@@ -39,9 +39,11 @@ Let $N$ be the total post-compilation history size, padded with clean qubits if 
 ### Why two sites suffice
 
 Purify the returned state, allowing all subsequent vector coefficients an untouched reference factor. The probability that a clock contains an adjacent $01$ is $O(T\epsilon)$ by the pair data. Project onto legal strings and normalize for the analysis only. This changes the state in trace distance by $O(\sqrt{T\epsilon})$. Write the resulting purification as $\sum_t |t\rangle v_t$. Every norm-one observable on at most two sites now has expectation error at most
+
 $$
  \Delta=C\sqrt{N\epsilon}
 $$
+
 relative to the honest history, with a universal constant $C$. This also bounds complex matrix elements extracted by norm-one partial isometries. We use the following identities on legal strings.
 
 * The diagonal weight at $t$ is the difference of the clock bit indicators at $t,t+1$, with boundary indicators $1,0$. Therefore $\langle v_t,Bv_t\rangle$ is known to $O(\Delta)$ for any one-site contraction $B$, including identity.
@@ -50,23 +52,29 @@ relative to the honest history, with a universal constant $C$. This also bounds 
 For each single-qubit gate the expansion of $\|v_t-U_tv_{t-1}\|^2$ uses only these data and is zero in the honest history. Thus the vector error is $O(\sqrt\Delta)$.
 
 For CZ at $t$ set
+
 $$
  M=I+Z_i+Z_j,\qquad |M|=(3I+Z_i+Z_j+Z_iZ_j)/2 .
 $$
+
 The eigenvalues of $M$ are $3,1,1,-1$, hence its sign is CZ. Write $u=v_{t-1}$ and $v=v_t$. The positive quantity
+
 $$
  \big\||M|^{1/2}(v-\mathrm{CZ}\,u)\big\|^2
  =\langle u,|M|u\rangle+\langle v,|M|v\rangle
        -2\operatorname{Re}\langle v,Mu\rangle
 $$
+
 is controlled by the listed data except for the two diagonal $Z_iZ_j$ terms. The surrounding one-qubit gates give $v_{t-3}=Z_i Z_j u+O(\sqrt\Delta)$ and $v_{t+2}=Z_i Z_j v+O(\sqrt\Delta)$ in vector norm. Thus those terms can be replaced by the real parts of $\langle u,v_{t-3}\rangle$ and $\langle v_{t+2},v\rangle$ at that cost. The substitutions are exact for the honest history. Comparison bounds the displayed square by $O(\sqrt\Delta)$. Since $|M|\ge I$, the vector error for CZ is $O(\Delta^{1/4})$.
 
 ### Deterministic output conversion
 
 Project $v_0$ onto clean auxiliary input to obtain $v'_0$. Measuring each auxiliary excitation together with clock bit one equal to zero shows $\|v_0-v'_0\|^2=O(N\Delta)$ by the union bound. By telescoping unitary propagation, the legal purification is within
+
 $$
  O\left(N^{3/2}\Delta^{1/4}+N\sqrt\Delta\right)
 $$
+
 in norm of $\sum_t |t\rangle U_t\cdots U_1 v'_0$. This bound includes accumulation over the clock amplitudes. Normalizing the latter costs at most the same error again. Including the illegal part, the actual output is within trace distance $\zeta=O(N^{-35/8})$ of an exact clean-input history, using the chosen precision.
 
 Each final reject flag together with last clock bit one has honest probability negligible and actual probability at most $2\epsilon$ plus negligible. For the nearby exact history its probability is at most that plus $\zeta$. Multiplication by $T+1$ retrieves the final-time probability, and summing at most $N$ flags gives rejection $O(N^2(\epsilon+\zeta))$ plus negligible, which is $o(\eta)$.

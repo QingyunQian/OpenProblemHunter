@@ -13,11 +13,13 @@ This leaves the case of general observables with fully diffuse interior mass law
 For each fixed $A$, all moments of $p$ under $\kappa_J$ are translation invariant as functions of $J$, hence deterministic by product ergodicity. This gives a deterministic law $\mu$ on $[0,1]$. Restricting the metastate to the stated sector and normalizing preserves covariance since the sector probability is likewise constant and the sector is carried into itself under finite changes.
 
 Take a finite list $F$ of available interactions $b$ with spin products $s_b$ and absorb inverse temperature into a vector $t$ of increments. Define
+
 $$
  f_{\Gamma,F}(t)=
  \frac{\int_{A_J}\Psi(\exp(\sum_{b\in F}t_b s_b))\,w_\Gamma(d\Psi)}
  {\Gamma(\exp(\sum_{b\in F}t_b s_b))}.
 $$
+
 The tilt of a pure state remains pure by invertibility of bounded local reweighting on Gibbs measures, and its mixing weight is multiplied by the corresponding normalizer before renormalization. Thus covariance and class invariance give exactly the displayed tilted mass.
 
 For almost every $J$ and **every** $t\in\mathbb R^F$, the law of this function of $\Gamma$ under $\kappa_J$ is $\mu$. To see the simultaneous assertion, replace the couplings on $F$ by independent draws from their marginals. Fubini and covariance give every integer moment identity for almost every replacement, for a common conull set of base disorders. The integrated moments are real analytic in the replacement parameters. In a small complex neighborhood of any real vector the denominator relative to its real value stays uniformly close to one by $|s_b|\le1$, so integration preserves analyticity. A conull subset of any one marginal is dense in its support and has an accumulation point by hypothesis. Apply the one-variable identity theorem and Fubini successively in the finitely many variables. Moment determinacy on $[0,1]$ gives the assertion. Intersect over the countably many $F$.
@@ -33,9 +35,11 @@ For an observation vector $u$ tilt by $t=\lambda u$. As $\lambda$ grows the uniq
 ## 3. Absolute continuity and its converse
 
 Let $F_j$ be the increasing tree lists. Smooth the parameters on each list by an independent standard Gaussian. The resulting mixture over $\Gamma$ still has law $\mu$ by Section 1. For each $\Gamma$ with nonconstant $f_{\Gamma,F_j}$ its Gaussian image is absolutely continuous. Indeed at least one analytic partial derivative is not identically zero, so its zero set is null. Off this set use the local change of variables replacing that coordinate by the function. For constant functions the image is a point at $p$. For any Lebesgue-null $B\subset(0,1)$,
+
 $$
  \mu(B)\le\kappa_J\{0<p<1,\ f_{\Gamma,F_j}\text{ constant}\}\longrightarrow0
 $$
+
 by Section 2. The cases $p=0,1$ stay fixed under every tilt.
 
 Suppose now $\mu((0,1))>0$ and fix $[a,b]\subset(0,1)$ with $a<b$. By countability and continuity there is a common finite list and a pair of rational parameter points $u,v$ with $f(u)<a$ and $f(v)>b$ by a common positive margin on a positive-measure set of $\Gamma$. Here $|\partial_i f|\le2$ by the covariance formula for a tilted indicator and a spin product. The same strict inequalities hold for segments from $u+h$ to $v+h$ for all sufficiently small transverse displacements $h\perp(v-u)$ uniformly on that set.
@@ -47,10 +51,12 @@ An atom of $\kappa_J$ with interior $p$ would create an interior atom of $\mu$. 
 ## 4. Bulk energy with unrestricted metastate support
 
 Differentiating just the first moment at zero gives, for each allowed interaction $b$,
+
 $$
  \int\kappa_J(d\Gamma)\int w_\Gamma(d\Psi)\,
  (1_{A_J}(\Psi)-p)\Psi(s_b)=0 .
 $$
+
 Multiply by the actual coupling and sum with the usual per-site allocation over growing cubes. The same equality holds for the limiting pure-state energy per site $e(J,\Psi)$ whenever defined almost surely. Indeed the absolute averages are bounded by the corresponding averages of $|J_b|$, bounded along the sequence for almost every disorder by integrability and ergodicity. Boundary terms with the usual finite-range conventions vanish in this limit. The same proof works for spatial averages with integrable disorder-dependent stationary coefficients.
 
 Take the invariant class $A=\{e>r\}$ for rational $r$. Energy density is unchanged by finite tilts in a pure state, since correlations with any fixed local tilt tend to zero outside growing boxes by tail triviality, and the absolute coupling averages are bounded. The inner integral for $e$ is the covariance with its own threshold, nonnegative and strictly positive if $0<p<1$. Thus every rational threshold has mass zero or one almost surely, proving the energy claim. This argument does not replace $\Psi(s_b)$ by its square and does not settle arbitrary self-overlaps.

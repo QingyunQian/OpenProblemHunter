@@ -13,70 +13,92 @@ For the input $K_{\rm df,3}$ use its original spectator switch function and prin
 ## Recursive quantization and scattering
 
 In the fixed total momentum sector let $\mathcal C_N$ be the labeled subsets of size two or three. On the symmetric space put
+
 $$
  H_N^{[3]}=H_{0,N}+\sum_{a\in\mathcal C_N}V_a,\qquad
  G_0(E)=(E-H_{0,N})^{-1}.
 $$
+
 The energy variable in these equations is relative to rest mass. At finite regulator the spectrum condition is $\det(E-H_N^{[3]})=0$. Equivalently define
+
 $$
  t_a=V_a+V_aG_0t_a,\qquad
  X_a=t_aG_0\sum_{b\ne a}X_b .
 $$
+
 These are the homogeneous equations for $X_a=V_a\Psi$, obtained by inverting the diagonal block. Use labeled components before boson projection. The $t_a$ act only on their subset at the energy left by the spectators. One can compute a triple block first with embedded pairs and then add the irreducible triple, provided those pairs are counted only once. At singular block energies keep the original determinant or restore the diagonal and free determinants. For example one may use the Schur complement on a degenerate free shell, expanding only its complementary resolvent. The regulator removal is **perturbative**. No nonperturbative zero-range many-body Hamiltonian limit is assumed.
 
 In infinite volume take $E+i0$ and solve
+
 $$
  T_a=t_a+t_aG_0\sum_{b\ne a}T_b,\qquad T=\sum_aT_a .
 $$
+
 Remove disconnected pieces for a connected amplitude. The equations follow by grouping the first repeated interaction in the resolvent expansion. They are recursive in the number of dynamical legs, with arbitrary spectator momenta. They do not require an independent four-body fit at the accuracy specified next.
 
 ## Size of the missing interaction
 
 Normalize the no-gradient Hamiltonian by
+
 $$
  \mathcal H_{\rm int}=\sum_{j\ge2}\frac{g_j}{j!}(\psi^\dagger)^j\psi^j .
 $$
+
 At tree level in the canonical scheme the uniform energy at physical charge density $n$ is $mn+\sum g_j n^j/j!$. This is because the conserved charge is $\int\psi^\dagger\psi$, there are no interaction time derivatives, and uniform fields kill spatial derivatives. A spatial total derivative in the charge is irrelevant. This matching automatically subtracts reducible time evolution, which would be singular in the unsubtracted threshold amplitude. Quantum depletion and soft loops are not part of this tree matching.
 
 For completeness, the leading chiral pressure follows by maximizing
+
 $$
  f^2\{\mu^2\sin^2\theta/2+m^2(\cos\theta-1)\}
 $$
+
 on the charged condensate. For $\mu>m$ one obtains $\cos\theta=m^2/\mu^2$ and $p=f^2\mu^2(1-m^2/\mu^2)^2/2$, consistent with [Son and Stephanov](https://arxiv.org/abs/hep-ph/0005225) and [2306.14472](https://arxiv.org/pdf/2306.14472). Put $x=n/(f^2m)$, $t=\mu/m-1$. Then
+
 $$
  x=1+t-(1+t)^{-3},\qquad
  t=x/4+3x^2/32+x^3/32+O(x^4).
 $$
+
 Integrate $\partial_n\mathcal E=\mu$:
+
 $$
  \mathcal E=mn+\frac{n^2}{8f^2}+\frac{n^3}{32 f^4m}
  +\frac{n^4}{128 f^6m^2}+O(n^5).
 $$
+
 Hence
+
 $$
  g_2=\frac1{4f^2},\qquad g_3=\frac3{16f^4m},\qquad
  \boxed{g_4=\frac3{16f^6m^2}}
 $$
+
 at leading chiral order. More generally $g_j=(j-1)!\,m[x^{j-1}]t(x)/(f^2m)^{j-1}$ there. This coefficient belongs to the specified canonical scheme. Beyond this accuracy lower-body scattering does not fix arbitrary short-distance higher-body operators. Chiral corrections have the usual relative order $\xi$ including possible logarithms and low-energy constants.
 
 ## Two distinct accuracy tests
 
 **Levels.** For the zero-momentum ground level the leading omitted shift is
+
 $$
  \Delta E_{N,4}=\binom N4\frac{3}{16 f^6m^2 L^9}.
 $$
+
 Indeed each external field supplies $L^{-3/2}$, integration supplies $L^3$ and the number-state contraction gives the falling factorial. Pair dressing of this insertion costs $O(a/L)$ with $a=mg_2/(4\pi)$ at leading order, by the free gaps $O(1/(mL^2))$ and pair matrix elements $O(g_2/L^3)$. Derivative corrections carry powers of $Q/m$. A single $j$-body insertion has size $\binom Nj g_j/L^{3j-3}$. For an excited fixed shell replace the falling factorial by the eigenvalues of the projected contact matrix or use its norm as a bound. One must diagonalize before quoting a relative error for a split multiplet.
 
 For $N=4$ the fractional omission relative to the leading **interaction shift** is
+
 $$
  \frac1{8 f^4m^2 L^6}.
 $$
+
 Thus a target fraction $\delta$ requires $(mL)^6\gg(m/f)^4/(8\delta)$ as a conservative leading-order window, as well as $a/L\ll1$. Through $L^{-8}$ the independent four-body insertion is absent. This counting assumes all lower-body shape, relativistic, iteration and running terms through the desired order are included. A precise extraction at $L^{-9}$ generally needs four-body matching. Exponential errors and lower-body input errors must fit the same budget.
 
 **Scattering.** For distinct labeled momenta with canonical delta-normalized fields the four-body vertex has magnitude $4!g_4=9/(2f^6m^2)$ after removing the momentum delta. Its sign in the Hamiltonian is positive. A connected four-body tree of pair vertices has three vertices and two free denominators, of scale $g_2^3m^2/Q^4$. A triple and a pair have scale $g_3g_2m/Q^2$. These counts refer to nonexceptional fixed momentum ratios. Reducible poles are kept explicitly in the recursion. For a quantitative comparison write the leading pair-tree sum as $\mathcal F g_2^3m^2/Q^4$ in the same external normalization, including permutations in $\mathcal F$. Where $|\mathcal F|\ge F_{\min}>0$, the first omitted contact divided by that sum is bounded at leading order by
+
 $$
  \frac{288}{F_{\min}}\left(\frac Qm\right)^4 .
 $$
+
 Thus one usable window is $Q/m\ll\min(1,(\delta F_{\min}/288)^{1/4})$ with $aQ\ll1$. For a connected $j$-particle process the corresponding direct $j$-body force is order $(Q/m)^{2j-4}$ relative to the pair-tree scale at fixed multiplicity. Embedded four-body effects still start at relative fourth order. At zeros of the leading sum, near resonances, or for a divergence-free four-body threshold constant itself, the relative test is invalid. In particular a small $L^{-9}$ shift does not imply a small fractional error in that constant.
 
 These are parametric accuracy estimates with explicit leading coefficients. They apply in a double expansion in soft momentum and chiral corrections and do not assert a measured precision at physical quark masses.

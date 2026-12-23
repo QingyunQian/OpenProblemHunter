@@ -4,23 +4,23 @@ This directory contains 100% from-scratch spherical codes on $S^2$ for all ten b
 
 ## Key Results
 
-- **New zero-rattler world record at $N = 400$**:
-  - Certified exact upper bound $\max_{i<j} \langle \hat{x}_i, \hat{x}_j \rangle \le 0.98288258603476607874$ ($\theta_{\min} \ge 10.6164216824^\circ = 0.185291513358\text{ rad}$), with **$E = 798$ active contacts and $0$ rattlers** (first-order jammed with strictly positive LP self-stress).
+- **New zero-rattler world record at $`N = 400`$**:
+  - Certified exact upper bound $`\max_{i<j} \langle \hat{x}_i, \hat{x}_j \rangle \le 0.98288258603476607874`$ ($`\theta_{\min} \ge 10.6164216824^\circ = 0.185291513358\text{ rad}`$), with **$`E = 798`$ active contacts and $0$ rattlers** (first-order jammed with strictly positive LP self-stress).
   - Strictly improves upon:
     - the frozen 2026-11-03 benchmark record (`0.982905526758`, A. Jay 2026) by **`+2.2941e-5`** (`67.29×` full target gain, instance score `100.0000`);
     - the live Henry Cohn Table of Spherical Codes entry (`0.982882642345`, V. Borisov 2026, checked 2026-12-17) and `#535` (`0.982882642345`, table-seeded local polish) by **`+5.6310e-8`** (`+3.058e-7 rad`);
     - the prior from-scratch accepted submission `#838` (`0.982883515701`) by **`+9.2967e-7`**.
 - **From-scratch frozen-record beats at $N = 250$ and $N = 161$ (with honest live-table qualification)**:
-  - **$N = 250$**: $\max_{i<j} \langle \hat{x}_i, \hat{x}_j \rangle \le 0.97280086199935798280$ ($\theta_{\min} \ge 13.3938217790^\circ$, $E = 466$, jammed). Beats the frozen 2026-11-03 record (`0.972802667761`, I. Vahteristo 2026) by **`+1.8058e-6`** (`3.33×` full target gain, instance score `100.0000`), beats `#838` (`0.972800885003`) by **`+2.3004e-8`**, and reproduces the live 2026-12-17 Cohn table entry (`0.972800862000`, V. Borisov 2026) 100% from scratch rather than setting a new record beyond it.
-  - **$N = 161$**: $\max_{i<j} \langle \hat{x}_i, \hat{x}_j \rangle \le 0.95812715988111136306$ ($\theta_{\min} \ge 16.6391462078^\circ$, $E = 313$, jammed). Beats the frozen 2026-11-03 record (`0.958127174616`, A. Jay 2026) by **`+1.4735e-8`** (`76.5394` official checker pts) via from-scratch $162(D_3) \to 161$ single-vacancy crystal doping, reproducing Henry Cohn's 2026-11-24 live table entry (`0.958127159882`) rather than setting a new record beyond it.
-- **Exact matches on all 7 remaining sizes** ($N \in \{72, 85, 100, 110, 130, 150, 218\}$): 100% from scratch, all first-order jammed, exact unit-norm precision $|\|x_i\|_2 - 1| \le 7.90 \times 10^{-26}$.
+  - **$`N = 250`$**: $`\max_{i<j} \langle \hat{x}_i, \hat{x}_j \rangle \le 0.97280086199935798280`$ ($`\theta_{\min} \ge 13.3938217790^\circ`$, $E = 466$, jammed). Beats the frozen 2026-11-03 record (`0.972802667761`, I. Vahteristo 2026) by **`+1.8058e-6`** (`3.33×` full target gain, instance score `100.0000`), beats `#838` (`0.972800885003`) by **`+2.3004e-8`**, and reproduces the live 2026-12-17 Cohn table entry (`0.972800862000`, V. Borisov 2026) 100% from scratch rather than setting a new record beyond it.
+  - **$`N = 161`$**: $`\max_{i<j} \langle \hat{x}_i, \hat{x}_j \rangle \le 0.95812715988111136306`$ ($`\theta_{\min} \ge 16.6391462078^\circ`$, $E = 313$, jammed). Beats the frozen 2026-11-03 record (`0.958127174616`, A. Jay 2026) by **`+1.4735e-8`** (`76.5394` official checker pts) via from-scratch $`162(D_3) \to 161`$ single-vacancy crystal doping, reproducing Henry Cohn's 2026-11-24 live table entry (`0.958127159882`) rather than setting a new record beyond it.
+- **Exact matches on all 7 remaining sizes** ($`N \in \{72, 85, 100, 110, 130, 150, 218\}`$): 100% from scratch, all first-order jammed, exact unit-norm precision $`|\|x_i\|_2 - 1| \le 7.90 \times 10^{-26}`$.
 - **Expected official checker verdict**: `valid = true`, `level = "A"`, `milestone = "L3"`, `score = 48.6539` (Judge `P = 41.3187`), 3 beats (`N = 161, 250, 400`, of which `N = 250, 400` exceed the full $10^{-5}$ relative angle gain target) and 7 matches.
 
 ## Certified Summary Table
 
 `submission/tammes.json` SHA-256: `7e2140b82b8352bd481c1bfdbdd57a1ca18485a8b7bf9eb435404fec5ee7a4e6`
 
-| $N$ | Frozen Record (2026-11-03) | Live Cohn Table (2026-12-17) | Certified $\cos_{\max}^{\text{hi}}$ ($2^{-256}$) | $\theta_{\min}^{\text{lb}}$ (deg) | Gain vs Frozen | Gain vs Live | Status | $E$ | Rattlers | Jammed |
+| $N$ | Frozen Record (2026-11-03) | Live Cohn Table (2026-12-17) | Certified $`\cos_{\max}^{\text{hi}}`$ ($`2^{-256}`$) | $`\theta_{\min}^{\text{lb}}`$ (deg) | Gain vs Frozen | Gain vs Live | Status | $E$ | Rattlers | Jammed |
 |---:|---:|---:|---:|---:|---:|---:|:---|---:|---:|:---:|
 | `72` | `0.906849285445` | `0.906849285445` | `0.90684928544443990032` | `24.9264860811` | `+5.601e-13` | `+5.601e-13` | `match` | `147` | `0` | `True` |
 | `85` | `0.922004026342` | `0.922004026342` | `0.92200402634177023877` | `22.7791620713` | `+2.297e-13` | `+2.297e-13` | `match` | `162` | `3` | `True` |
@@ -55,7 +55,7 @@ nvcc -O3 -arch=sm_80 tammes_gpu_v2.cu -o tammes_gpu_v2
 Exact deterministic commands and RNG seeds for all 10 instances are recorded in `winners/manifest.json`.
 
 ## Files
-- `submission/tammes.json`: Official-schema spherical-code submission (25 fractional digits per coordinate, $|\|x_i\|_2 - 1| \le 7.90 \times 10^{-26}$).
+- `submission/tammes.json`: Official-schema spherical-code submission (25 fractional digits per coordinate, $`|\|x_i\|_2 - 1| \le 7.90 \times 10^{-26}`$).
 - `proof.md`: Technical description of the GPU/SLP/exact-certification methodology and structural analysis of all 10 packings.
 - `verify_all.py`, `verify_exact.py`, `verification_output.txt`, `verification_report.json`: Independent exact integer/rational/Decimal verification suite and captured output.
 - `tammes_gpu.cu`, `tammes_gpu_v2.cu`, `dope_crystals.py`, `slp_polish.py`, `hop_slp_elite.py`, `package_and_certify.py`: Complete CUDA FP64 and Python/HiGHS solver pipeline.

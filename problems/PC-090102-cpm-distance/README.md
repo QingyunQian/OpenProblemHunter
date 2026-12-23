@@ -2,20 +2,22 @@
 
 Qingyun Qian · The Hong Kong University of Science and Technology (Guangzhou) · [GitHub](https://github.com/QingyunQian)
 
-**Result:** For the fixed `[[740, 378]]` pair-partition CPM CSS code `PP37J5L20` (`PP_J5_L20_P37_S000_A001`) at $(J, L, P) = (5, 20, 37)$,
+**Result:** For the fixed `[[740, 378]]` pair-partition CPM CSS code `PP37J5L20` (`PP_J5_L20_P37_S000_A001`) at $`(J, L, P) = (5, 20, 37)`$,
 
-$$d_X = 20, \qquad d_Z = 20, \qquad d = \min(d_X, d_Z) = 20.$$
+$$
+d_X = 20, \qquad d_Z = 20, \qquad d = \min(d_X, d_Z) = 20.
+$$
 
-Neither $\ker(H_X)$ nor $\ker(H_Z)$ contains any nonzero binary vector (logical or stabilizer) of Hamming weight $\le 18$, while both CSS sectors attain weight $20$ via explicit nontrivial logical operators outside the opposing stabilizer row space. This closes Physics Commons open problem **PC-090102** (OpenRSI issue [#1152](https://github.com/OpenRSI-Foundation/physics-commons/issues/1152)), improving the previously known interval $16 \le d \le 20$ to the exact distance $d = 20$.
+Neither $`\ker(H_X)`$ nor $`\ker(H_Z)`$ contains any nonzero binary vector (logical or stabilizer) of Hamming weight $\le 18$, while both CSS sectors attain weight $20$ via explicit nontrivial logical operators outside the opposing stabilizer row space. This closes Physics Commons open problem **PC-090102** (OpenRSI issue [#1152](https://github.com/OpenRSI-Foundation/physics-commons/issues/1152)), improving the previously known interval $16 \le d \le 20$ to the exact distance $d = 20$.
 
 ## Contents
 
-- [`proof.md`](proof.md) — Complete self-contained mathematical and computer-assisted proof (even kernel parity, girth $\ge 6$, $\mathbb{F}_{2^{36}}$ MDS block-support theorem across all $15{,}504$ five-by-five minors of $E$ and $D$, explicit weight-20 $X$ and $Z$ logical witnesses, exact 2-row ping-pong zero-slack rushing + $\mathbb{F}_2$-linear Delta-XOR pre-filter + 64-bit zero-slack subset sub-solver soundness proof, and full search summary).
+- [`proof.md`](proof.md) — Complete self-contained mathematical and computer-assisted proof (even kernel parity, girth $\ge 6$, $`\mathbb{F}_{2^{36}}`$ MDS block-support theorem across all $15{,}504$ five-by-five minors of $E$ and $D$, explicit weight-20 $X$ and $Z$ logical witnesses, exact 2-row ping-pong zero-slack rushing + $`\mathbb{F}_2`$-linear Delta-XOR pre-filter + 64-bit zero-slack subset sub-solver soundness proof, and full search summary).
 - [`PP37J5L20_n740_k378_d16to20.cpm`](PP37J5L20_n740_k378_d16to20.cpm) — Byte-pinned frozen CPM input file (SHA-256 `88f76bb4b0580c04d14df3c591edb2f2d342c8ed310d56881c75438347c7c288`).
 - [`solve_pc90102.cpp`](solve_pc90102.cpp) — Standalone zero-dependency C++20/OpenMP exact kernel-weight search engine emitting deterministic 180-group transcripts.
-- [`verify_all.py`](verify_all.py) — Pure Python 3 standard-library independent audit and replay suite (CPM hash check, binary CSS orthogonality and ranks, even parity, girth $\ge 6$, all $15{,}504 \times 2$ MDS determinants over $\mathbb{F}_{2^{36}}$, weight-20 logical witness rank-increase verification, independent 180-group / 36,000-task depth-4 partition reconstruction, transcript validation, UBSan/ASan replay, and bit-exact C++ replay).
+- [`verify_all.py`](verify_all.py) — Pure Python 3 standard-library independent audit and replay suite (CPM hash check, binary CSS orthogonality and ranks, even parity, girth $\ge 6$, all $15{,}504 \times 2$ MDS determinants over $`\mathbb{F}_{2^{36}}`$, weight-20 logical witness rank-increase verification, independent 180-group / 36,000-task depth-4 partition reconstruction, transcript validation, UBSan/ASan replay, and bit-exact C++ replay).
 - [`audit_transcripts.py`](audit_transcripts.py) — Exhaustive negative transcript mutation test rejecting every malformed header and row variant across all $14$ transcripts.
-- [`positive_controls.py`](positive_controls.py) — Planted girth-6 positive boundary control suite (`W = 12, 14, 16`, degree-2 and degree-4 checks, multi-bit-per-block codewords, and smaller-weight detection inside a larger-$W$ run) executed against the unmodified C++ binary.
+- [`positive_controls.py`](positive_controls.py) — Planted girth-6 positive boundary control suite (`W = 12, 14, 16`, degree-2 and degree-4 checks, multi-bit-per-block codewords, and smaller-weight detection inside a larger-$`W`$ run) executed against the unmodified C++ binary.
 - [`transcripts/`](transcripts/) — All $14$ exact deterministic 180-group transcripts (`tr_Hx_W6.txt` through `tr_Hx_W18.txt` and `tr_Hz_W6.txt` through `tr_Hz_W18.txt`).
 - [`verification_output.txt`](verification_output.txt) — Verbatim verification, sanitizer, positive/negative control, and full $W \le 18$ run output.
 - [`log.md`](log.md) — Chronological engineering, optimization, and verification log.

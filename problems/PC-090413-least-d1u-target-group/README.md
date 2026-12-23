@@ -18,9 +18,9 @@ The finite exclusions give $28\le N(20)\le31$ and $27\le N(21)\le31$. All 14 ord
 | [`verify_all.py`](verify_all.py) | Standalone Python 3.10+ stdlib verification suite (negative controls, 19 explicit witnesses, exact Fourier moments, Theorem 1 & 2 checks, pure-Python $d = 20 \to 24$ replay, $\operatorname{Aut}(B)$ & stabilizer audits, and C++ cross-check) |
 | [`verification_output.txt`](verification_output.txt) | Verbatim output of the deterministic verification run (`default run`, `ALL CHECKS PASSED`) |
 | [`log.md`](log.md) | Chronological research, audit, and computation log (including catches and unsuccessful searches) |
-| [`cpp/excl_20_24_quot.cpp`](cpp/excl_20_24_quot.cpp) | Exact $2$-adic quotient-lifting solver for $d = 20 \to |B| = 24$ (both $C_{20}$ and $C_2 \times C_{10}$) |
-| [`cpp/excl_20_blocks.cpp`](cpp/excl_20_blocks.cpp) | Exact $5$-block OpenMP C++ exhaustive solver for $d = 20 \to |B| \in \{23, 25, 26, 27\}$ with `--pos-ctrl` |
-| [`cpp/excl_21_blocks.cpp`](cpp/excl_21_blocks.cpp) | Exact $7$-block OpenMP C++ exhaustive solver for $d = 21 \to |B| \in \{25, 26\}, C_3^3$ with `--pos-ctrl` |
+| [`cpp/excl_20_24_quot.cpp`](cpp/excl_20_24_quot.cpp) | Exact $2$-adic quotient-lifting solver for $d = 20 \to \vert B\vert  = 24$ (both $C_{20}$ and $C_2 \times C_{10}$) |
+| [`cpp/excl_20_blocks.cpp`](cpp/excl_20_blocks.cpp) | Exact $5$-block OpenMP C++ exhaustive solver for $d = 20 \to \vert B\vert  \in \{23, 25, 26, 27\}$ with `--pos-ctrl` |
+| [`cpp/excl_21_blocks.cpp`](cpp/excl_21_blocks.cpp) | Exact $7$-block OpenMP C++ exhaustive solver for $d = 21 \to \vert B\vert  \in \{25, 26\}, C_3^3$ with `--pos-ctrl` |
 
 ## Reproduce Verification
 
@@ -47,7 +47,6 @@ Full multi-core replay of all $14$ $d = 20$ block exclusions and $d = 21$ block 
 ```sh
 python3 -B -IS -W error verify_all.py --full-cpp
 ```
-
 
 ## Full replay evidence
 

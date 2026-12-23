@@ -15,23 +15,29 @@ For a directed acyclic planar network, take the linear vertex equations in a for
 ## A normalized chart identity
 
 Work on the complex cut, with algebraic deltas as residue constraints and a fixed ordering for the residue orientation. Write the two spinor matrices of an $m$-valent vertex as $L,\widetilde L$ of size $2\times m$, all legs outgoing. Suppose $L$ has rank two and choose pivot columns $a,b$. Use a point $C$ of $\operatorname{Gr}(2,m)$ with $C_{ab}=I$ in that chart. Let $R$ be a $2\times2$ frame. For an auxiliary cyclic ordering set
+
 $$
  \Omega(C)=\frac{\bigwedge_{j\ne a,b} d^2C_j}
  {\prod_{j=1}^m (j\,j+1)_C},\qquad
  P(L)=\prod_{j=1}^m\langle j\,j+1\rangle .
 $$
+
 The product $d^4R\,\Omega(C)$ evaluated with
 $\delta^{2m}(L-RC)\delta^4(C\widetilde L^t)$
 gives exactly
+
 $$
  \frac{(\det L_{ab})^4}{P(L)}\,\delta^4(L\widetilde L^t).
 $$
+
 Indeed the pivot fixes $R=L_{ab}$, the other columns give $(\det R)^{-(m-2)}$, the two momentum columns give $(\det R)^2$, and the cyclic minors give $(\det R)^m/P(L)$. This accounts for the frame factor that would otherwise change the little-group weights.
 
 Compute the stripped tree tensor $T_v$ for every assignment of the incident states from the specified vertices, including contact terms, statistics and any color tensors. Multiply the chart kernel by
+
 $$
  T_v\,P(L)/(\det L_{ab})^4 .
 $$
+
 One may first cancel cyclic minors using $L=RC$ on the incidence space; auxiliary cyclic poles are removable. Use the parity-exchanged chart when $\widetilde L$ has rank two instead. In particular these choices resolve the two three-point branches. Generic open charts determine the rational form, with rank-degenerate limits taken as residues or by deformation of the same cut. If an input distribution itself needs a prescription on an excess intersection, supply that prescription as part of the cut. The output does not prescribe a product of ill-defined delta distributions.
 
 ## Graph space, state sums and residues

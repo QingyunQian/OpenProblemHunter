@@ -8,7 +8,7 @@
 ## Contents
 
 - [`review_report.md`](review_report.md): Line-by-line audit of `proof.pdf` / `proof.md` (§§1–4 and Appendix), alignment check against `#1756`, literature verification (`arXiv:2612.19258v1` and `arXiv:2609.40309v1`), author script replay summary, and independent verification summary.
-- [`independent_check.py`](independent_check.py): Standalone from-scratch verification in Python 3.12.3 + `mpmath` (80 decimal digits), covering global optimality over $\mathbb R^2$, exact finite-$n$ enclosure at $q=10^8, n=120000$, direct Hilbert-space / KBLS Eqs. (56)–(57) / X-readout / Monte Carlo cross-checks for small $(q,n)$, the Section 4 asymptotic family, and negative controls.
+- [`independent_check.py`](independent_check.py): Standalone from-scratch verification in Python 3.12.3 + `mpmath` (80 decimal digits), covering global optimality over $\mathbb R^2$, exact finite-$`n`$ enclosure at $q=10^8, n=120000$, direct Hilbert-space / KBLS Eqs. (56)–(57) / X-readout / Monte Carlo cross-checks for small $`(q,n)`$, the Section 4 asymptotic family, and negative controls.
 - [`replay_output.txt`](replay_output.txt): Verbatim replay outputs for `verify.py`, `spectral.py`, `direct.py`, and `independent_check.py`.
 - [`SHA256SUMS`](SHA256SUMS): SHA-256 checksums for all tracked deliverables.
 

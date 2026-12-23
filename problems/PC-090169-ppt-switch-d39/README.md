@@ -9,7 +9,11 @@
 - **Explicit $d = 39$, $m = 40$ Rank-1 EB Channel:** Combines coherent superposition-relay elimination of separate relay-kick operators $B_i$ with single-coordinate dephasing compression ($n = 10, k_0 = 9, k_1 = 10, d = 39$) over the exact $BH(10, 5)$ quadratic phase unitary $F$ (where both $F$ and $W = \sqrt{10}\,F^{\circ 2}$ are unitary), using a single rational parameter $\epsilon = \frac{7}{29}$ ($\frac{1-\epsilon}{\epsilon} = \frac{22}{7}$, strict PPT margin $10 - \frac{484}{49} = \frac{6}{49} > 0$).
 - **Full $R:BC$ ($39 \times 78$) PPT Certification:** Analytic proof + 55-digit `mpmath.iv` Cholesky factorization of both $20 \times 20$ active coherence blocks $M_{\mathrm{act}}^\pm$ ($\lambda_{\min} \approx 0.00127884544426 > 0$) + entry-by-entry verification of all $1521 \times 1521$ entries of $39\cdot J_\pm^{T_R}$ against an explicit strictly positive rational-weight rank-1 remainder decomposition across all $39$ input sectors (including all $19$ relays).
 - **Certified Positive Private Capacity:** Explicit exact-rational binary mixed-state ensemble yielding
-  $$P(\mathcal{S}_{\mathcal{E},+}) \ge P^{(1)}(\mathcal{S}_{\mathcal{E},+}) \in [0.0004285372965959547295202379,\; 0.0004285372965959547295202379] \text{ bits}$$
+
+  ```math
+  P(\mathcal{S}_{\mathcal{E},+}) \ge P^{(1)}(\mathcal{S}_{\mathcal{E},+}) \in [0.0004285372965959547295202379,\; 0.0004285372965959547295202379] \text{ bits}
+  ```
+
   (width $< 2 \times 10^{-50}$), computed directly from the explicit $1600$-dimensional Stinespring isometry and independently cross-checked against Choi purification to $> 50$ decimal digits.
 
 ## Files

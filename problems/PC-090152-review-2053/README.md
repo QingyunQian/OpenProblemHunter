@@ -23,8 +23,8 @@ python3 -B independent_check.py
 ```
 
 Expected runtime is ~216 seconds (single-threaded) and exit code `0`, confirming:
-1. Exact binomial-cone product closure ($861$ pairs $0 \le k \le \ell \le 40$), both Pascal-rule sequence transformations ($1,886$ steps each), and geometric-series reciprocal closure ($M = 18$).
-2. Exact dual-number verification of $\partial H_m / \partial b_j = [w^{2(m-j)}] T_m(w)$ across $229$ evaluations ($n = 4, 6, 10, 14$) via independent $\sin/\cos$ series and Gram-Schmidt orthogonalization.
-3. All-orders rational verification ($n = 2 \dots 40$) of orthogonality, Eqs. (3)–(5), $A_n \le b_0^n / (2n-1)!!$, and nonnegativity of $35,617$ binomial-cone coefficients across pure-phase, geometric, non-log-convex oscillatory, and macroscopic Herglotz-derived jets.
-4. Sharpness Section 7: exact $G(w) - \tan w = -H_n^* w^{2n+1} + O(w^{2n+3})$ for $n = 2 \dots 40$, and 90-digit Aberth-Ehrlich root checks of $B_*(w)$ and $S(w) = e^{2i(1-a)w} B_*(aw)$ for $n = 2 \dots 12$.
-5. Random passive Herglotz-Blaschke channels ($18$ channels, $n = 2 \dots 7$), physical TE/TM Lorentz-coated PEC spheres ($n = 2$), and adversarial controls dropping $b_j \le 0$, $|S| \le 1$, or $a \le 1$.
+1. Exact binomial-cone product closure ($`861`$ pairs $`0 \le k \le \ell \le 40`$), both Pascal-rule sequence transformations ($`1,886`$ steps each), and geometric-series reciprocal closure ($`M = 18`$).
+2. Exact dual-number verification of $`\partial H_m / \partial b_j = [w^{2(m-j)}] T_m(w)`$ across $229$ evaluations ($`n = 4, 6, 10, 14`$) via independent $\sin/\cos$ series and Gram-Schmidt orthogonalization.
+3. All-orders rational verification ($`n = 2 \dots 40`$) of orthogonality, Eqs. (3)–(5), $`A_n \le b_0^n / (2n-1)!!`$, and nonnegativity of $35,617$ binomial-cone coefficients across pure-phase, geometric, non-log-convex oscillatory, and macroscopic Herglotz-derived jets.
+4. Sharpness Section 7: exact $`G(w) - \tan w = -H_n^* w^{2n+1} + O(w^{2n+3})`$ for $n = 2 \dots 40$, and 90-digit Aberth-Ehrlich root checks of $`B_*(w)`$ and $`S(w) = e^{2i(1-a)w} B_*(aw)`$ for $n = 2 \dots 12$.
+5. Random passive Herglotz-Blaschke channels ($`18`$ channels, $`n = 2 \dots 7`$), physical TE/TM Lorentz-coated PEC spheres ($`n = 2`$), and adversarial controls dropping $`b_j \le 0`$, $`|S| \le 1`$, or $a \le 1$.

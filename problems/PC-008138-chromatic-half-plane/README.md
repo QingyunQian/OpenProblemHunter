@@ -7,22 +7,28 @@ The general JPS theorem already covers the previous subdivision criterion, inclu
 ### Substitution in the earlier theorem
 
 Use $v_e$ below and write $M_e=\max(1,|1+v_e|)$, $P=1+t$. In [Jackson, Procacci and Sokal, Theorem 1.2 and Eqs. 1.5–1.7d](https://arxiv.org/abs/0810.4703v3) one has $\Psi\le P^D$. For an edge xy incident at x the minimized weight is $|v_e|/M_e$. The product at y contributes $\sqrt{M_e}$ from that edge, so the summand is at most $|v_e| P^{(D-1)/2}$. Consequently $\widehat\Delta/|q|\le tP^{(D-1)/2}$. Using this estimate alone in (1.7d) gives $t(4P^{D-1/2}+3P^{(D-1)/2})$. For the original criterion we use only
+
 $$
  |v_e|/(|q|\sqrt{M_e})\le 1/((D-1)^h-1).
 $$
+
 For the original small-t test the preceding coarse expression is already bounded by $7tP^{D-1}$ whenever $4\sqrt P+3P^{-(D-1)/2}\le7$. For $D\ge3$ and $1\le P\le8/7$ this follows from $4\sqrt P+3/P\le7$ by differentiation. Thus the old sufficient condition follows entirely from JPS. At D=19 and h=2, $t=1/17$ and the coarse expression is below 0.973.
 
 ### Strengthening the length-two comparison
 
 For every path length l the effective weight satisfies $1+v_e=(q-1)((q-1)^{l-1}-(-1)^{l-1})/((q-1)^l-(-1)^l)$. Hence
+
 $$
  \frac{|v_e|}{|q|\sqrt{M_e}}\le
  [(R^l-1)R(R^{l-1}-1)]^{-1/2},\quad R=|q-1|.
 $$
+
 At $h=2$ this improves the preceding scaled degree bound to $tP^{(D-2)/2}$, since $P=(D-1)/(D-2)$. Use Eq. 1.7b with $y=31/25$, giving the sufficient test
+
 $$
  t P^{(D-2)/2}\,y < (1-P^{D/2}(y-1))\log y .
 $$
+
 The rational check below uses the positive first three terms of the atanh series for the logarithm at D=18. For monotonicity use the product rather than its individual factors. With $m=D-2$ the product $tP^{m/2}$ decreases because the logarithmic derivative is $-1/m+(\log(1+1/m)-1/(m+1))/2<0$. The derivative for $P^{(m+2)/2}$ is negative by $\log(1+1/m)<1/m$. This proves the extension through all $D\ge18$. It is a corollary of JPS. The elementary expansion below is an alternative derivation of the older weaker table. Its proof alone does not certify degree 18. The finite audit uses no subdivision assumption.
 
 [Revision checks](revision_check.py) · [Expected output](revision_output.txt) · [Revision record](trace/revision.jsonl)
@@ -31,7 +37,9 @@ The rational check below uses the positive first three terms of the atanh series
 
 Take any loopless multigraph of maximum degree $D\ge3$, replacing its edges by internally disjoint paths of lengths at least $h$. Put
 
-$$t=\frac{D}{(D-1)^h-1}.$$
+$$
+t=\frac{D}{(D-1)^h-1}.
+$$
 
 If $t(1+t)^{D-1}\le 1/7$, the chromatic polynomial of the subdivision has **no zero even on or outside the circle** $|q-1|=D-1$. This includes the following minimum path lengths.
 
@@ -46,21 +54,29 @@ Indeed $t$ and $(D-1)t$ are decreasing in $D\ge3$ at fixed $h\ge2$, since the re
 
 For a path of length $l$, the counts with two specified different endpoint colors and with two specified equal endpoint colors are respectively
 
-$$b_l=\frac{(q-1)^l-(-1)^l}{q},\qquad b_l+(-1)^l.$$
+$$
+b_l=\frac{(q-1)^l-(-1)^l}{q},\qquad b_l+(-1)^l.
+$$
 
 Use the two eigenspaces of the all-ones matrix minus identity, then polynomial continuation. In the indicated region $q$ and all $b_l$ are nonzero. After removing the factors $b_l$ we have a Potts model on the original graph with edge weights $v_e=(-1)^l/b_l$. Setting $w=t/D$ gives
 
-$$|v_e/q|\le w,\qquad |v_e|\le t,$$
+$$
+|v_e/q|\le w,\qquad |v_e|\le t,
+$$
 
 using that $(R+1)/(R^h-1)$ decreases for $R=|q-1|\ge D-1$.
 
 For a subset $U$ of original vertices, normalize the induced partition function by $q^{|U|}$ and denote it by $Z(U)$. Expansion over selected edges gives a sum over disjoint vertex sets $A$ of size at least two, with one factor per set
 
-$$z(A)=q^{1-|A|}\sum_{F\subseteq E(A),\ (A,F)\ {\rm connected}}\ \prod_{e\in F}v_e.$$
+$$
+z(A)=q^{1-|A|}\sum_{F\subseteq E(A),\ (A,F)\ {\rm connected}}\ \prod_{e\in F}v_e.
+$$
 
 Indeed the surviving equality constraints leave a free color per connected component. For $|A|=k+1$, overcount each connected set of edges by marking any one spanning tree. If $\tau(A)$ denotes the number of such trees in the induced multigraph, we obtain
 
-$$|z(A)|\le \tau(A)w^k(1+t)^{D(k+1)/2-k}\le\tau(A)[w(1+t)^{D-1}]^k.$$
+$$
+|z(A)|\le \tau(A)w^k(1+t)^{D(k+1)/2-k}\le\tau(A)[w(1+t)^{D-1}]^k.
+$$
 
 We prove inductively $|Z(U)/Z(U\setminus u)-1|\le 1/3$ for every $u\in U$, starting with the empty partition function one. Separate out the set containing $u$. The induction hypothesis bounds the quotient $|Z(U\setminus A)/Z(U\setminus u)|$ by $(3/2)^k$, deleting one other vertex at a time. It remains to bound the sum over all nontrivial trees rooted at $u$ with weight $x^k$, $x=3w(1+t)^{D-1}/2$.
 

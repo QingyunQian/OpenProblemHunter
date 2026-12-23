@@ -1,11 +1,13 @@
 # PC-13971 | Full symmetric monodromy for almost all parallel expansions of any connected matroid
 
 **Theorem.** Fix any connected matroid $M$ of positive rank $r$ on $m$ elements. Write $M[a]$ for the matroid obtained by replacing each element $i$ by a parallel class of $a_i\ge1$ copies (parallelism already present is retained). There is a finite list of nonzero integer vectors $b$, depending only on $M$, such that
+
 $$
  b\cdot a\ne0\quad\text{for every vector on the list}
  \quad\Longrightarrow\quad
  {\rm Gal}(T_{M[a]}(x,y)/K(y))=S_r
 $$
+
 for **every** characteristic-zero field $K$. No primitivity assumption on $a$ is needed. In particular the fraction possibly exceptional is $O_M(1/N)$ for uniformly chosen multiplicities in $[1,N]^m$, and also among positive compositions of total size $N$ for fixed $m\ge2$.
 
 This is a density result for actual ordinary Tutte polynomials, including uniform-bond random-cluster models on graphs with parallel edges. It is relative to each fixed skeleton and counts multiplicity vectors. The diagonal vector $(1,\ldots,1)$ could lie in the exceptional union. Thus it leaves the general conjecture in [Goodall, Jouve and Sereni, Conjecture 1.1 and §4](https://arxiv.org/abs/2510.05658) open.
@@ -13,14 +15,18 @@ This is a density result for actual ordinary Tutte polynomials, including unifor
 ## From independent weights to one variable
 
 Rank one is immediate. Otherwise there are no loops. In coordinates $z_i$ on the complex torus put
+
 $$
  P(q,z)=\sum_{A\subseteq E}q^{r-r(A)}\prod_{i\in A}(z_i-1).
 $$
+
 This polynomial is monic in $q$. Summing all nonempty subsets of the copies at each used element gives the identity
+
 $$
  (y-1)^r T_{M[a]}(x,y)
  =P((x-1)(y-1),(y^{a_i})_i).
 $$
+
 The affine change of root coordinate is invertible over the function field. By [Bohn, Cameron and Müller, Theorem 1](https://arxiv.org/pdf/1006.3869), the splitting field $L$ of $P$ over $F=\mathbb C(z_1,\ldots,z_m)$ has group $S_r$. Write $\Delta(z)$ for the discriminant in $q$.
 
 ## The power pullbacks

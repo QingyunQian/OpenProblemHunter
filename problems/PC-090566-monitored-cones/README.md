@@ -1,12 +1,14 @@
 # A uniform lower bound in monitored Haar chains
 
 For [PC-90566](https://github.com/OpenRSI-Foundation/physics-commons/issues/4136), set $\alpha=2q/(q^2+1)$ and $a=-\ln\alpha>0$. For every integer $1\le h\le\min(t,L/2)$ we prove
+
 $$
 \mathbb E\,\operatorname{Tr}\rho_A^2
 \le \alpha^{(h-1)/2}\big(1+p(\sqrt q-1)\big)^{4h^2},
 \qquad
 \mathbb E S(\rho_A)\ge (h-1)a-4p h^2\ln q.
 $$
+
 There is no condition on the initial pure state. The bounds are uniform in the total duration, including arbitrarily late times.
 
 In particular take $h=\lfloor\min(t,L/2,a/(16p\ln q))\rfloor$, omitting the last term for $p=0$. For $h\ge4$ the entropy bound is at least $ah/2$. Thus at $t\ge L$ we obtain a lower bound of order $\min(L,1/p)$ for sufficiently small $p$. At $p\le a/(8L\ln q)$ it is a volume law. The purity estimate gives exponential decay in $h$ if one uses $h\le a/[32p(\sqrt q-1)]$ as well. This also gives a high-probability minimum entropy bound by $\lambda_{\max}^2\le \operatorname{Tr}\rho_A^2$ and Markov. **The requested fixed positive rate remains open.**
@@ -24,17 +26,23 @@ Ignore the remaining measurements temporarily. The expected purity at the final 
 Fix the masks in the closure and let $m$ be their number of actual measurements. At fixed gates write $X_b=p_b\rho_A(b)$ for each unnormalized final marginal, $Y=\sum_b X_b$. Discarding the record applies dephasing, equivalently an average over independent random powers of a diagonal clock unitary at each measured slot. Thus $Y$ is the average of the marginal states $Y_\theta$ of these phase-modified unitary circuits.
 
 Write $P=\sum_{b:p_b>0}p_b\operatorname{Tr}\rho_A(b)^2$. Using purity at most one and Cauchy–Schwarz gives
+
 $$
 P^2\le\left(\sum_b\sqrt{\operatorname{Tr}X_b^2}\right)^2
 \le q^m\sum_b\operatorname{Tr}X_b^2
 \le q^m\operatorname{Tr}Y^2
 \le q^m\mathbb E_\theta\operatorname{Tr}Y_\theta^2.
 $$
+
 The middle comparison uses nonnegative traces of products of positive operators. Average over the remaining gates and apply Jensen to get $\mathbb E P\le q^{m/2}\alpha^{(h-1)/2}$. Averaging the masks proves the first assertion.
 
 For the sharper von Neumann bound the entropy of a mixture is at most the average entropy plus the Shannon entropy of its label, by the elementary classical-quantum entropy inequality. Thus
-$$\sum_b p_b S(\rho_A(b))\ge S(Y)-m\ln q
-\ge \mathbb E_\theta S(Y_\theta)-m\ln q.$$
+
+$$
+\sum_b p_b S(\rho_A(b))\ge S(Y)-m\ln q
+\ge \mathbb E_\theta S(Y_\theta)-m\ln q.
+$$
+
 After the gate average, the phase term is at least $(h-1)a$ by the unitary purity estimate and Jensen. Now $\mathbb E m\le4ph^2$. This proves the second assertion. Both arguments also show how to use a deterministic budget on the number of measurements in this region.
 
 ## Checks and prior work

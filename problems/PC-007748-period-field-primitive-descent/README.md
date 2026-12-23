@@ -7,14 +7,18 @@ For the source proportional to (1+z) times the sunrise period divided by z(1−4
 ### An elliptic decision without an exactness oracle
 
 Use the equal-mass two-loop eyeball coupled to the sunrise in [§7.1, connection and clean-up rotation](https://arxiv.org/abs/2604.25270). To avoid numbering and primitive-sign ambiguities we specify the equations. Set $z=m^2/p_{\rm ext}^2$, $p=z(1-z)(1-9z)$, $v=9z-3$ and $\varpi=z y$. The zero-regulator sunrise block gives
+
 $$
 (p y')'+v y=0,\qquad G'=f y,\qquad f=\frac{2(1+z)}{3(1-4z)^{3/2}} .
 $$
+
 Indeed substitution of $\varpi=z y$ into $\varpi''=(1-9z^2)\varpi'/p-(1-3z)\varpi/(zp)$ gives this self-adjoint equation. The order-zero off-diagonal coefficient is
+
 $$
 \frac{2\varpi-5z\varpi'}{3z\sqrt{1-4z}}
 =f y-\left(\frac{5\varpi}{3\sqrt{1-4z}}\right)' .
 $$
+
 Thus reversing the sign of the primitive or including the displayed elementary period correction does not change the membership question. This coupling is lost if one keeps only the top maximal cut.
 
 Take $k=\mathbb C(z,\sqrt{1-4z})$ and $K=k(Y)$ where $Y$ has two independent columns $(y_i,p y_i')^t$ and determinant normalized to one. Higher derivatives add nothing. We prove nonmembership for any nonzero period solution. This field does not already adjoin periods of the third kind.
@@ -24,9 +28,11 @@ Take $k=\mathbb C(z,\sqrt{1-4z})$ and $K=k(Y)$ where $Y$ has two independent col
 There are no algebraic relations on $Y$ over $k$ beyond its determinant. Indeed continue a polynomial identity around those loops and evaluate at any ordinary point away from its coefficient poles. It vanishes on a dense right orbit, hence on the determinant-one variety. Varying the point gives the claim over $k$ (one can eliminate the bottom-right entry on the top-left nonzero chart). Consequently all right translations $Y\mapsto Yg$ are differential automorphisms, with invariants exactly $k$ by transitivity. Constants are complex since we work in germs.
 
 **Descent.** If a primitive were algebraic over $K$, the normalized trace would put it in $K$ up to a constant. Translate this primitive by two group elements to obtain a row $H$ of primitives for both independent solutions, so $H'=f(y_1,y_2)$. Replace $H$ by $(H-\sigma_{-I}H)/2$, retaining its derivative. Now $\sigma_gH-Hg$ is constant and odd under the central element $-I$, hence zero. Therefore $H Y^{-1}=(A,B)$ has entries in $k$. Differentiating forces $A=-pB'$ and
+
 $$
 -(p B')'-vB=f .
 $$
+
 Taking the odd part in the quadratic radical keeps the right hand side.
 
 **Pole obstruction.** At ordinary finite points other than $1/4$ a pole of order $d>0$ produces a nonzero term of order $d+2$. At a simple zero of $p$ its leading coefficient is multiplied by $-p'(z_0)d^2$ at order $d+1$. Neither is possible. At $1/4$ the odd part starts at a half-integer power $r$ with derivative contribution of order $r-2$ and nonzero coefficient. Hence $r=1/2$. Therefore $B=\sqrt{1-4z}\,b(z)$ with $b$ polynomial. At infinity a nonzero such $B$ of leading degree $h=\deg b+1/2$ yields a leading term of degree $h+1$ with multiplier $-9(h+1)^2$. Yet $f=O(z^{-1/2})$. This contradiction proves transcendence, which persists under any algebraic extension of the stated base. Applying the same argument to every constant linear combination shows that primitives for **both** columns are algebraically independent: if the second were algebraic over the first, trace and the degree-zero descent below would express a nonzero combination as an element of $K$.
@@ -40,9 +46,11 @@ The bubble below is genus zero. A diagonal epsilon rescaling of the nonconstant 
 Fix the normalization in the question. Let $K$ be the differential field of the algebraic kinematics and the **specified** periods, quasi-periods and their derivatives, with constants $\mathbb C$. Use meromorphic germs on a connected ordinary patch with the chosen branches. The criterion is relative to the actual period field, so relations among periods have to be imposed. No independence of entries of a period matrix is assumed.
 
 In subdiagonal order list the primitives $z_i$ needed in the unit lower triangular transformation. Include every subsector. The input is
+
 $$
  dz_i=\alpha_i,\qquad \alpha_i\in\Omega^1(K(z_1,\ldots,z_{i-1})),
 $$
+
 where $d$ differentiates in **all** kinematic directions. This is also a way to read the list directly from the rotation equation. For instance $dU=B U$ with strictly lower $B$ gives $dU_{ij}=B_{ij}+\sum_{j<k<i}B_{ik}U_{kj}$. In a left and right rotation use both terms of $dU=BU-UC$. A unit triangular inverse is a finite polynomial. Order by distance from the diagonal and use the prescribed initial values. Check the closedness of each source after previous substitutions. This construction applies whenever the remaining entries are iterated primitives, as specified in the question.
 
 ## Exact classification
@@ -63,22 +71,28 @@ For the polynomial sources produced by a unipotent system over $K$, all the towe
 At the last retained variable $t$ write $F=F_0(t)$, $dt=\beta$ nonexact in $F_0$. If $df$ is polynomial in $t$, then $f$ is polynomial. Otherwise let $p$ be a monic irreducible denominator of pole order $m$. Some derivation must have $p\nmid\partial p$. If every derivative were divisible, monicity would force all to vanish by degree, giving a new constant. For that derivation the order of the pole of $\partial f$ is $m+1$, a contradiction.
 
 For right side $\sum_{i=0}^d a_i t^i$, the primitive has degree at most $d+1$. A higher leading coefficient would be constant, and the next equation would make $\beta$ exact. Solve downwards
+
 $$
  df_i=a_i-(i+1)f_{i+1}\beta,\quad a_{d+1}=0,\quad f_{d+2}=0.
 $$
+
 Carry all integration constants and impose solvability on their linear combinations. For $d=0$ this says precisely that a primitive of a base form is a constant multiple of $t$ plus a base element. Iteration proves the simultaneous class test. Polynomiality is preserved in the descent by the same denominator lemma at each earlier variable. Thus, given exactness and primitives for finite constant-linear families over the supplied $K$, there are finitely many such calls. We claim no universal efficient integration oracle for arbitrary unspecified periods. If the input uses rational kernels with denominators in the new variables, the field criterion still holds but the polynomial degree bound above is not asserted for those kernels.
 
 ## An explicit subsector computation
 
 Use unit mass and $D=2-2\epsilon$. Strip common gamma factors so that the kinematically constant pinched sector is $T=1$ and the equal-mass bubble is
+
 $$
  B=\int_0^1[1-s x(1-x)]^{-1-\epsilon}dx,\quad H=\sqrt{s(4-s)}.
 $$
+
 Integrating the derivative of $(x-1/2)[1-sx(1-x)]^{-1-\epsilon}$ gives
 $s(4-s)B'=2T+[(1+\epsilon)s-2]B$. Consequently $Y=HB$ satisfies
+
 $$
  dY=(2\,ds/H)T+\epsilon\,ds\,Y/(4-s).
 $$
+
 The unit subtraction $J=Y-fT$ gives $dJ=\epsilon\,ds\,(J+fT)/(4-s)$ with $df=2\,ds/H$. Normalizing by continuation from $s=0$ gives $f=4\arcsin(\sqrt s/2)$. The maximal cut sets $T$ to zero and loses this entire source. For this normalization $K=\mathbb C(s,H)$, and with $s=4u^2/(1+u^2)$ the form is $4\,du/(1+u^2)$. Its residues at $\pm i$ are nonzero. An exact rational differential has zero residues, so this is one **transcendental** generator.
 
 For a factorized two-loop family take two copies at independent $s,t$ and the four sectors $1,Y_s,Y_t,Y_sY_t$. The tensor product of the two unit rotations has a bottom-left term $f_s f_t$. The forms are independent by their separate residue divisors. Hence there are exactly two generators, while this third entry is outside $K$ but redundant. On the diagonal with identical boundary values the rank drops to one and that entry is a square. This checks both kinds of redundancy. The examples illustrate the general test rather than asserting that all elliptic systems reduce to elementary kernels.

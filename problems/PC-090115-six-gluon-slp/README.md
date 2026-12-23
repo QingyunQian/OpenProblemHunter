@@ -50,6 +50,7 @@ For the first identity, $U+V+Z=T_{123}+T_{456}$. For the others, $T_{126}+T_{456
 ## Assembly and signs
 
 Use
+
 $$
 X=a_{12}b_{24}+a_{13}b_{34},\quad
 Y=a_{13}b_{16}+a_{23}b_{26},\quad

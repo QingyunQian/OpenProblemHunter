@@ -5,21 +5,25 @@ We use a complex polar geometry, with a specified volume and helicity grading. P
 ## Space and form
 
 Let $X_n$ be the affine complete intersection $L R^t=0$, where $L,R$ are the two $2\times n$ spinor matrices. Use the Gorenstein volume
+
 $$
  \omega_n=\mathop{\rm Res}_{P=0}
  \frac{\bigwedge_i(d^2\lambda_i\wedge d^2\tilde\lambda_i)}
  {\prod_{\alpha,\dot\alpha}P_{\alpha\dot\alpha}},\qquad P=LR^t ,
 $$
+
 with fixed ordering of the four equations. Under $(\lambda_i,\tilde\lambda_i)\mapsto(t_i\lambda_i,t_i^{-1}\tilde\lambda_i)$ it is invariant. Work equivariantly, retaining the frames. The polar arrangement consists of the zeros of $s_I=(\sum_{i\in I}p_i)^2$ for distinct unordered stable splits. Add the blowups of $\lambda_i=0$ for positive helicity and $\tilde\lambda_i=0$ for negative helicity, in label order using proper transforms. Only generic exceptional divisors are needed. One may further resolve intersections and pull the form back without new choices of data.
 
 On $X_n$ for $n\ge5$ prescribe $\Omega_n=f_n\omega_n$ as follows.
 
 1. $f_n$ is Lorentz invariant, weight $-2h_i$ at leg $i$ with $h_i=\pm2$, and of degree four under simultaneous unit-degree scaling of **all spinors**. Remove powers of the gravitational coupling.
 2. Only simple poles along the reduced arrangement are allowed. At a generic component use the local channel coordinate $s_I$. The coefficient of the pole, in the trivialization $\omega_n$, is
+
 $$
  (s_I f_n)|_{s_I=0}=\sum_{h=\pm2} f_{I\cup\{P^h\}}\,
  f_{I^c\cup\{(-P)^{-h}\}},\qquad P=-\sum_{i\in I}p_i .
 $$
+
 Here and below use the stripped convention with positive propagator residue. Equivalently the top-form residue is this product times the Gelfand–Leray volume $\omega_n/ds_I$. The internal frame cancels. Use the appropriate three-point branch on collinear components.
 3. Use the three-point seed $\langle12\rangle^6/(\langle23\rangle^2\langle31\rangle^2)$ for $--+$ and its parity and label images, zero otherwise. To avoid any extra rank-one divisors at four points use the following finite seed rule. For two minus and two plus choose a minus $i$ and plus $j$, shift $\tilde\lambda_i\to\tilde\lambda_i-z\tilde\lambda_j,\ \lambda_j\to\lambda_j+z\lambda_i$. For each split separating them evaluate the two three-point seeds at the root of $s_I(z)=0$, sum the internal helicities and divide by **unshifted** $s_I$. Sum the splits. Other four-point helicities vanish. This is the four-point residue theorem using the [Einstein large-shift falloff](https://arxiv.org/abs/hep-th/0702032).
 
@@ -38,12 +42,14 @@ For direct evaluation set $Q=\prod_I s_I$. Solve for a polynomial $N=Qf_n$ of de
 ## Exceptional order
 
 At a generic positive-helicity soft center use $\lambda_s=\tau(1,z)$, solve momentum conservation for two hard dotted spinors with nonzero angle bracket, and keep the other spinors fixed. The volume has a factor $\tau\,d\tau\wedge dz$ times a nonsingular hard volume. In the coefficient the two-particle boundaries through this center yield the leading soft factor
+
 $$
  f_n=\tau^{-3}\left(\sum_{a\ne s}
  \frac{[sa]\langle xa\rangle\langle ya\rangle}
  {\langle sa\rangle\langle xs\rangle\langle ys\rangle}\right) f_{n-1}
  +O(\tau^{-2})
 $$
+
 in standard soft spinor conventions with undeformed soft spinor $(1,z)$ inside the sum. The overall sign tracks the convention for the three-point seeds and $s_{ij}$. This is the [tree soft theorem](https://arxiv.org/abs/1404.4091), also obtained by attaching the soft leg to each hard external line. The polarization scales as $\tau^{-2}$ and the propagator supplies one more inverse power. Internal attachments have no such generic propagator. Thus the **form** has a double exceptional pole when the displayed coefficient is nonzero. Its lower terms are determined by the same linear solve. Parity reverses the soft chart. This is a geometric reason to allow more than logarithmic forms.
 
 For context see [Towards the Gravituhedron](https://arxiv.org/abs/2012.15780), [MHV uniqueness](https://arxiv.org/abs/2412.08713) and the [Segre determinant ambiguities](https://arxiv.org/abs/2610.08252). This is a boundary-value characterization on kinematic space with physical sewing data. It does not give a positive Grassmannian region or derive the helicity weights from an unlabelled polytope.

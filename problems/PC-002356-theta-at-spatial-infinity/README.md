@@ -13,9 +13,11 @@ A sufficient neutral sector on $\mathbb R^3$ takes a pure gauge angular leading 
 Let $G=SU(N)$, $N\ge2$. Denote by $\mathcal A_0$ the affine space with zero limiting angular potential and by $\mathcal U_0$ transformations equal to the identity at $S$. Its components are $\pi_3(G)=\mathbb Z$ by collapsing $S$. The based action is free by parallel transport. Thus $\pi_1(\mathcal A_0/\mathcal U_0)=\mathbb Z$ by the bundle sequence. Equivalently quotient first by the identity component and retain the deck transformations. Allowing a direction-independent global rotation in the singlet sector leaves the winding character invariant.
 
 Now impose only **flatness** of the limiting angular connection and call the field space $\mathcal A_f$. Enlarge to $\mathcal U=\{g:B\to G,\ g(p)=1\}$. It is contractible by contracting $B$ to $p$. Nevertheless
+
 $$
  \boxed{\quad\mathcal A_f/\mathcal U\simeq\mathcal A_0/\mathcal U_0.\quad}
 $$
+
 Indeed a flat connection on the simply connected sphere has a unique based trivialization. Extend it to the ball using $\pi_2(G)=0$. Two extensions differ by a transformation identity on the sphere. Conversely two representatives with vanishing angular connection can be related only by a transformation constant on the sphere, hence based identity there. This is also a topological equivalence. Restriction of maps to the boundary has local sections, obtained by extending small Lie-algebra variations in a collar. Therefore the inverse constructed with local extensions is continuous in the quotient. Equivalently the field space now fibers with affine fiber over $\operatorname{Map}_*(S^2,G)$. Its fundamental group is $\pi_3(G)$, precisely the integer lost from the component count.
 
 In particular, contracting a winding transformation with a moving boundary does not contract the corresponding loop in the quotient. Concatenate the original interpolating path with the moving-frame gauge orbit returning to the initial potential. Its boundary trivializations describe a loop of based sphere maps of that winding, up to orientation. The orbit segment projects to a point. This identifies the step that would fail in an argument using only Gauss' law and connectedness.
@@ -25,10 +27,12 @@ For comparison, if **all** boundary connections are allowed, the affine space an
 ## Hamiltonian test and selection
 
 On the first two quotients use the flat Hermitian line with character $n\mapsto e^{-in\theta_{\rm inv}}$. In a cut fundamental region both the wavefunction and its transported normal derivative obey the same unitary transition (opposite signs for **outward** normals). Thus the Green boundary pairing cancels. Cancellation alone would prove only symmetry. For self-adjointness use the closed semibounded form obtained by completing smooth compactly supported sections in the norm of
+
 $$
  q[\psi]+\|\psi\|^2=\tfrac12\int(\|\nabla^{\rm flat}\psi\|^2+
                   \|B_{\rm mag}\|^2|\psi|^2)+\|\psi\|^2 .
 $$
+
 The metric and integration measure are the reduced kinetic ones. On a smooth finite-dimensional regulated orbit space the local covariant gradient is closable by integration by parts, as is multiplication by the nonnegative potential's square root. The Friedrichs operator is self-adjoint. Use the same choice at other ends for each character. Equivalently retain a winding coordinate in the cover, or restrict the line to finite-dimensional smooth configuration families in the quotient containing the generator loop. A regulator which eliminates that loop cannot test this domain choice. On the loop itself the domains reduce to the familiar quasi-periodic Laplacian with eigenvalues $(2\pi j-\theta_{\rm inv})^2$ for unit length. This last calculation checks the domain, not the four-dimensional energy spectrum.
 
 The bare angular transformation need not act with a nontrivial phase in the enlarged description. Holonomy is carried by a line over configuration space. Requiring ordinary single-valued scalar wavefunctions **and** zero local flat connection in one global frame instead sets this holonomy to one. That is the extra selection. A local change of frame can trade a transition phase for a connection in the Hamiltonian, but cannot change a holonomy. Even CP invariance of the character would permit both $0$ and $\pi$ modulo $2\pi$.

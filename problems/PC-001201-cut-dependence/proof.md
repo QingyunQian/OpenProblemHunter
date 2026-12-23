@@ -83,10 +83,12 @@ Allow arbitrary initial density matrices on the specified input space. Delete se
 The empty case is vacuous. For a restricted input subspace first compress all effects to it. A fixed classical list of allowed inputs or a restricted nonlinear preparation family should instead be tested on that family using Section 1.
 
 **Proof.** On a vector $z$ consider
+
 $$
  (z^* E_{xa} z)(z^* F_y z)-(z^* E_{ya} z)(z^* F_x z).
 \tag{3}
 $$
+
 It vanishes automatically at zero success. Each monomial involves at most four coordinate indices, so vanishing on all coordinate subspaces of dimension at most four kills every coefficient. Treat $z$ and its conjugate as independent polynomial variables. This is justified by the invertible complex-linear change from the real and imaginary parts, and polynomial uniqueness on the real locus.
 
 If some $F_x$ has rank one, positivity and $E_{xa}\le F_x$ imply $E_{xa}=q_aF_x$. Equation (3) and cancellation in a polynomial domain then give the same response at every setting. Otherwise every nonzero denominator has rank at least two. A bilinear polynomial $w^T F_x z$ of rank at least two is irreducible: a nontrivial factorization of the homogeneous quadratic would have two linear factors, one in each block, giving rank one. If two denominators are nonproportional, these irreducibles are coprime. Equation (3) forces $w^TF_x z$ to divide $w^TE_{xa}z$ for each $a$, giving a constant response at $x$, then everywhere. If all denominators are proportional, cancellation gives the identical proportionality of every numerator. Conversely either description works for every mixed input by direct substitution. This proves the equivalence.
@@ -100,10 +102,12 @@ To realize the effects, prepare an independent friend by a coherent copy of a un
 ### A quantitative version for two settings
 
 Suppose the two normalized responses differ by at most $\epsilon$ in TV on every common input. For a common input $u$ put $r_u=s_x(u)/s_y(u)$ and $q_u=p_y(\cdot|u)$. For any two such preparations,
+
 $$
 \frac{|r_u-r_v|}{r_u+r_v}\operatorname{TV}(q_u,q_v)\le4\epsilon .
 \tag{4}
 $$
+
 Mix the inputs with probabilities proportional to $1/s_y(u),1/s_y(v)$. The $y$ response is the equal mixture of $q_u,q_v$. The $x$ response differs by at most $\epsilon$ from their mixture with weights proportional to $r_u,r_v$, and by at most $\epsilon$ from the equal mixture. The distance between the two ideal mixtures gives (4). Thus strong state dependence and strongly varying relative success cannot coexist under uniform near-independence.
 
 ## 3. A resource theory for a specified prediction
@@ -111,21 +115,25 @@ Mix the inputs with probabilities proportional to $1/s_y(u),1/s_y(v)$. The $y$ r
 Fix the preparation, query, evidence and a menu of settings of positive success. A use of the resource returns a sample of the **normalized** prediction $T(a|x)=p_x(a)$. With repeatable independent preparations this is implemented by retrying the same setting until the evidence occurs and hiding the retry count. Applications where the success flag or timing is also observed must retain it as an output and apply the theory to that larger channel. We make no assertion of equal physical cost per raw trial.
 
 A free interface may choose a source setting by preprocessing the requested setting and process the returned record without a side channel from the setting. Shared randomness independent of the request is allowed. In equations these operations are
+
 $$
 T'(a'|x')=\sum_{\lambda,x,a}\pi_\lambda
   Q_\lambda(x|x')\,T(a|x)\,R_\lambda(a'|a).
 \tag{5}
 $$
+
 These are operations on queried experiments. They include changing the menu, coarse-graining or randomizing records, and ignoring the apparatus. They are closed under composition and independent parallel use. They preserve constant channels, even when applied to one factor of a product with a free channel. Any constant channel can be produced for free by ignoring the source. Hence the free objects are exactly the cut-independent predictions. For a specified circuit one can expose any allowed query and apply these tests, or require independence for the whole list.
 
 Two operational conclusions are useful.
 
 1. **Conversion.** The complete test for one-use conversion under (5) is membership of $T'$ in the convex hull of the tables $R T Q$ for deterministic pre- and post-maps. This is a finite linear program since stochastic maps are mixtures of deterministic ones and the mixture index can be shared. The maximum TV distance between two columns cannot increase. It determines optimal equal-prior discrimination of two chosen cuts by the record, with success $(1+\max_{x,y}\operatorname{TV}(p_x,p_y))/2$, by choosing the event where one probability exceeds the other.
 2. **Exact simulation cost.** Allow on a preselected fraction of trials a perfect channel sending the requested setting to the output side. Choose that fraction by a setting-independent coin. The least fraction needed to reproduce $T$ is
+
 $$
 C(T)=1-\sum_a\min_x T(a|x).
 \tag{6}
 $$
+
 The unpaid component must be a common subdistribution and hence fits under the pointwise minima. Use those minima and simulate the residual when paid to attain equality. This cost is faithful and monotone by composition, equals TV for two inputs, and satisfies $1-C(T\otimes S)=(1-C(T))(1-C(S))$ by multiplication of the minima.
 
 The normalization convention matters. Take two devices with deterministic conditional answers 0 and 1, respectively, and success profiles $(1,1/2)$ and $(1/3,2/3)$ across two cuts. Both conditional objects are free. Use the encoded binary friend of Section 2. The first device accepts plus and rejects minus, while the second accepts with probabilities $1/3,1$ on plus and minus. Mixing the devices equally **before** filtering and forgetting the selector gives probabilities $3/4$ and $3/7$ of answer 0. This is why (5) samples its shared coin once per normalized query. Hidden mixing of physical instruments followed by conditioning can create dependence.
@@ -140,13 +148,17 @@ Require preservation for every conditionally free source, allowing arbitrary pos
 2. either all rows of $Q$ coincide or all $R_i$ coincide.
 
 Indeed the resulting answer at $j$ is
+
 $$
 \frac{\sum_i Q_{ji}s_i R_{ji}q}{\sum_i Q_{ji}s_i}.
 $$
+
 Cross-multiply the answers at $j,k$. The coefficient of $s_i^2$ gives condition 1 by varying $q$. For $i\ne h$ the mixed coefficient now gives
+
 $$
 (Q_{ji}Q_{kh}-Q_{jh}Q_{ki})(R_i-R_h)=0.
 $$
+
 Thus nonproportional columns force identical response maps. If the columns form at least two proportionality classes, any pair in one class can be compared through a third column outside it. Otherwise $Q$ has rank one and its stochastic rows coincide. Conversely the equal-row case erases the request, and a common response map simply returns $Rq$. These wirings compose because they preserve the flag and the defining universal property. The proof also works if attainable success profiles contain an open set for each deterministic answer. This distinguishes physically wiring a trial from transforming a normalized answer.
 
 ## 4. Consistency across records
@@ -157,10 +169,12 @@ Take the finite family of setting-indexed record distributions $P_x$ on the acce
 - A single probabilistic explanation by global records exists iff there are $q_\omega\ge0$, $\sum_\omega q_\omega=1$ with these marginals. In particular, if the all-recorded setting is present it already fixes $q$. In that case extension is equivalent to invariance of every common marginal relative to that setting. It is also equivalent to invariance of all common predictions when unconditional joint events are included. Equality of common joint laws implies equality of every defined conditional.
 
 For arbitrary menus define the global weight by the linear program
+
 $$
 g(P)=\max_{q\ge0}\sum_\omega q_\omega,\qquad
  \sum_{\omega:\omega|_{C_x}=a}q_\omega\le P_x(a)\quad\text{for all }x,a.
 $$
+
 This is the common submodel construction of the [contextual fraction](https://arxiv.org/abs/1705.07918), here applied also to tables with changing overlap marginals. Then $g=1$ exactly for a common global law and $g=0$ exactly for no supported assignment. For the latter equivalence any supported assignment can carry the minimum of its finitely many positive local probabilities. For the former every row of inequalities must be saturated in total.
 
 As free record transformations take mixtures of simulations that select an input context for each requested context and apply record maps which are restrictions of a single global assignment map. More precisely, for each shared seed there must be a function $\Omega\to\Omega'$ whose restriction to each requested output context depends only on the selected input context. The physical simulation uses that dependence locally. A dominated global subdistribution pushes forward to a dominated subdistribution of equal mass, so $g$ cannot decrease. These transformations compose and preserve products of globally consistent tables. Every global law is freely preparable by shared sampling. This record interface charges any failure of a global probability law, while (5) concerns one conditional query.
@@ -180,10 +194,13 @@ The probabilities are respectively $\|T\|^2,\|R_i\|^2,\|C_j\|^2,\|v_{ij}\|^2$ in
 ### Necessity
 
 Suppose there is no common supported assignment. Fix $w$ with $T\ne0$. Put $I=\{i:R_i\ne0\}$, $J=\{j:C_j\ne0\}$. Then $v$ vanishes identically on $I\times J$, or any nonzero cell there would give an assignment. Both sets are nonempty and proper, since the rows in $I$ and columns in $J$ must carry nonzero sums. The three remaining rectangles
+
 $$
 I\times J^c,\quad I^c\times J,\quad I^c\times J^c
 $$
+
 have vector sums $T,T,-T$. For $r=|I|,s=|J|$ this gives
+
 $$
 \sum_{ij}\|v_{ij}\|^2\ge \|T\|^2
 \left(\frac{1}{r(n-s)}+\frac{1}{(m-r)s}
@@ -194,6 +211,7 @@ $$
 For $m=n=3$ the coefficient for $(r,s)=(1,1),(1,2),(2,1),(2,2)$ is respectively $5/4,7/4,7/4,2$. Summing over $w$ contradicts normalization of the fully coherent and fully recorded tables.
 
 If $m=2$ there is one row in $I$. Label it first for this $w$. For $j\in J$ the first row is zero. The differences $v_{1j}-v_{2j}$ sum to $-T$ over $J$ and $2T$ over $J^c$. Thus
+
 $$
 \begin{aligned}
 \sum_{ij}\|v_{ij}\|^2-\tfrac12\sum_j\|C_j\|^2
@@ -203,6 +221,7 @@ $$
 \end{aligned}
 \tag{8}
 $$
+
 The last step is Cauchy–Schwarz. This bound still holds for $T=0$ by the first equality, without imposing any restrictions on such outcomes. Summing over $w$ gives $1/2\ge9/(2n)$, so $n\ge9$.
 
 Moreover, at every $T\ne0$ the fully recorded squared mass strictly exceeds the column-only mass $\sum_j\|C_j\|^2$. The latter is exhausted by the single row on $J$ outside $I$, and the two rectangles over $J^c$ have positive mass. Therefore normalization requires some outcome with $T=0$ carrying fully recorded mass. This proves the additional support restriction in the summary. If one friend has only one label, a nonzero total must have a nonzero cell with both associated sums nonzero, so an obstruction is impossible.
@@ -210,10 +229,12 @@ Moreover, at every $T\ne0$ the fully recorded squared mass strictly exceeds the 
 ### The 3 by 4 construction with identical Wigner laws
 
 Prepare independent uniform superpositions on the two systems and copy each computational label to a fresh memory. In the joint encoded basis $|i,i\rangle|j,j\rangle$ Wigner measures in the real orthogonal basis with rows
+
 $$
 U=I-2\left(I_3-\tfrac13\mathbf1_3\mathbf1_3^T\right)
        \otimes\left(I_4-\tfrac14\mathbf1_4\mathbf1_4^T\right).
 $$
+
 Here $\mathbf1_d$ is the all-ones column. This is a reflection. A row $w=(r,c)$ has entries
 
 | cell | $(r,c)$ | $i=r,\ j\ne c$ | $i\ne r,\ j=c$ | $i\ne r,\ j\ne c$ |
@@ -223,30 +244,37 @@ Here $\mathbf1_d$ is the all-ones column. This is a reflection. A row $w=(r,c)$ 
 The amplitudes are $v^w_{ij}=U_{w,ij}/\sqrt{12}$. The row sums of the displayed cell array are $\delta_{ir}$, its column sums are $\delta_{jc}$, its total is 1 and its squared norm is 1. Thus $w$ is uniform on twelve values at every setting. Recording only the first friend gives $i=r$ with certainty given $w$, and recording only the second gives $j=c$ with certainty. Recording both forbids their conjunction. This excludes every global assignment, for every $w$.
 
 In fact every global law obeys the robust inequality
+
 $$
 P_{10}(i\ne r(w))+
 P_{01}(j\ne c(w))+
 P_{11}(i=r(w),j=c(w))\ \ge\ 1,
 $$
+
 by covering all assignments. Here the sum is zero. It stays below one under errors in the three tables whose TV distances from the ideal tables sum to less than one. Exact support zeros themselves need not survive noise. Conditional on $w$ the two designated equalities have probabilities $1/3$ and $1/2$ at cut 11, compared with one at their respective single-record cuts. Thus these queries have a resource even though the Wigner-only query is free.
 
 ### The 2 by 9 construction when Wigner support can change
 
 Again start with two independent uniform superpositions and coherent copies. We give a fixed POVM. Given a three-element subset $S$ of nine columns, form two real arrays. Each pair below denotes the constant entries on $S$ and $S^c$ respectively:
+
 $$
 A=\begin{pmatrix}0&1/6\\1/3&-1/6\end{pmatrix}_{S,S^c},
 \qquad
 B=\frac1{\sqrt3}\begin{pmatrix}1/3&-1/6\\1/3&-1/6\end{pmatrix}_{S,S^c}.
 $$
+
 Use all $K=2\binom93$ choices of $S$ and row order, with both types of array $M=A,B$ as separate outcomes for each choice. Flatten each array into an 18-component vector. Use the effects
+
 $$
 \frac{18}{K}|M\rangle\langle M|.
 $$
 
 Here is a completeness check. The four scalar quantities are the cell squared norm, sum of squared row sums, sum of squared column sums and squared grand total. They are respectively
+
 $$
 A:(2/3,1,1/3,1),\qquad B:(1/3,0,2/3,0).
 $$
+
 Average $|A\rangle\langle A|+|B\rangle\langle B|$ over the $K$ choices. The average has trace one and is invariant under row and column permutations. Its off-diagonal entries have just three classes: same row, same column, or different in both. The equalities of the row and column quantities to the trace give zero for each of the first two classes by summing the corresponding ordered pairs. The grand-total equality kills the third. The average is therefore $I/18$.
 
 On the uniform input the cell amplitudes are $M_{ij}/\sqrt K$. Type $B$ cannot occur at cut 00. For type $A$, the only nonzero row sum is in the designated first row and all nonzero column sums lie in $S$. Their entire intersection is zero. Consequently neither type permits an assignment. There is no discarded outcome.

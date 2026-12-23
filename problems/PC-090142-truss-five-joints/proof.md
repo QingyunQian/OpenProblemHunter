@@ -15,23 +15,30 @@ The unrestricted rational infimum is the same. In particular, no valid file can 
 Translate vertically by $-5/2$. Label the supports $A=(0,-1)$ and $B=(0,1)$ and the loaded point $C=(5,0)$. Moment balance about either pin requires the other pin. There are at most two further nodes $P=(x,y)$ and $Q=(u,v)$, with $x,u\in[0,5]$ and $y,v\in[-2,2]$. A missing node may be represented by an isolated dummy. Sort by horizontal coordinate to get $x\le u$. By reflecting in the horizontal axis and reversing all force densities, if necessary, take $y\le0$. This operation preserves the prescribed load, volume and intersection counts.
 
 The bar $AB$ has no effect on free equilibrium. Write $m_{ij}$ for the six-component column with the vector $p_j-p_i$ at $i$, its negative at $j$, omitting support entries and using order $C,P,Q$ with horizontal first. Write $l_{ij}=\|p_j-p_i\|^2$ and $b=(0,2,0,0,0,0)^T$. An admissible design satisfies
+
 $$
  \sum_e m_e t_e=b,\qquad V=\sum_e l_e |t_e|,
 $$
+
 up to the optional nonnegative volume of $AB$. Any displacement field $U$ with supports fixed and
+
 $$
  |m_e^T U|\le l_e
 $$
+
 for the allowed bars proves $V\ge b^TU=2U_{C,y}$ by multiplication and summation. This works also for mechanisms, collinear nodes and redundant members. In particular the global argument never assumes that a layout is statically determinate.
 
 ## 2. Global exclusion by a finite cover
 
 Let $c$ be the four rational coordinates
+
 $$
  (2.07860046652308377,-0.89557841887426977,\ 
  3.57569763764422033,0.98527684491225857)
 $$
+
 and $K=\{z:\|z-c\|_\infty\le 0.036\}$, with $z=(x,y,u,v)$. Outside $K$ the supplied certificate proves
+
 $$
  V\ge 43.579106. \tag{1}
 $$
@@ -57,45 +64,59 @@ Each $l_e\pm m_e^TU$ has degree at most two in each variable. The Bernstein coef
 ## 3. Exact local optimization
 
 The local verification in [core.py](core.py) uses rational polynomials. Every decimal in the following proof denotes an exact rational number. For a polynomial expanded as $p(c+h)=\sum_\nu a_\nu h^\nu$, bound its deviation from the constant by
+
 $$
  \sum_{|\nu|>0}|a_\nu|(0.036)^{|\nu|}.
 $$
+
 This is the operation called bound in the code. All signs used below are strict, with integer or rational tests.
 
 Use the six edges
+
 $$
  E=(AP,BQ,BP,CP,CQ,PQ)
 $$
+
 in this order. The program checks that the whole cube is inside the domain, every orientation of three distinct points has constant nonzero sign, and each pair of disjoint edges of $E$ is separated by a supporting line of one of the two edges. Thus these six bars are admissible throughout the cube.
 
 Let $M$ have columns $m_e$ for $e\in E$. Let $D$ be its determinant with the sign chosen positive at $c$. The code verifies $100<D<130$ throughout $K$. Put $B_0=DM^{-1}$ and $\tau=B_0 b$. The entries of $B_0$ are polynomials and $MB_0=DI$ is checked symbolically. The signs of $\tau$ are
+
 $$
  \eta=(-1,+1,+1,-1,+1,-1)
 $$
+
 throughout $K$. With $w_e=\eta_e l_e$ set
+
 $$
  N=w^T\tau,\quad f=N/D,\quad U=B_0^Tw/D .
 $$
+
 The solution $t=\tau/D$ has volume $f$. For $e\in E$, $m_e^TU=w_e$. For the omitted edges $AC,BC,AQ$, the polynomial tests give $D l_e\pm m_e^TB_0^Tw>0$. The dual work is $f$. Thus $f$ is the pointwise optimal volume among **all** admissible layouts in this cube, and the strict slacks force the unused bars to carry zero force at equality. The six active densities are unique by invertibility.
 
 ### Isolating the minimum
 
 Put $W=f(c)$ and $G=N-WD$. The program checks
+
 $$
  G(c)=0,\qquad \|\nabla G(c)\|_2<2\cdot10^{-15},\qquad \nabla^2G\succeq I \quad\text{on }K .
 $$
+
 For the last test write the Hessian as its constant and linear terms about $c$ plus a remainder. The largest absolute row sum of the symmetric remainder is below 12 by the polynomial bound above. At each of the sixteen cube corners the affine part minus $13I$ has all four leading principal minors positive. Sylvester's criterion and convexity extend this positive definiteness to the entire cube. The remainder can lower the smallest eigenvalue by at most 12.
 
 Consequently for $h=z-c$,
+
 $$
  G(z)\ge \nabla G(c)^T h+\tfrac12\|h\|_2^2\ge -\tfrac12\|\nabla G(c)\|_2^2.
 $$
+
 Dividing by $D>100$ gives $f(z)>W-2\cdot10^{-32}$. A minimum exists by compactness of the cube. By (1) and $W<43.579106$ it is global. The program compares $W-2\cdot10^{-32}$ and $W$ with the two reported endpoints using exact rationals. In particular, the design at $c$ lies within $2\cdot10^{-32}$ of optimal volume.
 
 For uniqueness, any $f(z)\le W$ forces $\|h\|_2<4\cdot10^{-15}$ by the first quadratic inequality. Thus every minimizer is interior. Let $\lambda$ be the attained minimum. Each entry of $\nabla^2D$ has absolute value below $10^4$ on the cube, as checked in the code. Hence
+
 $$
  \nabla^2(N-\lambda D)=\nabla^2G+(W-\lambda)\nabla^2D\succ0
 $$
+
 because $0\le W-\lambda<2\cdot10^{-32}$. Two different zeros of this nonnegative strictly convex function are impossible. This also specifies the exact value implicitly as the unique $\lambda\in[W-2\cdot10^{-32},W]$ for which $N-\lambda D$ has a stationary zero in $K$. Strict convexity holds for each number in this interval. The uniqueness concerns the active design after sorting and reflection, ignoring unused zero-force bars.
 
 The nearby rational points in $K$ give admissible layouts and the formula $\tau/D$ gives rational densities there. Continuity proves equality of the unrestricted rational infimum and the real minimum. No claim of rational attainment is needed. The universal lower bound covers the verifier's finite input budget as well.

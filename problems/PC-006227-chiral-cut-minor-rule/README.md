@@ -7,17 +7,23 @@ See [Edison et al., §3](https://arxiv.org/pdf/1909.02003) for the scaling probl
 ## 1. Turn the limit into finite incidence data
 
 Take a generalized unitarity cut given by sewing tree amplitudes, strip bosonic delta functions and fix crossing conventions. The input is its on-shell graph, external states, spinors and deformation. Use the state-summed cut function as in (3.9) of Edison et al. If a cut differential is requested include its known scalar Jacobian and differential at the end. Assume a rational branch where the cut is defined at generic shift. Use a common anti-holomorphic shift
+
 $$
  \widetilde\lambda_e(z)=(\alpha_e+z c_e,\beta_e)
 $$
+
 in a dotted basis with the shift spinor first. Take $c_e=0$ off the shifted lines. Momentum conservation holds separately at each vertex for the constant and linear parts. Use the same dotted spinor on both ends of a line, negating its angle spinor on crossing. Put $w=1/z$ and use the **finite** dotted data
+
 $$
  d_e(w)=(c_e+w\alpha_e,\beta_e).
 $$
+
 All square brackets at the original data are $z$ times their values here. In a gravity tree component of dimension two with stripped couplings the square-bracket degree is $1+\sum h_i/2$, by dimension and little group. The two helicities of a sewn state cancel, so the conversion factor for the entire cut is
+
 $$
  z^\rho,\qquad \rho=V+\tfrac12\sum_{\rm ext} h_i ,
 $$
+
 with $V$ the number of trees. Holomorphic shifts use parity. The same calculation works with any common dotted linear transformation, replacing $z$ by its determinant. For more general rational chiral data one can simply use their Laurent spinors in the following algorithm with conversion factor one.
 
 ## 2. The graph matrices
@@ -27,12 +33,15 @@ Let $K$ be the field of the remaining kinematic variables on the branch, working
 At vertex $v$ write $D_v$ for the matrix with two rows given by the dotted components on its incident half-edges. Take the row space over $K(w)$, intersect with the free $R$ module and call the result $T_v$. This saturation is essential if two translation generators become proportional. Take a basis of the annihilator of $T_v$ over $R$ as rows of $B_v$. Both operations are ordinary elimination over a discrete valuation ring. A rank-one three-point branch uses just one independent translation. In particular $B_v$ is part of an invertible basis over $R$.
 
 Identify the columns for the two halves of each internal line, adding contributions in the same column and padding other entries with zeros. Stack the resulting rows into $B$. Denote the set of internal columns by $I$. For each R-index $A$ let $J_A$ be the external legs carrying that index in the requested component. Set
+
 $$
  b_A=\min_{|S|=|I|+|J_A|}\nu\det B[S,I\cup J_A]. \tag{1}
 $$
+
 Use a fully ordered column set. If the full column rank fails over the function field, the answer vanishes. Otherwise $b_A$ is the sum of the Smith exponents of the column restriction. No maximal minor enumeration is needed for this bound.
 
 Let $p_v$ clear the worst local pole of the finite-data supertree, i.e. take the least nonnegative integer such that $w^{p_v}M_v$ has regular components. One may also take any larger bound, for example the denominator order in a common rational representation. Then the following is a power bound and the starting point of an exact rule:
+
 $$
  \boxed{\qquad \text{power of }z\ \le\ \rho+\sum_v p_v-\sum_{A=1}^8 b_A .\qquad} \tag{2}
 $$
@@ -47,9 +56,11 @@ The following step is necessary because the minimum in (1) can be attained on mo
 
 1. Compute each local regular polynomial in the annihilator variables, writing it as $P_v(w,\xi)/Q_v(w)$ with polynomial coefficients and $Q_v(0)\ne0$. Use a common denominator for the entries of $B$ as well, say $\widehat B=qB$ with $q(0)\ne0$. Local input can be computed by ordinary good super-BCFW recursion with a separate auxiliary parameter, using generic data before specialization. The rational operations and the three-point seeds suffice. For a component projection one can instead use a complete local tree table.
 2. Form the following scalar polynomial. For each choice of one ordered Grassmann monomial per $P_v$, multiply their scalar coefficients by
+
 $$
  \operatorname{sgn}\prod_{A=1}^8\det\widehat B[S_A,I\cup J_A],
 $$
+
 where $S_A$ is the list of chosen rows for index $A$. Skip a wrong cardinality. The sign is obtained by stably grouping the selected variables by $A$ and then permuting the resulting column lists to the chosen integration and external order. Sum over choices and call the polynomial $P$. The common denominator is $Q=q^{\sum_A (|I|+|J_A|)}\prod_v Q_v$.
 3. Starting at $\sum b_A$ find the first nonzero $[w^j]P$. The exact exponent is $\rho+\sum p_v-j$, with coefficient $[w^j]P/Q(0)$. If all vanish the cut is zero. A sufficient last index is $\sum_v\deg_w P_v+\deg_w(\widehat B)\sum_A(|I|+|J_A|)$ with degrees taken as entrywise maxima. Thus the prescription terminates even on special kinematics. Rows may be changed by regular invertible transformations without changing the output.
 

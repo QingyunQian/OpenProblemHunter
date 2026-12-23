@@ -32,9 +32,11 @@ On a finite forest of possible continuations fix a prior $\pi$ on initial center
 More explicitly, suppose children inherit the same future binary tag event as the parent, identical siblings have equal mass and all readouts are uninformative. Uniform marginals over individual nodes at *both* levels (restrict the forest to positive-mass parents and their children) are possible exactly when all positive-mass parents have the same number of children, for a tree with one parent per child. Each parent must have mass its number of children divided by the total child count. Conversely constant multiplicity and equal splitting suffice. In particular uniformity cannot be justified simultaneously by enumeration at every time, persistence and subjective indistinguishability alone.
 
 The ambiguity persists without duplication. With a physically specified but unobserved environmental mark $b_i$, let $\mu_i$ be the regulated third-person instance weights. At an initial readout the family
+
 $$
  \pi_i(\eta)=\frac{\mu_i e^{\eta b_i}}{\sum_j\mu_j e^{\eta b_j}}
 $$
+
 is equivariant under joint permutations of centers with their marks, is additive under partitioning the measure into pieces with the same mark, and extends by the path rule. For binary mark and equal counts it predicts reveal probability $e^\eta/(1+e^\eta)$. All subjects use the same formula without knowing their own mark. Requiring invariance under exchanging the centers **while holding the physical marks fixed** imposes the stronger indifference postulate and sets $\eta=0$. Ordinary coordinate invariance does not do this. On regulated infinite populations the same examples work whenever both mark frequencies have nonzero limits, by replication of the finite protocol.
 
 ## Repetitions and empirical content

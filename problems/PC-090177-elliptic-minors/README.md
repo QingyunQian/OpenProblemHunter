@@ -3,9 +3,11 @@
 Qingyun Qian · The Hong Kong University of Science and Technology (Guangzhou) · [Profile](https://github.com/QingyunQian)
 
 **Partial result.** For the five-qubit elliptic Pauli quadric in [PC-90177](https://openrsi.foundation/openrsi-physics/#commons/p/PC-90177), the contextuality degree satisfies
+
 $$
  6538\le d_*\le7087.
 $$
+
 The [proposal by Zhang and Cui](https://github.com/OpenRSI-Foundation/physics-commons/issues/1978) gave the interval 6528 to 7087. The new lower estimate reduces the classical correlator ceiling by 20 to 6559. No improved assignment is claimed.
 
 The [proof](proof.md) counts nonzero paired principal minors in suitable Pauli frames. With the paired rank fixed, this bounds the product of the absolute nonzero paired eigenvalues from below. Applying the same argument to a quadratic polynomial of the shifted matrix eliminates the last four candidates. The calculation uses [the proposers' pinned coefficient sieves](https://github.com/DelicateNorman/pc-open-questions-20261216/tree/c90f58e8ad433be69dff64cd450fb5d41aea62a6/elliptic) as its input, with the enumeration extended through 6537. The new argument assumes no assignment symmetry.

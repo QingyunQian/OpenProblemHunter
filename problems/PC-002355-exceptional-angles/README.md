@@ -5,10 +5,12 @@ The alternative **ratio of truncated sums**, literally [Eq. (13.16)](https://arx
 ## Precise dynamical input
 
 Use real positive masses after the anomalous rotation, write $\theta$ for $\bar\theta$, $Q=\int q$ for integer charge on a translation-invariant torus and $V$ for four-volume. Use a regulated density or normalized local smear to avoid coincident products. The only sector input for the nonexistence test is, for every **fixed** integer $Q$,
+
 $$
  \frac{Z_Q}{Z_0}=1-\frac{Q^2}{2\chi V}+o(V^{-1}),\qquad 0<\chi<\infty ,
  \tag{1}
 $$
+
 where the subscript 0 is the sector $Q=0$. No estimate uniform in the cutoff is needed. This is the usual massive fixed-topology expansion, see [Aoki et al.](https://arxiv.org/abs/0707.0396). Here is its origin and the phase assumption it uses.
 
 Take the characteristic function $F_V(s)=\langle e^{isQ}\rangle$ in the positive zero-angle ensemble. Suppose the large-volume Fourier integral is dominated by a unique saddle at zero modulo $2\pi$, with $F_V(t/\sqrt V)\to e^{-\chi t^2/2}$ under an integrable bound with two moments and negligible tails at the corresponding orders. These conditions follow for example from a smooth single-phase extensive free energy with a strict quadratic minimum, regular finite-size prefactors and exponential suppression away from the minimum. The second cumulant per volume is the integrated connected local correlator including its contact prescription. Fourier inversion and CP give $Z_Q/Z_0$ as the ratio of integrals of $F_V(s)\cos(Qs)$ and $F_V(s)$. Scaling and subtracting 1 gives (1) by dominated convergence. This argument uses a zero-angle probability distribution. It does not assume that coupling an external $\theta$ must yield the conventional answer. A susceptibility alone without a local limit assumption would be insufficient.
@@ -16,19 +18,25 @@ Take the characteristic function $F_V(s)=\langle e^{isQ}\rangle$ in the positive
 ## An exact local diagnostic
 
 In each sector $\langle q(x)\rangle_Q=Q/V$ identically. Write
+
 $$
  D_N(\theta)=\sum_{Q=-N}^N e^{iQ\theta}
  =\frac{\sin((N+1/2)\theta)}{\sin(\theta/2)} .
 $$
+
 By (1), dividing numerator and denominator by $Z_0$, the truncated expectation is
+
 $$
  \frac{-i D_N'/V+O_N(V^{-2})}
  {D_N+D_N''/(2\chi V)+o_N(V^{-1})}.
 $$
+
 If $D_N\ne0$ it tends to zero. At a zero, $D_N'\ne0$ and $D_N''=-\cot(\theta/2)D_N'$. No such zero occurs at $\pi$. The limit there is consequently
+
 $$
  \boxed{2i\chi\tan(\theta/2).}
 $$
+
 The factor of $i$ is from the Euclidean source convention. In particular at $\theta=2\pi/3$, $N=1$, the exact denominator is $Z_0-Z_1$ and the numerator is $i\sqrt3 Z_1/V$, checking the sign and factor of two.
 
 For any reduced $\theta/(2\pi)=a/b$ with odd $b>1$, infinitely many cutoffs have $b\mid(2N+1)$ and infinitely many do not. Thus **the outer limit fails** for a dense set of angles. This is an iterated-limit result, not a joint scaling argument. It persists for arbitrarily small nonzero angles. The [check](check.py) uses exact Gaussian sector weights for $\chi=1$ and tests both subsequences at denominators 3, 5 and 11. The proof only uses the displayed local expansion.

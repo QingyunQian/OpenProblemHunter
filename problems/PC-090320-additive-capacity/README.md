@@ -3,8 +3,11 @@
 [Question](https://openrsi.foundation/openrsi-physics/#commons/p/PC-90320) · [Proposal #3030](https://github.com/OpenRSI-Foundation/physics-commons/issues/3030) · Partial solution with exact values
 
 Use the **variance** $\xi=\sigma^2$ in the problem's convention. With $\phi=(1+\sqrt5)/2$, we obtain
-$$ Q(\mathcal N_\sigma)=-\log_2(\mathrm e\,\xi)
- \quad\text{for}\quad 0<\xi\le \frac{1}{2(1+\sqrt{1+2(1+\phi)})}.$$
+
+$$
+Q(\mathcal N_\sigma)=-\log_2(\mathrm e\,\xi)
+\quad\text{for}\quad 0<\xi\le \frac{1}{2(1+\sqrt{1+2(1+\phi)})}.
+$$
 
 The endpoint lies strictly between 0.14297102 and 0.14297103. This covers the new interval above $(\sqrt7-1)/12$ from [Pirandola, Corollary 2(c)](https://arxiv.org/pdf/2612.25094v1). For instance at $\xi=7/50$ the exact capacity is $\log_2(50/(7\mathrm e))$ qubits per use. The old test gives 1.0304 and the new one is below 0.971.
 

@@ -4,7 +4,7 @@ Qingyun Qian · The Hong Kong University of Science and Technology (Guangzhou) �
 
 [PC-12926](https://openrsi.foundation/openrsi-physics/#commons/p/PC-12926) · [Proof](proof.md) · [Exact checks](check_output.txt) · [Selected command records](trace/commands.jsonl)
 
-For the stated ground-space requirement no clustering assumption is necessary. On side-$L$ squares I construct $\lfloor\sqrt L\rfloor$ independent commuting quasi-local projector constraints with unit gap and ground fraction $d^{-2\lfloor\sqrt L\rfloor}$ containing the exact purification. The proof applies also to noncommuting finite-range interactions.
+For the stated ground-space requirement no clustering assumption is necessary. On side-$`L`$ squares I construct $\lfloor\sqrt L\rfloor$ independent commuting quasi-local projector constraints with unit gap and ground fraction $d^{-2\lfloor\sqrt L\rfloor}$ containing the exact purification. The proof applies also to noncommuting finite-range interactions.
 
 The ground space is highly degenerate. This answers membership in a gapped sector exactly as formulated. It leaves uniqueness, bounded ground degeneracy, and a rapid sampler open. The construction uses half-temperature belief propagation, a sparse packing and a small exact rotation of projections.
 

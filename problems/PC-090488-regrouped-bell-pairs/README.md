@@ -1,9 +1,11 @@
 # PC-90488 · Regrouping correlated two-pair blocks for Bell distillation
 
 **Record improvement at one input.** At $p=(9,1,1,1)/12$ we obtain
+
 $$
  D_{\rm LOCC}(\rho_p)\ge 0.09500961329185
 $$
+
 ebits per original pair, with vanishing error and no supplied entanglement. The protocol's asymptotic net yield lies in $[0.09500961329185,0.09500961329186]$. The right endpoint bounds only this protocol. [Barber and Pirandola, Table II](https://arxiv.org/pdf/2611.33317v2) report 0.0880237 for their lookahead comparison at this input. The improvement exceeds 7.9 percent. The optimum and the two rank-specific separation questions in [the proposal](https://github.com/OpenRSI-Foundation/physics-commons/issues/3645) remain open.
 
 ## Protocol at a glance

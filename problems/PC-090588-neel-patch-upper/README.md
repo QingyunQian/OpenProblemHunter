@@ -1,19 +1,23 @@
 # PC-90588 | A local certificate for the upper bonus
 
 For the spin normalization and even square tori of the question,
+
 $$
  \limsup_L\frac{\langle M_x^2\rangle_L}{L^4}
  \le \frac{(1049/2500)^2}{3}
  =\frac{1100401}{18750000}<0.059.
 $$
+
 This addresses the **separate upper bonus**. The input from [Chadha et al., Eq. (25)](https://arxiv.org/pdf/2611.03241) is their certified variational energy density ceiling $e_0\le-0.668047$. We do not use the numerical order-parameter upper estimate in that paper. The strict difference between the energy ceiling and $-0.668$ is useful.
 
 ## Local inequality
 
 Put $N=L^2$, $B=167/250$, $c=1049/2500$, $h=115401/250000$. The following is an operator inequality on every sufficiently large even torus, for every unit spin direction $u$:
+
 $$
  H_L/N-h\,u\cdot M/N+(B+ch)I\ \ge0 . \tag{1}
 $$
+
 By spin rotation use $u=z$ and conjugate the odd sublattice by a half-turn around $y$. Staggered $S^z$ becomes uniform $S^z$. The new bond has diagonal $-b_i b_j/4$ for Pauli signs $b_i,b_j$ and flips equal signs with matrix element $-1/2$, with no other entries.
 
 Here are the instructions defining the finite rational witness in [check.py](check.py). Average its $4\times4$ open patch over all translations and all eight square symmetries in the rotated frame. The indices start at zero in row-major order. The exact list $w$ in the script consists of signed integers in units of one millionth.
@@ -23,9 +27,11 @@ Here are the instructions defining the finite rational witness in [check.py](che
 * The remaining weights multiply diagonal products of signs. Use the six shapes in the script (three pair distances, two triples and the square). For each, enumerate all embeddings by translations and square symmetries in the patch. Group them into orbits under the symmetries about the patch center and sort the lists of subsets lexicographically. For each orbit after the first use $w_j/8$ times the difference of its mean product and that of the first orbit, in order. All these differences average to zero as **operators** after the spatial average.
 
 Thus positivity of this one matrix implies (1). Its off-diagonal entries are nonpositive. For a common positive integer denominator the script forms the exact diagonal by evaluating the sign monomials with a Walsh transform, and all flip edges directly. It checks a positive integer vector $p$ and the strict inequalities
+
 $$
  d_i p_i>\sum_{j\ne i}|a_{ij}|p_j
 $$
+
 in every row of the denominator-cleared matrix. Congruence by $\operatorname{diag}p$ gives strict positive diagonal dominance. No residual tolerance, spectral gap estimate or assumption on the lowest charge sector enters this implication.
 
 Run **python3 -I check.py** with NumPy and SciPy. The sparse floating eigensolver and smoothing steps only propose $p$. The exact verifier checks the entire matrix even if the guesses are incorrect. The remote run returned
