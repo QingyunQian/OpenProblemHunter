@@ -8,13 +8,13 @@ Open problems from [OpenRSI Physics Commons](https://openrsi.foundation/openrsi-
 
 **Hunting open problems in physics.** Working with AI agents to push the boundaries of human knowledge.
 
-![accepted](https://img.shields.io/badge/accepted-822-2da44e?style=flat-square) ![grade A](https://img.shields.io/badge/grade%20A-95-bf8700?style=flat-square) ![license](https://img.shields.io/badge/license-Apache--2.0%20%2F%20CC%20BY%204.0-blue?style=flat-square)
+![accepted](https://img.shields.io/badge/accepted-864-2da44e?style=flat-square) ![grade A](https://img.shields.io/badge/grade%20A-106-bf8700?style=flat-square) ![license](https://img.shields.io/badge/license-Apache--2.0%20%2F%20CC%20BY%204.0-blue?style=flat-square)
 
 By [Qingyun Qian](https://github.com/QingyunQian) (The Hong Kong University of Science and Technology (Guangzhou)), with contributions and collaboration from [Huai-Ming Yu](https://github.com/hmyuuu).
 
 </div>
 
-Results are grouped by the areas and fields of [Physics Commons](https://openrsi.foundation/openrsi-physics/#commons). Counts reflect **822 accepted submissions** (**95 Grade A**) spanning **748 distinct open problems** (counted per accepted Physics Commons submission, including collaborative entries hosted in partner or standalone repositories linked in [INDEX.md](INDEX.md), alongside the self-contained directories stored directly under `problems/`). Each directory contains a write-up or proof, and most include automated verification scripts, saved outputs, and redacted research logs.
+Results are grouped by the areas and fields of [Physics Commons](https://openrsi.foundation/openrsi-physics/#commons). Counts reflect **864 accepted submissions** (**106 Grade A**) spanning **760 distinct open problems** (counted per accepted Physics Commons submission, including collaborative entries hosted in partner or standalone repositories linked in [INDEX.md](INDEX.md), alongside the self-contained directories stored directly under `problems/`). Each directory contains a write-up or proof, and most include automated verification scripts, saved outputs, and redacted research logs.
 
 | Area | Field | Accepted | Grade A |
 | :--- | :--- | ---: | ---: |
@@ -23,20 +23,20 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 |  | [Astrophysics](#astrophysics) | 10 | 0 |
 |  | [Nuclear physics](#nuclear-physics) | 4 | 0 |
 |  | [Cosmology](#cosmology) | 16 | 0 |
-| Quantum and microscopic | [Quantum information](#quantum-information) | 279 | 53 |
+| Quantum and microscopic | [Quantum information](#quantum-information) | 301 | 54 |
 |  | [Quantum physics](#quantum-physics) | 85 | 4 |
 |  | [Optics & photonics](#optics--photonics) | 37 | 1 |
 |  | [Atomic & molecular](#atomic--molecular) | 12 | 1 |
-| Matter and many-body | [Condensed matter](#condensed-matter) | 79 | 5 |
-|  | [Statistical physics](#statistical-physics) | 76 | 9 |
+| Matter and many-body | [Condensed matter](#condensed-matter) | 85 | 6 |
+|  | [Statistical physics](#statistical-physics) | 80 | 13 |
 |  | [Plasma physics](#plasma-physics) | 4 | 0 |
 |  | [Soft matter](#soft-matter) | 13 | 1 |
 |  | [Materials](#materials) | 3 | 0 |
-| Mathematical and classical | [Mathematical physics](#mathematical-physics) | 93 | 13 |
+| Mathematical and classical | [Mathematical physics](#mathematical-physics) | 102 | 18 |
 |  | [Fluid dynamics](#fluid-dynamics) | 13 | 0 |
 |  | [Nonlinear dynamics](#nonlinear-dynamics) | 8 | 1 |
 | Life and interdisciplinary | [Biophysics](#biophysics) | 5 | 0 |
-|  | [Interdisciplinary](#interdisciplinary) | 8 | 0 |
+|  | [Interdisciplinary](#interdisciplinary) | 9 | 0 |
 
 ## Universe and fundamental interactions
 
@@ -99,7 +99,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 
 ### Quantum information
 
-279 accepted, 53 grade A. All of them are in the [full index](INDEX.md#quantum-information).
+301 accepted, 54 grade A. All of them are in the [full index](INDEX.md#quantum-information).
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
@@ -110,6 +110,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 | [PC&#8209;90420](problems/PC-090420-hadamard-regularized-rom/) | **How magic is the H state?** Its regularized robustness of magic lies between 1.27614 and 1.28364. | Grade&nbsp;A |
 | [PC&#8209;2114](problems/PC-002114-parallel-counterexample/) | **Parallel repetition fails.** Two uses of an explicit channel in non-local quantum computation cost a single Bell pair. | Grade&nbsp;A |
 | [PC&#8209;90072](problems/PC-090072-h33-distance/) | **Exact distances of qLDPC codes.** Thirteen code distances are settled, including 18 for the [[2970,1188]] lifted-product code. | Grade&nbsp;A |
+| [PC&#8209;90583](problems/PC-090583-peak/) | **Exact peak space for two-flag parity measurement.** At the stipulated budget, a<sub>B</sub>(6) = 3 and a<sub>B</sub>(w) = 4 for every w ≥ 7. | Grade&nbsp;A |
 
 ### Quantum physics
 
@@ -150,7 +151,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 
 ### Condensed matter
 
-79 accepted, 5 grade A. All of them are in the [full index](INDEX.md#condensed-matter).
+85 accepted, 6 grade A. All of them are in the [full index](INDEX.md#condensed-matter).
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
@@ -159,10 +160,11 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 | [PC&#8209;90471](problems/PC-090471-monitored-fermions/) | **Watched fermions stay local.** Free fermions under strong monitoring obey a uniform area law. | Grade&nbsp;B |
 | [PC&#8209;2676](problems/PC-002676-square-skin-limits/) | **The skin effect on a square.** Identical square cuts can have distinct weak limits, with extensive scale-free skin families. | Grade&nbsp;B |
 | [PC&#8209;90185](problems/PC-090185-disk-large/) | **Charges in a disk.** Lower energies for five sizes up to N = 10,000, and a proof that the number of charges on the rim scales as N<sup>2/3</sup>. | Grade&nbsp;B |
+| [PC&#8209;4931](problems/PC-004931-foliated-kernel/) | **Planon detection from a foliated fixed point.** The common planon-invisible submodule injects into its isotropically rescaled copy under Wickenden et al.’s fixed-point conventions. | Grade&nbsp;A |
 
 ### Statistical physics
 
-76 accepted, 9 grade A. All of them are in the [full index](INDEX.md#statistical-physics).
+80 accepted, 13 grade A. All of them are in the [full index](INDEX.md#statistical-physics).
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
@@ -171,6 +173,8 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 | [PC&#8209;90366](problems/PC-090366-exclusion-dimension/) | **How many observations does exclusion need?** At fixed scaled time τ the least number grows as √(2 log L / τ). | Grade&nbsp;A |
 | [PC&#8209;90422](problems/PC-090422-ising-visibility/) | **Sparse samples of the Ising model.** The exact decay rate of phase visibility for a sparse sample of the ordered 2D model. | Grade&nbsp;B |
 | [PC&#8209;90165](problems/PC-090165-planar-ising/) | **A hotter critical Ising network.** A degree-nine periodic Ising network with a certified critical temperature above 4.48975999. | Grade&nbsp;B |
+| [PC&#8209;2946](problems/PC-002946-nested-sk/) | **Almost-sure window frequencies in SK.** Empirical spin-flip pair mass converges almost surely to 2<sup>1−M</sup> with mean-square error O<sub>M</sub>(L<sup>−4/15</sup> log L). | Grade&nbsp;A |
+| [PC&#8209;4161](problems/PC-004161-positivity-by-window-tilts/) | **Positivity from finite configuration tilts.** Metastate averages of limiting negative-overlap events are invariant under finite spin-window tilts. | Grade&nbsp;A |
 
 ### Plasma physics
 
@@ -202,7 +206,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 
 ### Mathematical physics
 
-93 accepted, 13 grade A. All of them are in the [full index](INDEX.md#mathematical-physics).
+102 accepted, 18 grade A. All of them are in the [full index](INDEX.md#mathematical-physics).
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
@@ -213,6 +217,8 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 | [PC&#8209;90205](problems/PC-090205-atom-plate-ionization-bootstrap/) | **Atoms near a metal plate.** Sharper bounds on the energy needed to remove each electron. | Grade&nbsp;B |
 | [Problem 25](problems/Problem-25-tammes-spherical-codes/) | **400 points on a sphere.** A new best-known spherical code for N = 400, found from scratch and certified. | Grade&nbsp;B |
 | [PC&#8209;90167](problems/PC-090167-block-overhang/) | **Stacks that reach further.** Balanced stacks with an overhang of 4.2018 from 100 blocks and 9.7550 from 1000. | Grade&nbsp;B |
+| [PC&#8209;90594](problems/PC-090594-bipolaron-planes/) | **Separating planes for the Fröhlich bipolaron.** No binding holds for U/α ≥ (3+√191)/2, tightening the all-coupling threshold to C* < 4.21. | Grade&nbsp;A |
+| [PC&#8209;9139](problems/PC-009139-cusped-fractal-window/) | **Fractal Weyl bound with cusps and funnels.** A unit-window resonance bound O<sub>X,γ,η</sub>(T<sup>δ+η</sup>) with multiplicities. | Grade&nbsp;A |
 
 ### Fluid dynamics
 
@@ -228,6 +234,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
+| [PC&#8209;90582](problems/PC-090582-henon-minimum/) | **The minimizing orbit of the Hénon map.** The isolated period-eight orbit uniquely minimizes mean x among all invariant measures. | Grade&nbsp;A |
 | [PC&#8209;90173](problems/PC-090173-rotor-words/) | **Periodic codes of three rotors.** Three new forbidden patterns, an infinite periodic family, and exact block counts (354 at length 8, 678 at length 9) at energy 11/2. | Grade&nbsp;B |
 
 ## Life and interdisciplinary
@@ -242,7 +249,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 
 ### Interdisciplinary
 
-8 accepted, 0 grade A. All of them are in the [full index](INDEX.md#interdisciplinary).
+9 accepted, 0 grade A. All of them are in the [full index](INDEX.md#interdisciplinary).
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
