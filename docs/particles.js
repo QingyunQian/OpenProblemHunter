@@ -8,29 +8,22 @@
   const rand = (a = 1, b = 0) => b + Math.random() * (a - b);
   const gauss = s => s * (Math.random() + Math.random() + Math.random() - 1.5);
 
-  // The double-slit bench: u runs along the beam, w across it. The shader's bench() must match.
-  const bench = (u, w, y) => [u * Math.cos(1) - w * Math.sin(1), y, u * Math.sin(1) + w * Math.cos(1)];
-
   // Points spread evenly over a unit sphere.
   const fibonacci = (i, n) => {
     const y = 1 - 2 * (i + .5) / n, r = Math.sqrt(1 - y * y), a = i * 2.399963;
     return [r * Math.cos(a), y, r * Math.sin(a)];
   };
 
-  // Lorenz attractor, n points spaced dt apart, starting on the attractor with x shifted by nudge.
-  const lorenz = (n, dt, nudge = 0) => {
+  const lorenz = (() => {
     let x = 1, y = 1, z = 20;
-    const step = h => {
+    const path = [], dt = .004;
+    for (let i = -2000; i < N; i++) {
       const dx = 10 * (y - x), dy = x * (28 - z) - y, dz = x * y - 8 / 3 * z;
-      x += dx * h; y += dy * h; z += dz * h;
-    };
-    for (let i = 0; i < 10000; i++) step(.002);
-    x += nudge;
-    return Array.from({ length: n }, () => {
-      for (let j = 0; j < 4; j++) step(dt / 4);
-      return [(x + y) / 31, (z - 25) / 23, (y - x) / 31]; // both wings face the viewer
-    });
-  };
+      x += dx * dt; y += dy * dt; z += dz * dt;
+      if (i >= 0) path.push([(x + y) / 31, (z - 25) / 23, (y - x) / 31, 50 + 8 * i / N]); // wings face the viewer
+    }
+    return path;
+  })();
 
   const shapes = {
     // Flat grid. The vertex shader adds the waves.
@@ -89,14 +82,9 @@
     // 20 + the ball's number; the shader moves the balls, shades them and hides what lies behind.
     pk: i => [...fibonacci(Math.floor(i / 13), Math.ceil(N / 13)), 20 + i % 13],
 
-    // Lorenz attractor (50 + 8 × position along the path), and three runs that start 0.005 apart
-    // (60, 70 and 80 + the same). The shader sends a comet down each run: together first, then not.
-    dy: (() => {
-      const HALF = N / 2, RUN = HALF / 3;
-      const path = lorenz(HALF, .008).map((p, i) => [...p, 50 + 8 * i / HALF]);
-      for (let k = 0; k < 3; k++) path.push(...lorenz(RUN, .0095, k * .005).map((p, i) => [...p, 60 + 10 * k + 8 * i / RUN]));
-      return i => path[i];
-    })(),
+    // Lorenz attractor. The fourth number is 50 + 8 × the position along the path, so the shader can
+    // send one light along it.
+    dy: i => lorenz[i],
 
     // A monitored quantum circuit: qubit worldlines run upward through a brickwork of two-qubit gates
     // (both tag 4), and orange dots mark mid-circuit measurements (tag 8). The shader sweeps time upward.
@@ -121,24 +109,33 @@
       };
     })(),
 
-    // Double slit: hits build up fringes on the screen (tag 5), particles fly through the slits (tag 6),
-    // and tag 9 marks the barrier. The shader turns these tags only a little, so the screen stays in view.
+    // Double slit: a laser (tag 18) lights two slits in a barrier (tag 9), the wave behind them
+    // interferes (tag 6), and hits build up fringes on the screen (tag 5). Positions are along the
+    // beam and across it; the shader's bench() turns them into space. Slits at ±.3, wavelength .13.
     am: (() => {
+      const intensity = w => {
+        const a = Math.hypot(1.15, w - .3), b = Math.hypot(1.15, w + .3);
+        return Math.cos(Math.PI * (a - b) / .13) ** 2 * Math.exp(-w * w * 2.5);
+      };
       const hit = () => {
         for (;;) {
           const w = rand(.75, -.75);
-          if (Math.random() < Math.cos(Math.PI * w / .17) ** 2 * Math.exp(-w * w / .12)) return w;
+          if (Math.random() < intensity(w)) return w;
         }
       };
       return i => {
-        if (i < 7000) return [...bench(.95, hit(), rand(.45, -.45)), 5];
-        if (i < 10700) return [...bench(.95, hit(), rand(.45, -.45)), 6];
-        if (i < 14000) {
-          let w;
-          do w = rand(.75, -.75); while (Math.abs(Math.abs(w) - .14) < .035);
-          return [...bench(-.2, w, rand(.5, -.5)), 9];
+        if (i < 4700) return [hit(), rand(.45, -.45), 0, 5];
+        if ((i -= 4700) < 3000) {
+          const w = (i % 75 / 74 - .5) * 1.5, y = (Math.floor(i / 75) / 39 - .5);
+          const off = Math.abs(w) - .3; // points in a slit move to its edge
+          return [Math.abs(off) < .035 ? Math.sign(w) * (.3 + (off < 0 ? -.035 : .035)) : w, y, 0, 9];
         }
-        return [...bench(-1.1, gauss(.06), gauss(.06)), 0];
+        if ((i -= 3000) < 4500) return [-.18 + 1.11 * Math.floor(i / 75) / 59, (i % 75 / 74 - .5) * 1.5, 0, 6];
+        if ((i -= 4500) < 1000) {
+          const f = Math.floor(i / 25) / 39;
+          return [-.93 + .71 * f, (i % 25 / 24 - .5) * (.12 + .64 * f), 0, 6];
+        }
+        return i % 6 === 0 ? [-.95, rand(TAU), .07 * Math.sqrt(Math.random()), 18] : [rand(-.95, -1.35), rand(TAU), .11, 18];
       };
     })(),
 
@@ -203,7 +200,7 @@
     varying vec3 low, high;
 
     vec3 bench(float u, float w, float y) {
-      return vec3(u * cos(1.) - w * sin(1.), y, u * sin(1.) + w * cos(1.));
+      return vec3(u * cos(.6) - w * sin(.6), y, u * sin(.6) + w * cos(.6));
     }
 
     // A drifting field with structure on many scales. Its sign is the spin.
@@ -255,6 +252,7 @@
       lo = vec3(0., .62, .22); hi = vec3(.40, 1., .50);
       if (tag == 1.) { lo = vec3(.80, .38, 0.); hi = vec3(1., .82, .40); }
       if (tag == 2.) { lo = vec3(.05, .35, .85); hi = vec3(.50, .80, 1.); }
+      if (tag == 9. || tag == 18.) { lo = vec3(.16, .30, .34); hi = vec3(.72, .92, .90); }
       if (tag == 12.) { lo = vec3(.90, .28, .02); hi = vec3(1., .80, .45); }
       if (tag == 13.) { lo = vec3(1., .62, .25); hi = vec3(1., .95, .82); }
       if (tag == 15.) { lo = vec3(.05, .35, .85); hi = vec3(.50, .80, 1.); }
@@ -316,6 +314,33 @@
         size *= tag == 13. ? .55 : .8; glow *= boost;
         return at;
       }
+      if (tag == 5. || tag == 6. || tag == 9. || tag == 18.) {
+        vec3 at;
+        if (tag == 5.) {
+          float c = fract(time / 14.) * 1.15;
+          at = bench(.95, p.x, p.y);
+          boost = step(seed, c) * (.6 + 2. * exp(-(c - seed) * 60.)) * smoothstep(1.15, 1.05, c);
+        } else if (tag == 9.) {
+          at = bench(-.2, p.x, p.y);
+          float edge = step(abs(abs(p.x) - .3), .036) * exp(-7. * p.y * p.y);
+          boost = .42 + 1.6 * edge;
+          lo = mix(lo, vec3(.40, 1., .50), edge); hi = mix(hi, vec3(.80, 1., .84), edge);
+        } else if (tag == 6.) {
+          float k = 48.3, t = time * 6., wave, one = length(p.xy - vec2(-.2, .3)), two = length(p.xy - vec2(-.2, -.3));
+          if (p.x < -.2) wave = cos(k * length(p.xy + vec2(1.1, 0.)) - t);
+          else wave = .5 * (cos(k * one - t) / sqrt(one + .15) + cos(k * two - t) / sqrt(two + .15)) * exp(-p.y * p.y * 1.2);
+          at = bench(p.x, p.y, .03 * wave);
+          boost = .05 + 1.5 * pow(max(0., wave), 2.);
+        } else {
+          vec3 n = bench(0., cos(p.y), sin(p.y));
+          at = bench(p.x, 0., 0.) + n * p.z;
+          boost = p.z < .1 ? 2.5 : step(0., dot(n, vec3(0., .4, .92))) * (.5 + 2.2 * max(0., dot(n, vec3(-.2, .72, .66))));
+          if (p.z < .1) { lo = vec3(.40, 1., .50); hi = vec3(.92, 1., .94); }
+        }
+        vec4 put = solid(at, .2, .58, size, glow);
+        size *= .8; glow *= boost;
+        return put;
+      }
       if (tag > 19.5 && tag < 32.5) {
         float s = .6036 - .1035 * cos(time * .7), c = fract(time / 18.), me = tag - 20., spark = 0., seen = 1.;
         vec3 n = tumble(p.xyz), at = tumble(ball(me, s, c)) * .62 + n * .31, eye = normalize(vec3(0., 0., 3.4) - at);
@@ -333,18 +358,10 @@
         return put;
       }
       if (p.w > 49.) {
-        float run = floor(p.w / 10.) - 5., u = (p.w - 50. - run * 10.) / 8., side = smoothstep(-.5, .5, p.x);
-        lo = mix(vec3(.05, .32, .85), vec3(0., .62, .22), side); hi = mix(vec3(.45, .80, 1.), vec3(.45, 1., .55), side);
-        boost = .26 + .5 * pow(.5 + .5 * sin(u * 160. - time * 3.), 6.);
-        float lit = 0.;
-        if (run > .5) {
-          float gap = fract(time / 22.) * 1.12 - u;
-          lit = step(0., gap) * exp(-gap * 34.);
-          vec3 glowing = run < 1.5 ? vec3(1., .55, .10) : run < 2.5 ? vec3(1., .30, .55) : vec3(1., .92, .55);
-          lo = mix(lo, glowing, min(1., lit * 3.)); hi = mix(hi, mix(glowing, vec3(1.), .15), min(1., lit * 3.));
-        }
-        vec4 put = solid(p.xyz, .5, .12, size, glow);
-        size *= .75 + .75 * lit; glow = glow * boost + .75 * lit;
+        float gap = fract(time / 60.) * 1.02 - (p.w - 50.) / 8., lit = step(0., gap) * exp(-gap * 110.);
+        lo = mix(lo, hi, lit); hi = mix(hi, vec3(.92, 1., .94), lit);
+        vec4 put = solid(p.xyz, .5, .2, size, glow);
+        size *= .85 + .9 * lit; glow = glow * .6 + lit;
         return put;
       }
       if (tag > 33.5) {
@@ -405,23 +422,13 @@
         boost = step(f, c) * (.35 + 1.6 * exp(-(c - f) * 30.)) * smoothstep(1.3, 1.12, c);
       }
       else if (tag == 1. || tag == 2.) boost = .2 + .4 * (.5 + .5 * sin(time * 1.6 + (tag - 1.) * 3.1416));
-      else if (tag == 3. || tag == 9.) boost = .35;
+      else if (tag == 3.) boost = .35;
       else if (tag == 4. || tag == 8.) {
         float c = fract(time / 9.) * 2.6 - 1.3, done = step(p.y, c);
         boost = tag == 4. ? mix(.15, .9, done) : done * (.7 + 2.5 * exp(-(c - p.y) * 12.));
       }
-      else if (tag == 5.) {
-        float c = fract(time / 14.) * 1.15;
-        boost = step(seed, c) * (.55 + 2. * exp(-(c - seed) * 60.)) * smoothstep(1.15, 1.05, c);
-      }
-      else if (tag == 6.) {
-        float f = fract(time * .25 + seed * 9.);
-        vec3 slit = bench(-.2, seed < .5 ? -.14 : .14, p.y * .44);
-        p.xyz = f < .45 ? mix(bench(-1.1, 0., 0.), slit, f / .45) : mix(slit, p.xyz, (f - .45) / .55);
-        boost = .45;
-      }
       else if (tag == 7.) { float s = step(0., ising(p.xz)); p.y = .06 * s - .03; boost = mix(.12, 1., s); }
-      vec4 at = solid(p.xyz, tag == 4. || tag == 5. || tag == 6. || tag == 8. || tag == 9. ? .3 : 1., .38, size, glow);
+      vec4 at = solid(p.xyz, tag == 4. || tag == 8. ? .3 : 1., .38, size, glow);
       glow *= boost;
       return at;
     }
