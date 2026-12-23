@@ -1,0 +1,1 @@
+connected backbones L=4..80, two-order counts k=1..6, sampling determinant passed
