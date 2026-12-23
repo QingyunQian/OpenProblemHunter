@@ -1,0 +1,22 @@
+# Engineering & Proof Development Log — PC-090591 (KS Chaos at $L = 22$)
+
+## Phase 1: Dynamical Exploration at $L = 22$
+1. Tested the odd invariant subspace $u(-x) = -u(x)$ at $L = 22$ first: confirmed via long ETDRK4 integrations that the odd subspace is non-chaotic at $L = 22$ (trajectories converge to stable equilibria/periodic states). Therefore switched immediately to the full real mean-zero periodic space $X = L^2_0(0, 22; \mathbb{R})$ with $O(2)$ symmetry reduction.
+2. Implemented a fast double-precision ETDRK4 solver and Newton–GMRES shooting finder in Fourier coordinates ($M = 16 \dots 20$), recovering the canonical $L = 22$ periodic/relative periodic orbit catalog (`PPO17` with $T_{\mathrm{pre}} \approx 14.330$, `RPO20` with $T \approx 16.315, \ell \approx +2.863$, plus other short orbits) matching Cvitanović–Davidchack–Siminos (2010) and Budanur–Cvitanović (2017).
+3. Computed full Floquet spectra for `PPO17` and `RPO20`: both have a **single real unstable Floquet multiplier** ($u = 1$, $\Lambda_u \approx -2.93$ for `PPO17` and $\Lambda_u \approx +3.44$ for `RPO20`), making them ideal anchors for a $u = 1$ horseshoe in the $O(2)$ quotient space.
+4. Found clean heteroclinic connecting trajectories between `PPO17` ($A_0$) and `RPO20` ($A_1$) on a single shared codimension-2 affine Poincaré section $\Sigma_0$:
+   - Forward bridge: $A_0 \to H_{01} \to M_{01} \to M_{01b} \to A_1$ (4 return iterates).
+   - Return bridge: $A_1 \to H_{10} \to M_{10} \to M_{10b} \to A_0$ (4 return iterates).
+   This produces an 8-state subshift of finite type $(\Sigma_{A_8}^+, \sigma)$ with $\det(\lambda I - A_8) = \lambda^6 (\lambda - 1)^2 - 1$ and Perron eigenvalue $\rho(A_8) \approx 1.379716 > 1.3797$.
+
+## Phase 2: Rigorous Infinite-Dimensional Integrator & Covering-Relations Engine
+1. Implemented `rigorous_ks.hpp` from scratch in zero-dependency C++20 with IEEE-754 upward rounding (`FE_UPWARD`, `-frounding-math -fno-fast-math -ffp-contract=off`), runtime rounding self-test, interval exponentials/trigonometry with rigorous Taylor remainders, Neumann-series matrix inversion (`RigorousMatInv`, `OrthoInv`), Lohner-QR order-$P$ Taylor Galerkin propagation, and exponential $\ell^1_\nu$ infinite-tail enclosures (`Lemma 2.1` and `Lemma 2.2`).
+2. Identified and resolved three major CAP accuracy bottlenecks during iterative testing:
+   - **Wrapping in section-projection intervals:** Fixed by dotting frame columns against section normals $(e_t, e_x)$ individually before summing, keeping section offsets at $\sim 10^{-15}$.
+   - **Stiff-mode blow-up in section-crossing remainder:** Direct MVT and naive Duhamel bounds destroyed the inertial-manifold cancellation between $\lambda_k c_k$ and $N_k(c)$, inflating crossing remainder to $\sim 65$. Replaced with `interval_step_cols` (column-propagated order-$P$ variational Taylor jets on each crossing step $\tau \in [0, h]$), dropping crossing remainder below $10^{-2}$.
+   - **Truncation & nonlinear Lohner wrapping on tight hops:** Upgraded from $M = 18, P = 8$ to $M = 20, P = 9, h = 0.0020, \nu = 1.15$, expanded from 7 to 8 main boxes (shrinking $A_0, A_1$ box sizes by 3x–6x), split every return into 4 short hops (38 nodes, 38 hop-maps, 40 covering relations), and tuned slow-mode radii (`r_floor_slow`) plus adaptive sub-box splitting (`depth <= 4`).
+
+## Phase 3: Full Verification & Independent Cross-Check
+1. Added rigorous Check 1 (all 28 pairwise $O(2)$ disjointness proofs, Rolle's-theorem transversality $|\langle \partial_x u, e_x \rangle| \ge 0.488381 > 0$ on $\Sigma_0$, exact coordinate separation for close pair `M01b` vs `A1`, and branch-pair disjointness), Check 3 (strict first-return verification on all 38 hop-maps in $X/O(2)$), and Check 4 (Milestone 1 non-TW transverse speed bounds + enclosures, Milestone 3 Perron root and explicit entropy lower bound with conservative `FE_DOWNWARD`/`FE_UPWARD` formatting).
+2. Full OpenMP replay of `verify_ks_chaos.cpp` compiled cleanly with `-Wall -Wextra -Werror` and passed **all 4 checks** (`38/38` hop-maps, `40/40` covering relations, `924` rigorous slice integrations, exit code `0`, `235.48 s` on 80 threads), proving $h_{\mathrm{top}}(\varphi_1|_K) \ge 0.019696 \ge 0.01969 > 0$.
+3. Ran `verify_independent.py` (pure Python 3 stdlib) to cross-check certificate integrity, exact rational spectrum/tail bounds, exact integer characteristic polynomial, exact Collatz–Wielandt Perron lower bound, exact rational entropy bound, and independent ETDRK4 residuals for `RPO20` and `PPO17`.

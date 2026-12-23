@@ -1,0 +1,10 @@
+=== INDEPENDENT VERIFIER FOR PC-090591 (KS CHAOS AT L = 22) ===
+[PASS] 1. Certificate cert_38.txt: M=20, 38 nodes (8 main on exact global Sigma_0), 38 hop-maps, 40 covering relations.
+[PASS] 2. Exact rational spectrum check: unstable modes = {1,2,3}, dissipative modes = k >= 4; g(21) <= 2.38388337e-03.
+[PASS] 3. Exact 8-state SFT reduction: 10 return chains, char poly = x^8 - 2x^7 + x^6 - 1 = x^6(x-1)^2 - 1.
+          Exact Collatz-Wielandt verified: A_8 v >= 1.3797 v (v > 0) => rho(A_8) > 1.3797.
+          Exact rational bound: exp(0.32186) <= 1.37969161 < 1.3797 => h_top >= 0.0196964 > 0.019696 (at T_max <= 16.341039).
+Running independent double-precision ETDRK4 spot-check of RPO20 & PPO17...
+  [PASS] ETDRK4 RPO20 (T=16.3148057, ell=+2.8633767): ||tau_ell phi_T(u) - u||_2 = 3.349e-08, min_c ||F - c u_x||_L2 = 2.0767
+  [PASS] ETDRK4 PPO17 (T_pre=14.3304815, R=1, th=-4.0699047): ||tau_th R phi_T(u) - u||_2 = 1.306e-08, ||phi_(2T)(u) - u||_2 = 1.891e-06, min_c ||F - c u_x||_L2 = 2.0194
+=== ALL INDEPENDENT CHECKS PASSED ===

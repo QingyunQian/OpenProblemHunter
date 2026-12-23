@@ -1,0 +1,79 @@
+===========================================================================
+  RIGOROUS INFINITE-DIMENSIONAL CAP OF CHAOS FOR KS EQUATION AT L = 22
+===========================================================================
+Parameters: M=20 (N=40 real modes), Taylor P=9, h=0.0020, nu=1.15, threads=80
+Loaded 38 nodes, 38 hop-maps. All 38 RigorousMatInv & exact shared sections verified.
+
+--- CHECK 1: Pairwise O(2) Disjointness & Local Injectivity of q_{O(2)} ---
+  Exact Sigma_0+Rolle O(2)-disjointness (M01b vs A1): far d>=0.022855, refl d>=0.619114, coord 3 in [+1.0161,+3.1452] vs [-1,+1], d_Sigma0>=2.016e-06 -> [PASS]
+  Branch disjointness (A0_A0_h1 vs K0H_1): z_u(K0H_1) in [-3.3798, -2.4707] vs [-1, +1] -> [PASS]
+  Branch disjointness (A1_A1_h1 vs K1H_1): z_u(K1H_1) in [-3.5887, -2.5887] vs [-1, +1] -> [PASS]
+  [PASS] 28 main pairs O(2)-disjoint (min d >= 0.000297); self-refl d >= 0.615000, far-rot d >= 0.022438, near |<dx,ex>| >= 0.488381
+
+--- CHECK 2 & CHECK 3: 38 Hop-Maps & First-Return ---
+Dispatching 650 initial sub-box tasks across 80 threads...
+  [PASS]  0: A0         -> A0_A0_h1+K0H_1     | ev=60 max_s=0.9860 tail=1.13e-05 fr=OK | uL=[-5.79,-5.28] uR=[+5.29,+5.80] | T=[3.58063,3.58462] 
+       (branch target K0H_1     )             |                                    | uL=[-6.31,-5.18] uR=[+18.06,+19.20]
+  [PASS]  1: A0_A0_h1   -> A0_A0_h2           | ev=40 max_s=0.9757 tail=5.60e-06 fr=OK | uL=[-2.72,-2.26] uR=[+2.26,+2.74] | T=[3.57940,3.58586] 
+  [PASS]  2: A0_A0_h2   -> A0_A0_h3           | ev=79 max_s=0.9988 tail=4.08e-06 fr=OK | uL=[-2.61,-2.32] uR=[+2.38,+2.67] | T=[3.55823,3.60725] 
+  [PASS]  3: A0_A0_h3   -> A0                 | ev=36 max_s=0.8705 tail=1.60e-06 fr=OK | uL=[+2.44,+2.55] uR=[-2.55,-2.44] | T=[3.57942,3.58584] 
+  [PASS]  4: A1         -> A1_A1_h1+K1H_1     | ev=12 max_s=0.9251 tail=1.12e-05 fr=OK | uL=[-8.32,-6.91] uR=[+6.92,+8.33] | T=[4.07787,4.07954] 
+       (branch target K1H_1     )             |                                    | uL=[-10.47,-7.64] uR=[+20.01,+22.83]
+  [PASS]  5: A1_A1_h1   -> A1_A1_h2           | ev=32 max_s=0.9011 tail=4.21e-06 fr=OK | uL=[-3.54,-2.49] uR=[+2.50,+3.56] | T=[4.07707,4.08034] 
+  [PASS]  6: A1_A1_h2   -> A1_A1_h3           | ev=46 max_s=0.9803 tail=6.42e-06 fr=OK | uL=[-3.50,-2.55] uR=[+2.54,+3.50] | T=[4.06389,4.09348] 
+  [PASS]  7: A1_A1_h3   -> A1                 | ev=20 max_s=0.9828 tail=1.44e-06 fr=OK | uL=[-3.21,-2.83] uR=[+2.84,+3.22] | T=[4.07709,4.08033] 
+  [PASS]  8: K0H_1      -> K0H_H01_h1         | ev=64 max_s=0.8715 tail=5.60e-06 fr=OK | uL=[-3.00,-1.84] uR=[+1.83,+3.00] | T=[3.57335,3.57863] 
+  [PASS]  9: K0H_H01_h1 -> K0H_H01_h2         | ev=69 max_s=0.9688 tail=4.06e-06 fr=OK | uL=[-2.64,-2.07] uR=[+2.17,+2.74] | T=[3.55186,3.60034] 
+  [PASS] 10: K0H_H01_h2 -> H01                | ev=36 max_s=0.8442 tail=1.62e-06 fr=OK | uL=[-2.52,-2.27] uR=[+2.28,+2.54] | T=[3.57304,3.57895] 
+  [PASS] 11: H01        -> H01_M01_h1         | ev=18 max_s=0.9642 tail=1.16e-05 fr=OK | uL=[-3.85,-3.26] uR=[+3.27,+3.86] | T=[3.71899,3.72139] 
+  [PASS] 12: H01_M01_h1 -> H01_M01_h2         | ev=16 max_s=0.9259 tail=5.04e-06 fr=OK | uL=[-3.94,-3.17] uR=[+3.18,+3.95] | T=[3.71812,3.72227] 
+  [PASS] 13: H01_M01_h2 -> H01_M01_h3         | ev=20 max_s=0.8851 tail=4.94e-06 fr=OK | uL=[-3.75,-3.34] uR=[+3.37,+3.79] | T=[3.70411,3.73632] 
+  [PASS] 14: H01_M01_h3 -> M01                | ev=20 max_s=0.8385 tail=1.36e-06 fr=OK | uL=[-3.72,-3.39] uR=[+3.36,+3.77] | T=[3.71871,3.72168] 
+  [PASS] 15: M01        -> M01_Mb_h1          | ev= 8 max_s=0.8494 tail=1.15e-05 fr=OK | uL=[-4.24,-3.89] uR=[+3.90,+4.25] | T=[4.06389,4.06577] 
+  [PASS] 16: M01_Mb_h1  -> M01_Mb_h2          | ev=12 max_s=0.8417 tail=4.27e-06 fr=OK | uL=[-4.53,-3.60] uR=[+3.61,+4.54] | T=[4.06329,4.06637] 
+  [PASS] 17: M01_Mb_h2  -> M01_Mb_h3          | ev=47 max_s=0.9568 tail=6.36e-06 fr=OK | uL=[-4.30,-3.82] uR=[+3.84,+4.35] | T=[4.04560,4.08398] 
+  [PASS] 18: M01_Mb_h3  -> M01b               | ev=16 max_s=0.8745 tail=1.44e-06 fr=OK | uL=[-4.47,-3.66] uR=[+3.67,+4.48] | T=[4.06275,4.06691] 
+  [PASS] 19: M01b       -> M01b_A1_h1         | ev= 8 max_s=0.8784 tail=1.12e-05 fr=OK | uL=[-4.00,-3.61] uR=[+3.62,+4.02] | T=[4.08062,4.08170] 
+  [PASS] 20: M01b_A1_h1 -> M01b_A1_h2         | ev=11 max_s=0.9592 tail=4.21e-06 fr=OK | uL=[-4.06,-3.55] uR=[+3.30,+4.33] | T=[4.07970,4.08263] 
+  [PASS] 21: M01b_A1_h2 -> M01b_A1_h3         | ev=24 max_s=0.8786 tail=6.43e-06 fr=OK | uL=[-3.98,-3.61] uR=[+3.64,+4.02] | T=[4.07046,4.09188] 
+  [PASS] 22: M01b_A1_h3 -> A1                 | ev= 8 max_s=0.8077 tail=1.44e-06 fr=OK | uL=[+3.54,+4.10] uR=[-4.09,-3.53] | T=[4.07975,4.08258] 
+  [PASS] 23: K1H_1      -> K1H_H10_h1         | ev=24 max_s=0.9587 tail=4.22e-06 fr=OK | uL=[-3.00,-1.40] uR=[+1.40,+2.99] | T=[4.07890,4.08255] 
+  [PASS] 24: K1H_H10_h1 -> K1H_H10_h2         | ev=20 max_s=0.9392 tail=6.43e-06 fr=OK | uL=[-2.66,-1.71] uR=[+1.48,+2.84] | T=[4.06505,4.09644] 
+  [PASS] 25: K1H_H10_h2 -> H10                | ev=12 max_s=0.8774 tail=1.43e-06 fr=OK | uL=[-2.47,-1.90] uR=[+1.90,+2.47] | T=[4.07892,4.08253] 
+  [PASS] 26: H10        -> H10_M10_h1         | ev= 8 max_s=0.8445 tail=1.13e-05 fr=OK | uL=[-3.65,-3.46] uR=[+3.47,+3.66] | T=[3.98088,3.98221] 
+  [PASS] 27: H10_M10_h1 -> H10_M10_h2         | ev= 8 max_s=0.9957 tail=4.79e-06 fr=OK | uL=[-3.84,-3.27] uR=[+3.28,+3.85] | T=[3.98024,3.98282] 
+  [PASS] 28: H10_M10_h2 -> H10_M10_h3         | ev=24 max_s=0.9682 tail=5.90e-06 fr=OK | uL=[-3.96,-3.14] uR=[+3.15,+3.97] | T=[3.96825,3.99487] 
+  [PASS] 29: H10_M10_h3 -> M10                | ev=12 max_s=0.8903 tail=1.52e-06 fr=OK | uL=[-3.86,-3.24] uR=[+3.25,+3.88] | T=[3.98003,3.98306] 
+  [PASS] 30: M10        -> M10_Mb_h1          | ev= 8 max_s=0.8139 tail=1.13e-05 fr=OK | uL=[-3.20,-3.00] uR=[+3.01,+3.21] | T=[3.62668,3.62850] 
+  [PASS] 31: M10_Mb_h1  -> M10_Mb_h2          | ev= 8 max_s=0.8849 tail=5.47e-06 fr=OK | uL=[-3.42,-2.78] uR=[+2.79,+3.43] | T=[3.62602,3.62917] 
+  [PASS] 32: M10_Mb_h2  -> M10_Mb_h3          | ev=30 max_s=0.8627 tail=4.28e-06 fr=OK | uL=[-3.37,-2.82] uR=[+2.80,+3.37] | T=[3.61323,3.64201] 
+  [PASS] 33: M10_Mb_h3  -> M10b               | ev=20 max_s=0.8348 tail=1.59e-06 fr=OK | uL=[-3.22,-2.98] uR=[+2.99,+3.23] | T=[3.62568,3.62951] 
+  [PASS] 34: M10b       -> Mb_A0_h1           | ev=12 max_s=0.8830 tail=1.13e-05 fr=OK | uL=[-2.59,-2.24] uR=[+2.25,+2.60] | T=[3.58017,3.58160] 
+  [PASS] 35: Mb_A0_h1   -> Mb_A0_h2           | ev= 8 max_s=0.8630 tail=5.59e-06 fr=OK | uL=[-2.56,-2.27] uR=[+2.28,+2.57] | T=[3.57931,3.58245] 
+  [PASS] 36: Mb_A0_h2   -> Mb_A0_h3           | ev=16 max_s=0.9076 tail=4.04e-06 fr=OK | uL=[-2.51,-2.32] uR=[+2.33,+2.53] | T=[3.57320,3.58859] 
+  [PASS] 37: Mb_A0_h3   -> A0                 | ev=12 max_s=0.9376 tail=1.60e-06 fr=OK | uL=[+2.29,+2.35] uR=[-2.55,-2.50] | T=[3.57935,3.58241] 
+  Check 2 summary: 38 / 38 hop-maps (40 / 40 covering relations) PASSED (924 total rigorous slice integrations).
+  Check 3 summary: First-return verification on all chains -> [PASS]
+
+--- CHECK 4: Milestone 1 (RPO/PPO Non-TW) & Milestone 3 (Entropy Lower Bound) ---
+  [PASS] RPO20 (A1): min_{c in R} ||F(u) - c u_x||_{L^2} >= 2.071925 > 0 (neither eq nor TW)
+  [PASS] PPO17 (A0): min_{c in R} ||F(u) - c u_x||_{L^2} >= 2.008488 > 0 (neither eq nor TW)
+  Chain A0 -> A0  (PPO17) : T in [14.297650, 14.363553], sum_th in [-4.072673, -4.067137]
+  Chain A0 -> H01         : T in [14.278860, 14.342526], sum_th in [-4.076221, -4.070854]
+  Chain H01 -> M01        : T in [14.859900, 14.901637], sum_th in [+2.918855, +2.921924]
+  Chain M01 -> M01b       : T in [16.235515, 16.283016], sum_th in [+2.867227, +2.869046]
+  Chain M01b -> A1        : T in [16.310515, 16.338771], sum_th in [+2.862686, +2.863623]
+  Chain A1 -> A1  (RPO20) : T in [16.295908, 16.333667], sum_th in [+2.862755, +2.864007]
+  Chain A1 -> H10         : T in [16.300720, 16.341038], sum_th in [+2.864550, +2.865889]
+  Chain H10 -> M10        : T in [15.909377, 15.942935], sum_th in [-4.002049, -4.000744]
+  Chain M10 -> M10b       : T in [14.491582, 14.529165], sum_th in [-4.063815, -4.061372]
+  Chain M10b -> A0        : T in [14.312008, 14.335034], sum_th in [-4.071811, -4.069473]
+  Milestone 1 RPO20: T in [16.29590779, 16.33366672], ell in [2.86275493, 2.86400630] (0 < ell < 22: PASS)
+  Milestone 1 PPO17: T_pre in [14.29764953, 14.36355286], true period 2*T_pre in [28.59529907, 28.72710571], ell = 0
+  Perron root check: p(1.3797) <= -5.535739e-03 < 0 => rho(A_8) > 1.3797, exp(0.32186) <= 1.379692 < 1.3797 [PASS]
+  Uniform return time bounds: 0 < 14.278859 <= tau(x) <= 16.341038
+  Milestone 3 Explicit Entropy Lower Bound: h_top(phi_1|_K) >= 0.019696 >= 0.01969 > 0 [PASS]
+
+===========================================================================
+  FINAL VERDICT: ALL CHECKS PASSED -- RIGOROUS CAP COMPLETE! (runtime 235.48 s on 80 threads)
+===========================================================================
