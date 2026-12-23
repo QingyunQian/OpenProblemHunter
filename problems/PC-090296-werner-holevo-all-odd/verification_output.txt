@@ -1,0 +1,128 @@
+=============================================================================
+PC-090296 COMPLETE VERIFICATION SUITE: OSUB(d) FOR EVERY ODD INTEGER d >= 3
+=============================================================================
+
+=== SECTION 1: OPERATOR LEMMAS A, B, C + GIRARD d=3 + DI LEMMA 2 (d=117) ===
+  [PASS] Girard et al. (2022) Thm 23                d=  3 r_d=   6 | sym=0.0e+00 uni=1.1e-16 orth=5.0e-16 WH=1.7e-16
+  [PASS] Lemma C exact 19-frequency table: wt(f)=1 & cross(f)=0 for ALL f in {1..19}
+  [PASS] Lemma C direct matrix check (d = 19, 27, 31, 35, 39): 2d orthogonal symmetric unitaries EXACT
+  [PASS] Di (#4157) Lemmas 1-2 for d=117=9*13: A_9 unitary, 468 unique edge sums, K_9[13] 13-factorized EXACT
+
+=== SECTION 2: ALL 7 COMBINATORIAL BASE BLOCKS ===
+  [PASS] K_17 4-ARCS                   : d=17, classes= 9, C4s= 34, edges=136 EXACT
+  [PASS] K_21 (5 mod 8, C6-mod)        : d=21, classes=11, C4s= 51, edges=204 EXACT
+  [PASS] K_25 4-ARCS (Z_3-cyclic)      : d=25, classes=13, C4s= 75, edges=300 EXACT
+  [PASS] K_41 4-ARCS (Z_5-cyclic)      : d=41, classes=21, C4s=205, edges=820 EXACT
+  [PASS] HF3(12) [0 K44]               : d=15, classes= 8, C4s= 24, edges= 96 EXACT
+  [PASS] HF3(20) [1 K44 + C6]          : d=23, classes=12, C4s= 54, edges=216 EXACT
+  [PASS] HF3(24) [3 K44, Z_3-cyclic]   : d=27, classes=12, C4s= 72, edges=288 EXACT
+
+=== SECTION 3: ELEMENTARY C4-FRAME THEOREMS F1-F5 ===
+  [PASS] C4-frame F1 (8)^3 (0)^1                 (N= 24, edges=  192) EXACT
+  [PASS] C4-frame F1 (8)^3 (4)^1                 (N= 28, edges=  288) EXACT
+  [PASS] C4-frame F1 (8)^3 (8)^1                 (N= 32, edges=  384) EXACT
+  [PASS] C4-frame F1 (8)^3 (16)^1                (N= 40, edges=  576) EXACT
+  [PASS] C4-frame F1 (12)^3 (0)^1                (N= 36, edges=  432) EXACT
+  [PASS] C4-frame F1 (12)^3 (12)^1               (N= 48, edges=  864) EXACT
+  [PASS] C4-frame F1 (12)^3 (20)^1               (N= 56, edges= 1152) EXACT
+  [PASS] C4-frame F1 (12)^3 (24)^1               (N= 60, edges= 1296) EXACT
+  [PASS] C4-frame F1 (16)^3 (4)^1                (N= 52, edges=  960) EXACT
+  [PASS] C4-frame F1 (16)^3 (12)^1               (N= 60, edges= 1344) EXACT
+  [PASS] C4-frame F1 (16)^3 (20)^1               (N= 68, edges= 1728) EXACT
+  [PASS] C4-frame F1 (16)^3 (32)^1               (N= 80, edges= 2304) EXACT
+  [PASS] C4-frame F1 (8)^5 (4)^1                 (N= 44, edges=  800) EXACT
+  [PASS] C4-frame F1 (8)^5 (20)^1                (N= 60, edges= 1440) EXACT
+  [PASS] C4-frame F1 (12)^5 (12)^1               (N= 72, edges= 2160) EXACT
+  [PASS] C4-frame F1 (12)^5 (36)^1               (N= 96, edges= 3600) EXACT
+  [PASS] C4-frame F1 (16)^5 (12)^1               (N= 92, edges= 3520) EXACT
+  [PASS] C4-frame F1 (16)^5 (44)^1               (N=124, edges= 6080) EXACT
+  [PASS] C4-frame F1 (16)^7 (68)^1               (N=180, edges=12992) EXACT
+  [PASS] C4-frame F2 (4)^4                       (N= 16, edges=   96) EXACT
+  [PASS] C4-frame F2 (8)^4                       (N= 32, edges=  384) EXACT
+  [PASS] C4-frame F2 (12)^4                      (N= 48, edges=  864) EXACT
+  [PASS] C4-frame F2 (16)^4                      (N= 64, edges= 1536) EXACT
+  [PASS] C4-frame F2 (8)^4 (8)^1                 (N= 40, edges=  640) EXACT
+  [PASS] C4-frame F2 (8)^4 (12)^1                (N= 44, edges=  768) EXACT
+  [PASS] C4-frame F2 (8)^4 (16)^1                (N= 48, edges=  896) EXACT
+  [PASS] C4-frame F2 (12)^4 (20)^1               (N= 68, edges= 1824) EXACT
+  [PASS] C4-frame F2 (16)^4 (20)^1               (N= 84, edges= 2816) EXACT
+  [PASS] C4-frame F2 (16)^4 (28)^1               (N= 92, edges= 3328) EXACT
+  [PASS] C4-frame F3 8^3 4^1 [3 K44 missing 4]   (N= 28, edges=  288) EXACT
+  [PASS] C4-frame F4 8^4 4^1 [4 K44 missing 4]   (N= 36, edges=  512) EXACT
+  [PASS] C4-frame F5 20^8 24^1 [paired-K44, d=187] (N=184, edges=15040) EXACT
+
+=== SECTION 4: GLOBAL INDUCTION & EXHAUSTIVE COVERAGE AUDIT (ALL ODD d >= 3) ===
+  [PASS] 1 mod 8: S_1 covers [8, 32] -> induction M=3k+r covers ALL M>=8; exact exceptions = [9, 33, 57]
+  [PASS] 5 mod 8: S_5 covers [22, 88] -> induction M=3k+r covers ALL M>=22; exact exceptions (14) <= 173
+  [PASS] 3 mod 4: H_3 covers [39, 171] -> TD(4,n) induction K=6n+m covers ALL K>=171 (d>=687) to infinity
+         exact 3 mod 8 exceptions (20) <= 259; exact 7 mod 8 exceptions (24) <= 391
+  [PASS] EXHAUSTIVE AUDIT: ALL 2,001 odd dimensions 3 <= d <= 4003 + analytic induction -> ALL odd d >= 3 COVERED (0 gaps)
+
+=== SECTION 5: ALL 24 EXACT INTEGER HADAMARD PAIRS (7 mod 8) ===
+  [PASS] ALL 24/24 exact integer Hadamard pairs (H_m, sym/skew S_{2m}) verified for d in 7..391
+         (Paley I, Paley II, Sylvester/skew doubling, Kronecker, and exact Williamson(92) => H(184) for d=367)
+  [PASS] Zhang-Cui (#3010) Thm A (Hadamard)         d=  7 r_d=  28 | sym=0.0e+00 uni=1.1e-16 orth=2.2e-16 WH=1.1e-16
+  [PASS] Zhang-Cui (#3010) Thm A (Hadamard)         d= 15 r_d= 120 | sym=0.0e+00 uni=2.2e-16 orth=8.9e-16 WH=2.2e-16
+  [PASS] Zhang-Cui (#3010) Thm A (Hadamard)         d= 23 r_d= 276 | sym=0.0e+00 uni=2.2e-16 orth=3.6e-15 WH=1.1e-15
+
+=== SECTION 6: ALL 35 RIGOROUS 10^36-SCALED INTEGER BANACH CERTIFICATES (workers=16) ===
+  [CERT PASS] FQ    d=  5 N=  3 | eps=1.67e-12 MY=     5.4 delta=6.74e-19 | R=1.35e-18 L=1.67e-12 margin=4.3e+15x
+  [CERT PASS] FQ    d=  9 N=  5 | eps=1.61e-12 MY=     6.9 delta=4.98e-19 | R=9.97e-19 L=1.61e-12 margin=4.5e+15x
+  [CERT PASS] FQ    d= 11 N=  6 | eps=1.47e-12 MY=     7.4 delta=5.62e-19 | R=1.12e-18 L=1.47e-12 margin=3.8e+15x
+  [CERT PASS] FQ    d= 13 N=  7 | eps=1.19e-12 MY=     9.5 delta=6.46e-19 | R=1.29e-18 L=1.19e-12 margin=2.5e+15x
+  [CERT PASS] FQ    d= 19 N= 10 | eps=1.60e-12 MY=    18.2 delta=4.09e-19 | R=8.19e-19 L=1.60e-12 margin=2.1e+15x
+  [CERT PASS] FQ    d= 27 N= 14 | eps=1.65e-12 MY=    38.1 delta=1.02e-18 | R=2.03e-18 L=1.65e-12 margin=4.0e+14x
+  [CERT PASS] FQ    d= 29 N= 15 | eps=1.89e-12 MY=    41.3 delta=4.76e-19 | R=9.52e-19 L=1.89e-12 margin=8.0e+14x
+  [CERT PASS] FQ    d= 37 N= 19 | eps=2.26e-12 MY=    70.9 delta=8.88e-19 | R=1.78e-18 L=2.26e-12 margin=2.5e+14x
+  [CERT PASS] FQ    d= 43 N= 22 | eps=2.44e-12 MY=    75.6 delta=7.12e-19 | R=1.42e-18 L=2.44e-12 margin=2.9e+14x
+  [CERT PASS] FQ    d= 53 N= 27 | eps=3.39e-12 MY=   121.6 delta=1.24e-18 | R=2.49e-18 L=3.40e-12 margin=1.0e+14x
+  [CERT PASS] FQ    d= 59 N= 30 | eps=3.11e-12 MY=   162.3 delta=8.58e-19 | R=1.72e-18 L=3.12e-12 margin=1.1e+14x
+  [CERT PASS] FQ    d= 61 N= 31 | eps=3.12e-12 MY=   152.5 delta=5.61e-19 | R=1.12e-18 L=3.12e-12 margin=1.8e+14x
+  [CERT PASS] FQ    d= 67 N= 34 | eps=3.26e-12 MY=   199.3 delta=8.94e-19 | R=1.79e-18 L=3.26e-12 margin=8.8e+13x
+  [CERT PASS] FQ    d= 83 N= 42 | eps=3.45e-12 MY=   321.1 delta=1.01e-18 | R=2.02e-18 L=3.46e-12 margin=4.8e+13x
+  [CERT PASS] FQ    d=107 N= 54 | eps=4.23e-12 MY=   343.5 delta=1.78e-18 | R=3.57e-18 L=4.25e-12 margin=2.6e+13x
+  [CERT PASS] FQ    d=109 N= 55 | eps=4.28e-12 MY=   474.7 delta=1.19e-18 | R=2.38e-18 L=4.30e-12 margin=2.8e+13x
+  [CERT PASS] FQ    d=125 N= 63 | eps=4.53e-12 MY=   628.8 delta=1.46e-18 | R=2.93e-18 L=4.56e-12 margin=1.7e+13x
+  [CERT PASS] FQ    d=131 N= 66 | eps=4.82e-12 MY=   599.1 delta=1.15e-18 | R=2.29e-18 L=4.84e-12 margin=2.3e+13x
+  [CERT PASS] FQ    d=139 N= 70 | eps=4.80e-12 MY=   624.3 delta=2.39e-18 | R=4.78e-18 L=4.85e-12 margin=1.0e+13x
+  [CERT PASS] FQ    d=149 N= 75 | eps=5.52e-12 MY=   745.4 delta=2.35e-18 | R=4.69e-18 L=5.57e-12 margin=8.9e+12x
+  [CERT PASS] FQ    d=157 N= 79 | eps=5.68e-12 MY=   786.4 delta=6.41e-18 | R=1.28e-17 L=5.84e-12 margin=3.1e+12x
+  [CERT PASS] FQ    d=163 N= 82 | eps=6.60e-12 MY=  1334.9 delta=3.19e-18 | R=6.38e-18 L=6.74e-12 margin=3.7e+12x
+  [CERT PASS] FQ    d=173 N= 87 | eps=7.17e-12 MY=  1445.8 delta=4.04e-18 | R=8.08e-18 L=7.36e-12 margin=2.7e+12x
+  [CERT PASS] FQ    d=211 N=106 | eps=9.40e-12 MY=  1928.0 delta=3.90e-18 | R=7.81e-18 L=9.64e-12 margin=2.1e+12x
+  [CERT PASS] COMP  d= 33 N= 56 | eps=7.54e-12 MY=   139.7 delta=8.58e-19 | R=1.72e-18 L=7.55e-12 margin=1.3e+14x
+  [CERT PASS] COMP  d= 35 N=106 | eps=1.31e-11 MY=   208.8 delta=1.39e-18 | R=2.78e-18 L=1.31e-11 margin=5.4e+13x
+  [CERT PASS] COMP1 d= 45 N=506 | eps=5.06e-11 MY=  1107.7 delta=2.01e-18 | R=4.01e-18 L=5.07e-11 margin=7.0e+12x
+  [CERT PASS] COMP  d= 51 N=650 | eps=6.17e-11 MY=  1287.7 delta=5.62e-18 | R=1.12e-17 L=6.19e-11 margin=2.2e+12x
+  [CERT PASS] COMP  d= 57 N= 92 | eps=9.55e-12 MY=   333.0 delta=2.85e-18 | R=5.70e-18 L=9.58e-12 margin=1.6e+13x
+  [CERT PASS] COMP  d= 77 N=106 | eps=1.02e-11 MY=   537.2 delta=2.81e-18 | R=5.62e-18 L=1.02e-11 margin=1.0e+13x
+  [CERT PASS] COMP  d= 91 N=242 | eps=1.87e-11 MY=   980.5 delta=3.14e-18 | R=6.27e-18 L=1.88e-11 margin=5.1e+12x
+  [CERT PASS] COMP  d=115 N=306 | eps=2.42e-11 MY=  2055.3 delta=5.71e-18 | R=1.14e-17 L=2.46e-11 margin=1.3e+12x
+  [CERT PASS] COMP  d=155 N=406 | eps=3.15e-11 MY=  3236.8 delta=5.17e-18 | R=1.03e-17 L=3.21e-11 margin=9.3e+11x
+  [CERT PASS] COMP  d=235 N=606 | eps=8.46e-11 MY= 11254.0 delta=3.18e-17 | R=6.36e-17 L=9.61e-11 margin=4.4e+10x
+  [CERT PASS] COMP  d=259 N=650 | eps=6.02e-11 MY=  6722.6 delta=1.23e-17 | R=2.46e-17 L=6.29e-11 margin=1.9e+11x
+  [PASS] ALL 35/35 EXACT INTEGER BANACH CERTIFICATES PASSED (min margin = 4.4e+10x, max L = 9.61e-11)
+
+=== SECTION 7: END-TO-END MATRIX ASSEMBLY & WERNER-HOLEVO CHANNEL CHECK ===
+  [PASS] Chirped FQ d=5                             d=  5 r_d=  15 | sym=7.9e-17 uni=4.4e-16 orth=1.8e-15 WH=4.4e-16
+  [PASS] Chirped FQ d=9                             d=  9 r_d=  45 | sym=8.8e-17 uni=3.6e-16 orth=7.1e-15 WH=5.6e-16
+  [PASS] Chirped FQ d=13                            d= 13 r_d=  91 | sym=1.1e-16 uni=5.9e-16 orth=2.8e-14 WH=3.7e-16
+  [PASS] Chirped FQ d=27                            d= 27 r_d= 378 | sym=6.9e-17 uni=1.6e-15 orth=2.7e-13 WH=2.8e-16
+  [PASS] Chirped COMP d=33                          d= 33 r_d= 561 | sym=1.7e-16 uni=8.9e-16 orth=4.6e-13 WH=2.3e-16
+  [PASS] Chirped COMP d=35                          d= 35 r_d= 630 | sym=1.7e-16 uni=6.7e-16 orth=2.3e-13 WH=1.7e-16
+  [PASS] K_17 4-ARCS + Lemma A (1 mod 8)            d= 17 r_d= 153 | sym=0.0e+00 uni=7.2e-15 orth=3.6e-14 WH=6.3e-16
+  [PASS] K_21 + Lemmas A,B (5 mod 8)                d= 21 r_d= 231 | sym=0.0e+00 uni=1.0e-14 orth=1.0e-13 WH=2.6e-15
+  [PASS] K_25 (Z_3-cyclic) + Lemma A (1 mod 8)      d= 25 r_d= 325 | sym=0.0e+00 uni=8.4e-15 orth=9.9e-14 WH=9.7e-16
+  [PASS] 20^3 + HF3(20) + Lemmas A,B,C (7 mod 8)    d= 63 r_d=2016 | sym=0.0e+00 uni=2.9e-14 orth=3.3e-13 WH=9.0e-16
+  [PASS] 24^3 + HF3(24) + Lemmas A,C (3 mod 8)      d= 75 r_d=2850 | sym=0.0e+00 uni=2.9e-14 orth=6.6e-13 WH=1.7e-15
+  [PASS] TD(4,3) 24^3 12^1 + HF3(24,12) (7 mod 8)   d= 87 r_d=3828 | sym=0.0e+00 uni=5.7e-14 orth=9.5e-13 WH=1.1e-15
+
+=== SECTION 8: NEGATIVE CONTROLS (CORRUPTED INPUTS MUST FAIL) ===
+  [PASS] Perturbed root fq_13 (+0.05) REJECTED as expected (64*MY*delta >= (1-eps)^2, L=1.67e+01)
+  [PASS] Corrupted Williamson(92) (1 flipped entry) REJECTED as expected
+  [PASS] Corrupted K_17 decomposition (1 swapped cycle) REJECTED as expected
+  [PASS] Rank-deficient OSUB(17) (152 < 153 unitaries) REJECTED as expected
+
+=============================================================================
+ALL 8 VERIFICATION SECTIONS + NEGATIVE CONTROLS PASSED 100% (125.4s)
+=============================================================================
