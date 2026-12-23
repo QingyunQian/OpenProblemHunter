@@ -1,0 +1,1 @@
+1536 weighted shift tests, denominators and flip orthogonality passed
