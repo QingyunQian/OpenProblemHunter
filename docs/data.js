@@ -6,7 +6,7 @@ window.RESULTS = {
   {
    "key": "qi",
    "name": "Quantum Information & Quantum Computation",
-   "nav": "Quantum info",
+   "nav": "Quantum Info",
    "intro": "Codes, channels, magic states and the cost of quantum computation.",
    "accepted": 280,
    "gradeA": 53,
@@ -1978,7 +1978,7 @@ window.RESULTS = {
   {
    "key": "qp",
    "name": "General Quantum Physics",
-   "nav": "General quantum",
+   "nav": "General Quantum",
    "intro": "Quantum chaos, many-body scars, measurement and the quantum–classical boundary.",
    "accepted": 85,
    "gradeA": 4,
@@ -2604,377 +2604,8 @@ window.RESULTS = {
    ]
   },
   {
-   "key": "am",
-   "name": "Atomic & optical",
-   "nav": "Atomic",
-   "intro": "Thermal radiation, photonics, frequency combs and atoms in light.",
-   "accepted": 49,
-   "gradeA": 2,
-   "featured": [
-    {
-     "id": "PC-11081",
-     "title": "A torque from thermal light",
-     "text": "A reciprocal axisymmetric rotor in a non-axisymmetric enclosure feels a steady thermal torque.",
-     "status": "Grade A",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-011081-reciprocal-thermal-rotor"
-    },
-    {
-     "id": "PC-3614",
-     "title": "Limits on breaking Kirchhoff’s law",
-     "text": "Maxwell bounds on how far absorption and emission can differ in a body of given volume.",
-     "status": "Grade B",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-003614-nonreciprocal-kirchhoff-bounds"
-    },
-    {
-     "id": "PC-1963",
-     "title": "Where light localizes",
-     "text": "A polarization-dependent localization landscape for 3D electromagnetic waves in dense dielectrics.",
-     "status": "Grade B",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-001963-vector-maxwell-landscape"
-    },
-    {
-     "id": "PC-12504",
-     "title": "Frequency combs on a topological edge",
-     "text": "Phase-locked optical frequency combs on the chiral edge of a photonic Haldane lattice.",
-     "status": "Grade B",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-012504-chiral-edge-phase-locked-comb"
-    },
-    {
-     "id": "PC-11833",
-     "title": "Seeing Wigner negativity",
-     "text": "A four-phase negativity witness that tolerates finite recoil, with a calibrated one-percent test.",
-     "status": "Grade B",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-011833-four-phase-wigner"
-    }
-   ],
-   "all": [
-    {
-     "id": "PC-1963",
-     "text": "Vector polarization-dependent localization landscape theory for 3D electromagnetic waves in dense dielectric media",
-     "status": "Grade B",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-001963-vector-maxwell-landscape",
-     "sub": "Photonic band gaps & disorder"
-    },
-    {
-     "id": "PC-2837",
-     "text": "Stability, bifurcation separation, and intensity-mediated tomographic identification of self-induced exceptional points",
-     "status": "Grade B",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-002837-nonlinear-photonics-self-induced-ep",
-     "sub": "Topological & non-Hermitian photonics"
-    },
-    {
-     "id": "PC-5276",
-     "text": "Conditional finite-array winding calculation and a photon-lifetime budget",
-     "status": "Grade B",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-005276-photon-braid",
-     "sub": "Topological & non-Hermitian photonics"
-    },
-    {
-     "id": "PC-11596",
-     "text": "Sharp long-record frequency precision reverses the finite-window laser ranking",
-     "status": "Grade B",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-011596-extension",
-     "sub": "Topological & non-Hermitian photonics"
-    },
-    {
-     "id": "PC-12504",
-     "text": "Phase-locked optical frequency combs on a time-reversal-broken photonic Haldane topological edge",
-     "status": "Grade B",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-012504-chiral-edge-phase-locked-comb",
-     "sub": "Topological & non-Hermitian photonics"
-    },
-    {
-     "id": "PC-12505",
-     "text": "Constructive proof and 6,400-mode PDE verification of soliton frequency combs enabled by a pump-induced topological transition",
-     "status": "Grade B",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-012505-pump-induced-topological-soliton-comb",
-     "sub": "Topological & non-Hermitian photonics"
-    },
-    {
-     "id": "PC-1556",
-     "text": "Local outgoing surface-pole winding, radiation test, and homogeneous Lorentz-sheet example",
-     "status": "Grade C",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-001556-surface-mode-winding",
-     "sub": "Topological & non-Hermitian photonics"
-    },
-    {
-     "id": "PC-1953",
-     "text": "Microscopic short-wavelength nonlocal regularization of photonic band topology in weakly dissipative dispersive media",
-     "status": "Grade C",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-001953-microscopic-nonlocal-topological-regularization",
-     "sub": "Topological & non-Hermitian photonics"
-    },
-    {
-     "id": "PC-4705",
-     "text": "Matched five-ring filters under coupling-only disorder vs. resonance offsets and single-ring baseline",
-     "status": "Grade C",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-004705-matched-five-ring-filter",
-     "sub": "Topological & non-Hermitian photonics"
-    },
-    {
-     "id": "PC-5246",
-     "text": "Real-space bulk criterion, spectral cut-gap condition, and perturbation range for lossy 2D photonic Floquet lattices",
-     "status": "Grade C",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-005246-lossy-2d-photonic-floquet-bulk-edge",
-     "sub": "Topological & non-Hermitian photonics"
-    },
-    {
-     "id": "PC-5257",
-     "text": "Partial result: PC-005257 — Bulk–edge correspondence and boundary stability for nonlinearity-induced photonic phases",
-     "status": "Grade C",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-005257-nonlinear-photonic-bulk-edge-stability",
-     "sub": "Topological & non-Hermitian photonics"
-    },
-    {
-     "id": "PC-11596",
-     "text": "Matched finite-window frequency sensing with dynamical gain and absorption",
-     "status": "Grade C",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-011596-finite-inversion-laser",
-     "sub": "Topological & non-Hermitian photonics"
-    },
-    {
-     "id": "PC-11081",
-     "text": "Nonzero steady thermal radiative torque on an axisymmetric enclosed Lorentz-reciprocal rotor",
-     "status": "Grade A",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-011081-reciprocal-thermal-rotor",
-     "sub": "Momentum of light & forces"
-    },
-    {
-     "id": "PC-4301",
-     "text": "Paired sourced Maxwell currents with compensating matter flux and kinetic support torque",
-     "status": "Grade B",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-004301-maxwell-torques",
-     "sub": "Momentum of light & forces"
-    },
-    {
-     "id": "PC-6219",
-     "text": "Long-wave Drude instability and conditional drag coefficients in matched conventions",
-     "status": "Grade B",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-006219-matched-quantum-drag",
-     "sub": "Momentum of light & forces"
-    },
-    {
-     "id": "PC-11833",
-     "text": "Four-phase negativity witness with finite recoil and a calibrated one-percent test",
-     "status": "Grade B",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-011833-four-phase-wigner",
-     "sub": "Momentum of light & forces"
-    },
-    {
-     "id": "PC-14195",
-     "text": "Sharp leading coherence uncertainty from near-minimum covariance alone",
-     "status": "Grade B",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-14195-covariance-coherence",
-     "sub": "Momentum of light & forces"
-    },
-    {
-     "id": "PC-2390",
-     "text": "Nonlocal metallic responses and a phase-independent gain test for the Dhital measurements",
-     "status": "Grade C",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-002390-nonlocal-metallic-te-reflection",
-     "sub": "Momentum of light & forces"
-    },
-    {
-     "id": "PC-5646",
-     "text": "Converse bounds, passive linear-optical accounting, and blueprints for ancilla-free high-dimensional spatial-mode teleportation",
-     "status": "Grade C",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-005646-ancilla-free-highdim-teleportation",
-     "sub": "Momentum of light & forces"
-    },
-    {
-     "id": "PC-3275",
-     "text": "Post-drive winding from a moving incoherent grating",
-     "status": "Grade B",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-003275-dye-winding",
-     "sub": "Nanophotonics & plasmonics"
-    },
-    {
-     "id": "PC-3614",
-     "text": "Exact material- and volume-constrained Maxwell bounds on nonreciprocal absorptivity, emissivity, and Kirchhoff-law contrast",
-     "status": "Grade B",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-003614-nonreciprocal-kirchhoff-bounds",
-     "sub": "Nanophotonics & plasmonics"
-    },
-    {
-     "id": "PC-6526",
-     "text": "Two-plane recovery of finite transverse electron modes with minimax phase separation",
-     "status": "Grade B",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-6526-two-plane-electron",
-     "sub": "Nanophotonics & plasmonics"
-    },
-    {
-     "id": "PC-12468",
-     "text": "A photon-mark test for barrier-controlled neutral trap renewal without intensity thresholds",
-     "status": "Grade B",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-012468",
-     "sub": "Nanophotonics & plasmonics"
-    },
-    {
-     "id": "PC-1949",
-     "text": "Conditional real-space macroscopic electromagnetic energy density and power-flux balance in strongly spatially dispersive metamaterials and metasurfaces",
-     "status": "Grade C",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-001949-spatial-dispersion-em-energy",
-     "sub": "Nanophotonics & plasmonics"
-    },
-    {
-     "id": "PC-1950",
-     "text": "Complementary 3D Maxwell trade-off bounds for nonlocal optical spaceplates",
-     "status": "Grade C",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-001950-nonlocal-optical-spaceplates",
-     "sub": "Nanophotonics & plasmonics"
-    },
-    {
-     "id": "PC-3612",
-     "text": "Partial Maxwell derivation of overlapping-nonlocality and lateral-spreading optical thickness bounds",
-     "status": "Grade C",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-003612-optical-thickness-maxwell-bounds",
-     "sub": "Nanophotonics & plasmonics"
-    },
-    {
-     "id": "PC-3294",
-     "text": "Two-electron helium with a fluctuating Maxwell source",
-     "status": "Grade B",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-003294-helium-radiation",
-     "sub": "Optics: other"
-    },
-    {
-     "id": "PC-5275",
-     "text": "Finite rotating-frame Moore–Read model and an ideal exchange-order discriminator",
-     "status": "Grade B",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-005275-photonic-moore-read",
-     "sub": "Optics: other"
-    },
-    {
-     "id": "PC-90172",
-     "text": "Certified lower bound H_* > 0.254140543 via multi-level costate-guided laminates, exact 2D/x1-stratified sharp solutions, and three 3D barriers at H_BM",
-     "status": "Grade B",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090172-uniaxial-permittivity-laminates-barriers",
-     "sub": "Optics: other"
-    },
-    {
-     "id": "PC-90382",
-     "text": "Global threshold bounds 1 <= a_* < 1.470656127 and threefold second-variation enclosure (1.470656126, 1.470656127)",
-     "status": "Grade B",
-     "url": "https://github.com/DelicateNorman/minflux-scan-symmetry/blob/13de353f47a85097b2095b502a3232df3e69f658/proof.md",
-     "sub": "Optics: other"
-    },
-    {
-     "id": "PC-90515",
-     "text": "Open sets requiring exactly six phase masks",
-     "status": "Grade B",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090515-fourier-neighborhood",
-     "sub": "Optics: other"
-    },
-    {
-     "id": "PC-1550",
-     "text": "Focal power metric for 3x3 focal compressions on finite resolved plane-wave ports",
-     "status": "Grade C",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-001550-focal-jones",
-     "sub": "Optics: other"
-    },
-    {
-     "id": "PC-1551",
-     "text": "Equal-radiance spectral power frontier and causal delay synthesis",
-     "status": "Grade C",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-001551-broadband-coherence",
-     "sub": "Optics: other"
-    },
-    {
-     "id": "PC-90109",
-     "text": "Exact Gaussian-rational permanent and physicality tests for five- and six-photon product witnesses",
-     "status": "Grade C",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/5a95954907c5581270d20137ae9bc6c166f694da/verifiers/PC-090109",
-     "sub": "Optics: other"
-    },
-    {
-     "id": "PC-90515",
-     "text": "Six masks are necessary and sufficient on swap neighborhoods of radius 0.06105",
-     "status": "Grade C",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090515-extension",
-     "sub": "Optics: other"
-    },
-    {
-     "id": "PC-365",
-     "text": "Finite droplet coherence and a dipolar rotor ordering criterion",
-     "status": "Grade B",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-000365-dipolar-rotor",
-     "sub": "Ultracold gases"
-    },
-    {
-     "id": "PC-4488",
-     "text": "Locked multicomponent supersolid hydrodynamics",
-     "status": "Grade B",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-004488-locked-supersolid",
-     "sub": "Ultracold gases"
-    },
-    {
-     "id": "PC-4494",
-     "text": "Anisotropic Kibble-Zurek dislocation scaling, exact 2D Townes bounce, and spinodal-vs-nucleation dichotomy in dipolar stripe supersolids",
-     "status": "Grade C",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-004494-dipolar-supersolid-kibble-zurek",
-     "sub": "Ultracold gases"
-    },
-    {
-     "id": "PC-4495",
-     "text": "Analytical theory and 2D eGPE verification of vortex proliferation, mobility, and anisotropic pairing in a dipolar stripe supersolid",
-     "status": "Grade C",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-004495-dipolar-stripe-supersolid-vortices",
-     "sub": "Ultracold gases"
-    },
-    {
-     "id": "PC-13888",
-     "text": "A box-certified residual floor for a neutron-linear force in the Yb ion shift data",
-     "status": "Grade B",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-013888",
-     "sub": "Precision measurement"
-    },
-    {
-     "id": "PC-4753",
-     "text": "First-principles energetic, dynamical, 3D multimode, and non-secular London-dispersion resolution of collective VSC reaction-rate shifts",
-     "status": "Grade C",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-004753-vsc-reaction-rate-origin",
-     "sub": "Quantum chemistry"
-    },
-    {
-     "id": "PC-4755",
-     "text": "Zero-free-parameter SC-BSB reduced kinetic model for collective VSC reaction rates validated against converged quantum HEOM and N-body MD",
-     "status": "Grade C",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-004755-vsc-reduced-kinetic-model",
-     "sub": "Quantum chemistry"
-    },
-    {
-     "id": "PC-4757",
-     "text": "Zero-point, thermal, and electromagnetic vacuum-fluctuation free-energy shifts under collective vibrational strong coupling",
-     "status": "Grade C",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-004757-vsc-chemical-free-energy-shifts",
-     "sub": "Quantum chemistry"
-    },
-    {
-     "id": "PC-90370",
-     "text": "No — exact two-site Rydberg exposure lower bound C > 2.931542 exceeds the certified global floor",
-     "status": "Grade A",
-     "url": "https://github.com/hmyuuu/OP/tree/6e4b2c769a37f316632465ef65d370e60023d576/problems/PC-090370-rydberg-cz-exposure-floor",
-     "sub": "Atomic: other"
-    },
-    {
-     "id": "PC-90308",
-     "text": "Connected H-transfer threshold at m/z 62 (12.561059 eV) and exact coproduct/profile bounds on peroxide pathways",
-     "status": "Grade B",
-     "url": "https://github.com/hmyuuu/OP/tree/main/problems/PC-090308-carbonic-acid-peroxide-thresholds",
-     "sub": "Atomic: other"
-    },
-    {
-     "id": "PC-90121",
-     "text": "Total GHZ duration 51.967082 with a certified static error radius and segment-dependent robustness",
-     "status": "Grade C",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090121-rydberg-ghz",
-     "sub": "Atomic: other"
-    }
-   ]
-  },
-  {
    "key": "cm",
-   "name": "Condensed matter",
+   "name": "Condensed Matter Physics",
    "nav": "Condensed",
    "intro": "Topological order, monitored and correlated electrons, and the skin effect.",
    "accepted": 80,
@@ -3567,7 +3198,7 @@ window.RESULTS = {
   },
   {
    "key": "st",
-   "name": "Statistical & soft matter",
+   "name": "Statistical & Soft Matter",
    "nav": "Statistical",
    "intro": "Tilings, spin models, interacting particles and soft interfaces.",
    "accepted": 92,
@@ -4257,9 +3888,378 @@ window.RESULTS = {
    ]
   },
   {
+   "key": "am",
+   "name": "Atomic & Optical",
+   "nav": "Atomic",
+   "intro": "Thermal radiation, photonics, frequency combs and atoms in light.",
+   "accepted": 49,
+   "gradeA": 2,
+   "featured": [
+    {
+     "id": "PC-11081",
+     "title": "A torque from thermal light",
+     "text": "A reciprocal axisymmetric rotor in a non-axisymmetric enclosure feels a steady thermal torque.",
+     "status": "Grade A",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-011081-reciprocal-thermal-rotor"
+    },
+    {
+     "id": "PC-3614",
+     "title": "Limits on breaking Kirchhoff’s law",
+     "text": "Maxwell bounds on how far absorption and emission can differ in a body of given volume.",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-003614-nonreciprocal-kirchhoff-bounds"
+    },
+    {
+     "id": "PC-1963",
+     "title": "Where light localizes",
+     "text": "A polarization-dependent localization landscape for 3D electromagnetic waves in dense dielectrics.",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-001963-vector-maxwell-landscape"
+    },
+    {
+     "id": "PC-12504",
+     "title": "Frequency combs on a topological edge",
+     "text": "Phase-locked optical frequency combs on the chiral edge of a photonic Haldane lattice.",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-012504-chiral-edge-phase-locked-comb"
+    },
+    {
+     "id": "PC-11833",
+     "title": "Seeing Wigner negativity",
+     "text": "A four-phase negativity witness that tolerates finite recoil, with a calibrated one-percent test.",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-011833-four-phase-wigner"
+    }
+   ],
+   "all": [
+    {
+     "id": "PC-1963",
+     "text": "Vector polarization-dependent localization landscape theory for 3D electromagnetic waves in dense dielectric media",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-001963-vector-maxwell-landscape",
+     "sub": "Photonic band gaps & disorder"
+    },
+    {
+     "id": "PC-2837",
+     "text": "Stability, bifurcation separation, and intensity-mediated tomographic identification of self-induced exceptional points",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-002837-nonlinear-photonics-self-induced-ep",
+     "sub": "Topological & non-Hermitian photonics"
+    },
+    {
+     "id": "PC-5276",
+     "text": "Conditional finite-array winding calculation and a photon-lifetime budget",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-005276-photon-braid",
+     "sub": "Topological & non-Hermitian photonics"
+    },
+    {
+     "id": "PC-11596",
+     "text": "Sharp long-record frequency precision reverses the finite-window laser ranking",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-011596-extension",
+     "sub": "Topological & non-Hermitian photonics"
+    },
+    {
+     "id": "PC-12504",
+     "text": "Phase-locked optical frequency combs on a time-reversal-broken photonic Haldane topological edge",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-012504-chiral-edge-phase-locked-comb",
+     "sub": "Topological & non-Hermitian photonics"
+    },
+    {
+     "id": "PC-12505",
+     "text": "Constructive proof and 6,400-mode PDE verification of soliton frequency combs enabled by a pump-induced topological transition",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-012505-pump-induced-topological-soliton-comb",
+     "sub": "Topological & non-Hermitian photonics"
+    },
+    {
+     "id": "PC-1556",
+     "text": "Local outgoing surface-pole winding, radiation test, and homogeneous Lorentz-sheet example",
+     "status": "Grade C",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-001556-surface-mode-winding",
+     "sub": "Topological & non-Hermitian photonics"
+    },
+    {
+     "id": "PC-1953",
+     "text": "Microscopic short-wavelength nonlocal regularization of photonic band topology in weakly dissipative dispersive media",
+     "status": "Grade C",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-001953-microscopic-nonlocal-topological-regularization",
+     "sub": "Topological & non-Hermitian photonics"
+    },
+    {
+     "id": "PC-4705",
+     "text": "Matched five-ring filters under coupling-only disorder vs. resonance offsets and single-ring baseline",
+     "status": "Grade C",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-004705-matched-five-ring-filter",
+     "sub": "Topological & non-Hermitian photonics"
+    },
+    {
+     "id": "PC-5246",
+     "text": "Real-space bulk criterion, spectral cut-gap condition, and perturbation range for lossy 2D photonic Floquet lattices",
+     "status": "Grade C",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-005246-lossy-2d-photonic-floquet-bulk-edge",
+     "sub": "Topological & non-Hermitian photonics"
+    },
+    {
+     "id": "PC-5257",
+     "text": "Partial result: PC-005257 — Bulk–edge correspondence and boundary stability for nonlinearity-induced photonic phases",
+     "status": "Grade C",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-005257-nonlinear-photonic-bulk-edge-stability",
+     "sub": "Topological & non-Hermitian photonics"
+    },
+    {
+     "id": "PC-11596",
+     "text": "Matched finite-window frequency sensing with dynamical gain and absorption",
+     "status": "Grade C",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-011596-finite-inversion-laser",
+     "sub": "Topological & non-Hermitian photonics"
+    },
+    {
+     "id": "PC-11081",
+     "text": "Nonzero steady thermal radiative torque on an axisymmetric enclosed Lorentz-reciprocal rotor",
+     "status": "Grade A",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-011081-reciprocal-thermal-rotor",
+     "sub": "Momentum of light & forces"
+    },
+    {
+     "id": "PC-4301",
+     "text": "Paired sourced Maxwell currents with compensating matter flux and kinetic support torque",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-004301-maxwell-torques",
+     "sub": "Momentum of light & forces"
+    },
+    {
+     "id": "PC-6219",
+     "text": "Long-wave Drude instability and conditional drag coefficients in matched conventions",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-006219-matched-quantum-drag",
+     "sub": "Momentum of light & forces"
+    },
+    {
+     "id": "PC-11833",
+     "text": "Four-phase negativity witness with finite recoil and a calibrated one-percent test",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-011833-four-phase-wigner",
+     "sub": "Momentum of light & forces"
+    },
+    {
+     "id": "PC-14195",
+     "text": "Sharp leading coherence uncertainty from near-minimum covariance alone",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-14195-covariance-coherence",
+     "sub": "Momentum of light & forces"
+    },
+    {
+     "id": "PC-2390",
+     "text": "Nonlocal metallic responses and a phase-independent gain test for the Dhital measurements",
+     "status": "Grade C",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-002390-nonlocal-metallic-te-reflection",
+     "sub": "Momentum of light & forces"
+    },
+    {
+     "id": "PC-5646",
+     "text": "Converse bounds, passive linear-optical accounting, and blueprints for ancilla-free high-dimensional spatial-mode teleportation",
+     "status": "Grade C",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-005646-ancilla-free-highdim-teleportation",
+     "sub": "Momentum of light & forces"
+    },
+    {
+     "id": "PC-3275",
+     "text": "Post-drive winding from a moving incoherent grating",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-003275-dye-winding",
+     "sub": "Nanophotonics & plasmonics"
+    },
+    {
+     "id": "PC-3614",
+     "text": "Exact material- and volume-constrained Maxwell bounds on nonreciprocal absorptivity, emissivity, and Kirchhoff-law contrast",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-003614-nonreciprocal-kirchhoff-bounds",
+     "sub": "Nanophotonics & plasmonics"
+    },
+    {
+     "id": "PC-6526",
+     "text": "Two-plane recovery of finite transverse electron modes with minimax phase separation",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-6526-two-plane-electron",
+     "sub": "Nanophotonics & plasmonics"
+    },
+    {
+     "id": "PC-12468",
+     "text": "A photon-mark test for barrier-controlled neutral trap renewal without intensity thresholds",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-012468",
+     "sub": "Nanophotonics & plasmonics"
+    },
+    {
+     "id": "PC-1949",
+     "text": "Conditional real-space macroscopic electromagnetic energy density and power-flux balance in strongly spatially dispersive metamaterials and metasurfaces",
+     "status": "Grade C",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-001949-spatial-dispersion-em-energy",
+     "sub": "Nanophotonics & plasmonics"
+    },
+    {
+     "id": "PC-1950",
+     "text": "Complementary 3D Maxwell trade-off bounds for nonlocal optical spaceplates",
+     "status": "Grade C",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-001950-nonlocal-optical-spaceplates",
+     "sub": "Nanophotonics & plasmonics"
+    },
+    {
+     "id": "PC-3612",
+     "text": "Partial Maxwell derivation of overlapping-nonlocality and lateral-spreading optical thickness bounds",
+     "status": "Grade C",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-003612-optical-thickness-maxwell-bounds",
+     "sub": "Nanophotonics & plasmonics"
+    },
+    {
+     "id": "PC-3294",
+     "text": "Two-electron helium with a fluctuating Maxwell source",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-003294-helium-radiation",
+     "sub": "Optics: other"
+    },
+    {
+     "id": "PC-5275",
+     "text": "Finite rotating-frame Moore–Read model and an ideal exchange-order discriminator",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-005275-photonic-moore-read",
+     "sub": "Optics: other"
+    },
+    {
+     "id": "PC-90172",
+     "text": "Certified lower bound H_* > 0.254140543 via multi-level costate-guided laminates, exact 2D/x1-stratified sharp solutions, and three 3D barriers at H_BM",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090172-uniaxial-permittivity-laminates-barriers",
+     "sub": "Optics: other"
+    },
+    {
+     "id": "PC-90382",
+     "text": "Global threshold bounds 1 <= a_* < 1.470656127 and threefold second-variation enclosure (1.470656126, 1.470656127)",
+     "status": "Grade B",
+     "url": "https://github.com/DelicateNorman/minflux-scan-symmetry/blob/13de353f47a85097b2095b502a3232df3e69f658/proof.md",
+     "sub": "Optics: other"
+    },
+    {
+     "id": "PC-90515",
+     "text": "Open sets requiring exactly six phase masks",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090515-fourier-neighborhood",
+     "sub": "Optics: other"
+    },
+    {
+     "id": "PC-1550",
+     "text": "Focal power metric for 3x3 focal compressions on finite resolved plane-wave ports",
+     "status": "Grade C",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-001550-focal-jones",
+     "sub": "Optics: other"
+    },
+    {
+     "id": "PC-1551",
+     "text": "Equal-radiance spectral power frontier and causal delay synthesis",
+     "status": "Grade C",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-001551-broadband-coherence",
+     "sub": "Optics: other"
+    },
+    {
+     "id": "PC-90109",
+     "text": "Exact Gaussian-rational permanent and physicality tests for five- and six-photon product witnesses",
+     "status": "Grade C",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/5a95954907c5581270d20137ae9bc6c166f694da/verifiers/PC-090109",
+     "sub": "Optics: other"
+    },
+    {
+     "id": "PC-90515",
+     "text": "Six masks are necessary and sufficient on swap neighborhoods of radius 0.06105",
+     "status": "Grade C",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090515-extension",
+     "sub": "Optics: other"
+    },
+    {
+     "id": "PC-365",
+     "text": "Finite droplet coherence and a dipolar rotor ordering criterion",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-000365-dipolar-rotor",
+     "sub": "Ultracold gases"
+    },
+    {
+     "id": "PC-4488",
+     "text": "Locked multicomponent supersolid hydrodynamics",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-004488-locked-supersolid",
+     "sub": "Ultracold gases"
+    },
+    {
+     "id": "PC-4494",
+     "text": "Anisotropic Kibble-Zurek dislocation scaling, exact 2D Townes bounce, and spinodal-vs-nucleation dichotomy in dipolar stripe supersolids",
+     "status": "Grade C",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-004494-dipolar-supersolid-kibble-zurek",
+     "sub": "Ultracold gases"
+    },
+    {
+     "id": "PC-4495",
+     "text": "Analytical theory and 2D eGPE verification of vortex proliferation, mobility, and anisotropic pairing in a dipolar stripe supersolid",
+     "status": "Grade C",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-004495-dipolar-stripe-supersolid-vortices",
+     "sub": "Ultracold gases"
+    },
+    {
+     "id": "PC-13888",
+     "text": "A box-certified residual floor for a neutron-linear force in the Yb ion shift data",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-013888",
+     "sub": "Precision measurement"
+    },
+    {
+     "id": "PC-4753",
+     "text": "First-principles energetic, dynamical, 3D multimode, and non-secular London-dispersion resolution of collective VSC reaction-rate shifts",
+     "status": "Grade C",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-004753-vsc-reaction-rate-origin",
+     "sub": "Quantum chemistry"
+    },
+    {
+     "id": "PC-4755",
+     "text": "Zero-free-parameter SC-BSB reduced kinetic model for collective VSC reaction rates validated against converged quantum HEOM and N-body MD",
+     "status": "Grade C",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-004755-vsc-reduced-kinetic-model",
+     "sub": "Quantum chemistry"
+    },
+    {
+     "id": "PC-4757",
+     "text": "Zero-point, thermal, and electromagnetic vacuum-fluctuation free-energy shifts under collective vibrational strong coupling",
+     "status": "Grade C",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-004757-vsc-chemical-free-energy-shifts",
+     "sub": "Quantum chemistry"
+    },
+    {
+     "id": "PC-90370",
+     "text": "No — exact two-site Rydberg exposure lower bound C > 2.931542 exceeds the certified global floor",
+     "status": "Grade A",
+     "url": "https://github.com/hmyuuu/OP/tree/6e4b2c769a37f316632465ef65d370e60023d576/problems/PC-090370-rydberg-cz-exposure-floor",
+     "sub": "Atomic: other"
+    },
+    {
+     "id": "PC-90308",
+     "text": "Connected H-transfer threshold at m/z 62 (12.561059 eV) and exact coproduct/profile bounds on peroxide pathways",
+     "status": "Grade B",
+     "url": "https://github.com/hmyuuu/OP/tree/main/problems/PC-090308-carbonic-acid-peroxide-thresholds",
+     "sub": "Atomic: other"
+    },
+    {
+     "id": "PC-90121",
+     "text": "Total GHZ duration 51.967082 with a certified static error radius and segment-dependent robustness",
+     "status": "Grade C",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090121-rydberg-ghz",
+     "sub": "Atomic: other"
+    }
+   ]
+  },
+  {
    "key": "dy",
-   "name": "Math physics & dynamics",
-   "nav": "Math physics",
+   "name": "Math Physics & Dynamics",
+   "nav": "Math Physics",
    "intro": "Vortices, chaotic attractors, fluids and sharp inequalities for quantum systems.",
    "accepted": 102,
    "gradeA": 14,
@@ -5005,7 +5005,7 @@ window.RESULTS = {
   },
   {
    "key": "gr",
-   "name": "Gravitation & cosmology",
+   "name": "Gravitation & Cosmology",
    "nav": "Gravitation",
    "intro": "Matter near its gravitational limit, horizons and field equations.",
    "accepted": 69,
@@ -5528,8 +5528,8 @@ window.RESULTS = {
   },
   {
    "key": "he",
-   "name": "High energy & nuclear",
-   "nav": "High energy",
+   "name": "High Energy & Nuclear",
+   "nav": "High Energy",
    "intro": "Scattering amplitudes, gauge fixed points and the structure of hadrons.",
    "accepted": 38,
    "gradeA": 2,
@@ -6000,7 +6000,7 @@ window.RESULTS = {
   },
   {
    "key": "bi",
-   "name": "Biophysics & interdisciplinary",
+   "name": "Biophysics & Interdisciplinary",
    "nav": "Biophysics",
    "intro": "Rivers, clouds and light harvesting.",
    "accepted": 11,
