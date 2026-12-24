@@ -1,2 +1,34 @@
 L2 configurations 15 kernel 5 word rank 21
 L4 supported colorings 256 cancelling rows 1024
+L=4 zero charge, configurations 21759 classical components 1
+leading colors [0, 1, 2, 1, 1, 2, 0, 2, 2, 0, 1, 0, 1, 2, 0, 2]
+nullity 1253 rank 20506
+IE coefficients {0: 21759, 1: 51312, 2: 52872, 3: 31536, 4: 12084, 5: 3072, 6: 504, 7: 48, 8: 2}
+IE total 1253
+mask 1 ranks 0 [71, 344, 87, 52, 48, 12]
+mask 1 ranks 1 [71, 344, 87, 48, 52, 12]
+seed A mask 255 rank 1 trials 97
+seed B mask 254 rank 2 trials 200
+seed D mask 226 rank 1 trials 74
+seed E mask 252 rank 1 trials 74
+seed C mask 224 rank 3 trials 46
+all mask rank tests passed
+cross Gram, nonzeros 58841633
+A two frame ranks 1635 1635 intersection 520 physical 2750
+C two frame ranks 1080 1080 intersection 288 physical 1872
+D two frame ranks 604 1390 intersection 304 physical 1690
+E two frame ranks 1390 604 intersection 304 physical 1690
+Z two frame ranks 120 120 intersection 0 physical 240
+B by subtraction 12264
+C component 0 support 4 rank total 720
+C component 1 support 4 rank total 720
+C component 2 support 2 rank total 720
+reachable [[1, 1, 1], [1, 1, 1], [1, 1, 1]]
+dimension, multiplicity, number of types
+null 1 1253 1
+single site 1 12 16
+antipodes 1 6 8
+A 2750 1 1
+B 6132 2 1
+C 624 3 1
+D and E 1690 1 2

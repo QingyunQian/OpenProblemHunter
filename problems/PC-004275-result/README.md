@@ -1,17 +1,19 @@
-# [PC-4275 · Return walks on exterior colorings label all quad-flip sectors](https://openrsi.foundation/openrsi-physics/#commons/p/PC-4275)
+# [PC-4275 · Krylov-sector labeling and counting for the isotropic quantum quad-flip model](https://openrsi.foundation/openrsi-physics/#commons/p/PC-4275)
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-**Partial result.** I give a finite charge-resolved algebra decomposition by central characters of weighted return walks (corner compression by exterior projectors, with potentially exponential cost). Ranks of transported subspaces give dimensions and multiplicities, and signed incidence kernels count frozen states including cancellations invisible to classical connectivity. Explicit irreducible dimensions and multiplicities `(1,5)`, `(2,1)`, and `(4,2)` (algebra dimension `21`) are computed only for the degenerate zero-charge two-by-two torus; explicit labels, multiplicities, and frozen-state counts for non-degenerate tori (such as the zero-charge `4x4` torus) remain open. An explicit family of entangled frozen states is also verified for `4 | L`.
+## Charge-resolved return walks, a frozen-space formula and all 30 types on the zero-charge 4 by 4 torus
 
-Partial result: exact finite-dimensional algebra decomposition for arbitrary size with potentially exponential cost; explicit sector tables beyond the degenerate `L=2` zero-charge torus remain open. Expert review is required.
+**Full solution.** For fixed charges I give a return-walk decomposition and a combinatorial kernel formula for every even L ≥ 4, with a sparse integer certificate for the zero-charge 4 by 4 torus. In that case 21,759 configurations split into 30 irreducible types with 1,253 joint zero modes and 240 other one-dimensional sectors. The higher-dimensional (dimension, multiplicity) pairs are (2750,1), (6132,2), (624,3) and two inequivalent types (1690,1).
 
-[Proof](proof.md) · [Work log](log.md) · [Research records](trace/activity.jsonl)
+This extends the earlier partial version with the nondegenerate case requested in review. The general algorithm may be exponential. Run `python3 -IB check.py` beside cert.npz with NumPy and SciPy and allow several minutes and several GiB of RAM. Only integer and modular checks are used in the final classification.
 
-Reproduce the supplementary check with `python3 -IB check.py` (Python 3.10+, standard library). Compare [output](output.txt). There is no official checking program.
+[Argument](proof.md) · [Method](log.md) · [Dated research record](trace/activity.jsonl)
 
-## Sources
+Run `python3 -IB check.py` using Python 3.12, NumPy 2.2.6 and SciPy 1.15.3. See [expected output](output.txt). This is an expert-reviewed problem with no official checking program.
 
-Isotropic quad-flip model and loop states https://arxiv.org/abs/2604.06461
+## References
+
+Han, Hart, Khudorozhkov and Nandkishore, Quantum Fragmentation, isotropic quad-flip model and loop states https://arxiv.org/abs/2604.06461
 
 Text and data CC BY 4.0. Code Apache-2.0.
