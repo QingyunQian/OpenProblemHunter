@@ -1,0 +1,3 @@
+0.25 box mean 0.5649982745 operations 128
+0.5 box mean 0.3207725129 operations 128
+0.75 box mean 0.0765467512 operations 128
