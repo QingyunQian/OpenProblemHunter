@@ -1,0 +1,84 @@
+==============================================================================
+PART 1: Exact Rational Verification of Theorem 1 (h >= 4, H = h^2 >= 16)
+==============================================================================
+  [PASS] Case 1 (0 <= k2 <= k1 <= 1/4):         E2 - E1 >= 4
+  [PASS] Case 2a (k1 >= 1/4, k2 <= 3/8):        E2 - E1 >= 0.745854 > 7/10
+  [PASS] Case 2b-i (H|kappa| >= 1/10):          E2 - E1 >= 0.094448 > 9/100
+  [PASS] Case 2b-ii (H|k|<=1/10, B<=3*pi/4):    E2 - E1 >= 0.220052 > 21/100
+  [PASS] Case 2b-iii (H|k|<=1/10, B>=3*pi/4):   E2 - E1 >= (1/4)*sqrt((pi-B)^2 + 16*h^4*|k|^2)
+         (exact coefficients: B-slope >= 0.2660 > 1/4, k-slope >= 1.2972 > 1)
+  [PASS] B = pi isolation at (1/2, 1/2):        E3 - E1 >= sqrt(2) - 2/117 > 13/10
+  [PASS] Global h >= 4 direct gap bound:        E2 - E1 >= (9/100) * cos(B/2)
+
+==============================================================================
+PART 2: C++20 Directed-Rounding CAP Verification on h in [1/7, 4]
+==============================================================================
+  Certificate files: stage1_slices.bin (22,304 B), stage2_tree.bin (736,504 B), total 741.0 KiB
+  Compiling: g++ -O2 -Wall -frounding-math -fno-fast-math -fopenmp -std=c++20 verify_cert.cpp
+  Running standalone verify_cert against certs/ (threads=4)...
+    [SELFTEST PASS=1] FE_UPWARD + iv_sincos + Rump-Weyl-Sylvester 2x2 inertia verified
+    [BENCHMARK PASS=1] h=3/10, B=pi/2, k=(1/2,1/2): E2-E1 in [0.097652551222, 0.097652551223] (subset of (0.09765253, 0.09765256))
+    [STAGE 1 VERIFIED] 142 cone slices (39 Taylor, 103 Cubic) + 100 shifted C4 slices in 9.64s!
+      v_lo >= 2.733357e-04, b_lo >= 2.943809e-06, gamma3_lo >= 7.610588e-02, c_cone >= 1.044969e-01
+      min rk = 9.5362e-03, min rB = 1.1212e-02 (strict h & p0 contiguity verified!)
+      On [1/5, 4]: v_lo >= 3.353314e-03, b_lo >= 1.949426e-04, gamma3_lo >= 1.008678e-01
+    [STAGE 2 VERIFIED] time=61.45s (total=71.09s, threads=4)
+      Leaves verified (4D Affine):  42864
+      Leaves verified (2D Schur):   4745
+      Leaves skipped (inside cone): 789
+      Leaves pruned (outside fund): 3304
+      CPU-time: aff=114.22s (2.665ms/leaf), s2=131.51s (27.716ms/leaf)
+      Failed leaves:                0
+      Max subdivision depth:        19
+      Certified domain: h in [0.1428571428571428, 4], B in [0, pi], k in [0, 1)^2
+      Certified min (E2-E1)/cos(B/2) on [0.1428, 4.0000]: 4.185431e-08
+      Certified min (E2-E1)/cos(B/2) on [1/6, 4.0000]:    2.169000e-07
+      Certified min (E2-E1)/cos(B/2) on [1/5, 4.0000]:    3.280264e-05
+      Certified min (E2-E1)/cos(B/2) on [1.0000, 4.0000]: 2.376460e-02
+  [PASS] All CAP certificate assertions verified: h in [1/7, 4] certified with 0 failed leaves!
+
+==============================================================================
+PART 3: Exact Rational Verification of Tightened Theorem 3 (0 < h <= 1/7)
+==============================================================================
+  [PASS] D_kin (q=0) / B^2 >= 1.040897e-02 > 0 on B in [0, 3/5]
+  [PASS] D_mass(q=0) / B^2 >= 3.463324e-03 > 0 on B in [0, 3/5]
+  [PASS] D_kin (q=1) / B^2 >= 6.249070e-03 > 0 on B in [0, 3/5]
+  [PASS] D_mass(q=1) / B^1 >= 7.847039e-03 > 0 on B in [0, 3/5]
+  [PASS] D_kin (q=2) / B^0 >= 6.653662e-01 > 0 on B in [0, 3/5]
+  [PASS] D_mass(q=2) / B^0 >= 1.093299e-01 > 0 on B in [0, 3/5]
+  [PASS] D_kin (q=3) / B^1 >= 3.332064e-01 > 0 on B in [0, 3/5]
+  [PASS] D_mass(q=3) / B^1 >= 6.929560e-02 > 0 on B in [0, 3/5]
+  [PASS] h<=1/7, B<=3/5: omega < 363/1000, Poisson <= 0.01121*omega^2 < (1/18)*omega^2, D < 38/25 (1.51430)
+  [PASS] h<=1/7, B<=2/5: omega < 143/500, D < 34/25 (1.35907), 1/D > 25/34
+  [PASS] h<=1/100, B<=3/5: omega < 31/100, D < 3/2 (1.47367), 1/D > 2/3
+  [PASS] Wedge h<=  1/7, B<=(7/5)*h^(2/3): N/h^(4/3)>=0.0230>=1/50 => E2-E1>=(1/68)*h^(4/3)
+  [PASS] Wedge h<=  1/7, B<=(13/10)*h^(2/3): N/h^(4/3)>=0.1690>=4/25 => E2-E1>=(2/17)*h^(4/3)
+  [PASS] Wedge h<=  1/7, B<=(6/5)*h^(2/3): N/h^(4/3)>=0.3136>=3/10 => E2-E1>=(15/68)*h^(4/3)
+  [PASS] Wedge h<=  1/7, B<=(1)*h^(2/3): N/h^(4/3)>=0.6020>=3/5 => E2-E1>=(15/34)*h^(4/3)
+  [PASS] Wedge h<=1/100, B<=(9/5)*h^(2/3): N/h^(4/3)>=0.1240>=3/25 => E2-E1>=(2/25)*h^(4/3)
+
+==============================================================================
+PART 4: Independent Numerical Cross-Checks (Symmetries, FEM, Eigenvalues)
+==============================================================================
+  [PASS] Anti-unitary symmetry T = exp(i*pi*(xy+y)) K verified (max err = 2.14e-13)
+  [PASS] Exact traceless cancellation of all 6 quadratic Schur terms (max err = 4.46e-14)
+  [PASS] Operator-norm bound ||T(B)||_op <= 2*cos(B/4) checked (max diff = -0.024 <= 0)
+  [PASS] 4x4 FEM circulant Maclaurin series vs 16-pt Gauss-Legendre (max err = 3.33e-16)
+
+  Sample                           | k = (k1, k2)   | E2 - E1        | Proved LB   
+  --------------------------------------------------------------------------------
+  Benchmark #4485                  | (0.50, 0.50)   |   0.0976525512 |    9.765e-02
+  Thm 1 (h=4, B=pi*phi)            | (0.49, 0.48)   |   0.6451695908 |    5.082e-02
+  Thm 1 (h=5, B=0.99*pi)           | (0.50, 0.50)   |   0.0110995681 |    1.414e-03
+  Thm 2 (h=1.0, B=pi/sqrt(2))      | (0.45, 0.30)   |   0.3911863593 |    1.021e-02
+  Thm 2 (h=1/5, B=0.95*pi)         | (0.50, 0.50)   |   0.0000922339 |    3.138e-09
+  Thm 2 (h=1/7, B=0.95*pi)         | (0.50, 0.50)   |   0.0000015790 |    3.138e-09
+  Thm 2 (h=1/7, B=2*pi/3)          | (0.37, 0.21)   |   0.0087615182 |    2.000e-08
+  Thm 2 (h=1/7, B=pi*phi)          | (0.14, 0.09)   |   0.0168020027 |    2.259e-08
+  Thm 3 (h=1/7, B=1.4*h^(2/3))     | (0.43, 0.19)   |   0.0854573655 |    1.098e-03
+  Thm 3 (h=1/10, B=1.2*h^(2/3))    | (0.43, 0.19)   |   0.0615974821 |    1.024e-02
+  Thm 3 (h=1/20, B=1.0*h^(2/3))    | (0.50, 0.50)   |   0.0299735198 |    8.127e-03
+
+==============================================================================
+ALL VERIFICATION SUITES (PARTS 1, 2, 3, 4) PASSED WITH 0 ERRORS!
+==============================================================================
