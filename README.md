@@ -8,33 +8,33 @@ Open problems from [OpenRSI Physics Commons](https://openrsi.foundation/openrsi-
 
 **Hunting open problems in physics.** Working with AI agents to push the boundaries of human knowledge.
 
-![accepted](https://img.shields.io/badge/accepted-926-2da44e?style=flat-square) ![grade A](https://img.shields.io/badge/grade%20A-106-bf8700?style=flat-square) ![license](https://img.shields.io/badge/license-Apache--2.0%20%2F%20CC%20BY%204.0-blue?style=flat-square)
+![accepted](https://img.shields.io/badge/accepted-994-2da44e?style=flat-square) ![grade A](https://img.shields.io/badge/grade%20A-108-bf8700?style=flat-square) ![license](https://img.shields.io/badge/license-Apache--2.0%20%2F%20CC%20BY%204.0-blue?style=flat-square)
 
 By [Qingyun Qian](https://github.com/QingyunQian) (The Hong Kong University of Science and Technology (Guangzhou)), with contributions and collaboration from [Huai-Ming Yu](https://github.com/hmyuuu).
 
 </div>
 
-Results are grouped by the areas and fields of [Physics Commons](https://openrsi.foundation/openrsi-physics/#commons). Counts reflect **926 accepted submissions** (**106 Grade A**) spanning **821 distinct open problems** (counted per accepted Physics Commons submission, including collaborative entries hosted in partner or standalone repositories linked in [INDEX.md](INDEX.md), alongside the self-contained directories stored directly under `problems/`). Each directory contains a write-up or proof, and most include automated verification scripts, saved outputs, and redacted research logs.
+Results are grouped by the areas and fields of [Physics Commons](https://openrsi.foundation/openrsi-physics/#commons). Counts reflect **994 accepted submissions** (**108 Grade A**) spanning **880 distinct open problems** (counted per accepted Physics Commons submission, including collaborative entries hosted in partner or standalone repositories linked in [INDEX.md](INDEX.md), alongside the self-contained directories stored directly under `problems/`). Each directory contains a write-up or proof, and most include automated verification scripts, saved outputs, and redacted research logs.
 
 | Area | Field | Accepted | Grade A |
 | :--- | :--- | ---: | ---: |
-| Universe and fundamental interactions | [High-energy physics](#high-energy-physics) | 45 | 2 |
-|  | [Gravitation](#gravitation) | 46 | 5 |
+| Universe and fundamental interactions | [High-energy physics](#high-energy-physics) | 46 | 2 |
+|  | [Gravitation](#gravitation) | 49 | 5 |
 |  | [Astrophysics](#astrophysics) | 10 | 0 |
 |  | [Nuclear physics](#nuclear-physics) | 4 | 0 |
-|  | [Cosmology](#cosmology) | 21 | 0 |
-| Quantum and microscopic | [Quantum information](#quantum-information) | 315 | 54 |
-|  | [Quantum physics](#quantum-physics) | 88 | 4 |
+|  | [Cosmology](#cosmology) | 22 | 0 |
+| Quantum and microscopic | [Quantum information](#quantum-information) | 329 | 55 |
+|  | [Quantum physics](#quantum-physics) | 95 | 4 |
 |  | [Optics & photonics](#optics--photonics) | 39 | 1 |
 |  | [Atomic & molecular](#atomic--molecular) | 12 | 1 |
-| Matter and many-body | [Condensed matter](#condensed-matter) | 88 | 6 |
-|  | [Statistical physics](#statistical-physics) | 84 | 13 |
+| Matter and many-body | [Condensed matter](#condensed-matter) | 94 | 6 |
+|  | [Statistical physics](#statistical-physics) | 93 | 13 |
 |  | [Plasma physics](#plasma-physics) | 4 | 0 |
-|  | [Soft matter](#soft-matter) | 14 | 1 |
+|  | [Soft matter](#soft-matter) | 16 | 1 |
 |  | [Materials](#materials) | 3 | 0 |
-| Mathematical and classical | [Mathematical physics](#mathematical-physics) | 117 | 18 |
-|  | [Fluid dynamics](#fluid-dynamics) | 14 | 0 |
-|  | [Nonlinear dynamics](#nonlinear-dynamics) | 8 | 1 |
+| Mathematical and classical | [Mathematical physics](#mathematical-physics) | 139 | 18 |
+|  | [Fluid dynamics](#fluid-dynamics) | 15 | 0 |
+|  | [Nonlinear dynamics](#nonlinear-dynamics) | 10 | 2 |
 | Life and interdisciplinary | [Biophysics](#biophysics) | 5 | 0 |
 |  | [Interdisciplinary](#interdisciplinary) | 9 | 0 |
 
@@ -42,7 +42,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 
 ### High-energy physics
 
-45 accepted, 2 grade A. All of them are in the [full index](INDEX.md#high-energy-physics).
+46 accepted, 2 grade A. All of them are in the [full index](INDEX.md#high-energy-physics).
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
@@ -55,7 +55,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 
 ### Gravitation
 
-46 accepted, 5 grade A. All of them are in the [full index](INDEX.md#gravitation).
+49 accepted, 5 grade A. All of them are in the [full index](INDEX.md#gravitation).
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
@@ -87,7 +87,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 
 ### Cosmology
 
-21 accepted, 0 grade A. All of them are in the [full index](INDEX.md#cosmology).
+22 accepted, 0 grade A. All of them are in the [full index](INDEX.md#cosmology).
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
@@ -99,7 +99,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 
 ### Quantum information
 
-315 accepted, 54 grade A. All of them are in the [full index](INDEX.md#quantum-information).
+329 accepted, 55 grade A. All of them are in the [full index](INDEX.md#quantum-information).
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
@@ -111,10 +111,11 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 | [PC&#8209;2114](problems/PC-002114-parallel-counterexample/) | **Parallel repetition fails.** Two uses of an explicit channel in non-local quantum computation cost a single Bell pair. | Grade&nbsp;A |
 | [PC&#8209;90072](problems/PC-090072-h33-distance/) | **Exact distances of qLDPC codes.** Thirteen code distances are settled, including 18 for the [[2970,1188]] lifted-product code. | Grade&nbsp;A |
 | [PC&#8209;90583](problems/PC-090583-peak/) | **Exact peak space for two-flag parity measurement.** At the stipulated budget, a<sub>B</sub>(6) = 3 and a<sub>B</sub>(w) = 4 for every w ≥ 7. | Grade&nbsp;A |
+| [PC&#8209;90296](problems/PC-090296-werner-holevo-all-odd/) | **Minimal mixed-unitary rank of Werner–Holevo channels.** Orthogonal symmetric unitary bases attain the Choi rank r<sub>d</sub> = d(d+1)/2 for every odd d ≥ 3. | Grade&nbsp;A |
 
 ### Quantum physics
 
-88 accepted, 4 grade A. All of them are in the [full index](INDEX.md#quantum-physics).
+95 accepted, 4 grade A. All of them are in the [full index](INDEX.md#quantum-physics).
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
@@ -151,7 +152,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 
 ### Condensed matter
 
-88 accepted, 6 grade A. All of them are in the [full index](INDEX.md#condensed-matter).
+94 accepted, 6 grade A. All of them are in the [full index](INDEX.md#condensed-matter).
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
@@ -164,7 +165,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 
 ### Statistical physics
 
-84 accepted, 13 grade A. All of them are in the [full index](INDEX.md#statistical-physics).
+93 accepted, 13 grade A. All of them are in the [full index](INDEX.md#statistical-physics).
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
@@ -186,7 +187,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 
 ### Soft matter
 
-14 accepted, 1 grade A. All of them are in the [full index](INDEX.md#soft-matter).
+16 accepted, 1 grade A. All of them are in the [full index](INDEX.md#soft-matter).
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
@@ -206,7 +207,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 
 ### Mathematical physics
 
-117 accepted, 18 grade A. All of them are in the [full index](INDEX.md#mathematical-physics).
+139 accepted, 18 grade A. All of them are in the [full index](INDEX.md#mathematical-physics).
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
@@ -222,7 +223,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 
 ### Fluid dynamics
 
-14 accepted, 0 grade A. All of them are in the [full index](INDEX.md#fluid-dynamics).
+15 accepted, 0 grade A. All of them are in the [full index](INDEX.md#fluid-dynamics).
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
@@ -230,11 +231,12 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 
 ### Nonlinear dynamics
 
-8 accepted, 1 grade A. All of them are in the [full index](INDEX.md#nonlinear-dynamics).
+10 accepted, 2 grade A. All of them are in the [full index](INDEX.md#nonlinear-dynamics).
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
 | [PC&#8209;90582](problems/PC-090582-henon-minimum/) | **The minimizing orbit of the Hénon map.** The isolated period-eight orbit uniquely minimizes mean x among all invariant measures. | Grade&nbsp;A |
+| [PC&#8209;90591](problems/PC-090591-ks-l22-chaos/) | **Chaos in Kuramoto–Sivashinsky at L = 22.** Computer-assisted proof of a compact invariant set with topological entropy h<sub>top</sub> ≥ 0.019696. | Grade&nbsp;A |
 | [PC&#8209;90173](problems/PC-090173-rotor-words/) | **Periodic codes of three rotors.** Three new forbidden patterns, an infinite periodic family, and exact block counts (354 at length 8, 678 at length 9) at energy 11/2. | Grade&nbsp;B |
 
 ## Life and interdisciplinary
