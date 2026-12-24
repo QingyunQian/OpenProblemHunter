@@ -1,0 +1,4 @@
+exterior oscillator barrier OK
+quadratic form transform OK
+three Gaussian moments OK
+D - S > 1/88
