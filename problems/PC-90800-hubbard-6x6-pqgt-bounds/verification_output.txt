@@ -1,0 +1,73 @@
+========================================================================
+PC-90800 END-TO-END CERTIFIED VERIFICATION
+========================================================================
+
+[0/6] Verifying unmodified proposer baseline SHA-256 hashes ...
+  OK sdp.py (ed2d6abc4ed4632e...)
+  OK check.py (68ceae97177cec99...)
+  OK check_upper.py (64d82a048bfd302b...)
+  OK test_maps.py (9c974200e604fda8...)
+  OK certificates/6x6_N32_tp0_PQG.npz (647cd4b95aba2e1c...)
+  OK certificates/6x6_N32_tp-0.2_PQG.npz (6e553081b67c1980...)
+
+[1/6] Running proposer test_maps.py ...
+2x2 N=3 tp=0: largest difference 3.3e-16, energy -4.4e-16
+2x2 N=3 tp=-1/5: largest difference 4.4e-16, energy 1.8e-15
+2x2 N=4 tp=0: largest difference 6.7e-16, energy 2.7e-15
+2x2 N=4 tp=-1/5: largest difference 3.3e-16, energy -1.8e-15
+2x2 N=5 tp=0: largest difference 6.1e-16, energy 0.0e+00
+2x2 N=5 tp=-1/5: largest difference 8.9e-16, energy -3.6e-15
+2x4 N=6 tp=0: ground state -1.328362169 per site, next level -1.165232035, largest difference 8.9e-16, energy -1.8e-15
+2x4 N=6 tp=-1/5: ground state -1.175582461 per site, next level -1.110011820, largest difference 8.9e-16, energy 7.1e-15
+
+[2/6] Running test_check_mps.py ...
+Running test_check_mps.py ...
+  PASS exact Fock-space direct terms (20 terms): 2x2 N=(1,1) tp=0 U=8 (dim=16)
+  PASS exact Fock-space direct terms (28 terms): 2x2 N=(2,1) tp=-1/5 U=8 (dim=24)
+  PASS exact Fock-space direct terms (28 terms): 2x2 N=(2,2) tp=-1/5 U=8 (dim=36)
+  PASS exact Fock-space direct terms (66 terms): 2x3 N=(2,1) tp=-1/5 U=8 (dim=90)
+  PASS Slater (neel_E0) vs check_mps_upper: tp=0/1, E/Ns=0.000000000, width=0.00e+00
+  PASS Slater (neel_E0) vs check_mps_upper: tp=-1/5, E/Ns=0.000000000, width=0.00e+00
+  PASS Slater (dbl_Epos) vs check_mps_upper: tp=0/1, E/Ns=2.000000000, width=1.42e-14
+  PASS Slater (dbl_Epos) vs check_mps_upper: tp=-1/5, E/Ns=2.000000000, width=1.42e-14
+  PASS rejected [wrong_particle_num]: right boundary must be (2,1) dim 1, got {(1, 1): 1}
+  PASS rejected [bad_perm]: perm is not a bijection on 0..L-1
+  PASS rejected [bad_qn_transition]: quantum number violation at site 1: (1, 0) + (0, 1) != (2, 1)
+  PASS rejected [zero_norm]: MPS is not left-canonical (max c_s^2 = 2.000000)
+  PASS rejected [trailing_bytes]: trailing bytes in UMPS file
+  PASS rejected [bond_dim_mismatch]: left bond dim mismatch at site 2 q=(1, 1)
+ALL TESTS PASSED!
+
+[3/6] Compiling check_mps_interval.c (-O2 -frounding-math -fno-fast-math) ...
+
+[4/6] Certifying 6x6 PQG and PQGT SDP intervals with unmodified check.py ...
+  PQG  (t'=   0): [-0.974950657, -0.974948482] width=2.174e-06 ok=True
+Unpacked /tmp/tmp1sp18k8s/6x6_N32_tp0_PQGT.npz (198.43 MB, 93 arrays, shift=8)
+  Unpacked SHA-256 verified: c9325ed9d5f14038dcab086cdf6bfa242aa5ce81bfc65590346a2b5eeb328d2d
+  PQGT (t'=   0): [-0.790319335, -0.790304445] width=1.489e-05 ok=True
+  PQG  (t'=-1/5): [-0.959801153, -0.959799501] width=1.652e-06 ok=True
+Unpacked /tmp/tmp1sp18k8s/6x6_N32_tp-0.2_PQGT.npz (198.43 MB, 93 arrays, shift=8)
+  Unpacked SHA-256 verified: 5663c52985088223f10dbd12cb5232d7acc0532e230aeb6b41e566e8a0a263f9
+  PQGT (t'=-1/5): [-0.790903256, -0.790892489] width=1.077e-05 ok=True
+
+[5/6] Certifying 6x6 MPS upper bounds with Python Higham AND C99 directed-rounding checkers ...
+  Unpacked MPS SHA-256 verified (tp0): 6026a1fbd7429275fff1e4fb129fd1e86d384845e8cd1328bcd95f022dc5bacc
+  MPS Py (t'=   0): [-0.695115991, -0.695115972] width=1.803e-08 D=1536 max_c2=1.000004171
+  MPS C  (t'=   0): [-0.695115981683, -0.695115981207] width=4.752e-10 terms=324 time=11.06s
+  Unpacked MPS SHA-256 verified (tp-0.2): 3da0264a4b3d41acfef9bbdde71bb9f1c8a8f94eafecc59fe384dceb156bf127
+  MPS Py (t'=-1/5): [-0.691755092, -0.691754988] width=1.029e-07 D=3200 max_c2=1.002016557
+  MPS C  (t'=-1/5): [-0.691755040508, -0.691755038668] width=1.840e-09 terms=612 time=148.76s
+
+[6/6] Exact Fraction verdict summary for Questions A, B, and C:
+  t'=   0:
+    Question A: p*_PQGT/36 in [-0.790319335, -0.790304445]  (width=1.489e-05 <= 1e-4: PASS)
+    Question B: E_0/36 in [-0.790319335, -0.695115981],  b - a = 0.095203354 <= 0.10  -> YES (PASS)
+    Question C: G(0) in [0.184629147, 0.184646212]
+  t'=-1/5:
+    Question A: p*_PQGT/36 in [-0.790903256, -0.790892489]  (width=1.077e-05 <= 1e-4: PASS)
+    Question B: E_0/36 in [-0.790903256, -0.691755039],  b - a = 0.099148217 <= 0.10  -> YES (PASS)
+    Question C: G(-1/5) in [0.168896245, 0.168908664]
+
+  CONCLUSION C: G(-1/5) < G(0) PROVED (separation >= 0.015720483)
+
+ALL VERIFICATIONS PASSED!

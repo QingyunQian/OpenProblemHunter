@@ -1,0 +1,41 @@
+{
+  "6x6_N32_tp-0.2_PQGT": {
+    "compressed_bytes": 13500820,
+    "parts": [
+      "6x6_N32_tp-0.2_PQGT.npz.xz"
+    ],
+    "raw_packed_bytes": 83391440,
+    "shift": 8,
+    "unpacked_npz_sha256": "5663c52985088223f10dbd12cb5232d7acc0532e230aeb6b41e566e8a0a263f9"
+  },
+  "6x6_N32_tp-0.2_mps": {
+    "compressed_bytes": 92880112,
+    "max_bond_dim": 3200,
+    "ordering": "snake",
+    "parts": [
+      "6x6_N32_tp-0.2_mps.umps.xz.part0",
+      "6x6_N32_tp-0.2_mps.umps.xz.part1",
+      "6x6_N32_tp-0.2_mps.umps.xz.part2"
+    ],
+    "scale_bits": 16,
+    "unpacked_umps_sha256": "3da0264a4b3d41acfef9bbdde71bb9f1c8a8f94eafecc59fe384dceb156bf127"
+  },
+  "6x6_N32_tp0_PQGT": {
+    "compressed_bytes": 12279424,
+    "parts": [
+      "6x6_N32_tp0_PQGT.npz.xz"
+    ],
+    "raw_packed_bytes": 80024416,
+    "shift": 8,
+    "unpacked_npz_sha256": "c9325ed9d5f14038dcab086cdf6bfa242aa5ce81bfc65590346a2b5eeb328d2d"
+  },
+  "6x6_N32_tp0_mps": {
+    "compressed_bytes": 39350392,
+    "max_bond_dim": 1536,
+    "ordering": "snake",
+    "parts": [
+      "6x6_N32_tp0_mps.umps.xz"
+    ],
+    "unpacked_umps_sha256": "6026a1fbd7429275fff1e4fb129fd1e86d384845e8cd1328bcd95f022dc5bacc"
+  }
+}
