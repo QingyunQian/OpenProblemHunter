@@ -1,0 +1,23 @@
+{
+  "problem": "PC-6819",
+  "items": [
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 511,
+      "command": "cat >next25/sources-6819.json <<'\"'ENDDATA'\n[\n  {\n    \\\"url\\\": \\\"https://arxiv.org/abs/1708.01985\\\",\n    \\\"heading\\\": \\\"[1708.01985] Photon Torpedoes and Rytov Pinwheels: Integral-Equation Modeling of Non-Equilibrium Fluctuation-Induced Forces and Torques on Nanoparticles\\\"\n  }\n]\nENDDATA\nrr 'cat >next25/sources-6819.json' <next25/sources-6819.json\""
+    },
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 5567,
+      "command": "srv [cpu] '\"'cd [task directory]; export OPENBLAS_NUM_THREADS=1; nice -n 15 bash -se' <<'SERVER'\ncd next25\ntest -s 6819.events;python3 assemble.py build 6819\nSERVER\n\"",
+      "output": {
+        "text": "6819 -IB thermal dressing identity and smoothed derivative UV tail checked\n\n6819 -IOB thermal dressing identity and smoothed derivative UV tail checked\n\n",
+        "truncated": false
+      }
+    }
+  ]
+}
