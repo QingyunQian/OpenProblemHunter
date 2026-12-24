@@ -1,0 +1,111 @@
+====================================================================================
+SUITE 1: BASELINE IDENTITIES, LEMMA 2.1 (UHLMANN), & LEMMA 2.1b (MARGINAL CAP)
+====================================================================================
+  C(1/4)  = 0.000000000000000 (exact 0)
+  C(1/64) = 0.849252983833371 (matches arXiv:2610.03630v1 Eq. A.7)
+  Global Quadratic Uhlmann bound (100000 samples x 8 f-values): max viol = -1.289e-07 -> PASS
+  Marginal Schmidt-gap identity x^2 <= x^2+z <= max(u_a,u_b)^2 (100000 samples): PASS
+
+====================================================================================
+SUITE 2: THEOREM 1 — SHARP LOWER EXTENSION [f_low, 1/4] (50-DIGIT IV CERTIFICATES)
+====================================================================================
+  Certified t_low in [5.016283414574904304637067695652, 5.016283414574904304637067695652] (unique on [1.90, 5.10])
+  Certified u_low in [9.306088629908916408155333130979, 9.306088629908916408155333130980]
+  Certified c_low in [0.214679987467606705317567819541, 0.214679987467606705317567819541]
+  Certified f_low in [0.011521874254772943014008152899, 0.011521874254772943014008152899]
+  C(f_low) = 0.9011236323399142 < 1 (margin 0.098876)
+  Case (1,2,1) on (1, 6] (120 slices): max c_121 <= 0.166922 < c_low -> PASS
+  Case (1,2,1) analytic tail t >= 6: margin >= 0.151585 > 0 -> PASS
+  Case (1,1,2) Zone 1 (1, 1.90]:    max c_112 <= 0.212131 < c_low -> PASS
+  Case (1,1,2) Zone 2 [1.90, 4.95]: 80 IV boxes, min (H112 - C) >= 1.344247e-04 > 0 -> PASS
+  Case (1,1,2) Zone 3 [4.95, 5.10]: max c' <= -0.005739 < 0, max D' <= -0.002091 < 0 -> PASS
+  Case (1,1,2) Zone 4 [5.10, 30]:   max c_112 <= 0.214088 < c_low -> PASS
+  Case (1,1,2) Zone 5 [30, inf):    slope(U1) >= 1.361508 > 1.32, tail margin >= 0.069738 > 0 -> PASS
+  Certified f_*  in [0.017085955590703439349922, 0.017085955590703439349922]
+  Nonadditivity interval [f_low, f_*) width expansion: 3.808522x (3.81x) -> PASS
+
+====================================================================================
+SUITE 3: THEOREM 2 — GLOBAL CANONICAL OPTIMALITY ON [1/4, 2/5]
+====================================================================================
+  [3A] 50-digit IV envelopes on [1/4, 2/5] (1000 slices): CERTIFIED PASS!
+       min(47/500 - beta) >= 1.580410e-04, min(C1 - l1) >= 4.026853e-03, min(l3 - C3) >= 3.044684e-03
+  [3B] 100% Exact Rational (fractions.Fraction) Bernstein + SOS Certificates:
+       Mode B B1 ep0(beta=0)     : deg=(4, 8, 4), 225 coeffs, #pos=0, max=0 at (0, 0, 0) -> PASS
+       Mode B B1 ep1(beta=47/500): deg=(4, 8, 4), 225 coeffs, #pos=0, max=0 at (0, 0, 0) -> PASS
+       Mode B B2 ep0(beta=0)     : deg=(4, 8, 4), 225 coeffs, #pos=0, max=0 at (0, 0, 0) -> PASS
+       Mode B B2 ep1(beta=47/500): deg=(4, 8, 4), 225 coeffs, #pos=0, max=0 at (0, 0, 0) -> PASS
+       Mode A B1 ep0(beta=0)     : deg=(4, 8, 4), 225 coeffs, #pos=0, max=0 at (0, 0, 0) -> PASS
+       Mode A B1 ep1(beta=47/500): deg=(4, 8, 4), 225 coeffs, #pos=0, max=0 at (0, 0, 0) -> PASS
+       Mode A B2 ep0(beta=0)     : deg=(4, 8, 4), 225 coeffs, #pos=0, max=0 at (0, 0, 0) -> PASS
+       Mode A B2 ep1(beta=47/500): deg=(4, 8, 4), 225 coeffs, #pos=0, max=0 at (0, 0, 0) -> PASS
+       TOTAL: 1800 exact rational Bernstein coefficients verified <= 0!
+  [3C] Generalized Lemma IV.2 (gamma=2/25): C(2/5)=0.213325 < 1, c(2/5)=0.96481913 > 0.964
+       t in (1, 10] (400 IV slices): min(LHS-RHS) >= 2.422453e-02 > 0; tail t >= 10 margin >= 0.542372 -> PASS
+  [3D] 2,000 random complex purifications on [1/4, 2/5]: maxR=-1.48e-04, maxL12=-1.32e-04, maxHS=-1.29e-01, maxH=-7.19e-01 -> PASS
+
+====================================================================================
+SUITE 4: THEOREMS 3 & 4 — ACHIEVABLE BOUNDS, BIFURCATION f_2, & ADVERSARIAL CHECK
+====================================================================================
+  [4A] Closed-form rank-2 purifications on (0,1/4) and (1/4,1): max|Tr_A'B'-W|=2.22e-16, max|spec err|=4.44e-16
+       Upper bound at f=0.004: F(0.004) <= h2(1.032/2.016) = 0.999591034189 < 1 -> PASS
+  [4B] Full matrix purification & partial-trace check (Type I, Canon, IIIb, Type IV): PASS (err < 1e-14)
+  [4C] C(f0) - rank-2 bound (nats) at f0=0.00542736130 >= 1.082455e-10 > 1e-12 -> PASS
+       Bifurcation phi(r): min on [1.01,2] >= 0.947296 > 0, max phi' on [2,4.25] <= -8.876079 < -8.876 -> PASS
+       Certified r_2 in [2.116162863259898034954321502266, 2.116162863259898034954321502266]
+       Certified f_2 in [0.598831007668955240330326849600, 0.598831007668955240330326849600]
+  [4D] Numerical crossovers: f_1 = 0.005428014570690, f_3 = 0.680703262883750
+  [4E] Adversarial unrestricted complex (4,4) L-BFGS (20x40=800 runs, 8.4s):
+              f |      U(1) upper |    Unrest.(4,4) |  (4,4)-U(1) | Regime          | Status
+       --------------------------------------------------------------------------------
+       0.001000 |  0.999974075638 |  0.999974076102 |  +4.633e-10 | Regime-I(2p)    | NUM. MATCH
+       0.003000 |  0.999767136368 |  0.999767136371 |  +2.664e-12 | Regime-I(2p)    | NUM. MATCH
+       0.005000 |  0.999353751588 |  0.999353751590 |  +2.273e-12 | Regime-I(2p)    | NUM. MATCH
+       0.005400 |  0.999246280896 |  0.999246280897 |  +1.046e-12 | Regime-I(2p)    | NUM. MATCH
+       0.006000 |  0.988275266552 |  0.988275266552 |  -2.220e-16 | Canonical       | NUM. MATCH
+       0.011600 |  0.900058648200 |  0.900058648200 |  -7.772e-16 | Canonical       | PROVED OPTIMAL
+       0.015625 |  0.849252983833 |  0.849252983833 |  -3.331e-16 | Canonical       | PROVED OPTIMAL
+       0.050000 |  0.560551034992 |  0.560551034992 |  -1.887e-15 | Canonical       | PROVED OPTIMAL
+       0.150000 |  0.141953599351 |  0.141953599351 |  -1.721e-15 | Canonical       | PROVED OPTIMAL
+       0.260000 |  0.002094980724 |  0.002094980724 |  -1.017e-15 | Canonical       | PROVED OPTIMAL
+       0.330000 |  0.078051144787 |  0.078051144787 |  -1.360e-15 | Canonical       | PROVED OPTIMAL
+       0.400000 |  0.213325233574 |  0.213325233574 |  -1.332e-15 | Canonical       | PROVED OPTIMAL
+       0.500000 |  0.460751258191 |  0.460751258191 |  -1.998e-15 | Canonical       | NUM. MATCH
+       0.580000 |  0.686019551615 |  0.686019551615 |  +3.331e-16 | Canonical       | NUM. MATCH
+       0.620000 |  0.801274630551 |  0.801274630551 |  -6.661e-16 | Regime-IIIb(1p) | NUM. MATCH
+       0.660000 |  0.899635176982 |  0.899635176982 |  +8.882e-16 | Regime-IIIb(1p) | NUM. MATCH
+       0.695000 |  0.950387132093 |  0.950387132093 |  +1.221e-15 | Regime-IV(1p)   | PROVED OPTIMAL
+       0.750000 |  0.970357664838 |  0.970357664838 |  +1.221e-15 | Regime-IV(1p)   | PROVED OPTIMAL
+       0.850000 |  0.991038513551 |  0.991038513551 |  +1.887e-15 | Regime-IV(1p)   | PROVED OPTIMAL
+       0.950000 |  0.999141879529 |  0.999141879529 |  +3.442e-15 | Regime-IV(1p)   | PROVED OPTIMAL
+       Worst (Unrestricted(4,4) - U(1) upper) = -1.998e-15 -> PASS!
+
+====================================================================================
+SUITE 5: THEOREM 5 — BELL-SIDE EXACT 1-VARIABLE OPTIMALITY ON [69/100, 1]
+====================================================================================
+  [5A] Analytic prerequisites on [69/100, 29/40] (100 IV slices + 1003 ln_int checks): PASS
+       max r <= 0.510396 < 0.521, min D(r/8) >= 1.087744e-01 > 0
+       min(1-U(1/5)-1/25 - 1/25) >= 0.162541 > 0, min(1 - H(L,1-L)) >= 0.036651 > 0
+       min(T_f(1/5) - H(L,1-L)) >= 5.288659e-03 > 0, min(C(f) - H(L,1-L)) >= 6.811761e-02 > 0
+  [5B] Pure-integer outward-rounded B&B (S=10^15, s_3 >= 1/5) on [69/100, 29/40] (19.64s wall):
+       [1380/2000, 1381/2000] = [0.6900, 0.6905]: CERTIFIED PASS, nodes=181104, dt=19.54s, worst_ub=-1.000e-15
+       [1381/2000, 1382/2000] = [0.6905, 0.6910]: CERTIFIED PASS, nodes=138276, dt=17.10s, worst_ub=-1.000e-15
+       [1382/2000, 1383/2000] = [0.6910, 0.6915]: CERTIFIED PASS, nodes=109712, dt=14.11s, worst_ub=-1.000e-15
+       [1383/2000, 1384/2000] = [0.6915, 0.6920]: CERTIFIED PASS, nodes= 87846, dt=12.75s, worst_ub=-1.000e-15
+       [1384/2000, 1386/2000] = [0.6920, 0.6930]: CERTIFIED PASS, nodes= 79400, dt= 7.98s, worst_ub=-1.000e-15
+       [1386/2000, 1388/2000] = [0.6930, 0.6940]: CERTIFIED PASS, nodes= 56916, dt= 7.12s, worst_ub=-1.000e-15
+       [1388/2000, 1390/2000] = [0.6940, 0.6950]: CERTIFIED PASS, nodes= 43972, dt= 4.36s, worst_ub=-1.000e-15
+       [1390/2000, 1393/2000] = [0.6950, 0.6965]: CERTIFIED PASS, nodes= 35950, dt= 2.95s, worst_ub=-1.000e-15
+       [1393/2000, 1396/2000] = [0.6965, 0.6980]: CERTIFIED PASS, nodes= 25272, dt= 2.79s, worst_ub=-1.000e-15
+       [1396/2000, 1400/2000] = [0.6980, 0.7000]: CERTIFIED PASS, nodes= 20610, dt= 1.90s, worst_ub=-1.000e-15
+       [1400/2000, 1410/2000] = [0.7000, 0.7050]: CERTIFIED PASS, nodes= 22818, dt= 2.52s, worst_ub=-1.000e-15
+       [1410/2000, 1420/2000] = [0.7050, 0.7100]: CERTIFIED PASS, nodes= 10360, dt= 0.96s, worst_ub=-1.000e-15
+       [1420/2000, 1435/2000] = [0.7100, 0.7175]: CERTIFIED PASS, nodes=  7418, dt= 0.88s, worst_ub=-1.000e-15
+       [1435/2000, 1450/2000] = [0.7175, 0.7250]: CERTIFIED PASS, nodes=  1434, dt= 0.10s, worst_ub=-1.000e-15
+       TOTAL CERTIFIED B&B NODES: 821088 (0 surviving boxes!)
+  [5C] 4th transition bracket (0.68070326288, 69/100): (ln 2)(B(f_*)-J(f_*,t_*)) >= 3.955222e-12 > 3e-12 -> PASS
+       Width reduction vs #5930 (0.68070326288, 29/40): 79.01% (0.044297 -> 0.009297)
+  [5D] 2,000 random complex purifications on [69/100, 29/40]: maxU=-1.12e-01, maxX=-1.00e-01, maxDual=-1.70e-04, maxB=-1.85e-01 -> PASS
+
+====================================================================================
+ALL 5 VERIFICATION SUITES PASSED WITH ZERO ERRORS (36.07s).
+====================================================================================
