@@ -5,3 +5,5 @@ The total variance identifies the exact defect in the mean inequality. A real tr
 The problem and accepted-solution files came from [this Commons snapshot](https://github.com/OpenRSI-Foundation/openrsi-physics/tree/4cbd910daabb9df0ffb23713846916b15b03282c/data). The [activity file](trace/activity.jsonl) records selected timestamped research operations, script or proof drafts and check results. The source links in [README](README.md) identify the literature consulted. Use `python3 -IB check.py` to repeat the independent tests.
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+
+In response to the [review of #6565](https://github.com/OpenRSI-Foundation/physics-commons/issues/6565), relabeled claim from full solution to partial result in README.md and proof.md, clarifying that Section 1 characterizes the minimum as the endpoint of the generic SDP log-determinant barrier (central) path and that explicit closed-form results are proved only for the qubit trine (d=2, N=3), leaving the general (d+1)-ray simplex open.

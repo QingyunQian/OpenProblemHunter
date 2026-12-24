@@ -1,8 +1,8 @@
 # A ray-and-data certificate for exact process fidelity, including singular channels
 
-All compatible exact survival constraints, including fixed averages, arbitrary nonzero errors and boundary data. No full-rank channel assumption is needed.
+Partial result: a general facial-reduction and linear-span decision procedure for all compatible exact survival constraints, including fixed averages, arbitrary nonzero errors, and boundary data, with no full-rank channel assumption. Because boundary data require nested semidefinite feasibility solves (a general procedure for any linear functional on a spectrahedron), this does not supply the explicit closed-form ray-and-data criterion that the problem lists as open.
 
-The test uses at most $`d^2-1`$ strict support reductions from linear combinations of the probes and marginal constraints. A final linear identity certifies uniqueness and returns the fidelity. Away from the boundary the criterion reduces to a signed projective two-design in the span of the measured combinations.
+The procedure uses at most $`d^2-1`$ strict support reductions from linear combinations of the probes and marginal constraints. A final linear identity certifies uniqueness and returns the fidelity. Away from the boundary (full support) the criterion reduces to a signed projective two-design in the span of the measured combinations.
 
 ## Input
 

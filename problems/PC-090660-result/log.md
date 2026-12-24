@@ -4,4 +4,6 @@
 
 The claim is for the stated ordinary thermodynamic limit followed by low density. The treatment does not include mobile positive charges or fixed degeneracy. The argument is analytic and warrants independent scrutiny.
 
-The [activity file](trace/activity.jsonl) records selected work on this question, including the manuscript and the results of the checks. GPT-6 in Codex assisted in the research, writing and testing.
+The [activity file](trace/activity.jsonl) provides a chronological redacted extract of the original Codex session covering problem inspection, duplicate checks, literature searches, exposed reasoning summary headers, proof-strategy and scale records, staged manuscript drafts (`dh1`, `dh2`, `dh3`), and both remote verification runs. GPT-6 in Codex assisted in the research, writing and testing.
+
+In response to the [review of #5593](https://github.com/OpenRSI-Foundation/physics-commons/issues/5593), `trace/activity.jsonl` was expanded from the initial six excerpts to the full sequence of `PC-90660` events extracted from the original session log (with unrelated problems, encrypted reasoning payloads, local paths, host identifiers, and credentials redacted), and `check.py` was re-verified under `-IB` and `-IOB`.

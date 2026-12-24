@@ -1,6 +1,6 @@
 # Zero and extensive residual entropy on the same local quench, with an obstruction for heavy branches
 
-The scaling allowed by the stated pairwise gate criterion. I give a closed nearest-neighbor Floquet family, solve the minimum residual through a linear-growth window at every tick and all cuts, and bound individual branches for any decomposition of a flat-spectrum state.
+Partial result under the stated pairwise gate criterion: one hand-designed, non-translation-invariant circuit built only from CNOT and SWAP gates (with minimum residual solved through a linear-growth window at every tick and all cuts), together with a general lower bound for heavy branches of any decomposition of a flat-spectrum state. This does not settle how residual entanglement scales in generic or chaotic many-body dynamics.
 
 In a chain of size proportional to $`m`$ the entropy across a fixed cut grows to $`m\log2`$ in a window of $`2m`$ ticks. The minimum good residual is zero throughout. Another good decomposition leaves all but at most one bit. Every branch with weight bounded away from zero must itself retain extensive entropy when the unbranched entropy is extensive.
 

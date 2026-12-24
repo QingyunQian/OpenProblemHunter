@@ -1,8 +1,8 @@
 # Anisotropic certainty partners beyond projections and rigidity with a protected tensor factor
 
-A non-expectation class on a connected inclusion, with a canonical commutant-side partner. Separately, on a proper tensor-factor inclusion the entire covariant depolarizing pair family has only the two projection solutions.
+Partial result: (1) a non-expectation class on the trivial inclusion $`N=\mathbb C I \subset B(H)`$, with its trace-adjoint partner. On $`\mathbb C I \subset B(H)`$ every unital channel is trivially an $`N`$-bimodule map, and any channel covariant under a group acting transitively on pure states (for example, the ordinary depolarizing channel $`D_t`$ with partner $`D_t`$, giving $`-2\log(t+(1-t)/d)`$) already satisfies the certainty identity; the skew-transpose map $`\Phi_z`$ is a $`\mathrm{USp}(d)`$-covariant instance of this mechanism, and non-trivial connected inclusions ($`N\neq\mathbb C I, N\neq M`$) remain open. (2) Separately, on the proper tensor-factor inclusion $`B(A)\otimes I\subset B(A\otimes B)`$, a rigidity result ruling out non-expectation solutions only within the two-parameter family $`(\mathrm{id}_A\otimes D_t, D_s)`$—not for $`N`$-bimodule channels on connected inclusions in general, leaving the problem's general no-go question open.
 
-Skew-unitary transpose perturbations have exact certainty number $`(d+z)^2`$ with their trace adjoints. When a nontrivial factor is preserved, constancy for a depolarizing pair forces both channels to erase or both to retain the other factor. The obstruction is an unmatched small-Schmidt-weight logarithm.
+Skew-unitary transpose perturbations have exact certainty number $`(d+z)^2`$ with their trace adjoints on $`\mathbb C I\subset B(H)`$. Within the two-parameter family $`(\mathrm{id}_A\otimes D_t, D_s)`$ on $`B(A)\otimes I\subset B(A\otimes B)`$, constancy forces both channels to erase or both to retain the other factor. The obstruction is an unmatched small-Schmidt-weight logarithm.
 
 ## Connected example with a trace-adjoint partner
 

@@ -2,9 +2,9 @@
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-**Full solution.** I give a finite charge-resolved labeling by central characters of weighted return walks. Ranks of transported subspaces give all dimensions and multiplicities. Signed incidence kernels count the frozen states including cancellations invisible to classical connectivity. On the zero-charge two-by-two torus the irreducible dimensions and multiplicities are (1,5), (2,1) and (4,2).
+**Partial result.** I give a finite charge-resolved algebra decomposition by central characters of weighted return walks (corner compression by exterior projectors, with potentially exponential cost). Ranks of transported subspaces give dimensions and multiplicities, and signed incidence kernels count frozen states including cancellations invisible to classical connectivity. Explicit irreducible dimensions and multiplicities `(1,5)`, `(2,1)`, and `(4,2)` (algebra dimension `21`) are computed only for the degenerate zero-charge two-by-two torus; explicit labels, multiplicities, and frozen-state counts for non-degenerate tori (such as the zero-charge `4x4` torus) remain open. An explicit family of entangled frozen states is also verified for `4 | L`.
 
-Exact finite labeling and multiplicity algorithm for arbitrary size. The cost can grow exponentially. Expert review is required.
+Partial result: exact finite-dimensional algebra decomposition for arbitrary size with potentially exponential cost; explicit sector tables beyond the degenerate `L=2` zero-charge torus remain open. Expert review is required.
 
 [Proof](proof.md) · [Work log](log.md) · [Research records](trace/activity.jsonl)
 

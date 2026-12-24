@@ -1,8 +1,8 @@
 # An aligned depth-two circuit beats both guarantees on a cubic graph family
 
-The existence question on a stated family, with a classical randomized cut, fixed tilt, fixed angles and ordinary unweighted 3-regular graphs. This does not resolve the unrestricted cubic family.
+Partial result on the stated promise family (finite simple unweighted cubic graphs of girth at least `12` that are bipartite after deleting the greedy distance-seven packing), using a classical random-fill cut, fixed tilt, and fixed angles. This does not resolve the unrestricted cubic family.
 
-Uniformly over the promise family the expected approximation ratio improves on the generating algorithm by at least $`1/1900000`$. It is above $`21/22`$, whereas the standard depth-two guarantee there is at most $`9/10`$.
+**Theorem (promise family).** Uniformly over the promise family, the aligned depth-two circuit improves on the specified random-fill generating algorithm's expected approximation ratio by at least $`1/1900000`$. Both the classical and quantum expected ratios exceed $`21/22`$, whereas the standard depth-two guarantee on the bipartite subfamily is at most $`9/10`$. Explicitly, this random-fill classical comparator is intentionally weaker than a classical majority fill, and on this promise family beating standard depth-two QAOA already follows from the classical bound $`21/22 > 9/10`$.
 
 ## Family and classical start
 

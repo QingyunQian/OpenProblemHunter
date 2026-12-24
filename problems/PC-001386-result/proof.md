@@ -1,6 +1,6 @@
 # A fixed spectral cut gives the exact saturation test and a gap for unavoidable odd cycles
 
-Criterion for arbitrary permitted Hamiltonians in the detailed-balance jump model with finite entropy production and mobility. It reduces equality to constrained reachability at one constant affinity. For a controlled qubit the test is explicit in endpoints, bounds and duration.
+Partial result: the general condition below (zero diagonal production, every mobile edge crossing the fixed rank cut, constant affinity $`q`$, and reaching $`\rho_B`$) is the equality case of the defect identity in the detailed-balance jump model with finite entropy production and mobility; it leaves the existence of a constrained protocol undecided in general. Explicit answers are proved for the odd-cycle gap and for a qubit with down rate constant across the control band, amplitude-only gap control, and diagonal cooling endpoints $`0<p_B<p_A<1/2`$.
 
 The product defect is an exact sum of nonnegative terms. One persistent odd cycle of uniformly mobile transitions forces a quantitative gap even with arbitrary time dependence. For a fixed transverse qubit coupling I give the saturating gap waveform and a necessary and sufficient feasibility interval.
 

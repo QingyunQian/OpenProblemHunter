@@ -1,6 +1,6 @@
 # A coherent counter with uniform diamond guarantees and a channel-only memory lower bound
 
-Bounded photon-count feedback with specified ports. Every periodic drive table is implemented exactly and every bounded count table admits a Poisson-tail dimension bound. A separate lower bound applies to all stationary finite Markov controllers, not just the counter.
+Partial result covering only photon-count feedback where a count-indexed table sets the drive amplitude $`u_j`$ on one fixed Hamiltonian $`G`$ with specified ports. Every periodic drive table of period $`M`$ is implemented with dimension $`M`$, and every bounded count table admits a Poisson-tail dimension upper bound. A separate sampled Hankel lower bound certifies dimension at least $`\sqrt M/2`$ on explicit qubit examples for all stationary finite Markov controllers, but only for errors below the instance-dependent threshold $`\sigma_{\min}(H)/M`$, which is not evaluated. The upper bound (dimension $`M`$) and lower bound (dimension at least $`\sqrt M/2`$) do not match.
 
 A counter of dimension $`M`$ has uniform diamond error at most twice a Poisson upper tail at $`M`$. Exact dimension $`M`$ suffices for period $`M`$. A sampled Hankel test certifies dimension at least $`\sqrt M/2`$ for small enough error on explicit qubit examples.
 

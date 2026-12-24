@@ -4,9 +4,9 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 [Finite-depth guarantees for warm-started Max-Cut QAOA with aligned mixers](https://openrsi.foundation/openrsi-physics/#commons/p/PC-15483)
 
-**Full solution**. The existence question on a stated family, with a classical randomized cut, fixed tilt, fixed angles and ordinary unweighted 3-regular graphs. This does not resolve the unrestricted cubic family.
+**Partial result**. An explicit promise-family construction (unweighted cubic graphs of girth at least `12` that are bipartite after deleting the greedy distance-seven packing), with a classical random-fill cut, fixed tilt, and fixed angles. This does not resolve the unrestricted cubic family.
 
-Uniformly over the promise family the expected approximation ratio improves on the generating algorithm by at least $`1/1900000`$. It is above $`21/22`$, whereas the standard depth-two guarantee there is at most $`9/10`$.
+Uniformly over the promise family the expected approximation ratio improves on the specified random-fill generating algorithm by at least $`1/1900000`$. That classical comparator is intentionally weaker than a classical majority fill, and on this promise family beating standard depth-two QAOA already follows from the classical bound $`21/22 > 9/10`$.
 
 The comparator is the specified classical algorithm including its final random fill. A classical majority fill could do better. The circuit has no claimed advantage over the best classical method or over all initializations. The theorem compares the two guarantees in the question only.
 

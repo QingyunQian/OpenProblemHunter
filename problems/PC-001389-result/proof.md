@@ -1,8 +1,8 @@
 # A scalar endpoint optimum and convergent finite formula for the thermal transfer frontier
 
-The sharp minimum for every reachable specified fidelity with bounded measurable real controls, positive finite temperature and the local up/down Lindblad generator of the question. The answer is a limit of finite maximizations with explicit enclosures, not a closed elementary waveform.
+Partial result: an exact seven-real-variable reduction and scalar trace-offset objective for the thermal transfer frontier with bounded measurable real controls, positive finite temperature, and the local up/down Lindblad generator of the question, accompanied by a corrected convergent finite-word outer enclosure. The limit of finite minima over piecewise-constant control words is a generic control-affine convergence statement and does not yield a closed elementary waveform or an evaluated certified frontier for specific parameter values.
 
-The spectrum determining entropy production collapses to a single endpoint trace offset with fixed determinant. The entire reachable set of this scalar at fixed fidelity is the intersection of explicit finite interval unions. A seven-real-variable affine recursion, with a vanishing explicit fidelity padding, gives the sharp value even at boundary fidelities and has optimizing controls as subsequential limits.
+The spectrum determining entropy production collapses to a single endpoint trace offset with fixed determinant. The reachable set of this scalar at fixed fidelity is enclosed by nested finite interval unions. A seven-real-variable affine recursion, with a corrected vanishing fidelity padding reflecting the max-norm `2` of the control matrix, encloses every feasible trajectory and converges to the sharp value in the limit.
 
 ## Seven real coordinates
 
@@ -64,11 +64,11 @@ where $`h`$ is binary entropy in nats. Both eigenvalues strictly increase with $
 
 ## Sharp fiber formula
 
-Append a constant one to the seven coordinates, writing $`\dot v=L(u)v`$ with the displayed affine equations. For each integer $`n\ge1`$ take $`h_t=\tau/n`$ and the $`n+1`$ equally spaced amplitudes in $`[-U,U]`$. Start at the stated initial vector and at each of $`n`$ steps replace every vector by all $`e^{h_t L(w)}v`$ for these amplitudes $`w`$. This recursion involves only finite matrix operations and real scalar functions. Define
+Append a constant one to the seven coordinates, writing $`\dot v=L(u)v=(L_0+uL_1)v`$ with the displayed affine equations. For each integer $`n\ge1`$ take $`h_t=\tau/n`$ and the $`n+1`$ equally spaced amplitudes in $`[-U,U]`$ (grid spacing $`2U/n`$, so every mean $`\bar u_k\in[-U,U]`$ lies within $`U/n`$ of a grid point). Start at the stated initial vector and at each of $`n`$ steps replace every vector by all $`e^{h_t L(w)}v`$ for these amplitudes $`w`$. This recursion involves only finite matrix operations and real scalar functions. Define
 
 ```math
 K=4(1+U+\kappa),\quad
- \eta_n=\tau e^{K\tau}(K^2 h_t+ U/n).
+ \eta_n=\tau e^{K\tau}\!\left(K^2 h_t+\frac{2U}{n}\right).
 ```
 
 Keep the final vectors with $`|F-f|\le\eta_n`$. Let $`B_n`$ be their finite set of offsets $`a`$. If empty, the requested fidelity is impossible. If never empty, put
@@ -77,9 +77,9 @@ Keep the final vectors with $`|F-f|\le\eta_n`$. Let $`B_n`$ be their finite set 
 \mathcal B_f=\bigcap_{n\ge1}\ \bigcup_{a\in B_n}[a-2\eta_n,a+2\eta_n].
 ```
 
-The sharp answer is the minimum of the displayed scalar cost over $`\mathcal B_f`$, equivalently the **limit of its finite minima over $`B_n`$**. This is a formula in the given rates, time, bound and fidelity with no continuous control optimization left.
+The sharp answer is the minimum of the displayed scalar cost over $`\mathcal B_f`$, equivalently the **limit of its finite minima over $`B_n`$**. Note that this is a general control-affine convergence formulation in the given rates, time, bound, and fidelity; it does not evaluate certified bounds on the frontier for concrete numerical parameter choices.
 
-To prove it, use the maximum norm. The augmented generator has row norm at most $`K`$ and its control coefficient has norm at most one. On a cell replace a measurable control by its mean. The first Dyson terms match and the combined tails are bounded by $`(Kh_t)^2 e^{Kh_t}`$. Rounding the mean changes the cell propagator by at most $`(U/n)h_t e^{Kh_t}`$ by Duhamel. Telescoping gives endpoint error at most $`\eta_n`$ since the initial norm is one. The fidelity error is at most $`\eta_n`$ by $`|B|\le1`$ on both exact trajectories. The trace offset error is at most $`2\eta_n`$. Thus every true offset on the fiber lies in every indicated union.
+To prove the enclosure, use the vector maximum norm and its induced maximum absolute row-sum matrix norm. In $`L_1`$, the rows for $`x`$, $`y`$, and $`z`$ each have absolute row sum $`2`$ ($`|2|=2`$, $`|-2|=2`$, $`|-1|+|1|=2`$), the rows for $`s,B,q,R`$ each have absolute row sum $`1`$, and the constant row is $`0`$; hence $`\|L_1\|_\infty=2`$. In $`L_0`$, the largest absolute row sum is $`\kappa\max(2(1-p),1+p)<2\kappa`$ for $`0<p<1/2`$. Therefore $`\|L(u)\|_\infty<2U+2\kappa<K`$ for every $`|u|\le U`$. On a cell of length $`h_t`$, replace a measurable control by its mean $`\bar u_k\in[-U,U]`$. The first Dyson terms match and the combined tails are bounded by $`(Kh_t)^2 e^{Kh_t}`$. Rounding $`\bar u_k`$ to a nearest grid point $`w_k`$ satisfies $`|\bar u_k-w_k|\le U/n`$, so $`\|(\bar u_k-w_k)L_1\|_\infty\le 2U/n`$, and Duhamel's formula bounds the cell propagator change by $`(2U/n)h_t e^{Kh_t}`$. Telescoping across the $`n`$ cells ($`nh_t=\tau`$) with $`\|v_0\|_\infty=1`$ and $`\|v_k\|_\infty\le e^{Kkh_t}`$ gives endpoint error at most $`\eta_n`$. The fidelity error is at most $`\eta_n`$ by $`|B|\le1`$ on both exact trajectories (since $`|B+\tilde B|\le2`$ and the $`R`$ term enters with factor $`2/4=1/2`$). The trace offset error is at most $`2\eta_n`$. Thus every true offset on the fiber lies in every indicated union.
 
 Conversely controls are weak-star sequentially compact in the bounded ball of $`L^\infty[0,\tau]`$ and the trajectories are uniformly bounded and equicontinuous. Along a subsequence take weak-star control and uniform trajectory limits. In the integral equation the state error vanishes uniformly and the remaining control term passes to the limit by affinity, giving a genuine admissible trajectory. Applying this argument to the selected finite words proves the reverse inclusion and the feasibility criterion. Continuity of the scalar cost including zero eigenvalues proves the limit formula by approximating an optimizer for the upper limit and taking convergent subsequences of finite minimizers for the lower limit. Their limiting controls are optimal. The full reachable fidelity range is an interval by continuous interpolation of any two controls.
 
