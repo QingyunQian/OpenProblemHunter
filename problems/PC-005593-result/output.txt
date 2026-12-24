@@ -1,0 +1,5 @@
+0.0001 negative eigenvalue / epsilon 388.346
+0.00001 negative eigenvalue / epsilon 376.785
+0.000001 negative eigenvalue / epsilon 375.651
+1E-7 negative eigenvalue / epsilon 375.538
+limit 375.526
