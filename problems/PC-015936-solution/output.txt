@@ -1,0 +1,4 @@
+d 3 photons 1 terms 3 accepted 3 swap success 1/81
+d 5 photons 3 terms 10 accepted 243 swap success 2/25
+d 7 photons 5 terms 11 accepted 2187 swap success 2/49
+d 9 photons 7 terms 12 accepted 19683 swap success 2/81
