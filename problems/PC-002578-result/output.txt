@@ -1,0 +1,1 @@
+exact last-one identities and capacities for all binary words through length 10
