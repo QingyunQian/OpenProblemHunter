@@ -1,0 +1,1 @@
+999 exact column exclusions, TE cutoff and quarter-wave transmission checked
