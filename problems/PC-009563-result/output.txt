@@ -1,0 +1,3 @@
+twice spin 1 coefficient 0
+twice spin 4 coefficient 4/49
+twice spin 20 coefficient 380/1771
