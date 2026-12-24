@@ -1,0 +1,6 @@
+first minimum 4.4934094579
+T 1.0 static 0.72732436 scheduled 0.72732436 gain 0.0
+T 1.5707963 static 0.78539816 scheduled 0.78539816 gain 0.0
+T 2.0 static 0.81079938 scheduled 0.78539816 gain 0.02540121
+T 3.0 static 1.17414956 scheduled 0.78539816 gain 0.38875139
+T 7.0 static 2.7396823 scheduled 0.78539816 gain 1.95428414

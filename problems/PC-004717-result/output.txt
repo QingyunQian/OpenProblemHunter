@@ -1,0 +1,4 @@
+populations 0.25 1.0
+relaxation 0.1 charge 0.09055917
+relaxation 1.0 charge 0.3995764
+relaxation 5.0 charge 0.1973139
