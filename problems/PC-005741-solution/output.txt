@@ -1,0 +1,3 @@
+256 rational points agree with the five-term expression
+published n=2,3 coefficients through k=5 verified
+strict signs for k=1..32, n=2..32 and crossing at k=0 checked
