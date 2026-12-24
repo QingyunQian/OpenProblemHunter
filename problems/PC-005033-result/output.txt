@@ -1,0 +1,2 @@
+Actual weighted norm 3/2 required norm 1 defect 1/2
+Angular sign identities passed
