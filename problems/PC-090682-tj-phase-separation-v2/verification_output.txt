@@ -1,0 +1,79 @@
+=== PC-090682 Standalone Verification (J/t >= 15/4 = 3.75) ===
+Compiler: /usr/bin/g++
+Threads:  32
+Certificate SHA-256:
+  heis_cw_certs.bin.gz        3048403 bytes  c813ad7c376e514e8fbe9ffa4d01dc4500ed27933b92db0060115b428cb4ab34
+  ladf12_d1to12.bin.gz         132867 bytes  4164a79540f81766a9b4e0ee3dcd6a63732c45ac25dca8fc9dbdc09dcac632dd
+  am_6x6_state.bin.xz         4588148 bytes  1e0da4f57491235a556409503b816ae83a3b7e7e10736e109e4ec23005582c68
+  win_4x3_cert.txt              64514 bytes  ff7f215851f291e9a008a74f6d28d5a440ed71b1a8f4dbf3d587f1012828c92a
+
+[0/4] Decompressed certificates in 0.32s
+[1/4] Compiled verifiers in 5.12s
+
+[2/4] verify_heis PASSED in 1.94s
+Verifying 22 exact-integer Collatz-Wielandt certificates...
+  PASS        t46_1_u05  kind=1  orbits= 57911  bound=101118/96000 (1.05331250)
+  PASS       t46_2a_u05  kind=1  orbits= 57911  bound=88478/96000 (0.92164583)
+  PASS       t46_2o_u05  kind=1  orbits= 57911  bound=87243/96000 (0.90878125)
+  PASS        t46_3_u05  kind=1  orbits= 57911  bound=73791/96000 (0.76865625)
+  PASS        t46_1_u02  kind=1  orbits= 57911  bound=108605/96000 (1.13130208)
+  PASS       t46_2a_u02  kind=1  orbits= 57911  bound=103153/96000 (1.07451042)
+  PASS       t46_2o_u02  kind=1  orbits= 57911  bound=102845/96000 (1.07130208)
+  PASS        t46_3_u02  kind=1  orbits= 57911  bound=97246/96000 (1.01297917)
+  PASS         lad12_b3  kind=2  orbits= 57911  bound=91524/96000 (0.95337500)
+  PASS    lad12_leg_u05  kind=2  orbits= 57911  bound=79627/96000 (0.82944792)
+  PASS     lad12_2l_u05  kind=2  orbits= 57911  bound=65249/96000 (0.67967708)
+  PASS      lad12_r_u05  kind=2  orbits= 57911  bound=76691/96000 (0.79886458)
+  PASS     lad12_lr_u05  kind=2  orbits= 57911  bound=64298/96000 (0.66977083)
+  PASS    lad12_leg_u02  kind=2  orbits= 57911  bound=86162/96000 (0.89752083)
+  PASS     lad12_2l_u02  kind=2  orbits= 57911  bound=80298/96000 (0.83643750)
+  PASS      lad12_r_u02  kind=2  orbits= 57911  bound=85078/96000 (0.88622917)
+  PASS     lad12_lr_u02  kind=2  orbits= 57911  bound=79498/96000 (0.82810417)
+  PASS  ladF12_115_0275  kind=3  orbits= 57916  bound=241941/192000 (1.26010938)
+  PASS     cor4_115_070  kind=5  orbits=    16  bound=44795/32000 (1.39984375)
+  PASS          ch16_b2  kind=4  orbits=   496  bound=44570/64000 (0.69640625)
+  PASS         ch16_u05  kind=4  orbits=   496  bound=36862/64000 (0.57596875)
+  PASS         ch16_u02  kind=4  orbits=   496  bound=40886/64000 (0.63884375)
+ALL 22 exact-integer CW certificates PASSED.
+  PASS LadF12_d= 1 (+-1)  orbits=104468  bits=16  <= 241941/192000
+  PASS LadF12_d= 2 (+-2)  orbits= 82358  bits= 8  <= 241941/192000
+  PASS LadF12_d= 3 (+-3)  orbits= 54814  bits= 8  <= 241941/192000
+  PASS LadF12_d= 4 (+-4)  orbits= 31034  bits= 8  <= 241941/192000
+  PASS LadF12_d= 5 (+-5)  orbits= 14586  bits= 0  <= 241941/192000
+  PASS LadF12_d= 6 (+-6)  orbits=  5775  bits= 0  <= 241941/192000
+  PASS LadF12_d= 7 (+-7)  orbits=  1826  bits= 0  <= 241941/192000
+  PASS LadF12_d= 8 (+-8)  orbits=   489  bits= 0  <= 241941/192000
+  PASS LadF12_d= 9 (+-9)  orbits=    96  bits= 0  <= 241941/192000
+  PASS LadF12_d=10 (+-10)  orbits=    19  bits= 0  <= 241941/192000
+  PASS LadF12_d=11 (+-11)  orbits=     2  bits= 0  <= 241941/192000
+  PASS LadF12_d=12 (+-12)  orbits=     1  bits= 0  <= 241941/192000
+ALL 2^24 = 16777216 states of LadF12 CERTIFIED <= 241941/192000.
+
+[3/4] verify_am PASSED in 1.64s
+6x6 open-rectangle mirrored state: rk=64 D=199784 rx=1
+  <psi|psi>   in [0.9997375364, 0.9997375365]
+  <psi|H|psi> in [44.4307381487, 44.4307381494]
+  E_6x6       in [44.4424026613, 44.4424026625]
+  LadF12      <= 1.2601093751 (241941/192000)
+  CorF4       <= 1.3998437501 (44795/32000)
+  CERTIFIED: a_m >= 1.1675798539 (for all L = 4*(m+1) >= 12)
+
+[4/4] verify_4x3 PASSED in 34.95s
+Loaded certificate: J0=3750/1000 a0=1167579/1000000 Q=10000000 tel=246 opP=159 opT=233
+  sr1=PASS  hbs=PASS  sr2=PASS  caps=(23812446,17022016)<=37500000  hbud/hmu/gok=PASS  telescoping=PASS  opP(4095)=0
+  PASS ne= 0: exact 0 (diag in [0.00000000, 0.00000000])
+  PASS ne=12: exact 0 (rho_pb=0, opP=0, tel=0, Mobius sum=0; iv=[-4.24e-14, 4.44e-14])
+  PASS ne= 1  Dfull=   12  max_block=   4  min_gershgorin_margin=1.000e-08
+  PASS ne= 2  Dfull=  132  max_block=  22  min_gershgorin_margin=1.000e-08
+  PASS ne= 3  Dfull=  660  max_block= 166  min_gershgorin_margin=1.000e-08
+  PASS ne= 4  Dfull= 2970  max_block= 393  min_gershgorin_margin=1.000e-08
+  PASS ne= 5  Dfull= 7920  max_block=1984  min_gershgorin_margin=1.000e-08
+  PASS ne= 6  Dfull=18480  max_block=2368  min_gershgorin_margin=1.000e-08
+  PASS ne= 7  Dfull=27720  max_block=6960  min_gershgorin_margin=1.000e-08
+  PASS ne= 8  Dfull=34650  max_block=4409  min_gershgorin_margin=1.000e-08
+  PASS ne= 9  Dfull=27720  max_block=6972  min_gershgorin_margin=1.000e-08
+  PASS ne=10  Dfull=16632  max_block=2124  min_gershgorin_margin=1.000e-08
+  PASS ne=11  Dfull= 5544  max_block=1408  min_gershgorin_margin=1.000e-08
+ALL 4x3 SECTORS (n_e = 0..12) CERTIFIED STRICTLY POSITIVE! (min margin = 1.000e-08)
+
+=== ALL CHECKS PASSED in 43.97s (J/t >= 15/4 = 3.75, a_m >= 1167579/1000000) ===
