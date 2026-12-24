@@ -1,0 +1,56 @@
+=== 1. EXACT 3x3 TORUS ENUMERATION ===
+L=3, K=(log 3)/2 ref match: neighbors=0.165967, opp_corners=0.111507
+  K=0.5493, |E|=2: E[V]=0.138737, E[V^2]=0.019990, E[V^3]=0.002979, Var/E^2=0.038522, -log(E[V])/3=0.658391 <= E[-log V]/3=0.664938
+  K=0.5493, |E|=4: E[V]=0.039731, E[V^2]=0.001732, E[V^3]=0.000081, Var/E^2=0.097016, -log(E[V])/3=1.075207 <= E[-log V]/3=1.091672
+  K=1.0000, |E|=2: E[V]=0.005412, E[V^2]=0.000037, E[V^3]=0.000000, Var/E^2=0.257719, -log(E[V])/3=1.739706 <= E[-log V]/3=1.789378
+  K=1.0000, |E|=4: E[V]=0.000384, E[V^2]=0.000000, E[V^3]=0.000000, Var/E^2=0.775680, -log(E[V])/3=2.621207 <= E[-log V]/3=2.775203
+  K=1.5000, |E|=2: E[V]=0.000206, E[V^2]=0.000000, E[V^3]=0.000000, Var/E^2=0.593422, -log(E[V])/3=2.829408 <= E[-log V]/3=2.979405
+  K=1.5000, |E|=4: E[V]=0.000005, E[V^2]=0.000000, E[V^3]=0.000000, Var/E^2=1.470401, -log(E[V])/3=4.072474 <= E[-log V]/3=4.522033
+  Theorem 1b asymmetric channel (theta=0.3): c(+,-)=0.296739, c(-,+)=0.274189; affine identity, p=1,2 Holder, and Maclaurin all PASS.
+
+=== 2. ALGEBRAIC IDENTITIES (THEOREM 1 & 1b) ===
+  Binomial identity max rel error (150-digit Decimal, d=0..6, 6 K values): 1.87e-48
+  3-class KL/Gibbs variational identity max err: 4.44e-16 (20x200 competitors OK)
+  Generalized Holder decoupling verified (30 trials, max nonnegative gap=0.3536)
+  Step 9 constant identity e^{p kappa} ((1+m)/(1-m))^{p/2} = (1-m)^{-p}: PASS (rel err < 1e-100)
+  tau_K >= 2K - log 3 verified for K in [0.55, 10.0] (K_min_dual=0.549306)
+
+=== 3. THEOREM 2 PHASE DIAGRAM (150-DIGIT DECIMAL + GRID CHECKS) ===
+  K_c                = 0.440686793510
+  K_3br (p=1, k=ln2) = 0.475094919544 (closed form match err=4.32e-49)
+  K_3br (p=2, 2k=ln2)= 0.446414194067
+  C_0 = sup log(1+s)/sqrt(s) = 0.8047423425 at s* = 3.92155381
+  Thresholds (K, p): a_0 < a* < a_1, and gap at a*:
+    K= 0.4500 p=1: m=0.7493 kap=0.4122 tau=0.0370 | a-=0.14511, a0=0.16292, a*=0.17959, a1=0.20006 | hs(a*)/(2p*tau)=0.948838
+    K= 0.4500 p=2: m=0.7493 kap=0.4122 tau=0.0370 | a-=0.11562, a0=0.14959, a*=0.17959, a1=0.22462 | hs(a*)/(2p*tau)=0.899747
+    K= 0.4700 p=1: m=0.8520 kap=0.6470 tau=0.1149 | a-=0.25261, a0=0.30649, a*=0.35522, a1=0.42239 | hs(a*)/(2p*tau)=0.920495
+    K= 0.4751 p=1: m=0.8660 kap=0.6931 tau=0.1344 | a-=0.26888, a0=0.33157, a*=0.38791, a1=0.46731 | hs(a*)/(2p*tau)=0.915037
+    K= 0.6000 p=1: m=0.9736 kap=1.4774 tau=0.5783 | a-=0.55268, a0=0.58427, a*=0.78289, a1=1.18614 | hs(a*)/(2p*tau)=0.830018
+    K= 1.0000 p=1: m=0.9993 kap=3.2688 tau=1.7277 | a-=0.60385, a0=0.66118, a*=1.05706, a1=2.63442 | hs(a*)/(2p*tau)=0.700625
+    K= 1.0000 p=2: m=0.9993 kap=3.2688 tau=1.7277 | a-=0.23123, a0=0.59107, a*=1.05706, a1=4.99540 | hs(a*)/(2p*tau)=0.605804
+    K= 2.0000 p=1: m=1.0000 kap=7.3062 tau=3.9634 | a-=0.18053, a0=0.59927, a*=1.08493, a1=5.72347 | hs(a*)/(2p*tau)=0.594779
+    K= 5.0000 p=1: m=1.0000 kap=19.3069 tau=9.9999 | a-=0.00113, a0=0.53723, a*=1.03589, a1=14.42682 | hs(a*)/(2p*tau)=0.535902
+    K= 5.0000 p=2: m=1.0000 kap=19.3069 tau=9.9999 | a-=0.00000, a0=0.52741, a*=1.03589, a1=28.85364 | hs(a*)/(2p*tau)=0.517951
+    K=10.0000 p=1: m=1.0000 kap=39.3069 tau=20.0000 | a-=0.00000, a0=0.51795, a*=1.01763, a1=28.85390 | hs(a*)/(2p*tau)=0.517634
+  Non-self-averaging K=0.46: [a1^(1), a1^(2)) = [0.3233, 0.3781), at mid a=0.3507: 2*Lam(1)-Lam(2) >= 0.011040 > 0
+  Non-self-averaging K=0.7: [a1^(1), a1^(2)) = [1.5945, 2.6610), at mid a=2.1278: 2*Lam(1)-Lam(2) >= 0.359262 > 0
+  Non-self-averaging K=1.5: [a1^(1), a1^(2)) = [4.2145, 8.3689), at mid a=6.2917: 2*Lam(1)-Lam(2) >= 1.439751 > 0
+  Non-self-averaging K=5.0: [a1^(1), a1^(2)) = [14.4268, 28.8536), at mid a=21.6402: 2*Lam(1)-Lam(2) >= 4.999955 > 0
+  Theorem 2 Parts 1 & 4 elementary inequalities and 401x401 grid checks: ALL PASS
+  Theorem 2 Part 5 (low-T droplet & high-p multifractal checks):
+    K=10.0, a=0.5: pure=19.65, hs=20.35, coex=40.00, droplet in [4.6324, 4.6889], ratio I_ann/I_q <= 0.2386
+    K=10.0, a=1.0: pure=39.31, hs=20.69, coex=40.00, droplet in [7.8785, 7.9915], ratio I_ann/I_q <= 0.2033
+    K=20.0, a=1.0: pure=79.31, hs=40.69, coex=80.00, droplet in [9.3221, 9.3778], ratio I_ann/I_q <= 0.1182
+    K=1.0, a=1.0, p=  10: Lam(p) in [6.3975, 7.6987], Lam(p)/(2a log p) in [1.389, 1.672]
+    K=1.0, a=1.0, p=  50: Lam(p) in [9.6164, 10.9176], Lam(p)/(2a log p) in [1.229, 1.395]
+    K=1.0, a=1.0, p= 200: Lam(p) in [12.3890, 13.6902], Lam(p)/(2a log p) in [1.169, 1.292]
+    K=1.0, a=1.0, p=1000: Lam(p) in [15.6079, 16.9090], Lam(p)/(2a log p) in [1.130, 1.224]
+    K=10.0, a=10.0 (half-stripe regime): hs=26.9315 < droplet_lb=32.7330 < coex=40.0000
+
+=== 4. COROLLARY (SMALL-r LOWER-TAIL RATE ASYMPTOTIC) ===
+  r=0.1000 (p=  20): sup(Lam-pr) >= 6.3919, 2a*log(w_lb/(2r))=6.3919, 2a*log(w_ub/(2r))=7.0850, diff_lb=-0.00000
+  r=0.0200 (p= 100): sup(Lam-pr) >= 9.6107, 2a*log(w_lb/(2r))=9.6107, 2a*log(w_ub/(2r))=10.3039, diff_lb=+0.00000
+  r=0.0050 (p= 400): sup(Lam-pr) >= 12.3833, 2a*log(w_lb/(2r))=12.3833, 2a*log(w_ub/(2r))=13.0765, diff_lb=+0.00000
+  r=0.0010 (p=2000): sup(Lam-pr) >= 15.6022, 2a*log(w_lb/(2r))=15.6022, 2a*log(w_ub/(2r))=16.2953, diff_lb=+0.00000
+
+ALL VERIFICATION CHECKS PASSED.
