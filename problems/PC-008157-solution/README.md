@@ -4,7 +4,7 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 ## A uniform gap for both periodically restarted hard-square trees
 
-**Full solution.** Neither sequence converges. For every positive depth the admissible fixed-point bounds are at most 0.115 for every fixed compass ordering and every fixed relative ordering with arbitrary root order. Independently, a 23-state certificate gives $`\lambda_c\ge0.117`$. The obstruction compares the first nine levels of a block with its last seven levels on a straight ray.
+**Full solution.** Neither sequence converges to the hard-square singularity. The question of a different limit is left open. For every positive depth the admissible fixed-point bounds are at most 0.115 for every fixed compass ordering and every fixed relative ordering with arbitrary root order. Independently, a 23-state certificate gives $`\lambda_c\ge0.117`$. The obstruction compares the first nine levels of a block with its last seven levels on a straight ray.
 
 The checker uses only integer arithmetic. The root really is restarted with all four children, as in Example 8.8. The proof distinguishes admissible effective weights from rational continuation past a pole.
 
