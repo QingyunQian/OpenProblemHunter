@@ -1,4 +1,8 @@
-# A combinatorial criterion on the uncovered response cube
+# A structural reduction and an exact dual test
+
+The general dual test below still solves a linear problem separately for each basis, with one unknown per uncovered vertex before contraction. Rephrasing it as a trade problem does not by itself give the structural characterization asked for. I claim a partial result. The layer rule below handles an infinite subclass directly from the pattern.
+
+## Dual formulation
 
 Form the binary cube with one bit per local pair of rays, grouped into sites. A row of the basis covers the subcube fixing the bits it specifies. Call the remaining vertices holes. There are holes because the disjoint subcubes cover a fraction equal to the number of rows divided by $`2^n`. Orthogonality on qubits means any two rows clash in at least one paired column.
 
@@ -21,9 +25,24 @@ For the integer bound subtract the base color. If a nonzero real solution exists
 
 For the exchange formulation, a coloring preserves total color under every trade. Conversely if only constants exist, the real span of the trade vectors contains every difference of two unit coordinate vectors by orthogonal complementation. Since entries are integral the combinations can be taken rational. Clear denominators and reverse negative trades. A finite list of trades can be executed in any fixed order by initially borrowing enough tokens to cover every intermediate deficit. Its net change is exactly the stipulated batch transfer. This proves both directions using only the orthogonality pattern with its local pairing.
 
-## Examples
+## A structural rule for layers
 
-The accompanying integer/rational check constructs Generalized Shifts by the standard cyclic word. For three parties all 32 holes are joined. For five there are 26,624 holes and 7,924 contracted components. Even imposing cyclic invariance leaves six free color parameters including constants. The program verifies a nonconstant coloring directly against the original squares. This recovers the known facet and nonfacet examples and illustrates why the second rule matters.
+Split the sites into two nonempty parts. Suppose distinct outer words $`a` (the first-part projections of the rows) are pairwise orthogonal. Group all rows with the same $`a`. Let $`B_a` be their inner words. Write $`s` for the number of outer sites and $`t` for the number of inner sites. Call the outer list complete if it has $`2^s` words and the layer $`a` complete if $`|B_a|=2^t`. Use the common ambient list of settings on the inner sites, including those used only by other layers. The following rule needs no enumeration of the full response cube.
+
+* If the outer list is incomplete, the inequality is not a facet.
+* If at least two layers are incomplete, the inequality is not a facet.
+* For complete outer coverage and exactly one incomplete layer, the codimension is exactly that of the incomplete layer's tight face on the inner sites with the common setting list. In particular a facet there survives adjoining any such complete layers.
+* Complete coverage at both levels would span the whole Hilbert space, excluded here.
+
+Indeed each outer word has its own disjoint response subcube $`A_a`. The slack of the outer list alone vanishes on all saturating tables. When nonzero, it can be multiplied by **any** separately affine function on the inner sites, giving at least two independent vanishing functions. Also for each deficient layer the literal indicator of $`A_a` times the inner slack is a nonzero vanishing function, independent across layers by disjoint supports. Here counts test coverage exactly by disjointness and equal subcube sizes.
+
+For the remaining case all holes lie in $`A_a` times the inner holes of the unique deficient layer. Any separately affine function supported there must factor as the literal indicator of $`A_a` times an inner separately affine function. At one outer site it is zero on the entire opposite half cube for the specified setting. Its affine expansion at that site thus has zero coefficients on all other settings and is proportional to the required literal. Iterate over the outer sites. The inner factor has precisely the original inner vanishing conditions. This gives a linear isomorphism of vanishing spaces, proving equality of codimensions. The argument also applies recursively when the pattern admits several such splits.
+
+For example, use any number of outer computational-basis sites, attach three-party Shifts to one outer string and complete computational inner bases to every other outer string, using settings already present in Shifts. This is a proper UPB. Any product extension has nonzero overlap with some outer string and would need to be orthogonal to the corresponding entire inner set, impossible. The result is a facet by the known three-party case. Replacing a second complete layer by Shifts preserves unextendibility but destroys the facet. These conclusions use only layer counts and the one fixed inner case.
+
+## Known examples
+
+The accompanying integer/rational check constructs Generalized Shifts by the standard cyclic word. For three parties all 32 holes are joined. For five there are 26,624 holes and 7,924 contracted components. Even imposing cyclic invariance leaves six free color parameters including constants. The program verifies a nonconstant coloring directly against the original squares. The three-party facet and five-party nonfacet are known from Example 5 of [arXiv:1205.3076](https://arxiv.org/abs/1205.3076). These tests reproduce them and illustrate why the second square rule matters.
 
 ## Contributor
 

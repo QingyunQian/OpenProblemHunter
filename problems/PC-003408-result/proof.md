@@ -1,6 +1,8 @@
-# A uniform closed-loop cutoff theorem
+# A phase-covariant cutoff theorem
 
-Let $`n=a^\dagger a`. Take unobserved photon loss $`\sqrt\kappa a` with $`\kappa>0`, homodyne measurement of $`\sqrt\eta n` with $`\eta>0`, and feedback Hamiltonian
+This is a partial result. The QND measurement is of photon number, although loss itself changes photon number. The monitoring instrument, photon-loss dynamics and population-controlled phase evolution are covariant under number rotations. The jump operator itself acquires an irrelevant phase. No field quadrature is measured or fed back. The control cannot affect populations or the vacuum convergence rate. Noncommuting monitoring or control, in particular quadrature homodyne measurement with linear feedback, remains open in this analysis.
+
+Let $`n=a^\dagger a`. Take unobserved photon loss $`\sqrt\kappa a` with $`\kappa>0`, diffusive QND measurement with coupling $`\sqrt\eta n` with $`\eta>0`, and feedback Hamiltonian
 
 ```math
 H_t=n h(\mathrm{diag}\,\rho_t),\qquad |h|\le B,\qquad |h(p)-h(q)|\le L\|p-q\|_1.
@@ -46,7 +48,17 @@ Under loss,
 
 Cauchy–Schwarz and $`\sup_t t e^{-\kappa t/2}=2/(e\kappa)` prove the bound above. No cutoff norm of the Hamiltonian occurs.
 
-Finally $`W_1(\mathcal L(\rho_t),\delta_{\rm vac})\le2\sqrt{\langle n\rangle_0}\,e^{-\kappa t/2}` by the vacuum overlap bound and Jensen. It holds on every cutoff with the same right side since conditioning on lower initial numbers only decreases the mean. The uniform estimate and triangle inequality transfer it to the infinite model. This is stability of the vacuum, not a claim for arbitrary unbounded feedback laws.
+Finally $`W_1(\mathcal L(\rho_t),\delta_{\rm vac})\le2\sqrt{\langle n\rangle_0}\,e^{-\kappa t/2}` by the vacuum overlap bound and Jensen. It holds on every cutoff with the same right side since conditioning on lower initial numbers only decreases the mean. The uniform estimate and triangle inequality transfer it to the infinite model. The posterior rotation preserves distance to the vacuum for every record. This rate arises from open-loop loss alone.
+
+## Sharpness for uniform-in-time comparison
+
+For $`M>0` and $`N^r>M` take $`p=M/N^r` and the unit vector
+
+```math
+|\psi\rangle=\sqrt{1-p}|0\rangle+\sqrt p|N\rangle .
+```
+
+Its moment is $`M`. At time zero the two laws are point masses. The normalized projection has trace-norm error $`2\sqrt p`. In fact **any** initial output supported in the truncated ladder is at least this far, even if randomized. To see this, let $`P_+` be the positive eigenprojection of $`|\psi\rangle\langle\psi|-|0\rangle\langle0|` on the two-dimensional span, zero elsewhere. Its compression to the truncated space is a nonnegative multiple of $`|0\rangle\langle0|`, hence its expectation is maximized there by the vacuum. The variational trace-norm bound for trace-zero differences against $`P_+` gives the same lower bound for every cutoff state. Taking the expectation against any initial cutoff law preserves it. Together with the upper estimate this gives the sharp power in the time-uniform problem. It does not assert optimality for positive burn-in times.
 
 ## Contributor
 

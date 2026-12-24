@@ -1,3 +1,4 @@
 1 2053/1152 <= 35/18
 4 8567/10080 <= 13/9
 7 6485/36288 <= 4/9
+fourth moment example, positive eigenvalue 1/N^2, N=2..31

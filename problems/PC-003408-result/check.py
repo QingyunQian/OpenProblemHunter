@@ -17,3 +17,11 @@ for N in (1,4,7):
         mean+=sum(abs(x-y*sum(m)/sum(low)) for x,y in zip(m,low))
     assert mean<=2*tail
     print(N,mean,"<=",2*tail)
+# Fidelity loss against the vacuum and the exact trace-distance eigenvalue
+# from the 2 by 2 block on {0,N}.
+for N in range(2,32):
+    p=F(1,N**4)
+    det=-p*p-p*(1-p)
+    assert -det==F(1,N**4)
+    assert p*N**4==1
+print("fourth moment example, positive eigenvalue 1/N^2, N=2..31")

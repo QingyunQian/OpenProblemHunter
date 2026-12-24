@@ -71,3 +71,24 @@ def test(n):
         print("verified colors",sorted(set(col.values()))[:12])
 test(3)
 test(5)
+# Check layer reduction for an outer binary site and two inner sites.
+# Inner patterns here are test orthogonal lists, not assumed unextendible.
+from fractions import Fraction as Q
+def codim(covered):
+    basis={}
+    for row in covered:
+        v=list(map(Q,row))
+        for i in sorted(basis):
+            v=[a-v[i]*b for a,b in zip(v,basis[i])]
+        if any(v):
+            j=next(k for k,a in enumerate(v) if a)
+            basis[j]=[a/v[j] for a in v]
+    return len(covered[0])-len(basis)
+def vec(a,b):
+    return [1,a,b,a*b]
+full=[vec(a,b) for a,b in product([0,1],repeat=2)]
+for m in (1,2,3):
+    for t in (1,2,3,4):
+        rows=[v+[x*c for c in v] for x,g in enumerate((full[:m],full[:t])) for v in g]
+        assert codim(rows)==codim(full[:m])+codim(full[:t])
+print("layer codimensions checked for 12 pairs of orthogonal test lists")

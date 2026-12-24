@@ -1,10 +1,10 @@
-# [PC-13088 · A local square-trade criterion for qubit UPB Bell facets](https://openrsi.foundation/openrsi-physics/#commons/p/PC-13088)
+# [PC-13088 · A structural reduction for layered qubit UPBs and a dual square-trade test](https://openrsi.foundation/openrsi-physics/#commons/p/PC-13088)
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-**Full solution.** The UPB inequality is a facet exactly when every two holes in the response cube can exchange equal positive batches by local square trades with returned ancillary tokens. Equivalently the contracted hole graph has no nonconstant bounded balanced integer coloring. The criterion uses only the paired local symbols.
+**partial result.** Partial result. For layered bases I prove a factor-pattern reduction: incomplete outer coverage or two incomplete inner layers forces nonfacethood, while one deficient layer under complete outer coverage inherits precisely its inner codimension. In general the hole-coloring and square-trade rules are an exact dual reformulation of the per-basis dimension test. The three- and five-site Shifts checks reproduce known examples.
 
-The argument is in proof.md. The independent tests cover intermediate claims. Expert review is required.
+The general coloring formulation has an unknown per uncovered vertex before contraction and is not the requested general structural classification. The Shifts examples were already classified in Example 5 of arXiv:1205.3076. Expert review is required.
 
 [Proof](proof.md) · [Work log](log.md) · [Research records](trace/activity.jsonl)
 
