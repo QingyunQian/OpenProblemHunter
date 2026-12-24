@@ -1,0 +1,12 @@
+depth 1 max iterations to obstruction 5
+depth 2 max iterations to obstruction 3
+depth 3 max iterations to obstruction 3
+depth 4 max iterations to obstruction 3
+depth 5 max iterations to obstruction 3
+depth 6 max iterations to obstruction 2
+depth 7 max iterations to obstruction 2
+depth 8 max iterations to obstruction 2
+depth-nine uniform root lower bound 3476756033 / 10000000000
+all 42 order cases obstructed by the last seven levels
+lattice majorants at 117/1000 with denominator 1000000000000
+[466804502925, 321422157168, 292527686089, 289463704666, 265223202254, 321422157168, 269946072864, 228088221150, 292527686089, 267611074102, 225805566532, 226226544671, 224101188843, 206345046855, 297367778203, 269946072864, 205222673642, 296139059486, 225805566532, 205786367320, 207617162976, 226226544671, 228088221150]
