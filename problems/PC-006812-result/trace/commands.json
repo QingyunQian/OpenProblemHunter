@@ -1,0 +1,30 @@
+{
+  "problem": "PC-6812",
+  "items": [
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 1010,
+      "command": "cat >next25/6812.txt <<'\"'ENDDATA'\nOptimal adaptive diffraction masks and a strict finite-dose Bayes risk gap\nfull solution | An explicitly chosen weak-phase ensemble, with exact sequential optimality over phase-only masks and a quantitative gap to independent uniform random masks at every dose.\nFor two pixels with relative phase equally likely to be \"'$'\"\\\\pm\\\\delta\"'$, optimal mean squared error after $m$ electrons is $'\"\\\\delta\"'^2'\"\\\\cos\"'^{2m}'\"\\\\delta\"'$. Every nonadaptive schedule is strictly worse for $m'\"\\\\ge2\"'$. The gain over random masks has an explicit exponential lower bound.\nThe TEM retrieval work motivates the geometry. I specialize binary Bayesian measurement to the available Fourier ports and derive the mask recursion, strict open-loop obstruction and random-risk certificate. I found no earlier Commons solution.\n2408.10590\nA finite Bayesian example with an informative prior. No universal advantage is asserted for unknown continuous images. The detector is ideal and the phase is estimated on a fixed unwrapped weak interval.\n## Physical likelihood and loss\n\nLet $X='\"\\\\pm1\"'$ with equal probabilities and fix $0<'\"\\\\delta\\\\le0.2\"'$ radian. Uniform illumination of two pixels, with object relative phase $X'\"\\\\delta\"'$ and pre-mask relative phase $-'\"\\\\theta\"'$, gives port $Y='\"\\\\pm1\"'$ in the fixed two-point Fourier plane with\n$$'\"\\\\Pr(Y=y|X=x)=\\\\tfrac12[1+y(c\\\\cos\\\\theta+x s\\\\sin\\\\theta)],\\\\quad(c,s)=(\\\\cos\\\\delta,\\\\sin\\\\delta).\"'$$\nBoth pixels interact with the object. Only this incident phase is changed. At a given count history let $r=E[X|'\"\\\\mathrm{history}]\"'$. Use posterior mean $'\"\\\\delta r\"'$ since the remaining mean square risk is $'\"\\\\delta\"'^2(1-r''^2)$. All mask settings are available to the estimator in both comparisons.\n\n## One-step equality determines the entire experiment\n\nWrite $a=c'\"\\\\cos\\\\theta\"'$, $b=s'\"\\\\sin\\\\theta\"'$, $D=1-(a+rb)''^2$. Bayes'\"' update is\n\"'$$r_y='\"\\\\frac{r+y(ar+b)}{1+y(a+rb)}.\"'$$\nFor $|r|<1$, $D>0$. Total variance gives\n$$'\"\\\\frac{\\\\mathbb E(1-r_Y\"'^2)}{1-r''^2}\n=1-'\"\\\\frac{(1-r\"'^2)b''^2}{D}\n=c''^2+s''^2'\"\\\\frac{(s\\\\cos\\\\theta-r c\\\\sin\\\\theta)\"'^2}{D}.$$\nAt an already certain posterior no risk remains. Otherwise choose $('\"\\\\cos\\\\theta,\\\\sin\\\\theta)\"'$ proportional to $(rc,s)$, which sets the square to zero. Thus every protocol contracts expected risk by at most the stated factor in the sense of a lower bound $c''^2$ on the ratio, and feedback realizes equality at each history. Iteration proves the optimum.\n\nEquality at dose one requires $'\"\\\\theta=\\\\pi/2\"'$ modulo port exchange, leading to posterior means $'\"\\\\pm s\"'$. Their next equality settings differ even modulo $'\"\\\\pi\"'$. Hence no predetermined sequence can achieve equality for $m'\"\\\\ge2\"'$, including mixtures over sequences. This also shows an advantage of dependence on the first count separately from choosing a clever first mask.\n\n## Matched random baseline\n\nIndependent uniform pixel phases give independent uniform relative angles. Since $D'\"\\\\le1\"'$, averaging the square gives a one-step ratio at least $c''^2+s''^2(s''^2+r''^2c''^2)/2$. At the first step the exact average is $1-s''^2/(1+s)$, obtained by integrating $'\"\\\\sin\"'^2'\"\\\\theta/(1-c\"'^2'\"\\\\cos\"'^2'\"\\\\theta)\"'$ with the tangent substitution. Consequently the ratio of random to optimal risks is bounded below by\n$$'\"\\\\left(1+\\\\frac{s\"'^3}{(1+s)c''^2}'\"\\\\right)\\\\left(1+\\\\frac{s\"'^4}{2c''^2}'\"\\\\right)\"'^{m-1}.$$\nThe bound uses identical prior, count budget and diffraction sampling. It allows the baseline optimal processing of the full record. The script sums the entire adaptive outcome tree at modest dose, checks the random first step independently and prints the guaranteed gap.\n%%\nfrom math import sin,cos,pi,atan2\nfor delta in [.05,.1,.2]:\n    c,s=cos(delta),sin(delta)\n    def update(r,t):\n        a,b=c*cos(t),s*sin(t)\n        for y in (1,-1):\n            q=1+y*(a+r*b)\n            yield q/2,(r+y*(a*r+b))/q\n    states=[(1,0)]\n    for m in range(1,13):\n        states=[(p*q,h) for p,r in states for q,h in update(r,atan2(s,r*c))]\n        check(abs(sum(p*(1-r*r) for p,r in states)-c**(2*m))<1e-11)\n    n=4096\n    avg=sum(p*(1-r*r) for j in range(n) for p,r in update(0,2*pi*j/n))/n\n    check(abs(avg-1+s*s/(1+s))<1e-12)\n    print('\"'phase %.2f, dose 100, ratio bound %.7f'%(delta,avg/c**2*(1+s**4/(2*c*c))**99))\n\nENDDATA\nrr 'cat >next25/6812.txt' <next25/6812.txt\""
+    },
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 488,
+      "command": "cat >next25/sources-6812.json <<'\"'ENDDATA'\n[\n  {\n    \\\"url\\\": \\\"https://arxiv.org/abs/2408.10590\\\",\n    \\\"heading\\\": \\\"[2408.10590] Retrieval of phase information from low-dose electron microscopy experiments: are we at the limit yet?\\\"\n  }\n]\nENDDATA\nrr 'cat >next25/sources-6812.json' <next25/sources-6812.json\""
+    },
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 4498,
+      "command": "srv [cpu] '\"'cd [task directory]; export OPENBLAS_NUM_THREADS=1; nice -n 15 bash -se' <<'SERVER'\ncd next25\ntest -s 6812.events;python3 assemble.py build 6812\nSERVER\n\"",
+      "output": {
+        "text": "6812 -IB phase 0.05, dose 100, ratio bound 1.0004289\nphase 0.10, dose 100, ratio bound 1.0058972\nphase 0.20, dose 100, ratio bound 1.0909368\n\n6812 -IOB phase 0.05, dose 100, ratio bound 1.0004289\nphase 0.10, dose 100, ratio bound 1.0058972\nphase 0.20, dose 100, ratio bound 1.0909368\n\n",
+        "truncated": false
+      }
+    }
+  ]
+}
