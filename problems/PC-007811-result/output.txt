@@ -6,3 +6,9 @@
 [0, 1, 3, 7] 3 [3, 6, 3, 0] pred 2.2228303777 fit 2.2228303777
 [0, 1, 3, 7] 4 [1, 7, 3, 1, 0] pred 2.0416347819 fit 2.0416347819
 [0, 1, 3, 7] 6 [0, 3, 6, 3, 0, 0, 0] pred 1.8877100527 fit 1.8877100527
+finite singletons, two square fits 1.1045419702 0.8425265014 1.3163863015
+areas [1] prediction 2.0000000000 refit 2.0000000000
+areas [4] prediction 2.5658448862 refit 2.5658448862
+areas [9] prediction 2.8712208173 refit 2.8712208173
+areas [16] prediction 2.9653259438 refit 2.9653259438
+areas [7, 9] prediction 2.0657508284 refit 2.0657508284

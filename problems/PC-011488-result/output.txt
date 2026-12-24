@@ -6,3 +6,12 @@ CDEF 1 1.0
 CDEF 2 1.0
 CE 1 0.0
 CE 2 0.0
+bounded, diagonal obstruction ABCDBAEF (True, False)
+bounded, diagonal obstruction ABAB (False, True)
+bounded, diagonal obstruction ABCABC (True, False)
+bounded, diagonal obstruction AAB (False, True)
+AAB 1 mean signed jumps 0.5 target 1/2
+AAB 2 mean signed jumps 1.25 target 5/4
+AAB 3 mean signed jumps 2.0 target 2
+AAB 4 mean signed jumps 2.75 target 11/4
+AAB 5 mean signed jumps 3.5 target 7/2

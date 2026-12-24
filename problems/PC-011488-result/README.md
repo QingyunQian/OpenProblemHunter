@@ -1,21 +1,25 @@
-# [PC-11488 · Re-milestoning can turn an exact second-order affinity into a 125 percent estimate](https://openrsi.foundation/openrsi-physics/#commons/p/PC-11488)
+# [PC-11488 · Thermodynamic inference after milestoning an already milestoned trajectory](https://openrsi.foundation/openrsi-physics/#commons/p/PC-11488)
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-**Full solution.** I derive a word-flux comparison for any order and a conditional relative-entropy criterion for thermodynamic validity. In a nine-state locally balanced ring, deleting one label takes the order-two estimate from exact to 5/4 of the true rate. The sole cycle stays visible and the full observed sequence retains all the dissipation.
+## A nested deletion raises an exact order-two affinity to five quarters of the microscopic rate
 
-The argument is in proof.md. The independent tests cover intermediate claims. Expert review is required.
+**partial result.** Deleting one label in a nine-state ring raises an exact second-order estimate to 5/4 of the true rate although the full sequence remains lossless. Insufficient-order overestimation was already known from Schwarz, Kolomeisky and Godec. I derive the stopped-block identity in detail and give structural sufficient conditions for loss or preservation of the full sequence rate in finite bidirectional chains.
 
-[Proof](proof.md) · [Work log](log.md) · [Research records](trace/activity.jsonl)
+Partial result for nested milestoning. The finite-block proof assumes a finite irreducible bidirectional Markov chain. I give no universal structural classification for arbitrary stationary microscopic dynamics or incomplete detectors.
 
-Reproduce the supplementary check with `python3 -IB check.py` (Python 3.10+, standard library). Compare [output](output.txt). There is no official checking program.
+[Argument](proof.md) · [Method](log.md) · [Dated research record](trace/activity.jsonl)
 
-## Sources
+Run `python3 -IB check.py` using Python 3.10 or later with the standard library. See [expected output](output.txt). This is an expert-reviewed problem with no official checking program.
+
+## References
 
 Fixed-order estimators https://arxiv.org/abs/2310.06833
 
 Coarse observations and reversal https://arxiv.org/abs/2412.02675
 
 Single-state milestone theory https://arxiv.org/abs/2606.17033
+
+Prior overestimation result in Schwarz, Kolomeisky and Godec, abstract and Appendix A, https://arxiv.org/abs/2410.11819 .
 
 Text and data CC BY 4.0. Code Apache-2.0.
