@@ -1,0 +1,4 @@
+6 spacing 21.8003279 shift 0.0003279 max error 0.0014323
+12 spacing 41.0003322 shift 0.0003322 max error 0.0014312
+24 spacing 79.4003331 shift 0.0003331 max error 0.0014307
+48 spacing 156.2003334 shift 0.0003334 max error 0.0014281
