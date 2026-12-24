@@ -1,0 +1,23 @@
+{
+  "problem": "PC-5743",
+  "items": [
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 490,
+      "command": "cat >next25/sources-5743.json <<'\"'ENDDATA'\n[\n  {\n    \\\"url\\\": \\\"https://arxiv.org/abs/2312.08440\\\",\n    \\\"heading\\\": \\\"[2312.08440] \"'$S$-matrix positivity without Lorentz invariance: a case study\"\n  },\n  {\n    \"url\": \"https://arxiv.org/abs/2509.21667\",\n    \"heading\": \"[2509.21667] Coherence and Quantum Stability of Relativistic Superfluid States\"\n  }\n]\nENDDATA\nrr '\"'cat >next25/sources-5743.json' <next25/sources-5743.json\""
+    },
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 6175,
+      "command": "srv [cpu] '\"'cd [task directory]; export OPENBLAS_NUM_THREADS=1; nice -n 15 bash -se' <<'SERVER'\ncd next25\ntest -s 5743.events;python3 assemble.py build 5743\nSERVER\n\"",
+      "output": {
+        "text": "5743 -IB angular convolution and four-leg damping budget checked\n\n5743 -IOB angular convolution and four-leg damping budget checked\n\n",
+        "truncated": false
+      }
+    }
+  ]
+}
