@@ -1,8 +1,8 @@
 # A Maxwell aperture with one retained singular function that needs every propagating lane
 
-An exact mode-count criterion for prescribed isolated single-mode guides, with a continuous-aperture family requiring arbitrarily many additional modes.
+An exact mode-count criterion for prescribed isolated single-mode guides (non-mixing couplers with diagonal transfer), with a continuous-aperture family requiring arbitrarily many additional modes under that non-mixing restriction (partial result).
 
-For each $`m\ge2`$ the target has $`C=1`$, yet all m propagating paths are necessary and sufficient. The retained function can be transmitted exactly at unit power. A second rank-one example shows that even a discarded singular-value tail is unnecessary for large overhead.
+When couplers are restricted to isolated, non-mixing waveguides (diagonal transfer in the lane basis), for each $`m\ge2`$ the target $`D=\tfrac12 I+\tfrac12 P`$ has $`C=1`$ retained singular mode yet all $`m`$ propagating lanes ($`m-1`$ additional modes) are necessary and sufficient, with exact unit-power transmission on the retained function. A second rank-one example ($`D=P`$) shows that even a discarded singular-value tail is unnecessary for $`m-1`$ overhead among diagonal transfers. By contrast, when couplers are allowed to mix lanes laterally, $`T=P`$ already satisfies $`\|T-D\|=1/2<\epsilon`$ and carries $`u`$ at unit power, so a passive combiner and splitter around a single propagating guide reaches $`C=1`$ with zero overhead. General attainability and excess bounds for arbitrary Maxwell-realizable couplers with lateral mixing remain open.
 
 ## Physical prescription
 
@@ -28,7 +28,9 @@ Identify matching ports and let $`u=(1,\ldots,1)/\sqrt m`$, $`P=uu^*`$. Choose
 D=\tfrac12 I+\tfrac12P,\qquad \epsilon=\tfrac12+\frac1{10m},\qquad \theta=1.
 ```
 
-These finite-rank kernels are explicit sums of the continuous port profiles. Only the uniform singular mode is retained. Every column has squared norm $`1/4+3/(4m)>\epsilon^2`$. Consequently all m lanes are required even by tolerance alone. Taking every lane open gives $`T=I`$, error $`1/2`$ and exact unit transmission on u. Thus $`m-1`$ extra modes are needed, unbounded at fixed C.
+These finite-rank kernels are explicit sums of the continuous port profiles. Only the uniform singular mode is retained. Under the isolated-guide (diagonal-transfer) restriction, every column of $`D`$ has squared norm $`1/4+3/(4m)>\epsilon^2`$. Consequently all $`m`$ lanes are required even by tolerance alone. Taking every lane open gives $`T=I`$, error $`1/2`$, and exact unit transmission on $`u`$. Thus $`m-1`$ extra modes are needed—unbounded at fixed $`C=1`$—**provided couplers cannot mix lanes**.
+
+**Role of the non-mixing restriction.** This overhead depends essentially on forbidding lateral lane mixing. If couplers are permitted to mix the $`m`$ lanes, the rank-one transfer $`T=P=uu^*`$ achieves operator-norm error $`\|T-D\|=\|-\tfrac12(I-P)\|=1/2<\epsilon`$ while transmitting $`u`$ exactly at unit power ($`Tu=u`$). Physically, a passive lossless $`m`$-to-$`1`$ combiner and $`1`$-to-$`m`$ splitter wrapped around a **single** propagating guide realizes $`T=P`$ with $`K=C=1`$ and zero additional modes across the cut. Determining attainability and sharp mode excess for general Maxwell-realizable couplers with lateral mixing remains open.
 
 ## Rank-one variant
 

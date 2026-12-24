@@ -2,9 +2,9 @@
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-**partial result.** Partial result. For layered bases I prove a factor-pattern reduction: incomplete outer coverage or two incomplete inner layers forces nonfacethood, while one deficient layer under complete outer coverage inherits precisely its inner codimension. In general the hole-coloring and square-trade rules are an exact dual reformulation of the per-basis dimension test. The three- and five-site Shifts checks reproduce known examples.
+**Partial result.** Joining a tight UPB layer to a complete basis layer to preserve tightness is already known from Augusiak et al. (arXiv:1112.3238, Sec. V.2, Method 1, Eq. (42)) via Pironio's observer-lifting theorem (quant-ph/0503179, Theorem 4), with their examples $\mathcal{U}_4$ (tight) and $\mathcal{U}_{10}$ (not tight) giving the one-outer-site Shifts cases. Beyond those prior results, the layer reduction here proves exact equality of tight-face codimensions even when the inner face is not a facet (for complete multi-site outer coverage with one incomplete layer and shared ambient settings) and gives general non-facet criteria whenever the outer list is incomplete or two or more layers are incomplete. In general, the hole-coloring and square-trade rules are an exact dual reformulation of the per-basis dimension test, with an explicit Hadamard integer coloring bound; the three- and five-site Shifts checks reproduce known cases from Example 5 of arXiv:1205.3076.
 
-The general coloring formulation has an unknown per uncovered vertex before contraction and is not the requested general structural classification. The Shifts examples were already classified in Example 5 of arXiv:1205.3076. Expert review is required.
+The general coloring formulation has an unknown per uncovered vertex before contraction and is not the requested general structural classification. Expert review is required.
 
 [Proof](proof.md) · [Work log](log.md) · [Research records](trace/activity.jsonl)
 
@@ -12,7 +12,9 @@ Reproduce the supplementary check with `python3 -IB check.py` (Python 3.10+, sta
 
 ## Sources
 
-Qubit UPB construction https://arxiv.org/abs/1112.3238
+Qubit UPB construction (Sec. V.2, Method 1, Eq. 42; $\mathcal{U}_4, \mathcal{U}_{10}$) https://arxiv.org/abs/1112.3238
+
+Lifting Bell inequalities, Pironio (Theorem 4) https://arxiv.org/abs/quant-ph/0503179
 
 Generalized Shifts, Example 5 https://arxiv.org/abs/1205.3076
 
