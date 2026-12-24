@@ -1,0 +1,2 @@
+Fock transition and beta-integral tests n=1..7 passed, 12 small-size comparisons passed
+asymptotic lower bound 0.19180183554164498
