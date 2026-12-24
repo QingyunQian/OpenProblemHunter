@@ -1,0 +1,7 @@
+dimension 3 identity, Fourier and five complex pairs passed
+dimension 4 identity, Fourier and five complex pairs passed
+dimension 5 identity, Fourier and five complex pairs passed
+dimension 6 identity, Fourier and five complex pairs passed
+dimension 9 identity, Fourier and five complex pairs passed
+dimension 12 identity, Fourier and five complex pairs passed
+dimension 16 identity, Fourier and five complex pairs passed
