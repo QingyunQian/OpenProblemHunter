@@ -1,0 +1,6 @@
+L 2 distinguished off-diagonal pairs 28 all neighbor sets recovered
+L 3 distinguished off-diagonal pairs 351 all neighbor sets recovered
+L 4 distinguished off-diagonal pairs 2016 all neighbor sets recovered
+L 5 distinguished off-diagonal pairs 7750 all neighbor sets recovered
+L 6 distinguished off-diagonal pairs 23220 all neighbor sets recovered
+Fourier symbol inversion passed
