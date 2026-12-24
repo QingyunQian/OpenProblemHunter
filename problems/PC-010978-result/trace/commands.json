@@ -1,0 +1,41 @@
+{
+  "problem": "PC-10978",
+  "items": [
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 441,
+      "command": "cat >next25/sources-10978.json <<'\"'ENDDATA'\n[\n  {\n    \\\"url\\\": \\\"https://arxiv.org/abs/2511.04446\\\",\n    \\\"heading\\\": \\\"[2511.04446] Robust certification of non-projective measurements: theory and experiment\\\"\n  },\n  {\n    \\\"url\\\": \\\"https://www.nature.com/articles/s41534-022-00589-1\\\",\n    \\\"heading\\\": \\\"Implementation of quantum measurements using classical resources and only a single ancillary qubit | npj Quantum Information\\\"\n  },\n  {\n    \\\"url\\\": \\\"https://arxiv.org/abs/quant-ph/0607011\\\",\n    \\\"heading\\\": \\\"[quant-ph/0607011] On the distinguishability of random quantum states\\\"\n  }\n]\nENDDATA\nrr 'cat >next25/sources-10978.json' <next25/sources-10978.json\""
+    },
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 1489,
+      "command": "srv [cpu] '\"'cd [task directory]; export OPENBLAS_NUM_THREADS=1; nice -n 15 bash -se' <<'SERVER'\ncd next25\ntest -s 10978.events;python3 assemble.py build 10978\nSERVER\n\"",
+      "output": {
+        "text": "10978 -IB SIC block deficits and all residue classes passed\n0.87011484661 < limiting score bound < 0.87011484663\n\n10978 -IOB SIC block deficits and all residue classes passed\n0.87011484661 < limiting score bound < 0.87011484663\n\n",
+        "truncated": false
+      }
+    },
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 424,
+      "command": "cat >next25/sources-10978.json <<'\"'ENDDATA'\n[\n  {\n    \\\"url\\\": \\\"https://arxiv.org/abs/2511.04446\\\",\n    \\\"heading\\\": \\\"[2511.04446] Robust certification of non-projective measurements: theory and experiment\\\"\n  },\n  {\n    \\\"url\\\": \\\"https://www.nature.com/articles/s41534-022-00589-1\\\",\n    \\\"heading\\\": \\\"Implementation of quantum measurements using classical resources and only a single ancillary qubit | npj Quantum Information\\\"\n  },\n  {\n    \\\"url\\\": \\\"https://arxiv.org/abs/quant-ph/0607011\\\",\n    \\\"heading\\\": \\\"[quant-ph/0607011] On the distinguishability of random quantum states\\\"\n  },\n  {\n    \\\"url\\\": \\\"https://arxiv.org/abs/2501.09339\\\",\n    \\\"heading\\\": \\\"[2501.09339] Pretty-good simulation of all quantum measurements by projective measurements\\\"\n  }\n]\nENDDATA\nrr 'cat >next25/sources-10978.json' <next25/sources-10978.json\""
+    },
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 1433,
+      "command": "srv [cpu] '\"'cd [task directory]; export OPENBLAS_NUM_THREADS=1; nice -n 15 bash -se' <<'SERVER'\ncd next25\ntest -s 10978.events;python3 assemble.py build 10978\nSERVER\n\"",
+      "output": {
+        "text": "10978 -IB SIC block deficits and all residue classes passed\n0.87011484661 < limiting score bound < 0.87011484663\n\n10978 -IOB SIC block deficits and all residue classes passed\n0.87011484661 < limiting score bound < 0.87011484663\n\n",
+        "truncated": false
+      }
+    }
+  ]
+}
