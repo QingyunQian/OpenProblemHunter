@@ -1,0 +1,2 @@
+18 edge maps recovered from rank factorizations
+seven-site contraction agrees exactly and detects the central perturbation
