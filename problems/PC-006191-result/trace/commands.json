@@ -1,0 +1,23 @@
+{
+  "problem": "PC-6191",
+  "items": [
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 456,
+      "command": "cat >next25/sources-6191.json <<'\"'ENDDATA'\n[\n  {\n    \\\"url\\\": \\\"https://arxiv.org/abs/1911.08906\\\",\n    \\\"heading\\\": \\\"[1911.08906] Energy momentum tensor and the D-term in the bag model\\\"\n  },\n  {\n    \\\"url\\\": \\\"https://arxiv.org/abs/1206.2930\\\",\n    \\\"heading\\\": \\\"[1206.2930] Radial excitations of Q-balls, and their D-term\\\"\n  },\n  {\n    \\\"url\\\": \\\"https://arxiv.org/abs/2501.04622\\\",\n    \\\"heading\\\": \\\"[2501.04622] Pressure inside hadrons: criticism, conjectures, and all that\\\"\n  }\n]\nENDDATA\nrr 'cat >next25/sources-6191.json' <next25/sources-6191.json\""
+    },
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 5457,
+      "command": "srv [cpu] '\"'cd [task directory]; export OPENBLAS_NUM_THREADS=1; nice -n 15 bash -se' <<'SERVER'\ncd next25\ntest -s 6191.events;python3 assemble.py build 6191\nSERVER\n\"",
+      "output": {
+        "text": "6191 -IB 1 D/(M R)^2 -0.11732726\n2 D/(M R)^2 -0.07933181\n3 D/(M R)^2 -0.07229562\n9 D/(M R)^2 -0.06729211\n31 D/(M R)^2 -0.06671938\n\n6191 -IOB 1 D/(M R)^2 -0.11732726\n2 D/(M R)^2 -0.07933181\n3 D/(M R)^2 -0.07229562\n9 D/(M R)^2 -0.06729211\n31 D/(M R)^2 -0.06671938\n\n",
+        "truncated": false
+      }
+    }
+  ]
+}
