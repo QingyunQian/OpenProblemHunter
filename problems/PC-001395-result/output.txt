@@ -1,0 +1,1 @@
+all basis projector identities and the two independent bracket tests passed
