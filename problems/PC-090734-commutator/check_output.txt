@@ -1,0 +1,8 @@
+slope 8.290947892e-06 intercept 0.0001469704798 constant 235743/500000
+two orbitals, all 16 Fock states checked
+finite hedgehog identity vs pseudopotentials, n=1..100
+n dimension gap hedgehog ground_gradient/(n v)
+2 15 1.400000000 1.533333333 2.000000
+3 56 1.306394529 1.376379951 1.800000
+4 210 1.189608557 1.281771340 1.933695
+5 792 1.155404621 1.216541449 1.875345
