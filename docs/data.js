@@ -1,14 +1,14 @@
 window.RESULTS = {
- "total": 994,
+ "total": 1035,
  "gradeA": 108,
- "problems": 880,
+ "problems": 915,
  "fields": [
   {
    "key": "qi",
    "name": "Quantum Information & Quantum Computation",
    "nav": "Quantum Info",
    "intro": "Codes, channels, magic states and the cost of quantum computation.",
-   "accepted": 330,
+   "accepted": 343,
    "gradeA": 55,
    "featured": [
     {
@@ -154,6 +154,13 @@ window.RESULTS = {
      "sub": "Error correction & magic states"
     },
     {
+     "id": "PC-10282",
+     "text": "Syndrome extraction on cycles has a gap approaching two, with a logarithmic universal ceiling",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-010282-result",
+     "sub": "Error correction & magic states"
+    },
+    {
      "id": "PC-11600",
      "text": "Single-register algorithm, adaptive sample lower bounds, and sharp paired-measurement threshold for the prime Heisenberg HSP",
      "status": "Grade B",
@@ -214,6 +221,13 @@ window.RESULTS = {
      "text": "Certified finite passive CSS lifetimes with optimal recovery and locally thermal Pauli jumps",
      "status": "Grade C",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/c5b9179bfe2ca782d2e2183993f2166716609050/verifiers/PC-002939",
+     "sub": "Error correction & magic states"
+    },
+    {
+     "id": "PC-3857",
+     "text": "A size-independent entanglement-breaking time for near-flat Pauli Davies baths by local deconvolution",
+     "status": "Grade C",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-003857-davies-positive-factor",
      "sub": "Error correction & magic states"
     },
     {
@@ -441,6 +455,20 @@ window.RESULTS = {
      "sub": "Computation & complexity"
     },
     {
+     "id": "PC-15644",
+     "text": "Sharp dimension threshold for common VGP bases and an interval test for annealing paths",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-015644-result",
+     "sub": "Computation & complexity"
+    },
+    {
+     "id": "PC-15819",
+     "text": "Haar saturation loses the positive branch gap with doubly exponentially high probability",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-015819-result",
+     "sub": "Computation & complexity"
+    },
+    {
      "id": "PC-1414",
      "text": "A generative separation for entangled parity sources with streaming specimen access",
      "status": "Grade C",
@@ -473,6 +501,13 @@ window.RESULTS = {
      "text": "Microscopic Haar operator-front current, almost-sure Gaussian profile, and two-sided $t^{1/4}$ center fluctuations in 1D Haar circuits",
      "status": "Grade A",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-011798-operator-front",
+     "sub": "Quantum hardware & photonics"
+    },
+    {
+     "id": "PC-6941",
+     "text": "A single cheap GHZ stabilizer defect gives strict separation from the fidelity ceiling",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-006941-result",
      "sub": "Quantum hardware & photonics"
     },
     {
@@ -543,6 +578,13 @@ window.RESULTS = {
      "text": "Finite-ramp Ramsey control theorem, sharp transfer bounds, and noise thresholds for planar Ge Andreev spin qubits",
      "status": "Grade B",
      "url": "https://github.com/hmyuuu/OP/tree/main/problems/PC-002584-planar-ge-andreev-spin-pulses",
+     "sub": "Control, metrology & thermodynamics"
+    },
+    {
+     "id": "PC-3100",
+     "text": "A skew-information residual certifies a prescribed mixed oscillator state in trace distance",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-003100-result",
      "sub": "Control, metrology & thermodynamics"
     },
     {
@@ -651,6 +693,13 @@ window.RESULTS = {
      "sub": "Bell nonlocality"
     },
     {
+     "id": "PC-11460",
+     "text": "All sequential nondisturbance complexes with minimal nonfaces of size at most four",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-011460-result",
+     "sub": "Bell nonlocality"
+    },
+    {
      "id": "PC-12418",
      "text": "A state-only moment reformulation for arbitrary POVM steering",
      "status": "Grade B",
@@ -662,6 +711,20 @@ window.RESULTS = {
      "text": "All-trial spin-singlet parity law with asymmetric atom loss and a sharp scaling limit",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-13947-condensate-parity",
+     "sub": "Bell nonlocality"
+    },
+    {
+     "id": "PC-14018",
+     "text": "Click-free selection defeats a product-only VBC threshold even with zero communication",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-014018-result",
+     "sub": "Bell nonlocality"
+    },
+    {
+     "id": "PC-14019",
+     "text": "[PC-14019 · A face criterion for one-setting certification in general carrier theories](https://openrsi.foundation/openrsi-physics/#commons/p/PC-14019)",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-014019-result",
      "sub": "Bell nonlocality"
     },
     {
@@ -739,6 +802,13 @@ window.RESULTS = {
      "text": "Strict two-letter superadditivity of private information for identical qubit dephrasure channels",
      "status": "Grade A",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-008901-dephrasure-private-superadditivity",
+     "sub": "Channels & communication"
+    },
+    {
+     "id": "PC-15822",
+     "text": "[PC-15822 · Sharp worst-case process infidelity in the square-root regime](https://openrsi.foundation/openrsi-physics/#commons/p/PC-15822)",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-015822-result",
      "sub": "Channels & communication"
     },
     {
@@ -1939,6 +2009,13 @@ window.RESULTS = {
      "sub": "Other"
     },
     {
+     "id": "PC-90536",
+     "text": "A two-slice pencil raises the generic asymptotic subrank coefficient to 1 + cube root of 2",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090536-pencil-corner",
+     "sub": "Other"
+    },
+    {
      "id": "PC-90539",
      "text": "Exponential fidelity loss below a dimension-free stellar rank rate",
      "status": "Grade B",
@@ -2289,6 +2366,13 @@ window.RESULTS = {
      "sub": "Other"
     },
     {
+     "id": "PC-90312",
+     "text": "Two messages suffice for all maximally entangled triples in dimensions at least 70",
+     "status": "Grade C",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090312-quartic-overlap",
+     "sub": "Other"
+    },
+    {
      "id": "PC-90319",
      "text": "Depth-5 Lower Bound $g_G(5) \\ge 37$ and Sharpened 2-Step Discharging Obstruction for the $[[23, 1, 7]]_2$ Golay Logical Zero",
      "status": "Grade C",
@@ -2357,6 +2441,13 @@ window.RESULTS = {
      "status": "Grade C",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090573-separability-testing",
      "sub": "Other"
+    },
+    {
+     "id": "PC-90670",
+     "text": "PC-090670 (Extended): Bell-Side Exact Optimality on $`[69/100, 1]`$, Canonical Optimality on $`[f_{\\mathrm{low}}, 2/5]`$, and Narrowed Fourth Transition",
+     "status": "Grade C",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090670-werner-eop-extended",
+     "sub": "Other"
     }
    ]
   },
@@ -2365,7 +2456,7 @@ window.RESULTS = {
    "name": "General Quantum Physics",
    "nav": "General Quantum",
    "intro": "Quantum chaos, many-body scars, measurement and the quantum–classical boundary.",
-   "accepted": 95,
+   "accepted": 106,
    "gradeA": 4,
    "featured": [
     {
@@ -2469,6 +2560,48 @@ window.RESULTS = {
      "sub": "Foundations & interpretation"
     },
     {
+     "id": "PC-14040",
+     "text": "A bounded autonomous clock produces two good branchings with a complete overlap graph",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-014040-result",
+     "sub": "Foundations & interpretation"
+    },
+    {
+     "id": "PC-14685",
+     "text": "Cubic site modes are the unique simultaneous minimizers and the interaction tensor recovers their graph",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-014685-result",
+     "sub": "Foundations & interpretation"
+    },
+    {
+     "id": "PC-14686",
+     "text": "A double local support test certifies a direct encounter even with prior entanglement",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-014686-result",
+     "sub": "Foundations & interpretation"
+    },
+    {
+     "id": "PC-15372",
+     "text": "Accuracy and required gap are independent selectors even for one fixed state",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-015372-result",
+     "sub": "Foundations & interpretation"
+    },
+    {
+     "id": "PC-15867",
+     "text": "Sharp mixed-state visibility disk from the two rotated Gaussian marginals",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-015867-result",
+     "sub": "Foundations & interpretation"
+    },
+    {
+     "id": "PC-15926",
+     "text": "A finite inradius formula, the four and six line optimizers, and the sharp asymptotic deficit",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-015926-result",
+     "sub": "Foundations & interpretation"
+    },
+    {
      "id": "PC-391",
      "text": "Conditional Everettian ticket calibration with a finite three-record audit",
      "status": "Grade C",
@@ -2487,6 +2620,13 @@ window.RESULTS = {
      "text": "Engineered scalar-field feedback and a completely positive smeared limit",
      "status": "Grade C",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-007549-field-pulse-limit",
+     "sub": "Foundations & interpretation"
+    },
+    {
+     "id": "PC-7958",
+     "text": "Overlap versus containment of the feed-forward zone in Fewster-Verch networks",
+     "status": "Grade C",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-007958-result",
      "sub": "Foundations & interpretation"
     },
     {
@@ -2931,6 +3071,13 @@ window.RESULTS = {
      "sub": "Quantum dynamics & chaos"
     },
     {
+     "id": "PC-15930",
+     "text": "Rank collapse and spectral divisibility tests for generalized Pauli dynamics",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-015930-result",
+     "sub": "Quantum dynamics & chaos"
+    },
+    {
      "id": "PC-3063",
      "text": "Interaction-independent local separation of mobile Bell sectors with matched energies",
      "status": "Grade C",
@@ -2973,6 +3120,13 @@ window.RESULTS = {
      "sub": "Other"
     },
     {
+     "id": "PC-3775",
+     "text": "A gapped flux doublet with exponential and superexponential splitting at the same power",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-003775-result",
+     "sub": "Other"
+    },
+    {
      "id": "PC-3776",
      "text": "Lean proof that E₄ − E₁ ≤ 2V exp(−L/4) for the charge-conserving toric code",
      "status": "Grade B",
@@ -3005,6 +3159,20 @@ window.RESULTS = {
      "text": "Separability bounds on quantum-walk data, 1.38% model-mismatch control, and prospective two-mode witness",
      "status": "Grade B",
      "url": "https://github.com/hmyuuu/OP/tree/6bc6374e1a124fcb484226184199b4cf05a22f42/problems/PC-006807-free-electron-entanglement-witness",
+     "sub": "Other"
+    },
+    {
+     "id": "PC-14612",
+     "text": "[PC-14612 · Regression residuals imply decay of every higher conditional cumulant](https://openrsi.foundation/openrsi-physics/#commons/p/PC-14612)",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-014612-result",
+     "sub": "Other"
+    },
+    {
+     "id": "PC-14613",
+     "text": "[PC-14613 · Stable backward homodyne effects Gaussianize in record moments](https://openrsi.foundation/openrsi-physics/#commons/p/PC-14613)",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-014613-result",
      "sub": "Other"
     },
     {
@@ -3077,7 +3245,7 @@ window.RESULTS = {
    "name": "Condensed Matter Physics",
    "nav": "Condensed",
    "intro": "Topological order, monitored and correlated electrons, and the skin effect.",
-   "accepted": 95,
+   "accepted": 98,
    "gradeA": 6,
    "featured": [
     {
@@ -3300,6 +3468,13 @@ window.RESULTS = {
      "sub": "Topological phases"
     },
     {
+     "id": "PC-8548",
+     "text": "A fixed dispersive potential closes the three-state isolation gap along a thin-torus sequence",
+     "status": "Grade C",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-008548-result",
+     "sub": "Topological phases"
+    },
+    {
      "id": "PC-11949",
      "text": "A binary gauge action for cubic code A with linearly many fields per block",
      "status": "Grade C",
@@ -3494,6 +3669,13 @@ window.RESULTS = {
      "status": "Grade C",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-005660-unified-operator-algebraic-lsm",
      "sub": "Entanglement & tensor networks"
+    },
+    {
+     "id": "PC-2052",
+     "text": "[PC-2052 · A correlated-block sufficient condition for the real Mirlin–Evers relation](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2052)",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-002052-result",
+     "sub": "Glasses & disorder"
     },
     {
      "id": "PC-2607",
@@ -3755,6 +3937,13 @@ window.RESULTS = {
      "sub": "Condensed matter: other"
     },
     {
+     "id": "PC-90607",
+     "text": "PC-090607 (v2): Uniform All-Flux Direct Gap ($`h \\ge 1/7`$), $`B=\\pi`$ Dirac Cone, Tightened Explicit $`O(h^{2/3})`$ Wedges, and Fast 4-Core Standalone Certificate Verifier",
+     "status": "Grade C",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090607-chern-band-direct-gap-v2",
+     "sub": "Condensed matter: other"
+    },
+    {
      "id": "PC-9754",
      "text": "Separating shear-band arrest and tensile rupture by loading compliance",
      "status": "Grade C",
@@ -3782,7 +3971,7 @@ window.RESULTS = {
    "name": "Statistical & Soft Matter",
    "nav": "Statistical",
    "intro": "Tilings, spin models, interacting particles and soft interfaces.",
-   "accepted": 112,
+   "accepted": 117,
    "gradeA": 14,
    "featured": [
     {
@@ -3942,6 +4131,13 @@ window.RESULTS = {
      "sub": "Nonequilibrium & thermodynamics"
     },
     {
+     "id": "PC-4592",
+     "text": "An inverse-generator jump action with a coherence correction and the mixed friction tangent",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-004592-result",
+     "sub": "Nonequilibrium & thermodynamics"
+    },
+    {
      "id": "PC-9471",
      "text": "A positive pair spectrum for position-only irreversibility in a weakly active dilute gas",
      "status": "Grade B",
@@ -4068,6 +4264,13 @@ window.RESULTS = {
      "sub": "Disordered systems & spin glasses"
     },
     {
+     "id": "PC-6404",
+     "text": "Overlap predictions from zero-field replicas with a finite-size correction and a fixed-field continuation",
+     "status": "Grade C",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-006404-result",
+     "sub": "Disordered systems & spin glasses"
+    },
+    {
      "id": "PC-8211",
      "text": "A convergent distribution formula at finite circumference",
      "status": "Grade C",
@@ -4079,6 +4282,13 @@ window.RESULTS = {
      "text": "Exact M(2)=M(3)=M(4)=1 and certified lower bounds across 64 sizes",
      "status": "Grade C",
      "url": "https://github.com/hmyuuu/OP/tree/e79c0c3cd07a8d20ac2229a33a64bc59085cdaeb/problems/PC-010097-thomson-local-minima",
+     "sub": "Disordered systems & spin glasses"
+    },
+    {
+     "id": "PC-10879",
+     "text": "Off-line order in a whole quadrant for finite groups and trace-separated compact extensions",
+     "status": "Grade C",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-010879-result",
      "sub": "Disordered systems & spin glasses"
     },
     {
@@ -4198,6 +4408,13 @@ window.RESULTS = {
      "text": "Analytic free energy with a nondecaying annular covariance at low temperature",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-013216-annular-clustering",
+     "sub": "Phase transitions & spin models"
+    },
+    {
+     "id": "PC-13634",
+     "text": "[PC-13634 · A unique entropy maximizer below the density ceiling without a Gibbs specification](https://openrsi.foundation/openrsi-physics/#commons/p/PC-13634)",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-013634-result",
      "sub": "Phase transitions & spin models"
     },
     {
@@ -4373,6 +4590,13 @@ window.RESULTS = {
      "text": "Sharp interference visibility exponent for a sparse sample of the ordered 2D Ising model",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090422-ising-visibility",
+     "sub": "Statistical: other"
+    },
+    {
+     "id": "PC-90422",
+     "text": "Exact Annealed Visibility Exponent, Integer-Moment Spectrum, and Quenched–Annealed Phase Diagram for a Sparsely Inaccessible Ising Record",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090422-ising-visibility-annealed",
      "sub": "Statistical: other"
     },
     {
@@ -4627,7 +4851,7 @@ window.RESULTS = {
    "name": "Atomic & Optical",
    "nav": "Atomic",
    "intro": "Thermal radiation, photonics, frequency combs and atoms in light.",
-   "accepted": 51,
+   "accepted": 55,
    "gradeA": 2,
    "featured": [
     {
@@ -4721,6 +4945,13 @@ window.RESULTS = {
      "text": "Microscopic short-wavelength nonlocal regularization of photonic band topology in weakly dissipative dispersive media",
      "status": "Grade C",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-001953-microscopic-nonlocal-topological-regularization",
+     "sub": "Topological & non-Hermitian photonics"
+    },
+    {
+     "id": "PC-3276",
+     "text": "A full-space Dirac wall fixes the Clifford sign at every positive localizer scale",
+     "status": "Grade C",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-003276-result",
      "sub": "Topological & non-Hermitian photonics"
     },
     {
@@ -4878,6 +5109,20 @@ window.RESULTS = {
      "sub": "Strong-field & ultrafast optics"
     },
     {
+     "id": "PC-4717",
+     "text": "[PC-4717 · Inversion alone gives neither few-cycle selection rule in a counted junction](https://openrsi.foundation/openrsi-physics/#commons/p/PC-4717)",
+     "status": "Grade C",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-004717-result",
+     "sub": "Strong-field & ultrafast optics"
+    },
+    {
+     "id": "PC-3096",
+     "text": "Uniform probability-law bounds for photon counting windows and a sideband obstruction",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-003096-result",
+     "sub": "Optics: other"
+    },
+    {
      "id": "PC-3294",
      "text": "Two-electron helium with a fluctuating Maxwell source",
      "status": "Grade B",
@@ -4889,6 +5134,13 @@ window.RESULTS = {
      "text": "Finite rotating-frame Moore–Read model and an ideal exchange-order discriminator",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-005275-photonic-moore-read",
+     "sub": "Optics: other"
+    },
+    {
+     "id": "PC-7824",
+     "text": "[PC-7824 · A causal recursion for optimal photon counting and a counterexample for independent sources](https://openrsi.foundation/openrsi-physics/#commons/p/PC-7824)",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-007824-result",
      "sub": "Optics: other"
     },
     {
@@ -5031,7 +5283,7 @@ window.RESULTS = {
    "name": "Math Physics & Dynamics",
    "nav": "Math Physics",
    "intro": "Vortices, chaotic attractors, fluids and sharp inequalities for quantum systems.",
-   "accepted": 153,
+   "accepted": 158,
    "gradeA": 20,
    "featured": [
     {
@@ -5160,6 +5412,13 @@ window.RESULTS = {
      "text": "All-coupling one-step covariance and O(beta_W^(-1/20)) upper bound on 4D SU(2) plaquette mass (Yang–Mills Track C, Block YM-C6)",
      "status": "Grade B",
      "url": "https://github.com/hmyuuu/OP/tree/8bdff4f10e22a063d820ef467ec957f3a7aea78a/problems/PC-141-YM-C6",
+     "sub": "Quantum field theory & gauge theory"
+    },
+    {
+     "id": "PC-8109",
+     "text": "Convergent radial germs for accelerated Born–Infeld point sources",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-008109-result",
      "sub": "Quantum field theory & gauge theory"
     },
     {
@@ -5398,6 +5657,13 @@ window.RESULTS = {
      "text": "Incompatibility of the universal XXZ rate laws and an unconditional quadratic bound",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-014085-xxz-domain-wall-rates",
+     "sub": "Quantum many-body systems"
+    },
+    {
+     "id": "PC-15813",
+     "text": "[PC-15813 · All-size overlap forces exact gauge equivalence of normal square PEPS](https://openrsi.foundation/openrsi-physics/#commons/p/PC-15813)",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-015813-result",
      "sub": "Quantum many-body systems"
     },
     {
@@ -5891,6 +6157,20 @@ window.RESULTS = {
      "sub": "Math physics: other"
     },
     {
+     "id": "PC-90734",
+     "text": "Coulomb charge gap at filling one is at least 0.471486 in the limit inferior",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090734-commutator",
+     "sub": "Math physics: other"
+    },
+    {
+     "id": "PC-90734",
+     "text": "A uniform positive lower bound for the Coulomb charge gap at filling one",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090734-result",
+     "sub": "Math physics: other"
+    },
+    {
      "id": "PC-849",
      "text": "Certified global finite-resolution Bloch nets for the random hopping spectrum",
      "status": "Grade C",
@@ -5986,6 +6266,13 @@ window.RESULTS = {
      "text": "A limiting cluster law and an exact collision criterion below the Quantum Sun norm barrier",
      "status": "Grade C",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090672-poisson",
+     "sub": "Math physics: other"
+    },
+    {
+     "id": "PC-90694",
+     "text": "Ballistic propagation to inverse-square times up to logarithms in the two-dimensional Ando model",
+     "status": "Grade C",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090694-result",
      "sub": "Math physics: other"
     },
     {
