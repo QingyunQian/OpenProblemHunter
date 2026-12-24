@@ -1,0 +1,14 @@
+spring ratios 1.00000000 1.00000000, band edges /w0 [0.0490825, 1.3790811, 1.4142136, 1.9993976]
+error 0 width 1.2 low weight, lower and upper exponents, contrast 4.1005391e-29 1.7709559e-28 4.1891381 0.015159345
+error 0 width 1.5 low weight, lower and upper exponents, contrast 4.1005391e-29 1.0554629e-28 2.3174929 0.098520281
+error 0 width 1.8 low weight, lower and upper exponents, contrast 4.1005391e-29 3.7087101e-29 0.69806236 0.49754844
+error 0.001 width 1.2 low weight, lower and upper exponents, contrast 0.0049751244 0.00011007368 4.1891381 0.015157677
+error 0.001 width 1.5 low weight, lower and upper exponents, contrast 0.0049751244 0.00017182237 2.3174929 0.098503354
+error 0.001 width 1.8 low weight, lower and upper exponents, contrast 0.0049751244 0.00024712924 0.69806236 0.4974255
+spring ratios 16.00000000 0.50819672, band edges /w0 [0.0487026, 1.0069093, 5.6568542, 5.7457829]
+error 0 width 1.2 low weight, lower and upper exponents, contrast 3.1656043e-31 1.3543546e-30 9.6931595e-05 0.99990307
+error 0 width 1.5 low weight, lower and upper exponents, contrast 3.1656043e-31 1.3819423e-30 0.01793104 0.98222876
+error 0 width 1.8 low weight, lower and upper exponents, contrast 3.1656043e-31 1.1537999e-30 0.0073857824 0.99264143
+error 0.001 width 1.2 low weight, lower and upper exponents, contrast 0.004972485 0.00010832174 9.6932324e-05 0.99979477
+error 0.001 width 1.5 low weight, lower and upper exponents, contrast 0.004972485 0.00016909018 0.017931081 0.98206265
+error 0.001 width 1.8 low weight, lower and upper exponents, contrast 0.004972485 0.00024320404 0.007385804 0.99240002
