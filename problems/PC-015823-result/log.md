@@ -1,0 +1,7 @@
+# PC-15823 · Work log, 2026-12-24 UTC
+
+The total variance identifies the exact defect in the mean inequality. A real trine gives an elementary geometric equality test. I also treated one perfectly fixed ray by a Kraus reduction. For general data I used the inverse slack to express the attaining channel through an input matrix and frame weights. A direct Newton check on the trine with relaxation t hit the iteration limit near the singular boundary, including with damped steps. The final check relaxes by the fourth power of t and uses barrier weight t squared. The proof needs only a vanishing semialgebraic relaxation, and the displayed formula uses the final schedule. The script evaluates real Kraus operators and solves with the full slack independently of the low-rank inversion in the proof. Decimal results are checks of the formulas, not rigorous floating-point certificates.
+
+The problem and accepted-solution files came from [this Commons snapshot](https://github.com/OpenRSI-Foundation/openrsi-physics/tree/4cbd910daabb9df0ffb23713846916b15b03282c/data). The [activity file](trace/activity.jsonl) records selected timestamped research operations, script or proof drafts and check results. The source links in [README](README.md) identify the literature consulted. Use `python3 -IB check.py` to repeat the independent tests.
+
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
