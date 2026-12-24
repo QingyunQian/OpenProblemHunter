@@ -1,0 +1,7 @@
+proper-7 ranks (5, 7, 7) ideal dimension 17
+proper-8 ranks (5, 8, 7) ideal dimension 17
+circle ranks (5, 7, 7) ideal dimension 14
+nonreduced ranks (5, 5, 5) ideal dimension 17
+Nonreduced interpolation (3, 1) rank 8
+Nonreduced interpolation (1, 3) rank 8
+Nonreduced interpolation (4, 4) rank 8
