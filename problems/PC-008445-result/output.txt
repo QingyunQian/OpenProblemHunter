@@ -1,0 +1,5 @@
+thermal coefficient 0.25508440
+1 leading peak current -0.403321438
+3 leading peak current -0.0179304842
+5 leading peak current -0.000228911516
+7 leading peak current -1.37693308e-06
