@@ -1,0 +1,4 @@
+n 2 sample 1 null Ricci -43/2 identity exact
+n 3 sample -2 null Ricci -216 identity exact
+n 4 sample 3 null Ricci -2031/2 identity exact
+n 7 sample 2 null Ricci -944 identity exact
