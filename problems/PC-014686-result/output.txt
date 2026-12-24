@@ -1,0 +1,1 @@
+two mixed qutrits: exact projected norms and 17 finite windows passed
