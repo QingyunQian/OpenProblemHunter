@@ -1,0 +1,4 @@
+1 vertices 1 graphs 1 admissible
+2 vertices 4 graphs 3 admissible
+3 vertices 64 graphs 29 admissible
+4 vertices 4096 graphs 1112 admissible
