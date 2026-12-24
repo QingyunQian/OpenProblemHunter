@@ -1,0 +1,1 @@
+moment drift, stopping cap and curvature maximization checks passed
