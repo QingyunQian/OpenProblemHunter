@@ -1,0 +1,23 @@
+{
+  "problem": "PC-11541",
+  "items": [
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 430,
+      "command": "cat >next25/sources-11541.json <<'\"'ENDDATA'\n[\n  {\n    \\\"url\\\": \\\"https://arxiv.org/abs/2406.11383\\\",\n    \\\"heading\\\": \\\"[2406.11383] Coherence of an Electronic Two-Level System under Continuous Charge Sensing by a Quantum Dot Detector\\\"\n  }\n]\nENDDATA\nrr 'cat >next25/sources-11541.json' <next25/sources-11541.json\""
+    },
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 2312,
+      "command": "srv [cpu] '\"'cd [task directory]; export OPENBLAS_NUM_THREADS=1; nice -n 15 bash -se' <<'SERVER'\ncd next25\ntest -s 11541.events;python3 assemble.py build 11541\nSERVER\n\"",
+      "output": {
+        "text": "11541 -IB neutral rate, counts, population and resonance GHz 1.8297975 1.6852075 0.2024426 6.7138988\n\n11541 -IOB neutral rate, counts, population and resonance GHz 1.8297975 1.6852075 0.2024426 6.7138988\n\n",
+        "truncated": false
+      }
+    }
+  ]
+}
