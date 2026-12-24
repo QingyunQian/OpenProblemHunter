@@ -1,0 +1,2 @@
+coherent True two-path conditional return 1
+coherent False two-path conditional return 1/2
