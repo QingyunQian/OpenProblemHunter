@@ -1,0 +1,2 @@
+slot loops 528
+strict double tangent detours 120
