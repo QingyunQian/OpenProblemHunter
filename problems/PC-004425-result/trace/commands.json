@@ -1,0 +1,23 @@
+{
+  "problem": "PC-4425",
+  "items": [
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 447,
+      "command": "cat >next25/sources-4425.json <<'\"'ENDDATA'\n[\n  {\n    \\\"url\\\": \\\"https://arxiv.org/abs/0903.0561\\\",\n    \\\"heading\\\": \\\"[0903.0561] Remarks on eigenvalue estimates and semigroup domination\\\"\n  },\n  {\n    \\\"url\\\": \\\"https://arxiv.org/abs/0809.3797\\\",\n    \\\"heading\\\": \\\"[0809.3797] A simple proof of Hardy-Lieb-Thirring inequalities\\\"\n  },\n  {\n    \\\"url\\\": \\\"https://arxiv.org/abs/2007.09326\\\",\n    \\\"heading\\\": \\\"[2007.09326] The Lieb-Thirring inequalities: Recent results and open problems\\\"\n  }\n]\nENDDATA\nrr 'cat >next25/sources-4425.json' <next25/sources-4425.json\""
+    },
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 2780,
+      "command": "srv [cpu] '\"'cd [task directory]; export OPENBLAS_NUM_THREADS=1; nice -n 15 bash -se' <<'SERVER'\ncd next25\ntest -s 4425.events;python3 assemble.py build 4425\nSERVER\n\"",
+      "output": {
+        "text": "4425 -IB 987637637 root bracket and strict lower bound passed\n1045525453 root bracket and strict lower bound passed\nAll counting and moment comparisons passed\n\n4425 -IOB 987637637 root bracket and strict lower bound passed\n1045525453 root bracket and strict lower bound passed\nAll counting and moment comparisons passed\n\n",
+        "truncated": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+987637637 root bracket and strict lower bound passed
+1045525453 root bracket and strict lower bound passed
+All counting and moment comparisons passed
