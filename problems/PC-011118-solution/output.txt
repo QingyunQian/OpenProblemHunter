@@ -1,0 +1,3 @@
+singlet, flat normal [6760/68169, 0, 0]
+singlet, tilted normal [6760/68169, -4368000/1014377443, 0]
+spin compression, nonconstant conditional response, leading velocity verified
