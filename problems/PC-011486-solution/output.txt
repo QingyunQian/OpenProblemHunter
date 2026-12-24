@@ -1,0 +1,4 @@
+exact j, v: 3/2 5/3 last sigma / bound: 1.0000024
+exact j, v: 2 1 last sigma / bound: 1.0000118
+12 non-liftable hub networks checked
+81 finite-window comparisons checked
