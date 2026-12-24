@@ -1,0 +1,1 @@
+324 boosted distances and all proper subsets up to 12 records passed
