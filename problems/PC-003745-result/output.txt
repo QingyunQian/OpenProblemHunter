@@ -1,0 +1,1 @@
+anisotropic slopes and Poisson cutoff checked
