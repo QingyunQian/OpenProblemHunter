@@ -11,3 +11,5 @@ For a single periodic one-body potential of norm one and $`W=0`$, there are $`0<
 This answers the stated sequence-of-perturbations test. A bounded-aspect-ratio version, or a question about each separate fixed nonzero amplitude with a size threshold allowed to depend on that amplitude, would have stronger geometric or different logical hypotheses.
 
 See [proof](proof.md) for the argument. Run `python3 -IB check.py` (Python 3.10+ standard library) and compare with [output](output.txt). The tests exercise finite instances or intermediate identities only. [Research record](log.md). Text and data CC BY 4.0, code Apache-2.0.
+
+The quantitative appendix gives the projected pair normalization, absolute interaction sums, gap input, fixed parameter in terms of the cited stability constants, and explicit bounds for both physical commutators.
