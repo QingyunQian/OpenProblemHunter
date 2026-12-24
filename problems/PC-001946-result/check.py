@@ -1,0 +1,21 @@
+def check(value):
+    if not value: raise ArithmeticError("test failed")
+
+from fractions import Fraction as F
+for z in [0j,.8+.4j,2+.01j,2.3+.2j,3j]:
+    w=z*z
+    chi=.5/(w-4)+.5/(w-6)
+    K=5+1/(w-5)
+    check(abs(w-1/chi-K)<1e-11)
+    check(K.imag<=0)
+for d in [4,6]:
+    a=d**.5
+    def pole(t):
+        z=a
+        for i in range(8):
+            h=5-z*z
+            z-=(h*h-1-1j*t*z**3*h)/(-4*z*h-1j*t*(3*z*z*h-2*z**4))
+        return z
+    t=1e-6
+    check(abs(-2*pole(t).imag/t-d/2)<1e-7)
+    print('gap squared',d,'width per unit dipole coefficient',F(d,2))
