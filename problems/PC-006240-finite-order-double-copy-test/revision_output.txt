@@ -1,1 +1,3 @@
 Issue 5103 revision checks passed
+SU(2): rank 3 crossing 24/24, L (45, 12) rank 9 left nullity 36
+b=0, a unrestricted, sewing = -stu, Ward sample K = 24
