@@ -1,0 +1,1 @@
+841 rational stroke pairs and 1001 temperature weights checked
