@@ -1,0 +1,6 @@
+hoppings 1 0 signature pair (2, 0)
+hoppings 0 1 signature pair (0, 2)
+hoppings 0 -1 signature pair (0, -2)
+hoppings 2 1 signature pair (2, 0)
+hoppings 1 2 signature pair (0, 2)
+hoppings -2 1 signature pair (-2, 0)
