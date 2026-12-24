@@ -1,0 +1,4 @@
+729 exact Pauli-triple inequalities
+153 exact stochastic simulators and matching overlap bounds
+endpoint overlap 31/64
+endpoint half diamond distance 1/192
