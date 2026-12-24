@@ -1,1 +1,2 @@
 64 inputs, unitary cross-term cancellation, overlap 32/64, both signals
+two slots: 32 inputs, preserved control and half-transfer in both sectors

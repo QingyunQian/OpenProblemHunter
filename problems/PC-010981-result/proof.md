@@ -1,4 +1,8 @@
-# A shared first slot and two optional swaps
+# The normalized-summand test does not rule out a control
+
+**Scope of this revision.** The literal linear criterion of Definition 1 in Costa and the intended absence of an order tag are inequivalent once ordered processes may have memory. I give a counterexample to that implication. The original claim of a full solution is withdrawn. Whether the stronger, physically control-free version is possible remains open here.
+
+## A shared first slot and two optional swaps
 
 Use three qubit slots $`C,A,B`. The past consists of qubits $`c,a,b`, and the future of $`f_c,f_a,f_b`. Start with the parallel wiring $`U_0` sending past registers in order to the three slot inputs and the three slot outputs to their respective future registers. All swaps below act on the **domain** before $`U_0`.
 
@@ -20,7 +24,23 @@ In block zero use $`a` for $`A^I`, and after $`A` apply the indicated gate on $`
 
 In $`U_1` the only nonparallel routing after $`C` goes from $`A` to $`B`, giving order $`CAB` in both blocks. Preparing zero at $`C^O` lets $`A` send a perfect bit to $`B`. In $`U_2` the order is $`CBA`, and preparing one lets $`B` send a perfect bit to $`A`. Thus neither branch admits the other's order.
 
-The flag distinguishes **routing sectors**, never the index of the summand. Both $`U_1` and $`U_2` act on the entire domain and future and are separately normalized. Even for fixed $`C^O=0` both terms contribute coherently to the gate. In particular $`\mathrm{Tr}(U_1^\dagger U_2)/64=1/2`, so the branch vectors are not orthogonal. This meets the definition in the question. The resulting process itself has a circuit with controlled routing, and no violation of a causal inequality is claimed. The idle wires passing intermediate slots are precisely the departure from Markovian branches.
+## What the flag actually records
+
+There is perfect correlation of **available signalling direction** with $`f_c`. In sector zero the combined gate is a partial swap from $`A` toward $`B`, and in sector one the gate is a partial swap from $`B` toward $`A`. To see a nonzero signal, initialize the other gate input at zero and compare sending zero with sending one. The later lab's probability of one changes from zero to $`1/2`. In the opposite direction the circuit has zero signal. The register $`f_c` is precisely the output of $`C` forwarded coherently. Thus this example **does** have a control of order. Both summands act throughout the domain and are normalized, with $`\operatorname{Tr}(U_1^\dagger U_2)/64=1/2`. Their nonorthogonality means that the label of the summand is not a perfect record. It does nothing to erase the order record.
+
+## The two-slot diagnostic
+
+Plug the identity into $`C`, identifying the domain control with the past qubit $`c`. With $`D_0,D_1` the partial swaps above as ordered two-slot circuits, the combined process is now
+
+```math
+\sum_{j=0}^1 |j\rangle_{f_c}\langle j|_c\otimes D_j .
+```
+
+This is exactly the controlled-order form exemplified by Costa's Eq. (7), with memory inside the orders. The two *summands* after the same insertion are block diagonal with pairs of blocks $`(S,I)` and $`(I,T)` in the parallel-wire identification. Each is a valid full-domain unitary process. One has order $`AB` throughout with strict signalling possible in the first block, the other order $`BA` throughout with strict signalling possible in the second. The process test follows by tracing $`f_c` as before. Thus even the two-slot case passes the literal algebraic clauses. The direct-sum structure is exhibited explicitly and is entirely consistent with this fact. It precludes the interpretation as order without control, not the displayed linear identity. The identity insertion, as in the reduction of Theorem 3, makes the issue visible.
+
+More generally replace the coefficients by $`\cos\theta,i\sin\theta` for $`0<\theta<\pi/2`. In each block the relative gate is a Hermitian involution, so the cross terms in the unitary test cancel. The two forward signal probabilities in the example become $`\cos^2\theta` and $`\sin^2\theta` respectively. Any larger equal target dimensions admit the same construction by swaps, and parallel identity wires can pad the example. The memory hypothesis is essential to this construction. There is no contradiction with the Markovian no-go theorem.
+
+To enforce the intended exclusion one must at least test the combined process for an orthogonal direct sum of opposite orders, including after plugging a common first slot. Requiring the individual summands to be deterministic excludes subnormalized summands supported on separate order blocks but leaves the above possibility.
 
 ## Contributor
 

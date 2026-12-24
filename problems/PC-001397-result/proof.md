@@ -10,6 +10,10 @@ Write $`p_I` for the pass effect with open paths $`I`. The following tests chara
 
 In step 2 the $`s_i` are allowed to be mixed. If permanently inaccessible paths are part of the admitted space, add a residual outcome with effect $`1-\sum_i p_i`, include it in step 2, and impose the subset formula only on the actual openings. No physical update for the residual outcome is needed.
 
+## Relation to prior criteria
+
+Step 3 is the **neutrality** condition of Ududec, Barnum and Emerson in their definition of a filter. Their formalism also requires a projection and a complement. Kleinmann, Definition 2, distinguishes neutrality on states from coherence on effects in the operational theory, and derives the projective Lüders compression in the quantum setting (Sec. III.1). I do not claim neutrality or the uniqueness of the quantum update for an already sharp effect as new. The question here is how to certify **jointly** that the independently supplied blockers have the right sharp effects and updates without assuming they are filters. The interior-mixture witness certifies sharpness and exhaustiveness without assuming idempotence, and the subset equalities tie every setting to the same paths. Below I also reduce the update probes to a connected spanning set, and give a quantitative variant. No equivalence of neutral and coherent maps in a general operational theory is required.
+
 ## Sufficiency in quantum theory
 
 Take the full finite-dimensional quantum state space and trace-nonincreasing CP pass maps. Let $`E_i` be the singleton effects and $`S_i` their eigenvalue-one spaces. Positivity implies $`s_i` is supported in $`S_i`, and $`\sum E_i=I` implies $`E_jS_i=0` for $`j\ne i`. These spaces are mutually orthogonal. An interior mixture has full rank, hence they exhaust the space. Consequently $`E_i` is precisely the orthogonal projector $`\Pi_i` onto $`S_i`. A zero effect corresponds to the zero projector.
@@ -19,6 +23,48 @@ Step 1 now fixes the effect of every filter as $`\Pi_I=\sum_{i\in I}\Pi_i`. For 
 Conversely take normalized maximally mixed states on the nonzero projectors, with strictly positive mixing weights. They witness step 2, and projective compression passes the other tests. If the operational dimension of the state space is known as $`D-1`, the quantum dimension is $`\sqrt D` under the full-state assumption. The ranks of singleton witnesses can also be certified by the dimensions of their minimal faces. In quantum theory their sum is $`\sqrt D` under step 2, so the required number of affinely independent preparations in step 3 for a subset is the square of its summed rank. The criterion itself only asks for affine spanning.
 
 For three slits the claimed click identity follows by expanding the compression against a common downstream effect. Every diagonal path block and every pair of off-diagonal blocks cancels. Checking this single scalar identity alone cannot certify the implementation. A device that resolves and forgets the individual open paths has the same pass effects and still gives zero third-order interference, but erases a two-path superposition. The test is exact and relies on operational tomography, with no claim of device-independent certification from one detector.
+
+## A smaller update test
+
+Here is an operational alternative to step 3. In each nonempty certain face exhibit pure preparations whose positive mixture is relatively interior in the face. Join two if they cannot be perfectly distinguished in a single shot. Require a connected graph and verify unchanged output for each of these preparations alone. Extremality, relative interior, distinguishability and equality of preparations can all be specified in terms of the calibrated convex state space and its experimental tests. Assume access to the full quantum states and effects when interpreting these properties, including the distinguishability test. This is essential. Failure to distinguish with an incomplete menu does not certify an edge.
+
+In quantum theory the preparations are rays spanning the range of $`\Pi_I` and edges mean nonzero inner product. A Stinespring map for the pass operation is an isometry on this range because its effect is $`\Pi_I`. Preservation of a pure test ray forces the image of each chosen unit vector $`v_j` to have the form $`v_j\otimes e_j` with a unit environment vector. Inner products give
+
+```math
+\langle v_i,v_j\rangle=\langle v_i,v_j\rangle\langle e_i,e_j\rangle.
+```
+
+Therefore every edge forces identical environment vectors and connectivity makes the isometry trivial on the entire span up to one environment factor. Conversely one can always find $`r` such probes on a rank-$`r` face, for example an orthonormal first vector and its normalized sums with each of the remaining basis vectors. For a zero effect no probes are needed.
+
+The affine-basis version of step 3 was indeed tomography restricted to certain faces. This alternative requires just $`r` input rays instead of $`r^2` for the update, given the calibrated geometry. A trusted extremal acceptance effect uniquely identifying the desired output ray also suffices for its readout. Calibration of the state space and tests can itself be expensive. The question asks for operationally specified tests implying the implementation **if** quantum theory holds. This is why trusted preparations, known system boundaries, and the same output type are legitimate explicit hypotheses here. A single final detector with no such resources could not make these inferences. The argument gives the pass transformations, not uniqueness of an internal optical circuit.
+
+## Stability under specified deterministic errors
+
+For a separate quantitative version suppose the input dimension is $`d`, measured pass effects satisfy
+
+```math
+\|\sum_i E_i-I\|\le e,\quad \|E_I-\sum_{i\in I}E_i\|\le a,\quad
+\operatorname{Tr}(E_i s_i)\ge1-b,\quad
+\mu=\sum_i w_i s_i\ge\kappa I
+```
+
+with positive weights summing to one. Here the singleton list may include explicitly zero effects by omitting them, and the norms are operator norms. The margin on $`\mu` can be expressed by requiring that it contain every normalized preparation with mixing weight at least $`\kappa`. Effect error is a supremum of probability errors. Put $`u=(2b+e)/\kappa`. On preparation $`s_i` the own defect $`E_i(I-E_i)` has mean at most $`b` and all other defects together at most $`e+b`. Average and use the lower margin to obtain $`\sum_i\operatorname{Tr} E_i(I-E_i)\le u`.
+
+Round each singleton at $`1/2` to a projection $`P_i`. The scalar inequality $`\min(x,1-x)\le2x(1-x)` gives $`\sum_i\|P_i-E_i\|_1\le2u`. Set $`t=e+2u` and assume $`dt<1`. Then $`S=\sum P_i` is within $`t` of identity. Its integer trace must be $`d`, so the concatenation $`V` of orthonormal column bases for these subspaces is square and invertible. Since $`VV^*=S`, its polar unitary is within $`t` of $`V`. The corresponding mutually orthogonal column-block projectors $`Q_i` thus satisfy
+
+```math
+\|E_I-Q_I\|\le a+2u+t(1+\sqrt{1+t})=:\Delta,\qquad Q_I=\sum_{i\in I}Q_i.
+```
+
+Indeed apply the two-factor perturbation bound to the whole selected column submatrix, whose norm is at most $`\sqrt{1+t}`.
+
+For this variant assume the **subnormalized** output of the pass map differs from each input with pass probability at least $`1-\Delta` by trace norm at most $`z` (calibrated distinguishability, including the pass weight). This stronger approximate face test can be costly. For every input state $`\rho`,
+
+```math
+\|\Phi_I(\rho)-Q_I\rho Q_I\|_1\le z+2\sqrt{\Delta}+\Delta .
+```
+
+The $`Q_I` block contributes at most $`z` by the test and homogeneity. In a Kraus dilation $`K`, the complementary restriction has norm $`\|K(I-Q_I)\|\le\sqrt{\Delta}` and $`\|K\|\le1`, bounding the two cross terms and the remaining block before tracing the environment. Thus there is stability with a specified margin and uniform calibration. This estimate is for system inputs. Inferring all these uniform errors from finite counts, or an optimal robust version of the reduced pure-probe protocol, is outside the claim.
 
 ## Contributor
 

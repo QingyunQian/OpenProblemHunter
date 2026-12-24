@@ -1,2 +1,3 @@
 coherent True two-path conditional return 1
 coherent False two-path conditional return 1/2
+connected-spanning menus ranks 1..9 and rational rounding grid verified

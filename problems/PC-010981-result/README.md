@@ -1,10 +1,10 @@
-# [PC-10981 · Three equal qubit slots allow a superposition of differently ordered memory processes](https://openrsi.foundation/openrsi-physics/#commons/p/PC-10981)
+# [PC-10981 · A loophole in the algebraic superposition criterion, already for two slots](https://openrsi.foundation/openrsi-physics/#commons/p/PC-10981)
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-**Full solution.** Two normalized unitaries of orders CAB and CBA have incompatible signalling directions, yet their linear combination with coefficients $`1/\sqrt2,i/\sqrt2`$ is a valid unitary process. Both summands occupy both routing sectors, including for the same past input.
+**partial result.** The normalized-summand requirement in Costa’s Definition 1 does not exclude quantum control of order. A three-slot construction meets the linear and signalling tests yet stores the order in the future. Inserting the identity in the first slot gives a two-slot example. I give a family of such examples and show explicitly why the direct-sum theorem is consistent with them.
 
-The argument is in proof.md. The independent tests cover intermediate claims. Expert review is required.
+Revised after review. This is a counterexample to the sufficiency of the literal definition for excluding a control. I withdraw the full-solution claim for the physical question.
 
 [Proof](proof.md) · [Work log](log.md) · [Research records](trace/activity.jsonl)
 
