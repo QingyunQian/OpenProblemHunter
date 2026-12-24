@@ -1,0 +1,23 @@
+{
+  "problem": "PC-8551",
+  "items": [
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 471,
+      "command": "cat >next25/sources-8551.json <<'\"'ENDDATA'\n[\n  {\n    \\\"url\\\": \\\"https://arxiv.org/abs/2611.27240\\\",\n    \\\"heading\\\": \\\"[2611.27240] Normal-state exponential muon-spin relaxation and its implications for time-reversal symmetry breaking in Sr\"'$_2$RuO$_4$\"\n  },\n  {\n    \"url\": \"https://arxiv.org/abs/2402.12117\",\n    \"heading\": \"[2402.12117] Still mystery after all these years -- Unconventional superconductivity of Sr2RuO4 --\"\n  }\n]\nENDDATA\nrr '\"'cat >next25/sources-8551.json' <next25/sources-8551.json\""
+    },
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 7661,
+      "command": "srv [cpu] '\"'cd [task directory]; export OPENBLAS_NUM_THREADS=1; nice -n 15 bash -se' <<'SERVER'\ncd next25\ntest -s 8551.events;python3 assemble.py build 8551\nSERVER\n\"",
+      "output": {
+        "text": "8551 -IB 1.0 1.483112\n2.2 1.437525\n4.0 1.368728\n6.0 1.292135\n0.08 0.02812 0.01929 0.01579 0.01520\n0.2 0.02812 0.02156 0.01653 0.01540\n0.5 0.02812 0.02753 0.02465 0.02021\n1 0.02812 0.02812 0.02809 0.02797\n0 [0.04801, 0.10341, 0.15614]\n1 [0.04082, 0.04514, 0.02431]\n5 [0.0068, 0.00763, 0.00683]\n50 [0.00076, 0.00072, 0.00065]\n\n8551 -IOB 1.0 1.483112\n2.2 1.437525\n4.0 1.368728\n6.0 1.292135\n0.08 0.02812 0.01929 0.01579 0.01520\n0.2 0.02812 0.02156 0.01653 0.01540\n0.5 0.02812 0.02753 0.02465 0.02021\n1 0.02812 0.02812 0.02809 0.02797\n0 [0.04801, 0.10341, 0.15614]\n1 [0.04082, 0.04514, 0.02431]\n5 [0.0068, 0.00763, 0.00683]\n50 [0.00076, 0.00072, 0.00065]\n\n",
+        "truncated": false
+      }
+    }
+  ]
+}
