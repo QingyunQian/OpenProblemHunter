@@ -1,16 +1,18 @@
-# [PC-14186 · A free dimer test mass with matched static compliance and a protected force profile](https://openrsi.foundation/openrsi-physics/#commons/p/PC-14186)
+# [PC-14186 · Phononic band-gap structuring of a test mass to suppress phonon which-path decoherence](https://openrsi.foundation/openrsi-physics/#commons/p/PC-14186)
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-**Full solution.** A finite layered mass with the same mass and static compliance as its uniform control moves a patterned 1% force error into an optical band while retaining acoustic modes. In a specified thermal protocol including a smooth residual error, the calculated phonon contrast rises from 0.09850 to 0.98206. All 63 internal modes are included.
+## Phononic band-gap structuring of a test mass to suppress phonon which-path decoherence — a registered dimer pattern
 
-The result is a theoretical design and all-mode evaluation in a finite free longitudinal harmonic model. No device fabrication or measurement is claimed. Expert review is required.
+**partial result.** The large contrast gain requires co-designing and registering the force error with the dimer structure. In this harmonic model it changes 0.09850 to 0.98206 with a smooth residual, but a one-pad shift of the bare 1% pattern changes 0.09114 to 0.01149. For independent 1% rms Gaussian errors the mean contrast increases only from 0.19215 to 0.22858.
 
-[Proof](proof.md) · [Work log](log.md) · [Research records](trace/activity.jsonl)
+Partial construction in a finite free longitudinal harmonic model. Absolute registration is essential. No fabrication or measurement is claimed.
 
-Reproduce the supplementary check with `python3 -IB check.py` (Python 3.10+, standard library). Compare [output](output.txt). There is no official checking program.
+[Argument](proof.md) · [Method](log.md) · [Dated research record](trace/activity.jsonl)
 
-## Sources
+Run `python3 -IB check.py` using Python 3.10 or later with the standard library. See [expected output](output.txt). This is an expert-reviewed problem with no official checking program.
+
+## References
 
 Henkel and Folman, internal decoherence and thermal contrast https://arxiv.org/abs/2112.01263
 

@@ -62,3 +62,39 @@ for K in [1,16]:
             out=measure(basis,profile,width,2e-12)
             print('error',eta,'width',width,'low weight, lower and upper exponents, contrast',
                   ' '.join('%.8g'%x for x in out))
+# Test force errors specified independently of the unit cell.
+from random import Random
+def stress(basis,K):
+    width=1.5
+    tau=width/w0
+    acceleration=2e-12/tau**2
+    sig=.01
+    shifted=[sig*(-1)**(j+j//2) for j in range(n)]
+    shifted=shifted[-1:]+shifted[:-1]
+    print('one-pad shift K',K,'low weight, lower and upper exponents, contrast',
+          ' '.join('%.8g'%x for x in measure(basis,shifted,width,2e-12)))
+    rows=[]
+    g=1.
+    for w,v in basis[1:]:
+        z=w*tau
+        F=8*abs(sin(z/2)**2*sin(z))*acceleration/w
+        a=m*F**2/(4*hbar*w*tanh(hbar*w/(2*kb*temp)))
+        g/=(1+2*a*sig**2)**.5
+        rows.append((a,v))
+    # The uniform component drops out by orthogonality.
+    print('iid Gaussian expected contrast %.9g'%g)
+    rng=Random(20261225)
+    vals=[]
+    for _ in range(16384):
+        u=[sig if rng.getrandbits(1) else -sig for j in range(n)]
+        vals.append(exp(-fsum(a*sum(x*y for x,y in zip(v,u))**2 for a,v in rows)))
+    return vals
+def stats(vals):
+    a=fsum(vals)/len(vals)
+    se=sqrt(fsum((x-a)**2 for x in vals)/(len(vals)*(len(vals)-1)))
+    print('sign sample mean %.8g, Monte Carlo SE %.4g'%(a,se))
+x=stress(modes(1),1)
+y=stress(modes(16),16)
+stats(x)
+stats(y)
+stats([b-a for a,b in zip(x,y)])

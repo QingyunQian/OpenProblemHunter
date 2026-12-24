@@ -28,3 +28,13 @@ for i in range(-20,21):
             f={(i,j):1,(0,0):-1}
             assert project(f,0) or project(f,1)
 print('two string sectors: product kills, no common step in test box')
+L={(1,0):1,(0,1):1,(0,0):-2}
+dx={(1,0):1,(0,0):-1}
+dy={(0,1):1,(0,0):-1}
+h1,h2,h3=[mul(L,k,3) for k in (one,dx,dy)]
+assert h1=={(1,0):1,(0,1):1,(0,0):1}
+assert h2=={(2,0):1,(1,1):1,(0,1):2,(0,0):2}
+assert h3=={(0,2):1,(1,1):1,(1,0):2,(0,0):2}
+assert mul(h1,h1,3)==mul(one,Counter(h2)+Counter(h3),3)
+assert mul(L,{(0,-1):1},2)=={(1,-1):1,(0,0):1}
+print('all three charge columns and relation checked at p=3, string checked at p=2')

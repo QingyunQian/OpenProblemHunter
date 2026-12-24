@@ -12,3 +12,12 @@ error 0 width 1.8 low weight, lower and upper exponents, contrast 3.1656043e-31 
 error 0.001 width 1.2 low weight, lower and upper exponents, contrast 0.004972485 0.00010832174 9.6932324e-05 0.99979477
 error 0.001 width 1.5 low weight, lower and upper exponents, contrast 0.004972485 0.00016909018 0.017931081 0.98206265
 error 0.001 width 1.8 low weight, lower and upper exponents, contrast 0.004972485 0.00024320404 0.007385804 0.99240002
+spring ratios 1.00000000 1.00000000, band edges /w0 [0.0490825, 1.3790811, 1.4142136, 1.9993976]
+one-pad shift K 1 low weight, lower and upper exponents, contrast 0.5495144 1.497641 0.89771934 0.091139836
+iid Gaussian expected contrast 0.192153687
+spring ratios 16.00000000 0.50819672, band edges /w0 [0.0487026, 1.0069093, 5.6568542, 5.7457829]
+one-pad shift K 16 low weight, lower and upper exponents, contrast 0.99998372 4.4663292 2.8301352e-07 0.011489411
+iid Gaussian expected contrast 0.228576954
+sign sample mean 0.1842935, Monte Carlo SE 0.0004133
+sign sample mean 0.22024712, Monte Carlo SE 0.0005832
+sign sample mean 0.035953617, Monte Carlo SE 0.0004578

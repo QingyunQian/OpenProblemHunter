@@ -1,3 +1,4 @@
 prime 2 spacing 256 process sites 6561
 prime 3 spacing 243 process sites 7776
 two string sectors: product kills, no common step in test box
+all three charge columns and relation checked at p=3, string checked at p=2
