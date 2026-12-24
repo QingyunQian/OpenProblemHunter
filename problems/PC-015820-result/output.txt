@@ -1,0 +1,4 @@
+messages 3 minimum output distance 3 growth window checked
+messages 5 minimum output distance 7 growth window checked
+messages 8 minimum output distance 9 growth window checked
+messages 10 minimum output distance 11 growth window checked
