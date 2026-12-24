@@ -1,10 +1,10 @@
-# A same-record contraction test and a scalar stabilizer with noncommuting excited-sector dynamics
+# A same-record contraction criterion and a scalar feedback law for sampled sector readout
 
-Sufficient conditions for preserving a full-state exponential stabilization guarantee under exact or approximate reduction. The model example has a genuinely nonclosed projection and a non-QND measured observable.
+A sufficient joint-generator test, an open-loop stable continuous example, and a sampled quantum instrument for which feedback is essential. The tests do not cover general recurrence-based feedback or arbitrary projections.
 
-A two-variable generator inequality trades observer error against contraction. In the example the controller needs just one scalar. An explicit robustness margin accounts for the innovation mismatch, and the target is invariant for consistent initialization.
+The continuous qutrit is already stable at zero drive. In the separate sampled example the uncontrolled excited sector is invariant, while an exact one-coordinate observer with conditional swaps achieves an explicit exponential rate for convergence to the target sector.
 
-## Verifiable test
+## Conditional joint-generator test
 
 Write $`d\rho=L_u(\rho)dt+G(\rho)dW`$, $`dY=h(\rho)dt+dW`$ with scalar observation. Let $`x_i=\operatorname{Tr}(O_i\rho)`$, giving drift $`b`$ and diffusion $`g`$ by tracing. Use
 
@@ -61,8 +61,28 @@ For $`e=p-q`$ the correction in its drift beyond $`-\gamma e`$ is $`kqf-4\kappa 
 
 For $`\gamma>8\kappa`$ integrating this against the previous exponential bounds resolves the reduction penalty in terms of the two omitted contributions. In particular the error remains identically zero for matched initializations at $`k=\delta=0`$.
 
+## Open-loop comparison and a separate feedback example
+
+In the preceding qutrit $`\mathcal L_0^*(P)=-\gamma P`$ exactly. With zero control the mean population is $`p_0e^{-\gamma t}`$. The reduced law preserves stability and has a weaker certified rate. It establishes no benefit over zero input.
+
+For a case where zero input fails, take $`\mathbb C^2\otimes\mathcal K`$, with a finite hidden register of arbitrary dimension. The objective is the whole logical-zero sector. At each sampling time use a binary instrument with Kraus operators
+
+```math
+M_y=\sum_{j=0}^1\sqrt{B_{yj}}\,|j\rangle\langle j|\otimes V_{yj},\qquad B_{jj}=1-\xi,\quad B_{1-j,j}=\xi,\quad 0<\xi<1/2.
+```
+
+The hidden unitaries can be noncommuting. The completeness relation follows by summing the two diagonal effects. With $`P`$ now the logical-one projector, $`M_y^* P M_y=B_{y1}P`$ and $`M_y^*M_y=B_{y0}(I-P)+B_{y1}P`$. These two operator identities are directly verifiable closure conditions independent of the hidden state, including entanglement. They give outcome probability $`s_y=B_{y0}(1-p)+B_{y1}p`$ and posterior $`q_y=B_{y1}p/s_y`$ for $`p=\operatorname{Tr}P\rho`$. A logical swap tensored with identity is applied just when $`q_y>1/2`$. The next scalar is $`p'=\min(q_y,1-q_y)`$. Thus the reduced law agrees exactly with the full posterior controller given the true initial population. Even the off-diagonal density blocks need never be estimated.
+
+For $`V(p)=\sqrt{p(1-p)}`$ the symmetry under the swap and Bayes' rule give
+
+```math
+\mathbb E[V(p')\mid p]=V(p)\sum_y\sqrt{B_{y0}B_{y1}}=2\sqrt{\xi(1-\xi)}\,V(p).
+```
+
+After the first decision $`p'\le1/2`$, hence $`p'\le V(p')`$. For every $`n\ge1`$ the mean population is bounded by $`[2\sqrt{\xi(1-\xi)}]^nV(p_0)`$ and tends to zero almost surely by summability. The distance in half trace norm to the set of states supported on the target is at most $`\sqrt{p_n}`$ by normalized projection of a purification. Zero is invariant. Without feedback, a state entirely in the logical-one sector stays there, and with any fixed record-independent sequence of swaps the two initial sectors remain complementary. The feedback decision uses information essential to this particular guarantee. This does not imply uniqueness of the controller.
+
 ## Context and sources
 
-I use the stochastic master-equation and reduced-filter setting of the review and related control papers. The specific certificate below uses a common-record error generator and gives elementary constants for a perturbed measurement and an omitted Hamiltonian coherence. No previous Commons submission was found.
+In response to the [review of #6618](https://github.com/OpenRSI-Foundation/physics-commons/issues/6618), I distinguish open-loop decay from feedback stabilization, and add a sampled system with a nontrivial closed-loop guarantee. I use the stochastic master-equation and reduced-filter setting of the review and related control papers. The specific certificate below uses a common-record error generator and gives elementary constants for a perturbed measurement and an omitted Hamiltonian coherence. No previous Commons submission was found.
 
 [Problem card](https://openrsi.foundation/openrsi-physics/#commons/p/PC-3401) · [arXiv 2609.06111](https://arxiv.org/abs/2609.06111) · [arXiv 2611.16751](https://arxiv.org/abs/2611.16751) · [arXiv 2511.07949](https://arxiv.org/abs/2511.07949)

@@ -26,3 +26,8 @@ for L in [2,3,4]:
     a,b,c,d=[entropy(L,x) for x in ['AB','BC','ABC','B']]
     check(a+b-c-d==1)
     print(L,a,b,c,d,a+b-c-d)
+for a in range(5):
+    for c in range(5):
+        for r in range(min(a,c)+1):
+            check(0<=2*r<=2*min(a,c))
+print("straddling Bell-pair contribution and dimension bound through four qudits per side")

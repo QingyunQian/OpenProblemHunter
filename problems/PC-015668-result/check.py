@@ -23,3 +23,11 @@ for x in range(8):
     target[x^3]=4
     check(h==target)
 print("Full adjacent pair operator verified on 8 basis columns using exact fractions")
+from fractions import Fraction as Ratio
+for j in range(26):
+    a0=Ratio(j,100)
+    x0=(Ratio(1,2)+a0)/(1-a0)
+    check(x0<=1)
+    for b0 in (0,Ratio(1,4),1,4):
+        check((1+b0)*x0+b0*(x0+1)<=1+3*b0)
+print("104 number-domain and linewidth inequalities")

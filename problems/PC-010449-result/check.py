@@ -27,3 +27,9 @@ for c in (0,1,2):
     val=(S-calc(0,1/6,c)[1])/t
     check(abs(err)<1e-14 and abs(val-(1-c)*der/sqrt(6))<.0001)
     print(c,round(val,6),round((1-c)*der/sqrt(6),6))
+from statistics import NormalDist
+for tau0 in (.25,1.,2.):
+    for c0 in (.5,1.,1.5):
+        q0=NormalDist().cdf(-c0/(2*tau0)**.5)
+        check(abs((2*tau0)**.5*NormalDist().inv_cdf(1-q0)-c0)<1e-12)
+print("9 response quantile calibrations")

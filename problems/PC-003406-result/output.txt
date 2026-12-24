@@ -1,1 +1,2 @@
 2004 exact-mode evaluation points against exponential and deletion bounds passed
+93 tail envelope substitutions at twice lambda equal to one

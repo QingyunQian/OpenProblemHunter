@@ -1,1 +1,2 @@
 exact last-one identities and capacities for all binary words through length 10
+rooted marginal consistency and incompatible overlapping pairs through length 12

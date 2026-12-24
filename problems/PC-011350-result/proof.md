@@ -1,8 +1,8 @@
-# An extruded frame isolates three-dimensional gauge order even with arbitrary transverse stabilizer layers
+# Exact frame cancellation for x-confined ancillary factors decorating 3D toric codes
 
-A generator-checkable three-dimensional class, including subsystem-symmetric decorations, and an entropy combination independent of those decorations.
+Decoupled copies of the cubic three-dimensional Z_p toric code tensored with stabilizer factors each confined to at most w consecutive x coordinates, up to on-cell Clifford changes of basis. The A to C separation is along x.
 
-The conditional mutual information of two separated sides of a thick square frame given the other two sides is exactly $`h\log p`$ for $`h`$ independent cubic gauge sectors, after arbitrary cell-local Clifford mixing with bounded-width transverse layers. Thickness need only exceed the transverse span.
+The frame conditional mutual information is h log p for h cubic toric codes, including arbitrary independent ancillary factors of bounded x width. The gauge value is known. The added result is the exact cancellation of the aligned ancillary factors.
 
 ## Generator certificate
 
@@ -37,8 +37,20 @@ For each union in the expression, the selected nonisolated graph has one compone
 
 The surviving bit in base $`p`$ is the global redundancy of star labels per connected component, the same constraint that makes an isolated electric charge impossible in a closed system. It detects the number of independent bulk charge labels. In particular the calculation proves zero on the entire allowed ancillary class without presuming smooth boundaries or separating out fitted constants.
 
+## Scope of the cancellation and a finite diagnostic
+
+The $`h\log p`$ contribution is the connected-boundary correction of Grover, Turner and Vishwanath for discrete gauge theories. The elementary rank calculation above verifies its value with the stated cell ownership and global sector. The additional cancellation uses a tensor product over ancillary factors of bounded extent in the **separation direction**. The proof works for arbitrary states of each independent factor because a missing end of a conditional mutual information makes that factor's contribution identically zero.
+
+More generally, in the displayed factorization let $`\mathcal B`$ be just the factors meeting both A and C. The excess above the gauge value is precisely the sum of those factors' conditional mutual informations, hence is nonnegative and bounded by
+
+```math
+2\log p\sum_{j\in\mathcal B}\min(n_{A,j},n_{C,j}),
+```
+
+where $`n_{R,j}`$ is the number of factor-$`j`$ qudits in region $`R`$. Indeed $`I(A:C|B)=S(A|B)-S(A|BC)`$ and each conditional entropy has magnitude at most $`\log\dim A`$ by subadditivity and Araki-Lieb, with an identical bound using C. A single Bell pair straddling A and C with no B component attains the one-pair upper bound. It illustrates why confinement only in a different coordinate cannot support this factorwise proof. It is not a construction of a translation-invariant gapped phase.
+
 ## Context and sources
 
-Han et al. (2604.27053) motivate a three-dimensional extension. Williamson, Dua and Cheng (1808.05221) warn that boundary cancellation alone can leave subsystem artifacts. Here the sector rank and a separate exact cancellation for arbitrary transverse sheets are proved directly.
+In response to the [review of #6644](https://github.com/OpenRSI-Foundation/physics-commons/issues/6644), I credit Grover, Turner and Vishwanath (arXiv:1108.4038, Phys. Rev. B 84, 195120) for the discrete-gauge contribution and narrow the scope to x-confined factors. Han et al. (2604.27053) motivate a three-dimensional extension. Williamson, Dua and Cheng (1808.05221) warn that boundary cancellation alone can leave subsystem artifacts. Here the sector rank and a separate exact cancellation for arbitrary transverse sheets are proved directly.
 
-[Problem card](https://openrsi.foundation/openrsi-physics/#commons/p/PC-11350) · [arXiv 2604.27053](https://arxiv.org/abs/2604.27053) · [arXiv 1808.05221](https://arxiv.org/abs/1808.05221)
+[Problem card](https://openrsi.foundation/openrsi-physics/#commons/p/PC-11350) · [arXiv 2604.27053](https://arxiv.org/abs/2604.27053) · [arXiv 1808.05221](https://arxiv.org/abs/1808.05221) · [arXiv 1108.4038](https://arxiv.org/abs/1108.4038)

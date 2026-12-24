@@ -17,3 +17,7 @@ for g in (.05,.2,.4,.49):
         check(abs(a)<=exp(-ell*t)+1e-13)
         check(abs(a-exp(-t))<=bound*exp(-ell*t)+1e-13)
 print("2004 exact-mode evaluation points against exponential and deletion bounds passed")
+for t in range(1,32):
+    for delta in (0.125,0.5,0.875):
+        check(abs(exp(-t)/exp(-(1-delta)*t)-exp(-delta*t))<1e-14)
+print("93 tail envelope substitutions at twice lambda equal to one")

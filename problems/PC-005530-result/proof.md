@@ -1,8 +1,8 @@
-# An optically written mass stripe with a finite-strip interface mode and routing error bound
+# A pump-written Chern interface with a common-shift tolerance and finite flight bound
 
-A lossless photonic coupled-mode construction using cross-phase modulation by a separate pump.
+A lossless photonic coupled-mode construction with engineered differential shifts and a conditional small common-mode error bound.
 
-The pump writes a movable boundary between local twisted-cell indices 0 and 1. The interface velocity is one lattice cell per unit time at the crossing. A finite packet follows the written lane with an explicit error controlled by bandwidth and stripe width.
+At zero common shift the interface has unit velocity at the crossing, with an explicit finite-strip error. A common shift c retains the shared internal gap at the original probe for absolute c below one in this example. The same-sign Kerr case is outside this regime.
 
 ## Coupled modes and local measurement
 
@@ -34,8 +34,16 @@ Superpose normalized profiles with squared Fourier weights summing to one, suppo
 
 One can use equal weights on consecutive allowed momenta centered at zero, phased to start at $`y_0`$ (the geometric sum has main lobe width of order $`1/w`$). For example $`w=0.05`$, $`L=8192`$, $`N=64`$, $`a=16`$ or $`48`$, $`t=1000`$ gives error below 0.021. Moving the written step changes the output lane by 32 sites. The same transverse input port at $`x=a`$ couples to the mode with power at least $`1/(1+1/3+(w^2/2)^2/(1-(w^2/2)^2))`$ in each sector. For fixed injection coordinates one can instead mirror the illuminated side about that port. Spatial reflection of the recurrence with the negative spinor then gives the opposite velocity and sends the packet to the other longitudinal output. No adiabatic switching assumption during propagation is needed.
 
+## Common detuning and prior optical switching
+
+Add $`c|P|^2 I`$ to the cell operator. The unit-pump domain now has frequencies $`c\pm |d(-3,k)|`$ and keeps zero in its **internal** gap precisely for $`|c|<1`$. More generally the half-gap $`\min_k |d(M,k)|`$ is one-Lipschitz in $`M`$ by the triangle inequality. For a change $`\Delta M`$ crossing a gap closure from a gapped initial mass, the final half-gap is strictly smaller than $`|\Delta M|`$. Hence $`|c|<|\Delta M|`$ is necessary for the same zero probe to lie in both internal gaps when the initial center is zero. It is not sufficient. The two onsite shifts $`c\pm\Delta M`$ must have opposite signs. If zero lies beyond both final bands it is outside the internal gap as well. None of this proves nonexistence of other interface resonances.
+
+The perturbation of the finite device has norm at most $`|c|`$. Duhamel on the same initial packet adds at most $`|t c|`$ to the flight error stated above. For example at $`t=1000`$ a common shift at most $`10^{-5}`$ in magnitude raises the error bound by at most $`0.01`$. This estimate is sufficient, and need not remain useful throughout the shared-gap interval.
+
+Leykam, Mittal, Hafezi and Chong (arXiv:1802.02253, Phys. Rev. Lett. 121, 023901) already analyze reconfigurable phases including pump-induced cross-phase modulation in coupled rings. The novelty claimed here is limited to the specified two-band Chern construction with a translated written step, analytic finite-strip residual, packet translation bound and common-shift tolerance. The earlier switching principle is not new here.
+
 ## Context and sources
 
-The motivating work 2509.12651 routes with a non-resonant polariton reservoir. Here a third-order optical mixing term directly modulates the differential detuning, with a closed-form interface solution. The passive two-band hopping is the standard Qi-Wu-Zhang texture.
+In response to the [review of #6631](https://github.com/OpenRSI-Foundation/physics-commons/issues/6631), I add the common shift condition and credit prior pump-induced topological switching in coupled rings. The motivating work 2509.12651 routes with a non-resonant polariton reservoir. Here a third-order optical mixing term directly modulates the differential detuning, with a closed-form interface solution. The passive two-band hopping is the standard Qi-Wu-Zhang texture.
 
-[Problem card](https://openrsi.foundation/openrsi-physics/#commons/p/PC-5530) · [arXiv 2509.12651](https://arxiv.org/abs/2509.12651) · [arXiv cond-mat/0505308](https://arxiv.org/abs/cond-mat/0505308)
+[Problem card](https://openrsi.foundation/openrsi-physics/#commons/p/PC-5530) · [arXiv 2509.12651](https://arxiv.org/abs/2509.12651) · [arXiv cond-mat/0505308](https://arxiv.org/abs/cond-mat/0505308) · [arXiv 1802.02253](https://arxiv.org/abs/1802.02253)

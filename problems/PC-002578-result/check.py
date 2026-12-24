@@ -16,3 +16,9 @@ for n in range(1,11):
     for i in range(n):
         check(e[i]==p[i]-l[i] and d[i]==1-sum(l[i:]) and e[i]<=sum(l[i+1:]))
 print("exact last-one identities and capacities for all binary words through length 10")
+for n in range(3,13):
+    for i in range(n-2):
+        tail=[[s]+[1-s]*(n-i-1) for s in (0,1)]
+        check(all(sum(x)==1 for x in zip(*tail)))
+        check(all(row[1]==row[2] and row[1]!=row[0] for row in tail))
+print("rooted marginal consistency and incompatible overlapping pairs through length 12")

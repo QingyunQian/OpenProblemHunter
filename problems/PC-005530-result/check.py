@@ -14,3 +14,8 @@ for a in [16,48]:
     w=.05
     check(1000*((w*w/2)**(65-a)+w**3/6)<.021)
 print("282 sectors; both programmed lanes and finite flight bound checked")
+for center in (0.,.25,.99,1.,1.5,2.):
+    check((center-1<0<center+1)==(abs(center)<1))
+    if abs(center)<1:check((center-2)*(center+2)<0)
+check(1000*((.05**2/2)**17+.05**3/6+1e-5)<.031)
+print("internal-gap endpoints and perturbed flight bound verified")

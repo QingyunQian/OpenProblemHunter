@@ -17,3 +17,12 @@ for n in range(1,9):
         labels=w*3
         check(all(tuple(labels[i] for i in sel)==w for sel in choices))
 print("all joint labels through 8 records preserved on the reserve paths")
+from math import erfc,exp,pi,sqrt
+u=6
+tail=erfc(u/sqrt(2))/2
+bound=2*exp(-18)/(6*sqrt(2*pi))
+check(2*tail<bound and sqrt(bound)<4.6e-5)
+for i in (1,2,3,4,5,6):
+    t=erfc(i/sqrt(2))/2
+    check(0<2*t*(1-t)<=2*t)
+print("Gaussian six-sigma cost bound",sqrt(bound))

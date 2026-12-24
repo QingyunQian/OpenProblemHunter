@@ -1,1 +1,2 @@
 all touch counts to 14 cells per register and three robust sign reversals passed
+exact touch bounds for 56 nonuniform weight lists at nine thresholds

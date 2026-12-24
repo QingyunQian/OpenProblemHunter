@@ -1,1 +1,2 @@
 282 sectors; both programmed lanes and finite flight bound checked
+internal-gap endpoints and perturbed flight bound verified

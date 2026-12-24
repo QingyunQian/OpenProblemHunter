@@ -45,3 +45,6 @@ check((1+4*r+D*r**3)/(D-4*r)<r)
 check((4+3*D*r*r)/(D-4*r)+4*(1+4*r+D*r**3)/(D-4*r)**2<F(1,1000))
 check(F(1,20)>F(1,50)+D*r*r and F(1,10)-F(3,64)>F(1,50))
 print("contraction and perturbation budgets passed")
+from fractions import Fraction as Rational
+check(Rational(7,20000)+Rational(1,50)+Rational(1,2500)<Rational(1,20))
+print("vacancy correction plus both perturbations is smaller than the tabulated gap")

@@ -1,13 +1,13 @@
-# PC-12388 · Continuum many parity-even duals on a connected hypergraph and a second net on every open path
+# PC-12388 · Continuous parity-even duals on open two-leg plaquette ladders
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Generic spectral uniqueness of local observable nets for finite lattice Hamiltonians](https://openrsi.foundation/openrsi-physics/#commons/p/PC-12388)
 
-**Full solution**. The requested open-set counterexample alternative for fermionic nets. I give a fixed connected bounded-range hypergraph for every sufficiently large size with continuum many inequivalent presentations for generic input, already within the same net type.
+**Partial result**. Generic duals within the full-Fock parity-even class on hypergraphs with an isolated pair of leaves in one maximal interaction region, including open two-leg ladders. I do not settle general two-dimensional lattices or gauge nets.
 
-The generic number here is constant and infinite, so a zero-dual inference fails. Separately, for ordinary nearest-neighbor paths there is a tensor-product rival for every parity-even presentation if other admissible types are allowed.
+A two-by-L ladder with all elementary square plaquettes has continuum many inequivalent local presentations for generic parity-even input when L is at least five. The ordinary spin net has a related degeneracy. The cross-type path observation is prior work.
 
-The continuum example allows hyperedges as in the question. It does not assert infinite within-type multiplicity for a uniform nearest-neighbor path or address all gauge nets. Full Fock space including both parities is essential.
+The conclusion exploits a boundary incidence pattern. It does not extend this argument to ordinary square samples with both dimensions growing, to general bond graphs, or to lattice gauge nets.
 
 See [proof](proof.md) for the argument. Run `python3 -IB check.py` (Python 3.10+ standard library) and compare with [output](output.txt). The tests exercise finite instances or intermediate identities only. [Research record](log.md). Text and data CC BY 4.0, code Apache-2.0.

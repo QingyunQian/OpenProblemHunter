@@ -1,8 +1,8 @@
-# A one-hexagon Kerr mode with certified off-resonant marker interfaces
+# A single-hexagon vacancy-limit Kerr example with off-resonant marker crossings
 
-A finite open Haldane flake with a self-consistent localized stationary solution. The mode and clean system have trivial signatures at the mode energy, but the occupied flake alone develops two spatial sign transitions across a common off-resonant energy window.
+A finite six-site nonlinear eigenmode and a comparison to a literal vacancy. This is a single-hexagon vacancy-limit example without a two-dimensional interior bulk.
 
-At probe energy $`-6/5`$ and localizer scale $`3/4`$ the occupied half-signature is $`-1`$ at the center and zero at both outer test points. These conclusions persist for energy shifts up to $`1/50`$. The unoccupied half-signature is zero everywhere on the connecting segment throughout that window.
+The occupied flake has two off-resonant marker transitions along a line. At the certified probes the same signatures arise on deleting one site. The nonlinear energy is above the clean band, where triviality is automatic.
 
 ## Model and self-consistency
 
@@ -46,8 +46,12 @@ These are reproducible rational certificates. For each row subtract, then add, t
 
 The clean localizer is Lipschitz in $`x`$ with constant $`3/4`$, so its gap on the entire segment is at least $`1/10-3/64`$. The stationary tail correction costs at most $`1/2500`$ in occupied gap and changing energy costs its absolute change. Hence for all $`|E+6/5|\le1/50`$ the stated markers at the test points persist, with open neighborhoods. There must be a gap closing on each side of the occupied central patch, whereas no clean crossing exists along this segment. To check energy selectivity the code also verifies zero for both systems at the center at energies $`-8/5`$ and $`-1`$.
 
+## A bound explaining the vacancy interpretation
+
+At each listed off-resonant probe reorder the two localizer entries at site zero together. For the surrogate $`H_*`$ their block $`J`$ has eigenvalues $`\pm\sqrt{(g-E)^2+\eta^2(1-x)^2}`$. The coupling $`V`$ to the other ten entries has $`\|V\|^2=\|u\|^2=2+2(3/4)=7/2`$ because the two spinor copies have disjoint hopping columns. If $`L_{\rm del}`$ is the ten-dimensional localizer after deleting the site, the Schur complement is $`L_{\rm del}-V^*J^{-1}V`$. Its inverse is a compression of the inverse of the original twelve-dimensional matrix. Its gap is thus at least the original certified gap, and the removed block has zero signature. The Schur correction is at most $`7/(2g)`$ for these negative probe energies, less than the smallest tabulated occupied gap minus $`1/50`$. Hence at those table points throughout the central window the true Kerr matrix, the large onsite surrogate and the literal deletion all have equal marker. This explains the finite effect without suggesting a bulk interpretation.
+
 ## Context and sources
 
-The question comes from nonlinear spectral localizers and soliton-induced topology. The construction below uses a bounded fixed-point ball and exact shifted inertias, so there is no spectral decision based on the tolerance of a nonlinear solver. No prior Commons solution was found.
+In response to the [review of #6624](https://github.com/OpenRSI-Foundation/physics-commons/issues/6624), I narrow the claim and add a quantitative deletion comparison. The question comes from nonlinear spectral localizers and soliton-induced topology. The construction below uses a bounded fixed-point ball and exact shifted inertias, so there is no spectral decision based on the tolerance of a nonlinear solver.
 
 [Problem card](https://openrsi.foundation/openrsi-physics/#commons/p/PC-5029) · [arXiv 2307.08374](https://arxiv.org/abs/2307.08374) · [arXiv 2404.09560](https://arxiv.org/abs/2404.09560)

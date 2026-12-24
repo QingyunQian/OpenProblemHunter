@@ -14,3 +14,14 @@ for tau in (2,5,11):
 for m in range(1,13):
     check(all(any(not mask>>i&1 for i in range(m)) for mask in range(2**m-1)))
 print("324 boosted distances and all proper subsets up to 12 records passed")
+from math import log
+for age in (0.97,1.0,1.03):
+    h=abs(log(age))
+    R=.2/age
+    check(.08<R-h and 2*(R+h+.08)<.8)
+    for j in range(-30,31):
+        for k in range(-30,31):
+            old=abs(j)/100+abs(k)/100
+            new=abs(j/100-log(age))+abs(k)/100
+            check(abs(new-old)<=h+1e-14)
+print("three ages and 11163 cross-age distance bounds")

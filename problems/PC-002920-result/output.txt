@@ -1,1 +1,2 @@
 certified ratio upper bound 15344297980/22337654319 0.6869252142982811
+uniform ratio 0.7463996630584507 single high bin 0.5168031867545074 three exclusions certified

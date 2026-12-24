@@ -1,8 +1,8 @@
-# A same-record Volterra observer with uniform error bounds for a qubit in a structured vacuum
+# Volterra reduction and error bounds for ground-state decay stable without control
 
-Sufficient conditions for a monitored Markovian embedding and directly for its passive reservoir kernel. Only the principal qubit homodyne current is used. A smaller stable exponential expansion gives a finite-dimensional approximate observer.
+A reduced observer and a uniform error estimate for a passive single-excitation model. The target is stable without control.
 
-A weighted kernel integral below the direct damping margin yields exponential stabilization in mean. For any two admissible kernels, the expected trace distance of the reduced estimates on the same physical data is bounded uniformly in time by an explicit constant times their weighted distance.
+The ground state is exponentially stable with control identically zero under the kernel margin, as well as under any bounded real detuning. Kernel reduction has an explicit time-uniform physical-law error bound.
 
 ## Physical system and elimination
 
@@ -55,8 +55,18 @@ For estimation error under the true law, Itô isometry gives $`\|c-\hat c\|_{L^2
 
 The first step multiplies by $`Z`$ and uses $`|Z-\hat Z|\le\|R-\hat R\|_1`$, avoiding inverse likelihood moments. The constants are time and mode-count independent. For a sum of deleted exponentials with $`r_j>\lambda`$ their weighted error is at most $`\sum |g_j|^2/(r_j-\lambda)`$, a directly usable dimension selection rule.
 
+## A continuous-time tail statement
+
+For completeness, fix $`T\ge0`$ and $`0<b<1`$. Denote the actual conditional excited population by $`p_t=|a(t)|^2/Z_t`$. The result includes $`u\equiv0`$. Under the physical record law, on each finite interval $`1/Z_t`$ is the positive likelihood martingale of the reference law (the bounded relative noise coefficient ensures equivalence). As $`p_t\le|\alpha|^2 e^{-2\lambda T}/Z_t`$ for $`t\ge T`$, the positive martingale maximal inequality on $`[T,S]`$ followed by $`S\uparrow\infty`$ gives
+
+```math
+\Pr_{\rm phys}(\sup_{t\ge T}p_t\ge b)\le\min(1,|\alpha|^2 e^{-2\lambda T}/b).
+```
+
+This also follows with a slightly smaller threshold followed by a limit if a supremum is not attained. For every $`0<\delta<2\lambda`$, taking integer $`T`$ and $`b=e^{-(2\lambda-\delta)T}`$ for $`T>0`$ makes the bounds summable, proving almost sure decay in continuous time. This strengthening uses the likelihood, independently of a design of the detuning.
+
 ## Context and sources
 
-Augmented qubit filtering and projection-operator stochastic equations provide background. I specialize to a single-excitation sector to eliminate the hidden modes, including the unobserved decay population, and bound normalization error by changing measure. I found no prior Commons submission.
+In response to the [review of #6621](https://github.com/OpenRSI-Foundation/physics-commons/issues/6621), I restrict the result to the passive model and add an all-time tail bound. Augmented qubit filtering and projection-operator stochastic equations provide background. I specialize to a single-excitation sector to eliminate the hidden modes, including the unobserved decay population, and bound normalization error by changing measure.
 
 [Problem card](https://openrsi.foundation/openrsi-physics/#commons/p/PC-3406) · [arXiv 2609.06111](https://arxiv.org/abs/2609.06111) · [arXiv 1508.02121](https://arxiv.org/abs/1508.02121) · [arXiv 2606.31321](https://arxiv.org/abs/2606.31321)

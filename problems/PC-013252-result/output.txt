@@ -1,1 +1,2 @@
 all joint labels through 8 records preserved on the reserve paths
+Gaussian six-sigma cost bound 4.5003269695372455e-05

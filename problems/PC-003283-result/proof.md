@@ -1,8 +1,8 @@
-# An exact sparse constrained localizer and a mass-perturbation margin without operator inverses
+# A scaled sparse localizer with a factor-seven gap guarantee and explicit polynomial cost
 
-Arbitrary positive-definite mass matrix, including noncommuting positions. I give an exact constrained sparse Hermitian form and an ordinary sparse saddle realization with a known inertia offset. A shorter certified polynomial option avoids computing the entire scalar spectrum.
+Sparse realizations of a generalized localizer, including noncommuting mass and positions. The exact form may have quadratic dimension. The approximate form has a certified inertia and controlled gap at a specified accuracy.
 
-On its constraint space the form has exactly the reference inertia including nullity. Each auxiliary vector in the ordinary realization adds only one known positive-negative block pair. Its ordinary spectral gap is a lower bound on the gap of the physical congruence and yields a mass stability radius.
+A scaled power recurrence gives an auxiliary gap between one seventh and one times the polynomial physical gap. The degree for a fixed physical accuracy grows at most linearly in the mass condition number times a logarithm. This suffices for near-linear storage at bounded condition number and fixed relative accuracy.
 
 ## Exact construction
 
@@ -54,8 +54,42 @@ This bounds $`\|A'-A\|`$ directly, so no stability assumption on the interpolati
 
 For a cheaper version use any polynomial with uniform scalar error $`e`$ on $`[a,b_0]`$ and the same graph recurrence, with arbitrary Newton nodes. The physical compression error is at most $`\|B\|e(2\sqrt{b_0}+e)`$. Subtract this from the measured auxiliary gap before the test. A positive remainder certifies the inertia. For example truncate the binomial series for $`\sqrt{b_0}\sqrt{1-(1-t/b_0)}`$ at degree $`l`$, using the geometric tail $`\sqrt{b_0}(1-a/b_0)^{l+1}b_0/a`$.
 
+## Scaling removes the uncontrolled auxiliary gap loss
+
+Here is a specific scaling for the polynomial alternative. Put $`Q=I-M/b_0`$, $`\chi=b_0/a`$, and $`p(M)=\sqrt{b_0}\sum_{j=0}^l \beta_j Q^j`$, where the $`\beta_j`$ are Taylor coefficients of $`\sqrt{1-u}`$. They satisfy $`\beta_0=1`$, $`\beta_j<0`$ for $`j\ge1`$ and $`\sum_{j\ge1}|\beta_j|=1`$ by the monotone limit at $`u=1`$. In particular $`0\le p(M)\le\sqrt{b_0}I`$ and the uniform root error is at most $`\sqrt{b_0}(1-1/\chi)^{l+1}`$.
+
+For $`l\ge1`$ impose the residuals
+
+```math
+y_1-Qx/\sqrt l,\quad y_j-Qy_{j-1}\ (2\le j\le l),\quad z-x-\sqrt l\sum_{j=1}^l\beta_j y_j.
+```
+
+Use $`E`$ zero except for $`b_0 B`$ on $`z`$. On the graph $`y_j=Q^jx/\sqrt l`$, $`z=p(M)x/\sqrt{b_0}`$, so $`A_p=D+p(M)Bp(M)`$. For residual matrix $`[C,T]`$ put $`R=T^{-1},\,F=-RC`$ for analysis only. Then $`\|F\|^2\le2`$ from the stored vectors. We have $`\|R\|\le r_l=1+l(1+\sqrt l)`$ because the first $`l`$ outputs of the inverse are a sum of at most $`l`$ block shifts of norm at most one applied to the residual tuple. The last output adds its own residual and a row of norm at most $`\sqrt l`$ times that tuple of outputs.
+
+Take $`U\ge\|D\|+b_0\|B\|`$ positive and multiply the whole constraint block and its adjoint by $`\rho=r_l U`$. Call the result $`K_\rho`$. It has the same inertia offsets as before. For nonsingular $`A_p`$, direct block multiplication gives
+
+```math
+K_\rho^{-1}=J A_p^{-1}J^\dagger+
+\begin{pmatrix}0&0&0\\0&0&R/\rho\\0&R^\dagger/\rho&-R^\dagger E R/\rho^2\end{pmatrix},\qquad
+J=\begin{pmatrix}I\\ F\\-R^\dagger E F/\rho\end{pmatrix}.
+```
+
+Now $`\|J\|^2\le5`$, the second term has norm at most $`2/U`$, and $`\|A_p\|\le U`$. Taking norms and using the physical compression for the other direction proves
+
+```math
+\operatorname{gap}(A_p)/7\le\operatorname{gap}(K_\rho)\le\operatorname{gap}(A_p).
+```
+
+Singular cases follow from nullity. Increasing the constraint scale may worsen the largest singular value, so this statement is about the absolute gap.
+
+## Cost and a nonvacuous stopping criterion
+
+Writing $`\delta_l=2b_0\|B\|(1-1/\chi)^{l+1}`$, the physical error is at most $`\delta_l`$ by factoring the difference and using both root norm bounds. It suffices to take $`l\ge1`$ with $`l+1\ge\chi\log(2b_0\|B\|/\epsilon)`$ for positive $`\|B\|`$, by the exponential bound. For $`B=0`$ omit the auxiliaries. If the true physical congruence has gap $`g_A>0`$ and $`\delta_l<g_A/8`$, then the measured gap is at least $`(g_A-\delta_l)/7>\delta_l`$. Hence the original subtraction test eventually **must** succeed. The positive difference can also replace $`g`$ in the mass-change test. If $`g_{\rm ref}`$ is the nonsingular original reference gap then $`g_A\ge a\,g_{\rm ref}`$ by congruence.
+
+With $`n`$ physical coordinates including Clifford multiplicity the matrix dimension is $`(2l+3)n`$ and its nonzero count is $`O(\mathrm{nnz}(D)+\mathrm{nnz}(B)+l(\mathrm{nnz}(M\otimes I)+n))`$. Scalar coefficients need only a linear recurrence. These are also bounds on the arithmetic to assemble or multiply the matrix up to constants. Factorization fill and finite precision are separate issues. Exact interpolation with $`r=n`$ can require quadratic size.
+
 ## Context and sources
 
-The localizer tutorial motivates the generalized pencil question. I combine scalar spectral interpolation with sparse recurrence constraints and a saddle-point inertia calculation. I found no earlier Commons solution.
+In response to the [review of #6625](https://github.com/OpenRSI-Foundation/physics-commons/issues/6625), I add a scaled graph realization with a two-sided gap estimate and bound the approximation cost. The localizer tutorial motivates the generalized pencil question. I combine scalar spectral interpolation with sparse recurrence constraints and a saddle-point inertia calculation.
 
 [Problem card](https://openrsi.foundation/openrsi-physics/#commons/p/PC-3283) · [arXiv 2411.03515](https://arxiv.org/abs/2411.03515)

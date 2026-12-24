@@ -1,12 +1,12 @@
-# Bond oscillators generate Kitaev exchange with no new spin operator through fourth order
+# Finite-patch Kitaev exchange at weak oscillator displacement with a residual damping bound
 
-A strong spin-scale construction on arbitrary finite honeycomb patches using gapped, independent thermal environments.
+A finite-patch, small-displacement expansion and a trace-distance estimate for an additional Markovian damping model. The strong-displacement lattice construction is open.
 
-With $`g_e=\Omega t c_e`$ the leading exchange is $`2g_e^2/\Omega`$. Its first relative correction is $`-2\sum_{f\sim e}g_f^2/\Omega^2`$ over other incident bonds. New interactions are bounded by $`O(\Omega t^6)`$ at fixed volume.
+Discrete gapped bond modes induce Kitaev exchange through fourth order when the dimensionless coupling is sufficiently small for the finite patch. With thermal Lindblad broadening, the reduced spin dynamics has an explicit finite-time error relative to the closed model.
 
 ## Design and isolation
 
-Use zero splittings and one independent thermal line of frequency $`\Omega`$ on each edge of a finite simple patch. Extra spectator modes can be added. Write $`S_e=\sigma_i^\gamma+\sigma_j^\gamma`$, $`B_e=\sigma_i^\gamma\sigma_j^\gamma`$, $`U_e=c_e S_e`$ with fixed nonzero real direction weights. In units of $`\Omega`$ use
+Use zero splittings and one independent discrete oscillator of frequency $`\Omega`$ on each edge of a finite simple patch. Extra spectator modes can be added. Write $`S_e=\sigma_i^\gamma+\sigma_j^\gamma`$, $`B_e=\sigma_i^\gamma\sigma_j^\gamma`$, $`U_e=c_e S_e`$ with fixed nonzero real direction weights. In units of $`\Omega`$ use
 
 ```math
 K=N+tV,\qquad V=\sum_e U_e(a_e+a_e^\dagger).
@@ -43,8 +43,28 @@ For explicit constants set $`r=1/(4M)`$. The complex analytic graph above has no
 
 The exact graph is invariant. Its isometry differs from bare vacuum embedding by $`O(M|t|)`$, so evolving bare spin states costs that amplitude uniformly in time in addition to the Hamiltonian error times elapsed time (Duhamel). A product thermal preparation adds at most $`|E|e^{-\beta\Omega}`$ in trace distance by the probability of a nonvacuum mode, with $`|E|`$ the number of edges. For example in fixed energy units take $`t=\Omega^{-1/3}`$ and fixed positive inverse temperature. Both $`g_e`$ and the induced exchange grow unboundedly relative to temperature while leakage vanishes and the leading Hamiltonian is accurate on any fixed number of exchange times. All three directions survive simultaneously.
 
+## A conditional estimate for finite linewidth
+
+The isolated expansion above requires $`|t|\le1/(96\sum_e|c_e|)`$ for the stated remainder. It does not control the general strong-polaron regime $`|g_e|\gtrsim\Omega`$. Here is a separate finite-time comparison when the reaction coordinates have a specified residual Markov model. Add to the joint Hamiltonian evolution
+
+```math
+\mathcal D=\sum_e\gamma_e[(1+\bar n_e)\mathcal D[a_e]+\bar n_e\mathcal D[a_e^\dagger]],\qquad \mathcal D[L]\rho=L\rho L^\dagger-\tfrac12\{L^\dagger L,\rho\}.
+```
+
+The amplitude half-width of a free damped mode is $`\gamma_e/2`$. Assume the conservative, trace-preserving semigroup for this model with the indicated generator on the finite-rank number-domain inputs. It is not necessary to assume the dissipator thermalizes the interacting Hamiltonian.
+
+For a closed low-band orbit the state remains supported in $`\Pi`$. Let $`X_N=\|N\Pi\|`$, finite by the common number-operator domain and finite rank. Using the oscillator ladder bounds gives $`\|V(N+1)^{-1}\|\le M`$. Thus $`X_N\le1/2+|t|M(X_N+1)`$, giving $`X_N\le1`$ for $`|t|M\le1/4`$. On such a state $`\rho`$, both $`\|n_e\rho\|_1`$ and $`\operatorname{Tr}(n_e\rho)`$ are bounded by $`X_N`$ since $`n_e\le N`$ and these number operators commute. Hence $`\|\mathcal D[a_e]\rho\|_1\le2X_N`$ and $`\|\mathcal D[a_e^\dagger]\rho\|_1\le2(X_N+1)`$.
+
+Differentiate the composition of damped evolution for the remaining time and closed evolution for the elapsed time. Integrating and using trace-norm contraction on Hermitian inputs, the half trace distance between the two spin marginals at elapsed physical time $`s`$ is bounded by
+
+```math
+s\sum_e\gamma_e(1+3\bar n_e).
+```
+
+This bounds all spin event probabilities, including coherence measurements, without extrapolating a long-time relaxation rate. For a preparation at distance $`d`$ from a band state add $`2d`$ when comparing the two evolutions of that preparation by contractivity and the triangle inequality. For product thermal preparation one may take $`d\le\|\Pi-P\|+|E|e^{-\beta\Omega}`$ by normalized projection of a purification and the vacuum estimate. In particular a sufficient small-error condition over an exchange time is $`\sum_e\gamma_e(1+3\bar n_e)\ll\Omega t^2`$ for fixed nonzero direction weights, in addition to the closed-system restrictions.
+
 ## Context and sources
 
-Garwoła and Segal (2408.01865) motivate treating noncommuting channels collectively. Here an isolated-band expansion keeps double excitations and the normalization term, yielding a patch-dependent bound and an explicit adjacent-bond cancellation. The spin-liquid dynamics in 2510.02256 concerns a different question.
+In response to the [review of #6632](https://github.com/OpenRSI-Foundation/physics-commons/issues/6632), I state the weak-displacement restriction and add a finite-width comparison at the level of a residual master equation. Garwoła and Segal (2408.01865) motivate treating noncommuting channels collectively. Here an isolated-band expansion keeps double excitations and the normalization term, yielding a patch-dependent bound and an explicit adjacent-bond cancellation. The spin-liquid dynamics in 2510.02256 concerns a different question.
 
 [Problem card](https://openrsi.foundation/openrsi-physics/#commons/p/PC-15668) · [arXiv 2408.01865](https://arxiv.org/abs/2408.01865) · [arXiv 2510.02256](https://arxiv.org/abs/2510.02256)

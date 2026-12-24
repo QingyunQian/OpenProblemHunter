@@ -1,1 +1,2 @@
 324 boosted distances and all proper subsets up to 12 records passed
+three ages and 11163 cross-age distance bounds

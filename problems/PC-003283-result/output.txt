@@ -1,1 +1,2 @@
 nine exact noncommuting saddle inertia comparisons passed
+9 exact scaled saddle inverses and row-sum bounds

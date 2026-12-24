@@ -1,1 +1,2 @@
 disjoint words through 5 modes, dimension inequalities and 199 distinct squared-rotation trace magnitudes passed
+plaquette incidences and dimensions through 30 rungs

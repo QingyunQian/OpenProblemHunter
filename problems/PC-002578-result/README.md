@@ -1,13 +1,13 @@
-# PC-2578 · No countably additive Yablo chain and the exact region of approximate tail inferences
+# PC-2578 · Approximate Yablo tails on a projectively compatible chain
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Can causal multi-agent experiments realize an infinite Yablo paradox?](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2578)
 
-**Full solution**. Any causally consistent theory with the fixed compatible chain in the question and ordinary probability-one inference on its countably additive extension. I also characterize exactly which approximate implication statistics are possible.
+**Partial result**. A conditional obstruction and sharp error region under an operational compatibility assumption. I do not derive that assumption from causal extension after discarding the context labels.
 
-Either the first conditional success can be arbitrarily small at arbitrarily late active indices, or the second conditional success tends to zero. The exact obstruction does not even require a common coupling of the different tail tests if their individual marginals and pair exclusions agree.
+The two certainty rules contradict a projective family of joint tests. The sharp approximate result below uses last-one probabilities. For the exact obstruction it even suffices to transfer pair exclusions into finite tests and one-site probabilities into separate normal tail tests.
 
-The extension rule retains the joint experimental context. Neither a finitely additive mass at infinity nor incompatible measurements with the same verbal labels are identified with this chain.
+Cross-context transfer in an arbitrary causally consistent theory remains open. Infinite tail tests are defined through increasing operational finite events, with countable continuity assumed.
 
 See [proof](proof.md) for the argument. Run `python3 -IB check.py` (Python 3.10+ standard library) and compare with [output](output.txt). The tests exercise finite instances or intermediate identities only. [Research record](log.md). Text and data CC BY 4.0, code Apache-2.0.

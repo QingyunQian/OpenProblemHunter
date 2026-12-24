@@ -15,3 +15,4 @@ energy -8/5 x 0 shift 10000 gap > 1/1000 marker 0
 energy -1 x 0 shift 0 gap > 1/1000 marker 0
 energy -1 x 0 shift 10000 gap > 1/1000 marker 0
 contraction and perturbation budgets passed
+vacancy correction plus both perturbations is smaller than the tabulated gap

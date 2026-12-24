@@ -37,3 +37,20 @@ for j in range(-4,5):
     check(b==[a[0]+4,a[1]+4,a[2]])
 check(apply(B,M[0])!=apply(M,B[0]))
 print("nine exact noncommuting saddle inertia comparisons passed")
+# Scalar scaled KKT instances. Bound the resolvent by row sums using exact rationals.
+from fractions import Fraction as Fr
+for lam in (Fr(1,8),Fr(3,4),Fr(1)):
+    for d0 in (Fr(-2),Fr(1,7),Fr(2)):
+        q0=1-lam
+        rho=3*(abs(d0)+1)
+        K0=[[d0,0,0,-rho*q0,-rho],[0,0,0,rho,rho/2],[0,0,1,0,rho],[-rho*q0,rho,0,0,0],[-rho,rho/2,rho,0,0]]
+        a0=d0+(1-q0/2)**2
+        rows=[[Fr(x) for x in row]+[Fr(i==j) for j in range(5)] for i,row in enumerate(K0)]
+        for j in range(5):
+            k=next(i for i in range(j,5) if rows[i][j])
+            rows[j],rows[k]=rows[k],rows[j]
+            rows[j]=[x/rows[j][j] for x in rows[j]]
+            for i in range(5):
+                if i!=j:rows[i]=[x-rows[i][j]*y for x,y in zip(rows[i],rows[j])]
+        check(rows[0][5]==1/a0 and max(sum(abs(x) for x in row[5:]) for row in rows)<=7/abs(a0))
+print("9 exact scaled saddle inverses and row-sum bounds")

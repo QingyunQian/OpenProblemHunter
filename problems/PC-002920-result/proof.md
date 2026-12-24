@@ -1,8 +1,8 @@
-# Finite-reference two-tone ranging beats a Bayesian bound for every coherent receiver
+# A finite-reference squeezing advantage and its certified delay and transmission window
 
-A specified pure-loss delay channel, finite observation budget and short ambiguity interval with all outcomes included.
+A synchronized pure-loss model at finite energy with known reflection phase, a compact prior and all outcomes. I give an explicit advantage window and identify examples outside the certificate.
 
-At 80 percent signal and reference transmission a split squeezed probe has mean squared delay risk at most 0.69 times a lower bound for coherent probes, even allowing their optimal joint measurement. The comparison uses 100 interrogations and counts squeezing photons.
+With 100 shots the split squeezed probe beats the coherent lower bound throughout the rectangle 0.04 to 0.10 in normalized half-width and 0.8 to 1 in transmission. At the first corner a single high-frequency squeezed probe already certifies a ratio below 0.52.
 
 ## Channel and resources
 
@@ -35,8 +35,34 @@ For the last term, writing the oscillator operator as amplitude plus an independ
 
 Project the sample mean onto $`g([-w,w])`$ and apply $`g^{-1}`$. Projection is nonexpansive and inverse slope is bounded by $`1/D`$. Thus even pointwise MSE is at most $`V/(mD^2)`$. Every pair $`(w,\eta)`$ with this expression below $`L`$ certifies advantage. In particular at $`w=0.04,\eta=0.8`$ the ratio is below 0.69. No bins are postselected. Both risks scale by $`\omega^{-2}`$ for delay and by an additional $`c^2/4`$ for range.
 
+## Uniform window and limits of the certificate
+
+Write $`\mathcal R=(1-\tfrac34\eta\cos^2w+3\eta w^2+\eta N/(0.8R))(3m\eta N+\pi^2/w^2)/(mD^2)`$. The two-tone test succeeds exactly where this upper certificate is below one. Put $`c=1-0.10^2/2`$. Throughout $`0.04\le w\le0.10`$, $`0.8\le\eta\le1`$, bound the parenthesized variance by $`V_*=1-0.75(0.8)c^2+0.03+N/(0.8R)`$. Cancel $`\eta`$ in the denominator, then
+
+```math
+\mathcal R\le\frac{V_*[3m N+10/(0.8\cdot0.04^2)]}{4m(N-9/16)(3c/4)^2}<0.76.
+```
+
+In the other direction
+
+```math
+\mathcal R\ge(1-0.75\eta)\frac43\left(1+\frac9{3m\eta Nw^2}\right).
+```
+
+This exceeds one for $`(w,\eta)=(0.04,0.25),(0.04,0.50),(0.015,0.8)`$. Those points are inconclusive for the actual advantage.
+
+## Source of the gain
+
+Caves (1981) introduced squeezing in interferometric noise reduction. Demkowicz-Dobrzański, Banaszek and Schnabel analyze the fundamental loss-dependent interferometric bound. The finite prior, shot count, reference noise and bandwidth comparison here give a specific ranging guarantee in this established setting. For a direct ablation put all energy in the $`\omega`$ mode, with $`n=3N/4`$ photons on average and the same squeezing. Leave the other mode in vacuum. Use only its high-frequency oscillator with the same $`R/2`$ allocation. The unsplit version of the same homodyne calculation gives
+
+```math
+D_1=2\sqrt{\eta(n-9/16)}\cos w,\qquad V_1=1+\eta[-(3/4)\cos^2w+3w^2]+2\eta n/(0.8R).
+```
+
+It has the same coherent comparator and at $`w=0.04,\eta=0.8`$ gives $`V_1/(mD_1^2 L)<0.52`$. Thus an unentangled frequency allocation already suffices. Neither the single-mode nor the split-mode bound ranks the true optimized risks of the two probes.
+
 ## Context and sources
 
-The review 2310.07198 motivates alternatives to NOON ranging. The contribution is a finite-budget inequality combining a two-frequency entangled transmitter, finite oscillator photon noise, a clipped nonlinear estimator and a prior-information lower bound.
+In response to the [review of #6635](https://github.com/OpenRSI-Foundation/physics-commons/issues/6635), I compare with a single-mode transmitter and the squeezing literature, and give uniform bounds over a rectangle. The review 2310.07198 motivates alternatives to NOON ranging. The contribution is a finite-budget inequality combining a two-frequency entangled transmitter, finite oscillator photon noise, a clipped nonlinear estimator and a prior-information lower bound.
 
-[Problem card](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2920) · [arXiv 2310.07198](https://arxiv.org/abs/2310.07198)
+[Problem card](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2920) · [arXiv 2310.07198](https://arxiv.org/abs/2310.07198) · [Source 2](https://link.aps.org/doi/10.1103/PhysRevD.23.1693) · [arXiv 1305.7268](https://arxiv.org/abs/1305.7268)

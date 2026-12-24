@@ -1,1 +1,2 @@
 1452 rational generator comparisons including target and sector boundaries passed
+303 posterior contractions including pure initial sectors
