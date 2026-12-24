@@ -1,0 +1,23 @@
+{
+  "problem": "PC-4928",
+  "items": [
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 596,
+      "command": "cat >next25/sources-4928.json <<'\"'ENDDATA'\n[\n  {\n    \\\"url\\\": \\\"https://arxiv.org/abs/1807.07197\\\",\n    \\\"heading\\\": \\\"[1807.07197] Micron-scale measurements of low anisotropic strain response of local \"'$T_c$ in Sr$_2$RuO$_4$\"\n  },\n  {\n    \"url\": \"https://arxiv.org/abs/2104.10560\",\n    \"heading\": \"[2104.10560] Possible two-component spin-singlet pairings in Sr2RuO4\"\n  },\n  {\n    \"url\": \"https://arxiv.org/abs/2509.10215\",\n    \"heading\": \"[2509.10215] Direct evidence for the absence of coupling between shear strain and superconductivity in Sr2RuO4\"\n  },\n  {\n    \"url\": \"https://arxiv.org/abs/2402.12117\",\n    \"heading\": \"[2402.12117] Still mystery after all these years -- Unconventional superconductivity of Sr2RuO4 --\"\n  }\n]\nENDDATA\nrr '\"'cat >next25/sources-4928.json' <next25/sources-4928.json\""
+    },
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 6510,
+      "command": "srv [cpu] '\"'cd [task directory]; export OPENBLAS_NUM_THREADS=1; nice -n 15 bash -se' <<'SERVER'\ncd next25\ntest -s 4928.events;python3 assemble.py build 4928\nSERVER\n\"",
+      "output": {
+        "text": "4928 -IB 1001 loading values checked\nupper errors in mK 0.130815 0.05823\n\n4928 -IOB 1001 loading values checked\nupper errors in mK 0.130815 0.05823\n\n",
+        "truncated": false
+      }
+    }
+  ]
+}
