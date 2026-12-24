@@ -1,1 +1,1 @@
-two witness configurations and four slab-separation scales
+two witness configurations (all half-width 0.1 box exclusions) and four slab-separation scales

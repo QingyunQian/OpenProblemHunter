@@ -1,1 +1,1 @@
-3 exclusion volumes, arrow tests and reduced dephasing independent of spectator spin
+3 exclusion volumes, arrow tests, reduced dephasing, non-commuting order gap=0.3559 and Bell-state no-signaling (<1e-12)

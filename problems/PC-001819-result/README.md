@@ -6,7 +6,7 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Full solution**. A specified covariant medium model with Poisson candidates, simultaneous conflict deletion and a nonprojective collapse law.
 
-In 3+1 dimensions diamonds of half-duration $`a`$ retain intensity $`\lambda e^{-7\lambda V_3 a^4}`$, with $`V_3`$ the unit-ball volume. The surviving order is consistent. For additive spin smearing, ordinary averaged measurements cannot signal across spacelike regions even with initially entangled spins.
+In 3+1 dimensions diamonds of half-duration $`a`$ retain intensity $`\lambda e^{-7\lambda V_3 a^4}`$, with $`V_3`$ the unit-ball volume. The surviving order is consistent. For additive spin smearing with event-dependent spin axes and local one-site Hamiltonians, causally ordered collapses genuinely fail to commute and the order affects the joint state, yet ordinary averaged measurements cannot signal across spacelike regions even with initially entangled spins.
 
 The model is covariant with a physical timelike velocity field. It does not posit a Lorentz-invariant normalizable distribution of velocities. Collapse labels are latent, and experiments cannot change candidate intensities, smearing or deletion decisions.
 

@@ -2,7 +2,7 @@
 
 A specified covariant medium model with Poisson candidates, simultaneous conflict deletion and a nonprojective collapse law.
 
-In 3+1 dimensions diamonds of half-duration $`a`$ retain intensity $`\lambda e^{-7\lambda V_3 a^4}`$, with $`V_3`$ the unit-ball volume. The surviving order is consistent. For additive spin smearing, ordinary averaged measurements cannot signal across spacelike regions even with initially entangled spins.
+In 3+1 dimensions diamonds of half-duration $`a`$ retain intensity $`\lambda e^{-7\lambda V_3 a^4}`$, with $`V_3`$ the unit-ball volume. The surviving order is consistent. For additive spin smearing with event-dependent spin axes and local one-site Hamiltonians, causally ordered collapses genuinely fail to commute and the order affects the joint state, yet ordinary averaged measurements cannot signal across spacelike regions even with initially entangled spins.
 
 ## Geometry and order
 
@@ -21,17 +21,33 @@ A typical point sees a Poisson process of other candidates, hence survives with 
 
 ## Collapse and operational test
 
-Choose comoving spin worldlines on a rest lattice of spacing below $`a/\sqrt d`$, with no intersite propagation. At the central rest slice of each retained event use a real smooth radial weight positive inside radius $`a`$ and zero outside. Thus actual operation support is contained in the assigned diamond. The weight can be obtained by integrating a positive interior spacetime bump down each comoving line. Use $`Q_x=\sum_j w_{xj} Z_j`$ on the finitely many affected spins. With finite $`s>0`$ the selective Born instrument has Kraus density
+Choose comoving spin worldlines on a rest lattice of spacing below $`a/\sqrt d`$, with arbitrary local one-site Hamiltonians $`H_j(t)`$ on each worldline and no intersite propagation. At the central rest slice of each retained event $`x`$ use a real smooth radial weight $`w_{xj}`$ positive inside radius $`a`$ and zero outside (for example, by integrating a positive interior spacetime bump down each comoving line), so actual operation support lies strictly inside the assigned diamond. To ensure that causally related collapses genuinely fail to commute, attach to each Poisson candidate $`x`$ an independent covariant mark $`\mathbf{n}_x\in S^2`$ (drawn i.i.d. uniformly on the unit sphere in the medium rest frame, transforming with the frame and independent of all experimental choices) and define the collapse observable
 
 ```math
-K_z=(2\pi s^2)^{-1/4}\exp[-(z-Q_x)^2/(4s^2)].
+Q_x=\sum_j w_{xj}\,(\mathbf{n}_x\cdot\boldsymbol{\sigma}_j)
 ```
 
-It reduces superpositions of distinct weighted magnetizations. A label is not an externally readable meter at the center. Smearing regions with wholly spacelike separation have disjoint line sets because points of one timelike line cannot be spacelike. The lattice, velocity and events transform together.
+on the finitely many spins whose worldlines cross the diamond at $`x`$. Whenever two causally ordered retained events $`x\prec y`$ share a worldline $`j`$ with $`w_{xj}w_{yj}\ne0`$, their commutator $`[Q_x,Q_y]=2i\sum_j w_{xj}w_{yj}(\mathbf{n}_x\times\mathbf{n}_y)\cdot\boldsymbol{\sigma}_j`$ is nonzero almost surely (and even for aligned axes, intervening non-commuting local Hamiltonians $`H_j(t)`$ break commutativity). Thus the covariant partial order genuinely determines the joint state. Meanwhile, wholly spacelike retained diamonds intersect disjoint sets of timelike worldlines (since no timelike line contains two spacelike points), so their collapse operators act on disjoint tensor factors and commute automatically, making the time-ordered evolution unambiguous along any linear extension of the surviving acyclic partial order.
 
-Integrating over $`z`$ multiplies each $`Q_x`$ matrix element of eigenvalue difference $`b`$ by $`e^{-b^2/(8s^2)}`$. This equals averaging conjugation by $`\exp(-i\xi Q_x)`$ with independent centered Gaussian $`\xi`$ of variance $`1/(4s^2)`$. For each realization this is a product over lines, even though the random angle is shared. This is a representation of the nonselective channel only.
+With finite $`s>0`$ the selective Born instrument at $`x`$ has Kraus density
 
-Allow ordinary point instruments on individual lines, local ancillas and feedforward along causal paths, with no access to collapse labels. Start on any finite initial slice with arbitrary correlations. Condition on the entire retained geometry and on all these auxiliary Gaussian angles, which are independent of experimental choices. Propagating a later effect backwards through the conditional product unitaries cannot enlarge its line support. Summing uncontrolled local instrument outcomes gives the identity in the dual on unrelated factors. Thus only interventions in its causal past can affect it. The same argument on a joint outcome register works for a region of measurements. Bounded past cones back to the initial slice involve only finitely many relevant events by local finiteness and bounded smearing. Finally average over the shared random variables. This proves operational independence even though thinning itself correlates spacelike event counts. Making a collective label available instantly to a local experimenter would change the model.
+```math
+K_{z,x}=(2\pi s^2)^{-1/4}\exp[-(z-Q_x)^2/(4s^2)].
+```
+
+It reduces superpositions of distinct weighted magnetizations along $`\mathbf{n}_x`$. The collapse outcome $`z`$ is latent, not an externally readable meter at the center, and the lattice, medium velocity, marks and events transform covariantly together.
+
+Integrating over $`z`$ multiplies each $`Q_x`$ matrix element of eigenvalue difference $`b`$ by $`e^{-b^2/(8s^2)}`$. Equivalently, the nonselective collapse channel at $`x`$ has the exact Gaussian random-unitary representation
+
+```math
+\Phi_x(\rho)=\int_{-\infty}^{\infty} K_{z,x}\,\rho\,K_{z,x}^\dagger\,dz
+=\mathbb{E}_{\xi_x}\!\left[U_x(\xi_x)\,\rho\,U_x(\xi_x)^\dagger\right],\qquad
+U_x(\xi_x)=\exp(-i\xi_x Q_x)=\bigotimes_j \exp\!\big(-i\xi_x w_{xj}\,\mathbf{n}_x\cdot\boldsymbol{\sigma}_j\big),
+```
+
+with independent centered Gaussian angles $`\xi_x\sim\mathcal{N}(0,1/(4s^2))`$. For each fixed realization of $`\xi_x`$, $`U_x(\xi_x)`$ is a strict tensor product of single-worldline unitaries, even though $`\xi_x`$ and $`\mathbf{n}_x`$ are shared across all spins inside the diamond. Between consecutive events, free evolution under $`\sum_j H_j(t)`$ is likewise a strict tensor product $`\bigotimes_j W_j(t_2,t_1)`$ of single-worldline unitaries. This product-unitary representation applies to the nonselective channel only.
+
+Allow ordinary point instruments on individual worldlines, local ancillas and classical feedforward along causal paths, with no access to collapse labels. Start on any finite initial Cauchy slice with an arbitrary (possibly entangled) multipartite state. Condition on the entire retained event geometry $`\{x_k\}`$, all independent axis marks $`\{\mathbf{n}_{x_k}\}`$, and all auxiliary Gaussian angles $`\{\xi_{x_k}\}`$, whose joint distribution is independent of every experimental choice. In any such fixed realization, the non-commuting collapses and local Hamiltonians compose in the covariant partial order into a single-worldline factorized unitary $`\bigotimes_j V_j`$ across every collapse-free or collapse-bearing step, where $`V_j`$ is the exact time-ordered product of the single-site unitaries $`\exp(-i\xi_{x_k} w_{x_k j}\mathbf{n}_{x_k}\cdot\boldsymbol{\sigma}_j)`$ and free evolutions $`W_j`$ acting on worldline $`j`$. Consequently, backward Heisenberg propagation of any effect supported on a bounded spacetime region $`A`$ (intersecting a finite worldline set $`J_A`$) through the conditional product unitaries preserves its worldline support $`J_A`$: local trace-preserving interventions on any spacelike region $`B`$ (which meets a disjoint worldline set $`J_B\cap J_A=\emptyset`$, since no timelike worldline can intersect two spacelike regions) map the identity on $`J_B`$ to the identity in the Heisenberg picture and drop out identically before averaging. Bounded past lightcones back to the initial slice contain only finitely many retained events almost surely by local finiteness and bounded diamond radius. Averaging over the experiment-independent distribution of $`(\{x_k\},\{\mathbf{n}_{x_k}\},\{\xi_{x_k}\})`$ therefore leaves Alice's joint outcome statistics in $`A`$ identically independent of all interventions in spacelike regions $`B`$, even when the initial state is entangled and thinning correlates spacelike event counts. Making a collective collapse label instantly accessible to a local experimenter would break this independence.
 
 ## Context and sources
 
