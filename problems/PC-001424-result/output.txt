@@ -1,0 +1,2 @@
+24 9 affine dimension
+12 8 affine dimension
