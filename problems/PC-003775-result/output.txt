@@ -1,0 +1,1 @@
+36 dense flux-sector determinants match the endpoint cofactor formula
