@@ -1,0 +1,23 @@
+{
+  "problem": "PC-6853",
+  "items": [
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 458,
+      "command": "cat >next25/sources-6853.json <<'\"'ENDDATA'\n[\n  {\n    \\\"url\\\": \\\"https://arxiv.org/abs/1710.07256\\\",\n    \\\"heading\\\": \\\"[1710.07256] The disjointness of stabilizer codes and limitations on fault-tolerant logical gates\\\"\n  },\n  {\n    \\\"url\\\": \\\"https://arxiv.org/abs/1011.3529\\\",\n    \\\"heading\\\": \\\"[1011.3529] Logical operator tradeoff for local quantum codes\\\"\n  },\n  {\n    \\\"url\\\": \\\"https://arxiv.org/abs/1206.1609\\\",\n    \\\"heading\\\": \\\"[1206.1609] Classification of topologically protected gates for local stabilizer codes\\\"\n  },\n  {\n    \\\"url\\\": \\\"https://arxiv.org/abs/2012.05260\\\",\n    \\\"heading\\\": \\\"[2012.05260] Universal Fault-Tolerant Quantum Computing with Stabiliser Codes\\\"\n  }\n]\nENDDATA\nrr 'cat >next25/sources-6853.json' <next25/sources-6853.json\""
+    },
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 6833,
+      "command": "srv [cpu] '\"'cd [task directory]; export OPENBLAS_NUM_THREADS=1; nice -n 15 bash -se' <<'SERVER'\ncd next25\ntest -s 6853.events;python3 assemble.py build 6853\nSERVER\n\"",
+      "output": {
+        "text": "6853 -IB periodic X-cube 4 qubits 192 logical qubits 21 cleanable offsets 2\nperiodic X-cube 6 qubits 648 logical qubits 33 cleanable offsets 3\nperiodic X-cube 8 qubits 1536 logical qubits 45 cleanable offsets 4\nperiodic X-cube 9 qubits 2187 logical qubits 51 cleanable offsets 4\n\n6853 -IOB periodic X-cube 4 qubits 192 logical qubits 21 cleanable offsets 2\nperiodic X-cube 6 qubits 648 logical qubits 33 cleanable offsets 3\nperiodic X-cube 8 qubits 1536 logical qubits 45 cleanable offsets 4\nperiodic X-cube 9 qubits 2187 logical qubits 51 cleanable offsets 4\n\n",
+        "truncated": false
+      }
+    }
+  ]
+}
