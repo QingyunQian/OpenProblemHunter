@@ -1,0 +1,8 @@
+order 32: b-a* 1.6702717e-07  minimum 0.3183629149  edge prefactor 0.0005323645
+  gap 1e-09   scaled density 0.000527053
+  gap 1e-11   scaled density 0.000532314
+  gap 1e-13   scaled density 0.000532364
+order 64: b-a* 1.6702717e-07  minimum 0.3183629149  edge prefactor 0.0005323645
+  gap 1e-09   scaled density 0.000527053
+  gap 1e-11   scaled density 0.000532314
+  gap 1e-13   scaled density 0.000532364
