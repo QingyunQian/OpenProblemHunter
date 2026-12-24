@@ -1,0 +1,1 @@
+72 exact setting-resolved retention, score and product checks passed
