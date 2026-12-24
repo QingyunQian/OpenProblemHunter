@@ -1,1 +1,1 @@
-all four readout branches and twelve translated phase checks
+entangling (a=pi/8,b=pi/4) and non-entangling product (a=0,b=pi/4) echo checks passed

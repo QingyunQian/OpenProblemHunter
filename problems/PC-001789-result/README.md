@@ -4,9 +4,9 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 [Other quantum examples of an expectation value invariant under a broken symmetry](https://openrsi.foundation/openrsi-physics/#commons/p/PC-1789)
 
-**Full solution**. Relativistic examples without broken Lorentz symmetry and without an unbroken transformation acting as the broken reflection on the observable.
+**Partial result**. Relativistic existence examples without broken Lorentz symmetry, using designed bounded-region observables in a free massless scalar field.
 
-Bounded-region polynomials in the massless scalar have identical means across the full shift family of vacua, but a third moment with definite nonzero sign in each nonzero vacuum. This last fact rules out even an accidental vacuum-preserving implementation of the sign change.
+Bounded-region polynomials $O_k = (D+bB+cC)B^k C$ ($k$ odd) have identical vanishing means across the full shift family of vacua $\omega_v$, while their third moment $18vbc(3k)!!$ has definite nonzero sign in every nonzero vacuum. The shifted reflection $\phi\mapsto 2v-\phi$ is an unbroken symmetry of $\omega_v$ sending $O_k\mapsto -O_k + 2v B^k C$, so mean invariance $\omega_v(O_k) = v\,\mathbb{E}[B^k C] = 0$ is equivalent to the imposed orthogonality $(B,C)=0$; the nonzero third moment proves that no unbroken symmetry maps $O_k$ strictly to $-O_k$. This settles existence for designed free-scalar observables, while shared structural features across general theories remain open.
 
 These are designed finite-region observables and a free quantum field. The result concerns existence and does not imply radiative stability of a stress-tensor identity in interacting models. Orthogonal smearing choices are part of the construction.
 
