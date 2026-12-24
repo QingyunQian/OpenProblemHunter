@@ -1,0 +1,1 @@
+core coefficient 0.078253416, error/area < 0.00321
