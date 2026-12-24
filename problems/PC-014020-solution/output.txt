@@ -1,0 +1,5 @@
+equal open amplitude entries 128
+private test, disagreement for fair independent draws = 1/2
+first party 0 optimal correct guesses out of eight 6
+first party 1 optimal correct guesses out of eight 6
+first party 2 optimal correct guesses out of eight 6

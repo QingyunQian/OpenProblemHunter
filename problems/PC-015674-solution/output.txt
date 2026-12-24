@@ -1,0 +1,10 @@
+a, b, B: 0.015418333 0.034506556 0.050324890
+certified > 0.003, rounded enclosure endpoint: 0.003087663
+v=1.0, bound=0.007616056
+v=2.1, bound=0.003087663
+v=2.5, bound=0.001990739
+v=3.0, bound=0.001161272
+v=4.0, bound=0.000220251
+M=1.00e-15 R=5.00e-07 kappa=1.51894 time=0.526683
+M=1.00e-14 R=1.00e-06 kappa=75.947 time=0.0105337
+sufficient trials for each of two preparations 8186970
