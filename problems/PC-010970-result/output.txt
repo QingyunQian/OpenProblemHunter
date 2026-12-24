@@ -1,0 +1,7 @@
+all 1024 cut ranks agree with stabilizer counts
+inequalities 28501 tight 2621 rank mod 3 510
+free coordinates [1]
+left [2, 2, 3, 4, 2, 2, 3] 18
+right [4, 4, 2, 3, 3, 3] 19
+hypergraph inequality value -1 bit
+510 selected pairs agree with basis.tsv

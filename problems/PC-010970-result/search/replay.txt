@@ -1,0 +1,1 @@
+n 10 trial 65 def -1 nullity 1 graph 660 896 697 36 965 140 272 567 82 151  parties 160 320 12 2 1 528

@@ -1,0 +1,4 @@
+exact determinant 512
+row count 510
+15 distinct nonzero one-site syndromes
+four independent code generators and a logical Pauli pair
