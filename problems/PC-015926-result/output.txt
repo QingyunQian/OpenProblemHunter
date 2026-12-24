@@ -1,0 +1,3 @@
+4 line moments and 728 test directions passed
+6 line moments and 728 test directions passed
+hyperbolic polynomial bound count passed through 999
