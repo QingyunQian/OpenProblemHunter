@@ -1,0 +1,2 @@
+power 1 nullity 2 probe polynomial verified
+power 2 nullity 3 probe polynomial verified
