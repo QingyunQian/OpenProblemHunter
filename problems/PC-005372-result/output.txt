@@ -1,0 +1,5 @@
+transfer 0.000000 positive lift True
+transfer 0.371852 positive lift True
+transfer 0.743705 positive lift True
+transfer 0.871852 positive lift False
+transfer 1.000000 positive lift False
