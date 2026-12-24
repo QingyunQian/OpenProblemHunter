@@ -1,0 +1,1 @@
+2016 tolerance and integer-gap cases including equality passed
