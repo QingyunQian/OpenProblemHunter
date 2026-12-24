@@ -1,0 +1,3 @@
+baseline x 10^9 floor 784
+excess x 10^9 floors [0, 999998413, 1999059500, 2990961122]
+loss factors at min density x 10^9 floors 997136162 999835093
