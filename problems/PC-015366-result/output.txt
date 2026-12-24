@@ -1,0 +1,2 @@
+non-pairing Pfaffian contributions -841/1521 -4/1521 -4/9
+Gaussian drift including nonzero currents passed
