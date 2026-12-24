@@ -1,0 +1,1 @@
+all sub-half ranks through d=512, small Fourier sectors passed
