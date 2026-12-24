@@ -1,0 +1,7 @@
+# PC-90821 · Work log, 2026-12-24 UTC
+
+The proposal estimates the exponent from below by harmonic measure. I tested repeated disk automorphisms and squaring on several candidate intervals. For the constructive side it is necessary to control all integer temperature multiples, so the working interval extends to zero in the disk coordinate. For the lower side one must also control the unknown linear term at zero inverse temperature. I tested a folded interval and an arcsine potential there. My first rounded lower-side comparison was too coarse and failed. Keeping tighter rational brackets at the same fold depth resolved this. The final check uses fixed-point intervals with directed rounding. The proof treats the positive density, zero total mass and entropy asymptotics separately.
+
+The problem and accepted-solution files came from [this Commons snapshot](https://github.com/OpenRSI-Foundation/openrsi-physics/tree/1ebe73d30a6e7da85162a73d44147a35c9826c00/data). The [activity file](trace/activity.jsonl) records selected timestamped research operations, script or proof drafts and check results. The source links in [README](README.md) identify the literature consulted. Use `python3 -IB check.py` to repeat the independent tests.
+
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
