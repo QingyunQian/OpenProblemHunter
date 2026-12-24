@@ -1,0 +1,1 @@
+last failure of shifted Bell pairs checked for ranges 3 through 11
