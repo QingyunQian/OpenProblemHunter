@@ -1,0 +1,9 @@
+1 1 mean total length on unit interval 1/3
+2 2 mean total length on unit interval 3/5
+3 5 mean total length on unit interval 29/35
+4 14 mean total length on unit interval 65/63
+5 42 mean total length on unit interval 281/231
+6 132 mean total length on unit interval 595/429
+7 429 mean total length on unit interval 9949/6435
+8 1430 mean total length on unit interval 20613/12155
+9 4862 mean total length on unit interval 84883/46189

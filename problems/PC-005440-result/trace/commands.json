@@ -1,0 +1,23 @@
+{
+  "problem": "PC-5440",
+  "items": [
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 455,
+      "command": "cat >next25/sources-5440.json <<'\"'ENDDATA'\n[\n  {\n    \\\"url\\\": \\\"https://arxiv.org/abs/2303.00026\\\",\n    \\\"heading\\\": \\\"[2303.00026] On weak ergodicity breaking in mean-field spin glasses\\\"\n  },\n  {\n    \\\"url\\\": \\\"https://arxiv.org/abs/2608.20623\\\",\n    \\\"heading\\\": \\\"[2608.20623] Aging Phase Diagram and Exact Asymptotic Energies of Mixed Spherical Spin Glasses\\\"\n  },\n  {\n    \\\"url\\\": \\\"https://arxiv.org/abs/math/0609546\\\",\n    \\\"heading\\\": \\\"[math/0609546] Limiting dynamics for spherical models of spin glasses at high temperature\\\"\n  }\n]\nENDDATA\nrr 'cat >next25/sources-5440.json' <next25/sources-5440.json\""
+    },
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 3546,
+      "command": "srv [cpu] '\"'cd [task directory]; export OPENBLAS_NUM_THREADS=1; nice -n 15 bash -se' <<'SERVER'\ncd next25\ntest -s 5440.events;python3 assemble.py build 5440\nSERVER\n\"",
+      "output": {
+        "text": "5440 -IB 1 1 mean total length on unit interval 1/3\n2 2 mean total length on unit interval 3/5\n3 5 mean total length on unit interval 29/35\n4 14 mean total length on unit interval 65/63\n5 42 mean total length on unit interval 281/231\n6 132 mean total length on unit interval 595/429\n7 429 mean total length on unit interval 9949/6435\n8 1430 mean total length on unit interval 20613/12155\n9 4862 mean total len\n5440 -IOB 1 1 mean total length on unit interval 1/3\n2 2 mean total length on unit interval 3/5\n3 5 mean total length on unit interval 29/35\n4 14 mean total length on unit interval 65/63\n5 42 mean total length on unit interval 281/231\n6 132 mean total length on unit interval 595/429\n7 429 mean total length on unit interval 9949/6435\n8 1430 mean total length on unit interval 20613/12155\n9 4862 mean total len\n",
+        "truncated": false
+      }
+    }
+  ]
+}
