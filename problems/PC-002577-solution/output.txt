@@ -1,0 +1,8 @@
+L 1 error 0.5000000000 sqrt(F)*error 0.500000000
+L 2 error 0.3826834324 sqrt(F)*error 0.541196100
+L 5 error 0.2225209340 sqrt(F)*error 0.561887071
+L 10 error 0.1305261922 sqrt(F)*error 0.566102497
+L 32 error 0.0461834586 sqrt(F)*error 0.567657678
+L 100 error 0.0153993553 sqrt(F)*error 0.567839337
+L 512 error 0.0030560192 sqrt(F)*error 0.567860924
+L 2048 error 0.0007662420 sqrt(F)*error 0.567861753
