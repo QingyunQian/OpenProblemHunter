@@ -1,0 +1,7 @@
+moment table OK, d = 2 support = 2 letters = 4
+moment table OK, d = 3 support = 3 letters = 7
+moment table OK, d = 4 support = 4 letters = 11
+moment table OK, d = 6 support = 6 letters = 22
+moment table OK, d = 7 support = 7 letters = 29
+moment table OK, d = 8 support = 8 letters = 37
+moment table OK, d = 6 support = 2 letters = 8
