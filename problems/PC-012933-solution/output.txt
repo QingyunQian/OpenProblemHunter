@@ -1,0 +1,3 @@
+counterexample and sign lemma verified
+two-coordinate Ricci identities, Killing fields and brackets verified
+marginal Ricci identities, Killing fields and brackets verified
