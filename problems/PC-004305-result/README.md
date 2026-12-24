@@ -11,3 +11,5 @@ At fixed positive temperature and density, periodic canonical free energies per 
 These equilibrium conditions do not construct a time evolution on the charged CAR algebra. The resulting states are translation invariant. Existence of a crystalline phase at a fixed positive temperature and density remains undecided.
 
 See [proof](proof.md) for the argument. Run `python3 -IB check.py` (Python 3.10+ standard library) and compare with [output](output.txt). The tests exercise finite instances or intermediate identities only. [Research record](log.md). Text and data CC BY 4.0, code Apache-2.0.
+
+The existence of the scalar jellium free-energy limit and agreement in the neutral canonical ensemble are classical results of [Lieb and Narnhofer, J. Stat. Phys. 12, 291 (1975)](https://collaborate.princeton.edu/en/publications/the-thermodynamic-limit-for-jellium/). I address identification with a minimum over stationary states, attainment by local limits of canonical Gibbs states, and the unscreened local energy–entropy inequality in the periodic convention. The proof now includes the analytic lemmas in its appendix. The revision was prepared with OpenAI Codex.

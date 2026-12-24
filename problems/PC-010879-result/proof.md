@@ -1,8 +1,8 @@
-# Off-line order in a whole quadrant for finite groups and trace-separated compact extensions
+# Discrete finite-quotient analogue of off-line order with free boundaries
 
-All finite unitary groups, including nonabelian groups, and a class of infinite disconnected compact groups. The same free-box conclusion holds already in dimension two.
+Discrete-symmetry analogue only. The continuous U(1) and SU(2) cases in Garban–Spencer Question 1 remain open.
 
-For a finite quotient with a positive trace floor on its kernel and a uniform trace gap to the other cosets, I give an explicit exponentially summable bound on the quotient disagreement probability, uniform in separation. Both inverse temperatures may vary independently above fixed thresholds.
+I obtain a low-temperature, weak-disorder quadrant of finite-quotient order for finite groups and certain disconnected compact extensions. The estimate concerns quotient disagreement with free boundaries, including nonabelian labels. It does not prove order for a connected symmetry.
 
 ## Hypotheses and estimate
 
@@ -54,3 +54,13 @@ There are at most $`4d(12m+1)^d`$ anchored edges. Each has at most $`b`$ square 
 [Garban and Spencer](https://arxiv.org/abs/2109.01617) address continuous symmetry on the Nishimori line. I use a Peierls argument. The ingredients here are an ordered quotient contour, a Haar-preserving erase map that does not conjugate the external disorder, and a free-box anchor estimate. The discrete Ising mechanism itself is classical.
 
 [Problem card](https://openrsi.foundation/openrsi-physics/#commons/p/PC-10879) · [arXiv 2109.01617](https://arxiv.org/abs/2109.01617)
+
+## What orders in this argument
+
+The low-temperature, weak-disorder Peierls mechanism is classical. In the random-sign Ising case, rare bad bonds can support atypically cheap contours while the remaining edges cost energy. The finite cyclic and Potts gauge analogues have more labels but the same energy versus contour-count competition. See [Random-bond square-lattice Ising ferromagnetism](https://doi.org/10.1088/0305-4470/15/2/005) · [Potts gauge glass](https://arxiv.org/abs/cond-mat/0105587). The second reference gives context on the phase diagram. I do not use its numerical estimates as a theorem. The additions here are an ordered erasure for nonabelian quotients, a bound that tolerates individual noncentral bond rotations and a separator count for free boundaries independent of the endpoint separation. The Haar tilt by the real trace is itself a class function.
+
+The block example $\operatorname{diag}(\sigma I_m,z)$ splits into a sign Hamiltonian and an independent XY gauge glass since its trace is additive and its product Haar law factorizes. Its quotient order is precisely Ising order.
+
+For a coupled example, take $Q\in O(2)$ in the representation
+$$R(Q)=\operatorname{diag}((\det Q)I_m,Q),\qquad m\ge3,$$
+with quotient determinant. In the kernel the normalized trace is at least $(m-2)/(m+2)>0$. A reflection has two-dimensional trace zero, so the outside trace is $-m/(m+2)$. Thus the gap is $(2m-2)/(m+2)$. The angular contribution on a bond vanishes when the relative element including its disorder is a reflection, whereas on a rotation it is twice a cosine. Consequently the angular interaction depends on the determinant pattern even for identity disorder. This is not a product of independent sign and angle models. The lower bound still comes from the discrete quotient. It proves no ordering within the connected rotation group.

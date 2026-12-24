@@ -116,15 +116,40 @@ The kinetic commutator just differentiates smooth smearings. For the short part 
 
 For the long part first use real even smooth annular frequency cutoffs $`f`$ and kernel with transform $`fy`$. In infinite space form the commutator of the corresponding density quadratic with density centered at $`\rho`$. It has an absolutely convergent local expectation, since the kernel is Schwartz, local number moments are bounded and the density commutator is supported on the smearings. More explicitly, in the torus expression each term is an anticommutator after pairing $`k,-k`$, of $`n_{-k}`$ with $`[n_k,A]`$, multiplied by $`fy/(2V)`$. On any bounded spatial region convergence follows by local trace convergence and number truncation. The distant region is uniformly negligible by periodization of the Schwartz kernel, also after multiplication by a smooth smearing in the compact variable. For example expand the kernel on each pair of unit cubes in a smooth Fourier series after inserting enlarged smooth cube cutoffs. The absolute coefficient sums are bounded by any inverse power of the cube separation using finitely many derivatives. Each localized density factor has bounded second moment and its commutator with a smooth polynomial is bounded by the CAR. These bounds also justify centering and passage on local cubes.
 
-Remove the cutoff in the limiting form. Indeed $`\|[n_k,A]\|\le C_A\min(|k|,1)`$ by neutrality and compact support. Commuting the left density past $`B^*`$ if needed, Cauchy–Schwarz bounds the omitted expectation by a fixed constant times
+### Uniform removal of the smooth-field cutoff
 
-```math
-\left(\int(1-f)y\,dS_L\right)^{1/2}
- \left({1\over V}\sum_{k\ne0}(1-f)y(k)\min(|k|^2,1)\right)^{1/2}
- +{1\over V}\sum_{k\ne0}(1-f)y(k)\min(|k|^2,1).
-```
+The estimate must keep distinct density modes orthogonal **before** taking absolute values. Write $h=1-f$ with $0\le f\le1$, and use the GNS vector $\Omega_L$ of the translation-invariant state (equivalently the Hilbert–Schmidt vector of its square root). With $n_k$ as above, translation invariance gives
 
-The last sum with its normalization tends to zero as the annuli exhaust, uniformly in the limsup, by ordinary shell estimates. In fact the first factor is bounded even before the no-loss conclusion. This defines the same form for every exhausting cutoff of the stated type and proves the asserted equality with the thermodynamic limit. The scalar sector terms commute. The ground-state inequality follows by testing the canonical energy minimum with $`A`$ on each ground vector and averaging. No interchange of a nonneutral Coulomb sum with a local limit is required.
+$$\langle n_k\Omega_L,n_p\Omega_L\rangle
+ ={\bf1}_{k=p}V^2S_L(\{k\})\qquad (k,p\ne0).$$
+
+Let $C_k=[n_k,A]$. In the term $\langle B^*n_{-k} C_k\rangle$ move the density to the far left. The commutator with $B^*$ gives an error bounded in the sum by
+
+$$C_{A,B} V^{-1}\sum_{k\ne0} h(k)y(k)\min(|k|^2,1).$$
+
+Indeed each commutator has norm bounded by a constant times $\min(|k|,1)$. To see this, in each number-preserving monomial replace the multiplier $e^{-ikx}$ by $e^{-ikx}-1$, since the commutator with total number vanishes. The Leibniz rule replaces one test spinor at a time and the CAR bound is its one-particle norm. In the other term $\langle B^* C_{-k} n_k\rangle$ the density is already outside, on the right. The same argument below applies by adjunction.
+
+For completeness, choose a fixed cube containing the supports in its interior, independent of the torus. Expand each modified test spinor in the normalized Fourier basis of this cube, extended by zero outside. For annihilators use the conjugate phases appropriate to antilinearity. Thus
+
+$$ C_k=\sum_{\ell}c_\ell(k)A_\ell,\qquad
+ |c_\ell(k)|\le C_m(1+|\ell|)^{-m}\min(|k|,1)(1+|k|)^m. $$
+
+Here $\ell$ includes a finite spin and placement label. The operators $A_\ell$ have a uniform norm bound by CAR. For an even integer $m>3$ the coefficient estimate follows by integrating the compactly supported product against the basis using $(1-\Delta)^{m/2}$. For small $k$ every differentiated product retains at least one power of $|k|$ by subtraction or differentiation. No momentum lattice of the large torus enters this fixed-cube expansion.
+
+For a single placement and mode, orthogonality gives exactly
+
+$$\left\|V^{-1}\sum_{k\ne0}h(k)y(k)\overline{c_\ell(k)}\,n_k\Omega_L\right\|^2
+=\int h^2y^2 |c_\ell|^2\,dS_L
+\le C'_m(1+|\ell|)^{-2m}\int h y\,dS_L.$$
+
+Use $\sup_{k\ne0}y(k)\min(|k|^2,1)(1+|k|)^{2m}<\infty$, from the smooth compactly supported smearing. Pair this vector with $B^* A_\ell\Omega_L$ and sum the absolutely summable bounds over $\ell$. Conjugating the placement coefficients for a right-hand density gives the same estimate. Overall, the omitted form is bounded by
+
+$$C\left[\left(\int h y\,dS_L\right)^{1/2}
++V^{-1}\sum_{k\ne0} h(k)y(k)\min(|k|^2,1)\right].$$
+
+For an increasing annular exhaustion the second term vanishes in the iterated limit by Riemann sums and rapid decay. The first does require **no loss of smooth energy**. Section 5 gave convergence of the total $y$ integrals and Section 3 gave the lower bound on every compact annular part. Subtracting gives $\limsup_L\int(1-f)y\,dS_L\le\int(1-f)y\,dS$, which tends to zero by finite energy. The same estimate holds for any sequence of annular cutoffs tending to one with values in [0,1]. Thus the compact-cutoff limit defines a unique intrinsic form. No termwise Cauchy–Schwarz over the torus momenta is used.
+
+The scalar sector terms commute. For a canonical ground vector, $A$ preserves particle number and $\langle A^*[H_L,A]\rangle=\langle A^*(H_L-E_L)A\rangle\ge0$. Averaging and taking the proved limit gives the asserted inequality.
 
 ## Context and sources
 

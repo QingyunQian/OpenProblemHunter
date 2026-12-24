@@ -11,3 +11,7 @@ At any positive density there is a locally normal thermodynamic limit minimizing
 Ground state means local energy positivity on the neutral algebra in the form sense specified here. No dynamics on charged fields, uniqueness, or nonstationary extremal phase is asserted.
 
 See [proof](proof.md) for the argument. Run `python3 -IB check.py` (Python 3.10+ standard library) and compare with [output](output.txt). The tests exercise finite instances or intermediate identities only. [Research record](log.md). Text and data CC BY 4.0, code Apache-2.0.
+
+## Revision
+
+Section 6 replaces the termwise estimate by a fixed-cube Fourier expansion and orthogonality of density modes in the stationary state. It requires equality of the smooth-field energy in the limit. The revised proof was prepared with OpenAI Codex.
