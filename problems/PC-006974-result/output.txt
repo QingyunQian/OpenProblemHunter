@@ -1,0 +1,12 @@
+proposal 0 jump from 0 coefficient in pi/16 4
+proposal 0 jump from 1 coefficient in pi/16 0
+proposal 1 jump from 0 coefficient in pi/16 3
+proposal 1 jump from 1 coefficient in pi/16 0
+reset 0 jump from 0 coefficient in pi/16 3
+reset 0 jump from 1 coefficient in pi/16 0
+reset 1 jump from 0 coefficient in pi/16 3
+reset 1 jump from 1 coefficient in pi/16 0
+coherent 0 jump from 0 coefficient in pi/16 3
+coherent 0 jump from 1 coefficient in pi/16 0
+coherent 1 jump from 0 coefficient in pi/16 3
+coherent 1 jump from 1 coefficient in pi/16 0

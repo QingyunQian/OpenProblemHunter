@@ -1,0 +1,4 @@
+endpoint density 4/5 joint 4/5 block sizes 2..32
+optimizer density 1/2 joint 5/16 block sizes 2..32
+observed bit 0 posterior predictions [0.375, 0.25609756097560976, 0.2500000116152863, 0.25]
+observed bit 1 posterior predictions [0.625, 0.7439024390243902, 0.7499999883847137, 0.75]
