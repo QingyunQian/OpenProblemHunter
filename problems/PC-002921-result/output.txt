@@ -1,0 +1,2 @@
+all-trial upper 5302002668/21000500667 independent lower 121/400
+812 finite environment tail inequalities passed
