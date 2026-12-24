@@ -1,4 +1,4 @@
-# PC-8109 · Convergent radial germs for accelerated Born–Infeld point sources
+# PC-8109 · Accelerated Born–Infeld germs with openness only within the analytic compatibility class
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
