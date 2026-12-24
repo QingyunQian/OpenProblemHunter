@@ -1,0 +1,5 @@
+p=7, d=70, a=203/500, F slope < 0, concave quadratic maximum -26259003838314946625951/14968156541250000000000 (-1.754325)
+p=6, d=66, a=199/500, F slope < 0, concave quadratic maximum -45291944164931601098222631/19674763641622705000000000 (-2.302032)
+
+24 balanced frames, 144 normalized directions, 576 one-row replacements passed
+Omitting the quadratic compression fails the finite difference test in 144/144 cases
