@@ -1,0 +1,3 @@
+Gauss coefficients, indicial difference and single pole factor: exact
+Harmonic multiplicity, including the two parities: q=1..12, t=0..80
+Energy identity and threshold length for 441 rational cases: exact
