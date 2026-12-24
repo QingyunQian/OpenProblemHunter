@@ -1,0 +1,2 @@
+L2 configurations 15 kernel 5 word rank 21
+L4 supported colorings 256 cancelling rows 1024

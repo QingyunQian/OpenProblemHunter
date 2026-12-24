@@ -1,0 +1,2 @@
+bare defect in C32 and exchange parity through seven photons verified
+first-click obstruction, unnormalized axes [[4.0, 4.0, 0.0], [0.0, 8.0, 0.0], [0.0, 4.0, 4.0]]
