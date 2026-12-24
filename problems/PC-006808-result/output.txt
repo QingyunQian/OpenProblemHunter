@@ -1,0 +1,6 @@
+1 image .500000 diffraction 0.480265 joint 0.480265
+2 image .500000 diffraction 0.461309 joint 0.448099
+8 image .500000 diffraction 0.362292 joint 0.310607
+24 image .500000 diffraction 0.190212 joint 0.116126
+48 image .500000 diffraction 0.072361 joint 0.024797
+96 image .500000 diffraction 0.010472 joint 0.000784
