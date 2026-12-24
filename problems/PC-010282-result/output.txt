@@ -1,0 +1,7 @@
+3 all h=1..8 passed
+4 all h=1..8 passed
+5 all h=1..8 passed
+6 all h=1..8 passed
+7 all h=1..8 passed
+8 all h=1..8 passed
+9 all h=1..8 passed
