@@ -1,0 +1,1 @@
+null pairings and spacelike input geometry at three scales
