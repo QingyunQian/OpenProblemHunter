@@ -1,0 +1,7 @@
+AIII raw 2.2415719 connected 2.1453057
+D raw 2.5866450 connected 2.4953584
+C raw 2.9196006 connected 2.4416067
+BDI raw 3.5551632 connected 2.9875717
+DIII raw 6.4987194 connected 6.2501419
+CI raw 2.7699074 connected 2.5852237
+CII raw 12.7036242 connected 2.1964785

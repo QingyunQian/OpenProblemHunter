@@ -1,0 +1,23 @@
+{
+  "problem": "PC-4576",
+  "items": [
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 441,
+      "command": "cat >next25/sources-4576.json <<'\"'ENDDATA'\n[\n  {\n    \\\"url\\\": \\\"https://arxiv.org/abs/2502.04152\\\",\n    \\\"heading\\\": \\\"[2502.04152] Leading and beyond leading-order spectral form factor in chaotic quantum many-body systems across all Dyson symmetry classes\\\"\n  }\n]\nENDDATA\nrr 'cat >next25/sources-4576.json' <next25/sources-4576.json\""
+    },
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 6560,
+      "command": "srv [cpu] '\"'cd [task directory]; export OPENBLAS_NUM_THREADS=1; nice -n 15 bash -se' <<'SERVER'\ncd next25\ntest -s 4576.events;python3 assemble.py build 4576\nSERVER\n\"",
+      "output": {
+        "text": "4576 -IB AIII raw 2.2415719 connected 2.1453057\nD raw 2.5866450 connected 2.4953584\nC raw 2.9196006 connected 2.4416067\nBDI raw 3.5551632 connected 2.9875717\nDIII raw 6.4987194 connected 6.2501419\nCI raw 2.7699074 connected 2.5852237\nCII raw 12.7036242 connected 2.1964785\n\n4576 -IOB AIII raw 2.2415719 connected 2.1453057\nD raw 2.5866450 connected 2.4953584\nC raw 2.9196006 connected 2.4416067\nBDI raw 3.5551632 connected 2.9875717\nDIII raw 6.4987194 connected 6.2501419\nCI raw 2.7699074 connected 2.5852237\nCII raw 12.7036242 connected 2.1964785\n\n",
+        "truncated": false
+      }
+    }
+  ]
+}
