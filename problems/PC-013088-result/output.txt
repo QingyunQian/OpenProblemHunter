@@ -1,0 +1,4 @@
+3 parties, holes 32 components 1
+5 parties, holes 26624 components 7924
+cyclic free colors 6
+verified colors [0, Fraction(1, 1), Fraction(2, 1)]
