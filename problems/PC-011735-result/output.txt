@@ -1,0 +1,7 @@
+alpha 0 limiting mean 0.39868128
+alpha 1 limiting mean 0.41625104
+alpha 2 limiting mean 0.45963134
+alpha 4 limiting mean 0.56288277
+alpha 10 limiting mean 0.75072445
+finite size diagnostic 0.12 1276 0.6969 0.7140
+finite size diagnostic 1 1233 0.4066 0.4074
