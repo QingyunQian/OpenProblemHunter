@@ -1,0 +1,4 @@
+b 0.3333 p 2 exponent 0.6667 scaled spread 1.01161
+b 0.3333 p 4 exponent 1.0000 scaled spread 1.00342
+b 0.6667 p 2 exponent 0.6667 scaled spread 1.01161
+b 0.6667 p 4 exponent 0.6667 scaled spread 1.01930
