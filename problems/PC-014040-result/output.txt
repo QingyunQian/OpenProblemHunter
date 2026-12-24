@@ -1,0 +1,6 @@
+m 1 tail times 10^12 rounded down 148437500000
+m 2 tail times 10^12 rounded down 105316162109
+m 5 tail times 10^12 rounded down 40345326727
+m 16 tail times 10^12 rounded down 1687092510
+m 64 tail times 10^12 rounded down 4992
+m 128 tail times 10^12 rounded down 0
