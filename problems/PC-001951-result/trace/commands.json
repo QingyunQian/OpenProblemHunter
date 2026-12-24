@@ -1,0 +1,30 @@
+{
+  "problem": "PC-1951",
+  "items": [
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 670,
+      "command": "cat >next25/1951.txt <<'\"'ENDDATA'\nTwo-mode guide length halving with passive dispersive tensors and uniform port bounds\nfull solution | Constructive branch for a straight integrated rectangular guide section with both abrupt interfaces included and a declared 0.2 percent full bandwidth.\nA half-length anisotropic insert reproduces two unequal modal delays up to 0.05 radians of relative phase error throughout the band, with power transmission above 0.99999 and zero mode conversion in the ideal structure.\nThe photonics roadmap motivates propagation compression. I apply the transformation-optics stretch idea with separate passive axial and transverse dispersions, checking the finite-slab scattering errors in the reference basis. I found no earlier Commons solution.\n2503.00519\nAn effective-medium Maxwell design with ideal conducting walls and a transparent frequency interval. It needs artificial magnetic dispersion. No claim of a specific fabricated optical metamaterial or arbitrary bandwidth is made.\n## Reference and insert\n\nTake a vacuum rectangular guide embedded in a conducting block with side lengths \"'$'\"\\\\pi/(0.6 k_0)\"'$ and $'\"\\\\pi/(0.75 k_0)\"'$, where $k_0='\"\\\\omega_0/c\"'$. Select TE10 and TE01, whose cutoff ratios $a$ are 0.6 and 0.75. A reference length $20/k_0$ gives phases $20'\"\\\\sqrt{x\"'^2-a''^2}$ at $x='\"\\\\omega/\\\\omega_0\"'$. Their separation is about 2.77 radians at the center. Other modes need not be cut off.\n\nReplace by a uniform insert of length $10/k_0$ between unaltered reference ports. Use identical relative permittivity and permeability tensors $'\"\\\\operatorname{diag}(s,s,h)\"'$, with\n$$s=1+99/(100-x''^2),'\"\\\\qquad h=1-0.5/x\"'^2.$$\nThese are lossless limits of positive-weight Lorentz and free-carrier oscillators, respectively. In particular the functions frequency times response are Herglotz for the retarded convention, by partial fractions. The design does not use a reciprocal dispersion $h=1/s$ over a band. The equality holds at the center. Specify $0.999'\"\\\\le x\\\\le1.001\"'$.\n\n## Full transition calculation\n\nThe transverse vector of either TE mode is the same rotated gradient of a Neumann eigenfunction on both sides. Substitution in the curl equations gives internal propagation constant in units $k_0$ and admittance ratio\n$$b='\"\\\\sqrt{s\"'^2x''^2-(s/h)a''^2},'\"\\\\qquad q=b/(s\\\\sqrt{x\"'^2-a''^2}).$$\nTangential electric and magnetic continuity thus close separately on each mode, including reflection, with no transverse distortion. The two interfaces require zero extra propagation length. Using the question'\"'s negative phase convention, \"'$r=(1-q)/(1+q)$ and\n$$t='\"\\\\frac{(1-r\"'^2)e''^{-10ib}}{1-r''^2e''^{-20ib}}.$$\nThis is power-normalized between identical exterior ports. At $x=1$, $q=1$ and $b=2'\"\\\\sqrt{1-a\"'^2}$ exactly.\n\n## Uniform budget\n\nDirect endpoint bounds give $|s-2|<0.000021$, $|h-1/2|<0.001003$, hence $|s/h-4|<0.0082$. Thus\n$$|b''^2-4(x''^2-a''^2)|'\"\\\\le 0.000085+0.0082a\"'^2.$$\nFor $a=0.6$ the denominator $b+2'\"\\\\sqrt{x\"'^2-a''^2}$ exceeds 3.18, for $a=0.75$ it exceeds 2.63. The two single-pass phase errors are therefore below 0.010 and 0.018 radian respectively. Also $|q-1|<0.0015$, so $|r|<0.00076$. Each internal-reflection phase correction is at most $'\"\\\\arcsin(r\"'^2)$ and power transmission is at least $[(1-r''^2)/(1+r''^2)]''^2$. Adding the two phase budgets proves the relative tolerance with margin. The result persists for sufficiently small positive oscillator losses by uniform continuity on this compact interval, though the quoted numbers use zero loss. Breaking cross-section uniformity would require a separate mode-conversion analysis.\n%%\nfrom cmath import exp,phase\nfrom math import sqrt\nmaximum=0\nminimum=1\nfor i in range(4001):\n    x=.999+i*.002/4000\n    s,h=1+99/(100-x*x),1-.5/(x*x)\n    e=[]\n    for a in (.6,.75):\n        b=sqrt(s*s*x*x-s/h*a*a)\n        q=b/(s*sqrt(x*x-a*a))\n        r=(1-q)/(1+q)\n        check(abs(q-1)<.0015)\n        u=exp(-10j*b)\n        t=(1-r*r)*u/(1-r*r*u*u)\n        minimum=min(minimum,abs(t)**2)\n        e.append(phase(t*exp(20j*sqrt(x*x-a*a))))\n    maximum=max(maximum,abs(e[0]-e[1]))\ncheck(maximum<.05 and minimum>.99999)\nprint(\"relative error %.8f min power %.9f\"%(maximum,minimum))\n\nENDDATA\nrr '\"'cat >next25/1951.txt' <next25/1951.txt\""
+    },
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 485,
+      "command": "cat >next25/sources-1951.json <<'\"'ENDDATA'\n[\n  {\n    \\\"url\\\": \\\"https://arxiv.org/abs/2503.00519\\\",\n    \\\"heading\\\": \\\"[2503.00519] Roadmap on Nonlocality in Photonic Materials and Metamaterials\\\"\n  }\n]\nENDDATA\nrr 'cat >next25/sources-1951.json' <next25/sources-1951.json\""
+    },
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 5133,
+      "command": "srv [cpu] '\"'cd [task directory]; export OPENBLAS_NUM_THREADS=1; nice -n 15 bash -se' <<'SERVER'\ncd next25\ntest -s 1951.events;python3 assemble.py build 1951\nSERVER\n\"",
+      "output": {
+        "text": "1951 -IB relative error 0.00808230 min power 0.999999304\n\n1951 -IOB relative error 0.00808230 min power 0.999999304\n\n",
+        "truncated": false
+      }
+    }
+  ]
+}

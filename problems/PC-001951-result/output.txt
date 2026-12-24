@@ -1,0 +1,1 @@
+relative error 0.00808230 min power 0.999999304
