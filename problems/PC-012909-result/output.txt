@@ -1,0 +1,4 @@
+0 bulk 0.4644598 correction -1.3843666
+0.6366197723675814 bulk 0.4644598 correction -1.9279444
+1.2732395447351628 bulk 0.4644598 correction -2.4715223
+exact radial sum test passed
