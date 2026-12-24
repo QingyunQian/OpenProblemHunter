@@ -1,0 +1,4 @@
+0.01 unprepared shift 0.0033002 Kramers gap 3.333e-07
+0.2 unprepared shift 0.0549467 Kramers gap 0.0026163507
+1 unprepared shift 0.1441108 Kramers gap 0.2112081642
+4 unprepared shift 0.1666108 Kramers gap 0.9778645505
