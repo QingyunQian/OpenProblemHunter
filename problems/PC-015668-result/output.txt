@@ -1,0 +1,1 @@
+Full adjacent pair operator verified on 8 basis columns using exact fractions
