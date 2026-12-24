@@ -1,0 +1,12 @@
+(7, 0.36, 1) ratios 1.28155 1.28273 1.28303 1.29926 QFI pair, S, Fpop, Fcoh 530.69832 413.62987 0.15537 446.10137 84.59695
+control survival at transit 0.40065
+(7, 0.5, 1) ratios 0.52668 0.52579 0.52557 0.51814 QFI pair, S, Fpop, Fcoh 76.38693 145.34241 0.09755 0.03931 76.34762
+control survival at transit 0.24075
+(10, 0.5, 1) ratios 2.6712 2.66582 2.66448 2.67539 QFI pair, S, Fpop, Fcoh 787.1587 295.42657 0.05976 769.34473 17.81397
+control survival at transit 0.08955
+(10, 0.5, 2) ratios 0.74145 0.74104 0.74094 0.73704 QFI pair, S, Fpop, Fcoh 968.36444 1306.94537 0.07585 72.98139 895.38305
+control survival at transit 0.39226
+(4, 0.5, 1) ratios 1.74461 1.74256 1.74205 1.73031 QFI pair, S, Fpop, Fcoh 84.34303 48.41597 0.01807 25.79719 58.54584
+control survival at transit 0.27879
+(7, 0.36, 0.5) ratios 0.55383 0.55432 0.55444 0.5487 QFI pair, S, Fpop, Fcoh 343.58834 619.70751 0.04526 19.88605 323.7023
+control survival at transit 0.09457
