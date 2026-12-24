@@ -1,0 +1,4 @@
+28 exact modular Krylov ranks passed
+mean 1 counter for 1e-6 10
+mean 5 counter for 1e-6 20
+mean 10 counter for 1e-6 30
