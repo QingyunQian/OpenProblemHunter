@@ -1,0 +1,1 @@
+8 columns and both RMS window bounds checked
