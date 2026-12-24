@@ -1,0 +1,4 @@
+memory 1 bound 0.7886751 visibility at zero loss 0.6830127
+cutoff 0.8172597 expected 0.9604 worst mean 0.9504
+memory 2 bound 0.9082483 visibility at zero loss 0.8623724
+cutoff 0.9368329 expected 0.9604 worst mean 0.9504

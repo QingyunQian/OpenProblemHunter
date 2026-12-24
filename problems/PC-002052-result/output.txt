@@ -1,0 +1,6 @@
+tail index 0.35 7-copy pole ratio 0.282284
+tail index 0.8 7-copy pole ratio 0.6776109
+tail index 1.0 7-copy pole ratio 1.0
+tail index 1.25 7-copy pole ratio 1.6265766
+tail index 2.5 7-copy pole ratio 18.5202591
+tail index 4.125 7-copy pole ratio 437.4529721
