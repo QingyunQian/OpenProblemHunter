@@ -1,0 +1,4 @@
+t = 5/7 rings 1..5, discards, adaptive and product tests passed
+t = 4/5 rings 1..5, discards, adaptive and product tests passed
+t = 99/100 rings 1..5, discards, adaptive and product tests passed
+t = 1 rings 1..5, discards, adaptive and product tests passed
