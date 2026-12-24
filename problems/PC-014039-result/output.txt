@@ -1,0 +1,1 @@
+all touch counts to 14 cells per register and three robust sign reversals passed
