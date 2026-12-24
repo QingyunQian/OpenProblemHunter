@@ -6,9 +6,9 @@ Literature search terms used — quantum illumination multi bin target ranging C
 
 None found.
 
-One-pulse microwave illumination with multiple orthogonal delay bins and one stored idler bank.
+A multi-bin receiver after correlation-to-displacement conversion using one shared stored idler and a finite-block performance certificate.
 
-A passive receiver uses the smallest Gram eigenvalue of the heterodyne returns to create one output per bin with zero displacement in every incorrect bin. I give a finite-block error bound with explicit idler loss and a coherent homodyne comparator. This requires a laboratory ranging experiment.
+A passive zero-forcing construction nulls wrong delays simultaneously. In the ideal-storage high-background weak-signal limit, a scaled count threshold certifies a leading exponent at least ks/B per retained mode to leading order, about half the optimal quantum benchmark. The finite-noise bound includes false alarms.
 
 The derivation is in `submission/proof.md`. The executable check and its output are included separately. The GitHub all-state issue snapshot through #5973 and the official solution index showed no earlier matching solution at review time.
 

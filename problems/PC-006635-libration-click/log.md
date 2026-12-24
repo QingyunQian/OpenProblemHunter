@@ -6,9 +6,9 @@ Literature search terms used — librational phonon subtraction heralding squeez
 
 None found.
 
-Non-Gaussian state preparation by a finite tap with inefficient click heralding and lossy tomography.
+Thermal input, multiphonon heralds and the raw parity threshold after loss in a proposed libration experiment.
 
-For an initially squeezed vacuum I derive the exact dark-click tolerance for negative observed parity, accounting for all multiphonon sectors. The example gives approximately .625 first-excitation fidelity and observed parity below -.49 at a herald probability above .035. Implementation on a confined rotational mode remains open.
+For squeezed thermal input the exact threshold follows by a two-variance generating function. At occupation .04 the illustrative first-excitation fidelity is .518, parity −.298 and dark-click ceiling .01483. Squeezing and 90 percent parity readout are hypothetical.
 
 The derivation is in `submission/proof.md`. The executable check and its output are included separately. The GitHub all-state issue snapshot through #5973 and the official solution index showed no earlier matching solution at review time.
 

@@ -1,8 +1,8 @@
-# A calibration threshold and two distinguishable strain fits for the Sr2RuO4 shear null
+# Calibration limits and two failed strain explanations for the Sr2RuO4 shear null
 
-Separate the symmetric and orthorhombic contributions allowed by the reported static fits, including unknown origin shifts. The two experiments alone cannot select a microscopic mechanism.
+Conditional calibration bounds on a common quadratic response and tests against independent static sweeps.
 
-In a common analytic quadratic law a shear-only interpretation would require a relative strain gain over 5.7 even under conservative conversion assumptions. I give a sharp interval for the symmetric projection and construct a different mixed law fitting both protocols at nonzero transverse bias. Sweeping that bias distinguishes them.
+The inferred shear-only gain requirement exceeds 5.7 under the stated assumptions. Neither nominal alternative is supported across the additional protocols. The mixed surface would require a strongly suppressed pre-strain ratio and the symmetric-only fit predicts excessive [110] curvature.
 
 ## Coordinates and observed quantities
 
@@ -40,7 +40,7 @@ This interval is sharp for curvature alone: for each allowed $`B`$ set $`M=P vv^
 
 Even using the smallest axial fit, $`|w|\le2`$ and $`c\ge1`$, the choice $`P=0`$ requires $`g/h\ge\sqrt{5.86/0.18}>5.7`$. With both residual gains between 0.8 and 1.2 the shear fraction in indicator units is at most $`0.405/5.86<7`$ percent. Even if 90 were read as a polynomial coefficient the gain threshold would still exceed 4. This test assumes pure incremental shear without symmetric leakage and a common Hessian across the two specimens.
 
-## Two competing explanations and a null test
+## Trial surfaces for the restricted scans only
 
 Use nominal gains, $`\nu=0.3`$, an arbitrary fixed $`\nu_z`$, and the pooled curvature. One solution has $`B=C=0`$ and the symmetric matrix above with $`P=\bar\alpha`$. It predicts the same symmetric shift for the same symmetric strains achieved by a different loading direction. This is a stringent external test, particularly given the weak [110] response discussed in the uniaxial paper. No fit to that third protocol is claimed.
 
@@ -56,6 +56,15 @@ Finally $`P`$ identifies only one combination of three symmetric quadratic coeff
 
 ## Context and sources
 
-I use Table I, Sec. III and the calibration discussion in arXiv:1807.07197 and Table I, Methods, Fig. S4 and Eq. S19 of arXiv:2509.10215. The new analysis profiles out offsets and gives both a quantitative exclusion and an explicit competing surface. No prior Commons solution was found.
+I use Table I, Sec. III and the calibration discussion in arXiv:1807.07197 and Table I, Methods, Fig. S4 and Eq. S19 of arXiv:2509.10215. The new analysis profiles out offsets and tests the two trial surfaces against independent exclusions. No prior Commons solution was found.
 
 [Problem card](https://openrsi.foundation/openrsi-physics/#commons/p/PC-5630) · [arXiv 1807.07197](https://arxiv.org/abs/1807.07197) · [arXiv 2509.10215](https://arxiv.org/abs/2509.10215)
+
+## Independent strain checks and units
+
+The two trial surfaces above are diagnostic counterexamples to identifiability from two selected scans. I withdraw their interpretation as fits to all published static data.
+
+1. At fixed $b_{\rm pre}$ the mixed surface has $\partial_d^2 T|_0=-4\bar\alpha(b_{\rm pre}/d_*)^2/w^2$. With $w=1.3$ and the pooled coefficient the multiplier is −15.3202 K per percent squared. [Table I](https://arxiv.org/abs/2509.10215) limits the magnitude of the curvature in $\epsilon_{xy}$ to 0.060 K per percent squared. Since this note defines $d=2\epsilon_{xy}$, the multiplier in that coordinate is −61.2807. At nominal transfer this requires $|b_{\rm pre}/d_*|<0.0313$ (0.0626 if one instead identifies the reported coordinate directly with engineering shear). The [100] assembly can have a substantial orthorhombic pre-strain. There is no calibration here establishing the required suppression. Comparable biases violate the bound. The mixed law cannot be offered as an explanation under those conditions.
+2. The symmetric-only model with equal symmetric strain vectors per applied axial percent gives $P_{110}=P_{100}=6.47278$ K per percent squared. More generally for proportional vectors $v_{110}=\lambda v_{100}$ it predicts $P_{110}=\lambda^2 P_{100}$. [Sec. III of the uniaxial study](https://arxiv.org/abs/1807.07197) reports a much weaker quadratic contribution along [110] despite similar symmetric strains. This excludes the nominal symmetric-only explanation. No sufficient suppression of the projection has been demonstrated. This does not exclude every possible strain transfer or Hessian.
+
+What survives is the conditional calibration bound and the interval from the restricted two-scan inverse problem. Reconciling all directions needs independent pre-strain and transfer information. [Check the unit conversion](bias.py) · [Output](bias.txt).

@@ -1,0 +1,2 @@
+per d squared, per epsilon_xy squared 15.320184089414859 61.280736357659435
+ratio limits if same units, if d=2 epsilon_xy 0.06258116350450192 0.03129058175225096

@@ -1,8 +1,8 @@
-# A two-harmonic OTIMA null insensitive to Gaussian phase drift at fixed pulse spacing
+# Two-harmonic jitter test for phase-dependent OTIMA gratings
 
-Mass-resolved pulse-spacing discrimination for three ionizing masks including unknown Gaussian jitter.
+A jitter-invariant comparison of the first two pulse harmonics with independently calibrated ionization and phase response.
 
-At three quarters of a Talbot time the second echo vanishes while the first survives in a thin purely absorptive OTIMA model. A fourth-power contrast comparison rejects the classical transmission law even with unknown Gaussian phase noise and drift separately at each spacing. Real neutral survival and the grating phase require measurement.
+The pure-absorption zero is known. I give the fourth-power jitter identity and a calibrated test using the same phase in both models. For the nominal gold benchmark the second quantum harmonic is about .00803, so the original absorption-only cutoff cannot be applied. The first-harmonic comparison can still separate the models. Laboratory verification remains open.
 
 ## Harmonics from three pulses
 
@@ -37,3 +37,26 @@ The pure absorption assumption is testable and restrictive. An extra middle ampl
 [Physics Commons PC-8816](https://openrsi.foundation/openrsi-physics/#commons/p/PC-8816) · [Frozen statement](https://github.com/OpenRSI-Foundation/openrsi-physics/blob/a851eff66c1b9560eb593a9d3864fe82782ea6aa/data/commons/p/440.json)
 
 Background abstract — Testing the limits of quantum mechanical superpositions (https://arxiv.org/abs/1410.0270)
+
+## Exact phase response at the proposed setting
+
+The harmonic law above, including the second zero at three quarters, is the pure-absorption limit of [Nimmrichter, Haslinger, Hornberger and Arndt, New J. Phys. 13, 075002 (2011), Eqs. (2)–(7)](https://arxiv.org/abs/1102.3644). The contribution here is the fourth-power jitter comparison and its error budget. The zero itself is known. In particular, the simple $2\pi$ calibration and the .00018 threshold above apply only at zero grating phase.
+
+Use their peak parameters $n_0=2a=8$, $\phi_0=n_0/(2\beta)$, so the cosine coefficient of the amplitude phase is $\phi_0/2$. Write $x=n\eta/2$. In both models multiply $L_n/I_0(a)$ by the modulus of
+
+$$D_{2n}(u,v)=\frac{1}{2\pi}\int_0^{2\pi}\exp[-u\cos t+i(2nt-v\sin t)]\,dt.$$
+
+The quantum pair is $(a\cos x,\phi_0\sin x)$ and the classical pair is $(a,\phi_0 x)$. Indeed expanding the exponential in positive and negative Fourier powers gives
+$$D_{2n}=\sum_{j\ge0}\frac{((u-v)/2)^{2n}[(u^2-v^2)/4]^j}{j!(j+2n)!}.$$
+This is Eq. (3) extended through the removable singularities, with their classical substitution after Eq. (7). At $T/T_T=3/4$ the second quantum term uses $J_4(\phi_0)$. Let $Q_n,C_n$ denote the resulting ideal moduli. The jitter identity now uses $C_n$ in place of the absorption-only $B_n$. Its ideal quantum residual is $e^{-2v_{\rm jitter}}(Q_2 C_1^4-C_2Q_1^4)$.
+
+The benchmark values of Fig. 3 give the following ideal results for three equally deep pulses.
+
+| material parameter | $Q_1$ | $Q_2$ | $C_1$ | $C_2$ |
+|---|---:|---:|---:|---:|
+| gold, $\beta=1$ | .263910 | .008032 | .000836 | .001604 |
+| silver, $\beta=9.2$ | .149617 | .00000263 | .218930 | .001895 |
+
+Thus the old tiny second-harmonic criterion fails for gold. At the stated nominal gold parameters discrimination can instead use either of two sufficient tests. Any measured first-harmonic lower confidence bound above the **upper calibrated** classical first harmonic excludes that model because independent jitter can only suppress it. Alternatively, if $H_1\ge .11$ and calibration gives $C_1\le .002$ and $C_2\ge .001$ then $H_2 C_1^4\le .002^4$ whereas $C_2 H_1^4\ge .001(.11)^4$. Here $H_2\le1$ by normalization. These inequalities retain slack without dividing by a small number. Calibration must enclose the actual phase and pulse areas, mass window, survival model and instrumental gains. No guarantee is made for a different gold response or arbitrary phase uncertainty.
+
+[Reproduce the Fourier quadrature and independent series check](phase.py) · [Output](../phase.txt).

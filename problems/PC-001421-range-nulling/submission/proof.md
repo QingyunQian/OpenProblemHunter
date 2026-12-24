@@ -1,8 +1,8 @@
 # Simultaneous idler nulling for several candidate delays with a finite-block error bound
 
-One-pulse microwave illumination with multiple orthogonal delay bins and one stored idler bank.
+A multi-bin receiver after correlation-to-displacement conversion using one shared stored idler and a finite-block performance certificate.
 
-A passive receiver uses the smallest Gram eigenvalue of the heterodyne returns to create one output per bin with zero displacement in every incorrect bin. I give a finite-block error bound with explicit idler loss and a coherent homodyne comparator. This requires a laboratory ranging experiment.
+A passive zero-forcing construction nulls wrong delays simultaneously. In the ideal-storage high-background weak-signal limit, a scaled count threshold certifies a leading exponent at least ks/B per retained mode to leading order, about half the optimal quantum benchmark. The finite-noise bound includes false alarms.
 
 ## Model and construction
 
@@ -34,3 +34,15 @@ The check uses four delay bins, $1.25$ million transmitted modes with 80 percent
 Background abstract — Advances in Quantum Radar and Quantum LiDAR (https://arxiv.org/abs/2310.07198)
 
 Related Gaussian conditioning architecture — https://arxiv.org/abs/2303.18206
+
+## Relation to optimal ranging and the exponent of this receiver
+
+[Zhuang, PRL 126, 240501 (2021)](https://doi.org/10.1103/PhysRevLett.126.240501) gives the multiary one-pulse formulation with one stored idler and a practical binary receiver. [The correlation-to-displacement analysis, Sec. II.3.4 and Theorem 1](https://arxiv.org/abs/2207.06609) includes ranging within composite-channel discrimination. The Gaussian conditioning and the optimal high-noise quantum advantage are prior results. The construction here implements **simultaneous zero forcing for more than two delays** on a single shared bank by a data-dependent passive contraction followed by counts. Its finite-block bound explicitly charges ill-conditioning, storage loss and wrong-port noise.
+
+For clarity, under ideal storage with a fixed number of possible bins the standard high-noise, low-brightness pairwise quantum exponent for two distinct delays is asymptotic to $2ks/B$ per transmitted mode. Two entries of the amplitude pattern change, each contributing squared distance $k$. The coherent benchmark exponent is $ks/(2B)$. Compare equal retained and sent mode counts. At typical Gram matrices $a/M\to d$ for $J\ge2$, so $ga/M\sim ks/B$. In the noiseless displaced-vacuum limit the one-count miss probability conditional on the displacement is $e^{-ga}$. This suggests only half of the ideal optimum exponent. A fixed threshold with nonzero thermal noise can have a false-click floor.
+
+In fact the displayed finite bound certifies a leading exponent at least $(1-o(1))g$ per retained mode in this limit. First let $M\to\infty$ for fixed parameters with $n>0$, then take weak signal and high noise with ideal idler storage. Set $L=\log(1+1/n)$, $K=\lceil Mg/\sqrt L\rceil$, $r=g^{1/3}$ and $z=L^{-1/2}$. For sufficiently small $g,n$ the Gram terms have rates of order $g^{2/3}$ and the wrong-port term has rate at least $g\sqrt L$. The miss term has limiting rate
+
+$$g\left[\frac{d(1-Jr)(1-z)}{1+n(1-z)}-\frac{\log(1/z)}{\sqrt L}\right]=(1-o(1))g.$$
+
+This is an achievable lower bound on the exponent of a particular rule. No matching converse for all passive processing is used. For nonideal storage the actual $g,n$ and retained fraction must be used. This comparison does not give a measured advantage.
