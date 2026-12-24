@@ -41,3 +41,9 @@ sha256sum -c SHA256SUMS
 ```
 
 Requires Python 3.10+ with `numpy`, `scipy`, and `mpmath`. Do not pass `-O` to `python3`, as assertions are part of the verification suite.
+
+## Revised certificate
+
+Run `python3 verify.py` with assertions enabled and NumPy, SciPy, mpmath and SymPy installed. Pillar 1 differentiates the rational function symbolically and rejects the old split by exact arithmetic. At s = 3/20 the minimum numerator on the inner domain is 51/200. The complement uses z ≥ 600/319. Intermediate interval endpoints stay in interval precision and final binary upper bounds are enlarged toward positive infinity. Pillar 4 checks the individual weight product as well as the combined inequality. The four dimension cutoffs are unchanged.
+
+Revision work used OpenAI Codex and a remote CPU. The original trace is preserved.

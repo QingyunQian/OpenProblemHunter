@@ -55,37 +55,39 @@ SUITE 4: THEOREMS 3 & 4 — ACHIEVABLE BOUNDS, BIFURCATION f_2, & ADVERSARIAL CH
   [4A] Closed-form rank-2 purifications on (0,1/4) and (1/4,1): max|Tr_A'B'-W|=2.22e-16, max|spec err|=4.44e-16
        Refutation of F(0.004)=1 folklore: F(0.004) <= h2(1.032/2.016) = 0.999591034189 < 1 -> PASS
   [4B] Full matrix purification & partial-trace check (Type I, Canon, IIIb, Type IV): PASS (err < 1e-14)
-  [4C] Bifurcation phi(r): min on [1.01,2] >= 0.9473 > 0, max phi' on [2,4.25] <= -10.4878 < 0 -> PASS
-       Certified r_2 in [2.116162863259898034954321502266, 2.116162863259898034954321502266]
-       Certified f_2 in [0.598831007668955240330326849600, 0.598831007668955240330326849600]
+  [4C] C minus rank-two trial (nats) at f=.00542736130 >= 1.0824552600359152357056681641974788950745E-10
+  Upper endpoint of derivative enclosure -8.8760787745852365547650039579023454652491083575269
+  [4C] Bifurcation phi(r): min on [1.01,2] >= 0.9472958951409013272207530847981822557654133578131 > 0, max phi' on [2,4.25] <= -8.8760787745852365547650039579023454652491083575269 < 0 -> PASS
+       Certified r_2 in [2.1161628632598980349543215022663092764593892031109, 2.1161628632598980349543215022663092764595361399048]
+       Certified f_2 in [0.59883100766895524033032684960001813981257037144262, 0.59883100766895524033032684960001813981270333061690]
        Proves F(f) < C(f) strictly for ALL f in (f_2, 1)!
   [4D] Crossover f_1 (I <-> Canon)   = 0.005428014570690, F(f_1) = 0.999238443942980
        Crossover f_3 (IIIb <-> IV)   = 0.680703262883750, F(f_3) = 0.943677642423237
-  [4E] Adversarial unrestricted complex (4,4) L-BFGS (20 f-values x 40 restarts = 800 runs, 3.4s):
+  [4E] Adversarial unrestricted complex (4,4) L-BFGS (20 f-values x 40 restarts = 800 runs, 5.4s):
               f |      U(1) upper |    Unrest.(4,4) |  (4,4)-U(1) | Regime          | Status
        --------------------------------------------------------------------------------
-       0.001000 |  0.999974075638 |  0.999974076102 |  +4.633e-10 | Regime-I(2p)    | NUM. MATCH
-       0.003000 |  0.999767136368 |  0.999767136371 |  +2.664e-12 | Regime-I(2p)    | NUM. MATCH
-       0.005000 |  0.999353751588 |  0.999353751590 |  +2.273e-12 | Regime-I(2p)    | NUM. MATCH
-       0.005400 |  0.999246280896 |  0.999246280897 |  +1.046e-12 | Regime-I(2p)    | NUM. MATCH
-       0.006000 |  0.988275266552 |  0.988275266552 |  -2.220e-16 | Canonical       | NUM. MATCH
-       0.011600 |  0.900058648200 |  0.900058648200 |  -7.772e-16 | Canonical       | PROVED OPTIMAL
-       0.015625 |  0.849252983833 |  0.849252983833 |  -3.331e-16 | Canonical       | PROVED OPTIMAL
-       0.050000 |  0.560551034992 |  0.560551034992 |  -1.887e-15 | Canonical       | PROVED OPTIMAL
-       0.150000 |  0.141953599351 |  0.141953599351 |  -1.721e-15 | Canonical       | PROVED OPTIMAL
-       0.260000 |  0.002094980724 |  0.002094980724 |  -1.017e-15 | Canonical       | PROVED OPTIMAL
-       0.330000 |  0.078051144787 |  0.078051144787 |  -1.360e-15 | Canonical       | PROVED OPTIMAL
-       0.400000 |  0.213325233574 |  0.213325233574 |  -1.332e-15 | Canonical       | PROVED OPTIMAL
-       0.500000 |  0.460751258191 |  0.460751258191 |  -1.998e-15 | Canonical       | NUM. MATCH
-       0.580000 |  0.686019551615 |  0.686019551615 |  +3.331e-16 | Canonical       | NUM. MATCH
-       0.620000 |  0.801274630551 |  0.801274630551 |  -6.661e-16 | Regime-IIIb(1p) | NUM. MATCH
-       0.660000 |  0.899635176982 |  0.899635176982 |  +8.882e-16 | Regime-IIIb(1p) | NUM. MATCH
-       0.685000 |  0.945776374335 |  0.945776374335 |  +3.331e-16 | Regime-IV(1p)   | NUM. MATCH
-       0.750000 |  0.970357664838 |  0.970357664838 |  +1.221e-15 | Regime-IV(1p)   | NUM. MATCH
-       0.850000 |  0.991038513551 |  0.991038513551 |  +1.887e-15 | Regime-IV(1p)   | NUM. MATCH
-       0.950000 |  0.999141879529 |  0.999141879529 |  +3.442e-15 | Regime-IV(1p)   | NUM. MATCH
-       Worst (Unrestricted(4,4) - U(1) upper) = -1.998e-15 -> PASS!
+       0.001000 |  0.999974075638 |  0.999974076446 |  +8.074e-10 | Regime-I(2p)    | NUM. MATCH
+       0.003000 |  0.999767136368 |  0.999767136373 |  +4.694e-12 | Regime-I(2p)    | NUM. MATCH
+       0.005000 |  0.999353751588 |  0.999353751588 |  +5.335e-13 | Regime-I(2p)    | NUM. MATCH
+       0.005400 |  0.999246280896 |  0.999246280896 |  +3.154e-13 | Regime-I(2p)    | NUM. MATCH
+       0.006000 |  0.988275266552 |  0.988275266552 |  -3.331e-16 | Canonical       | NUM. MATCH
+       0.011600 |  0.900058648200 |  0.900058648200 |  -6.661e-16 | Canonical       | PROVED OPTIMAL
+       0.015625 |  0.849252983833 |  0.849252983833 |  -5.551e-16 | Canonical       | PROVED OPTIMAL
+       0.050000 |  0.560551034992 |  0.560551034992 |  -1.332e-15 | Canonical       | PROVED OPTIMAL
+       0.150000 |  0.141953599351 |  0.141953599351 |  -1.249e-15 | Canonical       | PROVED OPTIMAL
+       0.260000 |  0.002094980724 |  0.002094980724 |  -1.542e-15 | Canonical       | PROVED OPTIMAL
+       0.330000 |  0.078051144787 |  0.078051144787 |  -1.901e-15 | Canonical       | PROVED OPTIMAL
+       0.400000 |  0.213325233574 |  0.213325233574 |  -1.776e-15 | Canonical       | PROVED OPTIMAL
+       0.500000 |  0.460751258191 |  0.460751258191 |  -2.498e-15 | Canonical       | NUM. MATCH
+       0.580000 |  0.686019551615 |  0.686019551615 |  +3.109e-15 | Canonical       | NUM. MATCH
+       0.620000 |  0.801274630551 |  0.801274630551 |  +3.331e-16 | Regime-IIIb(1p) | NUM. MATCH
+       0.660000 |  0.899635176982 |  0.899635176982 |  +1.110e-16 | Regime-IIIb(1p) | NUM. MATCH
+       0.685000 |  0.945776374335 |  0.945776374335 |  +2.220e-16 | Regime-IV(1p)   | NUM. MATCH
+       0.750000 |  0.970357664838 |  0.970357664838 |  +5.551e-16 | Regime-IV(1p)   | NUM. MATCH
+       0.850000 |  0.991038513551 |  0.991038513551 |  +1.643e-14 | Regime-IV(1p)   | NUM. MATCH
+       0.950000 |  0.999141879529 |  0.999141879530 |  +1.404e-12 | Regime-IV(1p)   | NUM. MATCH
+       Worst (Unrestricted(4,4) - U(1) upper) = -2.498e-15 -> PASS!
 
 ====================================================================================
-ALL VERIFICATION SUITES PASSED WITH ZERO ERRORS (7.08s).
+ALL VERIFICATION SUITES PASSED WITH ZERO ERRORS (8.91s).
 ====================================================================================

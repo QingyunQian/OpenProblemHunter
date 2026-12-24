@@ -30,7 +30,7 @@ Previous stationary-Gram arguments (#3127, #3997, #5192) minimized the isotropic
 2. **Anisotropic Penalized Frame Energy $\Phi_{\alpha, l}$ and Isometric Limit ($\alpha \to \infty$):** Weighting the diagonal isometry defect by $\alpha > 2r$ yields uniform energy bounds $\Phi_{\alpha, l}(X_{\alpha, l}) \le 2r < \alpha$, automatically forcing full rank $r$ and driving $X_\alpha^* X_\alpha \to I_r$ as $\alpha \to \infty$.
 3. **Ky Fan Spectral-Gap Elimination (Lemma 2):** Evaluating the second-variation trace on the bottom-$k$ eigenbundle $\mathcal{V}_k$ of $H_{\alpha, l, y}$ for $k \in \{1, r-1, r\}$ eliminates the $O(\alpha)$ spectral spread terms $e_{1,\alpha} = \alpha(\frac{t_\alpha}{r} - \lambda_{\min}(G_\alpha))$ and $e_{r-1,\alpha} = \alpha(\lambda_{\max}(G_\alpha) - \frac{t_\alpha}{r})$ *identically at every finite $\alpha > 2r$* before passing to $\alpha \to \infty$, producing the exact closed-form isometric master inequality
    $$d\, c^2 \le 2r^2 + \frac{p(d-r)}{2(d-r)-p}\big(1 + M_{\mathrm{off}}(Z)\big).$$
-4. **Joint $(Y, Y_0)$ Separation Coupling, Exterior-Square $(Q, \Gamma)$ Refinement, and Golden Weighted AM–GM Bound (Lemmas 3–5):** Rather than bounding $M_{\mathrm{off}}(Z)$ and the $\mathcal{K}_{\mathrm{pair}}(r)$-separation witness $Y \in \mathcal{K}_{\mathrm{pair}}(r)^*$ separately, we bound their mutual inner product $|\langle -Y_{\mathrm{off}}, (Y_0)_{\mathrm{off}}\rangle|$ using the exact weights $w_i = (4 - 3 t_i)/(6 t_i + 1)$ (satisfying $w_i t_i = \frac{1}{3} - \frac{(3t_i-1)^2}{3(6t_i+1)} \le \frac{1}{3}$) and Weyl's inequality on the $3r \times 3r$ Gram-like block matrix $(\widetilde{A}_i^{1/2}\widetilde{A}_j^{1/2})$. Combined with exact closed-form maximization over $c^2$, this reduces each cutoff to a two-variable elementary bound on $[0, 1/6] \times [0, 1/\sqrt{3}]$, rigorously certified by outward-rounded interval arithmetic (`mpmath.iv`, 30-digit precision) in `verify.py`.
+4. **Joint $(Y, Y_0)$ Separation Coupling, Exterior-Square $(Q, \Gamma)$ Refinement, and Golden Weighted AM–GM Bound (Lemmas 3–5):** Rather than bounding $M_{\mathrm{off}}(Z)$ and the $\mathcal{K}_{\mathrm{pair}}(r)$-separation witness $Y \in \mathcal{K}_{\mathrm{pair}}(r)^*$ separately, we bound their mutual inner product $|\langle -Y_{\mathrm{off}}, (Y_0)_{\mathrm{off}}\rangle|$ using the exact weights $w_i = (4 - 3 t_i)/(6 t_i + 1)$ (satisfying $w_i t_i = \frac{1}{3} - \frac{(3t_i-1)^2}{3(6t_i+1)} \le \frac{1}{3}$) and Weyl's inequality on the $3r \times 3r$ Gram-like block matrix $(\widetilde{A}_i^{1/2}\widetilde{A}_j^{1/2})$. Combined with exact closed-form maximization over $c^2$, this reduces each cutoff to a two-variable elementary bound on $[0, 3/20] \times [0, 1/\sqrt{3}]$, rigorously certified by outward-rounded interval arithmetic (`mpmath.iv`, 30-digit precision) in `verify.py`.
 
 ---
 
@@ -185,7 +185,7 @@ $$A^2 := \|Y_{\mathrm{off}}\|_F^2 \le 2 P - \frac{2}{r}\, q. \tag{3}$$
   $$\|B_{ij}^\circ\|_F^2 \le t_i t_j - \frac{\gamma_{ij}^2}{r}, \qquad \|B_{ij}^\circ\|_F^2 \le t_i t_j - q_{ij} + \left(1 - \frac{1}{r}\right)\gamma_{ij}^2.$$
   Summing over $i < j$ and doubling gives $A^2 \le 2 P - \frac{2}{r}\Gamma$ and $A^2 \le 2 P - 2 Q + 2(1 - \frac{1}{r})\Gamma$. If $\Gamma \le Q$, the second bound gives $A^2 \le 2 P - 2 Q + 2(1 - \frac{1}{r}) Q = 2 P - \frac{2}{r} Q = 2 P - \frac{2}{r} q$; if $\Gamma \ge Q$, the first bound gives $A^2 \le 2 P - \frac{2}{r}\Gamma = 2 P - \frac{2}{r} q$. $\square$
 
-**Lemma 4 (Golden Weighted AM–GM and Weyl Coupling Bound).** *For every unit $y \in \mathbb{C}^d$ and unit $v \in \mathbb{C}^r$, put $Y_0 := \frac{1}{3} G_y \otimes v v^*$. Then $\|(Y_0)_{\mathrm{off}}\|_F \le B := \sqrt{\frac{2}{3}(1 - \frac{1}{r})}$. Moreover, putting $\delta := \frac{1}{3} - P \in [0, \frac{1}{3}]$ and $s := \sqrt{\delta / 3}$, whenever $s \le \frac{1}{6}$ (i.e., $\delta \le \frac{1}{12}$),*
+**Lemma 4 (Golden Weighted AM–GM and Weyl Coupling Bound).** *For every unit $y \in \mathbb{C}^d$ and unit $v \in \mathbb{C}^r$, put $Y_0 := \frac{1}{3} G_y \otimes v v^*$. Then $\|(Y_0)_{\mathrm{off}}\|_F \le B := \sqrt{\frac{2}{3}(1 - \frac{1}{r})}$. Moreover, putting $\delta := \frac{1}{3} - P \in [0, \frac{1}{3}]$ and $s := \sqrt{\delta / 3}$, whenever $s \le \frac{3}{20}$ (i.e., $\delta \le \frac{1}{12}$),*
 $$\big|\langle -Y_{\mathrm{off}},\ (Y_0)_{\mathrm{off}} \rangle\big| \le K(s, q) := \frac{2}{3}\left(\min\!\left(1,\ \frac{1}{3} + \frac{2}{\sqrt{3}}\,\frac{1 + s}{1 - 2 s}\,\sqrt{q}\right) + \frac{\sqrt{3 q}}{r}\right). \tag{4}$$
 
 *Proof.* The $(i, j)$ block ($i \ne j$) of $(Y_0)_{\mathrm{off}}$ is $\frac{1}{3} g_{ij}(y)(v v^* - \frac{1}{r} I_r)$, with $|g_{ij}(y)| \le 1$ and $\|v v^* - \frac{1}{r} I_r\|_F^2 = 1 - \frac{1}{r}$, so $\|(Y_0)_{\mathrm{off}}\|_F^2 = \frac{2}{9}\sum_{i < j} |g_{ij}(y)|^2(1 - \frac{1}{r}) \le \frac{2}{3}(1 - \frac{1}{r}) = B^2$.
@@ -194,7 +194,7 @@ Next, writing $a_i := \langle v | A_i | v \rangle \ge 0$ and using $|\langle v |
 $$\big|\langle -Y_{\mathrm{off}},\ (Y_0)_{\mathrm{off}} \rangle\big| = \left|\frac{2}{3}\Re\sum_{i < j} g_{ij}(y)\!\left(\langle v | B_{ji} | v \rangle - \frac{\operatorname{tr} B_{ji}}{r}\right)\right| \le \frac{2}{3}\left(\sum_{i < j} \sqrt{a_i a_j} + \frac{\sqrt{3 q}}{r}\right).$$
 Clearly $\sum_{i < j}\sqrt{a_i a_j} \le \sum_{i=1}^3 a_i = \langle v | A_1 + A_2 + A_3 | v \rangle \le \operatorname{tr}(A_1 + A_2 + A_3) = 1$.
 
-To sharpen this when $s \le \frac{1}{6}$, define the positive weights
+To sharpen this when $s \le \frac{3}{20}$, define the positive weights
 $$\alpha_i := \frac{6 t_i + 1}{9} > 0 \quad \left(\sum_{i=1}^3 \alpha_i = 1\right), \qquad w_i := \frac{1 - \alpha_i}{2\alpha_i} = \frac{4 - 3 t_i}{6 t_i + 1} > 0.$$
 By Cauchy–Schwarz, $\big(\sum_{i=1}^3 \sqrt{a_i}\big)^2 \le \big(\sum_{i=1}^3 \alpha_i\big)\big(\sum_{i=1}^3 a_i / \alpha_i\big) = \sum_{i=1}^3 a_i + 2\sum_{i=1}^3 w_i a_i$, whence
 $$\sum_{i < j} \sqrt{a_i a_j} \le \sum_{i=1}^3 w_i a_i = \langle v | \widetilde{A}_1 + \widetilde{A}_2 + \widetilde{A}_3 | v \rangle \le \|\widetilde{A}_1 + \widetilde{A}_2 + \widetilde{A}_3\|_{\mathrm{op}},$$
@@ -205,24 +205,24 @@ $$|z^* M_{\widetilde{A}, \mathrm{off}} z| \le 2\sum_{i < j} \|\widetilde{A}_i^{1
 Hence Weyl's inequality yields
 $$\|\widetilde{A}_1 + \widetilde{A}_2 + \widetilde{A}_3\|_{\mathrm{op}} \le \max_i \|\widetilde{A}_i\|_{\mathrm{op}} + \|M_{\widetilde{A}, \mathrm{off}}\|_{\mathrm{op}} \le \frac{1}{3} + \frac{2}{\sqrt{3}}\sqrt{w_2 w_3 q}.$$
 
-Finally, write $\epsilon_i := t_i - \frac{1}{3}$ so $\epsilon_1 \ge \epsilon_2 \ge \epsilon_3$, $\epsilon_1 + \epsilon_2 + \epsilon_3 = 0$, and $\epsilon_1^2 + \epsilon_2^2 + \epsilon_3^2 = 2\delta = 6 s^2$. Putting $u := \epsilon_1$, we have $\epsilon_2 + \epsilon_3 = -u$ and $\epsilon_2 \epsilon_3 = u^2 - 3 s^2$. Since $-\frac{u}{2} \le \epsilon_2 \le u$, $6 s^2 = 2 u^2 + 2 u \epsilon_2 + 2 \epsilon_2^2 \in [\frac{3}{2} u^2, 6 u^2]$, so $u \in [s, 2 s] \subseteq [0, \frac{1}{3}]$. Now $w_i = \frac{1 - \epsilon_i}{1 + 2\epsilon_i}$, so
+Finally, write $\epsilon_i := t_i - \frac{1}{3}$ so $\epsilon_1 \ge \epsilon_2 \ge \epsilon_3$, $\epsilon_1 + \epsilon_2 + \epsilon_3 = 0$, and $\epsilon_1^2 + \epsilon_2^2 + \epsilon_3^2 = 2\delta = 6 s^2$. Putting $u := \epsilon_1$, we have $\epsilon_2 + \epsilon_3 = -u$ and $\epsilon_2 \epsilon_3 = u^2 - 3 s^2$. Since $-\frac{u}{2} \le \epsilon_2 \le u$, $6 s^2 = 2 u^2 + 2 u \epsilon_2 + 2 \epsilon_2^2 \in [\frac{3}{2} u^2, 6 u^2]$, so $u \in [s, 2 s] \subseteq [0, \frac{3}{10}]$. Now $w_i = \frac{1 - \epsilon_i}{1 + 2\epsilon_i}$, so
 $$w_2 w_3 = \frac{1 - (\epsilon_2 + \epsilon_3) + \epsilon_2 \epsilon_3}{1 + 2(\epsilon_2 + \epsilon_3) + 4\epsilon_2\epsilon_3} = \frac{1 + u + u^2 - 3 s^2}{1 - 2 u + 4 u^2 - 12 s^2} =: g(u).$$
 Its denominator equals $(1 + 2\epsilon_2)(1 + 2\epsilon_3) = (2 t_2 + \frac{1}{3})(2 t_3 + \frac{1}{3}) \ge \frac{1}{9} > 0$, and the numerator of $g'(u)$ simplifies (with exact cancellation of $8 u^3$ and $-24 s^2 u$) to
-$$\mathrm{num}(g'(u)) = 3 - 6 u - 2 u^2 - 18 s^2 \ge 3 - 6\left(\frac{1}{3}\right) - 2\left(\frac{1}{9}\right) - 18\left(\frac{1}{36}\right) = \frac{5}{18} > 0$$
-for all $s \in [0, \frac{1}{6}]$ and $u \in [s, 2s]$. Therefore $g(u) \le g(2s) = \frac{(1 + s)^2}{(1 - 2s)^2}$, so $\sqrt{w_2 w_3} \le \frac{1 + s}{1 - 2s}$, proving (4). $\square$
+$$\mathrm{num}(g'(u))=3-6u-6u^2-18s^2\ge 3-6(3/10)-6(3/10)^2-18(3/20)^2=51/200>0$$
+for all $s \in [0, \frac{3}{20}]$ and $u \in [s, 2s]$. Therefore $g(u) \le g(2s) = \frac{(1 + s)^2}{(1 - 2s)^2}$, so $\sqrt{w_2 w_3} \le \frac{1 + s}{1 - 2s}$, proving (4). $\square$
 
 **Lemma 5 (2D Joint Cauchy–Schwarz Bound and Exact $c^2$ Maximization).** *Suppose $Z = I_{3r} + Z_{\mathrm{off}} \notin \mathcal{K}_{\mathrm{pair}}(r)$ satisfies (1)–(4), and let $c_p := \frac{p(d-r)}{2(d-r)-p}$, $B := \sqrt{\frac{2}{3}(1 - \frac{1}{r})}$.*
-1. *(Outer region $s \ge \frac{1}{6}$): If $\delta = \frac{1}{3} - P \ge \frac{1}{12}$, then*
-   $$d < 3 r^2 + \frac{3}{2} c_p (1 + B\sqrt{2}). \tag{5}$$
-2. *(Inner region $s \in [0, \frac{1}{6}]$): Let $x := \sqrt{q} \in [0, \sqrt{1/3 - 3 s^2}]$, $A_{\max}^2(s, x) := \frac{2}{3} - 6 s^2 - \frac{2}{r} x^2 > 0$, $z_{\mathrm{lo}} := 1/A_{\max}^2(s, x)$, and $K := K(s, x^2)$ from (4). Then $d < \Psi_{r, p, d}(s, x)$, where*
+1. *(Outer region $s \ge \frac{3}{20}$): If $\delta = \frac{1}{3} - P \ge \frac{27}{400}$, then*
+   $$ d < 3(2r^2+c_p(1+B\sqrt{z_*}))/z_*,\qquad z_*=600/319. \tag{5}$$
+2. *(Inner region $s \in [0, \frac{3}{20}]$): Let $x := \sqrt{q} \in [0, \sqrt{1/3 - 3 s^2}]$, $A_{\max}^2(s, x) := \frac{2}{3} - 6 s^2 - \frac{2}{r} x^2 > 0$, $z_{\mathrm{lo}} := 1/A_{\max}^2(s, x)$, and $K := K(s, x^2)$ from (4). Then $d < \Psi_{r, p, d}(s, x)$, where*
    $$\Psi_{r, p, d}(s, x) := \begin{cases} \min\!\left(\dfrac{3\big(2 r^2 + c_p(1 + B\sqrt{z_{\mathrm{lo}}})\big)}{z_{\mathrm{lo}}},\ \dfrac{3\big(C_0 + \sqrt{C_0^2 + C_1^2 z_{\mathrm{lo}}}\big)}{2 z_{\mathrm{lo}}}\right) & \text{if } K^2 z_{\mathrm{lo}} < B^2, \\[10pt] \dfrac{3\big(2 r^2 + c_p(1 + B\sqrt{z_{\mathrm{lo}}})\big)}{z_{\mathrm{lo}}} & \text{if } K^2 z_{\mathrm{lo}} \ge B^2, \end{cases} \tag{6}$$
    *with $C_0 := 2 r^2 + c_p(1 + K z_{\mathrm{lo}})$ and $C_1 := c_p \sqrt{B^2 - K^2 z_{\mathrm{lo}}}$.*
 
 *Proof.* Put $a_{\mathrm{vec}} := -Y_{\mathrm{off}}$ (norm $A \in (0, A_{\max}]$), $x_{\mathrm{vec}} := Z_{\mathrm{off}}$ (norm $\sqrt{3}\, c$), and $b_{\mathrm{vec}} := (Y_0(y, v))_{\mathrm{off}}$ (norm $B_0 \le B$). By (2), $m := \langle a_{\mathrm{vec}}, x_{\mathrm{vec}} \rangle > 1$, so $A \sqrt{3}\, c > 1$, hence $c^2 > \frac{1}{3 A^2} \ge \frac{1}{3 A_{\max}^2} = \frac{z_{\mathrm{lo}}}{3}$.
 
-In the outer region $\delta \ge \frac{1}{12}$, we have $P \le \frac{1}{4}$, $A_{\max}^2 \le 2 P \le \frac{1}{2}$, and $c^2 > \frac{2}{3}$. By Cauchy–Schwarz, $M_{\mathrm{off}}(Z) \le B\sqrt{3 c^2}$, and since $c \mapsto (2 r^2 + c_p)/c^2 + c_p B\sqrt{3}/c$ is strictly decreasing on $c > 0$, (1) gives (5).
+In the outer region $\delta \ge \frac{27}{400}$, we have $P \le \frac{319}{1200}$, $A_{\max}^2 \le 2 P \le \frac{319}{600}$, and $c^2 > \frac{200}{319}$. By Cauchy–Schwarz, $M_{\mathrm{off}}(Z) \le B\sqrt{3 c^2}$, and since $c \mapsto (2 r^2 + c_p)/c^2 + c_p B\sqrt{3}/c$ is strictly decreasing on $c > 0$, (1) gives (5).
 
-In the inner region $s \le \frac{1}{6}$, decompose $x_{\mathrm{vec}}$ and $b_{\mathrm{vec}}$ orthogonally along $a_{\mathrm{vec}}$:
+In the inner region $s \le \frac{3}{20}$, decompose $x_{\mathrm{vec}}$ and $b_{\mathrm{vec}}$ orthogonally along $a_{\mathrm{vec}}$:
 $$\langle b_{\mathrm{vec}}, x_{\mathrm{vec}} \rangle \le \frac{\kappa m}{A^2} + \sqrt{B_0^2 - \frac{\kappa^2}{A^2}}\sqrt{3 c^2 - \frac{m^2}{A^2}} \le \frac{\kappa m}{A^2} + \sqrt{B^2 - \frac{\kappa^2}{A^2}}\sqrt{3 c^2 - \frac{m^2}{A^2}},$$
 where $\kappa := \langle a_{\mathrm{vec}}, b_{\mathrm{vec}} \rangle \in [-K, K]$ and we used $B_0 \le B$. Writing $\kappa = A B \cos\phi$ ($\phi \in [\phi_{\min}, \pi - \phi_{\min}]$, $\cos\phi_{\min} = \min(1, K/(AB))$) and $m = A\sqrt{3} c \cos\theta$ ($\theta \in [0, \theta_{\max}]$, $\cos\theta_{\max} = \frac{1}{A\sqrt{3} c}$), the right-hand side equals $B\sqrt{3} c \cos(\phi - \theta)$.
 - If $K\sqrt{3} c \ge B$, this gives $\langle b_{\mathrm{vec}}, x_{\mathrm{vec}} \rangle \le B\sqrt{3} c$.
@@ -240,18 +240,18 @@ Now maximize $\frac{2 r^2 + c_p(1 + M_{\mathrm{off}}(Z))}{c^2}$ over all $c^2 > 
 
 ## 5. Rigorous Certification of the Four Cutoffs and Protocol Assembly
 
-**Exact monotonicity on axis-aligned boxes.** By construction of the constrained maximization in Lemma 5, increasing $A_{\max}^2$ (decreasing $z_{\mathrm{lo}}$) or increasing $K$ only enlarges the feasible set of $(c^2, A, \cos\phi)$, so $\Psi_{r,p,d}$ is monotonically increasing in $A_{\max}^2$ and in $K$. On any box $[s_{\mathrm{lo}}, s_{\mathrm{hi}}] \times [x_{\mathrm{lo}}, x_{\mathrm{hi}}] \subseteq [0, \frac{1}{6}] \times [0, \frac{1}{\sqrt{3}}]$:
+**Exact monotonicity on axis-aligned boxes.** By construction of the constrained maximization in Lemma 5, increasing $A_{\max}^2$ (decreasing $z_{\mathrm{lo}}$) or increasing $K$ only enlarges the feasible set of $(c^2, A, \cos\phi)$, so $\Psi_{r,p,d}$ is monotonically increasing in $A_{\max}^2$ and in $K$. On any box $[s_{\mathrm{lo}}, s_{\mathrm{hi}}] \times [x_{\mathrm{lo}}, x_{\mathrm{hi}}] \subseteq [0, \frac{3}{20}] \times [0, \frac{1}{\sqrt{3}}]$:
 - $A_{\max}^2(s, x) \le \frac{2}{3} - 6 s_{\mathrm{lo}}^2 - \frac{2}{r} x_{\mathrm{lo}}^2$, and
 - $K(s, x^2) \le K\big(s_{\mathrm{hi}},\ \min(x_{\mathrm{hi}}^2,\ \frac{1}{3} - 3 s_{\mathrm{lo}}^2)\big)$.
 
-Evaluating (5) and running outward-rounded interval-arithmetic branch-and-bound (`mpmath.iv`, 30 decimal digits) over $[0, \frac{1}{6}] \times [0, \frac{1}{\sqrt{3}}]$ in `verify.py` (Pillar 1) rigorously certifies $\sup \Psi_{r,p,d} < d$ for all four rows of Theorem 1:
+Evaluating (5) and running outward-rounded interval-arithmetic branch-and-bound (`mpmath.iv`, 30 decimal digits) over $[0, \frac{3}{20}] \times [0, \frac{1}{\sqrt{3}}]$ in `verify.py` (Pillar 1) rigorously certifies $\sup \Psi_{r,p,d} < d$ for all four rows of Theorem 1:
 
-| Case | $(r, p)$ | Cutoff $d$ | Outer bound (5) | Certified global UB (6) | Interval boxes | Runtime |
-|---|---:|---:|---:|---:|---:|---:|
-| All triples ($m \le 6$) | $(4, 7)$ | **$75$** | $59.044 < 75$ | **$74.9724 < 75$** (true max $\approx 74.547$) | 33 | $0.02\text{ s}$ |
-| $m \le 5$ | $(4, 6)$ | **$73$** | $57.409 < 73$ | **$72.9963 < 73$** (true max $\approx 72.905$) | 95 | $0.05\text{ s}$ |
-| $m \le 4$ | $(3, 5)$ | **$44$** | $34.759 < 44$ | **$43.9937 < 44$** (true max $\approx 43.679$) | 31 | $0.02\text{ s}$ |
-| $m \le 3$ | $(3, 4)$ | **$42$** | $33.143 < 42$ | **$41.9999999 < 42$** (true max $\approx 41.9990$) | 5,637 | $3.06\text{ s}$ |
+| Case | $(r,p)$ | Cutoff | Outer bound, rounded up | Global bound, rounded up | Boxes |
+|---|---|---|---|---|---|
+| All | (4,7) | 75 | 62.607 | 74.987235 | 31 |
+| m ≤ 5 | (4,6) | 73 | 60.894 | 72.999592 | 93 |
+| m ≤ 4 | (3,5) | 44 | 36.839 | 43.983534 | 33 |
+| m ≤ 3 | (3,4) | 42 | 35.147 | 41.99999980 | 6013 |
 
 Thus in every row of Theorem 1, the assumption $Z_X \notin \mathcal{K}_{\mathrm{pair}}(r)$ yields the contradiction $d < d$. Consequently, for every traceless Hermitian separator $H$, Lemma 2 produces an exact balanced isometry $X \in \mathrm{St}(d, r)$ satisfying $\operatorname{tr}(H X X^*) = 0$ and $Z_X \in \mathcal{L} \cap \mathcal{K}_{\mathrm{pair}}(r)$.
 

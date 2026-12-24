@@ -374,7 +374,7 @@ def _eval_2d_sx_box_ub(r: int, cp_iv, B2_iv, s_iv, x_iv) -> float:
     """
     100%-rigorous outward-rounded upper bound on the exact 2-variable reduction
     parameterized by (s, x) where:
-      s = sqrt((1/3 - P)/3) in [0, 1/6],
+      s = sqrt((1/3 - P)/3) in [0, 3/20],
       x = sqrt(max(Q, Gamma)) in [0, 1/sqrt(3)],  subject to x^2 <= P = 1/3 - 3*s^2.
 
     Every monotonicity direction is exact:
@@ -405,11 +405,11 @@ def _eval_2d_sx_box_ub(r: int, cp_iv, B2_iv, s_iv, x_iv) -> float:
     z_lo = one / A2_s
 
     x_pmax = _iv_sqrt_pos(P_ub).b
-    x_eff_val = min(float(x_hi.b), float(x_pmax))
+    x_eff_val = min(x_hi.b, x_pmax)
     x_eff = iv.mpf([x_eff_val, x_eff_val])
 
     op_gold = one / three + (two / iv.sqrt(three)) * ((one + s_hi) / (one - two * s_hi)) * x_eff
-    op_val = min(1.0, float(op_gold.b))
+    op_val = min(one, op_gold.b)
     op_iv = iv.mpf([op_val, op_val])
     K_ab = (two / three) * (op_iv + iv.sqrt(three) * x_eff / r_iv)
     K_s = iv.mpf([K_ab.b, K_ab.b])
@@ -418,13 +418,13 @@ def _eval_2d_sx_box_ub(r: int, cp_iv, B2_iv, s_iv, x_iv) -> float:
     r_crude = three * (two * r_iv * r_iv + cp_iv * (one + B_iv * iv.sqrt(z_lo))) / z_lo
     prod = K_s * K_s * z_lo
     if prod.a >= B2_iv.b:
-        return float(r_crude.b)
+        return math.nextafter(float(r_crude.b), math.inf)
     if prod.b < B2_iv.a:
         C0 = two * r_iv * r_iv + cp_iv * (one + K_s * z_lo)
         C1 = cp_iv * _iv_sqrt_pos(B2_iv - prod)
         r_tight = three * (C0 + iv.sqrt(C0 * C0 + C1 * C1 * z_lo)) / (two * z_lo)
-        return float(min(r_crude.b, r_tight.b))
-    return float(r_crude.b)
+        return math.nextafter(float(min(r_crude.b, r_tight.b)), math.inf)
+    return math.nextafter(float(r_crude.b), math.inf)
 
 
 def certify_2d_sx(r: int, p: int, d_target: int, max_boxes: int = 80000) -> tuple[float, float, int, float]:
@@ -437,13 +437,13 @@ def certify_2d_sx(r: int, p: int, d_target: int, max_boxes: int = 80000) -> tupl
     cp_iv = p_iv * (d_iv - r_iv) / (iv.mpf(2) * (d_iv - r_iv) - p_iv)
     B2_iv = (iv.mpf(2) / iv.mpf(3)) * (iv.mpf(1) - iv.mpf(1) / r_iv)
 
-    # Outer region: s >= 1/6 (delta >= 1/12 => P <= 1/4 => A^2 <= 1/2 => z_lo >= 2)
-    z_out = iv.mpf(2)
+    # Outer region: s >= 3/20 implies P <= 319/1200 and z_lo >= 600/319
+    z_out = iv.mpf(600)/iv.mpf(319)
     r_out = iv.mpf(3) * (iv.mpf(2) * r_iv * r_iv + cp_iv * (iv.mpf(1) + iv.sqrt(B2_iv) * iv.sqrt(z_out))) / z_out
-    outer_ub = float(r_out.b)
+    outer_ub = math.nextafter(float(r_out.b), math.inf)
     assert outer_ub < d_target, f"Outer region failed for (r={r},p={p},d={d_target}): {outer_ub}"
 
-    s_max = (iv.mpf(1) / iv.mpf(6)).b
+    s_max = (iv.mpf(3) / iv.mpf(20)).b
     x_max = (iv.mpf(1) / iv.sqrt(iv.mpf(3))).b
     init = (iv.mpf([0.0, s_max]), iv.mpf([0.0, x_max]))
     ub0 = _eval_2d_sx_box_ub(r, cp_iv, B2_iv, *init)
@@ -489,9 +489,20 @@ def pillar1_interval_certification() -> None:
         lhs = Fraction(1, 3) - w * t
         rhs = (3 * t - 1) ** 2 / (3 * (6 * t + 1))
         assert lhs == rhs and lhs >= 0
-    # Verify exact minimum of num(g'(u)) = 3 - 6u - 2u^2 - 18s^2 at u = 1/3, s = 1/6:
-    num_gp_min = Fraction(3) - 6 * Fraction(1, 3) - 2 * Fraction(1, 9) - 18 * Fraction(1, 36)
-    assert num_gp_min == Fraction(5, 18) and num_gp_min > 0
+    import sympy as sp
+    u, s = sp.symbols("u s")
+    a = 1+u+u**2-3*s**2
+    b = 1-2*u+4*u**2-12*s**2
+    numerator = sp.cancel(sp.diff(a/b, u)*b**2)
+    assert sp.expand(numerator) == 3-6*u-6*u**2-18*s**2
+    assert sp.simplify((a/b).subs(u,2*s)-((1+s)/(1-2*s))**2) == 0
+    corner = sp.Rational(3,20)
+    num_gp_min = numerator.subs({u:2*corner,s:corner})
+    assert num_gp_min == sp.Rational(51,200)
+    assert numerator.subs({u:sp.Rational(1,3),s:sp.Rational(1,6)}) < 0
+    u0, s0 = sp.Rational(633,2000), sp.Rational(1,6)
+    assert 4*s0**2 >= u0**2 and (a/b).subs({u:u0,s:s0}) > ((1+s0)/(1-2*s0))**2
+    print("  Derived numerator", numerator, "old split rejected, new split",corner)
     print(f"  [PASS] Exact rational checks: w_i t_i = 1/3 - (3t_i-1)^2/(3(6t_i+1)) <= 1/3; min num(g'(u)) = {num_gp_min} > 0.")
 
     # 1B. Exact rational check of Lemma 1 dimension requirements d >= r*(1 + floor(p/2)) and d > r + p:
@@ -506,6 +517,7 @@ def pillar1_interval_certification() -> None:
         assert d_new >= r * (1 + p // 2)
         assert d_new > r + p
         cert_ub, outer_ub, n_boxes, dt = certify_2d_sx(r, p, d_new)
+        print("  outward bounds", r, p, d_new, outer_ub, cert_ub, n_boxes)
         assert cert_ub < d_new
         # Negative / sharpness check at d_new - 1: evaluate explicit symmetric point s = 0, x = sqrt(0.01)
         # (Wait: find max over fine 1D line s=0 at d_new - 1 to show d_new - 1 exceeds threshold!)
@@ -938,7 +950,8 @@ def pillar4_dual_cone_inequalities() -> None:
 
             delta = max(0.0, 1.0 / 3.0 - P)
             s_val = math.sqrt(delta / 3.0)
-            if s_val <= 1.0 / 6.0 - 1e-12:
+            if s_val <= 3.0 / 20.0:
+                assert math.sqrt(ws[1]*ws[2]) <= (1+s_val)/(1-2*s_val)+1e-12
                 rhs_s = 1.0 / 3.0 + (2.0 / math.sqrt(3.0)) * ((1.0 + s_val) / (1.0 - 2.0 * s_val)) * math.sqrt(Q)
                 max_gold_viol = max(max_gold_viol, lhs_sum - rhs_s)
 

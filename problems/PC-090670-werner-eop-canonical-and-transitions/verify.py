@@ -28,7 +28,7 @@ This script performs:
      U(1)-covariant purification families (<= 2 real variables) and both closed-
      form rank-2 families proving F(f) < 1 on all of (0, 1); 50-digit certified
      uniqueness and sign of the bifurcation function phi(r) proving F(f) < C(f)
-     for all f in (f_2, 1); exact crossovers f_1, f_2, f_3; and an adversarial
+     for all f in (f_2, 1); numerical crossovers f_1, f_3 and certified f_2; and an adversarial
      unrestricted complex (4,4) Stiefel-manifold L-BFGS cross-check across 20
      values of f in (0, 1).
 
@@ -151,7 +151,7 @@ class IV:
 
     def sqrt(self):
         assert self.lo >= 0, f"sqrt of negative interval [{self.lo}, {self.hi}]"
-        return IV(CTX_LO.sqrt(self.lo), CTX_HI.sqrt(self.hi))
+        return IV(CTX_LO.next_minus(CTX_LO.sqrt(self.lo)) if self.lo else Decimal(0), CTX_HI.next_plus(CTX_HI.sqrt(self.hi)))
 
     def ln(self):
         assert self.lo > 0, f"ln of non-positive interval [{self.lo}, {self.hi}]"
@@ -1198,14 +1198,24 @@ def run_suite_4(workers=1, skip_adversarial=False):
         assert phi_iv.lo > 0
         min_phi_12 = min(min_phi_12, phi_iv.lo)
     # 2) On r in [2.0, 4.25] (note 2 + sqrt(5) = 4.2360679... < 4.25): phi'(r) < 0 strictly!
+    # Rank-two upper bound versus canonical entropy in nats, at an exact rational point.
+    f0 = IV(542736130) / IV(100000000000)
+    q = ((f0.sqrt() + (IV(3)*(IV(1)-f0)).sqrt())/IV(2)).sqr()
+    t = (IV(1)-q)/IV(3)
+    p = (IV(1)+IV(8)*f0)/(IV(2)*(IV(1)+IV(2)*f0))
+    gap = p*p.ln()+(IV(1)-p)*(IV(1)-p).ln()-q*q.ln()-IV(3)*t*t.ln()
+    assert gap.lo > Decimal("1e-12")
+    print("  [4C] C minus rank-two trial (nats) at f=.00542736130 >=",gap.lo)
     max_dphi = Decimal("-100")
     for i in range(200):
         rl = Decimal("2.0") + Decimal("2.25") * Decimal(i) / Decimal(200)
         rh = Decimal("2.0") + Decimal("2.25") * Decimal(i + 1) / Decimal(200)
         R = IV(rl, rh)
-        dphi = (IV(9) + IV(2) * R - IV(3) * R.sqr()) / IV(4) * ((R + IV(3)) / (R - IV(1))).ln() - (IV(1) + IV(4) * R - R.sqr()) / (R - IV(1)) - IV(2) * (R + IV(1))
+        dphi = (IV(13) + IV(2) * R - IV(3) * R.sqr()) / IV(4) * ((R + IV(3)) / (R - IV(1))).ln() - (IV(1) + IV(4) * R - R.sqr()) / (R - IV(1)) - IV(2) * (R + IV(1))
         assert dphi.hi < 0
         max_dphi = max(max_dphi, dphi.hi)
+    print("  Upper endpoint of derivative enclosure",max_dphi)
+    assert max_dphi < Decimal("-8.876")
     # 3) Certify 35-digit enclosure of r_2 and f_2 = r_2^2 / (3 + r_2^2)
     lo_r, hi_r = Decimal("2.0"), Decimal("2.2")
     for _ in range(130):
@@ -1220,9 +1230,9 @@ def run_suite_4(workers=1, skip_adversarial=False):
             break
     r2_iv = IV(lo_r, hi_r)
     f2_iv = r2_iv.sqr() / (IV(3) + r2_iv.sqr())
-    print(f"  [4C] Bifurcation phi(r): min on [1.01,2] >= {float(min_phi_12):.4f} > 0, max phi' on [2,4.25] <= {float(max_dphi):.4f} < 0 -> PASS")
-    print(f"       Certified r_2 in [{str(r2_iv.lo)[:32]}, {str(r2_iv.hi)[:32]}]")
-    print(f"       Certified f_2 in [{str(f2_iv.lo)[:32]}, {str(f2_iv.hi)[:32]}]")
+    print(f"  [4C] Bifurcation phi(r): min on [1.01,2] >= {min_phi_12} > 0, max phi' on [2,4.25] <= {max_dphi} < 0 -> PASS")
+    print(f"       Certified r_2 in [{r2_iv.lo}, {r2_iv.hi}]")
+    print(f"       Certified f_2 in [{f2_iv.lo}, {f2_iv.hi}]")
     print(f"       Proves F(f) < C(f) strictly for ALL f in (f_2, 1)!")
 
     # 4D: Compute crossover points f_1 and f_3

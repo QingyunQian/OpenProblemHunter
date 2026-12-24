@@ -28,7 +28,7 @@ The remaining domain $\mathcal{I} = (0, 1/64) \cup (1/4, 1)$ was completely open
 
 ### Summary of Main Theorems
 
-- **Theorem 1 (Sharp Lower Extension Below $1/64$):** Let $t_{\mathrm{low}} = 5.0162834145749043\ldots > 1$ and $u_{\mathrm{low}} = 9.3060886299089164\ldots > t_{\mathrm{low}}$ be the unique solution on $t > 1$ of
+- **Theorem 1 (Sharp Lower Extension Below $1/64$):** Let $t_{\mathrm{low}} = 5.0162834145749043\ldots > 1$ and $u_{\mathrm{low}} = 9.3060886299089164\ldots > t_{\mathrm{low}}$ be the unique solution with $1.90\le t\le 5.10$ of
   $$\frac{u \ln u}{u + 1} = \frac{t \ln t}{t - 1}, \qquad H\!\left(\frac{u^2}{N}, \frac{t^2}{N}, \frac{1}{N}, \frac{1}{N}\right) = C\!\left(\frac{(u-t-2)^2}{4N}\right), \qquad N := u^2 + t^2 + 2,$$
   and set
   $$c_{\mathrm{low}} := \frac{u_{\mathrm{low}} - t_{\mathrm{low}} - 2}{\sqrt{u_{\mathrm{low}}^2 + t_{\mathrm{low}}^2 + 2}} = 0.214679987467606705317567819541\ldots, \qquad f_{\mathrm{low}} := \frac{c_{\mathrm{low}}^2}{4} = 0.011521874254772943014008152899\ldots < \frac{1}{64}.$$
@@ -45,7 +45,7 @@ The remaining domain $\mathcal{I} = (0, 1/64) \cup (1/4, 1)$ was completely open
      $$F(f) = -\frac{4}{3}\!\left(f - \frac{1}{4}\right)^2 \log_2\!\left(\frac{4}{9}\!\left(f - \frac{1}{4}\right)^2\right) + O\!\left(\left(f - \frac{1}{4}\right)^2\right),$$
      so $F''(f) \to +\infty$ logarithmically as $f \to 1/4$.
   2. $F$ is real analytic on $(f_{\mathrm{low}}, 1/4) \cup (1/4, 2/5)$ (no transitions inside either open interval; in particular $1/64$ is not a transition).
-  3. At least two additional non-analytic transition points exist on $(0, 1)$: specifically, $f_{\mathrm{tr},1} := \inf\{f_0 \in (0, 1/4) : F = C \text{ on } [f_0, 1/4]\} \in [f_1, f_{\mathrm{low}}]$ and $f_{\mathrm{tr},2} := \sup\{f_0 \in (1/4, 1) : F = C \text{ on } [1/4, f_0]\} \in [2/5, f_2]$ are both non-analytic points of $F$, where $f_1 = 0.005428014570690\ldots$ and $f_2 = 0.598831007668955240\ldots$.
+  3. At least two additional non-analytic transition points exist on $(0, 1)$: specifically, $f_{\mathrm{tr},1} := \inf\{f_0 \in (0, 1/4) : F = C \text{ on } [f_0, 1/4]\} \in [0.00542736130, f_{\mathrm{low}}]$ and $f_{\mathrm{tr},2} := \sup\{f_0 \in (1/4, 1) : F = C \text{ on } [1/4, f_0]\} \in [2/5, f_2]$ are both non-analytic points of $F$, where $f_1 = 0.005428014570690\ldots$ and $f_2 = 0.598831007668955240\ldots$.
 
 - **Theorem 4 (Explicit Low-Parameter $\mathrm{U}(1)$-Covariant Upper Bounds, Refutation of $F = 1$ Folklore, and Exact Canonical-Failure Threshold $f_2$):**
   1. **Closed-form rank-2 purifications ($F(f) < 1$ on all of $(0, 1)$):** Explicit $(2, 3)$ purifications achieve
@@ -54,7 +54,7 @@ The remaining domain $\mathcal{I} = (0, 1/64) \cup (1/4, 1)$ was completely open
   2. **Exact canonical-failure threshold $f_2$:** Let $r_2 = 2.116162863259898034954321502266\ldots$ be the unique root on $(1, \infty)$ of
      $$\varphi(r) := \frac{(r+3)(1 + 4r - r^2)}{4} \ln\!\left(\frac{r+3}{r-1}\right) - (r+1)^2 = 0,$$
      and $f_2 := \frac{r_2^2}{3 + r_2^2} = 0.598831007668955240330326849600\ldots$. Then for **every** $f \in (f_2, 1)$, the 1-parameter $\mathrm{U}(1)$-covariant $(2, 2)$ family (Regime IIIb) strictly beats the canonical purification, proving $F(f) < C(f)$ throughout $(f_2, 1)$.
-  3. **Complete 4-regime $\mathrm{U}(1)$-covariant upper bound ($\le 2$ real variables per branch):** Explicit $\mathrm{U}(1)$-covariant purifications on $(d_{A'}, d_{B'}) \in \{(2,2), (2,3)\}$ give a 4-branch upper bound across $[0, 1]$ (Regime I: 2 vars on $(0, f_1]$; Canonical: 0 vars on $[f_1, f_2]$; Regime IIIb: 1 var on $[f_2, f_3]$; Regime IV: 1 var on $[f_3, 1)$, with $f_3 = 0.680703262883750\ldots$). Across 800 unrestricted complex $(4,4)$ Stiefel-manifold L-BFGS restarts in `verify.py` (and 3,600 runs in our wider numerical survey), unrestricted optimization never improves upon this $\le 2$-variable upper bound by more than $2 \times 10^{-15}$ (floating-point precision). We state this strictly as **numerical evidence** supporting the conjecture that the 4-regime bound is globally exact on $[0, 1]$; proving global lower bounds on $(0, f_{\mathrm{low}}) \cup (2/5, 1)$ remains open.
+  3. **Complete 4-regime $\mathrm{U}(1)$-covariant upper bound ($\le 2$ real variables per branch):** Explicit $\mathrm{U}(1)$-covariant purifications on $(d_{A'}, d_{B'}) \in \{(2,2), (2,3)\}$ give a 4-branch upper bound across $[0, 1]$ (Regime I: 2 vars on $(0, f_1]$; Canonical: 0 vars on $[0.00542736130, f_2]$; Regime IIIb: 1 var on $[f_2, f_3]$; Regime IV: 1 var on $[f_3, 1)$, with $f_3 = 0.680703262883750\ldots$). Across 800 unrestricted complex $(4,4)$ Stiefel-manifold L-BFGS restarts in `verify.py` (and 3,600 runs in our wider numerical survey), unrestricted optimization never improves upon this $\le 2$-variable upper bound by more than $3 \times 10^{-15}$ (floating-point precision). We state this strictly as **numerical evidence** supporting the conjecture that the 4-regime bound is globally exact on $[0, 1]$; proving global lower bounds on $(0, f_{\mathrm{low}}) \cup (2/5, 1)$ remains open.
 
 ---
 
@@ -294,7 +294,7 @@ We construct four explicit families of orthonormal matrix 4-tuples $(M_0, M_x, M
    $$B_{\mathrm{I}} = \begin{pmatrix} (v\cos\theta + u\sin\theta)/\sqrt{2} & -u\cos\phi \\ -u & (v\sin\theta + u\cos\theta)/\sqrt{2} \end{pmatrix}.$$
    - *Closed-form rank-2 specialization on $(0, 1/4)$:* Since $0 < v < u$, choose $\tan\theta = v/u$ and $\cos\phi = v/u \in (0, 1)$. Then $p_a = 0$ and $\det(B_{\mathrm{I}}) = uv - u^2(v/u) = 0$, leaving a rank-2 spectrum with
      $$p_b = \frac{(u^2 - v^2)(3u^2 + v^2)}{2(u^2 + v^2)} = \frac{1 - 4f}{2(1 + 2f)}, \qquad 1 - p_b = \frac{1 + 8f}{2(1 + 2f)}.$$
-     Hence $F(f) \le h_2\!\left(\frac{1 + 8f}{2(1 + 2f)}\right) < 1$ for every $f \in (0, 1/4)$. At $f = 0.004$, $F(0.004) \le h_2(1.032/2.016) = 0.999591034189\ldots < 1$, refuting the folklore that $F(f) = 1$ on $[0, 0.004]$. Optimizing over $(\theta, \phi)$ yields a slight further improvement with a small nonzero third eigenvalue ($p_3 \sim 10^{-7}$), crossing $C(f)$ at $f_1 = 0.005428014570690\ldots$.
+     Hence $F(f) \le h_2\!\left(\frac{1 + 8f}{2(1 + 2f)}\right) < 1$ for every $f \in (0, 1/4)$. At $f = 0.004$, $F(0.004) \le h_2(1.032/2.016) = 0.999591034189\ldots < 1$, refuting the folklore that $F(f) = 1$ on $[0, 0.004]$. Optimizing over $(\theta, \phi)$ yields a slight further improvement with a small nonzero third eigenvalue ($p_3 \sim 10^{-7}$), with a numerical crossing of $C(f)$ at $f_1 = 0.005428014570690\ldots$.
 
 2. **Regime II/IIIa — 0-parameter Canonical family ($\phi = 0, \theta = \pi/4$ in Type I):** Recovers $C(f)$.
 
@@ -306,7 +306,7 @@ We construct four explicit families of orthonormal matrix 4-tuples $(M_0, M_x, M
    $$H_{\mathrm{nats}}''(0) = -p_1''(0)\ln\!\left(\frac{a_f^2}{b_f^2}\right) - \sum_{i=1}^4 \frac{(p_i'(0))^2}{p_i(0)} = 2u^2 \varphi(r), \qquad r := \frac{v}{u} = \sqrt{\frac{3f}{1-f}} > 1,$$
    where $\varphi(r) = \frac{(r+3)(1 + 4r - r^2)}{4}\ln\!\left(\frac{r+3}{r-1}\right) - (r+1)^2$.
    - For $r \ge 2 + \sqrt{5} \approx 4.2361$, $1 + 4r - r^2 \le 0$ so $\varphi(r) < 0$ immediately.
-   - For $r \in [2, 4.25]$, 200 outward-rounded 50-digit interval slices (`verify.py`, Suite 4C) certify $\varphi'(r) \le -10.4878 < 0$, with $\varphi(2) > 0 > \varphi(2.2)$.
+   - For $r \in [2, 4.25]$, 200 outward-rounded 50-digit interval slices (`verify.py`, Suite 4C) certify $\varphi'(r) \le -8.876 < 0$, with $\varphi(2) > 0 > \varphi(2.2)$.
    - For $r \in (1, 2]$, $\varphi(r) > 0$ (100 interval slices on $[1.01, 2]$ certify $\varphi(r) \ge 0.9473 > 0$, while on $(1, 1.01]$, $\frac{(r+3)(1+4r-r^2)}{4} > 4$, $\ln\frac{r+3}{r-1} > \ln 400 > 5.9$, and $(r+1)^2 < 4.05$).
    Therefore $\varphi$ has a unique root $r_2 = 2.116162863259898034954321502266\ldots$ on $(1, \infty)$, corresponding to $f_2 = \frac{r_2^2}{3 + r_2^2} = 0.598831007668955240330326849600\ldots$, and $\varphi(r) < 0$ for **every** $r > r_2$. Consequently $H_{\mathrm{nats}}''(0) < 0$ for every $f \in (f_2, 1)$, proving $F(f) < C(f)$ throughout $(f_2, 1)$.
 
@@ -322,7 +322,9 @@ We construct four explicit families of orthonormal matrix 4-tuples $(M_0, M_x, M
    $$F(f) = -q_f \log_2 q_f - 3 t_f \log_2 t_f = -\frac{4}{3}\!\left(f - \frac{1}{4}\right)^2 \log_2\!\left(\frac{4}{9}\!\left(f - \frac{1}{4}\right)^2\right) + O\!\left(\left(f - \frac{1}{4}\right)^2\right).$$
    Thus $F'(1/4) = 0$ continuously while $F''(f) = -\frac{8}{3\ln 2}\ln|f - 1/4| + O(1) \to +\infty$ as $f \to 1/4$, so $F$ is not real analytic at $f = 1/4$.
 2. On $(f_{\mathrm{low}}, 1/4)$ and $(1/4, 2/5)$, both $q_f$ and $t_f$ are strictly positive real-analytic functions of $f$, so $F(f) = C(f)$ is real analytic with no transitions (in particular $f = 1/64$ is not a transition).
-3. Define $f_{\mathrm{tr},1} := \inf\{f_0 \in (0, 1/4) : F(f) = C(f)\ \forall f \in [f_0, 1/4]\}$. By Theorem 1, $f_{\mathrm{tr},1} \le f_{\mathrm{low}}$; by Theorem 4(1), $F(f) < C(f)$ on $(0, f_1)$, so $f_{\mathrm{tr},1} \ge f_1 > 0$. If $F$ were real analytic at $f_{\mathrm{tr},1}$, then because $F(f) = C(f)$ on $(f_{\mathrm{tr},1}, 1/4)$ and $C$ is real analytic on $(0, 1/4)$, the identity theorem for real-analytic functions would force $F(f) = C(f)$ on $(f_{\mathrm{tr},1} - \varepsilon, 1/4)$ for some $\varepsilon > 0$, contradicting the definition of $f_{\mathrm{tr},1}$. Hence $f_{\mathrm{tr},1} \in [f_1, f_{\mathrm{low}}]$ is a non-analytic transition point. By the exact symmetric argument using Theorem 2 and Theorem 4(2), $f_{\mathrm{tr},2} := \sup\{f_0 \in (1/4, 1) : F(f) = C(f)\ \forall f \in [1/4, f_0]\} \in [2/5, f_2]$ is also a non-analytic transition point. $\square$
+3. Define $f_{\mathrm{tr},1} := \inf\{f_0 \in (0, 1/4) : F(f) = C(f)\ \forall f \in [f_0, 1/4]\}$. By Theorem 1, $f_{\mathrm{tr},1} \le f_{\mathrm{low}}$; put $x=542736130/10^{11}$. The explicit rank-two trial in Theorem 4(1) satisfies
+$$(\ln 2)\left[C(x)-h_2\left(\frac{1+8x}{2(1+2x)}\right)\right]>10^{-12}.$$
+Suite 4C evaluates this single rational input by interval arithmetic with outward padding for square roots and logarithms. Every interval of canonical equality ending at $1/4$ must therefore start above $x$, so $f_{\mathrm{tr},1}\ge x$. The numerical Type I crossover $f_1$ is not used for this inference. If $F$ were real analytic at $f_{\mathrm{tr},1}$, then because $F(f) = C(f)$ on $(f_{\mathrm{tr},1}, 1/4)$ and $C$ is real analytic on $(0, 1/4)$, the identity theorem for real-analytic functions would force $F(f) = C(f)$ on $(f_{\mathrm{tr},1} - \varepsilon, 1/4)$ for some $\varepsilon > 0$, contradicting the definition of $f_{\mathrm{tr},1}$. Hence $f_{\mathrm{tr},1} \in [0.00542736130, f_{\mathrm{low}}]$ is a non-analytic transition point. By the exact symmetric argument using Theorem 2 and Theorem 4(2), $f_{\mathrm{tr},2} := \sup\{f_0 \in (1/4, 1) : F(f) = C(f)\ \forall f \in [1/4, f_0]\} \in [2/5, f_2]$ is also a non-analytic transition point. $\square$
 
 ---
 
@@ -331,7 +333,7 @@ We construct four explicit families of orthonormal matrix 4-tuples $(M_0, M_x, M
 - **Proved globally over all finite-dimensional complex purifications:**
   1. $F(f) = C(f)$ on $[f_{\mathrm{low}}, 2/5] \approx [0.01152187, 0.40]$ (Theorems 1 & 2);
   2. $3.81\times$ wider von Neumann nonadditivity $[f_{\mathrm{low}}, f_*)$ (Theorem 1);
-  3. Exact transition at $f = 1/4$, absence of transitions on $(f_{\mathrm{low}}, 1/4) \cup (1/4, 2/5)$, and existence of transitions $f_{\mathrm{tr},1} \in [f_1, f_{\mathrm{low}}]$ and $f_{\mathrm{tr},2} \in [2/5, f_2]$ (Theorem 3);
+  3. Exact transition at $f = 1/4$, absence of transitions on $(f_{\mathrm{low}}, 1/4) \cup (1/4, 2/5)$, and existence of transitions $f_{\mathrm{tr},1} \in [0.00542736130, f_{\mathrm{low}}]$ and $f_{\mathrm{tr},2} \in [2/5, f_2]$ (Theorem 3);
   4. Explicit closed-form rank-2 bounds proving $F(f) < 1$ on all of $(0, 1)$ (refuting $F = 1$ on $[0, 0.004]$), exact canonical-failure proof $F(f) < C(f)$ on all of $(f_2, 1)$, and the complete 4-regime $\le 2$-variable $\mathrm{U}(1)$-covariant upper bound across $[0, 1]$ (Theorem 4).
 - **Remaining open parts:** Rigorous global lower bounds matching the $\mathrm{U}(1)$-covariant upper bound on $(0, f_{\mathrm{low}}) \cup (2/5, 1)$ (in particular, extending canonical optimality from $f_{\mathrm{low}}$ down to $f_1 \approx 0.005428$ and from $2/5$ up to $f_2 \approx 0.598831$, and proving optimality of the symmetry-broken Regimes I, IIIb, and IV on $(0, f_1) \cup (f_2, 1)$).
 
