@@ -1,0 +1,7 @@
+hole geometry verified for lengths 1 through 19
+q 3 path partition functions verified by direct summation
+q 4 path partition functions verified by direct summation
+q 6 path partition functions verified by direct summation
+log bias 0.1 counts [0, 31, 33, 39] max weight error 0.00455377
+log bias 0.01 counts [0, 309, 330, 391] max weight error 0.00115711
+log bias 0.001 counts [0, 3091, 3296, 3912] max weight error 3.77828e-05
