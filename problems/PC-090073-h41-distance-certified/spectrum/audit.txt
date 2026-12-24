@@ -1,0 +1,6 @@
+Classical columns: every 1, 2 and 3-polynomial rank checked
+All row deletions of sizes 0, 1 and 2 checked
+Classical weight schedules through 12: 29898 patterns, 1151 batches, 5721575 probes, 2424084 inserts
+Heavy: direct placements 23023755 triple placements 193231416
+Medium: top-three and anchor constraints checked, candidate visits 34110273
+One free polynomial and one to three outside bits excluded at all eight choices

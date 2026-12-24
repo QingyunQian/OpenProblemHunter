@@ -1,0 +1,83 @@
+w=24 cap=2000000000 batches=5346 Q=2819474008373 C=1996588475035 Q+C=4816062483408
+solver_bloom.cpp: In function ‘void check_pair(const Word&, const Word&, int, bool, bool, Stats&)’:
+solver_bloom.cpp:203:59: warning: unused parameter ‘a_any’ [-Wunused-parameter]
+  203 | void check_pair(const Word &a, const Word &b, int t, bool a_any, bool b_any, Stats &st) {
+      |                                                      ~~~~~^~~~~
+solver_bloom.cpp:203:71: warning: unused parameter ‘b_any’ [-Wunused-parameter]
+  203 | void check_pair(const Word &a, const Word &b, int t, bool a_any, bool b_any, Stats &st) {
+      |                                                                  ~~~~~^~~~~
+README.md: OK
+audit.py: OK
+audit.txt: OK
+checkmixed.py: OK
+checkmixed.txt: OK
+classes.py: OK
+classes.txt: OK
+classical.cpp: OK
+classical.log: OK
+columns.txt: OK
+heavy.txt: OK
+instance.py: OK
+instance.txt: OK
+isd.cpp: OK
+isd.err: OK
+isd.log: OK
+log.md: OK
+mid.cpp: OK
+mid.log: OK
+mk.py: OK
+plan.py: OK
+plan12.txt: OK
+proof.md: OK
+run.sh: OK
+schedule.txt: OK
+small.cpp: OK
+small.log: OK
+three.cpp: OK
+three.err: OK
+three.log: OK
+Classical columns: every 1, 2 and 3-polynomial rank checked
+All row deletions of sizes 0, 1 and 2 checked
+Classical weight schedules through 12: 29898 patterns, 1151 batches, 5721575 probes, 2424084 inserts
+Heavy: direct placements 23023755 triple placements 193231416
+Medium: top-three and anchor constraints checked, candidate visits 34110273
+One free polynomial and one to three outside bits excluded at all eight choices
+H_X total 984 Counter({21: 615, 20: 369})
+small Counter({('excluded', 24): 51, ('excluded', 23): 6})
+mid Counter({('stabilizer', 21): 120, ('stabilizer', 20): 72})
+isd.log supports checked 52
+three.log supports checked 14
+Classical rotation orbits 15 distinct words 615 span 204
+X parity map onto 5 dimensions checked
+X distinct nonzero weight-24 classes 4920 quotient span 1020
+Z parity map onto 5 dimensions checked
+Z distinct nonzero weight-24 classes 4920 quotient span 1020
+PASS H41 logical reduction through weight 24
+=== [1/6] Cyclotomic factorization & algebraic checks ===
+Cyclotomic factorization (x-1)*m1*m2 = x^41-1: both irreducible deg 20, 25575 cycles of length 41
+=== [2/6] Regenerate plan24.txt and verify SHA-256 + coverage + uint64 bounds ===
+plan24.txt SHA-256 verified: 5d6445d6c3145c453b03fa2ee46839c445ea81081d05cb904d48b9a704825b26
+Plan audited: splits=168325 unique_ext=168325 batches=5346 Q=2819474008373 C=1996588475035
+Profiles <=24: 1940380 (w=23: 365040, w=24: 465868)
+Largest query=29545256000 table=2000000000 block=8 half=9
+Max exact uint64 assignment bound per free pair: 1364094355294333636 (< 2^64)
+=== [3/6] Compile both independent C++20 engines & run controls/planted tests ===
+Controls passed for /tmp/tmpzyxbmnwv/solver_bloom: cutoff-12 (28 pairs), known w=24 (excl+collect+owner 1,4), planted 28x3, tie-break ownership, and max_coord=8 boundary
+Controls passed for /tmp/tmpzyxbmnwv/solver_radix: cutoff-12 (28 pairs), known w=24 (excl+collect+owner 1,4), planted 28x3, tie-break ownership, and max_coord=8 boundary
+=== [4/6] Audit records24_bloom.txt, records24_radix.txt, and cross-engine agreement ===
+Dual-engine agreement PASS across 2498 shards and all 28 free pairs!
+  Engine 1 (Bloom, m1, high-pivot): batches=5346 Q=2819474008373 C=1996588475035 matches=102451921765 consistent=102451921765 assignments=149879713965 owned=15 other=1 orbits=15
+  Engine 2 (Radix, m2, low-pivot):  batches=5346 Q=2819474008373 C=1996588475035 matches=102451921765 consistent=102451921765 assignments=149879713965 owned=15 other=1 orbits=15
+  Per-pair canonical orbit counts: {'(0,1)': 3, '(0,2)': 2, '(0,3)': 2, '(0,4)': 1, '(1,2)': 1, '(1,4)': 1, '(1,5)': 1, '(2,3)': 1, '(2,4)': 1, '(3,5)': 1, '(4,7)': 1}
+=== [5/6] Independently verify all C_24 orbits and all 8*C_24 logical classes (X & Z) ===
+Records verified: shards=2498 batches=5346 Q=2819474008373 C=1996588475035 matches=102451921765 consistent=102451921765 assignments=149879713965 owned=15 other=1
+Exact C_24 orbits=15 (zero_ext=0) C_24=615 classical_span=204
+X sector: distinct nonzero weight-24 classes = 4920 (= 8 * C_24), quotient span = 1020
+Z sector: distinct nonzero weight-24 classes = 4920 (= 8 * C_24), quotient span = 1020
+Records verified: shards=2498 batches=5346 Q=2819474008373 C=1996588475035 matches=102451921765 consistent=102451921765 assignments=149879713965 owned=15 other=1
+Exact C_24 orbits=15 (zero_ext=0) C_24=615 classical_span=204
+X sector: distinct nonzero weight-24 classes = 4920 (= 8 * C_24), quotient span = 1020
+Z sector: distinct nonzero weight-24 classes = 4920 (= 8 * C_24), quotient span = 1020
+Corrupted transcript rejection PASS (3/3 rejected)
+=== [6/6] Replay mixed-support quantum reduction (spectrum/run.sh) ===
+PASS PC-090073-certified: d_X = d_Z = d = 24, C_24 = 615, 8*C_24 = 4920 min-weight classes/sector

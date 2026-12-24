@@ -1,0 +1,11 @@
+# Selected computational log
+
+All times below are UTC on 16 December 2026. This is a factual summary of development and execution, with executable scripts and original numerical outputs. A complete native session export is not included.
+
+- 17:51–17:54. Reused the H41 data reconstructed from [the frozen instance](https://github.com/yeon-lee/QEDist/blob/dd6a78c85ea3f3bf9f79601f990e2f3371fbbdc0/examples/catalogue/paper/LS-H41-3X8.json), Git blob 77dd6325af65129633b9d545b81d14ec01fbfc3b. Split the mixed cases into small heavy supports, sparse triples and exact single-row preimages. Direct small and triple searches first targeted weight 23. The initial single-row search handled singleton and pair rows.
+- 17:55–17:59. Wrote two information-set decoders and compiled with GNU g++ 14.2.0 using -std=c++20 -O3 -march=native. The first invocation was ./isd 24 480000 4112308. The second was ./three 24 8000 41288. Their stdout and timing logs are [isd.log](isd.log), [isd.err](isd.err), [three.log](three.log) and [three.err](three.err). The first scans collisions of ordered pairs using one increasing index split, the second uses triples in two halves. Neither run found a lighter word, which supplies no lower bound. Exact search trajectories can depend on the C++ shuffling implementation.
+- 17:59. Independent enumeration of the possible three smallest row sizes detected an uncovered 003 pattern at heavy weight five. Added explicit zero-row enumeration. This left the surviving stabilizer list unchanged.
+- 18:00–18:02. Extended the mixed cutoff to 24, added the 013 case and zero targets at heavy weight six, and reran all cases. Reduced the required independent classical threshold to 13. Checked the single-row injectivity, projected exterior columns, explicit 15 rotation orbits, parity maps and rank of the quotient span.
+- 18:02–18:04. Ran the complete [deterministic reproduction](run.sh) in a temporary directory. All generated data, counters and support checks matched the archived outputs. Python was version 3.12.16. This is a finite computer-assisted proof for expert review.
+
+The 480,000 and 8,000 search iterations are discovery data only. The proof checks all 66 hits directly and makes no statistical inference from a failed search.

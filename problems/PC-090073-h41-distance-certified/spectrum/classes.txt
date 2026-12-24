@@ -1,0 +1,7 @@
+isd.log supports checked 52
+three.log supports checked 14
+Classical rotation orbits 15 distinct words 615 span 204
+X parity map onto 5 dimensions checked
+X distinct nonzero weight-24 classes 4920 quotient span 1020
+Z parity map onto 5 dimensions checked
+Z distinct nonzero weight-24 classes 4920 quotient span 1020
