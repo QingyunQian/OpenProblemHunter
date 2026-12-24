@@ -1,0 +1,2 @@
+SIC block deficits and all residue classes passed
+0.87011484661 < limiting score bound < 0.87011484663
