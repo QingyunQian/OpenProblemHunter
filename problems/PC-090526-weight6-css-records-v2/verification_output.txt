@@ -1,0 +1,44 @@
+=== PC-090526 Independent Verification Suite (v2) ===
+Threads: 64
+[BUILD OK] certify_distance.cpp (C++20+OpenMP) & independent_dfs.c (118 lines, C99 -Wall -Wextra -pedantic clean)
+
+--- 1. Structure, Exact Shift Regeneration, Acyclicity, Automorphism & Self-Duality ---
+[STRUCT+SHIFT OK] code_N512_n504_k42_d20.json: [[504, 42, 20]] (cap N=512), wX=[6], wZ=[6], deg=[5, 6], girth>=6 (c4=0), d2_cycles=0, rk=(231,231), regen=EXACT, Z_21-aut=YES, self-dual=YES, kd^2/n = 100/3 (33.333333) [+1.57% vs #5675, +4.17% vs #3719]
+[CONTROL STRUCT+SHIFT OK] control_N512_n504_k42_d19.json: [[504, 42, 19]], wX=[6], wZ=[6], deg=[5, 6], girth>=6 (c4=0), rk=(231,231), regen=EXACT, Z_21-aut=YES, self-dual=YES, kd^2/n = 361/12 (30.083333)
+
+--- 2. Engine 1: Zero-Symmetry C++20 Certifier (ALL n roots, default stab_prune=1) ---
+[ENGINE 1 RECORD] code_N512_n504_k42_d20.json:
+  CODE n=504 mX=231 mZ=231 rankX=231 rankZ=231 k=42 max_wX=6 max_wZ=6 max_deg=6 w_ub=20 stab_prune=1
+    d_X: EXACT d = 20 (nodes=1240967250, time=21.1331s) witness=[40,93,94,123,145,152,172,219,224,230,233,271,304,318,328,390,399,450,467,480]
+    d_Z: EXACT d = 20 (nodes=1310147731, time=32.1392s) witness=[12,18,34,46,87,101,102,135,158,179,201,215,222,258,286,300,329,375,392,480]
+  SUMMARY [[504,42,20]] d_X=20 d_Z=20 eff=33.3333
+
+--- 3. Engine 1 (--no-stab-prune): Pure Check-Graph Exhaustion (ALL n roots, stab_prune=0) ---
+[ENGINE 1 NO-STAB-PRUNE] code_N512_n504_k42_d20.json:
+  CODE n=504 mX=231 mZ=231 rankX=231 rankZ=231 k=42 max_wX=6 max_wZ=6 max_deg=6 w_ub=19 stab_prune=0
+    d_X: CERTIFIED d >= 20 (nodes=2508004588, time=40.3971s)
+    d_Z: CERTIFIED d >= 20 (nodes=2722389286, time=56.7891s)
+  SUMMARY [[504,42,20]] d_X=20 d_Z=20 eff=33.3333
+
+--- 4. Engine 2: Minimal C99 Dual-Basis Verifier (independent_dfs.c, zero RREF, zero stab prune) ---
+  [ENGINE 2 OK] code_N512_n504_k42_d20.json d_X (verified Z_21-orbit stride=21, 24 roots): NONE w_lim=19 nodes=228387246 roots=24 (32.819s) | FOUND wt=20 nodes=132746599 roots=24 wit=21,174,95,306,221,126,330,482,125,401,154,211,392,452,320,226,96,252,235,469 (23.496s)
+  [ENGINE 2 OK] code_N512_n504_k42_d20.json d_Z (verified Z_21-orbit stride=21, 24 roots): NONE w_lim=19 nodes=254139606 roots=24 (46.967s) | FOUND wt=20 nodes=106690116 roots=24 wit=0,22,90,55,267,363,274,188,317,468,144,189,6,210,380,96,89,167,309,224 (17.839s)
+
+--- 5. Engine 3: Pure-Python Exact Verifier + Optional HiGHS MILP on BB [[72,12,6]] ---
+  [PURE-PYTHON EXACT] BB [[72,12,6]] d_X: ZERO logicals wt<=5 across all 72 roots (nodes=2114, 0.064s)
+  [PURE-PYTHON EXACT] BB [[72,12,6]] d_Z: ZERO logicals wt<=5 across all 72 roots (nodes=2102, 0.059s)
+  [HiGHS MILP EXACT] BB [[72,12,6]] d_X = 6 (status=0, 0.435s)
+
+--- 6. Published BB Calibration & Strengthened Negative Controls (fixing #5803 item 4) ---
+  [CALIBRATION OK] BB [[72,12,6]]: Engine 1 (all 72 roots) d=(6,6), Engine 2 d_X>=6
+  [CALIBRATION OK] Gross [[144,12,12]]: Engine 1 (all 144 roots) d=(12,12), Engine 2 d_X>=12
+  [EXACT d-1=19 CONTROL OK] control_N512_n504_k42_d19.json: Engine 1 exact d=(19,19), Engine 2 exact d_X=19 (zero wt<=18 logicals)
+    CODE n=504 mX=231 mZ=231 rankX=231 rankZ=231 k=42 max_wX=6 max_wZ=6 max_deg=6 w_ub=19 stab_prune=1
+      d_X: EXACT d = 19 (nodes=543847187, time=7.65503s) witness=[41,63,124,138,208,218,230,243,256,276,333,337,377,414,443,447,459,478,503]
+      d_Z: EXACT d = 19 (nodes=837400413, time=14.4557s) witness=[20,56,61,84,146,154,242,251,268,272,275,288,295,356,375,382,409,433,437]
+    SUMMARY [[504,42,19]] d_X=19 d_Z=19 eff=30.0833
+  [PUNCTURED NEG-CTRL OK] q_drop=21 (removed 2 Z-checks, min_deg=4, max_deg=6): EXACT d_X' = 10, d_Z' = 10
+    d_X: EXACT d = 10 (nodes=107087, time=0.00651594s) witness=[36,141,145,168,208,219,235,318,411,495]
+
+Elapsed total: 333.71s
+ALL CHECKS PASSED
