@@ -1,8 +1,8 @@
-# Overlap predictions from zero-field replicas with a finite-size correction and a fixed-field continuation
+# A fourth-order correction for mesoscopic overlap reweighting with explicit finite-volume error
 
-A controlled response construction for both laws, from finite boxes to fixed-field equilibrium. It specifies additional inputs and absolute errors. It does not assume the existence of a unique limiting overlap law.
+I address the finite-volume comparison of a uniform field with a Gaussian random field, for same-field and cross-field overlaps. Predicting fixed-field state changes without exponentially rare input data remains open.
 
-For bounded tests the zero-field overlap array gives a Gaussian prediction with error $`O((\beta h)^4/N)`$, even for growing $`h`$. An explicit first correction uses up to four-spin multi-overlaps and leaves error $`O(((\beta h)^6+(\beta h)^8)/N^2)`$. A second representation by zero-field magnetization-resolved responses covers fixed fields with a total variation guarantee.
+With $u=\beta H$, the Gaussian comparison admits the signed correction $-u^4\sum_i E\partial_i^4 A(ug)/12$ with absolute error bounded by $C_6N|u|^6+C_8N^2|u|^8$. The fixed-field formula is an exact reweighting identity with a conditional interpolation bound.
 
 ## Two functions from one prescription
 
@@ -69,3 +69,19 @@ Thus at fixed $`H`$ take $`N\to\infty`$ with both tolerances tending to zero, or
 [Aguilar-Janita et al.](https://arxiv.org/abs/2610.20491) motivate the comparison with frozen-state RSB. I use gauge symmetry, a Lindeberg replacement of the normalized observable, and exponential-family response. The extra inputs are joint replica data or constrained responses. I do not infer them from the pair histogram.
 
 [Problem card](https://openrsi.foundation/openrsi-physics/#commons/p/PC-6404) · [arXiv 2610.20491](https://arxiv.org/abs/2610.20491)
+
+## Explicit proof of the mixed-point replacement
+
+Fix the disorder for the derivative estimates. Every Gibbs tilt is a probability law, $|F|\le1$ and $|X_i|\le2$. In the joint cumulant with $k$ coordinate entries a term with $j$ blocks has weight $(j-1)!$ and modulus before that weight at most $2^k$. There are at most $(k+1)!\binom{k}{j-1}$ ordered partitions into $j$ nonempty blocks, by cutting a permutation. This also bounds the number of unordered partitions multiplied by $(j-1)!$. Summing gives the uniform derivative bound $4^k(k+1)!\le 100^k(k!)^2=C_k$ for every list of indices. Repeated indices are labeled slots. This argument applies directly to complex tests.
+
+Use the hybrid vector $Z^{(i)}$ with Gaussian coordinates before $i$, zero at $i$, and signs thereafter, all nonzero entries scaled by $u$. In the telescoping sum for sign expectation minus Gaussian expectation, each summand compares adding the sign to adding the normal at the missing coordinate. Independence allows Taylor expansion conditional on the hybrid vector. Terms through degree three cancel. Taylor to degree three bounds the absolute difference by $(1+3)C_4|u|^4/24$ per site. At degree five the only surviving term is the fourth. The fourth moments differ by $1-3=-2$, giving coefficient $-1/12$. Sixth moments give a remainder at most $16C_6|u|^6/720$ per site.
+
+Put $B_i=\partial_i^4 A$. Filling the missing coordinate of $Z^{(i)}$ with a Gaussian changes its expected $B_i$ by at most $C_6|u|^2/2$, by centering and the second derivative remainder. Each remaining sign replacement now uses the degree-three comparison on $B_i$ itself, at cost at most $C_8|u|^4/6$. Thus
+
+$$\left|E B_i(Z^{(i)})-E B_i(ug)\right|\le C_6|u|^2/2+(N-i)C_8|u|^4/6.$$
+
+After multiplication by $|u|^4/12$ and summation, the total remainder is bounded by $(16/720+1/24)C_6N|u|^6+C_8 N(N-1)|u|^8/144$. This proves the advertised constants. Averaging over disorder preserves the inequalities.
+
+## Information cost
+
+The Gaussian target is itself equilibrium in a random field. The single-weight mean-square estimate requires $D\gg e^{2b^2}$ for that guarantee to be useful at growing $b$, and products may demand more. At fixed nonzero intensive field, the magnetization-sector formula tilts the entire zero-field measure by $e^{\beta HM}$. Its kernels near extensive field-selected magnetizations can encode the very internal changes one seeks, even when their zero-field probabilities are exponentially small. The interpolation guarantee is conditional on access to these kernels. It supplies no predictive fixed-field closure from the ordinary overlap array.

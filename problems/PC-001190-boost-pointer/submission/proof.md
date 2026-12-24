@@ -1,8 +1,8 @@
-# A single accelerated pointer distinguishes broken vacuum sectors at every finite acceleration
+# Weak sequential readout of a bounded local one-point function along a boost orbit
 
-An operational test of restoration in a fixed Poincare-invariant broken vacuum beyond a perturbative effective potential.
+Operational accessibility of a bounded local vacuum one-point function along a fixed finite-acceleration orbit where the apparatus fits.
 
-For locally distinguishable vacuum phases with unique translation-invariant vector in each sector, a single pointer receiving weak ordered kicks in a Rindler tube reads the respective local expectation with vanishing back action in the long-run limit. This rules out a finite acceleration threshold for loss of sector distinguishability under the stated hypotheses. It does not rule out probe-specific response thresholds.
+Assume a unique translation-invariant ray per vacuum sector and a bounded local observable with distinct vacuum means. A single pointer with a sequence of weak kicks reads those means with vanishing state disturbance in the stated limit. This gives no general conclusion about transition rates of detectors sensitive to two-point functions.
 
 ## Operational content and hypotheses
 
@@ -33,3 +33,11 @@ Thus the vacuum phases remain distinguishable even by a single ordered readout. 
 [Physics Commons PC-1190](https://openrsi.foundation/openrsi-physics/#commons/p/PC-1190) · [Frozen statement](https://github.com/OpenRSI-Foundation/openrsi-physics/blob/a851eff66c1b9560eb593a9d3864fe82782ea6aa/data/commons/p/59.json)
 
 Background abstract — Symmetry Restoration and Uniformly Accelerated Observers in Minkowski Spacetime (https://arxiv.org/abs/2401.16483)
+
+## Which question this protocol tests
+
+[Unruh and Weiss (1984)](https://doi.org/10.1103/PhysRevD.29.1656) and [Hill (1985)](https://inspirehep.net/literature/213117) already motivate the absence of melting of a vacuum order parameter simply by changing the observer. Covariance fixes the expectation of the transported observable. The local scalar analysis in [arXiv:2401.16483](https://arxiv.org/abs/2401.16483) distinguishes the Rindler-vacuum reference from frame-independent subtraction. Its conclusion for the latter agrees with the fixed-observable premise. [arXiv:2511.03230, Eqs. (23), (24) and Sec. VI](https://arxiv.org/abs/2511.03230) reports scheme-dependent chiral behavior, including restoration at the Unruh relation in one treatment and enhancement in another. An acceleration-dependent subtraction or a different equilibrated state need not represent the same observable in the same vacuum. The argument here does not resolve their gap equations.
+
+The additional statement concerns a **sequence of noncommuting interactions on a single copy**. Equality of the mean of each kick alone gives no bound on the accumulated pointer noise or the disturbance of the field. The discrete boost averaging and ordered-product estimate control both in the weak, long-duration protocol for a bounded one-point observable. No convergence rate uniform in acceleration is assumed.
+
+A stationary transition probe at gap $\omega$ instead samples a switched version of $\int e^{-i\omega s}\langle A(s)A(0)\rangle_c\,ds$. Removing the mean leaves this connected contribution intact. An ergodic limit for the mean does not determine its spectral density at nonzero frequency, its regularity as acceleration varies, or the existence of a threshold for another probe. No such threshold is ruled out by this calculation.

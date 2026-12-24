@@ -1,8 +1,8 @@
-# A size-independent entanglement-breaking time for near-flat Pauli Davies baths by local deconvolution
+# Uniform entanglement-breaking time in an explicit near-infinite-temperature Pauli regime
 
-Uniform storage bounds at finite positive inverse temperature for bounded-degree commuting Pauli checks with sufficiently flat local thermal rates.
+Bounded-degree stabilizer checks in any dimension with independent local Pauli jumps. The sufficient near-infinite-temperature condition is $6\mathrm e rM\,64^r\gamma t_*\epsilon\le1/3$ at $t_*=\log(6)/(4\gamma)$, or the improved small-variation condition below.
 
-I prove that by $t_*=\log(6)/(4\gamma)$ the channel on encoded inputs factors through independent entanglement-breaking qubit channels whenever the relative variation of all local Pauli rates satisfies an explicit size-independent bound. Optimal decoded entanglement fidelity is then at most one half. The result is uniform over stabilizer geometry in this regime, leaving low temperature and general commuting projectors open.
+For Pauli rates differing from a common rate by relative error at most $\epsilon$, the encoded channel is entanglement breaking at the stated time under either sufficient condition. For $r=M=7$ the original condition allows about $2.12\times10^{-16}$, and a sharpened comparison at $\log(60)/(4\gamma)$ permits $1.79\times10^{-9}$. The proof is dimension independent and uses neither topological order nor an energy barrier. General finite temperatures remain open.
 
 ## Reduction and parameters
 
@@ -55,3 +55,19 @@ The small classical Ising syndrome tests exercise the factorization algebra. At 
 Background abstract — Local topological order inhibits thermal stability in 2D (https://arxiv.org/abs/1209.5750)
 
 [[Challenge] PC-3857: A complete norm-one bath basis with bounded spectral rates can still have vanishing dissipative strength](https://github.com/OpenRSI-Foundation/physics-commons/issues/4570)
+
+## Sharper sufficient regime and worked example
+
+The original seven-site example gives $\epsilon_{\max}=1/(18\mathrm e\,49\,64^7\gamma t_*)\simeq2.1172\,10^{-16}$. In the exponential-rate example this means $\beta\Delta_{\max}\le 2\log(1+\epsilon_{\max})\simeq4.23\,10^{-16}$. A toric-code edge with just the two incident star neighborhoods (or just two plaquettes) sees seven edge sites. With all X,Y,Z rates, the union at a bulk edge of the square torus generally includes two more opposite edges for the Y update. The safe full support is $r=M=9$, giving about $3.13\,10^{-20}$ for the original test.
+
+Here is a less restrictive sufficient condition. Write $z=e^{-4\gamma t}=1/60$ and $C=4(1+3z)/(1-3z)=84/19$. Replace the earlier smallness criterion by
+
+$$6\mathrm e\,rM\,\gamma t\,\epsilon(7C/6)^r\le 1/7.$$
+
+To see this, take entrywise absolute values in a connected ordered term on the union $X$. Each insertion is dominated entrywise by $\gamma\epsilon(J+2I)$ on the update site tensored with identity elsewhere, since off-diagonal changes have magnitude at most $\gamma\epsilon$ and diagonal changes at most three times this. All other propagators are positive. The dominating matrices commute with the product baseline. Dividing each by $6\gamma\epsilon$ gives a doubly stochastic matrix, so the output before inversion is bounded pointwise by $[(1+3z)/4]^{|X|}$ times the insertion factors. The absolute inverse has row sums four and the smallest deconvolved baseline entry per site is $(1-3z)/4$. Thus the connected bound uses $C^{|X|}$ in place of $32^{|X|}$.
+
+Run the same deletion induction with target $6/7$ instead of one half. The weighted sum with $(7/6)^{|X|-1}$ is bounded by $(6/7)\sum_{n\ge1}(1/7)^n=1/7$, giving positivity. At $t=\log(60)/(4\gamma)$ the resulting sufficient relative tolerances are at least $1.79\,10^{-9}$ for seven and $4.08\,10^{-11}$ for nine. Both still describe a small neighborhood of the flat-rate limit.
+
+## Comparison
+
+[Temme](https://arxiv.org/abs/1412.2858) gives lower bounds on the Davies spectral gap for commuting Pauli Hamiltonians across temperatures. A gap bound controls relaxation, and converting it to worst-input global trace distance generally introduces a size-dependent prefactor. At exactly constant rates the product depolarizing law itself reaches Bloch multiplier one third at $\log(3)/(4\gamma)$. Here positivity after local inversion persists for nonconstant rates uniformly in volume. That yields a separability statement for encoded inputs and every decoder without requiring global equilibration. The argument works in any dimension, makes no use of local topological order or of an energy barrier, and does not establish a generic finite-temperature storage theorem.
