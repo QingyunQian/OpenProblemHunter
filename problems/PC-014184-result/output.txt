@@ -1,0 +1,6 @@
+T 1.0e-04 b 2.5e-01 saddle/pole 0.0275233
+T 1.0e-04 b 1.0e-04 saddle/pole 55.2209
+T 1.0e-06 b 2.5e-01 saddle/pole 0.00275621
+T 1.0e-06 b 1.0e-06 saddle/pole 551.417
+T 1.0e-08 b 2.5e-01 saddle/pole 0.00027566
+T 1.0e-08 b 1.0e-08 saddle/pole 5513.38
