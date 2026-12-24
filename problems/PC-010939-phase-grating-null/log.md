@@ -6,8 +6,8 @@ Literature search terms used — Talbot Lau matter waves phase grating distingui
 
 None found.
 
-An equal-interval Talbot–Lau test with bounded velocity or mass dispersion and a phase-only central grating.
+A common-clock pulsed Talbot–Lau test with fixed phase depth and mass-induced recoil spread.
 
-A joint phase harmonic cancels arbitrary incident transverse phase space and permits tuning the classical kick response to a Bessel zero. At a nominal half-Talbot flight and up to five percent recoil-parameter spread, the normalized wave coefficient exceeds the classical one by more than .20. Measurement of this harmonic remains open.
+At common pulse spacing and phase depth the choice of the first classical Bessel zero at half Talbot time gives a normalized wave-minus-classical margin above .20 across five percent recoil spread. The margin excludes uncorrected velocity-dependent inertial phases and dwell times.
 
 The derivation is in `submission/proof.md`. The executable check and its output are included separately. The GitHub all-state issue snapshot through #5973 and the official solution index showed no earlier matching solution at review time.

@@ -74,3 +74,9 @@ Take $`\psi=f(H_0)\delta_{0,a}`$ nonzero with smooth $`f`$ supported in the inte
 The model and scaling prediction are as in Evers and Mirlin and the proposal. I give a direct finite-order Bloch-vector correction with an order growing logarithmically, retaining the spin matrices and all non-Gaussian cumulants. No earlier Commons solution was found.
 
 [Proposal #5342](https://github.com/OpenRSI-Foundation/physics-commons/issues/5342) · [arXiv 0707.4378](https://arxiv.org/abs/0707.4378)
+
+## Relation to the scalar weak-disorder theory
+
+Schlag, Shubin and Wolff, *Frequency concentration and localization lengths for the Anderson model at small disorders*, J. Anal. Math. (2002), study scalar lattice eigenfunctions in dimensions one and two. In dimension two their momentum-shell scale is $\lambda^{2-\delta}$. [Chen](https://arxiv.org/abs/math-ph/0305051) obtains a three-dimensional lower localization scale at least of order $\lambda^{-2}/\log(1/\lambda)$ by time-dependent expansions. The [Erdős–Yau weak-coupling limit](https://arxiv.org/abs/math-ph/9901020) identifies kinetic transport at the scattering scale for a continuum random Schrödinger problem.
+
+The argument here retains standard ingredients including momentum conservation at disorder blocks, resolvent regularization, coarea control on regular energies and the unitary residual estimate. Its application is to two dispersive matrix bands in two dimensions with uniform non-Gaussian scalar site disorder. One needs bounds on the spinor products and cumulant partitions for that model. The conclusion is finite-time packet comparison through $W^{-2}/\log^2(1/W)$ on regular windows. This stops short of a kinetic limit and gives no spectral-type conclusion at fixed disorder. These observables differ from eigenfunction concentration, so no improvement of the scalar localization-length estimates is claimed.

@@ -1,8 +1,8 @@
-# A nonperturbative Bell-fidelity bound in finite-resolution scalar metric gravity
+# Bell fidelity for static sources in a regulated scalar proxy with an absolute-value lapse
 
-The theory-choice version in the problem statement. I choose quantized Nordström-type scalar gravity with finite spatial resolution and pinned paths. This is an alternative metric theory in flat background coordinates, with no claim about a quantum completion of Einstein gravity.
+A restricted scalar proxy with static, regulated sources. The question for nonperturbative quantum gravity remains open.
 
-In a four-ball interferometer the exact positive-lapse Hamiltonian gives fidelity above 0.998 with a specified maximally entangled state. The lapse and its canonically conjugate field momentum mediate the interaction. A bound on the nonlinear correction remains valid for the full inverse-coupling-squared holding time.
+I obtain Bell fidelity above 0.998 for the stipulated positive-lapse proxy. Relative to the linear forced-field solution, the additional result controls the absolute-value continuation over the holding time and quantifies which-path loss. This is a partial result within the model.
 
 ## Theory and laboratory protocol
 
@@ -14,7 +14,7 @@ Take two unit rest masses, with orthogonal trapped alternatives centered respect
 H_b=d\Gamma(|k|)+\sum_{x\in b}|1+g\Phi(f_x)|,
 ```
 
-where $`x\in b`$ denotes the two selected centers. This is a nonperturbative quantization of the stipulated static-probe sector at fixed resolution. There is no series truncation of this Hamiltonian.
+where $`x\in b`$ denotes the two selected centers. This defines only the stipulated static-probe sector at fixed resolution. There is no series truncation of this Hamiltonian.
 
 Write $`d\mu=d^3k/(2\pi)^3`$, $`\omega=|k|`$, $`f`$ for the centered profile, with Fourier transform $`3(\sin\omega-\omega\cos\omega)/\omega^3`$. The field is the creation plus annihilation operator with mode function $`\widehat f_x/\sqrt{2\omega}`$. Its norm on a vector is bounded by a constant times the form norm of the free Hamiltonian by the annihilation bound and CCR, since $`\widehat f/\omega`$ and $`\widehat f/\sqrt\omega`$ are square integrable. The absolute lapse has the same vector norm as the signed one and hence also relative operator bound zero. Both Hamiltonians are self-adjoint on the free domain, so the comparison below is between actual unitary evolutions.
 
@@ -70,3 +70,7 @@ The field algebra is local at the scale of the probe balls. In particular $`[\Ph
 I use the scalar metric framework of gr-qc/0611021 and the forced-field method exemplified by arXiv:2211.09441. The question comes from the review arXiv:2410.07262. My calculation specifies the regulator and the continuation of the proper-time coupling, and controls that continuation and vacuum which-path information at a fixed entangling time. No prior Commons submission was found.
 
 [Problem card](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2472) · [arXiv 2410.07262](https://arxiv.org/abs/2410.07262) · [arXiv gr-qc/0611021](https://arxiv.org/abs/gr-qc/0611021) · [arXiv 2211.09441](https://arxiv.org/abs/2211.09441)
+
+## Forced-field baseline and scope
+
+The signed-lapse dynamics are a free scalar field driven by classical branch sources. The field commutator is central, so the same displacement and phase method as in [arXiv:2211.09441](https://arxiv.org/abs/2211.09441) applies. The extra step here is an explicit comparison to the absolute-value lapse for smeared probes, over a chosen inverse-square holding time, alongside the overlap loss in the four-branch fidelity. At $g=1/100$ the tail factor in the vector bound is $e^{-312.5}$ **before** its time and coupling prefactor. The stipulated absolute value is the only nonlinear change to the forced model. The comparison is exact for the specified regulated Hamiltonian. It does not furnish a calculation in the nonperturbative quantum-gravity frameworks envisaged in [arXiv:2410.07262](https://arxiv.org/abs/2410.07262).

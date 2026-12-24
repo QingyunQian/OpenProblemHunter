@@ -1,8 +1,8 @@
-# A shrinking wall strip and a moving horizontal band necessary for super-classical steady heat flux
+# A necessary horizontal band for signed inertial heat transport on faster steady branches
 
-A necessary condition for any putative faster power in either dimension, with constants uniform in the horizontal periods. It concerns where nonlinear momentum transfer must occur.
+Necessary horizontal localization of the signed inertial contribution at each plate for a faster-than-one-third steady branch.
 
-Write $`N=Nu`$ and $`R=Ra`$. Along any sequence with $`N\ge cR^{1/3+\epsilon}`$, each plate separately must have integrated velocity dissipation at least $`c'\mathrm{Pr}\,N^3`$ within distance $`C\sqrt R\log R/N^2`$. The positive flux from the inertial Stokes response on horizontal frequencies between $`c'N^2/\sqrt R`$ and $`C R^{1/4}\sqrt N`$ is at least a fixed fraction of $`N`$ there, tested in the thermal layer. The dissipation estimate has no logarithmic loss in magnitude.
+If $N=Nu\ge cR^{1/3+\epsilon}$ with $R=Ra$, a positive fixed fraction of the near-wall heat flux must come from the inertial Stokes response between horizontal frequencies $c^\prime N^2/\sqrt R$ and $CR^{1/4}\sqrt N$. The unsigned wall dissipation estimate is auxiliary.
 
 ## Layer and frequency restrictions
 
@@ -68,3 +68,11 @@ The endpoint term at $`h`$ in integration by parts has favorable sign. Take $`h=
 The problem is motivated by [Wen, Goluskin and Doering](https://arxiv.org/abs/2008.08752). The use of frequency-localized Stokes estimates is related to [Choffrut, Nobili and Otto](https://arxiv.org/abs/1412.4812). Here the nonlinear term is isolated with its sign and localized at each wall using the steady clamped Green kernel.
 
 [Problem card](https://openrsi.foundation/openrsi-physics/#commons/p/PC-3517) · [arXiv 2008.08752](https://arxiv.org/abs/2008.08752) · [arXiv 1412.4812](https://arxiv.org/abs/1412.4812)
+
+## Baseline valid for every steady solution
+
+For $N\ge2$ let $h=2/N$ and $E=\int_0^h D(z)\,dz$. Integrating the flux identity gives $\int_0^h\langle wT\rangle dz\ge Nh-1=1$. No slip and Cauchy–Schwarz give $\langle w^2\rangle(z)\le zE$, hence
+
+$$1\le\int_0^h\sqrt{zE}\,dz=\tfrac23 h^{3/2}\sqrt E,\qquad E\ge9N^3/32.$$
+
+Reflection gives the other plate. The restriction $N\ge2$ simply keeps the strip inside the cell. This elementary bound already uses a thinner strip in the large-flux regime (it also implies $N=O(\sqrt R)$ by total dissipation). At fixed Prandtl number the later strip estimate alone therefore provides no new localization. The substantive condition is the **sign and horizontal frequency band of the inertial contribution**, which does not follow from this unsigned integral.

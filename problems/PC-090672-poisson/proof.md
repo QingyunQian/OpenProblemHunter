@@ -2,7 +2,7 @@
 
 Milestone 1, $`0<\alpha<1/2`$, all admissible baths. I obtain the limiting Laplace functional without any gap hypothesis. Identifying it with unit Poisson for every noncommuting bath is still open.
 
-The conditional limit is a Poisson process of clusters with multiplicities at $`x`$ and $`-x`$, mixed over the disorder. Unit Poisson is equivalent to absence of exact limiting collisions in every finite signed family driven by common subsequent signs. This includes a sufficient finite-size criterion involving both differences and sums, and proves (P) for all commuting baths in this range.
+The conditional limit is a Poisson process of clusters with multiplicities at $`x`$ and $`-x`$, mixed over the disorder. Unit Poisson is equivalent to absence of exact limiting collisions in every finite signed family driven by common subsequent signs. This includes a sufficient finite-size criterion involving both differences and sums, and proves (P) only for commuting baths in this range, a mild extension of the independent-spin case in [Sec. 1.4, Eq. (9)](https://arxiv.org/abs/2506.13511).
 
 ## The law
 
@@ -97,3 +97,7 @@ For $`[H_B,X_1]=0`$ one can instead label by the bath eigenvector and the single
 [My earlier #5564](https://github.com/OpenRSI-Foundation/physics-commons/issues/5564) concerned localization, not (P). I use the sorted labelling of De Roeck and Hannani and the truncation suggested in the proposal. The new steps are the signed family limit, removal of late collisions in mean, and the rank argument with exponentially many interacting prefixes.
 
 [Proposal #5276](https://github.com/OpenRSI-Foundation/physics-commons/issues/5276) · [arXiv 2506.13511](https://arxiv.org/abs/2506.13511)
+
+## Scope of the commuting example
+
+When $[H_B,X_1]=0$, $X_1$ is conserved. In a common eigenbasis the Hamiltonian is a direct sum of independent-spin Hamiltonians shifted by bath eigenvalues. The two eigenvalues of each single-spin term are $\pm\sqrt{h_r^2+\alpha^{2(r-n_B)}g_r^2}$ because the Pauli terms anticommute and the bath sign squares to one. De Roeck and Hannani [Sec. 1.4, Eq. (9)](https://arxiv.org/abs/2506.13511) already note Theorem 2 for their free-prime Hamiltonian. The commuting case here is a mild extension of that case. Only the cluster description and collision criterion are asserted for the general bath. Proving absence of those collisions for an interacting, noncommuting bath remains open.
