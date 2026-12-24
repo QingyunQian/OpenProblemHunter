@@ -1,0 +1,1 @@
+overlap 0.09325360 coherence 1.783020 lower gain 11.10598
