@@ -1,0 +1,7 @@
+d 2 real rank 4 LS count 2 counterexample rank 2
+d 3 real rank 10 LS count 5 counterexample rank 4
+d 4 real rank 18 LS count 9 counterexample rank 7
+d 5 real rank 28 LS count 14 counterexample rank 11
+d 6 real rank 40 LS count 20 counterexample rank 16
+d 7 real rank 54 LS count 27 counterexample rank 22
+d 8 real rank 70 LS count 35 counterexample rank 29

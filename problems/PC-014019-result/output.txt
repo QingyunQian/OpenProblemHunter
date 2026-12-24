@@ -1,0 +1,3 @@
+pairs 6561 passing 225
+products on normalized vertices ['0', '0']
+products on normalized vertices ['1/4', '1/4']
