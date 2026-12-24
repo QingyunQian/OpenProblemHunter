@@ -59,34 +59,44 @@ Nonnegative means a bound and zero means consistency. For a change of retained s
 ## Details of the stopped-word calculation
 
 Let $`q`$ be the original generator and $`e_i=-q_{ii}`$. The intensity of a specific excursion $`(i_0,\ldots,i_m)`$ from retained to retained with omitted interior is
-$
- \pi_{i_0}q_{i_0 i_1}\prod_{j=1}^{m-1}q_{i_j i_{j+1}}/e_{i_j}.
-$
+
+```math
+\pi_{i_0}q_{i_0 i_1}\prod_{j=1}^{m-1}q_{i_j i_{j+1}}/e_{i_j}.
+```
+
 Every original jump occurs in just one excursion in a stationary bi-infinite realization. The product of the forward and reverse branching denominators cancels in the ratio. Summing intensities for distinct endpoints gives exactly $`f_{i_0 i_m}`$, including all loops through omitted states. Excursions returning to their own starting site are one class per site with the same total intensity in reverse. All excursions have finite expected length by finiteness and irreducibility. Thus grouping excursions is a direct application of log-sum on finite-mass measures. The equality case holds when within each class the ratios coincide, including on the returning classes.
 
 Now write $`Q=q^{\rm tr}`$ and $`e'_i=-Q_{ii}`$. Let $`\Gamma_n`$ consist of the finite oriented paths $`\gamma=(i_0,\ldots,i_m)`$ whose first and last edges cross labels and which have exactly $`n`$ crossings. For $`n=1`$ this is one edge. With $`\ell`$ denoting the region map, put $`r_S=\sum_{\ell(i)\ne\ell(j)} f_{ij}`$. On $`\Gamma_n`$ define
-$
- P_n(\gamma)=\frac{f_{i_0 i_1}}{r_S}
+
+```math
+P_n(\gamma)=\frac{f_{i_0 i_1}}{r_S}
    \prod_{j=1}^{m-1}\frac{Q_{i_j i_{j+1}}}{e'_{i_j}},
  \qquad P_n^-(\gamma)=P_n(\gamma^R).
-$
+```
+
 The first law is normalized since it selects a stationary crossing by intensity and stops when crossing $`n`$ occurs, almost surely. Reversal is a bijection of this same countable set. The compressed label word $`Y`$ commutes with reversal, because consecutive equal labels are collapsed without attaching durations. Its first letter here is the pre-crossing letter. Event stationarity makes its marginal the same Palm word law as starting with the preceding recorded mark. Direct cancellation gives
-$
- A(\gamma)=\log(P_n(\gamma)/P_n^-(\gamma))
+
+```math
+A(\gamma)=\log(P_n(\gamma)/P_n^-(\gamma))
  =\sum_{j=0}^{m-1}\log(f_{i_j i_{j+1}}/f_{i_{j+1} i_j}).
-$
+```
+
 Indeed the intermediate exit rates agree on both paths, and stationary weights telescope. The mean contribution from each crossing is $`C/r_S`$. To count an internal edge $`ij`$, allocate every occurrence to the last crossing strictly before it. Each receives exactly one allocation. Equivalently count over a long stationary time interval, divide by the crossing count, and use the ergodic theorem. The two boundary intervals have negligible mean contribution because all hitting times here have exponential tails. Hence each complete gap contains $`f_{ij}/r_S`$ such occurrences on average, and there are precisely $`n-1`$ gaps. Thus $`\mathbb E A=(nC+(n-1)I)/r_S`$.
 
 For a label word $`y`$ put $`p_y=P_n(Y=y)`$ and $`q_y=P_n^-(Y=y)=p_{y^R}`$. On its fibre write $`P_n=p_y P_{n|y}`$ and $`P_n^-=q_y P_{n|y}^-`$. Splitting the logarithm and summing gives
-$
- \mathbb E A
+
+```math
+\mathbb E A
  =D_{n+1}+\sum_y p_y D(P_{n|y}\Vert P_{n|y}^-)
  =D_{n+1}+c_n.
-$
+```
+
 At $`n=1`$ this gives $`r_S D_2=C-r_S c_1`$ since $`D_1=0`$. At $`k\ge2`$ subtraction gives
-$
- r_S(D_{k+1}-D_k)=C+I-r_S(c_k-c_{k-1}).
-$
+
+```math
+r_S(D_{k+1}-D_k)=C+I-r_S(c_k-c_{k-1}).
+```
+
 Subtracting from the microscopic rate gives the two deficits stated above. Neither uses a convergence assumption on finite-memory increments.
 
 ## A graph test for loss of the full sequence rate
@@ -103,9 +113,11 @@ Two paths reading the same reduced label word can be synchronized this way, inte
 **Sufficient for strict loss.** Suppose a nonzero-weight cycle lies in a component meeting the diagonal. Go from a diagonal vertex to that cycle, traverse it, and return by the inverse access path. This gives two microscopic paths with identical endpoints and identical reduced label word but different affinities. Pad both identically at each end so the first and last edges are fixed crossing edges separated by some $`d\ge1`$ gaps. Such padding exists by connectivity and bidirectionality. Conditioning on these boundary edges and on the label word, both lifts have positive probability, and the two conditional laws disagree because their likelihood ratios differ.
 
 In detail, in a block of $`n`$ crossings reveal the microscopic oriented edges at positions $`1,1+d,1+2d,\ldots`$ within the block and also the last edge. Given all these edges and all observed labels, the interiors of the resulting bridges are independent under each law. This follows by factoring the displayed product for $`P_n`$ or $`P_n^-`$ at the specified edges. The stopping and label conditions restrict each bridge separately. For the reversed law the bridge factors are read backwards, with the same fixed boundary data reversed. Boundary factors cancel in conditional probabilities. Each complete $`d`$-gap bridge therefore contributes the same positive **mean** conditional KL $`\delta`$ by Palm stationarity and the padded example of positive probability. The chain rule first revealing the specified edges gives
-$
- c_n\ge\lfloor (n-1)/d\rfloor\delta .
-$
+
+```math
+c_n\ge\lfloor (n-1)/d\rfloor\delta .
+```
+
 Thus $`\limsup_n r_S D_{n+1}/n<\sigma_T`$. If every component meets the diagonal these two tests are exhaustive. I make no converse claim for a discrepant cycle confined to a disconnected off-diagonal component.
 
 This distinction matters in the example below. A guarantee for full sequence information need not hold for an increment at a fixed order.

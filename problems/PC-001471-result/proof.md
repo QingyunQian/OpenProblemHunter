@@ -17,14 +17,18 @@ Put $`M=E/\operatorname{im}G`$. A finite cluster $`v`$ is nontrivial if its clas
 ## From gauged multipole data to the lattice module
 
 Here is the explicit dictionary when the inputs are given as the invariant derivatives of a gauged polynomial shift, rather than as a list of charge moves. Write $`\theta_b(x)`$ for independent local gauge parameters on the matter species in a cell. Replace each invariant derivative in the gauge variation of the gauge potentials by its specified finite-difference stencil, including all length factors and lattice offsets **before** condensation. Use the primitive compact normalization, in which the variation reads
-$
- \delta a_\alpha(x)=\sum_{b,u}d_{\alpha b}(u)\theta_b(x+u),
+
+```math
+\delta a_\alpha(x)=\sum_{b,u}d_{\alpha b}(u)\theta_b(x+u),
  \qquad d_{\alpha b}(u)\in\mathbb Z .
-$
+```
+
 The phase acquired by $`\exp(i a_\alpha(x))`$ is the exponential of this variation. Thus its charge at $`x+u`$ is $`d_{\alpha b}(u)`$ up to an overall sign convention. Equivalently insert this variation in the Gauss generator $`\sum_{\alpha,x}E_\alpha(x)\delta a_\alpha(x)`$ and collect the coefficient of each independent $`\theta_b(y)`$. It is $`\sum_{\alpha,u}d_{\alpha b}(u)E_\alpha(y-u)`$. Raising $`E_\alpha(x)`$ by one gives precisely that charge column. In the convention encoding a charge at $`y`$ by $`X^y`$ one therefore has
-$
- G_{b\alpha}(X)=\sum_u d_{\alpha b}(u) X^u \pmod p .
-$
+
+```math
+G_{b\alpha}(X)=\sum_u d_{\alpha b}(u) X^u \pmod p .
+```
+
 This is the adjoint of the parameter-to-field difference map in configuration space. No second reversal of powers is needed with the displayed definition of $`u`$. Multiplication of compact operators adds the columns. A charge-$`p`$ condensate adds $`p`$ times each screened generator before passage to the quotient. If the microscopic compact variables admit only a specified sublattice of shifts, first compose with its generating matrix, and append any other allowed local screening columns. This derives the input to the tests from the effective gauge variations and the specified lattice compactification. A mere continuum Taylor symbol without this information does not fix a prediction at lattice scales.
 
 ## Tests
@@ -76,16 +80,20 @@ All tests involve finite algebra. For example after primary decomposition, on a 
 ## Applying both separation tests to the posing paper
 
 Take the degenerate $`(1,1)`$ case of Gromov, arXiv:1812.05104, Eqs. (61), (64)–(65), Fig. 6 and Eqs. (108)–(110). In unit lattice normalization write $`D=\partial_x+\partial_y`$. The invariant derivatives are $`D,\partial_xD,\partial_yD`$. The forward differences in the charge-column convention above give $`L=X+Y-2`$, $`(X-1)L`$, $`(Y-1)L`$. Reducing all three at charge-three condensation gives
-$
- H_1=1+X+Y,\quad
+
+```math
+H_1=1+X+Y,\quad
  H_2=X^2+XY+2Y+2,\quad
  H_3=Y^2+XY+2X+2.
-$
+```
+
 These agree with the paper's displayed charge patterns. The second and third are multiples of the first and $`H_1^2=H_2+H_3`$ in characteristic three. Hence the **full** image ideal is $`(1+X+Y)`$. For the charge sector of this realization
-$
- M=\mathbb F_3[X^{\pm1},Y^{\pm1}]/(1+X+Y)
+
+```math
+M=\mathbb F_3[X^{\pm1},Y^{\pm1}]/(1+X+Y)
  \simeq\mathbb F_3[X,X^{-1},(1+X)^{-1}] .
-$
+```
+
 This is a domain, with the only associated prime $`(1+X+Y)`$ in the original ring. For $`X^iY^j=1`$, substitution gives $`X^i(-1-X)^j=1`$. Orders at $`0`$ and $`-1`$ give $`i=j=0`$. Both tests 2 and 3 pass. No product of nontrivial translation differences kills the unit class. As a check, acting with the first field with coefficients $`H_1^{3^k-1}`$ leaves charges precisely at $`(0,0),(3^k,0),(0,3^k)`$. There are $`6^k`$ occupied process sites since each ternary digit selects one of the six nonzero terms of $`H_1^2`$ without a carry. By contrast reducing the same integer stencils at two gives the image $`(X+Y)`$, containing $`XY^{-1}-1`$. Here test 1 alone holds. This comparison uses the same compact normalization throughout.
 
 ## Examples and modulus
