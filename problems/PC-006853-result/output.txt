@@ -1,0 +1,4 @@
+periodic X-cube 4 qubits 192 logical qubits 21 cleanable offsets 2
+periodic X-cube 6 qubits 648 logical qubits 33 cleanable offsets 3
+periodic X-cube 8 qubits 1536 logical qubits 45 cleanable offsets 4
+periodic X-cube 9 qubits 2187 logical qubits 51 cleanable offsets 4
