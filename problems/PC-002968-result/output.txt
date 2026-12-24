@@ -1,0 +1,3 @@
+loglog R 10 unit net scale squared over spectral floor 0.00211679
+loglog R 20 unit net scale squared over spectral floor 7.1314e-06
+loglog R 40 unit net scale squared over spectral floor 1.61883e-10
