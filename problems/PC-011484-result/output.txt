@@ -1,0 +1,2 @@
+q=1/20 floor x 10^10 between 24703129796 24703129797
+175 killed chains checked, active moment bounds 49
