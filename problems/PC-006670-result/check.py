@@ -1,0 +1,31 @@
+def check(value):
+    if not value: raise ArithmeticError("test failed")
+
+from math import sqrt,exp,sinh,cosh,cos,sin,pi
+import cmath
+def widths(t,M=60000):
+ # a=m=c=1, beta=4, variance 1 spatial probe
+ U=2+0j
+ B=2.
+ for j in range(M):
+  h=(j+.5)*pi/(2*M)
+  w=2*sin(h)
+  x=w*t
+  f=cos(h)**2/(w*M)
+  s=sinh(2*w)
+  U+=f*complex(cosh(2*w)*2*sin(x/2)**2/s,sin(x))
+  B+=f*2*(sinh(w)**2+sin(x/2)**2)/s
+ return U,B
+def ratio(u,t,U,B):
+ return (cmath.sqrt(B/U)*cmath.exp(.5*(t*u)**2*(1/B-1/U))).real
+for t in (20,80,320,1280):
+ U,B=widths(t)
+ print(t,round(U.real-t/4,6),round(U.imag,6),round(B-t/4,6))
+ for v in (.4,sqrt(pi/8),.9):
+  print(round(v,4),round(ratio(v,t,U,B),7),round(cos(4*v*v),7))
+check(abs(U.imag-.5)<1.e-5 and abs(U.real-B)<1.e-5)
+c=B-t/4
+check(abs(t*ratio(sqrt(pi/8),t,U,B)-(1+4*pi*c))<.55)
+for u in (.4,.9):
+ check(abs(ratio(u,t,U,B)-cos(4*u*u))<.012)
+print('node test',round(t*ratio(sqrt(pi/8),t,U,B),5),round(1+4*pi*c,5))

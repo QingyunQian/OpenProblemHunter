@@ -1,0 +1,23 @@
+{
+  "problem": "PC-6670",
+  "items": [
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 559,
+      "command": "cat >next25/sources-6670.json <<'\"'ENDDATA'\n[\n  {\n    \\\"url\\\": \\\"https://arxiv.org/abs/2605.19450\\\",\n    \\\"heading\\\": \\\"[2605.19450] Planckian dissipation from classical hydrodynamics\\\"\n  }\n]\nENDDATA\nrr 'cat >next25/sources-6670.json' <next25/sources-6670.json\""
+    },
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 7031,
+      "command": "srv [cpu] '\"'cd [task directory]; export OPENBLAS_NUM_THREADS=1; nice -n 15 bash -se' <<'SERVER'\ncd next25\ntest -s 6670.events;python3 assemble.py build 6670\nSERVER\n\"",
+      "output": {
+        "text": "6670 -IB 20 2.153046 0.499869 2.154561\n0.4 0.9812157 0.8020958\n0.6267 0.7842413 0.0\n0.9 0.0340719 -0.9951619\n80 2.154449 0.500104 2.15461\n0.4 0.8827535 0.8020958\n0.6267 0.306303 0.0\n0.9 -0.9237705 -0.9951619\n320 2.154641 0.500002 2.154617\n0.4 0.8262415 0.8020958\n0.6267 0.0850765 0.0\n0.9 -1.0163384 -0.9951619\n1280 2.154614 0.500001 2.154616\n0.4 0.8084084 0.8020958\n0.6267 0.0217677 0.0\n0.9 -1.003467 -0.99516\n6670 -IOB 20 2.153046 0.499869 2.154561\n0.4 0.9812157 0.8020958\n0.6267 0.7842413 0.0\n0.9 0.0340719 -0.9951619\n80 2.154449 0.500104 2.15461\n0.4 0.8827535 0.8020958\n0.6267 0.306303 0.0\n0.9 -0.9237705 -0.9951619\n320 2.154641 0.500002 2.154617\n0.4 0.8262415 0.8020958\n0.6267 0.0850765 0.0\n0.9 -1.0163384 -0.9951619\n1280 2.154614 0.500001 2.154616\n0.4 0.8084084 0.8020958\n0.6267 0.0217677 0.0\n0.9 -1.003467 -0.99516\n",
+        "truncated": false
+      }
+    }
+  ]
+}
