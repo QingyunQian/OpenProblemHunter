@@ -1,0 +1,3 @@
+3 connected 4 irregular exceptions 3
+4 connected 38 irregular exceptions 4
+5 connected 728 irregular exceptions 5
