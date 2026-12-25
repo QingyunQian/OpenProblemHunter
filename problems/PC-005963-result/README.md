@@ -4,9 +4,9 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 [Optimal phase sensitivity and loss tolerance of hybrid one-axis-twisting and QND free-electron spin squeezing](https://openrsi.foundation/openrsi-physics/#commons/p/PC-5963)
 
-**Full solution**. Exact local phase-information optimization on a specified finite-control device, with electron loss, finite-resolution photon readout, erasure, and electron counting errors. I answer the phase-uncertainty branch.
+**Full solution**. Four incident electrons, a specified finite control library, a compensated exit rotation, finite-resolution photon readout, erasure, and electron loss and counting errors. I give local information and shot-noise transmission thresholds.
 
-At 90 percent electron transmission, 90 percent photon efficiency and 1 percent bit errors, the best joint information is 6.607004, versus 5.882732 for twisting and 4.415047 for QND alone. Both stages are active at the optimum. With larger losses the optimized hybrid can instead turn off QND. All comparisons are rational before display rounding.
+At 90 percent electron transmission and photon efficiency with one percent bit errors, the refined library gives joint Fisher information 6.632287 versus 6.580246 for twisting and 4.470210 for QND. The hybrid information gain over twisting is only about 0.79 percent. Strict advantage holds for photon efficiencies from 0.87 to 1 at this transmission and noise, and fails at 0.86. The hybrid and twist-only shot-noise thresholds are identical, bracketed by 0.73113 and 0.73114 in transmission. QND alone crosses between 0.82790 and 0.82791. These results concern the stated four-electron device.
 
 This is an existence and device-specific optimization result. It does not optimize arbitrary continuous hardware or claim a universal transmission threshold. The photon readout is a binary pointer with heralded erasure. The sensitivity is local about a calibrated bias point and uses repeated independent four-electron groups.
 
