@@ -17,6 +17,8 @@ The label at zero is held over from the stationary past. In particular $`v`$ is 
 * A placement test gives the stronger (3), $`\sigma\ge 2j^2/v`$. For finite networks the test is necessary and sufficient for the pathwise representation used in this proof. The **lower envelope at every prescribed nonzero $`j`$ and positive $`v`$** in this class is exactly $`2j^2/v`$, even requiring genuine arbitrary-length memory and direction-dependent times.
 * For inertia there is also a long-time version with a kinetic correction and an example of exact uncorrected equality.
 
+**Supplement.** [Equation (5) and the single-pair counterexample](counterexample.md) strictly improve (2) for positive variance and show why (3) needs a hypothesis even on a 40-state even-variable network.
+
 These results concern label-pair currents. No renewal hypothesis on the record, independence of direction and time, or reversal symmetry of the recording rule is used. Bounds are zero for zero numerator and interpreted by continuity with positive numerator and vanishing denominator.
 
 ## 1. A finite-window relation without a Markov assumption on the data

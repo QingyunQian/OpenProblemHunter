@@ -4,9 +4,9 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 ## Sharp milestone precision at fixed mean and variance with unbounded memory
 
-**Full solution.** I derive a finite-window entropy bound including parity reversal, a long-time bound at arbitrary separated milestones using the observed second interval moment, and the sharp bound σ ≥ 2j²/v under a checkable placement condition. The latter is optimal at every prescribed nonzero current rate j and positive variance rate v, even with unbounded memory and direction-dependent holding times. I also give an inertial kinetic correction.
+**Full solution.** I derive a finite-window entropy bound including parity reversal, a stronger family of long-time bounds at arbitrary separated milestones using the observed second interval moment, and σ ≥ 2j²/v under a placement test. The last bound is optimal at each nonzero j and positive v in that class, even with unbounded memory and direction-dependent times. Without the test a single pair in a 40-state bidirected network with three connected milestone sets gives 2j²/(vσ) > 1.0296. I also give an inertial kinetic correction.
 
-The sharpness claim is for the long-time bound with the placement test. The general placement bound uses an additional measurable interval statistic. The inertial versions require the parity or kinetic input stated in the proof. Code is supplementary and expert review is requested.
+The sharpness claim concerns the placement test. See counterexample.md for the strict improvement of the general clock bound and an exact rational counterexample to dropping the test. The inertial versions require the parity or kinetic input stated in the proof.
 
 [Argument](proof.md) · [Method](log.md) · [Dated research record](trace/activity.jsonl)
 

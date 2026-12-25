@@ -89,3 +89,39 @@ for t, q, e, f in product([2, 5, 9], [2, 3, 5], [-1, 0, 1], [-1, 0, 1]):
     assert 2*z*atanh(z) <= (2*p-1)*log(q)+1e-12
     assert isclose(2*(2*p-1)*atanh(2*p-1), (2*p-1)*log(q))
 print("81 finite-window comparisons checked")
+
+# A pendant site at x=12 resets the last label. Test both separated and connected labels.
+def counterexample(link):
+    graph = {i:[((i+1)%39,7),((i-1)%39,5)] for i in range(39)}
+    graph[12].append((39,1))
+    graph[39]=[(12,1)]
+    marks={0:0,39:2}
+    marks.update({x:[1,0,2][(x-24)%3] for x in range(24,39)})
+    if link:
+        for label in range(3):
+            a=sorted(i for i in marks if marks[i]==label)
+            for x,y in zip(a,a[1:]):
+                graph[x].append((y,link))
+                graph[y].append((x,link))
+    j,v,w=augmented(graph,marks)
+    # log(7/5) = 2 atanh(1/6). Enclose by rationals.
+    t=Q(1,6)
+    m=16
+    lo=2*sum(t**(2*i+1)/(2*i+1) for i in range(m))
+    hi=lo+2*t**(2*m+1)/((2*m+1)*(1-t*t))
+    s0=Q(39,20)*lo
+    s1=Q(39,20)*hi
+    # Independent committor formula for the hidden 0-to-24 segment.
+    def geom(k):
+        return sum(Q(5,7)**i for i in range(k))
+    assert j==Q(1,20)*(geom(24)/(geom(24)+geom(12)**2/7)-5)
+    assert Q(-21628,100000)<j<Q(-21627,100000)
+    assert Q(13846,100000)<v<Q(13848,100000)
+    assert Q(65612,100000)<s0<s1<Q(65613,100000)
+    R=2*j*j/v
+    assert Q(6755,10000)<R<Q(6757,10000)
+    print('link',link,'j %.11f v %.11f W %.11f sigma %.11f 2j^2/v %.11f ratio %.10f'%(j,v,w,s1,R,R/s1))
+    assert 2*j*j/(v+j*j*w)<s0
+    return R/s1
+for link in (0,Q(1,100000)):
+    assert counterexample(link)>Q(10296,10000)
