@@ -1,0 +1,10 @@
+XX-YY fractional 9.47485e-19
+XY fractional 9.47485e-19
+XZ fractional 2.25939e-18
+YZ fractional 2.16221e-18
+TX fractional 2.04074e-18
+TY fractional 2.06503e-18
+TZ fractional 3.88712e-18
+TT semiannual gain 1.61963e-06
+boost 0.002 TT combination 2.5333432
+boost 0.001 TT combination 2.5333358
