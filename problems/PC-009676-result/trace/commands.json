@@ -1,0 +1,23 @@
+{
+  "problem": "PC-9676",
+  "items": [
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 503,
+      "command": "cat >next25/sources-9676.json <<'\"'ENDDATA'\n[\n  {\n    \\\"url\\\": \\\"https://arxiv.org/abs/2106.08804\\\",\n    \\\"heading\\\": \\\"[2106.08804] Inelastic Scattering of Electron Beams by Nonreciprocal Nanotructures\\\"\n  },\n  {\n    \\\"url\\\": \\\"https://arxiv.org/abs/2509.01940\\\",\n    \\\"heading\\\": \\\"[2509.01940] Magnetic-free optical mode degeneracy lifting in lithium niobate microring resonators\\\"\n  },\n  {\n    \\\"url\\\": \\\"https://arxiv.org/abs/2202.12821\\\",\n    \\\"heading\\\": \\\"[2202.12821] Cavity-mediated electron-photon pairs\\\"\n  },\n  {\n    \\\"url\\\": \\\"https://www.indie.inc/wp-content/uploads/2024/12/MKT-FTECH-TFN-Data-sheet-TFN-4.4_En.pdf\\\",\n    \\\"heading\\\": \\\"Narrowband Tunable Optical Filter\\\"\n  }\n]\nENDDATA\nrr 'cat >next25/sources-9676.json' <next25/sources-9676.json\""
+    },
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 9497,
+      "command": "srv [cpu] '\"'cd [task directory]; export OPENBLAS_NUM_THREADS=1; nice -n 15 bash -se' <<'SERVER'\ncd next25\ntest -s 9676.events;python3 assemble.py build 9676\nSERVER\n\"",
+      "output": {
+        "text": "9676 -IB 0 0.35 0.0 0.0 0.0 0.0 0.0\n0 0.7 0.0 0.0 0.0 0.0 0.0\n0 1.4 0.0 0.0 0.0 0.0 0.0\n0.5 0.35 -0.1372 -0.06951 -0.03071 -0.01051 -0.00208\n0.5 0.7 -0.0402 -0.02991 -0.01808 -0.00791 -0.00191\n0.5 1.4 -0.01089 -0.00991 -0.00794 -0.00482 -0.00162\n1 0.35 -0.37647 -0.23914 -0.11444 -0.03998 -0.00795\n1 0.7 -0.13769 -0.10766 -0.0675 -0.03007 -0.00729\n1 1.4 -0.04039 -0.03698 -0.02989 -0.01833 -0.00619\n3.7 0.35 -\n9676 -IOB 0 0.35 0.0 0.0 0.0 0.0 0.0\n0 0.7 0.0 0.0 0.0 0.0 0.0\n0 1.4 0.0 0.0 0.0 0.0 0.0\n0.5 0.35 -0.1372 -0.06951 -0.03071 -0.01051 -0.00208\n0.5 0.7 -0.0402 -0.02991 -0.01808 -0.00791 -0.00191\n0.5 1.4 -0.01089 -0.00991 -0.00794 -0.00482 -0.00162\n1 0.35 -0.37647 -0.23914 -0.11444 -0.03998 -0.00795\n1 0.7 -0.13769 -0.10766 -0.0675 -0.03007 -0.00729\n1 1.4 -0.04039 -0.03698 -0.02989 -0.01833 -0.00619\n3.7 0.35 -\n",
+        "truncated": false
+      }
+    }
+  ]
+}
