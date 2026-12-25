@@ -1,0 +1,8 @@
+l/nm, E, photon, area/um^2 57.36775910521983 16.2260525939109 1.7369804327080207 103.39169242309647
+bare spin split, Coulomb scale times dielectric 0.023153528000000003 25.100596963512544
+mu(+) -5.5669885955123935e-08
+A, B (dark then bright, + helicity) [[ 5.22243618e-08 -5.56646635e-04]
+ [-4.34479762e-08  6.90131871e-04]]
+dilute electron at zero, + and - 1.334764593885624e-08 0
+all ground/optical matrix checks pass for w/E 0.10704886001416339
+all ground/optical matrix checks pass for w/E 1.3
