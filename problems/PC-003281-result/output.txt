@@ -1,3 +1,8 @@
 3 13 1.00000000 1
 2 8 0.00000000 0
 2 39 2.00000000 2
+real scale 4 central leaves [16, 15, 15]
+real scale 64 central leaves [32, 31, 31]
+real scale 1024 central leaves [48, 47, 47]
+real scale 16384 central leaves [64, 63, 63]
+scalar division residual 783/13545983254200320

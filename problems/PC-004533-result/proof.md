@@ -2,7 +2,7 @@
 
 Quasistatic two-fluid calculation for specified intrinsic density profiles at 300 K, including the polarizable depleted layer and an extension to graded radial inputs.
 
-On removing carriers from the outer 20 nm of a 100 nm radius sphere the first peak moves from 4.75 to 5.60 in units of $`10^{12}`$ rad/s. The low-band extinction area drops from 0.483 to 0.378 in the stated units while fractional peak-to-valley contrast rises from 0.349 to 0.522.
+For equal, complete depletion of both species in the outer 20 nm of a 100 nm radius sphere the first peak moves from 4.75 to 5.60 in units of $`10^{12}`$ rad/s. The low-band extinction area drops from 0.483 to 0.378 in the stated units while fractional peak-to-valley contrast rises from 0.349 to 0.522. A graded electron depletion with hole accumulation instead gives a peak near 4.73, area 0.618 and contrast 0.408. The sign of the weight change depends on the two profiles.
 
 ## Prescribed case
 
@@ -48,7 +48,40 @@ Use $`Y=\omega\Im A`$ (extinction divided by $`4\pi R^3/c`$ with the frequency c
 
 The script uses a 0.01 frequency grid and trapezoids. Doubling 48 roots to 96 reproduces the table. Even at the last minimum $`\omega R/c<0.005`$. The smaller carrier volume reduces the absolute signal despite increased relative prominence.
 
-For graded inputs one explicit continuation of this constitutive convention uses displacement fields $`\xi_s`$, induced density $`-\nabla\cdot(n_s\xi_s)`$, kinetic weight $`m_s n_s`$ and compression energy density $`m_s\beta_s^2|\delta n_s|^2/(2n_s)`$. Project the resulting mass, friction and compression forms onto radial and poloidal dipole vector elements, restrict to occupied regions, and add Coulomb energy of $`\sum e_s\delta n_s`$ with the same dielectric boundary. Inverting stiffness minus $`\omega^2`$ mass minus $`i\omega`$ friction with force $`g e_s n_s E_{\rm ext}`$ gives the same dipole observables. The tabulated trends are specific to the prescribed steps.
+For graded inputs one explicit continuation of this constitutive convention uses displacement fields $`\xi_s`$, induced density $`-\nabla\cdot(n_s\xi_s)`$, kinetic weight $`m_s n_s`$ and compression energy density $`m_s\beta_s^2|\delta n_s|^2/(2n_s)`$. Project the resulting mass, friction and compression forms onto radial and poloidal dipole vector elements, restrict to occupied regions, and add Coulomb energy of $`\sum e_s\delta n_s`$ with the same dielectric boundary. Inverting stiffness minus $`\omega^2`$ mass minus $`i\omega`$ friction with force $`g e_s n_s E_{\rm ext}`$ gives the same dipole observables. The first table describes only the prescribed steps.
+
+## Unequal radial profiles
+
+Here is a second computation with positive densities throughout. Let $`x=r/R`$, $`s=(5x-4)_+`$ and let the equilibrium densities relative to the bulk value be $`f_j=1-d_j s^2`$. Use the same background and the same constant pressure velocities. A compensating static background or confining field maintains the prescribed profiles and does not respond. This is a driven linearization at given profiles. The choice of those profiles would itself require electrostatics for a specific sample.
+
+Use the total potential $`\phi`$ and species electrochemical potentials $`u_j`$, each divided by $`R E_{\rm ext}`$ and with the angular factor removed. In physical units $`u_j-\phi=\beta_j^2\rho_j/(\omega_{pj}^2 f_j)`$ for the signed induced charge. Indeed varying the compression energy gives a gradient of the relative density and the displacement is proportional to the gradient of $`u_j`$ divided by $`\omega(\omega+i\gamma_j)`$. Substitution in continuity and Poisson gives, for a test function $`v`$ vanishing at the origin,
+
+```math
+ K_f(v,u)=\int_0^1 f(x)(x^2 v'u'+2vu)\,dx,\qquad
+ M_f(v,u)=\int_0^1 x^2 f(x)vu\,dx,
+```
+```math
+ K_1(v,\phi)+2v(1)\phi(1)/B
+ +\sum_j \frac{\omega_{pj}^2 R^2}{B\beta_j^2} M_{f_j}(v,\phi-u_j)
+ =-3v(1)/B,
+```
+```math
+ K_{f_j}(v,u_j)=\frac{\omega(\omega+i\gamma_j) R^2}{\beta_j^2}
+ M_{f_j}(v,u_j-\phi).
+```
+
+The angular factor 2 is the dipole eigenvalue. The natural conditions are zero normal flux for each fluid and $`B\phi'(1)+2\phi(1)=-3`$, from matching to $`-x+A/x^2`$. Thus $`A=1+\phi(1)`$ already includes the outer dielectric reaction. A separate depolarization correction would count it twice.
+
+The new solver uses continuous linear radial elements with midpoint weights for derivatives and trapezoidal quadrature for all zero-order terms. The origin values are zero. Each off-diagonal block is the negative diagonal of the three edge conductances $`x_{k+1/2}^2(1,f_e,f_h)/\Delta x`$. Eliminate inward nodes first by three-by-three Schur complements. Only the terminal inverse's first entry is needed because the load is entirely at the surface. The script checks positivity of the sampled spectrum, integrates by trapezoids and uses three-point quadratic interpolation at the first maximum and following minimum.
+
+|$`d_e`$|$`d_h`$|peak|trough|height|area|contrast|
+|---|---|---|---|---|---|---|
+|0|0|4.749|9.888|0.07498|0.48283|0.34932|
+|0.90|−0.25|4.726|10.916|0.08889|0.61793|0.40828|
+|0.90|0|4.760|10.642|0.08506|0.57737|0.40234|
+|0|0.90|4.937|9.815|0.06219|0.39581|0.32591|
+
+These are numerical estimates at 320 elements and frequency step 0.01. From 160 elements and step 0.02 the changes are below 0.0002 in peak frequency, 0.0002 in area and 0.00004 in contrast. These are refinement checks only. The uniform limit agrees with the independent Bessel solution to the original grid accuracy. The small area difference includes interpolation to the actual minimum. For electron depletion with hole accumulation, the lower peak frequency coexists with a larger integrated signal. Depleting holes alone reduces the contrast. A depleted volume by itself therefore does not specify even the direction of change.
 
 ## Context and sources
 

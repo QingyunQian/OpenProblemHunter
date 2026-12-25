@@ -71,3 +71,30 @@ def test(L,expected):
 test([[(1,0),(1,0),(0,0)],[(0,0),(1,1),(1,0)],[(0,0),(0,0),(-1,0)]],1)
 test([[(1,1),(1,0)],[(1,0),(-1,1)]],0)
 test([[(F(1,64),0),(2,0)],[(0,0),(1,0)]],2)
+
+# Sharper panel count on a family with growing real part and fixed gap.
+# Scaled L is diagonal. Enforce the extra pivot threshold in the proof.
+def mesh(size,shift):
+    B=4*size
+    def leaves(t,h):
+        v=1+(t-shift)**2
+        if v>=10*h*h:
+            check(v>4*h*h and h>=F(1,8))
+            return 1
+        check(abs(t)<=abs(shift)+4*h and h>F(1,4))
+        return leaves(t-h/2,h/2)+leaves(t+h/2,h/2)
+    return leaves(F(0),F(B))
+for size in (4,64,1024,16384):
+    counts=[mesh(size,g) for g in (0,1,-1)]
+    check(max(counts)<=6*(size.bit_length()+5))
+    print('real scale',size,'central leaves',counts)
+# Residual test for a rounded scalar series division.
+T=2**45
+q=[F(3),F(-1,2)]
+rhs=[F(1,7),F(2,5),F(1,11)]
+z=[]
+for j,a in enumerate(rhs):
+    z.append(F(round(T*(a-(q[1]*z[j-1] if j else 0))/q[0]),T))
+res=sum(abs(q[0]*z[j]+(q[1]*z[j-1] if j else 0)-a) for j,a in enumerate(rhs))
+check(res<=len(z)*q[0]/T)
+print('scalar division residual',res)
