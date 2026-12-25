@@ -1,0 +1,17 @@
+6 1 mass 1.00065120 interpolation OK
+7 1 mass 1.00065120 interpolation OK
+8 2 mass 1.00087167 interpolation OK
+9 1 mass 1.00073803 interpolation OK
+10 2 mass 1.00099016 interpolation OK
+11 2 mass 1.00099016 interpolation OK
+12 3 mass 1.00112626 interpolation OK
+13 2 mass 1.00106670 interpolation OK
+14 3 mass 1.00121441 interpolation OK
+15 3 mass 1.00121441 interpolation OK
+16 4 mass 1.00131025 interpolation OK
+17 3 mass 1.00127742 interpolation OK
+18 4 mass 1.00137884 interpolation OK
+19 4 mass 1.00137884 interpolation OK
+20 5 mass 1.00145149 interpolation OK
+21 4 mass 1.00143105 interpolation OK
+22 5 mass 1.00150683 interpolation OK
