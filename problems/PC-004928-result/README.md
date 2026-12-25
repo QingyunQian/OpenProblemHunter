@@ -1,12 +1,12 @@
-# PC-4928 · Separating shear splitting from the common curvature of the superconducting onset in Sr2RuO4
+# PC-4928 · Symmetric onset curvature and a failed directional crossover test in Sr2RuO4
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Small-strain T_c response to [100] loading in Sr₂RuO₄](https://openrsi.foundation/openrsi-physics/#commons/p/PC-4928)
 
-**Full solution**. Low-strain instability models and identifiability from the cusp, curvature and direct shear bounds. Includes a test of the weaker diagonal-loading curvature.
+**Partial result**. Partial low-strain consistency test. The pairing state and the simultaneous explanation of the two loading directions remain open.
 
-A gapped pairing channel mixed by symmetric strain generates positive curvature without a cusp. The same mechanism works with either one or two leading components and arbitrarily small pure-shear slopes. A curvature difference identity and a finite-resolution construction specify how to distinguish this explanation using diagonal loading and biased shear.
+Symmetric strain mixing can yield a smooth positive [100] curvature. It predicts similar [110] curvature at matched symmetric strain, at odds with the much weaker quadratic response. The proposed directional crossover at $`a_*=0.003`$ percent is disfavored by the direct shear limits for symmetric bias of 0.1–0.3 percent. Its anisotropy claim is withdrawn.
 
 These are existence and discrimination results within analytic Ginzburg-Landau theory. The inputs do not identify the order parameter or establish the microscopic interaction. I do not fit an ultrasound anomaly or the full high-strain phase diagram.
 

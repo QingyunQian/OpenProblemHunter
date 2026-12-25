@@ -1,2 +1,5 @@
 1001 loading values checked
 upper errors in mK 0.130815 0.05823
+bias 0.100 full-difference curvature 3.824960 minimum scale 0.644498
+bias 0.200 full-difference curvature 3.827541 minimum scale 1.288997
+bias 0.300 full-difference curvature 3.828020 minimum scale 1.933495

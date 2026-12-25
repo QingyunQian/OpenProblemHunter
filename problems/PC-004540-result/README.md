@@ -1,12 +1,12 @@
-# PC-4540 · A passive disorder-assisted neutral resonance can reproduce all five subunit Gurzhi ratios
+# PC-4540 · A 5 K calibration of five Gurzhi ratios and an inertia constraint on the neutral resonance
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Anomalously small Gurzhi scaling parameter below unity in the THz optical scattering rate of dilute doped SrTiO3](https://openrsi.foundation/openrsi-physics/#commons/p/PC-4540)
 
-**Partial result**. A constructive transport mechanism and a joint phenomenological calibration. The mode and density crossover are hypotheses with separate reactive and optical tests.
+**Partial result**. Partial, retrospective 5 K calibration only. The observed higher-temperature ratios and an independently measured neutral mode remain unexplained.
 
-The extra curvature needed relative to the thermal channel is $`4/p^2-1`$. Coherent mixing with a damped neutral current supplies precisely this positive term without extra dc resistance. A common disorder law with a low-density channel gives $`p=0.469,0.516,0.719,0.378,0.721`$ in increasing density order, each within 0.020 of the central values.
+The five 5 K values are reproduced to within 0.020, below the approximate published uncertainties 0.08–0.11. All five were available when selecting the law. They do not distinguish linear from quadratic residual-rate dependence. The same law overestimates several 30–50 K ratios. At the steep end of the estimated bLaSTO18 scattering slope the inertia budget requires a critically flattened resonance below about 21.4 meV.
 
 This is a post hoc sufficiency result. The sample set does not establish a threshold near 2.6, the identity of the neutral mode, absolute spectral weights, or causality of a disorder trend. A successful ratio fit alone cannot identify the microscopic mechanism.
 

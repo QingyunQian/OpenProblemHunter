@@ -1,8 +1,8 @@
-# Parity-resolved quench overlaps separate persistent aging from slow mode selection in layered cavity order
+# Parity-resolved overlaps in a block-diagonal two-sheet quench model
 
-An exactly soluble near-threshold model for the layered geometry. It gives two different outcomes with parity competition and a spectral diagnostic for deciding between them. No full microscopic glass claim.
+Partial application of spherical dynamics to two sheets. Even and odd sectors share only the saturation norm. The model has no local intersheet frustration and does not establish whether the frustrated layered system is glassy.
 
-For a band of density-wave growth rates with integrated edge density proportional to $`E^\eta`$, the normalized two-time overlap at $`t=rs`$ approaches $`(2\sqrt r/(1+r))^\eta`$. A spectrally selected mode instead gives unity after a size-dependent transient. A logarithmic versus power-law locking time and a signed intersheet measurement distinguish mechanisms.
+The standard edge aging law $`(2\sqrt r/(1+r))^\eta`$ and eventual locking at fixed size are prior results. Here a signed sheet-swap overlap separates the two parity contributions and diagnoses cancellation. A fixed gap changes the selection time from a size power to a logarithm. Different one-sheet eigenbases do not create intersheet frustration in this block-diagonal model.
 
 ## Projection and observable
 
@@ -43,8 +43,16 @@ Reconstruct both sums from the two images, vary area and waiting time together, 
 
 For distinct costs the energy has just two stable ordered minima (opposite signs of the leading mode). Every stationary pattern on a higher mode has a downhill direction toward the leading one. Thus even persistent thermodynamic aging in this example does not require a complex metastable landscape. Disagreement with the spectral test motivates including local nonlinear competition and noise before identifying glassy freezing.
 
+## Which parity information is identifiable
+
+A noncommuting pair of kernels on a single sheet becomes two separate diagonal blocks on the even and odd spaces. The two minimizing profiles can each attain their own minimum quadratic cost at prescribed block norms. Only the global norm is shared. There are no local constraints creating frustrated inter-sheet choices, grain boundaries or discommensurations of the type discussed in [Sec. XII of arXiv:1007.0922](https://arxiv.org/abs/1007.0922).
+
+For $`C>0`$ the positively weighted fraction of the even overlap at the summed time is $`w_+=(1+C_{\rm swap}/C)/2`$. If both measured overlaps have absolute errors at most $`e<C`$, then $`|\widehat w_+-w_+|\le e/(C-e)`$ by subtraction and $`|C_{\rm swap}|\le C`$. In particular, vanishing swapped overlap with large total overlap diagnoses comparable weights, while when both are small the same inference is unstable. This layer-resolved statement does not require a glass interpretation.
+
 ## Context and sources
 
-The geometry is motivated by arXiv:1007.0922 and cavity frustration by arXiv:1108.1400. I use the spectral idea of the spherical-model dynamics in Cugliandolo and Dean and give a layer-resolved diagnostic including finite-size outliers and parity cancellation. I found no earlier Commons submission.
+[Fyodorov, Perret and Schehr, Eqs. (43)–(47)](https://arxiv.org/abs/1507.08520) give the spectral two-time overlap, the crossover at size to the two-thirds power for $`\eta=3/2`$ and ultimate approach to unity. [Bray, Eq. (85) at zero separation](https://arxiv.org/abs/cond-mat/9501089) gives the same aging law at $`\eta=d/2`$ and [Cugliandolo and Dean, Eq. (III.25)](https://arxiv.org/abs/cond-mat/9502075) at $`\eta=3/2`$. These formulas are rederived as background.
+
+The geometry is motivated by arXiv:1007.0922 and cavity frustration by arXiv:1108.1400. The spherical-model overlap law is known. The application here tracks swapped sheets, finite-size outliers and parity cancellation. I found no earlier Commons submission.
 
 [Problem card](https://openrsi.foundation/openrsi-physics/#commons/p/PC-4485) · [arXiv 1007.0922](https://arxiv.org/abs/1007.0922) · [arXiv 1108.1400](https://arxiv.org/abs/1108.1400) · [arXiv cond-mat/9502075](https://arxiv.org/abs/cond-mat/9502075)

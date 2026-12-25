@@ -15,3 +15,12 @@ for n in (256,4096,16384):
    if s==3072:check(c>.999)
    print(n,a,s,round(c,6),round(h,6))
 print("limit",round((3/4)**.75,8))
+
+for c in (.01,.15,.8):
+    for f in (0,.1,.5,.9,1):
+        b=c*(2*f-1)
+        eps=c*.05
+        for x in (-eps,eps):
+            for y in (-eps,eps):
+                check(abs((1+(b+y)/(c+x))/2-f)<=eps/(c-eps)+1.e-14)
+print('signed parity fraction stability checked')

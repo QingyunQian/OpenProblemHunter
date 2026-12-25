@@ -1,8 +1,8 @@
-# Separating shear splitting from the common curvature of the superconducting onset in Sr2RuO4
+# Symmetric onset curvature and a failed directional crossover test in Sr2RuO4
 
-Low-strain instability models and identifiability from the cusp, curvature and direct shear bounds. Includes a test of the weaker diagonal-loading curvature.
+Partial low-strain consistency test. The pairing state and the simultaneous explanation of the two loading directions remain open.
 
-A gapped pairing channel mixed by symmetric strain generates positive curvature without a cusp. The same mechanism works with either one or two leading components and arbitrarily small pure-shear slopes. A curvature difference identity and a finite-resolution construction specify how to distinguish this explanation using diagonal loading and biased shear.
+Symmetric strain mixing can yield a smooth positive [100] curvature. It predicts similar [110] curvature at matched symmetric strain, at odds with the much weaker quadratic response. The proposed directional crossover at $`a_*=0.003`$ percent is disfavored by the direct shear limits for symmetric bias of 0.1–0.3 percent. Its anisotropy claim is withdrawn.
 
 ## What must be fitted
 
@@ -28,13 +28,25 @@ A large bare coupling cannot in general be hidden by the same static strain blur
 
 The symmetric mechanism alone predicts similar curvature for [110] at matched symmetric strains, an important limitation in view of the weaker [110] variation discussed in 1807.07197. For an analytic scalar background the quadratic shear invariants are $`Uu^2+Vv^2`$. There is no invariant $`au`$ or $`av`$. Thus at matched symmetric strain paths with $`u=pe`$ versus $`v=qe`$, the difference of **true zero-strain** quadratic coefficients is exactly $`Up^2-Vq^2`$. This applies also after removing the explicit linear doublet splitting in the construction. Hence if both pure quadratic shear coefficients were negligible at the origin, a persistent large difference there would rule out this smooth background. Direct slope limits over finite intervals must not be extrapolated to arbitrary curvature at a point.
 
-Here is a distinct falsifiable finite-window alternative accommodating strong apparent anisotropy. Replace the common quadratic rise by
+Here is a trial finite-window model that fails the biased shear test below. Replace the common quadratic rise by
 
 ```math
 K_0 a^2+\frac{K-K_0}{p^2}u^2\frac{a^2}{a^2+a_*^2},\qquad 0\le K_0<K.
 ```
 
-This analytic invariant can result by taking an auxiliary pairing amplitude of symmetry $`B_{1g}`$ times the primary representation, positive mass proportional to $`a^2+a_*^2`$, and bilinear mixing proportional to $`au`$. The Schur complement at instability gives exactly the displayed positive term for a temperature-independent auxiliary mass. It works componentwise for a doublet. It contributes zero on pure shear, gives $`K_0`$ for matched diagonal loading and differs from $`Ke^2`$ on [100] by at most $`(K-K_0)a_*^2`$. For $`a_*=0.003`$ percent even $`K_0=0`$ gives less than 0.059 mK error. This small strain scale is an assumption with a direct consequence. At fixed symmetric bias the extra $`u^2`$ coefficient should reach half its limiting value at $`|a|=a_*`$. Measuring pure shear curvature under symmetric bias and resolving the innermost loading window discriminate this mechanism from strain-independent shear coupling. The existing onset constraints by themselves permit both a scalar and a weakly split doublet.
+This analytic invariant can result by taking an auxiliary pairing amplitude of symmetry $`B_{1g}`$ times the primary representation, positive mass proportional to $`a^2+a_*^2`$, and bilinear mixing proportional to $`au`$. The Schur complement at instability gives exactly the displayed positive term for a temperature-independent auxiliary mass. It works componentwise for a doublet. It contributes zero on pure shear, gives $`K_0`$ for matched diagonal loading and differs from $`Ke^2`$ on [100] by at most $`(K-K_0)a_*^2`$. For $`a_*=0.003`$ percent even $`K_0=0`$ gives less than 0.059 mK error. This small strain scale is an assumption with a direct consequence. At fixed symmetric bias the extra $`u^2`$ coefficient should reach half its limiting value at $`|a|=a_*`$. Measuring pure shear curvature under symmetric bias and resolving the innermost loading window discriminate this mechanism from strain-independent shear coupling. The isolated [100] construction cannot establish consistency of either proposed pairing state with the combined data.
+
+## Test with pre-strain
+
+[arXiv:1807.07197](https://arxiv.org/abs/1807.07197) reports weaker [110] curvature. The direct quadratic shear limits and possible biaxial pre-strain in [arXiv:2509.10215](https://arxiv.org/abs/2509.10215) are essential here. In units of the full difference $`d=\epsilon_{xx}-\epsilon_{yy}=2u`$ in percentage points, a symmetric offset $`a_b`$ generates a coefficient in K per percent squared
+```math
+ B_d=\frac{K-K_0}{4p^2}\frac{a_b^2}{a_b^2+a_*^2}.
+```
+Taking the effective symmetric coordinate to have the quoted bias magnitude, $`p=0.65,K_0=0,a_*=0.003`$, yields 3.825 to 3.828 for biases from 0.1 to 0.3 percent. Even the looser 90 mK per percent squared benchmark is exceeded more than fortyfold. The 60 mK bound is stronger. For an upper allowance $`B`$, compatibility requires either
+```math
+ K-K_0\le4p^2 B(1+a_*^2/a_b^2)
+```
+or equivalently a sufficiently broad crossover. At the given $`a_*`$ and 0.1 percent offset this limits the difference to 0.153 K per percent squared. For $`K_0=0`$ the required $`a_*`$ at that bias is at least 0.64 percent. This would retain below one percent of the desired crossover rise at 0.05 percent loading. These are conditional tests of a mapped bias, not a measurement of the actual symmetric combination. An independently established cancellation of that combination would need a fresh test. I withdraw the claim of accommodating the anisotropy or establishing compatibility for both pairing representations.
 
 ## Context and sources
 

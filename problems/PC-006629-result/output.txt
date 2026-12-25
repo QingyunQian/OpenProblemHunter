@@ -2,3 +2,15 @@
 12 spacing 41.0003322 shift 0.0003322 max error 0.0014312
 24 spacing 79.4003331 shift 0.0003331 max error 0.0014307
 48 spacing 156.2003334 shift 0.0003334 max error 0.0014281
+j 6 Duhamel at five 1.77200
+j 12 Duhamel at five 3.46699
+j 24 Duhamel at five 6.86003
+j 48 Duhamel at five 13.64771
+b 0.010 admixture 0.00 spacing shift 0.0000000 error 0.0014281
+b 0.010 admixture 0.00 spacing shift 0.0003334 error 0.0002723
+b 0.050 admixture 0.00 spacing shift 0.0000000 error 0.0362599
+b 0.050 admixture 0.00 spacing shift 0.0083920 error 0.0068645
+b 0.100 admixture 0.00 spacing shift 0.0000000 error 0.1510780
+b 0.100 admixture 0.00 spacing shift 0.0343146 error 0.0282788
+b 0.010 admixture 0.01 spacing shift 0.0000000 error 0.0190404
+b 0.010 admixture 0.01 spacing shift 0.0003334 error 0.0190407

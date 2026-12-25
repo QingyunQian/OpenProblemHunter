@@ -3,7 +3,7 @@ def check(value):
 
 from math import sqrt,exp,hypot,copysign
 from cmath import exp as cexp
-def spectrum(j):
+def spectrum(j,beta=.01,initial=0):
     n=j+1
     A=[[0.]*n for _ in range(n)]
     V=[[float(k==i) for k in range(n)] for i in range(n)]
@@ -11,7 +11,7 @@ def spectrum(j):
         z=j-2*i
         A[i][i]=j*(j+1)+.6*z*z
         if i:
-            A[i-1][i]=A[i][i-1]=.01*sqrt((j-z)*(j+z+1)*(j-z-1)*(j+z+2))
+            A[i-1][i]=A[i][i-1] =beta*sqrt((j-z)*(j+z+1)*(j-z-1)*(j+z+2))
     for _ in range(50):
         changed=False
         for p in range(n):
@@ -33,9 +33,9 @@ def spectrum(j):
     check(not changed)
     E=[A[i][i] for i in range(n)]
     def state(t):
-        v=[V[0][i]*cexp(-1j*E[i]*t) for i in range(n)]
+        v=[V[initial][i]*cexp(-1j*E[i]*t) for i in range(n)]
         return [sum(a*b for a,b in zip(row,v)) for row in V]
-    check(max(abs(z-(k==0)) for k,z in enumerate(state(0)))<1e-10)
+    check(max(abs(z-(k==initial)) for k,z in enumerate(state(0)))<1e-10)
     return max(E),state
 for j in (6,12,24,48):
     x,v=spectrum(j);y,w=spectrum(j+1)
@@ -48,3 +48,26 @@ for j in (6,12,24,48):
         err=max(err,abs(exact-cexp(1j*gap*t))*exp(-.04*t))
     print(j,'spacing %.7f shift %.7f max error %.7f'%(y-x,y-x-gap,err))
     check(err<.0015 and abs(y-x-gap)<.001)
+
+def sector(j,coef,index):
+    x,v=spectrum(j,coef,index)
+    y,w=spectrum(j+1,coef,index)
+    for l in range(101):
+        t=.05*l
+        u,z=v(t),w(t)
+        yield sum(a*z[i].conjugate()*sqrt((2*j-2*i+1)*(2*j-2*i+2)/((2*j+1)*(2*j+2))) for i,a in enumerate(u))
+for j in (6,12,24,48):
+    bound=2*5*.02*sqrt((j*(2*j-1)+(j+1)*(2*j+1))/2)
+    print('j',j,'Duhamel at five %.5f'%bound)
+    if j>=12:check(bound>2)
+j=48
+for coef,weight in [(.01,0),(.05,0),(.1,0),(.01,.01)]:
+    main=list(sector(j,coef,0))
+    extra=list(sector(j,coef,1)) if weight else main
+    gap=1.6*(2*j+1)+1
+    corr=.6-sqrt(.36-4*coef**2)
+    for shift in (0,corr):
+        err=max(abs((1-weight)*u+weight*v-cexp(1j*(gap+shift)*(.05*l)))*exp(-.04*.05*l) for l,(u,v) in enumerate(zip(main,extra)))
+        print('b %.3f admixture %.2f spacing shift %.7f error %.7f'%(coef,weight,shift,err))
+
+check(abs(.6-sqrt(.36-.0004)-.00033343)<2.e-8)

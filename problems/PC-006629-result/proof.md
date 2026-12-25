@@ -1,8 +1,8 @@
 # Discrete gyroscopic interference of a noisy asymmetric rotor with a pole expansion
 
-Strong alignment by rapid spin about a principal axis. A reduced action and phase model, stochastic magnetic torque and comparison to the full quantum evolution in the occupied sectors.
+Partial benchmark for a stretched asymmetric rotor and a commuting field-noise channel. General initial alignment, stronger asymmetry and long-time error control remain open.
 
-Keeping the discrete spin action but treating transverse wobble about a classical pole yields a one-index evolution. For the stated asymmetric rotor, the simplest version has normalized complex fringe error below 0.0015 at all 101 sampled times for each of four packet pairs. The next spacing shift approaches 0.0003334 in the chosen frequency units.
+For constants 1.02, 0.98, 1.60 ($`b=0.01`$ against 0.6), exact $`m=k=j`$ in each component, commuting dephasing at 0.04 and lower spins 6, 12, 24 and 48, the uncorrected complex fringe error is below 0.0015 on the 101 sampled times through 5. The stronger-asymmetry and initial-mixture tests exceed it. At large spin the spacing alone gives phase error about $`0.000333t`$ before wrapping in the absence of damping. The long-time accuracy here is numerical.
 
 ## Regime and retained actions
 
@@ -57,7 +57,24 @@ by the maximal-spin Clebsch–Gordan product. Normalize the signal by $`d_j/2`$ 
 
 This benchmark measures coherent oscillations including decay, rather than populations alone. The stochastic average was taken analytically for both evolutions.
 
+## Sensitivity outside the quoted test
+
+At time 5 twice the rms omitted-coupling estimate times time is 3.47, 6.86 and 13.65 for the last three pairs. It exceeds even the trivial two-unit bound on the absolute difference of two unit-bounded signals. The accuracy there rests on the direct calculation. For two unit-amplitude fringes the spacing contribution alone is $`2|\sin(\Delta t/2)|`$ undamped. With the original large-spin spacing shift $`\Delta\simeq0.0003334`$ it grows initially as $`0.0003334t`$, not uniformly in time.
+
+For the lower spin 48 the expanded check uses the same grid and damping. The mixed input is an incoherent 99:1 mixture of two coherent adjacent-spin packets, with $`k=j`$ and $`k=j-2`$ respectively in each occupied spin, both at $`m=j`$. It is compared to the original stretched prediction with the same normalization. The correction uses $`0.6-\sqrt{0.36-4b^2}`$ only.
+
+| $`b`$ | nonstretched fraction | original max error | corrected max error |
+|---:|---:|---:|---:|
+|0.01|0|0.001428|0.000272|
+|0.05|0|0.036260|0.006865|
+|0.10|0|0.151078|0.028279|
+|0.01|0.01|0.019040|0.019041|
+
+Changing the spacing helps the more asymmetric pure inputs on this grid and does not repair the missed initial component. This example fixes the mixing convention explicitly. Other preparations need their own comparison.
+
 ## Context and sources
+
+[arXiv:2110.01301](https://arxiv.org/abs/2110.01301) already treats weakly asymmetric rotors by retaining symmetric-top states with a modified rotational spectrum and uses a Monte Carlo unraveling of residual-gas decoherence, Eq. (11). I use a different commuting noise channel permitting analytic averaging. The specific additions are a one-index polar reduction, its spacing correction and a full parity-sector error comparison for a marked rotor.
 
 The rotor and interferometry references motivate retaining rotational coherence. The contribution is a specific near-axis reduction with a quantified discarded-wobble error, a noise unraveling and direct untruncated sector comparisons. No earlier Commons solution was found.
 

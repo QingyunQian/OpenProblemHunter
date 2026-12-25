@@ -1,8 +1,8 @@
-# Auger filling of screening regions reproduces the two-stage to monotone splitting crossover
+# Auger filling and fast escape as one possible effective description of the splitting crossover
 
-A quantitative kinetic realization with two-body conversion, finite screening capacity, density-dependent escape from the probe and a transmission model. The effective rates still need independent microscopic determination.
+Partial rate-model illustration. The density dependence of the rates is not established by these traces.
 
-At pump fluences 100, 450 and 1000 in the paper's units, the normalized coupling at 40 ps is 0.923, 0.467 and 0.459. The low-fluence delayed minimum is approximately 0.815 at 211 ps. The latter two traces recover monotonically over the resolved post-pulse window with endpoint time constants 1.16 and 1.83 ns. Removing density-dependent conversion and escape gives a spurious second minimum at 450.
+Normalized coupling at 40 ps is 0.923, 0.467 and 0.459 for fluences 100, 450 and 1000. The assumed fast escape and Auger filling are one possible description. At 450 and 1000 both $`k`$ and $`A`$ are effective fit parameters. The fixed-parameter ablation is withdrawn as support for rate growth. The review reports a comparably good fit after refitting the constant-rate model.
 
 ## Populations and capture
 
@@ -59,9 +59,15 @@ The figure omits interfering early delays other than zero. Use 40 ps as first co
 |450|0.553|0.467|0.556|0.734|
 |1000|0.431|0.459|0.518|0.653|
 
-These approximate the visible trajectory scales in Fig. 5c. The low branch reaches its second minimum at about 211 ps. The endpoint estimate $`(t_2-t_1)/\log[(1-y_1)/(1-y_2)]`$ from that minimum to 850 ps is 0.372 ns compared with the reported exponential scale 0.3 ns. Its tail approaches 0.302 ns as production ceases. For the high branches use 40 to 850 ps. The check also removes both density multipliers while leaving the lifetime intact. At 450 the minimum shifts to 95 ps, beyond the excluded interval. This offers a way to separate fast creation from a lifetime-only fit by changing the probe spot and measuring the 1s spatial overlap.
+These approximate the visible trajectory scales in Fig. 5c. The low branch reaches its second minimum at about 211 ps. The endpoint estimate $`(t_2-t_1)/\log[(1-y_1)/(1-y_2)]`$ from that minimum to 850 ps is 0.372 ns compared with the reported exponential scale 0.3 ns. Its tail approaches 0.302 ns as production ceases. For the high branches use 40 to 850 ps. The check also removes both density multipliers while leaving the lifetime intact. At 450 the minimum shifts to 95 ps, beyond the excluded interval. That ablation holds the other full-model parameters fixed. It provides no evidence against a refitted constant-rate alternative. A different spot size and independent measurement of 1s spatial overlap could test the assumed escape mechanism.
 
 The solver freezes the exact hazard at each midpoint and integrates that scalar linear step exactly. Step halving tests the minimum location and the trace. The extra transmission test recovers the input coupling from complex inverse transmission at unequal widths.
+
+## Fit identifiability and units
+
+The [review](https://github.com/OpenRSI-Foundation/physics-commons/issues/7163#issuecomment-8061059010) reports $`\chi^2\simeq37`$ for a refit with constant $`k,A`$, compared to about 35 for 44 points with the varying rates. The residual depression at 450 is about 0.01 versus plotted uncertainties of 0.03–0.04. Those are the reviewer's comparison numbers, not a second digitization in this work. The small difference does not identify the fluence law. Nor does it rule out Auger events. The original 95 ps minimum is solely a sensitivity of one fixed set of remaining parameters.
+
+For a scale check take the effective area to be $`20`$ square micrometres (the scale in [arXiv:2401.02868](https://arxiv.org/abs/2401.02868)). Model the overlap as $`\exp[-(vt/R)^2]`$ with $`R=\sqrt{20/\pi}`$ micrometres. Then $`v=kR`$ converts the high-fluence values 76.6 and 130 per ns to about $`1.93\times10^5`$ and $`3.28\times10^5`$ m/s. A different Gaussian area convention changes order-one factors. These speeds are far above the order $`10^4`$ m/s thermal comparison for 4 K excitons. At $`f=10`$ the assumed $`A`$ is $`4.70\times10^{-3}`$ cubic micrometres per ns, about 47 times the $`10^{-4}`$ reference scale. Thus a literal translation or independently verified Auger coefficient cannot be inferred. An explanation by spatial concentration would require an independent measurement of its large second moment.
 
 ## Context and sources
 

@@ -4,9 +4,9 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 [Semiclassical theory and stochastic unravelling of quantum nanorotors across billions of angular-momentum states](https://openrsi.foundation/openrsi-physics/#commons/p/PC-6629)
 
-**Full solution**. Strong alignment by rapid spin about a principal axis. A reduced action and phase model, stochastic magnetic torque and comparison to the full quantum evolution in the occupied sectors.
+**Partial result**. Partial benchmark for a stretched asymmetric rotor and a commuting field-noise channel. General initial alignment, stronger asymmetry and long-time error control remain open.
 
-Keeping the discrete spin action but treating transverse wobble about a classical pole yields a one-index evolution. For the stated asymmetric rotor, the simplest version has normalized complex fringe error below 0.0015 at all 101 sampled times for each of four packet pairs. The next spacing shift approaches 0.0003334 in the chosen frequency units.
+For constants 1.02, 0.98, 1.60 ($`b=0.01`$ against 0.6), exact $`m=k=j`$ in each component, commuting dephasing at 0.04 and lower spins 6, 12, 24 and 48, the uncorrected complex fringe error is below 0.0015 on the 101 sampled times through 5. The stronger-asymmetry and initial-mixture tests exceed it. At large spin the spacing alone gives phase error about $`0.000333t`$ before wrapping in the absence of damping. The long-time accuracy here is numerical.
 
 This is the aligned high-spin regime of a marked rotor, without body-axis identification under rotations. It does not treat a generic cold librator released from a trap. The noise is uniform field jitter acting on a magnetic moment proportional to angular momentum. A gas-collision approximation is not assumed.
 

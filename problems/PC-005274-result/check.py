@@ -37,3 +37,11 @@ for f in [1,4.5,10]:
    check(abs(4*(1/tr-.09+1j*z)*(.12-1j*z)-y*y)<1e-11)
 w=simulate(4.5,kp=0,ap=0)
 check(.09<w.index(min(w[400:]))/10000<.10)
+
+from math import pi,sqrt
+for fluence in (4.5,10):
+    rate=min(130,2.8*fluence**2.2)
+    speed=1000*sqrt(20/pi)*rate
+    auger=1.e-4*fluence**1.45/.6
+    check(speed>1.8e5 and speed<3.3e5)
+    print("fluence ratio %.2f k %.4f illustrative speed %.1f A %.7f"%(fluence,rate,speed,auger))

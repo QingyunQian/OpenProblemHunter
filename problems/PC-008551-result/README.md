@@ -1,12 +1,12 @@
-# PC-8551 · Four-site coherence, static disorder and longitudinal decoupling in a muon stopping ring
+# PC-8551 · A conditional four-site muon model and limits from smooth local fields
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Can local muon motion account for the normal-state relaxation of Sr₂RuO₄?](https://openrsi.foundation/openrsi-physics/#commons/p/PC-8551)
 
-**Full solution**. Consistency and existence question for a change of local quantum state, including a quantitative longitudinal-field test and a control with strictly site-diagonal coupling.
+**Partial result**. Partial consistency test for a prescribed orbital reset, magnetic disorder and longitudinal decoupling. Neither the field dependence nor the large coherence coupling is derived for this material.
 
-A coherent orbital matrix element can rescale a pre-existing static field distribution while four symmetry-related site populations remain equal. One parameter set gives a zero-field to 80 mT transverse enhancement ratio 1.44 on a 2.2 microsecond window, an upward field-dependent crossover and strong decoupling on the mT scale.
+The rise with transverse field is imposed by $`\Theta=0.84+4B_c^2`$ K. The illustrative 1.44 enhancement ratio assumes a coefficient 0.035 against 0.040 on the diagonal. A smooth distant dipole control bounds the additional scale below 0.00061 per microsecond for the stated geometry. Compatibility of the nearly mixed orbital at 2 K with the actual muon levels remains unresolved.
 
 This is a sufficiency model. It requires static dilute magnetic disorder and a field-sensitive local orbital environment. Neither the orbital rates nor the off-diagonal coupling are established for the material. No attribution of the measured anomaly, raw-data fit, or superconducting vortex calculation is claimed.
 

@@ -3,3 +3,5 @@
 2.7 0.719368 7.13174
 7.2 0.378115 6.28294
 7.3 0.72075 6.71605
+slope 0.05 30 meV fraction 1.002334 max energy 29.930137
+slope 0.07 30 meV fraction 1.403268 max energy 21.378669

@@ -1,8 +1,8 @@
-# Four-site coherence, static disorder and longitudinal decoupling in a muon stopping ring
+# A conditional four-site muon model and limits from smooth local fields
 
-Consistency and existence question for a change of local quantum state, including a quantitative longitudinal-field test and a control with strictly site-diagonal coupling.
+Partial consistency test for a prescribed orbital reset, magnetic disorder and longitudinal decoupling. Neither the field dependence nor the large coherence coupling is derived for this material.
 
-A coherent orbital matrix element can rescale a pre-existing static field distribution while four symmetry-related site populations remain equal. One parameter set gives a zero-field to 80 mT transverse enhancement ratio 1.44 on a 2.2 microsecond window, an upward field-dependent crossover and strong decoupling on the mT scale.
+The rise with transverse field is imposed by $`\Theta=0.84+4B_c^2`$ K. The illustrative 1.44 enhancement ratio assumes a coefficient 0.035 against 0.040 on the diagonal. A smooth distant dipole control bounds the additional scale below 0.00061 per microsecond for the stated geometry. Compatibility of the nearly mixed orbital at 2 K with the actual muon levels remains unresolved.
 
 ## What symmetric hopping cannot do
 
@@ -33,6 +33,20 @@ With longitudinal angular frequency $`b`$ along x the loss of polarization is th
 ```
 
 Either sign gives the same average. Its all-time upper bound is $`2as(b+as)/(b^2+2abs+a^2)`$ for $`s=\sqrt{1-p}`$, obtained by replacing the oscillating factor by two and integrating the two Lorentzians by partial fractions. At 2 K take $`a\simeq0.040`$. At eight microseconds the numerical losses at 0, 1 and 5 mT are about 0.156, 0.024 and 0.007. The field-independent electronic amplitude distribution thus passes a separate decoupling test. Measuring the late-time zero-field tail and an independent bound on the orbital overlap would distinguish this mechanism from a change of moment density.
+
+## What would be needed microscopically
+
+The reset steady state is a mixture of the uniform pure orbital and the maximally mixed state. If interpreted thermally with the three orthogonal orbitals degenerate, the required bright-to-dark gap satisfies
+```math
+ \Delta=k_BT\log[(1+3f)/(1-f)] .
+```
+At zero field and 2 K the assumed law gives $`f=0.01290`$, or $`\Delta\simeq0.0088`$ meV. The [review](https://github.com/OpenRSI-Foundation/physics-commons/issues/7049#issuecomment-8057965696) estimates a first excitation around 23 meV from a one-dimensional ring comparison to the spacing and barrier of [arXiv:2611.27240](https://arxiv.org/abs/2611.27240). That scale would freeze a thermal orbital at 2 K. The reset need not be thermal, but requires an unexplained source of mixing if that large gap applies. The postulated change in $`\Theta`$ is 1 K at 0.5 T and 4 K at 1 T. This is not justified by the bare muon field scale.
+
+For a quantitative spatial control retain the axial field component of a point magnetic dipole oriented normal to a planar ring and located on its axis at height $`d`$. Suppose all four orthonormal orbitals are confined to a disk of radius $`R`$ in the plane. The component divided by its on-axis value is $`b(y)=(1-y^2/2)/(1+y^2)^{5/2}`$, $`y=\rho/d`$, from the dipole field. For $`R/d\le0.1`$ the multiplication operator lies between $`b(0.1)`$ and one. Orthogonal compression preserves these bounds, and a uniform field gives zero off-diagonal coupling. The matrix $`a_0 I+c_1 C`$ has extremal eigenvalues $`a_0\pm |c_1|`$, so
+```math
+ |c_1|\le a_0[1-b(R/d)]/[2b(R/d)].
+```
+Take $`R=2`$ angstroms, $`d=20`$ angstroms and normalize the diagonal to 0.040 per microsecond. Even allowing the full field variation gives $`|c_1|\le0.000607`$. The maximal coherence-induced increment for $`0\le f\le1`$ is about 1.52% of the diagonal, less than 1.74% of the assumed increment. The ratio of two tiny changes can remain large. It is the absolute additional scale that fails here. This control concerns one field component and one explicitly distant source, not a bound on a nearby contact or transferred hyperfine interaction. The latter would need its own orbitals and field calculation.
 
 ## Context and sources
 

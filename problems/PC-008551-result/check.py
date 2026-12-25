@@ -27,3 +27,13 @@ for b in (.08,.2,.5,1):
 for b in (0,1,5,50):
     check(abs(lf(.04,b,8,60000)-lf(.04,b,8,30000))<.0005)
     print(b,[round(lf(.04,b,t,60000),5) for t in (2.2,5,8)])
+
+import math
+f=1/(1+(2/.84)**5)
+gap=2*.08617333*math.log((1+3*f)/(1-f))
+check(.0087<gap<.0089)
+y=.1
+b=(1-y*y/2)/(1+y*y)**2.5
+bound=.04*(1-b)/(2*b)
+check(bound<.000607 and bound/.035<.0174)
+print('thermal equivalent gap %.8f meV, dipole bound %.9f, ratio %.7f'%(gap,bound,bound/.035))
