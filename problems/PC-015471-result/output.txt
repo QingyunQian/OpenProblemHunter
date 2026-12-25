@@ -1,0 +1,7 @@
+contexts 2 strict 3 equal-split ambiguity verified
+contexts 4 strict 27 equal-split ambiguity verified
+contexts 8 strict 1731 equal-split ambiguity verified
+Hall subsets passed 3
+Hall subsets passed 5
+Hall subsets passed 9
+Bessel slack ok
