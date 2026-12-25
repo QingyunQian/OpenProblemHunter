@@ -1,0 +1,2 @@
+syndrome flips [4, 2, 1, 6]
+detection, logical commutants, detailed balance and clipping verified
