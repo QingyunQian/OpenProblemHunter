@@ -1,6 +1,8 @@
 # A conditional look-elsewhere probability for a square-root quark mass rule
 
-For the particular finite family below, **42,329 of 4,000,000** noisy null spectra have a match at least as close as the original central values. That is **1.0582%**, with a 95% binomial Wilson interval of **1.0482–1.0683%** for Monte Carlo error only. At the rounded tolerance 0.04% the frequency is **1.1748%**. These probabilities are conditional on a stated search and hierarchy model. Their interpretation changes appreciably if one changes the mass inputs or the way precision is defined.
+**Refined answer.** For the primary family the probability estimate is **1.06389%** with 95% simulation interval **1.06369–1.06410%**. [First-target integration](precision.md) handles overlaps analytically in the omitted variable and gives a much more precise calculation. Its updated 2026 result is **9.2393%**. The direct simulations below are independent checks, with wider intervals.
+
+In the direct calculation, **42,329 of 4,000,000** noisy null spectra have a match at least as close as the original central values. That is **1.0582%**, with a 95% binomial Wilson interval of **1.0482–1.0683%** for Monte Carlo error only. At the rounded tolerance 0.04% the frequency is **1.1748%**. These probabilities are conditional on a stated search and hierarchy model. Their interpretation changes appreciably if one changes the mass inputs or the way precision is defined.
 
 ## Inputs and statistic
 

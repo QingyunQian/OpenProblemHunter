@@ -155,3 +155,8 @@ def main():
 
 if __name__=="__main__":
     main()
+    import sys
+    from pathlib import Path
+    sys.path.insert(0,str(Path(__file__).resolve().parent))
+    import conditional
+    conditional.run(M25,M26,S25,S26,signed)

@@ -4,9 +4,9 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 ## Finite-family probability of a square-root quark-mass match with error propagation
 
-**Full solution.** With five ordered log-uniform masses over four decades, relative errors calibrated to PDG 2025 and all distinct ordered triples for r = 2 through 6, 42,329 of 4,000,000 spectra match the original central residual or better (1.0582%, 95% simulation interval 1.0482–1.0683%). I give the rounded benchmark, scan and hierarchy sensitivity, propagation of observational uncertainty, a separate PDG 2026 update, and an analytic control integral.
+**Full solution.** For the five-flavor four-decade log-uniform model with PDG 2025 relative errors, the mass-residual scan over distinct ordered triples and r = 2 through 6 gives 1.06389% (95% simulation interval 1.06369–1.06410%). I integrate out the smallest successful target, derive the exact noiseless count integral and the small-tolerance slope, and compare to direct simulation. Updated 2026 inputs give 9.2393%. I quantify scan, precision and prior sensitivity.
 
-Full numerical answer for the stated conditional probability question. The scan cap and prior are choices, and the Wilson intervals measure simulation error only. The calculated frequency is neither a model-independent probability nor a posterior probability of a physical theory.
+See `precision.md` for the sharper calculation. The probability is conditional on the stated search, hierarchy and input conventions. Wilson and empirical Bernstein intervals describe simulation error only. No posterior probability of a physical theory is implied.
 
 [Argument](proof.md) · [Method](log.md) · [Dated research record](trace/activity.jsonl)
 
@@ -19,5 +19,7 @@ Posing paper, Eq. (10) https://arxiv.org/abs/2606.10060
 Quark summaries https://pdg.lbl.gov/2025/tables/rpp2025-sum-quarks.pdf and https://pdg.lbl.gov/2026/tables/rpp2026-sum-quarks.pdf
 
 Cross-section top mass, page 9 https://pdg.lbl.gov/2025/listings/rpp2025-list-t-quark.pdf
+
+Finite-sample error control, Maurer and Pontil, Theorem 4 https://arxiv.org/abs/0907.3740
 
 Text and data CC BY 4.0. Code Apache-2.0.
