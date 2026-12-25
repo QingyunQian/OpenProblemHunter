@@ -27,3 +27,32 @@ for j in range(1,18):
     dp=3*r*r*(p*p/2+k*y**5/5)+r**3*(p*u+k*y**4*p)+r*y*p+r*r*(p*p+y*u)/2
     check(dp==k*r*r*y**5/10)
 print("metric extension and subcritical Pohozaev identity verified")
+
+# SPDX-License-Identifier: Apache-2.0
+from fractions import Fraction as F
+from itertools import product
+def check(b):
+    if not b:raise ArithmeticError("virial identity failed")
+samples=0
+for i,j,k,l in product(range(1,8),repeat=4):
+    s=F(i,9)
+    a=1-s
+    h=F(j,9)
+    u=F(k,6) # 4 pi r^2 rho
+    v=F(l,7) # 4 pi r^2 integral rho
+    b=(1-s*s)/2
+    # dots mean differentiation in log r
+    da=(u-b)/s
+    dh=-((1-h)*b+v)/(s*s)
+    dv=2*v+u*dh
+    Q=(a*(a-h)/2+v)/s # functional / r
+    dQ=((2*a-h)*da/2-a*dh/2+dv+Q*da)/s
+    check(Q+dQ+a*Q/(2*s)==(6*v-u*h)/(2*s))
+    w=a/h
+    dw=da/h-w*dh/h
+    check(dw==u/(s*h)-w*(1-w)*(1+s)/(2*s*s)+w*v/(s*s*h))
+    samples+=1
+print("exact GR derivative identities",samples)
+for model,c,p in [('N',F(0),F(0)),('RP',F(5,16),-F(5,12)),('GR',F(33,16),-F(11,4))]:
+    check(c+F(3,4)*p==0)
+    print(model,"slope threshold",p)

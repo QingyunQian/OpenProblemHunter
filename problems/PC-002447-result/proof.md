@@ -119,6 +119,84 @@ For a compact interval of successful central depths, the same strict test at a g
 
 For Newtonian $`\phi(t)\propto t^{7/2}`$ on positive inputs one gets $`G=C y^5`$. The exact solution $`a(1+4\pi C a^4 r^2/3)^{-1/2}`$ has no finite zero despite finite total mass. No even iterate can pass. Conversely for $`G=C y^2`$ (profile exponent one half), a forever positive solution has $`y(\infty)=0`$ by the density equation and $`y(r)\ge M(r)/r`$ by integrating the force to infinity. Hence $`M'\ge4\pi C M^2`$, impossible globally. This illustrates both sides without relying on numerical stopping near zero.
 
+## A local classification at the critical cutoff
+
+The general certificate above has no a priori degree bound. Here is an analytic way to decide a delicate family without searching that certificate. It includes cases in which the **same microscopic profile** gives opposite answers for different force laws.
+
+Use $`h=y`$ in both Poisson models, with rest energy removed as above, and $`h=1-e^{-y}`$ in Einstein. Set $`\rho(h)=G(y)`$ and $`F(h)=\int_0^h\rho(x)\,dx`$. For Einstein one has $`P=F/(1-h)`$. Indeed differentiating the pressure kernel gives $`P_y=G+P`$, and $`P(0)=0`$. The central value of $`h`$ is denoted by $`H`$.
+
+**Theorem.** Suppose that for some $`A>0`$ and $`k>0`$, $`\phi(t)\sim A t^k`$ at zero. For every sufficiently small positive $`H`$ there is a finite boundary if $`k<7/2`$, and there is no finite boundary if $`k>7/2`$. At equality write, when the expansion is available,
+```math
+ \phi(t)=A t^{7/2}(1+b t+c t^2+o(t^2)).
+```
+For each row in the table compare $`(b,c)`$ lexicographically with the displayed pair. A smaller pair implies finite radius and mass for every sufficiently small central depth. A larger pair implies infinite radius there. When the slopes differ only the expansion through first order with remainder $`o(t)`$ is needed.
+
+| model | critical $`b`$ | critical $`c`$ at this slope |
+|---|---:|---:|
+| Newtonian Poisson | 0 | 0 |
+| relativistic Poisson | $`-5/12`$ | $`115/1056`$ |
+| Einstein | $`-11/4`$ | $`1211/1056`$ |
+
+Equality through the two displayed orders alone is inconclusive. For profiles with analytic prefactor at the critical power we give a decision rule at **every** order below. In particular the profile $`t^{7/2}e^{-t}`$ gives finite stars at small depth in both Poisson models and infinite extent in Einstein. With $`e^{-t/4}`$ in place of $`e^{-t}`$ only the Newtonian stars have finite extent there.
+
+### A common sign test in areal radius
+
+The virial sign criterion is related to [Heinzle's spherically symmetric fluid criteria](https://arxiv.org/abs/gr-qc/0204034) and [Simon's fluid conditions](https://arxiv.org/abs/gr-qc/0204037). In particular $`6F-h\rho`$ in the Einstein case is $`(1-h)(6P-(e^y-1)\rho)`$. We give the radial calculation to specify the required hypotheses, then evaluate the sign through the microscopic kernels.
+
+Write $`\Delta=6F-h\rho`$. If $`\Delta\le0`$ throughout $`0<h\le H`$, there is no finite boundary. If $`\Delta\ge0`$ there, is positive somewhere in that interval, and
+```math
+ \limsup_{h\downarrow0}F(h)/(h\rho(h))<1/2 ,
+```
+there is a finite boundary. All assertions are about positive masses and the isotropic equations. No asymptotic falloff assumption is imposed.
+
+Use $`s=1,\ a=m/r`$ for Poisson and $`s=\sqrt{1-2m/r},\ a=1-s`$ for Einstein in the remainder of this calculation. Set $`u=4\pi r^2\rho`$, $`v=4\pi r^2 F`$, and
+```math
+ Q=\frac r s\left(\frac{a(a-h)}2+v\right).
+```
+A dot denotes differentiation in $`\log r`$. In Poisson, $`\dot a=u-a,\ \dot h=-a`$. In Einstein, $`\dot a=(u-m/r)/s,\ \dot h=-((1-h)m/r+v)/s^2`$. Substitution using $`\dot v=2v+u\dot h`$ gives
+```math
+ Q'=\frac{2\pi r^2}{s}\Delta-\chi\frac{a}{2rs}Q,
+ \qquad \chi={\bf1}_{\mathrm{Einstein}}.
+```
+Here the prime means $`d/dr`$. At the center $`Q\to0`$ and the integrating factor is regular. At any finite matter boundary $`Q=r a^2/(2s)>0`$. This proves the nonpositive case. The earlier continuation argument rules out a premature horizon.
+
+Suppose the solution under the positive hypothesis were global and positive. Then $`h\to0`$, since a positive limiting density would force at least cubic mass growth. In Poisson, integrating the exterior force gives $`h\ge m/r`$. In Einstein, use the mass presently enclosed as a lower bound for all later masses and omit pressure. Integration gives $`y\ge-\log s`$, so $`h\ge1-s`$. Thus $`0<z=a/h\le1`$ and $`s\to1`$. The integrating factor stays bounded at infinity since $`\int^\infty (m/r^2)dr<\infty`$ by the force equation and $`a\le2m/r`$ in Einstein. It follows that $`Q`$ eventually has a strictly positive lower bound.
+
+Set $`U=u/h`$ and $`R=F/(h\rho)`$. Positivity of $`Q`$ gives $`z(1-z)<2 R U`$. For Poisson $`\dot z=U-z(1-z)`$, whereas for Einstein
+```math
+ \dot z=\frac{U}{s}-\frac{1+s}{2s^2}z(1-z)+\frac{z v}{s^2 h}.
+```
+Thus eventually $`\dot z\ge c_0 U`$ for some $`c_0>0`$. In particular $`U`$ is integrable in log radius and $`z`$ increases to one, since a smaller positive limit would contradict $`z(1-z)<2RU`$. Now $`-\dot h/h`$ equals $`z`$ in Poisson and is at least $`(1-h)z(1+s)/(2s^2)`$ in Einstein. Both lower bounds tend to one. Hence $`rh^2\to0`$. Along a subsequence $`U\to0`$ and $`Q\le rh^2 R U/s\to0`$, a contradiction. This establishes the test.
+
+### Passing from the kinetic profile to the sign
+
+After omitting the same constant $`4\pi\sqrt2`$, the density is
+```math
+ \int_0^h \phi(t)\sqrt{h-t}\,K(h,t)\,dt
+```
+where the three kernels, in table order, are
+```math
+ 1,\quad (1+h-t)\sqrt{1+(h-t)/2},\quad
+ (1-h)^{-4}(1-t)^2\sqrt{1-(h+t)/2}.
+```
+All are analytic and equal one at the origin. Thus $`\rho\sim C h^{k+3/2}`$ with $`C>0`$, so $`R\to1/(k+5/2)<1/2`$. Comparing this with $`1/6`$ proves the noncritical assertions.
+
+At criticality substitute $`t=hX`$ and divide by $`Ch^5`$. This gives an average of the prefactor times $`K(h,hX)`$ for $`X`$ of beta law $`(9/2,3/2)`$, with $`\mathbb EX=3/4,\ \mathbb EX^2=33/56`$. The first two kernel coefficients are zero for Newtonian, and respectively
+```math
+ \frac54(1-X),\quad \frac7{32}(1-X)^2
+ \qquad\text{and}\qquad
+ \frac{15-9X}4,\quad\frac{287-274X+47X^2}{32}.
+```
+Call these $`K_1,K_2`$. The first two density coefficients are $`\mathbb E(K_1+bX)`$ and $`\mathbb E(K_2+bXK_1+cX^2)`$. Setting them successively to zero yields the table. Remainders are uniform under this averaging because $`0\le t\le h`$.
+
+More generally let the prefactor have coefficients $`b_i`$, with $`b_0=1`$. Then
+```math
+ d_j=\sum_{i=0}^j b_i\mathbb E[X^i K_{j-i}(X)],\qquad K_0=1.
+```
+At the first nonzero $`d_j`$ for $`j>0`$, $`\Delta\sim-C j d_j h^{6+j}/(6+j)`$ by integration. The coefficient of $`b_j`$ is strictly positive, giving the asserted ordered comparison. If all vanish for an analytic prefactor, analyticity under the integral gives $`\rho=Ch^5`$ locally. The nonpositive branch applies with equality. This last implication would not follow from a merely formal series.
+
+For depth intervals spanning a change of sign the sign test alone makes no decision. The input-only polynomial criterion remains applicable there. In the Newtonian model the same proof gives a global statement for pure powers since the kernel is constant.
+
 ## Context and sources
 
 The equilibrium review gives context for the standard radial construction. The new test uses linear functionals of the profile with a polynomial certificate. The previous radial iteration is retained only as an equivalent numerical reformulation. No earlier Commons solution was found.

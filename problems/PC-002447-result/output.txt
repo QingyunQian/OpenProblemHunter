@@ -1,2 +1,6 @@
 critical solution and exact first even bracket verified
 metric extension and subcritical Pohozaev identity verified
+exact GR derivative identities 2401
+N slope threshold 0
+RP slope threshold -5/12
+GR slope threshold -11/4

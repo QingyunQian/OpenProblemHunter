@@ -11,3 +11,5 @@
 1 1 0 0
 1 1 0 0
 basic optimum 1/61, vertex optimum 1/65, s,t 32/31 -4/31
+exact two-mode families 16
+cell inequalities, 12 scales

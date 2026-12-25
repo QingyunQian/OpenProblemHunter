@@ -117,3 +117,118 @@ for t in range(1,7):
             mass+=Q(good,2**(k//2))
         check(mass==fixed==((t%2==0)+(ncycles==2)*t))
 print('one- and two-contour leading pairings passed for times 1 through 6')
+
+# SPDX-License-Identifier: Apache-2.0
+"""Exact joint moment regression by two different representations."""
+from itertools import product
+from fractions import Fraction as F
+from math import comb, prod
+from functools import lru_cache
+from collections import Counter
+
+def check(cond):
+    if not cond:raise ArithmeticError("joint moment mismatch")
+
+@lru_cache(None)
+def cumul(n):
+    # Match one chosen + sign to the rest of its connected block.
+    return 1-sum(comb(n-1,j-1)*comb(n,j)*cumul(j) for j in range(1,n))
+check([cumul(i) for i in range(1,5)]==[1,-1,4,-33])
+
+def partitions(left,blocks=()):
+    if not left:
+        if all(len(q)%2==0 for q in blocks):yield blocks
+        return
+    for i,b in enumerate(blocks):
+        yield from partitions(left[1:],blocks[:i]+(b+(left[0],),)+blocks[i+1:])
+    yield from partitions(left[1:],blocks+((left[0],),))
+
+def predmap(ts):
+    pred=[]
+    for t in ts:
+        b=len(pred)
+        pred.extend([b+t-1]+list(range(b,b+t-1)))
+    return pred
+
+def rank(rows):
+    piv={}
+    for r in rows:
+        while r:
+            j=r.bit_length()-1
+            if j not in piv:
+                piv[j]=r
+                break
+            r^=piv[j]
+    return len(piv)
+
+def diagram(ts,l):
+    k=sum(ts)
+    pred=predmap(ts)
+    m=2**(2*l+1)
+    total=lead=F(0)
+    for blocks in partitions(tuple(range(k))):
+        b=len(blocks)
+        c={j:i for i,g in enumerate(blocks) for j in g}
+        A=[0]*b
+        for j in range(k):A[c[j]]^=1<<c[pred[j]]
+        r=rank(A)
+        d=k//2-b
+        exceptional=[j for i,g in enumerate(blocks) if len(g)>2 or A[i] for j in g]
+        check(len(exceptional)<=8*d+4*r)
+        def form(x,y):
+            return sum(((x>>i)&1)*(A[i]&y).bit_count() for i in range(b))
+        z=F(sum((-1)**(form(x,x)+form(x,y)+form(y,y)) for x,y in product(range(2**b),repeat=2)),4**b)
+        check(z**2*2**r<=1)
+        signed=0
+        for p in product((0,1),repeat=k):
+            if any(sum(p[j] for j in g)*2!=len(g) for g in blocks):continue
+            bits=[p[g[0]]^p[pred[g[0]]] for g in blocks]
+            if all(p[j]^p[pred[j]]==bits[c[j]] for j in range(k)):
+                x=sum(a<<j for j,a in enumerate(bits))
+                signed+=(-1)**form(x,x)
+        term=F(signed,2**b*m**d)*z**l*prod(cumul(len(g)//2) for g in blocks)
+        if r==d==0:
+            check(term==1)
+            lead+=term
+        total+=term
+    return total,lead
+
+@lru_cache(None)
+def trace(t,l):
+    m=2**(2*l+1)
+    amplitudes=Counter()
+    def bil(a,b):
+        return (a&b).bit_count()+sum(((a>>j)&1)*((b>>(j+1))&1) for j in range(1,2*l,2))
+    for seq in product(range(m),repeat=t):
+        if sum(seq)%2:continue
+        sign=(-1)**sum(bil(a,seq[j-1]) for j,a in enumerate(seq))
+        for root in [0,1]:
+            p=root
+            q=[0]*m
+            for a in seq:
+                p^=a&1
+                q[a]+=1-2*p
+            amplitudes[tuple(q)]+=sign
+    return {q:s for q,s in amplitudes.items() if s}
+
+def direct(ts,l):
+    # Only the zero coefficient is needed. Convolve shortest traces first.
+    z={(0,)*(2**(2*l+1)):1}
+    for t in sorted(ts)[:-1]:
+        w=Counter()
+        for q,x in z.items():
+            for p,y in trace(t,l).items():
+                w[tuple(i+j for i,j in zip(q,p))]+=x*y
+        z=w
+    last=trace(max(ts),l)
+    return F(sum(a*last.get(tuple(-i for i in q),0) for q,a in z.items()),
+             2**((2*l+1)*(sum(ts)//2)))
+
+def moment(ts):
+    if not ts:return 1
+    return int(ts[0]%2==0)*moment(ts[1:])+sum(ts[0]*moment(ts[1:j]+ts[j+1:]) for j in range(1,len(ts)) if ts[j]==ts[0])
+for l in [1,2]:
+    for ts in [(1,1),(2,),(1,1,2),(2,2),(1,3),(1,1,1,1),(1,1,2,2),(2,2,2),(3,3),(1,2,3)]:
+        v,g=diagram(ts,l)
+        check(v==direct(ts,l) and g==moment(ts))
+        print(2**(2*l+1),ts,'exact',v,'rank-zero pairings',g)

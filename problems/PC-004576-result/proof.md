@@ -97,6 +97,65 @@ If protected multiplicities at $`+1,-1`$ are $`n_0,n_\pi`$, put $`b_t=n_0+(-1)^t
 
 For each row the script projects a dense eight-state kick and compares the signed diagrams at time two with direct cyclic trace evaluation at all fifth roots for each independent phase. This quadrature is exact in exact arithmetic since the squared trace has degree at most four per angle. It also checks the mean.
 
+## A polynomial time window and a joint central limit theorem
+
+The same fixed class D kick admits a stronger conclusion. Put $`T_j=\operatorname{Tr}U^j`$ and $`e_j={\bf1}_{2\mid j}`$. For any fixed number of pairwise distinct positive times $`t_i`$, which may vary with $`m`$, the vector
+```math
+\left((T_{t_i}-e_{t_i})/\sqrt{t_i}\right)_i
+```
+converges jointly in moments and distribution to independent standard real Gaussians if $`\max_i t_i=o(m^{1/48})`$. In particular $`K_c(t)/t\to1`$ for every such sequence, and $`K_c(t)=t+o(1)`$ in the smaller but still polynomial window $`t=o(m^{1/52})`$. The powers are sufficient. They are not proposed as physical transition times.
+
+Here is a quantitative mixed moment estimate. Allow repeated times. For $`h`$ contours of lengths $`t_i`$ let $`k=\sum t_i`$, $`N_*=\prod\sqrt{t_i}`$, and define
+```math
+ x=(k+1)^{32}/m,\quad y=(k+1)^{12}(2/m)^{1/4}.
+```
+When $`x,y<1`$, for independent standard normals $`G_j`$ indexed by **time**, the following bound holds with $`C_h=2^h(h+1)^h`$,
+```math
+\left|\mathbb E\prod_{i=1}^h T_{t_i}
+-\mathbb E\prod_{i=1}^h(e_{t_i}+\sqrt{t_i}\,G_{t_i})\right|
+\le C_h N_* \left(\frac1{(1-x)(1-y)}-1\right).
+```
+For odd total length both moments vanish. We prove the bound for even length. The argument replaces a factorial union bound by counting the places at which a matched path can stop determining its partner.
+
+### Independent labels without a collision error
+
+At every visit the phase variable is a unit-circle random variable or its conjugate. Expand its joint moments in set partitions with joint cumulants on the blocks. For completeness these are the coefficients with distinct marked indices in the formal logarithm of the exponential moment generating function. Exponentiating gives the partition identity. Independence makes the logarithm additive across orbit labels. Rotation invariance forces each nonzero block to contain one label and equal numbers of each sign. For a balanced block of size $`2j`$ write its cumulant as $`c_j`$. Thus $`c_1=1`$, and selecting the block containing one specified positive occurrence yields
+```math
+ c_n=1-\sum_{j=1}^{n-1}\binom{n-1}{j-1}\binom nj c_j .
+```
+The labels of different blocks can now be summed **independently**, even when they coincide. This exact expansion is essential when the number of diagrams grows.
+
+For $`b`$ blocks put $`d=k/2-b`$. The total number of positions in blocks larger than pairs is at most $`4d`$ since their excess over two sums to $`2d`$. The absolute cumulant for a block of size $`s`$ is at most $`s!\,2^{s-1}`$. Indeed the logarithm gives weight at most $`j!`$ to any partition into $`j`$ pieces, and ordering all elements and inserting cuts enumerates all ordered partitions with possible repetitions. Thus the total weight of the large blocks is at most $`(2k)^{4d}`$.
+
+### Cancellation pays for the exceptional positions
+
+Use the binary transition matrix $`A`$ of the earlier proof, and put $`r=\operatorname{rank}_{\mathbb F_2} A`$. The signed kick factor of each independent two-bit coordinate has quadratic exponent $`Q=X^\top A X+X^\top A Y+Y^\top A Y`$. Its polar bilinear form has $`A`$ as an off-diagonal submatrix, hence has rank at least $`r`$. Squaring the mean sign and changing variables to one input and the difference of inputs gives an average over differences. The inner character average vanishes outside the polar kernel. Consequently each coordinate costs at most $`2^{-r/2}`$ in modulus. There are $`l`$ coordinates and $`2^{2l}=m/2`$. For fixed first bits at most $`2^h`$ initial sign choices survive. The independent label sum divided by the kick normalization contributes $`m^{-d}`$, so each partition costs at most
+```math
+ 2^h (2k)^{4d} m^{-d}(2/m)^{r/4}.
+```
+
+Mark all visits in large blocks and all visits in pairs whose row in $`A`$ is nonzero. Choose $`r`$ basis columns. Their combined supports have size at most $`2r+2d`$, since a column has at most as many nonzeros as departures from that block and the total excess is $`2d`$. Every nonzero row occurs in this union. At most $`E=8d+4r`$ positions are marked.
+
+The following encoding bounds the number of partitions for fixed $`d,r`$.
+
+1. Store the sorted list of marks, padded with a null value to length $`E`$. At each mark store the first position of its block. Also store the partner of its predecessor if the predecessor is unmarked, and null otherwise. There are at most $`(k+1)^{3E}`$ records.
+2. Every unmarked position is paired and its two predecessors must belong to a common block, by its zero row. Moving backwards from marks, the stored data therefore determine the partner of every unmarked position on a contour containing a mark. At a marked predecessor the propagation stops. If that predecessor belongs to a larger block, its full membership was already recorded.
+3. On a contour with no marks, backwards propagation never stops. Its partners cannot be marked because each unmarked position belongs to an unmarked pair. The partner map is injective and commutes with the backwards cyclic shift there. Hence this contour is matched antipodally to itself or matched by a cyclic shift to another unmarked contour of equal length. At most $`(h+1)^h`$ arrangements of contours are possible. Each matched pair of length $`t`$ has $`t`$ shifts, giving at most $`N_*`$ choices in total.
+
+This encoding only needs to be injective on valid partitions. The bound on the exceptional part, including the cumulants, is at most $`(k+1)^{32d+12r}`$. Summing the two geometric series except their joint constant gives the stated error.
+
+### The constant term
+
+With $`d=r=0`$ all contours are of type 3. A single antipodal match contributes one for even length. Each offset of two matched cycles contributes one, by the same first-bit parity argument as for two traces. The independent label convention makes the weights multiplicative over components. Thus each singleton costs $`e_t`$ and each pair costs $`t`$ for equal lengths and zero otherwise. This is precisely the expansion of the displayed Gaussian moment (or expand its exponential generating function). The invariant-tensor argument for the Haar reference below works unchanged for the product of all cycles when $`k<2m`$.
+
+For each fixed joint moment the scaled error tends to zero in the first window. Centering introduces only lower order products with coefficients bounded after normalization. The Gaussian moment generating function exists near the origin, giving moment determinacy and joint convergence by scalar projections. For two equal lengths the absolute error in the raw moment is $`O(t(x+y))`$, and the first moment has error $`O(\sqrt t(x+y))`$. These go to zero in the second window, proving the absolute connected estimate.
+
+### Checks and scope
+
+For example at 32 labels the exact moment $`\mathbb E(T_1 T_3)=-3/8`$ differs from the limiting zero. The included test computes products directly by convolving integer Fourier coefficients and independently by balanced cumulants, including the first-bit restrictions. It checks the rank bound and the number of marked visits for every tested partition. In particular it tests cancellation, rather than replacing finite-size moments by their asymptotes.
+
+The reference calculation is within the classical theory of trace moments. See [Hughes and Rudnick](https://arxiv.org/abs/math/0206289) for the related question of Gaussian moments of classical compact groups. The result proved here concerns the specified non-Haar quenched circuit. Its time window is polynomial in the number of phase labels, not the number of spins. No spatial locality is assumed in the asymptotic theorem.
+
 ## Context and sources
 
 Kumar, Prosen and Roy provide the configuration-phase construction in the Dyson classes. I extend the microscopic phase average to symmetry-related phases. No previous Commons submission was found.

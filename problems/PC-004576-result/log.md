@@ -13,3 +13,9 @@ The [activity file](trace/activity.jsonl) records selected work on this question
 Added a fixed class D kick, a growing-time ramp with a partition error bound, and a direct invariant-tensor calculation of the special-orthogonal reference. The other six classes retain the finite-time formulas.
 
 The original export describes the submitted version. The changes above were developed with Codex (GPT-6). The current proof and check supersede the corresponding files in that export. See the [earlier files](https://github.com/QingyunQian/OpenProblemHunter/tree/a7f70fc5a4d165ab4a0143ba11031b726b517193/problems/PC-004576-result).
+
+## Follow-up theorem
+
+For this same D family I further obtain a joint central limit theorem for distinct positive times $`t_i=o(m^{1/48})`$, with fixed vector dimension. The centered traces scaled by $`\sqrt{t_i}`$ have independent standard Gaussian limits. The connected ramp has absolute error $`o(1)`$ for $`t=o(m^{1/52})`$. The proof uses phase cumulants to remove collisions exactly and the rank of a binary transition matrix to count exceptional visits. This is polynomial in the Hilbert-space dimension. It does not assert universality for short-range kicks.
+
+[Follow-up operations, source, and test outputs](trace/extension.jsonl). This dated supplement records work with Codex (GPT-6) on the additional result. The earlier material remains available at its [previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/3b1fe3366dd28f65428ab9fd851c939008a6d22e/problems/PC-004576-result).
