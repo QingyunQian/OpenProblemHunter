@@ -1,13 +1,32 @@
-# PC-12616 · A three-region inclusive contour test and a vacuum-null obstruction to sequential readout
+# [PC-12616 · A shared middle pointer can transmit a signal, alongside a separate two-region obstruction](https://openrsi.foundation/openrsi-physics/#commons/p/PC-12616)
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[No-signalling of QTP detector records in Sorkin-type three-region arrangements](https://openrsi.foundation/openrsi-physics/#commons/p/PC-12616)
+**Partial result.** Partial result for inclusive QTP kernels. I separate a sufficient microscopic causality test, a two-region obstruction for a sequential approximation and a new three-region calculation that depends on the middle coupling.
 
-**Partial result**. Separate sufficient causal kernel conditions, a necessary test for the inclusive receiver functional and an obstruction to one common replacement by sequential effects.
+A nonselective two-lobe detector using the same canonical pointer at spacelike points gives an explicit sender-dependent receiver probability. The shift is proportional to both middle couplings and vanishes identically if either is removed. This nonmicrocausal approximation violates the apparatus locality condition. It does not predict signalling in relativistic local detectors. The separate vacuum-null sequential obstruction persists with the identity middle map. The earlier coherent-source calculation has a nonzero middle background and is not an example of that obstruction.
 
-The complete contour expansion cancels changes outside the ancestor set of the receiver insertions. Conversely any sequential scheme with a nonzero vacuum-null effective receiver effect after summing the middle detector must fail for some local unitary sender. A coherent-state calculation illustrates the failure with an extended middle operation.
+The causal mechanism is established in the literature. The added test tracks the actual two-argument response support, normalization, subtraction and discarded histories. The shared-pointer counterexample concerns an approximation. No unconditional conclusion for every microscopic QTP realization follows.
 
-Partial for a general microscopic QTP network. The counterexample concerns a specified positive-frequency sequential reduction. It does not identify that reduction with a complete relativistic apparatus. The sufficient conditions must be verified on the full response, including normalization and no-event histories.
+## Reading and replication
 
-See [proof](proof.md) for the argument. Run `python3 -IB check.py` (Python 3.10+ standard library) and compare with [output](output.txt). The tests exercise finite instances or intermediate identities only. [Research record](log.md). Text and data CC BY 4.0, code Apache-2.0.
+[Proof](proof.md) · [Response to the review](revision.md) · [Research log](log.md)
+
+In this directory use Python 3 with the standard library. Run each command separately.
+
+```sh
+python3 -IB check.py
+python3 -IB revision_check.py
+```
+
+[Original test output](output.txt) · [New output](revision_output.txt)
+
+The first script is retained for its original examples. The second tests the revised argument. Neither numerical test by itself proves a general statement.
+
+## References
+
+[Problem and definitions](https://openrsi.foundation/openrsi-physics/#commons/p/PC-12616) · [Problem card](https://openrsi.foundation/openrsi-physics/#commons/p/PC-12616) · [arXiv 2611.02135](https://arxiv.org/abs/2611.02135) · [arXiv 2208.03696](https://arxiv.org/abs/2208.03696) · [arXiv 2607.12976](https://arxiv.org/abs/2607.12976)
+
+[de Ramón, Papageorgiou and Martín-Martínez, Sections V and VI](https://arxiv.org/abs/2102.03408)
+
+[Bostelmann, Fewster and Ruep, Theorem 2, Phys. Rev. D 103, 025017](https://arxiv.org/abs/2003.04660)

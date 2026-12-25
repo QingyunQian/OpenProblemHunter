@@ -1,0 +1,4 @@
+delay 0.10, W lower 0.04613326, amplitude upper 0.75146468, zero-price upper 1.12577081
+delay 0.40, W lower 0.03083961, amplitude upper 0.49910921, zero-price upper 0.71422680
+delay 1.50, W lower 0.00455902, amplitude upper 0.09584944, zero-price upper 0.10268388
+delay 2.70, W lower 0.00003290, amplitude upper 0.00577386, zero-price upper 0.00174577

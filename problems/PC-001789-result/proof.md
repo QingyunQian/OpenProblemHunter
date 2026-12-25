@@ -1,8 +1,12 @@
-# Broken reflection invisible in the mean but detectable in odd higher moments
+# [PC-1789 · An orthogonality-tuned scalar illustration and a termwise parity selection rule](https://openrsi.foundation/openrsi-physics/#commons/p/PC-1789)
 
-Relativistic existence examples without broken Lorentz symmetry, in which a broken reflection leaves the expectation value invariant while changing odd higher moments (partial result).
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-Bounded-region polynomials $`O_k`$ in a 3+1D free massless scalar have identical vanishing means across the full shift family of vacua $`\omega_v`$, but a third moment with definite nonzero sign in every nonzero vacuum. This third moment rules out any unbroken symmetry mapping $`O_k`$ strictly to $`-O_k`$, even though the shifted reflection $`\phi \mapsto 2v-\phi`$ is an unbroken symmetry of $`\omega_v`$ that sends $`O_k \mapsto -O_k + 2v B^k C`$. This answers the existence question for designed free-scalar observables; characterizing general structural features shared across broader interacting or Lorentz-breaking theories remains open.
+**Partial result.** Partial result. This is a free-field illustration with an imposed covariance constraint. I withdraw the claim that it answers the existence question in the absence of conventional selection rules.
+
+The mean of $`O_k`$ vanishes on the constant-shift vacuum family if and only if the two zero-integral smearings are covariance-orthogonal. The third moment $`18vbc(3k)!!`$ excludes a strict sign flip of the whole observable at nonzero $`vbc`$. It does not exclude symmetries acting on separate terms. In the reviewer's parity example all three means are symmetry-forced even though every odd moment from order three onward has the sign of $`vbc`$.
+
+Parity and the unbroken shifted reflection explain the termwise cancellations for the explicit profiles. The general existence question without a surviving selection rule, and the structural comparison with interacting examples, remain open.
 
 ## Vacua
 
@@ -55,3 +59,26 @@ Even given the imposed condition $`(B,C)=0`$, the example remains nontrivial in 
 The framid question of Kourkoulou, Nicolis and Sun (2101.11620) motivates the test. The example here uses Gaussian contraction structure and tests for a hidden symmetry on the observable by its spectral distribution.
 
 [Problem card](https://openrsi.foundation/openrsi-physics/#commons/p/PC-1789) · [arXiv 2101.11620](https://arxiv.org/abs/2101.11620)
+
+## Additional analysis for the revision
+
+### The parity counterexample
+
+Use a ball centered on the parity origin. Choose a nonconstant smooth radial real bump $`g`$ of nonzero integral. Take $`B`$ from the normalized Laplacian of $`g`$, and $`C`$ from the normalized first spatial derivative of $`g`$. These have zero integral, opposite parity and nonzero finite covariance norms. The covariance is invariant under spatial inversion, so they are orthogonal. Take $`D`$ from $`g/\int g`$ after subtracting its projection onto the $`B`$ profile. It is even, has integral one and is orthogonal to $`B,C`$.
+
+Both spatial inversion and the reflection about the mean field $`v`$ preserve $`\omega_v`$. With $`B,D`$ even and $`C`$ odd, spatial inversion forces the means of $`DB^kC`$ and $`bB^{k+1}C`$ to vanish. Shifted reflection sends $`B,C`$ to their negatives and forces the mean of $`cB^k C^2`$ to vanish for odd $`k`$. These termwise rules explain the zero mean fully. The third moment remains $`18vbc(3k)!!`$. This example, due to the reviewer, invalidates the inference from the third moment to the absence of selection rules.
+
+### Even the entire hierarchy of higher odd moments is insufficient
+
+Let $`p\ge3`$ be odd. Expand $`(D+bB+cC)^p B^{kp} C^p`$ in powers $`i,j,l`$ of $`D,bB,cC`$. Independence gives the exact expectation
+
+```math
+\sum_{i+j+l=p}\frac{p!}{i!\,j!\,l!}\,\mathbb E[D^i] b^j c^l\,\mathbb E[B^{kp+j}]\,\mathbb E[C^{p+l}].
+```
+
+Nonzero terms require $`j,l`$ odd and therefore $`i`$ odd. The odd moments of a Gaussian of mean $`v\ne0`$ have the sign of $`v`$ by expansion around its centered variable. Consequently every surviving term has the same sign, that of $`vbc`$, and $`(p-2,1,1)`$ always survives. For $`p=1`$ there is no such term. Hence even knowing the full higher odd hierarchy has one nonzero sign would not diagnose the absence of separate parity rules. This conclusion is restricted to the imposed Gaussian construction.
+
+## References
+
+- https://openrsi.foundation/openrsi-physics/#commons/p/PC-1789
+- https://arxiv.org/abs/2101.11620

@@ -1,0 +1,5 @@
+k 1 third moment / vbc 54 odd orders through 15 passed
+k 3 third moment / vbc 17010 odd orders through 15 passed
+k 5 third moment / vbc 36486450 odd orders through 15 passed
+k 7 third moment / vbc 247487590350 odd orders through 15 passed
+k 9 third moment / vbc 3842244840183750 odd orders through 15 passed
