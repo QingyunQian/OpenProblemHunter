@@ -65,3 +65,11 @@ for r in [.0011,.0014]:
     for p in [.0004,.0035]:
         a=run(p,r)
         print(p,r,'signal %.6f raw %.6f'%a[1:])
+
+for hbg in (12.5,15,17.5,25,30,35):
+    for rate in ([.00125,.0036] if hbg<=17.5 else [.00125]):
+        for p in (.0004,.0035):
+            lo=run(p,rate,4,144,g=hbg/658.2119569)
+            hi=run(p,rate,7,288,g=hbg/658.2119569)
+            check(max(abs(x-y) for x,y in zip(lo,hi))<1e-5)
+            print('hbar_g',hbg,'R',rate,'P',p,'mean %.7f signal %.7f observed %.7f'%hi)

@@ -1,12 +1,12 @@
-# PC-8444 · A nonperturbative subgap vortex spectrum with a zero-mode deletion test and a trivial mimic
+# PC-8444 · Conditional harmonics of a nine-level vortex model and a trivial spectral mimic
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Subgap harmonic emission from a vortex-bound Fu–Kane Majorana mode](https://openrsi.foundation/openrsi-physics/#commons/p/PC-8444)
 
-**Full solution**. Conditional spectrum for a specified circular Fu–Kane core projection, a flat-top pulse and a surrounding off-resonant pair channel. A model-independent uniqueness claim from a harmonic list is impossible.
+**Partial result**. A conditional nine-level projection for a circular vortex and a flat-top pulse. The level spacing, dipole integrals, reset and background weight are assumed. A microscopic Fu–Kane BdG calculation of them remains open.
 
-For gap $`6.25\hbar\omega`$, level spacing $`1.3\hbar\omega`$, drive $`0.9\hbar\omega`$ and damping $`0.12\omega`$, the core radiates odd harmonics 1, 3 and 5 in gap. The third and fifth dipole radiation powers relative to the first are 0.01775 and 0.00000603. Cutting only the zero-mode vertices removes the cold core signal in this model. A trivial pair transition can mimic it exactly.
+With all nine subgap levels and spin-four matrix elements, the third and fifth dipole power ratios are 0.01775 and 0.00000603 at drive coefficient 0.9. The spin algebra makes these normalized ratios independent of spin at fixed generator coefficient. With constant adjacent matrix elements matched to the old central vertex, the third ratio changes from 0.06876 for five levels to 0.01196 for nine. At weight ten the background/core amplitude ratio at the first line is 1.115, so only harmonics 3 and 5 show separation for the spin-four example. Deleting the zero-state links kills the cold core response. A trivial pair can mimic the normalized spin spectrum.
 
 A projected electric dipole model with specified parameters. They are not inferred from any sample. The conclusions do not require every vortex to have these matrix elements. No assertion of a universal power, topology witness or experimental detection. The field is the screened local field.
 
