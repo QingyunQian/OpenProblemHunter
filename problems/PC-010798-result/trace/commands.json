@@ -1,0 +1,23 @@
+{
+  "problem": "PC-10798",
+  "items": [
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 460,
+      "command": "cat >next25/sources-10798.json <<'\"'ENDDATA'\n[\n  {\n    \\\"url\\\": \\\"https://arxiv.org/abs/2210.05591\\\",\n    \\\"heading\\\": \\\"[2210.05591] Relativistic time-of-arrival measurements: predictions, post-selection and causality problem\\\"\n  },\n  {\n    \\\"url\\\": \\\"https://arxiv.org/abs/2602.14175\\\",\n    \\\"heading\\\": \\\"[2602.14175] Quantum field theory measurements for relativistic particles\\\"\n  }\n]\nENDDATA\nrr 'cat >next25/sources-10798.json' <next25/sources-10798.json\""
+    },
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 4261,
+      "command": "srv [cpu] '\"'cd [task directory]; export OPENBLAS_NUM_THREADS=1; nice -n 15 bash -se' <<'SERVER'\ncd next25\ntest -s 10798.events;python3 assemble.py build 10798\nSERVER\n\"",
+      "output": {
+        "text": "10798 -IB -2 0.02 signal/tree 1.000240728\n-2 0.01 signal/tree 1.000060046\n-2 0.005 signal/tree 1.000015003\n0 0.02 signal/tree 0.998801362\n0 0.01 signal/tree 0.999700085\n0 0.005 signal/tree 0.999925005\n\n10798 -IOB -2 0.02 signal/tree 1.000240728\n-2 0.01 signal/tree 1.000060046\n-2 0.005 signal/tree 1.000015003\n0 0.02 signal/tree 0.998801362\n0 0.01 signal/tree 0.999700085\n0 0.005 signal/tree 0.999925005\n\n",
+        "truncated": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+-2 0.02 signal/tree 1.000240728
+-2 0.01 signal/tree 1.000060046
+-2 0.005 signal/tree 1.000015003
+0 0.02 signal/tree 0.998801362
+0 0.01 signal/tree 0.999700085
+0 0.005 signal/tree 0.999925005
