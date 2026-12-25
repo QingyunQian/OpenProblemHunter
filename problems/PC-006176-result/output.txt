@@ -1,0 +1,2 @@
+ring windows and Bell-rank counts passed
+outward cuts 4504
