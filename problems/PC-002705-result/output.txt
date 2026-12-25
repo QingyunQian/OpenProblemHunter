@@ -1,0 +1,9 @@
+4 7 8 edges and both flows exact
+6 18 30 edges and both flows exact
+8 47 104 edges and both flows exact
+10 123 340 edges and both flows exact
+12 322 1068 edges and both flows exact
+14 843 3262 edges and both flows exact
+16 2207 9760 edges and both flows exact
+18 5778 28746 edges and both flows exact
+20 15127 83620 edges and both flows exact
