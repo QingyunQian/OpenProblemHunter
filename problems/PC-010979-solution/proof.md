@@ -1,4 +1,6 @@
-# A multi-visit spacetime extension of the Lugano process
+# Finite Alice and Bob port charts for a three-visit Lugano circuit
+
+**Partial result.** I add two clock-and-position controlled realizations and an explicit finite unitary between Alice and Bob history ports to the known three-visit circuit of Wechs, Branciard and Oreshkov and its time-stamped presentation in Example 6 of Salzger and Vilasini. The circuit, its violation of acting once and the causal game are prior work. The two charts have common exterior ports and reproduce the same contracted unitary on the prescribed reference inputs, with coherent access to Charlie's dilation and inverse. I do not identify Charlie's logical time-delocalized subsystems in these charts or establish a perspective localizing his logical operation.
 
 The question expressly permits a relaxation of the fine-grained closed-laboratory assumptions. I use that option. This is an ideal finite quantum network in ordinary acyclic spacetime with clocks, movable stations, delay lines and coherent control. I do **not** give a one-visit implementation, a test against arbitrary multi-round causal networks, or a model of dynamical gravity. The underlying time-delocalized circuit is due to Wechs, Branciard and Oreshkov. The construction below equips the visits with two physically correlated reference systems and couples the routes to them. It also gives a direct check of the composed map even with private memories.
 
@@ -46,7 +48,7 @@ Place the intervening XOR at the temporal and spatial midpoint in each descripti
 (t,x)\longmapsto (g_c(t),x-h_c(t)).
 ```
 
-Each frame localizes its own intersection and gives two times and two positions to the other one. The different **relative orders** cannot be removed by a common translation. Charlie's worldline also has coherent spacetime alternatives. In his own moving chart the offset can be removed by an $`s`$-controlled translation and increasing rescheduling matching the three visits, fixing the endpoints.
+Each frame localizes its own intersection and gives two times and two positions to the other one. The different **relative orders** cannot be removed by a common translation. Charlie's worldline also has coherent spacetime alternatives. Relabeling his three physical visits is different from localizing a single logical slot. I leave the latter question open.
 
 ### Physical coupling and reversible change of description
 
@@ -56,7 +58,52 @@ Use the actual readings as triggers. For A and B route the payload to the local 
 
 No visit time or position is measured. At 13 both clocks are at 13, both origins at the dock, and the branch-dependent position and timing scratch registers are clear. This is essential because $`c`$ will be coherently mixed again. At 20 only the fixed clock advances and the retained offset remain on the reference systems. For either offset the induced operator on matter is exactly the matrix proved above, so any offset superposition is preserved, including its off-diagonal terms. One can check interference by recombining the two offset paths and testing $`X_s`$. For the middle superposition, the undo on the exceptional sector uses interference between $`c`$ paths. For example a Hadamard Charlie, $`p_3=0`$ and fixed $`a=0,b=1`$ yield the pure third-wire state $`H|1\rangle`$ there. Dephasing $`c`$ after the first call instead gives a maximally mixed third wire on this example.
 
-For a unitary chart change on the extended interfaces, retain the reference readings and use $`c`$ from the unchanged wire throughout the middle. On the branch-$`c`$ history ports use the bijection above, carrying all station, payload, memory and vacuum attachments with the port. Choose the finite port sets in the two charts by taking the matched images of the occupied and transport ticks branchwise. Pad the unions to equal sizes and complete each branch bijection by pairing unused ports. Spatial translations act on a sufficiently large cyclic grid with no wrap on populated trajectories. The resulting wire permutation $`\Pi_c`$ induces the unitary $`\sum_c |c\rangle\langle c|\otimes\Pi_c`$ on the coordinate registers and time-bin factors, including exchanging which origin and clock are used for relative labels. Retain the old origin relative to the new one, so the inverse uses $`g_c^{-1}`$ and the opposite displacement. This is a chart change on the intermediate tensor factors, not a gate acting backwards on an emitted message. Conjugating the port projectors and transporting the wire identifications gives the B chart schedule. It preserves path order branch by branch, is identity on the common exterior interfaces, and requires no control wire beyond their middle window. The **physical readings** for both descriptions were generated before this change of basis. A superposition of control values generally correlates these readings with the matter.
+### An explicit finite change of ports
+
+Example 6, Eq. (69) of [Salzger and Vilasini](https://arxiv.org/abs/2605.08351) already represents the forward, inverse and forward Charlie interactions by time-stamped ports. The extra structure here is the correlated pair of station readings, the position-dependent interaction projectors, and a specified finite change of basis for two choices of origin and time. These are ideal digital reference devices in a background network. No claim about a unique physical realization of the chart transformation is needed.
+
+Use time and clock registers modulo 23 and doubled spatial coordinates modulo 19. Denote a port by
+$`p=(t,x,a,u,b,v,l,w)`$. The first pair labels the signal, the other three pairs give named clock and position registers for Alice, Bob and Charlie. These lower-case letters here are register values, independent of the earlier notation for outputs. In the middle, Charlie is docked in A coordinates, with clock reading the A time. It is a spectator clock. The same physical reading is carried over to the other description.
+
+Use the following permutations on the time register, acting as identity on all other labels.
+
+| input | 4 | 6 | 8 | 10 | 12 |
+|---|---:|---:|---:|---:|---:|
+| $`\pi_0`$ |10|12|4|6|8|
+| $`\pi_1`$ |8|10|12|4|6|
+
+Let $`D_c(t)=2(-1)^c`$ on these five labels and zero elsewhere. For the offset $`s`$, the unchanged third bit $`c`$ and the spectator matter and memory data $`m`$, define
+
+```math
+W|s,c,m;t,x,a,u,b,v,l,w\rangle
+=|s,c,m;\pi_c(t),x-D_c(t),a,u-D_c(t),b,v-D_c(t),l,w-D_c(t)\rangle .
+```
+
+Each permutation preserves the five-label set. Reversing the sign of the shift and using $`\pi_{1-c}`$ therefore inverts it on **every** register vector. On multiple rail modes apply the induced permutation of the port factors, including vacuum. The offset is a retained qubit, never a sampled classical parameter. This unitary fixes the two boundary ports at 3 and 13 and all exterior ports even on arbitrary register values. The two unused times per branch complete a permutation. They need not be ordered. The populated edges in both charts remain strictly forward. The finite permutation agrees with the interpolating change above on the occupied event set. It does not demand a monotone bijection of all ticks of a finite grid.
+
+### The B circuit
+
+Write $`D(t)=(t,0,t,0,t,0,t,0)`$ for a dock port. In either chart start at $`D(3)`$, pass successively through the three entries in a row below and return to $`D(13)`$. The middle entry is the controlled XOR. All positions below are doubled.
+
+| chart and control | first gate | XOR | last gate |
+|---|---|---|---|
+| A, 0 | A (8,0) | (10,1) | B (12,2) |
+| A, 1 | B (4,−2) | (6,−1) | A (8,0) |
+| B, 0 | A (4,−2) | (6,−1) | B (8,0) |
+| B, 1 | B (8,0) | (10,1) | A (12,2) |
+
+More explicitly the two B rows use the following triples of physical ports in the order $`(t,x,a,u,b,v,l,w)`$.
+
+```text
+0    (4,-2,8,-2,4,0,8,-2)  (6,-1,10,-2,6,0,10,-2)  (8,0,12,-2,8,0,12,-2)
+1    (8,0,4,2,8,0,4,2)     (10,1,6,2,10,0,6,2)     (12,2,8,2,12,0,8,2)
+```
+
+On the actual B time slices, run Alice at 4 on branch zero, its XOR into wire two at 6, Bob at 8 on both branches, the inverted-control XOR into wire one on branch one at 10, then Alice on that branch at 12. All laboratory firings require clock 8 and position coincidence. Thus changing charts moves the common gate from Alice to Bob. Reversing the order of gates within a fixed branch would change the bare process and is not the question being tested.
+
+For an edge from prescribed port $`p_j`$ to $`p_{j+1}`$ the controlled modular translation by $`p_{j+1}-p_j`$ is a unitary transport. On the routed input space the B transport sends $`Wp_j`$ to $`Wp_{j+1}`$ and the B gate acts by exactly the carried A gate, by the table and invariance of the clock and coincidence tests. These equalities intertwine each step including its matter output. Induction proves equality for any coherent superposition of routed inputs. If an intertwiner on all misinitialized ports is desired, use $`W T_A W^\dagger`$ for each B transport there and on the populated inputs. The simple B translations used in the test need only agree with this completion on the populated inputs.
+
+For both charts the common outer circuit starts at $`D(0)`$. A Charlie encounter scheduled at $`t_0+s`$ uses all clocks at that time, the signal and Charlie at $`6+2s`$, and Alice and Bob docked. Translate first to this port for $`t_0=1`$, then to $`D(3)`$. After $`D(13)`$ use the corresponding inverse encounter for $`t_0=14`$, the flip at $`D(16)`$, the forward encounter for $`t_0=17`$ and finally $`D(20)`$. All are reversible conditional translations retaining the offset. They couple the reference registers to the actual trigger tests. This constructs two perspectives on a circuit with three physical visits. A subsystem identification of Charlie's single logical input and output and a possible localization or impossibility theorem for his perspective remain open.
 
 ## Records and the closed-laboratory obstruction
 
@@ -64,7 +111,7 @@ Choose independent uniform bits $`x_J`$ in private memories, swap them with each
 
 The ordinary directed network is acyclic. The **logical** Charlie laboratory uses three temporally separated live interactions, with access to the same memory even after the A/B outputs have been produced. This explicitly fails acting once, as anticipated by Salzger and Vilasini. The records cannot be used to reject ordinary multi-visit circuit models. Perfectly distinguishable labels and an acyclic common background are compatible with this construction precisely because of the permitted relaxation. No conditioning on successful paths, nonunitary deletion of records, closed timelike curve or one-use black-box inverse is invoked.
 
-The numerical check compares full contracted matrices for two private dimensions in both charts and offsets. It also tests the deterministic records and the ordering of the chart anchors. The spatial transport and erasure argument is analytic.
+The new standard-library test represents the signal port, three station clocks and positions, the offset and six matter bits explicitly. It checks the inverse factor by factor and compares independently specified A and B histories through $`W`$ after **each** transport and gate. For complex Fourier gates with phases it tests all 128 input columns on the routed subspace, then a coherent superposition with a relative offset phase. The final amplitude comparison with the contracted formula checks for residual route records. Separate swap tests verify all eight game settings. Negative controls displace the clock or the station and use the wrong chart. The archived NumPy regression adds random private-memory tests of the contracted matter map alone.
 
 ## Contributor
 

@@ -2,15 +2,15 @@
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-## Two physical clock and position frames for coherent multi-visit Lugano dynamics
+## Finite Alice and Bob port charts for a three-visit Lugano circuit
 
-**Full solution.** I construct a clocked spatial routing extension of the unitary Lugano process in the allowed multi-visit model. It reproduces the contracted unitary for all local unitary dilations, with reversible access to Charlie's dilation and its inverse, and gives success 1 against a causal bound of 3/4. Two physical coordinate systems localize Alice or Bob with common endpoints. Charlie violates acting once.
+**Partial result.** I add two clock-and-position controlled realizations and an explicit finite unitary between Alice and Bob history ports to the known three-visit circuit of Wechs, Branciard and Oreshkov and its time-stamped presentation in Example 6 of Salzger and Vilasini. The circuit, its violation of acting once and the causal game are prior work. The two charts have common exterior ports and reproduce the same contracted unitary on the prescribed reference inputs, with coherent access to Charlie's dilation and inverse. I do not identify Charlie's logical time-delocalized subsystems in these charts or establish a perspective localizing his logical operation.
 
-This answers the version explicitly permitting a relaxation of the fine-grained laboratory assumptions. Charlie must keep his dilation and memory coherent for three visits. The known time-delocalised circuit is credited separately from the clock / station coupling and matched frames.
+This is a partial result under the multi-visit relaxation. Charlie must keep his memory coherent across three interactions. The code tests the change of chart on clock and position registers and retains an offset qubit. The literal visits do not exhibit a single localized Charlie operation.
 
 [Argument](proof.md) · [Method](log.md) · [Dated research record](trace/activity.jsonl)
 
-Run `python3 -IB check.py` using Python 3 with NumPy. See [expected output](output.txt). This is an expert-reviewed problem with no official checking program.
+Run `python3 -IB check.py` using Python 3.10+ and its standard library. Optional `legacy_check.py` uses NumPy and reproduces `legacy_output.txt` for the matter-only regression. See [expected output](output.txt). This is an expert-reviewed problem with no official checking program.
 
 ## References
 

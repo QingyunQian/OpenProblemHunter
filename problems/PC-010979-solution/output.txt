@@ -1,4 +1,5 @@
-private dimension 1 8 triples, both frames and offsets, error < 2e-12
-private dimension 2 8 triples, both frames and offsets, error < 2e-12
-all 8 setting triples correct, causal ceiling 6/8
-all branch maps strictly increasing on occupied events
+inverse on every time/coordinate factor, exterior ports fixed
+matched all ports, distinct intermediate histories
+128 columns and coherent offset state agree with bare amplitudes
+all 8 setting triples recorded, both offsets retained
+missed encounters detected for wrong reading, position and chart
