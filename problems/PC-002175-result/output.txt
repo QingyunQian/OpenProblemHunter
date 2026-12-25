@@ -1,0 +1,2 @@
+six discrete experiments, including score defects, passed
+grounded Dirichlet energies agree
