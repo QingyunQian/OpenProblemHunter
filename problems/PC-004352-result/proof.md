@@ -2,7 +2,7 @@
 
 Conditional result in general dimension and microscopic sufficient estimates in one dimension. The link model need not realize the hypothesized disordered critical point.
 
-A relative annular tail bound suffices to eliminate diffusivity from the fluctuation inequality. In contrast an absolute stretched cone need only imply a logarithmically weakened comparison at onset. For independent weak links I derive an annealed commutator bound at the requested power with no exponent slack, enough to exclude asymptotic diffusion for $`z>2`$. I separate the marginal case.
+A relative annular tail bound suffices to eliminate diffusivity from the fluctuation inequality. In contrast an absolute stretched cone need only imply a logarithmically weakened comparison at onset. For independent weak links I derive a disorder-averaged commutator bound at the endpoint power. Baldwin et al. already give the weak-link construction and sub-endpoint exponents sufficient to exclude diffusion for $`z>2`$. I separate the marginal case.
 
 ## Use an annulus rather than the zero moment
 
@@ -57,6 +57,6 @@ At fixed temperature the logarithm after inversion cannot offset any positive po
 
 ## Context and sources
 
-I use the fluctuation bound of arXiv:2310.16948 Eqs. 22–23 as an input. The bottleneck estimate is inspired by the distinct heavy-field mechanism of arXiv:2409.17242. The addition is the annealed link argument plus a quantitative criterion distinguishing absolute and hydrodynamically normalized causality. No earlier Commons answer found.
+I use the fluctuation bound of arXiv:2310.16948 Eqs. 22–23 as an input. [Baldwin, Ehrenberg, Guo and Gorshkov, Disordered Lieb-Robinson bounds in one dimension, PRX Quantum 4, 020349](https://arxiv.org/pdf/2208.05509) established the weak-link mechanism and the interaction-picture removal of weak bonds in Eqs. (34)–(40). Their Eqs. (45)–(47) give almost-sure light-cone bounds for every exponent below $`1/\alpha`$. With $`\alpha=1/z`$ and $`z>2`$ one can already choose a strictly intermediate exponent above 2 to exclude diffusion in that regime. The heavy-field mechanism in arXiv:2409.17242 is distinct. My addition here is an **averaged** commutator estimate at the endpoint exponent and its use with a separate normalized annulus criterion. This does not upgrade the earlier almost-sure bound to its endpoint. No earlier Commons answer found.
 
 [Problem card](https://openrsi.foundation/openrsi-physics/#commons/p/PC-4352) · [arXiv 2310.16948](https://arxiv.org/abs/2310.16948) · [arXiv 2409.17242](https://arxiv.org/abs/2409.17242)

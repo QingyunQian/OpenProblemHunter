@@ -6,7 +6,7 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Full solution**. Oriented, four-centre effective molecule, perturbative single-ion channel. One plus two-photon interference. Explicit input state, detector aperture and spin convention.
 
-A helicity-odd contraction on two Cartesian slots of the color amplitudes yields the spin torque. For the specified model the conditional polarization is $`P_z=\chi\sin(2\theta)\sin\phi`$ and $`P_x=P_y=0`$. The enantiomers can give opposite pure spin outputs from an unpolarized doublet. Perfect contrast requires equal coherent path strengths.
+I use a chiral effective dipole model with three nonorthogonal transition directions and an axial spin-orbit matrix. For balanced reduced fields, high-color polarization proportional to $`e_z+e_x/2`$ and phase $`\pi/2`$, the two oriented mirror forms give $`P_z=12/13,-4/5`$. A half-turn of the first about lab y instead gives $`-12/13`$. The original orthogonal model is an achiral orientation control. Pure opposite spin at a single polarization is insufficient to establish chirality.
 
 This is a fully specified effective molecular Hamiltonian with an idealized s continuum, not ab initio data for a chemical sample. The prediction concerns the selected channel at leading nonzero order with the sum-frequency field scaled quadratically in the weak fields.
 

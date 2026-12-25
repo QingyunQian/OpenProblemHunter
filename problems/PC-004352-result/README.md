@@ -6,7 +6,7 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Partial result**. Conditional result in general dimension and microscopic sufficient estimates in one dimension. The link model need not realize the hypothesized disordered critical point.
 
-A relative annular tail bound suffices to eliminate diffusivity from the fluctuation inequality. In contrast an absolute stretched cone need only imply a logarithmically weakened comparison at onset. For independent weak links I derive an annealed commutator bound at the requested power with no exponent slack, enough to exclude asymptotic diffusion for $`z>2`$. I separate the marginal case.
+A relative annular tail bound suffices to eliminate diffusivity from the fluctuation inequality. In contrast an absolute stretched cone need only imply a logarithmically weakened comparison at onset. For independent weak links I derive a disorder-averaged commutator bound at the endpoint power. Baldwin et al. already give the weak-link construction and sub-endpoint exponents sufficient to exclude diffusion for $`z>2`$. I separate the marginal case.
 
 No proof that generic interacting random critical points satisfy the normalized estimate. The constants need not be universal across fixed points. Uniformity in temperature and the range of validity in time matter.
 

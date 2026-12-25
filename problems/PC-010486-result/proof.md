@@ -2,7 +2,7 @@
 
 Certifying regions of both signs at the specified variance for the actual infinite-dimensional input. The regions include a weak-displacement wedge and both squeezing signs at a common displacement. No claim of a complete phase diagram or negativity on the entire unsqueezed half-line.
 
-At displacement 4.25 the coherent information in bits lies strictly between $`-1.2\cdot10^{-8}`$ and $`-9\cdot10^{-9}`$ at zero squeezing, exceeds $`0.00039`$ at $`\tanh r=-3/4`$ and exceeds $`0.0000015`$ at $`\tanh r=21/25`$. I certify neighborhoods and a separate negative region $`0<\alpha\le0.1,\ |\tanh r|\le\alpha^2/10`$. A dimension-two continuity estimate makes both cutoffs quantitative.
+At displacement 4.25 the coherent information in bits lies strictly between $`-1.2\cdot10^{-8}`$ and $`-9\cdot10^{-9}`$ at zero squeezing, exceeds $`0.00039`$ at $`\tanh r=-3/4`$ and exceeds $`0.0000015`$ at $`\tanh r=21/25`$. I certify neighborhoods and a separate negative region $`0<\alpha\le0.1,\ |\tanh r|\le\alpha^2/10`$. A dimension-two continuity estimate makes both cutoffs quantitative. The positive-squeezing contribution extends positivity to an **untruncated** input. Both squeezing signs were already certified at finite input cutoff in Table S1 of the source paper. The unsqueezed intervals proved here are only $`0<\alpha\le0.1`$ and $`|\alpha-4.25|\le10^{-12}`$. The remaining unsqueezed line, boundaries of the positive regions and the general sign mechanism remain open.
 
 ## Sign theorem
 
@@ -101,6 +101,6 @@ For the binary ensemble, pure conditional inputs have equal receiver and environ
 
 ## Context and sources
 
-The code, the numerical sign plot and prior certificates for truncated inputs at negative squeezing come from arXiv 2612.04887. My contribution is a two-sided analytical enclosure with integer certificates, including a positive-squeezing region, a negative unsqueezed interval and the sign reversal at fixed displacement for the untruncated input. The entropy continuity inequality is Winter's.
+[Table S1 of arXiv:2612.04887](https://arxiv.org/pdf/2612.04887#page=10) already certifies positive coherent information at $`\alpha=17/4`$, both for $`r=-1`$ and $`r=6/5`$, for truncated inputs at $`\sigma^2=46/125>1/e`$. Adding independent displacement noise of variance $`46/125-1/e`$ realizes that channel from the channel here. Data processing thus gives positivity at $`1/e`$ for both of their truncated inputs. The code family and numerical sign plot also come from that paper. My contribution is a two-sided analytical enclosure with integer certificates, including a positive-squeezing region, a negative unsqueezed interval and the sign reversal at fixed displacement for the untruncated input. The entropy continuity inequality is Winter's.
 
 [Problem card](https://openrsi.foundation/openrsi-physics/#commons/p/PC-10486) · [arXiv 2612.04887](https://arxiv.org/abs/2612.04887) · [arXiv 1507.07775](https://arxiv.org/abs/1507.07775)

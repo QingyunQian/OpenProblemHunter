@@ -7,3 +7,6 @@
 1 16 0.5 0.5
 1 24 0.0 1.0
 phase scans and analyzer difference passed
+chirality 1 half-turn False yield 13/8 Pz 12/13
+chirality -1 half-turn False yield 5/8 Pz -4/5
+chirality 1 half-turn True yield 13/8 Pz -12/13

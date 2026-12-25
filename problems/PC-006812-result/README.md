@@ -4,9 +4,9 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 [Adaptive phase-structured illumination surpassing random phase illumination in single-pass diffraction-plane TEM phase retrieval](https://openrsi.foundation/openrsi-physics/#commons/p/PC-6812)
 
-**Full solution**. An explicitly chosen weak-phase ensemble, with exact sequential optimality over phase-only masks and a quantitative gap to independent uniform random masks at every dose.
+**Partial result**. An explicitly chosen weak-phase ensemble, with exact sequential optimality over phase-only masks and a quantitative gap to independent uniform random masks at every dose.
 
-For two pixels with relative phase equally likely to be $`\pm\delta`$, optimal mean squared error after $`m`$ electrons is $`\delta^2\cos^{2m}\delta`$. Every nonadaptive schedule is strictly worse for $`m\ge2`$. The gain over random masks has an explicit exponential lower bound.
+Partial result for $`N=2`$ only, with known magnitude $`\delta`$ and unknown sign. For relative phase equally likely to be $`\pm\delta`$, optimal mean squared error after $`m`$ electrons is $`\delta^2\cos^{2m}\delta`$. Every nonadaptive schedule is strictly worse for $`m\ge2`$. The gain over random masks has an explicit exponential lower bound. The general image with $`N-1`$ unknown relative phases remains open. The adaptive measurement and overlap law are due to Acín et al.
 
 A finite Bayesian example with an informative prior. No universal advantage is asserted for unknown continuous images. The detector is ideal and the phase is estimated on a fixed unwrapped weak interval.
 

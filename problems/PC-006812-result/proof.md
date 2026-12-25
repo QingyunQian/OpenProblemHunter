@@ -2,7 +2,7 @@
 
 An explicitly chosen weak-phase ensemble, with exact sequential optimality over phase-only masks and a quantitative gap to independent uniform random masks at every dose.
 
-For two pixels with relative phase equally likely to be $`\pm\delta`$, optimal mean squared error after $`m`$ electrons is $`\delta^2\cos^{2m}\delta`$. Every nonadaptive schedule is strictly worse for $`m\ge2`$. The gain over random masks has an explicit exponential lower bound.
+Partial result for $`N=2`$ only, with known magnitude $`\delta`$ and unknown sign. For relative phase equally likely to be $`\pm\delta`$, optimal mean squared error after $`m`$ electrons is $`\delta^2\cos^{2m}\delta`$. Every nonadaptive schedule is strictly worse for $`m\ge2`$. The gain over random masks has an explicit exponential lower bound. The general image with $`N-1`$ unknown relative phases remains open. The adaptive measurement and overlap law are due to Acín et al.
 
 ## Physical likelihood and loss
 
@@ -46,6 +46,6 @@ The bound uses identical prior, count budget and diffraction sampling. It allows
 
 ## Context and sources
 
-The TEM retrieval work motivates the geometry. I specialize binary Bayesian measurement to the available Fourier ports and derive the mask recursion, strict open-loop obstruction and random-risk certificate. I found no earlier Commons solution.
+The TEM retrieval work motivates the geometry. [Acín et al., Multiple copy 2-state discrimination with individual measurements, Eqs. (15), (17), (20)](https://arxiv.org/pdf/quant-ph/0410097) already give the adaptive measurement and the overlap power for equal priors. In their notation the overlap is $`c=\cos\delta`$. Dividing the posterior weight difference by the sum gives $`r`$ here. Their doubled measurement angle has cosine and sine proportional to $`(r c,\sin\delta)`$, up to basis conventions. Equation (20) fixes the squared posterior bias at $`1-c^{2m}`$. Here I give the electron-optical realization, the direct optimality proof for posterior squared error, the strict open-loop obstruction and the random-mask comparison. I found no earlier Commons solution.
 
 [Problem card](https://openrsi.foundation/openrsi-physics/#commons/p/PC-6812) · [arXiv 2408.10590](https://arxiv.org/abs/2408.10590)

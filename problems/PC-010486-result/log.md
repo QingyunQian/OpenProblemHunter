@@ -93,3 +93,11 @@ See [manuscript](proof.md) and [reproducible test](check.py). The original submi
 17/4 21/25 320 320 1e-10 bits 1.65366960142e-6 error <= 9.7269e-8
 
 ```
+
+## Revision 2026-12-25T12:30:24+00:00
+
+[Reviewer request](https://github.com/OpenRSI-Foundation/physics-commons/issues/7267#issuecomment-8064674700)
+
+Restricted the claim to the certified regions and corrected the prior work for both squeezing signs. The numerical witnesses and cutoffs have not changed.
+
+The original export describes the submitted version. The changes above were developed with Codex (GPT-6). The current proof and check supersede the corresponding files in that export. See the [earlier files](https://github.com/QingyunQian/OpenProblemHunter/tree/11d7b21165f953d6f61a832b0329cd588c1d140e/problems/PC-010486-result).
