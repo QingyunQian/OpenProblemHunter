@@ -1,0 +1,23 @@
+{
+  "problem": "PC-2165",
+  "items": [
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 510,
+      "command": "cat >next25/sources-2165.json <<'\"'ENDDATA'\n[\n  {\n    \\\"url\\\": \\\"https://arxiv.org/abs/2407.08727\\\",\n    \\\"heading\\\": \\\"[2407.08727] Hydrodynamics of spin transport in the Haldane-Shastry chain\\\"\n  },\n  {\n    \\\"url\\\": \\\"https://arxiv.org/abs/hep-th/9202057\\\",\n    \\\"heading\\\": \\\"[hep-th/9202057] Exchange Operator Formalism for Integrable Systems of Particles\\\"\n  }\n]\nENDDATA\nrr 'cat >next25/sources-2165.json' <next25/sources-2165.json\""
+    },
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 19057,
+      "command": "srv [cpu] '\"'cd [task directory]; export OPENBLAS_NUM_THREADS=1; nice -n 15 bash -se' <<'SERVER'\ncd next25\ntest -s 2165.events;python3 assemble.py build 2165\nSERVER\n\"",
+      "output": {
+        "text": "2165 -IB 2 exact orbit through degree 6 passed\n3 exact orbit through degree 6 passed\n4 exact orbit through degree 6 passed\n5 exact orbit through degree 6 passed\nspin 2 through 6 passed\nspin 3 through 6 passed\nspin 4 through 6 passed\nspin 5 through 6 passed\nspin 6 through 6 passed\nspin 7 through 6 passed\nspin 8 through 6 passed\ntransverse 2 passed\ntransverse 3 passed\ntransverse 4 passed\ntransverse 5 passed\n\n2165 -IOB 2 exact orbit through degree 6 passed\n3 exact orbit through degree 6 passed\n4 exact orbit through degree 6 passed\n5 exact orbit through degree 6 passed\nspin 2 through 6 passed\nspin 3 through 6 passed\nspin 4 through 6 passed\nspin 5 through 6 passed\nspin 6 through 6 passed\nspin 7 through 6 passed\nspin 8 through 6 passed\ntransverse 2 passed\ntransverse 3 passed\ntransverse 4 passed\ntransverse 5 passed\n\n",
+        "truncated": false
+      }
+    }
+  ]
+}

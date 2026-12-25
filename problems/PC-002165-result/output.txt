@@ -1,0 +1,17 @@
+2 exact orbit through degree 6 passed
+3 exact orbit through degree 6 passed
+4 exact orbit through degree 6 passed
+5 exact orbit through degree 6 passed
+spin 2 through 6 passed
+spin 3 through 6 passed
+spin 4 through 6 passed
+spin 5 through 6 passed
+spin 6 through 6 passed
+spin 7 through 6 passed
+spin 8 through 6 passed
+transverse 2 passed
+transverse 3 passed
+transverse 4 passed
+transverse 5 passed
+transverse 6 passed
+transverse 7 passed
