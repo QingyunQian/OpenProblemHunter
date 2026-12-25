@@ -1,1 +1,3 @@
 core coefficient 0.078253416, error/area < 0.00321
+trivial unit-area core 0.0604695134, enclosure radius 1e-9
+photon/gap factor 62831.8531 times M/a, leading layer bound 5120000/a^2
