@@ -9,9 +9,15 @@
 <meta property="og:description" content="Machine-verified solutions and progress on open problems in physics from OpenRSI Physics Commons.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://qingyunqian.github.io/OpenProblemHunter/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://qingyunqian.github.io/OpenProblemHunter/og-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OpenProblemHunter — Hunting open problems in physics">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="OpenProblemHunter">
 <meta name="twitter:description" content="Machine-verified solutions and progress on open problems in physics from OpenRSI Physics Commons.">
+<meta name="twitter:image" content="https://qingyunqian.github.io/OpenProblemHunter/og-card.png">
 <meta name="theme-color" content="#070b09">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke='%2300f554' stroke-width='2'><ellipse cx='16' cy='16' rx='14' ry='5.4' transform='rotate(0 16 16)'/><ellipse cx='16' cy='16' rx='14' ry='5.4' transform='rotate(60 16 16)'/><ellipse cx='16' cy='16' rx='14' ry='5.4' transform='rotate(120 16 16)'/></g><g fill='%2300f554'><circle cx='16' cy='16' r='3.4'/><circle cx='28.3' cy='18.6' r='2'/><circle cx='11.8' cy='3.9' r='2'/><circle cx='13.5' cy='27.1' r='2'/></g></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,27 +37,36 @@
     <span>OpenProblemHunter</span>
   </a>
   <nav id="nav" aria-label="Fields"></nav>
-  <a class="button" href="https://github.com/QingyunQian/OpenProblemHunter">GitHub</a>
+  <div class="field-menu">
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="field-drawer">
+      <span class="menu-label">Fields</span>
+      <span class="menu-caret" aria-hidden="true">▾</span>
+    </button>
+    <nav class="field-drawer" id="field-drawer" aria-label="Fields" hidden></nav>
+  </div>
+  <a class="button" href="https://github.com/QingyunQian/OpenProblemHunter" target="_blank" rel="noopener noreferrer">GitHub</a>
 </header>
 
 <main id="top">
   <section class="hero" data-shape="wave">
     <div class="byline">
-      <p>Author: <a href="https://github.com/QingyunQian">Qingyun Qian</a>, The Hong Kong University of Science and Technology (Guangzhou)</p>
+      <p>Author: <a href="https://github.com/QingyunQian" target="_blank" rel="noopener noreferrer">Qingyun Qian</a>, The Hong Kong University of Science and Technology (Guangzhou)</p>
       <p>Interested in collaborating? Please email me at <a href="mailto:qingyunq.physica@gmail.com">qingyunq.physica@gmail.com</a></p>
-      <p>With thanks to <a href="https://github.com/hmyuuu">Huai-Ming Yu</a></p>
+      <p>With thanks to <a href="https://github.com/hmyuuu" target="_blank" rel="noopener noreferrer">Huai-Ming Yu</a></p>
     </div>
     <h1><em>Hunting open problems</em> in physics</h1>
-    <p>Working with AI agents to push the boundaries of human knowledge by solving open problems in physics. The problems come from <a href="https://openrsi.foundation/openrsi-physics/#commons">OpenRSI-Physics · Physics Commons</a>, a collection of 10,960 open physics problems.</p>
+    <p>Working with AI agents to push the boundaries of human knowledge by solving open problems in physics. The problems come from <a href="https://openrsi.foundation/openrsi-physics/#commons" target="_blank" rel="noopener noreferrer">OpenRSI-Physics · Physics Commons</a>, a collection of 10,960 open physics problems.</p>
     <a class="button" href="#qi">See the results <span aria-hidden="true">→</span></a>
   </section>
   <dl class="stats" id="stats"></dl>
   <div id="fields"></div>
 </main>
 
+<button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top" hidden>↑</button>
+
 <footer data-shape="wave">
   <p>Text and data CC BY 4.0. Code Apache-2.0. The ten sections here merge the 19 Physics Commons fields; the full index lists all 19.</p>
-  <p><a href="https://github.com/QingyunQian/OpenProblemHunter">Repository</a> <a href="https://github.com/QingyunQian/OpenProblemHunter/blob/main/INDEX.md">Full index</a> <a href="https://github.com/QingyunQian/OpenProblemHunter/blob/main/PUBLICATIONS.md">Publication ranking</a> <a href="https://github.com/OpenRSI-Foundation/physics-commons">Physics Commons</a></p>
+  <p><a href="https://github.com/QingyunQian/OpenProblemHunter" target="_blank" rel="noopener noreferrer">Repository</a> <a href="https://github.com/QingyunQian/OpenProblemHunter/blob/main/INDEX.md" target="_blank" rel="noopener noreferrer">Full index</a> <a href="https://github.com/OpenRSI-Foundation/physics-commons" target="_blank" rel="noopener noreferrer">Physics Commons</a></p>
 </footer>
 
 <script src="data.js"></script>

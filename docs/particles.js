@@ -543,7 +543,7 @@
   const pointer = [-9, 0];
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const sections = [...document.querySelectorAll('[data-shape]')];
-  const links = [...document.querySelectorAll('#nav a')];
+  const links = [...document.querySelectorAll('#nav a, #field-drawer a')];
   const formulas = [...document.querySelectorAll('.formula')];
 
   function resize() {

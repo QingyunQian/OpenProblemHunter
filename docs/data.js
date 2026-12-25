@@ -73,6 +73,20 @@ window.RESULTS = {
      "text": "Orthogonal symmetric unitary bases attain the Choi rank d(d+1)/2 for every odd d ≥ 3, settling the 2022 conjecture.",
      "status": "Grade A",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090296-werner-holevo-all-odd"
+    },
+    {
+     "id": "PC-90535",
+     "title": "A 2D subsystem code with a threshold",
+     "text": "A planar subsystem family achieves kd²/n = Ω(N / log² N) with an exponential syndrome-only threshold.",
+     "status": "Grade A",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090535-strip-subsystem"
+    },
+    {
+     "id": "PC-6974",
+     "title": "Exciting first cools faster",
+     "text": "Preparing the excited state before two bounded pulses and a reset beats the proposed dynamical cooling bound.",
+     "status": "Grade A",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-006974-result"
     }
    ],
    "all": [
@@ -764,9 +778,9 @@ window.RESULTS = {
     },
     {
      "id": "PC-10476",
-     "text": "Closed-form qubit/qutrit basis-design thresholds and explicit collision-free computability proof",
+     "text": "Sharp dimension-7 threshold m(7, ε) = 4 for approximate projective 2-design bases via Wootters–Fields slopes",
      "status": "Grade B",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-010476-optimal-basis-designs",
+     "url": "https://github.com/hmyuuu/OP/tree/2a072f1203dc9bd6e4e31c2204f5c69ab9b55284/problems/PC-010476-approx-2-design-bases",
      "sub": "Control, metrology & thermodynamics"
     },
     {
@@ -830,6 +844,13 @@ window.RESULTS = {
      "text": "Exact mixing, stationary leakage and exit-time enclosures for nonlinear diffusive qubit feedback",
      "status": "Grade C",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/81da05cd91f3536401b1828fa2e9acd88e60cbfd/verifiers/PC-003407",
+     "sub": "Control, metrology & thermodynamics"
+    },
+    {
+     "id": "PC-10476",
+     "text": "Closed-form qubit/qutrit basis-design thresholds and explicit collision-free computability proof",
+     "status": "Grade C",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-010476-optimal-basis-designs",
      "sub": "Control, metrology & thermodynamics"
     },
     {
@@ -946,7 +967,7 @@ window.RESULTS = {
     },
     {
      "id": "PC-12418",
-     "text": "A state-only moment reformulation for arbitrary POVM steering",
+     "text": "Absolutely convergent series and polynomial-sign criterion characterizing single-copy unsteerable states for arbitrary POVM steering",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-012418-steering-series",
      "sub": "Bell nonlocality"
@@ -1037,7 +1058,7 @@ window.RESULTS = {
     },
     {
      "id": "PC-12418",
-     "text": "A state-only moment reformulation for arbitrary POVM steering",
+     "text": "Computable scalar moment-integral reformulation vanishing exactly on all unsteerable bipartite states",
      "status": "Grade C",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-012418-steering-moment-functional",
      "sub": "Bell nonlocality"
@@ -1337,8 +1358,15 @@ window.RESULTS = {
      "sub": "Other"
     },
     {
-     "id": "PC-90083 / PC-90084",
-     "text": "Exact distances 29 for two quantum Tanner codes, [[432,8]] and [[468,4]]",
+     "id": "PC-90083",
+     "text": "Exact distance 29 for the [[432, 8]] quantum Tanner code (d_X = 29, d_Z = 30)",
+     "status": "Grade A",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090083-PC-090084-tanner-distance",
+     "sub": "Other"
+    },
+    {
+     "id": "PC-90084",
+     "text": "Exact distance 29 for the [[468, 4]] quantum Tanner code (d_X = 31, d_Z = 29)",
      "status": "Grade A",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090083-PC-090084-tanner-distance",
      "sub": "Other"
@@ -1400,8 +1428,15 @@ window.RESULTS = {
      "sub": "Other"
     },
     {
-     "id": "PC-90105 / PC-90106",
-     "text": "Exact distances 31 for [[864,8]] (case 5) and 32 for [[864,16]] (case 6)",
+     "id": "PC-90105",
+     "text": "Exact distance 31 for the [[864, 8]] lifted-product code (entry 5; d_Z = 31, d_X ≥ 32)",
+     "status": "Grade A",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090105-PC-090106-lifted-distance",
+     "sub": "Other"
+    },
+    {
+     "id": "PC-90106",
+     "text": "Exact distance 32 for the [[864, 16]] lifted-product code (entry 6; d_X = d_Z = 32)",
      "status": "Grade A",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090105-PC-090106-lifted-distance",
      "sub": "Other"
@@ -1653,9 +1688,16 @@ window.RESULTS = {
     },
     {
      "id": "PC-90073",
-     "text": "Exact distance 24 for the [[2993,1025]] H41 lifted-product code",
+     "text": "Certified distance interval 20 ≤ d ≤ 24 with explicit weight-24 supports for the [[2993, 1025]] H41 code",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090073-h41-distance",
+     "sub": "Other"
+    },
+    {
+     "id": "PC-90073",
+     "text": "Exact distance 24 for the [[2993, 1025]] H41 lifted-product code",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090073-h41-distance/cutoff23",
      "sub": "Other"
     },
     {
@@ -1681,14 +1723,14 @@ window.RESULTS = {
     },
     {
      "id": "PC-90129",
-     "text": "Universal solvability of USp(8), G_+1 (~ O(8)), all real Hadamards at P = I, and generalized Dita families (+ certified E = 4 balls); nuclear-norm resolution of Ma Remark 3.2; H_1(X) = Z^8 rigidity; and exact refutation of H4",
+     "text": "Antipodal-spectrum existence theorems and extensions for three-qubit U(8) unitary gates",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090129-antipodal-extensions",
      "sub": "Other"
     },
     {
      "id": "PC-90129",
-     "text": "Universal solvability of USp(8), G_+1 (~ O(8)), all real Hadamards at P = I, and generalized Dita families (+ certified E = 4 balls); nuclear-norm resolution of Ma Remark 3.2; H_1(X) = Z^8 rigidity; and exact refutation of H4",
+     "text": "Universal solvability of USp(8), G_+1 (~ O(8)), all real Hadamards at P = I, generalized Dita families, and refutation of H4",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090129-antipodal-three-qubit",
      "sub": "Other"
@@ -1709,7 +1751,7 @@ window.RESULTS = {
     },
     {
      "id": "PC-90138",
-     "text": "Exact 2\\|4 Hadamard-Werner obstruction (no spectrum-preserving reduction), four no-go barriers, rank-≤3 and single-excitation bounds, endpoint asymptotics, and multi-edge equality family",
+     "text": "Cross-cut concurrence bounds at fixed purity for shared multipartite quantum states",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090138-shared-concurrence",
      "sub": "Other"
@@ -1786,14 +1828,14 @@ window.RESULTS = {
     },
     {
      "id": "PC-90201",
-     "text": "Uniform comparison with diagonal covers for overlapping coherent blocks and a sharp finite-size rate",
+     "text": "Sufficient spectral-ordering conditions selecting the maximizing belief-propagation Bethe fixed point",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090201-bethe-selection",
      "sub": "Other"
     },
     {
      "id": "PC-90201",
-     "text": "Uniform comparison with diagonal covers for overlapping coherent blocks and a sharp finite-size rate",
+     "text": "Uniform comparison of finite graph covers with the diagonal model for overlapping coherent blocks",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090201-cover-comparison",
      "sub": "Other"
@@ -2696,7 +2738,7 @@ window.RESULTS = {
     },
     {
      "id": "PC-90138",
-     "text": "Exact 2\\|4 Hadamard-Werner obstruction (no spectrum-preserving reduction), four no-go barriers, rank-≤3 and single-excitation bounds, endpoint asymptotics, and multi-edge equality family",
+     "text": "Exact 2|4 Hadamard–Werner no-go obstructions, rank-≤3 and single-excitation bounds, and multi-edge equality families",
      "status": "Grade C",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090138-concurrence-obstructions",
      "sub": "Other"
@@ -2831,25 +2873,32 @@ window.RESULTS = {
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090208-gap-sdp"
     },
     {
-     "id": "PC-1201",
-     "title": "Where to put the Heisenberg cut",
-     "text": "Exact criteria for the cut, and sharp support thresholds, for two friends and one Wigner.",
-     "status": "Grade B",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-001201-cut-dependence"
+     "id": "PC-10120",
+     "title": "Work from bare position measurements",
+     "text": "A ground-state harmonic oscillator with finite-resolution Gaussian position measurements and cyclic driving extracts positive steady-regime work.",
+     "status": "Grade A",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-010120-solution"
     },
     {
-     "id": "PC-3066",
-     "title": "Exact scar towers",
-     "text": "Fixed-range irreducibility is fully characterized, and exact scar towers force exponentially many invariant blocks.",
-     "status": "Grade B",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-003066-exact-scar-towers-forced-invariant-sectors"
+     "id": "PC-15376",
+     "title": "Ancilla contraction without divisibility",
+     "text": "A continuous seven-level quantum channel family contracts binary trace norms with every ancilla yet fails positive divisibility.",
+     "status": "Grade A",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-015376-result"
     },
     {
-     "id": "PC-4574",
-     "title": "Scars of unstable orbits",
-     "text": "Unstable periodic orbits scar thermal eigenstates of an interacting fermion lattice model.",
-     "status": "Grade B",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-004574-interacting-fermion-upo-scarring"
+     "id": "PC-7661",
+     "title": "Exact Néel scar tower in periodic PXP",
+     "text": "Uniformly summable Hermitian corrections to the periodic PXP chain generate an exact scar tower via mutually adjoint flip-order ladders.",
+     "status": "Grade A",
+     "url": "https://github.com/hmyuuu/OP/tree/52a2117632f6d9bd0276c5066324867805874a74/problems/PC-007661-pxp-exact-scar-tower"
+    },
+    {
+     "id": "PC-1395",
+     "title": "No connected G₂ seven-ball interactions",
+     "text": "Every connected reversible transformation among any finite number of seven-ball gbits with local G₂ symmetry factorizes into a product.",
+     "status": "Grade A",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-001395-result"
     }
    ],
    "all": [
@@ -3842,14 +3891,14 @@ window.RESULTS = {
     },
     {
      "id": "PC-90183",
-     "text": "Exact spectral-disk constant c_8 = 9/4, sharper rational bounds for n = 4..7, and single-entry contraction barriers for n = 3..7",
+     "text": "Exact spectral-disk constant c_8 = 9/4 (settling all n ≥ 8), sharper rational bounds for n = 4..7, and contraction barriers",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090183-spectral-disk-exact-c8",
      "sub": "Other"
     },
     {
      "id": "PC-90183",
-     "text": "Exact spectral-disk constant c_8 = 9/4, sharper rational bounds for n = 4..7, and single-entry contraction barriers for n = 3..7",
+     "text": "Smaller certified escape-rate spectral disks across all six requested dimensions",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090183-spectral-disks",
      "sub": "Other"
@@ -3921,32 +3970,39 @@ window.RESULTS = {
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090347-tj-thermal-grid"
     },
     {
-     "id": "PC-90471",
-     "title": "Watched fermions stay local",
-     "text": "Free fermions under strong monitoring obey a uniform area law.",
-     "status": "Grade B",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090471-monitored-fermions"
-    },
-    {
-     "id": "PC-2676",
-     "title": "The skin effect on a square",
-     "text": "Identical square cuts can have distinct weak limits, with extensive scale-free skin families.",
-     "status": "Grade B",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-002676-square-skin-limits"
-    },
-    {
-     "id": "PC-1911",
-     "title": "Bounding an energy filter",
-     "text": "A two-temperature conductivity contrast bounds the width of a bulk energy filter.",
-     "status": "Grade B",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-001911"
-    },
-    {
      "id": "PC-4931",
      "title": "Planon detection at a foliated fixed point",
      "text": "The common planon-invisible submodule injects into its isotropically rescaled copy under Wickenden et al.’s fixed-point conventions.",
      "status": "Grade A",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-004931-foliated-kernel"
+    },
+    {
+     "id": "PC-90800",
+     "title": "Certified bounds for the 6×6 Hubbard torus",
+     "text": "Dual-certified PQGT relaxations and MPS energies settle all three questions on the doped 6×6 t–t′ Hubbard model, proving G(−1/5) < G(0).",
+     "status": "Grade A",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-90800-hubbard-6x6-pqgt-bounds"
+    },
+    {
+     "id": "PC-13946",
+     "title": "Weak-coupling p-wave Eliashberg pairing",
+     "text": "The weak-coupling retardation-driven p-wave Eliashberg logarithm stays quadratic in inverse coupling even with normal self-energy included.",
+     "status": "Grade A",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-013946-result"
+    },
+    {
+     "id": "PC-8195",
+     "title": "Strange-metal resistivity and Hall angle",
+     "text": "A controlled large-N Yukawa–SYK extension sustains both T-linear resistivity and a T² inverse Hall angle across an explicit scaling window.",
+     "status": "Grade A",
+     "url": "https://github.com/hmyuuu/OP/tree/52a2117632f6d9bd0276c5066324867805874a74/problems/PC-008195-strange-metal-hall-angle"
+    },
+    {
+     "id": "PC-90401",
+     "title": "Minimizing Josephson diode reverse ripple",
+     "text": "In a nearly ballistic Josephson diode, uniform regular cells uniquely minimize the reverse-current ripple at every cell size.",
+     "status": "Grade A",
+     "url": "https://github.com/hmyuuu/OP/tree/main/problems/PC-090401-josephson-diode-reverse-ripple"
     }
    ],
    "all": [
@@ -4631,14 +4687,21 @@ window.RESULTS = {
     },
     {
      "id": "PC-90554",
+     "text": "Explicit positive neutral-gap lower bound and low-lying level count for the N = 2b clustered spherical parent",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090554-PC-090555-PC-090559-spherical-gaps",
+     "sub": "Condensed matter: other"
+    },
+    {
+     "id": "PC-90554",
      "text": "Cubic spectral counting for the spherical Moore–Read Hamiltonian",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090554-advance",
      "sub": "Condensed matter: other"
     },
     {
-     "id": "PC-90554 / PC-90555 / PC-90559",
-     "text": "Quantitative bounds for three clustered spherical parents",
+     "id": "PC-90555",
+     "text": "Explicit positive gap lower bound and energy bound (< 16) for the N = 3b clustered spherical parent",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090554-PC-090555-PC-090559-spherical-gaps",
      "sub": "Condensed matter: other"
@@ -4648,6 +4711,13 @@ window.RESULTS = {
      "text": "Multiple quartet contacts and polynomial spectral towers on the Z3 sphere",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090555-advance",
+     "sub": "Condensed matter: other"
+    },
+    {
+     "id": "PC-90559",
+     "text": "Explicit orthogonal positive-energy trial states with Rayleigh quotient < 2133 at flux F = 3N/2 − 3",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090554-PC-090555-PC-090559-spherical-gaps",
      "sub": "Condensed matter: other"
     },
     {
@@ -4836,20 +4906,6 @@ window.RESULTS = {
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090278-catenoid-force"
     },
     {
-     "id": "PC-90422",
-     "title": "Sparse samples of the Ising model",
-     "text": "The exact decay rate of phase visibility for a sparse sample of the ordered 2D model.",
-     "status": "Grade B",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090422-ising-visibility"
-    },
-    {
-     "id": "PC-90165",
-     "title": "A hotter critical Ising network",
-     "text": "A degree-nine periodic Ising network with a certified critical temperature above 4.48975999.",
-     "status": "Grade B",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090165-planar-ising"
-    },
-    {
      "id": "PC-2946",
      "title": "Window frequencies along all SK sizes",
      "text": "Empirical spin-flip pair mass converges almost surely to 2^(1−M) with mean-square error O_M(L^(−4/15) log L).",
@@ -4862,6 +4918,20 @@ window.RESULTS = {
      "text": "Metastate averages of limiting negative-overlap events are invariant under every finite spin-window tilt.",
      "status": "Grade A",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-004161-positivity-by-window-tilts"
+    },
+    {
+     "id": "PC-4065",
+     "title": "All-orders Sine-β pair correlations",
+     "text": "Exact closed-form positive-frequency harmonic coefficients give an all-orders expansion of the Sine-β pair correlation for every β > 0.",
+     "status": "Grade A",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-004065-sine-beta-all-orders"
+    },
+    {
+     "id": "PC-13166",
+     "title": "Every 2D Potts Gibbs state by boundary",
+     "text": "For q ≥ 3 below criticality, every mixture of ordered planar Potts phases arises as a weak limit from deterministic exterior boundaries.",
+     "status": "Grade A",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-013166-solution"
     }
    ],
    "all": [
@@ -5588,9 +5658,16 @@ window.RESULTS = {
     },
     {
      "id": "PC-90202",
-     "text": "A surviving XY overlap forces long-range thermal correlations and sensitivity to distant field refresh",
+     "text": "O(1/N) mean squared overlap bounds for the 3D/4D XY gauge glass under strong field or high temperature",
      "status": "Grade C",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090202-strict-field",
+     "sub": "Statistical: other"
+    },
+    {
+     "id": "PC-90202",
+     "text": "A surviving XY overlap forces long-range thermal correlations and sensitivity to distant field refresh",
+     "status": "Grade C",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090202-strict-field/refresh",
      "sub": "Statistical: other"
     },
     {
@@ -5800,6 +5877,13 @@ window.RESULTS = {
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-011081-reciprocal-thermal-rotor"
     },
     {
+     "id": "PC-90370",
+     "title": "A hard floor on Rydberg CZ exposure",
+     "text": "Every exact blockaded two-site Rydberg CZ pulse with bounded independent controls has exposure C > 2.931542, exceeding the conjectured bound.",
+     "status": "Grade A",
+     "url": "https://github.com/hmyuuu/OP/tree/6e4b2c769a37f316632465ef65d370e60023d576/problems/PC-090370-rydberg-cz-exposure-floor"
+    },
+    {
      "id": "PC-3614",
      "title": "Limits on breaking Kirchhoff’s law",
      "text": "Maxwell bounds on how far absorption and emission can differ in a body of given volume.",
@@ -5819,13 +5903,6 @@ window.RESULTS = {
      "text": "Phase-locked optical frequency combs on the chiral edge of a photonic Haldane lattice.",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-012504-chiral-edge-phase-locked-comb"
-    },
-    {
-     "id": "PC-11833",
-     "title": "Seeing Wigner negativity",
-     "text": "A four-phase negativity witness that tolerates finite recoil, with a calibrated one-percent test.",
-     "status": "Grade B",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-011833-four-phase-wigner"
     }
    ],
    "all": [
@@ -6386,32 +6463,11 @@ window.RESULTS = {
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090156-vortex-morse-index"
     },
     {
-     "id": "PC-90406",
-     "title": "Dimension of the Lorenz attractor",
-     "text": "The Hausdorff dimension lies between 2.0605 and 2.0651.",
-     "status": "Grade B",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090406-lorenz-hausdorff-dimension"
-    },
-    {
      "id": "PC-90398",
      "title": "Stability of strain scans",
      "text": "A sharp ninth-power stability bound for two cubic strain scans.",
      "status": "Grade A",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090398-strain-moments"
-    },
-    {
-     "id": "PC-2810",
-     "title": "Lieb–Thirring at positive density",
-     "text": "Sharp periodic bounds carry over to the relative inequality for γ ≥ 3/2.",
-     "status": "Grade B",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-002810-positive-density-lt-3halves"
-    },
-    {
-     "id": "PC-90205",
-     "title": "Atoms near a metal plate",
-     "text": "Sharper bounds on the energy needed to remove each electron.",
-     "status": "Grade B",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090205-atom-plate-ionization-bootstrap"
     },
     {
      "id": "PC-90582",
@@ -6440,6 +6496,27 @@ window.RESULTS = {
      "text": "Computer-assisted proof of a compact invariant set with topological entropy h_top ≥ 0.019696.",
      "status": "Grade A",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090591-ks-l22-chaos"
+    },
+    {
+     "id": "PC-4728",
+     "title": "Sharper 2D Lieb–Oxford constant",
+     "text": "A rigorous pure-local proof tightens the 2D Lieb–Oxford bound to C₂ ≤ 2.13838132, improving the prior local constant by more than 225×.",
+     "status": "Grade A",
+     "url": "https://github.com/QingyunQian/pc-4728-lieb-oxford-2d/tree/b6c45555d4dbc57c134682698456c2b049fdda73"
+    },
+    {
+     "id": "PC-12934",
+     "title": "Null energy forces warped AdS",
+     "text": "A global lapse–shift identity forces every compactly warped metric with global dilation and null-energy condition to contain a warped AdS factor.",
+     "status": "Grade A",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-012934-solution"
+    },
+    {
+     "id": "PC-4060",
+     "title": "Canonical DLR for long-range Riesz gases",
+     "text": "Stationary subsequential limits of periodic Riesz gases exist throughout the long-range regime and obey the canonical DLR equations.",
+     "status": "Grade A",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-004060-riesz-periodic-canonical-dlr"
     }
    ],
    "all": [
@@ -7721,13 +7798,6 @@ window.RESULTS = {
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090281-extremal-vlasov"
     },
     {
-     "id": "PC-90288",
-     "title": "Shells at the photon sphere",
-     "text": "Photon shells around a black hole approach the photon sphere with compactness 2/3.",
-     "status": "Grade B",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090288-photon-shell"
-    },
-    {
      "id": "PC-90141",
      "title": "Parity-odd gravity, classified",
      "text": "All parity-odd third-order metric field equations, in every dimension from three up.",
@@ -7735,11 +7805,25 @@ window.RESULTS = {
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090141-parity-odd-third-order-lovelock"
     },
     {
-     "id": "PC-3461",
-     "title": "Five-dimensional horizons",
-     "text": "A complete classification of biaxial near-horizon geometries for Λ > 0.",
-     "status": "Grade B",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-003461-biaxial-5d-nhg-lambda"
+     "id": "PC-7541",
+     "title": "Stable 4D causal-set d’Alembertian",
+     "text": "Plane-wave stability of a generalized 4D causal-set d’Alembertian requires at least five layers, achieved by explicit massless weights.",
+     "status": "Grade A",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-007541-solution"
+    },
+    {
+     "id": "PC-15107",
+     "title": "Repeated bounces in Bianchi I cosmology",
+     "text": "In the effective directional-area Bianchi I bounce, the radiation model undergoes infinitely many recollapses while dust reaches a single maximum.",
+     "status": "Grade A",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-015107-solution"
+    },
+    {
+     "id": "PC-90310",
+     "title": "Stability of relativistic Vlasov stars",
+     "text": "Weakly relativistic isotropic Einstein–Vlasov stars admit no growing nonspherical linear modes below the certified threshold κ_crit = 10⁻⁴.",
+     "status": "Grade A",
+     "url": "https://github.com/hmyuuu/OP/tree/main/problems/PC-090310-einstein-vlasov-nonspherical-stability"
     }
    ],
    "all": [
@@ -8095,7 +8179,14 @@ window.RESULTS = {
     },
     {
      "id": "PC-90288",
-     "text": "Self-gravitating photon shells approaching the photon sphere with limiting compactness 2/3",
+     "text": "Smooth self-gravitating photon shells at every inner radius a > 3M₀ approaching limiting compactness 2/3",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/blob/3717466ad1bd26bbb1baa8f423719a69a97f83a0/problems/PC-090288-photon-shell/proof.md",
+     "sub": "Gravitation: other"
+    },
+    {
+     "id": "PC-90288",
+     "text": "Static asymptotically flat massless Einstein–Vlasov photon shells approaching the photon sphere with compactness 2/3",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090288-photon-shell",
      "sub": "Gravitation: other"
@@ -8398,6 +8489,13 @@ window.RESULTS = {
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-004387-sugra-exponential-completion"
     },
     {
+     "id": "PC-5741",
+     "title": "Alternating signs in superfluid phonons",
+     "text": "A coefficientwise crossed-pole bound proves the all-order alternating-sign conjecture for the superfluid phonon forward amplitude for every n ≥ 2, k ≥ 1.",
+     "status": "Grade A",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-005741-solution"
+    },
+    {
      "id": "PC-3384",
      "title": "Daughter Regge trajectories",
      "text": "No-go theorems for crossing-symmetric higher-spin amplitudes in every dimension d ≥ 3.",
@@ -8417,13 +8515,6 @@ window.RESULTS = {
      "text": "A controlled chiral fixed point with a fundamental Higgs and two running gauge couplings.",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-001970-chiral-fixed-point"
-    },
-    {
-     "id": "PC-90115",
-     "title": "Six gluons in 41 multiplications",
-     "text": "One fewer multiplication or division than the previous best for the alternating amplitude.",
-     "status": "Grade B",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090115-six-gluon-slp"
     }
    ],
    "all": [
@@ -8830,6 +8921,13 @@ window.RESULTS = {
    "gradeA": 1,
    "featured": [
     {
+     "id": "PC-7355",
+     "title": "Twisted parity in 3D slab tilings",
+     "text": "An explicit 40-cube contractible region admits two slab covers whose directional twists differ by one, refuting part (a), while every box has even twist.",
+     "status": "Grade A",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-007355-solution"
+    },
+    {
      "id": "Problem 25",
      "title": "400 points on a sphere",
      "text": "A new best-known spherical code for N = 400, found from scratch and certified.",
@@ -8882,14 +8980,14 @@ window.RESULTS = {
     },
     {
      "id": "PC-90185",
-     "text": "Four certified disk record improvements and a proof of the two-thirds boundary exponent",
+     "text": "Certified lower Coulomb energy (E ≤ 356599.603005) for 700 charges in the unit disk",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090185-disk-700",
      "sub": "Packings & point configurations"
     },
     {
      "id": "PC-90185",
-     "text": "Four certified disk record improvements and a proof of the two-thirds boundary exponent",
+     "text": "Four certified disk energy record improvements up to N = 10,000 and proof of the N^(2/3) boundary exponent",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090185-disk-large",
      "sub": "Packings & point configurations"
@@ -8989,6 +9087,13 @@ window.RESULTS = {
    "gradeA": 1,
    "featured": [
     {
+     "id": "PC-3495",
+     "title": "Optimal information in adaptive sensory nets",
+     "text": "Sensory populations with adaptive encoding share the sharp leading log₂ N information coefficient min{(1+β)/2, 1}, with a constant random-split cost.",
+     "status": "Grade A",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-003495-solution"
+    },
+    {
      "id": "PC-6710",
      "title": "Reading uplift from rivers",
      "text": "What river topography can and cannot reveal about past uplift and rainfall.",
@@ -9001,13 +9106,6 @@ window.RESULTS = {
      "text": "When energy detuning creates excitonic coherence, worked out channel by channel.",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-004097-detuning-activated-excitonic-coherence"
-    },
-    {
-     "id": "PC-12977",
-     "title": "Seeding cirrus clouds",
-     "text": "The window of ice-nuclei doses that allows net cooling, which can be empty.",
-     "status": "Grade C",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-012977-cirrus-window"
     }
    ],
    "all": [
