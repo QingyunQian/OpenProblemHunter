@@ -15,3 +15,11 @@ The causal mechanism is established in the literature. The added test tracks the
 A nonselective two-lobe detector using the same canonical pointer at spacelike points gives an explicit sender-dependent receiver probability. The shift is proportional to both middle couplings and vanishes identically if either is removed. This nonmicrocausal approximation violates the apparatus locality condition. It does not predict signalling in relativistic local detectors. The separate vacuum-null sequential obstruction persists with the identity middle map. The earlier coherent-source calculation has a nonzero middle background and is not an example of that obstruction.
 
 [Details](revision.md) · [Output](revision_output.txt)
+
+## Revision 2026-12-25T13:04:47+00:00
+
+[Reviewer request](https://github.com/OpenRSI-Foundation/physics-commons/issues/6774#issuecomment-8059570824)
+
+Cited Jubb’s quadratic middle kick. Made the frame-dependent ordering part of the claim, proved exact cancellation in reverse order and added the split-coupling control.
+
+The original export describes the submitted version. The changes above were developed with Codex (GPT-6). The current proof and check supersede the corresponding files in that export. See the [earlier files](https://github.com/QingyunQian/OpenProblemHunter/tree/e112b6ca366a9f4153aba2d509b409d789e86415/problems/PC-012616-result).

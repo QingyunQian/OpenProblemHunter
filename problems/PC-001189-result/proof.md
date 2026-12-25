@@ -4,7 +4,7 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Partial result.** A sufficient regime and a simulated benchmark for a number-conserving XX chain that becomes quadratic under Jordan–Wigner. The explicit small-constant certificate assumes $`\beta\|h\|_\infty\le1`$, bounding the boundary hopping by the temperature. An additional polynomial construction treats any fixed finite bound on $`\beta\|h\|_\infty`$, with costs depending strongly on it.
 
-The fit uses short Pauli strings on the retained sites. For four of eight sites, 32 simulated fits at each of four boundary hoppings give minimum squared fidelity 0.99987884 (rounded), compared with a one-run 99% lower bound of 0.99457. I provide fitted matrices, exact references, a fidelity estimate and operator errors. Internal energy and thermodynamic entropy use a separate free-energy calibration. A spectral polynomial argument also gives a compact fit for each fixed finite temperature ratio in this free-fermion family.
+At $`\beta=1`$ the zero-measurement guess $`K_0=\beta h_S`$ beats the mean fitted fidelity at all four hoppings. At $`\beta=3,t=0.72`$, mean squared-fidelity loss falls from 0.00256215 for the guess to 0.00002655 for the fit. All 32 simulated fits beat it. A boundary correlator separately excludes the guess with a simultaneous 99% error budget. Thermodynamic quantities still require scalar calibration.
 
 I withdraw the general solution claim. Low temperatures with a growing inverse-temperature scale, interacting fermions, and hardware performance remain open. The simulation samples matched Pauli strings in independent batches. The scalar calibration is simulated by rounding exact spectral data.
 
@@ -96,3 +96,22 @@ For target one-body error $`\tau`$ choose $`e`$ of order $`\tau`$ with a suffici
 ## References
 
 [Problem and definitions](https://openrsi.foundation/openrsi-physics/#commons/p/PC-1189) · [Problem card](https://openrsi.foundation/openrsi-physics/#commons/p/PC-1189) · [arXiv 2009.09000](https://arxiv.org/abs/2009.09000) · [arXiv 2311.10427](https://arxiv.org/abs/2311.10427) · [arXiv 2502.19418](https://arxiv.org/abs/2502.19418)
+
+
+## A no-measurement control and a resolvable boundary
+
+[arXiv:2409.17953](https://arxiv.org/abs/2409.17953), Theorem 5 and supplementary Theorem 21, already provides polynomial single-copy tomography of mixed free-fermionic states, including a single-qubit Pauli variant following Theorem 21. It covers these reduced states at any coupling and temperature. Here the narrower additions are control of the spatial range of the logarithm at bounded temperature ratio, propagation to the mean-force Hamiltonian and calibrated thermodynamic errors, and a comparison against the isolated system.
+
+Store the one-particle Hamiltonian in units of temperature. Thus the no-measurement control $`K_0=\beta h_S`$ uses the isolated four-site block, while the reference $`K`$ is obtained from the covariance of the full Gibbs state restricted to that block. Both use their own many-body Gibbs normalization. The table uses $`1-F`$ where $`F`$ is **squared** Uhlmann fidelity. Compare to the same exact reduced state each time.
+
+| $`\beta`$ | $`t`$ | isolated loss | mean fitted loss | worst fitted loss | fit wins |
+|---:|---:|---:|---:|---:|---:|
+|1|0|0|0.00002812|0.00012116|0/32|
+|1|0.18|0.0000000332|0.00002304|0.00008980|0/32|
+|1|0.45|0.000001255|0.00002159|0.00005226|0/32|
+|1|0.72|0.000007737|0.00002046|0.00004131|3/32|
+|3|0.72|0.002562151|0.00002655|0.00009887|32/32|
+
+The fifth condition multiplies **all** Hamiltonian parameters by three in the Gibbs exponent without changing the physical couplings. It uses seed 6422, the same 16 batches and the same shot budget. It falls outside the earlier small-constant certificate. No $`\beta=1`$ fidelity floor is imported into this case. Where the run prints thermodynamic errors for this row the operator and energy are dimensionless $`\beta H^*`$ and $`\beta U`$. The [combined output](output.txt) includes the guess loss next to every trial. High fidelity alone in the four warm cases would obscure that omitting the reservoir works as well or better on average.
+
+A separate, fit-independent diagnostic at $`\beta=3`$ uses the nearest bond at the retained end, $`W_{23}`$ in zero-based indexing. The guess gives 0.25596926 and the reference 0.19160163. For a simultaneous test of the two signed strings at all three nearest-neighbor bonds in each of 32 cold experiments use $`x=\log(384/0.01)`$ and $`b=9`$ in the Bernstein radius above. The average of the two has the same valid radius. The smallest observed absolute discrepancy from the guess minus this radius exceeds 0.04. The exact model helped identify this interface diagnostic. The budget covers selection among all three adjacent bonds. With this 99% simultaneous coverage the discrepancy of the population means is at least 0.04. Since the averaged signed observable has norm at most one, the trace distance is at least 0.02. The inequality $`D_{\rm tr}\le\sqrt{1-F}`$ then gives no-data loss at least 0.0004. This last statement is a test against the isolated-system guess. The comparison of losses for the fitted states above uses knowledge of the simulator, with no general cold-state confidence claim.

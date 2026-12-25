@@ -1,1 +1,10 @@
 inclusive linear coefficient and eight coherent no-hit differences checked
+g,h 0.0 0.0 shift 0.00000000, click contrast 0.000000000, calibrated coefficient 0.0000000
+g,h 0.0 0.4 shift 0.00000000, click contrast 0.000000000, calibrated coefficient 0.0000000
+g,h 0.6 0.0 shift 0.00000000, click contrast 0.000000000, calibrated coefficient 0.0000000
+g,h 0.6 0.4 shift 0.16128000, click contrast 0.000551559, calibrated coefficient 0.1451519
+fraction before B 0 shift 0.00000000 click contrast 0.000000000
+fraction before B 0.25 shift 0.04032000 click contrast 0.000034600
+fraction before B 0.5 shift 0.08064000 click contrast 0.000138296
+fraction before B 0.75 shift 0.12096000 click contrast 0.000310785
+fraction before B 1 shift 0.16128000 click contrast 0.000551559
