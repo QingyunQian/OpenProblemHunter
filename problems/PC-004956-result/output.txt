@@ -1,3 +1,10 @@
 N 6 sum 10.2740422 tail <= 0.3611111
 N 12 sum 10.3493959 tail <= 0.0902778
 N 24 sum 10.3701920 tail <= 0.0225694
+b 1 J 2.83326932 J-minus-leading 2.83326932
+b 0.1 J 13.73132654 J-minus-leading 2.67891809
+b 0.01 J 24.78243389 J-minus-leading 2.67761699
+b 0.001 J 35.83482913 J-minus-leading 2.67760380
+b 0.0001 J 46.88723745 J-minus-leading 2.67760366
+b 1e-05 J 57.93964589 J-minus-leading 2.67760366
+rolling coefficient, Laurent cancellation and endpoint response checked

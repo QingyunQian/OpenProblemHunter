@@ -6,7 +6,7 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Full solution**. Leading mixed contribution of the squared free Hamiltonian in the gauge-fixed interaction picture, with a fixed infrared box, a specified subtraction scheme and a finite observation interval.
 
-A single-mode power only sees a retarded kernel times the summed subtracted spectator energies at first order in a product state. The sum vanishes for the index-three-halves vacuum in this prescription. For power-law inflation with index five halves it is a nonzero absolutely convergent inverse-fifth-power lattice sum. I give a cutoff bound and an omission test.
+In a normal Hamilton–Jacobi clock agreeing with conformal time on the chosen background, the coefficient of the square is $`-\kappa/[2L^3(a')^2(1-\epsilon/3)]`$. The subtracted spectator term vanishes in the index-three-halves vacuum. For $`a=A(-\eta)^{-2}`$ the mixed fractional correction is $`27\kappa B_q/(20L^3A^2)`$ times $`(24/5)\log(1/(-q\eta_f))+O(1)`$ at fixed initial time. Here $`B_q=3(L/2\pi)^5\sum_{n\ne0}|n|^{-5}-q^{-5}`$. I give a finite-time upper bound for omission. This is a statement about the specified subtracted vertex in a product state, not the complete order-$`\kappa`$ spectrum.
 
 This computes only the indicated interaction. The finite subtraction is a renormalization condition, not a unique covariant completion of quantum gravity. It can shift quadratic background terms. A prediction combining other gravitational vertices, state preparation and counterterms requires matching in the same scheme.
 
