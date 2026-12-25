@@ -10,3 +10,11 @@ control survival at transit 0.39226
 control survival at transit 0.27879
 (7, 0.36, 0.5) ratios 0.55383 0.55432 0.55444 0.5487 QFI pair, S, Fpop, Fcoh 343.58834 619.70751 0.04526 19.88605 323.7023
 control survival at transit 0.09457
+map counts 0 15 (13, 50, 20, 35)
+map counts 0 20 (23, 41, 13, 44)
+map counts 0 25 (33, 31, 12, 51)
+map counts 0.001 15 (13, 50, 20, 35)
+map counts 0.001 20 (23, 41, 13, 44)
+map counts 0.001 25 (33, 31, 12, 51)
+real momentum check joint_shared 200097.95
+real momentum check joint_control 221414.654

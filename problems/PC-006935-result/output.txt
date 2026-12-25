@@ -7,3 +7,7 @@
 64 0.25 64.0 2400.0000009 390
 128 0.25 128.0 8896.0 774
 256 0.25 256.0 34176.0 1542
+quadratic coefficient 0.125
+quadratic coefficient 0.375
+quadratic coefficient 0.5
+quadratic coefficient 0.375

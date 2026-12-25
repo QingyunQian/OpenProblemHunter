@@ -26,3 +26,14 @@ for n in [2,3,4,8,16,32,64,128,256]:
  check(abs(f-(.5*n*n+5.5*n))<=50*n*n*2**(-n/2)+1e-8)
  check(abs(h-n)<=15*n*2**(-n/2)+1e-10)
  print(n,round(norm.real/16,7),round(h.real,7),round(f.real,7),6*(n+1))
+
+from math import sin,cos,pi
+for phase in (pi/6,pi/3,pi/2,2*pi/3):
+    z=(1/sqrt(2),complex(cos(phase),sin(phase))/sqrt(2))
+    pairs=[kron(x,y) for x,y in product((u,z),repeat=2)]
+    coeff=sum(abs(inner(t,G(t)))**2 for t in pairs)
+    check(abs(coeff-sin(phase)**2/2)<1e-12)
+    print("quadratic coefficient",round(coeff,8))
+for n in range(5):
+    for k in range(n+1):
+        check(4*(n-2*k)**2<=16*n)

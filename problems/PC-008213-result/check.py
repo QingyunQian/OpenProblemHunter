@@ -3,7 +3,7 @@ def check(value):
 
 from math import sqrt,pi
 from cmath import exp
-def run(d,J,D,g,T,n,share=True,s=.30,H=.001):
+def run(d,J,D,g,T,n,share=True,s=.30,H=.001,history=False):
     # detuning D relative to continuum threshold at zero height
     h=T/n
     x=(-d/2,d/2)
@@ -42,6 +42,7 @@ def run(d,J,D,g,T,n,share=True,s=.30,H=.001):
         prev=tuple(2*(b-c)/h-f for b,c,f in zip(new,a[-1],prev))
         a.append(new)
         p,q,u,v=new
+    if history:return a
     S=abs(p)**2+abs(q)**2
     b=p.conjugate()*u+q.conjugate()*v
     check(0<S<1)
@@ -61,3 +62,58 @@ for d,J,D in [(7,.36,1),(7,.5,1),(10,.5,1),(10,.5,2),(4,.5,1),(7,.36,.5)]:
     S,_,coh,_=run(d,J,D,.025,20,400,False,H=0)
     check(abs(coh/(S*(d*20)**2)-1)<.003)
     print('control survival at transit %.5f'%run(d,J,D,.025,d/sqrt(2*D),200,False,H=0)[0])
+
+from csv import DictReader
+with open("map.csv") as file:
+    rows=[{k:float(v) for k,v in r.items()} for r in DictReader(file)]
+check(len(rows)==384)
+for r in rows:
+    check(r["joint_shared"]>r["em_shared"]>0 and r["joint_control"]>r["em_control"]>0)
+    check(r["delta_joint"]<.00008 and r["delta_em"]<.047 and r["norm_defect"]<.00008)
+    for k in ("em","joint"):
+        check(abs(r[k+"_shared"]/r[k+"_control"]-r[k+"_ratio"])<2e-5)
+for H in (0,.001):
+    for T,counts in zip((15,20,25),[(13,50,20,35),(23,41,13,44),(33,31,12,51)]):
+        sub=[r for r in rows if r['H']==H and r['T']==T]
+        check(len(sub)==64)
+        found=tuple(sum(sig*(r[k+"_ratio"]-1)>max(.005,5*r["delta_"+k]) for r in sub)
+                    for k in ('em','joint') for sig in (1,-1))
+        check(found==counts)
+        print('map counts',H,T,found)
+
+# Real momentum quadrature independent of the two-time Gaussian reduction.
+def direct(shared):
+    d,J,D,g,T,n,s=10,.5,1,.025,20,800,.30
+    states=run(d,J,D,g,T,n,shared,history=True)
+    step=T/n
+    p,q,u,v=states[-1]
+    L=abs(p)**2+abs(q)**2
+    W=abs(u)**2+abs(v)**2
+    b=p.conjugate()*u+q.conjugate()*v
+    dk=.02
+    for l in range(-600,601):
+        k=l*dk
+        A=[0j,0j]
+        B=[0j,0j]
+        for j in range(n+1):
+            r=states[n-j]
+            t=j*step
+            z=k+g*t
+            w=-1j*J*step*(.5 if j in (0,n) else 1.)*(2*s*s/pi)**.25
+            w*=exp(-s*s*z*z+1j*(D*t-k*k*t/2-k*g*t*t/2-g*g*t**3/6))
+            for site,x in enumerate((-d/2,d/2)):
+                phase=w*exp(-1j*x*z)
+                val=-2*s*s*t*z-1j*(x*t+k*t*t/2+g*t**3/3)
+                h=0 if shared else site
+                A[h]+=phase*r[site]
+                B[h]+=phase*(r[site+2]+val*r[site])
+        for a,y in zip(A,B):
+            L+=dk*abs(a)**2
+            W+=dk*abs(y)**2
+            b+=dk*a.conjugate()*y
+    return 4*(W/L-abs(b/L)**2)
+r=next(x for x in rows if (x['d'],x['J'],x['D'],x['T'],x['H'])==(10,.5,1.,20,.001))
+for flag,key in [(True,'joint_shared'),(False,'joint_control')]:
+    val=direct(flag)
+    print('real momentum check',key,round(val,3),flush=True)
+    check(abs(r[key]-val)<.002)
