@@ -1,0 +1,3 @@
+1202 distinct oscillator levels and both involutions checked
+200 exact cycles: Q = 8, work out = 4, final energy = 1603/2
+14 bounded cycles: Q = work out = half a gap, final support = 16384
