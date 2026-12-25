@@ -1,0 +1,23 @@
+{
+  "problem": "PC-5483",
+  "items": [
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 545,
+      "command": "cat >next25/sources-5483.json <<'\"'ENDDATA'\n[\n  {\n    \\\"url\\\": \\\"https://arxiv.org/abs/2510.01482\\\",\n    \\\"heading\\\": \\\"[2510.01482] Even-denominator fractional quantum Hall states with spontaneously broken rotational symmetry\\\"\n  }\n]\nENDDATA\nrr 'cat >next25/sources-5483.json' <next25/sources-5483.json\""
+    },
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 5300,
+      "command": "srv [cpu] '\"'cd [task directory]; export OPENBLAS_NUM_THREADS=1; nice -n 15 bash -se' <<'SERVER'\ncd next25\ntest -s 5483.events;python3 assemble.py build 5483\nSERVER\n\"",
+      "output": {
+        "text": "5483 -IB 2.5 7.8765 0.589007 81.1\n30 mK edges 1.93199 3.36986\n3.5 5.6261 0.710411 68.4\n30 mK edges 1.97525 3.23091\n\n5483 -IOB 2.5 7.8765 0.589007 81.1\n30 mK edges 1.93199 3.36986\n3.5 5.6261 0.710411 68.4\n30 mK edges 1.97525 3.23091\n\n",
+        "truncated": false
+      }
+    }
+  ]
+}
