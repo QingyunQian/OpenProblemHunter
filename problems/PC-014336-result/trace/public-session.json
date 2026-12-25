@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-24",
+  "timezone": "UTC",
+  "session_turn_start": "19:40:14",
+  "task_excerpt": [
+    "继续攻关，优先做能完整解决 […] 保证质量"
+  ],
+  "card_recorded": "20:09:47",
+  "web_search_extract": [
+    "https://arxiv.org/abs/2506.10185",
+    "https://arxiv.org/abs/1206.3088",
+    "https://arxiv.org/abs/1203.3711",
+    "permutation symmetric qubits PPT entangled extreme states four qubit \"5,7,7\" separability 2026 rank profiles proofs counterexample",
+    "extreme symmetric qubits PPT four rank \"profiles\" 2026 symmetric qubits generic PPT rank new bound entanglement 2506.10185",
+    "'(5, 7, 7)' in https://arxiv.org/pdf/2506.10185",
+    "'(5, 7, 7)' in https://arxiv.org/pdf/1206.3088",
+    "'(5, 7, 7)' in https://arxiv.org/pdf/1203.3711",
+    "\"symmetric\" \"PPT\" \"5, 7, 7\" separable rank qubits 2026 proof separability projective moment separable Hankel",
+    "\"symmetric\" \"PPT\" \"ranks (5,7,7)\" separable four qubit bound entanglement 2025 2026 rank",
+    "2026 quantum spin symmetric four qubit PPT entangled states ranks proof cohomology entanglement four qubits rank 7 two particle \"separable\" arxiv",
+    "site:arxiv.org symmetric four qubit PPT rank 7 moment problem bidegree separability 2026 states \"symmetric\" partial transposition nonnegative forms coherent",
+    "\"symmetric\" \"PPT\" \"5,7,7\" entangled \"all\" ranks qubits proof 2026 -researchgate.net",
+    "https://arxiv.org/pdf/1206.3088"
+  ],
+  "public_updates": [
+    {
+      "stage": "before first test script",
+      "excerpt": " PC-14336 有机会得到比原题更强的结果。原题问四量子比特的可分性是否通常成立，我正在核查证明能否覆盖所有退化情形。"
+    },
+    {
+      "stage": "before first test script",
+      "excerpt": "第 4 题 PC-14336 已有覆盖退化情形的证明。"
+    },
+    {
+      "stage": "before first test script",
+      "excerpt": "PC-14336 的证明分成了两种情形。两个核方程没有公共因子时，可以证明七项分解唯一；有公共因子时，剩下的部分能化成圆上的矩问题。"
+    },
+    {
+      "stage": "after first tests",
+      "excerpt": "证明覆盖整个 \\((5,7,7)\\) 秩族，还区分了七项分解唯一和有无穷多种分解的情形。"
+    }
+  ],
+  "first_manuscript_file": "20:13:57",
+  "first_test_script_file": "20:13:03"
+}

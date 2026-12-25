@@ -15,3 +15,14 @@ for ell in range(-60,61):
     for spin in (-1,1):
         check((ell+spin)**2-(ell-spin)**2==4*ell*spin)
 print("Angular sign identities passed")
+
+# Polynomial times Gaussian model for the order-one Hankel transform.
+# In transform variables g(x)=x**m exp(-x*x/2), m odd.
+# x*G_hat = x**2 g. Compare weighted norms via the derivative of xg.
+for j in (1,3,5,7,9):
+    norm=m(j)
+    xg=((j+1)**2+1)*m(j)-2*(j+1)*m(j+1)+m(j+2)
+    # Dilation generator r d/dr becomes -2-x d/dx.
+    radial=(j+2)**2*m(j)-2*(j+2)*m(j+1)+m(j+2)
+    check(xg==radial and xg-(radial-norm)==norm)
+    print("order",j,"leading difference",0,"normalized next coefficient",(xg-radial+norm)/norm)

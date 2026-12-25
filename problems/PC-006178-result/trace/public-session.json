@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-24",
+  "timezone": "UTC",
+  "session_turn_start": "20:25:21",
+  "task_excerpt": [
+    "继续解题，优先冲击quantum和凝聚态相关的，没有人求解的问题"
+  ],
+  "card_recorded": "20:46:48",
+  "web_search_extract": [
+    "https://arxiv.org/abs/2402.07990",
+    "https://arxiv.org/abs/2505.16948",
+    "https://arxiv.org/abs/1304.5931",
+    "star graph qubit routing lower bound arbitrary continuous controls 2026 qubits fast routing \"star\" Frobenius entropy barrier time-dependent",
+    "site:arxiv.org 2026 \"star graph\" quantum routing lower bound ancilla arbitrary time-dependent 2505.16948",
+    "site:arxiv.org entanglement rate arbitrary product Hamiltonian normalized Choi Frobenius lower bounds quantum routing star 2026 fast Hamiltonians",
+    "'piecewise' in https://arxiv.org/pdf/2505.16948"
+  ],
+  "public_updates": [
+    {
+      "stage": "retrospective update after posting",
+      "excerpt": "[PC-6178](https://github.com/OpenRSI-Foundation/physics-commons/issues/6943) 得到任意有界可测控制下的 \\(\\sqrt N\\) 时间下界。"
+    }
+  ],
+  "first_manuscript_file": "20:48:15"
+}

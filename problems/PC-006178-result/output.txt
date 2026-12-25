@@ -1,1 +1,10 @@
 32 cuts and orthogonality counts passed
+k 1 raw second moment 1.201133 relative 0
+k 4 raw second moment 6.245889 relative 0
+k 16 raw second moment 69.665687 relative 0
+k 64 raw second moment 1015.197218 relative 0
+Schmidt p 0.01 second moment 0.2121759 Jensen 0.9091922
+Schmidt p 0.1 second moment 0.5401806 Jensen 0.7693876
+Schmidt p 0.3 second moment 0.5239171 Jensen 0.5539513
+Schmidt p 0.5 second moment 0.480453 Jensen 0.480453
+qubit ceiling 1.7343781 old 2

@@ -1,0 +1,8 @@
+{
+  "utc": "2026-12-25T12:24:38.915102+00:00",
+  "command": "python3 -IB -",
+  "stdin": "def check(value):\n    if not value: raise ArithmeticError(\"test failed\")\n\n# First harmonic u=r*exp(-r^2/2), with transformed radial profile of the same shape.\n# G has transform x^2*exp(-x^2/2). Evaluate norms as radial Gaussian moments.\nfrom math import factorial\nfrom fractions import Fraction as Q\ndef m(k):\n    return Q(factorial(k),2)  # integral r^(2k) exp(-r^2) r dr\n\n# Polynomial times Gaussian model for the order-one Hankel transform.\n# In transform variables g(x)=x**m exp(-x*x/2), m odd.\n# x*G_hat = x**2 g. Compare weighted norms via the derivative of xg.\nfor j in (1,3,5,7,9):\n    norm=m(j)\n    xg=((j+1)**2+1)*m(j)-2*(j+1)*m(j+1)+m(j+2)\n    # Dilation generator r d/dr becomes -2-x d/dx.\n    radial=(j+2)**2*m(j)-2*(j+2)*m(j+1)+m(j+2)\n    check(xg==radial and xg-(radial-norm)==norm)\n    print(\"order\",j,\"leading difference\",0,\"normalized next coefficient\",(xg-radial+norm)/norm)\n",
+  "stdout": "order 1 leading difference 0 normalized next coefficient 1\norder 3 leading difference 0 normalized next coefficient 1\norder 5 leading difference 0 normalized next coefficient 1\norder 7 leading difference 0 normalized next coefficient 1\norder 9 leading difference 0 normalized next coefficient 1\n",
+  "stderr": "",
+  "exit_status": 0
+}

@@ -11,3 +11,5 @@ I obtain $`T\ge(7\log 2/32)\sqrt N`$ at the stated error. In the normalized Choi
 References are mathematical copies used to test the unitary. There is no extra workspace in the protocol. The bound also works with arbitrary integrable terms internal to each side of the cut. It does not assert that the square-root time is achievable.
 
 See [proof](proof.md) for the argument. Run `python3 -IB check.py` (Python 3.10+ standard library) and compare with [output](output.txt). The tests exercise finite instances or intermediate identities only. [Research record](log.md). Text and data CC BY 4.0, code Apache-2.0.
+
+[Original session extracts and separate revision tests](trace/record.md). The additional derivation is dated in [proof.md](proof.md#additional-derivation-25-december-2026).

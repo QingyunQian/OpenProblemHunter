@@ -11,3 +11,5 @@ Every state in the proposed family is a mixture of exactly seven symmetric pure 
 Only states supported on the fully symmetric subspace are considered. A state commuting with permutations need not have this support. The result leaves the known (5,7,8) entangled examples untouched. The accompanying checks use exact arithmetic on two types of kernel, including a nonreduced intersection. The proof does not assume that a generic stratum is dense.
 
 See [proof](proof.md) for the argument. Run `python3 -IB check.py` (Python 3.10+ standard library) and compare with [output](output.txt). The tests exercise finite instances or intermediate identities only. [Research record](log.md). Text and data CC BY 4.0, code Apache-2.0.
+
+[Original session extracts and separate revision tests](trace/record.md). The additional derivation is dated in [proof.md](proof.md#additional-derivation-25-december-2026).

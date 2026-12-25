@@ -160,6 +160,16 @@ Affine polynomials are homogenized in their indicated bidegrees. The anti-self-a
 
 Run [check.py](check.py) under Python 3.10 or later and compare to [output.txt](output.txt). The script constructs the full computational matrices and partial transposes, compares them to the moments, and computes ranks by exact rational elimination on realified Gaussian integer matrices. It checks the kernel equations, dimensions of their degree $`(4,4)`$ spans and the multiple-point interpolation test. The examples illustrate the general proof and do not presume that sampling can settle genericity.
 
+## Additional derivation, 25 December 2026
+
+### Checking the choice of moment space before using positivity
+
+On the two-ring configuration the balanced space has nine monomials but two independent kernel equations. Its rank is seven even with all eight geometric points present. Thus testing only that rank cannot decide whether the length-eight quotient carries positive weights. The new test compares the same eight evaluations at $`(2,2),(3,1),(1,3)`$, obtaining $`7,8,8`$, and checks all eight single deletions. This explains the role of the other partial transpose. A representative in $`R_{31}`$ has its square in exactly $`R_{44}`$, and the interpolation argument in Section 2 supplies every quotient class.
+
+Counting distinct solutions still fails at multiple intersections. At the origin in the nonreduced example the local relations are $`xy=0`$ and $`x^2=y^2`$. Multiplication gives $`x^3=y^3=0`$, leaving the independent classes $`1,x,y,x^2`$. Four reduced points plus this length-four point give only five distinct evaluations. The additional coefficient functionals of the test in Section 6 supply the other three dimensions before positivity removes the nilpotent directions.
+
+With a common factor the finite quotient applies only to the residual pair. Dividing by that factor at all residual points would require an unjustified nonvanishing assumption. Instead the positive functional uses **two** factors of $`h`$. For a residual class null in that functional, Cauchy–Schwarz on the balanced form makes $`hU`$ orthogonal to every balanced test, so the functional with **one** factor descends to the same positive support. Only there can the remaining division be performed. Removing the atoms leaves the circle problem of Section 5.
+
 ## Context and sources
 
 The discussion after Theorem 2 in arXiv:1203.3711 and the four-qubit search and Appendix A of arXiv:1206.3088 motivate generic separability at (5,7,7). The review arXiv:2506.10185 describes the numerical evidence on extremal ranks. Here the argument covers all states in the specified family, including multiple intersections and common components. I found no earlier Commons solution on this card.

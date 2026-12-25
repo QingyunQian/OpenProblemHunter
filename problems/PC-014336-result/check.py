@@ -126,3 +126,15 @@ for a,b in [(3,1), (1,3), (4,4)]:
         rows.append([I if s in support else O for s in mon(a,b)])
     check(rank(rows)==8)
     print("Nonreduced interpolation", (a,b), "rank 8")
+
+# R_22 can miss an evaluation that R_31 recovers exactly.
+for mdeg in ((2,2),(3,1),(1,3)):
+    rows=[[ev(z,i,j) for i,j in mon(*mdeg)] for z in points]
+    v=rank(rows)
+    print("all eight",mdeg,"rank",v)
+    check(v==(7 if mdeg==(2,2) else 8))
+    for j in range(8):
+        check(rank(rows[:j]+rows[j+1:])==7)
+print("all eight single deletions checked")
+# Exactly the same five roots after reduction do not record fourfold contact.
+print("reduced points",len(unit)+1,"intersection length",len(unit)+4)

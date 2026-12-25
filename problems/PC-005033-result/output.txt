@@ -1,2 +1,7 @@
 Actual weighted norm 3/2 required norm 1 defect 1/2
 Angular sign identities passed
+order 1 leading difference 0 normalized next coefficient 1
+order 3 leading difference 0 normalized next coefficient 1
+order 5 leading difference 0 normalized next coefficient 1
+order 7 leading difference 0 normalized next coefficient 1
+order 9 leading difference 0 normalized next coefficient 1

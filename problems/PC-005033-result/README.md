@@ -11,3 +11,5 @@ An axial eigenvector has the same radial amplitude at every longitudinal momentu
 The convention includes ordinary cylindrical Bessel waves. Singular distributions concentrated on the momentum axis and functionals whose compact dilation packets fail to belong to transverse L2 are outside this formulation. The finite check only illustrates the final norm defect.
 
 See [proof](proof.md) for the argument. Run `python3 -IB check.py` (Python 3.10+ standard library) and compare with [output](output.txt). The tests exercise finite instances or intermediate identities only. [Research record](log.md). Text and data CC BY 4.0, code Apache-2.0.
+
+[Original session extracts and separate revision tests](trace/record.md). The additional derivation is dated in [proof.md](proof.md#additional-derivation-25-december-2026).

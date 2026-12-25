@@ -87,6 +87,21 @@ In fact $`\|rG\|^2=\|rF'\|^2`$. Lift $`F`$ to the normalized first angular harmo
 
 by expanding and cancelling the identical cross terms. The angular part of $`\|r\nabla u\|^2`$ is $`\|F\|^2`$. This proves the contradiction in the last case as well. Every packet is zero, hence so is the state.
 
+## Additional derivation, 25 December 2026
+
+### Why the leading axial limit is insufficient
+
+The two frame limits give Bessel orders $`|m-\sigma|`$ and $`|m+\sigma|`$. A single limit permits the corresponding cylindrical wave. Taking both limits on the **same** packet and subtracting the squared equations leaves $`4m\sigma/r^2`$ up to sign. This kills every nonzero angular harmonic, yet it gives identically zero for $`m=0`$. Thus even both limits alone leave a candidate.
+
+For that harmonic three tests have different sensitivities. Squaring the root equation is legal after packet formation because multiplying a compactly supported test by the dilation parameter preserves the test class. For the even radius, zero longitudinal momentum splits the frame equally between orders zero and one, so equality of their squared norms would force the centrifugal term to vanish. For the boost radius the leading weighted equality merely repeats $`D_1F=G`$. The first variation in $`s^{-2}`$ is essential.
+
+Here is a separate radial derivation of the last obstruction. Write $`g=\mathcal H_1 F`$ under the unitary order-one Hankel transform. The transform of $`G`$ is $`xg`$. The radial dilation generator $`r\partial_r`$ transforms into $`-2-x\partial_x`$ by scaling the measure. Thus the actual difference $`\|rG\|^2-\|rF'\|^2`$ equals
+```math
+ \int_0^\infty ( |g+xg'|^2+|g|^2-|2g+xg'|^2 )x\,dx
+ =-\int_0^\infty (x^2 |g|^2)'\,dx=0 .
+```
+The boost equation would require this difference to be $`-\|F\|^2`$. The five Gaussian-polynomial tests have unit normalized defect in every case. They test the norm identity on rapidly decaying profiles, independently of the packet support convention. The displayed integration by parts uses only the smooth compact spectral packets proved in the main argument.
+
 ## Context and sources
 
 Koczan gives the Cartesian and radial operators in arXiv:2309.12125. I study joint generalized eigenstates for the three operators in the card. The argument uses scaling to work with honest transverse Hilbert-space vectors before taking operator limits. I found no earlier Commons submission on this question.

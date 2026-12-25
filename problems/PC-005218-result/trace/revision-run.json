@@ -1,0 +1,8 @@
+{
+  "utc": "2026-12-25T12:24:38.827134+00:00",
+  "command": "python3 -IB -",
+  "stdin": "def check(value):\n    if not value: raise ArithmeticError('test failed')\n\nfrom fractions import Fraction as F\nfor rate in [F(1,2),F(1),F(2)]:\n    q=rate/(1+rate)\n    p0=q*q/(1-(1-q)**2)\n    driven_mean=1/(1+p0)\n    maximum_mean=F(1,2)+F(1,2)/(1+rate)\n    check(driven_mean==maximum_mean and driven_mean>F(1,2))\n    print(\"one bulk site, sink rate\",rate,\"ordinary bit\",F(1,2),\"at drive\",driven_mean)\n",
+  "stdout": "one bulk site, sink rate 1/2 ordinary bit 1/2 at drive 5/6\none bulk site, sink rate 1 ordinary bit 1/2 at drive 3/4\none bulk site, sink rate 2 ordinary bit 1/2 at drive 2/3\n",
+  "stderr": "",
+  "exit_status": 0
+}

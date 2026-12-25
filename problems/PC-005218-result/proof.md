@@ -81,6 +81,21 @@ It remains to sandwich the no-crossing probability by independent products with 
 
 The uniform excursion estimate applies over this whole interval, rounding costs a uniform relative $`o(1)`$, and the decreasing integrand gives a Riemann error at most its initial value times $`\mu`$. Each individual probability is $`o(1)`$, so the products tend to $`\exp(-e^{-z})`$. Sending $`\epsilon`$ to zero proves the claim.
 
+## Additional derivation, 25 December 2026
+
+### Sampling the mass and calibrating the clock
+
+A useful falsification is a single nonsink site. Let the sink have weight $`\lambda>0`$ and each bulk site weight one. Topple two balls independently. Starting full and driving, the conditional probability of emptying is $`q^2/(1-(1-q)^2)`$, $`q=\lambda/(1+\lambda)`$, by summing repeats in which both return. Starting empty, the drive fills the site. Thus the stationary mean is $`(\lambda+2)/(2\lambda+2)`$. The independent bit process gives $`1/2`$ at an ordinary observation. It cannot be used as the answer at a drive. The running maximum instead gives $`1/2+1/(2(1+\lambda))`$ by a race of two clocks when the starting bit is empty. The recorded tests give $`5/6,3/4,2/3`$ at the three sink weights.
+
+The excess of **total** mass over stable bits is the number of pending arrivals. Its lower barrier after inserting the next drive is one. Expanding the maximum recursion backwards isolates a moving upper excursion of the bits. For the change of observation times count a sink decrement and an insertion separately even when the net change vanishes. The crossing flux factor is now $`\lambda/(n+\lambda)`$ on every level, so it cancels upon conditioning. This proves the same maximum law with an independent rate-$`\lambda`$ penalty. The new exact tests solve both finite systems for three different weights.
+
+There is a second potential error. Counting visits to a high level overcounts one excursion many times. Across the interval from the center to that level solve the harmonic equation in differences. Reversibility makes the product of a difference and its edge conductance constant. Normalization gives the inverse resistance in the proof and fixes the prefactor of the exceedance intensity.
+
+**Extension.** For any fixed $`\lambda>0`$, use
+$`d_\lambda=\tfrac12\sqrt{n\log(n/(2\pi\lambda^2))}`$ and $`a_\lambda=n/(4d_\lambda)`$ for large $`n`$. The cycle law is unchanged. Use $`T=10d_\lambda/\lambda`$, $`J=\lceil 2T/\mu\rceil`$. In the clock bounds replace the Poisson compensator by $`\lambda t`$, and the deterministic cycle penalty by $`\lambda j\mu`$. The variance bounds still give errors $`o_P(a_\lambda)`$ at fixed rate. The late tail starts with at least $`5d_\lambda`$ sink events up to integer rounding with high probability, and the mean number of marks per sink interval is $`(n+\lambda)/\lambda`$. Thus the same union estimate applies. Changing variables in the intensity integral introduces $`1/\lambda`$, giving
+$`\lambda^{-1}\sqrt{n/(2\pi)}\exp[-2(d_\lambda+a_\lambda z)^2/n]\to e^{-z}`$.
+This gives the same standard Gumbel law and recovers the proposed constant at unit sink weight. No uniformity in a vanishing sink rate is asserted.
+
 ## Context and sources
 
 Campailla and Forien established the half-density law and introduced an active-particle representation (2507.01572). The complete-graph activated random walk paper 2604.04747 raises the Gumbel question for this different toppling rule. I use a drive-epoch level-crossing identity and independent excursion maxima to obtain the fluctuations and constant for the stochastic sandpile. I found no earlier Commons answer.

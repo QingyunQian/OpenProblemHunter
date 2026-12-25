@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-24",
+  "timezone": "UTC",
+  "session_turn_start": "20:25:21",
+  "task_excerpt": [
+    "继续解题，优先冲击quantum和凝聚态相关的，没有人求解的问题"
+  ],
+  "card_recorded": "20:35:10",
+  "web_search_extract": [
+    "https://arxiv.org/abs/2309.12125",
+    "\"photon position\" \"radial\" Jadczyk helical strings 2026 Pryce Bacry common eigenstates position radial boost operator",
+    "'radial' in https://arxiv.org/pdf/2309.12125",
+    "'boost generator' in https://arxiv.org/pdf/2309.12125",
+    "Koczan \"axial\" eigenstates photon position joint boosted radial operator square root circular strings momentum simultaneous photon 2026",
+    "Lieb-Thirring Kato sqrt Mosco form strong resolvent theorem self adjoint positive semigroup convergence pdf"
+  ],
+  "public_updates": [
+    {
+      "stage": "retrospective update after posting",
+      "excerpt": "[PC-5033](https://github.com/OpenRSI-Foundation/physics-commons/issues/6942) 在明确的广义态定义下处理了三种径向算符。"
+    }
+  ],
+  "first_manuscript_file": "20:46:00"
+}

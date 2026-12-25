@@ -63,6 +63,24 @@ S(\rho(T))\ge ((15/16)N-1)\log 2\ge (7/16)N\log 2 .
 
 Combining gives the announced bound.
 
+## Additional derivation, 25 December 2026
+
+### Recovering the conditional estimate and improving the constant
+
+Consider a direct Cauchy bound on the entropy derivative with $`\log\rho`$ on the state. It has no dimension-independent second moment. For example let $`c`$ be pure, with $`A`$ carrying weights $`1/2,2^{-k-1},\ldots,2^{-k-1}`$ (the second weight repeated $`2^k`$ times). The second moment grows quadratically in $`k`$, whereas the conditional log difference vanishes on the support. Even centering by a scalar leaves variance $`k^2\log^2(2)/4`$. This example tests the general conditional estimate independently of any routing trajectory.
+
+The commutator permits subtraction of **any** operator on $`A`$. To remove exactly that spectrum take the log of the marginal tensored with the identity. The resulting two densities need not commute. In the eigenbasis overlap distribution $`p_{ij}=r_i w_{ij}`$, let $`Z=\log(r_i/s_j)`$. These weights sum to one on positive pairs by the support inclusion. The two one-sided moments are
+```math
+ \mathbb E e^Z=\operatorname{Tr}\rho^2\sigma^+\le d,
+ \qquad \mathbb E e^{-Z}\le\operatorname{Tr}\sigma=d.
+```
+The first uses pinching. The second needs only the trace, even when some $`r_i`$ vanish. The shifted-log variable has smaller absolute value, and its second moment gives the exact operator quadratic form by Section 2. Since $`u\mapsto\cosh\sqrt u`$ is increasing and convex by its power series, Jensen improves that section to
+```math
+ \operatorname{Tr}\rho D_\epsilon^2\le(\operatorname{arcosh}d)^2.
+```
+For two Schmidt weights $`p,1-p`$ the pure-state test gives $`p\log^2 p+(1-p)\log^2(1-p)`$ even though the densities fail to commute for generic $`p`$. The test file includes this family. At $`d=2`$ the uniform ceiling is about 1.73438. Using it before removing the regulator bounds the rate by $`\sqrt{2N}\operatorname{arcosh}2`$ and strengthens the time guarantee to
+$`T\ge[7\log 2/(16\sqrt2\operatorname{arcosh}2)]\sqrt N`$.
+
 ## Context and sources
 
 The bottleneck work arXiv:2505.16948 discusses piecewise controls and an extension under smoothness assumptions. The earlier Frobenius light-cone argument and the small incremental entangling framework motivate the choice of norm and cut. The present argument uses the exact maximally mixed system marginal throughout. I found no earlier Commons solution on this card.

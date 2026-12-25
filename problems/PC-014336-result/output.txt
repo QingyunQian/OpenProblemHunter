@@ -5,3 +5,8 @@ nonreduced ranks (5, 5, 5) ideal dimension 17
 Nonreduced interpolation (3, 1) rank 8
 Nonreduced interpolation (1, 3) rank 8
 Nonreduced interpolation (4, 4) rank 8
+all eight (2, 2) rank 7
+all eight (3, 1) rank 8
+all eight (1, 3) rank 8
+all eight single deletions checked
+reduced points 5 intersection length 8
