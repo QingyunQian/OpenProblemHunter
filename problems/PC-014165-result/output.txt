@@ -1,0 +1,6 @@
+prefix (0,) all 64 supports OK
+prefix (1,) all 64 supports OK
+prefix (0, 0) all 64 supports OK
+prefix (0, 1) all 64 supports OK
+prefix (1, 0) all 64 supports OK
+prefix (1, 1) all 64 supports OK
