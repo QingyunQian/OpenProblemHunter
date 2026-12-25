@@ -1,0 +1,8 @@
+kappa [(3, 0.781026), (4, 0.892411), (8, 0.936132), (12, 0.957186), (16, 0.968267)] simultaneous bound 0.0057948
+corner 2.68877 14.34011 balanced 2.40069
+square 2.27847 9.11389 balanced 2.10105
+row null 3
+two rows 2.11865 4.23729 balanced 2.00292
+parity null 1
+three rows 1.96322 2.61763 balanced 1.95887
+ideal 1.93645 1.93645 balanced 1.93645
