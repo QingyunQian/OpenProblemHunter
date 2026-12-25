@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="936" height="1032" viewBox="0 0 936 1032" role="img" aria-labelledby="title desc">
+<title id="title">Two slab tilings and a common completion</title>
+<desc id="desc">Each row shows successive horizontal sections. The projected tilings of the same region have completed twists zero and one.</desc>
+<rect width="936" height="1032" fill="#fbfaf7"/>
+<text x="32" y="41" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="700" fill="#192b43" text-anchor="start">Two slab covers of the same region</text>
+<text x="32" y="69" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#192b43" text-anchor="start">Original coordinates    x increases to the right, y upwards. Each cell is one cube.</text>
+<text x="32" y="103" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#192b43" text-anchor="start">The six cap slabs are turquoise. Identical letters in adjacent layers indicate a vertical piece.</text>
+<text x="294" y="135" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#374961" text-anchor="middle">z = 0</text>
+<text x="32" y="221" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#192b43" text-anchor="start">T0</text>
+<rect x="219" y="227" width="74" height="74" fill="#80c7be" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M256 228V300" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<path d="M220 264H292" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<rect x="295" y="227" width="74" height="74" fill="#80c7be" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M332 228V300" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<path d="M296 264H368" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<rect x="219" y="151" width="74" height="74" fill="#f4c26f" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M256 152V224" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<path d="M220 188H292" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<rect x="295" y="151" width="36" height="74" fill="#ee9e85" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M296 188H330" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<text x="313" y="193" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#172b45" text-anchor="middle">J</text>
+<text x="32" y="398" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#192b43" text-anchor="start">T1</text>
+<rect x="219" y="404" width="74" height="74" fill="#80c7be" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M256 405V477" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<path d="M220 441H292" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<rect x="295" y="404" width="74" height="74" fill="#80c7be" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M332 405V477" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<path d="M296 441H368" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<rect x="257" y="328" width="74" height="74" fill="#f4c26f" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M294 329V401" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<path d="M258 365H330" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<rect x="219" y="328" width="36" height="74" fill="#ee9e85" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M220 365H254" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<text x="237" y="370" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#172b45" text-anchor="middle">J</text>
+<text x="526" y="135" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#374961" text-anchor="middle">z = 1</text>
+<rect x="451" y="227" width="74" height="74" fill="#80c7be" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M488 228V300" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<path d="M452 264H524" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<rect x="527" y="227" width="74" height="74" fill="#80c7be" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M564 228V300" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<path d="M528 264H600" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<rect x="527" y="151" width="36" height="74" fill="#ee9e85" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M528 188H562" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<text x="545" y="193" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#172b45" text-anchor="middle">J</text>
+<rect x="451" y="151" width="36" height="74" fill="#91b2e5" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M452 188H486" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<text x="469" y="193" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#172b45" text-anchor="middle">K</text>
+<rect x="451" y="404" width="74" height="74" fill="#80c7be" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M488 405V477" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<path d="M452 441H524" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<rect x="527" y="404" width="74" height="74" fill="#80c7be" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M564 405V477" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<path d="M528 441H600" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<rect x="451" y="328" width="36" height="74" fill="#ee9e85" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M452 365H486" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<text x="469" y="370" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#172b45" text-anchor="middle">J</text>
+<rect x="527" y="328" width="36" height="74" fill="#91b2e5" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M528 365H562" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<text x="545" y="370" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#172b45" text-anchor="middle">K</text>
+<text x="758" y="135" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#374961" text-anchor="middle">z = 2</text>
+<rect x="683" y="227" width="74" height="74" fill="#80c7be" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M720 228V300" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<path d="M684 264H756" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<rect x="759" y="227" width="74" height="74" fill="#80c7be" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M796 228V300" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<path d="M760 264H832" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<rect x="721" y="151" width="74" height="74" fill="#f4c26f" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M758 152V224" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<path d="M722 188H794" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<rect x="683" y="151" width="36" height="74" fill="#91b2e5" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M684 188H718" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<text x="701" y="193" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#172b45" text-anchor="middle">K</text>
+<rect x="683" y="404" width="74" height="74" fill="#80c7be" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M720 405V477" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<path d="M684 441H756" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<rect x="759" y="404" width="74" height="74" fill="#80c7be" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M796 405V477" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<path d="M760 441H832" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<rect x="683" y="328" width="74" height="74" fill="#f4c26f" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M720 329V401" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<path d="M684 365H756" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<rect x="759" y="328" width="36" height="74" fill="#91b2e5" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M760 365H794" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<text x="777" y="370" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#172b45" text-anchor="middle">K</text>
+<text x="32" y="548" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700" fill="#192b43" text-anchor="start">Even projection and the common 3 × 4 × 4 box</text>
+<text x="32" y="576" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#192b43" text-anchor="start">The u axis points right, v up. Gray dominoes complete both tilings. Only occupied cells are drawn.</text>
+<text x="245" y="615" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#374961" text-anchor="middle">z = 0</text>
+<text x="32" y="701" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#192b43" text-anchor="start">T0</text>
+<text x="32" y="727" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#324965" text-anchor="start">Tw = 0</text>
+<rect x="189" y="707" width="74" height="36" fill="#80c7be" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M226 708V742" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<rect x="227" y="745" width="74" height="36" fill="#80c7be" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M264 746V780" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<rect x="227" y="669" width="74" height="36" fill="#f4c26f" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M264 670V704" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<rect x="265" y="707" width="36" height="36" fill="#ee9e85" stroke="#374961" stroke-width="1.2" rx="3"/>
+<text x="283" y="730" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#172b45" text-anchor="middle">J</text>
+<rect x="189" y="745" width="36" height="36" fill="#dce1e7" stroke="#374961" stroke-width="1.2" rx="3"/>
+<text x="207" y="768" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#172b45" text-anchor="middle">a</text>
+<rect x="189" y="631" width="36" height="74" fill="#dce1e7" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M190 668H224" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<rect x="227" y="631" width="74" height="36" fill="#dce1e7" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M264 632V666" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<text x="32" y="878" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#192b43" text-anchor="start">T1</text>
+<text x="32" y="904" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#324965" text-anchor="start">Tw = 1</text>
+<rect x="189" y="884" width="74" height="36" fill="#80c7be" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M226 885V919" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<rect x="227" y="922" width="74" height="36" fill="#80c7be" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M264 923V957" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<rect x="265" y="846" width="36" height="74" fill="#f4c26f" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M266 883H300" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<rect x="227" y="846" width="36" height="36" fill="#ee9e85" stroke="#374961" stroke-width="1.2" rx="3"/>
+<text x="245" y="869" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#172b45" text-anchor="middle">J</text>
+<rect x="189" y="922" width="36" height="36" fill="#dce1e7" stroke="#374961" stroke-width="1.2" rx="3"/>
+<text x="207" y="945" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#172b45" text-anchor="middle">a</text>
+<rect x="189" y="808" width="36" height="74" fill="#dce1e7" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M190 845H224" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<rect x="227" y="808" width="74" height="36" fill="#dce1e7" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M264 809V843" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<text x="434" y="615" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#374961" text-anchor="middle">z = 1</text>
+<rect x="378" y="707" width="74" height="36" fill="#80c7be" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M415 708V742" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<rect x="416" y="745" width="74" height="36" fill="#80c7be" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M453 746V780" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<rect x="454" y="707" width="36" height="36" fill="#ee9e85" stroke="#374961" stroke-width="1.2" rx="3"/>
+<text x="472" y="730" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#172b45" text-anchor="middle">J</text>
+<rect x="416" y="669" width="36" height="36" fill="#91b2e5" stroke="#374961" stroke-width="1.2" rx="3"/>
+<text x="434" y="692" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#172b45" text-anchor="middle">K</text>
+<rect x="378" y="745" width="36" height="36" fill="#dce1e7" stroke="#374961" stroke-width="1.2" rx="3"/>
+<text x="396" y="768" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#172b45" text-anchor="middle">a</text>
+<rect x="378" y="669" width="36" height="36" fill="#dce1e7" stroke="#374961" stroke-width="1.2" rx="3"/>
+<text x="396" y="692" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#172b45" text-anchor="middle">c</text>
+<rect x="378" y="631" width="74" height="36" fill="#dce1e7" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M415 632V666" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<rect x="454" y="631" width="36" height="74" fill="#dce1e7" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M455 668H489" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<rect x="378" y="884" width="74" height="36" fill="#80c7be" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M415 885V919" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<rect x="416" y="922" width="74" height="36" fill="#80c7be" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M453 923V957" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<rect x="416" y="846" width="36" height="36" fill="#ee9e85" stroke="#374961" stroke-width="1.2" rx="3"/>
+<text x="434" y="869" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#172b45" text-anchor="middle">J</text>
+<rect x="454" y="884" width="36" height="36" fill="#91b2e5" stroke="#374961" stroke-width="1.2" rx="3"/>
+<text x="472" y="907" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#172b45" text-anchor="middle">K</text>
+<rect x="378" y="922" width="36" height="36" fill="#dce1e7" stroke="#374961" stroke-width="1.2" rx="3"/>
+<text x="396" y="945" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#172b45" text-anchor="middle">a</text>
+<rect x="378" y="846" width="36" height="36" fill="#dce1e7" stroke="#374961" stroke-width="1.2" rx="3"/>
+<text x="396" y="869" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#172b45" text-anchor="middle">c</text>
+<rect x="378" y="808" width="74" height="36" fill="#dce1e7" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M415 809V843" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<rect x="454" y="808" width="36" height="74" fill="#dce1e7" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M455 845H489" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<text x="623" y="615" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#374961" text-anchor="middle">z = 2</text>
+<rect x="567" y="707" width="74" height="36" fill="#80c7be" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M604 708V742" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<rect x="605" y="745" width="74" height="36" fill="#80c7be" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M642 746V780" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<rect x="643" y="669" width="36" height="74" fill="#f4c26f" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M644 706H678" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<rect x="605" y="669" width="36" height="36" fill="#91b2e5" stroke="#374961" stroke-width="1.2" rx="3"/>
+<text x="623" y="692" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#172b45" text-anchor="middle">K</text>
+<rect x="567" y="745" width="36" height="36" fill="#dce1e7" stroke="#374961" stroke-width="1.2" rx="3"/>
+<text x="585" y="768" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#172b45" text-anchor="middle">b</text>
+<rect x="567" y="669" width="36" height="36" fill="#dce1e7" stroke="#374961" stroke-width="1.2" rx="3"/>
+<text x="585" y="692" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#172b45" text-anchor="middle">c</text>
+<rect x="567" y="631" width="36" height="36" fill="#dce1e7" stroke="#374961" stroke-width="1.2" rx="3"/>
+<text x="585" y="654" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#172b45" text-anchor="middle">d</text>
+<rect x="605" y="631" width="74" height="36" fill="#dce1e7" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M642 632V666" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<rect x="567" y="884" width="74" height="36" fill="#80c7be" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M604 885V919" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<rect x="605" y="922" width="74" height="36" fill="#80c7be" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M642 923V957" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<rect x="605" y="846" width="74" height="36" fill="#f4c26f" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M642 847V881" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<rect x="643" y="884" width="36" height="36" fill="#91b2e5" stroke="#374961" stroke-width="1.2" rx="3"/>
+<text x="661" y="907" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#172b45" text-anchor="middle">K</text>
+<rect x="567" y="922" width="36" height="36" fill="#dce1e7" stroke="#374961" stroke-width="1.2" rx="3"/>
+<text x="585" y="945" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#172b45" text-anchor="middle">b</text>
+<rect x="567" y="846" width="36" height="36" fill="#dce1e7" stroke="#374961" stroke-width="1.2" rx="3"/>
+<text x="585" y="869" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#172b45" text-anchor="middle">c</text>
+<rect x="567" y="808" width="36" height="36" fill="#dce1e7" stroke="#374961" stroke-width="1.2" rx="3"/>
+<text x="585" y="831" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#172b45" text-anchor="middle">d</text>
+<rect x="605" y="808" width="74" height="36" fill="#dce1e7" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M642 809V843" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<text x="812" y="615" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#374961" text-anchor="middle">z = 3</text>
+<rect x="756" y="745" width="36" height="36" fill="#dce1e7" stroke="#374961" stroke-width="1.2" rx="3"/>
+<text x="774" y="768" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#172b45" text-anchor="middle">b</text>
+<rect x="756" y="631" width="36" height="36" fill="#dce1e7" stroke="#374961" stroke-width="1.2" rx="3"/>
+<text x="774" y="654" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#172b45" text-anchor="middle">d</text>
+<rect x="756" y="669" width="36" height="74" fill="#dce1e7" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M757 706H791" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<rect x="794" y="745" width="74" height="36" fill="#dce1e7" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M831 746V780" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<rect x="794" y="707" width="74" height="36" fill="#dce1e7" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M831 708V742" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<rect x="794" y="669" width="74" height="36" fill="#dce1e7" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M831 670V704" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<rect x="794" y="631" width="74" height="36" fill="#dce1e7" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M831 632V666" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<rect x="756" y="922" width="36" height="36" fill="#dce1e7" stroke="#374961" stroke-width="1.2" rx="3"/>
+<text x="774" y="945" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#172b45" text-anchor="middle">b</text>
+<rect x="756" y="808" width="36" height="36" fill="#dce1e7" stroke="#374961" stroke-width="1.2" rx="3"/>
+<text x="774" y="831" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#172b45" text-anchor="middle">d</text>
+<rect x="756" y="846" width="36" height="74" fill="#dce1e7" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M757 883H791" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<rect x="794" y="922" width="74" height="36" fill="#dce1e7" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M831 923V957" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<rect x="794" y="884" width="74" height="36" fill="#dce1e7" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M831 885V919" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<rect x="794" y="846" width="74" height="36" fill="#dce1e7" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M831 847V881" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<rect x="794" y="808" width="74" height="36" fill="#dce1e7" stroke="#374961" stroke-width="1.2" rx="3"/>
+<path d="M831 809V843" stroke="#263f55" stroke-opacity=".32" stroke-dasharray="4 3"/>
+<text x="32" y="1000" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#192b43" text-anchor="start">In the completed boxes the ordered layer contributions to four times the twist sum to 0 and 4.</text>
+</svg>
