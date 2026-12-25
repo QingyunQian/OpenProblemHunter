@@ -1,0 +1,3 @@
+signed cut inverse and composition passed
+entangled prior, minimum squared separation 2
+fixed confidence simultaneous bound scales as 1/n
