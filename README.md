@@ -16,6 +16,33 @@ By [Qingyun Qian](https://github.com/QingyunQian) (The Hong Kong University of S
 
 Results are grouped by the areas and fields of [Physics Commons](https://openrsi.foundation/openrsi-physics/#commons). Counts reflect **1230 accepted submissions** (**155 Grade A**) spanning **1107 distinct open problems** (counted per accepted Physics Commons submission, including collaborative entries hosted in partner or standalone repositories linked in [INDEX.md](INDEX.md), alongside the self-contained directories stored directly under `problems/`). Each directory contains a write-up or proof, and most include automated verification scripts, saved outputs, and redacted research logs.
 
+## Selected Grade A Visual Highlights
+
+<table>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <a href="problems/PC-009809-optimal-non-clifford-unitary-designs/"><img src="assets/figures/fig1_pc9809_magic_designs.png" alt="PC-9809: Optimal non-Clifford gate scaling for adaptive unitary k-designs" width="100%" /></a><br />
+      <sub><b>PC-9809 · Quantum Information (Grade A)</b><br />Adaptive unitary <i>k</i>-designs in <i>O</i>(<i>k</i> log <i>k</i>) non-Clifford gates with zero ancillas (<a href="problems/PC-009809-optimal-non-clifford-unitary-designs/">proof &amp; verifier</a>).</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <a href="problems/PC-90800-hubbard-6x6-pqgt-bounds/"><img src="assets/figures/fig2_pc90800_hubbard_pqgt.png" alt="PC-90800: Certified PQGT and MPS bounds for the doped 6x6 Hubbard torus" width="100%" /></a><br />
+      <sub><b>PC-90800 · Condensed Matter (Grade A)</b><br />Dual-certified PQGT &amp; MPS bounds resolving all three 6×6 <i>t</i>–<i>t</i>′ Hubbard questions (<a href="problems/PC-90800-hubbard-6x6-pqgt-bounds/">proof &amp; certificates</a>).</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <a href="problems/PC-013173-arctic-circle/"><img src="assets/figures/fig3_pc13173_arctic_circle.png" alt="PC-13173: D6-symmetric lozenge tiling and exact inscribed Arctic circle" width="100%" /></a><br />
+      <sub><b>PC-13173 · Statistical Physics (Grade A)</b><br />Exact <i>D</i><sub>6</sub>-symmetric lozenge tiling (<i>L</i> = 18) and its inscribed Arctic circle (<a href="problems/PC-013173-arctic-circle/">proof &amp; check</a>).</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <a href="problems/PC-090582-henon-minimum/"><img src="assets/figures/fig4_pc90582_henon_orbit.png" alt="PC-90582: Unique minimizing period-8 orbit of the classical Henon map" width="100%" /></a><br />
+      <sub><b>PC-90582 · Nonlinear Dynamics (Grade A)</b><br />Unique minimizing period-8 orbit on the classical Hénon attractor (<a href="problems/PC-090582-henon-minimum/">exact verifier</a>).</sub>
+    </td>
+  </tr>
+</table>
+
+## Overview by field
+
 | Area | Field | Accepted | Grade A |
 | :--- | :--- | ---: | ---: |
 | Universe and fundamental interactions | [High-energy physics](#high-energy-physics) | 51 | 3 |
@@ -268,6 +295,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 | [`challenges/`](challenges/) | 52 formal problem and checker challenge bundles |
 | [`verifiers/`](verifiers/) | 40 standalone verifier packages for Physics Commons problems |
 | [`evidence/`](evidence/) | 3 dated cross-field evidence and review bundles |
+| [`assets/`](assets/) | Figures illustrating selected Grade A results in this README |
 | [`docs/`](docs/) | Static GitHub Pages website ([live site](https://qingyunqian.github.io/OpenProblemHunter/)) |
 | [`scripts/`](scripts/) | Repository integrity and hygiene checker (`check_repo.py`) |
 | [`INDEX.md`](INDEX.md) | Complete index across all 5 areas and 19 fields |

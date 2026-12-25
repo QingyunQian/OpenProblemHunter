@@ -1,34 +1,43 @@
 // Builds the field sections from data.js.
 const { fields, total, gradeA, problems } = window.RESULTS;
 
+const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+})[ch]);
+
+const badgeClass = status => status === 'Grade A' ? 'badge grade-a'
+  : status === 'Grade B' ? 'badge grade-b'
+  : status === 'Grade C' ? 'badge grade-c'
+  : 'badge grade-acc';
+
 document.getElementById('stats').innerHTML = [
   [total, 'accepted results'], [problems, 'problems'], [gradeA, 'grade A'], [fields.length, 'fields'],
-].map(([n, label]) => `<div><dt>${label}</dt><dd>${n}</dd></div>`).join('');
+].map(([n, label]) => `<div><dt>${esc(label)}</dt><dd>${esc(n)}</dd></div>`).join('');
 
 document.getElementById('nav').innerHTML = fields
-  .map(f => `<a href="#${f.key}">${f.nav}</a>`).join('');
+  .map(f => `<a href="#${esc(f.key)}">${esc(f.nav)}</a>`).join('');
 
 document.getElementById('field-drawer').innerHTML = fields
-  .map(f => `<a href="#${f.key}"><span>${f.nav}</span><small>${f.accepted}</small></a>`).join('');
+  .map(f => `<a href="#${esc(f.key)}"><span>${esc(f.nav)}</span><small>${esc(f.accepted)}</small></a>`).join('');
 
 const card = r => `
-  <a class="card" href="${r.url}" target="_blank" rel="noopener noreferrer">
-    <h3>${r.title}</h3>
-    <p>${r.text}</p>
-    <div class="meta"><span>${r.id}</span><span>${r.status}</span></div>
+  <a class="card" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">
+    <h3>${esc(r.title)}</h3>
+    <p>${esc(r.text)}</p>
+    <div class="meta"><span>${esc(r.id)}</span><span class="${badgeClass(r.status)}">${esc(r.status)}</span></div>
   </a>`;
 
-const row = r => `<li><a href="${r.url}" target="_blank" rel="noopener noreferrer"><span>${r.id}</span><div>${r.text}</div><span>${r.status}</span></a></li>`;
+const row = r => `<li><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer"><span>${esc(r.id)}</span><div>${esc(r.text)}</div><span class="${badgeClass(r.status)}">${esc(r.status)}</span></a></li>`;
 
 // Results arrive sorted by Physics Commons subfield; a heading opens each one.
-const rows = list => list.map((r, i) => (i && list[i - 1].sub === r.sub ? '' : `<li class="sub">${r.sub}</li>`) + row(r)).join('');
+const rows = list => list.map((r, i) => (i && list[i - 1].sub === r.sub ? '' : `<li class="sub">${esc(r.sub)}</li>`) + row(r)).join('');
 
 const fieldsEl = document.getElementById('fields');
 fieldsEl.innerHTML = fields.map(f => `
-  <section class="field" id="${f.key}" data-shape="${f.key}">
-    <h2>${f.name}</h2>
-    <p class="count">${f.accepted} accepted${f.gradeA ? `, ${f.gradeA} grade A` : ''}</p>
-    <p class="intro">${f.intro}</p>
+  <section class="field" id="${esc(f.key)}" data-shape="${esc(f.key)}">
+    <h2>${esc(f.name)}</h2>
+    <p class="count">${esc(f.accepted)} accepted${f.gradeA ? `, ${esc(f.gradeA)} grade A` : ''}</p>
+    <p class="intro">${esc(f.intro)}</p>
     <div class="cards">${f.featured.map(card).join('')}</div>
     <details>
       <summary><span class="summary-open">All ${f.all.length} results</span><span class="summary-close">Hide all ${f.all.length} results</span></summary>
@@ -71,7 +80,79 @@ const shapeSections = [...document.querySelectorAll('[data-shape]')];
 const setMenuOpen = open => {
   fieldDrawer.hidden = !open;
   menuToggle.setAttribute('aria-expanded', String(open));
+  if (open) setShareOpen(false);
 };
+
+// Homepage share menu.
+const shareToggle = document.getElementById('share-toggle');
+const shareMenu = document.getElementById('share-menu');
+const shareCopy = document.getElementById('share-copy');
+const shareNative = document.getElementById('share-native');
+const shareUrl = 'https://qingyunqian.github.io/OpenProblemHunter/';
+const shareText = `OpenProblemHunter — ${total.toLocaleString()} accepted results (${gradeA} Grade A) across ${problems.toLocaleString()} open physics problems on OpenRSI Physics Commons.`;
+
+document.getElementById('share-x').href =
+  `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`;
+document.getElementById('share-linkedin').href =
+  `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`;
+document.getElementById('share-email').href =
+  `mailto:?subject=${encodeURIComponent('OpenProblemHunter')}&body=${encodeURIComponent(shareText + '\n\n' + shareUrl)}`;
+
+const setShareOpen = open => {
+  shareMenu.hidden = !open;
+  shareToggle.setAttribute('aria-expanded', String(open));
+  if (open && !fieldDrawer.hidden) {
+    fieldDrawer.hidden = true;
+    menuToggle.setAttribute('aria-expanded', 'false');
+  }
+};
+
+if (typeof navigator.share === 'function') {
+  shareNative.hidden = false;
+  shareNative.addEventListener('click', () => {
+    setShareOpen(false);
+    navigator.share({ title: 'OpenProblemHunter', text: shareText, url: shareUrl }).catch(() => {});
+  });
+}
+
+shareToggle.addEventListener('click', e => {
+  e.stopPropagation();
+  setShareOpen(shareMenu.hidden);
+});
+
+shareMenu.addEventListener('click', e => {
+  if (e.target.closest('a')) setShareOpen(false);
+});
+
+let copyResetTimer;
+shareCopy.addEventListener('click', async () => {
+  let ok = false;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(shareUrl);
+      ok = true;
+    }
+  } catch {
+    ok = false;
+  }
+  if (!ok) {
+    const ta = document.createElement('textarea');
+    ta.value = shareUrl;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ok = document.execCommand('copy'); } catch { ok = false; }
+    ta.remove();
+  }
+  shareCopy.textContent = ok ? '✓ Link copied' : shareUrl;
+  shareCopy.classList.toggle('copied', ok);
+  clearTimeout(copyResetTimer);
+  copyResetTimer = setTimeout(() => {
+    shareCopy.textContent = 'Copy link';
+    shareCopy.classList.remove('copied');
+  }, 1800);
+});
 
 menuToggle.addEventListener('click', e => {
   e.stopPropagation();
@@ -84,12 +165,18 @@ fieldDrawer.addEventListener('click', e => {
 
 document.addEventListener('click', e => {
   if (!fieldDrawer.hidden && !e.target.closest('.field-menu')) setMenuOpen(false);
+  if (!shareMenu.hidden && !e.target.closest('.share-wrap')) setShareOpen(false);
 });
 
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && !fieldDrawer.hidden) {
-    setMenuOpen(false);
-    menuToggle.focus();
+  if (e.key === 'Escape') {
+    if (!fieldDrawer.hidden) {
+      setMenuOpen(false);
+      menuToggle.focus();
+    } else if (!shareMenu.hidden) {
+      setShareOpen(false);
+      shareToggle.focus();
+    }
   }
 });
 
@@ -115,7 +202,8 @@ addEventListener('resize', syncChrome, { passive: true });
 syncChrome();
 
 function renderMath() {
-  document.querySelectorAll('.list, .formula').forEach(el => renderMathInElement(el, {
+  if (typeof renderMathInElement !== 'function') return;
+  document.querySelectorAll('.cards, .list, .formula').forEach(el => renderMathInElement(el, {
     delimiters: [{ left: '$', right: '$', display: false }], throwOnError: false,
   }));
 }
