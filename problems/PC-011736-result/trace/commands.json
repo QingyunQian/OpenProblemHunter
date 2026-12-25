@@ -1,0 +1,23 @@
+{
+  "problem": "PC-11736",
+  "items": [
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 481,
+      "command": "cat >next25/sources-11736.json <<'\"'ENDDATA'\n[\n  {\n    \\\"url\\\": \\\"https://arxiv.org/abs/2105.08444\\\",\n    \\\"heading\\\": \\\"[2105.08444] Large Random Arrowhead Matrices: Multifractality, Semi-Localization, and Protected Transport in Disordered Quantum Spins Coupled to a Cavity\\\"\n  },\n  {\n    \\\"url\\\": \\\"https://arxiv.org/abs/2302.14718\\\",\n    \\\"heading\\\": \\\"[2302.14718] Multifractality in the interacting disordered Tavis-Cummings model\\\"\n  }\n]\nENDDATA\nrr 'cat >next25/sources-11736.json' <next25/sources-11736.json\""
+    },
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 6573,
+      "command": "srv [cpu] '\"'cd [task directory]; export OPENBLAS_NUM_THREADS=1; nice -n 15 bash -se' <<'SERVER'\ncd next25\ntest -s 11736.events;python3 assemble.py build 11736\nSERVER\n\"",
+      "output": {
+        "text": "11736 -IB 0 double, intensity, current, g2 128/2837 1916/2837 104/2837 90784/229441\n1/10 double, intensity, current, g2 640/14197 47948/70985 520/14197 56788000/143688169\n1 double, intensity, current, g2 128/3077 124/181 104/3077 5792/16337\n2 double, intensity, current, g2 128/3797 2684/3797 104/3797 121504/450241\n\n11736 -IOB 0 double, intensity, current, g2 128/2837 1916/2837 104/2837 90784/229441\n1/10 double, intensity, current, g2 640/14197 47948/70985 520/14197 56788000/143688169\n1 double, intensity, current, g2 128/3077 124/181 104/3077 5792/16337\n2 double, intensity, current, g2 128/3797 2684/3797 104/3797 121504/450241\n\n",
+        "truncated": false
+      }
+    }
+  ]
+}
