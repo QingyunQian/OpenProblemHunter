@@ -2,11 +2,11 @@
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-## Which spectator states force complete positivity, with a sharp disturbance bound
+## Conditional CP from affine preparation, calibrated reference preservation and an admissible entangled input
 
-**Full solution.** I give operational preparation, gravitational dressing, calibration and reference conditions that imply complete positivity without assuming CP of the joint rule. For any finite probe list with the calibrated product tests, positivity on the allowed inputs forces CP for all candidate path maps exactly when the list includes a pure full-Schmidt-rank probe. I also characterize arbitrary probe sets. With a positive trace-preserving joint rule on all inputs and calibration at the maximally mixed reference, mean reference return error e at the maximally mixed path input bounds the diamond distance to channels by min(5e, 3). This bound is attained for every e. Twenty reference states suffice to measure that mean.
+**partial result.** Assume affine preparation consistency with physical joint outputs, undisturbed reference marginals on a finite set of calibrated product tests, and admissibility of one maximally entangled input. These imply complete positivity of the path map without a postulated identity extension. I characterize admissible probe sets and give finite-error bounds. If a positive trace-preserving joint rule is available on all inputs, mean reference return error e at the maximally mixed path input bounds the calibrated map’s diamond distance to channels by min(5e, 3), sharply for every e. I derive logical isolation in linearized gravity for an ideal degenerate multiplet, retaining the gravitational interaction with its orbit.
 
-A conditional derivation for the four logical paths. The general preparation-set criterion and the sharp error law use different domains. Newtonian isolation requires control of state-dependent fields, leakage and reference coherence. The sharpness examples distinguish logical assumptions and are not proposed gravitational dynamics.
+Simon, Bužek and Gisin already gave the untouched-subsystem implication and the global-transposition counterexample. I replace the assumed identity action by finite marginal tests plus preparation and entangled-input hypotheses and quantify errors. Section 3 of proof.md assumes a separated generator in one sufficient example. The new gravity.md derives logical isolation for a specified flavor-symmetric carrier with its constraint field included. These are conditional results, with no assertion that an arbitrary auxiliary apparatus satisfies the assumptions.
 
 [Argument](proof.md) · [Method](log.md) · [Dated research record](trace/activity.jsonl)
 
@@ -27,5 +27,9 @@ Diamond norm decomposition https://arxiv.org/abs/2102.07773
 Finite designs https://arxiv.org/abs/quant-ph/0502031 and https://arxiv.org/abs/quant-ph/0606161
 
 Reduction maps, filtering and Schmidt number https://arxiv.org/abs/quant-ph/9708015 and https://arxiv.org/abs/quant-ph/9911117
+
+Prior identity-extension argument and counterexample, Simon, Bužek and Gisin, Phys. Rev. Lett. 87, 170405 (2001) https://arxiv.org/abs/quant-ph/0102125 and https://doi.org/10.1103/PhysRevLett.87.170405
+
+Symmetry and gravitational splitting https://arxiv.org/abs/1805.11095 and weak-field constraints https://arxiv.org/abs/2103.08044
 
 Text and data CC BY 4.0. Code Apache-2.0.

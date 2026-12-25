@@ -74,3 +74,7 @@ from pathlib import Path
 subprocess.run([sys.executable,"-IB",str(Path(__file__).with_name("sharp.py"))],check=True,
                stdout=subprocess.PIPE)
 print("sharp disturbance and preparation-set checks passed")
+
+subprocess.run([sys.executable,"-IB",str(Path(__file__).with_name("gravity.py"))],check=True,
+               stdout=subprocess.PIPE)
+print("material reference tests passed")

@@ -1,0 +1,5 @@
+8 configurations, each including three interacting pairs
+16 logical commutators and 17 entangled inputs verified
+smallest path coherence modulus 0.528055
+broken symmetry, reference return probability 0.974203
+mass and dipole cancellation test passed
