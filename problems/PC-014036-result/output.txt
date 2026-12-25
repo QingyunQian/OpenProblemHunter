@@ -1,0 +1,9 @@
+cells 2 configurations 4
+cells 4 configurations 16
+cells 6 configurations 64
+cells 8 configurations 256
+cells 10 configurations 1024
+cells 12 configurations 4096
+cells 14 configurations 16384
+cells 16 configurations 65536
+two-percent loss, entropy per cell at least 0.80241236
