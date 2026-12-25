@@ -52,3 +52,6 @@ for c in ["coverage_noise","coverage_true","coverage_cal"]:
     for fit in ["all","match"]:
         q=[float(r[c]) for r in rows if fit=="all" or r["fit"]==fit]
         print(c,fit,min(q),max(q))
+
+# Recompute the primal and dual values without running an optimizer.
+import validate

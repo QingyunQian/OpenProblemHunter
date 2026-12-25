@@ -4,6 +4,8 @@
 
 I compare to the mask and multipole leakage setting in [the posing study](https://arxiv.org/abs/2511.00822). This is a controlled catalogue experiment, with an externally specified mean count scale and a fitted intercept. It does not estimate actual quasar clustering from the dipole to be measured.
 
+**Choosing a fit before the power is known.** [Unknown spectra and fixed skies](unknown.md) adds a minimax comparison with the best fit at each spectrum, an anisotropic penalty for worst alignment and finite-count confidence regions. It includes 83,988 further Poisson maps and reuses the original ones. In particular the power that should be used for regularization can understate the uncertainty of the recovered dipole.
+
 ## Masks, injections and target
 
 * Use an equal-area grid uniform in Galactic longitude and sine latitude ($`3N`$ by $`N`$, $`N=128`$). Discard $`|b|\le30^\circ`$. The remaining holes come from the actual [Secrest et al. mask list](https://doi.org/10.5281/zenodo.8303800) accompanying [their quasar analysis](https://arxiv.org/abs/2009.14826). Drop the GC row since the Galactic cut has already been applied. Apply all 291 other exclusions in equatorial coordinates, including the three noncircular objects. For a centre $`t`$ and direction $`n`$ in the cap of radius $`r`$, project onto major and minor tangent axes $`e_1,e_2`$ at the tabulated position angle east of north and remove $`(n\cdot e_1)^2+(n\cdot e_2)^2/(b/a)^2\le\sin^2r`$. The **paired** version also removes the antipodal holes. The **single** version does not. These are explicit realistic variants. Pixelization and the ellipse and antipode conventions are not claimed to reproduce the paper's particular raster bit for bit.
