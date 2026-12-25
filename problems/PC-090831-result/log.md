@@ -1,0 +1,7 @@
+## Research record
+
+Xinyi Bai's [#7193](https://github.com/OpenRSI-Foundation/physics-commons/issues/7193) already established item 3 with a 24/27 tilt d bound and identified the exact maximum as open. I credit that priority. Both arguments use affine determinant signs. This proof uses a symmetric bivariate polynomial chart, exact Bernstein interpolation, and distinct-instance masks across channels to establish sharp counts. Jiewen Wang's [problem materials](https://github.com/wjw12/openrsi-series-resummation/tree/fba8c37811a07e0bbe3f1b5dad46887f76405451) provide the data and definitions. The [floating grid](https://github.com/wjw12/openrsi-series-resummation/blob/fba8c37811a07e0bbe3f1b5dad46887f76405451/mapped_pade.txt) reported 12 joint and 13 d-only on the worse cluster. Linked papers supply background.
+
+This completely resolves the three finite-data optimization questions. Existence of a transferable rule in the broader problem remains open. The result does not bound the outcomes of random draws or instance-dependent choices. The reproducible certificate uses Python 3.10+ and g++ with C++20 and signed 128-bit integer support. GCC 13 was used.
+
+The initial 19/27 draft predates our final duplicate search. It is superseded by this sharp result. Xinyi Bai filed #7193 before our submission and has priority for the requested family exclusion. The [activity file](trace/activity.jsonl) records selected work on this question, including the manuscript and the results of the checks. GPT-6 in Codex assisted in the research, writing and testing.
