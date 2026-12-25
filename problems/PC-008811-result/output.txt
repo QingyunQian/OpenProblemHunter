@@ -1,0 +1,3 @@
+64 exact layer budgets
+rays 340
+all 57630 cross and within layer pairs checked
