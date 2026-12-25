@@ -1,0 +1,2 @@
+hopping graphs through 20 cells 961/10000 2500/961 961/400
+compressibility check 0.09610013
