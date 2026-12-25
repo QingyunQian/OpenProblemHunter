@@ -2,3 +2,4 @@
 partial transpose minimum and multiplicity -0.25 6
 41 normalized Choi repairs checked
 branch Gram model preserves every tested reference state
+sharp disturbance and preparation-set checks passed

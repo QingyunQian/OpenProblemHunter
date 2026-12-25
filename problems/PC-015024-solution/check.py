@@ -68,3 +68,9 @@ for p in setp:
     assert np.allclose(out,np.kron(C*rho,p))
     assert np.allclose(marginal(out),p)
 print("branch Gram model preserves every tested reference state")
+
+import subprocess,sys
+from pathlib import Path
+subprocess.run([sys.executable,"-IB",str(Path(__file__).with_name("sharp.py"))],check=True,
+               stdout=subprocess.PIPE)
+print("sharp disturbance and preparation-set checks passed")

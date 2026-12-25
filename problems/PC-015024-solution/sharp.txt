@@ -1,0 +1,10 @@
+20 reference states, 60 ordered pairs, both moments verified
+signed permutations 11520 all off-diagonal blocks cancel
+101 points on the sharp boundary, including both endpoints and kink
+25 anisotropic filters, both orderings, both trace bounds verified
+Schmidt ranks 1 through 4, reduction-map thresholds checked
+t 0.1 filter probability 0.4038571 achieved 0.9817607 optimal 0.9818342
+t 0.01 filter probability 0.0400713 achieved 0.9982393 optimal 0.9982403
+t 0.001 filter probability 0.0040007 achieved 0.9998242 optimal 0.9998242
+t 0.0001 filter probability 0.0004000 achieved 0.9999824 optimal 0.9999824
+25 mixed-probe reduction witnesses and Kraus trace deficits checked

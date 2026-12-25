@@ -2,11 +2,11 @@
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-## A finite spectator test and explicit complete-positivity error bounds for four gravitational paths
+## Which spectator states force complete positivity, with a sharp disturbance bound
 
-**Full solution.** For the two-mass path system, affine preparation consistency, undisturbed pure reference marginals on a finite set of product preparations, calibration and physical admissibility of one entangled input imply CP. I derive this without postulating CP of the joint evolution, give an explicit finite-error channel repair and a Newtonian isolation budget, and show exactly why positivity or no signalling alone is insufficient.
+**Full solution.** I give operational preparation, gravitational dressing, calibration and reference conditions that imply complete positivity without assuming CP of the joint rule. For any finite probe list with the calibrated product tests, positivity on the allowed inputs forces CP for all candidate path maps exactly when the list includes a pure full-Schmidt-rank probe. I also characterize arbitrary probe sets. With a positive trace-preserving joint rule on all inputs and calibration at the maximally mixed reference, mean reference return error e at the maximally mixed path input bounds the diamond distance to channels by min(5e, 3). This bound is attained for every e. Twenty reference states suffice to measure that mean.
 
-This is a conditional derivation with explicit assumptions about the operational state space, preparation and decoupling. It neither assumes a tensor product of undressed local gravitational fields nor deduces exact independence from small speeds. The numerical checks supplement the finite-dimensional proof.
+A conditional derivation for the four logical paths. The general preparation-set criterion and the sharp error law use different domains. Newtonian isolation requires control of state-dependent fields, leakage and reference coherence. The sharpness examples distinguish logical assumptions and are not proposed gravitational dynamics.
 
 [Argument](proof.md) · [Method](log.md) · [Dated research record](trace/activity.jsonl)
 
@@ -21,5 +21,11 @@ Gravitational subsystem independence https://arxiv.org/abs/2512.17024
 Assignment maps https://arxiv.org/abs/0910.5568 and https://arxiv.org/abs/1312.0908
 
 Sufficient hybrid models and restricted positivity results https://arxiv.org/abs/2302.07283 and https://arxiv.org/abs/2501.16253
+
+Diamond norm decomposition https://arxiv.org/abs/2102.07773
+
+Finite designs https://arxiv.org/abs/quant-ph/0502031 and https://arxiv.org/abs/quant-ph/0606161
+
+Reduction maps, filtering and Schmidt number https://arxiv.org/abs/quant-ph/9708015 and https://arxiv.org/abs/quant-ph/9911117
 
 Text and data CC BY 4.0. Code Apache-2.0.
