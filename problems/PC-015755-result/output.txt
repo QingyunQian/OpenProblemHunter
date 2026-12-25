@@ -1,0 +1,39 @@
+p,a,m 1 2 2 scaled sums 1.141667 1.142857 1.142857
+p,a,m 1 2 4 scaled sums 1.766667 1.985417 1.999996
+p,a,m 1 2 5 scaled sums 1.533333 1.177778 1.059259
+p,a,m 1 2 6 scaled sums 1.816667 2.051042 2.066663
+p,a,m 1 4 2 scaled sums 1.007874 1.007874 1.007874
+p,a,m 1 4 8 scaled sums 1.75098 1.984436 1.999996
+p,a,m 1 4 9 scaled sums 1.501961 1.16732 1.055773
+p,a,m 1 4 10 scaled sums 1.753922 1.988297 2.003918
+p,a,m 1 6 2 scaled sums 1.000489 1.000489 1.000489
+p,a,m 1 6 12 scaled sums 1.750061 1.984379 1.999996
+p,a,m 1 6 13 scaled sums 1.500122 1.166707 1.055569
+p,a,m 1 6 14 scaled sums 1.750244 1.984619 2.00024
+p,a,m 2 2 2 scaled sums 1.007874 1.007874 1.007874
+p,a,m 2 2 8 scaled sums 1.75098 1.984436 1.999996
+p,a,m 2 2 9 scaled sums 1.501961 1.16732 1.055773
+p,a,m 2 2 10 scaled sums 1.753922 1.988297 2.003918
+p,a,m 2 4 2 scaled sums 1.000031 1.000031 1.000031
+p,a,m 2 4 16 scaled sums 1.750004 1.984375 1.999996
+p,a,m 2 4 17 scaled sums 1.500008 1.166669 1.055556
+p,a,m 2 4 18 scaled sums 1.750015 1.98439 2.000011
+p,a,m 2 6 2 scaled sums 1.0 1.0 1.0
+p,a,m 2 6 24 scaled sums 1.75 1.984375 1.999996
+p,a,m 2 6 25 scaled sums 1.5 1.166667 1.055556
+p,a,m 2 6 26 scaled sums 1.75 1.984375 1.999996
+p,a,m 3 2 2 scaled sums 1.000489 1.000489 1.000489
+p,a,m 3 2 12 scaled sums 1.750061 1.984379 1.999996
+p,a,m 3 2 13 scaled sums 1.500122 1.166707 1.055569
+p,a,m 3 2 14 scaled sums 1.750244 1.984619 2.00024
+p,a,m 3 4 2 scaled sums 1.0 1.0 1.0
+p,a,m 3 4 24 scaled sums 1.75 1.984375 1.999996
+p,a,m 3 4 25 scaled sums 1.5 1.166667 1.055556
+p,a,m 3 4 26 scaled sums 1.75 1.984375 1.999996
+p,a,m 3 6 2 scaled sums 1.0 1.0 1.0
+p,a,m 3 6 36 scaled sums 1.75 1.984375 1.999996
+p,a,m 3 6 37 scaled sums 1.5 1.166667 1.055556
+p,a,m 3 6 38 scaled sums 1.75 1.984375 1.999996
+lattice shell 3 58
+lattice shell 5 406
+lattice shell 8 2159
