@@ -1,0 +1,4 @@
+28 projectors, full span, Choi coefficient norm 7
+partial transpose minimum and multiplicity -0.25 6
+41 normalized Choi repairs checked
+branch Gram model preserves every tested reference state
