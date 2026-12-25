@@ -1,5 +1,15 @@
 # When a sky fluctuation beats a homogeneous change
 
+The initial fluctuation amplitude per logarithmic interval $`A`$ and the total displacement $`L`$ control the ordering for a linear response. Even a strictly monotone drift can be overtaken more than once. I give the explicit comparison and redshift tables here, with three further results.
+
+* [Global classification in pure radiation](radiation.md). With a linear potential and $`A/L=2`$, all $`\ell\ge2`$ have a single threshold $`z_\ell`$. The normalized redshift $`z_\ell/\sqrt{\ell(\ell+1)}`$ increases strictly to $`0.64718819080382\ldots`$. The dipole changes winner twice.
+* [Multiple reversals](multiple.md). For $`A/L=6`$ in pure radiation the same field has exactly three crossings at $`\ell=5`$. For $`A/L=15`$ the mixed backgrounds give three sign changes already between $`z=9.5`$ and $`13.5`$ at $`\ell=10`$. The first result is certified, the second numerical. In all three examples the switch count is unbounded if we allow arbitrary multipoles, ratios and redshifts with no spectral cutoff.
+* [Endpoint laws and robustness](endpoints.md). I derive the near- and far-shell asymptotes with spectral tilt, show which limits change with a finite ultraviolet cutoff and re-evaluate the large-angle predictions for four initial spectra.
+
+![Critical initial amplitude divided by homogeneous displacement, with a detail of repeated crossings and the pure radiation threshold sequence](sky.svg)
+
+The upper curves are numerical for the linear potential. The inset magnifies the shallow oscillation on the green curve. The lower points use the independent pure radiation formula. Rebuild with `python3 -IB plot.py`.
+
 ## Comparison in observable units
 
 I use a thin shell, first order in field fluctuations and the dimensional power convention in PC-4952. Let $`\phi_i`$ be the initial homogeneous field, $`\phi_0=\bar\phi(0)`$ and for now $`X_0=X(\phi_0)\ne0`$. Use an initially scale-invariant field with dimensionful rms per logarithmic interval $`A`$ and a regular linear transfer $`T`$,

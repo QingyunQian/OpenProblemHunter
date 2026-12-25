@@ -10,7 +10,7 @@ def quadgrid(K,p):
     x,w=np.polynomial.legendre.leggauss(p)
     return ((x+1)/2+np.arange(K)[:,None]).ravel(),np.tile(w/2,K)
 
-def calculate(m,K,p,tol,eds=False):
+def calculate(m,K,p,tol,eds=False,raw=False):
     # H0=c=1. Positive f gives phi_i - f*b for the linear potential.
     R,M=(0.,1.) if eds else (9.e-5,.30)
     L=1-R-M
@@ -20,6 +20,11 @@ def calculate(m,K,p,tol,eds=False):
     times=2*np.sqrt(a) if eds else np.array([conf(u) for u in a])
     r=times[-1]-times[:-1]
     ks,weights=quadgrid(K,p)
+    if raw:
+        # For tilted spectra smooth the small-k endpoint by k=t^4 in [0,1].
+        t,y=quadgrid(1,3*p)
+        ks=np.r_[t**4,ks[p:]]
+        weights=np.r_[4*t**3*y,weights[p:]]
     k2=np.r_[0.,ks]**2
     N=len(k2)
     def deriv(y,F):
@@ -54,6 +59,7 @@ def calculate(m,K,p,tol,eds=False):
     V=np.array([quad(source,a0,y)[0] for y in a[:-1]])
     fac=np.hypot(a0,(q(a0)+a0*np.hypot(K,m*a0))/K)
     cap=np.minimum(1.,fac*np.exp(V/(2*K))/a[:-1])
+    if raw:return F,ks,weights,r,T,cap
     for l in ells:
         j=spherical_jn(l,ks[:,None]*r)
         G.append(np.sqrt(2*l*(l+1)*np.sum((weights/ks)[:,None]*(T*j)**2,axis=0)))
@@ -87,3 +93,9 @@ if __name__=="__main__":
                 left,right=[dif[red[:-1]==zz].item() for zz in [z1,z2]]
                 print("ell",ells[j],"z",z1,z2,"margins",left,right)
                 assert left<0<right
+    import subprocess,sys
+    from pathlib import Path
+    for file in ['radiation.py','three.py','sensitivity.py']:
+        subprocess.run([sys.executable,'-IB',str(Path(__file__).with_name(file))],
+                       stdout=subprocess.PIPE,text=True,check=True)
+        print(file,'passed',flush=True)
