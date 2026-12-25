@@ -2,3 +2,6 @@
 0.1 error 0.00695449
 0.05 error 0.00173229
 0.025 error 0.00043268
+discrete delay charge difference 0.07874105
+discrete delay charge difference 1.18111574
+discrete delay charge difference 3.93705246

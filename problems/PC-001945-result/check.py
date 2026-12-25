@@ -33,3 +33,17 @@ for t in (0.,.5,1.,2.,4.,8.,16.):
   if t==0 and r:check(abs(p2-rho*s2)<1e-12)
  check(abs(total+p1)<1e-12)
 print("integrated depletion and exterior products passed")
+
+from math import pi,cos
+n=.5+1/pi
+h=.25+1/pi
+for N in [1000,10000]:
+    # half filling, antiperiodic momentum grid
+    def C(r):return sum(cos(2*pi*(i+.5)*r/N) for i in range(-N//4,N//4))/N
+    a=C(0)+C(1)
+    b=(C(0)+2*C(1)+C(2))/2
+    shift=-b+a/4
+    check(abs(a-n)<1/N**2 and abs(b-h)<1/N**2)
+    check(abs(shift+1/8+3/(4*pi))<1/N**2)
+    check(abs(a*a-b*b-a*(a+shift)+(b-.5*a)**2)<1.e-12)
+    print('two-site N',N,'initial %.8f change %.8f joint %.8f'%(a,shift,a*a-b*b))

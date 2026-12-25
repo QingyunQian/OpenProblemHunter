@@ -22,3 +22,19 @@ for p in permutations(a+b):
     K=Q(3+sum(gaps.count(x) for x in gaps),12)
     check(score(p[:3],p[3:])==1-(1-K)/3)
 print("720 tables checked, ratio",score(a,b)/score(a,c))
+
+from fractions import Fraction as Q
+from itertools import permutations,product
+def score(energies,d,e):
+    rect=total=0
+    for i,k,j,l in product(range(d),range(d),range(e),range(e)):
+        if energies[i*e+j]-energies[k*e+j]!=energies[i*e+l]-energies[k*e+l]:continue
+        total+=(1+(i==k))*(1+(j==l))
+        rect+=int(i!=k and j!=l)
+    den=d*(d+1)*e*(e+1)
+    check(Q(total,den)==Q(2*(d+e),(d+1)*(e+1))+Q(rect,den))
+    return Q(total,den)
+for table in permutations((1,2,4,8,16,32)):check(score(table,2,3)==Q(5,6))
+check(score((0,1,2,3,4,7),2,3)==Q(8,9))
+check(score((0,1,2,4,7,3),2,3)==Q(5,6))
+print('720 nonresonant pointer tables and two resonant-spectrum assignments checked')

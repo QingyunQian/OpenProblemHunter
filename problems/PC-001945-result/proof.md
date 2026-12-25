@@ -1,8 +1,8 @@
-# A two-pulse metal model with a causal depletion signal and a distinct exchange anticorrelation
+# Conditional two-packet depletion in a fermionic antenna model with calibrated linear ports
 
-Spatially dispersive loss in a metallic ring with two addressed plasmonic gap modes, spin-selected Fermi sea and separate upper-band charge detectors. Exact within the specified impulsive packet model.
+Partial result for assumed loss profiles and an impulsive fermionic model. A geometry-resolved nonlocal electromagnetic calculation and derivation of the loss profiles remain open.
 
-Linearity alone leaves the second distinguishable packet's marginal unchanged. In the fermionic model the marginal change involves a retarded propagation amplitude times a filled-band correlator. The connected coincidence is a negative squared modulus. At zero delay distinct sites can have nonzero coincidence suppression with exactly zero marginal change. At a one-cell separation and delay $`\hbar/J`$ the second probability falls from 0.25 to about 0.188 in the example.
+The two-lobe optical loss profile $`f_i`$ is an input. For matched packets it drops out of the two-photon formulas because each original antenna acts on one lattice site. The linear reference is an input-output calibration to the microscopic one-packet probabilities. It is not computed from the geometry. At one-cell separation and delay $`\hbar/J`$ the second signal falls from 0.25 to about 0.188 in the single-site example. A two-site orbital extension yields immediate depletion even at ordered zero delay.
 
 ## Device, packets and record
 
@@ -27,7 +27,7 @@ Specify the linear electromagnetic response in the addressed packet subspace by 
 
 Equivalently the absorbed fraction of incident packet energy in port $`i`$ is $`\eta_i|\int f_i^*(x)E_i(x)\,dx|^2`$ for a unit-energy profile. This is a nonlocal dissipative kernel in the field variables: opposing patches have nonzero off-diagonal loss. Such a rank-one loss port is the coupled-mode reduction of a passive polarization resonance with current profile $`f_i`$ and a matched dissipative output. Explicitly use the unitary two-port rotation on the bright wave and a vacuum electronic reservoir packet with sine $`\sqrt{\eta_i}`$, identity on the dark subspace. This defines the linear macroscopic input-output model over the selected packet modes without assuming a unique position-resolved heating density inside a nonlocal dielectric. All undetected channels are traced out. Its one-packet calibration is derived below. The linear reference matches the detected probabilities, not every amplitude for unobserved inelastic light.
 
-For distinguishable photons in separate, nonconverting channels this gives $`p_2^{(0)}=p_2^{(1)}=\eta_2`$, $`p_{12}=\eta_1\eta_2`$. More generally for a passive linear map that preserves the labels the two input creation operators map to linear combinations of output creations in orthogonal label spaces. The product state then factors across labels. Spatial nonlocality in those maps cannot make a connected coincidence. Neither indistinguishable-boson exchange nor an unlabelled threshold detector is part of this reference.
+This reference is calibrated to the microscopic one-packet probabilities by construction. No solution of the nonlocal electromagnetic boundary problem for this geometry is used. For distinguishable photons in separate, nonconverting channels this gives $`p_2^{(0)}=p_2^{(1)}=\eta_2`$, $`p_{12}=\eta_1\eta_2`$. More generally for a passive linear map that preserves the labels the two input creation operators map to linear combinations of output creations in orthogonal label spaces. The product state then factors across labels. Spatial nonlocality in those maps cannot make a connected coincidence. Neither indistinguishable-boson exchange nor an unlabelled threshold detector is part of this reference.
 
 ## Same modes with fermionic pair creation
 
@@ -37,7 +37,7 @@ Represent the bright packet by annihilator $`a_i`$. In the rotating frame its in
 U_i=\exp[-i\theta_i(a_i d_i^\dagger c_{j_i}+a_i^\dagger c_{j_i}^\dagger d_i)],\qquad j_1=0,\quad j_2=r.
 ```
 
-The selected dipole is extended over $`f_i`$ as above. This is the impulsive limit of a resonant, number-exchanging interaction with a single packet mode. Use a pulse duration long compared with an optical cycle but short compared with $`\hbar/J`$, and assume other transitions far outside the bandwidth. The upper levels remain populated over the observation time. Free propagation between impulses is exact. The mode approximation idealizes lossless delivery to each antenna.
+The assumed optical mode profile $`f_i`$ determines which incoming field is matched. In the original microscopic example the electronic operator acts at a single site, so the profile does not enter the two-packet probabilities for matched inputs. This is the impulsive limit of a resonant, number-exchanging interaction with a single packet mode. Use a pulse duration long compared with an optical cycle but short compared with $`\hbar/J`$, and assume other transitions far outside the bandwidth. The upper levels remain populated over the observation time. Free propagation between impulses is exact. The mode approximation idealizes lossless delivery to each antenna.
 
 In an occupied lower orbital the one photon rotates into an upper electron with probability $`s_i=\sin^2\theta_i`$. In an empty orbital it cannot. Thus the first click probability is $`s_1\nu`$, and without the first pulse the second is $`s_2\nu`$, exactly the two calibrations. Let $`C=\cos\theta_1`$, $`b=1-C`$. The two maps on the lower band from the first pulse, after fixing a fermion ordering and dropping a phase, have Kraus operators
 
@@ -80,6 +80,15 @@ Thus the connected event probability is always nonpositive in this model. Condit
 On an infinite chain $`u=i^r J_r(z)`$ and $`h`$ is the same Fourier integral restricted to $`[-\pi\nu,\pi\nu]`$. At $`t=0,\ r\ne0`$ the marginal change vanishes while the covariance is $`-s_1s_2[\sin(\pi\nu r)/(\pi r)]^2`$. At fixed time the marginal tail is factorially small because $`|u|\le (|z|/2)^r e^{z^2/4}/r!`$ for positive $`r`$. The coincidence can retain a power-law tail from the Fermi edge. Inside the ballistic cone, away from coalescing saddles and Fermi endpoints, stationary phase gives amplitudes of order at most $`z^{-1/2}`$ and both corrections are $`O(z^{-1})`$. Where no occupied stationary point exists, $`h=O(z^{-1})`$ by integration by parts. At the fastest front $`r=z+O(z^{1/3})`$ the cubic saddle allows $`O(z^{-1/3})`$ amplitudes and $`O(z^{-2/3})`$ corrections. These estimates precede finite-ring recurrences. The short-time spatial bound concerns lattice hopping, not an assertion about strict continuum light cones.
 
 Take $`N=50`$ with momenta $`2\pi k/N`$, occupied $`k=-12,\ldots,12`$, $`\theta_1=\pi/3`$, $`\theta_2=\pi/4`$. The matched linear numbers are $`0.375,0.25,0.09375`$ for first, second and joint. At $`r=1`$ and $`Jt/\hbar=1`$ the nonlinear second and joint numbers are $`0.18763534`$ and $`0.06255881`$. At $`r=7`$ and $`Jt/\hbar=4`$ they are $`0.23072925`$ and $`0.08382950`$. The check compares the closed expressions with a propagated attenuated occupied-orbital sum and an independent exterior-product norm. Summing the change in band density over all second sites gives exactly $`-p_1`$ by particle conservation.
+
+## An electronic overlap control
+
+To distinguish optical mode selection from a nonlocal electronic vertex, replace the two lower-band annihilators by normalized orbitals $`a,b`$ (using new symbols in this section only, with $`b`$ evolved to the second time). Let $`u=\{b,a^\dagger\}`$, $`h=\langle a^\dagger b\rangle`$, $`n_1=\langle a^\dagger a\rangle`$, $`n_2=\langle b^\dagger b\rangle`$, $`\ell=1-\cos\theta_1`$. The orthogonal decomposition $`b=ua+b_\perp`$ and the same first-pulse channel damp the $`a`$ contribution to the covariance by $`\cos\theta_1`$ on each side. Wick pairing uses the actual two orbital occupations. Thus
+```math
+ p_i^{\rm alone}=s_i n_i,\quad p_{12}=s_1s_2(n_1 n_2-|h|^2),\qquad
+ \Delta p_2=s_2(-2\ell\Re(u^*h)+\ell^2 n_1|u|^2).
+```
+At half filling take $`a=(c_0+c_1)/\sqrt2`$, $`b=(c_1+c_2)/\sqrt2`$ with no intervening propagation. Then $`u=1/2`$, $`n_1=n_2=1/2+1/\pi`$ and $`h=1/4+1/\pi`$ by the filled-band Fourier integral. At $`\theta_1=\theta_2=\pi/2`$ one gets $`\Delta p_2=-1/8-3/(4\pi)`$. The change is now present even at zero delay, caused by overlap in the **lower electronic orbitals**. This is an input change, not a derivation of that overlap from antenna electrodynamics.
 
 ## Context and sources
 

@@ -1,12 +1,12 @@
-# PC-9600 · A dynamical robustness measure on factorizations and an exact limit on intrinsic selection
+# PC-9600 · Conditional purity weights for factorizations and an exact resonance degeneracy
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Physical weighting of coexisting quasi-classical subsystem factorizations](https://openrsi.foundation/openrsi-physics/#commons/p/PC-9600)
 
-**Full solution**. Finite closed systems with fixed ordered factor dimensions. A conditional principle for assigning weights, plus symmetry and nonuniqueness theorems for what the Hamiltonian alone can select.
+**Partial result**. A conditional weighting rule for finite ordered tensor structures. Linear weighting is an axiom. Finding a physical principle that fixes the odds among inequivalent orbits remains open.
 
-Weight each tensor structure by the volume-averaged survival of product purity. The resulting probability measure is basis invariant, computable by spectral pinching, and distinguishes two interacting structures with complete pointer bases by a density ratio of $`16/15`$. No Hamiltonian-only covariant rule can distinguish a structure from its images under the commutant. For two nontrivial factors it cannot even pick a single ordered structure deterministically.
+Time-averaged product-state purity gives density ratio $`16/15`$ in a resonant example only, using $`3-0=4-1`$. For a product energy table with no repeated nonzero gaps every assignment scores $`2(d+e)/[(d+1)(e+1)]`$, or $`5/6`$ for two by three. The covariant commutant obstruction is known. Powers $`R^\alpha`$, $`\alpha>0`$, give the same ranking but in general different odds.
 
 The robustness axiom is a proposed physical preference. Closed-system unitarity does not imply unique prior odds. The weighting is over subsystem algebras and makes no assumption about a spatial partition, an observer or an actual initial state.
 

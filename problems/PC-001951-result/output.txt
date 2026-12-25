@@ -1,1 +1,4 @@
 relative error 0.00808230 min power 0.999999304
+center delays 34.20707071 25.00000000
+center delays 47.46508395 30.23715784
+reference drift 0.005249598

@@ -1,8 +1,8 @@
-# A conserved delay charge from exact angular spectrum transport and a bilinear obstruction
+# Reference-plane transport of a prescribed finite-delay polarization observable
 
-Existence allowing a spatially nonlocal gauge-invariant Maxwell charge with a chosen axis and reference plane. A separate exclusion applies to bilinear candidates.
+Partial construction for a fixed reference plane and a separate bilinear obstruction. The empirical delay formula is assumed. Deriving it from Maxwell conservation principles remains open.
 
-Removing longitudinal diffraction by a unitary spatial Fourier map gives a translated waveform. Pulling the finite-delay observable back along that map gives an exactly conserved charge. For regular angle data the finite-distance error is quadratic in the cone angle. No quadratic Maxwell charge density evaluated locally on arbitrary forward plane waves can give the prescribed angle rule.
+Translating a copy of the waveform from a fixed plane produces a conserved functional for any chosen local rule on that copy. Its value generally depends on the reference plane $`z_*`$, though it is constant in time at each fixed plane. Rigid translation gives plane independence. Pointwise density estimates do not bound the integrated charge without extra control. A separate finite-energy estimate is given below.
 
 ## Straightening the dispersion
 
@@ -54,6 +54,22 @@ For smooth nonvanishing data the limit at zero delay is $`\kappa\det(F,\dot F)/c
 ## Why straightforward polarization of a quadratic law fails
 
 On collinear waves vary the entire waveform linearly so its endpoints are $`(1,0)`$ and $`(1,s)`$. Two independent temporal interpolation functions suffice and Maxwell imposes no relation on those transverse values. Any quadratic density, even with linear derivatives, shifts and linear filters, is polynomial of degree at most two in $`s`$. The target is proportional to $`(2+s^2)\arctan s=2s+s^3/3+O(s^5)`$ near zero. This also rules out a pointwise limit of quadratic rules on this family since values at three distinct points determine the polynomial. It explains the nonlinear ingredient. Many other translated functionals are conserved by this construction, so conservation alone cannot derive the empirical choice uniquely.
+
+## Changing the reference plane
+
+The delay formula is an input. In fact the same transport equation conserves any integrable function of finitely many translated copies. It gives no selection principle for this one. Changing $`z_*`$ changes the input waveform by physical propagation. Rigid translation in transverse space and time and a fixed proper rotation of the transverse vectors preserve the charge by a change of variables. A common scalar rescaling with an inverse volume Jacobian for its squared modulus also suffices. Another exact example is the line convention with a fixed linear polarization direction and arbitrary scalar diffraction. Both plane charges then vanish. Without such restrictions the construction depends on the chosen plane. Plane-by-plane intensity conservation does not fix a nonlinear delayed angle.
+
+A size estimate can be given with an explicit bad-set cost. For a plane separation $`l`$ let $`U,V`$ be the first plane waveform and its delayed copy and $`U',V'`$ those of the other plane after removing the trivial time shift. All norms below integrate over transverse space and time. Write $`N=\|U\|_2`$. The cone and bandwidth assumptions above give
+```math
+ \|U'-U\|_2,\|V'-V\|_2\le dN,\qquad
+ d=\min\{2,|l|W\eta^2/[c(1+\sqrt{1-\eta^2})]\}
+```
+by Plancherel, with all four waveform norms equal to $`N`$. Let $`w=(|U|^2+|V|^2)/2`$. For $`0<\delta<1/2`$ call a point bad if either relative endpoint error exceeds $`\delta`$, either original vector vanishes or the angle lies within $`4\delta`$ of a branch cut. Put $`B=\int_{\rm bad} w`$. The integrated weight change obeys $`\int|w'-w|\le2dN^2`$ by Cauchy–Schwarz. On the good set the lifted angle changes by at most $`4\delta`$, elsewhere by at most $`2\pi`$. Therefore
+```math
+ |Q(z_*+l)-Q(z_*)|\le
+ \frac{\kappa}{c|\Delta|}\big[(2\pi d+4\delta)N^2+2\pi B\big].
+```
+This requires control of the weight near zeros and branch changes to be informative. The fixed-distance pointwise density error alone cannot be integrated over an unbounded plane and time axis to give such a bound.
 
 ## Context and sources
 

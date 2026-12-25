@@ -1,12 +1,12 @@
-# PC-5264 · A conserved delay charge from exact angular spectrum transport and a bilinear obstruction
+# PC-5264 · Reference-plane transport of a prescribed finite-delay polarization observable
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Derivation of non-instantaneous multi-timescale optical chirality from conserved quantities of Maxwell's equations](https://openrsi.foundation/openrsi-physics/#commons/p/PC-5264)
 
-**Full solution**. Existence allowing a spatially nonlocal gauge-invariant Maxwell charge with a chosen axis and reference plane. A separate exclusion applies to bilinear candidates.
+**Partial result**. Partial construction for a fixed reference plane and a separate bilinear obstruction. The empirical delay formula is assumed. Deriving it from Maxwell conservation principles remains open.
 
-Removing longitudinal diffraction by a unitary spatial Fourier map gives a translated waveform. Pulling the finite-delay observable back along that map gives an exactly conserved charge. For regular angle data the finite-distance error is quadratic in the cone angle. No quadratic Maxwell charge density evaluated locally on arbitrary forward plane waves can give the prescribed angle rule.
+Translating a copy of the waveform from a fixed plane produces a conserved functional for any chosen local rule on that copy. Its value generally depends on the reference plane $`z_*`$, though it is constant in time at each fixed plane. Rigid translation gives plane independence. Pointwise density estimates do not bound the integrated charge without extra control. A separate finite-energy estimate is given below.
 
 This is an existence construction with extra geometric data and a choice of waveform functional. It does not single out the empirical weights or produce a local covariant zilch tensor. Dark intervals require an endpoint convention.
 

@@ -15,3 +15,5 @@
 7 8 0.24375413 0.08990546 -0.00150234
 12 8 0.24763116 0.08369664 -0.00916504
 integrated depletion and exterior products passed
+two-site N 1000 initial 0.81831041 change -0.36373281 joint 0.34665520
+two-site N 10000 initial 0.81830989 change -0.36373242 joint 0.34665495

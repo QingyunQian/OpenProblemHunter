@@ -1,8 +1,8 @@
-# Two-mode guide length halving with passive dispersive tensors and uniform port bounds
+# Narrow-band relative phase matching in an ideal half-length anisotropic guide
 
-Constructive branch for a straight integrated rectangular guide section with both abrupt interfaces included and a declared 0.2 percent full bandwidth.
+An ideal lossless effective-medium calculation between perfect conducting walls. An integrated realization with verified dispersion, insertion loss and conversion tolerances remains open.
 
-A half-length anisotropic insert reproduces two unequal modal delays up to 0.05 radians of relative phase error throughout the band, with power transmission above 0.99999 and zero mode conversion in the ideal structure.
+TE10 and TE01 phases match exactly at the center. Across $`0.999\le x\le1.001`$ the insert meets the 0.05 rad relative-phase tolerance, with ideal transmission above 0.99999 and no mode conversion. The sampled error reaches 0.00808 rad, larger than the reference drift 0.00525 rad. The differential group delays are $`13.258/\omega_0`$ in the insert and $`5.237/\omega_0`$ in the reference.
 
 ## Reference and insert
 
@@ -41,6 +41,15 @@ Direct endpoint bounds give $`|s-2|<0.000021`$, $`|h-1/2|<0.001003`$, hence $`|s
 ```
 
 For $`a=0.6`$ the denominator $`b+2\sqrt{x^2-a^2}`$ exceeds 3.18, for $`a=0.75`$ it exceeds 2.63. The two single-pass phase errors are therefore below 0.010 and 0.018 radian respectively. Also $`|q-1|<0.0015`$, so $`|r|<0.00076`$. Each internal-reflection phase correction is at most $`\arcsin(r^2)`$ and power transmission is at least $`[(1-r^2)/(1+r^2)]^2`$. Adding the two phase budgets proves the relative tolerance with margin. The result persists for sufficiently small positive oscillator losses by uniform continuity on this compact interval, though the quoted numbers use zero loss. Breaking cross-section uniformity would require a separate mode-conversion analysis.
+
+## Delay and bandwidth audit
+
+Let $`u_a=\sqrt{1-a^2}`$. With the negative phase convention the group delay is $`-\partial_\omega\arg t`$. Both interface terms start in $`r^2`$, whose first derivative vanishes at the match. At $`x=1`$, $`s'=2/99`$, $`h'=1`$. Therefore
+```math
+ \omega_0\tau_{\rm ins}=\frac{10[8+8/99+(8-4/99)a^2]}{4u_a},
+ \qquad \omega_0\tau_{\rm ref}=20/u_a .
+```
+For TE10 and TE01 this gives 34.2071 and 47.4651 in the insert versus 25 and 30.2372 in the reference, with excesses 9.2071 and 17.2279 respectively. The difference of the delays misses by $`8.0209/\omega_0`$. The reference relative phase $`20(\sqrt{x^2-0.6^2}-\sqrt{x^2-0.75^2})`$ decreases throughout. The largest deviation from the center is 0.0052496 rad at the lower endpoint. The insert's sampled error reaches 0.0080823 rad. In particular, a constant relative phase equal to the center target would meet the tolerance without matching the reference dispersion. The construction demonstrates narrow-band phase matching and does not reproduce the two pulse delays.
 
 ## Context and sources
 

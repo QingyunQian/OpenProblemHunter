@@ -1,8 +1,8 @@
-# A dynamical robustness measure on factorizations and an exact limit on intrinsic selection
+# Conditional purity weights for factorizations and an exact resonance degeneracy
 
-Finite closed systems with fixed ordered factor dimensions. A conditional principle for assigning weights, plus symmetry and nonuniqueness theorems for what the Hamiltonian alone can select.
+A conditional weighting rule for finite ordered tensor structures. Linear weighting is an axiom. Finding a physical principle that fixes the odds among inequivalent orbits remains open.
 
-Weight each tensor structure by the volume-averaged survival of product purity. The resulting probability measure is basis invariant, computable by spectral pinching, and distinguishes two interacting structures with complete pointer bases by a density ratio of $`16/15`$. No Hamiltonian-only covariant rule can distinguish a structure from its images under the commutant. For two nontrivial factors it cannot even pick a single ordered structure deterministically.
+Time-averaged product-state purity gives density ratio $`16/15`$ in a resonant example only, using $`3-0=4-1`$. For a product energy table with no repeated nonzero gaps every assignment scores $`2(d+e)/[(d+1)(e+1)]`$, or $`5/6`$ for two by three. The covariant commutant obstruction is known. Powers $`R^\alpha`$, $`\alpha>0`$, give the same ranking but in general different odds.
 
 ## The space and the axiom
 
@@ -49,7 +49,7 @@ Either system basis state remains a product with every environment state forever
 K=\frac{e+\sum_\delta m_\delta^2}{e(e+1)},
 ```
 
-since $`E[p_i p_j]=(1+\delta_{ij})/[e(e+1)]`$. Averaging the system populations gives $`R=1-(1-K)/3`$. The tables yield $`8/9`$ and $`5/6`$, respectively. Their density ratio is $`16/15`$, also the limiting probability ratio for equal-volume shrinking neighborhoods. Individual points have zero Haar mass.
+since $`E[p_i p_j]=(1+\delta_{ij})/[e(e+1)]`$. Averaging the system populations gives $`R=1-(1-K)/3`$. The tables yield $`8/9`$ and $`5/6`$, respectively. The first table has the exact resonance $`3-0=4-1`$. Because of this resonance their density ratio is $`16/15`$, also the limiting probability ratio for equal-volume shrinking neighborhoods. Individual points have zero Haar mass.
 
 ## What cannot be selected
 
@@ -57,7 +57,20 @@ For any rule covariant under a global basis change, $`\nu_H`$ must be invariant 
 
 Symmetry also cannot fix relative weights between inequivalent orbits. The densities proportional to $`R^\alpha`$ for any $`\alpha>0`$ have the same invariances and ranking and different odds in the example. Thus the stated linear robustness axiom has physical content beyond covariance. If extra intrinsic data such as an initial state are specified, the compulsory invariance group shrinks to their joint stabilizer.
 
+## General pointer tables and the exact role of resonances
+
+Write $`E_{ij}`$ for a Hamiltonian diagonal in a product basis. In the swap expansion for the purity, the four indices $`i,k`$ and $`j,l`$ supply an oscillatory phase with frequency
+$`E_{ij}-E_{kj}-E_{il}+E_{kl}`$ and averaged population weight
+$`(1+\delta_{ik})(1+\delta_{jl})/[d(d+1)e(e+1)]`$. The terms $`i=k`$ sum to $`2/(d+1)`$ and those with $`j=l`$ sum to $`2/(e+1)`$. Their intersection is $`4/[(d+1)(e+1)]`$. Write $`N_{\rm rect}`$ for the number of ordered zero-frequency rectangles with both pairs distinct. Inclusion and exclusion gives the exact rule
+```math
+ R=\frac{2(d+e)}{(d+1)(e+1)}
+    +\frac{N_{\rm rect}}{d(d+1)e(e+1)} .
+```
+Four ordered rectangles arise from one resonant two-by-two block. The first table has four and the second zero. Distinct energies with no repeated nonzero gaps imply zero rectangles for every arrangement. The rule then loses all preference within this family. The example does not establish a generic preference between pointer tables.
+
 ## Context and sources
+
+[Stoica, arXiv:2401.01793, Eqs. (4)–(11)](https://arxiv.org/abs/2401.01793) gives the commutant and torus-dimension obstruction. It is included as background. [arXiv:2312.13386](https://arxiv.org/abs/2312.13386) already uses the long-time average of an algebraic out-of-time-order correlator to minimize scrambling over partitions. Here the score averages subsystem purity over product inputs and the proposal is a density on the quotient, retaining all two-copy resonances. The functionals have different instantaneous tests. For equal factors a swap preserves every product purity but carries an operator of the first algebra entirely to the second, where it can fail to commute with a second-algebra test operator. No uniqueness of this choice of odds is claimed.
 
 The setting of competing classical decompositions is from 2403.10895 and 2005.12938. The ambiguity question also relates to 2512.07468. I give a normalized measure directly on decompositions, a resonance formula and a commutant obstruction. I found no earlier submission on this card.
 
