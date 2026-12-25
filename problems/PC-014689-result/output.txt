@@ -1,0 +1,3 @@
+100 sectors, all binary fissions, margin >= 5/8
+competing hazard normalization OK
+equal total four-momenta OK
