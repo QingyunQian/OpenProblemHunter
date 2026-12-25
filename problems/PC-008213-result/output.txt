@@ -18,3 +18,12 @@ map counts 0.001 20 (23, 41, 13, 44)
 map counts 0.001 25 (33, 31, 12, 51)
 real momentum check joint_shared 200097.95
 real momentum check joint_control 221414.654
+D 1 g in 0,.0125,.025,.04 1.436594 2.781914 2.664146 0.182765
+adjacent switch [(0.03425, 0.0345)]
+D 2 g in 0,.0125,.025,.04 0.753266 0.402919 0.740911 1.295438
+adjacent switch [(0.0285, 0.02875)]
+g 0.0125 cross-section (+,-,?) (15, 49, 0)
+g 0.025 cross-section (+,-,?) (23, 41, 0)
+g 0.04 cross-section (+,-,?) (27, 36, 1)
+patterns [('+++', 3), ('++-', 5), ('+--', 7), ('-++', 10), ('-+-', 5), ('--+', 14), ('---', 19), ('--?', 1)]
+12 tangent, projective Fisher information and reflection tests passed

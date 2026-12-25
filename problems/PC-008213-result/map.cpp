@@ -1,5 +1,6 @@
 // One-excitation emitter and emitted-field Fisher information, C++17.
 #include <complex>
+#include <string>
 #include <array>
 #include <vector>
 #include <cmath>
@@ -10,12 +11,12 @@
 using namespace std;
 using C=complex<double>;
 const C i(0,1);
-const double g=.025,s=.30;
+const double s=.30;
 struct Vec {C a[2]{},b[2]{};};
 struct Ker {C K[2][2]{},dK[2][2]{};};
 struct Stats {double Fe,Fj,err;};
 void require(bool cond){if(!cond)throw runtime_error("failed check");}
-Stats run(double d,double J,double D,double H,int T,int n,bool same){
+Stats run(double d,double J,double D,double H,int T,int n,bool same,double g=.025,bool emit_only=false){
  double h=double(T)/n,x[]={-d/2,d/2};
  vector<Vec> v(n+1);
  vector<Ker> E(n+1);
@@ -64,6 +65,11 @@ Stats run(double d,double J,double D,double H,int T,int n,bool same){
  double S=norm(v[n].a[0])+norm(v[n].a[1]);
  C z=conj(v[n].a[0])*v[n].b[0]+conj(v[n].a[1])*v[n].b[1];
  double Fe=4*real(z)*real(z)/(S*(1-S))+4*norm(v[n].a[0]*v[n].b[1]-v[n].a[1]*v[n].b[0])/S;
+ if(emit_only){
+    require(S>0 && S<1 && Fe>0);
+    // Total emitter information, survival part and survival probability.
+    return {Fe,4*real(z)*real(z)/(S*(1-S)),S};
+ }
  double L=S,W=norm(v[n].b[0])+norm(v[n].b[1]);
  // Half-square integration. For each ordered ket and bra time integrate
  // the two affine momentum factors by complex Gaussian moments.
@@ -89,7 +95,29 @@ Stats run(double d,double J,double D,double H,int T,int n,bool same){
  require(Fe>0 && Fj>0);
  return {Fe,Fj,abs(L-1)};
 }
-int main(){
+void response(double d,double J,double D,int T,double H,double g,int n){
+ auto v=[&](int k,bool shared){return run(d,J,D,H,T,k,shared,g,true);};
+ auto r=[&](int k){return v(k,true).Fe/v(k,false).Fe;};
+ auto x=v(n,true),y=v(n,false);
+ double lo=r(n/4),mid=r(n/2),hi=x.Fe/y.Fe;
+ cout<<d<<","<<J<<","<<D<<","<<T<<","<<H<<","<<g<<","<<n<<","<<lo<<","<<mid<<","<<hi
+     <<","<<x.Fe<<","<<x.Fj<<","<<x.err<<","<<y.Fe<<","<<y.Fj<<","<<y.err<<"\n";
+}
+
+int main(int argc,char**argv){
+ if(argc==2 && string(argv[1])=="force"){
+    cout<<fixed<<setprecision(10);
+    cout<<"d,J,D,T,H,g,n,coarse,medium,ratio,Fshared,pop_shared,Sshared,Fcontrol,pop_control,Scontrol\n";
+    // Matched reference slice, spacing 0.00025 including zero.
+    for(double D:{1.,2.})for(int u=0;u<=160;u++)
+        response(10.,.5,D,20,.001,u/4000.,1600);
+    // Cross-section of the original parameter map at T=20 and finite hopping.
+    for(double d:{4.,7.,10.,13.})for(double J:{.25,.36,.50,.65})
+    for(double D:{.5,1.,1.5,2.})for(double g:{.0125,.025,.04})
+        response(d,J,D,20,.001,g,800);
+    return 0;
+ }
+ require(argc==1);
  cout<<fixed<<setprecision(6);
  cout<<"d,J,D,T,H,em_shared,em_control,em_ratio,joint_shared,joint_control,joint_ratio,delta_em,delta_joint,norm_defect\n";
  for(double d:{4.,7.,10.,13.})for(double j:{.25,.36,.50,.65})for(double D:{.5,1.,1.5,2.})

@@ -1,8 +1,8 @@
-# Time-dependent emitter-only gravity sensing with retarded matter waves
+# Acceleration-dependent reversals in emitter-only matter-wave sensing
 
-Numerical and analytic answer for uniform acceleration, one excitation, two trapped sites with a lowest tight-binding band coupled to a quadratic untrapped continuum. Readout uses the two emitters alone.
+**Partial result**. Two trapped emitters and a quadratic matter-wave continuum in the lowest-band model. The new numerical comparison varies the acceleration being sensed. An explicit local emitter measurement attains the QFI at a calibrated operating point.
 
-Emitter-only readout at $`T=20`$ gives a shared-to-separate QFI ratio of 2.664 at $`(d,J,D)=(10,0.5,1)`$ but only 0.741 at twice the detuning. The latter rises to 1.489 at $`T=25`$. This gain is time and readout dependent. At the first point the joint atom-field ratio is 0.904 at $`T=20`$. The numerical map covers 64 parameter triples, three times and two hopping choices. It does not locate exact phase boundaries.
+For $`T=20`$, $`H=0.001`$, $`(d,J)=(10,0.5)`$ and $`g=(0.0125,0.025,0.04)`$, the shared-to-separate emitter QFI ratios are $`(2.782,2.664,0.183)`$ at detuning 1 and $`(0.403,0.741,1.295)`$ at detuning 2. Thus the advantage reverses in opposite directions on the two detunings. Among 64 triples the respective gain counts are 15, 23 and 27. Five triples gain at the middle acceleration and lose at both endpoints. The earlier time and joint-readout comparison is specific to $`g=0.025`$.
 
 ## Band, force and resource comparison
 
@@ -45,7 +45,71 @@ F_g=\frac{4(\Re a^\dagger v)^2}{S(1-S)}
 
 This includes failed survival events. Multiply by $`(m^2 l^3/\hbar^2)^2`$ for physical units.
 
-## Equal-time results
+## A locally attaining emitter-only measurement
+
+At a fixed nominal $`g`$, put $`\psi=a/\sqrt S`$ and $`z=v-\psi\langle\psi,v\rangle`$. First project onto the vacuum and single-excitation sectors. In the latter measure the two orthogonal vectors
+
+```math
+|\pm\rangle=\frac{1}{\sqrt2}\left(\psi\pm\frac{z}{\|z\|}\right).
+```
+
+When $`z=0`$ any basis with both overlaps nonzero suffices. Keep the basis **fixed** in the derivative. The probabilities at calibration are $`1-S,S/2,S/2`$ with derivatives $`-S',S'/2+\sqrt S\|z\|,S'/2-\sqrt S\|z\|`$. Their classical information is $`S'^2/[S(1-S)]+4\|z\|^2`$, exactly the emitter QFI above. This uses a coherent two-site analyzer on the surviving excitation and no measurement of the escaping atom. It is local in the parameter and assumes $`0<S<1`$. Implementing a fixed analyzer without calibration would require a separate performance analysis.
+
+## Symmetry and an analytic small-time regime
+
+Exchanging the sites takes the kernels and free generator at $`g`$ to those at $`-g`$. The initial vector is symmetric. Hence $`a(-g)=\sigma_x a(g)`$, $`v(-g)=-\sigma_x v(g)`$ and the emitter QFI is even. In particular the survival contribution vanishes at zero acceleration when the sector weights are interior.
+
+For an analytical check at $`g=0`$, let $`K_0,K_c`$ be the common diagonal and cross kernels, including the factor $`-J^2`$. A hat denotes a Laplace transform at $`p`$ in the right half-plane. Define
+
+```math
+A=p-\widehat K_0,\quad B=iH+\widehat K_c .
+```
+
+The even amplitude has transform $`1/(A-B)`$. The derivative lives in the odd sector and is driven by the tilt and the derivative of the diagonal kernel. In the even and odd basis $`(1,\pm1)/\sqrt2`$ its odd component satisfies
+
+```math
+\widehat v_-=\frac{id}{2}\,\frac{1-\partial_p\widehat K_0}{(A-B)(A+B)}.
+```
+
+Indeed the off-diagonal kernel has zero derivative at zero and the diagonal derivative on the even state gives $`id\,uK_0(u)/2`$ in the odd channel. The independent control sets $`K_c=0`$. Thus at zero acceleration the comparison is exactly one of squared odd responses $`4|v_-|^2`$ even though the even amplitudes themselves may be very different.
+
+For example when $`H=g=0`$, the control has $`v_-^{(0)}=idt\,a_+^{(0)}(t)/2`$ by differentiation in $`p`$. The ratio of the two **transforms** is $`1/(1-\widehat K_c^2/A^2)`$. Since $`\widehat K_c=K_c(0)/p+O(p^{-2})`$, the leading term of the transform difference is $`(id/2)K_c(0)^2/p^6`$. These coefficient comparisons are equivalently Taylor comparisons of the Volterra equations at zero, valid to finite order because all kernels are smooth there. For $`d,J>0`$,
+
+```math
+\frac{F_{\rm shared}(t,0)}{F_{\rm control}(t,0)}
+ =1+\frac{J^4 e^{-d^2/(4s^2)}}{60}t^4+O(t^5).
+```
+
+Here the difference of the odd amplitudes starts at $`(id/2)K_c(0)^2t^5/120`$ and the control starts at $`idt/2`$. This strictly positive early term is an overlap effect of the specified Gaussian packets and becomes exponentially small with separation. It cannot by itself explain the finite-time reversals.
+
+## Dependence on the acceleration being sensed
+
+Hold $`T=20,H=0.001,d=10,J=0.5`$ fixed. The [acceleration table](force.csv) first uses 161 values $`g=0,0.00025,\ldots,0.04`$ at each of two detunings. Step counts are 400, 800 and 1600. The reported ratio uses the finest step. The maximal absolute change from 800 to 1600 is below 0.000354 for $`D=1`$ and 0.000060 for $`D=2`$.
+
+| detuning | $`g`$ | shared total | shared population | separate total | ratio |
+|---:|---:|---:|---:|---:|---:|
+|1|0|493.66|0|343.63|1.4366|
+|1|0.0125|921.20|678.84|331.14|2.7819|
+|1|0.025|787.20|769.38|295.48|2.6641|
+|1|0.04|41.31|7.24|226.05|0.1828|
+|2|0|1007.81|0|1337.93|0.7533|
+|2|0.0125|535.06|175.86|1327.97|0.4029|
+|2|0.025|968.30|72.99|1306.91|0.7409|
+|2|0.04|1645.06|1.92|1269.89|1.2954|
+
+Classify a fine point by the sign of ratio minus one only when its magnitude exceeds the greater of 0.0001 and five times the last mesh change. The $`D=1`$ cut has 138 gains followed by 23 losses. The adjacent sign change is between 0.03425 and 0.03450. The $`D=2`$ cut has 115 losses followed by 46 gains, with the adjacent change between 0.02850 and 0.02875. These are numerical sign comparisons. They do not rule out intervening structure. At $`g=0.025`$ the $`D=1`$ gain is mostly survival information. At $`g=0.04`$ the $`D=2`$ advantage instead comes almost entirely from the conditional state. The two reversals thus have different readout signatures.
+
+The remaining 192 rows use the original $`4\times4\times4`$ choices of $`d,J,D`$ at $`T=20,H=0.001`$ for three accelerations and 200, 400, 800 steps. With the original 0.005 floor and the same five-change rule the counts are
+
+| $`g`$ | gain | loss | unresolved |
+|---:|---:|---:|---:|
+|0.0125|15|49|0|
+|0.025|23|41|0|
+|0.04|27|36|1|
+
+Only three triples gain at all three values. Nineteen lose throughout these samples and five show loss, gain, loss in that order. The unresolved triple is $`(10,0.25,1)`$ at $`g=0.04`$. The row at $`g=0.025`$ reproduces the earlier table below to its stated precision. The two grids have different step counts and hence small last-digit variations. The script checks all classifications, compares analytic tangents with centered differences in $`g`$ on 12 evolutions, checks reflection and computes the probabilities of the locally attaining measurement.
+
+## Equal-time results at $`g=0.025`$
 
 Set $`T=20`$, $`g=0.025`$, $`H=0.001`$. Columns are separation, outcoupling, detuning, shared QFI, control QFI, their ratio and the ratio with both hoppings zero.
 
@@ -60,7 +124,7 @@ Set $`T=20`$, $`g=0.025`$, $`H=0.001`$. Columns are separation, outcoupling, det
 
 For scale, at $`k_0=\sqrt{2D}`$ the free transit estimate is $`d/k_0`$, the zero-force golden-rule width $`4\pi J^2|f_i(k_0)|^2/k_0`$ (two roots). Their product is about 0.95 in row one and 2.62 in row three. Neither estimate is used to evolve the state. As an independent lifetime diagnostic in the flat control, the code reports survival at the estimated transit time. Quadratic dispersion produces a broad return, so there is no single exact delay. In row three $`S\simeq0.060`$ and the two contributions are 769.34 and 17.81. In row two they are 0.039 and 76.35. Gains need not track population alone. Since the kernels and sensitivities are smooth on compact time intervals and both weights are interior, the strict comparisons indicate open regimes, with the exact ratio test given by the integral equations.
 
-## Joint atom and field information
+## Joint atom and field information at the reference operating point
 
 For comparison with the full pure-state observable in Dhara et al., the interaction-picture field wavefunction is a sum of contributions from emission at lookback time $`u`$,
 ```math
@@ -77,7 +141,7 @@ In particular the acceleration derivative of the free field propagation must be 
 
 For a bra $`(i,u)`$ and ket $`(j,v)`$ the unweighted overlap is $`-K_{ij}(v-u)/J^2`$. The product of the two Gaussian wavefunctions has normalized complex moments with variance $`V=(4s^2+i(v-u))^{-1}`$ and mean $`-g(v+u)/2+i(x_i-x_j)V`$. Hence products of the two affine derivative factors use their values at this mean plus $`V`$ times the product of their slopes, conjugating bra coefficients before substitution. This integrates momentum exactly for a given temporal quadrature. [map.cpp](map.cpp) uses the resulting two-time integral. The Python program also integrates in real momentum at a reference point.
 
-### Parameter map
+### Parameter map at $`g=0.025`$
 
 The [complete CSV](map.csv) gives both raw QFIs and ratios for $`d=4,7,10,13`$, $`J=0.25,0.36,0.50,0.65`$, $`D=0.5,1,1.5,2`$, $`T=15,20,25`$ and $`H=0,0.001`$, with $`g=0.025`$. Ratios are shared divided by separate at the same time. For $`H=0.001`$ some illustrative slices are
 

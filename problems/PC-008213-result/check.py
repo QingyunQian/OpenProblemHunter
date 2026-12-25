@@ -117,3 +117,84 @@ for flag,key in [(True,'joint_shared'),(False,'joint_control')]:
     val=direct(flag)
     print('real momentum check',key,round(val,3),flush=True)
     check(abs(r[key]-val)<.002)
+
+# Acceleration sweep. Check the fine slices, broad survey, survival and
+# population decompositions, and agreement with the earlier map at g=.025.
+from collections import Counter
+with open("force.csv") as f:
+    frows=[{k:float(v) for k,v in r.items()} for r in DictReader(f)]
+check(len(frows)==514)
+for a in frows:
+    check(a['T']==20 and a['H']==.001)
+    for h in ('shared','control'):
+        check(0<a['S'+h]<1 and 0<=a['pop_'+h]<=a['F'+h])
+    check(abs(a['Fshared']/a['Fcontrol']-a['ratio'])<1.e-8)
+fine,broad=frows[:322],frows[322:]
+def label(a,floor):
+    if abs(a['ratio']-1)<=max(floor,5*abs(a['ratio']-a['medium'])):return '?'
+    return '+' if a['ratio']>1 else '-'
+for D in (1,2):
+    s=[x for x in fine if x['D']==D]
+    check([v['g'] for v in s]==[i/4000 for i in range(161)])
+    check(all((x['d'],x['J'],x['n'])==(10,.5,1600) for x in s))
+    check(max(abs(v['medium']-v['ratio']) for v in s)<(.000354 if D==1 else .000060))
+    check(s[0]['pop_shared']==s[0]['pop_control']==0)
+    sign=''.join(label(a,.0001) for a in s)
+    check(sign==('+'*138+'-'*23 if D==1 else '-'*115+'+'*46))
+    print('D',D,'g in 0,.0125,.025,.04',*[round(s[k]['ratio'],6) for k in (0,50,100,160)])
+    print('adjacent switch',[(a['g'],b['g']) for a,b in zip(s,s[1:]) if (a['ratio']-1)*(b['ratio']-1)<0])
+key=lambda a:(a['d'],a['J'],a['D'])
+lookup={key(v):v for v in rows if v['T']==20 and v['H']==.001}
+check(len(lookup)==64)
+for i,g in enumerate([.0125,.025,.04]):
+    z=broad[i::3]
+    check(all(v['g']==g and v['n']==800 for v in z))
+    check([key(a) for a in z]==list(lookup))
+    cnt=Counter(label(a,.005) for a in z)
+    observed=tuple(cnt[k] for k in '+-?')
+    check(observed==[(15,49,0),(23,41,0),(27,36,1)][i])
+    print('g',g,'cross-section (+,-,?)',observed)
+    if i==1:
+        for a in z:check(abs(lookup[key(a)]['em_ratio']-a['ratio'])<.00000051)
+patterns=Counter(''.join(label(a,.005) for a in broad[j:j+3]) for j in range(0,192,3))
+check(patterns['-+-']==5 and patterns['+++']==3 and patterns['---']==19)
+print('patterns',sorted(patterns.items()))
+# At fixed nominal g the two analyzing vectors are frozen during differentiation.
+def inner(x,y):return sum(p.conjugate()*q for p,q in zip(x,y))
+def measurement(x,v):
+    S=inner(x,x).real
+    b=inner(x,v)
+    dx=[q-p*b/S for p,q in zip(x,v)]
+    r=sqrt(inner(dx,dx).real)
+    p0=1-S
+    info=(-2*b.real)**2/p0
+    for sign in (-1,1):
+        u=[(p/sqrt(S)+sign*q/r)/sqrt(2) for p,q in zip(x,dx)]
+        c=inner(u,x)
+        deriv=2*(c.conjugate()*inner(u,v)).real
+        info+=deriv**2/abs(c)**2
+    return info
+worst=0.
+for D in [1,2]:
+    for g in [.0125,.025,.04]:
+        for shared in [True,False]:
+            arg=lambda z:run(10,.5,D,z,20,400,share=shared,history=True)[-1]
+            h=1e-6
+            x0,x1=arg(g-h),arg(g+h)
+            vals=arg(g)
+            x,v=vals[:2],vals[2:]
+            finite=[(a-b)/(2*h) for a,b in zip(x1,x0)]
+            err=max(abs(q-p) for q,p in zip(finite,v))/max(map(abs,v))
+            check(err<2e-7)
+            worst=max(err,worst)
+            info=measurement(x,v)
+            check(abs(info/run(10,.5,D,g,20,400,share=shared)[3]-1)<2e-12)
+            mirror=arg(-g)
+            check(max(abs(mirror[k]-(-1 if k>1 else 1)*vals[k^1]) for k in range(4))<1e-8)
+            q=next(a for a in fine if a['g']==g and a['D']==D)
+            target=next(a for a in broad if a['g']==g and key(a)==(10,.5,D))
+            check(abs(q['coarse']-target['medium'])<1e-8)
+            if shared:
+                ctrl=run(10,.5,D,g,20,400,share=False)[3]
+                check(abs(info/ctrl-q['coarse'])<1e-8)
+print('12 tangent, projective Fisher information and reflection tests passed')
