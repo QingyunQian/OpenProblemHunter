@@ -1,0 +1,23 @@
+{
+  "problem": "PC-5028",
+  "items": [
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 476,
+      "command": "cat >next25/sources-5028.json <<'\"'ENDDATA'\n[\n  {\n    \\\"url\\\": \\\"https://arxiv.org/abs/2307.06414\\\",\n    \\\"heading\\\": \\\"[2307.06414] Fundamental limits on \"'$χ''^{(2)}$ second harmonic generation\"\n  },\n  {\n    \"url\": \"https://arxiv.org/abs/1503.03781\",\n    \"heading\": \"[1503.03781] Fundamental limits to optical response in absorptive systems\"\n  }\n]\nENDDATA\nrr '\"'cat >next25/sources-5028.json' <next25/sources-5028.json\""
+    },
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 6634,
+      "command": "srv [cpu] '\"'cd [task directory]; export OPENBLAS_NUM_THREADS=1; nice -n 15 bash -se' <<'SERVER'\ncd next25\ntest -s 5028.events;python3 assemble.py build 5028\nSERVER\n\"",
+      "output": {
+        "text": "5028 -IB L 0.002 film / phase-aware bound 0.980171828\nL 0.05 film / phase-aware bound 0.597189753\nL 0.25 film / phase-aware bound 0.088434697\nL 1.0 film / phase-aware bound 0.004688102\nL 4.0 film / phase-aware bound 0.000160101\nall output pairs and triangular bandwidth integrals passed\n\n5028 -IOB L 0.002 film / phase-aware bound 0.980171828\nL 0.05 film / phase-aware bound 0.597189753\nL 0.25 film / phase-aware bound 0.088434697\nL 1.0 film / phase-aware bound 0.004688102\nL 4.0 film / phase-aware bound 0.000160101\nall output pairs and triangular bandwidth integrals passed\n\n",
+        "truncated": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+L 0.002 film / phase-aware bound 0.980171828
+L 0.05 film / phase-aware bound 0.597189753
+L 0.25 film / phase-aware bound 0.088434697
+L 1.0 film / phase-aware bound 0.004688102
+L 4.0 film / phase-aware bound 0.000160101
+all output pairs and triangular bandwidth integrals passed
