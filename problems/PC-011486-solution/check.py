@@ -125,3 +125,31 @@ def counterexample(link):
     return R/s1
 for link in (0,Q(1,100000)):
     assert counterexample(link)>Q(10296,10000)
+
+# Inertial shear. Integrate exp(1-s) and s*exp(1-s) on [0,1]
+# using separate rational moment expansions after s=exp(-u).
+from math import factorial
+def moment(power):
+    # int_0^1 s^power (1-s)^j / j! ds = power!/(j+power+1)!
+    n=22
+    total=sum(Q(factorial(power),factorial(j+power+1)) for j in range(n))
+    first=Q(factorial(power),factorial(n+power+1))
+    upper=total+first/(1-Q(1,n+power+2))
+    return total,upper
+
+g0,g1=moment(0)
+h0,h1=moment(1)
+assert g0<h1+1 and h0+1<g1
+v_lo,v_hi=2+g0,2+g1
+s_lo,s_hi=25+h0/2,25+h1/2
+R_lo,R_hi=50/v_hi,50/v_lo
+assert s_hi-s_lo<Q(1,10**20) and R_hi-R_lo<Q(1,10**20)
+assert R_lo-10>Q(344,100) and R_lo-12>0
+assert R_hi<s_lo
+# Force variance 1/2, squared mean 25, d=2, T=D=gamma=1.
+assert 4*Q(51,2)+8-3*s_hi>R_hi
+assert s_lo>25 and 4*Q(51,2)+8-3*s_lo < s_hi+10
+assert R_hi-4*Q(51,2)-8<0
+print('inertial shear j=5, v=%.9f sigma=%.9f 2j^2/v=%.9f centered bound=%.9f'%
+      (v_lo,s_lo,R_lo,R_lo-10))
+print('conservative range bound > 0, centered bound > 3.44')

@@ -4,3 +4,5 @@ exact j, v: 2 1 last sigma / bound: 1.0000118
 81 finite-window comparisons checked
 link 0 j -0.21627698938 v 0.13846809894 W 5.40689567205 sigma 0.65612086141 2j^2/v 0.67561751037 ratio 1.0297150268
 link 1/100000 j -0.21627698938 v 0.13847553317 W 5.40688706161 sigma 0.65612086141 2j^2/v 0.67558123900 ratio 1.0296597452
+inertial shear j=5, v=3.718281828 sigma=25.359140914 2j^2/v=13.447071068 centered bound=3.447071068
+conservative range bound > 0, centered bound > 3.44

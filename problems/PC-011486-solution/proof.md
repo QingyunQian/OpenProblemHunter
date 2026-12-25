@@ -15,7 +15,7 @@ The label at zero is held over from the stationary past. In particular $`v`$ is 
 * At **any placement**, a finite-window mean and variance give (1), including for inertia with the specified reversal correction.
 * For even Markov dynamics at **arbitrary separated regions**, the long-time record gives (2). It uses one additional scalar, the second moment of the record intervals per unit time. The proof uses microscopic excursions but its bound requires no access to them.
 * A placement test gives the stronger (3), $`\sigma\ge 2j^2/v`$. For finite networks the test is necessary and sufficient for the pathwise representation used in this proof. The **lower envelope at every prescribed nonzero $`j`$ and positive $`v`$** in this class is exactly $`2j^2/v`$, even requiring genuine arbitrary-length memory and direction-dependent times.
-* For inertia there is also a long-time version with a kinetic correction and an example of exact uncorrected equality.
+* For inertia (1) uses the parity cost $`B`$ and tends to zero for long windows with $`v>0`$. Section 5 replaces the former vacuous long-time bound by (4) using a centered force variation budget. For a translation-invariant inertial class the record-only bound (3) itself holds, with exact equality for constant force.
 
 **Supplement.** [Equation (5) and the single-pair counterexample](counterexample.md) strictly improve (2) for positive variance and show why (3) needs a hypothesis even on a 40-state even-variable network.
 
@@ -197,50 +197,118 @@ Finally, starting at $`A`$ with positive mass on both lifts, the small-time prob
 
 ## 5. Inertia
 
-Inequality (1) already includes inertial motion under its stated assumptions. For a complementary long-time result suppose, in unit mass and dimension $`d`$,
+The finite-window relation (1) applies with the parity cost $`B`$ and the other assumptions there. For a fixed stationary process with finite $`B`$ and $`v>0`$, its lower bound tends to zero as the window tends to infinity. Indeed for $`j\ne0`$, $`1-z^2`$ is of order $`1/t`$ by the defining equation, giving a numerator of order at most $`\log t`$. For zero mean the bound is zero. I now give two complementary long-time results, one with a force-variation budget and one using only the record in a translation-invariant class.
 
+### 5.1 A centered force bound
+
+Use unit mass, periodic positions in $`d`$ dimensions and
 
 ```math
 dq=p\,dt,\qquad dp=(F(q)-\gamma p)\,dt+\sqrt{2D}\,dW,\qquad D=\gamma T>0 .
 ```
 
+Use a smooth $`F`$ and a smooth positive stationary density $`\rho`$ with finite second moments, square-integrable momentum score and sufficient decay to integrate by parts. Take single-bath local detailed balance with no parity-odd controls, so $`\sigma=\langle F\cdot p\rangle/T`$. Assume the reward agrees up to bounded endpoints with a smooth position line integral, for example by the placement construction. Put
 
-Use periodic positions, smooth $`F`$, stationary smooth positive $`\rho`$ with integrable score and sufficient momentum decay for the integrations below. Assume finite Fisher information for the infinitesimal stationary drift change below, with differentiable likelihood and mean (e.g. the drift-change martingales satisfy the local exponential integrability condition on each fixed window, and the initial-density ratio is differentiable in $`L^2`$). Require the recorded reward to agree up to bounded terms with a line integral on positions, as in the placement construction. Then a usable, possibly conservative version is
+```math
+\bar F=\langle F\rangle,\qquad C=\langle|F-\bar F|^2\rangle .
+```
 
+With the differentiability conditions given below I get
 
 ```math
 \boxed{\displaystyle \sigma\ge
- \left[2j^2/v-4\langle |F|^2\rangle/D-4\gamma d\right]_+.} \tag{4}
+ \left[\,2j^2/v-4C/D-4\gamma d\,\right]_+.} \tag{4}
 ```
 
+Only an **upper bound on the variation** is needed. In particular any constant $`F_0`$ with $`|F(q)-F_0|\le h`$ gives $`C\le h^2`$ without needing its actual stationary mean. Even an unknown offset is immaterial if this range is known. One may also use half the squared diameter of the force range by taking two independent copies. This bound can be weak for slow driving. Section 5.3 gives a strictly positive application with nonconstant force.
 
-In particular an upper bound on the force square suffices. This extra input is unnecessary in (1) if the parity cost there is known. Here is a derivation using velocity scaling, in the spirit of the underdamped kinetic-activity uncertainty relation. Write $`b=F-\gamma p`$ and use scale $`a`$ near one. Put
-
+Here is the proof. First apply the velocity-scaling information method of [Vu and Hasegawa](https://arxiv.org/abs/1901.05715). Put $`b=F-\gamma p`$, $`s=\nabla_p\log\rho`$. Near $`a=1`$ use the auxiliary stationary drift family
 
 ```math
-\rho_a=a^{-d}\rho(q,p/a),\quad
- b_a=a^2 b(q,p/a)+(a^{-1}-a^2)D(\nabla_p\log\rho)(q,p/a).
+\rho_a=a^{-d}\rho(q,p/a),\qquad
+ b_a=a^2 b(q,p/a)+(a^{-1}-a^2)D s(q,p/a).
 ```
 
+The position and momentum probability currents acquire factors $`a^{1-d}`$ and $`a^{2-d}`$ at the rescaled argument. Their divergences still sum to zero. The mean rate of the **line integral** scales by $`a`$. Its asymptotic variance rate at $`a=1`$ is $`v`$ by the bounded endpoint difference. No differentiability of a label-change functional in the sample path is needed.
 
-The stationary position and momentum probability currents scale by $`a^{1-d}`$ and $`a^{2-d}`$ at the rescaled argument. Their divergences therefore still sum to zero. The line-integral mean scales by $`a`$. The derivative of $`b_a`$ is $`R=2F-\gamma p-3D\nabla_p\log\rho`$ at one. Fisher information is a finite initial term plus $`t\langle |R|^2\rangle/(2D)`$ by the momentum drift change. Hence $`2j^2/v\le\langle |R|^2\rangle/D`$.
+Require finite initial Fisher information for $`\rho_a`$, differentiability of the path likelihood and the line-integral mean on each fixed window, with the usual drift-change score. For example it suffices that the initial density ratios and drift-change likelihoods be differentiable in mean square with the resulting score, as follows under local exponential moment bounds on the perturbation and its derivatives. The drift derivative at one is $`R=2F-\gamma p-3Ds`$. The score is the initial log-density derivative plus the martingale $`\int_0^t R\cdot dW/\sqrt{2D}`$, orthogonal to the initial term. Cauchy–Schwarz on the covariance of the line integral with this score, followed by division by $`t^2`$ and passage to the limit, gives $`2j^2/v\le\langle |R|^2\rangle/D`$.
 
-Stationarity tested against $`\log\rho`$ and $`|p|^2/2`$ respectively gives $`D\langle|\nabla_p\log\rho|^2\rangle=\gamma d`$ and $`\langle F\cdot p\rangle=\gamma\langle|p|^2\rangle-dD`$. With the single-bath local detailed balance convention $`\sigma=\langle F\cdot p\rangle/T\ge0`$. Expanding the square using momentum integration by parts now gives
-
+Stationarity tested against $`\log\rho`$, $`|p|^2/2`$ and $`p`$ gives
 
 ```math
-\langle|R|^2\rangle/D=\sigma+
- 4\langle|F|^2\rangle/D-4\gamma\langle F\cdot p\rangle/D+4\gamma d,
+D\langle|s|^2\rangle=\gamma d,\qquad
+ \langle F\cdot p\rangle=\gamma\langle|p|^2\rangle-dD,\qquad
+ \bar F=\gamma\langle p\rangle .
 ```
 
+The first identity follows by integrating the transport terms by parts, using phase-space drift divergence $`-\gamma d`$. Also $`\langle p\cdot s\rangle=-d`$ and $`\langle F\cdot s\rangle=0`$. Thus
 
-proving (4) and also giving a tighter correction if the work is known. The ordinary drift perturbation of Section 3 is generally unavailable in the noiseless position coordinate. No universal uncorrected inertial (3) is presumed.
+```math
+\sigma=\frac{\langle|\gamma p+Ds|^2\rangle}{D}
+ =\frac{|\bar F|^2}{D}+\sigma_{\rm res},\qquad
+ \sigma_{\rm res}=\frac{\langle|\gamma(p-\langle p\rangle)+Ds|^2\rangle}{D}\ge0 .
+```
 
-For a check, use constant force on a ring of length $`L`$ with at least three ordered milestones, counting one adjacent pair. This differs from unwrapped displacement divided by $`L`$ by bounded terms. The stationary velocity has mean $`F/\gamma`$ and covariance $`T e^{-\gamma |s|}`$. Integration gives $`j=F/(\gamma L)`$ and $`v=2T/(\gamma L^2)`$, so $`\sigma=F^2/(\gamma T)=2j^2/v`$ exactly in this case.
+Keeping the work cross term **with its sign**, the information is exactly
+
+```math
+\begin{aligned}
+ \frac{\langle|R|^2\rangle}{D}
+ &=-3\sigma+4\langle |F|^2\rangle/D+4\gamma d\\
+ &=\sigma+4C/D+4\gamma d-4\sigma_{\rm res}.
+ \end{aligned}
+```
+
+Dropping only the final nonpositive term proves (4). The earlier version with the **uncentered** force square subtracted in (4) was vacuous, since the first line would force its bracket to be at most $`-3\sigma`$. I withdraw it and the inference based on treating the work as a tighter lower-bound correction. The new step is to charge the *mean* force square against a nonnegative part of the very entropy being bounded.
+
+### 5.2 An uncorrected long-time class
+
+Write $`q=(x,y)`$ with $`x`$ a circle of length $`L`$ and $`y`$ the remaining periodic coordinates. Let $`F=(f(y),G(y))`$, including the possibility of no transverse coordinates. Use independent noise components and a stationary nonanticipating process. The $`y`$ dynamics is autonomous and the force is independent of $`x`$. Suppose the current differs from unwrapped $`x`$ displacement divided by $`L`$ by bounded endpoints, as with a single adjacent pair among at least three cyclically ordered strips across the entire transverse space. One can count net turns at a cut between that pair. Backtracking inside a gap cancels, and any discrepancy at the two window ends is bounded. No assumptions on the label waiting laws are needed.
+
+Integrating the $`x`$ momentum equation gives
+
+```math
+\gamma(x_t-x_0)=\int_0^t f(y_s)ds+\sqrt{2D}\,W^x_t-(p^x_t-p^x_0)
+```
+
+on the lift. The first two terms have zero covariance by autonomy and independent future noise. The last has bounded second moment. For finite $`v`$ this implies
+
+```math
+j=\langle f\rangle/(\gamma L),\qquad
+ v=\frac{2D+\lim_{t\to\infty}t^{-1}{\rm Var}\int_0^t f(y_s)ds}{\gamma^2L^2}
+ \ge\frac{2T}{\gamma L^2}.
+```
+
+In fact adding back a bounded-in-$`L^2`$ term does not change a finite limiting variance rate. Consequently
+
+```math
+\boxed{\displaystyle 2j^2/v\le\langle f\rangle^2/D\le\sigma .}
+```
+
+This result uses the stationary entropy decomposition, without the auxiliary likelihood hypothesis. A constant force $`f`$ on a ring attains equality, since $`j=f/(\gamma L)`$, $`v=2T/(\gamma L^2)`$ and $`\sigma=f^2/(\gamma T)`$. Any prescribed $`j,v`$ with $`v>0`$ is realized by choosing $`\gamma,L`$ positive, $`T=v\gamma L^2/2`$ and $`f=j\gamma L`$. Thus the record-only bound is sharp in this inertial class as well. This is not an assertion for general inertial currents.
+
+### 5.3 Driven shear with nonconstant force
+
+Take $`d=2`$, $`\gamma=T=L=1`$, transverse period $`2\pi`$, $`G=0`$, $`f(y)=5+\cos y`$ and three ordered vertical strips. Use stationary transverse motion, uniform $`y`$ independent of its unit-variance Ornstein–Uhlenbeck velocity at equal time. The longitudinal stationary velocity is the OU convolution of $`f`$ plus an independent unit-variance OU process. An independent uniform initial $`x`$ gives the stationary lift modulo one. Then $`j=5`$, $`C=1/2`$ and the stationary covariance of $`\cos y`$ at lag $`u\ge0`$ is $`g(u)/2`$ with
+
+```math
+g(u)=\exp[-u+1-e^{-u}].
+```
+
+Indeed the variance of the Gaussian transverse displacement is $`2(u-1+e^{-u})`$. Uniform initial phase kills the sum-frequency term in the cosine product. Hence
+
+```math
+v=2+\int_0^\infty g(u)du=1+\mathrm e,\qquad
+ \sigma=25+\tfrac12\int_0^\infty e^{-u}g(u)du=25+(\mathrm e-2)/2 ,
+```
+
+using $`s=e^{-u}`$. The work calculation uses the causal convolution of the force in the stationary longitudinal velocity. Thus the new (4) gives **$`50/(1+\mathrm e)-10>3.44`$**, verified here directly from the stationary solution. Even the range estimate $`C\le1`$ gives a strictly positive bound. Section 5.2 gives $`50/(1+\mathrm e)`$ without a correction. This also shows that (4) can lose precision when more structure is known.
+
+For completeness, the smooth-drift likelihood conditions can be checked here using the stationary representation. Conditional on current $`y,p^y`$, the past $`y`$ at lag $`u`$ equals $`y-(1-e^{-u})p^y`$ plus a centered Gaussian process independent of those current values, modulo $`2\pi`$. This follows by reversing the stationary scalar OU velocity and integrating it, since uniform $`y`$ is independent of the entire velocity history. The conditional density of $`p^x`$ is a unit Gaussian mixture with centers $`5+\int_0^\infty e^{-u}\cos y_{-u}\,du`$ in $`[4,6]`$, with uniformly bounded derivatives of each center in $`y,p^y`$. Thus the momentum score grows at most linearly and its first derivatives at most quadratically, by differentiating the mixture and dividing by its density. The stationary momentum tails are Gaussian up to bounded shifts. On each fixed time interval the velocity supremum has a Gaussian tail by the explicit OU solution with bounded forcing (or a time change of the OU martingale). The drift difference $`b_a-b`$ is bounded by a constant times $`|a-1|(1+|p|)`$ directly from its formula. These estimates ensure the stochastic exponential has bounded fourth moment locally at one by the exponential martingale inequality and Cauchy–Schwarz. Difference quotients converge in mean square by the stochastic integral equation for this likelihood, the derivative growth bound and Hölder's inequality, taking the neighborhood smaller for higher finite moments as needed. The initial ratios have the same differentiability by the Gaussian mixture bounds.
 
 ## Relation to previous work
 
-The perspective and review listed in the README motivate the kinetic-hysteresis obstruction. The semi-Markov and Markov-jump milestoning papers there address specific waiting structures. The microscopic current bound, the exchange-fluctuation bound and the velocity-scaling method are prior tools. The additional steps here are the one-entrance comparison, the marked-excursion estimate with a **record** clock penalty, the placement criterion and the fixed-precision sharp family retaining hidden memory. The inertial caveat is consistent with the pendulum-clock counterexample for general currents.
+The perspective and review listed in the README motivate the kinetic-hysteresis obstruction. The semi-Markov and Markov-jump milestoning papers there address specific waiting structures. The microscopic current bound, the exchange-fluctuation bound and the velocity-scaling method are prior tools. The additional steps here are the one-entrance comparison, the marked-excursion estimate with a **record** clock penalty, the placement criterion and the fixed-precision sharp family retaining hidden memory. For broader underdamped precision estimates with local velocity data see [Dechant](https://arxiv.org/abs/2202.10696). I use the velocity scaling from the earlier work, with the centered-force entropy decomposition for (4). The proof in Section 5.2 instead uses the independent noise along a translation direction. Neither asserts an unqualified underdamped bound, as stressed by the pendulum-clock counterexample for general currents.
 
 ## Contributor
 
