@@ -5,3 +5,9 @@
 (2, 0, 1) [64, 176, 480]
 (2, 1, 0) [64, 176, 480]
 all six attachment orders, all matrix units and 64 classical choices passed
+forward operator rule accepts all six cyclic orders
+both orders reject the closed two-cycle on the second step
+A first dimension of allowed operator algebra 4
+B first dimension of allowed operator algebra 4
+controlled flip dimension of allowed operator algebra 1
+switch commutant dimension 8 and conditional B-input extraction verified

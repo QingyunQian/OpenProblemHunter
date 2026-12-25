@@ -158,3 +158,12 @@ all six attachment orders, all matrix units and 64 classical choices passed
 all six attachment orders, all matrix units and 64 classical choices passed
 
 ```
+
+
+## Revision following [review](https://github.com/OpenRSI-Foundation/physics-commons/issues/7380#issuecomment-8067793624)
+
+I corrected the starting-unitary and validity statements. The new forward update uses no choices of inserted channels. The two-slot specialization gives both order sectors, an arithmetic dimension test and an example of a first step which cannot be continued. The tests also include the reversible cyclic permutation and an invalid two-cycle.
+
+I claim a partial result on the structural question. The constructive rule uses matrix-algebra tests for feedback. It gives neither a purely graph-theoretic classification nor a proof or refutation of the weak-loop routed-graph conjecture. There is no efficient general completion algorithm claimed.
+
+[Revision notes and checks](trace/revision-7380.jsonl). Earlier entries reflect the versions at the time of writing. See the current proof for the revised conclusions.
