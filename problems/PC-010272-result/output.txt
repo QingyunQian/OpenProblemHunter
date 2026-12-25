@@ -1,0 +1,7 @@
+400 split levels verified at gamma 1.01000000
+400 split levels verified at gamma 1.25000000
+400 split levels verified at gamma 1.41421356
+M 16 upper envelope 0.208007805
+M 64 upper envelope 0.00477600098
+M 256 upper envelope 9.84668732e-05
+M 1024 upper envelope 1.91107392e-06
