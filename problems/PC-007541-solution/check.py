@@ -43,3 +43,8 @@ assert 3*d.subs(z,1)==1
 assert s.simplify(4/s.sqrt(6)*3*s.sqrt(6)/4*d.subs(z,s.Rational(3,2)))==-2
 print("reference moment polynomial",s.factor(P0))
 print("all exact identities verified")
+
+# The constructive strengthening uses only the standard library.
+import runpy
+from pathlib import Path
+runpy.run_path(str(Path(__file__).resolve().with_name("layers.py")),run_name="__main__")

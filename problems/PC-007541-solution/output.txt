@@ -2,3 +2,9 @@ target moments [1/10, 0, -2]
 margin 2*y**4 - 3*y**2 + 99 Hurwitz determinant 40
 reference moment polynomial -(z - 1)*(2*z - 3)*(2*z - 1)/3
 all exact identities verified
+7 b = [384, -4896, 16704, -27552, 23040, -7680]
+small and large y certified
+positive real part > 1/8 on [1/4,24], M 12775 segments 3951
+t in 0 1/6 M 9433 segments 9061 winding 1
+t in 1/6 1 M 20221 segments 3002 winding 1
+minimal maximum index: 5

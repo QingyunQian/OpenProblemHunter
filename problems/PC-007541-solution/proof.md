@@ -1,191 +1,210 @@
-# A stable finite-layer mean in four spacetime dimensions
+# Sharp maximum layer for the four-dimensional mean
 
-**Answer.** Yes. Real finite-layer coefficients exist for which the mean symbol has the required infrared normalization and no extra zeros anywhere on the physical sheet, including its two cut edges. I give an existence proof with a terminating selection rule. There is no bound on the smallest number of layers claimed here. The stability in question is plane-wave stability of the sprinkling mean.
-
-The construction uses an auxiliary kernel with a simple rational Laplace transform. Three moments are kept **exactly** zero during approximation. This is important for controlling the spectrum uniformly all the way down to the double zero in the square-root variable.
-
-## 1. Transform of the layer weights
-
-Use the conventions of Aslanbeigi, Saravani and Sorkin [1], Eqs. (3.1)–(3.6), with signature $`(-+++)`$. Put $`C=\pi/24`$, $`Z=p\cdot p/\sqrt\rho`$, $`t=\sqrt Z`$ with $`\Re t>0`$, and use $`x`$ for the square of the timelike proper distance in sprinkling units (lengths multiplied by $`\rho^{1/4}`$). For coefficients on layers $`0,\ldots,N`$, define
-
+**Theorem.** In the indexing and normalization of [Aslanbeigi, Saravani and Sorkin](https://arxiv.org/abs/1403.1622), use
 
 ```math
-f(x)=e^{-Cx^2}\sum_{n=0}^N b_n\frac{(Cx^2)^n}{n!},\qquad
-H_f(u)=2\pi\int_0^{u^2}(u^2-x)^{1/2}f(x)\,dx .
+\boxed{\ (a\,;\, b_0,b_1,b_2,b_3,b_4,b_5)=
+\frac{16}{29\sqrt6}(-7\,;\,8,-102,348,-574,480,-160).\ }       \tag{1}
+```
+
+The mean has the required massless limit. It has no additional symbol zero on the physical sheet or either lip of the cut. Conversely, **every** normalized real operator supported on indices $`0,\dots,4`$ has an unstable zero. Hence five is the smallest possible *largest layer index*. Zeros among the coefficients are allowed in the lower bound. This makes no claim about the smallest number of nonzero weights if larger indices may be skipped.
+
+The [first proof](existence.md) gives analytic existence independently of any computation. This strengthening gives usable weights and proves sharpness with a finite integer certificate. The certificate controls continuous intervals of frequencies and coefficients. Run `python3 -IB layers.py` with the standard library. It uses no floating-point arithmetic.
+
+![Positive boundary margin for the six-layer weights and two rectangles isolating unstable modes in the shorter family](cutoff.svg)
+
+The left panel illustrates the test of Section 2. The right panel shows the two contours for the nonnegative parameter range in Section 4. At each displayed sample, [figure.py](figure.py) also verifies winding one around a square centered on that point with half-side 0.0002. The limiting endpoint at one is included for the homotopy. All plotted values are illustrative. The certificate covers the full intervals.
+
+## 1. Scaling and infrared constraints
+
+Use signature $`(-+++)`$ and the dimensionless square-root momentum $`t=\sqrt{p\cdot p/\sqrt\rho}`$, $`\Re t>0`$. Define $`C=\pi/24`$, $`z=C^{-1/4}t`$ and scale the dimensionless symbol $`G`$ of the [first proof, Section 1](existence.md) by $`g(z)=C G(t)/(2\pi)`$. With $`r`$ the squared proper time in that proof times $`\sqrt C`$ and $`u`$ the elapsed time there times $`C^{1/4}`$, the formula becomes
+
+```math
+\begin{split}
+f(r)&=e^{-r^2}\sum_{n=0}^N b_n r^{2n}/n!,\qquad
+H(u)=\int_0^{u^2}\sqrt{u^2-r}\,f(r)\,dr,\\
+g(z)&=\frac{C a}{2\pi}+\int_0^\infty e^{-zu}H(u)\,du
+=\frac{C a}{2\pi}+\int_0^\infty \frac{\sqrt r}{z}K_1(z\sqrt r) f(r)\,dr .
+\end{split}                                                   \tag{2}
+```
+
+The last equality follows by integrating the inner Laplace integral by parts and putting $`u=\sqrt r\cosh v`$. Every $`z`$ with positive real part occurs, for example at $`p^0=i\rho^{1/4}C^{1/4}z`$ with spatial momentum zero. This is important for the lower bound.
+
+Write $`(l)_n=l(l+1)\cdots(l+n-1)`$ with $`(l)_0=1`$. Define
+
+```math
+P(l)=\sum b_n(l)_n/n!,\qquad
+\int_0^\infty r^j f(r)\,dr=\tfrac12\Gamma((j+1)/2)P((j+1)/2)\qquad(j>-1).
+```
+
+The $`1/z^2,\log z,z^2\log z`$ terms in (2) require, respectively,
+$`P(1/2)=P(1)=P(3/2)=0`$. The remaining constant term requires $`a=-3P'(1)`$. With these cancellations, put $`l=1+k/2`$ in each summand and write
+
+```math
+\begin{split}
+d_k&=\psi(l)-2\psi(k+1)-2\psi(k+2),\\
+g(z)&=\sum_{k=1}^\infty
+\frac{(z^2/4)^k\Gamma(l)}{16\,k!\,(k+1)!}
+\big\{P'(l)+[d_k+4\log(z/2)]P(l)\big\}.                         \tag{3}
+\end{split}
+```
+
+Indeed the leading term $`1/w`$ of $`K_1(w)`$ gives the pole. For the rest use [DLMF 10.31.1](https://dlmf.nist.gov/10.31#E1) with $`w=z\sqrt r`$ and differentiate the displayed moment integral in $`j`$ for the $`\log r`$ term. Before constant cancellation the sum starts at zero. Its $`k=0`$ term with $`P(1)=0`$ is $`P'(1)/16`$. Termwise integration is justified on compact subsets away from zero by the Gaussian and the absolute Bessel series, growing at most exponentially in $`\sqrt r`$ times powers and logarithms. The logarithm has the principal branch. The series continues to the nonzero imaginary axis by continuity. For $`k=1`$ the coefficient of $`z^2`$ is $`\sqrt\pi P'(3/2)/256`$, giving
+
+```math
+G(t)=\frac{3\sqrt6}{8}P'(3/2)t^2+o(|t|^2).
+```
+
+Thus $`P'(3/2)<0`$ is necessary, and fixing the scale gives coefficient $`-1`$.
+
+Factor the moment polynomial as
+
+```math
+P(l)=-64(l-1/2)(l-1)(l-3/2)Q(l).
+```
+
+For (1) use the **unscaled** $`Q(l)=1+(l-1)^2/7`$. This gives $`P'(1)=16`$, $`P'(3/2)=-232/7`$, $`a=-48`$ and
+
+```math
+7(b_0,\ldots,b_5)=(384,-4896,16704,-27552,23040,-7680).
+```
+
+These numbers follow by binomial inversion, $`b_n=\sum_{j=0}^n(-1)^j\binom nj P(-j)`$. Multiplying all weights by $`7/(87\sqrt6)`$ gives (1). In Sections 2 and 3 $`g`$ uses the unscaled weights.
+
+## 2. A sufficient boundary test and its error bound
+
+For any of our moment polynomials the first three moments of $`f`$ vanish. For $`v\ge0`$,
+
+```math
+\left|(1-v)_+^{1/2}-1+v/2+v^2/8\right|\le v^3 .
+```
+
+On $`[0,1]`$ the omitted binomial coefficients all have the same sign and their absolute sum is $`3/8`$. Above one use the polynomial. With $`v=r/u^2`$ this gives $`|H(u)|\le u^{-5}\int r^3|f|`$ for $`u\ge1`$. Below one use $`u\int |f|`$. In particular $`g`$ has two continuous derivatives up to the boundary, and
+
+```math
+\begin{split}
+|g''|&\le\int_0^\infty u^2 |H|\,du\le \tfrac14\int|f|+\tfrac12\int r^3 |f|\\
+&\le \sum_n\frac{|b_n|}{n!}\left[
+\frac{2(2n)!}{8\,4^n n!}+\frac{(n+1)!}{4}\right]<M ,
+\end{split}                                                    \tag{4}
+```
+
+where we used $`\sqrt\pi<2`$. Also $`g(z)\to -P'(1)/16`$ uniformly as $`|z|\to\infty`$ in the closed half-plane. Approximate $`H`$ in $`L^1`$ by step functions supported on bounded intervals and integrate those exponentials explicitly.
+
+For the proposed $`Q`$ define
+
+```math
+F(z)=-(1+z)^2\, g(z)/z^2.
+```
+
+It extends continuously to zero by (3) and tends to 1 at infinity. It will suffice to prove
+
+```math
+\Re F(iy)>1/8\qquad (y\ge0).                                  \tag{5}
+```
+
+Indeed the coefficients are real. The minimum principle on arbitrarily large right half-disks then gives $`\Re F>1/8`$ throughout, implying the theorem's upper bound. In particular this supplies the quantitative margin $`|g(z)|\ge |z|^2/(8|1+z|^2)`$.
+
+On a boundary segment the linear chord of a twice differentiable complex curve differs from the curve by at most the supremum of the absolute second derivative times the squared segment length divided by eight. This follows from the Dirichlet Green kernel of the second derivative, or by projecting onto the direction of the error and using scalar interpolation. By (3) and (4), $`|g'(z)|\le M|z|`$ and $`|g(z)|\le M|z|^2/2`$. The product rule gives
+
+```math
+|F''(iy)|\le M(1+8/y+8/y^2)\qquad (y>0).                        \tag{6}
 ```
 
 
-The dimensionless mean symbol is
+## 3. Three frequency ranges
 
-
-```math
-G_f(t)=\rho^{-1/2}g_\rho(p)=a+\int_0^\infty e^{-tu} H_f(u)\,du. \tag{1}
-```
-
-
-Indeed the probability of layer $`n`$ at a displacement is the Poisson weight with mean $`Cx^2`$. First take imaginary momentum along the time axis. With dimensionless time $`u`$ on the future cone of displacements and radial distance $`r`$, the wave factor is $`e^{-tu}`$, and $`4\pi r^2 dr`$ becomes $`-2\pi\sqrt{u^2-x}\,dx`$ under $`x=u^2-r^2`$. This proves (1) there. Real Lorentz covariance gives the whole open set of purely imaginary future timelike momenta. Both sides are holomorphic on the connected future tube, by exponential damping on compact subsets and the principal square root. They agree throughout by uniqueness on that totally real open patch. In the rest frame of the imaginary part, $`Z`$ can be real only when the real part of the time component vanishes, in which case $`Z>0`$. Thus an unstable wave would give a zero in $`\Re t>0`$.
-
-## 2. A model with a quantitative margin
-
-Consider
-
+**Small.** For $`0\le y\le1/4`$, write $`g(z)/z^2`$ from (3) through $`k=127`$ as
 
 ```math
-H_*(u)=e^{-u}u^3(5-u)/60,\qquad
-G_*(t)=\int_0^\infty(e^{-tu}-1)H_*(u)\,du
-=\frac1{10}\left(\frac{1+5t}{(1+t)^5}-1\right)
-=-\frac{t^2 p_3(t)}{10(1+t)^5},
+A(q)+B(q)\log(z/2),\qquad q=(z/24)^2 ,
 ```
 
-
-where $`p_3(t)=t^3+5t^2+10t+10`$. The moments of $`H_*`$ of orders $`0,1,2`$ are $`1/10,0,-2`$. All cubic roots are strictly on the left by the cubic Hurwitz criterion ($`5\cdot10>10`$). On the imaginary axis
-
+up to the error in Section 5. Use coefficients $`A_j,B_j`$ numbered from $`j=0`$, so $`B_0=0`$ and $`A_0<0`$. For $`j\ge1`$, $`|q|^j\le9216^{-j}`$ and $`|q^j\log(iy/2)|\le4\cdot9216^{-j}`$ since $`y^2(\log(2/y)+\pi/2)`$ is increasing here. Thus a lower bound for (5) is
 
 ```math
-|p_3(iy)|^2-|1+iy|^6=2y^4-3y^2+99>0.
+-\tfrac{15}{16} A_0-\tfrac{17}{16}
+\sum_{j=1}^{126} (|A_j|+4|B_j|)9216^{-j} -2^{-60}.
 ```
 
+`extremes` verifies that this exceeds $`1/8`$.
 
-The maximum modulus principle applied to $`(1+t)^3/p_3(t)`$ on growing right half-disks, using its limit one at infinity, gives
+**Intermediate.** On $`[1/4,24]`$ use (6) with $`M=12775`$ and a certified pointwise error $`2^{-60}`$ in the computed values of $`F`$. Starting with the full interval, bisect until the smaller endpoint real part minus the pointwise error and the chord bound exceeds $`1/8`$. Use the left endpoint in (6). `positive` verifies this with 3951 segments.
 
+**Large.** For $`y\ge24`$ rotate $`r`$ in the last integral of (2) to $`r=e^{-i\pi/4}s`$. One can first fix $`\pi/4\le\arg z<\pi/2`$. The Gaussian has modulus at most one on the sector, the integrand is bounded near zero, and the arcs at infinity vanish by the Bessel decay. On the rotated ray, $`\Re(z\sqrt r)\ge |z|\sqrt s\sin(\pi/8)>(3/8)|z|\sqrt s`$. By [DLMF 10.32.9](https://dlmf.nist.gov/10.32#E9), $`|K_1(w)|\le K_1(\Re w)`$ for $`\Re w>0`$. This also provides a majorant for passage to $`z=iy`$. Dropping the oscillatory Gaussian and integrating the positive majorant via [DLMF 10.43.19](https://dlmf.nist.gov/10.43#E19) gives
 
 ```math
-|G_*(t)|\ge\frac{|t|^2}{10|1+t|^2}\ge\frac1{40}\min(|t|^2,1)\qquad(\Re t\ge0). \tag{2}
+|g(iy)+1|\le\sum_{n=0}^5\frac{|b_n|\,2^{4n+2}(2n)!(2n+1)!}
+{n!\,y(3y/8)^{4n+3}}<\frac1{12}.
 ```
 
+The last comparison is rational at $`y=24`$ and improves thereafter. Hence
+$`\Re F(iy)\ge1-y^{-2}-(1+y^{-2})/12>1/8`$. This proves (5) on the whole ray.
 
-Write $`M_j(H)=\int_0^\infty u^j H(u)\,du`$ and $`\|H\|_Y=\int(1+u^2)|H(u)|du`$. Suppose a finite-layer kernel satisfies
+## 4. Why index 4 never suffices
 
+Suppose $`N\le4`$. Then $`Q`$ is at most affine and $`Q(3/2)>0`$ by the infrared normalization. If $`Q(1)<0`$, the symbol is negative on the positive real axis just to the right of zero and approaches $`-Q(1)>0`$ at infinity. This gives an unstable real zero. Otherwise, up to a positive factor, the remaining family is
 
 ```math
-M_1(H_f)=0,\qquad \|H_f-H_*\|_Y<1/100 . \tag{3}
+Q(l)=s+(1-3s)(l-1),\qquad 0\le s<1 .
 ```
 
+Indeed divide by $`Q(1)+2Q(3/2)`$ and take $`s`$ to be the resulting value at one. The endpoint $`s=1`$ is included only in the boundary tests. Let $`g_s`$ denote the symbol after the constant cancellation and before scale normalization. It is affine in $`s`$.
 
-Choose $`a=-M_0(H_f)`$. The difference of symbols is bounded by $`2\|H_f-H_*\|_Y`$ everywhere on the closed half-plane. By the vanishing first moment we can also replace $`e^{-tu}-1`$ in that difference by $`e^{-tu}-1+tu`$, whose modulus is at most $`|tu|^2/2`$ by the integral remainder. The smaller of these bounds is strictly below (2) at every $`t\ne0`$. Furthermore $`M_2(H_f)<0`$, and dominated convergence gives $`G_f(t)=M_2(H_f)t^2/2+o(|t|^2)`$ up to the boundary. Multiplying **all** coefficients including $`a`$ by $`-2/M_2(H_f)`$ now gives $`-Z+o(|Z|)`$ with no extra zero. The boundary values in (1) exist absolutely in $`u`$.
+The following table gives two counterclockwise rectangles in the **open** right half-plane. In each row the entire family indicated has winding number one about zero on that rectangle. Overlap of the two rows at $`1/6`$ is intentional. The rectangles can capture different zeros.
 
-## 3. Inverting the auxiliary kernel
+| $`s`$ interval | real range | imaginary range | derivative bound $`M`$ in (4) | accepted segments | winding |
+|---|---|---|---:|---:|---:|
+| $`[0,1/6]`$ | $`[1/4,6]`$ | $`[21/2,14]`$ | 9433 | 9061 | 1 |
+| $`[1/6,1]`$ | $`[1/4,4]`$ | $`[5,11]`$ | 20221 | 3002 | 1 |
 
-Let $`h(y)=H_*(\sqrt y)`$ and
-
+Here is the finite certificate for the table. Start with each edge and the two parameter endpoints. On an edge segment of length $`h`$, compute the four approximate image points $`p_j`$ at the two spatial and two parameter endpoints. Accept the segment if a single real two-vector $`n`$ verifies
 
 ```math
-f_*(x)=\frac1{\pi^2}\int_0^x\frac{h''(y)}{\sqrt{x-y}}\,dy .
+\min_j n\cdot p_j > (|n_1|+|n_2|)(2^{-60}+Mh^2/8).
 ```
 
+Otherwise bisect. A convenient choice uses the sum of the two normalized image directions at the first spatial endpoint. The implementation clears denominators and rounds lengths by integer square roots. Only the displayed exact inequality matters. In (4) take the larger endpoint bound. Affinity in $`s`$, the pointwise error and the chord estimate put **every** image point from this segment in the same open half-plane, as well as each corresponding polygonal chord of the approximate values.
 
-Here $`h(0)=h'(0)=0`$ and $`h''(y)=O(y^{-1/2})`$ at zero. Thus $`f_*`$ stays bounded near zero. Direct substitution, using
-$`\int_y^v (v-x)^{1/2}(x-y)^{-1/2}dx=(\pi/2)(v-y)`$,
-gives $`H_{f_*}(\sqrt v)=\int_0^v(v-y)h''(y)dy=h(v)`$. Absolute integrability on finite triangles justifies the interchange.
+Consequently the winding is constant in $`s`$, and at the first parameter endpoint straight interpolation from the true curve to the approximate polygon preserves winding. `rectangle` counts the signed crossings of the positive real ray on this polygon, using the half-open convention at vertices. This proves the table. The argument principle now supplies a zero of $`g_s`$ inside the rectangle for every allowed $`s`$, proving the lower bound. The conjugate zero is present as well.
 
-At infinity $`f_*(x)=O(x^{-7/2})`$. In fact
+## 5. Reproducing and auditing the integer certificate
 
+The following details specify all analytic errors behind [layers.py](layers.py). All its decisions use integer or rational inequalities. No correctness assumption about a floating-point transcendental function or a root finder is needed.
+
+**Series.** All nodes have $`1/4\le|z|\le24`$ in the closed first quadrant. For the tables the omitted terms of $`g/z^2`$ in (3) start at $`k=128`$. On this range $`|\log(z/2)|<4`$. In the small-$`y`$ test the same bound works for the product with $`(z/24)^{2k-2}`$ by Section 3. For $`k\ge128`$ the four polynomials used in the tests have $`|P(l)|,|P'(l)|\le k^6`$ directly from their factors. Also $`|d_k|\le10k`$ by the integer and half-integer harmonic sums below. Thus the absolute omitted term of $`g/z^2`$ is bounded by
 
 ```math
-\int_0^\infty y^j h''(y)dy=0\quad(j=0,1,2).
+k^7\frac{\Gamma(1+k/2)\,144^k}{k!\,(k+1)!}.
 ```
 
-
-For the first two this follows from the boundary data. For the last, integrating by parts twice gives $`2\int h(y)dy=4M_1(H_*)=0`$. On $`y\le x/2`$ expand $`(x-y)^{-1/2}`$ through degree two in $`y/x`$, with remainder bounded by a constant times $`x^{-7/2}y^3`$. The missing tails of the three moments and the integral over $`x/2<y<x`$ are exponentially small in $`\sqrt x`$ times polynomial factors. This proves the estimate. In particular
-
+The first bound is below $`10^{-50}`$ as checked by factorials. The ratio is at most
 
 ```math
-f_*\in X=L^1((0,\infty),(1+x^{9/4})\,dx).
+(1+1/k)^7\frac{144\sqrt{1+k/2}}{(k+1)(k+2)}<1/8,
 ```
 
+by Cauchy–Schwarz on the gamma integral. The expression decreases here. In particular the entire omitted sum is below $`10^{-48}`$.
 
-## 4. Why three cancellations suffice
-
-Put $`m_j(f)=\int_0^\infty x^j f(x)dx`$, $`j=0,1,2`$. They are continuous on $`X`$. For all $`v\ge0`$,
-
+**Elementary constants.** In `constants`, $`T=2^{480}`$. `series` evaluates $`\arctan x`$ or $`\operatorname{arctanh}x`$ by backward recurrence for $`0\le x\le1/2`$. At either precision used, the first neglected geometric tail is less than one unit of the last place. Each step incurs less than two units from the two integer divisions, propagated with factor at most $`1/4`$ per step. With the last multiplication the total is below six units. Use Machin's identity $`16\arctan(1/5)-4\arctan(1/239)`$, $`\log 2=2\operatorname{arctanh}(1/3)`$, and an integer square root for $`\sqrt\pi`$. For Euler's constant use
 
 ```math
-\left|(1-v)_+^{1/2}-1+v/2+v^2/8\right|\le C_0 v^{9/4}
+\gamma=\sum_{j=1}^{2048}\frac{(-1)^{j-1}512^j}{j\,j!}-9\log 2-E_1(512)+R.
 ```
 
+Here $`0<E_1(512)<2^{-512}`$ and the alternating tail $`|R|<1/T`$ by the checked factorial inequality. See [DLMF 6.2.4](https://dlmf.nist.gov/6.2#E4) and [6.6](https://dlmf.nist.gov/6.6). Even allowing one unit per summed term, the four rational approximations have individual errors less than $`1/U`$ with $`U=2^{384}`$.
 
-with a fixed finite $`C_0`$, by Taylor expansion near zero, continuity on compact intervals and quadratic growth at infinity. Consequently
+**Coefficients.** Write $`H_j^{(1)}=\sum_{i=1}^j1/i`$. Use $`\psi(m+1)=H_m^{(1)}-\gamma`$ and $`\psi(m+1/2)=2H_{2m}^{(1)}-H_m^{(1)}-2\log 2-\gamma`$, with the usual half-integer gamma formula (see [DLMF 5.4](https://dlmf.nist.gov/5.4)). In `table` the factor multiplying the gamma and bracket in coefficient $`j=k-1`$ of $`g/z^2`$ is $`144^{k-1}/(64\,k!\,(k+1)!)`$. The uncertainty in $`d_k`$ is at most $`5/U`$. Evaluate the corners of the resulting two-factor interval for the bracket and the possible $`\sqrt\pi`$. This verifies coefficient errors at most $`2/S`$ on the grid $`S=2^{200}`$.
 
+**Nodes.** A point is $`(x+iy)/D`$ for integers $`x,y`$ and $`D=2^{24}`$. For the real log in `loghalf` reduce $`|z/2|^2=2^e r`$ to $`1\le r<2`$ and use $`\log r=2\operatorname{arctanh}((r-1)/(r+1))`$. For the argument reduce the tangent to $`[0,1]`$ by complement and use $`\pi/4-\arctan((1-v)/(1+v))`$ for $`v>1/2`$. The same series bound as above with $`S`$ in place of $`T`$, including the rounding of constants and $`|e|\le7`$, gives absolute complex error below $`64/S`$.
 
-```math
-H_f(u)=2\pi\left(um_0-\frac{m_1}{2u}-\frac{m_2}{8u^3}\right)
- + O(\|f\|_X u^{-7/2}) \qquad (u\ge1).
-```
+Both Horner evaluations at $`q=(z/24)^2`$ use exact rational $`q`$, with each component rounded down on the grid after multiplication. Since $`|q|\le1`$, coefficient and rounding errors accumulate to less than $`600/S`$ per polynomial. The stored coefficients for $`B`$ have absolute sum below $`2^{100}`$ in unscaled units, checked in `table`. Thus the log product, the series error and all rounding, even after multiplication by $`z^2`$ or $`-(1+z)^2`$ of modulus at most 625, cost less than $`2^{-60}`$ in absolute complex error. This is the allowance used in every comparison.
 
+**Second implementation.** [balls.py](balls.py) checks the compact intervals independently with 360-bit ball arithmetic in [python-flint](https://python-flint.readthedocs.io/en/latest/acb.html). It integrates the individual layers in (3) using $`\Gamma(l+n)`$ and $`\psi(l+n)`$, and uses $`g/z^2`$ for the winding test (the factor $`z^2`$ has zero winding on either rectangle). On $`z=c+dw`$, $`-1\le w\le1`$, it composes both polynomials exactly up to ball errors, then expands the logarithm through order 48 with remainder bounded by $`r^{49}/(49(1-r))`$, $`r=|d/c|<1/3`$. The sum of the absolute nonconstant coefficients bounds variation. The allowance for the infinite series is $`10^{-44}`$ before any prefactor. The same half-plane separation permits summing principal argument increments. This implementation uses 39, 24 and 53 segments respectively and confirms both windings. The [integer certificate](layers.py) is sufficient on its own.
 
-Since $`H_{f_*}=H_*`$ decays exponentially, each of the three moments of $`f_*`$ vanishes successively. On the subspace $`X_0=\bigcap_{j=0}^2\ker m_j`$, $`f\mapsto H_f`$ is bounded into $`Y`$, by the displayed tail and $`|H_f(u)|\le 2\pi u\|f\|_X`$ below one.
+## Scope
 
-On this same subspace $`M_1(H_f)=0`$ **automatically**. Integrate to a finite $`R`$ before interchanging,
-
-
-```math
-\int_0^R u H_f(u)du=\frac{2\pi}{3}\int_0^\infty (R^2-x)_+^{3/2} f(x)dx .
-```
-
-
-Subtract $`R^3-3Rx/2`$ inside the integral. The remainder is bounded by a constant times $`x^2/R`$, since $`(1-v)_+^{3/2}-1+3v/2=O(v^2)`$ uniformly for $`v\ge0`$. The result tends to zero. This step prevents a spurious term proportional to $`\sqrt Z`$.
-
-## 5. Density with exact cancellations
-
-The finite spans of $`e^{-Cx^2}x^{2n}`$ are dense in $`X`$. To see this, any continuous functional annihilating their union is represented by a bounded $`b(x)`$ against the weight of $`X`$. The finite complex measure
-
-
-```math
-d\nu=b(x)(1+x^{9/4})e^{-Cx^2}\,dx
-```
-
-
-has zero even moments. Its cosine transform is entire by the Gaussian and has all Taylor coefficients zero, so vanishes identically. Fourier uniqueness for the even extension implies $`\nu=0`$. This proves density by duality.
-
-The approximants can be kept in $`X_0`$. In the layer basis set
-
-
-```math
-P(z)=\sum_{n=0}^N b_n\frac{(z)_n}{n!},\qquad
-m_j(f)=\frac{\Gamma(z_j)}{2C^{z_j}}P(z_j),\qquad z_j=(j+1)/2 ,
-```
-
-
-where $`(z)_n`$ is the rising factorial. This follows by substituting $`Cx^2`$ in the integral. The first three basis functions map invertibly to the three moments because evaluation of quadratics at three distinct nodes is invertible. For any sequence approaching $`f_*`$ in $`X`$, correct these three coefficients to set the moments exactly to zero. The corrections tend to zero, since the three moments converge to zero. The corrected finite-layer functions converge in $`X_0`$, and their images converge in $`Y`$ by Section 4. In particular (3) holds at some **finite** degree. Sections 1 and 2 finish the proof.
-
-## 6. A finite selection rule and conversion to the original coefficients
-
-Here is one way to specify the coefficients without an unknown convergence rate. It may be expensive.
-
-1. Enumerate polynomials $`P(z)=(z-1/2)(z-1)(z-3/2)Q(z)`$ with rational $`Q`$, by increasing bounds on degree, numerator magnitude and positive denominators. Expand in the rising factorial basis above. The moment cancellations hold exactly. This enumeration is still dense among the corrected approximants, by rational approximation of the quotient at each fixed degree.
-2. Test (3) with successively more accurate upper bounds for the $`Y`$ distance, dovetailing candidates so equality or a failed test never blocks the search. Return the first strict success. The search terminates by density and the strict margin.
-3. Set $`a=-3P'(1)`$, then multiply $`a`$ and every $`b_n`$ by $`-2/[(3\sqrt6/4)P'(3/2)]`$.
-
-For clarity the test in step 2 needs only integrals with effective tail bounds. One may use $`C_0=10`$ above (Taylor on $`[0,1/2]`$, elementary bounds on $`[1/2,1]`$ and $`[1,\infty)`$). For $`R\ge1`$ a tail bound for $`H_f`$ in $`Y`$ is $`20\pi\|f\|_X[(2/5)R^{-5/2}+2R^{-1/2}]`$, with $`\|f\|_X`$ bounded by summing absolute layer coefficients times the two gamma integrals for $`j=0,9/4`$. The target has an elementary exponential tail. On a compact interval use
-$`H_f(u)=4\pi u^3\int_0^1 v^2 f(u^2(1-v^2))dv`$.
-This has a smooth integrand on a rectangle. Interval Riemann sums with increasing precision converge there, including after the outer absolute value. Thus each strict success can be detected using finite operations.
-
-For step 3, at a finite upper cutoff $`R`$ the inner primitives for $`M_0,M_2`$, from $`\sqrt x`$ to $`R`$, with $`A=\sqrt{R^2-x}`$, $`L=\log((R+A)/\sqrt x)`$, are respectively
-
-
-```math
-(RA-xL)/2,\qquad [RA(2R^2-x)-x^2 L]/8 .
-```
-
-
-Expanding for $`x\le R^2/2`$ and using Gaussian decay beyond that, all polynomial terms up to degree two in $`x`$, including their $`\log R`$ coefficients, drop out. Remainders after the constant-order terms vanish by Gaussian integrability. What remains is
-
-
-```math
-M_0=\frac\pi2\int x\log x\, f(x)dx=3P'(1),\qquad
-M_2=\frac\pi8\int x^2\log x\,f(x)dx=\frac{3\sqrt6}{4}P'(3/2).
-```
-
-
-The last equalities differentiate the gamma integral, using the roots of $`P`$. This also checks the sign and scale against the standard four-layer coefficients in [1]. Those coefficients are used only for the normalization check.
-
-## Scope and references
-
-The argument gives existence and a terminating specification, not a short list of optimized weights. It concerns the exact expectation at any fixed sprinkling density, not fluctuations of an individual random realization, stability for arbitrary boundary data, or positivity of a quantized propagator. `check.py` independently verifies algebraic constants, the cubic margin, the primitive identities and layer convention. The existence proof is analytic and requires no numerical root-count extrapolation.
-
-1. [Aslanbeigi, Saravani and Sorkin, *Generalized Causal Set d'Alembertians*](https://arxiv.org/abs/1403.1622), especially Sections 3.1–3.2 and 3.5.
-2. [Surya, *The causal set approach to quantum gravity*](https://arxiv.org/abs/1903.11544), discussion of the stability question.
-3. [Saravani and Aslanbeigi, *Dark Matter From Spacetime Nonlocality*](https://arxiv.org/abs/1502.01655), related continuum stability criteria. Here the approximating kernels stay in the finite-layer class.
+Equation (1) concerns the sprinkling mean and plane waves with the standard retarded prescription. The proof does not control a typical discrete realization, spectral positivity after quantization, or solutions with arbitrary boundary data. The six-layer example and the exclusion of all smaller maximum indices strengthen the earlier existence result in this same submission.
 
 ## Contributor
 
