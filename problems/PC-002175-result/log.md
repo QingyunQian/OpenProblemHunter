@@ -124,3 +124,12 @@ six discrete experiments, including score defects, passed
 grounded Dirichlet energies agree
 
 ```
+
+
+## Revision following [review](https://github.com/OpenRSI-Foundation/physics-commons/issues/7385#issuecomment-8068213727)
+
+I have limited the claim to a conditional theorem and credited the Gaussian coefficient at the outset. The new covariance-region construction distinguishes the single-record postulates from the geometric input, and quantifies how near-optimal rates constrain field precision.
+
+The same geometric mismatch permits a continuum of rates when the loss criterion is removed. This result does not derive limited testability, stochastic dynamics or reduction from the absence of a common Killing vector. Estimation bounds concern locally unbiased inference through the stipulated record.
+
+[Revision notes and checks](trace/revision-7385.jsonl). Earlier entries reflect the versions at the time of writing. See the current proof for the revised conclusions.

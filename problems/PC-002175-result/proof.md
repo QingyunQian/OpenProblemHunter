@@ -1,8 +1,8 @@
-# A score identity linking free-fall mismatch, field precision and gravitational dephasing
+# A conditional excess identity and sharp stability for single-record Newtonian meters
 
-A conditional compatibility theorem in a regularized Newtonian single-record framework. I specify the extra operational assumptions and separate the accessible record from the noise representing unconditional decoherence.
+**Partial result**. Partial, conditional result. The geometric free-fall mismatch supplies only $`E_\Delta`$. The rate and precision floor below require a single accessible classical field record, fresh locally unit-gain meters with real positive measurement amplitudes, the Newton-work phase and either least unconditional loss or saturation of the geometric lifetime in every resolved direction.
 
-At least disturbance, the energy of the acceleration mismatch fixes the branch dephasing rate to $`E_\Delta/\hbar`$. It also fixes the full field-readout covariance. A positive square measures the excess for a general differentiable meter, even with non-Gaussian outcomes and coupled modes.
+With those added postulates the rate is $`E_\Delta/\hbar`$ and the optimal potential-readout covariance is $`\hbar K/(2T)`$. The Gaussian monitoring model of [Tilloy and Diósi](https://arxiv.org/abs/1706.01856) already yields the rate with constant $`1/2`$ under least decoherence, as explained in [Diósi, Sec. IV.1](https://arxiv.org/pdf/2111.04604#page=3). The contribution here is a general-meter excess identity and its converse, a finite-outcome realization of every allowed covariance and score-information pair, and sharp stability bounds under approximate saturation.
 
 ## Geometry and the clock convention
 
@@ -46,11 +46,56 @@ Multiplying ticks at fixed total time gives exponential decay. Completing the sq
 
 It is important that the positive measurement and the work phase cannot be tuned independently once the accessible field is fixed. The equality condition for every pair spanning the resolved mode space is $`l=2y/\hbar`$ almost surely. On a smaller allowed difference space the condition applies to its projection. Calibration forces $`C=\hbar\,1/2`$ and $`J=2\,1/\hbar`$ on the resolved space in the equality case. The infimum is simultaneous in all directions. Gaussian shifts of covariance $`(\hbar/2)1`$ realize it. So do non-Gaussian meters, for example independent symmetric signs scaled by $`\sqrt{\hbar/2}`$ at zero, with exponential tilts proportional to $`\exp(2u\cdot y/\hbar)`$. The latter need only have unit response at zero. The score identity also controls departures from equality, since the excess in any direction is precisely its mean squared score defect divided by eight.
 
-## Testability
+## Exact region and a quantitative converse
+
+Work in finitely many resolved modes with the stated regularity and real amplitudes. This section uses the meter postulates, but does **not** impose least loss until the saturation step. Normalize the output and score by
+
+```math
+X=\sqrt{2/\hbar}\,y,\qquad Q=\sqrt{\hbar/2}\,l,\qquad
+ A=\mathbb E XX^t=2C/\hbar,\quad B=\mathbb E QQ^t=\hbar J/2.
+```
+
+The mean vectors vanish and $`\mathbb E XQ^t=I`$. The exact region achievable by these two matrices is
+
+```math
+A\succ0,\qquad B\succeq A^{-1}.
+```
+
+Indeed every direction must have strictly positive output variance by the cross identity. Subtracting the linear projection $`A^{-1}X`$ from $`Q`$ gives covariance $`B-A^{-1}`$. This is the information inequality, and its necessity alone does not guarantee that the proposed score is a function of the observed output.
+
+For sufficiency choose independent coordinates $`u_i`$ equal to $`0,\sqrt2,-\sqrt2`$ with probabilities $`1/2,1/4,1/4`$. Then $`z_i=u_i^2-1`$ have covariance identity and are orthogonal in expectation to every $`u_j`$. Take $`A=LL^t`$ for invertible $`L`$ and $`B-A^{-1}=RR^t`$. Set
+
+```math
+X=Lu,\qquad Q=L^{-t}u+Rz .
+```
+
+Now $`X`$ determines $`u`$ and hence $`Q`$. There is only one record. Restore dimensions and exponentially tilt the finite law of $`y`$ by $`\exp(\xi^t l(y))`$ divided by its normalizing sum. Its score at signal $`\xi=0`$ is exactly $`l`$, the derivative of the mean is identity there and all expansions are regular. This realizes every pair with at most $`3^n`$ outcomes in $`n`$ modes, including cases where the matrices do not commute. The normalized meter region is an exact statement about the local experiment, not its global gain for arbitrary finite signals.
+
+For $`d\ne0`$ the preceding excess formula becomes
+
+```math
+\frac{\Gamma(d)}{E_\Delta/\hbar}-1
+ =\frac{d^t(A+B-2I)d}{2\,d^td}.
+```
+
+Thus an upper ratio $`1+\epsilon`$ **for all directions** is equivalent to $`A+B\preceq2(1+\epsilon)I`$. It forces
+
+```math
+r_- I\preceq A,B\preceq r_+ I,\qquad
+ r_\pm=1+\epsilon\pm\sqrt{\epsilon(2+\epsilon)},\qquad r_-r_+=1.
+```
+
+Indeed $`A+A^{-1}\preceq2(1+\epsilon)I`$, and the swapped inequality follows by inverting the original positive-definite order. Solve the scalar quadratic for each eigenvalue. In addition $`0\preceq B-A^{-1}\preceq2\epsilon I`$ controls the nonlinear score component. Both endpoint constants are attained by $`A=r_\pm I,\ B=A^{-1}`$, and the residual bound by $`A=I,B=(1+2\epsilon)I`$. No common eigenbasis was assumed. A single measured branch pair cannot imply this full matrix conclusion.
+
+For locally unbiased stationary inference in the limiting experiment, the full-record information bound therefore guarantees covariance at least $`r_-\hbar I/(2T)`$ in source coordinates. The simple time average has covariance at most $`r_+\hbar I/(2T)`$. Multiplication on both sides by $`K^{1/2}`$ gives the corresponding potential bounds. These squeeze to the stated precision at saturation. The lower bound on estimator covariance and upper bound for this particular estimator have different quantifiers.
+
+Conversely, without a rate budget, $`A=aI,B=a^{-1}I`$ allows arbitrarily small output variance as $`a\downarrow0`$ at diverging cost in dephasing. The geometry alone leaves this freedom even in the calibrated class. This explicitly locates the independent physical input in the comparison.
+
+## Testability at exact saturation
 
 For a stationary source over time $`T`$ the integrated field record converges to drift $`Ts`$ with covariance $`TC`$ by the independent-increment central limit theorem. Finite moments give the Lindeberg condition. The same computation on disjoint subintervals yields the Brownian record. The whole tick record has information $`T J+o(1)`$ for $`s`$ since each derivative with respect to $`s`$ supplies $`\sqrt h`$. By the score covariance inequality every locally unbiased estimate has covariance at least $`(\hbar/2T)1`$ at saturation. The time average attains this bound in the limit. A probe whose data are obtained by processing this common field and adding independent noise cannot do better since its score is a conditional expectation of the record score. This is where the single-field postulate enters. Biased estimators are not covered by that particular variance claim.
 
-The potential time average therefore has covariance floor $`\hbar K/(2T)`$. To make the acceleration statement explicit in free space, average a unit component along $`e`$ with a spatial window $`w`$ normalized to integral one. Its optimal variance for estimating an arbitrary resolved field is
+At saturation the potential time average therefore has covariance floor $`\hbar K/(2T)`$. To make the acceleration statement explicit in free space, average a unit component along $`e`$ with a spatial window $`w`$ normalized to integral one. Its optimal variance for estimating an arbitrary resolved field is
 
 
 ```math

@@ -1,2 +1,3 @@
 six discrete experiments, including score defects, passed
 grounded Dirichlet energies agree
+nine-outcome coupled meter, all covariance blocks and sharp stability endpoints passed
