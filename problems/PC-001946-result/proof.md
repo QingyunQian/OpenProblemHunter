@@ -1,10 +1,10 @@
-# A finite-domain kinetic memory kernel with a passive open Maxwell realization
+# An orbital-response realization of a density-cell memory kernel with an open Maxwell port
 
-Construction and spectral prediction in linear orbital-free propagation. The reference metal is a time-reversal-invariant independent-particle ground state with self-consistent induced Maxwell field, in the electric longitudinal material subspace.
+Partial result reformulating an independent-particle response. An orbital-free construction of the kernel from the ground-state density alone remains open.
 
-An auxiliary oscillator resolvent gives a complex nonlocal kinetic potential directly on density cells. A Schur complement separates hidden kinetic poles from radiation. Even a lossless finite reference then has calculable scattering widths. I give the outgoing spectral equation and a two-line example with different widths.
+The matrices $`A,C,H`$ in $`K(z)`$ are built from occupied and empty orbitals and their gaps in the reference potential. A two-level example with chosen $`A=H=5,C=1`$ gives a leading small-source linewidth ratio 3:2. No far-field resonance spectrum of a finite metal has been computed from its ground-state density.
 
-## Construct from the density
+## Orbital construction after potential inversion
 
 Use atomic units for the electronic equations and consistently scaled electromagnetic units. A number-density perturbation is $`x`$ with the constant mode removed. On a finite real-space basis with cell-volume factors absorbed take $`B=-\nabla\cdot(n_0\nabla/m)>0`$ with zero normal current on the confining boundary. Keep connected active cells. In the continuum this is the longitudinal mass sum rule. For a finite orbital discretization use the actual double commutator mass matrix as described below.
 
@@ -39,9 +39,13 @@ For charge $`-e`$ choose polarization shapes $`Sx`$ satisfying $`\nabla\cdot Sx=
 
 The hidden coordinates eliminate to the stated kernel. The instantaneous mechanical energy of the undriven oscillator block is positive and its power input is $`\int E\cdot\partial_t(Ly)`$, exactly canceled in Poynting balance. Thus radiation has the damping sign. The far-field pattern is proportional to $`k^2(I-\hat r\hat r^T)\widehat{Ly}(k\hat r)`$, $`k=z/c`$. Compute peaks and half-power crossings from its squared norm or continue the matrix to outgoing poles with nonzero incident and observed residues. For isolated narrow poles use $`-2\Im z`$ for the leading full width. Dark poles need not appear.
 
-## A resolved prediction
+## Chosen two-level illustration
 
 In one bright cell coordinate and one hidden coordinate take $`A=H=5,C=1`$. This is the projection of equal normalized oscillator weights at gaps $`2,\sqrt6`$. For a smooth compact polarization distribution small compared with wavelength, scale the coupling by $`\sqrt{\delta}`$. Write $`g=L_0^T G L_0`$ for the unscaled port. The equation is $`(5-z^2)^2-1-\delta g(z)(5-z^2)=0`$. Each simple positive root $`\Omega`$ moves by $`-\delta g(\Omega)/(4\Omega)+O(\delta^2)`$. Both have nonzero bright overlap. In SI port normalization, integrating dipole flux over solid angle gives $`\Im g=k^3|\int L_0|^2/(6\pi\epsilon_0)`$ to leading size order (equate radiated power to $`\omega\Im g/2`$). Thus the linewidth ratio tends to $`6/4`$ in the weak-coupling, small-source limit. The real frequency shift follows from the same finite-volume Green integral. A static scalar stiffness would have only one positive material line. The example illustrates the algorithm without assigning a phenomenological linewidth to either line.
+
+## Sensitivity of the illustrative widths
+
+The orbital realization is exact for the specified independent-particle response. It does not make the determination of the response orbital free. To isolate what sets the 3:2 ratio, leave the bright and hidden diagonal entries equal to $`a>0`$ and let $`0<c<a`$ be their off-diagonal coupling. With equal bright residues the unperturbed positive roots are $`\sqrt{a\pm c}`$. For fixed nonzero splitting the same implicit differentiation gives the radiative widths proportional to $`\delta(a\pm c)`$ in the small-source limit. Their ratio is $`(a+c)/(a-c)`$, equal to 3:2 only at $`c/a=1/5`$. This derivation is nonuniform in the degenerate limit, where the hidden mode decouples. Assigning actual values requires orbitals and gaps of a chosen confined system or a separate density-to-response theory.
 
 ## Context and sources
 

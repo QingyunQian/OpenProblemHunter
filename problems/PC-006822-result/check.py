@@ -42,3 +42,10 @@ for n in (120,240,480):
 check(abs(p/u-1)<1e-4 and abs(m/v-1)<1e-4)
 check(abs(kernel(0,0,0)[0]-2/3)<1e-14 and kernel(0,0,0)[1]==0)
 check(abs(((p+.8*m)**2-(m+.8*p)**2)/.36-p*p+m*m)<1e-12)
+
+from math import sin,cos,sqrt,pi
+for B in (1.7,5.,100.):
+    cap=1/sqrt(B*B-1/.8**2)
+    v=max(abs(sin(pi*j/10000))/(B-abs(cos(pi*j/10000))/.8) for j in range(10001))
+    check(v<=cap+1.e-12 and cap-v<1.e-6)
+    print('background multiplier',B,'speed bound %.8f'%cap)

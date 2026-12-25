@@ -1,8 +1,8 @@
-# Retarded recoil of a relativistically moving, deforming two-lobe charge distribution
+# Cycle-integrated self four-force of a prescribed periodic two-lobe current
 
-A conserved timelike example and a localized reciprocity calculation of the period-integrated self four-force, with nonzero spatial recoil, an independent far-field check and a boosted laboratory prescription.
+Partial result for a period-integrated electromagnetic self-force with a fixed outer boundary in the mean rest frame. A time-resolved retarded force balanced against radiation and changing field momentum remains open.
 
-A phased pair of trilinear charge-displacement profiles gives normalized outward power and z momentum about 1.268815 and 0.552818. The volume scheme reaches relative discrepancy below 0.0001 for both on a 32-cell-per-axis grid per lobe. The impulse transforms as a four-vector.
+The dimensionless mean outgoing power and axial momentum are about 1.268815 and 0.552818 for the specified polarization profiles. These numbers are independent of the uniform static charge density. They persist even at arbitrarily small internal speeds as that density is raised. The laboratory impulse is obtained by a Lorentz transformation. There is no inferred dependence on a relativistically moving outer boundary.
 
 ## Source in a mean rest frame
 
@@ -58,8 +58,14 @@ where $`(a_x,a_y,a_z)=(a,b,c_0)`$ and sinc is unnormalized. This follows from th
 
 The rest-frame mechanical impulse is $`-2\pi p_0^2(U,0,0,Z)/(8\pi)`$. In the boosted frame replace $`(U,Z)`$ by $`\gamma(U+0.8Z,Z+0.8U)`$ for the corresponding spacetime cell. For a lab rate divide by the lab recurrence time $`2\pi\gamma`$ including the translation of the body. Periodicity permits sliding the time endpoints at each material-frame location to lab simultaneity planes. The emitted four-momentum transforms oppositely. Finally coinciding point lobes in quadrature give $`U=4/3,Z=0`$, the dipole power $`|\sqrt2 p_0|^2/(12\pi)`$, providing a normalization check.
 
+## Dependence on the static background
+
+For $`\rho_b=B P_0`$, $`B>\sqrt{1+a^{-2}}`$, the maximum possible local speed is bounded by $`1/\sqrt{B^2-a^{-2}}`$. Maximize $`|\sin t|/(B-a^{-1}|\cos t|)`$ over the phase of a lobe. This speed tends to zero at fixed polarization as $`B`$ increases. The stationary field does not radiate, and its cross terms with the monochromatic field have zero temporal mean. This explains why the quoted dimensionless numbers are independent of $`B`$.
+
+At an instant even the force of the oscillatory field on the uniform charge includes $`\rho_b\Re[e^{-it}\int_{\rm body}E_1\,d^3x]`$. It cannot be estimated from the mean recoil. With a fixed enclosing volume in this frame the mechanical force equals the surface integral of Maxwell stress minus the derivative of stored electromagnetic momentum. Only the latter's integral over a complete cycle vanishes automatically by periodicity. The benchmark has a fixed external shape and time-varying internal current. Boosting its cycle impulse supplies no independent speed-dependent material response.
+
 ## Context and sources
 
-Reid and collaborators motivate pairing source and observation contributions before evaluating singular kernels. I adapt this to a specified periodic retarded current with internal relativistic shear, derive the smooth pair kernel and compare against the independent transform of the continuous source. No prior Commons solution was found.
+[Reid et al., arXiv:1708.01985, Eqs. (9b)–(13)](https://arxiv.org/abs/1708.01985) already give the averaged force, cancellation by reciprocity and the nonsingular imaginary Green kernel including the short-distance limit. I apply that formula to the stated trilinear two-lobe current and compare its discretization with a separate continuous far-field transform. No prior Commons solution was found.
 
 [Problem card](https://openrsi.foundation/openrsi-physics/#commons/p/PC-6822) · [arXiv 1708.01985](https://arxiv.org/abs/1708.01985)

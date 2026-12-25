@@ -21,3 +21,14 @@ y=integrate(320,l,.4)
 check(all(a>0 and abs(a-b)<.0005 for a,b in zip(x,y)))
 check(integrate(16,0,0)==(0,0))
 print("stiffness %.6f recoil %.5f decoherence %.5f"%(2*l*l*f(.8),*y))
+
+from math import pi,cos,sin
+def dip(theta):
+    return 2+cos(theta)**2,cos(theta)*sin(theta)
+for i in range(33):
+    th=pi*i/32
+    h=1.e-5
+    grad=[(b-a)/(2*h) for a,b in zip(dip(th-h),dip(th+h))]
+    check(abs(sum(x*x for x in grad)-1)<1.e-8)
+check(abs(sum((v-w)**2 for v,w in zip(dip(0),dip(pi/2)))-1)<1.e-13)
+print("anisotropic point control for the perpendicular rotation and orthogonal axes checked")

@@ -1,1 +1,2 @@
 stiffness 4.626109 recoil 2.67136 decoherence 1.57837
+anisotropic point control for the perpendicular rotation and orthogonal axes checked

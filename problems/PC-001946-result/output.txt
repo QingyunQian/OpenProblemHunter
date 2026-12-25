@@ -1,2 +1,5 @@
 gap squared 4 width per unit dipole coefficient 2
 gap squared 6 width per unit dipole coefficient 3
+chosen entries and width ratio 5.0 1.0 1.500000
+chosen entries and width ratio 5.0 2.0 2.333333
+chosen entries and width ratio 9.0 1.0 1.250000

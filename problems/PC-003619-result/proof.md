@@ -1,8 +1,8 @@
-# Finite-noise detection with interfering poles and an absorption-limited Maxwell certificate
+# Conditional pole detection and material bounds for fixed optical readout
 
-Fixed unit-power illumination and one normalized transmission or reflection channel with an intensity-averaging passband. I treat reciprocal passive devices and a prescribed dielectric perturbation in a lossy region, also a separated lossless sensing region.
+Partial result for reciprocal passive devices and a fixed readout. The pole-sum test takes the background, residues, poles and parameter derivatives as inputs. Deriving them from Maxwell modes for a specific sensor remains open.
 
-The detection threshold is a finite root test on the coherent sum including its background, with a truncation error bracket. For an additive material perturbation on a region with loss floor $`l`$, the minimum change required is at least $`3\sigma/\int w\|\partial_p\epsilon\|_{\infty}/l`$ for every allowed geometry. A second bound uses design volume and source separation.
+The finite-change floor for a lossy perturbation requires positive loss throughout its support in both states. The second floor needs positive separation of sensing and design regions. Neither gives a universal positive floor for lossless contact or arbitrary shape change. The conditional coherent pole calculation brackets first threshold crossings including a given truncation budget.
 
 ## Measurement and modal test
 
@@ -54,7 +54,21 @@ This follows by treating the actual contrast polarization as a source. Reciproci
 
 Take the equal coherent combination of a through arm and two cascaded lossless all-pass factors $`(x-ia)/(x+ia)`$ with $`a=1,2`$, $`x=\omega-\omega_c-p`$. Its intensity is $`(x^2-2)^2/[(x^2+1)(x^2+4)]`$. The script integrates a finite symmetric passband, showing zero linear slope but a finite threshold for a passive two-pole response.
 
+## Index interpretation
+
+For one frequency and a scalar dielectric $`\epsilon=\epsilon_{\rm vac}(n+i k)^2`$ with $`n,k>0`$, keep the extinction $`k`$ fixed and change $`n`$ by $`d`$, with $`n+d>0`$. The exact two-state upper bound for the power change, before capping at one, is
+```math
+ \frac{|d|\sqrt{(2n+d)^2+4k^2}}{2k\sqrt{n(n+d)}} .
+```
+It follows by using both endpoint losses in the reciprocity estimate. For a threshold $`3\sigma`$ this yields the necessary inequality
+```math
+ d^2[(2n+d)^2+4k^2]\ge36\sigma^2 k^2 n(n+d).
+```
+At small change the leading detection floor is $`3\sigma k\,n/\sqrt{n^2+k^2}`$, hence approximately $`3\sigma k`$ for weak absorption. Changing only the real permittivity to first order at fixed imaginary permittivity instead gives the factor $`3\sigma k`$ directly using $`\delta\epsilon'=2\epsilon_{\rm vac} n d`$. This comparison quantifies the convention. The inequality alone need not be sharp and it cannot replace a mode computation for a concrete sensor.
+
 ## Context and sources
+
+[Skafte-Pedersen et al., Material Limitations on the Detection Limit in Refractometry](https://arxiv.org/abs/0912.1688) already obtain an absorption scale of the order of the extinction coefficient. The contribution here is a necessary finite-change bound for fixed normalized ports and a specified intensity threshold, with spectral weights, no isolated-resonance assumption and a separate bound under spatial separation.
 
 I use the fundamental-limits tutorial as context. Reciprocity and power conservation are standard ingredients. The increment is the common fixed-readout finite-change certificate including its spectral weighting, model error and separated sensing variant. I found no prior Commons solution.
 

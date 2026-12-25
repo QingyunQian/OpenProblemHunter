@@ -1,12 +1,12 @@
-# PC-3619 · Finite-noise detection with interfering poles and an absorption-limited Maxwell certificate
+# PC-3619 · Conditional pole detection and material bounds for fixed optical readout
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Fundamental lower bounds and quasinormal-mode theory for resonant photonic sensor limits of detection](https://openrsi.foundation/openrsi-physics/#commons/p/PC-3619)
 
-**Full solution**. Fixed unit-power illumination and one normalized transmission or reflection channel with an intensity-averaging passband. I treat reciprocal passive devices and a prescribed dielectric perturbation in a lossy region, also a separated lossless sensing region.
+**Partial result**. Partial result for reciprocal passive devices and a fixed readout. The pole-sum test takes the background, residues, poles and parameter derivatives as inputs. Deriving them from Maxwell modes for a specific sensor remains open.
 
-The detection threshold is a finite root test on the coherent sum including its background, with a truncation error bracket. For an additive material perturbation on a region with loss floor $`l`$, the minimum change required is at least $`3\sigma/\int w\|\partial_p\epsilon\|_{\infty}/l`$ for every allowed geometry. A second bound uses design volume and source separation.
+The finite-change floor for a lossy perturbation requires positive loss throughout its support in both states. The second floor needs positive separation of sensing and design regions. Neither gives a universal positive floor for lossless contact or arbitrary shape change. The conditional coherent pole calculation brackets first threshold crossings including a given truncation budget.
 
 The bound is necessary and need not be attained. The two versions have different support hypotheses. They do not give a positive universal floor for arbitrary lossless touching interfaces or completely unrestricted shape motions. Noise is specified on the final normalized measurement.
 

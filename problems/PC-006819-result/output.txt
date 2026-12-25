@@ -1,1 +1,2 @@
 thermal dressing identity and smoothed derivative UV tail checked
+slab reference ratio 1.500

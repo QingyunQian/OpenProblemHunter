@@ -1,12 +1,12 @@
-# PC-6819 · A tagged-current force and torque prescription with an absorbing host bath
+# PC-6819 · A smeared finite-host force and torque trace with a fixed reference convention
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Singularity-free fluctuational-electrodynamics formulation of non-equilibrium forces and torques in lossy ambient media](https://openrsi.foundation/openrsi-physics/#commons/p/PC-6819)
 
-**Full solution**. A regulated fluctuating-current prescription for passive reciprocal electric media, with an explicit mechanical partition, frequency and spatial resolution, host noise, and a lossless-host limit.
+**Partial result**. Partial prescription at fixed smearing, mesh and host extent. The infinite-host and vanishing-width limits and identification with the continuum lossless-host trace of Reid et al. remain open.
 
-Resolve inclusion and host polarization separately against a real reference dielectric. Translation and rotation tests of a smeared Maxwell solution give finite force and torque traces. The host gets its own mechanical term and carries away far momentum in the bulk absorption limit. A finite-matrix optical identity keeps the incident bath when the host loss goes to zero.
+Use the positive real part of the homogeneous host permittivity as the reference, with permeability fixed. The excess polarization determines the inclusion force and torque. The host is separately tagged and noisy. At regular frequencies a fixed finite matrix has a continuous zero-loss limit with an incident bath. This is not a continuum or infinite-host limit.
 
 The reported force is on specified tagged polarization degrees of freedom, with a fixed microscopic form factor. It excludes buoyancy and mechanical contact stresses. It is not a unique cutoff-independent division of momentum at an ideal local absorbing interface. The thermal prescription below uses a zero-temperature subtraction.
 

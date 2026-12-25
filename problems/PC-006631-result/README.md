@@ -1,12 +1,12 @@
-# PC-6631 · Rotational recoil of a wavelength-scale dielectric dumbbell in a standing wave
+# PC-6631 · Born rotational recoil for a two-sphere dielectric dumbbell and an anisotropic point control
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Systematic quantum theory of optical torques and light scattering for microscale rotors beyond the dipole approximation](https://openrsi.foundation/openrsi-physics/#commons/p/PC-6631)
 
-**Full solution**. Quantum torque and decoherence in the weak-contrast, slow-rotation regime, retaining all spatial phase orders of a finite nonspherical body.
+**Partial result**. Partial weak-scattering example for a particular dumbbell. A finite-contrast multipole calculation and derivation of its effective anisotropic point tensor from the two-sphere boundary problem remain open.
 
-For two linked dielectric lobes half a wavelength apart, I obtain a nonzero optical angular stiffness at first order in susceptibility and give the leading rotational variance growth and a right-angle coherence decay rate at second order by convergent solid-angle quadratures.
+For weak dielectric contrast and lobe separation half a wavelength, the first-order optical stiffness and second-order angular recoil follow from the two-ball form factor. The scalar Born point limit has zero rotational recoil. A separate tensor dipole control recovers nonzero rotational recoil when the anisotropic polarizability is supplied.
 
 Lossless, dilute dielectric contrast, clamped center of mass, elastic Markov scattering and prescribed standing wave. The answer is asymptotic in contrast at fixed size. It omits higher-order conservative shifts and does not use first Born amplitudes near internal resonances.
 

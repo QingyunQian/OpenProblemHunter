@@ -19,3 +19,14 @@ for d in [4,6]:
     t=1e-6
     check(abs(-2*pole(t).imag/t-d/2)<1e-7)
     print('gap squared',d,'width per unit dipole coefficient',F(d,2))
+
+for a,c in ((5.,1.),(5.,2.),(9.,1.)):
+    ratios=[]
+    for sign in (-1,1):
+        w=(a+sign*c)**.5
+        # Implicit derivative of the scalar determinant for g(z)=i z^3.
+        derivative=-4*w*(a-w*w)
+        shift=1j*w**3*(a-w*w)/derivative
+        ratios.append(-2*shift.imag)
+    check(abs(ratios[1]/ratios[0]-(a+c)/(a-c))<1.e-13)
+    print('chosen entries and width ratio',a,c,'%.6f'%(ratios[1]/ratios[0]))

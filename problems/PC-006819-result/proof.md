@@ -1,12 +1,12 @@
-# A tagged-current force and torque prescription with an absorbing host bath
+# A smeared finite-host force and torque trace with a fixed reference convention
 
-A regulated fluctuating-current prescription for passive reciprocal electric media, with an explicit mechanical partition, frequency and spatial resolution, host noise, and a lossless-host limit.
+Partial prescription at fixed smearing, mesh and host extent. The infinite-host and vanishing-width limits and identification with the continuum lossless-host trace of Reid et al. remain open.
 
-Resolve inclusion and host polarization separately against a real reference dielectric. Translation and rotation tests of a smeared Maxwell solution give finite force and torque traces. The host gets its own mechanical term and carries away far momentum in the bulk absorption limit. A finite-matrix optical identity keeps the incident bath when the host loss goes to zero.
+Use the positive real part of the homogeneous host permittivity as the reference, with permeability fixed. The excess polarization determines the inclusion force and torque. The host is separately tagged and noisy. At regular frequencies a fixed finite matrix has a continuous zero-loss limit with an incident bath. This is not a continuum or infinite-host limit.
 
 ## Mechanical convention
 
-Use a scalar homogeneous real positive reference permittivity $`\epsilon_b`$ and real permeability, and split the physical permittivity into this reference and tagged excess electric responses. For a homogeneous absorbing exterior choose the reference equal to its real part on the working band, or use a fixed real reference and include the residual real contrast in the host. Use peak phasors $`e^{-i\omega t}`$. For each material $`a`$ (including a tag for the host) let
+Use a scalar homogeneous real positive reference permittivity $`\epsilon_b`$ and real permeability, and split the physical permittivity into this reference and tagged excess electric responses. For a homogeneous absorbing exterior fix the reference to its real part at each frequency on a band where that real part is positive. This choice is part of the observable, including for torque. Use peak phasors $`e^{-i\omega t}`$. For each material $`a`$ (including a tag for the host) let
 
 ```math
 \rho_a=-\nabla\cdot P_a,\quad J_a=-i\omega P_a.
@@ -59,9 +59,19 @@ For example at common temperature the total field covariance follows from
 \Im[(I-GX)^{-1}G]=(I-GX)^{-1}[\Im G+G\Im X G^\dagger](I-GX)^{-\dagger}.
 ```
 
-This is direct multiplication by the denominators. It displays the exterior radiation term that can otherwise be missed by setting loss to zero before doing a host integral. For matched real background and host excess $`i\delta I`$, fixed mesh and extent, let $`\delta\downarrow0`$ at regular frequencies. The host currents and their tagged mechanical contribution vanish in mean square for currents and in expectation for forces. The incident radiation covariance remains. The remaining formula is precisely the reference-medium Lorentz or enclosing-stress calculation for the same regularized bodies. At this point one can refine consistent body discretizations on a separated exterior stress surface wherever the exterior solution converges. For the ideal infinite bath use equal remote and host temperature and the outgoing limiting-absorption prescription. The common-temperature part reduces by the displayed identity, while body temperature differences are compact sources. The local limit requires convergence of the retarded resolvents on the tested shapes, excluding lossless trapped poles or treating them by frequency smearing. No interchange of a divergent point-kernel integral and zero absorption is used.
+This is direct multiplication by the denominators. It displays the exterior radiation term that can otherwise be missed by setting loss to zero before doing a host integral. For matched real background and host excess $`i\delta I`$, fixed mesh and extent, let $`\delta\downarrow0`$ at regular frequencies. The host currents and their tagged mechanical contribution vanish in mean square for currents and in expectation for forces. The incident radiation covariance remains. The remaining formula is precisely the reference-medium Lorentz or enclosing-stress calculation for the same regularized bodies. At this point one can refine consistent body discretizations on a separated exterior stress surface wherever the exterior solution converges. An extension to an ideal infinite bath would require a further limit. One possible prescription sets equal remote and host temperatures and uses outgoing limiting absorption. The common-temperature part reduces by the displayed identity, while body temperature differences are compact sources. The local limit requires convergence of the retarded resolvents on the tested shapes, excluding lossless trapped poles or treating them by frequency smearing. No interchange of a divergent point-kernel integral and zero absorption is used.
+
+## Why the reference is part of the observable
+
+For a local dielectric and fixed physical solution change the real reference from $`b`$ to $`b+\Delta b`$. Inside the inclusion the tagged polarization changes by $`-\Delta b E`$. In the smooth local volume convention the corresponding force shift is
+```math
+ -\frac{\Delta b}{4}\int_{\rm inc}\nabla |E|^2\,dV .
+```
+The torque shift is its first moment about the chosen origin, since $`\Re(E^*\times E)=0`$. If the basis is smeared, the same variation uses the projected polarization in the bilinear tests above. For a lossless slab of relative permittivity four, with host two, the interior tagged force for a normally incident transverse wave is proportional to $`4-b`$ at fixed field. The vacuum choice therefore gives a factor $`3/2`$ compared with the host choice when the jump is nonzero. Only the latter gives the stress jump in the actual lossless surrounding medium. This is why the present convention fixes $`b`$ to the host real part. Taking a lossless limit at fixed matrices does not prove equality to a mesh-independent continuum trace.
 
 ## Context and sources
+
+[Polimeridis et al., Phys. Rev. B 92, 134202 (2015), Eqs. (15)–(16)](https://arxiv.org/abs/1505.05026) already obtain a volume-current trace for nonequilibrium force from another body's fluctuating sources. Here the additional choices are a separately tagged noisy host, a finite spatial form factor and a joint treatment of the incident field and its derivatives for both force and torque.
 
 Reid and collaborators identify the singular cancellation problem in a complex exterior. I avoid evaluating that coincidence limit by resolving the lossy host into material currents, and give the associated noise and momentum bookkeeping. No earlier Commons solution was located.
 

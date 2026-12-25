@@ -5,3 +5,6 @@
 120 1.26878989 0.55276360
 240 1.26880888 0.55280420
 480 1.26881362 0.55281435
+background multiplier 1.7 speed bound 0.86792607
+background multiplier 5.0 speed bound 0.20655911
+background multiplier 100.0 speed bound 0.01000078

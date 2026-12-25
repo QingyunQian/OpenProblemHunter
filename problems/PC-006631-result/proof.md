@@ -1,8 +1,8 @@
-# Rotational recoil of a wavelength-scale dielectric dumbbell in a standing wave
+# Born rotational recoil for a two-sphere dielectric dumbbell and an anisotropic point control
 
-Quantum torque and decoherence in the weak-contrast, slow-rotation regime, retaining all spatial phase orders of a finite nonspherical body.
+Partial weak-scattering example for a particular dumbbell. A finite-contrast multipole calculation and derivation of its effective anisotropic point tensor from the two-sphere boundary problem remain open.
 
-For two linked dielectric lobes half a wavelength apart, I obtain a nonzero optical angular stiffness at first order in susceptibility and give the leading rotational variance growth and a right-angle coherence decay rate at second order by convergent solid-angle quadratures.
+For weak dielectric contrast and lobe separation half a wavelength, the first-order optical stiffness and second-order angular recoil follow from the two-ball form factor. The scalar Born point limit has zero rotational recoil. A separate tensor dipole control recovers nonzero rotational recoil when the anisotropic polarizability is supplied.
 
 ## Slow rotor scattering
 
@@ -40,7 +40,13 @@ For the generator $`J_x`$ the local dissipative variance rate at alignment is $`
 
 As $`kl,kb\to0`$, $`U\to-U_0`$ and $`A\to1`$, giving total rate $`8\pi R_0/3`$ and zero orientational decoherence, as required for a scalar first-order polarizability. More generally replacing $`\chi V\hat x`$ inside the radiation integral by the uniform-field integrated polarization divided by $`\epsilon_0 E_0`$ gives the usual rotating quasistatic polarizability tensor contraction in the dipole limit. Shape anisotropy from internal-field corrections enters this scalar material at higher contrast order. The finite-size terms above already survive in its leading coefficients.
 
+## Separate anisotropic point control
+
+To isolate the anisotropic term supply a real quasistatic point polarizability in volume units $`\alpha_\perp I+\Delta\alpha\,u u^T`$ at the antinode, independently of the scalar Born approximation. Write $`p(u)=\alpha_\perp\hat x+\Delta\alpha\,u u_x`$ and $`D=c\epsilon_0|E_0|^2(k^2/4\pi)^2/(2\hbar\omega)`$. The jump is $`\sqrt D\,e\cdot p(u)`$. Since $`\int (I-nn^T)\,d\Omega=8\pi I/3`$, the localization rate is $`4\pi D |p(u)-p(u')|^2/3`$ and the rotational variance growth about a generator with angle $`\theta`$ is $`8\pi\hbar^2 D|\partial_\theta p|^2/3`$ for a localized orientation. This follows by differentiating the jump multiplication operators in the double commutator. For $`u=(\cos\theta,0,\sin\theta)`$ the norm of the derivative is $`|\Delta\alpha|`$ at every angle. The right-angle localization rate between the x and z axes is $`4\pi D(\Delta\alpha)^2/3`$. A rotation about the polarization with $`u_x=0`$ leaves the dipole unchanged and gives zero for that particular component. This checks the tensor dependence without attributing a nonzero point anisotropy to a first-order scalar susceptibility.
+
 ## Context and sources
+
+[arXiv:1605.05674, Eqs. (1), (2), (5) and (11)](https://arxiv.org/abs/1605.05674) and [arXiv:1607.04508, Sec. IV](https://arxiv.org/abs/1607.04508) give the weak-scattering finite-size optical potential, orientation-dependent jumps and rotational recoil or localization for extended particles including rods. The same mechanism and jump prescription are used here. The geometric inputs computed here are the two-sphere shape transform, standing-wave interference and the stated dumbbell quadratures.
 
 The rotor review and Lorenz–Mie sphere work motivate going beyond dipole recoil. I use weak scattering to keep the full shape transform analytically and evaluate a rotational example with two distinct finite-size factors. No earlier Commons solution was found.
 
