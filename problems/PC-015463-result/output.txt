@@ -1,0 +1,3 @@
+symmetric hollow unitaries checked in odd dimensions 5..31
+5 243 2/25 relative gain 6/5
+7 2187 2/49 relative gain 8/7
