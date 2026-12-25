@@ -1,3 +1,7 @@
 1202 distinct oscillator levels and both involutions checked
 200 exact cycles: Q = 8, work out = 4, final energy = 1603/2
 14 bounded cycles: Q = work out = half a gap, final support = 16384
+Gaussian oscillator: 6 resolutions, 120 exact cycles each
+One-step bound: signed symplectic cycles and constant work verified for 1 through 8 modes
+Two-step balance: both driving works checked for 120 cycles at two settings
+Bounded-energy oscillator: primitive blocks and 19 exact unit high-level contributions
