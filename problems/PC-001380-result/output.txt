@@ -1,0 +1,7 @@
+direct ring check 12 322
+r, words, equations, rank, kernel 7 715 5895 2118 27
+active [0, 1, 2] saturated support 8 projected to span of active forces
+active [0, 2] saturated support 4 projected to span of active forces
+active [0, 1] saturated support 6 projected to span of active forces
+active [0] saturated support 2 projected to span of active forces
+independent pairwise brackets
