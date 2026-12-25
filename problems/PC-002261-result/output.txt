@@ -1,0 +1,7 @@
+3 partial trace identities passed
+4 partial trace identities passed
+5 partial trace identities passed
+6 partial trace identities passed
+7 partial trace identities passed
+8 partial trace identities passed
+time difference -0.3862943611
