@@ -1,0 +1,23 @@
+{
+  "problem": "PC-2215",
+  "items": [
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 475,
+      "command": "cat >next25/sources-2215.json <<'\"'ENDDATA'\n[\n  {\n    \\\"url\\\": \\\"https://arxiv.org/abs/1605.01737\\\",\n    \\\"heading\\\": \\\"[1605.01737] Superconductivity at very low density: the case of strontium titanate\\\"\n  }\n]\nENDDATA\nrr 'cat >next25/sources-2215.json' <next25/sources-2215.json\""
+    },
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 7058,
+      "command": "srv [cpu] '\"'cd [task directory]; export OPENBLAS_NUM_THREADS=1; nice -n 15 bash -se' <<'SERVER'\ncd next25\ntest -s 2215.events;python3 assemble.py build 2215\nSERVER\n\"",
+      "output": {
+        "text": "2215 -IB 0.03 0.0008738 0 0.00662261\n0.1 0.0090909 0 0.00202734\n0.3 0.0692308 0 0.00154447\n0.6 0.225 0.0 0.02957565\n0.9 0.4263158 0.01444489 0.1552274\n1.2 0.6545455 0.15912803 0.35536329\n2 [4, 0]\n1 [3.5, 0.5]\n\n2215 -IOB 0.03 0.0008738 0 0.00662261\n0.1 0.0090909 0 0.00202734\n0.3 0.0692308 0 0.00154447\n0.6 0.225 0.0 0.02957565\n0.9 0.4263158 0.01444489 0.1552274\n1.2 0.6545455 0.15912803 0.35536329\n2 [4, 0]\n1 [3.5, 0.5]\n\n",
+        "truncated": false
+      }
+    }
+  ]
+}
