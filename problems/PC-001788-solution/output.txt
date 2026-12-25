@@ -1,0 +1,4 @@
+off-shell identity and cross-term cancellation verified
+remainder: 0
+remainder: 0
+free and mixed rows agree with the radial derivative
