@@ -1,2 +1,4 @@
-lambda, neutral rate, counts, population GHz, resonance GHz, energy rate 0.4574813076 0.9149626152 1.6852074501 0.1012416459 6.7154747048 0.5969026042
-conditional rates and currents (pA) 3.18408938 0.18632552 510.14736075 29.85263925
+D, population GHz, resonance GHz, energy rate 0.914962615 0.101241646 6.715474705 0.596902604
+minimum contrast pA, mean and contrast envelope per ns 293.186345 0.0035688474
+equal weights count, deficit factor, phase, shift GHz 0.00334368 273.63937937 1.0950849 0.237956
+1001 occupation weights checked
