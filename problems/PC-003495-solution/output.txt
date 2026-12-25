@@ -11,3 +11,19 @@ N beta full_bits mean_shared_bits posterior_rms
 10 0.0 0.132944 0.006186 0.263056
 10 0.5 0.687568 0.171956 0.173082
 10 1.0 1.479822 0.684587 0.093640
+Single central threshold maximum gain 5.1513578198
+Deterministic split costs in bits
+    8 2.081881198
+   32 2.431340049
+  128 2.538933855
+ 1024 2.572230670
+16384 2.576759999
+Limit 2.5770625516 bits
+Midpoint, gain sqrt(N): N full_bits leading_with_constant split_cost_bits
+   16 1.082877 0.952904 0.669007
+   64 2.457489 2.452904 0.885510
+  256 3.933705 3.952904 0.961278
+ 1024 5.435494 5.452904 0.988097
+Guard mean and bound 2 1.0 6 0.4348143 2.2231609
+Guard mean and bound 4 1.0 4 0.1667426 1.6343402
+Guard mean and bound 8 2.0 3 0.0458510 0.6746032

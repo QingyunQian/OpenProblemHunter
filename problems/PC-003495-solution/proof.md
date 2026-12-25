@@ -21,6 +21,11 @@ More strongly, **for every encoder in the question**, with a universal additive 
 
 The loss is also $`O_{\mathbb P}(1)`$ over the random split. Thus every sequence optimal to leading order has shared information $`\gamma\log_2 N+o(\log N)`$ in expectation and in probability at that scale. The half-log coefficient is exceeded exactly when $`\beta>0`$ for such encoders. There is no improvement in the leading coefficient beyond $`\beta=1`$.
 
+### More precise results
+
+* [Split constants and typical posterior widths](constants.md). For every leading optimizer the posterior log-width divided by $`\log N`$ tends in mean absolute deviation to $`-\gamma`$, for both the full population and a random half. For $`\beta<1`$ the shared-information loss tends to exactly **one bit** for every leading optimizer. For $`\beta>1`$ it tends to about **2.57706 bits** if the full information is within $`o(1)`$ of capacity. The two optimality requirements are distinguished in the proof.
+* [The linear gain case](critical.md). At $`\beta=1`$ the additive capacity constant has converging bounds from finite threshold designs. A one-sided derivative gives the best additive shared constant under additive full-population optimality.
+
 ## 1. A metric partition
 
 Write $`p_i(x)`$ for the firing probabilities, $`v_i(x)=(\sqrt{p_i(x)},\sqrt{1-p_i(x)})`$ and
