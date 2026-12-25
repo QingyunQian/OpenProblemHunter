@@ -1,0 +1,8 @@
+pointer q 1 retention 1
+pointer q 2 retention 1/2
+pointer q 3 retention 1/4
+pointer q 4 retention 1/8
+odd degree 3 samples 513
+odd degree 5 samples 513
+odd degree 7 samples 513
+odd degree 11 samples 513
