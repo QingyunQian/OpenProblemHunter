@@ -1,0 +1,7 @@
+inverse and correction 17.58927719 39.886272
+inverse and correction 17.58927719 39.891904
+inverse and correction 17.58927719 39.893314
+log length and Z=1 test quotient 20 0.750208
+log length and Z=1 test quotient 80 1.85147
+log length and Z=1 test quotient 320 4.002593
+log length and Z=1 test quotient 1280 8.277312
