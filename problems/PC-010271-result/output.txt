@@ -1,0 +1,3 @@
+strict full-rank entropy reversal certified
+16384 rank-one pair inequalities
+steering-ratio checks OK
