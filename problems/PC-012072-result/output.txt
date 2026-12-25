@@ -1,0 +1,7 @@
+triangular 6 6 12 [(1, 3, 5)]
+triangular 12 18 72 [(1, 3, 5)]
+triangular 24 30 240 [(1, 3, 5)]
+kagome 6 6 36 [(1, 3)]
+kagome 12 18 216 [(1, 3)]
+kagome 24 30 720 [(1, 3)]
+local Fourier tests passed
