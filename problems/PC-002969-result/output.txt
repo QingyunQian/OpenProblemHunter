@@ -1,0 +1,10 @@
+block 8 max leverage x 10^6 (floor) 755906
+block 16 max leverage x 10^6 (floor) 504679
+block 32 max leverage x 10^6 (floor) 296537
+block 48 max leverage x 10^6 (floor) 209198
+scale 16 R times squared-cost proxy x 1000 (floor) 17493
+scale 32 R times squared-cost proxy x 1000 (floor) 20921
+scale 64 R times squared-cost proxy x 1000 (floor) 23041
+scale 128 R times squared-cost proxy x 1000 (floor) 24224
+scale 256 R times squared-cost proxy x 1000 (floor) 24848
+kernel factorization and fourth coefficient OK
