@@ -1,0 +1,2 @@
+85 exact local corrections and 256 forced-value joint entries
+64 entries with support zeros
