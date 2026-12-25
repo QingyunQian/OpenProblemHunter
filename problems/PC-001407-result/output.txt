@@ -1,0 +1,4 @@
+carpet 3 1 1 qubits 896 X,Z checks 576 576 slice weight 16
+single Z errors recovered 896
+carpet 3 1 2 qubits 41536 X,Z checks 26880 26880 slice weight 96
+carpet 16 14 1 qubits 50400 X,Z checks 32400 32400 slice weight 120
