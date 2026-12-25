@@ -1,0 +1,3 @@
+exact swap expansions verified at 384 prefixes
+support counts [(1, 1), (3, 6), (5, 3), (7, 18), (11, 9), (13, 12), (15, 132)]
+support counts [(1, 1), (3, 6), (5, 3), (7, 18), (11, 9), (13, 6), (15, 87)]
