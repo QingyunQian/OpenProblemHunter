@@ -6,3 +6,11 @@ A, B (dark then bright, + helicity) [[ 5.22243618e-08 -5.56646635e-04]
 dilute electron at zero, + and - 1.334764593885624e-08 0
 all ground/optical matrix checks pass for w/E 0.10704886001416339
 all ground/optical matrix checks pass for w/E 1.3
+Fourth-order spectra: 40 sets, both helicities, all charges and copy subsets, errors < 2e-11
+520 Hermite overlap and 8 bandwidth checks pass at tolerance 1e-11
+PCC illustration | area um^2, E_vac V/m, g meV, collective meV
+103.39169 13.276725 0.005031087 0.503109
+g, mu+, bright A+, bright B+, charge curvature, orbital width (u=0.2, Ql=1) in meV
+0.001000000 -5.566989e-08 -0.0005566466 0.0006901319 -1.540596e-16 3.46846e-08
+g, mu+, bright A+, bright B+, charge curvature, orbital width (u=0.2, Ql=1) in meV
+0.005031087 -1.409107e-06 -0.01408975 0.0174685 -9.870425e-14 8.779308e-07

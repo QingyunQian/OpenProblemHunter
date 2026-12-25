@@ -100,3 +100,8 @@ if __name__=="__main__":
     E,w=example()
     check(E,w)
     check(E,1.3*E)
+    import sys
+    from pathlib import Path
+    sys.path.insert(0,str(Path(__file__).resolve().parent))
+    import charge
+    charge.run()

@@ -63,7 +63,7 @@ All high interband terms are independent of $`K`$. The only $`K`$-dependent tran
 ```
 
 
-Thus the cavity change of either adjacent zero-shell chemical potential, in the same external energy reference, is $`-s\,g^2/(E+w)+O(g^4)`$ with $`s=\pm1`$. The induced **charge** gap (second difference) vanishes to order $`g^2`$ as well. I do not infer that last statement to all orders. The expansion has even powers by photon parity. For several independent excess circular modes these quadratic shifts add, so a matched pair cancels this chemical potential effect.
+Thus the cavity change of either adjacent zero-shell chemical potential, in the same external energy reference, is $`-s\,g^2/(E+w)+O(g^4)`$ with $`s=\pm1`$. The induced **charge** gap (second difference) vanishes to order $`g^2`$ as well. [The fourth-order calculation](charge.md) gives its first generically nonzero term. The expansion has even powers by photon parity. For several independent excess circular modes these quadratic shifts add, so a matched pair cancels this chemical potential effect.
 
 ## Neutral spacings with the full Fermi sea
 
@@ -127,7 +127,7 @@ The prediction is for an off-resonant, weakly coupled **excess** mode with all r
 
 ## Checks and sources
 
-`check.py` constructs the one-photon intermediate determinants for four copies at cutoff two, using explicit fermion signs, and compares the entire projected matrices, including off-diagonals, for both helicities and on both sides of resonance. It also evaluates the scale example.
+`check.py` constructs the one-photon intermediate determinants for four copies at cutoff two, using explicit fermion signs, and compares the entire projected matrices, including off-diagonals, for both helicities and on both sides of resonance. It also evaluates the scale example and runs [the charge and mode-profile checks](charge.md).
 
 1. [Tay et al., design parameters and open question, pp. 3 and 15](https://arxiv.org/abs/2410.21171), [journal record](https://pubmed.ncbi.nlm.nih.gov/40481009/).
 2. [Spin and valley quantum Hall ferromagnetism in graphene](https://arxiv.org/abs/1201.4167).

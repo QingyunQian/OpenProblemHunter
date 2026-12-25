@@ -4,9 +4,9 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 ## Helicity-resolved graphene Landau shifts and protection of the half-filled zero shell
 
-**Full solution.** For a uniform chiral electric mode with clean Dirac electrons I obtain zero splitting inside the dressed half-filled shell, a helicity-odd common shift, and different shifts of the two bright lines. I give a symmetry proof, Pauli-blocked charged and neutral spectra through second order and a quantitative benchmark at 0.2 T and 0.42 THz.
+**Full solution.** For a uniform chiral electric mode in clean Dirac graphene the neutral zero-shell multiplet stays exactly degenerate, the common chemical potential moves and the two bright transitions shift differently. I give both helicities and the charged and neutral spectra through second order. The leading uniform charge curvature is g⁴(w − E)/[E(w + E)³] for photon energy w and first spacing E. For a real modulated envelope I also derive the orbital bandwidth. At 0.2 T and 0.42 THz the illustrative field-normalized bright shifts are −0.0141 and +0.0175 meV for positive emission helicity.
 
-This is a theoretical single-mode prediction. The exact unsplit statement requires a spatially uniform spin-independent vertex and the stated unbroken copy symmetry. Numerical shifts are perturbative benchmarks. Changes to Coulomb-driven order and a device-specific electromagnetic fit are outside this model.
+This is a single-mode prediction in the clean continuum model. The exact multiplet degeneracy assumes spatially uniform spin-independent coupling. The new charge and mode-profile calculations are in charge.md, including the antinode normalization and illustrative active area. A change in pre-existing Coulomb order is outside this model.
 
 [Argument](proof.md) · [Method](log.md) · [Dated research record](trace/activity.jsonl)
 
@@ -19,5 +19,7 @@ Tay et al. https://arxiv.org/abs/2410.21171 and https://pubmed.ncbi.nlm.nih.gov/
 Quantum Hall order https://arxiv.org/abs/1201.4167
 
 Graphene transport https://arxiv.org/abs/2506.21409 and parabolic chiral response https://arxiv.org/abs/2610.02400
+
+Spatial modulation in a 2DEG https://arxiv.org/abs/2610.12956
 
 Text and data CC BY 4.0. Code Apache-2.0.
