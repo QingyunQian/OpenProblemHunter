@@ -1,0 +1,91 @@
+$ python3 verify_all.py
+=== 1. REPLAY FROM RAW SOLVER LOGS ===
+  [PASS] Committed answer.json matches deterministic replay of all 18 raw logs bit-for-bit.
+
+=== 2. OFFICIAL check_answer.py SUITE ===
+  [PASS] All 48 production rows, 48 control rows, 32 decisions, 4 summaries, bonds, sectors, and KNOWN_E0 passed.
+         Worst production total/tol = 0.943 (torus N=16 tp=0.0 beta=2 S0pi)
+         Worst control    total/tol = 0.348 (cylinder N=4 tp=-0.2 beta=2 R)
+
+=== 3. EXACT ANALYTICAL & 4D-HYPERCUBE IDENTITIES ===
+  beta=0 exact (N= 4): E/16 = 0.12500000, S00 = S0pi = 0.39062500, R = 1.00000000
+  beta=0 exact (N=14): E/16 = 1.53125000, S00 = S0pi = 0.25390625, R = 1.00000000
+  beta=0 exact (N=16): E/16 = 2.00000000, S00 = S0pi = 0.25000000, R = 1.00000000
+  [PASS] 4D hypercube (torus N=4 t'=0, g=3 GS): |S0pi - Sd/2| = 6.661e-16
+  [PASS] 4D hypercube (torus N=16 t'=0, sec=0 k=0 E=-8.468875014): S0pi=0.585322615402, Sd/2=0.585322615402, |diff|=5.207e-14
+  [PASS] 4D hypercube (torus N=16 t'=0, sec=0 k=1 E=-7.907563296): S0pi=0.503700482016, Sd/2=0.503700482016, |diff|=1.665e-15
+  [PASS] 4D hypercube (torus N=16 t'=0, sec=37 k=0 E=-8.284915028): S0pi=0.557818003648, Sd/2=0.557818003653, |diff|=5.245e-12
+
+=== 4. DEFLATED BASIS ORTHONORMALITY & IRREP PARTNERS ===
+  [PASS] Across all 12 runs: max |<phi_i|phi_j>| = 4.163e-17, max partner error = 5.329e-15
+
+=== 5. INDEPENDENT SECOND-PROGRAM (CPU FULL-SPACE LANCZOS) CROSS-CHECK ===
+  [PASS] torus    N=14 t'=-0.2 beta=2: GPU R=0.81127+-0.00039 vs CPU R=0.81208+-0.00535 | z=(E:0.98s, S00:0.46s, S0pi:0.53s, R:0.45s)
+  [PASS] torus    N=14 t'=-0.2 beta=4: GPU R=0.80409+-0.00045 vs CPU R=0.80636+-0.01508 | z=(E:0.35s, S00:0.78s, S0pi:0.65s, R:0.45s)
+  [PASS] torus    N=14 t'=-0.2 beta=6: GPU R=0.80657+-0.00029 vs CPU R=0.80950+-0.02818 | z=(E:0.18s, S00:1.33s, S0pi:0.76s, R:0.31s)
+  [PASS] cylinder N=14 t'=-0.2 beta=2: GPU R=0.80175+-0.00040 vs CPU R=0.80301+-0.00384 | z=(E:1.03s, S00:0.68s, S0pi:0.90s, R:0.98s)
+  [PASS] cylinder N=14 t'=-0.2 beta=4: GPU R=0.81228+-0.00058 vs CPU R=0.82112+-0.01837 | z=(E:0.80s, S00:0.82s, S0pi:1.08s, R:1.44s)
+  [PASS] cylinder N=14 t'=-0.2 beta=6: GPU R=0.84065+-0.00041 vs CPU R=0.85762+-0.03476 | z=(E:0.90s, S00:0.98s, S0pi:1.21s, R:1.46s)
+  [PASS] All 24 CPU-GPU cross-check observables agree within 1.46 combined sigma (all << 3 sigma).
+
+=== 6. BOUNDARY SHIFTS D(beta) = R(cylinder) - R(torus) ===
+  t'=-0.2 N=14 beta=  2: D = -0.009523 +- 0.000786 (negative)
+  t'=-0.2 N=14 beta=  4: D = +0.008187 +- 0.001031 (positive)
+  t'=-0.2 N=14 beta=  6: D = +0.034073 +- 0.000703 (positive)
+  t'=-0.2 N=14 beta=  8: D = +0.057185 +- 0.000642 (positive)
+  t'=-0.2 N=14 beta= 12: D = +0.075952 +- 0.000097 (positive)
+  t'=-0.2 N=14 beta= 16: D = +0.077542 +- 0.000014 (positive)
+  t'=-0.2 N=14 beta= 20: D = +0.075903 +- 0.000003 (positive)
+  t'=-0.2 N=14 beta=inf: D = +0.074731 +- 0.000000 (positive)
+  t'=+0.2 N=14 beta=  2: D = -0.000558 +- 0.001013 (unresolved)
+  t'=+0.2 N=14 beta=  4: D = -0.009139 +- 0.001091 (negative)
+  t'=+0.2 N=14 beta=  6: D = -0.039794 +- 0.000388 (negative)
+  t'=+0.2 N=14 beta=  8: D = -0.062829 +- 0.000393 (negative)
+  t'=+0.2 N=14 beta= 12: D = -0.084364 +- 0.000043 (negative)
+  t'=+0.2 N=14 beta= 16: D = -0.092114 +- 0.000005 (negative)
+  t'=+0.2 N=14 beta= 20: D = -0.095225 +- 0.000001 (negative)
+  t'=+0.2 N=14 beta=inf: D = -0.097746 +- 0.000000 (negative)
+  t'=+0.0 N=16 beta=  2: D = -0.000429 +- 0.000729 (unresolved)
+  t'=+0.0 N=16 beta=  4: D = -0.000210 +- 0.000522 (unresolved)
+  t'=+0.0 N=16 beta=  6: D = +0.005518 +- 0.000127 (positive)
+  t'=+0.0 N=16 beta=  8: D = +0.008105 +- 0.000067 (positive)
+  t'=+0.0 N=16 beta= 12: D = +0.009571 +- 0.000003 (positive)
+  t'=+0.0 N=16 beta= 16: D = +0.009962 +- 0.000001 (positive)
+  t'=+0.0 N=16 beta= 20: D = +0.010121 +- 0.000001 (positive)
+  t'=+0.0 N=16 beta=inf: D = +0.010261 +- 0.000000 (positive)
+
+=== 7. SUMMARY DECISIONS (R > 1 at any listed point for t'=+-0.2) ===
+  cylinder t'=-0.2 -> no
+  cylinder t'=+0.2 -> no
+  torus    t'=-0.2 -> no
+  torus    t'=+0.2 -> yes
+
+ALL VERIFICATION CHECKS PASSED.
+
+$ python3 check_answer.py answer.json
+PASSED: complete, consistent and within the tolerances. The values themselves are not confirmed by this check.
+R(cylinder) - R(torus), with the sum of the two total errors
+  t'=-0.2 N=14 beta=2: -0.009523 +- 0.000786 negative
+  t'=-0.2 N=14 beta=4: +0.008187 +- 0.001031 positive
+  t'=-0.2 N=14 beta=6: +0.034073 +- 0.000703 positive
+  t'=-0.2 N=14 beta=8: +0.057185 +- 0.000642 positive
+  t'=-0.2 N=14 beta=12: +0.075952 +- 0.000097 positive
+  t'=-0.2 N=14 beta=16: +0.077542 +- 0.000014 positive
+  t'=-0.2 N=14 beta=20: +0.075903 +- 0.000003 positive
+  t'=-0.2 N=14 beta=inf: +0.074731 +- 0.000000 positive
+  t'=+0.2 N=14 beta=2: -0.000558 +- 0.001013 unresolved
+  t'=+0.2 N=14 beta=4: -0.009139 +- 0.001091 negative
+  t'=+0.2 N=14 beta=6: -0.039794 +- 0.000388 negative
+  t'=+0.2 N=14 beta=8: -0.062829 +- 0.000393 negative
+  t'=+0.2 N=14 beta=12: -0.084364 +- 0.000043 negative
+  t'=+0.2 N=14 beta=16: -0.092114 +- 0.000005 negative
+  t'=+0.2 N=14 beta=20: -0.095225 +- 0.000001 negative
+  t'=+0.2 N=14 beta=inf: -0.097746 +- 0.000000 negative
+  t'=+0.0 N=16 beta=2: -0.000429 +- 0.000729 unresolved
+  t'=+0.0 N=16 beta=4: -0.000210 +- 0.000522 unresolved
+  t'=+0.0 N=16 beta=6: +0.005518 +- 0.000127 positive
+  t'=+0.0 N=16 beta=8: +0.008105 +- 0.000067 positive
+  t'=+0.0 N=16 beta=12: +0.009571 +- 0.000003 positive
+  t'=+0.0 N=16 beta=16: +0.009962 +- 0.000001 positive
+  t'=+0.0 N=16 beta=20: +0.010121 +- 0.000001 positive
+  t'=+0.0 N=16 beta=inf: +0.010261 +- 0.000000 positive

@@ -1,0 +1,4618 @@
+{
+  "bonds": {
+    "torus": {
+      "nearest": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        [
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        [
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      ],
+      "next_nearest": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            2
+          ]
+        ]
+      ]
+    },
+    "cylinder": {
+      "nearest": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        [
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        [
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      ],
+      "next_nearest": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            2
+          ]
+        ]
+      ]
+    }
+  },
+  "sectors": [
+    {
+      "lattice": "cylinder",
+      "N": 14,
+      "blocks": [
+        {
+          "sector": "mx+ ky=0,my+ S+",
+          "dimension": 4094574,
+          "multiplicity": 1
+        },
+        {
+          "sector": "mx+ ky=0,my+ S-",
+          "dimension": 4085994,
+          "multiplicity": 1
+        },
+        {
+          "sector": "mx+ ky=0,my- S+",
+          "dimension": 4087886,
+          "multiplicity": 1
+        },
+        {
+          "sector": "mx+ ky=0,my- S-",
+          "dimension": 4090746,
+          "multiplicity": 1
+        },
+        {
+          "sector": "mx+ ky=pi,my+ S+",
+          "dimension": 4090746,
+          "multiplicity": 1
+        },
+        {
+          "sector": "mx+ ky=pi,my+ S-",
+          "dimension": 4087886,
+          "multiplicity": 1
+        },
+        {
+          "sector": "mx+ ky=pi,my- S+",
+          "dimension": 4091714,
+          "multiplicity": 1
+        },
+        {
+          "sector": "mx+ ky=pi,my- S-",
+          "dimension": 4088854,
+          "multiplicity": 1
+        },
+        {
+          "sector": "mx+ ky=pi/2 S+",
+          "dimension": 8179600,
+          "multiplicity": 2
+        },
+        {
+          "sector": "mx+ ky=pi/2 S-",
+          "dimension": 8179600,
+          "multiplicity": 2
+        },
+        {
+          "sector": "mx- ky=0,my+ S+",
+          "dimension": 4090284,
+          "multiplicity": 1
+        },
+        {
+          "sector": "mx- ky=0,my+ S-",
+          "dimension": 4090284,
+          "multiplicity": 1
+        },
+        {
+          "sector": "mx- ky=0,my- S+",
+          "dimension": 4089316,
+          "multiplicity": 1
+        },
+        {
+          "sector": "mx- ky=0,my- S-",
+          "dimension": 4089316,
+          "multiplicity": 1
+        },
+        {
+          "sector": "mx- ky=pi,my+ S+",
+          "dimension": 4089316,
+          "multiplicity": 1
+        },
+        {
+          "sector": "mx- ky=pi,my+ S-",
+          "dimension": 4089316,
+          "multiplicity": 1
+        },
+        {
+          "sector": "mx- ky=pi,my- S+",
+          "dimension": 4090284,
+          "multiplicity": 1
+        },
+        {
+          "sector": "mx- ky=pi,my- S-",
+          "dimension": 4090284,
+          "multiplicity": 1
+        },
+        {
+          "sector": "mx- ky=pi/2 S+",
+          "dimension": 8179600,
+          "multiplicity": 2
+        },
+        {
+          "sector": "mx- ky=pi/2 S-",
+          "dimension": 8179600,
+          "multiplicity": 2
+        }
+      ]
+    },
+    {
+      "lattice": "cylinder",
+      "N": 16,
+      "blocks": [
+        {
+          "sector": "mx+ ky=0,my+ S+",
+          "dimension": 5184821,
+          "multiplicity": 1
+        },
+        {
+          "sector": "mx+ ky=0,my+ S-",
+          "dimension": 5175151,
+          "multiplicity": 1
+        },
+        {
+          "sector": "mx+ ky=0,my- S+",
+          "dimension": 5171648,
+          "multiplicity": 1
+        },
+        {
+          "sector": "mx+ ky=0,my- S-",
+          "dimension": 5174848,
+          "multiplicity": 1
+        },
+        {
+          "sector": "mx+ ky=pi,my+ S+",
+          "dimension": 5176064,
+          "multiplicity": 1
+        },
+        {
+          "sector": "mx+ ky=pi,my+ S-",
+          "dimension": 5172864,
+          "multiplicity": 1
+        },
+        {
+          "sector": "mx+ ky=pi,my- S+",
+          "dimension": 5180352,
+          "multiplicity": 1
+        },
+        {
+          "sector": "mx+ ky=pi,my- S-",
+          "dimension": 5177152,
+          "multiplicity": 1
+        },
+        {
+          "sector": "mx+ ky=pi/2 S+",
+          "dimension": 10352000,
+          "multiplicity": 2
+        },
+        {
+          "sector": "mx+ ky=pi/2 S-",
+          "dimension": 10352000,
+          "multiplicity": 2
+        },
+        {
+          "sector": "mx- ky=0,my+ S+",
+          "dimension": 5178144,
+          "multiplicity": 1
+        },
+        {
+          "sector": "mx- ky=0,my+ S-",
+          "dimension": 5178144,
+          "multiplicity": 1
+        },
+        {
+          "sector": "mx- ky=0,my- S+",
+          "dimension": 5173856,
+          "multiplicity": 1
+        },
+        {
+          "sector": "mx- ky=0,my- S-",
+          "dimension": 5173856,
+          "multiplicity": 1
+        },
+        {
+          "sector": "mx- ky=pi,my+ S+",
+          "dimension": 5173856,
+          "multiplicity": 1
+        },
+        {
+          "sector": "mx- ky=pi,my+ S-",
+          "dimension": 5173856,
+          "multiplicity": 1
+        },
+        {
+          "sector": "mx- ky=pi,my- S+",
+          "dimension": 5178144,
+          "multiplicity": 1
+        },
+        {
+          "sector": "mx- ky=pi,my- S-",
+          "dimension": 5178144,
+          "multiplicity": 1
+        },
+        {
+          "sector": "mx- ky=pi/2 S+",
+          "dimension": 10352000,
+          "multiplicity": 2
+        },
+        {
+          "sector": "mx- ky=pi/2 S-",
+          "dimension": 10352000,
+          "multiplicity": 2
+        }
+      ]
+    },
+    {
+      "lattice": "torus",
+      "N": 14,
+      "blocks": [
+        {
+          "sector": "kx=0,mx+ ky=0,my+ S+",
+          "dimension": 1025922,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=0,mx+ ky=0,my+ S-",
+          "dimension": 1019487,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=0,mx+ ky=0,my- S+",
+          "dimension": 1021365,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=0,mx+ ky=0,my- S-",
+          "dimension": 1023510,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=0,mx+ ky=pi,my+ S+",
+          "dimension": 1023510,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=0,mx+ ky=pi,my+ S-",
+          "dimension": 1021365,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=0,mx+ ky=pi,my- S+",
+          "dimension": 1023777,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=0,mx+ ky=pi,my- S-",
+          "dimension": 1021632,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=0,mx+ ky=pi/2 S+",
+          "dimension": 2045142,
+          "multiplicity": 2
+        },
+        {
+          "sector": "kx=0,mx+ ky=pi/2 S-",
+          "dimension": 2045142,
+          "multiplicity": 2
+        },
+        {
+          "sector": "kx=0,mx- ky=0,my+ S+",
+          "dimension": 1021365,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=0,mx- ky=0,my+ S-",
+          "dimension": 1023510,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=0,mx- ky=0,my- S+",
+          "dimension": 1022578,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=0,mx- ky=0,my- S-",
+          "dimension": 1021863,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=0,mx- ky=pi,my+ S+",
+          "dimension": 1021863,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=0,mx- ky=pi,my+ S-",
+          "dimension": 1022578,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=0,mx- ky=pi,my- S+",
+          "dimension": 1022080,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=0,mx- ky=pi,my- S-",
+          "dimension": 1022795,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=0,mx- ky=pi/2 S+",
+          "dimension": 2044658,
+          "multiplicity": 2
+        },
+        {
+          "sector": "kx=0,mx- ky=pi/2 S-",
+          "dimension": 2044658,
+          "multiplicity": 2
+        },
+        {
+          "sector": "kx=pi,mx+ ky=0,my+ S+",
+          "dimension": 1023510,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=pi,mx+ ky=0,my+ S-",
+          "dimension": 1021365,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=pi,mx+ ky=0,my- S+",
+          "dimension": 1021863,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=pi,mx+ ky=0,my- S-",
+          "dimension": 1022578,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=pi,mx+ ky=pi,my+ S+",
+          "dimension": 1022578,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=pi,mx+ ky=pi,my+ S-",
+          "dimension": 1021863,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=pi,mx+ ky=pi,my- S+",
+          "dimension": 1022795,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=pi,mx+ ky=pi,my- S-",
+          "dimension": 1022080,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=pi,mx+ ky=pi/2 S+",
+          "dimension": 2044658,
+          "multiplicity": 2
+        },
+        {
+          "sector": "kx=pi,mx+ ky=pi/2 S-",
+          "dimension": 2044658,
+          "multiplicity": 2
+        },
+        {
+          "sector": "kx=pi,mx- ky=0,my+ S+",
+          "dimension": 1023777,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=pi,mx- ky=0,my+ S-",
+          "dimension": 1021632,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=pi,mx- ky=0,my- S+",
+          "dimension": 1022080,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=pi,mx- ky=0,my- S-",
+          "dimension": 1022795,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=pi,mx- ky=pi,my+ S+",
+          "dimension": 1022795,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=pi,mx- ky=pi,my+ S-",
+          "dimension": 1022080,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=pi,mx- ky=pi,my- S+",
+          "dimension": 1023062,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=pi,mx- ky=pi,my- S-",
+          "dimension": 1022347,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=pi,mx- ky=pi/2 S+",
+          "dimension": 2045142,
+          "multiplicity": 2
+        },
+        {
+          "sector": "kx=pi,mx- ky=pi/2 S-",
+          "dimension": 2045142,
+          "multiplicity": 2
+        },
+        {
+          "sector": "kx=pi/2 ky=0,my+ S+",
+          "dimension": 2045142,
+          "multiplicity": 2
+        },
+        {
+          "sector": "kx=pi/2 ky=0,my+ S-",
+          "dimension": 2045142,
+          "multiplicity": 2
+        },
+        {
+          "sector": "kx=pi/2 ky=0,my- S+",
+          "dimension": 2044658,
+          "multiplicity": 2
+        },
+        {
+          "sector": "kx=pi/2 ky=0,my- S-",
+          "dimension": 2044658,
+          "multiplicity": 2
+        },
+        {
+          "sector": "kx=pi/2 ky=pi,my+ S+",
+          "dimension": 2044658,
+          "multiplicity": 2
+        },
+        {
+          "sector": "kx=pi/2 ky=pi,my+ S-",
+          "dimension": 2044658,
+          "multiplicity": 2
+        },
+        {
+          "sector": "kx=pi/2 ky=pi,my- S+",
+          "dimension": 2045142,
+          "multiplicity": 2
+        },
+        {
+          "sector": "kx=pi/2 ky=pi,my- S-",
+          "dimension": 2045142,
+          "multiplicity": 2
+        },
+        {
+          "sector": "kx=pi/2 ky=pi/2 S+",
+          "dimension": 4089800,
+          "multiplicity": 4
+        },
+        {
+          "sector": "kx=pi/2 ky=pi/2 S-",
+          "dimension": 4089800,
+          "multiplicity": 4
+        }
+      ]
+    },
+    {
+      "lattice": "torus",
+      "N": 16,
+      "blocks": [
+        {
+          "sector": "kx=0,mx+ ky=0,my+ S+",
+          "dimension": 1300193,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=0,mx+ ky=0,my+ S-",
+          "dimension": 1292923,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=0,mx+ ky=0,my- S+",
+          "dimension": 1292244,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=0,mx+ ky=0,my- S-",
+          "dimension": 1294644,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=0,mx+ ky=pi,my+ S+",
+          "dimension": 1295556,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=0,mx+ ky=pi,my+ S-",
+          "dimension": 1293156,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=0,mx+ ky=pi,my- S+",
+          "dimension": 1296828,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=0,mx+ ky=pi,my- S-",
+          "dimension": 1294428,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=0,mx+ ky=pi/2 S+",
+          "dimension": 2589072,
+          "multiplicity": 2
+        },
+        {
+          "sector": "kx=0,mx+ ky=pi/2 S-",
+          "dimension": 2589072,
+          "multiplicity": 2
+        },
+        {
+          "sector": "kx=0,mx- ky=0,my+ S+",
+          "dimension": 1292244,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=0,mx- ky=0,my+ S-",
+          "dimension": 1294644,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=0,mx- ky=0,my- S+",
+          "dimension": 1293580,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=0,mx- ky=0,my- S-",
+          "dimension": 1292780,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=0,mx- ky=pi,my+ S+",
+          "dimension": 1292476,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=0,mx- ky=pi,my+ S-",
+          "dimension": 1293276,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=0,mx- ky=pi,my- S+",
+          "dimension": 1293348,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=0,mx- ky=pi,my- S-",
+          "dimension": 1294148,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=0,mx- ky=pi/2 S+",
+          "dimension": 2586928,
+          "multiplicity": 2
+        },
+        {
+          "sector": "kx=0,mx- ky=pi/2 S-",
+          "dimension": 2586928,
+          "multiplicity": 2
+        },
+        {
+          "sector": "kx=pi,mx+ ky=0,my+ S+",
+          "dimension": 1295556,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=pi,mx+ ky=0,my+ S-",
+          "dimension": 1293156,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=pi,mx+ ky=0,my- S+",
+          "dimension": 1292476,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=pi,mx+ ky=0,my- S-",
+          "dimension": 1293276,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=pi,mx+ ky=pi,my+ S+",
+          "dimension": 1293580,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=pi,mx+ ky=pi,my+ S-",
+          "dimension": 1292780,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=pi,mx+ ky=pi,my- S+",
+          "dimension": 1294452,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=pi,mx+ ky=pi,my- S-",
+          "dimension": 1293652,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=pi,mx+ ky=pi/2 S+",
+          "dimension": 2586928,
+          "multiplicity": 2
+        },
+        {
+          "sector": "kx=pi,mx+ ky=pi/2 S-",
+          "dimension": 2586928,
+          "multiplicity": 2
+        },
+        {
+          "sector": "kx=pi,mx- ky=0,my+ S+",
+          "dimension": 1296828,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=pi,mx- ky=0,my+ S-",
+          "dimension": 1294428,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=pi,mx- ky=0,my- S+",
+          "dimension": 1293348,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=pi,mx- ky=0,my- S-",
+          "dimension": 1294148,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=pi,mx- ky=pi,my+ S+",
+          "dimension": 1294452,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=pi,mx- ky=pi,my+ S-",
+          "dimension": 1293652,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=pi,mx- ky=pi,my- S+",
+          "dimension": 1295724,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=pi,mx- ky=pi,my- S-",
+          "dimension": 1294924,
+          "multiplicity": 1
+        },
+        {
+          "sector": "kx=pi,mx- ky=pi/2 S+",
+          "dimension": 2589072,
+          "multiplicity": 2
+        },
+        {
+          "sector": "kx=pi,mx- ky=pi/2 S-",
+          "dimension": 2589072,
+          "multiplicity": 2
+        },
+        {
+          "sector": "kx=pi/2 ky=0,my+ S+",
+          "dimension": 2589072,
+          "multiplicity": 2
+        },
+        {
+          "sector": "kx=pi/2 ky=0,my+ S-",
+          "dimension": 2589072,
+          "multiplicity": 2
+        },
+        {
+          "sector": "kx=pi/2 ky=0,my- S+",
+          "dimension": 2586928,
+          "multiplicity": 2
+        },
+        {
+          "sector": "kx=pi/2 ky=0,my- S-",
+          "dimension": 2586928,
+          "multiplicity": 2
+        },
+        {
+          "sector": "kx=pi/2 ky=pi,my+ S+",
+          "dimension": 2586928,
+          "multiplicity": 2
+        },
+        {
+          "sector": "kx=pi/2 ky=pi,my+ S-",
+          "dimension": 2586928,
+          "multiplicity": 2
+        },
+        {
+          "sector": "kx=pi/2 ky=pi,my- S+",
+          "dimension": 2589072,
+          "multiplicity": 2
+        },
+        {
+          "sector": "kx=pi/2 ky=pi,my- S-",
+          "dimension": 2589072,
+          "multiplicity": 2
+        },
+        {
+          "sector": "kx=pi/2 ky=pi/2 S+",
+          "dimension": 5176000,
+          "multiplicity": 4
+        },
+        {
+          "sector": "kx=pi/2 ky=pi/2 S-",
+          "dimension": 5176000,
+          "multiplicity": 4
+        }
+      ]
+    }
+  ],
+  "values": [
+    {
+      "lattice": "cylinder",
+      "tp": -0.2,
+      "N": 14,
+      "beta": 2,
+      "E": [
+        -0.5912835622952427,
+        1.6598801412412094e-07,
+        0.00016241581889159322
+      ],
+      "S00": [
+        0.4140081366196574,
+        1.6319274911028481e-07,
+        0.00026749670962374306
+      ],
+      "S0pi": [
+        0.33193120361478007,
+        1.2773885063726258e-07,
+        0.0002497336054520818
+      ],
+      "R": [
+        0.8017504349672236,
+        1.2267421942923774e-07,
+        0.00040061322844998546
+      ]
+    },
+    {
+      "lattice": "cylinder",
+      "tp": -0.2,
+      "N": 14,
+      "beta": 4,
+      "E": [
+        -0.6517503866368782,
+        1.0439993615494594e-07,
+        8.136162775204091e-05
+      ],
+      "S00": [
+        0.49284796265021746,
+        5.78886139295564e-08,
+        0.00033090664939240357
+      ],
+      "S0pi": [
+        0.40033012223584935,
+        1.0895850240801189e-07,
+        0.00034883096307834863
+      ],
+      "R": [
+        0.8122791460537505,
+        2.882120178063646e-07,
+        0.0005817943545141746
+      ]
+    },
+    {
+      "lattice": "cylinder",
+      "tp": -0.2,
+      "N": 14,
+      "beta": 6,
+      "E": [
+        -0.6799582461237516,
+        2.1173475861434956e-07,
+        9.737672483617372e-05
+      ],
+      "S00": [
+        0.5525667226007019,
+        4.851632832572983e-07,
+        0.00032980001178507063
+      ],
+      "S0pi": [
+        0.4645126248503184,
+        5.524730143663441e-07,
+        0.000379932448362573
+      ],
+      "R": [
+        0.8406453118712082,
+        4.3709993030790185e-07,
+        0.00041449920172453175
+      ]
+    },
+    {
+      "lattice": "cylinder",
+      "tp": -0.2,
+      "N": 14,
+      "beta": 8,
+      "E": [
+        -0.6949604057768516,
+        2.499341591329359e-07,
+        0.0001283321725979024
+      ],
+      "S00": [
+        0.5902808133677817,
+        5.345424150681802e-07,
+        0.0003708295203069845
+      ],
+      "S0pi": [
+        0.5126631151907195,
+        6.445278694946646e-07,
+        0.00045784744114272705
+      ],
+      "R": [
+        0.8685071640153387,
+        5.090089297278485e-07,
+        0.000352363056972336
+      ]
+    },
+    {
+      "lattice": "cylinder",
+      "tp": -0.2,
+      "N": 14,
+      "beta": 12,
+      "E": [
+        -0.7042140511283365,
+        1.2269303525905036e-07,
+        1.6004842722188156e-05
+      ],
+      "S00": [
+        0.6148748603815961,
+        1.2669362876617974e-07,
+        4.642132267090615e-05
+      ],
+      "S0pi": [
+        0.5527444347768405,
+        1.2882083477945414e-07,
+        6.248367174334387e-05
+      ],
+      "R": [
+        0.8989543570439733,
+        3.758591294747455e-07,
+        4.121990980707264e-05
+      ]
+    },
+    {
+      "lattice": "cylinder",
+      "tp": -0.2,
+      "N": 14,
+      "beta": 16,
+      "E": [
+        -0.7059222587029217,
+        1.6027759919229596e-07,
+        1.4002232025010052e-06
+      ],
+      "S00": [
+        0.6195441732686496,
+        1.6030958274912896e-07,
+        4.173068993199949e-06
+      ],
+      "S0pi": [
+        0.5641731461512731,
+        1.60328492111181e-07,
+        5.825314115743841e-06
+      ],
+      "R": [
+        0.9106261837227121,
+        4.942634154847625e-07,
+        3.726950183700325e-06
+      ]
+    },
+    {
+      "lattice": "cylinder",
+      "tp": -0.2,
+      "N": 14,
+      "beta": 20,
+      "E": [
+        -0.7064277704581363,
+        2.0003312888350933e-07,
+        1.1795473349133264e-07
+      ],
+      "S00": [
+        0.6209374392799838,
+        2.0003336593368095e-07,
+        3.5950615883500186e-07
+      ],
+      "S0pi": [
+        0.5688219309280841,
+        2.0003351216561567e-07,
+        5.105892644483466e-07
+      ],
+      "R": [
+        0.9160696310850076,
+        6.172559379129862e-07,
+        3.211593155528363e-07
+      ]
+    },
+    {
+      "lattice": "cylinder",
+      "tp": -0.2,
+      "N": 14,
+      "beta": "inf",
+      "E": [
+        -0.7068713225201898,
+        7.068713225560131e-14,
+        0.0
+      ],
+      "S00": [
+        0.622159151112916,
+        6.107567247016355e-10,
+        0.0
+      ],
+      "S0pi": [
+        0.573645333893904,
+        6.107567247016355e-10,
+        0.0
+      ],
+      "R": [
+        0.9220234611477938,
+        1.8877981817559934e-09,
+        0.0
+      ]
+    },
+    {
+      "lattice": "cylinder",
+      "tp": 0.0,
+      "N": 16,
+      "beta": 2,
+      "E": [
+        -0.35574037484849524,
+        2.08950758786099e-07,
+        0.00018548714155272012
+      ],
+      "S00": [
+        0.44230635445982536,
+        2.742442084014131e-07,
+        0.00030659965860757945
+      ],
+      "S0pi": [
+        0.40565605803527593,
+        2.9210601986696305e-07,
+        0.0003556469520077065
+      ],
+      "R": [
+        0.9171382096255224,
+        1.9328100953532943e-07,
+        0.00035725038265364904
+      ]
+    },
+    {
+      "lattice": "cylinder",
+      "tp": 0.0,
+      "N": 16,
+      "beta": 4,
+      "E": [
+        -0.4401067816409575,
+        2.0701676598135422e-07,
+        0.00011569410878750275
+      ],
+      "S00": [
+        0.5609161820923487,
+        2.943203871599411e-07,
+        0.00023638210330681906
+      ],
+      "S0pi": [
+        0.5399405706626342,
+        3.261767199020676e-07,
+        0.0002710501426608458
+      ],
+      "R": [
+        0.9626047311534667,
+        2.0517589848857041e-07,
+        0.0002540572111214842
+      ]
+    },
+    {
+      "lattice": "cylinder",
+      "tp": 0.0,
+      "N": 16,
+      "beta": 6,
+      "E": [
+        -0.46871247535069205,
+        8.829332494187461e-08,
+        6.816162242379329e-05
+      ],
+      "S00": [
+        0.6031728404305486,
+        1.0461519925900061e-07,
+        0.00011126127013878191
+      ],
+      "S0pi": [
+        0.591442543676252,
+        1.116875798895709e-07,
+        0.00012550660931407814
+      ],
+      "R": [
+        0.9805523459147739,
+        1.9612368240701916e-07,
+        6.449279155780234e-05
+      ]
+    },
+    {
+      "lattice": "cylinder",
+      "tp": 0.0,
+      "N": 16,
+      "beta": 8,
+      "E": [
+        -0.47508587412161823,
+        9.173609801012712e-08,
+        5.309709090248544e-05
+      ],
+      "S00": [
+        0.6128899894645312,
+        1.0110643722344548e-07,
+        8.760092210737708e-05
+      ],
+      "S0pi": [
+        0.6042726925668838,
+        1.0505523440947911e-07,
+        9.857770235437193e-05
+      ],
+      "R": [
+        0.9859398961546489,
+        2.47060399122218e-07,
+        4.099207191910513e-05
+      ]
+    },
+    {
+      "lattice": "cylinder",
+      "tp": 0.0,
+      "N": 16,
+      "beta": 12,
+      "E": [
+        -0.47755383180871097,
+        1.108612812182035e-07,
+        1.8386598456196474e-06
+      ],
+      "S00": [
+        0.6171356015292427,
+        1.1087275021663121e-07,
+        3.0647654624885916e-06
+      ],
+      "S0pi": [
+        0.6104723156725101,
+        1.1087722925765027e-07,
+        3.4268925254354635e-06
+      ],
+      "R": [
+        0.9892028820890885,
+        3.5727871315546673e-07,
+        1.213907210423507e-06
+      ]
+    },
+    {
+      "lattice": "cylinder",
+      "tp": 0.0,
+      "N": 16,
+      "beta": 16,
+      "E": [
+        -0.4782286500376713,
+        1.4739296194876684e-07,
+        5.964716685035095e-08
+      ],
+      "S00": [
+        0.6185215433977641,
+        1.473929746902686e-07,
+        1.0126638683477364e-07
+      ],
+      "S0pi": [
+        0.6125621871811975,
+        1.4739297905412538e-07,
+        1.1220228495266691e-07
+      ],
+      "R": [
+        0.9903651598231651,
+        4.7430163289319296e-07,
+        3.5105820811582275e-08
+      ]
+    },
+    {
+      "lattice": "cylinder",
+      "tp": 0.0,
+      "N": 16,
+      "beta": 20,
+      "E": [
+        -0.4785299593568947,
+        1.8394494066612346e-07,
+        1.912948326261825e-09
+      ],
+      "S00": [
+        0.6191722609333514,
+        1.8394494067992128e-07,
+        3.3031183048644903e-09
+      ],
+      "S0pi": [
+        0.6135415191326433,
+        1.8394494068405022e-07,
+        3.6285812431665314e-09
+      ],
+      "R": [
+        0.9909060173460933,
+        5.914623640291055e-07,
+        1.0132438817413097e-09
+      ]
+    },
+    {
+      "lattice": "cylinder",
+      "tp": 0.0,
+      "N": 16,
+      "beta": "inf",
+      "E": [
+        -0.4788089243890198,
+        4.7880892441437365e-14,
+        0.0
+      ],
+      "S00": [
+        0.619782186764374,
+        4.744199295702518e-10,
+        0.0
+      ],
+      "S0pi": [
+        0.614458408478555,
+        4.744199295702518e-10,
+        0.0
+      ],
+      "R": [
+        0.9914102431474964,
+        1.5253495669904939e-09,
+        0.0
+      ]
+    },
+    {
+      "lattice": "cylinder",
+      "tp": 0.2,
+      "N": 14,
+      "beta": 2,
+      "E": [
+        -0.6230312352356676,
+        1.910950979808553e-07,
+        0.00018459168313825938
+      ],
+      "S00": [
+        0.4267623972110739,
+        1.2091233156806953e-07,
+        0.00023283329360183067
+      ],
+      "S0pi": [
+        0.3503835116727515,
+        1.2108259328461276e-07,
+        0.0002840681763924878
+      ],
+      "R": [
+        0.821027142884508,
+        1.2375635911487243e-07,
+        0.0004959028336728959
+      ]
+    },
+    {
+      "lattice": "cylinder",
+      "tp": 0.2,
+      "N": 14,
+      "beta": 4,
+      "E": [
+        -0.7013944020584002,
+        1.2876586820800286e-07,
+        8.033456914885917e-05
+      ],
+      "S00": [
+        0.4818388667451098,
+        1.2188908238180586e-07,
+        0.0003236947761393736
+      ],
+      "S0pi": [
+        0.4150076314929727,
+        1.5581672274307495e-07,
+        0.0003740808964029624
+      ],
+      "R": [
+        0.8612996172276604,
+        2.3352287898949727e-07,
+        0.0004964341252102667
+      ]
+    },
+    {
+      "lattice": "cylinder",
+      "tp": 0.2,
+      "N": 14,
+      "beta": 6,
+      "E": [
+        -0.7314270531323928,
+        1.2611267826828488e-07,
+        8.798719063071671e-05
+      ],
+      "S00": [
+        0.5055918386366387,
+        1.026504363339894e-07,
+        0.00017103635464501532
+      ],
+      "S0pi": [
+        0.450875284214996,
+        1.2454842739417843e-07,
+        0.00019524435855589696
+      ],
+      "R": [
+        0.891777219804043,
+        2.5452074473184804e-07,
+        0.0001877541030447746
+      ]
+    },
+    {
+      "lattice": "cylinder",
+      "tp": 0.2,
+      "N": 14,
+      "beta": 8,
+      "E": [
+        -0.7432099630760913,
+        1.079083688971525e-07,
+        6.907282544350599e-05
+      ],
+      "S00": [
+        0.5144836652580416,
+        8.928907839850124e-08,
+        0.00011847704820740328
+      ],
+      "S0pi": [
+        0.46720909192517257,
+        1.0153972142710358e-07,
+        0.0001353911493656655
+      ],
+      "R": [
+        0.9081125864138792,
+        2.9397047534345006e-07,
+        0.00010596245065510583
+      ]
+    },
+    {
+      "lattice": "cylinder",
+      "tp": 0.2,
+      "N": 14,
+      "beta": 12,
+      "E": [
+        -0.7488148912065968,
+        1.0862451297655725e-07,
+        3.798952165796341e-06
+      ],
+      "S00": [
+        0.5179894512620785,
+        1.0854037966171719e-07,
+        6.140116920656682e-06
+      ],
+      "S0pi": [
+        0.47600428166651854,
+        1.0857128511168089e-07,
+        6.722454717578801e-06
+      ],
+      "R": [
+        0.9189458984285039,
+        4.0210009773558317e-07,
+        4.088820271139968e-06
+      ]
+    },
+    {
+      "lattice": "cylinder",
+      "tp": 0.2,
+      "N": 14,
+      "beta": 16,
+      "E": [
+        -0.7496095427778824,
+        1.4430972055748693e-07,
+        1.7910477917850826e-07
+      ],
+      "S00": [
+        0.5183795858172471,
+        1.443095287873779e-07,
+        2.9095107820221243e-07
+      ],
+      "S0pi": [
+        0.4774782988849294,
+        1.4430953491726535e-07,
+        3.0680553502256245e-07
+      ],
+      "R": [
+        0.9210978054472667,
+        5.348063989708092e-07,
+        1.5122689675996278e-07
+      ]
+    },
+    {
+      "lattice": "cylinder",
+      "tp": 0.2,
+      "N": 14,
+      "beta": 20,
+      "E": [
+        -0.7497639759641787,
+        1.80093500842539e-07,
+        8.466979370779396e-09
+      ],
+      "S00": [
+        0.5184426647342409,
+        1.80093500526365e-07,
+        1.3976276245563462e-08
+      ],
+      "S0pi": [
+        0.4777910171508483,
+        1.8009350039240258e-07,
+        1.4363046360187158e-08
+      ],
+      "R": [
+        0.9215889232337175,
+        6.675100238937983e-07,
+        6.0351569699499465e-09
+      ]
+    },
+    {
+      "lattice": "cylinder",
+      "tp": 0.2,
+      "N": 14,
+      "beta": "inf",
+      "E": [
+        -0.7498165025460068,
+        7.498165026929235e-14,
+        0.0
+      ],
+      "S00": [
+        0.51846171898132,
+        8.967055199657249e-10,
+        0.0
+      ],
+      "S0pi": [
+        0.477901063435146,
+        8.967055199657249e-10,
+        0.0
+      ],
+      "R": [
+        0.9217673088268348,
+        3.3247928545255826e-09,
+        0.0
+      ]
+    },
+    {
+      "lattice": "torus",
+      "tp": -0.2,
+      "N": 14,
+      "beta": 2,
+      "E": [
+        -0.6559746606882118,
+        2.8345092906844534e-07,
+        0.00021615009484664803
+      ],
+      "S00": [
+        0.4051448244416798,
+        2.2009002998116359e-07,
+        0.00022944494605637268
+      ],
+      "S0pi": [
+        0.32868343216668766,
+        1.5283705983644563e-07,
+        0.00023785155530051802
+      ],
+      "R": [
+        0.8112739256132379,
+        1.6595018237537641e-07,
+        0.0003849695133015895
+      ]
+    },
+    {
+      "lattice": "torus",
+      "tp": -0.2,
+      "N": 14,
+      "beta": 4,
+      "E": [
+        -0.7131980665571441,
+        8.047895782643561e-08,
+        8.421555471681374e-05
+      ],
+      "S00": [
+        0.45893258111044744,
+        2.170553150171872e-07,
+        0.00021277143622006455
+      ],
+      "S0pi": [
+        0.369023960432698,
+        1.9224775700616916e-07,
+        0.0002814152777606219
+      ],
+      "R": [
+        0.8040918767192258,
+        1.6834528500772218e-07,
+        0.00044868581643834894
+      ]
+    },
+    {
+      "lattice": "torus",
+      "tp": -0.2,
+      "N": 14,
+      "beta": 6,
+      "E": [
+        -0.733941840957733,
+        2.557039311905015e-07,
+        0.00010214443856818755
+      ],
+      "S00": [
+        0.4834255969738133,
+        4.6626394138803897e-07,
+        0.00023671834492091455
+      ],
+      "S0pi": [
+        0.38991752347083075,
+        4.1153545950567537e-07,
+        0.0002499720174397566
+      ],
+      "R": [
+        0.8065719438765097,
+        2.6136405052805557e-07,
+        0.0002877991476646869
+      ]
+    },
+    {
+      "lattice": "torus",
+      "tp": -0.2,
+      "N": 14,
+      "beta": 8,
+      "E": [
+        -0.7426746633325935,
+        4.290685140970547e-07,
+        0.0001578979618479301
+      ],
+      "S00": [
+        0.4926364627720999,
+        7.28643755067505e-07,
+        0.0003172582469333923
+      ],
+      "S0pi": [
+        0.399686896469011,
+        6.738565536419998e-07,
+        0.00032209046396451
+      ],
+      "R": [
+        0.8113221953160853,
+        4.0748191796776327e-07,
+        0.0002890116581973929
+      ]
+    },
+    {
+      "lattice": "torus",
+      "tp": -0.2,
+      "N": 14,
+      "beta": 12,
+      "E": [
+        -0.7490016614917114,
+        1.3213082103553424e-07,
+        3.813142357117432e-05
+      ],
+      "S00": [
+        0.4925370871670216,
+        1.4025651654488857e-07,
+        6.0511221096694633e-05
+      ],
+      "S0pi": [
+        0.40535929529878945,
+        1.4116853972852272e-07,
+        6.64286505289752e-05
+      ],
+      "R": [
+        0.8230025836842825,
+        4.357092865272848e-07,
+        5.485156319705019e-05
+      ]
+    },
+    {
+      "lattice": "torus",
+      "tp": -0.2,
+      "N": 14,
+      "beta": 16,
+      "E": [
+        -0.75166133437439,
+        1.53471345779898e-07,
+        6.653555683615357e-06
+      ],
+      "S00": [
+        0.48498979636447476,
+        1.5351842457199297e-07,
+        8.005444389059961e-06
+      ],
+      "S0pi": [
+        0.4040374368214671,
+        1.5361646172470778e-07,
+        9.903386052055178e-06
+      ],
+      "R": [
+        0.8330844068270435,
+        5.785904673636904e-07,
+        9.165704284330407e-06
+      ]
+    },
+    {
+      "lattice": "torus",
+      "tp": -0.2,
+      "N": 14,
+      "beta": 20,
+      "E": [
+        -0.753354595521301,
+        1.9094929552976914e-07,
+        1.014651280209051e-06
+      ],
+      "S00": [
+        0.47670494183838175,
+        1.9094678183389062e-07,
+        8.938699586328215e-07
+      ],
+      "S0pi": [
+        0.40051152875873525,
+        1.9094985998308382e-07,
+        1.262929864383782e-06
+      ],
+      "R": [
+        0.840166513093379,
+        7.370656238895215e-07,
+        1.3609708962642881e-06
+      ]
+    },
+    {
+      "lattice": "torus",
+      "tp": -0.2,
+      "N": 14,
+      "beta": "inf",
+      "E": [
+        -0.756155419085869,
+        7.561554190952806e-14,
+        0.0
+      ],
+      "S00": [
+        0.455783824403003,
+        3.705348835188075e-10,
+        0.0
+      ],
+      "S0pi": [
+        0.386182284864287,
+        3.705348835188075e-10,
+        0.0
+      ],
+      "R": [
+        0.8472926510064682,
+        1.502778543191719e-09,
+        0.0
+      ]
+    },
+    {
+      "lattice": "torus",
+      "tp": 0.0,
+      "N": 16,
+      "beta": 2,
+      "E": [
+        -0.4011985358144364,
+        4.09882890253351e-07,
+        0.000273176175446831
+      ],
+      "S00": [
+        0.43846453018172366,
+        4.760788947849461e-07,
+        0.00033183055930007026
+      ],
+      "S0pi": [
+        0.4023208688835348,
+        5.079998334117011e-07,
+        0.00037876349844026183
+      ],
+      "R": [
+        0.9175676507214644,
+        2.6837357667218556e-07,
+        0.00037159364450613794
+      ]
+    },
+    {
+      "lattice": "torus",
+      "tp": 0.0,
+      "N": 16,
+      "beta": 4,
+      "E": [
+        -0.4980521735607608,
+        3.8673306503391903e-07,
+        0.00019102895747008657
+      ],
+      "S00": [
+        0.5554495401488048,
+        4.6956006916864263e-07,
+        0.00024671968109922363
+      ],
+      "S0pi": [
+        0.5347951499264452,
+        5.564391763278844e-07,
+        0.0003012088579534983
+      ],
+      "R": [
+        0.9628150016708514,
+        3.1481590515609666e-07,
+        0.00026708877225568227
+      ]
+    },
+    {
+      "lattice": "torus",
+      "tp": 0.0,
+      "N": 16,
+      "beta": 6,
+      "E": [
+        -0.5224407946071111,
+        8.844242109017816e-08,
+        7.079803613979283e-05
+      ],
+      "S00": [
+        0.5864957304891097,
+        9.614617521090466e-08,
+        8.965443508348727e-05
+      ],
+      "S0pi": [
+        0.5718533812259435,
+        1.0385100640659687e-07,
+        0.000107917237943514
+      ],
+      "R": [
+        0.9750341758652612,
+        2.0649350127966483e-07,
+        6.234888930056909e-05
+      ]
+    },
+    {
+      "lattice": "torus",
+      "tp": 0.0,
+      "N": 16,
+      "beta": 8,
+      "E": [
+        -0.5264587096676696,
+        8.285746896700384e-08,
+        3.4729028119640025e-05
+      ],
+      "S00": [
+        0.5920178740588136,
+        8.473411800660444e-08,
+        4.486151025618205e-05
+      ],
+      "S0pi": [
+        0.578895843612475,
+        8.601676743552822e-08,
+        5.148895632606337e-05
+      ],
+      "R": [
+        0.9778350772479636,
+        2.562578065042175e-07,
+        2.504576677194073e-05
+      ]
+    },
+    {
+      "lattice": "torus",
+      "tp": 0.0,
+      "N": 16,
+      "beta": 12,
+      "E": [
+        -0.5281204394493066,
+        1.1345381221310626e-07,
+        9.392540689503008e-07
+      ],
+      "S00": [
+        0.5946109280631431,
+        1.1345516433422168e-07,
+        1.212982606861474e-06
+      ],
+      "S0pi": [
+        0.5824998358053932,
+        1.1345613587534698e-07,
+        1.4025889780372328e-06
+      ],
+      "R": [
+        0.9796319043492859,
+        3.7770601664294286e-07,
+        6.422447948286031e-07
+      ]
+    },
+    {
+      "lattice": "torus",
+      "tp": 0.0,
+      "N": 16,
+      "beta": 16,
+      "E": [
+        -0.5287248924283933,
+        1.5086894153411838e-07,
+        2.371030949137743e-08
+      ],
+      "S00": [
+        0.5956079918821939,
+        1.5086894238954542e-07,
+        3.059276618484836e-08
+      ],
+      "S0pi": [
+        0.5839360697735011,
+        1.5086894301288234e-07,
+        3.5450769819833806e-08
+      ],
+      "R": [
+        0.9804033487331018,
+        5.016409377310783e-07,
+        1.5513804304603086e-08
+      ]
+    },
+    {
+      "lattice": "torus",
+      "tp": 0.0,
+      "N": 16,
+      "beta": 20,
+      "E": [
+        -0.5290211440350052,
+        1.8828893845943616e-07,
+        5.811176174734669e-10
+      ],
+      "S00": [
+        0.5960985382616387,
+        1.8828893845994642e-07,
+        7.485466258011143e-10
+      ],
+      "S0pi": [
+        0.5846443475654041,
+        1.8828893846032017e-07,
+        8.67803405563494e-10
+      ],
+      "R": [
+        0.9807847361450714,
+        6.256681258937092e-07,
+        3.645674109644673e-10
+      ]
+    },
+    {
+      "lattice": "torus",
+      "tp": 0.0,
+      "N": 16,
+      "beta": "inf",
+      "E": [
+        -0.5293046883873052,
+        5.2930468850928846e-14,
+        0.0
+      ],
+      "S00": [
+        0.596568203129934,
+        1.0433136273802905e-09,
+        0.0
+      ],
+      "S0pi": [
+        0.585322615401717,
+        1.0433136273802905e-09,
+        0.0
+      ],
+      "R": [
+        0.9811495355112522,
+        3.4657510562034686e-09,
+        0.0
+      ]
+    },
+    {
+      "lattice": "torus",
+      "tp": 0.2,
+      "N": 14,
+      "beta": 2,
+      "E": [
+        -0.6913799685429612,
+        3.5981115533038393e-07,
+        0.0002696086594163074
+      ],
+      "S00": [
+        0.4312595151859954,
+        2.410843983391101e-07,
+        0.0002007632609984528
+      ],
+      "S0pi": [
+        0.3543165049320876,
+        2.932238956527799e-07,
+        0.000322384000732406
+      ],
+      "R": [
+        0.8215853620743336,
+        3.0461302308472614e-07,
+        0.0005167999782332423
+      ]
+    },
+    {
+      "lattice": "torus",
+      "tp": 0.2,
+      "N": 14,
+      "beta": 4,
+      "E": [
+        -0.7687161599841965,
+        9.59395555240038e-08,
+        9.936234163226579e-05
+      ],
+      "S00": [
+        0.4899047118443543,
+        2.304219889614222e-07,
+        0.00012413677275526836
+      ],
+      "S0pi": [
+        0.42643204178944794,
+        2.0446542651088086e-07,
+        0.0003198171560061801
+      ],
+      "R": [
+        0.870438743452886,
+        8.316910266582927e-07,
+        0.0005930169448935695
+      ]
+    },
+    {
+      "lattice": "torus",
+      "tp": 0.2,
+      "N": 14,
+      "beta": 6,
+      "E": [
+        -0.7968309479251242,
+        2.7882568827890666e-07,
+        0.0001407379660834325
+      ],
+      "S00": [
+        0.5163091408799987,
+        3.216115920157445e-07,
+        0.00016548110263698548
+      ],
+      "S0pi": [
+        0.4809788637823888,
+        3.6010374321161114e-07,
+        0.00021825191272832948
+      ],
+      "R": [
+        0.9315714669753998,
+        2.5482599157587687e-07,
+        0.0001996898182445387
+      ]
+    },
+    {
+      "lattice": "torus",
+      "tp": 0.2,
+      "N": 14,
+      "beta": 8,
+      "E": [
+        -0.8066970944632115,
+        4.841341781431805e-07,
+        0.0002153451866934799
+      ],
+      "S00": [
+        0.5265197754249601,
+        5.492001337924525e-07,
+        0.0002479929806050777
+      ],
+      "S0pi": [
+        0.5112197381771486,
+        8.005530086967779e-07,
+        0.00038183112530222016
+      ],
+      "R": [
+        0.970941191647621,
+        6.667801236668e-07,
+        0.00028644374183995627
+      ]
+    },
+    {
+      "lattice": "torus",
+      "tp": 0.2,
+      "N": 14,
+      "beta": 12,
+      "E": [
+        -0.8116095415597416,
+        8.439373334263476e-08,
+        2.2736376716120247e-05
+      ],
+      "S00": [
+        0.531738369130439,
+        8.502258579980056e-08,
+        2.6031178622329268e-05
+      ],
+      "S0pi": [
+        0.5334983377671961,
+        8.888139619638575e-08,
+        4.6245451121829984e-05
+      ],
+      "R": [
+        1.0033098394604008,
+        3.0810424230192494e-07,
+        3.8089728782066895e-05
+      ]
+    },
+    {
+      "lattice": "torus",
+      "tp": 0.2,
+      "N": 14,
+      "beta": 16,
+      "E": [
+        -0.8126839233284987,
+        1.063332078007517e-07,
+        2.0162504018753205e-06
+      ],
+      "S00": [
+        0.5328406374629946,
+        1.0633776800743047e-07,
+        2.2902748908599465e-06
+      ],
+      "S0pi": [
+        0.5398804942159282,
+        1.0637059469842815e-07,
+        4.2552704462840045e-06
+      ],
+      "R": [
+        1.0132119366616863,
+        4.0168295143158546e-07,
+        3.6355726610438177e-06
+      ]
+    },
+    {
+      "lattice": "torus",
+      "tp": 0.2,
+      "N": 14,
+      "beta": 20,
+      "E": [
+        -0.8130460713500247,
+        1.3257970333063526e-07,
+        1.7335487434897032e-07
+      ],
+      "S00": [
+        0.5331962612799457,
+        1.3257973521304817e-07,
+        1.9574815621579792e-07
+      ],
+      "S0pi": [
+        0.5421616441101313,
+        1.3257998408605612e-07,
+        3.7003792292203155e-07
+      ],
+      "R": [
+        1.0168144142808955,
+        5.014821010455601e-07,
+        3.2080669221248075e-07
+      ]
+    },
+    {
+      "lattice": "torus",
+      "tp": 0.2,
+      "N": 14,
+      "beta": "inf",
+      "E": [
+        -0.8133156706013209,
+        8.133156706045904e-14,
+        0.0
+      ],
+      "S00": [
+        0.533453165089029,
+        1.6789083876382042e-10,
+        0.0
+      ],
+      "S0pi": [
+        0.543862855466181,
+        1.6789083876382042e-10,
+        0.0
+      ],
+      "R": [
+        1.0195137850113134,
+        6.365906864115634e-10,
+        0.0
+      ]
+    }
+  ],
+  "control": [
+    {
+      "lattice": "cylinder",
+      "tp": -0.2,
+      "N": 4,
+      "beta": 2,
+      "E": [
+        -0.5436859568815635,
+        9.61032947029273e-08,
+        0.00015393767148056406
+      ],
+      "S00": [
+        0.4013668372636581,
+        3.9442757117542904e-08,
+        0.00010032075704833375
+      ],
+      "S0pi": [
+        0.454141499181645,
+        3.896907697548332e-08,
+        8.040166389976937e-05
+      ],
+      "R": [
+        1.131487350269846,
+        1.2330477366188362e-07,
+        0.0003483719668030311
+      ]
+    },
+    {
+      "lattice": "cylinder",
+      "tp": -0.2,
+      "N": 4,
+      "beta": 4,
+      "E": [
+        -0.6035051801983398,
+        3.9345904046740366e-08,
+        3.431164456686815e-06
+      ],
+      "S00": [
+        0.43836742314399724,
+        3.933036824849217e-08,
+        1.8487326196041704e-06
+      ],
+      "S0pi": [
+        0.47774927229564307,
+        3.932856282731501e-08,
+        1.4448114063745063e-06
+      ],
+      "R": [
+        1.0898375359856736,
+        1.8745222345191057e-07,
+        4.158812273560673e-06
+      ]
+    },
+    {
+      "lattice": "cylinder",
+      "tp": -0.2,
+      "N": 4,
+      "beta": 6,
+      "E": [
+        -0.6166919607146428,
+        5.845381890045395e-08,
+        2.5759062788436488e-08
+      ],
+      "S00": [
+        0.453360385328374,
+        5.845381812692659e-08,
+        1.3856527493866402e-08
+      ],
+      "S0pi": [
+        0.48619555311997564,
+        5.845381804238704e-08,
+        1.1169411593382925e-08
+      ],
+      "R": [
+        1.0724261952614556,
+        2.6720734011988233e-07,
+        2.4868479033995613e-08
+      ]
+    },
+    {
+      "lattice": "cylinder",
+      "tp": -0.2,
+      "N": 4,
+      "beta": 8,
+      "E": [
+        -0.6198904753884785,
+        7.758781751286297e-08,
+        2.9689717858566e-10
+      ],
+      "S00": [
+        0.4579299902845732,
+        7.758781751276629e-08,
+        1.6201827362084165e-10
+      ],
+      "S0pi": [
+        0.48858123484850535,
+        7.75878175127591e-08,
+        1.3308676511688526e-10
+      ],
+      "R": [
+        1.066934346328539,
+        3.5020402305161536e-07,
+        2.58932916610573e-10
+      ]
+    },
+    {
+      "lattice": "cylinder",
+      "tp": -0.2,
+      "N": 4,
+      "beta": 12,
+      "E": [
+        -0.6209995326870339,
+        1.1585581751268555e-07,
+        1.1162162062485871e-14
+      ],
+      "S00": [
+        0.4597482434432172,
+        1.1585581751268555e-07,
+        5.44782560240729e-15
+      ],
+      "S0pi": [
+        0.48939786844384336,
+        1.1585581751268555e-07,
+        4.755082748703136e-15
+      ],
+      "R": [
+        1.064491002246294,
+        5.202484103506295e-07,
+        7.13479634862815e-15
+      ]
+    },
+    {
+      "lattice": "cylinder",
+      "tp": -0.2,
+      "N": 4,
+      "beta": 16,
+      "E": [
+        -0.621099089626082,
+        1.5412381751268555e-07,
+        4.512700376697106e-19
+      ],
+      "S00": [
+        0.459933126888515,
+        1.5412381751268555e-07,
+        2.0155017216137662e-19
+      ],
+      "S0pi": [
+        0.4894601015776536,
+        1.5412381751268555e-07,
+        1.8243133744220402e-19
+      ],
+      "R": [
+        1.0641984083401232,
+        6.917139040391514e-07,
+        2.2685669202601874e-19
+      ]
+    },
+    {
+      "lattice": "cylinder",
+      "tp": -0.2,
+      "N": 4,
+      "beta": 20,
+      "E": [
+        -0.6211091136006355,
+        1.9239181751268553e-07,
+        1.9027489111416512e-23
+      ],
+      "S00": [
+        0.45995324362931145,
+        1.9239181751268553e-07,
+        7.929067136851529e-24
+      ],
+      "S0pi": [
+        0.4894650782977813,
+        1.9239181751268553e-07,
+        7.39299170140741e-24
+      ],
+      "R": [
+        1.0641626840928515,
+        8.634095224569023e-07,
+        8.187432704325968e-24
+      ]
+    },
+    {
+      "lattice": "cylinder",
+      "tp": -0.2,
+      "N": 4,
+      "beta": "inf",
+      "E": [
+        -0.6211103073338345,
+        6.211103073399067e-14,
+        0.0
+      ],
+      "S00": [
+        0.45995579714231,
+        1.3808080151176452e-10,
+        0.0
+      ],
+      "S0pi": [
+        0.489465515513184,
+        1.3808080151176452e-10,
+        0.0
+      ],
+      "R": [
+        1.0641577267950897,
+        6.206694448009037e-10,
+        0.0
+      ]
+    },
+    {
+      "lattice": "cylinder",
+      "tp": 0.0,
+      "N": 4,
+      "beta": 2,
+      "E": [
+        -0.6655857570847694,
+        1.6965181151688742e-07,
+        0.00023786773250622883
+      ],
+      "S00": [
+        0.443827271270302,
+        6.730634243225704e-08,
+        0.00012142244412924796
+      ],
+      "S0pi": [
+        0.4640633425721975,
+        6.121112582432957e-08,
+        0.00011015603050197617
+      ],
+      "R": [
+        1.045594474724315,
+        7.345351534241524e-08,
+        0.0003262744322579382
+      ]
+    },
+    {
+      "lattice": "cylinder",
+      "tp": 0.0,
+      "N": 4,
+      "beta": 4,
+      "E": [
+        -0.7175002296177319,
+        3.0390467272343767e-08,
+        2.8456951663066392e-06
+      ],
+      "S00": [
+        0.4787148786699346,
+        3.038089618887396e-08,
+        1.356285058250941e-06
+      ],
+      "S0pi": [
+        0.48601095268701394,
+        3.037946494542958e-08,
+        1.1549631207807331e-06
+      ],
+      "R": [
+        1.0152409593730423,
+        1.2786634006969827e-07,
+        2.176554099101098e-06
+      ]
+    },
+    {
+      "lattice": "cylinder",
+      "tp": 0.0,
+      "N": 4,
+      "beta": 6,
+      "E": [
+        -0.7234425088995443,
+        4.503380798476213e-08,
+        1.5758172396579267e-08
+      ],
+      "S00": [
+        0.4847651142499766,
+        4.503380770351266e-08,
+        7.508977997116444e-09
+      ],
+      "S0pi": [
+        0.490016572669518,
+        4.503380765722541e-08,
+        6.226940998323835e-09
+      ],
+      "R": [
+        1.0108329957440654,
+        1.8680276980470572e-07,
+        9.857593632175664e-09
+      ]
+    },
+    {
+      "lattice": "cylinder",
+      "tp": 0.0,
+      "N": 4,
+      "beta": 8,
+      "E": [
+        -0.7242944224380534,
+        5.969380748365255e-08,
+        1.8001911261082402e-10
+      ],
+      "S00": [
+        0.4857064958548138,
+        5.969380748361455e-08,
+        8.042284980823169e-11
+      ],
+      "S0pi": [
+        0.4906870810343721,
+        5.969380748360942e-08,
+        6.740561629121292e-11
+      ],
+      "R": [
+        1.0102543104159905,
+        2.4706223783941357e-07,
+        9.414265933054358e-11
+      ]
+    },
+    {
+      "lattice": "cylinder",
+      "tp": 0.0,
+      "N": 4,
+      "beta": 12,
+      "E": [
+        -0.7244526359848121,
+        8.901380748358851e-08,
+        5.493144231801263e-15
+      ],
+      "S00": [
+        0.48588351882481623,
+        8.901380748358851e-08,
+        2.23437296224566e-15
+      ],
+      "S0pi": [
+        0.490822605690551,
+        8.901380748358851e-08,
+        1.7921515953985395e-15
+      ],
+      "R": [
+        1.010165166494391,
+        3.6826203855056233e-07,
+        2.2577984348023746e-15
+      ]
+    },
+    {
+      "lattice": "cylinder",
+      "tp": 0.0,
+      "N": 4,
+      "beta": 16,
+      "E": [
+        -0.724457272438037,
+        1.1833380748358851e-07,
+        1.7880877418343547e-19
+      ],
+      "S00": [
+        0.4858886444516438,
+        1.1833380748358851e-07,
+        6.592024655161883e-20
+      ],
+      "S0pi": [
+        0.4908269423617297,
+        1.1833380748358851e-07,
+        5.109086816067829e-20
+      ],
+      "R": [
+        1.0101634355247364,
+        4.895572179061414e-07,
+        5.999351663151084e-20
+      ]
+    },
+    {
+      "lattice": "cylinder",
+      "tp": 0.0,
+      "N": 4,
+      "beta": 20,
+      "E": [
+        -0.7244574197309018,
+        1.476538074835885e-07,
+        6.039695972913969e-24
+      ],
+      "S00": [
+        0.4858888046246574,
+        1.476538074835885e-07,
+        2.0373585854263974e-24
+      ],
+      "S0pi": [
+        0.490827087224164,
+        1.476538074835885e-07,
+        1.5358914413749115e-24
+      ],
+      "R": [
+        1.0101634006639058,
+        6.108563871963759e-07,
+        1.6957101005444456e-24
+      ]
+    },
+    {
+      "lattice": "cylinder",
+      "tp": 0.0,
+      "N": 4,
+      "beta": "inf",
+      "E": [
+        -0.7244574247427387,
+        7.244574247427512e-14,
+        0.0
+      ],
+      "S00": [
+        0.485888810006295,
+        5.929777273789614e-12,
+        0.0
+      ],
+      "S0pi": [
+        0.49082709230031,
+        5.929777273789614e-12,
+        0.0
+      ],
+      "R": [
+        1.0101633999226098,
+        2.553199374041109e-11,
+        0.0
+      ]
+    },
+    {
+      "lattice": "cylinder",
+      "tp": 0.2,
+      "N": 4,
+      "beta": 2,
+      "E": [
+        -0.789675008578063,
+        1.5536357184098044e-07,
+        0.000255818519615213
+      ],
+      "S00": [
+        0.4712912147787301,
+        5.6498769334701434e-08,
+        0.00010469698551616302
+      ],
+      "S0pi": [
+        0.47347420421267555,
+        5.3343491884226665e-08,
+        0.00010876372049174572
+      ],
+      "R": [
+        1.0046319332198255,
+        4.1705926231749855e-08,
+        0.0002644062595466187
+      ]
+    },
+    {
+      "lattice": "cylinder",
+      "tp": 0.2,
+      "N": 4,
+      "beta": 4,
+      "E": [
+        -0.8273743440895305,
+        1.6772849031605465e-08,
+        1.5203042445307108e-06
+      ],
+      "S00": [
+        0.4956231884884284,
+        1.6770203106215323e-08,
+        6.847552795401666e-07
+      ],
+      "S0pi": [
+        0.49023891304781814,
+        1.6769962492327606e-08,
+        6.575451866313112e-07
+      ],
+      "R": [
+        0.9891363528469451,
+        6.729843033981019e-08,
+        1.2853051288997406e-06
+      ]
+    },
+    {
+      "lattice": "cylinder",
+      "tp": 0.2,
+      "N": 4,
+      "beta": 6,
+      "E": [
+        -0.8299909903992363,
+        2.4624377052380604e-08,
+        6.604146769659409e-09
+      ],
+      "S00": [
+        0.4978867845701474,
+        2.462437700185132e-08,
+        2.9657739303194263e-09
+      ],
+      "S0pi": [
+        0.491964298283257,
+        2.4624376998615843e-08,
+        2.915145279776419e-09
+      ],
+      "R": [
+        0.9881047529871604,
+        9.83272551199555e-08,
+        5.441375947358441e-09
+      ]
+    },
+    {
+      "lattice": "cylinder",
+      "tp": 0.2,
+      "N": 4,
+      "beta": 8,
+      "E": [
+        -0.8302282011393962,
+        3.2480376966776656e-08,
+        7.307522772934668e-11
+      ],
+      "S00": [
+        0.49809997833172837,
+        3.2480376966769926e-08,
+        2.6253170190281126e-11
+      ],
+      "S0pi": [
+        0.4921414997846208,
+        3.2480376966771197e-08,
+        3.6117813809098714e-11
+      ],
+      "R": [
+        0.9880375852111777,
+        1.2963704677930376e-07,
+        4.515493269084772e-11
+      ]
+    },
+    {
+      "lattice": "cylinder",
+      "tp": 0.2,
+      "N": 4,
+      "beta": 12,
+      "E": [
+        -0.8302550028383312,
+        4.819237696676648e-08,
+        1.800015415798787e-15
+      ],
+      "S00": [
+        0.49812427376018054,
+        4.819237696676648e-08,
+        6.197418113838045e-16
+      ],
+      "S0pi": [
+        0.4921627660712717,
+        4.819237696676648e-08,
+        8.670169434156144e-16
+      ],
+      "R": [
+        0.9880320875674109,
+        1.9233752867101325e-07,
+        9.137930133183076e-16
+      ]
+    },
+    {
+      "lattice": "cylinder",
+      "tp": 0.2,
+      "N": 4,
+      "beta": 16,
+      "E": [
+        -0.8302553281636006,
+        6.390437696676647e-08,
+        4.700862700317879e-20
+      ],
+      "S00": [
+        0.4981245700185616,
+        6.390437696676647e-08,
+        1.5784140639270326e-20
+      ],
+      "S0pi": [
+        0.4921630352186563,
+        6.390437696676647e-08,
+        2.237807415513442e-20
+      ],
+      "R": [
+        0.9880320402591602,
+        2.5504453417745925e-07,
+        2.0206348848212138e-20
+      ]
+    },
+    {
+      "lattice": "cylinder",
+      "tp": 0.2,
+      "N": 4,
+      "beta": 20,
+      "E": [
+        -0.8302553323914876,
+        7.961637696676647e-08,
+        1.2527525809181564e-24
+      ],
+      "S00": [
+        0.4981245738743155,
+        7.961637696676647e-08,
+        4.1354421425164073e-25
+      ],
+      "S0pi": [
+        0.4921630387539422,
+        7.961637696676647e-08,
+        5.943341993229869e-25
+      ],
+      "R": [
+        0.9880320397084494,
+        3.177516561055549e-07,
+        4.794335662483496e-25
+      ]
+    },
+    {
+      "lattice": "cylinder",
+      "tp": 0.2,
+      "N": 4,
+      "beta": "inf",
+      "E": [
+        -0.8302553324481943,
+        8.302553324486768e-14,
+        0.0
+      ],
+      "S00": [
+        0.498124573926056,
+        2.8061169420874873e-11,
+        0.0
+      ],
+      "S0pi": [
+        0.492163038801486,
+        2.8061169420874873e-11,
+        0.0
+      ],
+      "R": [
+        0.9880320397012676,
+        1.1299307724097263e-10,
+        0.0
+      ]
+    },
+    {
+      "lattice": "torus",
+      "tp": -0.2,
+      "N": 4,
+      "beta": 2,
+      "E": [
+        -0.5728273458293774,
+        3.2969300557519156e-08,
+        7.026211973071722e-05
+      ],
+      "S00": [
+        0.40713487443425617,
+        2.350928227941306e-08,
+        2.8064583211940226e-05
+      ],
+      "S0pi": [
+        0.4475184899479471,
+        2.3481825519445117e-08,
+        2.8017456538343618e-05
+      ],
+      "R": [
+        1.0991897723569048,
+        1.0757236467329589e-07,
+        9.31994812754719e-05
+      ]
+    },
+    {
+      "lattice": "torus",
+      "tp": -0.2,
+      "N": 4,
+      "beta": 4,
+      "E": [
+        -0.6061402611464735,
+        4.0398010412113946e-08,
+        7.208714730445868e-07
+      ],
+      "S00": [
+        0.4245646037343573,
+        4.039725007628082e-08,
+        2.982651901889593e-07
+      ],
+      "S0pi": [
+        0.45683312018710454,
+        4.0397173623569675e-08,
+        2.733988301560653e-07
+      ],
+      "R": [
+        1.076003784038806,
+        1.9752986819986933e-07,
+        8.147955021969173e-07
+      ]
+    },
+    {
+      "lattice": "torus",
+      "tp": -0.2,
+      "N": 4,
+      "beta": 6,
+      "E": [
+        -0.6112336798930884,
+        6.006891181376798e-08,
+        4.699315441276004e-09
+      ],
+      "S00": [
+        0.4289963229769842,
+        6.00689117829254e-08,
+        2.062170137044341e-09
+      ],
+      "S0pi": [
+        0.4608334261459318,
+        6.006891177845462e-08,
+        1.803613244005477e-09
+      ],
+      "R": [
+        1.074212997789857,
+        2.9043539741819433e-07,
+        5.638179029464364e-09
+      ]
+    },
+    {
+      "lattice": "torus",
+      "tp": -0.2,
+      "N": 4,
+      "beta": 8,
+      "E": [
+        -0.6126647389811675,
+        7.974091176781245e-08,
+        6.944463290793937e-11
+      ],
+      "S00": [
+        0.4303725533239921,
+        7.974091176780607e-08,
+        3.193449194947338e-11
+      ],
+      "S0pi": [
+        0.46325377597024003,
+        7.974091176780485e-08,
+        2.5533155413107924e-11
+      ],
+      "R": [
+        1.076401764918067,
+        3.8472288405017087e-07,
+        8.772461864485367e-11
+      ]
+    },
+    {
+      "lattice": "torus",
+      "tp": -0.2,
+      "N": 4,
+      "beta": 12,
+      "E": [
+        -0.6134289703484492,
+        1.190849117678027e-07,
+        2.7038856894359264e-15
+      ],
+      "S00": [
+        0.43119885909873096,
+        1.190849117678027e-07,
+        1.3033809560150495e-15
+      ],
+      "S0pi": [
+        0.4664012152722805,
+        1.190849117678027e-07,
+        9.540739746972999e-16
+      ],
+      "R": [
+        1.0816383332904165,
+        5.74889548108952e-07,
+        3.7873450942428414e-15
+      ]
+    },
+    {
+      "lattice": "torus",
+      "tp": -0.2,
+      "N": 4,
+      "beta": 16,
+      "E": [
+        -0.6136016886642857,
+        1.584289117678027e-07,
+        1.084810373750953e-19
+      ],
+      "S00": [
+        0.4315050256941024,
+        1.584289117678027e-07,
+        5.423043698820188e-20
+      ],
+      "S0pi": [
+        0.46897594077414695,
+        1.584289117678027e-07,
+        3.751657601583825e-20
+      ],
+      "R": [
+        1.0868377257478528,
+        7.661913772485346e-07,
+        1.6293606513607536e-19
+      ]
+    },
+    {
+      "lattice": "torus",
+      "tp": -0.2,
+      "N": 4,
+      "beta": 20,
+      "E": [
+        -0.6136708872312414,
+        1.977729117678027e-07,
+        4.4536683679426654e-24
+      ],
+      "S00": [
+        0.4317048517555176,
+        1.977729117678027e-07,
+        2.2920229649064467e-24
+      ],
+      "S0pi": [
+        0.4714994287338838,
+        1.977729117678027e-07,
+        1.5421602896387232e-24
+      ],
+      "R": [
+        1.0921800549994807,
+        9.584709083929828e-07,
+        7.003503280750355e-24
+      ]
+    },
+    {
+      "lattice": "torus",
+      "tp": -0.2,
+      "N": 4,
+      "beta": "inf",
+      "E": [
+        -0.6147567020067668,
+        6.147567020108466e-14,
+        0.0
+      ],
+      "S00": [
+        0.419217644552065,
+        6.77239139278807e-10,
+        0.0
+      ],
+      "S0pi": [
+        0.5475758152439065,
+        6.77239139278807e-10,
+        0.0
+      ],
+      "R": [
+        1.3061850386306915,
+        3.726603617595497e-09,
+        0.0
+      ]
+    },
+    {
+      "lattice": "torus",
+      "tp": 0.0,
+      "N": 4,
+      "beta": 2,
+      "E": [
+        -0.6825780547237569,
+        2.299292615167276e-08,
+        5.406837441196402e-05
+      ],
+      "S00": [
+        0.43442591546475995,
+        1.7915617405131875e-08,
+        1.8766376426105953e-05
+      ],
+      "S0pi": [
+        0.4512485782245694,
+        1.8372814564749148e-08,
+        1.4570176691570556e-05
+      ],
+      "R": [
+        1.0387238932139031,
+        8.129586379417124e-08,
+        4.5333979375172006e-05
+      ]
+    },
+    {
+      "lattice": "torus",
+      "tp": 0.0,
+      "N": 4,
+      "beta": 4,
+      "E": [
+        -0.7027796581504494,
+        3.297824748423116e-08,
+        3.23131227969268e-07
+      ],
+      "S00": [
+        0.44157497935150614,
+        3.297803219698659e-08,
+        7.853381540062506e-08
+      ],
+      "S0pi": [
+        0.45902069458199823,
+        3.297808806313873e-08,
+        8.72275146646842e-08
+      ],
+      "R": [
+        1.0395079342043174,
+        1.52316179506865e-07,
+        2.5240164657927434e-07
+      ]
+    },
+    {
+      "lattice": "torus",
+      "tp": 0.0,
+      "N": 4,
+      "beta": 6,
+      "E": [
+        -0.705074406917085,
+        4.894003004659389e-08,
+        2.090399742399214e-09
+      ],
+      "S00": [
+        0.4429528659774241,
+        4.894003003792194e-08,
+        3.5677759320419484e-10
+      ],
+      "S0pi": [
+        0.4619074573404585,
+        4.8940030039958677e-08,
+        5.849486102351384e-10
+      ],
+      "R": [
+        1.042791440848247,
+        2.2569957699200786e-07,
+        1.7529711756587455e-09
+      ]
+    },
+    {
+      "lattice": "torus",
+      "tp": 0.0,
+      "N": 4,
+      "beta": 8,
+      "E": [
+        -0.7059094651894936,
+        6.490203003738986e-08,
+        3.614395309982871e-11
+      ],
+      "S00": [
+        0.4438332634534095,
+        6.490203003738746e-08,
+        4.23230179494463e-12
+      ],
+      "S0pi": [
+        0.46375413933294046,
+        6.490203003738798e-08,
+        1.0403823408303733e-11
+      ],
+      "R": [
+        1.0448836928636875,
+        2.9902468738946855e-07,
+        3.1553831001007485e-11
+      ]
+    },
+    {
+      "lattice": "torus",
+      "tp": 0.0,
+      "N": 4,
+      "beta": 12,
+      "E": [
+        -0.7064688692362606,
+        9.682603003738721e-08,
+        1.6795652938369483e-15
+      ],
+      "S00": [
+        0.44512869765209223,
+        9.682603003738721e-08,
+        1.5677258031495946e-16
+      ],
+      "S0pi": [
+        0.46633967930261216,
+        9.682603003738721e-08,
+        5.087231689099357e-16
+      ],
+      "R": [
+        1.047651346144162,
+        4.4541264536220386e-07,
+        1.5008279804901942e-15
+      ]
+    },
+    {
+      "lattice": "torus",
+      "tp": 0.0,
+      "N": 4,
+      "beta": 16,
+      "E": [
+        -0.7066146997486343,
+        1.287500300373872e-07,
+        7.722499738268789e-20
+      ],
+      "S00": [
+        0.4462237794094502,
+        1.287500300373872e-07,
+        6.504671267221769e-21
+      ],
+      "S0pi": [
+        0.46849707520504685,
+        1.287500300373872e-07,
+        2.4431636786068554e-20
+      ],
+      "R": [
+        1.049915080332729,
+        5.914669731770516e-07,
+        6.999585873551207e-20
+      ]
+    },
+    {
+      "lattice": "torus",
+      "tp": 0.0,
+      "N": 4,
+      "beta": 20,
+      "E": [
+        -0.7066795929700461,
+        1.606740300373872e-07,
+        3.531032475060155e-24
+      ],
+      "S00": [
+        0.44728415984943765,
+        1.606740300373872e-07,
+        2.7234296119533923e-25
+      ],
+      "S0pi": [
+        0.4705840725401318,
+        1.606740300373872e-07,
+        1.1638389123894484e-24
+      ],
+      "R": [
+        1.0520919692272073,
+        7.371552947774434e-07,
+        3.2422769757457643e-24
+      ]
+    },
+    {
+      "lattice": "torus",
+      "tp": 0.0,
+      "N": 4,
+      "beta": "inf",
+      "E": [
+        -0.7075935708257354,
+        7.075935708303537e-14,
+        0.0
+      ],
+      "S00": [
+        0.46835463380274467,
+        5.299820458546332e-10,
+        0.0
+      ],
+      "S0pi": [
+        0.5120488609094017,
+        5.299820458546332e-10,
+        0.0
+      ],
+      "R": [
+        1.0932930389775104,
+        2.3697343917540817e-09,
+        0.0
+      ]
+    },
+    {
+      "lattice": "torus",
+      "tp": 0.2,
+      "N": 4,
+      "beta": 2,
+      "E": [
+        -0.7856470695106846,
+        2.6244098692598074e-08,
+        5.752341650259642e-05
+      ],
+      "S00": [
+        0.44579121862887877,
+        2.2190446573180246e-08,
+        2.5733781994446478e-05
+      ],
+      "S0pi": [
+        0.45299788796383084,
+        1.9702064056697137e-08,
+        1.549467699532645e-05
+      ],
+      "R": [
+        1.016166019055103,
+        9.345970232563766e-08,
+        7.670914508584793e-05
+      ]
+    },
+    {
+      "lattice": "torus",
+      "tp": 0.2,
+      "N": 4,
+      "beta": 4,
+      "E": [
+        -0.7984356222911174,
+        3.762403707786269e-08,
+        3.702541311381691e-07
+      ],
+      "S00": [
+        0.44800880064065846,
+        3.7623882280004954e-08,
+        1.7349076239640288e-07
+      ],
+      "S0pi": [
+        0.45976661256324697,
+        3.762377232197774e-08,
+        8.683556712712965e-08
+      ],
+      "R": [
+        1.0262446003421688,
+        1.7016418175051964e-07,
+        5.103673762048559e-07
+      ]
+    },
+    {
+      "lattice": "torus",
+      "tp": 0.2,
+      "N": 4,
+      "beta": 6,
+      "E": [
+        -0.8003263516637913,
+        5.590775206974094e-08,
+        2.3468529964164312e-09
+      ],
+      "S00": [
+        0.44924031257655045,
+        5.5907752063699743e-08,
+        1.1234545074213322e-09
+      ],
+      "S0pi": [
+        0.46242597355001824,
+        5.590775205899675e-08,
+        5.141859943890824e-10
+      ],
+      "R": [
+        1.0293510190522384,
+        2.5255180900139847e-07,
+        3.2150320692456445e-09
+      ]
+    },
+    {
+      "lattice": "torus",
+      "tp": 0.2,
+      "N": 4,
+      "beta": 8,
+      "E": [
+        -0.8011228111544523,
+        7.419175205830001e-08,
+        3.0076306715892594e-11
+      ],
+      "S00": [
+        0.4502839172022369,
+        7.419175205829906e-08,
+        1.4166904797718022e-11
+      ],
+      "S0pi": [
+        0.4641268952821241,
+        7.419175205829823e-08,
+        6.13242215619324e-12
+      ],
+      "R": [
+        1.03074277705919,
+        3.345985918082167e-07,
+        3.7081354895985524e-11
+      ]
+    },
+    {
+      "lattice": "torus",
+      "tp": 0.2,
+      "N": 4,
+      "beta": 12,
+      "E": [
+        -0.8016605688481089,
+        1.1075975205829823e-07,
+        1.1529025819300105e-15
+      ],
+      "S00": [
+        0.4519755469315021,
+        1.1075975205829823e-07,
+        5.492868587511413e-16
+      ],
+      "S0pi": [
+        0.4664349870279391,
+        1.1075975205829823e-07,
+        2.261551310197694e-16
+      ],
+      "R": [
+        1.0319916424563305,
+        4.979536880500885e-07,
+        1.3588989445920702e-15
+      ]
+    },
+    {
+      "lattice": "torus",
+      "tp": 0.2,
+      "N": 4,
+      "beta": 16,
+      "E": [
+        -0.8018032270227322,
+        1.4732775205829824e-07,
+        4.3364596965101885e-20
+      ],
+      "S00": [
+        0.4535202992730393,
+        1.4732775205829824e-07,
+        2.0888681810664204e-20
+      ],
+      "S0pi": [
+        0.4683017262256952,
+        1.4732775205829824e-07,
+        8.368581426907103e-21
+      ],
+      "R": [
+        1.0325926468481115,
+        6.602952634983868e-07,
+        4.9128805780955064e-20
+      ]
+    },
+    {
+      "lattice": "torus",
+      "tp": 0.2,
+      "N": 4,
+      "beta": 20,
+      "E": [
+        -0.8018715987173759,
+        1.8389575205829826e-07,
+        1.6193783040242426e-24
+      ],
+      "S00": [
+        0.4550806124674797,
+        1.8389575205829826e-07,
+        7.899391706639776e-25
+      ],
+      "S0pi": [
+        0.470064874363658,
+        1.8389575205829826e-07,
+        3.1158354259345627e-25
+      ],
+      "R": [
+        1.0329266101118493,
+        8.214952639243903e-07,
+        1.769221533399866e-24
+      ]
+    },
+    {
+      "lattice": "torus",
+      "tp": 0.2,
+      "N": 4,
+      "beta": "inf",
+      "E": [
+        -0.8030921668852351,
+        8.030921668852585e-14,
+        0.0
+      ],
+      "S00": [
+        0.553375894601289,
+        7.47508094915982e-11,
+        0.0
+      ],
+      "S0pi": [
+        0.434852873954307,
+        7.47508094915982e-11,
+        0.0
+      ],
+      "R": [
+        0.7858182443375518,
+        2.422308896890247e-10,
+        0.0
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "lattice": "cylinder",
+      "tp": -0.2,
+      "beta": 2,
+      "answer": "no"
+    },
+    {
+      "lattice": "cylinder",
+      "tp": -0.2,
+      "beta": 4,
+      "answer": "no"
+    },
+    {
+      "lattice": "cylinder",
+      "tp": -0.2,
+      "beta": 6,
+      "answer": "no"
+    },
+    {
+      "lattice": "cylinder",
+      "tp": -0.2,
+      "beta": 8,
+      "answer": "no"
+    },
+    {
+      "lattice": "cylinder",
+      "tp": -0.2,
+      "beta": 12,
+      "answer": "no"
+    },
+    {
+      "lattice": "cylinder",
+      "tp": -0.2,
+      "beta": 16,
+      "answer": "no"
+    },
+    {
+      "lattice": "cylinder",
+      "tp": -0.2,
+      "beta": 20,
+      "answer": "no"
+    },
+    {
+      "lattice": "cylinder",
+      "tp": -0.2,
+      "beta": "inf",
+      "answer": "no"
+    },
+    {
+      "lattice": "cylinder",
+      "tp": 0.2,
+      "beta": 2,
+      "answer": "no"
+    },
+    {
+      "lattice": "cylinder",
+      "tp": 0.2,
+      "beta": 4,
+      "answer": "no"
+    },
+    {
+      "lattice": "cylinder",
+      "tp": 0.2,
+      "beta": 6,
+      "answer": "no"
+    },
+    {
+      "lattice": "cylinder",
+      "tp": 0.2,
+      "beta": 8,
+      "answer": "no"
+    },
+    {
+      "lattice": "cylinder",
+      "tp": 0.2,
+      "beta": 12,
+      "answer": "no"
+    },
+    {
+      "lattice": "cylinder",
+      "tp": 0.2,
+      "beta": 16,
+      "answer": "no"
+    },
+    {
+      "lattice": "cylinder",
+      "tp": 0.2,
+      "beta": 20,
+      "answer": "no"
+    },
+    {
+      "lattice": "cylinder",
+      "tp": 0.2,
+      "beta": "inf",
+      "answer": "no"
+    },
+    {
+      "lattice": "torus",
+      "tp": -0.2,
+      "beta": 2,
+      "answer": "no"
+    },
+    {
+      "lattice": "torus",
+      "tp": -0.2,
+      "beta": 4,
+      "answer": "no"
+    },
+    {
+      "lattice": "torus",
+      "tp": -0.2,
+      "beta": 6,
+      "answer": "no"
+    },
+    {
+      "lattice": "torus",
+      "tp": -0.2,
+      "beta": 8,
+      "answer": "no"
+    },
+    {
+      "lattice": "torus",
+      "tp": -0.2,
+      "beta": 12,
+      "answer": "no"
+    },
+    {
+      "lattice": "torus",
+      "tp": -0.2,
+      "beta": 16,
+      "answer": "no"
+    },
+    {
+      "lattice": "torus",
+      "tp": -0.2,
+      "beta": 20,
+      "answer": "no"
+    },
+    {
+      "lattice": "torus",
+      "tp": -0.2,
+      "beta": "inf",
+      "answer": "no"
+    },
+    {
+      "lattice": "torus",
+      "tp": 0.2,
+      "beta": 2,
+      "answer": "no"
+    },
+    {
+      "lattice": "torus",
+      "tp": 0.2,
+      "beta": 4,
+      "answer": "no"
+    },
+    {
+      "lattice": "torus",
+      "tp": 0.2,
+      "beta": 6,
+      "answer": "no"
+    },
+    {
+      "lattice": "torus",
+      "tp": 0.2,
+      "beta": 8,
+      "answer": "no"
+    },
+    {
+      "lattice": "torus",
+      "tp": 0.2,
+      "beta": 12,
+      "answer": "yes"
+    },
+    {
+      "lattice": "torus",
+      "tp": 0.2,
+      "beta": 16,
+      "answer": "yes"
+    },
+    {
+      "lattice": "torus",
+      "tp": 0.2,
+      "beta": 20,
+      "answer": "yes"
+    },
+    {
+      "lattice": "torus",
+      "tp": 0.2,
+      "beta": "inf",
+      "answer": "yes"
+    }
+  ],
+  "summary": [
+    {
+      "lattice": "cylinder",
+      "tp": -0.2,
+      "answer": "no"
+    },
+    {
+      "lattice": "cylinder",
+      "tp": 0.2,
+      "answer": "no"
+    },
+    {
+      "lattice": "torus",
+      "tp": -0.2,
+      "answer": "no"
+    },
+    {
+      "lattice": "torus",
+      "tp": 0.2,
+      "answer": "yes"
+    }
+  ]
+}
