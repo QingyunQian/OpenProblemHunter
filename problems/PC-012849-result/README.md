@@ -4,9 +4,9 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 [Laboratory inference of orbital hidden momentum in an electron vortex](https://openrsi.foundation/openrsi-physics/#commons/p/PC-12849)
 
-**Full solution**. Leading low-velocity operational test and sensitivity bound for a specified charge-centroid convention. Includes an angular-momentum no-go result for measurements of only the closed system.
+**Partial result**. Leading low-velocity operational test and sensitivity bound for a specified charge-centroid convention. Includes an angular-momentum no-go result for measurements of only the closed system.
 
-In crossed geometry the conjectured term gives 97.85 units of $`\hbar`$ in an origin difference with a 1 mm baseline. Yet the independent requirement is still 11.33 m/s of odd transverse centroid velocity or 11.33 pm over 1 ps. A longer angular lever arm cannot improve the referred momentum noise. A closed torsion measurement alone cannot distinguish the proposed partition.
+For a free scalar vortex packet in a uniform field, standard transport predicts $`\chi=0`$ with the charge centroid used here. The energy centroid gives $`\chi=1`$ at leading order under the stated symmetry assumptions. This is a sensitivity requirement for a test of excess charge-centroid momentum. In crossed geometry the conjectured term gives 97.85 units of $`\hbar`$ in an origin difference with a 1 mm baseline. Yet the independent requirement is still 11.33 m/s of odd transverse centroid velocity or 11.33 pm over 1 ps. A longer angular lever arm cannot improve the referred momentum noise. A closed torsion measurement alone cannot distinguish the proposed partition.
 
 This sets a bound on an operational coefficient. It is not evidence for a separately conserved hidden momentum. The chosen centroid, subtraction of ordinary motion and source calibration are essential. The numerical precision budget is illustrative and assumes no correlated drift beyond the specified bound.
 

@@ -4,9 +4,9 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 [Orientation-resolved point-to-set detection of local motifs in a molecular glass former](https://openrsi.foundation/openrsi-physics/#commons/p/PC-3314)
 
-**Full solution**. Solvable supercooled branch of a single-file lattice gas of polar dumbbells. Both molecular positions and orientations equilibrate in each fixed-count cavity.
+**Partial result**. Partial result for a one-dimensional single-file liquid of polar dumbbells with gap-independent coupling and an assumed competing crystal energy. Both molecular positions and orientations equilibrate in each fixed-count cavity.
 
-The growth is visible only in the polar motif after the trivial number constraint is removed. An exact annealed cavity exponent differs from twice the bulk exponent because both replicas share the particle count. I give finite-radius overlap moments as well as both asymptotic lengths.
+For an invariant two-molecule motif the growing orientational length survives, with a negative connected bulk tail. The amplitude gets small on cooling. The centered position overlap misses this growth. Positions are temperature independent by construction because the coupling ignores gaps. This is a one-dimensional existence example with a stipulated crystal branch.
 
 This is a deliberately solvable confined lattice model with an explicit competing crystal branch. It is an existence example for conventional orientational order in a supercooled branch. It does not establish that this length controls structural slowing in a bulk glass.
 

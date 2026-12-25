@@ -5,3 +5,13 @@ BDI raw 3.5551632 connected 2.9875717
 DIII raw 6.4987194 connected 6.2501419
 CI raw 2.7699074 connected 2.5852237
 CII raw 12.7036242 connected 2.1964785
+D orbit labels 8 time 1 raw 1 connected 1
+D orbit labels 8 time 2 raw 21/8 connected 13/8
+D orbit labels 8 time 3 raw 43/16 connected 43/16
+D orbit labels 8 time 4 raw 2021/512 connected 1949/512
+D orbit labels 8 time 5 raw 1897/512 connected 1897/512
+D orbit labels 32 time 1 raw 1 connected 1
+D orbit labels 32 time 2 raw 93/32 connected 61/32
+D orbit labels 32 time 3 raw 745/256 connected 745/256
+binary cancellation checks passed
+one- and two-contour leading pairings passed for times 1 through 6

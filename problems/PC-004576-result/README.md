@@ -6,8 +6,8 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Full solution**. Exact finite-time random-phase construction in AIII, BDI, CII, D, C, DIII and CI. The phase ensemble is explicitly specified in each class.
 
-Replace equal visit multisets by equality of signed orbit counts. A Fourier recursion sums the weighted diagrams, including repeats and the disconnected part. Opposite visits can cancel within a single trace. Ordinary two-trace permutation pairing already misses terms at time two.
+Replace equal visit multisets by equality of signed orbit counts. A Fourier recursion sums the weighted diagrams, including repeats and the disconnected part. Opposite visits can cancel within a single trace. Ordinary two-trace permutation pairing already misses terms at time two. In addition, for an explicit interacting class D kick on $`2m`$ states the connected form factor is $`t+o(1)`$ and the raw form factor is $`t+\mathbf1_{2\mid t}+o(1)`$, uniformly when $`t\log(t+1)=o(\log m)`$. This agrees with the even special-orthogonal ensemble. The kick is fixed, with randomness only in the repeated configuration phases.
 
-The result is exact for the given quenched kick ensembles. It does not presume a universal large-system ramp, spatially local random phases, or independent quasienergies. The symmetry operators act on the many-body Hilbert space.
+The finite formulas are exact for the specified quenched ensembles. The asymptotic statement concerns the explicit D family only. It does not presume a universal large-system ramp, spatially local random phases, or independent quasienergies. The symmetry operators act on the many-body Hilbert space.
 
 See [proof](proof.md) for the argument. Run `python3 -IB check.py` (Python 3.10+ standard library) and compare with [output](output.txt). The tests exercise finite instances or intermediate identities only. [Research record](log.md). Text and data CC BY 4.0, code Apache-2.0.
