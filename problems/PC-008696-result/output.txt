@@ -1,0 +1,8 @@
+4 0.040336154
+8 0.020168077
+16 0.010084038
+32 0.005042019
+10 image ratio to asymptote 0.937431
+40 image ratio to asymptote 0.986618
+160 image ratio to asymptote 0.996818
+320 image ratio to asymptote 0.998423
