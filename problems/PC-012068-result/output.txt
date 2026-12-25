@@ -1,0 +1,2 @@
+two switch settings, all histories positive or zero, remote marginal invariant
+11 exact posterior updates for the split reference

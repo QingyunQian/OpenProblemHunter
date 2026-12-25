@@ -1,0 +1,4 @@
+rational timelike and null flux inequalities, four boosts and three variances
+exp(rapidity) 1 raw 1 calibrated 1/2
+exp(rapidity) 100 raw 10001/200 calibrated 10001/10201
+exp(rapidity) 1000000 raw 1000000000001/2000000 calibrated 1000000000001/1000002000001
