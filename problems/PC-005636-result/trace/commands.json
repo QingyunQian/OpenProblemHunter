@@ -1,0 +1,23 @@
+{
+  "problem": "PC-5636",
+  "items": [
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 1557,
+      "command": "cat >next25/sources-5636.json <<'\"'ENDDATA'\n[\n  {\n    \\\"url\\\": \\\"https://arxiv.org/abs/2512.16137\\\",\n    \\\"heading\\\": \\\"[2512.16137] Power-Law Suppression of Phonon Thermal Transport by Magnetic Excitations in a Molecular Quantum Spin Liquid\\\"\n  },\n  {\n    \\\"url\\\": \\\"https://arxiv.org/abs/1904.10402\\\",\n    \\\"heading\\\": \\\"[1904.10402] Thermal conductivity of the quantum spin liquid candidate EtMe3Sb[Pd(dmit)2]2: No evidence of mobile gapless excitations\\\"\n  }\n]\nENDDATA\nrr 'cat >next25/sources-5636.json' <next25/sources-5636.json\""
+    },
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 5780,
+      "command": "srv [cpu] '\"'cd [task directory]; export OPENBLAS_NUM_THREADS=1; nice -n 15 bash -se' <<'SERVER'\ncd next25\ntest -s 5636.events;python3 assemble.py build 5636\nSERVER\n\"",
+      "output": {
+        "text": "5636 -IB 1.0 0.011502559289263975 0.012665147955292222\n0.5 0.0015444293192227961 0.0015831434944115277\n0.1 1.2652494168713342e-05 1.2665147955292225e-05\n0.01 1.2665021368267626e-08 1.2665147955292225e-08\nsample determinant 0.1059558\n\n5636 -IOB 1.0 0.011502559289263975 0.012665147955292222\n0.5 0.0015444293192227961 0.0015831434944115277\n0.1 1.2652494168713342e-05 1.2665147955292225e-05\n0.01 1.2665021368267626e-08 1.2665147955292225e-08\nsample determinant 0.1059558\n\n",
+        "truncated": false
+      }
+    }
+  ]
+}
