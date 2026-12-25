@@ -1,0 +1,1 @@
+parity and sine checks, 2187 schedules and swap lower bounds
