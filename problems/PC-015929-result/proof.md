@@ -58,3 +58,10 @@ by weighted Cauchy-Schwarz, since $`\delta=1-\lambda+\lambda |p|^2`$. Thus the f
 The Pauli case in Siudzińska and two-level time-local criteria in Théret, Lombard-Latune and Sugny motivate the question. The proof below is a direct real affine extension argument on the Bloch ball. I found no earlier Commons submission.
 
 [Problem card](https://openrsi.foundation/openrsi-physics/#commons/p/PC-15929) · [arXiv 2104.06489](https://arxiv.org/abs/2104.06489) · [arXiv 2502.15498](https://arxiv.org/abs/2502.15498)
+
+
+## Revision of 25 December 2026
+
+The extra note gives a physical channel pair where the naive projection fails, and derives the affine coefficient as a weighted projection.
+
+See the [supplement](revision.md) and [session excerpts with UTC anchors](trace/session.md). Run `python3 -IB revision_check.py` in this directory and compare with [revision_output.txt](revision_output.txt). The additional tests cover explicit cases.

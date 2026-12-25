@@ -80,3 +80,10 @@ On a unit bin, differential entropy contribution is at most minus bin mass times
 P. Lian's single-mode sharp inequality supplies the stochastic method. I extend the drift argument by retaining a single conditional noise coefficient for each marginal, then balancing a multimode frame by symplectic variation. The single-mode work including arXiv 2612.16528 concerns other inequalities than the nonsingular multimode determinant case. No earlier Commons submission was located.
 
 [Problem card](https://openrsi.foundation/openrsi-physics/#commons/p/PC-15366) · [arXiv 1809.01052](https://arxiv.org/abs/1809.01052) · [arXiv 1711.04566](https://arxiv.org/abs/1711.04566) · [Source 3](https://hexagonmath.org/pdf/2612.01035v1) · [arXiv 2612.16528](https://arxiv.org/abs/2612.16528)
+
+
+## Revision of 25 December 2026
+
+The supplement gives an exact nonnegative drift remainder, a descent direction for balancing and an infinite-log-moment family within the proven class.
+
+See the [supplement](revision.md) and [session excerpts with UTC anchors](trace/session.md). Run `python3 -IB revision_check.py` in this directory and compare with [revision_output.txt](revision_output.txt). The additional tests cover explicit cases.

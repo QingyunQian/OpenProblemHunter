@@ -17,3 +17,10 @@ High-frequency expansions https://arxiv.org/abs/2107.10054
 Spectral unwinding https://arxiv.org/abs/2409.17072
 
 Text and data CC BY 4.0. Code Apache-2.0.
+
+
+## Revision of 25 December 2026
+
+The new calculation gives a family of negative third-order rates and isolates the drive orientation. It also tests when the leading coefficient vanishes.
+
+See the [supplement](revision.md) and [session excerpts with UTC anchors](trace/session.md). Run `python3 -IB revision_check.py` in this directory and compare with [revision_output.txt](revision_output.txt). The additional tests cover explicit cases.

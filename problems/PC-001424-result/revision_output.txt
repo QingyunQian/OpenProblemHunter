@@ -1,0 +1,1 @@
+Pauli lattice and tensor perturbation scales checked for 1..6 uses

@@ -11,3 +11,10 @@ In this class the exact infimum equals the symplectic pure-Gaussian infimum, whi
 I do not assume that finite differential entropy implies finite entropy after binning. The unrestricted tail case is left open. A non-pairing two-mode frame and conditional Fisher bound are checked in the supplement.
 
 See [proof](proof.md) for the argument. Run `python3 -IB check.py` (Python 3.10+ standard library) and compare with [output](output.txt). The tests exercise finite instances or intermediate identities only. [Research record](log.md). Text and data CC BY 4.0, code Apache-2.0.
+
+
+## Revision of 25 December 2026
+
+The supplement gives an exact nonnegative drift remainder, a descent direction for balancing and an infinite-log-moment family within the proven class.
+
+See the [supplement](revision.md) and [session excerpts with UTC anchors](trace/session.md). Run `python3 -IB revision_check.py` in this directory and compare with [revision_output.txt](revision_output.txt). The additional tests cover explicit cases.

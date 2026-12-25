@@ -11,3 +11,10 @@ There exists a positive trace-preserving postprocessing if and only if the earli
 The propagators are positive and trace preserving. Complete positivity and propagator compatibility across triples of times are not required by this definition.
 
 See [proof](proof.md) for the argument. Run `python3 -IB check.py` (Python 3.10+ standard library) and compare with [output](output.txt). The tests exercise finite instances or intermediate identities only. [Research record](log.md). Text and data CC BY 4.0, code Apache-2.0.
+
+
+## Revision of 25 December 2026
+
+The extra note gives a physical channel pair where the naive projection fails, and derives the affine coefficient as a weighted projection.
+
+See the [supplement](revision.md) and [session excerpts with UTC anchors](trace/session.md). Run `python3 -IB revision_check.py` in this directory and compare with [revision_output.txt](revision_output.txt). The additional tests cover explicit cases.

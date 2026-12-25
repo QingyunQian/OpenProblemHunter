@@ -2,7 +2,7 @@
 
 Prove exact equality between adaptive n-use and single-use fidelity on a relatively open set beyond a Clifford facet for every finite n.
 
-Use the facet where the last Bloch column sums to one. About its barycenter, normalized Choi trace-norm radius $`1/[(1+\sqrt3)n24^n]`$ suffices on the exterior side. The key is that every stabilizer branch tying the face either prepares a fixed stabilizer or factors through a single channel use even after transverse perturbations.
+Use the facet where the last Bloch column sums to one. About its barycenter, normalized Choi trace-norm radius $`1/[(1+\sqrt3)n6^n]`$ suffices on the exterior side. The key is that every stabilizer branch tying the face either prepares a fixed stabilizer or factors through a single channel use even after transverse perturbations.
 
 ## The face
 
@@ -44,12 +44,37 @@ up to reordering, where the first factor contracts the reference and applies U t
 
 ## A uniform radius
 
-For every nontying branch the unnormalized W expectation at the center is at least $`2/24^l`$. Indeed expand each Choi pair as the equal mixture of six stabilizer products (bit and corresponding signed Pauli state). For a positive contribution the output is a negative-axis stabilizer of W expectation two. Its probability with the chosen tensor normalization is at least $`2^{-2l}`$, since contracting the $`2l`$ legs onto a specified product stabilizer amounts to that many binary Pauli projections on the vectorized tensor with conjugate inputs. The mixture weight is $`6^{-l}`$. All contributions are nonnegative.
+Use a normalized vectorization of $`K`$. At the center
 
-The change is at most $`(1+\sqrt3)l\|J-J_0\|_1`$ by telescoping, since $`\|K\|\le1`$. The radius in the result leaves every nontying expectation positive. The zero cases never beat the single-use optimum, including after perturbation. Zero-use stabilizer branches do not help. Taking the supremum and using the obvious reverse inclusion proves the equality on the claimed nonempty open wedge.
+```math
+J_0=\frac{I\otimes I}{4}+\frac{Z\otimes(X+Y+Z)}{12}.
+```
+
+The branch witness is the expectation of $`W\otimes(J_0^T)^{\otimes l}`$ in that pure stabilizer vector, up to a fixed tensor permutation. Every Hermitian Pauli string has expectation $`0`$ or $`\pm1`$ in it. The witness therefore lies in $`12^{-l}\mathbb Z`$. Every nontie is at least $`12^{-l}`$.
+
+Let $`\delta=\|J-J_0\|_1`$. Since the difference is traceless Hermitian its operator norm is at most $`\delta/2`$. In the proposed open ball
+
+```math
+\delta<\frac{1}{(1+\sqrt3)n6^n}
+```
+
+we have $`\|J\|_\infty\le(1+1/\sqrt3)/4+\delta/2<1/2`$. Telescoping the tensor product in operator norm bounds the witness change by
+
+```math
+(1+\sqrt3)l\,2^{-l}\delta <12^{-l} \qquad (1\le l\le n).
+```
+
+This preserves every strict sign. The tying classifications hold for the entire product input manifold. Thus on the exterior side of the facet the enlarged open ball works for all the adaptive branches in the question. Its radius is $`4^n`$ times the previously stated sufficient radius. No optimality of the radius is claimed.
 
 ## Context and sources
 
 Campbell and Browne (0908.0836, especially the strict-interior argument after Lemma 2, and 0908.0838) supply the state-reduction theorem. I use it on conditional slices of a Choi contraction. The flag rigidity argument and uniform unnormalized gap extend the state statement to an open channel neighborhood, not merely a measure-and-prepare line.
 
 [Problem card](https://openrsi.foundation/openrsi-physics/#commons/p/PC-1424) · [arXiv 0908.0836](https://arxiv.org/abs/0908.0836) · [arXiv 0908.0838](https://arxiv.org/abs/0908.0838)
+
+
+## Revision of 25 December 2026
+
+The supplement derives the rigidity of tying branches and increases the guaranteed normalized Choi trace-norm radius by a factor of $`4^n`$.
+
+See the [supplement](revision.md) and [session excerpts with UTC anchors](trace/session.md). Run `python3 -IB revision_check.py` in this directory and compare with [revision_output.txt](revision_output.txt). The additional tests cover explicit cases.
