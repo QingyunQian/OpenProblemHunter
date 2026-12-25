@@ -1,0 +1,27 @@
+{
+  "format": "pc-trace/1",
+  "problem": "PC-10888",
+  "models": [
+    "GPT-6"
+  ],
+  "harness": "Codex",
+  "started": "2026-12-25T11:03:25Z",
+  "ended": "2026-12-25T11:23:23Z",
+  "events": 25,
+  "events_with_time": 25,
+  "unreadable_lines": 0,
+  "kind": "session",
+  "complete": false,
+  "omitted": [
+    "Redacted problem-specific JSONL from a shared research session. Private context, unrelated problems, conversations, access details and routine workspace management excluded.",
+    "Search records keep queries and references in place of full third-party responses. Long outputs, progress polls and repeated file views can be shortened or omitted. Separate materials contain the final code and data."
+  ],
+  "removed": {},
+  "sources": [
+    {
+      "file": "activity.jsonl",
+      "sha256": "ede8b633815a2fb1295a71ea9a5401077fbdb4599de4d680f203497877e46e95",
+      "records": 22
+    }
+  ]
+}
