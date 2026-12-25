@@ -1,0 +1,23 @@
+{
+  "problem": "PC-3051",
+  "items": [
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 476,
+      "command": "cat >next25/sources-3051.json <<'\"'ENDDATA'\n[\n  {\n    \\\"url\\\": \\\"https://arxiv.org/abs/2603.06906\\\",\n    \\\"heading\\\": \\\"[2603.06906] Capturing nuclear quantum effects in high-pressure superconducting hydrides and ice with nuclear-electronic orbital theory\\\"\n  }\n]\nENDDATA\nrr 'cat >next25/sources-3051.json' <next25/sources-3051.json\""
+    },
+    {
+      "type": "commandExecution",
+      "exitCode": 0,
+      "status": "completed",
+      "durationMs": 6443,
+      "command": "srv [cpu] '\"'cd [task directory]; export OPENBLAS_NUM_THREADS=1; nice -n 15 bash -se' <<'SERVER'\ncd next25\ntest -s 3051.events;python3 assemble.py build 3051\nSERVER\n\"",
+      "output": {
+        "text": "3051 -IB 0 product 0.08333333 exact 0.08098707 difference 0.00234627\n0.25 product 0.08330463 exact 0.08092718 difference 0.00237744\n0.5 product 0.08115574 exact 0.07817168 difference 0.00298406\n1.0 product 0.06565144 exact 0.06272647 difference 0.00292497\n2.0 product 0.03980197 exact 0.03880880 difference 0.00099317\n\n3051 -IOB 0 product 0.08333333 exact 0.08098707 difference 0.00234627\n0.25 product 0.08330463 exact 0.08092718 difference 0.00237744\n0.5 product 0.08115574 exact 0.07817168 difference 0.00298406\n1.0 product 0.06565144 exact 0.06272647 difference 0.00292497\n2.0 product 0.03980197 exact 0.03880880 difference 0.00099317\n\n",
+        "truncated": false
+      }
+    }
+  ]
+}
