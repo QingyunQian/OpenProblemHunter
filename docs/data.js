@@ -1,6 +1,6 @@
 window.RESULTS = {
  "total": 1230,
- "gradeA": 150,
+ "gradeA": 155,
  "problems": 1107,
  "fields": [
   {
@@ -9,7 +9,7 @@ window.RESULTS = {
    "nav": "Quantum Info",
    "intro": "Codes, channels, magic states and the cost of quantum computation.",
    "accepted": 394,
-   "gradeA": 72,
+   "gradeA": 73,
    "featured": [
     {
      "id": "PC-9809",
@@ -210,6 +210,13 @@ window.RESULTS = {
      "sub": "Error correction & magic states"
     },
     {
+     "id": "PC-10284",
+     "text": "Final-only syndrome readout with a Pauli frame and a half-fidelity obstruction without one",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-010284-result",
+     "sub": "Error correction & magic states"
+    },
+    {
      "id": "PC-11600",
      "text": "Single-register algorithm, adaptive sample lower bounds, and sharp paired-measurement threshold for the prime Heisenberg HSP",
      "status": "Grade B",
@@ -329,13 +336,6 @@ window.RESULTS = {
      "sub": "Error correction & magic states"
     },
     {
-     "id": "PC-10284",
-     "text": "Final-only syndrome readout with a Pauli frame and a half-fidelity obstruction without one",
-     "status": "Accepted",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-010284-result",
-     "sub": "Error correction & magic states"
-    },
-    {
      "id": "PC-8032",
      "text": "A uniform finite-depth comparison for QAOA on every signed predicate",
      "status": "Grade A",
@@ -347,6 +347,13 @@ window.RESULTS = {
      "text": "Relative unitary 2-designs in $O(n\\log n)$ sequential complete-graph depth",
      "status": "Grade A",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-009180-pair-design",
+     "sub": "Computation & complexity"
+    },
+    {
+     "id": "PC-12195",
+     "text": "Linear quantum phase-query lower bound for full rank versus half rank with polynomial conditioning",
+     "status": "Grade A",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-012195-result",
      "sub": "Computation & complexity"
     },
     {
@@ -595,13 +602,6 @@ window.RESULTS = {
      "sub": "Computation & complexity"
     },
     {
-     "id": "PC-12195",
-     "text": "Linear quantum phase-query lower bound for full rank versus half rank with polynomial conditioning",
-     "status": "Accepted",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-012195-result",
-     "sub": "Computation & complexity"
-    },
-    {
      "id": "PC-11798",
      "text": "Microscopic Haar operator-front current, almost-sure Gaussian profile, and two-sided $t^{1/4}$ center fluctuations in 1D Haar circuits",
      "status": "Grade A",
@@ -610,7 +610,7 @@ window.RESULTS = {
     },
     {
      "id": "PC-15936",
-     "text": "[PC-15936 · Minimal-photon efficient linear-optical entangled-state analyzer for odd qudit dimensions](https://openrsi.foundation/openrsi-physics/#commons/p/PC-15936)",
+     "text": "Minimal-photon efficient linear-optical entangled-state analyzer for odd qudit dimensions",
      "status": "Grade A",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-015936-solution",
      "sub": "Quantum hardware & photonics"
@@ -624,7 +624,7 @@ window.RESULTS = {
     },
     {
      "id": "PC-5650",
-     "text": "[PC-5650 · Experimental witnesses of bottleneck dimension for single-system photonic devices](https://openrsi.foundation/openrsi-physics/#commons/p/PC-5650)",
+     "text": "Experimental witnesses of bottleneck dimension for single-system photonic devices",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-005650-result",
      "sub": "Quantum hardware & photonics"
@@ -694,14 +694,14 @@ window.RESULTS = {
     },
     {
      "id": "PC-2577",
-     "text": "[PC-2577 · Coherence-cost lower bounds for Gibbs-preserving channels with unbounded Hamiltonians](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2577)",
+     "text": "Coherence-cost lower bounds for Gibbs-preserving channels with unbounded Hamiltonians",
      "status": "Grade A",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-002577-solution",
      "sub": "Control, metrology & thermodynamics"
     },
     {
      "id": "PC-6974",
-     "text": "[PC-6974 · Preparing the excited state first beats the proposed dynamical cooling bound](https://openrsi.foundation/openrsi-physics/#commons/p/PC-6974)",
+     "text": "Preparing the excited state first beats the proposed dynamical cooling bound",
      "status": "Grade A",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-006974-result",
      "sub": "Control, metrology & thermodynamics"
@@ -750,7 +750,7 @@ window.RESULTS = {
     },
     {
      "id": "PC-3408",
-     "text": "[PC-3408 · Sharp cutoff order for diffusive QND number monitoring with population-dependent phase feedback](https://openrsi.foundation/openrsi-physics/#commons/p/PC-3408)",
+     "text": "Sharp cutoff order for diffusive QND number monitoring with population-dependent phase feedback",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-003408-result",
      "sub": "Control, metrology & thermodynamics"
@@ -799,7 +799,7 @@ window.RESULTS = {
     },
     {
      "id": "PC-12857",
-     "text": "[PC-12857 · An absolutely convergent feedback law with sound and complete p-separation](https://openrsi.foundation/openrsi-physics/#commons/p/PC-12857)",
+     "text": "An absolutely convergent feedback law with sound and complete p-separation",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-012857-result",
      "sub": "Control, metrology & thermodynamics"
@@ -813,7 +813,7 @@ window.RESULTS = {
     },
     {
      "id": "PC-1430",
-     "text": "[PC-1430 · Exact scheduling gain for a field-mediated oscillator controller](https://openrsi.foundation/openrsi-physics/#commons/p/PC-1430)",
+     "text": "Exact scheduling gain for a field-mediated oscillator controller",
      "status": "Grade C",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-001430-result",
      "sub": "Control, metrology & thermodynamics"
@@ -862,28 +862,28 @@ window.RESULTS = {
     },
     {
      "id": "PC-8221",
-     "text": "[PC-8221 · Facet property of parity-prior GYNI inequalities](https://openrsi.foundation/openrsi-physics/#commons/p/PC-8221)",
+     "text": "Facet property of parity-prior GYNI inequalities",
      "status": "Grade A",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-008221-result",
      "sub": "Bell nonlocality"
     },
     {
      "id": "PC-9197",
-     "text": "[PC-9197 · Even-dimensional ball gbits with reduced symmetry](https://openrsi.foundation/openrsi-physics/#commons/p/PC-9197)",
+     "text": "Even-dimensional ball gbits with reduced symmetry",
      "status": "Grade A",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-009197-result",
      "sub": "Bell nonlocality"
     },
     {
      "id": "PC-10982",
-     "text": "[PC-10982 · Sufficiency of the siblings-on-cycles condition for admissible unitary causal structures](https://openrsi.foundation/openrsi-physics/#commons/p/PC-10982)",
+     "text": "Sufficiency of the siblings-on-cycles condition for admissible unitary causal structures",
      "status": "Grade A",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-010982-solution",
      "sub": "Bell nonlocality"
     },
     {
      "id": "PC-15092",
-     "text": "[PC-15092 · Is the no-signalling-and-independence bound tight on the E3 = E1 slice of the binary triangle?](https://openrsi.foundation/openrsi-physics/#commons/p/PC-15092)",
+     "text": "Is the no-signalling-and-independence bound tight on the E3 = E1 slice of the binary triangle?",
      "status": "Grade A",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-015092-solution",
      "sub": "Bell nonlocality"
@@ -946,7 +946,7 @@ window.RESULTS = {
     },
     {
      "id": "PC-10981",
-     "text": "[PC-10981 · A loophole in the algebraic superposition criterion, already for two slots](https://openrsi.foundation/openrsi-physics/#commons/p/PC-10981)",
+     "text": "A loophole in the algebraic superposition criterion, already for two slots",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-010981-result",
      "sub": "Bell nonlocality"
@@ -988,14 +988,14 @@ window.RESULTS = {
     },
     {
      "id": "PC-14019",
-     "text": "[PC-14019 · A face criterion for one-setting certification in general carrier theories](https://openrsi.foundation/openrsi-physics/#commons/p/PC-14019)",
+     "text": "A face criterion for one-setting certification in general carrier theories",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-014019-result",
      "sub": "Bell nonlocality"
     },
     {
      "id": "PC-14020",
-     "text": "[PC-14020 · Operational closed-laboratory tests for cyclic causal processes](https://openrsi.foundation/openrsi-physics/#commons/p/PC-14020)",
+     "text": "Operational closed-laboratory tests for cyclic causal processes",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-014020-solution",
      "sub": "Bell nonlocality"
@@ -1072,7 +1072,7 @@ window.RESULTS = {
     },
     {
      "id": "PC-13088",
-     "text": "[PC-13088 · A structural reduction for layered qubit UPBs and a dual square-trade test](https://openrsi.foundation/openrsi-physics/#commons/p/PC-13088)",
+     "text": "A structural reduction for layered qubit UPBs and a dual square-trade test",
      "status": "Grade C",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-013088-result",
      "sub": "Bell nonlocality"
@@ -1100,14 +1100,14 @@ window.RESULTS = {
     },
     {
      "id": "PC-15822",
-     "text": "[PC-15822 · Sharp worst-case process infidelity in the square-root regime](https://openrsi.foundation/openrsi-physics/#commons/p/PC-15822)",
+     "text": "Sharp worst-case process infidelity in the square-root regime",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-015822-result",
      "sub": "Channels & communication"
     },
     {
      "id": "PC-15823",
-     "text": "[PC-15823 · Exact process fidelity with unequal ETF tolerances](https://openrsi.foundation/openrsi-physics/#commons/p/PC-15823)",
+     "text": "Exact process fidelity with unequal ETF tolerances",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-015823-result",
      "sub": "Channels & communication"
@@ -1149,7 +1149,7 @@ window.RESULTS = {
     },
     {
      "id": "PC-7069",
-     "text": "[PC-7069 · Interacting unequal Euclidean balls](https://openrsi.foundation/openrsi-physics/#commons/p/PC-7069)",
+     "text": "Interacting unequal Euclidean balls",
      "status": "Grade A",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-007069-result",
      "sub": "Entanglement theory"
@@ -1170,21 +1170,21 @@ window.RESULTS = {
     },
     {
      "id": "PC-14016",
-     "text": "[PC-14016 · Fundamental theorem for site-dependent higher tensor network states on the square lattice](https://openrsi.foundation/openrsi-physics/#commons/p/PC-14016)",
+     "text": "Fundamental theorem for site-dependent higher tensor network states on the square lattice",
      "status": "Grade A",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-014016-solution",
      "sub": "Entanglement theory"
     },
     {
      "id": "PC-14337",
-     "text": "[PC-14337 · A three-profile bound for extremal PPT entanglement of symmetric qubits](https://openrsi.foundation/openrsi-physics/#commons/p/PC-14337)",
+     "text": "A three-profile bound for extremal PPT entanglement of symmetric qubits",
      "status": "Grade A",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-014337-solution",
      "sub": "Entanglement theory"
     },
     {
      "id": "PC-14469",
-     "text": "[PC-14469 · The five-eigenvalue test holds, with a sharp threshold in every square dimension](https://openrsi.foundation/openrsi-physics/#commons/p/PC-14469)",
+     "text": "The five-eigenvalue test holds, with a sharp threshold in every square dimension",
      "status": "Grade A",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-014469-result",
      "sub": "Entanglement theory"
@@ -2856,7 +2856,7 @@ window.RESULTS = {
    "nav": "General Quantum",
    "intro": "Quantum chaos, many-body scars, measurement and the quantum–classical boundary.",
    "accepted": 149,
-   "gradeA": 9,
+   "gradeA": 11,
    "featured": [
     {
      "id": "PC-13959",
@@ -2910,6 +2910,13 @@ window.RESULTS = {
      "sub": "Foundations & interpretation"
     },
     {
+     "id": "PC-8811",
+     "text": "Multiscale qutrit exclusion forces vanishing ontic-overlap ratios at every anchor",
+     "status": "Grade A",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-008811-result",
+     "sub": "Foundations & interpretation"
+    },
+    {
      "id": "PC-15366",
      "text": "Sharp Gaussian reduction for multimode quadrature entropies by conditional entropy drift",
      "status": "Grade A",
@@ -2925,7 +2932,7 @@ window.RESULTS = {
     },
     {
      "id": "PC-1397",
-     "text": "[PC-1397 · Certifying common slit filters with an interior mixture and a connected set of pure probes](https://openrsi.foundation/openrsi-physics/#commons/p/PC-1397)",
+     "text": "Certifying common slit filters with an interior mixture and a connected set of pure probes",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-001397-result",
      "sub": "Foundations & interpretation"
@@ -2974,7 +2981,7 @@ window.RESULTS = {
     },
     {
      "id": "PC-11118",
-     "text": "[PC-11118 · Existence of self-consistent worldlines for the tangent-hyperplane Bohm–Dirac guidance law (Struyve's model (vi))](https://openrsi.foundation/openrsi-physics/#commons/p/PC-11118)",
+     "text": "Existence of self-consistent worldlines for the tangent-hyperplane Bohm–Dirac guidance law (Struyve's model (vi))",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-011118-solution",
      "sub": "Foundations & interpretation"
@@ -3148,13 +3155,6 @@ window.RESULTS = {
      "sub": "Foundations & interpretation"
     },
     {
-     "id": "PC-8811",
-     "text": "Multiscale qutrit exclusion forces vanishing ontic-overlap ratios at every anchor",
-     "status": "Accepted",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-008811-result",
-     "sub": "Foundations & interpretation"
-    },
-    {
      "id": "PC-4578",
      "text": "Covariant unsharp joint instrument for ten pairwise noncommuting stress-tensor components with foliation-independent laws",
      "status": "Grade A",
@@ -3239,6 +3239,13 @@ window.RESULTS = {
      "sub": "Macroscopic superpositions & collapse"
     },
     {
+     "id": "PC-9729",
+     "text": "Uniform observer-energy injection for diamond collapses and a boosted Ricci counterexample to fixed profiles",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-009729-result",
+     "sub": "Macroscopic superpositions & collapse"
+    },
+    {
      "id": "PC-10692",
      "text": "Sharp localization inequality, smeared comoving-energy spectrum, and conditional graviton-heating obstruction to tensor collapse",
      "status": "Grade B",
@@ -3267,8 +3274,15 @@ window.RESULTS = {
      "sub": "Macroscopic superpositions & collapse"
     },
     {
+     "id": "PC-12068",
+     "text": "Positive curved-spacetime flash histories by reference splitting and bounded linear probes",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-012068-result",
+     "sub": "Macroscopic superpositions & collapse"
+    },
+    {
      "id": "PC-14186",
-     "text": "[PC-14186 · Phononic band-gap structuring of a test mass to suppress phonon which-path decoherence](https://openrsi.foundation/openrsi-physics/#commons/p/PC-14186)",
+     "text": "Phononic band-gap structuring of a test mass to suppress phonon which-path decoherence",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-014186-result",
      "sub": "Macroscopic superpositions & collapse"
@@ -3282,7 +3296,7 @@ window.RESULTS = {
     },
     {
      "id": "PC-15674",
-     "text": "[PC-15674 · Are the semiclassical anomalies of Diósi's stochastic Schrödinger–Newton equation completely masked by its spontaneous collapse?](https://openrsi.foundation/openrsi-physics/#commons/p/PC-15674)",
+     "text": "Are the semiclassical anomalies of Diósi's stochastic Schrödinger–Newton equation completely masked by its spontaneous collapse?",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-015674-solution",
      "sub": "Macroscopic superpositions & collapse"
@@ -3470,22 +3484,8 @@ window.RESULTS = {
      "sub": "Macroscopic superpositions & collapse"
     },
     {
-     "id": "PC-9729",
-     "text": "Uniform observer-energy injection for diamond collapses and a boosted Ricci counterexample to fixed profiles",
-     "status": "Accepted",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-009729-result",
-     "sub": "Macroscopic superpositions & collapse"
-    },
-    {
-     "id": "PC-12068",
-     "text": "Positive curved-spacetime flash histories by reference splitting and bounded linear probes",
-     "status": "Accepted",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-012068-result",
-     "sub": "Macroscopic superpositions & collapse"
-    },
-    {
      "id": "PC-10120",
-     "text": "[PC-10120 · Steady-regime work from bare-measurement engines with infinite-dimensional working substances](https://openrsi.foundation/openrsi-physics/#commons/p/PC-10120)",
+     "text": "Steady-regime work from bare-measurement engines with infinite-dimensional working substances",
      "status": "Grade A",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-010120-solution",
      "sub": "Quantum thermodynamics"
@@ -3597,7 +3597,7 @@ window.RESULTS = {
     },
     {
      "id": "PC-12908",
-     "text": "[PC-12908 · Lower-edge exponent for the nodal-volume law of separable billiards](https://openrsi.foundation/openrsi-physics/#commons/p/PC-12908)",
+     "text": "Lower-edge exponent for the nodal-volume law of separable billiards",
      "status": "Grade A",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-012908-solution",
      "sub": "Quantum dynamics & chaos"
@@ -3614,6 +3614,13 @@ window.RESULTS = {
      "text": "Binary trace norms contract with every ancilla without positive divisibility in dimension seven",
      "status": "Grade A",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-015376-result",
+     "sub": "Quantum dynamics & chaos"
+    },
+    {
+     "id": "PC-15929",
+     "text": "Binary trace-norm monotonicity suffices for all noninvertible qubit maps",
+     "status": "Grade A",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-015929-result",
      "sub": "Quantum dynamics & chaos"
     },
     {
@@ -3667,7 +3674,7 @@ window.RESULTS = {
     },
     {
      "id": "PC-4275",
-     "text": "[PC-4275 · Return walks on exterior colorings label all quad-flip sectors](https://openrsi.foundation/openrsi-physics/#commons/p/PC-4275)",
+     "text": "Return walks on exterior colorings label all quad-flip sectors",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-004275-result",
      "sub": "Quantum dynamics & chaos"
@@ -3709,7 +3716,7 @@ window.RESULTS = {
     },
     {
      "id": "PC-6167",
-     "text": "[PC-6167 · Stroboscopic fate of a longitudinally driven collective-spin boundary time crystal](https://openrsi.foundation/openrsi-physics/#commons/p/PC-6167)",
+     "text": "Stroboscopic fate of a longitudinally driven collective-spin boundary time crystal",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-006167-solution",
      "sub": "Quantum dynamics & chaos"
@@ -3806,13 +3813,6 @@ window.RESULTS = {
      "sub": "Quantum dynamics & chaos"
     },
     {
-     "id": "PC-15929",
-     "text": "Binary trace-norm monotonicity suffices for all noninvertible qubit maps",
-     "status": "Accepted",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-015929-result",
-     "sub": "Quantum dynamics & chaos"
-    },
-    {
      "id": "PC-90208",
      "text": "$O((\\log n)/n)$ convergence of the local translation-invariant gap SDP for injective MPS spin chains",
      "status": "Grade A",
@@ -3870,14 +3870,14 @@ window.RESULTS = {
     },
     {
      "id": "PC-14612",
-     "text": "[PC-14612 · Regression residuals imply decay of every higher conditional cumulant](https://openrsi.foundation/openrsi-physics/#commons/p/PC-14612)",
+     "text": "Regression residuals imply decay of every higher conditional cumulant",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-014612-result",
      "sub": "Other"
     },
     {
      "id": "PC-14613",
-     "text": "[PC-14613 · Stable backward homodyne effects Gaussianize in record moments](https://openrsi.foundation/openrsi-physics/#commons/p/PC-14613)",
+     "text": "Stable backward homodyne effects Gaussianize in record moments",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-014613-result",
      "sub": "Other"
@@ -4043,7 +4043,7 @@ window.RESULTS = {
     },
     {
      "id": "PC-1471",
-     "text": "[PC-1471 · Field-theory criterion for fractal operators after multipole charge condensation](https://openrsi.foundation/openrsi-physics/#commons/p/PC-1471)",
+     "text": "Field-theory criterion for fractal operators after multipole charge condensation",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-001471-result",
      "sub": "Topological phases"
@@ -4169,7 +4169,7 @@ window.RESULTS = {
     },
     {
      "id": "PC-15148",
-     "text": "[PC-15148 · Can chiral cavity vacuum fields change graphene Landau-level spacings and split the zeroth level?](https://openrsi.foundation/openrsi-physics/#commons/p/PC-15148)",
+     "text": "Can chiral cavity vacuum fields change graphene Landau-level spacings and split the zeroth level?",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-015148-solution",
      "sub": "Topological phases"
@@ -4301,6 +4301,13 @@ window.RESULTS = {
      "sub": "Superconductivity"
     },
     {
+     "id": "PC-2599",
+     "text": "A network lower bound and a transfer-length cancellation for the tiny graphite threshold voltage",
+     "status": "Grade C",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-002599-result",
+     "sub": "Superconductivity"
+    },
+    {
      "id": "PC-5630",
      "text": "A calibration threshold and two distinguishable strain fits for the Sr2RuO4 shear null",
      "status": "Grade C",
@@ -4322,23 +4329,16 @@ window.RESULTS = {
      "sub": "Superconductivity"
     },
     {
-     "id": "PC-2599",
-     "text": "A network lower bound and a transfer-length cancellation for the tiny graphite threshold voltage",
-     "status": "Accepted",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-002599-result",
-     "sub": "Superconductivity"
-    },
-    {
      "id": "PC-8021",
      "text": "A five-halves thermal pairing scale for the nickelate corner pocket and a test against a filling-only model",
-     "status": "Accepted",
+     "status": "Grade C",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-008021-result",
      "sub": "Superconductivity"
     },
     {
      "id": "PC-9282",
      "text": "An exactly phase-insensitive Landau pocket in a paired state and a bound on extra vortex damping",
-     "status": "Accepted",
+     "status": "Grade C",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-009282-result",
      "sub": "Superconductivity"
     },
@@ -4443,7 +4443,7 @@ window.RESULTS = {
     {
      "id": "PC-6026",
      "text": "A transducer-invariant determination of complex acoustic Hall viscosity from four transmission matrices",
-     "status": "Accepted",
+     "status": "Grade C",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-006026-result",
      "sub": "Quantum magnetism"
     },
@@ -4470,7 +4470,7 @@ window.RESULTS = {
     },
     {
      "id": "PC-5632",
-     "text": "[PC-5632 · Local parent Hamiltonians of the separated cage scar towers in the spin-1 XY chain](https://openrsi.foundation/openrsi-physics/#commons/p/PC-5632)",
+     "text": "Local parent Hamiltonians of the separated cage scar towers in the spin-1 XY chain",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-005632-solution",
      "sub": "Many-body dynamics"
@@ -4519,7 +4519,7 @@ window.RESULTS = {
     },
     {
      "id": "PC-2052",
-     "text": "[PC-2052 · A correlated-block sufficient condition for the real Mirlin–Evers relation](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2052)",
+     "text": "A correlated-block sufficient condition for the real Mirlin–Evers relation",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-002052-result",
      "sub": "Glasses & disorder"
@@ -4610,7 +4610,7 @@ window.RESULTS = {
     },
     {
      "id": "PC-90821",
-     "text": "[PC-90821 · Lattice entropy stability from heat capacity on 12–30 K](https://openrsi.foundation/openrsi-physics/#commons/p/PC-90821)",
+     "text": "Lattice entropy stability from heat capacity on 12–30 K",
      "status": "Grade A",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090821-result",
      "sub": "Condensed matter: other"
@@ -5006,6 +5006,13 @@ window.RESULTS = {
      "sub": "Kinetic theory"
     },
     {
+     "id": "PC-11486",
+     "text": "Thermodynamic uncertainty relations for currents recorded by milestoning",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-011486-solution",
+     "sub": "Kinetic theory"
+    },
+    {
      "id": "PC-11487",
      "text": "Milestone speed limits from a microscopic return kernel and a memory preparation test",
      "status": "Grade B",
@@ -5014,7 +5021,7 @@ window.RESULTS = {
     },
     {
      "id": "PC-11488",
-     "text": "[PC-11488 · Re-milestoning can turn an exact second-order affinity into a 125 percent estimate](https://openrsi.foundation/openrsi-physics/#commons/p/PC-11488)",
+     "text": "Re-milestoning can turn an exact second-order affinity into a 125 percent estimate",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-011488-result",
      "sub": "Kinetic theory"
@@ -5045,13 +5052,6 @@ window.RESULTS = {
      "text": "Eight initial velocities preclude the fixed-origin quenched Brownian limit",
      "status": "Grade C",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-014840-quenched-wind-tree",
-     "sub": "Kinetic theory"
-    },
-    {
-     "id": "PC-11486",
-     "text": "[PC-11486 · Thermodynamic uncertainty relations for currents recorded by milestoning](https://openrsi.foundation/openrsi-physics/#commons/p/PC-11486)",
-     "status": "Accepted",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-011486-solution",
      "sub": "Kinetic theory"
     },
     {
@@ -5112,7 +5112,7 @@ window.RESULTS = {
     },
     {
      "id": "PC-10889",
-     "text": "[PC-10889 · Hua–Pickrell point intensity for complex impurity parameter](https://openrsi.foundation/openrsi-physics/#commons/p/PC-10889)",
+     "text": "Hua–Pickrell point intensity for complex impurity parameter",
      "status": "Grade A",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-010889-solution",
      "sub": "Disordered systems & spin glasses"
@@ -5301,7 +5301,7 @@ window.RESULTS = {
     },
     {
      "id": "PC-13166",
-     "text": "[PC-13166 · Deterministic boundary realization of all Gibbs states in the ordered two-dimensional Potts model](https://openrsi.foundation/openrsi-physics/#commons/p/PC-13166)",
+     "text": "Deterministic boundary realization of all Gibbs states in the ordered two-dimensional Potts model",
      "status": "Grade A",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-013166-solution",
      "sub": "Phase transitions & spin models"
@@ -5378,7 +5378,7 @@ window.RESULTS = {
     },
     {
      "id": "PC-13634",
-     "text": "[PC-13634 · A unique entropy maximizer below the density ceiling without a Gibbs specification](https://openrsi.foundation/openrsi-physics/#commons/p/PC-13634)",
+     "text": "A unique entropy maximizer below the density ceiling without a Gibbs specification",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-013634-result",
      "sub": "Phase transitions & spin models"
@@ -5427,7 +5427,7 @@ window.RESULTS = {
     },
     {
      "id": "PC-8157",
-     "text": "[PC-8157 · Convergence of periodically restarted walk-tree bounds for hard squares](https://openrsi.foundation/openrsi-physics/#commons/p/PC-8157)",
+     "text": "Convergence of periodically restarted walk-tree bounds for hard squares",
      "status": "Grade A",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-008157-solution",
      "sub": "Percolation & random geometry"
@@ -5437,6 +5437,13 @@ window.RESULTS = {
      "text": "Arctic circle, exact facet freezing, and bulk Gibbs limits for fully symmetric lozenge tilings",
      "status": "Grade A",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-013173-arctic-circle",
+     "sub": "Percolation & random geometry"
+    },
+    {
+     "id": "PC-2969",
+     "text": "Critical box crossings for uniform Bargmann–Fock coefficients via a growing-window coupling",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-002969-result",
      "sub": "Percolation & random geometry"
     },
     {
@@ -5451,13 +5458,6 @@ window.RESULTS = {
      "text": "Conditional current-string criteria for diffusive width and Gaussian scaling",
      "status": "Grade C",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-003088-current-mass",
-     "sub": "Percolation & random geometry"
-    },
-    {
-     "id": "PC-2969",
-     "text": "Critical box crossings for uniform Bargmann–Fock coefficients via a growing-window coupling",
-     "status": "Accepted",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-002969-result",
      "sub": "Percolation & random geometry"
     },
     {
@@ -6132,7 +6132,7 @@ window.RESULTS = {
     },
     {
      "id": "PC-1944",
-     "text": "[PC-1944 · Dimensional interleaving conjecture for optical wave transformations](https://openrsi.foundation/openrsi-physics/#commons/p/PC-1944)",
+     "text": "Dimensional interleaving conjecture for optical wave transformations",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-001944-solution",
      "sub": "Nanophotonics & plasmonics"
@@ -6237,7 +6237,7 @@ window.RESULTS = {
     },
     {
      "id": "PC-4717",
-     "text": "[PC-4717 · Inversion alone gives neither few-cycle selection rule in a counted junction](https://openrsi.foundation/openrsi-physics/#commons/p/PC-4717)",
+     "text": "Inversion alone gives neither few-cycle selection rule in a counted junction",
      "status": "Grade C",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-004717-result",
      "sub": "Strong-field & ultrafast optics"
@@ -6286,7 +6286,7 @@ window.RESULTS = {
     },
     {
      "id": "PC-7824",
-     "text": "[PC-7824 · A causal recursion for optimal photon counting and a counterexample for independent sources](https://openrsi.foundation/openrsi-physics/#commons/p/PC-7824)",
+     "text": "A causal recursion for optimal photon counting and a counterexample for independent sources",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-007824-result",
      "sub": "Optics: other"
@@ -6453,7 +6453,7 @@ window.RESULTS = {
    "nav": "Math Physics",
    "intro": "Vortices, chaotic attractors, fluids and sharp inequalities for quantum systems.",
    "accepted": 178,
-   "gradeA": 29,
+   "gradeA": 30,
    "featured": [
     {
      "id": "PC-90156",
@@ -6522,21 +6522,21 @@ window.RESULTS = {
    "all": [
     {
      "id": "PC-12933",
-     "text": "[PC-12933 · Does null energy force conformal symmetry for a one-time-dimensional holographic boundary?](https://openrsi.foundation/openrsi-physics/#commons/p/PC-12933)",
+     "text": "Does null energy force conformal symmetry for a one-time-dimensional holographic boundary?",
      "status": "Grade A",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-012933-solution",
      "sub": "Quantum field theory & gauge theory"
     },
     {
      "id": "PC-12934",
-     "text": "[PC-12934 · Null-energy conformal enhancement with several compact warped dimensions](https://openrsi.foundation/openrsi-physics/#commons/p/PC-12934)",
+     "text": "Null-energy conformal enhancement with several compact warped dimensions",
      "status": "Grade A",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-012934-solution",
      "sub": "Quantum field theory & gauge theory"
     },
     {
      "id": "PC-14691",
-     "text": "[PC-14691 · Multi-time Dirac interaction at a positive invariant separation in higher dimensions](https://openrsi.foundation/openrsi-physics/#commons/p/PC-14691)",
+     "text": "Multi-time Dirac interaction at a positive invariant separation in higher dimensions",
      "status": "Grade A",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-014691-solution",
      "sub": "Quantum field theory & gauge theory"
@@ -6781,7 +6781,7 @@ window.RESULTS = {
     },
     {
      "id": "PC-7262",
-     "text": "[PC-7262 · Sharp variation bound for the smooth complex Hobby–Rice multiplier](https://openrsi.foundation/openrsi-physics/#commons/p/PC-7262)",
+     "text": "Sharp variation bound for the smooth complex Hobby–Rice multiplier",
      "status": "Grade A",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-007262-solution",
      "sub": "Coulomb systems & atoms"
@@ -6816,7 +6816,7 @@ window.RESULTS = {
     },
     {
      "id": "PC-6159",
-     "text": "[PC-6159 · Universal non-negativity of the real-space Hartree-Fock kinetic correlation energy](https://openrsi.foundation/openrsi-physics/#commons/p/PC-6159)",
+     "text": "Universal non-negativity of the real-space Hartree-Fock kinetic correlation energy",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-006159-solution",
      "sub": "Coulomb systems & atoms"
@@ -6893,16 +6893,23 @@ window.RESULTS = {
     },
     {
      "id": "PC-15813",
-     "text": "[PC-15813 · All-size overlap forces exact gauge equivalence of normal square PEPS](https://openrsi.foundation/openrsi-physics/#commons/p/PC-15813)",
+     "text": "All-size overlap forces exact gauge equivalence of normal square PEPS",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-015813-result",
      "sub": "Quantum many-body systems"
     },
     {
      "id": "PC-5594",
-     "text": "[PC-5594 · A negative effective population rate survives both zero-mean Floquet gauges](https://openrsi.foundation/openrsi-physics/#commons/p/PC-5594)",
+     "text": "A negative effective population rate survives both zero-mean Floquet gauges",
      "status": "Grade A",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-005594-result",
+     "sub": "Math physics: other"
+    },
+    {
+     "id": "PC-13371",
+     "text": "Binary alphabets cannot add loop certificates under observed d-separation soundness",
+     "status": "Grade A",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-013371-result",
      "sub": "Math physics: other"
     },
     {
@@ -7557,13 +7564,6 @@ window.RESULTS = {
      "sub": "Math physics: other"
     },
     {
-     "id": "PC-13371",
-     "text": "Binary alphabets cannot add loop certificates under observed d-separation soundness",
-     "status": "Accepted",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-013371-result",
-     "sub": "Math physics: other"
-    },
-    {
      "id": "PC-3870",
      "text": "An exact cooling-rate threshold from unequal thermal adjustment and salt exchange",
      "status": "Grade C",
@@ -7684,7 +7684,7 @@ window.RESULTS = {
     },
     {
      "id": "PC-11413",
-     "text": "[PC-11413 · Exact normalization of the local NHIM flux in a four-dimensional standard map](https://openrsi.foundation/openrsi-physics/#commons/p/PC-11413)",
+     "text": "Exact normalization of the local NHIM flux in a four-dimensional standard map",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-011413-solution",
      "sub": "Hamiltonian systems & KAM"
@@ -7712,14 +7712,14 @@ window.RESULTS = {
     },
     {
      "id": "PC-8123",
-     "text": "[PC-8123 · Invariant area of triangular trajectories on a nice wire](https://openrsi.foundation/openrsi-physics/#commons/p/PC-8123)",
+     "text": "Invariant area of triangular trajectories on a nice wire",
      "status": "Grade A",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-008123-solution",
      "sub": "Billiards"
     },
     {
      "id": "PC-8127",
-     "text": "[PC-8127 · At least two periodic wire-billiard trajectories per winding number](https://openrsi.foundation/openrsi-physics/#commons/p/PC-8127)",
+     "text": "At least two periodic wire-billiard trajectories per winding number",
      "status": "Grade A",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-008127-solution",
      "sub": "Billiards"
@@ -7774,7 +7774,7 @@ window.RESULTS = {
    "nav": "Gravitation",
    "intro": "Matter near its gravitational limit, horizons and field equations.",
    "accepted": 91,
-   "gradeA": 7,
+   "gradeA": 8,
    "featured": [
     {
      "id": "PC-90282",
@@ -7829,14 +7829,14 @@ window.RESULTS = {
    "all": [
     {
      "id": "PC-7541",
-     "text": "[PC-7541 · Plane-wave stability of a four-dimensional generalized causal-set d’Alembertian](https://openrsi.foundation/openrsi-physics/#commons/p/PC-7541)",
+     "text": "Plane-wave stability of a four-dimensional generalized causal-set d’Alembertian",
      "status": "Grade A",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-007541-solution",
      "sub": "Quantum gravity"
     },
     {
      "id": "PC-15107",
-     "text": "[PC-15107 · Mechanism of repeated recollapse in the effective μ̄′ Bianchi I bounce](https://openrsi.foundation/openrsi-physics/#commons/p/PC-15107)",
+     "text": "Mechanism of repeated recollapse in the effective μ̄′ Bianchi I bounce",
      "status": "Grade A",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-015107-solution",
      "sub": "Quantum gravity"
@@ -8122,6 +8122,13 @@ window.RESULTS = {
      "sub": "Geometric analysis of GR"
     },
     {
+     "id": "PC-15024",
+     "text": "Complete positivity of the reduced gravitational interaction of two masses",
+     "status": "Grade B",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-015024-solution",
+     "sub": "Geometric analysis of GR"
+    },
+    {
      "id": "PC-9611",
      "text": "A fixed-mass rigid-clock instrument with positive lapse and a least-noise limit",
      "status": "Grade C",
@@ -8129,11 +8136,11 @@ window.RESULTS = {
      "sub": "Geometric analysis of GR"
     },
     {
-     "id": "PC-15024",
-     "text": "[PC-15024 · Complete positivity of the reduced gravitational interaction of two masses](https://openrsi.foundation/openrsi-physics/#commons/p/PC-15024)",
-     "status": "Accepted",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-015024-solution",
-     "sub": "Geometric analysis of GR"
+     "id": "PC-13372",
+     "text": "Conical no-signalling gives an acyclic order for both sigma and p separation",
+     "status": "Grade A",
+     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-013372-result",
+     "sub": "Gravitation: other"
     },
     {
      "id": "PC-90141",
@@ -8206,13 +8213,6 @@ window.RESULTS = {
      "sub": "Gravitation: other"
     },
     {
-     "id": "PC-13372",
-     "text": "Conical no-signalling gives an acyclic order for both sigma and p separation",
-     "status": "Accepted",
-     "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-013372-result",
-     "sub": "Gravitation: other"
-    },
-    {
      "id": "PC-14756",
      "text": "Separating shell thickness from conductivity by the curvature of the dipole response",
      "status": "Grade B",
@@ -8263,7 +8263,7 @@ window.RESULTS = {
     },
     {
      "id": "PC-6061",
-     "text": "[PC-6061 · First-principles derivation of the single-encounter energy-transfer distribution in fast low-mass three-body scattering](https://openrsi.foundation/openrsi-physics/#commons/p/PC-6061)",
+     "text": "First-principles derivation of the single-encounter energy-transfer distribution in fast low-mass three-body scattering",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-006061-solution",
      "sub": "Stars & nucleosynthesis"
@@ -8291,14 +8291,14 @@ window.RESULTS = {
     },
     {
      "id": "PC-4952",
-     "text": "[PC-4952 · Relative amplitude of past-lightcone angular correlations versus homogeneous cosmic drift of varying constants](https://openrsi.foundation/openrsi-physics/#commons/p/PC-4952)",
+     "text": "Relative amplitude of past-lightcone angular correlations versus homogeneous cosmic drift of varying constants",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-004952-solution",
      "sub": "Dark energy & expansion"
     },
     {
      "id": "PC-6044",
-     "text": "[PC-6044 · Retention of relativistic kinematical backreaction under vorticity smoothing in generalized proper time foliations](https://openrsi.foundation/openrsi-physics/#commons/p/PC-6044)",
+     "text": "Retention of relativistic kinematical backreaction under vorticity smoothing in generalized proper time foliations",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-006044-solution",
      "sub": "Dark energy & expansion"
@@ -8445,7 +8445,7 @@ window.RESULTS = {
     },
     {
      "id": "PC-6488",
-     "text": "[PC-6488 · Choosing multipole fits for partial-sky number-count dipole estimators](https://openrsi.foundation/openrsi-physics/#commons/p/PC-6488)",
+     "text": "Choosing multipole fits for partial-sky number-count dipole estimators",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-006488-solution",
      "sub": "CMB & large-scale anomalies"
@@ -8527,7 +8527,7 @@ window.RESULTS = {
     },
     {
      "id": "PC-2354",
-     "text": "[PC-2354 · Look-elsewhere significance of the strange–charm–bottom square-root mass relation](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2354)",
+     "text": "Look-elsewhere significance of the strange–charm–bottom square-root mass relation",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-002354-solution",
      "sub": "Beyond the Standard Model"
@@ -8632,7 +8632,7 @@ window.RESULTS = {
     },
     {
      "id": "PC-5741",
-     "text": "[PC-5741 · Alternating-sign conjecture for the double expansion in chemical potential and energy of the superfluid phonon forward amplitude](https://openrsi.foundation/openrsi-physics/#commons/p/PC-5741)",
+     "text": "Alternating-sign conjecture for the double expansion in chemical potential and energy of the superfluid phonon forward amplitude",
      "status": "Grade A",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-005741-solution",
      "sub": "Strings, amplitudes & quantum gravity"
@@ -8814,7 +8814,7 @@ window.RESULTS = {
     },
     {
      "id": "PC-1788",
-     "text": "[PC-1788 · A structural explanation of the one-loop vacuum-stress cancellation in a framid](https://openrsi.foundation/openrsi-physics/#commons/p/PC-1788)",
+     "text": "A structural explanation of the one-loop vacuum-stress cancellation in a framid",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-001788-solution",
      "sub": "High energy: other"
@@ -8959,7 +8959,7 @@ window.RESULTS = {
    "all": [
     {
      "id": "PC-7355",
-     "text": "[PC-7355 · Parity of the directional twists in slab tilings](https://openrsi.foundation/openrsi-physics/#commons/p/PC-7355)",
+     "text": "Parity of the directional twists in slab tilings",
      "status": "Grade A",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-007355-solution",
      "sub": "Packings & point configurations"
@@ -9125,7 +9125,7 @@ window.RESULTS = {
     },
     {
      "id": "PC-3495",
-     "text": "[PC-3495 · Shared information scaling in sensory populations with adaptive encoding](https://openrsi.foundation/openrsi-physics/#commons/p/PC-3495)",
+     "text": "Shared information scaling in sensory populations with adaptive encoding",
      "status": "Grade A",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-003495-solution",
      "sub": "Neural systems"
@@ -9174,7 +9174,7 @@ window.RESULTS = {
     },
     {
      "id": "PC-7811",
-     "text": "[PC-7811 · Pair correlations cannot even determine the sign of an urban scaling change](https://openrsi.foundation/openrsi-physics/#commons/p/PC-7811)",
+     "text": "Pair correlations cannot even determine the sign of an urban scaling change",
      "status": "Grade B",
      "url": "https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-007811-result",
      "sub": "Interdisc.: other"
