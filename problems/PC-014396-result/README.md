@@ -1,12 +1,12 @@
-# PC-14396 · A graphite plasmon can switch the ordered orbital sector at exactly matched static screening
+# PC-14396 · An orbital crossing at matched static screening in a model of local gate resonators
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Equilibrium phase shifts from graphite gate plasmons in van der Waals devices](https://openrsi.foundation/openrsi-physics/#commons/p/PC-14396)
 
-**Full solution**. Constructive ground-state answer in a patterned gate and correlated electronic dimer model. A finite density of gate resonators gives a bulk shift.
+**Partial result**. Possibility result in an idealized dimer array with one lossless lumped oscillator per cell and a prescribed ferromagnetic Ising exchange. Determining the correlated electronic phase in a graphite-gated device remains open.
 
-Changing only mode inertia at fixed capacitance, coupling geometry and filling shifts a first-order orbital boundary. Two disjoint rigorous bounds on the boundary imply opposite ground states at the same bias. The effect vanishes in energy density for a fixed number of local gate patches as the device grows.
+Changing only the mode inertia changes the ground-state orbital preference at fixed static kernel. The boundary $`h_c=[e(t_+)-e(t_-)]/2`$ is a one-cell crossing independent of $`J`$. The exchange favors uniformity. Disjoint all-level bounds imply opposite signs of orbital polarization at the same bias, stable to bounded intercell perturbations of sufficiently small norm per cell. A fixed number of local resonators gives a vanishing energy density shift.
 
 An effective circuit and electronic model with ideal lossless patterned gates. The construction predicts a possibility and a discriminant, without assigning the parameters to a measured material or treating gate losses.
 

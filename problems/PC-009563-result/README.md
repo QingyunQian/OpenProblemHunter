@@ -1,12 +1,12 @@
-# PC-9563 · Quantum direction records and a relational CMB quadrupole variance
+# PC-9563 · A conditional CMB quadrupole example and the range of covariant spin readouts
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Observational significance of quantum reference frames for primordial correlations](https://openrsi.foundation/openrsi-physics/#commons/p/PC-9563)
 
-**Full solution**. An operational example with physical quantum direction references in an ensemble of weakly anisotropic primordial backgrounds. The specified measurement is the temperature quadrupole around a recorded axis.
+**Partial result**. A possibility example for the quadrupole about a measured direction. Anisotropic initial data are assumed. It leaves open Bianchi and other cosmological dynamics, internal time and comparisons of inequivalent clock quantizations.
 
-Two quantum compasses can yield different conditional two-point predictions on the same sky ensemble. A spin-j directional record transfers a factor $`j(2j-1)/[(j+1)(2j+3)]`$ of the primordial quadrupolar anisotropy. No unitary change of description changes any fixed joint measurement.
+A coherent spin record transfers a factor $`j(2j-1)/[(j+1)(2j+3)]`$ of the input quadrupole. I give the sharp range over covariant one-spin direction measurements below. Because the state is a mixture of products over the axis $`n`$ and only one record is read, a classical pointer with density $`(2j+1)[(1+n\cdot u)/2]^{2j}`$ against uniform measure gives identical predictions. The difference between the compasses reflects record quality (different spins), with no specifically quantum frame effect. Invariance here covers only isometrically related descriptions.
 
 This is a possibility result under explicit state and measurement assumptions. A directional record correlated with the early anisotropy must survive or be transferred to an accessible tracer. The example does not identify such a tracer in our Universe, and ordinary cosmic variance remains.
 

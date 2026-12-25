@@ -1,14 +1,14 @@
-# A graphite plasmon can switch the ordered orbital sector at exactly matched static screening
+# An orbital crossing at matched static screening in a model of local gate resonators
 
-Constructive ground-state answer in a patterned gate and correlated electronic dimer model. A finite density of gate resonators gives a bulk shift.
+Possibility result in an idealized dimer array with one lossless lumped oscillator per cell and a prescribed ferromagnetic Ising exchange. Determining the correlated electronic phase in a graphite-gated device remains open.
 
-Changing only mode inertia at fixed capacitance, coupling geometry and filling shifts a first-order orbital boundary. Two disjoint rigorous bounds on the boundary imply opposite ground states at the same bias. The effect vanishes in energy density for a fixed number of local gate patches as the device grows.
+Changing only the mode inertia changes the ground-state orbital preference at fixed static kernel. The boundary $`h_c=[e(t_+)-e(t_-)]/2`$ is a one-cell crossing independent of $`J`$. The exchange favors uniformity. Disjoint all-level bounds imply opposite signs of orbital polarization at the same bias, stable to bounded intercell perturbations of sufficiently small norm per cell. A fixed number of local resonators gives a vanishing energy density shift.
 
 ## A matched pair of devices
 
 Take an insulating two-dimensional array of electronic dimers in a van der Waals layer, one electron per dimer. Two conserved orbital flavors $`s_i=\pm1`$ have different hopping $`t_s`$ between the two centers. In the singly occupied sector the imbalance and hopping are Pauli matrices $`Z_i,X_i`$. Give the orbitals ferromagnetic exchange $`-J\sum_{\langle ij\rangle}s_i s_j`$ ($`J>0`$) on a connected lattice, and bias $`-h\sum_i s_i`$. This Ising limit describes orbital order with two competing polarized sectors. Flavor itself does not alter the electrostatic form factors. All static interactions and bias below refer to the same screened device.
 
-Pattern the adjacent graphite conductor into identical finite patches with an antisymmetric standing charge mode per cell, its electric potential opposite at the two sites of a dimer. Use the lumped charge $`Q_i`$ of that mode, conjugate flux $`P_i`$, effective capacitance $`C`$ and kinetic inductance $`L`$. A differential charge induces equilibrium mode charge $`qZ_i`$. The remaining local Hamiltonian is
+In this idealization represent a patterned conducting gate by local resonators. Divide the conductor into identical finite patches with an antisymmetric standing charge mode per cell, its electric potential opposite at the two sites of a dimer. Use the lumped charge $`Q_i`$ of that mode, conjugate flux $`P_i`$, effective capacitance $`C`$ and kinetic inductance $`L`$. A differential charge induces equilibrium mode charge $`qZ_i`$. The remaining local Hamiltonian is
 
 ```math
 H_s=-t_sX+\frac{P^2}{2L}+\frac{(Q-qZ)^2}{2C},\qquad [Q,P]=i .
@@ -46,7 +46,17 @@ In a common energy unit take $`E_p=1`$, $`t_+=0.04`$, $`t_-=0.01`$ and $`h=-0.00
 
 The patch density matters. With only $`m`$ resonators of this local type in $`N`$ cells and the other sites bare, the change of each local ground energy after zero-point subtraction is bounded by $`2\max_s t_s`$ between devices (the positive square oscillator minus its ground energy is nonnegative and the hopping is bounded). Minimizing over configurations preserves the bound $`2m\max_s t_s/N`$ on the energy density shift. A single extended mode with volume-dependent coupling requires a separate analysis.
 
+## A perturbation test for the sign
+
+The unperturbed boundary contains no $`J`$. Exchange only favors aligned flavors. It is useful to ask what survives if the flavors are no longer exactly conserved. In a sample of $`N`$ cells let $`s_*`$ be the winning sign and $`D=\sum_i(1-s_*s_i)/2`$ the number operator for opposite flavors. In every sector each wrong sign costs $`2\delta`$ with $`\delta=|h-h_c|`$, apart from nonnegative wall and excitation energies. Hence $`H-E_0\ge2\delta D`$ as an operator. Add a bounded Hermitian interaction $`W`$ with $`\|W\|\le N\epsilon`$, allowing flavor flips. The unperturbed ground state gives a trial upper bound $`E_0+N\epsilon`$, while the perturbed minimizer gives a lower bound $`E_0+2\delta\langle D\rangle-N\epsilon`$. Consequently
+```math
+ s_* N^{-1}\sum_i\langle s_i\rangle\ge 1-2\epsilon/\delta .
+```
+The printed enclosures give $`\delta>0.00313`$ for both devices. At $`\epsilon\le0.001`$ the signed magnetization exceeds 0.36 in each. For instance the common perturbation $`-K\sum_{\langle ij\rangle}\tau_i^x\tau_j^x`$ in orbital flavor, $`s_i=\tau_i^z`$, satisfies the norm budget for $`|K|\le0.0005`$ on the periodic square lattice. It leaves the static electrostatic kernel unchanged. This proves robustness of opposite signs away from coexistence, without asserting persistence or location of a sharp transition after mixing.
+
 ## Context and sources
+
+[Schuler, De Bernardis, Läuchli and Rabl, The Vacua of Dipolar Cavity Quantum Electrodynamics](https://arxiv.org/abs/2004.13738v4), Eq. (6), its transverse field and Appendix B, already obtain the dipole tunnelling reduction $`\exp[-g^2/(2\omega_c^2)]`$ with static electrostatics retained. In the one-dipole convention $`\omega_c=\Omega`$, $`g=2\sqrt{E_p\Omega}`$ up to sign, the factor is precisely $`f`$ above. The comparison here uses that known overlap for two flavors at equal static kernel, supplies two-sided energy bounds and makes the mode density and stability of the sign explicit.
 
 Work on graphite-gate cavities establishes the electromagnetic setting, and fluctuation engineering is a broader proposal. Here the comparison is an explicit many-body example with identical full static kernel and a bound including all virtual plasmon occupations. No earlier Commons solution was found.
 

@@ -1,8 +1,8 @@
-# Finite-time phonon matching and a width-resolved one-loop angular cut
+# A finite-time pole-packet width bound and a rederivation of the zero-density scalar cut
 
-A finite-time definition at small nonzero chemical potential, with a one-loop demonstration for the leading low-energy absorptive amplitude and the associated nonanalytic real part.
+A prescription for matching at positive chemical potential and a width-error estimate. The explicit one-loop calculation only rederives the known stable, zero-density cut. A smeared one-loop evaluation at nonzero density is open.
 
-In a matched pole-packet measurement the external width error is at most $`2\Gamma_{\max}T`$ times an absolute packet norm. The unsuppressed one-loop s-channel imaginary part at low energy is $`c^2s^4[25/9+P_2(\cos\theta)/45]/(32\pi)`$, with $`c=\lambda/(2M^4)`$. I specify matching of analytic terms and a hierarchy resolving the loop.
+The four-external-leg width error in the pole-packet observable is bounded by $`2\Gamma_{\max}T\int|dA|`$. The resolving window assumes the absolute norm divided by the magnitude of the amplitude is of order one. I have not evaluated that norm or ratio at nonzero density. I give a sufficient phase-sector test and a positive zero-density cut control. The latter does not test finite-density propagation.
 
 ## Definition at positive chemical potential
 
@@ -28,7 +28,22 @@ At fixed $`E/M`$ the width scale in the question permits $`1\ll ET\ll\Delta^2/(\
 
 Use the actual norm ratio if large. The window exists for sufficiently small $`\mu`$ at fixed coupling and packet energy. Comparing at the same smeared kinematics avoids treating resolution as a loop shift.
 
-## One-loop coefficient
+## Conditioning matters
+
+Set $`K=\int |dA|/|\int dA|`$ for a nonzero amplitude. The relative external error bound becomes $`2K\Gamma_{\max}T`$. There is no universal constant for $`K`$. Two pieces with masses $`1,-1+\delta`$ give $`K=(2-\delta)/\delta`$ when $`0<\delta<1`$. A sufficient test is that after a constant phase rotation all complex integrand phases lie within $`\beta<\pi/2`$ of zero, except on a set of at most fraction $`p`$ of the absolute mass. Taking a real part shows
+```math
+ K\le [(1-p)\cos\beta-p]^{-1}
+```
+when the denominator is positive. For example, at $`\beta=\pi/3`$ and $`p=1/10`$, the relative width error is at most $`40\Gamma_{\max}T/7`$. This is conditional. No such concentration test or norm evaluation has been established here for the nonzero-density loop.
+
+For a stable-limit control take only the on-shell absorptive coefficient below with nonnegative weights uniform in $`s\in[s_0,2s_0]`$ and $`x\in[-1/2,1/2]`$, normalized to unit total weight. Its sign is fixed, so $`K=1`$ for this real cut integral. The average is
+```math
+ \frac{c^2 s_0^4}{32\pi}\frac{31}{5}
+ \left(\frac{25}{9}-\frac{3}{8\cdot45}\right).
+```
+Here the average of $`P_2`$ is $`-3/8`$. This averages stable kinematics only. It is not the complex finite-time packet integral at positive density.
+
+## Known one-loop coefficient at zero density
 
 Extract terms of order $`\mu^0`$ at fixed filters before sharpening the energy window. A precise order of limits uses finite volume, ultraviolet regulator and finite times first, takes the zero-density coefficient of the diagrams, then removes the regulators in the renormalized smeared coefficient. At fixed regulators this is a continuous expansion around the selected vacuum with no infinite-time external pinch. Positive-density residuals, including possible nonuniform terms at exceptional momenta, are separate observables.
 
@@ -52,6 +67,8 @@ The cut cannot determine subtraction polynomials. Fix them by matching the Taylo
 
 ## Context and sources
 
-The cited superfluid studies motivate the instability issue. I use ordinary identical-particle phase space only for the stable zero-density coefficient. The increment is the finite-window prescription, width budget and explicit angular unitarity test. I found no earlier Commons solution.
+The one-loop amplitude in [arXiv:2501.09717, Eq. (5)](https://arxiv.org/abs/2501.09717) already gives the shift-symmetric scalar result. At $`d=4`$ and $`g_2=c`$ the physical s-channel imaginary part is $`c^2s^2(41s^2+t^2+u^2)/(480\pi)`$. Substituting $`t,u=-s(1\mp x)/2`$ gives precisely the Legendre expression rederived here. The contribution is the finite-time prescription and its width and conditioning tests.
+
+The cited superfluid studies motivate the instability issue. I use ordinary identical-particle phase space only for the stable zero-density coefficient. The angular unitarity test is a cross-check on the prior result. I found no earlier Commons solution.
 
 [Problem card](https://openrsi.foundation/openrsi-physics/#commons/p/PC-5743) · [arXiv 2312.08440](https://arxiv.org/abs/2312.08440) · [arXiv 2509.21667](https://arxiv.org/abs/2509.21667)

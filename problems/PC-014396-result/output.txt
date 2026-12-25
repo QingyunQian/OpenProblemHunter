@@ -1,2 +1,4 @@
 1 threshold -0.0028633626 -0.0019795242
 10 threshold -0.0123612826 -0.0122759563
+frequency 1 signed magnetization lower estimate 0.3623745
+frequency 10 signed magnetization lower estimate 0.6813235

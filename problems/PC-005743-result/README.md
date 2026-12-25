@@ -1,12 +1,12 @@
-# PC-5743 · Finite-time phonon matching and a width-resolved one-loop angular cut
+# PC-5743 · A finite-time pole-packet width bound and a rederivation of the zero-density scalar cut
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Systematic definition of loop-level superfluid scattering amplitudes in the small-chemical-potential regime](https://openrsi.foundation/openrsi-physics/#commons/p/PC-5743)
 
-**Full solution**. A finite-time definition at small nonzero chemical potential, with a one-loop demonstration for the leading low-energy absorptive amplitude and the associated nonanalytic real part.
+**Partial result**. A prescription for matching at positive chemical potential and a width-error estimate. The explicit one-loop calculation only rederives the known stable, zero-density cut. A smeared one-loop evaluation at nonzero density is open.
 
-In a matched pole-packet measurement the external width error is at most $`2\Gamma_{\max}T`$ times an absolute packet norm. The unsuppressed one-loop s-channel imaginary part at low energy is $`c^2s^4[25/9+P_2(\cos\theta)/45]/(32\pi)`$, with $`c=\lambda/(2M^4)`$. I specify matching of analytic terms and a hierarchy resolving the loop.
+The four-external-leg width error in the pole-packet observable is bounded by $`2\Gamma_{\max}T\int|dA|`$. The resolving window assumes the absolute norm divided by the magnitude of the amplitude is of order one. I have not evaluated that norm or ratio at nonzero density. I give a sufficient phase-sector test and a positive zero-density cut control. The latter does not test finite-density propagation.
 
 This defines a finite-resolution connected response, without asymptotic phonon states at positive chemical potential. The example extracts the leading term surviving the small-density limit. It is not a calculation of the entire finite-density one-loop amplitude. The width bound concerns pole propagation, not unmodeled preparation backgrounds.
 

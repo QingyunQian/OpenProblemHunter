@@ -1,1 +1,2 @@
 angular convolution and four-leg damping budget checked
+prior cut, positive-window average and phase bound checked

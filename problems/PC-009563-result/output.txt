@@ -1,3 +1,9 @@
 twice spin 1 coefficient 0
 twice spin 4 coefficient 4/49
 twice spin 20 coefficient 380/1771
+j 1/2 transfer range 0 0
+j 1 transfer range -1/5 1/10
+j 3/2 transfer range -1/5 1/5
+j 2 transfer range -2/7 2/7
+j 5/2 transfer range -2/7 5/14
+j 3 transfer range -1/3 5/12
