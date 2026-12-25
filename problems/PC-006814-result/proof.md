@@ -2,7 +2,7 @@
 
 Calibrated coherent masks in an image-conjugate plane, overlapping translated scans, full diffraction detection. Per-delivered and per-upstream information, nonpiston phase precision and normalized Zernike comparison.
 
-The Fisher spectrum separates a random-walk factor depending only on open pixel count from the aperture autocorrelation. Balanced pair coverage minimizes mean local variance. At half fill on a 4 by 4 field, a two-row pattern costs about 2.12 times the Zernike specimen dose and 4.24 times the incident dose. A checkerboard at the same fill has an exact extra null mode.
+The Fisher spectrum separates a random-walk factor depending only on open pixel count from the aperture autocorrelation. Balanced pair coverage minimizes mean local variance. At half fill on a 4 by 4 field, two adjacent rows require about 0.212 times the specimen dose and 0.424 times the upstream dose of normalized 2D Zernike contrast [Eq. (2) at C = 1/2](https://arxiv.org/pdf/2408.10590#page=4). The ideal periodic model shifts just the discrete DC mode, giving a tenfold smaller reference variance than the paper's finite phase plate. Against that ideal reference the corresponding ratios are 2.119 and 4.237. The ordering therefore reverses. A checkerboard at the same fill has an exact extra null mode.
 
 ## Protocol and dose
 
@@ -47,30 +47,37 @@ All weighted designs of this mask size have trace $`2\kappa_m`$. For a fixed mas
 
 ## Reference and ratios
 
-For normalized lossless Zernike illumination use the uniform state and multiply the zero spatial frequency by $`i`$ after the sample. Linearizing at a flat specimen gives $`p_j=1/N+2(\phi_j-\bar\phi)/N+O(\phi^2)`$ up to sign. Hence $`F_Z=4(I-11^\top/N)/N`$. The comparison is at the weak-phase operating point and removes one common phase. For local unbiased estimation compare mean pixel variance $`\mathrm{tr}(F^+)/(DN)`$ on the identifiable space, assigning infinite cost for additional nulls. The specimen dose relative to Zernike is
+Use the posing paper as the primary reference. Its finite central phase plate is sized relative to the illuminated field to avoid an external reference. With its 2D normalization $`C=1/2`$, squaring Eq. (2) gives
+
+```math
+ V_{\rm paper}=\frac{1-2C^2+2C^4}{4C^4}\frac{N-1}{D}
+              =\frac{5(N-1)}{2D}.
+```
+
+For a second, ideal periodic reference use the uniform state and multiply the zero spatial frequency by $`i`$ after the sample. Linearizing at a flat specimen gives $`p_j=1/N+2(\phi_j-\bar\phi)/N+O(\phi^2)`$ up to sign. Hence $`F_Z=4(I-11^\top/N)/N`$. The comparison is at the weak-phase operating point and removes one common phase. For local unbiased estimation compare mean pixel variance $`\mathrm{tr}(F^+)/(DN)`$ on the identifiable space, assigning infinite cost for additional nulls. The discrete reference has $`V_{\rm DC}=(N-1)/(4D)`$ because the projector has rank $`N-1`$. It assumes an exact operation on a single orthogonal Fourier mode. The finite-field plate of the paper has a different phase response. The factor of ten comes from the reference variance, independently of any losses at the probe mask. Use the same field, phase convention and target variance for each comparison. Both reference budgets take delivered and upstream counts equal. The specimen dose relative to the periodic DC model is
 
 ```math
 R_M=\frac{2(m-1)}{m\kappa_m}\frac1{N-1}\sum_{q\ne0}
 \left(1-|A_M(q)|^2/m^2\right)^{-1}.
 ```
 
-The equivalent upstream ratio is $`R_M/f`$. For balanced designs the ratio is $`2(N-1)/(N\kappa_m)`$. Ideal phase-only random illumination is exactly the full-mask case. Divide either dose column by its full-mask entry to compare to that reference.
+The equivalent upstream ratio is $`R_M/f`$. Since at fixed variance dose scales linearly with the variance coefficient, the two primary ratios to Eq. (2) are $`R_M/10`$ and $`R_M/(10f)`$. For balanced designs the ratio is $`2(N-1)/(N\kappa_m)`$. Ideal phase-only random illumination is exactly the full-mask case. Divide either dose column by its full-mask entry to compare to that reference.
 
 ## Equal field examples
 
 On a $`4\times4`$ grid the following ratios use the exact spectra with only the scalar $`\kappa_m`$ estimated.
 
-| aperture | fill | specimen / Zernike | upstream / Zernike |
-|---|---|---|---|
-| three sites of a unit square | 3/16 | 2.689 | 14.340 |
-| two by two square | 1/4 | 2.278 | 9.114 |
-| one complete row | 1/4 | infinite | infinite |
-| two adjacent rows | 1/2 | 2.119 | 4.237 |
-| checkerboard | 1/2 | infinite | infinite |
-| three adjacent rows | 3/4 | 1.963 | 2.618 |
-| full random phase | 1 | 1.936 | 1.936 |
+| aperture | fill | delivered / paper | upstream / paper | delivered / DC | upstream / DC | delivered / full phase | upstream / full phase |
+|---|---|---|---|---|---|---|---|
+| corner of three sites | 3/16 | 0.2689 | 1.4340 | 2.6888 | 14.3401 | 1.3885 | 7.4054 |
+| two by two square | 1/4 | 0.2278 | 0.9114 | 2.2785 | 9.1139 | 1.1766 | 4.7065 |
+| one complete row | 1/4 | infinite | infinite | infinite | infinite | infinite | infinite |
+| two adjacent rows | 1/2 | 0.2119 | 0.4237 | 2.1186 | 4.2373 | 1.0941 | 2.1882 |
+| checkerboard | 1/2 | infinite | infinite | infinite | infinite | infinite | infinite |
+| three adjacent rows | 3/4 | 0.1963 | 0.2618 | 1.9632 | 2.6176 | 1.0138 | 1.3518 |
+| full random phase | 1 | 0.1936 | 0.1936 | 1.9364 | 1.9364 | 1.0000 | 1.0000 |
 
-The checks differentiate detector intensities independently by finite differences, test the spectral trace identity and use 240000 walks. Under independent sampling, Hoeffding and a union bound give simultaneous absolute uncertainty below 0.00580 on the five reported $`\kappa_m`$ at failure probability $`10^{-6}`$. Apply the endpoints to the reciprocal for dose intervals. For example the two-row specimen ratio lies approximately in $`[2.105,2.133]`$ with this sampling allowance. This addresses integration error only. Actual calibration error, partial coherence, relay loss and detector truncation require a new likelihood.
+The checks differentiate detector intensities independently by finite differences, test the spectral trace identity and use 240000 walks. Under independent sampling, Hoeffding and a union bound give simultaneous absolute uncertainty below 0.00580 on the five reported $`\kappa_m`$ at failure probability $`10^{-6}`$. Apply the endpoints to the reciprocal for dose intervals. For example the two-row specimen ratio to DC lies approximately in $`[2.105,2.133]`$ with this sampling allowance. Dividing both endpoints by ten gives $`[0.2105,0.2133]`$ relative to Eq. (2). The factor of two from half transmission also keeps the upstream interval below unity. This addresses integration error only. Actual calibration error, partial coherence, relay loss and detector truncation require a new likelihood.
 
 ## Context and sources
 

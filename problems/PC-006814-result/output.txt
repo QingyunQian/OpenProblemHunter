@@ -1,8 +1,8 @@
 kappa [(3, 0.781026), (4, 0.892411), (8, 0.936132), (12, 0.957186), (16, 0.968267)] simultaneous bound 0.0057948
-corner 2.68877 14.34011 balanced 2.40069
-square 2.27847 9.11389 balanced 2.10105
+corner paper, DC, full phase (each delivered, upstream) 0.268877 1.4340107 2.68877 14.3401069 1.388505 7.4053598
+square paper, DC, full phase (each delivered, upstream) 0.2278471 0.9113885 2.2784713 9.1138853 1.176623 4.7064921
 row null 3
-two rows 2.11865 4.23729 balanced 2.00292
+two rows paper, DC, full phase (each delivered, upstream) 0.2118646 0.4237293 2.1186463 4.2372925 1.0940879 2.1881759
 parity null 1
-three rows 1.96322 2.61763 balanced 1.95887
-ideal 1.93645 1.93645 balanced 1.93645
+three rows paper, DC, full phase (each delivered, upstream) 0.196322 0.2617627 1.9632204 2.6176272 1.0138246 1.3517662
+ideal paper, DC, full phase (each delivered, upstream) 0.193645 0.193645 1.9364497 1.9364497 1.0 1.0

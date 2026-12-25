@@ -2,7 +2,7 @@
 
 An SDP hierarchy for arbitrary nonnegative row-stochastic filters. A reproducible mass-lumped one-dimensional benchmark uses a fixed physical radius. Costs are given as matrix dimensions and dense arithmetic bounds.
 
-On the two-interior-node mesh the independent-box SDP is at least $`1/17`$. The basic filtered relaxation certifies at most $`1/61`$, and its two-variable refinement certifies the exact attainable $`1/65`$. The objective is the fraction of modal intensity converted from even to odd.
+On the two-interior-node mesh the independent-box SDP is at least $`1/17`$. The [March 2026 addendum to arXiv:2208.04411v2, `3, Eqs. (12) and (15)](https://arxiv.org/pdf/2208.04411v2#page=11) already gives the $`1/61`$ bound. I show it is sharp for that entire lifted inequality family and for the basic shared-moment relaxation. A joint vertex decomposition strictly improves both bounds to $`1/65`$, which a physical design attains. The objective is the fraction of modal intensity converted from even to odd.
 
 ## Relaxation
 
@@ -42,13 +42,29 @@ For the basic filtered SDP write $`S=[s^2]_M,T=[t^2]_M`$ in scaled units. Test t
 
 This gives $`T/(S+T)\le1/61`$ with $`S+T=1`$.
 
+## Sharp comparison with the March 2026 addendum
+
+In the notation of that addendum put $`A_0=C`$, $`A_i=\operatorname{diag}(H_{:i})`$, $`y=(1,-1)`$ and use simplex weights $`(1/2,1/2)`$. Then $`y^\top(b-Cz)=-8t`$ and $`y^\top A_i z=t\pm s/2`$. Equation (12), equivalently (15) with $`N=yy^\top`$, gives $`64t^2\le 4t^2+s^2`$. Lifting yields the same $`1/61`$ bound.
+
+Here is a matching nonphysical moment witness. Assign Gram vectors in an orthogonal basis with metric $`D=\operatorname{diag}(1,1/60)`$. Give $`s,t,w_0`$ coordinates $`(1,0),(0,1),(35/32,0)`$ respectively. Let $`V`$ have columns for $`w_0,s+t,s-t`$. Set $`M=V^\top D V`$ and $`Y_{\pm}=V^\top D X_\pm V`$, with
+
+```math
+ X_\pm=\begin{pmatrix}1/4&\mp1/8\\ \mp15/2&-1/4\end{pmatrix}.
+```
+
+These are self-adjoint involutions in the metric $`D`$, so both contraction inequalities hold. The even and odd components of $`A_i z`$ in half-sum and half-difference coordinates have Gram vectors $`(1/2,\pm1/4)`$ and $`(\pm1/4,1/2)`$. Apply the corresponding $`X_\pm`$ and sum over signs. The two resulting vectors are $`(3/16,0)`$ and $`(0,-4)`$, precisely the vectors for $`2w_0-2s`$ and $`-4t`$. Taking inner products proves all row equations. Each independent-box test reads $`9/256+16/60\le1+1/60`$. Scale all three matrices by $`60/61`$ for objective normalization.
+
+This witness even satisfies **every** lifted test in (12). For any row combination $`y`$, write $`g_i`$ for the Gram vector of $`y^\top A_i z`$. The residual vector is $`\sum_i X_i g_i`$. Its squared norm is bounded by $`(\sum_i\|g_i\|_D)^2\le\sum_i\|g_i\|_D^2/w_i`$ for all positive simplex weights, with boundary cases by limits. Summing over a rank-one decomposition gives (15). Thus optimizing the old family of tests on the common field lift cannot reach the next bound. This comparison concerns those lifted quadratic tests, without additional cuts.
+
+## Joint vertex certificate
+
 For the pair refinement, on each vertex the form
 
 ```math
 \tfrac12 t((4+u)t+vs)-t^2+s^2/64
 ```
 
-is PSD. At opposite signs it is $`(t\pm s/8)^2`$ and at equal signs it is $`(1+u/2)t^2+s^2/64`$. Apply each to its own vertex matrix and sum. The tested odd row cancels the first term, giving $`T\le S/64`$. Opposite raw signs attain equality, with $`t/s=-1/8`$ and $`s=64/63`$. This certifies the exact filtered optimum.
+is PSD. At opposite signs it is $`(t\pm s/8)^2`$ and at equal signs it is $`(1+u/2)t^2+s^2/64`$. Apply each to its own vertex matrix and sum. The tested odd row cancels the first term, giving $`T\le S/64`$. Opposite raw signs attain equality, with $`t/s=-1/8`$ and $`s=32/31`$, $`t=-4/31`$ since $`(2-1/16)s=2`$. This certifies the exact filtered optimum.
 
 ## Mesh cost
 
@@ -56,6 +72,6 @@ The independent field lift has order $`n`$, $`O(n^2)`$ scalar variables and $`O(
 
 ## Context and sources
 
-I use the physical-design quadratic relaxation setting of 2410.20375 and 2208.04411, with related photonic bounds in 2504.10469. The extra constraints share a matrix-valued first design moment across every filtered equation. I found no previous solution on the card.
+I use the physical-design quadratic relaxation setting of 2410.20375 and 2208.04411, with related photonic bounds in 2504.10469. The extra constraints share a matrix-valued first design moment across every filtered equation. The prior quadratic family applies to this filter as well. The strict gain here comes from coupling the two design variables at the level of positive vertex matrices.
 
 [Problem card](https://openrsi.foundation/openrsi-physics/#commons/p/PC-5525) · [arXiv 2410.20375](https://arxiv.org/abs/2410.20375) · [arXiv 2208.04411](https://arxiv.org/abs/2208.04411) · [arXiv 2504.10469](https://arxiv.org/abs/2504.10469)

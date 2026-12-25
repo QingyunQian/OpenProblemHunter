@@ -30,7 +30,17 @@ for name,M in masks:
  mult=2*(m-1)/m*sum(1/v for v in vals)/len(vals)
  ratio=mult/K[m]
  check(ratio+1e-10>=2*(N-1)/N/K[m])
- print(name,round(ratio,5),round(ratio*N/m,5),'balanced',round(2*(N-1)/N/K[m],5))
+ C=0.5
+ vz=(1-2*C**2+2*C**4)/(4*C**4)*(N-1)
+ dc=(N-1)/4
+ direct=sum(N*(m-1)/(2*K[m]*m*v) for v in vals)/N
+ check(abs(direct/dc-ratio)<1e-12 and abs(direct/vz-ratio/10)<1e-12)
+ full=(N-1)**2/(2*N*K[N])
+ doses=[direct/base*loss for base in (vz,dc,full) for loss in (1,N/m)]
+ if m==N: check(abs(doses[-1]-1)<1e-12)
+ if name=="two rows":
+  check(doses[1]*K[m]/(K[m]-err)<1<doses[2]*K[m]/(K[m]+err))
+ print(name,'paper, DC, full phase (each delivered, upstream)',*(round(t,7) for t in doses))
 # Independently form detector derivatives for a finite set of irregular probes
 for name,M in masks:
  m=len(M)
