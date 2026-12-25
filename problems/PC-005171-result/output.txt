@@ -1,0 +1,6 @@
+2 log shell 0.551589
+4 log shell 0.04389406
+8 angular Hessian tail 1.19516 gradient vortex shell 2.717857
+32 angular Hessian tail 1.201584 gradient vortex shell 4.058495
+128 angular Hessian tail 1.202027 gradient vortex shell 5.433147
+512 angular Hessian tail 1.202055 gradient vortex shell 6.816517
