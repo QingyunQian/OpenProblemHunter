@@ -1,0 +1,6 @@
+dimension 1 sharp cap 1/4
+dimension 2 sharp cap 8/27
+dimension 3 sharp cap 81/256
+dimension 4 sharp cap 1024/3125
+dimension 5 sharp cap 15625/46656
+binary words 8190
