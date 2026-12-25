@@ -27,3 +27,8 @@ for y in [-18.,-4.,-.1,.07,2.,30.]:
     v=quad(lambda t:2*t*np.cos(y*(1-t)),0,1,epsabs=1.e-12)[0]
     assert abs(v-(2*np.sin(.5*y)/y)**2)<1.e-12
 print("beta=2, delta=1 normalization and both signs OK")
+
+# Finite-size checks for the separate origin theorem.
+from pathlib import Path
+import runpy
+runpy.run_path(str(Path(__file__).resolve().with_name("origin.py")),run_name="__main__")

@@ -4,3 +4,15 @@ a,b 0.0 -1.3 normalization 1.00000000 coefficients 0..12 OK
 a,b 1.2 0.7 normalization 1.00000000 coefficients 0..12 OK
 a,b 1.0 0.0 normalization 1.00000000 coefficients 0..12 OK
 beta=2, delta=1 normalization and both signs OK
+beta,a,b 0.12 -0.46 0.7 K+ 0.00188151801 K- 0.152980218
+beta,a,b 0.4 -0.15 -0.9 K+ 0.976489753 K- 0.0034181432
+beta,a,b 0.5 -0.25 0.7 K+ 0.0082507208 K- 0.670839747
+beta,a,b 1.7 0.0 -0.8 K+ 0.805283805 K- 0.00528380521
+beta,a,b 2.7 0.3 0.7 K+ 0.00716858939 K- 0.582855099
+beta,a,b 4.0 1.7 -1.05 K+ 0.0551939933 K- 7.52837898e-05
+beta,a,b 2.0 1.0 0.0 K+ 0.0132629119 K- 0.0132629119
+beta=2 finite Gram leading factor and relative slope OK -0.39 0.61
+beta=2 finite Gram leading factor and relative slope OK -0.2 -0.4
+beta=2 finite Gram leading factor and relative slope OK 0.0 0.73
+beta=2 finite Gram leading factor and relative slope OK 0.35 -0.35
+beta=2 finite Gram leading factor and relative slope OK 0.8 0.57

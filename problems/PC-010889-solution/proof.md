@@ -41,6 +41,16 @@ There is no atom at zero. The limits from right and left, respectively, are
 
 For a value at every point take the symmetric interval derivative of the mean measure. At zero this is the common extended value in the first two cases and $`C\cosh(b\pi)`$ in the third. Use these values for $`h(0)`$ as well. When $`a=0`$ and $`b\ne0`$ the ordinary two-sided derivative of the cumulative mean at zero does not exist. A density as a Radon–Nikodym derivative is free to choose its value at that singleton.
 
+**Additional theorem.** The [origin analysis](origin.md) gives explicit one-sided equivalents, including the singular case, and the first signed correction when $`a+\beta/2>0`$. In the notation below, with $`k=\beta/2`$ and $`\sigma=\pm1`$, as $`x\downarrow0`$ the equivalent for the full parameter range is
+
+```math
+\rho_{\beta,\delta}(\sigma x)\sim
+ C e^{-\sigma\pi b}\,k^{2a}
+ \frac{\Gamma(1+k)}{\Gamma(1+2a+k)}x^{2a}.
+```
+
+When $`a+k>0`$, the ratio to this equivalent is $`1+\sigma kb x/(a+k)+o(x)`$.
+
 ## 1. From phase to signed mean count
 
 We use Li and Valkó, [arXiv:2108.11039](https://arxiv.org/pdf/2108.11039), Definition 4, (26), and the representation in the proof of Theorem 18, specifically (75) in logarithmic time. It gives a phase continuous in the spectral parameter, zero for parameter zero. The points are the intersections of $`\alpha_\lambda(0)`$ with $`\Theta+2\pi\mathbb Z`$, for an independent angle with law $`h(\theta)d\theta`$. In particular a fixed spectral parameter almost surely does not hit a level. We use real time $`u\le0`$ here, extending to later finite times by the SDE as needed.
