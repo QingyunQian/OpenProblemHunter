@@ -2,11 +2,11 @@
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-## A half-trace classification and visible channel multipliers of the driven collective spin
+## Half-trace criterion and spin-visible 1/N spectrum of the driven collective spin
 
-**Full solution.** An exact two-component return map for the thermodynamic-first collective signal separates locking, persistent rational and irrational oscillations, algebraic attraction and identity returns. I prove fixed-N relaxation and an O((1 + κt)/S) collective error bound in the elliptic region, then track actual time-ordered channel multipliers and their nonzero spin weights through N = 96.
+**Full solution.** An exact spinor half-trace classifies locking, persistent rational and irrational oscillations, algebraic attraction and identity returns for the thermodynamic-first collective response. Every finite system relaxes. At each fixed elliptic point I prove that actual spin-visible channel multipliers approach the fundamental phases with order 1/N damping. An explicit averaged elliptic operator determines their leading coefficients, limiting collective projections, the full spectral gap to leading order and the spin response on the N-period scale. Independent time-ordered channel computations extend to N = 160.
 
-The gap classification is analytic for the collective response with N taken to infinity first. Finite-size spectral tracking is numerical, including explicit residues and residual checks. It does not assume a uniform spectral theorem for nonnormal channels.
+The classification is in proof.md and the spectral theorem and independent comparisons are in spectrum.md. In the locked region the stated analytic decay exponent is for the thermodynamic-first collective trace. In the elliptic region the spectral and dynamical estimates are pointwise in the drive parameters. The slowest relaxation can differ from the decay of the visible oscillation.
 
 [Argument](proof.md) · [Method](log.md) · [Dated research record](trace/activity.jsonl)
 
@@ -19,5 +19,9 @@ Posing work https://arxiv.org/abs/2606.09727
 Autonomous model https://arxiv.org/abs/1708.05014
 
 Longitudinal AC sensing https://arxiv.org/abs/2406.06273
+
+Adjoint root-vector completeness, Theorem 2.1 of https://arxiv.org/abs/1004.0391
+
+Related collective-spin representations https://arxiv.org/abs/2507.06998 and https://arxiv.org/abs/2604.14291
 
 Text and data CC BY 4.0. Code Apache-2.0.

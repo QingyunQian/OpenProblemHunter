@@ -1,4 +1,4 @@
-# A real half-trace, a collective time bound and quantum multipliers
+# A real half-trace and a spectral theorem for the time-ordered channel
 
 ## Decision rule
 
@@ -18,7 +18,7 @@ This is a time-ordered evolution. The auxiliary spinor is a way to solve a limit
 * For $`|d|<1`$ there is persistent collective motion except at two fixed orientations. Put $`\nu=\arccos(d)/\pi`$. The fundamental multipliers in the limiting spin response are $`e^{\pm 2\pi i\nu}`$. Rational $`\nu=p/q`$ in lowest terms gives exact period $`qT`$ stroboscopically. Irrational $`\nu`$ gives an incommensurate oscillation. A frequency and its negative are equivalent here.
 * When $`|d|=1`$ and $`F\ne\pm I`$, the approach to a fixed point is algebraic. If $`F=\pm I`$, **every** spin comes back after one drive period. In neither case is there a persistent nonzero stroboscopic frequency. A vanishing decay rate by itself does not diagnose the desired order.
 
-These inequalities specify the regions without frequency expansion or a Floquet logarithm. They give a collective gap for the stated order of limits. I also track actual finite-size eigenvalues with their spectral weights numerically. I distinguish spectral extrapolation from the analytic claims about collective time traces.
+These inequalities specify the regions without frequency expansion or a Floquet logarithm. They give a collective gap for the stated order of limits. At each fixed elliptic point I prove a spectral result for the finite-$`N`$ channel in [Actual channel multipliers at order $`1/N`$](spectrum.md). There are actual spin-visible multipliers $`\lambda=\exp(\pm 2\pi i\nu)(1+z/N+o(1/N))`$ with $`\Re z<0`$. Their collective projections have a nonzero limit for an open set of coherent preparations. The supplement gives a uniformly elliptic operator on a sphere for these coefficients, the slowest decay of the whole channel, and the full spin response for a number of periods of order $`N`$. See also [the numerical comparison](spectrum.svg).
 
 ## 1. Start with the quantum channel
 
@@ -88,7 +88,7 @@ For coherent input $`n_0`$, the expectation of $`Q_S(f)`$ is $`f(n_0)+O(\|f\|_{C
 
 The Bloch vector of $`U(t)\psi/\|U(t)\psi\|`$ has precisely the velocity $`v_t`$ above, by differentiating the normalized rank-one matrix. The trace-free generator gives $`\det F=1`$. Moreover
 $`A(t+T/2)=\sigma_z\overline{A(t)}\sigma_z`$.
-Writing $`W=U(T/2)`$, this gives $`F=\sigma_z\bar W\sigma_z W`$ and $`\overline{\mathrm{tr}F}=\mathrm{tr}F`$ by cyclicity.
+Writing $`W=U(T/2)`$, this gives $`F=\sigma_z\bar W\sigma_z W`$ and $`\overline{\mathrm{tr}F}=\mathrm{tr}F`$ by cyclicity. In fact $`d\ge-1`$, with $`d=-1`$ possible only for $`F=-I`$. To see this, $`F`$ is the square of the antilinear map $`v\mapsto\sigma_z\overline{Wv}`$. Any negative real eigenvalue with a one-dimensional complex eigenspace would make that line invariant under the antilinear map. Its square on a line is a nonnegative real scalar, a contradiction. Thus the hyperbolic region here is just $`d>1`$.
 
 Projectivizing the two eigenlines proves the rule. In the hyperbolic case the subdominant-to-dominant amplitude ratio is multiplied by $`e^{-2\operatorname{arcosh}|d|}`$ each period. Apart from the repelling line all states tend to the attracting line. In the nontrivial repeated-root case a Jordan block acts as a translation in one affine chart, giving distance of order $`1/m`$ after $`m`$ returns for a nonfixed point. In the elliptic case the projective action is smoothly conjugate to multiplication of a complex coordinate by $`e^{2\pi i\nu}`$.
 
@@ -96,7 +96,7 @@ There is observable weight in the fundamental. In an eigenbasis write the spinor
 
 ### Time and spectral implications of (1)
 
-On each fixed elliptic parameter point, the family of all returns and inverses has bounded derivatives of every fixed order, by conjugacy to rotations. The same holds for arbitrary flow segments by adding bounded partial periods. Equation (1) thus bounds the error of a normalized spin trace by $`C_{g,\Omega}(1+\kappa t)/S`$ with the other frequency ratios held fixed. The oscillations are controlled even on growing windows $`t=o(S/\kappa)`$. A smooth equatorial coordinate in the conjugating sphere gives a function $`f`$ with $`f\circ\varphi(T,0)=e^{2\pi i\nu}f`$ up to sign of frequency. Thus $`Q_S(f)`$ has norm bounded below and is an adjoint-channel approximate eigenoperator with residual $`O(1/S)`$. The spin response has nonzero overlap as just proved. For a nonnormal map such a residual alone cannot prove convergence of individual finite-size eigenvalues. The next test measures actual eigenvalues independently.
+On each fixed elliptic parameter point, the family of all returns and inverses has bounded derivatives of every fixed order, by conjugacy to rotations. The same holds for arbitrary flow segments by adding bounded partial periods. Equation (1) thus bounds the error of a normalized spin trace by $`C_{g,\Omega}(1+\kappa t)/S`$ with the other frequency ratios held fixed. The oscillations are controlled even on growing windows $`t=o(S/\kappa)`$. A smooth equatorial coordinate in the conjugating sphere gives a function $`f`$ with $`f\circ\varphi(T,0)=e^{2\pi i\nu}f`$ up to sign of frequency. Thus $`Q_S(f)`$ has norm bounded below and is an adjoint-channel approximate eigenoperator with residual $`O(1/S)`$. The spin response has nonzero overlap as just proved. For a nonnormal map such a residual alone cannot prove convergence of individual finite-size eigenvalues. The [spectral proof](spectrum.md) supplies the missing control by a moving energy estimate, compactness and convergence of the rescaled resolvents. The numerical test below measures the multipliers independently.
 
 ## 3. Parameters and a check on the two open regions
 
@@ -147,7 +147,7 @@ Both oscillatory branches are consistent with $`1-|\lambda|`$ of order $`1/N`$, 
 
 The program integrates the time-dependent generator directly with DOP853. It checks the dense half-map square against direct whole-period propagation and Choi positivity at $`N=4`$, compares full diagonalization with Arnoldi at $`N=8`$, and applies the half map and its transpose to Arnoldi vectors for larger spins. The transposed evolution uses the symmetry of the sine within a half-period to implement reverse ordering. Left and right eigenvalues are matched, with fresh residual checks using fivefold tighter integration tolerances. Output includes the largest subunit modulus for all cases. Set BLAS and OpenMP threads to one for the reproduction.
 
-The classification, positivity improvement and time bound are analytic. Tracking of particular finite-size eigenvalues is numerical through 96 spins, as appropriate for this computational prediction. I do not claim a uniform spectral convergence theorem for all eigenvalues of nonnormal channels, nor persistence after taking infinitely many periods at fixed $`N`$.
+The [independent comparison](spectrum.md#7-numerical-checks-without-fitting-the-damping-constant) continues both oscillatory branches to 160 spins and evaluates the limiting operator directly. It distinguishes the slowest decay from that of a visible oscillation. The hyperbolic exponent given in the decision rule is for the collective trace with $`N`$ taken to infinity first. I make no uniform-in-parameter claim at a phase boundary. Taking infinitely many periods first at fixed $`N`$ always gives stroboscopic stationarity.
 
 ## Context
 

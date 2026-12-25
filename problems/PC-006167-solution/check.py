@@ -186,3 +186,9 @@ if __name__=="__main__":
    assert e[2]>.05 and e[3]<1.e-6 and e[4]<1.e-6
    assert e[0]<1. and e[5]<1.
    print(n,ty,"%.6f %.6f"%(e[0],e[1]),"%.5f"%e[2] if ty!="locked" else "-","%.6f"%e[-1],flush=True)
+ import sys
+ from pathlib import Path
+ sys.path.insert(0,str(Path(__file__).resolve().parent))
+ import symbols,effective
+ symbols.run()
+ effective.run()

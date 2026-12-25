@@ -1,0 +1,4 @@
+160 double visible modulus, cycles, weight, largest subunit modulus, N log|lambda|, N phase correction, N log|lambda_2|
+0.97273963 0.49880918 0.6218492 0.98201048 -4.422212 -1.197143 -2.904527
+160 irr visible modulus, cycles, weight, largest subunit modulus, N log|lambda|, N phase correction, N log|lambda_2|
+0.97142314 0.44595604 0.6074736 0.97998300 -4.638901 -1.264234 -3.235208
