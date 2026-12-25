@@ -1,0 +1,7 @@
+1 1 absolute row sum 1 exceptional 0
+2 2 absolute row sum 2 exceptional 0
+3 5 absolute row sum 6 exceptional 0
+4 14 absolute row sum 22 exceptional 0
+5 42 absolute row sum 90 exceptional 0
+6 132 absolute row sum 394 exceptional 3
+three rooted contractions (0.1875+0j)
