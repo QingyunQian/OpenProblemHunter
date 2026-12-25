@@ -1,0 +1,3 @@
+Clifford and conormal checks in spatial dimension 2
+Clifford and conormal checks in spatial dimension 3
+Incoming transport and square-root packet scaling verified
