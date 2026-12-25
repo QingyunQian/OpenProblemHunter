@@ -1,0 +1,7 @@
+timelike, r/a = 5/2 common spins 0
+timelike, r/a = 2 common spins 0
+timelike, r/a = 2/5 common spins 19
+d 1 W/(V a^(d+1)) 2 pair displacement volume/(V a^(d+1)) 1/2
+d 2 W/(V a^(d+1)) 4 pair displacement volume/(V a^(d+1)) 1/4
+d 3 W/(V a^(d+1)) 7 pair displacement volume/(V a^(d+1)) 1/8
+d 4 W/(V a^(d+1)) 12 pair displacement volume/(V a^(d+1)) 1/16

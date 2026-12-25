@@ -1,0 +1,7 @@
+t/pi 1 free RMS 0.70710678 lower 0.69318951
+t/pi 4 free RMS 0.70710678 lower 0.65863771
+t/pi 8 free RMS 0.70710678 lower 0.61256863
+t/pi 16 free RMS 0.70710678 lower 0.52043048
+t 10.0 RMS squared 0.53630245 envelope 0.59489252
+t 100.0 RMS squared 0.52559224 envelope 0.54620925
+t 10000.0 RMS squared 0.50140118 envelope 0.50218743

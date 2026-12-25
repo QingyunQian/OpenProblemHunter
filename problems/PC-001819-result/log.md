@@ -1,10 +1,17 @@
-## Research record
+# PC-1819 · Research record
 
-The ordering problem comes from Muciño et al. (2608.26474). I specialize the geometry to diamonds tied to a timelike medium and combine the exact exclusion measure with a channel-level proof that allows joint effects of multiple events.
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-The model is covariant with a physical timelike velocity field. It does not posit a Lorentz-invariant normalizable distribution of velocities. Collapse labels are latent, and experiments cannot change candidate intensities, smearing or deletion decisions.
+[Original activity](trace/activity.jsonl) · [Changes and runs](trace/revision.jsonl)
 
-The [activity file](trace/activity.jsonl) records selected work on this question, including the manuscript and the results of the checks. GPT-6 in Codex assisted in the research, writing and testing.
+The original file preserves earlier drafts and their limitations. The current statement below supersedes earlier language. Codex assisted in the research, writing and testing. The record contains selected actions.
 
-### Revision 1
-Extended the collapse law from commuting $Z_j$-only collapses to non-commuting event-dependent spin axes $Q_x = \sum_j w_{xj} (\mathbf{n}_x \cdot \boldsymbol{\sigma}_j)$ (with covariant experiment-independent marks $\mathbf{n}_x \in S^2$) plus arbitrary local one-site Hamiltonians $H_j(t)$. Proved that causally ordered collapses genuinely fail to commute ($[Q_x, Q_y] \ne 0$ almost surely) so the covariant ordering changes the joint state, while conditioned on the event set, marks, and noises the ordered evolution still factorizes across sites and preserves exact operational no-signaling for entangled initial states. Added an exact two-qubit Bell-state test in `check.py` verifying non-commutation, nonzero ordering gap, and Alice's reduced-state invariance under Bob's local unitaries and amplitude-damping channel.
+## Revision on 25 December 2026 UTC
+
+[Reviewer request](https://github.com/OpenRSI-Foundation/physics-commons/issues/6661#issuecomment-8052195460)
+
+The reviewer's separation of 3a in rest time and 2.5a in distance is timelike but has disjoint supports. The noncommutation statement has been corrected throughout. Collapse labels are latent, the geometry and marks are exogenous, and local Hamiltonians act separately at each site.
+
+In $`3+1`$ dimensions the surviving intensity is $`\lambda\exp(-7\lambda V_3 a^4)`$ for diamond half-duration $`a`$ and unit ball volume $`V_3`$. Ordering is consistent. Two causally ordered collapse generators fail to commute almost surely only when they share at least one spin worldline on which both weights are nonzero, and this condition is sufficient for independent continuous uniform axes. Pairs with disjoint active support commute. I give a positive density of overlapping ordered pairs. The unobserved measurement channel is a mixture of sitewise unitaries. Ordinary averaged interventions cannot signal across spacelike separation, including for entangled initial data.
+
+[Details](revision.md) · [Output](revision_output.txt)
