@@ -6,7 +6,7 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Partial result**. An explicit single-scattering damage model for vitreous water, including probe and loss conditioning, prompt secondary and delayed pathways, and a quantile error certificate. Conditional parameters await specimen calibration.
 
-In the specified benchmark, at 300 keV and 20 eV loss the disk enclosing 90 percent of the expected bond damage at 20 ps has radius 6.93 nm despite a 0.25 nm probe standard deviation. The 99 percent radius is 14.38 nm. About half the expected damage lies outside 2 nm. I give the finite-energy-response extension and a bound for omitted yield.
+At 300 keV, 20 eV loss, 20 ps and 0.25 nm probe standard deviation, Egerton’s radial kernel with an assumed 0.20 nm core gives 90% and 99% expected damage radii 4.13 and 9.86 nm and 36% outside 2 nm. A log-width Gaussian sensitivity model gives 6.93 and 14.38 nm and about 50% outside 2 nm. These are conditional model comparisons. The primary distribution materially changes the answer.
 
 Predictions conditional on the specified response model. The transport scales and yields are illustrative. Ice-specific branching, collection angles, electron escape and chemical survival require independent measurements or a validated transport calculation. This is not an experimental safety radius.
 

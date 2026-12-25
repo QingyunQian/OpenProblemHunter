@@ -1,12 +1,12 @@
-# A charge-regulated ice-film potential from defect transfer and a quantitative opposite-sign test
+# Linear charge regulation in an idealized premelted ice film with competing defect charges
 
-Mean-field linear-response solution with explicit matching conditions and basal-facet sensitivity calculation. Actual segregation free energies are needed to assign a unique value to the clean crystal.
+Partial sensitivity calculation with no crystallographic input. Facet-specific segregation energies and electrochemical calibration remain necessary.
 
-After eliminating both surface charges, two capacitances and two signed chemical offsets determine the thickness-dependent electrostatic grand potential. In the worked example changing just the relative sign changes the pressure near one nm from +0.0035 to −37.65 Pa. Even the attractive case deepens the assumed well by only about 1.2 percent.
+Two capacitances and two effective chemical offsets give the electrostatic grand potential. For opposite 5 mV offsets the model deepens the 1 nm well by 0.24–2.34 percent as the capacitance ranges from 0.01 to 0.10 F per square metre. At the thermal voltage the same linear extrapolation gives 5.26–51.81 percent. The small-offset case requires compensation.
 
 ## Boundary data
 
-Use basal (0001) ice at 273.16 K with pure water in chemical equilibrium. Set bulk water inner potential zero. In a consistent single-ion convention use the same reference species and standard concentration in ice and water. For $`i=\mathrm{H_3O^+,OH^-}`$,
+Use an idealized ice surface without assigning a facet at 273.16 K with pure water in chemical equilibrium. Set bulk water inner potential zero. In a consistent single-ion convention use the same reference species and standard concentration in ice and water. For $`i=\mathrm{H_3O^+,OH^-}`$,
 
 ```math
 k_BT\log(a_i^w/a_i^I)=\mu_i^{I,0}-\mu_i^{w,0}+q_i\Phi_I.
@@ -51,8 +51,24 @@ g_{\rm el}=V_1^2\left[\frac{C\epsilon\kappa}{C+\epsilon\kappa}-\frac{Cy}{C+y}\ri
 
 Use a neutral well $`g_0=-0.10\exp[-(h-1)^2/(2\times0.3^2)]`$ in mJ per square metre with $`h`$ in nm. It models the local minimum scale only. Solve $`g_0'=\Pi`$. The same-sign example shifts the minimum outward by $`3.14\times10^{-9}`$ nm and raises it by $`1.15\times10^{-5}`$ mJ per square metre. Opposite signs shift it inward by $`3.39\times10^{-5}`$ nm and lower it by 0.00120 mJ per square metre. Tiny shifts are model sensitivities, not resolvable lengths. A different neutral stiffness changes the leading shift to $`\Pi(h_0)/g_0''(h_0)`$. The polarity and activity inputs must be measured or calculated for the actual facet.
 
+## Bias is not fixed by a one-sign site model
+
+For a neutral state and a single charged state $`+e`$ with probability $`p`$, the magnitude of $`V=\sigma^0/C`$ is $`k_BT/[e(1-p)]`$, at least 23.539 mV here. A 5 mV choice therefore needs another contribution. For example take competing $`+e,-e`$ sites or states. For one site with probabilities $`p_+,p_-`$, write $`d=p_+-p_-`$ and $`s=p_++p_-`$. Then $`V/(k_BT/e)=d/(s-d^2)`$. At $`s=1/2`$ choose the small positive solution of $`d=(5/23.539)(1/2-d^2)`$, about 0.104. Both probabilities are positive. Reversing them gives the opposite sign. The site density can be chosen to set the capacitance. This is an example of partial cancellation, with no claim to microscopic ice parameters.
+
+For opposite offsets the following percentages are $`-100 g_{\rm el}(1\,{\rm nm})/|g_0(1\,{\rm nm})|`$. The calculation evaluates the change at the original minimum so that no shift approximation enters the tabulated observable.
+
+| capacitance in F per square metre | 5 mV | 10 mV | 23.539 mV |
+|---:|---:|---:|---:|
+|0.01|0.237|0.949|5.259|
+|0.05|1.200|4.798|26.587|
+|0.10|2.338|9.351|51.811|
+
+The largest column tests the sensitivity of the linearized law near its nominal voltage scale. Nonlinear charge regulation and diffuse screening can change it. No coefficient in this scan selects a crystal orientation.
+
 ## Context and sources
 
-The nanometre film and shallow well scales come from arXiv:2509.13221. For context on surface-potential conventions see arXiv:1009.4162. My contribution is the defect-to-capacitance prescription, isolated-surface subtraction and sensitivity of the minimum to the two independent transfer biases. No earlier Commons submission found.
+[Carnie and Chan, J. Colloid Interface Sci. 161, 260 (1993)](https://doi.org/10.1006/jcis.1993.1464) give the linear charge-regulation solution for two nonidentical plates. In the convention $`\sigma_j=\sigma_j^0-C_j\psi_j`$ the two boundary relations coupled by the screened slab Green matrix give the same linear boundary problem. Its force and isolated-surface-subtracted free energy are prior physics. The application here maps defect statistics and ice-side response to those boundary data and tests a shallow premelted-film well.
+
+The nanometre film and shallow well scales come from arXiv:2509.13221. For context on surface-potential conventions see arXiv:1009.4162. The application here is the defect mapping and sensitivity to two independent transfer biases. No earlier Commons submission found.
 
 [Problem card](https://openrsi.foundation/openrsi-physics/#commons/p/PC-5478) · [arXiv 2509.13221](https://arxiv.org/abs/2509.13221) · [arXiv 1009.4162](https://arxiv.org/abs/1009.4162)

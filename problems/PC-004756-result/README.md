@@ -1,12 +1,12 @@
-# PC-4756 · An intermolecular correlation erasure test for vibrational polaritons and its absolute fluctuation-response signal
+# PC-4756 · Rotating-wave correlation erasure and a full bilinear covariance test for a bright mode
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Nonequilibrium polarization fluctuations and response in a collectively coupled molecular cavity](https://openrsi.foundation/openrsi-physics/#commons/p/PC-4756)
 
-**Full solution**. A constructive answer for the allowed molecular polarization observable, a joint thermal reference and two controlled preparations. A linear infrared-active molecular ensemble with realistic frequency and splitting. Includes a bound uniform in waiting time.
+**Partial result**. Partial result for linear vibrational modes. The model excludes glassy aging at the outset. It does not test the microscopic correlated-molecule mechanism.
 
-Erasing only intersite molecular covariances in the reduced molecular state by phase scrambling produces a calculable equal-time fluctuation-response deficit. At 300 K the deficit in the resonant carbonyl example approaches less than one part per million of vacuum variance. Cavity-only stochastic excitation gives order-one excess at a beat maximum, carried almost entirely by the sum of intermolecular terms. Neither signal needs glassy aging.
+In the rotating-wave model alone the 300 K time-zero deficit is about $`5.8\times10^{-7}`$ of vacuum variance. Retaining counter-rotating terms gives about $`1.31\times10^{-4}`$ without the dipole self-energy, including a nonzero zero-temperature contribution. A particular self-energy reverses the sign. The order-one rotating-wave excess from photon displacement is proportional to the injected noise $`P`$ (set to one), so it supplies no evidence for sufficient equilibrium correlations.
 
 An effective vibrational model at low excitation per molecule. It tests sufficiency for a reproducible deviation, not the presence of an electronic glass. The illustrative linewidth is a sensitivity choice. The erasure also removes molecule–photon covariance, whose later contribution is separated explicitly.
 

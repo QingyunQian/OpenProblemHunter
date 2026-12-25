@@ -30,3 +30,15 @@ for s in (1,-1):
   d=h*1e-5
   p=(evalh(h-d,s)[2]-evalh(h+d,s)[2])/(2*d)
   check(abs(p-evalh(h,s)[3])<1.e-5*abs(p)+1e-8)
+
+vt=kb*T/e
+a=.005/vt
+d=(sqrt(1+2*a*a)-1)/(2*a)
+check(0<d<.5 and abs(vt*d/(.5-d*d)-.005)<1.e-13)
+print("thermal voltage mV and compensating difference",vt*1000,d)
+for C in (.01,.05,.10):
+    changes=[]
+    for V in (.005,.010,vt):
+        changes.append(-1e6*evalh(1.e-9,-1)[2])
+    check(abs(changes[1]-4*changes[0])<1.e-12)
+    print('capacitance',C,'deepening percent %.5f %.5f %.5f'%tuple(changes))
