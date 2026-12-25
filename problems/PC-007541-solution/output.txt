@@ -1,0 +1,4 @@
+target moments [1/10, 0, -2]
+margin 2*y**4 - 3*y**2 + 99 Hurwitz determinant 40
+reference moment polynomial -(z - 1)*(2*z - 3)*(2*z - 1)/3
+all exact identities verified
