@@ -4,9 +4,9 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 ## Domain and filter dependence of vorticity removal in nonlinear Einstein–dust data
 
-**Full solution.** I obtain an explicit filter and domain window law and evaluate 100 combinations on two nonlinear, constraint-satisfying dust realizations. Removing all vorticity can either increase or decrease the kinematical combination, even on one fixed domain as width changes. The expansion and shear changes are separately resolved.
+**Full solution.** I obtain the filter and domain dependence on common proper-time slices in nonlinear Einstein–dust data, resolving expansion, shear and vorticity. When smoothed observers are exactly CMB-normal at every admitted width I prove a change of sign at domain side L = c*/N + O(N^−2) for a transverse frequency N, with 0.6398813229 < c* < 0.6398813230. The net change remains finite as two terms grow like N². I also give 100 comparisons for two filters with scale-dependent peculiar velocities.
 
-This is a model-specific computation and a counterexample to universal sign or monotonicity. It uses a dipole-free test CMB at the initial epoch. Coarse observers can be tilted on the common CMB slice. The strictly normal case is included and the distinction is explicit.
+The main calculation compares tilted and normal fields on a common CMB slice. The supplement `normal.md` enforces zero coarse tilt at every scale considered. These are model-specific Einstein–dust initial data, before any shell crossing. No inference about measured cosmic acceleration is assumed.
 
 [Argument](proof.md) · [Method](log.md) · [Dated research record](trace/activity.jsonl)
 

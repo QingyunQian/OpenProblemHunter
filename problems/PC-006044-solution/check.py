@@ -126,3 +126,8 @@ def table():
     print('ADM, direct 4D contraction, Parseval and mesh checks passed')
 if __name__=='__main__':
     table()
+    import sys
+    from pathlib import Path
+    sys.path.insert(0,str(Path(__file__).resolve().parent))
+    import normal
+    normal.report()
