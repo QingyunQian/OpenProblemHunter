@@ -1,63 +1,30 @@
-library 0 [23, 3, 16]
-10 10 1 8.58468362 5.29363419 9.52890962 9.52890962
-9 10 1 6.30822053 4.57637439 6.76590409 6.76590409
-9 9 1 6.30822053 4.41504728 6.60700399 6.60700399
-witnesses (Fraction(4, 15), 0, (0, Fraction(-1, 2)), (0, Fraction(-1, 2))) (Fraction(0, 1), 2, (8, Fraction(-1, 1)), (0, Fraction(-1, 1))) (Fraction(1, 3), 1, (8, Fraction(-1, 2)), (0, Fraction(-2, 3))) (Fraction(1, 3), 1, (8, Fraction(-1, 2)), (0, Fraction(-2, 3)))
-9 5 1 6.30822053 3.76973881 6.30822053 5.97378636
-8 9 2 4.26622465 3.53413662 4.26622465 3.99199361
-7 7 3 3.20099988 2.64980639 3.20099988 2.97956510
-shot 100 1 (73120, 73121) (81419, 81420) (73120, 73121)
-shot 90 1 (73120, 73121) (83534, 83535) (73120, 73121)
-shot 50 1 (73120, 73121) (94459, 94460) (73120, 73121)
-shot 90 2 (76948, 76949) (88037, 88038) (76948, 76949)
-shot 70 3 (80803, 80804) (97946, 97947) (80803, 80804)
-eff 60 active 6.13030367
-eff 70 active 6.28920378
-eff 80 active 6.44810388
-eff 85 active 6.52755393
-eff 90 active 6.60700399
-library 1 [43, 5, 24]
-10 10 1 9.14189576 5.37160655 9.52890962 9.52890962
-9 10 1 6.58024563 4.63766640 6.76590409 6.76590409
-9 9 1 6.58024563 4.47021009 6.61855978 6.61855978
-witnesses (Fraction(17, 60), 0, (0, Fraction(-7, 12)), (0, Fraction(-7, 12))) (Fraction(0, 1), 2, (4, Fraction(-1, 1)), (0, Fraction(-1, 1))) (Fraction(1, 3), 1, (8, Fraction(-1, 2)), (0, Fraction(-7, 12))) (Fraction(1, 3), 1, (8, Fraction(-1, 2)), (0, Fraction(-7, 12)))
-9 5 1 6.58024563 3.80038481 6.58024563 6.07715679
-8 9 2 4.26676757 3.61658477 4.26676757 4.06823350
-7 7 3 3.20493741 2.72159216 3.20493741 3.01674887
-shot 100 1 (73113, 73114) (80658, 80659) (73113, 73114)
-shot 90 1 (73113, 73114) (82790, 82791) (73113, 73114)
-shot 50 1 (73113, 73114) (93815, 93816) (73113, 73114)
-shot 90 2 (76937, 76938) (86451, 86452) (76937, 76938)
-shot 70 3 (80803, 80804) (95678, 95679) (80803, 80804)
-eff 60 active 6.19753763
-eff 70 active 6.32828605
-eff 80 active 6.47121547
-eff 85 active 6.54488762
-eff 90 active 6.61855978
-library 2 [83, 9, 48]
-10 10 1 9.14365668 5.37160655 9.52890962 9.52890962
-9 10 1 6.58024563 4.63766640 6.76590409 6.76590409
-9 9 1 6.58024563 4.47021009 6.63228696 6.63228696
-witnesses (Fraction(17, 60), 0, (0, Fraction(-7, 12)), (0, Fraction(-7, 12))) (Fraction(0, 1), 2, (4, Fraction(-1, 1)), (0, Fraction(-1, 1))) (Fraction(1, 3), 1, (8, Fraction(-1, 2)), (-6, Fraction(-7, 12))) (Fraction(1, 3), 1, (8, Fraction(-1, 2)), (-6, Fraction(-7, 12)))
-9 5 1 6.58024563 3.80038481 6.58024563 6.09781846
-8 9 2 4.26676757 3.61658477 4.26676757 4.06974889
-7 7 3 3.20493741 2.72159216 3.20493741 3.05177780
-shot 100 1 (73113, 73114) (80658, 80659) (73113, 73114)
-shot 90 1 (73113, 73114) (82790, 82791) (73113, 73114)
-shot 50 1 (73113, 73114) (93815, 93816) (73113, 73114)
-shot 90 2 (76918, 76919) (86451, 86452) (76918, 76919)
-shot 70 3 (80791, 80792) (95678, 95679) (80791, 80792)
-eff 60 active 6.23143559
-eff 70 active 6.36505271
-eff 80 active 6.49866984
-eff 85 active 6.56547840
-eff 90 active 6.63228696
-active upper bracket 100 1 3.8466270
-active upper bracket 90 1 3.8182637
-active upper bracket 50 1 3.7090104
-active upper bracket 90 2 3.8071945
-active upper bracket 70 3 3.7623445
-efficiency 86 active minus twist -0.00140551
-efficiency 87 active minus twist 0.01195620
-efficiency 90 active minus twist 0.05204134
-efficiency 100 active minus twist 0.18565846
+capped sizes 83 17 48
+eta 0 twist, QND, union, active 6.580245627 3.45744 6.580245627 5.566917337
+eta 50 twist, QND, union, active 6.580245627 3.800384812 6.580245627 6.125531697
+eta 70 twist, QND, union, active 6.580245627 4.135297449 6.580245627 6.403851243
+eta 75 twist, QND, union, active 6.580245627 4.219025608 6.580245627 6.47343113
+eta 80 twist, QND, union, active 6.580245627 4.302753768 6.580245627 6.543011017
+eta 81 twist, QND, union, active 6.580245627 4.3194994 6.580245627 6.556926994
+eta 82 twist, QND, union, active 6.580245627 4.336245031 6.580245627 6.570842971
+eta 83 twist, QND, union, active 6.580245627 4.352990663 6.584758949 6.584758949
+eta 84 twist, QND, union, active 6.580245627 4.369736295 6.598674926 6.598674926
+eta 85 twist, QND, union, active 6.580245627 4.386481927 6.612590903 6.612590903
+eta 86 twist, QND, union, active 6.580245627 4.403227559 6.626506881 6.626506881
+witness (Fraction(1, 3), 1, (7, Fraction(-1, 2)), (-6, Fraction(-7, 12)))
+eta 87 twist, QND, union, active 6.580245627 4.419973191 6.640422858 6.640422858
+eta 90 twist, QND, union, active 6.580245627 4.470210086 6.68217079 6.68217079
+witness (Fraction(1, 3), 1, (7, Fraction(-1, 2)), (-6, Fraction(-7, 12)))
+eta 100 twist, QND, union, active 6.580245627 4.637666405 6.821330563 6.821330563
+shot at .9 efficiency (73113, 73114) (82790, 82791) (73113, 73114) (74802, 74803)
+crossing bracket in millionths 826756 826757
+continuous control certificate 3/4 [4.306987802, 7.589553503, 8.68333535]
+continuous control certificate 43/50 [7.445989049, 7.436860861, 7.433114987]
+continuous control certificate 9/10 [8.930969906, 7.059298143, 6.434564181]
+continuous control certificate 1 [13.612208361, 5.122539465, 2.291364397]
+parity and noisy score verified -1
+parity and noisy score verified 1
+wide QND-only 0 3.45744 (Fraction(0, 1), 0, (0, Fraction(-1, 1)), (0, Fraction(-1, 1)))
+wide QND-only 86 4.403227559 (Fraction(0, 1), 2, (4, Fraction(-1, 1)), (0, Fraction(-1, 1)))
+wide QND-only 90 4.470210086 (Fraction(0, 1), 2, (4, Fraction(-1, 1)), (0, Fraction(-1, 1)))
+wide QND-only 100 4.637666405 (Fraction(0, 1), 2, (4, Fraction(-1, 1)), (0, Fraction(-1, 1)))
+nonzero conditional polarization for both active pointer strengths

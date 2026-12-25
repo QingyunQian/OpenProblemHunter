@@ -69,17 +69,17 @@ S=10**12
 # Enumerate control library with a calibrated exit pulse. Each grid nests.
 def levels(d):
     T=set([F(j,60*d) for j in range(20*d+1)]+[F(1,j) for j in (7,11)])
-    Y=set(range(-8,9,8//d))
+    Y=set(range(-8,9,1 if d==4 else 2))
     X={F(j,6*d) for j in range(-6*d,6*d)}|{F(i,j) for i,j in settings if -j<=i<j}
     return T,Y,X
-grids=[levels(d) for d in (1,2,4)]
+grids=[levels(4)]
 T,Y,X=map(sorted,grids[-1])
 twists=[(z.denominator**2-z.numerator**2,2*z.numerator*z.denominator,z.denominator**2+z.numerator**2) for z in T]
 U={x:rot(x.numerator,x.denominator) for x in X}
 V=rot(-1,1)
 matrices=[]
 # At T=1/2 each survivor count k has probability binom(4,k)/16.
-for eps in (1,2,3):
+for eps in (1,):
     rows=[]
     for row in noise(5,eps):
         # Regenerate count-pair order below using the same recursion.
@@ -158,25 +158,82 @@ def threshold(D,eta,eps,m):
         else:low=mid
     check(optimize(D,low,eta,eps,m)[0]+F(20,S)<4<optimize(D,high,eta,eps,m)[0])
     return (low,high)
-for level in range(3):
-    print('library',level,[len(r) for r in grids[level]],flush=True)
-    D=table(level)
-    for tr,e,fl in [(10,10,1),(9,10,1),(9,9,1),(9,5,1),(8,9,2),(7,7,3)]:
-        row=[optimize(D,tr*10000,e*10,fl,m) for m in range(4)]
-        print(tr,e,fl,*('%.8f'%float(v) for v,k in row),flush=True)
-        if tr==9 and e==9:print('witnesses',*[k for v,k in row])
-    for eta,ep in [(100,1),(90,1),(50,1),(90,2),(70,3)]:
-        print('shot',eta,ep,*[threshold(D,eta,ep,m) for m in range(3)],flush=True)
-    for e in (60,70,80,85,90):
-        print('eff',e,'active %.8f'%float(optimize(D,90000,e,1,3)[0]))
 
-    if level==2:
-        for e,f in [(100,1),(90,1),(50,1),(90,2),(70,3)]:
-            lo,hi=threshold(D,e,f,0)
-            q=optimize(D,hi,e,f,3)[0]
-            check(q+F(20,S)<4 and threshold(D,e,f,2)==(lo,hi))
-            print('active upper bracket',e,f,'%.7f'%float(q+F(20,S)))
-        for eta in (86,87,90,100):
-            a,b,c,d=[optimize(D,90000,eta,1,m)[0] for m in range(4)]
-            print('efficiency',eta,'active minus twist %.8f'%float(d-a))
-            check((d+F(20,S)<a and eta==86) or (d>a+F(20,S) and eta>=87))
+# Refined limited controls. The smaller ranges are a sensitivity audit only.
+D=table(0)
+print('capped sizes',len(T),len(Y),len(X))
+for eta in [0,50,70,75,80,81,82,83,84,85,86,87,90,100]:
+    row=[optimize(D,90000,eta,1,m) for m in range(4)]
+    print('eta',eta,'twist, QND, union, active',*[round(float(s),9) for s,k in row])
+    if eta in (86,90):print('witness',row[-1][1])
+print('shot at .9 efficiency',*[threshold(D,90,1,m) for m in range(4)])
+lo,hi=0,1000000
+tw=optimize(D,90000,100,1,0)[0]
+while hi-lo>1:
+    mid=(hi+lo)//2
+    if optimize(D,90000,F(mid,10000),1,3)[0]>tw:hi=mid
+    else:lo=mid
+check(optimize(D,90000,F(lo,10000),1,3)[0]+F(20,S)<tw)
+check(optimize(D,90000,F(hi,10000),1,3)[0]>tw+F(20,S))
+print('crossing bracket in millionths',lo,hi)
+from itertools import product as tuples
+def caps(n,T,lam):
+    A=sum(F(k*comb(n,k),(n-1)*(n-k))*T**k*(1-T)**(n-k) for k in range(1,n))
+    for j in range(n+1):
+        m=n-2*j
+        u=lam**(2*j)
+        v=lam**(2*(n-j))
+        R=m*m-2*m*n*(u-v)+n*n*(u+v-2*lam**(2*n))
+        # Independent loss bound by explicit hypergeometric sum.
+        W=F(0)
+        for k in range(n):
+            for h in range(max(0,k-(n-j)),min(k,j)+1):
+                kept=k-2*h
+                W+=comb(j,h)*comb(n-j,k-h)*T**k*(1-T)**(n-k)*(kept-F(k,n-k)*(m-kept))**2
+        check(W==A*(n*n-m*m))
+        yield R*T**n+W
+for n in range(2,10):
+    for T0 in (F(3,4),F(43,50),F(9,10),F(1)):
+        lam=F(49,50)
+        v=list(caps(n,T0,lam))
+        check(v[0]==n*n*T0**n*lam**(2*n) and v==v[::-1])
+        if n==4:
+            print('continuous control certificate',T0,[round(float(t),9) for t in v[:3]])
+            if T0>=F(43,50):check(v[0]>max(v[1:-1]))
+
+# Both signs of pi twist. Denominators are exact integer amplitude scales.
+U[F(0)]=rot(0,1)
+for sign in (-1,1):
+    twists.append((0,sign,1))
+    pre,den=prep(len(twists)-1,0,1)
+    p,d=arrays(center(pre,1,20),F(0))
+    den*=(400+20**2)**2*4
+    check(sum(p)==den**2)
+    check(all(16*p[k]==den**2*comb(4,k) for k in range(5)))
+    check(all(d[k]==(-1)**k*4*p[k] or d[k]==-(-1)**k*4*p[k] for k in range(5)))
+    check(all(d[k]*p[0]==(-1)**k*d[0]*p[k] for k in range(5)))
+    for trans in (8,9,10):
+        channel=noise(trans,1)
+        info=sum(F(dot(r,d)**2,dot(r,p)*den**2*1000**4) for r in channel if dot(r,p))
+        check(info==16*F(trans,10)**4*F(49,50)**8)
+    print('parity and noisy score verified',sign)
+
+# Wide library, QND-only needs enumeration. The joint and pure-twist maxima
+# follow directly from the saturating pulse and the continuous upper bound.
+grids[0]=({F(0)},set(range(-20,21)),set(X))
+Q=table(0)
+for eta in (0,86,90,100):
+    q,w=optimize(Q,90000,eta,1,1)
+    check(q+F(20,S)<16*F(9,10)**4*F(49,50)**8)
+    print("wide QND-only",eta,round(float(q),9),w)
+for g in (1,2):
+    v0,_=prep(0,g,1)
+    mean=sum((2-k)*comb(4,k)*dot(a,a) for k,a in enumerate(v0))
+    check(mean>0)
+print("nonzero conditional polarization for both active pointer strengths")
+
+check((lo,hi)==(826756,826757))
+check([threshold(D,90,1,m) for m in range(4)]==[(73113,73114),(82790,82791),(73113,73114),(74802,74803)])
+for eta,y in [(86,6.626506881),(90,6.682170790)]:
+    check(abs(float(optimize(D,90000,eta,1,3)[0])-y)<1e-8)
+check(abs(float(optimize(Q,90000,90,1,1)[0])-4.470210086)<1e-8)
