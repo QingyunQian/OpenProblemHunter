@@ -1,0 +1,1 @@
+commutators q=3..9, all oriented triangle supports and four incidence graphs
