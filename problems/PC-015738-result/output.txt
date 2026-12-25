@@ -1,0 +1,2 @@
+projected syndromes, kernels, dressed distances passed
+all 4096 rows checked, load 3
