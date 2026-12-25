@@ -1,1 +1,2 @@
-neutral rate, counts, population and resonance GHz 1.8297975 1.6852075 0.2024426 6.7138988
+lambda, neutral rate, counts, population GHz, resonance GHz, energy rate 0.4574813076 0.9149626152 1.6852074501 0.1012416459 6.7154747048 0.5969026042
+conditional rates and currents (pA) 3.18408938 0.18632552 510.14736075 29.85263925

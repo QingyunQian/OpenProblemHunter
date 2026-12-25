@@ -1,8 +1,8 @@
 # A phase-sensitive bound on pulsed second-harmonic energy with a sharp thin-layer limit
 
-Extension of coupled Maxwell bounds to pulses, with explicit continuum constants for passive multilayers of arbitrary pattern, a scalar two-dimensional extension and a general modal criterion.
+Partial result for normal-incidence scalar stacks and lossy scalar two-dimensional patterns. The general three-dimensional vector bound is conditional on a uniform field estimate.
 
-For a unit-energy pump spectrum $`s`$ of support width $`B`$ and collection width $`W`$, the bandwidth factor in the upper bound is $`\int_{\rm window}(|s|*|s|)^2\le\min(B,W)`$. A second bound preserves spectral phase cancellation in the direct term. For a subwavelength stack of available thickness $`L`$ in forward transmission the leading $`L^2`$ coefficient is sharp and depends on the complex self-convolution, including its zeros.
+Explicit constants hold for lossy one-dimensional stacks at normal incidence and lossy scalar two-dimensional patterns. For lossless stacks the original geometric-series bound requires $`k|\chi|L/2<1`$ at each frequency. A new, weaker exponential bound below covers all passive scalar stacks at normal incidence. The unrestricted three-dimensional vector problem remains open. For a unit-energy pump spectrum $`s`$ of support width $`B`$ and collection width $`W`$, the bandwidth factor in the upper bound is $`\int_{\rm window}(|s|*|s|)^2\le\min(B,W)`$. A second bound preserves spectral phase cancellation in the direct term. For a subwavelength stack of available thickness $`L`$ in forward transmission the leading $`L^2`$ coefficient is sharp and depends on the complex self-convolution, including its zeros.
 
 ## Coherent channel formula
 
@@ -52,7 +52,11 @@ Power absorbed is bounded by unit incident flux, so $`k_j\,\mathrm{Im}\chi_j\int
 \quad \|F_j-F_j^0\|_\infty\le H_j=k_j|\chi_j|\sqrt L B_j/2 .
 ```
 
-If $`q_j=k_j|\chi_j|L/2<1`$, one can also use $`H_j=q_j/(1-q_j)`$ by the integral equation, even without loss, and bound $`B_j`$ by $`\sqrt L(1+H_j)`$. Take the better available estimates. Define $`D_j=1+H_j`$. An explicit coefficient is
+If $`q_j=k_j|\chi_j|L/2<1`$, one can also use $`H_j=q_j/(1-q_j)`$ by the integral equation, even without loss, and bound $`B_j`$ by $`\sqrt L(1+H_j)`$. There is also a loss-independent estimate for this **one-dimensional scalar** geometry, valid even when $`q_j\ge1`$. From the outgoing side, a unit incident solution has terminal data given by a transmitted vacuum wave of amplitude at most one, by passivity and identical leads. For left incidence, variation of constants for $`F''+k^2 F=-k^2\chi m F`$ gives
+```math
+ |F(z)|\le 1+k|\chi|\int_z^L m(s)|F(s)|\,ds .
+```
+The propagator uses $`\sin k(s-z)/k`$ in the source term. Backward Gronwall gives $`|F|\le\exp(k|\chi|L)`$. Reflect the coordinate for incidence from the right. Thus $`B_j=\sqrt L\exp(2q_j)`$ and $`H_j=q_j\exp(2q_j)`$ are always valid by direct substitution in the outgoing integral. This can be very loose at large thickness, but needs no smallness or layer-width hypothesis. It does not extend the scalar transfer argument to arbitrary lateral patterning. Take the better available estimates. Define $`D_j=1+H_j`$. An explicit coefficient is
 
 ```math
 M=\frac{k_w |d_{wuv}|}{2\sqrt Z}

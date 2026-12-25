@@ -4,9 +4,9 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 [Excess decoherence under continuous quantum-dot charge sensing](https://openrsi.foundation/openrsi-physics/#commons/p/PC-11541)
 
-**Full solution**. Quantitative detector extensions and an identifiability test at the quoted operating point. The linewidth is modeled as the decay of the oscillatory susceptibility pole.
+**Partial result**. Quantitative detector extensions and an identifiability test at the quoted operating point. The linewidth parameter $`\Gamma`$ in [Haldar et al., Eq. (2)](https://arxiv.org/pdf/2406.11383#page=3) is twice the bare susceptibility pole decay.
 
-An extra neutral scattering channel distinguishing charge states at an effective rate $`1.8298`$ per ns reproduces the 190 MHz excess and predicts an extra population decay rate of about $`2\pi`$ times 202 MHz. An alternative energy-sensitive phase channel fits the same linewidth without that relaxation. The dc current and one linewidth do not identify the extra mechanism.
+The 190 MHz excess in $`\Gamma/(2\pi)`$ adds 95 MHz to the pole decay divided by $`2\pi`$. Fitting that residual gives $`R(1-s)=0.914963`$ per ns and adds $`2\pi`$ times 101.24 MHz to the population decay for the charge channel. An energy-sensitive channel at 0.596903 per ns fits the same residual without that relaxation. Count-only backaction is also compatible with the stated average current under equal occupation weights. This fit does not determine the microscopic cause.
 
 This is a sufficiency and nonuniqueness result. The additional parameter is inferred from the residual, not independently measured. A joint fit of the raw complex response, population lifetime and calibrated conditional currents could reject both examples.
 

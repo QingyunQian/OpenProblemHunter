@@ -2,7 +2,7 @@
 
 Relation and non-identifiability for a fixed snapshot ensemble in quasi-two dimensions, with explicit release, flow and higher-statistics assumptions.
 
-Under spectral dominance and ballistic readout, $`n(k)\sim k^{-\alpha}`$ implies $`\zeta_2=\alpha-4`$ for $`4<\alpha<6`$. I construct ensembles with exactly the same momentum distribution, the same second-order exponent, and distinct higher-order exponents. Even second order fails without a flow restriction.
+Assume $`E_v(k)\propto k^3 n(k)`$ over the fitted band with small out-of-band increment errors. Establishing this proportionality in a physical vortex or sound flow is open here. All counterexamples below are vortex-free compressible waves. They do not settle higher moments for vortex-dominated flows. Under spectral dominance and ballistic readout, $`n(k)\sim k^{-\alpha}`$ implies $`\zeta_2=\alpha-4`$ for $`4<\alpha<6`$. I construct ensembles with exactly the same momentum distribution, the same second-order exponent, and distinct higher-order exponents. Even second order fails without a flow restriction.
 
 ## Conditional translation
 
@@ -13,6 +13,16 @@ S_2(\ell)=4\int E_v(k)[1-J_0(k\ell)]dk.
 ```
 
 Suppose $`E_v(k)`$ is proportional on the fitted band to $`k^3 n(k)`$ with negligible residual. This is a substantive hypothesis. It requires the gradient energy in the field Fourier modes to trace the selected velocity spectrum after density weighting, core and sound corrections. Integrated kinetic energy equality alone is insufficient. Then set $`u=k\ell`$. The integral of $`u^{3-\alpha}(1-J_0(u))`$ converges precisely for the stated open range because the bracket is quadratic near zero and tends to one at infinity. In a broad band the relative missing power-law tails are of orders $`(k_{\min}\ell)^{6-\alpha}`$ and $`(k_{\max}\ell)^{4-\alpha}`$. Actual out-of-band increments must also be small. The special exponent $`14/3`$ gives $`2/3`$. If the normalized increment has scale-independent absolute $`p`$th moment then $`\zeta_p=p(\alpha-4)/2`$. More generally add the log slope of $`S_p/S_2^{p/2}`$. That slope requires extra data.
+
+### Velocity convention at cores
+
+In vortex-containing data fix a density floor $`\rho_*>0`$ before varying separation and use
+```math
+ v_*=\frac{\hbar}{m}\frac{\operatorname{Im}(\bar\psi\nabla\psi)}
+                   {\max(|\psi|^2,\rho_*)},\qquad
+ S_p(\ell)=\langle|v_*(x+\ell e)-v_*(x)|^p\rangle_{x,e}.
+```
+Use that same velocity for $`E_v`$, with the same spatial window and ensemble. At a simple zero the current vanishes linearly, so this field stays bounded there. Without regularization, near just one endpoint a singly quantized vortex would contribute a radial integral proportional to $`\int_0^a r^{1-p}dr`$ even for separation much larger than $`a`$. It diverges for $`p\ge2`$, logarithmically at equality. Any physical application needs a floor-sensitivity check. For the positive-density bulk examples below choose the floor below their density minimum so it has no effect on the spatial averages.
 
 ## Equal spectra, different intermittency
 

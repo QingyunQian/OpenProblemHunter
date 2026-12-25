@@ -54,3 +54,19 @@ for b in (.25,1,1.5,2,3):
  val=2*h/N*sum((1-h*(i+.5)/N)**2 for i in range(N))
  check(abs(val-2*(h-h*h+h**3/3))<1e-8)
 print("all output pairs and triangular bandwidth integrals passed")
+
+# Transmission-side check on lossless films beyond the Neumann range.
+for chi in (3.,8.,15.):
+    n=sqrt(1+chi)
+    r=(n-1)/(n+1)
+    k,L=2.,1.
+    q=k*chi*L/2
+    check(q>=1)
+    for side in (False,True):
+        pairs=fields(k,L,side)
+        for j in range(101):
+            z=L*j/100
+            F=sum(a*exp(b*z) for a,b in pairs)
+            check(abs(F)<=exp(2*q).real)
+            check(abs(F-exp(1j*k*(L-z if side else z)))<=q*exp(2*q).real)
+print("lossless large-contrast transfer checks passed")

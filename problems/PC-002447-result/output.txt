@@ -1,1 +1,2 @@
 critical solution and exact first even bracket verified
+metric extension and subcritical Pohozaev identity verified
