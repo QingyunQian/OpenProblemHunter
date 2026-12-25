@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="948" viewBox="0 0 1140 948">
+<title>Volume recollapse in directional-area Bianchi I</title>
+<desc>Expansion changes sign twice in a shallow dip for radiation. Long-time checks for radiation and dust approach a common scaled loss from opposite sides.</desc>
+<rect width="1140" height="948" fill="white"/>
+<text x="44.00" y="48.00" font-size="32" font-family="DejaVu Sans,sans-serif" text-anchor="start" font-weight="700" fill="#173446">How a growing volume can still recollapse</text>
+<text x="45.00" y="83.00" font-size="18" font-family="DejaVu Sans,sans-serif" text-anchor="start" font-weight="400" fill="#486171">Directional-area Bianchi I    /    First radiation maximum    /    Shading marks the contracting interval</text>
+<text x="49.00" y="133.00" font-size="23" font-family="DejaVu Sans,sans-serif" text-anchor="start" font-weight="700" fill="#173446">Expansion changes sign</text>
+<text x="49.00" y="164.00" font-size="17" font-family="DejaVu Sans,sans-serif" text-anchor="start" font-weight="400" fill="#486171">Signed expansion R = 3V Θ / κ</text>
+<rect x="195.64" y="189.00" width="266.36" height="215.00" fill="#FBEEE6"/>
+<polyline points="105.00,394.23 535.00,394.23" fill="none" stroke="#DCE5E9" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="94.00" y="399.23" font-size="16" font-family="DejaVu Sans,sans-serif" text-anchor="end" font-weight="400" fill="#486171">-0.4</text>
+<polyline points="105.00,355.14 535.00,355.14" fill="none" stroke="#DCE5E9" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="94.00" y="360.14" font-size="16" font-family="DejaVu Sans,sans-serif" text-anchor="end" font-weight="400" fill="#486171">-0.2</text>
+<polyline points="105.00,316.05 535.00,316.05" fill="none" stroke="#7990A0" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="94.00" y="321.05" font-size="16" font-family="DejaVu Sans,sans-serif" text-anchor="end" font-weight="400" fill="#486171">0</text>
+<polyline points="105.00,276.95 535.00,276.95" fill="none" stroke="#DCE5E9" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="94.00" y="281.95" font-size="16" font-family="DejaVu Sans,sans-serif" text-anchor="end" font-weight="400" fill="#486171">0.2</text>
+<polyline points="105.00,237.86 535.00,237.86" fill="none" stroke="#DCE5E9" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="94.00" y="242.86" font-size="16" font-family="DejaVu Sans,sans-serif" text-anchor="end" font-weight="400" fill="#486171">0.4</text>
+<polyline points="105.00,198.77 535.00,198.77" fill="none" stroke="#DCE5E9" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="94.00" y="203.77" font-size="16" font-family="DejaVu Sans,sans-serif" text-anchor="end" font-weight="400" fill="#486171">0.6</text>
+<polyline points="105.00,404.00 105.00,409.00" fill="none" stroke="#486171" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="105.00" y="429.00" font-size="16" font-family="DejaVu Sans,sans-serif" text-anchor="middle" font-weight="400" fill="#486171">222.2</text>
+<polyline points="200.56,404.00 200.56,409.00" fill="none" stroke="#486171" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="200.56" y="429.00" font-size="16" font-family="DejaVu Sans,sans-serif" text-anchor="middle" font-weight="400" fill="#486171">222.4</text>
+<polyline points="296.11,404.00 296.11,409.00" fill="none" stroke="#486171" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="296.11" y="429.00" font-size="16" font-family="DejaVu Sans,sans-serif" text-anchor="middle" font-weight="400" fill="#486171">222.6</text>
+<polyline points="391.67,404.00 391.67,409.00" fill="none" stroke="#486171" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="391.67" y="429.00" font-size="16" font-family="DejaVu Sans,sans-serif" text-anchor="middle" font-weight="400" fill="#486171">222.8</text>
+<polyline points="487.22,404.00 487.22,409.00" fill="none" stroke="#486171" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="487.22" y="429.00" font-size="16" font-family="DejaVu Sans,sans-serif" text-anchor="middle" font-weight="400" fill="#486171">223.0</text>
+<text x="320.00" y="460.00" font-size="17" font-family="DejaVu Sans,sans-serif" text-anchor="middle" font-weight="400" fill="#173446">Proper time</text>
+<polyline points="105.00,204.53 106.43,206.66 107.87,208.77 109.30,210.88 110.73,212.97 112.17,215.06 113.60,217.13 115.03,219.19 116.47,221.24 117.90,223.28 119.33,225.30 120.77,227.32 122.20,229.32 123.63,231.31 125.07,233.30 126.50,235.27 127.93,237.22 129.37,239.17 130.80,241.10 132.23,243.03 133.67,244.94 135.10,246.84 136.53,248.73 137.97,250.60 139.40,252.47 140.83,254.32 142.27,256.16 143.70,257.99 145.13,259.81 146.57,261.61 148.00,263.41 149.43,265.19 150.87,266.96 152.30,268.72 153.73,270.46 155.17,272.20 156.60,273.92 158.03,275.63 159.47,277.32 160.90,279.01 162.33,280.68 163.77,282.34 165.20,283.99 166.63,285.63 168.07,287.25 169.50,288.86 170.93,290.46 172.37,292.05 173.80,293.62 175.23,295.18 176.67,296.73 178.10,298.27 179.53,299.79 180.97,301.30 182.40,302.80 183.83,304.29 185.27,305.76 186.70,307.22 188.13,308.67 189.57,310.11 191.00,311.53 192.43,312.94 193.87,314.34 195.30,315.72 196.73,317.09 198.17,318.45 199.60,319.80 201.03,321.13 202.47,322.45 203.90,323.76 205.33,325.05 206.77,326.33 208.20,327.60 209.63,328.85 211.07,330.09 212.50,331.32 213.93,332.54 215.37,333.74 216.80,334.93 218.23,336.10 219.67,337.26 221.10,338.41 222.53,339.54 223.97,340.67 225.40,341.77 226.83,342.87 228.27,343.95 229.70,345.01 231.13,346.07 232.57,347.11 234.00,348.13 235.43,349.15 236.87,350.15 238.30,351.13 239.73,352.10 241.17,353.06 242.60,354.00 244.03,354.93 245.47,355.85 246.90,356.75 248.33,357.64 249.77,358.51 251.20,359.37 252.63,360.22 254.07,361.05 255.50,361.87 256.93,362.67 258.37,363.46 259.80,364.24 261.23,365.00 262.67,365.75 264.10,366.48 265.53,367.20 266.97,367.90 268.40,368.59 269.83,369.27 271.27,369.93 272.70,370.57 274.13,371.20 275.57,371.82 277.00,372.42 278.43,373.01 279.87,373.58 281.30,374.14 282.73,374.69 284.17,375.22 285.60,375.73 287.03,376.23 288.47,376.72 289.90,377.19 291.33,377.64 292.77,378.08 294.20,378.51 295.63,378.92 297.07,379.31 298.50,379.69 299.93,380.06 301.37,380.41 302.80,380.74 304.23,381.06 305.67,381.37 307.10,381.66 308.53,381.93 309.97,382.19 311.40,382.43 312.83,382.66 314.27,382.87 315.70,383.07 317.13,383.25 318.57,383.42 320.00,383.57 321.43,383.71 322.87,383.83 324.30,383.93 325.73,384.02 327.17,384.09 328.60,384.15 330.03,384.19 331.47,384.22 332.90,384.23 334.33,384.22 335.77,384.20 337.20,384.16 338.63,384.11 340.07,384.04 341.50,383.95 342.93,383.85 344.37,383.73 345.80,383.60 347.23,383.45 348.67,383.28 350.10,383.10 351.53,382.90 352.97,382.68 354.40,382.45 355.83,382.21 357.27,381.94 358.70,381.66 360.13,381.36 361.57,381.05 363.00,380.72 364.43,380.37 365.87,380.01 367.30,379.63 368.73,379.24 370.17,378.82 371.60,378.39 373.03,377.95 374.47,377.48 375.90,377.00 377.33,376.51 378.77,375.99 380.20,375.46 381.63,374.91 383.07,374.35 384.50,373.77 385.93,373.17 387.37,372.55 388.80,371.92 390.23,371.27 391.67,370.60 393.10,369.92 394.53,369.22 395.97,368.50 397.40,367.76 398.83,367.01 400.27,366.24 401.70,365.45 403.13,364.65 404.57,363.82 406.00,362.98 407.43,362.12 408.87,361.25 410.30,360.35 411.73,359.44 413.17,358.51 414.60,357.57 416.03,356.60 417.47,355.62 418.90,354.62 420.33,353.60 421.77,352.57 423.20,351.51 424.63,350.44 426.07,349.35 427.50,348.24 428.93,347.12 430.37,345.97 431.80,344.81 433.23,343.63 434.67,342.43 436.10,341.21 437.53,339.98 438.97,338.72 440.40,337.45 441.83,336.16 443.27,334.85 444.70,333.53 446.13,332.18 447.57,330.82 449.00,329.43 450.43,328.03 451.87,326.61 453.30,325.17 454.73,323.72 456.17,322.24 457.60,320.74 459.03,319.23 460.47,317.70 461.90,316.15 463.33,314.58 464.77,312.99 466.20,311.38 467.63,309.75 469.07,308.10 470.50,306.44 471.93,304.75 473.37,303.05 474.80,301.32 476.23,299.58 477.67,297.82 479.10,296.04 480.53,294.24 481.97,292.42 483.40,290.58 484.83,288.72 486.27,286.84 487.70,284.94 489.13,283.02 490.57,281.09 492.00,279.13 493.43,277.15 494.87,275.16 496.30,273.14 497.73,271.10 499.17,269.05 500.60,266.97 502.03,264.88 503.47,262.76 504.90,260.63 506.33,258.47 507.77,256.29 509.20,254.10 510.63,251.88 512.07,249.65 513.50,247.39 514.93,245.11 516.37,242.82 517.80,240.50 519.23,238.16 520.67,235.80 522.10,233.42 523.53,231.03 524.97,228.61 526.40,226.17 527.83,223.71 529.27,221.22 530.70,218.72 532.13,216.20 533.57,213.66 535.00,211.09" fill="none" stroke="#087573" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="195.64" cy="316.05" r="5" fill="white" stroke="#BC491A" stroke-width="2.2"/>
+<circle cx="461.99" cy="316.05" r="5" fill="white" stroke="#BC491A" stroke-width="2.2"/>
+<text x="599.00" y="133.00" font-size="23" font-family="DejaVu Sans,sans-serif" text-anchor="start" font-weight="700" fill="#173446">The relative dip is only 0.0032%</text>
+<text x="599.00" y="164.00" font-size="17" font-family="DejaVu Sans,sans-serif" text-anchor="start" font-weight="400" fill="#486171">Relative volume change from peak, × 10⁵</text>
+<rect x="745.64" y="189.00" width="266.36" height="215.00" fill="#FBEEE6"/>
+<polyline points="655.00,372.15 1085.00,372.15" fill="none" stroke="#DCE5E9" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="644.00" y="377.15" font-size="16" font-family="DejaVu Sans,sans-serif" text-anchor="end" font-weight="400" fill="#486171">-3</text>
+<polyline points="655.00,319.06 1085.00,319.06" fill="none" stroke="#DCE5E9" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="644.00" y="324.06" font-size="16" font-family="DejaVu Sans,sans-serif" text-anchor="end" font-weight="400" fill="#486171">-2</text>
+<polyline points="655.00,265.98 1085.00,265.98" fill="none" stroke="#DCE5E9" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="644.00" y="270.98" font-size="16" font-family="DejaVu Sans,sans-serif" text-anchor="end" font-weight="400" fill="#486171">-1</text>
+<polyline points="655.00,212.89 1085.00,212.89" fill="none" stroke="#7990A0" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="644.00" y="217.89" font-size="16" font-family="DejaVu Sans,sans-serif" text-anchor="end" font-weight="400" fill="#486171">0</text>
+<polyline points="655.00,404.00 655.00,409.00" fill="none" stroke="#486171" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="655.00" y="429.00" font-size="16" font-family="DejaVu Sans,sans-serif" text-anchor="middle" font-weight="400" fill="#486171">222.2</text>
+<polyline points="750.56,404.00 750.56,409.00" fill="none" stroke="#486171" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="750.56" y="429.00" font-size="16" font-family="DejaVu Sans,sans-serif" text-anchor="middle" font-weight="400" fill="#486171">222.4</text>
+<polyline points="846.11,404.00 846.11,409.00" fill="none" stroke="#486171" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="846.11" y="429.00" font-size="16" font-family="DejaVu Sans,sans-serif" text-anchor="middle" font-weight="400" fill="#486171">222.6</text>
+<polyline points="941.67,404.00 941.67,409.00" fill="none" stroke="#486171" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="941.67" y="429.00" font-size="16" font-family="DejaVu Sans,sans-serif" text-anchor="middle" font-weight="400" fill="#486171">222.8</text>
+<polyline points="1037.22,404.00 1037.22,409.00" fill="none" stroke="#486171" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1037.22" y="429.00" font-size="16" font-family="DejaVu Sans,sans-serif" text-anchor="middle" font-weight="400" fill="#486171">223.0</text>
+<text x="870.00" y="460.00" font-size="17" font-family="DejaVu Sans,sans-serif" text-anchor="middle" font-weight="400" fill="#173446">Proper time</text>
+<polyline points="655.00,279.08 656.43,276.84 657.87,274.65 659.30,272.51 660.73,270.40 662.17,268.34 663.60,266.32 665.03,264.34 666.47,262.40 667.90,260.50 669.33,258.65 670.77,256.83 672.20,255.06 673.63,253.32 675.07,251.63 676.50,249.98 677.93,248.36 679.37,246.79 680.80,245.25 682.23,243.76 683.67,242.30 685.10,240.88 686.53,239.50 687.97,238.16 689.40,236.86 690.83,235.59 692.27,234.36 693.70,233.17 695.13,232.01 696.57,230.89 698.00,229.81 699.43,228.76 700.87,227.75 702.30,226.78 703.73,225.84 705.17,224.93 706.60,224.06 708.03,223.23 709.47,222.43 710.90,221.66 712.33,220.93 713.77,220.23 715.20,219.57 716.63,218.94 718.07,218.34 719.50,217.77 720.93,217.24 722.37,216.74 723.80,216.27 725.23,215.83 726.67,215.42 728.10,215.05 729.53,214.70 730.97,214.39 732.40,214.11 733.83,213.86 735.27,213.63 736.70,213.44 738.13,213.28 739.57,213.14 741.00,213.04 742.43,212.96 743.87,212.91 745.30,212.89 746.73,212.90 748.17,212.93 749.60,212.99 751.03,213.08 752.47,213.20 753.90,213.34 755.33,213.51 756.77,213.71 758.20,213.93 759.63,214.17 761.07,214.45 762.50,214.74 763.93,215.06 765.37,215.41 766.80,215.78 768.23,216.17 769.67,216.59 771.10,217.03 772.53,217.49 773.97,217.98 775.40,218.49 776.83,219.02 778.27,219.57 779.70,220.15 781.13,220.75 782.57,221.36 784.00,222.00 785.43,222.66 786.87,223.34 788.30,224.04 789.73,224.76 791.17,225.50 792.60,226.26 794.03,227.03 795.47,227.83 796.90,228.64 798.33,229.48 799.77,230.33 801.20,231.19 802.63,232.08 804.07,232.98 805.50,233.90 806.93,234.83 808.37,235.78 809.80,236.75 811.23,237.73 812.67,238.73 814.10,239.74 815.53,240.77 816.97,241.81 818.40,242.87 819.83,243.94 821.27,245.02 822.70,246.11 824.13,247.22 825.57,248.35 827.00,249.48 828.43,250.63 829.87,251.78 831.30,252.95 832.73,254.13 834.17,255.32 835.60,256.53 837.03,257.74 838.47,258.96 839.90,260.19 841.33,261.43 842.77,262.68 844.20,263.94 845.63,265.21 847.07,266.48 848.50,267.77 849.93,269.06 851.37,270.36 852.80,271.66 854.23,272.97 855.67,274.29 857.10,275.61 858.53,276.94 859.97,278.28 861.40,279.62 862.83,280.96 864.27,282.31 865.70,283.67 867.13,285.02 868.57,286.38 870.00,287.75 871.43,289.12 872.87,290.49 874.30,291.86 875.73,293.23 877.17,294.61 878.60,295.98 880.03,297.36 881.47,298.74 882.90,300.12 884.33,301.50 885.77,302.87 887.20,304.25 888.63,305.63 890.07,307.00 891.50,308.38 892.93,309.75 894.37,311.12 895.80,312.49 897.23,313.85 898.67,315.21 900.10,316.57 901.53,317.93 902.97,319.28 904.40,320.62 905.83,321.96 907.27,323.30 908.70,324.63 910.13,325.95 911.57,327.27 913.00,328.58 914.43,329.88 915.87,331.18 917.30,332.47 918.73,333.75 920.17,335.03 921.60,336.29 923.03,337.55 924.47,338.79 925.90,340.03 927.33,341.26 928.77,342.48 930.20,343.68 931.63,344.88 933.07,346.06 934.50,347.24 935.93,348.40 937.37,349.55 938.80,350.68 940.23,351.81 941.67,352.92 943.10,354.01 944.53,355.10 945.97,356.16 947.40,357.22 948.83,358.26 950.27,359.28 951.70,360.29 953.13,361.28 954.57,362.25 956.00,363.21 957.43,364.15 958.87,365.07 960.30,365.98 961.73,366.86 963.17,367.73 964.60,368.58 966.03,369.41 967.47,370.22 968.90,371.01 970.33,371.78 971.77,372.53 973.20,373.26 974.63,373.97 976.07,374.65 977.50,375.31 978.93,375.95 980.37,376.57 981.80,377.16 983.23,377.73 984.67,378.28 986.10,378.80 987.53,379.30 988.97,379.77 990.40,380.21 991.83,380.63 993.27,381.03 994.70,381.39 996.13,381.73 997.57,382.05 999.00,382.33 1000.43,382.59 1001.87,382.81 1003.30,383.01 1004.73,383.18 1006.17,383.32 1007.60,383.43 1009.03,383.51 1010.47,383.56 1011.90,383.58 1013.33,383.57 1014.77,383.52 1016.20,383.44 1017.63,383.33 1019.07,383.19 1020.50,383.01 1021.93,382.80 1023.37,382.55 1024.80,382.27 1026.23,381.96 1027.67,381.61 1029.10,381.22 1030.53,380.80 1031.97,380.34 1033.40,379.84 1034.83,379.31 1036.27,378.74 1037.70,378.13 1039.13,377.48 1040.57,376.79 1042.00,376.07 1043.43,375.30 1044.87,374.49 1046.30,373.64 1047.73,372.76 1049.17,371.83 1050.60,370.86 1052.03,369.84 1053.47,368.79 1054.90,367.69 1056.33,366.54 1057.77,365.36 1059.20,364.13 1060.63,362.85 1062.07,361.53 1063.50,360.17 1064.93,358.76 1066.37,357.30 1067.80,355.79 1069.23,354.24 1070.67,352.64 1072.10,351.00 1073.53,349.30 1074.97,347.56 1076.40,345.77 1077.83,343.92 1079.27,342.03 1080.70,340.09 1082.13,338.10 1083.57,336.05 1085.00,333.95" fill="none" stroke="#205F9D" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="745.64" cy="212.89" r="5" fill="white" stroke="#BC491A" stroke-width="2.2"/>
+<circle cx="1011.99" cy="383.58" r="5" fill="white" stroke="#BC491A" stroke-width="2.2"/>
+<polyline points="45.00,488.00 1095.00,488.00" fill="none" stroke="#DCE5E9" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="45.00" y="530.00" font-size="23" font-family="DejaVu Sans,sans-serif" text-anchor="start" font-weight="700" fill="#173446">Late losses approach the fourth-power law from opposite sides</text>
+<text x="46.00" y="564.00" font-size="18" font-family="DejaVu Sans,sans-serif" text-anchor="start" font-weight="400" fill="#486171">Magnitude of S − 1     ·     S = (9f / 4) m⁴ (1 − Vmin / Vmax)     ·     lines include the analytic correction</text>
+<polyline points="110.00,614.07 1075.00,614.07" fill="none" stroke="#DCE5E9" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="98.00" y="619.07" font-size="16" font-family="DejaVu Sans,sans-serif" text-anchor="end" font-weight="400" fill="#486171">1</text>
+<polyline points="110.00,654.23 1075.00,654.23" fill="none" stroke="#DCE5E9" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="98.00" y="659.23" font-size="16" font-family="DejaVu Sans,sans-serif" text-anchor="end" font-weight="400" fill="#486171">10⁻¹</text>
+<polyline points="110.00,694.38 1075.00,694.38" fill="none" stroke="#DCE5E9" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="98.00" y="699.38" font-size="16" font-family="DejaVu Sans,sans-serif" text-anchor="end" font-weight="400" fill="#486171">10⁻²</text>
+<polyline points="110.00,734.54 1075.00,734.54" fill="none" stroke="#DCE5E9" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="98.00" y="739.54" font-size="16" font-family="DejaVu Sans,sans-serif" text-anchor="end" font-weight="400" fill="#486171">10⁻³</text>
+<polyline points="110.00,774.69 1075.00,774.69" fill="none" stroke="#DCE5E9" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="98.00" y="779.69" font-size="16" font-family="DejaVu Sans,sans-serif" text-anchor="end" font-weight="400" fill="#486171">10⁻⁴</text>
+<polyline points="110.00,814.85 1075.00,814.85" fill="none" stroke="#DCE5E9" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="98.00" y="819.85" font-size="16" font-family="DejaVu Sans,sans-serif" text-anchor="end" font-weight="400" fill="#486171">10⁻⁵</text>
+<polyline points="110.00,855.00 1075.00,855.00" fill="none" stroke="#DCE5E9" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="98.00" y="860.00" font-size="16" font-family="DejaVu Sans,sans-serif" text-anchor="end" font-weight="400" fill="#486171">10⁻⁶</text>
+<polyline points="129.82,855.00 129.82,861.00" fill="none" stroke="#486171" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="129.82" y="882.00" font-size="16" font-family="DejaVu Sans,sans-serif" text-anchor="middle" font-weight="400" fill="#486171">50</text>
+<polyline points="260.23,855.00 260.23,861.00" fill="none" stroke="#486171" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="260.23" y="882.00" font-size="16" font-family="DejaVu Sans,sans-serif" text-anchor="middle" font-weight="400" fill="#486171">100</text>
+<polyline points="390.64,855.00 390.64,861.00" fill="none" stroke="#486171" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="390.64" y="882.00" font-size="16" font-family="DejaVu Sans,sans-serif" text-anchor="middle" font-weight="400" fill="#486171">200</text>
+<polyline points="563.02,855.00 563.02,861.00" fill="none" stroke="#486171" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="563.02" y="882.00" font-size="16" font-family="DejaVu Sans,sans-serif" text-anchor="middle" font-weight="400" fill="#486171">500</text>
+<polyline points="693.43,855.00 693.43,861.00" fill="none" stroke="#486171" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="693.43" y="882.00" font-size="16" font-family="DejaVu Sans,sans-serif" text-anchor="middle" font-weight="400" fill="#486171">1000</text>
+<polyline points="823.84,855.00 823.84,861.00" fill="none" stroke="#486171" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="823.84" y="882.00" font-size="16" font-family="DejaVu Sans,sans-serif" text-anchor="middle" font-weight="400" fill="#486171">2000</text>
+<polyline points="996.23,855.00 996.23,861.00" fill="none" stroke="#486171" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="996.23" y="882.00" font-size="16" font-family="DejaVu Sans,sans-serif" text-anchor="middle" font-weight="400" fill="#486171">5000</text>
+<text x="592.50" y="921.00" font-size="18" font-family="DejaVu Sans,sans-serif" text-anchor="middle" font-weight="400" fill="#173446">m = (A + B) / (2P) at the center of a turn</text>
+<polyline points="134.87,682.23 156.92,686.08 176.60,689.58 194.37,692.77 210.58,695.70 225.48,698.42 239.27,700.94 252.11,703.29 264.12,705.49 275.41,707.57 286.05,709.53 296.11,711.38 305.66,713.14 339.63,719.42 434.98,737.07 544.99,757.46 664.28,779.57 788.87,802.67 916.29,826.29 1045.19,850.19" fill="none" stroke="#205F9D" stroke-width="2.75" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="134.87" cy="682.62" r="5" fill="white" stroke="#205F9D" stroke-width="2.2"/>
+<circle cx="176.60" cy="689.83" r="5" fill="white" stroke="#205F9D" stroke-width="2.2"/>
+<circle cx="210.58" cy="695.88" r="5" fill="white" stroke="#205F9D" stroke-width="2.2"/>
+<circle cx="239.27" cy="701.06" r="5" fill="white" stroke="#205F9D" stroke-width="2.2"/>
+<circle cx="264.12" cy="705.59" r="5" fill="white" stroke="#205F9D" stroke-width="2.2"/>
+<circle cx="286.05" cy="709.61" r="5" fill="white" stroke="#205F9D" stroke-width="2.2"/>
+<circle cx="305.66" cy="713.21" r="5" fill="white" stroke="#205F9D" stroke-width="2.2"/>
+<circle cx="339.63" cy="719.46" r="5" fill="white" stroke="#205F9D" stroke-width="2.2"/>
+<circle cx="434.98" cy="737.09" r="5" fill="white" stroke="#205F9D" stroke-width="2.2"/>
+<circle cx="544.99" cy="757.46" r="5" fill="white" stroke="#205F9D" stroke-width="2.2"/>
+<circle cx="664.28" cy="779.57" r="5" fill="white" stroke="#205F9D" stroke-width="2.2"/>
+<circle cx="788.87" cy="802.67" r="5" fill="white" stroke="#205F9D" stroke-width="2.2"/>
+<circle cx="916.29" cy="826.29" r="5" fill="white" stroke="#205F9D" stroke-width="2.2"/>
+<circle cx="1045.19" cy="850.19" r="5" fill="white" stroke="#205F9D" stroke-width="2.2"/>
+<polyline points="134.67,628.34 156.53,633.37 176.09,637.77 193.79,641.67 209.96,645.18 224.84,648.37 238.62,651.29 251.46,653.99 263.48,656.49 274.77,658.83 285.42,661.02 295.50,663.08 305.06,665.03 339.09,671.87 434.60,690.66 544.76,711.79 664.15,734.33 788.80,757.67 916.25,781.41 1045.17,805.37" fill="none" stroke="#BC491A" stroke-width="2.75" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M134.67,621.18 l6,6 -6,6 -6,-6 z" fill="white" stroke="#BC491A" stroke-width="2.2"/>
+<path d="M176.09,631.07 l6,6 -6,6 -6,-6 z" fill="white" stroke="#BC491A" stroke-width="2.2"/>
+<path d="M209.96,638.72 l6,6 -6,6 -6,-6 z" fill="white" stroke="#BC491A" stroke-width="2.2"/>
+<path d="M238.62,644.97 l6,6 -6,6 -6,-6 z" fill="white" stroke="#BC491A" stroke-width="2.2"/>
+<path d="M263.48,650.25 l6,6 -6,6 -6,-6 z" fill="white" stroke="#BC491A" stroke-width="2.2"/>
+<path d="M285.42,654.83 l6,6 -6,6 -6,-6 z" fill="white" stroke="#BC491A" stroke-width="2.2"/>
+<path d="M305.06,658.87 l6,6 -6,6 -6,-6 z" fill="white" stroke="#BC491A" stroke-width="2.2"/>
+<path d="M339.09,665.77 l6,6 -6,6 -6,-6 z" fill="white" stroke="#BC491A" stroke-width="2.2"/>
+<path d="M434.60,684.62 l6,6 -6,6 -6,-6 z" fill="white" stroke="#BC491A" stroke-width="2.2"/>
+<path d="M544.76,705.78 l6,6 -6,6 -6,-6 z" fill="white" stroke="#BC491A" stroke-width="2.2"/>
+<path d="M664.15,728.33 l6,6 -6,6 -6,-6 z" fill="white" stroke="#BC491A" stroke-width="2.2"/>
+<path d="M788.80,751.67 l6,6 -6,6 -6,-6 z" fill="white" stroke="#BC491A" stroke-width="2.2"/>
+<path d="M916.25,775.41 l6,6 -6,6 -6,-6 z" fill="white" stroke="#BC491A" stroke-width="2.2"/>
+<path d="M1045.17,799.37 l6,6 -6,6 -6,-6 z" fill="white" stroke="#BC491A" stroke-width="2.2"/>
+<rect x="732.00" y="607.00" width="350.00" height="70.00" fill="white"/>
+<polyline points="755.00,625.00 810.00,625.00" fill="none" stroke="#205F9D" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="782.00" cy="625.00" r="5" fill="white" stroke="#205F9D" stroke-width="2.2"/>
+<text x="825.00" y="631.00" font-size="17" font-family="DejaVu Sans,sans-serif" text-anchor="start" font-weight="700" fill="#205F9D">Radiation, S &lt; 1</text>
+<polyline points="755.00,658.00 810.00,658.00" fill="none" stroke="#BC491A" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M782.00,652.00 l6,6 -6,6 -6,-6 z" fill="white" stroke="#BC491A" stroke-width="2.2"/>
+<text x="825.00" y="664.00" font-size="17" font-family="DejaVu Sans,sans-serif" text-anchor="start" font-weight="700" fill="#BC491A">Dust variant, S &gt; 1</text>
+</svg>

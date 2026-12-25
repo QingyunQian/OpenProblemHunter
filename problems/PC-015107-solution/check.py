@@ -12,7 +12,7 @@ V0 = np.sqrt(np.prod(p))
 def sums(x):
     return np.array([x[1]+x[2],x[0]+x[2],x[0]+x[1]])
 
-def solve(w,rho,horizon,step,tol,angles):
+def solve(w,rho,horizon,step,tol,angles,sample=None):
     Q0=8*np.pi*gamma**2*lam**2*rho*V0**2
     K0=P0*np.sin(-.03*lam/np.sqrt(p))
     K0[2]=(Q0-K0[0]*K0[1])/(K0[0]+K0[1])
@@ -42,8 +42,10 @@ def solve(w,rho,horizon,step,tol,angles):
         K,P,C,S,V,Q,D=view(y)
         return C @ S
     sol=solve_ivp(rhs,[0,horizon],init,method='DOP853',rtol=tol,atol=.01*tol,
-                  events=turning,max_step=step)
+                  events=turning,max_step=step,dense_output=sample is not None)
     assert sol.success
+    if sample is not None:
+        return view(sol.sol(sample))
     K,P,C,S,V,Q,D=view(sol.y)
     error=max(abs(.5*np.sum(K*S,axis=0)/Q-1))
     assert S.max()<0
@@ -98,3 +100,15 @@ if __name__=="__main__":
     study("radiation",1/3,1.e-6,800,5)
     study("scalar",1.,1.e-6,800,0)
     study("dust-variant",0.,.85e-6,500,6)
+    import subprocess,sys
+    from pathlib import Path
+    for file in ['certify.py','continue_angle.py']:
+        result=subprocess.run([sys.executable,'-IB',str(Path(__file__).with_name(file))],
+                              stdout=subprocess.PIPE,text=True,check=True)
+        words=result.stdout
+        if file=='certify.py':
+            assert words.count('event ')==9 and words.count('winding certified')==2
+            assert 'escape certified' in words
+        else:
+            assert words.count('consistency check passed')==2
+        print(file,'passed',flush=True)
