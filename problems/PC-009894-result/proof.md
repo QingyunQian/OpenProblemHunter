@@ -57,7 +57,20 @@ Let $`\mathcal P O`$ denote exact energy dephasing, retaining degeneracies. A su
 \pm R\preceq K[I/N+((H-E)^2+\sum_a Q_a^2)/N^2].
 ```
 
-Here $`E`$ is the common mean and the coefficients are common to the two states. This is what a uniform linear Taylor approximation with bounded quadratic coefficients in the intensive generators gives: each symmetrized product is bounded by the sum of the squares by positivity of $`(X\pm Y)^2`$. For compact simple symmetry assume bounded local generators, extensive thermal variances as well as the initial bounds, and bounded local interactions. Outside any fixed intensive energy or Casimir window the probability is $`O(1/N)`$ by the moment assumptions. The linear terms are bounded there as well. Inside the window the remainder contributes $`O(1/N)`$ and the matched first moments cancel globally. This proof works for every rank and all coherences. In the 27 channel neither an invariant constant nor a linear adjoint generator can carry the tensor, so this stronger condition forces the anomalous slope to vanish. It is a substantive extra assumption.
+Here $`E`$ is the common mean and the coefficients are common to the two states. This is what a uniform linear Taylor approximation with bounded quadratic coefficients in the intensive generators gives: each symmetrized product is bounded by the sum of the squares by positivity of $`(X\pm Y)^2`$. For compact simple symmetry assume bounded local generators, extensive thermal variances as well as the initial bounds, and bounded local interactions. Outside any fixed intensive energy or Casimir window the probability is $`O(1/N)`$ by the moment assumptions. Take the bulk projector $`P`$ onto the joint window $`|H-E|\le aN`$, $`C_2=\sum Q_j^2\le bN^2`$ with fixed positive $`a,b`$. Here and below a fixed group with fixed finite rank is understood. The bulk bound is assumed only after compression by $`P`$.
+
+### Coherences across the window
+
+There is a direct estimate that also applies without a decomposition into irreducible channels. Write $`A=\mathcal P O`$, $`D=1-P`$, and purify either density matrix to $`\psi`$ with operators tensored by the identity. Put $`\chi=P\psi`$. For a fixed-support bounded observable, $`\|[Q_j,O]\|=O(1)`$ by locality of the additive charges. The spectral projections of the invariant Hamiltonian commute with all generators. Pinching is norm contractive and therefore
+```math
+ [Q_j,A]=\mathcal P[Q_j,O],\qquad
+ \|Q_j A\chi\|\le \|A\|\|Q_j\chi\|+\|[Q_j,O]\|.
+```
+The projector $`P`$ commutes with each generator. Thus $`\sum_j\|Q_j A\chi\|^2=O(N)`$ from the second moments in the original state. Energy dephasing preserves the energy window exactly, even at degeneracies. The spectral Markov bound on the *output vector* gives
+```math
+ \|D A P\psi\|^2\le (bN^2)^{-1}\sum_j\|Q_j A\chi\|^2=O(N^{-1}).
+```
+Consequently $`|\langle D\psi,A P\psi\rangle|\le\|D\psi\|\|D A P\psi\|=O(N^{-1})`$. Use $`A^\dagger`$ for the other cross term. This argument never commutes $`A`$ past $`C_2`$. The exterior diagonal term costs at most $`\|A\|\|D\psi\|^2`$. The affine approximation is bounded globally and commutes with $`P`$, so replacing its bulk expectation by the full expectation also costs $`O(N^{-1})`$. The compressed remainder contributes $`O(N^{-1})`$ by the assumed form inequality. Subtracting the two full affine expectations now cancels the matched first moments. This covers coherent superpositions and mixtures alike. In the 27 channel neither an invariant constant nor a linear adjoint generator can carry the tensor, so this stronger condition forces the anomalous slope to vanish. It is a substantive extra assumption.
 
 ## Context and sources
 

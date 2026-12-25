@@ -43,13 +43,13 @@ This remains valid if $`N`$ exceeds $`n`$ by a sublinear amount.
 
 ## Gaussian bound and correlated example
 
-For the transform-limited Gaussian, completing the square at the midpoint of coordinate $`j`$ gives the overlap as $`e^{-u^2/(8\delta^2)}`$ times the probability that both adjacent spacings of Gaussian order statistics exceed $`u/2`$, ignoring missing neighbors. Summing failure probabilities over $`j`$ counts each close adjacent pair at most twice. Bound their number by all unordered pairs and use $`\Pr(|X-Y|\le u/2)\le u/(2\sqrt\pi\delta)`$ for independent draws. Integration gives
+For the transform-limited Gaussian, completing the square at the midpoint of coordinate $`j`$ gives the overlap as $`e^{-u^2/(8\delta^2)}`$ times the probability that both adjacent spacings of Gaussian order statistics exceed $`u/2`$, ignoring missing neighbors. Summing failure probabilities over $`j`$ counts each close adjacent pair at most twice. Bound their number by all unordered pairs and use $`\Pr(|X-Y|\le u/2)\le u/(2\sqrt\pi\delta)`$ for independent draws. In units $`v=\gamma_g u`$, the summed overlap loss is at most $`Mv^2/(8W^2)+N(N-1)v/(2\sqrt{\pi}W)`$. Integrate **both** terms against $`2 e^{-v}dv`$, whose first and second moments are 2 and 4 respectively. This gives
 
 ```math
-\sum_{j\le M}e_j^2\le\frac{M}{2 W^2}+\frac{N(N-1)}{2\sqrt\pi W}.
+\sum_{j\le M}e_j^2\le\frac{M}{2 W^2}+\frac{N(N-1)}{\sqrt\pi W}.
 ```
 
-This proves the broad-pulse result. For $`W=cN^3`$ a sufficient advantage already holds if $`1/(2\sqrt\pi c)`$ is smaller than the splitter limit.
+This proves the broad-pulse result. For $`W=cN^3`$ a sufficient advantage already holds if $`1/(\sqrt\pi c)`$ is smaller than the splitter limit.
 
 For an explicitly correlated pure input, take equal coherent superposition of two trains in disjoint early and late frames. Each train places one photon in each of $`N`$ disjoint slots of width $`w`$ with normalized sine envelope $`\sqrt{2/w}\sin(\pi t/w)`$ in slot coordinates. All slots shift together. For $`N\ge2`$ each ordered partial derivative has norm $`\pi/w`$ by disjoint support. Translation in the full zero extension then gives $`e_j^2\le2\pi^2/(\gamma_g w)^2`$. Thus $`\gamma_g w\gg N`$ suffices for vanishing undercount. Conversely compress both frames into total duration $`o(1/(N\gamma_g))`$ and the opposite limit follows from flux. A single rms width without the correlation structure cannot be substituted for the translation test.
 

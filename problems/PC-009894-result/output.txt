@@ -3,3 +3,7 @@
 144 91 0 1/2 11/288 1/312
 576 325 0 1/2 23/1152 1/1200
 2304 1225 0 1/2 47/4608 1/4704
+edge sectors 16 second moment 145/16 one cross term 1/16
+edge sectors 64 second moment 2113/64 one cross term 1/64
+edge sectors 256 second moment 33025/256 one cross term 1/256
+edge sectors 1024 second moment 525313/1024 one cross term 1/1024
