@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="900" viewBox="0 0 1120 900">
+<title>Energy transfer during a fast stellar flyby</title>
+<desc>Direct Newtonian survival probabilities, the predicted turnover, and two fits with a Student profile. Below are predicted and simulated second moments in five regimes.</desc>
+<rect width="1120" height="900" fill="white"/>
+<text x="43.00" y="49.00" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="34" text-anchor="start" fill="#132F42">Energy transfer in a fast stellar flyby</text>
+<text x="44.00" y="84.00" font-family="DejaVu Sans, sans-serif" font-weight="600" font-size="21" text-anchor="start" fill="#132F42">A    Two-sided exceedance multiplied by x²     ·     speed ratio 25     ·     mass ratio 0.0001</text>
+<text x="45.00" y="116.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="18" text-anchor="start" fill="#496376">An inverse-square survival law is flat on this scale. Deflection suppresses the largest changes.</text>
+<path d="M108 478 L1038 478" fill="none" stroke="#D9E4EB" stroke-width="1.25" />
+<text x="89.00" y="484.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="end" fill="#496376">0.0</text>
+<path d="M108 405.059 L1038 405.059" fill="none" stroke="#D9E4EB" stroke-width="1.25" />
+<text x="89.00" y="411.06" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="end" fill="#496376">0.2</text>
+<path d="M108 332.118 L1038 332.118" fill="none" stroke="#D9E4EB" stroke-width="1.25" />
+<text x="89.00" y="338.12" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="end" fill="#496376">0.4</text>
+<path d="M108 259.176 L1038 259.176" fill="none" stroke="#D9E4EB" stroke-width="1.25" />
+<text x="89.00" y="265.18" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="end" fill="#496376">0.6</text>
+<path d="M108 186.235 L1038 186.235" fill="none" stroke="#D9E4EB" stroke-width="1.25" />
+<text x="89.00" y="192.24" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="end" fill="#496376">0.8</text>
+<path d="M108 478 L108 485" fill="none" stroke="#496376" stroke-width="1.25" />
+<text x="108.00" y="505.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#496376">0.5</text>
+<path d="M192.545 478 L192.545 485" fill="none" stroke="#496376" stroke-width="1.25" />
+<text x="192.55" y="505.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#496376">1</text>
+<path d="M277.091 478 L277.091 485" fill="none" stroke="#496376" stroke-width="1.25" />
+<text x="277.09" y="505.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#496376">2</text>
+<path d="M361.636 478 L361.636 485" fill="none" stroke="#496376" stroke-width="1.25" />
+<text x="361.64" y="505.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#496376">4</text>
+<path d="M446.182 478 L446.182 485" fill="none" stroke="#496376" stroke-width="1.25" />
+<text x="446.18" y="505.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#496376">8</text>
+<path d="M530.727 478 L530.727 485" fill="none" stroke="#496376" stroke-width="1.25" />
+<text x="530.73" y="505.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#496376">16</text>
+<path d="M615.273 478 L615.273 485" fill="none" stroke="#496376" stroke-width="1.25" />
+<text x="615.27" y="505.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#496376">32</text>
+<path d="M699.818 478 L699.818 485" fill="none" stroke="#496376" stroke-width="1.25" />
+<text x="699.82" y="505.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#496376">64</text>
+<path d="M784.364 478 L784.364 485" fill="none" stroke="#496376" stroke-width="1.25" />
+<text x="784.36" y="505.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#496376">128</text>
+<path d="M868.909 478 L868.909 485" fill="none" stroke="#496376" stroke-width="1.25" />
+<text x="868.91" y="505.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#496376">256</text>
+<path d="M953.455 478 L953.455 485" fill="none" stroke="#496376" stroke-width="1.25" />
+<text x="953.45" y="505.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#496376">512</text>
+<path d="M1038 478 L1038 485" fill="none" stroke="#496376" stroke-width="1.25" />
+<text x="1038.00" y="505.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#496376">1024</text>
+<text x="569.00" y="536.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#496376">Threshold x in units of the scaled absolute work |X|</text>
+<path d="M108 422.574 L192.545 359.68" fill="none" stroke="#245DA9" stroke-width="3.25" stroke-dasharray="10 5"/>
+<path d="M192.545 359.68 L277.091 293.295" fill="none" stroke="#245DA9" stroke-width="3.25" stroke-dasharray="10 5"/>
+<path d="M277.091 293.295 L361.636 246.673" fill="none" stroke="#245DA9" stroke-width="3.25" stroke-dasharray="10 5"/>
+<path d="M361.636 246.673 L446.182 233.52" fill="none" stroke="#245DA9" stroke-width="3.25" stroke-dasharray="10 5"/>
+<path d="M446.182 233.52 L530.727 233.599" fill="none" stroke="#245DA9" stroke-width="3.25" stroke-dasharray="10 5"/>
+<path d="M530.727 233.599 L615.273 234.611" fill="none" stroke="#245DA9" stroke-width="3.25" stroke-dasharray="10 5"/>
+<path d="M615.273 234.611 L699.818 235.34" fill="none" stroke="#245DA9" stroke-width="3.25" stroke-dasharray="10 5"/>
+<path d="M699.818 235.34 L784.364 235.277" fill="none" stroke="#245DA9" stroke-width="3.25" stroke-dasharray="10 5"/>
+<path d="M784.364 235.277 L868.909 235.705" fill="none" stroke="#245DA9" stroke-width="3.25" stroke-dasharray="10 5"/>
+<path d="M868.909 235.705 L953.455 235.652" fill="none" stroke="#245DA9" stroke-width="3.25" stroke-dasharray="10 5"/>
+<path d="M953.455 235.652 L1038 235.735" fill="none" stroke="#245DA9" stroke-width="3.25" stroke-dasharray="10 5"/>
+<path d="M361.636 235.646 L446.182 235.667" fill="none" stroke="#007C73" stroke-width="3.25" />
+<path d="M446.182 235.667 L530.727 235.757" fill="none" stroke="#007C73" stroke-width="3.25" />
+<path d="M530.727 235.757 L615.273 236.107" fill="none" stroke="#007C73" stroke-width="3.25" />
+<path d="M615.273 236.107 L699.818 237.481" fill="none" stroke="#007C73" stroke-width="3.25" />
+<path d="M699.818 237.481 L784.364 242.744" fill="none" stroke="#007C73" stroke-width="3.25" />
+<path d="M784.364 242.744 L868.909 261.98" fill="none" stroke="#007C73" stroke-width="3.25" />
+<path d="M868.909 261.98 L953.455 324.339" fill="none" stroke="#007C73" stroke-width="3.25" />
+<path d="M953.455 324.339 L1038 457.12" fill="none" stroke="#007C73" stroke-width="3.25" />
+<path d="M108 416.761 L192.545 322.983" fill="none" stroke="#B4480C" stroke-width="3.25" />
+<path d="M192.545 322.983 L277.091 219.839" fill="none" stroke="#B4480C" stroke-width="3.25" />
+<path d="M277.091 219.839 L361.636 192.408" fill="none" stroke="#B4480C" stroke-width="3.25" />
+<path d="M361.636 192.408 L446.182 221.639" fill="none" stroke="#B4480C" stroke-width="3.25" />
+<path d="M446.182 221.639 L530.727 263.069" fill="none" stroke="#B4480C" stroke-width="3.25" />
+<path d="M530.727 263.069 L615.273 301.098" fill="none" stroke="#B4480C" stroke-width="3.25" />
+<path d="M615.273 301.098 L699.818 333.083" fill="none" stroke="#B4480C" stroke-width="3.25" />
+<path d="M699.818 333.083 L784.364 359.425" fill="none" stroke="#B4480C" stroke-width="3.25" />
+<path d="M784.364 359.425 L868.909 381.008" fill="none" stroke="#B4480C" stroke-width="3.25" />
+<path d="M868.909 381.008 L953.455 398.668" fill="none" stroke="#B4480C" stroke-width="3.25" />
+<path d="M953.455 398.668 L1038 413.114" fill="none" stroke="#B4480C" stroke-width="3.25" />
+<path d="M108 423.444 L192.545 355.914" fill="none" stroke="#785299" stroke-width="3.25" stroke-dasharray="5 4"/>
+<path d="M192.545 355.914 L277.091 303.255" fill="none" stroke="#785299" stroke-width="3.25" stroke-dasharray="5 4"/>
+<path d="M277.091 303.255 L361.636 301.719" fill="none" stroke="#785299" stroke-width="3.25" stroke-dasharray="5 4"/>
+<path d="M361.636 301.719 L446.182 324.828" fill="none" stroke="#785299" stroke-width="3.25" stroke-dasharray="5 4"/>
+<path d="M446.182 324.828 L530.727 350.732" fill="none" stroke="#785299" stroke-width="3.25" stroke-dasharray="5 4"/>
+<path d="M530.727 350.732 L615.273 373.492" fill="none" stroke="#785299" stroke-width="3.25" stroke-dasharray="5 4"/>
+<path d="M615.273 373.492 L699.818 392.438" fill="none" stroke="#785299" stroke-width="3.25" stroke-dasharray="5 4"/>
+<path d="M699.818 392.438 L784.364 408.001" fill="none" stroke="#785299" stroke-width="3.25" stroke-dasharray="5 4"/>
+<path d="M784.364 408.001 L868.909 420.744" fill="none" stroke="#785299" stroke-width="3.25" stroke-dasharray="5 4"/>
+<path d="M868.909 420.744 L953.455 431.17" fill="none" stroke="#785299" stroke-width="3.25" stroke-dasharray="5 4"/>
+<path d="M953.455 431.17 L1038 439.697" fill="none" stroke="#785299" stroke-width="3.25" stroke-dasharray="5 4"/>
+<path d="M108 422.85 L108 422.264" fill="none" stroke="#132F42" stroke-width="1.8" />
+<path d="M104 422.85 L112 422.85" fill="none" stroke="#132F42" stroke-width="1.6" />
+<path d="M104 422.264 L112 422.264" fill="none" stroke="#132F42" stroke-width="1.6" />
+<circle cx="108.00" cy="422.56" r="5.5" fill="#132F42" stroke="white" stroke-width="1.2"/>
+<path d="M192.545 360.899 L192.545 358.826" fill="none" stroke="#132F42" stroke-width="1.8" />
+<path d="M188.545 360.899 L196.545 360.899" fill="none" stroke="#132F42" stroke-width="1.6" />
+<path d="M188.545 358.826 L196.545 358.826" fill="none" stroke="#132F42" stroke-width="1.6" />
+<circle cx="192.55" cy="359.86" r="5.5" fill="#132F42" stroke="white" stroke-width="1.2"/>
+<path d="M277.091 294.621 L277.091 289.924" fill="none" stroke="#132F42" stroke-width="1.8" />
+<path d="M273.091 294.621 L281.091 294.621" fill="none" stroke="#132F42" stroke-width="1.6" />
+<path d="M273.091 289.924 L281.091 289.924" fill="none" stroke="#132F42" stroke-width="1.6" />
+<circle cx="277.09" cy="292.27" r="5.5" fill="#132F42" stroke="white" stroke-width="1.2"/>
+<path d="M361.636 252.135 L361.636 244.628" fill="none" stroke="#132F42" stroke-width="1.8" />
+<path d="M357.636 252.135 L365.636 252.135" fill="none" stroke="#132F42" stroke-width="1.6" />
+<path d="M357.636 244.628 L365.636 244.628" fill="none" stroke="#132F42" stroke-width="1.6" />
+<circle cx="361.64" cy="248.38" r="5.5" fill="#132F42" stroke="white" stroke-width="1.2"/>
+<path d="M446.182 237.866 L446.182 228.66" fill="none" stroke="#132F42" stroke-width="1.8" />
+<path d="M442.182 237.866 L450.182 237.866" fill="none" stroke="#132F42" stroke-width="1.6" />
+<path d="M442.182 228.66 L450.182 228.66" fill="none" stroke="#132F42" stroke-width="1.6" />
+<circle cx="446.18" cy="233.26" r="5.5" fill="#132F42" stroke="white" stroke-width="1.2"/>
+<path d="M530.727 237.95 L530.727 228.367" fill="none" stroke="#132F42" stroke-width="1.8" />
+<path d="M526.727 237.95 L534.727 237.95" fill="none" stroke="#132F42" stroke-width="1.6" />
+<path d="M526.727 228.367 L534.727 228.367" fill="none" stroke="#132F42" stroke-width="1.6" />
+<circle cx="530.73" cy="233.16" r="5.5" fill="#132F42" stroke="white" stroke-width="1.2"/>
+<path d="M615.273 235.844 L615.273 226.058" fill="none" stroke="#132F42" stroke-width="1.8" />
+<path d="M611.273 235.844 L619.273 235.844" fill="none" stroke="#132F42" stroke-width="1.6" />
+<path d="M611.273 226.058 L619.273 226.058" fill="none" stroke="#132F42" stroke-width="1.6" />
+<circle cx="615.27" cy="230.95" r="5.5" fill="#132F42" stroke="white" stroke-width="1.2"/>
+<path d="M699.818 238.415 L699.818 228.333" fill="none" stroke="#132F42" stroke-width="1.8" />
+<path d="M695.818 238.415 L703.818 238.415" fill="none" stroke="#132F42" stroke-width="1.6" />
+<path d="M695.818 228.333 L703.818 228.333" fill="none" stroke="#132F42" stroke-width="1.6" />
+<circle cx="699.82" cy="233.37" r="5.5" fill="#132F42" stroke="white" stroke-width="1.2"/>
+<path d="M784.364 248.235 L784.364 237.224" fill="none" stroke="#132F42" stroke-width="1.8" />
+<path d="M780.364 248.235 L788.364 248.235" fill="none" stroke="#132F42" stroke-width="1.6" />
+<path d="M780.364 237.224 L788.364 237.224" fill="none" stroke="#132F42" stroke-width="1.6" />
+<circle cx="784.36" cy="242.73" r="5.5" fill="#132F42" stroke="white" stroke-width="1.2"/>
+<path d="M868.909 267.561 L868.909 256.309" fill="none" stroke="#132F42" stroke-width="1.8" />
+<path d="M864.909 267.561 L872.909 267.561" fill="none" stroke="#132F42" stroke-width="1.6" />
+<path d="M864.909 256.309 L872.909 256.309" fill="none" stroke="#132F42" stroke-width="1.6" />
+<circle cx="868.91" cy="261.94" r="5.5" fill="#132F42" stroke="white" stroke-width="1.2"/>
+<path d="M953.455 326.911 L953.455 314.792" fill="none" stroke="#132F42" stroke-width="1.8" />
+<path d="M949.455 326.911 L957.455 326.911" fill="none" stroke="#132F42" stroke-width="1.6" />
+<path d="M949.455 314.792 L957.455 314.792" fill="none" stroke="#132F42" stroke-width="1.6" />
+<circle cx="953.45" cy="320.85" r="5.5" fill="#132F42" stroke="white" stroke-width="1.2"/>
+<path d="M1038 459.018 L1038 452.715" fill="none" stroke="#132F42" stroke-width="1.8" />
+<path d="M1034 459.018 L1042 459.018" fill="none" stroke="#132F42" stroke-width="1.6" />
+<path d="M1034 452.715 L1042 452.715" fill="none" stroke="#132F42" stroke-width="1.6" />
+<circle cx="1038.00" cy="455.87" r="5.5" fill="#132F42" stroke="white" stroke-width="1.2"/>
+<circle cx="70.00" cy="150.00" r="5.5" fill="#132F42" stroke="white" stroke-width="1.2"/>
+<text x="93.00" y="156.00" font-family="DejaVu Sans, sans-serif" font-weight="600" font-size="17" text-anchor="start" fill="#132F42">Direct ± 1.96 SE</text>
+<path d="M273 150 L302 150" fill="none" stroke="#245DA9" stroke-width="3.5" stroke-dasharray="10 5"/>
+<text x="310.00" y="156.00" font-family="DejaVu Sans, sans-serif" font-weight="600" font-size="17" text-anchor="start" fill="#245DA9">Straight</text>
+<path d="M428 150 L457 150" fill="none" stroke="#007C73" stroke-width="3.5" />
+<text x="465.00" y="156.00" font-family="DejaVu Sans, sans-serif" font-weight="600" font-size="17" text-anchor="start" fill="#007C73">Close passage</text>
+<path d="M636 150 L665 150" fill="none" stroke="#B4480C" stroke-width="3.5" />
+<text x="673.00" y="156.00" font-family="DejaVu Sans, sans-serif" font-weight="600" font-size="17" text-anchor="start" fill="#B4480C">Student, variance</text>
+<path d="M880 150 L909 150" fill="none" stroke="#785299" stroke-width="3.5" stroke-dasharray="5 4"/>
+<text x="917.00" y="156.00" font-family="DejaVu Sans, sans-serif" font-weight="600" font-size="17" text-anchor="start" fill="#785299">Student, median</text>
+<path d="M44 558 L1076 558" fill="none" stroke="#D9E4EB" stroke-width="1.25" />
+<text x="44.00" y="598.00" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="22" text-anchor="start" fill="#132F42">B    Retained second moment</text>
+<text x="1058.00" y="598.00" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="22" text-anchor="end" fill="#132F42">C    Folded CDF error</text>
+<text x="44.00" y="633.00" font-family="DejaVu Sans, sans-serif" font-weight="600" font-size="16" text-anchor="start" fill="#496376">Speed</text>
+<text x="140.00" y="633.00" font-family="DejaVu Sans, sans-serif" font-weight="600" font-size="16" text-anchor="start" fill="#496376">Mass ratio</text>
+<text x="279.00" y="633.00" font-family="DejaVu Sans, sans-serif" font-weight="600" font-size="16" text-anchor="start" fill="#496376">Log only</text>
+<text x="413.00" y="633.00" font-family="DejaVu Sans, sans-serif" font-weight="600" font-size="16" text-anchor="start" fill="#007C73">Matched</text>
+<text x="566.00" y="633.00" font-family="DejaVu Sans, sans-serif" font-weight="600" font-size="16" text-anchor="start" fill="#132F42">Direct ± SE</text>
+<text x="835.00" y="633.00" font-family="DejaVu Sans, sans-serif" font-weight="600" font-size="16" text-anchor="start" fill="#B4480C">Variance fit</text>
+<text x="968.00" y="633.00" font-family="DejaVu Sans, sans-serif" font-weight="600" font-size="16" text-anchor="start" fill="#785299">Median fit</text>
+<path d="M44 645 L1076 645" fill="none" stroke="#D9E4EB" stroke-width="1.25" />
+<path d="M797 577 L797 810" fill="none" stroke="#D9E4EB" stroke-width="1.25" />
+<path d="M44 679 L1076 679" fill="none" stroke="#D9E4EB" stroke-width="1.25" />
+<text x="52.00" y="670.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="start" fill="#132F42">10</text>
+<text x="144.00" y="670.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="start" fill="#132F42">0.0001</text>
+<text x="289.00" y="670.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="start" fill="#496376">6.926</text>
+<text x="418.00" y="670.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="start" fill="#007C73">5.894</text>
+<text x="560.00" y="670.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="start" fill="#132F42">5.991 ± 0.029</text>
+<text x="855.00" y="670.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="start" fill="#B4480C">0.0318</text>
+<text x="982.00" y="670.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="start" fill="#785299">0.0141</text>
+<path d="M44 711 L1076 711" fill="none" stroke="#D9E4EB" stroke-width="1.25" />
+<text x="52.00" y="702.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="start" fill="#132F42">25</text>
+<text x="144.00" y="702.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="start" fill="#132F42">0.0001</text>
+<text x="289.00" y="702.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="start" fill="#496376">9.477</text>
+<text x="418.00" y="702.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="start" fill="#007C73">8.425</text>
+<text x="560.00" y="702.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="start" fill="#132F42">8.478 ± 0.041</text>
+<text x="855.00" y="702.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="start" fill="#B4480C">0.1016</text>
+<text x="982.00" y="702.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="start" fill="#785299">0.0168</text>
+<path d="M44 743 L1076 743" fill="none" stroke="#D9E4EB" stroke-width="1.25" />
+<text x="52.00" y="734.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="start" fill="#132F42">50</text>
+<text x="144.00" y="734.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="start" fill="#132F42">0.008</text>
+<text x="289.00" y="734.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="start" fill="#496376">11.326</text>
+<text x="418.00" y="734.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="start" fill="#007C73">9.161</text>
+<text x="560.00" y="734.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="start" fill="#132F42">9.128 ± 0.047</text>
+<text x="855.00" y="734.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="start" fill="#B4480C">0.1149</text>
+<text x="982.00" y="734.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="start" fill="#785299">0.0193</text>
+<path d="M44 775 L1076 775" fill="none" stroke="#D9E4EB" stroke-width="1.25" />
+<text x="52.00" y="766.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="start" fill="#132F42">100</text>
+<text x="144.00" y="766.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="start" fill="#132F42">0.0001</text>
+<text x="289.00" y="766.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="start" fill="#496376">13.202</text>
+<text x="418.00" y="766.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="start" fill="#007C73">12.146</text>
+<text x="560.00" y="766.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="start" fill="#132F42">12.046 ± 0.063</text>
+<text x="855.00" y="766.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="start" fill="#B4480C">0.1693</text>
+<text x="982.00" y="766.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="start" fill="#785299">0.0179</text>
+<text x="52.00" y="798.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="start" fill="#132F42">100</text>
+<text x="144.00" y="798.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="start" fill="#132F42">1/98</text>
+<text x="289.00" y="798.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="start" fill="#496376">13.175</text>
+<text x="418.00" y="798.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="start" fill="#007C73">9.771</text>
+<text x="560.00" y="798.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="start" fill="#132F42">9.778 ± 0.048</text>
+<text x="855.00" y="798.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="start" fill="#B4480C">0.1312</text>
+<text x="982.00" y="798.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17" text-anchor="start" fill="#785299">0.0161</text>
+<text x="44.00" y="841.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="16" text-anchor="start" fill="#496376">Each row uses 200,000 proposals. Matched includes the finite outer term, recoil and loss of unbound pairs.</text>
+<text x="44.00" y="870.00" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="16" text-anchor="start" fill="#496376">The Student curves share 2.29 degrees of freedom. Error is the largest absolute difference in folded CDF.</text>
+</svg>

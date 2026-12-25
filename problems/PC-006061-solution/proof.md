@@ -2,6 +2,10 @@
 
 **Answer.** The central law is a mixture of arcsine laws. Its intermediate wings have density proportional to the inverse **third** power of the energy change. The coefficient, turnover scales and sign dependence can all be predicted. The parameter controlling the turnover is proportional to the product of mass ratio and speed ratio. A two-body deflection regularizes the impulse pole. Quadratic recoil and rejection can become important even before that regularization. I give the exact finite-parameter law by a scattering quadrature, the analytic fast-light limit and an inner approximation, with direct integrations that test where these approximations hold. No exact Student law is assumed.
 
+![Exceedance, conditional second moment and fits in five regimes](flyby.svg)
+
+[Disk quadrature and the second-order wing](disk.md) derive the next term from the two projected poles, including near coincidences. [Second moment and disruption](moments.md) gives the finite matching constant and tests this prediction in five regimes.
+
 ## 1. Scattering quadrature
 
 Set $`V=\sqrt{GM/a}`$ and use units $`M,a,V`$ for mass, length and speed. Write
@@ -155,6 +159,8 @@ Compare $`P(|X|>x\mid I=1)`$ with a centered Student law of $`\nu=2.29`$, the em
 |10|0.0001|0.00400|2.448|0.871|0.816|0.0318, 0.0141|
 |25|0.0001|0.0100|2.912|1.036|0.823|0.1016, 0.0168|
 |50|0.008|1.575|3.021|1.075|0.827|0.1149, 0.0193|
+|100|0.0001|0.03999|3.471|1.235|0.825|0.1693, 0.0179|
+|100|1/98|4|3.127|1.113|0.821|0.1312, 0.0161|
 
 For $`U=25`$, $`\eta=10^{-4}`$, representative two-sided exceedances are as follows. The last two columns use the two fitted scales above.
 

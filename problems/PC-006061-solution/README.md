@@ -4,9 +4,9 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 ## The conditional flyby law, its inverse-cubic wings and the deflection cutoff
 
-**Full solution.** I obtain the finite-speed conditional CDF by a four-variable Newtonian scattering quadrature. The fast-light bulk is an arcsine mixture. A resolved close encounter gives the inverse-cubic density, its turnover and asymmetric retention. Direct three-body integrations quantify where the empirical Student fit fails.
+**Full solution.** The exact conditional law is a four-variable scattering quadrature. I derive its fast-light bulk, a disk reduction and the logarithmic correction to the inverse-cubic wings of the linear impulse model. Resolving the close scattering gives the sign asymmetry, turnover and a matched second moment with disruption selection. One million direct Newtonian proposals in five regimes show where the Student fit loses accuracy.
 
-The finite-speed result is a quadrature. The elementary bulk and wing formulas are asymptotic in their specified regimes. A cutoff from an isolated kick is not asserted as an exact support theorem for multi-hit Newtonian scattering. Sampling errors and integration checks are reported separately.
+The disk expansion is an asymptotic theorem for the straight kick. The deflection and turnover model, including its second moment, is a matched approximation tested against the Newtonian flow. The isolated-kick lower endpoint need not bound multiple-hit events. Sampling and integration errors are treated separately.
 
 [Argument](proof.md) · [Method](log.md) · [Dated research record](trace/activity.jsonl)
 

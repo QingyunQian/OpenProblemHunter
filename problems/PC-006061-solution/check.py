@@ -2,6 +2,10 @@
 import ctypes as ct
 from pathlib import Path
 import numpy as np
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from moments import second
+from disk import checks,area
 from scipy.stats import t as student
 def solve(inputs,U,m,L,tol):
     dll=ct.CDLL(str(Path(__file__).resolve().with_name("work.so")))
@@ -134,6 +138,10 @@ def group(U,m,n,seed):
         return max(np.max(abs(cum-cdf)),np.max(abs(cum-W[order]/W.sum()-cdf)))
     print("mean, sd, median absolute, t scale variance / median, folded KS variance / median",
           *(pm(v) for v in (mean,sd,median,a1,a2,ks(a1),ks(a2))))
+    m2,err2=estimate(x*x)
+    expected=second(U,m,close(1.,U,m)[2])
+    print("raw moment X^2, SE, matched, log, outer constant, inner correction",
+          *("%.7g"%v for v in (m2,err2,*expected)))
     straightset=np.array([straight(U,17,seed+j+100) for j in range(8)])
     print("x     direct SE    straight sd_scrambles    close t_var t_med    plus minus")
     for j,p in enumerate(grid):
@@ -142,6 +150,13 @@ def group(U,m,n,seed):
         val=[*both,straightset[:,j].mean(),straightset[:,j].std(ddof=1),sum(close(p,U,m)[:2]) if p>=4 else np.nan,
              2*student.sf(p/a1,nu),2*student.sf(p/a2,nu),estimate(x>p)[0],estimate(x<-p)[0]]
         print("%g"%p," ".join(map(pm,val)),flush=True)
+    # Exact impact disk integration at three noncentral thresholds.
+    for t in [2,4,16]:
+        idx=np.searchsorted(grid,t)
+        direct=area(t,144,1+2/U**2)
+        scramble=straightset[:,idx]
+        print("straight area",t,pm(direct),"scramble discrepancy",pm(scramble.mean()-direct))
+        assert abs(scramble.mean()-direct)<6*scramble.std(ddof=1)
     if m>.001:
         for e in [.10,.25,.40]:
             q=e/c
@@ -160,5 +175,7 @@ def group(U,m,n,seed):
 
 grid=np.array([.5,1,2,4,8,16,32,64,128,256,512,1024,2048,4096])
 if __name__=="__main__":
-    for k,(u,m) in enumerate([(10.,.0001),(25.,.0001),(50.,.008)]):
+    for k,(u,m) in enumerate([(10.,.0001),(25.,.0001),(50.,.008),(100.,.0001),(100.,1./98.)]):
         group(u,m,200000,1026061+k)
+
+    checks()
