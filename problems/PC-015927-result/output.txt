@@ -1,0 +1,2 @@
+echo norm, scalar comparison passed for 16 sign patterns
+all prefix variances passed
