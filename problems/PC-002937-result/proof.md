@@ -1,8 +1,8 @@
-# Fixed-strength thermal history encoding by ancillary entropy and a bounded-incidence obstruction
+# Thermal history encoding at bounded term norm and a decoder support obstruction
 
-Local means constant support size and bounded strength per distinct interaction. The construction uses polynomial degree. With bounded total incident strength I prove a complementary no-go result for direct unencoded readout.
+Partial result at bounded norm per distinct term, using polynomial total incident strength. A construction with bounded total strength per qubit and a general encoded recovery remains open.
 
-For any fixed positive inverse temperature, the reduced Gibbs state of a six-local qubit Hamiltonian with unit-norm interactions approximates the full coherent history to inverse-polynomial trace distance. Each time has inverse-polynomial probability and conditional readout error. Auxiliary entropy supplies the energy discrimination. Bounded incident strength would instead force even the raw identity history to fail with probability approaching one.
+Private ancillas yield inverse-polynomial accuracy on the retained history at fixed positive inverse temperature. Each term is six-local with bounded norm. The sum of incident norms on an active work or clock qubit grows polynomially. Bounded total incident strength rules out constant acceptance with accurate raw readout of the identity history. The obstruction extends to decoders with small backward support for logical bit flips.
 
 ## Thermal amplification lemma
 
@@ -53,6 +53,16 @@ Suppose instead $`\sum_{X\ni i}\|h_X\|\le J`$ on every raw work qubit. For a Gib
 ```
 
 Some $`q_i\le1/n`$, so $`p\le(2\beta J+\log2)/\log n`$. This rules out bounded-incidence, constant overall acceptance and accurate raw readout together. Encoded logical recovery changes the event structure and is outside that obstruction.
+
+## Why the strength condition matters even with ancillas
+
+The [review](https://github.com/OpenRSI-Foundation/physics-commons/issues/7003#issuecomment-8056983914) points out a simpler alternative for the termwise interpretation. Take $`H'=\sum_{j,l}P_j(3+Z_{jl})/4`$. In each classical ancilla sector $`H'\ge (R/2) H_0`$, even when the projectors do not commute. The unique data ground vector has energy zero in every sector. The excited Gibbs weight conditional on that sector is at most $`(2^N-1)e^{-\beta R\Delta/2}`$, hence the same holds after tracing. This demonstrates the freedom to amplify a data coupling by splitting it among new supports. The entropy argument above imposes the additional restriction of zero partial trace on each private spin. Neither construction keeps incident strength bounded.
+
+Here is a decoder extension of the obstruction. Suppose the accepted logical all-zero effect $`E_0`$ and mutually exclusive accepted single-error effects $`E_i`$ satisfy $`U_i^\dagger E_i U_i=E_0`$, where each physical unitary $`U_i`$ has support size at most $`r`$. The same relative entropy calculation costs at most $`2\beta Jr`$ since only terms touching that support change. For an accepted all-zero probability $`p`$, this gives
+```math
+ r\ \ge\ \frac{p\log n-\log2}{2\beta J}.
+```
+For example, a depth-$`d`$ unitary decoder with gates of arity at most $`k\ge2`$ on the Gibbs qubits, followed by separate logical and clock readout, has $`U_i`$ equal to the backward conjugate of the output flip. Its support is at most $`k^d`$ by the layer light cone. At fixed positive success probability and bounded $`\beta J`$ such a decoder must have depth at least $`\log_k\log n-O(1)`$. This leaves more general encoded recovery open, including procedures with external initialized ancillas on which the physical flip comparison need not hold.
 
 ## Context and sources
 

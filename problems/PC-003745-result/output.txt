@@ -1,1 +1,5 @@
 anisotropic slopes and Poisson cutoff checked
+log distance 10 local exponent 1.9148183 inverse length 6.02571e-05
+log distance 50 local exponent 2.6276933 inverse length 3.51298e-22
+log distance 100 local exponent 3.0163492 inverse length 7.77784e-44
+log distance 300 local exponent 3.7558286 inverse length 1.34025e-130

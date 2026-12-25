@@ -18,3 +18,14 @@ for beta in (.5,1.,2.):
                 E+=weight*(1+(sign*(a+b)/(2*gap) if gap else 0))
         check(R*log(cosh(beta))*E/Z<=log(3)+1e-12)
         print(beta,R,round(E/Z,8))
+
+from itertools import product
+from math import exp,log
+# Noncommuting one-site projectors on an excited 2-plane with common vacuum.
+for r in range(1,6):
+    for m in range(r+1):
+        for n in range(r+1):
+            x,y=(r+m)/2,(r+n)/2
+            gap=(x+y-(x*x+y*y)**.5)/2
+            check(gap+1e-12>=r*(1-2**(-.5))/2)
+print('direct amplification in every ancilla sector for two noncommuting projectors checked')

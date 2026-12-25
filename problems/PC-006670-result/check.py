@@ -29,3 +29,11 @@ check(abs(t*ratio(sqrt(pi/8),t,U,B)-(1+4*pi*c))<.55)
 for u in (.4,.9):
  check(abs(ratio(u,t,U,B)-cos(4*u*u))<.012)
 print('node test',round(t*ratio(sqrt(pi/8),t,U,B),5),round(1+4*pi*c,5))
+
+from math import cos,sqrt,pi
+for j in range(7):
+    uj=sqrt((2*j+1)*pi/8)
+    check((uj>1)==(j>0))
+    check(abs(cos(4*uj*uj))<1.e-13)
+    check(abs(1.e5*cos(4*uj*uj-1.e-5)-(-1)**j)<1.e-8)
+print('interior and exterior front-node signs checked')

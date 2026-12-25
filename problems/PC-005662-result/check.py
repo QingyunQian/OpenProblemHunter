@@ -19,3 +19,13 @@ for n in range(16,260,2):
 q=16
 check(F(q*q*(q*q-1),q**4-1)==F(256,257))
 print("16 collision inputs, 122 open chains, front bias 255/257")
+
+from math import cos,sin,sqrt
+from cmath import exp
+theta=sqrt(2)
+# Off-diagonal u flip elements for the two v sectors, after stripping Z_t
+A=[[exp(1j*theta*(1-2*u)*v) for u in range(2)] for v in range(2)]
+s=sum(x.conjugate()*y for x,y in zip(*A))/2
+check(abs(s-cos(theta))<1e-14)
+check(abs(1-abs(s)**2-sin(theta)**2)<1.e-14 and abs(s)<1)
+print('alternative squared weights %.9f %.9f'%((1+abs(s))/2,(1-abs(s))/2))

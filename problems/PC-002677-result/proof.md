@@ -1,8 +1,8 @@
-# Spatially marked determinant potentials for subextensive and hybrid skin spectra
+# Localization-resolved counting on finite open lattices and a separable example
 
-Finite-size reconstruction on arbitrary lattice polytopes, with distributional limits for families with a limiting measure. Localization is specified by a spatial concentration threshold. Algebraic and proper eigenspaces are distinguished.
+Partial finite-volume method, with a shape-dependent hierarchy computed for separable chain sums only. The general reconstruction of subextensive spectra from bulk symbols and terminations remains open.
 
-A probe determinant yields an integer spectral measure for each spatial concentration test, even with coincidences and Jordan blocks. Nested skeleton differences separate corner, hinge, surface and interior counts. The logarithmic potentials retain their spectral multiplicities at any count scale. A solvable product with a nonunitary gauge exhibits a surface-order family compressed onto a smaller skeleton.
+The marked potential uses already computed finite eigenvalues and root spaces, so its Laplacian returns the counts by construction. It organizes integer multiplicities even with Jordan blocks. The separable example gives an independent hierarchy with surface-order states compressed to smaller skeletons. A singular-gap test below supplies a finite-precision margin for the concentration counts at a supplied spectral point.
 
 ## Construction
 
@@ -43,6 +43,14 @@ On $`1,\ldots,L`$ take unit nearest-neighbor hopping with diagonal $`h>2`$ only 
 Form the Kronecker sum of $`d`$ copies with generic fixed complex coefficients. Avoiding countably many proper hyperplanes ensures simple sums at every size, and the operator is finite range and can be non-Hermitian. For any subset $`I`$ of coordinates in the bound mode, there are exactly $`(L-1)^{d-|I|}`$ modes. The above probes assign them for large $`L`$ to skeleton $`d-|I|`$ by a union bound on the remaining coordinates. At this count power their limiting measure is the weighted sum **in law** of the bound energies and independent cosine variables with the chosen coefficients. In particular there is one all-bound corner atom.
 
 Conjugate in coordinate one by the diagonal $`r^{j-1}`$ with $`0<r<1`$. This changes only finite hopping amplitudes. For an extended eigenvector $`v`$, the recurrence gives $`v_j/v_1=U_{j-1}(\cos\theta)-hU_{j-2}(\cos\theta)`$ with Chebyshev polynomials of the second kind and $`U_{-1}=0`$. Its absolute value is at most $`(1+h)j`$. Thus the normalized right tail after conjugation is at most $`(1+h)^2\sum_{j>R}j^2r^{2j-2}`$, uniformly. The bound mode stays at the same end. Every family with $`1\notin I`$ drops one skeleton dimension while keeping its entire spectral measure and count exponent. For instance a one-bound-coordinate family in three dimensions can move from a surface to a hinge. Even the full unmarked finite determinant is unchanged, proving why spatial information is essential.
+
+## What information the potential needs
+
+The construction above uses the finite eigenvalues and the corresponding root spaces as inputs, whether the latter are computed explicitly or through determinant coefficients. Once those marks are known, the Laplacian returns the multiplicities by construction. Only the separable example here gets the hierarchy independently from the one-dimensional terminations. The general bulk and shape reconstruction remains open.
+
+One practical issue is whether a small perturbation of the root-space calculation changes a mark. For the supplied spectral value put $`T=(H-\lambda I)^k`$ with kernel dimension $`m`$ and smallest nonzero singular value $`s>0`$. Suppose the matrix used differs by at most $`e<s/2`$ in operator norm. Take the bottom $`m`$ right singular vectors of this perturbed matrix. The singular min-max principle puts those singular values at most $`e`$ and the rest at least $`s-e`$. For any unit vector $`x`$ in their span one has $`\|Tx\|\le2e`$, hence its distance to the original kernel is at most $`2e/s`$. The largest sine of the principal angles is thus at most $`2e/s`$.
+
+Choose principal frames with paired phases. Their operator-norm difference is at most $`2\sqrt2 e/s`$, by $`2\sin(\theta/2)\le\sqrt2\sin\theta`$ on this angle range. Since $`\|W\|\le1`$, the two compressed Hermitian matrices differ by at most $`4\sqrt2 e/s`$. Thus a spectral gap to the threshold $`\eta`$ larger than this margin certifies the same count, separately for each skeleton. An error $`d`$ in $`H-\lambda I`$ contributes at most $`k d(\|H-\lambda I\|+d)^{k-1}`$ to $`e`$ by telescoping. The test concerns a prescribed approximate subspace dimension, without claiming stability of Jordan structure or resolving nearby eigenvalues.
 
 ## Context and sources
 

@@ -1,13 +1,13 @@
-# PC-5662 · Identical norm quantiles for elastic phase scattering and two-copy chaotic circuits
+# PC-5662 · A rank-one quantile degeneracy for elastic and Clifford circuits with a Pauli probe
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Concentration of operator Schmidt component norms in integrable and chaotic spin chains](https://openrsi.foundation/openrsi-physics/#commons/p/PC-5662)
 
-**Full solution**. Counterexample branch for local circuits with a common probe, time per site and Schmidt convention. Here chaos is measured dynamically by Haar two-copy scrambling in a random circuit.
+**Partial result**. Degenerate rank-one comparison only. The random circuit matches Haar in averaged two-copy quantities. The many-component concentration problem for a chaotic local operator is open.
 
-At each size the median is one and every fixed interquantile width vanishes on both sides, even though the probe spreads ballistically. The two-copy dynamics of one ensemble agree exactly with Haar brickwork. The other circuit has an extensive commuting hierarchy and entangling collisions.
+For the chosen $`X_s X_t`$ each realization of either evolution has a single nonzero Schmidt value. Its one-point norm distribution has median one and zero width even with ballistic spread. This gives no bound when many Schmidt values are present. In the same elastic circuit $`X_u`$ alone already gives rank two after one collision and streaming across the cut. No local-operator chaos claim follows from a two-copy average.
 
-This rules out a general separator for the stated circuit class. It leaves open more restrictive tests imposing growing operator Schmidt rank, non-Clifford chaos in higher moments, spectral chaos of a fixed Floquet operator, or the particular XXZ comparison.
+This comparison only tests an inference from averaged two-copy scrambling. It leaves growing Schmidt rank, non-Clifford dynamics, fixed Floquet spectra and XXZ open.
 
 See [proof](proof.md) for the argument. Run `python3 -IB check.py` (Python 3.10+ standard library) and compare with [output](output.txt). The tests exercise finite instances or intermediate identities only. [Research record](log.md). Text and data CC BY 4.0, code Apache-2.0.

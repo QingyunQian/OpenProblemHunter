@@ -1,8 +1,8 @@
-# Continuing a finite-wavevector instability with a source and a correlation ratio
+# A finite-volume continuation and a correlation test with running elastic constants
 
-Continuation and infrared diagnostic for a stable Euclidean order-field theory with a real positive measure. I separate the diagnostic from a claim about the state of dense QCD.
+Conditional diagnostic for positive Euclidean weights. Deriving the long-distance phase from the flow of the effective action after a finite-wavevector instability remains open.
 
-A source and a regulator covering the soft momenta give an exact finite-volume continuation. A ratio of demodulated correlations distinguishes two explicit infrared completions with identical local amplitude, one algebraic and one exponentially cut off. I obtain the longitudinal and transverse Landau–Peierls exponents and a shell test for running elastic constants.
+The covariance identity gives a regulated finite-volume continuation. The infrared completions are supplied as examples. The fixed Landau–Peierls exponents apply only in harmonic theory. In the rotationally invariant three-dimensional layered case the running exponent grows as $`(\log r)^{1/5}`$. The diagnostic then gives zero inverse length with a diverging power slope.
 
 ## Continue the ordering channel
 
@@ -46,7 +46,22 @@ For Gaussian shells with scale-dependent transverse elastic coefficients, replac
 
 As a second exact completion multiply the matched modulation by an independent sign field changing at stationary Poisson planes perpendicular to each coordinate direction, of rate $`\lambda`$ per unit distance in each. Give the origin a fair sign. The sign product over a separation is $`(-1)^N`$, with mean $`\exp(-2\lambda\sum_i|r_i|)`$ by the Poisson generating function. This is an explicit phase-slip control with unchanged pointwise modulus. On an axis the inverse length is now $`2\lambda`$, though the field looks algebraic below that scale. The control is illustrative and does not approximate the microscopic defect fugacity. It demonstrates why a finite-scale amplitude or a zero of the homogeneous curvature is insufficient. The long-distance correlation or equivalent defect-sensitive flow must be retained.
 
+## Running slopes are a third case
+
+The fixed exponents above are harmonic only. In the three-dimensional rotationally invariant layered case the Grinstein–Pelcovits scaling corresponds to $`\nu=1/5`$. Write $`l=\log(r/r_0)`$. For a shell slope of the negative log envelope $`a l^{1/5}(1+o(1))`$, $`a>0`$, integration gives $`-\log C\sim (5a/6)l^{6/5}`$. Integrating the same slope on the short interval from $`l`$ to $`l+\log2`$ gives
+```math
+ \eta(r)\sim a l^{1/5}\to\infty,\qquad
+ m(r)\sim a l^{1/5}\log(2)/r\to0 .
+```
+Thus the envelope is faster than every fixed power yet slower than an exponential in distance. The shell assumption matters for a local slope. If only the leading cumulative asymptotic is available, use the more stable ratio
+```math
+ \frac{-\log C(r_0 e^{2l})}{-\log C(r_0 e^l)}\longrightarrow 2^{6/5}.
+```
+The corresponding limits are 2 for fixed positive-power decay and infinity for a positive inverse length. This discriminator avoids differentiating an unknown remainder. These correlators are inputs for testing the diagnostic. No integration of the flow selecting one of them is supplied.
+
 ## Context and sources
+
+[Grinstein and Pelcovits, Phys. Rev. Lett. 47, 856 (1981)](https://doi.org/10.1103/PhysRevLett.47.856) give the anomalous scaling of rotationally invariant three-dimensional layers. [arXiv:1505.00848](https://arxiv.org/abs/1505.00848) discusses this qualification for modulated chiral condensates. The use here is to classify the running slope in the proposed diagnostic.
 
 The cited work motivates instabilities at nonzero momentum and intermediate condensation. I combine the exact regulated covariance identity with a real-space test, a running-stiffness qualification and a solvable phase-disordering control. No earlier Commons solution was found.
 

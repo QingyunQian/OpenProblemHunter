@@ -1,12 +1,12 @@
-# PC-2677 · Spatially marked determinant potentials for subextensive and hybrid skin spectra
+# PC-2677 · Localization-resolved counting on finite open lattices and a separable example
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Incorporating subleading O(L^j) higher-order and hybrid skin modes into higher-dimensional non-Bloch spectral potential theory](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2677)
 
-**Full solution**. Finite-size reconstruction on arbitrary lattice polytopes, with distributional limits for families with a limiting measure. Localization is specified by a spatial concentration threshold. Algebraic and proper eigenspaces are distinguished.
+**Partial result**. Partial finite-volume method, with a shape-dependent hierarchy computed for separable chain sums only. The general reconstruction of subextensive spectra from bulk symbols and terminations remains open.
 
-A probe determinant yields an integer spectral measure for each spatial concentration test, even with coincidences and Jordan blocks. Nested skeleton differences separate corner, hinge, surface and interior counts. The logarithmic potentials retain their spectral multiplicities at any count scale. A solvable product with a nonunitary gauge exhibits a surface-order family compressed onto a smaller skeleton.
+The marked potential uses already computed finite eigenvalues and root spaces, so its Laplacian returns the counts by construction. It organizes integer multiplicities even with Jordan blocks. The separable example gives an independent hierarchy with surface-order states compressed to smaller skeletons. A singular-gap test below supplies a finite-precision margin for the concentration counts at a supplied spectral point.
 
 This is an OBC reconstruction method with spatial input. It does not infer the location of modes from the unmarked scalar determinant or assume that a size-independent Weyl expansion exists. Degenerate spaces are treated by a variational count.
 

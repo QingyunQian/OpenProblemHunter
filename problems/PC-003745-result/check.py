@@ -16,3 +16,11 @@ for t in (.01,.5,2,5):
         y+=a
     check(abs(y-exp(-2*t))<1e-13)
 print("anisotropic slopes and Poisson cutoff checked")
+
+from math import log,exp
+for l in (10,50,100,300):
+    h=log(2)
+    eta=((l+h)**1.2-l**1.2)/h
+    check(1.2*l**.2<eta<1.2*(l+h)**.2)
+    check(abs((2*l)**1.2/l**1.2-2**1.2)<1.e-12)
+    print('log distance',l,'local exponent %.7f inverse length %.5e'%(eta,eta*h*exp(-l)))

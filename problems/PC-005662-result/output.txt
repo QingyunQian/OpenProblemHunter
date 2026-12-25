@@ -1,1 +1,2 @@
 16 collision inputs, 122 open chains, front bias 255/257
+alternative squared weights 0.577971847 0.422028153

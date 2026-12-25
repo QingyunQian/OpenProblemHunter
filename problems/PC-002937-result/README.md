@@ -1,12 +1,12 @@
-# PC-2937 · Fixed-strength thermal history encoding by ancillary entropy and a bounded-incidence obstruction
+# PC-2937 · Thermal history encoding at bounded term norm and a decoder support obstruction
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Encoding a quantum circuit history in a local Hamiltonian's Gibbs state](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2937)
 
-**Full solution**. Local means constant support size and bounded strength per distinct interaction. The construction uses polynomial degree. With bounded total incident strength I prove a complementary no-go result for direct unencoded readout.
+**Partial result**. Partial result at bounded norm per distinct term, using polynomial total incident strength. A construction with bounded total strength per qubit and a general encoded recovery remains open.
 
-For any fixed positive inverse temperature, the reduced Gibbs state of a six-local qubit Hamiltonian with unit-norm interactions approximates the full coherent history to inverse-polynomial trace distance. Each time has inverse-polynomial probability and conditional readout error. Auxiliary entropy supplies the energy discrimination. Bounded incident strength would instead force even the raw identity history to fail with probability approaching one.
+Private ancillas yield inverse-polynomial accuracy on the retained history at fixed positive inverse temperature. Each term is six-local with bounded norm. The sum of incident norms on an active work or clock qubit grows polynomially. Bounded total incident strength rules out constant acceptance with accurate raw readout of the identity history. The obstruction extends to decoders with small backward support for logical bit flips.
 
 There is an important locality distinction. Total interaction strength incident on a clock or work qubit grows. The construction uses no changing coefficient or growing support and no circuit-dependent decoding. I do not claim a bounded-degree fault-tolerant decoded construction or efficient thermalization.
 

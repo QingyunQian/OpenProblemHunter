@@ -1,8 +1,8 @@
-# A microscopic diffusing charge with a ray node but no outer rate split
+# A ray node without a decay-rate split in a harmonic chain with transported color
 
-The alternative in the question of identifying how a microscopic example differs. A solvable interacting particle chain in physical space, with a diffusing conserved label density. Both correlations are calculated on every interior ray, including the zero of the leading prefactor.
+Partial result for a quadratic harmonic chain and a nonlinear transported-label probe. The case of an interacting locally equilibrating density, including the large-q SYK question, remains open.
 
-With spacing, mass, sound speed and Planck's reduced constant one and inverse temperature four, the diffusivity is $`1/8`$. On every ray of speed $`0<u<1`$ both exponential rates are $`2u^2`$. The leading amplitude ratio is $`\cos(4u^2)`$. At the predicted crossover $`\sqrt{\pi/8}`$ the symmetrized function instead loses one algebraic power. Its sign reversal invalidates a positive-kernel rate minimization.
+The Hamiltonian describes free phonons. An individual moving tag (a bond center) carries a conserved color. Here $`v=1`$ is the maximal phonon group speed. At inverse temperature four the two rates are $`2u^2`$ on every interior ray, with ratio tending to $`\cos(4u^2)`$ and a one-power loss at the node $`\sqrt{\pi/8}`$. The correlator retains its Gaussian form even beyond the sound ray. This tests a positive-kernel argument in this model only.
 
 ## A microscopic density
 
@@ -67,6 +67,12 @@ Thus $`C/F\to\cos\theta`$. For the unique interior node $`\theta=\pi/2`$, $`t C/
 ## Why the tempting outer saddle fails
 
 Using a positive diffusion Gaussian for $`C`$ in the thermal convolution would minimize $`u^2/(4D y)+\pi|y-1|/\beta`$ over positive time ratios $`y`$. The new saddle starts at $`u=\sqrt{4\pi D/\beta}`$. At the outer saddle the local ray speed is exactly this critical speed. Here the microscopic symmetrized function has a node of its leading amplitude there and changes sign across it. A Laplace principle on absolute values discards cancellations. The exact half-period calculation above shows that even the putative outer exponential does not survive. Diffusion in the central window alone cannot justify the extrapolation.
+
+## Scope of the velocity comparison
+
+[arXiv:2605.19450](https://arxiv.org/abs/2605.19450) uses a reversible propagation speed for the hydrodynamic density and a separation between local equilibration and current relaxation. Here a chain of coupled masses diagonalizes into free phonons. The conserved color is carried by individual tags and the signal is self scattering. The maximal phonon group speed does not impose a cone on their positions. The Gaussian formulas above hold at every real displacement, including $`|x|>vt`$. No local-equilibration hierarchy for an interacting density is established. This example tests the positive-kernel extrapolation and leaves the hydrodynamic prediction under its own assumptions open.
+
+For instance, for any fixed ray speed $`u>1`$, expanding the displayed Gaussian with $`U,V`$ as above still gives the same phase $`4u^2`$. The exterior nodes repeat at $`u_j=\sqrt{(2j+1)\pi/8}`$ for $`j\ge1`$. At each fixed node the subleading real part has sign $`(-1)^j`$ times the positive coefficient derived at the first node, by expanding $`\cos((2j+1)\pi/2-\delta/t)`$. This extension exhibits the reason the sound velocity cannot be identified with a hard front for this observable.
 
 ## Context and sources
 

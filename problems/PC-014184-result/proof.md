@@ -1,8 +1,8 @@
-# A velocity-edge loss criterion for excluding a maximal scrambling sector
+# A conditional velocity-cap criterion for saddle and pole ordering in quasiparticle ladders
 
-Additional-condition branch. I give an exact convex-branch test and a sufficient condition directly on the gain and loss parts of a symmetrizable quasiparticle ladder, including a continuous Fermi surface.
+Sufficient assumptions for a symmetrizable velocity ladder. Whether sharp quasiparticles alone guarantee the ordering in the named microscopic systems remains open.
 
-If the gain compressed to a fixed thin cap of fastest velocities is strictly dominated by loss in units of the quasiparticle width, then $`|p_s|<|p_1|`$ at low temperature. Uniformly compact rescaled gain with no atom of fastest velocities suffices. A two-velocity example exhibits the reverse ordering with equally sharp rails when uniformity fails.
+Uniform loss dominance in a fixed cap of fastest velocities gives $`|p_s|<|p_1|`$ under the stated spectral hypotheses. An extension below allows unbounded diagonal loss. Neither family in the question is verified. The reversed ordering uses a two-velocity effective ladder tuned to $`b=T`$ with no microscopic realization. It gives no counterexample in the target class.
 
 ## Exact sign test
 
@@ -50,6 +50,22 @@ S(q)=\gamma-\frac{4\gamma^2}{\sqrt{b^2 q^2+4\gamma^2}}.
 ```
 
 Thus $`q_s=\sqrt{12}\gamma/b`$. Fixed $`0<b<v`$ gives the safe ordering. With $`b=T`$ instead, $`q_s/q_1\to\infty`$. Each individual patch still has strictly negative diagonal collision term. No fixed cap isolates one patch in that limit. With $`v=1`$ the pole speed $`f(q_1)/q_1`$ strictly exceeds $`f'(q_1)`$ at every sufficiently low nonzero temperature. The difference can shrink to zero with temperature. These are directional examples and require no inversion symmetry. The pole comparison uses the assumed ladder residue and a nonvanishing probe overlap. It illustrates what an argument inferring the ordering solely from small rail widths would have to exclude through extra microscopic identities.
+
+## An unbounded-loss extension and the two applications
+
+A bounded collision operator is not essential if only the loss is unbounded. Keep the convex branch, differentiability, pole and isolated eigenvector assumptions. Take $`D_T\ge0`$ self-adjoint, strongly commuting with $`V`$, and $`K_T`$ self-adjoint of norm at most $`M`$. Require the cap inequality as a form on the loss form domain. For each fixed $`a>0`$ suppose one can find a normalized test vector (possibly temperature dependent) supported at $`V>v-a`$ with expected loss at most $`L_a<\infty`$ uniformly at low temperature.
+
+Then $`q(v-a)-\gamma(M+L_a)\le f(q)\le qv+\gamma M`$. At $`f(q_1)=2\pi T`$ these brackets imply $`q_1/T\to2\pi/v`$ by first fixing $`a<v`$ and then shrinking it. In the normalized top vector at the pole,
+```math
+ 0\le v-\langle V\rangle\le a+\gamma(2M+L_a)/q_1.
+```
+Thus $`z=\|(1-P)w\|\to0`$. Since the loss has no cross terms and is nonnegative off the cap,
+```math
+ \langle C_T\rangle_w\le-c(1-z^2)+2Mz+Mz^2 .
+```
+Differentiation with respect to $`q`$ is a bounded perturbation by $`V`$ at the isolated eigenvalue. Hence the same positive sign for $`S(q_1)`$ follows. This is a sufficient criterion even when no global bound on loss exists.
+
+For the $`1<z<2`$ patch models, [the supplement of arXiv:2202.01845, Eq. (46)](https://arxiv.org/abs/2202.01845) puts the external normal momentum against the identity. A fixed cap then contains the entire space, and strict cap negativity would contradict $`f(0)>0`$. The kernel also has order-one dependence on frequency divided by temperature. This does not meet the small frequency-independent ladder error assumed above. For ordinary Fermi liquids the loss in width units grows with excitation energy in temperature units. This violates the original bounded-operator assumption without a cutoff. The form variant handles that particular difficulty if its other hypotheses hold. Uniform gain control, cap negativity and the continued leading branch have not been derived for that family. Both applications remain outside the demonstrated cases.
 
 ## Context and sources
 

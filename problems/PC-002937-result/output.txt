@@ -7,3 +7,4 @@
 2.0 1 0.2205853
 2.0 3 0.05565358
 2.0 6 0.0109614
+direct amplification in every ancilla sector for two noncommuting projectors checked

@@ -16,3 +16,16 @@ for t in (1e-4,1e-6,1e-8):
         check((s<r)==(b==.25))
         check((g>4*g*g/hypot(b*r,2*g))==(s<r))
         print('T %.1e b %.1e saddle/pole %.6g'%(t,b,s/r))
+
+from math import sqrt
+# An unbounded-loss sequence with isolated 2 by 2 active block and diagonal tail.
+# V=(1,0,0,...), K_12=K_21=2, D=(1,1,2,3,...)
+for j in (3,5,7,9):
+    T=10.**-j
+    g=T**1.5
+    q=2*3.141592653589793*T
+    d=sqrt((q/2)**2+4*g*g)
+    S=g-4*g*g/d
+    check(S>0 and S<=g)
+    check((1-q/(2*d))/2<=4*(g/q)**2+1e-14)
+print('positive edge sign with arbitrarily large diagonal spectator loss checked')

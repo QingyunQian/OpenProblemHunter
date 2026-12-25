@@ -25,3 +25,13 @@ for k in (1,2):
             return sum((-1)**(t-1)*comb(5-m,t)*F(D(t,unit),t**m) for t in range(1,6-m))
         check(lead(False)==lead(True)*(-z)*(1-z)**(k-1)*(F(1,5)-z))
     print("power",k,"nullity",m,"probe polynomial verified")
+
+from math import sin,cos,sqrt
+# Rank-one 2D compression, perturbed null direction, arbitrary probe angle.
+for n in range(1,50):
+    theta=n/100
+    e=2*sin(theta/2)
+    for j in range(71):
+        a=j/10
+        check(abs(cos(a+theta)**2-cos(a)**2)<=4*sqrt(2)*e)
+print('rotation and concentration margins checked')
