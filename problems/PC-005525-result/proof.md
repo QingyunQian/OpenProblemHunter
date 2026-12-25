@@ -2,7 +2,7 @@
 
 An SDP hierarchy for arbitrary nonnegative row-stochastic filters. A reproducible mass-lumped one-dimensional benchmark uses a fixed physical radius. Costs are given as matrix dimensions and dense arithmetic bounds.
 
-On the two-interior-node mesh the independent-box SDP is at least $`1/17`$. The [March 2026 addendum to arXiv:2208.04411v2, `3, Eqs. (12) and (15)](https://arxiv.org/pdf/2208.04411v2#page=11) already gives the $`1/61`$ bound. I show it is sharp for that entire lifted inequality family and for the basic shared-moment relaxation. A joint vertex decomposition strictly improves both bounds to $`1/65`$, which a physical design attains. The objective is the fraction of modal intensity converted from even to odd.
+On the two-interior-node mesh the independent-box SDP is at least $`1/17`$. The [March 2026 addendum to arXiv:2208.04411v2, Section 3, Eqs. (12) and (15)](https://arxiv.org/pdf/2208.04411v2#page=11) already gives the $`1/61`$ bound. I show it is sharp for that entire lifted inequality family and for the basic shared-moment relaxation. A joint vertex decomposition strictly improves both bounds to $`1/65`$, which a physical design attains. The objective is the fraction of modal intensity converted from even to odd.
 
 ## Relaxation
 
