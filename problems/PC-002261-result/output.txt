@@ -5,3 +5,6 @@
 7 partial trace identities passed
 8 partial trace identities passed
 time difference -0.3862943611
+weight 0.0000000 fixed-field mean -0.3862944 altered-field mean 0.3862944
+weight 0.3578650 fixed-field mean -0.0000000 altered-field mean 0.3862944
+weight 0.7000000 fixed-field mean 0.3693147 altered-field mean 0.3862944

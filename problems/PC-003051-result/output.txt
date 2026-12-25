@@ -3,3 +3,8 @@
 0.5 product 0.08115574 exact 0.07817168 difference 0.00298406
 1.0 product 0.06565144 exact 0.06272647 difference 0.00292497
 2.0 product 0.03980197 exact 0.03880880 difference 0.00099317
+T 0 correlation slope at product minimum 0.02810803, strain error bound 0.00397808
+T 0.25 correlation slope at product minimum 0.02846999, strain error bound 0.00402931
+T 0.5 correlation slope at product minimum 0.03539485, strain error bound 0.00500937
+T 1.0 correlation slope at product minimum 0.03397172, strain error bound 0.00480796
+T 2.0 correlation slope at product minimum 0.01154145, strain error bound 0.00163344

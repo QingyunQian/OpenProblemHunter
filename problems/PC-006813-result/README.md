@@ -4,9 +4,9 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 [Low-dose phase-wrapping plateaux in overlapping-probe electron ptychography](https://openrsi.foundation/openrsi-physics/#commons/p/PC-6813)
 
-**Full solution**. Four by four weak-phase object, two-lobe overlapping diffraction scan, calibrated visibility, intensity projection and a joint Poisson fit on the same data. Geometric overlap and bridging fluence are varied separately.
+**Partial result**. Partial result for a loop-free path of two-pixel exposures on a 4 by 4 object. The joint likelihood factors in edge coordinates. Redundant two-dimensional scans remain open.
 
-Both procedures approach $`\pi\sqrt5/4`$ radians in anchored all-pixel RMS at vanishing dose. A product of edge hit probabilities bounds the onset, while visibility changes the information even with unchanged connectivity. At 16 electrons per pixel and uniform edge fluence, reducing the adjacent probe amplitude overlap from 0.50 to about 0.218 raises the projected RMS from about 1.08 to 1.64 radians. Circular recovery falls with dose while RMS saturates.
+Under random phase filling of disconnected components, projection and joint maximum likelihood both approach $`\pi\sqrt5/4`$ RMS radians at zero dose. Constant filling gives 0.05030 here. The connectivity bound is independent of amplitude overlap $`o`$ at fixed bridging. At small overlap, the high-dose boundary of the 90% plateau scales as $`\Theta(o^{-2})`$ for both methods by a Gaussian limit, with finer paired sweeps below. Unlike separate Gerchberg–Saxton reconstructions in [Fig. 4 of arXiv:2408.10590](https://arxiv.org/pdf/2408.10590#page=9), neither method averages separately wrapped images. Such averaging reduces the random variance by the snapshot count, an effect absent from a single joint fit. The common plateau in this example depends on how missing phases are assigned.
 
 The plateau height depends on the phase reference, missing-data convention and averaging. No universal dose threshold for arbitrary scanning geometries or reconstruction packages is asserted.
 

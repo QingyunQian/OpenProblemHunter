@@ -34,3 +34,22 @@ for x in [-.2,0,.2]:
     check(u-v>1.3)
     for z in [u,-u,v,-v]:
         check(abs((z*z-t*t-b*b-V*V)**2-4*t*t*b*b)<1e-11)
+
+from math import log,cosh,e
+def free(x,T,exact):
+    t=1+x
+    if not T:return 6*x*x-(sqrt((t+b)**2+V*V) if exact else t+b)
+    if exact:z=2*sum(cosh(sqrt(u*u+V*V)/T) for u in [t-b,t+b])
+    else:z=4*cosh(t/T)*cosh(b/T)
+    return 6*x*x-T*log(z)
+lower=12-1/.65-12/(1.3*e)
+check(lower>7)
+for T in (0,.25,.5,1.,2.):
+    prod=solve(T,False)
+    joint=solve(T,True)
+    def corr(x):return free(x,T,True)-free(x,T,False)
+    h=1.e-5
+    slope=(corr(prod+h)-corr(prod-h))/(2*h)
+    check(abs(slope-(force(prod,T,False)-force(prod,T,True)))<1e-8)
+    check(abs(prod-joint)<=abs(slope)/lower+1e-9)
+    print('T',T,'correlation slope at product minimum %.8f, strain error bound %.8f'%(slope,abs(slope)/lower))

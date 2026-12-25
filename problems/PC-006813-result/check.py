@@ -84,3 +84,14 @@ for alpha,f in [(.5,.05),(.5,.2),(.5,.5),(.2,.5),(.05,.5)]:
  print('beam split',alpha)
  for d in (.125,1,4,16,64):
   run(d,f)
+
+print('additional equal-fluence runs, 4800 trials, last column total information')
+for o in (.50,.40,.30,.218):
+ V=tuple(2*o*v for v in (.92,-.92,.38,-.38))
+ fit.cache_clear()
+ print('amplitude overlap',o)
+ for d in ((2,3,4,5,6,7,8,9,10,12,14) if o>=.4 else (6,8,10,12,14,16,18,20,22,24,26,28,32,36)):
+  run(d,.5,n=4800)
+floor=sum((p-truth[0])**2 for p in truth)/16
+for m in (1,4,16):
+ print('snapshots',m,'averaged principal phase RMS %.6f'%sqrt(15*pi**2/48/m+floor),'constant-fill RMS %.6f'%sqrt(floor))
