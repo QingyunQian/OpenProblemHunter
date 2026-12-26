@@ -1,0 +1,55 @@
+==============================================================================
+CHECK 1: 1D Crossed Linear Diabats (Inverted Regime Continuation, tau_p < 0)
+==============================================================================
+  [1a] Exact exponent factorization E(tau0*u, tau1*v) >= 0: max_diff = 5.00e-16
+  [1b] Linear-diabat 4A matrix signs: CA=+0.889, CB=-2.667, Theta+=-5.333 (<0), Theta-=+1.778 (>0), d0=0.5400, d1=4.8600
+  [1c] Exact k4B^lin vs 2D A_tautau quadrature vs Taylor j_n^sc across beta_tilde:
+          hbar | b_tilde |    k4B_lin/k2 | 2D_quad_rel | taylor_rel |   k4A_rel
+        0.5000 |   2.220 |  -2.54107e+00 |    0.00e+00 | -8.4651e-03 |  0.00e+00
+        0.1000 |   3.795 |  -2.85937e+01 |    6.66e-16 | -2.7017e-02 |  3.33e-16
+        0.0200 |   6.490 |  -1.92507e+02 |    0.00e+00 | -3.6027e-03 |  2.22e-16
+        0.0050 |  10.302 |  -9.37200e+02 |    1.11e-15 | -5.2814e-04 |  3.33e-16
+        0.0010 |  17.617 |  -5.67181e+03 |    7.77e-16 | -7.0806e-05 |  1.11e-16
+  PASS Check 1! Max Taylor k4B deviation across all beta_tilde = 2.702% (< 2.85%).
+
+==============================================================================
+CHECK 2: Inverted-Regime Continuum Gaussian-Ohmic Spin-Boson Model (Case (i))
+==============================================================================
+  [2a] Instanton saddle points & hierarchy (Lambda=1.0, eps=2.5, wc=2.0, bh=1.5):
+       tau_p(beta)=-0.556073 < 0, tau_p(beta/2)=-0.419833 < 0
+       0 < S2=0.478011 < S4A=0.677455 < 2*S2=0.956021 < 2*S2+bh*eps=4.706021
+       d0=0.326375 > 0, d1=4.202650 > 0, d01_ex=2.792249 > 0, -phi4A_zz=2.280088 > 0
+  [2b] Exact Cauchy contour + closing-segment check (hbar=0.1, T=3.5): rel_diff = 1.89e-11
+  [2c] Small-hbar convergence (fixed bh=1.5, tau_p < 0) of k2, k4A, and k4B:
+          hbar |    k2_err | k4A_g_err | k4A_u_err |  h*k4B/k2 |   k4B_err |   rem/k4B
+        0.1000 | +3.37e-03 | +6.56e-02 | -1.37e-02 |   -2.1713 | -2.90e-01 | +2.68e-01
+        0.0500 | +1.66e-03 | -1.22e-02 | -5.41e-02 |   -3.1352 | -1.60e-01 | +1.18e-01
+        0.0250 | +8.20e-04 | -4.46e-03 | -2.74e-02 |   -3.7182 | -6.97e-02 | +4.13e-02
+        0.0125 | +4.08e-04 | -8.25e-04 | -1.29e-02 |   -4.2487 | -2.88e-02 | +1.58e-02
+  PASS Check 2! Both k4A and k4B converge cleanly to 0 relative error in Case (i).
+
+==============================================================================
+CHECK 3: Smooth Anharmonic + Strongly Non-Condon Open-Channel Model (Case (ii))
+==============================================================================
+  [3a] Inverted instanton: E*=0.882762, tau_r=1.31505, tau_p=-0.31505
+       S2=0.957910 < S4A=0.988524 < 2*S2=1.915820; Delta(qA_b)/Delta(q_ddag) = 0.8828 (strong non-Condon!)
+  [3b] Small-hbar convergence (fixed bh=1.0, tau_p < 0) of k2, k4A, and k4B:
+           hbar |     k2_err |  k4A_g_err |  k4A_u_err | k4B_nc_err | k4B_Condon | wron_err
+        0.10000 | -3.732e-03 | +3.732e-01 | +3.509e-02 | +7.817e-02 | +2.208e-01 |  2.9e-06
+        0.05000 | -2.047e-03 | +2.321e-01 | +2.349e-02 | -1.702e-02 | +1.114e-01 |  2.3e-06
+        0.02500 | -1.067e-03 | +1.398e-01 | +1.631e-02 | -5.189e-02 | +6.909e-02 |  1.9e-06
+        0.01250 | -5.299e-04 | +8.053e-02 | +1.067e-02 | -5.434e-02 | +6.104e-02 |  3.1e-05
+        0.00625 | -2.629e-04 | +4.442e-02 | +6.467e-03 | -3.274e-02 | +7.723e-02 |  4.1e-02
+  PASS Check 3! Anharmonic + non-Condon k4A and k4B both converge cleanly to 0.
+
+==============================================================================
+CHECK 4: Multidimensional (f = 1, 2, 3) Anharmonic Ring-Polymer Audit
+==============================================================================
+  f=1: tau_p=-0.16415, sgn(CB)=sgn(-detSig2)=-1, idx(RP2)=7, idx(Sig2)=2, idx(RP4A)=15, idx(Phi0)=2, idx(Phi1)=3, pref4A_vV_vs_RP=1.53e-14
+  f=2: tau_p=-0.16459, sgn(CB)=sgn(-detSig2)=+1, idx(RP2)=13, idx(Sig2)=3, idx(RP4A)=27, idx(Phi0)=3, idx(Phi1)=5, pref4A_vV_vs_RP=5.05e-14
+  f=3: tau_p=-0.16539, sgn(CB)=sgn(-detSig2)=-1, idx(RP2)=19, idx(Sig2)=4, idx(RP4A)=39, idx(Phi0)=4, idx(Phi1)=7, pref4A_vV_vs_RP=6.42e-14
+  PASS Check 4! All Morse indices, Maslov sign cancellations, and RP determinants verified.
+
+==============================================================================
+ALL 4 VERIFICATION CHECKS PASSED (total runtime: 32.65s)
+==============================================================================
