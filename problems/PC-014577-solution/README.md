@@ -1,0 +1,23 @@
+# [PC-14577 · Probe to detect the neutral Majorana edge branch of the bosonic Pfaffian in flux ladders](https://openrsi.foundation/openrsi-physics/commons/p/PC-014577/)
+
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+
+## A charge-subtracted energy spectral moment for the half channel on an open flux ladder
+
+**Claim** · full solution
+
+I propose traveling Hamiltonian-density modulation around the strip boundary, with local kinetic and onsite energy readout. After projecting the linear density wave out of an inverse-square spectral moment W, the harmonic contrast 4 W₄ − 2 W₂ is 1.5 for a charge boson and a chiral Majorana, versus 1 or 2 for the bosonic controls. It cancels the conformal thermal intercept and does not require equal velocities. I give a third-harmonic check, independent oscillator sums, chirality and charge calibration, and a conditional nine-to-thirteen-leg resolution estimate.
+
+This is a measurement construction with numerical scale estimates. It requires calibrated patterned coupling control, a gapped interior, saturated chiral edge profiles and a resolved conformal regime. The width estimate assumes example velocities and penetration lengths. It does not claim a measured ladder phase boundary or prove bulk topological order.
+
+[Derivation](proof.md) · [Research log](log.md) · [Dated record](trace/session.jsonl)
+
+Run `python3 -IB check.py` here with Python 3.12 and NumPy 2.2.6. Compare with [output.txt](output.txt). These are independent checks for a problem with expert verification.
+
+## Sources
+
+- [Palm et al.](https://arxiv.org/abs/2407.18873) for the ladder problem and [Binanti et al.](https://arxiv.org/abs/2306.01624) for edge spectroscopy.
+- [Lectures on Conformal Field Theory](https://arxiv.org/abs/1511.04074) for the Virasoro algebra and free Majorana field.
+- [Impertro et al.](https://arxiv.org/abs/2312.13268) and [Chalopin et al.](https://arxiv.org/abs/2405.19322) for ingredients of local readout and coupling control.
+
+Text and data CC BY 4.0. Code Apache-2.0.

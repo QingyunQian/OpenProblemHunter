@@ -1,0 +1,28 @@
+B 0.0 m times moment 0.2500000 0.6666667 1.2500000 inferred c 1.0
+BF 0.0 m times moment 0.3750000 1.0000000 1.8750000 inferred c 1.5
+BB 0.0 m times moment 0.5000000 1.3333333 2.5000000 inferred c 2.0
+B 0.42 m times moment 1.2453687 1.6620354 2.2453687 inferred c 1.0
+BF 0.42 m times moment 3.7807404 4.4057404 5.2807404 inferred c 1.5
+BB 0.42 m times moment 5.1161122 5.9494455 7.1161122 inferred c 2.0
+width 6 perimeter 82 unit, lowest probe, highest probe 0.026818 0.053637 0.183898
+xi 1.4 mass/unit 0.41935 pass False
+xi 2.0 mass/unit 1.22431 pass False
+width 7 perimeter 84 unit, lowest probe, highest probe 0.026180 0.052360 0.179520
+xi 1.4 mass/unit 0.21030 pass False
+xi 2.0 mass/unit 0.76069 pass False
+width 8 perimeter 86 unit, lowest probe, highest probe 0.025571 0.051142 0.175345
+xi 1.4 mass/unit 0.10540 pass False
+xi 2.0 mass/unit 0.47237 pass False
+width 9 perimeter 88 unit, lowest probe, highest probe 0.024990 0.049980 0.171360
+xi 1.4 mass/unit 0.05280 pass True
+xi 2.0 mass/unit 0.29317 pass False
+width 11 perimeter 92 unit, lowest probe, highest probe 0.023903 0.047807 0.163909
+xi 1.4 mass/unit 0.01323 pass True
+xi 2.0 mass/unit 0.11275 pass False
+width 13 perimeter 96 unit, lowest probe, highest probe 0.022907 0.045815 0.157080
+xi 1.4 mass/unit 0.00331 pass True
+xi 2.0 mass/unit 0.04328 pass True
+neutral frequency Hz, transition probability, binomial stderr at 4000 shots 47.8068 0.0317207 0.00277103
+moment error, c stderr 0.01 0.044721
+moment error, c stderr 0.015 0.067082
+moment error, c stderr 0.02 0.089443
