@@ -1,0 +1,6 @@
+Haar half radius > 17/100; min weight 1045334247152178
+column representatives 2287 of 65534
+steps 4 count 2023
+steps 5 count 263
+steps 6 count 1
+structured half radius < 1/6
