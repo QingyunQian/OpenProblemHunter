@@ -10,7 +10,7 @@ Use the global case $`L=\lambda=1`$, with $`L`$ restored in the mass by
 q=e^{-i\pi\delta},\qquad Q=q^2 .
 ```
 
-Assume nonintegral weights, initially $`0<\Re\delta<2`$. I give the mode condition for the conical case at the end. All normalization factors below refer to a canonically normalized bulk scalar in unit radius. The input on the CFT side is the free, generalized-free-field module of the scalar, including its global descendants and their symmetric products. This is the scalar content in the prescription of [Cotler–Strominger, ``4–5](https://arxiv.org/pdf/2302.00632) continued to boundary dimension two. An unspecified interacting gravity CFT is not determined by a one-particle mass.
+Assume nonintegral weights, initially $`0<\Re\delta<2`$. I give the mode condition for the conical case at the end. All normalization factors below refer to a canonically normalized bulk scalar in unit radius. The input on the CFT side is the free, generalized-free-field module of the scalar, including its global descendants and their symmetric products. This is the scalar content in the prescription of [Cotler–Strominger, Sections 4–5](https://arxiv.org/pdf/2302.00632) continued to boundary dimension two. An unspecified interacting gravity CFT is not determined by a one-particle mass.
 
 ## 1. The map on two circles
 
@@ -207,18 +207,38 @@ In global coordinates let $`B_+`$ and $`C_+`$ be the coefficients of $`e^{-\delt
 
 For example at large opposite times $`\gamma\sim i\log(e^{2|t_{\rm gl}|}s_+)`$ in the first mixed ordering, while on the same end $`\gamma\sim\pi+i\log(e^{2|t_{\rm gl}|}s_-)`$. The shadow terms follow by $`\mu\mapsto-\mu`$. Multiplying the fields by a common factor whose square is $`e^{i\pi\delta}/B`$ gives exactly (30), (31) of Fujiki et al. at the two equators for their displayed order.
 
-Here is an explicit realization of those **ordered** equatorial insertions on the doubled state. Use (5) and the cylinder operator
+Here is a convenient realization of the **ordered $`\delta`$ kernels** on the doubled state. It keeps the phases of the static modes in mixed contractions. Put $`s=\sqrt{1-Q}`$ and use (5) to write
 
 ```math
-\mathcal V(u,\varphi)=\sum_i b_{ab}\left[
- e^{-E_i u+im\varphi}a_i+e^{E_i u-im\varphi}a_i^\sharp
-\right] .
+\mathcal B(u,\varphi)=\frac{2^\delta}{s}
+\sum_i d_i C_{np}\left[
+q_i e^{-E_i u-im\varphi}a_i+e^{E_i u+im\varphi}a_i^\sharp
+\right].
 \tag{14}
 ```
 
-Take the two insertions to be $`2^\delta\sqrt B`$ times (14) at $`u=0,-i\pi`$, using positive real separation of the first operator from the second before continuation. Its contractions are (1). Separating the two ends by $`+i\pi`$ or $`-i\pi`$ gives $`q`$ or $`q^{-1}`$ and the angle shift, precisely (13). At equal $`u`$ the kernel is $`[2(1-\cos\theta)]^{-\delta}`$. The specified branch means continuation from $`\Re(u_1-u_2)>0`$ with the order kept. These formulas concern the separated kernels or their ordered limits. They do not require a literal restriction of contact distributions to a submanifold. The continuation over the open half-circle gives the sine kernel (23) with its specified ordering. No periodic identification of different Wightman sheets is assumed.
+Use $`u=0,-i\pi`$ for the two ends and start at positive real separation of the first operator from the second. Since $`q_i(d_i C_{np})^2/s^2=B b_{ab}^2`$, contractions give (1) times $`4^\delta B`$. A separation $`+i\pi`$ or $`-i\pi`$ gives $`q`$ or $`q^{-1}`$ and the angle shift, precisely (13). At equal $`u`$ the kernel is $`4^\delta B[2(1-\cos\theta)]^{-\delta}`$. These formulas concern the separated kernels or their ordered limits. They do not require a literal restriction of contact distributions to a submanifold. The continuation over the open half-circle gives the sine kernel (23) with its specified ordering. No periodic identification of different Wightman sheets is assumed.
 
-This construction implements folding. In finite mode notation a half-cylinder amplitude is a matrix $`K_{ab}`$ made into a vector $`\sum K_{ab}|a\rangle|b\rangle`$. Acting with $`X\otimes Y`$ corresponds to $`XKY^{\mathsf t}`$. Inserting two ordered fields during the evolution uses an ordered product of matrices. In (14) the operators use **both** factors through (5). It is incorrect to infer from the two ket indices that extrapolation at the two different times gives a commuting pair.
+For a check with a bulk leg use
+
+```math
+\langle\mathcal B(0,\varphi)\Phi_N(T,r,\varphi')\rangle
+=2^\delta B\sum_i\frac{b_{ab}^2}{C_{np}}e^{-E_i T-im\theta}R_i(r)
+=B(\alpha\sinh T-r\cos\theta)^{-\delta}
+```
+
+initially at large positive $`T`$. The last identity follows by expanding the right side as in (8). More explicitly, write it as
+
+```math
+2^\delta B\,e^{-\delta T}
+[\alpha(1-e^{-2T})-2r e^{-T}\cos\theta]^{-\delta}.
+```
+
+It solves the bulk equation, either directly or by extrapolating (10). The regular radial solution is unique. The leading $`r^n`$ coefficient of harmonic $`m`$ at level $`n+2p`$ after removing $`2^\delta B`$ is $`(\delta)_{n+p}/(n!\,p!)=b_{ab}^2/C_{np}`$, proving the identity. At $`r=0`$ this reduces to $`B(\sinh T)^{-\delta}`$. The phase in (14) matters for this normalization even though one could reciprocally rescale the two coefficients without affecting the purely boundary kernel.
+
+This is a representation of ordered analytic kernels in one weight, not a claim that $`\mathcal B`$ is a real-field operator in the finite mode algebra. The physical extrapolate fields, their adjoints and contact terms are defined by taking the boundary coefficients of the **summed** Wightman distributions. The algebra isomorphism (2) concerns finite mode polynomials. There is no common ordinary domain of convergence of both terms in (7). One cannot commute the terms first and then apply the same analytic continuation to both orders. The physical field algebra is recovered by Wightman reconstruction after taking the prescribed boundary values separately.
+
+This construction implements folding. In finite mode notation a half-cylinder amplitude is a matrix $`K_{ab}`$ made into a vector $`\sum K_{ab}|a\rangle|b\rangle`$. Acting with $`X\otimes Y`$ corresponds to $`XKY^{\mathsf t}`$. Inserting two ordered fields during the evolution uses an ordered product of matrices. In (14) the modes use **both** factors through (5). It is incorrect to infer from the two ket indices that extrapolation at the two different times gives a commuting pair.
 
 ## 5. Two conjugations and a no-go theorem
 
@@ -290,7 +310,7 @@ The global dictionary (1)–(14) and the obstruction (16) address the common fre
 
 ## Reproduction
 
-[check.py](check.py) checks three masses using 65-digit arithmetic. It substitutes the radial waves in the equation, checks the residues and their boundary coefficients, sums (8) through level 21, compares both patch kernels with the Euclidean function, checks KMS and the transformed vacuum covariance, evaluates both ordered cylinder separations, and independently compares the global Darboux and Legendre multipliers. These finite evaluations test the signs and normalizations. The continuation and the algebraic obstruction are proved above.
+[check.py](check.py) checks three masses using 65-digit arithmetic. It substitutes the radial waves in the equation, checks the residues and their boundary coefficients, sums (8) through level 21, compares both patch kernels with the Euclidean function, checks KMS and the transformed vacuum covariance, evaluates the mixed bulk-boundary kernel through level 23 at two radii, tests both ordered cylinder separations, and independently compares the global Darboux and Legendre multipliers. These finite evaluations test the signs and normalizations. The continuation and the algebraic obstruction are proved above.
 
 ## Contributor
 

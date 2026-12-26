@@ -208,7 +208,7 @@ Y_R=X\cup U^{-1}
 \tag{14}
 ```
 
-In the last formula extend the column heights by zero. The first $`M`$ letters are precisely $`u_i^{-1}`$. This is the shifted Weyl specialization of the Wilson line. In the closed, fixed-source calculation this replaces one cap's character once, independent of replica index. It is consistent with the solid-torus interpretation of the discrete holonomy in [Wong `6.1](https://arxiv.org/pdf/2607.03526). Equation (14) alone does not dictate how to open the Wilson line. Even the padded empty diagram changes the alphabet to $`q^{-M}X`$, which can absorb a shift of the area on a single sphere. This shift cannot be moved between an area Hamiltonian and a trace while preserving all replicas without specifying what is held fixed.
+In the last formula extend the column heights by zero. The first $`M`$ letters are precisely $`u_i^{-1}`$. This is the shifted Weyl specialization of the Wilson line. In the closed, fixed-source calculation this replaces one cap's character once, independent of replica index. It is consistent with the solid-torus interpretation of the discrete holonomy in [Wong Section 6.1](https://arxiv.org/pdf/2607.03526). Equation (14) alone does not dictate how to open the Wilson line. Even the padded empty diagram changes the alphabet to $`q^{-M}X`$, which can absorb a shift of the area on a single sphere. This shift cannot be moved between an area Hamiltonian and a trace while preserving all replicas without specifying what is held fixed.
 
 Several convention checks are helpful.
 

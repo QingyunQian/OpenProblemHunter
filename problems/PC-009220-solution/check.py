@@ -104,6 +104,22 @@ def past_to_future():
                   *mp.binomial(ell+i,i)/(i+1-delta) for i in range(ell+1)))
 
 
+def mixed():
+    B = j/(4*pi*sinh(pi*mu))
+    theta,T = mp.mpf('1.19'),mp.mpf('4.36')
+    for r in [mp.mpf(0),mp.mpf('.41')]:
+        def term(n,p):
+            E = delta+n+2*p
+            C = rf(delta,p)/rf(n+1,p)
+            D2 = j*residue(n,p)/(2*pi)
+            q_i = exp(-j*pi*E)
+            check(q_i*D2*C*C/(1-Q), B*rf(delta,n+p)*rf(delta,p)/(fac(n+p)*fac(p)))
+            return ((2*cos(n*theta) if n else 1)*q_i*D2*C/(1-Q)
+                    *exp(-E*T)*radial(n,p,r))
+        v = 2**delta*mp.fsum(term(n,p) for n in range(24) for p in range((23-n)//2+1))
+        check(v,B*(sqrt(1-r*r)*sinh(T)-r*cos(theta))**(-delta),'1e-32')
+
+
 def boundary():
     # Relative normalization for one static residue at either end.
     B = j/(4*pi*sinh(pi*mu))
@@ -136,5 +152,6 @@ for mass in ['.83','1.135','1.8']:
     err = static()
     past_to_future()
     boundary()
-    print('mL',mass,'radial, KMS, two patches, cylinder, CCR, global OK')
+    mixed()
+    print('mL',mass,'radial, KMS, two patches, mixed, cylinder, CCR, global OK')
     print('  QNM sum absolute error below 1e-33')

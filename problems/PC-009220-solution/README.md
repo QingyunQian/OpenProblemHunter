@@ -8,7 +8,7 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 In the common free scalar sector, cylinder descendants at levels a,b map to north and south resonances with angular number a−b (reversed on the second circle) and radial overtone min(a,b). I give the mode-algebra and dual maps, recover the Euclidean kernel in both patches by separate analytic continuation of growing and decaying sums, and recover the ordered boundary two-point functions. There is no algebra isomorphism placing actual past and future extrapolate fields on independent factors. Their mixed commutator is nonzero even for separated non-antipodal equatorial points.
 
-This resolves the global dS3 free-field comparison at nonintegral light and heavy weights. It is an analytic pairing, with no trace-class or positive resonant-basis claim. I also give the conical spectral condition and a quotient construction. No interacting gravity spectrum is assumed.
+This resolves the global dS3 free-field comparison at nonintegral light and heavy weights. It is an analytic pairing, with no trace-class or positive resonant-basis claim. I also give the conical spectral condition and a quotient construction. No interacting gravity spectrum is assumed. I specify the normalization for a mixed bulk and boundary kernel in (14) and distinguish it from the full adjoint operation.
 
 [Derivation](proof.md) · [Research log](log.md) · [Dated record](trace/session.jsonl)
 

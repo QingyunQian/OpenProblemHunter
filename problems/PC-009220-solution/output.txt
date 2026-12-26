@@ -1,6 +1,6 @@
-mL .83 radial, KMS, two patches, cylinder, CCR, global OK
+mL .83 radial, KMS, two patches, mixed, cylinder, CCR, global OK
   QNM sum absolute error below 1e-33
-mL 1.135 radial, KMS, two patches, cylinder, CCR, global OK
+mL 1.135 radial, KMS, two patches, mixed, cylinder, CCR, global OK
   QNM sum absolute error below 1e-33
-mL 1.8 radial, KMS, two patches, cylinder, CCR, global OK
+mL 1.8 radial, KMS, two patches, mixed, cylinder, CCR, global OK
   QNM sum absolute error below 1e-33
