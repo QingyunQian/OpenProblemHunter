@@ -1,0 +1,24 @@
+=== PC-90980 Independent Verification Suite ===
+[1/7] Checking exact closed-form p=1 witness and projection cancellation...
+      PASS: exact p=1 projections vanish identically on R; ||sigma_+||_TV = 6 (T_1(2)=2).
+[2/7] Checking Lemma 2 (Hermite-Genocchi & sinc^p slice Fourier transform)...
+      PASS: Lemma 2 identity (3) verified to < 1e-30 for p=1,3,5,7.
+[3/7] Checking Lemma 3 (Laguerre Laplace transform & self-contained bound)...
+      PASS: Lemma 3 verified to < 1e-25; max |L_{p-1}^1| / (p^(3/2) e^(lam/2)) = 1.000000 <= 1.
+[4/7] Checking Lemma 4 (exact Fourier-Laplace identities (8) and (9))...
+      PASS: Lemma 4 identities (8) and (9) verified to < 1e-14 for p=1,3,5.
+[5/7] Checking Lemma 5 (generating function (12), Poisson bound, and universal bound (11))...
+      PASS: Lemma 5 verified; max Re(...)/L = 0.497487 <= 0.5, max |Psi_p|/bound = 0.638957 <= 1.
+[6/7] Checking Lemma 6 numerical inequalities and final constant 1200...
+      PASS: Lemma 6 constants verified (c_tail=0.7326, c_planch=730.29, I_s=1.5783);
+            proved lower rate at p=901 is 0.25542637 > 0.25448376599 (proposer grid), at p=100001 is 0.26776431 -> 0.26794919.
+[7/7] Checking exact discrete q-binomial witnesses (exact integer Laurent projection verification)...
+      p= 1 M= 4: ALL  2 projections EXACTLY ZERO | max|v|=1.2500 <= 1.5 | TV/T_p(2)=2.0000 | H >= 4.000000e-01
+      p= 3 M=12: ALL  4 projections EXACTLY ZERO | max|v|=1.2778 <= 1.5 | TV/T_p(2)=1.6539 | H >= 4.545224e-02
+      p= 5 M=20: ALL  6 projections EXACTLY ZERO | max|v|=1.2900 <= 1.5 | TV/T_p(2)=1.4890 | H >= 3.703637e-03
+      p= 7 M=28: ALL  8 projections EXACTLY ZERO | max|v|=1.2959 <= 1.5 | TV/T_p(2)=1.4315 | H >= 2.770559e-04
+      p= 9 M=36: ALL 10 projections EXACTLY ZERO | max|v|=1.2994 <= 1.5 | TV/T_p(2)=1.4097 | H >= 2.020215e-05
+      p=11 M=44: ALL 12 projections EXACTLY ZERO | max|v|=1.3017 <= 1.5 | TV/T_p(2)=1.4411 | H >= 1.418859e-06
+      Single-node discrete TV (s in [1,3]): p=1:2.524, p=3:3.796, p=5:4.052, p=7:4.283, p=9:4.494, p=11:4.686, p=13:4.860, p=15:5.021
+      PASS: All exact discrete witnesses and single-node TV checks passed.
+=== ALL 7 VERIFICATION SUITES PASSED in 8.00s ===
