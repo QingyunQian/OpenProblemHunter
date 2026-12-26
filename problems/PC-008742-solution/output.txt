@@ -1,0 +1,3 @@
+PASS Gauss curvature, STCMC, area, dipole, umbilicity
+PASS expansion through order four, zero quadratic dipole
+PASS Bondi coefficient and translation normalization
