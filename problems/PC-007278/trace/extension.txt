@@ -1,0 +1,16 @@
+spaces by dimension [(1, 104), (2, 98), (3, 20), (4, 1)] bases 58
+unusable Alice lines 93
+patterns (active, residual), balanced, products
+(1, 1) 263 141 7
+(2, 0) 384 171 13
+(2, 1) 2514 937 39
+(3, 0) 2196 900 41
+(3, 1) 1870 296 96
+(4, 0) 1673 277 193
+(4, 1) 330 10 71
+(5, 0) 341 10 206
+distinct candidates 225
+discarded by tight rank [(34, 1), (35, 2), (36, 4), (37, 12), (38, 19), (39, 19), (40, 19), (41, 29), (42, 6)]
+active inputs, nonempty residual, classes [((1, 0), 1), ((2, 0), 4), ((3, 0), 20), ((4, 0), 51), ((4, 1), 4), ((5, 0), 35)]
+scenario 5 3 3 2 rank 43 classes 115 facets 125672490
+representatives sha256 525ca3d3f68bf0c1c10fce4ded310d27712aef4554454c8a615d7fbdb524f2e3
