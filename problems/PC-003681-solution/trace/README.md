@@ -1,6 +1,6 @@
 # PC-3681 · Dated research record
 
-The times below are UTC on 2026-12-26. This is a redacted problem-specific research record from a shared Codex session. It records searches, approaches, the proof and checks. Unrelated tasks, private material and machine connection details are omitted. An experimental optional numerical check could not be run. Its unverified source is omitted and no result relies on it.
+The times below are UTC on 2026-12-26. This is a redacted problem-specific research record from a shared Codex session. It records searches, approaches, the proof and checks. Unrelated tasks, private material and machine connection details are omitted. The optional program was first run after the analytic submission, as recorded below.
 
 - **12:56:51** · Read [the official statement](https://openrsi.foundation/openrsi-physics/commons/p/PC-003681/). The requested output is a projector transformation, which requires the trace metric as well as unitary recoupling.
 - **12:57:25–12:57:28** · Searched all GitHub issue states for PC-3681 and PC-003681. No prior issue was found. Looked up [Mehta et al.](https://arxiv.org/abs/2210.07272), [the gate matrices](https://arxiv.org/abs/2605.04016) and [the associator work](https://arxiv.org/abs/2610.08044). Searched for SO(N) vector, 3 by 3 Racah crossing, USp and WZW-level formulas.
@@ -12,6 +12,7 @@ The times below are UTC on 2026-12-26. This is a redacted problem-specific resea
 - **13:24:08–13:24:15** · Searched for vector braid eigenvalues and consulted [Tuba and Wenzl](https://arxiv.org/abs/math/0301142) to check the generic three-channel algebra used for the sign-continuation argument.
 - **13:26–13:27** · Prepared the full analytic argument and requested a separate proof review. The checks included the fundamental row and comparison of the exterior square of SU(4) with the SO(6) vector. A second attempt to connect to run the optional check ended with a transport failure.
 - **13:28–13:30** · Clarified the symplectic bending signs explicitly by contracting the two dual legs. Reviewed the vacuum norm on multiplicity spaces and added an independent symplectic level-two example. Read the open status and absence of community solutions in the [official problem data](https://github.com/OpenRSI-Foundation/openrsi-physics/blob/aa78b8715ea84006ff0a089a178258d016974acd/data/commons/p/184.json). A fresh all-state issue search at 13:30:22 returned no matches.
+- **13:35–13:36** · After remote connectivity returned, a follow-up Codex session ran the previously prepared numerical program. Both the vector and polynomial checks and the adjoint path calculation passed. Added explicit comparisons with the USp(4) level-two lower block, SU(3) level-two formula, level-three vacuum row and three expected matrix orders. Reran the tests on one CPU thread and saved [the output](../output.txt). No changes to the mathematical argument.
 
 The [proof](../proof.md) gives the equations, examples and analytic verification. The [method log](../log.md) locates the consistency tests.
 
