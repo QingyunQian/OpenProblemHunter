@@ -1,0 +1,6 @@
+vertices 5 edges 5 labels [5, 3, 0, 3, 5] mask pairs 64 passed
+vertices 7 edges 10 labels [9, 13, 15, 4, 11, 2, 6] mask pairs 256 passed
+vertices 6 edges 6 labels [0, 0, 0, 0, 0, 0] mask pairs 64 passed
+cyclic dimension 3 projector orbit rank 9
+cyclic dimension 6 projector orbit rank 36
+cyclic dimension 4 projector orbit rank 16
