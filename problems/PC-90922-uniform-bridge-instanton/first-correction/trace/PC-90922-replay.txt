@@ -1,0 +1,67 @@
+=========================================================================
+PC-90922 Independent Verification Suite (2N-Time Uniform Bridge Instanton)
+=========================================================================
+
+=== CHECK 1: Verification of Assumptions (i)-(v) on D = [-0.15, +0.15]^2 ===
+  x_RP = 1.29344732, V_RP = 0.83650299
+  Slopes: gR=1.2934 > gB1=0.5366 > gB2=-0.2078 > gP=-2.2038
+  (i)  min_D inf V_Bj = 0.567532 > E_max + delta_E = 0.500000 (PASS)
+  (ii) V_P strictly repulsive & convex, V_P_inf = -1.0 < -delta_P = -0.25 (PASS)
+  (iii) min tau_R = 3.985293 > 0, min tau_P = 1.523768 > 0 (PASS)
+  (iv) All 4 faces visited: [(), (1,), (1, 2), (2,)]; E_inst in [0.042368, 0.043388] < E_max=0.35 (PASS)
+  (v)  min_D lambda_min([H/H_u]) = 0.297033 > 0 (PASS)
+
+=== CHECK 2: Exact Singularity Cancellation (L(v) Theorem) & Face Reductions ===
+  HH (I=()    ): pr0=0.00195826, halving-ratio=1.9988 (~2.0 => C^1, zero sqrt(tau) singularity)
+  LH (I=(1,)  ): pr0=0.00198242, halving-ratio=1.9996 (~2.0 => C^1, zero sqrt(tau) singularity)
+  HL (I=(2,)  ): pr0=0.00214637, halving-ratio=1.9935 (~2.0 => C^1, zero sqrt(tau) singularity)
+  LL (I=(1, 2)): pr0=0.00205582 (interior face)
+  Direct raw [H/H_u](tau->0+) vs grad^2_v phi_2(0) max diff = 1.620e-08 (PASS)
+  High-bridge prefactor match |pr_HH - pr_2state|/pr_2state = 0.000e+00; k_U/k_HB(hb=1e-4) = 0.979394 (PASS)
+  Low-bridge reduction k_U/k_LB(hb=5e-6) = 0.99997926 (PASS)
+  Mixed-face I={1} reduction vs standalone N=1: |dphi|=1.33e-15, |dpr|/pr=4.38e-16 (PASS)
+
+=== CHECK 3: Polar-FKG Moment Bound (Lemma 6.1) & Scaling Bound (Lemma 6.2) ===
+  12 randomized d=4 KKT trials: max E[||w||]/B1 = 0.7569 <= 1, max E[||w||^3]/B3 = 0.4636 <= 1, max Z(H/2)/(4 Z(H)) = 0.8147 <= 1 (PASS)
+
+=== CHECK 4: BVP Action Check, N=0 FGR Check, and Cutoff-Placement Remark ===
+  S_exp analytic vs direct BVP: diff = 1.085e-11 (PASS)
+  N=0 2-state FGR |k_inst/k_q - 1| for hb=[0.08..0.01]: [0.01083, 0.00531, 0.00263, 0.00131] (O(hbar), PASS)
+  Cutoff remark: E_inst(LL)=0.043388 > E_inst(2-st)=0.042368; tight E_max=0.0425: k_ref_tight/k_ref_full=0.4915 vs w(E_inst(LL))=0.6115 (PASS)
+
+=== CHECK 5: Full N=2 Uniform O(hbar^(1/2)) Sweep (Condon & Non-Condon, All 11 Regimes) ===
+  --- CONDON ---
+    HH (+0.15,+0.15)    | rel_err: [-0.2749 -0.1723 -0.0995 -0.0525 -0.0253] | |err|/sqrt(hb): [0.97 0.86 0.70 0.53 0.36]
+    LH (-0.15,+0.15)    | rel_err: [-0.2600 -0.1562 -0.0865 -0.0411 -0.0142] | |err|/sqrt(hb): [0.92 0.78 0.61 0.41 0.20]
+    HL (+0.15,-0.15)    | rel_err: [-0.2634 -0.1580 -0.0870 -0.0410 -0.0125] | |err|/sqrt(hb): [0.93 0.79 0.62 0.41 0.18]
+    LL (-0.15,-0.15)    | rel_err: [-0.3670 -0.2489 -0.1626 -0.1018 -0.0593] | |err|/sqrt(hb): [1.30 1.24 1.15 1.02 0.84]
+    CC ( 0.00, 0.00)    | rel_err: [-0.4232 -0.3196 -0.2369 -0.1733 -0.1254] | |err|/sqrt(hb): [1.50 1.60 1.68 1.73 1.77]
+    LC (-0.15, 0.00)    | rel_err: [-0.3207 -0.2068 -0.1244 -0.0666 -0.0286] | |err|/sqrt(hb): [1.13 1.03 0.88 0.67 0.41]
+    HC (+0.15, 0.00)    | rel_err: [-0.3595 -0.2568 -0.1788 -0.1226 -0.0836] | |err|/sqrt(hb): [1.27 1.28 1.26 1.23 1.18]
+    Scaled (+0.3,+0.3)  | rel_err: [-0.3318 -0.2490 -0.1837 -0.1339 -0.0967] | |err|/sqrt(hb): [1.17 1.24 1.30 1.34 1.37]
+    Scaled (-0.3,-0.3)  | rel_err: [-0.3846 -0.2820 -0.2050 -0.1478 -0.1059] | |err|/sqrt(hb): [1.36 1.41 1.45 1.48 1.50]
+    Scaled (+0.3,-0.3)  | rel_err: [-0.3197 -0.2350 -0.1711 -0.1235 -0.0886] | |err|/sqrt(hb): [1.13 1.18 1.21 1.23 1.25]
+    Scaled (-0.3,+0.3)  | rel_err: [-0.3162 -0.2322 -0.1688 -0.1218 -0.0873] | |err|/sqrt(hb): [1.12 1.16 1.19 1.22 1.23]
+  [CONDON] sup |k_U,direct/k_ref - 1| / sqrt(hbar) = 1.7740 < 2.0 (PASS)
+  --- NON-CONDON ---
+    HH (+0.15,+0.15)    | rel_err: [-0.2395 -0.1457 -0.0814 -0.0411 -0.0186] | |err|/sqrt(hb): [0.85 0.73 0.58 0.41 0.26]
+    LH (-0.15,+0.15)    | rel_err: [-0.2510 -0.1558 -0.0927 -0.0498 -0.0214] | |err|/sqrt(hb): [0.89 0.78 0.66 0.50 0.30]
+    HL (+0.15,-0.15)    | rel_err: [-0.2239 -0.1270 -0.0647 -0.0259 -0.0031] | |err|/sqrt(hb): [0.79 0.64 0.46 0.26 0.04]
+    LL (-0.15,-0.15)    | rel_err: [-0.3548 -0.2443 -0.1653 -0.1092 -0.0679] | |err|/sqrt(hb): [1.25 1.22 1.17 1.09 0.96]
+    CC ( 0.00, 0.00)    | rel_err: [-0.3872 -0.2886 -0.2121 -0.1542 -0.1113] | |err|/sqrt(hb): [1.37 1.44 1.50 1.54 1.57]
+    LC (-0.15, 0.00)    | rel_err: [-0.3190 -0.2138 -0.1381 -0.0826 -0.0421] | |err|/sqrt(hb): [1.13 1.07 0.98 0.83 0.60]
+    HC (+0.15, 0.00)    | rel_err: [-0.3335 -0.2386 -0.1680 -0.1174 -0.0820] | |err|/sqrt(hb): [1.18 1.19 1.19 1.17 1.16]
+    Scaled (+0.3,+0.3)  | rel_err: [-0.2956 -0.2194 -0.1608 -0.1167 -0.0841] | |err|/sqrt(hb): [1.05 1.10 1.14 1.17 1.19]
+    Scaled (-0.3,-0.3)  | rel_err: [-0.3616 -0.2614 -0.1882 -0.1350 -0.0965] | |err|/sqrt(hb): [1.28 1.31 1.33 1.35 1.36]
+    Scaled (+0.3,-0.3)  | rel_err: [-0.2811 -0.2035 -0.1467 -0.1053 -0.0753] | |err|/sqrt(hb): [0.99 1.02 1.04 1.05 1.06]
+    Scaled (-0.3,+0.3)  | rel_err: [-0.2938 -0.2125 -0.1531 -0.1099 -0.0786] | |err|/sqrt(hb): [1.04 1.06 1.08 1.10 1.11]
+  [NON-CONDON] sup |k_U,direct/k_ref - 1| / sqrt(hbar) = 1.5736 < 2.0 (PASS)
+
+=== CHECK 6: Sharpness of O(hbar^(1/2)) — Exact c_{1/2}(0) vs Quantum Extrapolation ===
+  CONDON    : exact c_{1/2}(0) = -1.882643 (P:-0.2508, phi:-1.6319), extrap = -1.881259, rel_diff = 0.073% (PASS)
+  NON-CONDON: exact c_{1/2}(0) = -1.659342 (P:-0.0275, phi:-1.6319), extrap = -1.657121, rel_diff = 0.134% (PASS)
+
+=== CHECK 7: N=3 (6-Time) Simultaneous Multi-Bridge Regularization & Positivity ===
+  N=3 simultaneous crossing: |pr0_3 - pr0_2|/pr0_2 = 0.00e+00, halving-ratio = 1.9983, lambda_min([H/H_u]_6x6) = 0.191389 > 0 (PASS)
+
+ALL 7 CHECKS PASSED SUCCESSFULLY in 40.46s.
