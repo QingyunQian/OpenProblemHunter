@@ -1,0 +1,8 @@
+quartic terms 21
+J 1/8
+PASS four ordinary nodes
+PASS Pham pivots (lexicographic, zero based) [0, 1, 2, 4, 5, 6, 8, 9, 10, 16, 17, 18, 20, 21, 22, 24, 25, 26, 32, 33, 34]
+degree-9 Jacobian-column rank 216
+PASS singular scheme degree-nine bound
+order 1 monomials 19 first term (0, 0, 0, 4) -9/128 - 9*I/128
+order 2 monomials 79 first term (0, 0, 0, 8) -81/1024 - 81*I/1024
