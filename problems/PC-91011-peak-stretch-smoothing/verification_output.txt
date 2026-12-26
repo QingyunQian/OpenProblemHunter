@@ -1,0 +1,23 @@
+========================================================================
+PART 1: EXACT SYMBOLIC VERIFICATION (SYMPY)
+========================================================================
+[PASS 1.1] A(F) = (cof(F^T F) + I)/(|F|_F^2 + 2) == P^{-1}/tr(P), tr(A) == 1 identically
+[PASS 1.2] Df J grad(theta) == tr(A(Df) D^2 f) on {det Df = 1} (symbolic=0, 20 rotated max err=7.55e-15)
+[PASS 1.3] Unconstrained (d_tau - L)(det Df) == b . grad(det Df) + c*(det Df - 1), exact invariance of {det Df = 1}
+[PASS 1.4] Exact angle equation: (d_tau - tr(A(Df) D^2)) theta == 0 identically
+[PASS 1.5] Pointwise peak coercivity: -(d_tau - L) F2 > 0 for all M >= 1 (3M^4-2M^2+3 >= 8/3)
+[PASS 1.6] Weighted Moser coercivity -R_p > 0 verified symbolically and for p = M_2^2 on M in [1, M_2] (M_2 up to 20)
+[PASS 1.7] General angle-functional identity d/dth[(Psi-iPsi')e^{-i th}] == -i(Psi+Psi'')e^{-i th} and 4|f_z|Re(|t_z|^2-mu t_z^2) == 2|f_z|<A grad th, grad th>
+[PASS 1.8] Poincare generating function identities, exposed-point bound (max ratio=5.603), & strong convexity of Phi(A) verified
+[PASS 1.9] Parabolic polynomial barrier (d_tau - tr(A D^2))(|x|^2 + 4 N tau)^N >= 2 N (|x|^2 + 4 N tau)^{N-1} verified
+
+========================================================================
+PART 2: NONLINEAR 2D PARABOLIC FLOW SIMULATIONS (NUMPY/SCIPY)
+========================================================================
+[PASS 2.1] Nonlinear multi-shear flow (lam=0.6): max Psi(th) err=1.44e-15, det err=7.10e-10, M_max: 2.7574 -> 2.6858 (monotone)
+[PASS 2.2] Spike melting (M_cap=1.60, tau=0.05): M_max 2.2525 -> 1.8464, Moser W2 ratio=3.3487e-02, ||f(tau)-f(0)||_inf=0.1815 (bound 2 M_2 sqrt(tau)=1.0074)
+[PASS 2.3] Large-rotation twist (|theta_max| = 3.50 > pi, lam=0.75, N=96): no singularity, max|det-1|=4.00e-05, M_max 3.8896 -> 3.8328
+
+========================================================================
+ALL VERIFICATION CHECKS PASSED (10.46s)
+========================================================================
