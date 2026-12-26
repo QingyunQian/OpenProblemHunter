@@ -1,0 +1,28 @@
+linear edge minimum spacing at nodes 0.0525942
+validated 3 30 1024 min h 0.0009765625 max F 37.531 max q 0.3430 max bound 0.3611
+p 3 30 xc [0.5 3.5] min circular order, A,B,omega [0.940401 0.027306 0.283419 0.100342]
+p 3 60 xc [0.5 3.5] min circular order, A,B,omega [0.984592 0.027306 0.272339 0.10033 ]
+p 3 30 50 2e-08 dx [1.123228] shift fidelity 0.9841742 normerr 4.031e-12
+p 3 30 200 2e-08 dx [1.048632] shift fidelity 0.9974744 normerr 3.362e-12
+p 3 30 1000 2e-08 dx [1.000943] shift fidelity 0.9999895 normerr 3.942e-12
+p 3 30 3000 2e-08 dx [1.000797] shift fidelity 0.9999987 normerr 4.010e-12
+p 3 30 200 2e-10 dx [1.048632] shift fidelity 0.9974744 normerr 2.132e-14
+p 3 60 200 2e-08 dx [1.050809] shift fidelity 0.9973677 normerr 3.347e-12
+linear edge minimum spacing at nodes 0.0549040
+validated 5 40 3158 min h 3.8146973e-06 max F 628.880 max q 0.7967 max bound 0.8092
+p 5 40 xc [0.5 3.  5.5] min circular order, A,B,omega [0.971537 0.001635 0.290945 0.03079 ]
+p 5 80 xc [0.5 3.  5.5] min circular order, A,B,omega [0.992755 0.001635 0.285608 0.03079 ]
+p 5 40 50 2e-08 dx [0.437617 1.033911] shift fidelity 0.9832408 normerr 6.618e-12
+p 5 40 200 2e-08 dx [0.432944 1.113978] shift fidelity 0.9606576 normerr 5.558e-12
+p 5 40 1000 2e-08 dx [0.489423 1.030799] shift fidelity 0.9970761 normerr 3.742e-12
+p 5 40 3000 2e-08 dx [0.494374 0.995091] shift fidelity 0.9998723 normerr 1.555e-11
+p 5 40 200 2e-10 dx [0.432944 1.113978] shift fidelity 0.9606576 normerr 3.153e-14
+p 5 80 200 2e-08 dx [0.434701 1.063695] shift fidelity 0.9826251 normerr 6.328e-12
+tau 1.000000 eta 0.000 formula(0) 0.1204748 direct 0.1204748
+tau 1.000000 eta 0.003 formula(0) 0.1204748 direct 0.1204672
+tau 2.720699 eta 0.000 formula(0) 1.0000000 direct 1.0000000
+tau 2.720699 eta 0.003 formula(0) 1.0000000 direct 0.9999994
+tau 5.000000 eta 0.000 formula(0) 0.8705139 direct 0.8705139
+tau 5.000000 eta 0.003 formula(0) 0.8705139 direct 0.8715784
+tau 10.000000 eta 0.000 formula(0) 0.9802142 direct 0.9802142
+tau 10.000000 eta 0.003 formula(0) 0.9802142 direct 0.9801737
