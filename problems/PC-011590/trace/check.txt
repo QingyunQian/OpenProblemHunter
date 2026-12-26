@@ -1,0 +1,20 @@
+central derivative agrees within 1e-6*(1+abs(derivative))
+matched means relRMS oracleRMS highCos
+0.58226 0.22637 0.97220
+0.10219 0.10209 0.99296
+wins 12 12 12
+minimum paired improvements 0.47392 0.11230 0.01865
+mismatch means relRMS oracleRMS highCos
+0.55076 0.20347 0.97701
+0.11055 0.10011 0.99327
+wins 12 12 12
+minimum paired improvements 0.43600 0.09209 0.01349
+no_damage means relRMS oracleRMS highCos
+0.04820 0.04812 0.99849
+0.86985 0.21044 0.98087
+wins 0 0 0
+minimum paired improvements -0.82980 -0.16802 -0.01917
+thinning mismatch [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 1.5, 1.5, 2.0, 2.0, 2.0]
+mean refit 0.11366 0.10038 0.99327
+thinning no_damage [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+mean refit 0.04820 0.04812 0.99849
