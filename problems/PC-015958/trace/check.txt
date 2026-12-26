@@ -1,0 +1,4 @@
+d=2 sorted=yes amplitudes=64 stabilizers=6 cuts=31 min=2 max=8 missing_edge_F=0.250000000
+d=3 sorted=yes amplitudes=729 stabilizers=6 cuts=31 min=3 max=27 missing_edge_F=0.111111111
+d=4 sorted=yes amplitudes=4096 stabilizers=6 cuts=31 min=4 max=64 missing_edge_F=0.062500000
+d=5 sorted=yes amplitudes=15625 stabilizers=6 cuts=31 min=5 max=125 missing_edge_F=0.040000000
