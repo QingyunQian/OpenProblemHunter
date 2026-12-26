@@ -1,0 +1,4 @@
+All 25 Pauli influence tests. Absent: [(0, 1), (1, 0), (2, 3), (3, 2)]
+Rectangles: 324
+Component histogram: [(8, 64), (16, 228), (32, 194)]
+Squared norm of the separating diagonal: 8
