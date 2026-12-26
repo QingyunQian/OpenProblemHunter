@@ -1,0 +1,6 @@
+d 3 r 3/1000 Gram bound 3.11e-05 polar bound 3.69e-11
+d 4 r 1/1000 Gram bound 7.97e-05 polar bound 6.8e-11
+d 5 r 3/10000 Gram bound 1.48e-09 polar bound 9.85e-11
+d 6 r 1/10000 Gram bound 4.13e-10 polar bound 1.5e-10
+d 7 r 3/50000 Gram bound 5.45e-08 polar bound 1.98e-10
+d 8 r 7/200000 Gram bound 3.31e-08 polar bound 2.58e-10
