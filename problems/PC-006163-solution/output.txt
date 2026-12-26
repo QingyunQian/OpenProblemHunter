@@ -1,0 +1,4 @@
+four-variable coordinate axes verified
+case 1 passed 57 parameter sets at n = 1,2,3,4,12,27
+case 2 passed 57 parameter sets at n = 1,2,3,4,12,27
+all exact checks passed
