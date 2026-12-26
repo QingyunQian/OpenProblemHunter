@@ -1,0 +1,5 @@
+proper ordered pairs by proof case [676, 1728, 576]
+scales, surviving binary intervals, lattice ordinates [6, 7, 8, 9] 32 38
+interpolation polynomial degree 37
+packet L2 norm on full square 0.451411667
+all checks passed
