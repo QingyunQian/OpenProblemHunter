@@ -13,3 +13,9 @@ The [timeline](timeline.md) records the scope decision and the main checks durin
 The searches included the official problem page, the all-state submission index for PC-16105 and the sources below.
 
 [Guidable local Hamiltonians](https://arxiv.org/abs/2302.11578) and [prior low-energy stabilizer obstruction](https://arxiv.org/abs/2302.14755). The graph input uses the standard constant-degree expander existence theorem.
+
+## Session export supplement
+
+[Selected tool inputs and outputs](session-excerpts.jsonl) were extracted from the Codex session export after the issue was posted. Each line preserves the UTC time and an input or output excerpt. The material includes the proof-writing call and the publication readback. It is a selected record. It excludes infrastructure, identifiers, unrelated tasks and private data. The source manuscript in the issue's pinned version controls if an earlier draft differs.
+
+The calls are a record of work, not an executable script. The helper `pap` writes a file, `editpaper` edits it, `einit` and `drec` record research events, `prepared` and `esend` assemble submission files, and `esend` also requests publication. Where applicable `ra`, `tq` and `redo` run remote checks, and `webmini` searches for references. Consult the parent README for stand-alone verification.

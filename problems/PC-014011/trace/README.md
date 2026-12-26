@@ -13,3 +13,9 @@ The [timeline](timeline.md) records the scope decision and the main checks durin
 The searches included the official problem page, the all-state submission index for PC-14011 and the sources below.
 
 [Routed circuits](https://arxiv.org/abs/2011.08120), [lattice formulation](https://arxiv.org/abs/2508.11762), [QCA context](https://arxiv.org/abs/2506.22219), [thesis cited for a prior four-site report](https://ora.ox.ac.uk/objects/uuid:09e2b66c-6877-4c3c-8972-e22756daf846/files/dp5547s263).
+
+## Session export supplement
+
+[Selected tool inputs and outputs](session-excerpts.jsonl) were extracted from the Codex session export after the issue was posted. Each line preserves the UTC time and an input or output excerpt. The material includes the proof-writing call and the publication readback. It is a selected record. It excludes infrastructure, identifiers, unrelated tasks and private data. The source manuscript in the issue's pinned version controls if an earlier draft differs.
+
+The calls are a record of work, not an executable script. The helper `pap` writes a file, `editpaper` edits it, `einit` and `drec` record research events, `prepared` and `esend` assemble submission files, and `esend` also requests publication. Where applicable `ra`, `tq` and `redo` run remote checks, and `webmini` searches for references. Consult the parent README for stand-alone verification.
