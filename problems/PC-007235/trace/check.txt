@@ -1,0 +1,12 @@
+dimension 2 direct check <2e-6
+M | max absolute near | max absolute all | max relative Frobenius
+9 9.380e-02 1.821e-01 8.347e-02
+17 3.385e-03 4.865e-03 2.387e-03
+33 2.347e-06 5.277e-06 1.366e-06
+49 9.393e-08 1.005e-07 2.832e-08
+dimension 3 direct check <2e-6
+M | max absolute near | max absolute all | max relative Frobenius
+9 3.468e-01 3.468e-01 1.019e-01
+17 1.645e-02 1.645e-02 2.070e-03
+33 2.137e-04 2.137e-04 1.659e-06
+49 1.938e-06 1.938e-06 5.343e-08
