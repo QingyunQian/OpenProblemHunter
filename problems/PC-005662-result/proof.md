@@ -1,8 +1,8 @@
 # A rank-one quantile degeneracy for elastic and Clifford circuits with a Pauli probe
 
-Degenerate rank-one comparison only. The random circuit matches Haar in averaged two-copy quantities. The many-component concentration problem for a chaotic local operator is open.
+**Partial result**. Degenerate rank-one comparison only. The random circuit matches Haar in averaged two-copy quantities. The many-component concentration problem for a chaotic local operator is open.
 
-For the chosen $`X_s X_t`$ each realization of either evolution has a single nonzero Schmidt value. Its one-point norm distribution has median one and zero width even with ballistic spread. This gives no bound when many Schmidt values are present. In the same elastic circuit $`X_u`$ alone already gives rank two after one collision and streaming across the cut. No local-operator chaos claim follows from a two-copy average.
+For the chosen $`X_s X_t`$ each realization of either evolution has a single nonzero Schmidt value. Its one-point norm distribution has median one and zero width even with ballistic spread. This gives no bound when many Schmidt values are present. For the alternative $`X_u`$ the rank is at most two at **all** times. One step gives rank two with both normalized component norms still one. Two steps already produce distinct opposite-side norms. The proof gives the two weights for arbitrary repeated encounters.
 
 ## Protocol and normalization
 
@@ -34,7 +34,21 @@ In both evolutions every realization gives one signed Pauli tensor. Each restric
 
 ## Dependence on the probe
 
-Writing $`\theta=\sqrt2`$, conjugating $`X_u`$ by the diagonal collision leaves a factor $`Z_t`$ on the left-moving track. Conditioned on $`v=0,1`$, the two operators on the right-moving track are $`X_u`$ and $`\cos\theta X_u\pm\sin\theta Y_u`$ respectively, with the sign set by conjugation convention. After one stream these tracks lie on opposite sides of the specified cut for a sufficiently long chain. The two conditional projectors dressed by $`Z_t`$ are orthogonal with normalized squared norm $`1/2`$. The right-hand Gram matrix has ones on the diagonal and $`\cos\theta`$ off diagonal. Hence the squared Schmidt weights are $`(1\pm\cos\theta)/2`$, both nonzero. This explicitly shows how special the one-atom example is. Already the first step distinguishes these two probes. No concentration statement about the resulting long-time many-component regime follows.
+Writing $`\theta=\sqrt2`$, conjugating $`X_u`$ by the diagonal collision leaves a factor $`Z_t`$ on the left-moving track. Conditioned on $`v=0,1`$, the two operators on the right-moving track are $`X_u`$ and $`\cos\theta X_u\pm\sin\theta Y_u`$ respectively, with the sign set by conjugation convention. After one stream these tracks lie on opposite sides of the specified cut for a sufficiently long chain. The two conditional projectors dressed by $`Z_t`$ are orthogonal with normalized squared norm $`1/2`$. The right-hand Gram matrix has ones on the diagonal and $`\cos\theta`$ off diagonal. Hence the squared Schmidt weights are $`(1\pm\cos\theta)/2`$, both nonzero. The right singular directions are the normalized sum and difference of two equatorial Paulis. Each normalized direction is itself an equatorial Pauli. Their partners are $`Z_t`$ and $`Z_t Z_v`$. All four therefore have operator norm one in the normalized Hilbert–Schmidt convention. The first step changes rank but leaves both norm distributions concentrated at one.
+
+### Exact all-time reduction
+
+Follow the register that initially carried $`u`$. Let $`m_r`$ count its encounters with each other register $`r`$ up to the observation time, and let $`t_r,v_r`$ denote that partner's first and second bits. This notation also works after reflection because the collision is symmetric under interchange of registers. Only collisions with the marked label contribute to the phase difference for the flip. In the final register order the evolved operator is
+```math
+|1\rangle\langle0|_u\;\prod_r Z_{t_r}^{m_r}e^{i\theta m_r v_r}+\mathrm{h.c.}
+```
+up to complex conjugation, with identities suppressed and $`v_r`$ in the exponent the one-projector. Every factor is on one side of any cell cut. This proves rank at most two for arbitrary times, including repeated collisions.
+
+More precisely let $`J`$ be the partners across the cut from the marked bit. Absorb their mean phase and all same-side phases into the raising matrix. Its Hermitian cosine and sine quadratures are orthogonal unitary operators. On the opposite side they multiply a common diagonal sign times respectively $`\cos W`$ and $`\sin W`$, where $`W=\theta\sum_{r\in J}m_r(v_r-1/2)`$. These are orthogonal by bit complementation. The two squared weights (omit zeros) are
+```math
+p_\pm=\tfrac12\left(1\pm\prod_{r\in J}\cos(\theta m_r)\right).
+```
+The opposite-side component norms are $`\max|\cos W|/\sqrt{p_+}`$ and $`\max|\sin W|/\sqrt{p_-}`$. For two pre-reflection steps the first two partners finish at offsets $`-2,0`$ with one encounter each. Those norms now equal $`\sqrt{2/(1+\cos^2\theta)}`$ and $`\sqrt{2}`$. Thus a change in norms is possible even at fixed rank two. No large-rank concentration conclusion follows.
 
 ## Context and sources
 

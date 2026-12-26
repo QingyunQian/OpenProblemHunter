@@ -6,7 +6,7 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Partial result**. Degenerate rank-one comparison only. The random circuit matches Haar in averaged two-copy quantities. The many-component concentration problem for a chaotic local operator is open.
 
-For the chosen $`X_s X_t`$ each realization of either evolution has a single nonzero Schmidt value. Its one-point norm distribution has median one and zero width even with ballistic spread. This gives no bound when many Schmidt values are present. In the same elastic circuit $`X_u`$ alone already gives rank two after one collision and streaming across the cut. No local-operator chaos claim follows from a two-copy average.
+For the chosen $`X_s X_t`$ each realization of either evolution has a single nonzero Schmidt value. Its one-point norm distribution has median one and zero width even with ballistic spread. This gives no bound when many Schmidt values are present. For the alternative $`X_u`$ the rank is at most two at **all** times. One step gives rank two with both normalized component norms still one. Two steps already produce distinct opposite-side norms. The proof gives the two weights for arbitrary repeated encounters.
 
 This comparison only tests an inference from averaged two-copy scrambling. It leaves growing Schmidt rank, non-Clifford dynamics, fixed Floquet spectra and XXZ open.
 

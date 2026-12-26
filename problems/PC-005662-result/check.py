@@ -29,3 +29,22 @@ s=sum(x.conjugate()*y for x,y in zip(*A))/2
 check(abs(s-cos(theta))<1e-14)
 check(abs(1-abs(s)**2-sin(theta)**2)<1.e-14 and abs(s)<1)
 print('alternative squared weights %.9f %.9f'%((1+abs(s))/2,(1-abs(s))/2))
+
+
+for counts in [(1,), (1,1), (2,1), (3,2,1), (1,4,4,2), (7,0,3)]:
+    ws=[theta*sum(m*(v-.5) for m,v in zip(counts,bits))
+        for bits in product(range(2),repeat=len(counts))]
+    avg=lambda f:sum(f(w) for w in ws)/len(ws)
+    z=1.
+    for m in counts:z*=cos(theta*m)
+    check(abs(avg(lambda w:cos(w)*sin(w)))<1e-14)
+    norms=[]
+    for sign,f in [(1,cos),(-1,sin)]:
+        p=avg(lambda w:f(w)**2)
+        check(abs(2*p-1-sign*z)<1e-13)
+        norms.append(max(abs(f(w)) for w in ws)/sqrt(p))
+    if counts==(1,):check(max(abs(n-1) for n in norms)<1e-14)
+    if counts==(1,1):
+        check(abs(norms[1]-sqrt(2))<1e-14)
+        check(abs(norms[0]-sqrt(2/(1+cos(theta)**2)))<1e-14)
+    print("encounters",counts,"opposite-side norms %.8f %.8f"%tuple(norms))

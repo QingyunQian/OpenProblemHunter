@@ -1,2 +1,8 @@
 16 collision inputs, 122 open chains, front bias 255/257
 alternative squared weights 0.577971847 0.422028153
+encounters (1,) opposite-side norms 1.00000000 1.00000000
+encounters (1, 1) opposite-side norms 1.39732524 1.41421356
+encounters (2, 1) opposite-side norms 1.16503797 1.12471740
+encounters (3, 2, 1) opposite-side norms 1.36899210 1.44632087
+encounters (1, 4, 4, 2) opposite-side norms 1.48369544 1.34612968
+encounters (7, 0, 3) opposite-side norms 1.13603900 1.29701908
