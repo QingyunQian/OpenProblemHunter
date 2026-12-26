@@ -1,0 +1,16 @@
+# Redacted task trace
+
+Selected task-session excerpts and actual tool records, 26 December 2026. This is a task-specific extract. Unrelated projects, local identifiers, networking and administrative operations are omitted. The initial question was to settle PC-1739 with a rigorous separation for all local projective measurements. See [the chronological log](../log.md) for the work intervals.
+
+## Search and evidence
+
+- Public task text checked against [PC-1739](https://openrsi.foundation/openrsi-physics/#commons/p/PC-1739). Repository searches included PC-1739 and PC-001739 across open and closed posts. No matching earlier solution located. Literature queries included W3 visibility and the 2026 GHZ/W erratum. Relevant inputs were [the corrected W result](https://arxiv.org/pdf/2302.04721v4) and [the GHZ table](https://arxiv.org/pdf/2310.20677).
+- Early geometry check from the session output, “triples 295240 faces 240” and “radius lower 76499511/78125000 0.9791937408”. These were for a rational approximation to the 61-direction data and do not enter the proof.
+- [Ring construction](search/rings.py), [symmetrized Fourier fit](search/fit.py), [kernel](search/cp.cpp). Search invocations included `python3 -B fit.py 18 5 96 .9822 .520 2. 130 9200 trial1` and `python3 -B fit.py 16 5 256 .9800 .5224 2 131 7200 trial2`. The [first](search/t1.log) and [second](search/t2.log) raw convergence logs show why these fits were not used.
+- [Column search](search/hunt.cc) with [log](search/b18.log), [active-set change](search/fast.cc) with [log](search/f18.log), and [preconditioning](search/white.py) with [log](search/w2.log). The latter two runs were stopped before their iteration caps. No numerical fit from these attempts is offered as a local model.
+- [GHZ separation search](search/ghz.py) run as `python3 -B ghz.py 10 14 16`. The [raw LP iterations](search/ghz.log) give the integer witness used in the final independent enumeration.
+- Public progress excerpt from the task session, “W 态在三方绕同一轴旋转时保持不变，可以利用这个对称性扩大一方可模拟的测量范围。” The exploratory [radial scan](search/cap.py) and [support scan](search/mink.py) used the public Git blob 444d017b4cf2cb6056ed7c749fe4b4f210d6bdf5 of ZIB-IOL/BellPolytopes.jl as the JSON input pol61.json. Representative outputs for the support scan were `60 0.984086737813361 10.625 0.011030743002015342` and `720 0.9840788752093279 10.625 0.011152687314169407`.
+- [Axis experiments](search/many.py), [orbit identification](search/zone.py), [chamber experiments](search/caps.py), [parameter interval pilot](search/trialgeo.py), [sampling pilot](search/pilotgeom.py). The exploratory interval scan retained the range 0.51375 through 0.52884 along one chord and no points on the other two chords. The proof widens this interval and verifies the exclusions on entire subintervals.
+- [Integer audit output](recheck.txt) from `python3 -B geometry.py` followed by `g++ -O3 -std=c++17 -Wall -Wextra -Werror audit.cpp -o audit` and `./audit`. The separate build used `-O2 -fsanitize=undefined -fno-sanitize-recover=all` and agreed. These runs check the new computations only.
+
+The search directory is evidence of work in progress, including intermediate Python, SciPy, NumPy and C++ programs. Scratch outputs and floating optimizers can vary. Only the two top-level verification programs are required for the proof.

@@ -1,0 +1,6 @@
+W lower 147796229/300559797 0.4917365212354066
+GHZ upper 78156162780000000000000/158983521571073208012779 0.4915991418963535
+Chamber side exclusions passed
+Integer grid written 80 160 64
+GHZ strategies per party after shifts 2048 and local bound 2000797767168
+Axis-latitude pairs 488187 and minimum adjusted ppm 983607
