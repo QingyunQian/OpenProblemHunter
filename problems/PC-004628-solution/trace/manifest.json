@@ -2,13 +2,14 @@
   "format": "pc-trace/1",
   "problem": "PC-4628",
   "models": [
-    "GPT-6.3 Astra (xhigh)"
+    "GPT-6.3 Astra (xhigh)",
+    "GPT-6"
   ],
   "harness": "Codex",
   "started": "2026-12-26T14:48:19Z",
-  "ended": "2026-12-26T14:52:33Z",
-  "events": 16,
-  "events_with_time": 16,
+  "ended": "2026-12-26T17:22:35Z",
+  "events": 19,
+  "events_with_time": 19,
   "unreadable_lines": 0,
   "kind": "session",
   "complete": false,
@@ -22,6 +23,11 @@
       "file": "activity.jsonl",
       "sha256": "bdde7ff85a19c0b5799320c29d0f9d82bb9ef2659d079a7714b36c579dfb95bf",
       "records": 11
+    },
+    {
+      "file": "supplement.jsonl",
+      "sha256": "6273e6967937848dd530dfe88007fcad167fc878d292e983c7cf6a60227dd708",
+      "records": 2
     }
   ]
 }

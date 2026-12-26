@@ -100,3 +100,35 @@ for order in (48,80):
     errors=[test(y,b,data) for y in (L/2,mp.mpf(".62"),1-L/2) for b in (1,-1)]
     print("opposite sign, nodes",order,"max relative LS defect",mp.nstr(max(errors),4))
     assert max(errors)<mp.mpf("1e-8")
+
+# The massless contour consists only of the two semicircles.
+m=mp.mpf(0)
+k=E/2
+v=mp.mpf(1)
+L,R=mp.mpf(0),mp.mpf(1)
+def basis(y,b):
+    W=-b*pi/2
+    ph=(1+nu)*W+(pi*nu if b==1 else 0)
+    return (1-2*y,-b*Q(y)/k,ph,1/mp.sqrt(2*s*y*(1-y)))
+def circle(order):
+    out=[]
+    h,w=roots_legendre(order)
+    for r,d in zip(h,w):
+        u=(1+mp.mpf(float(r)))/2
+        z=mp.sin(pi*u/2)**2
+        jac=mp.mpf(float(d))*pi*mp.sin(pi*u)/4
+        out.append((z,jac,amp(z,1),amp(z,-1)))
+    return out
+for a,nu in [(1,mp.mpf(1)/3),(-1,-mp.mpf(2)/5)]:
+    lam=2*mp.tan(pi*nu/2)/pi
+    sn=mp.sin(pi*nu)
+    B=mp.exp(I*pi*nu)
+    ca,sa,pha,na=basis(x,a)
+    p=a*Q(x)
+    res=8*I*p*na**2*sn
+    data=circle(72)
+    err=max(test(mp.mpf(y),b,data) for y in (".1",".62",".83") for b in (1,-1))
+    seam=max(abs(amp(y,1)/amp(y,-1)+1) for y in (mp.mpf("1e-28"),1-mp.mpf("1e-28")))
+    print("massless, sign",a,"max relative LS defect",mp.nstr(err,4),
+          "seam defect",mp.nstr(seam,4))
+    assert err<mp.mpf("1e-9") and seam<mp.mpf("1e-10")

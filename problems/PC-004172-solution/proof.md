@@ -267,6 +267,23 @@ It has no holomorphic continuation as a function. Its LS convolution contributes
 
 The construction identifies which part is kinematic, which follows from the principal-value Hamiltonian and which uses the physical amplitude. At finite rank or with additional channels, a numerical phase or a larger domain cannot be inferred just from $`s,m`$ and the two square roots. One must supply or derive the effective residue and check the singularity and convergence hypotheses. This is a sufficient kernel criterion, without an assertion that every finite-rank elimination satisfies the planar assumptions.
 
+## 7. Coalescing thresholds in the massless kernel
+
+Consider also the planar function-part equation with $`m=0`$, $`s>0`$ and fixed $`0<x<1`$, in the basis obtained from $`m\downarrow0`$ away from the seams. This case needs a separate endpoint statement. Here $`L=0`$, $`R=1`$ and the two nonphysical real intervals disappear. The square-root endpoints coincide with the singularities of the light-front normalization. The positive-mass argument about removable points at $`L,R`$ separated from $`0,1`$ can no longer be used.
+
+The elementary changes of variables leading to (9) apply directly on the two open physical arcs at $`r=1`$. The oriented contour is now one counterclockwise circle. Use $`\gamma=1/2`$, $`W=1`$ inside and $`W=e^{-i\pi\nu}`$ outside. The ratio of the two traces is still $`(1+i\kappa)/(1-i\kappa)`$. With the same square-integrability condition on the **transformed** density after subtraction of its forward pole, the proof by division and removal on the circle gives
+
+```math
+P(0)/P(\infty)=-e^{-i\pi\nu},\qquad
+D(s)=\frac{1-e^{i\pi\nu}}{1+e^{i\pi\nu}}=-i\tan(\pi\nu/2).
+```
+
+This calculation does not take a limit inside a moving PV integral. The physical formula (8) gives the same transformed density because the limiting arc constants are $`\omega=-b\pi/2`$, $`\phi_{+}-\phi_{-}=-\pi`$ and the pole fixes the overall coefficient as before.
+
+In a chart starting on one of these arcs keep its phase constant. The cotangent is meromorphic in the angular variable, and $`Y^{-1/2}`$ now changes sign on going once around either fraction endpoint. Continuing the angular part exchanges the two transverse branches. The sign from the normalization agrees with the relative sign of the two real-arc phase factors. Thus in this basis continuation sends the ordinary $`T_b`$ to $`T_{-b}`$ at either endpoint without a further multiplier. The loop encloses both the threshold and the normalizing singularity. This gives the combined endpoint monodromy. An inverse square-root singularity of the ordinary answer in $`y`$ is allowed. At $`x=0,1`$ the light-front normalization itself is singular. The interior formula concerns wave packets away from zero longitudinal momentum and does not supply a separate zero-mode prescription.
+
+For a direct check I used $`z=\sin^2(\pi u/2)`$ on the whole interval in (4.22), with analytic PV subtractions. For the two coupling and incident-sign choices in Sec. 5, 72 Gauss–Legendre nodes give a maximal relative defect below $`6\cdot10^{-15}`$ at $`y=0.10,0.62,0.83`$ over both outgoing signs. The check also tests $`T_+/T_-\to -1`$ at both ends.
+
 ## Contributor
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver

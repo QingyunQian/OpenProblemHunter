@@ -24,6 +24,15 @@ ds^2=-S^2 B\,dt^2+B^{-1}dr^2+r^2d\Omega^2,\qquad
  B=1-2a m(r)/r,\qquad a=4\pi G .
 ```
 
+To specify the magnetic orientation in the square completion, I take $`D_i=\partial_i+[A_i,\cdot]`$, $`F_{ij}=\partial_iA_j-\partial_jA_i+[A_i,A_j]`$, with the color cross product as bracket, and $`\mathbf B_i^a=-\epsilon_{ijk}F_{jk}^a/2`$. In flat Cartesian coordinates, with $`P_i^a=\delta_i^a-\hat x_i\hat x^a`$,
+
+```math
+\mathbf B_i^a=\frac{1-w^2}{r^2}\hat x_i\hat x^a-\frac{w'}{r}P_i^a,\qquad
+D_i\phi^a=H'\hat x_i\hat x^a+\frac{wH}{r}P_i^a .
+```
+
+This convention has positive flux through the asymptotic Higgs direction. Reversing the magnetic orientation also reverses the sign of the cross term in the square. Neither choice changes the energy density, pressure or extracted form factor. The metric function $`B`$ in the line element is a separate scalar.
+
 Set $`H(\infty)=1`$ in mass units except when differentiating with respect to this value. Regularity and asymptotic conditions are $`w=1+O(r^2)`$, $`H=O(r)`$, $`m=O(r^3)`$ and $`0<S(0)<\infty`$ at the center, with $`w(\infty)=0`$, $`S(\infty)=1`$. The ADM mass is $`M=4\pi m(\infty)`$.
 
 Put $`D_r=w'^2+r^2H'^2/2`$, $`V_r=(1-w^2)^2/(2r^2)+w^2H^2`$. Direct spherical reduction gives

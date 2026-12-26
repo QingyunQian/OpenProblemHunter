@@ -55,3 +55,24 @@ for a in (0.,.03,.10):
     else:
         assert 0<fine[1]<fine[0]<1 and fine[3]>7*(a*fine[0])**2
     print("a=%.2f dimensionless mass %.7f charge %.7f I %.7f tail %.7f"%(a,*fine))
+
+# Orientation check in a Cartesian frame, independently of the radial reduction.
+def flat_connection(x):
+    r=np.linalg.norm(x)
+    w=r/np.sinh(r)
+    H=1/np.tanh(r)-1/r
+    return H*x/r,(1-w)*np.cross(np.eye(3),x)/r**2
+def bps(x):
+    y,A=flat_connection(x)
+    h=1.e-5
+    pairs=[(flat_connection(x+h*e),flat_connection(x-h*e)) for e in np.eye(3)]
+    grad_y=np.array([(p[0]-m[0])/(2*h) for p,m in pairs])
+    grad_A=np.array([(p[1]-m[1])/(2*h) for p,m in pairs])
+    D=grad_y+np.cross(A,y)
+    def field(i,j):
+        return grad_A[i,j]-grad_A[j,i]+np.cross(A[i],A[j])
+    B=-np.array([field(1,2),field(2,0),field(0,1)])
+    np.testing.assert_allclose(B,D,rtol=0,atol=1e-9)
+for x in [[0.,0.,1.],[1.,-.5,.7],[-2.,.7,.4]]:
+    bps(np.array(x))
+print("PASS Cartesian B=-star(F) and D phi match on the flat BPS profile")

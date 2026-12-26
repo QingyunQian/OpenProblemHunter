@@ -10,6 +10,8 @@ Normalized Cauchy boundary values glue across the real arcs and give opposite an
 
 The general criterion specifies hypotheses on the renormalized kernel and limiting-absorption traces. It does not assume that finite-N reductions have the planar residue. For the planar test I use the forward-distribution renormalization of the source and square integrability on the uniformized contours after subtracting the forward pole.
 
+**Endpoint supplement.** The revised materials also solve the planar m = 0 kernel at interior longitudinal fractions using its limiting basis. With the normalization singularities now at the branch points, the combined continuation simply exchanges the sheets. The massless check uses the full fraction interval and both incident signs.
+
 [Derivation](proof.md) · [Research log](log.md) · [Dated record](trace/session.jsonl)
 
 Run `python3 -IB check.py` here with Python 3.12, SciPy and mpmath. Compare with [output.txt](output.txt). These are independent checks for a problem with expert verification.

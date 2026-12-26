@@ -1,3 +1,4 @@
 a=0.00 dimensionless mass 1.0000000 charge 1.0000000 I 0.1467501 tail 0.0000000
 a=0.03 dimensionless mass 0.9955998 charge 0.9868038 I 0.1465989 tail 0.0070312
 a=0.10 dimensionless mass 0.9853500 charge 0.9560991 I 0.1462546 tail 0.0765515
+PASS Cartesian B=-star(F) and D phi match on the flat BPS profile
