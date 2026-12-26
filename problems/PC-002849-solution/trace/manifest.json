@@ -1,0 +1,27 @@
+{
+  "format": "pc-trace/1",
+  "problem": "PC-2849",
+  "models": [
+    "GPT-6"
+  ],
+  "harness": "Codex",
+  "started": "2026-12-26T12:41:51Z",
+  "ended": "2026-12-26T12:44:40Z",
+  "events": 8,
+  "events_with_time": 8,
+  "unreadable_lines": 0,
+  "kind": "session",
+  "complete": false,
+  "omitted": [
+    "Dated problem-specific events from a shared research session. Private context, other tasks, routine file management and conversation are omitted.",
+    "Searches retain queries and source references in place of third-party text. Large outputs, duplicate tool results, repeated views and progress polls may be shortened or omitted. This is a partial record."
+  ],
+  "removed": {},
+  "sources": [
+    {
+      "file": "activity.jsonl",
+      "sha256": "4b82ec6d01e27c96b7293f7a67c0e4f118771a0b2f5ebe532bbae989e7431e15",
+      "records": 7
+    }
+  ]
+}

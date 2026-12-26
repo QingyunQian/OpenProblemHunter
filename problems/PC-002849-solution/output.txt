@@ -1,0 +1,4 @@
+q=70  return 7.0959535e-02  kick error 2.05065e-03  bound 7.26196e-02
+q=2378  return 2.0888537e-03  kick error 4.25392e-05  bound 2.13772e-03
+q=80782  return 6.1490111e-05  kick error 1.33958e-06  bound 6.29286e-05
+q=2744210  return 1.8100999e-06  kick error 3.94439e-08  bound 1.85245e-06
