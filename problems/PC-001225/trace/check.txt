@@ -1,0 +1,5 @@
+B_lab_T 0.1438219 B_rest_T 2.8764389 E_rest_Vm 8.61256e+08
+proper_us 1.1541584 lab_us 23.0831673 loss 0.0028848
+electron_phase_rad 505078 energy_ratio 5.66454e-05
+lab_pump_eV 101.70060 angle_rad 0.0500209 dipole_ratio 9.15175e-09
+conditional_spin_bounds 0.0225348 0.9490117
