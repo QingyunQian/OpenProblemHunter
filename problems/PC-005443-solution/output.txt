@@ -1,0 +1,12 @@
+mixed False
+q c r z V mu gap 0.509440038 0.259529152 0.540363715 0.593080215 -1.157232176 3.471696529 0.007594913
+zero complexity, all nine derivatives and all four FP equations <1e-10
+zero-edge q curvature -0.071441
+zero-edge q curvature -0.071441
+mixed True
+q c r z V mu gap 0.590909746 0.375887139 0.312069272 0.507073582 -1.698240163 6.013040191 0.013040191
+zero complexity, all nine derivatives and all four FP equations <1e-10
+fixed-energy radial curvature -5.08918
+zero-edge q curvature -0.175863
+fixed-energy radial curvature -5.08918
+zero-edge q curvature -0.175863
