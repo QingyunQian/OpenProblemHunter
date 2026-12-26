@@ -1,0 +1,7 @@
+zero-sector radial logarithmic derivative and multiplier: 99 exact checks
+hyperbolic potential, comparison and completed squares: 792 exact checks
+global squared comparison factor 3/2
+m 3 squared comparison excess 121/36450
+m 5 squared comparison excess 121/781250
+m 10 squared comparison excess 121/50000000
+m 50 squared comparison excess 121/781250000000
