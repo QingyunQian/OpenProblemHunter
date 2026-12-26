@@ -1,0 +1,25 @@
+uniform shift kBT 0.0878569
+eps_s 0.0
+tol width residual 0.1 4.13832 1.1e-14
+tol width residual 0.01 8.302782 1.2e-16
+tol width residual 0.001 12.59256 5.6e-16
+H F H*error pred 1 0.6599559 0.3400441 0
+H F H*error pred 5 0.9960029 0.01998567 0
+H F H*error pred 25 1 1.027817e-10 0
+H F H*error pred 100 1 -6.439294e-13 0
+eps_s 4.0
+tol width residual 0.1 4.424786 2.8e-17
+tol width residual 0.01 10.496835 1.1e-15
+tol width residual 0.001 65.125313 1.1e-16
+H F H*error pred 1 0.64427 0.35573 0.0324806
+H F H*error pred 5 0.9886672 0.05666377 0.0324806
+H F H*error pred 25 0.9986952 0.03262111 0.0324806
+H F H*error pred 100 0.9996751 0.0324892 0.0324806
+eps_s 20.0
+tol width residual 0.1 5.750586 1.4e-16
+tol width residual 0.01 32.80112 3.2e-16
+tol width residual 0.001 324.837047 1.1e-16
+H F H*error pred 1 0.5899974 0.4100026 0.162403
+H F H*error pred 5 0.9602059 0.1989705 0.162403
+H F H*error pred 25 0.9934771 0.1630715 0.162403
+H F H*error pred 100 0.9983756 0.162444 0.162403
