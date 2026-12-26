@@ -1,0 +1,7 @@
+l 0 zero harmonic 1
+l 1 zero harmonic 0
+l 2 zero harmonic 1/4
+l 3 zero harmonic 0
+l 4 zero harmonic 9/64
+phase paths 28812
+zero harmonic and geometric split passed
