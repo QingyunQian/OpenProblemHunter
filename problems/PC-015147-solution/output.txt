@@ -1,0 +1,10 @@
+helicity 1 zero-level additions, no other zero states occupied
+-1 0.4310344828
+1 0.4310344828
+pair operator Frobenius norm 10.643631721684924
+vacuum block errors [np.float64(2.5449016755016504e-06), np.float64(1.5910241336455968e-07), np.float64(9.94462034150518e-09)]
+helicity -1 zero-level additions, no other zero states occupied
+-1 -0.4310344828
+1 -0.4310344828
+pair operator Frobenius norm 10.643631721684924
+vacuum block errors [np.float64(2.532059545686766e-06), np.float64(1.5829989710206237e-07), np.float64(9.894465351274316e-09)]
