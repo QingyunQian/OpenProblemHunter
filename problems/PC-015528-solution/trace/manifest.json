@@ -1,0 +1,27 @@
+{
+  "format": "pc-trace/1",
+  "problem": "PC-15528",
+  "models": [
+    "GPT-6.3 Astra (xhigh)"
+  ],
+  "harness": "Codex",
+  "started": "2026-12-26T21:44:49Z",
+  "ended": "2026-12-26T21:51:42Z",
+  "events": 17,
+  "events_with_time": 17,
+  "unreadable_lines": 0,
+  "kind": "session",
+  "complete": false,
+  "omitted": [
+    "Dated problem-specific events from a shared research session. Private context, other tasks, routine file management and conversation are omitted.",
+    "Searches retain queries and source references in place of third-party text. Large outputs, duplicate tool results, repeated views and progress polls may be shortened or omitted. This is a partial record."
+  ],
+  "removed": {},
+  "sources": [
+    {
+      "file": "activity.jsonl",
+      "sha256": "ce65f97c01835ec51a35b47541235d8a600954044c23a9336c8d75e85350a368",
+      "records": 14
+    }
+  ]
+}

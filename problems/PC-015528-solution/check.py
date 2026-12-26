@@ -1,0 +1,79 @@
+# SPDX-License-Identifier: Apache-2.0
+import numpy as np
+from scipy.ndimage import map_coordinates
+from scipy.fft import fft2,ifft2,fftfreq
+
+def hall(rho,N=192,B=8,n=192,s=1,Dp=4.,M=3.,Q=20.,w=.4,H=1.6):
+    x=np.arange(-N//2,N//2)*(B/N)
+    y=x[:,None]
+    R=np.hypot(x,y)
+    active=R<1
+    r=R[active]
+    beta=np.pi*(1-r)**2*(1+2*r)
+    a=M*np.sin(beta)*np.exp(1j*s*np.arctan2(y,x)[active])
+    h=M*np.cos(beta)
+    D=np.array([1.,.8,Dp])[:,None,None]/(2*Q)
+    k=fftfreq(N,B/(2*np.pi*N))
+    dt=2*H/n
+    T=np.exp(-.5j*dt*D*(k**2+k[:,None]**2))
+    U=np.zeros_like(T)
+    U[0]=np.exp(-((x+H)**2+y**2)/w**2/2+1j*Q*x)
+    U[2]=1
+    F=(abs(U[0])**2).sum()
+    V=ifft2(T*fft2(U))
+    T2=T*T
+    def rhs(W,g):
+        I,S,P=W
+        return 1j*np.array([np.conj(g*P)*S,g*P*I,rho*np.conj(g*I)*S])
+    dep=dev=phase=Smax=0.
+    phi=np.arange(256)*np.pi/128
+    circle=(1+np.array([np.sin(phi),np.cos(phi)])/B)*(N/2)
+    track=[]
+    gap=1.
+    for i in range(n):
+        z=-H+i*dt
+        u=V[:,active]
+        g=a*np.exp(2j*z*h)
+        e=np.exp(1j*dt*h)
+        u1=dt*rhs(u,g)
+        u2=dt*rhs(u+u1/2,g*e)
+        u3=dt*rhs(u+u2/2,g*e)
+        u4=dt*rhs(u+u3,g*e*e)
+        u+=(u1+2*u2+2*u3+u4)/6
+        P=u[2]
+        dep=max(dep,1-(abs(P)**2).min())
+        dev=max(dev,np.linalg.norm(a*(P-1))/np.linalg.norm(a))
+        phase=max(phase,np.linalg.norm(a*P.imag)/np.linalg.norm(a))
+        gap=min(gap,np.hypot(abs(a*P),h).min()/M)
+        V[:,active]=u
+        if (i+1)%(n//8)==0:
+            Pc=map_coordinates(V[2],circle,order=3)
+            wind=np.angle(np.roll(Pc,-1)*Pc.conj()).sum()/(2*np.pi)
+            track.append((int(round(wind)),abs(Pc).min()))
+        Smax=max(Smax,(abs(V[1])**2).sum()/F)
+        V=ifft2((T2 if i<n-1 else T)*fft2(V))
+    J=abs(V)**2
+    S=J[1].sum()/F
+    bal=max(abs(S+J[0].sum()/F-1),abs((J[2]-1).sum()/F+rho*S))
+    p=abs(fft2(V))**2/F/N**2
+    vy,vx=[(p[:2]*2*D[:2]*k1).sum() for k1 in (k[:,None],k)]
+    X,Y=[(J[:2]*a1).sum()/F for a1 in (x,y)]
+    tail=p[:,np.maximum(abs(k),abs(k[:,None]))>.75*np.pi*N/B].sum()
+    edge=(J[:2,R>.45*B]).sum()/F
+    print(s,rho,N,B,n,Dp,'%.6g %.6g %.6g %.6g %.6g %.6g %.6g %.6g %.6g %.6g %.2e %.2e %.2e'%
+          (vy,vx,Y,X,S,Smax,dep,dev,phase,gap,bal,tail,edge))
+    print('pump winding',' '.join(str(q) for q,u in track),'minmod %.4g'%min(u for q,u in track),'idler vy %.6g'%((p[0]*2*D[0]*k[:,None]).sum()))
+    assert bal<1e-5 and tail<1e-5 and edge<1e-4
+    return np.array([vy,Y,S])
+print('s rho N B n Dp vy vx Y X S Smax dep dev imag gap balance tail edge')
+if __name__=='__main__':
+    base={i:hall(i) for i in [0,.5,2,3,4,5,7,9]}
+    flipped=hall(5,s=-1)
+    assert abs(flipped-base[5]*[-1,-1,1]).max()<1e-5
+    for i in [0,5,9]:
+        fine=hall(i,256,8,384)
+        assert abs(fine-base[i]).max()<3e-4
+    for q in [hall(5,192,8,384),hall(5,288,12,192)]:
+        assert abs(q-base[5]).max()<3e-4
+    assert base[0][0]<-.025 and base[5][0]>.005 and base[9][0]<-.001
+    print('PASS')
