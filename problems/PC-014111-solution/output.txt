@@ -1,0 +1,3 @@
+closed normalized form and leaf ODE checked
+contractions and rank drop checked
+point stabilizer preserves all forms and has additive group law
