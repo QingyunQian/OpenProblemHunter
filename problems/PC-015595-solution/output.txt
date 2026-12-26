@@ -1,0 +1,4 @@
+duration 0.25 coherent 0.09243220 mixture 0.06443175 reversed phase 0.03643130
+duration 1.00 coherent 1.47756079 mixture 0.96749797 reversed phase 0.45743514
+duration 3.00 coherent 9.00786328 mixture 4.87358548 reversed phase 0.73930768
+static rate sum and two-time response passed
