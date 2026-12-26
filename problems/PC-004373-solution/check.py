@@ -58,3 +58,27 @@ for speed in (0.4,1/np.sqrt(3),0.8):
         assert abs(norm2(tangent[i]+tangent[j])-4*(1/3-speed**2))<1e-12
     print(f"speed {speed:.7f} squared pair norm {norm2(tangent[0]+tangent[1]):.7f}")
 print("pair-ray reconstruction and tetrahedral threshold checked")
+
+# An exact shell arc in all-incoming convention, with kernel exp(+i sum p.x).
+speed=0.8
+axis=np.array([0.,0.,1.])
+for eps in (1e-3,1e-5,1e-7):
+    z=speed/np.sqrt(1-speed**2)+1j*eps
+    E=np.sqrt(1+z*z)
+    b=np.sqrt(4*E*E-1)*axis
+    p=np.vstack([np.r_[2*E,b],np.r_[2*E,-b],
+                 np.column_stack([np.full(4,-E),-z*directions])])
+    assert np.max(abs(p.sum(axis=0)))<1e-12
+    assert all(abs(norm2(row)+1)<1e-12 for row in p)
+    assert np.all(p[:2,0].real>0) and np.all(p[2:,0].real<0)
+    for i,j in combinations(range(2,6),2):
+        pair=p[i]+p[j]
+        assert pair[0].imag<0 and norm2(pair.imag)<0
+        assert (-norm2(pair)).imag>0
+        # The future null direction maximizing Re[+i pair.Y] at Y^0=1.
+        u=pair[1:].imag
+        y=np.r_[1.,-u/np.linalg.norm(u)]
+        logmod=(1j*(-pair[0]*y[0]+pair[1:]@y[1:])).real
+        assert logmod<0 and abs(logmod/eps+2*E.imag/eps-2/np.sqrt(3))<1e-12
+    print("all-incoming eps %.0e: worst pair exponent/eps %.9f, Im(s_ij)/eps %.9f"%
+          (eps,logmod/eps,(-norm2(pair)).imag/eps))

@@ -6,7 +6,9 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Claim** · full solution
 
-Each diamond is a positive sum of five two-leg configurations already present in the tree cone. The loops therefore impose no additional common damping condition. I give the individual diamond polar, characterize the full cone by six future-timelike pair sums and derive exact strict and closure tests for intersection with the complex mass shell, including a sharp tetrahedral velocity threshold.
+Each diamond is a positive sum of five two-leg configurations already present in the tree cone. The loops therefore impose no additional common damping condition. I give the individual diamond polar, characterize the full cone by six future-timelike sums of $`q_i=-\operatorname{Im}p_i`$ and derive exact strict and closure tests for intersection with the complex mass shell, including a sharp tetrahedral velocity threshold.
+
+**Fourier convention.** With the requested all-incoming momenta, the kernel is $`e^{+i\sum p_i\cdot x_i}`$. Thus the imaginary parts of the six final pair momenta are **past timelike**. This corrects the Fourier orientation in the earlier version. The decomposition, velocity criteria and threshold are unchanged. An exact six-leg shell arc checks the signs.
 
 This is the local domain certified by the threshold and causal-order support construction at generic massive kinematics. Special dynamical cancellations and continuation to a larger envelope are separate questions.
 

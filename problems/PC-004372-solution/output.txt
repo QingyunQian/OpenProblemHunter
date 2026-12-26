@@ -1,3 +1,4 @@
 approximate causal graphs satisfying the cut constraints 1621
+all-outgoing check: Im(s)/eta = 6.000000, maximal Fourier exponent/eta = -1.000000
 shell endpoint distance squared 10.000000000, quartic 0.010000000, best ball lower bound 1.904761905
 contour and inverse margins passed

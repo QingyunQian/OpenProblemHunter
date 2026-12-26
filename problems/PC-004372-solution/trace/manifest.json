@@ -6,15 +6,16 @@
   ],
   "harness": "Codex",
   "started": "2026-12-26T14:31:04Z",
-  "ended": "2026-12-26T14:47:50Z",
-  "events": 12,
-  "events_with_time": 12,
+  "ended": "2026-12-26T17:19:37Z",
+  "events": 18,
+  "events_with_time": 18,
   "unreadable_lines": 0,
   "kind": "session",
   "complete": false,
   "omitted": [
     "Dated problem-specific events from a shared research session. Private context, other tasks, routine file management and conversation are omitted.",
-    "Searches retain queries and source references in place of third-party text. Large outputs, duplicate tool results, repeated views and progress polls may be shortened or omitted. This is a partial record."
+    "Searches retain queries and source references in place of third-party text. Large outputs, duplicate tool results, repeated views and progress polls may be shortened or omitted. This is a partial record.",
+    "The Fourier correction adds the check program, its original run and exact replay, source locations and the public correction note. Private conversations, editorial steps, draft formatting errors and document transfers are omitted. Command paths are portable. The source note gives a time by which retrieval finished."
   ],
   "removed": {},
   "sources": [
@@ -22,6 +23,11 @@
       "file": "activity.jsonl",
       "sha256": "336d51ef2fa2c9331328141313081e644f68ca70d24904d82fedc66e78da915a",
       "records": 9
+    },
+    {
+      "file": "correction.jsonl",
+      "sha256": "ac9dff312ae248fb2dfcc914d839cf6e51f6e9b646499b51d7e8ec7259d5ef15",
+      "records": 6
     }
   ]
 }

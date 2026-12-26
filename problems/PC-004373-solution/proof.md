@@ -1,12 +1,20 @@
 # The six-point loop adds no constraint to the common tube
 
-Use mostly-plus metric and the Fourier kernel $`e^{-i\sum p_i\cdot x_i}`$ of [the source, Sec. 3.1, especially (3.3)–(3.14)](https://arxiv.org/pdf/2502.13021). All momenta are incoming, so $`q_i=\operatorname{Im} p_i`$ obey $`\sum q_i=0`$. For the opposite Fourier sign reverse all $`q_i`$. Let $`K`$ be the closed future Lorentz cone, $`K^\circ`$ its interior and $`O=\{3,4,5,6\}`$. The strict local cone from the full causal support is
+Use the mostly-plus metric and the requested **all-incoming** momenta $`p_i`$, with positive real energies for legs 1, 2 and negative real energies for legs 3–6 at the physical point. [The source, before Eq. (1.2) and in Eqs. (3.8)–(3.14)](https://arxiv.org/pdf/2502.13021) uses all-outgoing momenta $`k_i=-p_i`$. Its Fourier kernel and the damping variables are therefore
+
+```math
+e^{-i\sum k_i\cdot x_i}=e^{+i\sum p_i\cdot x_i},\qquad
+q_i=\operatorname{Im}k_i=-\operatorname{Im}p_i,\qquad
+\sum_i p_i=\sum_i q_i=0 .
+```
+
+The log modulus is $`\sum_i q_i\cdot x_i`$. In particular a spectral cut with the group $`A`$ on the left can carry physical momentum $`-\sum_{i\in A}p_i`$, since translating that group by $`y`$ gives phase $`e^{ik\cdot y}`$ for an intermediate future momentum $`k`$. Let $`K`$ be the closed future Lorentz cone, $`K^\circ`$ its interior and $`O=\{3,4,5,6\}`$. The strict local cone from the full causal support is
 
 ```math
 \boxed{\ q_i+q_j\in K^\circ\quad(i<j,\ i,j\in O),\qquad\sum_i q_i=0.\ } \tag{1}
 ```
 
-This is the common exponential damping cone before any envelope-of-holomorphy extension. Its on-shell intersection depends on the real velocities. In particular it is empty close to sufficiently slow final particles, and nonempty on an open set of fast configurations.
+In terms of the original all-incoming variables, all six $`\operatorname{Im}(p_i+p_j)`$ with $`i,j\in O`$ must be **past timelike**. For instance the Fourier factor of such a pair displaced by $`Y\in K`$ has modulus $`\exp[-\operatorname{Im}(p_i+p_j)\cdot Y]`$. This is the common exponential damping cone before any envelope-of-holomorphy extension. Its on-shell intersection depends on the real velocities. In particular it is empty close to sufficiently slow final particles, and nonempty on an open set of fast configurations.
 
 ## The individual diamond
 
@@ -57,9 +65,9 @@ For real external four-momenta $`P_i`$ define $`\mathbf v_i=\mathbf P_i/P_i^0`$ 
  \ \ge\ |\mathbf b_i+\mathbf b_j|+1,\quad i<j\text{ in }O .\ } \tag{3}
 ```
 
-It is a finite second-order cone feasibility problem. The unit margin is equivalent to strict inequalities by common rescaling. Set $`q_i=(\mathbf v_i\cdot\mathbf b_i,\mathbf b_i)`$ for the outgoing legs. One can always split the remaining sum between the two incoming tangent spaces since $`P_1^\perp+P_2^\perp`$ is the full vector space for nonparallel incoming momenta. There are no further conditions. The conservation map on the product of complex shells is a submersion for the same reason. Thus a strict solution is the derivative of an exact on-shell arc $`p_i=P_i+i\epsilon q_i+O(\epsilon^2)`$ preserving (1) for small positive $`\epsilon`$.
+It is a finite second-order cone feasibility problem. The unit margin is equivalent to strict inequalities by common rescaling. Set $`q_i=(\mathbf v_i\cdot\mathbf b_i,\mathbf b_i)`$ for the outgoing legs. One can always split the remaining sum between the two incoming tangent spaces since $`P_1^\perp+P_2^\perp`$ is the full vector space for nonparallel incoming momenta. There are no further conditions. The conservation map on the product of complex shells is a submersion for the same reason. Thus a strict solution specifies the tangent of an exact on-shell arc $`p_i=P_i-i\epsilon q_i+O(\epsilon^2)`$ preserving (1) for small positive $`\epsilon`$.
 
-For completeness, **arbitrarily close points** of the on-shell tube exist iff the homogeneous weak version of (3), replacing $`+1`$ by $`+0`$, has a nonzero solution. Necessity follows by normalizing the outgoing imaginary parts along a convergent sequence and using $`\operatorname{Re}p_i\cdot\operatorname{Im}p_i=0`$ exactly. For sufficiency no $`\mathbf b_i`$ can vanish in a nonzero weak solution. Otherwise all remaining tangent vectors must be causal and hence zero, being orthogonal to a timelike momentum. Perturb each outgoing velocity by $`\delta\mathbf b_i`$ for small $`\delta>0`$. This increases every left side strictly and leaves all velocities subluminal. Reconstruct real momenta with those velocities at their fixed masses. The incoming pair can absorb the small change of total momentum by the real submersion argument. Now apply the strict arc construction at this nearby real point. The weak test can itself be run as finitely many convex tests by setting one component of one $`\mathbf b_i`$ to $`1`$ or $`-1`$ in turn.
+For completeness, **arbitrarily close points** of the on-shell tube exist iff the homogeneous weak version of (3), replacing $`+1`$ by $`+0`$, has a nonzero solution. Necessity follows by normalizing the negatives of the outgoing imaginary parts along a convergent sequence and using $`\operatorname{Re}p_i\cdot\operatorname{Im}p_i=0`$ exactly. For sufficiency no $`\mathbf b_i`$ can vanish in a nonzero weak solution. Otherwise all remaining tangent vectors must be causal and hence zero, being orthogonal to a timelike momentum. Perturb each outgoing velocity by $`\delta\mathbf b_i`$ for small $`\delta>0`$. This increases every left side strictly and leaves all velocities subluminal. Reconstruct real momenta with those velocities at their fixed masses. The incoming pair can absorb the small change of total momentum by the real submersion argument. Now apply the strict arc construction at this nearby real point. The weak test can itself be run as finitely many convex tests by setting one component of one $`\mathbf b_i`$ to $`1`$ or $`-1`$ in turn.
 
 **Checks on the dependence on kinematics.** Put $`a_i=\mathbf v_i\cdot\mathbf b_i`$. Squaring the pair bounds and summing gives for strict feasibility
 
@@ -70,6 +78,15 @@ For completeness, **arbitrarily close points** of the on-shell tube exist iff th
 ```
 
 Below speed $`1/\sqrt3`$ for all four in one frame even weak nonzero feasibility is impossible. Conversely for equal outgoing masses take velocities $`v\mathbf n_i`$ along the unit radii of a regular tetrahedron. With $`\mathbf b_i=\mathbf n_i`$ the pair time components are $`2v`$ and the spatial norms $`2/\sqrt3`$. This exhibits a sharp transition on this family and strict feasibility above the transition persists under small generic perturbations. The mass shell thus matters even though the loop has no effect on the common off-shell cone.
+
+**Exact sign check on the shell.** For example, take all masses one, $`v=0.8`$, $`z=v/\sqrt{1-v^2}+i\epsilon`$ and $`E=\sqrt{1+z^2}`$. With the roots continued from positive values and a real unit vector $`\mathbf e`$, set
+
+```math
+p_{1,2}=(2E,\ \pm\sqrt{4E^2-1}\,\mathbf e),\qquad
+p_i=(-E,-z\mathbf n_i)\quad(i\in O).
+```
+
+These momenta conserve exactly and have $`p_i^2=-1`$. On a pair ray with $`Y^0=1`$ the maximum real Fourier exponent is $`-2\operatorname{Im}E+2\epsilon/\sqrt3`$, strictly negative for small positive $`\epsilon`$ since $`\operatorname{Im}E/\epsilon\to v`$. Also $`\operatorname{Im}[-(p_i+p_j)^2]>0`$ for every final pair, since both the real and imaginary pair momenta are past timelike. [The check](check.py) tests these signs directly using the all-incoming Fourier kernel.
 
 ## Contributor
 

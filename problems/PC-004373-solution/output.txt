@@ -3,3 +3,6 @@ speed 0.4000000 squared pair norm 0.6933333
 speed 0.5773503 squared pair norm 0.0000000
 speed 0.8000000 squared pair norm -1.2266667
 pair-ray reconstruction and tetrahedral threshold checked
+all-incoming eps 1e-03: worst pair exponent/eps -0.445299565, Im(s_ij)/eps 7.111111111
+all-incoming eps 1e-05: worst pair exponent/eps -0.445299462, Im(s_ij)/eps 7.111111111
+all-incoming eps 1e-07: worst pair exponent/eps -0.445299462, Im(s_ij)/eps 7.111111111
