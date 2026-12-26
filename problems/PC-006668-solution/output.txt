@@ -1,0 +1,16 @@
+flat
+log h -5 ratio 0.647658847
+log h -20 ratio 0.535173092
+log h -100 ratio 0.506951660
+log h -400 ratio 0.501734125
+nu=1e-8 log damping -833.333 density/exact 1.0222701751
+nu=1e-12 log damping -83333.3 density/exact 1.0002205613
+nu=1e-16 log damping -8.33333e+06 density/exact 1.0000022054
+power
+log h -5 ratio 0.720578269
+log h -20 ratio 0.707113430
+log h -100 ratio 0.707106781
+log h -400 ratio 0.707106781
+nu=1e-8 log damping -833.333 density/exact 1.0051363925
+nu=1e-12 log damping -83333.3 density/exact 1.0000509475
+nu=1e-16 log damping -8.33333e+06 density/exact 1.0000005094
