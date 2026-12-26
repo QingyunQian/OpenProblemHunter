@@ -25,3 +25,26 @@ X=2*F(1,2)**3/3
 check(S*(41+F(1,2)+X/2)/480==F(31,5)*(F(25,9)-F(3,8*45))/32)
 check(2/(F(9,10)*F(1,2)-F(1,10))==F(40,7))
 print("prior cut, positive-window average and phase bound checked")
+
+
+# Vary incoming and outgoing widths independently. Integrate the
+# complex time kernel, comparing equal widths to exact factorization.
+from cmath import exp as cexp
+from math import pi
+for z in (0.,1.,6.,40.):
+    for widths in [(.1,)*4,(.1,.04,.02,.07),(.04,.01,.12,.08)]:
+        a=max(widths)
+        free=damped=variation=0.
+        for j in range(4000):
+            s=(j+.5)/4000-.5
+            window=exp(1-1/(1-4*s*s))
+            times=[.5+s,.5+s,.5-s,.5-s]
+            h=sum(g*t for g,t in zip(widths,times))/2
+            check(0<=h<=a+1e-15 and abs(sum(times)-2)<1e-14)
+            term=window*cexp(-1j*z*s)/4000/(2*pi)
+            free+=term
+            damped+=term*exp(-h)
+            variation+=abs(term)
+        check(abs(free-damped)<=a*variation+1e-14)
+        if len(set(widths))==1:check(abs(damped-free*exp(-a))<1e-13)
+    print("T nu=%.1f mass %.8g amplitude %.8g"%(z,variation,abs(free)))

@@ -1,2 +1,6 @@
 angular convolution and four-leg damping budget checked
 prior cut, positive-window average and phase bound checked
+T nu=0.0 mass 0.096042076 amplitude 0.096042076
+T nu=1.0 mass 0.096042076 amplitude 0.094157084
+T nu=6.0 mass 0.096042076 amplitude 0.042809196
+T nu=40.0 mass 0.096042076 amplitude 0.00012154747
