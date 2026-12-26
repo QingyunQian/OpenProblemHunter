@@ -1,0 +1,34 @@
+Fejer first zero 0.000766990394
+short exponential tail bound 2.05e-20
+grid 40 20 dimension 264 aperture links 4
+maximum errors in spectrum, correlation, energies all below 1e-8
+slow spectral samples: bin, stitched, direct
+0 0.6159586 0.6159586
+1 0.0368551 0.0368551
+2 0.0368850 0.0368850
+4 0.0164309 0.0164309
+8 0.0002358 0.0002358
+16 0.0007001 0.0007001
+32 0.0013050 0.0013050
+ground gap 8.54073071e-06, sign matrix element squared 0.9999957
+resolved exchange peak bin 23 first zero 3.74507028e-07
+reference left/center/right 0.005049 0.086075 0.002310
+fine spectrum maximum error below 2e-6
+mass within 0.025 of zero 0.8559538
+correlation at last step 0.5600879 +0.0027651i
+grid 56 28 dimension 520 aperture links 4
+maximum errors in spectrum, correlation, energies all below 1e-8
+slow spectral samples: bin, stitched, direct
+0 0.6805635 0.6805635
+1 0.0277731 0.0277731
+2 0.0185846 0.0185846
+4 0.0065166 0.0065166
+8 0.0008604 0.0008604
+16 0.0003918 0.0003918
+32 0.0005412 0.0005412
+ground gap 8.09985275e-07, sign matrix element squared 0.9999996
+resolved exchange peak bin 2 first zero 3.74507028e-07
+reference left/center/right 0.012125 0.047897 0.005687
+fine spectrum maximum error below 2e-6
+mass within 0.025 of zero 0.9267022
+correlation at last step 0.6181945 -0.0004430i
