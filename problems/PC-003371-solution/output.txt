@@ -1,0 +1,7 @@
+r 0.02 scalar/r^2 -0.0554938952794 tensor 0.499999996636
+signed squared gap / |uv| -0.000986879268537
+r 0.005 scalar/r^2 -0.0554938956699 tensor 0.499999999987
+signed squared gap / |uv| -0.000986879268537
+Delta 3 rank-one contact vector parallel to scalar descendant
+Delta 4 rank-one contact vector parallel to scalar descendant
+Delta 5 rank-one contact vector parallel to scalar descendant
