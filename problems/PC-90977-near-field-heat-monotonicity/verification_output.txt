@@ -1,0 +1,57 @@
+=========================================================================
+  PC-90977 Complete Rigorous Verification Suite
+  Theorem: P(s1) > P(s2) for EVERY 0 < s1 < s2 < 1
+=========================================================================
+Thermal peak p = [2.575678909920, 2.575678909920], p^2 = 6.6341218470
+
+=== [1/5] Certifying [A1] (B<=D on H; B<=0.9972 D on |r|>=2.5) and [A2] (g_bar envelope) ===
+  Tail |r|>=32: B <= 0.340296 < 0.80*c0 = 0.379222 [PASS]
+  Branch square [15/16,17/16]x[0,1/16]: B <= 0.701115 < D >= 0.826105 [PASS]
+  [A1] B<=D & B<=0.9972 D (|r|>=2.5): 43255 cells (max depth 17, 191 direct mpmath.iv cells) [PASS]
+  [A2] F <= (1-0.01)H + 0.01820: 3421 cells (max depth 16, 411 direct mpmath.iv cells) [PASS]
+  [A2] F <= (1-0.04)H + 0.07465: 3934 cells (max depth 16, 295 direct mpmath.iv cells) [PASS]
+  [A2] F <= (1-0.10)H + 0.19740: 4132 cells (max depth 16, 253 direct mpmath.iv cells) [PASS]
+  [A2] F <= (1-0.20)H + 0.43500: 5140 cells (max depth 16, 262 direct mpmath.iv cells) [PASS]
+  [A1]+[A2] completed in 2.54s
+
+=== [2/5] Certifying [H1] (h_tilde <= F o Q on |w|=1) and [H2] (h_tilde > F o Q on 0<|w|<=0.90) ===
+  Noshiro-Warschawski Re Q'(w) >= 0.269766 > 0, |Q| <= 2.437923 < 3, h_tilde/sin >= 0.255579 > 0 [PASS]
+  [H1] Pure mpmath.iv Cauchy proof of h_tilde < F o Q on (0, pi/2]: |G''|<=19.88 (670 bdry segs), 652 real intervals, min G>=3.951e-06 (6.86s) [PASS]
+  [H2] Inner region r<=0.20: h/(r sin) >= 1.6956 > B*Y/(r sin) <= 1.2423 [PASS]
+  [H2] Interior separation h_tilde > F o Q on 0<|w|<=0.90: 194464 boxes (max depth 17, 13.60s) [PASS]
+  Ball inclusion: min|Q(0.90 e^ith)| >= 1.594356 > R_1 = 1.55 [PASS]
+  Analytic dilute lower bound: A >= h_Y(0) = b_1/p_0 >= 0.8352338800, h_Y''(0) >= 0.05177171 [PASS]
+  [H1]+[H2] completed in 20.54s
+
+=== [3/5] Certifying [Regime I]: Strict decrease on (0, 0.045] (non-asymptotic) ===
+  Gronwall Area Theorem: supp(mu_N) subset [-1.0844, 1.0844], m_2(mu_N) <= 0.265812 [PASS]
+  Even thermal cW >= 0.772321; P(s) >= A - 0.044707 s^2; U_Y(s) <= A + 0.025908 s^2 on (0, 0.045] [PASS]
+  Curvature of 1 - Phi_1 on |v|<=0.035: beta_Phi >= 0.661276 [PASS]
+  Zero positive part outside |v|<=0.035 certified for all s_b in (0, 0.045] [PASS]
+  Regime I Cond (1) (s/p^2 bracket / sb^2) >= +0.002975 > 0 [PASS]
+  Regime I Cond (2) (r'(0) margin / sb^2)  >= +0.004084 > 0 [PASS]
+  [Regime I] completed in 0.17s
+
+=== [4/5] Certifying [Regime II]: 57 subintervals covering [0.040, 1.000) ===
+  Strict convexity g''(u) > 0 on u in [0.25, 20.25]: min B_conv >= 2.303910 > 0 [PASS]
+  Monotonicity beta/s = 1/q(z): q'(z)/(2z) >= 1.519822 > 0 on (0, 0.60] [PASS]
+  Tail |v|>=2 identically zero for all Regime II parameters [PASS]
+  [0.040, 0.045]: I_th>=0.835156, eps=0.0000025, brk>=+2.51e-06, max_eta<=0.0006 [PASS]
+  [0.045, 0.050]: I_th>=0.835139, eps=0.0000060, brk>=+1.11e-05, max_eta<=0.0007 [PASS]
+  [0.220, 0.240]: I_th>=0.832982, eps=0.0001000, brk>=+7.50e-04, max_eta<=0.0168 [PASS]
+  [0.620, 0.640]: I_th>=0.820398, eps=0.0001000, brk>=+5.82e-03, max_eta<=0.1030 [PASS]
+  [0.980, 0.990]: I_th>=0.799794, eps=0.0001000, brk>=+1.70e-03, max_eta<=0.1921 [PASS]
+  [0.990, 1.000]: I_th>=0.799009, eps=0.0001000, brk>=+1.29e-03, max_eta<=0.1947 [PASS]
+  ALL 57 subintervals certified! min_brk >= +2.51e-06, max_eta <= 0.1947 [PASS]
+  [Regime II] completed in 6.49s
+
+=== [5/5] Independent cross-checks (q-integral, semigroup ODE, 2nd-moment identity) ===
+  Direct wavevector q-integral vs Im Li_2(r^2) at 5 complex points: max err < 1e-12 [PASS]
+  Semigroup derivative formula vs central FD: dI/da=+0.01273172, rel_err=4.71e-10 [PASS]
+  Exact 2nd-moment identity: LHS=0.183992382632, RHS=0.183992382632, diff=9.71e-16 [PASS]
+  [Cross-checks] completed in 0.12s
+
+=========================================================================
+  ALL 5 VERIFICATION MODULES PASSED (total runtime: 29.87s)
+  VERDICT: P(s1) > P(s2) RIGOROUSLY PROVED FOR EVERY 0 < s1 < s2 < 1.
+=========================================================================
