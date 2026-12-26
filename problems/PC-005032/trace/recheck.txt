@@ -1,0 +1,4 @@
+frame, angular potential, ground-state source and weight identities: 2108
+independent analytic disk matrix elements, including outer wall: 289
+Mellin packet constants at frequency zero: 0.22847329052223186 0.5 0.661346549067735 1.0942198076132383
+string radial flux convergence and displaced angular test passed
