@@ -1,0 +1,2 @@
+2000 rational intervals: binary divergence < 47/1000 nats
+perturbed strength < 38/1000 nats < 57/1000 bits
