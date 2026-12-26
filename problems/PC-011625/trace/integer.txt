@@ -1,0 +1,2 @@
+case 0 tight pairs 19 minimum integer slack 0
+case 1 tight pairs 21 minimum integer slack 0
