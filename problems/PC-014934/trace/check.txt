@@ -1,0 +1,13 @@
+cutoff, ratios 20.0 2.0 1.8918918918918919
+1.5 required outer final edge 2.9804
+5.0 required outer final edge 8.35443
+10.0 required outer final edge 16.35328
+15.0 required outer final edge 24.42455
+edges shift 1.5 16.0 5.0 N2/N1, V11,V12,V22, det(inverse)
+1.0715371 0.2083501 0.1705215 0.4383392 16.0641365
+other eigenvalue 0.192386
+other eigenvalue 0.21978
+edges shift 30.0 1.0 9.0 N2/N1, V11,V12,V22, det(inverse)
+0.1580834 0.2924048 0.6887653 0.5630717 -3.2283818
+other eigenvalue -0.13667
+other eigenvalue -0.171188
