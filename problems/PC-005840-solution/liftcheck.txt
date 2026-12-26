@@ -1,0 +1,4 @@
+Both wave equations and mixed stress: degree 8, timelike/spacelike/null pass
+Companion identity and monomials n=1..20 pass
+Leading invariant gradients in order t,x,y,z: Matrix([[0, 14, 16, 18], [0, -105, -96, -81], [0, 868, 896, 972], [32, 0, 0, 0]])
+Leading determinant: -774144
