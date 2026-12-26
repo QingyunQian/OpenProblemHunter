@@ -1,3 +1,4 @@
 128 threshold 0.03700340
 512 threshold 0.03700343
 finite index increment with both endpoint losses checked
+power coefficient 0.384900179 weak-loss floor 7.794228634

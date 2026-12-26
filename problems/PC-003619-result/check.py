@@ -27,3 +27,17 @@ for n in (1.,1.7):
             y=abs(d)*sqrt((2*n+d)**2+4*k*k)/(2*k*sqrt(n*(n+d)))
             check(abs(x-y)<1.e-12)
 print('finite index increment with both endpoint losses checked')
+
+
+# Endpoint optimization and separated-pattern refinement.
+z=1/sqrt(3)
+check(abs(2*z*(1-z*z)-4/(3*sqrt(3)))<1e-14)
+for x in [j/80 for j in range(81)]+[z]:
+    for y in [j/80 for j in range(81)]+[z]:
+        u,v=sqrt(1-x*x),sqrt(1-y*y)
+        check((x+y)*u*v<=4/(3*sqrt(3))+1e-14)
+        for a,b,c,d in [(1,2,3,4),(0,1,0,1),(1,0,1,2)]:
+            bound=2*a*c+3*sqrt(3)/4*(a*d+b*c)+4*b*d/(3*sqrt(3))
+            check((x+y)*(a+b*u)*(c+d*v)<=bound+1e-13)
+            check(bound<=2*(a+b)*(c+d))
+print("power coefficient %.9f weak-loss floor %.9f"%(2/(3*sqrt(3)),9*sqrt(3)/2))
