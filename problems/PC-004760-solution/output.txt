@@ -1,0 +1,9 @@
+directions [1, 1] external signed image of columns A B D | A B D (1-based) (5, 3, -1, 2, 6, -4)
+directions [2, 2] external signed image of columns A B D | A B D (1-based) (5, 4, 3, 2, 1, 6)
+guards and allowance 5 1 18 half layouts collision free
+guards and allowance 7 3 18 half layouts collision free
+m   pairs   cut width   plan length   NR depth   reciprocal minimum bound   reference
+14 294 21 5683 27 28 48
+20 540 27 10279 33 40 60
+64 4544 71 83583 77 128 148
+256 67328 263 1219071 269 512 532
