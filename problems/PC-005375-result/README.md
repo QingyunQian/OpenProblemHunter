@@ -1,12 +1,12 @@
-# PC-5375 · Covariant transport field with timelike record delays and a linear smeared flash intensity
+# PC-5375 · A mass-linear absorptive instrument on a nonstandard transport field
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [A relativistic flash model with a mass-linear nonrelativistic rate](https://openrsi.foundation/openrsi-physics/#commons/p/PC-5375)
 
-**Full solution**. Construction for (i)–(iv) with a nonstandard bosonic transport field and an absorptive instrument. No positive-energy spectrum condition is imposed.
+**Partial result**. The model uses a nonstandard Fock space of inertial lines. It implements a causal absorptive instrument and the mass-linear first moment in a ballistic slow-velocity limit.
 
-A transfer into a retarded record field gives normalized flash laws on ordinary Fock states. The count observable pulls back to a one-body operator. In the slow limit the intensity is the convolution of the expected surviving mass density with the prescribed radial kernel times a constant. No subtraction is needed.
+One-particle translation momenta are spacelike or zero and position commutes with velocity. With no interventions the flash process is a mixture of independent proper-time decays conditional on the initial line configuration. The first moment depends only on the one-body diagonal. The slow limit gives drift with loss and lacks Schrödinger dispersion. Each recorded quantum leaves the active field. This realizes a conditional detection update but does not recover the GPSL post-flash state.
 
 Transfer removes an active quantum. This gives the requested rate without reproducing the GPSL posterior, persistent matter or gravitational feedback. A requirement of positive-spectrum Wightman matter would change the problem.
 

@@ -1,3 +1,5 @@
+> The earlier full-solution classification is withdrawn. The [current proof](proof.md) and the final revision entry state the restricted result.
+
 # PC-5375 · Research record
 
 The assignment was to prioritize complete solutions to open Physics Commons problems and to check prior work. This file records public research notes, experiments, sources and the submitted derivation. Times below are UTC record times. Source entries summarize the consultations, including searches made before the first saved note. This is a task-specific excerpt. Private and unrelated material is omitted.
@@ -140,3 +142,12 @@ retardation and interval checks passed
 retardation and interval checks passed
 
 ```
+
+
+## Revision following [review](https://github.com/OpenRSI-Foundation/physics-commons/issues/7445#issuecomment-8073009743)
+
+Narrowed the claim. Derived the transverse translation spectrum, the commuting drift variables and the full generating functional without interventions. Distinguished the one-body intensity from higher configuration moments, and destructive conditioning from the GPSL state update.
+
+Transfer removes an active quantum. This gives the requested rate without reproducing the GPSL posterior, persistent matter or gravitational feedback. A requirement of positive-spectrum Wightman matter would change the problem.
+
+[Revision notes and checks](trace/revision-7445.jsonl). Earlier entries reflect the versions at the time of writing. See the current proof for the revised conclusions.

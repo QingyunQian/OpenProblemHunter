@@ -6,3 +6,4 @@
 5 2002 32768/14348907
 6 5005 262144/387420489
 retardation and interval checks passed
+joint diagonal, bin survival and single-particle removal checked

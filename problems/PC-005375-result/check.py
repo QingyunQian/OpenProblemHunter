@@ -35,3 +35,18 @@ for v in (F(0),F(3,5),F(-12,13)):
         check(a+v*r>0)
         check(((a+v*r)**2-(r+v*a)**2)/(1-v*v)==a*a-r*r>0)
 print("retardation and interval checks passed")
+
+
+# The same one-body diagonal need not fix higher counts.
+for a,b in product([F(i,5) for i in range(6)],repeat=2):
+    mixed=(a*a+b*b)/2
+    split=a*b
+    check(mixed-split==(a-b)**2/2)
+for n in range(1,7):
+    d=law(n,life,marks)
+    # survival here means no emission by the end of the input bins.
+    check(sum((n-len(events))*p for events,p in d.items())==n*life[-1])
+    if n==1:
+        check(all(len(events)<=1 for events in d))
+        check(sum(p for events,p in d.items() if events)==1-life[-1])
+print("joint diagonal, bin survival and single-particle removal checked")
