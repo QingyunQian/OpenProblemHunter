@@ -1,0 +1,2 @@
+exact primal and dual values agree: 228
+zero, identity and intermediate projectors included
