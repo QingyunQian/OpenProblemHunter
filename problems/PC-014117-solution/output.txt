@@ -1,0 +1,3 @@
+transport, two zero means, and pointwise cancellation verified
+ordinary narrow packet: exact nodes, antinode envelope, removable origin verified
+reversed log-odds limits and distinct two-family scalar coefficients verified
