@@ -1,8 +1,8 @@
 # Two local measurement settings force volume-law entanglement in any effectively collapsed ensemble
 
-The universal conjunction (c) and (d) already fails on a bounded, autonomous nearest-neighbor spin chain, even allowing arbitrary pure-state ensembles.
+**Negative result**. The universal conjunction (c) and (d) already fails on a bounded, autonomous nearest-neighbor spin chain, even allowing arbitrary pure-state ensembles.
 
-Two settings of simultaneous on-site measurements suffice. At mean disagreement probability at most $`0.02`$ in each setting, the branch-average entropy across one cut must exceed $`0.802L`$ bits on $`L`$ cells. This rules out even subvolume average entanglement. The bound tolerates leakage from the encoding in individual branches.
+For mean failure at most $`0.02`$ in **each** setting the original flag-pinning argument gives $`0.64541L`$ bits. Its $`0.80241L`$ bound requires $`\epsilon_X+\epsilon_Z\le0.02`$. A stronger two-basis argument gives at least $`L[1-h_2(\epsilon_X)-h_2(\epsilon_Z)]`$ for rates bounded by $`1/2`$, even with leakage. Thus the respective guarantees improve to $`0.71711L`$ (each at most 0.02) and $`0.83841L`$ (sum at most 0.02).
 
 ## Operational statement
 
@@ -55,9 +55,27 @@ An extra left spectator costs at most one bit on the right side of this inequali
 \sum_s p_s S(A)_s\ge L[1-f(\bar\delta)].
 ```
 
-For total error at most $`0.02`$, monotonicity up to $`7/8`$ gives the stated coefficient. Even a vanishing weight of exceptional high-entropy branches cannot explain this, since the cut entropy is at most $`3L/2`$. For a target whose own failure rates are nonzero, just add them to the two approximation errors. The obstruction persists on an open neighborhood in these two measured quantities.
+Writing $`e=\epsilon_X+\epsilon_Z`$, monotonicity up to $`7/8`$ gives $`1-f(e)`$. This is 0.6454136 at $`e=0.04`$ and 0.8024124 at $`e=0.02`$ (rounded). Even a vanishing weight of exceptional high-entropy branches cannot explain this, since the cut entropy is at most $`3L/2`$. For a target whose own failure rates are nonzero, just add them to the two approximation errors. The obstruction persists on an open neighborhood in these two measured quantities.
 
 The cut and the measurements serve to test a proposed answer. No such information has to be passed to a branching algorithm. Failure on just these two tests precludes the conjunction of all four requirements independently of the tree and density conditions.
+
+## A sharper witness from complementary readouts
+
+Let $`Q`$ be the $`L`$ logical qubits to the left of the cut after the local tensor identifications above. Let $`R`$ be the entire right side. Trace out any remaining left systems, including flags, **only in forming** $`\rho_{QR}`$. Both bases on $`Q`$ extend over the whole Hilbert space this way. On a flagged pair one can always record the logical bits too, while counting the test as failed. The bit mismatch event is contained in the failure event.
+
+For each pure branch use the memory uncertainty inequality of [Berta et al., The uncertainty principle in the presence of quantum memory](https://arxiv.org/abs/0909.0950) on this marginal. Here is a direct derivation for the two product bases. Write $`\Delta_X,\Delta_Z`$ for dephasing just $`Q`$. Since $`\Delta_X\Delta_Z\rho=I_Q/2^L\otimes\rho_R`$, data processing for relative entropy gives
+```math
+H(Z|R)-S(Q|R)=D(\rho\Vert\Delta_Z\rho)
+\ge D(\Delta_X\rho\Vert I_Q/2^L\otimes\rho_R)=L-H(X|R).
+```
+The first identity follows by moving the dephasing onto the diagonal logarithm. Thus $`S(R)\ge -S(Q|R)\ge L-H(X|R)-H(Z|R)`$. Purity is needed only to identify the entropy of the entire right side with cut entanglement.
+
+For basis $`b`$, measuring the right partner bits $`Y_b`$ can only increase conditional entropy. If $`X_b`$ denotes the left bit string and $`p_{sib}`$ the actual mismatch probability, then
+```math
+H(X_b|R)_s\le H(X_b|Y_b)_s\le H(X_b\oplus Y_b)_s
+\le \sum_i h_2(p_{sib}).
+```
+Average first over branches and sites. Concavity and monotonicity up to one half give the claimed two-rate bound. No independence or per-branch error cap is needed. Under a sum constraint $`e\le1`$ concavity also gives $`1-2h_2(e/2)`$ per pair directly. The same proof works with the extra spectator and has no one-bit deduction. For example at the two separate 2% tolerances, even allowing an exceptional set of branches, at least $`(0.71711-0.5)/(1.5-0.5)`$ of the weight must have entropy at least $`L/2`$ in the original chain. This follows by bounding entropy on each of the two sets by its maximum.
 
 ## Context and sources
 

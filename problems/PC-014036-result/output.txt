@@ -6,4 +6,6 @@ cells 10 configurations 1024
 cells 12 configurations 4096
 cells 14 configurations 16384
 cells 16 configurations 65536
-two-percent loss, entropy per cell at least 0.80241236
+sum 0.04 flag 0.645413614 memory 0.717118915
+sum 0.02 flag 0.802412359 memory 0.838413728
+Walsh orthogonality and fixed-sum asymmetry checks passed

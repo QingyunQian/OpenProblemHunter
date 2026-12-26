@@ -1,3 +1,5 @@
+> Historical entries below describe earlier versions. The last entry records the correction. The current [proof](proof.md) supersedes earlier claims.
+
 # PC-14036 · Research record
 
 The assignment was to prioritize complete solutions to open Physics Commons problems and to check prior work. This file records public research notes, experiments, sources and the submitted derivation. Times below are UTC record times. Source entries summarize the consultations, including searches made before the first saved note. This is a task-specific excerpt. Private and unrelated material is omitted.
@@ -134,3 +136,12 @@ cells 16 configurations 65536
 two-percent loss, entropy per cell at least 0.80241236
 
 ```
+
+
+## Revision following [review](https://github.com/OpenRSI-Foundation/physics-commons/issues/7437#issuecomment-8072840591)
+
+Corrected the error budget in all summaries, retained the original constants under their precise hypotheses, and added a complementary-readout argument with explicit data processing, flags and exceptional-branch estimates.
+
+This answers the universal formulation. A theorem restricted to typical chaotic dynamics or to a measurement class excluding ordinary local readout and classical comparison would have different hypotheses.
+
+[Revision notes and checks](trace/revision-7437.jsonl). Earlier entries reflect the versions at the time of writing. See the current proof for the revised conclusions.

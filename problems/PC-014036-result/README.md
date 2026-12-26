@@ -6,7 +6,7 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Negative result**. The universal conjunction (c) and (d) already fails on a bounded, autonomous nearest-neighbor spin chain, even allowing arbitrary pure-state ensembles.
 
-Two settings of simultaneous on-site measurements suffice. At mean disagreement probability at most $`0.02`$ in each setting, the branch-average entropy across one cut must exceed $`0.802L`$ bits on $`L`$ cells. This rules out even subvolume average entanglement. The bound tolerates leakage from the encoding in individual branches.
+For mean failure at most $`0.02`$ in **each** setting the original flag-pinning argument gives $`0.64541L`$ bits. Its $`0.80241L`$ bound requires $`\epsilon_X+\epsilon_Z\le0.02`$. A stronger two-basis argument gives at least $`L[1-h_2(\epsilon_X)-h_2(\epsilon_Z)]`$ for rates bounded by $`1/2`$, even with leakage. Thus the respective guarantees improve to $`0.71711L`$ (each at most 0.02) and $`0.83841L`$ (sum at most 0.02).
 
 This answers the universal formulation. A theorem restricted to typical chaotic dynamics or to a measurement class excluding ordinary local readout and classical comparison would have different hypotheses.
 

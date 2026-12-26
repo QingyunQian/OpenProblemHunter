@@ -23,7 +23,20 @@ for L in range(2,17,2):
         check(sorted(dest)==[2*i+1-b for i,b in enumerate(bits[::-1])])
         check(sum(x>y for i,x in enumerate(dest) for y in dest[i+1:])==L*(L-1)//2)
     print("cells",L,"configurations",2**L)
-p=.02
-bound=1+p*log2(p)+(1-p)*log2(1-p)-p*log2(7)
-check(bound>.802)
-print("two-percent loss, entropy per cell at least %.8f"%bound)
+
+def h(x):
+    return -x*log2(x)-(1-x)*log2(1-x) if 0<x<1 else 0.
+for e,old,new in [(.04,.64541,.71711),(.02,.80241,.83841)]:
+    flag=1-h(e)-e*log2(7)
+    mem=1-2*h(e/2)
+    check(old<flag<old+1e-5 and new<mem<new+1e-5)
+    for k in range(101):
+        x=e*k/100
+        check(1-h(x)-h(e-x)>=mem-1e-14)
+    print("sum %.2f flag %.9f memory %.9f"%(e,flag,mem))
+# Every pair of complementary product bases has constant overlap squared.
+for n in range(1,6):
+    for x,z in product(range(1<<n),repeat=2):
+        val=sum((-1)**(((x^z)&y).bit_count()) for y in range(1<<n))
+        check(val==((1<<n) if x==z else 0))
+print("Walsh orthogonality and fixed-sum asymmetry checks passed")
