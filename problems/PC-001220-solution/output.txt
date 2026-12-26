@@ -1,0 +1,8 @@
+predicted linear coefficient 0.0015033392
+Omega=0.08   integrated / Omega=0.0015191301
+Omega=0.04   integrated / Omega=0.0015072761
+Omega=0.02   integrated / Omega=0.0015043228
+Omega=0.01   integrated / Omega=0.0015035851
+Omega=0.005   integrated / Omega=0.0015034007
+Omega=0.0025   integrated / Omega=0.0015033546
+pointwise oscillator and integrated balance checks passed
