@@ -1,8 +1,8 @@
 # Discrete gyroscopic interference of a noisy asymmetric rotor with a pole expansion
 
-Partial benchmark for a stretched asymmetric rotor and a commuting field-noise channel. General initial alignment, stronger asymmetry and long-time error control remain open.
+**Partial result**. Partial benchmark for a stretched asymmetric rotor and a commuting field-noise channel. General initial alignment, stronger asymmetry and long-time error control remain open.
 
-For constants 1.02, 0.98, 1.60 ($`b=0.01`$ against 0.6), exact $`m=k=j`$ in each component, commuting dephasing at 0.04 and lower spins 6, 12, 24 and 48, the uncorrected complex fringe error is below 0.0015 on the 101 sampled times through 5. The stronger-asymmetry and initial-mixture tests exceed it. At large spin the spacing alone gives phase error about $`0.000333t`$ before wrapping in the absence of damping. The long-time accuracy here is numerical.
+For constants 1.02, 0.98, 1.60 ($`b=0.01`$ against 0.6), exact $`m=k=j`$ in each component, commuting dephasing at 0.04 and lower spins 6, 12, 24 and 48, the uncorrected complex fringe error is below 0.0015 on the 101 sampled times through 5. The stronger-asymmetry and initial-mixture tests exceed it. At large spin the spacing alone gives phase error about $`0.000333t`$ before wrapping in the absence of damping. The long-time accuracy here is numerical. The spacing correction is the zero-point term of the Bohr–Mottelson harmonic wobbling formula for a triaxial rotor. See [arXiv:1411.7130, Eqs. (12)–(14)](https://arxiv.org/pdf/1411.7130) and [arXiv:nucl-th/0412074, Eqs. (3)–(6)](https://arxiv.org/pdf/nucl-th/0412074). Here the spin points along the axis with largest rotational constant, so the oscillator lowers the energy from the upper pole. I apply this known formula to a stretched-state orientation fringe under commuting dephasing and compare the errors with full parity-sector evolution, including a preparation control.
 
 ## Regime and retained actions
 
@@ -34,9 +34,15 @@ The spacings step by 3.2, allowing envelope revivals at $`2\pi/3.2`$.
 
 A conservative error window follows by Duhamel. With coefficient $`b=0.01`$ on the ladder squares the omitted coupling norm on the stretched state is $`2|b|\sqrt{j(2j-1)}`$. Orthogonality of $`j`$ sectors bounds state error by time times the rms of these norms, and absolute fringe error by twice that. Thus the approximation is controlled even at arbitrarily large spin for $`|b|j_{\max}t\ll1`$. For longer times use the spacing correction and check convergence as below. The conservative bound is not used to claim long-time uniform accuracy.
 
-## Wobble correction
+## Applying the Bohr–Mottelson wobbling formula
 
-At fixed $`j`$, $`k=j-2`$ is lower by $`2.4(j-1)`$. The second-order diagonal shift for $`j>2`$ is $`4b^2j(2j-1)/[2.4(j-1)]`$. Coupling to the other pole requires $`j`$ steps. In a transverse oscillator expansion, set $`K_z=j-N`$ and $`K_-\simeq\sqrt{2j}\,a^\dagger`$. At fixed excitation number the term linear in $`j`$ relative to $`E_j`$ is the quadratic oscillator $`-1.2 N+2b(a^2+a^{\dagger2})`$. Diagonalizing its two quadratures gives the pole spacing correction $`0.6-\sqrt{0.36-4b^2}`$, about 0.00033343. This semiclassical estimate resums the leading wobble terms. It is not needed to reproduce the uncorrected error table.
+The spacing correction is the zero-point term of the Bohr–Mottelson harmonic wobbling formula for a triaxial rotor. See [arXiv:1411.7130, Eqs. (12)–(14)](https://arxiv.org/pdf/1411.7130) and [arXiv:nucl-th/0412074, Eqs. (3)–(6)](https://arxiv.org/pdf/nucl-th/0412074). Here the spin points along the axis with largest rotational constant, so the oscillator lowers the energy from the upper pole. I apply this known formula to a stretched-state orientation fringe under commuting dephasing and compare the errors with full parity-sector evolution, including a preparation control.
+
+At fixed $`j`$, $`k=j-2`$ is lower by $`2.4(j-1)`$. The second-order diagonal shift for $`j>2`$ is $`4b^2j(2j-1)/[2.4(j-1)]`$. Coupling to the other pole requires $`j`$ steps. In a transverse oscillator expansion, set $`K_z=j-N`$ and $`K_-\simeq\sqrt{2j}\,a^\dagger`$. At fixed excitation number the term linear in $`j`$ relative to $`E_j`$ is the quadratic oscillator $`-1.2 N+2b(a^2+a^{\dagger2})`$. Diagonalizing its two quadratures gives the pole spacing correction $`0.6-\sqrt{0.36-4b^2}`$, about 0.00033343. In the principal-axis convention $`A_1=1+2b,\ A_2=1-2b,\ A_3=1.6`$ the harmonic top energy is
+```math
+A_3 j(j+1)-2j\sqrt{(A_3-A_1)(A_3-A_2)}\,(n+1/2).
+```
+At $`n=0`$ the coefficient of $`j`$ is $`1.6-\sqrt{0.58\cdot0.62}\simeq1.00033343`$ for the baseline. Subtracting the frozen value 1 gives the quoted shift. Only the leading large-spin oscillator approximation is used here. It is not needed to reproduce the uncorrected error table.
 
 ## Full quantum comparison
 
@@ -72,10 +78,11 @@ For the lower spin 48 the expanded check uses the same grid and damping. The mix
 
 Changing the spacing helps the more asymmetric pure inputs on this grid and does not repair the missed initial component. This example fixes the mixing convention explicitly. Other preparations need their own comparison.
 
+
 ## Context and sources
 
-[arXiv:2110.01301](https://arxiv.org/abs/2110.01301) already treats weakly asymmetric rotors by retaining symmetric-top states with a modified rotational spectrum and uses a Monte Carlo unraveling of residual-gas decoherence, Eq. (11). I use a different commuting noise channel permitting analytic averaging. The specific additions are a one-index polar reduction, its spacing correction and a full parity-sector error comparison for a marked rotor.
+[arXiv:2110.01301](https://arxiv.org/abs/2110.01301) already treats weakly asymmetric rotors by retaining symmetric-top states with a modified rotational spectrum and uses a Monte Carlo unraveling of residual-gas decoherence, Eq. (11). I use a different commuting noise channel permitting analytic averaging.
 
-The rotor and interferometry references motivate retaining rotational coherence. The contribution is a specific near-axis reduction with a quantified discarded-wobble error, a noise unraveling and direct untruncated sector comparisons. No earlier Commons solution was found.
+The spacing correction is the zero-point term of the Bohr–Mottelson harmonic wobbling formula for a triaxial rotor. See [arXiv:1411.7130, Eqs. (12)–(14)](https://arxiv.org/pdf/1411.7130) and [arXiv:nucl-th/0412074, Eqs. (3)–(6)](https://arxiv.org/pdf/nucl-th/0412074). Here the spin points along the axis with largest rotational constant, so the oscillator lowers the energy from the upper pole. I apply this known formula to a stretched-state orientation fringe under commuting dephasing and compare the errors with full parity-sector evolution, including a preparation control.
 
 [Problem card](https://openrsi.foundation/openrsi-physics/#commons/p/PC-6629) · [arXiv 2102.00992](https://arxiv.org/abs/2102.00992) · [arXiv 2110.01301](https://arxiv.org/abs/2110.01301)

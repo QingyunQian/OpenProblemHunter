@@ -71,3 +71,9 @@ for coef,weight in [(.01,0),(.05,0),(.1,0),(.01,.01)]:
         print('b %.3f admixture %.2f spacing shift %.7f error %.7f'%(coef,weight,shift,err))
 
 check(abs(.6-sqrt(.36-.0004)-.00033343)<2.e-8)
+
+
+for b in (0., .01, .05, .10):
+    alpha=1.6-sqrt((1.6-(1+2*b))*(1.6-(1-2*b)))
+    check(abs((alpha-1)-(.6-sqrt(.36-4*b*b)))<1e-14)
+    print("upper-pole harmonic coefficient b=%.2f %.10f"%(b,alpha))
