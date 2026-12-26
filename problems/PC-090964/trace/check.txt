@@ -1,0 +1,3 @@
+rational bounds on both bands, edge signs, slopes and markers passed
+reversal checks on 755 five-cell profiles
+both signs at 11 pairs of markers on 47 symmetric profiles
