@@ -1,0 +1,8 @@
+all six unordered pairs, complement on the full Pauli basis passed
+connected overlap supports 38
+ray labelings with at least three distinct rays 168
+p 2/3 exact string hit probabilities checked 340
+p 4/5 exact string hit probabilities checked 340
+p 19/20 exact string hit probabilities checked 340
+p 999/1000 exact string hit probabilities checked 340
+singleton exceptional entropy comparison passed
