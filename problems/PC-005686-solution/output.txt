@@ -1,0 +1,22 @@
+time 0.3 actual, local, slip, history in drift units
+[[-7.0154800e-01 -1.2564969e+00]
+ [-6.8643650e-01 -1.4558172e+00]
+ [-1.5111800e-02  1.9572460e-01]
+ [ 3.0000000e-07  3.5957000e-03]]
+time 0.55 actual, local, slip, history in drift units
+[[-0.4169506 -0.5726252]
+ [-0.4140166 -0.6790923]
+ [-0.0037084  0.0843346]
+ [ 0.0007744  0.0221325]]
+time 1.0 actual, local, slip, history in drift units
+[[-0.163603  -0.1542362]
+ [-0.1637498 -0.1906804]
+ [-0.0003372  0.0191609]
+ [ 0.000484   0.0172833]]
+time 1.5 actual, local, slip, history in drift units
+[[-5.78829e-02 -4.00630e-02]
+ [-5.80245e-02 -5.11241e-02]
+ [-2.65000e-05  3.79850e-03]
+ [ 1.68100e-04  7.26260e-03]]
+equilibrium memory eigenvalues at zero lag [0.0258878 0.1302631]
+both projected evolutions and slip identity verified

@@ -1,0 +1,6 @@
+single-edge discarded absolute weight below 1.72e-37
+(1, 0, 0, 0) ratio and charge variance 0.9897224592 0.0088278981
+(1, 1, 0, 0) ratio and charge variance 0.9897224559 0.0088278981
+(1, 0, 1, 0) ratio and charge variance 0.9803622302 0.0176557963
+(1, 1, 1, 1) ratio and charge variance 1.0000000000 0.0000000000
+unit pair, all residues zero [ 1 -1  0  0]
