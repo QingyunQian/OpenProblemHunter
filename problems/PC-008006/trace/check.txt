@@ -1,0 +1,16 @@
+  0 r 1.045000 cost 0.2637470 width 0.000000 bracket 0.000000 0.000000
+ q 0.50 first 0.513747 second 0.486253 no plateau
+ q 0.49 first 0.514130 second 0.485870 no plateau
+ q 0.47 first 0.515582 second 0.484418 no plateau
+ 80 r 0.809090 cost 0.2047687 width 0.090463 bracket 0.090455 0.095455
+ q 0.50 first 0.454769 second 0.545231
+ q 0.49 first 0.453948 second 0.546052
+ q 0.47 first 0.452839 second 0.547161
+140 r 0.623223 cost 0.1583007 width 0.183399 bracket 0.183389 0.188389
+ q 0.50 first 0.408301 second 0.591699
+ q 0.49 first 0.406531 second 0.593469
+ q 0.47 first 0.403405 second 0.596595
+200 r 0.437276 cost 0.1118119 width 0.276376 bracket 0.276362 0.281362
+ q 0.50 first 0.361812 second 0.638188
+ q 0.49 first 0.359094 second 0.640906
+ q 0.47 first 0.353949 second 0.646051
