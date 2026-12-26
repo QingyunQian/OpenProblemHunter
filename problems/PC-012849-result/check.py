@@ -14,8 +14,22 @@ for b in (1e-4,1.e-3,2.e-3):
    values.append(s*t*((j+b*p/2)-(j-b*p/2))/4)
  check(abs(sum(values)/b/P+1)<1.e-9)
  print(b,round(b*P/h,5))
-count=2*(5*1.e-7*m/(T*P))**2
-check(3.89e9<count<3.91e9)
+a=h*T/m
+w=sqrt(1001*a/2)
+check(240.70<w*1e9<240.72)
+check(2*(100e-9)**2<1000*a)
+count=2*(5*w*m/(T*P))**2
+check(2.257e10<count<2.259e10)
+check(abs(count/(25*m*h*1001/(T*P*P))-1)<1e-13)
+print("width nm %.8f five-sigma count per plane %.2f"%(w*1e9,count))
+for x in (.25,.9,1.,1.3,3.):
+    w1,w2=w*x,w/x
+    check(25*(w1*w1+w2*w2)*(m/(T*P))**2 >= count*(1-1e-13))
+# Equal opposite momenta, distinct single-origin couples, zero differences.
+for separation in (-5,2,7):
+    z=[(separation-O)*3+(-O)*(-3) for O in (-13,0,9)]
+    check(z==[3*separation]*3)
+print("two-origin cancellation and single-origin separation dependence checked")
 print(P,P/m,P*T/m,P/e/T,round(count))
 
 ordinary=e*1.e8*T**2/(2*m)
