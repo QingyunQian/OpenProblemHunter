@@ -1,0 +1,6 @@
+positive-energy 1-jet real rank 32 / 32
+predicted derivative 0.17088307
+Nt Nx eps logratio+ logratio- derivative
+48 12 0.04 0.00654099 -0.00713616 0.17096441
+96 24 0.02 0.00334362 -0.00349252 0.17090350
+192 48 0.01 0.00169027 -0.00172750 0.17088819
