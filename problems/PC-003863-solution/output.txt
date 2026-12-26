@@ -1,0 +1,75 @@
+sensitivity {}
+geocoded 3306
+groups, train, test 22 1913 832 quartiles of D 0.108306 0.148109 0.186052
+0 0.890012 cluster se 0.014496 test rmse,mae 0.310454 0.245058
+1 0.525433 0.562007 cluster se 0.034365 0.056776 test rmse,mae 0.243245 0.186431
+2 0.512878 0.567366 -2.600515 cluster se 0.029601 0.042454 0.287077 test rmse,mae 0.213186 0.163761
+r, D vs x 0.648710 -0.003491 mediated contributions 0.368056 0.009079
+effect size 1.481816 0.878073
+3 0.506894 0.578864 -2.525524 0.283562 cluster se 0.029635 0.048164 0.326844 0.147152 test rmse,mae 0.213170 0.163217
+4  cluster se  test rmse,mae 0.253734 0.197677
+0 1 MSE improvement, interval, positive groups 0.386106 0.264539 0.461512 19
+1 2 MSE improvement, interval, positive groups 0.231875 0.126669 0.336040 19
+0 2 MSE improvement, interval, positive groups 0.528452 0.423259 0.571674 19
+2 3 MSE improvement, interval, positive groups 0.000154 -0.025409 0.017104 10
+0 4 MSE improvement, interval, positive groups 0.332020 0.258862 0.378334 19
+sensitivity {'coarse': True}
+geocoded 3306
+groups, train, test 22 1913 832 quartiles of D 0.101849 0.143546 0.194023
+0 0.890012 cluster se 0.014496 test rmse,mae 0.310454 0.245058
+1 0.639314 0.473082 cluster se 0.020477 0.044430 test rmse,mae 0.266848 0.208316
+2 0.602460 0.552042 -1.230263 cluster se 0.021626 0.041470 0.092096 test rmse,mae 0.250423 0.195998
+r, D vs x 0.529925 0.004055 mediated contributions 0.292541 -0.004989
+effect size 1.466160 0.940341
+3 0.604658 0.548392 -1.272876 -0.087743 cluster se 0.025799 0.048403 0.150854 0.193802 test rmse,mae 0.250139 0.195815
+4  cluster se  test rmse,mae 0.269917 0.212840
+0 1 MSE improvement, interval, positive groups 0.261187 0.152980 0.330558 18
+1 2 MSE improvement, interval, positive groups 0.119319 0.071582 0.155004 15
+0 2 MSE improvement, interval, positive groups 0.349342 0.241168 0.408518 19
+2 3 MSE improvement, interval, positive groups 0.002264 -0.004071 0.010797 11
+0 4 MSE improvement, interval, positive groups 0.244095 0.197752 0.285835 19
+sensitivity {'omit': True}
+geocoded 3306
+groups, train, test 21 1225 536 quartiles of D 0.094447 0.123235 0.159371
+0 0.889769 cluster se 0.021050 test rmse,mae 0.316535 0.247291
+1 0.532559 0.536848 cluster se 0.052897 0.082118 test rmse,mae 0.255507 0.194717
+2 0.495697 0.573868 -2.717569 cluster se 0.044159 0.065633 0.434455 test rmse,mae 0.219753 0.165746
+r, D vs x 0.665384 -0.004500 mediated contributions 0.381842 0.012230
+effect size 1.488509 0.872949
+3 0.492991 0.578082 -2.710342 0.087972 cluster se 0.045789 0.069619 0.439125 0.126654 test rmse,mae 0.219963 0.165902
+4  cluster se  test rmse,mae 0.264809 0.206040
+0 1 MSE improvement, interval, positive groups 0.348430 0.242568 0.459175 18
+1 2 MSE improvement, interval, positive groups 0.260286 0.099454 0.367165 17
+0 2 MSE improvement, interval, positive groups 0.518025 0.388048 0.582768 18
+2 3 MSE improvement, interval, positive groups -0.001915 -0.005588 0.000885 8
+0 4 MSE improvement, interval, positive groups 0.300124 0.243155 0.362089 18
+sensitivity {'exact': True}
+geocoded 3306
+groups, train, test 22 1803 787 quartiles of D 0.110133 0.149164 0.186892
+0 0.891150 cluster se 0.012428 test rmse,mae 0.306514 0.242431
+1 0.524361 0.564182 cluster se 0.036018 0.059172 test rmse,mae 0.236302 0.183229
+2 0.511931 0.568044 -2.582188 cluster se 0.029897 0.043094 0.249308 test rmse,mae 0.207161 0.160834
+r, D vs x 0.650125 -0.003842 mediated contributions 0.369299 0.009920
+effect size 1.482512 0.878878
+3 0.506023 0.579624 -2.507149 0.296787 cluster se 0.030192 0.049170 0.289992 0.157981 test rmse,mae 0.207112 0.160149
+4  cluster se  test rmse,mae 0.248738 0.194418
+0 1 MSE improvement, interval, positive groups 0.405662 0.292226 0.472524 19
+1 2 MSE improvement, interval, positive groups 0.231431 0.135570 0.322921 20
+0 2 MSE improvement, interval, positive groups 0.543210 0.431029 0.591917 19
+2 3 MSE improvement, interval, positive groups 0.000471 -0.029328 0.019209 10
+0 4 MSE improvement, interval, positive groups 0.341455 0.266246 0.386750 19
+sensitivity {'other': True}
+geocoded 3306
+groups, train, test 22 832 1913 quartiles of D 0.115134 0.146131 0.181979
+0 0.881048 cluster se 0.011356 test rmse,mae 0.320213 0.248081
+1 0.523790 0.539880 cluster se 0.026657 0.036808 test rmse,mae 0.247029 0.190024
+2 0.539320 0.516672 -2.311502 cluster se 0.020236 0.023356 0.447648 test rmse,mae 0.218085 0.165636
+r, D vs x 0.661736 0.000075 mediated contributions 0.341901 -0.000173
+effect size 1.430652 0.890854
+3 0.538872 0.517387 -2.307390 0.086460 cluster se 0.019749 0.023541 0.466162 0.140505 test rmse,mae 0.217706 0.165414
+4  cluster se  test rmse,mae 0.260613 0.198706
+0 1 MSE improvement, interval, positive groups 0.404861 0.295311 0.478901 19
+1 2 MSE improvement, interval, positive groups 0.220609 0.137488 0.271060 19
+0 2 MSE improvement, interval, positive groups 0.536154 0.464964 0.569654 21
+2 3 MSE improvement, interval, positive groups 0.003472 -0.003471 0.007334 10
+0 4 MSE improvement, interval, positive groups 0.337608 0.277193 0.375396 22
