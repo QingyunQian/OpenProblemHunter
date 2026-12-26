@@ -1,0 +1,45 @@
+========================================================================
+PART 1: SymPy Exact Algebraic Certificates
+========================================================================
+  [PASS] 1A: Theorem 1 quartic Fourier expansion & Q - 6su = (7/2)s^2 + 4su + 5u^2
+  [PASS] 1B: Theorem 2 Exact Bogomolny identities: Phi_m(h) == 0, C^1 match, E > sqrt(1-m)K & linear identity
+  [PASS] 1C-1: Exact Neutral-Mode Wronskian Identity (all k, wt, c, H)
+  [PASS] 1C-2: Exact N^2 cancellation & 6*Gamma decomposition
+  [PASS] 1C-3: Exact vanishing 6*Gamma_stripe == 0 for all m in (0, 1)
+  [PASS] 1C-4: Case 1 (A >= 0, k = 3 - 12A/c): disc = -64 c^2 t(1-6t)(6(t-1/12)^2 + 23/24) <= 0
+  [PASS] 1C-5: Case 2 P_7(X) identity, P_7(-A) < 0, antiderivatives (1/12, 1/60) & m_tilde(c)
+
+========================================================================
+PART 2: Theorem 1 -- 1D Circle Lemma (gamma = 53/20 = 2.65 < 8/3)
+========================================================================
+  [PASS] 2A: Exact rational AM-GM certificates: c_1 <= 11237/100000, c_2 <= 7773/100000
+  [PASS] 2B: Rigorous iv bound: S_max <= 0.5213957456, 2*S_max <= 1.042791491 < 1.0428
+  [PASS] 2C-1: Small-u patch u in [0, 0.005] certified: max <= 2.4875988 < 2.65
+  [PASS] 2C-2: Compact 3D region certified in 16979 iv boxes: max <= 2.6499851 < 2.65 (8.47s)
+
+========================================================================
+PART 3: Theorem 2 -- 100% Pure-Analytic Exact Bogomolny Proof Checks
+========================================================================
+  [PASS] 3A: Exact supremum beta(m) < 239/240 (0.995833) < 1 for all m in (0, 1)
+  [PASS] 3B: High-precision check of I_ell(sqrt(t)), d/dt = -(K-E), d^2/dt^2 = E/(2t)
+  [PASS] 3C: Pure-analytic Theorem 2 identities verified across m in [1e-6, 1 - 1e-12] (0.01s)
+
+========================================================================
+PART 4: Theorem 3 Case 2 -- Zero-Bump-Counting Pole & Tail Rigidity
+========================================================================
+  [PASS] 4A: Edge c in (2, 2.02]: pole ratio >= 79.013x, tail ratio >= 8.0335x
+  [PASS] 4B: Edge c in [2.98, 3): pole ratio >= 3.0357x, tail ratio >= 2.7202x
+  [PASS] 4C: Interior [2.02, 2.98] x [0, 1] certified in 233 iv boxes (0.18s):
+         Certified min pole ratio >= 1.5377x > 1
+         Certified min tail ratio >= 1.0163x > 1
+
+========================================================================
+PART 5: Independent Randomized Numerical Stress Tests
+========================================================================
+  [PASS] 5A: 1D Circle Lemma (2000 random S^1 tests, gamma=2.65): max LHS/RHS = 0.99683191 <= 1
+  [PASS] 5B: Exact Bogomolny 1D inequality A1(g) - B1(g) >= S(m) (1000 trials): min gap/S = -7.598e-13
+  [PASS] 5C: 2D PC-90993 exact dealiased stress test (600 trials across m): max (RHS - LHS)/LHS = -7.603e-04 <= 0
+
+========================================================================
+ALL RIGOROUS VERIFICATION CHECKS PASSED! Total time: 9.68s
+========================================================================
