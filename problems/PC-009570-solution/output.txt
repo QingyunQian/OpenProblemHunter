@@ -1,0 +1,6 @@
+Exact tridegree coefficient and derivative comparisons: 3750
+N, M 8 0 fixed, transfer, constant, remainder -0.078251637 -0.078251637 -0.000000000 0.000000000
+N, M 8 1 fixed, transfer, constant, remainder -0.696558995 -0.696558995 -0.243542909 0.243542909
+N, M 8 3 fixed, transfer, constant, remainder -15.290424428 -3.309927939 -0.640503685 12.621000173
+N, M 8 2 fixed, transfer, constant, remainder -2.094929509 -3.358200850 -1.270180640 0.006909299
+N, M 24 14 fixed, transfer, constant, remainder -174.049149486 -33.022103104 -0.428248893 141.455295275
