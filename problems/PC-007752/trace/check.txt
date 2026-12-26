@@ -1,0 +1,5 @@
+k 1 dimensions for p=0,...,k+2 [2, 1, 0, 0]
+k 2 dimensions for p=0,...,k+2 [3, 2, 1, 0, 0]
+k 3 dimensions for p=0,...,k+2 [4, 3, 2, 1, 0, 0]
+k 4 dimensions for p=0,...,k+2 [5, 4, 3, 2, 1, 0, 0]
+k 5 dimensions for p=0,...,k+2 [6, 5, 4, 3, 2, 1, 0, 0]
