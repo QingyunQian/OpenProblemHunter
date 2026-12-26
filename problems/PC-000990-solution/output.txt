@@ -1,0 +1,4 @@
+vacuum wave, parallel du, opposite tidal eigenvalues
+verified conformal cone comparison
+both product factors Einstein with constant 1
+both product factors Einstein with constant -1
