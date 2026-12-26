@@ -1,0 +1,8 @@
+d=3 controlled=True outcomes=9 uniform=yes F_min=1.000000000 F_avg=1.000000000
+d=3 controlled=False outcomes=9 uniform=yes F_min=0.111111111 F_avg=0.407407407
+d=4 controlled=True outcomes=16 uniform=yes F_min=1.000000000 F_avg=1.000000000
+d=4 controlled=False outcomes=16 uniform=yes F_min=0.000000000 F_avg=0.250000000
+d=5 controlled=True outcomes=25 uniform=yes F_min=1.000000000 F_avg=1.000000000
+d=5 controlled=False outcomes=25 uniform=yes F_min=0.040000000 F_avg=0.232000000
+d=7 controlled=True outcomes=49 uniform=yes F_min=1.000000000 F_avg=1.000000000
+d=7 controlled=False outcomes=49 uniform=yes F_min=0.183673469 F_avg=0.300291545
