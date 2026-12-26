@@ -1,0 +1,7 @@
+nodes per interval 36 max relative LS defect 1.403e-14
+nodes per interval 64 max relative LS defect 5.464e-15
+endpoint -1 phase defect 9.374e-14
+endpoint 1 phase defect 1.023e-13
+literal (1+B)/(1-B), max relative LS defect 0.9865
+opposite sign, nodes 48 max relative LS defect 5.826e-15
+opposite sign, nodes 80 max relative LS defect 2.675e-14
