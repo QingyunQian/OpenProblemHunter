@@ -1,0 +1,10 @@
+=== PC-90989 Certified Verification Suite ===
+[PASS 1] Connector bound: x_* in [6.31573959694583, 6.3157395969458301], e_A in [7.6575768269001585, 7.6575768269001587], 2*e_A >= 15.31515365 > 4*pi = 12.56637061
+[PASS 2] Figure-8 bound: c_8 in [0.394757, 0.394758], km >= 3.3044579, E_fig8 >= 16.90796358 > 4*pi
+[PASS 3] Case I (Lambda > 0): 5-interval bound gives km >= 2.9246957 > 2.92 => E/L >= 2.0242409 > 2
+[PASS 4] Case II.5 (A1p/A2p, c >= 0.39475, u in [0,1]): certified MIN E >= 12.92155474 > 4*pi
+[PASS 5a] Case II.6a (A1m/A2m, c in [0.35, 0.5)): certified MIN E >= 13.57674726 > 4*pi
+[PASS 5b] Case II.6b (A1m/A2m corner, u in [0.998, 1)): km >= 5.2318448, certified MIN E >= 22.13360182 > 4*pi
+[PASS 5c] Case II.6c (A1m/A2m 2D box, 364 cells on [0,0.35]x[0,0.998]): certified MIN E >= 14.2277199 > 4*pi
+[PASS 6] Analytic identities, orbit pairing, Wall-Excision check (|dE|=0.0e+00), & exact blister crossover: d_* = 0.0480280023604, Dth_* = 1.2821312 < 2*pi, E_* = 12.47031461, max|gamma| = 1.0
+ALL 6 VERIFICATION CHECKS PASSED IN 6.83s.
