@@ -1,0 +1,5 @@
+channel 0 residual zero through 6 degree 8
+channel 2 residual zero through 6 degree 10
+jet at log a / pi = 1 K/a, outward phase rate / Omega -3.0051684872 0.9999989743
+jet at log a / pi = 2 K/a, outward phase rate / Omega -3.0000098076 0.9999999999
+jet at log a / pi = 3 K/a, outward phase rate / Omega -3.0000000183 1.0
