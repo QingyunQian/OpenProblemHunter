@@ -1,0 +1,7 @@
+reference and empirical [0.0717  0.34326 0.57651 0.00853] [0.07267 0.34416 0.57479 0.00837]
+chosen port, final weight 1 1.0
+collisions per pair, error 16 0.01062691
+collisions per pair, error 64 0.002578
+collisions per pair, error 256 0.000639735
+collisions per pair, error 1024 0.000159638
+singlet correlations [-0.7113 -0.7101 -0.7114  0.7124]
