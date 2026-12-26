@@ -1,0 +1,112 @@
+Gate fits: samples, longitudinal phase, displacement, transverse, apparent beta and fraction, then worst relative residual by channel
+run sign r contrast modes mu_Hz kc 1 0.22 0.23 5 269.39 0.7676732
+A C B chi B/chi mixed_err  1.122507 0.328605 0.8234372 -0.2556806 -3.220569 -3.337754e-09
+squared speeds -7.848958 3.878545 perp speed 1.75874
+closure 3.3e-11 zero-q max growth in 1/ms 4.1159e-07
+direct squared slopes [-7.84603 -7.84603  3.87855  3.87855] err 0.00293
+7 [1.6844 2.0396 1.6879 4.1483 0.9987] [0.036 0.055 0.007]
+10 [1.6611 2.0782 1.6861 4.235  0.9897] [0.201 0.167 0.016]
+run sign r contrast modes mu_Hz kc 1 0.22 0.23 7 269.39 0.7676733
+A C B chi B/chi mixed_err  1.122504 0.3285996 0.8234255 -0.2556804 -3.220526 -9.278034e-10
+squared speeds -7.848868 3.878537 perp speed 1.75874
+closure 8.6e-12 zero-q max growth in 1/ms 1.4981e-10
+direct squared slopes [-7.84602 -7.84602  3.87854  3.87854] err 0.00285
+7 [1.6844 2.0396 1.6879 4.1483 0.9987] [0.036 0.055 0.007]
+10 [1.6611 2.0782 1.6861 4.235  0.9897] [0.201 0.167 0.016]
+max mesh change 8.9431e-05, finite fits 9.9104e-06
+run sign r contrast modes mu_Hz kc 1 0.3 0.25 5 269.39 0.7657379
+A C B chi B/chi mixed_err  1.116362 0.3208676 0.8047874 -0.2503236 -3.214989 -3.205124e-09
+squared speeds -7.855355 3.840746 perp speed 1.75392
+closure 3.5e-11 zero-q max growth in 1/ms 5.2365e-06
+direct squared slopes [-7.85384 -7.85384  3.8408   3.8408 ] err 0.00152
+7 [1.7137 2.071  1.6898 4.3704 1.0094] [0.07  0.11  0.013]
+10 [1.7157 2.1524 1.6873 4.7293 1.0128] [0.303 0.335 0.025]
+run sign r contrast modes mu_Hz kc 1 0.3 0.25 7 269.39 0.7657385
+A C B chi B/chi mixed_err  1.116354 0.3208515 0.804756 -0.2503238 -3.21486 -7.855509e-10
+squared speeds -7.855088 3.840722 perp speed 1.75392
+closure 1e-10 zero-q max growth in 1/ms 3.8593e-06
+direct squared slopes [-7.85351 -7.85351  3.84074  3.84074] err 0.00158
+7 [1.7137 2.071  1.6898 4.3704 1.0094] [0.07  0.11  0.013]
+10 [1.7157 2.1524 1.6873 4.7293 1.0128] [0.303 0.335 0.025]
+max mesh change 0.00026709, finite fits 2.517e-05
+run sign r contrast modes mu_Hz kc 1 0.4 0.31 5 269.39 0.7771976
+A C B chi B/chi mixed_err  1.123662 0.3620164 0.9023769 -0.332078 -2.717365 -1.849011e-09
+squared speeds -6.520704 4.124241 perp speed 1.75965
+closure 6.2e-12 zero-q max growth in 1/ms 1.0717e-06
+direct squared slopes [-6.52006 -6.52006  4.12426  4.12426] err 0.000642
+7 [1.7941 2.2007 1.6972 5.1813 1.0445] [0.253 0.226 0.024]
+10 [1.9998 2.2932 1.6938 6.3888 1.1473] [0.656 0.411 0.038]
+run sign r contrast modes mu_Hz kc 1 0.4 0.31 7 269.39 0.7772027
+A C B chi B/chi mixed_err  1.123618 0.36195 0.90228 -0.3320854 -2.717012 -4.622557e-10
+squared speeds -6.520078 4.124102 perp speed 1.75961
+closure 1.4e-10 zero-q max growth in 1/ms 6.6129e-07
+direct squared slopes [-6.51938 -6.51938  4.1241   4.1241 ] err 0.0007
+7 [1.7941 2.2007 1.6972 5.1815 1.0445] [0.253 0.226 0.024]
+10 [1.9995 2.2933 1.6938 6.3881 1.1472] [0.657 0.411 0.038]
+max mesh change 0.00062609, finite fits 0.00063868
+run sign r contrast modes mu_Hz kc -1 0.22 0.23 5 269.39 0.8218929
+A C B chi B/chi mixed_err  1.203083 0.5584141 1.493474 0.4259365 3.50633 4.663239e-10
+squared speeds 1.010127 15.04466 perp speed 1.82077
+closure 1.3e-11 zero-q max growth in 1/ms 0.069432
+direct squared slopes [ 1.0101   1.0101  15.04022 15.04022] err 0.00444
+7 [1.6042 1.9865 1.6897 3.6648 0.9706] [0.09  0.166 0.014]
+10 [1.5808 1.8117 1.6927 2.9161 0.9817] [0.227 0.509 0.024]
+run sign r contrast modes mu_Hz kc -1 0.22 0.23 7 269.39 0.8218929
+A C B chi B/chi mixed_err  1.203083 0.5584138 1.493473 0.425937 3.506325 -5.760881e-11
+squared speeds 1.010126 15.04465 perp speed 1.82077
+closure 1e-10 zero-q max growth in 1/ms 0.069432
+direct squared slopes [ 1.01009  1.01009 15.04021 15.04021] err 0.00444
+7 [1.6042 1.9865 1.6897 3.6648 0.9706] [0.09  0.166 0.014]
+10 [1.5808 1.8117 1.6927 2.9161 0.9817] [0.227 0.509 0.024]
+max mesh change 1.522e-05, finite fits 4.212e-07
+run sign r contrast modes mu_Hz kc -1 0.3 0.25 5 269.39 0.8356672
+A C B chi B/chi mixed_err  1.219077 0.6141541 1.673384 0.3421305 4.891071 1.394836e-09
+squared speeds 1.281859 18.93999 perp speed 1.83284
+closure 1e-11 zero-q max growth in 1/ms 0.08364
+direct squared slopes [ 1.28186  1.28186 18.93409 18.93409] err 0.0059
+7 [1.5827 1.9304 1.6926 3.3664 0.9678] [0.128 0.307 0.019]
+10 [1.5618 1.6859 1.6975 2.3999 1.0025] [0.276 0.538 0.036]
+run sign r contrast modes mu_Hz kc -1 0.3 0.25 7 269.39 0.8356672
+A C B chi B/chi mixed_err  1.219077 0.6141538 1.673383 0.3421307 4.891065 4.977394e-10
+squared speeds 1.281859 18.93997 perp speed 1.83284
+closure 8.1e-11 zero-q max growth in 1/ms 0.08364
+direct squared slopes [ 1.28185  1.28185 18.93408 18.93408] err 0.00589
+7 [1.5827 1.9304 1.6926 3.3664 0.9678] [0.128 0.307 0.019]
+10 [1.5618 1.6859 1.6975 2.3999 1.0025] [0.276 0.538 0.036]
+max mesh change 1.7286e-05, finite fits 5.2055e-07
+run sign r contrast modes mu_Hz kc -1 0.4 0.31 5 269.39 0.8562571
+A C B chi B/chi mixed_err  1.240746 0.7025716 1.928382 0.4280008 4.505557 -1.029871e-07
+squared speeds 1.031962 18.67456 perp speed 1.84905
+closure 1.3e-11 zero-q max growth in 1/ms 0.11231
+direct squared slopes [ 1.03174  1.03174 18.66636 18.66636] err 0.00821
+7 [1.5165 1.7303 1.7021 2.3964 0.9917] [0.227 0.482 0.037]
+10 [1.5084 1.5453 1.7114 1.7345 1.0696] [0.407 0.56  0.082]
+run sign r contrast modes mu_Hz kc -1 0.4 0.31 7 269.39 0.8562579
+A C B chi B/chi mixed_err  1.240709 0.7025705 1.926498 0.4284469 4.496469 -2.742832e-08
+squared speeds 1.03006 18.65132 perp speed 1.84903
+closure 3e-11 zero-q max growth in 1/ms 0.11232
+direct squared slopes [ 1.02983  1.02983 18.64277 18.64277] err 0.00854
+7 [1.5165 1.7303 1.7021 2.3964 0.9917] [0.227 0.482 0.037]
+10 [1.5084 1.5453 1.7114 1.7345 1.0696] [0.407 0.56  0.082]
+max mesh change 0.023247, finite fits 3.79e-05
+run sign r contrast modes mu_Hz kc -1 0.22 0.23 5 300.0 0.7907461
+A C B chi B/chi mixed_err  1.182613 0.4800576 1.220488 0.4603446 2.651248 4.579101e-10
+squared speeds 0.9747535 13.73656 perp speed 1.90502
+closure 1.8e-11 zero-q max growth in 1/ms 0.075146
+direct squared slopes [ 0.97472  0.97472 13.7336  13.7336 ] err 0.00295
+7 [1.6867 2.0366 1.7819 3.8173 0.9735] [0.107 0.142 0.015]
+10 [1.6569 1.874  1.7845 3.0725 0.9853] [0.216 0.503 0.027]
+run sign r contrast modes mu_Hz kc -1 0.3 0.25 5 300.0 0.8046139
+A C B chi B/chi mixed_err  1.198367 0.5301991 1.369423 0.3604811 3.798875 2.270029e-11
+squared speeds 1.315282 17.27384 perp speed 1.91766
+closure 1.6e-11 zero-q max growth in 1/ms 0.090376
+direct squared slopes [ 1.31529  1.31529 17.2697  17.2697 ] err 0.00414
+7 [1.661  1.9813 1.7854 3.4968 0.9716] [0.147 0.258 0.021]
+10 [1.6347 1.7489 1.7898 2.5274 1.0095] [0.28  0.525 0.041]
+run sign r contrast modes mu_Hz kc -1 0.4 0.31 5 300.0 0.825772
+A C B chi B/chi mixed_err  1.218816 0.6012145 1.58036 0.4415977 3.578733 5.097177e-09
+squared speeds 1.074679 17.3375 perp speed 1.93396
+closure 1.5e-10 zero-q max growth in 1/ms 0.12137
+direct squared slopes [ 1.07467  1.07467 17.33522 17.33522] err 0.00228
+7 [1.5884 1.8098 1.7962 2.5721 0.9959] [0.258 0.41  0.041]
+10 [1.5735 1.6302 1.8056 1.8734 1.0774] [0.432 0.56  0.099]
