@@ -1,0 +1,5 @@
+balanced sign count and bound verified for d = 5..1000
+formal product telescoping, disjoint supports and three-block partitions passed for q = 2..89
+d 5 even q 1/15684 odd q 1/24504
+d 8 even q 3/75272 odd q 3/117608
+d 21 even q 11/724428 odd q 11/1131912
