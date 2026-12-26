@@ -1,0 +1,76 @@
+========================================================================
+CHECK 1: Exact Outward-Rounded Interval Geometry & Operator Bounds
+========================================================================
+  e          = 0.083974596216
+  delta      = 0.003532104285
+  alpha      = 0.084272254607
+  ell_*      = 0.498822631905
+  Delta      = 0.002354736190
+  m          = 0.040972458096
+  Delta_2    = 0.003030024922  (Delta_2/Delta = 1.28677893)
+  gamma_1    = 0.9072056548,  c_HS >= 0.02557147
+  [PASS] All exact rational interval inequalities certified.
+
+========================================================================
+CHECK 2: Linearized Cone Full-Dimensionality & Strict Linear Coercivity
+========================================================================
+  Bulk N=6                : active=14, interior_margin=0.100, min_linear_slope=0.092794
+  Bulk N=12               : active=28, interior_margin=0.100, min_linear_slope=0.161450
+  Bulk N=18               : active=42, interior_margin=0.100, min_linear_slope=0.168545
+  Motif A (pwwww) N=8     : active=18, interior_margin=0.100, min_linear_slope=0.080552
+  Motif A (pwwww) N=14    : active=32, interior_margin=0.100, min_linear_slope=0.084272
+  Motif A (pwwww) N=20    : active=46, interior_margin=0.100, min_linear_slope=0.084272
+  Motif B (pwpww) N=8     : active=19, interior_margin=0.100, min_linear_slope=0.082370
+  Motif B (pwpww) N=14    : active=33, interior_margin=0.100, min_linear_slope=0.082642
+  Motif B (pwpww) N=20    : active=47, interior_margin=0.100, min_linear_slope=0.084272
+  Motif C (pwwssww) N=10  : active=21, interior_margin=0.100, min_linear_slope=0.061170
+  Motif C (pwwssww) N=16  : active=35, interior_margin=0.100, min_linear_slope=0.061170
+  [PASS] All cones are full-dimensional with strictly positive linear coercivity (alpha_p = 0).
+
+========================================================================
+CHECK 3: Closed-Form Analytical Reductions I_2(P,Q,M2) and J(a,b)
+========================================================================
+  I_2(P, Q, M_2) closed form verified to < 1e-7 across 4 regimes.
+  J(a, b) closed form verified to < 1e-6 across 4 regimes.
+  [PASS] Analytical reductions verified.
+
+========================================================================
+CHECK 4: Conjugated Hilbert-Schmidt K_bulk, Spectral Gap & Defect Constants
+========================================================================
+  Coarse (M=286): max(K_conj)= 99.51, lam_bulk=8193.9477, |lam2/lam1|=0.79771, marg_err=1.4e-15
+             tr(K^2)=2.1027e+08, c_A=15.081394, c_B=14.583300, c=9.888231
+  Fine   (M=420): max(K_conj)=100.11, lam_bulk=8225.8230, |lam2/lam1|=0.80457, marg_err=3.7e-15
+             tr(K^2)=2.2065e+08, c_A=15.115788, c_B=14.608317, c=9.908035
+  [PASS] Conjugated bulk operator and defect weights c_A, c_B, c converged cleanly.
+
+========================================================================
+CHECK 5: Exact Nonlinear Euclidean Continuum Integrals vs Linearized Traces
+========================================================================
+  Bulk N=6    : lin = 2.2955e+08 +- 6.56e+06 | nl(1e6) = 2.2998e+08 +- 6.58e+06 | tr(K^2) = 2.2065e+08
+  Motif A N=8 : lin = 1.3415e+12 +- 7.82e+10 | nl(1e6) = 1.3466e+12 +- 7.86e+10
+  Motif B N=8 : lin = 1.0313e+12 +- 2.04e+11 | nl(1e6) = 1.0353e+12 +- 2.05e+11
+  [PASS] Exact nonlinear continuum integrals match linearized operators and scaling p^{-2N}.
+
+========================================================================
+CHECK 6: Exact Renewal Equation Roots & Mod-3 Poisson Limit Convergence
+========================================================================
+  x=+0.0 (t= 9.908): E1/E0=1.000001, E2/E0=1.000000 | max|R-E| for k=1e2..1e5: ['7.55e-07', '6.49e-08', '6.39e-09', '6.38e-10']
+  x=+1.5 (t= 2.211): E1/E0=1.098282, E2/E0=0.976953 | max|R-E| for k=1e2..1e5: ['3.35e-03', '3.33e-04', '3.32e-05', '3.32e-06']
+  x=+2.0 (t= 1.341): E1/E0=1.047675, E2/E0=0.663431 | max|R-E| for k=1e2..1e5: ['4.01e-03', '4.00e-04', '4.00e-05', '4.00e-06']
+  x=+2.5 (t= 0.813): E1/E0=0.762871, E2/E0=0.306128 | max|R-E| for k=1e2..1e5: ['2.70e-03', '2.69e-04', '2.69e-05', '2.69e-06']
+  x=+3.5 (t= 0.299): E1/E0=0.298199, E2/E0=0.044580 | max|R-E| for k=1e2..1e5: ['9.97e-04', '9.97e-05', '9.97e-06', '9.98e-07']
+  [PASS] Renewal traces converge to E_j(c e^{-x})/E_0(c e^{-x}) at rate O(1/k).
+
+========================================================================
+CHECK 7: Exact Reflected 1-Disk Operator Tr(U_tilde^N) = Tr(U^N) & R-Split
+========================================================================
+  N= 6: Tr(U^N)=2.3355193218e-14, rel_err(U_tilde)=0.00e+00, rel_err(H+ + H-)=1.35e-16
+  N= 8: Tr(U^N)=6.6727206560e-19, rel_err(U_tilde)=0.00e+00, rel_err(H+ + H-)=1.44e-16
+  N=10: Tr(U^N)=1.9070614260e-23, rel_err(U_tilde)=0.00e+00, rel_err(H+ + H-)=1.54e-16
+  N=12: Tr(U^N)=5.4505038347e-28, rel_err(U_tilde)=0.00e+00, rel_err(H+ + H-)=3.29e-16
+  [PASS] Exact reflected operator & R-parity decomposition verified for even N=6,8,10,12.
+
+========================================================================
+ALL 7 VERIFICATION CHECKS PASSED in 3.98s.
+Final limiting Poisson constant c = (c_A + c_B)/3 = 9.9080 (c_A = 15.1158, c_B = 14.6083, lam_bulk = 8225.82).
+========================================================================
