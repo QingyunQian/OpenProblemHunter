@@ -1,0 +1,4 @@
+action, lifted advance, trace 0.5306624 1.0 0.7924683
+action, lifted advance, trace 0.4693376 1.0 0.7924683
+one-step twist samples [ 0.0952857 -0.0781183  0.1321677]
+last crosscut height 0.0712416
