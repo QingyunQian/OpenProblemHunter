@@ -1,0 +1,7 @@
+lift joins and deck corrections: 1264
+zero-word pullback width, n = 1 2.3026
+zero-word pullback width, n = 4 0.046059
+zero-word pullback width, n = 8 0.0004636
+zero-word pullback width, n = 16 4.8283e-08
+zero-word pullback width, n = 32 8.8818e-16
+rational ideal-triangle round trips: 610
