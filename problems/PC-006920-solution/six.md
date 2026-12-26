@@ -14,10 +14,16 @@ Every graph has two trivalent junctions joined by three paths $`L,R,M`$ from top
 On each outside path the line momentum decreases by $`k_j`$ at leg $`j`$. With initial four-momentum $`a`$ and successive partial sums $`K`$, the cut equations on that path other than the first reduce to $`2a\cdot K=K^2`$. Solve them linearly, assigning any free components. For the initial left and right four-momenta $`a,b`$, the symmetric entries are
 
 ```math
-G_{LL}=a^2,\qquad G_{RR}=b^2,\qquad G_{LR}=-a\cdot b .
+G_{LL}=a^2,\qquad G_{RR}=b^2,\qquad G_{LR}=a\cdot b .
 ```
 
-The last relation puts the middle line on shell. Thus the test uses nontrivial independent scalar labels, often of Gram rank two. One common collinear mass would miss this freedom. In `testpoint` use two disjoint pairs of isotropic flavour vectors $`e_j,f_j`$ with $`e_j\cdot f_j=1`$. The labels are
+The last relation puts the middle line on shell, since
+
+```math
+d_M=(a+b)^2-G_{LL}-2G_{LR}-G_{RR}=2(a\cdot b-G_{LR}).
+```
+
+Thus the test uses nontrivial independent scalar labels, often of Gram rank two. One common collinear mass would miss this freedom. In `testpoint` use two disjoint pairs of isotropic flavour vectors $`e_j,f_j`$ with $`e_j\cdot f_j=1`$. The labels are
 
 ```math
 u_L=e_1-\tfrac12 a^2 f_1,\qquad
@@ -28,7 +34,7 @@ They have exactly the required pairings $`-G`$. Use $`-u_L-u_R`$ in the middle. 
 
 ## Contraction in the four-dimensional multiplet
 
-Use the transverse matrices in Eqs. (3)–(4) of the proof. In the program a packed record has four ordinary momentum entries and six formal flavour entries. The latter can be rotated together. Only the two ordinary transverse coordinates and the six flavour entries occur in the eight-component slope. The physical transverse projection of an external polarization is $`v=\epsilon_\perp-\epsilon^+s`$.
+The test directly implements the closed cubic matrices (3)–(4) derived in the proof. It does not query a separate tree program at each vertex. These are maximal cuts and cannot test the instantaneous contact, which is covered by the general proof. In the program a packed record has four ordinary momentum entries and six formal flavour entries. The latter can be rotated together. Only the two ordinary transverse coordinates and the six flavour entries occur in the eight-component slope. The physical transverse projection of an external polarization is $`v=\epsilon_\perp-\epsilon^+s`$.
 
 There are four state routings. Use all bosons, or choose one of the three paths for bosons and follow a closed fermion through the other two. All vertices in these maximal cuts are ordinary cubics. For clarity let $`M_j`$ be the product of the three-boson kernels along the path $`j`$ with the external slots contracted, in the local order (minus parent, outgoing external, child). At the top and bottom use order $`(L,R,M)`$ for both junctions, taking all momenta outgoing. The first routing just contracts the two three-boson tensors through $`M_L,M_R,M_M`$.
 
@@ -103,7 +109,7 @@ the nonzero entries returned are precisely those of
 C_{14}=-2s_{345}T,\qquad C_{15}=2s_{61}T.
 ```
 
-This matches Eq. (3.13). The fit never reads these two target polynomials. It calls `compare.py` afterward. This is a reproduction test of a known result, which was consulted in designing the test. Run `python3 -IB check.py` (prime 10009). For the independent modular repeat change just `p=10009` to `p=12289` in a copy in the same directory. See [the second transcript](second.txt). The two runs needed 561 and 560 proposed kinematic points respectively. Signed residues agree in every slot. The two modular tests are exact in their own fields. They are not a characteristic-zero identity proof by sampling. The proof of equality on all cuts uses the vertex and Gram argument. No assertion of uniqueness modulo integral rearrangements is necessary.
+This matches Eq. (3.13). The fit never reads these two target polynomials. It calls `compare.py` afterward. This is a reproduction test of a known result, which was consulted in designing the test. Run `python3 -IB check.py` (prime 10009). For the independent modular repeat change just `p=10009` to `p=12289` in a copy in the same directory. See [the second transcript](second.txt). The two runs needed 561 and 560 proposed kinematic points respectively. Signed residues agree in every slot. The two modular tests are exact in their own fields. Even a single full-rank minor certifies characteristic-zero rank for a rational lift of those spinors, since the solved denominators are units modulo the test prime. They are not a characteristic-zero identity proof by sampling. The proof of equality on all cuts uses the vertex and Gram argument. No assertion of uniqueness modulo integral rearrangements is necessary.
 
 All matrix operations in the verifier are bilinear without complex conjugation. Use 64-bit Python with the indicated NumPy version. Values are reduced before long products. For both primes even the quartet of invariant factors is below $`12289^4`$, dot products in the fit involve at most 495 pairs of residues and the longer coefficient products in `visible` use Python integers. The paired computations also found the same answers in development using a covariant spin sum on separate sample checks. The latter is an optional cross-check and does not appear in the reconstruction.
 
