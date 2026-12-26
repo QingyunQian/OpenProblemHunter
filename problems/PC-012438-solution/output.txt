@@ -1,0 +1,8 @@
+PASS external resultant, flag Jacobian
+PASS collinearity factorization
+PASS line and hyperplane rank 11
+PASS Pham pivots (lexicographic, zero based) [0, 1, 2, 4, 5, 6, 8, 9, 10, 16, 17, 18, 20, 21, 22, 24, 25, 26, 32, 33, 34]
+degree-9 Jacobian-column rank 220
+PASS smooth wheel quartic over Q
+order 1 monomials 22 first term (0, 0, 0, 4) 845/27552 + 845*I/27552
+order 2 monomials 85 first term (0, 0, 0, 8) -714025/47444544 - 714025*I/47444544
