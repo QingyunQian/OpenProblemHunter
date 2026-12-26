@@ -1,0 +1,10 @@
+quantum instrument lift
+D = 4 entries = 4096 all checks passed
+GYNI equality family
+D = 2 entries = 256 all checks passed
+D = 3 entries = 1296 all checks passed
+D = 4 entries = 4096 all checks passed
+D = 5 entries = 10000 all checks passed
+D = 8 entries = 65536 all checks passed
+D = 12 entries = 331776 all checks passed
+D = 16 entries = 1048576 all checks passed
