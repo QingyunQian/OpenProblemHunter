@@ -1,0 +1,3 @@
+MHV shuffle works, no signed single PT
+simple pole at h = -51988/21 five minors: [0, 1872786, 63674724/7, 88020942/7, 37455720/7]
+ten adjacent inverse-soft removals preserve the five minors
