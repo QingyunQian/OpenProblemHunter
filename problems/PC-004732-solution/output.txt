@@ -1,0 +1,4 @@
+PASS twelve independent SU(5) adjoint tensors
+PASS cyclic and reflection covariance
+same external data, two different ratios -80/2079 35/528
+PASS generic one-mass quadruple cuts and nodal triple cuts for all rings
