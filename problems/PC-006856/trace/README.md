@@ -1,0 +1,15 @@
+# Selected research record · PC-6856
+
+Task excerpt (other topics and account details omitted)
+
+> 继续攻关20题，优先选择Quantum和凝聚态相关的、没有人解答的问题，保证解答质量，尽量完整解决，冲击Grade A，核验后直接投稿
+
+The [work log](../log.md) groups the research steps by time. The [checks](../checks.md) are analytic. No numerical output or simulated transcript is supplied. This record is a task-specific selection. It omits unrelated discussions and is not a full transcript.
+
+[Timestamped research events](timeline.md) and [search output](search.txt) accompany the verification notes.
+
+The [timeline](timeline.md) records the scope decision and the main checks during development. The [issue query](search.txt) includes closed submissions.
+
+The searches included the official problem page, the all-state submission index for PC-6856 and the sources below.
+
+[Dünnweber et al., especially Sec. IV A and footnote 3](https://arxiv.org/abs/2612.05978), [original open-system context](https://doi.org/10.1103/PhysRevX.15.021017). I use the former's boundary marker and change the controller and computation.
