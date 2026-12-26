@@ -1,0 +1,15 @@
+edge products
+-2 4*(K - 2)
+-1 6*K
+0 6*K
+1 4*(K - 2)
+k 0 weights 3
+k 1 weights 2 3 4
+k 2 weights 1 2 3 4 5
+k 3 weights 2 3 4 5 6
+k 4 weights 3 4 5 6 7
+k 5 weights 4 5 6 7 8
+k 6 weights 5 6 7 8 9
+k 7 weights 6 7 8 9 10
+k 8 weights 7 8 9 10 11
+k 9 weights 8 9 10 11 12
