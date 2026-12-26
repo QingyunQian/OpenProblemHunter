@@ -1,0 +1,2 @@
+exact pole and completion identities passed
+channels 621 zero identity 10 trivial monodromy 108
