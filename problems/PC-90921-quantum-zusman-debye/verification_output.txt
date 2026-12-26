@@ -1,0 +1,60 @@
+==============================================================================
+PC-90921 VERIFICATION SUITE (Part 1 Complete + Part 2 Exact Partial Results)
+==============================================================================
+
+[TEST 1] Holomorphic decomposition of Q_D, K(u) derivatives, and BO->Debye
+  |Q_D/hbar - ell*u(1-u) - chi*K(u)| at ell=20,60,180,540: [0.062271, 0.021932, 0.007451, 0.0025]
+  Consecutive 3x ratios (expect ~3.0): [2.8392, 2.9435, 2.9808]
+  K''(r) = (2/pi)*ln(2*sin(pi*r)) and holomorphicity across tau=0: PASS
+  (Q_BO - Q_D)(0.5, 0) * (gamma/Omega)^2 for gamma/Omega=8,16,32,64: [3.3362, 3.6966, 3.8344, 3.8822]
+  BO -> Debye O(Omega^2/gamma^2) convergence: PASS
+
+[TEST 2] Exact O(ell) cancellation & cubic diffusive positivity (n=2,3,4,5)
+  Exact O(ell) cancellation & cubic positivity identity (n=2..5, bbar=-0.5,0,0.5): PASS
+
+[TEST 3] Part 1a: Finite-ell A_Q^{(T)}/A_cl -> g_2(chi, bbar) + O(ell^{-1})
+  chi= 1.0 bbar=+0.0: ell=20,60,180,540 -> 0.50078, 0.61983, 0.71111, 0.75835 | lim=0.77093 (r_180/540=4.76)
+  chi=10.0 bbar=+0.0: ell=20,60,180,540 -> 0.75982, 0.59834, 0.55800, 0.54591 | lim=0.54009 (r_180/540=3.08)
+  chi=20.0 bbar=+0.0: ell=20,60,180,540 -> 0.78395, 0.50933, 0.45593, 0.44012 | lim=0.43253 (r_180/540=3.08)
+  chi=60.0 bbar=+0.0: ell=20,60,180,540 -> 1.40958, 0.34285, 0.24755, 0.22124 | lim=0.20892 (r_180/540=3.13)
+  chi=20.0 bbar=+0.5: ell=20,60,180,540 -> 1.29894, 0.75281, 0.58323, 0.54294 | lim=0.52581 (r_180/540=3.35)
+  chi=20.0 bbar=-0.5: ell=20,60,180,540 -> 1.29894, 0.75281, 0.58323, 0.54294 | lim=0.52581 (r_180/540=3.35)
+  chi=60.0 bbar=+0.5: ell=20,60,180,540 -> 3.92689, 0.98351, 0.40156, 0.33871 | lim=0.31321 (r_180/540=3.47)
+  Finite-ell O(ell^{-1}) convergence across chi in {1,10,20,60}, bbar in {-0.5,0,0.5}: PASS
+
+[TEST 4] Part 1b & 1c: Exact benchmarks, small-chi chi^{1/3} law, and large-chi law
+  Benchmarks: g2(1,0)=0.77093448, g2(20,0)=0.43252582, g2(60,0)=0.20891589
+  Small-chi constant C_small = 0.2372044700
+  Small-chi bbar=-0.5 |rel_err| (chi=1e-1..1e-5): ['1.72e-03', '1.16e-03', '4.43e-04', '1.40e-04', '3.98e-05']
+  Small-chi bbar=+0.0 |rel_err| (chi=1e-1..1e-5): ['8.41e-03', '1.89e-03', '4.14e-04', '8.98e-05', '1.94e-05']
+  Small-chi bbar=+0.5 |rel_err| (chi=1e-1..1e-5): ['1.72e-03', '1.16e-03', '4.43e-04', '1.40e-04', '3.98e-05']
+  Large-chi bbar=-0.5 |rel_err| (chi=20..500): ['1.78e-01', '9.74e-02', '6.66e-02', '3.64e-02', '1.49e-02']
+  Large-chi bbar=+0.0 |rel_err| (chi=20..500): ['6.70e-02', '1.98e-02', '9.77e-03', '3.32e-03', '6.81e-04']
+    bbar=0 O(chi^{-2}) check: err(200)/err(500) = 4.88 (> 4.0 confirms O(chi^{-1}) cancellation)
+  Large-chi bbar=+0.5 |rel_err| (chi=20..500): ['1.78e-01', '9.74e-02', '6.66e-02', '3.64e-02', '1.49e-02']
+  Part 1 small-chi & large-chi closed-form laws in C_1: PASS
+
+[TEST 5] Part 2: All-n block-circulant law, global min, n=3,4 checks & 1/R(bbar)
+  Block-circulant prefactor max rel_err (n=2..5, bbar=-0.5,0,0.5): 3.45e-14
+  Exact Delta_n(bbar) max rel_err: 5.39e-06
+  Schatten-2n global minimum inequality Re F_{2n,A} >= F_{2n,A}(0,0) (n=2,3,4): PASS
+  Finite-ell n=3 IS-MC at chi=60, bbar=0 (ell=60, 180, 540 -> inf):
+    ell= 60.0 (x=1.0000): g2=0.34285  g3=0.14700+/-0.00467  g3/g2^2=1.2506
+    ell=180.0 (x=0.3333): g2=0.24755  g3=0.09114+/-0.00106  g3/g2^2=1.4872
+    ell=540.0 (x=0.1111): g2=0.22124  g3=0.07823+/-0.00084  g3/g2^2=1.5981
+  Limiting ell->inf IS-MC checks for n=3 and n=4:
+    n=3 bbar=+0.0 chi= 60.0: g_n=7.33505e-02+/-4.53e-04  asym=6.90684e-02  rel=0.0620 | g3/g2^2(inf)=1.6806
+    n=3 bbar=+0.0 chi=500.0: g_n=3.28927e-06+/-1.09e-08  asym=3.29483e-06  rel=0.0017 | g3/g2^2=237.76
+    n=3 bbar=+0.5 chi=500.0: g_n=2.13584e-04+/-7.49e-07  asym=2.03501e-04  rel=0.0495
+    n=4 bbar=+0.0 chi=500.0: g_n=3.51969e-07+/-1.51e-09  asym=3.54564e-07  rel=0.0073
+  Convergence radius at bbar=0: R(0)=0.37940027, 1/R(0)=2.63573874 (c100=2.94347, c200=2.94517)
+  Convergence radius at bbar=+-0.5: R(0.5)=0.35836046, 1/R(0.5)=2.79048642
+
+[TEST 6] Matsubara spectral-density obstruction & k_{4B}/k_2 = O(chi * A_cl)
+  S_Mats(w) = (2*chi/w^2)[(w/2)coth(w/2) - 1] (infinitely many poles, 1/w tail): PASS
+  Limiting (A_{tau,tau} of k_{4B}/k_2)/A_cl at chi=0.1,1,20,60: [0.00099, 0.00987, 0.16939, 0.37924]
+  Exact O(ell) cancellation in phi_{4B} and O(chi * A_cl) HEOM distinction: PASS
+
+==============================================================================
+ALL 6 VERIFICATION SUITES PASSED 100% IN 30.35s
+==============================================================================
