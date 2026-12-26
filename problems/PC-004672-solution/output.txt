@@ -1,0 +1,4 @@
+horizon radius coefficient 2*c/(d0 + d1*t)
+horizon direction t
+determinant 2*c**2*l/(A**2*B**2*(d0**2 + 2*d0*d1*t + d1**2*t**2))
+missing midpoint (Fraction(1, 2), Fraction(1, 1))
