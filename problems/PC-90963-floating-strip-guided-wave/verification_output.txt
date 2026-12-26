@@ -1,0 +1,51 @@
+========================================================================
+SUITE 1: SYMBOLIC ALGEBRA VERIFICATION (SymPy)
+========================================================================
+[PASS] 1a. Plate integrand identity P_nu(w) (Eq. 2.1)
+[PASS] 1b. Pure-plate square completion and sharp detuning threshold (Theorem 2 / Lemma 4.1)
+[PASS] 1c. Fourier open-water duality identity k^2 / b(k) = 1 + k^2 + sqrt(1 + k^2)
+[PASS] 1d. Rational lower kernel partial fractions (Eq. 3.3) exact for m = 2, 4, 6, 8
+[PASS] 1e. Exact kernel sum identities sum c_j/L_j^2 = 1/2, sum c_j/(L_j^2-1) = 1 (Lemma 3.2)
+[PASS] 1f. J-symmetry, shift cancellation, Sym(A) SoS (6.7), -JA completion (7.3), eigenvector v_1 (6.1) verified for m = 2, 4, 6
+
+========================================================================
+SUITE 2: CERTIFIED INTERVAL ARITHMETIC OF ALL PROOF CONSTANTS (mpmath.iv, 80 digits)
+========================================================================
+[PASS] 2a. Lemma 4.1: c_sqrt_eta in [0.828427124746, 0.828427124746], eta_max(1/2) in [0.042893218813, 0.042893218813] < 0.0429
+[PASS] 2b. Lemma 4.2: S0(6) < 1.96, C22 < 0.708, a > 1.59/nu^2 >= 6.36, Case 2 a > 0.148*gam/nu^2
+[PASS] 2c. Lemma 6.1: mu1 < 0.022, r1 < 0.1484, Y > 1.966, -Y' < 1.523, mu1*f'(mu1) < 2 + 0.52*gam
+[PASS] 2d. Lemma 6.3: c_vf < 1/150, sigma = sqrt(150/151) > 0.996
+[PASS] 2e. Lemmas 7.1-7.2: Cz < 0.164, err_g < 0.044, err_Z < 0.017, H_slow > 0.86*t^2/((2+0.52g)cosh^2)
+[PASS] 2f. Case 1 (0 < gam <= 15): certified R in [0.110635438466, 0.110635438466] < 0.111 < 1
+[PASS] 2g. Case 2 (gam > 15):      certified R in [0.001444955171, 0.001444955171] < 0.0015 < 1
+
+========================================================================
+SUITE 3: HIGH-PRECISION ODE & NOETHER VERIFICATION (mpmath)
+========================================================================
+[PASS] 3a. Noether identity m=4 gam=   1 eta=0.015 a=  11 | S_tilde=2.0169808 | H=0.038552162 [POSITIVE (above onset)] | rel_err=3.46e-51
+[PASS] 3a. Noether identity m=4 gam=  10 eta=0.003 a=  45 | S_tilde=2.0291269 | H=0.0076514734 [POSITIVE (above onset)] | rel_err=4.14e-51
+[PASS] 3a. Noether identity m=4 gam=  10 eta= 0.04 a= 0.5 | S_tilde=0.80439994 | H=-1.7723072 [NEGATIVE (sub-threshold dip)] | rel_err=1.31e-51
+[PASS] 3a. Noether identity m=8 gam=0.01 eta= 0.02 a= 8.5 | S_tilde=2.0366 | H=0.051600233 [POSITIVE (above onset)] | rel_err=3.53e-51
+[PASS] 3b. 280-digit lemmas m=2 gam=0.01 a=8.5 | ||w_f(0)||=1.419e-5 <= bound=0.0002947 | |H_f|/H_s=4.892e-12
+[PASS] 3b. 280-digit lemmas m=4 gam=  1 a= 11 | ||w_f(0)||=2.828e-6 <= bound=2.486e-5 | |H_f|/H_s=1.52e-10
+[PASS] 3b. 280-digit lemmas m=4 gam= 10 a= 45 | ||w_f(0)||=9.36e-23 <= bound=4.424e-20 | |H_f|/H_s=1.307e-42
+[PASS] 3b. 280-digit lemmas m=4 gam=100 a=565 | ||w_f(0)||=1.108e-267 <= bound=3.463e-245 | |H_f|/H_s=2.892e-531
+[PASS] 3b. 280-digit lemmas m=8 gam=100 a=565 | ||w_f(0)||=7.651e-253 <= bound=3.48e-245 | |H_f|/H_s=1.221e-501
+
+========================================================================
+SUITE 4: INDEPENDENT DIRECT NONLOCAL DISCRETIZATION & BENCHMARKS
+========================================================================
+[PASS] 4a. Direct (a= 0.5, p=  0.1, eta= 0.040, nu=0.5): S_m8=0.404606 <= S_dir=0.405596 <= (9/8)S_m8=0.455182
+[PASS] 4a. Direct (a= 1.0, p=  0.1, eta= 0.040, nu=0.5): S_m8=0.355607 <= S_dir=0.356196 <= (9/8)S_m8=0.400058
+[PASS] 4a. Direct (a= 1.5, p=  0.1, eta= 0.040, nu=0.5): S_m8=0.363819 <= S_dir=0.364319 <= (9/8)S_m8=0.409296
+[PASS] 4a. Direct (a=11.0, p=100.0, eta= 0.060, nu=0.5): S_m8=0.918274 <= S_dir=0.918276 <= (9/8)S_m8=1.033059
+[PASS] 4a. Direct (a=30.0, p=  1.0, eta= 0.001, nu=0.3): S_m8=0.952706 <= S_dir=0.952992 <= (9/8)S_m8=1.071794
+[PASS] 4a. Direct (a=35.0, p=  1.0, eta= 0.001, nu=0.3): S_m8=1.002071 <= S_dir=1.002434 <= (9/8)S_m8=1.127330
+[PASS] 4a. Direct (a=12.0, p=  1.0, eta= 0.015, nu=0.5): S_m8=1.029505 <= S_dir=1.029674 <= (9/8)S_m8=1.158193
+[PASS] 4a. Direct (a=25.0, p=  1.0, eta= 0.015, nu=0.5): S_m8=1.143462 <= S_dir=1.143771 <= (9/8)S_m8=1.286394
+[PASS] 4b. Wide-strip benchmark (p=1/40, eta=1/40000, nu=0.3, m=16): S(488)=0.998336 < 1 < S(492)=1.001587 < S(600)=1.080793, all H > 0
+[PASS] 4c. Confirmed sub-threshold dip (0.5->1.0->1.5), crossing (30->35), and supercritical persistence (12->25, 492->600)
+
+========================================================================
+ALL VERIFICATION SUITES PASSED IN 22.58s
+========================================================================
