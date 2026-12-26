@@ -16,7 +16,7 @@ To reproduce the independent tests run `python3 -IB check.py` from this folder w
 
 ## Sources
 
-- [Feng, Near-critical Ising interfaces in the thermal direction](https://arxiv.org/pdf/2610.32860), especially ``1.5, 2–6 and Lemma 7.2, for the square result, reduction, bulk estimates and multiscale influence method.
+- [Feng, Near-critical Ising interfaces in the thermal direction](https://arxiv.org/pdf/2610.32860), especially Sections 1.5, 2–6 and Lemma 7.2, for the square result, reduction, bulk estimates and multiscale influence method.
 - [Chelkak, Duminil-Copin and Hongler, Crossing probabilities in topological rectangles for the critical planar FK-Ising model](https://arxiv.org/pdf/1312.7785), Theorem 1.1(i).
 - [Chelkak et al., Convergence of Ising interfaces to Schramm's SLE curves](https://arxiv.org/pdf/1312.0533), Theorem 1.
 - The [separate massive-SLE submission for PC-930](https://github.com/OpenRSI-Foundation/physics-commons/issues/7786) discusses the driving equation and leaves general domains open.
