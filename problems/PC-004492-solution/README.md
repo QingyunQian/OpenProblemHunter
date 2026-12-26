@@ -6,9 +6,9 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Claim** · full solution
 
-I derive the coupled phase and displacement response from a periodic GPE cell, including density–strain mixing and a relative-twist derivative, and check it by direct Bloch propagation. At three reported drive and contrast pairs, a short-window extraction on one lock gives apparent layer parameters 3.66, 3.37 and 2.40 in squared micrometres per squared ms. The corresponding relaxed modulus increases. The exact long-wavelength poles on the two standing locks tested do not give simultaneous agreement with the measured sound speeds and 94% fraction.
+I derive the coupled phase and displacement response of a periodic Gross–Pitaevskii cell, including density–strain mixing and relative twist, and verify its slopes by Bloch propagation. With Fig. 4 peak-to-trough contrast at the experimental imaging phase, seven stroboscopic samples and a first-harmonic displacement readout give apparent layer parameters 3.69, 3.41 and 2.46 in squared micrometres per squared ms. The earlier sinusoidal contrast calibration gives 3.66, 3.37 and 2.40. The relaxed modulus increases on this continuation. None of the tested standing locks gives stable long-wave poles consistent with both measured sound speeds and the 94% fraction.
 
-A bulk derivation and quantitative test of the two temporal locks, with an explicit negative result for stable hydrodynamic interpretation. The fit trend is sensitive to observation time and lock. One reference scale uses the transverse slope and a second uses the nominal chemical potential. Neither calculation is a reconstruction of a particular finite trapped initial condition.
+This update retains the original harmonic results, recalibrates the full spatial density and compares two displacement readouts. At the reference scale set by transverse sound, tracking extremum locations gives 4.59, 4.73 and 3.53. At the nominal chemical potential that readout reverses the endpoint trend. Two high-contrast cells with the same drive and imaging phase have opposite twist susceptibilities. These are bulk tests with finite fit windows. They do not reconstruct the trapped preparation or raw images.
 
 [Derivation](proof.md) · [Research log](log.md) · [Dated record](trace/session.jsonl)
 
@@ -16,6 +16,6 @@ Run `python3 -IB check.py` here with Python 3.12.3 with NumPy 2.2.6 and SciPy 1.
 
 ## Sources
 
-[Liebster et al., Eq. (2), Fig. 4 and Methods](https://arxiv.org/abs/2503.10519) for the experiment, GPE and extraction target, [Hofmann and Zwerger](https://arxiv.org/abs/2012.06569) on superfluid smectics, and [Blakie et al.](https://arxiv.org/abs/2306.04794) on equilibrium sound.
+[Liebster et al., Eq. (2), Fig. 4, Fig. S2 and Methods, especially pp. 2, 6, 9–10](https://arxiv.org/pdf/2503.10519) for the experiment, GPE and extraction target, [Hofmann and Zwerger](https://arxiv.org/abs/2012.06569) on superfluid smectics, and [Blakie et al.](https://arxiv.org/abs/2306.04794) on equilibrium sound.
 
 Text and data CC BY 4.0. Code Apache-2.0.

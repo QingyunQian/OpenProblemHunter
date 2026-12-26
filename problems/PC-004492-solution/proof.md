@@ -8,6 +8,12 @@ A phase-locked stripe allows two distinct calculations. One is the long-wave res
 
 Use units of time $`1/M`$, length $`\sqrt{H/M}`$ and density $`n_0`$, with $`H=\hbar/m=1.628`$ square micrometres per millisecond for potassium-39 (rounded), $`M=g_0 n_0/\hbar`$ in radians per millisecond. The drive frequency is 440 Hz. Set the subharmonic period $`T=M/.22`$ in scaled units. Choose time origin at a reflection point, so $`g=1+\sigma r\cos(4\pi t/T)`$ where $`\sigma=\pm1`$ specifies whether the first contrast crest occurs at high or low interaction. These are **different** locked states for the same sine drive. A translation by half a stripe period reverses the first harmonic but does not interchange these locks.
 
+[Pages 2, 6 and 9 of the preprint](https://arxiv.org/pdf/2503.10519) specify three distinct details of the comparison.
+
+* For a sine drive $`1-r\sin(\omega_d t)`$ the imaging phase is a quarter drive period past an integer period. Thus $`\sigma=-1`$ places our reference section at the experimental interaction minimum. I use $`\sigma=+1`$ as a phase control. The imaging phase specifies the time at which to measure the spatial contrast. It does not determine the whole orbit.
+* The contrast accompanying Fig. 4 is $`D_{\rm pk}=(I_{\max}-I_{\min})/(I_{\max}+I_{\min})`$ in the central, transversely integrated one-dimensional density $`I`$. At $`r=.22,.30,.40`$ the targets are $`.23,.25,.31`$. For an ideal uniform transverse profile the integration multiplies both extrema by the same constant, which cancels.
+* Fig. S2 also describes extracting contrast with a sine fit. On a periodic cell, least squares at the carrier with uniform weight over an integral number of periods gives the first harmonic divided by the mean, here $`D`$. It equals $`D_{\rm pk}`$ for a sinusoid but generally differs for the computed cells. I retain the original harmonic calibration as a comparison and redo the calculation with the Fig. 4 ratio below. Neither assumes access to raw image data.
+
 ## General long-wave theory
 
 Let $`K`$ be the carrier wave number in scaled units, $`X=Kx`$, $`P=-i\partial_X`$. For mean density $`n`$ near 1, use the stationary value on a chosen smooth branch of periodic cells of
@@ -77,9 +83,9 @@ i\partial_t\binom{a}{d}=
 
 Here the stars on matrices are entrywise conjugation for the spatially even background. The laboratory-frame field is not periodic. Fold the propagator at $`T/2`$ by multiplying each row by $`(-1)^j`$ and the particle and hole rows by opposite phases $`e^{\pm i\nu T/2}`$. This changes the sign of odd carrier harmonics without translating the slow envelope. Eigenvalues $`\lambda`$ of the folded step give frequencies $`2i\log(\lambda)/T`$ near zero. Squaring the step evolves the full subharmonic period in the rotating frame.
 
-## Numerical result for the long-wave limit
+## Long-wave limit with the first-harmonic calibration
 
-For a reference scale, choose $`M=1.66^2/H`$ so that the *unpatterned* sound speed would be 1.66. This calibrates one scale to the observed transverse slope. The transverse speed of the patterned system is still a prediction. I also use the reported nominal $`M=2\pi\times.300`$ per ms as a control. Use the three reported drive and contrast pairs. Contrast here is the first harmonic of the density divided by its mean, as for a sinusoidal fit. Do not impose an additional constraint that the selected $`K`$ be exactly the imprint value $`\pi/4`$ per micrometre.
+For a reference scale, choose $`M=1.66^2/H`$ so that the *unpatterned* sound speed would be 1.66. This calibrates one scale to the observed transverse slope. The transverse speed of the patterned system is still a prediction. I also use the reported nominal $`M=2\pi\times.300`$ per ms as a control. First use the three reported contrast numbers as harmonic amplitudes $`D`$. This reproduces the original sinusoidal-fit convention for comparison. Do not impose an additional constraint that the selected $`K`$ be exactly the imprint value $`\pi/4`$ per micrometre.
 
 The table uses the reference scale, $`J=7`$. The wave number is now in inverse micrometres, the next four coefficients are dimensionless, and the last two columns are the squared sound speeds in physical units. Multiply scaled $`s`$ by $`HM`$.
 
@@ -96,7 +102,7 @@ The table uses the reference scale, $`J=7`$. The wave number is now in inverse m
 * With low interaction at the crest, the two slopes are real. At the middle contrast they are about 1.13 and 4.35 and the phase stiffness is .658. Neither the stiffness nor the splitting agrees quantitatively. Moreover the full matrix has a growing mode already at zero Bloch wave number, of rate .084 per ms in this case. The underlying exact solution can be followed indefinitely without perturbations, but its use to describe a prepared stripe is restricted to the time before ambient perturbations grow large. The amplitude e-folding times for this family range from about 9 to 14 ms. A small seed can allow several periods of linear response.
 * The microscopic $`B`$ increases on the second branch. Even $`B/\chi`$ is nonmonotone. Thus the observed softening has no direct explanation as a reduction of the adiabatic elastic derivative on that branch.
 
-## What a finite-duration measurement can see
+## Finite-duration fits with the first-harmonic calibration
 
 To distinguish this failure at long wavelength from the question of observable oscillations, keep the **same** linearized microscopic evolution and use two imprint channels. At the initial strobe a unit condensate-phase change and a unit stripe-phase change give the respective tangent columns $`i(b,-b)`$ and $`i(j b_j,j b_j)`$ with Bloch wave number $`q`$. For the latter, the sign convention is a shift of the argument $`X\to X+\delta\theta_l`$. After each folded step form the density variation by convolution of the initial real even $`b`$ with $`a+d`$. In the first channel read the zeroth carrier harmonic. In the second read the difference of the $`+1,-1`$ harmonics divided by $`iD`$. The latter is 1 at launch, i.e. a displacement in stripe-phase units. Repeat the first channel with transverse instead of longitudinal wave vector. This defines an ideal bulk experiment.
 
@@ -121,15 +127,88 @@ For the low-interaction crest branch, at the reference scale with seven samples 
 
 The finite-time slopes are on the observed scale. In the middle row the lattice slope agrees well, the phase speed is high by .08, and the apparent fraction exceeds .94 by about .03. The drop in $`\beta_{\rm app}`$ comes chiefly from the **displacement response**, with a much smaller change of transverse sound. This is a dynamical effect of the driven cell. Even for the same periodic solution the apparent parameters do not equal the derivatives above. At nominal $`M`$, wave numbers for this branch are .791, .805, .826, and the corresponding seven-sample apparent moduli are 3.82, 3.50, 2.57. With high interaction at the crest and the reference scale, the modulus trend is instead 4.15, 4.37, 5.18.
 
-There are strong warnings against interpreting the agreement of some slopes as proof of static hydrodynamics. On the low-interaction crest branch at the reference scale, maximum relative displacement-fit residuals over the five wave numbers (RMS residual over signal standard deviation) are .17, .31, .48 in the seven-strobe fits. Extending to ten samples gives apparent moduli 2.92, 2.40, 1.73 and fractions .982, 1.003, 1.070. Already at intermediate contrast a single damped sinusoid misses important structure. This suggests an experimental discrimination: check sensitivity to fit duration and to the relative phase between density crest and interaction, instead of inferring an elastic coefficient from one pair of slopes.
+There are strong warnings against interpreting the agreement of some slopes as proof of static hydrodynamics. On the low-interaction crest branch at the reference scale, maximum relative displacement-fit residuals over the five wave numbers (RMS residual over signal standard deviation) are .17, .31, .48 in the seven-strobe fits. Extending to ten samples gives apparent moduli 2.92, 2.40, 1.73 and fractions .982, 1.003, 1.070. Already at intermediate contrast a single damped sinusoid misses important structure. A useful experimental test would be to vary the fit duration and the relative phase between the density crest and interaction.
+
+## Direct comparison with the spatial contrast in Fig. 4
+
+At the strobe let $`c_h=\sum_j b_{j+h} b_j^*`$ with zero extension outside the cutoff. Symmetry makes the coefficients real. Use the full density polynomial
+
+
+```math
+I(X)=c_0+2\sum_{h=1}^{2J}c_h T_h(\cos X),\qquad c_0=1 ,
+```
+
+
+where $`T_h`$ are Chebyshev polynomials. Evaluate both endpoints and all real roots of the derivative with respect to $`\cos X`$ in $`(-1,1)`$. As a separate check on the original and recalibrated cells, require both extrema to agree within $`10^{-6}`$ with the results on 8,193 equispaced points in $`X`$ over $`[0,\pi]`$.
+
+For each original $`D`$ solution at each drive depth, move from its actual $`D_{\rm pk}`$ to the experimental target in three equal steps of $`D_{\rm pk}`$. Carry forward **all** the amplitudes and $`K`$ as the initial guess. Require the largest change in any independent amplitude or scaled $`K`$ to be below .015 per step and shooting residuals below $`10^{-8}`$. This specifies a numerical selection rule. Simply inverting the map from $`D`$ to $`D_{\rm pk}`$ across separate shooting solutions can select a different branch. Release the calibration in computing the derivatives, as before.
+
+For the reference scale at the experimental phase with $`J=7`$ the first contrast column below shows the **actual** peak-to-trough contrast of the previous harmonic calibration. The next two columns give the target now imposed and the resulting harmonic amplitude. The remaining columns apply to the recalibrated cells.
+
+|$`r`$|previous $`D_{\rm pk}`$|target $`D_{\rm pk}`$|new $`D`$|wave number|$`B`$|$`\chi`$|low $`c^2`$|high $`c^2`$|zero-$`q`$ growth per ms|
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|.22|.23759|.23|.22307|.82133|1.492|.388|1.119|15.85|.067|
+|.30|.25883|.25|.24200|.83503|1.672|.312|1.382|20.11|.081|
+|.40|.32565|.31|.29905|.85532|1.694|.418|.983|17.41|.109|
+
+The strobe has the largest spatial contrast among 65 evenly spaced time samples over $`[0,T/4]`$ in these calculations. Reflection and translation repeat this contrast trace over the remaining cycle. This is a timing check on a grid. At $`r=.30`$ the computed pinned stiffness is about .688, and the two speeds are about 1.18 and 4.48. The calibrated stripe is unstable even at $`q=0`$. At high contrast, the inferred increase in $`B`$ from the middle point has become quite small. The endpoint change is still positive, and the relaxed derivative gives no explanation of a decreasing experimental modulus.
+
+For the same seven-sample fit with harmonic displacement readout, the new results are
+
+|$`D_{\rm pk}`$|$`v_s`$|$`v_l`$|$`v_y`$|$`\beta_{\rm app}`$|$`f_{\rm app}`$|worst relative displacement residual|
+|---:|---:|---:|---:|---:|---:|---:|
+|.23|1.609|1.989|1.689|3.693|.972|.170|
+|.25|1.589|1.936|1.692|3.412|.969|.312|
+|.31|1.528|1.736|1.700|2.455|.991|.490|
+
+The shifts in $`\beta_{\rm app}`$ due to recalibration are below .06 for all three points on this branch. The decreasing trend survives here. Ten samples instead give 2.950, 2.419, 1.721 with $`f_{\rm app}=.982,1.002,1.072`$. The opposite timing control at $`J=7`$ has negative $`\chi`$ throughout, and gives seven-sample values 4.11, 4.27, 4.78. In this control the change of contrast convention is quantitatively important. For example, the old $`.31`$ harmonic solution actually has $`D_{\rm pk}=.387`$ to three decimals.
+
+### What if displacement is read from the locations of the extrema?
+
+The experimental collective-mode analysis on p. 10 uses Gaussian fits around maxima and minima. As a sensitivity test, keep $`D_{\rm pk}`$ for calibration and use shifts of the actual extrema in the ideal periodic density. If the perturbation is the real part of $`e^{iqx} U(X)`$, stationarity of the displaced extremum at $`X=\xi`$ gives the complex argument-shift amplitude
+
+
+```math
+-K\delta x\, e^{-iqx}=\frac{(\partial_X+iq/K)U(\xi)}{I''(\xi)} .
+```
+
+
+Here $`\delta x`$ is the complex linear shift before taking its real part. This follows by expanding the total spatial derivative of the perturbed density, whose unperturbed second derivative is $`K^2 I''(\xi)`$. I average the real parts of these demodulated amplitudes at $`\xi=0,\pi`$ with equal weights. The program checks their opposite curvatures, their contrast against the full extremum search and a unit signal at launch. This is a test of what features of the density are tracked. It omits the optical transfer function, Gaussian fitting windows, finite cloud, experimental weights and the detailed preparation sequence.
+
+At the reference scale and the experimental phase with $`J=7`$, only $`v_l`$ and the quantities derived from it change in the seven-sample comparison.
+
+|$`D_{\rm pk}`$|$`v_l`$ from locations|$`\beta_{\rm app}`$|$`f_{\rm app}`$|worst relative displacement residual|
+|---:|---:|---:|---:|---:|
+|.23|2.203|4.588|.960|.154|
+|.25|2.251|4.729|.945|.217|
+|.31|2.023|3.533|.935|.482|
+
+The high-contrast value remains below the low-contrast value, but now the middle point exceeds the first. Even at the middle contrast, an apparent fraction close to .94 comes with a displacement slope well above 1.94. Extending this fit to ten samples gives 4.89, 5.38, 2.01. For the last point the displacement residual reaches .631 and $`f_{\rm app}=1.030`$. A single-frequency interpretation is unreliable there.
+
+At nominal $`M=2\pi\times.300`$ the seven-sample $`\beta_{\rm app}`$ at $`J=7`$ decreases from 3.86 through 3.56 to 2.67 using harmonic displacement, yet **increases** from 4.76 through 5.06 to 5.54 using extremum displacement. At $`J=5`$ the latter values are 4.76, 5.06, 5.53. The worst relative displacement residual reaches .49 for the last fit. Both readouts use the *same* peak-to-trough contrast and the *same* linear evolution. A change in what is tracked can therefore reverse the apparent trend in this model. Inferring a pole from these short fits would be unsafe.
+
+### Two branches for the same drive, imaging phase and contrast
+
+For $`r=.40`$, $`D_{\rm pk}=.31`$, $`\sigma=-1`$ and the reference scale, start the same procedure instead at harmonic $`D=.2805`$. Both resulting cells pass the spatial contrast test. Here is the finer $`J=9`$ comparison. The sign of the real $`b_4`$ refers to $`b_0,b_1>0`$ at the strobe.
+
+|starting $`D`$|final $`D`$|$`b_4`$|wave number|$`B`$|$`\chi`$|low $`c^2`$|high $`c^2`$|seven-sample harmonic $`\beta_{\rm app}`$|
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|.31|.299055|.003486|.855318|1.694|.418|.983|17.41|2.455|
+|.2805|.280459|−.007290|.853662|8.02|−.115|−185.5|3.48|2.548|
+
+The change of sign of $`\chi`$ and the unstable long-wave root are substantial even though the short-window parameters are close. Neither solution is a stable two-sound explanation. The second solution is a sensitivity test and makes no claim of accessibility from the experimental initial conditions. At $`J=7`$ and the same fine tolerances it gives $`B=8.08`$, $`\chi=-.1154`$ and squared speeds $`-185.7,3.49`$. The low-$`q`$ comparison on that solution needs particular care. An exploratory $`J=5`$ test at scaled $`q=.00008`$ missed the derivative result by about 1.1 in squared speed. With $`J=7,9`$, difference step $`2\times10^{-7}`$, relative integration tolerance $`3\times10^{-12}`$ and $`q=.00001`$, the direct and derivative squared speeds for each cutoff agree within .002. The change *between* cutoffs is larger than that agreement. Numerical precision within a truncated model and convergence with cutoff are separate tests.
 
 ## Checks and limits of the answer
 
-[check.py](check.py) computes both methods and [output.txt](output.txt) reports all cases. The independent mixed derivatives $`K\partial_n\mathcal E_K`$ and $`K\partial_K\nu`$ agree within $`10^{-5}`$. Shooting closure errors at half the subharmonic period are below $`10^{-8}`$ in field amplitude. At scaled $`q=.00045`$, the four near-zero Bloch eigenfrequencies give squared slopes within .009 in physical units of the derivative calculation. This local slope test probes the periodic bulk problem and does not require the experimental cloud to support such a small momentum.
+[check.py](check.py) computes both methods and [output.txt](output.txt) reports all cases. The independent mixed derivatives $`K\partial_n\mathcal E_K`$ and $`K\partial_K\nu`$ agree within $`10^{-5}`$. Shooting closure errors at half the subharmonic period are below $`10^{-8}`$ in field amplitude. For the original harmonic calibration at scaled $`q=.00045`$, the four near-zero Bloch eigenfrequencies give squared slopes within .009 in physical units of the derivative calculation. This local slope test probes the periodic bulk problem and does not require the experimental cloud to support such a small momentum.
 
-In the reference cases increasing the harmonic cutoff from 5 to 7 while halving the derivative step from $`.00002`$ to $`.00001`$ and tightening integration tolerances changes the tabulated squared speeds by less than .024 and either set of finite-fit parameters by less than .001. The checks test numerical accuracy, not uniqueness or exhaustiveness of locked branches. In particular, a long-lived pattern need not be an exact periodic orbit of the infinite driven GPE. Its amplitude, residual collective motion, size, damping and preparation phase can matter.
+For the original harmonic calibration at the reference scale, increasing the harmonic cutoff from 5 to 7 while halving the derivative step from $`.00002`$ to $`.00001`$ and tightening integration tolerances changes the tabulated squared speeds by less than .024 and either set of finite-fit parameters by less than .001.
 
-Thus these microscopic equations can generate the observed *trend* and two distinct finite-time propagation scales. For the two natural standing locks tested, they do not yield a simultaneous quantitative description by a pair of stable long-wave sounds, a nearly constant 94% stiffness and a softening relaxed layer modulus. A quantitative inference for the actual trapped cloud would need the prepared time-dependent state and probe protocol. The quoted contrast and drive alone do not fix a superfluid fraction.
+For the $`D_{\rm pk}`$ continuation at the reference scale the $`J=5,7`$ runs use respective difference steps $`.000004,.000001`$, relative integration tolerances $`10^{-10},3\times10^{-11}`$ and scaled test wave numbers $`.00015,.00008`$. The within-cutoff Bloch comparison agrees within .009 in squared speed. The maximum change on increasing the cutoff is below .097 for the squared speeds and below .020 over both sets of fit parameters and both windows. The largest differences occur at $`r=.40,\sigma=-1`$. There the finer $`J=9`$ check on the main continuation gives squared speeds .9832 and 17.408 and a seven-sample location-based $`\beta_{\rm app}=3.535`$, compared with .9835, 17.411 and 3.533 at $`J=7`$.
+
+The checks test numerical accuracy. They do not establish uniqueness or exhaustiveness of locked branches. In particular, a long-lived pattern need not be an exact periodic orbit of the infinite driven GPE. Its amplitude, residual collective motion, size, damping and preparation phase can matter.
+
+Thus these microscopic equations can generate two distinct finite-time propagation scales and, with harmonic displacement readout at the experimental phase, the observed *trend* of softening. The apparent trend depends on readout and preparation parameters. On the standing branches tested, they do not yield a simultaneous quantitative description by a pair of stable long-wave sounds, a nearly constant 94% stiffness and a softening relaxed layer modulus. A quantitative inference for the actual trapped cloud would need the prepared time-dependent state and probe protocol. The quoted contrast and drive alone do not fix a superfluid fraction.
 
 ## Contributor
 
