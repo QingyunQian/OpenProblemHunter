@@ -1,0 +1,6 @@
+trace log coefficient at xi=1 -25*(d + e + f)/24
+rho+p after compensation 0
+j=8 second derivative size 0.25, weighted H^2.4 size 2.2974
+j=32 second derivative size 0.0039062, weighted H^2.4 size 27.858
+j=64 second derivative size 1.5259e-05, weighted H^2.4 size 776.05
+j=128 second derivative size 2.3283e-10, weighted H^2.4 size 6.0225e+05
