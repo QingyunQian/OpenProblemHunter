@@ -1,0 +1,29 @@
+=== [1/5] Exact Symbolic Algebra (SymPy) ===
+  [PASS] Distributional ladder algebra: Q_tilde H''' = 3 H''', (Lbar Q_tilde) H'' = -H''', W_lead = 4 H''', const = 24
+  [PASS] Radial test function phi_R: int=1, chi weights=[sqrt(6), sqrt(2), 1, 1], ||L^4 phi_R||_L1 = 960/R**4
+  [PASS] Linear extraction kernel eta_1, Bargmann-Fock c_{1,1}=exp(|w|^2), and (t-1)^2/(t+1) <= t-1
+  [PASS] Clock-and-shift perturbation: a0=-1/32, b0=1/768, a1=-5/32, b1=3/256, g_n = -h**3/192 + h/2 + O(h^4)
+
+=== [2/5] Universal Matrix Inequalities & Defect Identity (Lemma 1) ===
+  [PASS] All 13 models (Harper, 2x2, 3x3, and 10 random non-unitary pairs) satisfy Lemma 1 identities & inequalities.
+
+=== [3/5] Global Torus Heat-Kernel Splitting Bounds (Lemma 2) ===
+  [PASS] g=0.050: poisson_err=5.2e-18, <|grad Psi_s|>/bound=0.109, ||Psi_l||_inf/bound=0.007, ||grad Psi_l||_inf/bound=0.002
+  [PASS] g=0.010: poisson_err=2.2e-19, <|grad Psi_s|>/bound=0.063, ||Psi_l||_inf/bound=0.006, ||grad Psi_l||_inf/bound=0.001
+  [PASS] g=0.002: poisson_err=6.8e-21, <|grad Psi_s|>/bound=0.030, ||Psi_l||_inf/bound=0.006, ||grad Psi_l||_inf/bound=0.001
+
+=== [4/5] Full Bargmann-Fock Rigidity & Sharp-24 Pipeline (Lemmas 3-6, Theorem 1) ===
+  [PASS] n=16: <W,e>/g^2=-1.05339, ||(J+g)^-1/2 W||^2/g^2=21.1154 (target 24), r1=0.4230, r2=0.2383, ||(X-Y)chi2||=0.2242, CS_tight=98.23%
+  [PASS] n=32: <W,e>/g^2=-1.02562, ||(J+g)^-1/2 W||^2/g^2=22.5461 (target 24), r1=0.2106, r2=0.1199, ||(X-Y)chi2||=0.1162, CS_tight=99.67%
+  [PASS] n=64: <W,e>/g^2=-1.01258, ||(J+g)^-1/2 W||^2/g^2=23.2706 (target 24), r1=0.1049, r2=0.0602, ||(X-Y)chi2||=0.0591, CS_tight=99.92%
+
+=== [5/5] Clock-and-Shift Asymptotics & Multi-Orbital Perturbation Controls ===
+  [PASS] n=C=  8: g_n=0.3842188181, C^3(pi/C - g_n)=4.341895 (pi^3/24=1.291928)
+  [PASS] n=C= 16: g_n=0.1959466188, C^3(pi/C - g_n)=1.650369 (pi^3/24=1.291928)
+  [PASS] n=C= 32: g_n=0.0981305167, C^3(pi/C - g_n)=1.450106 (pi^3/24=1.291928)
+  [PASS] n=C= 64: g_n=0.0490821708, C^3(pi/C - g_n)=1.366927 (pi^3/24=1.291928)
+  [PASS] n=C=128: g_n=0.0245430591, C^3(pi/C - g_n)=1.328489 (pi^3/24=1.291928)
+  [PASS] n=C=256: g_n=0.0122717682, C^3(pi/C - g_n)=1.309984 (pi^3/24=1.291928)
+  [PASS] Multi-orbital controls (n=32): scalar loss=1.4501 < d-wave loss=16.2095 < chiral loss=36.6918
+
+ALL 5 VERIFICATION SUITES PASSED in 4.60s.
