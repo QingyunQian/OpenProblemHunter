@@ -1,0 +1,55 @@
+# A logarithmic certified zero-coherent-information horizon
+
+The following strengthens the finite-copy conclusion of [arXiv:2612.02372](https://arxiv.org/abs/2612.02372), Supplement S7. I use its states, its sharp two-copy bound (Theorem S12), and its channel interpretation. The changes are a block inequality without squaring the preceding margin and a spectral perturbation estimate without a telescoping factor.
+
+## 1. Supermultiplicativity
+
+Let $K_d=I-\Phi_d$ with $\Phi_d$ the normalized maximally entangled projector. Write $m_n(d,r)$ for the minimum of $K_d^{\otimes n}$ in unit vectors of Schmidt rank at most $r$ across the global Alice–Bob cut. Then
+\[
+ m_{u+v}(d,r)\ge m_u(d,r)m_v(d,r).
+\]
+Indeed $K_d$ is a separable **effect** up to normalization. Twirl the product $|0\rangle|1\rangle$ under $U\otimes\bar U$. Its overlap with $\Phi_d$ stays zero, so the isotropic twirl is $K_d/(d^2-1)$ by the scalar and traceless decomposition of matrix conjugation. Thus $K_d^{\otimes u}$ is a positive sum of rank-one product effects across the two labs. Contract a test vector on the first $u$ places against each product bra. Each resulting unnormalized vector on the remaining copies has Schmidt rank at most $r$, so the expectation there is at least $m_v$ times its squared norm. These norms with their weights sum to the expectation of $K_d^{\otimes u}\otimes I$. The reduced state on the first block has Schmidt number at most $r$ (trace the remainder in a product basis). This gives the second factor. The argument never applies the entangling projection as a Kraus operator.
+
+At $d=4,r=2$ use $m_1=1/2$ and $m_2=3/8$. Consequently
+\[
+ m_n\ge b_n=(3/8)^{\lfloor n/2\rfloor}(1/2)^{n\bmod 2}.
+\]
+The exponential rate $\lim m_n^{1/n}$ exists by superadditivity of the logarithm and is between $\sqrt{3/8}$ and $3/4$, the latter by the product witness in Theorem S12. More generally any improved finite-block margin can be repeated. This does not assume Conjecture S1.
+
+## 2. Keep the negative eigenspaces orthogonal
+
+Set $A=1/180000$, $R=1/4$, $z=p/29$, $K=K_4$, $\Phi=\Phi_4$. The explicit partial transpose in Lemma S8 reads
+\[
+ \xi_p^\Gamma=T-z\Phi,\qquad
+ T=(1-a-p)\sigma+(A+2p/29)K,\qquad AK\preceq T\preceq RK .
+\]
+Indeed $\sigma\Phi=0$ and $\|\sigma\|=(\sqrt2-1)/2<0.21$, giving the upper bound throughout $0\le p\le a=1/12000$. The factors have orthogonal supports. On the all-$K$ sector the tensor power is bounded below by $A^n$ times identity there. On its complement a negative eigenvalue requires an odd number $j$ of $\Phi$ factors and has magnitude at most $z^j R^{n-j}\le z R^{n-1}$. Hence on Schmidt-rank-two unit vectors
+\[
+ \langle(\xi_p^\Gamma)^{\otimes n}\rangle
+ \ \ge\ A^n b_n-z R^{n-1}(1-b_n).
+\]
+There is no factor counting the subsets of positions. The same single number bounds the operator norm of the entire negative part.
+
+For every $N\ge1$, **all** parameters in
+\[
+ 0<p\le \min\!\left\{a,\,
+ 29 A(A/R)^{N-1}\frac{b_N}{1-b_N}\right\}
+\]
+therefore give nonnegative expectations for every $n\le N$, since the threshold decreases with $n$. In particular the one-use conclusion holds throughout the requested mixing interval. The sufficient threshold is of order $(\sqrt{3/8}/45000)^N$. Thus at small $p$ one certifies at least
+\[
+ \frac{\log(1/p)}{\log(45000/\sqrt{3/8})}-O(1)
+\]
+uses. The squared-margin recursion in S12 and the prescribed parameter in S13 yield a double-logarithmic certified horizon. This compares sufficient certificates, not optimal horizons.
+
+## 3. Why this rules out positive coherent information on the block
+
+For any purified block input the reference-output state $\omega$ is obtained from the normalized Choi power by a filter on the reference (including its normalization). Partial transpose on Bob leaves this filtering relation intact. The Schmidt-rank-two inequality passes to the filtered state by pulling a test vector back. Equivalently it holds for the partial transpose on the reference by full conjugation.
+
+The reduction map on the reference satisfies
+\[
+ (\mathrm{Tr}X)I-X=\sum_{i<j} L_{ij}X^T L_{ij}^\dagger,\qquad
+ L_{ij}=|i\rangle\langle j|-|j\rangle\langle i|.
+\]
+Each pulled-back vector through $L_{ij}^\dagger\otimes I$ has Schmidt rank at most two. Thus $I_{\rm ref}\otimes\omega_B-\omega\succeq0$. Operator monotonicity of log on the support (or regularization) gives $S(\omega)\ge S(\omega_B)$. This excludes positive coherent information for **every** block input, with zero attained by a pure input.
+
+The interval shrinks to zero. No positive fixed $p$ has been proved to have vanishing regularized capacity by this bound.
