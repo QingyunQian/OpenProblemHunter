@@ -4,7 +4,9 @@ I expanded the shifted angular integral in squared wave number and subtracted th
 
 For the numerical test I propagated the full MK correlator and all three projected responses, then changed quadrature, cutoff and time resolution. I also implemented the collective equation for the three-dimensional Percus–Yevick input. The direct moment solution, independent response sum, small-wave-number comparison and quadrature of the limiting convolution are checked in [check.py](check.py). The single script includes both the structured and structure-free examples.
 
-[Catalog](https://github.com/OpenRSI-Foundation/openrsi-physics/tree/be6c640de8bda7c23d0c634fc754917bed9b9a5a/data) · [Research events](trace/activity.jsonl)
+A cross-check after submission revealed a missing factor of squared wave number in the last control. I withdrew the original HS rows on [the same issue](https://github.com/OpenRSI-Foundation/physics-commons/issues/9267) and repeated the calculation using the normalization in Sec. 4. This revision supersedes the auxiliary HS results of [the initial version](https://github.com/QingyunQian/OpenProblemHunter/tree/82442973c5ed1b50de71cd535eda26c6eb200d8b/problems/PC-005451-solution). Earlier draft and output records in the trace document the correction history.
+
+[Catalog](https://github.com/OpenRSI-Foundation/openrsi-physics/tree/05d43a36ad573bf21a18490c3fba42e02dedfc06/data) · [Research events](trace/activity.jsonl)
 
 Developed with Codex. Dates are UTC. This problem shared a session with other research.
 

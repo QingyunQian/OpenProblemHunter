@@ -76,7 +76,7 @@ def hard_vertex(phi,N,K,Q,ng):
         cp=C(p)
         sp=1/(1-rho*cp)
         v=(cp+kz*(ck[:,None]-cp)/y) if y else (ck[:,None]+kz*z*C(k,1)[:,None])
-        u=(radial*sk)[:,None]*sp*v*v*h/(2*M)
+        u=(radial*sk)[:,None]*sp*(y*v)**2*h/(2*M)
         w0=3*w[:,None]*h*z*z
         p*=N/K
         j=p.astype(int)
@@ -149,7 +149,37 @@ def solve(d,rho,N=60,K=60,Q=2,ng=20,Y=12,L=480,hard=False):
     assert eps<.001, eps
     return np.arange(1,L+1)*h,alpha,comps,float(w @ x)/(d+2)-1/12,M
 
+
+def audit_collective():
+    # Compute the unscaled collective kernel without the vertex table or
+    # interpolation. For q=8 and unit correlators all p stay on the grid.
+    phi=.51
+    rho=6*phi/np.pi
+    N,K,ng=60,60,64
+    qs,w,M,S,V=hard_vertex(phi,N,K,2,ng)
+    mem=V(np.ones(2*len(qs)))
+    assert abs(mem[0]-1)<2e-12 and mem[len(qs)]==0
+    k=qs[1:N+1,None]
+    q=qs[8]
+    z,h=np.polynomial.legendre.leggauss(ng)
+    r,g=np.polynomial.legendre.leggauss(192)
+    r=(r+1)/2
+    val=(-((1+2*phi)**2)*(1+phi*r**3/2)+6*phi*(1+phi/2)**2*r)/(1-phi)**4
+    def c(t):
+        return np.sinc(t[...,None]*r/np.pi) @ (2*np.pi*g*r*r*val)
+    p=np.sqrt(q*q+k*k-2*q*k*z)
+    ck,cp=c(k),c(p)
+    proj=k*z*ck+(q-k*z)*cp
+    integrand=k*k*proj**2/((1-rho*ck)*(1-rho*cp))
+    integrand[-1]*=.5
+    direct=rho*(K/N)*np.sum(integrand*h)/(8*np.pi**2)
+    table=M*mem[len(qs)+8]
+    assert abs(table/direct-1)<3e-6,(table,direct)
+    print('initial HS kernels, self(0) / M, collective(0), collective(8), direct(8)',
+          *['%.8f'%x for x in (mem[0],mem[len(qs)],table,direct)],flush=True)
+
 if __name__=='__main__':
+    audit_collective()
     dens={3:22.1,4:31.8,5:42.3,6:53.4,8:77.,12:128.7,16:185.2,20:245.8}
     print('d, estimated threshold, density used')
     for d,rho in dens.items():
@@ -184,8 +214,8 @@ if __name__=='__main__':
         B=quad(lambda t:np.exp(t-y)*rhs(t),0,y)[0]
         assert abs(2*B/(a(y)**2)-(y/(2*np.sinh(y/2)))**2)<1.e-10
         print('limit',y,'%.8f'%(2*B/a(y)**2-1))
-    print('HS d=3 PY .51  N, M, Taylor, alpha, contributions at y=12')
-    for n,t in [(60,240),(90,480),(120,480)]:
-        y,a,c,tc,M=solve(3,.51,N=n,K=60,Q=2,ng=32,Y=12,L=t,hard=True)
+    print('HS d=3 PY .51  N, ng, steps, M, Taylor, alpha, contributions at y=12')
+    for n,ng,t in [(60,32,240),(90,32,480),(120,32,480),(120,64,960)]:
+        y,a,c,tc,M=solve(3,.51,N=n,K=60,Q=2,ng=ng,Y=12,L=t,hard=True)
         assert c[-1,0]<0 and a[-1]<0 and c[-1,2]>0
-        print(n,*['%.7f'%v for v in (M,tc,a[-1],*c[-1])],flush=True)
+        print(n,ng,t,*['%.7f'%v for v in (M,tc,a[-1],*c[-1])],flush=True)

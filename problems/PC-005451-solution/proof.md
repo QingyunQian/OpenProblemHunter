@@ -155,15 +155,25 @@ As a structured control take three-dimensional hard spheres at $`\varphi=.51`$, 
 c(r)=\frac{-(1+2\varphi)^2(1+\varphi r^3/2)+6\varphi(1+\varphi/2)^2r}{(1-\varphi)^4}.
 ```
 
-Set $`S(k)=1/[1-\rho c(k)]`$ using its three-dimensional transform. Propagate $`C`$ with bare rate $`q^2/S(q)`$ and memory before time rescaling
+Set $`S(k)=1/[1-\rho c(k)]`$ using its three-dimensional transform. Here $`C(q,0)=1`$. With the bare diffusivity set to one, the collective equation before time rescaling is
 
 ```math
-\frac{\rho}{2}\int\frac{d^3 k}{(2\pi)^3} S(k)S(p)
- \left[\frac{\mathbf q\cdot\mathbf k\,c(k)+\mathbf q\cdot(\mathbf q-\mathbf k)c(p)}{q^2}\right]^2
- C(k) C(p),\qquad p=|\mathbf q-\mathbf k|.
+\dot C(q,t)+\frac{q^2}{S(q)}C(q,t)+
+\int_0^t M_c(q,t-s)\dot C(q,s)\,ds=0 ,
 ```
 
-Here $`K=60`$ and 32 angular nodes. At $`y=12`$ the 60-, 90- and 120-interval totals are −.0742, −.0632 and −.0652 respectively (240, 480 and 480 time steps). On the finest grid the contributions are −.1833, −.0029, +.1209. The structured liquid can thus already have the negative balance in three dimensions. The high-dimensional shared mechanism does not require that structure.
+
+```math
+M_c(q,t)=\frac{\rho}{2}\int\frac{d^3k}{(2\pi)^3} S(k)S(p)
+ \left[\frac{\mathbf q\cdot\mathbf k\,c(k)+\mathbf q\cdot(\mathbf q-\mathbf k)c(p)}{q}\right]^2
+ C(k,t) C(p,t),\qquad p=|\mathbf q-\mathbf k|.
+```
+
+In particular $`M_c=(q^2/S(q))m_c`$ for the conventional dimensionless memory $`m_c`$ of [Eqs. (3a)–(3d) here](https://arxiv.org/pdf/cond-mat/0406036). The factor of $`S(q)`$ in $`m_c`$ cancels, and the denominator of the **squared vertex** is $`q^2`$, not $`q^4`$. Under $`y=M_*t`$ the inserted memory is $`M_c/M_*`$.
+
+**Correction of 26 December 2026.** The first archive used an extra $`1/q^2`$ in this auxiliary collective memory. Its three HS rows are withdrawn and replaced below. The tagged equation, MK rows and derivations (1)–(3) have no such collective input. As independent checks, the initial self memory divided by $`M_*`$ at zero wave number is one, the collective memory vanishes there, and at $`q=8`$ the table gives $`1488.20178`$ versus $`1488.20180`$ from the projected vertex without interpolation (same radial and angular nodes, a separate 192-point transform of $`c(r)`$).
+
+Use $`K=60`$. At $`y=12`$, 32 angular nodes and 60, 90 and 120 radial intervals give respectively $`-0.08310,-0.06680,-0.06984`$ (240, 480 and 480 time steps). Keeping 120 intervals and increasing to 64 angular nodes and 960 steps gives $`-0.06962`$, from $`-0.36940,-0.00396,+0.30373`$ before rounding. The sign is robust in these tests. The structured liquid can thus already have the negative balance in three dimensions. The high-dimensional shared mechanism does not require that structure.
 
 These are results **within** microscopic Brownian MCT. They identify a source of its transient dip, without a theorem of strict monotonicity for every choice of density or a prediction that exact particle dynamics must have the dip. In particular (3) is a specified early-time limit, separate from the later negative quartic moments discussed in the source appendix.
 
