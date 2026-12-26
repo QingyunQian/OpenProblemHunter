@@ -1,0 +1,4 @@
+4 12 soundness <= 4489/16384 interval comparisons 80
+8 16 soundness <= 69169/524288 interval comparisons 288
+16 20 soundness <= 1079521/16777216 interval comparisons 1088
+routing isometries 4
