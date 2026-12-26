@@ -1,6 +1,7 @@
+one-sided ASD in zN/sqrt(Hz), independent target and converted reference 0.4 1.4179630807244128
 base rates [ 3.56073901 56.97182421] bath [0.07485391 0.00487351] pump 4.5307049107884385
-z rate Te[0] F[0] Feq[0] maxD SNR repetitions 5 0 448.441 11.1515 2.10055 9.05096 0.430591 135
-z rate Te[0] F[0] Feq[0] maxD SNR repetitions 5 1 477.145 10.5546 2.8005 7.75413 0.346372 209
+z rate Te[0] F[0] Feq[0] maxD SNR_A ceil_A SNR_B ceil_B rel_change_counts 5 0 448.441 11.1515 2.10055 9.05096 0.43059058 135 0.12146736 1695 2.47e-05
+z rate Te[0] F[0] Feq[0] maxD SNR_A ceil_A SNR_B ceil_B rel_change_counts 5 1 477.145 10.5546 2.8005 7.75413 0.34637168 209 0.097709647 2619 2.47e-05
 5K max EQ offset 0.1309125526658783
 radiative rates and unscaled coefficients [ 4.23340613 51.51487906] [ -9.56015774 158.49318915]
 time ms, two occupations, Te, two forces
@@ -13,12 +14,12 @@ time ms, two occupations, Te, two forces
 100 0.106975 0.00542972 334.471 -0.175143 0.256906
 200 0.0952338 0.00494451 321.902 -0.146865 0.147788
 500 0.0800932 0.00488936 305.846 -0.0380602 0.0343395
-z rate Te[0] F[0] Feq[0] maxD SNR repetitions 5 10 573.925 8.32855 5.76474 2.56381 0.300805 277
-z rate Te[0] F[0] Feq[0] maxD SNR repetitions 5 100 610.753 7.40929 7.1063 0.753581 0.0781991 4089
-z rate Te[0] F[0] Feq[0] maxD SNR repetitions 5 1000 615.041 7.30004 7.26925 0.0965116 0.00892176 314079
-z rate Te[0] F[0] Feq[0] maxD SNR repetitions 5 10000 615.476 7.28894 7.28585 0.00999191 0.000904536 3.05554e+07
-z rate Te[0] F[0] Feq[0] maxD SNR repetitions 7.5 0 428.939 -6.83923 -2.09304 4.74619 0.20674 585
-z rate Te[0] F[0] Feq[0] maxD SNR repetitions 7.5 1 456.659 -6.81939 -2.75397 4.06542 0.168935 876
+z rate Te[0] F[0] Feq[0] maxD SNR_A ceil_A SNR_B ceil_B rel_change_counts 5 10 573.925 8.32855 5.76474 2.56381 0.3008052 277 0.08485558 3472 2.47e-05
+z rate Te[0] F[0] Feq[0] maxD SNR_A ceil_A SNR_B ceil_B rel_change_counts 5 100 610.753 7.40929 7.1063 0.753581 0.078199081 4089 0.022059553 51375 2.47e-05
+z rate Te[0] F[0] Feq[0] maxD SNR_A ceil_A SNR_B ceil_B rel_change_counts 5 1000 615.041 7.30004 7.26925 0.0965116 0.0089217642 314079 0.0025167832 3946830 2.47e-05
+z rate Te[0] F[0] Feq[0] maxD SNR_A ceil_A SNR_B ceil_B rel_change_counts 5 10000 615.476 7.28894 7.28585 0.00999191 0.00090453628 30555404 0.00025516497 383970529 2.47e-05
+z rate Te[0] F[0] Feq[0] maxD SNR_A ceil_A SNR_B ceil_B rel_change_counts 7.5 0 428.939 -6.83923 -2.09304 4.74619 0.20674031 585 0.058320363 7351 2.49e-05
+z rate Te[0] F[0] Feq[0] maxD SNR_A ceil_A SNR_B ceil_B rel_change_counts 7.5 1 456.659 -6.81939 -2.75397 4.06542 0.16893467 876 0.047655592 11009 2.49e-05
 5K max EQ offset 0.1265289638090887
 radiative rates and unscaled coefficients [ 3.89361684 61.08792392] [  -3.08599874 -115.26748181]
 time ms, two occupations, Te, two forces
@@ -31,12 +32,12 @@ time ms, two occupations, Te, two forces
 100 0.104494 0.00510423 331.433 -0.0944503 -0.356299
 200 0.0943032 0.00492769 320.92 -0.0530127 -0.226171
 500 0.0803883 0.00488741 306.164 -0.0149458 -0.0621661
-z rate Te[0] F[0] Feq[0] maxD SNR repetitions 7.5 10 548.056 -6.7466 -5.3881 1.35849 0.179655 775
-z rate Te[0] F[0] Feq[0] maxD SNR repetitions 7.5 100 582.941 -6.7163 -6.55471 0.498872 0.0495154 10197
-z rate Te[0] F[0] Feq[0] maxD SNR repetitions 7.5 1000 587.02 -6.71268 -6.69625 0.0663068 0.00575051 756011
-z rate Te[0] F[0] Feq[0] maxD SNR repetitions 7.5 10000 587.434 -6.71231 -6.71066 0.00690796 0.000584242 7.32409e+07
-z rate Te[0] F[0] Feq[0] maxD SNR repetitions 10 0 443.436 6.02972 2.1347 3.89501 0.181345 761
-z rate Te[0] F[0] Feq[0] maxD SNR repetitions 10 1 480.141 6.13497 2.93462 3.20036 0.144126 1204
+z rate Te[0] F[0] Feq[0] maxD SNR_A ceil_A SNR_B ceil_B rel_change_counts 7.5 10 548.056 -6.7466 -5.3881 1.35849 0.17965463 775 0.050679634 9734 2.49e-05
+z rate Te[0] F[0] Feq[0] maxD SNR_A ceil_A SNR_B ceil_B rel_change_counts 7.5 100 582.941 -6.7163 -6.55471 0.498872 0.049515408 10197 0.013968039 128136 2.49e-05
+z rate Te[0] F[0] Feq[0] maxD SNR_A ceil_A SNR_B ceil_B rel_change_counts 7.5 1000 587.02 -6.71268 -6.69625 0.0663068 0.0057505072 756011 0.0016221881 9500306 2.49e-05
+z rate Te[0] F[0] Feq[0] maxD SNR_A ceil_A SNR_B ceil_B rel_change_counts 7.5 10000 587.434 -6.71231 -6.71066 0.00690796 0.00058424244 73240923 0.00016481175 920372576 2.49e-05
+z rate Te[0] F[0] Feq[0] maxD SNR_A ceil_A SNR_B ceil_B rel_change_counts 10 0 443.436 6.02972 2.1347 3.89501 0.1813447 761 0.051156396 9554 2.54e-05
+z rate Te[0] F[0] Feq[0] maxD SNR_A ceil_A SNR_B ceil_B rel_change_counts 10 1 480.141 6.13497 2.93462 3.20036 0.14412583 1204 0.040657146 15124 2.54e-05
 5K max EQ offset 0.1160654836418375
 radiative rates and unscaled coefficients [ 3.21967994 53.7089563 ] [ 4.95291216 89.34863408]
 time ms, two occupations, Te, two forces
@@ -49,7 +50,7 @@ time ms, two occupations, Te, two forces
 100 0.118045 0.00536803 344.806 0.206483 0.487386
 200 0.105108 0.00497647 331.783 0.127236 0.328677
 500 0.0853479 0.0049044 311.545 0.043789 0.109851
-z rate Te[0] F[0] Feq[0] maxD SNR repetitions 10 10 580.31 6.4554 5.54817 1.06838 0.158765 992
-z rate Te[0] F[0] Feq[0] maxD SNR repetitions 10 100 611.051 6.56181 6.45846 0.363718 0.0379753 17336
-z rate Te[0] F[0] Feq[0] maxD SNR repetitions 10 1000 614.504 6.57396 6.5635 0.0464368 0.00430056 1.35173e+06
-z rate Te[0] F[0] Feq[0] maxD SNR repetitions 10 10000 614.853 6.57519 6.57415 0.00480732 0.000435721 1.31681e+08
+z rate Te[0] F[0] Feq[0] maxD SNR_A ceil_A SNR_B ceil_B rel_change_counts 10 10 580.31 6.4554 5.54817 1.06838 0.15876455 992 0.044786652 12464 2.54e-05
+z rate Te[0] F[0] Feq[0] maxD SNR_A ceil_A SNR_B ceil_B rel_change_counts 10 100 611.051 6.56181 6.45846 0.363718 0.037975326 17336 0.010712642 217845 2.54e-05
+z rate Te[0] F[0] Feq[0] maxD SNR_A ceil_A SNR_B ceil_B rel_change_counts 10 1000 614.504 6.57396 6.5635 0.0464368 0.0043005577 1351732 0.0012131649 16986360 2.54e-05
+z rate Te[0] F[0] Feq[0] maxD SNR_A ceil_A SNR_B ceil_B rel_change_counts 10 10000 614.853 6.57519 6.57415 0.00480732 0.0004357208 131681094 0.00012291457 1654753428 2.54e-05

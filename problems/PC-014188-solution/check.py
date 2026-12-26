@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-from scipy.integrate import solve_ivp
+from scipy.integrate import solve_ivp,simpson
 from scipy.constants import c,hbar,k
 from scipy.optimize import brentq
 import numpy as np
@@ -12,7 +12,14 @@ b=1./np.expm1(q/(k*300))
 rho=.8
 mod=.15
 pump=30.e-12/(M*q[1])
-noise=.4e-21
+noise=.4e-21   # Assumed one-sided amplitude spectral density per sqrt(Hz).
+# Agrenius et al. Eq. (S49) integrates over both signs of angular frequency.
+# Convert the quoted photon floor using both the bandwidth and the side count.
+quoted=.4e-21
+floor=quoted*np.sqrt(4*np.pi)
+assert np.isclose(floor**2/(4*np.pi*quoted**2),1,rtol=1e-14,atol=0)
+print('one-sided ASD in zN/sqrt(Hz), independent target and converted reference',
+      noise*1.e21,floor*1.e21)
 print('base rates',g0,'bath',b,'pump',pump)
 def f(x):return np.exp(1j*x)*(4/x**3-4j/x**2-2/x)/3
 def df(x):return np.exp(1j*x)*(-12/x**4+12j/x**3+6/x**2-2j/x)/3
@@ -36,7 +43,8 @@ def run(z,rate):
     y0=initial(j)
     assert np.linalg.norm(vector(0,y0)+[0,pump])<1.e-8
     t=np.r_[0.,np.geomspace(1.e-8,12/min(g),1601)]
-    sol=solve_ivp(vector,(0,t[-1]),y0,t_eval=t,method='Radau',rtol=1.e-10,atol=1.e-12)
+    sol=solve_ivp(vector,(0,t[-1]),y0,t_eval=t,dense_output=True,
+                  method='Radau',rtol=1.e-10,atol=1.e-12)
     assert sol.success
     y=sol.y
     eq,T=reference(y)
@@ -44,9 +52,24 @@ def run(z,rate):
     B=rho*(K @ (eq-b[:,None]))*1.e21
     D=A-B
     assert np.max(abs(D-rho*1.e21*(K[1]-2*K[0])*(y[1]-eq[1])))<1.e-9
-    snr=mod/rho/noise*1.e-21*np.sqrt(np.trapezoid(D**2,t))
-    print('z rate Te[0] F[0] Feq[0] maxD SNR repetitions',*(f'{r:.6g}' for r in
-           [z,rate,T[0],A[0],B[0],max(abs(D)),snr,np.ceil(25/max(snr**2,1.e-16))]))
+    signal=mod/rho*1.e-21*np.sqrt(np.trapezoid(D**2,t))
+    snr=signal/noise
+    snr_ref=signal/floor
+    count=25/snr**2
+    count_ref=25/snr_ref**2
+    assert abs(count_ref/count-4*np.pi)<1.e-12
+    # Empirical time-quadrature check with the same ODE solution.
+    tf=np.r_[0.,np.geomspace(t[1],t[-1],12801)]
+    yf=sol.sol(tf)
+    eqf,_=reference(yf)
+    delta=rho*(K@(yf-eqf))
+    refined=mod/rho*np.sqrt(simpson(delta**2,x=tf))
+    change=(signal/refined)**2-1.
+    assert abs(change)<5.e-5
+    print('z rate Te[0] F[0] Feq[0] maxD SNR_A ceil_A SNR_B ceil_B rel_change_counts',
+          *(f'{r:.6g}' for r in [z,rate,T[0],A[0],B[0],max(abs(D))]),
+          f'{snr:.8g}',int(np.ceil(count)),f'{snr_ref:.8g}',
+          int(np.ceil(count_ref)),f'{change:.3g}')
     if rate==1.:
         occp=1./np.expm1(q[:,None]/(k*(T+5)))
         off=rho*(K @ (occp-eq))*1.e21

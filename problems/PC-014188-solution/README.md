@@ -8,7 +8,9 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 I calculate the transient normal thermal-image force in a microscopic two-group oscillator model, with resonant one-to-two quantum exchange. At 5 micrometers and slow intergroup conversion the excess force at 100 ms is −0.175 zN while the state at the same energy in local equilibrium gives +0.257 zN. The peak difference is 7.75 zN. I give a matched-filter detectability criterion and its dependence on internal exchange, separation and noise.
 
-The results are conditional on explicit oscillator strengths, mirror response, heating selectivity, independent thermometry and noise assumptions. The sensitivity used is a projected scale. These are theoretical examples rather than a conclusion about the actual relaxation rate of a specific silica particle.
+**Noise convention update.** The one-sided $`0.4`$ zN per square root Hz case is an independent sensitivity target. The projected photon floor in Agrenius et al. corresponds to about $`1.418`$ zN per square root Hz one-sided. For conversion rate $`1\,{\rm s}^{-1}`$ the two cases require about 209 and 2,619 repeats, respectively, for SNR 5 at 5 micrometers. The force predictions are unchanged.
+
+The results are conditional on explicit oscillator strengths, mirror response, heating selectivity, independent thermometry and noise assumptions. The exchange rates are illustrative and specific predictions for a silica particle require its material data.
 
 [Derivation](proof.md) · [Research log](log.md) · [Dated record](trace/session.jsonl)
 

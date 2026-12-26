@@ -81,7 +81,90 @@ Use $`J`$ as energy unit and the lattice spacing as length unit. The following a
 
 Thus I would begin at nine legs, checking eleven and thirteen. For a two-site decay length the thirteen-leg sample is the first of those three to pass. This estimates the spectroscopy window, conditional on the phase existing. At eleven legs $`P=92`$, the lowest and highest probes here are .0478 and .1639 in energy units. Allow linewidth and thermal margins to the bulk. For example $`J/h_{\rm Planck}=500`$ Hz gives a neutral $`m=4`$ frequency about 47.8 Hz. At 100 ms pulse length the inverse duration is 10 Hz. Lengthen to resolve smaller separations or integrate both towers with the frequency weighting. Check results against pulse length, temperature and perimeter length. A short pulse integrated down to zero frequency with the inverse-square weight would be unreliable.
 
-For scale, a resonant vacuum neutral line with $`g=.015`$ and that 100 ms square pulse has leading transition probability $`(g\omega t)^2 W_4^{\rm neutral}\simeq.032`$, since $`W_4^{\rm neutral}=.15625`$. Ideal single-excitation counting would give a .0028 standard error at 4,000 shots. This is a sensitivity target. Actual energy tomography requires its own variance budget and may cost considerably more. Calibrate on a one-channel reference, propagate the measured shot covariance through the projection, and require the combined systematic allowance plus confidence half-width below .25 in $`\widehat c`$. Independent moment errors of .015 give a statistical standard error of .067 for the two-harmonic difference.
+For scale, a resonant vacuum neutral line with $`g=.015`$ and that 100 ms square pulse has leading transition probability $`(g\omega t)^2 W_4^{\rm neutral}\simeq.032`$, since $`W_4^{\rm neutral}=.15625`$. Ideal binary counting of that one transition would give a .0028 standard error in **probability** at 4,000 shots. This does not give the precision of the microscopic energy measurement or of $`\widehat c`$. The following design calculation quantifies the difference.
+
+## From microscope shot noise to a confidence interval
+
+**Raw blocks.** In one preparation measure the full site occupations, and in four independent ones the rotated population differences on disjoint sets of horizontal or vertical links starting on even or odd sites. One such block reconstructs one real energy observable. For example, for $`H`$ the first image gives the sum of $`U n_i(n_i-1)/2+V_i n_i`$ and the others supply each bond energy $`-J_{ij}X_{ij}`$, where the beam splitter phase is chosen so that the measured imbalance represents $`X_{ij}=e^{i\varphi_{ij}}b_i^\dagger b_j+{\rm h.c.}`$. The same data types give a quadrature of a complex pattern, using its real signed weights on sites and bonds. This requires number resolution over the occupied range. If $`b_l`$ is the real vector of all calibrated coefficients on image type $`l`$, and $`C_l`$ is the measured within-image covariance of its elementary counts, pair counts or imbalances, the per-block variance for independent images is
+
+```math
+\sigma^2=\sum_{l=1}^5 b_l^T C_l b_l .
+```
+
+In particular retain correlations of pairs and density on the same image, and all spatial correlations. For joint or drift-correlated blocks use their full covariance. The budget below assumes known upper limits from calibration on every setting, including driven states. An undriven variance alone need not bound a driven variance.
+
+**Line calibration.** Use the eleven-leg design and a resolved two-line example. At each $`m=2,3,4`$ set $`\omega_{a,m}=2\pi m v_a/P`$, $`a=c,n`$. Use pulse length $`t_m=P/(.05m)`$ in $`1/J`$, or about 293, 195 and 146 ms respectively at the stated hopping. The charge and neutral lines complete 12 and 7 cycles, respectively, so each is at a zero of the other's rectangular pulse transform. Their negative-frequency images are also separated. This choice makes the weight calibration explicit. Noncommensurate frequencies, a split multiplet or finite linewidth require a calibrated line fit with its covariance. The pulse must fit within the coherence time, with off-band leakage bounded. The following shot counts are for two known frequencies per harmonic, after those tests.
+
+Use the energy-valued density pattern $`D=\omega_{c,m}N_{-m}/(2\sqrt m)`$ so the ideal density moment is $`1/4`$. In this subsection $`A_{HN},A_{NN}`$ denote the entries **in this rescaled basis**. Rescaling the density does not change the Schur complement. With $`H`$ now denoting $`H_{-m}`$, use four patterns $`O_j=H,D,H+D,H+iD`$. In reverse use their actual adjoints, including the conjugated coefficient of $`D^\dagger`$. For every setting cycle the overall drive phase through $`\theta=0,\pi/2,\pi,3\pi/2`$ and average. Let $`l=g\omega_{a,m}t_m`$ and let $`u`$ be the positive-frequency spectral strength of a pattern at this line divided by $`\omega_{a,m}^2`$.
+
+* For deposited energy, the leading signal is $`l^2\omega_{a,m}u`$. This follows from transition probability $`(g t_m)^2|\langle b|O_j|a\rangle|^2`$ multiplied by the transition energy and weighted by the population difference.
+* A more sensitive option is to read the final dissipative quadrature $`(e^{i\theta} O_j-e^{-i\theta}O_j^\dagger)/(2i)`$ at these integer cycles. The leading signal is $`l\omega_{a,m}u`$. For a resonant transition the interaction-picture coherence is $`-ig t_m(p_a-p_b)e^{i\theta}(O_j)_{ba}`$. Contracting with the quadrature gives the stated magnitude and phase averaging removes terms proportional to $`e^{2i\theta}`$. Check the sign on a known charge line.
+
+For readout power $`p=2,1`$ respectively divide by $`l^p\omega_{a,m}`$, subtracting the same no-drive background in each direction before differencing. Combine two sizes $`l=\ell,\ell/\sqrt2`$, $`\ell=.25`$, at each frequency by twice the small-size normalized response minus the large one. Phase averaging makes the normalized response even in $`l`$, so this removes its leading quadratic error. Verify residuals with still weaker pulses. Neither the extrapolation nor integer-cycle timing eliminates unknown systematics automatically.
+
+**Covariance and nonlinear error.** For each pattern and line the linear weights of the four raw phase-averaged means (large forward, large reverse, small forward, small reverse) are
+
+```math
+\frac{(-1,1,2^{1+p/2},-2^{1+p/2})}{\ell^p\omega_{a,m}} .
+```
+
+A common baseline subtracted from $`k`$ independent settings adds $`\sigma_0^2{\bf1}{\bf1}^{T}/n_0`$ to their covariance for $`n_0`$ background blocks. This term cancels in the directional difference. For quadrature a common stored background can also be reweighted for each pattern and phase, with its contribution averaging to zero over the four phases. With distinct or drifting baselines include their coefficients explicitly in the linear map. Write $`R`$ for the entire operation from raw block means to the four signed responses $`u_H,u_D,u_+,u_i`$, including summation over the two frequencies and any baseline or deconvolution steps. Then $`\Sigma_u=R\Sigma_{\rm raw}R^T`$.
+
+For $`y=(h,d,x,y_I)=(A_{HH},A_{NN},\operatorname{Re}A_{HN},\operatorname{Im}A_{HN})`$ use
+
+```math
+y=B u,\qquad
+ B=\begin{pmatrix}1&0&0&0\\0&1&0&0\\
+ -1/2&-1/2&1/2&0\\1/2&1/2&0&-1/2\end{pmatrix}.
+```
+
+The last sign follows from $`(1,i)^\dagger A(1,i)=h+d-2y_I`$. Put $`z=x+i y_I`$, $`r=z/d`$. The derivative and **exact** remainder are
+
+```math
+\begin{aligned}
+ \delta W_{\rm lin} &= \delta h-2\operatorname{Re}(z^*\delta z)/d+|z|^2\delta d/d^2 ,\\
+ \widehat W-W &= G\delta y-\frac{|\delta z-r\,\delta d|^2}{d+\delta d},\\
+ G&=(1,|r|^2,-2\operatorname{Re}r,-2\operatorname{Im}r).
+\end{aligned}
+```
+
+Propagate the complete covariance through $`B`$ and the rows $`G`$, including cross-harmonic blocks where present. A nearly zero charge denominator calls for rejection. For example the linearized variance of $`\widehat c`$ is $`16V_{44}+4V_{22}-16V_{24}`$ in terms of the projected covariance $`V`$. The negative remainder is a source of bias even for unbiased raw means.
+
+For a design calculation take the vacuum boson plus Majorana, $`d=.25`$, and residual calibrated admixture $`r=.2+.1i`$. This gives peak individual leading excitation probability .0422. For equal independent per-setting blocks with SD bounded by $`\sigma`$ and $`n`$ blocks per setting summed over four balanced phases, $`\Sigma_u`$ at each harmonic is bounded in positive-semidefinite order by
+
+```math
+\frac{\sigma^2}{n}\frac{2(1+4\cdot2^p)}{\ell^{2p}}
+  \sum_{a=c,n}\omega_{a,m}^{-2}\, I_4 .
+```
+
+Assume jointly Gaussian errors of the means for this planning calculation. For each of the two linearized contrasts $`\widehat c`$ and $`3\widehat W_3-2\widehat W_2-5\widehat c/12`$ use 2.58 standard errors. At each harmonic bound $`\delta d`$ and the two components of $`\delta z-r\delta d`$ by three of their own standard errors, say $`b_d,b_x,b_y`$. These eleven events hold simultaneously with at least 95% probability by the union bound (failure below .0441). Add $`(b_x^2+b_y^2)/(d-b_d)`$ times the absolute contrast weight at each harmonic when $`d>b_d`$. For application to unknown $`r,d`$ use bounds uniform on a separately calibrated range or invert the joint raw confidence set. The point design does not certify coverage at other nuisance values.
+
+Reserve .05 additional error in $`\widehat c`$ for residual systematics, including gains, thermometry, edge corrections and line calibration. The maximum allowed $`(\sigma/J)/\sqrt n`$ is approximately $`4.096\,10^{-5}`$ for quadrature and $`7.450\,10^{-6}`$ for deposited energy. At 4,000 blocks **per setting** that would require block SD below about .00259 and .000471 in hopping units. These thresholds are demanding. At an illustrative calibrated upper SD of $`.1J`$, the costs including a 5% sample margin are
+
+|readout|linear SE of $`\widehat c`$ in units $`(\sigma/J)/\sqrt n`$|blocks per setting|preparations|total half-width|
+|---|---:|---:|---:|---:|
+|final quadrature|1,316.4|6,259,164|3,192,173,640|.2435|
+|deposited energy|7,236.7|189,165,744|96,474,529,440|.2435|
+
+The count is $`3\times2\times(4\times2\times2+1)\times5n=510n`$ including one common background per harmonic and frequency. It excludes independent calibrations and diagnostic scans. These are sufficient conditional budgets for a balanced scheme. They scale quadratically with block SD. The example shows why straightforward local energy tomography can be impractical even with adequate spectral resolution.
+
+## Lower-cost option if the neutral line is resolved
+
+A different readout is possible in the **pure ground state** limit. It uses the same energy drive. Suppose a reversible adiabatic loading path connects a known site occupation pattern to a unique finite-strip ground state. Reverse the path after driving and count any mismatch with the initial pattern by microscopy. In the ideal mapping unitarity sends the orthogonal excited subspace into the complement of that pattern, regardless of phases picked up on return. [Léonard et al., Fig. 2](https://arxiv.org/pdf/2210.10919) used reverse preparation for two atoms in a flux lattice. The fidelity and scale needed here are further experimental requirements. A round trip without the drive alone cannot certify ground state preparation.
+
+Require a separately resolved neutral line with negligible charge matrix element, a calibrated unit charge sector and no other overlapping lines. Check that density drive has negligible weight there and that the peak travels along the edge. If these tests fail, this shortcut is unavailable. The neutral moment then uses that line alone and its own contrast has predictions 0, .5 and 1 for the three controls above, where the last case has a second independent neutral bosonic stress mode. Return probability alone is insufficient for a thermal initial ensemble.
+
+To quantify a conditional budget, model the mismatch probability as $`b+\eta l^2 u+O(l^4)`$ with calibrated false background $`b=.02`$ and gain $`\eta=.90`$. Require direction-independent baseline, calibrated response on the relevant excitations and small drift. Take $`\ell=.60`$ and use the same two-size extrapolation, phase cycling and directional difference. The leading forward probabilities at $`m=4`$ are .0200, .070625 and .12125. Treat the actual mismatch probability in every arm as bounded by .14, to be checked independently. The following conservative confidence calculation requires no Gaussian assumption.
+
+For harmonic weights $`w`$, take the coefficient array $`C=w\otimes(-1,1,4,-4)/(\eta\ell^2)`$. With $`n`$ independent binary trials per setting, set $`v=.14(1-.14)\sum C_{ij}^2`$, $`B_*=\max |C_{ij}|`$. The Bernstein exponential-moment bound for centered Bernoulli variables of absolute weighted size at most $`B_*/n`$ and total variance at most $`v/n`$ gives half-width
+
+```math
+\sqrt{2v\log(80)/n}+B_*\log(80)/(3n)
+```
+
+simultaneously for the two contrasts with at least 95% coverage by a union bound. To see the constant, for a centered sum $`Z`$ put $`V=v/n`$ and $`a=B_* /(3n)`$. Expanding each independent exponential and using $`k!\ge 2\cdot 3^{k-2}`$ for $`k\ge2`$ gives $`\log E\exp(\pm t Z)\le V t^2/[2(1-at)]`$ for $`0<t<1/a`$. Use $`t=\sqrt{2u/V}/(1+a\sqrt{2u/V})`$, $`u=\log(80)`$ to bound each of the four tails by $`1/80`$.
+
+For $`n=180{,}000`$ the statistical widths are .1953 and .1583. Including .05 systematic allowance in the central charge contrast gives .2453. This costs $`3(2\times2+1)n=2{,}700{,}000`$ preparations including baselines, plus independent calibration, charge, leakage and purity checks. The statistical bound controls fluctuations about the extrapolated means. Interpretation requires the total residual bias to fit the stated allowance, including pulse nonlinearities, preparation and readout errors. For instance, residual biases below .008 in each inferred moment suffice for the .05 allowance in the main contrast by the triangle inequality. The stated coverages condition on the calibration bounds. If estimated with finite risk, budget that risk separately in the confidence calculation. If linearity fails, reduce the drive and recalculate the budget. Neither budget establishes present-day many-body loading fidelity or available experimental throughput.
 
 Finally check the assumptions behind Fourier quantization. If velocity varies appreciably at corners, infer the propagation time coordinate around the edge by pulse tracking. A common spatial variation can be removed by using uniform phase in travel time. With different profiles use resolved frequency bands and sector-specific matched patterns, or reject the extraction. Repeat the test at longer length with adequate width to control irrelevant operators and residual hybridization. A plateau near 1.5 consistent with the third harmonic and charge and chirality checks supports a gapless Majorana branch on the resolved scales. A resolved integer result excluding 1.5 under the same checks rules out that extra gapless branch in the window. Absence of signal from a narrow, hot or strongly hybridized strip does not exclude the phase at larger widths. The proposal complements [density-based edge spectroscopy](https://arxiv.org/abs/2306.01624) with a normalized energy sum sensitive to the neutral channel.
 

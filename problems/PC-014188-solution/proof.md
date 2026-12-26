@@ -99,20 +99,36 @@ Use a small modulation of the infrared amplitude $`\rho+.15\cos(\Omega_d t)`$ ar
        \int_0^\infty(F-F_E)^2\,dt .
 ```
 
-The factor of two for a one-sided spectrum cancels the carrier mean square. Adopt the **projected** shot-noise scale $`0.4`$ zN per square root Hz in Agrenius et al., as a sensitivity target. Assume the energy trace is separately calibrated, for instance through band-resolved radiated power and known cooling rates, and systematic errors are below the desired discrepancy.
+For a real force time series `s(t)` and one-sided power spectral density (PSD) per Hz the squared SNR of one transient is $`4\int_0^\infty|\tilde s(f)|^2/S_F(f)\,df`$, using ordinary frequency in $`\tilde s`$. For white noise this is $`(2/S_F)\int s^2 dt`$ by Parseval. Thus the factor two cancels the carrier mean square. This is a coherent transient statistic with known carrier phase, distinct from a ratio of peak spectral densities.
 
-|$`\Lambda`$ per second|peak absolute deviation at 5 micrometers (zN)|single-shot SNR|repeats for SNR 5|
-|---:|---:|---:|---:|
-|0|9.051|.431|135|
-|1|7.754|.346|209|
-|10|2.564|.301|277|
-|100|.754|.0782|4089|
-|1000|.0965|.00892|about 314000|
-|10000|.0100|.000905|about 31 million|
+### Noise conventions and repetition cost
 
-At ten times the assumed amplitude noise the repetition counts increase a hundredfold. The slow-exchange regime has a measurable signal under the stated assumptions. Very rapid internal thermalization effectively removes it. Material-specific exchange rates, thermometry, mirror modulation and technical noise are needed to decide where an actual levitated sample lies.
+Use two design points. **A** assumes a one-sided force noise amplitude of $`0.4`$ zN per square root Hz independently. **B** translates the projected photon floor of [Agrenius et al., main text following (2) and supplement (S49), (S52), (S59)–(S60)](https://arxiv.org/pdf/2209.11642). Their quoted $`4\times10^{-22}`$ uses the square root of a two-sided angular-frequency spectrum, even though the text labels the units per square root Hz. For real stationary noise of covariance $`C`$,
 
-[The check](check.py) verifies the kernel derivative by differencing, solves the two kinetic equations with a stiff integrator and checks the equal-energy identity pointwise. Signal integration extends through twelve slow radiative lifetimes.
+```math
+S_K(\omega)=\frac{1}{2\pi}\int_{\mathbb R} C(\tau)e^{i\omega\tau}d\tau,\quad
+C(0)=\int_{\mathbb R}S_K(\omega)\,d\omega
+    =\int_0^\infty 4\pi S_K(2\pi f)\,df .
+```
+
+Hence $`S_F(f)=4\pi S_K(2\pi f)`$ for this convention. As a check, the gas term becomes $`4m_{\rm p}\gamma_{\rm gas}k_BT_{\rm gas}`$ for particle mass $`m_{\rm p}`$. B uses $`0.4\sqrt{4\pi}\simeq1.418`$ zN per square root Hz one-sided. These are assumed flat noise levels at the readout, with all signal parameters in this model held fixed. B transfers a published sensitivity scale without assuming identical trap noise for the two materials. The energy trace must be separately calibrated, for instance through band-resolved radiated power and known cooling rates. Thermometry, drift, residual optical forces and technical noise have to be included if comparable.
+
+At 5 micrometers the last four columns give single-transient SNR and the number of independent repetitions for SNR 5.
+
+|$`\Lambda`$ per second|peak absolute deviation (zN)|SNR A|repeats A|SNR B|repeats B|
+|---:|---:|---:|---:|---:|---:|
+|0|9.051|.431|135|.1215|1,695|
+|1|7.754|.346|209|.09771|2,619|
+|10|2.564|.301|277|.08486|3,472|
+|100|.754|.0782|4,089|.02206|51,375|
+|1000|.0965|.00892|314,079|.002517|3,946,830|
+|10000|.0100|.000905|30,555,404|.0002552|383,970,529|
+
+Each count is $`\lceil25/{\rm SNR}_1^2\rceil`$ using the unrounded quadrature value. The factor $`4\pi`$ applies before rounding. Integer counts identify the computation, with physical precision limited by the input parameters. The original table's $`0.4`$ is retained only as independent target A. Its attribution to the one-sided literature floor was incorrect. Neither the predicted forces nor the dynamics changes.
+
+At ten times either amplitude noise the continuous repetition requirement increases a hundredfold. Independent repeats improve statistical precision only. In the slow-exchange example the criterion can be met conditionally with thousands of repeats at B. Rapid internal thermalization makes the test prohibitively demanding at that sensitivity. Material-specific exchange rates, thermometry, mirror modulation and technical noise are needed to decide where an actual levitated sample lies.
+
+[The check](check.py) verifies the kernel derivative by differencing, solves the two kinetic equations with a stiff integrator and checks the equal-energy identity pointwise. Signal integration uses a trapezoid rule through twelve slow radiative lifetimes. Reintegrating the same solution by Simpson's rule with eight times as many logarithmic intervals changes the continuous repetition estimates by less than $`5\times10^{-5}`$ in relative terms. This tests time quadrature only.
 
 ## Contributor
 
