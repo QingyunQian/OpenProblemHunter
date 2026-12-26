@@ -1,0 +1,3 @@
+4 12 ordered flattenings: gcd 1, no root at infinity
+5 20 ordered flattenings: gcd 1, no root at infinity
+endpoint norms and middle discriminants verified
