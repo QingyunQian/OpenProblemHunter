@@ -1,0 +1,3 @@
+approximate causal graphs satisfying the cut constraints 1621
+shell endpoint distance squared 10.000000000, quartic 0.010000000, best ball lower bound 1.904761905
+contour and inverse margins passed
