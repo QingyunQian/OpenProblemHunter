@@ -1,0 +1,9 @@
+# PC-5308 · Method and checks
+
+I used a buffered band of NBS sink-source correlators to transport the total transfer generator and its metric. I checked how a spectator tensor product restricts when the energy band depends on the spectator momentum, then identified the injection of Haag–Ruelle products into the NBS coordinates, including removal of the Euclidean buffer. I checked the matrix identities on nonorthogonal rectangular overlaps and a controlled connected perturbation.
+
+[Catalog](https://github.com/OpenRSI-Foundation/openrsi-physics/tree/8221689d80323e7e17af4b0d4ad60a16c801efc7/data) · [Research events](trace/activity.jsonl)
+
+Developed with Codex. Dates are UTC. This problem shared a session with other research.
+
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
