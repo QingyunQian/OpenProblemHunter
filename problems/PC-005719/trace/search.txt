@@ -1,0 +1,1 @@
+p5719	2	5719 [Solution review] #5668 — PC-90692: lower bound ,5668 [PC-90692] Solution (ising-3d N8): Certified β_c
