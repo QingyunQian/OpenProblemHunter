@@ -1,0 +1,70 @@
+N rate band MHz 2000 300000000000.0 0.2 0.58 alpha 1.497527
+N rate band MHz 2000 300000000000.0 0.2 5 alpha 1.499222
+N rate band MHz 2000 300000000000.0 1.7 4.7 alpha 1.499992
+spectra exact asymptotic ratio 0.999996
+N rate band MHz 4000 100000000000.0 0.2 0.58 alpha 1.499997
+N rate band MHz 4000 100000000000.0 0.2 5 alpha 1.499988
+N rate band MHz 4000 100000000000.0 1.7 4.7 alpha 1.499977
+spectra exact asymptotic ratio 1.000008
+N rate band MHz 180 1000000000.0 0.2 0.58 alpha 1.499840
+N rate band MHz 180 1000000000.0 0.2 5 alpha 1.498878
+N rate band MHz 180 1000000000.0 1.7 4.7 alpha 1.497706
+spectra exact asymptotic ratio 1.000784
+gold measured 4e-11 n per nm2 1.492379
+gold measured 3.3e-13 n per nm2 0.012312
+gold measured 2.5e-13 n per nm2 0.009327
+surface only chi2 10.6046 nominal tail 0.1014
+measured change 0.040 se 0.0806 z 0.4961
+measured change -0.200 se 0.2828 z -0.7071
+measured change -0.320 se 0.3624 z -0.8831
+filter slope, fraction 0.0 0.0 alpha 1.49753
+filter slope, fraction 0.0 0.3 alpha 1.03560
+filter slope, fraction 0.0 0.6 alpha 0.60624
+filter slope, fraction 0.0 0.9 alpha 0.16116
+filter slope, fraction 0.0 1.0 alpha 0.00000
+filter slope, fraction 1.0 0.0 alpha 1.49753
+filter slope, fraction 1.0 0.3 alpha 1.34780
+filter slope, fraction 1.0 0.6 alpha 1.19930
+filter slope, fraction 1.0 0.9 alpha 1.05018
+filter slope, fraction 1.0 1.0 alpha 1.00000
+freq 200000.0 PSD correction bound 0.03987
+freq 1700000.0 PSD correction bound 0.02323
+freq 3600000.0 PSD correction bound 0.01923
+fraction 0.3 filter slope 0.0 chi2 6.8396 nominal tail 0.3359
+fraction 0.3 filter slope 1.0 chi2 8.7646 nominal tail 0.1873
+fraction 0.6 filter slope 0.0 chi2 8.2534 nominal tail 0.2201
+fraction 0.6 filter slope 1.0 chi2 7.5389 nominal tail 0.2739
+fraction 0.9 filter slope 0.0 chi2 14.6834 nominal tail 0.0229
+fraction 0.9 filter slope 1.0 chi2 6.8742 nominal tail 0.3326
+offset 0.2 barrier minimum 2.384
+offset 0.4 barrier minimum 4.856
+offset 0.55 barrier minimum 6.784
+N nu f J 2000 300000000000.0 200000.0 2.511597
+N nu f J 2000 300000000000.0 660000.0 2.505274
+N nu f J 2000 300000000000.0 1300000.0 2.504933
+N nu f J 2000 300000000000.0 3600000.0 2.503657
+N nu f J 2000 300000000000.0 5000000.0 2.503064
+Tp T0 amplitude 9 41 15.358789 0.014786
+band pre post 0.2 5 1.50027 1.49903
+band pre post 1.7 4.7 1.50057 1.49999
+band pre post 0.5 2.0 1.50033 1.50006
+T 4 pre 1.29630 post 5.50001
+T 25 pre 5.62963 post 8.47956
+T 50 pre 14.09457 post 12.26459
+T 295 pre 188.65894 post 18.86589
+f max rel T 660000.0 0.00105 at 7.118
+f max rel T 1300000.0 0.00147 at 7.559
+Au crossing 42.8968
+Tp T0 amplitude 10 63 19.341944 0.012624
+band pre post 0.2 5 1.50027 1.49932
+band pre post 1.7 4.7 1.50057 1.49999
+band pre post 0.5 2.0 1.50033 1.50001
+T 4 pre 1.25298 post 0.50000
+T 25 pre 4.95285 post 2.05706
+T 50 pre 12.18034 post 5.98663
+T 295 pre 161.22601 post 16.12260
+f max rel T 660000.0 0.01311 at 10.849
+f max rel T 1300000.0 0.01766 at 11.522
+max post/pre 0.50128
+B 82 peak excess, temp, ratio 0.000532 7.538 1.12247
+B 126 peak excess, temp, ratio 0.000532 11.588 1.12213
