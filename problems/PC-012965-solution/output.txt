@@ -1,0 +1,24 @@
+totals, held-out rank-fit parameters 390666 390709 1.13777338 1.61953231
+first 10 ranked held-out counts [35051 18250 14571 13177 11692 10683  5445  5058  4857  4895]
+first 10 residuals [ 0.12628 -0.15846 -0.10603  0.01635  0.08312  0.15294 -0.38067 -0.32951
+ -0.25754 -0.14737]
+99% midpoint violation 2 5 8 counts [18250 11692  5058] bounds [0.0483199  0.02865734 0.0138183  0.02583987]
+k,c,Q,null Q95,exceedances 25 0.369656 3.84315 5.9522 118
+k,c,Q,null Q95,exceedances 50 0.525303 14.64186 7.9693 1
+k,c,Q,null Q95,exceedances 100 0.543993 30.48963 6.828 0
+1 10 null bias, mean variance, null MSE and 95% point, observed MSE [1.55020e-03 9.45000e-05 9.96000e-05 1.98600e-04 4.24399e-02]
+11 25 null bias, mean variance, null MSE and 95% point, observed MSE [0.0027166 0.0004136 0.0004208 0.0008931 0.0048621]
+26 100 null bias, mean variance, null MSE and 95% point, observed MSE [-0.0003372  0.0024518  0.0024542  0.003245   0.0049938]
+101 500 null bias, mean variance, null MSE and 95% point, observed MSE [-0.0115925  0.0147556  0.0149206  0.0170032  0.0224472]
+501 2000 null bias, mean variance, null MSE and 95% point, observed MSE [-0.05707    0.0779755  0.0816959  0.0884962  0.0853733]
+2001 4096 null bias, mean variance, null MSE and 95% point, observed MSE [-0.028765   0.1523801  0.1566178  0.1666494  2.5114088]
+null covariance of first five fitted residuals * 10000
+[[ 0.1026 -0.1224 -0.0996 -0.0575 -0.0388]
+ [-0.1224  0.3564 -0.0657 -0.0723 -0.0642]
+ [-0.0996 -0.0657  0.5661 -0.024  -0.0149]
+ [-0.0575 -0.0723 -0.024   0.7    -0.0354]
+ [-0.0388 -0.0642 -0.0149 -0.0354  0.8734]]
+empirical Q10,50,90% over resplits
+[[ 3.162  12.4879 25.2733]
+ [ 3.6268 14.4323 28.7343]
+ [ 4.0641 15.7943 31.9379]]
