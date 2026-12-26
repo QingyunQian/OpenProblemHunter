@@ -1,0 +1,6 @@
+order 3 coefficient 6*d*p3 - 6*p3
+order 4 coefficient -3*d**2/16 + 8*d*p4 + 18*p3**2 - 6*p4
+order 5 coefficient -3*d*p3/2 + 10*d*p5 + 48*p3*p4 - 6*p5
+scalar and metric flow identities passed
+spinor trace and reference angular term passed
+vacuum sphere mismatch after area multiplication -z*(z**2 + 1)/2
