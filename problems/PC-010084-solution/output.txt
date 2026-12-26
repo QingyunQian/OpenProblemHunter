@@ -1,0 +1,5 @@
+beta^2/pi=0.8  covariance error <1e-8  mixture error <1e-7  D*D=0.02183904
+beta^2/pi=4  covariance error <1e-8  mixture error <1e-7  D*D=0.05311863
+beta^2/pi=5.04  covariance error <1e-8  mixture error <1e-7  D*D=0.05241809
+beta^2/pi=5.992  covariance error <1e-8  mixture error <1e-7  D*D=0.04995668
+checks passed
