@@ -1,0 +1,3 @@
+illegal clock potential checked for 2 through 10 bits
+stationarity, rank-two code space and readout passed
+observable 0.833432853
