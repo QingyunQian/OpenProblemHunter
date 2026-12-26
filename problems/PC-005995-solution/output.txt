@@ -1,0 +1,80 @@
+L, realizations 5 180
+preparation 0 mean energy per site -0.733053 counts [3948 3948 1679 1679 1554 1531 1529 1517]
+frequency, barrier, fourth-power ratio, profile barrier, mean b4, mean ratio of derivatives
+1.2477094 1.0324326 0.4259983 1.0334204 1.2967709 2.8201832
+shape, weighted prefactor, high-b4 fraction, barrier/profile, accepted hosts
+1.2331276 0.3454617 0.5708635 0.9990442 179
+preparation 1 mean energy per site -0.872245 counts [4141 4141 1716 1716 1619 1606 1606 1595]
+frequency, barrier, fourth-power ratio, profile barrier, mean b4, mean ratio of derivatives
+1.2944491 1.1445013 0.4076396 1.1452433 1.3689656 2.7998081
+shape, weighted prefactor, high-b4 fraction, barrier/profile, accepted hosts
+1.2018081 0.3391886 0.6137931 0.9993521 180
+preparation 2 mean energy per site -1.019881 counts [4307 4307 1676 1676 1625 1621 1621 1620]
+frequency, barrier, fourth-power ratio, profile barrier, mean b4, mean ratio of derivatives
+1.3238281 1.2440791 0.4050621 1.2446191 1.3868913 2.7883741
+shape, weighted prefactor, high-b4 fraction, barrier/profile, accepted hosts
+1.1936727 0.3393410 0.6166667 0.9995661 180
+all compare 1 to 0
+1.037460 1.026231 1.048717
+1.108548 1.073806 1.142989
+0.956904 0.918754 0.997121
+all compare 2 to 0
+1.061007 1.049727 1.072558
+1.204998 1.165325 1.245320
+0.950854 0.913218 0.990276
+all compare 2 to 1
+1.022696 1.012531 1.033146
+1.087005 1.058379 1.116636
+0.993677 0.957769 1.031219
+b4 > 1 compare 1 to 0
+1.016627 1.009486 1.023610
+1.074673 1.040310 1.109475
+1.006074 0.996039 1.016223
+b4 > 1 compare 2 to 0
+1.036948 1.029400 1.044474
+1.168177 1.128025 1.208961
+1.010369 1.000531 1.020173
+b4 > 1 compare 2 to 1
+1.019989 1.013316 1.026751
+1.087007 1.055440 1.119739
+1.004269 0.996135 1.012578
+L, realizations 7 120
+preparation 0 mean energy per site -0.769393 counts [5209 5209 2288 2288 2122 2087 2086 2076]
+frequency, barrier, fourth-power ratio, profile barrier, mean b4, mean ratio of derivatives
+1.2570793 1.0553502 0.4226160 1.0561916 1.3172104 2.8174868
+shape, weighted prefactor, high-b4 fraction, barrier/profile, accepted hosts
+1.2293166 0.3437813 0.5794798 0.9992034 120
+preparation 1 mean energy per site -0.867480 counts [5444 5444 2331 2331 2203 2183 2183 2177]
+frequency, barrier, fourth-power ratio, profile barrier, mean b4, mean ratio of derivatives
+1.2938962 1.1390529 0.4063929 1.1396868 1.3644160 2.8055368
+shape, weighted prefactor, high-b4 fraction, barrier/profile, accepted hosts
+1.2063760 0.3368708 0.6086357 0.9994438 120
+preparation 2 mean energy per site -0.976562 counts [5614 5614 2265 2265 2186 2175 2175 2169]
+frequency, barrier, fourth-power ratio, profile barrier, mean b4, mean ratio of derivatives
+1.3132968 1.1818213 0.3972833 1.1823304 1.4007654 2.7999984
+shape, weighted prefactor, high-b4 fraction, barrier/profile, accepted hosts
+1.1981451 0.3315819 0.6270171 0.9995694 120
+all compare 1 to 0
+1.029288 1.019849 1.038930
+1.079313 1.048779 1.109987
+0.961613 0.932029 0.992361
+all compare 2 to 0
+1.044721 1.034629 1.054564
+1.119838 1.089581 1.150091
+0.940057 0.910840 0.970837
+all compare 2 to 1
+1.014994 1.003729 1.026176
+1.037547 1.012268 1.063896
+0.977584 0.944338 1.012361
+b4 > 1 compare 1 to 0
+1.016572 1.009739 1.023345
+1.070815 1.037872 1.103235
+1.002680 0.994414 1.010899
+b4 > 1 compare 2 to 0
+1.024701 1.018635 1.030756
+1.102379 1.072029 1.133427
+0.999867 0.991291 1.008290
+b4 > 1 compare 2 to 1
+1.007997 1.002184 1.013766
+1.029476 1.001811 1.057795
+0.997195 0.989000 1.005136
