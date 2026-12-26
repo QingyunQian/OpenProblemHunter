@@ -1,8 +1,8 @@
 # A ray node without a decay-rate split in a harmonic chain with transported color
 
-Partial result for a quadratic harmonic chain and a nonlinear transported-label probe. The case of an interacting locally equilibrating density, including the large-q SYK question, remains open.
+**Partial result**. Partial result for a quadratic harmonic chain and a nonlinear transported-label probe. The case of an interacting locally equilibrating density, including the large-q SYK question, remains open.
 
-The Hamiltonian describes free phonons. An individual moving tag (a bond center) carries a conserved color. Here $`v=1`$ is the maximal phonon group speed. At inverse temperature four the two rates are $`2u^2`$ on every interior ray, with ratio tending to $`\cos(4u^2)`$ and a one-power loss at the node $`\sqrt{\pi/8}`$. The correlator retains its Gaussian form even beyond the sound ray. This tests a positive-kernel argument in this model only.
+The leading ray law and its sign change are due to [arXiv:2605.19450](https://arxiv.org/abs/2605.19450), Eq. (43) (Eq. (A7) in v1) and the sign discussion in the appendix. In units with $`\hbar=1`$ its phase is $`\beta\lambda[a\Phi'(a)-\Phi(a)]/2`$. Taking $`\Phi=a^2`$, $`\lambda a^2=2u^2`$ and $`\beta=4`$ gives $`4u^2`$, including the first node at $`\sqrt{\pi/8}`$. The contribution here is a microscopic realization with a harmonic chain and nonlinear color probe, exact widths $`U,V`$, and the first nonzero term at each fixed node. At $`u_j=\sqrt{(2j+1)\pi/8}`$, $`tC/F`$ tends to $`(-1)^j[1+4\pi c(2j+1)]`$. Hence the nodes cost one power of time while the two absolute decay rates remain $`2u_j^2`$.
 
 ## A microscopic density
 
@@ -66,16 +66,29 @@ Thus $`C/F\to\cos\theta`$. For the unique interior node $`\theta=\pi/2`$, $`t C/
 
 ## Why the tempting outer saddle fails
 
+The leading ray law and its sign change are due to [arXiv:2605.19450](https://arxiv.org/abs/2605.19450), Eq. (43) (Eq. (A7) in v1) and the sign discussion in the appendix. In units with $`\hbar=1`$ its phase is $`\beta\lambda[a\Phi'(a)-\Phi(a)]/2`$. Taking $`\Phi=a^2`$, $`\lambda a^2=2u^2`$ and $`\beta=4`$ gives $`4u^2`$, including the first node at $`\sqrt{\pi/8}`$. The calculation above realizes this case of the paper. The finite-time correction determines what happens where the leading multiplier vanishes.
+
 Using a positive diffusion Gaussian for $`C`$ in the thermal convolution would minimize $`u^2/(4D y)+\pi|y-1|/\beta`$ over positive time ratios $`y`$. The new saddle starts at $`u=\sqrt{4\pi D/\beta}`$. At the outer saddle the local ray speed is exactly this critical speed. Here the microscopic symmetrized function has a node of its leading amplitude there and changes sign across it. A Laplace principle on absolute values discards cancellations. The exact half-period calculation above shows that even the putative outer exponential does not survive. Diffusion in the central window alone cannot justify the extrapolation.
 
 ## Scope of the velocity comparison
 
 [arXiv:2605.19450](https://arxiv.org/abs/2605.19450) uses a reversible propagation speed for the hydrodynamic density and a separation between local equilibration and current relaxation. Here a chain of coupled masses diagonalizes into free phonons. The conserved color is carried by individual tags and the signal is self scattering. The maximal phonon group speed does not impose a cone on their positions. The Gaussian formulas above hold at every real displacement, including $`|x|>vt`$. No local-equilibration hierarchy for an interacting density is established. This example tests the positive-kernel extrapolation and leaves the hydrodynamic prediction under its own assumptions open.
 
-For instance, for any fixed ray speed $`u>1`$, expanding the displayed Gaussian with $`U,V`$ as above still gives the same phase $`4u^2`$. The exterior nodes repeat at $`u_j=\sqrt{(2j+1)\pi/8}`$ for $`j\ge1`$. At each fixed node the subleading real part has sign $`(-1)^j`$ times the positive coefficient derived at the first node, by expanding $`\cos((2j+1)\pi/2-\delta/t)`$. This extension exhibits the reason the sound velocity cannot be identified with a hard front for this observable.
+For instance, for any fixed ray speed $`u>1`$, expanding the displayed Gaussian with $`U,V`$ as above still gives the same phase $`4u^2`$. The exterior nodes repeat at $`u_j=\sqrt{(2j+1)\pi/8}`$ for $`j\ge1`$. At each fixed node set $`\theta_j=(2j+1)\pi/2`$. The real amplitude correction multiplies a vanishing cosine. The phase correction instead gives
+```math
+\lim_{t\to\infty} t\,C/F=(-1)^j D_j,\qquad
+D_j=\frac B{2A}+\frac{2c\theta_j}{A}=1+4\pi c(2j+1).
+```
+Thus both the magnitude and the sign vary. The first three limits are approximately 28.1, −82.2 and 136.4.
+
+For bounded $`z`$ at $`x=u_jt+z`$, the same expansion gives $`tC/F=(-1)^j(D_j-8u_j z)+O(t^{-1/2})`$, uniformly because the logarithm is affine in $`x^2`$. The corresponding positive zero has
+```math
+x_j(t)=u_jt+\frac{D_j}{8u_j}+O(t^{-1/2}).
+```
+Indeed the exact phase is $`-\arg(U)/2+x^2\operatorname{Im}(U)/(2|U|^2)`$, strictly increasing for positive displacement at late times. Bracketing the root with the expansion proves the stated error. These are fixed-index statements. They give no uniform expansion when the number of the node grows with time.
 
 ## Context and sources
 
-The phenomenological split is from arXiv:2605.19450. I use the self part of a microscopic vibrating chain with random conserved colors to compute the two distinct thermal orderings and resolve the exceptional ray. No earlier Commons answer found.
+The leading ray law and its sign change are due to [arXiv:2605.19450](https://arxiv.org/abs/2605.19450), Eq. (43) (Eq. (A7) in v1) and the sign discussion in the appendix. In units with $`\hbar=1`$ its phase is $`\beta\lambda[a\Phi'(a)-\Phi(a)]/2`$. Taking $`\Phi=a^2`$, $`\lambda a^2=2u^2`$ and $`\beta=4`$ gives $`4u^2`$, including the first node at $`\sqrt{\pi/8}`$.
 
 [Problem card](https://openrsi.foundation/openrsi-physics/#commons/p/PC-6670) · [arXiv 2605.19450](https://arxiv.org/abs/2605.19450)

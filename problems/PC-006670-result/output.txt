@@ -16,3 +16,9 @@
 0.9 -1.003467 -0.9951619
 node test 27.86263 28.07571
 interior and exterior front-node signs checked
+time 2560 node 0 coefficient 27.972071 target 28.075707 offset 5.600753
+time 2560 node 1 coefficient -82.108008 target -82.227122 offset 9.470478
+time 2560 node 2 coefficient 136.471419 target 136.378537 offset 12.166866
+time 10240 node 0 coefficient 28.046915 target 28.075707 offset 5.599821
+time 10240 node 1 coefficient -82.191281 target -82.227122 offset 9.468850
+time 10240 node 2 coefficient 136.399575 target 136.378537 offset 12.164763

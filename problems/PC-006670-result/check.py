@@ -37,3 +37,17 @@ for j in range(7):
     check(abs(cos(4*uj*uj))<1.e-13)
     check(abs(1.e5*cos(4*uj*uj-1.e-5)-(-1)**j)<1.e-8)
 print('interior and exterior front-node signs checked')
+
+
+# Use the full complex width, rather than a shifted test cosine.
+for t in (2560,10240):
+    U,V=widths(t,120000)
+    for j in range(3):
+        uj=sqrt((2*j+1)*pi/8)
+        D=1+4*pi*c*(2*j+1)
+        x=sqrt(((2*j+1)*pi+cmath.phase(U))*abs(U)**2/U.imag)
+        check(abs(ratio(x/t,t,U,V))<1e-10)
+        y=(-1)**j*t*ratio(uj,t,U,V)
+        check(abs(y/D-1)<.06)
+        check(abs((x-t*uj)-D/(8*uj))<.08)
+        print("time %d node %d coefficient %.6f target %.6f offset %.6f"%(t,j,(-1)**j*y,(-1)**j*D,x-t*uj))
