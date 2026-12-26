@@ -1,0 +1,1 @@
+graph = recursion through k 540 on 46413 primitive modes, sum 246217007
