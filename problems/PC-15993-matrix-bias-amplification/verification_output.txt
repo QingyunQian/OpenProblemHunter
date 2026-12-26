@@ -1,0 +1,36 @@
+=== [1] Exhaustive DCF-on-Intervals Verification (Lemma 7) ===
+PASS: Verified w_{2r-1} for r=1..7 (max len 190, 23643 contiguous intervals checked).
+=== [2] Exact Rational Arithmetic Check of Theorem 8 Induction ===
+PASS: Exact rational ratio < 31/32 for all L=3..200 (max ratio = 0.59375000 < 0.96875000).
+=== [3] Margulis-Gabber-Galil 8-Regular Expanders G_m (Fact 11) ===
+PASS: Verified G_m for m=1..20 (max lambda = 0.768768 <= 5*sqrt(2)/8 = 0.883883) and Rot_2 involution.
+=== [4] AGHP Powering Cayley Expanders (Lemma 12) ===
+  M= 5, q=4, c= 256: lambda(H) = 0.250000 <= (M-1)/2^q = 0.250000, min_eig = 0.000000
+  M= 6, q=4, c= 256: lambda(H) = 0.312500 <= (M-1)/2^q = 0.312500, min_eig = 0.000000
+  M= 9, q=5, c=1024: lambda(H) = 0.218750 <= (M-1)/2^q = 0.250000, min_eig = 0.000000
+  M=10, q=5, c=1024: lambda(H) = 0.218750 <= (M-1)/2^q = 0.281250, min_eig = 0.000000
+PASS: All AGHP Cayley expanders match Lemma 12 spectral bound.
+=== [5] Exact Brute-Force Walk Expectation Identity (Proposition 2) ===
+PASS: Brute-force average over all 8192 walks matches <1_HG, W_hat 1_HG> (error = 1.567e-16).
+=== [6] Lifted Lemmas 3-6 & Exact Telescoping/Factorization on Margulis G_3 (omega_G > 0) ===
+  Margulis G_3: omega_G=0.57569, AGHP H: omega_H=0.21875, eps=0.05000
+  Lemma 6 norm = 0.219237 <= sqrt(w_G^2 + (w_G+eps)^2) = 0.850245 <= 2*w_G+eps = 1.201388
+  Exact telescoping error = 7.289e-19, exact M_{0,3} factorization error = 6.907e-19
+PASS: All lifted lemmas and exact Theorem 8 algebraic identities verified on Margulis G_3.
+=== [7] Direct Spectral-Norm Verification of Theorem 8 under 2*omega_G + eps <= omega_H^5 ===
+  w_3 (s=3, len=4, d=3): dim=768, omega_H=0.31250, eps=2.00e-04 <= omega_H^5=2.98e-03
+    walk_bias = 7.481e-21 <= ||W_hat|| = 9.118e-04 <= 4*(2*omega_H)^(|w|-2) = 1.562e+00
+  w_5 (s=5, len=10, d=4): dim=16384, omega_H=0.21875, eps=5.00e-04 <= omega_H^5=5.01e-04
+    walk_bias = 1.824e-18 <= ||W_hat|| = 9.554e-12 <= 4*(2*omega_H)^(|w|-2) = 5.369e-03
+PASS: Theorem 8 verified directly on noncommuting non-Hermitian matrix instances (lengths 4 and 10).
+=== [8] Stage-1 Operator Expander Walk Amplification (Lemma 9) on Margulis G_4^3 ===
+  G_4^3: lambda(X)=0.21986, eps0=0.25000, base=2*lam+eps0=0.68972
+  Final t=9: bias=1.588750e-08 <= bound=2.263046e-01
+PASS: Lemma 9 verified for t=1..9 on noncommuting non-Hermitian complex matrices.
+=== [9] End-to-End Parameter Inequalities (Section 5, K in [2^24, 2^48]) ===
+  Max alpha on [2^24, 2^48] = 0.416712 (< 1.0)
+  Max alpha / (log2(K)/sqrt(K)) = 94.66 (<= 122.0 proved)
+  Max (t_b * ell) / K = 10.0093 (<= 11.0 proved)
+PASS: All Section 5 parameter inequalities verified across K in [2^24, 2^48].
+
+ALL 9 VERIFICATION SUITES PASSED in 0.90s.

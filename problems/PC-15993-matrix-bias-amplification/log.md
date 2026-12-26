@@ -1,0 +1,29 @@
+# Research Log — Physics Commons PC-15993
+
+## Problem
+**PC-15993 (`PC-015993`):** *Bias amplification with reused registers for matrix-valued labels*.
+Given a finite index set $S$ with arbitrary-dimension complex square matrices $A_s$ ($\|A_s\|_{\mathrm{op}} \le 1$, $\|\mathbb{E}_{s\sim S}[A_s]\|_{\mathrm{op}} \le \lambda_0 < 1$) and target $0 < \lambda < \lambda_0$, can the Gray-code register-reuse method of Cohen and Cohen (ECCC TR25-179 / CCC 2026) be extended to construct, in deterministic $\mathrm{poly}(|S|, 1/\lambda)$ time, an explicit matrix-independent multiset $W \subseteq S^t$ of size $O_{\lambda_0}(|S|/\lambda^{2+\alpha})$ with $\alpha = (\log\log(1/\lambda))^{O(1)}/\sqrt{\log(1/\lambda)}$ and walk length $t = O(\log(1/\lambda))$?
+
+## Chronological Milestones and Resolution
+
+1. **Primary source inspection and competition check.**
+   - Checked live submissions on `OpenRSI-Foundation/physics-commons` (`PC-15993` / `PC-015993`): zero existing submissions.
+   - Retrieved and inspected the TeX source of Jeronimo–Mittal–Roy–Wigderson (`arXiv:2209.07024`, FOCS 2022 / SICOMP 2025), the open-access proceedings version of Cohen–Cohen (CCC 2026, `doi:10.4230/LIPIcs.CCC.2026.21`, corresponding to ECCC TR25-179), and Hoory–Linial–Wigderson (Bull. AMS 2006) for explicit Margulis–Gabber–Galil spectral bounds. Confirmed that ECCC TR26-373 (Cohen–Cohen–Kaplan 2026) operates in the scalar setting and does not resolve the matrix-valued problem, and that Cohen–Cohen (CCC 2026, Section 1.4) explicitly left the matrix-valued extension open.
+
+2. **Lifting the wide-replacement operator framework to arbitrary complex Hilbert spaces.**
+   - Replaced the scalar space $\mathbb{R}^{V(G) \times V(H)}$ with the tripartite complex Hilbert space $\mathcal{X} = \mathcal{H} \otimes \mathbb{C}[\Lambda]^{\otimes s} \otimes \mathbb{C}[V(G)]$, lifting $\widetilde{H} = I_{\mathcal{H}} \otimes A_H \otimes I_W$, $\dot{G}_i = I_{\mathcal{H}} \otimes R_i$, and $\Pi_f = \sum_{g \in V(G)} f(g) \otimes I_{V^{\otimes s}} \otimes |e_g\rangle\langle e_g|$.
+   - Proved from scratch (since proofs were deferred in the CCC 2026 proceedings version) the exact operator-valued versions of Lemmas 6, 8, 9, and 18 (our Lemmas 3–6), establishing exact identities $P^\parallel \Pi_f P^\parallel = \overline{f} \otimes I_{V^{\otimes s}} \otimes P_{W^\parallel}$ and $P_S^\perp \dot{G}_i P_S^\perp = I_{\mathcal{H}} \otimes \Pi_{V_S} \otimes (P_{W^\perp} A_G P_{W^\perp})$ without requiring self-adjointness, unitarity, reality, or commutativity of $f(g)$.
+
+3. **Discovering the exact telescoping proof of the Matrix Register-Reuse Norm Bound (Theorem 8).**
+   - Initial direct split of $\widehat{w} = \widehat{w}_2 \widehat{\sigma}\widehat{\sigma}'\widehat{w}_1$ via $I = P_{-\{\sigma,\sigma'\}}^\vDash + Q$ encountered an apparent $\omega_H$-loss in the cross-terms $T_{PQ}$ and $T_{QP}$.
+   - Resolved completely via an exact telescoping decomposition $\widehat{w} = \prod_{k=L}^{1}(A_k + B_k)$ ($A_k = \Pi_f \dot{G}_{\sigma_k}\widetilde{H}P_0$, $B_k = \Pi_f \dot{G}_{\sigma_k}\widetilde{H}Q_0$) grouped by the first and last occurrences of $P_0 = P_\emptyset^\vDash$. Inside every interior block $M_{a,b} = P_0 \widehat{u} P_0$ ($b - a \ge 2$), the relation $P_0 \le P_{-\{\sigma,\sigma'\}}^\vDash$ and exact commutation of $P_{-\{\sigma,\sigma'\}}^\vDash$ with all letters outside $\{\sigma, \sigma'\}$ force every off-block $Q$-term to vanish identically, giving $\|M_{a,b}\|_{\mathrm{op}} \le (2\omega_G + \varepsilon)\|\widehat{u}_2\|_{\mathrm{op}}\|\widehat{u}_1\|_{\mathrm{op}}$.
+   - Strong induction then yields the sharp dimension-independent bound $\|\widehat{w}\|_{\mathrm{op}} \le 4(2\omega_H)^{|w|-2}$ under $\omega_H \le \frac{1}{2}$ and $2\omega_G + \varepsilon \le \omega_H^5$ (with ratio $\le \frac{31}{32} < 1$ at every step).
+   - Provided a self-contained proof of the explicit DCF-on-intervals word family $w_{2r-1} = w_{2r-3}\|(2r-2,2r-1)\|w_{2r-3}$ of length $3\cdot 2^{r-1} - 2$.
+
+4. **Eliminating identity-element padding and prime-gap thresholds.**
+   - Caught two subtle requirements for general index sets $S$: (i) no identity element is available to pad $|S_1|$ to $|V(G)|$; (ii) $\mathrm{SL}_2(p)$ prime-gap constructions require large prime thresholds and give $O(n^{-1/9})$ padding overhead.
+   - Resolved both cleanly by using powers $G_m^k$ of the 8-regular Margulis–Gabber–Galil expander on $\mathbb{Z}_m^2$ (valid for all $m \ge 1$, exact power-of-$2$ degree $8^k = 2^{3k}$, involutive locally invertible rotation map $\mathrm{Rot}_k$, spectral expansion $\le (5\sqrt{2}/8)^k$) combined with identity-free element duplication (Lemma 10) and self-contained AGHP powering Cayley expanders on $\mathbb{F}_2^M$ (Lemma 12).
+   - Verified that a two-stage Stage-1 bootstrap ($\lambda_0 \to \frac{1}{8} \to \frac{1}{4}\omega_H^5$) makes $\alpha(\lambda) \le 122\,\frac{\log_2\log_2(4/\lambda)}{\sqrt{\log_2(4/\lambda)}}$ completely independent of $\lambda_0$ and automatically satisfies the padding size condition $N_1 > 144\omega_H^{-10}$, while achieving the ideal walk length $t = t_0 \cdot \ell \le 11\,t_a(\lambda_0)\log_2(1/\lambda) = O_{\lambda_0}(\log(1/\lambda))$.
+
+5. **Independent numerical and symbolic verification.**
+   - Implemented `verify_all.py` covering all 9 verification suites (exhaustive DCF interval checking, exact rational arithmetic check of Theorem 8, Margulis spectrum and involution checks, AGHP FWHT spectrum checks, brute-force walk identity on 8,192 walks, lifted operator lemmas and exact telescoping/factorization checks on Margulis $G_3$ to $< 10^{-18}$, direct Lanczos spectral-norm verification of Theorem 8 on $w_3$ and $w_5$ with noncommuting non-Hermitian complex matrices, Stage-1 expander walk checks, and end-to-end parameter inequality checks over $K \in [2^{24}, 2^{48}]$). All 9 suites pass in $< 1\text{s}$.
