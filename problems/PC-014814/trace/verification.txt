@@ -1,0 +1,9 @@
+expanded determinant and queried subsets 1150
+Kneser input/row pairs 23387
+parameter triples 17082
+reference undecided 10107 10128 count 22
+newly decided 8673
+10106 lower minus target 1982916304976349515/3730554700608033210150128 upper minus target 4993/385348457
+10107 lower minus target -202919100669073251/14932552748971213265005360 upper minus target 9927/770773115
+10128 lower minus target -207416294754435990/18136540784799966975809 upper minus target 0
+10129 lower minus target -724700965712003490/60496911462822397247047 upper minus target -10/129047389
