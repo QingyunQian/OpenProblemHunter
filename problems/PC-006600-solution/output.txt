@@ -1,0 +1,4 @@
+Weighted sphere form: both Reeb identities hold even before restriction.
+Absolute density for phases of period 2*pi: (p*r - p - q*r)**(-2)
+Integral degree ratios for coprime weights and common periods: 273
+Collapse estimate verified for arbitrary fixed H.
