@@ -1,0 +1,16 @@
+=== PC-90954 COMPLETE VERIFICATION SUITE ===
+[CHECK 1 PASS] Boundary state rho_{3/5}, separable match, N=3/4, and rank-1 dual M_* verified exactly.
+[CHECK 2 PASS] Bell-mixture obstruction verified: 3F=5/2, N=sqrt(7/12)>3/4, <V12|Pi|V12>=-1/9<0.
+[CHECK 3 PASS] Lemma 2.1 (Three-Term Gram-Bessel identity, s=1/8 SOS, E_1 convexity) verified symbolically.
+[CHECK 4 PASS] Lemma 4.1 (81x81 Theta_L identity & full 9x9 block decomposition of 2*Pi(Q)) verified symbolically.
+[CHECK 5 PASS] Zone 1 (0<=s<=1/8, 0<=c<=1/5, mu=0, c0=29/20) proved by exact 4-term polynomial.
+[CHECK 6 PASS] Phase Zone 2a: depth=18, leaves= 2545, time=2.42s, {'out_Z2a': 55, 'cert_Z2a': 2487, 'in_Z1': 3}
+[CHECK 6 PASS] Phase Zone 2b: depth=21, leaves= 1067, time=0.81s, {'out_Z2b': 251, 'cert_Z2b': 816}
+[CHECK 6 PASS] Phase Zone 3 : depth=22, leaves= 7535, time=5.28s, {'outside_D': 32, 'cert_Z3': 7143, 'out_Z3': 360}
+[CHECK 7 PASS] QW Zone 1  (mu=0     , c0=29/20): depth=19, leaves=1472, time=0.23s, {'triangle': 3, 'slope_exact': 153, 'bessel2': 23, 'sign_old': 110, 'two_parabola': 1149, 'bessel3': 34}
+[CHECK 7 PASS] QW Zone 2a (mu=3/250 , c0=11/10): depth=15, leaves= 435, time=0.09s, {'triangle': 3, 'sign_old': 152, 'bessel2': 23, 'slope_exact': 3, 'two_parabola': 220, 'bessel3': 34}
+[CHECK 7 PASS] QW Zone 2b (mu=7/200 , c0=7/10 ): depth=15, leaves= 249, time=0.07s, {'triangle': 3, 'sign_old': 130, 'bessel2': 23, 'two_parabola': 59, 'bessel3': 34}
+[CHECK 7 PASS] QW Zone 3  (mu=19/250, c0=0    ): depth=17, leaves= 310, time=0.07s, {'triangle': 3, 'sign_old': 250, 'bessel2': 23, 'bessel3': 34}
+[CHECK 8 PASS] Uniqueness of extremizer rho_{3/5} up to O(3) x O(3) verified symbolically.
+[CHECK 9 PASS] Numerical cross-checks passed: 4,000 9x9 PSD checks (min_eigs={'1': '-2.41e-16', '2a': '-4.92e-16', '2b': '-7.77e-16', '3': '-9.49e-16'}), 5,000 phase reductions, 1071 random states (max_viol=-6.809e-04).
+=== ALL 9 VERIFICATION SUITES PASSED IN 10.02s ===
