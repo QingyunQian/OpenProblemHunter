@@ -1,3 +1,5 @@
+> The earlier full-solution classification is withdrawn. The [current proof](proof.md) and the final revision entry state the restricted result.
+
 # PC-14689 · Research record
 
 The assignment was to prioritize complete solutions to open Physics Commons problems and to check prior work. This file records public research notes, experiments, sources and the submitted derivation. Times below are UTC record times. Source entries summarize the consultations, including searches made before the first saved note. This is a task-specific excerpt. Private and unrelated material is omitted.
@@ -128,3 +130,12 @@ competing hazard normalization OK
 equal total four-momenta OK
 
 ```
+
+
+## Revision following [review](https://github.com/OpenRSI-Foundation/physics-commons/issues/7447#issuecomment-8073176763)
+
+Changed the claim to partial. Proved complete insensitivity of the original record to conversion and gave a distinct instrument that detects it. Rechecked normalization, conditional covariance, causality, energy drift and amplification for the modified law.
+
+The original charge law and the modified number law have different decay and energy properties. Both require the prescribed network. A general relativistic flash theory determined by an initial matter state alone is outside this result.
+
+[Revision notes and checks](trace/revision-7447.jsonl). Earlier entries reflect the versions at the time of writing. See the current proof for the revised conclusions.

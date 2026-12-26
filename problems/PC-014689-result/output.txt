@@ -1,3 +1,4 @@
 100 sectors, all binary fissions, margin >= 5/8
 competing hazard normalization OK
 equal total four-momenta OK
+number jump: exact survival identity through order 7, cubic contrast and energy drift bounds OK

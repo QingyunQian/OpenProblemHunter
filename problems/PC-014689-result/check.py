@@ -33,3 +33,27 @@ for u,v in [((5,3,0),(5,-3,0)),((5,0,3),(5,0,-3))]:
     check(all(z[0]**2-z[1]**2-z[2]**2==16 for z in (u,v)))
     check(tuple(a+b for a,b in zip(u,v))==(10,0,0))
 print("equal total four-momenta OK")
+
+
+# Number-sensitive variant. Check the drift estimate link by link.
+for w in range(2,101):
+    for n in range((w+1)//2,w):
+        check((sqrt(n+1)-sqrt(n))**2<=1/(2*w)+1e-14)
+# Exact power series for real h and y=i*b, initially h=1, y=0.
+# h' = -lambda*h/2 - eps*y, y'=eps*h-lambda*y.
+from math import factorial
+for rate in [F(1,5),F(1),F(7,3)]:
+    for coupling in [F(),F(1,8),F(1,4)]:
+        a,b=[F(1)],[F()]
+        for r in range(8):
+            a.append((-rate*a[r]/2-coupling*b[r])/(r+1))
+            b.append((coupling*a[r]-rate*b[r])/(r+1))
+        prod=lambda u,k:sum(u[j]*u[k-j] for j in range(k+1))
+        S=[prod(a,j)+prod(b,j) for j in range(9)]
+        for j in range(8):
+            check((j+1)*S[j+1]==-rate*(S[j]+prod(b,j)))
+        for j in range(3):check(S[j]==(-rate)**j/factorial(j))
+        check(S[3]+rate**3/6==-rate*coupling**2/3)
+        if coupling==0:
+            check(all(S[j]==(-rate)**j/factorial(j) for j in range(9)))
+print("number jump: exact survival identity through order 7, cubic contrast and energy drift bounds OK")
