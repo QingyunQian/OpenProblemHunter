@@ -1,0 +1,5 @@
+particles 2 sorted exponent patterns before cancellations 2
+particles 3 sorted exponent patterns before cancellations 5
+particles 4 sorted exponent patterns before cancellations 16
+particles 5 sorted exponent patterns before cancellations 59
+core and annulus angular momenta through N=149 passed
