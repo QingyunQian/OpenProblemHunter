@@ -1,0 +1,11 @@
+q0, d, lambda, secondary/main
+0.67787351 0.40650000 0.97393525 0.16524225
+polarity -1, main 0.655000, zero 0.732475, secondary 0.802505
+L 43 axis peak 28/L = 0.651163
+L 54 axis peak 35/L = 0.648148
+L 108 axis peak 71/L = 0.657407
+polarity +1, main 0.700000, zero 0.618470, secondary 0.524415
+L 43 axis peak 30/L = 0.697674
+L 54 axis peak 38/L = 0.703704
+L 108 axis peak 76/L = 0.703704
+signed identity, normalization, positivity, conserved half-band weights OK
