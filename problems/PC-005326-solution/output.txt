@@ -1,0 +1,4 @@
+levels (1,) X,Y 1 1
+levels (1, 2) X,Y 9/10 5/4
+levels (1, 2, 7/2) X,Y 3151/3654 261/196
+prefix comparisons passed for 1349 spectra
