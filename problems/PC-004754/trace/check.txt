@@ -1,0 +1,18 @@
+grid 501
+spread 0 peaks 0.9448 1.0557999999999998 width 0.00806
+total floor fit mirror mean_mirror interaction 0.06775 0.0 0.06775 0.49561 0.49561 0.0
+peak intensities / common 1.000 1.000 1.000 1.000 1.000 1.000 1.000
+peak intensities / common 1.000 1.000 1.000 1.000 1.000 1.000 1.000
+spread 1 peaks 0.9573999999999999 1.0437999999999998 width 0.00800
+total floor fit mirror mean_mirror interaction 0.30447 0.29839 0.06051 0.40119 0.38396 0.1163
+peak intensities / common 0.322 1.000 1.618 1.800 1.611 0.987 0.311
+peak intensities / common 0.319 0.994 1.607 1.789 1.611 1.000 0.321
+grid 1001
+spread 0 peaks 0.9448 1.0560999999999998 width 0.00801
+total floor fit mirror mean_mirror interaction 0.06405 0.0 0.06405 0.49562 0.49562 0.0
+peak intensities / common 1.000 1.000 1.000 1.000 1.000 1.000 1.000
+peak intensities / common 1.000 1.000 1.000 1.000 1.000 1.000 1.000
+spread 1 peaks 0.9577 1.0437999999999998 width 0.00806
+total floor fit mirror mean_mirror interaction 0.30471 0.29839 0.06171 0.40119 0.38396 0.1163
+peak intensities / common 0.321 0.999 1.618 1.801 1.613 0.989 0.312
+peak intensities / common 0.319 0.994 1.607 1.789 1.611 1.000 0.321
