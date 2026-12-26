@@ -1,0 +1,7 @@
+contact n=2,...,10: opposite signs
+charged False s 1/36 difference 0
+charged False s 1/64 difference 0
+v^2 times odd mu^2 coefficients [-80/9, -3136/243, -38192/2187, -145088/6561]
+charged True s 1/36 difference 0
+charged True s 1/64 difference 0
+v^2 times odd mu^2 coefficients [400/9, 3705824/243, 13333847008/2187, 16000610163392/6561]
