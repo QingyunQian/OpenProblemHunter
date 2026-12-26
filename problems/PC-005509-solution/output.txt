@@ -1,0 +1,5 @@
+0 1 gauge change 0 physical shift 3*k/2
+1 2 gauge change 0 physical shift 5*k/2
+-2 1 gauge change 0 physical shift k/2
+finite reweighting 1/18
+two-cell numerator m*n*(r - t)*(u - v)
