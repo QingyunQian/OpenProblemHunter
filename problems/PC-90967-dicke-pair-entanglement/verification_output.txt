@@ -1,0 +1,38 @@
+
+=== 1. Symbolic Verification of Theorem 1, Lemma 2.1, Lemma 2.2, Eq. (18) ===
+[PASS] General symbolic intertwining identity L^(l) phi_k = (G + l^2 V) phi_k: diff = 0
+[PASS] Explicit finite-N intertwining check for N=2..6, all 0 <= l <= N, all 0 <= k <= N-l
+[PASS] Sturm-Liouville form (12) & Lyapunov identity (15): G(-log(q(1-q))) = -2*N*q + N + 1
+[PASS] Odds-coordinate generator G_x and potential 4V(q) = 1 - x verified
+[PASS] Exact pathwise PSD decomposition M(q, E) = v v^T + (E^2 - 1)^2 q(1-q) e2 e2^T
+[PASS] Lemma 3.2 exact ODE solution and algebraic lower bound for D = ad - b^2 > 0
+
+=== 2. Full 2^N Hilbert-Space Cross-Check & Heisenberg Identity (11) ===
+[PASS] Full 2^2 Lindblad check (B > 0, exact block decomposition) & Eq. (11) err = 4.44e-16
+[PASS] Full 2^3 Lindblad check (B > 0, exact block decomposition) & Eq. (11) err = 5.55e-16
+[PASS] Full 2^4 Lindblad check (B > 0, exact block decomposition) & Eq. (11) err = 5.33e-15
+
+=== 3. Independent Monte Carlo Cross-Check of Feynman-Kac SDE (5)-(6)-(17) ===
+[PASS] SDE Monte Carlo vs exact matrix-exponential (N=4, p=0.6, tau=0.25): max |diff| = 1.243e-03
+
+=== 4. Exact Verification of Theorem 3 Discrete & PDE Identities (N=2..20) ===
+[PASS] N= 2: disc_err=1.11e-16, pde_err=3.75e-16, refl_sym_err=0.00e+00
+[PASS] N= 3: disc_err=6.66e-16, pde_err=6.38e-16, refl_sym_err=4.27e-16
+[PASS] N= 4: disc_err=6.91e-16, pde_err=7.77e-16, refl_sym_err=5.52e-16
+[PASS] N= 5: disc_err=6.83e-16, pde_err=3.30e-16, refl_sym_err=3.02e-16
+[PASS] N=10: disc_err=3.73e-15, pde_err=7.77e-16, refl_sym_err=7.62e-16
+[PASS] N=20: disc_err=5.55e-15, pde_err=7.35e-15, refl_sym_err=1.19e-15
+
+=== 5. Large-N Numerical Audit of B > 0 & p_*(N, tau) Monotonicity (N=3..200) ===
+[PASS] N=  3: max_dip(p*)=0.0e+00, min Phi_tau(tau>=1/N, p*)=+0.2024, min_scaled_eig(B)=5.409e-05
+[PASS] N=  4: max_dip(p*)=0.0e+00, min Phi_tau(tau>=1/N, p*)=+0.2155, min_scaled_eig(B)=3.047e-05
+[PASS] N= 10: max_dip(p*)=0.0e+00, min Phi_tau(tau>=1/N, p*)=+0.2319, min_scaled_eig(B)=4.887e-06
+[PASS] N= 32: max_dip(p*)=0.0e+00, min Phi_tau(tau>=1/N, p*)=+0.3680, min_scaled_eig(B)=4.778e-07
+[PASS] N=100: max_dip(p*)=0.0e+00, min Phi_tau(tau>=1/N, p*)=+0.4013, min_scaled_eig(B)=4.894e-08
+[PASS] N=200: max_dip(p*)=0.0e+00, min Phi_tau(tau>=1/N, p*)=+0.3992, min_scaled_eig(B)=1.224e-08
+
+=== 6. Verification of Documented Falsifications of Stronger Conjectures ===
+[PASS] Star-shapedness falsification reproduced: N=100, p=0.98, tau=0.08 -> J = -0.05232 < 0
+[PASS] p_crit non-monotonicity reproduced: N=20, p_crit(0.25)=0.823060 > p_crit(0.2913)=0.822981 (dip=7.92e-05)
+
+ALL VERIFICATION CHECKS PASSED (elapsed: 38.52s)
