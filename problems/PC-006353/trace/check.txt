@@ -1,0 +1,141 @@
+p D generator 5 2 7
+1111114 cumulative 1 187 157040 387169 2235 4 accepted 4
+1111123 cumulative 2 1218 979622 2271460 11076 4 accepted 4
+1111222 cumulative 3 1881 1374791 2954848 14275 52 accepted 52
+1111344 cumulative 4 3053 1782236 3345877 14976 52 accepted 52
+1112244 cumulative 5 3712 1845952 3362563 14997 52 accepted 52
+1112334 cumulative 6 3799 1846390 3362563 14997 52 accepted 52
+classes 5 2
+rep 5 1 hits 26 projective 18 unitary 108 full 432 | 1 1 1 1 1 2 | 1 2 3 6 22 3 | 11 15 2 21 14 11 | 3 20 16 15 14 21 | 1 20 9 4 3 4 | 3 13 19 8 12 5
+rep 5 2 hits 26 projective 18 unitary 108 full 432 | 1 1 1 1 1 2 | 1 2 3 7 21 3 | 1 5 24 3 4 4 | 3 18 14 17 23 20 | 3 5 11 19 10 6 | 11 7 6 5 9 11
+p D generator 11 2 13
+kernel 53 85 117 53 114 120 68 21 52
+kernel 12 93 45 44 112 96 12 96 19
+kernel 63 62 55 63 34 111 8 59 85
+kernel 3 57 20 73 36 87 3 87 64
+kernel 53 21 117 85 75 59 117 70 86
+kernel 63 59 55 62 40 80 55 120 6
+kernel 12 112 39 96 1 112 39 45 73
+kernel 93 93 107 45 47 96 12 112 45
+kernel 57 57 47 20 92 87 3 36 20
+kernel 39 12 112 12 101 96 96 45 16
+kernel 91 54 38 91 118 91 116 21 52
+reduced canonical two MDS 13632300 1017693 412375 25
+classes 11 3
+rep 11 1 hits 10 projective 18 unitary 216 full 2160 | 53 85 117 53 114 120 68 21 52
+rep 11 2 hits 10 projective 18 unitary 216 full 2160 | 12 93 45 44 112 96 12 96 19
+rep 11 3 hits 5 projective 36 unitary 432 full 4320 | 3 57 20 73 36 87 3 87 64
+p D generator 13 2 15
+kernel 88 123 35 84 73 155 138 69 150
+kernel 156 143 103 35 59 49 106 63 19
+kernel 137 143 122 144 166 158 16 125 47
+kernel 21 61 164 61 161 90 59 43 86
+kernel 125 57 141 49 80 86 136 128 113
+kernel 159 144 130 135 120 80 3 157 104
+kernel 109 78 39 93 77 120 95 110 168
+kernel 54 117 55 141 18 131 115 117 141
+kernel 97 96 34 139 74 27 74 95 97
+kernel 42 67 23 82 59 160 4 139 144
+kernel 23 92 17 113 109 79 5 64 62
+reduced canonical two MDS 13839444 1879325 996268 199
+classes 13 100
+rep 13 1 hits 2 projective 9 unitary 126 full 1512 | 88 123 35 84 73 155 138 69 150
+rep 13 2 hits 2 projective 9 unitary 126 full 1512 | 156 143 103 35 59 49 106 63 19
+rep 13 3 hits 2 projective 9 unitary 126 full 1512 | 137 143 122 144 166 158 16 125 47
+rep 13 4 hits 2 projective 9 unitary 126 full 1512 | 21 61 164 61 161 90 59 43 86
+rep 13 5 hits 2 projective 9 unitary 126 full 1512 | 125 57 141 49 80 86 136 128 113
+rep 13 6 hits 2 projective 9 unitary 126 full 1512 | 159 144 130 135 120 80 3 157 104
+rep 13 7 hits 2 projective 9 unitary 126 full 1512 | 109 78 39 93 77 120 95 110 168
+rep 13 8 hits 2 projective 9 unitary 126 full 1512 | 54 117 55 141 18 131 115 117 141
+rep 13 9 hits 2 projective 9 unitary 126 full 1512 | 97 96 34 139 74 27 74 95 97
+rep 13 10 hits 2 projective 9 unitary 126 full 1512 | 42 67 23 82 59 160 4 139 144
+rep 13 11 hits 2 projective 9 unitary 126 full 1512 | 23 92 17 113 109 79 5 64 62
+rep 13 12 hits 2 projective 9 unitary 126 full 1512 | 21 24 133 92 46 166 15 26 28
+rep 13 13 hits 2 projective 9 unitary 126 full 1512 | 141 39 167 41 75 19 128 151 154
+rep 13 14 hits 2 projective 9 unitary 126 full 1512 | 34 68 76 73 137 94 34 60 157
+rep 13 15 hits 2 projective 9 unitary 126 full 1512 | 63 124 35 78 145 121 156 165 2
+rep 13 16 hits 2 projective 9 unitary 126 full 1512 | 119 68 159 100 99 156 78 98 12
+rep 13 17 hits 2 projective 9 unitary 126 full 1512 | 3 85 23 128 90 30 10 103 105
+rep 13 18 hits 2 projective 9 unitary 126 full 1512 | 53 121 162 103 59 55 154 85 110
+rep 13 19 hits 2 projective 9 unitary 126 full 1512 | 1 73 143 67 52 56 60 140 128
+rep 13 20 hits 2 projective 9 unitary 126 full 1512 | 3 62 106 129 81 71 9 122 150
+rep 13 21 hits 2 projective 9 unitary 126 full 1512 | 125 22 99 120 152 27 157 138 62
+rep 13 22 hits 2 projective 9 unitary 126 full 1512 | 36 63 147 97 143 59 113 93 151
+rep 13 23 hits 2 projective 9 unitary 126 full 1512 | 80 155 88 131 42 29 22 115 71
+rep 13 24 hits 2 projective 9 unitary 126 full 1512 | 45 108 157 167 119 98 34 72 102
+rep 13 25 hits 2 projective 9 unitary 126 full 1512 | 74 148 101 165 70 149 7 81 107
+rep 13 26 hits 2 projective 9 unitary 126 full 1512 | 86 131 60 165 163 20 164 5 108
+rep 13 27 hits 2 projective 9 unitary 126 full 1512 | 139 2 136 23 7 149 84 121 72
+rep 13 28 hits 2 projective 9 unitary 126 full 1512 | 145 19 75 71 69 150 17 42 132
+rep 13 29 hits 2 projective 9 unitary 126 full 1512 | 166 39 34 10 36 88 70 55 66
+rep 13 30 hits 2 projective 9 unitary 126 full 1512 | 97 82 60 144 154 161 161 76 136
+rep 13 31 hits 2 projective 9 unitary 126 full 1512 | 86 106 47 66 8 47 81 16 94
+rep 13 32 hits 2 projective 9 unitary 126 full 1512 | 86 129 155 4 129 91 143 54 111
+rep 13 33 hits 2 projective 9 unitary 126 full 1512 | 15 149 24 87 67 70 131 83 94
+rep 13 34 hits 2 projective 9 unitary 126 full 1512 | 102 13 73 136 154 116 8 132 12
+rep 13 35 hits 2 projective 9 unitary 126 full 1512 | 48 104 36 14 99 111 2 96 41
+rep 13 36 hits 2 projective 9 unitary 126 full 1512 | 140 19 52 68 98 4 38 13 119
+rep 13 37 hits 2 projective 9 unitary 126 full 1512 | 143 75 141 80 79 14 10 145 33
+rep 13 38 hits 2 projective 9 unitary 126 full 1512 | 76 52 13 76 108 31 2 42 151
+rep 13 39 hits 2 projective 9 unitary 126 full 1512 | 71 152 54 74 155 119 9 90 22
+rep 13 40 hits 2 projective 9 unitary 126 full 1512 | 15 151 111 21 26 119 105 38 134
+rep 13 41 hits 2 projective 9 unitary 126 full 1512 | 42 141 56 7 136 147 92 107 161
+rep 13 42 hits 2 projective 9 unitary 126 full 1512 | 36 7 27 136 31 123 151 8 45
+rep 13 43 hits 2 projective 9 unitary 126 full 1512 | 52 80 94 133 156 157 125 135 113
+rep 13 44 hits 2 projective 9 unitary 126 full 1512 | 66 9 164 62 123 105 13 83 95
+rep 13 45 hits 2 projective 9 unitary 126 full 1512 | 81 61 97 62 73 168 11 81 112
+rep 13 46 hits 2 projective 9 unitary 126 full 1512 | 26 140 73 37 88 9 78 156 126
+rep 13 47 hits 2 projective 9 unitary 126 full 1512 | 90 55 43 150 1 73 83 146 79
+rep 13 48 hits 2 projective 9 unitary 126 full 1512 | 44 17 127 69 85 70 28 113 11
+rep 13 49 hits 2 projective 9 unitary 126 full 1512 | 120 134 47 91 52 145 99 16 3
+rep 13 50 hits 2 projective 9 unitary 126 full 1512 | 26 115 160 28 112 161 87 157 43
+rep 13 51 hits 2 projective 9 unitary 126 full 1512 | 113 47 30 138 55 162 72 113 3
+rep 13 52 hits 2 projective 9 unitary 126 full 1512 | 128 166 65 82 20 84 113 29 46
+rep 13 53 hits 2 projective 9 unitary 126 full 1512 | 119 39 109 141 72 35 63 91 64
+rep 13 54 hits 2 projective 9 unitary 126 full 1512 | 35 42 34 105 114 16 1 59 145
+rep 13 55 hits 2 projective 9 unitary 126 full 1512 | 65 32 1 85 144 6 160 26 19
+rep 13 56 hits 2 projective 9 unitary 126 full 1512 | 7 93 11 10 63 6 137 59 22
+rep 13 57 hits 2 projective 9 unitary 126 full 1512 | 64 70 3 146 148 47 113 166 145
+rep 13 58 hits 2 projective 9 unitary 126 full 1512 | 83 60 151 111 51 79 129 104 134
+rep 13 59 hits 2 projective 9 unitary 126 full 1512 | 166 43 85 81 74 86 76 98 37
+rep 13 60 hits 2 projective 9 unitary 126 full 1512 | 127 116 166 42 83 115 108 149 9
+rep 13 61 hits 2 projective 18 unitary 252 full 3024 | 108 1 23 23 1 108 146 164 146
+rep 13 62 hits 2 projective 18 unitary 252 full 3024 | 22 13 97 97 13 22 158 140 158
+rep 13 63 hits 2 projective 18 unitary 252 full 3024 | 33 92 7 7 92 33 68 151 68
+rep 13 64 hits 2 projective 18 unitary 252 full 3024 | 48 128 48 51 110 22 22 110 51
+rep 13 65 hits 2 projective 9 unitary 126 full 1512 | 5 6 100 45 12 22 58 161 168
+rep 13 66 hits 2 projective 18 unitary 252 full 3024 | 12 160 12 25 3 84 84 3 25
+rep 13 67 hits 2 projective 9 unitary 126 full 1512 | 24 32 2 22 93 125 37 165 77
+rep 13 68 hits 2 projective 9 unitary 126 full 1512 | 73 144 10 72 84 84 94 62 110
+rep 13 69 hits 2 projective 9 unitary 126 full 1512 | 134 9 84 67 63 110 38 62 10
+rep 13 70 hits 2 projective 9 unitary 126 full 1512 | 93 114 6 82 141 153 64 48 45
+rep 13 71 hits 2 projective 9 unitary 126 full 1512 | 152 74 156 69 119 6 18 97 29
+rep 13 72 hits 2 projective 9 unitary 126 full 1512 | 160 149 140 101 39 95 147 102 138
+rep 13 73 hits 2 projective 9 unitary 126 full 1512 | 77 76 48 18 87 114 144 140 42
+rep 13 74 hits 2 projective 9 unitary 126 full 1512 | 99 60 29 125 13 86 133 151 37
+rep 13 75 hits 2 projective 9 unitary 126 full 1512 | 100 164 132 79 125 36 9 104 153
+rep 13 76 hits 2 projective 9 unitary 126 full 1512 | 56 62 109 77 13 150 55 149 62
+rep 13 77 hits 2 projective 9 unitary 126 full 1512 | 120 40 54 14 98 128 41 86 139
+rep 13 78 hits 2 projective 9 unitary 126 full 1512 | 19 74 129 79 161 104 90 158 88
+rep 13 79 hits 2 projective 9 unitary 126 full 1512 | 131 111 136 92 49 47 121 77 138
+rep 13 80 hits 2 projective 9 unitary 126 full 1512 | 168 84 130 21 138 48 12 2 130
+rep 13 81 hits 2 projective 9 unitary 126 full 1512 | 56 133 22 150 82 107 151 9 23
+rep 13 82 hits 2 projective 9 unitary 126 full 1512 | 134 32 1 28 167 22 13 38 129
+rep 13 83 hits 2 projective 9 unitary 126 full 1512 | 49 78 40 92 85 27 47 61 72
+rep 13 84 hits 2 projective 9 unitary 126 full 1512 | 97 73 18 166 167 55 94 166 66
+rep 13 85 hits 2 projective 9 unitary 126 full 1512 | 117 81 95 105 145 78 122 167 135
+rep 13 86 hits 2 projective 9 unitary 126 full 1512 | 117 118 19 130 106 64 97 156 69
+rep 13 87 hits 2 projective 9 unitary 126 full 1512 | 76 32 119 35 7 29 129 32 105
+rep 13 88 hits 2 projective 9 unitary 126 full 1512 | 136 124 118 104 83 157 143 33 147
+rep 13 89 hits 2 projective 9 unitary 126 full 1512 | 140 20 53 114 59 34 155 161 10
+rep 13 90 hits 2 projective 9 unitary 126 full 1512 | 82 3 126 18 27 125 127 28 15
+rep 13 91 hits 2 projective 9 unitary 126 full 1512 | 40 164 155 43 80 63 131 165 61
+rep 13 92 hits 2 projective 9 unitary 126 full 1512 | 36 14 61 43 158 34 148 55 2
+rep 13 93 hits 2 projective 9 unitary 126 full 1512 | 57 109 5 85 154 42 85 146 50
+rep 13 94 hits 2 projective 9 unitary 126 full 1512 | 97 124 157 2 136 50 33 41 80
+rep 13 95 hits 2 projective 18 unitary 252 full 3024 | 166 10 133 10 166 133 138 138 21
+rep 13 96 hits 2 projective 18 unitary 252 full 3024 | 164 164 25 70 67 131 67 70 131
+rep 13 97 hits 2 projective 9 unitary 126 full 1512 | 111 118 149 142 48 11 138 22 7
+rep 13 98 hits 2 projective 9 unitary 126 full 1512 | 134 8 71 4 24 10 71 156 86
+rep 13 99 hits 2 projective 9 unitary 126 full 1512 | 32 140 18 80 53 40 101 1 86
+rep 13 100 hits 1 projective 36 unitary 504 full 6048 | 82 82 7 119 95 54 95 119 54
