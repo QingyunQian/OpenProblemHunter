@@ -1,0 +1,3 @@
+PASS scaled six-fold integrand and Jacobians
+PASS letter collision, logarithm and common discriminant
+PASS two smooth (2,2) curves with transverse intersection
