@@ -1,6 +1,4 @@
-# Partial Resolution and Major Structural Theorems for PC-90143: Entanglement Capacity vs. Entropy Across Conformal Interfaces
-
-## Executive Summary & Scope
+# PC-90143 · Entanglement capacity and entropy across conformal interfaces
 
 **Problem (PC-90143 / GitHub Issue #1783, Kusuki–Suzuyama–Tang Conjecture [1, Eq. (4)]).** Let two unitary $1+1$-dimensional CFTs with central charges $c_L, c_R$ be joined by a conformal interface $\mathcal{I}$ at $x = 0$ on $[-L, L]$ with fixed conformal outer boundary conditions, and take $A = [0, L]$ with modular Hamiltonian $K_A = -\log \rho_A$ (natural log). When the universal logarithmic coefficients in $\ell = \log(L/\epsilon)$ exist,
 $$
@@ -9,51 +7,9 @@ C_A = \operatorname{Tr}(\rho_A K_A^2) - S_A^2 = \frac{c_{\mathrm{cap}}}{6}\ell +
 $$
 does every unitary conformal interface satisfy $c_{\mathrm{cap}} \ge c_{\mathrm{eff}}$?
 
-**Honest status.** The full non-perturbative conjecture for arbitrary interacting finite-$c$ unitary conformal interfaces remains **open** (and Theorem 6 below explains structurally why scale invariance, UV $1/n$ Cardy asymptotics, and infinite divisibility alone cannot imply it). However, we prove **six new theorems** (five positive structural theorems plus a spectral no-go obstruction) that substantially surpass the prior best-known results in [1], [2], [3], and the proposer's notes [4], including complete resolutions of the primary open holographic and free-field extensions highlighted in [1], [2], and `#1783`, together with an **explicit disproof** of Basu–Jejjala's holographic upper bound $c_{\mathrm{cap}} \le c_{\mathrm{eff}}^2 / c_{LR}$ within canonical linearly stable two-scalar Einstein gravity:
+**Partial result.** The interacting finite-$c$ question remains open. The gravitational bound in §1 requires nonzero field speed at each finite coordinate, the stated boundary conditions and a positive transverse Schur complement. The extension across isolated zeros is withdrawn. Section 2 tests a possible extension of a single-scalar upper bound numerically. Sections 3 and 4 concern thin branes and linear free-field gluing. Section 5.1 is conditional on Assumption (A). Section 5.2 is a ring estimate plus a separate fixed-cutoff lemma. Section 6 gives spectral obstructions outside the class of proven interface realizations.
 
-1. **Theorem 1 (Complete Asymmetric Multi-Scalar & Non-Monotonic Holographic Walls with Curved Target Space $G_{IJ}(\phi)$).** Directly from the 3D Euclidean Einstein–multi-scalar equations (without assuming reflection symmetry, equal central charges $c_L = c_R$, single-scalar matter, flat target space, or monotonicity $\phi_0'(\mu) > 0$), we:
-   - Derive from first principles the exact asymmetric axis flux equation and physical boundary conditions at unequal asymptotic AdS$_3$ radii $L_- \ne L_+$ ($c_L \ne c_R$), closing the model-assumption gap left open in the proposer's note `response.md` [4].
-   - Establish an exact covariant **adiabatic–entropic reduction** and **Woodbury stability identity** for arbitrary $N \ge 1$ canonical scalars with arbitrary positive-definite target-space metric $G_{IJ}(\phi)$ and arbitrary smooth potential $V(\phi)$.
-   - Prove that linear AdS$_2$ Breitenlohner–Freedman stability at all spectral values $k_p^2 \ge \frac{9}{4}$ reduces via operator monotonicity to the single threshold condition $\mathbf{S}_\perp(\frac{9}{4}) > 0$, which unconditionally implies $\mathcal{J}_N \le \mathcal{J}_1$ and hence
-     $$
-     c_{\mathrm{cap}} \;\ge\; c_{\mathrm{cap}}^{(1\text{-scalar})} \;\ge\; c_{\mathrm{eff}}\left[1 + \frac{(B_+ - B_-)^2}{(B_+ + B_-)(B_+ + B_- - 2/s_*)}\right] \;\ge\; c_{\mathrm{eff}}.
-     $$
-   - Extend $c_{\mathrm{cap}} \ge c_{\mathrm{eff}}$ by a smooth $\epsilon \to 0$ limit to linearly stable non-monotonic / even single-scalar walls where $\phi_0'(\mu)$ has isolated zeros (including localized defect bumps with $\phi_0'(0) = 0$).
-
-2. **Theorem 2 (Disproof of Basu–Jejjala's Upper Bound $c_{\mathrm{cap}} \le c_{\mathrm{eff}}^2 / c_{LR}$ in Linearly Stable 2-Scalar Holography).** Although Basu–Jejjala [2] proved $c_{\mathrm{cap}} \le c_{\mathrm{eff}}^2 / c_{LR}$ for single-scalar walls and showed free fermions violate it, we prove that even within classical 3D Einstein gravity coupled to two canonical scalars (flat metric $G_{IJ} = \delta_{IJ}$, NEC satisfied everywhere, explicit global $C^\infty$ potential $V(\phi_1, \phi_2)$ with BF-safe marginal AdS$_3$ vacua $m_1^2 = m_2^2 = 0$), a smooth, strictly AdS$_2$-stable turning wall ($\lambda_{\min}(\mathbf{S}_U(\frac{9}{4})) \approx +0.13920 > 0$) has negative scalar subtraction $\mathcal{J}_2 \approx -0.17032 < 0$ and violates the upper bound by $+11.2\%$:
-   $$
-   \frac{c_{\mathrm{eff}}}{c} = 0.866025 < \frac{c_{\mathrm{cap}}^{(1)}}{c} \approx 0.982878 < \frac{c_{\mathrm{eff}}^2}{c\,c_{LR}} = 1.140519 < \frac{c_{\mathrm{cap}}^{(2)}}{c} \approx 1.268260.
-   $$
-   We also exhibit an explicit asymmetric ($c_R / c_L = 8/3$) linearly stable 2-scalar wall exceeding its asymmetric harmonic zero-$\mathcal{J}$ transport value $s_*\mathcal{H}(B_+, B_-)$ while obeying Theorem 1. Thus the upper bound $c_{\mathrm{cap}} \le c_{\mathrm{eff}}^2 / c_{LR}$ is a single-scalar artifact, whereas Kusuki–Suzuyama–Tang's lower bound $c_{\mathrm{cap}} \ge c_{\mathrm{eff}}$ is robustly protected by AdS$_2$ linear stability.
-
-3. **Theorem 3 (Exact Closed-Form Capacity for Arbitrary $K$-Brane Asymmetric Holographic Interfaces).** Generalizing the $K = 2$ double-brane calculation of [1] to any $K \ge 1$ pure-tension thin branes separating $K + 1$ locally AdS$_3$ regions of arbitrary radii $L_0, \dots, L_K$ with global minimum $L_C$ in any interior or exterior region, we prove Kirchhoff flux conservation across every non-minimal interior region and derive the exact closed-form formula
-   $$
-   c_{\mathrm{eff}} = \frac{3L_C}{2G_N}, \qquad c_{\mathrm{cap}} = c_{\mathrm{eff}}\,L_C\,\mathcal{H}(B_+, B_-) > c_{\mathrm{eff}},
-   $$
-   where $B_- = L_0^{-1} + \sum_{i=1}^C 8\pi G_N \sigma_i > L_C^{-1}$ and $B_+ = L_K^{-1} + \sum_{i=C+1}^K 8\pi G_N \sigma_i > L_C^{-1}$ by telescoping the Israel junction triangle inequalities. This reproduces the exact zero-relaxation ($\mathcal{J} = 0$) limit of Theorem 1.
-
-4. **Theorem 4 (Multi-Channel Free Boson & Free Fermion Interfaces with Arbitrary $c_L \ne c_R$ and All-Index Escort Bound).** For any linear-scattering conformal interface joining $N_L$ left and $N_R$ right free bosons (on arbitrary compact Narain tori $T^{N_L} \times T^{N_R}$) or Majorana/Dirac fermions with arbitrary scattering matrix $S \in O(N_L + N_R)$ or $U(N_L + N_R)$, the cosine–sine (CS) decomposition decouples the oscillator replica partition function into $r = \min(N_L, N_R)$ independent channels with transmissions $s_k^2 \in \operatorname{spec}(T_{LR}^\dagger T_{LR})$, proving the full escort capacity bound $C(n) \ge \widetilde{S}(n)$ (equivalently convexity of $\tilde{q}(n^2) = -n E_0(n)$ in $n^2$) for **all** $n > 0$, with equality $c_{\mathrm{cap}} = c_{\mathrm{eff}}$ if and only if $T_{LR}^\dagger T_{LR}$ is an orthogonal projection ($s_k \in \{0, 1\}$ for all $k$).
-
-5. **Theorem 5 (General Unitary 2D CFT Universal Identities).** Without holographic or free-field assumptions:
-   - **(5a) All-$n$ Symmetric-Interval Rényi Curvature:** Under the regulator-removal hypothesis (Assumption (A)) of Gramaglia–Karch–Ooguri–Wang [3], for every compact unitary 2D CFT conformal interface and every integer $n \ge 1$,
-     $$
-     \left.\partial_a \partial_b \log\operatorname{Tr}\big(\rho_{[-a,b]}^n\big)\right|_{a=b=\ell} = \frac{c_{LR}}{24\ell^2}\left(n - \frac{1}{n}\right),
-     $$
-     yielding (under Carlson continuation to $n=1$) $G'(0) = \Phi'(0) = \frac{c_{LR}}{6}$ and the exact integral representation $c_{\mathrm{cap}} - c_{\mathrm{eff}} = 6 \int_0^\infty [G''(X) - \Phi''(X)]\,dX$.
-   - **(5b) Universal Weak-Transmission Asymptotics Around Any Factorized Interface:** Perturbing any pair of decoupled unitary BCFTs by a marginal bilocal boundary operator $\delta I = g \int dy\,\psi_L(y)\psi_R(y)$ with arbitrary $\Delta_L \in (0,1)$, $\Delta_R = 1 - \Delta_L$, the leading $O(g^{2n})$ connected ring contribution depends solely on universal boundary two-point functions and gives
-     $$
-     c_{\mathrm{eff}} = 6g^2\Big[\log\frac{1}{g^2} + O(1)\Big], \qquad
-     c_{\mathrm{cap}} = 6g^2\Big[\Big(\log\frac{1}{g^2}\Big)^2 + O\!\Big(\log\frac{1}{g^2}\Big)\Big], \qquad
-     \frac{c_{\mathrm{cap}}}{c_{\mathrm{eff}}} = \log\frac{1}{g^2} + O(1) \to +\infty.
-     $$
-
-6. **Theorem 6 (Thermodynamic / Spectral No-Go Obstruction).** We construct explicit genuine quantum density-matrix families $\rho_A(\ell) = \rho_{\mathrm{CFT}}(\ell) \otimes \rho_q^{\otimes \lfloor b\ell \rfloor}$ and infinitely divisible Poisson-convolved cumulant generating functions $f(n) = \frac{c_0}{12}(n^{-1} - n) + b(e^{-\alpha n} - n e^{-\alpha})$ ($\alpha \in (0, \frac{1+\sqrt{5}}{2})$) that simultaneously satisfy exact scale invariance $F_\lambda(n) = \frac{1}{1+\lambda}F(n)$, Cardy UV $1/n$ asymptotics, linear IR min-entropy asymptotics, and complete monotonicity/convexity, yet strictly violate $c_{\mathrm{cap}} \ge c_{\mathrm{eff}}$. We also show why the general quantum BKM Cramér–Rao bound $C_A \ge (\partial_\lambda S|_0)^2 / \partial_\lambda^2 D(\sigma(\lambda)\|\rho_A)|_0$ collapses to a tautology under global sorted-spectrum pinching. Any full general proof of PC-90143 must therefore use local Virasoro/modular-bootstrap dynamics beyond global scale invariance and abstract quantum information theory.
-
-All algebraic derivations, numerical computations, and negative controls are independently verified in `verify_all.py` (captured in `verification_output.txt`, exit code 0 under `python3 -I`).
-
----
-
-## Section 1. Theorem 1: Complete Asymmetric Multi-Scalar & Non-Monotonic Holographic Walls
+## Section 1. Asymmetric walls with nonvanishing scalar speed
 
 ### 1.1 Action, Asymmetric Background, and Exact Physical Hypotheses
 
@@ -70,7 +26,7 @@ $$
 with **no reflection symmetry assumed** and **arbitrary unequal asymptotic AdS$_3$ radii** $L_- > 0$ ($\mu \to -\infty$, $c_L = \frac{3L_-}{2G}$) and $L_+ > 0$ ($\mu \to +\infty$, $c_R = \frac{3L_+}{2G}$). Setting $a_\pm := 1/L_\pm > 0$:
 1. As $\mu \to \pm\infty$, $f(\mu) \sim c_\pm^2 e^{2 a_\pm |\mu|}$, $\pm A'(\pm\infty) = a_\pm$, $V(\phi_0(\mu)) \to -2 a_\pm^2$, and the scalar profile approaches asymptotic AdS$_3$ vacua $\phi_\pm$ with normalizable/source-fixed decay $|\phi_0'(\mu)|_G \sim B_{\phi,\pm} e^{-\Delta_\pm a_\pm |\mu|}$ ($\Delta_\pm > 1$ in standard quantization, or $\Delta_\pm = 1$ at the BF bound with vanishing logarithmic source).
 2. The warp factor $f(\mu)$ achieves a unique global minimum at $\mu = 0$ (by translation in $\mu$), with $s_* := \sqrt{f(0)} > 0$ and $A'(0) = 0$. The central geodesic $\mu = v = 0$ is the Ryu–Takayanagi surface, giving $c_{\mathrm{eff}} = \frac{3 s_*}{2G}$.
-3. First assume the background scalar speed $\sqrt{\Phi(\mu)} := \sqrt{G_{IJ}(\phi_0)\phi_0'^I\phi_0'^J} > 0$ everywhere (isolated zeros are treated in Corollary 1.5).
+3. Assume the background scalar speed $\sqrt{\Phi(\mu)} := \sqrt{G_{IJ}(\phi_0)\phi_0'^I\phi_0'^J} > 0$ at each finite coordinate. Isolated zeros are excluded.
 
 The background Einstein and scalar equations read:
 $$
@@ -233,7 +189,7 @@ $$
 $$
 Since $\frac{d}{d(k^2)}\mathbf{L}_\perp(k^2) = \mathbf{1}$, (1.21) follows immediately. $\square$
 
-**Theorem 1.4 (Woodbury Stability Theorem & Unconditional Asymmetric Multi-Scalar Capacity Bound).** *For any smooth asymmetric $N$-scalar domain wall (1.1)–(1.3) satisfying the linear AdS$_2$ stability condition $\mathbf{S}_\perp\!\left(\frac{9}{4}\right) > 0$, the exact diagonal Green's function obeys the Woodbury identity*
+**Theorem 1.4 (Capacity bound under the regularity and positivity hypotheses of §1).** *For any smooth asymmetric $N$-scalar domain wall satisfying all of §1.1, including strictly positive scalar speed, and the linear AdS$_2$ stability condition $\mathbf{S}_\perp\!\left(\frac{9}{4}\right) > 0$, the exact diagonal Green's function obeys the Woodbury identity*
 $$
 \widetilde G_p(0, 0) = G_p^{(1)}(0, 0) - k_p^2\,\Big\langle \mathbf{C}\,\mathcal{L}_z(k_p^2)^{-1}\delta_0 \;\Big|\; \mathbf{S}_\perp(k_p^2)^{-1} \;\Big|\; \mathbf{C}\,\mathcal{L}_z(k_p^2)^{-1}\delta_0 \Big\rangle \;\le\; G_p^{(1)}(0, 0) \qquad \forall p \ge 0,
 \tag{1.22}
@@ -243,7 +199,7 @@ $$
 \frac{c_{\mathrm{cap}}}{c_{\mathrm{eff}}} = s_*\big(\mathcal{H}(B_+, B_-) - \mathcal{J}_N\big) \;\ge\; \frac{c_{\mathrm{cap}}^{(1\text{-scalar})}}{c_{\mathrm{eff}}} \;\ge\; 1 + \frac{(B_+ - B_-)^2}{(B_+ + B_-)(B_+ + B_- - 2/s_*)} \;\ge\; 1.
 \tag{1.23}
 $$
-*Equality $c_{\mathrm{cap}} = c_{\mathrm{eff}}$ holds only in the pure AdS$_3$ transparent limit ($\Phi \equiv 0$, $c_L = c_R$). Notice that the lower bound (1.23) is valid even when $\mathbf{L}_\perp(k_p^2)$ has negative eigenvalues and $\widetilde G_p(0, 0) < 0$!*
+The transparent pure AdS case has zero speed and must be considered separately. The proof here uses the positive-speed domain only. It requires positivity of the Schur complement, even when the bare transverse block has negative spectrum.
 
 *Proof.* Solve the first equation of (1.19) for $\widetilde G_p = \mathcal{L}_z^{-1}\delta_0 + k_p^2 \mathcal{L}_z^{-1}\mathbf{C}^\dagger \vec U_p$ and substitute into the second equation:
 $$
@@ -257,39 +213,44 @@ $$
 $$
 Substituting $\mathcal{J}_N \le \mathcal{J}_1$ into (1.16) and using the exact algebraic identity $s_*[\mathcal{H}(B_+, B_-) - \mathcal{H}(B_+ - 1/s_*, B_- - 1/s_*)] = 1 + \frac{(B_+ - B_-)^2}{(B_+ + B_-)(B_+ + B_- - 2/s_*)}$ yields (1.23). $\square$
 
-**Corollary 1.5 (Non-Monotonic & Even Single-Scalar Walls).** *Let $(f(\mu), \phi_0(\mu))$ be a smooth linearly AdS$_2$-stable single-scalar domain wall in which $\phi_0'(\mu)$ has isolated zeros (for example, an even localized-defect scalar bump with $\phi_0(-\mu) = \phi_0(\mu)$, $\phi_0'(0) = 0$). Then $c_{\mathrm{cap}} \ge c_{\mathrm{eff}}$ continues to hold.*
+### 1.5 Correction on zeros of the field speed
 
-*Proof.* Embed the 1-scalar background into a 2-scalar system by adding an auxiliary decoupled massless field $\phi_{\mathrm{aux}}(\mu) = \epsilon\tanh\mu$ with $f_\epsilon$ adjusted at $O(\epsilon^2)$ so $\Phi_\epsilon(\mu) = (\phi_0')^2 + \epsilon^2\operatorname{sech}^4\mu > 0$ everywhere. Because the unperturbed wall is strictly linearly stable ($\lambda_{\min}(\mathbf{S}_\perp(\frac{9}{4})) > 0$), stability persists for all sufficiently small $\epsilon > 0$. Applying Theorem 1.4 at each $\epsilon > 0$ and letting $\epsilon \to 0^+$ (by continuous dependence of the resolvent and $B_\pm, s_*$) gives $c_{\mathrm{cap}} \ge c_{\mathrm{eff}}$. $\square$
+**Former Corollary 1.5 is withdrawn.** For a decoupled massless extra scalar $h$ the exact equation is $(f h')'=0$. The proposed $h=\epsilon\tanh\mu$ has residual $\epsilon\,\mathrm{sech}^2\mu\,(f'-2f\tanh\mu)$, generally nonzero already at first order. A metric correction of order $\epsilon^2$ cannot remove that error. Taking $h'=\epsilon/f$ on a prescribed metric addresses just this equation. One would still need a coupled family satisfying the boundary conditions and uniform estimates on its fluctuation problem. There is no extra transverse sector in the initial single-field problem from which its positivity follows.
 
----
+For example at a simple reversal $\phi'_0=a(\mu-\mu_0)+O((\mu-\mu_0)^2)$, the direction of $(\phi'_0,\epsilon/f)$ rotates with angular speed $|a| f(\mu_0)/|\epsilon|$ at the zero. Thus smooth convergence of the background components does not imply uniform control of the turning coefficients or convergence of the inverses in (1.22). Even profiles with a zero at the center and nonmonotone single-scalar walls remain open here. A curve turning with strictly positive speed, as in §2, is a different case.
 
-## Section 2. Theorem 2: Disproof of the 1-Scalar Holographic Upper Bound $c_{\mathrm{cap}} \le c_{\mathrm{eff}}^2 / c_{LR}$
+## Section 2. Numerical test of extending the upper bound to two scalar fields
 
-Basu and Jejjala [2, Eq. (4)] proved that for reflection-symmetric single-scalar walls, $c_{\mathrm{cap}} \le c_{\mathrm{eff}}^2 / c_{LR}$ (because $G_p^{(1)}(0, 0) > 0 \implies \mathcal{J}_1 > 0$), and showed that free fermions violate this upper bound. Theorem 1.4 reveals a sharp structural contrast: while $\mathbf{S}_\perp(\frac{9}{4}) > 0$ protects the **lower** bound $c_{\mathrm{cap}} \ge c_{\mathrm{eff}}$ universally, it does **not** force $\mathbf{L}_\perp(\frac{9}{4}) > 0$! Because $\mathbf{L}_\perp$ contains $-3f\omega^2$ whereas $\mathbf{S}_\perp = \mathbf{L}_\perp + k_p^2\mathbf{C}\mathcal{L}_z^{-1}\mathbf{C}^\dagger$ adds $+k_p^2\mathbf{C}\mathcal{L}_z^{-1}\mathbf{C}^\dagger \approx +4f\omega^2$ (net $+f\omega^2 > 0$ at large $k_p^2$), strong turning in field space drives $\mathbf{L}_\perp(\frac{9}{4})$ negative while keeping $\mathbf{S}_\perp(\frac{9}{4}) > 0$ strictly stable—making $\widetilde G_p(0, 0) < 0$ and $\mathcal{J}_2 < 0$.
+Basu and Jejjala [2, Eq. (4) and scope discussion] restrict the geometric upper bound to reflection-symmetric monotonic single-scalar walls. They explicitly leave multiple fields outside that statement. We test whether the *same expression* survives an extension. The original result remains intact. In (1.22) the positive Schur complement controls the sign of the correction to the diagonal Green function but supplies no upper bound on its magnitude. A turning profile can therefore reduce the subtraction. The following grids test whether the subtraction actually crosses zero.
 
-**Theorem 2.1 (Explicit Smooth Linearly Stable 2-Scalar Counterexample to $c_{\mathrm{cap}} \le c_{\mathrm{eff}}^2 / c_{LR}$).** *Consider 3D Euclidean Einstein gravity coupled to two canonical scalars $(\phi_1, \phi_2)$ with flat target space $G_{IJ} = \delta_{IJ}$, Janus warp factor*
+**Example 2.1 (two-scalar extension test).** *Consider 3D Euclidean Einstein gravity coupled to two canonical scalars $(\phi_1, \phi_2)$ with flat target space $G_{IJ} = \delta_{IJ}$, Janus warp factor*
 $$
 f(\mu) = \frac{1 + \kappa\cosh(2\mu)}{2}, \qquad \kappa = \frac{1}{2}, \qquad \Phi(\mu) = \frac{3}{8 f(\mu)^2},
 $$
-*and turning profile $\theta(\mu) = \omega_0\tanh\mu$ with $\omega_0 = \frac{3}{2} < \frac{\pi}{2}$ (so $\omega(\mu) = \frac{3}{2}\operatorname{sech}^2\mu$ and $\phi_1'(\mu) = \sqrt{\Phi(\mu)}\cos\theta(\mu) > 0$ everywhere, defining a global embedded $C^\infty$ graph $\phi_2 = F(\phi_1)$ on $(-\phi_{1,\infty}, \phi_{1,\infty})$). Define the global $C^\infty$ potential*
+*and turning profile $\theta(\mu) = \omega_0\tanh\mu$ with $\omega_0 = \frac{3}{2} < \frac{\pi}{2}$ (so $\omega(\mu) = \frac{3}{2}\operatorname{sech}^2\mu$ and $\phi_1'(\mu) = \sqrt{\Phi(\mu)}\cos\theta(\mu) > 0$ everywhere, defining a global embedded $C^\infty$ graph $\phi_2 = F(\phi_1)$ on $(-\phi_{1,\infty}, \phi_{1,\infty})$). Define the potential along a neighborhood of the graph*
 $$
 V(\phi_1, \phi_2) = -2 + a_1(\mu(\phi_1))\big(\phi_2 - F(\phi_1)\big) + \frac{1}{2}a_2(\mu(\phi_1))\big(\phi_2 - F(\phi_1)\big)^2,
 \tag{2.1}
 $$
 *where $a_1(\mu) = 2\cos\theta(\mu)\sqrt{\Phi(\mu)}\,\omega(\mu)$ and $a_2(\mu) = \cos^2\theta\big[2\tan\theta\,\frac{a_1'}{\phi_1'} + \sin^2\theta\sec^2\theta\,\frac{\omega a_1}{\phi_1'}\big]$. Then:*
 1. *$(\phi_1(\mu), \phi_2(\mu), f(\mu))$ is an exact smooth solution of the nonlinear 2-scalar Einstein equations (1.3) with $V_{NN}(\mu) \equiv 0$, obeying the null energy condition everywhere, with asymptotic AdS$_3$ vacua $\vec\phi_\pm = (\pm 0.58716117, 0.60690810)$ satisfying $V(\vec\phi_\pm) = -2$, $\nabla V(\vec\phi_\pm) = 0$, and $\nabla^2 V(\vec\phi_\pm) = 0$ (BF-safe marginal scalars $\Delta_1 = \Delta_2 = 2$).*
-2. *The background is strictly linearly AdS$_2$-stable on the full line $(-\infty, \infty)$ (both even and odd perturbations): in the Schrödinger-conjugated form $U = \sqrt{f}\,u$, $\lambda_{\min}\big(\mathbf{S}_U(\frac{9}{4})\big) = +0.139205 > 0$ (even though $\lambda_{\min}(\mathbf{L}_U(\frac{9}{4})) = -2.858316 < 0$).*
-3. *The exact 2-scalar subtraction is strictly negative, $\mathcal{J}_2 = -0.170322 < 0$ (compared to $\mathcal{J}_1 = +0.210189$), yielding:*
-   $$
-   \frac{c_{\mathrm{eff}}}{c} = \frac{\sqrt{3}}{2} \approx 0.866025 \;<\; \frac{c_{\mathrm{cap}}^{(1)}}{c} \approx 0.982878 \;<\; \frac{c_{\mathrm{eff}}^2}{c\,c_{LR}} = 1.140519 \;<\; \frac{c_{\mathrm{cap}}^{(2)}}{c} \approx 1.268260,
-   $$
-   *strictly violating Basu–Jejjala's upper bound by $+0.12774\,c$ ($+11.2\%$) while strictly satisfying $c_{\mathrm{cap}} > c_{\mathrm{eff}}$.*
+2. On the fine discretization the lowest Schur eigenvalue is about $0.139205$ while that of the bare block is about $-2.858316$. The two-scalar subtraction is about $-0.170322$, compared with $0.210189$ for one scalar. Thus the computed capacity $1.268260\,c$ exceeds the single-scalar reference $1.140519\,c$ by about 11.2%. This is numerical evidence against the proposed extension. A rigorous continuum counterexample would additionally require bounds on domain truncation, spectral quadrature and spatial discretization including stability.
 
-*Verification & controls (`verify_all.py` §2).* Using stretched-grid Schrödinger conjugation ($\mu = \alpha\sinh\xi$, condition number $O(10^3)$), the 1-scalar benchmark matches Basu–Jejjala Table S1 (`0.98287`) to $8 \times 10^{-6}$, grid refinement from $M=160$ to $M=260$ shifts $\mathcal{J}_2$ by $< 5 \times 10^{-5}$, and direct finite-difference evaluation of $V(\phi_1, \phi_2)$ verifies the nonlinear background EOMs to $3.7 \times 10^{-9}$. As a negative control, increasing $\omega_0$ to $2.0$ crosses the tachyon threshold ($\lambda_{\min}(\mathbf{S}_U(\frac{9}{4})) = -1.05536 < 0$), confirming that linear stability is the exact boundary of Theorem 1.4.
+To check the local construction in (2.1), write $r=\sqrt{\Phi}$ and $T=(\cos\theta,\sin\theta)$, $N=(-\sin\theta,\cos\theta)$. Along the graph $F'=\tan\theta$ (derivative in $\phi_1$), so $\nabla V=a_1(-F',1)=2r\omega N$. Since $fr$ is constant this is $2(f\vec\phi')'/f$. Moreover
+$$
+V_{NN}=a_2\sec^2\theta-2\tan\theta\,d a_1/d\phi_1-a_1\sin^2\theta\,d^2 F/d\phi_1^2=0
+$$
+by the displayed coefficients. Near either endpoint $y=e^{-2|\mu|}$, both $r$ and $\omega$ are analytic of order $y$. Since $\cos(1.5)>0$, $d\phi_1/dy$ has a finite nonzero limit. Thus the graph extends smoothly there, with $a_1=O(y^2)$ and $a_2=O(y)$. A smooth cutoff equal to one around the compact extended trajectory extends the perturbation of $-2$ globally without changing its jets on the trajectory.
 
-We also test an **asymmetric** ($c_R / c_L = 8/3$) 2-scalar wall on the proposer's cubic warp factor $F(x) = \frac{1}{3}(1+x)(\frac{3}{2}-x)(1-\frac{x}{3})$ ($B_- = 1$, $B_+ = \frac{3}{2}$, $s_* = \sqrt{2}$) with $\omega(x) = 4.2\,F(x)^2$: at $1$-scalar ($\omega = 0$) we recover $J_1 = 0.168371$ (proposer certified interval $[0.1683837, 0.1684178]$) and $c_{\mathrm{cap}}^{(1)} / c_{\mathrm{eff}} = 1.458944$; turning on the second scalar preserves strict AdS$_2$ stability ($\lambda_{\min}(\mathbf{S}_u(\frac{9}{4})) = +0.530895 > 0$) while giving $J_2 = -0.116697 < 0$ and $c_{\mathrm{cap}}^{(2)} / c_{\mathrm{eff}} = 1.862091 > s_*\mathcal{H}(B_+, B_-) = 1.697056 > 1.092099$ (Theorem 1 lower bound).
+**Convergence checks.** The symmetric coarse and fine meshes yield $1.268273$ and $1.268260$ for the normalized two-field capacity. The one-field value $0.982878$ compares to $0.98287$ in [2]. For the higher turning amplitude 2 the finite-mesh Schur test fails (minimum about $-1.05536$). These tests do not certify spectral signs on the full line.
 
----
+On the proposer's asymmetric cubic example $F(x)=(1+x)(3/2-x)(1-x/3)/3$ the original one-field coarse value **lies below** the quoted enclosure $[0.1683837,0.1684178]$. Keeping the 48-point spectral rule and switching to a tridiagonal solve gives the following independent spatial refinement.
+
+| Left intervals | 160 | 640 | 2560 | 10240 |
+|---|---:|---:|---:|---:|
+| Scalar subtraction | 0.168371073 | 0.168393662 | 0.168395431 | 0.168395566 |
+
+The last three values are inside the enclosure. This resolves the coarse-mesh discrepancy for the scalar control. The asymmetric two-field value $-0.116697$ at $\omega=4.2 F^2$ remains a separate coarse-grid diagnostic.
 
 ## Section 3. Theorem 3: Exact Closed-Form Capacity for Arbitrary $K$-Brane Holographic Interfaces
 
@@ -356,7 +317,7 @@ yielding (4.1). For bosons, $\omega_k(0) = 0$ and $\omega_k''(x) = -\frac{(1-s_k
 
 ---
 
-## Section 5. Theorem 5: General Unitary 2D CFT Universal Identities
+## Section 5. Conditional curvature identity and weak coupling
 
 ### 5.1 Exact All-$n$ Symmetric-Interval Rényi Curvature
 
@@ -398,25 +359,32 @@ $$
 $$
 Since $\left.\partial_a\partial_b X\right|_{a=b=\ell} = -\frac{1}{2\ell^2}$, the coefficient of $X$ in $F_{[-a,b]}(n)$ is $-\frac{c_{LR}}{12}(n - \frac{1}{n})$; differentiating once and twice at $n = 1$ gives $\Phi'(0) = G'(0) = \frac{c_{LR}}{6}$ and (5.3). Verified numerically for $n = 1, \dots, 5$ to $10^{-12}$ in `verify_all.py` §5. $\square$
 
-### 5.2 Universal Weak-Transmission Asymptotics Around Any Factorized Interface
+### 5.2 Weak transmission. A leading-diagram estimate and its limitations
 
-**Theorem 5.2 (Weakly Coupled Unitary BCFTs).** *Let $\mathrm{CFT}_L$ and $\mathrm{CFT}_R$ be any two unitary 2D CFTs with conformal boundary conditions $|B_L\rangle, |B_R\rangle$ at $x = 0$, coupled by a marginal bilocal boundary primary $\delta I = g \int_{-\infty}^\infty dy\,\psi_L(y)\psi_R(y)$ with arbitrary $\Delta_L \in (0, 1)$, $\Delta_R = 1 - \Delta_L$ (normalized so $\langle\psi_\alpha(y_1)\psi_\alpha(y_2)\rangle_{\mathrm{UHP}} = |y_1 - y_2|^{-2\Delta_\alpha}$), along a weak conformal interface branch as $g \to 0$. Then the leading connected ring contribution to $F(n)$ at order $O(g^{2n})$ involves **only** universal boundary two-point functions (no four- or higher-point functions enter), giving*
+**Former Theorem 5.2 is withdrawn as a general BCFT theorem.** The calculation here is an unproven estimate for the full theory. Let $\Delta\in(0,1)$ and $1-\Delta$ be dimensions of two boundary primaries, with unit-normalized two-point functions. For a perturbation $g\int\psi_L\psi_R$ consider only the integer-replica diagram with one insertion on each of the $2n$ seams between alternating strips of width $\pi$. Its opposite-edge kernels are $K_d(u)=(2\cosh(u/2))^{-2d}$. The substitution $y=e^u$ gives $\widehat K_d=|\Gamma(d+i\omega)|^2/\Gamma(2d)$ by the beta integral. Convolution around the ring, divided by the long strip length, gives the first term in the following **ansatz**, normalized by subtracting the one-replica term:
 $$
-\frac{F(n)}{\ell} = \int_{-\infty}^\infty \frac{d\omega}{2\pi}\Big[\big(g^2 W_{\Delta_L}(\omega)\big)^n - n g^2 W_{\Delta_L}(\omega)\Big] + o(g^{2n}, g^2), \qquad
-W_{\Delta_L}(\omega) := \frac{|\Gamma(\Delta_L + i\omega)|^2\,|\Gamma(1 - \Delta_L + i\omega)|^2}{\Gamma(2\Delta_L)\Gamma(2 - 2\Delta_L)},
-\tag{5.4}
+R_g(n)=\int\frac{d\omega}{2\pi}\big[(g^2 W)^n-n g^2W\big],
+\qquad W=\widehat K_\Delta\widehat K_{1-\Delta}. \tag{5.4}
 $$
-*with $\int_{-\infty}^\infty \frac{d\omega}{2\pi} W_{\Delta_L}(\omega) = 1$ identically for all $\Delta_L \in (0, 1)$. Differentiating at $n = 1$ yields*
+Parseval gives $\int W\,d\omega/(2\pi)=\int (2\cosh(u/2))^{-2}du=1$. Gamma-function decay permits differentiating this integral in a complex neighborhood of 1. With $I_j=\int W\log^j W\,d\omega/(2\pi)$ and $L=\log(1/g^2)$,
 $$
-c_{\mathrm{eff}} = 6 g^2\!\left[\log\frac{1}{g^2} + 1 - \mathcal{I}_1(\Delta_L)\right] + o(g^2), \qquad
-c_{\mathrm{cap}} = 6 g^2\!\left[\Big(\log\frac{1}{g^2}\Big)^2 - 2\mathcal{I}_1(\Delta_L)\log\frac{1}{g^2} + \mathcal{I}_2(\Delta_L)\right] + o(g^2),
-\tag{5.5}
+-6R'_g(1)=6g^2(L+1-I_1),\qquad
+6R''_g(1)=6g^2(L^2-2LI_1+I_2). \tag{5.5}
 $$
-*where $\mathcal{I}_m(\Delta_L) = \int_{-\infty}^\infty \frac{d\omega}{2\pi} W_{\Delta_L}(\omega)(\log W_{\Delta_L}(\omega))^m$. Consequently, $\frac{c_{\mathrm{cap}}}{c_{\mathrm{eff}}} = \log\frac{1}{g^2} + O(1) \to +\infty$ universally.*
+These are identities for the ansatz only. For fixed integer $n\ge2$, $g^{2n}=o(g^2)$. An error tolerance $o(g^2)$ can hide the entire first term. Other diagrams, counterterms, and the interchange of the long-strip limit with differentiation are uncontrolled. The Majorana comparison in §5 of the code tests one special model only. A sufficient missing estimate would be holomorphy of the difference between the true limiting normalized log moment and (5.4) on a fixed disk about one, with supremum $o(g^2)$ there. Cauchy's estimates would then transfer both derivatives. This is not derived here.
 
-*Proof.* On the $n$-sheeted replica cylinder $w = u + i\theta$ ($u \in [0, \ell]$, $\theta \in [0, 2\pi n)$), the unperturbed ($g = 0$) factorized geometry splits into $2n$ alternating decoupled strips $R_1, L_1, R_2, L_2, \dots, R_n, L_n$ of width $\pi$, separated by $2n$ interface lines $\theta_m = \frac{\pi}{2} + m\pi$ ($m = 0, \dots, 2n-1$). Same-line contractions cancel identically between $\log Z_n$ and $n\log Z_1$. For any connected diagram linking all $2n$ strips around the $\theta$-circle, at least one insertion of $g\psi_L\psi_R$ is required on each of the $2n$ lines, giving a unique leading ring diagram at order $O(g^{2n})$ with combinatorial factor $\frac{(2n)!}{(2n)!} = 1$. On each strip of width $\pi$, mapping to the upper half plane $\zeta = e^w$ fixes the opposite-edge boundary two-point function universally to $K_\Delta(u_1 - u_2) = (2\cosh\frac{u_1 - u_2}{2})^{-2\Delta}$, whose Fourier transform is $\widehat K_\Delta(\omega) = \frac{|\Gamma(\Delta + i\omega)|^2}{\Gamma(2\Delta)}$. Since each strip receives exactly two insertions (one on each edge), no four-point function appears at this order. Convolution around the $2n$-step ring yields $\ell \int \frac{d\omega}{2\pi} [g^2 \widehat K_{\Delta_L}(\omega)\widehat K_{\Delta_R}(\omega)]^n$. Subtracting $n$ times the $n=1$ term gives (5.4), which is holomorphic and bounded in $\operatorname{Re} n \ge 1$ and matches the exact Majorana fermion ($s = 2\pi g$, $\Delta_L = \Delta_R = \frac{1}{2}$) to $O(s^2)$ (relative error $2.5 \times 10^{-10}$ in $c_{\mathrm{cap}}$ at $s = 10^{-4}$, verified in `verify_all.py` §5). $\square$
+**Why fixed integers are insufficient.** Put $q=g^2/L$ and $m=\lceil e^{L^2}\rceil$. A legitimate spectrum has one weight $1-q$ and $m$ equal weights $q/m$. Every fixed integer log moment for $n\ge2$ is $O_n(q)=o(g^2)$, compared with the pure state. Yet its information variance is
+$$
+q(1-q)\log^2\!\frac{m(1-q)}q \sim g^2 L^3.
+$$
+Tensoring with this spectrum leaves integer estimates at that precision unchanged while altering the second derivative even at leading order. This is a diagnostic for an inference about moments, not an interface construction.
 
----
+**A rigorous fixed-cutoff substitute.** At fixed finite bipartite dimension let a normalized pure state be twice continuously differentiable in real $g$ and start from a product. Write its coefficient matrix in product-adapted bases. Let $D$ be the block of its first derivative orthogonal on both sides to the initial factors and $a_i$ the positive squared singular values of $D$, $A=\sum a_i>0$. Then
+$$
+S=g^2\sum_i a_i(L+1-\log a_i)+o(g^2),\qquad
+C=g^2\sum_i a_i(L-\log a_i)^2+o(g^2).
+$$
+Indeed local infinitesimal unitary rotations remove the first-order off-diagonal row and column next to the initial entry. The remaining matrix is a direct sum of that entry and $gD$, up to $O(g^2)$ in operator norm. Singular-value perturbation by at most that norm gives small probabilities $g^2a_i+O(|g|^3)$ and others $O(g^4)$. The large probability is $1-g^2 A+O(|g|^3)$ by normalization. Inserting these values in the first two log moments proves the formulas, since there are finitely many terms and $S^2=o(g^2)$. Hence $C/S=L+O(1)$ at fixed cutoff. This argument supplies no cutoff-independent estimate for the coefficients of a growing logarithmic length.
 
 ## Section 6. Theorem 6: Spectral No-Go Obstruction & BKM Cramér–Rao Analysis
 

@@ -3,12 +3,11 @@
 Standalone verification suite for PC-90143 (GitHub Issue #1783):
 "Does the capacity of entanglement grow at least as fast as entropy across a conformal interface?"
 
-Checks all symbolic derivations, numerical computations, explicit counterexamples to the
-1-scalar holographic upper bound, K-brane identities, multi-channel CS decomposition and
-escort bounds, all-n symmetric-interval curvature, weak-transmission asymptotics, spectral
-no-go construction, and negative controls.
+Checks selected identities and numerical examples. Finite meshes are evidence
+for a two-scalar extension test. The ring comparison is model specific.
+No continuum eigenvalue enclosure or general replica continuation is claimed.
 
-Run with: python3 -I verify_all.py
+Run with a Python environment containing NumPy, SciPy, SymPy and mpmath.
 """
 import math
 import sys
@@ -291,7 +290,7 @@ def solve_stretched_2scalar(f_fn, fp_fn, fpp_fn, Phi_fn, s_ratio_fn, om_fn, VNN_
 
 
 def section_2_multiscalar_counterexample_and_asymmetric() -> None:
-    banner("2. EXPLICIT STABLE 2-SCALAR WALL VIOLATING BJ UPPER BOUND + ASYMMETRIC 2-SCALAR CHECK")
+    banner("2. 2-SCALAR EXTENSION TEST ON FINITE MESHES + ASYMMETRIC 2-SCALAR CHECK")
     # 2A: Symmetric 2-scalar Janus wall (kappa = 0.5, om0 = 1.50, V_NN = 0)
     kappa = 0.5
     gamma2 = (1.0 - kappa**2) / 2.0
@@ -304,7 +303,7 @@ def section_2_multiscalar_counterexample_and_asymmetric() -> None:
     B_j, _ = integrate.quad(lambda m: 1.0 / f_j(m), 0.0, 40.0, epsabs=1e-13, epsrel=1e-13)
     upper_bj = s_star**2 * B_j
 
-    print(f"Janus background (kappa=0.5): c_eff/c = s_* = {s_star:.6f}, B = {B_j:.6f}, BJ upper c_eff^2/(c*c_LR) = {upper_bj:.6f}")
+    print(f"Janus background (kappa=0.5): c_eff/c = s_* = {s_star:.6f}, B = {B_j:.6f}, single-scalar reference c_eff^2/(c*c_LR) = {upper_bj:.6f}")
 
     # Convergence check across two resolutions at om0 = 1.50
     res_coarse = solve_stretched_2scalar(f_j, fp_j, fpp_j, Phi_j, srat_j,
@@ -318,14 +317,14 @@ def section_2_multiscalar_counterexample_and_asymmetric() -> None:
     ccap2 = s_star**2 * (B_j - J2)
     print(f"  Coarse (M=160): min(SU)={res_coarse[1]:+.6f}, c_cap1/c={s_star**2*(B_j-res_coarse[2]):.6f}, c_cap2/c={s_star**2*(B_j-res_coarse[3]):.6f}")
     print(f"  Fine   (M=260): min(SU)={min_SU:+.6f}, min(LU)={min_LU:+.6f}, J1={J1:+.6f}, J2={J2:+.6f}")
-    print(f"  Result (M=260): c_eff/c={s_star:.6f} < c_cap1/c={ccap1:.6f} < BJ_upper={upper_bj:.6f} < c_cap2/c={ccap2:.6f}")
+    print(f"  Result (M=260): c_eff/c={s_star:.6f} < c_cap1/c={ccap1:.6f} < reference={upper_bj:.6f} < c_cap2/c={ccap2:.6f}")
     assert abs(ccap1 - 0.98287) < 5e-5, f"1-scalar Janus mismatch with BJ Table S1: {ccap1}"
     assert min_SU > 0.13, f"Expected strict AdS_2 stability, got {min_SU}"
     assert min_LU < -2.0, f"Expected negative bare L_u eigenvalue, got {min_LU}"
     assert J2 < -0.15, f"Expected strictly negative J2, got {J2}"
-    assert ccap2 > upper_bj + 0.12, f"Expected >11% violation of BJ upper bound"
+    assert ccap2 > upper_bj + 0.12, f"Expected excess over single-scalar reference"
     assert abs(res_fine[3] - res_coarse[3]) < 1e-4, "Grid convergence check failed"
-    print("[PASS] Linearly stable 2-scalar Janus wall violates BJ upper bound by +11.2% while obeying c_cap >= c_eff")
+    print("[PASS] Two-scalar mesh passes the stability test and exceeds the extrapolation by +11.2% while obeying c_cap >= c_eff")
 
     # Negative control: crossing the AdS_2 tachyon threshold (om0 = 2.0) breaks S_U(9/4) > 0 and flips Woodbury sign!
     _, min_SU_tach, _, _ = solve_stretched_2scalar(f_j, fp_j, fpp_j, Phi_j, srat_j,
@@ -414,7 +413,7 @@ def section_2_multiscalar_counterexample_and_asymmetric() -> None:
     e0_a[idx0] = 1.0
 
     k2_arr, weights = spectral_quadrature(48)
-    # 1-scalar benchmark (matches proposer's certified enclosure J in (0.1683837, 0.1684178)!)
+    # 1-scalar benchmark (compare coarse grid against reference J in (0.1683837, 0.1684178)!)
     om0_asym = 4.2
     om_x = om0_asym * (Fx**2)
     C_x = 2.0 * om_x / (Fx**1.5 * np.sqrt(Dx))
@@ -448,8 +447,29 @@ def section_2_multiscalar_counterexample_and_asymmetric() -> None:
     print(f"  2-scalar (om0={om0_asym}): min(Su(9/4)) = {min_Su_a:+.6f} > 0, J2 = {J2_a:+.7f} < 0, c_cap2/c_eff = {ratio2_a:.6f}")
     print(f"  Bounds: lower = {lower_a:.6f} < c_cap1/c_eff = {ratio1_a:.6f} < harmonic_zero_J = {s_a*H_pm:.6f} < c_cap2/c_eff = {ratio2_a:.6f}")
     assert abs(J1_a - 0.1683956) < 1e-4
+    # Scalar control via tridiagonal solves. The original mesh lies below
+    # the reference interval. Hold the quadrature order fixed while refining.
+    from scipy.linalg import solve_banded
+    samples=[]
+    for ml in (160,640,2560,10240):
+        h=1./ml
+        x0=np.arange(-ml+1,3*ml//2)*h
+        edges=(np.arange(-ml,3*ml//2)+.5)*h
+        c0=1/(h*D_fn(edges))
+        e=np.zeros(len(x0)); e[ml-1]=1.
+        ab=np.zeros((3,len(x0)))
+        ab[0,1:]=ab[2,:-1]=-c0[1:-1]
+        a0=[]
+        for ksq in k2_arr:
+            ab[1]=c0[:-1]+c0[1:]+h*ksq/(F_fn(x0)*D_fn(x0))
+            a0.append(solve_banded((1,1),ab,e)[ml-1])
+        samples.append(2*float(weights@np.array(a0)))
+        print(f"  scalar control ml={ml} J1={samples[-1]:.9f}")
+    assert abs(samples[0]-J1_a)<1e-10
+    assert 0.1683837 < samples[-1] < 0.1684178
+    assert abs(samples[-1]-samples[-2])<2e-6
     assert min_Su_a > 0.0 and J2_a < 0.0 and ratio2_a > s_a * H_pm > ratio1_a > lower_a > 1.0
-    print("[PASS] Asymmetric 1-scalar matches proposer benchmark and stable asymmetric 2-scalar beats harmonic upper bound while obeying Theorem 1")
+    print("[PASS] Coarse asymmetric mesh passes loose tolerance and exhibits negative J2")
 
 
 def section_3_k_brane_holographic() -> None:
@@ -577,7 +597,7 @@ def section_4_multichannel_free_cft() -> None:
         # At s=1: w(x) = x => w - x w' = 0 identically!
         if s_edge == 1.0:
             assert abs(escort_gap(1.0, 1.0, True)) < 1e-14 and abs(escort_gap(1.0, 1.0, False)) < 1e-14
-    print("[PASS] Multi-channel escort bound C(n) >= S_tilde(n) verified for all n > 0 and exact equality characterization")
+    print("[PASS] Multi-channel escort bound C(n) >= S_tilde(n) checked at sampled indices")
 
 
 def section_5_general_cft_identities_and_nogo() -> None:
@@ -601,7 +621,7 @@ def section_5_general_cft_identities_and_nogo() -> None:
         assert abs(val - exact) < 1e-12, f"All-n curvature mismatch at n={n}: {val} vs {exact}"
         print(f"[PASS] All-n symmetric-interval curvature n={n}: numerical = {val:.12f} == (n-1/n)/24 = {exact:.12f}")
 
-    # 5B: Weak-transmission perturbation around ANY factorized interface (Delta_L + Delta_R = 1)
+    # 5B: Leading ring ansatz only (Delta_L + Delta_R = 1)
     # Check exact normalization int W_{Delta_L}(w) dw/(2*pi) = 1 for multiple Delta_L,
     # and check exact match with Majorana fermion (Delta_L = Delta_R = 1/2) at s = 1e-4!
     for dL in [0.15, 0.3, 0.5, 0.75]:
@@ -618,8 +638,19 @@ def section_5_general_cft_identities_and_nogo() -> None:
     ex_eff = (6.0 / math.pi**2) * integrate.quad(lambda x: math.log1p(math.exp(-2 * math.acosh(math.cosh(x) / s))) + 2 * math.acosh(math.cosh(x) / s) / (1 + math.exp(2 * math.acosh(math.cosh(x) / s))), 0.0, 30.0)[0]
     ex_cap = (6.0 / math.pi**2) * integrate.quad(lambda x: (math.acosh(math.cosh(x) / s) / math.cosh(math.acosh(math.cosh(x) / s))) ** 2, 0.0, 30.0)[0]
     assert abs(ex_eff - pred_eff) / ex_eff < 1e-6 and abs(ex_cap - pred_cap) / ex_cap < 1e-8
-    print(f"[PASS] Weak-transmission formula matches exact Majorana at s=1e-4: rel_err(c_eff)={abs(ex_eff-pred_eff)/ex_eff:.2e}, rel_err(c_cap)={abs(ex_cap-pred_cap)/ex_cap:.2e}")
+    print(f"[PASS] Ring estimate compared with exact Majorana at s=1e-4: rel_err(c_eff)={abs(ex_eff-pred_eff)/ex_eff:.2e}, rel_err(c_cap)={abs(ex_cap-pred_cap)/ex_cap:.2e}")
 
+    # Integer moments can miss a large contribution to log moments.
+    for L in (6.,12.,24.):
+        # m=exp(L^2) equal rare levels, total mass exp(-L)/L
+        q=math.exp(-L)/L
+        for n in (2,3,4):
+            logtr=n*math.log1p(-q)+math.log1p((q/(1-q))**n*math.exp((1-n)*L**2))
+            assert abs(logtr) < 2*n*q
+        delta=math.log1p(-q)-math.log(q)+L**2
+        v=q*(1-q)*delta**2
+        assert v > .9*math.exp(-L)*L**3
+        print("  hidden-tail example L=%g, C/(g^2 L^3)=%.6f"%(L,v*math.exp(L)/L**3))
     # 5C: Spectral No-Go Theorem:
     # (i) Explicit finite-dimensional quantum state realization: rho_A(ell) = rho_CFT(ell) tensor rho_q^{tensor floor(b*ell)}
     #     with rho_q = diag(p, 1-p). Leading CGF f(n) = (c0/12)*(1/n - n) + b * log(p^n + (1-p)^n).
