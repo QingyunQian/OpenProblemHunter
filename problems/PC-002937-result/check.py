@@ -29,3 +29,15 @@ for r in range(1,6):
             gap=(x+y-(x*x+y*y)**.5)/2
             check(gap+1e-12>=r*(1-2**(-.5))/2)
 print('direct amplification in every ancilla sector for two noncommuting projectors checked')
+
+
+# Swap readout of independent polarized ancillary spins, beta=1.
+for n in (4,16,256,4096):
+    h=log(n)
+    p=(1+n**-2)**(-n)
+    q=p/n**2
+    entropy=-p*log(p)-(1-p)*log(1-p)
+    check(n*exp(-(2*h+entropy)/p)<=n*q+1e-13)
+    check(n*q<=1-p+1e-12)
+    check(p*log(n)>log(2))  # using raw J=0 here would be false
+    print("swap control n=%d p=%.9f incident cost=%.7f"%(n,p,h))

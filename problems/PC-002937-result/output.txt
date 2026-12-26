@@ -8,3 +8,7 @@
 2.0 3 0.05565358
 2.0 6 0.0109614
 direct amplification in every ancilla sector for two noncommuting projectors checked
+swap control n=4 p=0.784664935 incident cost=1.3862944
+swap control n=16 p=0.939527446 incident cost=2.7725887
+swap control n=256 p=0.996101399 incident cost=5.5451774
+swap control n=4096 p=0.999755889 incident cost=8.3177662
