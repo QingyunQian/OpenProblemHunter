@@ -1,0 +1,3 @@
+PASS row selector on S5 [50, 142, 326, 308, 266]
+PASS polynomial Ward dressing, Lovelock determinant 96028046
+PASS three and four active copies for 15702 nonzero terms
