@@ -1,0 +1,2 @@
+critical lapses 1/6 - I/2 -16/15 - 16*I/5 action gap 338809/162000 + 1227*I/2000
+rotated contour agrees with Airy function (-1.05674971595302 + 3.9720386131226j)
