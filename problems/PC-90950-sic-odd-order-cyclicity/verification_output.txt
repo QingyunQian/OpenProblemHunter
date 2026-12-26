@@ -1,0 +1,23 @@
+==============================================================================
+PC-90950 Independent Verification Suite (Theorems A-E)
+==============================================================================
+[CHECK 1] Lemmas 2.3 & 2.4: order-lifting, fixed kernels, d=9 quadratic boundary
+  PASS: |SL(2,Z/9Z)|=648, 26 principal & 72 nonprincipal ord-3 (all Tr=-1, |ker|=3); 3000 mod-25 unipotent lifts checked (0 ord-5); all 726 nonconstant F_3^2 quadratics checked (324 size-5 split fibers ruled out).
+[CHECK 2] Lemma 3.1: Centralizer Rank-One Dichotomy in SL(2, Z/3^e Z)
+  PASS: 16/16 commuting pairs over F_3 have rank 1; centered shear lift V_P verified at A=9, 27.
+[CHECK 3] Theorem A: Cross-Factor Weyl-Contracted Norm Identity on explicit WH-SICs (d=6, 12, 15, 18)
+  PASS d= 6 (3*2): SIC max resid=4.44e-16, |Tr(rho_M^2)-(A+M)/(d+1)|=3.33e-16, max|Tr(sig_M^dag sig_M)-M/(d+1)|=3.89e-16, max|Tr(sig_A^dag sig_A)-A/(d+1)|=4.44e-16
+  PASS d=12 (4*3): SIC max resid=2.22e-16, |Tr(rho_M^2)-(A+M)/(d+1)|=3.33e-16, max|Tr(sig_M^dag sig_M)-M/(d+1)|=3.05e-16, max|Tr(sig_A^dag sig_A)-A/(d+1)|=2.22e-16
+  PASS d=15 (5*3): SIC max resid=1.94e-16, |Tr(rho_M^2)-(A+M)/(d+1)|=1.11e-16, max|Tr(sig_M^dag sig_M)-M/(d+1)|=1.11e-16, max|Tr(sig_A^dag sig_A)-A/(d+1)|=5.55e-17
+  PASS d=18 (9*2): SIC max resid=4.37e-16, |Tr(rho_M^2)-(A+M)/(d+1)|=1.11e-16, max|Tr(sig_M^dag sig_M)-M/(d+1)|=5.00e-16, max|Tr(sig_A^dag sig_A)-A/(d+1)|=5.55e-16
+[CHECK 4] Theorem B & Corollaries B.1/B.2: exact positive-operator subtraction identities
+  PASS: Positive-operator subtraction, p0 > 0 (AM >= 4), and M=2 exact identity verified.
+[CHECK 5] Theorem C: Complete two-prime-power odd-order cyclicity census (4 <= d <= 10000)
+  PASS: All 4097 two-prime-power dimensions 4 <= d <= 10000 certified cyclic (including all 71 previously open dominant 3-primary cases; 25 with d <= 1000).
+[CHECK 6] Theorem D: General odd-prime principal fiber-collision identity & bounds
+  PASS: T-character Parseval identity verified at p=3,5 (<1e-12) and fiber-collision bounds checked.
+[CHECK 7] Theorem E: Exact Q(i) Hoggar-SIC C3 x C3 witness, 2-design identity, and r=2 exclusion
+  PASS: Exact Q(i) Hoggar SIC verified (63/63 Pauli overlaps == 1/9, exact C3 x C3 invariance); non-PSD 2-design identity verified (<1e-12); r=2 exclusion & d=140, 385, 101*103*107 purity slack verified.
+==============================================================================
+ALL 7 VERIFICATION SUITES PASSED in 1.01s.
+==============================================================================
