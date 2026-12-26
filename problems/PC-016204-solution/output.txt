@@ -1,0 +1,11 @@
+radial null curvature -d**2*(-hy + 2*p**2 - 2*p)
+angular flux derivative identity checked
+Y 16 C 0.2075471698
+j 0.01 deficit/j^3 0.097945903
+j 0.02 deficit/j^3 0.097951487
+Y 32 C 0.2026575228
+j 0.01 deficit/j^3 0.096189971
+j 0.02 deficit/j^3 0.096195472
+Y 128 C 0.2003315479
+j 0.01 deficit/j^3 0.095358334
+j 0.02 deficit/j^3 0.095363794
