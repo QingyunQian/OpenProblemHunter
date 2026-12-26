@@ -1,0 +1,5 @@
+one ebit: matched coherence, mismatches and inactive recovery passed
+free protocol, level count 1 coherence 0 passed
+free protocol, level count 2 coherence 1/2 passed
+free protocol, level count 3 coherence 2/3 passed
+free protocol, level count 4 coherence 3/4 passed
