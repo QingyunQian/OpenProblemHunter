@@ -1,0 +1,11 @@
+# PC-6107 · Method and checks
+
+The test of equilibrium needs an extensive entropy difference. I allowed continuous displacements at every site. A compact registry interval binds adjacent rows, and the displacement entropy lost on binding competes with a lower aligned ground-state energy. Integrating active runs exactly produces (1) in [the proof](proof.md). The short-range Gaussian transfer kernel has positive spectrum and a nonconstant leading eigenfunction, producing an interface penalty. I also tested the relaxed shear response by conditioning the end-to-end phase.
+
+The script applies quadrature to a compact interval. It evaluates the crossing at three resolutions, checks the first-run partition recursion against a sum over all short words, and evaluates both phase weights in square samples. The analytical argument controls all mixed stacks at fixed aspect ratio.
+
+[Catalog](https://github.com/OpenRSI-Foundation/openrsi-physics/tree/be6c640de8bda7c23d0c634fc754917bed9b9a5a/data) · [Research events](trace/activity.jsonl)
+
+Developed with Codex. Dates are UTC. This problem shared a session with other research.
+
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver

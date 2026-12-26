@@ -1,0 +1,21 @@
+20 critical beta, lambda, c, c1, slope 2.388774439 0.488394239 0.944923704 0.959765088 0.143467360
+40 critical beta, lambda, c, c1, slope 2.388774439 0.488394239 0.944923704 0.959765088 0.143467360
+80 critical beta, lambda, c, c1, slope 2.388774439 0.488394239 0.944923704 0.959765088 0.143467360
+beta 1.000000000 H -0.127562495
+M, pressure, Pr(all free), Pr(all active) 8 -0.0389906 0.3394663 0.0000032
+M, pressure, Pr(all free), Pr(all active) 32 -0.0153788 0.9160103 0.0000000
+M, pressure, Pr(all free), Pr(all active) 128 -0.0039596 0.9999999 0.0000000
+M, pressure, Pr(all free), Pr(all active) 256 -0.0019876 1.0000000 0.0000000
+beta 2.388774439 H 0.000000000
+M, pressure, Pr(all free), Pr(all active) 8 -0.0241574 0.1313738 0.0002642
+M, pressure, Pr(all free), Pr(all active) 32 -0.0133782 0.1180853 0.0000000
+M, pressure, Pr(all free), Pr(all active) 128 -0.0039547 0.9217572 0.0000000
+M, pressure, Pr(all free), Pr(all active) 256 -0.0019876 0.9994118 0.0000000
+beta 6.000000000 H 0.708078702
+M, pressure, Pr(all free), Pr(all active) 8 0.4214258 0.0000000 0.9413672
+M, pressure, Pr(all free), Pr(all active) 32 0.6103007 0.0000000 1.0000000
+M, pressure, Pr(all free), Pr(all active) 128 0.6778213 0.0000000 1.0000000
+M, pressure, Pr(all free), Pr(all active) 256 0.6915542 0.0000000 1.0000000
+S(0,ky) / ky^2 0.1 0.3328892
+S(0,ky) / ky^2 0.01 0.3333289
+S(0,ky) / ky^2 0.001 0.3333333
