@@ -1,0 +1,4 @@
+Both Elsasser curl splittings including harmonic coefficient OK
+Reference induction, general and harmonic cases OK
+Dirichlet commutator and potential cutoff signs OK
+Strip primitive orientation OK
