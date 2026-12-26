@@ -2,15 +2,43 @@ def check(value):
     if not value: raise ArithmeticError("test failed")
 
 from math import sqrt,log,exp
+def coupling(u,g,b=0.):
+    return b+u*u/(g*(1+u))-u/(g+u*log(50/sqrt(1+u)))
+def tc(u,g,b=0.):
+    k=coupling(u,g,b)
+    return 1.13*sqrt(1+u)*exp(-1/k) if k>0 else 0.
+for g in (1,2,3):
+    lo,hi=0.,1.2
+    for _ in range(60):
+        mid=(lo+hi)/2
+        if coupling(mid,g)>0:hi=mid
+        else:lo=mid
+    print("g",g,"threshold %.10f"%hi)
+    check(abs(hi**2*log(50/sqrt(1+hi))-g)<1e-12)
+    if g==2:check(.74180358<hi<.74180360)
+    for j in range(1,1201):
+        u=j/1000
+        L=log(50/sqrt(1+u))
+        k=coupling(u,g)
+        check((k>0)==(u*u*L>g))
+        if k>0:
+            kp=(1-(1+u)**-2)/g-(g+u*u/(2*(1+u)))/(g+u*L)**2
+            check(kp>(2*u-u**4/(2*g*(1+u)))/(g*(1+u)**2)>0)
+            # Full 2x2 linearized gap determinant at l=1/k.
+            mu=u/g
+            lp=u*u/(g*(1+u))
+            det=(1-(lp-mu)/k)*(1+mu*L)-mu**2*L/k
+            check(abs(det*k)<1e-12)
+    slope=.5-1/(g*.22**2)
+    fd=(log(tc(1e-7,g,.22))-log(tc(0,g,.22)))/1e-7
+    check(abs(fd-slope)<1.e-4)
+    print("fixed attraction slope %.8f"%slope)
+g=2
 for u in (.03,.10,.3,.6,.9,1.2):
- o=sqrt(1+u)
- L=log(50/o)
- a=u*u/(1+u)
- k=a-u/(1+u*L)
- check((k>0)==(u*u*L>1))
- if k>0:check(1-(1+u)**-2-(1+u*u/(2*(1+u)))/(1+u*L)**2>0)
- def tc(x):return 1.13*o*exp(-1/x) if x>0 else 0
- print(u,round(a,7),round(tc(k),8),round(tc(k+.22),8))
+    print("u=%.2f mu=%.5f pole=%.9f Tc0=%.10g Tc_b=%.10g"%
+        (u,u/g,u*u/(g*(1+u)),tc(u,g),tc(u,g,.22)))
+check(4.3223e-11<tc(.9,g)<4.3225e-11 and tc(.3,g)==0.)
+check(.0049651<tc(.1,g,.22)<.0049652<.0089946<tc(.03,g,.22)<.0089947)
 for e,target in ((2,[4,0]),(1,[3.5,.5])):
  m=min(e+4,(5*e+4)/2)
  check([max(m-i*i*e,0) for i in (1,2)]==target and m<9*e)
