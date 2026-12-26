@@ -1,0 +1,1 @@
+p1196	1	1206 [PC-90039] Solution: search to d = 32 with no vi
