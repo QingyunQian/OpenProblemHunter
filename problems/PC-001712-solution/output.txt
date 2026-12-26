@@ -1,0 +1,20 @@
+c v DOS k 1.0 1.0 0.5 0.01 slope ratio 0.985049
+c v DOS k 1.0 1.0 0.5 0.001 slope ratio 0.998509
+c v DOS k 1.0 1.0 0.5 0.0001 slope ratio 0.999851
+c v DOS k 1.0 1.0 0.5 1e-05 slope ratio 0.999985
+c v DOS k 2.0 0.3 0.1 0.01 slope ratio 0.949323
+c v DOS k 2.0 0.3 0.1 0.001 slope ratio 0.994465
+c v DOS k 2.0 0.3 0.1 0.0001 slope ratio 0.999439
+c v DOS k 2.0 0.3 0.1 1e-05 slope ratio 0.999944
+order 96 cube 0.99981963 simplex 3.95928149 vs 3.95928149 skew 1.30217294 vs 1.30229989
+order 192 cube 0.99995514 simplex 3.95939851 vs 3.95939851 skew 1.30226846 vs 1.30229989
+order 384 cube 0.99998882 simplex 3.95943275 vs 3.95943275 skew 1.30229207 vs 1.30229989
+alpha/pi 0.167 n 32 log2 -0.46269263 vs -0.46263771
+alpha/pi 0.167 n 128 log2 -0.46264114 vs -0.46263771
+alpha/pi 0.167 n 512 log2 -0.46263792 vs -0.46263771
+alpha/pi 0.250 n 32 log2 -0.21810414 vs -0.21808951
+alpha/pi 0.250 n 128 log2 -0.21809042 vs -0.21808951
+alpha/pi 0.250 n 512 log2 -0.21808956 vs -0.21808951
+alpha/pi 0.333 n 32 log2 -0.08903911 vs -0.08903467
+alpha/pi 0.333 n 128 log2 -0.08903495 vs -0.08903467
+alpha/pi 0.333 n 512 log2 -0.08903469 vs -0.08903467
