@@ -1,0 +1,12 @@
+prime 12289 normalization 12288 rank 495 holdout 48 seeds tried 560
+coefficient 14
++2 s12 s45 s234 s345
++2 s23 s56 s345 s345
++2 s34 s61 s123 s345
+-2 s123 s234 s345 s345
+coefficient 15
+-2 s12 s45 s61 s234
+-2 s23 s56 s61 s345
+-2 s34 s61 s61 s123
++2 s61 s123 s234 s345
+both complete coefficient vectors agree with the reference modulo 12289
