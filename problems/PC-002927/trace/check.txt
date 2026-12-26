@@ -1,0 +1,3 @@
+64 base graphs on four vertices with one cube bit passed
+Triangle and one bridge with two cube bits: 5/12
+K4 with two cube bits: 1/2
