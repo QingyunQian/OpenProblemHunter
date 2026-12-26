@@ -1,0 +1,23 @@
+Wu frame OK 6
+angular momenta OK 2
+energy OK 1
+orientation OK 1
+radial and scalar curvature OK 2
+mixed self-dual coefficient OK 1
+diagonal self-dual coefficient OK 1
+Ricci form OK 4
+mass shortening OK 1
+magnetic potentials OK 2
+angular cross OK 1
+Ricci potential and thermal identity OK 3
+ASD coefficient OK 1
+Maxwell projection OK 1
+Positive root choices and BPS frame identities OK
+Jacobian mod 313 Matrix([[290, 174, 185, 290, 204, 8], [266, 203, 161, 62, 308, 200], [258, 78, 225, 292, 27, 128], [31, 205, 109, 219, 305, 126], [217, 312, 148, 76, 140, 91], [0, 0, 0, 0, 0, 0]])
+Leading minor 16 tangent [34, 188, 122, 95, 190, 1] quadratic coefficient 13
+Radial polynomial Poly(x**3 + 149*x**2 - 50*x + 143, x, modulus=313) discriminant mod 313 27
+Both endpoint gcd checks OK
+a 0.2940163454681649904167773 n/M -7.65221801104 -7.65221801104 -7.65221801104
+Q/M -0.0216784574271 2.7560796957 3.75962192759
+J/M 1.35016688071 0.107577427978
+Three simple roots and twist checks passed. Largest residual < 1e-36.
