@@ -2,7 +2,7 @@
 
 # OpenProblemHunter [![Website](https://img.shields.io/badge/Website-2da44e?style=for-the-badge&logo=githubpages&logoColor=white)](https://qingyunqian.github.io/OpenProblemHunter/)
 
-[**Website**](https://qingyunqian.github.io/OpenProblemHunter/) · [Full index](INDEX.md)
+[Full index](INDEX.md) · [Overview by field](#overview-by-field) · [Check a result](#check-a-result)
 
 Open problems from [OpenRSI Physics Commons](https://openrsi.foundation/openrsi-physics/#commons).
 
@@ -14,7 +14,7 @@ By [Qingyun Qian](https://github.com/QingyunQian) (The Hong Kong University of S
 
 </div>
 
-Results are grouped by the areas and fields of [Physics Commons](https://openrsi.foundation/openrsi-physics/#commons). Counts reflect **1323 accepted submissions** (**169 Grade A**) spanning **1200 distinct open problems** (counted per accepted Physics Commons submission, including collaborative entries hosted in partner or standalone repositories linked in [INDEX.md](INDEX.md), alongside the self-contained directories stored directly under `problems/`). Each directory contains a write-up or proof, and most include automated verification scripts, saved outputs, and redacted research logs.
+Results are grouped by the areas and fields of [Physics Commons](https://openrsi.foundation/openrsi-physics/#commons). Counts reflect **1,323 accepted submissions** (**169 Grade A**) spanning **1,200 distinct open problems** (counted per accepted Physics Commons submission, including collaborative entries hosted in partner or standalone repositories linked in [INDEX.md](INDEX.md), alongside the self-contained directories stored directly under `problems/`). Each directory contains a write-up or proof, and most include automated verification scripts, saved outputs, and redacted research logs.
 
 ## Featured Physics Commons Problems
 
@@ -56,6 +56,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 |  | [Nonlinear dynamics](#nonlinear-dynamics) | 14 | 5 |
 | Life and interdisciplinary | [Biophysics](#biophysics) | 6 | 1 |
 |  | [Interdisciplinary](#interdisciplinary) | 10 | 0 |
+| **Total** | **19 fields** | **1,323** | **169** |
 
 ## Universe and fundamental interactions
 
@@ -67,10 +68,10 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 | :--- | :--- | :--- |
 | [PC&#8209;1976](problems/PC-001976-einstein-graviton-uniqueness/) | **Einstein gravity is unique.** With bounded-spin exchange, the four-graviton amplitude in D = 4, 5, 6 must be Einstein’s. | Grade&nbsp;A |
 | [PC&#8209;4387](problems/PC-004387-sugra-exponential-completion/) | **Only strings complete the amplitude.** Non-string exponential amplitudes in 4D N = 8 supergravity have no consistent higher-point completion. | Grade&nbsp;A |
+| [PC&#8209;5741](problems/PC-005741-solution/) | **Alternating signs in superfluid phonons.** A coefficientwise crossed-pole bound proves the all-order alternating-sign conjecture for the superfluid phonon forward amplitude for every n ≥ 2, k ≥ 1. | Grade&nbsp;A |
 | [PC&#8209;3384](problems/PC-003384-daughter-regge-trajectories/) | **Daughter Regge trajectories.** No-go theorems for crossing-symmetric higher-spin amplitudes in every dimension d ≥ 3. | Grade&nbsp;B |
 | [PC&#8209;2370](problems/PC-002370-photon-graviton-halfspace/) | **Positivity for photons and gravitons.** Infrared-finite positivity bounds on photon–graviton couplings, tied to charged black-hole extremality. | Grade&nbsp;B |
 | [PC&#8209;1970](problems/PC-001970-chiral-fixed-point/) | **A chiral fixed point in the ultraviolet.** A controlled chiral fixed point with a fundamental Higgs and two running gauge couplings. | Grade&nbsp;B |
-| [PC&#8209;90115](problems/PC-090115-six-gluon-slp/) | **Six gluons in 41 multiplications.** One fewer multiplication or division than the previous best for the alternating amplitude. | Grade&nbsp;B |
 
 ### Gravitation
 
@@ -81,9 +82,10 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 | [PC&#8209;90282](problems/PC-090282-photon-shell-four-fifths-refutation/) | **The 4/5 compactness conjecture is false.** Certified photon shells exceed the bound conjectured by Andréasson, Fajman and Thaller. | Grade&nbsp;A |
 | [PC&#8209;90280](problems/PC-090280-vlasov-compactness/) | **How compact can matter be?** A sharp bound for Einstein–Vlasov matter with a positive cosmological constant. | Grade&nbsp;A |
 | [PC&#8209;90281](problems/PC-090281-extremal-vlasov/) | **Reaching the extremal limit.** Charged Einstein–Vlasov equilibria approach extremal Reissner–Nordström for every fixed particle charge above one. | Grade&nbsp;A |
-| [PC&#8209;90288](problems/PC-090288-photon-shell/) | **Shells at the photon sphere.** Photon shells around a black hole approach the photon sphere with compactness 2/3. | Grade&nbsp;B |
 | [PC&#8209;90141](problems/PC-090141-parity-odd-third-order-lovelock/) | **Parity-odd gravity, classified.** All parity-odd third-order metric field equations, in every dimension from three up. | Grade&nbsp;A |
-| [PC&#8209;3461](problems/PC-003461-biaxial-5d-nhg-lambda/) | **Five-dimensional horizons.** A complete classification of biaxial near-horizon geometries for Λ > 0. | Grade&nbsp;B |
+| [PC&#8209;7541](problems/PC-007541-solution/) | **Stable 4D causal-set d’Alembertian.** Plane-wave stability of a generalized 4D causal-set d’Alembertian requires at least five layers, achieved by explicit massless weights. | Grade&nbsp;A |
+| [PC&#8209;15107](problems/PC-015107-solution/) | **Repeated bounces in Bianchi I cosmology.** In the effective directional-area Bianchi I bounce, the radiation model undergoes infinitely many recollapses while dust reaches a single maximum. | Grade&nbsp;A |
+| [PC&#8209;90310](https://github.com/hmyuuu/OP/tree/main/problems/PC-090310-einstein-vlasov-nonspherical-stability) | **Stability of relativistic Vlasov stars.** Weakly relativistic isotropic Einstein–Vlasov stars admit no growing nonspherical linear modes below κ<sub>crit</sub> = 10<sup>−4</sup>. | Grade&nbsp;A |
 
 ### Astrophysics
 
@@ -140,9 +142,10 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 | :--- | :--- | :--- |
 | [PC&#8209;13959](problems/PC-013959-self-dual-kicked-ising-odd-time-sff/) | **Spectral statistics of the kicked Ising chain.** Higher moments of the spectral form factor saturate at odd times in the self-dual chain. | Grade&nbsp;A |
 | [PC&#8209;90208](problems/PC-090208-gap-sdp/) | **A convergent bound on spectral gaps.** The local translation-invariant gap SDP converges at rate O(log n / n) for injective MPS spin chains. | Grade&nbsp;A |
-| [PC&#8209;1201](problems/PC-001201-cut-dependence/) | **Where to put the Heisenberg cut.** Exact criteria for the cut, and sharp support thresholds, for two friends and one Wigner. | Grade&nbsp;B |
-| [PC&#8209;3066](problems/PC-003066-exact-scar-towers-forced-invariant-sectors/) | **Exact scar towers.** Fixed-range irreducibility is fully characterized, and exact scar towers force exponentially many invariant blocks. | Grade&nbsp;B |
-| [PC&#8209;4574](problems/PC-004574-interacting-fermion-upo-scarring/) | **Scars of unstable orbits.** Unstable periodic orbits scar thermal eigenstates of an interacting fermion lattice model. | Grade&nbsp;B |
+| [PC&#8209;10120](problems/PC-010120-solution/) | **Work from bare position measurements.** A ground-state harmonic oscillator with finite-resolution Gaussian position measurements and cyclic driving extracts positive steady-regime work. | Grade&nbsp;A |
+| [PC&#8209;15376](problems/PC-015376-result/) | **Ancilla contraction without divisibility.** A continuous seven-level quantum channel family contracts binary trace norms with every ancilla yet fails positive divisibility. | Grade&nbsp;A |
+| [PC&#8209;7661](https://github.com/hmyuuu/OP/tree/52a2117632f6d9bd0276c5066324867805874a74/problems/PC-007661-pxp-exact-scar-tower) | **Exact Néel scar tower in periodic PXP.** Uniformly summable Hermitian corrections to the periodic PXP chain generate an exact scar tower via mutually adjoint flip-order ladders. | Grade&nbsp;A |
+| [PC&#8209;1395](problems/PC-001395-result/) | **No connected G<sub>2</sub> seven-ball interactions.** Every connected reversible transformation among any finite number of seven-ball gbits with local G<sub>2</sub> symmetry factorizes into a product. | Grade&nbsp;A |
 
 ### Optics & photonics
 
@@ -177,10 +180,11 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 | :--- | :--- | :--- |
 | [PC&#8209;10557](problems/PC-010557-3d-fermionic-toric-code-thermal-lre/) | **Entanglement that survives heat.** Thermal long-range entanglement in the 3D fermionic toric code is stable under small local perturbations. | Grade&nbsp;A |
 | [PC&#8209;90347](problems/PC-090347-tj-thermal-grid/) | **One hole in the t–J model.** Complete thermal grids on 18 and 20 sites, with the exchange crossings tightly bracketed. | Grade&nbsp;A |
-| [PC&#8209;90471](problems/PC-090471-monitored-fermions/) | **Watched fermions stay local.** Free fermions under strong monitoring obey a uniform area law. | Grade&nbsp;B |
-| [PC&#8209;2676](problems/PC-002676-square-skin-limits/) | **The skin effect on a square.** Identical square cuts can have distinct weak limits, with extensive scale-free skin families. | Grade&nbsp;B |
-| [PC&#8209;90185](problems/PC-090185-disk-large/) | **Charges in a disk.** Lower energies for five sizes up to N = 10,000, and a proof that the number of charges on the rim scales as N<sup>2/3</sup>. | Grade&nbsp;B |
 | [PC&#8209;4931](problems/PC-004931-foliated-kernel/) | **Planon detection from a foliated fixed point.** The common planon-invisible submodule injects into its isotropically rescaled copy under Wickenden et al.’s fixed-point conventions. | Grade&nbsp;A |
+| [PC&#8209;90800](problems/PC-90800-hubbard-6x6-pqgt-bounds/) | **Certified bounds for the 6×6 Hubbard torus.** Dual-certified PQGT relaxations and MPS energies settle all three questions on the doped 6×6 t–t′ Hubbard model, proving G(−1/5) < G(0). | Grade&nbsp;A |
+| [PC&#8209;13946](problems/PC-013946-result/) | **Weak-coupling p-wave Eliashberg pairing.** The weak-coupling retardation-driven p-wave Eliashberg logarithm stays quadratic in inverse coupling even with normal self-energy included. | Grade&nbsp;A |
+| [PC&#8209;8195](https://github.com/hmyuuu/OP/tree/52a2117632f6d9bd0276c5066324867805874a74/problems/PC-008195-strange-metal-hall-angle) | **Strange-metal resistivity and Hall angle.** A controlled large-N Yukawa–SYK extension sustains both T-linear resistivity and a T<sup>2</sup> inverse Hall angle across an explicit scaling window. | Grade&nbsp;A |
+| [PC&#8209;90401](https://github.com/hmyuuu/OP/tree/main/problems/PC-090401-josephson-diode-reverse-ripple) | **Minimizing Josephson diode reverse ripple.** In a nearly ballistic Josephson diode, uniform regular cells uniquely minimize the reverse-current ripple at every cell size. | Grade&nbsp;A |
 
 ### Statistical physics
 
@@ -191,10 +195,10 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 | [PC&#8209;13173](problems/PC-013173-arctic-circle/) | **An arctic circle for symmetric tilings.** Fully symmetric lozenge tilings freeze outside a circle, as Ayyer and Chhita conjectured. | Grade&nbsp;A |
 | [PC&#8209;90424](problems/PC-090424-last-droplet/) | **The last droplet.** The rescaled last-droplet time converges almost surely for every finite p > 1. | Grade&nbsp;A |
 | [PC&#8209;90366](problems/PC-090366-exclusion-dimension/) | **How many observations does exclusion need?** At fixed scaled time τ the least number grows as √(2 log L / τ). | Grade&nbsp;A |
-| [PC&#8209;90422](problems/PC-090422-ising-visibility/) | **Sparse samples of the Ising model.** The exact decay rate of phase visibility for a sparse sample of the ordered 2D model. | Grade&nbsp;B |
-| [PC&#8209;90165](problems/PC-090165-planar-ising/) | **A hotter critical Ising network.** A degree-nine periodic Ising network with a certified critical temperature above 4.48975999. | Grade&nbsp;B |
 | [PC&#8209;2946](problems/PC-002946-nested-sk/) | **Almost-sure window frequencies in SK.** Empirical spin-flip pair mass converges almost surely to 2<sup>1−M</sup> with mean-square error O<sub>M</sub>(L<sup>−4/15</sup> log L). | Grade&nbsp;A |
 | [PC&#8209;4161](problems/PC-004161-positivity-by-window-tilts/) | **Positivity from finite configuration tilts.** Metastate averages of limiting negative-overlap events are invariant under finite spin-window tilts. | Grade&nbsp;A |
+| [PC&#8209;4065](problems/PC-004065-sine-beta-all-orders/) | **All-orders Sine-β pair correlations.** Exact closed-form positive-frequency harmonic coefficients give an all-orders expansion of the Sine-β pair correlation for every β > 0. | Grade&nbsp;A |
+| [PC&#8209;13166](problems/PC-013166-solution/) | **Every 2D Potts Gibbs state by boundary.** For q ≥ 3 below criticality, every mixture of ordered planar Potts phases arises as a weak limit from deterministic exterior boundaries. | Grade&nbsp;A |
 
 ### Plasma physics
 
@@ -231,14 +235,14 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 | Problem | Result | Status |
 | :--- | :--- | :--- |
 | [PC&#8209;90156](problems/PC-090156-vortex-morse-index/) | **How unstable is a vortex?** The Morse index of a planar Ginzburg–Landau vortex of degree n is at most n(n−1). | Grade&nbsp;A |
-| [PC&#8209;90406](problems/PC-090406-lorenz-hausdorff-dimension/) | **Dimension of the Lorenz attractor.** The Hausdorff dimension lies between 2.0605 and 2.0651. | Grade&nbsp;B |
 | [PC&#8209;90398](problems/PC-090398-strain-moments/) | **Stability of strain scans.** A sharp ninth-power stability bound for two cubic strain scans. | Grade&nbsp;A |
-| [PC&#8209;2810](problems/PC-002810-positive-density-lt-3halves/) | **Lieb–Thirring at positive density.** Sharp periodic bounds carry over to the relative inequality for γ ≥ 3/2. | Grade&nbsp;B |
-| [PC&#8209;90205](problems/PC-090205-atom-plate-ionization-bootstrap/) | **Atoms near a metal plate.** Sharper bounds on the energy needed to remove each electron. | Grade&nbsp;B |
-| [Problem 25](problems/Problem-25-tammes-spherical-codes/) | **400 points on a sphere.** A new best-known spherical code for N = 400, found from scratch and certified. | Grade&nbsp;B |
-| [PC&#8209;90167](problems/PC-090167-block-overhang/) | **Stacks that reach further.** Balanced stacks with an overhang of 4.2018 from 100 blocks and 9.7550 from 1000. | Grade&nbsp;B |
 | [PC&#8209;90594](problems/PC-090594-bipolaron-planes/) | **Separating planes for the Fröhlich bipolaron.** No binding holds for U/α ≥ (3+√191)/2, tightening the all-coupling threshold to C* < 4.21. | Grade&nbsp;A |
 | [PC&#8209;9139](problems/PC-009139-cusped-fractal-window/) | **Fractal Weyl bound with cusps and funnels.** A unit-window resonance bound O<sub>X,γ,η</sub>(T<sup>δ+η</sup>) with multiplicities. | Grade&nbsp;A |
+| [PC&#8209;4728](https://github.com/QingyunQian/pc-4728-lieb-oxford-2d/tree/b6c45555d4dbc57c134682698456c2b049fdda73) | **Sharper 2D Lieb–Oxford constant.** A rigorous pure-local proof tightens the 2D Lieb–Oxford bound to C<sub>2</sub> ≤ 2.13838132, improving the prior local constant by more than 225×. | Grade&nbsp;A |
+| [PC&#8209;12934](problems/PC-012934-solution/) | **Null energy forces warped AdS.** A global lapse–shift identity forces every compactly warped metric with global dilation and null-energy condition to contain a warped AdS factor. | Grade&nbsp;A |
+| [PC&#8209;4060](problems/PC-004060-riesz-periodic-canonical-dlr/) | **Canonical DLR for long-range Riesz gases.** Stationary subsequential limits of periodic Riesz gases exist throughout the long-range regime and obey the canonical DLR equations. | Grade&nbsp;A |
+| [PC&#8209;7355](problems/PC-007355-solution/) | **Twisted parity in 3D slab tilings.** An explicit 40-cube contractible region admits two slab covers whose directional twists differ by one, while every box has even twist. | Grade&nbsp;A |
+| [Problem 25](problems/Problem-25-tammes-spherical-codes/) | **400 points on a sphere.** A new best-known spherical code for N = 400, found from scratch and certified. | Grade&nbsp;B |
 
 ### Fluid dynamics
 
@@ -256,7 +260,8 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 | :--- | :--- | :--- |
 | [PC&#8209;90582](problems/PC-090582-henon-minimum/) | **The minimizing orbit of the Hénon map.** The isolated period-eight orbit uniquely minimizes mean x among all invariant measures. | Grade&nbsp;A |
 | [PC&#8209;90591](problems/PC-090591-ks-l22-chaos/) | **Chaos in Kuramoto–Sivashinsky at L = 22.** Computer-assisted proof of a compact invariant set with topological entropy h<sub>top</sub> ≥ 0.019696. | Grade&nbsp;A |
-| [PC&#8209;90173](problems/PC-090173-rotor-words/) | **Periodic codes of three rotors.** Three new forbidden patterns, an infinite periodic family, and exact block counts (354 at length 8, 678 at length 9) at energy 11/2. | Grade&nbsp;B |
+| [PC&#8209;12473](problems/PC-012473-result/) | **Triangular billiard caustics.** Generic divergence of the canonical resonant correction for triangular billiard caustics. | Grade&nbsp;A |
+| [PC&#8209;8127](problems/PC-008127-solution/) | **Periodic wire-billiard trajectories.** At least two periodic wire-billiard trajectories per winding number. | Grade&nbsp;A |
 
 ## Life and interdisciplinary
 
@@ -266,6 +271,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
+| [PC&#8209;3495](problems/PC-003495-solution/) | **Optimal information in adaptive sensory nets.** Sensory populations with adaptive encoding share the sharp leading log<sub>2</sub> N information coefficient min{(1+β)/2, 1}, with a constant random-split cost. | Grade&nbsp;A |
 | [PC&#8209;4097](problems/PC-004097-detuning-activated-excitonic-coherence/) | **Coherence in light harvesting.** When energy detuning creates excitonic coherence, worked out channel by channel. | Grade&nbsp;B |
 
 ### Interdisciplinary
@@ -276,7 +282,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 | :--- | :--- | :--- |
 | [PC&#8209;90142](problems/PC-090142-truss-five-joints/) | **The best five-joint truss.** Its minimum volume is 43.5791, so the proposed target of 43.5449 is impossible. | Grade&nbsp;B |
 | [PC&#8209;6710](problems/PC-006710-river-envelope-inversion/) | **Reading uplift from rivers.** What river topography can and cannot reveal about past uplift and rainfall. | Grade&nbsp;B |
-| [PC&#8209;12977](problems/PC-012977-cirrus-window/) | **Seeding cirrus clouds.** The window of ice-nuclei doses that allows net cooling, which can be empty. | Grade&nbsp;C |
+| [PC&#8209;90191](problems/PC-090191-feedback-metric/) | **Stronger feedback converse.** A stronger feedback converse obtained by integrating the two-sign information metric. | Grade&nbsp;B |
 
 ## Repository layout
 

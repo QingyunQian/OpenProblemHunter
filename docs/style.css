@@ -217,7 +217,7 @@ details[open] .summary-close { display: inline; }
 
 footer {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 40px;
-  padding: 45svh var(--pad) 40px; color: var(--muted); font-size: 15px;
+  padding: clamp(96px, 22svh, 240px) var(--pad) 88px; color: var(--muted); font-size: 15px;
 }
 footer a { margin-left: 20px; color: var(--text); }
 footer a:first-child { margin-left: 0; }
@@ -246,6 +246,7 @@ footer a:hover { color: var(--green); }
   .menu-caret { flex-shrink: 0; }
   .field-drawer { left: 12px; right: 12px; top: calc(100% + 2px); width: auto; }
   .hero-top { flex-direction: column; gap: 14px; margin: -24px 0 auto; }
+  .byline { text-shadow: 0 1px 10px var(--bg), 0 0 22px var(--bg); }
   .share-wrap { align-self: flex-end; order: -1; }
   .share-btn { min-width: auto; padding: 8px 14px; font-size: 13.5px; }
   .formula { left: 50%; top: 12%; font-size: 22px; }
@@ -256,6 +257,7 @@ footer a:hover { color: var(--green); }
   .list a { grid-template-columns: 1fr auto; }
   .list div { grid-row: 2; grid-column: 1 / -1; }
   .back-to-top { right: 16px; bottom: 16px; width: 40px; height: 40px; }
+  footer { padding: 72px var(--pad) 76px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

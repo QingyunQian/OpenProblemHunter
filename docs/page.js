@@ -7,7 +7,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({
 
 document.getElementById('stats').innerHTML = [
   [total, 'accepted results'], [problems, 'problems'], [gradeA, 'grade A'], [fields.length, 'fields'],
-].map(([n, label]) => `<div><dt>${esc(label)}</dt><dd>${esc(n)}</dd></div>`).join('');
+].map(([n, label]) => `<div><dt>${esc(label)}</dt><dd>${esc(n.toLocaleString('en-US'))}</dd></div>`).join('');
 
 document.getElementById('nav').innerHTML = fields
   .map(f => `<a href="#${esc(f.key)}">${esc(f.nav)}</a>`).join('');
@@ -63,7 +63,7 @@ fieldsEl.addEventListener('click', e => {
   }
 });
 
-// Compact field menu (shown at <= 1240px) and back-to-top button.
+// Compact field menu (shown at <= 1320px) and back-to-top button.
 const menuToggle = document.getElementById('menu-toggle');
 const menuLabel = menuToggle.querySelector('.menu-label');
 const fieldDrawer = document.getElementById('field-drawer');
@@ -202,3 +202,4 @@ function renderMath() {
     delimiters: [{ left: '$', right: '$', display: false }], throwOnError: false,
   }));
 }
+renderMath();
