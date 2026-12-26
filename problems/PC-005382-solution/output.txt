@@ -1,0 +1,9 @@
+2 2.4 0.0002 slope 0.999706768 rate-error/a^2 -0.919112 volume-error/a^3 0.012651
+2 2.4 0.0001 slope 0.999858557 rate-error/a^2 -0.919712 volume-error/a^3 0.006425
+2 2.4 5e-05 slope 0.999896540 rate-error/a^2 -0.919865 volume-error/a^3 0.003237
+3 2.9 0.0002 slope 0.999659309 rate-error/a^2 -1.134585 volume-error/a^3 0.032431
+3 2.9 0.0001 slope 0.999846643 rate-error/a^2 -1.136056 volume-error/a^3 0.016563
+3 2.9 5e-05 slope 0.999893558 rate-error/a^2 -1.136435 volume-error/a^3 0.008370
+5 6.0 0.0002 slope 0.997938478 rate-error/a^2 -8.947583 volume-error/a^3 0.983647
+5 6.0 0.0001 slope 0.999414352 rate-error/a^2 -8.986013 volume-error/a^3 0.499230
+5 6.0 5e-05 slope 0.999785352 rate-error/a^2 -8.995859 volume-error/a^3 0.251338
