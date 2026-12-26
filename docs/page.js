@@ -5,11 +5,6 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[ch]);
 
-const badgeClass = status => status === 'Grade A' ? 'badge grade-a'
-  : status === 'Grade B' ? 'badge grade-b'
-  : status === 'Grade C' ? 'badge grade-c'
-  : 'badge grade-acc';
-
 document.getElementById('stats').innerHTML = [
   [total, 'accepted results'], [problems, 'problems'], [gradeA, 'grade A'], [fields.length, 'fields'],
 ].map(([n, label]) => `<div><dt>${esc(label)}</dt><dd>${esc(n)}</dd></div>`).join('');
@@ -24,10 +19,10 @@ const card = r => `
   <a class="card" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">
     <h3>${esc(r.title)}</h3>
     <p>${esc(r.text)}</p>
-    <div class="meta"><span>${esc(r.id)}</span><span class="${badgeClass(r.status)}">${esc(r.status)}</span></div>
+    <div class="meta"><span>${esc(r.id)}</span><span>${esc(r.status)}</span></div>
   </a>`;
 
-const row = r => `<li><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer"><span>${esc(r.id)}</span><div>${esc(r.text)}</div><span class="${badgeClass(r.status)}">${esc(r.status)}</span></a></li>`;
+const row = r => `<li><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer"><span>${esc(r.id)}</span><div>${esc(r.text)}</div><span>${esc(r.status)}</span></a></li>`;
 
 // Results arrive sorted by Physics Commons subfield; a heading opens each one.
 const rows = list => list.map((r, i) => (i && list[i - 1].sub === r.sub ? '' : `<li class="sub">${esc(r.sub)}</li>`) + row(r)).join('');
