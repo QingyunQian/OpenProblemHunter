@@ -1,0 +1,2 @@
+orientation 1 rank 4 norm^2 37979 encoded 37979/151920
+orientation -1 rank 4 norm^2 37979 encoded 37979/151920
