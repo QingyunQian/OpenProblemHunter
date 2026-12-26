@@ -1,0 +1,6 @@
+words 125 bijective projections 20
+minimum Hamming distance 4
+projection formula, full and traceless bounds: 1000 pairs passed
+rank lower bound 7500 basis dimension upper bound 3750 codimension lower bound 3750
+F4 words 64 orthogonal wheel cuts 20
+D=8 projection codimension at least 48
