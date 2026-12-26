@@ -1,0 +1,38 @@
+post integral max difference 2.6e-11
+Ward test passed across 72 settings
+Active scaling and vertex checks passed
+q        +++           +--           -++           ---
+  1e-08      0.138684      0.098401      0.138684      0.098401
+ 0.0003      0.139709     0.0973398      0.137653       0.09946
+  0.001      0.172842     0.0622561      0.104764      0.134815
+  0.003      0.988752     -0.789279     -0.692602       1.00888
+   0.01       12.6035      -12.2305       -14.904       17.5565
+   0.02       10.9053      -9.77532      -42.0345       53.2722
+   0.03       6.48471      -5.31161       -871602  -1.26598e+06
+   0.04        4.3705      -3.26413       21.2882      -32.3469
+   0.05       3.21023      -2.18261       8.19592      -13.4679
+   0.08       1.69459     -0.861519         1.833      -3.79803
+    0.1       1.27172     -0.529125      0.980193      -2.34727
+   0.15       0.79831     -0.197473      0.334179      -1.10042
+Ward       0.138684      0.098401      0.138684      0.098401
+Two short-scale impulse phases, pointwise intensity check passed
+helicities (1, 1, 1) limiting ratio 2.8332601
+  5e-03 ratio  2.8531089  |error| 0.0198  max transfer error 0.0163
+  5e-04 ratio  2.8351991  |error| 0.00194  max transfer error 0.00173
+  5e-05 ratio  2.8334518  |error| 0.000192  max transfer error 0.000177
+  5e-06 ratio  2.8332791  |error| 1.91e-05  max transfer error 1.79e-05
+helicities (-1, 1, 1) limiting ratio -5.4010430
+  5e-03 ratio -5.4049748  |error| 0.00393  max transfer error 0.0163
+  5e-04 ratio -5.4014434  |error| 0.0004  max transfer error 0.00173
+  5e-05 ratio -5.4010829  |error| 3.99e-05  max transfer error 0.000177
+  5e-06 ratio -5.4010470  |error| 3.97e-06  max transfer error 1.79e-05
+helicities (1, -1, -1) limiting ratio -1.7005505
+  5e-03 ratio -1.6951891  |error| 0.00536  max transfer error 0.057
+  5e-04 ratio -1.7000033  |error| 0.000547  max transfer error 0.00563
+  5e-05 ratio -1.7004952  |error| 5.53e-05  max transfer error 0.000559
+  5e-06 ratio -1.7005449  |error| 5.55e-06  max transfer error 5.57e-05
+helicities (1, -1, 1) limiting ratio -0.0030091
+  5e-03 ratio -0.0032015  |error| 0.000192  max transfer error 0.0532
+  5e-04 ratio -0.0030280  |error| 1.89e-05  max transfer error 0.00527
+  5e-05 ratio -0.0030110  |error| 1.88e-06  max transfer error 0.000523
+  5e-06 ratio -0.0030093  |error| 1.88e-07  max transfer error 5.22e-05
