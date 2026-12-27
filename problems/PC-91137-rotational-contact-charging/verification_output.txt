@@ -1,0 +1,57 @@
+=== PC-91137 Independent Verification Suite ===
+
+[Test 1] Analytic identities & spherical-cap overlap geometry
+  2*int_0^2 x L(x) dx = 1.000000000000000 (err=1.11e-16)
+  t=0.25: H(t)=0.0150835643, H'(t)=0.1236713677, fd_err=1.71e-12
+  t=0.50: H(t)=0.0634672701, H'(t)=0.2669409740, fd_err=2.90e-12
+  t=1.00: H(t)=0.2824261948, H'(t)=0.6271660258, fd_err=3.17e-11
+  t=2.00: H(t)=1.4315164036, H'(t)=1.7947953375, fd_err=8.51e-11
+  Telescoping identity sum_{l=1}^L (2l+1)/(l(l+1))^2 = 1 - 1/(L+1)^2: PASS
+  IBP identity (4/pi) int_(x0/2)^1 s arccos(x0/(2s)) ds = L(x0): max_err=6.66e-16
+  h=0.100: max |sigma(C_u cap C_v)/m - L(x0)| = 1.383e-03
+  h=0.020: max |sigma(C_u cap C_v)/m - L(x0)| = 5.496e-05
+  h=0.005: max |sigma(C_u cap C_v)/m - L(x0)| = 3.434e-06
+  [PASS] Test 1
+
+[Test 2] Spherical harmonic, cap-eigenvalue, and spectral-sum lemmas
+  Cap eigenvalue bound 0 <= 1 - mu_ell(h) <= (1/2) lambda_ell h^2: PASS
+  Gradient addition formula sum |nabla phi_j|^2 = (2l+1) l(l+1): PASS
+  Exact heat-kernel moments E[1-cos th] ~ 2kh, E[(1-cos th)^2] ~ 8(kh)^2: PASS
+  Spectral sum S_1 normalized ratios across h=[0.02,0.005,0.001]: [0.6283, 0.7078, 0.7667]
+  Spectral sum S_2 normalized ratios across h=[0.02,0.005,0.001]: [0.9086, 0.9702, 0.9924]
+  Spectral sum S_3 normalized ratios across h=[0.02,0.005,0.001]: [0.7707, 0.8928, 0.9611]
+  Spectral sum S_4 normalized ratios across h=[0.02,0.005,0.001]: [1.7053, 1.8835, 1.9858]
+  Spectral sum S_5 normalized ratios across h=[0.02,0.005,0.001]: [0.713, 0.7136, 0.7137]
+  Spectral sum S_6 normalized ratios across h=[0.02,0.005,0.001]: [1.8641, 1.9878, 2.0563]
+  Local regularity bounds |K_h(d)-K_h(0)| <= [1.0001, 1.0, 1.0], |PRS_h(d)-PRS_h(0)| <= [0.6317, 0.6416, 0.6443]
+  [PASS] Test 2
+
+[Test 3] Uniform first-order r-cap spectral perturbation (1 <= r <= 4, Lemma 2.4)
+  h=1/32, r=1 caps: |u_K-M|/(h^3 A_h)=0.7262, ||g_K||^2/h^2=0.8108, |q_lead-e^(-nM)|/(h A_h)=0.2777
+  h=1/32, r=4 caps: |u_K-M|/(h^3 A_h)=2.0157, ||g_K||^2/h^2=1.8922, |q_lead-e^(-nM)|/(h A_h)=0.0411
+  h=1/64, r=1 caps: |u_K-M|/(h^3 A_h)=0.7824, ||g_K||^2/h^2=0.8806, |q_lead-e^(-nM)|/(h A_h)=0.2955
+  h=1/64, r=4 caps: |u_K-M|/(h^3 A_h)=2.2782, ||g_K||^2/h^2=1.9443, |q_lead-e^(-nM)|/(h A_h)=0.0452
+  [PASS] Test 3
+
+[Test 4] Exact discrete algebraic identities (Sections 3 & 5)
+  One-step recursion err   = 2.29e-16
+  Doob-Meyer identity err  = 8.88e-16
+  A = A_tilde+I+II err     = 4.88e-15
+  Poisson telescoping err  = 1.49e-13
+  Deterministic degree-summed QV identity sum_m phi_m(x)^2 = 2l+1 on S^2: PASS
+  [PASS] Test 4
+
+[Test 5] Direct S^2 rotational-diffusion joint law & negative controls
+  Rotational step dot product = 0.920004 (exact 0.920044)
+  Var(Y_h(1))            = 1.7078 (asymptotic limit H(1)+2 = 2.2824)
+  Var(R_h^(3)(1))        = 0.3668 (asymptotic limit H(1)+2/16 = 0.4074)
+  Var(R_h^(3)(1/2))      = 0.0968 (asymptotic limit H(1/2)+0.5/16 = 0.0947)
+  Cov(R_h^(3)(1/2),R(1)) = 0.1049 (orthogonal increments => ~Var(R(1/2))=0.0968)
+  4th cumulant k4(Y(1))  = 3.9648 (strongly non-Gaussian!)
+  4th cumulant k4(R^(3)) = -0.1337 (collapses near 0 => Gaussian residual!)
+  Negative control (shuffled/decoupled modes): Var = 3.5904 >> 0.3668
+  Negative control (wrong sign Y+Q):           Var = 6.6585 >> 0.3668
+  Negative control (iid contacts): Var(Y_iid(1)) = 0.2904 (limit H(1)=0.2824), k4=0.0143, dot=-0.00048
+  [PASS] Test 5
+
+ALL 5 VERIFICATION SUITES PASSED in 11.47s.
