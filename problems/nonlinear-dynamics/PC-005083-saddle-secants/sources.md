@@ -1,0 +1,8 @@
+# Sources and scope
+
+- [Physics Commons PC-5083](https://openrsi.foundation/openrsi-physics/#commons/p/PC-5083), official founding record. GitHub all-state query including this number returned no match.
+- [Sweet and Ott, Fractal Dimension of Higher-Dimensional Chaotic Repellors](https://arxiv.org/pdf/nlin/0003014), rationale for perturbation tests and the difference between stable and unstable survivors.
+- [Dimension of Planar Non-conformal Attractors with Triangular Derivative Matrices](https://link.springer.com/article/10.1007/s00220-024-05131-2), related almost-everywhere transversality results for triangular systems.
+- [Typical dimension and absolute continuity for classes of dynamically defined measures, Part II](https://impan.pl/en/publishing-house/banach-center-publications/all/131/0/116391/typical-dimension-and-absolute-continuity-for-classes-of-dynamically-defined-measures-part-ii-exposition-and-extensions), parameter-dependent symbolic probabilities in one dimension.
+
+Here both off-diagonal derivatives are allowed in nonlinear planar branches. The initial survivor law is obtained via the transfer operator, and the proof controls the changing symbolic probabilities at finite resolution and uses the actual secants. This is different from the terminal law of a saddle whose forward contractions act affinely in the fibers. Standard inputs are Schauder's fixed point theorem and the multiplicative ergodic theorem. Partial result for a class with two expanding coordinates. Run `python3 -I verify.py` for rational cone and matrix-product checks. The tests do not establish a global perturbation threshold for a specific nonlinear map.
