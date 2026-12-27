@@ -1,0 +1,50 @@
+==============================================================================
+VERIFICATION SUITE FOR PC-14472 (PC-014472)
+Refuting agreement-only soundness of the hidden-parity concordant circuit
+==============================================================================
+
+[TEST 1] Exact algebraic factorization B_t = L_u^dag (I x W) CCZ L_u
+  W == CZ (H x H) max entrywise error: 0.00e+00
+  All 7 nonzero u in F_2^3: max ||B_t - L_u^dag (I x W) CCZ L_u||_max = 0.00e+00
+  All 7 nonzero gamma in F_2^3: CCZ X^gamma CCZ = X^gamma D_gamma has exact support gamma^perp,
+  4 coefficients of modulus 1/2, and product of signs = -1. [PASS]
+
+[TEST 2] Exhaustive M_1^(i) spectral-gap theorem (all 7 u x 168 K x 3 qubits = 3,528 cases)
+  Max off-diagonal entry across 3,528 cases: 6.11e-49
+  Exact sharp minimum spectral gap (lambda_z - max(lambda_x, lambda_y)): 0.500000 (max: 0.666667)
+  Distinct exact diagonal spectra (7): [(0.5, 1.0, 1.5), (0.666667, 0.833333, 1.5), (0.833333, 0.666667, 1.5), (0.833333, 0.833333, 1.333333), (0.833333, 1.166667, 1.666667), (1.0, 0.5, 1.5), (1.166667, 0.833333, 1.666667)]
+  SO(3) covariance + U(2)^3 & shift c_t invariance (100 random trials): max err = 9.10e-15 [PASS]
+
+[TEST 3] Exhaustive sector-parity identification (all 7 u x 168 K = 1,176 pairs)
+  All 1,176 pairs (u, K_t): K_t B_t Z^v B_t^dag K_t^dag is ALWAYS a single Pauli product,
+  and is a pure Z-Pauli (matching (K_t^-1)^T u) IF AND ONLY IF v == u. [PASS]
+
+[TEST 4] Exact statevector honest quantum device vs classical decompiling server
+  n=6, L=24, |U|=0: A_true=0.898828, A_sv=0.898828, A_classical=0.898828, TV(p_tilde_cl, p_lam)=2.50e-16, max|m2_diff|=1.46e-15 [PASS]
+    MC acceptance (R=500, tau=2.0, 200 runs): honest=0.960, classical_iid=0.965, classical_greedy=1.000, uniform=0.000, echo=0.000
+    Weighted collision Z_w/sigma_Z: honest mean=-0.074 (std=0.928), classical_iid mean=+0.076 (std=1.086)
+  n=8, L=32, |U|=0: A_true=0.872666, A_sv=0.872666, A_classical=0.872666, TV(p_tilde_cl, p_lam)=1.64e-15, max|m2_diff|=4.44e-16 [PASS]
+    MC acceptance (R=500, tau=2.0, 200 runs): honest=0.955, classical_iid=0.965, classical_greedy=1.000, uniform=0.000, echo=0.000
+    Weighted collision Z_w/sigma_Z: honest mean=-0.009 (std=0.989), classical_iid mean=-0.135 (std=0.921)
+  n=8, L=24, |U|=2: A_true=0.890956, A_sv=0.890956, A_classical=0.890956, TV(p_tilde_cl, p_lam)=3.30e-16, max|m2_diff|=3.00e-16 [PASS]
+    MC acceptance (R=500, tau=2.0, 200 runs): honest=0.950, classical_iid=0.970, classical_greedy=N/A(|U|>0), uniform=0.000, echo=0.000
+    Weighted collision Z_w/sigma_Z: honest mean=-0.054 (std=1.001), classical_iid mean=+0.108 (std=1.064)
+
+[TEST 5] Large-n scaling, edge cases, and finite-precision noise robustness
+  n=  6, L= 24, w=exact3, |U|= 0, noise=0e+00: exact_bits=True, A_T_err=3.33e-16, gap=0.5000, score_gap=0.7499, time=0.036s [PASS]
+  n= 10, L= 40, w=half  , |U|= 0, noise=0e+00: exact_bits=True, A_T_err=3.33e-16, gap=0.5000, score_gap=0.8056, time=0.060s [PASS]
+  n= 20, L= 80, w=ge3   , |U|= 0, noise=0e+00: exact_bits=True, A_T_err=1.22e-15, gap=0.5000, score_gap=0.8247, time=0.123s [PASS]
+  n= 20, L= 30, w=ge3   , |U|= 6, noise=0e+00: exact_bits=True, A_T_err=7.77e-16, gap=0.5000, score_gap=0.8492, time=0.047s [PASS]
+  n= 50, L=200, w=half  , |U|= 0, noise=0e+00: exact_bits=True, A_T_err=6.66e-16, gap=0.5000, score_gap=0.8822, time=0.304s [PASS]
+  n=100, L=400, w=ge3   , |U|= 0, noise=0e+00: exact_bits=True, A_T_err=1.67e-15, gap=0.5000, score_gap=0.9206, time=0.590s [PASS]
+  n=100, L=200, w=half  , |U|=20, noise=0e+00: exact_bits=True, A_T_err=0.00e+00, gap=0.5000, score_gap=0.9205, time=0.303s [PASS]
+  n= 20, L= 80, w=ge3   , |U|= 0, noise=1e-06: exact_bits=True, A_T_err=4.17e-07, gap=0.5000, score_gap=0.8222, time=0.115s [PASS]
+  n= 20, L= 80, w=ge3   , |U|= 0, noise=1e-04: exact_bits=True, A_T_err=2.27e-05, gap=0.5000, score_gap=0.8205, time=0.113s [PASS]
+
+[TEST 6] Negative control: Haar-random 3-qubit gates in U(8)
+  50 random U(8) gates: min product-defect (sigma_2/sigma_1) = 0.6625 (vs 0.0000 for concordant gates),
+  mean M_1 spectral gap = 0.0234, max = 0.0987 (vs universal >= 0.5000). [PASS]
+
+==============================================================================
+ALL 6 VERIFICATION SUITES PASSED SUCCESSFULLY in 8.65s!
+==============================================================================
