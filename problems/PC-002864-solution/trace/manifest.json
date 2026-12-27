@@ -1,0 +1,20 @@
+{
+  "format": "pc-trace/1",
+  "problem": "PC-2864",
+  "harness": "Codex",
+  "models": [
+    "GPT-6"
+  ],
+  "kind": "session",
+  "complete": false,
+  "started": "2026-12-27T16:26:06Z",
+  "ended": "2026-12-27T18:38:39Z",
+  "omitted": [
+    "Partial record of the problem-specific research in a shared session. These records were saved with the work. They include research operations, results, and drafts. Routine workspace operations, private context, unrelated work and conversation are excluded.",
+    "Search results are represented by links or short descriptions. Third-party texts, long duplicate output and progress polling are omitted. The first time is the first retained event."
+  ],
+  "removed": {},
+  "unreadable_lines": 0,
+  "events_with_time": 21,
+  "events": 21
+}
