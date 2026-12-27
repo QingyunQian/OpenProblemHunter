@@ -1,0 +1,4 @@
+time, truncated energy, tail cap, full bound 0.07 0.03465593307367054 0.0006366197723675814 0.8
+time, truncated energy, tail cap, full bound 0.6 0.2859125080967243 0.0006366197723675814 0.8
+time, truncated energy, tail cap, full bound 4.1 0.27796354042897836 0.0006366197723675814 0.8
+mark normalization and unresolved posterior passed

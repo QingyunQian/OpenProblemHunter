@@ -1,0 +1,21 @@
+# PC-7964 · A marked-loss field model with exact interacting histories in one spatial dimension
+
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+
+[Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-7964) · [Derivation](proof.md) · [Work log](log.md) · [Selected research record](trace/README.md)
+
+Timelike record carriers coupled to a massive scalar admit a Weyl representation of the interacting flash instrument. The model has a stable joint vacuum, a finite ensemble energy-rate estimate and Born selection of redundantly written spatial records.
+
+The interacting history, foliation, causality and ultraviolet questions for a dimensionally restricted medium model.
+
+One spatial dimension only, with a nonstandard material field outside the usual spectrum condition. Selection needs written records and consumes carriers. The unmodified energy estimate fails in three spatial dimensions.
+
+## Reproduction
+
+Run `python3 verify.py` from this directory. See [output](trace/check.txt) and [verification notes](checks.md).
+
+Python 3, NumPy and SciPy for checks.
+
+## References
+
+[No-go theorem for standard fields](https://arxiv.org/abs/1709.03219), [multi-particle flashes](https://arxiv.org/abs/2002.00482), [dynamical subtraction proposal](https://arxiv.org/abs/2610.10980).
