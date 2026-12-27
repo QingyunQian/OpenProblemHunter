@@ -1,0 +1,7 @@
+control 9 15 14 nodes 3634 logicals 0
+control 9 15 16 nodes 21103 logicals 1
+control 18 30 22 nodes 117772 logicals 0
+common prefix 4438 frontier 10530 prefix SHA256 80c5aa9b6670e05042ed8b3ce3cbe9a1fa60468660e664f567b03b074c10f379
+prefix counts {'checked': 4438, 'splits': 4317, 'symmetry': 75, 'empty': 4, 'packing': 0, 'zero_syndrome': 0, 'logicals': 0, 'frontier': 10530, 'dual': 3, 'weighted': 39}
+distinct tree nodes {'checked': 117772, 'splits': 32033, 'symmetry': 2449, 'empty': 89, 'packing': 34740, 'zero_syndrome': 1, 'logicals': 0, 'frontier': 10530, 'dual': 816, 'weighted': 47644}
+truncation, extension and changed root rejected

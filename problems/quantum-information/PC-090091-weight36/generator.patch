@@ -1,0 +1,72 @@
+--- generator.cc
++++ produce.cc
+@@ -0,0 +1 @@
++#define VARIANT 2
+@@ -34 +35 @@
+-unsigned marks[MX],seq;
++unsigned marks[MX],seq; int owner[MX];
+@@ -63 +64 @@
+-     auto [x,y]=other[r][b];marks[x]=seq+((marks[x]>=seq)|(act[x]>>6));
++     auto [x,y]=other[r][b];owner[x]=owner[y]=r;marks[x]=seq+((marks[x]>=seq)|(act[x]>>6));
+@@ -88,0 +90,29 @@
++
++#if VARIANT==1 || VARIANT==2
++ if(!need)return true;
++ int weight=0;
++ for(int i=0;i<p;i++){
++  int r=list[i];
++  int d=10000;
++  FOR_BIT(avail[r],b){
++   auto [x,y]=other[r][b];
++   int c=(marks[x]==seq)+(marks[y]==seq);
++   if(2*c>=d) continue;
++   int cost=0;
++   for(int k:{x,y}) if(marks[k]==seq){
++    int h=0;
++    FOR_BIT(avail[k],l){
++      auto [u,v]=other[k][l];
++      if(u==r||v==r)continue;
++      int a=marks[u]==seq&&owner[u]!=r,b=marks[v]==seq&&owner[v]!=r; h=max(h,1+a+b-(a&&b&&owner[u]==owner[v]));
++      if(h==3)break;
++    }
++    cost+=h?6/h:10000;
++   }
++   d=min(d,cost);
++   if(!d)break;
++  }
++  weight+=d;
++  if(weight>6*e)return false;
++ }
++#endif
+@@ -107,0 +138 @@
++int part,nparts,frontier;
+@@ -109 +140,2 @@
+- nodes++;
++ if(depth==8 && frontier++%nparts!=part)return;
++ ++nodes;
+@@ -136,0 +169,21 @@
++
++#if VARIANT==2 || VARIANT==3
++ for(int u:stabq[q]){
++  if(cnt[u]==3 || nU[u]==2){
++    for(int l=0;l<6;l++){
++      int c=stab[u][l];
++      if(c==q)continue;
++      if(cnt[u]<3 && c>=h)continue;
++      for(int v:stabq[c]) if(u!=v && (cnt[u]+cnt[v]==6 || (cnt[u]+cnt[v]==5 && c<h && nU[u]+nU[v]>=3))){
++        bool present=false;
++        for(int i=0;i<depth;i++)if(sel[i]==c)present=true;
++        if(!present){
++          emit(0);
++          for(int g:stabq[q]){--cnt[g];if(q<h)--nU[g];}
++          goto done;
++        }
++      }
++    }
++  }
++ }
++#endif
+@@ -163 +216,2 @@
+- if(argc!=2)return 3;
++ if(argc!=4)return 3;
++ part=atoi(argv[2]);nparts=atoi(argv[3]); if(part<0||part>=nparts)return 3;
