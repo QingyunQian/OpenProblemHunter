@@ -1,0 +1,6 @@
+lambda, J0, J2, curvature, errors 0.0 -0.06574867 0.09259581 -0.0121761 [9.1272e-06, 2.2829e-06, 5.708e-07]
+lambda, J0, J2, curvature, errors 0.5 -0.06574867 -0.0090408 0.00118884 [2.4341e-06, 6.088e-07, 1.522e-07]
+lambda, J0, J2, curvature, errors 1.0 -0.06574867 -0.11067741 0.01455379 [5.7416e-06, 1.4352e-06, 3.588e-07]
+positive, negative, target, exact-bound estimate 1.0 2.0 1.0 0.937531526
+positive, negative, target, exact-bound estimate 0.0 2.0 1.0 1.732050808
+positive, negative, target, exact-bound estimate 1.0 0.0 4.0 1.0
