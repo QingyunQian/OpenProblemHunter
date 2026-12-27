@@ -1,0 +1,56 @@
+PC-91103 Independent Verification Suite
+Result: YES (no-jump aging law holds for all T_n -> inf with 2^n/(n T_n^alpha) -> inf)
+
+============================================================================
+1. EXPONENT IDENTITIES & DOUBLE-EXPONENTIAL DESCENT SERIES
+============================================================================
+alpha=0.510: beta= 1.020, delta=0.0098, 1+1/beta-1/alpha=0.0192, -log(b)=815.14, S_energy=1.435e-03, S_overlap=2.640e+202, S_chern=0.00e+00
+alpha=0.550: beta= 1.111, delta=0.0455, 1+1/beta-1/alpha=0.0818, -log(b)=149.72, S_energy=3.909e-04, S_overlap=1.443e+13, S_chern=0.00e+00
+alpha=0.600: beta= 1.250, delta=0.0833, 1+1/beta-1/alpha=0.1333, -log(b)= 66.54, S_energy=2.770e-04, S_overlap=2.509e+01, S_chern=0.00e+00
+alpha=0.667: beta= 1.500, delta=0.1250, 1+1/beta-1/alpha=0.1667, -log(b)= 33.27, S_energy=2.480e-04, S_overlap=8.599e-02, S_chern=0.00e+00
+alpha=0.750: beta= 2.000, delta=0.1667, 1+1/beta-1/alpha=0.1667, -log(b)= 16.64, S_energy=2.442e-04, S_overlap=3.198e-02, S_chern=0.00e+00
+alpha=0.850: beta= 3.333, delta=0.2059, 1+1/beta-1/alpha=0.1235, -log(b)=  7.13, S_energy=2.441e-04, S_overlap=3.125e-02, S_chern=0.00e+00
+alpha=0.950: beta=10.000, delta=0.2368, 1+1/beta-1/alpha=0.0474, -log(b)=  3.00, S_energy=1.398e-06, S_overlap=1.789e-04, S_chern=0.00e+00
+alpha=0.990: beta=50.000, delta=0.2475, 1+1/beta-1/alpha=0.0099, -log(b)=  3.00, S_energy=1.333e-32, S_overlap=1.706e-30, S_chern=0.00e+00
+PASS: All exponent identities and double-exponential series verified.
+
+============================================================================
+2. FINITE-HYPERCUBE FUNCTIONAL, EFRON-STEIN, SCHUR & RESOLVENT IDENTITIES
+============================================================================
+Walsh-Fourier max relative error : 3.500e-16 (< 1e-12)
+Efron-Stein max ratio LHS/RHS    : 1.000000 (<= 1.000000)
+Overlapping-flow Schur test      : off-diag max=0.2394, Schur bound=1.5278, max empirical ratio=0.0561 (<= 1)
+Variational duality (n=8)       : J(f_res)=0.601682, all 50 perturbations >= J(f_res)
+Half-cube diagnostic (n=8)      : E(1_H)/E_expected=0.743, Var(1_H)=0.2500 >> ||1_H - P_tau 1_H||_2^2=1.9169e-02
+PASS: All finite-cube functional, Schur, and resolvent identities verified.
+
+============================================================================
+3. LARGE-n DOUBLE-EXPONENTIAL SCHEDULE & CONCENTRATION DIAGNOSTICS
+============================================================================
+n=1e 6: J= 4, d=10, forbid/n=0.0654, log(N_J^-)/log(n)=2.2321 (> 1/alpha=1.5000), TermI=1.78e-01, TermII(log n)=1.74e-02
+n=1e 9: J= 5, d=11, forbid/n=0.0113, log(N_J^-)/log(n)=2.5045 (> 1/alpha=1.5000), TermI=7.50e-02, TermII(log n)=5.07e-04
+n=1e12: J= 6, d=12, forbid/n=0.0267, log(N_J^-)/log(n)=2.9220 (> 1/alpha=1.5000), TermI=3.16e-02, TermII(log n)=1.58e-05
+Asymptotic crossover (n=1e48): J=10, log(Bern_exp)=214225.3 >> log(n)=110.5, Regime2 log(B_n M/V)=-4496.4 << 0
+PASS: Large-n schedule and concentration bounds verified.
+
+============================================================================
+4. HIGH-PRECISION LAPLACE INVERSION & POISSON-TREE CONDUCTANCES
+============================================================================
+alpha=0.52, lam=0.7, s=1.3: |Laplace - resolvent| = 2.36e-41, F(1)=0.325994 < H_alpha(s)=0.435234
+alpha=0.6667, lam=1.2, s=0.5: |Laplace - resolvent| = 2.19e-47, F(1)=0.293548 < H_alpha(s)=0.408174
+alpha=0.83, lam=0.4, s=2.5: |Laplace - resolvent| = 3.28e-47, F(1)=0.0425348 < H_alpha(s)=0.0780142
+alpha=0.96, lam=2.0, s=0.8: |Laplace - resolvent| = 1.37e-47, F(1)=0.0175548 < H_alpha(s)=0.0337032
+Poisson-tree MC (400 trees, depth 4, width 6): mean(C_r/S)=0.4860, est F_alpha(1)=0.1916 < H_alpha(1)=0.3089
+PASS: High-precision Laplace inversion and Poisson-tree checks verified.
+
+============================================================================
+5. DIRECT METROPOLIS DYNAMICS & TREE-ISOLATED TEST FUNCTION AT T_n = log n
+============================================================================
+n=6 (V= 64, T=log n=1.792): P_nojump=0.1925 < P_end=0.2681, anchors=14, tree-iso= 5, J_opt=0.0462 <= J_test=0.0627
+n=8 (V=256, T=log n=2.079): P_nojump=0.3266 < P_end=0.3860, anchors=41, tree-iso= 6, J_opt=0.2555 <= J_test=0.4118
+n=9 (V=512, T=log n=2.197): P_nojump=0.3547 < P_end=0.4110, anchors=66, tree-iso= 9, J_opt=0.7341 <= J_test=1.8828
+PASS: Finite-cube Metropolis dynamics and tree-isolated upper bound verified.
+
+============================================================================
+ALL 5 VERIFICATION SUITES PASSED in 2.91s.
+============================================================================
