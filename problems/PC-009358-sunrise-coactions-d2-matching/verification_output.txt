@@ -1,0 +1,99 @@
+==========================================================================
+PC-009358 Full Independent Verification Suite
+Matching the Equal-Mass Sunrise Coactions at D = 2
+==========================================================================
+
+=== TEST 1: Exact Symbolic Canonical ODE, Sunrise ODE & Equivariant Gauge ===
+  [PASS] Canonical connection transforms by cocycle Z_tilde(tau, eps)
+  [PASS] Equivariant cocycle Z_eqv(eps) is tau-independent SL_2 representation
+  [PASS] Z_eqv(Gamma_1 Gamma_2) = Z_eqv(Gamma_1) Z_eqv(Gamma_2)
+  [PASS] Reality condition conj(Z_eqv(-eps)) = Z_eqv(eps) holds identically
+  [PASS] Equivariant connection satisfies A_eqv(Gamma.tau) d(Gamma.tau) = Z_eqv A_eqv(tau) dtau Z_eqv^{-1}
+  [PASS] Exact D = 2 - 2*eps inhomogeneous sunrise ODE matches and is independent of psi1, psi1'
+
+=== TEST 2: Exact 2-Isogeny Between Tapuskovic Curve E_FP and Maximal-Cut Curve E_MC ===
+  [PASS] Exact j-invariant j_FP(x) verified
+  [PASS] Exact j-invariant j_MC(x) verified
+  [PASS] Level-2 modular polynomial Phi_2(j_FP(x), j_MC(x)) == 0 identically in Q(x)
+  [PASS] Hauptmodul x(tau_MC) = 1/4 to 4.379e-46
+  [PASS] j(tau_MC) == j_MC(1/4) (rel err 2.396e-45)
+  [PASS] j(2*tau_MC) == j_FP(1/4) (rel err 7.276e-46)
+  [PASS] E_FP fundamental period omega_1^FP = 2*w_arc1 = psi1 (diff 1.274e-23)
+  [PASS] E_FP fundamental period omega_2^FP = 4i*w_arc2 = 2*psi2 (diff 3.242e-24)
+
+=== TEST 3: Direct Feynman Integrals, Legendre Relation & Tapuskovic Period Matrix ===
+  [PASS] S_0(0) = (4/sqrt(3))*Cl_2(pi/3) (diff 0.0)
+  [PASS] Direct Feynman integral I_G = S_0(0.25) matches Eichler series (diff 1.752e-45)
+  [PASS] Direct subdivided integral -I_{G_s(e1)} = D_0(0.25) = (S_0 + x S_0')/3 (diff 7.006e-46)
+  [PASS] Direct Feynman integral I_G = S_0(-0.5) matches Eichler series (diff 7.007e-46)
+  [PASS] Direct subdivided integral -I_{G_s(e1)} = D_0(-0.5) = (S_0 + x S_0')/3 (diff 1.752e-46)
+
+=== TEST 4: Exact D = 2 - 2*eps Baikov Maximal Cuts & M(eps)*Q(eps) Factorization ===
+  [PASS] Baikov maximal cut C1 [z3, 0] -> psi2/(2i) satisfies exact D=2-2*eps homogeneous ODE (|res|=9.183e-30)
+  [PASS] Baikov maximal cut C2 [z2, z3] -> psi1/2 satisfies exact D=2-2*eps homogeneous ODE (|res|=2.281e-30)
+  [PASS] Exact C2 x->0 asymptotic 3^{-e}*Gamma(1-2e)/Gamma(1-e)^2 matches
+  [PASS] Exact C1 x->0 two-region asymptotic matches
+  [PASS] T(e) coeff of e^0 == 1
+  [PASS] T(e) coeff of e^1 == 0 (no off-diagonal M_1 mixing!)
+  [PASS] T(e) coeff of e^2 == -pi^2/3 (pure pi^2 in Q(e), zero M_2!)
+  [PASS] T(e) coeff of e^3 == -6*zeta(3) (off-diagonal M^{mc} starts at O(eps^3)!)
+  [PASS] Finite-x O(eps) maximal cut matches -log(3) - I_reg(f2; q) (diff 5.053e-24)
+  [PASS] m_{10}^{(2)} = (3/4)*(Li_2(r_3)-Li_2(r_3^{-1})) = i*Cl_2(pi/3)
+  [PASS] Single-valued Bloch-Wigner constant m_{10}^{sv,(2)} = 2i*Cl_2(pi/3) != 0
+
+=== TEST 5: Symbolic Verification of lim_{eps->0} D(eps)^{-1} P^{sv}(tau, eps) D(eps) ===
+  [PASS] Scaling matrix D(eps) = diag(4, (2*pi*i*eps)^2, 2*pi*i*eps) satisfies conj(D(-eps)) = D(eps)
+  [PASS] lim_{eps->0} D(eps)^{-1} P^{sv}(tau, eps) D(eps) is EXACT and completely independent of f2, f4, log 3, zeta_3, and log(m^2/mu^2)
+
+=== TEST 6: Master Conjugation Identity at 5 Generic Kinematic Points (45-Digit) ===
+  [PASS] [Euclidean x = -1/2] Legendre err=5.255e-46
+  [PASS] [Euclidean x = -1/2] Unipotent basis dictionary err=1.204e-46
+  [PASS] [Euclidean x = -1/2] Master Conjugation Identity max err=2.803e-45
+  [PASS] [Euclidean x = -1/2] Explicit s(I_{G,G\e3}^{dr}) & s(I_{Gs,G\e3}^{dr}) err=2.803e-45
+  [PASS] [Euclidean x = -1/2] Reductive GL_2 discrepancy strictly nonzero: |disc|=6.2323068
+  [PASS] [Sub-threshold x = 1/4] Legendre err=1.314e-45
+  [PASS] [Sub-threshold x = 1/4] Unipotent basis dictionary err=6.569e-47
+  [PASS] [Sub-threshold x = 1/4] Master Conjugation Identity max err=2.803e-45
+  [PASS] [Sub-threshold x = 1/4] Explicit s(I_{G,G\e3}^{dr}) & s(I_{Gs,G\e3}^{dr}) err=2.452e-45
+  [PASS] [Sub-threshold x = 1/4] Reductive GL_2 discrepancy strictly nonzero: |disc|=3.4222753
+  [PASS] [Sub-threshold x = 1/2] Legendre err=1.401e-45
+  [PASS] [Sub-threshold x = 1/2] Unipotent basis dictionary err=1.533e-46
+  [PASS] [Sub-threshold x = 1/2] Master Conjugation Identity max err=3.153e-45
+  [PASS] [Sub-threshold x = 1/2] Explicit s(I_{G,G\e3}^{dr}) & s(I_{Gs,G\e3}^{dr}) err=3.153e-45
+  [PASS] [Sub-threshold x = 1/2] Reductive GL_2 discrepancy strictly nonzero: |disc|=2.4289239
+  [PASS] [Generic complex x = 1/4 + 3i/10] Legendre err=1.958e-46
+  [PASS] [Generic complex x = 1/4 + 3i/10] Unipotent basis dictionary err=3.192e-47
+  [PASS] [Generic complex x = 1/4 + 3i/10] Master Conjugation Identity max err=1.401e-45
+  [PASS] [Generic complex x = 1/4 + 3i/10] Explicit s(I_{G,G\e3}^{dr}) & s(I_{Gs,G\e3}^{dr}) err=1.108e-45
+  [PASS] [Generic complex x = 1/4 + 3i/10] Reductive GL_2 discrepancy strictly nonzero: |disc|=3.9497012
+  [PASS] [Generic complex x = -1/3 + i/2] Legendre err=3.898e-46
+  [PASS] [Generic complex x = -1/3 + i/2] Unipotent basis dictionary err=1.033e-46
+  [PASS] [Generic complex x = -1/3 + i/2] Master Conjugation Identity max err=1.982e-45
+  [PASS] [Generic complex x = -1/3 + i/2] Explicit s(I_{G,G\e3}^{dr}) & s(I_{Gs,G\e3}^{dr}) err=1.982e-45
+  [PASS] [Generic complex x = -1/3 + i/2] Reductive GL_2 discrepancy strictly nonzero: |disc|=5.9478359
+
+=== TEST 7: Gamma_1(6) Equivariance vs Invariance & Critical 2*pi*i Normalization ===
+  [PASS] T (cusp i*inf): exact holomorphic cocycle shift = (0.0*(2pi*i), 0.0)
+  [PASS] T (cusp i*inf): 2*pi*i-normalized Claasen P^sv is Gamma_1(6)-equivariant (err=1.752e-45)
+  [PASS] Gamma_0 (cusp 0): exact holomorphic cocycle shift = (0.0*(2pi*i), 0.0)
+  [PASS] Gamma_0 (cusp 0): 2*pi*i-normalized Claasen P^sv is Gamma_1(6)-equivariant (err=8.758e-46)
+  [PASS] Gamma_{1/2} (cusp 1/2): exact holomorphic cocycle shift = (6.28319*(2pi*i), -18.8496)
+  [PASS] Gamma_{1/2} (cusp 1/2): 2*pi*i-normalized Claasen P^sv is Gamma_1(6)-equivariant (err=3.491e-35)
+  [PASS] Gamma_{1/2} (cusp 1/2): un-rotated real basis VIOLATES equivariance by exact (2*pi^2, 3*pi) = (19.739209, 9.424778)
+  [PASS] Gamma_{1/3} (cusp 1/3): exact holomorphic cocycle shift = (-6.28319*(2pi*i), 18.8496)
+  [PASS] Gamma_{1/3} (cusp 1/3): 2*pi*i-normalized Claasen P^sv is Gamma_1(6)-equivariant (err=3.912e-19)
+  [PASS] Gamma_{1/3} (cusp 1/3): un-rotated real basis VIOLATES equivariance by exact (2*pi^2, 3*pi) = (19.739209, 9.424778)
+
+=== TEST 8: Algebraic Coaction Axioms (Coassociativity, Counit, Differential Compatibility) ===
+  [PASS] Tapuskovic full coaction is coassociative
+  [PASS] Tapuskovic full coaction satisfies counit axiom
+  [PASS] Tapuskovic pro-unipotent restriction is coassociative
+  [PASS] Claasen finite D=2 equivariant coaction is coassociative
+  [PASS] Claasen finite D=2 equivariant coaction satisfies counit axiom
+  [PASS] Tapuskovic full coaction commutes with d/dx acting in de Rham slot
+  [PASS] Naive unipotent restriction in algebraic dR basis has nonzero d/dx obstruction (-I_G/x - 3*I_Gs/x) (x) 1
+  [PASS] Claasen finite D=2 equivariant coaction satisfies Delta(d/dtau) = (id x d/dtau) Delta identically
+
+==========================================================================
+ALL 8 INDEPENDENT VERIFICATION SUITES PASSED (100% EXACT)
+==========================================================================
