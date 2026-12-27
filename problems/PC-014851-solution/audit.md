@@ -1,0 +1,12 @@
+# Checks and scope
+
+* The exponent $`p`$ here is $`\beta^2/(2\pi)`$. For $`p=3`$ the minimal $`n`$ is 3, so the order-four counterterm is retained. At every subsequent threshold the strict inequality selecting $`n`$ also retains the borderline term. The margin $`\delta`$ and the tail decay $`4-p`$ both vanish at 4. The proof does not include the endpoint.
+* The estimates from Bonnefont, Rajamäki and Vargas are used at fixed order only. Their Lemma 5.1 under a positive tilt cannot be assumed for signs. The diameter-weighted swap induction is used to bound the change of cumulants before applying the termwise Gaussian comparison. The lower partition bound is obtained from item 1 of Lemma 6.2, whose argument uses Gaussian increments after Girsanov. It does not require the signed version of Lemma 5.1.
+* In the stopped log likelihood the bracket from the past cancels against the part of the conditional expectation already observed, leaving a deterministic subtraction. Only the **centered future** term must be shown small in free probability. Its mean being zero alone is insufficient. The proof takes a bounded window of future times, passes to separated pair centers in the variance, then removes the window by an integrable tail.
+* The event separating the laws uses $`L_s`$, not the auxiliary Hölder cutoff $`E_s`$. The common conditional kernels in Section 4 are used at a fixed $`s`$ before $`s`$ is taken large. This order prevents an unjustified inference from total variation of the ultraviolet cutoffs to total variation of their weak limits.
+* The obstruction to smooth-shift covariance uses integrable first moments only. The separate existence example has all smeared moments and its contact terms are free. The compound Poisson construction prescribes cumulants off the diagonals, where a repeated use of the same slot vanishes. The order-$`j`$ bound uses a fixed derivative order per slot, so control of the marks does not assume any fixed rate of growth of the derivatives of an arbitrary smooth test.
+* The field singularity argument is independent of both interpretations of the vertex question. It treats the Euclidean Dirichlet model with compact interior activity, using the law obtained by the scale decomposition in the proof. It gives no equivalence theorem between different regularization schemes.
+
+## Contributor
+
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
