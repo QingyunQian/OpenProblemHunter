@@ -1,0 +1,56 @@
+==============================================================================
+PART 1: Z_n FCC Model Exactness, Spanning Relations & Weighted QSS
+==============================================================================
+[PASS] FCC cyclic identity, self-antipode, commutation, and gcd(sigma_x, sigma_y)=1 over F_p (p=2,3,5,7,11).
+[PASS] FCC pi^Z(epsilon^X)=0 and all 12 {100} planons, 4 {111} planons, and <100> lineons verified.
+[PASS] FCC C^Z=Z_n^{20} equivariance and trivial T''=<x^{4n},y^{4n},z^{4n}> action verified for n in {2..21}.
+[PASS] Exact weighted QSS verified via SNF for odd n in {3,5,9,15} AND even controls n in {2,4,6}.
+
+==============================================================================
+PART 2: Z_n 4-Planar X-Cube Exactness (Buchsbaum-Eisenbud & Unimodular Reduction)
+==============================================================================
+[PASS] 4-planar X-cube commutation, coprime 3x3 minors, unimodular E^X/E^Z exactness, and G_111 index-4 surjectivity verified.
+
+==============================================================================
+PART 3: Exact 2n x 2n Channel Splitting Matrices M_1(T) and M_2(T)
+==============================================================================
+  n= 3 (m= 6): det M_1(T) = 5 (== -1 mod 3), det M_2(T) = 4 (== +1 mod 3) [PASS]
+  n= 5 (m=10): det M_1(T) = 9 (== -1 mod 5), det M_2(T) = 16 (== +1 mod 5) [PASS]
+  n= 7 (m=14): det M_1(T) = 13 (== -1 mod 7), det M_2(T) = 36 (== +1 mod 7) [PASS]
+  n= 9 (m=18): det M_1(T) = 17 (== -1 mod 9), det M_2(T) = 64 (== +1 mod 9) [PASS]
+  n=15 (m=30): det M_1(T) = 29 (== -1 mod 15), det M_2(T) = 196 (== +1 mod 15) [PASS]
+  n=21 (m=42): det M_1(T) = 41 (== -1 mod 21), det M_2(T) = 400 (== +1 mod 21) [PASS]
+
+==============================================================================
+PART 4: Exact Z[1/2] Decomposition of omega^X and Planon Braiding M_1
+==============================================================================
+  Orientation x  block (8x8): det = 256 [PASS]
+  Orientation y  block (8x8): det = 256 [PASS]
+  Orientation z  block (8x8): det = 256 [PASS]
+  Orientation 3  block (4x4): det = -16 [PASS]
+  Orientation x+ block (4x4): det = -16 [PASS]
+  Orientation y+ block (4x4): det = -16 [PASS]
+  Orientation z+ block (4x4): det = -16 [PASS]
+  Constraint basis C_mat (20x20): det = 16777216 = 2^24 [PASS]
+[PASS] EXACT identity C_mat^{-1} W P_mat = W_target (10 decoupled 4-planar X-cube sectors) over Z[1/2]!
+[PASS] 40x40 planon braiding matrix P_mat^T M_1 P_mat strictly decoupled into 20 (+-4) pairs (zero cross-braiding)!
+[PASS] Direct mod-n invertibility and block-diagonalization verified for odd n in {3, 5, 7, 9, 15, 21}.
+
+==============================================================================
+PART 5: Explicit Symbolic Verification of the 3-Shear CSS Stabilization Theorem
+==============================================================================
+[PASS] 3-Shear CSS Stabilization Theorem verified: det(U0)=1, det(V1)=1, det(W2)=-1, V^dag*lambda*V=lambda.
+
+==============================================================================
+PART 6: Exact Microscopic Finite-Torus GSD Cross-Checks (Z_3 and Z_5)
+==============================================================================
+  Z_3 torus T''(1,1,1) = T'( 6, 6, 6): log_3 GSD(FCC)=162 == 8*5 + 2*5 + 112 [PASS]
+  Z_3 torus T''(2,1,1) = T'(12, 6, 6): log_3 GSD(FCC)=210 == 8*7 + 2*5 + 144 [PASS]
+  Z_3 torus T''(2,2,1) = T'(12,12, 6): log_3 GSD(FCC)=258 == 8*9 + 2*5 + 176 [PASS]
+  Z_3 torus T''(3,1,1) = T'(18, 6, 6): log_3 GSD(FCC)=260 == 8*9 + 2*6 + 176 [PASS]
+  Z_3 torus T''(3,2,1) = T'(18,12, 6): log_3 GSD(FCC)=308 == 8*11 + 2*6 + 208 [PASS]
+  Z_5 torus T''(1,1,1) = T'(10,10,10): log_5 GSD(FCC)=290 == 8*5 + 2*5 + 240 [PASS]
+
+==============================================================================
+ALL VERIFICATION CHECKS PASSED (100% EXACT)
+==============================================================================
