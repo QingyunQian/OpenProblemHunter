@@ -1,0 +1,7 @@
+# PC-3125 research log (UTC)
+
+- 2026-12-27 20:39–20:42. Read the Founding Collection statement via remote Python. Searched for Burchard and Denzler's square windows article, finding the authors' preprint and the published abstract.
+- 20:48–20:51. Read the authors' discussion of small windows and possible loss of boundary regularity. Considered a logarithmic-capacity approach at a corner. A leading-order estimate alone could leave arbitrarily small competing components.
+- 20:54. Read Theorems 3.1 and 3.2 and their discussion. The two-side reduction leaves the arm balance undecided. Further web search for small-window results and the all-state GitHub CLI search for PC-3125 returned no matching general small-length theorem and [] respectively. Developed the comparison using a signed squared-distance coordinate, the exact flux of the centered window and an added tail measure. The target is exact optimality on an interval of lengths, without a regularity assumption on the competitor.
+- 20:54–20:56. Wrote the uniform comparison proof. The logarithm of the transformed interval length supplies the negative quadratic term. Even reflection controls the kernel remainder and an independent mixture handles distant pieces.
+- 20:56:01. Remote python3 -I verify.py returned "264 signed interval maps and 361 image identities checked exactly." The program checks finite identities only, as noted in its output.
