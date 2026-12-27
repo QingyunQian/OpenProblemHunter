@@ -82,7 +82,14 @@ def evaluate(N,a,g):
     Y=y+3.5*s
     worst=np.clip(Y,lo[0],hi[0])
     advantage=abs(worst-Y)-abs(worst*(mid[1]/mid[0])-Y)
-    return np.r_[abs(mid-y),stable,advantage]
+    def lower(j,C):
+        opt=np.clip(Y,lo[j],hi[j])
+        ratio=1+C*(mid[j+1]/mid[j]-1)
+        assert 0<ratio<1
+        return abs(opt-Y)-abs(opt*ratio-Y)
+    stress=[lower(j,C) for j in (0,2) for C in (.8,1.,1.2)]
+    # Unordered triples carry equal weight in the supplementary audit.
+    return np.r_[abs(mid-y),stable,advantage,sorted(idx+1),stress]
 def main():
     print('row shells y sigma baseline exchange canonical0 canonicalX max+3.5s robust')
     it=iter(open('subset.dat'))
@@ -91,9 +98,16 @@ def main():
         N=int(line.split()[0])
         g=np.array([[float(x) for x in next(it).split()] for _ in range(4)])
         a=np.array([evaluate(N,list(map(float,next(it).split())),g) for _ in range(int(next(it)))])
-        print('MAE',' '.join('%.7f'%x for x in a.mean(axis=0)[:4]),'improved',int((a[:,0]>a[:,1]).sum()),'robust',int(a[:,-2].sum()),'MAE improvement lower bound %.8f'%a[:,-1].mean())
+        print('MAE',' '.join('%.7f'%x for x in a.mean(axis=0)[:4]),'improved',int((a[:,0]>a[:,1]).sum()),'robust',int(a[:,4].sum()),'MAE improvement lower bound %.8f'%a[:,5].mean())
+        shape=a[:,6:9]
+        group=np.stack([a[(shape==row).all(axis=1)].mean(axis=0) for row in np.unique(shape,axis=0)])
+        print('distinct triangle types',len(group),'balanced MAEs',*('%.7f'%v for v in group[:,:4].mean(axis=0)))
+        for tag,out in [('rows',a),('shapes',group)]:
+            print(tag,'3.5 sigma lower MAE gains at 80,100,120 pct, continuum then canonical',*('%.8f'%v for v in out[:,9:].mean(axis=0)))
         if N==14:
+            assert group[:,1].mean()<group[:,0].mean()
+            assert group[:,3].mean()<group[:,2].mean()
             assert a[:,1].mean()<.35*a[:,0].mean()
-            assert a[:,-2].sum()>=4
+            assert a[:,4].sum()>=4
 if __name__=='__main__':
     main()

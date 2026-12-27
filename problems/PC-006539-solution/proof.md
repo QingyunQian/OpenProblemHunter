@@ -1,10 +1,13 @@
-# Improving the finite-temperature electron-gas quadratic response with a local exchange vertex
+# Benchmarking the local exchange approximation for quadratic response at finite temperature
 
-A single extra term with a coefficient fixed by Dirac exchange reduces the mean absolute error of the screened approximation about fivefold on the first four shells of the 14-electron reweighting benchmark. This is a *hybrid* approximation: it uses the measured linear local field and an analytic nonlinear vertex. The exchange term is a proxy for a finite-temperature nonlocal vertex, not an exact thermal functional.
+**Attribution and scope.** $`X`$ below is the established density-functional form of the quadratic response with a third functional derivative of the exchange-correlation free energy, evaluated here at the zero-temperature local-density exchange value of that kernel. [Eq. (44) of arXiv:2512.07457](https://arxiv.org/pdf/2512.07457) writes the structure for equal incoming wavevectors. See also the [finite-temperature LDA calculations](https://arxiv.org/pdf/2201.01623) using Perdew–Zunger and the ground-state LDA studies of [Nagao et al.](https://doi.org/10.1103/PhysRevLett.90.035501) and [Porter, Ashcroft and Chester](https://doi.org/10.1103/PhysRevB.81.224113) identified in [Svensson et al., references 9 and 128](https://arxiv.org/pdf/2604.15934). Those studies need not use this particular hybrid choice of linear and nonlinear inputs. My contribution is to test this known approximation on the $`r_s=3.23`$, $`T/T_F=1`$ data with unequal legs, box uncertainties and a canonical finite-cell control.
+
+The term fixed by Dirac exchange reduces the mean absolute error of the screened approximation about fivefold on the first four shells of the 14-electron reweighting benchmark. This is a *hybrid* approximation: it uses the measured linear local field and an analytic nonlinear vertex. The exchange term is a proxy for a finite-temperature nonlocal vertex, not an exact thermal functional.
 
 ## Approximation
 
 Use Hartree atomic units. Put $`r_s=3.23`$, $`k_F=(9\pi/4)^{1/3}/r_s`$, $`n=k_F^3/(3\pi^2)`$ and $`T=k_F^2/2`$ in energy units. Let
+
 
 
 ```math
@@ -13,7 +16,9 @@ Use Hartree atomic units. Put $`r_s=3.23`$, $`k_F=(9\pi/4)^{1/3}/r_s`$, $`n=k_F^
 ```
 
 
+
 be three nonzero external legs. Use the symmetric quadratic kernel (coefficient of $`V(\mathbf k_1)V(\mathbf k_2)`$ in an **ordered** convolution, so for distinct input modes both orders occur). Write $`L_j=\chi_0^{(1)}(q_j)T/n`$ and $`Q=\chi_0^{(2)}T^2/n`$. Define
+
 
 
 ```math
@@ -23,15 +28,17 @@ be three nonzero external legs. Use the symmetric quadratic kernel (coefficient 
 ```
 
 
-$`B`$ is [Svensson et al., Eq. (24)](https://arxiv.org/pdf/2604.15934), in units $`n/T^2`$, and $`X`$ is the proposed approximation in the same units. There is no fit to any quadratic data.
 
-To derive it, expand the effective external potential around the uniform state with linear part $`V+4\pi(1-G)\delta n/q^2`$, and second-order term $`\tfrac12 K(\delta n)^2`$ in real space. Use the quadratic-order expansion of the ideal density in this potential. Solving the linear equation gives incoming effective fields $`V_j/\epsilon_j`$ and densities $`\chi_0^{(1)}(q_j)V_j/\epsilon_j`$. At second order the same linear feedback on the outgoing density divides both sources by $`\epsilon_3`$. This gives $`B`$ plus the product of three screened linear responses times $`K/2`$ before nondimensionalization. It is the second density derivative of the **potential**, independent of the already included first derivative in the reference expansion. Such higher functional derivatives also occur in the [nonlinear DFT framework](https://arxiv.org/abs/2512.07457).
+$`B`$ is [Svensson et al., Eq. (24)](https://arxiv.org/pdf/2604.15934), in units $`n/T^2`$, and $`X`$ is the local exchange estimate in the same units. There is no fit to any quadratic data.
+
+To fix the normalization of the known identity, expand the effective external potential around the uniform state with linear part $`V+4\pi(1-G)\delta n/q^2`$, and second-order term $`\tfrac12 K(\delta n)^2`$ in real space. Use the quadratic-order expansion of the ideal density in this potential. Solving the linear equation gives incoming effective fields $`V_j/\epsilon_j`$ and densities $`\chi_0^{(1)}(q_j)V_j/\epsilon_j`$. At second order the same linear feedback on the outgoing density divides both sources by $`\epsilon_3`$. This gives $`B`$ plus the product of three screened linear responses times $`K/2`$ before nondimensionalization. It is the second density derivative of the **potential**, independent of the already included first derivative in the reference expansion. In the notation of the cited equal-input equation the extra coefficient inside the square brackets is the symmetrized kernel. Here the Taylor factor $`1/2`$ is explicit and $`K`$ denotes the unscaled potential derivative. Factoring the product of the three interacting linear responses out of $`B`$ leaves the ideal quadratic response divided by the three ideal linear responses.
 
 Take $`K=d^2(-k_F/\pi)/dn^2=2k_F/(9\pi n^2)`$ at the reference density, so $`Kn^2/T=4/(9\pi k_F)`$. The three linear factors are negative. The added term reduces a positive $`B`$. This prescription retains permutation symmetry and is compatible locally with adding a cubic free-energy term $`K\int(\delta n)^3/6`$ to the reference quadratic functional. It need not reproduce the exact compressibility derivative. In particular it neglects thermal and gradient corrections to $`K`$ and its correlation part. Its utility here is tested at the requested nonzero temperature.
 
 ## Avoiding the nearly collinear singularity
 
 For a direct static evaluation let $`S_j=q_j^2/k_F^2`$ and $`f(x)=(1+e^{x-\nu})^{-1}`$ with $`\nu`$ fixed by $`3\int_0^\infty p^2f(p^2)\,dp=1`$. A convenient simplex formula is
+
 
 
 ```math
@@ -43,6 +50,7 @@ For a direct static evaluation let $`S_j=q_j^2/k_F^2`$ and $`f(x)=(1+e^{x-\nu})^
 ```
 
 
+
 Indeed the perturbation expansion of the matrix function $`f((H_0+V)/T)`$ has one first divided difference for a single insertion and one second divided difference for each ordered pair. The latter samples free energies at momenta $`\mathbf p,\mathbf p+\mathbf k_1,\mathbf p+\mathbf k_1+\mathbf k_2`$ in common units. Integrating the appropriate derivative over the unit segment or simplex gives the divided difference (simplex area $`1/2`$). Complete the square in the convex combination of energies and translate momentum to obtain these formulas. Reversing the two insertions gives the same integral. This procedure includes repeated energies without a special pole prescription. For independent work on the ideal kernel see [the finite-temperature study](https://arxiv.org/abs/2609.29257).
 
 ## Data and comparison
@@ -50,10 +58,12 @@ Indeed the perturbation expansion of the matrix function $`f((H_0+V)/T)`$ has on
 Use [Svensson et al., Rossendorf Data Repository, v1](https://doi.org/10.14278/rodare.4756), the published response tables, at 50 imaginary-time slices. [extract.py](extract.py) selects the reweighting and imaginary-time-correlation (ITCF) tables with their **own** linear $`G`$ estimates. Round vector components to the reciprocal-cell indices $`\mathbf u,\mathbf v`$ with
 
 
+
 ```math
 \Delta q/k_F=\frac{2\pi}{(3\pi^2N)^{1/3}},\qquad
  \mathbf k_1=\Delta q\,\mathbf u,\quad \mathbf k_2=\Delta q\,\mathbf v.
 ```
+
 
 
 Keep all finite entries where each of $`a=|\mathbf u|^2,b=|\mathbf v|^2,c=|\mathbf u+\mathbf v|^2`$ is in $`1,\ldots,4`$. Use the four tabulated linear shell values directly. Small rounding differences in the table are removed by the grid formula. At $`N=14`$ the first shell is at $`.84268 k_F`$ and the last at $`1.68536 k_F`$. The cosine of the angle is $`(c-a-b)/(2\sqrt{ab})`$. No zero wavevector or interpolation to inaccessible longer wavelengths is used.
@@ -93,10 +103,12 @@ A finite canonical ideal gas provides a second baseline on exactly the same grid
 For $`m=N/2`$ electrons of each spin, $`d=(\Delta q/k_F)^2`$ and dimensionless plane-wave energies $`E_\ell=d|\ell|^2`$, use
 
 
+
 ```math
 Z_0=1,\quad j Z_j=\sum_{l=1}^j(-1)^{l-1}Z_{j-l}\sum_{\ell\in\mathbb Z^3}e^{-l E_\ell},\quad
  f_m(E)=\sum_{l=1}^m(-1)^{l-1}\frac{Z_{m-l}}{Z_m}e^{-lE}.
 ```
+
 
 
 These are the coefficients of $`\prod_\ell(1+t e^{-E_\ell})`$ via logarithmic differentiation and the corresponding occupation numerator. The one-particle density operator is this polynomial in the Boltzmann operator. Derivatives of $`Z_j`$ at first order vanish for nonzero momentum insertions by translation symmetry, and derivatives at second order multiplying an unperturbed diagonal operator do not contribute at nonzero output. Thus apply the same divided differences with $`f_m`$, replacing the continuum integral by $`\sum_\ell/m`$ and **retaining** the shift of the lattice inside the Gaussian. For simplex weights $`(x,y,z)`$ this shift is $`y\mathbf u+z(\mathbf u+\mathbf v)`$ in grid units. Cartesian factorization reduces each sum to three one-dimensional sums. Inversion plus an integer translation maps the two possible input orders to one another.
@@ -104,6 +116,21 @@ These are the coefficients of $`\prod_\ell(1+t e^{-E_\ell})`$ via logarithmic di
 The 14-electron reweighting MAEs now change from .009794 to .002216 with the vertex, and ITCF from .008720 to .003260. The improvement survives. This is a finite-size sensitivity test, not an extrapolation of the interacting three-point kernel. The largest shell and several ITCF entries still show significant residuals. Neither the model nor these data settle the thermodynamic $`q\to0`$ limit.
 
 [check.py](check.py) compares continuum Gauss–Legendre orders 20 and 30 on the segment or mapped triangle, with 86 and 112 points radially through $`p=8`$ (exponential tails), and canonical orders 24 and 32 with integer cutoffs 14 and 16 per axis. Ideal responses agree within $`10^{-8}`$ in these tests. This is numerical convergence evidence. The quoted statistical comparisons use the archived uncertainties, without claiming they bound Trotter, extraction or finite-cell systematics.
+
+### Sensitivity to repeated geometries and to the kernel
+
+An estimator that counts all published rows can give some triangles more influence through permutations. I also average **absolute errors** within each sorted triple $`(a,b,c)`$, then give each distinct triple equal weight. This leaves six shapes at $`N=14`$. The following entries give baseline and exchange MAEs followed by the conservative lower bound on their difference from the simultaneous box.
+
+|method|ideal input|baseline|exchange|lower bound|
+|---|---|---:|---:|---:|
+|reweighting|continuum|.010419|.001945|.000388|
+|ITCF|continuum|.009335|.002989|.002122|
+|reweighting|canonical|.010024|.002246|−.000352|
+|ITCF|canonical|.008940|.003305|.001340|
+
+The central improvement survives both changes. The **box guarantee** for reweighting does not survive the canonical substitution. A negative lower bound is inconclusive because rowwise minima may demand incompatible values of shared inputs.
+
+As an additional diagnostic multiply $`K`$ by $`t`$ without changing the baseline. On the continuum-input shape average at $`t=.8`$ the box bounds exceed .00281 and .00446 respectively. The gain at any fixed data vector is concave in $`t`$ by convexity of absolute error, so interpolation of the positive lower bounds at .8 and 1 proves a positive box bound over that whole interval. At 1.2 both lower bounds are negative. This stress test illustrates what is sensitive to the approximation. I keep the unscaled exchange value in every primary comparison.
 
 ## Contributor
 

@@ -6,4 +6,10 @@ Read Eq. (24), its angular comparison and the published PIMC archive. Checked th
 
 Developed with Codex. Dates are UTC. This problem shared a session with other research.
 
+## Revision
+
+I identified Eq. (44) as the established response formula in the issue, README and derivation, made the Taylor convention explicit, and cited the prior local-density calculations. The contribution is evaluation on the specified benchmark. I added shape-balanced errors, repeated the simultaneous uncertainty calculation for the canonical control and tested sensitivity to the coefficient without changing it in the primary comparison.
+
+[Review response](revision.md)
+
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver

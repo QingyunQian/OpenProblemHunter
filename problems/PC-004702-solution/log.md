@@ -8,4 +8,10 @@ For error checks I varied radial resolution, rim, optical basis, rate slopes, ex
 
 Developed with Codex. Dates are UTC. This problem shared a session with other research.
 
+## Revision
+
+I solved the gain, complex field, rotating frequency, inversion and heat equations again at equal photon number for uniform and Gaussian pump rates. I linearized about each new solution, tested the Jacobian by independent angular differencing and checked pole residues, stability, mesh and basis dependence. I also scanned weak-exchange Gaussian widths and compared the frozen relaxation slope directly to Gladilin and Wouters, Eqs. (6)–(8).
+
+[Review response](revision.md)
+
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
