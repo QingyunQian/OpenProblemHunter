@@ -1,0 +1,24 @@
+# Research & Verification Log — PC-003931
+
+## 1. Primary Source Inspection
+- Opened and verified exact LaTeX sources of all five cited references:
+  - Mohan & Sybesma (arXiv:2508.10093): verified static-patch metric $f(r) = 1 - r^2/L^2$, timelike extremal volume anchoring at $r = 0$, accumulation surface $r_a = L\sqrt{(d-1)/d}$, imaginary reference scale $\ell_r = i L\arccos\sqrt{(d-1)/d}$, and late-time linear growth rate Eq. (20).
+  - Fang, Yang, Wei, Zhang & Mann (arXiv:2606.03049): verified Sections 2.2.1–2.2.2 and Appendix A (pure dS WDW action, Eqs. (72)–(78) and Appendix A GHY claim $\lim_{r\to 0} I_{\mathrm{GHY}} = 0$).
+  - Lehner, Myers, Poisson & Sorkin (arXiv:1609.00207): verified null boundary action, sign conventions, additivity rules, and reparametrization counterterm in Appendices B–C.
+  - Belin, Myers, Ruan, Sárosi & Speranza (arXiv:2111.02429 and arXiv:2210.09647): verified codimension-one Complexity = Anything formalism $O_{F_1, \Sigma_{F_2}}$ and extrinsic curvature functionals in Appendix B of arXiv:2210.09647.
+
+## 2. Analytical Derivations & Key Findings
+- **Part I (Causal-Diamond CA for all $d \ge 2$):**
+  - Derived the exact finite-$\tau$ closed-form action $I_{\mathrm{WDW}}(\tau)$ on $D(p,q) = J^+(p)\cap J^-(q)$ via a non-puncturing constant-$t$ tip cutoff $t = \pm(\tau/2 - \delta)$ ($\delta \to 0^+$), proving reparametrization invariance identically at finite $\delta > 0$ and vanishing vertex contributions $O(\delta^{d-1}\ln\delta) \to 0$ for every $d \ge 2$.
+  - Discovered exact cancellation of all non-logarithmic terms in $dI_{\mathrm{WDW}}/d\tau$ at every finite $\tau > 0$, leaving a single closed-form expression, and unified the exact finite late-time plateau $I_\infty$ across even and odd $d \ge 2$ via the digamma function.
+  - Identified and resolved the $d = 2$ central-limit subtlety in Fang et al. Appendix A: excising a worldtube $r = \varepsilon \to 0^+$ produces $I_{\mathrm{GHY}}(\varepsilon) \to -\tau/(4G_N) \neq 0$ in $d = 2$ (while vanishing as $O(\varepsilon^{d-2})$ for $d \ge 3$), which cancels identically against the excised smooth solid cylinder $C_\varepsilon$ ($I_{\mathrm{GHY}}(\partial C_\varepsilon) = +\tau/(4G_N)$) by LMPS additivity.
+- **Part II (Codimension-One Observer-Anchored CAny for all $d \ge 2$):**
+  - Computed exact principal curvatures $(\kappa_t, \kappa_\theta)$, Gauss–Codazzi relation $\mathcal{R}[h] = d(d-1)/L^2 + K^2 - K_{ab}K^{ab}$ for timelike hypersurfaces ($n^2 = +1$), and two exact total-derivative reductions ($\sqrt{-h}\,K$ and $\sqrt{-h}\,\mathcal{R}[h]$).
+  - **Theorem 2 ($F_2 = 1 + \alpha L K$, $F_1 = 1 + \alpha_1 L K$, $\alpha > 0$, $\alpha_1 \ge 0$):** Proved global existence for every $d \ge 2$ and every $\tau > 0$, unique accumulation radius $x_a(\alpha)$ (analytical four-line proof via strict monotonicity of $\Psi_d(t)$, plus closed form in $d=2$), strictly positive pointwise $K > 0$ everywhere on $\Sigma_K$, exact branch-free quadratic momentum inversion, exact $d = 2$ decay rate identity $\gamma_\alpha \equiv \sqrt{2}$, finiteness at every finite $\tau > 0$, and strictly positive asymptotic linear slope.
+  - **Theorem 3 ($F_2 = 1$, $F_1(K_{ab}K^{ab})$):** Discovered that $\Sigma_{\mathrm{vol}}$ is asymptotically null at $p, q$ ($N = r^{d-1}f/P \to 0$), causing $K_{ab}K^{ab} = d(d-1)P^2/r^{2d}$ and yielding the sharp tip-integrability threshold $p < 1 - 1/(2d)$. Proved that naive quadratic invariants ($K_{ab}K^{ab}$, $\mathcal{R}[h]$) diverge as $\int_0 dr/r^2$ in every $d \ge 2$, while bounded rational $F_1^{(\mathrm{rat})}$ and sub-critical $F_1^{(\mathrm{sqrt})}$ are finite for all $\tau > 0$ and grow linearly at late times in all $d \ge 2$.
+  - **Theorem 4 ($F_2 = F_1 = 1 + \lambda L^2 \mathcal{R}[h]$, $\lambda > 0$):** Derived exact depressed-cubic momentum inversion and covariant ODE $K - 2\lambda L^2 G^{ab}K_{ab} = 0$, proving Gauss–Bonnet degeneracy in $d=2$, exact finite-time bifurcation threshold $\tau_{\min}(\lambda) = \pi L\sqrt{3\lambda/(1-\lambda)}$ in $d = 3$ ($\lambda \in (0,1)$), and all-$\tau$ finite existence with linear late-time growth for all $d \ge 4$.
+
+## 3. Independent Numerical Verification
+- Implemented `verify_all.py` covering Parts I, II.0 (raw Christoffel/tensor checks), II.A (Theorem 2), II.B (Theorem 3), and II.C (Theorem 4) across $d \in \{2, 3, 4, 5\}$.
+- Caught and eliminated float64 subtractive cancellation near $r = r_{\max}$ by passing $\delta = r_{\max} - r = r_{\max} z^2$ explicitly into factored polynomial differences; switched Part I derivative check to complex-step differentiation ($< 2.3 \times 10^{-16}$ error).
+- Executed `verify_all.py` cleanly in ~21s with zero warnings and exit code 0 (`ALL VERIFICATION CHECKS PASSED`), confirming every theorem and raw covariant ODE cross-check to 10–16 significant digits.

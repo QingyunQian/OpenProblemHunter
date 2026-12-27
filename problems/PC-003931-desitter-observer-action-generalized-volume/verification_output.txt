@@ -1,0 +1,51 @@
+========================================================================
+PART I: CAUSAL-DIAMOND COMPLEXITY = ACTION (d = 2, 3, 4, 5)
+========================================================================
+  d=2: max|exact-quad|=4.44e-15, max|reparam|=4.88e-15, max|dI/dtau|=2.22e-16, I_inf=1.1727202608, tail_ratio=0.999999884108
+  d=3: max|exact-quad|=2.44e-15, max|reparam|=8.88e-16, max|dI/dtau|=1.11e-16, I_inf=1.1727202608, tail_ratio=0.999999775080
+  d=4: max|exact-quad|=8.88e-16, max|reparam|=8.88e-16, max|dI/dtau|=1.67e-16, I_inf=1.2713325495, tail_ratio=0.999999667169
+  d=5: max|exact-quad|=2.66e-15, max|reparam|=4.44e-16, max|dI/dtau|=1.11e-16, I_inf=1.3658674414, tail_ratio=0.999999559616
+  [PASS] Part I verified across d = 2, 3, 4, 5.
+
+========================================================================
+PART II.0: RAW TENSOR & IDENTITY VERIFICATION (d = 2, 3, 4, 5)
+========================================================================
+  d=2: |GC-R_int|=1.71e-12, |K_id|=2.94e-13, |R_id|=5.55e-17
+  d=3: |GC-R_int|=3.42e-12, |K_id|=3.16e-13, |R_id|=1.59e-12
+  d=4: |GC-R_int|=5.13e-12, |K_id|=2.57e-13, |R_id|=1.86e-12
+  d=5: |GC-R_int|=6.84e-12, |K_id|=8.48e-14, |R_id|=2.16e-12
+  [PASS] Raw tensor and total-derivative identities verified.
+
+========================================================================
+PART II.A (THEOREM 2): F_2 = 1 + alpha L K, F_1 = 1 + alpha_1 L K (d = 2..5)
+========================================================================
+  d=2, a=0.25: xa=0.525731, Pc=0.55901699, |slope_eq-Pc|=3.68e-13, |slope_neq-Pc1|=3.82e-13, ODE|dtau|=2.89e-14, ODE|dW|=6.98e-12, min_K=1.8028, gam=1.41421
+  d=2, a=0.75: xa=0.289784, Pc=0.90138782, |slope_eq-Pc|=1.42e-13, |slope_neq-Pc1|=8.10e-14, |HJ|=2.46e-11, gam=1.41421
+  d=3, a=0.25: xa=0.685215, Pc=0.44328640, |slope_eq-Pc|=3.00e-12, |slope_neq-Pc1|=7.29e-12, ODE|dtau|=1.67e-14, ODE|dW|=5.27e-15, min_K=2.2628, gam=1.47046
+  d=3, a=0.75: xa=0.572208, Pc=0.70528823, |slope_eq-Pc|=3.76e-12, |slope_neq-Pc1|=1.70e-11, |HJ|=3.52e-11, gam=1.62187
+  d=4, a=0.25: xa=0.759625, Pc=0.38487944, |slope_eq-Pc|=3.06e-12, |slope_neq-Pc1|=4.02e-12, ODE|dtau|=1.09e-14, ODE|dW|=3.05e-16, min_K=2.8298, gam=1.49155
+  d=4, a=0.75: xa=0.680981, Pc=0.62951011, |slope_eq-Pc|=6.52e-12, |slope_neq-Pc1|=5.78e-11, |HJ|=1.08e-11, gam=1.63772
+  d=5, a=0.25: xa=0.803896, Pc=0.34824363, |slope_eq-Pc|=2.50e-12, |slope_neq-Pc1|=2.34e-12, ODE|dtau|=3.15e-14, ODE|dW|=2.51e-15, min_K=3.4156, gam=1.50539
+  d=5, a=0.75: xa=0.743793, Pc=0.58536250, |slope_eq-Pc|=5.11e-12, |slope_neq-Pc1|=1.85e-11, |HJ|=9.65e-12, gam=1.64484
+  [PASS] Part II.A (Theorem 2) verified across d = 2, 3, 4, 5.
+
+========================================================================
+PART II.B (THEOREM 3): F_2 = 1 WITH F_1(K_{ab}K^{ab}) (d = 2, 3, 4, 5)
+========================================================================
+  d=2: ODE|K2_rel|=4.58e-12, div_ratio=1.000005, |rat_slope-ex|=3.04e-12, |sqrt_slope-ex|=2.40e-12
+  d=3: ODE|K2_rel|=1.71e-12, div_ratio=0.999990, |rat_slope-ex|=7.09e-12, |sqrt_slope-ex|=7.91e-12
+  d=4: ODE|K2_rel|=1.00e-12, div_ratio=0.999987, |rat_slope-ex|=1.11e-11, |sqrt_slope-ex|=1.59e-11
+  d=5: ODE|K2_rel|=2.33e-12, div_ratio=0.999986, |rat_slope-ex|=1.49e-11, |sqrt_slope-ex|=2.63e-11
+  [PASS] Part II.B (Theorem 3) verified across d = 2, 3, 4, 5.
+
+========================================================================
+PART II.C (THEOREM 4): F_2 = F_1 = 1 + lam L^2 R[h] (d = 3, 4, 5)
+========================================================================
+  d=3, lam=0.25: xa=0.707107, Pc=0.70710678, |slope-Pc|=9.12e-13, t(1e-4xa)=3.141593, ODE|dtau|=1.69e-13, ODE|dW|=2.84e-10
+  d=4, lam=0.25: xa=0.782542, Pc=1.02916648, |slope-Pc|=3.24e-12, t(1e-4xa)=0.000369, ODE|dtau|=7.11e-14, ODE|dW|=6.64e-14
+  d=5, lam=0.25: xa=0.839142, Pc=1.41869663, |slope-Pc|=9.44e-12, t(1e-4xa)=0.000302, ODE|dtau|=1.24e-14, ODE|dW|=2.74e-14
+  [PASS] Part II.C (Theorem 4) verified across d = 3, 4, 5.
+
+========================================================================
+ALL VERIFICATION CHECKS PASSED
+========================================================================
