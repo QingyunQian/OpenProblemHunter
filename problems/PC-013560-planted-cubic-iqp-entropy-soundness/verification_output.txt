@@ -1,0 +1,25 @@
+=== PC-013560 Independent Computational Verification Suite ===
+
+[TEST 1] Universal r(n)-dim independent subspace construction...
+  PASS: 78 cubic polynomials (unplanted, planted, K_n^(3)) across n in [1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 16, 20, 29, 36];
+        exact r(n) values: [(1, 1), (2, 2), (3, 2), (4, 3), (7, 4), (11, 5), (16, 6), (22, 7), (29, 8), (36, 8), (100, 14)]
+
+[TEST 2] Exact quadratic Gauss sums & shared-congruence cubic IQP amplitudes vs FWHT...
+  PASS: 135 exact quadratic Gauss sums (r=1..9) matched brute-force 2^r sum identically.
+  PASS: 150 exact cubic IQP amplitudes & XEB scores across n=4,6,8,10,12
+        (unplanted, planted, K_n^(3)) matched brute-force FWHT with ZERO integer error.
+
+[TEST 3] Exact Z_f identity, closed-form Var[Z_f] (n=3,4 exact + n=8 MC), & completeness...
+  PASS: 45 exact rational checks of Z_f = (3 - 2^(1-n)) + (6/2^n) sum_{W in W_2} (-1)^(c(W)+Q(W)).
+  PASS: Exact exhaustive enumeration at n=3 (h=0..3) and n=4 (h=0..4) matches closed-form
+        E[Z_f] = 3 - 2^(1-n) and Var_{P_3(n,h)}[Z_f] to 1e-12 on all 9 (n, h) pairs.
+  Monte Carlo (n=8, h=3, 400 trials): E[Z_f]=2.9903 (exact 2.9922), Var[Z_f]=0.09910 (exact 0.09271, bound 30*2^-n=0.11719), honest single-round XEB pass rate (ell=64) = 1.0000
+
+[TEST 4] Quantitative verification of QAE, random-index LLQSV, collision-pair, Hoeffding, & TV bounds...
+  PASS: BHMT QAE error bound 2^n |p_tilde - p| <= eta*(2^n p + 1) and threshold shift (1 -> 1 - 6*eta) verified.
+  PASS: Duplicate-safe random-index LLQSV ratio exact (4.0000 == XEB+1 = 4.0000) even on all-duplicate output.
+  PASS: Entropy chain H_min(D) <= H_2(D) <= H(D) and collision bounds verified across test distributions.
+  PASS: Multi-circuit Hoeffding (eps=0.1, b'=0.5, L=1884): Pr[avg < 0.5]=0.00000 <= 0.00000, while Pr[avg < 1.0]=1.00000 (confirming b=1 sharpness).
+  PASS: Exact collision-collapse TV upper bound C(q,2) * 2^{-k(n)} verified.
+
+ALL TESTS PASSED in 32.46s.
