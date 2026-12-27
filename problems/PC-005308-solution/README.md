@@ -2,17 +2,17 @@
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-## Relativistic three-hadron HAL QCD from the NBS transfer and its physical metric
+## Relativistic three-hadron NBS kernels and a finite-volume resolvent scattering equation
 
 **Claim** · full solution
 
-I construct an energy-independent nonlocal three-hadron Hamiltonian from Euclidean NBS matrices using total energy, an overlap metric, and a specified physical subspace. Moving pair potentials are embedded at fixed spectator momentum. A Haag–Ruelle packet prescription with equal-time source approximants recovers the relativistic scattering kernel without a nonrelativistic hyperradial approximation.
+I derive an inhomogeneous scattering equation taking the moving-pair and subtracted three-body kernels, NBS metric and channel injection as inputs. A fixed-resolution sequence of box solves converges under the stated local-regulator and scattering hypotheses without extrapolating the range of a potential. An interacting separable model tests the connected on-shell amplitude and its change when either kernel is removed.
 
-This is a framework, assuming positive transfer, isolated stable shells, the stated scattering hypotheses and standard continuum limits. It permits coupled channels. The subtracted three-body potential depends on the off-image scheme. The matrix checks use synthetic data and do not estimate a QCD resonance or a finite-statistics precision.
+This uses a new extraction at each volume, with packet and volume limits before removal of energy smearing. No locality or volume independence of individual projected kernels is assumed or proved. The result is a formulation under explicit spectral and regulator hypotheses, without numerical QCD data or a precision claim about a resonance.
 
-[Derivation](proof.md) · [Research log](log.md) · [Dated record](trace/session.jsonl)
+[Derivation](proof.md) · [Response to review](revision.md) · [Research log](log.md) · [Dated record](trace/session.jsonl)
 
-Run `python3 -IB check.py` here with Python 3.10 or later with NumPy. Compare with [output.txt](output.txt). These are independent checks for a problem with expert verification.
+Run `python3 -IB check.py` here with Python 3.12, NumPy 2.2.6 and SciPy 1.15.3. Compare with [output.txt](output.txt).
 
 ## Sources
 

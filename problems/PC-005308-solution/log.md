@@ -6,4 +6,10 @@ I used a buffered band of NBS sink-source correlators to transport the total tra
 
 Developed with Codex. Dates are UTC. This problem shared a session with other research.
 
+## Revision
+
+I added Eq. (6), an explicit driven resolvent equation with the embedded pair kernels and the residual three-body kernel. I identified the injection correction for nonorthogonal coordinates, proved an ordered finite-volume procedure for the kernel solves using finite-time local convergence and Abel tails, and tested a known interacting on-shell amplitude from extracted finite transfers. Comparisons with and without each input separate spectator scattering from connected dressing.
+
+[Review response](revision.md)
+
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver

@@ -1,3 +1,14 @@
 PASS metric, transfer, rectangular intertwining and unitary time update
 PASS embedded pair subtraction on both restricted bands
 PASS recovery of nonzero connected perturbation
+bins, off-spectator amplitude, delete pair, max kernel error 6 0.0706425-0.1375294j 0.1543984-0.1006419j 1.9e-14
+bins, off-spectator amplitude, delete pair, max kernel error 10 0.0865732-0.1401645j 0.1644117-0.0956000j 1.8e-14
+bins, off-spectator amplitude, delete pair, max kernel error 14 0.0890417-0.1404445j 0.1659346-0.0947171j 3.1e-14
+bins, off-spectator amplitude, delete pair, max kernel error 18 0.0894970-0.1405044j 0.1662406-0.0945357j 2.8e-14
+outgoing on shell 0.061149841-0.136629744j
+grid eta Re Im disc-error total-error 34 0.068599 0.08618184 -0.14068229 7.95e-05 0.0254
+grid eta Re Im disc-error total-error 130 0.035082 0.07521865 -0.14030419 1e-05 0.0145
+grid eta Re Im disc-error total-error 514 0.017643 0.06893482 -0.13940568 1.36e-06 0.00827
+grid eta Re Im disc-error total-error 2050 0.008835 0.06544196 -0.13860483 1.94e-07 0.00472
+grid eta Re Im disc-error total-error 4098 0.006248 0.06432947 -0.13828184 7.48e-08 0.00358
+PASS connected amplitude and spectator subtraction
