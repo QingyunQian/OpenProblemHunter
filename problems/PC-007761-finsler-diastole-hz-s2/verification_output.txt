@@ -1,0 +1,66 @@
+Running independent verification suite for PC-007761...
+
+============================================================================
+1A. James Construction J(S^1) ~ Omega(S^2) with Local System L_mu
+============================================================================
+  mu = 1 (untwisted Q, NEGATIVE CONTROL): Betti(0..7) = [1, 1, 1, 1, 1, 1, 1, 1]  [acyclic=False]
+  mu = -1 (Z/2 over Q): Betti(0..7) = [0, 0, 0, 0, 0, 0, 0, 0]  [acyclic=True]
+  mu = 2 (over Q): Betti(0..7) = [0, 0, 0, 0, 0, 0, 0, 0]  [acyclic=True]
+  mu = exp(2*pi*i/3) (AFO17 Z/3 over C): Betti(0..7) = [0, 0, 0, 0, 0, 0, 0, 0]  [acyclic=True]
+  [PASS] Omega(S^2) ~ S^1 x Omega(S^3) twisted homology verified.
+
+============================================================================
+1B. Exact CW Chain Complexes for Pi^{<=2pi}(S^2) = M_A(S^2) and Lambda^{<=2pi}(S^2)
+============================================================================
+  Pi^{<=2pi} mu = 1 (untwisted Q): d1=0.000+0.000j, d3=-2.000-0.000j -> kills [pt]=False, kills [S^2]=True
+  Pi^{<=2pi} mu = -1 (Q, NEGATIVE CONTROL for [S^2]): d1=-2.000+0.000j, d3=-0.000-0.000j -> kills [pt]=True, kills [S^2]=False
+  Pi^{<=2pi} mu = 2 (Q): d1=1.000+0.000j, d3=-3.000-0.000j -> kills [pt]=True, kills [S^2]=True
+  Pi^{<=2pi} mu = exp(2*pi*i/3) (AFO17 Z/3 over C): d1=-1.500+0.866j, d3=-0.500-0.866j -> kills [pt]=True, kills [S^2]=True
+  Parametrized Lambda^{<=2pi} (char 0): dim H_3(Lambda^{<=2pi}, S^2; L_mu) = 0 (FAILS at 2pi; needs 4pi)
+  Parametrized Lambda^{<=2pi} (F_4, char 2): dim H_3(Lambda^{<=2pi}, S^2; L_{F_4}) = 1 (kills [S^2] at 2pi)
+  [PASS] Exact char-0 vs char-2 and parametrized vs S^1-equivariant dichotomy verified.
+
+============================================================================
+1C. Algebraic Counterexample: Why Non-Equivariant F_4 Cannot Rule Out Index-2 Geodesics
+============================================================================
+  d^2 = 0, Delta^2 = 0, d*Delta = Delta*d all hold identically mod 2.
+  Non-equivariant F_4: S NOT killed at L=3 (ind 3); killed at L=4 (ind 2) > L=3!
+  S^1-equivariant Q:   S killed immediately at L=3 (ind 3)!
+  [PASS] Index-2 non-equivariant obstruction & S^1-equivariant resolution verified.
+
+============================================================================
+2. Explicit 3-Parameter Circle Families Phi_0 (S^2 x [0,pi]) and Gamma (RP^2 x [0,pi])
+============================================================================
+  Phi_0: max |gamma|-1 = 4.44e-16, max length err = 6.46e-05, sweepout deg = 1.000000
+  Gamma (RP^2 x [0,pi]): antipodal invariance, unit-sphere image, basepoint, and unique preimage (mod-2 deg 1) verified.
+  [PASS] Both explicit 3-parameter families verified.
+
+============================================================================
+3. Non-Reversible Katok Finsler Metrics F_alpha & Smooth Fenchel Sandwich
+============================================================================
+  Katok Randers primal/dual exactness, non-reversibility, and strong convexity verified.
+  Katok index-3 spectrum across irrational alpha in (0, 1):
+    alpha=0.0707: index-3 orbits = [('gamma_-^1', 6.7613), ('gamma_+^2', 11.7365)], min=6.7613, max=11.7365
+    alpha=0.3536: index-3 orbits = [('gamma_-^1', 9.7196), ('gamma_+^2', 9.284)], min=9.2840, max=9.7196
+    alpha=0.6364: index-3 orbits = [('gamma_+^2', 7.6793), ('gamma_+^3', 11.5189)], min=7.6793, max=11.5189
+    alpha=0.9192: index-3 orbits = [('gamma_+^2', 6.5476), ('gamma_+^3', 9.8214)], min=6.5476, max=9.8214
+  Smooth Fenchel-dual sandwich F(v) < L^i(v) <= (1+delta_i)F(v) + F(v)^2/(2*alpha_i) + c_i verified!
+  [PASS] Katok non-reversible Finsler metrics & Fenchel approximation verified.
+
+============================================================================
+4. Triaxial Ellipsoids E(1, b, c), Closest-Point Projection, & Theorem 3
+============================================================================
+  Closest-point projection S^2(1.05) -> E(1.0,0.8,0.55): max ||d pi_K|| = 0.864124 < 1.0
+  => Exact Liouville embedding d pi_K^* : D^*_E S^2 -> int(D^*_{R^2 g_0} S^2) verified!
+  Ellipsoid regime checks (circumradius R = 1, 2*pi*R = 6.2832):
+    Round sphere                       : sys=6.2832, 2sys=12.5664, ell(gamma_z)=6.2832 <= 2pi=6.2832
+    Nearly round triaxial              : sys=5.9069, 2sys=11.8137, ell(gamma_z)=6.1582 <= 2pi=6.2832
+    Moderately prolate                 : sys=4.0841, 2sys=8.1681, ell(gamma_z)=5.2421 <= 2pi=6.2832
+    Very prolate (2sys < ell(gamma_z)) : sys=2.1991, 2sys=4.3982, ell(gamma_z)=4.4907 <= 2pi=6.2832
+    Oblate (eta != gamma_z)            : sys=4.6026, 2sys=9.2052, ell(gamma_z)=6.2832 <= 2pi=6.2832
+    Triaxial (2sys < 2pi < 3sys)       : sys=2.9065, 2sys=5.8131, ell(gamma_z)=5.1054 <= 2pi=6.2832
+  [PASS] Ellipsoid monotonicity and Theorem 3 consistency verified.
+
+============================================================================
+ALL VERIFICATION CHECKS PASSED SUCCESSFULLY.
+============================================================================

@@ -1,0 +1,21 @@
+# Research and Verification Log — PC-007761
+
+## Chronological Summary
+
+1. **Unfiltered Duplicate Check & Literature Retrieval**
+   - Checked `OpenRSI-Foundation/physics-commons` for both `PC-7761` and `PC-007761` and latest issues; confirmed no existing solution.
+   - Retrieved and inspected full TeX sources of the primary and foundational references: Bimmermann–Sohn (`arXiv:2608.20177`), Albach et al. (`arXiv:2602.12896`), Albers–Frauenfelder–Oancea (`arXiv:1509.02455`), Irie (`arXiv:1110.2244`, `arXiv:1907.09749`), Benedetti–Kang / Abbondandolo–Mazzucchelli (`arXiv:2010.15462`), Frauenfelder–Pajitnov (`arXiv:1603.05793`), Gutt–Hutchings (`arXiv:1707.06514`), Bourgeois–Oancea (`arXiv:1212.3731`), and Viterbo (`arXiv:1805.01316`).
+
+2. **Discovery of the Characteristic-0 / Antipodal Mapping Torus / Index-2 Trichotomy**
+   - Tested naive non-equivariant twisted homology $H_*(\Lambda S^2, S^2; \mathcal{L}_\mu)$ over $\mathbb{C}$ on the unit round sphere $(S^2, g_0)$: found $H_3(\Lambda^{\le 2\pi+\varepsilon}_{g_0} S^2, S^2; \mathcal{L}_\mu) \cong H_2(\mathbb{R}P^3; \mathbb{C}) = 0$ (Euler class $\chi(S^2) = 2$), which misses $2\pi$ and only kills $[S^2]$ at $4\pi$ ($\Sigma_2$).
+   - Tested non-equivariant characteristic-$2$ coefficients ($\mathbb{K} = \mathbb{F}_4$, $\mu = \omega$): constructed the explicit $3$-parameter family $\Gamma \colon \mathbb{R}P^2 \times [0,\pi] \to \Lambda^{\le 2\pi}_{g_0} S^2$ killing $[S^2]$ at $2\pi$, then discovered a $4$-geodesic filtered BV chain complex proving that non-equivariant homology cannot algebraically rule out an index-$2$ geodesic ($\hat\gamma = \Delta \check\gamma$) realizing $\sigma_3^{\mathbb{F}_4}$ above the maximum length of all index-$3$ geodesics.
+   - Analyzed the $S^1$-equivariant / unparametrized quotient $\Pi S^2 = \Lambda S^2 / S^1$ over characteristic $0$: identified $\Pi^{\le 2\pi}_{g_0} S^2 \simeq M_A(S^2)$ (mapping torus of the antipodal map $A \colon S^2 \to S^2$), computed the exact Wang boundary $\partial_{\mathrm{quot}}([\widetilde{\Phi}_0]) = -(\mu + 1)[S^2]$, showing that $\mu = -1$ fails while every $\mu \in \mathbb{K}^\times \setminus \{1, -1\}$ (canonically $\mu = e^{2\pi i/3}$ over $\mathbb{C}$ or $\mu = 2$ over $\mathbb{Q}$, as well as untwisted $\mu = 1$) kills $[S^2]$ sharply at $2\pi$ and completely eliminates all index-$2$ and even-iterate lower-index contributions.
+
+3. **Closing All Technical Steps**
+   - Constructed the smooth convex Fenchel-dual approximation sequence $H^i(q, p) = \psi_i(F^*(q, p)) + \varepsilon_i |p|_{g_0}^2$ for arbitrary non-reversible Finsler metrics $F$, proving the exact pointwise sandwich $F < L^i \le (1+\delta_i)F + \frac{1}{2\alpha_i}F^2 + c_i$.
+   - Established the filtered $S^1$-equivariant Viterbo isomorphism with local coefficients via the finite $\mathbb{C}P^N$-index spectral sequence on the Abbondandolo–Schwarz hybrid map with Hamiltonians nondecreasing along $-\nabla \widetilde{f}_N$ (exact zero-drift action monotonicity).
+   - Proved $c_{\mathrm{HZ}}(D^*_F S^2, d\lambda) \le \underline{\sigma}_3^\mu(F) \le \sigma_3^\mu(F)$ via $S^1$-equivariant spectral invariants for $x_{\lambda_0} = u_0 \otimes [S^2] + \lambda_0(u_1 \otimes [\mathrm{pt}])$, handling arbitrary $H \in C_0^\infty(\operatorname{int} W)$ with $N = N(H)$ sufficiently large.
+   - Proved the exact reduction to Bimmermann–Sohn's Theorem 3 via the Weyl isometric embedding, exact Liouville embedding into a slightly triaxial ellipsoid $E_\delta$ via strictly $1$-Lipschitz closest-point projection, the $C_{\mathcal{G}}$-subcomplex localization theorem for the stretched Gutt–Hutchings stair-Hamiltonian transfer map (BEHWZ compactness + $H_1(\mathbb{R}P^3; \mathbb{Z}_2)$ conservation), the characteristic-$0$ action spectral sequence, and bumpy-metric approximation.
+
+4. **Independent Computational Verification**
+   - Implemented and executed `verify_all.py` verifying all chain complexes, negative controls ($\mu = 1$ on $\Omega S^2$, $\mu = -1$ on $M_A(S^2)$, char-$0$ parametrized $\mathbb{R}P^3$, index-$2$ BV counterexample), explicit circle families $\Phi_0$ and $\Gamma$, Katok non-reversible Randers metrics and Fenchel sandwich, and closest-point projection contraction and Theorem 3 consistency on triaxial ellipsoids. All checks passed with zero warnings.
