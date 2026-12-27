@@ -6,3 +6,35 @@ degree-9 Jacobian-column rank 220
 PASS smooth wheel quartic over Q
 order 1 monomials 22 first term (0, 0, 0, 4) 845/27552 + 845*I/27552
 order 2 monomials 85 first term (0, 0, 0, 8) -714025/47444544 - 714025*I/47444544
+wheel sample R {(1, 2): 1, (1, 3): 3/2, (1, 4): 3/4, (1, 5): 9/4, (2, 3): 5, (2, 4): 3/4, (2, 5): 9/4, (3, 4): 4, (3, 5): 11/2, (4, 5): 9}
+sample square root signs 1 1
+new wheel sample smooth
+path 0 reduced degree 220 gcd degree 0
+path 1 reduced degree 220 gcd degree 0
+Fermat and primitive pairing checks passed
+degree 25 positive pairing 8848.73306 isotropic to relative 1e-10
+degree 30 positive pairing 8848.73306 isotropic to relative 1e-10
+max difference under refinement < 2e-8
+label real imaginary, including volume normalization
+ 0 -27.01334231 -29.26022188
+ 1  75.35970593  26.15351652
+ 2 -36.24396599  11.65163485
+ 4  39.11573994  37.17856186
+ 5 -20.65016903  26.76312427
+ 6 -18.46557090 -26.76312427
+ 8  8.39576715  15.78737945
+ 9 -26.86133805 -4.13574460
+10 -20.65016903 -49.45678622
+16  54.02668462  0.00000000
+17 -15.74580122  56.69923617
+18 -11.26754109  4.13574460
+20 -27.01334231  23.65641891
+21 -24.07734530 -26.76312427
+22 -9.38262794 -8.94737922
+24 -32.62511671  7.91833998
+25  11.97494768 -40.91185673
+26  41.30033806  0.00000000
+32  33.45997324  48.78089619
+33 -83.84325427 -52.91664079
+34  39.11573994  0.00000000
+H  0  0

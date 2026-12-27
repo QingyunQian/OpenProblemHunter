@@ -6,3 +6,34 @@ degree-9 Jacobian-column rank 216
 PASS singular scheme degree-nine bound
 order 1 monomials 19 first term (0, 0, 0, 4) -9/128 - 9*I/128
 order 2 monomials 79 first term (0, 0, 0, 8) -81/1024 - 81*I/1024
+path 0 reduced degree 216 gcd degree 0
+path 1 reduced degree 216 gcd degree 0
+Fermat and primitive pairing checks passed
+resolutions in square-root coordinate 10 terminal extrapolation increment < 5e-9
+degree 25 positive pairing 0.0265332509 isotropic to relative 1e-10
+resolutions in square-root coordinate 9 terminal extrapolation increment < 5e-9
+degree 30 positive pairing 0.0265332509 isotropic to relative 1e-10
+max difference under refinement < 2e-8
+label real imaginary, including volume normalization
+ 0  0.08071583 -0.00394990
+ 1  0.08626828 -0.05641035
+ 2 -0.12962089  0.16191078
+ 4  0.04391772 -0.10155053
+ 5 -0.08927999  0.22511620
+ 6 -0.03207543 -0.11392542
+ 8 -0.08728303  0.12072049
+ 9  0.05191677 -0.12356567
+10  0.03452202 -0.04514018
+16  0.07583535  0.00000000
+17 -0.08628099  0.14274081
+18 -0.10537003 -0.10155053
+20  0.04252106  0.05356517
+21 -0.07826924 -0.15511570
+22  0.11401741  0.05356517
+24 -0.12615955 -0.05356517
+25  0.04007447  0.01522007
+26  0.12363151 -0.07558031
+32 -0.12135542  0.10550043
+33  0.08129365 -0.08633046
+34  0.03225864 -0.01916996
+H  0  0
