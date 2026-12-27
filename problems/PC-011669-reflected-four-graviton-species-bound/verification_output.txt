@@ -1,0 +1,104 @@
+==============================================================================
+PC-011669 COMPLETE VERIFICATION SUITE (Pure Python 3 Stdlib, Zero Libm Trust)
+==============================================================================
+
+==============================================================================
+STAGE 1: Exact AdS_4-Exterior (R -> 0) Wall Boundary Conditions (All Spins j <= 2)
+==============================================================================
+  [PASS] Spin 0 (scalar):   AdS4 ODE res=1.81e-15, R*(d_y phi/phi)=-3.000000 -> -3 => Dirichlet phi|_(0,Y)=0
+  [PASS] Spin 1/2 (Dirac/Weyl/Maj): Majorana i*g^3 real, j^3=0 (<1e-14), AdS4 chi_-/chi_+=1.299e-03 ~ M*R/(1+2mR), MIT-bag k_1(m=0)=pi/(2Y)
+  [PASS] Spin 1 (Photon/Proca): R*(d_y A_a/A_a)=-1.000000 -> -1 (Dirichlet), d_y A_y/A_y=+4.033e-04 -> 0 (Neumann); DOF: n=0(1), n>=1(3=2+1)
+  [PASS] Spin 3/2 (Gravitino):  AdS4 c_s^2==1, t_+/t_-=1.299e-03 ~ M*R/(1+2mR) -> 0 => MIT-bag BC on all phys helicities, no n=0 mode
+  [PASS] Massive Spin 2 (FP):   R*(d_y h_TT/h_TT)=-3.000000 (D), d_y h_ay/h_ay=+2.847e-04 (N), R*(d_y h_yy/h_yy)=-1.000000 (D)
+  [PASS] Universal integer-spin wall reflection R_j = -r^(x j) verified for j=0,1,2 (0.00s)
+
+==============================================================================
+STAGE 2: Zero-Libm-Trust FIV Positivity of F_2^(omega) and F_4^(omega) (All ell, s_par >= M^2)
+==============================================================================
+  [PASS] Thm 1 F_2 (1/D_omega) (om=0.60, mu<=0.21): 84 cells, tail |x|>=36 margin=+0.6959, compact 2368 evals min lb=+1.182e-05 (1.09s)
+  [PASS] Thm 1 F_2 (1/D_omega) (om=0.65, mu<=0.16): 50 cells, tail |x|>=36 margin=+0.8465, compact 1188 evals min lb=+1.469e-06 (0.49s)
+  [PASS] Thm 1 F_4 (1/D_omega^2) (om=0.60, mu<=0.21): 172 cells, tail |x|>=36 margin=+0.4076, compact 6065 evals min lb=+4.894e-06 (2.85s)
+  [PASS] Thm 1 F_4 (1/D_omega^2) (om=0.65, mu<=0.16): 88 cells, tail |x|>=36 margin=+0.4987, compact 2590 evals min lb=+6.892e-06 (0.82s)
+  --- Theorem 2 (F_2 (1/D_omega)): Two-Mode {1,3} 4x4 Matrix All-ell, All-s_par >= M^2 ---
+  [PASS] Exact 160-bit P_12 block decomposition & symmetry verified (< 1e-40)
+  [PASS] Filon vs 2-step IBP consistency check at z=0.7, X_t=+-12: all 7 ortho entries intersect
+  [PASS] Stage 5A Gershgorin 3-step IBP tail |X_t|>=X0 (max X0=72): 123 z-slices, min margin = +0.2524 > 0
+  [PASS] Stage 5B Ortho-Sylvester [-X0,+X0]x[0,1]: 11310 point evals, min Delta_anti = +8.9037e-03, min Delta_3 = +5.6312e-09 (10.69s)
+  --- Theorem 2 (F_4 (1/D_omega^2)): Two-Mode {1,3} 4x4 Matrix All-ell, All-s_par >= M^2 ---
+  [PASS] Exact 160-bit P_12 block decomposition & symmetry verified (< 1e-40)
+  [PASS] Filon vs 2-step IBP consistency check at z=0.7, X_t=+-12: all 7 ortho entries intersect
+  [PASS] Stage 5A Gershgorin 3-step IBP tail |X_t|>=X0 (max X0=72): 155 z-slices, min margin = +0.2544 > 0
+  [PASS] Stage 5B Ortho-Sylvester [-X0,+X0]x[0,1]: 15483 point evals, min Delta_anti = +9.4393e-03, min Delta_3 = +1.1510e-10 (13.38s)
+  [PASS] Thm 3 SO(3)->SO(2) exact rational Wigner d^J_00 & d^J_44 unitarity == 1, Fourier err=3.34e-16
+  [PASS] COROLLARY: F_sp = F_2^(omega) + alpha * F_4^(omega) > 0 for EVERY alpha >= 0 on BOTH UV cuts!
+
+==============================================================================
+STAGE 3: 160-Bit I_G*Y_0, Exact F_4[M_EH]==0, Exact g_4 Elimination (alpha > 0)
+==============================================================================
+  [PASS] Dipole Y_0 M=35, om=0.55: IG*Y=[27.278142, 27.346445], eps_wall=1.971e-06, |F_4[EH]|=1.19e-14
+         g4_2=-0.173299, g4_4=+0.499338 => alpha=0.347058 > 0, I_g4(F_sp)=0, I_R3(F_sp)=-1.4949e-03 < 0, I_g5(F_sp)=+3.7570e-03, dKK_EH/IG=6.22e-06
+  [PASS] Dipole Y_0 M=45, om=0.60: IG*Y=[39.689252, 39.785285], eps_wall=5.618e-07, |F_4[EH]|=1.36e-14
+         g4_2=-0.198610, g4_4=+0.515809 => alpha=0.385046 > 0, I_g4(F_sp)=0, I_R3(F_sp)=-1.0127e-03 < 0, I_g5(F_sp)=+6.8057e-04, dKK_EH/IG=1.07e-06
+  [PASS] Dipole Y_0 M=65, om=0.65: IG*Y=[65.342505, 65.486245], eps_wall=8.945e-08, |F_4[EH]|=2.91e-15
+         g4_2=-0.227010, g4_4=+0.525912 => alpha=0.431651 > 0, I_g4(F_sp)=0, I_R3(F_sp)=-6.9013e-04 < 0, I_g5(F_sp)=+1.8053e-05, dKK_EH/IG=8.73e-08
+
+==============================================================================
+STAGE 4: 4D One-Loop Optical Theorem, Caron-Huot-Li Benchmarks & 3D Box Identity
+==============================================================================
+  [PASS] Optical theorem forward cuts: N0=0.0166667*pi (1/60), N1=0.1666667*pi (1/6), N4=0.4999998*pi (1/2)
+  [PASS] Massive->massless limit (m^2=1e-7 vs CHL Eq. 3.22): max rel err = 3.108e-05
+  [PASS] Exact 3D box identity int dk/(2pi) I_box^(3) == I_box^(4): rel err = 2.550e-16
+  [PASS] CHL Eq. (4.13) massless: 1 : 5.58 : 9.17 : 157.0, RHS=1426.2 (paper: 1:5.6:9.2:157, 1429.6)
+  [PASS] CHL Eq. (4.14) m=0.1 M:  1 : 6.58 : 13.58 : 232.5 : 1987.6, RHS=2499.1 (paper: 1:6.6:13.6:232.4:1983.9, 2504.2) (0.27s)
+
+==============================================================================
+STAGE 5: Exact Discrete Slab KK-Mode Species Weights & IR-Finite Species Bound
+==============================================================================
+
+  --- Dipole {1,3} Benchmark Y_0 M = 45, omega = 0.60 M^2, alpha = 0.385046 ---
+  [PASS] c_S^raw,bulk(0)*Y_0 = 4.09152192e-02 | 160-bit IG*Y_0 in [39.689252, 39.785285]
+  [PASS] IR-FINITE SPECIES BOUND (c_S^bulk(0) = 1): K_Pl in [153182.0, 153552.7] (M_Pl^2/M^2), K_G <= 6109.7 (1/(G_N M^2)), equiv log(M/m_IR) = 4.274
+  [PASS] N8 Direct-3D vs Abel max rel err = 1.349e-02; Forward Abel err at m=0.10: S=1.09e-02, Weyl=5.93e-03, Phot=1.33e-03, GtD=1.95e-04, S2=1.72e-04
+    m/M |   S (slab/bulk) |     Weyl (s/b) |     Phot (s/b) |    Proca (s/b) |      GtW (s/b) |      GtD (s/b) |  Spin2 (slab/bulk)
+   0.00 | 0.3815/1.0000 |  2.302/ 2.839 |  6.244/ 8.970 |  6.625/ 9.970 | 104.83/115.21 | 214.26/236.10 |   3696.8/log->inf
+   0.01 | 0.3768/0.8393 |  2.092/ 2.489 |  5.951/ 8.450 |  6.328/ 9.289 |  96.49/110.29 | 197.16/225.56 |   3613.5/ 52280.2
+   0.05 | 0.3096/0.4972 |  1.454/ 1.634 |  4.954/ 6.459 |  5.263/ 6.956 |  68.77/ 77.90 | 140.45/159.07 |   2312.3/  5626.5
+   0.10 | 0.2018/0.2869 |  0.963/ 1.047 |  3.832/ 4.710 |  4.034/ 4.997 |  45.29/ 50.61 |  92.51/103.31 |   1025.6/  1609.8
+   0.20 | 0.0826/0.1114 |  0.465/ 0.485 |  2.117/ 2.525 |  2.200/ 2.636 |  19.00/ 21.15 |  38.92/ 43.27 |    238.4/   306.9
+   0.30 | 0.0420/0.0611 |  0.253/ 0.254 |  0.946/ 1.151 |  0.988/ 1.212 |   6.49/  7.32 |  13.48/ 15.16 |     64.5/    78.8
+   0.40 | 0.0198/0.0365 |  0.120/ 0.112 |  0.229/ 0.308 |  0.249/ 0.344 |   1.16/  1.37 |   2.56/  2.97 |     14.6/    18.1
+  [PASS] All 8 species strictly positive across all m/M in [0, 0.40], Spin-2 finite ceiling verified (3.31s)
+
+  --- Dipole {1,3} Benchmark Y_0 M = 65, omega = 0.65 M^2, alpha = 0.431651 ---
+  [PASS] c_S^raw,bulk(0)*Y_0 = 4.10207455e-02 | 160-bit IG*Y_0 in [65.342505, 65.486245]
+  [PASS] IR-FINITE SPECIES BOUND (c_S^bulk(0) = 1): K_Pl in [251542.8, 252096.2] (M_Pl^2/M^2), K_G <= 10030.6 (1/(G_N M^2)), equiv log(M/m_IR) = 7.016
+  [PASS] N8 Direct-3D vs Abel max rel err = 1.349e-02; Forward Abel err at m=0.10: S=1.08e-02, Weyl=5.89e-03, Phot=1.33e-03, GtD=1.93e-04, S2=1.71e-04
+    m/M |   S (slab/bulk) |     Weyl (s/b) |     Phot (s/b) |    Proca (s/b) |      GtW (s/b) |      GtD (s/b) |  Spin2 (slab/bulk)
+   0.00 | 0.4792/1.0000 |  2.465/ 2.839 |  6.758/ 8.975 |  7.237/ 9.975 | 109.93/115.44 | 224.78/236.56 |   6853.2/log->inf
+   0.01 | 0.4721/0.8397 |  2.215/ 2.490 |  6.532/ 8.456 |  7.004/ 9.295 | 100.94/110.53 | 206.31/226.03 |   6564.6/ 53304.2
+   0.05 | 0.3629/0.4984 |  1.522/ 1.637 |  5.413/ 6.469 |  5.776/ 6.967 |  71.81/ 78.16 | 146.67/159.60 |   3270.5/  5745.2
+   0.10 | 0.2252/0.2884 |  1.004/ 1.052 |  4.109/ 4.723 |  4.334/ 5.012 |  47.20/ 50.87 |  96.40/103.85 |   1234.7/  1648.9
+   0.20 | 0.0880/0.1126 |  0.487/ 0.489 |  2.251/ 2.541 |  2.339/ 2.654 |  19.88/ 21.40 |  40.73/ 43.77 |    268.6/   317.8
+   0.30 | 0.0448/0.0617 |  0.270/ 0.257 |  1.022/ 1.170 |  1.066/ 1.232 |   6.94/  7.53 |  14.41/ 15.58 |     72.8/    83.3
+   0.40 | 0.0205/0.0370 |  0.133/ 0.115 |  0.261/ 0.326 |  0.281/ 0.363 |   1.37/  1.52 |   3.01/  3.26 |     17.6/    20.3
+  [PASS] All 8 species strictly positive across all m/M in [0, 0.40], Spin-2 finite ceiling verified (3.40s)
+
+==============================================================================
+STAGE 6: Packet-to-Wall Scaling, log(M^2/m_IR^2) Recovery & Negative Controls
+==============================================================================
+  --- Fixed-Width Localized Packet (Delta_y = 4 M^{-1}) Recovery of log(Y_0 M) ---
+    Y_0 M =     45 (Y_0/Delta_y =  11.2): I_G^loc / int(rho^2) =  10.99853
+    Y_0 M =     90 (Y_0/Delta_y =  22.5): I_G^loc / int(rho^2) =  15.48835 | d/d log(Y_0 M) = 6.47744
+    Y_0 M =    180 (Y_0/Delta_y =  45.0): I_G^loc / int(rho^2) =  20.18119 | d/d log(Y_0 M) = 6.77035
+    Y_0 M =    360 (Y_0/Delta_y =  90.0): I_G^loc / int(rho^2) =  24.98228 | d/d log(Y_0 M) = 6.92650
+    Y_0 M =    720 (Y_0/Delta_y = 180.0): I_G^loc / int(rho^2) =  29.83931 | d/d log(Y_0 M) = 7.00722
+    Y_0 M =   1440 (Y_0/Delta_y = 360.0): I_G^loc / int(rho^2) =  34.72481 | d/d log(Y_0 M) = 7.04828
+  [PASS] Exact asymptotic log(Y_0 M) slope = 7.04828 vs exact 4*sqrt(pi) = 7.08982 (rel err 5.86e-03)
+  [PASS] NC1 (Y_0 -> inf IR divergence): log slope 7.048 > 0 confirms two parallel walls required
+  [PASS] NC2 (omega = 0 failure):        bulk I_g4^(2)(om=0) = +3.07781e-03 > 0 (no alpha >= 0 cancels g_4)
+  [PASS] NC3 (wrong-sign dipole):        |psi_+(0)|^2 jumps 0 -> 4/Y_0 (loses 10^-6 wall suppression)
+  [PASS] NC4 (bulk vs slab spin-2):      bulk S2(0.01)/S2(0.10) = 32.5x -> inf vs finite slab ceiling (0.88s)
+
+==============================================================================
+ALL 6 VERIFICATION STAGES PASSED 100% (55.65s total)
+==============================================================================
