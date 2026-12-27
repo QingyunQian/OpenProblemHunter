@@ -1,0 +1,7 @@
+# Work log for PC-15484
+
+Start with a trace-padded MMW threshold problem and derive the sparse dual directly from the selected violations. Expand a normalized thermal trace in a complex disk using the ordered exponential and Schatten Hölder. Use the small total weight of Chebyshev interpolation differences to size each batch by the square of its interval length. Split the constraint search into binary decisions so the unconditional expected number of recovery tests stays constant. To bound the cost of a test, use a three-level coherent OR on the factors with explicit register swaps. Charge routing separately and use dense MMW at small dimensions. Cross-check the sparse oracles and the primal and dual conventions against Sections 1.1–1.2 of the comparison paper.
+
+Run `python3 verify.py` and `python3 verify_recovery.py` with assertions enabled. The first exercises 384 adaptive prefixes, 1,089 Grover averages, nine recovery examples, 486 filter evaluations and four noncommuting two-dimensional dual examples. The second independently pulls the measurement back through index reflections in rational arithmetic, checks both return branches and tests descent on 55,980 arrays with every allowed choice in the indifference band. Neither program certifies asymptotic gate counts. Sections 2 through 6 provide those estimates.
+
+[Recorded events](trace/events.jsonl) · [Proof](proof.md) · [References](README.md)

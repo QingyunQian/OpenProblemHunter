@@ -1,0 +1,5 @@
+# Independent checks and limitations
+
+Run `python3 verify.py` and `python3 verify_recovery.py` with assertions enabled. The first exercises 384 adaptive prefixes, 1,089 Grover averages, nine recovery examples, 486 filter evaluations and four noncommuting two-dimensional dual examples. The second independently pulls the measurement back through index reflections in rational arithmetic, checks both return branches and tests descent on 55,980 arrays with every allowed choice in the indifference band. Neither program certifies asymptotic gate counts. Sections 2 through 6 provide those estimates.
+
+The thermal term improves from $\widetilde O(s\sqrt n\,\Gamma^5)$ to $\widetilde O(s\sqrt n\,\Gamma^4)$. The $\sqrt m$ term retains its fourth power, so the total improvement depends on the dimensions. This is a theoretical solver under the cited access model. It gives no faster interface for arbitrary fresh thermal samples. The supplied finite diagnostics do not simulate the entire quantum circuit.
