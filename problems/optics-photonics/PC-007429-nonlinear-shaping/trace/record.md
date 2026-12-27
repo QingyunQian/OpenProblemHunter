@@ -1,0 +1,6 @@
+# PC-7429 · Research log (UTC, 2026-12-27)
+
+* 20:53 · Read the official model-selection and upper-bound requirements. The all-state GitHub CLI search found three unrelated issue titles and no solution for this ID. Selected a finite-frame split-step link with two independent noisy stages and joint decoding.
+* 20:54 · Checked the four shaping papers in sources.md and the entropy-power cascade bound. Reviewed the rearrangement literature. Compared the untwisted collision kernel with its Kerr-rotated angular harmonics.
+* 20:55 · Completed a coefficient estimate for the angular modes and a separate first-amplifier information bound on rare high-power signals. The radial channel provided an achievability bound for dense uniform square inputs.
+* 20:56 · Checked the bounded-support variation and established (6) using the joint noise integral. A single-threaded remote Python/NumPy run at 20:56:20 gave condition lhs=0.64138125 r=0.69314718, P0=2.00000000 B=2.00152992 and an improvement of 0.00332091 dB. At b=0.5, 1, 2 the numerical overlap ratios were 0.929406, 0.729050, 0.341055 against upper bounds 0.969407, 0.897558, 0.774880. At zero displacement an exact ratio of one appeared as 1.000013 in quadrature. The code uses a 0.002 numerical check tolerance. The analytic proof is independent of quadrature.
