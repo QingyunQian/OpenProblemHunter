@@ -1,0 +1,25 @@
+weights {4: 32, 8: 48, 12: 16} degrees {3: 16, 4: 48, 5: 8, 6: 8, 7: 40, 12: 8}
+data vertices reachable from zero 128
+n 128 k 32 dX 4 dZ 4 ranks 48 48
+X witness [0, 1, 4, 5] Z witness [0, 8, 32, 40]
+CNOTs X and Z 352 352
+candidate data errors 433 syndrome classes 321
+candidate data errors 433 syndrome classes 321
+width 32 storage ticks 84 readout ticks 1
+Tanner copies 1 rounds 3 space 176 volume 14960
+error X locations 12800 lookup 1905 bad pair units 6001881984 out of 18430560000
+error Z locations 12800 lookup 1905 bad pair units 6133675868 out of 18430560000
+p 1 ppm Z [0.000026335819, 0.000026681926] X [0.000026914120, 0.000027260228] meets target
+p 3 ppm Z [0.000231032520, 0.000240199957] X [0.000236105707, 0.000245273144] meets target
+p 10 ppm Z [0.002347057058, 0.002664619040] X [0.002398595520, 0.002716157502] misses target
+p 30 ppm Z [0.016353168750, 0.023447598379] X [0.016712264053, 0.023806693681] misses target
+p 100 ppm Z [0.074176623958, 0.212475221874] X [0.075805450616, 0.214104048532] misses target
+toric n 18 k 2 dX 3 dZ 3 weights 4 degrees 4 ranks 8 8
+toric copies 16 rounds 7 space 432 volume 36720
+error X locations 1782 lookup 397 bad pair units 65719179 out of 357045975
+error Z locations 1782 lookup 397 bad pair units 65946789 out of 357045975
+p 1 ppm Z [0.000004665042, 0.000004680087] X [0.000004681199, 0.000004696244] meets target
+p 3 ppm Z [0.000041835450, 0.000042240557] X [0.000041980339, 0.000042385446] meets target
+p 10 ppm Z [0.000458992570, 0.000473851188] X [0.000460581889, 0.000475440485] meets target
+p 30 ppm Z [0.003979870088, 0.004369148423] X [0.003993628021, 0.004382901315] misses target
+p 100 ppm Z [0.038404025663, 0.051040860705] X [0.038534597187, 0.051169822894] misses target

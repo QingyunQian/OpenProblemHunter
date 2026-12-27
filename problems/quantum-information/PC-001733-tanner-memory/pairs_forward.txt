@@ -1,0 +1,6 @@
+18 locations 1782 {'prepare': 126, 'measure': 126, 'idle': 1008, 'couple': 504, 'readout': 18}
+18 X added 71289 pinned 1111518 new loss 1648080 bad 2759598
+18 Z added 71289 pinned 1081278 new loss 1637280 bad 2718558
+128 locations 12800 {'prepare': 288, 'measure': 288, 'idle': 9984, 'couple': 2112, 'readout': 128}
+128 X added 1779528 pinned 0 new loss 56344556 bad 56344556
+128 Z added 1780284 pinned 0 new loss 50405920 bad 50405920

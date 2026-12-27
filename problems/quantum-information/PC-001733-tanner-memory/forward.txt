@@ -1,0 +1,6 @@
+18 locations 1782 {'prepare': 126, 'measure': 126, 'idle': 1008, 'couple': 504, 'readout': 18}
+18 X frames 8 signatures 397 single units span 0/1/2 [8946, 12618, 5166] unknown 64835271 logical 1111518 failure 65946789
+18 Z frames 8 signatures 397 single units span 0/1/2 [8946, 12618, 5166] unknown 64637901 logical 1081278 failure 65719179
+128 locations 12800 {'prepare': 288, 'measure': 288, 'idle': 9984, 'couple': 2112, 'readout': 128}
+128 X frames 4 signatures 1905 single units span 0/1/2 [68448, 95052, 28500] unknown 6133662924 logical 12944 failure 6133675868
+128 Z frames 4 signatures 1905 single units span 0/1/2 [68448, 95112, 28440] unknown 6001870848 logical 11136 failure 6001881984

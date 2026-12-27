@@ -1,0 +1,8 @@
+weights {4: 32, 8: 48, 12: 16} degrees {3: 16, 4: 48, 5: 8, 6: 8, 7: 40, 12: 8}
+data vertices reachable from zero 128
+n 128 k 32 dX 4 dZ 4 ranks 48 48
+X witness [0, 1, 4, 5] Z witness [0, 8, 32, 40]
+CNOTs X and Z 352 352
+candidate data errors 433 syndrome classes 321
+candidate data errors 433 syndrome classes 321
+PASS
