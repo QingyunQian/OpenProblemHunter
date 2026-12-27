@@ -18,3 +18,7 @@ alpha/pi 0.250 n 512 log2 -0.21808956 vs -0.21808951
 alpha/pi 0.333 n 32 log2 -0.08903911 vs -0.08903467
 alpha/pi 0.333 n 128 log2 -0.08903495 vs -0.08903467
 alpha/pi 0.333 n 512 log2 -0.08903469 vs -0.08903467
+regular tetrahedron 128 D3 direct 2.767275471 vertices 2.767275471 exact 2.767249205 triple 0.008959894
+regular tetrahedron 256 D3 direct 2.767247386 vertices 2.767247386 exact 2.767249205 triple 0.008958512
+regular tetrahedron 512 D3 direct 2.767249252 vertices 2.767249252 exact 2.767249205 triple 0.008958588
+tetrahedron log amplitude 0.0071021328

@@ -6,4 +6,10 @@ I compared the proposed 3D spinon–rotor theory with the earlier lower-dimensio
 
 Developed with Codex. Dates are UTC. This problem shared a session with other research.
 
+## Revision
+
+I separated the previously known cone, cube and parallelepiped coefficients from the Mott-specific current calculation. I checked the two sign conventions against the printed formulas in the Weyl-node work. To test the local vertex construction beyond boxes I used the homothety of a parallel-offset tetrahedron, evaluated the cubic angular moments by Gaussian integration by parts and compared them to both the direct overlap and four vertex integrals.
+
+[Review response](revision.md)
+
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver

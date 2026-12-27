@@ -97,3 +97,23 @@ for order in (96,192,384):
     polyhedra(order)
 for a in (pi/6,pi/4,pi/3):
     cone(a)
+
+
+def regular_tetrahedron():
+    # Support numbers equal to 1. Direct overlap by a common inward offset,
+    # the four different faces in the local formula, and the exact angular mean.
+    unit=np.array([[1.,1.,1.],[1.,-1.,-1.],[-1.,1.,-1.],[-1.,-1.,1.]])/np.sqrt(3)
+    exact=.5+5*pi*np.sqrt(3)/12
+    for m in (128,256,512):
+        z,w=sphere(m)
+        shifts=np.maximum(z@unit.T,0)
+        direct=(np.sqrt(3)/8)*w@(shifts.sum(axis=1)**3)
+        local=sum(vertex(unit[list(t)],z,w) for t in combinations(range(4),3))
+        g=w@np.prod(shifts[:,:3],axis=1)
+        print('regular tetrahedron',m,'D3 direct %.9f vertices %.9f exact %.9f triple %.9f'%(direct,local,exact,g))
+        assert abs(local-direct)<1.e-10
+    assert abs(g-(np.sqrt(3)/18-pi/36))<2.e-6
+    assert abs(exact-direct)<3.e-5
+    print('tetrahedron log amplitude %.10f'%(exact/(4*pi**4)))
+
+regular_tetrahedron()
