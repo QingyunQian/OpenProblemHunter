@@ -1,0 +1,43 @@
+========================================================================
+SECTION 1: SYMBOLIC VERIFICATION OF IDENTITIES AND REDUCTIONS (SYMPY)
+========================================================================
+[1.1] C^2 quintic Hermite ramp phi(r) = 10r^3 - 15r^4 + 6r^5: phi'(r)=30r^2(1-r)^2 >= 0, C^2 match PASSED.
+[1.2] Exact TOV evolution, z-independence of dZ/dx, trig d(theta)/dx, and upward pole crossing PASSED.
+[1.3] Exact Picone identity for the radial pulsation quadratic form PASSED.
+[1.4] Regular-center ODE (sig^4 psi')' = -sig^4 (G0*psi + sig^2*k*F0*Q) and (1/5, 1/7) factors PASSED.
+
+========================================================================
+SECTION 2: RIGOROUS INTERVAL-ARITHMETIC CERTIFICATION (MPMATH.IV)
+========================================================================
+[1.5] Automatic differentiation (Scalar & Jet Taylor up to order 4) unit tests PASSED.
+
+[CERT 1] Trapping Box B self-map F(B) subset int(B) + (0, 0, pi) PASSED (10.34s):
+  max u on shell = 0.36442 < 0.45 < 1/2
+  yu out_rad = 2.136e-05 < 3.5e-05
+  yd out_rad = 6.162e-05 < 4.0e-04
+  th out_rad = 4.993e-04 < 8.0e-04
+[CERT 2] Outermost shell (B -> exact p=0) PASSED:
+  u <= 0.36442 < 0.45, 4*pi*R^2 in [0.62854, 0.62857], th_surf in [6.235464, 6.236456], dth_outer <= 1.00041*pi
+[CERT 3] Regular center -> sig0=3e-4 -> Core Shell 1 -> int(B) PASSED (7.30s):
+  center Banach Lip: bg=2.58e-07 (<1e-5), puls=6.1248e-04 (<0.01), u_c <= 3.61e-08
+  psi >= 0.99999991 > 0 (0 zeros on (0, sig0]), th(sig0) in [0.780759, 0.780759]
+  max u on core = 0.36457 < 0.45, Shell 1 exit th in [3.093908, 3.094563]
+  dist to B center: dyu=2.60e-05 (<3.5e-05), dyd=2.58e-04 (<4.0e-04), dth=4.59e-04 (<8.0e-04)
+[CERT 4] Exact asymptotic disproof bound PASSED:
+  H_sh    in [1.84443972508746816, 1.84443972508746816]
+  H_core  >= 1.195023, H_outer >= 1.844440
+  For all M >= 2: th(x_R) - th(sig0) <= (M - 2)*pi + 1.73660*pi < M*pi => K <= M+1 => N_M <= M+2
+  alpha <= 1/H_sh <= 0.5421700619 < 0.5513288954 <= sqrt(3)/pi
+  STRICT CERTIFIED GAP >= 0.00915883 > 0.00915 (1.66% below sqrt(3)/pi)!
+
+========================================================================
+SECTION 3: INDEPENDENT LITERAL-STAR ZERO COUNT (UNMODIFIED ODE, M=2..50)
+========================================================================
+  M= 2: H= 3.03947 (|H-H_quad|=2.4e-12), literal K= 1, N<=K+1= 2, u_R=0.36373, (K+1)/H=0.658010
+  M= 5: H= 8.57280 (|H-H_quad|=2.2e-12), literal K= 4, N<=K+1= 5, u_R=0.36373, (K+1)/H=0.583240
+  M=10: H=17.79502 (|H-H_quad|=1.7e-12), literal K= 9, N<=K+1=10, u_R=0.36373, (K+1)/H=0.561955
+  M=20: H=36.23946 (|H-H_quad|=7.0e-13), literal K=19, N<=K+1=20, u_R=0.36373, (K+1)/H=0.551885
+  M=50: H=91.57278 (|H-H_quad|=1.2e-12), literal K=49, N<=K+1=50, u_R=0.36373, (K+1)/H=0.546014 [STRICTLY < sqrt(3)/pi!]
+[SECTION 3] Independent literal-star check PASSED (25.87s).
+
+ALL VERIFICATION CHECKS PASSED IN 44.43 SECONDS!
