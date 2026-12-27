@@ -1,0 +1,13 @@
+# Proof audit
+
+* **Address ordering.** Direct and encoded addresses have different first bits. A label at length $`L(t)`$ is computed from oracle addresses of length at most $`t`$. Rows with $`t<l_n`$ can consequently be common constants at a stage. The squaring intervals give only a bounded number of genuine random layers for each fixed polynomial clock, even though the bound need not be uniform over all clocks.
+* **Comparison accuracy.** The level-two Fourier estimate counts the mass of accepting leaves. The only additive loss in that estimate comes from failed switches. The switch width may be any sufficiently large polynomial, so the floor in (1) can be made smaller than the inverse number of alternative indices and the inverse number of new rows. There is no claim of negligible relative error for events below every such floor.
+* **Base and alternative laws.** Conditional on the lower data, the sets of rows to replace are fixed. Row validity is checked only at the end. Sampling conditional on successful encoding at every layer would require an extra justification. Changed rows belonging to different alternatives are drawn independently, even when they have the same alternative label.
+* **Witness selection.** The retained-term argument uses the selection randomness after fixing all outcomes. For the probability bound with the order of exposure reversed the formula $`G_i`$ includes every term whose row support qualifies. It is determined by the selection and the exposed outside data alone. Only fresh tests are independent. Base tests have bounded read count, including when the $`S_i`$ overlap.
+* **Old-layer dependence.** A DNF with a common fair completion is a fixed DNF on earlier data. Actual common signs are compared to these using the probability of one constant-depth event, conditionally for each past. The induction keeps earlier changed-row bounds in the bad event as well. No union over all possible past assignments or over all sign completions is used.
+* **Growth.** $`K=2048whD^2`$ in the stated integer parameters. For any fixed number of iterations this is polynomial. Even $`2^{w+1}`$ choices of label test at each step are covered by $`h=n^{a+4}`$. The quantum hybrid costs a polynomial divided by $`\sqrt{2^n}`$.
+* **Membership.** The validity margin is for the stored arrays, separately from reader sampling error. Every clocked nondeterministic computation can be padded into one of the descriptions. The relativized higher language reads only the direct array, without any promise on its other lengths.
+
+## Contributor
+
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
