@@ -1,0 +1,8 @@
+B/M, steady power per kg 1.301199564135299e-07 1.3011995641352989e-13
+upper bounds at day and year 1.3011995641352989e-13 1.3011995641352989e-13
+white W/kg, counts per 10 tonne yr, force ratio, visibility exponent 9.932733927603108e-10 8.497149681570948e-31 0.0005513680000000001 9.848342389533643e-05
+time/bandwidth_time, decoherence, output, memory 0.1 0.004837418035959523 0.0003094595329281302 0.004527958503031362
+time/bandwidth_time, decoherence, output, memory 1.0 0.36787944117144233 0.16809124072457832 0.19978820044686402
+time/bandwidth_time, decoherence, output, memory 10.0 9.000045399929762 8.500090798828948 0.4999546011008143
+time/bandwidth_time, decoherence, output, memory 100.0 99.0 98.5 0.5
+time/bandwidth_time, decoherence, output, memory 1000.0 999.0 998.5 0.5
