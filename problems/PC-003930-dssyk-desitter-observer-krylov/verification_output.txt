@@ -1,0 +1,107 @@
+============================================================================
+SUITE 1: DSSYK Upper-Edge Krylov Complexity & Static-Pole Observer Hamiltonians
+============================================================================
+  [1a] Jacobi modular log_rho vs direct product (q=0.8): max diff = 1.421e-14
+  [1b] Quadrature vs tridiagonal matrix (q=0.85): max|C_K^quad - C_K^mat| = 3.695e-13 (rel = 1.414e-14)
+  [1b] Quadrature vs tridiagonal matrix (q=0.90): max|C_K^quad - C_K^mat| = 1.336e-12 (rel = 3.470e-14)
+  [1b] Quadrature vs tridiagonal matrix (q=0.95): max|C_K^quad - C_K^mat| = 8.687e-08 (rel = 1.150e-09)
+  [1c] Chiral parity ||Pi T Pi + T||_max = 0.000e+00
+       Chord matrix element <2|H_obs|0> = -0.000e+00 (exact tridiagonal), <2|H_obs^can|0> = -6.144048e-02 (nonlinear at finite q)
+  [1d] Classical limit q -> 1^- at theta_dS = 0.25:
+       q=0.900 (|log q|=0.10536): milne max|L-L_cl|=6.9965e-01 (ratio=6.641), max|dL-dL_cl|=5.1921e-01, |obs_lin-milne|=7.11e-15, obs_can max|dL-dL_cl|=9.4714e-02 (tail=4.3e-30, nvar=8.9e-16)
+       q=0.950 (|log q|=0.05129): milne max|L-L_cl|=3.3994e-01 (ratio=6.627), max|dL-dL_cl|=2.5255e-01, |obs_lin-milne|=4.26e-14, obs_can max|dL-dL_cl|=3.5154e-02 (tail=4.1e-30, nvar=6.7e-16)
+       q=0.980 (|log q|=0.02020): milne max|L-L_cl|=1.3370e-01 (ratio=6.618), max|dL-dL_cl|=9.9390e-02, |obs_lin-milne|=1.71e-13, obs_can max|dL-dL_cl|=7.7434e-03 (tail=1.9e-29, nvar=4.4e-16)
+       q=0.990 (|log q|=0.01005): milne max|L-L_cl|=6.6481e-02 (ratio=6.615), max|dL-dL_cl|=4.9428e-02, |obs_lin-milne|=2.27e-13, obs_can max|dL-dL_cl|=2.6553e-03 (tail=2.7e-29, nvar=1.0e-15)
+       q=0.995 (|log q|=0.00501): milne max|L-L_cl|=3.3148e-02 (ratio=6.613), max|dL-dL_cl|=2.4648e-02, |obs_lin-milne|=7.39e-13, obs_can max|dL-dL_cl|=1.0899e-03 (tail=2.8e-28, nvar=2.0e-15)
+  [1e] Multi-theta check at q=0.98 & exact sine-dilaton symplectic identity:
+       theta_dS=0.15: |obs_lin-milne|=1.14e-13, max|dL-2logcosh(ts/2)|=1.5836e-01, symplectic_ratio=1.000000000000000
+       theta_dS=0.25: |obs_lin-milne|=1.99e-13, max|dL-2logcosh(ts/2)|=9.9390e-02, symplectic_ratio=1.000000000000000
+       theta_dS=0.40: |obs_lin-milne|=1.71e-13, max|dL-2logcosh(ts/2)|=6.7233e-02, symplectic_ratio=1.000000000000000
+  --> SUITE 1 PASSED.
+
+============================================================================
+SUITE 2: SO(1,2) Embedding-Space Charts, Killing Vector K, & Analytic Map
+============================================================================
+  [2a] Killing vector K = +d_wF = -d_wP = +d_ts: max residuals = (0.0e+00, 0.0e+00, 0.0e+00)
+  [2b] Norm at static pole g(K,K)|_{r=0} = -1.000000000000000 (exact -1)
+  [2c] Anchoring isometry rel. residual = 1.63e-16; null-ray I^+ -> H^+ error = 0.00e+00
+  [2d] Analytic continuation tau_M=i*phi, w_F=t_F-i*pi/2, w_P=-t_P-i*pi/2:
+       max coord error = 8.78e-17, inner-product identity error = 1.78e-16
+  --> SUITE 2 PASSED.
+
+============================================================================
+SUITE 3: Direct Numerical Geodesic BVP Solver (I^+-I^-, Static Segment, Patch)
+============================================================================
+  [3a] I^+-I^- anchored geodesic BVP vs 2*log(cosh(w0/2)) & static-patch split:
+       w0=0.5: |dL_bvp-dL_cut|=0.00e+00, |r_min-sech(w0/2)|=7.15e-07, |L_static_seg-w0|=0.00e+00, |dL_milne_ren-(2logcosh-w0)|=7.37e-07
+       w0=1.0: |dL_bvp-dL_cut|=0.00e+00, |r_min-sech(w0/2)|=2.33e-06, |L_static_seg-w0|=0.00e+00, |dL_milne_ren-(2logcosh-w0)|=2.62e-06
+       w0=2.0: |dL_bvp-dL_cut|=0.00e+00, |r_min-sech(w0/2)|=4.62e-06, |L_static_seg-w0|=0.00e+00, |dL_milne_ren-(2logcosh-w0)|=7.13e-06
+       w0=4.0: |dL_bvp-dL_cut|=1.78e-15, |r_min-sech(w0/2)|=3.04e-06, |L_static_seg-w0|=0.00e+00, |dL_milne_ren-(2logcosh-w0)|=1.14e-05
+  [3b] In-patch timelike geodesics via direct BVP (pole, r0=0.6, r0=sqrt(3)/2, horizon):
+       tau=0.5: err_pole=0.00e+00, err_r0.6=5.55e-17, err_r_s3/2=0.00e+00, err_hor=0.00e+00
+       tau=1.0: err_pole=0.00e+00, err_r0.6=1.11e-16, err_r_s3/2=0.00e+00, err_hor=0.00e+00
+       tau=2.0: err_pole=0.00e+00, err_r0.6=2.22e-16, err_r_s3/2=0.00e+00, err_hor=4.44e-16
+       tau=4.0: err_pole=0.00e+00, err_r0.6=4.44e-16, err_r_s3/2=0.00e+00, err_hor=0.00e+00
+  --> SUITE 3 PASSED.
+
+============================================================================
+SUITE 4: Unconditional Finite-Time No-Go Theorem for Bare In-Patch Geodesics
+============================================================================
+  [4a] Exact obstruction identity cosh(D0+2logcosh(t/2)) - (e^D0/4)(cosh t + 1) = e^{-D0}/(cosh t + 1): verified (<1e-13)
+  [4b] Exhaustive 5000-pair scan over closed static patch (allowing arbitrary c > 0):
+       minimum L^inf residual = 0.113350 > 0 (best: a2=0.894, b2=0.894, c_opt=1.125)
+  --> SUITE 4 PASSED.
+
+============================================================================
+SUITE 5: Dimensional Continuation d -> 1^+ of Mohan-Sybesma Observer Anchoring
+============================================================================
+  d=1.500: r_a=0.57735, ell_r/i=0.95532 (pi/2=1.57080), V_obs_norm([0.5, 1.0, 2.0, 4.0])=[0.18863, 0.52298, 1.38444, 3.33757], max|V-tau|=6.624e-01
+  d=1.100: r_a=0.30151, ell_r/i=1.26452 (pi/2=1.57080), V_obs_norm([0.5, 1.0, 2.0, 4.0])=[0.40619, 0.8677, 1.83861, 3.82935], max|V-tau|=1.707e-01
+  d=1.010: r_a=0.09950, ell_r/i=1.47113 (pi/2=1.57080), V_obs_norm([0.5, 1.0, 2.0, 4.0])=[0.48952, 0.98553, 1.98258, 3.98165], max|V-tau|=1.835e-02
+  d=1.001: r_a=0.03161, ell_r/i=1.53918 (pi/2=1.57080), V_obs_norm([0.5, 1.0, 2.0, 4.0])=[0.49894, 0.99854, 1.99824, 3.99815], max|V-tau|=1.849e-03
+  --> SUITE 5 PASSED.
+
+============================================================================
+SUITE 6: Dilaton-Dressed Volume (W(r)=r / d=2) & Abel-Inversion Uniqueness
+============================================================================
+  [6a] Dilaton-dressed W(r)=r (d=2) small-tau quadratic coeff: 0.3183098855 vs 1/pi=0.3183098862 (DSSYK=0.2500)
+  [6b] Exact asymptotic offset lim [V_norm(d=2) - tau] = 2*log(1+sqrt(2)) - 2*sqrt(2) = -1.065679950707
+       Numerical check (tau=22.50): -1.065679950707, err = 9.33e-14
+       Permanent excess over DSSYK: 2*log(2+2*sqrt(2)) - 2*sqrt(2) = +0.320614410413
+  [6c] General W(r) = r^{d-1} small-tau power law V_obs_norm(tau) ~ c_d * tau^d:
+       d=1.5: measured small-tau exponent = 1.499998 (exact 1.5)
+       d=2.0: measured small-tau exponent = 1.999997 (exact 2.0)
+       d=3.0: measured small-tau exponent = 2.999992 (exact 3.0)
+       d=4.0: measured small-tau exponent = 3.999994 (exact 4.0)
+  [6d] Exact Abel-inversion weight f(u) = (2/pi)*arcsin(u)/(u*sqrt(1-u^2)):
+       p=0.10: tau_Abel=0.200670695462, 2*arctanh(p)=0.200670695462, err=0.00e+00
+       p=0.30: tau_Abel=0.619039208406, 2*arctanh(p)=0.619039208406, err=0.00e+00
+       p=0.60: tau_Abel=1.386294361120, 2*arctanh(p)=1.386294361120, err=2.22e-16
+       p=0.85: tau_Abel=2.512305623976, 2*arctanh(p)=2.512305623976, err=4.44e-16
+       p=0.95: tau_Abel=3.663561646130, 2*arctanh(p)=3.663561646130, err=4.44e-16
+       Catalan G = 0.915965594177, r_a^Abel = tanh(4G/pi) = 0.823064231680
+  --> SUITE 6 PASSED.
+
+============================================================================
+SUITE 7: Quantitative Finite-Time & Asymptotic Comparison (Unit Slope in tau)
+============================================================================
+  tau | DSSYK/I+-I- |  Pole/Seg |  Hor(null) |   r0=s3/2 |   Dil(d=2) | d/dtau DSSYK | d/dtau Dil
+--------------------------------------------------------------------------------------------
+ 0.00 |    0.000000 |  0.000000 |   0.000000 |  0.000000 |   0.000000 |     0.000000 |   0.000000
+ 0.25 |    0.015584 |  0.250000 |   0.182177 |  0.125244 |   0.019816 |     0.124353 |   0.157906
+ 0.50 |    0.061860 |  0.500000 |   0.374600 |  0.251945 |   0.078346 |     0.244919 |   0.308574
+ 1.00 |    0.240229 |  1.000000 |   0.786305 |  0.515373 |   0.299870 |     0.462117 |   0.565984
+ 2.00 |    0.867562 |  2.000000 |   1.688018 |  1.116327 |   1.037204 |     0.761594 |   0.863158
+ 4.00 |    2.650005 |  4.000000 |   3.632643 |  2.713889 |   2.940815 |     0.964028 |   0.990865
+ 8.00 |    6.614376 |  8.000000 |   7.623715 |  6.615715 |   6.934343 |     0.999329 |   0.999968
+--------------------------------------------------------------------------------------------
+Asymptotic (tau -> +inf) form:  tau + C_const  (ALL have exact asymptotic slope = 1.000000)
+  DSSYK / I^+-I^-  : C_const = -2*log(2)                 = -1.386294
+  Pole / Static seg: C_const =  0                        = +0.000000  (excess vs DSSYK: +1.386294)
+  Horizon (null,0) : C_const =  2*log(2/(1+sqrt(2)))     = -0.376453  (excess vs DSSYK: +1.009842)
+  Horizon (bifurc.): C_const = +2*log(2)                 = +1.386294  (excess vs DSSYK: +2.772589)
+  Stretched r0=s3/2: C_const = -2*log(2)                 = -1.386294  (excess vs DSSYK: +0.000000, still differs at finite tau!)
+  Dilaton (d=2)    : C_const =  2*log(1+sqrt(2))-2*sqrt2 = -1.065680  (excess vs DSSYK: +0.320614)
+  --> SUITE 7 PASSED.
+
+ALL 7 VERIFICATION SUITES PASSED SUCCESSFULLY.
