@@ -1,0 +1,8 @@
+# Sources and scope
+
+- [Physics Commons PC-12222](https://openrsi.foundation/openrsi-physics/#commons/p/PC-12222), official founding statement. GitHub all-state search including this number returned no match.
+- [Geometric Hydrodynamics in Open Problems](https://arxiv.org/pdf/2205.01143), `3.1, asks for a variational principle on a semigroup of maps and states the two Burgers benchmarks.
+- [Khanin and Sobolevski, On dynamics of Lagrangian trajectories for Hamilton–Jacobi equations](https://arxiv.org/pdf/1211.7084), incoming branches and the local minimax principle. The pointwise center law and coalescing trajectories are prior work.
+- [Cannarsa, Cheng, Hong and Wang, Variational construction of singular characteristics and propagation of singularities](https://arxiv.org/pdf/2409.00961), especially Appendix A on time-dependent maximal slope curves. The single-curve calibration has a close precursor here. For the quadratic Hamiltonian minimizing the time component plus Hamiltonian on the joint superdifferential amounts to subtracting half the maximum variance of the incoming slopes, equal to half their squared enclosing radius by the active-point barycenter property.
+
+The contribution is the clocked directed map geometry, its endpoint and initial-value characterizations for arbitrary collapsed start maps, quantitative mean-square coercivity, and recovery from continuous costs without spatial compactness of competing maps. The construction answers the stated potential Burgers benchmark on flat tori in every dimension. It uses the incoming scalar envelope as data and gives no universal post-shock prescription for other compressible equations. Run `python3 -I verify.py` for finite algebra checks including a separate line-shock illustration.
