@@ -284,3 +284,9 @@ for p,c in [(3,5),(5,4)]:
 for tau in (1,np.pi*np.sqrt(3)/2,5,10):
     for eta in (0.,.003):
         dimer(tau,eta)
+
+import runpy
+runpy.run_path('kerr.py',run_name='__main__')
+print('independent complex-state integration with scalar phase')
+for tau in (2.7,6.,16.,17.,20.):
+    dimer(tau,1.8)

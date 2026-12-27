@@ -6,4 +6,10 @@ Inspected the free-field problem and related spectral-correlation work. Used fin
 
 Developed with Codex. Dates are UTC. This problem shared a session with other research.
 
+## Revision
+
+I replaced the occupation-pair summation in the large-N result by a sum over near-resonant transfers of coarea integrals. I proved uniform error bounds up to moving and degenerate slice boundaries, including the difference statistic and a centered refinement. I tested the formula on a cubic-field four-mode example with a broad even test and six different particle numbers.
+
+[Review response](revision.md)
+
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver

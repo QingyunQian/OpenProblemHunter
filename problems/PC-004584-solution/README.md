@@ -2,17 +2,17 @@
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-## A uniform occupation-lattice formula for local boson correlations with explicit first and second order signals
+## Semiclassical transfer integrals for weakly interacting boson level correlations
 
 **Claim** · full solution
 
-A finite-order quantum normal form gives a deformed semiclassical action sum for the windowed two-level measure. At d = L−1 and g = τ N^(−d) the first-order test-function error is O(τ²/N) without a Diophantine hypothesis. An all-fixed-orders version also covers vanishing first averages. For three golden-ratio modes I evaluate a subsequential local correlation with nonzero limiting changes from either diagonal interactions or pure pair hopping, and compare to exact diagonalizations.
+For every fixed L ≥ 3, bounded τ and g = τ N^(1−L), I derive a sum of energy-slice integrals for general compact Lipschitz gap tests with absolute error O(N^(−1/2+η)) under a Diophantine condition holding for almost every energy vector for each 0 < η < 1/2. Only O(N^η) near-resonant occupation transfers remain. The formula includes an explicit interaction shift, an error proportional to |τ| for the change with smoother tests, and a second-order extension for pure hopping.
 
-Fixed mode count, small coupling scaled with particle number and a bulk Weyl spacing. This controls correlation measures tested against fixed compactly supported Lipschitz functions. It does not assume a universal limit or control fixed nonzero coupling.
+The transfer list may depend on N. I give a centered finite-window refinement and exact checks for four modes in addition to the nonvanishing three-mode subsequence. The normal-form error for arbitrary nonresonant spectra is separate from the slice evaluation, which uses the stated separation condition.
 
-[Derivation](proof.md) · [Research log](log.md) · [Dated record](trace/session.jsonl)
+[Derivation](proof.md) · [Response to review](revision.md) · [Research log](log.md) · [Dated record](trace/session.jsonl)
 
-Run `python3 -IB check.py` here with Python 3.12.3 with NumPy 2.2.6 and SciPy 1.15.3. Compare with [output.txt](output.txt). These are independent checks for a problem with expert verification.
+Run `python3 -IB check.py` here with Python 3.12, NumPy 2.2.6 and SciPy 1.15.3. Compare with [output.txt](output.txt).
 
 ## Sources
 
