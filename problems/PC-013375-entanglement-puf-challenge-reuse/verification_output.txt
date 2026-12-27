@@ -1,0 +1,102 @@
+==============================================================================
+[1A & 1B] Protocol 1 (Offline): Ideal Trusted Bell Pairs & Pre-Query Attack
+==============================================================================
+  [PASS] Ideal |Phi+>: joint (a, accept) distribution is identically independent of y for all active flips e.
+  [PASS] Ideal |Phi+>: reduced state rho_V = I/2 -> P_imp = 2^{-m} for all k, all outcomes, all delta.
+  [PASS] Pre-query desynchronization attack on unauthenticated pre-shared pool achieves P_imp = 1.000000000000.
+
+==============================================================================
+[1C] Protocol 1 (Offline): Product-Fidelity Tight Monogamy Bound
+==============================================================================
+  eps=0.000: exact_opt = 0.5000000000, exact_bound = 0.5000000000, 2504.11552_Thm2 = 0.500000
+  eps=0.001: exact_opt = 0.5316069613, exact_bound = 0.5316069613, 2504.11552_Thm2 = 0.661330
+  eps=0.010: exact_opt = 0.5994987437, exact_bound = 0.5994987437, 2504.11552_Thm2 = 0.947323
+  eps=0.050: exact_opt = 0.7179449472, exact_bound = 0.7179449472, 2504.11552_Thm2 = 1.000000
+  eps=0.100: exact_opt = 0.8000000000, exact_bound = 0.8000000000, 2504.11552_Thm2 = 1.000000
+  eps=0.250: exact_opt = 0.9330127019, exact_bound = 0.9330127019, 2504.11552_Thm2 = 1.000000
+  eps=0.500: exact_opt = 1.0000000000, exact_bound = 1.0000000000, 2504.11552_Thm2 = 1.000000
+  [PASS] 5,000 random tripartite states (both Z and X bases): max(P_guess - bound) = -3.779e-02 <= 0.
+
+==============================================================================
+[1D] Protocol 1 (Offline): Correlated Marginal-Fidelity Attacks (r=1 & Known-y)
+==============================================================================
+  eps=0.01: marginal fidelity = 0.9900 EXACT; r=1 attack P_imp >= 0.0133 (all m), known-y attack P_imp >= 0.0200 (all m).
+  eps=0.05: marginal fidelity = 0.9500 EXACT; r=1 attack P_imp >= 0.0667 (all m), known-y attack P_imp >= 0.1000 (all m).
+  eps=0.10: marginal fidelity = 0.9000 EXACT; r=1 attack P_imp >= 0.1333 (all m), known-y attack P_imp >= 0.2000 (all m).
+  [PASS] Correlated marginal-fidelity attacks break exponential decay in m once x is reused.
+
+==============================================================================
+[1E & 1F] Protocol 1 (Offline): Untrusted Entanglement Channel (r>=1 & All-Accepted k)
+==============================================================================
+  [PASS] k=0 untrusted baseline: exact max = (1/2 + (1/2)*sqrt(1/2 + 2*delta^2))^m (cos^2(pi/8) at delta=0).
+  [PASS] 1E (r=1 rejected session): |Phi+>_{EP} intercept-replay achieves P_imp = 1.000000000000.
+  1F (All-accepted k sessions) — Exact Quantum Simulation of Zero-Rejection Exponential Amplifier:
+     k |      Sim y=0 |      Sim y=1 |  Lower Bound |  Upper Bound | m=64 Lower | m=64 Upper
+     1 |   0.77345908 |   0.77345908 |   0.77345908 |   0.94590291 |   0.000000 |   0.028456
+     2 |   0.87226042 |   0.87226042 |   0.87226042 |   0.97607598 |   0.000159 |   0.212301
+     3 |   0.93177254 |   0.93177254 |   0.93177254 |   0.98869116 |   0.010860 |   0.482927
+     4 |   0.96468142 |   0.96468142 |   0.96468142 |   0.99449585 |   0.100131 |   0.702410
+     5 |   0.98202325 |   0.98202325 |   0.98202325 |   0.99728402 |   0.313180 |   0.840247
+     8 |   0.99771700 |   0.99771700 |   0.99771700 |   0.99966435 |   0.863916 |   0.978744
+    10 |   0.99942827 |   0.99942827 |   0.99942827 |   0.99991619 |   0.964061 |   0.994650
+    14 |   0.99996425 |   0.99996425 |   0.99996425 |   0.99999476 |   0.997714 |   0.999665
+  [PASS] 10,000 complex stress tests of Bures-step lemmas: max excess eq=-3.981e+00, c0=-4.615e+00 <= 0.
+
+==============================================================================
+[2A & 2B] Protocol 2 (Online HEPUF): Collapse, Pauli-Y Reduction, r=1 Replay & Passive Eavesdropper
+==============================================================================
+  [PASS] Exact HEPUF collapse verified for both {Phi+,Psi-} and {Phi-,Psi+}; Y^b maps V -> H^{y1}|y2> deterministically.
+  [PASS] 2A (r=1 rejected session or 1 fake-V query): verbatim replay (V^(1), b^(1)) achieves P_imp = 1.000000000000.
+  [PASS] 2B (k=0 & passive classical eavesdropper): exact match to arXiv:2504.11552 Eq. (24) for all delta.
+
+==============================================================================
+[2C] Protocol 2 (Online HEPUF, Order A): Exact Causal Qutrit Attack & Matching Dual Proof
+==============================================================================
+  Full HEPUF Circuit Simulation of Optimal Qutrit Attack (Order A):
+      k |   Sim (0,0) |   Sim (0,1) |   Sim (1,0) |   Sim (1,1) | (2k+1)/(2k+2) |   Max Err
+      1 |  0.75000000 |  0.75000000 |  0.75000000 |  0.75000000 |    0.75000000 |  1.33e-15
+      2 |  0.83333333 |  0.83333333 |  0.83333333 |  0.83333333 |    0.83333333 |  1.38e-14
+      3 |  0.87500000 |  0.87500000 |  0.87500000 |  0.87500000 |    0.87500000 |  4.11e-15
+      4 |  0.90000000 |  0.90000000 |  0.90000000 |  0.90000000 |    0.90000000 |  1.13e-14
+      5 |  0.91666667 |  0.91666667 |  0.91666667 |  0.91666667 |    0.91666667 |  1.48e-14
+     10 |  0.95454545 |  0.95454545 |  0.95454545 |  0.95454545 |    0.95454545 |  3.77e-15
+     20 |  0.97619048 |  0.97619048 |  0.97619048 |  0.97619048 |    0.97619048 |  2.83e-14
+     50 |  0.99019608 |  0.99019608 |  0.99019608 |  0.99019608 |    0.99019608 |  4.53e-14
+  [PASS] Explicit 16x16 PSD Bellman dual Y_j (x) I - M_K >= 0 verified for k=1..10: min_eig = -4.720e-16.
+  [PASS] Explicit k=2 comb dual Z_2 = (5/48)(I + SWAP_13 + SWAP_23): min_eig(Z_2 (x) I - M2) = -1.656e-16, Tr(Z_1) = 5/6.
+  [PASS] Explicit k=1, m=2 parallel-repetition dual: min_eig = -5.973e-17, Tr(Z_1^(x)2) = 9/16 = (3/4)^2.
+
+==============================================================================
+[2D] Protocol 2 (Online HEPUF, Order B: Receipt-Before-mode=2 Barrier)
+==============================================================================
+  Full HEPUF Circuit Simulation (strictly respects receipt-before-b^(s) barrier):
+     K | k=2K+1 |   Sim (0,0) |   Sim (0,1) |   Sim (1,0) |   Sim (1,1) |     K/(K+1) |  Order A UB
+     1 |      3 |  0.50000000 |  0.50000000 |  0.50000000 |  0.50000000 |  0.50000000 |  0.87500000
+     2 |      5 |  0.66666667 |  0.66666667 |  0.66666667 |  0.66666667 |  0.66666667 |  0.91666667
+     3 |      7 |  0.75000000 |  0.75000000 |  0.75000000 |  0.75000000 |  0.75000000 |  0.93750000
+     5 |     11 |  0.83333333 |  0.83333333 |  0.83333333 |  0.83333333 |  0.83333333 |  0.95833333
+    10 |     21 |  0.90909091 |  0.90909091 |  0.90909091 |  0.90909091 |  0.90909091 |  0.97727273
+    25 |     51 |  0.96153846 |  0.96153846 |  0.96153846 |  0.96153846 |  0.96153846 |  0.99038462
+    50 |    101 |  0.98039216 |  0.98039216 |  0.98039216 |  0.98039216 |  0.98039216 |  0.99509804
+  [PASS] Order B pairwise phase-kickback attack verified to 1e-12: achieves (K/(K+1))^m = (1 - 2/(k+1))^m.
+
+==============================================================================
+[SUMMARY] Phase-Transition Scaling Across Protocols (m = 64 bits/pairs, delta = 0)
+==============================================================================
+     k |   P1 Ideal | P1 Prod(1%) | P1 Untr LB | P1 Untr UB | P2 OrdA Exact | P2 OrdB LB
+  --------------------------------------------------------------------------------
+     0 |  5.421e-20 |   6.004e-15 |     0.0000 |     0.0000 |        0.0000 |     0.0000
+     1 |  5.421e-20 |   6.004e-15 |     0.0000 |     0.0285 |        0.0000 |     0.0000
+     2 |  5.421e-20 |   6.004e-15 |     0.0002 |     0.2123 |        0.0000 |     0.0000
+     4 |  5.421e-20 |   6.004e-15 |     0.1001 |     0.7024 |        0.0012 |     0.0000
+     6 |  5.421e-20 |   6.004e-15 |     0.5582 |     0.9172 |        0.0087 |     0.0000
+     8 |  5.421e-20 |   6.004e-15 |     0.8639 |     0.9787 |        0.0258 |     0.0000
+    10 |  5.421e-20 |   6.004e-15 |     0.9641 |     0.9947 |        0.0509 |     0.0000
+    12 |  5.421e-20 |   6.004e-15 |     0.9909 |     0.9987 |        0.0813 |     0.0000
+    20 |  5.421e-20 |   6.004e-15 |     1.0000 |     1.0000 |        0.2139 |     0.0012
+    64 |  5.421e-20 |   6.004e-15 |     1.0000 |     1.0000 |        0.6101 |     0.1311
+   256 |  5.421e-20 |   6.004e-15 |     1.0000 |     1.0000 |        0.8828 |     0.6053
+  1024 |  5.421e-20 |   6.004e-15 |     1.0000 |     1.0000 |        0.9693 |     0.8824
+  [PASS] Biased-PUF bounds (delta in [0, 0.4]) verified consistent for both protocols across k=1..50.
+
+ALL VERIFICATION CHECKS PASSED.
