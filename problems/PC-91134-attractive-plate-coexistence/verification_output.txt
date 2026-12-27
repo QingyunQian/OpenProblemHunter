@@ -1,0 +1,15 @@
+[PASS] Check 1: Coexistence coefficients verified: c2=11, c3=22 (h_* = 11x^2 + 22x^3 + O(x^4))
+  [aligned] single-transverse (|R|, |dR|+|dI|) counts: {(2, 12): 36, (4, 16): 36}, min/cell=4
+  [1-shifted] single-transverse (|R|, |dR|+|dI|) counts: {(2, 12): 18, (3, 14): 36, (4, 16): 18}, min/cell=2
+  [diag-shifted] single-transverse (|R|, |dR|+|dI|) counts: {(3, 14): 72}, min/cell=0
+[PASS] Check 2: Transverse defect classification, uniform gap (beta*kappa=|log x|), and drift (+1/12) verified.
+[PASS] Check 3: Half-integer box locality (vertices, slice links, slab vertical links, |R_e cap F|=33) verified.
+  [vertical interface empty_top] B_v=64 (thresh 28.0), bl_v=0 (thresh 10.0)
+  [vertical interface transverse_top] B_v=0 (thresh 28.0), bl_v=32 (thresh 10.0)
+  [vertical interface mixed_top] B_v=36 (thresh 28.0), bl_v=16 (thresh 10.0)
+[PASS] Check 4: 5-color broken-link map (200 trials) and vertical interface dichotomy verified.
+[PASS] Check 5: Rectangular-grid edge-planarity & gas sealing lemma verified (199 valid grids).
+[PASS] Check 6: Background inequality (2.4) (60 trials) and repair map R = I o T o E verified.
+[PASS] Check 7: All 11 exact rational scale/exponent inequalities verified (5col: x^19, long: x^451/4, g3a: x^113/2, Sigma^gas_0: x^113/162 << x^(1/2), dense_seal: x^19).
+
+ALL 7 VERIFICATION SUITES PASSED!
