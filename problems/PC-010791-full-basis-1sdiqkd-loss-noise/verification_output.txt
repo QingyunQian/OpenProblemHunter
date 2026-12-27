@@ -1,0 +1,113 @@
+PC-010791 (PC-10791) FULL INDEPENDENT VERIFICATION SUITE
+==============================================================================
+MODULE 1: Prime-Power Stabilizer MUBs, Tomographic Completeness & Z-Derangement
+==============================================================================
+  [PASS] d=2: 3 MUBs, tomographic inversion, and Z-derangement verified (<1e-11)
+  [PASS] d=3: 4 MUBs, tomographic inversion, and Z-derangement verified (<1e-11)
+  [PASS] d=4: 5 MUBs, tomographic inversion, and Z-derangement verified (<1e-11)
+  [PASS] d=5: 6 MUBs, tomographic inversion, and Z-derangement verified (<1e-11)
+  [PASS] d=7: 8 MUBs, tomographic inversion, and Z-derangement verified (<1e-11)
+  [PASS] d=8: 9 MUBs, tomographic inversion, and Z-derangement verified (<1e-11)
+  [PASS] d=9: 10 MUBs, tomographic inversion, and Z-derangement verified (<1e-11)
+
+==============================================================================
+MODULE 2: Theorem 1 — Exact Two-Basis Key Rate & 3-Component Bell-Diagonal Attack
+==============================================================================
+  [PASS] d=2: 2-basis Bell-diagonal + erasure attack matches EUR identically (<1e-11)
+  [PASS] d=3: 2-basis Bell-diagonal + erasure attack matches EUR identically (<1e-11)
+  [PASS] d=4: 2-basis Bell-diagonal + erasure attack matches EUR identically (<1e-11)
+  [PASS] d=5: 2-basis Bell-diagonal + erasure attack matches EUR identically (<1e-11)
+  [PASS] d=7: 2-basis Bell-diagonal + erasure attack matches EUR identically (<1e-11)
+
+==============================================================================
+MODULE 3: Theorem 2 — Exact Collapse of Single-Key Full-(d+1)-MUB Protocol Ib
+==============================================================================
+  [PASS] d=2 (m=3 MUBs, nu=0.78): exact full assemblage (<1e-11), H(B_0|E)=0.500084 = log2(d)-h_d(nu), H(B_y|E)=1.000000 (y>=1)
+  [PASS] d=3 (m=4 MUBs, nu=0.78): exact full assemblage (<1e-11), H(B_0|E)=0.836860 = log2(d)-h_d(nu), H(B_y|E)=1.584963 (y>=1)
+  [PASS] d=4 (m=5 MUBs, nu=0.78): exact full assemblage (<1e-11), H(B_0|E)=1.092343 = log2(d)-h_d(nu), H(B_y|E)=2.000000 (y>=1)
+  [PASS] d=5 (m=6 MUBs, nu=0.78): exact full assemblage (<1e-11), H(B_0|E)=1.298680 = log2(d)-h_d(nu), H(B_y|E)=2.321928 (y>=1)
+  [PASS] d=7 (m=8 MUBs, nu=0.78): exact full assemblage (<1e-11), H(B_0|E)=1.621431 = log2(d)-h_d(nu), H(B_y|E)=2.807355 (y>=1)
+  [PASS] d=8 (m=9 MUBs, nu=0.78): exact full assemblage (<1e-11), H(B_0|E)=1.752912 = log2(d)-h_d(nu), H(B_y|E)=3.000000 (y>=1)
+  [PASS] d=9 (m=10 MUBs, nu=0.78): exact full assemblage (<1e-11), H(B_0|E)=1.870309 = log2(d)-h_d(nu), H(B_y|E)=3.169925 (y>=1)
+  [INFO] d=3, eta=1 exact single-key threshold: nu_cr = 0.760808, q_cr = 0.239192
+
+==============================================================================
+MODULE 4: Theorem 3 — Honest Erasure-Purification Upper Bound & eta <= 1/2 Collapse
+==============================================================================
+  [PASS] d=2, nu=0.82, eta=0.75: H(B_y|E)=0.488630 for all 3 MUBs, r_hon=-0.088722
+  [PASS] d=3, nu=0.82, eta=0.75: H(B_y|E)=0.840010 for all 4 MUBs, r_hon=-0.043251
+  [PASS] d=4, nu=0.82, eta=0.75: H(B_y|E)=1.103128 for all 5 MUBs, r_hon=+0.014406
+  [PASS] d=5, nu=0.82, eta=0.75: H(B_y|E)=1.311147 for all 6 MUBs, r_hon=+0.068700
+
+==============================================================================
+MODULE 5: Symbolic & Numerical Verification of Closed-Form Level-1 NPA-MP + BFF
+==============================================================================
+  [PASS] SymPy exact identities verified: phi_t/t, D(1;x)=d(x_max-x)(x-x_min), D2(x)=-d(...)^2-N0
+  [PASS] Closed-form integral matches quad (<1e-12), GR8 <= H_L1_BFF <= H_hon, H_elem <= H_L1_BFF
+
+==============================================================================
+MODULE 6: Explicit Unreduced Dual SOS Certificates (ZERO Symmetry Assumptions)
+==============================================================================
+  [PASS] d=2 (nu=0.85, eta=0.8): 12x12 dual SOS S>=0 (min_eig=-2.5e-16), stationarity=3.4e-15, max_unknown_cross=3.6e-16
+         CERTIFIED UNREDUCED SOS r_all >= +0.042468 > 0 (vs 2-basis/single-key EXACT = -0.014898 -> 0)
+  [PASS] d=3 (nu=0.83, eta=0.8): 33x33 dual SOS S>=0 (min_eig=-4.3e-16), stationarity=3.2e-15, max_unknown_cross(54 blocks)=6.5e-17
+         CERTIFIED UNREDUCED SOS r_all >= +0.089351 > 0 (vs 2-basis/single-key EXACT = -0.046178 -> 0)
+
+==============================================================================
+MODULE 7: Universal All-Prime-Powers d >= 2 Simultaneous Noise-and-Loss Proof
+==============================================================================
+  [PASS] Analytic 3-step proof for ALL real d >= 81 at eta=0.90: r_all(nu_2(d,0.90), 0.90) >= +0.12005 > 0 (while r_2basis = r_single = 0)
+  [PASS] All 31 prime powers 2 <= d < 81 verified at 2-basis boundary: min r_all(eta=0.90) = +0.06947, min r_all(eta=0.80) = +0.05671 (all > 0)
+
+==============================================================================
+MODULE 8: Click-Projector Refinement near eta -> 1/2+ (d = 2, 7-Word Matrix)
+==============================================================================
+  [PASS] d=2, eta=0.60, nu2=0.950753: r_CERT(with P_x) = +0.027109 > 0 (r_hon UB = +0.028040, ratio=0.9668)
+  [PASS] d=2, eta=0.55, nu2=0.976898: r_CERT(with P_x) = +0.013988 > 0 (r_hon UB = +0.015510, ratio=0.9018)
+  [PASS] d=2, eta=0.52, nu2=0.991789: r_CERT(with P_x) = +0.003783 > 0 (r_hon UB = +0.006802, ratio=0.5562)
+
+==============================================================================
+MODULE 9: Tight Simultaneous Noise & Loss Threshold Tables (d = 2..11 & d -> inf)
+==============================================================================
+
+  Table I: Critical Visibility nu_cr(eta) [2-Basis = Single-Key EXACT | All-Bases LB | All-Bases UB]
+    d |          eta=1.00           |          eta=0.90           |          eta=0.80           |          eta=0.70          
+    2 | 0.77994 / 0.75301 / 0.74761 | 0.81519 / 0.79074 / 0.78634 | 0.85510 / 0.83440 / 0.83080 | 0.90032 / 0.88541 / 0.88208
+    3 | 0.76081 / 0.71718 / 0.71291 | 0.79814 / 0.75846 / 0.75513 | 0.84077 / 0.80685 / 0.80426 | 0.88959 / 0.86423 / 0.86186
+    4 | 0.74761 / 0.69446 / 0.69102 | 0.78634 / 0.73789 / 0.73532 | 0.83080 / 0.78917 / 0.78726 | 0.88208 / 0.85047 / 0.84876
+    5 | 0.73767 / 0.67858 / 0.67574 | 0.77742 / 0.72348 / 0.72142 | 0.82324 / 0.77673 / 0.77528 | 0.87635 / 0.84073 / 0.83944
+    7 | 0.72322 / 0.65753 / 0.65547 | 0.76443 / 0.70433 / 0.70291 | 0.81219 / 0.76013 / 0.75920 | 0.86794 / 0.82764 / 0.82684
+    8 | 0.71769 / 0.65010 / 0.64830 | 0.75944 / 0.69755 / 0.69634 | 0.80794 / 0.75424 / 0.75347 | 0.86468 / 0.82297 / 0.82232
+    9 | 0.71291 / 0.64396 / 0.64237 | 0.75513 / 0.69194 / 0.69089 | 0.80426 / 0.74935 / 0.74871 | 0.86186 / 0.81908 / 0.81854
+   11 | 0.70500 / 0.63434 / 0.63305 | 0.74798 / 0.68313 / 0.68231 | 0.79814 / 0.74166 / 0.74118 | 0.85716 / 0.81295 / 0.81255
+
+  Table II: Critical Efficiency eta_cr(nu) [2-Basis = Single-Key EXACT | All-Bases LB | All-Bases UB]
+    d |      nu=1.00      |           nu=0.95           |           nu=0.90           |           nu=0.80          
+    2 | 0.50000 / 0.50000 | 0.60144 / 0.59212 / 0.58485 | 0.70067 / 0.67409 / 0.66808 | 0.94161 / 0.87749 / 0.86774
+    3 | 0.50000 / 0.50000 | 0.59106 / 0.57650 / 0.57131 | 0.68028 / 0.64549 / 0.64155 | 0.89534 / 0.81319 / 0.80808
+    4 | 0.50000 / 0.50000 | 0.58485 / 0.56827 / 0.56435 | 0.66808 / 0.63080 / 0.62797 | 0.86774 / 0.78096 / 0.77783
+    5 | 0.50000 / 0.50000 | 0.58059 / 0.56317 / 0.56005 | 0.65973 / 0.62177 / 0.61959 | 0.84889 / 0.76142 / 0.75932
+    7 | 0.50000 / 0.50000 | 0.57496 / 0.55710 / 0.55491 | 0.64871 / 0.61109 / 0.60962 | 0.82411 / 0.73859 / 0.73745
+    8 | 0.50000 / 0.50000 | 0.57297 / 0.55513 / 0.55323 | 0.64480 / 0.60761 / 0.60636 | 0.81535 / 0.73125 / 0.73036
+    9 | 0.50000 / 0.50000 | 0.57131 / 0.55355 / 0.55188 | 0.64155 / 0.60485 / 0.60375 | 0.80808 / 0.72542 / 0.72470
+   11 | 0.50000 / 0.50000 | 0.56867 / 0.55119 / 0.54984 | 0.63641 / 0.60068 / 0.59981 | 0.79659 / 0.71670 / 0.71620
+
+  Asymptotic Tightness at 2-Basis Boundary (eta = 0.80, d -> infinity):
+    d=      2, nu2=0.85510: r_LB=+0.056708, r_UB=+0.065479, ratio=0.866040
+    d=      3, nu2=0.84077: r_LB=+0.132226, r_UB=+0.140679, ratio=0.939915
+    d=      5, nu2=0.82324: r_LB=+0.239371, r_UB=+0.245156, ratio=0.976403
+    d=     11, nu2=0.79814: r_LB=+0.389412, r_UB=+0.391663, ratio=0.994251
+    d=    101, nu2=0.74448: r_LB=+0.617146, r_UB=+0.617211, ratio=0.999894
+    d=   1009, nu2=0.71150: r_LB=+0.687604, r_UB=+0.687607, ratio=0.999996
+    d=1000003, nu2=0.67086: r_LB=+0.731225, r_UB=+0.731225, ratio=1.000000
+
+==============================================================================
+MODULE 10: Negative Controls & Adversarial Stress Tests
+==============================================================================
+  [PASS] Zero false positives at eta <= 0.50 across d in {2,3,5,11} and nu up to 0.9999
+  [PASS] Out-of-PSD-domain x < x_min and x > x_max cleanly rejected (min_eig < -1e-4)
+  [PASS] 2-basis Bell-diagonal state fails 3rd MUB test: vis_Y = 0.6400 = nu^2 < nu = 0.8000
+
+==============================================================================
+ALL 10 VERIFICATION MODULES PASSED WITH ZERO ERRORS!
+==============================================================================
