@@ -1,0 +1,72 @@
+==========================================================================
+PC-010072 (IQOQI OQP-27B): Complete Exact Verification Suite
+==========================================================================
+
+=== MODULE 1: Exact Rational Enclosure of pi, Catalan G, and pi^2/(16G) ===
+  pi in [3.141592653589793, 3.141592653589793] (width 1.84e-35)
+  G  in [0.915965589177, 0.915965599175] (width 1.00e-08)
+  pi^2/(16G) in [0.673442622325, 0.673442629676]
+  CERTIFIED (exact Fraction): pi^2/(16G) > 6734425/10000000 > 67344/100000 > 673/1000
+  MODULE 1: PASS
+
+=== MODULE 2: Verbatim DKZ Bases & Elementary All-d Local Model (Theorem 1) ===
+  d= 3: full d^4 LHV err=1.39e-16 | v_LHV=0.6961524227 <= 2/I_ME=0.6961524227 | v_LHV > pi^2/(16G): OK
+  d= 4: full d^4 LHV err=1.11e-16 | v_LHV=0.6825586186 <= 2/I_ME=0.6905497395 | v_LHV > pi^2/(16G): OK
+  d= 5: full d^4 LHV err=1.67e-16 | v_LHV=0.6802350521 <= 2/I_ME=0.6871565744 | v_LHV > pi^2/(16G): OK
+  d= 6: full d^4 LHV err=8.33e-17 | v_LHV=0.6775718139 <= 2/I_ME=0.6848837511 | v_LHV > pi^2/(16G): OK
+  d= 7: full d^4 LHV err=8.33e-17 | v_LHV=0.6767210606 <= 2/I_ME=0.6832559054 | v_LHV > pi^2/(16G): OK
+  d= 8: full d^4 LHV err=8.33e-17 | v_LHV=0.6757819740 <= 2/I_ME=0.6820329582 | v_LHV > pi^2/(16G): OK
+  d=  10: link LHV verified | v_LHV=0.6749449361 <= 2/I_ME=0.6803183201 | > pi^2/(16G): OK
+  d=  20: link LHV verified | v_LHV=0.6738199632 <= 2/I_ME=0.6768825869 | > pi^2/(16G): OK
+  d=  50: link LHV verified | v_LHV=0.6735030806 <= 2/I_ME=0.6748187718 | > pi^2/(16G): OK
+  d= 100: link LHV verified | v_LHV=0.6734577425 <= 2/I_ME=0.6741306964 | > pi^2/(16G): OK
+  d= 500: link LHV verified | v_LHV=0.6734432307 <= 2/I_ME=0.6735802375 | > pi^2/(16G): OK
+  d=1408: link LHV verified | v_LHV=0.6734427023 <= 2/I_ME=0.6734914935 | > pi^2/(16G): OK
+  d=5760: link LHV verified | v_LHV=0.6734426306 <= 2/I_ME=0.6734545714 | > pi^2/(16G): OK
+  d=1408 verbatim 1408x1408 DKZ matrices & Born law check: max err=4.73e-17
+  d= 3: HiGHS LP v_c(DKZ)=0.6961524227 == 2/I_ME=0.6961524227
+  d= 4: HiGHS LP v_c(DKZ)=0.6905497395 == 2/I_ME=0.6905497395
+  d= 5: HiGHS LP v_c(DKZ)=0.6871565744 == 2/I_ME=0.6871565744
+  MODULE 2: PASS
+
+=== MODULE 3: Universal Lower Bound v_c >= 1/2 (Lemma 1) ===
+  d=5: Haar-random 4-basis strategy, (P1+P2)/2 reproduces 0.5*P + 0.5*u (err=5.55e-17)
+  d=6: Haar-random 4-basis strategy, (P1+P2)/2 reproduces 0.5*P + 0.5*u (err=2.08e-17)
+  d=7: Haar-random 4-basis strategy, (P1+P2)/2 reproduces 0.5*P + 0.5*u (err=2.78e-17)
+  MODULE 3: PASS
+
+=== MODULE 4: Exact Q(sqrt(2)) & Full 1408x1408 Certification at d = 1408 (Theorem 2a) ===
+  Deterministic local bound verified exhaustively: max_same_block=18, max_split_block=18 == 18
+  Exact E_P[g]  = (1361/512) + (1907/1024)*sqrt(2) = 5.291899671333
+  Exact E_u[g]  = 101/64 = 1.578125000000
+  Exact B(P)    = (1361/128) + (1907/256)*sqrt(2) = 21.167598685334
+  Exact B(u)    = 2021/176 = 11.482954545455
+  Exact v_upper = (21967344/437168911) + (192484952/437168911)*sqrt(2) = 0.672925650175
+  CERTIFIED (exact Q(sqrt(2))): v_upper(1408) < 673/1000 < pi^2/(16G) < v_c(DKZ_1408)
+  Direct 1408x1408 matrix Born-rule check: |dBP|=7.11e-15, |dBu|=0.00e+00, |dvc|=3.33e-16
+  MODULE 4: PASS
+
+=== MODULE 5: Exact Q(sqrt(2)) Certification for EVERY Integer d >= 5760 (Theorem 2b) ===
+  Analytical worst-case bound: at d1 = 5888, v_worst(d1) = 0.673408521075 < pi^2/(16G)_lo = 0.673442622325
+  By monotonicity, EVERY integer d >= 5888 is certified analytically in Q(sqrt(2))!
+  Exhaustive exact Q(sqrt(2)) check for all 128 integers in [5760, 5887]: max v_upper = 0.673315923291 at d=5887 < pi^2/(16G)_lo
+  Sharpness check: d=5759 gives v_upper = 0.673736035758 > pi^2/(16G)
+  MODULE 5: PASS
+
+=== MODULE 6: Pure Tensor-Product CHSH^{otimes k} & Asymptotic Limit 1/2 (Theorem 3) ===
+  k= 555 (d=2^555 , t= 88, s= 290, 3t+s= 554<k): exact v_c <= 0.6733012037 < 0.6734 (exact Z[sqrt(2)], 0.00s)
+  k=1000 (d=2^1000, t=159, s= 522, 3t+s= 999<k): exact v_c <= 0.6044611554 < 0.6050 (exact Z[sqrt(2)], 0.01s)
+  k=2000 (d=2^2000, t=318, s=1045, 3t+s=1999<k): exact v_c <= 0.5386960106 < 0.5400 (exact Z[sqrt(2)], 0.07s)
+  k=5000 (d=2^5000, t=799, s=2602, 3t+s=4999<k): exact v_c <= 0.5028792398 < 0.5030 (exact Z[sqrt(2)], 0.75s)
+  Hoeffding asymptotic proof constants verified for all k >= 200 (pure tensor) & k >= 100 (all-d direct sum)
+  MODULE 6: PASS
+
+=== MODULE 7: Negative Controls & Tamper Checks ===
+  Tamper test 1 (g[4]: 0 -> 1 on k=7): valid strategy (1,1,1,4) gives 19 > 18 (detected!)
+  Tamper test 2 (3t + s = k at k=10, t=2, s=4): strategy (2,2,2,4) gives 7 > 6 (detected!)
+  Consistency check (d=4): v_c(CHSH^{otimes 2}) = 0.70710678 > v_c(DKZ_4) = 0.69054974
+  MODULE 7: PASS
+
+==========================================================================
+ALL 7 VERIFICATION MODULES PASSED (total elapsed: 3.78s)
+==========================================================================
