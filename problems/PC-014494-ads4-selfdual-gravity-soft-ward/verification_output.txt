@@ -1,0 +1,73 @@
+PC-014494 Independent Verification Suite
+
+==============================================================================
+  MODULE 1: Lipstein-Nagy bracket {f,g}_* isomorphism, center & non-closure
+==============================================================================
+[PASS] Phi({f,g}_*) == {Phi(f), Phi(g)}_{(u_tilde, w)} identically.
+[PASS] {(u-v)^2 c(v,wb), g}_* == 0 identically (infinite-dim center).
+[PASS] LN mode bracket eq. (38) verified; closure generates Laurent powers of u_tilde.
+
+==============================================================================
+  MODULE 2: Exact relations among L_Lambda w_{1+inf}, g_P, and W(L_Lambda w_{1+inf})
+==============================================================================
+[PASS] Taylor-Zhu / Bittleston ball bracket {w^p_{mb,m}, w^q_{nb,n}}_Lambda verified.
+[PASS] Exact Darboux-swap isomorphism Psi_Lam: W(L_Lambda w_{1+inf}) ~= g_P verified for all Lam != 0.
+[PASS] In g_P: F_0 is infinite-dim abelian and locally ad-nilpotent ((ad X0)^3(F_2) = 0).
+[PASS] Locally ad-nilpotent invariant & sp(4,C) ~= so(5,C) embedding verified => g_TZ != g_P != g_LN.
+
+==============================================================================
+  MODULE 3: Exact curved twistor Lax pair [V1, V2] = 0 and light-cone parabolic p_7
+==============================================================================
+[PASS] Exact curved Lax pair [V1, V2] = 0 <=> Lipstein-Nagy AdS_4 SDG PDE verified.
+[PASS] Poincare contact 1-form restricts on L_x to (u-v)(l1 dl0 - l0 dl1) = 2z <dlam lam>.
+
+==============================================================================
+  MODULE 4: Complete Lie point symmetry algebra g_pt, Weyl curvature & boundary metric
+==============================================================================
+[PASS] Complete g_pt = {(X in sl_2, Y(v,wb), Z(v,wb), f0(v,wb))} solves E_lin(dphi) = xi.dE + C*E and is tangent to z=0.
+[PASS] Exact Lie algebra closure of g_pt verified (with abelian ideal I_0 and 2-step nilpotent ideal I_1).
+[PASS] Linearized Weyl tensor C^(1)[h(F)] == 0 for ALL g_pt (pure light-cone diffeos) and u^3; C_(u,wb,u,wb)[u^4] = -24(u-v).
+[PASS] 1/z pole cancels identically in h_{wb wb}; scalar Dirichlet Phi_P(0)=0 gives h_{wb wb}|_{z=0} = -2 d_z Phi_P(0) = -2 M != 0.
+
+==============================================================================
+  MODULE 5: Exact verification of arXiv:2610.32957 differential amplitude operators (M3, M4, M5)
+==============================================================================
+[PASS] 4-point differential operator eq. (4.12) == eq. (4.11) identically; double spurious pole 1/S_{1,2}^2 cancels.
+[PASS] 5-point differential amplitude operator sum (12 caterpillars + 3 snowflakes) matches perturbiner: rel_err = 1.124e-49.
+
+==============================================================================
+  MODULE 6: Homogeneous parabolic p_7 Ward identities on M3, M4, M5
+==============================================================================
+[PASS] M3: D-err=5.57e-43, J_xy-err=4.60e-19, R_--err=0.00e+00, K_w-err=2.47e-15.
+[PASS] M4: D-err=1.00e-18, J_xy-err=8.39e-18, R_--err=1.22e-41, K_w-err=1.05e-14.
+[PASS] M5: D-err=4.00e-18, J_xy-err=2.24e-17, R_--err=1.67e-40, K_w-err=1.04e-14.
+
+==============================================================================
+  MODULE 7: Exact symbolic & real-Euclidean no-go theorem for SO(3) L_+ on M3
+==============================================================================
+[PASS] Symbolic diagonal obstruction (d_a d_b H)|_{b=a,E3=2} = (3*a**3 - 2*a**2 - 11*a - 10)/(2*(3*a + 2)**3) (a=1: -2/25, a=2: -1/64).
+[PASS] Real-Euclidean momentum obstruction |Delta(d_{kt1} d_{kt2} H)| = 5.042250e-03 != 0.
+
+==============================================================================
+  MODULE 8: Exact all-multiplicity soft Ward identities (r=0,1,2; d=0..3; resummed) on M3..M6
+==============================================================================
+[PASS] Symbolic shift matching for all-d r=1 (d=1..5) and r=2 (d=2..5) verified identically.
+[PASS] Leading O(eps^1) soft Ward identity M3 -> M2 (+contact): rel_err = 1.14e-11.
+[PASS] Leading O(eps^1) soft Ward identity M4 -> M3: rel_err = 1.05e-11.
+[PASS] Leading O(eps^1) soft Ward identity M5 -> M4: rel_err = 8.20e-13.
+[PASS] Leading O(eps^1) soft Ward identity M6 -> M5: rel_err = 5.71e-12.
+[PASS] Confirmed naive external-leg d/dE_a formula fails at 5 points (rel_err = 3.251e-01), fixed by boundary-momentum operator.
+[PASS] M4 -> M3 infinite soft tower: r=0 vanished; rel_err (d=2,r=2)=2.52e-20, (d=3,r=1)=5.56e-18, (d=3,r=2)=4.82e-18.
+[PASS] M5 -> M4 infinite soft tower: r=0 vanished; rel_err (d=2,r=2)=2.65e-20, (d=3,r=1)=4.74e-16, (d=3,r=2)=1.69e-17.
+[PASS] Subleading O(eps^2) soft Ward identity M6 -> M5: rel_err = 1.25e-16.
+[PASS] M4 -> M3 RESUMMED finite-shift Ward identities: r=0 (1.02e-27), r=1 rel_err=3.02e-19, r=2 rel_err=7.14e-13.
+[PASS] M5 -> M4 RESUMMED finite-shift Ward identities: r=0 (2.42e-28), r=1 rel_err=1.97e-19, r=2 rel_err=7.62e-13.
+
+==============================================================================
+  MODULE 9: Helicity-paired Dirichlet modes & covariance under so(5,C) -> W(L_Lambda w_{1+inf}) ~= g_P
+==============================================================================
+[PASS] Helicity-paired Dirichlet modes W^p_{mb,m} = w^p_{mb,m} + Lam^{3-2p} bar_w^{3-p}_{mb,m} uniquely fixed by so(5,C) covariance and B_ij = 0.
+
+==============================================================================
+  ALL 9 VERIFICATION MODULES PASSED WITH ZERO ERRORS
+==============================================================================
