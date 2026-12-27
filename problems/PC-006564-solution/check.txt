@@ -1,0 +1,2 @@
+Paths by stopped length, 0 denotes fewer than 2 queries
+[(0, 88320), (2, 96096), (3, 2208)]
