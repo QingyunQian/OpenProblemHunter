@@ -1,0 +1,21 @@
+(2,) 2 directions checked 2
+(2,) 5 directions checked 2
+(2,) 9 directions checked 2
+(3,) 2 directions checked 3
+(3,) 5 directions checked 3
+(3,) 9 directions checked 3
+(2, 2) 2 directions checked 4
+(2, 2) 5 directions checked 4
+(2, 2) 9 directions checked 4
+(2, 3) 2 directions checked 5
+(2, 3) 5 directions checked 5
+(2, 3) 9 directions checked 5
+(3, 2) 2 directions checked 5
+(3, 2) 5 directions checked 5
+(3, 2) 9 directions checked 5
+(2, 3, 4) 2 directions checked 9
+(2, 3, 4) 5 directions checked 9
+(2, 3, 4) 9 directions checked 9
+(4, 2, 2) 2 directions checked 8
+(4, 2, 2) 5 directions checked 8
+(4, 2, 2) 9 directions checked 8
