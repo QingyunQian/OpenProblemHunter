@@ -1,0 +1,2 @@
+knots, maximum relative power discrepancy 3366 0.009511285951349223
+relative power lower bound 0.007982415915658056
