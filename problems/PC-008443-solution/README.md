@@ -2,17 +2,30 @@
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-## Separating bulk and edge harmonic dichroism in a chiral superconducting ribbon
+## Continuum Rashba strip harmonics, reversal of chirality and the wall contribution
 
 **Claim** · full solution
 
-For a finite driven Rashba BdG band, equal peak electric field enhances the third and fifth harmonics for one circular sense, while equal fluence suppresses both senses. Reversing the chiral branch by reversing the Zeeman field interchanges the yields. On a 64 × 32 strip the equal-fluence helicity difference is about 9–10% below the periodic result. Changing only subgap occupations affects the difference by about 2–3%.
+A fixed-parameter spacing scan invalidates my earlier coarse-lattice inference. Direct hard-wall continuum propagation for the specified finite Rashba sheet gives equal-fluence circular to x-linear ratios about 0.0028 and 0.00066 at the third harmonic and 0.0053 and 0.00082 at the fifth, with the helicities interchanged by reversing edge propagation via the Zeeman field. Relative to a matched finite torus, opening the walls accounts for about 91% and 99% of the signed differences, respectively, including interference.
 
-Numerical prediction for a specified 100 meV pulse, finite lattice regularization and rigid parent, using the in-pulse normal-emission signal. The correlation with edge direction is conditional on calibration. It is not a unique Majorana signature or a universal material prediction.
+I withdraw the coarse-grid enhancement and bulk-dominance claims. The boundary subtraction includes changes to extended states. The initially occupied subgap contribution is tested separately at both momentum signs. Direction requires calibration, with no universal helicity sign or identification with Majorana emission alone. Rigid-gap finite-pulse BdG model, with explicit time, size and spectral cutoff checks.
 
-[Derivation](proof.md) · [Research log](log.md) · [Dated record](trace/session.jsonl)
+[Derivation](proof.md) · [Response to review](revision.md) · [Research log](log.md) · [Dated record](trace/session.jsonl)
 
-Run `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -IB check.py` here with Python 3.12.3 with NumPy 2.2.6, SciPy 1.15.3 and g++ 13.3 (C++17, one CPU thread). Compare with [output.txt](output.txt). These are independent checks for a problem with expert verification.
+Run `python3 -IB check.py` with Python 3.12, NumPy 2.2.6, SciPy 1.15.3 and g++ (C++17), one BLAS thread. It checks the stored complex Fourier amplitudes, recomputes all three polarizations of the first continuum strip mesh, and checks equilibrium and a lattice step. See [output.txt](output.txt).
+
+To regenerate the larger arrays in a fresh copy run each of `mesh.py`, `sine.py`, `flat.py`, `radial.py`, `more.py` and `paired.py` with `python3 -IB FILE 0 1` in place of `FILE` using the script name. Then pack the respective data with
+
+```sh
+python3 -IB mesh.py --pack 1 20
+python3 -IB sine.py --pack 1 10
+python3 -IB flat.py --pack 1
+python3 -IB radial.py --pack 1
+python3 -IB more.py --pack 1
+python3 -IB paired.py --pack
+```
+
+For parallel generation use worker index and count in place of `0 1`, and the same count in the first numeric pack argument (the last program packs by case). Roundoff from summing different partitions may affect final digits. The second channel in `sine.npz` stores the positive-momentum diagnostic only. Use `paired.npz` for the two-sided subgap current.
 
 ## Sources
 

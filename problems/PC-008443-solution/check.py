@@ -152,20 +152,92 @@ if __name__=='__main__':
             topology(B,L)
     chirality(32,.55)
     chirality(32,-.55)
-    q=1/np.sqrt(2)
-    from scipy.optimize import minimize_scalar
-    slope=lambda x: np.sin(x)*np.sin(x/12)**2-np.cos(x)*np.sin(x/6)/12
-    p=-minimize_scalar(lambda x:-slope(x),bounds=(6*pi,7*pi),method='bounded').fun
-    print("E peak ratio %.8f"%p)
-    fields=[(1.,0.),(q,q),(q,-q),(0.,1.),(1.,1.),(1.,-1.),(p,p),(p,-p)]
-    report(32,64,40,fields=fields,extra=True)
-    report(32,64,40,wrap=True)
-    report(32,64,64)
-    report(32,96,32)
-    report(32,64,32,cut=.14)
-    report(24,48,32)
-    report(24,48,32,wrap=True)
-    report(24,48,32,B=-.55)
-    report(24,48,32,B=.10)
-    report(24,48,32,amp=.008)
-    report(24,48,32,C=10)
+
+    import sys
+    from pathlib import Path
+    sys.path.insert(0,str(Path(__file__).resolve().parent))
+    import sine as s
+    import flat,radial,more
+    # Check chirality without using the square-lattice regularization.
+    radii=np.linspace(0,3,3001)
+    xi=radii**2-.10
+    v=.9*radii
+    B,delta=.55,.25
+    low=np.sqrt(xi**2+v**2+B**2+delta**2-2*np.sqrt(B**2*(xi**2+delta**2)+xi**2*v**2))
+    print('plane gap grid and Lipschitz lower estimate','%.7g %.7g'%(low.min(),low.min()-.0005*6.9))
+    assert low.min()-.0005*6.9>.195
+    def branch(k,H=20,n=72):
+        p,p2=s.operators(n,H)
+        ham0=np.kron(s.static(k),np.eye(n))+np.kron(s.r,p2)+s.so*np.kron(s.r@s.x,p)
+        e,V=eigh(ham0)
+        u=V[:,2*n-1].reshape(4,n)
+        z=(np.arange(1024)+.5)/1024
+        den=(abs(u@np.sin(pi*np.arange(1,n+1)[:,None]*z))**2).sum(axis=0)
+        print('lower occupied branch k energy and mean y',k,'%.7g %.6g'%(e[2*n-1],H*(z@den)/den.sum()))
+    for k in (-.1,.05,.1,.2):branch(k)
+    ks=np.r_[16:21,28:33]
+    def power(S):
+        return ((abs(S[...,:10])**2+abs(S[...,10:])**2)*(ks/6)**2*.5).reshape(*S.shape[:-1],2,5).sum(-1)
+    def disp(t):return ' '.join('%.6g'%v for v in np.ravel(t))
+    def rep(x):
+        y=power(x)
+        assert np.isfinite(y).all()
+        print('linear + - by row (3 and 5)',disp(y),'ratio',disp(y[1:]/y[0]),'contrast',disp(y[1]-y[2]))
+        return y[1]-y[2]
+    with np.load('lines.npz') as data:
+        assert data['lines'].shape==(20,3,3,20)
+        for key,S in zip(data['params'],data['lines']):
+            print('grid m L H M wrap sub',*key)
+            rep(S[0])
+    with np.load('flat.npz') as d:
+        periodic=d['data']
+        np.testing.assert_array_equal(d['cases'],flat.cases)
+        for q,v in zip(flat.cases,periodic):
+            print('torus',q);rep(v)
+    with np.load('radial.npz') as d:
+        infinite=d['data']
+        np.testing.assert_array_equal(d['cases'],radial.cases)
+        for q,v in zip(radial.cases,infinite):
+            print('plane',q);rep(v)
+    def contrast(S):
+        y=power(S)
+        return y[-2]-y[-1]
+    import paired
+    with np.load('paired.npz') as p0:
+        np.testing.assert_allclose(p0['keys'],paired.keys)
+        pairvals=p0['S']
+        paircount=p0['num']
+    with np.load('sine.npz') as d:
+        hard=d['data'][...,0]
+        sub=d['data'][...,1]
+        np.testing.assert_array_equal(d['configs'],s.configs)
+        for i,(q,v,b) in enumerate(zip(s.configs,hard,sub)):
+            ref=periodic[2 if q[3]==20 else 3]
+            print('sine',q,'subgap',d['count'][i,0])
+            c=rep(v)
+            print('wall excess',disp(c-contrast(ref)),'delta current only',disp(contrast(v-ref)),'cross',disp(c-contrast(ref)-contrast(v-ref)))
+
+        for i in [6,7,8]:
+            assert np.all(power(hard[i])[1:]<.01*power(hard[i])[0])
+        for j in range(3):
+            replay,num=s.run(*s.configs[0],j,0,1)
+            np.testing.assert_allclose(replay,d['data'][0,j],rtol=1.e-6,atol=5.e-12)
+            assert num==d['count'][0,j]
+    with np.load('more.npz') as d:
+        np.testing.assert_allclose(d['configs'],more.configs)
+        print('additional subgap counts',*d['count'])
+        a=d['data'][...,0];b=d['data'][...,1]
+        print('equal peak E vs x linear')
+        rep(np.stack([hard[6,0],a[0],a[1]]))
+        print('y linear powers',disp(power(a[2])))
+        print('B reversed powers',disp(power(a[3:5])))
+        np.testing.assert_allclose(power(a[3:5]),power(hard[6,1:][::-1]),rtol=1.e-5,atol=1.e-20)
+        for j in range(0,len(paired.keys),2):
+            ix,cut,_=paired.keys[j]
+            v=hard[ix,1:]
+            t=pairvals[j:j+2].sum(axis=2)
+            if cut==.195:np.testing.assert_allclose(2*pairvals[j:j+2,:,0],sub[ix,1:],atol=1e-13)
+            print('paired',ix,cut,paircount[j],'delete sub',disp(contrast(v-t)),'sub alone',disp(contrast(t)),'deletion effect',disp(contrast(v)-contrast(v-t)))
+        print('length 72')
+        rep(a[5:])
+    print('all data checks passed')

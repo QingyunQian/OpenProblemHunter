@@ -6,4 +6,10 @@ I selected a topological square-lattice Rashba ribbon and resolved its opposite-
 
 Developed with Codex. Dates are UTC. This problem shared a session with other research.
 
+## Revision
+
+I repeated the spacing test with hopping, Rashba term and gauge phase scaled together, then switched to a continuum sine Galerkin solution with two independent no-wall controls. I tested opposite Zeeman signs, two equal-strength conventions, transverse cutoffs, length and width. The reported subtraction uses absolute signed contrast and includes interference. A separate particle-hole paired calculation isolates the occupied subgap columns. Both the enhancement and bulk-origin inferences from the original spacing are withdrawn.
+
+[Review response](revision.md)
+
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
