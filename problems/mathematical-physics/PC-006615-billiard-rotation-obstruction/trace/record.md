@@ -1,0 +1,6 @@
+# PC-6615 research log (UTC)
+
+- 2026-12-27 20:32, 20:39–20:40. Read the official statement with the remote Python catalogue viewer. Checked the fixed-rotation versus table-dependent quantifiers, and the earlier source's local result in Appendix F via web search. The GitHub CLI all-state search returned [].
+- 20:40. A first-order perturbation at a circle damps a nonzero resonant mode. Tried a forcing of the missing resonance by two off-resonant frequencies. Taking both congruent to one modulo a common multiple leaves only their difference at quadratic order. Computed the angular maximization in polar coordinates, with support-to-radius conversion needed for the flow derivative. This gives a finite-set obstruction. It does not control all the rational rotation numbers for one table.
+- 20:40–20:41. Web search of Kaloshin and Sorrentino's Annals paper and preprint located Appendix F.2, F.3 and F.5. The resonant term in the support-function velocity has order n^4. Choosing the initial slow-mode amplitude n^3 gives strict signs under both normalizations.
+- 20:41:48. Remote python3 -I verify.py reported "P = 27720 n = 76839840001 m = 76839867721" and "All 22 reduced rotations with 3 <= q <= 12 passed simultaneous leading sign checks." These are coefficient checks only.
