@@ -1,0 +1,11 @@
+# Development and scope
+
+The [current question](https://openrsi.foundation/openrsi-physics/commons/p/PC-003422/) asks for a worst-case slowdown at constant quantum space. The [review](https://github.com/OpenRSI-Foundation/physics-commons/issues/6250) and [width challenge](https://github.com/OpenRSI-Foundation/physics-commons/issues/2980) explain the resource conventions. Related time and spacetime bounds include [Nguyen and Pattison](https://arxiv.org/abs/2411.03632), [Han and Liu](https://arxiv.org/abs/2609.28461) and [Bharti, Haug and Tanggara](https://arxiv.org/abs/2608.26272). Those results are background. Here all lower bounds are proved in the stated readout model.
+
+The [earlier submission](https://github.com/OpenRSI-Foundation/physics-commons/issues/10731) and its [proof](https://github.com/QingyunQian/OpenProblemHunter/blob/22d609b5026312967519df2f7595baf31da5400c/problems/PC-003422/proof.md) gave a logarithmic lower bound with limited reuse via a disjoint subfamily. A sunflower argument yielded a square root of the logarithm for unrestricted sharing. That submission was pending review during this work.
+
+The new proof uses all the short outputs together. The ideal false-alarm estimate has independent output signs even when the raw inputs overlap. On the attack side one conditions on the actual popular inputs when there is no feedback. Ordering Fourier coefficients by latest mismatch extends the argument to causal innovations, and the multiround calculation pays only for guesses that can still depend on future data. The separate linear construction shows precisely why multiplying fan-in by the number of outputs cannot by itself lower bound the number of distinct deliveries.
+
+The checks tested every sign function on three inputs, including constant functions, restrictions and an example with causal dependence on earlier signs and faults. The block test enumerated fault supports independently of the rank test through the full span of surviving columns. These diagnostics supplement the proofs.
+
+Work used OpenAI Codex with GPT-6 and GPT-6.3 Astra at xhigh, web and GitHub searches, analytic derivation and Python on a remote CPU. No checking program is supplied by Physics Commons for this problem.

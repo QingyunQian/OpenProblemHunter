@@ -1,0 +1,6 @@
+sign functions 256 restrictions 6912 feedback histories 64
+h 1 n 6 columns 1 1 1 1 1 1 iid failure 1/4096 union 1/4096
+h 2 n 8 columns 1 2 3 1 2 3 1 2 iid failure 71/32768 union 9/4096
+h 3 n 10 columns 1 2 4 7 3 5 6 1 2 4 iid failure 473/131072 union 61/16384
+h 4 n 12 columns 1 2 4 8 15 3 5 9 14 6 10 13 iid failure 23819/8388608 union 195/65536
+PASS
