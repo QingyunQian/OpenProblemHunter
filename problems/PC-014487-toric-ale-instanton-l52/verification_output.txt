@@ -1,0 +1,104 @@
+==============================================================================
+PC-014487 Verification Suite: Nonexistence of Smooth Toric ALE Instantons
+with End L(5,2)
+==============================================================================
+
+=== [Check 1] Admissible L(5,2) end vectors and open diamonds ===
+  Verified all 8 admissible L(5,2) end vectors v_n:
+    [(-5, -3), (-5, -2), (-5, 2), (-5, 3), (5, -3), (5, -2), (5, 2), (5, 3)]
+  Each open diamond D(v_0, v_n) has exactly 8 nonzero lattice points.
+  Verified kappa_1 != 0 and kappa_{n-1} != 0 for every diamond chain.
+  [Check 1 PASSED]
+
+=== [Check 2] 300-state Acyclicity Theorem & Irreducible Chains (all n -> inf) ===
+  All 8 end vectors have 300-state irreducible transition graphs.
+  Kahn topological sort confirms 100% ACYCLICITY on all 8 graphs.
+  Exact longest directed path in every 300-state DAG: 4 edges.
+  Exhaustive DFS across ALL n >= 1 terminated (max prefix length = 5).
+  TOTAL canonical irreducible chains in D across all n >= 1: 2
+    n=5: (-1, 1, -1, 1)
+    n=7: (-1, 1, 1, -1, -1, 1)
+  Corollary: EVERY kappa in D_n with n >= 8 admits a safe reduction (R1/R2/R3) into D_{n-1} U D_{n-2}.
+  [Check 2 PASSED]
+
+=== [Check 3] Exhaustive enumeration of D_n for n <= 10 ===
+  n= 1:  0 canonical chains (  0 oriented/reversed chains)
+  n= 2:  0 canonical chains (  0 oriented/reversed chains)
+  n= 3:  0 canonical chains (  0 oriented/reversed chains)
+  n= 4:  0 canonical chains (  0 oriented/reversed chains)
+  n= 5:  1 canonical chains (  2 oriented/reversed chains)
+  n= 6:  1 canonical chains (  4 oriented/reversed chains)
+  n= 7:  5 canonical chains ( 14 oriented/reversed chains)
+  n= 8:  8 canonical chains ( 32 oriented/reversed chains)
+  n= 9: 23 canonical chains ( 82 oriented/reversed chains)
+  n=10: 47 canonical chains (188 oriented/reversed chains)
+  Verified 1 <= r <= n-2 and full D_2 symmetry invariance for every chain.
+  [Check 3 PASSED]
+
+=== [Check 4 & Check 5] 55-digit Krawczyk Interval Certification + Matrix Cross-Check ===
+  n=5 r=2 (1, -1, 1, -1)                 [POS] M=1.6e-23  min_j b_j >= +0.15343085 > 0
+  n=6 r=2 (1, -1, 1, 0, 1)               [POS] M=1.7e-23  min_j b_j >= +0.09002097 > 0
+  n=7 r=3 (1, 0, 1, -1, 0, -1)           [POS] M=3.2e-23  min_j b_j >= +0.05066262 > 0
+  n=7 r=3 (1, -1, 1, 0, 0, -1)           [POS] M=3.7e-23  min_j b_j >= +0.02738465 > 0
+  n=7 r=3 (1, -1, 0, 0, 1, -1)           [POS] M=3.6e-23  min_j b_j >= +0.06414802 > 0
+  n=7 r=3 (1, -1, 0, -1, -1, 1)          [POS] M=3.5e-23  min_j b_j >= +0.05561138 > 0
+  n=7 r=3 (1, -1, -1, 1, 1, -1)          [POS] M=3.3e-23  min_j b_j >= +0.04743571 > 0
+  n=8 r=4 (1, -1, 0, -1, -1, 0, -1)      [POS] M=6.7e-23  min_j b_j >= +0.00579303 > 0
+  n=8 r=3 (1, 0, 1, 1, -1, -1, 1)        [POS] M=3.9e-23  min_j b_j >= +0.00166835 > 0
+  n=8 r=4 (1, -1, -1, 0, -1, 0, -1)      [POS] M=5.8e-23  min_j b_j >= +0.01891178 > 0
+  n=8 r=3 (1, -1, 0, 0, 1, 0, 1)         [POS] M=3.7e-23  min_j b_j >= +0.02345836 > 0
+  n=8 r=3 (1, 0, 0, -1, 1, 0, 1)         [POS] M=3.9e-23  min_j b_j >= +0.00395561 > 0
+  n=8 r=3 (1, -1, 1, 0, 0, 0, 1)         [NEG] M=4.0e-23  Psi(xi)   <= -0.01811464 < 0
+  n=8 r=4 (1, -1, -1, -1, -1, 1, -1)     [NEG] M=6.6e-23  Psi(xi)   <= -0.03100209 < 0
+  n=8 r=3 (1, -1, 1, 1, 0, -1, 1)        [NEG] M=4.0e-23  Psi(xi)   <= -0.03138618 < 0
+  n=9 r=3 (1, -1, 1, 1, 1, 1, 0, 1)      [NEG] M=4.1e-23  Psi(xi)   <= -0.06246602 < 0
+  n=9 r=3 (1, 0, 1, 1, 0, 1, 0, 1)       [NEG] M=4.1e-23  Psi(xi)   <= -0.01908928 < 0
+  n=9 r=4 (1, 0, 1, 1, -1, -1, 0, -1)    [NEG] M=7.5e-23  Psi(xi)   <= -0.03045003 < 0
+  n=9 r=4 (1, 0, 1, 0, 0, -1, 0, -1)     [NEG] M=6.3e-23  Psi(xi)   <= -0.00712251 < 0
+  n=9 r=4 (1, -1, 1, 1, 0, -1, 0, -1)    [NEG] M=7.2e-23  Psi(xi)   <= -0.06636264 < 0
+  n=9 r=4 (1, 0, 0, 0, 1, -1, 0, -1)     [NEG] M=6.5e-23  Psi(xi)   <= -0.03355185 < 0
+  n=9 r=4 (1, -1, 0, 1, 1, -1, 0, -1)    [NEG] M=6.2e-23  Psi(xi)   <= -0.04698081 < 0
+  n=9 r=4 (1, -1, -1, -1, -1, 1, 0, 1)   [NEG] M=6.7e-23  Psi(xi)   <= -0.04667553 < 0
+  n=9 r=4 (1, -1, 1, 0, 0, 0, 0, -1)     [NEG] M=7.1e-23  Psi(xi)   <= -0.06107654 < 0
+  n=9 r=4 (1, 0, 0, -1, 1, 0, 0, -1)     [NEG] M=7.5e-23  Psi(xi)   <= -0.02908718 < 0
+  n=9 r=4 (1, -1, 0, 0, 1, 0, 0, -1)     [NEG] M=7.1e-23  Psi(xi)   <= -0.01992960 < 0
+  n=9 r=4 (1, 0, 0, -1, 0, -1, -1, 1)    [NEG] M=6.9e-23  Psi(xi)   <= -0.02229758 < 0
+  n=9 r=4 (1, -1, -1, 1, 1, 0, 0, -1)    [NEG] M=6.7e-23  Psi(xi)   <= -0.03557888 < 0
+  n=9 r=4 (1, -1, 0, -1, -1, 0, 0, 1)    [NEG] M=7.1e-23  Psi(xi)   <= -0.03321528 < 0
+  n=9 r=4 (1, -1, 0, 1, 0, -1, 1, -1)    [NEG] M=6.9e-23  Psi(xi)   <= -0.07077448 < 0
+  n=9 r=4 (1, -1, 1, 0, -1, -1, -1, 1)   [NEG] M=6.9e-23  Psi(xi)   <= -0.07167853 < 0
+  n=9 r=4 (1, -1, 0, 0, 0, 0, 1, -1)     [NEG] M=6.7e-23  Psi(xi)   <= -0.01136828 < 0
+  n=9 r=4 (1, -1, 0, 0, 0, -1, -1, 1)    [NEG] M=6.7e-23  Psi(xi)   <= -0.01413043 < 0
+  n=9 r=4 (1, -1, -1, 1, 0, 0, 1, -1)    [NEG] M=6.8e-23  Psi(xi)   <= -0.04908471 < 0
+  n=9 r=4 (1, -1, 0, -1, 0, 0, -1, 1)    [NEG] M=7.1e-23  Psi(xi)   <= -0.04685926 < 0
+  n=9 r=4 (1, -1, -1, 0, 1, 0, 1, -1)    [NEG] M=6.9e-23  Psi(xi)   <= -0.04656360 < 0
+  n=9 r=4 (1, -1, -1, 0, 1, -1, -1, 1)   [NEG] M=6.7e-23  Psi(xi)   <= -0.04879779 < 0
+  n=9 r=4 (1, -1, -1, 0, 0, 1, 1, -1)    [NEG] M=6.4e-23  Psi(xi)   <= -0.01676482 < 0
+  Summary: 38/38 certified (12 POS, 26 NEG including ALL 23 of D_9).
+  Max Krawczyk contraction norm M_inf: 7.53e-23 (< 1e-20)
+  Max independent matrix-det vs Heine-sum relative diff: 9.88e-49 (< 1e-40)
+  [Check 4 & Check 5 PASSED]
+
+=== [Check 6] Exact rod-vector reduction of all 47 chains in D_10 into certified NEG(D_8 U D_9) ===
+  All 47/47 canonical chains in D_10 reduce via verified safe rules into certified NEG(D_8 U D_9):
+    R1(0,0)        : 14 chains
+    R2(+1)         :  3 chains
+    R2(-1)         : 30 chains
+  Combined with Check 2 (every kappa in D_n for n >= 11 reduces into D_{n-1} U D_{n-2})
+  and Check 4 (all 23 chains of D_9 have mu < 0), strong induction proves mu(kappa) < 0
+  for EVERY kappa in D_n for ALL n >= 9.
+  [Check 6 PASSED]
+
+=== [Check 7] Independent verification of core analytic identities ===
+  (a) Particle-hole duality (all 0<=s,j<=6): max rel err = 1.44e-55
+  (b) Single-Zero Insertion (R3) Christoffel S_* at eps=1e-10: |det(V_a,V_{a+2})| = 1.70e-29
+  (c) +-1-Deletion node-splitting affinity at eps=1e-10: err = 1.21e-10
+  (d) ALE first law |tr(Z S)| = 4.83e-31; Hessian |dxi.db - SOS| = 3.26e-31
+  [Check 7 PASSED]
+
+==============================================================================
+ALL 7 VERIFICATION CHECKS PASSED (3.25s).
+CONCLUSION: No smooth toric Ricci-flat ALE instanton has end L(5,2).
+Equivalently, every toric ALE instanton with |Gamma| = 5 is a 5-center
+collinear multi-Eguchi-Hanson metric.
+==============================================================================
