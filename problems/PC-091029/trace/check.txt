@@ -1,0 +1,3 @@
+dimension, root separation, product constraint and concavity margins OK
+10^12 times h=J enclosed by (496064706168, 496064706169)
+10^12 times optimal C enclosed by (1705834422156, 1705834422157)
