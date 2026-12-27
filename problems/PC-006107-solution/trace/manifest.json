@@ -6,9 +6,9 @@
   ],
   "harness": "Codex",
   "started": "2026-12-26T14:29:35Z",
-  "ended": "2026-12-26T15:40:05Z",
-  "events": 13,
-  "events_with_time": 13,
+  "ended": "2026-12-27T00:57:29Z",
+  "events": 19,
+  "events_with_time": 19,
   "unreadable_lines": 0,
   "kind": "session",
   "complete": false,
@@ -20,8 +20,8 @@
   "sources": [
     {
       "file": "activity.jsonl",
-      "sha256": "fbcef5dcb6d3f7df88e8fee9d68157f5976adb7e03358371916a3933a914de50",
-      "records": 12
+      "sha256": "32d7de2ae2c9087410b0110f64679c6ffd1d8481cfc686937b427e2170179f65",
+      "records": 17
     }
   ]
 }

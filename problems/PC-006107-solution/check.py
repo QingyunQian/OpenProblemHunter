@@ -75,3 +75,8 @@ if __name__=='__main__':
                   M,'%.7f %.7f %.7f'%(z/(M*M),*probs))
     for q in (.1,.01,.001):
         print('S(0,ky) / ky^2',q,'%.7f'%((1-(math.sin(q)/q)**2)/q**2))
+    import sys
+    from pathlib import Path
+    sys.path.insert(0,str(Path(__file__).resolve().parent))
+    from planar import main
+    main()

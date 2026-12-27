@@ -8,4 +8,8 @@ The script applies quadrature to a compact interval. It evaluates the crossing a
 
 Developed with Codex. Dates are UTC. This problem shared a session with other research.
 
+## Revision after [review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9303#issuecomment-8107590366)
+
+After the review I separated the guided model from the existence question. For the revised planar model I derived a coordinate transformation from the configurational integral of unlabelled points, kept the extreme displacements in the integration measure, and bounded the contribution of every binding pattern. I checked the transfer estimates, the shear test, and the interaction energy reconstructed directly from shuffled particle coordinates. The comparison with the potential switched off distinguishes what comes from the guides in the earlier model from what comes from the relative exclusions and energetic wells in the new one.
+
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver

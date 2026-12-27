@@ -2,13 +2,13 @@
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-## A finite-range row model with entropically stable sliding and crystal coexistence
+## An entropy-driven transition between a planar slider and a registered crystal with relative hard exclusions
 
 **Claim** · full solution
 
-In a constrained particle ensemble with mobile heights and fixed projected row pitch, a bounded anisotropic non-stealthy pair interaction gives a positive-temperature slider and a first-order transition to a registered crystal. I compute the bulk free energies, show the entropy advantage, and prove hyperuniformity and zero relaxed shear modulus, including a finite-size twist test.
+In a two-dimensional canonical ensemble with a flat configurational measure and a translation-invariant pair potential, I derive a nonperiodic, orientationally ordered, hyperuniform sliding phase at positive temperature, with a zero relaxed shear modulus along the rows. The bulk free energy has a first-order crossing with a registered crystal. Both phases and their entropy difference follow from bounds on all patterns of binding. Each particle moves in both coordinates, with a continuous distribution of projected neighbor distances in the slider.
 
-This is an existence construction in a specified ensemble. Guides impose the orientation and within-row pitch. Relative slides, vertical motion, binding and registry are integrated thermally. The result identifies a coexistence partner without assuming an exhaustive classification or drawing a conclusion about a free isotropic fluid.
+The new proof starts with unlabelled points and no guides or prescribed rows. A hard, nondecaying exclusion on relative separations enforces a capacity, and the filling saturates it. The choice of interaction is very restrictive. This leaves bounded, short-range or isotropic realizations in a free fluid open. The earlier guided model, retained as a partial result in guided.md, has zero pair energy in its slider. Its constraints alone give the slider diagnostics, while its potential introduces a competing crystal and the transition.
 
 [Derivation](proof.md) · [Research log](log.md) · [Dated record](trace/session.jsonl)
 

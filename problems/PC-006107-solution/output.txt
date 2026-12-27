@@ -19,3 +19,18 @@ M, pressure, Pr(all free), Pr(all active) 256 0.6915542 0.0000000 1.0000000
 S(0,ky) / ky^2 0.1 0.3328892
 S(0,ky) / ky^2 0.01 0.3333289
 S(0,ky) / ky^2 0.001 0.3333333
+direct pair sums vs fluctuation coordinates: allowed 520 forbidden 280
+free rows 24 beta_c, j, latent heat, entropy jump 9.555097757 0.959765088 0.035866840 0.342711162
+free rows 48 beta_c, j, latent heat, entropy jump 9.555097757 0.959765088 0.035866840 0.342711162
+free rows 96 beta_c, j, latent heat, entropy jump 9.555097757 0.959765088 0.035866840 0.342711162
+offset 0.00, singular ratio 1.000000000
+offset 0.05, singular ratio 0.998225257
+offset 0.20, singular ratio 0.972988679
+offset 0.50, singular ratio 0.846390047
+offset 1.00, singular ratio 0.328834869
+offset 4.00, singular ratio 0.000000000
+n increments 8 limiting-chain -log curvature 0.00457135, tail 1.2e-23
+n increments 16 limiting-chain -log curvature 0.000345396, tail 3.7e-57
+n increments 32 limiting-chain -log curvature 1.57523e-06, tail 1e-123
+n increments 64 limiting-chain -log curvature 3.21836e-11, tail 1.8e-256
+uniform horizontal fluctuation: spacing variance 0.166666667
