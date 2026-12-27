@@ -44,6 +44,55 @@ UNWANTED_SUFFIXES = {".pyc", ".pem", ".key"}
 
 SIZE_WARN_BYTES = 10 * 1024 * 1024  # 10 MiB
 
+TOPIC_DIRS: Set[str] = {
+    "high-energy",
+    "gravitation",
+    "astrophysics",
+    "nuclear",
+    "cosmology",
+    "quantum-information",
+    "quantum-physics",
+    "optics-photonics",
+    "atomic-molecular",
+    "condensed-matter",
+    "statistical",
+    "plasma",
+    "soft-matter",
+    "materials",
+    "mathematical-physics",
+    "fluid-dynamics",
+    "nonlinear-dynamics",
+    "biophysics",
+    "interdisciplinary",
+}
+
+
+def extract_problem_rel(raw_rel: str) -> str | None:
+    cleaned = raw_rel.strip().strip("/")
+    if not cleaned or cleaned == "README.md":
+        return None
+    parts = cleaned.split("/")
+    if parts[0] in TOPIC_DIRS:
+        if len(parts) < 2 or parts[1] == "README.md":
+            return None
+        return f"{parts[0]}/{parts[1]}"
+    return parts[0]
+
+
+def discover_problem_dirs(problems_root: Path | None = None) -> Set[str]:
+    root = problems_root if problems_root is not None else (REPO_ROOT / "problems")
+    found: Set[str] = set()
+    for p in root.iterdir():
+        if not p.is_dir():
+            continue
+        if p.name in TOPIC_DIRS:
+            for sub in p.iterdir():
+                if sub.is_dir():
+                    found.add(f"{p.name}/{sub.name}")
+        else:
+            found.add(p.name)
+    return found
+
 
 def git_ls_files() -> List[str]:
     out = subprocess.check_output(
@@ -200,10 +249,12 @@ def check_docs_site() -> Tuple[bool, List[str]]:
 def check_coverage_and_publications() -> Tuple[bool, List[str]]:
     errors: List[str] = []
     idx_text = (REPO_ROOT / "INDEX.md").read_text(encoding="utf-8", errors="replace")
-    indexed_dirs = set(re.findall(r"\(problems/([^/)]+)/?\)", idx_text))
-    disk_dirs = {
-        p.name for p in (REPO_ROOT / "problems").iterdir() if p.is_dir()
+    indexed_dirs = {
+        rel
+        for raw_rel in re.findall(r"\(problems/([^)#]+?)/?\)", idx_text)
+        if (rel := extract_problem_rel(raw_rel)) is not None
     }
+    disk_dirs = discover_problem_dirs()
     unindexed = sorted(disk_dirs - indexed_dirs)
     if unindexed:
         print(

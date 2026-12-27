@@ -290,7 +290,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 
 | Path | Contents |
 | :--- | :--- |
-| [`problems/`](problems/) | Solution, partial-result, and review directories (1550+ entries) |
+| [`problems/`](problems/) | Solution, partial-result, and review directories (1550+ entries; new entries organized under [19 topic folders](problems/README.md)) |
 | [`proposals/`](proposals/) | 154 proposed open problems with calibration verifiers and logs |
 | [`challenges/`](challenges/) | 56 formal problem and checker challenge bundles |
 | [`verifiers/`](verifiers/) | 40 standalone verifier packages for Physics Commons problems |
