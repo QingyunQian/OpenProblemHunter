@@ -1,0 +1,26 @@
+w 1 gap lower in millionths 14006 c upper in millionths 539000
+w 2 gap lower in millionths 15114 c upper in millionths 484800
+w 3 gap lower in millionths 14933 c upper in millionths 435984
+w 4 gap lower in millionths 11014 c upper in millionths 404719
+w 5 gap lower in millionths 7672 c upper in millionths 377440
+w 6 gap lower in millionths 5016 c upper in millionths 356386
+direct 1 1 1 1 gap lower in millionths 28013
+direct 1 1 2 0 gap lower in millionths 28013
+direct 1 2 2 1 gap lower in millionths 28013
+direct 1 2 3 0 gap lower in millionths 29120
+direct 1 3 3 1 gap lower in millionths 29012
+direct 1 3 4 0 gap lower in millionths 28940
+direct 1 4 4 1 gap lower in millionths 25425
+direct 2 2 2 0 gap lower in millionths 26596
+direct 2 2 2 2 gap lower in millionths 28013
+direct 2 2 3 1 gap lower in millionths 28851
+direct 2 2 4 0 gap lower in millionths 30228
+direct 2 3 3 0 gap lower in millionths 28030
+direct 2 3 3 2 gap lower in millionths 31991
+direct 2 3 4 1 gap lower in millionths 29276
+direct 2 4 4 0 gap lower in millionths 26070
+direct 2 4 4 2 gap lower in millionths 27739
+direct 3 3 3 1 gap lower in millionths 31149
+direct 3 3 3 3 gap lower in millionths 35124
+triples 50 direct triples 14 site profiles 74 commuting 44 gap lower in millionths 1337
+PASS
