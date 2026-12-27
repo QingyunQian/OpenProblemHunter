@@ -1,0 +1,5 @@
+full matrix invariant error 1.7763568394002505e-15
+noise scale 0.08 residual drift and covariance 9.395582052174403e-05 0.001328413544837398
+noise scale 0.04 residual drift and covariance 2.354988488072196e-05 0.0003330251287798347
+noise scale 0.02 residual drift and covariance 5.891284751702308e-06 8.331405930700475e-05
+noise scale 0.01 residual drift and covariance 1.473060562418027e-06 2.0832128528963656e-05
