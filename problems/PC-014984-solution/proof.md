@@ -1,26 +1,51 @@
-# A strict separating hypersurface characterizes hidden attractors in structurally stable flows
+# Hidden cycles between repelling orbits and a general barrier test
 
-## Geometric criterion
+**Block-free result.** On the spherical flows below, a cycle is hidden exactly when it lies between two repelling periodic orbits. Consecutive repellers single out one such attractor and directly give initial conditions. No attracting block, point on the target, or previously labelled basin is an input. I give a more general test with a different input requirement in Part II.
+
+## I. A property that also locates seeds
+
+Consider smooth autonomous fields on the two-sphere with just two equilibria, both hyperbolic sources. Off them suppose there are known cylindrical coordinates $`(\theta,z)\in S^1\times(-1,1)`$ approaching the poles uniformly as $`z\to\pm1`$, with positive angular speed bounded above and away from zero. There is a global transverse meridian at $`\theta=0`$. Assume its one-turn return $`T`$ extends to a $`C^1`$ map on $`[-1,1]`$ with $`T(\pm1)=\pm1`$, $`T'(\pm1)>1`$ and all interior fixed points hyperbolic. Require at least two attracting cycles. Use individual attracting periodic orbits as the attractors in this class. These conditions allow angular dependence and noncircular periodic orbits. Assume convergent validated enclosures of $`T,T'`$ on section intervals, including one-sided polar estimates. This is a **one-turn** data requirement. For example, a smooth scalar equation $`dz/d\theta=f(\theta,z)`$ on the closed cylinder with invariant ends gives these data by finite-time integration and the scalar variational equation.
+
+**Criterion.** An attracting cycle is hidden if and only if there is a repelling cycle on each of its two sides. In particular each ordered pair of *consecutive repellers* gives exactly one hidden attracting cycle, all hidden cycles occur this way, and every point of the open meridian interval between the two repellers is a seed for that same cycle.
+
+**Proof.** Uniqueness in the scalar equation gives increasing $`T`$ and the inverse is the backward turn. There are no higher-period section orbits. The zeros of $`D=T-\mathrm{id}`$ are simple and therefore finite by compactness. Immediately above the lower end $`D>0`$, and immediately below the upper end $`D<0`$. The zeros alternate, starting and ending with an attracting one in the interior. In each open gap between zeros the iterates move monotonically to the adjacent zero in the indicated direction, by continuity and monotonicity. Convergence on the meridian implies approach to the entire cycle by continuous dependence over the bounded time of a turn. The first and last attracting cycles therefore have seeds arbitrarily close to a pole. An interior attracting cycle has intervening repelling invariant circles shielding it from **both** poles. The polar components beyond these circles are open equilibrium neighborhoods. No trajectory from them crosses a repeller. Between two consecutive repellers there is precisely one attracting zero, and all section points between them approach it. This proves both assertions.
+
+**Finite certificate without locating the attracting orbit.** Seek two disjoint ordered rational intervals each with strict negative and positive values of $`D`$ at its left and right endpoints and $`D'>0`$ throughout. On the closed gap between the intervals certify by a finite cover the disjunction $`D>0`$ or $`D<0`$ or $`D'<0`$. This excludes any further repeller while allowing the attracting zero anywhere inside. The two tests use only strict inequalities and must succeed for sufficiently small brackets of consecutive repellers, by hyperbolicity and compactness. The midpoint of the **gap between the brackets** is already an initial state. To ensure an off-orbit seed, choose a rational point there where $`D\ne0`$ by enumeration. A short open section interval and a finite flow box through it give open sets of seeds as well. This construction searches for the two repellers, without asking for inward-facing boundaries around the target. If there is a single repeller there is no hidden cycle.
+
+For a decision with the candidate specified by ordinal position, isolate the repelling zeros only. Use the same disjunction on all remaining compact intervals beyond the polar collars, which are separately certified by $`D'>0`$. Strict signs at the ends of each repeller bracket and a strict derivative on it prove uniqueness. Enumerating finite lists and covers terminates, even if the requested cycle is self-excited. With $`k`$ repellers the attracting cycles are indexed $`1,\ldots,k+1`$ in order. Indices $`2,\ldots,k`$ pass the test. No grid of forward asymptotic destinations is needed. The argument uses the order structure of the section and does not assume a general position of numerically sampled basin boundaries.
+
+## II. A broader separation theorem with a supplied block
 
 Let $`\phi_t`$ be a smooth structurally stable flow on a closed connected smooth manifold with a Riemannian metric. Require hyperbolic equilibria, at least one unstable equilibrium and at least two attractors. For definiteness consider attractors given by nonempty compact trapping blocks $`U`$ with $`U=\overline{\operatorname{int}U}`$, $`U\ne M`$,
+
 
 ```math
 \phi_t U\subset U\quad(t\ge0),\qquad
 F(U)\subset\operatorname{int} U,\qquad F=\phi_1 .
 ```
 
+
 The attractor is $`A=\bigcap_{n\ge0} F^n(U)`$. This is a local description. A compact domain with strictly inward field at its smooth boundary is an example. The nested images converge to $`A`$ in the sense of eventual containment in every neighborhood, by compactness. Its basin consists exactly of the points reaching the interior of $`U`$ at some nonnegative integer time. Here convergence to the attractor means distance tending to zero.
 
 **Theorem.** Write $`X`$ for the vector field and $`P`$ for the finite equilibrium set. The following property of the surrounding geometry is necessary and sufficient for $`A`$ to be hidden in the sense of PC-14984. There is a smooth function $`g`$ with
+
 
 ```math
 g|_P>0,\qquad g|_U<0,\qquad Xg>0\quad\text{on }g^{-1}(0).
 \tag{1}
 ```
 
+
 Thus the separator is a compact regular hypersurface, possibly disconnected. Only the direction of the field **on it** is tested. In the other case there is an orbit approaching an equilibrium in backward time that enters $`\operatorname{int}U`$ in forward time, allowing the constant orbit if the equilibrium is in $`A`$.
 
 The condition is sufficient even without structural stability. The positive side cannot be left in forward time, so it supplies an open neighborhood of every equilibrium from which the target cannot be reached.
+
+
+### What follows from the converse barrier literature
+
+Equation (1) is a barrier certificate in exactly the positive-safe convention of [Ratschan, Definition 10 and Theorem 1](https://arxiv.org/pdf/1701.03948). His theorem assumes robust safety, disjoint closures of initial and unsafe sets, and bounded safe region in Euclidean space. He discusses the robust Morse–Smale converse of Wisniewski and Sloth, *IEEE Transactions on Automatic Control* 61, 1356–1361 (2016), reference 17. Here a small closed neighborhood of the equilibria plays the initial role, and the trapping block plays the unsafe role. They are separated for a hidden attractor.
+
+In fact the shadowing step below upgrades hiddenness to exclusion of sufficiently small chains. This supplies robust safety in the usual bounded-velocity-error interpretation: start close enough to $`P`$ to allow the first jump, use uniform finite-time continuous dependence to bound the one-step errors, and if the perturbed path contacts $`U`$ between samples, follow the true field from contact to the next sample. The endpoint is in $`U`$ and all jumps can still be kept strictly below the excluded tolerance. In charts the one-step error is bounded by a constant times the velocity error by Gronwall and compactness. Thus where a converse applies, barrier existence is already expected from shadowing and that converse. I claim no new general converse theorem. I give a direct compact-manifold construction from time-one chains, with an explicit transverse smooth level. Enumerating positive witnesses is also standard once strictness is available. The additional decision argument identifies and computes a **complementary** positive witness on a local unstable disk without a supplied robustness radius. Part I is independent of this machinery and gives seeds from repelling geometry alone.
 
 ### Why the separator must exist
 
@@ -34,16 +59,20 @@ Suppose now that $`A`$ is hidden. Choose $`\delta>0`$ for which **no** such chai
 
 Put $`S=\bigcup_{0\le t\le1}\phi_t K`$. It is compact, forward invariant and satisfies $`F(S)\subset\operatorname{int}S`$ since $`F`$ commutes with the flow. It misses $`U`$, as any intersection would imply $`F(K)\cap U\ne\varnothing`$. Take a smooth bump $`0\le\rho\le1`$, equal to one on $`S`$, with support disjoint from $`U`$ and mapped by $`F`$ into $`S`$. Such a neighborhood exists by the strict inclusion. Set
 
+
 ```math
 G(x)=\int_0^2 e^{-t}\rho(\phi_t x)\,dt,\qquad
 g=G-\tfrac12(e^{-1}-e^{-2}).
 ```
 
+
 On the support of $`\rho`$ the integral is at least $`e^{-1}-e^{-2}`$ from times 1 to 2. On $`U`$ it vanishes. Differentiating by moving the endpoints gives
+
 
 ```math
 XG=G-\rho+e^{-2}\rho\circ\phi_2 .
 ```
+
 
 Where $`g=0`$ one has $`\rho=0`$, so $`Xg>0`$. This proves necessity. The exponential weighting produces strict transversality without regularizing a basin boundary.
 
@@ -62,11 +91,13 @@ In a hyperbolic equilibrium chart write $`F(u,s)=(Au+a(u,s),Bs+b(u,s))`$ in unst
 
 Prescribe a small unstable coordinate $`u_0=v`$. On sequences $`z_j=(u_j,s_j)`$ in this ball for $`j\ge0`$, with $`j`$ counting **backwards**, set
 
+
 ```math
 u'_0=v,\quad
 u'_j=A^{-1}(u_{j-1}-a(z_j))\ (j\ge1),\qquad
 s'_j=B s_{j+1}+b(z_{j+1})\ (j\ge0).
 ```
+
 
 The map sends the closed sequence ball into itself and contracts with constant at most $`r+\eta<1`$. Its unique fixed point is a backward orbit. Iterating from the zero sequence preserves convergence to zero as $`j\to\infty`$, hence so does the uniform limit. This proves the local assertion used above and gives continuous dependence on $`v`$. A finite number of iterations for the zeroth entry uses finitely many coordinates and has a geometric error bound from the ball radius. Continuous-time convergence follows by uniform continuity for one unit of time. Zero-dimensional blocks are simply omitted.
 
@@ -74,15 +105,18 @@ Enumerate rational $`v`$ and nonnegative integers $`n`$ and verify $`F^n z_0\in\
 
 ## Seeds and a nonvacuous example
 
-A successful hidden certificate, together with the candidate block, yields more than a name for the attractor. There is a nonempty open set of seeds **outside** the supplied block,
+For Part II alone, the barrier does **not** identify points of the target basin on its negative side. The following open set of exterior seeds follows from the supplied block alone, even in a self-excited case,
+
 
 ```math
 F^{-1}(\operatorname{int}U)\setminus U .
 ```
 
+
 Indeed for a boundary point of $`U`$ its preimage lies outside $`U`$ by strict trapping. Approximate the boundary point from inside and pull back. An open ball with closure outside $`U`$ and image strictly inside can be certified by enumeration. It lies on the negative side of the separator, since the positive side is trapped and a point of the separator immediately enters the positive side. The entire negative side need not be the target basin.
 
-On the unit sphere take
+For an example satisfying both sets of assumptions, on the unit sphere take
+
 
 ```math
 \dot{\mathbf x}=e_z\times\mathbf x+
@@ -90,9 +124,23 @@ On the unit sphere take
 P(z)=-z(z^2-1/4)(z^2-9/16).
 ```
 
+
 Both poles are hyperbolic sources, with real expansion rate $`21/64`$. Away from them longitude has speed one and $`\dot z=(1-z^2)P(z)`$. There are attracting cycles at $`0,\pm3/4`$ and repelling cycles at $`\pm1/2`$. The outer attracting cycles are self-excited by their respective poles. For the central cycle take $`U=\{|z|\le1/8\}`$, $`g=z^2-(5/8)^2`$. The separating flux is $`96525/8388608>0`$. All points with $`1/8<|z|<1/2`$ are exterior seeds, while $`1/2<|z|<5/8`$ illustrates the warning above.
 
 This is a Morse–Smale flow. Its nonwandering set consists just of the listed hyperbolic elements by strict drift in each intervening strip. Connecting trajectories go from a repeller to an attractor and the invariant manifolds intersect transversely. Thus it belongs to the structurally stable class by the standard Morse–Smale structural stability theorem. The flux checks themselves are elementary and remain strict under small field perturbations. The general criterion uses shadowing for necessity, and need not apply to attractors with only a measure-theoretic basin or to nonhyperbolic bifurcations.
+
+To apply **Part I** forget $`U`$ and $`g`$. At each simple interior zero of $`b(z)=(1-z^2)P(z)`$ the return derivative is $`\exp(2\pi b'(z))`$, also valid one-sided at the poles. The two repellers are at $`\pm1/2`$. They alone select the hidden cycle. To make the section geometry asymmetric, push this field forward by preserving longitude and changing latitude to
+
+
+```math
+\zeta=z+(1-z^2)y/8,\qquad
+ (x',y')=(x,y)\sqrt{1-zy/4-(1-z^2)y^2/64},
+```
+
+
+where $`y`$ is the Cartesian second coordinate on the unit sphere. This is smooth including at the poles. The square root is positive and at fixed longitude $`\partial_z\zeta\ge1-3/16`$ since $`|z|\sqrt{1-z^2}\le1/2`$. The inverse is smooth by the nonzero latitude derivative and the nonsingular pole differentials. The pushforward is an angularly varying example of the same class.
+
+Choose the meridian of original longitude $`\pi/2`$ as angular origin. The two repellers cut it at $`\pm1/2+3\sqrt3/64`$. Since $`.08<3\sqrt3/64<.09`$, every latitude in $`[.08,.09]`$ on that meridian is a seed. Only afterwards, for validation, the attracting cycle crosses at $`.125`$, so none is on the attractor. [Exact rational checks](check.py) give the brackets in [output.txt](output.txt).
 
 ## Contributor
 

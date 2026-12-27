@@ -6,4 +6,10 @@ I checked the source question on separating properties, then the precise version
 
 The accompanying record covers this problem within a shared Codex session. Timestamps are in UTC and the manifest lists omissions.
 
+## Revision
+
+I withdrew the attribution of the preimage seeds to the separator. I added a block-free criterion in an explicit class with unstable equilibria. One-turn sign and derivative certificates on repelling cycles provide a nonempty seed interval before locating the attracting orbit, as illustrated by an angularly varying field. I identified the overlap with robust converse barrier results and separated the additional complementary search from the barrier construction.
+
+[Review response](revision.md)
+
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver

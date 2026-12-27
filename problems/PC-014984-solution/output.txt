@@ -9,3 +9,5 @@ outward flux 5/8 96525/8388608
 inward flux -1/8 33075/8388608
 inward flux 1/8 33075/8388608
 pole expansion rates 21/64 21/64
+repelling sections bounded by [('-21/50', '-41/100'), ('29/50', '59/100')]
+certified seed interval 2/25 9/100 attractor section 1/8

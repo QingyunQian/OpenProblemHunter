@@ -68,48 +68,19 @@ for a in (.2,.4,.55):
     L0=log(1/(2*pi*1.3e6*1e-12))
     print('offset',a,'barrier minimum %.3f'%(L0*a+a*atanh(a)))
 
-def thermodesign(N,nu):
-    def factor(f,Y):
-        if Y>=200:
-            return 0.
-        return S(f,N,nu*exp(-Y))/S(f,N,nu)
-    def J(f):
-        return quad(lambda y:sqrt(y)*factor(f,y),0,120,epsabs=1e-11,epsrel=1e-10,points=[1,10,20],limit=150)[0]
-    for f0 in (.2e6,.66e6,1.3e6,3.6e6,5e6):
-        print("N nu f J",N,nu,f0,"%.6f"%J(f0))
-    Tm=295
-    for Tp,T0,res in ((9,41,5.5),(10,63,.5)):
-        f0=1.3e6
-        b=1/(Tp**1.5*J(f0))
-        a=(.1*(1+(Tm/Tp)**1.5)-res)/factor(f0,2*T0/Tm)
-        def pre(f,T):
-            return S(f,N,nu)*(1+b*T**1.5*J(f))
-        def post(f,T):
-            return S(f,N,nu)*(res+a*factor(f,2*T0/T))
-        print("Tp T0 amplitude",Tp,T0,"%.6f %.6f"%(a,b))
-        for lo,hi in ((.2,5),(1.7,4.7),(.5,2.)):
-            s1=slope(lo*1e6,hi*1e6,lambda f:pre(f,Tm))
-            s2=slope(lo*1e6,hi*1e6,lambda f:post(f,Tm))
-            print('band pre post',lo,hi,'%.5f %.5f'%(s1,s2))
-        for t in (4,25,50,295):
-            print('T',t,'pre %.5f post %.5f'%(pre(f0,t)/S(f0,N,nu),post(f0,t)/S(f0,N,nu)))
-        for f in (.66e6,1.3e6):
-            tt=np.geomspace(4,295,501)
-            h=np.array([post(f,t)/S(f,N,nu) for t in tt])
-            Y=res+a*np.exp(-T0/tt)
-            rel=abs(h/Y-1)
-            i=np.argmax(rel)
-            print('f max rel T',f,'%.5f at %.3f'%(rel[i],tt[i]))
-        if res>1:
-            print("Au crossing %.4f"%brentq(lambda t:pre(f0,t)-post(f0,t),4,295))
 
-        else:
-            h=np.array([post(f0,t)/S(f0,N,nu) for t in tt])
-            print('max post/pre',round(float(np.max(h/(1+(tt/Tp)**1.5))),5))
-    for B in (82,126):
-        t=np.geomspace(4,295,1501)
-        A=np.array([factor(1.3e6,B/z) for z in t])
-        fit=np.exp(-B/(2*t))
-        print('B',B,'peak excess, temp, ratio %.6f %.3f %.5f'%(
-            (A-fit).max(),t[np.argmax(A-fit)],A[np.argmax(A-fit)]/fit[np.argmax(A-fit)]))
-thermodesign(2000,3e11)
+# Normalized inter-ion cross spectra from an independent angular integral.
+from scipy.special import jv
+def cross(a,m):
+    return quad(lambda r:r**3*exp(-r)*(jv(0,r*a)+m*jv(2,r*a)),0,120,epsabs=1e-12,epsrel=1e-12)[0]/6
+for a in (0.,.25,.5,.75,1.,1.5):
+    X,Y=cross(a,-1),cross(a,1)
+    assert abs(X-(1-4*a*a)/(1+a*a)**3.5)<1.e-11
+    assert abs(Y-1/(1+a*a)**2.5)<1.e-11
+    print('separation/d, longitudinal and transverse correlations','%.3g %.7g %.7g'%(2*a,X,Y))
+# Sensitivity of the band exponent to finite hop rates.
+for N in [200,2000]:
+    for rate in (1.e6,1.e7,1.e8,1.e9,1.e10,1.e11,3.e11,1.e12):
+        print('N rate and 1.7-4.7 MHz exponent',N,rate,'%.6f'%slope(1.7e6,4.7e6,lambda f:S(f,N,rate)))
+for T0 in [41.,63.]:
+    print('required barrier K, meV, kBT/barrier at 295K',2*T0,'%.5f %.5f'%(2*T0*.08617333,295/(2*T0)))

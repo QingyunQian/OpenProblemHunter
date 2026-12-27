@@ -25,3 +25,22 @@ for z in [-Q(1,4),Q(1,4)]:
     assert z*drift(z)<0
 assert p(1)<0<p(-1)
 print('pole expansion rates',p(-1),-p(1))
+
+# No candidate trapping block is used in the following test. Latitude order
+# comes from the factorized scalar drift. The section is at longitude pi/2.
+repels=[]
+for j,z in enumerate(roots[1:-1],1):
+    left=drift((z+roots[j-1])/2)
+    right=drift((z+roots[j+1])/2)
+    assert left*right<0
+    if left<0<right:repels.append(z)
+assert repels==[-Q(1,2),Q(1,2)]
+# Exact rational brackets for the deformed repelling sections
+# z -> z + (1-z^2)^(3/2)/8 and their midpoint.
+lb,ub=Q(8,100),Q(9,100)
+assert lb*lb < Q(27,4096) < ub*ub
+assert 1-Q(3,16)>0  # lower bound on latitude derivative
+print('repelling sections bounded by',[(str(z+lb),str(z+ub)) for z in repels])
+assert repels[0]+ub<lb<ub<repels[1]+lb
+assert ub<Q(1,8)
+print('certified seed interval',str(lb),str(ub),'attractor section',str(Q(1,8)))

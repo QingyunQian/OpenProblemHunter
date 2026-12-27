@@ -8,4 +8,10 @@ The [original calculation](https://github.com/QingyunQian/OpenProblemHunter/tree
 
 Developed with Codex. Dates are UTC. This problem shared a session with other research.
 
+## Revision
+
+I put the 300 Hz, peak-to-trough calibrated extremum readout first and withdrew the claimed experimental agreement. The article now separates short fits from the long-wave poles and leaves other GPE branches open. I repeated the nominal computation, omitted each wave number in turn, varied peak and trough weights and computed the effect of Gaussian image blur on the displacement readout.
+
+[Review response](revision.md)
+
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver

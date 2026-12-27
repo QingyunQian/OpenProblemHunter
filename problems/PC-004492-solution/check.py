@@ -86,13 +86,13 @@ def branch(r,K=k0,n=5,A=.26,sign=1,rt=3e-9,mu=mu,direct=0):
         V[h:]*=np.exp(-.5j*nu*T)*(-1.)**m[:,None]
         a=1j*np.log(eigvals(V))*2/T
         return a[np.argsort(abs(a))[:6]],abs(a.imag).max(),np.max(abs(np.exp(.5j*nu*T)*(-1.)**m*B[:h]-b)),V
-    def signals(V,q=0):
+    def signals(V,q=0,width=0.,peak=.5):
         U=1j*np.column_stack((np.r_[b,-b],np.r_[m*b,m*b]))
         ref=b
         out=[]
         J=np.arange(-2*n,2*n+1)
         v=np.stack((np.ones(len(J)),(-1.)**J))
-        dd=v @ (-J*J*np.convolve(b,b))
+        dd=v @ (-J*J*np.convolve(b,b)*np.exp(-.5*(width*J)**2))
         for _ in range(10):
             dk=np.convolve(ref,U[:h,1]+U[h:,1])
             disp=((dk[2*n+1]-dk[2*n-1])/1j).real/C
@@ -100,10 +100,13 @@ def branch(r,K=k0,n=5,A=.26,sign=1,rt=3e-9,mu=mu,direct=0):
                 assert dd[0].real<0 and dd[1].real>0
                 vals=(v @ np.convolve(b,b)).real
                 assert abs((vals[0]-vals[1])/vals.sum()-contrast(b))<1e-8
-                disp=np.mean((v @ (1j*(J+q/K)*dk))/dd).real
+                shift=(v @ (1j*(J+q/K)*dk*np.exp(-.5*(width*(J+q/K))**2)))/dd
+                disp=(peak*shift[0]+(1-peak)*shift[1]).real
             out.append([(ref @ (U[:h,0]+U[h:,0])).real,disp])
             U=V @ U
-        if q: assert abs(out[0][1]-1)<1e-9
+        if q:
+            if not width: assert abs(out[0][1]-1)<1e-9
+            assert out[0][1]>.1
         return np.array(out).T
     return K*np.sqrt(mu/hbar),nu,b,bloch,signals
 
@@ -204,29 +207,40 @@ def run(r,contrast,sign,n,delta,rt,M,fit=True,direct=0,q=.00045):
         D=estimates(Z,[.15,.20,.25,.30,.35],M,positions=(direct==1 and sign==-1))
         return out,D
     return out,None
+
+def readout(r,D):
+    M=mu
+    k=np.sqrt(2*((1+(2*np.pi*.22/M)**2)**.5-1))
+    Z=branch(r,k,n=7,A=D,sign=-1,mu=M,rt=3.e-11,direct=1)
+    K,nu,b,F,R=Z
+    qs=np.array([.15,.20,.25,.30,.35])
+    cols=[]
+    for Q in qs:
+        q=Q*np.sqrt(hm/M)
+        V=F(q)[3]
+        cols.append((q,V,R(V)[0],R(F(0,q)[3])[0]))
+    values=[]
+    for width,weight in [(0,.5),(0,0.),(0,1.),(.25,.5),(.5,.5),(.75,.5),(1.,.5)]:
+        raw=np.array([[a,R(v,q,width,weight)[1],b1] for q,v,a,b1 in cols])
+        A=np.stack([fit3(y,Q,7) for Q,y in zip(qs,raw)])
+        u,l,y=np.average(A[:,:,0],axis=0,weights=qs**2)
+        beta=u*u+l*l-y*y
+        fs=(u*l/y)**2/beta
+        lo=[]
+        for i in range(len(qs)):
+            v=np.arange(len(qs))!=i
+            c,d,e=np.average(A[v,:,0],axis=0,weights=qs[v]**2)
+            lo.append(c*c+d*d-e*e)
+        print('readout r width peak-weight lattice beta fs max-residual leave-one-Q-out beta min max',*('%.5f'%z for z in [r,width,weight,l,beta,fs,max(A[:,1,1]),min(lo),max(lo)]),flush=True)
+        values.append(beta)
+    return values
 if __name__=='__main__':
-    print('Gate fits: samples, longitudinal phase, displacement, transverse, apparent beta and fraction, then worst relative residual by channel')
-    for sign in (1,-1):
-        for r,C in [(.22,.23),(.3,.25),(.4,.31)]:
-            M=1.66**2/hm
-            x,F=run(r,C,sign,5,2e-5,2e-10,M)
-            y,G=run(r,C,sign,7,1e-5,4e-11,M)
-            print('max mesh change %.5g, finite fits %.5g'%(np.max(abs(x-y)),np.max(abs(F-G))))
-    for r,C in [(.22,.23),(.3,.25),(.4,.31)]:
-        run(r,C,-1,5,2e-5,2e-10,mu)
-    print('EXTREMA CALIBRATION at strobe 0. Use displacement harmonics except where labeled extremum displacement.')
-    cases=[(.22,.23),(.3,.25),(.4,.31)]
-    M=1.66**2/hm
-    for sign in (-1,1):
-        for r,C in cases:
-            x,F=run(r,C,sign,5,4e-6,1e-10,M,direct=1,q=.00015)
-            y,G=run(r,C,sign,7,1e-6,3e-11,M,direct=1,q=.00008)
-            print('max mesh change %.5g, finite fits %.5g'%(np.max(abs(x-y)),np.max(abs(F-G))))
-    for r,C in cases:
-        run(r,C,-1,5,4e-6,1e-10,mu,direct=1,q=.00015)
-    print('High contrast fine control and second branch')
-    for direct,n in [(1,9),(-1,7),(-1,9)]:
-        run(.4,.31,-1,n,2e-7,3e-12,M,direct=direct,q=.00001)
-    print('Nominal scale cutoff check')
-    for r,C in cases:
-        run(r,C,-1,7,1e-6,3e-11,mu,direct=1,q=.00008)
+    print('Nominal 300 Hz chemical potential. Strobe extrema calibration and Bloch check.')
+    enhanced=[]
+    for r,d0 in [(.22,.23),(.3,.25),(.4,.31)]:
+        x,F=run(r,d0,-1,7,1e-6,3e-11,mu,direct=1,q=.00008)
+        v=readout(r,d0)
+        assert abs(F[2,3]-v[0])<1.e-6
+        enhanced.append(v)
+    assert np.all(np.diff(np.array(enhanced)[:,0])>0)
+    print('nominal comparison passed')

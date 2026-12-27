@@ -1,8 +1,8 @@
-# Why changing the active population can preserve the MHz exponent
+# A finite diffusion test for the paired MHz slopes
 
-A quantitatively viable mechanism is **diffusive exchange between environments of different normal dipole moment** on small surface patches. A sharp change in moment gives a universal intermediate-frequency field exponent $`3/2`$. Milling can change the density and migration barriers of the defects enormously while leaving this spatial form of the coupling intact. In particular the *same* calculation gives a pre-mill $`T^{3/2}`$ term and a post-mill activated term for a switch from distributed to narrowly concentrated barriers. A low-temperature floor need not have the same magnitude on the two surfaces.
+**Partial result.** One candidate for the robustness of the frequency slope is diffusion across regions of different normal dipole moment. A change in active population or dipole contrast rescales the power. Changes in mobility can preserve the exponent provided the experimental frequencies stay between the domain and microscopic rates. The observations alone do not identify this mechanism or explain the changed temperature law.
 
-This is an explanation by a concrete stochastic model and tests against the paired measurements. The data cannot identify the chemical species or uniquely select a mechanism. The patch idea and its basic spectral powers have precedents, especially [Kim et al., Eq. (4)](https://arxiv.org/pdf/1610.01079). Here I work out a finite microscopic process, the simultaneous temperature and frequency predictions including crossover errors, an amplitude and geometry check, the comparison across treatments and a constraint on the competing independent-barrier explanation.
+[Brownnutt et al., Sec. V.D.4, Eq. (103)](https://arxiv.org/pdf/1409.6572) already obtained the $`\omega^{-3/2}d^{-4}`$ scaling for the perpendicular component from this patch mechanism. [Sedlacek et al., discussion and Table II](https://arxiv.org/pdf/1809.07761) already found the frequency scaling of the extended adatom diffusion model compatible with the post-milling results. See also [Kim et al., Eq. (4)](https://arxiv.org/pdf/1610.01079). My additions are a finite-walk calculation of the band limits and normalization, a conditional parallel-field and two-ion prediction, a paired-slope and filter comparison, and a bound on a different activated-noise model.
 
 ## What is actually paired
 
@@ -22,12 +22,15 @@ For concreteness let a mobile excitation with effective perpendicular dipole dif
 
 At equilibrium, expand the sign in the reflecting eigenvectors proportional to $`\cos[k\pi(j-1/2)/(2N)]`$ for $`1\le j\le2N`$. Summing the cosines over half the interval gives only odd modes:
 
+
 ```math
 \Gamma_k=4\lambda\sin^2(k\pi/4N),\qquad
  w_k=\frac{1}{2N^2\sin^2(k\pi/4N)},\quad k=1,3,\ldots,2N-1.
 ```
 
+
 Thus the sign autocorrelation is $`\sum_k w_k\exp(-\Gamma_k|t|)`$ with $`\sum_k w_k=1`$, and
+
 
 ```math
 F(f,\lambda)=4\sum_k\frac{w_k\Gamma_k}{\omega^2+\Gamma_k^2}
@@ -35,12 +38,15 @@ F(f,\lambda)=4\sum_k\frac{w_k\Gamma_k}{\omega^2+\Gamma_k^2}
     \frac{1}{\omega^2+16\lambda^2\sin^4(k\pi/4N)} . \tag{1}
 ```
 
+
 For $`\lambda/N^2\ll\omega\ll\lambda`$, set $`u=k\pi\sqrt{\lambda/\omega}/(2N)`$. The mesh tends to zero and the upper endpoint to infinity. Since $`\sin x\ge2x/\pi`$ on this interval an integrable multiple of $`1/(1+u^4)`$ controls the tail. Using $`\int_0^\infty du/(1+u^4)=\pi/(2\sqrt2)`$ gives
+
 
 ```math
 F\sim\frac{2\sqrt{2\lambda}}{N}\,\omega^{-3/2}
  =\frac{2\sqrt{2D}}{Na}\,\omega^{-3/2},\qquad D=a^2\lambda. \tag{2}
 ```
+
 
 The physical reason is the fraction of walkers within one diffusion length of the internal boundary. Over a short time $`t`$ this fraction grows as $`\sqrt{Dt}/(Na)`$. The jump in dipole makes such crossings visible. Diffusion of an unchanged dipole through a slowly varying electric kernel has different scaling. A finite transition width $`w`$ retains the sharp-jump law when $`w\ll\sqrt{D/\omega}\ll Na`$. The exact lattice spectrum tends to white below the first mode and to $`f^{-2}`$ above the fastest one. The exponent in (2) is insensitive to the number of walkers, moment, rate and domain size as long as this window holds. Positive sums in the same window inherit the slope. More generally the local exponent of a sum is a spectral-weighted average.
 
@@ -48,42 +54,44 @@ The physical reason is the fraction of walkers within one diffusion length of th
 
 For uncorrelated sources of areal density $`n`$ uniformly distributed over a plane, measure a component parallel to the plane at height $`d`$. In the effective dipole convention including the image, the field kernel per unit moment is $`K=3dx/[4\pi\epsilon_0(x^2+y^2+d^2)^{5/2}]`$. Integration over patch locations gives
 
+
 ```math
 S_E=n p^2 F\int K^2\,dx\,dy
      =\frac{3\pi n p^2}{8(4\pi\epsilon_0)^2 d^4}F . \tag{3}
 ```
 
-This explains why a single-boundary estimate with a $`d^{-6}`$ far-field power is inappropriate for a dense distribution of small dipole contrasts. Equation (3) concerns a plane, with finite-electrode corrections possible.
+
+Equation (3) concerns a plane, with finite-electrode corrections possible.
 
 Even the error from evaluating the kernel at the patch center can be bounded. For the centered sign model the neglected observable is $`\sigma_j[K(R+x_j)-K(R)]`$, with site positions measured from the middle bond. A discrete difference has spatial $`L^2`$ norm at most $`a\|\nabla K\|_2`$ by translation and the fundamental theorem, including across the middle bond where the two offsets are $`\pm a/2`$. Bounding each spectral denominator by $`\omega^2`$ from below gives an integrated error spectrum at most $`4\lambda a^2\|\nabla K\|_2^2/\omega^2`$ by the walk Dirichlet form. The ratio $`\|\nabla K\|_2^2/\|K\|_2^2=5/d^2`$ follows from the planar transform proportional to $`ik_x e^{-|k|d}`$. The fractional correction including the cross spectrum is at most $`2\sqrt b+b`$, with $`b=20\lambda a^2/(d^2\omega^2 F)`$. A constant part of the moment carried by a moving particle would add an ordinary smooth-kernel contribution and should be small enough not to dominate.
 
 For a numerical scale use $`N=2000`$, $`a=0.3`$ nm, $`\lambda=3\cdot10^{11}`$ per second, $`d=40`$ microns. The patch half-width is 0.6 microns. The bound is 2.4% or less across the 1.7–4.7 MHz Au band. At 3.6 MHz Hite et al. give $`4.0\cdot10^{-11}`$, $`3.3\cdot10^{-13}`$ and $`2.5\cdot10^{-13}`$ in $`\mathrm{V^2\,m^{-2}\,Hz^{-1}}`$ before, after and after further treatment. For an *assumed* $`p=3`$ debye, (3) requires effective walker densities 1.49, 0.0123 and 0.00933 per square nanometer respectively. The initial density corresponds to about 0.13 per square of side $`a`$. The absolute scale is consequential. A much smaller moment or much slower diffusion may require implausible densities. The example specifies the required product of parameters. No independently measured value of the effective dipole, mobile density or hopping prefactor is inferred from these data alone. A change in patch contrast can have the same effect as a change of active density.
 
-## 2. How the temperature law can change
 
-Take hopping rates $`\lambda=\nu e^{-B/T}`$ where barriers are expressed in kelvin. For an individual barrier the intermediate-frequency approximation (2) has **half the migration barrier** in its Arrhenius exponent. A narrow distribution centered at $`2T_0`$ therefore produces $`e^{-T_0/T}`$. This can hold in the measurable part of a scan even though the band condition fails at very low temperature. There the exact contribution drops with the full barrier as $`\lambda`$ becomes much smaller than $`\omega`$.
+### Why the parallel distance law needs a source model
 
-For the untreated ensemble let the areal weight including squared dipole contrast have density proportional to $`B^{1/2}`$ up to $`B_{\max}`$. One realization is three independent smooth local mismatch coordinates with barrier quadratic in their distance from a low-barrier configuration. The volume of configurations below $`B`$ scales as $`B^{3/2}`$. This is a hypothesis about surface disorder, not an inference of three material-specific modes. Retain a separate nearly barrierless or tunneling floor of the same spectral type in either preparation. The physical change proposed is removing a broad family of disordered environments and leaving or creating a narrower family on the modified surface. A rescaling of *all* weights by a common factor could never change the normalized temperature dependence.
+[Sedlacek et al., Table II](https://arxiv.org/pdf/1809.07761) list $`d^{-6}`$ for the extension to diffusion with motion measured parallel to the plane. My $`d^{-4}`$ prediction differs. It is conditional on an extensive, homogeneous plane of *independently fluctuating normal moments* with nonzero spatially white power at wavelengths of order $`d`$. It does not follow from the temporal exponent alone.
 
-Define $`R_f(y)=F(f,\nu e^{-y})/F(f,\nu)`$. In units of the unmilled floor at each frequency the two spectra are
+To check the geometry explicitly, a dipole sheet Fourier amplitude $`p_{\mathbf k}`$ produces exterior potential proportional to $`p_{\mathbf k}e^{-kd}`$, so the two field multipliers are $`-ik_x`$ (in plane) and $`k`$ (out of plane), apart from the common factor. For a spatially white sheet, angular integration therefore gives **half** the perpendicular power in either parallel direction, with the same $`\int_0^\infty k^3e^{-2kd}dk`$ and the same distance exponent. A patch centered exactly below the ion has vanishing parallel kernel, but patches at lateral distances of order $`d`$ contribute to the integral. The perpendicular patch law of Brownnutt et al. is consistent with this geometry. In contrast, a fixed small population at generic offsets scaling with $`d`$ loses the area factor of order $`d^2`$. Also a spatially uniform plane of **conserved unchanged** moments transported by ordinary diffusion has source spectrum proportional to $`Dk^2/(\omega^2+D^2 k^4)`$. This follows by Fourier evolution of each density fluctuation with relaxation $`Dk^2`$ and white equal-time variance. At $`\omega\gg D/d^2`$ the extra $`k^2`$ gives $`d^{-6}`$ even on a plane, but then the field spectrum has exponent 2. A locally compensated pair of opposite moment fluctuations can supply a similar extra spatial factor independently of the temporal law. Thus there are geometries and source covariances with a sixth power. I am not deriving the particular sixth-power entry in Table II from the uncorrelated plane used here.
+
+The same hypothesis predicts a more stringent two-ion test. At equal height let the separation be $`R`$ in the $`x`$ direction and $`v=R/(2d)`$. Normalize each field cross spectrum by its zero-separation value. The plane transform of $`e^{-2kd}`$ is proportional to $`2d[(2d)^2+R^2]^{-3/2}`$. Applying minus the second spatial derivative along each axis yields
+
 
 ```math
-U(f,T)=1+b T^{3/2}\int_0^{B_{\max}/T}\sqrt y\,R_f(y)\,dy,\qquad
- M(f,T)=r+A R_f(2T_0/T). \tag{4}
+C_{xx}(R)=\frac{1-4v^2}{(1+v^2)^{7/2}},\qquad
+ C_{yy}(R)=\frac{1}{(1+v^2)^{5/2}} .
 ```
 
-The pure power arises by a change of variable and does not require (2). To get physical slopes multiply both expressions by $`F(f,\nu)`$ times a common constant. At large $`y`$ the exact kernel decays at least exponentially since $`F\le8\nu e^{-y}/(N\omega^2)`$. Thus the cutoff can be taken high and finite. For example at $`B_{\max}=8000`$ K, $`T\le295`$ K and $`f\ge0.2`$ MHz with the parameters below, $`8\nu/(N\omega^2 F(f,\nu))<1500`$ by evaluating the lower band edge (the denominator increases). The integral beyond $`Y=B_{\max}/T`$ is bounded by $`1500\,e^{-Y}(\sqrt Y+1/(2\sqrt Y))<2\cdot10^{-8}`$ by concavity, so using 120 as the quadrature endpoint suffices. More generally the observed power over a finite temperature interval requires only the weighted barrier distribution in the contributing window. Rates, densities and contrasts outside it are not determined.
 
-The illustration uses $`\nu=3\cdot10^{11}`$ per second and $`N=2000`$. It is calibrated to **published fit summaries**, not to new raw measurements. [Sedlacek et al., Fig. 4, Table I and Sec. IV](https://arxiv.org/pdf/1809.07761) obtained pre-treatment exponents $`1.53(6),1.48(7)`$ for Au and Nb with scales $`T_P=9(2),10(2)`$ K. Use the common exponent $`3/2`$ and set $`b`$ so the thermal term at $`T_P`$ is one at 1.3 MHz. Use their respective post-treatment scales $`T_0=41(9),63(4)`$ K. For the illustrative floors take $`r=5.5,0.5`$, chosen to give the observed opposite signs of the low-temperature change. Choose $`A`$ for a factor ten reduction at 295 K. These calibrations leave all frequency dependence fixed.
+At $`R=d`$ the first vanishes while the second is about .5724. At $`2d`$ they are −.2652 and +.1768. The program checks both by independent Bessel integration. This test probes the spatial assumption, not the species identity. A different uncorrelated dipole sheet could pass it too.
 
-| Material | $`b`$ in inverse kelvin to power 3/2 | $`A`$ | $`U,M`$ at 4 K | $`U,M`$ at 50 K | $`U,M`$ at 295 K |
-|---|---:|---:|---:|---:|---:|
-|Au|0.014786|15.359|1.296, 5.500|14.095, 12.265|188.659, 18.866|
-|Nb|0.012624|19.342|1.253, 0.500|12.180, 5.987|161.226, 16.123|
+## 2. What changes of kinetics are consistent with the spectral data?
 
-The illustrative Au curves cross near 43 K. Nb stays below its pre-treatment level throughout the sampled range. At 1.3 MHz on 501 logarithmically spaced temperatures from 4 to 295 K the maximum relative deviations of the *total* post spectra from $`r+A e^{-T_0/T}`$ are 0.15% and 1.77%. For Au this predicts essentially the same activation scale at 660 kHz without recalibration, consistent with the reported $`51(11)`$ K there. The post-Au Arrhenius preference in the paper is weak, with BIC difference 1.3, unlike the stronger Nb evidence. The formula is a compatible description, not a unique fit.
+At fixed $`N=2000`$, exact secants of (1) over 1.7–4.7 MHz are 1.959, 1.479, 1.498 and 1.500 for rates $`10^6,10^8,10^9,3\cdot10^{11}`$ per second. Reducing $`N`$ to 200 at the last rate instead gives .932. Thus rates can change by orders of magnitude with little effect when both measurements remain inside the band of (2), whereas sufficiently small domains or slow walks need not preserve the exponent. The comparison constrains combinations of rates and length scales. Changing the density or moment alone multiplies the spectrum without changing its slope.
 
-At room temperature the pre and post *field* secant slopes over 0.2–5 MHz for Au are 1.50027 and 1.49903. For Nb they are 1.50027 and 1.49932. These are predictions on a common band. In particular the measured change in temperature law does not require a resolvable change in MHz slope. The lower-barrier post spectrum still has many diffusion modes. Replacing each patch by a single Lorentzian with its hop rate would destroy this property.
+**Withdrawal of the microscopic temperature interpretation.** The ex situ fits of [Sedlacek et al., Fig. 4 and Table I](https://arxiv.org/pdf/1809.07761) have an untreated excess with powers 1.53(6) and 1.48(7) and post-treatment activation temperatures 41(9) and 63(4) K for Au and Nb. If one *assumes* a single activated hopping rate, (2) takes its square root, so the migration barriers required are 82 and 126 K (7.07 and 10.86 meV). At 295 K the thermal energy is 3.60 and 2.34 times these barriers. The usual high-barrier justification for activated hopping is absent. The 0.13–0.57 eV barriers calculated for carbon on Au(110) by [Kim et al.](https://arxiv.org/pdf/1610.01079) do not support the needed numbers. I have no independent identification of such low barriers or of a valid high-temperature rate law for either milled surface. I withdraw the claim that this model explains the observed post-milling temperature dependence.
+
+At a purely phenomenological level a thermally varying density of active fluctuators or dipole variance can multiply (1). For example multiplying a temperature-independent spectral shape by the respective measured floor-plus-excess functions trivially preserves its exponent. This algebraic compatibility does **not** explain the temperature functions. It also makes clear why paired spectral exponents alone do not identify the underlying kinetic changes. Below, $`\nu=3\cdot10^{11}`$ per second is just the illustrative room-temperature walk rate.
 
 ## 3. Comparison and the Al–Cu exception
 
@@ -93,9 +101,11 @@ Daniilidis et al. report that before treatment 2–20% of the noise could be int
 
 Include a filter component with pivot fraction $`w`$ at $`f_*=\sqrt{0.2\cdot0.58}`$ MHz. The normalized spectrum is
 
+
 ```math
 (1-w)F(f,\nu)/F(f_*,\nu)+w(f/f_*)^{-\alpha_d}.
 ```
+
 
 The local slope is a weighted mean. A nearly constant real impedance gives $`\alpha_d=0`$ for a flat field transfer function. For a capacitor with slowly varying loss tangent the series dissipation $`\operatorname{Re}Z\simeq \tan\delta/(\omega C)`$ gives $`\alpha_d=1`$ under the same transfer assumption. The latter is a limiting model, not a measurement of the particular filter. The calculated band secants are
 
@@ -108,26 +118,30 @@ The local slope is a weighted mean. A nearly constant real impedance gives $`\al
 
 For example a 30% white contribution or a 90% dielectric contribution is consistent with the observed $`0.95(28)`$. A 90% flat white contribution with flat transfer would give a much smaller slope. Characterization of the actual transfer function and loss is needed to separate these cases. One must not use the post-Al–Cu exponent alone as a surface measurement.
 
-## 4. Why a generic distribution of activated two-state rates is insufficient
+## 4. A conditional test for independent activated two-state rates
 
 There is a useful exact comparison with the activated-fluctuator argument, e.g. [Noel et al., Eq. (4)](https://arxiv.org/pdf/1809.05624). For independent Lorentzians with fixed variances, a common microscopic attempt time $`\tau_0`$ and $`\tau=\tau_0 e^{B/T}`$, put
+
 
 ```math
 x=\log(\omega\tau),\quad L=\log[1/(\omega\tau_0)],\quad y=\tanh x .
 ```
 
+
 Weight each mode by its contribution to $`S`$. Differentiating $`\tau/(1+\omega^2\tau^2)`$ gives the exact local identities
+
 
 ```math
 \alpha-1=\langle y\rangle,\qquad
  \partial_{\log T}\log S=L(\alpha-1)+\langle y\,\operatorname{atanh}y\rangle.
 ```
 
+
 The last integrand has second derivative $`2/(1-y^2)^2`$. Therefore at a measured local offset $`u=\alpha-1`$ the temperature slope must be at least $`Lu+u\operatorname{atanh}u`$, independently of barrier distribution. For $`\tau_0=1`$ ps and 1.3 MHz, offsets 0.2 and 0.4 require temperature slopes at least 2.38 and 4.85, far above the room-temperature logarithmic slopes of the post-mill activated curves ($`\le T_0/295`$). This is a **same-device, same-point test**. The fitted band exponents and separate temperature scans motivate it but do not by themselves exclude every such bath. The diffusion model evades the bound through mode-dependent attempt times $`[4\nu\sin^2(k\pi/4N)]^{-1}`$ spanning many decades. Other possibilities include temperature-dependent variances or genuinely different sources.
 
-A discriminating measurement would vary frequency and temperature together on each trap after independent filter subtraction. Equation (4) predicts nearly frequency-independent activation at MHz while the activated part remains sizable, then a departure as $`\nu e^{-2T_0/T}`$ approaches $`\omega`$. Changing the typical domain width at fixed local kinetics shifts the low-frequency rollover as inverse width squared. For the thermal barrier distribution the scale of the untreated excess should vary as $`T^{3/2}`$ even across that rollover if the barrier distribution remains broad, while its frequency dependence changes. These are additional tests beyond matching a pair of fitted exponents.
+A useful test is to measure the two distance correlations and the frequency and temperature slopes on the same traps after characterizing the filter transfer. The domain crossover in (1) should shift inversely as the square of the domain width at fixed kinetics. These checks do not independently determine what the mobile species might be.
 
-[Program](check.py) · [Numerical record](output.txt). The program checks the discrete spectral weights against a direct walk diagonalization, compares finite-band powers for three rate and size choices, and evaluates the thermal integral, filter and geometry estimates. The model explains the robustness without claiming that milling leaves a particular adsorbate intact.
+[Checks](check.py) · [Output](output.txt)
 
 ## Contributor
 

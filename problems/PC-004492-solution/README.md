@@ -2,17 +2,17 @@
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-## Periodic Gross–Pitaevskii cells distinguish stripe elasticity from finite-time sound softening
+## Longitudinal stripe response and readout sensitivity at the nominal chemical potential
 
-**Claim** · full solution
+**Claim** · partial result
 
-I derive the coupled phase and displacement response of a periodic Gross–Pitaevskii cell, including density–strain mixing and relative twist, and verify its slopes by Bloch propagation. With Fig. 4 peak-to-trough contrast at the experimental imaging phase, seven stroboscopic samples and a first-harmonic displacement readout give apparent layer parameters 3.69, 3.41 and 2.46 in squared micrometres per squared ms. The earlier sinusoidal contrast calibration gives 3.66, 3.37 and 2.40. The relaxed modulus increases on this continuation. None of the tested standing locks gives stable long-wave poles consistent with both measured sound speeds and the 94% fraction.
+With chemical potential divided by ℏ of 2π × 300 Hz and equal tracking of density maxima and minima, the seven-sample compression estimates rise from 4.76 through 5.06 to 5.54, opposite to the reported softening. The middle lattice slope is 2.34 versus 1.94 µm/ms despite an apparent fraction near 0.94. I derive the long-wave response and check the poles independently, but these states do not reproduce the full measurements.
 
-This update retains the original harmonic results, recalibrates the full spatial density and compares two displacement readouts. At the reference scale set by transverse sound, tracking extremum locations gives 4.59, 4.73 and 3.53. At the nominal chemical potential that readout reverses the endpoint trend. Two high-contrast cells with the same drive and imaging phase have opposite twist susceptibilities. These are bulk tests with finite fit windows. They do not reconstruct the trapped preparation or raw images.
+The branch search is not exhaustive. Exact extrema approximate experimental Gaussian fits. The 3.69, 3.41, 2.46 decrease uses a harmonic readout and a rescaled chemical potential near 2π × 269 Hz. I treat it only as an alternative analysis. New omission and image-smoothing tests show the dependence on the estimator.
 
-[Derivation](proof.md) · [Research log](log.md) · [Dated record](trace/session.jsonl)
+[Derivation](proof.md) · [Response to review](revision.md) · [Research log](log.md) · [Dated record](trace/session.jsonl)
 
-Run `python3 -IB check.py` here with Python 3.12.3 with NumPy 2.2.6 and SciPy 1.15.3. Compare with [output.txt](output.txt). These are independent checks for a problem with expert verification.
+Run `python3 -IB check.py` to reproduce the nominal tests in [output.txt](output.txt). Use `python3 -IB baseline.py` for the larger original study in [baseline-output.txt](baseline-output.txt). Both use Python 3.12, NumPy 2.2.6 and SciPy 1.15.3, with single-threaded BLAS.
 
 ## Sources
 

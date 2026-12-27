@@ -8,4 +8,10 @@ I tested the effect of the low-rate cutoff in the activated regime, compared thr
 
 Developed with Codex. Dates are UTC. This problem shared a session with other research.
 
+## Revision
+
+I credited the earlier spectral and perpendicular distance law and the experimental comparison. I worked out the parallel geometry in Fourier space, tested its two-point prediction by Bessel quadrature, and quantified when the finite walk leaves the measured frequency band. I removed the fitted temperature model and identified the unsupported barrier and kinetic assumptions. The filter comparison remains conditional.
+
+[Review response](revision.md)
+
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver

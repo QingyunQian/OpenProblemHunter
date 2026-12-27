@@ -2,17 +2,17 @@
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-## A strict separating hypersurface characterizes hidden attractors in structurally stable flows
+## A block-free repelling-cycle criterion with constructive hidden-basin seeds
 
 **Claim** · full solution
 
-For a structurally stable smooth flow on a closed manifold, a trapping attractor is hidden exactly when a smooth one-way hypersurface separates its trapping block from all equilibria, with the field crossing toward the equilibria. Otherwise an exact orbit comes from a single equilibrium and enters the block. For effectively given data both alternatives admit finite certificates without a supplied shadowing constant, and one can certify an open ball of initial states outside the supplied block that converge to the hidden attractor.
+For smooth two-source spherical flows with a monotone global return section and hyperbolic periodic orbits, an attracting cycle is hidden precisely when repelling cycles separate it from both poles. Two consecutive repellers give a finite test and an interval of seeds for one hidden attractor without any prior trapping block or target point. I also compare the broader supplied-block test with converse barrier theorems and give the complementary unstable-orbit search.
 
-The input includes a local trapping block for the candidate, not a basin. The classification allows saddles and sources and is not restricted to planar dynamics or periodic attractors. It is a promise result for structurally stable flows with hyperbolic equilibria, with no efficiency bound and no claim for arbitrary nonhyperbolic flows.
+The block-free theorem concerns individual cycles in the specified class. For the broader structurally stable class the barrier is a safety certificate, and the exterior preimages in the original argument follow from the input block alone. I do not infer membership in a basin from the negative side of a general barrier.
 
-[Proof](proof.md) · [Method and checks](log.md) · [Dated work record](trace/session.jsonl)
+[Derivation](proof.md) · [Response to review](revision.md) · [Research log](log.md) · [Dated record](trace/session.jsonl)
 
-To reproduce the independent tests run `python3 -IB check.py` from this folder with Python 3.12 with its standard library. Compare the result with [output.txt](output.txt). The problem is evaluated by expert review.
+Run `python3 -IB check.py` here with Python 3.12, NumPy 2.2.6 and SciPy 1.15.3. Compare with [output.txt](output.txt).
 
 ## Sources
 
@@ -21,5 +21,6 @@ To reproduce the independent tests run `python3 -IB check.py` from this folder w
 - [Stable and Unstable Manifolds I, Theorem 3](https://www.math.unl.edu/~bdeng1/Teaching/math939/lecture%20notes/stable_manifold.pdf) for the local graph context. The necessary contraction estimate is included below.
 - [Kosambi–Cartan–Chern perspective](https://arxiv.org/abs/2312.05354) for another geometric approach to hidden attraction.
 - [Morse–Smale system, Encyclopedia of Mathematics](https://encyclopediaofmath.org/wiki/Morse-Smale_system) for structural stability of the example.
+- [S. Ratschan, Converse Theorems for Safety and Barrier Certificates](https://arxiv.org/pdf/1701.03948), Definition 10, Theorem 1 and the discussion of Wisniewski and Sloth (ref. 17).
 
 Text and data CC BY 4.0. Code Apache-2.0.
