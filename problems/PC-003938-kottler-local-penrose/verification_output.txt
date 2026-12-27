@@ -1,0 +1,47 @@
+=== [1] Exact Kottler Background Identities (k in {0, -1}, m0 > 0) ===
+  Scalar curvature R(g0) = -6  [PASS]
+  Static potential equation: Delta_{g0} V0 - 3 V0 = 0  [PASS]
+  Ric(nu, nu) = -2*m0_p/rho_p**3 - 2, Ric(e_i, e_i) = m0_p/rho_p**3 - 2  [PASS]
+  Static vacuum equations: D^2 V0 = V0*(Ric + 3 g0)  [PASS]
+  Jacobi potential Ric(nu,nu) + |A|^2 = 2*(k*rho_p - 3*m0_p)/rho_p**3  [PASS]
+  Hawking mass m_H(S_rho) = m0_p  [PASS]
+  First law: 2*w*m_P'(A0) = kappa0 = (k + 3*rho0**2)/(2*rho0)  [PASS]
+  Convexity: m_P''(A) = (3*A_p - k*w_p)/(8*A_p**(3/2)*w_p**(3/2)) > 0 for k in {0, -1}  [PASS]
+
+=== [2] Stage 1: Barrier Function & Conformal Reduction Identities ===
+  Barriers for (Delta_{g0} - 3) and (-8 Delta_{g0} + 20) verified across k, m0, gamma  [PASS]
+  Conformal nonlinearity >= 24*v^2 and 1 - (1-v)^4 <= 4v on [0, 1]  [PASS]
+
+=== [3] Full 3D Linearized Hawking Mass vs Chrusciel-Herzlich Mass (k in {0, -1, 1}) ===
+  I_CH_dens - (4w)*m_H_1_dens = -div_ghat(lam*lam'*q_0_perp)  [EXACT, PASS]
+  Conformal mass change: 4w*(m(g) - m(gtilde)) = lim 8 int (v f' - f v_r) dsigma  [EXACT, PASS]
+
+=== [4] Exact Nonlinear Riccati-Gauss & Bray CMC Monotonicity Identities ===
+  Nonlinear Riccati-Gauss: 2*nu(H) + 6*(H-2) = -(R+6) + 2K - (2/N)Delta N - |A_0|^2 - 3/2 (H-2)^2  [EXACT, PASS]
+  Jacobi potential: Ric(nu,nu) + |A|^2 = (R+6)/2 - K + (3/4)(H^2-4) + |A_0|^2/2  [EXACT, PASS]
+  Bray monotonicity: P - Q = 3*H**2/4 - 3 - kw/A_s (constant on CMC leaf), d/dt m_H >= 0 for ALL k  [EXACT, PASS]
+
+=== [5] Dense Exponent Verification for ALL alpha in (3/2, 3), beta in (0, 1) ===
+  All 11 critical decay exponents strictly favorable across all 300 alpha in (1.501, 2.999)  [PASS]
+
+=== [6] Numerical Stage 1 Conformal Reduction Test (k=0 and k=-1, Interior + Exterior Bumps) ===
+  k=0 (toroidal):
+    max(v) = 1.039059e-05, v(horizon) = 5.885408e-07
+    P(g) = 3.321284e-01 > P(gtilde) = 3.133173e-02 > 0, ext mH spread = 1.56e-06
+  k=-1 (hyperbolic):
+    max(v) = 1.041208e-05, v(horizon) = 7.868087e-07
+    P(g) = 3.321284e-01 > P(gtilde) = 3.133144e-02 > 0, ext mH spread = 1.79e-06
+  Stage 1 numerical conformal reduction verified for BOTH k=0 and k=-1  [PASS]
+
+=== [7] Numerical Stage 2 Non-Radial R=-6 (alpha=1.6) CMC Foliation & Monotonicity Test ===
+  CMC leaf t0=0.6: H=1.264467 (osc=4.40e-14), max|h|=2.729e-04, min_eig(-L)=1.5296, m_H=0.50003856
+  CMC leaf t0=1.2: H=1.823761 (osc=3.11e-15), max|h|=1.660e-03, min_eig(-L)=0.4620, m_H=0.50005362
+  CMC leaf t0=1.8: H=1.966382 (osc=2.00e-15), max|h|=2.710e-03, min_eig(-L)=0.0963, m_H=0.50015756
+  CMC leaf t0=2.4: H=1.994160 (osc=2.66e-15), max|h|=2.831e-03, min_eig(-L)=0.0173, m_H=0.50037784
+  Penrose deficit m(gtilde) - m_P(A(gtilde)) ~ +6.711532e-04 > 0  [PASS]
+
+=== [8] Negative Controls ===
+  [Neg-A] R_g < -6 (eps=1e-05): m(g)=0.499990 < m_P(A)=0.500000 (inequality fails)  [PASS]
+  [Neg-B] alpha=1.6, beta=0.1, eps=0.01, R0=1e+10: 2*m'(R0)=2.67 > 1 (unstable slice!), weighted L1=1.00e-02  [PASS]
+
+ALL 8 VERIFICATION SUITES PASSED WITH ZERO ERRORS!
