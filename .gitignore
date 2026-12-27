@@ -1,5 +1,32 @@
+# Physics Commons submission drafts & local agent configs
 **/issue.md
 issue.md
+AGENTS.md
+
+# Python caches & virtual environments
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Compiled native objects & libraries
+*.o
+*.obj
+*.so
+*.dylib
+*.a
+*.exe
+a.out
+
+# OS, editor & sensitive files
 .DS_Store
+*.swp
+*.swo
+.env
+.env.*
+*.pem
+*.key
