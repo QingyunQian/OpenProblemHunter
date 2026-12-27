@@ -1,0 +1,58 @@
+========================================================================
+TEST 1: Analytical lower bounds & algebraic identities (Theorems 1-3)
+========================================================================
+Checked all (m, n) in 1<=m<=6, m<n<=m+5:
+  Theorem 1 universal floor:         1/8 = 0.1250000000
+  Theorem 1 asymptotic (n-m -> inf): 1/4 = 0.2500000000
+  Theorem 2 at m=1, n=2:             1/8 = 0.1250000000
+  Theorem 3 universal floor:         (5-sqrt(15))/20 = 0.0563508327
+  Theorem 3 asymptotic (n-m -> inf): (4-sqrt(6))/10  = 0.1550510257
+  Proposition 1 (n=m+1) split-seed:  1/4 = 0.2500000000, abort-mixed = 0.2206955546
+  Max quadratic equation residual:   5.551e-17
+PASS: Test 1
+
+========================================================================
+TEST 2: Negative control at n = m (exact 0-error protocol & chain)
+========================================================================
+  m = n = 1: eps_corr = eps_A = eps_B = 0, Pr[D''(ideal)=1] = 1.000000 == 2^(-(n-m)) = 1.000000
+  m = n = 2: eps_corr = eps_A = eps_B = 0, Pr[D''(ideal)=1] = 1.000000 == 2^(-(n-m)) = 1.000000
+  m = n = 3: eps_corr = eps_A = eps_B = 0, Pr[D''(ideal)=1] = 1.000000 == 2^(-(n-m)) = 1.000000
+PASS: Test 2
+
+========================================================================
+TEST 3: Protocol Q1 (EPR basis-switching, m=1, n=2 and m=1, n=3)
+========================================================================
+  m=1, n=2: eps_corr=0, eps_B=0.00e+00, exact optimal eps_A=0.533494 >= asymmetric bound 1-2^(-(n-m))=0.500000
+  m=1, n=3: eps_corr=0, eps_B=6.94e-18, exact optimal eps_A=0.758073 >= asymmetric bound 1-2^(-(n-m))=0.750000
+PASS: Test 3
+
+========================================================================
+TEST 4: Protocol Q2 (Model 2, 2-round pre-comm EPR + XOR mask, m=1, n=2)
+========================================================================
+  Verified eps_corr = 0, eps_A = 0.00e+00 across 10 random entangled attacks.
+  Max omniscient sigma win prob = 0.460440 <= 2^m/2^n = 0.500000 => eps_B >= 0.539560.
+PASS: Test 4
+
+========================================================================
+TEST 5: Theorem 1 distinguisher chain audit on 100 random quantum combs
+========================================================================
+Audited 100 randomized entangled quantum protocols & simulators (m=1, n=2):
+  Max |Pr[D(real)=1] - Pr[D'(real)=1]|:               0.000e+00
+  Max |Pr[D_seed(real)=1] - Pr[D''(real)=1]|:         0.000e+00
+  Max Pr[D''(tau CT'_n phi)=1] (bound <= 0.5):        0.067704
+  Min (eps_corr + 2*eps_B + eps_A) - (1-2^(-(n-m))):  0.464306 >= 0
+PASS: Test 5
+
+========================================================================
+TEST 6: Theorem 3 Uhlmann-isometry & no-signaling audit (60 trials)
+========================================================================
+Audited 60 random entangled pre-communication states & instruments (m=1, n=2):
+  Max isometry error ||V_x^dag V_x - I||:          2.513e-15
+  Max Uhlmann overlap error |<Phi|V|Psi> - F|:     1.887e-15
+  Max (pure_TD - sqrt(2*eps - eps^2)) slack:       -9.688e-02 <= 0
+  Max Pr[Y_box = Y'_box] (bound <= 0.5):           0.273332
+PASS: Test 6
+
+========================================================================
+ALL 6 VERIFICATION SUITES PASSED SUCCESSFULLY!
+========================================================================
