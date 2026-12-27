@@ -1,0 +1,5 @@
+# Prior work and scope
+
+- [PC-9092](https://openrsi.foundation/openrsi-physics/#commons/p/PC-9092). [Quantum Simulation of Hadronization](https://arxiv.org/abs/2611.00214) motivates the observable question. [Collective Organization of String Fragmentation](https://arxiv.org/abs/2610.20793) and [The Quantum Complexity of String Breaking in the Schwinger Model](https://arxiv.org/abs/2601.08825) provide context on string correlations and breaking.
+- [Dihadron fragmentation and neutral polarization](https://arxiv.org/abs/2503.22607) and [four-flavor spin correlations](https://arxiv.org/abs/2308.13596) motivate comparisons with outgoing spins. Our two measurements are electric route and exchange parity on color-singlet mesons in a graph model.
+- [Christandl et al.](https://arxiv.org/abs/quant-ph/0309131) provide the engineered transfer-chain mechanism. The new calculation is the local color screening channel, its invariant sector and the pullback with matched dephasing control. A protected path degree of freedom is an idealization.
