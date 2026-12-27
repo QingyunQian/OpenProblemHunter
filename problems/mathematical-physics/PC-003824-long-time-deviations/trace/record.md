@@ -1,0 +1,6 @@
+# Research record (UTC, 2026-12-27)
+
+- 21:02, 21:08. Read the exact question on the remote server. The GitHub CLI all-state query for PC-3824 returned []. Web searches located the original Deng, Hani and Ma derivation and the torus companion. Verified that the activity prefactor can accommodate an anchor of mass different from one.
+- 21:09–21:11. Checked the correlation estimates in the companion Theorem 1. Considered control of short intervals by counting collisions. The equilibrium modulus estimate already proved in BGSS (7.3.13) provided the required bound via a finite cover of the time interval. Read the formulation of the regular-path action and checked the formal reversal literature and Qi's result.
+- 21:12–21:13. Prepared the closed-set bound, common-time likelihood identity, bounded approximations to the entropy test, equality characterization and examples with strictly positive dynamical cost. The velocity cutoff argument was checked on the regions of pair energy below and above a linear function of the logarithmic cutoff.
+- 21:14:00. Remote single-CPU python3 -I verify.py returned zero Hamiltonians, pairs of derivatives (3240/961, -3240/961), (0, 0), (3240/961, -3240/961), and reweighted probability 1. These exact finite examples check signs and normalization only.
