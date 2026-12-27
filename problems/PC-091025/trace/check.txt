@@ -1,0 +1,12 @@
+3 4 error < 1e-9, gap 0.01986034
+3 6 error < 1e-9, gap 0.06945212
+3 6 error < 1e-9, gap 0.06945212
+4 5 error < 1e-9, gap 0.01986034
+4 8 error < 1e-9, gap 0.06876911
+4 9 error < 1e-9, gap 0.03007420
+7 8 error < 1e-9, gap 0.01986034
+7 14 error < 1e-9, gap 0.06857427
+7 18 error < 1e-9, gap 0.00119067
+13 14 error < 1e-9, gap 0.01986034
+13 26 error < 1e-9, gap 0.06857206
+13 36 error < 1e-9, gap 0.00000055
