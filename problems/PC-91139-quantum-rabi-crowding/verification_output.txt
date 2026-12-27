@@ -1,0 +1,29 @@
+=== [Test 1] High-precision special-function & concavity constants ===
+  s=-1: A_s=3.9416839952413, G_(s,4)=240.589934, alpha_s = min_[1/8,7/8](-gamma''(x)) = 0.9686966096 > 0
+  s=+1: A_s=2.7808086042725, G_(s,4)=768.1379631, alpha_s = min_[1/8,7/8](-gamma''(x)) = 0.08181855031 > 0
+  J(1)=1, J'(1)=-pi/2, J''(1)=1, (kappa^-1)'(1)=1 verified to 40+ digits. PASS
+
+=== [Test 2] Exact Jacobi algebraic identity & Kato resolvent bounds ===
+  g0=16.0, s=-1: gap=0.4490 (rj=0.0361), ||b0 R0||=443.4 < 665.4, ||A R0||<=1801.8 < 2262.4. PASS
+  g0=16.0, s=+1: gap=0.5664 (rj=0.0361), ||b0 R0||=443.6 < 665.4, ||A R0||<=1802.2 < 2262.4. PASS
+  g0=32.0, s=-1: gap=0.4283 (rj=0.0289), ||b0 R0||=1109.0 < 1663.6, ||A R0||<=4470.8 < 5656.1. PASS
+
+=== [Test 3] Exact 1D holomorphic-real C^2 interpolation lemma ===
+  omega=5.0: |h'(0)|=5.00 < 25.09, |h''(0)|=25.00 < 270.96. PASS
+  omega=6.0: |h'(0)|=6.00 < 41.37, |h''(0)|=36.00 < 736.56. PASS
+  omega=7.0: |h'(0)|=7.00 < 68.21, |h''(0)|=49.00 < 2002.17. PASS
+
+=== [Test 4] Exact Quantum Rabi concavity H''_{n,j0}(g) < 0 ===
+  g=32.0542, s=-1, m=3: u_L=-0.0000, u_R=-0.2045, dE/dDelta=-0.7694, H''=-115.98 (asym=-116.07, rel=0.07%). PASS
+  g=32.0574, s=+1, m=3: u_L=-0.0000, u_R=+0.0083, dE/dDelta=-0.7461, H''=-22.85 (asym=-22.86, rel=0.04%). PASS
+  Transition witness g=246, n=119, s=-1, m=4: u_L=-0.00103, u_R=-0.00237, H=+0.001341 > 0, H''=-2603.5 (asym=-2596.0, rel=0.29%). PASS
+
+=== [Test 5] Overlap Chain Lemma & transition-window component scaling ===
+  s=-1, m=5: G=5.567e+03, all even-n unions 1-component, base_pairs / ((4/sqrt(pi)) G log G) = 1.001373
+  s=-1, m=6: G=1.288e+05, all even-n unions 1-component, base_pairs / ((4/sqrt(pi)) G log G) = 1.000081
+  s=-1, m=7: G=2.981e+06, all even-n unions 1-component, base_pairs / ((4/sqrt(pi)) G log G) = 1.000004
+  s=+1, m=5: G=1.778e+04, all even-n unions 1-component, base_pairs / ((4/sqrt(pi)) G log G) = 1.000488
+  s=+1, m=6: G=4.113e+05, all even-n unions 1-component, base_pairs / ((4/sqrt(pi)) G log G) = 1.000028
+  s=+1, m=7: G=9.518e+06, all even-n unions 1-component, base_pairs / ((4/sqrt(pi)) G log G) = 1.000001
+
+ALL 5 VERIFICATION SUITES PASSED in 6.60 s.
