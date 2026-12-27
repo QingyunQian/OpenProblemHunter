@@ -1,0 +1,8 @@
+velocities [0.146447, 0.853553]
+L, cumulative operator errors 128 [0.067945, 0.067945]
+L, cumulative operator errors 512 [0.024042, 0.024042]
+L, cumulative operator errors 2000 [0.01236, 0.018136]
+velocities [0.341868, 0.361374, 0.369942, 0.508102, 0.693403, 0.725311]
+L, cumulative operator errors 128 [0.481748, 0.216522]
+L, cumulative operator errors 512 [0.417523, 0.12186]
+L, cumulative operator errors 2000 [0.302295, 0.044752]
