@@ -1,0 +1,11 @@
+# PC-15005 · Research log
+
+I separated the two assertions in Conjecture 3.21 of Dujardin's survey. For the measured statement I checked the moving-target representation against the constant-rank result for normalized quasiconformal deformations. The polynomial escape-height walls needed their own preliminary graph argument.
+
+For uniformity I studied quartics with one escaping critical and a parabolic basin containing the other two. The repelling landing curves impose a difference equation on the parabolic surface. I used inverse-branch depths at two repellers to make distinct such curves meet, and varied the prime period to deal with the analytic exceptional-set quantifier. I checked the local transition estimate, the discriminant count, compactness in the quartic parameter region and the derivative of the unfolding.
+
+[Research records](trace/activity.jsonl) · [Scope and omissions](trace/manifest.json)
+
+## Contributor
+
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
