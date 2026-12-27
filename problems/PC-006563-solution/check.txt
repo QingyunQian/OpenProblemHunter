@@ -1,0 +1,1 @@
+[('earlier', 3202), ('edits', 10136), ('heavy', 1698), ('recovered', 1500)]
