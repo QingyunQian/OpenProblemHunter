@@ -23,3 +23,7 @@ I found no earlier solution under either identifier in the accepted list or the 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 OpenAI Codex (GPT-6) assisted with derivation, drafting and verification. Repository licenses apply.
+
+## Revision
+
+[Radial norm correction and exact reduced-purity tests](correction.md) · [Python 3 program](gbstest.py). The first version remains available in the commit history. The recorded manuscript inputs in the trace reflect their versions at the time of writing.

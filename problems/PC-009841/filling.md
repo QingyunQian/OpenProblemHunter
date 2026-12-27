@@ -15,12 +15,12 @@ $$
  \frac{(m)_{4l}}{(k)_{4l}}
  \left[\frac{(n-2l)^{\underline h}}{(m+n+2l)_h}\right]^2
  \frac{(b_0)_h(m+4l)_h}{h!(k+4l)_h}
- \frac{m+4l+2h-1}{m+4l-1}.
+ \frac{m+4l+2h-1}{m+4l+h-1}.
 $$
 For verification, put $K=k+4l$. Under $\mathrm{Beta}(K,b_0)$, integrating the radial polynomial against $Y^{n-2l}$ and dividing by the mean of that power gives
 $\binom{b_0+h-1}{h}(n-2l)^{\underline h}/(K+b_0+n-2l)_h$
 by Rodrigues integration by parts. Its squared norm is
-$(K)_h(b_0)_h(K+b_0-1)/(h!(K+b_0)_h(K+b_0+2h-1))$.
+$(K)_h(b_0)_h(K+b_0-1)/(h!(K+b_0-1)_h(K+b_0+2h-1))$.
 The two other radial factors come from the ratio of moments of $Y^{n+2l}$ and $Y^n$ and the inverse moment of $Y^{4l}$.
 
 Divide by $\lambda_{m,n,j}(D_j(m)+D_{j-1}(m))$. The two falling-factorial factors cancel against the corresponding factors of $\lambda$. More precisely, after taking out $G_l/\lambda_{k,n,2l}$, the residual factors from the square brackets and eigenvalues are
