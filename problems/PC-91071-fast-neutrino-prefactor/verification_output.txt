@@ -1,0 +1,30 @@
+=== PART A: EXACT RATIONAL BERNSTEIN CERTIFICATES (fractions.Fraction) ===
+  [A1] y > 122997/50000 (2.459940): PASSED (19 Bernstein intervals)
+  [A2] y < 49201/20000 (2.460050): PASSED (17 Bernstein intervals)
+  [A3] j < 268977980121/1000000000000 (0.268977980121): PASSED (22 Bernstein intervals)
+  [A4] Adversarial mutation tests: 8/8 rejected.
+
+=== PART B: RIGOROUS INTERVAL ARITHMETIC (mpmath.iv, dps=20) ===
+  [B1] f'(1.97) in [0.2690868062, 0.2690868062] > 0.2689779801 >= j => h > 1.97: PASSED
+  [B2] Region I  [1.97, 2.45]: PASSED in 10.08s (200 H-intervals, 10895 (H,t) boxes)
+       min Cond-1 margin = 8.506e-04 > 0, min (1 - K*P) = 1.435e-07 > 0, min L_dual/U_splice = 1.059487 > 1
+  [B3] Region II [2.45, 3.00]: PASSED (30 subintervals), min L_dual/U_lump = 1.069491 > 1
+  [B4] Region III [3.00, inf): PASSED, 2*e*h*U_lump/f <= 0.780170 < 1 => L_dual_1/U_lump >= 1.281773 > 1
+  ==> CERTIFIED GLOBAL OSCILLATION RATIO LOWER BOUND (all h > 1.97): 1.059487 > 1
+
+=== PART C: HIGH-PRECISION ALGEBRAIC IDENTITY CROSS-CHECKS ===
+  [C1] Concavity identity d^2F_Y/dY^2 = -8 e^(-t)/(2+2Y cosh t)^3: max err = 3.59e-43
+  [C2] Golden identity (e^(-2x)+e^(-2t))sech(x-t) = 2e^(-x-t): max err = 9.18e-41
+  [C3] Chebyshev bound r(x) <= (1-e^(-h))/(1-e^(-3h)): max(r(x) - lam) = -3.290e-09 < 0
+  [C4] Dual-sensitivity identity for I(q_-^*): max err = 4.59e-41
+
+=== PART D: FINITE-FLUX KKT CONTINUATION & DIRECT OSCILLATION MEASUREMENT ===
+  Continued 606 exact KKT points for B in [2.90, 15.00] (max KKT residual = 1.22e-13)
+  Relaxed parameters (from B=15.0): y = 2.459961149330336, h = 2.0242120026, f(h) = 0.6251050155
+  Period Delta_B = y*f(h) = 1.5377340523, kappa = 2h/(y*f(h)) = 2.6327205274, I* = 0.3151879061
+  Prefactor P(B) = exp(kappa*B)*(Y(B) - y) across three consecutive periods:
+    Period 1 (B in [6.4, 8.0]): min = 7.277389, max = 22.173308, ratio = 3.046877
+    Period 2 (B in [8.0, 9.6]): min = 7.284251, max = 22.174519, ratio = 3.044173
+    Period 3 (B in [9.6, 11.2]): min = 7.297537, max = 22.174057, ratio = 3.038567
+
+ALL VERIFICATION CHECKS PASSED in 11.15s.
