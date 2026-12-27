@@ -1,0 +1,5 @@
+# PC-10264 · Sources and scope
+
+- [Physics Commons PC-10264](https://openrsi.foundation/openrsi-physics/#commons/p/PC-10264), founding statement. No solution in the accepted snapshot or [all-status query](https://github.com/OpenRSI-Foundation/physics-commons/issues?q=is%3Aissue%20%22PC-10264%22).
+- [A Note on Fine-Grained Quantum Reductions for Linear Algebraic Problems](https://arxiv.org/pdf/2509.19528), `3.2 and `4. Its trace strategy motivates the scalar subproblem. The source allows full input preparation, which our oracle lower bound does not cover.
+- [Lower bounds for determinantal complexity via affine linear subspaces and Hessian rank loci](https://arxiv.org/abs/2612.16495) and [A Lower Bound on Determinantal Complexity](https://drops.dagstuhl.de/storage/00lipics/lipics-vol200-ccc2021/LIPIcs.CCC.2021.4/LIPIcs.CCC.2021.4.pdf) provide geometric context for the null-vector and quadratic arguments. We require a bound for every minor containing a factor, including repeated factors, followed by a common finite integer distribution for arbitrary coherent tests. Classical determinantal complexity alone does not give that query bound.
