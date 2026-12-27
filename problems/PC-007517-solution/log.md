@@ -4,6 +4,10 @@ The finite-area literature distinguishes the infinite-area problem. I used a cyl
 
 [Research records](trace/activity.jsonl) · [Scope and omissions](trace/manifest.json)
 
+## Additional estimate
+
+The supplementary argument uses the external product in the proof of Proposition 6.3 of Viterbo's generating-function notes. It applies to two independent base coordinates after a change on the torus. The new step closes the transported relative cycle using that the difference at the seam has only critical value zero. The two endpoint cycles are homologous within the required sublevel even if the transport is not periodic. The original argument and all previous recorded events are retained.
+
 ## Contributor
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver

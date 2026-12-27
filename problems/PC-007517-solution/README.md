@@ -6,7 +6,9 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 No. There is a surjective homomorphism from the full group to the additive group of real sequences modulo sequences of at most linear growth. In particular a smooth radial shear realizing the sequence of squares cannot be a finite product of commutators.
 
-The key estimate bounds the Lagrangian spectral distance to the zero section by 3t for an exact circle in its Hamiltonian orbit above momentum −t, independently of the upper extent. I prove it by a one-sided generating-function comparison around a full rotation and Viterbo’s inverse reduction. Normalizing primitives at the lower end then gives an additive defect at most 3n at level n. Compactly supported changes of representative contribute only eventual affine terms. The proof treats the unrestricted infinite-area plane.
+Section 1 of proof.md bounds the spectral distance of an embedded Hamiltonian image of the zero section in p ≥ −t by 3t using inverse reduction. The supplement sharp.md gives a direct proof of the sharp estimate t by transporting and closing a relative cycle. Either estimate suffices. With the latter, lower-end normalization gives additive defect at most n at level n. Compactly supported changes of representative contribute only eventual affine terms. The result is for the unrestricted infinite-area plane.
+
+[Sharp estimate and independent proof](sharp.md) · [Initial submission](https://github.com/QingyunQian/OpenProblemHunter/tree/672cb9e3232302975b652cb09142257e25e616aa/problems/PC-007517-solution)
 
 [Proof](proof.md) · [Checks](audit.md) · [Research log](log.md) · [Dated development record](trace/session.jsonl)
 
