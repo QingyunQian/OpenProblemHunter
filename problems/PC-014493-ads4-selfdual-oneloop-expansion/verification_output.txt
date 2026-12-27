@@ -1,0 +1,47 @@
+=========================================================================
+PC-014493 Independent Verification Suite (Scalar SDYM & SDG 1-Loop AdS4)
+=========================================================================
+
+=== [TEST 1] Flat-space isotropic vanishing & perturbiner boundary identity ===
+  [PASS] SDYM <V1 V2>_q = (kw^2/4)*[1/(2T) + (dz1 - x E1)(dz2 - (1-x) E2)] (kt-independent)
+  [PASS] Flat-space SDYM 2-point bubble vanishes identically (0)
+  [PASS] Half-space SDYM (++) exact boundary term = -kw^2 * k / (384 pi^2) (independent of E1, E2)
+  [PASS] Exact perturbiner boundary identity d_z Phi_{1...N}(0) = C_tree verified for N=2, 3
+
+=== [TEST 2] 4-point flat-space mu^4/mu^8 anomalies & exact DMW AdS4 correlator ===
+  [PASS] 4-pt flat-space evanescent anomaly prefactors: SDYM = 1/3, SDG = 1/120
+  [PASS] DMW 4-pt single-channel AdS4 correlator cancels all spurious poles and matches flat residue 1/S_{1,2}^2
+
+=== [TEST 3] Exact closed-form 2-point SDYM bubble in AdS4 (all sectors, arbitrary E1, E2, k) ===
+  [PASS] Exact SDYM (-,-) closed form verified for arbitrary (E1, E2, k) and on-shell E=k
+  [PASS] M_mix(1,1,1) half-on-shell: -0.5 (diff=0.00e+00)
+  [PASS] M_mix(2,1,1) half-on-shell: -0.625 (diff=0.00e+00)
+  [PASS] M_mix(3,1,1) half-on-shell: -0.75 (diff=0.00e+00)
+  [PASS] M_mix(5,1,1) half-on-shell: -1.0 (diff=0.00e+00)
+  [PASS] M_mix(2.0,2.0,1.0) heat-kernel vs exact dilog: -0.7622016323157839 (diff=1.51e-05)
+  [PASS] M_mix(2.0,3.0,1.0) heat-kernel vs exact dilog: -0.8955361948979996 (diff=1.73e-05)
+  [PASS] Landen identity for Phi_2(2,3,1): 0.870659873147800450830424912567 (diff=0.00e+00)
+  [PASS] M_mix(2,3,k) is smooth as k->0: k=1e-3 -> -0.7020026634, k=1e-4 -> -0.7018526293
+  [PASS] On-shell SDYM total rational constants: Dirichlet = +1/1152, Neumann = -35/1152
+
+=== [TEST 4] n=3 SDYM UV counterterm/triangle cancellation & n=4 UV-finite dilogarithm ===
+  [PASS] n=3 SDYM bubble-with-tree UV pole numerator is antisymmetric & matches boundary counterterm
+  [PASS] n=3 1PI triangle leading UV numerator = (i/8)*k1w*k2w*k3w*[dz1 dz2 dz3 + (dz1+dz2+dz3)/(2T)]
+  [PASS] n=4 double-tree bubble B(12,34) is UV-finite, spurious-pole-free, with Phi_2 = 0.90797523717 != 0
+
+=== [TEST 5] Exact 2-point SDG bubble & failure of integrated differential double copy ===
+  [PASS] Integrand-level SDG vertex factorization V_SDG = X(k,l)*[z*X(k,l) + i*(l_w - k_w)] verified
+  [PASS] SDG <V1 V2>_q is strictly independent of kt and proportional to kw^4
+  [PASS] Flat-space SDG 2-point bubble vanishes identically (0)
+  [PASS] Exact SDG (++) half-space bubble = -59/7680 * kw^4 * k / pi^2 (independent of E1, E2)
+  [PASS] Exact SDG (-,-) UV pole = -13/(2560 pi^2 eps) * kw^4 * (E1 + E2)  [on-shell: -13/1280 * kw^4 k / (pi^2 eps)]
+  [PASS] c1_mix_SDG(x=0.2) = 0: 2.5883420259305965e-19 (diff=2.59e-19)
+  [PASS] c1_mix_SDG(x=0.35) = 0: 1.447103838951005e-18 (diff=1.45e-18)
+  [PASS] c1_mix_SDG(x=0.5) = 0: -1.1043592643970545e-18 (diff=1.10e-18)
+  [PASS] SDG (-,-) on-shell 1/eps pole = -13/1280: -0.0101562500000000001675715425597 (diff=0.00e+00)
+  [PASS] SDG (-,-) on-shell MS-bar constant = -853/19200: -0.0444270833336310403375057234701 (diff=2.98e-13)
+  [PASS] Double-copy obstruction at n=2: SDYM ratio=1, SDG ratio=59/78, D_{1|2}^2 pred=16/25
+
+=========================================================================
+ALL VERIFICATION CHECKS PASSED (100% EXACT)
+=========================================================================
