@@ -1,0 +1,57 @@
+==============================================================================
+PC-14358 / PC-014358: CERTIFIED VOLUME OF INVARIANT 2-TORI NEAR FIGURE-EIGHT
+100% Outward-Rounded Interval Arithmetic Verification (mpmath.iv)
+==============================================================================
+
+[STAGE 1] Validated Point Evaluation & Krawczyk Fixed-Point Certification
+  Certified ||G_6(x_mid) - x_mid||_inf <= 3.8389e-24  (7.47s)
+  Exact integer check: S_6^T J S_6 = J and S_6^6 = I_4  [PASS]
+
+[STAGE 2] Validated 20-Ray Degree-3 Jet on X* = x_mid + [-1e-21, 1e-21]^4
+  All 20 degree-3 jet rays certified in 124.72s (nsteps=72, order=16, dps=34)
+  Max interval width on DG_6(X*): 1.409e-12, on degree-3 rays: 1.773e-8
+  KRAWCZYK CERTIFIED: ||I - R DH(X*)||_inf <= 3.907e-12, ||K(X*) - x_mid||_inf <= 6.167e-24 < 1e-21  [PASS]
+  Ellipticity certified: rho_1 in [-1.01523803643, -1.01523803642], rho_2 in [0.419730247085, 0.419730247095] subset (-2, 2)  [PASS]
+  Order-4 Birkhoff non-resonance certified: min |e^{i k.beta} - 1| >= 0.02646  [PASS]
+  Certified B_{G6} (rad/action):
+    b11 = [-39.38433487, -39.3842279]
+    b12 = [3.675747833, 3.675750885]
+    b22 = [0.08497139876, 0.0849729199]
+    det(B_{G6}) = [-16.8577465, -16.85765507] < 0  [PASS]
+    Kapela-Simo cross-check det(D_F) = [-15.37242146, -15.37233808] subset [-15.373, -15.372]  [PASS]
+  BNF vector-field bounds: A_3 <= 101.688, A_4 <= 1247.08
+  Twist norms: ||B||_inf <= 43.0601, ||B^-1||_inf <= 2.55433, |det B| >= 16.8577, D_B <= 21.6048
+
+[STAGE 3] Validated Complex-Polydisk QR-Lohner Enclosure on D_{rho_0}
+  QR-Lohner on D_{5e-5} certified in 28.95s:
+    Tube clearance: Re(q1) >= 0.99358, Re(r2^2) >= 0.99073, Re(r3^2) >= 0.45842
+    Crossing contraction: kappa_tau <= 0.095099 < 0.5, R_tau <= 0.00042741
+    Nonlinear C^0 bound: ||widehat{G}_6(zeta) - D_lin*zeta||_inf <= 0.0112861  [PASS]
+  Stage 3b Birkhoff Cauchy bounds on D_{rho1/2} (rho1 = 3e-5):
+    M_Gtilde <= 0.00761994, M_N <= 4.24264e-5
+    C4_tilde <= 1.89194e+16, C_BNF <= 204.148  [PASS]
+
+[STAGE 4-5] Outward-Rounded Certification of ALL Quantitative KAM Inequalities
+  [Gate 5.1] UV Tail ALL k>=0: f(0) <= 0.13306 < 1, ratio <= 1.208e-9 < 1  [PASS]
+  [Gate 5.2] Initial KAM Smallness at r_0=10^-63: E_0(r_0) <= 0.0705453 <= 0.25  [PASS]
+  [Gate 5.3] Contraction & Domain Margins ALL k>=0: chi_k <= 1.94e-11 << 1/200  [PASS]
+  [Gate 5.4] Hessian Drift & Bi-Lipschitz Global Injectivity: eta_{H,0} <= 1.2772e-5 < 0.25  [PASS]
+  [Gate 5.5] Strict Torus Containment in B_r: 4*Delta_act + 2*C_BNF*r <= 6.31e-8 r^(1/5) <= 2*c_out*r^(1/5) = 0.05 r^(1/5)  [PASS]
+  [Gate 5.6] Certified Volume Loss Decomposition:
+    K_shell = 0.9
+    K_dioph = 1.3943524e+12
+    K_jac   = 1.01691e+8
+    K_total <= 1.3944541e+12 < K_claim = 1.5e12  [PASS]
+    CERTIFIED RESULT: for all 0 < r <= r_0 = 10^-63,
+      vol(invariant 2-tori of F in B_r) / vol(B_r) >= c(r) = 1 - 1.5e12 * r^(1/5)
+      with c(10^-63) >= 0.623217 > 0 and lim_{r->0+} c(r) = 1!  [PASS]
+
+[STAGE 6] Independent Numerical Sanity Checks & Negative Controls
+  [Sanity 6.1] Independent DOP853 check ||G_6^6(x) - P^3(x)||_2 = 4.295e-13 < 1e-11  [PASS]
+  [Sanity 6.2] 60 iterates of G_6 (10 full periods) in B_{1e-3}: init r=5.477e-04, max r=5.487e-04  [PASS]
+  [NegCtrl 6.3] Wrong energy h+0.01 residual ||G_6(x_mid)-x_mid||_inf >= 0.01724 >> 1e-20 (Krawczyk REJECTED)  [PASS]
+  [NegCtrl 6.4] Shifted point residual ||G_6(x_bad)-x_bad||_inf >= 0.0009659 >> 1e-20 (Krawczyk REJECTED)  [PASS]
+
+==============================================================================
+ALL CERTIFICATION GATES PASSED IN 164.94s!
+==============================================================================

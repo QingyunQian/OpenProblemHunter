@@ -1,0 +1,21 @@
+# Research & Verification Log — PC-14358 (`PC-014358`)
+
+## 1. Source Inspection & Exact Formulation
+- Opened `https://gocheckyourself.org/reports/gcy-p75-3body-dual-kam-v1/` (DOI `10.5281/zenodo.24634224`) and `https://arxiv.org/abs/1105.3235` (Kapela & Simó, including `whipla.tex`, `results.tex`, and `algorithm.tex`).
+- Confirmed the exact Whittaker reduced planar 3-body Hamiltonian at $G = m_1 = m_2 = m_3 = 1$, $M = 0$, $h = -1.292970857$, the collinear Poincaré section $\Sigma^+ = \{ q_3 = 0,\, p_3 > 0 \}$ (signed triangle area $\frac{1}{2} q_1 q_3$ increasing), and the published twist invariant $\det D_F \in [-15.373, -15.372]$.
+
+## 2. Exact One-Sixth-Period Symmetry Factorization
+- Discovered and proved that the commuting planar reflection $R(x,y) = (x,-y)$ and cyclic permutation $\sigma(1,2,3) = (3,1,2)$ descend to an exact symplectic order-6 symmetry $\widehat S_6$ of the $M = 0$ reduced flow that swaps $\Sigma^- \leftrightarrow \Sigma^+$ and restricts on $\Sigma^-_{\mathrm{ord}} = \{q_3 = 0, q_1 > 0, q_2 > q_1, p_3 < 0\}$ to the exact integer symplectic matrix $S_6(q_1, q_2, p_1, p_2) = (q_2, q_2 - q_1, p_1 + p_2, -p_1) \in \mathrm{Sp}(4, \mathbb{Z})$ preserving $p_1 dq_1 + p_2 dq_2$ identically.
+- Consequently $F = P^3 = G_6^6$ with $G_6 = S_6 \circ \Phi_1$, cutting validated ODE integration time by $6\times$ (from $T \approx 6.283$ to $T/6 \approx 1.0472$, where all inter-body distances remain $\ge 0.687$).
+- Verified numerically via `DOP853` that $\|G_6^6(x) - P^3(x)\|_2 < 10^{-12}$ on perturbed orbits around $x_*$, and proved that every $G_6$-invariant Diophantine two-torus in $B_r$ is an $F$-invariant quasiperiodic two-torus with the exact same canonical ball $B_r$.
+
+## 3. Validated Interval Certification & Analytical KAM Design
+- **Fixed point & 3-jet:** Built a pure-Python `mpmath.iv` validated Taylor ODE integrator (Picard–Lindelöf a priori box + Lagrange remainder). Point integration at `nsteps=96, order=22, dps=46` certified $\|G_6(x_{\mathrm{mid}}) - x_{\mathrm{mid}}\|_\infty \le 3.8389 \times 10^{-24}$. Replaced 35-monomial multivariate jets with 20 exact univariate degree-3 polarization rays (`nsteps=72, order=16, dps=34`), certifying Krawczyk uniqueness in $X_* = x_{\mathrm{mid}} + [-10^{-21}, 10^{-21}]^4$, ellipticity, order-4 non-resonance ($\ge 0.02646$), symplectic eigenbasis $M$, Birkhoff generators $(W_3, W_4)$, and twist matrix $B_{G_6}$ matching Kapela–Simó to all published digits ($\det D_F \in [-15.37242146, -15.37233808]$).
+- **Complex-polydisk enclosure:** Built a 64-step complex-interval QR-Lohner Taylor integrator with certified Neumann-series matrix inversion and outward-rounded complex square root `c_sqrt` (using `a**2 + b**2` to avoid interval squaring sign loss) plus complex Newton contraction for the holomorphic return time $\tau(\zeta)$. Certifying $D_{5 \times 10^{-5}}$ yielded $M_{\mathrm{nl}} \le 0.0112861$ and 1D Cauchy Birkhoff remainder $\widetilde C_4 \le 1.89194 \times 10^{16}$ on $D_{1.5 \times 10^{-5}}$.
+- **Self-contained KAM theorem & scaling catches resolved:**
+  1. Initial naive generating-function composition lost a factor of $r^2$; inserting the homological identity at $\psi = \theta$ produced an exact 6-term cancellation formula with true $O(r^4)$ contraction ($r^{1 - 5\alpha/2}$ dimensionless factor).
+  2. Uniform convergence for all $0 < r \le r_0$ against a fixed UV cutoff $K_0 = 192$ was achieved via uniform $\lambda(r) = (r/r_0)^{1/2}$ scaling of the target sequence $\varepsilon_k^*(r)$, ensuring $\eta_H(r) \to 0$ as $r \to 0^+$ so $\lim_{r \to 0^+} c(r) = 1$.
+  3. Replaced a restrictive 2-case Lipschitz injectivity argument on $\hat E_k$ (which required $\alpha < 2/7$ and suffered a $K_0^8$ penalty) with an elementary 5-line MVT global injectivity proof for each $\Phi_j$ and a 5-line global bi-Lipschitz proof for $\hat\omega_k$, improving the certified radius $r_0$ by over 175 orders of magnitude to $r_0 = 10^{-63}$ with $c(r) = 1 - 1.5 \times 10^{12}\, r^{1/5}$ ($c(r_0) > 0.623$).
+
+## 4. Final Verification Run
+- Executed `verify_all.py` completely fresh (zero caches) verifying all 6 stages, all outward-rounded `mpmath.iv` gates, independent `DOP853` sanity checks, and both Krawczyk negative controls (wrong energy and shifted initial point).
