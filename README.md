@@ -8,13 +8,13 @@ Open problems from [OpenRSI Physics Commons](https://openrsi.foundation/openrsi-
 
 **Hunting open problems in physics.** Working with AI agents to push the boundaries of human knowledge.
 
-![accepted](https://img.shields.io/badge/accepted-1323-2da44e?style=flat-square) ![grade A](https://img.shields.io/badge/grade%20A-169-bf8700?style=flat-square) ![license](https://img.shields.io/badge/license-Apache--2.0%20%2F%20CC%20BY%204.0-blue?style=flat-square)
+![accepted](https://img.shields.io/badge/accepted-1501-2da44e?style=flat-square) ![grade A](https://img.shields.io/badge/grade%20A-187-bf8700?style=flat-square) ![license](https://img.shields.io/badge/license-Apache--2.0%20%2F%20CC%20BY%204.0-blue?style=flat-square)
 
 By [Qingyun Qian](https://github.com/QingyunQian) (The Hong Kong University of Science and Technology (Guangzhou)), with contributions and collaboration from [Huai-Ming Yu](https://github.com/hmyuuu).
 
 </div>
 
-Results are grouped by the areas and fields of [Physics Commons](https://openrsi.foundation/openrsi-physics/#commons). Counts reflect **1,323 accepted submissions** (**169 Grade A**) spanning **1,200 distinct open problems** (counted per accepted Physics Commons submission, including collaborative entries hosted in partner or standalone repositories linked in [INDEX.md](INDEX.md), alongside the self-contained directories stored directly under `problems/`). Each directory contains a write-up or proof, and most include automated verification scripts, saved outputs, and redacted research logs.
+Results are grouped by the areas and fields of [Physics Commons](https://openrsi.foundation/openrsi-physics/#commons). Counts reflect **1,501 accepted submissions** (**187 Grade A**) spanning **1,375 distinct open problems** (counted per accepted Physics Commons submission, including collaborative entries hosted in partner or standalone repositories linked in [INDEX.md](INDEX.md), alongside the self-contained directories stored directly under `problems/`). Each directory contains a write-up or proof, and most include automated verification scripts, saved outputs, and redacted research logs.
 
 ## Featured Physics Commons Problems
 
@@ -37,45 +37,45 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 
 | Area | Field | Accepted | Grade A |
 | :--- | :--- | ---: | ---: |
-| Universe and fundamental interactions | [High-energy physics](#high-energy-physics) | 51 | 3 |
-|  | [Gravitation](#gravitation) | 56 | 8 |
-|  | [Astrophysics](#astrophysics) | 11 | 0 |
-|  | [Nuclear physics](#nuclear-physics) | 6 | 0 |
-|  | [Cosmology](#cosmology) | 26 | 0 |
-| Quantum and microscopic | [Quantum information](#quantum-information) | 413 | 77 |
-|  | [Quantum physics](#quantum-physics) | 173 | 16 |
-|  | [Optics & photonics](#optics--photonics) | 87 | 1 |
-|  | [Atomic & molecular](#atomic--molecular) | 16 | 1 |
-| Matter and many-body | [Condensed matter](#condensed-matter) | 132 | 9 |
-|  | [Statistical physics](#statistical-physics) | 116 | 19 |
+| Universe and fundamental interactions | [High-energy physics](#high-energy-physics) | 71 | 5 |
+|  | [Gravitation](#gravitation) | 71 | 12 |
+|  | [Astrophysics](#astrophysics) | 13 | 2 |
+|  | [Nuclear physics](#nuclear-physics) | 7 | 0 |
+|  | [Cosmology](#cosmology) | 29 | 0 |
+| Quantum and microscopic | [Quantum information](#quantum-information) | 457 | 79 |
+|  | [Quantum physics](#quantum-physics) | 197 | 17 |
+|  | [Optics & photonics](#optics--photonics) | 99 | 1 |
+|  | [Atomic & molecular](#atomic--molecular) | 20 | 1 |
+| Matter and many-body | [Condensed matter](#condensed-matter) | 149 | 9 |
+|  | [Statistical physics](#statistical-physics) | 129 | 19 |
 |  | [Plasma physics](#plasma-physics) | 4 | 0 |
-|  | [Soft matter](#soft-matter) | 18 | 1 |
+|  | [Soft matter](#soft-matter) | 20 | 1 |
 |  | [Materials](#materials) | 4 | 0 |
-| Mathematical and classical | [Mathematical physics](#mathematical-physics) | 163 | 28 |
-|  | [Fluid dynamics](#fluid-dynamics) | 17 | 0 |
-|  | [Nonlinear dynamics](#nonlinear-dynamics) | 14 | 5 |
+| Mathematical and classical | [Mathematical physics](#mathematical-physics) | 176 | 32 |
+|  | [Fluid dynamics](#fluid-dynamics) | 21 | 2 |
+|  | [Nonlinear dynamics](#nonlinear-dynamics) | 17 | 6 |
 | Life and interdisciplinary | [Biophysics](#biophysics) | 6 | 1 |
-|  | [Interdisciplinary](#interdisciplinary) | 10 | 0 |
-| **Total** | **19 fields** | **1,323** | **169** |
+|  | [Interdisciplinary](#interdisciplinary) | 11 | 0 |
+| **Total** | **19 fields** | **1,501** | **187** |
 
 ## Universe and fundamental interactions
 
 ### High-energy physics
 
-51 accepted, 3 grade A. All of them are in the [full index](INDEX.md#high-energy-physics).
+71 accepted, 5 grade A. All of them are in the [full index](INDEX.md#high-energy-physics).
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
 | [PC&#8209;1976](problems/PC-001976-einstein-graviton-uniqueness/) | **Einstein gravity is unique.** With bounded-spin exchange, the four-graviton amplitude in D = 4, 5, 6 must be Einstein’s. | Grade&nbsp;A |
 | [PC&#8209;4387](problems/PC-004387-sugra-exponential-completion/) | **Only strings complete the amplitude.** Non-string exponential amplitudes in 4D N = 8 supergravity have no consistent higher-point completion. | Grade&nbsp;A |
 | [PC&#8209;5741](problems/PC-005741-solution/) | **Alternating signs in superfluid phonons.** A coefficientwise crossed-pole bound proves the all-order alternating-sign conjecture for the superfluid phonon forward amplitude for every n ≥ 2, k ≥ 1. | Grade&nbsp;A |
+| [PC&#8209;5326](problems/PC-005326-solution/) | **Hidden-zero splitting closes the SDPB gap.** The split amplitude has an entire reciprocal factor and the full positive moment hierarchy closes the isolated-pole upper boundary. | Grade&nbsp;A |
+| [PC&#8209;7467](problems/PC-007467-solution/) | **Traintrack cut geometries.** The two multiquadric hypersurfaces are isomorphic at three loops via a K3 construction and nonisomorphic for every loop order L ≥ 4. | Grade&nbsp;A |
 | [PC&#8209;3384](problems/PC-003384-daughter-regge-trajectories/) | **Daughter Regge trajectories.** No-go theorems for crossing-symmetric higher-spin amplitudes in every dimension d ≥ 3. | Grade&nbsp;B |
-| [PC&#8209;2370](problems/PC-002370-photon-graviton-halfspace/) | **Positivity for photons and gravitons.** Infrared-finite positivity bounds on photon–graviton couplings, tied to charged black-hole extremality. | Grade&nbsp;B |
-| [PC&#8209;1970](problems/PC-001970-chiral-fixed-point/) | **A chiral fixed point in the ultraviolet.** A controlled chiral fixed point with a fundamental Higgs and two running gauge couplings. | Grade&nbsp;B |
 
 ### Gravitation
 
-56 accepted, 8 grade A. All of them are in the [full index](INDEX.md#gravitation).
+71 accepted, 12 grade A. All of them are in the [full index](INDEX.md#gravitation).
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
@@ -89,17 +89,17 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 
 ### Astrophysics
 
-11 accepted, 0 grade A. All of them are in the [full index](INDEX.md#astrophysics).
+13 accepted, 2 grade A. All of them are in the [full index](INDEX.md#astrophysics).
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
+| [PC&#8209;91032](problems/PC-91032-spherical-annihilation-floor/) | **Waterbag floor for dark-matter annihilation.** For every spherical self-consistent equilibrium halo and every circular aperture, the waterbag uniquely minimizes the annihilation signal. | Grade&nbsp;A |
+| [PC&#8209;91071](problems/PC-91071-fast-neutrino-prefactor/) | **No constant prefactor for fast-neutrino growth.** Disproves a constant exponential prefactor for minimum peak fast-neutrino growth at small flux. | Grade&nbsp;A |
 | [PC&#8209;8586](problems/PC-008586/) | **Light vs. heavy black-hole seeds.** Sharp selection-corrected seed fraction bounds under two-component growth envelopes and pairing delays. | Grade&nbsp;B |
-| [PC&#8209;14756](problems/PC-014756/) | **Probing Europa’s ocean.** Global uniqueness for separating ocean thickness from electrical conductivity via the curvature of the induced dipole response. | Grade&nbsp;B |
-| [PC&#8209;14758](problems/PC-014758/) | **Mapping Ganymede’s magnetic field.** Four radii along two nonparallel radial passes separate internal quadrupole moments, a permanent dipole, and ocean induction. | Grade&nbsp;B |
 
 ### Nuclear physics
 
-6 accepted, 0 grade A. All of them are in the [full index](INDEX.md#nuclear-physics).
+7 accepted, 0 grade A. All of them are in the [full index](INDEX.md#nuclear-physics).
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
@@ -108,7 +108,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 
 ### Cosmology
 
-26 accepted, 0 grade A. All of them are in the [full index](INDEX.md#cosmology).
+29 accepted, 0 grade A. All of them are in the [full index](INDEX.md#cosmology).
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
@@ -120,7 +120,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 
 ### Quantum information
 
-413 accepted, 77 grade A. All of them are in the [full index](INDEX.md#quantum-information).
+457 accepted, 79 grade A. All of them are in the [full index](INDEX.md#quantum-information).
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
@@ -136,7 +136,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 
 ### Quantum physics
 
-173 accepted, 16 grade A. All of them are in the [full index](INDEX.md#quantum-physics).
+197 accepted, 17 grade A. All of them are in the [full index](INDEX.md#quantum-physics).
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
@@ -149,7 +149,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 
 ### Optics & photonics
 
-87 accepted, 1 grade A. All of them are in the [full index](INDEX.md#optics--photonics).
+99 accepted, 1 grade A. All of them are in the [full index](INDEX.md#optics--photonics).
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
@@ -161,7 +161,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 
 ### Atomic & molecular
 
-16 accepted, 1 grade A. All of them are in the [full index](INDEX.md#atomic--molecular).
+20 accepted, 1 grade A. All of them are in the [full index](INDEX.md#atomic--molecular).
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
@@ -174,7 +174,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 
 ### Condensed matter
 
-132 accepted, 9 grade A. All of them are in the [full index](INDEX.md#condensed-matter).
+149 accepted, 9 grade A. All of them are in the [full index](INDEX.md#condensed-matter).
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
@@ -188,7 +188,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 
 ### Statistical physics
 
-116 accepted, 19 grade A. All of them are in the [full index](INDEX.md#statistical-physics).
+129 accepted, 19 grade A. All of them are in the [full index](INDEX.md#statistical-physics).
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
@@ -210,7 +210,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 
 ### Soft matter
 
-18 accepted, 1 grade A. All of them are in the [full index](INDEX.md#soft-matter).
+20 accepted, 1 grade A. All of them are in the [full index](INDEX.md#soft-matter).
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
@@ -230,7 +230,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 
 ### Mathematical physics
 
-163 accepted, 28 grade A. All of them are in the [full index](INDEX.md#mathematical-physics).
+176 accepted, 32 grade A. All of them are in the [full index](INDEX.md#mathematical-physics).
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
@@ -246,15 +246,17 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 
 ### Fluid dynamics
 
-17 accepted, 0 grade A. All of them are in the [full index](INDEX.md#fluid-dynamics).
+21 accepted, 2 grade A. All of them are in the [full index](INDEX.md#fluid-dynamics).
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
+| [PC&#8209;5901](problems/PC-005901-solution/) | **Exact control of one-hole ideal MHD.** Exact interior control in the zero magnetic projection class using two arbitrarily small disjoint wall patches with no actuator cut. | Grade&nbsp;A |
+| [PC&#8209;5900](problems/PC-005900-solution/) | **Ideal MHD control with nonzero magnetic flux.** A two-transport solver gives exact interior controllability in every positive time for any common magnetic period. | Grade&nbsp;A |
 | [PC&#8209;11223](problems/PC-011223-cascade-attraction/) | **What a cascade shift attracts.** Separates unrestricted probability maps from physical law attraction in shell-model cascades, backed by C++ trajectory checks. | Grade&nbsp;B |
 
 ### Nonlinear dynamics
 
-14 accepted, 5 grade A. All of them are in the [full index](INDEX.md#nonlinear-dynamics).
+17 accepted, 6 grade A. All of them are in the [full index](INDEX.md#nonlinear-dynamics).
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
@@ -276,7 +278,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 
 ### Interdisciplinary
 
-10 accepted, 0 grade A. All of them are in the [full index](INDEX.md#interdisciplinary).
+11 accepted, 0 grade A. All of them are in the [full index](INDEX.md#interdisciplinary).
 
 | Problem | Result | Status |
 | :--- | :--- | :--- |
@@ -288,9 +290,9 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 
 | Path | Contents |
 | :--- | :--- |
-| [`problems/`](problems/) | Solution, partial-result, and review directories (1150+ entries) |
+| [`problems/`](problems/) | Solution, partial-result, and review directories (1550+ entries) |
 | [`proposals/`](proposals/) | 154 proposed open problems with calibration verifiers and logs |
-| [`challenges/`](challenges/) | 52 formal problem and checker challenge bundles |
+| [`challenges/`](challenges/) | 56 formal problem and checker challenge bundles |
 | [`verifiers/`](verifiers/) | 40 standalone verifier packages for Physics Commons problems |
 | [`evidence/`](evidence/) | 3 dated cross-field evidence and review bundles |
 | [`assets/`](assets/) | OpenRSI-Physics showcase figures embedded in this README (Apache-2.0) |
