@@ -1,0 +1,10 @@
+sorted label patterns through incidence four 11
+distinct same 2
+one_extra same 1
+ordinary same 16
+ordinary triangle 2
+parallel creates_units 4
+parallel same 18
+parallel triangle 2
+single-double [('extra', 6), ('unit', 6)]
+13-edge survivors 0
