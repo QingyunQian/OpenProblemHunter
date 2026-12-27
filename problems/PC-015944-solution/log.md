@@ -6,4 +6,10 @@ Used spectral searches over disk radius, circulation and coherent detuning to id
 
 Developed with Codex. Dates are UTC. This problem shared a session with other research.
 
+## Revision
+
+I narrowed the claim to the tested disks and separated bare complex frequencies from observable net growth. I repeated the radius and drive scan at two resolutions, located the R=13 linear loss crossing on three meshes, and included the contrasting bright and dim outcomes at fixed loss. A phase measurement on m=2 followed by an all-harmonic residual and an angular momentum balance distinguishes nearly rigid rotation from a stationary split configuration.
+
+[Review response](revision.md)
+
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver

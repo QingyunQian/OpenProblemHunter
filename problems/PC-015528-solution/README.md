@@ -2,17 +2,26 @@
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-## Two power-induced reversals of the outgoing Hall angle in a depleted three-wave skyrmion
+## Diffracting three-wave feedback and parameter-dependent Hall reversals in a skyrmion grating
 
 **Claim** · full solution
 
-I solve three diffracting envelopes with a spatially phased grating. In a specified single-skyrmion crystal the transverse output slope in units of incident tilt goes from −0.02667 in the small-probe limit to +0.00575 and −0.00209 at idler/pump peak photon flux ratios 5 and 9. Reversing grating winding reverses the Hall signal. At ratio 5 the pump acquires transient equatorial winding and the exit displacement still has the original sign.
+I solve a three-envelope paraxial model for a broad pump and tilted idler, derive the transverse-coherence drive and orbital angular momentum balance, and tabulate signed exit slopes across 16 settings of width, coupling, tilt and wavelength ratio. For (w,M,Q,ki/kp)=(0.4,3,20,4) the slope in incident-tilt units changes from −0.02668 to +0.00575 to −0.00211 at peak flux ratios 0, 5 and 9, with numerical reversals at 3.1–3.2 and 7.7–7.8. Changing only w to 0.45 or 0.5, M to 2.5, Q to 16 or ki/kp to 8 removes both reversals at the sampled powers through 12.
 
-A numerical prediction for the stated crystal, pump and launch. The grating is modeled at envelope level. Mesh, window, reflection and flux checks test convergence empirically. The sign reversals concern the winding-odd centroid slope, without assuming adiabaticity or quantized response.
+Numerical solution for a specified skyrmion family and centered launch. The two sign changes depend on these choices. The measurements are winding-odd photon-current slopes, including nonadiabatic effects, distinct from lateral offsets and from an integer topological index. The data include narrow near-cancellations and do not classify unsampled settings.
 
-[Derivation](proof.md) · [Research log](log.md) · [Dated record](trace/session.jsonl)
+[Derivation](proof.md) · [Response to review](revision.md) · [Research log](log.md) · [Dated record](trace/session.jsonl)
 
-Run `python3 -IB check.py` here with Python 3.12.3 with NumPy 2.2.6 and SciPy 1.15.3. Compare with [output.txt](output.txt). These are independent checks for a problem with expert verification.
+Run `python3 -IB check.py` with NumPy 2.2.6, SciPy 1.15.3 and Python 3.12, using one BLAS thread. This reruns the reference study and four changed settings and checks the [scan](scan.txt) and [wider controls](wide.txt) against [output](output.txt). To regenerate all 354 additional propagations from a clean directory use
+
+```sh
+python3 -IB scan.py 0 1
+python3 -IB scan.py --pack
+python3 -IB wide.py 0 1
+python3 -IB wide.py --pack
+```
+
+For parallel generation replace `0 1` by a zero-based worker index and worker count and finish all workers before packing.
 
 ## Sources
 

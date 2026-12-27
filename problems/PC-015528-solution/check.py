@@ -77,3 +77,57 @@ if __name__=='__main__':
         assert abs(q-base[5]).max()<3e-4
     assert base[0][0]<-.025 and base[5][0]>.005 and base[9][0]<-.001
     print('PASS')
+
+    import sys
+    from pathlib import Path
+    sys.path.insert(0,str(Path(__file__).resolve().parent))
+    from scan import families,cases,ratios,calc
+    rows=np.loadtxt('scan.txt')
+    assert len(rows)==len(list(cases())) and np.isfinite(rows).all()
+    d={}
+    for x,tag in zip(rows,cases()):
+        k,r,l=tag
+        np.testing.assert_allclose(x[:7],[k,r,l,*families[k]])
+        assert abs(x[7]-x[18]-x[19])<1.e-10
+        assert abs(x[20:23].sum()-x[10]-x[23])<1.e-10
+        d[tag]=x
+    print('family, setting, Vy at standard powers',ratios)
+    for i,p in enumerate(families):
+        y=np.array([d[i,r,0][7] for r in ratios])
+        print(i,p,' '.join('%+.6f'%v for v in y))
+        fine=np.array([d[i,r,1][7] for r in (0,4,5,9,12)])
+        print('fine',i,' '.join('%+.6f'%v for v in fine))
+    for level in (0,1,2):
+        z=rows[rows[:,2]==level]
+        print('mesh',level,len(z),'max balance, tail, outer probe, angular defect',*(f'{t:.4g}' for t in np.max(abs(z[:,[15,16,17,23]]),axis=0)))
+        if level:
+            diff=np.array([x-d[int(x[0]),x[1],0] for x in z])
+            print('max differences vy, Y, S',*(f'{t:.4g}' for t in np.max(abs(diff[:,[7,9,10]]),axis=0)))
+            print('sign disagreements',[(int(x[0]),x[1]) for x in z if x[7]*d[int(x[0]),x[1],0][7]<=0])
+    for r in (3.1,3.2,3.3,7.6,7.7,7.8,7.9):
+        print('bracket',r,'%.9f %.9f'%(d[0,r,0][7],d[0,r,1][7]))
+    for k in [(0,5,1),(0,5,2),(2,5,0),(6,5,0),(9,5,0),(10,5,0)]:
+        x=d[k]
+        print(k,'Li Ls Lp Cs and vy',*(f'{v:.6f}' for v in x[[20,21,22,10,7]]))
+        if k[2]==0:np.testing.assert_allclose(x,calc(*k),atol=2.e-8,rtol=1.e-5)
+    print('scan replay passed')
+
+    from wide import targets
+    a=np.loadtxt('wide.txt')
+    np.testing.assert_allclose(a[:,:2],targets)
+    assert np.isfinite(a).all()
+    mv=np.zeros(3)
+    for v,(k,r) in zip(a,targets):
+        ref=d[k,r,0]
+        assert v[2]*ref[7]>0
+        assert abs(v[2]-v[13]-v[14])<1e-10
+        assert abs(v[15:18].sum()-v[5]-v[18])<1e-10
+        mv=np.maximum(mv,abs(v[[2,4,5]]-ref[[7,9,10]]))
+        print('wide',k,r,'%+.9f %+.9f'%(v[2],v[-1]))
+    assert np.max(mv)<.0003
+    for k in range(16):
+        changes=np.count_nonzero(np.diff([np.sign(d[k,r,0][7]) for r in ratios]))
+        assert changes==(2 if k in (0,1,5,7,8,11,14) else 0)
+    print('wide max differences',*(f'{z:.4g}' for z in mv))
+    print('wide balance, tail, edge, angular residual',*('%.4g'%z for z in abs(a[:,[10,11,12,18]]).max(0)))
+    print('wide sweep passed')

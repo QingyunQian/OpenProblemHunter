@@ -6,4 +6,10 @@ Read the posed paper including the position-dependent gauge field and its pump-d
 
 Developed with Codex. Dates are UTC. This problem shared a session with other research.
 
+## Revision
+
+I swept the peak photon flux ratio from zero to 12 at 16 combinations covering w = 0.35–0.50, M = 2.5–3.5, Q = 16–24 and ki/kp = 2–8. I changed the signal diffraction coefficient consistently with frequency addition and varied both grating profiles together. All five counterexamples from the review are reproduced. I added an orbital angular momentum sum rule, checked the split currents, and repeated selected powers on three additional meshes, including 20 wide fine runs. Numerical brackets and the parameter dependence replace any suggestion of universal reversals.
+
+[Review response](revision.md)
+
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver

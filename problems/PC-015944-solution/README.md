@@ -2,17 +2,26 @@
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-## A loss threshold, nonlinear vortex splitting and gated vacuum sidebands for a driven polariton disk
+## Loss thresholds and rotating split states in a finite window of driven polariton disks
 
-**Claim** · full solution
+**Claim** · partial result
 
-In a specified pinned charge-three vortex with zero radial flow, the only unstable azimuthal pair is m = ±2. The bare growth rate is about 0.01728 in interaction units. At amplitude loss 0.004, the initial linear amplification leads to a central unit vortex and two separating vortices, followed by loss of the bright state in seeded nonlinear evolution. The photon spectrum has growing, radially shared sideband frequencies near ±0.287. A finite-gate calculation includes initial and continuously injected vacuum. At loss 0.025 this instability is quenched.
+For integer radii 11–20, eight offsets b from 0.001 to 0.010 and amplitude loss 0.004 in the stated units, only m=2 and 3 can be seen growing after loss on the two radial grids, with no growth at many settings. At R=13 the m=2 loss crossing is near b=0.0056, and the seeded bright population collapses at 0.001 but survives splitting at 0.002–0.004 through time 4800, with near-rigid rotation at 0.003 and 0.004. I give the finite-gate, vacuum-seeded spectrum of the linear stage.
 
-Numerical prediction for a specified single-component cavity with reflecting confinement and a matched coherent drive. Vacuum spectra describe the linear window, while vortex trajectories follow deterministic seeded mean-field dynamics. No calibration to a particular sample or universal nonlinear attractor is assumed.
+Matched coherent pumps, Neumann disk and scalar mean field. Drive offset and confinement change both the instability and its fate. At b=0.001 the m=3 pole grows at R=15 and is quenched at R=20. No post-saturation quantum spectrum, classification of other drives or claim of a universal final state.
 
-[Derivation](proof.md) · [Research log](log.md) · [Dated record](trace/session.jsonl)
+[Derivation](proof.md) · [Response to review](revision.md) · [Research log](log.md) · [Dated record](trace/session.jsonl)
 
-Run `python3 -IB check.py` here with Python 3.12.3 with NumPy 2.2.6 and SciPy 1.15.3. Compare with [output.txt](output.txt). These are independent checks for a problem with expert verification.
+Use Python 3.12 with NumPy 2.2.6 and SciPy 1.15.3, one BLAS thread. Run `python3 -IB check.py` for [output](output.txt), including the original finite-gate and time calculations, selected independent spectral replays, threshold calculations and checks of the three new tables. For the full longer regeneration in a clean copy run
+
+```sh
+python3 -IB window.py 0 1
+python3 -IB window.py --pack
+python3 -IB orbit.py 0 1
+python3 -IB orbit.py --pack
+```
+
+The two numbers are worker index and worker count. Finish every worker before packing.
 
 ## Sources
 
