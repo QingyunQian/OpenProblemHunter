@@ -1,0 +1,6 @@
+# PC-1611 research log (UTC)
+
+- 2026-12-27 20:36, 20:56. Read the Founding Collection statement on the remote CPU, including the already known compact support and continuity. Web searches located Rosenzweig's existence result and Di Marino and Lelotte's duality and regularity arguments. Identified a second-difference estimate with a small local kernel norm as a way of treating all exponents at once.
+- 20:57–20:59. Read the one-dimensional optimal transport theorem of Colombo, De Pascale and Di Marino and checked the same convention in Lewin, Lieb and Seiringer. The all-state GitHub CLI search for PC-1611 returned []. Tested integer-mass splits first. Replaced that restriction by counting points in adjoining quantile intervals with a common uniform offset, for which the fractional parts give opposite monotonicities. This works at all mass cuts.
+- 20:59. Checked recent search results for fixed-number Lieb–Oxford optimizer regularity and quantile cusps. No equivalent result found. Prepared the cut pressure identity, endpoint slopes and interior one-sided formulas.
+- 21:00:36. Remote python3 -I verify.py returned "Exact adjacent interval tests: 4700" and "One-sided partner lists agree away from the exchanged outer endpoints." The finite checks supplement the all-parameter analytical calculation.
