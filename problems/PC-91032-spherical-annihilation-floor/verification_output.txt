@@ -1,0 +1,29 @@
+=== PC-91032 Rigorous Interval Proof Verifier (mpmath.iv, 26 dps) ===
+[ 0.01s] Step 1: Central series built (deg=32, T0=[0.0625, 0.0625])
+[ 6.23s] Step 2: Forward march (311 cells, surf_idx=156, bwd_idx=187) & root enclosed
+  R     = [3.6537537362189, 3.6537537362194]
+  A     = [1.3462341678864, 1.3462341678878]
+  D     = [1.4301753545581, 1.4301753545599]
+  J1    = [0.59459312135365, 0.59459312135547]
+  c1    = [0.013119753355307, 0.013119753361451]
+  M2(R) = [4.0320698803362, 4.0320698803367]  (exact 2R/A^2 = [4.0320698803321, 4.0320698803408])
+[ 9.85s] Step 3: Surface & backward march [R -> 0] verified
+  h1tilde(0) = [-2.47918686735, -2.47905355113]  (exact -R^2/(4A) = [-2.47912225885, -2.47912225885])
+  K0(0)      = [4.03201139818, 4.03213346848]  (encloses M2(R))
+  K1(0)      = [4.95761864154, 4.95885660187]
+[13.12s] Step 4: Forward B0 & YF quadratures built (YF(T_SURF)=[662701, 665043.16])
+[30.73s] Step 5: ALL 6 INTERVAL CERTIFICATES PASSED!
+  Cert 1 (kappa in [0.914, 1.221]): observed range = [0.914856, 1.219808]
+  Cert 2 (outer H>0, DG>0, H'<0 at kappa=0.914 & 1.221): 156 interior subcells + center + surface
+  Cert 3-6 (inner basis, admissibility, C1<0.685, Lambda<0.92): 562 interior subcells + center + surface
+  d_peak upper bound        = 0.18154824
+  Inner min H_s(r)          >= 0.815016 > 0
+  Inner min (g_s - r g_s')  >= 0.670609 > 0
+  Max tilde_C1 (interior)   <= 0.684940 < 0.685
+  crude_C1 (surface strip)  in [0.602700, 0.643329] < 0.685
+  Lambda_magic (center)     <= 0.001317 < 0.92
+  Lambda_magic (interior)   <= 0.919074 < 0.92
+  Lambda_magic (surface)    <= 0.000009 < 0.92
+[45.62s] Step 6: Negative controls passed (7/7 tampered inputs rejected)
+[47.18s] Step 7: Independent SciPy diagnostics passed (max Ground-State ID err=6.66e-09, min e=0.02 B_s ratio=1.015341)
+=== ALL CHECKS PASSED IN 47.18s ===
