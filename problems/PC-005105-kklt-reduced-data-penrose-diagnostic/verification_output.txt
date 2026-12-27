@@ -1,0 +1,86 @@
+================================================================================
+SUITE 1: EXACT ALGEBRAIC, VARIATIONAL & NO-SCALE IDENTITIES
+================================================================================
+  [PASS] Exact propagator 2(Phi')^2 - 3(Phi^2 - 1) = u (u<0, u=0, u>0): max_err = 2.27e-13
+  [PASS] Criterion S4 hyperbolic (tachyonic) & quadratic (massive) core inequalities verified.
+  [PASS] Exact HJB Bellman identity min_q((1/2)fq + (3f+L^2v)/q) = sqrt(2f(3f+L^2v)): err = 8.88e-16
+  [PASS] Multi-field CY3 no-scale 1-Lipschitz norm |nabla_G chi|_G^2 = 1 for h^(1,1) in {1,2,3,5}: err = 2.22e-16
+
+================================================================================
+SUITE 2: THEOREM 0 NEGATIVE CONTROL (IDENTICAL C^INFTY JET, EQUAL DEPTH LAMBDA=1.15)
+================================================================================
+  [PASS] Identical on |s| <= 0.1 (all-order C^infty jet match, max diff = 0.0), equal Lambda = 1.1500 (sqrtLam = 1.072381)
+  [PASS] U_safe certified globally PI-safe by Criterion S1: s1 = 0.3869 > s_crit = 0.3088, cosh(sqrt(3/2)*s1) = 1.114385 > 1.072381
+  [PASS] U_viol certified PI-violating by Criterion V2: p_*^+ = 1.024028 < 1.072381
+  [PASS] U_viol explicit bubble (r0=1, R=20): p_back(0)=1.027886>1, M=-1809.39<0, minF=460.89>0, Ham_res=6.60e-05
+
+================================================================================
+SUITE 3: TWO-INSTANTON UPLIFTED KKLT LANDSCAPE (arXiv:2611.21722 Sec. 4)
+================================================================================
+  [PASS] Paper benchmarks reproduced: m_s^2 L^2(3.2e-7)=-1.1900, m_s^2 L^2(2.0e-7)=9.3490, m_u^2 L^2(1.0565)=-1.0432
+  --- Certification Table Across Both Yellow Unresolved Bands & Benchmarks (A=146) ---
+    [SAFE] Unresolved-L1    (s*=0.8960, Z=1.0e-09): m2=( 67401.33, 66882.39), sqrtLam= 1.0000 | Closed-Form(S3/S4)     p=3.1809
+    [SAFE] Unresolved-L2    (s*=0.8980, Z=1.0e-10): m2=(120531.44,119837.88), sqrtLam= 1.2102 | Closed-Form(S3/S4)     p=3.1980
+    [SAFE] Unresolved-L3    (s*=0.9000, Z=1.0e-10): m2=(288332.34,287258.24), sqrtLam= 2.2765 | Closed-Form(S3/S4)     p=4.1060
+    [SAFE] Unresolved-L4    (s*=0.9020, Z=1.0e-10): m2=(1551606.63,1549098.43), sqrtLam= 6.2816 | Closed-Form(S3/S4)     p=7.6721
+    [SAFE] Unresolved-L4b   (s*=0.9030, Z=1.0e-10): m2=(16669038.50,16660191.66), sqrtLam=22.3067 | Piecewise-Analytic(S5) p=22.3200
+    [SAFE] Unresolved-M0    (s*=0.9940, Z=1.0e-10): m2=(    -0.41,     3.00), sqrtLam= 1.0003 | Piecewise-Analytic(S5) p=1.0003
+    [SAFE] Unresolved-M1    (s*=0.9950, Z=1.0e-10): m2=(    -1.02,     2.05), sqrtLam= 1.0002 | Piecewise-Analytic(S5) p=1.0002
+    [SAFE] Unresolved-M2    (s*=0.9980, Z=1.0e-10): m2=(    -2.05,    -0.24), sqrtLam= 1.0001 | Piecewise-Analytic(S5) p=1.0001
+    [SAFE] Unresolved-M2b   (s*=1.0000, Z=1.0e-10): m2=(    -2.24,    -1.25), sqrtLam= 1.0000 | Piecewise-Analytic(S5) p=1.0000
+    [SAFE] Unresolved-M3    (s*=1.0060, Z=1.0e-10): m2=(    -0.89,    -2.23), sqrtLam= 1.0000 | Closed-Form(S3/S4)     p=1.2748
+    [SAFE] Safe-Arch-M      (s*=0.9980, Z=1.0e-08): m2=(    -0.37,    -1.89), sqrtLam= 1.0000 | Closed-Form(S3/S4)     p=1.3555
+    [SAFE] Paper-Tach-Safe  (s*=1.0565, Z=5.6e-06): m2=(   298.47,    -1.04), sqrtLam= 1.0000 | Closed-Form(S3/S4)     p=1.4454
+  --- Violating Band & Explicit 4D Hamiltonian-Constraint Bubble Verification ---
+    [VIOL] Viol-NearPole    (s*=0.9050, Z=1.0e-10): m_s^2=1400922.10 | p_back(0)-1=+7.151e-03>0, M(R=500)=-5.305e+06<0, minF=5.08e+05>0
+    [VIOL] Viol-Massive94   (s*=0.9400, Z=1.0e-08): m_s^2=    994.72 | p_back(0)-1=+4.998e-04>0, M(R=500)=-1.151e+06<0, minF=2.89e+05>0
+    [VIOL] Viol-Massive98   (s*=0.9800, Z=2.0e-07): m_s^2=      9.35 | p_back(0)-1=+2.163e-03>0, M(R=500)=-1.653e+07<0, minF=2.55e+05>0
+    [VIOL] Viol-Tach98      (s*=0.9800, Z=3.2e-07): m_s^2=     -1.19 | p_back(0)-1=+4.778e-03>0, M(R=500)=-2.331e+07<0, minF=2.58e+05>0
+    [VIOL] Viol-NearTach    (s*=0.9930, Z=1.0e-10): m_s^2=     -0.26 | p_back(0)-1=+3.815e-07>0, M(R=500)=-4.058e+06<0, minF=2.50e+05>0
+  [PASS] Positive-mass compactly supported violating slice (0.98, 2e-7): M=0.200000 < mu0=2.0, R_PI=26.8937 (>> 1), minF=2547.27>0
+  [PASS] Theorem 2C exact sharp boundaries: sigma_pole = 0.903483, sigma_tach = 0.993211
+  [PASS] Theorem 2C linear ODE vs nonlinear RK4 at s=0.8 s_* (s*=0.96): eta_ODE=-56.4494, eta_NL=-55.9204 (rel_diff=9.37e-03)
+
+================================================================================
+SUITE 4: GENUINE 4-REAL-FIELD N=1 SUGRA + ANTI-D3 KKLT ON H^2 x C
+================================================================================
+  [PASS] 4D-Safe-FalseVac-L2 : m^2 L^2=[ 11347.4  11561.6 119837.9 120531.5], sqrtLam=1.2103 | 4D Thm 1 Minkowski: s1=0.440, p_Mink=2.8532 > 1.2103 (CERTIFIED 4D SAFE)
+  [PASS] 4D-Safe-FalseVac-L3 : m^2 L^2=[ 29226.6  29570.  287258.2 288332.3], sqrtLam=2.2766 | 4D Thm 1 Minkowski: s1=0.380, p_Mink=3.6160 > 2.2766 (CERTIFIED 4D SAFE)
+  [PASS] 4D-Viol-Massive-98  : m^2 L^2=[  9.35  56.29 232.56 267.78], sqrtLam=1.0092 | 4D Thm 2 Bubble: p_back(0)=1.002163>1, M=-1.65e+04<0, minF=2.55e+03>0 (CERTIFIED 4D VIOL)
+  [PASS] 4D-Viol-Tach-98     : m^2 L^2=[ -1.19  71.22 248.63 287.49], sqrtLam=1.0149 | 4D Thm 2 Bubble: p_back(0)=1.004778>1, M=-2.33e+04<0, minF=2.58e+03>0 (CERTIFIED 4D VIOL)
+
+================================================================================
+SUITE 5: 8-FIELD SKEW-WHIFFED DGKT — STRICT ALGEBRAIC IMPROVEMENT VIA THEOREM 1
+================================================================================
+  [PASS] DGKT 8D mass spectrum verified: [-2.0, 18.0, 18.0, 18.0, 40.0, 40.0, 40.0, 70.0]
+  [PASS] DGKT |nabla_G sqrt(R)|^2 <= 1 verified (max=0.998484); algebraic excess >= (7/48) R^2
+  [PASS] DGKT compact check ball shrunk R <= 0.500 -> R <= 0.156304 (3.20x in R, 104.7x smaller 8D volume); min(E_cosh)=+8.9820e-02 on 100k samples
+
+================================================================================
+SUITE 6: AUDIT OF ALL 66 GENUINE CY3 KKLT VACUA (arXiv:2611.21722 TABLES 1-2, FIGS 8a-c)
+================================================================================
+  [PASS] Exact 66-vacuum census verified: 44 safe, 10 viol., 12 inc. across 41 flux compactifications
+  [PASS] Structural correlations: single-vac clusters = 0/33 viol.; multi-vac clusters = 10/33 viol. (all in N_vac >= 4)
+  [PASS] Tachyonicity: 2/2 tachyonic vacua violate; 8/64 non-tachyonic vacua violate (tachyonicity not necessary!)
+  [PASS] Landscape local-degeneracy witness: 4i & 4j share identical (h11=97, h21=5, gsM=0.796, V0=-3.18e-14, nontach.) & SU(2) wall depth, yet 4i=viol.(R=1.572) vs 4j=safe(R<=0.13)
+  --- Theorem 1 Necessary Upper Bounds on Barrier Exit Radius s1 < s_crit(Lambda) & L*T_bar < L*T_crit(Lambda) for All 10 Violating Channels ---
+    4b  -> 4g      : R=1.068360, Lambda=1.194553, s_crit=0.3494 M_pl, L*T_crit=0.18591
+    4d  -> 4f      : R=1.074204, Lambda=1.074074, s_crit=0.2196 M_pl, L*T_crit=0.07275
+    4f  -> 4m      : R=1.119323, Lambda=1.175862, s_crit=0.3331 M_pl, L*T_crit=0.16874
+    4h  -> 4l      : R=1.004091, Lambda=1.077922, s_crit=0.2251 M_pl, L*T_crit=0.07646
+    4i  -> SU(2)   : R=1.571822, Lambda=1.342767, s_crit=0.4542 M_pl, L*T_crit=0.31756
+    4l  -> nontoric: R=1.030763, Lambda=1.256024, s_crit=0.3973 M_pl, L*T_crit=0.24145
+    28a -> 28c     : R=1.020226, Lambda=1.012295, s_crit=0.0904 M_pl, L*T_crit=0.01226
+    37a -> 37c     : R=1.000688, Lambda=1.000586, s_crit=0.0198 M_pl, L*T_crit=0.00059
+    37b -> 37c     : R=1.000680, Lambda=1.000586, s_crit=0.0198 M_pl, L*T_crit=0.00059
+    37d -> 37e     : R=1.172654, Lambda=1.437037, s_crit=0.5066 M_pl, L*T_crit=0.39753
+
+================================================================================
+SUITE 7: DIRECT MONOTONICITY OF LIPSCHITZ PENROSE FUNCTIONAL C(r) & NEGATIVE CONTROLS
+================================================================================
+  [PASS] Lipschitz functional C(r) monotonically nondecreasing across non-C^1 corner s_top=0.3088 (s(r0)=0.45 -> 0): min dC=-2.56e-12, M=2.194199 >= mu0=2.0
+  [PASS] Sharp threshold negative control on flat-shelf cliff (Lambda=1.15, s_crit=0.3088): s_b=0.35->SAFE, s_b=0.25->VIOL
+
+================================================================================
+ALL 7 VERIFICATION SUITES PASSED (0 WARNINGS, 0 ERRORS)
+================================================================================
