@@ -1,0 +1,91 @@
+
+==============================================================================
+STAGE 1: CJS Eqs. (34) & (66) Equivalence and Euclidean Action w0(r), w2(r)
+==============================================================================
+Average L_L from Eq. (66) = b*(A1**2*w**2/4 + A1*k1*w/2 + k1**2/4) + c1*(1/4 - A1**2/8) + c2*(-k1**2 + w**2) + c3*(A1*k1*w + w**2) + d*(A1**2*w**2/4 + A1*k1*w/2 + k1**2/4)
+Diff (Eq. 34 - Eq. 66)    = 0
+Euclidean w0_EFT(r)       = -c1*(2*r**2 + 1)/4
+Euclidean w2_EFT(r)       = b*(-r**4 + r**2 - 1/4) + c1*(r**4/6 + r**2/6) + c2*(r**2 + 1) + 3*c3*r**2 + d*(-r**4 + r**2 - 1/4)
+[PASS] Stage 1 verified exactly.
+
+==============================================================================
+STAGE 2: Leading-Order O(N) Weyl/Heat-Kernel & Flat-Space <JJ>/<TT> Matching
+==============================================================================
+Round-sphere S^2 x R scalar det coefficients: (-1/3, 1/24, -7/1920)
+Heat-kernel O(N)/N matching:
+  c1/N = 1/(2*pi), c2/N = 1/(48*pi), c3/N = 0, b/N = 0, d/N = 0
+  c4/N = 1/(1920*pi), c5/N = 1/(960*pi), c6/N = 0
+  Round-sphere combination (c4 + c5/2)/N = 1/(960*pi) (DS: -c4_DS/N = 1/(960 pi))
+[PASS] Independent flat-space O(N) <JJ> correlator matches (c1, c2, c3=0, b=0, d=0) identically.
+Flat-space 1-loop <TT> matching: c4/N = 1/(1920*pi), c5/N = 1/(960*pi), c6/N = 0 (O(3) symmetry)
+[PASS] Stage 2 verified completely.
+
+==============================================================================
+STAGE 3: Exact O(N) Continuum-Cut Dispersive Sum Rules (<JJ> and <TT>)
+==============================================================================
+  <JJ> E-pol xi=0.2: IR=0.000254541849842931316, UV_cut=0.000254541849842931316, |diff|=3.394e-31
+  <JJ> E-pol xi=0.5: IR=0.0012180225236624643, UV_cut=0.0012180225236624643, |diff|=3.16e-31
+  <JJ> E-pol xi=0.8: IR=0.00118953175459686479, UV_cut=0.00118953175459686479, |diff|=3.926e-32
+  <TT> spin-2 (xi=0): IR c5/N = 1/(960 pi), UV_cut = 1/(960*pi), diff = 0
+[PASS] Stage 3 verified to >25 digits (JJ) and symbolically (TT).
+
+==============================================================================
+STAGE 4: Exact O(N^0) c1^(0), b^(0), d^(0)
+==============================================================================
+  v^(0) = 4 pi V^(0) = -0.03530346052149549946359  (arXiv:2409.06781: -0.03530346...)
+  c1_DS^(0)          = 0.002809360125122794925155  (arXiv:2409.06781: +0.00280936...)
+  c1^(0) [CJS basis] = 0.01685616075073676955093
+  b^(0) + d^(0)      = 0.00759123092114536112698
+  b^(0)              = 0.006850264618589836373174
+  d^(0)              = 0.0007409663025555247538053
+  No-IBP finite-diff check: b+d = 0.0075915175 (err 2.87e-07), b = 0.0068512293 (err 9.65e-07)
+[PASS] Stage 4 verified.
+
+==============================================================================
+STAGE 5: Exact Triangle/Box Kernels and Universal UV Boundary Term Delta_w2(r)
+==============================================================================
+  Exact rational kernels V_tri, I_boxA, I_boxB verified symbolically.
+  O(L^2) coeff = 0; O(L^1) coeff = (r**4 + r**2)/(9*pi**2) (matches -Lambda/(6 pi^2) <|D chi|^2>)
+  O(L^0) UV crossover is EXACT total derivative d/dx B_tot(x) for ANY regulator f(x)!
+  Delta_w2_UV(r) = 7*(-r**2 - 1)/(192*pi**3)
+[PASS] Stage 5 verified symbolically.
+
+==============================================================================
+STAGE 6: Exact O(N^0) Extraction of c2^(0) and c3^(0) Across Four Ratios r
+==============================================================================
+  r = 0:         w0 diff = 1.004e-17,  c2^(0) = -0.0012157963656219922499
+                 Dondi-Sberveglieri cylinder benchmark: -0.001215796(3)
+  r = 1/sqrt(2): w0 diff = 1.991e-17,  c3^(0) = -0.0043900135142820814578
+  r = 1        : w0 diff = 2.979e-17,  c3^(0) = -0.0043900135142820825545
+  r = sqrt(2)  : w0 diff = 4.954e-17,  c3^(0) = -0.004390013514282084748
+  Max spread of c3^(0) across r in {1/sqrt(2), 1, sqrt(2)}: 3.29e-18
+  NLO Goldstone dispersion: c2^(0) + c3^(0) = -0.00560580987990407371, gamma^(0) = -0.04981191413997082
+[PASS] Stage 6 verified across all four ratios.
+
+==============================================================================
+STAGE 7: Testing All CJS Dispersive Positivity Bounds (arXiv:2207.14224 Eqs. 72-78)
+==============================================================================
+  1) c1 > 0:
+     O(N)/N = 0.159154943092 > 0,  O(N^0) = 0.0168561607507 > 0  [STRICTLY SATISFIED]
+  2) d >= 0:
+     O(N) = 0 (saturated);  O(N^0) = 0.000740966302556 > 0  [STRICTLY SATISFIED at O(N^0)]
+  3) b + d >= 0:
+     O(N) = 0 (saturated);  O(N^0) = 0.00759123092115 > 0  (b^(0) = 0.00685026461859 > 0)  [STRICTLY SATISFIED at O(N^0)]
+  4) c2*(1 - xi^2) - c3 + (b + d)*(1 - xi^2/2)^2 / xi^2 >= 0  for all xi in [0, 1):
+     O(N)/N: (1/(48 pi))*(1 - xi^2) >= 0  [STRICT for xi in [0,1), SATURATED as xi -> 1-]
+     O(N^0) at saturation point xi -> 1-: c3^(0) <= (b^(0)+d^(0))/4:
+       c3^(0)             = -0.004390013514282081
+       (b^(0) + d^(0))/4  = 0.00189780773028634
+       margin             = 0.006287821244568422 > 0  (c3_tilde = -0.5783006155 <= 1/4)  [STRICTLY SATISFIED]
+  5) c5 >= 0:
+     O(N)/N = 1/(960 pi) = 0.000331572798108 > 0  [STRICTLY SATISFIED at O(N)]
+  6) c6 >= 0:
+     O(N)/N = 0  [SATURATED at O(N); O(N^0) unconstrained at leading stress order]
+  7) 4 c4 + 2 c5 + c6 >= 4 (c2 + c3)^2 / c1:
+     O(N)/N: LHS = 1/(240 pi) = 0.00132629119243, RHS = 1/(288 pi) = 0.00110524266036
+     Excess  = 1/(1440 pi) = 0.000221048532072 > 0  [STRICTLY SATISFIED at O(N)]
+[PASS] Stage 7: ALL dispersive positivity inequalities verified.
+
+==============================================================================
+ALL 7 VERIFICATION STAGES PASSED WITH ZERO ERRORS
+==============================================================================
