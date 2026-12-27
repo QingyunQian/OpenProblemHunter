@@ -1,0 +1,17 @@
+[Step 0] Peters-Mathews (J, H) identity and pure-iv Airy constants certified (0.01s)
+[Step 1] Cauchy bounds on |d|=0.50: M_F1<=36.429, M_A1<=1.636, M_B0<=0.1569 (0.26s)
+[Step 2] V_2<=0.0108300, global |A1|<=0.15270, |B0'|<=0.30214, |A1'|<=4.96222, |E2|_loc<=0.00655
+         Volterra+Binet: c_Delta<=0.01433, c_dDelta_t<=0.05897; Region I (x>=3.0): nu*d_nu ln g <= -2.527 < 0 (2.70s)
+[Step 3] Region II  (x in [0, 1.55], nu>=99.5):   nu*d_nu ln g >= +0.0032 > 0 (187 boxes, 3.55s)
+[Step 4] Region Ib  (x in [2.00, 3.10], nu>=99.5): nu*d_nu ln g <= -0.0034 < 0 (59 boxes, 3.83s)
+[Step 5] Region III (X in [1.54, 2.02], m>=100.5): m^(-1) d_e F_2 >= +0.0500 (417 boxes, 6.75s)
+[Step 6] Root enclosure: F_2_hat(1.60) >= +0.00283, F_2_hat(1.66) <= -0.00280 => a(m) in (1.60, 1.66) (7.21s)
+[Step 7] Region IV (a in [1.60, 1.66], m>=100.5): d_v F_2_hat in [-0.10781, -0.01963] < 0 (127 boxes, 13.74s)
+[Step 8] Remainders: |d_v delta F_hat|<=0.004908 (net d_v F_hat <= -0.01472 < 0 => a'(m)>0)
+         m^(-1)|d_e delta F|<=0.000030, |delta F_hat|<=0.000007; e'(m)>0 ratio 0.12352 << 1.60 < a(m)!
+[Step 9] Exact integer Bernstein + rational certification for 1 <= n <= 100 PASSED:
+         107 simple roots certified, 8 adverse inputs rejected, 214 direct 5-order Bessel endpoints verified (4.46s)
+         Boundary overlap at n=100: a_100 in [1.6214910062, 1.6214910062] subset (1.60, 1.66)
+
+=== ALL VERIFICATIONS PASSED (TOTAL TIME: 18.21s) ===
+CONCLUSION: YES — Both assertions of PC-91045 hold for ALL n >= 5 and ALL n >= 2.
