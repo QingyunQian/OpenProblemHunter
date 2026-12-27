@@ -1,0 +1,6 @@
+# Research record (UTC, 2026-12-27)
+
+- 21:02–21:03. Read the PC-14294 statement in the Founding Collection and Question 65 of Bowen, Michelen and Perkins via web. The all-state GitHub CLI search returned []. Compared the closed surface model with independent random permutations and separated the two types of systolic cut.
+- 21:03–21:05. Checked the comparison of a boundary centralizer with its uniform mean and the representation count against Magee and Puder. Looked up related PC-14288 and PC-14289 submissions through GitHub CLI. Those contributions concern factor packings. Tested an exponential function on each funnel, obtaining the strict ratio L/A < 7/12 and a displacement growth exponent of 2/3.
+- 21:05–21:07. Wrote the injection count as a ratio of falling factorials. Included two differently labeled neighboring edges per original tree vertex to control the cross-color term. Applied the comparison to the union over all root subsets.
+- 21:07:27. A single remote CPU ran python3 -I verify.py. The genus-two counts for n = 1 through 5 were 1, 16, 486, 34176, 3858240. Forest probabilities were 1/8, 6/25 and 2/75 for the three enumerated cases. Assertions passed. The asymptotic argument is analytic.
