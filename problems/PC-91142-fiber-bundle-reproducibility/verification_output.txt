@@ -1,0 +1,45 @@
+[1/5] Checking Proposition 3.1 exact recurrences against brute-force enumeration...
+  PASSED: exact recurrences (10)-(12) match brute force; m=4,L=5 gives (636, 16, 615).
+[2/5] Checking Lemma A: exact f_k(beta) bound and induction closure...
+  k= 1: max_{b<=179} f_k(b)/(F_k(b)+s_b) = 1.4132
+  k= 2: max_{b<=178} f_k(b)/(F_k(b)+s_b) = 1.9194
+  k= 3: max_{b<=177} f_k(b)/(F_k(b)+s_b) = 2.2282
+  k= 4: max_{b<=176} f_k(b)/(F_k(b)+s_b) = 2.1638
+  k= 6: max_{b<=174} f_k(b)/(F_k(b)+s_b) = 1.7221
+  k= 8: max_{b<=172} f_k(b)/(F_k(b)+s_b) = 1.3133
+  k=16: max_{b<=164} f_k(b)/(F_k(b)+s_b) = 1.1264
+  k=32: max_{b<=148} f_k(b)/(F_k(b)+s_b) = 1.0538
+  k=64: max_{b<=116} f_k(b)/(F_k(b)+s_b) = 1.0205
+  Induction closure k=15: max RHS/U_k(b) = 0.999773 < 1
+  Induction closure k=20: max RHS/U_k(b) = 0.999785 < 1
+  Induction closure k=30: max RHS/U_k(b) = 0.999806 < 1
+  Induction closure k=50: max RHS/U_k(b) = 0.999839 < 1
+  PASSED: Lemma A exact values and strict induction closure verified.
+[3/5] Checking Lemma B: 2D profile P_1(A, B) and rational super-solution closure...
+  Exact max_{N<=100} rho(A,B)/Psi(A,B) = 0.9212
+  Boundary M_B ratios at B=80: A=0 -> 0.9156, A=1 -> 0.7336
+  Full-RHS closure N=100: max_{2<=A<=B} RHS/(M_A M_B Psi) = 0.96831 (at A=49) < 1
+  Full-RHS closure N=150: max_{2<=A<=B} RHS/(M_A M_B Psi) = 0.97782 (at A=74) < 1
+  Full-RHS closure N=200: max_{2<=A<=B} RHS/(M_A M_B Psi) = 0.98289 (at A=99) < 1
+  Full-RHS closure N=300: max_{2<=A<=B} RHS/(M_A M_B Psi) = 0.98822 (at A=149) < 1
+  PASSED: Lemma B exact profile, boundaries, and 2D super-solution verified.
+[4/5] Checking Lemma C: g_M(n) Riccati bounds and exact cutoff DP for q_L^{pre}(M)...
+  g_ 2(148) * s_ 2 / s_150 = 2.8621  (ratio / sqrt(M) = 2.0238)
+  g_ 4(146) * s_ 4 / s_150 = 1.8784  (ratio / sqrt(M) = 0.9392)
+  g_ 8(142) * s_ 8 / s_150 = 1.9983  (ratio / sqrt(M) = 0.7065)
+  g_16(134) * s_16 / s_150 = 2.5765  (ratio / sqrt(M) = 0.6441)
+  g_32(118) * s_32 / s_150 = 3.3997  (ratio / sqrt(M) = 0.6010)
+  g_64( 86) * s_64 / s_150 = 4.5540  (ratio / sqrt(M) = 0.5693)
+  Exact cutoff DP m=16 (L=27): max_{M>=2} q_pre(M) / (sqrt(M/m)*w_g/w_M) = 2.2457
+  Exact cutoff DP m=24 (L=43): max_{M>=2} q_pre(M) / (sqrt(M/m)*w_g/w_M) = 2.2755
+  Exact cutoff DP m=32 (L=60): max_{M>=2} q_pre(M) / (sqrt(M/m)*w_g/w_M) = 2.2859
+  PASSED: Lemma C1 and Lemma C2 verified.
+[5/5] Checking Theorem 2: Wall-Jump triple sum convergence for m = 16..256...
+  m= 16: Sigma_le= 16.68 (/2.77=6.014) | Sigma_gt=2.8038 | (Sigma_le+Sigma_gt)/(log m)^2 = 2.5340
+  m= 32: Sigma_le= 21.73 (/3.47=6.271) | Sigma_gt=1.5062 | (Sigma_le+Sigma_gt)/(log m)^2 = 1.9349
+  m= 64: Sigma_le= 25.58 (/4.16=6.151) | Sigma_gt=0.9674 | (Sigma_le+Sigma_gt)/(log m)^2 = 1.5350
+  m=128: Sigma_le= 28.83 (/4.85=5.942) | Sigma_gt=0.6571 | (Sigma_le+Sigma_gt)/(log m)^2 = 1.2525
+  m=256: Sigma_le= 31.67 (/5.55=5.711) | Sigma_gt=0.4579 | (Sigma_le+Sigma_gt)/(log m)^2 = 1.0449
+  PASSED: Wall-Jump bound grows as O(log m), giving theta_m = O(1 / log m) -> 0.
+
+ALL PC-91142 VERIFICATION CHECKS PASSED in 3.16s.
