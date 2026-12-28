@@ -1,0 +1,4 @@
+cube n = 20, ranks 10 10
+cube ordered shortest paths {0: 8, 1: 24, 2: 48, 3: 48}
+interior window tests 78705
+PASS

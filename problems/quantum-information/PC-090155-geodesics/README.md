@@ -1,0 +1,21 @@
+# A square-root distance bound allowing unboundedly many $(3,3)$ sites
+
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+
+Partial solution of [PC-90155](https://openrsi.foundation/openrsi-physics/#commons/p/PC-90155).
+
+Suppose a qubit CSS code encodes at least one qubit, has check weights at most four, and any two rows **of the same type** intersect in at most one site. If every Z row meets at most two sites of X incidence at least three, then $d=O(\sqrt n)$. The two types can be interchanged. This includes sites of incidence one and imposes no bound on the number or fraction of sites of incidence three in both types.
+
+* [Proof and shortest-path argument](proof.md). A repeated X label far apart on a shortest path must propagate along the path. This rules out a third Z edge at a whole interval of positions. Conversely an interior vertex with three Z edges forces such a repetition nearby. Together these facts bound the number of relevant junctions in a component.
+* [Reduction on paths](path.md). After the two rounds of shortening, the remaining long stretches can be treated by a path version of the [earlier string count](https://github.com/QingyunQian/OpenProblemHunter/blob/8291fe23200f32e77e0b3da3e3e5d4fd27d2d45f/problems/quantum-information/PC-090155-branching/motion.md). We use an exact score of $-6$ and show why row independence and a global bound on $(3,3)$ sites are unnecessary.
+* [Example and tests](check.py) with [recorded output](checked.txt). Run `python3 -IB -Werror check.py` with Python 3.10 or later. The script also checks placements of the repeated-label window for path lengths through 80. The proof does not rely on a finite cutoff.
+
+## A trivalent example
+
+Take the eight vertices of a cube as qubits. For each of its six square faces introduce two more qubits, one for each of the two coordinate directions in that face. For each cube edge take an X check on the endpoints and, on each of the two incident faces, the qubit indexed by the direction of that edge. The Z check on this edge again uses the endpoints but takes the other direction on each incident face.
+
+The [test](check.py) verifies commutation, same-type intersection sizes, the two incidence profiles and ranks. The eight vertex sites have incidences $(3,3)$, the twelve others $(2,2)$. The whole cube occurs as the graph of the proof, with eight junctions, twelve edges and diameter three. This is a stabilizer **state** on 20 qubits with X and Z ranks ten each. It illustrates the local geometry. For examples encoding logical qubits one can adjoin disjoint copies to any square-lattice toric code of side at least five. Each added copy contributes eight $(3,3)$ sites to the given presentation and leaves the distance unchanged. This example distinguishes the incidence hypotheses on specified lists. It makes no claim that the same code cannot have another presentation.
+
+## Relation to previous work
+
+The [original question](https://github.com/OpenRSI-Foundation/physics-commons/issues/1806) allows general Pauli generators. I use [Zhang and Cui, #2425](https://github.com/OpenRSI-Foundation/physics-commons/issues/2425) for the final marked-block estimate. My [#11042](https://github.com/OpenRSI-Foundation/physics-commons/issues/11042) handles incidence four. The [earlier path case](https://github.com/QingyunQian/OpenProblemHunter/blob/48829b05c2cf6e755bf84fd40e7acb3f457591d6/problems/quantum-information/PC-090155-incidence-reduction/css-path.md) in [#12131](https://github.com/OpenRSI-Foundation/physics-commons/issues/12131) required Z incidence at most two on every heavy site. The [branching result](https://github.com/OpenRSI-Foundation/physics-commons/issues/12160) removed the heavy-site count per Z row but its square-root case still required the smaller incidence to be at most two, apart from boundedly many exceptions. The new result is complementary. It does not imply a bound for arbitrary overlaps, or cover general four-heavy Z rows. For background on low check weights see [Wei et al.](https://arxiv.org/abs/2601.19848v2) and [Hsieh, Li and Lin, Section 7](https://arxiv.org/pdf/2510.09601#page=41).
