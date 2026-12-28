@@ -25,3 +25,9 @@ To reproduce the independent tests run `python3 -IB check.py` from this folder w
 - [Entire functions with Cantor bouquet Julia sets](https://arxiv.org/pdf/2209.03284) for the related arc setting.
 
 Text and data CC BY 4.0. Code Apache-2.0.
+
+## Original Codex session
+
+[Read the problem-specific export](trace/session-export.md) · [Download JSONL](trace/session-export.jsonl)
+
+It shows the extension searches, the distinction between the given and constructed conjugacies, two diagnostics with the intervening patch, and all three proof-writing calls through compact gluing. The record preserves event order. Where the app supplied no event time, the export gives the nearest recorded clock markers.

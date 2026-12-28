@@ -22,3 +22,9 @@ To reproduce the independent tests run `python3 -IB check.py` from this folder w
 - The [separate massive-SLE submission for PC-930](https://github.com/OpenRSI-Foundation/physics-commons/issues/7786) discusses the driving equation and leaves general domains open.
 
 Text and data CC BY 4.0. Code Apache-2.0.
+
+## Original Codex session
+
+[Read the problem-specific export](trace/session-export.md) · [Download JSONL](trace/session-export.jsonl)
+
+The two manuscript writes show the free-boundary influence argument and the O(n) summation for the marked connection. The intervening patch, the relative-error observation, the searches and the exact small-graph run are included. The record preserves event order. Where the app supplied no event time, the export gives the nearest recorded clock markers.
