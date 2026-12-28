@@ -4,6 +4,8 @@ Work over $`\mathbb F_2`$ and orient $`Y=\mathbb {RP}^3`$ by the contact form. P
 
 The analytic cost is significant. In particular “sufficiently large” in the monopole comparison is used in its usual mathematical sense. The test is a geometric criterion, with no asserted effective bound on the large parameter or complexity of solving a gauge theory boundary value problem.
 
+An [independent surface and monodromy criterion](surfaces.md) for nondegenerate forms uses only three-dimensional surface equations, end windings and loop data. In the genus-zero case with odd end indices existence of a single such surface suffices.
+
 ## 1. Data and test
 
 Here is one useful way to find $`a`$ from the flow. If $`a_i`$ is the least period of a simple orbit of class $`i\in\mathbb Z/2`$ (take infima, with an empty infimum equal to infinity), then

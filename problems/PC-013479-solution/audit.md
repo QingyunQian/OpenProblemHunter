@@ -68,6 +68,14 @@ The two lifts together bound the annulus of unit vectors based on the waist and 
 
 To see this directly for the degenerate prescription, choose an upper period bound slightly above $`4\pi\varepsilon`$ and below the uniform length bound off the waist. The only relevant orbits and iterates are hyperbolic and persist uniquely. No new short ones can occur under a sufficiently small smooth perturbation, by bounded-period compactness, a common positive lower period bound, and uniqueness near these nondegenerate orbits. Consequently in every sufficiently close smaller approximation the window below $`4\pi\varepsilon`$ still has no admissible degree-two entry. The test is negative. This argument does not evaluate the first spectral value of the dumbbell.
 
+## Surface criterion checks
+
+* Formula (1) in the supplement is computed with **all iterates up to** each multiplicity. Formula (2) there uses only the actual ends in the positive partition. Mixing the two lists would change the inferred genus of a surface at a double elliptic entry.
+* A broken building with a nonempty intermediate set after a positive-area level would exhibit a smaller null link. Admissibility of the intermediate set is unnecessary because the minimum is over all sets. Trivial-cylinder connectors are addressed separately using the Euler characteristic.
+* The winding homomorphism on a boundary torus can have nonprimitive image. The meridian is a primitive generator of its kernel. The double disk example checks the factor of two. The cup cube uses the class of the lifted loops on the filled manifold, so no longitude choice enters.
+* In the annulus example the two opposite boundary orientations are accounted for by independently normalizing the signs of the orbit coordinates. Changing the product longitude adds the same integer to the two turns.
+* The short version requires odd indices of all actual ends, including any double end. It uses disjointness of distinct lifts up to all translations. No assertion about disjointness in higher genus is needed. Each minimizing link has its own parity. The examples with degenerate contact forms use the general limiting test as before.
+
 ## Contributor
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
