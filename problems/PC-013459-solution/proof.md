@@ -2,7 +2,7 @@
 
 **Answer.** No. In $`\mathbb C^3`$ there is a strongly approximable woven current of plaque dimension two and a product of two positive closed $`(1,1)`$ currents with Lipschitz potentials such that **every** subordinate uniformly geometric approximation misses at least a fixed positive fraction of the product. One can also place the example in complex codimension two.
 
-We use geometric in the sense including woven currents, with analytic plaques without interior boundary in the approximation boxes, as in [Dujardin, ``1.1–1.3 and Question 1.3](https://arxiv.org/pdf/2109.04185). The argument will be local on every open set where an approximating current admits a web. In particular it will not depend on which grid was chosen.
+We use geometric in the sense including woven currents, with analytic plaques without interior boundary in the approximation boxes, as in [Dujardin, Sections 1.1–1.3 and Question 1.3](https://arxiv.org/pdf/2109.04185). The argument will be local on every open set where an approximating current admits a web. In particular it will not depend on which grid was chosen.
 
 ## 1. The real convex input
 
@@ -18,7 +18,7 @@ Here a zonoid support function means a function of this form with $`\mu\ge0`$. U
 * Near each direction, on an open cone, $`h`$ agrees with some zonoid support function.
 * It is not a zonoid support function globally.
 
-The local versus global phenomenon is due to W. Weil, see the [Oberwolfach account, p. 43 of the PDF](https://publications.mfo.de/bitstream/handle/mfo/2986/OWR_2006_56.pdf?isAllowed=y&sequence=1#page=43). We give the needed construction including smoothness in `6. Put $`m_0=\mu_0(S^2)>0`$. Twice the spherical probability average of $`C\mu`$ is $`\mu(S^2)`$.
+The local versus global phenomenon is due to W. Weil, see the [Oberwolfach account, p. 43 of the PDF](https://publications.mfo.de/bitstream/handle/mfo/2986/OWR_2006_56.pdf?isAllowed=y&sequence=1#page=43). We give the needed construction including smoothness in Section 6. Put $`m_0=\mu_0(S^2)>0`$. Twice the spherical probability average of $`C\mu`$ is $`\mu(S^2)`$.
 
 There is a number $`\tau<1`$ such that
 
@@ -47,7 +47,7 @@ dd^c|u\cdot x|=c_1\int_{\mathbb R}[H_{u,b}]\,db .
 \tag{2}
 ```
 
-This follows in one variable from the second derivative of the absolute value and then by pullback. Thus on each cone from `1 the current is uniformly woven by affine hyperplanes, with uniformly bounded plaque volumes on bounded boxes.
+This follows in one variable from the second derivative of the absolute value and then by pullback. Thus on each cone from Section 1 the current is uniformly woven by affine hyperplanes, with uniformly bounded plaque volumes on bounded boxes.
 
 Take any nested dyadic grid of mesh $`r`$. On cells at distance greater than $`Lr`$ from $`E`$ retain $`T`$, on the other cells retain zero. For $`L`$ large the real directions of each retained cell lie in one cone, by a Lebesgue number on the sphere. Children of a retained cell stay retained. Cube faces have zero trace mass for $`T`$. The approximants thus increase to $`T`$, and their discarded mass is at most
 

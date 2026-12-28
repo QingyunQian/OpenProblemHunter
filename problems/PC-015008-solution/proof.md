@@ -57,7 +57,7 @@ On each compact parameter set, $`\chi`$ is continuous, plurisubharmonic and stri
 \tag{2}
 ```
 
-at a fixed parameter, uniformly in that parameter and the initial line. Here the group assumptions give non-elementarity throughout. For clarity, the only random matrix inputs needed are positivity, continuity and uniform convergence of the expected log expansion per step to $`\chi`$ on compact parameter sets, uniformly in the starting line. See [Deroin and Dujardin, ``2–3, especially Remark 2.12 and Propositions 3.1 and 3.8](https://arxiv.org/pdf/1011.1365). Uniformity in the line also follows directly by compactness. The averaged distributions of the first $`m`$ successive positions from any sequence of starting lines and converging parameters have only stationary subsequential limits for the limiting parameter, by telescoping. The stationary probability is unique. Integrate the continuous one-step expected log expansion, using the moment bound for continuity. For the inverse law the exponent is the same by the determinant and reversal of independent steps.
+at a fixed parameter, uniformly in that parameter and the initial line. Here the group assumptions give non-elementarity throughout. For clarity, the only random matrix inputs needed are positivity, continuity and uniform convergence of the expected log expansion per step to $`\chi`$ on compact parameter sets, uniformly in the starting line. See [Deroin and Dujardin, Sections 2–3, especially Remark 2.12 and Propositions 3.1 and 3.8](https://arxiv.org/pdf/1011.1365). Uniformity in the line also follows directly by compactness. The averaged distributions of the first $`m`$ successive positions from any sequence of starting lines and converging parameters have only stationary subsequential limits for the limiting parameter, by telescoping. The stationary probability is unique. Integrate the continuous one-step expected log expansion, using the moment bound for continuity. For the inverse law the exponent is the same by the determinant and reversal of independent steps.
 
 For (2), choose a fixed block length large enough for the conditional expected expansion per step from **any** preceding line to be within a prescribed tolerance of $`\chi`$. Center the block increments by their conditional means. Their conditional exponential moments near zero are bounded by $`1+C u^2`$ at argument $`u`$, by the exponential word-length moment, uniformly for this fixed block length. Iteration and Chernoff give (2), absorbing one incomplete block. Use two fixed coordinate vectors for the norm estimate.
 
@@ -138,7 +138,7 @@ Call an interval deficient if $`r(t,u)<c(u-t)`$. At the left endpoint also count
 
 Here is a detailed justification. One can take subsequential weak limits of the trace measures with a compact cutoff, retaining the parameter and profiles as extra variables. To exclude strict deficiencies it suffices to test rational intervals, with positive gaps, and smooth nonnegative cutoffs $`b_j\le1`$ in the corresponding segment heights, supported on strict shortfalls with fixed margin. Localize the parameter in a small ball so constant thresholds suffice. For endpoint intervals use the specified forward or inverse vector. These smooth cutoffs can use the Hilbert–Schmidt height in place of operator height. Condition on the independent endpoint lines when applying (2) to the disjoint segments.
 
-The integral of the product of $`k+1`$ such cutoffs against $`k`$ positive closed bounded-potential factors tends to zero, allowing also a positive closed background of bounded mass independent of the tested segments. For this assertion the $`k`$ factors may depend on all the segments. When $`k=0`$ this is (2) with independence. In general use fourth powers of cutoffs, move one $`dd^c`$ onto the smooth test and cutoffs, and use boundedness of the potential. A term differentiated in just one cutoff sacrifices at most that cutoff. Its derivatives are bounded in the integral by a constant times smooth background, curvature or energy of that segment, with energies dominated by positive closed forms as in `2.2. These can be put in the background of the induction for the remaining segments. For a cross term in $`i,j`$ use
+The integral of the product of $`k+1`$ such cutoffs against $`k`$ positive closed bounded-potential factors tends to zero, allowing also a positive closed background of bounded mass independent of the tested segments. For this assertion the $`k`$ factors may depend on all the segments. When $`k=0`$ this is (2) with independence. In general use fourth powers of cutoffs, move one $`dd^c`$ onto the smooth test and cutoffs, and use boundedness of the potential. A term differentiated in just one cutoff sacrifices at most that cutoff. Its derivatives are bounded in the integral by a constant times smooth background, curvature or energy of that segment, with energies dominated by positive closed forms as in Section 2.2. These can be put in the background of the induction for the remaining segments. For a cross term in $`i,j`$ use
 
 ```math
 b_i^3 b_j^3 |db_i|\,|db_j|
@@ -147,7 +147,7 @@ b_i^3 b_j^3 |db_i|\,|db_j|
 
 in the corresponding positive form pairing, by Cauchy–Schwarz. The same induction applies. Extra cutoffs may be dropped. The induction is for the finitely or countably many indicated backgrounds, with the base estimate conditional on the unused segments and lines. No independence is required of the factors moved by parts.
 
-For $`D`$ take its potential first in this argument. Its bounded truncation suffices **after** moving $`dd^c`$, since the discarded part has exponentially small integral by the deep-tail estimate of `2.3, even if a reverse cutoff depends on $`w`$. For $`S`$ first replace $`(s)_+`$ by a smooth convex soft maximum of $`f_M(v)`$ and zero with uniform error $`O(1/n)`$, for example $`(2n)^{-1}\log(1+\|Mv\|^2)`$. The cost after differentiation of the test is $`O(1/n)`$ by the bounded mass estimates on $`D`$. Now move the divisor first as before. The soft maximum has at most exponentially large smooth derivatives, as required for that step. This proves the loss bound. Fixed smooth multipliers or bounded densities relative to the positive backgrounds preserve this zero-mass assertion.
+For $`D`$ take its potential first in this argument. Its bounded truncation suffices **after** moving $`dd^c`$, since the discarded part has exponentially small integral by the deep-tail estimate of Section 2.3, even if a reverse cutoff depends on $`w`$. For $`S`$ first replace $`(s)_+`$ by a smooth convex soft maximum of $`f_M(v)`$ and zero with uniform error $`O(1/n)`$, for example $`(2n)^{-1}\log(1+\|Mv\|^2)`$. The cost after differentiation of the test is $`O(1/n)`$ by the bounded mass estimates on $`D`$. Now move the divisor first as before. The soft maximum has at most exponentially large smooth derivatives, as required for that step. This proves the loss bound. Fixed smooth multipliers or bounded densities relative to the positive backgrounds preserve this zero-mass assertion.
 
 **Shape of the profile.** On an interval of full norm growth $`r(t,u)=c(u-t)`$, at any interior $`z`$,
 
@@ -211,14 +211,14 @@ H(s_l)D_l\ \longrightarrow\
 
 More precisely we can pair the difference between the two sides with a fixed smooth test times $`W=\psi(h)dd^ch`$, where $`h`$ is a normalized log expansion from a disjoint block with independent initial line and $`\psi`$ smooth. The right side then still uses this varying $`W`$. It is enough to show the case $`l=1`$ since one can rescale all heights and currents. We give the argument with the optional weight understood. Dropping $`W`$ means using a fixed test only.
 
-First the unweighted-in-height assertion $`D\sim T`$ follows from (5) at the end, and `2.2 with the independent weight. Here $`\sim`$ denotes errors tending to zero in the specified pairings. We need the signed first moment. By (1) and (5),
+First the unweighted-in-height assertion $`D\sim T`$ follows from (5) at the end, and Section 2.2 with the independent weight. Here $`\sim`$ denotes errors tending to zero in the specified pairings. We need the signed first moment. By (1) and (5),
 
 ```math
 sD\ \sim\ f F-g G+f G-g F\ \sim\ f F-g G .
 \tag{13}
 ```
 
-Indeed the two crossed terms both give $`t(1-t)\chi T`$ in these pairings. First replace the scalar height against the independent curvature and background, then the curvature, approximating the continuous coefficient uniformly. The angular replacement for this linear test is covered by `2.3.
+Indeed the two crossed terms both give $`t(1-t)\chi T`$ in these pairings. First replace the scalar height against the independent curvature and background, then the curvature, approximating the continuous coefficient uniformly. The angular replacement for this linear test is covered by Section 2.3.
 
 For a subword, $`f F`$ in these pairings equals up to $`o(1)`$ its signed moment on the incidence with the same input line and an auxiliary generic output. Use (5) at the unsplit end with test $`f`$ and the unused uniform output. The term $`-gG`$ gives the corresponding **forward** signed moment on the second subword: use an auxiliary generic input and the same output, then invert the word and use (1). Hence (13) is additive under splitting, with the two endpoints at the split chosen the same independent generic line. For any fixed integer $`m`$ subdivide into $`m`$ equal pieces. On each, the absolute signed height is at most $`\sup\chi/m+o(1)`$ by (4). The sum of the positive masses against a common cutoff and the positive background is bounded independently of $`m`$ in the limit, by the unweighted-in-height assertion on each subword ($`lT`$), with optional background $`dd^ch`$. Consequently the signed moment vanishes by sending $`m`$ to infinity.
 
@@ -244,7 +244,7 @@ The same law (12) holds with $`s_l,D_l`$ replaced by $`f_C(v), F_C(v)`$ for a wo
 \tag{15}
 ```
 
-To see the last passage explicitly, use a separated height test and apply the weighted assertion to the first factor. For the second factor the fixed curvature $`T`$ in the resulting pairing is allowed by smooth regularization: moving the error in potential onto $`\psi(g)G`$ and the test costs a bounded multiple of that error by `2.2. Continuous scalar coefficients are approximated first. Apply the unweighted assertion to this second factor, then use uniform approximation by sums of separated tests.
+To see the last passage explicitly, use a separated height test and apply the weighted assertion to the first factor. For the second factor the fixed curvature $`T`$ in the resulting pairing is allowed by smooth regularization: moving the error in potential onto $`\psi(g)G`$ and the test costs a bounded multiple of that error by Section 2.2. Continuous scalar coefficients are approximated first. Apply the unweighted assertion to this second factor, then use uniform approximation by sums of separated tests.
 
 ## 5. The negative height distribution on the vector layer
 
@@ -339,7 +339,7 @@ A Möbius transformation is specified uniquely and holomorphically by the images
 ## References and conventions
 
 * R. Dujardin, [Bifurcation currents and equidistribution in parameter space, Question 4.16](https://arxiv.org/abs/1111.3989).
-* B. Deroin and R. Dujardin, [Random walks, Kleinian groups, and bifurcation currents](https://arxiv.org/abs/1011.1365). The one-word trace theorem is context. The probabilistic input is specified in `2.1.
+* B. Deroin and R. Dujardin, [Random walks, Kleinian groups, and bifurcation currents](https://arxiv.org/abs/1011.1365). The one-word trace theorem is context. The probabilistic input is specified in Section 2.1.
 * The psh products here use the continuous-potential case of Bedford and Taylor's local complex Monge–Ampère theory. All products on the transverse projective incidences can equivalently be taken in their smooth local charts. The tightness and differentiation estimates needed above are included in the proof.
 
 ## Contributor

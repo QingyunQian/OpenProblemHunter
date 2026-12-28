@@ -20,7 +20,7 @@ That determinant cannot vanish identically on any open part of the fiber $`J=J_0
 
 It follows that the local zero hypersurface through the parameter cannot be contained in $`|J|=1`$. Otherwise on each local irreducible component $`J`$ would be constant by the open mapping principle, and by equal dimensions the component would contain an open subset of a fixed Jacobian fiber. Thus unit multipliers occur arbitrarily close off that real hypersurface. Every such parameter is a bifurcation. Indeed weak stability would force periodic types to persist [DL, Theorem 3.2], whereas hyperbolicity of all periodic points is dense by [BHI, Theorem 1.1]. For $`|J|>1`$ apply this to the inverse, which has the same saddle stability locus.
 
-In the resulting dissipative direction use [PC-13466, theorem and ``1–8] on the open neighborhood in question. It gives a homoclinic tangency in any prescribed neighborhood of the bifurcation under $`|J|<1`$, with no degree-dependent restriction. Inversion exchanges the invariant manifolds and preserves tangencies. By [BHI] the contact cannot be persistent on a full parameter neighborhood. By [D, Corollary A.2] we obtain arbitrarily close a quadratic homoclinic tangency unfolding with nonzero derivative. The use of [BHI] in every multidegree is also explained in [D, `5, footnote 5]. These arguments use the full parameter family. Additional affine coordinate choices have no effect, since the normalizations by translations and nonzero scalings are local holomorphic changes with the usual extra conjugacy coordinates. In factor form, translations center the individual polynomials and scalings solve the cyclic leading-coefficient equations by extracting a local nonzero $`(d-1)`$-st root.
+In the resulting dissipative direction use [PC-13466, theorem and Sections 1–8] on the open neighborhood in question. It gives a homoclinic tangency in any prescribed neighborhood of the bifurcation under $`|J|<1`$, with no degree-dependent restriction. Inversion exchanges the invariant manifolds and preserves tangencies. By [BHI] the contact cannot be persistent on a full parameter neighborhood. By [D, Corollary A.2] we obtain arbitrarily close a quadratic homoclinic tangency unfolding with nonzero derivative. The use of [BHI] in every multidegree is also explained in [D, Section 5, footnote 5]. These arguments use the full parameter family. Additional affine coordinate choices have no effect, since the normalizations by translations and nonzero scalings are local holomorphic changes with the usual extra conjugacy coordinates. In factor form, translations center the individual polynomials and scalings solve the cyclic leading-coefficient equations by extracting a local nonzero $`(d-1)`$-st root.
 
 ## 2. A quadratic family of return maps
 
@@ -40,7 +40,7 @@ For $`N`$ local returns with final unstable coordinate $`X`$ and initial stable 
 U_N=e(X+o(1)),\qquad V_N=b_N(Y+o(1)) . \tag{2}
 ```
 
-These hold with derivatives on slightly smaller fixed charts. Indeed solve one step for $`(x_i,y_{i+1})`$ from $`(x_{i+1},y_i)`$. The derivative at zero is diagonal with entries $`1/u,s`$, giving a strict contraction with constant $`\rho_0<1`$ in a small bidisk. Simultaneously updating the finite string with the two prescribed ends is a contraction. The factors vanishing on the axes give $`|x_i|\le C\rho_0^{N-i}`$ and $`|y_i|\le C\rho_0^i`$. Thus the product error in (2) is $`O(N\rho_0^N)`$, with derivative convergence by Cauchy estimates. See also [PC-8384, `1].
+These hold with derivatives on slightly smaller fixed charts. Indeed solve one step for $`(x_i,y_{i+1})`$ from $`(x_{i+1},y_i)`$. The derivative at zero is diagonal with entries $`1/u,s`$, giving a strict contraction with constant $`\rho_0<1`$ in a small bidisk. Simultaneously updating the finite string with the two prescribed ends is a contraction. The factors vanishing on the axes give $`|x_i|\le C\rho_0^{N-i}`$ and $`|y_i|\le C\rho_0^i`$. Thus the product error in (2) is $`O(N\rho_0^N)`$, with derivative convergence by Cauchy estimates. See also [PC-8384, Section 1].
 
 Choose $`a=a(t)`$ so $`\partial_x G_1(a,0)=0`$. Then $`q=\tfrac12\partial_x^2G_1(a,0)\ne0`$, and $`G_1(a,0)`$ has a simple zero in $`t`$. Solve the exact centering equation
 
@@ -78,7 +78,7 @@ Subtract (3) and divide by $`e^2/q`$. The leading equation is $`c+z^2=z'+o(1)`$.
 
 ## 3. A large family of vertical graphs
 
-Fix $`0<\eta<1/4`$. Write $`P_c(z)=z^2+c`$. By Shishikura [S, proof of Theorem B, `1], choose $`c_0\in\partial M`$ with a compact forward invariant expanding set $`E`$ of Hausdorff dimension greater than $`2-\eta`$ for $`P_{c_0}`$. Here $`M`$ is the Mandelbrot set. We use the hyperbolic dimension assertion in that proof, not merely the dimension of the whole Julia set.
+Fix $`0<\eta<1/4`$. Write $`P_c(z)=z^2+c`$. By Shishikura [S, proof of Theorem B, Section 1], choose $`c_0\in\partial M`$ with a compact forward invariant expanding set $`E`$ of Hausdorff dimension greater than $`2-\eta`$ for $`P_{c_0}`$. Here $`M`$ is the Mandelbrot set. We use the hyperbolic dimension assertion in that proof, not merely the dimension of the whole Julia set.
 
 Take a fixed block length $`l`$ so $`P=P_{c_0}^l`$ has $`|P'|>5`$ on $`E`$. Expansion in spherical metric also gives this in Euclidean metric by compactness after increasing $`l`$. Take a uniform small radius $`r`$ about each $`x\in E`$ on which $`P`$ differs from its affine part in derivative by less than one. Thus two distinct $`E`$ itineraries must separate by at least $`r`$ at some time for the block dynamics.
 
@@ -163,9 +163,9 @@ Section 1 puts such an unfolding in every neighborhood of the original bifurcati
 ## References
 
 * [PC-13466] Q. Qian, [Continuation of homoclinic intersections in a bounded stable region](https://github.com/QingyunQian/OpenProblemHunter/blob/4feb4f5ea951084fee13cd5caedf5c3f9abb9770/problems/PC-013466-solution/proof.md), companion proof used in Section 1.
-* [PC-8384] Q. Qian, [Local passage estimate](https://github.com/QingyunQian/OpenProblemHunter/blob/abd709f041d00ca3de57680039e964cb71c8e8ab/problems/PC-008384-solution/proof.md), `1.
-* [S] M. Shishikura, [The Hausdorff dimension of the boundary of the Mandelbrot set and Julia sets](https://arxiv.org/abs/math/9201282), `1 proof of Theorem B and the dimension-transfer approach of Theorem 1.
-* [FM] S. Friedland and J. Milnor, [Dynamical properties of plane polynomial automorphisms](https://deserti.perso.math.cnrs.fr/biblio/FriedlandMilnor_dynamicalpropertiesofplanepolynomialautomorphisms.pdf), ``2–3.
+* [PC-8384] Q. Qian, [Local passage estimate](https://github.com/QingyunQian/OpenProblemHunter/blob/abd709f041d00ca3de57680039e964cb71c8e8ab/problems/PC-008384-solution/proof.md), Section 1.
+* [S] M. Shishikura, [The Hausdorff dimension of the boundary of the Mandelbrot set and Julia sets](https://arxiv.org/abs/math/9201282), Section 1 proof of Theorem B and the dimension-transfer approach of Theorem 1.
+* [FM] S. Friedland and J. Milnor, [Dynamical properties of plane polynomial automorphisms](https://deserti.perso.math.cnrs.fr/biblio/FriedlandMilnor_dynamicalpropertiesofplanepolynomialautomorphisms.pdf), Sections 2–3.
 * [BHI] G. Buzzard, S. Hruska and Yu. Ilyashenko, [Kupka–Smale theorem for polynomial automorphisms of C² and persistence of heteroclinic intersections](https://www.math.purdue.edu/~buzzard/papers/ks29sep03.pdf), Theorem 1.1.
 * [D] R. Dujardin, [Degenerate homoclinic bifurcations in complex dimension 2](https://arxiv.org/abs/2306.08160), Corollary A.2 and the discussion of full components.
 * [DL] R. Dujardin and M. Lyubich, [Stability and bifurcations for dissipative polynomial automorphisms of C²](https://arxiv.org/abs/1305.2898), Theorem 3.2 and Corollary 3.6.

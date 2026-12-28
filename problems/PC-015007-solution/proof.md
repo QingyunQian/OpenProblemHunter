@@ -21,7 +21,7 @@ d(x,y)=|\det(\hat x,\hat y)|,\qquad
 
 with unit vector representatives, chordal distance and spectral radius, respectively. In particular $`\ell\ge0`$.
 
-Use either step law $`\mu`$ or $`\check\mu`$ (the law of the inverse). Both satisfy the assumptions, and the Lyapunov exponents are identical by reversal of independent steps and equality of the two operator norms in determinant one. The following inputs are from the classical random matrix theory used in [Deroin–Dujardin, ``2–3](https://arxiv.org/pdf/1011.1365), abbreviated DD. At every parameter the exponent is positive, there is a unique stationary probability $`\nu_\lambda`$ on the projective line for the chosen law, and it is nonatomic. The exponent is continuous and psh. The exponential word-length assumption gives the uniform moment bounds on compact sets used below. We include details of the estimates and the order of the products.
+Use either step law $`\mu`$ or $`\check\mu`$ (the law of the inverse). Both satisfy the assumptions, and the Lyapunov exponents are identical by reversal of independent steps and equality of the two operator norms in determinant one. The following inputs are from the classical random matrix theory used in [Deroin–Dujardin, Sections 2–3](https://arxiv.org/pdf/1011.1365), abbreviated DD. At every parameter the exponent is positive, there is a unique stationary probability $`\nu_\lambda`$ on the projective line for the chosen law, and it is nonatomic. The exponent is continuous and psh. The exponential word-length assumption gives the uniform moment bounds on compact sets used below. We include details of the estimates and the order of the products.
 
 For products $`M_n=\rho_\lambda(g_1\cdots g_n)`$, fixed $`\lambda`$ and unit $`\hat v`$, the following bound holds with constants uniform on $`K`$ and in $`v`$:
 
@@ -64,7 +64,7 @@ For a one-sided ray $`r=(g_1,g_2,\ldots)`$ of independent letters let $`p_\lambd
 H_n(r)=J\big(\lambda\mapsto \log\|M_n(\lambda)\hat v\|\big)\ge0
 ```
 
-by plurisubharmonicity. The expectation over rays and a uniform independent initial line is bounded independently of $`n`$, by `1 and $`J\chi=0`$. By Fatou and Fubini we can fix $`v`$ with the above boundary convergence and with
+by plurisubharmonicity. The expectation over rays and a uniform independent initial line is bounded independently of $`n`$, by Section 1 and $`J\chi=0`$. By Fatou and Fubini we can fix $`v`$ with the above boundary convergence and with
 
 ```math
 H(r)=\liminf_n H_n(r)
@@ -90,7 +90,7 @@ Use independent letters indexed by the integers. At the cut after zero, the futu
 Z=H^+(r)+H^-(b)+J\log d(p_\lambda(r),q_\lambda(b)).
 ```
 
-This is finite almost surely, by independence of the two lines at each fixed parameter, `1 and Fubini. Move the cut one step to the left. The future gains $`g_0`$, the inverse past loses $`g_0^{-1}`$, so both lines are acted on by $`\rho_\lambda(g_0)`$. Both heights change by the respective forward cocycles in (3), using the inverse identity for the past. Their changes cancel the log distance change because
+This is finite almost surely, by independence of the two lines at each fixed parameter, Section 1 and Fubini. Move the cut one step to the left. The future gains $`g_0`$, the inverse past loses $`g_0^{-1}`$, so both lines are acted on by $`\rho_\lambda(g_0)`$. Both heights change by the respective forward cocycles in (3), using the inverse identity for the past. Their changes cancel the log distance change because
 
 ```math
 \log d(Ax,Ay)-\log d(x,y)=-\log\|A\hat x\|-\log\|A\hat y\|
@@ -108,7 +108,7 @@ J\log|\det(\rho_\lambda(g)\hat p_\lambda,\hat q_\lambda)|
 
 In particular the right side is independent of $`g`$. The logarithms here need only be measurable, since $`J`$ is being used as a difference of integrals. All integrals exist by the log-distance bounds and the norm bounds for a fixed word.
 
-At each fixed parameter, the expectation of the log determinant on the left is $`\log\|\rho_\lambda(g)\|+O(1)`$, uniformly in $`g,\lambda`$. First average the log distance of the image from the independent past line. Then compare the vector log norm to the operator log norm by the contracting singular line, as in `1. Apply (4) to $`g^j`$, average, divide by $`j`$, and let $`j`$ tend to infinity. The spectral radius formula and the uniform bound by $`\sup_K\log\|\rho_\lambda(g)\|`$ give (2).
+At each fixed parameter, the expectation of the log determinant on the left is $`\log\|\rho_\lambda(g)\|+O(1)`$, uniformly in $`g,\lambda`$. First average the log distance of the image from the independent past line. Then compare the vector log norm to the operator log norm by the contracting singular line, as in Section 1. Apply (4) to $`g^j`$, average, divide by $`j`$, and let $`j`$ tend to infinity. The spectral radius formula and the uniform bound by $`\sup_K\log\|\rho_\lambda(g)\|`$ give (2).
 
 ### 2.3. Irrational elliptic constraints
 
@@ -132,7 +132,7 @@ Apply the same one-trace assertion in the patch and lift the new word to the ori
 
 ## 4. Excluding maximality
 
-Suppose $`T^q`$ vanishes on some open set $`U`$ meeting $`\mathrm{Bif}`$. Choose $`o`$ as above and a small closed ball $`K`$ about it inside $`U`$ on which the combined trace map is injective, by the holomorphic inverse function theorem. The Bedford–Taylor maximality criterion makes $`\chi`$ maximal there. In particular any continuous psh competitor bounded above on the boundary by $`\chi`$ is bounded above inside by $`\chi`$. This is the homogeneous Monge–Ampère comparison principle, see [Levenberg, `8](https://www.math.stonybrook.edu/~ebedford/PapersForM543/LevenbergNotes.pdf).
+Suppose $`T^q`$ vanishes on some open set $`U`$ meeting $`\mathrm{Bif}`$. Choose $`o`$ as above and a small closed ball $`K`$ about it inside $`U`$ on which the combined trace map is injective, by the holomorphic inverse function theorem. The Bedford–Taylor maximality criterion makes $`\chi`$ maximal there. In particular any continuous psh competitor bounded above on the boundary by $`\chi`$ is bounded above inside by $`\chi`$. This is the homogeneous Monge–Ampère comparison principle, see [Levenberg, Section 8](https://www.math.stonybrook.edu/~ebedford/PapersForM543/LevenbergNotes.pdf).
 
 For clarity the required equality measure follows by elementary duality. For continuous real boundary data $`b`$ put
 
@@ -140,7 +140,7 @@ For clarity the required equality measure follows by elementary duality. For con
 P(b)=\sup\{u(o): u\in C(K),\ u\ \text{psh inside},\ u|_{\partial K}\le b\}.
 ```
 
-This finite superlinear functional preserves constants, is monotone and is Lipschitz for the supremum norm. Maximality gives $`P(\chi|_{\partial K})=\chi(o)`$. Hahn–Banach applied to the negative functional gives a real linear majorant of $`P`$ touching there. This is positive by monotonicity and takes one to one by testing constants of both signs. It is integration against a probability $`m`$ on $`\partial K`$. Testing the boundary restriction of each competitor shows precisely the Jensen inequalities of `2 and $`J\chi=0`$.
+This finite superlinear functional preserves constants, is monotone and is Lipschitz for the supremum norm. Maximality gives $`P(\chi|_{\partial K})=\chi(o)`$. Hahn–Banach applied to the negative functional gives a real linear majorant of $`P`$ touching there. This is positive by monotonicity and takes one to one by testing constants of both signs. It is integration against a probability $`m`$ on $`\partial K`$. Testing the boundary restriction of each competitor shows precisely the Jensen inequalities of Section 2 and $`J\chi=0`$.
 
 Now (5) for all $`q`$ words puts the support of $`m`$ in their common fiber, which in $`K`$ consists only of the interior point $`o`$. This contradicts boundary support. We have proved $`\mathrm{Bif}\subset\operatorname{supp}T^q`$. The supports of powers are nested by the local definition $`T^{k+1}=dd^c(\chi T^k)`$, and $`\operatorname{supp}T=\mathrm{Bif}`$ by DD. This proves the theorem.
 

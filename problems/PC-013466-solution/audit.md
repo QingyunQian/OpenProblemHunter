@@ -2,7 +2,7 @@
 
 ### Direction of stable disconnectedness
 
-There is a wording problem in the arXiv version of Bedford–Smillie VI at the start of Corollary 7.4. The implication used here is the one in its **proof**. Unstable connectedness gives positive maximal-entropy exponent $`\log d`$ by Theorem 7.3. This forces $`|\operatorname{Jac}|\le1`$, as also follows by using that the positive exponent of the inverse is at least $`\log d`$ and taking the sum of the original exponents. Applied to the inverse, whose Jacobian has modulus greater than one, this gives stable disconnectedness of the original. The slice characterization and this application are stated in Dujardin–Lyubich, `4.2.
+There is a wording problem in the arXiv version of Bedford–Smillie VI at the start of Corollary 7.4. The implication used here is the one in its **proof**. Unstable connectedness gives positive maximal-entropy exponent $`\log d`$ by Theorem 7.3. This forces $`|\operatorname{Jac}|\le1`$, as also follows by using that the positive exponent of the inverse is at least $`\log d`$ and taking the sum of the original exponents. Applied to the inverse, whose Jacobian has modulus greater than one, this gives stable disconnectedness of the original. The slice characterization and this application are stated in Dujardin–Lyubich, Section 4.2.
 
 ### Compactness is only required at finite intrinsic radius
 
