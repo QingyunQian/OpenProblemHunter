@@ -1,0 +1,5 @@
+PASS normalized velocity, expansion (2.7), mixed Einstein equation (2.14)
+PASS algebraic barotropic H0 and stratified K2, source (4.8)
+PASS divergence equation, static basis and W0=1
+PASS both sourced Laurent series through x^2 and W2 = -21701/88200
+PASS linear-viscosity cubic expansion and exterior 2731/19600

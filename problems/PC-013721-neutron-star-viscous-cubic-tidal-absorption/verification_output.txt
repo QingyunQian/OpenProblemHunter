@@ -30,15 +30,15 @@ SUITE 2: EXACT NEWTONIAN INCOMPRESSIBLE BENCHMARK (C -> 0 LIMIT OF GR)
 SUITE 3: TWO-METHOD INDEPENDENT CROSS-CHECK (DIRECT ODEs vs MASTER THEOREM)
 ============================================================================
   [3A] BAROTROPIC (n=1 polytrope, C=0.15, mu=1/r_s):
-       k2^(1): Method A = 9.7130990302 | Method B = 9.7130988229 | rel_diff = 2.134e-08
-       k2^(3): Method A = 82.8968712056 | Method B = 82.8979650112 | rel_diff = 1.319e-05
+       k2^(1): Method A = 9.7130990303 | Method B = 9.7130988229 | rel_diff = 2.135e-08
+       k2^(3): Method A = 82.8968711892 | Method B = 82.8979650112 | rel_diff = 1.319e-05
   [3B] STRATIFIED (n=1 polytrope, C=0.15, delta_strat=0.10, mu=1/r_s):
        Max Symplectic Flux Theorem residual across omega: 3.098e-07
        k2^(0): Finite-om = 0.0707512536 | Perturbative = 0.0707512535 | rel_diff = 6.491e-10
        k2^(2): Finite-om = 0.3075019367 | Perturbative = 0.3072478086 | rel_diff = 8.271e-04
        k2^(1): Finite-om A = 9.6343320776 | Master Thm B = 9.6343330102 | rel_diff = 9.680e-08
        k2^(3): Finite-om A = 106.70951785 | Finite-om B = 106.70673765 | Master Thm = 106.77025105 (rel A=5.688e-04, B=5.949e-04)
-  [PASS] Exact RG scale transformation k2^(3)(1/R) - k2^(3)(1/r_s) residual = 5.11e-15
+  [PASS] Exact RG scale transformation k2^(3)(1/R) - k2^(3)(1/r_s) residual = 5.55e-15
 
 ============================================================================
 SUITE 4: RELATIVISTIC n=1 POLYTROPE SEQUENCE (C = 0.05..0.21)
@@ -60,36 +60,45 @@ SUITE 5: REALISTIC NEUTRON STARS (SLy4 & BSk24, T_inf = 10^5 K)
 
   SLy4 M=1.4 M_sun: R=11.700 km, C=0.1767, k2^(0)=0.07673 (c_E=0.02558)
     BARO : k2^(1)=2.2092e-05 (nu_E=4.1678e-05), k2^(2)(1/rs)=0.32348, k2^(3)(1/rs)=1.8688e-04 (nu_Edot=6.2293e-05), k2^(3)(1/R)=1.8980e-04
-           ext(1/rs)=-3.844e-07, ratio=8.459 (2k2/k0=8.432), f_*=1402.1 Hz
+           ext(1/rs)=-3.844e-07, ratio=8.459 (2k2/k0=8.432), formal f_*=1402.1 Hz
     STRAT: k2^(1)=2.3395e-05 (nu_E=4.4135e-05), k2^(2)(1/rs)=0.32512, inert=2.0776e-04, K_buoy=2.4610e-05, ext(1/rs)=-4.071e-07, c_IS=1.935
-           d=0.05: k2^(3)(1/rs)=6.9955e-04 (f_*=745.8 Hz) | d=0.01: k2^(3)(1/rs)=2.6683e-03 (nu_Edot=8.8945e-04, f_*=381.8 Hz)
+           d=0.05: k2^(3)(1/rs)=6.9955e-04 (formal f_*=745.8 Hz) | d=0.01: k2^(3)(1/rs)=2.6683e-03 (nu_Edot=8.8945e-04, formal f_*=381.8 Hz)
+  SLy4, 1.4 M_sun, delta=0.01. First order in viscosity, exterior through g^2.
+  f_Hz   grid   match/R   cut/R     z=omega*R/c    heating       k1+z^2*k3   ratio
+   120   2000     0.50  1.0e-04   0.02942595   3.11496289e-05 2.57051174e-05 1.211807
+   130   2000     0.50  1.0e-04   0.03187811   1.52837710e-03 2.61062439e-05 58.544504
+   140   2000     0.50  1.0e-04   0.03433028   2.18430928e-05 2.65394605e-05 0.823042
+   130   4000     0.50  1.0e-04   0.03187811   1.52837710e-03 2.61062439e-05 58.544504
+   130   4000     0.45  1.0e-04   0.03187811   1.52837710e-03 2.61062439e-05 58.544504
+   130   4000     0.50  5.0e-05   0.03187811   1.52837711e-03 2.61062439e-05 58.544504
+  The ratio tests the truncation. No mode identification or higher viscosity estimate follows.
 
   BSk24 M=1.2 M_sun: R=12.547 km, C=0.1412, k2^(0)=0.10572 (c_E=0.03524)
     BARO : k2^(1)=3.0414e-05 (nu_E=7.1788e-05), k2^(2)(1/rs)=0.54324, k2^(3)(1/rs)=3.1456e-04 (nu_Edot=1.0485e-04), k2^(3)(1/R)=3.1768e-04
-           ext(1/rs)=-3.381e-07, ratio=10.342 (2k2/k0=10.277), f_*=1182.4 Hz
+           ext(1/rs)=-3.381e-07, ratio=10.342 (2k2/k0=10.277), formal f_*=1182.4 Hz
     STRAT: k2^(1)=3.2290e-05 (nu_E=7.6215e-05), k2^(2)(1/rs)=0.54521, inert=3.4891e-04, K_buoy=4.8972e-05, ext(1/rs)=-3.589e-07, c_IS=1.644
-           d=0.05: k2^(3)(1/rs)=1.3280e-03 (f_*=593.0 Hz) | d=0.01: k2^(3)(1/rs)=5.2458e-03 (nu_Edot=1.7486e-03, f_*=298.3 Hz)
+           d=0.05: k2^(3)(1/rs)=1.3280e-03 (formal f_*=593.0 Hz) | d=0.01: k2^(3)(1/rs)=5.2458e-03 (nu_Edot=1.7486e-03, formal f_*=298.3 Hz)
 
   BSk24 M=1.4 M_sun: R=12.589 km, C=0.1642, k2^(0)=0.09326 (c_E=0.03109)
     BARO : k2^(1)=2.3271e-05 (nu_E=4.7238e-05), k2^(2)(1/rs)=0.43300, k2^(3)(1/rs)=2.1710e-04 (nu_Edot=7.2368e-05), k2^(3)(1/R)=2.1995e-04
-           ext(1/rs)=-3.497e-07, ratio=9.329 (2k2/k0=9.286), f_*=1240.8 Hz
+           ext(1/rs)=-3.497e-07, ratio=9.329 (2k2/k0=9.286), formal f_*=1240.8 Hz
     STRAT: k2^(1)=2.4704e-05 (nu_E=5.0147e-05), k2^(2)(1/rs)=0.43449, inert=2.4104e-04, K_buoy=3.6184e-05, ext(1/rs)=-3.713e-07, c_IS=1.804
-           d=0.05: k2^(3)(1/rs)=9.6435e-04 (f_*=606.6 Hz) | d=0.01: k2^(3)(1/rs)=3.8591e-03 (nu_Edot=1.2864e-03, f_*=303.2 Hz)
+           d=0.05: k2^(3)(1/rs)=9.6435e-04 (formal f_*=606.6 Hz) | d=0.01: k2^(3)(1/rs)=3.8591e-03 (nu_Edot=1.2864e-03, formal f_*=303.2 Hz)
 
   BSk24 M=1.6 M_sun: R=12.580 km, C=0.1878, k2^(0)=0.07900 (c_E=0.02633)
     BARO : k2^(1)=1.7242e-05 (nu_E=3.0603e-05), k2^(2)(1/rs)=0.33577, k2^(3)(1/rs)=1.4653e-04 (nu_Edot=4.8844e-05), k2^(3)(1/R)=1.4896e-04
-           ext(1/rs)=-3.390e-07, ratio=8.498 (2k2/k0=8.500), f_*=1301.0 Hz
+           ext(1/rs)=-3.390e-07, ratio=8.498 (2k2/k0=8.500), formal f_*=1301.0 Hz
     STRAT: k2^(1)=1.8292e-05 (nu_E=3.2467e-05), k2^(2)(1/rs)=0.33685, inert=1.6271e-04, K_buoy=2.5697e-05, ext(1/rs)=-3.596e-07, c_IS=2.001
-           d=0.05: k2^(3)(1/rs)=6.7630e-04 (f_*=623.8 Hz) | d=0.01: k2^(3)(1/rs)=2.7321e-03 (nu_Edot=9.1070e-04, f_*=310.3 Hz)
+           d=0.05: k2^(3)(1/rs)=6.7630e-04 (formal f_*=623.8 Hz) | d=0.01: k2^(3)(1/rs)=2.7321e-03 (nu_Edot=9.1070e-04, formal f_*=310.3 Hz)
 
   BSk24 M=1.8 M_sun: R=12.499 km, C=0.2127, k2^(0)=0.06386 (c_E=0.02129)
     BARO : k2^(1)=1.2252e-05 (nu_E=1.9205e-05), k2^(2)(1/rs)=0.25208, k2^(3)(1/rs)=9.5728e-05 (nu_Edot=3.1909e-05), k2^(3)(1/R)=9.7659e-05
-           ext(1/rs)=-3.088e-07, ratio=7.813 (2k2/k0=7.895), f_*=1365.7 Hz
+           ext(1/rs)=-3.088e-07, ratio=7.813 (2k2/k0=7.895), formal f_*=1365.7 Hz
     STRAT: k2^(1)=1.2981e-05 (nu_E=2.0347e-05), k2^(2)(1/rs)=0.25281, inert=1.0620e-04, K_buoy=1.7386e-05, ext(1/rs)=-3.272e-07, c_IS=2.258
-           d=0.05: k2^(3)(1/rs)=4.5359e-04 (f_*=645.8 Hz) | d=0.01: k2^(3)(1/rs)=1.8445e-03 (nu_Edot=6.1483e-04, f_*=320.2 Hz)
+           d=0.05: k2^(3)(1/rs)=4.5359e-04 (formal f_*=645.8 Hz) | d=0.01: k2^(3)(1/rs)=1.8445e-03 (nu_Edot=6.1483e-04, formal f_*=320.2 Hz)
 
   [PASS] Savic & Vernizzi (2026) Table 1 calibration verified (SLy4: 2.340e-5 vs 2.36e-5; BSk24: 2.470e-5 vs 2.47e-5)
-  [PASS] Cubic-in-viscosity suppression (k2^(1))^3 / k2^(3)_lin < 1e-9 verified for all realistic NS models
+  First order in viscosity at fixed frequency. No higher-order viscosity bound is inferred.
 
 ============================================================================
 SUITE 6: DISPERSION-RELATION ARC DUAL-LP OBSTRUCTION CHECK (N=1 & N=2)
@@ -98,5 +107,5 @@ SUITE 6: DISPERSION-RELATION ARC DUAL-LP OBSTRUCTION CHECK (N=1 & N=2)
   [PASS] N=2 (g0,g1,g2,g3 fixed -> bound g4): BOTH upper & lower dual LPs strictly INFEASIBLE (infinite odd-parity tail obstruction confirmed!)
 
 ============================================================================
-ALL 6 VERIFICATION SUITES PASSED SUCCESSFULLY (elapsed 171.92s)
+ALL 6 VERIFICATION SUITES PASSED SUCCESSFULLY (elapsed 492.32s)
 ============================================================================

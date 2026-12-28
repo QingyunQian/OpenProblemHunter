@@ -1,0 +1,5 @@
+strain and angular norms passed
+Zerilli dictionary, radial potential and Wronskian passed
+timelike boundary power / [omega Im(K* H1)/(16 pi G)]: 6*(r - r_s)/(4*r + 3*r_s)
+review point W_Z = 8*I/15 and J_vac = -16*I/5
+integrated coefficient = 8*pi*G*omega/9

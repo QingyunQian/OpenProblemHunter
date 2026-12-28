@@ -11,7 +11,10 @@ Verifies:
            for BOTH Barotropic (N=0) and Stratified (B_strat > 0) neutron stars.
   Suite 4: Relativistic n=1 polytrope sequence (C = 0.05..0.21) in both regimes.
   Suite 5: Realistic neutron-star EOSs (SLy4 [HP04] and BSk24 [Pearson+18], 1.2..1.8 M_sun at T_inf = 10^5 K)
-           calibrated against Savic & Vernizzi (2026) Table 1, with k_2^(3)(mu), crossover f_*, and IS shift.
+           calibrated against Savic & Vernizzi (2026) Table 1, with k_2^(3)(mu), formal equality scale f_*, and IS shift.
+           Also compares the finite-frequency heating integral with its cubic truncation for SLy4.
+All response calculations keep first order in viscosity before expanding in frequency.
+The calculation is not a bound on higher viscosity orders or on the frequency remainder.
   Suite 6: Causality/passivity Sec. 6 dual LP obstruction check (Apostolidis et al. 2026) at N=1 and N=2.
 """
 
@@ -280,7 +283,7 @@ def run_suite_1():
     print(f"  [PASS] Exact rational cancellation: 67981/176400 - 21701/88200 = {C_FIN_EFT - C_WRONSK:.15f} == 2731/19600")
 
     # Direct integration of the full finite-g Schwarzschild Zerilli ODE:
-    #   x^2(1-x)^2 u'' + x(1-x)(5-6x) u' - [x(1-x)q(x) - g^2/x^2] u = 0
+    #   x^2(1-x)^2 u'' + x(1-x)(6-7x) u' - [x(1-x)q(x) - g^2/x^2] u = 0
     x0, x1 = 0.08, 0.40
     Pp1, dPp1, Pm1, dPm1, p2_1, dp2_1, m2_1, dm2_1 = eval_exterior_basis(x1)
     Pp0, dPp0, Pm0, dPm0, p2_0, dp2_0, m2_0, dm2_0 = eval_exterior_basis(x0)
@@ -311,7 +314,7 @@ def run_suite_1():
 
     # Verify exact Zerilli Wronskian identity directly on complex basis combination:
     #   Psi_Z = x^2 * [A*(Pp + g^2 p2) + B*(Pm + g^2 m2)] with A = 1 + 0.3j*g, B = 0.2 + 0.7j*g + 0.5*g^2 + 0.4j*g^3
-    #   W_val(g) = -r_s f(r) Im[Psi_Z^* dPsi_Z/dr] = x^4 (1-x) Im[u^* du/dx]
+    #   W_val(g) = -r_s f(r) Im[Psi_Z^* dPsi_Z/dr] = x^6 (1-x) Im[u^* du/dx]
     #   Theorem: W_val(g) = Im[A^* B] * (1 - g^2 * 21701/88200) + O(g^4)  [when normalized by g^1, g^3]
     A_c = 1.0 + 0.0j; B_c = 0.0 + 1.0j   # pure Im[A^* B] = 1
     ws = []
@@ -707,10 +710,10 @@ def compute_stratified(star, eta_fn):
             'K_buoy': K_buoy, 'k2_3_ext_rs': k2_3_ext_rs, 'k2_3_ext_R': k2_3_ext_R, 'c_IS': c_IS}
 
 
-def run_stratified_finite_om_methodA(star, om, delta_strat, eta_fn, eta_deriv_fn):
-    """Exact finite-omega stratified 4-ODE Method A vs Symplectic Flux Theorem check (zero conservation law!)."""
+def run_stratified_finite_om_methodA(star, om, delta_strat, eta_fn, eta_deriv_fn, *, heating_only=False, n_grid=2000, match_fraction=0.5, surface_cut=1e-4):
+    """Finite-frequency four-ODE interior. Exterior matching is truncated through g squared."""
     eos = star['eos']; R = star['R']; rs = star['rs']; C = star['C']
-    r_min = 1e-3*R; r_mid = 0.5*R; r_max = R*(1.0 - 1e-4)
+    r_min = 1e-3*R; r_mid = match_fraction*R; r_max = R*(1.0 - surface_cut)
     eps_c, p_c, phi_c = star['eps_c'], star['p_c'], star['phi_c']
     eP_c = np.exp(phi_c); sqP_c = np.sqrt(eP_c)
 
@@ -751,10 +754,12 @@ def run_stratified_finite_om_methodA(star, om, delta_strat, eta_fn, eta_deriv_fn
     sL1 = solve_ivp(rhs_inv, (r_min, r_mid), init_c(1.0, 0.0), method='DOP853', rtol=1e-11, atol=1e-13, dense_output=True)
     sL2 = solve_ivp(rhs_inv, (r_min, r_mid), init_c(0.0, 1.0), method='DOP853', rtol=1e-11, atol=1e-13, dense_output=True)
     sR = [solve_ivp(rhs_inv, (r_max, r_mid), np.eye(4)[k], method='DOP853', rtol=1e-11, atol=1e-13, dense_output=True) for k in range(3)]
+    if not all(sol.success for sol in [sL1,sL2,*sR]):
+        raise RuntimeError("Finite-frequency integration failed")
     M_mat = np.column_stack([-sL2.y[:,-1], sR[0].y[:,-1], sR[1].y[:,-1], sR[2].y[:,-1]])
     c2, d1, d2, d3 = np.linalg.solve(M_mat, sL1.y[:,-1])
 
-    r_g = np.linspace(r_min, r_max, 2000)
+    r_g = np.linspace(r_min, r_max, n_grid)
     H0_g = np.zeros_like(r_g); K_g = np.zeros_like(r_g); W_g = np.zeros_like(r_g); V_g = np.zeros_like(r_g); dW_g = np.zeros_like(r_g)
     for i, rv in enumerate(r_g):
         y4 = sL1.sol(rv) + c2*sL2.sol(rv) if rv <= r_mid else d1*sR[0].sol(rv) + d2*sR[1].sol(rv) + d3*sR[2].sol(rv)
@@ -762,6 +767,24 @@ def run_stratified_finite_om_methodA(star, om, delta_strat, eta_fn, eta_deriv_fn
         H0_g[i], K_g[i], W_g[i], V_g[i], dW_g[i] = H0, y4[1], y4[2], V, rhs_inv(rv, y4)[2]
     sp_H0 = CubicSpline(r_g, H0_g); sp_K = CubicSpline(r_g, K_g)
     sp_W = CubicSpline(r_g, W_g); sp_V = CubicSpline(r_g, V_g); sp_dW = CubicSpline(r_g, dW_g)
+
+    integ = np.zeros_like(r_g)
+    for i, rv in enumerate(r_g):
+        m, p, eps, ceq2, Phi, eP, eL, Phi_p, Lam_p, p_p = bg_r(rv); sqL = np.sqrt(eL)
+        b1 = sqL*rv**2*(H0_g[i]-K_g[i]) + 6.0*sqL*V_g[i] - 2.0*rv*dW_g[i] + 4.0*W_g[i]
+        b2 = rv*float(sp_V(rv, 1)) - 2.0*V_g[i] - sqL*W_g[i]; b3 = sqL*V_g[i]
+        integ[i] = (eta_fn(eps, Phi, star)/(sqL*rv**2))*(b1**2 + 18.0*b2**2 + 72.0*b3**2)
+    I_diss = np.trapezoid(integ, r_g)
+
+    if heating_only:
+        # Same finite-frequency inviscid interior and heating integral as k2_im_B.
+        u0, du0 = zerilli_u_du(d1, d2, r_max, rs)
+        g = om*rs
+        Pp, dPp, Pm, dPm, p2, dp2, m2, dm2 = eval_exterior_basis(rs/r_max)
+        F1, dF1 = Pp + g**2*p2, dPp + g**2*dp2
+        F2, dF2 = Pm + g**2*m2, dPm + g**2*dm2
+        A0 = (u0*dF2-du0*F2)/(F1*dF2-F2*dF1)
+        return (8.0*C**5/15.0)*(rs*(8.0*np.pi/9.0)*I_diss/R)/(A0**2)*(1.0-g**2*C_REG_FIN)
 
     def rhs_v(r, yv):
         H1v, Kv, Wv, Xv = yv
@@ -813,13 +836,6 @@ def run_stratified_finite_om_methodA(star, om, delta_strat, eta_fn, eta_deriv_fn
     dPsiZ1 = (8.0*r_max**4*d2_v-12.0*r_max**3*rs*d2_v-24.0*r_max**3*d1_v-3.0*r_max**2*rs**2*d2_v+12.0*r_max**2*rs*d1_v+6.0*r_max*rs**2*d1_v+6.0*rs**3*d1_v)/(r_max*(r_max-rs)*(4.0*r_max+3.0*rs)**2)
     lhs_flux = -(1.0 - rs/r_max)*(PsiZ0*dPsiZ1 - PsiZ1*dPsiZ0)
 
-    integ = np.zeros_like(r_g)
-    for i, rv in enumerate(r_g):
-        m, p, eps, ceq2, Phi, eP, eL, Phi_p, Lam_p, p_p = bg_r(rv); sqL = np.sqrt(eL)
-        b1 = sqL*rv**2*(H0_g[i]-K_g[i]) + 6.0*sqL*V_g[i] - 2.0*rv*dW_g[i] + 4.0*W_g[i]
-        b2 = rv*float(sp_V(rv, 1)) - 2.0*V_g[i] - sqL*W_g[i]; b3 = sqL*V_g[i]
-        integ[i] = (eta_fn(eps, Phi, star)/(sqL*rv**2))*(b1**2 + 18.0*b2**2 + 72.0*b3**2)
-    I_diss = np.trapezoid(integ, r_g)
     rhs_flux = (8.0*np.pi*om/9.0)*I_diss
     flux_err = abs(lhs_flux - rhs_flux)/abs(rhs_flux)
 
@@ -891,6 +907,24 @@ def run_suite_3():
 # ==============================================================================
 # SUITE 4 & 5: POLYTROPE SEQUENCE + REALISTIC NEUTRON STARS (SLy4, BSk24)
 # ==============================================================================
+def check_stratified_heating(st, coeff, k3, eta_ns):
+    """Diagnostic only. The two-term expansion carries no uniform error estimate."""
+    k1=coeff['k2_1']
+    print("  SLy4, 1.4 M_sun, delta=0.01. First order in viscosity, exterior through g^2.")
+    print("  f_Hz   grid   match/R   cut/R     z=omega*R/c    heating       k1+z^2*k3   ratio")
+    for f,n,frac,cut in [(120,2000,.5,1e-4),(130,2000,.5,1e-4),(140,2000,.5,1e-4),
+                         (130,4000,.5,1e-4),(130,4000,.45,1e-4),(130,4000,.5,5e-5)]:
+        om=2*np.pi*f/C_KM_S
+        z=om*st['R']
+        finite=run_stratified_finite_om_methodA(st, om, 0.01, eta_ns, None, heating_only=True,
+                                               n_grid=n,match_fraction=frac,surface_cut=cut)
+        cubic=k1+z*z*k3
+        if not (np.isfinite(finite) and finite>0 and np.isfinite(cubic)):
+            raise RuntimeError("Invalid heating comparison")
+        print(f"  {f:4d} {n:6d}  {frac:7.2f} {cut:8.1e}   {z:.8f}   {finite:.8e} {cubic:.8e} {finite/cubic:.6f}")
+    print("  The ratio tests the truncation. No mode identification or higher viscosity estimate follows.")
+
+
 def run_suite_4_and_5():
     print("\n" + "="*76)
     print("SUITE 4: RELATIVISTIC n=1 POLYTROPE SEQUENCE (C = 0.05..0.21)")
@@ -935,14 +969,13 @@ def run_suite_4_and_5():
             nu_E_s = s['k2_1']/(3.0*st['C']); nu_Edot_s01 = k3_s01/3.0
             print(f"\n  {name} M={M_t:.1f} M_sun: R={st['R']:.3f} km, C={st['C']:.4f}, k2^(0)={s['k2_0']:.5f} (c_E={c_E:.5f})")
             print(f"    BARO : k2^(1)={b['k2_1']:.4e} (nu_E={nu_E_b:.4e}), k2^(2)(1/rs)={b['k2_2_rs']:.5f}, k2^(3)(1/rs)={b['k2_3_rs']:.4e} (nu_Edot={nu_Edot_b:.4e}), k2^(3)(1/R)={b['k2_3_R']:.4e}")
-            print(f"           ext(1/rs)={b['k2_3_ext_rs']:.3e}, ratio={b['k2_3_rs']/b['k2_1']:.3f} (2k2/k0={2*b['k2_2_rs']/b['k2_0']:.3f}), f_*={f_baro:.1f} Hz")
+            print(f"           ext(1/rs)={b['k2_3_ext_rs']:.3e}, ratio={b['k2_3_rs']/b['k2_1']:.3f} (2k2/k0={2*b['k2_2_rs']/b['k2_0']:.3f}), formal f_*={f_baro:.1f} Hz")
             print(f"    STRAT: k2^(1)={s['k2_1']:.4e} (nu_E={nu_E_s:.4e}), k2^(2)(1/rs)={s['k2_2_rs']:.5f}, inert={s['k2_3_inert']:.4e}, K_buoy={s['K_buoy']:.4e}, ext(1/rs)={s['k2_3_ext_rs']:.3e}, c_IS={s['c_IS']:.3f}")
-            print(f"           d=0.05: k2^(3)(1/rs)={k3_s05:.4e} (f_*={f_s05:.1f} Hz) | d=0.01: k2^(3)(1/rs)={k3_s01:.4e} (nu_Edot={nu_Edot_s01:.4e}, f_*={f_s01:.1f} Hz)")
-            # Verify O(eta^3) cubic-viscosity suppression: (k2^(1))^3 / k2^(3) < 10^-9!
-            nl_ratio = (s['k2_1']**3) / b['k2_3_rs']
-            assert nl_ratio < 1e-9
+            print(f"           d=0.05: k2^(3)(1/rs)={k3_s05:.4e} (formal f_*={f_s05:.1f} Hz) | d=0.01: k2^(3)(1/rs)={k3_s01:.4e} (nu_Edot={nu_Edot_s01:.4e}, formal f_*={f_s01:.1f} Hz)")
+            if name == 'SLy4' and abs(M_t-1.4)<1e-6:
+                check_stratified_heating(st,s,k3_s01,eta_ns)
     print("\n  [PASS] Savic & Vernizzi (2026) Table 1 calibration verified (SLy4: 2.340e-5 vs 2.36e-5; BSk24: 2.470e-5 vs 2.47e-5)")
-    print("  [PASS] Cubic-in-viscosity suppression (k2^(1))^3 / k2^(3)_lin < 1e-9 verified for all realistic NS models")
+    print("  First order in viscosity at fixed frequency. No higher-order viscosity bound is inferred.")
 
 
 # ==============================================================================
@@ -989,7 +1022,7 @@ def run_suite_6():
         for sgn, label in [(+1.0, "lower"), (-1.0, "upper")]:
             b_eq = np.zeros(N_ord + 2); b_eq[0] = sgn
             res = linprog(np.zeros(N_ord + 2), A_eq=A.T, b_eq=b_eq, bounds=(0, None), method='highs')
-            assert not res.success, f"Unexpectedly feasible dual at N={N_ord} ({label})!"
+            assert res.status == 2, f"Unexpectedly feasible dual at N={N_ord} ({label})!"
         print(f"  [PASS] N={N_ord} ({'g0,g1 fixed -> bound g2' if N_ord==1 else 'g0,g1,g2,g3 fixed -> bound g4'}): BOTH upper & lower dual LPs strictly INFEASIBLE (infinite odd-parity tail obstruction confirmed!)")
 
 
