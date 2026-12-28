@@ -2,13 +2,13 @@
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-## The best front coating switches with payload on a two-pillar solar grating
+## Payload-dependent coatings under pillar-side and flat-side illumination of two solar gratings
 
-**Claim** · full solution
+**Full solution.** With Table 2 D centres, sunlight on the pillars and silica on the flat exit face, the calculated bare force is 355 nN per square metre versus 416 nN published. For the stated material fits and sampled coatings the optimum switches from bare to 80 nm near 0.73 g/m² extra load and to 120 nm near 4.84. A distinct shifted, flat-incident grating gives 317 nN bare and different switches.
 
-For a specified 1.50 µm nitride two-pillar grating and a 40, 80, 120 or 160 nm fused silica incident-face coating I integrate the TE/TM momentum in all reflected and transmitted orders from 200 to 900 THz at 1 AU. The best coated free sail (40 nm) reaches 354 µm/s² against 372 bare. An 80 nm coating beats bare above about 0.80 g/m² of payload plus support and reaches 58.2 µm/s² versus 54.2 bare at 5 g/m². I give all payload intervals, order and spectrum convergence, flux and mirror checks.
+Force and acceleration optimization for the stated discrete film family at 1 AU. The residual discrepancy with the published bare force is unresolved. Near-ties are sensitive to angular truncation.
 
-I use Table 2 D dimensions with explicit pillar locations, illumination side, nitride density input and measured-index dispersion fits. The numerical optimum is for this discrete planar film family and transparent-band model. Near-tie values are approximate.
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9251#issuecomment-8107197451) identified the placement and illumination differences and supplied a comparison value near 355 nN.
 
 [Derivation](proof.md) · [Research log](log.md) · [Dated record](trace/session.jsonl)
 
@@ -20,3 +20,5 @@ Run `python3 -IB check.py` here with Python 3.12, NumPy 2.2.6 and SciPy 1.15.3. 
 - [Luke et al. nitride fit](https://github.com/polyanskiy/refractiveindex.info-database/blob/main/database/data/main/Si3N4/nk/Luke.yml), [Malitson silica fit](https://raw.githubusercontent.com/polyanskiy/refractiveindex.info-database/main/database/data/main/SiO2/nk/Malitson.yml) and [fused silica density](https://www.crystran.com/optical-materials/fused-silica-sio2/).
 
 Text and data CC BY 4.0. Code Apache-2.0.
+
+[Revision in response to review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9251#issuecomment-8107197451) · [Revised argument](proof.md)

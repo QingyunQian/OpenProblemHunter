@@ -1,10 +1,44 @@
-# A loaded sail can favor a thicker coating than a free sail
+# Payload-dependent coatings under pillar-side and flat-side illumination of two solar gratings
 
-For the specified grating the best coated sail at zero payload has a 40 nm film and loses to bare. At 5 g per square metre of payload and supports, the best is 80 nm and beats bare. The crossover for any film to beat bare is near 0.80 g per square metre. This includes changes in reflected and transmitted diffraction *and* added mass.
+The first calculation uses pillar centres and illumination of the relief. The second uses left edges and illumination of the flat side. Only the former follows the source geometry.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9251#issuecomment-8107197451) identified the placement and illumination differences and supplied a comparison value near 355 nN.
+
+## Pillar-side illumination and centered positions
+
+For the geometry shown in [Figs. 1 and 3 and Table 2, D](https://arxiv.org/pdf/2306.14093), take .38 and .10 as **centres**. The pillars occupy [.30,.46] and [−.02,.22] modulo 1.50 µm. Illuminate the pillars first. The uniform film now covers the **flat exit face** of the substrate. Keep the band, optical constants and masses below fixed. [pillars.py](pillars.py) implements this second ordering. Run it as for check.py and compare [pillars.txt](pillars.txt).
+
+Use the modal definitions below. The terminating reflection seen below the relief is $\rho=r_d A^2$, with effective admittance $Y=Y_s(1-\rho)/(1+\rho)$ in the sheet. All uniform-layer factors are diagonal. Denote the grating phase by C and its forward amplitudes at the upper surface by a. At the lower surface the backward amplitudes are $Ga$, with
+$$
+ G=(YW+V)^{-1}(V-YW)C,\qquad U=W+WCG,\qquad P=V-VCG .
+$$
+Indeed $Y W(C+G)=V(C-G)$. Matching to incident vacuum gives
+$$
+ a=(Y_0U+P)^{-1}2Y_0e_0,\qquad r=Ua-e_0,\quad
+ t=t_d A(1+\rho)^{-1}W(C+G)a .
+$$
+
+|film (nm)|reflected fraction|reflected force|transmitted force|total nN/m²|free acceleration|with 5 g/m²|
+|---:|---:|---:|---:|---:|---:|---:|
+|0|.27477|28.78|326.57|355.35|416.33|60.71|
+|40|.24848|27.81|347.27|375.08|398.32|63.13|
+|80|.20970|13.61|381.23|394.85|383.43|65.48|
+|120|.19872|5.48|395.29|400.78|358.51|65.51|
+|160|.20112|13.51|383.97|397.48|329.59|64.05|
+
+The last two columns are in µm/s². In particular 416.33 is an **acceleration**. The bare force for a square metre is about 355 nN, 15% below the published 416 nN. The earlier flat-incident, shifted structure gives 317 nN, about 24% below. I cannot resolve the remaining force discrepancy from the rounded source parameters and the optical inputs here. These are predictions for the stated dispersion model.
+
+At 5,600 frequencies and maximum order 32, the upper envelope including bare is bare below .73205 g/m², 80 nm to 4.83705, then 120 nm. Compare the intersections by the formula below. The nominal 40 to 80 tie at .73043 occurs before the bare to 40 tie at .73351. If coating is mandatory choose 40 below .73043, then 80 and 120 at the stated switches. The 160 nm candidate loses to 120 throughout. At equality either tied design maximizes acceleration. At 2,800 frequencies the 80 to 120 switch is 4.8353 and 4.8357 at orders 24 and 32. The corresponding bare to 80 ties are .7257 and .7321. The 40 nm window with bare allowed is particularly sensitive to angular resolution and a very narrow interval cannot be excluded. The last spectral doubling changes the five forces by under .006 nN/m² at order 32. Both polarizations pass the flux test and a 173-frequency reflected geometry reverses the force. No precision beyond these convergence checks is claimed.
+
+## Comparison geometry with illumination of the flat face
+
+Everything below this heading refers to the separate design with the indicated **left edges**.
+
+For the shifted flat-incident grating the best coated sail at zero payload has a 40 nm film and loses to bare. At 5 g per square metre of payload and supports, the best is 80 nm and beats bare. The crossover for any film to beat bare is near 0.80 g per square metre. This includes changes in reflected and transmitted diffraction *and* added mass.
 
 ## Design, materials and illumination
 
-Use the D dimensions of [Srivastava et al., Table 2](https://arxiv.org/pdf/2306.14093), with the following explicit placement, illumination side and material assumptions. Lengths here are micrometres. The period along $`x`$ is 1.50. The two rectangular nitride pillars occupy [.38,.54] and [.10,.34], each .62 high, infinite in $`y`$, mounted on a .11 nitride sheet. Illuminate at normal incidence from the flat sheet side in vacuum. The added film is continuous on that planar incident face. Take nitride density $`3100\,\mathrm{kg/m^3}`$ as a design input. The areal mass is
+Reuse the widths, heights and period of [Srivastava et al., Table 2](https://arxiv.org/pdf/2306.14093), with the following explicit placement, illumination side and material assumptions. Lengths here are micrometres. The period along $`x`$ is 1.50. The two rectangular nitride pillars occupy [.38,.54] and [.10,.34], each .62 high, infinite in $`y`$, mounted on a .11 nitride sheet. Illuminate at normal incidence from the flat sheet side in vacuum. The added film is continuous on that planar incident face. Take nitride density $`3100\,\mathrm{kg/m^3}`$ as a design input. The areal mass is
 
 ```math
 \sigma_0=3100\,10^{-6}\left(.11+.62\frac{.16+.24}{1.50}\right)

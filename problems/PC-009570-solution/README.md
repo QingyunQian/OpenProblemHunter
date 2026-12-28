@@ -2,13 +2,13 @@
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-## Relative periods of the two disks and the Wilson trace on a replicated conifold
+## Prescription dependence of the Wilson-line contribution on a replicated conifold
 
-**Claim** · full solution
+**Partial result.** Ordinary Wilson composition gives a nonconstant discrepancy (11) with negative t derivative for every nonempty stack. One fixed total holonomy per connected line gives the gravitational expression by construction. Both reproduce the same one-sheet amplitudes.
 
-For ordinary composition of Wilson segments of a fixed prepared cap, the quantum-trace entropy differs from the stated fixed-source gravitational entropy. Modulo constants the difference is the positive sum of x_i q^(n/2) exp[-n(t-x_i)]/(1-q^n) over all stack positions and positive n. Its derivative is strictly negative. I give the full interval operator, including skew fusion channels and color weights. I also construct the Wilson-weighted closure with one prescribed total holonomy per connected line. Its entropy agrees exactly with the gravitational expression.
+This compares two conditional sewing prescriptions. The physical choice of cut and trace for the extended defect remains unresolved.
 
-The two prescriptions have identical one-sheet amplitudes. They use different closures on the stack, with the same E-brane quantum trace. Results concern the oriented chiral topological theory. The trace need not be positive. Rational checks compare 3,750 coefficients with their derivatives.
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9934#issuecomment-8115494673) discusses the limitation and motivates this revision.
 
 [Derivation](proof.md) · [Research log](log.md) · [Dated record](trace/session.jsonl)
 
@@ -23,3 +23,5 @@ Run `python3 -IB check.py` here with Python 3.10 or later, standard library. Com
 - [Correction to the card, challenge #7610](https://github.com/OpenRSI-Foundation/physics-commons/issues/7610)
 
 Text and data CC BY 4.0. Code Apache-2.0.
+
+[Revision in response to review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9934#issuecomment-8115494673) · [Revised argument](proof.md)

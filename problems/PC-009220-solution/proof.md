@@ -1,6 +1,10 @@
-# The half-turn, static resonances and the two boundaries of dS₃
+# A folded free-scalar mode correspondence and a mixed-commutator obstruction in dS3
 
-**Result.** There is an analytic mode dictionary for the common free scalar sector. It identifies the two *folded state spaces*, their mode algebras, the bilinear dual and the Euclidean state. I give an explicit reconstruction check all the way to the Bunch–Davies two-point function and the ordered boundary kernels. There is also a no-go result. Actual past and future extrapolate fields cannot be operators on separate commuting factors under an algebra isomorphism. The distinction is important even at points on the two equators.
+Equation (2) acts on formal finite oscillator polynomials. Equation (14) uses both patches through (5). It reproduces ordered kernels without identifying the two circle operators of Fujiki et al. (29) as images under (2). Assigning those operators to separate commuting factors would conflict with (16) if one identified them with the extrapolate fields. The heavy-weight conjugate symbols below belong to a second presentation with no established intertwiner into the original one.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9944#issuecomment-8115499905) discusses the limitation and motivates this revision.
+
+The occupation map concerns analytic oscillator labels at one weight. The reconstruction and commutator below test its limitations.
 
 Use the global case $`L=\lambda=1`$, with $`L`$ restored in the mass by
 
@@ -175,7 +179,7 @@ This equals the same invariant function in (10) at $`\gamma=\pi-iD'`$. The branc
 
 This is precisely the regular Euclidean Green function with the $`1/(4\pi\gamma)`$ short-distance singularity, continued to de Sitter. Compare [Fujiki et al. (25)–(28)](https://arxiv.org/pdf/2608.01729) with their field normalization. It gives the physical commutator by the difference of the two boundary values. Continuing through the lower thermal strip exchanges the order at $`t-2\pi i`$. For example for large positive real $`t`$, $`D\mapsto D-2\pi i`$ gives the expression with $`D\mapsto-D`$ in (10), and hence the identity holds by continuation. This is static KMS at inverse temperature $`2\pi`$. The opposite-patch contraction is the half-turn value with the opposite patch time orientation. Wick expansion now reconstructs the whole free state. This is a statement of completeness **for the analytically summed kernels**, without any assertion that quasinormal modes form an orthogonal Hilbert basis. For related quasinormal reconstructions see [Jafferis et al.](https://arxiv.org/abs/1305.5523).
 
-## 4. Which boundary operators the map gives
+## 4. Ordered boundary kernels in a separate representation
 
 There is a direct check of the descendant identification, beyond agreement of character spectra. In the exterior coordinates (1)–(6) of Fujiki et al. use
 
@@ -258,7 +262,7 @@ P_{\delta,m,p}^\dagger=iP_{\check\delta,-m,p},\qquad
 F_{\delta,m,p}^\dagger=iF_{\check\delta,-m,p},
 ```
 
-and the inverse convention with the same $`i`$ for the reverse operation. These rules preserve the CCR as an involutive anti-automorphism, including the order reversal. They relate two presentations of the real field, without adjoining an independent species. The conjugate of the right vacuum condition $`(F_N-q_iP_S)|K\rangle=0`$ is the appropriate left condition, since $`q_{\check\delta,i}=1/q_{\delta,i}^*`$ (with the same relation on the real branch). No positive mode norm is inferred. Analytically continue $`\mu`$ from imaginary to real off the poles. Starting with the other light weight amounts to using $`\mu\mapsto-\mu`$, which leaves (10) invariant. The double root $`\mu=0`$ requires a logarithmic basis and the singular oscillator formulas cannot be substituted there term by term.
+and the inverse phase convention on the reverse map. This is only a formal antilinear correspondence between distinct oscillator presentations. Even if it exchanges the appropriate vacuum relations there, it does not construct the conjugate oscillators inside (2), establish a physical adjoint of (3) and its dual or supply the missing simultaneous operator map. The double root requires a separate logarithmic basis.
 
 **Obstruction to a spacetime-local identification.** There is a check independent of the resonance sum. In real spherical harmonics write $`\Phi=\operatorname{sech}t_{\rm gl}\sum Y_{\ell m} f_{\ell m}`$. Suppress the global subscript. Then
 
@@ -306,7 +310,7 @@ This identifies the required boundary energies for a mode dictionary with the ph
 
 For $`\lambda=1/k`$ with $`k`$ a positive integer the matching untwisted module is explicit. Keep the covering one-particle modes with $`a-b=km`$, take their symmetric Fock space and use the rescaled generator $`D/k`$. Use the same restriction on the bulk side and multiply the mode functions by $`\sqrt k`$ for the reduced angular volume. The sum of the $`k`$ rotated covering two-point functions implements that projector times $`k`$ by finite Fourier summation. It is regular at the Euclidean horizon, has the original local singularity away from the fixed locus and implements (17) with precisely the half-turn (3). This projects individual scalar modes, not just total many-particle momentum. For other $`\lambda`$, (17) gives the required mode data and the obstruction for the unchanged module. Extra defect sectors or a microscopic CFT spectrum are not fixed by the two prescriptions.
 
-The global dictionary (1)–(14) and the obstruction (16) address the common free-field problem. They separate the analytic thermofield pairing, for which an explicit map exists, from a spacetime-local tensor factorization, for which even the elementary scalar commutators disagree.
+Thus (16) rules out the indicated commuting identification. A consistent image of both circle operators reproducing the two orderings in one algebra remains to be found.
 
 ## Reproduction
 

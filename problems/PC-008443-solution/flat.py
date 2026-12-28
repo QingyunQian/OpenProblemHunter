@@ -3,14 +3,15 @@
 import os,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
+import sine
 from sine import np,pi,static,r,x,y,so,project
-def flat(L,H,K,J,M,pol,rank,total):
+def flat(L,H,K,J,M,pol,rank,total,hz=.55,gap=.25):
     k,q=np.meshgrid((np.arange(K)+.5)*2*pi/L,np.arange(-J,J+1)*2*pi/H)
     k=k.ravel()[rank::total]
     q=q.ravel()[rank::total]
-    ham=np.stack([static(i)+j*j*r+so*j*(r@x) for i,j in zip(k,q)])
+    ham=np.stack([static(i, hz) + (gap - sine.gap) * sine.pair+j*j*r+so*j*(r@x) for i,j in zip(k,q)])
     d,V=np.linalg.eigh(ham)
-    assert abs(d).min()>.195
+    assert abs(d).min()>1.e-10 and np.all(d[:,1]<0) and np.all(d[:,2]>0)
     u=V[:,:,:2].reshape(-1,2,2,2).copy()
     a,b=[(1,0),(2**-.5,2**-.5),(2**-.5,-2**-.5)][pol]
     D=1/(2-2**(1/3))
@@ -35,15 +36,15 @@ def flat(L,H,K,J,M,pol,rank,total):
             # Pauli coefficients in the spin x eigenbasis
             Z=so*tau*Y
             S=so*tau*X
-            norm=np.sqrt(.55**2+S*S+Z*Z)
+            norm=np.sqrt(hz**2+S*S+Z*Z)
             P=np.exp(-1j*dt*tau*(X*X+Y*Y-.1))
             A=P*np.cos(dt*norm)
             B=-1j*P*np.sin(dt*norm)/norm
-            c,g=np.cos(.125*dt),-1j*np.sin(.125*dt)
+            c,g=np.cos(.5*gap*dt),-1j*np.sin(.5*gap*dt)
             u=c*u+g*u[:,::-1]
             v0,v1=u[:,:,0].copy(),u[:,:,1].copy()
-            u[:,:,0]=(A+B*Z)[:,:,None]*v0+(B*(.55-1j*S))[:,:,None]*v1
-            u[:,:,1]=(A-B*Z)[:,:,None]*v1+(B*(.55+1j*S))[:,:,None]*v0
+            u[:,:,0]=(A+B*Z)[:,:,None]*v0+(B*(hz-1j*S))[:,:,None]*v1
+            u[:,:,1]=(A-B*Z)[:,:,None]*v1+(B*(hz+1j*S))[:,:,None]*v0
             u=c*u+g*u[:,::-1]
     assert np.max(abs(np.sum(abs(u)**2,axis=(1,2))-1))<1e-10
     return 2*project(np.array(out))/(L*H)

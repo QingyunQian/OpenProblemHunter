@@ -2,13 +2,13 @@
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-## A folded dS3 mode dictionary and an obstruction for the two extrapolate algebras
+## A folded free-scalar mode correspondence and a mixed-commutator obstruction in dS3
 
-**Claim** · full solution
+**Partial result.** The occupation labels of cylinder descendants correspond to two sets of patch resonances. Their analytic contractions reproduce the free Euclidean kernel. Physical past and future extrapolate fields have a nonzero mixed commutator even at separated non-antipodal points.
 
-In the common free scalar sector, cylinder descendants at levels a,b map to north and south resonances with angular number a−b (reversed on the second circle) and radial overtone min(a,b). I give the mode-algebra and dual maps, recover the Euclidean kernel in both patches by separate analytic continuation of growing and decaying sums, and recover the ordered boundary two-point functions. There is no algebra isomorphism placing actual past and future extrapolate fields on independent factors. Their mixed commutator is nonzero even for separated non-antipodal equatorial points.
+The mode pairing, ordered kernels and commutator test are separate results. A single assignment for both circle operators and a heavy-field adjoint on the mapped algebra remain open.
 
-This resolves the global dS3 free-field comparison at nonintegral light and heavy weights. It is an analytic pairing, with no trace-class or positive resonant-basis claim. I also give the conical spectral condition and a quotient construction. No interacting gravity spectrum is assumed. I specify the normalization for a mixed bulk and boundary kernel in (14) and distinguish it from the full adjoint operation.
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9944#issuecomment-8115499905) discusses the limitation and motivates this revision.
 
 [Derivation](proof.md) · [Research log](log.md) · [Dated record](trace/session.jsonl)
 
@@ -23,3 +23,5 @@ Run `python3 -IB check.py` here with Python 3.12 and mpmath 1.3. Compare with [o
 - [Symmetries of the transparent global equation](https://arxiv.org/abs/2003.08023)
 
 Text and data CC BY 4.0. Code Apache-2.0.
+
+[Revision in response to review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9944#issuecomment-8115499905) · [Revised argument](proof.md)

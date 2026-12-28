@@ -1,6 +1,10 @@
-# Circular-drive harmonics of a finite continuum Rashba superconductor
+# Zeeman-odd harmonic contrast at Rashba strip walls with and without superconductivity
 
-For a specified finite cylinder with two hard walls and a rigid induced gap, the equal-fluence circular yields are **below one percent** of $`x`$-linear for harmonics 3 and 5. For positive Zeeman field the counterclockwise drive is brighter than the clockwise drive. Reversing the field reverses both the edge propagation and the yield ordering. Most of the **absolute difference** in this example arises on introducing the walls relative to a matched finite torus. The contribution of the initially occupied in-gap states alone is quite different, as shown below. This is a calibrated correlation with direction, without a general sign rule.
+The final section gives new normal and trivial controls on the strip and torus. The earlier coarse-grid enhancement and bulk-dominance claims remain withdrawn.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9824#issuecomment-8119218874) identified the normal-state contrast and requested the matched controls reproduced below.
+
+For a specified finite cylinder with two hard walls and a rigid induced gap, the equal-fluence circular yields are **below one percent** of $`x`$-linear for harmonics 3 and 5. For positive Zeeman field the counterclockwise drive is brighter than the clockwise drive. Reversing the field reverses both the edge propagation and the yield ordering. Most of the **absolute difference** in this example arises on introducing the walls relative to a matched finite torus. The contribution of the initially occupied in-gap states alone is quite different, as shown below. The sign is shared by normal and trivial controls and does not by itself read out edge propagation.
 
 I withdraw the previous inference of bulk dominance and peak-field enhancement from the coarse square lattice. The fixed-parameter spacing test below reproduces the problem with that inference. The main comparison now uses the continuum Hamiltonian directly.
 
@@ -121,6 +125,23 @@ Thus at width 20 roughly **91% and 99%** of the differences are the wall effect 
 Separately [paired.py](paired.py) sums the current of the occupied initial states $`-.195<E<0`$ at **both** momentum signs. It uses the corresponding positive-energy columns at positive momentum to compute the negative momentum part by particle-hole conjugation. There are twelve such occupied states at the standard length. Delete their complex amplitude from the full response before squaring, retaining the original reference. For width 20 and $`n=72`$, the resulting differences are $`2.082\cdot10^{-10},2.907\cdot10^{-14}`$. The effects of including the selected columns are therefore **negative**, about $`-1.71\cdot10^{-11},-2.34\cdot10^{-15}`$, even though their separate contrasts are positive. At $`n=56`$ changing the cutoff from .195 to .14 gives six states, and changes the fifth effect from $`-1.42\cdot10^{-15}`$ to $`+4.77\cdot10^{-15}`$. It is not a protected contribution.
 
 This last test is a current decomposition in the fixed Hamiltonian. It neither defines an independent radiation source nor switches off dynamical coupling to the edge. The opening subtraction includes boundary modification of extended states, changes of transverse quantization and interference. It is an operational edge effect and cannot be interpreted as a percentage radiated by Majoranas. Neither the choice of drive nor the sign calibration is universal. The convergence tests are numerical, especially for the weak fifth harmonic.
+
+## Normal-state and trivial superconducting controls
+
+Keep the equal-fluence pulse and width 20, with $L=48$, $K=48$ positive longitudinal modes, 144 steps per cycle, 44 strip sine modes and torus $J_y=22$. Change the gap and Zeeman field in both the initial negative-energy projector and the time propagator. Use [control.py](control.py) with the supplied sine and flat modules and one BLAS thread. [Raw output](control.txt) includes the individual yields and the strip-minus-torus contrast.
+
+|B|gap|harmonic|strip plus/minus|strip difference|torus difference|
+|--:|--:|--:|--:|--:|--:|
+|.55|0|3|3.76|2.613e−10|4.36e−13|
+|.55|0|5|6.75|6.106e−14|1.09e−19|
+|.55|.25|3|4.15|2.023e−10|1.77e−11|
+|.55|.25|5|7.25|3.485e−14|2.25e−16|
+|.10|0|3|1.58|1.981e−11|6.38e−13|
+|.10|0|5|1.89|1.448e−14|3.48e−21|
+|.10|.25|3|1.30|7.524e−12|2.05e−12|
+|.10|.25|5|1.51|1.557e−15|4.31e−17|
+
+The positive ordering is present in all four models. In particular the normal high-field case has a larger absolute difference at both harmonics and its third-harmonic contrast again comes almost entirely from the wall subtraction. At B = .10 with a finite gap the bulk is topologically trivial by the closing condition above. The observable is odd under Zeeman reversal, which also reverses the chiral branch when it exists. Neither its sign nor wall sensitivity alone identifies Majorana propagation. The controls are matched finite-cutoff comparisons. The small fifth-harmonic signals and near-zero torus differences should not be given high relative precision.
 
 ## Contributor
 

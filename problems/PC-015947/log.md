@@ -9,3 +9,9 @@ No previous Commons solution located. This is a numerical model family, distinct
 Finite annulus with a specified optical port. The conservative window requires negative interior absorption and counter-rotation contrast. The grid is finite. The fit tests coherent transfer, which cannot separately identify squeezing and attenuation.
 
 [Discovery](trace/discovery.md) · [Selected tool inputs](trace/events.jsonl).
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/10420#issuecomment-8120997108). This is a finite port-and-box response only. Open vortex scattering amplitudes, outgoing resonances and validation of individual cascade elements remain open.
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.

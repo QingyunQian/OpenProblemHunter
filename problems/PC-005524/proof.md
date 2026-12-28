@@ -1,4 +1,8 @@
-# Frequency and local stress in performance bounds, with a tight inverse-stiffness certificate
+# Certified stress and frequency bounds for determinate and parallel load paths
+
+The general moment construction establishes containment only. A solid static witness plus a positive multiple of the tip projector in the displacement second moments leaves every first-moment test unchanged up to the trace cap. The review gives feasible objective values at least 213, 2854, 43690 and 691000 versus the physical bound 16 on the original mesh. The zero stress-only gaps on that mesh come from the box algebra alone.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9780#issuecomment-8113066780) identified the unconstrained displacement moments and requested a statically indeterminate benchmark.
 
 ## General finite-element containment
 
@@ -47,7 +51,7 @@ Each function is concave. At any positive $s_i^0$ take its tangent and maximize 
 
 For the primal, round areas to multiples of $10^{-8}$, with a small trial adjustment toward solid if needed. Positive leading minors of $dD^T\operatorname{diag}(\theta)D-\operatorname{diag}(4+\theta)$ certify the strict frequency test after integer scaling. The tridiagonal determinant recursion uses two prior minors. The witness value is computed as a rational. Both upper and lower checks are independent of the accuracy of the floating proposals.
 
-## Cost and gaps
+## Cost and gaps on the original determinate mesh
 
 The [deterministic run](trace/check.txt) reports both methods. Here are relative gaps $U/L-1$ in the inverse SDP (dimensionless, not percent), and sample CPU milliseconds for the frequency-only inverse run. Feasibility includes the primal objective. Proposal time is shared by witness and bound. The [timing log](trace/timing.txt) also includes the secant and stress cases. Times are illustrative single-process measurements before adding the final rational gap assertion.
 
@@ -59,3 +63,26 @@ The [deterministic run](trace/check.txt) reports both methods. Here are relative
 |512|6.53e-8|0|5.58e-11|18.39|3.63|10.33|
 
 At 512 elements the joint optimum is between 3.275095546 and 3.275095548. The final program rejects any frequency or joint instance with relative gap reaching $7\cdot10^{-8}$. At fixed shot count the number of recurrence and verification steps is linear, while the integer bit lengths grow. These are structured bar results, not performance claims for general meshes. In particular the bar has a genuine local stress limit but no multiaxial redistribution. The moment containment argument above applies more widely than the exact inverse formulation. Related frequency design work includes [Tyburec et al.](https://arxiv.org/abs/2405.08894).
+
+## Statically indeterminate benchmark
+
+Connect a unit-area, unit-stiffness axial member in parallel between the support and the tip of the mesh above. Give this extra member only one free node and a lumped tip mass $3/4$. Apply a total tip load of 2, and impose the same uniaxial stress limit $29/20$ on **both** paths. The added stiffness and added mass cancel in $K-(4/3)M$ at the specified threshold. Thus the frequency constraint is still exactly the inverse LMI above, while the **static** reaction split must now be solved by compatibility.
+
+Write $t=n^{-1}\sum_i s_i$. If the variable member carries force F, the fixed path carries $z_n$ and compatibility gives $z_n=Ft$. Therefore
+$$
+ F=2/(1+t),\qquad z_n=2t/(1+t),\qquad s_i\le\beta(1+t),\quad \beta=29/40 .
+$$
+The last inequalities are the variable-path stress tests. Averaging gives the fixed-path test as well. In particular the allowable stress at a given section now depends on **all** other sections. At n = 8 a member with all $s_i=2$ passes, whereas keeping the first at 2 and reducing the others to 1 fails that first stress test. Independent box bounds cannot impose this. Stress only has exact optimum $(29/20)^2=2.1025$, attained at every $s_i=29/11$. For frequency alone drop the stress tests. For both, maximize t subject to the inverse SDP and these coupled linear inequalities since $z_n^2$ increases with t.
+
+For the joint dual use the same tangents $a_i+b_i s_i$ to $f_i$ as above. If $b_i\le0$ replace $s_i$ in this tangent by 1. If $b_i>0$ replace it by $\beta(1+t)$. After averaging obtain $t\le A+C t$. If $C<1$ use $t\le A/(1-C)$ and transform monotonically to squared tip displacement. Rounding both constant and slope terms up on a rational grid is valid since $t>0$. To propose candidates only, bisect an assumed common cap on $s_i$, comparing it to $\beta(1+t)$ from the old inverse shooting construction at this cap. Independent exact checks use the actual coupled inequalities and the integer minor recurrence. No assumption on convergence of this iteration enters the certificates.
+
+Run [parallel.py](parallel.py) with Python in this folder. Its [sample transcript](parallel.txt) separates proposal, primal and dual CPU times. The stress-only analytic calculation needs no numerical solve. Rounded objective values and relative gaps follow.
+
+|n|frequency witness|frequency gap|joint witness|joint gap|joint proposal ms|primal ms|dual ms|
+|---:|---:|---:|---:|---:|---:|---:|---:|
+|8|1.93020647|5.58e−10|1.54055368|5.10e−9|20.3|.13|.48|
+|32|2.04847462|1.82e−8|1.64604160|9.90e−9|70.3|.26|1.52|
+|128|2.07356031|1.82e−8|1.67123073|7.06e−9|272|.74|5.84|
+|512|2.07964513|1.82e−8|1.67747193|3.26e−9|1091|4.42|23.61|
+
+Every joint upper bound lies strictly below both single-constraint feasible values. This example exercises reaction redistribution in a specially matched two-path structure. General multiaxial tightness is unknown.

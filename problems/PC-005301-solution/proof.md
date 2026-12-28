@@ -1,6 +1,10 @@
-# Defect selection with an independent tetratic field
+# Nematic defect selection changes with self-ordering tetratic feedback
 
-I get a strong charge imbalance and a much slower late growth of correlation lengths in both active extensions. The evidence for a plateau is over a finite time range. A small residual drift remains measurable, so these data do not establish a permanent arrest theorem.
+The new self-ordering section adds a positive growth term for H. All earlier models 0 through 3 have a = 0.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9064#issuecomment-8105194580) suggested the growth term and reported the strong-feedback change in the defect population.
+
+I get a strong charge imbalance and a much slower late growth of correlation lengths in both original weakly coupled active extensions. The evidence for a plateau is over a finite time range. A small residual drift remains measurable, so these data do not establish a permanent arrest theorem.
 
 ## Model and controls
 
@@ -71,6 +75,31 @@ The negative elementary and positive composite preference also appears here. The
 ## Growth test
 
 At $`L=192`$ the nematic lengths at $`t=160,320,640`$ are $`9.25,9.63,10.12`$ in model 1 and $`9.00,9.37,9.72`$ in model 2, versus $`13.77,17.71,21.83`$ without advection. The late polar and tetratic lengths are $`10.13,6.62`$ and $`9.62,6.52`$ for the two active extensions. Doubling the box does not double the lengths, and the main species retain finite density. This supports a finite, approximately saturated length on the measured scales. On the other hand the model-1 negative-half density decreases from 12.48 at time 160 to 9.28 at 640. A slow further evolution is compatible with the experiment. Distinguishing an exact asymptotic plateau from arbitrarily slow growth needs a longer-time criterion.
+
+## A self-ordering tetratic field
+
+Add $a(1-|H|^2)H$ to the H equation while retaining the original $0.75(P^4-H)$ term. For $a>0.75$, the homogeneous tetratic field grows from a small seed even at $P=0$. Use $v=1.35$, no kicks, $\Delta t=0.05(\Delta x)^2$ and three initial seeds 3917, 4748 and 5579 for each row. [ordered.py](ordered.py) builds [ordered.cpp](ordered.cpp) and prints [individual trajectories](ordered.txt). Run with Python and the original compiler. The table reports means at time 240. Correlation lengths use the original half-height rule, and the four nematic cluster densities are per $10^4$ area at grouping radius 3. A dash means a tetratic half-height crossing was missing in at least one trajectory.
+
+|L|mesh|a|g|P length|Q length|H length|−½|−1|+½|+1|
+|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+|64|1|0|.08|10.09|8.77|6.15|13.02|0|0|6.51|
+|64|1|2|.5|7.48|7.57|5.32|16.28|0|1.63|7.32|
+|64|1|4|1|7.08|9.03|—|15.46|0|12.21|1.63|
+|64|1|4|.08|9.29|8.76|5.30|12.21|0|.81|5.70|
+|96|1|0|.08|10.70|10.22|6.93|11.21|0|.36|5.43|
+|96|1|2|.5|11.50|10.80|7.18|9.77|0|2.89|2.89|
+|96|1|4|1|6.57|8.44|16.08|15.19|.36|13.74|1.09|
+|96|1|4|.08|10.49|9.73|5.78|11.21|0|0|5.06|
+|64|.5|0|.08|12.49|9.58|6.60|13.02|.81|3.26|5.70|
+|64|.5|2|.5|14.19|9.86|7.37|9.77|0|2.44|4.88|
+|64|.5|4|1|12.48|8.84|—|10.58|0|5.70|2.44|
+|64|.5|4|.08|14.25|10.03|6.16|12.21|0|.81|5.70|
+|96|.5|0|.08|11.43|10.10|6.51|10.85|.36|2.17|4.70|
+|96|.5|2|.5|11.39|9.79|6.93|11.57|0|2.17|4.70|
+|96|.5|4|1|9.23|7.71|18.36|15.19|.72|9.04|4.34|
+|96|.5|4|.08|11.27|9.83|6.04|11.21|0|1.09|5.06|
+
+At fixed a = 4, increasing g from .08 to 1 increases the positive-half density in all four comparisons. The drop in positive integer counts is much less pronounced on the finer L = 96 grid. This changes the interpretation of the weak-coupling selection. There is no evidence here that minority defects remain rare under strong competing order. Three seeds at finite time are insufficient for continuum or asymptotic estimates. Aster classification above refers only to the earlier weak runs.
 
 ## Reproduction
 

@@ -1,4 +1,8 @@
-# Three-control spectroscopy of a driven annular vortex
+# Finite optical-port gain and a one-pole fit in a driven annular box
+
+The frequency inequalities are imposed. All ten nonempty bands start at the first grid point above the gap and four reach the upper cut. All six empty rows have mΩ below the gap. Only the optical powers, counter-rotation comparison and signed loss inside this mask are computed. The other six nonempty upper edges reflect response tests within this finite box.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/10420#issuecomment-8120997108) reports that moving the wall to R + 41 at fixed spacing raises the maximum to 7.52, shortens the example band to 0.11–0.65 and changes median errors to about 0.56 and 0.52 rad. Moving the port to R + 9 instead lowers the 5.29 peak to about 2.7. Mesh checks below hold both locations fixed.
 
 This is a numerical answer for a finite, externally probed family. I use an optical port, so that the reflection is flux normalized even though the polaritons decay. Frequencies are relative to the pump and damping rates are amplitude half widths. [The full map](trace/check.txt) includes all 16 positive-$m$ rows. The code also solves the opposite channels.
 
@@ -26,7 +30,7 @@ Here $p$ is the unit Gaussian amplitude $\propto e^{-(r-R-7)^2/2}$ in the transf
 
 ## Measurement and bands
 
-With $b=(p,0)$, take $U=(u,v)=(\omega-M_m)^{-1}b$ and $r_m=1-0.4i b^\dagger U$. The normalized internal response has the additional drive factor $\sqrt{0.4}$. The eigenvalues $z=\omega_{\rm qnm}-i\Gamma$ are modes with no incoming drive and the port open. Use the first return value of `data` in the program to obtain the entire spectrum. The output table selects a relevant pole by complex-amplitude fitting below. The computed sectors $m=\pm2,\pm4$ have no growing pole. I do not assume stability of untested angular sectors.
+With $b=(p,0)$, take $U=(u,v)=(\omega-M_m)^{-1}b$ and $r_m=1-0.4i b^\dagger U$. The normalized internal response has the additional drive factor $\sqrt{0.4}$. The eigenvalues are poles of the finite box with its coupler and no incoming drive. The port amplitude is not an asymptotic incoming-to-outgoing flow amplitude. Use the first return value of `data` in the program to obtain the entire spectrum. The output table selects a relevant pole by complex-amplitude fitting below. The computed sectors $m=\pm2,\pm4$ have no growing pole. I do not assume stability of untested angular sectors.
 
 The signed balance, obtained by multiplying the resolvent equation by the BdG metric, is
 $$
@@ -34,7 +38,7 @@ $$
 $$
 For each positive $m$ I report both the raw gain set and a conservative rotation-selected band. For the latter require $g_{\rm gap}<\omega<m\Omega$, $|r_m|^2>\max(1,|r_{-m}|^2)$ and negative integrated signed loss inside $R$. This last criterion directly tests net removal of negative norm in the interior. Optical idler production alone can give gain without it. The selected band is an operational superradiance diagnostic, not a decomposition into unique microscopic sources. Frequencies sample 0.01 through 1.50 in steps of 0.01, inclusive. Dashes mean empty on the grid. No interpolation across unresolved narrow features is implied.
 
-## Cascade test
+## One-pole coherent transfer test
 
 Test the coherent transfer of a Gaussian two-mode amplifier with vacuum idler, a passive split and $m$-dependent rotation/recombination, a single light-ring resonance represented by a damped mode, and greybody attenuation. In particular the prompt and filtered amplitudes can be modeled as
 $$

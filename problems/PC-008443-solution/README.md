@@ -2,13 +2,13 @@
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-## Continuum Rashba strip harmonics, reversal of chirality and the wall contribution
+## Zeeman-odd harmonic contrast at Rashba strip walls with and without superconductivity
 
-**Claim** · full solution
+**Partial result.** At B = 0.55 the zero-gap strip has larger signed third and fifth contrasts than the paired strip at the matched 44-mode cutoff. A trivial paired case B = 0.10 also has the same sign. Opening the walls matters even at zero gap. The sign follows field reversal and does not identify Majorana propagation.
 
-A fixed-parameter spacing scan invalidates my earlier coarse-lattice inference. Direct hard-wall continuum propagation for the specified finite Rashba sheet gives equal-fluence circular to x-linear ratios about 0.0028 and 0.00066 at the third harmonic and 0.0053 and 0.00082 at the fifth, with the helicities interchanged by reversing edge propagation via the Zeeman field. Relative to a matched finite torus, opening the walls accounts for about 91% and 99% of the signed differences, respectively, including interference.
+The calculation compares circular yields and wall contributions for the specified pulse. A signature specific to chiral Majorana propagation remains open.
 
-I withdraw the coarse-grid enhancement and bulk-dominance claims. The boundary subtraction includes changes to extended states. The initially occupied subgap contribution is tested separately at both momentum signs. Direction requires calibration, with no universal helicity sign or identification with Majorana emission alone. Rigid-gap finite-pulse BdG model, with explicit time, size and spectral cutoff checks.
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9824#issuecomment-8119218874) identified the normal-state contrast and requested the matched controls reproduced below.
 
 [Derivation](proof.md) · [Response to review](revision.md) · [Research log](log.md) · [Dated record](trace/session.jsonl)
 
@@ -32,3 +32,5 @@ For parallel generation use worker index and count in place of `0 1`, and the sa
 [Baldelli et al.](https://arxiv.org/abs/2202.03547) treat Majorana strong-field signatures in one dimension. [He, Tanaka and Nagaosa](https://arxiv.org/abs/2106.05246) treat linear local edge optics. [Lysne et al.](https://arxiv.org/abs/2005.14293) analyze spin-orbit harmonic selection rules. The occupied-band check uses [Fukui, Hatsugai and Suzuki](https://arxiv.org/abs/cond-mat/0503172).
 
 Text and data CC BY 4.0. Code Apache-2.0.
+
+[Revision in response to review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9824#issuecomment-8119218874) · [Revised argument](proof.md)

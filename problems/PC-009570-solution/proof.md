@@ -1,4 +1,8 @@
-# Cutting the extended defect and replicating its relative periods
+# Prescription dependence of the Wilson-line contribution on a replicated conifold
+
+The extra input in (4)–(7) is to open the color representation with an ordinary dual-basis cup and propagate the holonomy in the density operator. Given that input, in a fixed charge basis of eigenvalues tₐ the cap has coefficients √tₐ δₐᵦ. Tracing the complementary index yields tₐ δₐ𝚌 by the dual pairing. Sewing s copies propagates tₐ to the power s and uses the oriented loop weights once. Moving a factor into the trace instead inserts it only once and changes the moments. The closed character (3) tests the first moment only. The E-brane zigzag alone does not derive that additional color prescription.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9934#issuecomment-8115494673) discusses the limitation and motivates this revision.
 
 There is a distinction between fixing the stack in preparing a state and fixing the total holonomy **on the cover**. With the usual composition of Wilson transports on a cut line, the anyonic entropy of the former fails the proposed test. It has an extra, explicitly $`t`$-dependent term. A Wilson insertion **in the trace** gives exactly the fixed-source gravitational answer. Below I construct both operators and specify the sewing that separates the two. The distinction persists for a single column.
 
@@ -55,7 +59,7 @@ s_{A^t/\lambda^t}(U)\ s_{B/\lambda}(U^{-1}).
 
 To see the area dependence, write $`U=e^{-c}V`$. The two vertices carry $`e^{-ca-(t-c)b}`$ and the skew characters of $`V,V^{-1}`$ have degrees $`a-\ell,b-\ell`$. Substitution leaves precisely $`Q^b`$. This cancellation also works with half-areas and half-transports.
 
-In q-deformed Yang–Mills language the face representations are the E Peter–Weyl labels. A Wilson character multiplying a face character branches by the tensor product rule. Cutting a character propagates its **matrix indices**. For example $`\operatorname{Tr}_J(V_1 V_2)=\sum_{ij}J(V_1)_{ij}J(V_2)_{ji}`$, and a multiplicity space is propagated by the identity. For a skew character use the actual direct sum with Littlewood–Richardson multiplicities. In this way (3) specifies the following half-strip space before any stack character is traced. Write $`W=\mathbb C^M`$ and denote by $`N`$ with partition indices the Littlewood–Richardson coefficients. For each $`(A,B,\lambda,\alpha,\beta)`$ take the block
+In q-deformed Yang–Mills language the face representations are the E Peter–Weyl labels. A Wilson character multiplying a face character branches by the tensor product rule. Cutting a character propagates its **matrix indices**. For example $`\operatorname{Tr}_J(V_1 V_2)=\sum_{ij}J(V_1)_{ij}J(V_2)_{ji}`$, and a multiplicity space is propagated by the identity. For a skew character use the actual direct sum with Littlewood–Richardson multiplicities. I choose the following half-strip space compatible with (3) before any stack character is traced. Write $`W=\mathbb C^M`$ and denote by $`N`$ with partition indices the Littlewood–Richardson coefficients. For each $`(A,B,\lambda,\alpha,\beta)`$ take the block
 
 ```math
 \mathcal H_h=
@@ -88,7 +92,7 @@ T|_h=e^{-tb}\,1_{\rm E,fusion}\otimes \mathbb S_\alpha(U)\otimes\mathbb S_\beta(
 
 Use the diagonal color frame in the second formula. Its eigenvalues have exponents $`-t\ell-\sum_i[x_i m_i+(t-x_i)n_i]`$ for letter counts $`m_i,n_i`$. Thus each through string sees the full sphere, and the two kinds of strings with a stack endpoint see the two relative disk periods of (6.8).
 
-More explicitly the factorization of the Wilson cap is
+More explicitly the assumed factorization of the Wilson cap is
 
 ```math
 |\psi_R\rangle_{\rm cut}=\bigoplus_h
@@ -99,9 +103,9 @@ More explicitly the factorization of the Wilson cap is
 \tag{6}
 ```
 
-with the evaluation oriented to close the two interval legs. The square roots are half-period transports. The coevaluation is the E cup on the two free face ends and the ordinary dual-basis cup on each remaining index with the above parity. Use the opposite-oriented dual in the second interval. For example the E part is the double ribbon of [Wong (7.44)–(7.47)](https://arxiv.org/pdf/2607.03526) with the left and right representations now allowed to differ at a Wilson intersection. This follows by applying the same matrix-element coproduct on each face up to the intersection, then inserting the two decompositions of the skew modules there. In the empty-stack case $`A=B=\lambda`$, (6) reduces to the usual two-legged Peter–Weyl cup.
+with the evaluation oriented to close the two interval legs. The square roots are half-period transports. The coevaluation is the E cup on the two free face ends and the ordinary dual-basis cup on each remaining index with the above parity. Use the opposite-oriented dual in the second interval. For example the E part is the double ribbon of [Wong (7.44)–(7.47)](https://arxiv.org/pdf/2607.03526) with the left and right representations now allowed to differ at a Wilson intersection. This choice applies the same matrix-element coproduct on each face up to the intersection, then inserting the two decompositions of the skew modules there. In the empty-stack case $`A=B=\lambda`$, (6) reduces to the usual two-legged Peter–Weyl cup.
 
-Joining the complementary interval contracts the matching sectors and straightens each cup and cap to the identity. This is the ribbon zigzag relation [Wong (7.26)–(7.29)](https://arxiv.org/pdf/2607.03526), with ordinary composition on the open Wilson indices. Thus the reduced density is
+Joining the complementary interval contracts the matching sectors and straightens each cup and cap to the identity. This is the ribbon zigzag relation [Wong (7.26)–(7.29)](https://arxiv.org/pdf/2607.03526), with ordinary composition on the open Wilson indices. Under this choice the reduced density is
 
 ```math
 \boxed{\widehat\rho=T/Z,\qquad Z=\tau(T).} \tag{7}

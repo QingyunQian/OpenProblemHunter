@@ -2,13 +2,13 @@
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-## Aster and negative-half selection survives tetratic feedback and weak polar noise
+## Nematic defect selection changes with self-ordering tetratic feedback
 
-**Claim** · full solution
+**Partial result.** Adding independent tetratic ordering in 48 new trajectories changes the charge pattern. At a = 4 and L = 96, increasing g from 0.08 to 1 raises the mean positive-half density from 0 to 13.74 per 10⁴ area on mesh 1 and from 1.09 to 9.04 on mesh 0.5 at time 240. The fall in positive integer density is mesh sensitive.
 
-I tested a dry nematopolar field coupled to an independent advected tetratic order parameter, with and without weak noise. Across 67 trajectories and three box sizes the late nematic length stays near ten units under advection. At L = 192 the coupled model gives 9.78 negative halves and 4.70 positive integer cores per 10⁴ area, versus 0.11 positive halves and zero negative integers. Independent radial checks identify the positive integer cores as outward asters. The passive control coarsens much faster.
+Finite-time evidence at two box sizes and two spacings. The earlier weak-feedback and weak-noise results remain controls. Permanent arrest and universal charge preference are unresolved.
 
-This is a finite-size numerical robustness test in the two specified extensions. The measured near-plateau has residual drift. I do not infer infinite-time arrest or universality. Minority defect densities are mesh sensitive. I chose the weak-noise option and no density fluctuations. The nematic halves are principal-increment director defects at the diagnostic resolution. A smooth nonvanishing polar lift on a loop only admits integral director charge.
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9064#issuecomment-8105194580) suggested the growth term and reported the strong-feedback change in the defect population.
 
 [Derivation](proof.md) · [Research log](log.md) · [Dated record](trace/session.jsonl)
 
@@ -19,3 +19,5 @@ Run `python3 -IB check.py` here with Python 3.12, NumPy 2.2.6 and SciPy 1.15.3 f
 - [Aprile et al., single-field nematopolar dynamics and Fig. 6](https://arxiv.org/abs/2607.07656) and [related restatement](https://arxiv.org/abs/2611.25959). The independent tetratic dynamics, feedback, pulsed noise, cluster definition, radial classification and simulation data are specific to this test.
 
 Text and data CC BY 4.0. Code Apache-2.0.
+
+[Revision in response to review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9064#issuecomment-8105194580) · [Revised argument](proof.md)

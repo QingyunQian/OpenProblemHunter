@@ -18,8 +18,9 @@ y=-np.kron(em,sy)
 z=np.kron(em,sx)
 pair=np.kron(sx,em)
 so=.90
+gap=.25
 def static(k,h=.55):
-    return (k*k-.1)*r-so*k*(r@y)+h*z+.25*pair
+    return (k*k-.1)*r-so*k*(r@y)+h*z+gap*pair
 def operators(n,H):
     j=np.arange(1,n+1)
     i=j[:,None]
