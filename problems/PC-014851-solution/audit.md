@@ -7,6 +7,15 @@
 * The obstruction to smooth-shift covariance uses integrable first moments only. The separate existence example has all smeared moments and its contact terms are free. The compound Poisson construction prescribes cumulants off the diagonals, where a repeated use of the same slot vanishes. The order-$`j`$ bound uses a fixed derivative order per slot, so control of the marks does not assume any fixed rate of growth of the derivatives of an arbitrary smooth test.
 * The field singularity argument is independent of both interpretations of the vertex question. It treats the Euclidean Dirichlet model with compact interior activity, using the law obtained by the scale decomposition in the proof. It gives no equivalence theorem between different regularization schemes.
 
+## Checks of the recovery statistic
+
+* In (B) the factor $`1/2`$ is from $`\cosh`$ and the power $`a_s`$ incorporates the Jacobian $`e^{-2s}`$ in two spatial dimensions. The profile and test can have independent signs.
+* The upper comparison for event probabilities in (C) only needs an exponential estimate in one direction. It follows by conditioning at finite cutoff and taking that cutoff to infinity for each fixed $`s`$. No convergence rate of the renormalized partition function is used.
+* With $`\alpha>p/4`$ the window slope $`v>0`$ can be chosen so the Gaussian concentration exponent $`2(\alpha-(p-2)v)`$ is strictly greater than $`p/2`$. The other two errors have summable bounds because $`4-p>0`$ and $`1-\alpha>0`$. The low-time conditional average is computed under the free law, then bounded in mean under the interacting law.
+* Formula (H) concerns the stopped field. To use only the terminal field, (A) takes the conditional mean and separately controls the fluctuations. The heat mean has covariance multiplier $`k_j e^{-2\tau\lambda_j}`$ under the free law, so the Wick variance is $`K_{s'}`$, not $`K_s`$.
+* The kernel with a spatial cutoff is supported in the given open observation set. Its error estimate uses just the uniform second moment bound on linear smears, with no comparison of the full field laws by a density.
+* A fixed countable list of tests determines the reconstruction. For each activity there is a full probability set on which all its limits hold. No common probability measure dominating the different activities is needed.
+
 ## Contributor
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver

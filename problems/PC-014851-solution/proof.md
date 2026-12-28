@@ -1,5 +1,7 @@
 # The terminal field is singular
 
+The [local recovery theorem](recovery.md) strengthens field singularity to reconstruction of the signed activity from a single terminal sample. It uses the estimates of Sections 1–4 below.
+
 ## 1. Statements and normalization
 
 The answer to the outstanding density question is **no**, for every nonzero real smooth compactly supported activity, including signed activity. I prove mutual singularity on the space of distributions on $`D`$. It matters here which space one uses. A divergence of partition functions, or even singularity on the space of scale paths, would not suffice.
