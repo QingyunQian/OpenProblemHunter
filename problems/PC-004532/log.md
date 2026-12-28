@@ -9,3 +9,9 @@ No earlier solution of this problem located. Intraband enhancement and interband
 The bound concerns the norm of response coefficients in a fixed channel convention. It cannot identify a unique channel fraction from a total yield. The examples test the mechanisms and do not assign channel fractions to particular compounds.
 
 [Discovery](trace/discovery.md) · [Selected tool inputs](trace/events.jsonl).
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/10342#issuecomment-8120199801). The flat two-level control uses the bare gap Hamiltonian for the blocks, excluding the drive dipole. The classification changes in a drive-dependent eigenbasis.
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.

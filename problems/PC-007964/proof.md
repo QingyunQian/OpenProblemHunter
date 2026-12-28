@@ -1,4 +1,6 @@
-# Marked loss in an interacting field with nonstandard record carriers
+# An interacting marked-loss instrument with an invariant vacuum in one spatial dimension
+
+For n same-sign carriers the static source J lowers the minimum field energy by half the quadratic form of the inverse of −∂ₓ² + m² on J. Its kernel is exp(−m|x−y|)/(2m). Localize all carriers inside an interval of length ε and use a coherent displacement for their mean source. The energy is at most Mn − g²n² exp(−mε)/(4m), with no carrier gradient cost. Even fixed ε suffices to see the instability. No hard core is imposed here.
 
 This is a restricted construction in $1+1$ Minkowski dimensions. It retains relativistic scalar propagation, a genuine operator-valued source, a common field vacuum and arbitrary finite particle number. The nonstandard sector is essential. It models a medium of immobile record excitations, not relativistic electrons. I do not infer a solution for realistic $3+1$ dimensional matter.
 
@@ -31,7 +33,7 @@ Consider alternatives each with $n$ excitations and disjoint spacetime/mark supp
 
 ## Energy control
 
-The common vacuum is invariant, with no flashes. No energy cost arises from sharpening a destroyed carrier's position since its generator has no spatial derivatives. For a line segment the free scalar contribution from vacuum satisfies
+The common vacuum is invariant under evolution and has no flashes. It fails to be a ground state on the full space. No energy cost arises from sharpening a destroyed carrier's position since its generator has no spatial derivatives. For a line segment the free scalar contribution from vacuum satisfies
 $$
 \int \omega_k|\alpha_j|^2dk\le{g^2\over\pi}\int {dk\over k^2+m^2}={g^2\over m}.
 $$

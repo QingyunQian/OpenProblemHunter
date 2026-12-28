@@ -8,3 +8,9 @@ After reading the finite verifier and review, I replaced permutation routing by 
 * If $\Delta=k-1$ the conclusion reduces to a linear-in-T depth bound. This check excludes an accidental claim of an all-to-all obstruction.
 
 [Recorded events](trace/events.jsonl) · [Proof](proof.md) · [References](README.md)
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/10736#issuecomment-8137959710). Finite-menu encoded-channel gadgets with specified interfaces and log B = O(k). The bound applies to the entire available hardware graph.
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.

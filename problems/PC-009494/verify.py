@@ -19,3 +19,7 @@ def compare(tag,v,s):
 D=compare('fixed',[x/20-11/720 for x in [.438,.462,.524]],[x/20 for x in [.001,.005,.008]])
 U=compare('unfixed',[7*x/1440 for x in [1.34,1.55,2.15]],[7*x/1440 for x in [.09,.27,.27]])
 if not (D>1 and U<1):raise RuntimeError('sensitivity')
+
+# Vary one input at a time, without reinterpreting this as an inferred uncertainty.
+illustration=compare('cube sensitivity',[x/20-11/720 for x in [.438,.462,.524]],[x/20 for x in [.0056,.005,.008]])
+assert .98<illustration<1.02

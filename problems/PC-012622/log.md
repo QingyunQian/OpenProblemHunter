@@ -9,3 +9,9 @@
 The theorem uses fixed D and long histories, an allowed regime. It does not exclude additional spatial locality or redundancy criteria or describe every simultaneous D,L scaling.
 
 [Discovery](trace/discovery.md) · [Selected tool inputs](trace/events.jsonl).
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/10338#issuecomment-8120051023). The proof takes length to infinity first. It does not address a joint limit with concentrated frequency weights and a recordable rare tail.
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.

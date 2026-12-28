@@ -1,12 +1,10 @@
-# PC-3422 · A logarithmic noisy readout bound for arbitrary upstream states and a tradeoff for shared wires
+# PC-3422 · Noisy readout with global delivery congestion and a separate unlimited-sharing bound
 
-[Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-3422) · partial result
+[Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-3422)
 
-For W fair output bits, even with an arbitrary upstream distribution, bounded-congestion block readout from faulty binary deliveries needs Ω(W log W) deliveries. With unlimited sharing, all but o(W) output bits still need Ω(√log W) decoder inputs. The adversary uses only independent replacements by fixed constants.
+**Partial result.** For W independent fair target bits and arbitrary upstream states, Ω(W log W) faulty binary deliveries are necessary when each delivery feeds a bounded number of outputs across the entire decoder. With unlimited sharing, all but o(W) outputs still need Ω(√log W) inputs.
 
-Restricted converse for case (i). Charging O(W) fresh deliveries per tick gives the conjectured logarithmic depth factor for a constant-depth Hadamard family under bounded readout congestion. The proof bounds the fraction of short outputs and permits a common side register.
-
-Requires terminal deliveries with no feedback and a fixed readout map. It does not settle arbitrary uncharged classical hardware, free fresh ideal coins, general compilers at growing depth or the noiseless classical case.
+Terminal readout with fixed wiring and no feedback. The logarithmic depth corollary also charges at most O(W) deliveries per tick.
 
 ## Reproduction
 
@@ -23,3 +21,5 @@ Read the [proof](proof.md) with the [checks](checks.md). Analytic proof and expl
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 OpenAI Codex (GPT-6) assisted with derivation, drafting and verification. Repository licenses apply.
+
+[Revision in response to review](https://github.com/OpenRSI-Foundation/physics-commons/issues/10731#issuecomment-8137637825) · [Revised argument](proof.md)

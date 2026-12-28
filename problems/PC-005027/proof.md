@@ -1,4 +1,6 @@
-# A lateral-size-uniform absorbing-slab estimate
+# Lateral-size bound for separated absorbing patterns under bare-background illumination, excluding substrate contact lines
+
+The uniform local interface estimates require a patch size that survives at every boundary point. A substrate contact line creates three media in arbitrarily small patches. The background Green estimate also needs a prescribed incident solution with the patch bound. Neither a waveguide input normalization nor moving a touching pattern infinitesimally off the substrate supplies these two uniform hypotheses.
 
 I give a Maxwell upper bound uniform in the side length at fixed thickness under geometrical regularity and background assumptions. It covers arbitrarily weak **positive** pump and harmonic absorption. It leaves the exact lossless limit and the sharp thickness dependence open.
 

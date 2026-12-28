@@ -1,14 +1,12 @@
-# PC-12622 · Sharp count-window record limit and a failure of frequency selection by recoherence
+# PC-12622 · Coherent count windows and exact-count obstruction at fixed finite dimension
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-12622) · [Derivation](proof.md) · [Work log](log.md) · [Selected research record](trace/README.md)
 
-At fixed finite dimension and generic Haar step, coherent count histories in a macroscopic frequency bin asymptotically equal orthogonal projections of the actual unmeasured state. Bins a fixed distance from the stipulated mean can pass this test. At exact resolution even an expanding central list cannot be uniformly recorded.
+**Partial result.** For fixed finite D and a generic Haar step, long coherent histories in macroscopic frequency bins have a projection limit. Some off-center bins pass the test at that D. Their distance from the mean depends on D. No small Born weight is established.
 
-Negative answer for selection by orthogonal recordability alone. I prove an operator-norm sharp cutoff theorem for a complete partition of counts and a complementary obstruction for exact counts. No overlap-to-probability postulate is used.
-
-The theorem uses fixed D and long histories, an allowed regime. It does not exclude additional spatial locality or redundancy criteria or describe every simultaneous D,L scaling.
+The proof takes length to infinity first. It does not address a joint limit with concentrated frequency weights and a recordable rare tail.
 
 ## Reproduction
 
@@ -19,3 +17,5 @@ Python and NumPy for finite coefficient recursions.
 ## References
 
 [Strasberg et al., records](https://arxiv.org/abs/2601.19703), [Grimmett, Janson and Scudo, quantum-walk weak limits](https://arxiv.org/abs/quant-ph/0309135), [challenge #9409](https://github.com/OpenRSI-Foundation/physics-commons/issues/9409).
+
+[Revision in response to review](https://github.com/OpenRSI-Foundation/physics-commons/issues/10338#issuecomment-8120051023) · [Revised argument](proof.md)

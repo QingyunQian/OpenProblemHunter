@@ -1,4 +1,6 @@
-# Bare decoding in the low-energy tail of a perturbed welded memory
+# Bare logical band protection and conditional thermal drift for Gibbs-preserving baths
+
+The band statement uses no bath. Section 5 item 2 assumes a semigroup preserving the perturbed Gibbs state and contractive in its symmetric KMS norm, as for KMS detailed balance with a commuting Hamiltonian part. I do not infer either condition from range or norm bounds. Independent site flips can violate Gibbs preservation even without perturbations.
 
 ## Result and conventions
 
@@ -71,7 +73,7 @@ Here are two precise dynamics consequences. Set $\mathcal G=i[H,\cdot]+\mathcal 
 $$
  \|F_t-O\|_s^2\le 2t\|[H,O]\|_s+\sqrt{2t\mathcal E(O)}.
 $$
-2. For genuinely local GKLS jumps $A$ of bounded range with polynomial sum of squared norms, the summand $A^\dagger O A-\{A^\dagger A,O\}/2$ annihilates $1-B_D$ by the invariant-subspace argument, and is Hermitian. Thus its KMS norm is at most $2\|A\|^2\sqrt{\operatorname{Tr}\rho B_D}$. KMS contraction and integration give $\|F_t-O\|_s\le t e^{-\Omega(w)}$. This case allows additional bounded local coherent terms if contraction is retained.
+2. Assume the evolution preserves the Gibbs state of H including its perturbation and contracts the associated symmetric KMS norm. For genuinely local GKLS jumps $A$ of bounded range with polynomial sum of squared norms, the summand $A^\dagger O A-\{A^\dagger A,O\}/2$ annihilates $1-B_D$ by the invariant-subspace argument, and is Hermitian. Thus its KMS norm is at most $2\|A\|^2\sqrt{\operatorname{Tr}\rho B_D}$. KMS contraction and integration give $\|F_t-O\|_s\le t e^{-\Omega(w)}$. Any added local coherent terms must preserve both conditions and obey the same summed commutator control. No construction for a generic noncommuting perturbation is claimed.
 
 Both estimates give exponentially long small drift in $w$. Frequency projections of local couplings for a noncommuting Hamiltonian need not be local jumps. I do not assert the comparison for all such projections or positivity of arbitrary pre-Dirichlet evolutions.
 

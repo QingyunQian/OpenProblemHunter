@@ -1,6 +1,8 @@
-# Exact-count obstruction and a sharp interval limit for coherent records
+# Coherent count windows and exact-count obstruction at fixed finite dimension
 
-**Negative answer to selection by recordability alone.** I use two geometric tests. For the entire list of individual counts demand the correct orthogonal record for every nonzero normalized history, with a uniform vector-norm tolerance less than one. This cannot even cover a growing central window at fixed dimension. For macroscopic frequency intervals, demand the stronger dynamical identity that projection of the actual unmeasured state recovers the coherent history in each bin with vanishing error. For almost every Haar step in any fixed dimension with both sectors nonempty, there are bins a fixed distance from the mean frequency that pass this test. One can demand the identity in operator norm, uniformly over initial states. No conversion of overlaps to success probabilities is involved.
+At fixed D the limiting distribution need not concentrate at the stipulated mean. The record criterion alone in this limit therefore cannot be used to answer the low-weight-tail question.
+
+**Fixed-dimensional window theorem.** I use two geometric tests. For the entire list of individual counts demand the correct orthogonal record for every nonzero normalized history, with a uniform vector-norm tolerance less than one. This cannot even cover a growing central window at fixed dimension. For macroscopic frequency intervals, demand the stronger dynamical identity that projection of the actual unmeasured state recovers the coherent history in each bin with vanishing error. For almost every Haar step in any fixed dimension with both sectors nonempty, there are bins at a D-dependent positive distance from the mean frequency that pass this test. One can demand the identity in operator norm, uniformly over initial states. No conversion of overlaps to success probabilities is involved.
 
 The quantifiers matter. Fixed finite dimension with $L\to\infty$ satisfies $2^L\gg D$. A finite-time pattern of overlaps in a more restricted scaling regime does not imply universal selection in that regime of the question.
 
@@ -60,6 +62,6 @@ For Haar $U$, its eigenframe is generic. Every $p_j$ is interior and almost sure
 
 ## 4. Interpretation
 
-The count at exact resolution and a disjunction of counts are different physical questions. Coarse graining in closed histories sums amplitudes. Discarding the interference terms changes the question to a monitored experiment. The limit (1) makes macroscopic off-center records available even in a random unitary ensemble. Their availability does not privilege their frequency as probable, either. Thus selective pairwise recoherence cannot by itself implement the stated orthogonal-record selection of Born-typical frequencies. Additional requirements such as redundant local records, a specified joint size limit, or a rule weighting records would be extra inputs. No general impossibility of all Everettian probability arguments is asserted.
+In the iterated limit the Haar diagonal sector weights concentrate about d₁/D. For a fixed offset ε, each Haar column has the usual beta concentration outside that interval and a union bound costs only D. With probability tending to one no column contributes to a separated bin in the limiting projection. Thus fixed-D off-center records supply no counterexample in the concentrated regime. Coarse graining here adds amplitudes, whereas a monitored count adds probabilities.
 
 See [Strasberg et al.](https://arxiv.org/abs/2601.19703) for the histories motivation and [Grimmett, Janson and Scudo](https://arxiv.org/abs/quant-ph/0309135) for the distinct weak-limit method.

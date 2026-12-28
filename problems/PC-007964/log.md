@@ -9,3 +9,9 @@ No matching prior Commons submission located. This uses nonstandard propagating 
 One spatial dimension only, with a nonstandard material field outside the usual spectrum condition. Selection needs written records and consumes carriers. The unmodified energy estimate fails in three spatial dimensions.
 
 [Discovery](trace/discovery.md) · [Selected tool inputs](trace/events.jsonl).
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/10549#issuecomment-8123997282). The construction addresses the instrument and its history law. It fails the ground-state stability requirement in the question.
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.

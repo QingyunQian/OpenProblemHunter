@@ -1,4 +1,6 @@
-# Ellipticity curvature and a sharp channel certificate
+# Ellipticity curvature bounds Taylor response under a fixed band convention
+
+Define diagonal and off-diagonal blocks using the spectral projections of the band Hamiltonian before the transition dipole is added. For the flat control these are the σ_z projectors. The dipole σ_x then has zero diagonal. In the instantaneous lower eigenstate of the driven Hamiltonian, the expectation of σ_x is dEₓ/√(Δ²/4+d²Eₓ²). Its cubic term is already present in a diagonal population in that instantaneous basis. The energy derivative below computes the total polarization, with no invariant interband attribution.
 
 The proposed diagnostic has two different versions. Here is a necessary and sufficient response test, and an optimal lower bound on the missing field given independent intraband calibration. It works even at a dark linear harmonic.
 
@@ -51,6 +53,6 @@ $$
 $$
 Hence transverse dispersion alone switches the sign across $1/2$ to leading order. The strict signs persist for narrow finite packets. At $A=1.2$, direct quadrature gives $K=-0.0121761$ at zero coupling and $K=+0.0145538$ at unit coupling. The borderline shifts, with positive curvature already at $\lambda=1/2$. The companion code differentiates the current and checks against shrinking steps.
 
-Conversely take flat two levels with a transition dipole only along $x$ and no band velocities. In weak driving away from poles the leading third-harmonic polarization is proportional to $E_x^3$ for a nonzero cubic susceptibility. For example, in the adiabatic limit the lower energy of $(\Delta/2)\sigma_z-dE_x\sigma_x$ is $-\sqrt{\Delta^2/4+d^2 E_x^2}$, giving a nonzero cubic term on differentiation. This remains nonzero for sufficiently small nonresonant drive frequency by perturbation theory. The leading yield scales as $(1+\epsilon^2)^{-3}$ and decreases despite entirely interband polarization.
+Conversely take flat two levels with a transition dipole only along $x$ and no band velocities. In weak driving away from poles the leading third-harmonic polarization is proportional to $E_x^3$ for a nonzero cubic susceptibility. For example, in the adiabatic limit the lower energy of $(\Delta/2)\sigma_z-dE_x\sigma_x$ is $-\sqrt{\Delta^2/4+d^2 E_x^2}$, giving a nonzero cubic term on differentiation. This remains nonzero for sufficiently small nonresonant drive frequency by perturbation theory. The leading yield scales as $(1+\epsilon^2)^{-3}$ and decreases with off-diagonal polarization in the bare-gap basis only.
 
 Thus a bare rise is neither necessary nor sufficient. The calibrated inequality says exactly when a specified response norm is unavoidable. The [experimental and theoretical context](https://arxiv.org/abs/1706.02890) motivates the test. The two controls do not fit individual compounds.

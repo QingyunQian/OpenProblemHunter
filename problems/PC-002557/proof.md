@@ -1,4 +1,6 @@
-# Recovering a world from pointed spectral data on a promise class
+# Pointed spectral reconstruction at a distinguished preparation time
+
+Time translation preserves the spectral weights. Reapplying the rule after time s transports the factorization by exp(−iHs), resetting the inferred packets and register states in that frame. The displayed trajectories use the original frame. A single diagonal ray at the inflection point of 2 sin k has zero second derivative there, while the inverse mass used for the metric comes from the band minimum. The ray therefore cannot identify the metric. The copied center bits encode the initial configuration and do not follow the moving packets.
 
 I use the existential quantifier and the quotient by symmetries in PC-2557. I give a **single rule** with a uniqueness theorem and arbitrarily large finite examples. It is extremely nongeneric, requires an initial time and exact real data, and makes no claim that our universe belongs to this class. There are no spatial coordinates, target dimension, factor count, factor sizes, or required entropies in the rule.
 

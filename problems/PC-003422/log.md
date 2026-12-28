@@ -9,3 +9,9 @@ I checked the width issue and split classical delivery from upstream quantum wor
 * Equation (2) implies $k\le8a^{-2r}\log((1+2^b)/(1-\epsilon))$. This gives the stated direction of the incidence bound.
 
 [Recorded events](trace/events.jsonl) · [Proof](proof.md) · [References](README.md)
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/10731#issuecomment-8137637825). Terminal readout with fixed wiring and no feedback. The logarithmic depth corollary also charges at most O(W) deliveries per tick.
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.

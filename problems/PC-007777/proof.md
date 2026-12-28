@@ -1,4 +1,6 @@
-# An aging electronic force can produce a rate maximum without varying leakage
+# Conditional rate turnover under fixed-rms colored forcing with unmatched friction
+
+Fixing the force variance while changing its memory also changes the integrated strength. At fixed intensity F²τ, the stationary noise spectrum is proportional to 1/(1+ω²τ²), decreasing at each nonzero frequency. With the linear response held fixed this removes the variance enhancement on increasing τ. The example turnover depends on the fixed-rms protocol. Restoring matching thermal friction at the same temperature restores the equilibrium covariance and gives k/k₀ = 1 in the crossing formula. The waiting-time scan is a reparametrization through the assumed clock, without a second microscopic determination of the force.
 
 I answer the possibility question by specifying a nonequilibrium force model and a ground-state reaction law. The result is conditional on the electronic force being present. The strength needed and the bright fraction matter substantially. This is not a prediction that a particular material actually realizes an electronic glass.
 

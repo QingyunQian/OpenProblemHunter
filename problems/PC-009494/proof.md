@@ -1,4 +1,6 @@
-# A normalization-free test of the Dirac trihedral data
+# Trihedral proportionality test using open-boundary widths only, sensitive to finite-size methodology
+
+Table I of arXiv:1810.02831 quotes the open-boundary widths. Section IV.4 discusses the spread among three extrapolation methods and compatibility at the cube under an enlarged error. The cube binds one side of this interval test. Replacing only its width 0.001 by 0.0056 in the minimax calculation illustrates why separation of the two nominal intervals cannot be elevated to a method-robust physical exclusion.
 
 This is a conditional test of the von Neumann **total**, not a calculation of new continuum coefficients. Take $f=(1,1+\arctan(1/2)/2,1+\pi/4)$ at $\theta=\pi/2,\arctan 2,\pi/4$ from the [charge result](https://arxiv.org/abs/2605.13971). The entanglement data are averages over complementary corners of a box. The same multiplicity cancels throughout.
 

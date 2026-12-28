@@ -1,12 +1,10 @@
-# PC-4502 · Bare logical protection at zero temperature and a logarithmic inverse-temperature bound
+# PC-4502 · Bare logical band protection and conditional thermal drift for Gibbs-preserving baths
 
-[Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-4502) · partial result
+[Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-4502)
 
-For arbitrary sufficiently weak fixed-range perturbations, both unmodified decoded Paulis have band drift at most $|t|e^{-\Omega(w_k)}$ and band contrast $2-o(1)$. A recursion on prescribed bare defects also gives exponentially long small symmetric-norm drift for $\beta\ge 8\log(M+2)$ for the local baths specified in the proof. Here $M$ counts checks and $w_k$ is the polynomial witness scale.
+**Partial result.** Both decoded Paulis retain the low-energy band drift and contrast estimates for weak finite-range perturbations. For $\beta\ge8\log(M+2)$ the thermal drift estimate requires the stated KMS form comparison or strictly local bounded-range jumps with Gibbs preservation and contraction in the symmetric KMS norm for the perturbed Hamiltonian.
 
-The full closed-system endpoint and a positive-temperature wedge. I use Hayden's spectral stability theorem for its energy estimate, then bound the original decoder directly on low-energy eigenvectors.
-
-The result leaves fixed positive temperatures open. Centered KMS contrast is proved when the band splitting is thermally unresolved. The drift proof specifies a local form comparison or strictly local jumps, without assuming that arbitrary frequency filters remain local.
+The thermal estimate is conditional on the generator. Existence of a nontrivial strictly local Gibbs-preserving bath for generic noncommuting perturbations remains open.
 
 ## Reproduction
 
@@ -23,3 +21,5 @@ I found no earlier solution under either identifier in the accepted list or the 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 OpenAI Codex (GPT-6) assisted with derivation, drafting and verification. Repository licenses apply.
+
+[Revision in response to review](https://github.com/OpenRSI-Foundation/physics-commons/issues/10809#issuecomment-8142781749) · [Revised argument](proof.md)

@@ -1,4 +1,6 @@
-# A last-interface converse for sampling under local stochastic faults
+# Noisy readout with global delivery congestion and a separate unlimited-sharing bound
+
+The short-output estimate and the incidence count have different hypotheses. A bound on the incidence of short decoders alone allows the entire output list to consist of long, heavily overlapping decoders. It gives no delivery count in that case.
 
 ## A setting in which a logarithm is necessary
 
@@ -11,7 +13,7 @@ $$
  \frac{L a^{2r}}{1+r q}\ \le\
  8\log\frac{1+2^b}{1-\epsilon}. \tag{1}
 $$
-In particular take $b=0$. For $q\le W^{1-\delta}$ with fixed $\delta>0$ all but $o(W)$ outputs require $\Omega(\log W)$ deliveries. Counting incidences for constant congestion gives $M=\Omega(W\log W)$. It suffices to assume this congestion bound on the short outputs. Thus whenever the bank is charged to at most $O(W)$ new locations per quantum tick, depth is $\Omega(\log W)=\Omega(D\log W)$ on this family. For a parallel bank with no time multiplexing one instead needs superlinear space. The depth corollary includes an architecture collecting such a read-once transcript over time with reliable passive storage and no subsequent feedback. It also holds with an upstream simulator much stronger than a quantum computer.
+In particular take $b=0$. For $q\le W^{1-\delta}$ with fixed $\delta>0$ all but $o(W)$ outputs require $\Omega(\log W)$ deliveries. If each delivery is used by at most $C=O(1)$ of **all** outputs, summing input-set sizes gives $CM\ge\sum_i |S_i|=\Omega(W\log W)$, where $S_i$ is the set of deliveries used by output $i$. This step needs the congestion bound on the entire list, including long outputs. Thus whenever the bank is charged to at most $O(W)$ new locations per quantum tick, depth is $\Omega(\log W)=\Omega(D\log W)$ on this family. For a parallel bank with no time multiplexing one instead needs superlinear space. The depth corollary includes an architecture collecting such a read-once transcript over time with reliable passive storage and no subsequent feedback. It also holds with an upstream simulator much stronger than a quantum computer.
 
 Without any congestion bound and with $b=0$, all but $o(W)$ outputs still need $\Omega(\sqrt{\log W})$ deliveries. In particular a bounded-fan-in reliable decoder needs depth $\Omega(\log\log W)$, even with unlimited width and fan-out. This last statement is about decoder depth only.
 
