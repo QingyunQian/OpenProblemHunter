@@ -1,27 +1,12 @@
-# Complete One-Loop Dyed $\operatorname{tr}(\phi^2)$ Integrand, Renormalization, and Massive-Tadpole Contributions to the Double Copy (`PC-005322`)
+# Massive tadpole reduction for the dyed scalar form factor, a contact mismatch and cut residues
 
-## Executive Summary
+**Partial result for PC-5322.** Matching the heavy gauge self-energy fixes $\kappa=1$ in the Appendix A family. In the displayed unreduced master basis the squared-graph massive sector with half the heavy residue gives $(-17/2-4/D)A_0$ in addition to its triangle and bubble terms. The independent five-point rematch with both light residues and the heavy residue gives $(-9-4/D)A_0$ in the stated local model, a difference of $-A_0/2$. The subtracted one-point sources in (6) and (7) contribute zero under the specified vacuum prescription.
 
-We complete the one-loop dyed Yang–Mills–scalar-Higgs ($\overline{\text{YMsH}}$) construction for the three-point process $q^{\bar H} \to 1^\phi + 2^\phi$ with one $\operatorname{tr}(\phi^2)$ insertion (linear in the Yukawa coupling $\lambda$), resolving all open points left in Appendix A of Li, Yang, and Zhu (`arXiv:2606.27022`). Specifically:
+Partial result. The forward polynomial identities, gauge pole subtraction, bleaching, explicit restricted contact comparison and cut residues are retained. The regular part of cut (c) depends on the reference vector for the bare continuation. A unique renormalized gravitational amplitude, a complete off-shell color–kinematics construction and a physical prescription fixing independent finite local terms remain open.
 
-1. **Complete 8-Topology Color–Kinematics-Dual Integrand (Including Massive Tadpoles & External-Leg Bubbles):** We enumerate all one-loop cubic topologies at $O(g^2 \lambda)$—extending the four-topology truncated basis $\{(1),(2),(3),(4)\}$ of `arXiv:2606.27022` by the external-$\phi$ self-energy bubble $(5)$, the cubic massive-$H$ tadpoles $(6)$ and $(7)$ attached to $q^{\bar H}$ and $1^\phi, 2^\phi$, and the massless gluon tadpole $(8)$—and impose all six one-loop dual Jacobi identities and all graph-automorphism symmetries. While the three planar two-particle cuts leave a 4-parameter generalized-gauge family $(c_{1,1}, c_{1,2}, c_{3,1}, c_{3,2})$ in which the massive-tadpole coefficient $\alpha_1 = -\frac{1}{2}(c_{3,1}-c_{3,2}+1)$ inside Topology $(4)$ is unfixed, imposing the massive-$\bar H$ single cut (equivalently direct Feynman rules or the cubic massive-tadpole Jacobi identity $N_6(k) = N_4(k-q) - N_4(-k-q) = -4(k\cdot q)$) uniquely fixes
-   $$\kappa \equiv c_{3,1} - c_{3,2} = 1 \qquad (\alpha_1 = -1).$$
-   Requiring Topology $(5)$ to be free of spurious $1/p_1^2$ mass-shift poles narrows this to an exact 1-parameter family $(c_{1,1}=-3,\; c_{1,2}=c_{3,2}-4,\; c_{3,1}=c_{3,2}+1)$, with a canonical **mass-free integer representative** $(c_{1,1},c_{1,2},c_{3,1},c_{3,2})=(-3,-1,4,3)$ whose numerators contain no explicit $m^2$, satisfy $N_4 = N_4^{\text{feyn}}$ identically, and reproduce the exact off-shell $\operatorname{tr}(\phi^2)$ form factor for all $s_{12}$.
+[Review and corrections requested](https://github.com/OpenRSI-Foundation/physics-commons/issues/11225#issuecomment-8149527458) · [Li, Yang and Zhu, Appendix A](https://arxiv.org/abs/2606.27022)
 
-2. **Regulator, Off-Shell $R_\xi$ Invariance, and Exact On-Shell LSZ Renormalization of the 1PR Pole:** Keeping $q^2 = s_{12} = m^2 + \Delta \neq m^2$ off-shell in dimensional regularization $D = 4 - 2\epsilon$ (supplemented by a small gauge/graviton mass $\mu_g$ to display explicit UV/IR separation), we prove exact $R_\xi$ gauge invariance of the bare off-shell amplitude for all $\Delta$, derive the exact ${}_2F_1$ analytic plus $(-\Delta/m^2)^{D-3}$ branch-cut split of $B_0(q^2;0,m^2)$, and perform exact on-shell mass and LSZ wave-function renormalization ($\delta m_H^2 = \Sigma_H(m^2)$, $\delta Z_H = \Sigma_H'(m^2)$, $\mathcal{S}^{\text{OS}} = \mathcal{A}_{\text{1PI}}(m^2) + \frac{1}{2}\Sigma_H'(m^2)$) before taking $\Delta \to 0$:
-   - In **gauge theory**, $\delta m_{H,\text{gauge}}^2 = \frac{2(D-1)}{D-3} A_0(m^2)$ and $\Sigma_H^{\text{gauge}\,\prime}(m^2) = 0$ identically in pure dimensional regularization (matching the gluon-mass result $2/\epsilon_{\text{UV}} - 2\ln(\mu_g^2/\mu^2) + 0$).
-   - In the **gravitational double copy**, $\delta m_{H,\text{grav}}^2 = \frac{2(D+1)}{D-3} m^2 A_0(m^2)$ and $\Sigma_H^{\text{DC}\,\prime}(m^2) = 8 m^2 B_0(m^2; 0, m^2) - 3 A_0(m^2) = \frac{D+1}{D-3} A_0(m^2)$, yielding a non-zero LSZ half-residue $+\frac{1}{2}\Sigma_H^{\text{DC}\,\prime}(m^2) = 4 m^2 B_0(m^2;0,m^2) - \frac{3}{2} A_0(m^2)$.
-   - We also document an algebraic expansion discrepancy in Appendix A Eq. (A.11)/(A.14) of `arXiv:2606.27022` (replacing $4 s_{12} \to 4 m^2$ inside $\mathbb{I}_4^{\text{div}}$ after expanding at fixed $s_{12}$ shifts $\mathbb{I}_4^{\text{fin}}$ from $+2\Pbas^{\text{B}}[1,0,1]$ to $-2\Pbas^{\text{B}}[1,0,1]$).
-
-3. **Exact $U(1)$ Bleaching Recovery of the One-Loop $\operatorname{tr}(\phi^2)$ Form Factor:** Acting with the bleaching map $\blc_q$ ($T^q \to \mathbf{1}$) before internal color contraction $\cint$ eliminates all massive-$\bar H$ topologies $(3)$–$(8)$ (as well as $C_2=0$) and leaves only Topology $(1)$ (plus scaleless $(5)$). We identify a previously unnoted factor-of-2 non-commutativity even on Topology $(1)$, $\cint \circ \blc_q(C_1) = 4 N_c \delta^{a_1 a_2} = 2\,\blc_q \circ \cint(C_1)$, which ensures exact reproduction of the normalized one-loop $\operatorname{tr}(\phi^2)$ form factor and Catani's universal $-2/\epsilon^2$ IR double pole for both the bleached form factor and the dyed amplitude.
-
-4. **Complete Gravitational Double Copy, 4-Class Tadpole Classification, and Independent $\mathcal{L}^{\text{grav}}$ Proof:** In the on-shell LSZ-renormalized gravitational double copy, all three residual generalized-gauge parameters $(c_{1,1}, c_{1,2}, c_{3,2})$ drop out identically, leaving dependence solely on $\kappa = c_{3,1} - c_{3,2}$. At the physical value $\kappa = 1$,
-   $$\mathcal{M}_3^{(1),\text{OS}} = 4 m^4 C_0^{\text{A}}(m^2) + 8 m^4 C_0^{\text{B}}(m^2) + \frac{7D-6}{2(D-1)} m^2 B_0(m^2;0,0) + 12 m^2 B_0(m^2;0,m^2) - \left(\frac{17}{2} + \frac{4}{D}\right) A_0(m^2),$$
-   whose $D = 4 - 2\epsilon$ expansion (stripping $c_\Gamma = \frac{i}{(4\pi)^{D/2}} \Gamma(1+\epsilon) (m^2)^{-\epsilon}$) is
-   $$\frac{\mathcal{M}_3^{(1),\text{OS}}}{m^2\, c_\Gamma} = \frac{37}{6\epsilon} + \frac{4 i\pi}{\epsilon} + \frac{193}{9} - \frac{8\pi^2}{3} + \frac{11 i\pi}{3} + O(\epsilon).$$
-   We give a complete four-class classification (**T1–T4**) of all tadpole terms, prove exact equality with direct one-loop Feynman diagrams of the underlying Einstein–dilaton–scalar double-copy Lagrangian $\mathcal{L}^{\text{grav}}$ (including its exact $H^2(\partial H)^2$, $(\partial\phi)^2 H^2$, $\sqrt{-g} e^{\frac{4}{\sqrt{D-2}}\varphi} H\phi^2$, and $H^3\phi^2$ interactions) via the field redefinition $H \to H + \frac{2}{3} H^3$, and verify all unitarity cuts (a), (b), (c), the optical theorem, physical pole residues, and Weinberg's gravitational IR theorem (exact cancellation of the $1/\epsilon^2$ collinear pole and exact Coulomb phase $+4i\pi/\epsilon$).
-
----
+The appendix treats a truncated set and leaves the massive tadpoles open. The prescription below fixes one polynomial representative by a gauge-theory matching condition. Its square is an algebraic candidate, so agreement with a local gravity calculation is a separate test. All loop expressions are stripped of common couplings and use tree amplitude one. Absorb the symmetry factor for the identical light fields into the definition of the stripped cubic coupling.
 
 ## 1. Theory, Color Normalization, and Exact Feynman Rules
 
@@ -38,7 +23,7 @@ As verified explicitly on $SU(3)$ in `verify_all.py`, this normalization reprodu
 $$C_1 = d^{q b_1 b_3} f^{b_1 a_1 b_2} f^{b_2 a_2 b_3} = \tilde{C}, \qquad C_2 = d^{q b_1 b_3} f^{b_1 b_2 b_3} f^{b_2 a_1 a_2} = 0,$$
 $$C_3 = f^{q b_1 b_3} f^{b_2 b_1 a_1} d^{b_3 b_2 a_2} = \tilde{C}, \qquad C_4 = f^{q b_1 b_3} f^{b_3 b_1 b_2} d^{b_2 a_1 a_2} = 2\tilde{C},$$
 $$C_5 = d^{q b_2 a_2} f^{b_2 b_1 b_3} f^{b_3 b_1 a_1} = 2\tilde{C}, \qquad C_6 = C_7 = C_8 = 0,$$
-where $C_6, C_7, C_8$ vanish identically because each contains a tadpole factor $f^{b_1 b_3 b_3} = 0$. (In Eq. (3.11) of `arXiv:2606.27022`, $\operatorname{tr}(T^a T^b)=\frac{1}{2}\delta^{ab}$ was mentioned for $d^{ab\mathbf{1}}=\delta^{ab}$; with $\operatorname{tr}(T^a T^b)=\delta^{ab}$, bleaching $T^q \to \mathbf{1}$ gives $\blc_q(d^{qbc}) = 2\delta^{bc}$ and $\blc_q(f^{qbc}) = 0$, which acts homogeneously on both tree and loop amplitudes so that all normalized ratios $\mathcal{F}^{(1)}/\mathcal{F}^{(0)}$ are convention-independent.)
+where $C_6, C_7, C_8$ vanish identically because each contains a tadpole factor $f^{b_1 b_3 b_3} = 0$. (In Eq. (3.11) of `arXiv:2606.27022`, $\operatorname{tr}(T^a T^b)=\frac{1}{2}\delta^{ab}$ was mentioned for $d^{ab\mathbf{1}}=\delta^{ab}$; with $\operatorname{tr}(T^a T^b)=\delta^{ab}$, bleaching $T^q \to \mathbf{1}$ gives $\mathcal B_q(d^{qbc}) = 2\delta^{bc}$ and $\mathcal B_q(f^{qbc}) = 0$, which acts homogeneously on both tree and loop amplitudes so that all normalized ratios $\mathcal{F}^{(1)}/\mathcal{F}^{(0)}$ are convention-independent.)
 
 ### 1.2 Kinematics and Feynman Rules
 All external momenta are outgoing: $p_1 + p_2 + q = 0$, with $p_1^2 = p_2^2 = 0$ and $q^2 = (p_1+p_2)^2 = 2 p_1\cdot p_2 = s_{12}$. Throughout the off-shell construction we treat $s_{12}$ and $m^2$ as independent variables and define the off-shellness parameter
@@ -49,15 +34,15 @@ In mostly-minus metric $(+,-,\dots,-)$ and Feynman gauge ($\eta_{\mu\nu}$), the 
 - Seagull vertices $H$-$H$-$g$-$g$ and $\phi$-$\phi$-$g$-$g$: $O(g^2)$ contact terms proportional to $\eta_{\mu\nu}$, generating purely scaleless massless gluon tadpoles $\int d^D\ell/\ell^2 = 0$ at one loop.
 
 The two propagator bases of Appendix A are
-$$\Pbas^{\text{A}} = \big\{D_1 = \ell^2,\; D_2 = (\ell + p_1)^2,\; D_{3A} = (\ell + p_1 + p_2)^2\big\},$$
-$$\Pbas^{\text{B}} = \big\{D_1 = \ell^2,\; D_2 = (\ell + p_1)^2,\; D_{3B} = (\ell + p_1 + p_2)^2 - m^2\big\}.$$
+$$\mathcal P^{\text{A}} = \big\{D_1 = \ell^2,\; D_2 = (\ell + p_1)^2,\; D_{3A} = (\ell + p_1 + p_2)^2\big\},$$
+$$\mathcal P^{\text{B}} = \big\{D_1 = \ell^2,\; D_2 = (\ell + p_1)^2,\; D_{3B} = (\ell + p_1 + p_2)^2 - m^2\big\}.$$
 
 ---
 
-## 2. Complete 8-Topology Basis & Color–Kinematics-Dual Integrand
+## 2. Polynomial completion on forward momenta
 
-### 2.1 Enumeration of All One-Loop Cubic Topologies at $O(g^2\lambda)$
-Every connected one-loop cubic graph with external legs $(1^\phi, 2^\phi, q^{\bar H})$, one $H\phi\phi$ vertex, and two gauge vertices falls into one of eight topologies (up to the permutation $\sigma_2$ of $1^\phi \leftrightarrow 2^\phi$, plus scaleless massless $\phi$ tadpoles):
+### 2.1 List of One-Loop Cubic Topologies at $O(g^2\lambda)$
+We use the following cubic graph labels with external legs $(1^\phi, 2^\phi, q^{\bar H})$, one $H\phi\phi$ vertex, and two gauge vertices in the specified routing (up to the permutation $\sigma_2$ of $1^\phi \leftrightarrow 2^\phi$, plus scaleless massless $\phi$ tadpoles):
 
 | Topology | Graph description | Propagators $D_i$ | Sym. $S_i$ | Color $C_i / \tilde{C}$ |
 | :---: | :--- | :--- | :---: | :---: |
@@ -70,13 +55,10 @@ Every connected one-loop cubic graph with external legs $(1^\phi, 2^\phi, q^{\ba
 | **(7)** | Cubic massive $\bar H$-loop tadpole on $1^\phi$ via $g(r)$ | $r^2 (p_1+r)^2 (k^2 - m^2)$ | $1$ | $0$ |
 | **(8)** | Cubic massless gluon tadpole on $q^{\bar H}$ via $g(r)$ | $r^2 \Delta\, \ell^2$ | $2$ | $0$ |
 
-Here $k \equiv \ell + p_1 + p_2 = \ell - q$ is the massive $\bar H$ loop momentum and $r \to 0$ regulates the zero-momentum gluon/graviton tadpole bridge. (Massless $\phi$-loop tadpoles, Topology (9), likewise have vanishing color factors $f^{bbc}=0$ or $d^{abb}=0$ and are strictly scaleless in dimensional regularization at both gauge and gravity levels.)
 
-The full one-loop dyed integrand is
-$$\mathcal{I}_{3,(1)}^{\operatorname{tr}(\phi^2)}(1^\phi, 2^\phi, q^{\bar H}) = \sum_{\sigma_2} \sum_{i=1}^{8} \int \frac{d^D \ell}{(2\pi)^D} \frac{1}{S_i} \frac{C_i N_i}{D_i}.$$
+For the last three rows the table records the formal forward routing. The regulated denominators and the momentum-conservation constraint before the forward limit are specified below. In (6) and (7) $k=\ell-q$ at zero injection. The color factors vanish before taking any singular limit. For the graph expression sum over both light-leg orderings and divide each term by its symmetry factor.
 
-### 2.2 Complete Set of Six One-Loop Color and Dual Kinematic Jacobi Identities
-Applying the $ff$- and $df$-Jacobi identities on every internal propagator connecting two cubic vertices yields six independent relations:
+### 2.2 Six numerator identities in this routing
 
 1. **Edge $b_2$ (gluon) of Topology (1):**
    $$C_1(1,2) - C_1(2,1) = C_2 \quad \Longrightarrow \quad N_2(p_1, p_2, \ell) = N_1(p_1, p_2, \ell) - N_1(p_2, p_1, \ell).$$
@@ -93,9 +75,11 @@ Applying the $ff$- and $df$-Jacobi identities on every internal propagator conne
 6. **Edge $b_3$ (massive $\bar H$) of Topology (4) $\leftrightarrow$ Massless gluon tadpole (8):**
    $$C_4(\ell) - C_4(-\ell) = C_8(\ell) = 0 \quad \Longrightarrow \quad N_8(p_1, p_2, \ell) = N_4(p_1, p_2, \ell) - N_4(p_1, p_2, -\ell).$$
 
-(As in multi-flavor QCD, the $ff$-Jacobi move on the gluon line $b_1$ of Topology (3) connecting two distinct matter species $\bar H$ and $\phi$ has no flavor-changing $H$-$\phi$-$X$ vertex in $\mathcal{L}^{\overline{\text{YMsH}}}_{\operatorname{tr}(\phi^2)}$ and does not occur.)
 
-### 2.3 Fixing the Massive-Tadpole Parameter $\kappa = c_{3,1} - c_{3,2} = 1$ and Canonical Solution
+These are identities on the stated kinematic locus. In particular the relations involving the forward graphs constrain polynomials there. They cannot define contact terms away from the locus.
+
+### 2.3 Matching the heavy self-energy
+
 From Appendix A, imposing Topology (1) flip symmetry $N_1(p_1,p_2,\ell) = N_1(p_2,p_1,-\ell-p_1-p_2)$, Jacobi relations (1–2) and (3–4), and the three planar two-particle cuts (a), (b), (c) yields the 4-parameter family:
 $$\begin{aligned}
 N_1 &= -\tfrac{1}{2}(c_{1,1} - c_{1,2} + 2)m^2 + (c_{1,2} + 1)\ell^2 + c_{1,2}(\ell\cdot p_1) + (c_{1,2} + 2)(\ell\cdot p_2) + c_{1,1}(p_1\cdot p_2), \\
@@ -106,24 +90,17 @@ N_4 &= -(c_{3,1} - 4)m^2 + (c_{3,2} - 2)\ell^2 + (c_{3,1} + c_{3,2} - 3)(\ell\cd
 
 Rewriting $N_4$ in terms of the Basis B propagators $(D_1, D_{3B})$ and $\Delta = s_{12} - m^2$ (holding $m^2$ fixed!) gives
 $$N_4 = 4 m^2 + \underbrace{\frac{\kappa + 3}{2}}_{\alpha_\Delta} \Delta \underbrace{-\frac{\kappa + 1}{2}}_{\alpha_1} D_1 + \underbrace{\frac{c_{3,1} + c_{3,2} - 3}{2}}_{\alpha_3} D_{3B}, \qquad \kappa \equiv c_{3,1} - c_{3,2},$$
-where note the exact constraint $\alpha_\Delta + \alpha_1 = +1$ independent of $(c_{3,1}, c_{3,2})$. Dividing by $\Delta D_1 D_{3B}$, the coefficient of the reducible massive $\bar H$ tadpole $\frac{1}{\Delta} \Pbas^{\text{B}}[0,0,1]$ is $\alpha_1 = -\frac{\kappa+1}{2}$.
+with the constraint $\alpha_\Delta + \alpha_1 = +1$ independent of $(c_{3,1}, c_{3,2})$. Dividing by $\Delta D_1 D_{3B}$, the coefficient of the reducible massive $\bar H$ tadpole $\frac{1}{\Delta} \mathcal P^{\text{B}}[0,0,1]$ is $\alpha_1 = -\frac{\kappa+1}{2}$.
 
 Evaluating the new Jacobi relations (4–6) and (1–3–5) on this 4-parameter family gives two remarkable exact formulas:
 $$N_6(p_1, p_2, k) = 2(\kappa + 1)(k\cdot p_1 + k\cdot p_2) = -2(\kappa + 1)(k\cdot q) = +4\alpha_1 (k\cdot q),$$
 $$N_5(p_1, p_2, \ell) = \frac{c_{1,1} - c_{1,2} + c_{3,1} - 2}{2}\Delta + \left(c_{1,2} + \frac{c_{3,2}}{2}\right)\ell^2 + (c_{1,2} + c_{3,2} + 2)(\ell\cdot p_1) + (c_{3,1} - c_{1,2} - 5)(\ell\cdot p_2).$$
 Notice that the $m^2$ term in $N_5$ vanishes **automatically**!
 
-Now we fix the massive-tadpole data by **three independent, mutually consistent methods**:
-1. **Direct Feynman rules on Topology (4):**
-   $$N_4^{\text{feyn}} = (\ell + 2p_1 + 2p_2)^2 = \ell^2 + 4(\ell\cdot p_1 + \ell\cdot p_2) + 8(p_1\cdot p_2) = 4 m^2 + 2\Delta - D_1 + 2 D_{3B},$$
-   which gives $\alpha_1 = -1 \iff \kappa = c_{3,1} - c_{3,2} = 1$.
-2. **Cubic massive-tadpole Jacobi identity (4–6) / 5-point tree forward limit:**
-   From $\mathcal{L}^{\overline{\text{YMsH}}}_{\operatorname{tr}(\phi^2)}$ (and equivalently from the tree-level five-point amplitude $\amp_5^{\text{tree}}(1^\phi, 2^\phi, q^{\bar H}, 4^{\bar H}, 5^{\bar H})$ with $p_4 = k + r/2,\; p_5 = -k + r/2,\; r\to 0$, whose 9 cubic Feynman numerators satisfy all 4 tree BCJ Jacobi relations identically when $p_q^2 = m^2$), the cubic massive-$\bar H$ tadpole numerator is $N_6^{\text{feyn}}(k) = (2q)\cdot(-2k) = -4(k\cdot q) = 4(k\cdot p_1 + k\cdot p_2)$. Matching $N_6 = -2(\kappa+1)(k\cdot q) = -4(k\cdot q)$ **uniquely forces $\kappa = 1$ ($\alpha_1 = -1$)**!
-3. **Vanishing of spurious $1/p_1^2$ poles in Topology (5):**
-   Requiring $N_5$ to have no $\ell\cdot p_2$ or $\Delta$ terms (so $N_5 / (p_1^2 D_1 D_2)$ produces no unphysical mass shift on the massless $\phi$ leg) sets $c_{3,1} - c_{1,2} - 5 = 0$ and $c_{1,1} - c_{1,2} + c_{3,1} - 2 = 0$. Together with $\kappa = c_{3,1} - c_{3,2} = 1$, this yields the exact 1-parameter family
-   $$c_{1,1} = -3, \qquad c_{1,2} = c_{3,2} - 4, \qquad c_{3,1} = c_{3,2} + 1.$$
+In a routing that retains numerator contacts, the scalar pair in the self-energy has current $\ell-2q$. Matching its Feynman-gauge square on graph (4) gives
+$$(\ell-2q)^2=4m^2+2\Delta-D_1+2D_{3B}.$$
+Thus $\alpha_1=-1$, equivalently $\kappa=1$, within this ansatz. The term proportional to $D_{3B}$ leaves a scaleless integral, and matching even that term gives $c_{3,2}=3$. Taking the coefficients of $\ell\cdot p_2$ and $\Delta$ in $N_5$ to vanish is a convenient choice, giving $(c_{1,1},c_{1,2},c_{3,1},c_{3,2})=(-3,-1,4,3)$. A representative satisfying the six displayed relations is
 
-Choosing $c_{3,2} = 3$ selects the unique **mass-free integer canonical CK-dual solution** $(c_{1,1}, c_{1,2}, c_{3,1}, c_{3,2}) = (-3, -1, 4, 3)$:
 $$\begin{aligned}
 N_1(p_1, p_2, \ell) &= -3(p_1\cdot p_2) - (\ell\cdot p_1) + (\ell\cdot p_2), \\
 N_2(p_1, p_2, \ell) &= -2(\ell\cdot p_1) + 2(\ell\cdot p_2), \\
@@ -132,180 +109,194 @@ N_4(p_1, p_2, \ell) &= \ell^2 + 4(\ell\cdot p_1) + 4(\ell\cdot p_2) + 8(p_1\cdot
 N_5(p_1, p_2, \ell) &= \tfrac{1}{2}\ell^2 + 4(\ell\cdot p_1), \\
 N_6(p_1, p_2, k)    &= 4(k\cdot p_1 + k\cdot p_2) = -4(k\cdot q) = N_6^{\text{feyn}}, \\
 N_7(p_1, p_2, k)    &= 4(k\cdot p_1) = N_7^{\text{feyn}}, \\
-N_8(p_1, p_2, \ell) &= 8(\ell\cdot p_1 + \ell\cdot p_2) = -8(\ell\cdot q) = N_8^{\text{feyn}}\big|_{D=4}.
+N_8(p_1, p_2, \ell) &= 8(\ell\cdot p_1 + \ell\cdot p_2) = -8(\ell\cdot q) .
 \end{aligned}$$
-Every single numerator is completely free of explicit $m^2$, satisfies all graph-automorphism symmetries and all 6 one-loop dual Jacobi identities identically, matches $N_4^{\text{feyn}}$ term-for-term (including both the massive tadpole $-D_1$ and massless tadpole $+2 D_{3B}$), and satisfies $N_1 = \frac{1}{2} D_1 - D_2 + \frac{1}{2} D_{3A} - 2 s_{12}$ so that Topology (1) reproduces the exact off-shell $\operatorname{tr}(\phi^2)$ form factor for **all** $s_{12}$.
 
-### 2.4 Off-Shell Feynman Jacobi Defect, $R_\xi$ Gauge Invariance, and Appendix A Audit
-Let us clarify three technical points in full detail:
+The Ward contraction for this routing is $\ell\cdot(2q-\ell)=\Delta-D_{3B}$. It cannot be discarded before a division by $\Delta$.
 
-1. **Why raw off-shell Feynman numerators violate Jacobi (3–4) by $O(\Delta)$:**
-   Computing directly from the Feynman rules yields
-   $$N_3^{\text{feyn}}(1,2) + N_3^{\text{feyn}}(2,1) - N_4^{\text{feyn}} = \ell\cdot(\ell + 2p_1 + 2p_2) = D_{3B} - \Delta.$$
-   This defect is the exact off-shell longitudinal Ward identity of the $q^{\bar H}$ vertex ($\ell\cdot(2q-\ell) = -\Delta + D_{3B}$); in the 5-point parent $\amp_5^{\text{tree}}(1^\phi, 2^\phi, q^{\bar H}, 4^{\bar H}, 5^{\bar H})$ with $p_q^2 = m^2$ strictly on-shell, the defect vanishes identically. At the integrated gauge-theory level, the Passarino–Veltman reduction of our CK solution compared to the raw Feynman diagrams gives
-   $$\frac{\amp_{\text{CK}} - \amp_{\text{feyn}}}{\tilde{C}} = \frac{\Delta(c_{1,1} - c_{1,2} + 2)}{2} C_0^{\text{A}}(s_{12}) + \Delta\, C_0^{\text{B}}(s_{12}) - \frac{\kappa - 1}{\Delta} A_0(m^2).$$
-   Thus at $\kappa = 1$ (and $c_{1,1} - c_{1,2} = -2$, satisfied by the canonical solution), $\amp_{\text{CK}}$ and $\amp_{\text{feyn}}$ agree **identically** at $O(1/\Delta)$ and $O(\Delta^0)$ on every master integral, differing only by $\Delta C_0^{\text{B}}(s_{12}) = O(\Delta)$, which vanishes in the on-shell limit $\Delta \to 0$.
+## 3. Regulator and the heavy-leg pole
 
-2. **Exact off-shell $R_\xi$ gauge invariance of the bare dyed amplitude:**
-   Replacing the gluon propagator by $\frac{1}{k^2}(\eta_{\mu\nu} - (1-\xi)\frac{k_\mu k_\nu}{k^2})$ adds:
-   - Topology (1): $-(1-\xi)\frac{D_1 D_{3A}}{D_1 D_2^2 D_{3A}} = -(1-\xi)\frac{1}{D_2^2} \to 0$ (scaleless);
-   - Topology (3) (weighted by $2 C_3 / S_3 = 2\tilde{C}$): $2\tilde{C}(-(1-\xi))\frac{(D_{3B}-\Delta) D_2}{D_1^2 D_2 D_{3B}} \to +2\tilde{C}(1-\xi)\Delta\, I_{2,1}(s_{12}; 0, m^2)$;
-   - Topology (4) (weighted by $2 C_4 / S_4 = 2\tilde{C}$): $2\tilde{C}(-(1-\xi))\frac{(D_{3B}-\Delta)^2}{\Delta D_1^2 D_{3B}} \to -2\tilde{C}(1-\xi)\Delta\, I_{2,1}(s_{12}; 0, m^2)$.
-   The longitudinal $(1-\xi)$ terms cancel **identically for all off-shell $s_{12} = m^2 + \Delta$**.
+Write $M=m^2$, $s=M+\Delta$, $U=D_1,V=D_2,W=D_{3B}$. The masters are $A=A_0(M)=\int 1/W$ and $B(s)=\int 1/(UW)$ with the usual $+i0$ and common loop measure $d^D\ell/(2\pi)^D$. Work in pure dimensional regularization, $D=4-2\epsilon$. Set scaleless integrals to zero. For the massless external gauge bubbles this is the on-shell massless prescription. In graph (5), $N_5=-3U/2+2V-2p_1^2$ if this polynomial is continued directly. After cancelling the scaleless single denominators, division by $p_1^2$ leaves a massless bubble. With $\Re\epsilon<0$ this is proportional to $(-p_1^2)^{-\epsilon}$ and tends to zero before Laurent expansion. The square has one additional power of $p_1^2$. This argument does not apply to a massive vacuum insertion.
 
-3. **Audit of Appendix A Eq. (A.11) and Eq. (A.14) of `arXiv:2606.27022`:**
-   For $N_4^{\text{feyn}} = -D_1 + 2 D_{3B} + 2 m^2 + 2 s_{12}$, expanding around the pole $\Delta = s_{12} - m^2 = 0$ at fixed physical mass $m^2$ gives $N_4^{\text{feyn}} = -D_1 + 2 D_{3B} + 4 m^2 + 2\Delta$, so
-   $$\mathbb{I}_4^{\text{feyn}} = \mathbf{+2}\,\Pbas^{\text{B}}[1,0,1] + \frac{1}{\Delta}\Big[-\Pbas^{\text{B}}[0,0,1] + 2\Pbas^{\text{B}}[1,0,0] + 4 m^2 \Pbas^{\text{B}}[1,0,1]\Big].$$
-   In Appendix A Eqs. (A.11) and (A.14), writing $2 m^2 + 2 s_{12} = 4 s_{12} - 2\Delta$ and subsequently substituting $4 s_{12} \to 4 m^2$ inside $\mathbb{I}_4^{\text{div}}$ dropped $\frac{4(s_{12}-m^2)}{s_{12}-m^2} = +4\Pbas^{\text{B}}[1,0,1]$, yielding $-2\Pbas^{\text{B}}[1,0,1]$ instead of $+2\Pbas^{\text{B}}[1,0,1]$ (and $\frac{1}{2}(c_{3,1}-c_{3,2}-5)$ instead of $\frac{1}{2}(c_{3,1}-c_{3,2}+3)$). Keeping $m^2$ fixed throughout resolves this cleanly and is essential for both the exact gauge derivative $\Sigma_H^{\text{gauge}\,\prime}(m^2)=0$ and the exact gravitational double copy.
+The Feynman-parameter representation of $B(s)$ has weight $[xM-x(1-x)s]^{-\epsilon}$ and common prefactor $i\Gamma(\epsilon)/(4\pi)^{D/2}$. Approach shell from below and differentiate at $\Re\epsilon<0$ before analytic continuation. At threshold the weight is $M^{-\epsilon}x^{-2\epsilon}$. The differentiated integral divided by the undifferentiated one gives
+$$
+\frac{\epsilon}{M}\frac{\int_0^1 x^{-1-2\epsilon}(1-x)\,dx}{\int_0^1x^{-2\epsilon}\,dx}=-\frac1{2M},
+\qquad B(M)=\frac{D-2}{2(D-3)}\frac{A}{M}.
+$$
+The latter follows from $A=i\Gamma(\epsilon)M^{1-\epsilon}/[(4\pi)^{D/2}(1-\epsilon)]$. For graph (4) the stripping in `1 gives
+$$\Sigma_g(s)/\tilde C=2[(4M+2\Delta)B(s)-A].$$
+Its shell value is $2(D-1)A/(D-3)$ after stripping $\tilde C$ and its shell derivative vanishes. Our sign convention defines the external-leg insertion as $+\Sigma(s)/\Delta$. Subtract $\Sigma(M)$ and $\Delta\Sigma'(M)$ before taking the limit in this quotient. The renormalized quotient vanishes, leaving the field factor $+\Sigma'(M)/2$ per external leg. A separate finite coupling counterterm would change the answer. These are dimensionally continued identities, with no statement of infrared finiteness at $D=4$.
 
----
+## 4. Bleaching the gauge representative
 
-## 3. Regulator, Renormalization, and Treatment of the 1PR Pole at $q^2 = m^2$
-
-### 3.1 Dimensional Regularization and Off-Shell $B_0(q^2; 0, m^2)$ Expansion
-We work in conventional dimensional regularization $D = 4 - 2\epsilon$ with off-shell external $H$ momentum $q^2 = m^2 + \Delta$ ($\Delta = -m^2 z$, $z = (m^2 - q^2)/m^2 > 0$ below threshold). With standard Minkowski propagators $+1/(\ell^2 - M^2 + i0)$ and loop factor $c_\Gamma \equiv \frac{i}{(4\pi)^{D/2}} \Gamma(1+\epsilon) (m^2)^{-\epsilon}$, the master integrals are:
-$$\begin{aligned}
-A_0(m^2) &= \int \frac{d^D\ell}{(2\pi)^D} \frac{1}{\ell^2 - m^2 + i0} = c_\Gamma\, \frac{m^2}{\epsilon(1-\epsilon)}, \\
-B_0(q^2; 0, m^2) &= \int \frac{d^D\ell}{(2\pi)^D} \frac{1}{(\ell^2 + i0)((\ell+q)^2 - m^2 + i0)} = \frac{i}{(4\pi)^{D/2}}\Gamma\!\left(2-\frac{D}{2}\right)(m^2)^{D/2-2}\big[T_1(z) + T_2(z)\big],
-\end{aligned}$$
-where the exact Gauss hypergeometric connection formula separates the analytic part from the soft-massless branch cut:
-$$T_1(z) = \frac{1}{D-3}\,{}_2F_1\!\left(2-\frac{D}{2},\, 1;\; 4-D;\; z\right) = \frac{1}{D-3}\left(1 + \frac{1}{2} z + O(z^2)\right),$$
-$$T_2(z) = z^{D-3}\, \frac{\Gamma(D/2-1)\Gamma(3-D)}{\Gamma(2-D/2)}\,(1-z)^{1-D/2}.$$
-Because the slope coefficient $\frac{2 - D/2}{4 - D} = +\frac{1}{2}$ holds identically for all $D$, analytic continuation from the IR-convergent domain $D > 4$ (where $z^{D-3}/z = z^{D-4} \to 0$ as $z \to 0$) yields the exact $D$-dimensional on-shell relations
-$$B_0(m^2; 0, m^2) = \frac{D-2}{2(D-3)}\frac{A_0(m^2)}{m^2} = c_\Gamma\, \frac{1}{\epsilon(1-2\epsilon)}, \qquad B_0'(m^2; 0, m^2) = -\frac{1}{2 m^2} B_0(m^2; 0, m^2).$$
-We also need the exact on-shell triangles and massless bubble:
-$$B_0(s_{12}; 0, 0) = \frac{i}{(4\pi)^{D/2}} \frac{\Gamma(1+\epsilon) r_\Gamma}{\epsilon(1-2\epsilon)} (-s_{12} - i0)^{-\epsilon}, \qquad C_0^{\text{A}}(s_{12}) = \frac{i}{(4\pi)^{D/2}} \frac{\Gamma(1+\epsilon) r_\Gamma}{s_{12}\,\epsilon^2} (-s_{12} - i0)^{-\epsilon},$$
-$$C_0^{\text{B}}(m^2) = -\frac{c_\Gamma}{2 m^2 \epsilon^2}, \qquad r_\Gamma \equiv \frac{\Gamma(1-\epsilon)^2}{\Gamma(1-2\epsilon)},$$
-along with $B_0(0; 0, m^2) = A_0(m^2)/m^2$.
-
-### 3.2 On-Shell Mass and LSZ Wave-Function Renormalization
-Before taking $q^2 \to m^2$, write the bare off-shell amplitude (with tree normalization $1$) as
-$$\mathcal{A}_{\text{bare}}(q^2) = \mathcal{A}_{\text{1PI}}(q^2) + \frac{\Sigma_H(q^2)}{q^2 - m^2}.$$
-In the on-shell renormalization scheme, we introduce counterterms $\delta m_H^2$ and $Z_H = 1 + \delta Z_H$ such that the renormalized inverse propagator $G_{H,r}^{-1}(q^2) = q^2 - m^2 - \Sigma_H(q^2) + \delta m_H^2 + (q^2 - m^2)\delta Z_H$ has its pole at $q^2 = m^2$ with unit residue:
-$$\delta m_H^2 = \Sigma_H(m^2), \qquad \delta Z_H = \Sigma_H'(m^2).$$
-With $H_0 = Z_H^{1/2} H_r = (1 + \frac{1}{2}\delta Z_H) H_r$, the renormalized 1PR leg $\frac{\Sigma_H(q^2) - \delta m_H^2 - (q^2-m^2)\delta Z_H}{q^2 - m^2} \to 0$ vanishes cleanly as $q^2 \to m^2$, while the bare vertex $\lambda H_0 \phi^2$ supplies the exact LSZ half-residue $+\frac{1}{2}\delta Z_H = +\frac{1}{2}\Sigma_H'(m^2)$:
-$$\mathcal{A}_{\text{ren}}^{\text{OS}} = \mathcal{A}_{\text{1PI}}(m^2) + \frac{1}{2}\Sigma_H'(m^2) \qquad (+ \text{UV coupling counterterm } \delta Z_\lambda \text{ if renormalizing UV}).$$
-(Crucially, naive pole subtraction $\lim_{q^2\to m^2}[\mathcal{A}_{\text{1PI}}(q^2) + (\Sigma_H(q^2)-\Sigma_H(m^2))/(q^2-m^2)] = \mathcal{A}_{\text{1PI}}(m^2) + \Sigma_H'(m^2)$ misses the LSZ factor $\frac{1}{2}$ and fails to be invariant under nonlinear field redefinitions of $H$, as we prove explicitly in Section 5.3.)
-
-### 3.3 Evaluation on the Gauge-Theory 1PR Self-Energy (and Explicit UV/IR Separation)
-For the gauge-theory Topology (4) (summing $\sigma_2$ with $C_4/S_4 = \tilde{C}$, so weight $2\tilde{C}$),
-$$\frac{\Sigma_H^{\text{gauge}}(q^2)}{\tilde{C}} = 2\Big[-A_0(m^2) + 2(q^2 + m^2) B_0(q^2; 0, m^2)\Big].$$
-Evaluating at $q^2 = m^2$ gives:
-$$\frac{\delta m_{H,\text{gauge}}^2}{\tilde{C}} = \frac{\Sigma_H^{\text{gauge}}(m^2)}{\tilde{C}} = 2\big[-A_0(m^2) + 4 m^2 B_0(m^2;0,m^2)\big] = \frac{2(D-1)}{D-3} A_0(m^2),$$
-$$\frac{\Sigma_H^{\text{gauge}\,\prime}(m^2)}{\tilde{C}} = 2\big[2 B_0(m^2;0,m^2) + 4 m^2 B_0'(m^2;0,m^2)\big] = 2(2 B_0 - 2 B_0) = 0.$$
-To make the UV/IR cancellation completely transparent, introducing an auxiliary gluon mass $\mu_g \ll m$ gives $m^2 B_0'(m^2; \mu_g^2, m^2) = -\frac{1}{2}\ln(\mu_g^2/m^2) - 1 + O(\mu_g^2/m^2)$, so
-$$2 B_0(m^2; 0, m^2) + 4 m^2 B_0'(m^2; \mu_g^2, m^2) = 2\left(\frac{1}{\epsilon_{\text{UV}}} + 2 - \ln\frac{m^2}{\mu^2}\right) + 4\left(-\frac{1}{2}\ln\frac{\mu_g^2}{m^2} - 1\right) = \frac{2}{\epsilon_{\text{UV}}} - 2\ln\frac{\mu_g^2}{\mu^2} + 0,$$
-confirming that the finite $+4$ and $-4$ terms cancel identically and pure dimensional regularization ($\ln(\mu_g^2/\mu^2) \to 1/\epsilon_{\text{IR}} = 1/\epsilon_{\text{UV}}$) gives $\Sigma_H^{\text{gauge}\,\prime}(m^2) = 0$ to all orders in $\epsilon$.
-
-Restoring the coupling factor $g^2/2$ and dividing by the tree color factor $d^{q a_1 a_2}$, the on-shell mass-renormalized dyed gauge amplitude is
-$$\frac{\amp_{3}^{(1),\text{OS}}}{\amp_3^{(0)}} = g^2 N_c \left[ \frac{1}{2}\big(-2 m^2 C_0^{\text{A}}(m^2) - B_0(m^2;0,0)\big) + 2 m^2 C_0^{\text{B}}(m^2) + B_0(m^2;0,m^2) - \frac{A_0(m^2)}{m^2} \right]$$
-$$= g^2 N_c\, c_\Gamma \left[ -\frac{2}{\epsilon^2} - \frac{1 + 2 i\pi}{2\epsilon} + \frac{2\pi^2}{3} - \frac{i\pi}{2} + O(\epsilon) \right].$$
-The $-2/\epsilon^2$ double pole splits into $-1/\epsilon^2$ from Topology (1) ($\mathbf{T}_1\cdot\mathbf{T}_2 = -N_c/2$) plus $2\times (-1/(2\epsilon^2)) = -1/\epsilon^2$ from Topology (3) ($\mathbf{T}_1\cdot\mathbf{T}_q = \mathbf{T}_2\cdot\mathbf{T}_q = -N_c/2$), matching Catani's universal one-loop IR dipole formula identically.
-
----
-
-## 4. Exact $U(1)$ Decoupling (Bleaching) Verification
-
-As established in Appendix A of `arXiv:2606.27022`, loop-level bleaching $\blc_q$ ($T^q \to \mathbf{1}$) must be applied **before** internal color contraction $\cint$. With $\operatorname{tr}(T^a T^b) = \delta^{ab}$:
-$$\blc_q(f^{qbc}) = 0, \qquad \blc_q(d^{qbc}) = 2\delta^{bc}.$$
-Applying $\cint \circ \blc_q$ across all eight topologies:
-- **Topologies (3), (4), (6), (8):** Each contains $f^{q b_1 b_3}$ (or $f^{q b_2 b_1}$), so $\blc_q(C_{3,4,6,8}) = 0$ identically **before** contraction. Every massive-$\bar H$ loop and every 1PR $\bar H$-pole diagram drops out completely.
-- **Topologies (2), (7):** $\blc_q(C_2) = 2\delta^{b_1 b_3} f^{b_1 b_2 b_3} f^{b_2 a_1 a_2} = 0$; $\blc_q(C_7) = 0$ since $f^{b_1 b_3 b_3}=0$.
-- **Topology (5):** $\cint \circ \blc_q(C_5) = 2\delta^{b_2 a_2} f^{b_2 b_1 b_3} f^{b_3 b_1 a_1} = 4 N_c \delta^{a_1 a_2}$, multiplying a strictly scaleless massless external-$\phi$ bubble (vanishing in dimensional regularization).
+As established in Appendix A of `arXiv:2606.27022`, loop-level bleaching $\mathcal B_q$ ($T^q \to \mathbf{1}$) must be applied **before** internal color contraction $\mathcal C$. With $\operatorname{tr}(T^a T^b) = \delta^{ab}$:
+$$\mathcal B_q(f^{qbc}) = 0, \qquad \mathcal B_q(d^{qbc}) = 2\delta^{bc}.$$
+Applying $\mathcal C \circ \mathcal B_q$ across all eight topologies:
+- **Topologies (3), (4), (6), (8):** Each contains $f^{q b_1 b_3}$ (or $f^{q b_2 b_1}$), so $\mathcal B_q(C_{3,4,6,8}) = 0$ identically **before** contraction. Every massive-$\bar H$ loop and every 1PR $\bar H$-pole diagram drops out completely.
+- **Topologies (2), (7):** $\mathcal B_q(C_2) = 2\delta^{b_1 b_3} f^{b_1 b_2 b_3} f^{b_2 a_1 a_2} = 0$; $\mathcal B_q(C_7) = 0$ since $f^{b_1 b_3 b_3}=0$.
+- **Topology (5):** $\mathcal C \circ \mathcal B_q(C_5) = 2\delta^{b_2 a_2} f^{b_2 b_1 b_3} f^{b_3 b_1 a_1} = 4 N_c \delta^{a_1 a_2}$, multiplying a strictly scaleless massless external-$\phi$ bubble (vanishing in dimensional regularization).
 - **Topology (1):**
-  $$\cint \circ \blc_q(C_1) = 2\delta^{b_1 b_3} f^{b_1 a_1 b_2} f^{b_2 a_2 b_3} = 2(2 N_c \delta^{a_1 a_2}) = \mathbf{4 N_c \delta^{a_1 a_2}},$$
-  whereas contracting first and bleaching second gives $\blc_q \circ \cint(C_1) = \blc_q(N_c d^{q a_1 a_2}) = 2 N_c \delta^{a_1 a_2}$. Thus $\cint$ and $\blc_q$ fail to commute by an exact **factor of 2 even on Topology (1)**!
+  $$\mathcal C \circ \mathcal B_q(C_1) = 2\delta^{b_1 b_3} f^{b_1 a_1 b_2} f^{b_2 a_2 b_3} = 2(2 N_c \delta^{a_1 a_2}) = \mathbf{4 N_c \delta^{a_1 a_2}},$$
+  whereas contracting first and bleaching second gives $\mathcal B_q \circ \mathcal C(C_1) = \mathcal B_q(N_c d^{q a_1 a_2}) = 2 N_c \delta^{a_1 a_2}$. Thus $\mathcal C$ and $\mathcal B_q$ fail to commute by an exact **factor of 2 even on Topology (1)**!
 
-Combining $\cint \circ \blc_q(C_1) = 4 N_c \delta^{a_1 a_2}$ with $\frac{g^2}{2}$, symmetry factor $\frac{1}{S_1} = \frac{1}{2}$, $\sum_{\sigma_2}$ (factor $2$), and dividing by the bleached tree form factor $\blc_q(d^{q a_1 a_2}) = 2\delta^{a_1 a_2}$ yields, for **all off-shell $q^2 = s_{12}$** in our canonical CK solution ($N_1 = \frac{1}{2} D_1 - D_2 + \frac{1}{2} D_{3A} - 2 s_{12}$):
+Combining $\mathcal C \circ \mathcal B_q(C_1) = 4 N_c \delta^{a_1 a_2}$ with $\frac{g^2}{2}$, symmetry factor $\frac{1}{S_1} = \frac{1}{2}$, $\sum_{\sigma_2}$ (factor $2$), and dividing by the bleached tree form factor $\mathcal B_q(d^{q a_1 a_2}) = 2\delta^{a_1 a_2}$ yields, for generic $q^2=s_{12}\ne 0$ in this representative ($N_1 = \frac{1}{2} D_1 - D_2 + \frac{1}{2} D_{3A} - 2 s_{12}$):
 $$\frac{\mathcal{F}^{(1)}_{\operatorname{tr}(\phi^2)}(s_{12})}{\mathcal{F}^{(0)}_{\operatorname{tr}(\phi^2)}} = \frac{(g^2/2) \cdot 2 \cdot (1/2) \cdot 4 N_c \delta^{a_1 a_2}}{2\delta^{a_1 a_2}} \int \frac{d^D\ell}{(2\pi)^D} \frac{N_1}{D_1 D_2 D_{3A}} = g^2 N_c \Big[-2 s_{12} C_0^{\text{A}}(s_{12}) - B_0(s_{12}; 0, 0)\Big]$$
-$$= g^2 N_c\, \frac{i}{(4\pi)^{D/2}} \Gamma(1+\epsilon)(-s_{12} - i0)^{-\epsilon}\left[ -\frac{2}{\epsilon^2} - \frac{1}{\epsilon} - 2 + \frac{\pi^2}{3} + O(\epsilon) \right],$$
-(or at $s_{12} = m^2$, extracting $c_\Gamma = \frac{i}{(4\pi)^{D/2}}\Gamma(1+\epsilon)(m^2)^{-\epsilon}$: $-\frac{2}{\epsilon^2} - \frac{1+2i\pi}{\epsilon} - 2 + \frac{4\pi^2}{3} - i\pi + O(\epsilon)$). This reproduces the exact one-loop $\operatorname{tr}(\phi^2)$ Sudakov form factor in Yang–Mills–scalar theory, with exact Catani IR double pole $-2 C_A / \epsilon^2$ (since $\mathbf{T}_1\cdot\mathbf{T}_2 = -C_A$ for a color singlet).
 
----
 
-## 5. Complete Gravitational Double Copy & Exact Fate of Massive-Tadpole Terms
+Here $C_0^{\rm A}=\int 1/(UV D_{3A})$. The simplification uses vanishing massless bubbles on the two null external momenta. The bleaching calculation tests the surviving gauge graphs and cannot fix a color-zero contact.
 
-Replacing $C_i \to N_i$ in the full 8-topology integrand gives the gravitational double copy
-$$\mathcal{M}_3^{(1)}(1^\phi, 2^\phi, q^H) = \sum_{\sigma_2} \sum_{i=1}^{8} \int \frac{d^D\ell}{(2\pi)^D} \frac{1}{S_i} \frac{N_i^2}{D_i}.$$
+## 5. Squared graphs and the independent local calculation
 
-### 5.1 Complete Parameter Independence of $(c_{1,1}, c_{1,2}, c_{3,2})$ and Exact $\kappa$-Dependence
-Performing exact $D$-dimensional Passarino–Veltman reduction on the full 4-parameter family $(c_{1,1}, c_{1,2}, c_{3,1}, c_{3,2})$ (with $\kappa = c_{3,1} - c_{3,2}$):
-- **1PI massless sector (Topologies 1 + 2) at $q^2 = m^2$:**
-  $$\mathcal{M}_{3,\text{1PI}}^{\text{A}}(m^2) = 4 m^4 C_0^{\text{A}}(m^2) + \frac{7D - 6}{2(D - 1)} m^2 B_0(m^2; 0, 0),$$
-  strictly independent of all four parameters.
-- **1PI massive sector (Topology 3) at $q^2 = m^2$:**
-  $$\mathcal{M}_{3,\text{1PI}}^{\text{B}}(m^2) = 8 m^4 C_0^{\text{B}}(m^2) + 4(3 - \kappa) m^2 B_0(m^2; 0, m^2) + \frac{D(\kappa^2 + 2\kappa - 31) - 16}{4 D} A_0(m^2).$$
-- **1PR gravitational self-energy (Topology 4, weight $2/S_4 = 1$):**
-  $$\Sigma_H^{\text{DC}}(q^2) = \left[16 m^4 + 4(\kappa + 3) m^2 \Delta + \frac{(\kappa+3)^2}{4}\Delta^2\right] B_0(q^2; 0, m^2) + \left[\frac{(\kappa - 7)(\kappa + 1)}{2} m^2 - \frac{(\kappa + 1)(\kappa + 5)}{4}\Delta\right] A_0(m^2).$$
-  Consequently, the on-shell mass counterterm and wave-function derivative are
-  $$\delta m_{H,\text{DC}}^2 = \Sigma_H^{\text{DC}}(m^2) = \frac{D(\kappa^2 - 6\kappa + 9) - 3\kappa^2 + 18\kappa - 11}{2(D-3)} m^2 A_0(m^2),$$
-  $$\Sigma_H^{\text{DC}\,\prime}(m^2) = 4(\kappa + 1) m^2 B_0(m^2; 0, m^2) - \frac{(\kappa + 1)(\kappa + 5)}{4} A_0(m^2).$$
-- **Full LSZ-renormalized on-shell gravitational amplitude $\mathcal{M}_3^{(1),\text{OS}} = \mathcal{M}_{3,\text{1PI}}^{\text{A}} + \mathcal{M}_{3,\text{1PI}}^{\text{B}} + \frac{1}{2}\Sigma_H^{\text{DC}\,\prime}(m^2)$:**
-  $$\mathcal{M}_3^{(1),\text{OS}}(\kappa) = 4 m^4 C_0^{\text{A}}(m^2) + 8 m^4 C_0^{\text{B}}(m^2) + \frac{7D-6}{2(D-1)} m^2 B_0(m^2;0,0) + 2(7 - \kappa) m^2 B_0(m^2;0,m^2) + \frac{D\kappa^2 - 2D\kappa - 67D - 32}{8D} A_0(m^2).$$
+### 5.1 Master reduction before eliminating the threshold bubble
 
-**Key theorem:** All three residual gauge parameters $(c_{1,1}, c_{1,2}, c_{3,2})$ cancel out **identically** from $\mathcal{M}_3^{(1),\text{OS}}$, $\delta m_{H,\text{DC}}^2$, and $\Sigma_H^{\text{DC}\,\prime}(m^2)$. Only the massive-tadpole parameter $\kappa = c_{3,1} - c_{3,2}$ survives, affecting **both** the $A_0(m^2)$ and $B_0(m^2;0,m^2)$ coefficients in $\mathcal{M}_3^{(1),\text{OS}}$ as well as $\delta m_{H,\text{DC}}^2$.
+Let $C_B=\int1/(UVW)$, $B=B(M)$. The massive triangle numerator is $N_3=-U+V+W/2+2M+3\Delta/2$ and the heavy numerator is $N_4=-U+2W+4M+2\Delta$. At threshold let $T(f)=\int f/(UVW)$. A factor of $W$ leaves scaleless integrals for the quadratic polynomials here. The other entries are
+$$
+T(1)=C_B,\quad T(U)=A/M,\quad T(V)=B,\quad T(UV)=A,\quad
+T(U^2)=(2-2/D)A,\quad T(V^2)=A/2.
+$$
+For the first quadratic term shift to $j=\ell+p_1$. The vector integral of $j$ over $VW$ is $-p_2 (D-2)A/(DM)$, since the parameter average of $x$ with weight $x^{-\epsilon}$ is $(D-2)/D$. For the other term use $2\ell\cdot(p_1+p_2)=W-U-\Delta$ and Lorentz covariance of the $UW$ bubble. Thus
+$$2T(N_3^2)=8M^2 C_B+8MB+(-7-4/D)A.$$
+For the bubble $\int U/W=(M+s)A$ by shifting the integration variable. This gives
+$$
+\Sigma_{\rm sq}(s)=\int\frac{N_4^2}{UW}=(4M+2\Delta)^2B(s)-(6M+3\Delta)A.
+$$
+The residue is $2(D+1)MA/(D-3)$ and the derivative is $8MB-3A$. The massive-sector candidate after half the residue derivative is therefore
+$$
+8M^2 C_B+12MB+(-17/2-4/D)A.
+$$
+We have kept $B$ as a distinct label for comparing reductions, despite its threshold relation to $A$. The discrepancy below also survives eliminating $B$. No claim about a physical coefficient follows from squaring the subtracted gauge integrand alone.
 
-Setting the physical massive-tadpole value $\kappa = 1$ ($\alpha_1 = -1$) gives our complete closed-form gravitational amplitude:
-$$\delta m_{H,\text{grav}}^2 = \frac{2(D+1)}{D-3} m^2 A_0(m^2), \qquad \Sigma_H^{\text{DC}\,\prime}(m^2) = 8 m^2 B_0(m^2;0,m^2) - 3 A_0(m^2) = \frac{D+1}{D-3} A_0(m^2),$$
-$$\boxed{\mathcal{M}_3^{(1),\text{OS}} = 4 m^4 C_0^{\text{A}}(m^2) + 8 m^4 C_0^{\text{B}}(m^2) + \frac{7D - 6}{2(D - 1)} m^2 B_0(m^2; 0, 0) + 12 m^2 B_0(m^2; 0, m^2) - \left(\frac{17}{2} + \frac{4}{D}\right) A_0(m^2).}$$
-Expanding in $D = 4 - 2\epsilon$ (stripping $c_\Gamma = \frac{i}{(4\pi)^{D/2}} \Gamma(1+\epsilon) (m^2)^{-\epsilon}$):
-$$\frac{\mathcal{M}_3^{(1),\text{OS}}}{m^2\, c_\Gamma} = \frac{37}{6\epsilon} + \frac{4 i\pi}{\epsilon} + \frac{193}{9} - \frac{8\pi^2}{3} + \frac{11 i\pi}{3} + O(\epsilon).$$
+### 5.2 Regulated massive-loop vacuum insertions in graphs (6) and (7)
 
-### 5.2 Exact 4-Class Classification of Which Tadpole Terms Contribute to Gravity
-Every tadpole term in the one-loop dyed theory falls into one of four classes with a definite fate after off-shell regularization, renormalization, and $q^2 \to m^2$:
+A closed, translation-invariant one-point function carries $(2\pi)^D\delta^D(r)$. A value of its amputated loop at a general nonzero bridge momentum cannot be inferred from the forward cut. We specify the following extension and subtraction. Strip the delta function from the one-point coefficient and multiply **both** that coefficient and its counterterm by the same smooth approximate delta function $f_\sigma(r)$. In the attached tree impose $q+p_1+p_2+r=0$. Keep
+$$
+(P,M)=(q,m),(p_1,0),(p_2,0),\quad
+x=P^2-M^2,\quad d=(P+r)^2-M^2,\quad b=r^2-\mu_b^2 .
+$$
+All three external virtualities and $\mu_b^2$ are nonzero. Use generic momenta away from $bd=0$, or common pole prescriptions. Here $\mu_b$ only regulates multiplication of the bridge by the source. One may take compact support near zero avoiding the poles at fixed regulators. In particular graph (6) has denominator $bd$ after the massive loop integration, with $d=(p_1+p_2)^2-m^2$, which differs from $x$ away from the forward limit.
 
-| Class | Origin in Dyed Integrand | Fate in Gauge Theory | Fate in Gravitational Double Copy (after LSZ renorm. & $q^2 \to m^2$) |
-| :---: | :--- | :--- | :--- |
-| **T1** | Scaleless massless tadpoles ($\Pbas^{\text{A,B}}[1,0,0]$, seagulls, $\alpha_3 D_{3B}$ in $N_4$, Top 8 & 9) | Vanishes identically in dim-reg. | **DOES NOT CONTRIBUTE.** Every term involving $\alpha_3 D_{3B}$ in $N_4^2/(\Delta D_1 D_{3B})$ cancels $D_{3B}$ and integrates to $0$ in dim-reg. |
-| **T2** | Reducible massive $H$-tadpole $\frac{\alpha_1}{\Delta}\Pbas^{\text{B}}[0,0,1]$ inside 1PR Topology (4) ($\alpha_1 = -1$) | $-\frac{2}{\Delta} A_0(m^2)$, 100% absorbed into $\delta m_{H,\text{gauge}}^2$; $0$ finite remainder. | **SURVIVES & CONTRIBUTES.** Produces $-6 m^2 A_0(m^2)$ in $\delta m_{H,\text{grav}}^2$ (matching Einstein–dilaton + $H^2(\partial H)^2$ mass shift) **and** a finite $O(\Delta^0)$ shift $(2\alpha_\Delta\alpha_1 + \alpha_1^2)A_0 = -3 A_0$ in $\Sigma_H^{\text{DC}\,\prime}(m^2)$, contributing **$-\frac{3}{2} A_0(m^2)$** to $\mathcal{M}_3^{(1),\text{OS}}$ via the LSZ half-residue. |
-| **T3** | Reducible massive $H$-tadpoles & zero-momentum massive bubbles in 1PI Topology (3) ($N_3^2/(D_1 D_2 D_{3B})$) | $-\frac{2}{m^2} A_0(m^2)$ from $B_0(0;0,m^2)$ only (no 1-prop tadpole at gauge level). | **SURVIVES & CONTRIBUTES.** Degree-4 $N_3^2$ generates genuine 1-propagator massive tadpoles + tensor massive bubbles summing to **$(-7 - \frac{4}{D}) A_0(m^2)$** in $\mathcal{M}_3^{(1),\text{OS}}$. |
-| **T4** | Genuine cubic massive $H$-tadpole graphs Top (6) ($N_6 = -4 k\cdot q$) and Top (7) ($N_7 = 4 k\cdot p_1$) | Vanishes identically ($C_6 = C_7 = 0$ and odd in $k$). | **DOES NOT CONTRIBUTE TO FLAT-SPACE S-MATRIX.** Top (7) vanishes identically on massless $\phi$ legs ($\int (k\cdot p_1)^2/(k^2-m^2) \propto p_1^2 = 0$). Top (6) gives $\frac{16 m^2 q^2}{D r^2 \Delta} A_0(m^2)$, which is the one-loop **vacuum cosmological-constant / dilaton tadpole** ($\langle T_{\mu\nu}\rangle = \frac{m^2}{D} A_0 \eta_{\mu\nu}$), canceled identically by flat-space vacuum tadpole counterterms $\delta\Lambda\sqrt{-g} + \delta t_\varphi\sqrt{-g}\,\varphi$. *(Crucially, Top (6) still determines $\kappa = 1$ at the integrand level via Jacobi (4–6)!)* |
+**Cubic numerator prescription.** For the pair $k+r/2,-k+r/2$ the difference momentum is $2k$. The other scalar pair has difference $2P+r$. Continue the squared current as $[2k\cdot(2P+r)]^2$ with the loop coefficient defined at zero injection. Per occurrence, before graph weights, dimensional regularization gives
+$$
+\int_k\frac{4k_\mu k_\nu}{k^2-m^2}=4C\eta_{\mu\nu},
+\qquad C=\frac{m^2}{D}A_0(m^2),
+$$
+by Lorentz invariance and $\int_k1=0$. In the gauge amplitude the closed color factor already vanishes. In the squared current the unrenormalized insertion is
+$$
+4C f_\sigma(r)\frac{(2P+r)^2}{bd}
+=4C f_\sigma(r)
+\left[\frac{2}{b}+\frac{4M^2+2x-\mu_b^2}{bd}-\frac1d\right].
+$$
+The first term cancels the neighboring scalar propagator and the last cancels the bridge. Omitting the $\mu_b^2$ term would spoil the identity. At $r=0$ with the virtualities fixed, the expression divided by $f_\sigma$ is $16C(M^2+x)/(b x)$. For a massless leg it equals $16C/b$, so setting $p_i^2=0$ in the numerator alone is invalid.
 
-Combined surviving massive-tadpole contribution to $\mathcal{M}_3^{(1),\text{OS}}$: $(-\frac{3}{2}) + (-7 - \frac{4}{D}) = \mathbf{-\frac{17}{2} - \frac{4}{D}}$ times $A_0(m^2)$.
+Define subtraction on the **whole source** by $4C\eta_{\mu\nu}\mapsto(4C-4C)\eta_{\mu\nu}$ before propagator cancellations, with identical smearing, routing, weights and attached current. The counterterm thus cancels all three displayed terms at finite regulators. This prescription removes the full one-point coefficient, including its finite part. Subtracting only the pole residue of the forward tree would leave the contact terms undetermined.
 
-### 5.3 Independent Cross-Check Against $\mathcal{L}^{\text{grav}}$ and Field-Redefinition Invariance
-To prove independently that the double-copy massive-tadpole coefficient $-\frac{17}{2} - \frac{4}{D}$ and mass shift $\frac{2(D+1)}{D-3} m^2 A_0$ are exact physical gravitational results, we determine the tree-level Einstein-frame gravitational Lagrangian $\mathcal{L}^{\text{grav}}$ corresponding to $(\mathcal{L}^{\overline{\text{YMsH}}}_{\operatorname{tr}(\phi^2)})^{\otimes 2}$ through five points (with $\kappa_{\text{gr}} = 4$ matching $N_i^2$):
-1. **3-point:** Minimal graviton coupling to $\phi$ and $H$, plus string-frame-induced dilaton mass coupling $-\frac{1}{2} m^2 e^{\frac{4}{\sqrt{D-2}}\varphi} H^2$ (giving $V_{HH\varphi} = -\frac{4 m^2}{\sqrt{D-2}}$, $V_{\phi\phi\varphi} = 0$) and $\sqrt{-g} e^{\frac{4}{\sqrt{D-2}}\varphi} H\phi^2$ (giving $V_{H\phi^2 h}^{\mu\nu} = -2\eta^{\mu\nu}$, $V_{H\phi^2 \varphi} = +\frac{4}{\sqrt{D-2}}$).
-2. **4-point trees (verified symbolically in general $D$):**
-   - $\mathcal{M}_4(\phi,\phi,\phi,\phi)$: exact pure Einstein gravity (zero $\phi^4$ contact term).
-   - $\mathcal{M}_4(H,H,H,H) - \mathcal{M}_4^{\text{Ein+dil}} = s + t + u = p_1^2 + p_2^2 + p_3^2 + p_4^2$ ($= 4 m^2$ on-shell): a 2-derivative contact vertex $H^2(\partial H)^2$.
-   - $\mathcal{M}_4(\phi_1,\phi_2,H_3,H_4) - \mathcal{M}_4^{\text{Ein}} = +s$: a 2-derivative contact vertex $(\partial\phi)^2 H^2$.
-3. **5-point tree $\mathcal{M}_5(1^\phi, 2^\phi, q^H, 4^H, 5^H)$ (verified to exact `0` across multiple rational kinematics for symbolic $D$):**
-   $$\mathcal{M}_5^{\text{DC}} = \mathcal{M}_5^{\text{Ein+dil}} + \sum_{(a,b)}\left(\frac{s_{ab}}{d_1} + \frac{s_{ab}}{d_2}\right) + \frac{4 m^2}{s_{12} - m^2} - 2,$$
-   uniquely identifying a 5-point contact vertex $V_{H^3\phi^2} = -2$.
+**Vacuum condition in a metric and dilaton description.** Write the stripped loop sources as $T_h^{\mu\nu}=t_h\eta^{\mu\nu}$ and $T_\varphi=t_\varphi$. Choose the linear terms of $\delta\Lambda\sqrt{-g}+\delta t\sqrt{-g}\,\varphi$ to impose $t_h+t_h^{\rm ct}=t_\varphi+t_\varphi^{\rm ct}=0$ at the chosen flat background. Denote these two sums by $\bar t_h,\bar t_\varphi$. With coupling factors included in the vertices, the complete one-source attachment to the normalized tree has the form
+$$
+\frac{f_\sigma(r)}{b}\left[
+-\frac{2\bar t_h}{D-2}\left(\operatorname{tr}W_h+
+\sum_{P}\frac{\operatorname{tr}V_h(P,-P-r)}{d_P}\right)
++\bar t_\varphi\left(W_\varphi+
+\sum_P\frac{V_\varphi(P,-P-r)}{d_P}\right)\right].
+$$
+Here the de Donder numerator sends $\eta$ to $-2\eta/(D-2)$, $V$ emits from a scalar line and $W$ emits directly from the $H\phi^2$ vertex, including its metric volume factor and dilaton dressing. For example, in the convention $V_h^{\mu\nu}(u,v)=2[u^\mu v^\nu+v^\mu u^\nu-\eta^{\mu\nu}(u\cdot v+M^2)]$,
+$$
+\operatorname{tr}V_h(P,-P-r)=-4M^2+(D-2)(x+d-r^2).
+$$
+Thus the $d$ and $r^2$ cancellations in this current, as well as the direct $W$ contacts, multiply vanishing source sums. This argument applies separately to each field and does not require identifying the two off-shell continuations.
 
-Computing all one-loop Feynman diagrams of $\mathcal{L}^{\text{grav}}$ in the massive-$H$ sector directly in de Donder gauge gives:
-- **1PI massive sector:** $2\,\text{Tri}_{\text{Ein}} + \text{Bub}_{\text{Ein+dil}} + 2\,\text{Bub}_{(\partial\phi)^2 H^2} + \frac{1}{2}(-2) A_0 = 8 m^4 C_0^{\text{B}} + 8 m^2 B_0(m^2;0,m^2) + (-9 - \frac{4}{D}) A_0(m^2)$.
-- **1PR self-energy:** $\Sigma_H^{\text{Lgrav}}(q^2) = (16 m^4 + 16 m^2 \Delta) B_0(q^2;0,m^2) - 8 m^2 A_0 + \frac{1}{2}(4 m^2 + 2\Delta) A_0 = (16 m^4 + 16 m^2\Delta) B_0(q^2;0,m^2) + (-6 m^2 + \Delta) A_0$, giving
-  $$\delta m_{H,\text{Lgrav}}^2 = \frac{2(D+1)}{D-3} m^2 A_0(m^2) = \delta m_{H,\text{DC}}^2, \qquad \Sigma_H^{\text{Lgrav}\,\prime}(m^2) = 8 m^2 B_0(m^2;0,m^2) + A_0(m^2).$$
-- **LSZ renormalized on-shell sum:**
-  $$\mathcal{M}_{3,\text{1PI}}^{\text{Lgrav}} + \frac{1}{2}\Sigma_H^{\text{Lgrav}\,\prime}(m^2) = 8 m^4 C_0^{\text{B}} + 12 m^2 B_0(m^2;0,m^2) - \left(\frac{17}{2} + \frac{4}{D}\right) A_0(m^2) = \mathcal{M}_{3,\text{massive}}^{(1),\text{OS, DC}}!$$
+**LSZ and scope.** After the source subtraction take the forward limit at fixed virtualities, remove the bridge regulator, then take the external pole limits. The source-induced two-point insertion on each leg vanishes as a function of $x$ in a punctured neighborhood of zero and extends by zero. Both its mass shift and its derivative vanish. The direct vertex insertion also vanishes. In the half-residue convention of this calculation,
+$$
+\delta\mathcal M_{\rm vac}^{\rm OS}
+=\delta V_{\rm vac}+\tfrac12\left[
+\Sigma_{H,\rm vac}'(m^2)+2\Sigma_{\phi,\rm vac}'(0)\right]=0 .
+$$
+This statement concerns only terms explicitly proportional to the subtracted one-point sources. A separate local numerator proportional to $r^2$ can cancel a bridge and produce an ordinary local interaction. Its assignment cannot be fixed by the forward residue. In particular a massive-loop contraction of $H^3\phi^2$ or $H^2(\partial\phi)^2$, or a finite $H\phi^2$ counterterm, needs independent matching. The vacuum condition supplies no compensating finite term for a discrepancy in that matching.
 
-The exact off-shell differences $\mathcal{M}_{\text{1PI}}^{\text{DC}} - \mathcal{M}_{\text{1PI}}^{\text{Lgrav}} = +2 A_0$ and $\Sigma_H^{\text{DC}\,\prime} - \Sigma_H^{\text{Lgrav}\,\prime} = -4 A_0$ are precisely generated by the nonlinear field redefinition $H \to H + c\, H^3$ with $c = \frac{2}{3}$ (which shifts $\delta\mathcal{M}_{\text{1PI}} = +3 c A_0 = +2 A_0$ and $\delta\Sigma_H'(m^2) = -6 c A_0 = -4 A_0$, leaving the physical LSZ amplitude $\mathcal{M}_{\text{1PI}} + \frac{1}{2}\Sigma_H'$ strictly invariant while exposing why naive pole subtraction fails).
+### 5.3 Five-point matching and the three external residues
 
----
+Here is a separate calculation in a specified local completion. It concerns the massive-loop sector after subtraction of the complete vacuum one-point functions, with no independently fitted one-loop $H\phi^2$ vertex. Write $M=m^2$, $A=A_0(M)$, $B(Q)=B_0(Q;0,M)$, $B=B(M)$, $C=C_0^{\rm B}(M)$. Retain $B$ separately from $A$ in the comparison.
 
-## 6. Unitarity Cuts, Optical Theorem, Physical Pole Residues, and Weinberg IR Check
+**Rules.** Use reduced vertices with positive scalar denominators and unit $H\phi^2$ vertex. For scalar momenta $u,v$ outgoing and mass squared $n$, use
+$$
+ T_n^{\mu\nu}=2[u^\mu v^\nu+v^\mu u^\nu-\eta^{\mu\nu}(u\cdot v+n)],\qquad
+ L_n=4n/\sqrt{D-2}
+$$
+for the graviton and dilaton. The insertion contacts with these fields are $-2\eta^{\mu\nu}$ and $4/\sqrt{D-2}$. Contract symmetric tensors by $T:P:R=T:R-\mathrm{tr}(T)\mathrm{tr}(R)/(D-2)$. These are reduced signs throughout, including for contact exchange. For example they follow from taking minus the action vertex, $g=\eta-4h$ to linear order, scalar kinetic terms minimally coupled and the mass and insertion terms $-(M H^2+H\phi^2)e^{4\varphi/\sqrt{D-2}}/2$ times $\sqrt{-g}$, with couplings stripped.
 
-1. **Gravity Cut (a) (massless $\phi\phi$ cut, valid off-shell for all $s_{12}$):**
-   $$\left.\frac{1}{2}\left(\frac{N_1(1,2)^2}{t} + \frac{N_1(2,1)^2}{u} + \frac{N_2^2}{s_{12}}\right)\right|_{\ell^2 = (\ell+q)^2 = 0} = \frac{1}{2} \mathcal{M}_3^{\text{tree}}(q^H, -\ell_1^\phi, -\ell_2^\phi)\, \mathcal{M}_4^{\text{tree}}(1^\phi, 2^\phi, \ell_2^\phi, \ell_1^\phi),$$
-   with $\mathcal{M}_4^{\text{tree}} = -4(\frac{tu}{s_{12}} + \frac{s_{12} u}{t} + \frac{s_{12} t}{u})$.
-2. **Gravity Cut (b) (massless $\phi$ + massive $H$ cut):**
-   $$\left.\frac{N_3^2}{\ell^2}\right|_{(\ell+p_1)^2=0,\, (\ell+q)^2=m^2,\, \Delta=0} = \frac{(2\ell\cdot p_1 + 2 m^2)^2}{-2\ell\cdot p_1} = \mathcal{M}_4^{\text{tree}}(q^H, 1^\phi, -\ell_1^\phi, -\ell_2^H)\, \mathcal{M}_3^{\text{tree}}(2^\phi, \ell_1^\phi, \ell_2^H).$$
-3. **Gravity Cut (c) (massless graviton + dilaton + $B$-field + massive $H$ cut):**
-   At the 1PR pole residue $\Delta \to 0$, all four legs of $\mathcal{M}_4$ and all three legs of $\mathcal{M}_3$ are strictly on-shell, so $\ell\cdot(2q-\ell) = 0$ and the exact $D$-dimensional physical state sum $P_{\mu\rho} P_{\nu\sigma} = P_{\text{grav}} + P_{\text{dil}} + P_B$ collapses to $\eta_{\mu\rho}\eta_{\nu\sigma}$, yielding residue $16 m^4 / \Delta$ (matching $N_4^2/\Delta$) and exact $t,u$-channel pole residues $(2\ell\cdot p_1 + 2 m^2)^2/(2\ell\cdot p_1)$ (matching $N_3^2/D_2$).
-4. **Optical Theorem at $q^2 = m^2$:**
-   At $q^2 = m^2$, Cut (a) is the sole open physical two-body threshold. Integrating $\frac{1}{2}\mathcal{M}_4^{\text{tree}}(1^\phi, 2^\phi, \ell_2^\phi, \ell_1^\phi)$ over the exact $D = 4 - 2\epsilon$ two-body phase space gives
-   $$\operatorname{Im}\!\left[\frac{\mathcal{M}_3^{(1),\text{OS}}}{m^2\, c_\Gamma}\right] = \frac{4\pi}{\epsilon} + \frac{11\pi}{3},$$
-   matching the integrated imaginary part of $\mathcal{M}_3^{(1),\text{OS}}$ identically.
-5. **Physical 1PR Pole Residues ($q^2 \to m^2$):**
-   - Gauge theory: $\lim_{\Delta\to 0} \Delta\, \amp_3^{(1)}/\tilde{C} = \frac{2(D-1)}{D-3} A_0(m^2) = \delta m_{H,\text{gauge}}^2 / \tilde{C}$.
-   - Gravity: $\lim_{\Delta\to 0} \Delta\, \mathcal{M}_3^{(1)} = \frac{2(D+1)}{D-3} m^2 A_0(m^2) = \delta m_{H,\text{grav}}^2$, matching $\Sigma_H^{\text{Lgrav}}(m^2)$ identically for all $D$.
-6. **Weinberg Gravitational IR Theorem ($D = 4 - 2\epsilon$):**
-   The $1/\epsilon^2$ collinear double poles cancel identically between the massless and massive triangles ($+4/\epsilon^2$ from $4 m^4 C_0^{\text{A}}$ and $-4/\epsilon^2$ from $8 m^4 C_0^{\text{B}}$), confirming the absence of collinear divergences in gravity. The triangle soft-graviton $1/\epsilon$ pole is purely imaginary, $+4 i\pi m^2/\epsilon$, matching Weinberg's universal soft Coulomb phase (with vanishing real triangle soft-log because $|2 p_i\cdot p_j|/m^2 = 1$ for all pairs $(1,2), (1,q), (2,q)$).
+Choose the following scalar vertices at **all** virtualities, keeping $\alpha,\beta$ fixed throughout:
+$$
+ U_{HH\phi\phi}=(p+p')^2-\beta(p^2+p'^2),\quad
+ W_{HHHH}=4M+\alpha\sum_i(k_i^2-M),\quad
+ V_{HHH\phi\phi}=V ,
+$$
+where $p,p'$ are the light momenta. One may set $\alpha=\beta=1$ for the two derivative vertices of the initial proposal. At $\alpha=\beta=0$ the quartic terms in the action are $-\partial_\mu(H^2)\partial^\mu(\phi^2)/4-4M H^4/4!$. To this order the changes follow from $H\mapsto H-\alpha H^3/6$ and $\phi\mapsto\phi+\beta H^2\phi/2$ in the free and insertion terms. The induced insertion contact is included below. Additional powers of the gravitational coupling from transforming interactions are beyond the order considered, and the local Jacobian gives a scaleless integral in dimensional regularization.
 
----
+**Rematch.** For one pair of on-shell heavy momenta $h_a,h_b$, put $K=h_a+h_b$, $s=K^2$. For each of the three remaining legs $r$ put $n_r=p_r^2$, $d_r=(K+p_r)^2-n_r$, $y_r=(h_a-h_b)\cdot p_r$. The squared cubic numerator is $4y_r^2$. Direct contraction of $T_M(h_a,h_b)$ with $T_{n_r}(p_r,-K-p_r)$, including the dilaton product, gives $4y_r^2-(s-d_r)^2$. At $d_r=0$ the difference divided by $s$ is $s$, giving the mixed on-shell contact and, in the three heavy channels, $\sum s=4M$. The contraction with the insertion contacts is $-4s$. Thus the five-point difference between the cubic squares and these exchanges, for this pair, is
+$$
+ \sum_r\frac{(s-d_r)^2}{s d_r}+4=\sum_r\frac{s}{d_r}-1,
+ \qquad \sum_r d_r=s .
+$$
+The three choices of heavy pair have common heavy denominator $f=(p_1+p_2)^2-M$ and $\sum_{a<b}s_{ab}=4M+f$. The six light exchanges use $s/d_i-\beta$ each. The heavy exchange uses $4M/f+\alpha$. Subtracting them leaves
+$$
+ V=-2+6\beta-\alpha .
+$$
+This agrees with transforming the insertion in the action. In particular the two derivative vertices require $V=3$.
 
-## References (Directly Opened and Verified)
+**Loop.** Let $Q=q^2$, $k=\ell-q$, $a=\ell^2$, $b=(\ell+p_1)^2$, $c=k^2-M$. The tensor contractions above give triangle numerator $4M(M-a+b+c)$ and insertion bubble numerator $-4(a-c)$ at $Q=M$. The mixed bubble uses $a-\beta b$. In the common loop measure
+$$
+ \int\frac{1}{bc}=\frac A M,\qquad
+ \int\frac{k^\mu}{bc}=\frac{2p_2^\mu}{D}\frac A M,\qquad
+ \int\frac{a}{bc}=(2-2/D)A .
+$$
+Indeed $b=(k-p_2)^2$, and the Feynman parameter on $c$ has weight $x^{D/2-2}$ with mean of $1-x$ equal to $2/D$. These identities give
+$$
+ \mathcal V=\int\left[
+ \frac{8M(M-a+b+c)}{abc}-\frac{4(a-c)}{ac}
+ +\frac{2(a-\beta b)}{bc}+\frac V{2c}\right]
+ =8M^2C+8MB+(-9-4/D+\beta-\alpha/2)A .
+$$
 
-- X. Li, G. Yang, and G. Zhu, *Dyeing form factors as amplitudes*, `https://arxiv.org/abs/2606.27022` (especially Sections 2–3 and Appendix A).
+The heavy exchange numerator at general $Q$ is $16MQ-8Ma+8(M+Q)c$. Its scalar seagull uses $W=4M+2\alpha(Q-M+c)$. The analogous light seagull has $U(p,-p)=-2\beta p^2$. Each closed identical scalar pair has weight $1/2$. Dropping scaleless terms gives
+$$
+ \Sigma_H(Q)=16MQ B(Q)+[-6M+\alpha(Q-M)]A,\qquad
+ \Sigma_\phi(p^2)=-\beta p^2 A .
+$$
+These are the massive contributions. With the pole subtraction of §3.2, $\delta m_H^2=2(D+1)MA/(D-3)$ and $\delta m_\phi^2=0$. Using $B'(M)=-B/(2M)$, the respective half-residues are $4MB+\alpha A/2$ and $-\beta A/2$ on **each** light leg. Equivalently these three factors enter the insertion through the field counterterms, only once. The sum is
+$$
+ \mathcal V+\tfrac12\Sigma_H'(M)+2\cdot\tfrac12\Sigma_\phi'(0)
+ =8M^2 C+12MB-(9+4/D)A.
+$$
+The $\alpha,\beta$ dependence cancels. This differs from the §5.1 squared-graph prescription at $\kappa=1$ by $-A/2$. Using $V=-2$ and $\beta=0$ in the vertex graphs while setting $\alpha=1$ in the external leg omitted the change $-\alpha/2$ in $\mathcal V$. A nonlinear redefinition cannot repair that difference. Equality in this comparison would require an additional contribution $+A/2$ on the local-theory side, for example a separately specified matching counterterm in the normalized insertion. A one-loop local multiple of the tree vertex changes neither these tree matches nor the two-particle cuts, so the calculation does not determine such a coefficient. The comparison is before a separate UV prescription for the insertion.
+
+[Exact contraction and reduction check](check_metric.py) uses Python 3 and SymPy.
+
+## 6. Cut checks and limitations
+
+For cut (a) impose $\ell^2=(\ell-q)^2=0$. With $t=2\ell\cdot p_1$ and $u=2\ell\cdot p_2=-s-t$, the two orderings and graph (2) give
+$$
+\frac12\left[\frac{(-2s-t)^2}{t}+\frac{(-2s-u)^2}{u}+\frac{(u-t)^2}{s}\right]
+=-2\left(\frac{tu}{s}+\frac{su}{t}+\frac{st}{u}\right).
+$$
+For cut (b) put $V=W=0,\Delta=0$. Then $U=-t$ and $N_3=2M+t$ giving $(2M+t)^2/(-t)$. These are checks of the four-scalar exchange expressions in the squared convention. They do not determine the contact terms of `5.
+
+### Cut (c), pole residues and a finite-part diagnostic
+
+ Use the routing $\ell^2=0$, $(\ell-q)^2=m^2$, $q^2=m^2+\Delta$. Put $M=m^2$, $t_i=2\ell\cdot p_i$, $(t_1,t_2)=(t,u)$, so $t+u=-\Delta$. Set $r=2q-\ell$ and $e_i=2p_i+\ell$. The right tree has scalar legs $p_1,p_2,q-\ell$ and massless leg $\ell$. Emission from these three scalar legs gives the stripped double-copy tensor
+$$R=\frac{e_1\otimes e_1}{t}+\frac{e_2\otimes e_2}{u}+\frac{r\otimes r}{\Delta}.$$
+Indeed the scalar emission vertex is $2p+\ell$ with propagator $1/(2p\cdot\ell)$ for each on-shell scalar $p$. Their sum $e_1+e_2+r=\ell$ vanishes against a transverse polarization, as required for the three tree numerators. Consequently $\ell\cdot R=\ell$ is longitudinal. On the left the bare continuation of the three-point double copy is $r\otimes r$, with $\ell\cdot r=\Delta$.
+
+For a null reference $n$ define $P=\eta-(\ell n+n\ell)/(\ell\cdot n)$, $\chi=r\cdot n/(\ell\cdot n)$ and $b_i=e_i\cdot n/(\ell\cdot n)$. Summing the full tensor product of transverse vector states (graviton, dilaton and antisymmetric tensor) gives a projector in each factor. For this choice of bare continuation the projected product is
+$$C_P=\sum_{i=1}^2\frac{(rPe_i)^2}{t_i}+\frac{(rPr)^2}{\Delta},\quad
+rPe_i=-2M-\Delta-(1+\chi)t_i-\Delta b_i,\quad rPr=4M+2\Delta(1-\chi).$$
+Here $\ell\cdot e_i=t_i$ and $\ell\cdot(2q-\ell)=\Delta-D_{3B}$ even before imposing the cut. The canonical graph expression instead has $N_{3,i}=2M+t_i+3\Delta/2$ and $N_4=4M+2\Delta$.
+
+Both products have residue $16M^2$ at $\Delta=0$ for fixed nonzero $t$. Taking each scalar-channel residue first, at $t=0$ or $u=0$ with $\Delta\ne0$, gives $4M^2$ in the subsequent $\Delta\to0$ limit for regular reference choices. The two scalar divisors coalesce at $\Delta=0$, so these are separately routed residues. For the finite diagnostic take generic complex cut kinematics with fixed $t\ne0$ and regular $n$ as $\Delta\to0$. With $\chi_0=\chi|_{\Delta=0}$, the two scalar terms tend together to $8M(1+\chi_0)$. Subtracting $16M^2/\Delta$ from the last term leaves $16M(1-\chi_0)$. Hence
+$$\operatorname{FP}_{\Delta=0} C_P=24M-8M\chi_0,\qquad
+\operatorname{FP}_{\Delta=0}\left(\sum_i N_{3,i}^2/t_i+N_4^2/\Delta\right)=24M.$$
+This reference dependence is possible because the external massive leg is off shell during the subtraction. The projected product away from the pole is a diagnostic of that continuation. Only the stated residues are independently matched by this cut. Neither a reference-independent finite cut nor a physical LSZ correction follows from subtracting this integrand pole. See [the symbolic check](check_cut_c.py).
+
+## Status
+
+Partial result. The forward polynomial identities, gauge pole subtraction, bleaching, explicit restricted contact comparison and cut residues are retained. The regular part of cut (c) depends on the reference vector for the bare continuation. A unique renormalized gravitational amplitude, a complete off-shell color–kinematics construction and a physical prescription fixing independent finite local terms remain open.
+
+[Review and corrections requested](https://github.com/OpenRSI-Foundation/physics-commons/issues/11225#issuecomment-8149527458) · [Li, Yang and Zhu, Appendix A](https://arxiv.org/abs/2606.27022)

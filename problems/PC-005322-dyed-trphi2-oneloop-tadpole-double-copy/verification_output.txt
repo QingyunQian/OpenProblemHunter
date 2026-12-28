@@ -1,5 +1,3 @@
-PC-005322 COMPLETE VERIFICATION SUITE
-Extending Appendix A of arXiv:2606.27022 (Li, Yang, Zhu 2026)
 
 ==============================================================================
 1. SU(3) COLOR ALGEBRA, JACOBI IDENTITIES & BLEACHING NON-COMMUTATIVITY
@@ -7,59 +5,30 @@ Extending Appendix A of arXiv:2606.27022 (Li, Yang, Zhu 2026)
   [PASS] tr(T^a T^b) = delta^{ab} and f^{a x y} f^{y x b} = +2 N_c delta^{ab} for SU(3)
   [PASS] C1:C2:C3:C4:C5:C6:C7 = 1:0:1:2:2:0:0 times N_c d^{q a1 a2} and all color Jacobi identities hold
   [PASS] Bleaching non-commutativity verified: T_int(B_q(C1)) = 4 N_c delta = 2 B_q(T_int(C1)), T_int(B_q(C3,C4)) = 0
+Six forward identities, heavy numerator and Ward sign passed.
+Bleached integral, both residues, derivatives and the squared-graph massive sector passed.
+Exchange identities on cuts (a) and (b) passed.
 
 ==============================================================================
-2 & 3. 8-TOPOLOGY CK-DUAL INTEGRAND, CUTS, R_xi INVARIANCE & PV REDUCTION
+verify_bridge.py
 ==============================================================================
-  [PASS] All graph automorphism symmetries verified identically for 4-parameter family
-  [PASS] All 6 one-loop dual Jacobi relations (1-2, 3-4, 1-3-5, 4-6, 6-7, 4-8) verified == 0
-  [PASS] Massive-tadpole Jacobi + spurion-free Top (5) uniquely fixes 1-param family: c11=-3, c12=c32-4, c31=c32+1
-  [PASS] Canonical integer CK solution (c11,c12,c31,c32)=(-3,-1,4,3) is mass-free and satisfies N4 = N4_feyn identically
-  [PASS] Exact off-shell Feynman Jacobi defect verified: N3_feyn(1,2) + N3_feyn(2,1) - N4_feyn = D_{3B} - Delta
-  [PASS] Appendix A Eq. (A.14) audit verified: N4_feyn = -D1 + 2*D3B + 4*m^2 + 2*Delta (vs -2*Delta if 4*s12 -> 4*m^2)
-  [PASS] Gauge PV reduction: A_CK == A_feyn at O(1/Delta) and O(Delta^0) iff kappa = c31 - c32 = 1 (diff = Delta*C0_B)
-  [PASS] Exact off-shell R_xi gauge invariance verified: longitudinal Top (3) + Top (4) cancels identically for all Delta
+Regulated leg, contact and matched-source identities verified.
 
 ==============================================================================
-4 & 5. REGULATOR, 1PR RENORMALIZATION, BLEACHING & MASTER INTEGRALS
+check_metric.py
 ==============================================================================
-  [PASS] Exact D-dim 2F1 analytic + z^{D-3} branch-cut split of B0(q^2; 0, m^2) verified to < 1e-15
-  [PASS] On-shell gauge self-energy verified: Sigma_g(m^2) = 2(D-1)/(D-3) A0(m^2), Sigma_g'(m^2) = 0 in dim-reg
-  [PASS] Gluon-mass IR separation verified: +4 and -4 cancel identically, leaving 2/eps_UV - 2 ln(mu_g^2/mu^2)
-  [PASS] Exact closed-form C0_A(s12) and C0_B(m^2) verified to < 1e-25 against quadrature
-  [PASS] Bleached tr(phi^2) 1-loop form factor verified: F^(1)/F^(0) = -2 + 4*pi**2/3 - I*pi - 1/ep - 2*I*pi/ep - 2/ep**2
-  [PASS] Dyed on-shell gauge amplitude verified (Catani -2/ep^2 IR double pole): A^(1)/A^(0) = 2*pi**2/3 - I*pi/2 - 1/(2*ep) - I*pi/ep - 2/ep**2
+five-point rematch: -alpha + 6*beta - 2
+triangle, contact bubble, self-energy numerators: 4*M**2 - 4*M*a + 4*M*b + 4*M*c -4*a + 4*c -8*(-2*M*Q + M*a - M*c - Q*c)
+1PI A coefficient: -alpha/2 + beta - 9 - 4/D
+heavy and individual light half-residue A coefficients: alpha/2 -beta/2
+massive sum: -9*A - 4*A/D + 12*B*M + 8*C*M**2
+difference from the squared-graph prescription: -A/2
 
 ==============================================================================
-6. GRAVITATIONAL DOUBLE COPY & 4-CLASS TADPOLE CLASSIFICATION (T1-T4)
+check_cut_c.py
 ==============================================================================
-  [PASS] All 3 residual gauge parameters (c11, c12, c32) drop out identically from M_3^{(1),OS}, delta m_H^2, and Sigma_DC'(m^2)
-  [PASS] Exact kappa-dependence of M_3^{(1),OS} verified for all 5 master integrals
-  [PASS] At kappa = 1: delta m_H^2 = 2(D+1)/(D-3) m^2 A0, Sigma'(m^2) = 8 m^2 B0 - 3 A0 = (D+1)/(D-3) A0
-  [PASS] At kappa = 1: M_3^{(1),OS} = 4 m^4 C0_A + 8 m^4 C0_B + (7D-6)/(2(D-1)) m^2 B0_00 + 12 m^2 B0_0m - (17/2 + 4/D) A0
-  [PASS] Class T1 verified: arbitrary massless-tadpole shift a3*D_{3B} in N4 drops out of gravity identically
-  [PASS] Class T4 verified: Top (7) vanishes identically (p_i^2 = 0), Top (6) gives vacuum tadpole 16 m^2 q^2 A0 / (D r^2 Delta)
-  [PASS] Weinberg IR theorem & D=4-2ep gravity amplitude verified (ZERO 1/ep^2 pole!): M_3^(1),OS / m^2 = -8*pi**2/3 + 193/9 + 11*I*pi/3 + 37/(6*ep) + 4*I*pi/ep
-
-==============================================================================
-7. INDEPENDENT L_grav CROSS-CHECK (4-PT, 5-PT, 1-LOOP & FIELD REDEFINITION)
-==============================================================================
-  [PASS] 4-phi tree amplitude: double copy == pure Einstein gravity identically (no phi^4 contact term)
-  [PASS] 4-H tree amplitude: M4_DC - M4_EinDil == s + t + u = 4 m^2 (H^2 (dH)^2 contact vertex)
-  [PASS] phi^2 H^2 tree amplitude: M4_DC - M4_Ein == +s ((d phi)^2 H^2 contact vertex)
-  [PASS] All 4 tree-level BCJ Jacobi identities of A5(1^phi, 2^phi, q^H, 4^H, 5^H) verified == 0
-  [PASS] 5-pt tree amplitude M5_DC == M5_Lgrav (with H^3 phi^2 = -2) verified to exact 0 across 3 rational points for ALL D
-  [PASS] Direct 1-loop L_grav LSZ amplitude == BCJ double copy IDENTICALLY on all master integrals for ALL D!
-  [PASS] Field redefinition H -> H + (2/3) H^3 verified: shifts M_1PI by +2 A0 and Sigma' by -4 A0, leaving LSZ invariant
-
-==============================================================================
-8. UNITARITY CUTS (a), (b), (c), OPTICAL THEOREM & POLE RESIDUES
-==============================================================================
-  [PASS] Gravity Cut (a) matches (1/2) M3 * M4_Einstein identically OFF-SHELL for all s12!
-  [PASS] Gravity Cut (b) matches M4(q^H, 1^phi, -l1^phi, -l2^H) * M3(2^phi, l1^phi, l2^H) identically!
-  [PASS] Gravity Cut (c) matches exact D-dim physical state sum (graviton + dilaton + B) on all residues (16 m^4/Delta and t,u poles)
-  [PASS] Optical theorem (exact D=4-2ep Cut (a) phase space) matches Im[M_3^(1),OS/m^2] = 11*pi/3 + 4*pi/ep
-
-==============================================================================
-ALL VERIFICATION CHECKS PASSED (100% EXACT SYMBOLIC & NUMERICAL MATCH)
-==============================================================================
+projected Delta residue 16 M^2, routed t and u residues 4 M^2
+canonical Delta residue 16 M^2, routed t and u residues 4 M^2
+M=m^2. Finite parts: projected 24 M - 8 M chi, canonical 24 M.
+Residues agree. The bare off-shell finite diagnostic depends on n.
+All revised algebra checks passed. No full amplitude match is inferred.
