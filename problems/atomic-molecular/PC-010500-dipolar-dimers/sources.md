@@ -1,0 +1,6 @@
+# Prior work and scope
+
+- [Gorshkov et al.](https://arxiv.org/abs/1106.1644) and [dipolar chains](https://arxiv.org/abs/1707.00343), abstracts, provide the tunable model and chain motivation. [Kuns et al.](https://arxiv.org/abs/1110.5330) treat a plaquette route.
+- [Correlated electron models](https://arxiv.org/pdf/cond-mat/9309028), indexed discussion of large density repulsion and singlets. [Hellberg and Manousakis](https://arxiv.org/abs/cond-mat/9411042), abstract, already find a dilute s-wave regime and eventual phase separation in the conventional model. Singlet condensation is not a new idea.
+- [Cherny and Shanenko](https://arxiv.org/abs/cond-mat/0103632) and [two-dimensional Bose gas simulation](https://arxiv.org/pdf/cond-mat/0411049), abstract and introduction, for the dilute logarithmic expansion. These apply to the effective gas, not a microscopic theorem on lattice fermion order.
+- New here are the weighted star bound, a uniform finite-hopping many-center estimate ruling out binding below the pair threshold, and the mass and asymptotic pairing prediction for the homogeneous inverse-cube interaction. The numerical script checks constants and the two-body calculation only.
