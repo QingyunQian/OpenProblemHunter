@@ -1,0 +1,5 @@
+# Evidence and scope
+
+- [Sánchez-Baena and Boronat, Quantum antidipolar systems in two-dimensional geometries](https://arxiv.org/abs/2609.01137). Read the abstract and indexed text extracts for [p. 5](https://arxiv.cnoctave.top/pdf/2609.01137#page=5) and [p. 6](https://arxiv.cnoctave.top/pdf/2609.01137#page=6). These describe a small monolayer density discontinuity and bilayer liquid calculations. Direct full PDF access was unavailable. The Commons statement supplies the specified potential, parameter values and missing solid problem.
+- [Fujii, Hongo and Enss](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.129.233401), abstract, illustrates fluctuation-mediated forces for a different geometry of two impurities.
+- The increment is the coefficient for unlike or identical phases, exclusion of an asymmetric intermediate phase at leading order, common-tangent shift and hollow stacking criterion in a controlled large-distance regime. The acoustic assumptions and remaining inputs are explicit.
