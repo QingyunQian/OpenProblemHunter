@@ -1,0 +1,53 @@
+==============================================================================
+SUITE 1: MST/NS PARTIAL WAVES, KERR TEUKOLSKY ODE & 1PM GREEN'S KERNELS
+==============================================================================
+[PASS] 1a. Symbolic identity: beta_{2,m}^{(6),odd}(chi) - pi * beta_{2,m}^{(5)}(chi) == 0
+[PASS] 1b. Universal Sommerfeld factor: (e^{2*pi*eps}-1)/(2*pi*eps) = 1 + pi*eps + (2/3)*pi^2*eps^2
+    Kerr ODE chi=0.0, m=+2: b6_ODE=-0.00889129, b6_NS=-0.00888889, rel_err=2.70e-04
+    Kerr ODE chi=0.5, m=+2: b6_ODE=-0.01627053, b6_NS=-0.01626912, rel_err=8.67e-05
+    Kerr ODE chi=0.5, m=+1: b6_ODE=-0.00578115, b6_NS=-0.00578045, rel_err=1.21e-04
+    Kerr ODE chi=0.5, m=-2: b6_ODE=-0.06515631, b6_NS=-0.06513834, rel_err=2.76e-04
+    Kerr ODE chi=0.8, m=+2: b6_ODE=-0.03389052, b6_NS=-0.03388761, rel_err=8.57e-05
+    Kerr ODE chi=0.8, m=-2: b6_ODE=-0.16439661, b6_NS=-0.16435446, rel_err=2.56e-04
+[PASS] 1c. Direct Kerr radial Teukolsky ODE verified through O(eps^6) (max rel_err = 2.76e-04)
+[PASS] 1d. Scalar 1PM horizon Green's kernel K^H_0(rho): exact ODE residual == 0 at O(eps^0, eps^1)
+[PASS] 1e. Gravitational 1PM horizon Green's kernel K^H_2(rho): exact ODE residual == 0 at O(eps^0, eps^1)
+[PASS] 1f. Exact near-zone (rho -> 0+) cancellation of +/- pi/2 Sommerfeld tail verified for s=0 and s=-2
+==============================================================================
+SUITE 2: ITERATION SUBTRACTION, DUHAMEL LEMMA & PARITY FIX OF 2411.03382
+==============================================================================
+[PASS] 2a. Helicity-reversing mixed term = I*b5*eps**6/4 == 1-loop EFT iteration; stripped identically by e^{-2i*delta^FZ}
+[PASS] 2b. Duhamel Projection Lemma: exp(i*(N_el+N_inel))_el gives 2/3 of exact cross-term (-2i/3 vs -i);
+           causal factorization e^{i*N_el/2} e^{i*N_inel} e^{i*N_el/2} restores exact factor 1
+[PASS] 2c. Unsubtracted 2411.03382 Eq. (86) has 2*c51 - c53 = 8*i*pi/(3*chi^2) != 0 (parity-violating A52,A54,A57 != 0);
+           Type-II subtraction sets c51_local = c53_local = 0, restoring A52 = A54 = A57 == 0 identically
+==============================================================================
+SUITE 3: COMPLETE O(G^7) KERR MASS & SPIN CHANGE (SECTORS A, B, C) & SCALAR O(G^3)
+==============================================================================
+[PASS] 3a. Sector A (Delta M_1^(7),even): Method 1 (EFT/KMOC) matches Method 2 (Teukolsky l=2) identically on C1, C2, kappa, chi=0 (diff = 0);
+           O(a*omega) spheroidal/spin-multipole residual = 7*chi^2*(135*chi^2*g^4+666*chi^2*g^2+87*chi^2+120*g^4+352*g^2-56)/1152
+           Smooth Schwarzschild limit (chi -> 0): 5*(21*g**4 - 14*g**2 + 1)/16 * pi*G^7*m1^6*m2^2*sqrt(g^2-1)/b^7
+[PASS] 3b. Sector B (Recoil Delta M_1^(7) & Delta S_1^(7)): exact LO matches 2411.03382 & 2611.31377 (diff = 0);
+           closed-form NLO verified vs exact Schwarzschild geodesics (max rel_err: M=2.91e-09, S=1.19e-09)
+[PASS] 3c. Schwarzschild NLO spin absorption (chi -> 0): pi*g*(7*g**2 - 3)/2 * G^7*m1^6*m2^2/b^6 (exact match with 2602.05766 Eq. 4.19)
+    Gravitational 1PM probe odd-in-chi benchmark table [Delta M_1^(7),probe,odd / (G^7 m1^6 m2^2 / b^7)]:
+      gamma       c1_probe         c3_probe         c1_tail          c3_tail         LO_err
+       1.001     -5161.471486    -15440.359407        -0.147453        -0.441738   4.3e-14
+       1.010      -554.797810     -1618.787222        -1.482263        -4.384931   4.2e-14
+       1.100      -108.967450      -262.612928       -15.819600       -41.405472   4.6e-14
+       1.500      -196.174844      -329.459977      -124.444620      -217.776391   4.1e-14
+       2.000      -586.820493      -831.938471      -469.516049      -662.803791   6.2e-14
+       5.000    -22379.477020    -26228.304050    -21966.886802    -25707.373300   4.2e-10
+      10.000   -361510.614699   -410948.188828   -360907.179250   -410233.064140   2.9e-07
+[PASS] 3d. Sector C (Probe odd-in-chi): LO reproduced to 2.86e-07;
+           1PN probe-recoil shift: d1=-3.657119 (exact -128/35=-3.657143), d3=-10.971424 (exact -384/35=-10.971429);
+           g=10 Sommerfeld tail matches exact closed form to (4.98e-06, 7.50e-05)
+[PASS] 3e. Scalar s=0 NLO benchmark: exact recoil = 32*(8*g^2-3)/(15*pi*(g^2-1));
+           exact keyhole non-tail formula matches 2D quadrature across g in [1.01, 20] (max rel_err = 5.88e-07)
+==============================================================================
+SUITE 4: HAWKING SECOND-LAW CONSISTENCY (Delta M_1 - Omega_H Delta S_1 >= 0)
+==============================================================================
+[PASS] 4a. Leading-order Hawking area increase -Omega_H * Delta S_1^(6) > 0 strictly (min = 1.734046e-02)
+[PASS] 4b. Subleading even-in-chi mass change Delta M_1^(7),even > 0 strictly (min = 1.343608e+00)
+
+ALL VERIFICATION SUITES PASSED!
