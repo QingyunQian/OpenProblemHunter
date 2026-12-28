@@ -7,6 +7,10 @@
 * **Induction.** At most $`n`$ points per already used cycle are removed. Replacement is made with the first $`r-1`$ equations fixed. The last replacement and its successor come from different homoclinic orbits of one new saddle. The independence test is the nonzero derivative of the successor along the new common persistence manifold. There is no requirement of distinct saddle cycles for the last pair.
 * **Scope.** The normalized coefficient space, independent differential condition, and dissipation assumption are exactly those of the question. No use is made of a conjectural extension of multiplier rigidity to every fixed total Jacobian or of a claim about robust bifurcations.
 
+## Prescribing orbits
+
+The new argument in [itineraries.md](itineraries.md) first obtains independent contacts in the main proof. At that stage one can change all the orbits together by holomorphic approximation. Earlier in the rank induction the drawn saddles still have to be chosen using the multiplier argument. A finite list of visits survives the final approximation because the relevant pieces have already been placed in the open sets. Convergence on a fixed parameter ball is used before taking the simple zero of the joint map. Independence precludes accidental repetition of the homoclinic orbit, even when the chosen saddle is repeated. The separate extension of the Jacobian range does not enter the original result.
+
 ## Contributor
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
