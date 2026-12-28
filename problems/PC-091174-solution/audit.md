@@ -9,7 +9,19 @@
 
 ## Reproducing the finite tests
 
-Use Python with python-flint, NumPy and SciPy. Run `python plate.py`, then `python check_direct.py`. The first script uses 160-bit Arb balls and elementary edge integrals. It checks reflection, scaling, signs, translation, a nested example and the disk enclosure from (10), using the sharper exact basis support radius. Grid scores may overestimate the disk drag and need not be monotone because the spline supports extend beyond the centers. The second script independently integrates the original kernel on the spline autocorrelation cells by product Gauss quadrature and Duffy changes of variables at zero. This second calculation is a floating-point diagnostic. Only the first calculation uses interval arithmetic. In `checks.txt` the first line lists the NumPy, SciPy and python-flint versions respectively.
+Use Python with python-flint, NumPy and SciPy. For the original matrix checks run `python plate.py`, then `python check_direct.py`. The first script uses 160-bit Arb balls and elementary edge integrals. It checks reflection, scaling, signs, translation, a nested example and the disk enclosure from (10), using the sharper exact basis support radius. Grid scores may overestimate the disk drag and need not be monotone because the spline supports extend beyond the centers. The second script independently integrates the original kernel on the spline autocorrelation cells by product Gauss quadrature and Duffy changes of variables at zero. This second calculation is a floating-point diagnostic. Of these two, only the first calculation uses interval arithmetic. In `checks.txt` the first line lists the NumPy, SciPy and python-flint versions respectively.
+
+## Reproducing the two-sided certificates
+
+Run `python bounds.py` and `python laurent.py` before the two matrix checks to match the order of `checks.txt`. These scripts require only python-flint in addition to the standard library. Both use exact rationals for the inequalities in [bounds.md](bounds.md). The Laurent calculation imports the input data and performs separate polynomial arithmetic for each sign and angular integral. To compare even the intermediate values, run
+
+```python
+import bounds, laurent
+assert bounds.lower() == laurent.lower()
+assert bounds.upper() == laurent.upper()
+```
+
+The prefactor in (B1) makes the dual test norm exactly (8). The two projected velocities equal one on the entire plate. No reflection hypothesis on a minimizer is made. For the single trial plate, the transverse component of the force is free in the projection argument, and the area scale is applied only once.
 
 ## Contributor
 
