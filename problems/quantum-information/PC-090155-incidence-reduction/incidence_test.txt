@@ -1,0 +1,8 @@
+Tables passing necessary tests 90
+Local restrictions on the six square sites [2, 4, 56] 23
+Largest unsaturated triples [(6, 6, 6)]
+All finite tests passed
+CSS partitions for a = 7 patterns 280 nodes [1, 280, 4305, 9380, 6165, 0, 0]
+CSS partitions for a = 8 patterns 280 nodes [1, 280, 5040, 3360, 0, 0, 0]
+CSS partitions for a = 9 patterns 280 nodes [1, 280, 5040, 3360, 0, 0, 0]
+CSS refinement passed
