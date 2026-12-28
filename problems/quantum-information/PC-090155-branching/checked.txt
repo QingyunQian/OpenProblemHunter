@@ -1,0 +1,4 @@
+necessary string constraints through 18 {'possible': 54391, 'equal': 8, 'cycles': 35837, 'positive': 15}
+piece budgets 16310
+forest pivot identities 12700
+PASS
