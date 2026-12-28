@@ -4,6 +4,8 @@
 
 I use the convention in R. Dujardin, [Degenerate homoclinic bifurcations in complex dimension 2](https://arxiv.org/pdf/2306.08160), Sections 1 and 3.1. A tangency is a contact of distinct smooth curve germs of local intersection multiplicity $`k\ge 2`$. This includes all finite orders $`k-1`$. A whole coincident germ is a different condition. The proof implements a local return mechanism of the kind discussed after Corollary B.3 of that paper.
 
+The [supplement](lattice.md) locates quadratic contacts with nonzero speed within these returns, with a local counting law for a separated selection of their parameters.
+
 ## 1. Charts and a passage estimate
 
 Work on a small parameter disk with coordinate $`\lambda`$ centered at a point where
