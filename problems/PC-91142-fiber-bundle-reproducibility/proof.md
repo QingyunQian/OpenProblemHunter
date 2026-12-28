@@ -1,6 +1,10 @@
-# Complete Proof of PC-91142: Joint Survival Law for Coupled One-Dimensional Fiber Bundles
+# Joint survival law for all c > 0 via a tilted comparison bound
 
-**Author:** Qingyun Qian (The Hong Kong University of Science and Technology (Guangzhou))  
+The old (26) is withdrawn. The inner weights have degree N−1−i. Combining the operators before expansion gives (24), with no order N^(−3/2) term on constants. The factor 1−N^(−1/4)/2 supplies positive slack even near the diagonal. In Section 7 the large-denominator substitution was in the wrong direction and has been replaced by a direct product bound.
+
+The review identified the varying-degree error near the diagonal. [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/10654#issuecomment-8135043242).
+
+**Author:** Qingyun Qian (The Hong Kong University of Science and Technology (Guangzhou))
 **Problem:** Physics Commons **PC-91142** (Proposal issue `#10119`)
 
 ---
@@ -230,7 +234,7 @@ with $C_0 := 10$, $A_0 := 10$, and $B_0 := 20$. We prove $f_k(\beta) \le U_k(\be
     $$
     \mathcal{S}_F(\beta) \;\le\; \left(1 - \frac{7}{(k + \beta + 1)^2}\right) W_k(\beta). \tag{18}
     $$
-- **Case $2 \le \beta < 4 k^2$:** Here $U_k(j) = W_k(j)$ for all $j \le \beta$. By (18), we only need $s_\beta \le \frac{7}{(k+\beta+1)^2} W_k(\beta)$. At $\beta = 2$, $s_2 = 8$ while $\frac{7}{(k+3)^2} W_k(2) \ge 35 > 8$. For $3 \le \beta < 4 k^2$, $\frac{s_\beta}{F_k(\beta)} = \frac{q_\beta}{\binom{k + \beta + 1}{\beta}}$. Splitting at $\beta \le k$ (where $\binom{k+\beta+1}{\beta} \ge ((k+\beta)/\beta)^\beta$ gives $O((k+\beta)^{-3})$) and $k < \beta < 4 k^2$ (where $\binom{k+\beta+1}{k+1} \ge \left(\frac{e(k+\beta+1)}{k+1}\right)^{k+1} \cdot c (k+1)^{-1/2}$ exceeds $C e^{2\sqrt{\beta}} \beta^{3/4} (k+\beta+1)^2$ exponentially in $k$ because $4 e k > e^5$ for $k \ge k_0$), we obtain $s_\beta \le \frac{7}{(k+\beta+1)^2} W_k(\beta)$, closing the induction for $\beta < 4 k^2$.
+- **Case $2 \le \beta < 4 k^2$:** Here $U_k(j) = W_k(j)$ for all $j \le \beta$. By (18), we only need $s_\beta \le \frac{7}{(k+\beta+1)^2} W_k(\beta)$. At $\beta = 2$, $s_2 = 8$ while $\frac{7}{(k+3)^2} W_k(2) \ge 35 > 8$. For $3 \le \beta < 4 k^2$, $\frac{s_\beta}{F_k(\beta)} = \frac{q_\beta}{\binom{k + \beta + 1}{\beta}}$. For $3\le\beta\le k$ the tail estimate of Step 3 of Lemma B with $n=k+\beta+1$ bounds $q_\beta/\binom n\beta$ by $O(n^{-3})$. For $k<\beta\le100k$ use $\binom{k+\beta+1}k\ge2^k$ and (2). For $100k<\beta<4k^2$ use $\binom{k+\beta+1}k\ge101^k$ and $q_\beta=O(k^{3/2}e^{4k})$. These prove the required comparison for large $k$.
 - **Case $\beta \ge 4 k^2$:** Substituting $U_k(j) = W_k(j) + B_0 s_j \mathbf{1}_{j \ge 4k^2}$ into (15) and combining (16), (17), and (18),
   $$
   f_k(\beta) \le \frac{2}{\sqrt{\beta}}\, s_\beta + W_k(\beta) + B_0 \left(1 - \frac{1}{4\sqrt{\beta}}\right) s_\beta = W_k(\beta) + B_0 \left(1 - \frac{1/4 - 2/B_0}{\sqrt{\beta}}\right) s_\beta \le U_k(\beta),
@@ -288,9 +292,9 @@ Notice that if $(\mathcal{M}_A \psi)(A, B) \ge 0$ and $\psi(a, B) \ge 0$ for all
   $$
   (\mathcal{M}_B \rho)(1, B) \;\le\; \frac{2 s_B + (B + 1) f_1(B) - \sum_{j=0}^{B-1} (B - j)(B - 2j) s_j f_1(B - 1 - j)}{s_{B + 2}}.
   $$
-  In the $j$-sum, all terms with $1 \le j \le B/2$ are nonpositive and may be dropped; keeping $j = 0$ gives $-B^2 f_1(B - 1)$, while for $j > B/2$ (writing $r = B - 1 - j \le B/2$) Lemma A bounds the positive contribution by $C \sum_{r=0}^{\lfloor B/2 \rfloor} (r+1)(B-2r-2) s_{B-1-r} s_r = O(B s_{B-1}) = O(s_B)$. From (10) at $k = 1$ and (21), $f_1(B) - B f_1(B - 1) = \sum_{j=1}^{\lfloor(B-1)/2\rfloor} (B-2j) s_j f_1(B-1-j) + s_{B+1}(\mathcal{M}_B \rho)(0, B) = O(B^{1/2} s_B)$, so $(B + 1) f_1(B) - B^2 f_1(B - 1) = B(f_1(B) - B f_1(B - 1)) + f_1(B) = O(B^{3/2} s_B) = O(B^{-3/2} s_{B + 2})$. Hence
+  Drop terms with $1\le j\le B/2$ from the negative sum and keep $-B^2 f_1(B-1)$ at $j=0$. The positive tail is at most $C B\sum_{r\le B/2}(r+1)s_{B-1-r}s_r=O(s_B)$ by the tail estimate below. From (10) and (21), $f_1(B)-Bf_1(B-1)\le O(s_B/\sqrt B)$, since the remaining positive terms have $j\ge1$ in the shift index and total $O(Bs_{B-1}/B)$. Hence $(B+1)f_1(B)-B^2 f_1(B-1)\le O(\sqrt B\,s_B)$. This gives the one-sided bound
   $$
-  (\mathcal{M}_B \rho)(1, B) = O(B^{-3/2}). \tag{22}
+  (\mathcal{M}_B \rho)(1, B) \le C B^{-3/2}. \tag{22}
   $$
 - Meanwhile, using $c(N, 0) = 1 - t - \frac{5}{4} t^2 + O(t^3)$, $c(N, 1) = 2 t^2 + O(t^3)$, and $\sum_{i \ge 2} c(N, i) = O(t^4)$ (where $t := N^{-1/2}$), direct expansion gives $(\mathcal{M}_B \Psi)(A, B) = (1 + O(B^{-1/2})) B^{-3/2}$ for $A \in \{0, 1\}$, so $(\mathcal{M}_B \Psi)(A, B) \ge \frac{1}{2} B^{-3/2}$ for all $B \ge B_0$ ($A \in \{0, 1\}$).
 
@@ -305,60 +309,80 @@ D(N, i, j) := (N - 1 - 2i)(N - 2 - i - 2j)\mathbf{1}_{2i \le N - 2,\; 2j \le N -
 $$
 In the principal region $2i \le N - 2, 2j \le N - 3 - i$, this simplifies to $D(N, i, j) = (1 + j)(N - 2 - i - 2j) > 0$.
 
-**Step 3 (Analytic super-solution verification on $2 \le A \le B$).**
-Write $\Psi = \Psi_1 + \Psi_2$ with $\Psi_1(A, B) = \frac{1}{N}$ and $\Psi_2(A, B) = 10 \frac{((A+1)(B+1))^2}{N^4}$, and set $t := N^{-1/2}$.
-For any $2 \le A \le B$, the 1D sum of weights satisfies
+**Step 3 (A tilted barrier and uniform comparison).**
+Use the auxiliary function
 $$
-1 - \sum_{i=0}^{\min(A-1, \lfloor (N-2)/2 \rfloor)} c(N, i) = 1 - \left(1 - t - \frac{5}{4} t^2 + 2 t^2 + O(t^3)\right) = t - \frac{3}{4} t^2 + O(t^3).
+ F(A,B)=u_N\Psi(A,B),\qquad u_N=1-\tfrac12 N^{-1/4},\qquad
+ x=(A+1)(B+1)/N^2 .
 $$
-Applying $\mathcal{M}_A \mathcal{M}_B$ to $\Psi_1 = N^{-1}$ and subtracting the $(0, 0)$ term $c_{11}(N) \Psi_1(A-1, B-1)$, where $c_{11}(N) := D(N, 0, 0) \frac{s_{N-2}}{s_N} = \frac{N-2}{N(N-1) v_N v_{N-1}} = t^2 - 2 t^3 + O(t^4)$, yields
+Thus $\Psi/2\le F\le\Psi$. Let $H$ denote $\mathcal M_A\mathcal M_B$ minus the entire double sum operator with $D_+$ on the right of (23). We prove $HF\ge s_A s_B/s_N$ for large $N$, uniformly on $2\le A\le B$. The varying inner degree is essential. We compute with the *combined* operator to keep the cancellation exact.
+
+Here are tail estimates used below. For fixed $r,b\ge0$ and $0<\eta<1$,
 $$
-(\mathcal{M}_A \mathcal{M}_B \Psi_1)(A, B) - c_{11}(N) \Psi_1(A - 1, B - 1) = \left(\left(t - \frac{3}{4}t^2\right)^2 - 2 t^3 - (t^2 - 2 t^3) + O(t^4)\right)\frac{1}{N} = -\frac{3/2 + O(t)}{N^{5/2}}. \tag{24}
+ \sum_{r\le k\le(1-\eta)n}(k+1)^b\frac{s_k s_{n-k}}{s_n}=O(n^{-r}).
 $$
-For $\Psi_2(A, B) = 10 ((A+1)(B+1))^2 / N^4$, set $x := \frac{(A+1)(B+1)}{N^2} \in \bigl[\frac{3}{2N}, \frac{1}{4} + O(N^{-1})\bigr]$ (using $A \ge 2$ and $B = N - 1 - A \ge N/2 - 1$). Note $\Psi_2(A, B) = 10 x^2$, and
+Indeed the ratio is at most $q_k/\binom nk$ by (2). Up to $\sqrt n$ use $\binom nk\ge(n/k)^k$ and $q_k\le C^k$, separating the finitely many $k\le2r+4$ first. Above $\sqrt n$, $\binom nk\ge(1-\eta)^{-k}$ dominates every polynomial times $q_k$ by (2). In particular $\sum_{i+j=k}s_i s_j=O(s_k)$ by symmetry. These bounds imply $s_A s_B/s_N=O(N^{-3})$.
+
+Write $r_j=s_{N-j}/s_N$, and let $T_A,T_B$ decrease the indicated coordinate by one. In the principal region of (23) the double coefficient in $H$ is exactly $(N-2-2i-j)(N-2-i-2j)s_i s_j r_{2+i+j}$. Retain single shifts with $i$ or $j$ at most one and double shifts with $i+j\le1$. This gives
 $$
-\Psi_2(A, B) - \Psi_2(A - 1, B) + \Psi_2(A, B) - \Psi_2(A, B - 1) = \frac{20 x (1 - 4x)}{N} + O\!\left(\frac{x}{N^2} + \frac{1}{N^2}\mathbf{1}_{A=2}\right)
+\begin{aligned}
+ H_0={}& I-(N-1)r_1(T_A+T_B)-2(N-3)r_2(T_A^2+T_B^2)\\
+ &+(N-2)^2r_2T_AT_B
+ +2(N-3)(N-4)r_3(T_A^2T_B+T_AT_B^2).
+\end{aligned}\tag{24}
 $$
-More explicitly, at $A = 2$, $\Psi_2(2, B) - \Psi_2(1, B) = 10 (3^2 - 2^2) \frac{(B+1)^2}{N^4} + O(N^{-3}) = \frac{50}{N^2} + O(N^{-3})$ (which exceeds $20 x / N = 30/N^2$!); and in general for $2 \le A \le B$, $(A+1)^2 - A^2 = 2A + 1 \ge \frac{5}{3}(A + 1)$ and the second difference $\Delta_A \Delta_B \Psi_2 = O(N^{-2} + x / N^2)$ is $O(t^4)$ after multiplying by $1$. Consequently,
+The omitted singles and principal doubles total $O(N^{-2}F)$ in absolute value on $F$. Indeed the shifted degree is at least $N/5$ for large N (in the double case $i+j\le3N/4$), so shifted $F$ is at most a constant times its current value. Apply the tail bound with $r=2$ to $N-1$ or $N-2$, grouping doubles by $i+j$. The factors $Nr_1$ and $N^2r_2$ are bounded.
+
+Outside that region $i\le A-1$ still gives $2i\le N-2$, so $j\ge(N-2-i)/2$. Put $k=N-2-j\ge A\ge2$. Then $k\le 3N/4$ and $D_+\le C N(k+1)$ because $i\le k$ and $N-2-2i-j=k-2i$. Shifted $F$ is bounded absolutely. Summing first in $i$ with $\sum_{i\le k}s_i s_{k-i}=O(s_k)$, then in $k$, bounds this contribution by $O(N r_2 N^{-2})=O(N^{-3})$. In particular the endpoint near $j=N$ needs only a polynomial estimate.
+
+By (1) and the same tail estimate,
 $$
-(\mathcal{M}_A \mathcal{M}_B \Psi_2)(A, B) - c_{11}(N) \Psi_2(A - 1, B - 1) \;\ge\; \frac{20 x(1 - 4x) + 5 x^2}{N^{3/2}} - O\!\left(\frac{1}{N^2} \Psi(A, B)\right), \tag{25}
+ 1=2Nr_1-(N-2)^2r_2-2(N-4)^2r_3+O(N^{-2}).
 $$
-where the $+5 x^2 N^{-3/2} = \frac{1}{2} \Psi_2 N^{-3/2}$ comes from $(t - \frac{3}{4}t^2)^2 - (t^2 - 2 t^3) = +\frac{1}{2} t^3$. Combining (24) and (25), compare the numerator $Q(x) - \frac{3/2}{N} := 20 x - 75 x^2 - \frac{3/2}{N}$ against $\frac{1}{4} \Psi = \frac{1}{4 N} + \frac{5}{2} x^2$:
+Consequently $H_0 1=2r_1-4Nr_2+2N^2r_3+O(N^{-2})=O(N^{-2})$, since $r_j=N^{-j}(1-jN^{-1/2}+O(N^{-1}))$ for fixed $j$. In particular no positive multiple of $N^{-3/2}$ survives on constants.
+
+Set $\delta_i=I-T_i$ for $i=A,B$. The coefficients of $\delta_A,\delta_B$ in (24) are both $(N-1)r_1-(N-2)^2r_2+O(N^{-1})=N^{-1/2}+O(N^{-1})$. The mixed second difference has bounded coefficient and terms with a squared difference have coefficients $O(N^{-1})$. On our stencil
 $$
-H(x) := Q(x) - \frac{3/2}{N} - \frac{1}{4}\Psi = 20 x - 77.5 x^2 - \frac{7}{4 N}.
+ |\delta_i F|=O(x/N),\quad |\delta_A\delta_B F|=O(x/N^2),\quad
+ |\delta_i^2 F|=O(N^{-2}).
 $$
-Since $H(x)$ is strictly concave on $\mathbb{R}$, its minimum on $\bigl[\frac{3}{2 N}, \frac{1}{4} + \frac{1}{N}\bigr]$ is attained at an endpoint:
-- at $x = \frac{3}{2 N}$: $H(\frac{3}{2 N}) = \frac{28.25}{N} - O(N^{-2}) > 0$;
-- at $x = \frac{1}{4} + \frac{1}{N}$: $H(\frac{1}{4} + \frac{1}{N}) = \frac{5}{32} - O(N^{-1}) > 0$.
-Therefore, for all sufficiently large $N \ge N_0$ and all $2 \le A \le B$,
+For example, differentiate the smooth formula on the shift rectangles. There $x=O(x(A,B))$, $\partial_i x=O(1/N)$, $\partial_{AB}x=O(1/N^2)$ and $(\partial_A x)(\partial_B x)=O(x/N^2)$ by retaining the two numerator factors. Also $x\ge 3(N-2)/N^2$ at the original point. Mixed differences with a further shift obey the same bound by subtraction. Hence
 $$
-(\mathcal{M}_A \mathcal{M}_B \Psi)(A, B) - c_{11}(N) \Psi(A - 1, B - 1) \;\ge\; \frac{1}{5 N^{3/2}} \Psi(A, B). \tag{26}
+ HF=N^{-1/2}(\delta_A+\delta_B)F+O(x/N^2).\tag{25}
+$$
+To bound the sum of first differences put $a=A+1,b=B+1$. Exactly,
+$$
+(\delta_A+\delta_B)x^2=2x^2-\frac{2a^2b^2-2ab(a+b)+a^2+b^2}{(N-1)^4}
+=\frac{2x(1-4x)}N-\frac1{N^2}+O(x/N^2).
+$$
+Here $a+b=N+1$. Thus
+$$
+(\delta_A+\delta_B)F
+=u_{N-1}\left[\frac{20x(1-4x)}N-\frac{12}{N^2}+O(x/N^2)\right]
++2(u_N-u_{N-1})\Psi.\tag{26}
+$$
+For $x\le1/8$ the bracket is at least $4x/N$ for all sufficiently large $N$ by the lower bound on $x$. For $x\ge1/8$ it is bounded below by $-C/N^2$ since $x\le(N+1)^2/(4N^2)$. In this latter region $\Psi\ge10/64$ and $u_N-u_{N-1}\ge N^{-5/4}/8$. Thus $HF$ is bounded below by a positive constant times $xN^{-3/2}$ in the first region and $N^{-7/4}$ in the second. Both dominate $O(N^{-3})$. This proves the needed comparison with the modified barrier for any $C_2\ge1$,
+$$
+ \mathcal M_A\mathcal M_B F
+ \ge \frac{s_A s_B}{C_2s_N}
+ +\sum_{i=0}^{A-1}\sum_{j=0}^{B-1}D_+(N,i,j)s_i s_j r_{2+i+j}F(A-1-i,B-1-j).
+ \tag{27}
 $$
 
-Now bound all remaining terms on the right-hand side of (23) when $\rho$ is replaced by $\Psi$:
-- Source term ($2 \le A \le B$): $\frac{s_A s_B}{s_N} \le \frac{s_2 s_{N-3}}{s_N} = O(N^{-3}) \ll N^{-5/2} \le N^{-3/2} \Psi(A, B)$.
-- Terms with $1 \le i + j \le 4$: $\Psi(A - 1 - i, B - 1 - j) \le C \Psi(A, B)$, while $D_+(N, i, j) \frac{s_i s_j s_{N-2-i-j}}{s_N} = O(N^{-2})$.
-- Terms with $i + j \ge 5$ in $2i \le N - 2, 2j \le N - 3 - i$: $\Psi(a, b) \le 11$ everywhere (since $(a+1)(b+1) \le (a+b+2)^2/4$), while summing $(1 + j)(N - 2 - i - 2j) \frac{s_i s_j s_{N-2-i-j}}{s_N}$ over $i + j \ge 5$ is $O(N^{-4}) \ll N^{-5/2} \le N^{-3/2} \Psi(A, B)$.
-- Terms outside $2i \le N - 2, 2j \le N - 3 - i$: here $i \ge (N-1)/2$ or $j \ge (N - 2 - i)/2$, so $\max(i, j) \ge (N - 3)/4$ and $s_i s_j s_{N-2-i-j} / s_N$ is exponentially small ($O(2^{-N/4})$).
-
-Hence, for $N_0$ sufficiently large, for every $N \ge N_0$ and every $2 \le A \le B$ with $A + B + 1 = N$,
-$$
-\frac{s_A s_B}{C_2 s_N} + \sum_{i=0}^{A-1}\sum_{j=0}^{B-1} D_+(N, i, j) \frac{s_i s_j s_{N-2-i-j}}{s_N} \Psi(A-1-i, B-1-j) \;\le\; (\mathcal{M}_A \mathcal{M}_B \Psi)(A, B) \tag{27}
-$$
-whenever $C_2 \ge 1$.
+For initializing Step 4 we need $\mathcal M_B F>0$ uniformly even for the finitely many intermediate starting levels. For $A\le B$, the shifts with $j=0,1$ change $F$ by $O(F/N)$ since $B+1\ge N/2$. The other weighted shifts total $O(F/N^2)$ by the tail estimate. Thus $(\mathcal M_B F)(A,B)=(N^{-1/2}+O(N^{-1}))F(A,B)$ uniformly for $B$ large. Enlarge $B_0$ accordingly. On $A=0,1$ this is asymptotic to $B^{-3/2}$.
 
 **Step 4 (Closing the 2D positivity induction).**
 Choose $N_0 \ge 2 B_0 + 4$ large enough that Step 1 ($B \ge B_0$) and (27) ($N \ge N_0$) hold. Choose $C_2 \ge 1$ large enough that:
-1. $\Delta(a, b) := C_2 \Psi(a, b) - \rho(a, b) \ge 0$ for all $a + b + 1 < N_0$ and for all boundary pairs with $\min(a, b) \in \{0, 1\}$;
+1. $\Delta(a, b) := C_2 F(a, b) - \rho(a, b) \ge 0$ for all $a + b + 1 < N_0$ and for all boundary pairs with $\min(a, b) \in \{0, 1\}$;
 2. $(\mathcal{M}_B \Delta)(a, b) \ge 0$ for all $a \in \{0, 1\}, b \ge B_0$, and for all $2 \le a \le b$ with $a + b + 1 < N_0$ and $b \ge B_0$.
 
 We prove by strong induction on $N \ge N_0$ that: (I) $(\mathcal{M}_B \Delta)(A, B) \ge 0$ for all $2 \le A \le B$ with $A + B + 1 = N$, and (II) $\Delta(A, B) \ge 0$ for all $A, B \ge 0$ with $A + B + 1 = N$.
 
-At level $N \ge N_0$, fix $2 \le A \le B$ with $A + B + 1 = N$ (so $B \ge N/2 > B_0$). Since every point $(A - 1 - i, B - 1 - j)$ in (23) has total degree $N - 2 - i - j < N$, the induction hypothesis gives $\rho(A - 1 - i, B - 1 - j) \le C_2 \Psi(A - 1 - i, B - 1 - j)$. Combining (23) and (27) yields
+At level $N \ge N_0$, fix $2 \le A \le B$ with $A + B + 1 = N$ (so $B \ge (N-1)/2 > B_0$). Since every point $(A - 1 - i, B - 1 - j)$ in (23) has total degree $N - 2 - i - j < N$, the induction hypothesis gives $\rho(A - 1 - i, B - 1 - j) \le C_2 F(A - 1 - i, B - 1 - j)$. Combining (23) and (27) yields
 $$
 \bigl(\mathcal{M}_A (\mathcal{M}_B \Delta)\bigr)(A, B) \;\ge\; 0.
 $$
-Unwrapping $\mathcal{M}_A$, every term $(\mathcal{M}_B \Delta)(A - 1 - i, B)$ has $0 \le A - 1 - i < A \le B$, $B > B_0$, and total degree $< N$, hence is $\ge 0$ by the induction hypothesis (or boundary condition $A - 1 - i \in \{0, 1\}$). Because all $c(N, i) > 0$, it follows that $(\mathcal{M}_B \Delta)(A, B) \ge 0$, proving (I). Unwrapping $\mathcal{M}_B$, every term $\Delta(A, B - 1 - j)$ has total degree $< N$, hence is $\ge 0$ by the induction hypothesis, giving $\Delta(A, B) \ge 0$. By symmetry $\Delta(B, A) = \Delta(A, B)$ and the boundary bounds for $\min(A, B) \in \{0, 1\}$, (II) follows for all $A + B + 1 = N$. $\square$
+Unwrapping $\mathcal{M}_A$, every term $(\mathcal{M}_B \Delta)(A - 1 - i, B)$ has $0 \le A - 1 - i < A \le B$, $B > B_0$, and total degree $< N$, hence is $\ge 0$ by the induction hypothesis (or boundary condition $A - 1 - i \in \{0, 1\}$). Because all $c(N, i) > 0$, it follows that $(\mathcal{M}_B \Delta)(A, B) \ge 0$, proving (I). Unwrapping $\mathcal{M}_B$, every term $\Delta(A, B - 1 - j)$ has total degree $< N$, hence is $\ge 0$ by the induction hypothesis, giving $\Delta(A, B) \ge 0$. By symmetry $\Delta(B, A) = \Delta(A, B)$ and the boundary bounds for $\min(A, B) \in \{0, 1\}$, (II) follows for all $A + B + 1 = N$. Using $F\le\Psi$ yields (20). $\square$
 
 ---
 
@@ -375,72 +399,61 @@ $$
 
 *Proof.* Set $N := M + n$ and $w_N := \frac{g_M(n)}{N g_M(n - 1)}$ for $n \ge 1$. Appending one fiber of rank $\le N + 1$ to the right of any configuration counted by $g_M(n - 1)$ always yields a configuration counted by $g_M(n)$ (with the same pre-broken block placement), so $g_M(n) \ge (N + 1) g_M(n - 1)$, i.e., $w_N \ge 1 + 1/N > 1$ for all $M \ge 1, n \ge 1$ (this also establishes the left inequality of (29)).
 
-At $n = 1$, (12) gives $g_M(1) = 2M + 4$, so $w_{M + 1} = \frac{2M + 4}{M + 1} = 2 + \frac{2}{M + 1}$. Dividing (12) by $N g_M(n - 1)$ yields, for $n \ge 2$,
+At $n=1$, (12) gives $w_{M+1}=2+2/(M+1)$. For $n\ge3$, retain the single terms with $i=0,1$ and the double terms with $i+j=0,1$ in (12) and divide by $N g_M(n-1)$. This gives, with $y=w_{N-1}, z=w_{N-2}$,
 $$
-w_N = 2 - \frac{2}{N} - \frac{(N - 2)^2}{N(N - 1) w_{N - 1}} + \frac{4(N - 3)}{N(N - 1) w_{N - 1}} - \frac{4(N - 3)(N - 4)}{N(N - 1)(N - 2) w_{N - 1} w_{N - 2}} + R_M(n), \tag{30}
+ w_N=R_N(y,z)+O(N^{-2}),\quad
+ R_N(y,z)=2-\frac2N-\frac{(N-2)^2-4(N-3)}{N(N-1)y}
+ -\frac{4(N-3)(N-4)}{N(N-1)(N-2)yz}.\tag{30}
 $$
-where $R_M(n)$ consists of the source term $\frac{\sum_{i+j=n} s_i s_j}{N g_M(n - 1)}$ plus the single-sum terms $i \ge 2$ and double-sum terms $i + j \ge 2$. Since $w_k > 1$ for all $k$, the $i \ge 2$ and $i + j \ge 2$ terms are bounded by $O(N^{-2})$ by the exact central-binomial argument of §7 of the proposer's note. For the source term, note that whenever $g_M(n - 1) \ge c_0 s_{N - 1} / s_M$, we have
+We justify the uniform remainder first under the induction hypothesis $g_M(n-1)\ge c\,s_{N-1}/s_M$ with fixed $c>0$. The source divided by $N g_M(n-1)$ is at most $C s_n s_M/(c s_N)=O_c(N^{-2})$ by the convolution bound of Step 3, since $M,n\ge2$. For the other terms, when the shift $i$ (single) or $i+j$ (double) is at most half of $N-1$ or $N-2$, use $w_j\ge1$ to bound ratios of $g_M$ by the factorial ratios. This gives an absolute bound
 $$
-\frac{\sum_{i+j=n} s_i s_j}{N g_M(n - 1)} \;\le\; \frac{C s_n s_M}{c_0 N s_{M + n - 1}} \;=\; O\!\left(\frac{1}{N \binom{M + n - 1}{M}}\right) \;=\; O(N^{-2}) \qquad (M \ge 2,\; n \ge 2).
+ C\sum_{2\le b\le m'/2} q_b/\binom{m'}b=O(N^{-2}),\qquad m'=N-1\ \text{or}\ N-2,
 $$
+using $\sum_{i+j=b}s_i s_j=O(s_b)$ and the proof of the tail estimate. For the opposite end we also need an upper estimate of $g_M(k)$ at earlier levels. Inductively suppose $g_M(k)\le C_*\sqrt M\,s_{M+k}/s_M$ for $0\le k<n$. This yields
+$$
+ O(C_*/c)\sqrt M\sum_{M\le b\le m'/2}\frac{s_b s_{m'-b}}{s_{m'}}=O(C_*/c)N^{-2}
+$$
+by $M\le b$ and the polynomial-weight tail bound. Here $b=M+k$ and we used only $O(N),O(N^2)$ for the linear and quadratic coefficients before division. The constant $C_*$ in this paragraph denotes a comparison constant unrelated to (2).
 
-Comparing (30) with §7 Eq. (8) of the proposer's note for $v_N$, set $\delta_N := w_N - v_N$. Subtracting the two recurrences gives, uniformly while $g_M(n - 1) \ge c_0 s_{N - 1} / s_M$,
-$$
-\delta_N = \frac{(N - 2)^2}{N(N - 1) v_{N - 1} (v_{N - 1} + \delta_{N - 1})}\, \delta_{N - 1} + O\!\left(\frac{|\delta_{N - 1}| + |\delta_{N - 2}|}{N} + \frac{1}{N^2}\right). \tag{31}
-$$
-Choose sufficiently large absolute constants $K_0 > 0$, $n_0 \ge 4$, and $M_0 > n_0^2$. For $M \ge M_0$ and $n \ge n_0$ ($N = M + n$), define the two-regime upper majorant
-$$
-\overline{\delta}_n := \begin{cases}
-\dfrac{1}{n + 1} + \dfrac{K_0}{N^{3/2}} & \text{if } n_0 \le n \le \lfloor\sqrt{M}\rfloor, \\[8pt]
-\dfrac{1}{\lfloor\sqrt{M}\rfloor + 1} \exp\!\left(-\dfrac{1}{2}\bigl(\sqrt{N} - \sqrt{M + \lfloor\sqrt{M}\rfloor}\bigr)\right) + \dfrac{K_0}{N^{3/2}} & \text{if } n > \lfloor\sqrt{M}\rfloor,
-\end{cases}
-$$
-and the lower barrier $-\underline{\delta}_n := -K_0 N^{-3/2}$ (for all $n \ge 1$). First, for the initial $n_0$ steps $1 \le n \le n_0$, we have $w_{M+1} = 2 + \frac{2}{M+1}$, and iterating the leading Riccati map $x \mapsto 2 - 1/x$ with $O(M^{-1})$ perturbations gives
-$$
-w_{M + n} = 1 + \frac{1}{n + 1} + O(M^{-1/2}) \qquad (1 \le n \le n_0),
-$$
-so at $n = n_0$ we have $0 < \delta_{M + n_0} = w_{M + n_0} - v_{M + n_0} = \frac{1}{n_0 + 1} - \frac{1}{\sqrt{M}} + O(M^{-1}) \le \overline{\delta}_{n_0}$ (for $M \ge M_0$), while $g_M(n) \ge c_0 s_N / s_M$ holds for $1 \le n \le n_0$ since $w_{M+k} > v_{M+k}$.
+Furthermore $v_N=R_N(v_{N-1},v_{N-2})+O(N^{-2})$ by the calculation of $H_0 1$ following (24), multiplying by $v_N$. For $y,z\ge1$ the map $R_N$ is increasing in both arguments at large N. Its $z$ derivative is $O(1/N)$. Its $y$ derivative is at most $(1+C/N)/y^2$. More precisely the difference of the leading $-1/y$ terms when increasing $v=v_{N-1}$ by $a\ge0$ is $a/[v(v+a)]$.
 
-We now verify $-\underline{\delta}_n \le \delta_N \le \overline{\delta}_n$ simultaneously with $g_M(n) \ge c_0 s_N / s_M$ by induction on $n \ge n_0$:
-- **Lower bound:** Using $v_{N-1} \ge 1 + N^{-1/2}$, if $\delta_{N-1} \ge -\underline{\delta}_{n-1} = -K_0 (N-1)^{-3/2}$, then the contraction coefficient in (31) is at most $1 - N^{-1/2}$ (for $N \ge M_0$), so
-  $$
-  \delta_N \ge -(1 - N^{-1/2}) K_0 (N - 1)^{-3/2} - O(N^{-2}) \ge -K_0 N^{-3/2} = -\underline{\delta}_n
-  $$
-  for $K_0$ sufficiently large. Multiplying $\frac{w_{M+k}}{v_{M+k}} \ge 1 - K_0(M+k)^{-3/2}$ over $k = 1, \dots, n$ yields $\frac{g_M(n) s_M}{s_N} \ge \prod_{k=1}^\infty (1 - K_0(M+k)^{-3/2}) \ge c_0 > 0$, maintaining the source-term bound at step $n + 1$.
-- **Upper bound ($n_0 < n \le \lfloor\sqrt{M}\rfloor$):** Since $x \mapsto \frac{x}{v_{N-1} + x}$ is increasing on $x > 0$ and $v_{N-1} = 1 + N^{-1/2} + O(N^{-1})$,
-  $$
-  \frac{\overline{\delta}_{n-1}}{v_{N-1}(v_{N-1} + \overline{\delta}_{n-1})} \le \frac{1}{(1 + N^{-1/2})^2}\left(\frac{\frac{1}{n}}{1 + \frac{1}{n(1 + N^{-1/2})}} + \frac{K_0}{(N-1)^{3/2}}\right).
-  $$
-  Because $\frac{1/n}{1 + 1/(n(1+N^{-1/2}))} = \frac{1}{n + 1 - O(N^{-1/2})} = \frac{1}{n + 1}(1 + O(\frac{1}{n\sqrt{N}}))$ and $(1 + N^{-1/2})^{-2} = 1 - 2 N^{-1/2} + O(N^{-1})$, choosing $n_0$ large enough that the $O(\frac{1}{n\sqrt{N}})$ factor is at most $\frac{1}{2\sqrt{N}}$ gives
-  $$
-  \frac{\overline{\delta}_{n-1}}{v_{N-1}(v_{N-1} + \overline{\delta}_{n-1})} \le \left(1 - \frac{3}{2\sqrt{N}}\right) \frac{1}{n + 1} + \left(1 - \frac{3}{2\sqrt{N}}\right) \frac{K_0}{(N-1)^{3/2}}.
-  $$
-  The $-\frac{3}{2\sqrt{N}}$ contraction margin dominates the $O(\overline{\delta}_{n-1}/N + N^{-2})$ remainder in (31), yielding $\delta_N \le \overline{\delta}_n$.
-- **Upper bound ($n > \lfloor\sqrt{M}\rfloor$):** Since $v_{N-1}^{-2} = 1 - 2 N^{-1/2} + O(N^{-1})$ whereas $\exp(-\frac{1}{2}(\sqrt{N} - \sqrt{N-1})) = 1 - \frac{1}{4\sqrt{N}} + O(N^{-1})$, the contraction factor beats both the exponential decay rate and the $O(N^{-2})$ remainder in (31), giving $\delta_N \le \overline{\delta}_n$.
-
-Multiplying $\frac{w_{M+k}}{v_{M+k}} \le 1 + \overline{\delta}_k$ over $k = 1, \dots, n$ yields:
-- from $1 \le k < n_0$: at most a constant factor $O(1)$;
-- from $n_0 \le k \le \lfloor\sqrt{M}\rfloor$: $\prod_{k = n_0}^{\lfloor\sqrt{M}\rfloor} (1 + \frac{1}{k + 1}) = \frac{\lfloor\sqrt{M}\rfloor + 2}{n_0 + 1} \le \sqrt{M}$;
-- from $k > \lfloor\sqrt{M}\rfloor$: substituting $u = \sqrt{M + x} - \sqrt{M}$ ($dx = 2(u + \sqrt{M})\,du$),
-  $$
-  \sum_{k > \lfloor\sqrt{M}\rfloor} \frac{1}{\sqrt{M}} e^{-\frac{1}{2}(\sqrt{M+k} - \sqrt{M+\lfloor\sqrt{M}\rfloor})} \le \frac{C}{\sqrt{M}} \int_0^\infty e^{-u/2} \cdot 2(u + \sqrt{M})\,du = C\left(4 + \frac{8}{\sqrt{M}}\right) = O(1);
-  $$
-- from $K_0 (M+k)^{-3/2}$: $\sum_{k=1}^\infty K_0 (M+k)^{-3/2} = O(M^{-1/2}) = O(1)$.
-
-Thus $g_M(n) \le C_3 \sqrt{M}\, s_{M+n}/s_M$ for all $M \ge M_0$ and $n \ge 0$. For the finitely many $M \in \{2, \dots, M_0 - 1\}$, once $n \ge M_0$ we have $N = M + n \ge M_0$ and the exact same contraction (starting from the finite base ratios at $n = M_0$) yields (28) with a uniform constant $C_3$.
-
-Finally, for $n \ge \sqrt{M}$, we have $\overline{\delta}_n \le \frac{1}{\sqrt{M}} e^{-\frac{1}{2}(\sqrt{N} - \sqrt{M+\sqrt{M}})} + K_0 N^{-3/2} = O(N^{-1/2})$ (since $\frac{1}{\sqrt{M}} e^{-\frac{1}{2}(\sqrt{N} - \sqrt{M})} \le \frac{C}{\sqrt{N}}$ for all $N \ge M \ge 2$: if $N \le 4 M$ then $M^{-1/2} \le 2 N^{-1/2}$, while if $N > 4 M$ then $\sqrt{N} - \sqrt{M} > \frac{1}{2}\sqrt{N}$ so $e^{-\frac{1}{4}\sqrt{N}} \ll N^{-1/2}$). Therefore $w_N = v_N + \delta_N = 1 + O(N^{-1/2})$, whence
+For large $M$ fix $c=1/2$ and a sufficiently large absolute $C_*$ as specified below. Write $d_n=w_{M+n}-v_{M+n}$ and $J=\lfloor\sqrt M\rfloor$. Use the comparison
 $$
-g_M(n) - (N + 1) g_M(n - 1) = \left(1 - \frac{N + 1}{N w_N}\right) g_M(n) = O(N^{-1/2})\, g_M(n) \le C_3' \sqrt{\frac{M}{N}}\, \frac{s_N}{s_M},
+ -K N^{-3/2}\le d_n\le b_n+K N^{-3/2},\qquad
+ b_n=\begin{cases}1/n&n\le J,\\
+ J^{-1}\exp[-(\sqrt N-\sqrt{M+J})/2]&n>J .
+ \end{cases}\tag{31}
 $$
-proving (29). $\square$
+For $n=1,2$, direct substitution in (12) gives $w_{M+n}=1+1/n+O(M^{-1})$, proving both bounds by (2). Assume (31) at previous levels. For the lower bound use monotonicity at both lower endpoints. The $y$ derivative there is at most $1-3/(2\sqrt N)$ for large $M$ and the first derivative with respect to $z$ is bounded by $C/N$. The slack is therefore at least $K/(2N^2)$ before the remainder, sufficient by choosing $K$ large. For the upper bound the two $K$ terms cost the same or less. The extra increments $b_{n-1},b_{n-2}$ cost at most
+$$
+ \frac{b_{n-1}}{v(v+b_{n-1})}+O(b_{n-1}/N)
+$$
+since $b_{n-2}\le 2 b_{n-1}$. Up to $J$ the displayed fraction equals $1/[v^2(n-1)+v]\le(1-1/(2\sqrt N))/n$ by (2). After $J$ it is at most $b_{n-1}/v^2$, while $b_n/b_{n-1}=1-1/(4\sqrt N)+O(1/N)$. This closes (31).
+
+There is no circular choice of constants. Multiplying $w_{M+k}/v_{M+k}$ over $k$ gives a lower bound $\prod_{k\ge1}(1-K(M+k)^{-3/2})\ge1/2$ for $M$ sufficiently large depending on $K$. The upper product is at most
+$$
+ (J+1)\exp\left(\sum_{k>J}b_k+2K/\sqrt M\right)
+$$
+because $\prod_{k=1}^J(1+1/k)=J+1$. The sum is bounded by an absolute constant by integrating in $\sqrt{M+k}-\sqrt{M+J}$. Take $C_*$ to cover this product divided by $\sqrt M$ assuming $2K/\sqrt M\le1$, then choose $K$ to dominate the remainder, then choose the lower cutoff for $M$. This propagates both hypotheses used in (30) from the initial ratio one.
+
+For each remaining fixed $M$, a direct counting bound removes the need for any upper induction hypothesis in (30). In any successful word of length $N$, the first run to reach length $M$ during one-site deletions has length at most $2M-1$. All its ranks are at most $2M$. Pre-break a block of $M$ sites inside it. Forgetting these ranks and retaining the block location gives
+$$
+ s_N/(2M)^M\le g_M(n)\le (n+1)s_N .
+$$
+For the upper bound insert rank one in the pre-broken block at each fixed location. In the opposite-end tail above, replace the factor $O(C_*/c)\sqrt M$ inside the sum by $O_M(b+1)$ using these inequalities at $k$ and $n-1$. This proves (30) with fixed-$M$ constants. Put $e_N=(w_N-v_N)_+$. Monotonicity and the derivative bounds now give
+$$
+ e_N\le (1-N^{-1/2})\max(e_{N-1},e_{N-2})+O_M(N^{-2}).
+$$
+Indeed for the upper comparison both arguments can be raised to at least their $v$ values. By induction $e_N\le K_M N^{-3/2}$, choosing the starting index large enough that $(1-N^{-1/2})(N-2)^{-3/2}\le N^{-3/2}-1/(2N^2)$, then $K_M$ to cover the two initial values and the remainder. This summable upper error gives (28) by multiplication, absorbing finitely many constants.
+
+For $n\ge\sqrt M$, (31) gives $b_n=O(N^{-1/2})$ (split at $N=4M$), so in all cases $1\le w_N\le1+O(N^{-1/2})$. Thus (29) follows by multiplying $1-(N+1)/(N w_N)$ by (28). $\square$
 
 **Lemma C2 (Uniform bound on local exterior growth).** *There exists an absolute constant $C_4 > 0$ such that for all sufficiently large $m$ and all $2 \le K \le g$,*
 $$
 \overline{q}_L^{\mathrm{loc}}(K) \;\le\; C_4 \sqrt{\frac{K}{m}}\, \frac{w_g}{w_K}. \tag{32}
 $$
 
-*Proof.* First consider $K \in [g - \lceil\sqrt{g}\rceil, g]$. Since $w_{n-1}/w_n = m/(n v_n) \le 1$ for $g - \lceil\sqrt{g}\rceil \le n \le g$ (indeed $n v_n \ge (g - \sqrt{g} - 1)(1 + g^{-1/2}) = g - 1 - O(1)$, so $w_{K}/w_g = \prod_{n=K+1}^g \frac{m}{n v_n} \le \exp(O(1))$), we have $w_g / w_K \ge c > 0$ and $\sqrt{K/m} \ge 1/2$, so the trivial bound $\overline{q}_L^{\mathrm{loc}}(K) \le 1$ already implies (32).
+*Proof.* First consider $K \in [g - \lceil\sqrt{g}\rceil, g]$. Since $w_{n-1}/w_n = m/(n v_n) \le 1+O(1/g)$ for $g - \lceil\sqrt{g}\rceil \le n \le g$ (indeed $n v_n \ge (g - \sqrt{g} - 1)(1 + g^{-1/2}) = g - 1 - O(1)$, so $w_{K}/w_g = \prod_{n=K+1}^g \frac{m}{n v_n} \le \exp(O(1))$), we have $w_g / w_K \ge c > 0$ and $\sqrt{K/m} \ge 1/2$, so the trivial bound $\overline{q}_L^{\mathrm{loc}}(K) \le 1$ already implies (32).
 
 Now assume $2 \le K < g - \lceil\sqrt{g}\rceil$. Fix any $u \in [0, L - K]$. Embed $[1, L]$ into a longer anchored interval $[1, 3L]$ by placing $I := [u + 1, u + K]$ at position $L + 1, \dots, L + K$ (adding $L - u$ fresh independent sites to the left and $L + u$ to the right, keeping no self-failing subinterval of length $\ge g + 1$ in $[1, L]$ or $[L + K + 1, 3L]$ — or equivalently, simply note that if the local event holds on $[1, L]$, then by running one-by-one deletions on $[1, L]$ starting from $I$ pre-broken until the first broken run reaches length $\ge g + 1$, that run MUST contain $I$ because neither $[1, u]$ nor $[u + K + 1, L]$ contains a self-failing subinterval of length $\ge g + 1$).
 
@@ -482,15 +495,30 @@ $$
 \Sigma_{>} := \sum_{\substack{d \ge 0,\; 0 \le \alpha \le \beta \\ \ell \le g,\; r \le g,\; M \ge g}} \Psi(\alpha, d)\, (\alpha + \beta + 2)\, \sqrt{m}\, m^{-(M + 1 - g)}\, \frac{s_\ell\, \bigl(F_{d + 1}(\beta) + s_\beta\bigr)}{s_g}.
 $$
 
-**Unifying $\Sigma_{>}$ with $\Sigma_{\le}$.** For all sufficiently large $m$ and every integer $n \ge g + 1 = m - 2$, by (2) we have $n v_n = n(1 + n^{-1/2} + O(n^{-1})) \ge m + \sqrt{m} - O(1) > m$. Iterating $s_n = n v_n s_{n-1} > m s_{n-1}$ from $g$ up to $M + 1 \ge g + 1$ yields
+**Bounding the overshoot separately.** For $M\ge g$ the denominator in $\Sigma_>$ is $s_g m^{M+1-g}$. Replacing it by the larger $s_{M+1}$ would give the wrong inequality. Instead put $h=g-\ell$. The constraints imply
 $$
-s_{M + 1} \;\ge\; m^{M + 1 - g}\, s_g \qquad \Longrightarrow \qquad \frac{\sqrt{m}\, m^{-(M + 1 - g)}}{s_g} \;\le\; \frac{\sqrt{m}}{s_{M + 1}} \;\le\; \frac{2 \sqrt{M + 1}}{s_{M + 1}}.
+ 0\le h\le\beta+1,\qquad h\ge\beta-\alpha,\qquad M+1=\ell+\beta+2 .
 $$
-Hence $\Sigma_{\le} + \Sigma_{>}$ is bounded by twice the single unified sum (re-indexing by $\ell = \alpha + d + 1 \in [1, g]$, $0 \le \alpha \le \min(\beta, \ell - 1)$, $0 \le \beta \le g$, with $d = \ell - 1 - \alpha$ and $M + 1 = \ell + \beta + 2$):
+In the factorial part, write the denominator divided by $s_\ell$ as
 $$
-\Sigma_{\le} + \Sigma_{>} \;\le\; 2 (\Sigma^{(1)} + \Sigma^{(2)}),
+ (q_g/q_\ell)\prod_{i=1}^{\beta+2}D_i,\qquad
+ D_i=\begin{cases}\ell+i&i\le h,\\ m&i>h.\end{cases}
 $$
-corresponding to $F_{d + 1}(\beta)$ and $s_\beta$ respectively. Notice $\alpha \le \beta \implies \alpha + \beta + 2 \le 2(\beta + 1)$.
+The last two factors are at least $g$. The first $\beta$ face numerator factors $U_i=\ell-\alpha+1+i$. For $i\le h$ the ratio is $1-(\alpha-1)/(\ell+i)$. If $\alpha=0$ their product is at most $(g+1)/(\ell+1)$, which for $\ell\ge g/2$ is bounded and otherwise is absorbed by half of the exponential decay in $q_\ell/q_g\le C e^{-h/\sqrt g}$ from (2). For $i>h$, $U_i\le g+1-(\beta-i)$ by $r\le g$. Thus
+$$
+ (q_\ell/q_g)\prod_{i\le\beta}U_i/D_i
+ \le C\exp\{-h/(2\sqrt g)-c\alpha\beta/g\}.
+$$
+Indeed for $h\ge\beta/2$ the first part of the product gives the second exponent up to an absolute factor since $\beta\le g$. For $h<\beta/2$ summing $(m-U_i)/m$ over the remaining factors gives at least $c\beta^2/g$. Since $h\ge\beta-\alpha$, $\alpha\le\beta$, the bound is also at most $C' e^{-c'\beta/\sqrt g}$ (split at $\alpha=\beta/2$). For $\ell\ge g/2$ we have $\Psi\le C(1/g+(\beta+1)^2/g^2)$ and there are at most $(\beta+2)^2$ choices of $h,\alpha$ per $\beta$. The resulting sum is
+$$
+ O\left(g^{-3/2}\sum_{\beta\ge0}(\beta+2)^3
+ (g^{-1}+(\beta+1)^2g^{-2})e^{-c'\beta/\sqrt g}\right)=O(g^{-1/2}).
+$$
+If $\ell<g/2$ then $\beta\ge g/2-1$ and even $\Psi\le11$ suffices.
+
+For the $s_\beta$ part put $k=\min(\ell,\beta)$ and $u=\max(\ell,\beta)$. Then $g-u\le k+1$ and $u\ge(g-1)/2$. By $v_j\ge1$ the denominator divided by $s_u$ is at least $(g/2)^{k+2}$. Thus the ratio including $s_k$ is at most $C g^{-2}q_k\sqrt{k+1}(2/e)^k$ by Stirling and $k\le g$. For fixed $k$ there are at most $2(k+2)^2$ choices, since $g-u\le k+1$ and $\alpha\le k$. The remaining prefactor is $O(g^{3/2})$. By (2) this also sums to $O(g^{-1/2})$.
+
+We are left with $\Sigma_{\le}$. Bound it by $\Sigma^{(1)}+\Sigma^{(2)}$ by dropping $M+1\le g$, keeping denominator $s_{\ell+\beta+2}$ throughout and summing over $1\le\ell\le g$, $0\le\beta\le g$, $0\le\alpha\le\min(\beta,\ell-1)$ with $d=\ell-1-\alpha$. These two sums correspond to the two terms $F_{d+1}(\beta)$ and $s_\beta$. Use $\alpha+\beta+2\le2(\beta+1)$.
 
 ### Bound on $\Sigma^{(1)}$ (from $F_{d + 1}(\beta) = \frac{(d + \beta + 2)!}{(d + 2)!}$)
 
@@ -540,9 +568,9 @@ By §21 of the proposer's note, this proves Theorem 1 for every fixed $c > 0$. $
 
 ## 8. Verification Summary
 
-The standalone verification script `verify_all.py` independently confirms every algebraic identity and analytic bound in this proof:
-1. **Exact generating-function identities (Proposition 3.1):** Verifies (10), (11), and (12) against exhaustive enumeration over all $m^n$ rank words for small intervals and against exact positive-kernel DP for $f_k(\beta)$, $P_1(A, B)$, and $g_M(n)$ up to length $40$.
+The standalone script provides finite checks. The asymptotic arguments above are analytical.
+1. **Exact generating-function identities (Proposition 3.1):** Verifies (10), (11), and (12) against enumeration at small sizes.
 2. **Lemma A induction closure:** Confirms $f_k(\beta) \le 2.3 (F_k(\beta) + s_\beta)$ across all $1 \le k \le 64, 0 \le \beta \le 180-k$, and verifies that the induction inequality (15) closes strictly ($< 1$) for $k \ge 15$ and for small-$k$ tails.
-3. **Lemma B super-solution closure:** Confirms $\rho(A, B) / \Psi(A, B) \le 0.93$ up to $N = 100$, verifies boundary ratios $(\mathcal{M}_B \rho)(A, B) / (\mathcal{M}_B \Psi)(A, B) < 1$ at $A \in \{0, 1\}$, and confirms that the full positive operator inequality (27) closes strictly ($< 1$) across all $2 \le A \le B$ for $N \in \{100, 150, 200, 300\}$.
+3. **Lemma B.** The tilted comparison $F$ gives sampled maximum $\rho/F$ about 1.0942 through N = 100. At B = 80 the two boundary ratios are 1.0918 and 0.8741. The ratio of the right to the left side in (27) with $C_2=100$ is below one at N = 100, 150, 200, 300 for every tested A.
 4. **Lemma C Riccati bounds and exact cutoff DP:** Confirms $g_M(n) s_M / s_{M+n} \le 0.65 \sqrt{M} + 2$ for $M \in \{2, 4, 8, 16, 32, 64\}$ at $M + n = 150$, and exact cutoff DP confirms $q_L^{\mathrm{pre}}(M) / (\sqrt{M/m}\, w_g/w_M) \le 2.29$ for $M \ge 2$ at $m \in \{16, 24, 32\}$.
-5. **Wall-Jump bound convergence:** Evaluates $\Sigma_{\le} + \Sigma_{>}$ directly for $m \in \{16, 32, 64, 128, 256\}$, confirming $\Sigma_{\le} = O(\log m)$, $\Sigma_{>} = O(m^{-1/2})$, and $(\Sigma_{\le} + \Sigma_{>}) / (\log m)^2 = O(1/\log m) \to 0$.
+5. **Wall-Jump sum.** The script evaluates both parts for m = 16, 32, 64, 128 and 256.

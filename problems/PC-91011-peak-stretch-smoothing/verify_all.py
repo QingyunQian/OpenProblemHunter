@@ -575,7 +575,25 @@ def section_2_nonlinear_simulations():
     )
 
 
+
+def verify_lift():
+    x,y,t,a,b=sp.symbols("x y t a b")
+    h=sp.Function("h")(x,y)
+    z=sp.Matrix([a,b])
+    point=sp.Matrix([x,y])-t*h*z
+    d=sp.Function("d")(*point)
+    q=sp.Matrix([sp.Function(name)(*point) for name in ("p","q")])
+    jac=point.jacobian((x,y))
+    div=lambda vec: sp.diff(vec[0],x)+sp.diff(vec[1],y)
+    assert sp.simplify(div(h*z*d)+sp.diff(jac.det()*d,t))==0
+    X,Y=sp.symbols("X Y")
+    src=sp.diff(sp.Function("p")(X,Y),X)+sp.diff(sp.Function("q")(X,Y),Y)
+    src=src.subs({X:point[0],Y:point[1]},simultaneous=True)
+    assert sp.simplify(div(jac.adjugate()*q)-jac.det()*src)==0
+    print("[PASS] Variable-scale Piola pullback and homotopy identities")
+
 if __name__ == "__main__":
+    verify_lift()
     t0 = time.time()
     section_1_symbolic_identities()
     section_2_nonlinear_simulations()

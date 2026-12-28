@@ -23,3 +23,9 @@ PC-91011 (`#9031`): Can every Lipschitz, almost-everywhere area-preserving, almo
    - Constructed the fixed-scale buffer-strip smoothing + Schoenflies–Moser extension so the outer cutoff radius $R_{\mathrm{cut}}(R_0,M)$ is independent of $a,\tau,k$.
 6. **Verification.**
    - Built `verify_all.py` verifying all symbolic identities and running nonlinear 2D spectral simulations (multi-shear flow, localized spike melting with weighted Moser $W_2$ decay, and $|\theta|>\pi$ large-rotation twist).
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9866#issuecomment-8114780131). The entire open question of PC-91011: whether every Lipschitz, almost-everywhere area-preserving, almost-everywhere injective deformation $f:\overline{H}\to\mathbb{R}^2$ equal to $Fx=\operatorname{diag}(\lambda,\lambda^{-1})x$ outside a bounded set admits a smooth, globally injective, exactly area-preserving recovery sequence $f_j$ equal to $Fx$ outside a common bounded set with $\|f_j-f\|_{L^\infty(H)}+\|Df_j-Df\|_{L^2(H)}\to 0$ and sharp peak principal stretch $\limsup_{j\to\infty} M(f_j)\le M(f)$.
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.

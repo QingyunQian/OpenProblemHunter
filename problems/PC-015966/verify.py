@@ -14,3 +14,9 @@ print("kT/hbaromega   ratios at s=.05,.10,.15   exponent for ratio 1.4")
 for q in (10,30,100,300,1000):
     print(q,*(f'{slope(1/q,t):.6f}' for t in (.05,.1,.15)),
           f'{brentq(lambda s:slope(1/q,s)-1.4,0,.3):.7f}')
+
+from math import exp
+a0=6.62607015e-34*5e8/1.380649e-23
+for T in [.02,.05,.10,.25,.50]:
+    print("K reduced local ratio",T,T/a0,slope(a0/T,.1))
+print("log slope between endpoints",quad(lambda z:slope(a0/exp(z),.1),log(.02),log(.50))[0]/log(25))

@@ -1,6 +1,10 @@
-# One exponent, three thermal and acoustic tests
+# Conditional finite-frequency velocity to attenuation ratio for a power-law density
 
-[Yu and Carruzzo, Eqs. 19–20](https://arxiv.org/abs/2101.02787) compare a logarithmic velocity coefficient to a resonant attenuation coefficient. At nonzero density exponent there is no universal constant ratio. The probe energy and the temperature used to measure the slope matter. I give an explicit mechanism and a consistency test.
+The illustrative reduced temperature 30 is outside the cited attenuation window at 0.5 GHz. The frequency sweep and heat and transport powers are conditional predictions.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9859#issuecomment-8114308700) identified [Churkin, Gabdank, Burin and Schechter (2013), Sec. II.2, Eqs. (13)–(19) and Appendix B](https://arxiv.org/abs/1307.0868), [the attenuation window](https://doi.org/10.1103/PhysRevB.14.1660) and the frequency issue. See also [the velocity experiment](https://doi.org/10.1103/PhysRevLett.37.1248).
+
+[Yu and Carruzzo, Eqs. 19–20](https://arxiv.org/abs/2101.02787) compare a logarithmic velocity coefficient to a resonant attenuation coefficient. At nonzero density exponent there is no universal constant ratio. The probe energy and the temperature used to measure the slope matter. I use the fixed-coupling version of the Churkin–Gabdank–Burin–Schechter mechanism as an input. Their flat partners, inverse-cube stability rule and zero-count argument already yield this exponent without self-consistency.
 
 ## An exactly soluble exclusion model
 
@@ -38,4 +42,4 @@ As $a\downarrow0$ the integral approaches $2\Gamma(1+s)\eta_{\rm D}(s)$, with Di
 
 [Two numerical evaluations](verify.py) use Cauchy quadrature and removal of the pole with its explicit logarithmic remainder. [Results](trace/check.txt) give $A_v/A_\ell=1.39972$ for $s=0.10$ and $\theta/\epsilon=30$. This same sample must show exponents 1.10 and 1.90 in the stated window. At $\theta/\epsilon=1000$ the same $s$ gives 1.983, whereas a ratio of 1.4 there requires $s\simeq0.0494$. A tenfold reduction in probe frequency deep in the scaling limit raises the ratio by $10^s$ at fixed temperature. A slope fit over a finite logarithmic interval should average the formula over that interval and use the actual attenuation frequency.
 
-This explains how the three deviations can coexist and gives a falsification test beyond their signs. It requires equilibrated active probes, unsaturated resonant absorption and separation of relaxation, boundary and other phonon losses. A measured mismatch without those controls does not uniquely identify a microscopic origin, nor is the illustrative reduced frequency assigned to a particular experiment.
+For the [Golding, Graebner and Schutz attenuation window](https://doi.org/10.1103/PhysRevB.14.1660) take nominal 0.5 GHz, so $h f/k_B=0.023996$ K. At illustrative $s=.10$, assuming velocity at the same frequency, the local ratios at .02, .05, .10, .25 and .50 K are .5793, 1.0161, 1.1452, 1.2627 and 1.3508. Integrating over log temperature and dividing by $\log 25$ gives 1.09694 for a two-endpoint slope. See the [added quadrature](revised.txt). A regression requires its actual frequencies and weights. The [velocity study](https://doi.org/10.1103/PhysRevLett.37.1248) spans 0.3 to 2.0 GHz and .03 to 1 K. If the attenuation reference is at a different frequency, multiply the local expression evaluated at the velocity frequency by $(f_v/f_\ell)^s$. This supplies neither an independent same-sample exponent nor such a matched test. Unsaturated resonant loss and separation from relaxation and boundary losses are essential.

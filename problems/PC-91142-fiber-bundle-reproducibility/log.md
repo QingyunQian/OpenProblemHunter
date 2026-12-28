@@ -17,3 +17,9 @@
   - **Lemma B:** Factored Eq. (11) through the strictly positive 1D operators $\mathcal{M}_A, \mathcal{M}_B$. Caught and fixed an asymptotic edge issue at $A = 2$ by switching from $p=4, q=7$ to the pure rational barrier $\Psi(A, B) = \frac{1}{N} + 10 \frac{((A+1)(B+1))^2}{N^4}$, for which a 5-line concavity argument proves $(\mathcal{M}_A \mathcal{M}_B \Psi)(A, B) - c_{11}(N)\Psi(A-1, B-1) \ge \frac{1}{4 N^{3/2}}\Psi(A, B)$ uniformly for all $2 \le A \le B$ and $N \ge N_0$. Closed the boundary conditions at $A \in \{0, 1\}$ explicitly and completed the 2D positivity induction.
   - **Lemma C:** Proved $g_M(n) \le C_3 \sqrt{M}\, s_{M+n}/s_M$ and $g_M(n) - (M+n+1)g_M(n-1) \le C_3 \sqrt{M/(M+n)}\, s_{M+n}/s_M$ via a two-regime Riccati contraction on $w_N - v_N$, then combined with leftmost-interval telescoping and §9 Eq. (11) to prove $\overline{q}_L^{\mathrm{loc}}(K) \le C_4 \sqrt{K/m}\, w_g / w_K$ for $2 \le K \le g$.
 - **11:24Z — Unified triple summation and full verification:** Unified $M \ge g$ with $M + 1 \le g$ via $s_{M+1} \ge m^{M+1-g} s_g$ and proved analytically that $\Sigma_{\le} + \Sigma_{>} = O(\log m)$, yielding $\theta_m = O(1/\log m) \to 0$. Wrote and executed the standalone standard-library verification script `verify_all.py`, passing all five verification modules.
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/10654#issuecomment-8135043242). Full problem. The new uniform comparison for (27) uses a tilted barrier, exact cancellation on constants and a separate endpoint estimate. The exterior recurrence and the sum beyond the cutoff are also treated directly.
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.

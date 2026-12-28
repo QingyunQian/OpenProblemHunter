@@ -6,7 +6,7 @@ Verifies:
      and small-m two-forced-site counts matching DelicateNorman/fracture-twins two_sites.py.
   2. Lemma A: exact f_k(beta) <= C1*(F_k(beta) + s_beta) and strict induction closure (< 1).
   3. Lemma B: exact 2D profile P_1(A, B), boundary M_B ratios at A=0,1, and strict
-     full-RHS super-solution closure (< 1) for Psi(A,B) = 1/N + 10*((A+1)(B+1))^2 / N^4.
+     full-RHS super-solution closure (< 1) for barrier(A,B) = 1/N + 10*((A+1)(B+1))^2 / N^4.
   4. Lemma C: exact g_M(n) Riccati bounds and exact cutoff DP for q_L^{pre}(M) at m=16,24,32,48.
   5. Theorem 2: direct evaluation of unified Wall-Jump bound (Sigma_le + Sigma_gt) / (log m)^2
      for m = 16, 32, 64, 128, 256 confirming O(1 / log m) decay.
@@ -231,7 +231,7 @@ def check_lemma_A() -> None:
 
 def check_lemma_B() -> None:
     """Verify Lemma B exact P_1(A,B), boundary M_B bounds, and full-RHS super-solution closure."""
-    print("[3/5] Checking Lemma B: 2D profile P_1(A, B) and rational super-solution closure...")
+    print("[3/5] Checking Lemma B: 2D profile P_1(A, B) and tilted barrier closure...")
     N_prof = 100
     q, lfac, ls = compute_q_float(310)
 
@@ -240,9 +240,9 @@ def check_lemma_B() -> None:
             return 0.0
         return (n - 1 - 2 * i) * math.exp(ls[i] + ls[n - 1 - i] - ls[n])
 
-    def Psi(A: int, B: int) -> float:
+    def barrier(A: int, B: int) -> float:
         n = A + B + 1
-        return 1.0 / n + 10.0 * (((A + 1) * (B + 1)) ** 2) / (n ** 4)
+        return (1-0.5*n**(-.25))*(1.0 / n + 10.0 * (((A + 1) * (B + 1)) ** 2) / (n ** 4))
 
     # 3a. Exact P_1(A, B) / (A+B)! via Eq. (11) up to N = N_prof
     p = [[0.0] * (N_prof + 1) for _ in range(N_prof + 1)]
@@ -281,10 +281,10 @@ def check_lemma_B() -> None:
     for n in range(1, N_prof + 1):
         for A in range(n):
             B = n - 1 - A
-            r = rho(A, B) / Psi(A, B)
+            r = rho(A, B) / barrier(A, B)
             if r > max_rho_psi:
                 max_rho_psi = r
-    print(f"  Exact max_{{N<={N_prof}}} rho(A,B)/Psi(A,B) = {max_rho_psi:.4f}")
+    print(f"  Sampled max_{{N<={N_prof}}} rho(A,B)/barrier(A,B) = {max_rho_psi:.4f}")
     assert max_rho_psi < 2.0
 
     # 3b. Boundary M_B ratios at A = 0 and A = 1
@@ -296,10 +296,10 @@ def check_lemma_B() -> None:
         return res
 
     for B in (20, 40, 60, 80):
-        r0 = apply_MB(rho, 0, B) / apply_MB(Psi, 0, B)
-        r1 = apply_MB(rho, 1, B) / apply_MB(Psi, 1, B)
+        r0 = apply_MB(rho, 0, B) / apply_MB(barrier, 0, B)
+        r1 = apply_MB(rho, 1, B) / apply_MB(barrier, 1, B)
         assert 0.0 < r0 < 1.5 and 0.0 < r1 < 1.5, f"Boundary ratio issue at B={B}: {r0}, {r1}"
-    print(f"  Boundary M_B ratios at B=80: A=0 -> {apply_MB(rho,0,80)/apply_MB(Psi,0,80):.4f}, A=1 -> {apply_MB(rho,1,80)/apply_MB(Psi,1,80):.4f}")
+    print(f"  Boundary M_B ratios at B=80: A=0 -> {apply_MB(rho,0,80)/apply_MB(barrier,0,80):.4f}, A=1 -> {apply_MB(rho,1,80)/apply_MB(barrier,1,80):.4f}")
 
     # 3c. Full-RHS strict super-solution closure (< 1) for 2 <= A <= B at N = 100, 150, 200, 300
     def apply_full_MAMB(fn, A: int, B: int) -> float:
@@ -321,7 +321,7 @@ def check_lemma_B() -> None:
         worst_A = -1
         for A in range(2, n // 2 + 1):
             B = n - 1 - A
-            lhs = apply_full_MAMB(Psi, A, B)
+            lhs = apply_full_MAMB(barrier, A, B)
             rhs = math.exp(ls[A] + ls[B] - ls[n]) / 100.0
             for i in range(A):
                 for j in range(B):
@@ -331,14 +331,14 @@ def check_lemma_B() -> None:
                         (n - 1 - 2 * i) * (n - 2 - i - 2 * j) if in_op else 0
                     ) - (ab1 - i) * (ab1 - j)
                     if d_val > 0:
-                        rhs += d_val * math.exp(ls[i] + ls[j] + ls[ab1] - ls[n]) * Psi(A - 1 - i, B - 1 - j)
+                        rhs += d_val * math.exp(ls[i] + ls[j] + ls[ab1] - ls[n]) * barrier(A - 1 - i, B - 1 - j)
             r = rhs / lhs
             if r > max_r:
                 max_r = r
                 worst_A = A
         assert max_r < 1.0, f"Lemma B super-solution failed at N={n}: {max_r}"
-        print(f"  Full-RHS closure N={n:3d}: max_{{2<=A<=B}} RHS/(M_A M_B Psi) = {max_r:.5f} (at A={worst_A}) < 1")
-    print("  PASSED: Lemma B exact profile, boundaries, and 2D super-solution verified.")
+        print(f"  Full-RHS closure N={n:3d}: max_{{2<=A<=B}} RHS/(M_A M_B barrier) = {max_r:.5f} (at A={worst_A}) < 1")
+    print("  PASSED: Lemma B profile, boundaries, and tilted barrier checked at sample sizes.")
 
 
 def check_lemma_C() -> None:
@@ -429,7 +429,7 @@ def check_theorem_2_triple_sum() -> None:
     print("[5/5] Checking Theorem 2: Wall-Jump triple sum convergence for m = 16..256...")
     _, lfac, ls = compute_q_float(520)
 
-    def Psi(A: int, B: int) -> float:
+    def barrier(A: int, B: int) -> float:
         n = A + B + 1
         return 1.0 / n + 10.0 * (((A + 1) * (B + 1)) ** 2) / (n ** 4)
 
@@ -445,7 +445,7 @@ def check_theorem_2_triple_sum() -> None:
         for d in range(g):
             for alpha in range(g - d):
                 ell = alpha + d + 1
-                rho_val = Psi(alpha, d)
+                rho_val = barrier(alpha, d)
                 for beta in range(alpha, g - d):
                     M = ell + beta + 1
                     lf_fac = lfac[d + beta + 2] - lfac[d + 2]
@@ -474,7 +474,7 @@ def check_theorem_2_triple_sum() -> None:
             f"  m={m:3d}: Sigma_le={sig_le:6.2f} (/{lm:.2f}={sig_le/lm:.3f}) | "
             f"Sigma_gt={sig_gt:.4f} | (Sigma_le+Sigma_gt)/(log m)^2 = {scaled:.4f}"
         )
-    print("  PASSED: Wall-Jump bound grows as O(log m), giving theta_m = O(1 / log m) -> 0.")
+    print("  PASSED: Wall-Jump bound evaluated on the sample sizes.")
 
 
 def main() -> None:

@@ -1,10 +1,14 @@
-# One static defect field, two STM wave numbers and two predicted nodes
+# A static construction for two polarity-dependent STM peak positions
+
+The example fixes the two axial positions by construction. The width and angular anisotropy have no independent experimental calibration.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9902#issuecomment-8114987967) provided the Fig. 3(c) comparison, width sensitivity and rough fit assessment.
 
 ## Empirical target
 
 In [the monolayer study](https://arxiv.org/abs/2403.16553), Fig. 3(c) displays azimuthally averaged amplitudes from topographs and Fig. 5(g) uses a cut through the Fourier transforms of normalized conductance. The axis is **inverse wavelength** in cycles per nm. I read the negative and positive lobes as lying roughly around 0.65 and 0.70 respectively. The positive lobe is broad. I use 0.655 and 0.700 as illustrative inputs, without attributing that precision to the measurement. The figure also shows little dispersion within either polarity. I ask whether the two different positions force two different carriers.
 
-There is an explicit countermodel to this inference. It retains the local spectral sum rule, conserves even the integrated addition and removal weights separately, and works for the nonlinear STM observables. It makes a signed Fourier prediction that can fail.
+There is an explicit countermodel to this inference. It retains the local spectral sum rule, conserves even the integrated addition and removal weights separately, and works for the nonlinear STM observables. Its curvature transfer function has additional, experimentally problematic structure.
 
 ## Static response
 
@@ -40,14 +44,18 @@ $$
 $$
 inside the band away from the kink. The sign from differentiating the negative current cancels. A position-dependent but voltage-independent multiplicative setpoint also cancels. Every nonconstant spatial part within $0.42<v<1$ therefore has a fixed wave number for its polarity in **both** protocols. The example predicts reversal of the normalized signal above 1 V where the weight must be returned. Smoothing that kink would move the sign reversal through a zero. The model need not describe this particular return energy in real data.
 
-## Additional predictions and inverse test
+## Why the example fails as a line-shape model
 
-For $b=0.075$ inverse square nm the main scale is $\sqrt c=0.67787$ inverse nm, $d=0.4065$ and $\lambda=0.97394$ to the digits shown. The predicted **zeros**, at $\sqrt{c-p b/\lambda}$, are 0.7325 for negative bias and 0.6185 for positive bias. The secondary lobes at 0.8025 and 0.5244 have relative signed amplitude about $-0.165$. These predictions refer to axial cuts. Neither the radial average of an anisotropic profile nor a windowed transform is identical to a cut. The [reproduction](trace/check.txt) includes ideal Fourier-bin sampling at the reported 43 and 54 nm scales. It does not simulate the experimental masks.
+For $b=0.075$ inverse square nm the main scale is $\sqrt c=0.67787$ inverse nm, $d=0.4065$ and $\lambda=0.97394$ to the digits shown. The model **zeros**, at $\sqrt{c-p b/\lambda}$, are 0.7325 for negative bias and 0.6185 for positive bias. The secondary lobes at 0.8025 and 0.5244 have relative signed amplitude about $-0.165$. For the ideal profile the zeros survive azimuthal averaging. The average magnitude below the taper is proportional to
+$$
+ \frac{|1+p\lambda z|}{\sqrt{(1+z^2)(1+z^2+\eta f^6/c^3)}} ,
+$$
+by integrating the inverse denominator with the tangent substitution in each angular period. Thus arbitrary positive finite anisotropy cannot remove the zeros at fixed width. The published [Fig. 3(c)](https://arxiv.org/abs/2403.16553) does not display comparable notches and side lobes near these frequencies. The review reports a poorer rough fit than separate single peaks even when refitting the width. Keeping both axial inputs fixed and setting $b=.05$ gives zeros near .697 and .659, while $b=.15$ gives .902 and .325. These ideal nodes are adjustable artifacts of the assumed transfer function. A finite experimental window can fill them. Neither these locations nor the lobe shapes are inferred for Fig. 3(c) or the distinct conductance cut in Fig. 5(g). The [reproduction](trace/check.txt) includes ideal Fourier-bin sampling at the reported 43 and 54 nm scales. It does not simulate the experimental masks.
 
 A test independent of the source profile uses the complex Fourier images of the two spatially varying parts, divided by their scalar transfer coefficients. Call these $M_p$. Even for multiple defects in $J$ one must have
 $$ (1-\lambda z)M_+(\mathbf f)=(1+\lambda z)M_-(\mathbf f) . $$
 Thus away from nodes the relative phase, after registration, must be zero or $\pi$ with prescribed changes. Unknown scalar gains can be removed by ratios to a reference frequency. Finite fields require fitting the two predicted maps with the same window, or applying the real-space differential identity on their common interior. A different mask on the two raw Fourier maps can spoil this test. Once the common radial width is inferred from an axial profile, the node locations and signed sidelobes cannot be independently fitted. Failure would reject this model, without automatically establishing a fractionalized origin.
 
-These ingredients show that fixed static order with a *scalar* energy-dependent multiplier is too restrictive as a null hypothesis. A local curvature coupling is already sufficient for the observed kind of polarity splitting. For a strictly periodic supercell field the same linear operators only reweight existing reciprocal vectors, consistent with the possibility of commensurate contrast in a different carrier-density regime. Neither this example nor a comparison with that regime selects the actual microscopic mechanism without further data.
+These ingredients show that fixed static order with a *scalar* energy-dependent multiplier is too restrictive as a null hypothesis. A local curvature coupling suffices to separate the two mathematical maxima. For a strictly periodic supercell field the same linear operators only reweight existing reciprocal vectors, consistent with the possibility of commensurate contrast in a different carrier-density regime. Neither this example nor a comparison with that regime selects the actual microscopic mechanism without further data.
 
 One direct sign check for the regularized spatial response uses $|\widehat X_p(\mathbf f)|\le|\widehat X_p(0)|$ for a function of one sign. Here $z(0)=-c/b$ gives $|R_p(z(0))|<0.2$ for both polarities, whereas the main lobes exceed one. Thus the real-space perturbations actually change sign. This check does not require extrapolating the axial poles through the UV taper.

@@ -1,4 +1,8 @@
-# The order-zero term is a screened source derivative times a dressed readout
+# Residual directional term after position-phase dipole subtraction in a polar lattice
+
+The independent frozen solve is at the zone corner. The new generic-momentum interpolation is checked against the closed response and the coefficients against constrained local perturbations. The derivation assumes the stated analytic, static head-constrained branch.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9974#issuecomment-8115957496) identified the position phase in [Eqs. (59) and (61)](https://arxiv.org/pdf/2412.09470), supplied the generic momentum and diagnosed the missing derivative.
 
 Work at fixed second leg $q$, first leg $Q-q$ on the reciprocal torus. Use Cartesian displacements first, then contract with phonon vectors and normalization factors in a common gauge. I give the long-wave formula and a direct nonlinear frozen-displacement benchmark on a specified polar insulating crystal model. The benchmark is not a calculation for a named compound.
 
@@ -42,15 +46,37 @@ with $a=.6$ and zero macroscopic field at exactly zero. For $q=(\pi,\pi,\pi)$ pu
  g=\ell(Q)-\frac{a p''(d) f(q) f(Q-q)}{l_Q+a p'(d) z_Q}
  (i\sin Q_z+z_Q/2).
 \]
-Use these two periodic numerator terms with $f(Q-q)$ replaced by $f(q)$ as dipole and quadrupole, respectively. Its derivative vanishes at this $q$, leaving an $O(|Q|)$ residual beyond $\ell$. The quadrupole correction is finite and anisotropic even with an exactly constant probe orbital.
+The two legacy terms $i\sin Q_z$ and $z_Q/2$ sum to $1-e^{-iQ_z}=2i\sin(Q_z/2)e^{-iQ_z/2}$, precisely a lattice dipole at the link center. The second error column thus already uses the standard position phase of [Eqs. (59), (61)](https://arxiv.org/pdf/2412.09470). Since $\nabla f(q)=0$ at this corner the phased dipole leaves only a vanishing error. The phase-free column is a convention check.
 
 For the independent test apply both phonons with amplitudes $\pm h$ and solve the nonlinear field in a $2M$-cell periodic quotient. Coordinates are $v\cdot R\bmod M$ and $\sum R_i\bmod 2$, with $Q=2\pi v/M$ and odd $M$. Fourier characters have momenta $jQ+bq$. Use complex Fourier perturbations by analytic continuation around zero, take the mixed central difference and extrapolate from .002 and .001. No differentiated equation enters the frozen solve. Compare with inverse Fourier interpolation from $9^3$ and $13^3$ samples. The real-space matrix is onsite in the electronic indices, so only transfer interpolation is needed on this slice.
 
-|direction|dipole-only error, $13^3$, M=1025|both terms|predicted limiting dipole-only error|
+|direction|phase-free error, $13^3$, M=1025|phased dipole|phase-free limit|
 |--|--|--|--|
 |001|.12466|$3.4\,10^{-9}$|.12469|
 |101|.07439|$2.5\,10^{-5}$|.07442|
 |111|.05300|$3.5\,10^{-5}$|.05304|
 |100|below $10^{-14}$|below $10^{-14}$|0|
 
-[Both grids and all distances](trace/check.txt) show the directional floor and its removal. The direct extrapolation is also checked against the closed response. This is a polar insulating model test of the interpolation mechanism. Transferability to actual first-principles materials and the separate single-leg singular surfaces require material-specific tests.
+[Both grids and all distances](trace/check.txt) compare with the frozen solve. In the legacy output “dip” denotes the phase-free column and “both” the phased dipole.
+
+## General leg and extraction
+
+Set $q=(1.1,.7,1.9)$ and $B=-a p''(d) f(q)$. At $Q=\tau n$ the constrained calculation gives
+$$
+ S_1=i n_z B f(q),\qquad S_2=B[n_z^2 f(q)/2-i n_z n\cdot\nabla f(q)],\qquad
+ F_0=1,\quad F_1=0,\quad L_2=n^tn+a p'(d)n_z^2,\quad L_3=0 .
+$$
+Indeed the constrained source is $B(1-e^{-iQ_z}) f(Q-q)$ and $f$ is even. Its derivative at $-q$ is **minus** its gradient at $q$. The latter has components $2a p'(d)\sin(q_i)(z_q-l_q\delta_{iz})/(l_q+a p'(d)z_q)^2$. Only the real part of $S_2$ belongs to the position phase. For $D=l_Q+a p'(d)z_Q$ take the dipole $B(1-e^{-iQ_z})f(q)/D$. Add the same expression with $f(q)$ replaced by $-\nabla f(q)\cdot\sin Q$, componentwise sine. Fill the head of each residual table with $\ell(0)$. Along a ray the phased-only residual tends to $\ell(0)-i B n_z n\cdot\nabla f(q)/L_2$. The corrected residual tends to $\ell(0)$ continuously. This proves the error limits by cardinality on either fixed odd grid.
+
+[New program](generic.py), [output](generic.txt). Against the exact response with $Q=2\pi n/M$, the $13^3$ errors are
+
+|n|phased limit|phased M=1025|corrected M=1025|corrected M=16385|
+|---|---|---|---|---|
+|001|.012193|.012190|.00000225|.000000141|
+|101|.004327|.004373|.0000473|.00000295|
+|111|.009061|.009128|.0000703|.00000439|
+|100|0|below $10^{-14}$|below $10^{-14}$|below $10^{-14}$|
+
+For numerical extraction at $\tau=\pm h$, hold the head at zero and solve the two first responses at the actual input momenta. Compute the mixed charge with the microscopic response relaxed. Here the mixed derivative of $p(d+u f(q)+v f(Q-q))$ at zero, times $-a(1-e^{-iQ_z})$, is $S$. Use four signs of $u,v$ with equal magnitudes .001 and .0005 and cancel quadratic error by Richardson extrapolation. Separately vary an imposed potential head about zero, solving the microscopic response with no displacements. Differentiate the residual of the Poisson equation for $L$ and the smooth-frame matrix element for $F$. Here use $l_Q V+a(1-e^{-iQ_z})[p(d-(e^{iQ_z}-1)V)-p(d)]$ with $V=\pm .001$, and readout $V$.
+
+Write $X_e=(X(h)+X(-h))/2$ and $X_o=(X(h)-X(-h))/2$ for these constrained outputs. Evaluate $(S_o/h,S_e/h^2,F_e,F_o/h,L_e/h^2,L_o/h^3)$ with zero residual constants and linear screening coefficient enforced by the sum rules above. Taylor bias is quadratic in $h$. The maximum coefficient error across four directions falls from $2.90\,10^{-5}$ at .01 to below $1.82\,10^{-6}$ at .0025. Electronic, field and displacement tolerances in an ab initio calculation must resolve even the $O(h^3)$ odd screening difference before shrinking $h$. Singular individual legs and material-specific convergence remain separate issues.
