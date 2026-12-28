@@ -1,4 +1,4 @@
-# Observer-Time Krylov Complexity in the de Sitter Limit of Double-Scaled SYK (PC-003930)
+# DSSYK fixed-clock probabilities, the bare-geodesic obstruction and an exact weighted static-patch match
 
 ## 1. Problem Statement, Conventions, and Main Results
 
@@ -28,39 +28,18 @@ To avoid any factor-of-$\theta_{\mathrm{dS}}$, factor-of-$2$, or radius-$l_{\mat
     $$ds_{\mathrm{Milne}}^2 = -d\tau_M^2 + \sinh^2(\tau_M)\,dw^2 = -d\tau_M^2 + \theta^2\sinh^2(\tau_M)\,dt^2. \tag{1.4}$$
 - **Clarifying the two notations for $\chi$ in `arXiv:2510.13986`:** In Eq. (15), Eq. (19), Eq. (20), and Appendix B of `arXiv:2510.13986`, $\chi$ denotes the unrescaled DSSYK/Schwarzschild boundary coordinate (so $w_0 = \theta\chi$, anchoring is at $t_F = t_P = \chi/2 \iff w_F = w_P = \theta\chi/2$, and $-i\Delta L_{\mathrm{dS}}(\chi) = 2\log\cosh(\theta\chi/2)$). In Eq. (12) and Footnote 47 of `arXiv:2510.13986`, the symbol $\chi$ instead denotes the dimensionless Milne coordinate $\tilde{\chi} \equiv w = \theta t$ (so anchoring is at $\tilde{\chi}_F = \tilde{\chi}_P = \tilde{\chi}/2$ and $-i\Delta L_{\mathrm{dS}}(\tilde{\chi}) = 2\log\cosh(\tilde{\chi}/2)$). We state all results explicitly in **both** conventions.
 
-### 1.3 Summary of the Complete Resolution (Sharp Dichotomy)
 
-The problem admits a sharp, unconditional two-part resolution:
+### 1.3 Scope after review
 
-1. **Microscopic observer-time interpretation (YES — exact at all $q \in (0,1)$, and canonically realized on phase space as $q \to 1^-$):**
-   - **Theorem 1 (Microscopic Static-Pole State and Hamiltonian):** In the DSSYK chord Hilbert space $\mathcal{H}_{\mathrm{chord}} = \operatorname{span}\{\ket{n}\}_{n=0}^\infty$, the unitary chord-parity involution $\hat{\Pi} = (-1)^{\hat{n}}$ satisfies $\hat{\Pi}\hat{T}_{\mathrm{DSSYK}}\hat{\Pi} = -\hat{T}_{\mathrm{DSSYK}}$, $\hat{\Pi}\ket{0} = \ket{0}$, and $\hat{\Pi}\hat{n}\hat{\Pi} = \hat{n}$. Defining the proper-time observer Hamiltonian and state at fixed saddle $\theta_{\mathrm{dS}}$ by
-     $$\hat{H}_{\mathrm{obs}} = -\frac{1}{\sin\theta_{\mathrm{dS}}}\,\hat{T}_{\mathrm{DSSYK}} \;\xrightarrow{\theta_{\mathrm{dS}}\ll 1}\; -\frac{1}{\theta_{\mathrm{dS}}}\,\hat{T}_{\mathrm{DSSYK}}, \qquad \ket{\Psi_{\mathrm{obs}}(t_s)} = Z_{\beta_{\mathrm{obs}}}^{-1/2}\,e^{-i\hat{H}_{\mathrm{obs}}(t_s - i\beta_{\mathrm{obs}}/2)}\ket{0}, \tag{1.5}$$
-     with **positive** inverse temperature $\beta_{\mathrm{obs}} = -\sin(\theta_{\mathrm{dS}})\,\beta(\pi - \theta_{\mathrm{dS}}) = 2\pi - 4\theta_{\mathrm{dS}} \to 2\pi = \beta_{\mathrm{GH}}$ (the static-pole Gibbons–Hawking inverse temperature for $l_{\mathrm{dS}} = 1$), maps the upper spectral edge $\theta_{\mathrm{sine}} \approx \pi$ to a stable, positive-temperature lower-edge ensemble, preserves the chord/Krylov basis $\{\ket{n}\}$ and Krylov operator $\hat{K} = \hat{n} = \hat{L}_{\mathrm{eff}}/(2|\log q|)$ **exactly**, and satisfies
-     $$C_K^{\mathrm{obs}}(t_s) = \bra{\Psi_{\mathrm{obs}}(t_s)}\hat{n}\ket{\Psi_{\mathrm{obs}}(t_s)} = C_K(\chi)_{\beta(\pi - \theta_{\mathrm{dS}})} \qquad \forall\, q \in (0,1),\; \forall\, t_s \in \mathbb{R}. \tag{1.6}$$
-     Furthermore, on the full sine-dilaton phase space (for arbitrary $\theta_{\mathrm{dS}} \in (0,\pi)$, without fixing a saddle), the exact state-independent canonical conjugate to the static-pole proper time $t_{\mathrm{pode}} = 2\sin(\theta_{\mathrm{dS}}/2)\,t$ is
-     $$H_{\mathrm{pode}} = -\frac{\sin(\theta_{\mathrm{dS}}/2)}{|\log q|} = -\sqrt{\frac{E_{\max} - H_{\mathrm{grav}}}{|\log q|}}, \qquad \omega = dt \wedge dH_{\mathrm{grav}} = dt_{\mathrm{pode}} \wedge dH_{\mathrm{pode}}, \tag{1.7}$$
-     whose positive-sign quantum operator $\hat{H}_{\mathrm{obs}}^{\mathrm{can}} = +\sqrt{(E_{\max} - \hat{T}_{\mathrm{DSSYK}})/|\log q|}$ (at $\beta_{\mathrm{pode}} = (2\pi - 4\theta_{\mathrm{dS}})/\cos(\theta_{\mathrm{dS}}/2) \to 2\pi$) generates the **same** classical curve $2\log\cosh(t_s/2) - 2\log\sin\theta_{\mathrm{dS}}$ as $q \to 1^-$, while breaking chord tridiagonality at $O(|\log q|)$ (unlike $\hat{H}_{\mathrm{obs}}$).
+At fixed saddle the forward clock change preserves every chord probability. The opposite sign of the linear Hamiltonian on the same real preparation conjugates the amplitudes. The full metric has a different lapse. For the positive root $H_+$, $\langle2|H_+|0\rangle=-1/16+O(h)$ with $h=|\log q|$. Only the rescaled entry for $hH_+$ is of order $h$. Bare boosted geodesics and the specified JT linear weight miss the finite-time curve. An explicit function of the normalized dilaton in (5.20) reproduces it exactly on the pole-anchored branch.
 
-2. **Symmetry and anchoring derivation of the clock map:**
-   - **Theorem 2 ($\mathrm{SO}(1,2)$ Identity and Anchoring Map):** In $\mathbb{R}^{1,2}$ embedding space ($-X_0^2 + X_1^2 + X_2^2 = 1$), the Milne spatial translation generator and the static-patch proper-time generator are the **strictly identical** Killing vector $K = X_1\partial_{X_0} + X_0\partial_{X_1} \in \mathfrak{so}(1,2)$ (not merely conjugate): $K = +\partial_{w_F}$ on the future Milne patch, $K = -\partial_{w_P}$ on the past Milne patch, $K = +\partial_{t_s}$ on the right static patch with $g(K,K)|_{r=0} = -1$, and $K = +\partial_{u_F}$ (resp. $+\partial_{v_P}$) on $\mathcal{H}^+$ (resp. $\mathcal{H}^-$). Global $e^{sK}$-invariance identifies symmetric $\mathcal{I}^\pm$ anchoring $(w_P, w_F) = (w_0/2, w_0/2)$ with a single-sided boost $e^{w_0 K}$ on the future endpoint, and symmetric static-patch anchoring $(t_P, t_F) = (-\tau/2, +\tau/2)$ (or $(0, \tau)$) with $e^{\tau K}$. Combined with the exact analytic continuation $\tau_M = i\phi$, $w_F = t_F - i\pi/2$, $w_P = -t_P - i\pi/2$ (which gives $w_F + w_P = (t_F - t_P) - i\pi$), this uniquely fixes the clock map:
-     $$\tau \equiv \Delta t_s = w_0 = \theta_{\mathrm{dS}}\,\chi = \frac{2\pi}{|\beta_{\mathrm{dS}}|}\,\chi \qquad (\text{dimensionless Milne }\tilde{\chi}:\;\tau = \tilde{\chi};\;\text{general }l_{\mathrm{dS}}:\;\tau = l_{\mathrm{dS}}\theta_{\mathrm{dS}}\chi), \tag{1.8}$$
-     yielding the microscopic observer-time curve $\Delta\mathcal{C}_{\mathrm{DSSYK}}(\tau) = 2\log\cosh(\tau/2)$.
+The fixed-clock identity transports the linear semiclassical result of Heller et al. The Abel data determine the increasing branch only. A microscopic derivation selecting a particular weight, a unique observer theory and convergence for nonlinear chord expectations remain open.
 
-3. **In-patch timelike extremal-volume dictionary (NO at finite time; EXACT match of asymptotic slope):**
-   - **Theorem 3 (Unconditional Finite-Time No-Go for Bare Geodesics in One Static Patch):** In $\mathrm{dS}_2$ ($d = 1$), **no** normalized bare (undressed) timelike extremal length anchored at any pair of points $(P_0, F_0)$ in the closed right static patch $\overline{\mathcal{P}}_R = \{X \in \mathrm{dS}_2 : |X_2| \le 1,\, X_1 \ge |X_0|\}$ and evolved by $e^{\tau K}$ can match $\Delta\mathcal{C}_{\mathrm{DSSYK}}(\tau) = 2\log\cosh(\tau/2)$ at finite $\tau$—not even on any open interval, for any positive normalization constant $c > 0$, nor in any cutoff limit inside $\overline{\mathcal{P}}_R$. Moreover, splitting the $\mathcal{I}^\pm$-anchored extremal slice at the cosmological horizons $r = 1$ yields the **exact decomposition**
-     $$-i\,L_{\mathrm{static\text{-}seg}}(\tau) = |\tau|, \qquad \Delta(-i\,L_{\mathrm{Milne,ren}})(\tau) = 2\log\cosh\!\left(\frac{\tau}{2}\right) - |\tau| = -2\log 2 + 2\log(1 + e^{-|\tau|}), \tag{1.9}$$
-     proving that the entire nonlinear finite-time profile (both the quadratic onset $\frac{1}{4}\tau^2$ and the permanent asymptotic offset $-2\log 2$) resides in the **Milne patches outside the cosmological horizon**, whereas the segment inside the static patch is strictly linear $|\tau|$.
-   - **Theorem 4 (Complete Classification of In-Patch Candidates, $d \to 1^+$ Collapse, Dilaton Dressing, and Abel-Inversion Uniqueness):**
-     Every natural in-patch timelike extremal-volume observable, once normalized to its asymptotic growth rate, matches the **exact asymptotic slope** $\lim_{\tau \to \infty} \frac{d}{d\tau}\Delta\mathcal{C}_{\mathrm{DSSYK}}(\tau) = 1$ (equivalently $2\pi T_{\mathrm{GH}} = 1/l_{\mathrm{dS}}$ in observer proper time, or $\theta_{\mathrm{dS}}$ in $\chi$), **but every single one differs strictly from $2\log\cosh(\tau/2)$ at finite $\tau$:**
-     - **Static-pole observer anchoring ($d = 1$ and $d \to 1^+$ limit of Mohan–Sybesma `arXiv:2508.10093` Sec. II):** $\Delta\mathcal{V}_{\mathrm{pole,norm}}(\tau) = |\tau|$ (the unique geodesic is the pole $r \equiv 0$, and the $d \to 1^+$ continuation collapses pointwise to $|\tau|$ for all $\tau \ge 0$); linear rather than quadratic at small $\tau$, with permanent excess $+2\log 2$ at large $\tau$.
-     - **Cosmological-horizon anchoring ($d = 1$ Mohan–Sybesma Sec. III):** Under the null-ray horizon map $u_F = -v_P = \tau/2$, $-i L_{\mathcal{H}}(\tau) = 2\operatorname{arsinh}(e^{\tau/2})$, so $\Delta\mathcal{V}_{\mathcal{H}}(\tau) = 2\operatorname{arsinh}(e^{\tau/2}) - 2\operatorname{arsinh}(1)$ (not even in $\tau$, nonzero slope $1/\sqrt{2}$ at $\tau = 0$, permanent excess $2\log\frac{4}{1+\sqrt{2}} \approx +1.009842$; referenced to the bifurcation point $\tau \to -\infty$, excess $+4\log 2$). Under the geodesic-intersection map $u_F^{\mathrm{geo}} = -v_P^{\mathrm{geo}} = \log\sinh(|\tau|/2)$, it reduces identically to $|\tau|$.
-     - **Stretched-horizon / constant-$r_0$ anchoring ($0 < r_0 < 1$):** $\Delta\mathcal{V}_{r_0}(\tau) = 2\operatorname{arsinh}(\sqrt{1 - r_0^2}\sinh(|\tau|/2))$; linear $\sqrt{1 - r_0^2}|\tau|$ at small $\tau$; asymptotic constant $\log(1 - r_0^2)$ matches $-2\log 2$ uniquely at $r_0 = \sqrt{3}/2$, yet still disagrees strictly at every finite $\tau \neq 0$.
-     - **JT-dilaton-dressed observer anchoring ($W(r) = \Phi_{\mathrm{dS}}/\theta_{\mathrm{dS}} = r$, identical to $d = 2$ Mohan–Sybesma Sec. II):** Smooth, even, and quadratic at small $\tau$, yet strictly steeper: $\Delta\mathcal{V}_{\Phi,\mathrm{obs}}^{\mathrm{norm}}(\tau) = \frac{1}{\pi}\tau^2 + O(\tau^4) \neq \frac{1}{4}\tau^2 + O(\tau^4)$, with exact closed-form asymptotic offset $\lim_{\tau\to\infty}[\Delta\mathcal{V}_{\Phi,\mathrm{obs}}^{\mathrm{norm}}(\tau) - \tau] = 2\log(1 + \sqrt{2}) - 2\sqrt{2}$ and permanent positive excess $2\log(2 + 2\sqrt{2}) - 2\sqrt{2} \approx +0.320614$ over $2\log\cosh(\tau/2)$. Higher reductions $W(r) = r^{d-1}$ scale as $\tau^d$ at small $\tau$.
-     - **Abel-inversion uniqueness theorem:** An observer-anchored weighted functional $i\int W(r)\sqrt{f\dot{t}_s^2 - \dot{r}^2/f}\,d\lambda$ reproduces $2\log\cosh(\tau/2)$ if and only if $r^*(u) = \frac{2}{\pi}\int_0^u \frac{\arcsin s}{s\sqrt{1 - s^2}}\,ds$ for $u = W(r)\sqrt{1 - r^2}$, a non-elementary transcendental weight with accumulation surface at $r_a^{\mathrm{Abel}} = \tanh(4G/\pi) \approx 0.823064$ ($G$ = Catalan's constant), proving that no geometric or dilaton-dressed volume of dS JT gravity matches $\Delta\mathcal{C}_{\mathrm{DSSYK}}(\tau)$ at finite time.
+I withdraw the general exclusion of dilaton weights and the nonlinear limit previously asserted in (2.23). Sections 2.2–2.4 distinguish time orientation, preparation, clock and normalization. The positive root in the numerical comparison has reversed orientation and a different preparation. Its data are diagnostic only.
 
----
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/11158#issuecomment-8148553526)
 
-## 2. Proof of Theorem 1: Microscopic State and Hamiltonian for the Static-Pole Observer
+## 2. Theorem 1. Chord probabilities at fixed clock
 
 ### 2.1 DSSYK Chord Space and Upper-Edge Spectral Reflection
 
@@ -77,42 +56,27 @@ where the Krylov basis generated by repeated action of $\hat{T}_{\mathrm{DSSYK}}
 
 Near the upper spectral edge $\theta_{\mathrm{sine}} = \pi - \theta_{\mathrm{dS}}$ ($\theta_{\mathrm{dS}} \in (0, \pi/2)$), the saddle-point relation $\beta(\theta_{\mathrm{sine}}) = \frac{dS}{dE} = \frac{2\pi - 4\theta_{\mathrm{sine}}}{\sin\theta_{\mathrm{sine}}}$ yields the **negative** DSSYK inverse temperature
 $$\beta_{\mathrm{dS}} \equiv \beta(\pi - \theta_{\mathrm{dS}}) = -\frac{2\pi - 4\theta_{\mathrm{dS}}}{\sin\theta_{\mathrm{dS}}} = -\frac{2\pi}{\theta_{\mathrm{dS}}} + 4 + O(\theta_{\mathrm{dS}}) < 0. \tag{2.6}$$
-Because the DSSYK spectrum $[-E_{\max}, +E_{\max}]$ is bounded, $e^{-\beta_{\mathrm{dS}}\hat{T}_{\mathrm{DSSYK}}}$ is strictly convergent at every $q \in (0, 1)$, and its saddle-point free-energy exponent $F(\theta') = S(\pi - \theta') - \beta_{\mathrm{dS}} E(\pi - \theta')$ has a **strict local maximum** at $\theta' = \theta_{\mathrm{dS}}$:
+Because the DSSYK spectrum $[-E_{\max}, +E_{\max}]$ is bounded, $e^{-\beta_{\mathrm{dS}}\hat{T}_{\mathrm{DSSYK}}}$ is strictly convergent at every $q \in (0, 1)$, and in the leading classical normalization $E_{\max}^{\rm cl}=1/(2|\log q|)$ its saddle-point exponent $F(\theta') = S(\pi - \theta') - \beta_{\mathrm{dS}} E(\pi - \theta')$ has a **strict local maximum** at $\theta' = \theta_{\mathrm{dS}}$:
 $$F'(\theta_{\mathrm{dS}}) = 0, \qquad F''(\theta_{\mathrm{dS}}) = -\frac{(\pi - 2\theta_{\mathrm{dS}})\cot\theta_{\mathrm{dS}} + 2}{|\log q|} \xrightarrow{\theta_{\mathrm{dS}}\ll 1} -\frac{\pi}{|\log q|\,\theta_{\mathrm{dS}}} < 0. \tag{2.7}$$
-In the classical limit $q \to 1^-$, the saddle point evaluates `arXiv:2412.17785` Eq. (4) and `arXiv:2510.13986` Eq. (16) to
+In the classical limit $q \to 1^-$, we take as semiclassical input the linear evolution in `arXiv:2412.17785` Eq. (4) and `arXiv:2510.13986` Eq. (16) to
 $$\lim_{q\to 1^-} 2|\log q|\,C_K(\chi)_{\beta_{\mathrm{dS}}} = 2\log\cosh\!\left(\frac{\chi\sin\theta_{\mathrm{dS}}}{2}\right) - 2\log(\sin\theta_{\mathrm{dS}}) \;\xrightarrow{\theta_{\mathrm{dS}}\ll 1}\; 2\log\cosh\!\left(\frac{\theta_{\mathrm{dS}}\chi}{2}\right) - 2\log\theta_{\mathrm{dS}}. \tag{2.8}$$
 
-### 2.2 Exact Fixed-Saddle Observer Hamiltonian and State (All $q \in (0,1)$)
 
-Introduce the unitary **chord-parity involution** on $\mathcal{H}_{\mathrm{chord}}$:
-$$\hat{\Pi} \equiv (-1)^{\hat{n}} = \sum_{n=0}^\infty (-1)^n \ket{n}\bra{n}, \qquad \hat{\Pi}^\dagger = \hat{\Pi}, \qquad \hat{\Pi}^2 = \mathbf{1}. \tag{2.9}$$
-Because $\hat{T}_{\mathrm{DSSYK}}$ strictly changes chord number by $\Delta n = \pm 1$ (zero diagonal entries), it anticommutes with $\hat{\Pi}$:
-$$\hat{\Pi}\,\hat{T}_{\mathrm{DSSYK}}\,\hat{\Pi} = -\hat{T}_{\mathrm{DSSYK}}, \qquad \hat{\Pi}\ket{0} = \ket{0}, \qquad \hat{\Pi}\,\hat{n}\,\hat{\Pi} = \hat{n}. \tag{2.10}$$
-Moreover, in the orthonormal chord basis $\hat{T}_{\mathrm{DSSYK}}$ is real symmetric, so complex conjugation $\mathcal{K}$ in the $\{\ket{n}\}$ basis satisfies $\mathcal{K}\hat{T}_{\mathrm{DSSYK}}\mathcal{K} = \hat{T}_{\mathrm{DSSYK}}$ and $\mathcal{K}\ket{0} = \ket{0}$, giving $C_K(-\chi)_\beta = C_K(\chi)_\beta$.
+### 2.2 Preparation and forward orientation
 
-Now define the **static-pole observer Hamiltonian** (at fixed horizon parameter $\theta_{\mathrm{dS}}$, where the static-pole proper time vs. DSSYK coordinate is $t_s = \sin(\theta_{\mathrm{dS}})\,\chi$ in the effective/fake-temperature frame, reducing to $t_s = \theta_{\mathrm{dS}}\,\chi$ in the dS JT limit $\theta_{\mathrm{dS}} \ll 1$; see Section 3):
-$$\hat{H}_{\mathrm{obs}} \equiv -\frac{1}{\sin\theta_{\mathrm{dS}}}\,\hat{T}_{\mathrm{DSSYK}} = \frac{1}{\sin\theta_{\mathrm{dS}}}\,\hat{\Pi}\,\hat{T}_{\mathrm{DSSYK}}\,\hat{\Pi} \;\xrightarrow{\theta_{\mathrm{dS}}\ll 1}\; -\frac{1}{\theta_{\mathrm{dS}}}\,\hat{T}_{\mathrm{DSSYK}}, \tag{2.11}$$
-together with the **positive** observer inverse temperature
-$$\beta_{\mathrm{obs}} \equiv -\sin(\theta_{\mathrm{dS}})\,\beta_{\mathrm{dS}} = 2\pi - 4\theta_{\mathrm{dS}} \;\xrightarrow{\theta_{\mathrm{dS}}\ll 1}\; 2\pi = \beta_{\mathrm{GH}}, \tag{2.12}$$
-and the **observer proper-time state**
-$$\ket{\Psi_{\mathrm{obs}}(t_s)} \equiv Z_{\beta_{\mathrm{obs}}}^{-1/2}\,e^{-i\hat{H}_{\mathrm{obs}}(t_s - i\beta_{\mathrm{obs}}/2)}\ket{0}. \tag{2.13}$$
+Write $h=|\log q|$, $T=\hat T_{\mathrm{DSSYK}}$, $\theta=\theta_{\rm dS}$ and $\beta=\beta_{\rm dS}<0$. The thermal filtering in (2.5) is a preparation assumption from the boundary problem, with no assertion of ensemble uniqueness. More explicitly the cyclic spectral measure of $|0\rangle$ is the measure $d\mu$ of (2.3). Weighting it by $e^{-\beta E}$ and taking the positive square root in the real spectral representation gives
+$$v=Z^{-1/2}e^{-\beta T/2}|0\rangle,\qquad Z=\int e^{-\beta E}d\mu(E).$$
+This is a finite vacuum matrix element since $T$ is bounded for each fixed $q$. There is no trace-class assumption.
 
-**Proof of Exact Equivalence (All $q \in (0,1)$):**
-1. *Exact identity of states up to time-reversal and $\hat{\Pi}$:* Substituting $\hat{H}_{\mathrm{obs}} = -\frac{1}{\sin\theta_{\mathrm{dS}}}\hat{T}_{\mathrm{DSSYK}}$, $t_s = \sin(\theta_{\mathrm{dS}})\,\chi$, and $\beta_{\mathrm{obs}} = -\sin(\theta_{\mathrm{dS}})\,\beta_{\mathrm{dS}}$ directly into the evolution exponent gives
-   $$-i\hat{H}_{\mathrm{obs}}\!\left(t_s - i\frac{\beta_{\mathrm{obs}}}{2}\right) = -i\hat{H}_{\mathrm{obs}} t_s - \frac{\beta_{\mathrm{obs}}}{2}\hat{H}_{\mathrm{obs}} = +i\hat{T}_{\mathrm{DSSYK}}\chi - \frac{\beta_{\mathrm{dS}}}{2}\hat{T}_{\mathrm{DSSYK}} = -i\hat{T}_{\mathrm{DSSYK}}(-\chi) - \frac{\beta_{\mathrm{dS}}}{2}\hat{T}_{\mathrm{DSSYK}}.$$
-   Therefore, using $\mathcal{K}\hat{T}_{\mathrm{DSSYK}}\mathcal{K} = \hat{T}_{\mathrm{DSSYK}}$ and $\hat{\Pi}\hat{T}_{\mathrm{DSSYK}}\hat{\Pi} = -\hat{T}_{\mathrm{DSSYK}}$ with $\hat{\Pi}\ket{0} = \mathcal{K}\ket{0} = \ket{0}$,
-   $$\ket{\Psi_{\mathrm{obs}}(t_s)} = \ket{\psi(-\chi)}_{\beta_{\mathrm{dS}}} = \mathcal{K}\ket{\psi(\chi)}_{\beta_{\mathrm{dS}}}, \qquad \hat{\Pi}\ket{\Psi_{\mathrm{obs}}(t_s)} = Z_{|\beta_{\mathrm{dS}}|}^{-1/2}\,e^{-i\hat{T}_{\mathrm{DSSYK}}(\chi - i|\beta_{\mathrm{dS}}|/2)}\ket{0} = \ket{\psi(\chi)}_{|\beta_{\mathrm{dS}}|}. \tag{2.14}$$
-   Both identities are exact, and in particular $Z_{\beta_{\mathrm{obs}}}^{\mathrm{obs}} = \bra{0}e^{-\beta_{\mathrm{obs}}\hat{H}_{\mathrm{obs}}}\ket{0} = \bra{0}e^{-\beta_{\mathrm{dS}}\hat{T}_{\mathrm{DSSYK}}}\ket{0} = Z_{\beta_{\mathrm{dS}}} = Z_{|\beta_{\mathrm{dS}}|}$.
-2. *Exact preservation of the Krylov basis and Krylov operator:* Since $\hat{H}_{\mathrm{obs}} = -\sin(\theta_{\mathrm{dS}})^{-1}\hat{T}_{\mathrm{DSSYK}}$ is a nonzero real scalar multiple of $\hat{T}_{\mathrm{DSSYK}}$, the Lanczos algorithm applied to $(\hat{H}_{\mathrm{obs}}, \ket{0})$ produces the orthonormal Krylov basis $\ket{K_n^{\mathrm{obs}}} = (-1)^n\ket{n}$ (with Lanczos coefficients $b_n^{\mathrm{obs}} = |b_n|/\sin\theta_{\mathrm{dS}}$ and $a_n^{\mathrm{obs}} = 0$). Hence the Krylov operator is strictly unchanged:
-   $$\hat{K}^{\mathrm{obs}} = \sum_{n=0}^\infty n\,\ket{K_n^{\mathrm{obs}}}\bra{K_n^{\mathrm{obs}}} = \sum_{n=0}^\infty n\,\ket{n}\bra{n} = \hat{n} = \frac{\hat{L}_{\mathrm{eff}}}{2|\log q|}. \tag{2.15}$$
-3. *Exact identity of Krylov spread complexity:* Since $|\langle n | \mathcal{K}\psi \rangle|^2 = |\langle n | \psi \rangle|^2$,
-   $$C_K^{\mathrm{obs}}(t_s) = \bra{\Psi_{\mathrm{obs}}(t_s)}\hat{n}\ket{\Psi_{\mathrm{obs}}(t_s)} = \bra{\psi(\chi)_{\beta_{\mathrm{dS}}}}\hat{n}\ket{\psi(\chi)_{\beta_{\mathrm{dS}}}} = C_K(\chi)_{\beta_{\mathrm{dS}}} \qquad \forall\, q \in (0,1),\;\forall\, t_s \in \mathbb{R}. \tag{2.16}$$
-4. *Lower-edge positive-temperature thermodynamics:* Under $\hat{H}_{\mathrm{obs}}$, the spectrum is $E_{\mathrm{obs}}(\theta_{\mathrm{dS}}) = -E(\pi - \theta_{\mathrm{dS}})/\sin\theta_{\mathrm{dS}} = -\frac{E_{\max}\cos\theta_{\mathrm{dS}}}{\sin\theta_{\mathrm{dS}}}$ (with $\theta_{\mathrm{dS}} \ll 1$ now at the **bottom** of the spectrum, $E_{\mathrm{obs}} \approx -E_{\max}/\theta_{\mathrm{dS}} + \frac{\theta_{\mathrm{dS}}}{4|\log q|}$), and $\beta_{\mathrm{obs}} = 2\pi - 4\theta_{\mathrm{dS}} \to 2\pi = \beta_{\mathrm{GH}} > 0$ is the exact Gibbons–Hawking inverse temperature at the static pole.
-5. *SYK fermion realization:* Following `arXiv:2412.17785` Sec. SM4, all disorder-averaged moments of $H_{\mathrm{obs}}^{\mathrm{SYK}} = -\frac{1}{\sin\theta_{\mathrm{dS}}} H_{\mathrm{SYK}}$ in the infinite-temperature reference state $\ket{\Omega} = \mathcal{N}^{-1/2}\sum_E\ket{E}$ coincide with $\bra{0}\hat{H}_{\mathrm{obs}}^{2k}\ket{0}$, so the disorder-averaged SYK microscopic problem is $\ket{\Psi_{\mathrm{obs}}^{\mathrm{SYK}}(t_s)} = Z_{\beta_{\mathrm{obs}}}^{-1/2}\,e^{-i H_{\mathrm{obs}}^{\mathrm{SYK}}(t_s - i\beta_{\mathrm{obs}}/2)}\ket{\Omega}$.
+For any positive constant lapse $a$, choose $s=a\chi$ increasing toward the future on the right pole (the boost convention of `3). The chain rule applied to $e^{-i\chi T}v$ gives $H_s=T/a$. The inverse temperature parameter becomes $\beta_s=a\beta$ so that the state at zero time is exactly $v$. Thus for every $n$, all real times and fixed $q$,
+$$|\langle n|e^{-isH_s}v\rangle|^2=|\langle n|e^{-i\chi T}v\rangle|^2.$$
+The expectation identity follows by summing nonnegative terms. Finiteness also follows by expanding the exponential in (2.5), since reaching site $n$ requires at least $n$ powers of the bounded Jacobi operator.
 
-### 2.3 State-Independent Canonical Proper-Time Hamiltonian on Full Sine-Dilaton Phase Space
+There are two useful sign checks. With $\Pi|n\rangle=(-1)^n|n\rangle$ we have $\Pi T\Pi=-T$. Transforming the entire representation gives generator $-T/a$ and initial state $\Pi v$, leaving the probabilities unchanged. Alternatively flip the sign of the Hamiltonian and of the inverse temperature together, keeping $v$. This latter evolution, used for `obs_linear` in the script, is the complex conjugate of the forward one in the real chord basis. It reverses the clock. Positive inverse temperature in that convention does not give equality of the evolving vectors.
 
-A natural question is whether one can construct a **state-independent** (i.e., $\theta_{\mathrm{dS}}$-independent) Hamiltonian generating the static-pole observer's proper time across the entire phase space. Remarkably, sine-dilaton gravity admits an **exact** closed-form symplectic transformation for all $\theta_{\mathrm{dS}} \in (0, \pi)$:
+For the spectral saddle in (2.8), $a=\sin\theta$ gives a convenient dimensionless time $s$. The full pole clock at fixed saddle instead uses $a_p=2\sin(\theta/2)$, hence $s=\cos(\theta/2)t_{\rm pode}$ for the same coordinate interval. Both agree with $t_s=\theta\chi$ at leading JT order with $\theta\chi$ fixed. In particular (2.8) gives the increment $2\log\cosh(s/2)$ for the rescaled *linear* chord expectation. Sections 3–6 use the JT boost time $\tau=\Delta t_s$. Identifying the boost does not fix an initial state or a radial weight.
+
+### 2.3 Varying the saddle
 
 Along the static pole $\Phi_{\mathrm{sine}} = \pi$ of the full Lorentzian sine-dilaton metric (`arXiv:2510.13986`, Eq. (9); `arXiv:2404.03535`, Sec. 6.1),
 $$ds^2\big|_{\Phi_{\mathrm{sine}}=\pi} = -\bigl(2\cos(\pi - \theta_{\mathrm{dS}}) - 2\cos\pi\bigr)\,dt^2 = -(2 - 2\cos\theta_{\mathrm{dS}})\,dt^2 = -4\sin^2\!\left(\frac{\theta_{\mathrm{dS}}}{2}\right) dt^2. \tag{2.17}$$
@@ -122,19 +86,16 @@ Now rewrite the classical sine-dilaton symplectic 2-form $\omega = dt \wedge dH_
 $$dH_{\mathrm{grav}} = -\frac{\sin\theta_{\mathrm{dS}}}{2|\log q|}\,d\theta_{\mathrm{dS}} = -\frac{2\sin(\theta_{\mathrm{dS}}/2)\cos(\theta_{\mathrm{dS}}/2)}{2|\log q|}\,d\theta_{\mathrm{dS}} = 2\sin\!\left(\frac{\theta_{\mathrm{dS}}}{2}\right) d\!\left(-\frac{\sin(\theta_{\mathrm{dS}}/2)}{|\log q|}\right). \tag{2.19}$$
 Since $d\theta_{\mathrm{dS}} \wedge d\theta_{\mathrm{dS}} = 0$, we obtain the **exact** canonical identity valid for all $\theta_{\mathrm{dS}} \in (0, \pi)$:
 $$\omega = dt \wedge dH_{\mathrm{grav}} = dt_{\mathrm{pode}} \wedge dH_{\mathrm{pode}}, \qquad H_{\mathrm{pode}} \equiv -\frac{\sin(\theta_{\mathrm{dS}}/2)}{|\log q|} = -\sqrt{\frac{E_{\max} - H_{\mathrm{grav}}}{|\log q|}}. \tag{2.20}$$
-Let us verify its physical properties:
-1. **Exact de Sitter first law:** In the dS JT limit $\theta_{\mathrm{dS}} \ll 1$, $H_{\mathrm{pode}} = -\frac{\theta_{\mathrm{dS}}}{2|\log q|} = -\frac{\Phi_h}{2|\log q|}$ and $S_{\mathrm{dS}} = S_0 + \frac{\pi\theta_{\mathrm{dS}}}{|\log q|}$, giving
-   $$\frac{dS_{\mathrm{dS}}}{dH_{\mathrm{pode}}} = -2\pi = -\beta_{\mathrm{GH}}, \qquad \text{or for }\; H_{\mathrm{obs}}^{\mathrm{can}} \equiv -H_{\mathrm{pode}} = +\sqrt{\frac{E_{\max} - H_{\mathrm{grav}}}{|\log q|}}:\;\; \frac{dS_{\mathrm{dS}}}{dH_{\mathrm{obs}}^{\mathrm{can}}} = +2\pi = \beta_{\mathrm{GH}}, \tag{2.21}$$
-   precisely matching the Gibbons–Hawking / static-patch observer first law (negative $dS/dE_{\mathrm{bulk}}$ for $H_{\mathrm{pode}}$, positive $dS/dE_{\mathrm{obs}}$ for the observer clock energy $H_{\mathrm{obs}}^{\mathrm{can}}$). At finite $\theta_{\mathrm{dS}}$, the proper surface gravity at the cosmological horizon is $\kappa_{\mathrm{pode}} = \frac{\sin\theta_{\mathrm{dS}}}{2\sin(\theta_{\mathrm{dS}}/2)} = \cos(\theta_{\mathrm{dS}}/2)$, giving proper Gibbons–Hawking inverse temperature $\beta_{\mathrm{GH}}^{\mathrm{pode}} = \frac{2\pi}{\cos(\theta_{\mathrm{dS}}/2)}$ and true DSSYK saddle inverse temperature $\beta_{\mathrm{pode}} = \frac{2\pi - 4\theta_{\mathrm{dS}}}{\cos(\theta_{\mathrm{dS}}/2)} \to 2\pi$.
-2. **Exact classical coincidence ($q \to 1^-$) vs. finite-$q$ Krylov distinction:** Promoting $H_{\mathrm{obs}}^{\mathrm{can}}$ to the positive self-adjoint operator $\hat{H}_{\mathrm{obs}}^{\mathrm{can}} = \sqrt{(E_{\max} - \hat{T}_{\mathrm{DSSYK}})/|\log q|}$ on $\mathcal{H}_{\mathrm{chord}}$, linearization around any saddle $\theta' = \theta_{\mathrm{dS}} + \delta\theta$ (with width $\Delta\theta = O(\sqrt{|\log q|})$ as $q \to 1^-$) gives
-   $$H_{\mathrm{obs}}^{\mathrm{can}}(\theta') = \frac{\sin(\theta_{\mathrm{dS}}/2)}{|\log q|} + \frac{\cos(\theta_{\mathrm{dS}}/2)}{2|\log q|}\,\delta\theta + O(\delta\theta^2) = \text{const} + \frac{E_{\max} - E(\pi - \theta')}{2\sin(\theta_{\mathrm{dS}}/2)} + O(\delta\theta^2), \tag{2.22}$$
-   so $H_{\mathrm{obs}}^{\mathrm{can}}(\theta')\,t_{\mathrm{pode}} = \text{const} - E(\pi - \theta')\,\chi + O(\delta\theta^2)$. Consequently, the chord-number expectation value $2|\log q|\bra{\Psi_{\mathrm{can}}(t_{\mathrm{pode}})}\hat{n}\ket{\Psi_{\mathrm{can}}(t_{\mathrm{pode}})}$ in $\ket{\Psi_{\mathrm{can}}(t_{\mathrm{pode}})} = Z_{\beta_{\mathrm{pode}}}^{-1/2}e^{-i\hat{H}_{\mathrm{obs}}^{\mathrm{can}}(t_{\mathrm{pode}} - i\beta_{\mathrm{pode}}/2)}\ket{0}$ converges at $O(|\log q|)$ to the **exact same classical curve**
-   $$2\log\cosh\!\left(\frac{\pi\,t_{\mathrm{pode}}}{\beta_{\mathrm{GH}}^{\mathrm{pode}}}\right) - 2\log\sin\theta_{\mathrm{dS}} = 2\log\cosh\!\left(\frac{\cos(\theta_{\mathrm{dS}}/2)\,t_{\mathrm{pode}}}{2}\right) - 2\log\sin\theta_{\mathrm{dS}} \;\xrightarrow{\theta_{\mathrm{dS}}\ll 1}\; 2\log\cosh\!\left(\frac{t_s}{2}\right) - 2\log\theta_{\mathrm{dS}}. \tag{2.23}$$
-   However, because $\hat{H}_{\mathrm{obs}}^{\mathrm{can}}$ is a **nonlinear** function of $\hat{T}_{\mathrm{DSSYK}}$, it is **not** tridiagonal in the chord basis $\{\ket{n}\}$ at finite $q < 1$ (e.g., $\bra{2}\hat{H}_{\mathrm{obs}}^{\mathrm{can}}\ket{0} \neq 0$, verified explicitly in `verify_all.py` Suite 1c). Thus:
-   - $\hat{H}_{\mathrm{obs}} = -\sin(\theta_{\mathrm{dS}})^{-1}\hat{T}_{\mathrm{DSSYK}}$ is the unique linear observer Hamiltonian whose **exact** Krylov basis coincides with the chord basis $\{\ket{n}\}$ at all $q \in (0, 1)$;
-   - $\hat{H}_{\mathrm{obs}}^{\mathrm{can}} = +\sqrt{(E_{\max} - \hat{T}_{\mathrm{DSSYK}})/|\log q|}$ is the unique **state-independent** canonical generator of static-pole proper time on phase space, matching $\hat{H}_{\mathrm{obs}}$ and the classical chord length identically as $q \to 1^-$.
 
----
+Here $t$ is the unscaled coordinate, so its interval is $\chi$. The derivative of the negative root in (2.20) with respect to classical energy is $[2\sqrt{h(E_{\max}^{\rm cl}-E)}]^{-1}=1/a_p>0$. This is the forward choice. The positive root has the other orientation. Quantizing the negative root using the exact edge (2.2) is a possible prescription. A classical change of canonical coordinates by itself proves no limit for an unbounded chord observable. The suite's positive-root thermal filtering also differs from $v$, because its exponent is nonlinear in energy. The earlier (2.23) is withdrawn.
+
+### 2.4 Size of the first forbidden Jacobi entry
+
+Let $X=T/E_{\max}$ at the exact finite-$q$ edge and $H_+=\sqrt{E_{\max}/h}\sqrt{1-X}$. Then $\|X\|\le1$ and its fixed off-diagonal entries have magnitude $\sqrt{1-e^{-2nh}}/2$. The binomial series for the square root is absolutely summable even at the spectral endpoints (coefficients decay as $k^{-3/2}$). Odd powers cannot connect 0 and 2. The quadratic term contains
+$$\langle2|X^2|0\rangle=\tfrac14\sqrt{(1-e^{-2h})(1-e^{-4h})}=h/\sqrt2+O(h^2).$$
+For all $k\ge4$ the absolute matrix element of $X^k$ is at most $\|X^2|2\rangle\|\ \|X^2|0\rangle\|=O(h^2)$. Each of these two norms is $O(h)$ by the finitely many length-two paths at fixed sites. Multiplying the coefficient $-1/8$ and the summed remainder by $\sqrt{E_{\max}/h}=(1+O(h))/(\sqrt2 h)$ gives
+$$\langle2|H_+|0\rangle=-1/16+O(h),\qquad \langle2|hH_+|0\rangle=-h/16+O(h^2).$$
+The entry for the forward root has the opposite sign. In fact at every finite $q$ the even paths have nonnegative products and the nonconstant square-root coefficients are negative, so the entry cannot vanish. The rate concerns this fixed entry only.
 
 ## 3. Proof of Theorem 2: Symmetry and Anchoring Derivation of the Milne-to-Pole Map
 
@@ -219,18 +180,17 @@ Direct computation of the Minkowski inner product gives
 $$\cosh D(\tau) = P_0 \cdot e^{\tau K} F_0 = A\cosh\tau + B\sinh\tau + C = \frac{1}{2} a_- b_+ e^\tau + \frac{1}{2} a_+ b_- e^{-\tau} + a_2 b_2, \tag{4.3}$$
 where $A = a_1 b_1 - a_0 b_0$, $B = a_1 b_0 - a_0 b_1$, and $C = a_2 b_2$ with $|C| = |a_2 b_2| \le 1$.
 
-Suppose for contradiction that $c\,[D(\tau) - D_0] = 2\log\cosh(\tau/2)$ on an open interval $I$ where $P_0 \cdot e^{\tau K} F_0 > 1$ (with $D_0 = D(0) \ge 0$ finite and $c > 0$). Both $D(\tau) = \operatorname{arcosh}(\frac{1}{2}a_- b_+ e^\tau + \frac{1}{2}a_+ b_- e^{-\tau} + C)$ and $D_0 + \frac{2}{c}\log\cosh(\tau/2)$ are real-analytic on the connected component of $\{\tau \in \mathbb{R} : P_0 \cdot e^{\tau K} F_0 > 1\}$ containing $I$.
-- If $a_- b_+ = 0$, then as $\tau \to +\infty$ either $P_0 \cdot e^{\tau K} F_0 \to C \le 1$ (leaving the timelike domain) or $D(\tau)$ stays bounded, contradicting $\frac{2}{c}\log\cosh(\tau/2) \to +\infty$; hence $a_- b_+ > 0$, so $P_0 \cdot e^{\tau K} F_0 > 1$ for all sufficiently large $\tau$, and by the identity theorem for real-analytic functions the equality extends to all $\tau \ge \tau_0$.
-- Comparing leading $\tau \to +\infty$ asymptotics, $\operatorname{arcosh}(\frac{1}{2}a_- b_+ e^\tau + O(1)) = \tau + \log(a_- b_+) + O(e^{-\tau})$, whereas $D_0 + \frac{2}{c}\log\cosh(\tau/2) = \frac{1}{c}\tau + D_0 - \frac{2}{c}\log 2 + O(e^{-\tau})$. Therefore **$c = 1$ is uniquely forced**.
+
+Assume equality on a real open interval with finite $D_0=D(0)$. Taking cosh gives an identity between (4.3) and $\cosh(D_0+2\log\cosh(\tau/2)/c)$. Both are real analytic on the full real axis, even where the geodesic expression using arcosh may cease to be timelike. The identity therefore extends to all real arguments. The right hand side grows exponentially at positive infinity, forcing $a_-b_+>0$ and then $c=1$ by the growth exponent.
+
 - Setting $c = 1$ and exponentiating $D(\tau) = D_0 + 2\log\cosh(\tau/2)$ gives $e^{D(\tau)} = e^{D_0}\cosh^2(\tau/2) = \frac{e^{D_0}}{2}(\cosh\tau + 1)$, and hence
   $$\cosh D(\tau) = \frac{1}{2}\!\left(e^{D(\tau)} + e^{-D(\tau)}\right) = \frac{e^{D_0}}{4}(\cosh\tau + 1) + \frac{e^{-D_0}}{\cosh\tau + 1}. \tag{4.4}$$
   Setting $z = e^\tau$, Eq. (4.3) is a **Laurent polynomial** $\frac{1}{2}a_- b_+ z + \frac{1}{2}a_+ b_- z^{-1} + C$, which is holomorphic on $\mathbb{C}\setminus\{0\}$ and has zero Fourier harmonics $e^{-k\tau}$ for all $k \ge 2$. By contrast, Eq. (4.4) equals
   $$\frac{e^{D_0}}{8}(z + z^{-1} + 2) + \frac{2 e^{-D_0} z}{(z + 1)^2}, \tag{4.5}$$
-  which has a **double pole at $z = -1$** with strictly nonzero coefficient $2 e^{-D_0} > 0$ (equivalently, its large-$\tau$ expansion contains infinitely many nonzero harmonics $2 e^{-D_0}\sum_{k=1}^\infty (-1)^{k-1} k\, e^{-k\tau}$). This is a contradiction, proving (1).
+  which has a **double pole at $z = -1$** with nonzero leading Laurent coefficient $-2 e^{-D_0}$ (equivalently, its large-$\tau$ expansion contains infinitely many nonzero harmonics $2 e^{-D_0}\sum_{k=1}^\infty (-1)^{k-1} k\, e^{-k\tau}$). This is a contradiction, proving (1).
 
-To prove (2), note that eliminating the rational obstruction $\frac{e^{-D_0}}{\cosh\tau + 1}$ requires a divergent cutoff $D_0^{(\epsilon)} \to \infty$ ($e^{-D_0^{(\epsilon)}} \to 0$). In that limit, matching the surviving Laurent polynomial $\frac{e^{D_0^{(\epsilon)}}}{4}(\cosh\tau + 1)$ against Eq. (4.3) demands
-$$C^{(\epsilon)} = a_2^{(\epsilon)} b_2^{(\epsilon)} \sim \frac{e^{D_0^{(\epsilon)}}}{4} \longrightarrow +\infty. \tag{4.6}$$
-However, on the entire closed static patch $\overline{\mathcal{P}}_R$ we have $|a_2^{(\epsilon)}| \le 1$ and $|b_2^{(\epsilon)}| \le 1$, so $|C^{(\epsilon)}| \le 1$ uniformly. Thus $C^{(\epsilon)} \to +\infty$ is impossible inside $\overline{\mathcal{P}}_R$: it can be realized **only** by sending $|a_2^{(\epsilon)}|, |b_2^{(\epsilon)}| \to \infty$ with the same sign—i.e., by pushing both anchor points out of the static patch to past and future infinity $\mathcal{I}^\pm$ in the Milne patches! $\blacksquare$
+
+For the divergent-cutoff statement (2), divide (4.3) by $\cosh D_0$. The constant term tends to zero and the nonnegative coefficients of the exponentials sum to a quantity tending to one. On a subsequence the limit is $A e^\tau+(1-A)e^{-\tau}$ for $0\le A\le1$. Thus $D-D_0$ tends to the logarithm of this expression. Equality after any fixed positive normalization with the desired even function on an open interval would force $A=1/2$ by real analyticity and evenness. The large-time slope would then force normalization one, but $\log\cosh\tau$ has twice the target's second derivative at zero. This proves (2) for fixed normalization.
 
 ### 4.2 Exact Static-Patch vs. Milne-Patch Decomposition of the $\mathcal{I}^\pm$-Anchored Slice
 
@@ -253,9 +213,10 @@ Equations (4.8) and (4.11) sum identically to $\Delta\mathcal{C}_{\mathrm{DSSYK}
 
 ---
 
-## 5. Proof of Theorem 4: Complete Classification of In-Patch Timelike Extremal-Volume Observables
 
-We now evaluate **every** candidate normalized timelike extremal-volume observable strictly within one static patch of $\mathrm{dS}_2$ ($l_{\mathrm{dS}} = 1$) and compare both its finite-$\tau$ change from its reference value and its asymptotic slope against $\Delta\mathcal{C}_{\mathrm{DSSYK}}(\tau) = 2\log\cosh(\tau/2)$.
+## 5. Theorem 4. Prescribed weights and an inverse construction
+
+The comparison class is fixed by the observable chosen before fitting the target. Proper length gives unit weight. The areal factor of a spherical reduction is proportional to $r^{d-1}$ and a single JT dilaton insertion on the positive side gives $r=\Phi_{\rm dS}/\theta_{\rm dS}$. The finite-time failures below concern these prescriptions with the stated anchors. Allowing a new function of that same scalar changes the answer.
 
 ### 5.1 Static-Pole Observer Anchoring ($d = 1$ and Rigorous $d \to 1^+$ Limit of Mohan–Sybesma Sec. II)
 
@@ -325,17 +286,21 @@ In $\mathrm{dS}_2$ JT gravity, the general static solution of the dilaton equati
      $$\lim_{\tau\to\infty}\Bigl[\Delta\mathcal{V}_{\Phi,\mathrm{obs}}^{\mathrm{norm}}(\tau) - \Delta\mathcal{C}_{\mathrm{DSSYK}}(\tau)\Bigr] = 2\log\!\bigl(2(1 + \sqrt{2})\bigr) - 2\sqrt{2} \approx +0.320614. \tag{5.17}$$
   3. **General higher-dimensional reductions $W(r) = r^{d-1}$ ($d > 1$):** At small $r_{\min}$, $\tau \sim 2 I(d)\,r_{\min}$ with $I(d) = \int_0^1 \frac{du}{\sqrt{1 - u^{2(d-1)}}} = \frac{\sqrt{\pi}\,\Gamma(\frac{1}{2(d-1)})}{2(d-1)\Gamma(\frac{1}{2(d-1)} + \frac{1}{2})}$, while $p \sim r_{\min}^{d-1} \propto \tau^{d-1}$, so $\Delta\mathcal{V}_{\mathrm{obs,norm}}^{(d)}(\tau) \propto \tau^d$—not even quadratic for any $d \neq 2$!
 
-### 5.5 Exact Abel-Inversion Uniqueness Theorem for General Weights $W(r)$
 
-Could *any* monotonic static radial weight $W(r)$ on $[0, 1]$ with $W(0) = 0$ produce $\Delta\mathcal{V}_W^{\mathrm{norm}}(\tau) = 2\log\cosh(\tau/2)$ for observer anchoring at $r = 0$? By Hamilton–Jacobi ($\frac{d}{d\tau}(-i\mathcal{V}_W) = p$), this holds if and only if $p(\tau) = \tanh(\tau/2)$, i.e. $\tau(p) = 2\operatorname{arctanh}(p)$ for $p \in [0, 1)$. Setting $u(r) \equiv \sqrt{V_{\mathrm{eff}}(r)} = W(r)\sqrt{1 - r^2} \in [0, 1]$ (increasing on $[0, r_a]$) and $f(u) \equiv \frac{dr^*}{du}$ (where $r^* = \operatorname{arctanh} r$), the boundary-time integral becomes the Abel equation
+### 5.5 Pole-anchored increasing branch
+
+Assume a regular pole-to-turning-point family for which the normalized potential coordinate $u$ starts at zero, increases strictly to one, and has a locally absolutely continuous inverse up to each $u<1$. Take the same branch back to the pole and subtract the zero-time value. By Hamilton–Jacobi ($\frac{d}{d\tau}(-i\mathcal{V}_W) = p$), the increment equals $2\log\cosh(\tau/2)$ for all positive times if and only if $p(\tau) = \tanh(\tau/2)$, i.e. $\tau(p) = 2\operatorname{arctanh}(p)$ for $p \in [0, 1)$. Setting $u(r) \equiv \sqrt{V_{\mathrm{eff}}(r)} = W(r)\sqrt{1 - r^2} \in [0, 1]$ (increasing on $[0, r_a]$) and $f(u) \equiv \frac{dr^*}{du}$ (where $r^* = \operatorname{arctanh} r$), the boundary-time integral becomes the Abel equation
 $$\operatorname{arctanh}(p) = \int_0^p \frac{p\,f(u)}{\sqrt{p^2 - u^2}}\,du \iff \frac{\operatorname{arctanh}(\sqrt{x})}{\sqrt{x}} = \int_0^x \frac{g(y)\,dy}{\sqrt{x - y}}, \qquad x = p^2,\;\; y = u^2,\;\; g(y) = \frac{f(\sqrt{y})}{2\sqrt{y}}. \tag{5.18}$$
 Applying Abel's inversion formula term by term to $\frac{\operatorname{arctanh}(\sqrt{x})}{\sqrt{x}} = \sum_{n=0}^\infty \frac{x^n}{2n+1}$ gives
 $$g(y) = \frac{1}{\pi}\frac{d}{dy}\int_0^y \frac{dx}{\sqrt{y - x}}\sum_{n=0}^\infty \frac{x^n}{2n+1} = \frac{1}{\pi}\sum_{n=0}^\infty \frac{2^{2n}(n!)^2}{(2n+1)!}\,y^{n - 1/2} = \frac{\arcsin(\sqrt{y})}{\pi\,y\sqrt{1 - y}}, \tag{5.19}$$
-using the standard series $\frac{\arcsin u}{\sqrt{1 - u^2}} = \sum_{n=0}^\infty \frac{2^{2n}(n!)^2}{(2n+1)!} u^{2n+1}$. Therefore the **unique** radial weight reproducing $2\log\cosh(\tau/2)$ is determined implicitly by
-$$\frac{dr^*}{du} = f(u) = \frac{2}{\pi}\frac{\arcsin u}{u\sqrt{1 - u^2}}, \qquad r^*(u) = \frac{2}{\pi}\int_0^u \frac{\arcsin s}{s\sqrt{1 - s^2}}\,ds, \qquad W_{\mathrm{Abel}}(r) = \frac{u(r)}{\sqrt{1 - r^2}}, \tag{5.20}$$
-with accumulation surface at $r_a^* = \frac{2}{\pi}\int_0^{\pi/2} \frac{\alpha\,d\alpha}{\sin\alpha} = \frac{4G}{\pi}$ ($G \approx 0.915965594177$ is Catalan's constant), i.e. $r_a^{\mathrm{Abel}} = \tanh(4G/\pi) \approx 0.823064231680$. Because $W_{\mathrm{Abel}}(r)$ is a non-elementary transcendental function unrelated to the metric or the dS JT dilaton $\Phi_{\mathrm{dS}} = \theta_{\mathrm{dS}} r$, **no geometric or dilaton-dressed extremal-volume observable of dS JT gravity (or any $\mathrm{dS}_{d+1}$ reduction) matches the DSSYK curve at finite observer time**.
 
----
+using the power series of $\arcsin u/\sqrt{1-u^2}$ on compact subintervals of $|u|<1$. The resulting normalized weight on the sampled branch is
+
+$$\frac{dr^*}{du} = f(u) = \frac{2}{\pi}\frac{\arcsin u}{u\sqrt{1 - u^2}}, \qquad r^*(u) = \frac{2}{\pi}\int_0^u \frac{\arcsin s}{s\sqrt{1 - s^2}}\,ds, \qquad W_{\mathrm{Abel}}(r) = \frac{u(r)}{\sqrt{1 - r^2}}, \tag{5.20}$$
+
+with accumulation surface at $r_a^* = \frac{2}{\pi}\int_0^{\pi/2} \frac{\alpha\,d\alpha}{\sin\alpha} = \frac{4G}{\pi}$ ($G \approx 0.915965594177$ is Catalan's constant), i.e. $r_a^{\mathrm{Abel}} = \tanh(4G/\pi) \approx 0.823064231680$.
+
+Applying the Abel integral twice gives $\pi\int_0^x g(y)\,dy$ by the beta integral, proving uniqueness almost everywhere for the inverse derivative, hence uniqueness of the continuous branch with $r^*(0)=0$. Conversely (5.20) is increasing in $r^*$ as a function of $u$ and solves (5.18), so integrating $p=\tanh(\tau/2)$ from zero gives exactly $2\log\cosh(\tau/2)$. In particular $W_{\rm Abel}(\Phi_{\rm dS}/\theta_{\rm dS})$ is an explicit allowed weight if arbitrary functions of the normalized dilaton are admitted. This construction does not select it from an action. No slice in this family visits $r>r_a$. For instance the continuation with constant $W=W(r_a)$ there has decreasing $u$. Changes supported strictly beyond the peak that keep $u<1$ are invisible to this first-turning family. No uniqueness beyond it or dominance over other extrema is claimed.
 
 ## 6. Quantitative Finite-Time and Asymptotic Comparison Summary
 
@@ -344,12 +309,14 @@ All observables below are normalized to unit asymptotic slope as $\tau = \Delta 
 | Observable (normalized to unit asymptotic slope) | Exact formula $\Delta\mathcal{V}_{\mathrm{norm}}(\tau)$ | Small-$\tau$ behavior | Asymptotic form ($\tau \to +\infty$) | Finite-$\tau$ match to DSSYK? | Asymptotic slope match? |
 | :--- | :--- | :--- | :--- | :---: | :---: |
 | **DSSYK / $\mathcal{I}^\pm$-anchored** (`2510.13986`) | $2\log\cosh(\tau/2)$ | $\frac{1}{4}\tau^2 - \frac{1}{96}\tau^4$ | $\tau - 2\log 2 \approx \tau - 1.386294$ | Reference | Reference ($1$) |
-| **Static-pole anchored** ($d=1$ & $d\to 1^+$ MS Sec. II) | $|\tau|$ | $|\tau|$ (linear kink) | $\tau + 0$ (excess $+2\log 2$) | **NO** | **YES** ($1$) |
-| **Static-patch segment of $\mathcal{I}^\pm$ slice** | $|\tau|$ | $|\tau|$ (linear kink) | $\tau + 0$ (excess $+2\log 2$) | **NO** | **YES** ($1$) |
+| **Static-pole anchored** ($d=1$ & $d\to 1^+$ MS Sec. II) | $\lvert\tau\rvert$ | $\lvert\tau\rvert$ (linear kink) | $\tau + 0$ (excess $+2\log 2$) | **NO** | **YES** ($1$) |
+| **Static-patch segment of $\mathcal{I}^\pm$ slice** | $\lvert\tau\rvert$ | $\lvert\tau\rvert$ (linear kink) | $\tau + 0$ (excess $+2\log 2$) | **NO** | **YES** ($1$) |
 | **Horizon anchored, null-ray map** (MS Sec. III, $\tau=0$ ref) | $2\operatorname{arsinh}(e^{\tau/2}) - 2\operatorname{arsinh}(1)$ | $\frac{1}{\sqrt{2}}\tau + \frac{1}{8\sqrt{2}}\tau^2$ | $\tau + 2\log\frac{2}{1+\sqrt{2}} \approx \tau - 0.376453$ | **NO** | **YES** ($1$) |
 | **Horizon anchored, bifurcation ref** ($\tau\to -\infty$ ref) | $2\operatorname{arsinh}(e^{\tau/2})$ | $2\operatorname{arsinh}(1) + \frac{1}{\sqrt{2}}\tau$ | $\tau + 2\log 2 \approx \tau + 1.386294$ | **NO** | **YES** ($1$) |
 | **Stretched horizon** ($r_0 \in (0,1)$, e.g. $r_0 = \sqrt{3}/2$) | $2\operatorname{arsinh}(\sqrt{1-r_0^2}\sinh(\|\tau\|/2))$ | $\sqrt{1-r_0^2}\|\tau\|$ | $\tau + \log(1 - r_0^2)$ ($-2\log 2$ at $r_0=\frac{\sqrt{3}}{2}$) | **NO** | **YES** ($1$) |
 | **JT-dilaton dressed** ($W(r)=r$, $d=2$ MS Sec. II) | $4\int_0^{r_{\min}}\frac{r^2\,dr}{\sqrt{p^2-r^2(1-r^2)}}$ | $\frac{1}{\pi}\tau^2 \approx 0.3183\tau^2$ | $\tau + 2\log(1+\sqrt{2}) - 2\sqrt{2} \approx \tau - 1.065680$ | **NO** | **YES** ($1$) |
+
+| **Abel branch (5.20)** | $2\log\cosh(\tau/2)$ | $\tau^2/4+O(\tau^4)$ | $\tau-2\log 2$ | **YES** | **YES** |
 
 Representative numerical values from `verify_all.py` (Suite 7):
 
@@ -367,16 +334,8 @@ Representative numerical values from `verify_all.py` (Suite 7):
 
 ## 7. Independent Computational Verification Summary
 
-All analytical derivations are independently verified in `verify_all.py` (exact output recorded in `verification_output.txt`) across seven test suites:
-- **Suite 1 (DSSYK Chord Space):** Cross-checks Jacobi-modular continuous $q$-Hermite spectral quadrature against direct finite-dimensional tridiagonal Lanczos diagonalization (relative agreement $1.4\times 10^{-14}$ at $q = 0.85$, $3.5\times 10^{-14}$ at $q = 0.90$); verifies exact chiral parity $\|\hat{\Pi}\hat{T}\hat{\Pi} + \hat{T}\|_\infty = 0$ and exact equality $|C_K^{\mathrm{obs}}(t_s) - C_K(\chi)_{\beta_{\mathrm{dS}}}| < 10^{-12}$ at all $q \in [0.90, 0.995]$ and multiple $\theta_{\mathrm{dS}} \in \{0.15, 0.25, 0.40\}$; verifies clean $O(|\log q|)$ convergence to $2\log\cosh(t_s/2) - 2\log\sin\theta_{\mathrm{dS}}$ for both $\hat{H}_{\mathrm{obs}}$ and the canonical pode Hamiltonian $\hat{H}_{\mathrm{obs}}^{\mathrm{can}}$, plus the exact symplectic Jacobian ratio $= 1$ to $10^{-15}$ and nonzero finite-$q$ matrix element $\bra{2}\hat{H}_{\mathrm{obs}}^{\mathrm{can}}\ket{0} = -6.144\times 10^{-2}$ (contrasting with exact tridiagonality $\bra{2}\hat{H}_{\mathrm{obs}}\ket{0} = 0$).
-- **Suite 2 ($\mathrm{SO}(1,2)$ Embedding Space):** Verifies $K = +\partial_{w_F} = -\partial_{w_P} = +\partial_{t_s}$, $g(K,K)|_{r=0} = -1$, anchoring isometry, null-ray projection $\mathcal{I}^+ \to \mathcal{H}^+$, and analytic continuation $w_F + w_P = \Delta t_s - i\pi$ to $< 10^{-15}$.
-- **Suite 3 (Direct Geodesic BVP Solver):** Independently integrates the 2nd-order Euler–Lagrange timelike geodesic ODEs in global coordinates $(\sigma, \varphi)$ via `scipy.integrate.solve_bvp`, verifying the $\mathcal{I}^\pm$ lengths, the static-patch segment $-i L_{\mathrm{static\text{-}seg}} = |w_0|$, the renormalized Milne exterior $2\log\cosh(w_0/2) - |w_0|$, and the pole, stretched-horizon, and horizon-anchored lengths to $< 10^{-11}$ (and $< 10^{-14}$ for in-patch geodesics).
-- **Suite 4 (No-Go Stress Test):** Verifies the exact obstruction identity (4.4) to $< 10^{-13}$ and confirms across 5,000 sampled anchor pairs in $\overline{\mathcal{P}}_R \times \overline{\mathcal{P}}_R$ (allowing arbitrary scale $c > 0$) that the $L^\infty$ residual against $2\log\cosh(\tau/2)$ is strictly bounded below by $> 0.11$.
-- **Suite 5 ($d \to 1^+$ Collapse):** Smooth, cancellation-free numerical integration verifies pointwise convergence $\Delta\mathcal{V}_{\mathrm{obs,norm}}^{(d)}(\tau) \to |\tau|$ as $d \to 1^+$ (error $1.85\times 10^{-3}$ at $d = 1.001$) and $\ell_r(d)/i \to \pi/2$.
-- **Suite 6 (Dilaton Dressing & Abel Inversion):** Verifies $\Delta\mathcal{V}_{\Phi,\mathrm{obs}}^{\mathrm{norm}}(\tau) = \frac{1}{\pi}\tau^2 + O(\tau^4)$, the exact closed-form asymptotic offset $2\log(1+\sqrt{2}) - 2\sqrt{2}$ to $9.33\times 10^{-14}$, the small-$\tau$ exponent $d$ for $W(r) = r^{d-1}$, and the Abel-inversion weight $f(u) = \frac{2}{\pi}\frac{\arcsin u}{u\sqrt{1-u^2}}$ to $< 5\times 10^{-16}$.
-- **Suite 7 (Comparison Table):** Reproduces the complete finite-time and asymptotic comparison table above.
 
----
+The numerical suites check finite samples. Suite 1 compares the reversed linear convention with the forward one at probability level and tabulates a separate nonlinear preparation. A grid of finite values cannot establish its limit. The added fixed-site diagnostic uses finite Jacobi sections. Suites 2–7 test the geometric identities, selected bare geodesics, dimensional continuation and Abel quadrature. Neither the parameter scan nor the comparison table asserts an exclusion for arbitrary weights.
 
 ## 8. Sources Used
 

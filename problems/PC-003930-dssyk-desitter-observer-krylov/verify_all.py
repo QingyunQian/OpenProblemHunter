@@ -2,29 +2,11 @@
 """Independent verification suite for PC-003930:
 Observer-time Krylov complexity in the de Sitter limit of double-scaled SYK.
 
-Verifies:
-  1. Exact DSSYK chord-Hilbert-space Krylov spread complexity near the upper
-     spectral edge theta = pi - theta_dS (via both Jacobi-modular continuous
-     q-Hermite quadrature and direct tridiagonal Lanczos diagonalization),
-     exact chiral-parity observer Hamiltonian H_obs = -(1/sin(theta_dS)) T_DSSYK,
-     and state-independent canonical pode Hamiltonian H_obs^can.
-  2. Exact SO(1,2) embedding-space (R^{1,2}) verification of Milne, static-patch,
-     horizon, and static-pole charts, Killing vector identity K, anchoring
-     invariance, analytic continuation w_F + w_P = Delta t_s - i*pi, and
-     null-ray horizon mapping.
-  3. Independent numerical ODE/BVP geodesic solver in dS_2 verifying I^+-I^-,
-     static-patch segment decomposition, static-pole, horizon-anchored, and
-     stretched-horizon timelike extremal lengths.
-  4. Unconditional finite-time no-go theorem for all bare in-patch timelike
-     geodesic observables in the closed static patch.
-  5. Smooth dimensional continuation d -> 1^+ of Mohan-Sybesma observer-anchored
-     complexity collapsing pointwise onto the static pole |tau|.
-  6. Dilaton-dressed in-patch volumes (W(r) = r / d=2 exact closed-form
-     asymptotic offset, general W(r) = r^{d-1} small-tau power tau^d) and
-     exact Abel-inversion uniqueness theorem (Catalan-constant weight).
-  7. Finite-time and asymptotic quantitative comparison table.
+Numerical diagnostics. H_obs denotes reversed linear evolution and
+H_obs^can denotes the positive root with separate thermal preparation.
+The fixed-site check uses a finite Jacobi matrix. The Abel test probes
+the increasing branch only. No nonlinear convergence theorem is inferred.
 """
-
 from __future__ import annotations
 
 import math
@@ -212,10 +194,10 @@ def suite_1_dssyk() -> None:
     check(err_parity < 1e-15, "Chiral parity identity failed")
     check(abs(h20_lin) == 0.0 and abs(h20_can) > 1e-3, "Expected tridiagonal vs non-tridiagonal separation")
 
-    # 1d. Classical convergence q -> 1^- across Milne, linear observer, and canonical pode Hamiltonians
+    # 1d. Sample finite-q deviations across Milne, linear observer, and canonical pode Hamiltonians
     L_cl = 2.0 * np.log(np.cosh(0.5 * ts_arr)) - 2.0 * math.log(math.sin(theta_dS))
     dL_cl = 2.0 * np.log(np.cosh(0.5 * ts_arr))
-    print(f"  [1d] Classical limit q -> 1^- at theta_dS = {theta_dS}:")
+    print(f"  [1d] Finite-q comparison at theta_dS = {theta_dS}:")
     prev_err = 1e9
     for q, nmax, npan in [(0.90, 260, 8), (0.95, 460, 12), (0.98, 960, 16), (0.99, 1800, 20), (0.995, 3400, 28)]:
         lq = abs(math.log(q))
@@ -631,12 +613,12 @@ def suite_5_d_to_1() -> None:
 
 
 # ---------------------------------------------------------------------------
-# Suite 6: Dilaton-Dressed In-Patch Volumes (d=2) & Abel-Inversion Uniqueness
+# Suite 6: Dilaton-Dressed In-Patch Volumes (d=2) & Abel inversion on the sampled branch
 # ---------------------------------------------------------------------------
 
 def suite_6_dilaton_and_abel() -> None:
     print("=" * 76)
-    print("SUITE 6: Dilaton-Dressed Volume (W(r)=r / d=2) & Abel-Inversion Uniqueness")
+    print("SUITE 6: Dilaton-Dressed Volume (W(r)=r / d=2) & Abel inversion on the sampled branch")
     print("=" * 76)
 
     # 6a. Exact small-tau scaling for W(r) = r (d=2): V_norm = (1/pi)*tau^2 + O(tau^4)
@@ -735,7 +717,27 @@ def suite_7_comparison_table() -> None:
     print("  --> SUITE 7 PASSED.\n")
 
 
+
+def fixed_site():
+    print("Frozen-clock diagnostics. H+ denotes the reversed square root.")
+    for h in [0.02, 0.005, 0.001, 0.0002]:
+        edge = 1 / math.sqrt(2*h*(-math.expm1(-2*h)))
+        off = -0.5*np.sqrt(-np.expm1(-2*h*np.arange(1,96)))
+        x, u = eigh_tridiagonal(np.zeros(96), off)
+        h20 = (u[2]*u[0]) @ (np.sqrt(edge/h)*np.sqrt(1-x))
+        v = np.exp(2.0*x)*u[0]
+        v /= np.linalg.norm(v)
+        a = math.sin(0.3)
+        s = 0.017
+        y = u @ (np.exp(-1j*s*edge*x/a)*v)
+        z = u @ (np.exp(+1j*s*edge*x/a)*v)
+        y0 = u @ (np.exp(-1j*(s/a)*edge*x)*v)
+        check(max(abs(y0-y)) < 1e-11 and max(abs(z-y.conj())) < 1e-12, "clock")
+        print(f"h={h:.5g}  <2|H+|0>={h20:.10f}  <2|hH+|0>={h*h20:.10f}")
+        check(abs(h20+1/16)<0.1*h, "fixed-site diagnostic")
+
 def main() -> int:
+    fixed_site()
     suite_1_dssyk()
     suite_2_so12()
     suite_3_geodesic_bvp()

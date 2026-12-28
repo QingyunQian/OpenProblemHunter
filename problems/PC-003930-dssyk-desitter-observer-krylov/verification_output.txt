@@ -1,3 +1,8 @@
+Frozen-clock diagnostics. H+ denotes the reversed square root.
+h=0.02  <2|H+|0>=-0.0621005015  <2|hH+|0>=-0.0012420100
+h=0.005  <2|H+|0>=-0.0624017862  <2|hH+|0>=-0.0003120089
+h=0.001  <2|H+|0>=-0.0624804464  <2|hH+|0>=-0.0000624804
+h=0.0002  <2|H+|0>=-0.0624960929  <2|hH+|0>=-0.0000124992
 ============================================================================
 SUITE 1: DSSYK Upper-Edge Krylov Complexity & Static-Pole Observer Hamiltonians
 ============================================================================
@@ -7,7 +12,7 @@ SUITE 1: DSSYK Upper-Edge Krylov Complexity & Static-Pole Observer Hamiltonians
   [1b] Quadrature vs tridiagonal matrix (q=0.95): max|C_K^quad - C_K^mat| = 8.687e-08 (rel = 1.150e-09)
   [1c] Chiral parity ||Pi T Pi + T||_max = 0.000e+00
        Chord matrix element <2|H_obs|0> = -0.000e+00 (exact tridiagonal), <2|H_obs^can|0> = -6.144048e-02 (nonlinear at finite q)
-  [1d] Classical limit q -> 1^- at theta_dS = 0.25:
+  [1d] Finite-q comparison at theta_dS = 0.25:
        q=0.900 (|log q|=0.10536): milne max|L-L_cl|=6.9965e-01 (ratio=6.641), max|dL-dL_cl|=5.1921e-01, |obs_lin-milne|=7.11e-15, obs_can max|dL-dL_cl|=9.4714e-02 (tail=4.3e-30, nvar=8.9e-16)
        q=0.950 (|log q|=0.05129): milne max|L-L_cl|=3.3994e-01 (ratio=6.627), max|dL-dL_cl|=2.5255e-01, |obs_lin-milne|=4.26e-14, obs_can max|dL-dL_cl|=3.5154e-02 (tail=4.1e-30, nvar=6.7e-16)
        q=0.980 (|log q|=0.02020): milne max|L-L_cl|=1.3370e-01 (ratio=6.618), max|dL-dL_cl|=9.9390e-02, |obs_lin-milne|=1.71e-13, obs_can max|dL-dL_cl|=7.7434e-03 (tail=1.9e-29, nvar=4.4e-16)
@@ -62,7 +67,7 @@ SUITE 5: Dimensional Continuation d -> 1^+ of Mohan-Sybesma Observer Anchoring
   --> SUITE 5 PASSED.
 
 ============================================================================
-SUITE 6: Dilaton-Dressed Volume (W(r)=r / d=2) & Abel-Inversion Uniqueness
+SUITE 6: Dilaton-Dressed Volume (W(r)=r / d=2) & Abel inversion on the sampled branch
 ============================================================================
   [6a] Dilaton-dressed W(r)=r (d=2) small-tau quadratic coeff: 0.3183098855 vs 1/pi=0.3183098862 (DSSYK=0.2500)
   [6b] Exact asymptotic offset lim [V_norm(d=2) - tau] = 2*log(1+sqrt(2)) - 2*sqrt(2) = -1.065679950707

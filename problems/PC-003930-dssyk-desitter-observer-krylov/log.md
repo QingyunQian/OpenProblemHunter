@@ -27,3 +27,9 @@
   6. $d = 2$ dilaton-dressed small-$\tau$ coefficient $1/\pi$, asymptotic constant $2\log(1+\sqrt{2}) - 2\sqrt{2}$ to $9.3\times 10^{-14}$, $W(r) = r^{d-1}$ exponent $d$, and Abel-inversion weight to $< 5\times 10^{-16}$.
   7. Complete finite-time and asymptotic comparison table.
 - All 7 verification suites passed with zero warnings.
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/11158#issuecomment-8148553526). The fixed-clock identity transports the linear semiclassical result of Heller et al. The Abel data determine the increasing branch only. A microscopic derivation selecting a particular weight, a unique observer theory and convergence for nonlinear chord expectations remain open.
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.
