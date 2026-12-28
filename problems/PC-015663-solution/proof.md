@@ -1,5 +1,9 @@
 # PC-15663 · A uniform local return test and a bounded coboundary
 
+## Scope of the return test
+
+See [the original-space theorem](single-frame.md) for the scalar continuous-transfer characterization. This file supplies a complementary estimate. Test (2) in the theorem is precisely the zero-period condition read as a large-n limit with a uniform rate. For bounded F on a compact leaf of area V, T_n F tends to V^(-4) times the integral of F. On noncompact leaves it tends to zero. The uniform error bound is O(||F||_infinity n^(-3/2)). For this argument the k-surface geometry enters essentially only through a uniform injectivity radius, apart from identifying the leaves to be tested. It needs no Hölder regularity and works for general PSL(2,R) laminations with the same bound and compact-orbit periods. The product transfer here has only Borel transverse dependence.
+
 ## Statement
 
 There is a test on the original marked frames using just finite walks. It also admits an exact coboundary interpretation. The latter uses coefficients in functions of **three additional frames on the same leaf**. In particular no choice of a presentation of any surface group enters the test.
