@@ -1,0 +1,9 @@
+tree (s,b) [(1, 1), (2, 2), (3, 4), (4, 8), (5, 16), (6, 32), (7, 64), (8, 128), (9, 256), (10, 512), (11, 1024)]
+seed n=7 X coset=64 min=3 packing=7 load=3 delta=7/3
+seed n=7 Y coset=64 min=3 packing=7 load=3 delta=7/3
+seed n=7 Z coset=64 min=3 packing=7 load=3 delta=7/3
+seed n=15 X coset=16384 min=7 packing=15 load=7 delta=15/7
+seed n=15 Y coset=16384 min=7 packing=15 load=7 delta=15/7
+seed n=15 Z coset=16384 min=3 packing=35 load=7 delta=5
+[[4,2,2]] rotations=60 nonzero_coefficients=1380 delta_changes=288 representative_tests=5520
+PASS
