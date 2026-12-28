@@ -1,6 +1,10 @@
-# Exact All-$N$ Witness Equivalence in Ideal Dicke Superradiance via 1D Feynman–Kac Diffusion Intertwining
+# Strict positivity of the complementary block and all-N Dicke witness equivalence for coherent input
 
-**Problem:** Physics Commons PC-90967 (GitHub issue #8651; original question by Stephan Hartmann [1]).  
+Set z = q in Bostan’s normalized time. The phase derivative of order two multiplies Fourier order ℓ by −ℓ². Thus the term (2q−1)∂²φ/[4(1−q)] in his Eq. (16) becomes ℓ²V(q) in Lemma 2.1. Phase averaging would lose the coherences. Retaining the ℓ = 1, 2 weights on the same diffusion paths gives the decomposition of B in Section 3 and the strict positivity argument.
+
+[D. Bostan, arXiv:2611.41890](https://arxiv.org/pdf/2611.41890), Eqs. (11)–(12) and (16), gives the diffusion and generator used in (5) and the identity underlying Lemma 2.1. Bostan applies phase averaging for fully excited input. [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9255#issuecomment-8118421357).
+
+**Problem:** Physics Commons PC-90967 (GitHub issue #8651; original question by Stephan Hartmann [1]).
 **Scope:** Complete analytic proof for **all $N \ge 2$, $0 < p < 1$, and $\tau > 0$** of strict positive definiteness of the complementary $3 \times 3$ partial-transpose block $B(\tau, p) \succ 0$ and hence **Equality (I)** of PC-90967:
 $$\{\tau > 0 : R(\tau)\text{ is entangled}\} = \{\tau > 0 : \mu_N(\tau, p) < 0\}.$$
 We also prove exact discrete and PDE single-observable reductions linking both $b$ and $g$ to the mean excitation $M(\tau, p)$, verify **Equality (II)** (no return / $p_*'(\tau) > 0$) numerically through $N = 1000$, and document exact large-$N$ counterexamples to several stronger intermediate conjectures for Equality (II). An analytic all-$N$ proof of Equality (II) for $N > 32$ remains open.
@@ -69,7 +73,7 @@ Let $L^{(l)}$ denote the $(N+1-l)\times(N+1-l)$ matrix representing the right-ha
 $$(L^{(l)} v)_k = \sqrt{h_{k+1} h_{k+l+1}}\,v_{k+1} - \frac{1}{2}(h_k + h_{k+l})\,v_k \qquad (0 \le k \le N - l),$$
 with $v_{N-l+1} := 0$.
 
-### Lemma 2.1 (Exact Algebraic Intertwining Identity)
+### Lemma 2.1 (Fourier components of Bostan’s Eq. (16))
 *For every integer $N \ge 2$, every $l \in \{0, 1, \dots, N\}$, every $k \in \{0, 1, \dots, N - l\}$, and every $q \in (0, 1)$,*
 $$\bigl(L^{(l)} \phi^{(l)}(q)\bigr)_k = \bigl(\mathcal{G} + l^2 V(q)\bigr)\phi^{(l)}_k(q), \qquad V(q) = \frac{1 - 2q}{4(1 - q)}. \tag{13}$$
 

@@ -7,3 +7,9 @@ I separated the first bright loss from paths entering dark states after further 
 Developed with Codex. Dates are UTC. This problem shared a session with other research.
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9184#issuecomment-8106491765). Partial result on a finite photonic simulator with ideal monitoring and energy filtering. The new asymptotic bound excludes a fixed-loss thermodynamic advantage for this restart strategy.
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.

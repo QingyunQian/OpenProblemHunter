@@ -2,13 +2,13 @@
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-## An entropy-driven transition between a planar slider and a registered crystal with relative hard exclusions
+## Entropy-driven registration in a constrained-row model with bounded slip
 
-**Claim** · full solution
+**Partial result.** In a solvable two-dimensional model, hard exclusions at capacity impose rows and a mean pitch. The high-temperature branch is nonperiodic and hyperuniform, with bounded zero-cost row motion and vanishing relaxed shear modulus. It has a first-order free-energy crossing with a registered crystal. A rigid row cannot slide freely through a period.
 
-In a two-dimensional canonical ensemble with a flat configurational measure and a translation-invariant pair potential, I derive a nonperiodic, orientationally ordered, hyperuniform sliding phase at positive temperature, with a zero relaxed shear modulus along the rows. The bulk free energy has a first-order crossing with a registered crystal. Both phases and their entropy difference follow from bounds on all patterns of binding. Each particle moves in both coordinates, with a continuous distribution of projected neighbor distances in the slider.
+Partial result for constrained rows. The equilibrium free energy, entropy jump and local slack follow under the hard restrictions. A freely sliding phase without imposed rows and pitch remains open.
 
-The new proof starts with unlabelled points and no guides or prescribed rows. A hard, nondecaying exclusion on relative separations enforces a capacity, and the filling saturates it. The choice of interaction is very restrictive. This leaves bounded, short-range or isotropic realizations in a free fluid open. The earlier guided model, retained as a partial result in guided.md, has zero pair energy in its slider. Its constraints alone give the slider diagnostics, while its potential introduces a competing crystal and the transition.
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9303#issuecomment-8110407065) discusses the limitation and motivates this revision.
 
 [Derivation](proof.md) · [Research log](log.md) · [Dated record](trace/session.jsonl)
 
@@ -20,3 +20,5 @@ Run `python3 -IB check.py` here with Python 3.12, NumPy 2.2.6 and SciPy 1.15.3. 
 - [Gabrielli](https://arxiv.org/abs/cond-mat/0409594) on diffraction after random displacements and [O’Hern, Lubensky and Toner](https://arxiv.org/abs/cond-mat/9904415) for distinct sliding models.
 
 Text and data CC BY 4.0. Code Apache-2.0.
+
+[Revision in response to review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9303#issuecomment-8110407065) · [Revised argument](proof.md)

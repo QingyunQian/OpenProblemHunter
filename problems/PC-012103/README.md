@@ -1,19 +1,21 @@
-# PC-12103 · A certified finite cutoff and end-to-end circuit for a TeV proton packet
+# PC-12103 · Conditional worst-case preparation cost for a finite-lattice TeV proton packet
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-12103) · [Proof](proof.md) · [Work log](log.md) · [Research record](trace/README.md)
 
-For a 1 TeV spin-up lattice packet with 10 GeV longitudinal width the construction uses at most 2q+1 logical qubits and O(2^q [q+(q+log(1/ε))^4]) logical gates for squared fidelity 1−ε. A two-level energy bracket determines q and certifies the relative phases. There is one deterministic preparation and no vacuum call.
+**Full solution.** For a specified finite Wilson lattice and a 1 TeV packet, a sufficient cutoff X and qubit count Q are given explicitly in the couplings, volume, gap and fixed-seed overlap bounds and fidelity tolerance. Generic state loading costs at most 2Q+1 logical qubits and O(2^Q [Q+(Q+log(1/ε))^4]) gates after an exponential classical calculation. The example already requires about 6.9 × 10¹⁵ occupation bits.
 
-An explicit terminating bound targeting the full link Hilbert space of a finite Wilson lattice. It includes the boost, box, irrep cutoff, quark content and synthesis precision. The classical eigensolve is exponentially expensive.
+Worst-case resource upper bound for the stated lattice target. The result assumes a simple lowest proton level at each momentum and nonzero overlaps with a fixed color-singlet seed. It gives no continuum accuracy guarantee.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9767#issuecomment-8112912041) pointed out the magnetic normalization and the need for fixed momentum phases and explicit resource bounds.
 
 ## Reproduction
 
 This is an analytic submission. See the [proof](proof.md) and the [checks of limiting cases and hypotheses](checks.md).
 
-This is a worst-case logical resource upper bound. The lowest isolated level in each specified symmetry sector must be the proton. No quantitative gap or vacuum is given to the algorithm. The target is a longitudinal packet on a finite lattice. There is no continuum fidelity claim.
-
 ## Sources
 
 [Lecture problem](https://arxiv.org/abs/2507.15840), [prior postselected construction](https://arxiv.org/abs/2501.13069), [recursive state synthesis](https://arxiv.org/abs/quant-ph/0407010), [Solovay–Kitaev](https://arxiv.org/abs/quant-ph/0505030).
+
+[Revision in response to review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9767#issuecomment-8112912041) · [Revised argument](proof.md)

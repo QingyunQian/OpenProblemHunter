@@ -1,12 +1,12 @@
-# PC-11810 · Squarefree monomial MUBs force the reference basis and cyclic Fourier frames
+# PC-11810 · Squarefree monomial MUBs force a Fourier pair, excluding dimension ten conditional on Yang et al.
 
-[Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-11810) · partial result
+[Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-11810)
 
-In squarefree dimension a complete monomial system must contain the coordinate basis. All remaining frames are row-phased and individually row-permuted cyclic Fourier matrices, up to column conventions. In dimension ten fixing one such frame forces all nine others outside the tenth-root alphabet.
+**Partial result.** A complete monomial system in squarefree dimension forces the reference basis and cyclic Fourier frames. Hence in dimension ten no such system exists even with arbitrary phases, conditional on Yang et al., arXiv:2611.21188v2, Theorem B(iii).
 
-The reduction works without a group law on the full unitary error basis. A block Parseval identity and pairwise orbit divisibility force the reference basis. A separate relative phase obstruction applies at d=2p when a power of two is −1 modulo p.
+The orbit and Parseval argument gives a structural equivalence without a global group law. The dimension-ten corollary uses an external computer-assisted theorem. General nonsquarefree dimensions remain open.
 
-Arbitrary relative phases are still open. The arithmetic condition concerns eigenbasis phases or suitably normalized operator entries together with eigenvalues.
+[Yang, Liu, Li and Deng, Theorem B(iii)](https://arxiv.org/pdf/2611.21188v2) excludes four bases containing the standard and Fourier pair in dimension ten. The separate arithmetic test uses the classical self-conjugacy method of [Kumar, Scholtz and Welch (1985)](https://repository.ias.ac.in/110295/) for generalized bent functions. [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/10738#issuecomment-8138234374).
 
 ## Reproduction
 
@@ -23,3 +23,5 @@ I found no earlier solution under either identifier in the accepted list or the 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 OpenAI Codex (GPT-6) assisted with derivation, drafting and verification. Repository licenses apply.
+
+[Revision in response to review](https://github.com/OpenRSI-Foundation/physics-commons/issues/10738#issuecomment-8138234374) · [Revised argument](proof.md)

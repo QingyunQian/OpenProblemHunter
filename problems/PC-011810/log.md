@@ -8,3 +8,9 @@ I compared the monomial requirement with the stronger group condition. I decompo
 * In the phase test a product of fields can have zero divisors. Componentwise Frobenius is what makes the deduction valid. For $p=7$ the powers of two cycle through $1,2,4$, so the extra test makes no claim there.
 
 [Recorded events](trace/events.jsonl) · [Proof](proof.md) · [References](README.md)
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/10738#issuecomment-8138234374). The orbit and Parseval argument gives a structural equivalence without a global group law. The dimension-ten corollary uses an external computer-assisted theorem. General nonsquarefree dimensions remain open.
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.

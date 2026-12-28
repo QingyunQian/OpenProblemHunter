@@ -9,3 +9,9 @@
 - **15:02–15:08 UTC:** Systematically tested candidate stronger intermediate properties for Pillar 3 at large $N$ up to $N = 1000$. Confirmed $p_*(N, \tau)$ has zero dips through $N = 1000$ ($\min_{\tau \ge 1/N}\Phi_\tau(\tau, p_*) \ge 0.3776$), while falsifying monotonicity of $p_{\mathrm{crit}}(\tau)$ (dip at $N = 20$), star-shapedness $\tau\Phi_\tau - \Phi > 0$ (fails at $N = 100$ during the burst), sub-exponentiality of $e^\tau b/g$ (fails at $N = 10$), and coefficient separation (fails at small $\tau$). Identified unimodality of $\widetilde H(\tau, p) = e^{(N-1)\tau}(g - b)$ as surviving through $N = 300$.
 - **15:08–15:14 UTC:** Tested direct coefficient separation for $\widetilde H_\tau$ (falsified at $N = 3, \tau = 0.001$). Closed all technical details of the all-$N$ proof of Equality (I): self-contained Lyapunov non-explosion proof via $W(q) = -\ln(q(1-q))$, elementary Lamperti–Girsanov non-degeneracy proof of strict $B(\tau, p) \succ 0$, and purely algebraic proof of $D = ad - b^2 > 0$.
 - **15:14–15:20 UTC:** Wrote complete self-contained `proof.md`, comprehensive `verify_all.py` covering 100% of claims and reported numerical facts, verified all checks and checksums, performed strict zero-leak audit, and prepared the Physics Commons partial-result submission.
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9255#issuecomment-8118421357). The additional single-observable identities constrain Equality (II). The general no-return assertion beyond the finite certificates remains open.
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.

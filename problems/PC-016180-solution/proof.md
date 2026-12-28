@@ -1,4 +1,8 @@
-# Removing dark quasiholes by a number-triggered recovery cycle
+# Exact finite-size advantage windows and eventual failure of a Laughlin restart protocol
+
+The pooled version requires a peak single-orbital pump coefficient (2N−1)Γ. See the exact comparison below for the full positive loss interval at each tested size and the large-system obstruction.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9184#issuecomment-8106491765) identified the large-system obstruction and requested the size-dependent comparison.
 
 I use number monitoring to keep the usual fast single-loss repair, but change what happens when there is **another loss before that repair**. At that point I empty the system and reload it along a sequence of unique angular momentum states. A failed reload is detected and retried. This gives an exactly solvable feedback model with all failures and reload time charged against the steady-state performance. It is appropriate to a finite photonic simulator where preparing the unique target again is acceptable. It would destroy a quantum message encoded in a degenerate ground space.
 
@@ -86,6 +90,44 @@ At $`r=.001`$ the stationary **fractional photon deficits** and the mean numbers
 |8|.004394|.003051|1.082|.0001412|1.010|
 
 The stricter eight-photon example therefore lowers the deficit by about 31% at about 8% extra actual injection, without increasing any pump coefficient. The pooled version lowers it by about a factor of 31 at about 1% extra injection, at the cost of higher peak coupling to a selected orbital and orbital-resolved loss monitoring. The injected rate equals $`\kappa\langle n\rangle`$ plus the controlled dump rate, a balance checked independently. For $`N=8`$ the fractions of time spent dumping or loading are .002235 and .00002584 respectively. At $`r=.01`$ the per-mode version becomes worse than the reference (.1356 versus .0365), while the pooled version gives .00289. This is a finite-device recovery scheme. Its favorable asymptotics need not be uniform in size.
+
+## Exact comparison and loss of the advantage at fixed r
+
+In a stationary flow scaled to **one** second-loss event, let $q_j$ denote the flux entering loading level $P_j$ and set $q_N=1$ for the flux completing a reload. Write $p_j$ for time at $P_j$, $f,h$ for times at $F,B$, and $d_j$ for time at $D_j$. Conservation across each loading step and each dumping level gives
+$$
+ h=\frac1{(N-1)r},\qquad f=\frac{1+b\nu h}{Nr},\qquad
+ p_j=\frac{q_{j+1}}{bw_{j+1}},\qquad q_j=q_{j+1}+jr p_j,\quad 0\le j<N,
+$$
+$$
+ d_j=\frac{q_{j+1}}{j(1+r)},\qquad 1\le j\le N-2.
+$$
+Indeed a dump reaches level j after the second loss or a failed loading attempt at any level at least $j+1$. The resulting flux is $1+\sum_{k\ge j+1}krp_k=q_{j+1}$, with k through $N-1$.
+
+Multiply all times by $N(N-1)r^2(1+r)$. Let $T$ be their sum and $L$ their sum weighted by the missing photon count. For $Z=\sum_{i=0}^N\binom{N+i}{N-i}r^i$ the exact range of strict improvement for any finite N is the polynomial inequality
+$$
+ (rZ')T-Z L>0 .
+$$
+The first positive root for each tested budget is given below. The advantage holds **exactly** between zero and that root, with one additional interval for pooled N = 3 above the second root near 11.15207446. [Rational arithmetic](ranges.py) gives the nonzero coefficient signs in ascending order and isolates the roots in [rational intervals](ranges.txt) of width below $10^{-12}$. There is a single change from positive to negative except for pooled N = 3, which has two changes and two disjoint bracketed roots. Descartes' rule and the certified signs at the endpoints exclude additional positive roots. The large-loss tail is a mathematical comparison in the projected chain only. Run the added check with Python and NumPy using python3 -B ranges.py in this folder.
+
+|N|per mode|pooled|
+|---:|---:|---:|
+|3|0.01270453|1.292490|
+|4|0.00810279|0.3884848|
+|5|0.00533422|0.2327422|
+|6|0.00370120|0.1658268|
+|7|0.00268477|0.1284960|
+|8|0.00201831|0.1046855|
+
+Both budgets **eventually lose** at every fixed $r>0$. To see this, $w_j\le 1$ since two particles cannot both occupy the lowest exponent of $H_j$ (their Vandermonde factor supplies additional degree), and removal in that orbital gives the preceding state. Thus
+$$
+ q_j/q_0=\prod_{k<j}\frac{bw_{k+1}}{bw_{k+1}+kr}
+ \le\prod_{k<j}(1+kr/(2N))^{-1}.
+$$
+For any fixed $0<\eta<1$ this is exponentially small in N for $j\ge\eta N$, using just the last half of the factors. Since $p_0=q_0/b$, $p_j\le q_j/(jr)$ for positive j and $d_j\le q_j/[j(1+r)]$, the fraction of time above $\eta N$ is exponentially small up to powers of N, including $f,h$ since $q_N=1$. Hence the mean filling fraction tends to zero. For the reference, the ratio of weights at photon numbers $j+1$ and $j$ is
+$$
+ \frac{(2N-2j)(2N-2j-1)}{r(2N-j)(j+1)} .
+$$
+Taking a sufficiently small constant $c>0$ depending on r makes this ratio at least two through $j\le cN$ for large N. The probability below $cN/2$ is then exponentially small, bounding the reference filling away from zero. This rules out a thermodynamic advantage at fixed loss ratio even for the pooled peak of $(2N-1)\Gamma$ in a single orbital.
 
 ## Energy selectivity and feasibility
 

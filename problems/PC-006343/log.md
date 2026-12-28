@@ -9,3 +9,9 @@ I started from the common Sylow subgroups in the nice basis bound. Treating them
 * The complex conjugation in $V\bar E_i$ follows by contracting the first half of a maximally entangled vector. It preserves mutual unbiasedness between the qutrit triples.
 
 [Recorded events](trace/events.jsonl) · [Proof](proof.md) · [References](README.md)
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/10749#issuecomment-8138663848). The contribution is the reduction to product form. Sections 2–4 give an independent proof of existing non-extension results, covering arbitrary candidate vectors. Other dimensions are outside the claim.
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.

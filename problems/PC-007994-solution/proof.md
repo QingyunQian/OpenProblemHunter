@@ -1,4 +1,8 @@
-# Spin-two recoupling in the neutral gravitational operator
+# An explicit intertwiner and independent rotations for neutral Myers–Perry gravitational modes
+
+In a circle reduction along the Hopf fibre, m = 0 selects the fields independent of that coordinate. The fibre metric gives the radius scalar, the mixed metric the Kaluza–Klein vector and the horizontal metric the four-dimensional graviton. Their physical bulk towers correspond by spherical spin and weight. In the notation of the cited paper the geometric j is our κ, its h is our Δ₊, and the spin k before recoupling in the global-supercharge description is our orbital j = h − 1. At fixed κ ≥ 2 this gives h = κ − 1 through κ + 3 with multiplicity 2κ + 1 each, at κ = 1 just h = 2, 3, 4 and at κ = 0 just h = 3. This identifies the representations. No identification of gauge-dependent field components or boundary modes is required.
+
+[Black Hole Spectroscopy and AdS₂ Holography](https://arxiv.org/pdf/1811.01288), Secs. 3.4 and 6.2, already derives the KK spectrum and explains its spin-two tensor product through global supercharges. Here the maps act directly on gravitational master amplitudes and require no supersymmetry generators. [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9019#issuecomment-8103127989).
 
 There is a rotation symmetry of the **reduced linear equations**. In a moving polarization basis the angular operator is a coupled-spin Casimir on a zero-weight space. In a fixed polarization basis it becomes the ordinary unit-sphere scalar Laplacian with five components. The geometric base rotation acts diagonally on orbital and polarization indices. The equations allow those rotations independently.
 

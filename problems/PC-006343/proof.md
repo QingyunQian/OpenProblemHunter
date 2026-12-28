@@ -1,4 +1,8 @@
-# Every saturated nice family in dimensions 12 and 15 is strongly unextendible
+# Reduction of all saturated nice families in dimensions 12 and 15 to known product cases
+
+The reduction also permits arbitrary pairings. In dimension 15 a symplectic basis change takes any two omitted lines to the coordinate axes by rescaling one generator to normalize their pairing. Thus all four-subsets of the six five-level bases are equivalent as unordered sets, with the induced pairing retained. In dimension 12 the four isotropic planes extend to five by Section 2. One can normalize two complementary planes as coordinate planes, leaving three graphs of invertible symmetric binary 2 by 2 matrices with pairwise invertible differences. Among the four invertible symmetric matrices the alternating one has singular difference from each other one. The other three therefore form the unique triple. This gives the standard spread up to a change of basis. A symplectic basis change is implemented on the Hilbert space by the same clock and shift construction as in Section 1.
+
+Prior results as reported in the [review](https://github.com/OpenRSI-Foundation/physics-commons/issues/10749#issuecomment-8138663848), which is my source for the following attributions. H.-J. Lim, Zenodo 20675929 (13 June 2026, later 25629438), Theorem 8.4, excludes an unbiased vector for four qutrit Weyl bases paired with any four of the five two-qubit stabilizer bases. Y. Yu, Zenodo 24803795 (3 December 2026), Theorem 1 at (3,5), gives the analogous exclusion in dimension 15, including all pairings up to the five-level change of basis. I could not access these records directly. Neither result is required as a premise of the proof below. [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/10749#issuecomment-8138663848).
 
 **Theorem.** Let $D=12$ or $15$. In any nice error basis as in PC-6343, take any four commuting classes of size $D$ with pairwise intersection exactly the identity. There is no unit vector with uniform squared overlaps in all four eigenbases.
 
@@ -24,7 +28,9 @@ For completeness, let $F$ be the product of these normal prime-power subgroups. 
 
 Now the lifts from different Sylow factors commute exactly since their scalar commutator has order dividing two coprime prime powers. Each factor spans a full matrix algebra of size $d_p$ by nondegeneracy of its bicharacter. Explicitly choose a symplectic basis and rephase its lifts to have order $p$. The commuting clocks have joint eigenspaces permuted regularly by the shifts, giving the usual finite Weyl representation with multiplicity. The other factor acts on the multiplicity space. Since the dimensions multiply to $D$, this gives a single unitary identification with $\mathbb C^3\otimes\mathbb C^b$, $b=4,5$, in which all four eigenbases are products $E_i\otimes F_i$. The $E_i$ form the four qutrit Weyl bases and the $F_i$ are four mutually unbiased stabilizer bases on $b$ levels. No classification of product MUBs is needed.
 
-## 2. What a putative vector implies
+## 2. Independent verification of the product cases
+
+### What a putative vector implies
 
 Suppose $\psi$ were unbiased to all of them. Its first marginal has uniform diagonals in all four qutrit bases, so equals $I_3/3$ by the orthogonal decomposition of traceless matrices into four diagonal spaces of dimension two. Therefore
 $$

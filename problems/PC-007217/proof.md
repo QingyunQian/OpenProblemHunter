@@ -1,4 +1,8 @@
-# Three kinds of lines, two signed windings and a frame parity
+# Three spatial line types and a frame parity invisible to the chiral winding
+
+The crossing theorem below uses transverse sampling of the codimension-three stratum. Loop obstructions apply to changes of beams without assuming that every amplitude homotopy can be physically realized.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9783#issuecomment-8113213734) identified the generic crossing and suggested the transverse matrix description. The proof below gives its smooth reduction, oriented charge balance and persistence.
 
 Fix a laboratory frame and write the real curve as $\mathrm{Re}(a e^{it}+b e^{2it})$, $a=u+iv$, $b=p+iq$. A dynamical spatial symmetry is an orthogonal transformation taking the curve to itself up to a time shift. We also give a test allowing time reversal. Let
 $$
@@ -48,6 +52,20 @@ $$
  (0,\pm1,0),\qquad(0,0,\pm1),\qquad(1,0,\pm1)
 $$
 in the order listed. The frame extends across the first two disks. At the third the normalized transverse second column of a Gram–Schmidt frame rotates once around the fixed first column. Gram–Schmidt and polar frames are homotopic by continuously deforming the positive triangular factor to the identity on full-rank matrices. Thus the planar and linear lines are locally distinguishable even for the same scalar winding. The major-axis phase of the fundamental has the usual half-turn index $m_A/2$ relative to a regular local frame.
+
+## Stable crossings of linear and planar branches
+
+At a nonzero linear fundamental fix a **constant** time shift so $u\ne0$ nearby. Choose a smooth oriented orthonormal frame with first axis $u/|u|$. Write $n=(N_2,N_3)$ and let $M$ have rows $(p_2,p_3)$ and $(q_2,q_3)$. Then $(\Re B,-\Im B)=Mn$. Variation of the perpendicular part of $v$ spans both components of n. Independent changes in $p,q$ span all entries of M. The rank-one locus of M at $n=0$ therefore has codimension three in amplitude space. Rank zero there has codimension six and is generically absent.
+
+Assume a three-dimensional sampling transverse to this codimension-three stratum. Thus $d(n_2,n_3,\det M)$ is invertible at the junction. After fixed row and column permutations take $M_{11}\ne0$, and put
+$$
+ x=M_{11}n_2+M_{12}n_3,\quad y=n_3,\quad z=\det M/M_{11}.
+$$
+With entries and transverse coordinates relabelled after permutation, these are smooth local coordinates by the inverse function theorem. Subtracting $M_{21}/M_{11}$ times row one from row two reduces the zero equation exactly to $x-i z y=0$ in complex notation. The smooth target shear is homotopic to the identity through invertible maps. A target reflection reverses all winding signs together. The linear branch is $x=y=0$, the rank-two planar branch is $x=z=0$ off the crossing, and their distinct tangents lie in the common plane $x=0$. At the crossing itself the full curve is planar, $A\ne0$ and $dB$ has real rank one.
+
+Orient $(x,y,z)$ positively and use the reduced complex sign convention. For the linear branch oriented along $+z$ use disk coordinates $(x,y)$, giving $m_B=-\operatorname{sgn}z$. For the planar branch oriented along $+y$ use $(z,x)$, giving $m_B=\operatorname{sgn}y$. Both signs reverse on continuing a fixed orientation through the crossing. With **outward** orientations on a small sphere the two linear legs each carry $(1,0,-1)$ and the two planar legs each carry $(0,0,+1)$ in the order (frame parity, $m_A,m_B$). This follows from the regular disk computation above. Both integer charges sum to zero and the parity sum is zero modulo two. A reversal of the coordinate orientation changes all integer signs together.
+
+Under a sufficiently small $C^1$ perturbation of the amplitudes, the chosen pivot stays nonzero and the triple $(n_2,n_3,\det M)$ retains a unique transverse zero in a sufficiently small neighborhood. For instance use the original triple as coordinates on a ball and apply the contraction theorem to the displacement from identity on a smaller closed ball. The same reduction there gives the crossing again. This persistence uses the factorization by the real cross product. Perturbations of the scalar $B$ without that structure need not preserve it.
 
 ## Conservation and perturbations
 

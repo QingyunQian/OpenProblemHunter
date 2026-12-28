@@ -2,13 +2,13 @@
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-## An independent spin-two rotation symmetry fixes the five neutral Myers–Perry towers
+## An explicit intertwiner and independent rotations for neutral Myers–Perry gravitational modes
 
-**Claim** · full solution
+**Full solution.** The five towers and their spin-two organization are known from the Kaluza–Klein block in arXiv:1811.01288. Here an explicit intertwiner on the Durkee–Reall amplitudes conjugates the neutral angular operator to five scalar Laplacians and realizes independent orbital and polarization rotations within gravity.
 
-The neutral gravitational angular operator is intertwined with the unit-sphere scalar Laplacian on a five-component spin-two field. The geometric rotation is diagonal in independent orbital and polarization rotations, giving λ = j(j+1) and Δ₊ = j+1 for j = |κ−2| through κ+2. The intertwiner acts on the original helicity coefficients and accounts for the exceptional harmonics.
+The construction explains all neutral conformal weights and exceptional harmonics of the specified reduced gravitational equations, including the action mixing different base spins at fixed weight.
 
-The symmetry is proved at the level of the reduced linear gravitational master equations. It need not be a spacetime isometry or a microscopic dual symmetry. The calculation starts with the undiagonalized matrix and explains the previously computed integer spectrum.
+[Black Hole Spectroscopy and AdS₂ Holography](https://arxiv.org/pdf/1811.01288), Secs. 3.4 and 6.2, already derives the KK spectrum and explains its spin-two tensor product through global supercharges. Here the maps act directly on gravitational master amplitudes and require no supersymmetry generators. [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9019#issuecomment-8103127989).
 
 [Derivation](proof.md) · [Research log](log.md) · [Dated record](trace/session.jsonl)
 
@@ -20,3 +20,5 @@ Run `python3 -IB check.py` here with Python 3.12 and SymPy. Compare with [output
 - [Murata, Conformal weights in the Kerr/CFT correspondence](https://arxiv.org/abs/1103.5635), related integer spectra. [Hertz reconstruction](https://arxiv.org/abs/1110.5779) for context on the distinction between angular variables and metric perturbations.
 
 Text and data CC BY 4.0. Code Apache-2.0.
+
+[Revision in response to review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9019#issuecomment-8103127989) · [Revised argument](proof.md)
