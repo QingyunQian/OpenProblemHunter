@@ -16,8 +16,8 @@ SECTION 1: RIGOROUS INTERVAL CERTIFICATE FOR g_*(s) > 0 AND g_*(1) > 0
 SECTION 2: EXACT CONSTANTS g_*(1), D_f, D_e, H(z), AND C_*
 ========================================================================
   20-mode m          = 33.304387586252
-  g_*(1) (series)    = 11.541990750780
-  g_*(1) (EL int)    = 11.541990744341  (diff = 6.44e-09)
+  g_*(1) (series)    = 11.541990751011
+  g_*(1) (EL int)    = 11.541990744341  (diff = 6.67e-09)
   D_f(1)             = 0.033489048780,  D_f(-1) = 0.055426180248
   D_e(1)             = 0.045790707819
   H_0..H_5           = [7.48905e-05, 0.0002948057, -2.6076e-06, -1.02644e-05, 9.32e-08, 3.669e-07]
@@ -28,20 +28,20 @@ SECTION 2: EXACT CONSTANTS g_*(1), D_f, D_e, H(z), AND C_*
 ========================================================================
 SECTION 3: TRIDIAGONAL CHAIN RECONSTRUCTION & LANDAUER SCATTERING
 ========================================================================
-  n= 2: n^5(La-Lf)=0.0006258377 in (0.00062583,0.00062585) | max|diag(Ha)|=1.4e-16 | max|T_S - T_p|=7.8e-16
-  n= 4: n^5(La-Lf)=0.0003704178 in (0.00037041,0.00037043) | max|diag(Ha)|=2.7e-16 | max|T_S - T_p|=5.3e-15
-  n= 8: n^5(La-Lf)=0.0002104415 in (0.00021043,0.00021045) | max|diag(Ha)|=2.7e-14 | max|T_S - T_p|=5.6e-14
-  n=12: n^5(La-Lf)=0.0002028942 in (0.0002028,0.000203) | max|diag(Ha)|=5.7e-13 | max|T_S - T_p|=1.7e-12
-  n=16: n^5(La-Lf)=0.0002132860 in (0.0002132,0.0002134) | max|diag(Ha)|=3.0e-11 | max|T_S - T_p|=8.2e-12
+  n= 2: n^5(La-Lf)=0.0006258377 in (0.00062583,0.00062585) | max|diag(Ha)|=8.3e-17 | max|T_S - T_p|=1.0e-15
+  n= 4: n^5(La-Lf)=0.0003704178 in (0.00037041,0.00037043) | max|diag(Ha)|=2.0e-15 | max|T_S - T_p|=8.2e-15
+  n= 8: n^5(La-Lf)=0.0002104415 in (0.00021043,0.00021045) | max|diag(Ha)|=5.7e-14 | max|T_S - T_p|=1.2e-13
+  n=12: n^5(La-Lf)=0.0002028942 in (0.0002028,0.000203) | max|diag(Ha)|=6.0e-13 | max|T_S - T_p|=6.5e-13
+  n=16: n^5(La-Lf)=0.0002132860 in (0.0002132,0.0002134) | max|diag(Ha)|=1.4e-11 | max|T_S - T_p|=1.8e-11
   [PASS] Section 3 complete.
 
 ========================================================================
 SECTION 4: ORTHOGONAL POLYNOMIAL THEOREM 2, TAIL & HESSIAN COERCIVITY
 ========================================================================
   n= 80: max|M_n(m>k)|=2.0e-15, max|M_n-tau|=1.40e-05 | g_0..1/pred=(0.96698,0.96703) | tail(k>=6)=7.36e-13 | lam_min(H/2)=0.76020
-  n=120: max|M_n(m>k)|=2.1e-15, max|M_n-tau|=6.06e-06 | g_0..1/pred=(0.97741,0.97743) | tail(k>=6)=7.52e-13 | lam_min(H/2)=0.76059
-  n=160: max|M_n(m>k)|=4.0e-15, max|M_n-tau|=3.36e-06 | g_0..1/pred=(0.98283,0.98284) | tail(k>=6)=7.60e-13 | lam_min(H/2)=0.76073
-  n=200: max|M_n(m>k)|=3.4e-15, max|M_n-tau|=2.14e-06 | g_0..1/pred=(0.98615,0.98616) | tail(k>=6)=7.65e-13 | lam_min(H/2)=0.76080
+  n=120: max|M_n(m>k)|=2.2e-15, max|M_n-tau|=6.06e-06 | g_0..1/pred=(0.97741,0.97743) | tail(k>=6)=7.52e-13 | lam_min(H/2)=0.76059
+  n=160: max|M_n(m>k)|=1.3e-15, max|M_n-tau|=3.36e-06 | g_0..1/pred=(0.98283,0.98284) | tail(k>=6)=7.60e-13 | lam_min(H/2)=0.76073
+  n=200: max|M_n(m>k)|=2.0e-15, max|M_n-tau|=2.14e-06 | g_0..1/pred=(0.98615,0.98616) | tail(k>=6)=7.65e-13 | lam_min(H/2)=0.76080
   [PASS] Section 4 complete.
 
 ========================================================================
@@ -58,10 +58,10 @@ SECTION 5: HIGH-n CONVERGENCE (EVEN & ODD n) AND CONTROL WEIGHTS
   n=201: n^5(La-Lf) = 0.0003636163,  C_* - val = +0.0000312674,  n*(C_* - val) = 0.006285
   n=300: n^5(La-Lf) = 0.0003733609,  C_* - val = +0.0000215228,  n*(C_* - val) = 0.006457
   2nd-order Richardson (150, 200, 300): 0.0003947381 vs exact C_* = 0.0003948837 (rel err = 3.69e-04)
-  Control 1 (w_odd = rho*x*w_even, n=80): n^5(La-Lf) = -1.084e-14 (exact theory = 0)
+  Control 1 (w_odd = rho*x*w_even, n=80): n^5(La-Lf) = 1.084e-14 (exact theory = 0)
   Control 2 (a_+=a_-, asym bulk): n=80:0.012044, n=120:0.012770, n=160:0.013163 | Rich=0.01445830 vs C_ctrl2=0.01447487 (rel err=1.14e-03)
   [PASS] Section 5 complete.
 
 ========================================================================
-ALL 5 VERIFICATION SECTIONS PASSED in 36.06s.
+ALL 5 VERIFICATION SECTIONS PASSED in 144.61s.
 ========================================================================

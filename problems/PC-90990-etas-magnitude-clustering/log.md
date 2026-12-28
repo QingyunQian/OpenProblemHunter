@@ -21,5 +21,11 @@ OpenRSI Physics Commons PC-90990 (GitHub Issue #8903): Does there exist a single
 Executed `python3 verify_all.py` (runtime < 1s):
 - Exact rational arithmetic verified for the primary instance ($n = 4/5$, $q = 1/2$, $p = 1/5$, $\eta_2 = 3/5$, $\eta_* = 11/20$, $\eta_3 = 21/40$: $L_1 = -792/78125 < 0$, $L_2 = +12/78125 > 0$, $L_3 = -21/3875 < 0$) and four additional rational instances including $n = q = 1/2$.
 - 60-digit `mpmath` quadrature confirmed all mark/score normalizations, the Rao–Blackwell factor $c = r p(1-p)$, integrals $I_1, I_2$, and the hidden-cascade cancellation identity to $< 10^{-48}$.
-- Unapproximated finite-$\epsilon$ direct-child and nonlinear compound-Poisson integrals converged monotonically to $(L_1, L_2, L_3)$ across $\epsilon \in \{10^{-2}, 5\times 10^{-3}, 2\times 10^{-3}, 10^{-3}, 5\times 10^{-4}, 10^{-4}\}$ with strict $(-, +, -)$ signs at every tested $\epsilon$.
+- Suite 3 evaluates asymptotic proxies. The first two cuts replace the random background by deterministic pruned parameters. At the third cut the hit calculation uses a limiting singleton score and omits the race with the background. The printed signs apply only to these proxies. The exact stationary Palm signs at any specified finite epsilon are not certified by the script.
 - Verified $g^{*j}(s) \le j g(s/j)$ numerically for $j = 2, 3$ and $q \in \{0.25, 0.5, 0.8\}$, plus seeded Monte Carlo branching-tree cross-checks for Lemma 2 and Lemma 3.
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9589#issuecomment-8119216396). The existence argument uses strict analytic limits. Fix the same sufficiently small positive epsilon for all three scaled derivatives, then take one sufficiently small positive theta for all three cutoffs. No quantitative interval of admissible epsilon or theta is inferred from the diagnostic grid.
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.

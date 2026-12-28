@@ -1,6 +1,10 @@
-# Complete Proof of PC-90993: Global Optimality of the 1D Stripe at the Transverse Instability Threshold
+# Global stripe optimality at the transverse threshold with a weighted endpoint argument
 
-**Problem:** Physics Commons **PC-90993** (GitHub Issue `#8937`: *"Does a stripe optimize tracer dispersion all the way to its transverse instability?"*).  
+The linked file is a retrospective summary. No fuller publishable export of the discovery session is present in the materials available for this revision. The verification output records a reproducibility check only.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9868#issuecomment-8114310429) identifies the failed smoothing step at a cone tip and the need to control zero slope.
+
+**Problem:** Physics Commons **PC-90993** (GitHub Issue `#8937`: *"Does a stripe optimize tracer dispersion all the way to its transverse instability?"*).
 **Answer:** **YES.** For every elliptic parameter $m \in (0, 1)$, the 1D stripe $U_*(x) = (\operatorname{dn}^2(x \mid m) - R(m))/\sqrt{S(m)}$ is a global maximizer at the exact transverse instability threshold $c = c_*(m)$, i.e., $c_{\mathrm{g}}(m) = c_*(m)$ for all $m \in (0, 1)$.
 
 ---
@@ -47,7 +51,7 @@ The proof is completely self-contained and proceeds in four modular stages:
 
 ## 2. Exact 2D-to-1D $y$-RMS Reduction
 
-By density of smooth strictly positive functions in $H^1_{\mathrm{per}}(\mathbb{T}_{2K} \times \mathbb{T}_{2\pi})$ (replacing $f$ by $\sqrt{f^2 + \varepsilon^2}$ and letting $\varepsilon \downarrow 0$ does not increase $\langle f_x^2 + c_* f_y^2 \rangle$ and preserves all moments in the limit), it suffices to prove (M) for every smooth strictly positive periodic function $f > 0$.
+First approximate a real periodic $f$ by smooth real periodic functions in $H^1$, hence in $L^4$ by the two-dimensional Sobolev embedding. For each smooth approximant $u$ use $\sqrt{u^2+\varepsilon^2}$. Its Dirichlet terms do not exceed those of $u$ and the relevant moments converge as $\varepsilon\downarrow0$. It therefore suffices to prove (M) for smooth strictly positive functions.
 
 Define the $y$-RMS profile $g \in C^\infty_{\mathrm{per}}(\mathbb{T}_{2K})$ and normalized angular profile $u \in C^\infty_{\mathrm{per}}(\mathbb{T}_{2K} \times \mathbb{T}_{2\pi})$ by
 $$
@@ -260,7 +264,7 @@ $$
 $$
 \Lambda_{1\mathrm{D}}(c) := \sup_{(g, v) \in \mathcal{A}} \left[ 2\sqrt{S}\sqrt{B_1(g) + 4\langle g^4 v^2 \rangle_x} - \langle g_x^2 + g^2(v_x^2 + c v^2) \rangle_x \right]
 $$
-over $\mathcal{A} := \{(g, v) \in H^1_{\mathrm{per}}(\mathbb{T}_{2K}) \times H^1_{\mathrm{per}}(\mathbb{T}_{2K}) : \langle g^2 \rangle_x = 1\}$ (equivalently, $\Lambda_{1\mathrm{D}}(c) \le \lambda$ iff (1D-M) holds with $c_*$ replaced by $c$). Clearly $\Lambda_{1\mathrm{D}}(c)$ is nonincreasing and continuous in $c$, with $\Lambda_{1\mathrm{D}}(c) \ge \lambda(m)$ (attained at $(g, v) = (d/\sqrt{R}, 0)$). Moreover, for $c$ sufficiently large, $\Lambda_{1\mathrm{D}}(c) = \lambda(m)$: setting $g = \hat{g}\|g\|_\infty$, the $k=1$ Rayleigh ratio satisfies $\mu_1(g) \le \frac{4}{c}\|g\|_\infty^2$, so for $c > 4$ we have $\frac{4}{c} < 1$, and the exact proof of Theorem 2B gives $\Lambda_{1\mathrm{D}}(c) = \lambda(m)$ for all $c > 4$!
+over $\mathcal{A} := \{(g, v) \in H^1_{\mathrm{per}}(\mathbb{T}_{2K}) \times H^1_{\mathrm{per}}(\mathbb{T}_{2K}) : \langle g^2 \rangle_x = 1\}$ (equivalently, $\Lambda_{1\mathrm{D}}(c) \le \lambda$ iff (1D-M) holds with $c_*$ replaced by $c$). The supremum is nonincreasing in $c$ and the set where it is at most $\lambda$ is closed relative to $c>0$ by intersection of the closed constraints for individual pairs, with $\Lambda_{1\mathrm{D}}(c) \ge \lambda(m)$ (attained at $(g, v) = (d/\sqrt{R}, 0)$). Moreover, for $c$ sufficiently large, $\Lambda_{1\mathrm{D}}(c) = \lambda(m)$: setting $g = \hat{g}\|g\|_\infty$, the $k=1$ Rayleigh ratio satisfies $\mu_1(g) \le \frac{4}{c}\|g\|_\infty^2$, so for $c > 4$ we have $\frac{4}{c} < 1$, and the exact proof of Theorem 2B gives $\Lambda_{1\mathrm{D}}(c) = \lambda(m)$ for all $c > 4$!
 
 Thus the global 1D threshold $c_{\mathrm{g}}^{(1\mathrm{D})} := \inf\{c > 0 : \Lambda_{1\mathrm{D}}(c) = \lambda(m)\}$ satisfies $c_*(m) \le c_{\mathrm{g}}^{(1\mathrm{D})} \le 4$. Suppose for contradiction that
 $$
@@ -277,30 +281,66 @@ where $v_j \not\equiv 0$ by Theorem 2A ($A_1(g_j) \ge 2\sqrt{S B_1(g_j)}$). Sinc
 $$
 \int_{\{g \le \varepsilon\}} g_j^4 v_j^2\,dx \;\le\; \frac{4\varepsilon^2}{c_j} \int_{\{g \le \varepsilon\}} c_j g_j^2 v_j^2\,dx \;\le\; \frac{8\varepsilon^2 K E_j}{c_j} = O(\varepsilon^2),
 $$
-so zero $L^4$ mass escapes into $\{g = 0\}$. On every compact subset of $\{g > 0\}$, $v_j$ is uniformly bounded in $H^1_{\mathrm{loc}}$ and converges strongly in $L^\infty_{\mathrm{loc}}$ to $v \ge 0$. Hence $\langle g_j^4 v_j^2 \rangle_x \to \langle g^4 v^2 \rangle_x$, $B_1(g) + 4\langle g^4 v^2 \rangle_x = S$, and by weak lower semicontinuity $A_1(g) + \langle g^2(v_x^2 + c v^2) \rangle_x \le 2 S$, with equality since $\Lambda_{1\mathrm{D}}(c) = \lambda$.
+so zero $L^4$ mass escapes into $\{g = 0\}$. On every compact subset of $\{g > 0\}$, $v_j$ is uniformly bounded in $H^1_{\mathrm{loc}}$ and converges strongly in $L^\infty_{\mathrm{loc}}$ to $v \ge 0$. Hence $\langle g_j^4 v_j^2 \rangle_x \to \langle g^4 v^2 \rangle_x$, $B_1(g) + 4\langle g^4 v^2 \rangle_x = S$, and by weak lower semicontinuity $A_1(g) + \langle g^2(v_x^2 + c v^2) \rangle_x \le 2 S$, with equality justified by the following extension.
 
-Could $v \equiv 0$? If $v \equiv 0$, then $B_1(g) = S$ and $A_1(g) = 2 S$, so $g$ achieves equality in Theorem 2A and hence $g(x) = \operatorname{dn}(x - x_0 \mid m)$ (up to translation). For $j$ large, $g_j \to d$ uniformly, and the 1D Lamé operator $-\partial_x^2 + \omega - 6 d^2$ has lowest periodic eigenvalue $-c_*(m)$ (with eigenfunction $\psi_0 = d^2 - \frac{\omega - \sqrt{1-m+m^2}}{3}$). Since $c > c_*(m)$, for $(g_j, v_j)$ close to $(d, 0)$ the second variation of $A_1(g) + \langle g^2(v_x^2 + c_j v^2) \rangle_x - 2\sqrt{S}\sqrt{B_1(g) + 4\langle g^4 v^2 \rangle_x}$ is strictly positive definite modulo $x$-translation (coercive in $\|(g_j - d, g_j v_j)\|_{H^1}^2$ because $c_j > c_* + \delta$ gives a uniform spectral gap $c_j - c_* > 0$ on the $v$-sector, while $d$ is a nondegenerate minimizer of the 1D functional modulo translation). This contradicts $A_1(g_j) + E_j < 2 S$ for large $j$. Thus $v \not\equiv 0$, and on every component of $\{g > 0\}$, $(g, v)$ is a smooth positive solution of the Euler–Lagrange system
+**Extension to pairs with finite weighted energy.** Put $O=\{g>0\}$. Here $g$ is nonnegative, periodic and in $H^1$, and $v$ is only in $H^1_{\rm loc}(O)$, with $\int_O g^2(v'^2+v^2)<\infty$. Define the weighted integrands involving $v$ to be zero off $O$. No agreement of traces of $v$ on opposite sides of a zero is imposed. At the threshold, the inequality for ordinary periodic pairs passes to this class. Indeed first truncate $v$ to $[-M,M]$. Then multiply the truncation by $\chi(g/\epsilon)$ with $\chi=0$ up to 1, $\chi=1$ from 2 on and bounded derivative, extending by zero. This is in ordinary periodic $H^1$ because its support is compactly contained in $O$. For fixed $M$ the squared weighted norm of the extra derivative term is at most
+$$4 M^2 \|\chi'\|_\infty^2\int_{\{\epsilon<g<2\epsilon\}}|g'|^2\longrightarrow 0.$$
+Dominated convergence for the other terms, then $M\to\infty$, proves the extension. The compactness bound above therefore gives equality for the limit. Write
 $$
--(g^2 v_x)_x + c g^2 v = 4 g^4 v, \tag{EL1}
+ D=B_1(g)+4\langle g^4v^2\rangle_x,\quad
+ \mathcal I=A_1(g)+\langle g^2(v'^2+c v^2)\rangle_x-2\sqrt S\sqrt D .
 $$
-$$
--g_{xx} + (\tilde\omega + v_x^2 + c v^2) g = 2(1 + 4 v^2) g^3, \tag{EL2}
-$$
-where $N := \langle g^2 \rangle_x$ and $\tilde\omega := \lambda + 2 N$.
+Our limit has $D=S>0$ and minimizes $\mathcal I$ with value zero in this class. At this point the differential of the square-root term is exactly $dD$.
 
-We rule out any zero of $g$ as follows. Suppose $g(a) = 0$ at an endpoint of a connected component $(a, b)$ of $\{g > 0\}$.
-- If $g_x(a^+) = 0$: note that on $(a, b)$, the conserved Hamiltonian
-  $$
-  2 H := g_x^2 + g^2 v_x^2 - \tilde\omega g^2 - c g^2 v^2 + g^4(1 + 4 v^2) \tag{H}
-  $$
-  is constant. Moreover $g^2 v_x$ is bounded near $a^+$ (since $\int_a^b g^2(4g^2 - c)v\,dx$ is finite), and integrating (EL1) shows that if $g_x(a^+) = 0$ and $g(a) = 0$, then $g \ge 0$ near $a^+$ cannot vanish to order $\ge 2$ without $(g, g_x)$ vanishing identically: specifically, from $g^2(c - 4g^2)v^2 \ge 0$ near $a^+$ and $g_x^2 + g^2 v_x^2 = 2H + O(g^2) + g^2(c - 4g^2)v^2$, if $2H > 0$ then $g_x^2 + g^2 v_x^2$ stays bounded below, while if $2H \le 0$ then at any small $x$ where $g$ is small, $g_x^2 \le g^2(\tilde\omega + c v^2)$ and (EL1) yields $(g^2 v_x)_x = g^2(c - 4g^2) v > 0$ near $a^+$, forcing $g^2 v^2$ bounded and $g_x(x) = O(g(x))$ (so $g(x) \equiv 0$ by Grönwall's inequality!).
-- If $g_x(a^+) > 0$ (a corner where $g$ hits $0$ transversely): for small $\varepsilon > 0$, define the smoothed competitor $(\tilde g, \tilde v)$ by setting $\tilde g := \max(g, \varepsilon)$ and freezing $\tilde v$ constant on each component of $\{g < \varepsilon\}$ (keeping $\tilde v$ continuous across $\{g = \varepsilon\}$). Then:
-  - Kinetic energy $\langle \tilde g_x^2 \rangle_x$ drops by $\int_{\{g < \varepsilon\}} g_x^2\,dx \ge c_0 \varepsilon$ (since $g_x(a^+) > 0$ and the set $\{g < \varepsilon\}$ has measure $\Theta(\varepsilon)$!);
-  - Transverse energy $\langle \tilde g^2(\tilde v_x^2 + c\tilde v^2) \rangle_x$ changes by at most $O(\varepsilon^2 \int_{\{g < \varepsilon\}} v^2) = o(\varepsilon)$ (using $g^2 v^2 \in L^1$ and freezing $\tilde v_x = 0$ on $\{g < \varepsilon\}$!);
-  - Potential terms $\lambda\langle \tilde g^2 \rangle_x$, $B_1(\tilde g)$, and $\langle \tilde g^4 \tilde v^2 \rangle_x$ change by at most $O(\varepsilon^3)$ (since $g \le \varepsilon$ on a set of measure $O(\varepsilon)$ gives $\int (\tilde g^2 - g^2) = O(\varepsilon^3)$!).
-  Hence the total objective decreases by $-c_0 \varepsilon + o(\varepsilon) < 0$ for small $\varepsilon > 0$, contradicting global optimality at $\Lambda = \lambda$!
+**The angular variable is nonzero on at least one component.** Otherwise $B_1(g)=S$ and $A_1(g)=2S$. The normalization and equality case of Theorem 2A give $g=d$ after translation. One need not assume nondegeneracy in the radial variable. In fact for any $w$,
+$$
+ \langle d^2(w'^2+(c-4d^2)w^2)\rangle_x
+ =\langle |(dw)'|^2+(\omega+c-6d^2)(dw)^2\rangle_x .
+$$
+The positive periodic eigenfunction $\psi_0=d^2-(\omega-\sqrt{1-m+m^2})/3$ of $-\partial_x^2+\omega-6d^2$ has eigenvalue $-c_*$ by substitution using $d''=\omega d-2d^3$, $d'^2=(1-d^2)(d^2-h)$. Positivity follows from $d^2\ge h$ and $\sqrt{1-m+m^2}>2m-1$. Dividing $dw$ by $\psi_0$ and integrating by parts gives the lower bound $(c-c_*)\|dw\|_2^2$ in normalized norms. Together with the positive derivative coefficient and bounded potential this controls $\|w\|_{H^1}^2$ by a positive multiple. Consequently for all large $j$ the quadratic form
+$$
+ \left\langle g_j^2(w'^2+c_j w^2)-4\sqrt{S/B_1(g_j)}\,g_j^4 w^2\right\rangle_x
+$$
+is nonnegative by uniform convergence of all coefficients. Concavity of the square root at $B_1(g_j)>0$ bounds $\mathcal I(g_j,v_j)$ at $c_j$ below by $A_1(g_j)-2\sqrt{S B_1(g_j)}$ plus this form at $v_j$. This contradicts the strict violation. The same identity with $w=\psi_0/d$ and a small angular amplitude at $g=d$ justifies the lower threshold $c_{\rm g}^{(1\mathrm D)}\ge c_*$ used above.
 
-Therefore $g > 0$ everywhere on $\mathbb{T}_{2K}$. By standard elliptic bootstrapping on (EL1)–(EL2), $(g, v) \in C^\infty_{\mathrm{per}}(\mathbb{T}_{2K})$, and since $v \ge 0$, $v \not\equiv 0$ satisfies $-(g^2 v_x)_x + c g^2 v = 4 g^4 v \ge 0$, the strong maximum principle gives $v > 0$ everywhere on $\mathbb{T}_{2K}$.
+**Euler equations and a single Hamiltonian.** On each component of $O$, compactly supported variations of $g,v$ give
+$$
+ -(g^2v')'+c g^2v=4g^4v,\tag{EL1}
+$$
+$$
+ -g''+(\tilde\omega+v'^2+c v^2)g=2(1+4v^2)g^3,\tag{EL2}
+$$
+where $N=\langle g^2\rangle_x$ and $\tilde\omega=\lambda+2N>0$. Indeed $\lambda>0$ follows by averaging $\sin^2\theta$ against the strictly increasing weight $(1-m\sin^2\theta)^{-1/2}$ on $[0,\pi/2]$, giving a mean strictly above $1/2$. Locally $g$ is bounded below, so (EL1) gives continuous $v'$ and then (EL2) and bootstrapping give smoothness. The nonnegative $v$ is either positive or identically zero on each component, by uniqueness in (EL1).
+
+At this stage the Hamiltonian must be shown to have the **same** value on all components. For a smooth periodic $\eta$ change coordinates to $y=x+t\eta(x)$ and transport both values unchanged to $y$. This is admissible in the extended class for sufficiently small $|t|$. The derivative energy in $x$ gains the factor $(1+t\eta')^{-1}$ and each potential integral gains $1+t\eta'$. Differentiating at zero, including $d(N^2)=2N\,dN$, yields
+$$
+ 0=-\int_0^{2K}\eta'(x)\big[g'^2+g^2v'^2-\tilde\omega g^2-c g^2v^2+g^4(1+4v^2)\big]\,dx .
+$$
+All terms are integrable. Hence the bracket equals a common constant $2H$ almost everywhere on the circle, and pointwise on $O$:
+$$
+ 2H=g'^2+g^2v'^2-\tilde\omega g^2-c g^2v^2+g^4(1+4v^2).\tag{H}
+$$
+
+**Endpoint estimates allowing unrelated angular traces.** Suppose $O$ is proper and $(a,b)$ is any of its components, lifting the circle at a zero. For $p=g^2v'$ we have $p'=g^2(c-4g^2)v\in L^1(a,b)$ by the weighted energy. Its finite trace at $a$ is zero, since a nonzero trace would force $\int p^2/g^2=\infty$ by $g(x)^2\le (x-a)\int_a^x|g'|^2$. Near $a$, $p'\ge0$, hence $p\ge0$ and $v$ is increasing in the weak sense. In particular $0\le v(x)\le v(x_0)$ for $a<x<x_0$ sufficiently close to $a$, giving a finite trace. Also
+$$
+ g''=g\,[\tilde\omega-2g^2+v'^2+(c-8g^2)v^2]\ge0
+$$
+there. Convexity with $g(a)=0$ gives $g'>0$ and $g$ increasing to the right. Integrating $p'$ and using this monotonicity,
+$$
+ 0\le v'(x)=\frac{1}{g(x)^2}\int_a^x g(s)^2(c-4g(s)^2)v(s)\,ds
+ \le c\,v(x_0)(x-a).
+$$
+It follows that $0\le g''\le Cg$ near $a$. In particular $g'$ has a finite right trace. If it were zero, integration twice would give $\sup_{[a,a+\delta]}g\le(C\delta^2/2)\sup_{[a,a+\delta]}g$, impossible for small positive $\delta$. The reflected estimates hold at $b$. Thus every component has positive inward slopes and $2H=g'(a+)^2>0$. We have not joined the two angular traces at any zero.
+
+**Excluding components with endpoints.** First use the algebra of Steps 5.2–5.3 below. It remains valid before positivity is known. Indeed multiplying (EL1) by $v$ and (EL2) by $g$ and integrating on each component produces vanishing endpoint terms $pv$ and $g'g$ by the estimates just proved. All resulting volume integrals sum absolutely by finite weighted energy and bounded $g$, and $g'=0$ almost everywhere on the zero set. The scalar fixed-mass lemma in Step 5.2 only requires $g\in H^1$. Consequently $N\le R$ and $\Gamma>0$ as computed there. By definition,
+$$ (c-3\tilde\omega)(c+\tilde\omega)=6\Gamma+24H>0. $$
+In particular $A=(c-3\tilde\omega)/6>0$. Choose a component on which $v>0$. The identity (W) of Step 5.3 holds on **this one interval**. To see this integrate the displayed derivation there over compact truncations. The only boundary terms are $Qz$ and a multiple of $p v^3$, where
+$$
+ Q=(A+g^2)g v'-(g^2-A)g'v,\qquad z=\frac{gv}{A+g^2}.
+$$
+At each endpoint $Q$ is bounded, $z\to0$ and $pv^3\to0$. The integrands extend boundedly from the interior, since $g',v,v'$ are bounded and $A>0$. This proves the interval version. The polynomial choice of Step 5.4 makes its integrand strictly positive throughout the interior, a contradiction.
+
+Hence $O$ is the full circle, and both $g$ and $v$ are smooth and strictly positive. The following steps give the algebra invoked above and handle the remaining positive periodic case.
 
 ### Step 5.2: Self-Contained Proof of $N \le R(m)$
 
@@ -353,7 +393,7 @@ Substituting $\tilde\omega = \lambda + 2N$ and $24 H = 12(2H)$ produces an **exa
 $$
 6\Gamma = \underbrace{6\Gamma_{\mathrm{stripe}}}_{=\,0} + (c - c_*)(c + c_* - 2\tilde\omega) + (4 c_* - 12\lambda)(R - N) + 24 c N_v.
 $$
-Every term on the right is strictly positive:
+The terms after the zero stripe term are nonnegative, with strict positivity in the first and last:
 - $c > c_* > 2\omega \ge 2\tilde\omega$, so $(c - c_*)(c + c_* - 2\tilde\omega) > 0$;
 - Using $R > 1 - m$ (Section 4, fact 1), $c_* - 3\lambda = 6 R - 4 + 2m + 2\sqrt{1 - m + m^2} > 2(\sqrt{1 - m + m^2} - (2m - 1)) > 0$ (since $(1 - m + m^2) - (2m - 1)^2 = 3m(1 - m) > 0$), and $R - N \ge 0$ by Lemma 5.1;
 - $24 c N_v > 0$.
@@ -395,7 +435,7 @@ $$
 \tilde K = \sqrt{\tilde\omega}\,K(m) \;\le\; \sqrt{2 - m}\,K(m) \;<\; \sqrt{2 - \tilde m(\tilde c)}\,K(\tilde m(\tilde c)) =: K_{\max}(\tilde c).
 $$
 
-**2. Parameterization of $2\tilde H$ and 4-line zero-bump-counting global bound.** Integrating (EL1) over $\mathbb{T}_{2\tilde K}$ gives $\int_0^{2\tilde K} g^2(4g^2 - \tilde c) v\,dx = 0$, so $g$ crosses $g_c := \sqrt{\tilde c}/2$. Evaluating (H) at a point where $g = g_c$ gives $2\tilde H > H_{\min}(\tilde c) := g_c^4 - g_c^2 = \frac{\tilde c^2}{16} - \frac{\tilde c}{4}$, while $\tilde\Gamma > 0$ gives $2\tilde H < H_{\max}(\tilde c) := \frac{\tilde c^2 - 2\tilde c - 3}{12}$. Thus
+**2. Parameterization of $2\tilde H$ and 4-line zero-bump-counting global bound.** Integrating (EL1) over $\mathbb{T}_{2\tilde K}$ gives $\int_0^{2\tilde K} g^2(4g^2 - \tilde c) v\,dx = 0$, so $g$ crosses $g_c := \sqrt{\tilde c}/2$ unless it is identically that constant. The constant would give constant $v$ by (EL1) and $1-\tilde c/2-\tilde c v^2=0$ by (EL2), impossible for $\tilde c>2$. At a crossing the two derivatives cannot vanish together, since uniqueness and time reversal would then give reflection symmetry and preclude a sign change. Evaluating (H) at a point where $g = g_c$ gives $2\tilde H > H_{\min}(\tilde c) := g_c^4 - g_c^2 = \frac{\tilde c^2}{16} - \frac{\tilde c}{4}$, while $\tilde\Gamma > 0$ gives $2\tilde H < H_{\max}(\tilde c) := \frac{\tilde c^2 - 2\tilde c - 3}{12}$. Thus
 $$
 2\tilde H = H_{\min}(\tilde c) + \tau\big(H_{\max}(\tilde c) - H_{\min}(\tilde c)\big), \qquad \tau \in (0, 1),
 $$

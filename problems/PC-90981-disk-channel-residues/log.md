@@ -17,3 +17,9 @@
 ## 4. Verification
 - Cross-checked the linearized 2D/3D transfer-operator traces against independent exact nonlinear Euclidean continuum Monte Carlo integrals at $p = 10^6$ for $N = 6$ (Bulk) and $N = 8$ (Motif A and Motif B), verifying agreement within $< 0.5\%$ coupled difference and exact $p^{-2N}$ scaling.
 - Ran `python3 verify_all.py`: all 7 independent verification suites passed in ~3.5s, yielding $\lambda_{\mathrm{bulk}} \approx 8225.8$, $|\lambda_2/\lambda_{\mathrm{bulk}}| \approx 0.8046$, $c_A \approx 15.12$, $c_B \approx 14.61$, and $c = (c_A + c_B)/3 \approx 9.91$.
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9468#issuecomment-8110810209). I retained the two residue limits. In Lemma 6.1 I inserted exact bulk returns on both sides before taking the limit. Equation (3.7) gives an integrable envelope for the three necessary open words. Here $m_0=\max(8,\lceil 32/c_Q\rceil)$ counts individual steps. The double resolvent in the lower right block gives bounds $O(e^{9p})$ in (6.4) and $O(e^{11p}\rho_1^N\Lambda(p)^N)$ in (7.1).
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.

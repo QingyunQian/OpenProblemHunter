@@ -36,3 +36,9 @@ $$
 
 6. **Final verification.**
    - Executed `verify_all.py` end-to-end: all 5 parts (SymPy exact algebra, rational & `mpmath.iv` Circle Lemma, pure-analytic Theorem 2 identity checks, analytic + `mpmath.iv` Case 2 rigidity, and 3,600 randomized stress tests) passed in ~10 s with zero errors.
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9868#issuecomment-8114310429). The revised Step 5.1 gives the finite-energy extension, excludes a purely radial limit by a spectral gap, and treats all zeros without any bound on angular jumps. The algebra and interval checks in the other steps are retained.
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.

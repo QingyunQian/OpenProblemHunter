@@ -4,10 +4,10 @@ Checks:
 1. Exact rational arithmetic for Theorem 1 (explicit instance and general family).
 2. 60-digit mpmath verification of mark/score integrals, Rao-Blackwell factor,
    exact integrals I_1, I_2, and the exact hidden-cascade cancellation identity.
-3. Finite-epsilon semi-analytic convergence of the unapproximated direct-child
-   integrals at d_1 = 0 and d_2 = alpha_2/eps to L_1 < 0 and L_2 > 0.
-4. Finite-epsilon nonlinear compound-Poisson fixed-point verification and
-   first-passage integral convergence at d_3 = alpha_3/eps to L_3 < 0.
+3. Asymptotic proxies at six epsilon values. At d1 and d2 the pruned
+   background is deterministic. At d3 the score uses the limiting singleton
+   approximation without a race against the background. No exact Palm signs
+   at prescribed positive epsilon are tested.
 5. Independent numerical verification of the convolution density bound
    g^{*j}(s) <= j * g(s/j) and pruned cluster second-moment identity.
 6. Seeded stochastic branching-tree cross-checks of Lemma 2 (pruned background
@@ -113,8 +113,9 @@ def check_mpmath_identities():
     print("  PASS: All 60-digit analytic integrals and exact cancellation identities verified (< 1e-48).")
 
 
-def check_finite_eps_convergence():
-    print("\n=== 3. Finite-Epsilon Unapproximated Integral Convergence (d1, d2, d3) ===")
+def check_asymptotic_proxies():
+    print("\n=== 3. Asymptotic proxies only (d1, d2, d3). No exact finite-epsilon signs ===")
+    print("Deterministic pruned background for d1/d2. Limiting singleton score and no background race for d3.")
     n, q, p = 0.8, 0.5, 0.2
     e2, es, e3 = 0.60, 0.55, 0.525
     a2, a_s, a3 = -math.log(e2), -math.log(es), -math.log(e3)
@@ -170,7 +171,7 @@ def check_finite_eps_convergence():
         return (1.0 - n) * lam_c * total
 
     def eval_d3_cut(eps):
-        # Solve exact scalar compound-Poisson fixed point A_q = 1 + r3^{-1} int_0^{d3} e^{-w}(1-exp(-r3 k(w) A_q)) dw
+        # Numerically approximate the isolated-tree compound-Poisson fixed point A_q = 1 + r3^{-1} int_0^{d3} e^{-w}(1-exp(-r3 k(w) A_q)) dw
         d3 = a3 / eps
         Aq_lin = 1.0 / (1.0 - n * (1.0 - e3))
         Aq = Aq_lin
@@ -182,8 +183,8 @@ def check_finite_eps_convergence():
                 return math.exp(s) * (-math.expm1(-lam))
             val, _ = quad(g_s, 0.0, d3, epsabs=1e-12, epsrel=1e-10, limit=200)
             Aq = 1.0 + val
-        # Evaluate unapproximated saturated integral for d3 using exact compound-Poisson hitting prob
-        # P(U < inf | x) = 1 - exp(-r3 * k(x) * Aq) and exact first-passage mean score ratio M(x)/N(x) - H_sing
+        # Use the isolated-tree hit probability in a proxy with no background competitor
+        # P(U < inf | x) = 1 - exp(-r3 * k(x) * Aq) and the limiting singleton correction to the ratio M(x)/N(x) - H_sing
         H_sing = -n * e3 * (1.0 - e3)
         u_sat = math.log(1.0 / (n * eps * e3 * Aq)) / (1.0 - eps)
 
@@ -215,15 +216,15 @@ def check_finite_eps_convergence():
         v3, aq_diff = eval_d3_cut(eps)
         e1, e2_err, e3_err = abs(v1 - L1), abs(v2 - L2), abs(v3 - L3)
         print(
-            f"  eps={eps:6.4f}: C1_sc={v1:+.7f} (lim {L1:+.7f}) | "
-            f"C2_sc={v2:+.7f} (lim {L2:+.7f}) | C3_sc={v3:+.7f} (lim {L3:+.7f}) | dAq={aq_diff:.2e}"
+            f"  eps={eps:6.4f}: proxy1={v1:+.7f} (lim {L1:+.7f}) | "
+            f"proxy2={v2:+.7f} (lim {L2:+.7f}) | proxy3={v3:+.7f} (lim {L3:+.7f}) | dAq={aq_diff:.2e}"
         )
-        assert v1 < 0.0 and v2 > 0.0 and v3 < 0.0, f"expected (-,+,-) at eps={eps}"
+        assert v1 < 0.0 and v2 > 0.0 and v3 < 0.0, f"expected proxy signs (-,+,-) at eps={eps}"
         if prev_e1 is not None:
             assert e1 < prev_e1 and e2_err < prev_e2 and e3_err < prev_e3
         prev_e1, prev_e2, prev_e3 = e1, e2_err, e3_err
     assert prev_e1 < 5e-5 and prev_e2 < 2e-5 and prev_e3 < 1e-3
-    print("  PASS: Monotone convergence to strict (-, +, -) limits confirmed across all three cuts.")
+    print("  PASS: Proxy errors decreased across these six samples. This does not certify exact Palm signs at any sampled epsilon.")
 
 
 def check_convolution_and_variance_bounds():
@@ -352,7 +353,7 @@ if __name__ == "__main__":
     t0 = time.time()
     check_exact_rationals()
     check_mpmath_identities()
-    check_finite_eps_convergence()
+    check_asymptotic_proxies()
     check_convolution_and_variance_bounds()
     check_stochastic_cross_checks()
     print(f"\nALL VERIFICATION CHECKS PASSED in {time.time() - t0:.2f}s.")

@@ -1,8 +1,14 @@
-# Exact Next-Order Asymptotic Cost of Level Alignment in a Thermoelectric Quantum Dot Chain (PC-91034)
+# A conditional next-order alignment cost for a thermoelectric quantum dot chain
+
+The linked file is a retrospective summary. No fuller publishable export of the discovery session is present in the materials available for this revision. The verification output records a reproducibility check only.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/10035#issuecomment-8119190405) identifies the unreviewed inputs from Zhang and Cui and requests original session evidence.
 
 ## Main Result
 
-**Theorem (Resolution of PC-91034 — Proved).** Let
+**Conditional theorem.** This result is conditional on the [research note by Xinglang Zhang and Zhiqing Cui](https://github.com/DelicateNorman/aligned-dot-thermoelectric/blob/316a523bb9822cc161f0112658dea8905b44fd32/proof.tex), submitted for review in [the problem statement](https://github.com/OpenRSI-Foundation/physics-commons/issues/9216). The inputs used here have not been peer reviewed. I assume their polynomial reduction, common leading-order limit and edge convergence, uniqueness of the edge minimizer, the integrated curvature bound $0.996$ and associated quadratic remainder $0.004$, the residual estimate $\|r\|<5\times10^{-5}$ and the profile distance estimate $\|F_*-U\|<0.025$. Their analytic limit passages still require review.
+
+Subject to these assumptions, let
 $$
 w(x) = \frac{1-x}{4}\left(\frac{1}{1+e^{(x+3)/2}} - \frac{1}{1+e^{x+2}}\right) = \frac{(1-x)\sinh((x+1)/4)}{8\cosh((x+3)/4)\cosh((x+2)/2)},
 $$
@@ -31,7 +37,7 @@ Here:
    $$
    whose squared $H^2$ norm is $\|H\|_{H^2(\mathbb{D})}^2 = \frac{1}{2\pi}\int_{-\pi}^{\pi} |H(e^{\mathrm{i}t})|^2\,dt = \sum_{k=0}^\infty H_k^2 \approx 9.26313 \times 10^{-8} > 0$.
 
-In particular, the conjecture $0 < \lim_{n\to\infty} n^5(L_n^{\mathrm{a}} - L_n^{\mathrm{f}}) < \infty$ holds unconditionally.
+In particular, the conjecture $0 < \lim_{n\to\infty} n^5(L_n^{\mathrm{a}} - L_n^{\mathrm{f}}) < \infty$ follows under the assumptions of the theorem.
 
 ---
 
@@ -50,7 +56,7 @@ At leading order $O(n^{-4})$, both edges $x = \pm 1$ decouple on the $O(n^{-2})$
 
 ## Section 1: Polynomial Reduction and Leading-Order Foundations
 
-We summarize and confirm the exact polynomial reduction and leading-order theorem of Zhang & Cui (2026) (`aligned-dot-thermoelectric`, commit `316a523bb9822cc161f0112658dea8905b44fd32`, Sections 3–16):
+We use as hypotheses the following polynomial reduction, estimates and leading-order theorem of Zhang & Cui (2026) (`aligned-dot-thermoelectric`, commit `316a523bb9822cc161f0112658dea8905b44fd32`, Sections 3–16):
 
 1. **Exact reduction to real polynomials (Sections 3–4 of Zhang & Cui).** Every admissible $n$-site chain produces $T(x) = (1 + |p(x)|^2)^{-1}$ with $\deg p = n$, and every real polynomial $p$ of exact degree $n$ is realized by an admissible chain via the two-channel Cayley transform and Lanczos tridiagonalization, with zero diagonal whenever $p$ has parity $n$ ($p(-x) = (-1)^n p(x)$). Replacing each complex root $r$ by the real root $s = (\operatorname{Re} r)/\lambda \in [-1, 1]$ with $\lambda = \frac{1 + |r|^2 + \sqrt{(1 - |r|^2)^2 + 4(\operatorname{Im} r)^2}}{2}$ satisfies $|x - r|^2 - \lambda(x - s)^2 = (\lambda - 1)(1 - x^2)$, improving $T(x)$ pointwise on both $(-1, 1)$ and $\mathbb{R} \setminus [-1, 1]$ while preserving parity. By compactness of bounded-loss polynomials (Section 5), both infima are attained:
    $$
@@ -519,7 +525,7 @@ Given $\varepsilon = 0.001$, choose $R \ge 2$ via Lemma 1 so that $h(p_{n_j, s_j
 $$
 0.998 \;\le\; \varepsilon + \frac{a_+}{2}\int_0^R y^3 h(F_*(y)^2) G_+(y)^2\,dy + \frac{a_-}{2}\int_0^R y^3 h(F_*(y)^2) G_-(y)^2\,dy.
 $$
-Applying the certified integrated-curvature bound $\int_0^\infty y^3 h(F_*(y)^2) G(y)^2\,dy \le 0.996\,\|G\|_{\mathcal{H}}^2$ (Zhang & Cui, Sections 12–13, valid for every real even entire function $G$ of exponential type $\le 1$ with finite radial norm) to both $G_+$ and $G_-$ gives
+Applying the assumed integrated-curvature bound $\int_0^\infty y^3 h(F_*(y)^2) G(y)^2\,dy \le 0.996\,\|G\|_{\mathcal{H}}^2$ (Zhang & Cui, Sections 12–13, valid for every real even entire function $G$ of exponential type $\le 1$ with finite radial norm) to both $G_+$ and $G_-$ gives
 $$
 0.998 \;\le\; 0.001 + 0.996\left(\frac{a_+}{2}\|G_+\|_{\mathcal{H}}^2 + \frac{a_-}{2}\|G_-\|_{\mathcal{H}}^2\right) \;\le\; 0.997,
 $$
@@ -564,7 +570,7 @@ Letting $\eta \downarrow 0$ and then $M \to \infty$ yields $\limsup_{n\to\infty}
 
 ## Proof of the Main Theorem
 
-Combining Proposition 1 and Proposition 2 yields
+Under the hypotheses of the conditional theorem, combining Proposition 1 and Proposition 2 yields
 $$
 \lim_{n\to\infty} n^5 \big(L_n^{\mathrm{a}} - L_n^{\mathrm{f}}\big) = 32\, g_*(1)^2 \, \|H\|_{H^2(\mathbb{D})}^2.
 $$
@@ -574,11 +580,11 @@ By Theorem 1, $g_*(1) \in [11.1, 12.0] \subset (0, \infty)$; by Lemma 3, $0 < \|
 
 ## Section 8: Numerical Verification Summary
 
-The self-contained script `verify_all.py` independently confirms every analytic step and exact constant (full stdout in `verification_output.txt`):
-1. **Rigorous interval certificate (Theorem 1):** Using `mpmath.iv`, certifies $\min_{s \in [0,1]} g_U(s) \ge 6.459$, $L_1 \le 7.905$, $L_2 \le 6.684$, $M' = \|r'\|_\infty < 168$, proving $g_*(s) > 3.27 > 0$ on all of $[0, 1]$ and $g_*(1) \in [11.14, 11.94]$.
-2. **Exact limiting constant:** 20-mode radial optimization gives $g_*(1) = 11.5419907508$ (matching the direct Euler–Lagrange integral at $s = 1$ to $6.4 \times 10^{-9}$), and independent 30-digit `mpmath` and FFT Szegő computations agree to $10^{-18}$ on $\|H\|_{H^2(\mathbb{D})}^2 = 9.263129895450448 \times 10^{-8}$, giving
+The self-contained script `verify_all.py` checks selected interval bounds and supplies numerical tests. These checks do not prove the convergence or uniqueness assumptions. The following are the results of the original run (full stdout in `verification_output.txt`):
+1. **Interval estimates under the stated assumptions.** Using `mpmath.iv`, certifies $\min_{s \in [0,1]} g_U(s) \ge 6.459$, $L_1 \le 7.905$, $L_2 \le 6.684$, $M' = \|r'\|_\infty < 168$, proving $g_*(s) > 3.27 > 0$ on all of $[0, 1]$ and $g_*(1) \in [11.14, 11.94]$.
+2. **Numerical evaluation of the limiting expression.** 20-mode radial optimization gives $g_*(1) = 11.5419907508$ (matching the direct Euler–Lagrange integral at $s = 1$ to $6.4 \times 10^{-9}$), and independent 30-digit `mpmath` and FFT Szegő computations agree to $10^{-18}$ on $\|H\|_{H^2(\mathbb{D})}^2 = 9.263129895450448 \times 10^{-8}$, giving
    $$
-   C_* = 32\, g_*(1)^2 \|H\|_{H^2(\mathbb{D})}^2 = 0.000394883672.
+   C_* = 32\, g_*(1)^2 \|H\|_{H^2(\mathbb{D})}^2 \approx 0.000394883672.
    $$
 3. **Direct chain reconstruction & Landauer scattering:** Reconstructs aligned and free tridiagonal chains $(H, \gamma_L, \gamma_R)$ for $n = 2, 4, 8, 12, 16$, reproduces all five benchmark intervals of Zhang & Cui (`examples.json`), verifies $\max |\operatorname{diag}(H_{\mathrm{a}})| \le 3 \times 10^{-11}$, and matches direct resolvent Landauer transmission $|S_{12}(x)|^2$ to $(1+p(x)^2)^{-1}$ within $8.2 \times 10^{-12}$.
 4. **Finite-$n$ Theorem 2, gradient tail, and Hessian coercivity:** For $n = 80, 120, 160, 200$, confirms $\max_{m>k} |M_n(k, m)| \le 4 \times 10^{-15}$, $M_n(k, m) \to \tau_{k-m}$ to $2.1 \times 10^{-6}$, $n^{5/2} g_{n,k} / (-4\sqrt{2}\, g_*(1) H_k) \to 1$, exponential tail $n^5 \sum_{k \ge 6} g_{n,k}^2 \approx 7.6 \times 10^{-13}$, and minimum normalized Hessian eigenvalue $\lambda_{\min}(\frac{1}{2} H_\varphi) \approx 0.7608$.

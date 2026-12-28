@@ -1,0 +1,3 @@
+(3,) verified. Rounded norm and residual 5.13925646238206 3.500806336916888e-08
+(3, 5) verified. Rounded norm and residual 6.181970225470012 7.376827150453015e-08
+(3, 2, 3) verified. Rounded norm and residual 5.3457994962440285 6.656426734356889e-08

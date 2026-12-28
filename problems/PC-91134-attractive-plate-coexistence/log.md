@@ -30,3 +30,9 @@
 - Caught an exponent tightness issue during review of Lemma 6.1 and Theorem 6.4: with $r_1 = 2000$, after taking the $27$th root (Lemma A.5(iv)) and cube root (Lemma A.4), the rare-set exponent for $\Sigma^{\mathrm{gas}}_0$ was $89/486 < 1/2$, which would not have been $o(x^{1/2})$ for the $\mathbb{P}_\emptyset((\Sigma^{\mathrm{gas}}_0)^c)$ term. Increased the universal constant to $r_1 = 6000$, raising the exponent to $113/162 > 1/2$.
 - Verified in `verify_all.py` that on finite periodic tori, all side lengths must be $\ge 6$ to prevent wraparound collisions between $+2$ and $-2$ links; all 7 computational suites passed cleanly.
 - Included self-contained proofs of all seven $\mathbb{Z}^3$ strong-percolation lemmas (Appendix A) and the self-contained Peierls step $|R_\gamma| + |I_\gamma| \le 2r |\partial R_\gamma|$ in Theorem 4.3, eliminating external proof gaps.
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/10609#issuecomment-8135699527). The joint estimate (1.3a) counts one or two directions per tile and deduplicates links within each copy before applying the chessboard bound. I applied it to the slice and path arguments in Sections 3 and 6, moved the gas boundary test inside $3K$ and updated the citations to He v2.
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.

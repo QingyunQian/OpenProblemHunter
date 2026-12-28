@@ -18,3 +18,9 @@ $$
    - Proved uniform inside bulk decay (Bernstein inequality), uniform exterior exponential lower bounds (exact Poisson–Harnack inequality for polynomials with roots in $[-1, 1]$), global exterior lower bounds via the $L^2(\mu_{\mathrm{e}})$ decomposition $p_n^{\mathrm{a}} = \alpha_n \pi_n^{\mathrm{e}} + r_n$, and global finite-$n$ Hessian coercivity via compactness and the certified integrated-curvature bound of Zhang & Cui.
    - Combined the finite-rank trial perturbation $\Delta_n^{(M)}$ (sharp lower bound) with the orthogonal-splitting Taylor bound (matching upper bound) to close the exact limit.
 4. **Independent verification:** Executed `verify_all.py` covering all five verification sections (interval certificate, 30-digit `mpmath` cross-check, direct Landauer tridiagonal chain reconstruction for $n = 2, 4, 8, 12, 16$, finite-$n$ orthogonal-polynomial and Hessian verification up to $n = 200$, and high-$n$ convergence + control weights up to $n = 300$). All assertions passed.
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/10035#issuecomment-8119190405). This gives the conditional next-order cost by estimating the gradient in an orthogonal polynomial basis, controlling its tail and proving coercivity using the assumed curvature bound. The numerical checks do not establish the underlying limit theorems or certify all decimal places.
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.

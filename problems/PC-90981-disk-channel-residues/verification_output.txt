@@ -37,9 +37,9 @@ CHECK 3: Closed-Form Analytical Reductions I_2(P,Q,M2) and J(a,b)
 ========================================================================
 CHECK 4: Conjugated Hilbert-Schmidt K_bulk, Spectral Gap & Defect Constants
 ========================================================================
-  Coarse (M=286): max(K_conj)= 99.51, lam_bulk=8193.9477, |lam2/lam1|=0.79771, marg_err=1.4e-15
+  Coarse (M=286): max(K_conj)= 99.51, lam_bulk=8193.9477, |lam2/lam1|=0.79771, marg_err=7.0e-16
              tr(K^2)=2.1027e+08, c_A=15.081394, c_B=14.583300, c=9.888231
-  Fine   (M=420): max(K_conj)=100.11, lam_bulk=8225.8230, |lam2/lam1|=0.80457, marg_err=3.7e-15
+  Fine   (M=420): max(K_conj)=100.11, lam_bulk=8225.8230, |lam2/lam1|=0.80457, marg_err=4.2e-15
              tr(K^2)=2.2065e+08, c_A=15.115788, c_B=14.608317, c=9.908035
   [PASS] Conjugated bulk operator and defect weights c_A, c_B, c converged cleanly.
 
@@ -64,13 +64,13 @@ CHECK 6: Exact Renewal Equation Roots & Mod-3 Poisson Limit Convergence
 ========================================================================
 CHECK 7: Exact Reflected 1-Disk Operator Tr(U_tilde^N) = Tr(U^N) & R-Split
 ========================================================================
-  N= 6: Tr(U^N)=2.3355193218e-14, rel_err(U_tilde)=0.00e+00, rel_err(H+ + H-)=1.35e-16
+  N= 6: Tr(U^N)=2.3355193218e-14, rel_err(U_tilde)=0.00e+00, rel_err(H+ + H-)=0.00e+00
   N= 8: Tr(U^N)=6.6727206560e-19, rel_err(U_tilde)=0.00e+00, rel_err(H+ + H-)=1.44e-16
   N=10: Tr(U^N)=1.9070614260e-23, rel_err(U_tilde)=0.00e+00, rel_err(H+ + H-)=1.54e-16
   N=12: Tr(U^N)=5.4505038347e-28, rel_err(U_tilde)=0.00e+00, rel_err(H+ + H-)=3.29e-16
   [PASS] Exact reflected operator & R-parity decomposition verified for even N=6,8,10,12.
 
 ========================================================================
-ALL 7 VERIFICATION CHECKS PASSED in 3.98s.
+ALL 7 VERIFICATION CHECKS PASSED in 30.87s.
 Final limiting Poisson constant c = (c_A + c_B)/3 = 9.9080 (c_A = 15.1158, c_B = 14.6083, lam_bulk = 8225.82).
 ========================================================================
