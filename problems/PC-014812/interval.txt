@@ -1,0 +1,2 @@
+Uncapped thresholds for n=1,2,3 29/180000 29/13500000000 29/1579500000000000
+Exact arithmetic checks passed through n=64 and for block pairs 1..32.

@@ -1,4 +1,6 @@
-# Improved rank-two margin base √(3/8), a block inequality and an explicit zero-information interval
+# A finite-copy Schmidt-rank-two bound for the partially transposed Choi state of the four-dimensional channel
+
+[Zhen Wu, *A Generalized PPT Criterion for Zero Quantum Capacity*, Theorem 3, Eq. (10)](https://arxiv.org/pdf/2612.32229v1#page=8) proves $Q(\mathcal M_p)=0$ for **every fixed** $0<p\le 1/12000$. This settles the unassisted capacity question for the full stated interval. The distinct finite-copy question here is when every partially transposed Choi power through $N$ copies is nonnegative on all Schmidt-rank-at-most-two vectors across the reference–output cut. We give a sufficient interval for this test. No new zero-capacity theorem is claimed.
 
 For even n, substituting the earlier 2^(−n) in place of b_n in Section 2 already suffices for a logarithmic horizon. The odd case follows also by appending one product vector orthogonal to the maximally entangled ray, leaving the tested expectation unchanged, and using the next even bound. Repeating the two-copy block below improves the even margin by (3/2)^(n/2).
 
@@ -56,4 +58,4 @@ The reduction map on the reference satisfies
 \]
 Each pulled-back vector through $L_{ij}^\dagger\otimes I$ has Schmidt rank at most two. Thus $I_{\rm ref}\otimes\omega_B-\omega\succeq0$. Operator monotonicity of log on the support (or regularization) gives $S(\omega)\ge S(\omega_B)$. This excludes positive coherent information for **every** block input, with zero attained by a pure input.
 
-The interval shrinks to zero. No positive fixed $p$ has been proved to have vanishing regularized capacity by this bound.
+The sufficient interval for the rank-two test shrinks to zero. The implication above runs from finite-copy block positivity to the absence of positive coherent information on those blocks. It gives no converse implication from zero capacity to block positivity. The fixed-$p$ capacity conclusion on the full interval is already Theorem 3 of Wu, cited above.
