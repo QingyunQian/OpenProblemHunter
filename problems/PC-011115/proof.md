@@ -1,4 +1,8 @@
-# What gravity supplies in the radiative vacuum, from trajectories to two laboratory tests
+# Stationary branch counting and differential acceleration in linearized vacuum gravity
+
+The additions are the explicit branchwise counting diagnostic and differential acceleration response under the stated exclusions. They test this model only.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9774#issuecomment-8113063235) identifies [Anastopoulos and Hu](https://arxiv.org/abs/1305.5231) on constraints, transverse-traceless modes and energy-basis decoherence, [Oniga and Wang](https://arxiv.org/abs/1511.06678) and [their emission analysis](https://arxiv.org/abs/1612.01097) for the bath dynamics, and [Parikh, Wilczek and Zahariade](https://arxiv.org/abs/2010.08205) on detector noise.
 
 Choose the low-energy Einstein theory about Minkowski space, nonrelativistic matter, no incoming gravitons, and regular finite stress sources. Work to Newtonian order for the constrained field and leading radiative order for fluctuations. This is a negative result for this particular theory. It supplies a calculable noise kernel but **no spontaneous mass-density collapse**. In particular there is no free rate to choose below an exclusion curve.
 

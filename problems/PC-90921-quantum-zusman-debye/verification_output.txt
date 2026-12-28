@@ -47,14 +47,16 @@ PC-90921 VERIFICATION SUITE (Part 1 Complete + Part 2 Exact Partial Results)
     n=3 bbar=+0.0 chi=500.0: g_n=3.28927e-06+/-1.09e-08  asym=3.29483e-06  rel=0.0017 | g3/g2^2=237.76
     n=3 bbar=+0.5 chi=500.0: g_n=2.13584e-04+/-7.49e-07  asym=2.03501e-04  rel=0.0495
     n=4 bbar=+0.0 chi=500.0: g_n=3.51969e-07+/-1.51e-09  asym=3.54564e-07  rel=0.0073
-  Convergence radius at bbar=0: R(0)=0.37940027, 1/R(0)=2.63573874 (c100=2.94347, c200=2.94517)
-  Convergence radius at bbar=+-0.5: R(0.5)=0.35836046, 1/R(0.5)=2.79048642
+  Leading-series radius at bbar=0: R(0)=0.37940027, 1/R(0)=2.63573874 (c100=2.94347, c200=2.94517)
+  Leading-series radius at bbar=+-0.5: R(0.5)=0.35836046, 1/R(0.5)=2.79048642
 
-[TEST 6] Matsubara spectral-density obstruction & k_{4B}/k_2 = O(chi * A_cl)
-  S_Mats(w) = (2*chi/w^2)[(w/2)coth(w/2) - 1] (infinitely many poles, 1/w tail): PASS
+[TEST 6] Matsubara spectral density and A_{tau,tau} only
+  8*chi Matsubara sum, 4*chi closed form and Drude pole: PASS
+  Eq. (5.6), unbiased prefactor = 0.835793084086364
+  Sampled cyclic inverse identity and simple lowest eigenvalue: PASS
   Limiting (A_{tau,tau} of k_{4B}/k_2)/A_cl at chi=0.1,1,20,60: [0.00099, 0.00987, 0.16939, 0.37924]
-  Exact O(ell) cancellation in phi_{4B} and O(chi * A_cl) HEOM distinction: PASS
+  Barrier cancellation and A_{tau,tau} integral: PASS
 
 ==============================================================================
-ALL 6 VERIFICATION SUITES PASSED 100% IN 30.35s
+ALL 6 VERIFICATION SUITES PASSED 100% IN 18.66s
 ==============================================================================

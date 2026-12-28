@@ -1,12 +1,12 @@
-# PC-9837 · Certifiable one-clean-qubit sampling with random addresses and a direct-product hardness bound
+# PC-9837 · Conditional one-clean-qubit sampling from hard single-bit decisions
 
-[Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-9837) · full solution
+[Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-9837)
 
-A mixed register selects one of K independent bounded-gap decisions. Every output probability lies between 1/(4K) and 3/(4K). Classical identity testing needs O(K/ε²) samples. Under constant-error average-case hardness of single-run DQC1 decisions no efficient classical sampler gets TV 0.001 on 90% of these efficiently drawn circuits at all large sizes.
+**Partial result.** Assuming constant-error average-case hardness of the individual DQC1 decision bit, K = 1 already gives the efficient-ensemble implication. Multiplexing K = O(l) decisions spreads mass over 2K outcomes and permits a simultaneous-prediction argument.
 
-Conditional existence in the permitted non-universal setting. A second result uses only a worst-case circuit lower bound, allowing a nonuniform distribution, and excludes even inverse-polynomial sampler success on the hard lengths.
+A conditional reduction only. No derivation of the average-case assumption from a standard worst-case separation is supplied.
 
-The assumptions and length quantifiers are explicit. This is structured mixed-state sampling, with an unbounded classical tester. No hardness transfer to Haar or IQP circuits is claimed.
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/10733#issuecomment-8137640147) points to [Fujii et al.](https://arxiv.org/abs/1509.07276) on clean-qubit decision classes and [Morimae](https://arxiv.org/abs/1704.03640) on sampling hardness. Neither supplies the assumed efficiently generated hard distribution of single promise bits used here.
 
 ## Reproduction
 
@@ -23,3 +23,5 @@ I found no earlier solution under either identifier in the accepted list or the 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 OpenAI Codex (GPT-6) assisted with derivation, drafting and verification. Repository licenses apply.
+
+[Revision in response to review](https://github.com/OpenRSI-Foundation/physics-commons/issues/10733#issuecomment-8137640147) · [Revised argument](proof.md)

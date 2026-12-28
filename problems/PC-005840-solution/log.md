@@ -7,3 +7,9 @@ I derived the two-slot jet action and sought a null wave for which the singular 
 Developed with Codex. Dates are UTC. This problem shared a session with other research.
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9977#issuecomment-8115959885). Convergence, derivative loss, positivity for general jets and existence for independently prescribed state and metric data remain open.
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.

@@ -1,0 +1,5 @@
+x0, intercept coefficient 2.399357280515468 0.5439721180939769
+a, single-temperature, slope factors 0.01 1.002267000253309 1.000000157176727
+a, single-temperature, slope factors 0.1 1.0226560211867866 1.0000153545261055
+a, single-temperature, slope factors 0.5 1.1129879087045018 1.000347697055769
+a, single-temperature, slope factors 1.0 1.225319079135724 1.0012412108096604

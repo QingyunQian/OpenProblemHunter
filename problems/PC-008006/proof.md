@@ -1,4 +1,8 @@
-# A field-switchable fractional branch without an imposed strain winding
+# Conditional half-step compatibility with strong relative-mode softening
+
+With equal stiffnesses and no locking the thin-cylinder form is already known. The extension treats unequal stiffness, a locking penalty and even-parity components. Field-induced bilinear mixing is set to zero in the example.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9988#issuecomment-8116334046) points to [Chung, Bluhm and Kim, Eq. (12)](https://arxiv.org/abs/0706.2660) for the q = 1/2 unlocked form, with the spin-to-charge ratio playing the role of r up to screening.
 
 **Answer to the compatibility question.** Both proposed singlet pairs permit the effect in a narrow annulus with appreciable nondissipative intercomponent drag. Near degeneracy of the gaps alone is insufficient. I give necessary and sufficient conditions in an explicit London model, a positive-definite field-dependent example and an additional switching prediction. The material values of the drag and locking energy are unknown. This is an existence test, not an identification of the actual pairing.
 
@@ -10,7 +14,7 @@ Let $s$ be arclength in units of circumference, $\delta=\phi_1-\phi_2$, $v_i=\ph
 \[
  \int_0^1\Big[(qv_1+(1-q)v_2)^2+\frac r4(v_1-v_2)^2+u(1+\cos2\delta)\Big]ds .
 \]
-Here $0<q\le1/2$ by relabeling, $r>0$, $u>0$. This is positive definite in velocities. The mixed gradient is allowed because the product of the two gauge-invariant phase currents is a tetragonal scalar. It can come from a quartic gradient term. Take other anisotropic couplings zero, an allowed specialization. A uniform field enters through $H_x^2+H_y^2$. Self-inductance represented by adding $l(f_{\rm int}-f)^2$ and using $f_{\rm int}$ in the velocities just rescales the minimized charge coefficient by $l/(1+l)$, so $r,u$ below are relative to this screened scale.
+Here $0<q\le1/2$ by relabeling, $r>0$, $u>0$. This is positive definite in velocities. The mixed gradient is allowed because the product of the two gauge-invariant phase currents is a tetragonal scalar. It can come from a quartic gradient term. Take other anisotropic couplings zero, an allowed specialization. The example retains $H_x^2+H_y^2$ only. Symmetry also permits $H_xH_y\operatorname{Re}(\eta_1^*\eta_2)$ because both factors transform as $B_{2g}$. Its coefficient is independently set to zero. Self-inductance represented by adding $l(f_{\rm int}-f)^2$ and using $f_{\rm int}$ in the velocities just rescales the minimized charge coefficient by $l/(1+l)$, so $r,u$ below are relative to this screened scale.
 
 With windings $(n+m,n)$ the exact minimum is
 \[

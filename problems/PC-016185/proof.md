@@ -1,4 +1,8 @@
-# How fast can a heat-capacity doublet sweep past the Fermi level?
+# Canonical peak spacing and the distinction between intercept and slope
+
+Write the bracket in ΔB as F(a) with a = W/(D k_BT). The peak equation gives dx/da at zero equal to 4h(x₀)/x₀. Therefore F′(0) = (2−4/x₀²)/x₀ ≈ 0.544. The separation is 2[x₀k_BT + 0.544 W/D + O(k_BT a²)]/|v−u|. The slope factor is [F−aF′]/x₀ = 1+O(a²). Compare slopes.py and slopes.txt. A cooling test at weak pinning would search first for a nonzero intercept.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9857#issuecomment-8114306938) notes the near-zero intercept of the [reported doublet](https://arxiv.org/abs/2501.07471) and the slope extraction in Nature Communications 15, 7801, Fig. 2d.
 
 The [thermopower and specific-heat paper, pp. 5–6](https://arxiv.org/abs/2501.07471) infers about 0.265 meV/T at 20 T and proposes Fermi-level motion as a possible contribution. Two issues are distinct. Can field-induced mixing create this **absolute** slope? Can number conservation make the two peaks appear this close together?
 
@@ -27,7 +31,7 @@ The positive maximum $x_a$ solves $x_a\tanh(x_a/2)=2(1+a h(x_a))$. The left side
 $$
  \Delta B=\frac{2\theta}{|v-u|}[x_a+(a/2)\tanh(x_a/2)].
 $$
-Using $2x_0\theta/\Delta B$ therefore **underestimates** the required velocity contrast. Even without solving for $x_a$ the correction factor is at least $1+a/(2x_0^2)$, since $\tanh(x_0/2)=2/x_0$. The ratio $\Delta B/T$ increases strictly upon cooling for a fixed delta weight and finite reservoir, providing an experimental test against a linear splitting over a temperature range.
+Using $2x_0\theta/\Delta B$ at a single temperature underestimates the velocity contrast in this model. That inference does not apply to the slope of a free-intercept linear fit.
 
 ## Discrimination
 

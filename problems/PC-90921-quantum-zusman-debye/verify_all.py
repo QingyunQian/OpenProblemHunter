@@ -6,10 +6,10 @@ Independent self-contained verification suite for PC-90921:
     bbar in (-1, 1), and Brownian-oscillator -> Debye O(Omega^2/gamma^2) cross-check.
   - Part 2 (partial): exact limiting 2n-bounce action F_{2n,A} and O(ell^{-1})
     convergence for all n >= 2, exact all-n, all-bbar 2x2 block-circulant large-chi
-    asymptotic formula, finite convergence radius 1/R(bbar), exponential non-geometric
+    asymptotic formula, leading-series radius 1/R(bbar), exponential non-geometric
     growth g_3/g_2^2 -> inf, finite-barrier n=3 benchmark (1.28 +/- 0.01 at x=1, ell=60),
     n=3 and n=4 IS-MC verification, Doob / Lindquist-Picci Matsubara spectral-density
-    obstruction check, and O(chi * A_cl) persistence of k_{4B}/k_2 at ell -> inf.
+    obstruction check and the A_{tau,tau} piece of k_{4B}/k_2.
 """
 import math
 import time
@@ -642,7 +642,7 @@ def main():
     ms200 = np.arange(1, 200)
     c100 = math.exp(math.log(100) + 99 * math.log(math.pi / 16.0) - np.sum(np.log(mu_b0(ms100 / 200.0))) - 0.5 * math.log(100) - 100 * math.log(R0))
     c200 = math.exp(math.log(200) + 199 * math.log(math.pi / 16.0) - np.sum(np.log(mu_b0(ms200 / 400.0))) - 0.5 * math.log(200) - 200 * math.log(R0))
-    print(f"  Convergence radius at bbar=0: R(0)={R0:.8f}, 1/R(0)={1.0/R0:.8f} (c100={c100:.5f}, c200={c200:.5f})")
+    print(f"  Leading-series radius at bbar=0: R(0)={R0:.8f}, 1/R(0)={1.0/R0:.8f} (c100={c100:.5f}, c200={c200:.5f})")
     assert abs(1.0 / R0 - 2.63573874) < 1e-5 and abs(c200 - c100) / c200 < 0.01
 
     _tx, _tw = np.polynomial.legendre.leggauss(64)
@@ -665,19 +665,46 @@ def main():
     Ih, _ = integrate.quad(int_Rh, 1e-3, math.sqrt(0.5), epsabs=1e-10, epsrel=1e-9, limit=200)
     Ih += 1e-6 * (int_Rh(1e-3) / (2e-3) - 1.0)
     Rh = (math.pi * 0.75 / 16.0) * math.exp(-Ih)
-    print(f"  Convergence radius at bbar=+-0.5: R(0.5)={Rh:.8f}, 1/R(0.5)={1.0/Rh:.8f}")
+    print(f"  Leading-series radius at bbar=+-0.5: R(0.5)={Rh:.8f}, 1/R(0.5)={1.0/Rh:.8f}")
     assert abs(1.0 / Rh - 2.7904865) < 1e-4
 
     # ------------------------------------------------------------------
-    # TEST 6: Part 2 Structural Obstruction & k_{4B}/k_2 HEOM Distinction
+    # Test 6. Matsubara density and the real rectangle only
     # ------------------------------------------------------------------
-    print("\n[TEST 6] Matsubara spectral-density obstruction & k_{4B}/k_2 = O(chi * A_cl)")
+    print("\n[TEST 6] Matsubara spectral density and A_{tau,tau} only")
     ks_big = np.arange(1, 50001, dtype=np.float64)
-    for w in [0.5, 2.0, 10.0, 50.0]:
-        s_ana = (2.0 / (w * w)) * (0.5 * w / math.tanh(0.5 * w) - 1.0)
-        s_sum = 4.0 * float(np.sum(1.0 / (w * w + (2.0 * math.pi * ks_big) ** 2))) + 4.0 / ((2.0 * math.pi) ** 2 * 50000.5)
-        assert abs(s_ana - s_sum) / s_ana < 1e-7, f"S_Mats mismatch at w={w}: {s_ana} vs {s_sum}"
-    print("  S_Mats(w) = (2*chi/w^2)[(w/2)coth(w/2) - 1] (infinitely many poles, 1/w tail): PASS")
+    for chi in [0.3, 1.0, 2.7]:
+        for w in [0.5, 2.0, 10.0, 50.0]:
+            s_ana = (4.0 * chi / w**2) * (0.5 * w / math.tanh(0.5 * w) - 1.0)
+            s_sum = 8.0 * chi * float(np.sum(1.0 / (w**2 + (2.0 * math.pi * ks_big)**2)))
+            s_sum += 8.0 * chi / ((2.0 * math.pi)**2 * 50000.5)
+            assert abs(s_ana - s_sum) / s_ana < 1e-7
+        ell = 1.e5
+        x = chi / ell
+        c0 = ell * x * (1.0 / math.tan(x / 2.0) - 1j)
+        assert abs(c0 - (2 * ell - 1j * chi)) <= chi**2 / (5 * ell)
+    print("  8*chi Matsubara sum, 4*chi closed form and Drude pole: PASS")
+    a = 1.5 * math.log(3)
+    p = 0.75 * math.log(2)**2 / (a*(a-2*math.log(2)))
+    print("  Eq. (5.6), unbiased prefactor =", p)
+    assert abs(p - 0.83579308408636) < 1.e-13
+    for nsite in [2, 3, 5, 11]:
+        for tau in [0.07, 0.5, 0.9]:
+            r = (np.arange(2*nsite)//2 + np.arange(2*nsite)%2 * tau) / nsite
+            for w in [0.7, 2.3, 7.0]:
+                C = np.cosh(w * (0.5 - np.abs(r[:,None] - r[None,:]))) / np.sinh(w/2)
+                T = np.zeros_like(C)
+                for i, gap in enumerate(w*np.diff(np.r_[r,1.0])):
+                    j = (i+1) % len(r)
+                    T[i,i] += 1.0 / np.tanh(gap)
+                    T[j,j] += 1.0 / np.tanh(gap)
+                    T[i,j] = T[j,i] = -1.0 / np.sinh(gap)
+                assert np.max(np.abs(T @ C - 2*np.eye(len(r)))) < 1.e-10
+                v = (-1.)**np.arange(len(r))
+                lower = 2. / np.abs(T[0]).sum()
+                assert np.max(np.abs(C @ v - lower*v)) < 1.e-11
+                assert np.linalg.eigvalsh(C)[1] > lower
+    print("  Sampled cyclic inverse identity and simple lowest eigenvalue: PASS")
 
     for bbar in [-0.5, 0.0, 0.5]:
         tp = 0.5 * (1.0 - bbar)
@@ -718,7 +745,7 @@ def main():
         k4b_vals[chi] = (chi / (2.0 * math.pi)) * float(np.sum(W32 * np.exp(-chi * F4B)))
     print(f"  Limiting (A_{{tau,tau}} of k_{{4B}}/k_2)/A_cl at chi=0.1,1,20,60: {[round(k4b_vals[c], 5) for c in [0.1, 1.0, 20.0, 60.0]]}")
     assert k4b_vals[0.1] < 2e-3 and k4b_vals[60.0] > 0.35
-    print("  Exact O(ell) cancellation in phi_{4B} and O(chi * A_cl) HEOM distinction: PASS")
+    print("  Barrier cancellation and A_{tau,tau} integral: PASS")
 
     elapsed = time.time() - t_start
     print("\n" + "=" * 78)

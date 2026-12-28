@@ -1,4 +1,8 @@
-# A resolution test for a moving exchange mismatch, and a fixed-momentum alternative in EuRbFe₄As₄
+# A parabolic patch-matching bound and a conditional fixed-valley construction
+
+Inversion maps the opposite valley to the first, and evenness about the centre equates the partner dispersions in the intra- and intervalley Cooper products. With the same form factor and cutoffs their bare susceptibilities coincide after changing integration variable. The choice of channel must therefore enter through interactions. The model imposes that choice and the onset at Tm.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9768#issuecomment-8112913097) discusses the limitation and motivates this revision.
 
 Take the observations in the [problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-11137) and [Zhao et al.](https://doi.org/10.1038/s41586-023-06103-7) as constraints. Two scales have to be explained separately. What makes the pair mode unstable near magnetic ordering? What minimizes its inverse susceptibility as a function of **in-plane** momentum? A magnetically driven instability need not have a magnetically determined wavelength.
 

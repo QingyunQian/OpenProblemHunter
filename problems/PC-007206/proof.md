@@ -1,4 +1,8 @@
-# A sharp noisy-loop cooling floor under an explicit lock test
+# An exact rotating-wave optimum under a quadrature moment constraint
+
+At the saturating Gaussian, x has mean μ and variance Y with μ² = 2Y. Consequently Pr(x < 0) = Φ(−√2) ≈ 7.86%. The tracked phase can spend this fraction outside a right angle. A one-time error gives no no-slip guarantee. The review reports repeated slips and lower occupation outside this constraint. I withdraw any locked-loop floor interpretation.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9769#issuecomment-8113062404) discusses the limitation and motivates this revision.
 
 There is a missing specification in a floor that is to depend only on detector efficiency and heating per cycle. The admissible phase detectors, filters, delays and the meaning of lock matter. Here is an exactly optimizable example, including the loop's own phase diffusion. It also provides a way to distinguish the nonuniqueness from a small correction to a classical cooling rate.
 
@@ -22,7 +26,7 @@ $$
 $$
 The square here acts on the rotation as well as on the test function. This follows by expanding the finite frame rotation to second order. Omitting $H=k^2R/2$ would discard precisely the phase noise in question. Near an amplitude $a>0$ the ideal fixed-amplitude phase-error equation has characteristic polynomial $s^2+ka s+ja$. Varying both gains permits varying bandwidth and damping independently, with a first-order boundary.
 
-Adopt a reproducible **statistical** lock test, $E x=\mu>0$ and $\mu^2\ge 2E y^2$. This is a 3 dB coherent-to-transverse-power threshold. It is a selectable engineering convention. It permits excursions through small amplitudes and is not a zero-slip assumption. Optimize over stationary locked operation with finite second moments.
+Adopt a reproducible **statistical** lock test, $E x=\mu>0$ and $\mu^2\ge 2E y^2$. This is a 3 dB coherent-to-transverse-power threshold. It is a selectable engineering convention. It permits excursions through small amplitudes and is not a zero-slip assumption. Optimize over stationary operation with finite second moments subject to that moment constraint.
 
 ## Bound and equality
 
@@ -47,14 +51,14 @@ $$
 $$
 In ${\cal L}^*p/p$ the constant and $x^2$ terms vanish. The remaining coefficients are $k-(\gamma+H)b$ for $x$ and $2\gamma a-kb+Hb^2$ for $y^2$. At the proposed gains both vanish. The planar diffusion is elliptic, with smooth drift and no finite-time explosion since rotation drops out of the radius and the remaining radial second moment grows at most exponentially on finite intervals. The normalized Gaussian with vanishing boundary flux at infinity is invariant. Ellipticity and irreducibility give uniqueness. It has $\mu=b/a$, $Y=1/a$ and $\mu^2=2Y$, so the lock test and cost both saturate. Its quadrature variance $D/\gamma_*=1/\sqrt{2\eta}$ respects the vacuum constraint for $0<\eta\le1$.
 
-Thus, **for this controller class including its first-order boundary and this definition of lock**, the exact rotating-wave answer is
+Thus, **for this controller class including its first-order boundary and this moment constraint**, the exact rotating-wave answer is
 $$
  n_*=\sqrt{2/\eta}-1/2,\qquad
  m_*={2h\over\pi}\sqrt{\eta/2}.
 $$
 Heating fixes the rates, not the dimensionless occupation, as long as the optimum is within the averaging regime. The mean linearized proportional rate $k_*\mu=4\gamma_*$ and phase diffusion $H_*=\gamma_*$ must both be small compared to $\Omega$. With a depth cap $\gamma\le\gamma_{\max}<\gamma_*$ the lower bound becomes $4R\gamma_{\max}+D/\gamma_{\max}$ on $n+1/2$, with no assertion of equality. If a strictly positive integral gain is mandatory, equality is excluded for every such finite-moment state.
 
-## Why the stated inputs do not determine a universal number
+## Dependence on the imposed moment threshold
 
 For the very same observation process, replacing 2 by $c$ in the lock test gives $Y\ge 2cR\gamma$ and $n+1/2\ge2\sqrt{2cRD}$. For $c>2$ even the bound exceeds the attained optimum above. A criterion based on a finite observation time and a cycle-slip probability would need those two inputs as well.
 
@@ -64,4 +68,4 @@ $$
 $$
 where $S$ propagates the prescribed quadratic Hamiltonian. In two dimensions it has determinant one, so the trace of $SS^T$ is at least two. Consequently **all** its gain and depth choices have $n+1/2\ge2D\tau=\Gamma\tau$. Choosing a delay for which this exceeds $\sqrt{2/\eta}$ excludes the instantaneous optimum without changing either detector parameter. Conditioning here is on the available past, not on postselected future data. Extra classical delay is not a source of torque noise.
 
-These results answer the two-input universality question negatively and provide an attainable benchmark. A specific experimental filter, a hard slip specification, finite sampling or non-averaged dynamics at large $h$ require a separate optimization. They cannot be inferred from the spectra in the question. See [the libration experiment](https://doi.org/10.1103/PhysRevResearch.6.033009), [the PLL comparison](https://doi.org/10.1103/PhysRevA.104.023502) and [a different parametric protocol](https://arxiv.org/abs/1708.01203).
+The Gaussian attains equality for the factor two only. Changing this definition changes the optimization problem. No conclusion about an optimum subject to physical lock survival follows.

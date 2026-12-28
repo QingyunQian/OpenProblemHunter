@@ -21,3 +21,9 @@
   1. Generalized the large-$\chi$ all-$n$ circulant theorem to arbitrary $\bar b \in (-1,1)$ via $2\times 2$ Hermitian block-circulant matrices $H_m$ with Lerch transcendent entries $B_m(\bar b)$, verifying prefactor accuracy to $< 10^{-12}$ against direct $(2n-2)\times(2n-2)$ Hessian determinants for $n = 2, 3, 4, 5$ and $\bar b \in \{-0.5, 0, 0.5\}$, and confirming $n = 3, 4$ via IS-MC at $\chi = 200, 500$.
   2. Caught and fixed a small-$a$ pole-cancellation bug in the numerical integral for the large-$\chi$ convergence radius $1/R(\bar b)$, obtaining cancellation-free values $1/R(0) = 2.63573874$ and $1/R(\pm 0.5) = 2.7904865$ cross-checked against $n=100, 200$ finite products.
   3. Assembled and ran the complete self-contained CPU verification suite `verify_all.py` covering all 6 test suites, achieving 100% pass in under 60 seconds.
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9026#issuecomment-8104531863). Part 1 and part of Part 2. The radius $1/R$ belongs to the series of leading large-$\chi$ terms. Uniform error control in $n$ and resummation of $R_A$ at finite $\chi$ remain open. Proposition 2 treats only $\mathcal A_{\tau\tau}$ of Trenins and Richardson's Eq. (43). The three other domains, including how $\mathcal A_{tt}$ combines with $k_{4A}$, and the comparison of full HEOM rates with $R_A$ remain unresolved.
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.

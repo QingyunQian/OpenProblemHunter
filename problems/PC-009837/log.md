@@ -8,3 +8,9 @@ I separated sample complexity from verification runtime. A single hard bit would
 * The advice length for the worst-case conversion is polynomial for each fixed inverse-polynomial success exponent. One can pre-draw every slot of every trial and overwrite the challenge slot after fixing the advice.
 
 [Recorded events](trace/events.jsonl) · [Proof](proof.md) · [References](README.md)
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/10733#issuecomment-8137640147). A conditional reduction only. No derivation of the average-case assumption from a standard worst-case separation is supplied.
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.

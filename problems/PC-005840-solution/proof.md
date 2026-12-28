@@ -1,4 +1,8 @@
-# Closed coincidence equations and positive local solutions beyond cosmology
+# Partial result on positive local stress lifts and two special semiclassical families
+
+The additions are a positive stress lift and explicit symmetry-free data with positive states. The plane-wave construction makes no such symmetry claim.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9977#issuecomment-8115959885) identifies [Juárez-Aubry and Modak, Theorem 7](https://arxiv.org/abs/2110.01719) for local conformally static solutions from constrained data and [Juárez-Aubry, Theorem 1](https://arxiv.org/abs/2412.08402) for ξ = 1/2 without guaranteed positivity.
 
 **Yes, as an existence question.** I give a spatial moment hierarchy and solve it in two classes of four-dimensional spacetimes. The principal result is a class with **no local Killing fields**, nonzero backreaction and compatible positive quasifree Hadamard states. It uses a constructive local inverse of the conformally improved stress tensor. The Cauchy data for the conformal factor can depend on all three spatial coordinates.
 

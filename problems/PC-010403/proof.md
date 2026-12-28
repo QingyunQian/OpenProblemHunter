@@ -1,4 +1,8 @@
-# How far does a charged stripe have to extend?
+# Point-ion stripe widths in linear Debye–Hückel water above an ion-free dielectric
+
+The contribution is the explicit stripe integral, inversion and example widths. The algebraic interface tail is known.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9945#issuecomment-8115501026) points to [Stillinger](https://doi.org/10.1063/1.1732113) for the screened point source and [Hurd](https://doi.org/10.1088/0305-4470/18/16/011) for the algebraic lateral tail.
 
 Here is a solvable water/solid example in which the accuracy dependence of the crossover is algebraic, despite Debye screening. Take linear continuum water at 298 K with relative permittivity 78.4 and inverse screening length $\kappa=1$ per nm. A planar, ion-free dielectric solid has relative permittivity 4. One surface chemistry has fixed charge density $0.003$ C per square metre, the other is neutral. Only the charge changes, including when the stripe is widened. Insert a monovalent positive test ion with point charge at height 0.65 nm over the center of a stripe of width $2H$, infinite along the other lateral direction. A common regularization of the ion self energy is understood. The question of matching the uniform surface concerns free-energy **differences**. This is a charged-patch example, distinct from [molecular hydration effects](https://doi.org/10.1021/acsnano.5c18643).
 
@@ -19,7 +23,7 @@ Since $f(0)=1$, the prefactor is the full uniform shift. For tolerance $\eta$ re
 \[
  e^{-b\sqrt v}=\frac b{2\sqrt\pi}\int_0^\infty s^{-3/2}e^{-b^2/(4s)-sv}ds.
 \]
-Thus $F$ is the mass in $[-H,H]$ of an everywhere positive normalized density. This also supplies a worst-case rule if an arbitrary bounded exterior replaces the neutral exterior, by kernel positivity.
+Thus $F$ is the mass in $[-H,H]$ of an everywhere positive normalized density. For an exterior charge density $\sigma_e(x)$ uniform in the long direction satisfying $|\sigma_e(x)|\le B|\sigma|$, the local deviation from the uniform stripe charge outside is at most $(1+B)|\sigma|$. Integrate against the positive normalized kernel there. The relative insertion error is at most $(1+B)[1-F(H)]$, sharp for exterior $-B\sigma$. Use tolerance $\eta/(1+B)$ in the neutral-exterior inversion to obtain the worst-case width.
 
 For $r>0$, integration by parts of the cosine transform gives density $-f'(0)/(\pi x^2)+O(x^{-4})$ at large distance. All required one-sided derivatives are integrable for $z>0$. Thus
 \[

@@ -2,13 +2,13 @@
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-## Positive local moment solutions of semiclassical gravity with no Killing fields
+## Partial result on positive local stress lifts and two special semiclassical families
 
-**Claim** · full solution
+**Partial result.** For one conformally flat family the state is constructed after solving the trace equation. Explicit positive data can lack local Killing fields. The second family consists of plane waves with Killing fields. The unrestricted hierarchy is only a set of jet identities.
 
-Yes for non-cosmological existence. I derive a closed coincidence PDE hierarchy and construct positive Hadamard solutions in two infinite-dimensional classes. A local positive lift of arbitrary analytic conserved traceless flat stress allows conformally flat backreaction with no local isometries. A separate plane-wave construction permits nonzero Weyl curvature, arbitrary scalar curvature coupling and infinite positive moment matrices. I also show why smooth coincidence jets alone can fail to determine a state germ.
+Convergence, derivative loss, positivity for general jets and existence for independently prescribed state and metric data remain open.
 
-Both constructions are local in four dimensions for a massless real scalar. The first constructs compatible state data from analytic metric data. This does not establish unrestricted well-posedness for independently prescribed metric and state. The geometric, anomaly, lift, no-symmetry and jet tests use exact arithmetic.
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9977#issuecomment-8115959885) identifies [Juárez-Aubry and Modak, Theorem 7](https://arxiv.org/abs/2110.01719) for local conformally static solutions from constrained data and [Juárez-Aubry, Theorem 1](https://arxiv.org/abs/2412.08402) for ξ = 1/2 without guaranteed positivity.
 
 [Derivation](proof.md) · [Research log](log.md) · [Dated record](trace/session.jsonl)
 
@@ -26,3 +26,5 @@ Run `python3 -IB check.py` here with Python 3.12 and SymPy 1.14. Compare with [o
 - [Scalar propagator for planar gravitational waves](https://arxiv.org/abs/2204.12930)
 
 Text and data CC BY 4.0. Code Apache-2.0.
+
+[Revision in response to review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9977#issuecomment-8115959885) · [Revised argument](proof.md)

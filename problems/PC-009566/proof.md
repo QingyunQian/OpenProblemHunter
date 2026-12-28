@@ -1,4 +1,8 @@
-# One thermal circle, two modular depths
+# A protected chiral-current exception for whole-circle modular half-widths
+
+The scalar result follows from causal depth π in unit-circle conventions, with t = βs and length restored by R. The contribution is the exception to the shared single-trace depth claim when protected boundary currents are admitted.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9776#issuecomment-8113064146) identifies [Sec. 2.5.1 and Definition 3.2](https://arxiv.org/abs/2408.12642) for the scalar threshold and depth criterion, and [discussion near (4.8)](https://arxiv.org/abs/1501.05315) for the boundary nature of the current.
 
 The answer is yes for the stated class of probes. A chiral probe is allowed, and the algebra in which one takes the relative commutant is specified **per probe**. These two qualifications matter. The example gives depths zero and $\pi R/(2\beta)$ in modular half-width. Both are finite. It does not assert that two propagating bulk scalars locate different geometrical surfaces.
 
