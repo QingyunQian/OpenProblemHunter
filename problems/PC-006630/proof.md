@@ -1,4 +1,6 @@
-# A charge-balanced angular probe of surface disorder and internal spin noise
+# Torque cancellation and spin transfer in zero applied magnetic field
+
+Set B₀ = 0 in the laboratory throughout the magnetic calculation. The effective internal field rotates with the body. With applied B₀ the torque also contains (μ × B₀)ᵧ, so its spectrum has an additional auto-spectrum and a cross-spectrum with −dSᵧ/dt. The low-frequency zero and dephasing bound would require a fresh analysis.
 
 ## Scope and conventions
 
@@ -34,7 +36,7 @@ Thus the optimum at fixed $D$ is $p_*=D\langle h\rangle$. For $D\ne0$ the residu
 
 ## Magnetic channel
 
-For a single-domain inclusion take the bias and easy axis along the initial $z$ direction and consider the angular momentum $S_y$ of a transverse internal excitation, measured in action units. Specify a body-frame spin-rotation coupling via kinetic energy $(P-S_y)^2/(2I)$, $P$ the canonical angular momentum. The $S_y^2$ term may be included in the bath. Assume no direct fluctuating external magnetic torque. Then $I\dot\theta=P-S_y$ and $\dot P=-I\omega_0^2\theta+B_e$. The effective magnetic torque is $-\dot S_y$. Equivalently use the matrix element of $-PS_y/I$ directly, so no sample-path differentiation is required. This gives
+For a single-domain inclusion take zero applied field and the body-fixed effective bias and easy axis along the initial $z$ direction and consider the angular momentum $S_y$ of a transverse internal excitation, measured in action units. Specify a body-frame spin-rotation coupling via kinetic energy $(P-S_y)^2/(2I)$, $P$ the canonical angular momentum. The $S_y^2$ term may be included in the bath. Assume no direct fluctuating external magnetic torque. Then $I\dot\theta=P-S_y$ and $\dot P=-I\omega_0^2\theta+B_e$. The effective magnetic torque is $-\dot S_y$. Equivalently use the matrix element of $-PS_y/I$ directly, so no sample-path differentiation is required. This gives
 $$
  S_m(\omega)=\omega^2 S_{S_y}(\omega),\qquad
  \Gamma_\uparrow={S_e(-\omega_0)+S_m(-\omega_0)\over 2I\hbar\omega_0}.

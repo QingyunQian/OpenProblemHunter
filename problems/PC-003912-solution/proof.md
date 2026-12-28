@@ -1,4 +1,8 @@
-# Persistence and the location of irreversible clusters in an overdamped disk glass
+# Initial shear as a predictor during a finite 24-unit active pulse
+
+Frozen orientations here mean one constant-force pulse of length 24. The frozen high-shear fractions 28.79% and 26.92% compare with controls 25.09% and 24.16%. This protocol does not establish a quasistatic baseline.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9269#issuecomment-8107586381) finds long-band medians 4, 12, 25 and 37 in the first 160 packings with cutoff .025 for pulses of length 12, 24, 48 and 96.
 
 For a fixed 24-unit prediction horizon, initial high input shear has a small but reproducible advantage over an independent shear map under frozen driving. At persistence 16 some advantage remains. At 4 or 1 it is no longer resolved over that control. The number of rearranging particles also falls markedly. These are separate effects. The forecast uses no later drive information. A comparison with a field accumulated during the drive shows that some information remains available retrospectively.
 
@@ -39,7 +43,7 @@ where $`r_{ij}^{(0)}`$ points from $`i`$ to $`j`$. Predict the highest quarter o
 
 Evaluate the minimized residual per neighbor for the unwrapped displacement from the initial to the final *unforced* minimum. Tag values above .025 in squared small-diameter units. Connect tagged initial neighbors and keep components with at least two sites. This excludes isolated motion and reversible distortions. The statistic is the number of retained sites in the forecast divided by all retained sites, pooled over samples. A cluster counts in proportion to its size. Also report how many samples have any retained cluster.
 
-For a timing reference in the frozen runs, record the first integer time in the pulse at which each eventually retained site exceeds .01 in the instantaneous displacement residual. When at least five sites cross, take their 90th minus 10th order percentiles (zero-based indices rounded down). The median span is 12 for the long band across 724 episodes, 13 for the shorter band across 351 episodes. Thus $`\tau=16`$ is comparable to the spread of irreversible-site onsets under this drive. This operational timescale is conditional and pulse-limited. It can include more than one event and is distinct from a stress-drop avalanche duration.
+The 10–90% onset span for retained sites exceeding residual .01 in the frozen pulse (at least five crossings) has medians 12 and 13 in the two bands. This describes the pulse. I withdraw any interpretation as a material avalanche time.
 
 ## Results
 

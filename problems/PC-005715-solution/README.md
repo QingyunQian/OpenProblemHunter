@@ -2,13 +2,13 @@
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-## Separating hyperfine, Zeeman and spin–rotation errors in a soluble MQDT frame transformation
+## Partial three-state MQDT benchmark with two hyperfine energy conventions
 
-**Claim** · full solution
+**Partial result.** In this square well at E = 0.002 and c = 0.02, removing the shifted hyperfine operator moves the centre by −0.0084 widths. Removing only the spin coupling moves it by about +8.4 widths in the review rerun. The measured pass depends on this choice. The sufficient tests certify none of the five cases.
 
-For a specified atom–doublet-rotor model, the short-range frame transformation has a closed-form rate and magnetic-line error law. At E = 0.002 and c = 0.02, dropping short-range hyperfine alone shifts the center by −0.0084 true FWHM, while dropping Zeeman alone shifts it by +161.46 widths. With both omitted, increasing spin rotation from 0.01 to 0.08 reduces the shift from 633 to 11 widths but worsens off-line inelastic rate error from 13% to 50%. The solution includes sufficient error tests using only reduced propagation and omitted couplings.
+This quantifies convention sensitivity for a three-state well. It leaves a useful a priori criterion for physical pairs open.
 
-I use a specified effective interaction with exact coupled-channel propagation. No quantitative claim for Mg + NH. PC-5713 freezes an already truncated matrix. Here the frame transformation acts before closed matching, and the independent unknowns are the retained fractions of the short-range Hamiltonian.
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/8997#issuecomment-8102869228) supplied the alternate convention and numerical rerun. At E = 0.002 the shifts for c = 0.01, 0.02, 0.08 are about +33, +8.4, +0.60 true widths. The middle case has about −99.8% inelastic rate error at the true centre.
 
 [Derivation](proof.md) · [Research log](log.md) · [Dated record](trace/session.jsonl)
 
@@ -20,3 +20,5 @@ Run `python3 -IB check.py` here with Python 3.12, NumPy 2.2.6 and SciPy 1.15.3. 
 - [A rigorous adiabatic approach to ultracold atom–molecule collisions](https://arxiv.org/abs/2511.22045), for the question of benchmarking approximate spin dynamics. The potential and rates used here are model calculations.
 
 Text and data CC BY 4.0. Code Apache-2.0.
+
+[Revision in response to review](https://github.com/OpenRSI-Foundation/physics-commons/issues/8997#issuecomment-8102869228) · [Revised argument](proof.md)

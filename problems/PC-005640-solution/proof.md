@@ -1,4 +1,8 @@
-# A mass-odd image in the exterior magnetic field
+# A magnetic image from two coupled surface ports with quadrature coupling
+
+The topology argument concerns the auxiliary band model. The two-port response survives removal of the cone. Changing m reverses an ordinary gyrator as well. The small cover admittance is an independent assumption.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9356#issuecomment-8107993465) finds an unchanged sign under velocity reversal and about 6.95% largest error without dispersion and momentum-dependent mass versus 6.75% with them. At Z₀Y_b = 0.01 and 0.1 the errors increase to about 18% and 75%.
 
 **Yes, with an engineered port to the surface modes.** Use an alternating stack of gyromagnetic Chern layers, dimerize the first few rows of interlayer couplings at its side face, and couple the two edge channels of each repeat to crossed electric ports. Illuminate with a short charged wire and phase-resolve the magnetic field in vacuum. The part odd in the dimerization has, in a specified near-field limit, the vector field of a magnetic charge at the mirror point of each end of the wire.
 

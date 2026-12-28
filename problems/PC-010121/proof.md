@@ -1,6 +1,10 @@
-# Finite predictive relevance in an unbounded sequence of windows
+# Conditional reconstruction from compact windows and assumed qubit calibration
 
-This is one sufficient reconstruction. It trades a universal chain bound for a local predictive bound and an experimentally meaningful calibration. The other assumptions are strong and listed explicitly. In particular the finite state-space classification is an input theorem, not an assertion about the global event logic.
+Here is why finiteness is redundant. For a window K, let A(K) be its continuous affine functions with the uniform norm. Evaluations δₓ embed K into A(K)* with distance 2d, by the correspondence f ↔ (1+f)/2 and extension of effects. Hence the evaluation image is norm compact. Its absolutely convex hull consists of tδₓ − (1−t)δᵧ for 0 ≤ t ≤ 1 by affinity. This is compact and thus weak-star closed. Its polar is the uniform unit ball, so the bipolar theorem identifies this compact hull with the full dual unit ball. A normed space with compact unit ball is finite-dimensional. The sole extra calibration is the affine dimension three of the two-alternative window.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9596#issuecomment-8111122818) pointed out redundancy via the dual unit ball.
+
+The finite classification is an input theorem. The derivation assumes qubit calibration. The finite list bound below follows from assumptions 1 and 2.
 
 ## Tests and the information postulate
 
@@ -38,6 +42,6 @@ An affine probability on the normalized states extends by positive homogeneity t
 
 Implication by certain yes answers for projections is inclusion of ranges, witnessed by vector preparations. Complement is orthogonal complement. Hence intersections and closed spans give the entire closed-subspace lattice. For jointly readable sharp questions each joint cell lies below each of its corresponding marginal projections. Splitting one marginal into the cells inside and outside the other shows commutation. Commuting projections conversely admit the product reading. Countable disjoint sums converge strongly and give countably additive probabilities by normality of every reconstructed state. In particular multiplication by indicators of Borel sets on $L^2([0,1])$, transported to this separable Hilbert space, supplies a compatible continuous position experiment, including arbitrarily long strictly nested chains. More generally the spectral resolution of any self-adjoint observable gives such tests.
 
-## Removing the postulate
+## Removing the qubit calibration
 
 Use all real trace-class density matrices on real $\ell^2$, the ordinary finite coordinate windows and all affine readings as above. The compact windows have the stated capacities, mixing decompositions and symmetries by real diagonalization and orthogonal rotations. Every finite reading extends by assigning the complementary block a fixed probability, and the trace-distance completion is the real state space. But its two-level frequency dimension is two. Its sharp-event lattice is real, not isomorphic to the complex one: a lattice isomorphism would preserve points and their finite projective spans and would induce an isomorphism of the coordinatizing fields by the fundamental theorem of projective geometry. The real field lacks a square root of minus one. Thus even the uncalibrated finiteness clause is insufficient, and the other operational assumptions alone do not imply the conclusion.

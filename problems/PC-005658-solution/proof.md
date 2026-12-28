@@ -1,6 +1,10 @@
-# The breathing pair still crosses, but a higher radial mode is already growing
+# Breathing crossings and boundary shifts at sampled pumps
 
-For the nodeless radial branch and the singly charged branch I find a breathing crossing in the full radial linearization. Its position changes appreciably in the vortex-free case. Removing steady current at fixed density strongly damps the pair. Conversely, maintaining a Gaussian stationary density with the appropriate current still allows growth. The stationary density correction actually suppresses growth relative to that control.
+Both controls below change the linear response operator. A shift relative to either one does not isolate the current feedback.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9208#issuecomment-8106849739) supplied the two control diagnostics.
+
+Both branches have a breathing crossing in the full radial linearization. The larger threshold shift occurs on the nodeless branch.
 
 ## Open radial basis
 
@@ -98,7 +102,7 @@ At the full radial threshold the growth rates in these controls are
 |1|.5|−.12549|+.003765|
 |1|1|−.25364|+.032283|
 
-The actual system has zero breathing growth at those points by construction. The driven current terms matter strongly. Static non-Gaussian deformation is unnecessary for positive growth in the second control and reduces it in this comparison. The controls change external fields to preserve stationary consistency. They do not assign the effect uniquely to velocity independently of the required spatial gain balance. Both controls allow time-dependent deformations.
+The actual system has zero breathing growth at the sampled thresholds by construction. The no-flow modification changes the uniform gain p to p R² and gives damping near −p/4 already at g = 0. The Gaussian potential also alters the response. At γ/(ℏω) = 0.1 the review finds its thresholds near 13 and 4.7 versus projected 36.6 and 32.2 for winding zero and one. Neither comparison establishes a causal mechanism.
 
 ## The crossing is not the first instability
 

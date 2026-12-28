@@ -1,6 +1,10 @@
-# What circulates with polarization memory?
+# Wave-energy balance and a momentum identity for advected Lorentz oscillators
 
-I use the lossless, steady-velocity and microscopic momentum approximation of [Silveirinha, Secs. II–IV, in particular (16) and (31)](https://arxiv.org/pdf/1702.05919). There are two different energy currents to keep track of. In that approximation **one must in general add a dispersive current** to $`E\times H`$. The current need not have zero vector integral on closed orbits. I also give the balance before the microscopic approximation, because a small bulk velocity by itself does not justify every material momentum subtraction.
+For internal velocity w = DₜX the kinetic part of the material flux contains n|w|²v/2 + n w(w·v) at first order in v. For axial motion perpendicular to the ring velocity the second term vanishes, yet the first survives. It is of the retained order. Binding energy transport and stresses also require microscopic input.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9018#issuecomment-8103126859) identified the missing material current.
+
+I use the lossless steady-flow setting and first-moment argument of [Silveirinha, Secs. II–IV](https://arxiv.org/pdf/1702.05919).
 
 ## 1. A lossless memory realization
 
@@ -57,53 +61,7 @@ c^2 p_{\rm field}
  \tag{2}
 ```
 
-Periodicity of the non-rest first moment removes its derivative on average. Boundedness suffices for a long-time Cesàro average. At the accuracy of the microscopic matter-current replacement used to obtain (16) of the source, $`S_m/c^2`$ is replaced by $`j_m`$. The extension of (31) at that same accuracy is therefore
-
-```math
-\langle p_{\rm field}\rangle
- =c^{-2}\int\left(\langle E\times H\rangle+
- v\langle J\rangle\right)dV .
- \tag{3}
-```
-
-It is the flux in (1), rather than wave energy times a guessed transport velocity, that enters this result. Adding an internally supported solenoidal flux cannot change (3), by integration against position.
-
-For specificity consider the regular small-speed limit of a time-harmonic state off material poles, with peak phasors proportional to $`e^{-i\omega t}`$. For a stationary scalar dielectric at zero speed write $`\epsilon(\omega)=\epsilon_0+n\sum_j A_j^2/(\nu_j^2-\omega^2)`$ (absolute permittivity). Since $`J`$ is already multiplied by $`v`$, to first order
-
-```math
-v\langle J\rangle
- =v\frac{n\omega^2}{2}\sum_j
- \frac{|A_j^T E^{(0)}|^2}{(\nu_j^2-\omega^2)^2}
- =v\,\frac{\omega}{4}\,(E^{(0)})^\dagger
- \partial_\omega\epsilon(\omega)\,E^{(0)} .
- \tag{4}
-```
-
-Use the tensor permittivity for a tensor response. The Abraham term in (3) must still be evaluated with **moving-medium** fields. In an instantaneous limit at fixed static susceptibility (4) tends to zero. At finite speed on a uniform orbit each angular Fourier component instead has comoving frequency $`\omega-m\Omega`$ and one uses the products of lab and comoving derivatives in (1), including interference between components. A small $`|v|/c`$ need not make $`|m\Omega|/\omega`$ small.
-
-## 3. A nonvanishing vector correction
-
-In a thin circular ring of radius $`R`$ rotating at angular speed $`\Omega`$ take a single axial oscillator with coupling $`A`$. Illuminate using a vacuum axial electric phasor independent of height,
-
-```math
-E_z=J_0(kr)+b_1 J_1(kr)\cos\theta,\qquad k=\omega/c .
-```
-
-These are regular source-free cylindrical waves, and the magnetic field follows from Faraday's law. Use real $`b_1`$ and let $`a_0=J_0(kR)`$, $`a_1=b_1 J_1(kR)`$ be nonzero. The ring average of $`e_\theta |E_z|^2`$ is $`a_0 a_1\hat y`$. Hence the first-order extra term in $`c^2\langle p_{\rm field}\rangle`$ per material element, to leading order in dilution and relative cross-section size, is
-
-```math
-\Omega R\,\frac{\omega^2 A^2 a_0a_1}{2(\nu^2-\omega^2)^2}\,\hat y .
-```
-
-This has zero net mass translation and a nonzero wave correction. A single azimuthal harmonic with uniform intensity would miss the effect.
-
-To justify the dilute test take first a finite smooth axisymmetric toroidal body with small density scale and the indicated axial response. At zero flow the volume integral equation on a bounded region has a convergent small-contrast Neumann expansion. The vacuum electric kernel is bounded in $`L^2`$ there since its second-derivative Coulomb part is a bounded Fourier multiplier and the remaining local kernels are integrable. Thus the zeroth-speed field tends in $`L^2`$ to the incident field and its intensity in $`L^1`$. The coefficient linear in density and speed is the stated incident-field integral. For this axisymmetric geometry the three excited azimuthal sectors stay separate and away from poles for small rotation, so the regular expansion entails no unbounded sequence of Doppler shifts. Shrinking the cross section in that coefficient gives the thin-ring result, nonzero also for sufficiently thin finite rings.
-
-The [check](check.py) retains the three Doppler denominators and the comoving drive factor $`1-m\Omega/\omega`$ from $`B_r=mE_z/(\omega r)`$. It verifies the pointwise balance and the integrated first-order coefficient. It tests the dilute forced solution and does not assume generic dynamical stability.
-
-## 4. Precision of the conclusion
-
-If only the **bulk** speed is declared small, one must retain the last term of (2) unless the microscopic approximation is also made. Zero net mass current is not a proof of zero non-rest matter current. For example, even the kinetic energy transported by a carrier with velocity $`v+w`$ and zero-mean internal velocity $`w`$ has terms $`\langle |w|^2\rangle v/2+\langle ww^T\rangle v`$ per unit mass at first order in $`v`$. Material stresses and binding energies can also matter. Equation (2) states exactly what must be subtracted in a more precise microscopic model. A constitutive memory kernel alone does not specify that subtraction. Likewise absorption, external work maintaining circulation, or a growing instability can invalidate the source-free periodic argument. If there are power densities, their difference contributes a first spatial moment to (2). Thus (3) answers the question at the accuracy of the nondispersive calculation, without identifying a conserved macroscopic wave flux with exact microscopic field momentum beyond that accuracy.
+A bounded first moment removes its derivative under long-time averaging. The last integral survives as an unknown. The oscillator energy balance alone cannot determine it. Any archived wave-current checks address only the energy side of this identity.
 
 ## Contributor
 

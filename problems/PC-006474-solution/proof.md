@@ -1,4 +1,8 @@
-# An outgoing two-channel packet with negative logarithmic curvature
+# A finite outgoing Wheeler–DeWitt packet under a finiteness-only boundary condition
+
+The packet is selected at large a. Boundedness under backward continuation does not select a particular state at zero size. In particular it does not impose the massless pₙ = 0 condition or establish an interacting analogue. The counterexample concerns only the weaker condition.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9226#issuecomment-8106850597) points to the extra boundary data in [Eq. (38)](https://arxiv.org/abs/1808.02032), [Sec. II.3](https://arxiv.org/abs/1812.08084) and [Eqs. (52)–(55)](https://arxiv.org/abs/2508.08747).
 
 **No.** For any $`H>0`$ take $`m=\sqrt{5}\,H/2`$ and any allowed $`n`$. I construct an exact even solution for which
 

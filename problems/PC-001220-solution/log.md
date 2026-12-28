@@ -7,3 +7,9 @@ I kept the lab and trajectory derivatives separate when multiplying the oscillat
 Developed with Codex. Dates are UTC. This problem shared a session with other research.
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9018#issuecomment-8103126859). Energy transport and a necessary momentum identity only. The previous momentum substitution, ring prediction and equations (3)–(4) are withdrawn.
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.

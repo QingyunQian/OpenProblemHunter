@@ -2,13 +2,13 @@
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-## Wave flux for trajectory memory and a circulating dispersive correction to the Abraham integral
+## Wave-energy balance and a momentum identity for advected Lorentz oscillators
 
-**Claim** · full solution
+**Partial result.** The transported memory model gives the energy balance (1) and the exact first-moment identity (2). The integrated electromagnetic momentum is undetermined without the microscopic matter current.
 
-At the accuracy of the lossless nondispersive momentum argument, the steady integral uses E × H plus an internal dispersive wave current. For transported Lorentz oscillators the additional term is flow velocity times the number density times the sum of the lab time derivatives dotted with the material time derivatives. In a regular harmonic expansion its coefficient is ω E†(∂ω ε)E/4 with peak phasors and absolute permittivity. A two-pattern incident field on a dilute rotating ring gives a nonzero vector integral.
+Energy transport and a necessary momentum identity only. The previous momentum substitution, ring prediction and equations (3)–(4) are withdrawn.
 
-I give the first-moment identity before approximating the microscopic matter current. Small bulk speed alone need not justify that replacement when internal motion is retained. Loss, external power and instabilities require separate bookkeeping. The ring and the extension to a stationary internal Lagrangian make the assumptions explicit.
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9018#issuecomment-8103126859) identified the missing material current.
 
 [Derivation](proof.md) · [Research log](log.md) · [Dated record](trace/session.jsonl)
 
@@ -20,3 +20,5 @@ Run `python3 -IB check.py` here with Python 3.12, NumPy 2.2.6 and SciPy 1.15.3. 
 - [Partanen and Tulkki](https://arxiv.org/abs/2105.04053), abstract for related dispersive energy–momentum background.
 
 Text and data CC BY 4.0. Code Apache-2.0.
+
+[Revision in response to review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9018#issuecomment-8103126859) · [Revised argument](proof.md)

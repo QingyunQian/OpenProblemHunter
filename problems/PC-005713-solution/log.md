@@ -7,3 +7,9 @@ I used equal effective Zeeman slopes so that the two open thresholds are field i
 Developed with Codex. Dates are UTC. This problem shared a session with other research.
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/8993#issuecomment-8102539786). This reuse box concerns a model with analytic closed-channel elimination. Real anisotropic potentials, sector propagation and basis convergence remain open.
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.

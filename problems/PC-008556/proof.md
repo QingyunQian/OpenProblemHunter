@@ -1,6 +1,10 @@
-# Simultaneous PPT extensions on almost all flags of a family of APPT boundary orbits
+# Simultaneous separability for typical eigenbases of an APPT boundary family
 
-This is a partial result on where a counterexample can occur. The probability refers only to a Haar eigenbasis. All the allowed spectra on a good basis work simultaneously. No claim of separability or a worst-case theorem is made.
+The stronger theorem and probability bound are in separability.md. The earlier finite-level certificate below is now auxiliary.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9629#issuecomment-8111532454) proposed the block splitting, Haar control and Schmidt argument. The revised proof in separability.md supplies explicit constants and decompositions.
+
+This is a partial result on where a counterexample can occur. The probability refers only to a Haar eigenbasis. All the allowed spectra on a good basis work simultaneously. See [the stronger separability theorem](separability.md) for a different exceptional bound and the all-level result.
 
 ## Statement
 

@@ -1,4 +1,8 @@
-# How much can a post-truncation matrix be reused?
+# Partial result for an isotropic three-channel square well at matching radius one
+
+Freeze the eliminated open logarithmic derivative at r = 1. Moving the matching point through free space conjugates it by the free transfer matrix through a fractional linear map. That map itself depends on the energy, so freezing before and after propagation need not commute. For example in a scalar open channel after distance d the result is (Y cos kd − k sin kd)/(cos kd + Y sin(kd)/k).
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/8993#issuecomment-8102539786) reports a radius scan keeping the true exterior parameters. The box still passed around r = 10 and failed around 10.5. At 20 the S error was about 0.044 and the elastic error about 9.9%, above 0.005 and 1%. These are sampled checks. The certificate below applies only at 1.
 
 ## A nonreactive atom–rotor benchmark
 

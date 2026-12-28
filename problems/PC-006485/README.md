@@ -1,19 +1,19 @@
-# PC-6485 · Local mass response on a stable negative-curvature wall and a causal collision-order completion
+# PC-6485 · A support test for a resummed local shell and its gradient limitations
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-6485) · [Proof](proof.md) · [Work log](log.md) · [Research record](trace/README.md)
 
-A stable planar profile gives a nonzero spacelike susceptibility in the resummed local hard-shell Boltzmann calculation. The ray selects energy 3T. Perturbative collisions cannot remove its leading coefficient. In contrast each finite Taylor coefficient in a controlled small displacement expansion has causal support.
+**Partial result.** In the stable wall example the resummed hard-shell expression has a formal spacelike tail. For t of order L its excess t/(72 L² T²) is far below 1/T when LT is large. This does not establish a mismatch at controlled kinetic resolution.
 
-I identify the real-time contributions that restore causality through the first scattering order for a quartic scalar. The construction varies the two-time propagators and the collision self-energy together. A resolution estimate explains why the strict support discrepancy does not itself imply a transport-order error in smooth wall friction.
+Support diagnostic only. Timelike coefficient matching, imaginary-energy modes and a kinetic collision correction remain open.
 
 ## Reproduction
 
 This is an analytic submission. See the [proof](proof.md) and the [checks of limiting cases and hypotheses](checks.md).
 
-This addresses the restoration alternative in a specified interacting theory. It distinguishes hard-shell pointwise support from a weak expansion. It does not infer acausal information transfer in the field theory or give a general numerical friction correction.
-
 ## Sources
 
 [WallGo, Sec. 4 and App. D](https://arxiv.org/abs/2510.27691), [range of validity of transport](https://arxiv.org/abs/hep-ph/0512155), [off-shell scalar transport](https://arxiv.org/abs/nucl-th/0401046).
+
+[Revision in response to review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9726#issuecomment-8112629705) · [Revised argument](proof.md)

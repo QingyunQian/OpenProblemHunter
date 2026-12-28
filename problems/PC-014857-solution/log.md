@@ -9,3 +9,9 @@ I projected onto 4 through 256 symmetric modes and checked the analytic stress m
 Developed with Codex. Dates are UTC. This problem shared a session with other research.
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9363#issuecomment-8108517422). The base-drag branch η = 1 assumes ν₁ = 1. General flow alignment requires solving for the nonuniform base and linearizing again.
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.

@@ -1,4 +1,8 @@
-# A quantitative test of the short-range frame transformation
+# Partial three-state MQDT benchmark with two hyperfine energy conventions
+
+Keep the same exterior and physical energy in both calculations. The table removes A(S·I − 1/4) inside. Removing A S·I alone leaves −A/4 inside, equivalently increasing the interior depth D by A/4 without moving the thresholds. A global energy shift would act outside too. The two approximations therefore differ physically.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/8997#issuecomment-8102869228) supplied the alternate convention and numerical rerun. At E = 0.002 the shifts for c = 0.01, 0.02, 0.08 are about +33, +8.4, +0.60 true widths. The middle case has about −99.8% inelastic rate error at the true centre.
 
 ## A nonreactive atom–rotor benchmark
 
@@ -90,7 +94,7 @@ Take incident channel 2. In units $`\pi\hbar a/\mu`$ the inelastic and elastic r
 | $`(1,1,.9)`$ | .2660 | −.18633 | −.20175 | .00050 | −.31239 | .37912 |
 | $`(.999,.999,.999)`$ | .1295 | −.00168 | −.00203 | .000004 | −.07063 | .25537 |
 
-For example require center shift below $`.1`$ widths, width error below $`5\%`$, and relative rate errors below $`6\%`$ at both specified fields. Only dropping the hyperfine term alone passes among these five cases. The checker additionally reports maximum absolute rate differences on a fixed 51-field grid plus 41 fields resolving the physical line, because relative tolerances near interference zeros can be misleading.
+For example require center shift below $`.1`$ widths, width error below $`5\%`$, and relative rate errors below $`6\%`$ at both specified fields. Only removing the whole shifted term passes by direct measurement in this table. The alternate convention fails. None passes the sufficient certificates. For the shifted omission the centre bound is about 290 widths for a measured 0.0084, and the review finds about 1.7 even for 99.9% retention, above the 0.1 target. The checker additionally reports maximum absolute rate differences on a fixed 51-field grid plus 41 fields resolving the physical line, because relative tolerances near interference zeros can be misleading.
 
 For $`001`$ at $`E=.002`$ one obtains the following trend as spin–rotation mixing grows.
 

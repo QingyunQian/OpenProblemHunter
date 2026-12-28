@@ -2,13 +2,13 @@
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-## An exact regular outgoing Wheeler–DeWitt packet with negative small-field curvature
+## A finite outgoing Wheeler–DeWitt packet under a finiteness-only boundary condition
 
-**Claim** · full solution
+**Partial result.** With only finiteness at a = 0, the two-level large-a data at m/H = √5/2 yield an even outgoing solution with K(a)/a tending to −3H along a geometric sequence.
 
-For m/H = √5/2 and any allowed mode number, I construct an even finite outgoing solution of the full constraint with K(a)/a tending to −3H along a geometric sequence. A backward energy estimate lifts a two-channel asymptotic expansion to an exact solution and controls the field derivatives needed for this limit.
+Finiteness alone allows negative curvature. The sign under the tunneling state-selection rule remains open.
 
-Outgoing is tested in flux norm at large scale factor, with zero flux at infinite field. The wave extends smoothly to zero size. There is no separate choice of injected state, vacuum or Robin data there.
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9226#issuecomment-8106850597) points to the extra boundary data in [Eq. (38)](https://arxiv.org/abs/1808.02032), [Sec. II.3](https://arxiv.org/abs/1812.08084) and [Eqs. (52)–(55)](https://arxiv.org/abs/2508.08747).
 
 [Derivation](proof.md) · [Research log](log.md) · [Dated record](trace/session.jsonl)
 
@@ -20,3 +20,5 @@ Run `python3 -IB check.py` here with Python 3.12 and SymPy. Compare with [output
 - [On quantum creation of a toroidal universe, Sec. 2.2](https://arxiv.org/pdf/2508.08747) for the distinction between boundary regularity and a Gaussian condition.
 
 Text and data CC BY 4.0. Code Apache-2.0.
+
+[Revision in response to review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9226#issuecomment-8106850597) · [Revised argument](proof.md)
