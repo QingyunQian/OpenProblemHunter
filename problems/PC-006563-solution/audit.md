@@ -12,6 +12,10 @@
 
 **Validity after diagonalization.** No claim of classical hardness is conditioned on the margin event. Instead the average error on unconditioned blocks exceeds the probability of any violation. Every chosen block and every default block has the simultaneous fixed-oracle margin. Diagonalization never changes an accessible bit after freezing a machine's test. There is no promise to be checked by the decider.
 
+**Two parameter choices.** [The time tradeoff](tradeoff.md) uses $`n^2`$ row bits and $`n`$ column bits, while the first proof uses $`n`$ and $`\lceil\sqrt n\rceil`$. The repeated-copy decoder only needs a bound on the number of touched leaves and the available zero rows. Its record cost per edit is $`O(n\log n)`$ in the widened construction, below the $`n^2`$ bits paid by the row choice.
+
+**Quantifier order and validity.** Every proposed budget has its own overflow test and its own game-depth estimate. Only the hint argument uses the larger circuit combining all the tests. Validity is imposed after estimating the success probability. The small list of columns is used by the alternating upper bound only. The verifier still draws an independent uniform column from the whole row.
+
 ## Contributor
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
