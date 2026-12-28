@@ -27,3 +27,9 @@
    - Exploited the exact donor-shifted bath displacement unitary $\hat{U}_1$ to reduce $N$ correlated Drude–Lorentz baths to $N - 1$ independent baths with identically zero initial ADOs and direct linear-solve MFPT $-\mathcal{L}_{\mathrm{HEOM}}^{-1}\vec{\rho}(0)$.
    - Diagnosed and resolved two classic HEOM numerical artifacts: (i) $K_{\mathrm{Pade}} = 0$ classical OU noise lacks Boltzmann suppression on upward gaps $\beta\Delta E \gg 1$, and (ii) single-tier Padé truncation ($D_{\mathrm{Pade}} = 1$) breaks positivity at large $\beta\Delta E$, whereas full two-tier Padé HEOM ($K_{\mathrm{Pade}} = 2, 3$, $D_{\mathrm{Pade}} = 2$) with block-diagonal-preconditioned GMRES restores exact quantum detailed balance and confirms MFPT scaling across $N = 2$ (all 4 elementary mechanisms) and $N = 4$ (`SH`, correlated `D-SH` at $\rho = 0.5$, and `D-SE` with exponential bridge-population suppression).
    - Packaged and executed the complete standalone `verify_all.py` suite.
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9164#issuecomment-8106320349). Partial result on the candidate classification and the static resonance problem. The 25/11 count concerns ties with exactly two minimizing labels somewhere in parameter space. The non-strict sets also include plateaus and multiple ties. I withdraw the identification of the exact quantum exponent with the candidate, the strict exclusion of flickering resonance and the previous general threshold table. Matching dynamical bounds and access to resonant configurations remain open.
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.

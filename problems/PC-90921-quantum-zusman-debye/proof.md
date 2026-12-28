@@ -340,7 +340,7 @@ Numerical checks in `verify_all.py` illustrate selected consequences of the deri
 ## References
 
 1. G. Trenins and J. O. Richardson, *Nonadiabatic instanton rate theory beyond the golden-rule limit*, J. Chem. Phys. **156**, 174115 (2022), doi:10.1063/5.0088518, arXiv:2202.08874.
-2. R. A. Zarotiadis, J. E. Lawrence, and J. O. Richardson, *Nonadiabatic ring-polymer instanton rate theory: a generalised dividing-surface approach*, J. Chem. Phys. **163**, 044102 (2025), arXiv:2505.04770.
+2. R. A. Zarotiadis, J. E. Lawrence, and J. O. Richardson, *Nonadiabatic ring-polymer instanton rate theory: a generalised dividing-surface approach*, J. Chem. Phys. **163**, 044114 (2025), arXiv:2505.04770.
 3. *Nonadiabatic ImF instanton rate theory*, J. Chem. Phys. **164** (2026), doi:10.1063/5.0294049.
 4. *Kinetically constrained ring-polymer molecular dynamics extended to all regimes of electronic coupling*, J. Chem. Phys. **165** (2026), doi:10.1063/5.0346874.
 5. *Uniform instanton theory for bridge-mediated nonadiabatic tunneling*, arXiv:2610.03462 (2026).

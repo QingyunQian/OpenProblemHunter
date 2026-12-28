@@ -1,33 +1,9 @@
 #!/usr/bin/env python3
 """
-Verification suite for PC-90914:
-Fourth-order nonadiabatic instanton rate theory in the Marcus inverted regime
-for general multidimensional anharmonic and non-Condon systems.
-
-Checks implemented (all tolerance-checked, self-contained on standard CPU):
-  Check 1: Exact 1D crossed linear-diabat continuation to tau_p < 0
-           (exact k4A, exact Dawson-function k4B sign reversal, uniform < 2.8%
-            bound of the Taylor-expanded j_n^sc formula, exact corner+edge
-            small-hbar asymptotic expansion).
-  Check 2: Continuum Gaussian-cutoff Ohmic spin-boson benchmark in the inverted
-           regime (Case (i)): direct-vs-deformed Cauchy identity check
-           (including exact closing segments at i*T0, i*T1), strict action
-           hierarchy 0 < S2 < S4A < 2*S2, and separate small-hbar convergence
-           of both k4A and k4B to exact regularized quantum quadratures.
-  Check 3: Smooth anharmonic + strongly non-Condon open-channel scattering
-           benchmark in the inverted regime (Case (ii)): V_A(q) = exp(-0.8*q),
-           V_B(q) = 2*exp(-1.6*q) - 1, Delta(q) = exp(-0.8*q). Exact continuum
-           quantum probabilities P_2(E), P_4A(E), P_4B(E) via 4th-order Numerov
-           scattering states and exact Re[G_J^+(E)] inhomogeneous BVP
-           (Wronskian-checked), verifying separate convergence of both k4A and
-           k4B to zero relative error as hbar -> 0.
-  Check 4: Multidimensional (f = 1, 2, 3) mode-coupled anharmonic non-Condon
-           ring-polymer instanton audit: exact Morse indices for H_RP^(2)
-           (N_B*f + 1), Sigma_2 (f + 1), Sigma_4A (2*f + 3), H_RP^(4A)
-           (2*N_B*f + 3), Phi_0 (f + 1), Phi_1 (2*f + 1); exact (-1)^f sign
-           cancellations in even and odd dimensions; Theta_+ < 0, Theta_- > 0,
-           d_0 > 0, d_1 > 0; and van Vleck vs discrete ring-polymer determinant
-           equivalence to < 1e-10.
+Finite grid checks for PC-90914. Crossed linear diabats, Gaussian-Ohmic
+quadrature, Numerov scattering with a spatial refinement comparison,
+and finite ring-polymer Hessians. These examples do not prove the
+analytic or saddle hypotheses in proof.md.
 """
 
 import math
@@ -491,7 +467,7 @@ def run_check_2():
 
     assert abs(e_4A_g) < 0.01 and errs_4A_u[-1] < 0.02 and errs_4A_u[-1] < 0.35 * errs_4A_u[1]
     assert errs_4B[-1] < 0.035 and errs_4B[-1] < 0.15 * errs_4B[0]
-    print("  PASS Check 2! Both k4A and k4B converge cleanly to 0 relative error in Case (i).\n")
+    print("  Check 2: finite-grid spin-boson comparisons passed.\n")
 
 
 # =============================================================================
@@ -785,11 +761,28 @@ def run_check_3():
         e4Au_list.append(abs(e4Au))
         e4B_list.append(abs(e4B))
         print(f"       {hbar:8.5f} | {e2:+10.3e} | {e4Ag:+10.3e} | {e4Au:+10.3e} | {e4B:+10.3e} | {e4B_cd:+10.3e} | {max_ae:8.1e}")
+        if hbar == 0.00625:
+            finer = 2 * (nq_loc - 1) + 1
+            fine_val, fine_max = 0., 0.
+            parts = []
+            for Ev, Ew in zip(E2_pts, E2_wts):
+                _, _, P4B_fine, ae = exact_P_at_E(Ev, hbar, qmin=-1.2, qmax=26.0, nq=finer)
+                w_b = Ew * math.exp((S2_v - bh * Ev) / hbar) / (2.0 * math.pi * hbar)
+                parts.append((ae, Ev, w_b * P4B_fine))
+                fine_val += w_b * P4B_fine
+                fine_max = max(fine_max, ae)
+            rel = fine_val / k4B_qm_s - 1.0
+            print(f"  Spatial grid refinement {nq_loc} -> {finer}, fixed energy quadrature")
+            print(f"  Wronskian maxima {max_ae:.6e} -> {fine_max:.6e}")
+            ae, ev, part = max(parts)
+            print(f"  Fine maximum at E={ev:.6f}, fraction of weighted k4B={part/fine_val:.5e}")
+            print(f"  k4B relative grid change {rel:+.6e}, fine non-Condon error {k4B_nc_s/fine_val - 1:+.6e}")
+            assert abs(rel) < 0.001
 
     assert e2_list[-1] < 5e-4 and e4Ag_list[-1] < 0.05 and e4Au_list[-1] < 0.01
     assert e4Ag_list[-1] < 0.15 * e4Ag_list[0] and e4Au_list[-1] < 0.25 * e4Au_list[0]
     assert e4B_list[-1] < 0.04 and e4B_list[-1] < 0.65 * e4B_list[-2]
-    print("  PASS Check 3! Anharmonic + non-Condon k4A and k4B both converge cleanly to 0.\n")
+    print("  Check 3: finite-grid scattering comparisons passed.\n")
 
 
 # =============================================================================
@@ -1123,7 +1116,7 @@ def run_check_4():
               f"idx(RP2)={NB*f+1}, idx(Sig2)={f+1}, idx(RP4A)={2*NB*f+3}, "
               f"idx(Phi0)={f+1}, idx(Phi1)={2*f+1}, pref4A_vV_vs_RP={rel_4A_rp:.2e}")
 
-    print("  PASS Check 4! All Morse indices, Maslov sign cancellations, and RP determinants verified.\n")
+    print("  Check 4: selected f=1,2,3 discrete Hessians and determinants passed.\n")
 
 
 if __name__ == "__main__":

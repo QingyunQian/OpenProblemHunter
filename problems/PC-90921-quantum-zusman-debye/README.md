@@ -20,7 +20,7 @@ For the four contour domains see [Trenins and Richardson, Eq. (43)](https://arxi
 
 - https://arxiv.org/abs/2202.08874 (G. Trenins and J. O. Richardson, J. Chem. Phys. 156, 174115, 2022; full LaTeX source inspected for Sec. III, V.2, VI, Appendix E)
 - https://doi.org/10.1063/5.0088518 (Crossref metadata verified)
-- https://arxiv.org/abs/2505.04770 (R. A. Zarotiadis, J. E. Lawrence, and J. O. Richardson, J. Chem. Phys. 163, 044102, 2025)
+- https://arxiv.org/abs/2505.04770 (R. A. Zarotiadis, J. E. Lawrence, and J. O. Richardson, J. Chem. Phys. 163, 044114, 2025)
 - https://doi.org/10.1063/5.0294049 (J. Chem. Phys. 164, 2026; Crossref metadata verified)
 - https://doi.org/10.1063/5.0346874 (J. Chem. Phys. 165, 2026; Crossref metadata verified)
 - https://arxiv.org/abs/2610.03462 (Uniform instanton theory for bridge-mediated nonadiabatic tunneling, 2026)

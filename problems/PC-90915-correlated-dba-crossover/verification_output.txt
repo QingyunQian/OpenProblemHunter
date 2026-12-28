@@ -1,47 +1,45 @@
-==============================================================================
-PC-90915 COMPLETE INDEPENDENT VERIFICATION SUITE
-==============================================================================
 
-[CHECK 1] Exact Quantum Detailed Balance (Gamma_A = 0)
-  N=2 (L=2.0): P2/P1 = 19.0155 vs Gibbs exp(3) = 20.0855 (rel diff 0.053, finite-V shift)
-  N=4 (rho=0.5, L=2.5): HEOM pops = [0.212  0.0484 0.0487 0.691 ], Gibbs = [0.2026 0.0452 0.0452 0.707 ], max diff = 0.0160
-  PASS: Quantum detailed balance verified.
-
-[CHECK 2] Exact Drude-Lorentz Lineshape Quadrature (Theorem 1)
-  Normal region (Delta=-1.5, b=3, a=0.5): saddle exp at L=6,10,14 = [0.49604, 0.55041, 0.56055] -> Marcus 0.56250 (> 0.50)
-  Inverted region (Delta=-6, b=2, a=0.8): I_down/I_1quantum at L=6,10,14 = [1.1539, 1.0831, 1.0575] -> 1.000
-  PASS: Exact Drude-Lorentz lineshape dichotomy verified.
-
-[CHECK 3] Exact N=2 Converged Pade HEOM (All 4 Elementary Mechanisms)
-  Marcus normal   : -ln(k)/L = [2.0129, 2.103], local slope = 2.2383 (pred 2.25)
-  Zusman slow     : -ln(k)/L = [2.4193, 2.4137], local slope = 2.3912 (pred 2.60)
-  Drude inverted  : -ln(k)/L = [3.4291, 3.2213], local slope = 2.9097 (pred 2.50)
-  Lorentzian tail : -ln(k)/L = [4.6964, 4.4509], local slope = 3.5508 (pred 3.00)
-  PASS: All 4 elementary block mechanisms confirmed by exact N=2 HEOM.
-
-[CHECK 4] Exact N=4 Converged Pade HEOM & (3,0,3,0,1) Benchmark
-  Benchmark (3,0,3,0,1): L-SE=7.00, SE=8.25, MRH=13.00, SH=13.25
-  Frozen-bath non-Hermitian L-SE at L=3,4: -ln(Gamma)/L = [11.2201, 10.3808], local slope = 7.8629 (pred 7.0 + 3/3.5 ~ 7.86)
-  N=4 HEOM SH   (rho=0.0, Phi=2.3125): -ln(k)/L=[3.116, 2.6546], slope=1.962, <P_B>=['4.24e-01', '3.76e-01']
-  N=4 HEOM D-SH (rho=0.5, Phi=2.5500): -ln(k)/L=[5.5678, 4.6781], slope=3.344, <P_B>=['5.76e-01', '5.17e-01']
-  N=4 HEOM D-SE (rho=0.0, Phi=6.3000): -ln(k)/L=[9.8259, 9.2926], slope=7.693, <P_B>=['1.38e-02', '2.97e-03']
-  PASS: Converged N=4 HEOM confirms hopping, correlated Drude hopping, and superexchange.
-
-[CHECK 5] Flickering Resonance Exact Formula, Inclusion Bound & Global Exclusion
-  Benchmark I_FR^(1)(3,0,3,0; N=4) = 12.375000 == 99/8 (Phi_FR = 16.375)
+[CHECK 5] Flickering Resonance Static Formula and Inclusion Bound
+  Benchmark I_FR^(1)(3,0,3,0; N=4) = 12.375000 == 99/8
   Closed-form R^-1 verified (<1e-11) & inclusion bound min gap = 2.977e-03 >= 0 (sharpness confirmed)
-  PASS: Global FR exclusion over all detuning windows gamma in [0, 1] verified for N=4,5,6,8.
 
-[CHECK 6] Exact O(N^2) Reduction (vs 2^(N-2) Brute Force) & Lemma 1 Non-Singularity
-  O(N^2) vs 2^(N-2) max error = 7.11e-15 (< 1e-11); Lemma 1 min saddle denominator = 7.254e-03 > 0
-  PASS: Exact O(N^2) reduction and uniform bridge non-singularity verified.
-
-[CHECK 7] Complete Regime Existence, rho-Dependent Splits & All 24 Active Boundaries
-  All 9 regime classes have verified strict interior witnesses (margin > 0.05).
-  Verified exact rho-dependent splits: L-SH (4 vs 5), MRH (N vs 2N-3), D-cutoff (1), L-SE collapse (2N-1).
-  Verified all 21/21 fixed-(rho,alpha) active boundaries + 3/3 five-dimensional alpha=1 boundaries!
-  PASS: Complete 9-class / 36-pair classification (21 + 3 + 12 = 36) verified.
-
-==============================================================================
-ALL 7 VERIFICATION SUITES PASSED 100% IN 12.64s
-==============================================================================
+[CHECK 6] Exact O(N^2) Reduction (vs 2^(N-2) Brute Force)
+  Maximum error against brute force 7.11e-15
+CERT SE L-SE N 4 rho,alpha,d,g,b 0,3/2,294169566711/10000000000,-58368991/200000000,458368991/200000000 axis g radius 1/100000
+CERT SE D-SE N 4 rho,alpha,d,g,b 0,1/2,183854776961/10000000000,-8442199453/5000000000,1371131641/5000000000 axis g radius 1/100000
+CERT SE MRH N 4 rho,alpha,d,g,b 0,3/2,6241314773/10000000000,-11601650373/5000000000,35650646449/10000000000 axis d radius 1/100000
+CERT SE SH N 4 rho,alpha,d,g,b 0,3/2,26183333333/10000000000,-1/10,3/2 axis d radius 1/100000
+CERT SE D-MRH N 4 rho,alpha,d,g,b 4/5,3/10,1070746949/5000000000,-18987511409/5000000000,15749405971/2000000000 axis d radius 1/100000
+CERT SE D-SH N 4 rho,alpha,d,g,b 0,1/2,15749369531/5000000000,-926821319/1250000000,11226909137/10000000000 axis d radius 1/100000
+CERT SE L-MRH N 4 rho,alpha,d,g,b 1/100,11/2,8567842087260591/25000000000000000,-17/5,9/5 axis d radius 1/100000
+CERT SE L-SH N 4 rho,alpha,d,g,b 0,3/2,15521763939/5000000000,-1424959343/5000000000,9506578391/10000000000 axis d radius 1/100000
+CERT L-SE L-MRH N 4 rho,alpha,d,g,b 1/100,11/2,7740115213907879/10000000000000000,-17/2,42/25 axis d radius 1/100000
+CERT L-SE MRH N 4 rho,alpha,d,g,b 0,3/2,614030437/1000000000,-1850592473/2000000000,17150686783/5000000000 axis d radius 1/100000
+CERT L-SE SH N 5 rho,alpha,d,g,b 4/5,3/2,1932095523/1250000000,-256293331/5000000000,40088865639/10000000000 axis d radius 1/100000
+CERT L-SE L-SH N 4 rho,alpha,d,g,b 0,3/2,21156274923/10000000000,-375595892137/10000000000,18906920119/10000000000 axis d radius 1/100000
+CERT L-SE D-SH N 5 rho,alpha,d,g,b 4/5,3/10,20408867969/10000000000,-1677317/5000000000,3181848251/1000000000 axis d radius 1/100000
+CERT D-SE D-MRH N 4 rho,alpha,d,g,b 0,1/2,5/9,-8,18/5 axis d radius 1/100000
+CERT D-SE D-SH N 4 rho,alpha,d,g,b 0,1/2,49392793159/10000000000,-367566549921/10000000000,8098347439/10000000000 axis d radius 1/100000
+CERT MRH D-MRH N 4 rho,alpha,d,g,b 0,1/2,2/5,-112855339/25000000,7/2 axis d radius 1/100000
+CERT MRH L-MRH N 4 rho,alpha,d,g,b 0,3/2,7/20,-109/20,19/5 axis d radius 1/100000
+CERT MRH L-SH N 4 rho,alpha,d,g,b 1/2,7/2,1533675713/5000000000,-14484087201/5000000000,27410120237/10000000000 axis d radius 1/100000
+CERT SH D-SH N 4 rho,alpha,d,g,b 0,1/2,3965688387/5000000000,-913972641/1250000000,550511139/5000000000 axis d radius 1/100000
+CERT SH L-SH N 4 rho,alpha,d,g,b 0,3/2,4047671499/10000000000,-9144120921/5000000000,2335913341/10000000000 axis d radius 1/100000
+CERT L-MRH L-SH N 4 rho,alpha,d,g,b 0,7/2,10048747663/10000000000,-7711923357/156250000,299517253/200000000 axis d radius 1/100000
+CERT D-MRH L-SE N 4 rho,alpha,d,g,b 99/100,1/100,299/3500,-23/35,35 axis d radius 1/100000
+CERT D-SE L-SE N 4 rho,alpha,d,g,b 0,1,5,-5,1 axis alpha radius 1/100000
+CERT D-MRH L-MRH N 4 rho,alpha,d,g,b 0,1,3/10,-8,18/5 axis alpha radius 1/100000
+CERT D-SH L-SH N 4 rho,alpha,d,g,b 0,1,1/10,-10,1/2 axis alpha radius 1/100000
+25 distinct two-way ties certified using rational arithmetic.
+Exact plateau and three-way intersection checks passed.
+Counterexample to the former D-MRH / L-SE exclusion
+SE 1683733591801/232855840000
+MRH 109471209/15601600
+SH 270811/30625
+D-SE inf
+D-MRH 7
+D-SH 3221/400
+L-SE 7
+L-MRH 799/100
+L-SH 3221/400
+All static, reduction and candidate tie checks passed.
