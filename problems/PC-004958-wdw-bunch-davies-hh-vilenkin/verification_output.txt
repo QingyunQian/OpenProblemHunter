@@ -1,0 +1,99 @@
+==============================================================================
+[1] WDW -> FADDEEV-POPOV -> EFFECTIVE SCHRODINGER IDENTITY (K >= 0, GENERAL p)
+==============================================================================
+  K=0.000, H0=1.3: Sturm-Liouville rel_err=4.92e-10, V_Q - 9/(8a^2)=2.65e-10
+  K=1.000, H0=1.0: Sturm-Liouville rel_err=4.12e-09, V_Q=+0.27446674
+  K=7.304, H0=0.7: Sturm-Liouville rel_err=2.18e-11, V_Q=+0.01841334
+  Factor-ordering equivalence verified across p in [-2, 3.5] (max rel err < 1e-7)
+  [PASS] Module 1
+
+==============================================================================
+[2] FLAT-dS (K=0) BUNCH-DAVIES ODE RESIDUALS & LATE-TIME delta_k (2306.14948)
+==============================================================================
+  Max rel ODE residuals: Om0=2.54e-12, Gamma=4.26e-11, Om1=6.24e-12
+  Early-time BD limit (x=-1e4): |Re(Om1)-3H0^2/(2k^2)|=1.41e-08, |Gamma|=3.63e-09
+  Late-time delta_k (x=-1e-5): rel err vs 4-2*gamma_E-2*ln(-2x) = 3.59e-08
+  [PASS] Module 2
+
+==============================================================================
+[3] CLOSED-S^3 EXACT CLOSED-FORM SOLUTIONS: ODE RESIDUALS & SOUTH-POLE LIMITS
+==============================================================================
+  n= 2: ODE max_res=(G:3.92e-12, O1:6.48e-11) | HH_SP Om1=-0.500007 (pred -0.500000) | Vil_SP Om1=+1.496365 (pred +1.500000)
+  n= 3: ODE max_res=(G:9.32e-12, O1:4.17e-11) | HH_SP Om1=-0.375005 (pred -0.375000) | Vil_SP Om1=+0.750139 (pred +0.750000)
+  n= 5: ODE max_res=(G:6.86e-12, O1:4.43e-11) | HH_SP Om1=-0.250003 (pred -0.250000) | Vil_SP Om1=+0.375438 (pred +0.375000)
+  n=12: ODE max_res=(G:2.38e-12, O1:1.72e-11) | HH_SP Om1=-0.115386 (pred -0.115385) | Vil_SP Om1=+0.138017 (pred +0.136364)
+  [PASS] Module 3
+
+==============================================================================
+[4] UNIVERSAL TURNING-POINT ZERO-RESIDUE / ZERO-MONODROMY THEOREM
+==============================================================================
+  Exact dS (nu=3/2, alpha=2.00)                       : |Res(U')|=1.10e-12, |Res(V')|=5.30e-12
+  Slow-roll Tensor (eps=0.02, alpha=2.06)             : |Res(U')|=9.65e-13, |Res(V')|=5.04e-12
+  Slow-roll Scalar (eps=0.02, delta=-0.01, alpha=2.15): |Res(U')|=7.52e-13, |Res(V')|=4.48e-12
+  Massive scalar (m^2/H^2=0.50, alpha=1.50)           : |Res(U')|=2.68e-12, |Res(V')|=7.47e-12
+  Excited Bogoliubov state (arbitrary complex y, y')  : |Res(U')|=2.04e-11, |Res(V')|=2.13e-11
+  [PASS] Module 4
+
+==============================================================================
+[5] EXACT RATIONAL PROOF: PARTIAL FRACTIONS & HARMONIC THEOREMS (n = 2..20)
+==============================================================================
+  Verified exact rational identities with ZERO error for all n = 2..20:
+    Re(Gamma_n^HH)   ~ (H0^2 th^4 / (3 sqrt(K))) * [ n(n^2-1)(8 H_{2n} - 18 + 8 ln(2|th|)) - 2(n^2+2n-1) ]
+    Re(Omega_{n;1}^HH) ~ H0^2 th^2 * [ 5 - 4 H_{2n} + 2 H_n - 2 ln(2|th|) ]
+    delta_n^HH(th)   ~ (H0^2 / (K^{3/2} n(n^2-1))) * [ 4 - 2 H_n + (n^2+2n-1)/(n(n^2-1)) - 2 ln(2|th|) ]
+  [PASS] Module 5
+
+==============================================================================
+[6] CONTROLLED FLAT-SLICING LIMIT K -> 0^+ (n -> inf AT FIXED x = k*chi)
+==============================================================================
+  At fixed x = k*chi = -0.35: flat BD delta_k * k^3 = +3.2462285834
+  n=  5: err(Om0)=8.459e-03, err(Om1)=1.707e-03, err(Gam)=7.999e-04, err(delta)=2.336e-01 | n^2*err(delta)=5.840459
+  n= 10: err(Om0)=2.111e-03, err(Om1)=4.254e-04, err(Gam)=1.986e-04, err(delta)=5.600e-02 | n^2*err(delta)=5.599983
+  n= 20: err(Om0)=5.276e-04, err(Om1)=1.063e-04, err(Gam)=4.955e-05, err(delta)=1.386e-02 | n^2*err(delta)=5.542722
+  n= 40: err(Om0)=1.319e-04, err(Om1)=2.656e-05, err(Gam)=1.238e-05, err(delta)=3.455e-03 | n^2*err(delta)=5.528576
+  n= 80: err(Om0)=3.297e-05, err(Om1)=6.640e-06, err(Gam)=3.095e-06, err(delta)=8.633e-04 | n^2*err(delta)=5.525050
+  n=160: err(Om0)=8.243e-06, err(Om1)=1.660e-06, err(Gam)=7.738e-07, err(delta)=2.158e-04 | n^2*err(delta)=5.524169
+  Superhorizon (x=-1e-4) n= 20: n^2*Delta = 22.10685978 (O(n^-2) pred 22.04662172, O(n^-4) resid=1.63e-04)
+  Superhorizon (x=-1e-4) n= 50: n^2*Delta = 22.05623787 (O(n^-2) pred 22.04662172, O(n^-4) resid=4.17e-06)
+  Superhorizon (x=-1e-4) n=100: n^2*Delta = 22.04902498 (O(n^-2) pred 22.04662172, O(n^-4) resid=2.60e-07)
+  [PASS] Module 6
+
+==============================================================================
+[7] UNITARITY & FADDEEV-POPOV INNER-PRODUCT CONSERVATION THROUGH O(kappa^1)
+==============================================================================
+  Flat dS (K=0, k=1.5)    : max |d/dchi ln ||tilde_psi||_FP^2| through O(kappa^1) = 1.78e-15
+  Closed S^3 (K=1, n=3)   : max |d/dchi ln ||tilde_psi||_FP^2| through O(kappa^1) = 4.44e-16
+  Closed S^3 (K=1, n=7)   : max |d/dchi ln ||tilde_psi||_FP^2| through O(kappa^1) = 2.70e-17
+  [PASS] Module 7
+
+==============================================================================
+[8] BOUNDARY-CHOICE DISCREPANCY CHANNELS D1, D2, D3 & CORRELATOR SHIFTS
+==============================================================================
+  [D1] FLT Dirichlet tunneling (n=3, th=-0.05): Re(Om0_BD)=+5.877549e-02, Re(Om0_FLT)=-5.877549e-02 (< 0: NON-NORMALIZABLE)
+  [D2] Small-throat pure-Gaussian initial data at a0 (n=3, theta_f=-0.05):
+    a0=0.20: d_HH-d_ref=-2.689e-07 (ratio/pred=1.0756) | d_Vil-d_ref=+1.204e+05 (ratio/pred=0.9636) | dGam_Vil/pred=0.8806
+    a0=0.10: d_HH-d_ref=-3.977e-09 (ratio/pred=1.0181) | d_Vil-d_ref=+7.927e+06 (ratio/pred=0.9908) | dGam_Vil/pred=0.9691
+  [D3] Covariant finite-c boundary parameter (arXiv:2610.39965, l=2, n=3):
+    c*H0^2=0.0001 near-NB (c2=+1) : f(c)=2.0033e-12, dP/P0=+4.0066e-12
+    c*H0^2=0.0001 near-dS (c2=-1) : f(c)=8.9879e-01, dP/P0=+1.7761e+01
+    c*H0^2=0.0100 near-NB (c2=+1) : f(c)=2.3843e-06, dP/P0=+4.7686e-06
+    c*H0^2=0.0100 near-dS (c2=-1) : f(c)=3.3057e-01, dP/P0=+9.8762e-01
+  [PASS] Module 8
+
+==============================================================================
+[9] NON-PERTURBATIVE 2D WDW PDE STRAIGHT THROUGH TURNING POINT a = a_* = 1
+==============================================================================
+  kappa=0.0200: err(Om1)=8.502e-04, err(Gamma)=1.337e-04, err(delta)=1.429e-04
+  kappa=0.0100: err(Om1)=4.226e-04, err(Gamma)=6.448e-05, err(delta)=7.289e-05
+  kappa=0.0050: err(Om1)=2.116e-04, err(Gamma)=3.269e-05, err(delta)=3.629e-05
+  Richardson (0.010 & 0.005): err(Om1)=1.618e-06, err(Gamma)=1.008e-06, err(delta)=3.158e-07
+  Factor ordering p=-1.0 vs p=+1.0 (kappa=0.01): |ddelta|=8.68e-06, |dGamma|=6.38e-08
+  Factor ordering p=+0.0 vs p=+1.0 (kappa=0.01): |ddelta|=2.17e-06, |dGamma|=1.83e-08
+  Factor ordering p=+2.0 vs p=+1.0 (kappa=0.01): |ddelta|=2.17e-06, |dGamma|=1.83e-08
+  Factor ordering p=+3.0 vs p=+1.0 (kappa=0.01): |ddelta|=8.68e-06, |dGamma|=6.38e-08
+  Vilenkin backward tunneling to a=0.35: Om_under=+2.943242+3.77e-13j vs Om0_dom=+2.940628 (REGULAR!)
+  [PASS] Module 9
+
+==============================================================================
+ALL 9 VERIFICATION MODULES PASSED SUCCESSFULLY.
+==============================================================================
