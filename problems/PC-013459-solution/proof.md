@@ -4,6 +4,8 @@
 
 We use geometric in the sense including woven currents, with analytic plaques without interior boundary in the approximation boxes, as in [Dujardin, Sections 1.1–1.3 and Question 1.3](https://arxiv.org/pdf/2109.04185). The argument will be local on every open set where an approximating current admits a web. In particular it will not depend on which grid was chosen.
 
+The [supplement](threshold.md) proves the sharp mass exponent for Lipschitz potentials in every allowed dimension and identifies the largest fraction captured by a nested web in these examples.
+
 ## 1. The real convex input
 
 For a finite even measure on the unit sphere in $`\mathbb R^3`$ write
