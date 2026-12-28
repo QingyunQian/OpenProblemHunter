@@ -1,0 +1,105 @@
+electrons per position, per square Angstrom (1 Angstrom pixels) 270 30.0
+central derivative agrees within 1e-6*(1+abs(derivative))
+matched means relRMS oracleRMS highCos
+1.48701 0.97476 0.13552
+2.72063 0.96273 0.16612
+wins 0 11 9
+minimum paired improvements -1.33838 -0.01557 -0.08572
+mismatch means relRMS oracleRMS highCos
+1.49825 0.97229 0.14706
+2.74076 0.96385 0.17093
+wins 0 8 8
+minimum paired improvements -1.39245 -0.00515 -0.05141
+no_damage means relRMS oracleRMS highCos
+1.46355 0.90455 0.27467
+2.92622 0.91717 0.24628
+wins 0 2 3
+minimum paired improvements -1.65750 -0.03560 -0.09109
+thinning mismatch [1.5, 2.0, 1.0, 0.0, 1.5, 0.0, 0.0, 2.5, 1.0, 2.0, 0.0, 1.0]
+mean refit 2.11940 0.96606 0.15587
+thinning no_damage [2.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 1.5, 0.0, 1.0, 0.0]
+mean refit 1.86183 0.90791 0.26514
+electrons per position, per square Angstrom (1 Angstrom pixels) 1000 111.11111111111111
+central derivative agrees within 1e-6*(1+abs(derivative))
+matched means relRMS oracleRMS highCos
+0.94379 0.89190 0.33264
+1.38839 0.85745 0.38929
+wins 0 12 12
+minimum paired improvements -0.51263 0.01298 0.01141
+mismatch means relRMS oracleRMS highCos
+0.91693 0.87102 0.35414
+1.38729 0.84340 0.40585
+wins 0 12 12
+minimum paired improvements -0.52654 0.01010 0.01298
+no_damage means relRMS oracleRMS highCos
+0.72625 0.64214 0.64980
+1.58636 0.70753 0.58558
+wins 0 0 0
+minimum paired improvements -0.93259 -0.08189 -0.09204
+thinning mismatch [1.5, 1.5, 0.0, 2.5, 1.0, 2.0, 2.5, 1.0, 1.0, 2.0, 2.5, 1.0]
+mean refit 1.26846 0.84717 0.39719
+thinning no_damage [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0]
+mean refit 0.75793 0.64302 0.64904
+electrons per position, per square Angstrom (1 Angstrom pixels) 3000 333.3333333333333
+central derivative agrees within 1e-6*(1+abs(derivative))
+matched means relRMS oracleRMS highCos
+0.72862 0.70662 0.61083
+0.75197 0.64122 0.67245
+wins 1 12 12
+minimum paired improvements -0.07719 0.04312 0.02819
+mismatch means relRMS oracleRMS highCos
+0.69963 0.67606 0.63316
+0.74730 0.62134 0.68827
+wins 0 12 11
+minimum paired improvements -0.09073 0.01453 -0.01088
+no_damage means relRMS oracleRMS highCos
+0.37089 0.36205 0.89832
+1.08996 0.46804 0.84086
+wins 0 0 0
+minimum paired improvements -0.74277 -0.13462 -0.07528
+thinning mismatch [2.0, 2.5, 2.5, 1.5, 1.5, 1.0, 2.0, 2.0, 2.0, 1.0, 2.0, 1.5]
+mean refit 0.72569 0.62303 0.68715
+thinning no_damage [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+mean refit 0.37089 0.36205 0.89832
+electrons per position, per square Angstrom (1 Angstrom pixels) 10000 1111.111111111111
+central derivative agrees within 1e-6*(1+abs(derivative))
+matched means relRMS oracleRMS highCos
+0.63420 0.46923 0.83725
+0.38289 0.37041 0.89652
+wins 12 12 12
+minimum paired improvements 0.22282 0.07355 0.03615
+mismatch means relRMS oracleRMS highCos
+0.59835 0.42699 0.86463
+0.38110 0.35557 0.90491
+wins 12 12 12
+minimum paired improvements 0.19591 0.05871 0.02925
+no_damage means relRMS oracleRMS highCos
+0.18236 0.18208 0.97575
+0.90859 0.29991 0.94446
+wins 0 0 0
+minimum paired improvements -0.74997 -0.13128 -0.03612
+thinning mismatch [2.0, 2.0, 2.0, 1.5, 2.0, 1.5, 2.0, 1.5, 2.0, 1.5, 2.0, 2.0]
+mean refit 0.37368 0.35564 0.90460
+thinning no_damage [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+mean refit 0.18236 0.18208 0.97575
+electrons per position, per square Angstrom (1 Angstrom pixels) 100000 11111.111111111111
+central derivative agrees within 1e-6*(1+abs(derivative))
+matched means relRMS oracleRMS highCos
+0.58226 0.22637 0.97220
+0.10219 0.10209 0.99296
+wins 12 12 12
+minimum paired improvements 0.47392 0.11230 0.01865
+mismatch means relRMS oracleRMS highCos
+0.55076 0.20347 0.97701
+0.11055 0.10011 0.99327
+wins 12 12 12
+minimum paired improvements 0.43600 0.09209 0.01349
+no_damage means relRMS oracleRMS highCos
+0.04820 0.04812 0.99849
+0.86985 0.21044 0.98087
+wins 0 0 0
+minimum paired improvements -0.82980 -0.16802 -0.01917
+thinning mismatch [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 1.5, 1.5, 2.0, 2.0, 2.0]
+mean refit 0.11366 0.10038 0.99327
+thinning no_damage [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+mean refit 0.04820 0.04812 0.99849

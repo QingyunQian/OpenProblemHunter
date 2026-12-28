@@ -1,4 +1,8 @@
-# Open-cluster winding with matched paths and a charge check
+# Winding phases of small open clusters with matched plaquette-centred pins
+
+The original 6-to-7 comparison changed both pin registry and system size. The new 6-to-8 comparison holds pin registry fixed with 128-link paths. See even.py and even.txt.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9942#issuecomment-8115497726) discusses the limitation and motivates this revision.
 
 The direct holonomy is measurable on small clusters but proximity to the Laughlin phase angle alone is a poor acceptance test. Here is a negative convergence diagnostic, complementing the [density method](https://arxiv.org/abs/1910.05222) and [impurity study](https://arxiv.org/abs/2608.06233).
 
@@ -25,6 +29,17 @@ A few of the [twelve runs](trace/check.txt) at $r=1.85$ are below. The deficit i
 |6,3|.18|1.4|−.0142|.0132|.0196|.256|
 |7,3|.18|1.4|.4893|.5023|.5048|.206|
 
-The edge control at fixed three particles, field .18 and stronger pins changes the fine winding by $0.956\pi$ between sizes 6 and 7, compared with mesh shifts $0.0056\pi,0.0098\pi$. The moving-pin distance from the last row changes from 0.65 to 1.15 lattice units, while the magnetic length is about 0.94. This control also changes available flux and particle density. It is a sensitivity measure, not an isolated edge correction. A particularly misleading example is $L=5,N=2,\alpha=.24,r=1.45,V=1.4$. The result is $-0.95225\pi$ with a last mesh change below $0.002\pi$, yet the central deficit is only 0.166 within radius 1.1, falling to 0.103 at radius two. The expected half-charge plateau is absent.
+### Same pin geometry at two even sizes
 
-There is no bond-dimension or occupation cutoff error within the hard-core model. The largest sampled ground-state residual is below $10^{-11}$ with gaps above 0.04. Conditional on identifying the lowest isolated eigenpair, the orthogonal error is bounded by the residual over the separation to the remaining spectrum by the spectral theorem. The reported gaps are numerical and sampled, not certified along the continuum loop. Mesh differences are diagnostics. These small systems do not isolate well-separated Laughlin quasiholes. A thermodynamic test still needs increasing $r/\ell_B$ and edge distance in magnetic units together at controlled bulk density, with verified deficit plateaux.
+[Reproduce the matched runs](even.py) with `python3 even.py` and compare [output](even.txt). The original odd-even comparison also switches from a plaquette centre to a site. That changes the peak sampled pin from $V e^{-0.5/(2\cdot0.48^2)}$ on each of four sites to V on one site. I withdraw its edge interpretation. In the matched runs the central pin is at a plaquette centre on both samples. The moving loop is centred there too, so the fractional site offsets at each common angle agree. Keep $N=3,\alpha=0.18,V=3.5,r=1.85$.
+
+| L | total flux quanta $\alpha(L-1)^2$ | particles/site | minimum axial clearance | 32 links | 64 links | 128 links | deficit at radius 2 |
+|---|---|---|---|---|---|---|---|
+|6|4.50|0.083333|0.65|0.85906|0.86464|0.86609|0.4040|
+|8|8.82|0.046875|1.65|−0.58214|−0.56292|−0.55835|0.4463|
+
+Phases are in π units. The circular difference is $2-|0.86609-(-0.55835)|=0.57556$ in those units, compared with last mesh shifts of 0.00145 and 0.00457. The smaller sampled gap at L = 8 is 0.0347, and the minimum adjacent-state overlap exceeds 0.99 for both fine meshes. Keeping pin geometry fixed does not hold filling or bulk density fixed. These are phases of small clusters. There is no identification of an unpinned fractional Chern insulator and no inference of a statistical phase.
+
+A particularly misleading example is $L=5,N=2,\alpha=.24,r=1.45,V=1.4$. The result is $-0.95225\pi$ with a last mesh change below $0.002\pi$, yet the central deficit is only 0.166 within radius 1.1, falling to 0.103 at radius two. The expected half-charge plateau is absent.
+
+There is no bond-dimension or occupation cutoff error within the hard-core model. For the original twelve runs the largest sampled ground-state residual is below $10^{-11}$ with gaps above 0.04. Conditional on identifying the lowest isolated eigenpair, the orthogonal error is bounded by the residual over the separation to the remaining spectrum by the spectral theorem. The reported gaps are numerical and sampled, not certified along the continuum loop. Mesh differences are diagnostics. These small systems do not isolate well-separated Laughlin quasiholes. A thermodynamic test still needs increasing $r/\ell_B$ and edge distance in magnetic units together at controlled bulk density, with verified deficit plateaux.

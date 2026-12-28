@@ -1,4 +1,8 @@
-# A redshift-space transfer for spatial variation of the fine-structure constant
+# Post-recombination α transfer and cosmic-variance projection in five bins
+
+The numerical model fixes xₑ in every template. The density and expansion directions are phenomenological perturbations of the late-time model. The transfer identity allows more general histories through equation (4). The present calculation cannot infer the sign of the thermal response for a primordial α field.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9219#issuecomment-8107017407) identified the ionization-history dependence and suggested the Gaussian projection, reproduced with two quadratures here.
 
 Take $`a=\delta\ln\alpha`$ relative to the laboratory, with masses, nuclear moments in magneton units and other couplings fixed. Frequencies are compared to the same laboratory clock and temperatures to fixed present units (equivalently divide by today's CMB temperature). Assume a passive scalar, geometric optics, no additional photon conversion, no Lyα pumping, $`T_s,T_g,T_\gamma\gg h\nu/k_B`$, local spin equilibrium and a narrow, optically thin line. The map is linear, the power quadratic. I also give the modification for finite optical depth.
 
@@ -126,13 +130,19 @@ At the centers the explicit $`L/\bar B`$ goes from $`-5.030`$ to $`+1.025`$, cro
 |75|26.011|4.141|−0.080|
 |85|15.514|3.413|−0.297|
 
-Stack one upper triangle of the five-bin covariance at each multipole into 60 numbers. Compare against small shifts of four standard-only parameters, the log initial density power amplitude, tilt about $`0.018`$ Mpc$`^{-1}`$, $`\ln n_{\rm HI,0}`$, and $`\ln H_m`$. Hold the residual ionization and initial conditions fixed. Changes of the matter normalization or baryon fraction can involve a compensating change of the pressureless dark component. Recompute the gas history and distance for the expansion shift. If $`N`$ contains those four tangent columns, define the distinguishable fraction of any power template $`v`$ as
+Stack one upper triangle of the five-bin covariance at each multipole into 60 numbers. Compare against small shifts of four standard-only parameters, the log initial density power amplitude, tilt about $`0.018`$ Mpc$`^{-1}`$, $`\ln n_{\rm HI,0}`$, and $`\ln H_m`$. Hold the residual ionization and initial conditions fixed. Changes of the matter normalization or baryon fraction can involve a compensating change of the pressureless dark component. Recompute the gas history and distance for the expansion shift. If $`N`$ contains those four tangent columns, define an unweighted diagnostic fraction of any power template $`v`$ as
 
 ```math
 \mathcal R(v)=\|(I-NN^+)v\|_2/\|v\|_2.
 ```
 
 I obtain **0.29193** for the scalar auto and **0.42145** for its cross template. A large projected component would be missed by treating all of the new power as independently measurable.
+
+These Euclidean fractions only diagnose linear dependence. For an ideal full-sky Gaussian comparison, take the standard-only five-bin covariance $C_\ell$ at each of the four sampled multipoles, factor it as $L_\ell L_\ell^T$ and stack the entries of
+$$
+ \sqrt{(2\ell+1)/2}\ L_\ell^{-1} A_\ell L_\ell^{-T}
+$$
+for every symmetric derivative matrix $A_\ell$. This gives the covariance metric because the Gaussian sample-covariance fluctuations obey $\operatorname{cov}(\widehat C_{ij},\widehat C_{kl})=(C_{ik}C_{jl}+C_{il}C_{jk})/(2\ell+1)$ by Wick contraction. In the whitened basis the off-diagonal entries count twice, compensating the factor two in the diagonal variances. A common amplitude of $C_\ell$ cancels from relative residuals. Project both the nuisance and signal matrices in these coordinates. The residual fractions become **0.41953** for auto and **0.67298** for cross ([metric.py](metric.py), [two resolutions](metric.txt)). They apply to the chosen fiducial model, without sky masks, bin noise or foregrounds. Neither fraction is a detection significance.
 
 Split the scalar transfer into the direct $`W_i L`$, memory $`W_i M`$ and edge $`-4W_i'\bar B`$ terms. Form the three standard cross columns and six symmetric scalar product columns of (7), stripping constant power amplitudes. The matrix of these nine and four nuisance columns has extreme singular values **2.88226** and **0.00144406** after individual Euclidean normalization. Thus even the component shapes are linearly distinct at numerical resolution, though some combinations are poorly conditioned. This enlarged test allows independent coefficients for products that physically have linked amplitudes. The verification repeats the calculation at two quadrature orders and nuisance step sizes with relative column changes below $`2\,10^{-8}`$. It also differences a shifted resonance integral and the perturbed thermal solution against the analytic transfers.
 

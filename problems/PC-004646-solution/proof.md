@@ -1,4 +1,8 @@
-# Two irreversible drops separated by a shear-rigid contact network
+# Two yields in a field-assisted orientation-locked FCC suspension
+
+The full particle stress and balancing applied field torque are reported below and in torque.txt. Stress is nonsymmetric in the sticking interval. The modulus and Hessian assume the body axes remain locked.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9007#issuecomment-8102872134) identified the required external torque and estimated a reduced homogeneous modulus near 0.8 on relaxing a common rotation without prestress. That estimate concerns a different constraint.
 
 ## Interaction and preparation
 
@@ -39,6 +43,25 @@ The three difference directions lengthen. The three primitives shorten and are s
 | after shell failure | 0 | 0 | 0 |
 
 The first peak comes entirely from the separated colloids. At the first rim crossing each particle loses its weak coating and the initial structure sheds all restoring stress. No touching pair has yet appeared. The first mechanical contacts form at $`.04502081`$ and the last family necessary for rigidity forms at $`.08567956`$. The first shell rupture is determined by minimizing $`\gamma_j+.05/|d_{j,y}|`$ over the three birth strains $`\gamma_j`$. The failing family touches every particle, so the network and shear stress collapse together. Both drops dissipate stored strain energy and neither layer is restored by reversing the strain.
+
+## Field reaction and full stress
+
+Use tensile-positive Cauchy stress in the instantaneous shear frame. The first index is the force component. With one representative per opposite bond pair the particle contribution and the applied constraint torque per volume are
+$$
+ \Sigma=\sum_j\nabla U_j\otimes d_j/v,\qquad
+ \tau_{\rm field}=-\sum_j d_j\times\nabla U_j/v
+ =(\Sigma_{yz}-\Sigma_{zy},\Sigma_{zx}-\Sigma_{xz},\Sigma_{xy}-\Sigma_{yx}).
+$$
+Indeed an infinitesimal common body rotation rotates each stored vector by $\delta\theta\times d_*$. The contact torque on the body axes summed per bond is $d_*\times\nabla U=d\times\nabla U$. The field constraining those axes must supply the opposite torque. A central well has symmetric stress and zero torque. With intact shell contacts only, $\Sigma$ has just the first row, given exactly by $\sum_{j\ {\rm active}}(\gamma-\gamma_j)d_{j,y}d_j^T/v$, with all other entries zero. This and the central-force expression above specify the tensor at every point on the ramp. Both vanish after each complete failure until new contacts form.
+
+| strain | $\Sigma_{xx}$ | $\Sigma_{xy}$ | $\Sigma_{xz}$ | $\tau_y$ | $\tau_z$ |
+|---:|---:|---:|---:|---:|---:|
+|.060|−.00653949|.00695690|−.00695690|.00695690|.00695690|
+|.080|−.01750309|.01687246|−.01543716|.01543716|.01687246|
+|.100|−.03361919|.04484769|−.01756372|.01756372|.04484769|
+|.13034351 left limit|−.05707855|.09769524|−.01756372|.01756372|.09769524|
+
+Here $\tau_x=0$. [torque.py](torque.py) checks the two torque expressions and prints [full tensors](torque.txt), including the weak branch. Run it with the same environment as check.py. Stress excludes the external apparatus. A rotation of positions alone changes the vector mismatch with the locked axes and generally costs energy. Even the homogeneous modulus below is for those fixed axes. With normal springs only, ignoring prestress, a Bloch wave varying along just one primitive index sees a rank-one stiffness and two zero polarizations. Thus six geometric contacts do not establish this rigidity without tangential constraints.
 
 ## Rigidity test
 

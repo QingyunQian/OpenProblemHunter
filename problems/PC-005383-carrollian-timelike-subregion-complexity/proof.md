@@ -1,7 +1,11 @@
-# Timelike Subregion Volume Complexity at Carrollian Null Infinity: Exact Symmetry Obstruction and Complete Classification of Regulated Prescriptions (PC-005383)
+# Single-configuration obstruction and regulator dependence of same-generator volumes
 
-**Author:** Qingyun Qian (The Hong Kong University of Science and Technology (Guangzhou))  
-**Problem ID:** PC-005383 (`PC-5383`)  
+The volume is unchanged by translation of the entire regulated region. A relative displacement at a fixed outer cutoff changes the width. I separate these operations, restrict angular positivity and distinguish fixed ε from the UV hierarchy.
+
+The angular positivity and cutoff claims below are restricted throughout to 0 < δ < π. No claim is made at or above π.
+
+**Author:** Qingyun Qian (The Hong Kong University of Science and Technology (Guangzhou))
+**Problem ID:** PC-005383 (`PC-5383`)
 **Status:** Complete analytical proof and independent symbolic/50-digit numerical verification (`verify_all.py`).
 
 ---
@@ -13,14 +17,14 @@ Consider 2+1-dimensional Minkowski spacetime $\mathbb{R}^{1,2}$ in a fixed Bondi
 **Answer to PC-005383:**
 
 1. **Exact Obstruction for Intrinsic $\mathscr{I}^+$ Boundary Data (Theorem 1):**
-   **No.** Using only the stated boundary data — the two points $p_1, p_2 \in \mathscr{I}^+$ and the fixed Bondi conformal frame $(q_{ab} = d\phi^2, n^a = \partial_u)$ — there is a **strict, multi-layered geometric and symmetry obstruction** to assigning a well-defined, non-degenerate, regulator-independent holographic counterpart of timelike subregion volume complexity (the 2D Lorentzian bulk volume bounded by spacelike and timelike extremal curves, as defined in AdS by Alishahiha [arXiv:2510.25700] and studied in dS by Bhattacharyya et al. [arXiv:2607.29662]):
+   A **single covariantly selected configuration** with nondegenerate induced metric is obstructed. This does not exclude a volume computed on a family of equivalent configurations.
    - **Geodesic and parallel null-hyperplane obstruction:** No spacelike or timelike geodesic in $\mathbb{R}^{1,2}$ reaches $\mathscr{I}^+$. Only null geodesics terminate on $\mathscr{I}^+$, generating the past null hyperplanes $\mathcal{N}(p_k) = \{T - X\cos\phi_0 - Y\sin\phi_0 = u_k\}$. At $\Delta\phi = 0, \Delta u > 0$, $\mathcal{N}(p_1)$ and $\mathcal{N}(p_2)$ are **strictly parallel and disjoint** ($\mathcal{N}(p_1) \cap \mathcal{N}(p_2) = \emptyset$), destroying the unique spacelike intersection line $\gamma_{st} = \mathcal{N}(p_1) \cap \mathcal{N}(p_2)$ that anchors flat-space entanglement and pseudoentropy curves whenever $\Delta\phi \neq 0 \pmod{2\pi}$.
-   - **Residual Bondi-frame-preserving translation obstruction ($H_{\mathrm{trans}} \cong \mathbb{R}^2$):** Even after fixing the Bondi frame on $\mathscr{I}^+$ (which breaks Lorentz boosts and fixes the numerical value of $\Delta u$), the two-parameter abelian translation subgroup $H_{\mathrm{trans}} = \mathrm{span}\{P_V, P_Y\} \subset \mathrm{ISO}(2,1)$ preserves the bulk Minkowski metric, preserves the Bondi frame globally ($\Omega(\phi) \equiv 1$), and fixes every point on the generator $\phi = \phi_0$ pointwise. Because every $H_{\mathrm{trans}}$-orbit in $\mathbb{R}^{1,2}$ is a 2D null hyperplane $U = \mathrm{const}$ with degenerate induced metric ($\det g_{\mathrm{ind}} \equiv 0$), **no bulk point and no 1D bulk curve (spacelike, timelike, or null) is $H_{\mathrm{trans}}$-invariant**, and **every $H_{\mathrm{trans}}$-invariant 2D bulk surface has identically vanishing 2D volume** ($V = 0$). Any non-null 2D slice intersecting the invariant null slab $\mathcal{S} = \{u_1 \le U \le u_2\}$ must break $P_Y$, and if left $P_V$-invariant has infinite 2D volume.
+   - The two translations preserving the boundary data force a single equivariant choice to contain complete translation orbits. A family may instead be permuted by them.
    - **Scale / dimensional obstruction for dimensionless complexity:** Even if a finite bulk 2D volume $V$ (dimension $L^2$) is produced by a regulator, 3D Newton's constant has dimension $[G] = L^1$ and Minkowski space lacks a curvature radius $\ell$, so forming a dimensionless complexity $\mathcal{C}_V = V/(G L_*)$ requires introducing an external length scale $L_*$. (Moreover, without fixing a Bondi frame, the bulk boost $K_X$ maps $\Delta u \mapsto e^{-\eta}\Delta u$ while preserving bulk areas, whereas homothety scales $V \mapsto \lambda^2 V$, uniquely forcing $V \equiv 0$.)
    - **Zero-curvature variational degeneracy at finite cutoff $r = R$:** Even after breaking $H_{\mathrm{trans}}$ by fixing a bulk origin $r = 0$ and anchoring at regulated points $p_\pm(R) = (\pm\Delta u/2, R, \phi_0)$ on the timelike cylinder $r = R$, flat geodesics are straight lines with no bulk turning points. The unique geodesic connecting $p_-(R)$ and $p_+(R)$ lies inside $r = R$ (enclosing zero bulk volume), while shooting symmetric spacelike straight rays inward from $p_\pm(R)$ and joining them with a timelike straight line leaves an unfixed 2-parameter continuum of bulk polygons with arbitrary volume $V(v_s, X_0) = (R - X_0)\Delta u + v_s(R - X_0)^2$.
 
-2. **Exact Flat-Space Timelike Subregion Volume for $\Delta\phi = \delta > 0$ from Pseudoentropy Curves and Its Exact $\delta \to 0^+$ Collapse (Theorem 2):**
-   Starting from the 3D flat-space pseudoentropy curves of Fareghbal–Hassani Majoulan [arXiv:2511.04398] and Hakami Shalamzari–Paygozar–Zangeneh [arXiv:2610.17165, arXiv:2610.17239] with a nonzero angular regulator $\Delta\phi = \delta \in (0, 2\pi)$:
+2. **Exact Flat-Space Timelike Subregion Volume for $\Delta\phi = \delta \in (0,\pi)$ from Pseudoentropy Curves and Its Exact $\delta \to 0^+$ Collapse (Theorem 2):**
+   Starting from the 3D flat-space pseudoentropy curves of Fareghbal–Hassani Majoulan [arXiv:2511.04398] and Hakami Shalamzari–Paygozar–Zangeneh [arXiv:2610.17165, arXiv:2610.17239] with a nonzero angular regulator $\Delta\phi = \delta \in (0,\pi)$:
    - We prove that **Alishahiha's exact 2D AdS$_3$ timelike subregion bulk surface** $\Sigma_{\mathrm{AdS}_3}$ has a smooth, exact flat-space limit ($\ell \to \infty$): it converges to the flat 1+1D totally geodesic timelike plane $\Pi(\Delta u, \delta) = \{Y = -\Delta u / (2\sin(\delta/2))\}$, on which the bulk domain converges to the exact double wedge $\mathcal{W}(\Delta u, \delta) = \{|U| \le \tan^2(\delta/4)|V|\}$ bounded by the orthogonal spacelike and timelike flat-space pseudoentropy geodesics $\gamma_{st}$ and $\gamma_{tt}$.
    - Applying the exact $\Delta_I$ cutoff ($z \ge z_I = 2\ell^2/\Delta_I$) used for flat-space pseudoentropy, **four independent derivations** — (i) the $\mathrm{AdS}_3 \to \mathrm{Flat}_3$ tail-volume limit, (ii) the $\mathrm{dS}_3 \to \mathrm{Flat}_3$ BMS limit, (iii) direct integration of the flat-space wedge over $|V| \le \Delta_I^f$, and (iv) on the plane, direct integration inside the dual Flat-Space Cosmology (FSC) Rindler frame of [arXiv:2610.17239] (manifestly independent of the FSC parameters $\tilde M, \tilde J$) — yield the exact finite, real, positive 2D bulk volumes
      $$V_{\Delta_I}^{\mathrm{cyl}}(\Delta u, \delta) = \frac{(\Delta u)^2}{4}\cot^2\!\left(\frac{\delta}{2}\right), \qquad V_{r_I}^{\mathrm{cyl}}(\Delta u, \delta) = \frac{(\Delta u)^2\cos(\delta/2)}{4\sin^2(\delta/2)} = \frac{1}{4}L_{st}^f |L_{tt}^f|, \qquad V^{\mathrm{plane}}(\Delta u, \delta) = V_{\mathrm{FSC}}(\Delta u, \delta) = \frac{(\Delta u)^2}{\delta^2}.$$
@@ -33,11 +37,11 @@ Consider 2+1-dimensional Minkowski spacetime $\mathbb{R}^{1,2}$ in a fixed Bondi
    - Fixed conformal angle $R = \kappa\ell$: $V_{\mathrm{AdS}_3} \to \frac{1}{4}\kappa^2(\Delta u)^2$ (finite, quadratic in $\Delta u$, arbitrarily dependent on $\kappa$, while $\mathcal{C}_T = V/(G\ell) \to 0$).
    - Intermediate $R = \ell^\alpha$ ($1 < \alpha < 2$): $V_{\mathrm{AdS}_3} \sim \frac{1}{4}(\Delta u)^2\ell^{2(\alpha-1)} \to \infty$.
    - Critical turning-point scaling $R = \lambda\ell^2/\Delta u$: $V_{\mathrm{AdS}_3} \sim \ell^2 f(\lambda) \to \infty$ ($\Delta u$-independent).
-   - UV-first / Poincaré cutoff $R = \ell^2/\epsilon$: $V_{\mathrm{AdS}_3} = R\,\Delta u - \frac{2\ell^4}{R\,\Delta u} + \dots \to \infty$ (linear in $\Delta u$).
-   - Similarly, anchoring directly on a flat Bondi cylinder $r = R$ with bulk origin $r = 0$ and antipodal/orthogonal symmetry gives $V_{\mathrm{cyl}}(R, \Delta u) = R\,\Delta u$ (linear in $\Delta u$, shifting by $\frac{v_0}{2}\Delta u$ under the Bondi-frame-preserving null translation $P_V$), while the stretched-horizon $\mathrm{dS}_3$ volume of [arXiv:2607.29662] diverges as $V_{\mathrm{dS}_3} = L^2\ln\frac{2R+\Delta u}{2R-\Delta u} - R\,\Delta u - \frac{R(\Delta u)^3}{3(4R^2-(\Delta u)^2)} + O(L^{-1})$ for $\Delta u < 2R$ with maximal time $T_{\max} \to R$.
+   - At fixed $\epsilon$ and $R=\ell^2/\epsilon$ use regime 4 with $\lambda=\Delta u/\epsilon$. The linear asymptote requires $\epsilon/\Delta u\to0$.
+   - A flat cylinder with fixed inner and outer anchoring gives RΔu. Translating both edges together preserves this value.
 
-4. **Sharp Dichotomy in Regulated $\Delta u$-Dependence (Theorem 5):**
-   Even when additional anchoring/regulator data are supplied, the $\Delta u$-scaling in the 2+1D Minkowski vacuum is **not unique**: dimensionless regulators ($\Delta\phi = \delta \to 0$, or fixed $\kappa = R/\ell$) force **quadratic** dependence $V \propto (\Delta u)^2$, whereas a dimensionful radial cutoff $R$ (UV-first $\mathrm{AdS}_3$ or antipodal/orthogonal flat cylinder $r = R$) yields **linear** dependence $V = R\,\Delta u$ with zero intrinsic finite part.
+4. **Examples of regulator dependence (Theorem 5)**
+   Some prescriptions are quadratic in Δu, others are linear or have a crossover function. These examples do not classify arbitrary regulators.
 
 ---
 
@@ -74,7 +78,7 @@ Thus the planar Bondi chart is locally isometric to $\mathbb{R}^{1,2}$, with nul
 ## 2. Theorem 1: Exact Geometric and Symmetry Obstruction for Intrinsic $\mathscr{I}^+$ Data
 
 **Theorem 1 (No-Go Obstruction for Same-Generator Data on $\mathscr{I}^+$).**
-*In 2+1D Minkowski spacetime $\mathbb{R}^{1,2}$ with a fixed Bondi frame on $\mathscr{I}^+$, let $\mathcal{A} = \{(u, 0) : -\frac{\Delta u}{2} \le u \le \frac{\Delta u}{2}\} \subset \mathscr{I}^+$ with $\Delta u > 0$. Then no bulk configuration of spacelike and timelike extremal curves enclosing a non-degenerate, finite 2D bulk volume can be canonically assigned from the bulk metric, the fixed Bondi frame, and the boundary data $(p_-, p_+)$ (or $\mathcal{A}$) alone. Specifically, four distinct obstructions hold:*
+*In 2+1D Minkowski spacetime $\mathbb{R}^{1,2}$ with a fixed Bondi frame on $\mathscr{I}^+$, let $\mathcal{A} = \{(u, 0) : -\frac{\Delta u}{2} \le u \le \frac{\Delta u}{2}\} \subset \mathscr{I}^+$ with $\Delta u > 0$. Then no single covariantly selected bulk configuration of spacelike and timelike extremal curves enclosing a non-degenerate, finite 2D bulk volume can be canonically assigned from the bulk metric, the fixed Bondi frame, and the boundary data $(p_-, p_+)$ (or $\mathcal{A}$) alone. Specifically, four distinct obstructions hold:*
 
 ### 2.1 Part (a): Geodesic and Parallel Null-Hyperplane Obstruction
 
@@ -88,7 +92,7 @@ Hence:
 - **Only null geodesics** reach $\mathscr{I}^+$. For a boundary point $p = (u_*, \phi_*) \in \mathscr{I}^+$, the future-directed null rays terminating at $p$ have direction $k^\mu \propto (1, \cos\phi_*, \sin\phi_*)$ and satisfy $u_* = \lim_{\lambda\to+\infty}(T - r) = T_0 - X_0\cos\phi_* - Y_0\sin\phi_*$. Thus they rule the **bulk past null hyperplane**
 $$\mathcal{N}(u_*, \phi_*) = \left\{ (T, X, Y) \in \mathbb{R}^{1,2} : T - X\cos\phi_* - Y\sin\phi_* = u_* \right\}.$$
 
-For two points $p_\pm = (\pm\frac{\Delta u}{2}, \pm\frac{\delta}{2})$ with **nonzero** angular separation $\delta \in (0, 2\pi)$, the two null hyperplanes $\mathcal{N}(p_+)$ and $\mathcal{N}(p_-)$ are non-parallel and intersect along a unique spacelike straight line:
+For two points $p_\pm = (\pm\frac{\Delta u}{2}, \pm\frac{\delta}{2})$ with **nonzero** angular separation $\delta \in (0,\pi)$, the two null hyperplanes $\mathcal{N}(p_+)$ and $\mathcal{N}(p_-)$ are non-parallel and intersect along a unique spacelike straight line:
 $$\mathcal{N}(p_+) \cap \mathcal{N}(p_-) = \left\{ (T, X, Y) : T = X\cos\frac{\delta}{2},\; Y = -\frac{\Delta u}{2\sin(\delta/2)} \right\} = \gamma_{st},$$
 which is precisely the flat-space holographic entanglement / spacelike pseudoentropy curve of [arXiv:1706.07552, arXiv:2511.04398, arXiv:2610.17165].
 
@@ -129,7 +133,7 @@ Now suppose a covariant geometric prescription assigns bulk curves or a 2D bulk 
    $$V(\Sigma) = \int_\Sigma \sqrt{|\det g_{\mathrm{ind}}|}\,dV\,dY = 0.$$
 3. **The unique $H_{\mathrm{trans}}$-invariant 3D bulk slab** bounded by $\mathcal{N}(p_-)$ and $\mathcal{N}(p_+)$ is $\mathcal{S} = \{ (U, V, Y) : -\frac{\Delta u}{2} \le U \le \frac{\Delta u}{2} \}$. Any non-null (timelike or spacelike) 2D cross-section $\Sigma \subset \mathcal{S}$ — for instance a constant-$Y$ slice $Y = Y_0$ with $ds^2 = -dU\,dV$ — must break $P_Y$; if left invariant under $P_V$, its 2D volume is strictly infinite:
    $$V(\mathcal{S} \cap \{Y = Y_0\}) = \frac{1}{2}\int_{-\Delta u/2}^{+\Delta u/2} dU \int_{-\infty}^{+\infty} dV = \infty.$$
-   To obtain a finite 2D volume, **both** $P_Y$ and $P_V$ must be explicitly broken by external bulk/regulator data. $\square$
+   An individual nondegenerate finite-area region cannot be invariant under both translations. A symmetry orbit of such regions can itself be invariant and carry a common area. The proof establishes no obstruction to this latter possibility.
 
 ### 2.3 Part (c): Boost-Homothety and Dimensional-Scale Obstructions
 
@@ -151,9 +155,9 @@ By $\phi$-reflection symmetry ($Y \mapsto -Y$), extremal curves anchored at $p_\
 
 ---
 
-## 3. Theorem 2: Exact Flat-Space Timelike Subregion Volume from the 3D Pseudoentropy Curves ($\Delta\phi = \delta > 0$) and Its Exact $\delta \to 0^+$ Collapse
+## 3. Theorem 2: Exact Flat-Space Timelike Subregion Volume from the 3D Pseudoentropy Curves ($\Delta\phi = \delta \in (0,\pi)$) and Its Exact $\delta \to 0^+$ Collapse
 
-We now take up the direct starting point suggested by PC-5383: the 3D flat-space pseudoentropy curves of [arXiv:2511.04398, arXiv:2610.17165, arXiv:2610.17239]. Regulate the same-generator segment by giving the boundary endpoints a small angular separation $\Delta\phi = \delta \in (0, 2\pi)$:
+We now take up the direct starting point suggested by PC-5383: the 3D flat-space pseudoentropy curves of [arXiv:2511.04398, arXiv:2610.17165, arXiv:2610.17239]. Regulate the same-generator segment by giving the boundary endpoints a small angular separation $\Delta\phi = \delta \in (0,\pi)$:
 $$p_- = \left(-\frac{\Delta u}{2}, -\frac{\delta}{2}\right), \qquad p_+ = \left(+\frac{\Delta u}{2}, +\frac{\delta}{2}\right).$$
 
 ### 3.1 Exact Flat-Space Limit of Alishahiha's 2D Bulk Surface and Double-Wedge Domain
@@ -172,7 +176,7 @@ $$-A^2 \le t_P^2 - x_P^2 - z_P^2 \le +A^2.$$
 **Proposition 2.1 (Exact Flat-Space Limit of $\Sigma_{\mathrm{AdS}_3}$ and the Alishahiha Domain).**
 1. *In Global Bondi $\mathrm{AdS}_3$, $\Sigma_{\mathrm{AdS}_3}$ has the exact equation*
    $$r\sin\phi\sin\frac{\delta}{2} + \left(\ell\cos\frac{u}{\ell} - r\sin\frac{u}{\ell}\right)\sin\frac{\Delta u}{2\ell} = 0.$$
-   *In the flat-space limit $\ell \to \infty$ (at fixed $\Delta u > 0$, $\delta \in (0, 2\pi)$), $\Sigma_{\mathrm{AdS}_3}$ converges smoothly to the totally geodesic flat 1+1D timelike plane*
+   *In the flat-space limit $\ell \to \infty$ (at fixed $\Delta u > 0$, $\delta \in (0,\pi)$), $\Sigma_{\mathrm{AdS}_3}$ converges smoothly to the totally geodesic flat 1+1D timelike plane*
    $$\Pi(\Delta u, \delta) : \qquad Y = r\sin\phi = Y_* := -\frac{\Delta u}{2\sin(\delta/2)}, \qquad ds^2|_{\Pi} = -dT^2 + dX^2 = -dU\,dV.$$
 2. *In the flat-space limit $\ell \to \infty$, $\Delta \to T + X = V$, and the Alishahiha bulk invariants satisfy*
    $$\lim_{\ell\to\infty}\frac{t_P^2 - x_P^2 - z_P^2}{\ell^2} = -4\,\frac{T - X}{T + X} = -4\,\frac{U}{V}, \qquad \lim_{\ell\to\infty}\frac{A^2}{\ell^2} = 4\tan^2\!\left(\frac{\delta}{4}\right).$$
@@ -186,11 +190,11 @@ $$-A^2 \le t_P^2 - x_P^2 - z_P^2 \le +A^2.$$
 $$\frac{t_P^2 - x_P^2 - z_P^2}{\ell^2} = \frac{(t_P - z_P)(t_P + z_P) - x_P^2}{\ell^2} \xrightarrow{\ell\to\infty} \frac{-4(T^2 - X^2 - Y^2) - 4Y^2}{(T+X)^2} = -4\,\frac{T - X}{T + X}.$$
 Meanwhile, $\frac{A^2}{\ell^2} \to \frac{4\sin^2(\delta/2)}{(1 + \cos(\delta/2))^2} = 4\tan^2(\delta/4)$. Using $\tan^2(\delta/4) = \frac{1-\cos(\delta/2)}{1+\cos(\delta/2)}$, the inequalities $|U/V| \le \tan^2(\delta/4)$ immediately rewrite as $T = X\cos(\delta/2)$ ($\gamma_{st}$) and $X = T\cos(\delta/2)$ ($\gamma_{tt}$), whose tangent vectors $v_{st} = (\cos\frac{\delta}{2}, 1, 0)$ and $v_{tt} = (1, \cos\frac{\delta}{2}, 0)$ satisfy $\eta(v_{st}, v_{tt}) = 0$. (Verified symbolically in Suite 4 of `verify_all.py`.) $\square$
 
-### 3.2 Exact Flat-Space Regulated Bulk Volumes: Four-Way Equivalence ($\delta > 0$)
+### 3.2 Exact Flat-Space Regulated Bulk Volumes: Four-Way Equivalence ($\delta \in (0,\pi)$)
 
 Because $\mathcal{W}(\Delta u, \delta)$ is an unbounded sector in $\Pi(\Delta u, \delta)$, its total 2D area diverges unless cut off — just as the full AdS$_3$ curve lengths diverge in the flat limit. In [arXiv:2511.04398, arXiv:2610.17165, arXiv:2610.17239], the finite flat-space pseudoentropy is extracted by restricting the extremal curves to the segment from the junction $r = r_{\min}$ ($\Delta = 0$, $z_P = \infty$) out to the null-ray intersection point $r = r_I$ ($\Delta = \Delta_I$, $z_P = z_I = 2\ell^2/\Delta_I$). Remarkably, **the exact same cutoff yields a finite, real, positive flat-space timelike subregion bulk volume across all four independent derivations:**
 
-**Proposition 2.2 (Four-Way Equivalence of Regulated Flat-Space Bulk Volume at $\delta > 0$).**
+**Proposition 2.2 (Four-Way Equivalence of Regulated Flat-Space Bulk Volume at $\delta \in (0,\pi)$).**
 
 1. **Exact $\mathrm{AdS}_3$ tail volume and $\ell \to \infty$ limit ($\Delta_I$ cutoff):**
    In the Poincaré rest frame $(t, x=0, z)$ of $\mathrm{AdS}_3$, the cutoff $z_I = 2\ell^2/\Delta_I$ satisfies $z_I / A = O(\ell) \to \infty$, so $z_I > A$ for all sufficiently large $\ell$. For any $z_c > A$, the exact Alishahiha 2D bulk volume on $z \ge z_c$ (where both spacelike and timelike branches exist) is
@@ -241,7 +245,7 @@ Because $\mathcal{W}(\Delta u, \delta)$ is an unbounded sector in $\Pi(\Delta u,
    Because a nonzero constant translation in $\mathbb{R}^{1,2}$ has **no fixed points anywhere in spacetime**, the modular-flow fixed-point construction of both spacelike and timelike extremal curves ceases to exist at $\delta = 0$.
 4. *All regulated 2D bulk volumes diverge quadratically in both $\Delta u$ and $1/\delta$, with a universal leading pole and a scheme-dependent finite part:*
    $$V_{\Delta_I}^{\mathrm{cyl}}(\Delta u, \delta) = \frac{(\Delta u)^2}{\delta^2} - \frac{(\Delta u)^2}{6} + O(\delta^2), \qquad V_{r_I}^{\mathrm{cyl}}(\Delta u, \delta) = \frac{(\Delta u)^2}{\delta^2} - \frac{(\Delta u)^2}{24} + O(\delta^2), \qquad V^{\mathrm{plane}}(\Delta u, \delta) = \frac{(\Delta u)^2}{\delta^2}.$$
-   In particular, even after subtracting the universal $(\Delta u)^2/\delta^2$ pole, the remaining $O(\delta^0)$ term is neither positive nor prescription-independent ($-\frac{1}{6}(\Delta u)^2$ vs. $-\frac{1}{24}(\Delta u)^2$ vs. $0$). Finally, for the AdS$_3$ dimensionless complexity $\mathcal{C}_T = V_{\mathrm{AdS}_3}/(G\ell)$, holding $\delta > 0$ fixed sends $\mathcal{C}_T \sim \frac{(\Delta u)^2\cot^2(\delta/2)}{4G\ell} \to 0$ as $\ell \to \infty$. $\square$
+   In particular, even after subtracting the universal $(\Delta u)^2/\delta^2$ pole, the remaining $O(\delta^0)$ term is neither positive nor prescription-independent ($-\frac{1}{6}(\Delta u)^2$ vs. $-\frac{1}{24}(\Delta u)^2$ vs. $0$). Finally, for the AdS$_3$ dimensionless complexity $\mathcal{C}_T = V_{\mathrm{AdS}_3}/(G\ell)$, holding $\delta \in (0,\pi)$ fixed sends $\mathcal{C}_T \sim \frac{(\Delta u)^2\cot^2(\delta/2)}{4G\ell} \to 0$ as $\ell \to \infty$. $\square$
 
 *(All four statements are verified symbolically in Suite 7 of `verify_all.py`.)*
 
@@ -249,7 +253,7 @@ Because $\mathcal{W}(\Delta u, \delta)$ is an unbounded sector in $\Pi(\Delta u,
 
 ## 4. Theorem 3: Direct Fixed-$\phi$ Global Bondi $\mathrm{AdS}_3 \to \mathrm{Flat}_3$ Limit and Complete 5-Regime Phase Diagram
 
-Instead of regulating with $\Delta\phi = \delta > 0$, one may keep $\Delta\phi = 0$ strictly in Global Bondi $\mathrm{AdS}_3$ before taking $\ell \to \infty$.
+Instead of regulating with $\Delta\phi = \delta \in (0,\pi)$, one may keep $\Delta\phi = 0$ strictly in Global Bondi $\mathrm{AdS}_3$ before taking $\ell \to \infty$.
 
 ### 4.1 Exact Extremal Curves and Exact Closed-Form Volume at Finite $\ell$ and Radial Cutoff $r = R$
 
@@ -292,13 +296,14 @@ The two branches join continuously at $R = r_t$ (where $v_X = \sqrt{\cos^2 a - X
 | **2. Fixed conformal angle $R = \kappa\ell$** ($\kappa > 0$) | II ($R \ll r_t$) | $\displaystyle \frac{\kappa^2(\Delta u)^2}{4} + \frac{\kappa^2(\Delta u)^4}{96\ell^2} + O(\ell^{-4})$ | **Finite, quadratic $\frac{\kappa^2}{4}(\Delta u)^2$** (depends arbitrarily on $\kappa$) | $O(\ell^{-1}) \to 0$ |
 | **3. Intermediate $R = \ell^\alpha$** ($1 < \alpha < 2$) | II ($R \ll r_t$) | $\displaystyle \frac{(\Delta u)^2}{4}\ell^{2(\alpha - 1)} \to +\infty$ | **Diverges ($\propto (\Delta u)^2$)** | $\to 0$ ($\alpha<\frac{3}{2}$), finite ($\alpha=\frac{3}{2}$), $\to\infty$ ($\alpha>\frac{3}{2}$) |
 | **4. Critical scaling $R = \lambda\ell^2/\Delta u$** ($\lambda > 0$) | II ($\lambda < 2$), I ($\lambda \ge 2$) | $\displaystyle \ell^2 f(\lambda) \to +\infty$ | **Diverges ($\Delta u$-independent)** | $O(\ell) \to +\infty$ |
-| **5. UV-first / Poincaré $R = \ell^2/\epsilon$** | I ($R \gg r_t$) | $\displaystyle R\,\Delta u - \frac{2\ell^4}{R\,\Delta u} + \dots = \frac{\ell^2\Delta u}{\epsilon} + O(\ell^0) \to +\infty$ | **Diverges ($\propto R\,\Delta u$, linear in $\Delta u$)** | $\displaystyle \frac{\ell\,\Delta u}{G\epsilon} \to +\infty$ |
+| **5. UV hierarchy** $R=\ell^2/\epsilon$, $\epsilon/\Delta u\to0$ after the flat scaling | I | $\ell^2 f(\Delta u/\epsilon)$ at leading flat order, then $f(\lambda)=\lambda-2/\lambda+O(\lambda^{-3})$ | Leading UV term $R\Delta u$ | Leading UV term $\ell\Delta u/(G\epsilon)$ |
 
 Here the critical scaling function $f(\lambda)$ in Regime 4 (with $q := \lambda/2$) is
 $$f(\lambda) = \begin{cases}
 2\left[\sqrt{1+q^2} - \sqrt{1-q^2} + \ln\dfrac{1+\sqrt{1-q^2}}{1+\sqrt{1+q^2}}\right] = 2F(q), & 0 < \lambda < 2, \\[10pt]
 2\left[\sqrt{1+q^2} + \dfrac{1}{2}\ln\dfrac{\sqrt{1+q^2}-1}{\sqrt{1+q^2}+1}\right], & \lambda \ge 2.
 \end{cases}$$
+**Order of limits.** For fixed positive ε and Δu take $\ell\to\infty$ with $R=\ell^2/\epsilon$. Then $V/\ell^2\to f(\Delta u/\epsilon)$, using the first branch when $\Delta u<2\epsilon$. Even on the second branch the term $-2\ell^2\epsilon/\Delta u$ is of order $\ell^2$ for fixed ε. Only the further small-ratio limit yields $V/(R\Delta u)\to1$. This follows by writing the second branch as $2[\sqrt{1+q^2}-\operatorname{arsinh}(1/q)]$ and expanding at infinity.
 
 *Geometric mechanism of Regimes 1 and 2:* Expressing the past ($\tilde\tau < 0$) and future ($\tilde\tau > 0$) branches of the Global $\mathrm{AdS}_3$ curves in Bondi retarded time $u = \tilde\tau + \frac{\pi\ell}{2} - \ell\arctan(r/\ell)$ and expanding as $\ell \to \infty$ at fixed $r$ gives (Suite 9 of `verify_all.py`):
 $$u_s^-(r) = -\frac{(\Delta u)^2 r}{8\ell^2} + O(\ell^{-4}), \qquad u_t^-(r) = +\frac{(\Delta u)^2 r}{8\ell^2} + O(\ell^{-4}), \qquad u_t^-(r) - u_s^-(r) = \frac{(\Delta u)^2 r}{4\ell^2} + \frac{(\Delta u)^4 r}{96\ell^4} + O(\ell^{-6}),$$
@@ -323,9 +328,9 @@ Under these three conditions, $(v_s, X_0)$ in Theorem 1(d) are uniquely fixed to
   $$V_{\mathrm{cyl}}(R, \Delta u) = R\,\Delta u,$$
   which is **strictly linear in $\Delta u$**, linearly divergent as $R \to \infty$, and has **identically zero $O(R^0)$ finite part**.
 
-**Explicit check of non-intrinsicality:** Applying the Bondi-frame-preserving null translation $P_V : V \mapsto V + v_0$ (which leaves $p_-, p_+ \in \mathscr{I}^+$ and the Bondi frame strictly unchanged) translates the bulk origin radially by $\Delta X = -v_0/2$ relative to the cutoff radius $R$, shifting
-$$V_{\mathrm{cyl}}(R, \Delta u) \longmapsto \left(R + \frac{v_0}{2}\right)\Delta u = V_{\mathrm{cyl}}(R, \Delta u) + \frac{v_0}{2}\,\Delta u.$$
-Thus even after subtracting $R\,\Delta u$, any putative finite term is pure gauge with respect to the $\mathscr{I}^+$-preserving symmetry $P_V$. (Verified in Suite 3 of `verify_all.py`.)
+**Two different operations.** The isometry $V\mapsto V+v_0$ shifts both T and X by $v_0/2$. Translating the entire rectangle, including the outer boundary, preserves its area exactly. At fixed cutoff one can instead change only the inner edge to $X=x_0$, keeping the same time interval and outer edge. This is a change of prescription.
+$$ V_{\rm rel}=(R-x_0)\Delta u,\qquad V_{\rm translated}=[R+v_0/2-v_0/2]\Delta u=R\Delta u. $$
+The relative displacement changes the subtracted finite term by −x₀Δu. It is not a gauge variation under a rigid translation.
 
 ### 5.2 Comparison with the Flat-Space Limit of Stretched-Horizon $\mathrm{dS}_3$ ([arXiv:2607.29662])
 
@@ -340,13 +345,13 @@ with maximal physical time $T_{\max}^{\mathrm{phys}} = \frac{L}{2}\ln\frac{2-\ep
 
 ---
 
-## 6. Theorem 5: Synthesis — Sharp Dichotomy of Regulated $\Delta u$-Dependences
+## 6. Theorem 5. Regulator-dependent examples
 
-Combining Theorems 1–4 establishes a complete resolution of PC-005383:
+The preceding calculations give the following restricted conclusions.
 
-1. **Obstruction (Intrinsic $\mathscr{I}^+$ data):** With only two points $p_1, p_2$ on the same null generator of $\mathscr{I}^+$ ($\Delta\phi = 0, \Delta u > 0$) in a fixed Bondi frame of 2+1D Minkowski spacetime, **no intrinsic holographic timelike subregion volume complexity exists**. Parallel null hyperplanes $\mathcal{N}(p_1) \cap \mathcal{N}(p_2) = \emptyset$, the Bondi-frame-preserving translation stabilizer $H_{\mathrm{trans}} = \mathrm{span}\{P_V, P_Y\}$ (whose orbits are null hyperplanes of zero 2D volume), the lack of a bulk length scale $L_*$, and zero-curvature geodesic degeneracy jointly obstruct any canonical bulk curves or finite non-degenerate 2D bulk volume.
+1. A single covariant bulk configuration of the specified type is obstructed. The family-valued question remains open.
 
-2. **Non-uniqueness of regulated $\Delta u$-dependence (Dimensionless vs. Dimensionful Regulators):** Once $H_{\mathrm{trans}}$ is explicitly broken by additional anchoring/regulator data, the regulated bulk 2D volume $V$ in the Minkowski vacuum exhibits **two mutually incompatible power laws in $\Delta u$**, fixed completely by whether the regulator is dimensionless or dimensionful:
+2. Examples of regulated scalings include the following cases.
    - **Quadratic scaling $V \propto (\Delta u)^2$** (dimensionless regulator):
      - Angular regulator $\Delta\phi = \delta \to 0^+$ via 3D flat-space pseudoentropy curves, $\mathrm{AdS}_3$/$\mathrm{dS}_3$ $\Delta_I$-limits, planar Bondi, or Rindler-FSC:
        $$V(\Delta u, \delta) = \frac{(\Delta u)^2}{\delta^2} + c_{\mathrm{scheme}}\,(\Delta u)^2 + O(\delta^2), \qquad c_{\mathrm{scheme}} \in \left\{-\frac{1}{6},\, -\frac{1}{24},\, 0\right\}.$$
@@ -354,11 +359,11 @@ Combining Theorems 1–4 establishes a complete resolution of PC-005383:
        $$V(\Delta u; \kappa) = \frac{\kappa^2}{4}\,(\Delta u)^2.$$
    - **Linear scaling $V \propto R\,\Delta u$** (dimensionful radial cutoff $R$):
      - Flat Bondi cutoff cylinder $r = R$ with bulk origin $r = 0$ and antipodal/orthogonal anchoring:
-       $$V_{\mathrm{cyl}}(R, \Delta u) = R\,\Delta u \qquad (\text{shifting by } \tfrac{v_0}{2}\Delta u \text{ under } P_V).$$
+       $$V_{\mathrm{cyl}}(R,\Delta u)=R\Delta u.$$
      - UV-first Global $\mathrm{AdS}_3$ limit ($R \gg \ell^2/\Delta u$, reproducing Alishahiha's $V = \ell^2\Delta u/\epsilon = R\,\Delta u$):
        $$V_{\mathrm{AdS}_3}(R, \Delta u, \ell) = R\,\Delta u + O(\ell^4 / (R\,\Delta u)).$$
 
-This sharp dichotomy between $V \propto (\Delta u)^2$ and $V \propto R\,\Delta u$ — together with the exact vanishing $V \to 0$ at fixed $R$ as $\ell \to \infty$ and the exact modular-flow collapse to a fixed-point-free null translation as $\Delta\phi \to 0^+$ — confirms from every geometric, symmetric, and limiting vantage point that a same-generator segment on $\mathscr{I}^+$ admits no intrinsic holographic timelike subregion volume complexity without specifying additional bulk anchoring structure.
+At fixed ε with R = ℓ²/ε the crossover f(Δu/ε) is the leading coefficient. The two displayed powers are examples, with the AdS linear expression restricted to the UV hierarchy. They do not exhaust the possible regulator dependences.
 
 ---
 

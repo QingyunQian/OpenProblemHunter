@@ -1,0 +1,4 @@
+L, flux quanta, density 6 4.5 0.08333333333333333
+6 3 0.18 1.85 3.5 phases/pi 0.41649 -0.71741 difference [0.86609 0.86464 0.85906 0.83771] gaps 0.1402 0.1148 overlap 0.995 residual 9.4e-13 deficits [0.3212 0.3212 0.404 ]
+L, flux quanta, density 8 8.82 0.046875
+8 3 0.18 1.85 3.5 phases/pi -0.70673 0.73492 difference [-0.55835 -0.56292 -0.58214 -0.65743] gaps 0.0432 0.0347 overlap 0.993 residual 1.5e-13 deficits [0.2147 0.2147 0.4463]

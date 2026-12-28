@@ -1,4 +1,8 @@
-# Within-raster exposure reconstruction with a held-out damage decision
+# Count dependence of within-raster damage selection for a virtual phase screen
+
+All original results in the first table refer to 100,000 electrons per position. The added count scan compares the same two estimators over five fluences.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9711#issuecomment-8112490832) suggested the fluence controls and identified the small-count reversal. The new calculations reproduce it.
 
 ## What the test asks
 
@@ -53,4 +57,18 @@ Each entry is the mean over the twelve paired noise realizations in the program.
 
 Fixed 2 beats static in all twelve damaged trials in each metric for each forward process. Even the smallest paired improvement in high-band cosine under mismatch is .01349. The blind decision chooses 2 ten times and 1.5 twice under mismatch, and zero in all twelve undamaged trials. These are repeated noise draws on **one** object. The matched and mismatched tests reuse seed numbers and are not independent populations. The code checks intensity normalization, a central derivative and optimizer termination, and prints the paired minima.
 
-The high-frequency improvement survives removal of a scalar gain bias. The undamaged control shows how a wrong correction can degrade the answer. The demonstration addresses the simulated-specimen test, without claiming that the improvement survives unknown probe evolution, drift, inelastic background variation, phase wrapping, multiple scattering or stochastic restructuring. The single-raster prior and the within-dwell test distinguish it from combining separately reconstructed scans. See the README for earlier dose and space-time approaches.
+## Count dependence and physical scale
+
+For a concrete fluence convention assign the simulation a square pixel of side **1 Å**. This length is an illustrative calibration. The average fluence is $64E/576=E/9$ electrons per square ångström. The high-count example above therefore uses about 11,111 electrons per square ångström. Repeat the mismatched and undamaged trials changing only E, keeping the damage coefficient in **normalized** final-dose units. This varies counting noise at fixed total modeled contrast loss. It does not simulate the dose response of a single material with a known damage cross section.
+
+| E | mean e⁻/Å² | relative RMS, static → selected | gain-corrected | high-band cosine | undamaged nonzero selections / 12 |
+|---:|---:|---:|---:|---:|---:|
+|270|30|1.498 → 2.119|.972 → .966|.147 → .156|5|
+|1000|111|.917 → 1.268|.871 → .847|.354 → .397|1|
+|3000|333|.700 → .726|.676 → .623|.633 → .687|0|
+|10000|1111|.598 → .374|.427 → .356|.865 → .905|0|
+|100000|11111|.551 → .114|.203 → .100|.977 → .993|0|
+
+The gain correction uses truth and cannot be assumed available. At the lowest count the selected phase is less accurate by the primary metric and the damage decision itself is unreliable. [counts.py](counts.py) repeats all fits and thinning decisions. See [counts.txt](counts.txt) for the full results.
+
+In the high-count trial the high-frequency improvement survives removal of a scalar gain bias. The undamaged control shows how a wrong correction can degrade the answer. The demonstration addresses the simulated-specimen test, without claiming that the improvement survives unknown probe evolution, drift, inelastic background variation, phase wrapping, multiple scattering or stochastic restructuring. The single-raster prior and the within-dwell test distinguish it from combining separately reconstructed scans. See the README for earlier dose and space-time approaches.

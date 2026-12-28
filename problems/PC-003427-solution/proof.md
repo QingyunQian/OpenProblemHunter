@@ -1,4 +1,8 @@
-# A reentrant hydrogen trap diagram for a pinned screw core in bcc Fe
+# Hydrogen trapping and conditional reentrance in a reduced pinned screw-core model
+
+The sensitivity analysis compares all four quoted binding ranges and two H1 counting hypotheses. The shear diagram below uses only the original three basins. No unconstrained structural response to pressure is inferred.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9273#issuecomment-8107588403) requested the H1 and uncertainty tests and pointed to the earlier [hydrogen-induced stability change, Section II](https://arxiv.org/abs/1912.09313).
 
 I obtain an easy-core, hard-core, easy-core sequence as hydrogen activity increases. The intermediate phase arises because a reservoir can fill the strongest hard-core site while leaving its two weaker partners nearly empty. A resolved shear favoring the hard core expands this interval on **both** sides. The calculation below is a construction in an explicitly specified reduced material model with relaxed endpoint energies. Whether unconfined dislocations in experimental iron show the same sequence requires additional material information.
 
@@ -87,6 +91,27 @@ Differentiating equality of the minimized grand potentials predicts
 ```
 
 At zero shear and 300 K the predictions are −69.98 and +57.03 meV/GPa. Re-minimizing at ±.001 GPa gives −69.98 and +57.03 to two decimals. Applying +.2 GPa instead moves the two transition fugacities to .329 and 2.506 times their zero-shear values.
+
+## Zero-shear uncertainty and extra sites
+
+At zero shear the original free energy is concave in s apart from the nonnegative exterior penalty. Its minimum occurs at an endpoint, also after varying individual binding inputs. This allows a direct comparison without resolving narrow wells. Set $z=\exp[(x+E)/h]$, where E is the common easy binding, and $a_i=\exp[(H_i-E)/h]$. The easy partition polynomial is $(1+z)^3$. For the hard core multiply $(1+a_2 z)^2$ by one of the following.
+
+* The original three basins give $1+a_0z$.
+* A single central occupancy shared by H0 and three symmetry-related H1 alternatives gives $1+(a_0+3a_1)z$.
+* Independent occupancy gives $(1+a_0z)(1+a_1z)^3$.
+
+The middle model treats the three H1 realizations as competing for the central occupancy, with strong local exclusion. The third removes that exclusion. Both retain the two outer H2 occupations of the original comparison. These are sensitivity tests with different capacities. A single-H table cannot determine a multiple-H exclusion energy. For the extended zero-shear models one may interpolate the **endpoint grand potentials** linearly in s with the same exterior penalty, preserving endpoint minimization. These alternatives do not change the shear interpolation used for the original three basins.
+
+The hard endpoint wins where the hard polynomial exceeds $e^{40/h}(1+z)^3$. Positive-root crossings in x (meV) follow below. Two entries delimit the hard interval. A single entry starts a hard interval extending to larger x.
+
+|T (K)|three basins|central exclusion|independent|
+|---:|---:|---:|---:|
+|200|−351.56, −204.32|−352.55, −203.56|−358.34|
+|300|−354.13, −200.44|−359.57, −194.70|−370.16|
+|400|−355.88, −198.19|−370.22, −178.90|−384.68|
+|500|−355.56, −198.41|−383.54, −151.34|−401.16|
+
+At 300 K use the [Table 1 and Fig. 6 inputs](https://arxiv.org/pdf/1304.0602), in meV, $E=256\pm32$, $H_0=390\pm32$, $H_1=322\pm32$, $H_2=189\pm57$. Vary each up and down in turn and also test all corners together. In the original model, changing H2 to 246 or E to 224 removes the return transition. The saturated hard-minus-easy difference $40+3E-H_0-2H_2$ changes sign already at 209 for H2 or 242.67 for E. At the nominal values with central exclusion, the H1 multiplicity subtracts $h\log[1+3e^{(H_1-H_0)/h}]$ from this saturated difference. With independent H1 sites the extra capacity drives the difference to minus infinity. At the 16 uncertainty corners the counts with zero, one and two crossings are respectively (4,6,6) in the original model (H1 duplicates each corner), (2,6,8) with central exclusion and (0,16,0) with independent H1. These are scenarios, not probabilities. The bare cost remains fixed at 40 meV. See [uncertainty.py](uncertainty.py) and [all individual shifts](uncertainty.txt) for floating-point root checks.
 
 ## Limits on interpreting iron
 

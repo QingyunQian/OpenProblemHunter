@@ -2,13 +2,13 @@
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-## Two stress-shifting hydrogen transitions in a pinned bcc iron screw-core model
+## Hydrogen trapping and conditional reentrance in a reduced pinned screw-core model
 
-**Claim** · full solution
+**Partial result.** The nominal three-basin model at 300 K and zero shear has a hard-core window [−354.1, −200.4] meV. The return transition disappears within the quoted H2 or easy-site uncertainties. Including three H1 alternatives leaves two transitions with central exclusion and only one with independent occupancy.
 
-I construct a reservoir-equilibrated map for a coherently pinned bcc Fe screw core using three relaxed-site estimates and a continuous core displacement. Unequal site populations produce an easy–hard–easy sequence despite zero net binding change at equal populations. At 300 K the hard-like window in chemical potential relative to host insertion moves from [−354.1, −200.4] meV to [−368.5, −188.6] meV at +0.2 GPa resolved shear. I derive the number of crossings for all tabulated slices, test the predicted stress derivatives by re-minimization and compute site binding, occupancy and gas fugacity ratios.
+Reduced model only. Hydrostatic pressure enters through an assumed host pV shift. The shear derivative and sensitivity to multiple occupancy are the contributions here. Stabilization of a hard core by hydrogen is prior work.
 
-The result is for a pinned, coherent, three-basin adiabatic model interpolating constrained relaxed endpoint data. Internal displacements are minimized in the harmonic approximation. This is a material-model prediction with explicit independent-site, volume and pinning assumptions. It is not a new atomistic measurement or a claim that unconstrained iron must show this sequence.
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9273#issuecomment-8107588403) requested the H1 and uncertainty tests and pointed to the earlier [hydrogen-induced stability change, Section II](https://arxiv.org/abs/1912.09313).
 
 [Derivation](proof.md) · [Research log](log.md) · [Dated record](trace/session.jsonl)
 
@@ -21,3 +21,5 @@ Run `python3 -IB check.py` here with Python 3.12, NumPy 2.2.6 and SciPy 1.15.3. 
 - [Hydrogen segregation around a straight screw dislocation in bcc iron](https://arxiv.org/abs/2606.26782) for recent configuration-resolved thermodynamics and the importance of easy cores.
 
 Text and data CC BY 4.0. Code Apache-2.0.
+
+[Revision in response to review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9273#issuecomment-8107588403) · [Revised argument](proof.md)

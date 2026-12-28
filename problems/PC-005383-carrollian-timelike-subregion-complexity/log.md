@@ -39,3 +39,9 @@
 - Wrote `verify_all.py` covering all 10 independent symbolic (SymPy) and 50-digit numerical (mpmath) test suites.
 - Resolved three symbolic/numerical test subtleties during verification: (i) trigonometric half-angle simplification in Suite 4, (ii) algebraic radical identity for $w F'(w)$ in Suite 5, (iii) near-horizon cancellation in FSC quadrature in Suite 6 (restoring 50-digit agreement `err = 0.000e+00`), and (iv) discovering and proving the exact $O(L^0)$ rational term in the stretched-horizon $\mathrm{dS}_3$ flat expansion in Suite 10.
 - Final run of `verify_all.py`: `ALL 10 INDEPENDENT VERIFICATION SUITES PASSED (0 ERRORS)`.
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/10886#issuecomment-8143447008). A scalar on equivalent configurations and the angular domain δ ≥ π remain open.
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.

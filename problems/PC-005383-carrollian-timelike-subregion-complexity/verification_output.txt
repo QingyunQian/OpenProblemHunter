@@ -53,7 +53,9 @@ SUITE 3: Zero-Curvature Variational Degeneracy at Finite Cutoff r = R
 ==============================================================================
   [PASS] Flat trapezoid volume V(v_s, X_0) == 0
   [PASS] Antipodal/orthogonal cylinder volume V_cyl = R * Du == 0
-  [PASS] P_V origin-shift ambiguity delta V_cyl = (v0/2) Du == 0
+  [PASS] Rigid translation of both edges == 0
+  [PASS] Only inner edge displaced at fixed cutoff == 0
+  [PASS] UV expansion after fixed-epsilon flat scaling == 0
 
 ==============================================================================
 SUITE 4: Exact Flat-Space Limit of Alishahiha 2D Surface & Wedge (delta > 0)

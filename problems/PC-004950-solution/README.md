@@ -2,13 +2,13 @@
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-## A spatial α transfer with line-selection gradients, thermal memory and a multibin separation test
+## Post-recombination α transfer and cosmic-variance projection in five bins
 
-**Claim** · full solution
+**Partial result.** For an α pattern switched on just after z = 150 and a fixed residual ionization fraction, the scalar auto and cross templates retain 41.95% and 67.30% of their norms after nuisance projection in the full-sky Gaussian cosmic-variance metric. Line selection contributes a total radial derivative.
 
-A perturbed line frequency shifts the thin 21-cm signal by a total radial derivative in addition to the intrinsic gas response. I give the windowed light-cone covariance with cross correlations and an explicit five-bin example. After projecting out density amplitude, tilt, baryon abundance and expansion, the scalar auto and cross templates retain respectively 29.2% and 42.1% of their Euclidean norms.
+Post-recombination example only. A field present during recombination and a consistent residual-ionization response to abundance and expansion remain open.
 
-I specify when earlier gas histories can be inferred from cone statistics. The numerical comparison assumes a frozen dark-ages pattern, matter-era growth, fixed residual ionization and linear subhorizon cosmology. It tests local distinguishability for the stated input spectra and nuisance family, without an instrumental sensitivity claim.
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9219#issuecomment-8107017407) identified the ionization-history dependence and suggested the Gaussian projection, reproduced with two quadratures here.
 
 [Derivation](proof.md) · [Research log](log.md) · [Dated record](trace/session.jsonl)
 
@@ -20,3 +20,5 @@ Run `python3 -IB check.py` here with Python 3.12, NumPy and SciPy. Compare with 
 - [Atomic scalings](https://arxiv.org/abs/astro-ph/0701752), [collision fit](https://doi.org/10.1086/500548) and [standard angular treatment](https://arxiv.org/abs/astro-ph/0702600).
 
 Text and data CC BY 4.0. Code Apache-2.0.
+
+[Revision in response to review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9219#issuecomment-8107017407) · [Revised argument](proof.md)

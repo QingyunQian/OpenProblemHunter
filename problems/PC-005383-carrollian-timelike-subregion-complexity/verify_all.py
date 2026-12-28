@@ -177,12 +177,13 @@ def suite_3_flat_cutoff_degeneracy() -> None:
     V_cyl = V_poly.subs({vs: 0, X0: 0})
     assert_zero(V_cyl - R * Du, "Antipodal/orthogonal cylinder volume V_cyl = R * Du")
 
-    # Under null translation P_V: V -> V + v0 (i.e. T -> T + v0/2, X -> X + v0/2),
-    # the origin X = 0 shifts to X' = v0/2 while boundary radius R shifts to R + v0/2 -> wait:
-    # keeping boundary at fixed large coordinate radius R while translating the bulk origin by X -> X - v0/2
-    # shifts R_eff = R + v0/2, shifting V_cyl by (v0/2) * Du.
-    V_shifted = V_poly.subs({vs: 0, X0: -v0 / 2})
-    assert_zero(V_shifted - V_cyl - v0 * Du / 2, "P_V origin-shift ambiguity delta V_cyl = (v0/2) Du")
+    v0 = sp.symbols("v0",real=True)
+    assert_zero((R + v0/2 - v0/2)*Du - V_cyl, "Rigid translation of both edges")
+    V_shifted = V_poly.subs({vs:0, X0:v0/2})
+    assert_zero(V_shifted - V_cyl + v0*Du/2, "Only inner edge displaced at fixed cutoff")
+    z=sp.symbols("z",positive=True)
+    scale=2*(sp.sqrt(1+1/(4*z**2))-sp.asinh(2*z))
+    assert_zero(sp.series(scale,z,0,3).removeO()-(1/z-2*z),"UV expansion after fixed-epsilon flat scaling")
 
 
 def suite_4_global_ads3_pseudoentropy_surface() -> None:

@@ -7,3 +7,9 @@ I compared the three-basin equal-population argument with free exchange at commo
 Developed with Codex. Dates are UTC. This problem shared a session with other research.
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9273#issuecomment-8107588403). Reduced model only. Hydrostatic pressure enters through an assumed host pV shift. The shear derivative and sensitivity to multiple occupancy are the contributions here. Stabilization of a hard core by hydrogen is prior work.
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.
