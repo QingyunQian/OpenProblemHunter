@@ -1,4 +1,8 @@
-# Concentration predicts departures from built-mass scaling
+# Extent-sensitive gains from population concentration in held-out city mass predictions
+
+In the median city about one third of occupied fine cells contain under 1000 residents and hold about 1.6% of the population in the review check. Thresholding changes the extent covariate far more than the total population. The thresholded estimates are the review rerun.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9238#issuecomment-8107019720) provides the 1000-resident controls. [Huang and Lu, Fig. 4](https://arxiv.org/abs/2507.03960) already derive the mechanism for local exponent 0.75. Here the city-level regression and held-out error comparison quantify the incremental association conditional on the chosen extent.
 
 For 2,745 cities in 22 countries, the exponent estimated with country intercepts is .890 in the training set. Conditioning on the number of occupied cells and the concentration of people among them gives .513. This large change mainly reflects how the number of cells grows with population. Internal concentration has a substantial separate **level** effect. It improves held-out prediction even given the cell count, with little evidence that letting it also modify the population slope improves predictions.
 

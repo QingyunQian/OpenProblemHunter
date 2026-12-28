@@ -44,7 +44,12 @@ def chain(L,trials):
         # smooth on log time to reduce minimizer noise, preserve t=0
         B=np.vstack([B[:1],np.array([B[max(1,j-3):j+4].mean(0)
                          for j in range(1,len(B))])])
-        depth=-B.min(0)/I
+        late=(times>=20)
+        m=B.min(0)
+        jmin=times[B.argmin(0)]
+        m[-1]=B[late,-1].min()
+        jmin[-1]=times[late][B[late,-1].argmin()]
+        depth=-m/I
         def first(x):
             j=np.argmax(x<=0,axis=0)
             u=np.arange(len(I))
@@ -52,14 +57,15 @@ def chain(L,trials):
             return np.where(j==0,np.nan,times[j-1]+
                     (times[j]-times[j-1])*z/(z-x[j,u]))
         # height above minimum held fixed, depth set to 10% of |plateau|
-        return np.stack([I,first(B),depth,times[B.argmin(0)],
-                    first(B-B.min(0)-.1*abs(I))])
+        return np.stack([I,first(B),depth,jmin,
+                    first(B-m-.1*abs(I))])
     avg=stats(data.mean(0))
-    boots=np.array([stats(data[rng.integers(trials,size=trials)].mean(0)) for _ in range(120)])
+    boots=np.array([stats(data[rng.integers(trials,size=trials)].mean(0)) for _ in range(500)])
     print("L trials",L,trials,"mean crossing rel_depth tmin crossing_at_.1")
+    print("matched spin/return ratio 10..90",np.nanpercentile(boots[:,4,2]/boots[:,4,0],[10,90]))
     for j,name in enumerate(("return","IPR","spin","connected")):
         print(name,*("%.5g"%x for x in avg[:,j]))
         print("10-90",*(("%.3g..%.3g"%tuple(np.nanpercentile(a,[10,90]))) for a in
               boots[:,:,j].T),"miss",np.sum(np.isnan(boots[:,1,j])))
-for L,K in [(6,420),(8,300),(10,170),(12,52)]:
+for L,K in [(6,420),(8,300),(10,170),(12,1000)]:
     chain(L,K)

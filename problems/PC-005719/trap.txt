@@ -1,0 +1,12 @@
+N dt 128 0.004
+off contrast and closure 6.59245e-07 6.59245e-07 2.09809e-06 9.11837e-19 relative residual 0.11245
+triad contrast and closure 0.247407 0.248074 0.248074 0.0152256 relative residual 0.11948
+stripe contrast and closure 7.21646e-07 7.21646e-07 0.23679 1.21166e-13 relative residual 0.1143
+edge contrast and closure 0.00136668 0.00137184 0.00137297 2.57409e-09 relative residual 0.11246
+fading contrast and closure 0.000715284 0.000715972 0.000715989 3.66674e-10 relative residual 0.11245
+N dt 192 0.002
+off contrast and closure 6.59272e-07 6.59272e-07 2.09798e-06 9.11863e-19 relative residual 0.11245
+triad contrast and closure 0.24743 0.248098 0.248098 0.0152299 relative residual 0.11948
+stripe contrast and closure 7.21676e-07 7.21676e-07 0.236813 1.21188e-13 relative residual 0.1143
+edge contrast and closure 0.00136683 0.00137198 0.00137311 2.57488e-09 relative residual 0.11246
+fading contrast and closure 0.000715355 0.000716042 0.00071606 3.66783e-10 relative residual 0.11245

@@ -1,4 +1,8 @@
-# Cooling and axial drift of a dressed 100 nm Janus sphere
+# Dielectric-dependent cooling and drift of a 100 nm Janus sphere in a volume calculation
+
+At fixed optical response and mass both cooling time and drift scale exactly with total heat capacity. Changing the response alters both the integrated power and the signed angular moment. The two need not change in proportion.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/10022#issuecomment-8117317303) suggested the lossless control and comparison with [Milton et al.](https://arxiv.org/abs/2405.15061), [the 100 nm estimate](https://arxiv.org/abs/2501.17793) and [Reid et al.](https://arxiv.org/abs/1708.01985).
 
 For the material prescription below I estimate an axial drift of **about −1.2 nm/s** toward the dielectric, after about two seconds. The 300 K photon bath then changes that speed on a much longer scale. This is a numerical benchmark for an initially nonrotating, isothermal sphere in vacuum. I compute the mean force and the associated deterministic drift, not an individual stochastic velocity. A rotating ensemble needs orientation averaging.
 
@@ -56,6 +60,22 @@ The first is dissipated power divided by incident flux, the second the optical t
 |7|26.05|−8.46|−1.19|
 
 At resolution 7, times to 330.27, 303.297 and 300.3 K are about 0.425, 1.04 and 1.76 s, with velocities −1.120, −1.187 and −1.194 nm/s. At 5, changing the integration orders from (32,4) to (56,6), upper spectral cutoff from 24 to 30 and temperature count from 501 to 2001 changes the speed by about 0.2%. Reversing the grid offset with (40,6) gives −1.22 nm/s. I report the scale to about ten percent, an empirical mesh sensitivity, not a certified continuum error. Remaining systematics include the static auxiliary box, curved interface and finite-cell approximation at a metal boundary. All sampled absorption and scattering averages are nonnegative. The [full output](trace/check.txt) includes the extinction check and temperature integration.
+
+## Material dependence and previous results
+
+Keep density and heat capacity fixed and replace only the dielectric susceptibility by real 1.5. [Calculation](lossless.py), [output](lossless.txt), with frequency and polar orders 36 and 4, offset .25 and 2001 temperatures.
+
+|steps per radius|initial power, pW|initial force, $10^{-25}$ N|seconds to 300.3 K|final nm/s|
+|---|---|---|---|---|
+|3|2.271|.280|25.85|+.189|
+|4|2.401|.715|24.60|+.577|
+|5|2.455|1.096|24.04|+.942|
+|6|2.494|.957|23.65|+.793|
+|7|2.505|1.272|23.61|+1.079|
+
+The last cooling times differ by .04 s but the velocities differ by .286 nm/s. A converged continuum recoil magnitude or sign cannot be inferred for that control. In a lossless dielectric the local absorption weight $-\Im(1/\chi)$ vanishes. Induced fields still screen the gold, whereas a lossy polar resonance can also radiate from the other half. The angular first moment is a small signed difference. The power uses the positive sum. The velocity integrates their ratio, so a change of sign in this model comparison violates no energy bound.
+
+[Milton et al., Sec. V](https://arxiv.org/abs/2405.15061) find the metal direction in a perturbative material treatment. This agrees in sign with the sampled lossless control. The Drude susceptibility here need not be small and the polar example changes dielectric absorption as well as resumming the internal field. [The Sec. VI estimate](https://arxiv.org/abs/2501.17793) near 0.1 nm/s for a 100 nm sphere is about a factor twelve below the magnitude of the polar example. Matching a radius alone fixes neither the angular efficiency nor the heat per mass, and the difference remains quantitatively unresolved. [Reid et al., Sec. V](https://arxiv.org/abs/1708.01985) find the gold direction for silica–gold spheres of radii 1 and 10 micrometres in cold surroundings. Those sizes, bath and optical functions differ. The single polar oscillator here is not a fit to silica. These comparisons do not isolate which approximation accounts for each difference.
 
 ## Drag
 

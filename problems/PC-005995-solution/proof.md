@@ -1,6 +1,10 @@
-# A paired test of fourth-power scaling at fixed interactions
+# Quartic assignment can reverse the drift in a pinned soft-spin glass
 
-**Answer in a finite-dimensional soft-spin glass.** The fourth power is a useful approximation over the measured range. The stronger statement of a common prefactor across preparations fails detectably. At linear size 7, going from least to most stable increases the accepted mean frequency by about 4.5% and the mean barrier by about 12%. Their fourth-power ratio falls by about 6%. I test the *means* in [the motivating paper, Eq. (9) and Fig. 4](https://arxiv.org/pdf/2610.09619), where the benchmark varied the interaction strength of a fully connected oscillator model. Here only the selection of inherent structures changes at each disorder realization.
+The original frequency changes of about 6% and 4.5% give two-point effective exponents log(barrier ratio)/log(frequency ratio) of about 3.15 and 2.59. The table below and the added controls test a prescribed fourth power. They cannot establish its accuracy beyond that range.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9236#issuecomment-8107191938) reported the quartic reversal and the failed uniform quench, both reproduced here.
+
+**Answer in a finite-dimensional soft-spin glass.** The sign and magnitude of the drift depend on how quartic coefficients are assigned. The stronger statement of a common prefactor across preparations fails detectably. At linear size 7, going from least to most stable increases the accepted mean frequency by about 4.5% and the mean barrier by about 12%. Their fourth-power ratio falls by about 6%. I test the *means* in [the motivating paper, Eq. (9) and Fig. 4](https://arxiv.org/pdf/2610.09619), where the benchmark varied the interaction strength of a fully connected oscillator model. Here only the selection of inherent structures changes at each disorder realization.
 
 ## Material and preparation
 
@@ -60,7 +64,21 @@ Resample whole landscapes 10,000 times with replacement, preserving the shared d
 
 Adjacent contrasts need not be resolved. Uncertainty is for this sampling and search protocol. It excludes uncertainty from missed saddles, finite-size extrapolation and model choice. In [check.py](check.py) each comparison prints three successive rows for ratios of mean frequency, mean barrier and $`R`$, each with its two percentile endpoints.
 
-## Why a near law can drift
+## Quartic controls and exploratory runs
+
+The [research record](trace/activity.jsonl) contains three exploratory L = 5 runs before the final seeds. Uniform quartic (12 landscapes) gave R₀, R₁, R₂ of .5353, .5122, .5227. The reversed assignment (16 landscapes) gave .8796, .9132, .9421. The eventual assignment (32 landscapes) gave .4270, .4071, .3971. The pilot outcomes influenced the model choice, so this is exploratory evidence. The pilots had differing search refinements and are excluded from the estimates below.
+
+[variants.py](variants.py) repeats the final protocol with the same seeds and changes only the quartic coefficients. It drops an entire landscape on a failed quench assertion. This occurred for seed 8634287 in the L = 7 uniform run. Each interval resamples whole retained landscapes with 10,000 paired replicates.
+
+|quartic rule below / above the diagonal cutoff|L = 5, ratio [95% interval]|L = 7, ratio [95% interval]|
+|---|---|---|
+|2 / .5|.951 [.913,.990]|.940 [.911,.971]|
+|1 / 1|.986 [.970,1.002]|.986 [.974,.999]|
+|.5 / 2|1.075 [1.055,1.095]|1.042 [1.025,1.059]|
+
+A separate 40-landscape L = 5 check starting at seed 9850200 gives .969, .991 and 1.067 respectively. [Full control output](variants.txt) includes the failure and retained counts. The direction can reverse even with the same quench and saddle search rules.
+
+## Why the ratio can drift
 
 Rescaling displacement by $`\sqrt{b_2/b_4}`$ expresses the entire directional barrier as $`\omega^4/b_4`$ times a function of the derivative ratio. Even excellent agreement of individual multidimensional barriers with this form would leave a shape factor and a weighted prefactor in the means. Exactly,
 

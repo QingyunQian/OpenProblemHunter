@@ -1,4 +1,8 @@
-# Bounding pilot-wave relaxation by the flux of a vortex field across the chosen cells
+# Two-cell entropy passage in a rigidly rotating oscillator family
+
+In the rotating frame Z = exp(−it)z the velocity i(conj(P′/P)−Z) is orthogonal to the gradient of log|P|²−|Z|², giving a first integral off the nodes. General states require the time-dependent Born density as well as vorticity. The review finds 59–83% of initial entropy remaining on unit squares and 49–69% on side-two squares at the reported times.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9183#issuecomment-8106490619) corrects the two references. See [Lustosa, Pinto-Neto and Valentini](https://arxiv.org/abs/2205.13701) and [Underwood on vorticity and drift](https://arxiv.org/abs/1705.06757).
 
 A vortex far from the occupied part of a cell boundary can have little effect. Even large currents along a boundary need not transfer much weight. I use the outward normal component, weighted by Born density. This gives a lower bound on the first relaxation time. For holomorphic oscillator superpositions the entire calculation of the bound can be done from the vortex positions and multiplicities, with no trajectory calculation. I also give a generalization with an additional potential-flow input.
 

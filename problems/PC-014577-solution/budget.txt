@@ -1,0 +1,4 @@
+pilot blocks, preparations 542688928 691928383200
+final blocks, preparations 237503320 121126693200
+combined preparations 813055076400
+pilot relative residual, W error, main half width, noise risk 0.15737749631393155 0.028020559881221974 0.21812335928733184 0.0004892649299611288

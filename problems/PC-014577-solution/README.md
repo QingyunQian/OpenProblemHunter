@@ -2,11 +2,13 @@
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-## A charge-subtracted energy spectral moment for the half channel on an open flux ladder
+## Conditional charge-nulled spectral moment for an assumed chiral edge theory
 
-**Claim** · full solution
+**Partial result.** For an assumed resolved chiral edge theory the Schur-complement contrast gives 1, 1.5 or 2 for three specified oscillator sectors. A staged weak-drive charge calibration suppresses a chemical-potential admixture before readout. One conservative pilot-plus-readout budget exceeds 8 × 10¹¹ preparations. Experimental feasibility is unestablished.
 
-I propose traveling Hamiltonian-density modulation around the strip boundary, with local kinetic and onsite energy readout. After projecting the linear density wave out of an inverse-square spectral moment W, the harmonic contrast 4 W₄ − 2 W₂ is 1.5 for a charge boson and a chiral Majorana, versus 1 or 2 for the bosonic controls. It cancels the conformal thermal intercept and does not require equal velocities. I give a third-harmonic check, independent oscillator sums, chirality and charge calibration, and a conditional nine-to-thirteen-leg resolution estimate.
+Conditional proposal only. The strip phase, width, couplings and spectral isolation have not been established by a microscopic calculation. The oscillator numbers are predictions under those assumptions.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9301#issuecomment-8107589390) identified the large chemical-potential drive and requested a calibration and explicit feasibility limits.
 
 This is a measurement construction with numerical scale estimates. It requires calibrated patterned coupling control, a gapped interior, saturated chiral edge profiles and a resolved conformal regime. The width estimate assumes example velocities and penetration lengths. It does not claim a measured ladder phase boundary or prove bulk topological order.
 
@@ -25,3 +27,5 @@ Run `python3 -IB check.py` here with Python 3.12 and NumPy 2.2.6. Compare with [
 - [Léonard et al., Fig. 2](https://arxiv.org/pdf/2210.10919) for reverse preparation on two atoms in a flux lattice.
 
 Text and data CC BY 4.0. Code Apache-2.0.
+
+[Revision in response to review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9301#issuecomment-8107589390) · [Revised argument](proof.md)

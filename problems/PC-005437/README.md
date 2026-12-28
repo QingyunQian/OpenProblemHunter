@@ -1,16 +1,18 @@
-# PC-5437 · Replica covariance with sector-normalized state collisions and finite spherical tests
+# PC-5437 · Free-energy conditioning cancels the high-sector common covariance at the odd-p saddle
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-5437) · [Derivation](proof.md) · [Work log](log.md) · [Selected research record](trace/README.md)
 
-For the Gaussian one-step saddle the thermal contribution is the identical-pair inverse entry minus the four-distinct-replica entry. The latter splits according to the probability of redrawing a state pair. In the high sector conditioning inside each sample gives collision probability 1 minus m/2. The low sector involves a different normalized weight moment.
+**Partial result.** For odd p ≥ 3 under the stated Gaussian saddle and extremal-state conditioning, the breakpoint correction equals G₃. The high-sector triple becomes (G₁ − G₃, 0, 0), numerically (0.36252, 0, 0) in the cubic example. The low-sector redraw still uses a collision moment.
 
-Gives the continued inverse and sector dictionary and tests both sectors at two sizes in the Gaussian cubic model. Includes a distinction between a fixed block pattern and a normalized Gibbs redraw.
+Conditional saddle result for odd p. The high-sector correction is symbolic and numerical. A proof of convergence of the conditioned Gibbs measures is open.
 
-Partial result. The prediction uses a fixed-breakpoint Gaussian marking assumption. The finite equilibrium sampler shows substantial high-sector and threshold dependence. These data do not establish asymptotic agreement.
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/10576#issuecomment-8124478055) suggested the breakpoint correction and pointed to [Subag and Zeitouni](https://arxiv.org/abs/1509.03098) for extremal critical values.
 
 ## Reproduction
+
+Run `python3 identity.py` with SymPy and `python3 condition.py` with SciPy for the [corrected high sector](condition.txt). The original simulation program prints a fixed-m diagnostic before conditioning.
 
 Run `python3 verify.py` from this directory. See [output](trace/check.txt) and [verification notes](checks.md).
 
@@ -19,3 +21,5 @@ Python 3, NumPy, SciPy and a C++17 compiler.
 ## References
 
 [Equilibrium fluctuations in mean-field disordered models](https://arxiv.org/abs/2202.07560).
+
+[Revision in response to review](https://github.com/OpenRSI-Foundation/physics-commons/issues/10576#issuecomment-8124478055) · [Revised argument](proof.md)

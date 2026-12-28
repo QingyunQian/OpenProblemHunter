@@ -2,13 +2,13 @@
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-## An outward vortex-flux bound on first entropy passage, tested in the oscillator bulk
+## Two-cell entropy passage in a rigidly rotating oscillator family
 
-**Claim** · full solution
+**Partial result.** The outward vortex flux gives a lower bound on first coarse-grained entropy passage. Numerical tests use two half-planes and eight integrable oscillator states whose zeros rotate rigidly.
 
-I bound the first coarse-grained entropy passage from below by integrating the outgoing flux through fixed cell cuts and optimizing over admissible mass transfers. For holomorphic oscillator states this uses only the initial nodal vorticity measure, cells and initial ensemble. A weighted potential correction covers more general isolated-node states. Across eight phase sets with two to seven occupied modes the numerical bound gives about 68% to 96% of the measured first grid time to half entropy. Two equal-winding three-mode cases have empirical times 0.96 and 0.36.
+Only the two-cell passage is tested. Relative vortex motion and finer-scale relaxation remain open.
 
-This answers the bound option. Total winding alone is insufficient. The theorem is one-sided, and the bulk tests use a rotating holomorphic family. The empirical intervals cover sampling on a fixed time grid. I include time-discretization allowances for the flux calculation and separate trajectory refinements.
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9183#issuecomment-8106490619) corrects the two references. See [Lustosa, Pinto-Neto and Valentini](https://arxiv.org/abs/2205.13701) and [Underwood on vorticity and drift](https://arxiv.org/abs/1705.06757).
 
 [Derivation](proof.md) · [Research log](log.md) · [Dated record](trace/session.jsonl)
 
@@ -16,6 +16,8 @@ Run `python3 -IB check.py` here with Python 3.12, NumPy 2.2.6 and SciPy 1.15.3 f
 
 ## Sources
 
-- [Underwood](https://arxiv.org/abs/2205.13701) for the tail drift question and [Abraham, Colin and Valentini](https://arxiv.org/abs/1310.1899) for oscillator relaxation. [Vortex motion in Bohmian mechanics](https://arxiv.org/abs/quant-ph/0502108) for related dynamical background.
+- [Lustosa, Pinto-Neto and Valentini](https://arxiv.org/abs/2205.13701) for coupled oscillators and [Underwood](https://arxiv.org/abs/1705.06757) for the tail drift question and [Abraham, Colin and Valentini](https://arxiv.org/abs/1310.1899) for oscillator relaxation. [Vortex motion in Bohmian mechanics](https://arxiv.org/abs/quant-ph/0502108) for related dynamical background.
 
 Text and data CC BY 4.0. Code Apache-2.0.
+
+[Revision in response to review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9183#issuecomment-8106490619) · [Revised argument](proof.md)

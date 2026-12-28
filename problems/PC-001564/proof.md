@@ -1,4 +1,8 @@
-# A two-valley solid with explicit complex integration cycles for emission after field reversal
+# Causal half-harmonic and integer spectra of a separable two-valley reversal pulse
+
+The half-integer extension treats both same-ramp triangles explicitly. The contour comparisons test integrated weights. Gaussian weights alone fail near several minima, including an approximately thirtyfold power overestimate at 38.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9713#issuecomment-8112306396) identified the missing odd multiples of the two-ramp fundamental and the frequency-independent excitation factor on integer lines.
 
 ## Model and observable
 
@@ -40,7 +44,7 @@ Each circle has phase $\phi(z)=a z+b\sin(2z)/2$, analytic amplitude $p(z)$ and i
 
 * If $|a|>|b|$, displace the entire circle to height $\eta=\frac12{\rm sgn}(a)\operatorname{arcosh}|a/b|$. It runs once in the positive direction through both roots $z=r+i\eta$ with $\cos(2r)=-{\rm sgn}(ab)$. Indeed $\operatorname{Im}\phi=a\eta+(b/2)\cos(2r)\sinh(2\eta)$ is minimal there. The growing conjugate roots do not occur. In particular the excitation integral has two contributing roots, both below the real axis.
 * If $|a|<|b|$, pass through all four real roots on $z(r)=r+i\phi'(r)/(2|b|)$. Setting $v=\operatorname{Im}z$, the imaginary phase is $2|b|v^2+(b/2)\cos(2r)(\sinh(2v)-2v)$. For $|v|\le1$, the absolute value of the second term is at most $(\sinh 2-2)|b|v^2/2$, by the positive Taylor coefficients. The contour therefore damps away from each root. Its orientation is increasing real part.
-* At coalescence use the continuous undecomposed contour integral or a uniform treatment, not the isolated Gaussian formula. None of the tested lines coalesce.
+* At coalescence use the continuous undecomposed contour integral or a uniform treatment, not the isolated Gaussian formula. None of the original 35 even lines coalesce. Auxiliary modes in the half-integer calculation do include coalescences.
 
 Both graph homotopies have cancelling end segments by periodicity. The integrands are entire, including at complex zeros of the velocity. The product of the cycles is therefore a representative of the original rectangular contribution after the exact cancellation. This is a constructive contour rule for this family. It does not require a claim of unique global thimble decomposition.
 
@@ -50,7 +54,30 @@ $$
 $$
 The square root is principal, fixed by the positive horizontal orientation at displaced saddles or by rotation from the real oscillatory integral. In a scaling of all phase coefficients by a large common integer, nondegenerate isolated arcs have the usual inverse-scale Gaussian expansion after factoring out the saddle exponential. Destructive interference can make its *relative* error large. In particular the two excitation valleys have opposite phase because $D$ is odd. Dropping one is unsafe.
 
-## Test with the full causal time integral
+## Frequencies between the integer lines
+
+The two same-ramp triangles no longer cancel. Write $p(u)=e^{-i\pi u}\operatorname{sinc}(\pi u)$ with $\operatorname{sinc}(z)=\sin(z)/z$. Define the integer mode coefficients
+$$
+ x_l=\langle d(z)e^{i(lz-G(z))}\rangle,\quad
+ y_l=\langle\Delta(z)d(z)e^{i(lz-G(z))}\rangle,\quad
+ k_l=\langle e^{i(2G(z)-lz)}\rangle .
+$$
+Each is a circle to which the previous contour prescription applies. For **real** frequency n, the rectangle is
+$$
+ R(n)=\sum_l p(n-l)\,[x_0 y_l k_l+\overline{x_0 y_{-l}k_{-l}}]/2 .
+$$
+Indeed the bracket is the ordinary l-th Fourier coefficient of the rectangle current on the second ramp by (2). For the triangles use local ramp time $0\le u\le2\pi$. Averaging the complex coherence kernel over the initial momentum fixes opposite Fourier indices of the observation and source factors. At lag v this gives $\sum_l \bar y_l x_l e^{ilv}$, before taking the real part. Both coefficients are real by reflection of z. Integrating from zero to u gives $\sin(lu)/(2\pi l)$ per coefficient, with limit $u/(2\pi)$ at zero. The first ramp has Fourier phase multiplier $e^{2\pi i n}$, and the second has opposite source sign by reflection. Thus
+$$
+ T(n)=(e^{2\pi i n}-1)
+ \sum_l \Re(\bar y_l x_l)\frac{p(n-l)-p(n+l)}{4\pi i l}.
+$$
+Use $-p'(n)/(2\pi i)$ for the zero-index quotient. The total is $R(n)+T(n)$. The sums converge absolutely by smooth periodicity. This procedure applies deformed contours to integer coefficients only. A fractional phase would invalidate the endpoint cancellation on a circle.
+
+[The additional computation](fractional.py) uses $|l|\le132$ and 68 half-integer frequencies 16.5 through 83.5. At coalescence it uses the real circle with 512 points even in the Gaussian estimate, so the latter is a hybrid. The direct integral uses the original prefix quadrature at 512, 768 and 1024 points per ramp and zone. Cancel the inverse-square error on successive pairs, then the inverse-fourth error between the resulting estimates, as in Richardson extrapolation for smooth ramp integrands. Against that extrapolate the 1024-point direct result has relative amplitude error .00776, the last two-grid estimate .0000254 and the 64 and 84 node arcs about .0000010. The Gaussian hybrid has amplitude and power norm errors .1654 and .4197. Keeping only the rectangle gives .9823 amplitude error. These are numerical comparisons without certified extrapolation bounds.
+
+At 38.5 the direct power is $9.05548\,10^{-6}$, the rectangle alone gives $7.09\,10^{-9}$ and the Gaussian hybrid gives $1.02990\,10^{-5}$. Powers of the two pieces do not add incoherently. See [all half-integer powers](fractional.txt). The much smaller integer 38 power below illustrates why even integer lines alone are an inadequate sample of the pulse.
+
+## Integer test with the full causal time integral
 
 The program evaluates (1) by a prefix trapezoidal integral of the source with its accumulated phase, retaining both same-ramp triangles and both signs of the coherence. It independently evaluates (2) with Gauss–Legendre rules on the two sides of every saddle, and also computes the leading Gaussian sum without any arc integration. Grid sizes 512 and 768 per ramp and zone, and 48 and 64 nodes per half-arc, give relative Euclidean complex-amplitude discrepancies below $10^{-9}$ against the finer direct calculation over the 35 even frequencies 16 through 84. This is numerical agreement, not an interval error bound.
 

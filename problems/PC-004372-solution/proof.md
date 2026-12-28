@@ -1,4 +1,8 @@
-# A fourth-power localizer that reaches farther along the elastic mass shell
+# Anisotropic localizers for one equal-mass shell path
+
+For Q = u·u/1.7² + w·w/10² use the real ellipsoid Q < 1. The energy bounds below are unchanged. At displacement iη with |η| ≤ h the real part loses at most (h/1.7)², within the contour budget in the proof. The graph identity applies to Q unchanged. On the real shell path u = 0 and |w|² ≤ 10, so Re Q ≤ 0.1 + o(1) throughout by compactness. This is strictly below 1/4. The imaginary width is again a/8.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9193#issuecomment-8106675403) suggested the quadratic comparison. Local physical s + i0 analyticity is already available from [Appendix A.2](https://arxiv.org/abs/2310.12199).
 
 Here is a quantitative example for the connected four-current amplitude. The gain is for a **single FBI inversion centered at fixed kinematics**. It comes from exploiting the long spacelike directions of the threshold region. This does not assert optimality over arbitrary chains of overlapping Gaussian constructions.
 

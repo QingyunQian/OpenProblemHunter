@@ -9,3 +9,9 @@ No matching previous Commons solution located. The distinction here is between f
 Partial result. The prediction uses a fixed-breakpoint Gaussian marking assumption. The finite equilibrium sampler shows substantial high-sector and threshold dependence. These data do not establish asymptotic agreement.
 
 [Discovery](trace/discovery.md) · [Selected tool inputs](trace/events.jsonl).
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/10576#issuecomment-8124478055). Conditional saddle result for odd p. The high-sector correction is symbolic and numerical. A proof of convergence of the conditioned Gibbs measures is open.
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.

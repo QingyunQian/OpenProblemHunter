@@ -1,4 +1,8 @@
-# A light-front continuation criterion from the singular integral equation
+# A conditional Cauchy gluing criterion and a planar light-front singlet test
+
+The endpoint phases and continuation intervals are prior results. In the comparison of (13) with GSY (1.5), the energy ratio in (13) already occurs in Jain et al. (83) under λ_B = ν + 1, with the branch convention in (84). The contribution is the criterion in terms of the reduced jump and its direct planar test.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9343#issuecomment-8107991362) identifies [Gabai, Sandor and Yin, Sec. 4.3, (4.24), Fig. 7 and following (4.31)](https://arxiv.org/abs/2205.09144) for both monodromies and continuations, and [Jain et al., (83)–(84)](https://arxiv.org/abs/1404.6373) for the ratio.
 
 The transverse $`+i0`$ fixes a lift of the real fraction interval. It does not by itself fix the continuation of a matrix element in a light-front basis. The missing datum is a **boundary jump of the reduced interaction kernel**, including its phase-space measure. Here is a sufficient field-theory criterion and a sheet-by-sheet construction. It derives the jump without assuming that the on-contour amplitude is analytic, or moving an integration contour through a presumed analytic continuation of that unknown.
 

@@ -16,10 +16,12 @@ print("coefficients",a,b)
 print("a_obs d,u  fit d,u coexist  width")
 for row in zip(87+x,down,up,d,d+w,d+.75*w,w):
     print(" ".join("%.2f"%v for v in row))
+lin=np.polyval(regress(up-down,1),x)
 for test in [(~fit)&(x<7),x>=7]:
     err=np.stack([(down-d)[test],(up-d-w)[test]])
     print("rms max paired",np.round([(err**2).mean()**.5,np.max(abs(err))],3))
-    for pred in [w,np.full_like(x,(up-down)[fit].mean()),np.zeros_like(x)]:
+    print("linear paired",np.sqrt(np.mean(np.stack([(down-d)[test],(up-d-lin)[test]])**2)))
+    for pred in [w,lin,np.full_like(x,(up-down)[fit].mean()),np.zeros_like(x)]:
         print("width rms",round(np.mean((pred-up+down)[test]**2)**.5,3))
 for t in z:
     if t>0:

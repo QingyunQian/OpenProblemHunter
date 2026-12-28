@@ -1,4 +1,8 @@
-# The first Taylor coefficient and the first period localize differently
+# Initial and one-period scattering at independently selected soft spots in six small 3D packings
+
+The eight random networks below are auxiliary. Static point-force compliance alone is insufficient evidence for a soft core. The new test uses the Hessian of an interacting packing at a local minimum and a separate low-mode criterion.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9875#issuecomment-8114516005) requested a structural model and found participation over about 24–42 modes even at random sites in the original networks.
 
 The distinction matters when using an independent definition of softness. A response localized in space can draw weight from many normal modes, including modes overlapping the first acoustic shell. In the three-dimensional test below, strong localization of the **static** response predicts enhanced scattered power after half a period and after a period. It is a poor predictor of where power first appears at infinitesimal time.
 
@@ -12,7 +16,24 @@ $$
 $$
 The bound follows mode by mode from Taylor's theorem. Thus site powers start with the squared local three-row block of $PHY$ divided by 36 times $t^6$. The formula avoids fitting a sound speed and eliminates all coherent shell mixing. At finite time it also removes some scattered weight, so the convention must be fixed for both groups. With a displacement rather than velocity launch, the same spatial coefficient occurs at order $t^2$ in displacement. In contrast the static Green function uses inverse powers of stiffness. Their correlation requires physical input.
 
-## Reproducible model and independent selection
+## Structural glass control
+
+[Program](glass.py) and [output](glass.txt). Quench independent uniform positions at nominal volume fraction .88 in a periodic cube, equal numbers of diameters 1 and 1.4, unit masses. For contact distance $s$ the mean diameter, use $V=(1-r/s)_+^2/2$. L-BFGS relaxes all positions. The bond Hessian is $s^{-2}nn^t+(r/s-1)(I-nn^t)/(rs)$ in contact, including prestress. Maximum residual force components are below $1.2\,10^{-7}$, three translations are at zero within $10^{-8}$ and the smallest positive eigenvalues exceed .0084. These are numerically stable quenches. No claim of a thermodynamic glass transition is needed.
+
+Before constructing an incident wave, take the five smallest participation ratios $1/(N\sum_i |v_{ji}|^4)$ among the 30 lowest positive modes, summing their squared amplitudes at each site. Select the top $\lfloor N/20\rfloor$ sites by that score. The most localized mode in each sample has participation fraction .071–.143 (rounded). This soft-spot proxy neither solves a nonlinear-mode equation nor guarantees a unique core. Use the 12 transverse sine and cosine initial waves at $2\pi/L$ for both $Y$ and the removed span. Define the frequency by the median eigenfrequency weighted by the summed squared overlaps with $Y$. Compare the selected mean power with the nonselected mean at matched diameter, averaging over the actual species mix of selected sites.
+
+|N|seed|initial|one period|median effective modes, selected / other|
+|---|---|---|---|---|
+|256|7|1.18|4.03|2.08 / 7.11|
+|256|8|1.32|5.08|2.54 / 4.59|
+|256|9|1.21|3.27|2.55 / 10.30|
+|512|7|1.15|3.18|3.51 / 12.34|
+|512|8|1.15|3.31|2.57 / 9.75|
+|512|9|1.38|3.45|4.87 / 21.76|
+
+For the modal diagnostic normalize $|v_{ji}|^2/\lambda_j^2$ over $j$ for each site $i$, summing force axes. Effective count is inverse squared weight sum. The corresponding weighted overlap with the first transverse shell has selected medians .114–.211 versus .153–.207 in other sites, with either ordering across samples. This comparison gives no evidence for a distinctive many-mode spreading at the selected sites. Since the score itself favors low modes, a one-period enhancement alone cannot identify hybridization. Only one shell per size was tested. A many-shell attenuation law in larger boxes would be required to identify a Rayleigh regime.
+
+## Auxiliary random network
 
 Take unit masses at independent uniform positions on a periodic cube of volume $N$. Join each to its twelve nearest neighbors, symmetrize by union, and use central springs at their rest lengths with independent log stiffness of mean zero and standard deviation 0.4. This gives an amorphous unstressed harmonic model. The code checks there are exactly three translation modes within tolerance. For each site $i$ find the direction maximizing local displacement in response to a unit force at $i$ with a neutralizing background. It is the top eigenvector of the $3\times3$ block $(H^+)_{ii}$. Select the top $\lfloor0.05N\rfloor$ sites by this compliance, **before** applying the wave test.
 

@@ -7,3 +7,9 @@ I used Born mass crossing a fixed cell boundary to constrain all admissible none
 Developed with Codex. Dates are UTC. This problem shared a session with other research.
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9183#issuecomment-8106490619). Only the two-cell passage is tested. Relative vortex motion and finer-scale relaxation remain open.
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.

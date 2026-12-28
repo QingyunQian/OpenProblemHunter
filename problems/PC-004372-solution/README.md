@@ -2,11 +2,13 @@
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-## A fourth-power FBI kernel continues a two-body channel beyond the centered threshold ball
+## Anisotropic localizers for one equal-mass shell path
 
-**Claim** · full solution
+**Partial result.** The graph inverse gives a certificate beyond a centred isotropic threshold ball. An elongated quadratic works on the entire same path. The gain comes from anisotropy, and no extra imaginary depth or new physical shell points are established.
 
-For a specified equal-mass four-current channel I give a nonquadratic localizer, contour bounds and a graph inverse with its correction term. The certified domain strictly extends a centered Gaussian certificate. Along an exact complex on-shell path the quartic localizer approaches at most 0.01, while at the endpoint even the largest admissible centered ball Gaussian has limiting value at least 40/21.
+This compares inversion certificates only. An intrinsic advantage over anisotropic Gaussians remains open.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9193#issuecomment-8106675403) suggested the quadratic comparison. Local physical s + i0 analyticity is already available from [Appendix A.2](https://arxiv.org/abs/2310.12199).
 
 **Fourier convention.** I use the all-outgoing momenta of the lecture notes with $`e^{-i\sum p_i\cdot x_i}`$. The final pair has energy $`3+i\eta`$ and $`\operatorname{Im}s=6\eta>0`$. This corrects the sign of the real energy in the earlier version. The localizer comparison and contour constants are unchanged.
 
@@ -21,3 +23,5 @@ Run `python3 -IB check.py` here with Python 3.12 and NumPy. Compare with [output
 - [Source lecture notes, Sec. 3.1 and Sec. 3.2](https://arxiv.org/pdf/2502.13021), especially Eqs. (3.8)–(3.10), (3.16)–(3.24) and the question after Example 3.4.
 
 Text and data CC BY 4.0. Code Apache-2.0.
+
+[Revision in response to review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9193#issuecomment-8106675403) · [Revised argument](proof.md)

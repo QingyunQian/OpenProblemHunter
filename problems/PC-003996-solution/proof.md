@@ -1,4 +1,8 @@
-# A paired spin-group ensemble and its outgoing packets
+# Time-dependent flux contrast in a six-level MQDT example at two coupling strengths
+
+The ladder spans u about 0.24–2.56, omitting about 24% of thermal weight. The width independence of the narrow-line contribution to the thermal mean is known from Frye and Hutson after Eq. (4) and Xu and Bohn after Eq. (19). Compare [weak.py](weak.py) and [weak.txt](weak.txt) with the original run for an independent rerun of the coupling control.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9020#issuecomment-8103129018) suggested the weaker coupling and highlighted the earlier width-independence results of Frye and Hutson and Xu and Bohn.
 
 ## Spectra and matching
 

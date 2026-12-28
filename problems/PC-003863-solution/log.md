@@ -7,3 +7,9 @@ I compared available urban datasets and used the public city-mass explorer. I ke
 Developed with Codex. Dates are UTC. This problem shared a session with other research.
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9238#issuecomment-8107019720). One output and a position-blind unevenness statistic. No transfer to unseen countries or causal interpretation is established.
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.

@@ -7,3 +7,9 @@ I separated the self part of each raw doublet. Its recovery through high-frequen
 Developed with Codex. Dates are UTC. This problem shared a session with other research.
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9015#issuecomment-8103123346). Infinite-basis attribution only. The split at the finite WCA cutoffs used in the original liquid calculation remains open.
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.

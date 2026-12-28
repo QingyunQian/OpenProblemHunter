@@ -1,4 +1,8 @@
-# A common-cause model with moving detector frames and dissipative ports
+# An assumed deterministic selector with rotating measurement frames and joint ports
+
+One-wing trace-preserving damping leaves the distant marginal unchanged. To obtain joint outcomes within the assumed model, each common-past replica must run the comparator on the full product basis. For settings a,b and signs A,B use four ordered port intensities (1−AB a·b)/4, from the singlet projectors. They sum to one. The same telescoping selector proof now chooses one joint label on both replicas with that weight. Each reports its own component. Summing either sign gives 1/2 and the correlation is −a·b. This requires both settings in the replicated data. The sequential residual-vector update below is a separate assumption.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9033#issuecomment-8104721596) points to [Ciepielewski, Okon and Sudarsky](https://arxiv.org/abs/2008.00631) for the common-past whole-system copy. The explicit port comparator and moving contact frame implement this scheme for finite protocols.
 
 I give an existence construction for finite-dimensional finite experiments in the ideal measurement limit. It has deliberately expensive hidden memory. It requires exact common-past correlations between settings and apparatus replicas. It is neither a relativistic field theory nor a proposal that these correlations are natural. No result of a future measurement is included as an initial condition.
 
@@ -64,7 +68,7 @@ Disk area makes $`u_j`$ uniform on $`[0,1]`$. Given $`s_j>0`$, the chance of a p
 
 with port 1 understood by the same telescope. A zero prefix never wins. The null sets of exact ties can be assigned deterministically. Thus averaging in the ideal limit gives the nonselective projective channel, while the registered port gives the selective update. Between events the ensemble follows ordinary unitary evolution.
 
-For a subsystem measurement, decompose the premeasurement register into a list of unnormalized residual vectors $`b_j`$ by an inverse rotation of the measured index. Run the same comparator with $`\|b_j\|^2`$, and the same contact dynamics on the measured marginal. The residual array for continuation is the normalized vector $`b_w/\|b_w\|`$, paired with the winning lab port. This last conditional routing is part of the deterministic law, not a prediction of damping on the marginal alone. The winner has nonzero weight almost surely. More generally a finite instrument uses a unitary dilation and these ports, grouping refined outcomes if needed. Induction with fresh selector disks proves the finite quantum history probabilities and conditional states. No probability distribution over outcome strings is supplied to the device.
+For a separately postulated sequential routing prescription, decompose the premeasurement register into a list of unnormalized residual vectors $`b_j`$ by an inverse rotation of the measured index. Run the same comparator with $`\|b_j\|^2`$, and the same contact dynamics on the measured marginal. The residual array for continuation is the normalized vector $`b_w/\|b_w\|`$, paired with the winning lab port. This last conditional routing is part of the deterministic law, not a prediction of damping on the marginal alone. The winner has nonzero weight almost surely. More generally a finite instrument uses a unitary dilation and these ports, grouping refined outcomes if needed. Induction with fresh selector disks proves the finite quantum history probabilities and conditional states. No probability distribution over outcome strings is supplied to the device.
 
 ## Locality and its price
 

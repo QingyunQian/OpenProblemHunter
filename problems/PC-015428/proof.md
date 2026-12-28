@@ -1,4 +1,8 @@
-# A depth substitution test and its range of inference
+# Late connected dips and equal-depth crossings in 1,000 length-12 disorder samples
+
+For the connected observable use a late reference minimum on 20 ≤ t ≤ 240 and keep the first passage on the entire trace. At that minimum the signed depth is −0.000468 at L = 12. The earlier minimum around time one is excluded from the depth. No fixed factor above five is supported.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9933#issuecomment-8115493646) identified the early dip and seed sensitivity and reported a 530-realization control near 12 and 39.
 
 The question about [the reported size trends](https://doi.org/10.1103/PhysRevB.104.085117) has a normalization issue and a time-scale issue. I test the depth-only explanation in the specified spin chain. I cannot infer the large-size exponents from the accessible sizes.
 
@@ -25,15 +29,17 @@ The two phase pairings count the all-equal indices twice, explaining the subtrac
 
 ## Numerical test
 
-The [output](trace/check.txt) includes sample counts, 10–90 percent disorder bootstrap intervals, times of minima and crossings. Use a seven-point moving average on the positive log grid to suppress late noise, the minimum through time 240 and linear interpolation of the crossing. Each entry is signed depth / crossing / crossing if $d$ alone is replaced by 0.1. The last number uses exactly the same $F$.
+The [updated output](revised.txt) reports 420, 300, 170 and 1000 disorder realizations and 500 paired bootstrap resamples. Three central product states are averaged within each realization before resampling. Use a centered seven-point moving average on the positive log grid with truncated ends, preserving zero time. For return, IPR and spin, use the dip after the initial decay through 240 (minimum of that smoothed trace). For the connected observable the early exchange minimum is distinct, so take the minimum only among smoothed samples in [20,240]. Use this late reference for $m$ even in computing the substituted first crossing. The earlier $F$ can then be negative, and the log identity only applies on strictly positive monotone segments. Each entry gives signed depth / first crossing / first crossing after replacing the magnitude by .1.
 
 |L|return|IPR|spin|connected|
 |---|---|---|---|---|
-|6|.727 / 1.54 / 1.94|.280 / 1.45 / 2.12|2.40 / 1.66 / 4.23|−.403 / .68 / .89|
-|8|.556 / 2.06 / 4.01|.091 / 2.78 / 2.75|.944 / 2.22 / 7.85|−1.03 / .55 / .99|
-|10|.375 / 4.12 / 4.87|.018 / 8.30 / 5.33|.590 / 7.12 / 8.24|−1.40 / .49 / .98|
-|12|.330 / 4.70 / 9.91|.008 / 19.84 / 9.08|.395 / 20.18 / 54.84|−1.86 / .44 / 1.01|
+|6|.727 / 1.54 / 1.94|.280 / 1.45 / 2.12|2.40 / 1.66 / 4.23|−.01477 / .677 / .632|
+|8|.539 / 2.05 / 4.03|.0893 / 2.78 / 2.74|.981 / 2.22 / 8.29|−.00547 / .554 / .519|
+|10|.373 / 4.13 / 4.73|.0182 / 10.41 / 5.46|.546 / 7.02 / 7.81|−.00354 / .482 / .453|
+|12|.306 / 6.69 / 12.39|.00626 / 22.26 / 9.11|.327 / 21.78 / 37.06|−.000468 / .439 / .413|
 
-At 12 the spin dip is relatively deeper than return yet its crossing is much later. Even after equalizing depth their times differ by a factor above five for the mean curves. The IPR shift has opposite direction to that for return. Across 6 to 12 the connected crossing moves earlier despite a large growth of the absolute relative depth. Its minimum near time one can reflect local exchange rather than a late spectral hole. For that reason these minima are operational dips, not an identification of the entire deficit with level correlations. The signed definition is retained.
+The late connected minima are at 28.28, 113.54, 95.01 and 162.16. Even at 6 the roughly 1.5% depth is much smaller than the early exchange dip. The estimate differs from the review’s below-1% estimate at that size. The late relative depth decreases as the early crossing moves earlier. Keeping an identical monotone transient while decreasing the threshold would instead move its crossing later. For the connected case the first passage belongs to the early transient, so changing the late reference alone does not explain that trend.
+
+The length-12 equalized times have 10–90% bootstrap ranges 12.0–12.8 and 35.5–39.6. Their paired ratio range is 2.83–3.21, compatible in scale with the review’s larger rerun. The previous 52-realization headline is superseded. The IPR shifts in the opposite direction to return. These comparisons concern mean curves and the stipulated substitution only.
 
 The late minimum is selected from noisy values, biasing depth upward, especially for small samples. The bootstrap recalculates that selection and is descriptive. In particular the dip time is much less stable than the return crossing. These systems do not yet reproduce the posited asymptotic ordering. They reject a common normalized transient with depth as its sole control on these sizes. An asymptotic attribution still needs a controlled decay envelope or larger-size separation of the spectral deficit from short-time dynamics, beyond the existing [hole measurements](https://arxiv.org/abs/2401.01401) and [partial-return tests](https://arxiv.org/abs/2505.05572).

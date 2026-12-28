@@ -1,4 +1,8 @@
-# Three-mode diagnostic and a spinodal test in a finite dipolar trap
+# A driven dipolar density test and descriptive interpolation of two spinodal paths
+
+The five coefficients fit eight coordinates of the same two curves. Intermediate samples are correlated and do not independently identify the mechanism. At 94.5 the lower offset misses by 14.14° while the predicted width 1.61° misses the observed 2.8° by 1.19°.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9929#issuecomment-8115278641) identified the linear control, offset error and differing experimental parameters.
 
 Use the coherent regime of [2608.20327](https://arxiv.org/abs/2608.20327) and the two imaginary-time scans in [2610.28621, Fig. 6](https://arxiv.org/abs/2610.28621) at 60 nK, 200000 atoms, tight frequency 150 Hz. The directional curves are a metastability test. Neither is an equilibrium measurement of the equal-free-energy curve.
 
@@ -9,6 +13,25 @@ Fix the camera transfer function, central wavevectors from a resolved calibratio
 For whitened design $C$ and pixel error norm at most $\delta$ (including basis mismatch), the error in the six real amplitudes is at most $e=\delta\|P C^+\|_2$ where $P$ selects these rows. Require full rank. Report sorted amplitudes with this error, the absolute oblique power and the signed real triad $B=\Re(u_1u_2u_3)$. Translation phases cancel and the closure error is bounded by $\prod(|\hat u_i|+e)-\prod|\hat u_i|$. A resolvable triangular droplet pattern needs all three and positive closure beyond error. For stripes require the main mode resolved and both oblique upper limits below a stated contrast floor. Two resolved peaks alone leave the class open. If all are weak, report upper limits. No normalization by a disappearing peak is needed. This tests the specified stars and cannot rule out unrelated wavevectors. A scan over templates must also account for selection error.
 
 [The test](verify.py) uses a smooth elliptic cloud with a curved background and deterministic contamination. At contrast 0.02 the weakest triangular peak is recovered to within $0.00015$ and the stripe side peaks are below that noise scale. Contrasts $10^{-4}$ are deliberately left unresolved.
+
+## Trapped dipolar evolution
+
+[Program](trap.py), [two grids](trap.txt). This is a dimensionless forced-response check with deliberately mismatched templates. In a periodic square of side 24 evolve a unit-normalized wavefunction with kinetic energy $-\Delta/2$, trap $[(.26x)^2+(.32y)^2]/2$, and Hartree field obtained by applying the Fourier multiplier
+$$
+12+30[2-3\sqrt{\pi}Q\operatorname{erfcx}(Q)],\quad Q=.23|k|/\sqrt2
+$$
+to the density. This is the perpendicular quasi-2D dipolar kernel with a Gaussian transverse profile, in units absorbing the overall factors. Indeed integrating $3k_z^2/(|k|^2+k_z^2)-1$ over normalized Gaussian $e^{-.23^2 k_z^2/2}$ gives the bracket by the Gaussian integral of the reciprocal quadratic.
+
+Prepare an unmodulated cloud by 800 normalized imaginary-time steps of .012 from the exponential of minus the trap. Apply a potential for .10 and evolve freely in the trap for another .10. Use split potential and Fourier kinetic steps. The driving phases are wave number 4.5 times the projections onto $(0,1),(\pm\sqrt3/2,-1/2)$, with phase offsets .23, −.23, 0. Write $D$ for the sum of their cosines. Use $-D$, minus the first cosine, $-.06D\exp[-((|x|-4)/.48)^2]$ or $-.003D$, respectively. Normalize by the unforced peak density and fit with wave number 4.45 and assumed envelope $\exp[-(x/3.6)^2-(y/3.1)^2]$.
+
+|forcing|minimum, middle, maximum contrast on 192²|real closure|
+|---|---|---|
+|triad|.24743, .24810, .24810|.01523|
+|stripe|below .000001, below .000001, .23681|below $10^{-12}$|
+|peripheral|.00137, .00137, .00137|$2.57\,10^{-9}$|
+|fading|.000715, .000716, .000716|$3.67\,10^{-10}$|
+
+A .01 contrast floor retains the triad and stripe patterns and leaves both weak cases unclassified. The unforced maximum fitted contrast is below .000003. Changing from 128² with step .004 to 192² with .002 shifts each amplitude by less than .00004. Relative residuals around 11–12% include envelope mismatch. A floor here is a screening convention, without a certified pixel-error bound for the simulated density. This calculation tests finite-time detection, not equilibrium phase boundaries.
 
 ## Landau reduction
 
@@ -24,4 +47,4 @@ Take $x=a_s/a_0-87$, $r=\alpha-d(x)$ in degrees. Fit a quadratic to the downward
 
 The fit gives $d=61.7-0.15x-0.125x^2$, $b=2.4318-0.15529x$. It predicts a width decreasing from 5.91 to 2.25 degrees between 87 and 93, with equilibrium tilts 66.14 and 57.99 degrees. On held-out points below 94 the pooled angular RMS error is 0.902 degrees. Width RMS errors for the fitted, constant-width and zero-width models are 1.35, 2.10 and 3.52 degrees. This is a descriptive interpolation check with correlated points.
 
-The last two pairs at 94 and 94.5 defeat this extrapolation. Predicted lower/upper tilts at 94.5 are 53.54/55.15 against approximately 39.4/42.2. The fitted width does worse than constant width there. Thus coexistence with narrowing describes the interior, but a softening quartic alone with these low-order coefficients fails to describe the terminal bend. A vanishing primary stiffness or displacement of the optimal wavevectors would require refitting the main and oblique modes together. At the edge the data do not establish smooth merging. Resolving it requires continuation of both local minima or density and error data beyond the plotted contours.
+On the same held-out interior coordinates a two-parameter linear width gives 0.907 degrees paired RMS, practically indistinguishable at this resolution. [Control fit](revised.txt). The 94.5 pair has predicted tilts 53.54/55.15 against 39.4/42.2. Of the errors, +14.14 degrees enters through the empirical lower-path offset, which is outside the Landau reduction. The width contributes −1.19 degrees to the upper error. Thus these points do not isolate a failure of the quartic mechanism. The critical range around 30–45 degrees cited for [the experiment](https://arxiv.org/abs/2608.20327) is well below the interior 55–68 degree scale of this interpolation. Atom number and tight frequency also differ (140000 and 97 Hz compared with 200000 and 150 Hz). No transfer law or independent equilibrium validation is supplied. Density continuation or a separate free-energy calculation near fading is still needed.

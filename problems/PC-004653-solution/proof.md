@@ -1,4 +1,8 @@
-# Separating raw doublet projection from its normalization
+# Uniform-in-time raw-doublet recovery at fixed particle number and volume in the basis limit
+
+The limiting argument supplies no cutoff-specific rate. At small cutoffs the projected time correlation can exceed the unprojected one because a norm contraction does not order unequal-time bilinear forms.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9015#issuecomment-8103123346) points to [Eqs. (11)–(17) and the conclusion](https://arxiv.org/abs/2408.11579) for force membership and exact orthogonalized-pair projection. The additions are closure for raw pairs excluding both zero legs and bounds in terms of the finite projection residual.
 
 For the Brownian pair-potential system the full-Gram kernel converges **uniformly in time in absolute error** to the unprojected force kernel. This includes the raw doublets in the question, even when the zero mode is omitted. Hence in a converged comparison of these two steps the projection contributes zero of any persistent overestimate. There is also an exact finite-basis split. At time zero the finite full-Gram projection can only underestimate.
 

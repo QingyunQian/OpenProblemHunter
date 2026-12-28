@@ -13,3 +13,9 @@ The revised [check](check.py) ran with Python 3.12.3 and NumPy 2.2.6 on a single
 Developed with Codex. Dates are UTC. This problem shared a session with other research.
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9193#issuecomment-8106675403). This compares inversion certificates only. An intrinsic advantage over anisotropic Gaussians remains open.
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.
