@@ -1,24 +1,17 @@
-# Research and Verification Log — PC-005096
+# PC-5096 · Revision notes
 
-## 1. Primary Source Review
-- Directly fetched and examined all four primary arXiv sources:
-  - `arXiv:2510.02093` (Sakamoto & Tomizawa, JHEP 01 (2026) 138): exact $8\times 8$ $\mathrm{SO}(4,4)$ coset matrix, Euler-angle reduction $(\phi,\psi) = (\tilde\phi+\tilde\psi, \tilde\phi-\tilde\psi)$, asymptotic charge matrix $Q$, and explicit monodromy matrices for singly-rotating Myers–Perry, Emparan–Reall black ring, and Chen–Teo rotating black lens.
-  - `arXiv:2008.12761` (Lucietti & Tomlinson, ATMP 26 (2022) 371): boundary integration of the Belinsky–Zakharov spectral equations, symmetric unimodular transfer matrices $F_a(k)$, moduli spaces of Myers–Perry and doubly-spinning Pomeransky–Sen'kov black rings, and corner regularity identities.
-  - `arXiv:2604.05696` (Sakamoto & Tomizawa) and `arXiv:2606.28232` (Furugori, Sakamoto & Tomizawa): extremal multi-center monodromy frameworks and open status of forward non-extremal regularity criteria.
-- Additionally fetched and verified key technical references: `arXiv:1211.3044` (Katsimpouri–Kleinschmidt–Virmani), `arXiv:1408.0875` (Chakrabarty–Virmani), `arXiv:2012.00381` (Lucietti–Tomlinson black lens nonexistence), and `arXiv:2506.19310` (Sakamoto–Tomizawa $\mathfrak{so}(4,4)$ conventions).
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-## 2. Key Mathematical Derivations & Discoveries
-1. **$\mathrm{SL}(3,\mathbb{R})$ decoupling inside $\mathrm{SO}(4,4)$:** Identified that the $8\times 8$ vacuum coset matrix of `arXiv:2510.02093` splits identically into $I_2$ on $(2,6)$, the $\mathrm{SL}(3,\mathbb{R})/\mathrm{SO}(2,1)$ matrix $M_3$ on $(1,4,7)$ (symmetric under $\eta_3 = \mathrm{diag}(-1,1,-1)$), and $P (M_3^{-1})^T P^T$ on $(3,5,8)$, immediately explaining rank-2 $\mathrm{SO}(4,4)$ residues and $\Gamma^{(a)} = \Gamma^{(b)} = 0$.
-2. **Master Algebraic Bridge (Theorem 1):** Derived from first-principles Hodge dualization on $I_L$ (with exact Weyl scale $\rho_{\mathrm{LT}} = 2\rho, z_{\mathrm{LT}} = 2z$) that $\tilde\zeta_0(0,z) = -\frac{1}{2} b^L_0(2z)$ and $\frac{1}{2}(\sigma + \zeta^0\tilde\zeta_0)(0,z) = -(z+c_0) - \frac{1}{4} b^L_1(2z)$, yielding the global polynomial congruence $\eta_3\mathcal{M}_3(w) = G(w)^T(-F_L(2w)^{-1}) G(w)$ with $c_0 = \frac{1}{4}(S_0{}^0 + 2S_1{}^1 - 2z_N) = -T^{(1)}_{12} - T^{(2)}_{22}$.
-3. **Closed-Form Forward Residue Prescription (Theorem 2):** Extracted exact finite-product formulas for all $N$ simple-pole residues $A_j^{(3)}, B_j^{(3)}$ and their $8\times 8$ uplift $A_j^{(8)}$ without numerical differentiation or contour integration; verified to $\le 5\times 10^{-50}$ against `arXiv:2510.02093` Eqs. (3.11), (4.10), and (5.12).
-4. **Monodromy Principal-Minor Theorem (Theorem 3):** Computed the exact $\rho \to 0^+$ block limit of the Katsimpouri–Kleinschmidt–Virmani conformal factor $e^{2\nu_{\mathrm{ST}}} = k_{\mathrm{BM}}\prod_j (t_j\nu_j)\det\Gamma$ on every rod $I_m$, proving $e^{2\nu_{\mathrm{ST}}}|_{I_m} = \mathcal{R}_m = \det(\mathbf{K}_{[1..m-1]})\det(\mathbf{K}_{[m..N]})/\det(\mathbf{K})$, which yields $c_m^2 = \mathcal{R}_m^{(\pm)}/(p_m \pm q_m)^2$ on finite axis rods and $\mathcal{R}_h^{(\pm)} = -(\Omega_1^h \pm \Omega_2^h)^2/\kappa_h^2$ on horizon rods. Resolved the $p_m + q_m = 0$ degeneracy (e.g., $L(-1,1)$) via the dual Euler reduction $\mathcal{M}_3^{(-)}(w)$. Also noted a typographical error in the printed $\Gamma^{(0)}$ of `arXiv:2510.02093` Eq. (4.17) (whereas Eq. (4.10) is exact) and the unbalanced exponent $c_a^2/c_{a+1}^2 = -r_{a+1}^-/r_a^+$ in the corner-continuity relation.
-5. **Reduction-Ergosurface Smoothness (Proposition 4.1):** Bulk numerical testing revealed that $\det\Gamma(\rho, z)$ changes sign along the $(t,\psi)$-reduction ergosurface $\mathcal{S}_\psi = \{\det\mathcal{H} = 0\}$ surrounding every rotating horizon with $\Omega_1 + \Omega_2 \neq 0$, cancelling identically in $e^{2\nu_{5D}} = e^{2\nu_{\mathrm{ST}}}/(-\det\mathcal{H}) > 0$; proved that the 3-direction Killing atlas $\{\partial_\psi, \partial_\phi, \partial_{\tilde\phi}\}$ covers $\rho > 0$ smoothly and verified analytic continuation of $\mathbf{A}_\phi$ across $\mathcal{S}_\psi$ onto $I_H$.
+The [previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/8a966b8453903499c452dd4c22d622b6362235aa/problems/PC-005096-5d-breitenlohner-maison-rod-regularity) and the files under `trace/` provide the original context. They predate the corrections below.
 
-## 3. Independent Verification Summary (`verify_all.py`)
-- Executed full 6-block verification suite (`verify_all.py`):
-  - Block 1 (SymPy exact symbolic): all 4 symbolic identities passed identically.
-  - Block 2 (50 dps residues & $\mathrm{SO}(4,4)$ uplift): all matches $\le 5.0\times 10^{-50}$.
-  - Block 3 (50 dps principal minors across Classes I, II, III and Eguchi–Hanson): all 12 geometries matched independent corner-residue formulas to $10^{-33}$–$10^{-52}$.
-  - Block 4 (Black lens $L(n,1)$ obstruction): all 81 tested configurations on $J_2 = 0$ and $J_2 + n J_1 = 0$ satisfy $0 < c_D^2 < 1$ strictly.
-  - Block 5 (Bulk 2D RH reconstruction & raw 5D $R_{MN} = 0$): $\max|R_{MN}| \le 3.4\times 10^{-14}$ on doubly-spinning Myers–Perry, balanced Pomeransky–Sen'kov black ring, and Chen–Teo $L(2,1)$ black lens.
-  - Block 6 (Global exterior regularity, twist landing, bulk $c_D^2$ limit, and 60-point CTC grid): all checks passed cleanly (`min eig(G_ax) > 1.9e-3 > 0`, `min e^{2 nu_5D} > 0.23 > 0`, bulk vs monodromy $c_D^2$ diff $\le 1.5\times 10^{-7}$).
+I corrected the second twist sign and derived the left-axis shift in Section 1. Section 2 uses supplied boundary moduli and states the separate kernel assumptions for the balance test. Section 3 matches both integrated potentials, the orbit factor and the complete metric on the singly rotating Myers–Perry branch, then checks both axes, the horizon and its endpoints in regular coordinates. I withdrew the general uniqueness and smoothness claims. The five symbolic checks cover the parameters without a sampling grid.
+
+The principal-minor test assumes the limiting kernel and local metric hypotheses. In the explicit family the condition is $\mu>a^2$. Matching is for the physical metric and orbit factor. The reduced potentials can have poles.
+
+The current run is archived in [verification_output.txt](verification_output.txt).
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/11251#issuecomment-8150365175). Partial result on forward pole residues, local balance and smooth reconstruction. The general conversion requires supplied boundary moduli. I prove smooth reconstruction for the single-spin Myers–Perry data including zero spin. The Myers–Perry solution and its inverse factorization are known from Sakamoto and Tomizawa, §III. I withdraw the broader uniqueness and smoothness claims. The symmetry equation alone is not used to determine compatible boundary moduli. No global result for rings, lenses, doubly rotating solutions or larger rod diagrams is claimed. The previous parameter scans are historical evidence only.
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.

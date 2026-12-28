@@ -1,32 +1,22 @@
-# PC-005096: Regularity Criteria for Forward Breitenlohner–Maison Reconstruction from Five-Dimensional Rod Data
+# PC-5096 · Forward residues from boundary moduli and smooth reconstruction of the singly rotating Myers–Perry family
 
-Complete analytical solution and independent symbolic/high-precision numerical verification for Physics Commons problem **PC-5096** (`PC-005096`).
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-## Summary of Main Results
+[Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-5096) · [Revised argument](proof.md) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/11251#issuecomment-8150365175)
 
-1. **Master Algebraic Bridge (Theorem 1):** Proves the exact global congruence
-   $$\eta_3\,\mathcal{M}_3(w) = G(w)^T\bigl(-F_L(2w)^{-1}\bigr) G(w), \qquad G(w) = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 2 & 2(w+c_0) \\ 0 & 0 & -\tfrac{1}{2} \end{pmatrix}$$
-   linking the normalized $\mathrm{SL}(3,\mathbb{R})/\mathrm{SO}(2,1)$ Breitenlohner–Maison monodromy $\mathcal{M}_3(w)$ in the Euler-angle reduction to the Lucietti–Tomlinson boundary transfer matrix $F_L(k) = -C^{-1} Q_1(k)^T$, with unique shift $c_0 = \frac{1}{4}(S_0{}^0 + 2S_1{}^1 - 2z_N) = -T^{(1)}_{12} - T^{(2)}_{22}$, and its dual Euler-basis partner $\mathcal{M}_3^{(-)}(w)$ via $F_L \mapsto J_- F_L J_-$.
-2. **Closed-Form Forward Residue Prescription & $\mathrm{SO}(4,4)$ Uplift (Theorem 2):** Gives explicit finite matrix-product formulas for all $N$ simple-pole rank-1 residues $A_j^{(3)}, B_j^{(3)}$ from ADM charges $(M, J_1, J_2)$ and rod data $\{w_a, v_a\}$, automatically satisfying all coset, determinant, orthogonality, and ADM-charge constraints, together with the exact rank-2 block uplift $A_j^{(8)} = \iota(A_j^{(3)}, -P B_j^{(3)T} P^T)$ reproducing `arXiv:2510.02093` Eqs. (3.11), (4.10), and (5.12) to 50 digits.
-3. **Monodromy Principal-Minor Theorem for Conical Balance & Surface Gravity (Theorem 3):** From the constant $N\times N$ monodromy Gram matrix $\mathbf{K}_{kl} = -\tilde{\gamma}_k\delta_{kl} + (1-\delta_{kl})\frac{a_k^T b_l}{w_l-w_k}$ and scale-invariant principal-minor ratios $\mathcal{R}_m^{(\pm)} = \det(\mathbf{K}^{(\pm)}_{[1..m-1]})\det(\mathbf{K}^{(\pm)}_{[m..N]})/\det(\mathbf{K}^{(\pm)})$, proves:
-   - Automatic semi-infinite axis balance: $\mathcal{R}_1 = \mathcal{R}_{N+1} = 1$ ($c_L = c_R = 1$).
-   - Exact conical balance test on every finite axis rod $I_m$ with primitive vector $v_m = (p_m, q_m)$: $c_m^2 = \mathcal{R}_m^{(+)}/(p_m+q_m)^2$ (for $p_m+q_m \neq 0$) and $c_m^2 = \mathcal{R}_m^{(-)}/(p_m-q_m)^2$ (for $p_m-q_m \neq 0$), so conical balance holds iff $\mathcal{R}_m^{(\pm)} = (p_m \pm q_m)^2$.
-   - Exact horizon surface gravity: $\mathcal{R}_h^{(\pm)} = -(\Omega_1^h \pm \Omega_2^h)^2/\kappa_h^2$.
-4. **Compatible Input Domains & Smooth Reconstruction (Theorem 4):** Fully characterizes the compatible inputs and establishes smooth, CTC-free global Riemann–Hilbert reconstruction (including smoothness across the $(t,\psi)$-reduction ergosurface $\mathcal{S}_\psi = \{\det\Gamma = 0\} = \{\det\mathcal{H} = 0\}$) for Class I (3-rod doubly-spinning Myers–Perry $S^3$), Class II ($n=0$: 4-rod balanced Emparan–Reall and Pomeransky–Sen'kov $S^1\times S^2$ black rings; $n\neq 0$: 4-rod vacuum black lens $L(n,1)$ monodromy deficit obstruction $0 < c_D^2 < 1$), and Class III (general $N$-pole multi-finite-rod spacetimes).
+**Partial result.** The corrected Euler twist is $\Phi_\psi=-(\sigma+\zeta^0\tilde\zeta_0)/2$. Its left-axis value is $z+c+B_1(2z)/4$, which recovers the congruence (2.7). For simple rank-one pole pairs the normalized signed determinant equals a determinant of $K_{ij}\cos(\theta_i-\theta_j)$ divided by $\det K$. This gives a principal-minor formula for the conical ratio conditional on the rod kernel and local metric hypotheses. For the single-spin two-pole family I derive both residues from boundary data, identify the integrated shifts and prove continuation across $\det\Gamma=0$ by explicit cancellation in the five-dimensional metric. Ingoing coordinates cover the horizon and both endpoints.
 
-## Files
-
-- `proof.md` — Complete, self-contained mathematical proof of Theorems 1–4.
-- `verify_all.py` — Independent symbolic (SymPy) and 50-digit numerical (mpmath/NumPy) verification suite (Blocks 1–6).
-- `verification_output.txt` — Exact captured stdout from executing `verify_all.py`.
-- `log.md` — Concise research and verification log.
-- `trace/session_trajectory_redacted.jsonl` — Sanitized session trajectory.
-- `SHA256SUMS` — SHA-256 checksums of all tracked files in this directory.
+Partial result on forward pole residues, local balance and smooth reconstruction. The general conversion requires supplied boundary moduli. I prove smooth reconstruction for the single-spin Myers–Perry data including zero spin. The Myers–Perry solution and its inverse factorization are known from Sakamoto and Tomizawa, §III. I withdraw the broader uniqueness and smoothness claims. The symmetry equation alone is not used to determine compatible boundary moduli. No global result for rings, lenses, doubly rotating solutions or larger rod diagrams is claimed. The previous parameter scans are historical evidence only.
 
 ## Reproduction
 
-```bash
-python3 verify_all.py
-```
+From this directory, with Python 3 with SymPy, run `python3 -B verify_all.py`. Compare [captured output](verification_output.txt). Verify the files with `sha256sum -c SHA256SUMS`. The program checks the identities identified in the text. The scope and hypotheses of the analytic arguments are essential.
 
-Requires Python 3.10+ with `sympy`, `mpmath`, and `numpy`.
+## Provenance
+
+[Log](log.md) · [Original session material](trace/) · [Earlier version](https://github.com/QingyunQian/OpenProblemHunter/tree/8a966b8453903499c452dd4c22d622b6362235aa/problems/PC-005096-5d-breitenlohner-maison-rod-regularity). The earlier version is linked for provenance. The scope, calculations and claims here supersede it.
+
+## Sources
+
+- [Lucietti and Tomlinson, (20)–(21)](https://arxiv.org/pdf/2008.12761#page=11) and [(47)–(48)](https://arxiv.org/pdf/2008.12761#page=15).
+- [Sakamoto and Tomizawa, (36)–(41)](https://arxiv.org/pdf/2510.02093#page=10) and [(64)–(68)](https://arxiv.org/pdf/2510.02093#page=14).
