@@ -1,0 +1,22 @@
+--- produce.cc	2026-12-28 20:03:48.219093951 +0800
++++ p38.cc	2026-12-28 20:22:02.779908802 +0800
+@@ -46,0 +47 @@
++int tag[MX]; constexpr int op=3;
+@@ -58,0 +60,5 @@
++   if(op&1){
++      int od=0;
++      FOR_BIT(a,b){auto [x,y]=other[r][b]; od+=(act[x]>>6)+(act[y]>>6);}
++      s=2*s-3*od;
++   }
+@@ -78 +84 @@
+- int need=0;
++ int need=0,k0=0;
+@@ -86,0 +93,2 @@
++  tag[r]=d;
++  if(d || !(op&2))list[k0++]=r;
+@@ -93 +101 @@
+- int weight=0;
++ p=k0;int weight=0;
+@@ -107 +115 @@
+-      int a=marks[u]==seq&&owner[u]!=r,b=marks[v]==seq&&owner[v]!=r; h=max(h,1+a+b-(a&&b&&owner[u]==owner[v]));
++      int a=marks[u]==seq&&owner[u]!=r&&(!(op&2)||tag[owner[u]]),b=marks[v]==seq&&owner[v]!=r&&(!(op&2)||tag[owner[v]]); h=max(h,1+a+b-(a&&b&&owner[u]==owner[v]));
