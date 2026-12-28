@@ -1,0 +1,97 @@
+PC-005103 Complete Verification Suite (10-Component Kerr Lorenz-Gauge 2D DG)
+Residual target: ||A u - b||_2 / ||b||_2 <= 1e-10
+
+==============================================================================
+SUITE 1: First-Principles Kerr Lorenz-Gauge Operator Verification
+==============================================================================
+  [1a] Kerr EF metric g*ginv err=4.44e-16, Ricci err=7.07e-13, Kretschmann rel err=1.65e-12
+  [1b] Bianchi rel err=5.28e-11, Pure-gauge rel err=1.21e-10, Table-I prefactor rel err=3.29e-11
+  [1c] Horizon regularity diff=1.03e-05, I+ compactified diff=7.84e-04
+  [1d] Polar spin-weight B_pole kernel res=6.80e-07, s=2 eigs=[ 0.     5.708 12.232] vs exact [ 0.     5.708 12.232] (err=2.70e-07)
+  -> SUITE 1 PASSED.
+
+==============================================================================
+SUITE 2: Spectral p-Convergence (vtu Jumps) & Physical GW Flux / Lorenz Gauge
+==============================================================================
+  [vtu-conv SCALAR    ] N= 4 (ndof= 240) | GMRES it= 7 res=3.6e-13 | L2 rel err=1.029e-02
+  [vtu-conv SCALAR    ] N= 6 (ndof= 540) | GMRES it= 8 res=3.6e-13 | L2 rel err=2.859e-04
+  [vtu-conv SCALAR    ] N= 8 (ndof= 960) | GMRES it= 8 res=1.1e-12 | L2 rel err=3.013e-07
+  [vtu-conv SCALAR    ] N=10 (ndof=1500) | GMRES it= 8 res=1.1e-12 | L2 rel err=5.994e-09
+  [vtu-conv 10-COMP GR] N= 4 (ndof=2400) | GMRES it= 8 res=1.5e-12 | L2 rel err=1.392e-02
+  [vtu-conv 10-COMP GR] N= 5 (ndof=3750) | GMRES it=10 res=7.5e-12 | L2 rel err=5.142e-03
+  [vtu-conv 10-COMP GR] N= 6 (ndof=5400) | GMRES it=10 res=1.7e-12 | L2 rel err=3.862e-04
+  [vtu-conv 10-COMP GR] N= 7 (ndof=7350) | GMRES it= 9 res=2.9e-12 | L2 rel err=4.999e-05
+  [PhysFlux a=0.6 r0=8 m=2] N=4: it= 7 res=3.5e-11 | <dE+_2>=6.89243e-05 (ref=6.8211e-05, rel=1.05e-02) | ext |Z|/|psi|=3.04e-03
+  [PhysFlux a=0.6 r0=8 m=2] N=5: it= 9 res=2.8e-11 | <dE+_2>=7.52629e-05 (ref=6.8211e-05, rel=1.03e-01) | ext |Z|/|psi|=1.25e-03
+  [PhysFlux a=0.6 r0=8 m=2] N=6: it=11 res=1.2e-11 | <dE+_2>=6.78520e-05 (ref=6.8211e-05, rel=5.26e-03) | ext |Z|/|psi|=2.07e-03
+  -> SUITE 2 PASSED.
+
+==============================================================================
+SUITE 3: Subdomain Spectral Audit & Non-Normality / SpECTRE Shift Distortion
+==============================================================================
+  C2-wide (a=0,r=4,ru=12)      | Phi= 7.56 | max(k2/M)= 387.4 | Scal(neg=2,kap= 71.2) | GR(neg=23,kap_eq=3734.2,kap_pole=74843.8) | rho_S=0.67 rho_G=1.83
+  C2-tight(a=0,r=4,ru=6.2)     | Phi= 0.00 | max(k2/M)= 387.4 | Scal(neg=0,kap= 20.9) | GR(neg= 0,kap_eq=  35.4,kap_pole=   30.9) | rho_S=0.58 rho_G=0.62
+  A3-wide (a=.9,r=2.5,ru=9)    | Phi=15.68 | max(k2/M)=2526.6 | Scal(neg=5,kap= 65.6) | GR(neg=50,kap_eq= 330.1,kap_pole=11646.0) | rho_S=1.28 rho_G=0.71
+  A3-tight(a=.9,r=2.5,ru=3.5)  | Phi= 0.00 | max(k2/M)=2526.6 | Scal(neg=0,kap= 21.5) | GR(neg= 0,kap_eq=  33.6,kap_pole=   31.5) | rho_S=0.58 rho_G=0.63
+  -> SUITE 3 PASSED.
+
+==============================================================================
+SUITE 4: Preconditioned Ritz Spectra (A P^{-1}) & Forced Wide t-Domain Comparison
+==============================================================================
+  C2w Unsh_noB       | Phi= 7.56 | it=30(9e-11) | min|l|=1.94e-01 max|l|=4.20e+01 minRe=-3.00e+01 LHP= 5 max|l-1|=42.62
+  C2w SpECTRE_k2     | Phi= 7.56 | it=60(8e-02) | min|l|=3.94e-01 max|l|=6.82e+00 minRe=-1.20e+00 LHP= 8 max|l-1|=5.92
+  C2w ConsDiag_BT    | Phi= 7.56 | it=35(8e-11) | min|l|=1.63e-01 max|l|=2.09e+00 minRe=+1.45e-01 LHP= 0 max|l-1|=1.10
+  C2w ConsBian_BT    | Phi= 7.56 | it=60(2e-10) | min|l|=1.74e-01 max|l|=5.13e+00 minRe=+1.72e-01 LHP= 0 max|l-1|=4.26
+  C2t Corridor_BT    | Phi= 0.00 | it= 6(1e-11) | min|l|=9.54e-01 max|l|=1.01e+00 minRe=+9.54e-01 LHP= 0 max|l-1|=0.05
+  A3w Unsh_noB       | Phi=15.68 | it=45(4e-11) | min|l|=1.85e-01 max|l|=4.08e+01 minRe=-3.58e+01 LHP= 6 max|l-1|=41.72
+  A3w SpECTRE_k2     | Phi=15.68 | it=60(2e-01) | min|l|=1.57e-01 max|l|=2.69e+00 minRe=-1.45e+00 LHP=13 max|l-1|=3.19
+  A3w ConsDiag_BT    | Phi=15.68 | it=42(6e-11) | min|l|=1.68e-01 max|l|=1.56e+00 minRe=-3.77e-01 LHP= 5 max|l-1|=1.49
+  A3w ConsBian_BT    | Phi=15.68 | it=50(7e-11) | min|l|=1.96e-01 max|l|=1.36e+00 minRe=-1.55e-01 LHP= 5 max|l-1|=1.44
+  A3t Corridor_BT    | Phi= 0.00 | it= 6(1e-11) | min|l|=9.48e-01 max|l|=1.01e+00 minRe=+9.48e-01 LHP= 0 max|l-1|=0.05
+  -> SUITE 4 PASSED.
+
+==============================================================================
+SUITE 5: Compactified I+ Hankel Radial Resolution & High-Peclet u-Split Check
+==============================================================================
+  a=0.90 r0=2.5 m=15 N=( 5,4) uL=1 | Phi_u=10.5 | it= 7 res=4.7e-12 | u_rad_osc=4.79e-01
+  a=0.90 r0=2.5 m=15 N=( 8,4) uL=1 | Phi_u=10.5 | it=11 res=2.3e-11 | u_rad_osc=1.86e-01
+  a=0.90 r0=2.5 m=15 N=(11,4) uL=1 | Phi_u=10.5 | it=16 res=7.9e-11 | u_rad_osc=4.37e-02
+  a=0.90 r0=2.5 m=15 N=(14,4) uL=1 | Phi_u=10.5 | it=18 res=5.1e-11 | u_rad_osc=5.65e-03
+  a=0.00 r0=4.0 m=15 N=( 5,5) uL=1 | Phi_u=10.0 | it= 8 res=4.4e-12 | u_rad_osc=2.63e-01
+  a=0.00 r0=4.0 m=15 N=( 5,5) uL=3 | Phi_u=10.0 | it=60 res=2.1e-08 | u_rad_osc=1.09e-01
+  -> SUITE 5 PASSED.
+
+==============================================================================
+SUITE 6: Full 24-Case Kerr Parameter-Space Verification (Corridor_BT Prescription)
+==============================================================================
+    a/M  r0/M   m |   rLC-   rLC+ |    r_v    r_u | Phi_t Phi_u Nu* | neg_t | iters  residual
+  -------------------------------------------------------------------------------------------
+  -0.60  8.00   2 |  2.132 20.876 |  3.892 19.588 |  0.00   1.7   7 |     0 |    10  1.72e-11
+  -0.60  8.00  12 |  2.132 20.876 |  3.892 19.588 |  0.00   7.3  10 |     0 |     7  9.61e-11
+  -0.60  8.00  15 |  2.132 20.876 |  3.892 19.588 |  0.00   9.0  12 |     0 |     7  3.45e-12
+   0.00 10.00   2 |  2.008 30.571 |  4.406 28.514 |  0.00   1.7   7 |     0 |     9  9.65e-11
+   0.00 10.00  15 |  2.008 30.571 |  4.406 28.514 |  0.00   8.9  12 |     0 |     6  4.14e-11
+   0.00  6.00   2 |  2.039 13.571 |  3.227 12.814 |  0.00   1.7   7 |     0 |    10  2.01e-11
+   0.00  6.00  12 |  2.039 13.571 |  3.227 12.814 |  0.00   7.5  11 |     0 |     8  6.98e-12
+   0.00  6.00  20 |  2.039 13.571 |  3.227 12.814 |  0.00  12.0  14 |     0 |     6  4.16e-12
+   0.00  4.00   5 |  2.157  6.701 |  2.710  6.430 |  0.00   3.7   8 |     0 |    10  2.31e-11
+   0.00  4.00  12 |  2.157  6.701 |  2.710  6.430 |  0.00   8.1  11 |     0 |     9  1.09e-11
+   0.00  4.00  15 |  2.157  6.701 |  2.710  6.430 |  0.00  10.0  12 |     0 |     8  4.42e-12
+   0.00  4.00  20 |  2.157  6.701 |  2.710  6.430 |  0.00  13.1  14 |     0 |     6  3.71e-11
+   0.50  6.00   8 |  1.902 14.148 |  3.132 13.333 |  0.00   5.1   9 |     0 |     9  1.09e-11
+   0.50  4.23   5 |  1.871  8.106 |  2.579  7.719 |  0.00   3.6   8 |     0 |    10  7.29e-12
+   0.50  4.23  15 |  1.871  8.106 |  2.579  7.719 |  0.00   9.5  12 |     0 |     7  6.48e-12
+   0.90  6.00  12 |  1.806 14.589 |  3.064 13.730 |  0.00   7.4  11 |     0 |     7  5.52e-11
+   0.90  3.00   1 |  1.598  5.070 |  2.018  4.863 |  0.00   1.3   6 |     0 |    15  1.31e-11
+   0.90  3.00   8 |  1.598  5.070 |  2.018  4.863 |  0.00   5.6   9 |     0 |    10  1.49e-11
+   0.90  3.00  15 |  1.598  5.070 |  2.018  4.863 |  0.00  10.0  12 |     0 |     7  8.12e-12
+   0.90  2.40  12 |  1.518  3.575 |  1.783  3.458 |  0.00   8.7  11 |     0 |     8  9.97e-12
+   0.90  2.40  20 |  1.518  3.575 |  1.783  3.458 |  0.00  14.0  15 |     0 |     6  2.23e-11
+   0.95  2.10  15 |  1.423  2.966 |  1.626  2.880 |  0.00  11.1  13 |     0 |     7  7.72e-11
+   0.99  1.60  12 |  1.255  2.004 |  1.358  1.963 |  0.00  10.0  12 |     0 |    10  6.24e-11
+   0.99  1.60  20 |  1.255  2.004 |  1.358  1.963 |  0.00  16.1  16 |     0 |     7  4.30e-11
+  -> SUITE 6 PASSED: ALL 24/24 configurations converged <= 1e-10 (max iters = 15, zero negative t-domain eigenvalues!).
+
+==============================================================================
+ALL 6 VERIFICATION SUITES PASSED SUCCESSFULLY in 257.4s!
+==============================================================================
