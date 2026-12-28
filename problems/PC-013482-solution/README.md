@@ -6,9 +6,11 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 No for the equality in the question. For every 0 < |λ| < 1 a monic sextic skew product has a single attracting Fatou component whose slice contains at least two distinct whole one-dimensional Fatou components. The merging occurs over arbitrarily small base disks. The fiber polynomial has two distinct critical values on its Julia set.
 
-This addresses exactly the requirement that the intersection itself be one Fatou component. The example belongs to an attracting basin. It does not produce a wandering domain or refute a formulation asking only that a component contain some bulged component. The proof separates those meanings and also gives a realization near a regular polynomial skew product.
+In fact the restricted attracting basin is connected and its slice is exactly the union of all bounded fiber Fatou components, infinitely many of them. This holds both in the original sextic and in examples in every degree d ≥ 4 with two distinct Julia critical values. Degree four is minimal with a finite attracting fixed point and those two Julia values. A cubic variant has one Julia critical value.
 
-[Proof](proof.md) · [Checks](audit.md) · [Research log](log.md) · [Dated development record](trace/session.jsonl)
+This addresses exactly the requirement that the intersection itself be one Fatou component. The example belongs to an attracting basin. It does not produce a wandering domain or refute a formulation asking only that a component contain some bulged component. The proof separates those meanings and also gives a realization near a regular polynomial skew product. The added argument realizes a transitive action on the inverse images by lifting loops in the attracting basin. Its separate cubic family has two distinct critical points and is outside the unicritical form in Ji and Shen.
+
+[Proof](proof.md) · [Connectivity and all degrees](basin.md) · [Checks](audit.md) · [Research log](log.md) · [Dated development record](trace/session.jsonl)
 
 ## Sources
 

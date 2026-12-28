@@ -2,6 +2,8 @@
 
 The answer to the stated intersection question is **no**. In fact we can prescribe any $`0<|\lambda|<1`$, and the failure persists under arbitrarily small restrictions of the base. It occurs inside an attracting basin.
 
+The [supplement](basin.md) proves that the whole attracting basin in this example is connected over every small disk and the slice contains infinitely many components. It also gives examples in every degree from four onward with two distinct Julia critical values.
+
 ## The polynomial
 
 Use a temporary fiber coordinate $`x`$. Put
