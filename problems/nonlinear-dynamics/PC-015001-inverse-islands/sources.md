@@ -1,0 +1,6 @@
+# Sources and scope
+
+* [Qingyun Qian, PC-15000, GitHub issue 11128](https://github.com/OpenRSI-Foundation/physics-commons/issues/11128), especially the [earlier inverse-island argument](https://github.com/QingyunQian/OpenProblemHunter/blob/6785b2187e268d5d929985baae7b3fd309eee7be/problems/PC-015000-solution/islands.md) and [the passive-family argument](https://github.com/QingyunQian/OpenProblemHunter/blob/6785b2187e268d5d929985baae7b3fd309eee7be/problems/PC-015000-solution/proof.md). These supply the qualitative strategy, normalized logarithmic potentials, geometric graph count, short-geodesic observation and contact orders. That submission explicitly gives no rate.
+* [Dujardin and Favre, Distribution of rational maps with a preperiodic critical point](https://arxiv.org/pdf/math/0601612), Theorem 4 on passive critical points, Section 4 and hypothesis (H2). The classification is used in the optional extension without an attracting parameter.
+
+The new quantitative ingredients are the holomorphic estimate of the loss near exceptionally ramified fibers, the two different freezing scales for moving and short-period targets, root retention with multiple roots, and propagation of a one-sided trace estimate by convolution. The explicit family-independent function deliberately decays more slowly than rates known for special families.
