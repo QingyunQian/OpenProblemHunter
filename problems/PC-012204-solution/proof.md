@@ -9,6 +9,8 @@
 
 This addresses the question in [AIK, Section 6.1], allowing exponential query lengths. We use direct answers for bounded nondeterminism and hidden answers for bounded deterministic exponential time. The latter may depend on their **own** encoding or on arbitrarily many later encodings within the time bound. In particular we cannot just compute each answer before writing it. Instead we prescribe signs one at a time while maintaining positive mass for all the earlier correctness tests together, under a changing product measure.
 
+The [effective construction](effective.md) also gives deterministic space bounds for deciding the oracle. It uses Sections 1–4 with shorter row indices and replaces the compactness step.
+
 ## 1. Two parts of one oracle
 
 Use padded binary descriptions $`y`$ of length $`t`$ of a machine and its input. For definiteness one can encode each of the two strings by a unary length and the bits, then add zero padding. Use the usual oracle tape initially blank, one bit reply per query, and a machine model with at most two nondeterministic choices per step. A $`T`$-step computation can write addresses of length at most $`T`$. Malformed descriptions and timeouts give rejection.
