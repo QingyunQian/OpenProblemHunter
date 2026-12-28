@@ -15,6 +15,8 @@ For the unstable coordinate $`u`$ the required bound is
 
 Large values of the logarithm of this derivative allow motion in $`\log u`$ at very little parameter cost. A hole in the forward filled set then forces growth. A coarse upper bound obtained from finite order limits how often the growth can be very fast. At the remaining steps, many unstable coordinates hit the same bounded part of the stable manifold at different times, up to very small errors at a common parameter. These sets must be disjoint after spacing the times, contradicting a planar area bound.
 
+The [localized theorem](window.md) proves the stopping estimates by deterministic comparison as well. It allows a prescribed pair of saddles and detects tangencies approached by transverse hits even in the presence of persistent tangencies.
+
 ## 1. The incidence curve
 
 First work locally with holomorphic compositions of generalized Hénon maps of fixed multidegree. Assume the family contains no homoclinic tangencies on this neighborhood. We use the following facts, with references to [DL] and [BS] below.

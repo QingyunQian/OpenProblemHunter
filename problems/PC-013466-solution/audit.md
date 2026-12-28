@@ -24,6 +24,13 @@ The coarse bound on height uses the submean inequality at the saddle coordinate 
 
 A single continuing saddle and a single stable window suffice. The inclination argument produces density after including iterates. Proposition 3.14 in Dujardin–Lyubich requires density at just one parameter and containment in the two-sided bounded sets throughout. The final extension across the analytic exceptional set uses fixed-point counts separately at each iterate. It never presupposes a common bound on periods.
 
+### Checks on the localized theorem
+
+* The barrier term has Laplacian proportional to $`|d\lambda/dw|^2-e^{-2B}\le0`$. Its sign on the closed region is nonnegative, and on the parameter boundary it is at least one. The Green function is subtracted only when a disk containing its pole is omitted.
+* The choice of saddles uses a common return iterate. Before a hit use the expanding direction of the source, afterwards the contracting direction of the destination. The bounded window avoids the destination, including in the equal-saddle case.
+* After deleting nontransverse points the bounded incidence sets need not be compact in general. The absence of limits of transverse hits at a tangency is exactly the hypothesis used to recover compactness. No transversality is needed at intersections outside the window.
+* The union of discriminant and resultant zero sets is taken only over finitely many local patches for a **fixed** bound on the unstable coordinate. The removability argument is then repeated for each bound. It does not claim removability of a countable union of hypersurfaces.
+
 ## Contributor
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
