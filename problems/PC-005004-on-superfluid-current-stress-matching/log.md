@@ -23,3 +23,9 @@
 ## 4. Final Verification
 - Ran `verify_all.py` end-to-end; all 7 verification stages passed with zero errors (`verification_output.txt`).
 - Tested all 7 dispersive positivity bounds of `arXiv:2207.14224` Eqs. (72)–(78) at all controlled orders ($O(N)$ and $O(N^0)$).
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/10956#issuecomment-8144957344). Whole problem: exact leading-order O(N) matching of all independent parity-even current and stress-tensor response coefficients (c1, c2, c3, b, d, c4, c5, c6) in the basis of arXiv:2207.14224 Eqs. (34) and (66), explicit specification of the source contact-term subtraction convention, exact determination of the order-N^0 term c3^(0) (along with c1^(0), c2^(0), b^(0), d^(0)), and complete verification of all dispersive positivity inequalities at every controlled order.
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.

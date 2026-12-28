@@ -19,7 +19,7 @@ Verifies:
      Delta_w2_UV(r) = -7(r^2 + 1)/(192 pi^3) (independent of regulator exponent p).
   9. Exact O(N^0) matching of c2^(0) (reproducing arXiv:2409.06781 cylinder result -0.001215796(3)
      to all 7 published digits) and determination of c3^(0) across four kinematic ratios
-     r in {0, 1/sqrt(2), 1, sqrt(2)} (16-digit agreement) plus direct finite-L regulator confirmation.
+     r in {0, 1/sqrt(2), 1, sqrt(2)} with a longitudinal-projection check.
  10. Complete test of all dispersive positivity inequalities (arXiv:2207.14224 Eqs. (72)-(78))
      at all controlled orders O(N) and O(N^0).
 """
@@ -144,16 +144,23 @@ def stage1_cjs_basis() -> None:
 
     r, beta = sp.symbols("r beta", real=True)
     beta_ex = -2 * r + r * (r**2 + 1) / 3 * k1**2
-    S_E = sp.series(-avg66.subs({w: sp.I * r * k1, A1: -sp.I * beta}).subs(beta, beta_ex), k1, 0, 4).removeO()
+    S_E = sp.series(-avg66.subs({w: sp.I * r * k1, A1: sp.I * beta}).subs(beta, beta_ex), k1, 0, 4).removeO()
     w0_ex = sp.factor(S_E.subs(k1, 0))
     w2_ex = sp.collect(sp.expand(S_E.coeff(k1, 2)), [c1, c2, c3, b, d])
     expected_w0 = -c1 * (2 * r**2 + 1) / 4
-    expected_w2 = (r**2 * (r**2 + 1) / 6) * c1 + (r**2 + 1) * c2 + 3 * r**2 * c3 - ((2 * r**2 - 1) ** 2 / 4) * (b + d)
+    expected_w2 = (r**2 * (r**2 + 1) / 6) * c1 + (r**2 + 1) * c2 - r**2 * c3 - ((2 * r**2 + 1) ** 2 / 4) * (b + d)
     print(f"Euclidean w0_EFT(r)       = {w0_ex}")
     print(f"Euclidean w2_EFT(r)       = {w2_ex}")
     assert sp.simplify(w0_ex - expected_w0) == 0
     assert sp.simplify(w2_ex - expected_w2) == 0
-    print("[PASS] Stage 1 verified exactly.")
+    # Eq. (45), (46) with mu=1, cs^2=1/2 and omega^2=-r^2*k1^2.
+    # The B projector from (47) annihilates the spatial longitudinal source.
+    D = 1 + 2*r**2
+    A46 = c1/(D*k1**2) + 4*(r**2*c3-(1+r**2)*c2)/D**2 + b + d
+    longitudinal = sp.series(-k1**2*(1-r*beta_ex)**2*A46/4, k1, 0, 4).removeO()
+    assert sp.simplify(longitudinal - S_E) == 0
+    assert sp.simplify(w2_ex.subs(r, 1/sp.sqrt(2)) - (c1/8+3*c2/2-c3/2-b-d)) == 0
+    print("[PASS] Stage 1 matches the independent CJS longitudinal response (45)-(47).")
 
 
 # =============================================================================
@@ -832,8 +839,8 @@ def stage6_nlo_c2_c3(c1_0: mp.mpf, b_0: mp.mpf, d_0: mp.mpf) -> tuple[mp.mpf, mp
         w0_r, w2_r = compute_w0_w2(rv)
         r2 = rv * rv
         w0_pred = -c1_0 * (2 * r2 + 1) / 4
-        rhs_known = (r2 * (r2 + 1) / 6) * c1_0 + (r2 + 1) * c2_0 - ((2 * r2 - 1) ** 2 / 4) * bpd_0
-        c3_r = (w2_r - rhs_known) / (3 * r2)
+        rhs_known = (r2 * (r2 + 1) / 6) * c1_0 + (r2 + 1) * c2_0 - ((2 * r2 + 1) ** 2 / 4) * bpd_0
+        c3_r = (rhs_known - w2_r) / r2
         c3_vals.append(c3_r)
         print(f"  r = {label:9s}: w0 diff = {mp.nstr(abs(w0_r - w0_pred), 4)},  c3^(0) = {mp.nstr(c3_r, 20)}")
         assert abs(w0_r - w0_pred) < mp.mpf("1e-14")

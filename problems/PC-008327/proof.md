@@ -1,6 +1,10 @@
-# An infinite ladder of front exponents with pointwise ray limits
+# Rightward free-fermion ray exponents for two thermal squared commutators
 
-For every $m=1,2,\ldots$ there is a deterministic, finite-range interacting spin Hamiltonian with squared-commutator exponent $p=1/(2m)$, for **both** thermal weightings in the question and every fixed finite $\beta\ge0$. The front scale is $t^{1/(2m+1)}$. The interactions here are locally unitarily equivalent to free propagation. The result concerns ballistic leading edges, without a scrambling or nonintegrability assumption.
+The dressing commutes with both probes and conjugates their entire dynamics and the Gibbs state, proving equality for either weighting at each x and t. For the left ray reflect the coordinate and expand about π. Then −E′(π+u) = 2ᵐ−v_* − m 2^(m−2)u² + O(u⁴), giving the ordinary quadratic-maximum saddle by the same m = 1 argument. Since v_* = 2^(−m) binom(2m,m) and binom(2m,m)/4ᵐ decreases strictly from 1/2 at m = 1, the leftward speed exceeds v_* for m ≥ 2.
+
+[Betea, Bouttier and Walsh, Definition 4 and the discussion of (1.24)](https://arxiv.org/pdf/2307.05303) give the minimal multicritical lattice models and the asymmetric edges, building on [Le Doussal, Majumdar and Schehr](https://arxiv.org/abs/1802.06436). The hopping coefficients here follow by integrating the binomial expansion of E′. They are proportional to (−1)^(j+1) binom(2m,m−j)/j for 1 ≤ j ≤ m in the sine convention. The higher Airy scale t^(1/(2m+1)) is inherited. [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9492#issuecomment-8109992966).
+
+For every $m\ge1$ the rightward squared-commutator exponent of this finite-range free-fermion model is $p=1/(2m)$ for both weightings and fixed finite $\beta\ge0$.
 
 ## Chain and observables
 

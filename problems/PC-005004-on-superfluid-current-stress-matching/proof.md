@@ -1,4 +1,8 @@
-# PC-005004: Large-$N$ Matching of Current and Stress-Tensor Response in the 3d Critical $O(N)$ Superfluid
+# Large-N superfluid response with a matched Euclidean probe and corrected order-one c3
+
+The Euclidean source in (3.5) now matches the loop calculation. The curvature term is −r² c3 and the electric term is −(2r²+1)²(b+d)/4, including −(b+d) at r = 1/√2. Stage 1 independently checks the full projection against the longitudinal tensor, and the revised numerical extraction and positivity tests pass at all sampled ratios.
+
+[Creminelli, Janssen and Senatore, Eqs. (45)–(47)](https://arxiv.org/pdf/2207.14224) supply the independent two-point response used to check the corrected projection. [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/10956#issuecomment-8144957344).
 
 ## Executive Summary
 
@@ -13,7 +17,7 @@ $$S_{\mathrm{EFT}} = \int \mathrm{d}^3 x \sqrt{-\hat g}\left(\frac{c_1}{6} - c_2
 | :--- | :--- | :--- | :--- |
 | $c_1$ | $\dfrac{N}{2\pi}$ | $+0.01685616075073677\dots$ | Matches $6\,c_1^{\text{DS}}$ (`arXiv:2409.06781`: $c_1^{\text{DS}} = \frac{N}{12\pi} + 0.00280936\dots$) |
 | $c_2$ | $\dfrac{N}{48\pi}$ | $-0.00121579636562199\dots$ | Matches round-sphere cylinder result $-0.001215796(3)$ of `arXiv:2409.06781` to all 7 digits |
-| $c_3$ | $0$ | $\mathbf{-0.00439001351428208\dots}$ | Verified to 15+ digits across three kinematic ratios $r \in \{1/\sqrt{2}, 1, \sqrt{2}\}$ and finite-$L$ regulator |
+| $c_3$ | $0$ | $\mathbf{-0.00201242129944448\dots}$ | Verified to 15+ digits across three kinematic ratios $r \in \{1/\sqrt{2}, 1, \sqrt{2}\}$ with the matched probe |
 | $b$ | $0$ | $+0.00685026461858984\dots$ | Transverse $\langle J^\perp J^\perp\rangle$, verified by analytic $u$-integration and no-IBP finite difference |
 | $d$ | $0$ | $+0.00074096630255552\dots$ | Electric/magnetic splitting; $b^{(0)} + d^{(0)} = +0.00759123092114536\dots$ |
 | $c_4$ | $\dfrac{N}{1920\pi}$ | — | Exact heat kernel $a_2$ + independent flat-space 1-loop $\langle TT\rangle$ |
@@ -21,8 +25,8 @@ $$S_{\mathrm{EFT}} = \int \mathrm{d}^3 x \sqrt{-\hat g}\left(\frac{c_1}{6} - c_2
 | $c_6$ | $0$ | — | Exact Weyl reduction $S_E^{(N)}[\hat g]$ + $O(3)$ invariance of neutral $\vec\eta$ bubble |
 
 * **Round-sphere $S^2\times\mathbb{R}$ NNLO check:** $c_4^{(N)} + \frac{1}{2} c_5^{(N)} = \frac{N}{1920\pi} + \frac{N}{1920\pi} = \frac{N}{960\pi} = -c_4^{\text{DS},(N)}$, matching `arXiv:2409.06781` Eq. (2.21) identically (accounting for the opposite sign of $c_4$ between Euclidean $S_E^{\text{DS}}$ and Lorentzian $S^{\text{CJS}}$).
-* **NLO Goldstone dispersion relation:** Combining $c_2^{(0)}$ and $c_3^{(0)}$ yields $c_2^{(0)} + c_3^{(0)} = -0.00560580987990407\dots$ and $\gamma = \sqrt{8\pi^2}(c_2 + c_3) = \frac{N}{12\sqrt{2}} - 0.0498119141399708\dots + O(1/N)$.
-* **Dispersive positivity bounds (`arXiv:2207.14224`, Eqs. (72)–(78)):** All seven inequalities are verified at every controlled order. At $O(N)$, $c_1 > 0$, $c_5 > 0$, and $4c_4 + 2c_5 + c_6 - 4(c_2+c_3)^2/c_1 = \frac{N}{1440\pi} > 0$ hold strictly, while $d$, $b+d$, $c_6$, and the $\xi \to 1^-$ limit of the current bound saturate. At $O(N^0)$, $d^{(0)} > 0$, $b^{(0)} + d^{(0)} > 0$, and the critical $\xi \to 1^-$ current bound $c_3^{(0)} \le \frac{1}{4}(b^{(0)} + d^{(0)})$ ($-0.0043900\dots < +0.0018978\dots$, margin $+0.0062878\dots$) are all **strictly satisfied**.
+* **NLO Goldstone dispersion relation:** Combining $c_2^{(0)}$ and $c_3^{(0)}$ yields $c_2^{(0)} + c_3^{(0)} = -0.00322821766506647\dots$ and $\gamma = \sqrt{8\pi^2}(c_2 + c_3) = \frac{N}{12\sqrt{2}} - 0.0286851863695705\dots + O(1/N)$.
+* **Dispersive positivity bounds (`arXiv:2207.14224`, Eqs. (72)–(78)):** All seven inequalities are verified at every controlled order. At $O(N)$, $c_1 > 0$, $c_5 > 0$, and $4c_4 + 2c_5 + c_6 - 4(c_2+c_3)^2/c_1 = \frac{N}{1440\pi} > 0$ hold strictly, while $d$, $b+d$, $c_6$, and the $\xi \to 1^-$ limit of the current bound saturate. At $O(N^0)$, $d^{(0)} > 0$, $b^{(0)} + d^{(0)} > 0$, and the critical $\xi \to 1^-$ current bound $c_3^{(0)} \le \frac{1}{4}(b^{(0)} + d^{(0)})$ ($-0.0020124\dots < +0.0018978\dots$, margin $+0.0039102\dots$) are all **strictly satisfied**.
 
 ---
 
@@ -142,8 +146,20 @@ $$\sigma_+ = 2 - \frac{r^2 + 1}{2} k_1^2, \qquad \phi_{1,+} = \overline\Phi\left
 with zero-momentum $O(\epsilon^2)$ saddle shifts
 $$\sigma_0^{(2)} = \frac{4 r^2 + 1}{2} - \frac{(r^2 + 1)(16 r^2 - 3)}{24} k_1^2, \qquad \phi_{1,0}^{(2)} = \overline\Phi\left(\frac{8 r^2 - 1}{16} - \frac{(r^2 - 1)(r^2 + 1)}{6} k_1^2\right).$$
 Because $\bar\phi_{2,*} \equiv 0$ solves the LO Goldstone equation of motion, stationarity of $N\mathcal{S}_0$ implies that any $O(1/N)$ shift of the Goldstone background enters $W_E$ only at $O(1/N)$. Evaluating `arXiv:2207.14224` Eq. (66) (verified directly from the Ricci curvature of $\hat g_{\mu\nu}$ in Stage 1 of `verify_all.py`) gives the exact $O(\epsilon^2)$ Euclidean action density $w(r, k_1) = w_0(r) + w_2(r) k_1^2 + O(k_1^4)$:
-$$w_0^{\mathrm{EFT}}(r) = -\frac{c_1}{4}(2 r^2 + 1), \qquad w_2^{\mathrm{EFT}}(r) = \frac{r^2(r^2 + 1)}{6} c_1 + (r^2 + 1) c_2 + 3 r^2 c_3 - \frac{(2 r^2 - 1)^2}{4}(b + d). \tag{3.5}$$
-Notably, at $r = 0$ (static electrostatic potential), $c_3$ drops out and $w_2(0) = c_2 - \frac{1}{4}(b + d)$, directly isolating $c_2^{(0)}$; at the electric-field-free point $r = 1/\sqrt{2}$, $E_1 = 0$ so $b+d$ drops out completely and $w_2(1/\sqrt{2}) = \frac{1}{8} c_1 + \frac{3}{2} c_2 + \frac{3}{2} c_3$; and varying $r \in \{0, 1/\sqrt{2}, 1, \sqrt{2}\}$ overdetermines $c_1^{(0)}, c_2^{(0)}, c_3^{(0)}$ with stringent internal consistency checks.
+$$w_0^{\mathrm{EFT}}(r) = -\frac{c_1}{4}(2 r^2 + 1), \qquad w_2^{\mathrm{EFT}}(r) = \frac{r^2(r^2 + 1)}{6} c_1 + (r^2 + 1) c_2 - r^2 c_3 - \frac{(2 r^2 + 1)^2}{4}(b + d). \tag{3.5}$$
+At $r=0$ this gives $w_2=c_2-(b+d)/4$. At $r=1/\sqrt2$ it gives $w_2=c_1/8+3c_2/2-c_3/2-(b+d)$. Indeed the electric amplitude is proportional to $r\beta-1=-(1+2r^2)+O(k_1^2)$, so this point is electrically active.
+
+**Longitudinal response check.** Stage 1 writes the Lorentzian covector entering the curvature terms as $(1+\epsilon\cos,-A_1\epsilon\cos,0)$, with phase $wt+k_1x$. Continuing $t=-i\tau$, $w=i r k_1$, $A_1=i\beta$ gives Euclidean components $-i(1+\epsilon\cos,\beta\epsilon\cos,0)$, as in the loop calculation. The averaged Lorentzian $c_3$ term is $c_3(w^2+A_1k_1w)$ before the overall Euclidean minus sign. It yields $c_3(r^2+\beta r)k_1^2$.
+
+Independently, write $D=1+2r^2$. In (45) of Creminelli, Janssen and Senatore the spatial transverse tensor multiplying (47) annihilates this source, while (46) at $\mu=1,\omega^2=-r^2 k_1^2$ reads
+$$
+ A=\frac{c_1}{Dk_1^2}+\frac{4[r^2c_3-(1+r^2)c_2]}{D^2}+b+d
+$$
+through its constant term. The quadratic action from the longitudinal tensor is $-k_1^2(1-r\beta)^2 A/4$ with a half from the quadratic action and a half from averaging the cosine. Expanding the tuned $\beta$ gives (3.5), including its $c_1 k_1^2$ contribution. This independent check runs symbolically for general r. The corrected extraction at $r>0$ is
+$$
+ c_3=\left[r^2(1+r^2)c_1/6+(1+r^2)c_2-D^2(b+d)/4-w_2\right]/r^2 .
+$$
+
 
 Expanding Eq. (3.1) to $O(\epsilon^2)$ with symmetric momentum routing $q \pm k/2$ yields
 $$w^{(0)}(r, k_1) = \int\frac{\mathrm{d}^3 q}{(2\pi)^3}\left[\frac{1}{2}\operatorname{Tr}\bigl(G_3(q) M_{2,0}(q; k)\bigr) - \frac{1}{8}\operatorname{Tr}\bigl(G_3(q - k/2) M_1(q; k) G_3(q + k/2) M_1(q; -k)\bigr) + \mathcal{I}_{\text{sub}}(q; k)\right], \tag{3.6}$$
@@ -169,15 +185,11 @@ Evaluating Eq. (3.6) + Eq. (3.7) with 35-digit `mpmath` arithmetic across four k
 | Ratio $r$ | $w_0^{(0)}(r)$ vs $-\frac{c_1^{(0)}}{4}(2r^2+1)$ | Extracted Coefficient |
 | :--- | :--- | :--- |
 | $r = 0$ | $\lvert\Delta w_0\rvert = 1.004\times 10^{-17}$ | $c_2^{(0)} = -0.001215796365621992\dots$ |
-| $r = 1/\sqrt{2}$ | $\lvert\Delta w_0\rvert = 1.991\times 10^{-17}$ | $c_3^{(0)} = -0.004390013514282081\dots$ |
-| $r = 1$ | $\lvert\Delta w_0\rvert = 2.979\times 10^{-17}$ | $c_3^{(0)} = -0.004390013514282083\dots$ |
-| $r = \sqrt{2}$ | $\lvert\Delta w_0\rvert = 4.954\times 10^{-17}$ | $c_3^{(0)} = -0.004390013514282085\dots$ |
+| $r = 1/\sqrt{2}$ | $\lvert\Delta w_0\rvert = 1.991\times 10^{-17}$ | $c_3^{(0)} = -0.002012421299444478\dots$ |
+| $r = 1$ | $\lvert\Delta w_0\rvert = 2.979\times 10^{-17}$ | $c_3^{(0)} = -0.002012421299444475\dots$ |
+| $r = \sqrt{2}$ | $\lvert\Delta w_0\rvert = 4.954\times 10^{-17}$ | $c_3^{(0)} = -0.002012421299444468\dots$ |
 
-Two independent high-precision confirmations validate this result beyond doubt:
-1. **Exact agreement with `arXiv:2409.06781`:** Our flat-space determination $c_2^{(0)} = -0.00121579636562199\dots$ reproduces Dondi and Sberveglieri's independent round-sphere cylinder computation $c_2^{(0),\text{cyl}} = -0.001215796(3)$ (`arXiv:2409.06781`, Eq. (3.24)) to **all 7 published significant figures**, confirming our entire flat-space $O(N^0)$ formalism, $b^{(0)} + d^{(0)}$, and exact UV boundary term $-\frac{7}{192\pi^3}$.
-2. **16-digit $r$-independence and finite-$L$ regulator check:** The three ratios $r \in \{1/\sqrt{2}, 1, \sqrt{2}\}$ agree on
-   $$c_3^{(0)} = -0.00439001351428208\dots$$
-   with spread $3.29\times 10^{-18}$, and direct finite-$L$ evaluation with $\Pi_{\mathrm{reg}}(q) = \Pi(q) + q^2/L^3$ at $r = 1/\sqrt{2}$ ($L = 25, 60, 120$) confirms routing invariance ($\alpha = 0$ vs $\alpha = 0.5$) and smooth convergence to $-0.0043900135\dots$.
+The static value agrees within the quoted cylinder uncertainty of Dondi and Sberveglieri (3.24). The three nonstatic projections give $c_3^{(0)}\simeq -0.00201242129944448$ with spread $9.87\times10^{-18}$. The spread checks internal consistency, not an absolute quadrature error bound. I withdraw the earlier finite-$L$ comparison for the mismatched projection.
 
 ---
 
@@ -203,8 +215,8 @@ We test all seven dispersive positivity bounds summarized in `arXiv:2207.14224` 
    * **At $O(N^0)$ in the critical saturation limit $\xi \to 1^-$:** The $O(N)$ term vanishes, exposing the sharp NLO positivity inequality
      $$c_3^{(0)} \le \frac{b^{(0)} + d^{(0)}}{4} \iff \tilde c_3^{(0)} \equiv \frac{c_3^{(0)}}{b^{(0)} + d^{(0)}} \le \frac{1}{4}.$$
      Our exact matched values give
-     $$c_3^{(0)} = -0.00439001351428208\dots < +0.00189780773028634\dots = \frac{b^{(0)} + d^{(0)}}{4}, \qquad \tilde c_3^{(0)} = -0.5783006155\dots < +\frac{1}{4},$$
-     **strictly satisfied** with positive margin $+0.00628782124456842\dots$. Since $\tilde c_2 = \frac{c_2}{b+d} \approx 0.87357\,N \gg -\frac{3}{4}$ at large $N$, the bound holds strictly for all $\xi \in [0, 1)$.
+     $$c_3^{(0)} = -0.00201242129944448\dots < +0.00189780773028634\dots = \frac{b^{(0)} + d^{(0)}}{4}, \qquad \tilde c_3^{(0)} = -0.2650981534\dots < +\frac{1}{4},$$
+     **strictly satisfied** with positive margin $+0.00391022902973082\dots$. Since $\tilde c_2 = \frac{c_2}{b+d} \approx 0.87357\,N \gg -\frac{3}{4}$ at large $N$, the bound holds strictly for all $\xi \in [0, 1)$.
 
 5. **Spin-2 stress-tensor positivity ($c_5 \ge 0$, Eq. (77)):**
    $$c_5 = \frac{N}{960\pi} + O(N^0) > 0.$$

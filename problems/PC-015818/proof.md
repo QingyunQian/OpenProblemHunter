@@ -1,4 +1,8 @@
-# A sharp weight obstruction to a complexity-defined branching time
+# A sharp weight threshold for the reversal argument and a dynamical onset bound
+
+An exactly reversed product state is cheap to test. For the coherent superposition used in the test the signal depends on the original two amplitudes. The reflection has matrix element of modulus 2√(pᵢpⱼ). Thus reversal alone gives a uniform ε signal at the stated threshold. Result 1 proves that even other small circuits cannot restore this implication for all decompositions below it. This comparison is for the literal unrestricted decomposition and gate proxies of PC-15818.
+
+[Taylor and McCulloch, Appendix B, Eqs. (53)–(56)](https://arxiv.org/pdf/2308.04494) supply the reversal argument. Their Eq. (53) has no explicit weight condition. Here Results 1–2 identify its sharp uniform weight qualification for this test, and Section 4 quantifies the dynamical consequence without ancillas. [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9461#issuecomment-8109542115).
 
 Use exactly the gate proxies and the unrestricted existential decomposition in PC-15818. Let $p=p_{\min}$ and $0<\epsilon<1/2$ be fixed as $N$ grows. No ancillas are added to a gate test.
 

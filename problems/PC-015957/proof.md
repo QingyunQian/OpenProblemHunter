@@ -1,4 +1,8 @@
-# Coherent time-to-frequency feed-forward on the two internal sites of a qudit chain
+# Translated frequency masks for same-photon feed-forward between time and frequency qudits
+
+The first output label chooses the second basis coherently before detection, as in the earlier qubit schemes. The qudit-specific step is to compensate the byproduct X⁻ᵐ by changing the frequency mask to X⁻ᵐ E Xᵐ. This requires d cyclic translations, with no physical shift beyond the edge of the finite frequency register. A live output still needs a delayed correction or a tracked frame.
+
+[Vallone et al., PRL 100, 160502](https://arxiv.org/pdf/0712.1889) set a qubit basis using another degree of freedom of the same photon. [Lib and Bromberg, Nature Photonics (2024), Supplement §4](https://arxiv.org/html/2309.10464v2) give a general same-photon implementation for qubit feed-forward. Both precede this application. [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9448#issuecomment-8109160435).
 
 I give a measurement pattern, its mode transformations, a reference-assisted verification and an error budget. The demonstration is analytic on the encoded modes. No laboratory count data are claimed.
 

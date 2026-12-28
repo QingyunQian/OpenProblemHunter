@@ -1,4 +1,8 @@
-# Surface-order fault budgets on fixed-dimensional grids
+# Fault-accounted routing to fixed-dimensional grids for memory and unitary computation
+
+With no extra pairs the arbitrary-graph bound of Zhang and Liu is s ≤ (N−k)/T + (1−1/T)p for qubits and any fixed target unitary at entanglement fidelity above 1/2. Ordering a cube by planes gives p = O_D(L^(D−1)). The same branch-rank proof in dimension q replaces 2^(u−k) by q^(u−k). If s ≤ p the displayed budget inequality also follows from the first erasure s ≤ N−k and convexity.
+
+[Zhang and Liu, arXiv:2612.22638v1, Appendix I.4, Theorem I.2](https://arxiv.org/pdf/2612.22638) establish the positive-error moving-cut upper bound for qubits before this application. [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9482#issuecomment-8109693902).
 
 Let $D\ge2$ be fixed and put $N=L^D$. Count all sites, including routing space. I use encoded inputs and ideal terminal recovery as in the memory model, with no separate noiseless quantum register. Classical processing is free. A tick has disjoint gates of bounded diameter and arity followed by faults. The placement convention can instead be before gates at the cost of endpoint changes. Constants below may depend on these bounds and $D$.
 
@@ -8,7 +12,7 @@ For long durations $T\ge L$ I obtain the following comparison.
 * On qubits the same order is attainable for indefinite **exact memory** of linear rate, using the full-matching case of [Zhang and Liu, Theorem 3](https://arxiv.org/abs/2612.22638) as input. For prescribed horizon $T$ with terminal recovery the memory order is $\Theta_D(N/T+N^{1-1/D})$ for a sufficiently small constant rate or less.
 * For universal **unitary computation**, routing [Breuckmann, Golowich and Vazirani, Theorem 7.1](https://arxiv.org/abs/2608.16857) gives $s=N^{1-1/D}/2^{O(\sqrt{\log N})}$ up to rounding for its fixed universal dimensions, e.g. prime $q\ge5$, with polynomial space and depth factor $N^{1/D}2^{O(\sqrt{\log N})}$. This matches the exponent at the cost of a polynomial time overhead. Sizes for this application are the compiled circuit widths rounded up to cubes.
 
-The upper argument is a direct verification of the relevant moving-cut bound in this model, following Zhang–Liu. The lower transfers below assume the cited virtual fault-tolerance theorems. I do not certify the internal code constructions of these preprints.
+The upper argument applies Zhang–Liu Theorem I.2 and spells out the qudit extension. The lower transfers below assume the cited virtual fault-tolerance theorems. I do not certify the internal code constructions of these preprints.
 
 ## A cut for a computation with reference
 
