@@ -1,0 +1,5 @@
+CNOT nullities 4 and 1, 128 partial transfers, maximum ratio 3
+five-bit cut, local basis transitions 1280
+label-pair commutators through weight three 78
+4 spins, singlet dimension 2 commutator rank 3 largest word degree used 2
+8 spins, singlet dimension 14 commutator rank 196 largest word degree used 9

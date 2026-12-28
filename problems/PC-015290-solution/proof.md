@@ -2,7 +2,7 @@
 
 ## 1. Claim and input theorem
 
-For explicitly listed constant-local terms, a binary length bound, unrestricted two-qubit gates and inverse-exponential promises as in the question, the problem is **NEXP-complete** under polynomial-time many-one reductions. The construction needs only a fixed constant locality. It does not purport to give hardness at every prescribed smaller locality.
+For explicitly listed constant-local terms, a binary length bound, unrestricted two-qubit gates and inverse-exponential promises as in the question, the problem is **NEXP-complete** under polynomial-time many-one reductions. This first construction uses a fixed constant locality. See [the two-local strengthening](two-local.md) for a different reduction with real rational two-qubit terms.
 
 We use the following two-proof verifier theorem from [Pereszlényi, Theorem 1.1 and Section 3](https://arxiv.org/pdf/1205.2761). An NEXP instance can be verified by a uniform polynomial-size quantum circuit with two independent polynomial-qubit pure proofs. In the YES case a product of proofs is accepted with probability one. In the NO case every such product is rejected with probability at least $`2^{-p}`$ for a known polynomial bound $`p`$. Use its perfect-completeness circuit with computable constant-size gates. Measurements may be deferred with work qubits and the decisions computed reversibly. The fixed finite-alphabet gates in the succinct coloring verification can be handled as ideal gates with polynomial-time approximable entries. The rounding to a finite Hamiltonian input is addressed below.
 
