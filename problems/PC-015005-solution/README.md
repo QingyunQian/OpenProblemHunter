@@ -6,7 +6,7 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 The measured laminarity conclusion holds, but the general assertion including uniformity outside a proper closed analytic set is false. In full quartic moduli with one escaping finite critical point, k = 2, simultaneous repelling landings force limit curves which cross on parabolic surfaces. Their exceptional points cannot all be covered by one proper closed analytic subset.
 
-Part I treats the measured assertion in both moduli spaces by moving hyperbolic targets and quasiconformal deformation germs. Part II is an independent counterexample to the stronger assertion. It uses infinitely many distinct periods inside one open region, as a single parabolic hypersurface could itself be declared exceptional.
+Part I treats the measured assertion in both moduli spaces by moving hyperbolic targets and quasiconformal deformation germs. Part II is an independent counterexample to the stronger assertion. It uses infinitely many distinct periods inside one open region, as a single parabolic hypersurface could itself be declared exceptional. The revised Sections 1 and 3 spell out the finite orbit-avoidance condition and the Jacobian of the surgery coordinates. Only the selected escaping criticals require uniform control of their future images.
 
 [Proof](proof.md) · [Checks](audit.md) · [Research log](log.md) · [Dated development record](trace/session.jsonl)
 

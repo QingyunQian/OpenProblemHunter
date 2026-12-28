@@ -4,6 +4,10 @@ I separated the two assertions in Conjecture 3.21 of Dujardin's survey. For the 
 
 For uniformity I studied quartics with one escaping critical and a parabolic basin containing the other two. The repelling landing curves impose a difference equation on the parabolic surface. I used inverse-branch depths at two repellers to make distinct such curves meet, and varied the prime period to deal with the analytic exceptional-set quantifier. I checked the local transition estimate, the discriminant count, compactness in the quartic parameter region and the derivative of the unfolding.
 
+## Verification of the surgery charts
+
+I separated the uniform escape check on the selected source orbits from the landing constraint on the remaining criticals. I checked the first-entry pullback and the Böttcher-coordinate derivative on a smaller parameter chart. The display of the rational-map test family in Section 5 has also been fixed. [Initial version](https://github.com/QingyunQian/OpenProblemHunter/tree/e5b30605f8376a67d85d593153c27ab7b9372375/problems/PC-015005-solution).
+
 [Research records](trace/activity.jsonl) · [Scope and omissions](trace/manifest.json)
 
 ## Contributor

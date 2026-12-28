@@ -34,7 +34,9 @@ In using fixed-point normalization we may delete all fixed-point collisions, a t
 
 We may also delete for measure purposes all critical orbit coincidences among the selected criticals, including preperiodicity, and multiplier zero for their finite attracting cycles. These are countably many proper analytic conditions. See Section 5 for nonpersistence.
 
-Off these conditions there are open charts with the same exclusions for the selected orbits. In an attracting basin with nonzero multiplier, iterate to a common small linearizing neighborhood at one cycle point, using an appropriate time for each critical. The resulting nonzero coordinates have disjoint orbits under multiplication by the multiplier, a locally open condition by discreteness. For escape use the Böttcher neighborhood and a finite initial check. For infinitely late orbit coincidences near infinity, equal potential up to a power of $`d`$ is necessary. We discuss this last case separately below, and only need openness of the condition that **no forward critical value orbit hits a selected critical point**, which follows from eventual escape uniformly. Later mergers of two escaping orbits need not be excluded for the surgery.
+For selected orbits in finite attracting basins the relevant exclusions hold on open charts about the remaining points. In an attracting basin with nonzero multiplier, iterate to a common small linearizing neighborhood at one cycle point, using an appropriate time for each critical. The resulting nonzero coordinates have disjoint orbits under multiplication by the multiplier, a locally open condition by discreteness. For escape use a Böttcher neighborhood. Here a distinction between the source and the target of an orbit relation matters. At a support point all escaping finite criticals are selected. In fact one further attracting critical would leave at most $`k-1`$ active ones in a neighborhood, forcing the wedge to vanish there. Thus a positive iterate of a selected escaping critical at the regular center cannot be a nonselected critical, since the latter would escape as well. It also avoids every selected critical by disjoint basins or the deleted coincidences. All sufficiently late images of the selected escaping criticals are uniformly in a forward invariant neighborhood of infinity missing all finite critical points. Avoidance for the remaining positive times persists on a neighborhood by a **finite** check.
+
+This gives precisely the open condition used for the surgery in Section 3. It does not require control on the late images of nonselected criticals off the support. Nor does the surgery require disjoint infinite tails of different escaping orbits. For the subsequent global conjugacy construction we will work off the real height walls where the escape rates agree up to a power of $`d`$. These walls for a fixed pair are locally finite within the region of escape because the two rates are positive and locally bounded above and below there.
 
 ### 2. Uniform graphs in basin coordinates
 
@@ -64,13 +66,23 @@ For completeness we show why the real conditions $`g_i=d^a g_j`$ between distinc
 
 Choose disjoint little disks about the selected escaping criticals, so all forward images of the closed disks from time 1 on miss every disk and eventually enter a common forward invariant Böttcher neighborhood. This follows by the finite check above and holds uniformly near a given map. In each disk replace $`f(z)`$ by $`f(z)+t_c b_c(z)`$, with $`b_c`$ smooth supported inside and 1 near the critical point, and $`t_c`$ a small complex number. Work in finite plane coordinates. The changed map $`F`$ is quasiregular, has the same branch points, and images from the disks still avoid them thereafter. Use on the disks the complex dilatation of $`F`$, pull it back to first entries by the original $`f`$, and use the standard structure elsewhere except for the simultaneous finite-basin deformations. This gives an invariant structure for $`F`$. Its coefficient is holomorphic in the parameters with uniformly small norm, since only the first entry matters and all earlier branches are fixed.
 
+To see the uniformity in this argument, choose the forward invariant outer neighborhood first. Choose a common entrance time $`M`$ into its interior and a positive separation from the finite critical set at each intermediate time, on a relatively compact smaller chart. Shrink the initial disks and then bound all $`|t_c|`$ by a common small constant. Continuity of the finitely many iterates ensures that every changed first image avoids the disks until it enters the outer neighborhood. Thereafter return is impossible. On each transition annulus $`|f'|`$ is bounded away from zero, so the dilatation of the modification is bounded by $`C|t_c|`$. At a point entering a disk the pullback along the earlier unchanged orbit multiplies the disk coefficient by a phase independent of the $`t_c`$. Earlier critical preimages may be ignored as a null set. The points that never enter and the components used for the finite attracting deformations have parameter-independent definitions for the original map. These observations justify both invariance and holomorphic dependence of the prescribed coefficient in the surgery parameters.
+
 Straightening gives a holomorphic family of polynomials. In detail the normalized integrating maps $`h`$ depend holomorphically on the parameters at fixed points, and one can interpolate the straightened polynomial from $`d+1`$ distinct values $`h(f(z_j))`$ at $`h(z_j)`$ with fixed $`z_j`$ outside the surgery disks. Near infinity $`h`$ is conformal so the normalized Böttcher coordinates correspond. Consequently $`s_c`$ changes to
 
 ```math
 \log B_f(f^{M-1}(f(c)+t_c)).
 ```
 
-Its derivative is nonzero by avoidance of all subsequent critical points at the solutions of (1) and at the regular center when all escaping criticals are among the selected ones. At support points no additional critical can be attracted, since otherwise the product vanishes in a neighborhood. The derivative bound persists on a smaller chart. These independent variables and the finite-basin variables therefore give sections of uniformly positive size by the inverse function theorem. The repeller and the critical orbits of (1) avoid the modified disks, and the straightening still transports those equations to the corresponding motions. These sections need not consist of global conjugates. They will only be used for the measure-zero assertion.
+For clarity, the derivative of the displayed function of $`t_c`$ at zero is
+
+```math
+\frac{B_f'(f^M(c))}{B_f(f^M(c))}\,(f^{M-1})'(f(c)).
+```
+
+The first factor is nonzero by conformality in the outer neighborhood. No factor of the second vanishes by the preceding finite check. These derivatives are uniformly bounded away from zero after shrinking, and cross derivatives with respect to other $`t`$ coordinates vanish. The modulus and argument in the chosen local Böttcher chart are both free to vary. The finite attracting basins and their marked orbits do not see the modified disks, so the finite-basin coordinates still have the prescribed values.
+
+These independent variables and the finite-basin variables therefore give sections of uniformly positive size by the inverse function theorem. The repeller and the critical orbits of (1) avoid the modified disks, and the straightening still transports those equations to the corresponding motions. These sections need not consist of global conjugates. They will only be used for the measure-zero assertion.
 
 ### 4. Passage to disks
 
@@ -89,9 +101,11 @@ These local representations give the claimed laminar current. For example cover 
 For each fixed finite list of times the existence of a critical orbit coincidence of the indicated type is algebraic on the simple locus by finite projection. It is proper. For polynomials take $`tP`$ with simple criticals and nonzero critical values of distinct moduli, $`t`$ large. Iterates at different positive times have different growth orders, and at the same positive time have distinct leading moduli. Such $`P`$ exist since the critical values vary independently to first order by interpolation at the simple criticals.
 
 For rational maps use
-$
- f_\epsilon(z)=a z+\sum_{j=1}^{d-1}\epsilon^2/(z-z_j)
-$
+
+```math
+f_\epsilon(z)=a z+\sum_{j=1}^{d-1}\epsilon^2/(z-z_j)
+```
+
 with $`0<a<1`$ and distinct nonzero $`z_j`$ having disjoint scaling orbits. The $`2d-2`$ critical points are $`z_j\pm\epsilon/\sqrt a+O(\epsilon^2)`$, with values $`az_j\pm 2\epsilon\sqrt a+O(\epsilon^2)`$. Through any prescribed finite list of later times the leading centers are $`a^t z_j`$ and the nonzero splitting coefficients are multiplied by $`a`$ at each further step, since these centers avoid the poles. This rules out every indicated equality for sufficiently small nonzero $`\epsilon`$. A superattracting cycle gives a periodic critical. Critical collisions, fixed-point discriminants and nontrivial automorphisms are also proper in full moduli (for the last one generic maps have distinct fixed-point multipliers and at least three fixed points).
 
 ## Part II. A counterexample to the analytic exceptional-set assertion
