@@ -1,0 +1,140 @@
+PC-003704 INDEPENDENT VERIFICATION SUITE (ZERO-DEPENDENCY PYTHON3 + C++17)
+Mode: full | Workers: 8
+
+==============================================================================
+SUITE 1: EXACT ANALYTICAL IDENTITIES FOR FULL 2PRR TRANSPARENCY THEOREM
+==============================================================================
+  [1A] Exact once-subtracted f_0(s=2) projection: direct=0.069646135115, formula=0.069646135115, err=1.53e-16
+  [1B] Scaling kernels: max|K_num-K_ex|=5.33e-15, max|K_sym-3g|=1.78e-15, max|p_sym-1/u|=2.22e-16
+  [1C] Legendre-Q addition theorem (J=0,2,4) rel_err=0.00e+00; Heine sum rel_err=2.16e-16
+  [1D] UV Mandelstam area / ln(u) at u=1e4, 1e8, 1e12: 0.94759, 0.97379, 0.98253 (exact limit = 1.0)
+
+==============================================================================
+SUITE 2: MODEL 0 BENCHMARK (ZERO DOUBLE DISCONTINUITY, rho(s,t) == 0)
+==============================================================================
+  Lambda=1e+04 (N=120): c_max^(0)/pi=75.912913 (c_max/(32pi)=2.372279) c_2/(32pi)=0.050001 Re_uv@fold=+0.02043 sigma_min@fold=0.0000
+  Lambda=1e+06 (N=144): c_max^(0)/pi=75.904168 (c_max/(32pi)=2.372005) c_2/(32pi)=0.049921 Re_uv@fold=+0.00177 sigma_min@fold=0.0000
+  Lambda=1e+08 (N=156): c_max^(0)/pi=75.914849 (c_max/(32pi)=2.372339) c_2/(32pi)=0.050000 Re_uv@fold=+0.00075 sigma_min@fold=0.0000
+  Lambda=1e+12 (N=168): c_max^(0)/pi=75.907721 (c_max/(32pi)=2.372116) c_2/(32pi)=0.050003 Re_uv@fold=+0.00066 sigma_min@fold=0.0000
+  Lambda=1e+16 (N=192): c_max^(0)/pi=75.915512 (c_max/(32pi)=2.372360) c_2/(32pi)=0.050000 Re_uv@fold=+0.00075 sigma_min@fold=0.0000
+  [PASS] Model 0 hits a cutoff-independent saddle-node fold (Point B) at c_0^(0) = 75.915*pi.
+
+==============================================================================
+SUITE 3: FULL 2PRR CONTINUATION ABOVE 44*pi (HARD CUTOFFS & INFINITE RG TAIL)
+==============================================================================
+  --- mode=cutoff, s_max=1e6, n_gl=8, M_q=14 ---
+    c0=28.0pi res=2.47e-10 | c2=0.75262867 eta0=0.085204 eta2=0.007667 Re(1e4)=+0.156778 Re(1e8)=+nan Re(1e12)=+nan Re(1e16)=+nan Re_uv=+0.104566
+    c0=40.0pi res=4.03e-10 | c2=1.49881142 eta0=0.204380 eta2=0.017444 Re(1e4)=+0.111350 Re(1e8)=+nan Re(1e12)=+nan Re(1e16)=+nan Re_uv=+0.081937
+    c0=44.0pi res=8.84e-10 | c2=1.80041356 eta0=0.256382 eta2=0.021825 Re(1e4)=+0.088818 Re(1e8)=+nan Re(1e12)=+nan Re(1e16)=+nan Re_uv=+0.068762
+    c0=48.0pi res=1.25e-09 | c2=2.12804855 eta0=0.314128 eta2=0.026771 Re(1e4)=+0.059145 Re(1e8)=+nan Re(1e12)=+nan Re(1e16)=+nan Re_uv=+0.048970
+    c0=52.0pi res=2.00e-09 | c2=2.48163694 eta0=0.381457 eta2=0.032346 Re(1e4)=+0.017465 Re(1e8)=+nan Re(1e12)=+nan Re(1e16)=+nan Re_uv=+0.015648
+    c0=53.0pi res=1.14e-09 | c2=2.57409464 eta0=0.399428 eta2=0.033852 Re(1e4)=+0.004181 Re(1e8)=+nan Re(1e12)=+nan Re(1e16)=+nan Re_uv=+0.003450
+  --- mode=cutoff, s_max=1e8, n_gl=8, M_q=14 ---
+    c0=28.0pi res=1.13e-10 | c2=0.75262869 eta0=0.085205 eta2=0.007667 Re(1e4)=+0.156777 Re(1e8)=+nan Re(1e12)=+nan Re(1e16)=+nan Re_uv=+0.083160
+    c0=40.0pi res=9.56e-10 | c2=1.49881145 eta0=0.204380 eta2=0.017444 Re(1e4)=+0.111349 Re(1e8)=+nan Re(1e12)=+nan Re(1e16)=+nan Re_uv=+0.068447
+    c0=44.0pi res=4.42e-10 | c2=1.80041359 eta0=0.256382 eta2=0.021825 Re(1e4)=+0.088817 Re(1e8)=+nan Re(1e12)=+nan Re(1e16)=+nan Re_uv=+0.059100
+    c0=48.0pi res=5.32e-10 | c2=2.12804857 eta0=0.314128 eta2=0.026771 Re(1e4)=+0.059145 Re(1e8)=+nan Re(1e12)=+nan Re(1e16)=+nan Re_uv=+0.043929
+    c0=52.0pi res=7.08e-10 | c2=2.48163695 eta0=0.381457 eta2=0.032346 Re(1e4)=+0.017465 Re(1e8)=+nan Re(1e12)=+nan Re(1e16)=+nan Re_uv=+0.015099
+    c0=53.0pi res=9.48e-10 | c2=2.57409465 eta0=0.399428 eta2=0.033852 Re(1e4)=+0.004181 Re(1e8)=+nan Re(1e12)=+nan Re(1e16)=+nan Re_uv=+0.003420
+  --- mode=cutoff, s_max=1e12, n_gl=8, M_q=14 ---
+    c0=28.0pi res=4.04e-10 | c2=0.75262869 eta0=0.085205 eta2=0.007667 Re(1e4)=+0.156777 Re(1e8)=+0.086221 Re(1e12)=+nan Re(1e16)=+nan Re_uv=+0.059444
+    c0=40.0pi res=9.41e-10 | c2=1.49881145 eta0=0.204380 eta2=0.017444 Re(1e4)=+0.111349 Re(1e8)=+0.070515 Re(1e12)=+nan Re(1e16)=+nan Re_uv=+0.051670
+    c0=44.0pi res=1.22e-09 | c2=1.80041359 eta0=0.256382 eta2=0.021825 Re(1e4)=+0.088817 Re(1e8)=+0.060640 Re(1e12)=+nan Re(1e16)=+nan Re_uv=+0.046227
+    c0=48.0pi res=1.61e-09 | c2=2.12804857 eta0=0.314128 eta2=0.026771 Re(1e4)=+0.059145 Re(1e8)=+0.044778 Re(1e12)=+nan Re(1e16)=+nan Re_uv=+0.036461
+    c0=52.0pi res=2.04e-09 | c2=2.48163695 eta0=0.381457 eta2=0.032346 Re(1e4)=+0.017465 Re(1e8)=+0.015198 Re(1e12)=+nan Re(1e16)=+nan Re_uv=+0.014123
+    c0=53.0pi res=2.15e-09 | c2=2.57409465 eta0=0.399428 eta2=0.033852 Re(1e4)=+0.004181 Re(1e8)=+0.003425 Re(1e12)=+nan Re(1e16)=+nan Re_uv=+0.003368
+  --- mode=cutoff, s_max=1e16, n_gl=8, M_q=14 ---
+    c0=28.0pi res=1.05e-10 | c2=0.75262869 eta0=0.085205 eta2=0.007667 Re(1e4)=+0.156777 Re(1e8)=+0.086221 Re(1e12)=+0.061505 Re(1e16)=+nan Re_uv=+0.047503
+    c0=40.0pi res=6.87e-10 | c2=1.49881145 eta0=0.204380 eta2=0.017444 Re(1e4)=+0.111349 Re(1e8)=+0.070515 Re(1e12)=+0.053222 Re(1e16)=+nan Re_uv=+0.042451
+    c0=44.0pi res=5.24e-10 | c2=1.80041359 eta0=0.256382 eta2=0.021825 Re(1e4)=+0.088817 Re(1e8)=+0.060640 Re(1e12)=+0.047468 Re(1e16)=+nan Re_uv=+0.038734
+    c0=48.0pi res=7.25e-10 | c2=2.12804857 eta0=0.314128 eta2=0.026771 Re(1e4)=+0.059145 Re(1e8)=+0.044778 Re(1e12)=+0.037230 Re(1e16)=+nan Re_uv=+0.031665
+    c0=52.0pi res=1.99e-09 | c2=2.48163695 eta0=0.381457 eta2=0.032346 Re(1e4)=+0.017465 Re(1e8)=+0.015198 Re(1e12)=+0.014237 Re(1e16)=+nan Re_uv=+0.013352
+    c0=53.0pi res=1.96e-09 | c2=2.57409465 eta0=0.399428 eta2=0.033852 Re(1e4)=+0.004181 Re(1e8)=+0.003425 Re(1e12)=+0.003374 Re(1e16)=+nan Re_uv=+0.003322
+  --- mode=cutoff, s_max=1e20, n_gl=8, M_q=14 ---
+    c0=28.0pi res=2.86e-10 | c2=0.75262869 eta0=0.085205 eta2=0.007667 Re(1e4)=+0.156777 Re(1e8)=+0.086221 Re(1e12)=+0.061505 Re(1e16)=+0.047992 Re_uv=+0.039029
+    c0=40.0pi res=8.17e-10 | c2=1.49881145 eta0=0.204380 eta2=0.017444 Re(1e4)=+0.111349 Re(1e8)=+0.070515 Re(1e12)=+0.053222 Re(1e16)=+0.042842 Re_uv=+0.035572
+    c0=44.0pi res=8.26e-10 | c2=1.80041359 eta0=0.256382 eta2=0.021825 Re(1e4)=+0.088817 Re(1e8)=+0.060640 Re(1e12)=+0.047468 Re(1e16)=+0.039060 Re_uv=+0.032937
+    c0=48.0pi res=1.16e-09 | c2=2.12804857 eta0=0.314128 eta2=0.026771 Re(1e4)=+0.059145 Re(1e8)=+0.044778 Re(1e12)=+0.037230 Re(1e16)=+0.031884 Re_uv=+0.027699
+    c0=52.0pi res=2.08e-09 | c2=2.48163695 eta0=0.381457 eta2=0.032346 Re(1e4)=+0.017465 Re(1e8)=+0.015198 Re(1e12)=+0.014237 Re(1e16)=+0.013391 Re_uv=+0.012600
+    c0=53.0pi res=1.41e-09 | c2=2.57409465 eta0=0.399428 eta2=0.033852 Re(1e4)=+0.004181 Re(1e8)=+0.003425 Re(1e12)=+0.003374 Re(1e16)=+0.003325 Re_uv=+0.003274
+  --- mode=tail, s_max=1e8, n_gl=8, M_q=14 ---
+    c0=28.0pi res=1.13e-10 | c2=0.75262869 eta0=0.085205 eta2=0.007667 Re(1e4)=+0.156777 Re(1e8)=+nan Re(1e12)=+nan Re(1e16)=+nan Re_uv=+0.086295
+    c0=40.0pi res=9.56e-10 | c2=1.49881145 eta0=0.204380 eta2=0.017444 Re(1e4)=+0.111349 Re(1e8)=+nan Re(1e12)=+nan Re(1e16)=+nan Re_uv=+0.070553
+    c0=44.0pi res=4.42e-10 | c2=1.80041359 eta0=0.256382 eta2=0.021825 Re(1e4)=+0.088817 Re(1e8)=+nan Re(1e12)=+nan Re(1e16)=+nan Re_uv=+0.060658
+    c0=48.0pi res=5.32e-10 | c2=2.12804857 eta0=0.314128 eta2=0.026771 Re(1e4)=+0.059145 Re(1e8)=+nan Re(1e12)=+nan Re(1e16)=+nan Re_uv=+0.044772
+    c0=52.0pi res=7.08e-10 | c2=2.48163695 eta0=0.381457 eta2=0.032346 Re(1e4)=+0.017465 Re(1e8)=+nan Re(1e12)=+nan Re(1e16)=+nan Re_uv=+0.015183
+    c0=53.0pi res=9.48e-10 | c2=2.57409465 eta0=0.399428 eta2=0.033852 Re(1e4)=+0.004181 Re(1e8)=+nan Re(1e12)=+nan Re(1e16)=+nan Re_uv=+0.003422
+  --- mode=tail, s_max=1e12, n_gl=8, M_q=14 ---
+    c0=28.0pi res=4.04e-10 | c2=0.75262869 eta0=0.085205 eta2=0.007667 Re(1e4)=+0.156777 Re(1e8)=+0.086221 Re(1e12)=+nan Re(1e16)=+nan Re_uv=+0.061374
+    c0=40.0pi res=9.41e-10 | c2=1.49881145 eta0=0.204380 eta2=0.017444 Re(1e4)=+0.111349 Re(1e8)=+0.070515 Re(1e12)=+nan Re(1e16)=+nan Re_uv=+0.053100
+    c0=44.0pi res=1.22e-09 | c2=1.80041359 eta0=0.256382 eta2=0.021825 Re(1e4)=+0.088817 Re(1e8)=+0.060640 Re(1e12)=+nan Re(1e16)=+nan Re_uv=+0.047354
+    c0=48.0pi res=1.61e-09 | c2=2.12804857 eta0=0.314128 eta2=0.026771 Re(1e4)=+0.059145 Re(1e8)=+0.044778 Re(1e12)=+nan Re(1e16)=+nan Re_uv=+0.037135
+    c0=52.0pi res=2.04e-09 | c2=2.48163695 eta0=0.381457 eta2=0.032346 Re(1e4)=+0.017465 Re(1e8)=+0.015198 Re(1e12)=+nan Re(1e16)=+nan Re_uv=+0.014203
+    c0=53.0pi res=2.15e-09 | c2=2.57409465 eta0=0.399428 eta2=0.033852 Re(1e4)=+0.004181 Re(1e8)=+0.003425 Re(1e12)=+nan Re(1e16)=+nan Re_uv=+0.003370
+  [CHECK] c0=28pi benchmark c2 = 0.75262867 (spread across cutoffs/tail = 2.00e-08)
+  [CHECK] c0=48pi cutoff independence: Re f_0(1e4) spread=0.00e+00, Re f_0(1e8) spread=0.00e+00
+  [CHECK] c0=53pi 1-loop RG slope d(1/Re f_0)/d(ln s): [1e8,1e12]=0.47917, [1e12,1e16]=0.47422 vs exact 3/(2pi)=0.47746
+
+==============================================================================
+SUITE 4: CONTINUUM GRID REFINEMENT & EXACT CRITICAL COUPLING c_0^{max}
+==============================================================================
+  Lambda=1e+08 (n_gl= 6, M_q=10, N= 78): c0*/pi=53.2336837 (c0*/32pi=1.6635526) c2*=2.59599106 eta0*=0.4030730 kappa=0.013988 K=2pi/(3k)=149.73 sr_s/pi=105.0089 sr_d/pi=51.7752
+  Lambda=1e+08 (n_gl= 8, M_q=14, N=104): c0*/pi=53.2529042 (c0*/32pi=1.6641533) c2*=2.59773562 eta0*=0.4040465 kappa=0.013951 K=2pi/(3k)=150.12 sr_s/pi=104.9917 sr_d/pi=51.7388
+  Lambda=1e+08 (n_gl=10, M_q=16, N=130): c0*/pi=53.2566096 (c0*/32pi=1.6642691) c2*=2.59808441 eta0*=0.4044217 kappa=0.013944 K=2pi/(3k)=150.20 sr_s/pi=105.0131 sr_d/pi=51.7565
+  Lambda=1e+08 (n_gl=12, M_q=18, N=156): c0*/pi=53.2583393 (c0*/32pi=1.6643231) c2*=2.59824223 eta0*=0.4045928 kappa=0.013940 K=2pi/(3k)=150.24 sr_s/pi=105.0291 sr_d/pi=51.7707
+  Lambda=1e+08 (n_gl=14, M_q=20, N=182): c0*/pi=53.2591685 (c0*/32pi=1.6643490) c2*=2.59831932 eta0*=0.4046754 kappa=0.013939 K=2pi/(3k)=150.25 sr_s/pi=105.0465 sr_d/pi=51.7873
+  Lambda=1e+12 (n_gl= 8, M_q=14, N=120): c0*/pi=53.2529036 (c0*/32pi=1.6641532) c2*=2.59773557 eta0*=0.4040465 kappa=0.013951 K=2pi/(3k)=150.12 sr_s/pi=106.1893 sr_d/pi=52.9364
+  Lambda=1e+16 (n_gl= 8, M_q=14, N=128): c0*/pi=53.2529036 (c0*/32pi=1.6641532) c2*=2.59773557 eta0*=0.4040465 kappa=0.013951 K=2pi/(3k)=150.12 sr_s/pi=106.3024 sr_d/pi=53.0495
+  [CONTINUUM] Finest grid c0*/pi=53.259169, step ratio=2.09, extrapolated c_0^max/pi = 53.25993 +/- 0.00076 (c_0^max/(32pi) = 1.664373)
+
+==============================================================================
+SUITE 5: SUPERCRITICAL LANDAU-POLE CUTOFF SCALING c_0^{cut}(Lambda)
+==============================================================================
+  Lambda=1e+04 (N= 80): c0*/pi=53.267193 c0_cut/pi=67.0797 Delta_c0/pi=13.8125 (Delta_c0/pi)*ln(Lambda)=127.218 Re_uv_last=-0.9322
+  Lambda=1e+06 (N= 96): c0*/pi=53.252958 c0_cut/pi=63.3155 Delta_c0/pi=10.0625 (Delta_c0/pi)*ln(Lambda)=139.019 Re_uv_last=-0.9776
+  Lambda=1e+08 (N=104): c0*/pi=53.252904 c0_cut/pi=61.0967 Delta_c0/pi= 7.8438 (Delta_c0/pi)*ln(Lambda)=144.487 Re_uv_last=-0.9662
+  Lambda=1e+12 (N=120): c0*/pi=53.252904 c0_cut/pi=58.5967 Delta_c0/pi= 5.3438 (Delta_c0/pi)*ln(Lambda)=147.653 Re_uv_last=-0.9892
+  Lambda=1e+16 (N=128): c0*/pi=53.252904 c0_cut/pi=57.4092 Delta_c0/pi= 4.1562 (Delta_c0/pi)*ln(Lambda)=153.122 Re_uv_last=-0.9904
+  Lambda=1e+20 (N=144): c0*/pi=53.252904 c0_cut/pi=56.5654 Delta_c0/pi= 3.3125 (Delta_c0/pi)*ln(Lambda)=152.546 Re_uv_last=-0.9644
+  [PASS] c_0^{cut}(Lambda) shrinks strictly to c_0^{max} as K*pi/ln(Lambda) with K ~ 150.2.
+
+==============================================================================
+SUITE 6: JACOBIAN NON-SINGULARITY, CROSSING, UNITARITY (J=0..10) & HEINE SUM
+==============================================================================
+  c0=12.00000pi res=2.91e-11 sigma_min(J_S)=1.26339 Re(1e4)=+0.181048 Re(1e8)=+0.094005 Re_uv=+0.062936 s_zero=nan unit0_err=1.86e-13 cross_err=0.00e+00
+  c0=28.00000pi res=1.25e-10 sigma_min(J_S)=0.63012 Re(1e4)=+0.156777 Re(1e8)=+0.086221 Re_uv=+0.059444 s_zero=nan unit0_err=6.50e-14 cross_err=0.00e+00
+  c0=40.00000pi res=9.41e-10 sigma_min(J_S)=0.30559 Re(1e4)=+0.111349 Re(1e8)=+0.070515 Re_uv=+0.051670 s_zero=nan unit0_err=4.03e-13 cross_err=0.00e+00
+    [Elastic unitarity 4<s<16, c0=40.00pi, J= 2] max_abs_err=1.64e-07 (max_Im=1.41e-04, rel=1.17e-03)
+    [Elastic unitarity 4<s<16, c0=40.00pi, J= 4] max_abs_err=1.49e-09 (max_Im=3.52e-07, rel=4.24e-03)
+    [Elastic unitarity 4<s<16, c0=40.00pi, J= 6] max_abs_err=1.54e-11 (max_Im=1.48e-09, rel=1.04e-02)
+    [Elastic unitarity 4<s<16, c0=40.00pi, J= 8] max_abs_err=1.61e-13 (max_Im=7.87e-12, rel=2.04e-02)
+    [Elastic unitarity 4<s<16, c0=40.00pi, J=10] max_abs_err=1.69e-15 (max_Im=4.82e-14, rel=3.50e-02)
+    [Heine sum c0=40.00pi, s= 25.30] el: LHS=3.18041e-01 RHS=3.15431e-01 (rel=8.27e-03) | inel: LHS=3.94671e-02 RHS=3.94671e-02 (rel=1.76e-16)
+    [Heine sum c0=40.00pi, s=222.10] el: LHS=2.52168e-02 RHS=2.48040e-02 (rel=1.66e-02) | inel: LHS=1.46504e-01 RHS=1.46504e-01 (rel=3.35e-09)
+  c0=44.00000pi res=1.22e-09 sigma_min(J_S)=0.21867 Re(1e4)=+0.088817 Re(1e8)=+0.060640 Re_uv=+0.046227 s_zero=nan unit0_err=6.78e-14 cross_err=0.00e+00
+  c0=48.00000pi res=1.04e-09 sigma_min(J_S)=0.13570 Re(1e4)=+0.059145 Re(1e8)=+0.044778 Re_uv=+0.036461 s_zero=nan unit0_err=9.05e-13 cross_err=0.00e+00
+    [Elastic unitarity 4<s<16, c0=48.00pi, J= 2] max_abs_err=6.16e-07 (max_Im=2.47e-04, rel=2.49e-03)
+    [Elastic unitarity 4<s<16, c0=48.00pi, J= 4] max_abs_err=5.96e-09 (max_Im=6.68e-07, rel=8.93e-03)
+    [Elastic unitarity 4<s<16, c0=48.00pi, J= 6] max_abs_err=5.82e-11 (max_Im=2.97e-09, rel=1.96e-02)
+    [Elastic unitarity 4<s<16, c0=48.00pi, J= 8] max_abs_err=5.81e-13 (max_Im=1.65e-11, rel=3.52e-02)
+    [Elastic unitarity 4<s<16, c0=48.00pi, J=10] max_abs_err=5.87e-15 (max_Im=1.05e-13, rel=5.61e-02)
+    [Heine sum c0=48.00pi, s= 25.30] el: LHS=3.94837e-01 RHS=3.93502e-01 (rel=3.39e-03) | inel: LHS=7.59210e-02 RHS=7.59210e-02 (rel=1.83e-16)
+    [Heine sum c0=48.00pi, s=222.10] el: LHS=1.81517e-02 RHS=1.80702e-02 (rel=4.51e-03) | inel: LHS=2.14016e-01 RHS=2.14016e-01 (rel=4.05e-09)
+  c0=52.00000pi res=1.27e-09 sigma_min(J_S)=0.06909 Re(1e4)=+0.017465 Re(1e8)=+0.015198 Re_uv=+0.014123 s_zero=nan unit0_err=6.67e-13 cross_err=0.00e+00
+  c0=53.25290pi res=2.06e-09 sigma_min(J_S)=0.05355 Re(1e4)=+0.000584 Re(1e8)=+0.000000 Re_uv=+0.000000 s_zero=nan unit0_err=1.03e-13 cross_err=0.00e+00
+    [Elastic unitarity 4<s<16, c0=53.25pi, J= 2] max_abs_err=1.36e-06 (max_Im=3.38e-04, rel=4.03e-03)
+    [Elastic unitarity 4<s<16, c0=53.25pi, J= 4] max_abs_err=1.27e-08 (max_Im=9.56e-07, rel=1.33e-02)
+    [Elastic unitarity 4<s<16, c0=53.25pi, J= 6] max_abs_err=1.20e-10 (max_Im=4.39e-09, rel=2.74e-02)
+    [Elastic unitarity 4<s<16, c0=53.25pi, J= 8] max_abs_err=1.18e-12 (max_Im=2.51e-11, rel=4.69e-02)
+    [Elastic unitarity 4<s<16, c0=53.25pi, J=10] max_abs_err=1.16e-14 (max_Im=1.62e-13, rel=7.16e-02)
+    [Heine sum c0=53.25pi, s= 25.30] el: LHS=4.64322e-01 RHS=4.63509e-01 (rel=1.75e-03) | inel: LHS=1.08797e-01 RHS=1.08797e-01 (rel=2.55e-16)
+    [Heine sum c0=53.25pi, s=222.10] el: LHS=1.60646e-02 RHS=1.60405e-02 (rel=1.50e-03) | inel: LHS=2.68068e-01 RHS=2.68068e-01 (rel=4.44e-09)
+  c0=54.00000pi res=1.33e-06 sigma_min(J_S)=0.04557 Re(1e4)=-0.010667 Re(1e8)=-0.011438 Re_uv=-0.012123 s_zero=1.101e+03 unit0_err=2.18e-14 cross_err=0.00e+00
+  c0=55.00000pi res=2.19e-06 sigma_min(J_S)=0.03632 Re(1e4)=-0.027378 Re(1e8)=-0.030715 Re_uv=-0.036139 s_zero=5.565e+02 unit0_err=2.34e-14 cross_err=0.00e+00
+  c0=56.00000pi res=2.36e-06 sigma_min(J_S)=0.02858 Re(1e4)=-0.046332 Re(1e8)=-0.056576 Re_uv=-0.077779 s_zero=3.850e+02 unit0_err=9.89e-14 cross_err=0.00e+00
+  c0=58.00000pi res=2.46e-06 sigma_min(J_S)=0.01664 Re(1e4)=-0.093048 Re(1e8)=-0.146622 Re_uv=-0.440448 s_zero=2.421e+02 unit0_err=6.01e-14 cross_err=0.00e+00
+  [PASS] IR Jacobian stays non-singular at c_0^max (sigma_min(J_S) = 0.05355 > 0).
+
+==============================================================================
+ALL VERIFICATION CHECKS PASSED (elapsed: 185.1s)
+==============================================================================
