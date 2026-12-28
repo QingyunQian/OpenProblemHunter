@@ -1,0 +1,47 @@
+--- p38.cc	2026-12-28 22:50:36.315520776 +0800
++++ p40.cc	2026-12-28 23:04:34.544978674 +0800
+@@ -47 +47 @@
+-int tag[MX]; constexpr int op=3;
++uint64_t stamp[MX],run; int tag[MX]; constexpr int op=3;
+@@ -100,2 +100,14 @@
+- if(!need)return true;
+- p=k0;int weight=0;
++ if(!need || need*10<=e*13)return true;
++ p=k0;int weight=0; if(run>~U(0)-4096)abort();run+=4096;
++ for(int i=0;i<p;i++){
++   int r=list[i];
++   uint64_t id=run+4*r;
++   FOR_BIT(avail[r],b){
++     auto [x,y]=other[r][b];
++     int a=marks[x]==seq,c=marks[y]==seq;
++     int w=((a&c) && tag[r]==1)?1:2;
++     if(a)stamp[x]=id+w;
++     if(c)stamp[y]=id+w;
++   }
++ }
++ static constexpr int val[7]={1000,60,30,20,15,12,10};
+@@ -108 +120 @@
+-   if(2*c>=d) continue;
++   if(12*c>=d) continue;
+@@ -111 +123 @@
+-    int h=0;
++    int h=0,w=stamp[k]&3;
+@@ -115,2 +127,4 @@
+-      int a=marks[u]==seq&&owner[u]!=r&&(!(op&2)||tag[owner[u]]),b=marks[v]==seq&&owner[v]!=r&&(!(op&2)||tag[owner[v]]); h=max(h,1+a+b-(a&&b&&owner[u]==owner[v]));
+-      if(h==3)break;
++      auto p=stamp[u],q=stamp[v];
++      int a=((p>=run)&((p>>2)!=(stamp[k]>>2)))*(p&3),b=((q>=run)&((q>>2)!=(stamp[k]>>2)))*(q&3);
++      h=max(h,w+((p>>2)==(q>>2)?max(a,b):a+b));
++      if(h==w+4)break;
+@@ -118 +132 @@
+-    cost+=h?6/h:10000;
++    cost+=w*val[h]; if(cost>=d)break;
+@@ -121 +135 @@
+-   if(!d)break;
++   if(d<=20)break;
+@@ -124 +138 @@
+-  if(weight>6*e)return false;
++  if(weight>60*e)return false;
+@@ -148 +162 @@
+- if(depth==8 && frontier++%nparts!=part)return;
++ if(depth==9 && frontier++%nparts!=part)return;
