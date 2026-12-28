@@ -18,6 +18,15 @@ The counterexample in Part II can be checked independently of the proof of measu
 5. One parabolic surface could be discarded as an analytic exception. The proper continuation in Section 7 keeps infinitely many prime periods in the same compact parameter range, with nonvanishing quartic coefficient. At each double-critical example there is only one parabolic cycle. This distinguishes the analytic components in the local finiteness argument.
 6. The example answers the proposed general uniformity claim negatively. It does not contradict uniform laminarity for the lower-dimensional cases in Theorem 3.20 of the survey.
 
+## Checks on the [open patches](patches.md)
+
+* At the initial cubic there is only one finite critical residue in the pushforward argument. The derivative in the constant term is already nonzero there. This suffices for all degrees by continuation outside discrete exceptions.
+* A disk at the inner repeller contains a nontrivial Julia continuum by nested degree-three pullbacks and limits of chains. The proof uses no assertion of path connectedness of the Julia set.
+* The two relevant sets in the plane are scalar multiples differing by the inverse of a nonreal multiplier. The torus degree controls a genuine planar lift because the target stays away from all boundary images and only finitely many lifts can contribute.
+* The scaled equation is regular uniformly in the continuum labels on the chosen parameter patch. The labels can depend on the parameter. For the implicit function argument fix the pair at one point, then approximate it by preimages of the two different repellers.
+* The transverse phase is common to the two landings. The spectator coefficients remain free, giving the full plaque dimension $`d-3`$. Distinct tangents in a two-variable section of the parabolic hypersurface suffice to distinguish the resulting full graphs.
+* The patches avoid critical collisions. The nonuniformity result does not force positive trace measure on analytic hypersurfaces.
+
 ## Contributor
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver

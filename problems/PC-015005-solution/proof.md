@@ -7,6 +7,8 @@ Let $`r=D-k`$. The two conclusions in the question have different answers.
 
 The distinction is that a representation may discard a null family of disks, while in a uniform lamination even limits through points of the support must be compatible.
 
+The [supplement](patches.md) strengthens Part II. It works in every polynomial degree at least four and shows that entire relatively open patches of the parabolic hypersurfaces fail the uniformity condition.
+
 ## Part I. The measured-disk conclusion
 
 ### 1. Two inputs and a local setup
