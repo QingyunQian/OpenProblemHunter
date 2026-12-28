@@ -4,6 +4,8 @@
 
 There is a distinction here from [Buzzard, Hruska and Ilyashenko, Theorem 1.5](https://www.math.purdue.edu/~buzzard/papers/ks29sep03.pdf#page=3). Their conclusion gives a continuous choice of intersections along a nearby path. The two choices below are consistent with such existence. The argument concerns the stated uniqueness property and makes no claim against the existence theorem.
 
+The [extension to all degrees](branches.md) produces a growing number of endpoint choices and full symmetric monodromy of the split intersections.
+
 ## 1. A scalar equation in a full coefficient neighborhood
 
 Let $`n\ge3`$, write $`h\in\mathbb C^{n-2}`$ and consider
