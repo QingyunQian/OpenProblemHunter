@@ -1,0 +1,3 @@
+Exact portraits, r <= h and r > h: 36864 182204
+Of these, eventual fixed points: 4088
+Fourier inversion entries, k = 2 through 36: 14910

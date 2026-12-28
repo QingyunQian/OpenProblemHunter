@@ -2,6 +2,8 @@
 
 The proposed convergence fails for general holomorphic families. We give a degree-nine polynomial example with $`k=2`$ and $`m(n)=1`$ for every $`n\ge2`$. All intersections are proper. Along a subsequence the normalized masses on one compact set tend to infinity, even counting just distinct points. The parameter surface is analytic and is not assumed algebraic.
 
+The [extension](schedules.md) gives simple transverse intersections, exact preperiods and periods, and arbitrary growth rates for all numbers of marked points. A single holomorphic family handles a prescribed countable list of schedules having positive earlier time infinitely often.
+
 ## 1. Four inverse branches and two independent critical values
 
 For a sufficiently large positive **fixed** number $`M`$ take
