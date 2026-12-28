@@ -1,0 +1,117 @@
+========================================================================================
+PC-004676 VERIFICATION SUITE: Mean chameleon field for dilute disordered distributions
+========================================================================================
+
+[SUITE 1] Exact Mathematical & Spectral Constants
+  Simple-cubic Madelung constant xi_SC = 2.837297469481 (ref 2.837297479485) [PASS]
+  Wigner-Seitz sphere constant  xi_WS = 2.901585517230 (r_WS = 0.6203504909) [PASS]
+  Epstein zeta Z_4 = 16.532315959762, Z_4/(2*pi)^4 = 0.0106075289 [PASS]
+  I_self(kap=0.05, R=0.1): quad=4.94808794e-06, asymp=4.94801350e-06 (rel err 1.50e-05) [PASS]
+
+[SUITE 2] Periodic Cubic-Lattice Benchmarks (arXiv:2505.03909: R=0.01, 0.1, 0.3, n=1)
+  -- 1D Wigner-Seitz vs EM vs Uzan-Levy (R = 0.01) --
+    lam2=1e -2 | 1D-WS=     1.00000 (res=7.0e-06) | EM=     1.00000 ( +0.00%) | UL=     0.01897 (-98.10%)
+    lam2=1e -4 | 1D-WS=     1.00000 (res=4.2e-08) | EM=     1.00000 ( +0.00%) | UL=     0.08803 (-91.20%)
+    lam2=1e -6 | 1D-WS=     1.00000 (res=3.2e-09) | EM=     1.00000 ( +0.00%) | UL=     0.40861 (-59.14%)
+    lam2=1e -8 | 1D-WS=     1.91281 (res=1.4e-10) | EM=     1.91204 ( -0.04%) | UL=     1.89658 ( -0.85%)
+    lam2=1e-10 | 1D-WS=     8.72700 (res=1.2e-11) | EM=     8.72544 ( -0.02%) | UL=     8.80316 ( +0.87%)
+    lam2=1e-14 | 1D-WS=   187.87249 (res=3.1e-12) | EM=   187.82824 ( -0.02%) | UL=   189.65833 ( +0.95%)
+  -- 1D Wigner-Seitz vs EM vs Uzan-Levy (R = 0.1) --
+    lam2=1e -2 | 1D-WS=     1.00001 (res=2.6e-09) | EM=     1.00001 ( +0.00%) | UL=     0.27710 (-72.29%)
+    lam2=1e -4 | 1D-WS=     1.27762 (res=7.6e-11) | EM=     1.24670 ( -2.42%) | UL=     1.28519 ( +0.59%)
+    lam2=1e -6 | 1D-WS=     5.43945 (res=1.2e-11) | EM=     5.34318 ( -1.77%) | UL=     5.96435 ( +9.65%)
+    lam2=1e -8 | 1D-WS=    25.09359 (res=8.9e-12) | EM=    24.65269 ( -1.76%) | UL=    27.68309 (+10.32%)
+    lam2=1e-10 | 1D-WS=   116.41261 (res=5.0e-12) | EM=   114.33201 ( -1.79%) | UL=   128.49255 (+10.38%)
+    lam2=1e-14 | 1D-WS=  2508.16117 (res=1.3e-12) | EM=  2462.73500 ( -1.81%) | UL=  2768.28250 (+10.37%)
+  -- 1D Wigner-Seitz vs EM vs Uzan-Levy (R = 0.3) --
+    lam2=1e -2 | 1D-WS=     1.04150 (res=1.4e-10) | EM=     1.01901 ( -2.16%) | UL=     0.89268 (-14.29%)
+    lam2=1e -4 | 1D-WS=     2.93400 (res=2.5e-11) | EM=     2.76980 ( -5.60%) | UL=     4.00493 (+36.50%)
+    lam2=1e -6 | 1D-WS=    12.77657 (res=1.1e-11) | EM=    12.03657 ( -5.79%) | UL=    18.45072 (+44.41%)
+    lam2=1e -8 | 1D-WS=    58.84639 (res=5.7e-12) | EM=    55.25111 ( -6.11%) | UL=    85.50214 (+45.30%)
+    lam2=1e-10 | 1D-WS=   272.86533 (res=5.6e-12) | EM=   255.88452 ( -6.22%) | UL=   396.72728 (+45.39%)
+    lam2=1e-14 | 1D-WS=  5878.19539 (res=2.5e-12) | EM=  5509.72180 ( -6.27%) | UL=  8546.44875 (+45.39%)
+
+Launching 56 independent 3D nonlinear periodic PDE solves across 32 workers...
+Completed all 56 3D PDE solves in 222.50s.
+
+[SUITE 2b] 3D Periodic Cubic-Lattice Grid Convergence (N=1, R=0.08, n=1)
+  Conv_N1_R0.08_1e-6_M32   | LB=  4.0475 <= PDE=  4.1791 <= UB=  8.0638 | EM=  4.2451 (+1.58%) | res=7.2e-17 | cons=0.0e+00
+  Conv_N1_R0.08_1e-6_M48   | LB=  4.0475 <= PDE=  4.2477 <= UB=  8.0638 | EM=  4.2451 (-0.06%) | res=8.1e-16 | cons=5.7e-15
+  Conv_N1_R0.08_1e-6_M64   | LB=  4.0475 <= PDE=  4.2849 <= UB=  8.0638 | EM=  4.2451 (-0.93%) | res=2.9e-16 | cons=6.1e-16
+  Conv_N1_R0.08_1e-6_M96   | LB=  4.0475 <= PDE=  4.2831 <= UB=  8.0638 | EM=  4.2451 (-0.89%) | res=6.5e-16 | cons=6.1e-16
+  Conv_N1_R0.08_1e-8_M32   | LB= 18.7217 <= PDE= 19.1375 <= UB= 37.5011 | EM= 19.5685 (+2.25%) | res=6.5e-15 | cons=4.5e-13
+  Conv_N1_R0.08_1e-8_M48   | LB= 18.7217 <= PDE= 19.2825 <= UB= 37.5011 | EM= 19.5685 (+1.48%) | res=9.2e-15 | cons=1.4e-13
+  Conv_N1_R0.08_1e-8_M64   | LB= 18.7217 <= PDE= 19.6127 <= UB= 37.5011 | EM= 19.5685 (-0.23%) | res=9.8e-17 | cons=6.1e-16
+  Conv_N1_R0.08_1e-8_M96   | LB= 18.7217 <= PDE= 19.5987 <= UB= 37.5011 | EM= 19.5685 (-0.15%) | res=9.5e-15 | cons=4.7e-14
+  Grid convergence M=64->96: 0.041% (1e-6), 0.072% (1e-8) [PASS]
+
+[SUITE 2c] 3D Periodic Cubic-Lattice Screening Sweep (N=1, R=0.1, M=64, n=1)
+  Sweep_N1_R0.1_1e0  | LB=   1.0000 <= PDE=   1.0000 <= UB=   1.0003 | EM=   1.0000 (-0.00%) | UL=   0.0599 | res=4.2e-11
+  Sweep_N1_R0.1_1e-2 | LB=   1.0000 <= PDE=   1.0000 <= UB=   1.0257 | EM=   1.0000 (-0.00%) | UL=   0.2771 | res=4.2e-13
+  Sweep_N1_R0.1_1e-3 | LB=   1.0000 <= PDE=   1.0009 <= UB=   1.2207 | EM=   1.0007 (-0.02%) | UL=   0.5967 | res=4.2e-14
+  Sweep_N1_R0.1_1e-4 | LB=   1.1070 <= PDE=   1.2803 <= UB=   2.1879 | EM=   1.2467 (-2.63%) | UL=   1.2852 | res=5.7e-15
+  Sweep_N1_R0.1_1e-5 | LB=   2.3546 <= PDE=   2.5695 <= UB=   4.7120 | EM=   2.5181 (-2.00%) | UL=   2.7686 | res=1.2e-15
+  Sweep_N1_R0.1_1e-6 | LB=   5.0427 <= PDE=   5.3968 <= UB=  10.1945 | EM=   5.3432 (-0.99%) | UL=   5.9644 | res=2.7e-16
+  Sweep_N1_R0.1_1e-8 | LB=  23.3120 <= PDE=  24.6800 <= UB=  47.6753 | EM=  24.6527 (-0.11%) | UL=  27.6831 | res=2.6e-13
+  Sweep_N1_R0.1_1e-10 | LB= 108.1105 <= PDE= 114.2952 <= UB= 221.2657 | EM= 114.3320 (+0.03%) | UL= 128.4925 | res=7.1e-18
+
+[SUITE 3] Unscreened S(k) Theory & Parametric Disorder Amplification (N=64, L=4, R=0.15, M=64)
+  Unscr_k0.25_Cubic64    | PDE-1= 7.875e-06 | Sk-1= 8.001e-06 ( +1.6%) | EM-1= 7.763e-06 | UB-1=1.753e-02 | res=9.8e-14
+  Unscr_k0.25_RSA64      | PDE-1= 5.095e-05 | Sk-1= 5.057e-05 ( -0.7%) | EM-1= 4.905e-05 | UB-1=3.148e-02 | res=9.6e-14
+  Unscr_k0.25_Dimers64   | PDE-1= 9.330e-05 | Sk-1= 9.201e-05 ( -1.4%) | EM-1= 8.920e-05 | UB-1=4.058e-02 | res=9.6e-14
+  Unscr_k0.45_Cubic64    | PDE-1= 8.433e-05 | Sk-1= 8.355e-05 ( -0.9%) | EM-1= 8.083e-05 | UB-1=5.491e-02 | res=3.0e-14
+  Unscr_k0.45_RSA64      | PDE-1= 5.080e-04 | Sk-1= 4.967e-04 ( -2.2%) | EM-1= 4.794e-04 | UB-1=9.977e-02 | res=3.0e-14
+  Unscr_k0.45_Dimers64   | PDE-1= 9.281e-04 | Sk-1= 8.964e-04 ( -3.4%) | EM-1= 8.630e-04 | UB-1=1.303e-01 | res=2.9e-14
+  Unscr_k0.75_Cubic64    | PDE-1= 6.874e-04 | Sk-1= 6.360e-04 ( -7.5%) | EM-1= 6.097e-04 | UB-1=1.414e-01 | res=1.1e-14
+  Unscr_k0.75_RSA64      | PDE-1= 3.504e-03 | Sk-1= 3.294e-03 ( -6.0%) | EM-1= 3.127e-03 | UB-1=2.632e-01 | res=1.1e-14
+  Unscr_k0.75_Dimers64   | PDE-1= 6.364e-03 | Sk-1= 5.834e-03 ( -8.3%) | EM-1= 5.484e-03 | UB-1=3.536e-01 | res=1.4e-14
+  Amplification at kappa=0.25: RSA/Cubic = 6.47x, Dimers/Cubic = 11.85x, Dimers/RSA = 1.83x [PASS]
+
+[SUITE 4a] Multi-Particle N=8 Geometries at M=96 (R=0.08, L=2, n=1)
+  N8_Cubic_1e-3      | LB=  1.0000 <= PDE=  1.0001 <= UB=  1.1151 | EM=  1.0001 (-0.00%) | Qbar=9.97e-01 | res=4.1e-14
+  N8_RSA_1e-3        | LB=  1.0000 <= PDE=  1.0003 <= UB=  1.1247 | EM=  1.0002 (-0.00%) | Qbar=9.97e-01 | res=4.0e-14
+  N8_Dimers_1e-3     | LB=  1.0000 <= PDE=  1.0003 <= UB=  1.1533 | EM=  1.0002 (-0.00%) | Qbar=9.97e-01 | res=4.1e-14
+  N8_Cluster8_1e-3   | LB=  1.0000 <= PDE=  1.0020 <= UB=  1.3152 | EM=  1.0015 (-0.04%) | Qbar=9.96e-01 | res=4.0e-14
+  N8_Cubic_1e-4      | LB=  1.0000 <= PDE=  1.0622 <= UB=  1.7508 | EM=  1.0407 (-2.02%) | Qbar=9.20e-01 | res=4.1e-15
+  N8_RSA_1e-4        | LB=  1.0000 <= PDE=  1.0806 <= UB=  1.8147 | EM=  1.0534 (-2.51%) | Qbar=8.98e-01 | res=4.1e-15
+  N8_Dimers_1e-4     | LB=  1.0000 <= PDE=  1.1327 <= UB=  2.2852 | EM=  1.1051 (-2.44%) | Qbar=8.15e-01 | res=4.1e-15
+  N8_Cluster8_1e-4   | LB=  1.2048 <= PDE=  1.4230 <= UB=  4.1517 | EM=  1.4047 (-1.29%) | Qbar=5.04e-01 | res=5.4e-15
+  N8_Cubic_1e-6      | LB=  4.0481 <= PDE=  4.2477 <= UB=  8.0638 | EM=  4.2451 (-0.06%) | Qbar=5.51e-02 | res=8.1e-16
+  N8_RSA_1e-6        | LB=  3.8248 <= PDE=  4.3832 <= UB=  8.4105 | EM=  4.3457 (-0.86%) | Qbar=5.26e-02 | res=1.7e-16
+  N8_Dimers_1e-6     | LB=  4.3083 <= PDE=  4.7176 <= UB= 10.0884 | EM=  4.7407 (+0.49%) | Qbar=4.42e-02 | res=1.4e-14
+  N8_Cluster8_1e-6   | LB=  5.5234 <= PDE=  6.2344 <= UB= 16.7267 | EM=  6.3726 (+2.22%) | Qbar=2.45e-02 | res=3.3e-16
+  N8_Cubic_1e-8      | LB= 18.7246 <= PDE= 19.2825 <= UB= 37.5011 | EM= 19.5685 (+1.48%) | Qbar=2.59e-03 | res=9.0e-15
+  N8_RSA_1e-8        | LB= 17.6768 <= PDE= 19.9955 <= UB= 39.0255 | EM= 20.0403 (+0.22%) | Qbar=2.47e-03 | res=1.4e-16
+  N8_Dimers_1e-8     | LB= 19.9312 <= PDE= 21.4776 <= UB= 47.6052 | EM= 21.8966 (+1.95%) | Qbar=2.07e-03 | res=2.3e-16
+  N8_Cluster8_1e-8   | LB= 25.5692 <= PDE= 28.6738 <= UB= 82.2594 | EM= 29.5055 (+2.90%) | Qbar=1.14e-03 | res=1.2e-17
+  Strict geometric ordering Cubic < RSA < Dimers < Cluster8 verified across transition & screened regimes [PASS]
+
+[SUITE 4b] Exponent Universality Check: n=2 (N=8, R=0.08, L=2, M=64)
+  n2_N8_Cubic_1e-4     | LB=  1.1802 <= PDE=  1.3062 <= UB=  2.1220 | EM=  1.2725 (-2.58%) | res=5.1e-14
+  n2_N8_RSA_1e-4       | LB=  1.1104 <= PDE=  1.3264 <= UB=  2.1906 | EM=  1.2895 (-2.78%) | res=8.1e-16
+  n2_N8_Dimers_1e-4    | LB=  1.2328 <= PDE=  1.3915 <= UB=  2.6801 | EM=  1.3619 (-2.13%) | res=8.8e-16
+  n2_N8_Cubic_1e-6     | LB=  3.6434 <= PDE=  3.8160 <= UB=  6.7509 | EM=  3.8251 (+0.24%) | res=2.3e-17
+  n2_N8_RSA_1e-6       | LB=  3.4018 <= PDE=  3.9356 <= UB=  6.9524 | EM=  3.8865 (-1.25%) | res=3.5e-14
+  n2_N8_Dimers_1e-6    | LB=  3.8078 <= PDE=  4.1370 <= UB=  7.9283 | EM=  4.1549 (+0.43%) | res=2.8e-17
+
+[SUITE 5] Statistical Disordered Ensemble (N=27, L=3, R=0.10, lam2=1e-6, M=64)
+  Ens27_Cubic    | LB=5.0440 <= PDE=5.2543 <= UB=10.1945 | EM=5.3432 (+1.69%)
+  Ens27_RSA_0    | LB=4.3584 <= PDE=5.6362 <= UB=11.4639 | EM=5.6277 (-0.15%) | res=7.0e-14
+  Ens27_RSA_1    | LB=4.4857 <= PDE=5.5372 <= UB=11.1546 | EM=5.5492 (+0.22%) | res=2.1e-16
+  Ens27_RSA_2    | LB=4.3992 <= PDE=5.6785 <= UB=11.3895 | EM=5.6455 (-0.58%) | res=5.0e-14
+  Ens27_RSA_3    | LB=4.5053 <= PDE=5.5671 <= UB=11.7255 | EM=5.5838 (+0.30%) | res=3.7e-16
+  Ens27_RSA_4    | LB=4.3221 <= PDE=5.6786 <= UB=12.1278 | EM=5.6503 (-0.50%) | res=3.1e-14
+  Ens27_RSA_5    | LB=4.4823 <= PDE=5.5421 <= UB=11.1763 | EM=5.5610 (+0.34%) | res=3.1e-17
+  Ens27_RSA_6    | LB=4.5234 <= PDE=5.6517 <= UB=11.3306 | EM=5.6303 (-0.38%) | res=2.6e-15
+  Ens27_RSA_7    | LB=4.4675 <= PDE=5.5850 <= UB=11.5110 | EM=5.5929 (+0.14%) | res=8.0e-16
+  RSA Ensemble PDE mean = 5.6096 +/- 0.0550 (ratio vs Cubic = 1.0676)
+  RSA Ensemble EM  mean = 5.6051 +/- 0.0362 | Pearson r(PDE, EM) = 0.99111
+  Closed-form g_2(r)/S(k) statistical closure = 5.6315 (err vs PDE mean = +0.39%) [PASS]
+
+[SUITE 6] Large-Void Subsolution Bound (Theorem 2b) on Cluster8 (N=8, L=2, R=0.08)
+  lam2=1e-6 | r_void=1.4635 | phi_max_LB=   71.27 <= phi_max_PDE=  147.05 | delta_void_LB= 2.1831 <= PDE= 6.2344 [PASS]
+  lam2=1e-8 | r_void=1.4635 | phi_max_LB=  329.60 <= phi_max_PDE=  677.70 | delta_void_LB=10.0378 <= PDE=28.6738 [PASS]
+
+========================================================================================
+ALL 6 VERIFICATION SUITES PASSED! (56 3D PDE solves, max res=4.23e-11, max cons_err=7.67e-12, wall=223.4s)
+========================================================================================
