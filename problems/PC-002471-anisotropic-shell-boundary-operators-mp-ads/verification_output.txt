@@ -1,0 +1,74 @@
+=========================================================================
+  PC-002471 COMPLETE INDEPENDENT VERIFICATION SUITE (D = 5, 7, 9 & GEN N)
+=========================================================================
+
+=== BLOCK 1: Raw Equal-Spin Myers-Perry-AdS Einstein Equations & Thermodynamics ===
+  [PASS] D=5 (N=1) exact symbolic R_MN + 4 g_MN = 0 | nonzero_components=0
+  [PASS] D=5 (N=1) numerical raw R_MN + (D-1) g_MN = 0 | max_err=2.252e-14
+  [PASS] D=7 (N=2) numerical raw R_MN + (D-1) g_MN = 0 | max_err=3.704e-14
+  [PASS] D=9 (N=3) numerical raw R_MN + (D-1) g_MN = 0 | max_err=3.945e-14
+  [PASS] D=5 (N=1) First Law & Euclidean free-energy identity | |dE/dS-T|=1.48e-10, |dS/dJ+Om/T|=1.27e-10, |F-F_act|=1.46e-16
+  [PASS] D=7 (N=2) First Law & Euclidean free-energy identity | |dE/dS-T|=6.20e-11, |dS/dJ+Om/T|=2.50e-10, |F-F_act|=8.74e-16
+  [PASS] D=9 (N=3) First Law & Euclidean free-energy identity | |dE/dS-T|=3.82e-11, |dS/dJ+Om/T|=8.64e-11, |F-F_act|=5.30e-15
+
+=== BLOCK 2: Raw Euclidean Extrinsic Curvature & General-N Israel Junction Conditions ===
+  [PASS] D=5 raw K_TT = kap * beta_E' / (f*g)
+  [PASS] D=5 raw K_Tpsi = i*kap*h^2*Om'/(2*f*g) => [K_Tpsi]=0 under Z_2
+  [PASS] D=5 raw K_psipsi / h^2 = kap * B * h'/h
+  [PASS] D=5 raw K_thth / (r^2/4) = kap * B / r
+  [PASS] D=5 Hopf bundle off-diagonal consistency K_psiph = A_ph K_psipsi, K_Tph = A_ph K_Tpsi
+  [PASS] General-N covariant stress conservation nabla_a S^{ab} = 0
+  [PASS] General-N universal anisotropy law (P_perp - P_psi)/sigma = (N+1)(s-1)/((N+1)+Ns)
+  [PASS] Exact match to PC-2471 / arXiv:2401.08775 P_psi=0 formulas and M(R) = m + 2N/(2N+1) m M a^2 / R^{2N+2} | Ppsi_0=0, M_PC=0
+
+=== BLOCK 3: Exact Variational PDE Classification & Energy-Condition Bounds ===
+  [PASS] General variational PDE solution M(R,h) satisfies Israel anisotropy identically
+  [PASS] Power-law EoS P_psi/sigma = w - 2N/(2N+1) A(s) and P_perp/sigma = w + 1/(2N+1) A(s)
+  [PASS] Conformal w = 1/(2N+1) simplifies to exact binomial ((N+1)/h + N h / R^2)/(2N+1)
+  [PASS] Conformal shell M_{-1} is strictly traceless (S^a_a=0) and satisfies WEC/NEC/SEC/DEC for all s>=1, N>=1 | trace=0, (sig+P_psi)/sig=2*(N + 1)/(N*s + N + 1)
+  [PASS] D=5 (N=1) global DEC window w_iso in [1/3, 1/3] | unique=True
+  [PASS] D=7 (N=2) global DEC window w_iso in [1/5, 7/10] | unique=False
+  [PASS] D=9 (N=3) global DEC window w_iso in [1/7, 17/21] | unique=False
+
+=== BLOCK 4: Sharp No-Go Theorem for Free-Particle / Vlasov Shells ===
+  [PASS] Leading WKB Proca stress tensor cancels polarization exactly (reduces to dust)
+  [PASS] Exact quadratic reparametrization g(t) = (2+h)(1-2Nh)/(2(2N+1))
+  [PASS] Strict concavity g''(h) = -2N/(2N+1) < 0 and Jensen bound g(0) = 1/(2N+1)
+  [PASS] D=5 (N=1) 500 random Vlasov gases obey slope <= 1/(2N+1) < (N+1)/(2N+1) and A_kin <= 1/(2N) | max_slope=0.324732 <= 0.333333 < Israel=0.666667, max_A=0.351683 <= 0.500000
+  [PASS] D=7 (N=2) 500 random Vlasov gases obey slope <= 1/(2N+1) < (N+1)/(2N+1) and A_kin <= 1/(2N) | max_slope=0.195550 <= 0.200000 < Israel=0.600000, max_A=0.186954 <= 0.250000
+  [PASS] D=9 (N=3) 500 random Vlasov gases obey slope <= 1/(2N+1) < (N+1)/(2N+1) and A_kin <= 1/(2N) | max_slope=0.141369 <= 0.142857 < Israel=0.571429, max_A=0.127939 <= 0.166667
+
+=== BLOCK 5: Construction A1 — Two-Derivative Conformal N-Form Gauge Interface (Odd N) ===
+  [PASS] D=5 (N=1) Maxwell EOM reduces identically to d/dT((R^2/h) al') + (4h/R^2) al = 0
+  [PASS] D=5 (N=1) exact covariant Maxwell stress tensor S_ab = sigma*(u_a u_b - h^2 eta_a eta_b + R^2 hat_g_ab)
+  [PASS] D=5 (N=1) exact zero-oscillation invariant d/dT(M_Max / (h/R^2)) = 0 on-shell
+  [PASS] D=5 (N=1) Euclidean continuation cosh^2 - sinh^2 = 1 gives constant R^4 sigma_E = 2 al0^2
+  [PASS] Odd N=1 (D=5): kappa_N = N+1 = 2 and integer ratio n_1*ell/n_flux = 4 | norm_elec=1, norm_mag=4, kappa_N=2
+  [PASS] Odd N=3 (D=9): kappa_N = N+1 = 4 and integer ratio n_1*ell/n_flux = 16/3 | norm_elec=3, norm_mag=48, kappa_N=4
+  [PASS] Odd N=5 (D=13): kappa_N = N+1 = 6 and integer ratio n_1*ell/n_flux = 36/5 | norm_elec=40, norm_mag=1440, kappa_N=6
+  [PASS] D=9 (N=3) full 8D 4-form tensor F_4 = d(alpha eta ^ omega_FS) stress tensor T^T_T=-sig, T^psi_psi=-sig, T^i_j=+(1/3)sig | max_tensor_err=1.041e-17, sig=0.066024
+
+=== BLOCK 6: Construction A2 — Conformal SU(N+1) Harmonic-Map Sigma Model (All N=1,2,3) ===
+  [PASS] D=5 (N=1) exact symbolic U_AB harmonic-map EOM, d_psi U = 0, I_2 = 2/R^2
+  [PASS] D=5 (N=1) CP^1 harmonic-map sigma model: I_2=2N/R^2, tangent EL=0, exact T_ab | err_I2=6.15e-19, err_EL=1.34e-15, err_T=6.20e-18
+  [PASS] D=7 (N=2) CP^2 harmonic-map sigma model: I_2=2N/R^2, tangent EL=0, exact T_ab | err_I2=1.06e-18, err_EL=3.64e-15, err_T=2.42e-17
+  [PASS] D=9 (N=3) CP^3 harmonic-map sigma model: I_2=2N/R^2, tangent EL=0, exact T_ab | err_I2=1.28e-18, err_EL=1.21e-14, err_T=9.98e-17
+
+=== BLOCK 7: Construction B (Pullback Fluids) & Construction C (Local Spinning Primaries) ===
+  [PASS] Construction B1: massive dust-limit universal pullback fluid L_0 matches Israel anisotropy & P_psi + 2N P_perp = 0
+  [PASS] Construction B2: exact P_psi=0 pullback fluid L_{P_psi=0} reproduces PC-2471 (sigma, P_psi=0, Delta P)
+  [PASS] D=5 (N=1) Construction C (3 local spinning primaries): exact match through O(R^{-4}), positive n_j | W_sol=['8/3', '-8/3'], O(R^{-6})_res=-3*q/2
+  [PASS] D=7 (N=2) Construction C (4 local spinning primaries): exact match through O(R^{-6}), positive n_j | W_sol=['8/5', '-16/5', '8/5'], O(R^{-8})_res=q*(-4*q - 15)/5
+  [PASS] D=9 (N=3) Construction C (5 local spinning primaries): exact match through O(R^{-8}), positive n_j | W_sol=['64/105', '-64/35', '64/35', '-64/105'], O(R^{-10})_res=q*(-128*q - 525)/105
+
+=== BLOCK 8: Rotating PEGS Microstate Geometry, Action Identities & Heavy-Shell Universality ===
+  [PASS] D=5 (N=1) finite-R_* rotating PEGS saddle identities df_rot/dE|_J=2*Dtau, df_rot/dJ|_E=-2*Dtheta | R_*=2.8004>r_+=1.1587, rel_err_E=3.40e-06, rel_err_J=7.92e-05
+  [PASS] D=7 (N=2) finite-R_* rotating PEGS saddle identities df_rot/dE|_J=2*Dtau, df_rot/dJ|_E=-2*Dtheta | R_*=1.6758>r_+=1.0907, rel_err_E=3.01e-07, rel_err_J=2.84e-06
+  [PASS] D=9 (N=3) finite-R_* rotating PEGS saddle identities df_rot/dE|_J=2*Dtau, df_rot/dJ|_E=-2*Dtheta | R_*=1.3983>r_+=1.0632, rel_err_E=1.71e-07, rel_err_J=1.50e-07
+  [PASS] D=5 (N=1) heavy-shell asymptotics (R_*, Delta_tau, tau_c(inf), I_in) & (M,a)-independence | R_*=120.69, rel_I_in=1.07e-05, (M,a)_indep=1.32e-10
+  [PASS] D=7 (N=2) heavy-shell asymptotics (R_*, Delta_tau, tau_c(inf), I_in) & (M,a)-independence | R_*=65.78, rel_I_in=3.79e-05, (M,a)_indep=8.13e-13
+  [PASS] D=9 (N=3) heavy-shell asymptotics (R_*, Delta_tau, tau_c(inf), I_in) & (M,a)-independence | R_*=52.22, rel_I_in=6.11e-05, (M,a)_indep=1.06e-13
+
+=========================================================================
+  SUMMARY: 51 PASSED, 0 FAILED
+=========================================================================
