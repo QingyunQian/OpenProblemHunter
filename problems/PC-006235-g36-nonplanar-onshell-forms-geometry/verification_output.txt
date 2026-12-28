@@ -1,0 +1,128 @@
+PC-6235 INDEPENDENT EXACT VERIFICATION SUITE (ALL 24 G(3,6) TOP FORMS)
+==============================================================================
+SUITE 1: Exact GL(3) & Column-Scale Torus Weight Invariance (All 24 Forms)
+==============================================================================
+  [PASS] All 24 forms have exact column-scale torus weight (-3,-3,-3,-3,-3,-3).
+  [PASS] All 24 forms have exact GL(3) determinant weight -6 and sign-flip weight -1.
+  [PASS] Exact 5D torus x 4D Conf_6(RP^2) Jacobian verified: det(J_tor) = -t5**2*t6**2/(t1**4*t2**4*t3**4).
+
+==============================================================================
+SUITE 2: Exact Canonical Pushforward & Map Degrees deg(Phi_k) (All 24 Forms)
+==============================================================================
+  Form  1: f8= 6, deg(Phi_k)=1, pushforward_ratio=+1 [rational]
+  Form  2: f8= 7, deg(Phi_k)=1, pushforward_ratio=-1 [rational]
+  Form  3: f8= 8, deg(Phi_k)=1, pushforward_ratio=-1 [rational]
+  Form  4: f8= 8, deg(Phi_k)=1, pushforward_ratio=-1 [rational]
+  Form  5: f8= 9, deg(Phi_k)=1, pushforward_ratio=-1 [rational]
+  Form  6: f8= 9, deg(Phi_k)=1, pushforward_ratio=-1 [rational]
+  Form  7: f8= 8, deg(Phi_k)=1, pushforward_ratio=-1 [rational]
+  Form  8: f8=10, deg(Phi_k)=1, pushforward_ratio=-1 [rational]
+  Form  9: f8= 6, deg(Phi_k)=1, pushforward_ratio=+1 [rational]
+  Form 10: f8= 7, deg(Phi_k)=1, pushforward_ratio=-1 [rational]
+  Form 11: f8= 7, deg(Phi_k)=1, pushforward_ratio=+1 [rational]
+  Form 12: f8= 8, deg(Phi_k)=1, pushforward_ratio=-1 [rational]
+  Form 13: f8= 9, deg(Phi_k)=1, pushforward_ratio=-1 [rational]
+  Form 14: f8= 7, deg(Phi_k)=1, pushforward_ratio=+1 [rational]
+  Form 15: f8= 7, deg(Phi_k)=1, pushforward_ratio=-1 [rational]
+  Form 16: f8= 5, deg(Phi_k)=1, pushforward_ratio=-1 [rational]
+  Form 17: f8= 6, deg(Phi_k)=1, pushforward_ratio=-1 [rational]
+  Form 18: f8= 7, deg(Phi_k)=1, pushforward_ratio=+1 [rational]
+  Form 19: f8= 8, deg(Phi_k)=1, pushforward_ratio=+1 [rational]
+  Form 20: f8= 3, deg(Phi_k)=2, pushforward_ratio=-1 [algebraic (-Delta)]
+  Form 21: f8= 6, deg(Phi_k)=2, pushforward_ratio=-1 [algebraic (-Delta)]
+  Form 22: f8= 9, deg(Phi_k)=2, pushforward_ratio=+1 [algebraic (-Delta)]
+  Form 23: f8=12, deg(Phi_k)=1, pushforward_ratio=-1 [rational]
+  Form 24: f8= 6, deg(Phi_k)=2, pushforward_ratio=-1 [algebraic (+Delta)]
+  C16_mut: deg=1, pushforward_ratio=+1 [PASS]
+  C24_sym: deg=2, pushforward_ratio=+1 [PASS]
+  [PASS] Exact degree dichotomy: 20 birational (deg=1) forms [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 23]; 4 double-cover (deg=2) forms [20, 21, 22, 24].
+
+==============================================================================
+SUITE 3: All 20 Rational Forms — Inequalities, Witnesses, 154 Facets, 0 Nulls
+==============================================================================
+  Form  1 (+++++++++)          : witness=OK, phys_facets= 6/ 6 (dim=8), extra_null_hits=0/20000
+  Form  2 (++++++-++)          : witness=OK, phys_facets= 7/ 7 (dim=8), extra_null_hits=0/20000
+  Form  3 (++++++-++)          : witness=OK, phys_facets= 8/ 8 (dim=8), extra_null_hits=0/15000
+  Form  4 (+++++++++)          : witness=OK, phys_facets= 8/ 8 (dim=8), extra_null_hits=0/15000
+  Form  5 (++++++++-)          : witness=OK, phys_facets= 9/ 9 (dim=8), extra_null_hits=0/5000
+  Form  6 (++++++-++)          : witness=OK, phys_facets= 9/ 9 (dim=8), extra_null_hits=0/15000
+  Form  7 (++++++-++)          : witness=OK, phys_facets= 8/ 8 (dim=8), extra_null_hits=0/15000
+  Form  8 (++++++-++)          : witness=OK, phys_facets=10/10 (dim=8), extra_null_hits=0/10000
+  Form  9 (++++++---)          : witness=OK, phys_facets= 6/ 6 (dim=8), extra_null_hits=0/20000
+  Form 10 (++++++-++)          : witness=OK, phys_facets= 7/ 7 (dim=8), extra_null_hits=0/20000
+  Form 11 (++++++--+)          : witness=OK, phys_facets= 7/ 7 (dim=8), extra_null_hits=0/20000
+  Form 12 (+++++-+++)          : witness=OK, phys_facets= 8/ 8 (dim=8), extra_null_hits=0/15000
+  Form 13 (++++++-++)          : witness=OK, phys_facets= 9/ 9 (dim=8), extra_null_hits=0/10000
+  Form 14 (++++++--+)          : witness=OK, phys_facets= 7/ 7 (dim=8), extra_null_hits=0/15000
+  Form 15 (++++++--+)          : witness=OK, phys_facets= 7/ 7 (dim=8), extra_null_hits=0/20000
+  Form 16 (++++++--+) [C16_mut]: witness=OK, phys_facets= 5/ 5 (dim=8), extra_null_hits=0/25000
+  Form 17 (++++++--+)          : witness=OK, phys_facets= 6/ 6 (dim=8), extra_null_hits=0/25000
+  Form 18 (++++++-++)          : witness=OK, phys_facets= 7/ 7 (dim=8), extra_null_hits=0/20000
+  Form 19 (++-++++++)          : witness=OK, phys_facets= 8/ 8 (dim=8), extra_null_hits=0/15000
+  Form 23 (+++++++++)          : witness=OK, phys_facets=12/12 (dim=8), extra_null_hits=0/0
+  [PASS] All 20 rational forms verified: 154/154 physical facets (dim=8), 0 codim-1 null facets.
+
+==============================================================================
+SUITE 4: 372 Chambers of Conf_6(RP^2), Tilings of Forms 1-8 & 23, Planar Span
+==============================================================================
+  [PASS] All 372 chambers of Conf_6^circ(RP^2) classified: {'TII': 120, 'TI': 180, 'T0': 60, 'TIII': 12}.
+  [PASS] Exact planar Type-0 signed unions verified for Omega_7 (2 terms), Omega_8 (4 terms), Omega_23 (8 terms).
+  [PASS] Omega_2, Omega_3, Omega_4, Omega_5, Omega_6 strictly outside 60D planar span.
+  Form  1:  1 chambers {'T0': 1}, strongly_conn=True, ext_facets=6/6, sum/Omega=+1
+  Form  2:  4 chambers {'T0': 1, 'TI': 2, 'TII': 1}, strongly_conn=True, ext_facets=7/7, sum/Omega=-1
+  Form  3: 11 chambers {'TI': 6, 'TII': 3, 'T0': 2}, strongly_conn=True, ext_facets=8/8, sum/Omega=+1
+  Form  4:  9 chambers {'TII': 4, 'TIII': 1, 'TI': 3, 'T0': 1}, strongly_conn=True, ext_facets=8/8, sum/Omega=+1
+  Form  5: 22 chambers {'TII': 6, 'TI': 12, 'T0': 4}, strongly_conn=True, ext_facets=9/9, sum/Omega=+1 (vs 120 chambers + 1 null facet on naive +++++++++)
+  Form  6: 16 chambers {'TI': 7, 'TII': 6, 'T0': 2, 'TIII': 1}, strongly_conn=True, ext_facets=9/9, sum/Omega=-1
+  Form  7:  6 chambers {'TI': 4, 'TII': 2}, strongly_conn=True, ext_facets=8/8, sum/Omega=-1
+  Form  8:  9 chambers {'TI': 4, 'T0': 3, 'TII': 2}, strongly_conn=True, ext_facets=10/10, sum/Omega=-1
+  Form 23: 16 chambers {'TII': 8, 'TI': 6, 'TIII': 2}, strongly_conn=True, ext_facets=12/12, sum/Omega=+1
+
+==============================================================================
+SUITE 5: 4 Algebraic Forms (Omega_20, 21, 22, 24) — No-Go, Covers & Boundaries
+==============================================================================
+  [NO-GO] Form 20: Delta^2(C(t)) = 60*t**4 - 306*t**3 - 672*t**2 + 2754*t + 1188 (square-free deg 4 -> irrational over C(G(3,6)))
+  [NO-GO] Form 21: Delta^2(C(t)) = -16*t**3 + 188*t**2 - 456*t + 108 (square-free deg 3 -> irrational over C(G(3,6)))
+  [NO-GO] Form 22: Delta^2(C(t)) = 4*t**6 + 44*t**5 + 157*t**4 + 226*t**3 + 475*t**2 + 182*t + 33 (square-free deg 6 -> irrational over C(G(3,6)))
+  [NO-GO] Form 24: Delta^2(C(t)) = 4*t**6 - 36*t**5 + 13*t**4 + 186*t**3 + 725*t**2 + 1032*t + 540 (square-free deg 6 -> irrational over C(G(3,6)))
+  [COVER] Form 20: orthant=+++++++++, z=-a9, Delta_root=a1*a2*a3*a4*a5*a6, 3/3 boundaries verified.
+  [COVER] Form 21: orthant=+++++++++, z=-a9, Delta_root=a1*a2*a5**2*a6*(a3*a4 + a8), 6/6 boundaries verified.
+  [COVER] Form 22: orthant=+++++-+++, z=-a9, Delta_root=-a2**2*a5**2*a6*(a1*a4*a6*a7*a8 + a1*a8 + a3*a4*a7), 9/9 boundaries verified.
+  [COVER] Form 24 (non-bridge #2): A1^2 - 4*A2*A0 == Delta_24^2 verified identically.
+  [COVER] Form 24: Delta_24^2 splits into exact perfect square on all 6 Plucker poles;
+          all 12=6x2 boundary rays on double cover R_{>0}^9 verified (dim=8, opposite Delta signs).
+  [COVER] Form 24: Unramified single-sheet orthant ++++++++- (a9<0) has Delta_root>0 strictly & 6 dim-8 boundaries.
+  [COVER] Form 24: Ramification locus w=0 (a1*a2*a3*a8 = a6*a9) is smooth & pole-free on X~_24 (d(Delta^2)/w = 2 dw).
+
+==============================================================================
+SUITE 6: Direct Codim-1 Unimodular Residues (All 184 Facets) & 9-Step Vertices
+==============================================================================
+  Form  1:  6 unimodular facets OK, direct Res(m(1,2,3)                )=-1, 9-step vertex=(2, 4, 6), Res^9=+1
+  Form  2:  7 unimodular facets OK, direct Res(m(1,2,3)                )=+1, 9-step vertex=(2, 4, 6), Res^9=-1
+  Form  3:  8 unimodular facets OK, direct Res(m(1,2,3)                )=+1, 9-step vertex=(2, 4, 6), Res^9=-1
+  Form  4:  8 unimodular facets OK, direct Res(m(1,2,3)                )=+1, 9-step vertex=(2, 4, 6), Res^9=-1
+  Form  5:  9 unimodular facets OK, direct Res(m(1,2,3)                )=+1, 9-step vertex=(2, 4, 6), Res^9=-1
+  Form  6:  9 unimodular facets OK, direct Res(m(1,2,3)                )=+1, 9-step vertex=(2, 4, 6), Res^9=-1
+  Form  7:  8 unimodular facets OK, direct Res(m(1,2,3)                )=+1, 9-step vertex=(2, 4, 6), Res^9=-1
+  Form  8: 10 unimodular facets OK, direct Res(m(1,2,3)                )=+1, 9-step vertex=(2, 4, 6), Res^9=-1
+  Form  9:  6 unimodular facets OK, direct Res(m(1,2,3)                )=-1, 9-step vertex=(2, 4, 6), Res^9=+1
+  Form 10:  7 unimodular facets OK, direct Res(m(1,2,3)                )=+1, 9-step vertex=(2, 4, 6), Res^9=-1
+  Form 11:  7 unimodular facets OK, direct Res(m(1,2,3)                )=-1, 9-step vertex=(2, 4, 6), Res^9=+1
+  Form 12:  8 unimodular facets OK, direct Res(m(1,2,3)                )=+1, 9-step vertex=(2, 4, 6), Res^9=-1
+  Form 13:  9 unimodular facets OK, direct Res(m(1,2,3)                )=+1, 9-step vertex=(2, 4, 6), Res^9=-1
+  Form 14:  7 unimodular facets OK, direct Res(m(1,2,3)                )=-1, 9-step vertex=(2, 4, 6), Res^9=+1
+  Form 15:  7 unimodular facets OK, direct Res(m(1,2,3)                )=+1, 9-step vertex=(2, 4, 6), Res^9=-1
+  Form 16:  5 unimodular facets OK, direct Res(m(1,2,4)                )=-1, 9-step vertex=(2, 3, 5), Res^9=+1
+  Form 17:  6 unimodular facets OK, direct Res(m(1,2,3)                )=+1, 9-step vertex=(2, 4, 6), Res^9=-1
+  Form 18:  7 unimodular facets OK, direct Res(m(1,2,4)                )=-1, 9-step vertex=(2, 4, 6), Res^9=+1
+  Form 19:  8 unimodular facets OK, direct Res(m(1,2,3)                )=-1, 9-step vertex=(2, 4, 6), Res^9=+1
+  Form 20:  3 unimodular facets OK, direct Res(z=0 [branch]            )=+1, 9-step vertex=(2, 4, 6), Res^9=-1
+  Form 21:  6 unimodular facets OK, direct Res(z=0 [branch]            )=+1, 9-step vertex=(2, 4, 6), Res^9=-1
+  Form 22:  9 unimodular facets OK, direct Res(z=0 [branch]            )=-1, 9-step vertex=(2, 4, 6), Res^9=+1
+  Form 23: 12 unimodular facets OK, direct Res(m(1,2,5)                )=+1, 9-step vertex=(1, 2, 3), Res^9=-1
+  Form 24: 12 unimodular facets OK, direct Res((145)=x31 [Sheet+]      )=+1, 9-step vertex=(4, 5, 6), Res^9=-1
+  [PASS] All 184/184 codim-1 boundary residues and all 24/24 recursive 9-step vertex residues (+/-1) verified!
+
+==============================================================================
+ALL 6 VERIFICATION SUITES PASSED — 24/24 G(3,6) TOP FORMS COMPLETELY VERIFIED
+==============================================================================
