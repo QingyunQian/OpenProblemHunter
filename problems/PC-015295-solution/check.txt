@@ -1,0 +1,8 @@
+C1 arity 3 order 4 tables 4 quadratic 4
+C2 arity 3 order 2 tables 256 quadratic 128
+C2 arity 3 order 4 tables 65536 quadratic 2048
+C3 arity 2 order 3 tables 19683 quadratic 729
+C4 arity 1 order 8 tables 4096 quadratic 128
+C2xC2 arity 1 order 8 tables 4096 quadratic 256
+C6 arity 1 order 4 tables 4096 quadratic 16
+PASS 97767 phase tables and 3 rational tests

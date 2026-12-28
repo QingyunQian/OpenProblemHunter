@@ -129,6 +129,18 @@ S(\pi x+\pi t)=Q(t)B(t,x)S(\pi x).
 
 In particular, if $`S(\pi x)\ne0`$, taking $`t\in K`$ forces $`Q(t)B(t,x)=1`$. Two nonzero sums at $`x,x'`$ therefore have $`B(x'-x,K)=1`$. The map $`E\to\widehat E`$ defined by $`B|_{E\times E}`$ has kernel $`K`$. Its image is exactly the characters trivial on $`K`$ by counting, since both have size $`|E|/|K|`$. So there is an $`e\in E`$ with $`x'-x-e\in E^\perp`$. This proves that the support, if nonempty, is a single coset of $`\pi(E^\perp)`$ by (3). The same formula shows that the second difference at shifts $`\pi t,\pi u`$, with $`t,u\in E^\perp`$, equals $`B(t,u)`$ independently of the basepoint. Thus all generated functions on their active sorts have affine support and quadratic weights, including for degenerate pairings.
 
+### Joint purification
+
+In the formulation of Cai and Chen, Block Orthogonality is required **after joint purification** for any finite tuple of generated functions. See [Liu and Meng, Appendix F.2.4, Definitions F.2.2–F.2.3](https://arxiv.org/pdf/2608.14845v2). Here it suffices to check the ordinary complex rows, for a reason specific to these tables.
+
+For every generated function with nonempty support, any ratio of its nonzero values is a root of unity. Indeed, in the normalized quadratic description, if $`u`$ has order $`m`$ then
+
+```math
+1=Q(mu)=Q(u)^m B(u,u)^{m(m-1)/2}.
+```
+
+The bicharacter values are roots of unity. This argument applies **after** the fiber sums, regardless of their common scalar, and includes functions constant on their support. In any legal common generating set used for purification, two numbers whose ratio is torsion have equal exponent vectors by independence modulo torsion. Replacing the generators by primes thus rescales all nonzero values of each individual function by one common nonzero factor, leaving their ratios unchanged. Clearing denominators is a further common rescaling. Zeros are unchanged, and a zero function needs no argument. Consequently neither the magnitude partition nor proportionality nor vanishing of a block inner product changes under any such simultaneous purification.
+
 ### The three conditions directly
 
 For a nonzero generated function write its support as a coset with direction $`L`$ in row and column coordinates. Two nonempty rows are supported on cosets of the same column subgroup
@@ -152,6 +164,18 @@ Finally the types of row prefixes are the sets of classes that can complete each
 ## Recognition cost
 
 The input is a promised valid skeletal presentation with explicit fusion data and exactly encoded algebraic scalars. Test the table criterion first, by scanning the multiplicities and checking inverses and commutativity (associativity can also be checked on triples). Once it passes, no large matrices need be constructed. In the displayed coordinates $`r\le3`$, so testing (1) takes $`O(|A|^9)`$ scalar comparisons over the fixed list of tables, in addition to preprocessing. Cross-multiply the two second differences, using at most eight table entries per equality. Name changes of dual edges and repeated variables do not change the bound.
+
+One can replace the full comparison loop by a much smaller one. Starting with the trivial subgroup, scan $`A`$ and add the next element outside the current subgroup, closing under addition of that element. This uses just the multiplication table. Each strict enlargement at least doubles the size, so at most $`\log_2|A|`$ choices suffice. Insert these generators separately in the $`r`$ coordinates, obtaining a generating list $`G`$ for $`A^r`$.
+
+It suffices to test all $`x`$ and all unordered pairs $`h,k\in G`$, **including the diagonal**. The comparison is
+
+```math
+f(x+h+k)f(x)f(h)f(k)=f(x+h)f(x+k)f(h+k)f(0).
+```
+
+To prove sufficiency, fix a generator $`h`$. For every $`k\in G`$, translating $`D_hf`$ by $`k`$ multiplies it by a constant independent of $`x`$. Composing translations gives the same assertion for every $`k\in A^r`$, since in a finite group positive sums of generators also give inverses. Now fix such a $`k`$, use symmetry of second differences, and repeat for $`h`$. This proves (1) for all shifts. A failed comparison gives a specific witness $`(x,h,k)`$. The trivial group and arity zero require no comparisons.
+
+The resulting bound is $`O(|A|^3(1+\log |A|)^2)`$ bounded-size scalar comparisons for all tables after the fusion test. No cyclic decomposition or recognition of individual roots of unity is needed. See [quadratic.py](quadratic.py) for the test on the extracted nonzero tables.
 
 For bit complexity, a pointed diagram here has constant size and every intermediate simple and basis index is determined. Each entry under test is a product and quotient of a bounded number of given algebraic scalars (or can be evaluated using a bounded number of field operations). Singleton global sums and their square roots can be skipped entirely, as their weights have no dependence on object variables. Thus even for separately encoded algebraic numbers one comparison involves only constantly many of them. With explicit polynomials and isolating data, the product of their degrees is polynomial in the input length. Successive resultants for the fixed number of operations have polynomial degree and bit size, and isolation or refinement to a root-separation bound distinguishes zero exactly. Equivalently one can do the comparison directly in a supplied explicit common number field. No computation of a field generated by the entire input is required.
 

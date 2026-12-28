@@ -8,6 +8,14 @@
 6. The cost estimate counts independent coordinates, including coincident shifts. As a test case, on $`\mathbb Z/2`$ the table $`(-1)^{abc}`$ fails (1) with the first and second coordinate shifts since its second difference is $`(-1)^c`$. The unary table with values $`1,i`$ passes, even though the second difference at the two unit shifts is $`-1`$. Thus the test does not impose bilinearity or assume odd order.
 7. The input here is already a fusion category in specified bases. Recognizing whether a purported set of data defines such a category, minimizing over gauges and evaluating invariants with the category as part of each instance are outside the question.
 
+## Finite tests for the improved comparison bound
+
+Run `python3 -B quadratic.py`. The function `obstruction(add, r, f)` takes the already verified addition table indexed from zero, with identity zero, an arity and a total nonzero scalar table on tuples with exact multiplication and equality. It returns a violating triple or `None`. This routine addresses the table step. The caller supplies the group and the entries from the diagrams.
+
+The test loop enumerates all tables with values among the indicated roots of unity for seven small cases, including noncyclic groups, even order and repeated directions. A separate all-shift reference uses differences of modular exponents. It checks each returned witness by that second representation. Three rational tests include a nonconstant magnitude, a common factor and a scalar. The full output is in [check.txt](check.txt). These examples test the algorithm, while the proof of the criterion and the bit complexity do not depend on them.
+
+The proof now makes the joint purification step explicit. Equal complex magnitudes alone would be insufficient to justify it. Ratios of entries are roots of unity, so every free exponent cancels within each table, even when its overall scalar has infinite multiplicative order.
+
 ## Contributor
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
