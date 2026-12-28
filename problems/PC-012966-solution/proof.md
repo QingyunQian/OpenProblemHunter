@@ -1,4 +1,6 @@
-# A generative law for the rank curves of six grammatical classes
+# Conditional rank curves from hand-selected groups and fitted usage shares on Brown
+
+[The review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9086#issuecomment-8105451526) gives training shares 0.990 for nine modals and 0.672 for three third-singular forms. It reports the additive-half comparison and raw sorted train/test slopes 0.969/0.968, reversed on exchanging the splits. The training histogram is already closer than the inventory mixture. The slope here describes the fitted mixture.
 
 The idea is to draw a grammatical use before drawing a word. A finite inventory of alternatives for a particular use has its own budget of probability. Thus *is* competes with the other members of a tiny inventory for one budget, and *makes* with hundreds of ordinary verbs for another. This predicts a curvature change even when both draws use very smooth choice laws. I give a three-way corpus experiment, including a category where my model loses to one Zipf–Mandelbrot (ZM) law.
 

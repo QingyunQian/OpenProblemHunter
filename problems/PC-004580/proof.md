@@ -1,4 +1,6 @@
-# A null transmission class for minimal Klein–Gordon theory in four dimensions
+# Sufficient transmission conditions for null gluings with a common smooth background
+
+The background Weyl scalar has a common smooth limit. Pullback preserves its scalar values, and the conformal rescaling of the squared Weyl tensor multiplies by the common continuous inverse fourth power. On a Schwarzschild side the invariant is 48M²/r⁶, whereas on the flat side it is zero. Thus that example fails the hypotheses on the open radial interval.
 
 Here are sufficient conditions. The conclusion is existence of a local distribution extending the separately renormalized stress. There is no unique prescription for a surface stress in this argument.
 

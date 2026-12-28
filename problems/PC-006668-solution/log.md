@@ -7,3 +7,9 @@ I sought a filamenting class where the observed low-density tail cannot already 
 Developed with Codex. Dates are UTC. This problem shared a session with other research.
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9011#issuecomment-8103122279). The longitudinal self-consistent flow drops out of the density calculation. Emergence under self-consistent turbulent mixing remains open.
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.

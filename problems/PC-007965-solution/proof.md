@@ -1,4 +1,6 @@
-# A no-go result for a massive free relativistic vertex family
+# Heating obstruction for a free massive Dirac vertex on a fixed circle
+
+The calculation uses independent free modes of a quadratic vertex. It does not bound heating of the interacting massive Thirring vertex or exclude other relativistic regulators.
 
 Choose a free massive Dirac field on a fixed circle. For this family **no scaling of the individual Dowker–Henson hits and no subsequent field coarse graining achieves all three requirements**. There are two versions of the obstruction. With a uniform bound on mean deposited energy the entire microscopic instrument becomes trivial on fixed time intervals. Even if energy is tested only on the limiting physical field, the measurement is trivial on that field.
 

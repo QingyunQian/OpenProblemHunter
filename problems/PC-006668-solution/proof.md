@@ -1,4 +1,6 @@
-# Filamentation from a binary waterbag can give either exponent
+# Partial Vlasov–Poisson examples with prescribed level densities and v-only smoothing
+
+Diffusion in w would mix the indicator B as well. Conditional on its positive value β, changing variables in the product gives ρ(η) = ∫ρ_g(η/β) μ(dβ)/β. A density proportional to 1/β near zero can restore an inverse tail by substituting z = η/β, even with an algebraic edge of g. The examples require the specified order of limits and v-only diffusion.
 
 Here is one weak-smoothing limit with **two** outcomes. Both start from a single positive level, can have the same perturbed pair of longitudinal beams and the same time-dependent self-consistent electric field, and have the same initial positive-level content. The difference is the transverse filling fraction of the initial waterbag. The limit yields an inverse law with a logarithmic correction for one family and violates the inverse-power criterion for the other.
 
@@ -103,7 +105,7 @@ For example $`p=2`$ gives $`-1/2`$.
 
 In both examples all levels in $`(0,1)`$ are regular and the density limit is taken only after the dynamical limit. At any fixed time, removing smoothing first would instead recover the original binary measure away from zero.
 
-This establishes emergence and failure in the specified classes, including a nonzero self-consistent longitudinal sector. The transverse filamentation is driven by shear. Longitudinal rearrangements, however complicated, preserve their area and drop out here. These examples show why filamentation with weak smoothing and bounded compact initial support alone cannot force a universal exponent. They do not predict the exponent for generic one-dimensional turbulent two-stream data or for isotropic collisional relaxation.
+This establishes emergence and failure in the specified classes, including a nonzero self-consistent longitudinal sector. The transverse filamentation is driven by shear. Longitudinal rearrangements, however complicated, preserve their area and drop out here. These examples show why force-free transverse filamentation with weak smoothing in v alone and bounded compact initial support alone cannot force a universal exponent. They do not predict the exponent for generic one-dimensional turbulent two-stream data or for isotropic collisional relaxation.
 
 ## Contributor
 

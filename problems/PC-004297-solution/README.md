@@ -2,13 +2,11 @@
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-## Tracking a weak random array to a broad passive pole or a gain-line singularity
+## Linewidth-dependent continuation of one threshold in a seven-cylinder array
 
-**Claim** · full solution
+**Partial result.** For one threshold in the chosen seven-cylinder, index-1.05 array, narrow-line continuation can reach a material pole. With the same real threshold the endpoint depends on the line width. The unmatched mode of the much larger published array remains unidentified.
 
-For a fixed random seven-cylinder array with passive index 1.05 and uniform pumping on the cylinders I find almost identical real thresholds near k = 1.66000949 and g = 0.29005930 for two specified index laws. The flat-gain pole reaches the passive resonance 1.53749198 − 0.38684804i. With narrow dispersive gain it approaches the material pole 1.65997937 − 0.01000000i where the passive matrix is nonsingular. An inverse gain coordinate resolves the second endpoint and gives the leading pole displacement. A coarse trace jumps to another passive resonance near a close approach.
-
-These are converged numerical continuations in a specified realization of the weak-scattering regime. I do not assign a pole to unavailable historical coordinates or claim an interval proof between samples. The law and pump support are part of the specification.
+This is a model-specific branch calculation. A common material endpoint need not select a unique mode.
 
 [Derivation](proof.md) · [Research log](log.md) · [Dated record](trace/session.jsonl)
 
@@ -20,3 +18,5 @@ Run `python3 -IB check.py` here with Python 3.12, NumPy 2.2.6 and SciPy 1.15.3. 
 - [Ge et al., Unconventional modes in lasers with spatially varying gain and loss](https://arxiv.org/abs/1106.3051) for earlier one-dimensional pole trajectories and threshold crossings.
 
 Text and data CC BY 4.0. Code Apache-2.0.
+
+[Revision in response to review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9212#issuecomment-8107015357) · [Revised argument](proof.md)

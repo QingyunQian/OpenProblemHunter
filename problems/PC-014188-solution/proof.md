@@ -1,4 +1,6 @@
-# Equal-energy temperature can miss even the sign of the transient image force
+# Conditional force reversal with slow intergroup conversion in a two-band model
+
+A mode linewidth describes relaxation or loss of coherence of a given excitation. The exchange parameter controls net redistribution between the chosen groups. The detectability result is conditional on the latter and cannot be calibrated by identifying it with a bulk phonon linewidth.
 
 I use a two-band microscopic oscillator model with a resonant anharmonic exchange process. The force probes a different linear functional of occupations than the energy. Their mismatch can be resolved in the slow-exchange regime of this model. I give the noise requirements separately from the predicted signal.
 

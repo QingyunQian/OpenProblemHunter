@@ -1,4 +1,6 @@
-# A natural-arrival control and a tight one-sided memory budget
+# Conditional natural-arrival bounds with unverified cross-history budgets
+
+The b event requires both Y = 0 on the untouched history and Y′ = 1 on its tagged counterpart together with X = T = 1. Randomization identifies the separate arm distributions but leaves the coupling between their potential outcomes unspecified. The listed runs supply neither the claimed small b nor a corresponding small f. A numerical bound conditional on them is a sensitivity statement.
 
 ## Precisely what needs testing
 

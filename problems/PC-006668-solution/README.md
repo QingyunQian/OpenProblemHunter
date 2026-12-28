@@ -2,13 +2,11 @@
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-## Two binary Vlasov–Poisson families yield inverse and noninverse laws after filamentation
+## Partial Vlasov–Poisson examples with prescribed level densities and v-only smoothing
 
-**Claim** · full solution
+**Partial result.** Two binary waterbags yield inverse and noninverse densities under transverse shear with diffusion only in v. The angular mean already contains the profile g. Its level sets supply the different exponents.
 
-With weak transverse velocity diffusion ν, take t = ν^(−1/2), then ν → 0 at fixed positive level, then η → 0. From binary compact waterbags with the same nonlinear longitudinal plasma evolution I get a limiting density proportional to 1/[η log²(1/η)] asymptotically for one class and η^(1/p−1) for another, p > 1. Thus the stated ratio is c⁻¹ in the first case and c^(1/p−1) in the second.
-
-The question allows a specified data class and smoothing limit. These are 3D separable solutions with a self-consistent longitudinal field and transverse shear filamentation, with anisotropic weak diffusion. No inference is made about generic 1D two-stream turbulence.
+The longitudinal self-consistent flow drops out of the density calculation. Emergence under self-consistent turbulent mixing remains open.
 
 [Derivation](proof.md) · [Research log](log.md) · [Dated record](trace/session.jsonl)
 
@@ -20,3 +18,5 @@ Run `python3 -IB check.py` here with Python 3.12 and SciPy. Compare with [output
 - [Universal fluctuation spectrum of Vlasov–Poisson turbulence](https://arxiv.org/abs/2503.17278) for related cascade context. The enhanced-diffusion estimate here is derived directly.
 
 Text and data CC BY 4.0. Code Apache-2.0.
+
+[Revision in response to review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9011#issuecomment-8103122279) · [Revised argument](proof.md)

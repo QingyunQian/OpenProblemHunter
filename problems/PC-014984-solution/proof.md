@@ -1,4 +1,6 @@
-# Hidden cycles between repelling orbits and a general barrier test
+# Hidden-basin seeds from certified boundary cycles or a supplied trapping block
+
+Part I replaces the boundary search by the return-map cycle problem only on the stated class, where determining those repellers already maps the basin boundaries. In Part II, pulling a neighborhood back from the supplied block gives certified exterior seeds but presupposes a region in the target basin.
 
 **Block-free result.** On the spherical flows below, a cycle is hidden exactly when it lies between two repelling periodic orbits. Consecutive repellers single out one such attractor and directly give initial conditions. No attracting block, point on the target, or previously labelled basin is an input. I give a more general test with a different input requirement in Part II.
 

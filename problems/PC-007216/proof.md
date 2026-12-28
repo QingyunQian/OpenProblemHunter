@@ -1,4 +1,6 @@
-# Interacting directional optics through a gapped impulse response
+# State- and probe-dependent winding with a number-conserving quadratic limit
+
+[The review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9491#issuecomment-8109992050) reports windings 0, +1, −1, 0 at angles 0, 0.6, π/4, π/2 for u₂ = 3 with the physical probe fixed. A simultaneous change of state, coordinates and probe would be a different comparison. In a squeezed system the missing conjugate channel can change the winding of the doubled determinant.
 
 ## What is classified
 
@@ -25,7 +27,7 @@ Thus the label fixes the imbalance of square-summable incident profiles with zer
 
 For a number-conserving quadratic drift $M$, $R=e^{\tau M}$ exactly. Thus this is the ordinary finite-time point-gap index at $1+\tau z$. It equals the drift winding at $z$ whenever
 $\tau\|M\|_\infty^2 e^{\tau\|M\|_\infty}/2<\min_k s_{\min}(M(k)-zI)$
-by the exponential remainder and straight-line interpolation. Here the norm is the supremum of operator norms. With anomalous quadratic terms the same calculation works for the doubled response if both blocks are retained. The unconstrained complex classification above concerns the chosen positive-frequency block. Additional symmetries of a doubled description can restrict its labels.
+by the exponential remainder and straight-line interpolation. Here the norm is the supremum of operator norms. The reduction here assumes no anomalous quadratic terms. No doubled-response index theorem is asserted. The unconstrained complex classification above concerns the chosen positive-frequency block. Additional symmetries of a doubled description can restrict its labels.
 
 ## A pumped nonlinear realization and a pair-driven transition
 

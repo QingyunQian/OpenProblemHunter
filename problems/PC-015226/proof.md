@@ -1,4 +1,6 @@
-# A covariant two-sector interior-boundary condition with a continuous internal degree of freedom
+# A direct integral of chiral contact models with conserved internal rapidity
+
+Equation (1) in relative rapidity is $o_r=a_r+g e^{-r/2}\chi F_r$ and $\partial_v F_r=-g e^{-r/2}\langle\chi,a_r\rangle-g^2 e^{-r}F_r/2$. The change has unit Jacobian. There are no r derivatives or transitions between fibers, so multiplication by each indicator of r commutes with the evolution. Each fiber is a frame-dependent model. The boost shifts r at fixed σ and therefore transports one such model to another.
 
 ## Statement and choice of particles
 

@@ -13,3 +13,9 @@ I withdrew the attribution of the preimage seeds to the separator. I added a blo
 [Review response](revision.md)
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9809#issuecomment-8118810785). The question of finding seeds with neither boundary reconstruction nor a supplied block remains open.
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.

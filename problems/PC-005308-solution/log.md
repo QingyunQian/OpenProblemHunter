@@ -13,3 +13,9 @@ I added Eq. (6), an explicit driven resolvent equation with the embedded pair ke
 [Review response](revision.md)
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9854#issuecomment-8119394964). Section 6 concerns total-band scattering only. Transferring either extracted HAL QCD potential from a box to infinite volume remains open.
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.

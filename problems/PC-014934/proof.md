@@ -1,4 +1,6 @@
-# Inverting the two LiFeAs gap changes without a strain calibration
+# Two-active-sheet strain test for LiFeAs with all other pairing channels decoupled
+
+If the interblock pairing terms vanish, the first two rows of the gap system close and give exactly the displayed two-variable equations. Otherwise the hidden-band anomalous amplitude enters those rows as an extra endpoint-dependent source even at fixed coupling. An incipient band moving into the cutoff can then supply the missing change while the observed densities remain flat. No exclusion for multiband LiFeAs follows.
 
 Use the [reported endpoint gaps](https://arxiv.org/abs/2111.03786), in meV, $(x,y)=(2.9,5.8)$ and $(X,Y)=(3.7,7.0)$ for the outer and inner sheets. The dimensionless diagnostic is the **decline** in $r=y/x$ from 2 to $R=Y/X=70/37$. No strain derivative can be inferred by treating the gaps themselves as a strain gauge.
 
@@ -28,7 +30,7 @@ For an increase upon $d\to D>d$, the final clipped edge must exceed
 $$
  D\sinh[\mathrm{asinh}(\min(W,h)/d)+\mathrm{asinh}(W/d)-\mathrm{asinh}(W/D)].
 $$
-For example at $W=20$ an outer edge initially at 10 requires over 16.35. One at 15 would need over 24.42, impossible within this cutoff. If both sheets are deep, mere rigid translations fail for either determinant sign.
+For example at $W=20$ an outer edge initially at 10 requires over 16.35. One at 15 would need over 24.42, impossible within this cutoff. Within this closed two-sheet system, if both sheets are deep, mere rigid translations fail for either determinant sign.
 
 ## Two constructive checks
 

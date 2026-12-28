@@ -1,4 +1,6 @@
-# A triangular test, with a conformal exception to uniqueness
+# Stagewise normal-jet compatibility and a delayed conformal trace constraint
+
+The trial-jet subtraction is a rejection test conditional on existence of the indicated limits. The b = 0 example leaves c undetected through stage m because the relevant lower derivatives vanish. At stage m+2 the scalar curvature term sees the trace of jet m+4. Its equation −3c = 0 eliminates the nonzero choice. This is delayed determination in the example, with no pair of distinct formal solutions.
 
 Use Gaussian time, signature $`(-+++)`$, and $`P=\Box-M^2-\xi R`$. The question concerns the **formal surface stages**. In particular all lower jets are held fixed when testing the next one. Work with the ordinary conserved point splitting and finite curvature ambiguities of [Eqs. (6)–(11) and Conjecture 1](https://arxiv.org/pdf/2406.01498). Put finite curvature terms on the stress side of $`G_{ab}+\Lambda g_{ab}=8\pi G T_{ab}`$, with $`G\ne0`$.
 
@@ -117,7 +119,7 @@ changes the trace by that multiple times $`-6\Box R=6Z`$ at the probe surface. T
 
 Necessity follows by comparing any compatible jet with the trial one. Sufficiency for these surface equations is by substitution, since every candidate that can remove the divergence or change the finite equations has been included. This test permits the state to have no assumed asymptotic expansion beyond the required limits. It does not identify finite stress alone with the full microlocal Hadamard condition.
 
-For a concrete failure at **each** $`m`$, take the single prescription $`b=0`$, mass zero, $`\xi=1/6`$, zero Minkowski vacuum stress and zero cosmological constant. Give flat lower jets and Minkowski vacuum kernels. Compare Minkowski with $`a^2=1+c\,t^{m+4}/(m+4)!`$ near zero and its conformal vacuum. All surface kernels agree. All earlier equations are unchanged, and at stage $`m`$ the pure trace adds zero by the preceding argument. Any $`c`$ passes, including the normal constraints. These are smooth trial spacetimes realizing the data and the stated differentiated equations on the surface. Later equations may impose additional restrictions. Uniqueness at the claimed stage already fails.
+For a concrete failure of determination through stage m only, at **each** $`m`$, take the single prescription $`b=0`$, mass zero, $`\xi=1/6`$, zero Minkowski vacuum stress and zero cosmological constant. Give flat lower jets and Minkowski vacuum kernels. Compare Minkowski with $`a^2=1+c\,t^{m+4}/(m+4)!`$ near zero and its conformal vacuum. All surface kernels agree. All earlier equations are unchanged, and at stage $`m`$ the pure trace adds zero by the preceding argument. Any $`c`$ passes, including the normal constraints. These are smooth trial spacetimes realizing the data and the stated differentiated equations on the surface. Later equations may impose additional restrictions. Uniqueness at the claimed stage already fails.
 
 ## Contributor
 

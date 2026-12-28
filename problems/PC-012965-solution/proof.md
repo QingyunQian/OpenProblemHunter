@@ -1,4 +1,6 @@
-# A finite, falsifiable maximum-entropy model of rank fluctuations
+# Brown corpus rejection of an independent Zipf–Mandelbrot sampler under refitting
+
+[The review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9022#issuecomment-8103387898) reports an unsplit top-100 lag-one Q near 44.6, correlations around 0.9 or higher between split and unsplit residuals, and a top-ten mean square hundreds of times the predicted scale. A common deterministic fit error survives resplitting. The excess cannot be interpreted as a newly predicted fluctuation law.
 
 ## Model and split
 

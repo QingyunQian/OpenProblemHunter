@@ -1,4 +1,6 @@
-# Which observable becomes a record? A central-event dynamics
+# Relative event selection for exact records through the center of the readable algebra
+
+Near the ideal pulse, a residual overlap between the two pointer supports prevents error-free discrimination however small the overlap. A full-rank ready bit likewise gives overlapping supports. In the binary example the nontrivial sharp distinction then disappears. Continuity of probabilities does not imply continuity of the exact center.
 
 Here is a finite-dimensional probabilistic rule, with its extra postulate made explicit. It concerns ideal sharp records. It does not deduce a random event from deterministic Schrödinger evolution. The postulate adds an event law **relative to the apparatus**, with no variable attached to the incoming particle and no projection for a spectator.
 

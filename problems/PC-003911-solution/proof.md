@@ -1,4 +1,6 @@
-# An angular response law for a single event under constrained random displacement
+# Conditional angle response of a prescribed two-compliance defect in a spring network
+
+The two-variable defect calculation is completed before introducing the packing. Applying one linear response operator to the two prescribed jumps preserves their source decomposition. Thus comparing the pair measures spatial transfer only. It cannot estimate κ or the source radii from rearrangements.
 
 The angle can change the **mixture of two shear responses**. A defect with a fixed slip tensor would give no such effect, even for a very oblique load. I give an explicit model in which the transverse compliance changes across a rearrangement. I solve the instability and the constrained jump, derive the radial profile, then test it in paired disordered packings. All predictions below concern this model. Angle by itself does not specify a material-independent kernel.
 

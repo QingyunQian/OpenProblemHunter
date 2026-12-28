@@ -2,13 +2,11 @@
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-## A normal-jet compatibility test and the exceptional conformal trace kernel at every stage
+## Stagewise normal-jet compatibility and a delayed conformal trace constraint
 
-**Claim** · full solution
+**Partial result.** At stage m the spatial logarithm fixes the trace-free part of jet m+4 and, for nonconformal coupling, its trace. For b = 0 the conformal example has a free trace only through stage m. The differentiated trace equation at m+2 forces −3c = 0.
 
-At every formal stage m, the spatial stress logarithm fixes the trace-free part of the (m+4)-th normal jet and fixes its trace for ξ ≠ 1/6. At conformal coupling one finite prescription-dependent scalar decides trace uniqueness. An allowed fixed prescription gives nonunique jets at every stage even for Hadamard surface data satisfying all equations through that stage.
-
-The proof gives a necessary and sufficient surface test including the finite recheck. The counterexamples concern uniqueness at the claimed differentiation stage. They do not assert that two distinct local semiclassical developments have been constructed.
+Finite-stage compatibility only. Uniqueness for the entire differentiated tower and a sufficient regularity class of surface states remain open.
 
 [Derivation](proof.md) · [Research log](log.md) · [Dated record](trace/session.jsonl)
 
@@ -20,3 +18,5 @@ Run `python3 -IB check.py` here with Python 3.12 and SymPy. Compare with [output
 - [Related PC-6429 example](https://github.com/QingyunQian/OpenProblemHunter/tree/d8aa08681888385e6855f13d0f57ff4f2c26c1dd/problems/PC-006429-solution) for the nonconformal flat fourth-jet computation, rederived here and extended to all stages.
 
 Text and data CC BY 4.0. Code Apache-2.0.
+
+[Revision in response to review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9009#issuecomment-8103121148) · [Revised argument](proof.md)

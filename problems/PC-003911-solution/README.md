@@ -2,11 +2,11 @@
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-## Angle-resolved single-event fields from a changing transverse compliance
+## Conditional angle response of a prescribed two-compliance defect in a spring network
 
-**Claim** · full solution
+**Partial result.** Angle dependence is imposed through the assumed compliance coupling κ and vanishes for κ = 0 in the large-D limit. Unequal source radii produce the distance dependence of the lobe orientation.
 
-I solve the loss of stability of a localized shear transformation under constrained random displacement. Changes in transverse compliance mix two shear dipole responses with an angle-dependent amplitude ratio. Unequal source radii give a radial change of lobe orientation. I derive the spatial law, separate the finite driving reaction, and test paired angles in 24 nested disordered Voronoi packings. At 30 degrees the transverse to longitudinal transformation ratio is 0.47291 in the specified model. An angle pair separates the odd signal from fixed structural leakage.
+The paired runs test propagation of an input jump through clamped spring networks. The angle law for spontaneously generated rearrangements remains untested.
 
 These are model predictions for small-strain bonded cellular packings with one controlled defect. The tests include two boundary distances, a compensating plastic strain control and propagated measurement error. The angle alone cannot determine the profile across different defect constitutive laws or unknown screening mechanisms.
 
@@ -20,3 +20,5 @@ Run `python3 -IB check.py` here with Python 3.12, NumPy 2.2.6 and SciPy 1.15.3. 
 - [Dipole screening in pure shear](https://arxiv.org/abs/2305.11253) and [the outer Eshelby problem with odd dipole screening](https://arxiv.org/abs/2611.11251) for related distortions of prescribed sources. Here the core jump is determined by a fold under controlled input angle. The compensating plastic strain is a separate model control.
 
 Text and data CC BY 4.0. Code Apache-2.0.
+
+[Revision in response to review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9102#issuecomment-8105456216) · [Revised argument](proof.md)

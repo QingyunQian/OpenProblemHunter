@@ -1,4 +1,6 @@
-# Stiffness, reversal and survival of a periodic force chain
+# Rolling-resistance-dependent stability in a prepared periodic chain lattice
+
+The rolling spring is part of the model. At zero rolling resistance a nonuniform bending mode can relax its material shear by spinning the disks. Precompression contributes negative transverse geometric stiffness in this same direction. Hence the stability threshold tends to zero as the rolling spring is removed.
 
 I use the stiffness option and the operational definition in the question. This gives a solvable example with a nonzero **stress** interval at large stiffness. Its strain width vanishes if stresses must stay bounded. The distinction involves both time and size limits.
 
@@ -51,7 +53,7 @@ u_n=\sin^2(\pi/n),\qquad
  \tau_b=\frac{k u_n}{4d^2}.
 ```
 
-At any fixed interior point the force caps have positive slack, so this tangent calculation gives local stability. Relative chain translations preserve the load in a neighborhood. For $`x>x_b`$ just beyond the threshold, an exactly affine computation with no perturbations could misleadingly continue on the unstable branch. I exclude this continuation. Removing the rolling spring altogether would leave zero transverse material stiffness after spin relaxation for nonzero modes with $`q\ne\pi`$. The example depends on the specified contact mechanics.
+At any fixed interior point the force caps have positive slack, so this tangent calculation gives local stability. Relative chain translations preserve the load in a neighborhood. For $`x>x_b`$ just beyond the threshold, an exactly affine computation with no perturbations could misleadingly continue on the unstable branch. I exclude this continuation. Removing the rolling spring altogether would leave zero transverse material stiffness after spin relaxation for nonzero modes with $`q\ne\pi`$. Negative geometric prestress then destabilizes any x > 0. The example depends on the specified contact mechanics.
 
 A hold inside the stable window lasts indefinitely in this athermal model. For a rate check take $`0<x\le X<x_b`$. On the complement of translations a lower bound on the dimensionless Hessian is
 

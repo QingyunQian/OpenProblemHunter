@@ -1,4 +1,6 @@
-# Two threshold continuations in the same weak random array
+# Linewidth-dependent continuation of one threshold in a seven-cylinder array
+
+[The review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9212#issuecomment-8107015357) finds the line pole at β = 0.01, 0.1 and 0.3, and the passive pole 1.537492 − 0.386848i at β = 0.5 and 1.0, holding the center and real threshold fixed. At least 13 index roots meet the narrow pole for β = 0.01 in that check. An endpoint diagnosis therefore needs the gain law and a tracked branch.
 
 The gain law matters even at essentially identical real-axis threshold data. For flat index gain the continued mode reaches a broad passive pole, displaced in real frequency and easy to misidentify. For a narrow dispersive gain line it reaches the gain singularity with no passive pole there. These are numerical results for a reproducible realization in the regime of [Andreasen et al., Sec. 3.2.c](https://arxiv.org/pdf/1001.4671), where the passive match at index 1.05 was left unresolved. The coordinates and gain law here are specified independently. I do not reconstruct unreported coordinates from the old figures or infer the fate of every pole from one trajectory. [Ge et al.](https://arxiv.org/abs/1106.3051) studied pole motion and extra thresholds in one dimension with spatially varying gain. Here the spatial mask stays fixed in two dimensions.
 

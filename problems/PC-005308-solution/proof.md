@@ -1,4 +1,6 @@
-# A relativistic three-hadron NBS Hamiltonian with a scattering prescription
+# Smeared three-hadron scattering from the total band resolvent only
+
+On collecting terms, (6) is (E ± iε − H_b)Ψ = ±iε I_b a. Redistributing a term between pair and three-body contributions at fixed sum leaves this equation unchanged. Its amplitude limit therefore cannot certify convergence of either kernel separately.
 
 The energy in the potential equation should be the **total energy** acting on the NBS wavefunction. In a three-body state the total energy does not determine two relative momenta or even a nonrelativistic hyperradial kinetic energy. A one-variable conversion of the Euclidean time derivative to that kinetic energy would lose information.
 

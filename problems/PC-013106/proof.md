@@ -1,4 +1,6 @@
-# One sign per single-qubit gate gives a growing mean linear XEB at logarithmic depth
+# Growing mean XEB for a specific single-site design on a logarithmic-depth fSim grid
+
+Each experimental square-root gate rotates the Bloch z axis by a right angle around an equatorial axis. Its remaining z component is zero. Consequently the single-site statistic driving the mean score is identically zero, including under a no-repeat rule.
 
 ## Ensemble fixed before sampling
 

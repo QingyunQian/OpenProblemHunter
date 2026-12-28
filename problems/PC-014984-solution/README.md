@@ -2,13 +2,11 @@
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-## A block-free repelling-cycle criterion with constructive hidden-basin seeds
+## Hidden-basin seeds from certified boundary cycles or a supplied trapping block
 
-**Claim** · full solution
+**Partial result.** On the two-source spherical class a pair of consecutive repelling cycles certifies a seed interval for a hidden attractor. These cycles are exactly the relevant basin boundaries. The wider search in Part II assumes a supplied interior trapping block.
 
-For smooth two-source spherical flows with a monotone global return section and hyperbolic periodic orbits, an attracting cycle is hidden precisely when repelling cycles separate it from both poles. Two consecutive repellers give a finite test and an interval of seeds for one hidden attractor without any prior trapping block or target point. I also compare the broader supplied-block test with converse barrier theorems and give the complementary unstable-orbit search.
-
-The block-free theorem concerns individual cycles in the specified class. For the broader structurally stable class the barrier is a safety certificate, and the exterior preimages in the original argument follow from the input block alone. I do not infer membership in a basin from the negative side of a general barrier.
+The question of finding seeds with neither boundary reconstruction nor a supplied block remains open.
 
 [Derivation](proof.md) · [Response to review](revision.md) · [Research log](log.md) · [Dated record](trace/session.jsonl)
 
@@ -24,3 +22,5 @@ Run `python3 -IB check.py` here with Python 3.12, NumPy 2.2.6 and SciPy 1.15.3. 
 - [S. Ratschan, Converse Theorems for Safety and Barrier Certificates](https://arxiv.org/pdf/1701.03948), Definition 10, Theorem 1 and the discussion of Wisniewski and Sloth (ref. 17).
 
 Text and data CC BY 4.0. Code Apache-2.0.
+
+[Revision in response to review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9809#issuecomment-8118810785) · [Revised argument](proof.md)
