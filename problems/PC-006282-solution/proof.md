@@ -8,6 +8,8 @@
 
 In particular an inverse-polynomial additive estimate of the specified complex number suffices. We use a single instance and need no comparison between surgery and Heegaard normalizations.
 
+The [additional construction](slice.md) gives a real nonnegative gap on zero-framed slice knots, and a constant modulus gap for either unit framing on slice knots giving integral homology spheres.
+
 ## 1. Color reduction at level three
 
 Use $`1`$ for the tensor unit (spin zero), $`X`$ for spin 1, $`g`$ for spin $`3/2`$, and $`Y`$ for spin $`1/2`$. Put $`\varphi=(1+\sqrt5)/2`$. The dimensions are $`1,\varphi,1,\varphi`$ respectively. The fusion rules include
