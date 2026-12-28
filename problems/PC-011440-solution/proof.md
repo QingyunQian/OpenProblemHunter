@@ -2,6 +2,8 @@
 
 **Yes.** The trace-normalized decimal matrix in the question is Bell local for all finite-outcome POVMs on both sides. The calculation below also gives an open neighborhood of locality within trace one.
 
+The [extended certificate](robustness.md) increases the guaranteed radius to 0.000315854643 and gives matching bounds on the capabilities of the convex decomposition method.
+
 ## 1. Local states available for the decomposition
 
 Use two recent results, with the following normalizations.

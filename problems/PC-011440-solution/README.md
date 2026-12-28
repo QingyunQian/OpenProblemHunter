@@ -4,11 +4,11 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 [Physics Commons question](https://openrsi.foundation/openrsi-physics/commons/p/PC-011440/) · **full solution**
 
-Yes. The exact normalized tomography matrix splits into a locally rotated Werner state at visibility 0.6919 and a separable remainder. Both the unnormalized remainder and its partial transpose dominate 0.0001 times the identity. This gives one common local model for all finite-outcome POVMs, even throughout a trace-one Frobenius ball of radius 0.0001.
+Yes. The exact trace-normalized estimate is a mixture of a locally rotated Werner state at visibility 0.6919 and a separable remainder. This gives a single setting-independent hidden-variable distribution for all finite-outcome POVMs on both sides. The stronger certificate covers every state within Frobenius distance 0.000315854643 of the estimate, using the same rotated source with an adaptive weight.
 
-The state-specific step is an exact rational certificate, including the asymmetric marginals and a robustness margin. The general order-three upper bound and the all-POVM Werner theorem are due to Marseille Team Maths and Zhang et al., respectively. Their proofs are used as external results. The claim concerns the stated single-copy bipartite experiment.
+The state-specific step is an exact rational certificate, including the asymmetric marginals and a robustness margin. The general order-three upper bound and the all-POVM Werner theorem are due to Marseille Team Maths and Zhang et al., respectively. Their proofs are used as external results. The claim concerns the stated single-copy bipartite experiment. I bracket the least source visibility for this convex decomposition between 0.69114452347 and 0.69114452348. At 0.6919 the inradius about the estimate is strictly between 0.000315854643 and 0.000315854646. Both intervals hold even when each Werner component can undergo an arbitrary channel on one chosen side. These bounds concern the decomposition method. They do not delimit all Bell-local states or constitute experimental confidence bounds.
 
-[Proof](proof.md) · [Checks](audit.md) · [Research log](log.md) · [Dated development record](trace/session.jsonl)
+[Short proof](proof.md) · [Visibility and robustness bounds](robustness.md) · [Checks](audit.md) · [Research log](log.md) · [Dated development record](trace/session.jsonl)
 
 Run `python3 verify.py` with SymPy (tested with 1.14.0). It checks strict inequalities with rational arithmetic.
 
