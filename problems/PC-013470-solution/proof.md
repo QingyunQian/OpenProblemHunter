@@ -4,6 +4,8 @@
 
 The mechanism is a comparison of **local degrees**, without a preserved fibration. In long fixed blocks, the transverse order grows without bound, whereas the local degree along $`L`$ stays bounded outside traps for superattracting cycles. We will use this twice. It prevents a whole open patch from collapsing too fast in projection. It then lets us follow a chosen orbit on $`L`$ from a graph in an image of the patch.
 
+The [extension to invariant curves](curves.md) also identifies the periodic Fatou components in the basin, including for this projective line. Periodic components correspond bijectively with their one-dimensional counterparts and least periods agree.
+
 ## 1. Setup and constants
 
 Let $`f=F|_L`$. This is a rational map of the given degree $`d\ge2`$, by restricting the homogeneous polynomials with no base point to the line. The endomorphism is finite and open. Indeed it cannot contract a curve since the hyperplane bundle pulls back to $`\mathcal O(d)`$, and a finite holomorphic map between manifolds of the same dimension is open. The Fatou set is forward invariant. For example, equicontinuity of the iterates at a point implies equicontinuity at its image by taking lifts in arbitrarily small open neighborhoods of that point. Normality follows from local equicontinuity and compactness of the target. Passing to a positive iterate preserves the Fatou set by separating the finitely many residue classes of iterates.

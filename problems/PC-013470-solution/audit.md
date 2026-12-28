@@ -19,6 +19,14 @@ A single point of an image of the proposed wandering component suffices. If such
 
 The proof is for transverse order at least two everywhere on an invariant line. For merely geometric contraction the comparison with $`D^N`$ does not follow.
 
+## Checks on [periodic components](curves.md)
+
+* Only the shooting charts must be holomorphic. The retraction that sets the centers can be smooth. The additional coordinate error of order $`h`$ is dominated in both applications, and the test circle for the lower bound can be off center.
+* A positive iterate with zero normal differential suffices. Taking that iterate leaves both the basin and the Fatou set unchanged. The final correspondence uses the action of the original map.
+* A holomorphic limit on a periodic rotation component is nonconstant because it restricts to the identity on the rotation domain. Its openness transfers equicontinuity even at critical points of the limit.
+* In the parabolic argument a shear kills the upper right derivative block. Failure of the normal inequality at every late time then makes the derivative errors summable. The resulting lower bound applies to derivatives started at a late point in the open periodic component.
+* Uniqueness applies to periodic components. Additional preperiodic components in the same slice are not excluded by this argument.
+
 ## Contributor
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
