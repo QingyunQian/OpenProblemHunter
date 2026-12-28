@@ -1,0 +1,3 @@
+# Public research excerpts
+
+The question asks for an accuracy test over the fitted probability interval. I held the tension and the gauge reference fixed, varied the velocity and production rate together, and isolated the loop-size assumption in a second calculation. I compared independent heavy species with an encounter-loss model. The nearly constant F ratio suggested checking the latest birth time. Changing the harmonic cutoff exposed a few-percent sensitivity in the heavier populations. I then bounded the remaining harmonic sum by two power tails and repeated the shape test on a refined time grid.
