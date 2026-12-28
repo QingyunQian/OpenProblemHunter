@@ -1,0 +1,85 @@
+================================================================================
+PC-14490 VERIFICATION SUITE: Dynamical Overtone Transfer Around Kerr EPs
+================================================================================
+
+[SUITE 1] High-Precision Kerr Massive-Scalar EPs & Spectral Cross-Checks
+  Leaver A alpha (0.999, 0.45): 0.5149742130 -0.0264177874i (vs PRL 2024: diff=3.01e-07)
+  Leaver A beta  (0.999, 0.45): 0.5033061347 -0.0329979284i (vs PRL 2024: diff=1.53e-07)
+  Leaver D alpha (0.9999, 0.45): 0.5003856880 -0.0094560241i (vs PRL 2024: diff=3.13e-07)
+  Leaver D beta  (0.9999, 0.45): 0.5148268277 -0.0262548172i (vs PRL 2024: diff=2.51e-07)
+  EP (1,1) n=0: a/M=0.999465979862, M*mu=0.370498139504, M*w=0.505829799278-0.023101294479i (res=1.3e-09)
+    Puiseux C_chi=0.104888-0.393782i, C_mu=1.190195e-03-8.003517e-04i
+  EP (1,1) n=1: a/M=0.999853797918, M*mu=0.319135134659, M*w=0.503796091243-0.020634173796i (res=2.0e-09)
+    Puiseux C_chi=0.139330-0.723931i, C_mu=5.025940e-04-4.160058e-04i
+  EP (1,1) n=2: a/M=0.999935115584, M*mu=0.290346620641, M*w=0.502847840272-0.019440025626i (res=2.7e-09)
+    Puiseux C_chi=0.160229-1.047594i, C_mu=2.899359e-04-2.644513e-04i
+  EP (2,2) n=0: a/M=0.999907761450, M*mu=1.171566466167, M*w=1.002411850890-0.009909764998i (res=4.5e-06)
+    Puiseux C_chi=0.100542-0.408234i, C_mu=5.607739e-04-4.423570e-04i
+  Verified Puiseux match with Table 2 of arXiv:2511.16640 (noting swapped A_n <-> B_n headers).
+  Anti-Stokes coexistence curve Im(w0)=Im(w1) for (1,1):
+    M*mu=0.450: a_AS/M=0.9992959053, Re(w1,w2)=(0.514788,0.502986), Im(w)=-0.026631 (res=1.3e-13)
+    M*mu=0.420: a_AS/M=0.9993607579, Re(w1,w2)=(0.511740,0.503404), Im(w)=-0.025329 (res=6.1e-14)
+    M*mu=0.400: a_AS/M=0.9994041280, Re(w1,w2)=(0.509798,0.503819), Im(w)=-0.024431 (res=1.1e-13)
+    M*mu=0.380: a_AS/M=0.9994464497, Re(w1,w2)=(0.507704,0.504550), Im(w)=-0.023528 (res=1.4e-12)
+    M*mu=0.372: a_AS/M=0.9994629217, Re(w1,w2)=(0.506485,0.505267), Im(w)=-0.023169 (res=1.8e-13)
+  Spectral 2+1D Kerr-Schild at (1,1) n=0 EP: avg w=0.50583024-0.02310116i (diff=4.57e-07)
+  Jordan-block eigenvector coalescence |<u0|u1>| = 0.9999993772 (exact Jordan = 1.0)
+  Leaver 2-EP monodromy at (0.99992, 0.345): CCW n=0->n=1 err=1.27e-12, CW n=0->DM err=3.01e-11
+
+[SUITE 2] Analytic Complex-Saddle Stokes Barrier & Exact Kerr Biorthogonal Dynamics
+  Single-EP swap residual: 0.00e+00 | 2-loop Berry holonomy = -0.90298-0.02161i
+  Exact anti-Stokes s_* = 0.288322, complex EP z_EP = 0.304223+0.059852i => I_Stokes = 0.000206
+  Outside delay strip (s0=s_*-0.12, CW): I_post=0.000358 > I_Stokes=0.000206
+    |c1/c0|(5000M)=1.0276 -> (10000M)=0.4803 | num decay rate=0.000152 vs exact (I_post-I_Stokes)=0.000152
+  Inside delay strip  (s0=s_*-0.04, CW): I_post=0.000046 < I_Stokes=0.000206
+    |c1/c0|(5000M)=3.149 (10^-42.3, dt_ov=522M) -> (10000M)=5.542 (10^-84.7, dt_ov=779M)
+  Opposite side (s0=s_*+0.50, T=10000M): CCW |c1/c0|=0.1549, CW |c1/c0|=0.1802 (bilateral failure!)
+
+[SUITE 3] Full 2+1D Kerr-Schild PDE: QNM Subspace vs Massive Continuum, Multi-EP & NEC Accretion
+  Single-EP Loop — Inside CW strip (s0~s_*-0.04) (N_qnm=13, N_full=69):
+    CCW T= 200.0M | QNM(M=96/48): 0.1577/0.1581 (ringfit=0.2246, res=1.3e-02, 10^ -1.9) | FULL: 0.1558 (res=0.01, w_dom=0.4598-0.0200i, 10^ -1.9)
+    CCW T= 500.0M | QNM(M=96/48): 0.1507/0.1514 (ringfit=0.2751, res=1.3e-02, 10^ -4.5) | FULL: 0.1509 (res=0.01, w_dom=0.4584-0.0197i, 10^ -4.5)
+    CCW T=1000.0M | QNM(M=96/48): 0.3192/0.3229 (ringfit=0.4328, res=1.1e-02, 10^ -8.8) | FULL: 0.3154 (res=0.49, w_dom=0.4245-0.0088i, 10^ -8.3)
+    CCW T=2500.0M | QNM(M=96/48): 0.2209/0.2281 (ringfit=0.2891, res=3.5e-03, 10^-21.4) | FULL: 2.1778 (res=0.96, w_dom=0.3668-0.0030i, 10^-10.5)
+    CW  T= 200.0M | QNM(M=96/48): 0.3788/0.3798 (ringfit=0.3426, res=1.8e-03, 10^ -1.8) | FULL: 0.3848 (res=0.00, w_dom=0.4613-0.0203i, 10^ -1.8)
+    CW  T= 500.0M | QNM(M=96/48): 1.4676/1.4752 (ringfit=1.6115, res=1.7e-03, 10^ -4.4) | FULL: 1.4681 (res=0.00, w_dom=0.4636-0.0208i, 10^ -4.4)
+    CW  T=1000.0M | QNM(M=96/48): 2.5165/2.5443 (ringfit=2.6925, res=9.5e-04, 10^ -8.6) | FULL: 2.4986 (res=0.57, w_dom=0.3973-0.0068i, 10^ -7.9)
+    CW  T=2500.0M | QNM(M=96/48): 2.6226/2.6952 (ringfit=2.8327, res=8.8e-04, 10^-21.2) | FULL: 2.0060 (res=0.95, w_dom=0.3671-0.0032i, 10^-10.4)
+  Single-EP Loop — Opposite side (s0~s_*+0.50) (N_qnm=13, N_full=59):
+    CCW T= 200.0M | QNM(M=96/48): 0.2372/0.2385 (ringfit=0.5243, res=6.7e-03, 10^ -1.7) | FULL: 0.2340 (res=0.01, w_dom=0.5570-0.0214i, 10^ -1.7)
+    CCW T= 500.0M | QNM(M=96/48): 0.5162/0.5234 (ringfit=0.5868, res=2.4e-03, 10^ -4.4) | FULL: 0.5162 (res=0.00, w_dom=0.5579-0.0206i, 10^ -4.4)
+    CCW T=1000.0M | QNM(M=96/48): 0.5433/0.5588 (ringfit=0.5629, res=7.5e-04, 10^ -8.5) | FULL: 0.5433 (res=0.10, w_dom=0.5514-0.0209i, 10^ -8.5)
+    CCW T=2500.0M | QNM(M=96/48): 0.3711/0.3973 (ringfit=0.3795, res=3.5e-04, 10^-21.2) | FULL: 1.3893 (res=0.99, w_dom=0.3669-0.0038i, 10^-10.5)
+    CW  T= 200.0M | QNM(M=96/48): 0.3002/0.3011 (ringfit=0.3911, res=2.4e-03, 10^ -1.8) | FULL: 0.2906 (res=0.00, w_dom=0.5557-0.0217i, 10^ -1.8)
+    CW  T= 500.0M | QNM(M=96/48): 0.8239/0.8347 (ringfit=0.7549, res=3.0e-03, 10^ -4.6) | FULL: 0.8214 (res=0.00, w_dom=0.5540-0.0220i, 10^ -4.6)
+    CW  T=1000.0M | QNM(M=96/48): 0.8072/0.8302 (ringfit=0.7826, res=4.9e-03, 10^ -9.1) | FULL: 0.8079 (res=0.28, w_dom=0.4847-0.0145i, 10^ -8.7)
+    CW  T=2500.0M | QNM(M=96/48): 0.4612/0.4941 (ringfit=0.4693, res=1.6e-03, 10^-21.7) | FULL: 1.4228 (res=0.99, w_dom=0.3670-0.0039i, 10^-10.6)
+  Multi-EP Loop (enclosing n=0 and n=1 EPs):
+    CCW T= 600.0M: |c1/c0|=0.6638, |c2/c0|=0.3694 | log10|Psi|=-3.9
+    CCW T=1500.0M: |c1/c0|=0.2643, |c2/c0|=0.0615 | log10|Psi|=-10.6
+    CCW T=4000.0M: |c1/c0|=0.0521, |c2/c0|=0.0092 | log10|Psi|=-28.9
+    CW  T= 600.0M: |c1/c0|=0.7550, |c2/c0|=0.3702 | log10|Psi|=-4.0
+    CW  T=1500.0M: |c1/c0|=0.4530, |c2/c0|=0.1670 | log10|Psi|=-10.9
+    CW  T=4000.0M: |c1/c0|=0.2104, |c2/c0|=0.0399 | log10|Psi|=-29.2
+  NEC-Admissible Open Accretion A->D' (Area 26.2564->26.7170, min dA=+5.51e-05 > 0):
+    T_acc=  30.0M: |c_over/c_fund|(proj)=1.3030 (ringfit=2.2595) | dt_ov= 30.2M | log10|Psi|= -0.32
+    T_acc=  80.0M: |c_over/c_fund|(proj)=1.0636 (ringfit=2.3598) | dt_ov=  7.0M | log10|Psi|= -0.85
+    T_acc= 200.0M: |c_over/c_fund|(proj)=0.6422 (ringfit=3.0588) | dt_ov=  0.0M | log10|Psi|= -2.10
+    T_acc= 500.0M: |c_over/c_fund|(proj)=0.1828 (ringfit=2.0290) | dt_ov=  0.0M | log10|Psi|= -5.45
+    T_acc=1200.0M: |c_over/c_fund|(proj)=0.0979 (ringfit=0.1603) | dt_ov=  0.0M | log10|Psi|=-12.40
+
+[SUITE 4] Real-Space Causal 2+1D SBP Kerr-Schild PDE Static Benchmark & Compact-IC Tail
+  Real-space SBP Point A (0.999, 0.45)         : w_pde=0.514956-0.026399i vs Leaver 0.514974-0.026418i (|diff|=2.64e-05)
+  Real-space SBP Point D (0.9999, 0.45)        : w_pde=0.500548-0.009191i vs Leaver 0.500386-0.009456i (|diff|=3.10e-04)
+  Real-space SBP Ellipse s=0 (0.999766, 0.3705): w_pde=0.501324-0.014053i vs Leaver 0.501349-0.014024i (|diff|=3.82e-05)
+  Compact wavepacket at Point A: decay rate [40,120]M = 0.02578 (QNM ~0.026) -> [240,340]M = -0.00181 (massive tail/QB takeover!)
+
+[SUITE 5] Exact Physical Admissibility, Area Theorem & Signal-Survival Ceiling
+  (1,1) n=0: 1-chi=5.34e-04 (>0.998 Thorne=True) | NEC d(bmu)/dchi >= + 5.49 | AS slope= -492.01 | |Im w|/dw_max=1.57 | att(2pi)=5.3e-05, att(20)=2.5e-14 | SR=True
+  (1,1) n=1: 1-chi=1.46e-04 (>0.998 Thorne=True) | NEC d(bmu)/dchi >= + 9.17 | AS slope=-1740.19 | |Im w|/dw_max=1.99 | att(2pi)=3.8e-06, att(20)=5.5e-18 | SR=True
+  (1,1) n=2: 1-chi=6.49e-05 (>0.998 Thorne=True) | NEC d(bmu)/dchi >= +12.60 | AS slope=-3961.39 | |Im w|/dw_max=2.34 | att(2pi)=4.0e-07, att(20)=4.3e-21 | SR=True
+  (2,2) n=0: 1-chi=9.22e-05 (>0.998 Thorne=True) | NEC d(bmu)/dchi >= +42.55 | AS slope= -922.86 | |Im w|/dw_max=1.59 | att(2pi)=4.5e-05, att(20)=1.5e-14 | SR=False
+
+================================================================================
+ALL VERIFICATION CHECKS PASSED (elapsed 16.61s)
+================================================================================
