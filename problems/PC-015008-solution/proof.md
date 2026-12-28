@@ -10,6 +10,8 @@ Use $`dd^c=(i/\pi)\partial\bar\partial`$, so that $`dd^c\log|z|`$ has unit mass 
 
 Here and below convergence is local weak convergence of currents. Genericity is in the smooth measure class. No uniform assertion over targets is intended. The factor six is for the Lyapunov exponent of a determinant-one lift on vectors, with the displayed convention for $`dd^c`$.
 
+See [the pathwise refinement](exceptional.md) for Hausdorff dimension bounds on the exceptional targets and the result for real projective transformations.
+
 This answers [Dujardin, Question 4.16](https://arxiv.org/pdf/1111.3989) in that sense. A difficulty is that the three incidences for the same word are strongly dependent. For example, taking powers after weak convergence of the first incidence misses a factorial. I will keep track of the signed expansion along the word on the first incidence, and of an additional scalar layer on that incidence.
 
 All arguments can be made in relatively compact coordinate balls, enlarging the balls slightly as needed. Matrix lifts of the generators exist there, and signs of the lifts are immaterial. Norms on vectors are Hermitian. Write

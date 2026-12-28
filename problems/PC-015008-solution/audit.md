@@ -18,6 +18,13 @@ Line incidence uses one scalar holomorphic determinant, irrespective of the lift
 
 On the zero layer a strictly negative minimum forces two peaks even if one or both occur at endpoints. The neighborhood of that valley cannot contain a third loss. This is what prevents cancellation of upper triangular entries at exponential scale. A profile touching zero without a negative interval makes no contribution. The proof also allows $`T^2`$ or $`T^3`$ to vanish identically on part or all of the family.
 
+## Hausdorff bounds
+
+* The two-input projection estimate uses separated inputs so two near coincidences force two separated roots of a binary quadratic. The constants need no lower bound on the discriminant of that quadratic.
+* The projected densities are controlled in $`L^2`$ before differentiating on fibers. A statement only for almost every output relative to volume would otherwise say nothing about a singular projected measure.
+* For each good path the two-incidence limit holds for almost every input-output pair. Choose the target probability after the path, then the two inputs. The conditional target remains random until the final scalar equation. Its tail constant can depend on the fiber.
+* For circle laws the angle small-ball exponent is one. The submanifold argument for regular values is essential because Sard's theorem for ambient volume alone would not settle those choices. The two-sphere Poisson computation still takes place in the complex projective product.
+
 ## Contributor
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
