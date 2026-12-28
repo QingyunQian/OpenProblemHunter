@@ -1,4 +1,8 @@
-# A simultaneous interface test for geometric and recovery entropies
+# Interface tests for supplied geometric residuals and a quantitative four-cell obstruction
+
+The known monogamy obstruction applies at the four-cell step. A unit violation of an inequality with seven unit coefficients costs at least 1/7 bit in maximum entry error by the triangle inequality. The explicit code implements that obstruction.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9760#issuecomment-8112910208) identifies [Hayden, Headrick and Maloney](https://arxiv.org/abs/1107.2940) for monogamy and [the holographic entropy cone](https://arxiv.org/abs/1505.07839) for graph contractions and the prior obstruction.
 
 ## Geometry must specify more than the names of the cuts
 

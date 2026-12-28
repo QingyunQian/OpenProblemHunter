@@ -13,29 +13,18 @@ spectra exact asymptotic ratio 1.000784
 gold measured 4e-11 n per nm2 1.492379
 gold measured 3.3e-13 n per nm2 0.012312
 gold measured 2.5e-13 n per nm2 0.009327
-surface only chi2 10.6046 nominal tail 0.1014
+six-slope diagnostic including likely technical Al-Cu, chi2 10.6046 nominal tail 0.1014
 measured change 0.040 se 0.0806 z 0.4961
 measured change -0.200 se 0.2828 z -0.7071
 measured change -0.320 se 0.3624 z -0.8831
-filter slope, fraction 0.0 0.0 alpha 1.49753
-filter slope, fraction 0.0 0.3 alpha 1.03560
-filter slope, fraction 0.0 0.6 alpha 0.60624
-filter slope, fraction 0.0 0.9 alpha 0.16116
-filter slope, fraction 0.0 1.0 alpha 0.00000
-filter slope, fraction 1.0 0.0 alpha 1.49753
-filter slope, fraction 1.0 0.3 alpha 1.34780
-filter slope, fraction 1.0 0.6 alpha 1.19930
-filter slope, fraction 1.0 0.9 alpha 1.05018
-filter slope, fraction 1.0 1.0 alpha 1.00000
+capacitor fraction at 345 kHz 0.34285714285714286
+technical fraction and effective slope 0.0 1.49753
+technical fraction and effective slope 0.3 1.13956
+technical fraction and effective slope 0.6 0.80325
+technical fraction and effective slope 1.0 0.34898
 freq 200000.0 PSD correction bound 0.03987
 freq 1700000.0 PSD correction bound 0.02323
 freq 3600000.0 PSD correction bound 0.01923
-fraction 0.3 filter slope 0.0 chi2 6.8396 nominal tail 0.3359
-fraction 0.3 filter slope 1.0 chi2 8.7646 nominal tail 0.1873
-fraction 0.6 filter slope 0.0 chi2 8.2534 nominal tail 0.2201
-fraction 0.6 filter slope 1.0 chi2 7.5389 nominal tail 0.2739
-fraction 0.9 filter slope 0.0 chi2 14.6834 nominal tail 0.0229
-fraction 0.9 filter slope 1.0 chi2 6.8742 nominal tail 0.3326
 offset 0.2 barrier minimum 2.384
 offset 0.4 barrier minimum 4.856
 offset 0.55 barrier minimum 6.784

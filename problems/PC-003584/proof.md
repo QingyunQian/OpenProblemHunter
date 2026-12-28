@@ -1,4 +1,8 @@
-# When the tilt vertex disappears on the Andreev particle-hole cut
+# Cone damping of the displacement-dominated mode from regular and stationary Andreev patches
+
+The regular width power has a direct helimagnon precedent. Substitution k_z = cQ², |k_perp| = Q into k_z²/|k| gives c²Q³/√(1+c²Q²). At fixed nonaxial direction k_z of order Q this expression would instead be order Q. In the present model a vertex of order Q and a regular velocity-matching surface at frequency of order Q would give absorption of order Q² by (2), allowing a nonvanishing width ratio. The eigenvectors and on-shell vertices of the coupled problem must be checked to decide that regime.
+
+[Belitz, Kirkpatrick and Rosch, cond-mat/0510444](https://arxiv.org/pdf/cond-mat/0510444) derive the k_z²/|k| damping of an itinerant helimagnon and note possible directional overdamping for generic bands. See the review’s references to Eqs. (18a), (19a), (80c) and note 34. The powers alone are not claimed as new. [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9633#issuecomment-8111675542).
 
 The question in [PC-3584](https://openrsi.foundation/openrsi-physics/#commons/p/PC-3584) involves several different limits. Here is a result for the **collisionless, intraband one-loop** limit. There is a band-geometry distinction even for that limit. In a smectic cone the displacement self-energy has absorptive part of order $Q^5$ on regular patches with a nonvanishing reduced vertex. On some other smooth, gapless, axially symmetric bands a patch alone gives at least order $Q^3$. Here $Q=|q_\perp|$. The latter estimate makes a perturbative sharp bare phonon inconsistent there. Neither estimate computes the full hydrodynamic linewidth.
 

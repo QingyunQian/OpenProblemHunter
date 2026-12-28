@@ -15,3 +15,9 @@ I credited the earlier spectral and perpendicular distance law and the experimen
 [Review response](revision.md)
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9795#issuecomment-8118809356). A mechanism for robustness is that both measurement bands stay between the lowest and highest relevant diffusion rates while milling changes the active population or contrast. Neither microscopic identification nor the temperature dependence follows. The experimental pairs need separate technical-noise controls.
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.

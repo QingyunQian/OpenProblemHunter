@@ -1,4 +1,8 @@
-# Record inheritance and the missing joint state
+# Record inheritance conditional on certainty of retrieval as the fact criterion
+
+For a coherent outside description of a friend, orthogonal memory states allow perfect retrieval in the friend basis if the interface includes those projectors. An interface restricted to complementary interference readouts can instead give identical distributions on both record branches. Thus inheritance depends on access, and the test does not assign an observer-independent collapse.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9583#issuecomment-8110969563) notes that [orthogonal readable supports](https://arxiv.org/abs/1312.6588) and [the perturbation test, Theorem 2](https://arxiv.org/abs/1711.04804) are prior tools. On the support of ρ = ΣRₐ the congruence Mₐᵦ = ρ⁻¹ᐟ² σₐᵦ ρ⁻¹ᐟ² preserves positivity and maps the fixed marginals to the joint-POVM constraints. Here the allowed-cell restriction and combination with the inherited pointer blocks are the additions.
 
 Here is an operational completion of the relational rule. It singles out what to test in the laboratory. I assume that an observer is specified by a calibrated repeatable record interface at a specified time, and that a fact for that observer is a value retrievable there with certainty without erasing its other declared records. This is a postulate about the use of “fact”, not a derivation of a unique ontology. I give a necessary and sufficient transmission test and a separate uniqueness test for state combination. An interface may be small even if the system is large.
 

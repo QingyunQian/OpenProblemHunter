@@ -1,4 +1,8 @@
-# How to bound an interacting active wall load without observing the layer
+# Stationary generator bounds for an active wall at fixed particle number
+
+The sign argument supplies no numerical neighborhood in interaction strength, activity or torque. General interacting loads still require the many-body generator. A sharp residual certificate can cost as much as resolving that problem.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9707#issuecomment-8112488750) identifies [Fantuzzi et al.](https://arxiv.org/abs/1512.05599) for the auxiliary-function method. The specialization is to the stated finite wall observable and its limiting sign.
 
 ## A finite-system prediction theorem
 

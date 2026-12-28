@@ -1,4 +1,8 @@
-# A state-for-state comparison for the square Heisenberg snake
+# Fixed-width evaluation budgets for the 6 by 6 brick-wall Heisenberg snake
+
+Figure 11 has comparable best errors at six and eight memory qubits. The data span less than a factor five, with no need to change width to reach the vicinity of the best reported error. The fixed-width statement applies to attained pairs in this window and does not assume that every intermediate accuracy was attained.
+
+[Haghshenas et al., Secs. I and V and Fig. 11](https://arxiv.org/pdf/2107.01307) discuss direct classical simulation, costs, and the finite comparison. The approximate plotted range is as read in the review. [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9717#issuecomment-8112492894).
 
 ## Answer and window
 
@@ -51,7 +55,12 @@ $$
  \frac{9B^2/(16E_0^2)-(1-\epsilon_1)^2}
       {9B^2/(16E_0^2)-(1-\epsilon_2)^2}.
 $$
-Thus even a jump from six to eight costs a factor 16, not another arbitrary fitted power. E.g. a tenfold refinement more than absorbs that jump even with the conservative variance bounds. A small refinement across the jump need not do so. This is a comparison rule for any pair of points, without assuming the published data extend over a decade.
+For any attained pair of the **same width** in the displayed range of roughly $0.016\le\epsilon_2<\epsilon_1\le0.074$, write $V_i=9B^2/(16E_0^2)-(1-\epsilon_i)^2$. Then
+$$
+ V_1/V_2\le 1+2(\epsilon_1-\epsilon_2)/2.515625
+ <1+2(\epsilon_1-\epsilon_2)/\epsilon_2\le r^2 .
+$$
+Thus the displayed budget ratio is strictly below one for any such refinement before shot rounding. Both six- and eight-qubit points approach similar best errors in Fig. 11. A six-to-eight change instead multiplies the ratio by 16. It need not improve the comparison. Within the quoted window $V_1/V_2\le1+0.116/2.515625$, so $r\ge4.1$ is sufficient even for that change, without asserting such an ordered pair occurs in the figure. The same-width conclusion requires no large jump.
 
 Under the paper's fixed-local-parameter gate-count proxy, inserting its fit gives the **padded evaluation envelope** proportional to $\epsilon^{-1/1.1}$ versus $\epsilon^{-(2+1/1.1)}$ for ordinary sampling, subject to the fit and additive site cost. The first power is not a measured runtime exponent. The dense-MPS estimate in the question uses a different representation of the blocks. In particular it is unnecessary to assume the dense parameter law for the factorized competitor.
 

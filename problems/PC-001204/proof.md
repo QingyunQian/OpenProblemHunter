@@ -1,4 +1,8 @@
-# A clock-tolerant criterion for a relative record
+# A proposed common-readout test for relative facts over a chosen time window
+
+A fixed commuting register can distinguish two alternatives at every known time while failing common calibration. Use three readable labels 0,1,2. Start with conditional memory states |0〉 and |1〉. Rotate the first from 0 to 2 in their plane, then the second from 1 to 0, then the first from 2 to 1. At each stage a unitary on the memory fixes the unused label of the other branch. Read only the same three diagonal projectors. Their conditional supports are disjoint throughout, so at each known instant the label determines the input perfectly. At the endpoints the code is interchanged. A single effect answering yes on the first input must assign both ≥1−e and ≤e to label 0. Thus e ≥ 1/2, attained by the fair coin. The two-label drift below alone does not separate the tests.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9608#issuecomment-8111263612) points to [Di Biagio and Rovelli, Secs. III, VII and Appendix B](https://arxiv.org/abs/2510.11349) on graded confidence for fixed commuting variables. The three-label example separates perfect instantaneous information in such a fixed register from one decoder valid without the read time.
 
 ## The operational choice
 

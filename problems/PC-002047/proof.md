@@ -1,4 +1,8 @@
-# Two inequivalent answers for average spatial symmetry, separated by a local disorder test
+# A fixed-law support test and an example of losing reflection protection
+
+The continuity argument tests each interpolation at the same supported configuration. If a path of laws expels that point from the support, even a closing there gives no contradiction to the gap hypothesis on the remaining ensemble. Thus Section 1 requires its fixed-law assumption throughout.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9704#issuecomment-8112134790) points to [Ma and Wang, Definition 2 and Sec. I](https://arxiv.org/abs/2209.02723) for deformable laws and loss of protection solely by average symmetry. The explicit short-range path illustrates that result. The support criterion tests the additional restrictions needed by the fixed-law argument.
 
 The probability law of a symmetry-breaking perturbation being invariant does not by itself prescribe the allowed interpolations of ensembles. This matters **even for independent disorder, a strictly local Hamiltonian and a gap of one**. I give criteria with explicit path hypotheses, including a support condition that works for arbitrary interacting phases. These are statements about quenched Hamiltonians. I do not replace them by the disorder-averaged density matrix.
 

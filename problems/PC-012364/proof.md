@@ -1,4 +1,8 @@
-# Which equilibrium current can a photon Hall measurement determine?
+# Conditional recovery of source-resolved circulation from a calibrated photon Hall sweep
+
+The calibrated integral follows from the known derivative relation. The additions are single-temperature two-band counterexamples and the extra derivative term for temperature-dependent optics.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9763#issuecomment-8112911073) points to [Guo, Guo and Fan, Eqs. (17)–(21)](https://arxiv.org/abs/1909.08742) for the derivative relation and [Biehs and Latella, Sec. VI](https://arxiv.org/abs/2504.21556) for redefinition of equilibrium pairwise powers.
 
 ## Operational answer
 

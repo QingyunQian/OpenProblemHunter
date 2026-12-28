@@ -1,4 +1,8 @@
-# Odd part of the integrated scattering cross section of a Janus ball
+# Static response moments for Janus recoil and an independent check of the published seventh-power kernel
+
+The moment decomposition identifies the magnetic dipole and electric quadrupole interferences of Müller and Krüger (15). The normalized geometry integral of Milton et al. equals −(2π/27)(ka)⁸ R(ka). The proof derives the identity and the script checks it by independent hemisphere and disk integrations.
+
+[Müller and Krüger, Eq. (15)](https://arxiv.org/pdf/1510.08376) give the general small-object power, distinct from their dilute Eq. (16). [Milton et al., Eqs. (5.2b), (5.7a)](https://arxiv.org/pdf/2405.15061) and [the later account, Eq. (5.8)](https://arxiv.org/pdf/2501.17793) give the quadratic kernel and its small-ball limit. The review refers to the corresponding formulas as (35b), (40a) and (21). [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9943#issuecomment-8115498816).
 
 Use the $e^{-i\omega t}$ convention. Material 1 is above and 2 below. The radiation occupation difference is $\Delta n=n(\omega,T')-n(\omega,T)$ and $k=\omega/c$. The following calculation gives the first generically nonzero coefficient under a regular static-limit assumption, and the **whole radius dependence** at quadratic order in contrast.
 
@@ -27,7 +31,15 @@ Repeated Cartesian indices are summed. The outgoing linear term integrates to ze
 \]
 The tensor in parentheses is the average of $n_z n_j\Pi_n$. This formula uses static response to a linear incident field as well as the ordinary polarizability. Frequency integration of the expansion requires domination, for example bounded static response and a polynomial majorant on the normalized remainder with integrable Planck weighting. It is not a uniform assertion through singular lossless resonances or arbitrary infrared poles. Vanishing contrast or equal temperatures can give identically zero force.
 
-## Dilute comparison and finite size
+## Correspondence with the small-object multipoles
+
+[Müller and Krüger, Sec. III.C, Eq. (15)](https://arxiv.org/pdf/1510.08376) already identify the seventh power without weak contrast. The following identifies the two interference channels of that formula in Cartesian language. For a constant test polarization $e$ let $D_{ij}(e)=\int x_j(\mathcal S e)_i$. Transpose reciprocity of the static Green kernel, including its contact term, implies $\mathcal S^t=\mathcal S$ by $(I-\chi\mathcal G_0)^{-1}\chi=\chi(I-\mathcal G_0\chi)^{-1}$. The transpose is bilinear, without complex conjugation. Thus column j of $D(e)$ is $M_j^t e$. The outgoing amplitude to this order is proportional to
+$$
+ \Pi_s[P e-ika D(e)s] .
+$$
+Here we isolate the outgoing odd term for a constant incident field. In an outgoing momentum average the incoming linear term is even in s and drops. The trace part of D disappears after projection. Its antisymmetric part acts as a cross product with s, a magnetic dipole pattern. Its symmetric traceless part gives the spherical gradient of $s^t D_{\rm st} s/2$, an electric quadrupole. Their interference with the electric dipole $\Pi_s P e$ is precisely the pair of channel types in (15), of orders $a^4$ times $a^3$. The Cartesian weights follow from $\langle s_z s_j\Pi_s\rangle$ in the preceding display, or by interchanging incoming and outgoing polarizations using reciprocity. For a scalar translate of the origin, $M_j$ changes by a real multiple of $P$, whose contribution to the imaginary trace is zero. The addition is the static moment recipe for these channels using uniform and linear test fields. This comparison does not require a new claim of the power or of a general multipole formula.
+
+## Confirmation of the published dilute coefficient and finite-size kernel
 
 At first order $P=(2\pi/3)(\chi_1+\chi_2)I$, $M_z=(\pi/4)(\chi_1-\chi_2)I$ and $M_x=M_y=0$. Thus the leading quadratic result is
 \[
@@ -43,6 +55,23 @@ At arbitrary radius multiply the last integrand by
  \frac{2\pi[2-2\cos(xu)-xu\sin(xu)]}{(xu)^3}\,du,\quad x=ka .
 \]
 Indeed the Born volume transform is the mean contrast times the ball transform plus half the difference times the transform of $\operatorname{sign}z$. Condition on $n-s=u v$ for two uniform independent directions. The density of $u$ is $u/2$, the conditional mean of $n$ is $uv/2$, and the polarization trace is $1+(1-u^2/2)^2$. Only the interference survives. The angular average of $v_z$ times the imaginary signed transform is $2\pi\int_0^1 t^2 j_1(xut)dt$, yielding the last factor. Its small-argument limit divided by $xu$ is $\pi/6$, giving $R(0)=1$ independently.
+
+## The published quadratic integral in the same normalization
+
+Write $F(q)$ for the unit ball transform and $iG(q)$ for the transform of the signed ball with sign positive above, using $e^{iq\cdot x}$. Both $F,G$ are real. To compare the dimensionless integral in [Milton et al., Sec. V](https://arxiv.org/pdf/2405.15061), let $I$ denote their physical geometry integral and $\mathcal I=8\pi a I$ its dimensionless version. Their upper-hemisphere surface minus disk formula is the divergence theorem applied to the volume integral of half the z derivative of $\operatorname{tr}[(\operatorname{Im}\Gamma)^2]$. For separation vector y,
+$$
+ \operatorname{Im}\Gamma(y)=\frac{k^3}{4\pi}\left\langle\Pi_n e^{ikn\cdot y}\right\rangle_n
+$$
+by applying $k^2 I+\nabla\nabla$ to the scalar sine kernel. Take the opposite sign of the phase for the second factor, which leaves its average unchanged. For $q=x(n-s)$ the product of the upper transform and conjugate lower transform is $(F+iG)^2/4$. Its imaginary part is $FG/2$. Differentiation and the real part give
+$$
+ I=-\frac{k^7a^6}{64\pi^2}
+ \left\langle (n_z-s_z)[1+(n\cdot s)^2] FG \right\rangle_{n,s}.
+$$
+The average is twice the integral multiplying $27/(8\pi^2x)$ in $R(x)$ above, by the density $u/2$. Hence
+$$
+ \mathcal I(x)=-\frac{2\pi}{27} x^8 R(x).
+$$
+This identifies the entire finite-radius quadratic kernel as the known one. The independent four-variable quadrature in the verification script compares the original surface and disk integral at four radii against the one-dimensional expression.
 
 ## Dispersive check
 

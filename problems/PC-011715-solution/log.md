@@ -9,3 +9,9 @@ I checked the empirical recursion with an independent integer cell graph, first 
 Developed with Codex. Dates are UTC. This problem shared a session with other research.
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9235#issuecomment-8107190888). Partial separation of inversion, disk and centered terms with explicit off-frequency tests. The asymptotics of the original weighted wavenumber sum remain open.
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.

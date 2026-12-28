@@ -1,8 +1,12 @@
-# A finite diffusion test for the paired MHz slopes
+# Finite diffusion windows for paired MHz slopes with a Johnson-noise sensitivity check
+
+The revised filter example uses the combined wirebond and capacitor losses under equal transfer. The capacitors account for only about 34% at 345 kHz even with inverse-frequency scaling. The post-milling Al–Cu slope is not treated as a clean surface measurement.
+
+[Brownnutt et al., Eq. (62)](https://arxiv.org/pdf/1409.6572) already give half the normal power and d⁻⁴ for the parallel field of a white normal dipole sheet. See also [Schindler et al.](https://arxiv.org/pdf/1505.01237). [Galve et al., Sec. II](https://arxiv.org/pdf/1703.09657) already give the longitudinal cross-noise zero near R = d and reversal beyond. [Daniilidis et al., Fig. 4 and discussion](https://nikosdaniilidis.github.io/altblog/assets/all-pdf/Daniilidis2014-surface-noise.pdf) identify the possible technical limit. [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9795#issuecomment-8118809356).
 
 **Partial result.** One candidate for the robustness of the frequency slope is diffusion across regions of different normal dipole moment. A change in active population or dipole contrast rescales the power. Changes in mobility can preserve the exponent provided the experimental frequencies stay between the domain and microscopic rates. The observations alone do not identify this mechanism or explain the changed temperature law.
 
-[Brownnutt et al., Sec. V.D.4, Eq. (103)](https://arxiv.org/pdf/1409.6572) already obtained the $`\omega^{-3/2}d^{-4}`$ scaling for the perpendicular component from this patch mechanism. [Sedlacek et al., discussion and Table II](https://arxiv.org/pdf/1809.07761) already found the frequency scaling of the extended adatom diffusion model compatible with the post-milling results. See also [Kim et al., Eq. (4)](https://arxiv.org/pdf/1610.01079). My additions are a finite-walk calculation of the band limits and normalization, a conditional parallel-field and two-ion prediction, a paired-slope and filter comparison, and a bound on a different activated-noise model.
+[Brownnutt et al., Sec. V.D.4, Eq. (103)](https://arxiv.org/pdf/1409.6572) already obtained the $`\omega^{-3/2}d^{-4}`$ scaling for the perpendicular component from this patch mechanism. [Sedlacek et al., discussion and Table II](https://arxiv.org/pdf/1809.07761) already found the frequency scaling of the extended adatom diffusion model compatible with the post-milling results. See also [Kim et al., Eq. (4)](https://arxiv.org/pdf/1610.01079). My additions are a finite-walk calculation of the band limits and normalization, a reproduction of known parallel-field and two-ion results for this source model, a paired-slope and filter comparison, and a bound on a different activated-noise model.
 
 ## What is actually paired
 
@@ -12,7 +16,7 @@ Use one-sided spectra per Hz, $`f=\omega/(2\pi)`$, and $`S_E\propto f^{-\alpha}`
 |---|---:|---:|---:|
 | [Au, in situ, Hite et al., Fig. 4](https://tf.nist.gov/general/pdf/2596.pdf) |1.53 ± 0.07|1.57 ± 0.04|+0.50|
 | [Nb, ex situ, Sedlacek et al., Fig. 5 and Table II](https://arxiv.org/pdf/1809.07761) |1.4 ± 0.2|1.2 ± 0.2|−0.71|
-| [Al–Cu, in situ, Daniilidis et al., Fig. 4](https://nikosdaniilidis.github.io/altblog/assets/all-pdf/Daniilidis2014-surface-noise.pdf) |1.27 ± 0.23|0.95 ± 0.28|−0.88|
+| [Al–Cu, in situ, Daniilidis et al., Fig. 4](https://nikosdaniilidis.github.io/altblog/assets/all-pdf/Daniilidis2014-surface-noise.pdf) |1.27 ± 0.23|0.95 ± 0.28 (near expected Johnson noise, suspected technical limit)|−0.88|
 
 These are comparisons across preparations. The Nb frequency data use traps of the same design and process with a previous unmilled measurement. They are distinct from the ex situ temperature scans on Au and Nb. The in situ gold frequency experiment was also a different experiment from the gold temperature scan. One cannot match a fitted local temperature derivative from one trap to a precise frequency slope from another as though both came from the same spectrum.
 
@@ -70,11 +74,11 @@ For a numerical scale use $`N=2000`$, $`a=0.3`$ nm, $`\lambda=3\cdot10^{11}`$ pe
 
 ### Why the parallel distance law needs a source model
 
-[Sedlacek et al., Table II](https://arxiv.org/pdf/1809.07761) list $`d^{-6}`$ for the extension to diffusion with motion measured parallel to the plane. My $`d^{-4}`$ prediction differs. It is conditional on an extensive, homogeneous plane of *independently fluctuating normal moments* with nonzero spatially white power at wavelengths of order $`d`$. It does not follow from the temporal exponent alone.
+[Sedlacek et al., Table II](https://arxiv.org/pdf/1809.07761) list $`d^{-6}`$ for the extension to diffusion with motion measured parallel to the plane. The earlier white-sheet law has exponent four. It is conditional on an extensive, homogeneous plane of *independently fluctuating normal moments* with nonzero spatially white power at wavelengths of order $`d`$. It does not follow from the temporal exponent alone.
 
 To check the geometry explicitly, a dipole sheet Fourier amplitude $`p_{\mathbf k}`$ produces exterior potential proportional to $`p_{\mathbf k}e^{-kd}`$, so the two field multipliers are $`-ik_x`$ (in plane) and $`k`$ (out of plane), apart from the common factor. For a spatially white sheet, angular integration therefore gives **half** the perpendicular power in either parallel direction, with the same $`\int_0^\infty k^3e^{-2kd}dk`$ and the same distance exponent. A patch centered exactly below the ion has vanishing parallel kernel, but patches at lateral distances of order $`d`$ contribute to the integral. The perpendicular patch law of Brownnutt et al. is consistent with this geometry. In contrast, a fixed small population at generic offsets scaling with $`d`$ loses the area factor of order $`d^2`$. Also a spatially uniform plane of **conserved unchanged** moments transported by ordinary diffusion has source spectrum proportional to $`Dk^2/(\omega^2+D^2 k^4)`$. This follows by Fourier evolution of each density fluctuation with relaxation $`Dk^2`$ and white equal-time variance. At $`\omega\gg D/d^2`$ the extra $`k^2`$ gives $`d^{-6}`$ even on a plane, but then the field spectrum has exponent 2. A locally compensated pair of opposite moment fluctuations can supply a similar extra spatial factor independently of the temporal law. Thus there are geometries and source covariances with a sixth power. I am not deriving the particular sixth-power entry in Table II from the uncorrelated plane used here.
 
-The same hypothesis predicts a more stringent two-ion test. At equal height let the separation be $`R`$ in the $`x`$ direction and $`v=R/(2d)`$. Normalize each field cross spectrum by its zero-separation value. The plane transform of $`e^{-2kd}`$ is proportional to $`2d[(2d)^2+R^2]^{-3/2}`$. Applying minus the second spatial derivative along each axis yields
+The same hypothesis reproduces the two-ion test of Galve et al. At equal height let the separation be $`R`$ in the $`x`$ direction and $`v=R/(2d)`$. Normalize each field cross spectrum by its zero-separation value. The plane transform of $`e^{-2kd}`$ is proportional to $`2d[(2d)^2+R^2]^{-3/2}`$. Applying minus the second spatial derivative along each axis yields
 
 
 ```math
@@ -97,26 +101,18 @@ At a purely phenomenological level a thermally varying density of active fluctua
 
 The fixed $`3/2`$ prediction gives $`\sum[(\alpha_i-1.5)/s_i]^2=10.60`$ for the six slopes in the first table. If errors were independent Gaussian standard deviations with no common systematics, the nominal six-degree tail would be 0.10. This is a scale-of-residuals check. Neither that assumption nor exact common scaling is required. The two points furthest from the prediction are milled Al–Cu and milled Au, each less than two quoted errors away.
 
-Daniilidis et al. report that before treatment 2–20% of the noise could be interference. After treatment the decreasing fit is confined to about 200–580 kHz. The peak near 800 kHz is a reason to exclude the higher band. They discuss Johnson noise from the wiring and filter capacitors and estimate real impedances of order 6–8 ohms. In contrast Hite et al. estimate only $`2.5\cdot10^{-15}`$ in field noise units at 3.6 MHz from their Au apparatus's filtered electrodes.
+Daniilidis et al. associate the post-milling fit 0.95 ± 0.28 over 200–580 kHz with levels close to expected Johnson noise and suspect a technical limit. Their estimate combines about 5 Ω in wirebonds with about 0.1 Ω and 0.8 Ω of capacitor losses at 1 MHz. With equal flat transfer, and even scaling both losses inversely with frequency, the capacitor fraction of this technical component at 345 kHz is only (0.9/0.345)/(5+0.9/0.345) ≈ 0.343.
 
-Include a filter component with pivot fraction $`w`$ at $`f_*=\sqrt{0.2\cdot0.58}`$ MHz. The normalized spectrum is
+As an illustrative sensitivity check use f in MHz and T(f) = 5 + 0.9/f. Normalize the finite-walk spectrum F and T at the geometric band center f* = √(0.2 × 0.58). Take the secant exponent of (1−w)F(f)/F(f*) + w T(f)/T(f*) over that same fit interval.
 
+| Technical fraction w at f* | Exponent |
+|---:|---:|
+|0.0|1.49753|
+|0.3|1.13956|
+|0.6|0.80325|
+|1.0|0.34898|
 
-```math
-(1-w)F(f,\nu)/F(f_*,\nu)+w(f/f_*)^{-\alpha_d}.
-```
-
-
-The local slope is a weighted mean. A nearly constant real impedance gives $`\alpha_d=0`$ for a flat field transfer function. For a capacitor with slowly varying loss tangent the series dissipation $`\operatorname{Re}Z\simeq \tan\delta/(\omega C)`$ gives $`\alpha_d=1`$ under the same transfer assumption. The latter is a limiting model, not a measurement of the particular filter. The calculated band secants are
-
-| Pivot fraction | constant resistance | constant loss tangent |
-|---:|---:|---:|
-|0|1.498|1.498|
-|0.3|1.036|1.348|
-|0.6|0.606|1.199|
-|0.9|0.161|1.050|
-
-For example a 30% white contribution or a 90% dielectric contribution is consistent with the observed $`0.95(28)`$. A 90% flat white contribution with flat transfer would give a much smaller slope. Characterization of the actual transfer function and loss is needed to separate these cases. One must not use the post-Al–Cu exponent alone as a surface measurement.
+This mixture uses the combined resistances. A change in technical fraction moves the fitted slope even with the same underlying surface process. The actual electrode transfer functions and losses would be needed for an inference on this apparatus. A resonance near 800 kHz further limits extrapolation.
 
 ## 4. A conditional test for independent activated two-state rates
 

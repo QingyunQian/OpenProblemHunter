@@ -1,10 +1,38 @@
-# Sliding pumps phonons and electrons through different rates
+# Independent momentum shifts in a localized sliding-contact model
 
-A small phonon energy relative to the electronic energy scale at the same momentum does not by itself give a small ratio of currents. Below I compute the two currents and the work split in a moving-reservoir model. The phonons have their own driven dynamics and the electronic occupation and phonon number can be correlated. I distinguish work at the mechanical input from heat deposited in the lattice.
+The equal-shift table is a special case. A new separate-momentum calculation checks both ratios and stationary heat under changes in the rate inputs, with current conservation and heat balance.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9191#issuecomment-8106674284) identified the distinct electronic momentum in [Alicki and Jenkins, Eq. (30)](https://arxiv.org/abs/1904.11997) and requested parameter controls.
+
+## Independent electron and mode momenta
+
+Use $D=\sigma\hbar k_e V_s$ in both direct and assisted **electronic** transitions. The displacement operator changes the internal mode energy by $s u$. In this localized-contact model it need not change the tangential Fourier component of the moving hopping amplitude. Let $D_p=\sigma\hbar Q V_s$ for the independent mode generator. The two signs are correlated by the chosen patch population. The contact breaks conservation of tangential crystal momentum in the reduced subsystem. Rates and phases for the three processes are separate inputs. In particular the old equal-shift example is the special choice $k_e=Q$. There is no Fermi velocity input.
+
+Use the first table below only at that equality. For independent shifts use the electronic D in all Fermi functions and electronic heat currents, $D_p$ in every moving Bose factor, mode heat $-uI_0-(u-D_p)I_p$ and mechanical powers $P_p=\sum D_p I_p$, $P_d=\sum D J_d$, $P_a=\sum D(J_-+J_+)$. This preserves the conservation and entropy checks. The moving damping is $g_p(u-D_p)$ and the isolated-mode occupation uses $D_p$ instead of D.
+
+At $V_s/v_{\rm ph}=.001$, use $k_e/Q=1$, $a=.04$ and the nominal parameters below, varying one entry per row. The last column is generator work divided by the two electronic work channels including sidebands.
+
+|changed input|assisted/direct|generator share|generator/electronic|
+|---|---:|---:|---:|
+|none|.2852|.8809|7.397|
+|$k_e/Q=.25$|.8778|.9915|116.25|
+|$k_e/Q=4$|.1826|.3176|.4654|
+|$g_p=.003$|.1521|.0494|.0520|
+|$g_p=8$|1.1198|.9736|36.84|
+|$g_0=.1$|1.1971|.6165|1.608|
+|$g_0=10$|.1976|.8917|8.229|
+|$t=.03$|2.8679|.9558|21.63|
+|$t=3$|.0268|.7269|2.661|
+|$E=.25$|.5393|.8565|5.967|
+|$E=4$|.3992|.9876|79.45|
+
+[separate.py](separate.py) also sweeps the sideband coefficient, tests zero shift of the mode generator and repeats the calculations at .1. [Results](separate.txt) include absolute currents, work fractions and stationary lattice heat, with k denoting $k_e/Q$. Compared cutoffs 120 and 180 change the printed observables by less than .0002 in absolute units. The estimated raw truncation allowance at 120 is below $10^{-23}$. Large ratios may involve a small denominator. This comparison cannot quantify momentum-selective ballistic tunneling or test a particular speed ratio involving the Fermi velocity.
+
+## Equal-shift reference model Below I compute the two currents and the work split in a moving-reservoir model. The phonons have their own driven dynamics and the electronic occupation and phonon number can be correlated. I distinguish work at the mechanical input from heat deposited in the lattice.
 
 ## Model and scope
 
-Consider independent interface patches. In the frame of a surface level on solid A the level has occupation $`x=0,1`$, energy $`E`$ relative to the common chemical potential and a soft mode of energy $`u=\hbar Qv_{\rm ph}`$ with occupation $`n`$. A labelling sign $`\sigma=\pm1`$ selects the momentum channel at the moving B interface. Work per positive transfer of that momentum is $`D=\sigma\hbar Q V_s`$. Use a pair of equally weighted, independent patches with opposite momentum selection. There is no net imposed electrical bias. The level can be on B instead, interchanging the labels and the sign of the measured **charge** transfer. The same calculation gives its current. The two patch densities, energies and tunneling rates need not be equal.
+Consider independent interface patches. In the frame of a surface level on solid A the level has occupation $`x=0,1`$, energy $`E`$ relative to the common chemical potential and a soft mode of energy $`u=\hbar Qv_{\rm ph}`$ with occupation $`n`$. A labelling sign $`\sigma=\pm1`$ selects the momentum channel at the moving B interface. In the special case of equal electronic and generator wave numbers, work per positive transfer is $`D=\sigma\hbar Q V_s`$. Use a pair of equally weighted, independent patches with opposite momentum selection. There is no net imposed electrical bias. The level can be on B instead, interchanging the labels and the sign of the measured **charge** transfer. The same calculation gives its current. The two patch densities, energies and tunneling rates need not be equal.
 
 Here is one microscopic weak-coupling realization. Couple a surface creation operator to annihilation in the stationary fermion bath and to annihilation in the moving one. On the moving side include a hopping term linear in the mode displacement, proportional to $`b+b^\dagger`$, in addition to the direct amplitude. Use a sliding Fourier harmonic $`e^{-iDt/\hbar}`$ on the forward moving-side operators, with conjugate harmonic on the reverse. A separate bath of surface fluctuations on the moving body drives $`b^\dagger`$ with the same harmonic. A stationary Ohmic bath damps the mode. Patches are localized so the contact can take residual momentum. The energy $`D`$ is assigned once per moving-side jump even if it also changes the internal phonon number.
 
@@ -80,7 +108,7 @@ Use units $`u=1`$, $`\beta=1`$, $`E=1`$ and rates $`l=1,t=.3,g_0u=3,g_pu=.5`$ ti
 
 For example at $`v=.1,a=.04`$, the computed means $`\langle n\rangle`$ are .5953 and .5692. The stationary phonon bath gets .1972 of the power. The direct and assisted particle currents are .00019649 and .00005609 in common rate units. With assisted hopping switched off the direct current is .00020943. The extra process both contributes a new current and changes the old one. The two signs cancel the linear-in-speed term in their summed particle current. They add at order $`v^2`$ in mechanical dissipation.
 
-The small-speed examples can have $`v_{\rm ph}/v_F=10^{-3}`$ and $`V_s=1`$ m/s for $`v_{\rm ph}=1000`$ m/s. The electronic energy change $`\hbar Q v_F`$ for a specified ballistic longitudinal momentum change then exceeds $`u`$ by a factor of 1000. It is **not** a lower bound on the energy mismatch of two tunneling states in broad reservoirs at a localized surface. The Golden Rule samples near-resonant states at $`E+su-D`$. The assisted matrix element, electronic phase space and occupation all enter. Thus the energy-ratio argument alone fails in this controlled model. Small assisted coupling can justify neglect, and momentum-selective clean interfaces with suppressed spectral weight can give different results. Numerical shares are predictions for these parameters, not inferred values for a particular real contact.
+These parameter values describe a broad-band localized-contact model. Deriving the driving harmonics and matrix elements from an interface and testing the original ballistic velocity comparison require additional electronic structure.
 
 ## Controlling the phonon ladder
 

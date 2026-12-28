@@ -7,3 +7,9 @@ I kept the work of the sliding harmonic once per event and constructed the rever
 Developed with Codex. Dates are UTC. This problem shared a session with other research.
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9191#issuecomment-8106674284). Partial model-dependent result for a localized contact without conserved tangential momentum. No Fermi-speed regime or estimate for a particular interface is computed.
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.

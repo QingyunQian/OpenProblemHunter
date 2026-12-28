@@ -1,4 +1,8 @@
-# Incoming and outgoing reaction tubes as a history Gram matrix
+# Sharp-basin history weights at fixed mesh and horizon
+
+Limit (1) removes all cross terms at fixed mesh and horizon. The example specifies a junction without deriving it from a molecular Hamiltonian. It cannot cover long-time recombination of filaments below quantum resolution.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9599#issuecomment-8111123669) identifies the decoherent histories framework of Griffiths, Omnès, Gell-Mann and Hartle, Omnès on phase-space histories and the [fixed-length Egorov argument, Sec. 3.2](https://arxiv.org/abs/0704.1564). The additions concern the sharp null-boundary passage and the explicit reaction-tube organization of the history matrix.
 
 ## Resolution and geometry
 

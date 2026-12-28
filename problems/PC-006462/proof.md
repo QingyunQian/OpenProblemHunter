@@ -1,4 +1,8 @@
-# A fixed-clock ambiguity of the test-field power spectra
+# A short-time power comparison for two fixed cutoffs in projected test-field dynamics
+
+Section 1a uses two fixed cutoff functions. Section 2 instead adapts the weights to the state at each time to enforce matched coefficients. That extra freedom can also operate with finite moments. The product projection and symmetrization are assumptions.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9721#issuecomment-8112494061) points to the existing test-operator ambiguity after [KKL Eq. (19)](https://arxiv.org/abs/1912.02556).
 
 ## Claim
 
@@ -33,7 +37,24 @@ The term $i\dot c\,\chi/2$ before normalization is essential. For merely continu
 
 For the baseline $f_R(x)=\exp[-(x/R)^4]$, $c\to\langle\phi,H\phi\rangle=1$ uniformly over any compact clock interval. Indeed the image of $\phi$ under the strongly continuous background evolution on a compact time interval is compact, and $f_R(a)\to I$ strongly with norm bounded by one. Move the weight onto the first vector and bound the other by $\|H\phi\|$. Large finite $R$ therefore guarantees $c>1/2$. Positivity of $m$ is immediate and $v>0$ when the state has positive-volume support. All entries are continuous. The cutoff can be held fixed in time. Already for such weights $B/A$ depends strictly on $R$ for a nontrivial scale-factor distribution: differentiation with respect to $R^{-4}$ gives minus the variance of $x^4$ under the normalized tilted measure. A common rescaling of both coefficients cannot account for this.
 
-## 2. Two weights with matched clocks
+## 1a. Final powers with fixed cutoff functions
+
+Fix two scales $R_1<R_2$ in advance and use $f_{R_i}$ at all clock times, independently of the state. Consider the class obeying Section 1 with $c_i>0$ on a right neighborhood of preparation and non-point scale distribution there at preparation. This includes divergent fourth moments at that instant provided the stated domain assumptions hold and the two cutoffs have positive clock factors. For any such background the variance argument gives $B_1/A_1\ne B_2/A_2$ initially. No independent tuning at successive times is used.
+
+For a fixed nonzero mode k take the same centred Gaussian with zero symmetrized position-momentum covariance and initial variances $U,P>0$. In elapsed clock time t the transfer coefficients from (1) obey
+$$
+ u_i(t)=1-\tfrac12 k^2 A_i(0)B_i(0)t^2+o(t^2),\qquad
+ w_i(t)=A_i(0)t+o(t).
+$$
+Indeed insert the momentum equation into the position integral once and use continuity of the coefficients on the shrinking integration triangle. Thus the measured position variance at the observation clock is
+$$
+ U+t^2[P A_i(0)^2-k^2 U A_i(0)B_i(0)]+o(t^2).
+$$
+The difference of the quadratic coefficients, divided by U, is affine in $P/U$ and cannot vanish identically. Equality of its slopes would give identical positive A, then equality of its intercepts would force identical B. Consequently every positive variance ratio except at most one yields different final powers for all sufficiently short positive intervals. For example test the two fixed Gaussian preparations with variance ratios one and two in the same canonical units. At least one distinguishes the pair. A common conversion factor preserves this difference.
+
+This comparison does not hold both endpoint coefficients fixed, and can also apply at finite moments. It answers the fixed-cutoff question only within the selected projected dynamics. The following stronger matching of coefficients uses state- and time-dependent controls and has a different interpretation.
+
+## 2. State-dependent weights with matched clocks
 
 Fix a compact interval $[T_i,T_f]$ with positive-volume support and with divergent fourth moment on a dense set of interior times. For the quantizations with KKL property (5) this follows by applying it to the normalized $\phi$, for which $H\phi\ne0$. A finite fourth moment implies a finite first moment, so a finite fourth moment is possible at most at one time. No such inference is needed for a sector without property (5). This last hypothesis is used only to locate a regular point of the following moment construction. More generally one divergent time in a locally constant-rank patch suffices. At time $T$ consider real linear functionals on smooth real compactly supported tests $h$ in $0<x<\infty$:
 $$

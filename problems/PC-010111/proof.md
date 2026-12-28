@@ -1,4 +1,8 @@
-# A quarter-scale obstruction to recovering local fields from energies and a state
+# A quantitative obstruction for an exceptional isospectral current-algebra pair
+
+The distinction between spectra and current correlators is known. The extra conclusion is a single normalized minimax lower bound allowing basis alignment.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9675#issuecomment-8111981258) identifies [Plamadeala, Mulligan and Nayak](https://arxiv.org/abs/1304.0772) for identical scaling dimensions and differing current correlators.
 
 ## Recovery criterion
 

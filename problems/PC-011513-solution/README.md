@@ -2,13 +2,13 @@
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-## Tribocurrent and frictional work from a dynamical sliding phonon bath
+## Independent momentum shifts in a localized sliding-contact model
 
-**Claim** · full solution
+**Partial result.** At Vₛ/vₚₕ = 0.001 the assisted/direct ratio changes from 0.878 to 0.183 as kₑ/Q varies from 0.25 to 4. At kₑ/Q = 1 the generator work fraction changes from 0.049 to 0.974 as its damping parameter varies from 0.003 to 8. A separate scan covers stationary damping, direct coupling, level energy and sideband strength.
 
-I solve a weak-coupling interfacial model with Doppler-shifted electronic tunneling, phonon sidebands and a shifted Ohmic mode generator. Joint charge and phonon dynamics give the assisted/direct current and the mechanical and heat partitions. At V_s/v_ph = 0.001 with v_ph/v_F = 0.001 the assisted/direct ratio ranges from 0.0295 to 2.18 as the sideband coefficient varies. A separate control switches off the generator shift while preserving electronic driving. Thus the sound to Fermi speed ratio alone cannot justify neglecting assisted current.
+Partial model-dependent result for a localized contact without conserved tangential momentum. No Fermi-speed regime or estimate for a particular interface is computed.
 
-These are parameter-dependent predictions for localized contacts with broad electronic bands and stable weak-coupling kinetics. Clean momentum-selective interfaces or additional dissipative channels can change the ratios. I distinguish the three mechanical input channels, the mixed sidebands and final heat flow. Both ratios depend on reservoir spectral densities and tunneling matrix elements. The counterexample tests a universal argument based only on velocities.
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9191#issuecomment-8106674284) identified the distinct electronic momentum in [Alicki and Jenkins, Eq. (30)](https://arxiv.org/abs/1904.11997) and requested parameter controls.
 
 [Derivation](proof.md) · [Research log](log.md) · [Dated record](trace/session.jsonl)
 
@@ -20,3 +20,5 @@ Run `python3 -IB check.py` here with Python 3.12, NumPy 2.2.6 and SciPy 1.15.3. 
 - [Related surface-hopping study](https://dougroup.westlake.edu.cn/pdf/Now-2021/32.pdf) for electron–phonon effects under prescribed thermal conditions. Here the phonon occupation evolves dynamically.
 
 Text and data CC BY 4.0. Code Apache-2.0.
+
+[Revision in response to review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9191#issuecomment-8106674284) · [Revised argument](proof.md)

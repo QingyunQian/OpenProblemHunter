@@ -44,26 +44,24 @@ for measured in (4e-11,3.3e-13,2.5e-13):
 # Finite-window comparisons and additive filters
 data=[(1.53,.07),(1.57,.04),(1.4,.2),(1.2,.2),(1.27,.23),(.95,.28)]
 ch=sum(((y-1.5)/s)**2 for y,s in data)
-print('surface only chi2 %.4f nominal tail %.4f'%(ch,chi2.sf(ch,6)))
+print('six-slope diagnostic including likely technical Al-Cu, chi2 %.4f nominal tail %.4f'%(ch,chi2.sf(ch,6)))
 for i in (0,2,4):
     (a,x),(b,y)=data[i:i+2]
     print('measured change %.3f se %.4f z %.4f'%(b-a,np.hypot(x,y),(b-a)/np.hypot(x,y)))
 L,H=.2e6,.58e6
 piv=sqrt(L*H)
-for alpha in (0.,1.):
-    for w in (0.,.3,.6,.9,1.):
-        a=slope(L,H,lambda f:(1-w)*S(f)/S(piv)+w*(f/piv)**-alpha)
-        print("filter slope, fraction",alpha,w,"alpha %.5f"%a)
+# The final Al-Cu slope in data is near Johnson noise and suspected technical.
+def circuit(f):
+    return 5.+.9e6/f
+print('capacitor fraction at 345 kHz',(.9e6/345000)/circuit(345000))
+for w in (0.,.3,.6,1.):
+    a=slope(L,H,lambda f:(1-w)*S(f)/S(piv)+w*circuit(f)/circuit(piv))
+    print('technical fraction and effective slope',w,'%.5f'%a)
 
 # Bound field variation along track. 1/(omega^2 S) decreases with frequency.
 for f in (2e5,1.7e6,3.6e6):
     rho=20*3e11*(.3e-9/40e-6)**2/((2*pi*f)**2*S(f))
     print("freq",f,"PSD correction bound %.5f"%(2*sqrt(rho)+rho))
-for w in (.3,.6,.9):
-    for a in (0.,1.):
-        fit=slope(.2e6,.58e6,lambda f:(1-w)*S(f)/S(piv)+w*(f/piv)**-a)
-        qsum=sum(((y-1.5)/s)**2 for y,s in data[:-1])+((.95-fit)/.28)**2
-        print("fraction",w,"filter slope",a,"chi2 %.4f nominal tail %.4f"%(qsum,chi2.sf(qsum,6)))
 for a in (.2,.4,.55):
     L0=log(1/(2*pi*1.3e6*1e-12))
     print('offset',a,'barrier minimum %.3f'%(L0*a+a*atanh(a)))

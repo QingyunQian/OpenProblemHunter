@@ -2,15 +2,13 @@
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-## A negative concavity contribution to the short-time non-Gaussian dip in Brownian MCT
+## Early-time memory decomposition and longer-lag dip tests in Brownian MCT
 
-**Claim** · full solution
+**Partial result.** On a fixed MK grid the sampled minima at d = 3 and 4 are about −0.0158 and −0.1868, well after scaled lag 12. A nonpositive concavity term and a sign-changing radial term both contribute. At d = 20 the lowest sampled value is an endpoint, with a larger radial than concavity term. The early-time limit alone cannot explain the dip.
 
-I separate the fourth-moment deviation into three exact memory responses. Slowing of the mean-square displacement produces a nonpositive contribution, opposed by an angular curvature term. The MK calculation changes sign from d=3 to 4 and deepens through d=20 at a common scaled lag. A growing-cutoff high-dimensional limit gives an explicit negative function. In the corrected structured hard-sphere control, the d=3 total at scaled lag 12 is −0.06962 on the finest test.
+Partial result on early-time response and sampled MK minima. A quantitative near-arrest explanation across dimensions and higher-dimensional structured hard-sphere tests remain open.
 
-**Correction of 26 December 2026.** This version replaces the three HS rows of the initial archive. I restored a missing factor of $q^2$ in the auxiliary collective memory, checked the initial kernel against independent direct quadrature and repeated the propagation including a finer angular and time grid. All MK rows, the tagged-particle argument and Eqs. (1)–(3) are unchanged.
-
-This addresses the mechanism in the overdamped equations of the source. The analytic limit specifies the density, wave-number and time scaling. The calculation distinguishes the finite-time excursion from the first cutoff Taylor coefficient and from later negative quartic moments. The comparisons use a common scaled lag, without assuming a dimension-monotonicity theorem for arbitrary density or an unregulated zero-time expansion.
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9267#issuecomment-8107585363) pointed out the longer time scale, radial dominance at high dimension and fixed-d high-density limit.
 
 [Derivation](proof.md) · [Research log](log.md) · [Dated record](trace/session.jsonl)
 
@@ -23,3 +21,5 @@ Run `python3 -IB check.py` here with Python 3.12, NumPy 2.2.6 and SciPy 1.15.3, 
 - [Tagged-particle dynamics in a hard-sphere system](https://arxiv.org/abs/cond-mat/0406036) and [hard-sphere direct correlations](https://research.ibm.com/publications/direct-correlation-function-hard-sphere-fluid) for the structured control. See [Eqs. (3a)–(3d)](https://arxiv.org/pdf/cond-mat/0406036) and [Eq. (5)](https://arxiv.org/pdf/1003.4559) for the collective normalization.
 
 Text and data CC BY 4.0. Code Apache-2.0.
+
+[Revision in response to review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9267#issuecomment-8107585363) · [Revised argument](proof.md)

@@ -1,6 +1,10 @@
-# The ETH plateau edge is not a function of the first conserved overlap
+# Conditional ETH edge laws for a prescribed diffusive profile
 
-There are two different questions in [PC-6983](https://openrsi.foundation/openrsi-physics/#commons/p/PC-6983). At the stated level of generality there is no universal edge law. I give exact transformations within one Hamiltonian and one sector. For the narrower physical question about fixed observables with a diffusive projection I also compute the operational edge in an explicit hydrodynamic class. The marginal result depends on the chosen fractional threshold, even in its exponent.
+At ω = x/L² with bounded x and fixed a ≠ 0 the multiplier is a² + O(L⁻⁴). After normalization the limiting L⁻² edge is unchanged. For a = 0 the plateau vanishes. The size-dependent comparison does not establish a movable diffusive edge for a fixed probe.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9690#issuecomment-8112303429) notes that the derivative spectral multiplier ω² and zero overlap with conserved powers are known from [Capizzi et al.](https://arxiv.org/abs/2405.16975). The profile estimates and the size-dependent example are the additions.
+
+The finite-size counterexample allows an L-dependent observable. The second calculation assumes a specified low-frequency profile.
 
 ## Exact finite-system operations
 

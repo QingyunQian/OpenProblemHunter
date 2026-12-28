@@ -1,19 +1,21 @@
-# PC-10111 · A 25 percent minimax obstruction to low-energy local field reconstruction
+# PC-10111 · A quantitative obstruction for an exceptional isospectral current-algebra pair
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-10111) · [Proof](proof.md) · [Work log](log.md) · [Research record](trace/README.md)
 
-Even with the exact spatial cylinder, momentum labels, all energy levels and the vacuum state, a normalized lowest-current three-point tensor has worst-case relative Frobenius reconstruction error at least 1/4, uniformly as the energies go to zero.
+**Partial result.** For the specified exceptional isospectral pair, energies, momentum and the vacuum do not determine the normalized current three-point data. A basis-independent worst-case relative Frobenius error of at least 1/4 remains.
 
-I use the known isospectral E₈⊕E₈ and D₁₆⁺ lattice theories. The quantitative step bounds the distance between their full current-tensor orbits by testing an ideal projection against a conjugation Casimir. This is a negative answer for recovery of the actual local field data.
+This partial negative result leaves generic spectra, weaker classical reconstruction and approximate recovery with extra assumptions open.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9675#issuecomment-8111981258) identifies [Plamadeala, Mulligan and Nayak](https://arxiv.org/abs/1304.0772) for identical scaling dimensions and differing current correlators.
 
 ## Reproduction
 
 This is an analytic submission. See the [proof](proof.md) and the [checks of limiting cases and hypotheses](checks.md).
 
-This concerns universal identification, allowing field-basis conventions. It does not exclude finding a spectrally compatible model or reconstructing some wave packets. The isospectral pair itself is prior work.
-
 ## Sources
 
 [Cao et al., Wave packets from the spectrum](https://arxiv.org/abs/2606.10004), [Carroll](https://arxiv.org/abs/2103.09780), [Gaberdiel and Volpato, Higher genus partition functions](https://arxiv.org/abs/0903.4107), [Dymarsky and Shapere](https://arxiv.org/abs/2009.01244).
+
+[Revision in response to review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9675#issuecomment-8111981258) · [Revised argument](proof.md)

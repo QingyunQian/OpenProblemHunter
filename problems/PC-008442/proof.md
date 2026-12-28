@@ -1,6 +1,10 @@
-# End enhancement is not an identifying spectrum in an inhomogeneous wire
+# Finite-pulse spectra of wires with locally topological islands at all probed windows
 
-I use the optical observable of the question, an end or interior current or polarization time trace under a finite local pulse, followed by a windowed Fourier transform. A comparison alone has **no uniform spectral separation** over the allowed inhomogeneities. I show an exact degeneracy in the projected single-band description and a finite-precision obstruction in connected spinful Rashba wires, with a conditional way to resolve an ordinary split level. The distinction between these two strengths of conclusion matters.
+The quantitative addition is an optical estimate including strong local driving, simultaneously for a finite set of windows and all Fourier frequencies. The required Rashba buffers grow beyond both the dynamical propagation and thermal approximation lengths at the requested precision. The construction needs a locally matching region around each illuminated or read-out spot.
+
+[Moore, Stanescu and Tewari, Phys. Rev. B 97, 165302](https://arxiv.org/pdf/1711.06256) already identify the local indistinguishability of partially separated Andreev states, including Majoranas on locally topological segments. [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9695#issuecomment-8112133782).
+
+I use the optical observable of the question, an end or interior current or polarization time trace under a finite local pulse, followed by a windowed Fourier transform. A comparison alone has **no uniform spectral separation** within the class with matched islands at every tested location. I show an exact degeneracy in the projected single-band description and a finite-precision obstruction in connected spinful Rashba wires, with a conditional way to resolve an ordinary split level. The distinction between these two strengths of conclusion matters.
 
 ## Exact local spectra in a superconducting dimer limit
 

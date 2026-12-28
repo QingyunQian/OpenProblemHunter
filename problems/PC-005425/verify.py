@@ -44,3 +44,30 @@ for n,xmax in [(64,36),(124,54)]:
     print("local slope %.7g decade ratio %.8g slope %.6g"%(np.log2(values[1]/values[0]),
           values[-1]/values[-2],np.log10(abs(values[-1]/values[-2]))))
     if abs(np.log2(values[1]/values[0])-7)>.005:raise ValueError("power")
+
+# Direct hemisphere minus disk quadrature of Milton et al., Eq. (5.2b).
+# Delta(z)/z^6 = (sinc(z)-j1(z)/z)^2+2*(j1(z)/z)^2.
+def milton(x,order):
+    nodes,w=roots_legendre(order)
+    grid=(nodes+1)/2
+    w=w/2
+    U=grid[:,None,None]
+    r=grid[None,:,None]
+    t=grid[None,None,:] # minus cosine of lower polar angle
+    weights=w[:,None,None]*w[None,:,None]*w[None,None,:]*U*r*r
+    def delta_norm(p2):
+        z=x*np.sqrt(p2)
+        j=spherical_jn(1,z)/z
+        return (np.sinc(z/pi)-j)**2+2*j*j
+    total=0.
+    for phi,wp in zip(2*pi*grid,2*pi*w):
+        dot=np.sqrt(1-t*t)*np.cos(phi)
+        sphere=1+r*r+2*r*(U*t-np.sqrt(1-U*U)*dot)
+        disk=U*U+r*r-2*U*r*dot
+        total+=wp*np.sum(weights*(delta_norm(sphere)-delta_norm(disk)))
+    return x**6*total
+for x in (.5,1.,2.,3.):
+    val=-(2*pi/27)*x**8*kernel(1,100)(x)
+    ref=milton(x,32)
+    print('Milton check',x,'predicted',val,'direct',ref,'relative',abs(val/ref-1))
+    assert abs(val/ref-1)<1.e-7

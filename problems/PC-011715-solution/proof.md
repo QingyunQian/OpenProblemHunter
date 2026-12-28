@@ -1,4 +1,8 @@
-# The two floor terms, the disk shells and what is already in the loop sum
+# Odd corner lengths in the rank and wavenumber loop spectra
+
+The additional spectra show the original sum changing phase and competing with inversion. The exact statement concerns the decomposition and shell coincidences, without a whole-peak attribution.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9235#issuecomment-8107190888) identified the width sensitivity and suggested a nearby-frequency comparison.
 
 **Yes as a source of signal. No as an exclusive assignment of whole peaks.** Inversion inserts a boundary harmonic at every stated repeat. At the leg and the even corner repeats it also inserts a coincident **family** harmonic, often much larger. Some of those very lengths have strong family contributions in the original loop sum, of nearly opposite phase. An odd corner repeat has no coincident disk shell. Even there, finite-window power need not come entirely from inversion.
 
@@ -98,6 +102,21 @@ Subtract initial values from each curve, and the common trend $`a(q^2-U^2)`$ fro
 At $`D_1`$ the **difference** is reproducibly aligned with the predicted negative imaginary signal. The original $`C`$ coefficient is quite window sensitive, particularly for the short window between ranks 38,877,209 and 39,269,906. One cannot infer an intrinsic delta peak from a single nonzero window coefficient. At $`A_1`$ and $`D_2`$ the disk shell dominates the change. At $`A_5`$ and $`D_{10}`$ there is substantial destructive interference.
 
 To check the latter assignment, restrict the **original** $`C`$ sum to angles $`\arctan(n/m)`$ near $`\arctan(3/4)`$ and $`\arctan(1/7)`$ respectively. Use unit weight to half-width $`w/2`$, a raised cosine to zero at $`w`$, and scale its trend by the fraction of total weight retained. At $`w=.055`$ radians the respective Fig. 3.4 coefficients are $`-.825-.816i`$ and $`-.490-.479i`$. At $`w=.11`$ they are $`-.834-.818i`$ and $`-.496-.483i`$. The lower window $`373\le q\le533`$ gives $`-.172-.172i`$ and $`-.106-.102i`$ at the first width, again close to the respective entire $`C`$ coefficients $`-.178-.168i`$ and $`-.106-.101i`$. Thus the large opposing contributions are already concentrated along nonaxial orbit-family directions before rank reindexing.
+
+## Odd-corner lines versus nearby frequencies
+
+Use the same rank ordering, detrending and normalization in windows centred at 9975. For each central length L sample $L+2\pi j/T$ for offsets $j=0,\pm2,\pm4,\pm6,\pm8$, with width T. Use the median modulus of the six samples at $|j|=4,6,8$ as a local comparison scale, including any leakage from neighboring families. This is descriptive, without an independent noise model. The nine-point spectra are in [odd.txt](odd.txt) from [odd.py](odd.py). Columns after lower endpoint, width and order in units of $\pi\sqrt2$ are real part, imaginary part and modulus in turn for Q, C, disk, boundary and centered terms, in the same normalization as above.
+
+|order|width|Q modulus|nearby Q median|C real|C imaginary|nearby C median|
+|---:|---:|---:|---:|---:|---:|---:|
+|1|50|.3390|.1191|−.03765|−.23573|.1166|
+|1|200|.1314|.0883|−.00937|−.03793|.0860|
+|1|600|.0514|.0383|.00710|+.03535|.0356|
+|3|50|.0320|1.1064|−.01508|+.01654|1.0060|
+|3|200|.0149|.0270|.00923|+.01875|.0220|
+|3|600|.0099|.0096|.00930|+.02212|.0083|
+
+The first odd line is relatively large in the short window, where C reinforces the boundary contribution. In the widest window its opposite imaginary part offsets much of the −.07958 boundary amplitude. The third line has no compelling excess, with C opposing the −.02653 boundary term in all three windows. The shortest third-line comparison spans a particularly broad range of physical frequencies and can include large neighboring features. I find no basis here to assign a stable isolated whole peak at either odd length.
 
 ## Reproduction and scope
 

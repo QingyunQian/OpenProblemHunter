@@ -1,4 +1,8 @@
-# A concavity deficit in the memory of the fourth moment
+# Early-time memory decomposition and longer-lag dip tests in Brownian MCT
+
+The added long-lag calculations separate all three terms. The d = 20 values below −1 are closure artifacts. The previously corrected three-dimensional structured control remains separate.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9267#issuecomment-8107585363) pointed out the longer time scale, radial dominance at high dimension and fixed-d high-density limit.
 
 The negative term comes from feeding a *slowing* second moment through two different time arguments. The positive correction that opposes it is an angular curvature term, with a factor $`6/(d+2)`$. It is possible to measure the two contributions separately without fitting a Gaussian. There is also a third, radial correction. It can reinforce the dip.
 
@@ -175,7 +179,29 @@ In particular $`M_c=(q^2/S(q))m_c`$ for the conventional dimensionless memory $`
 
 Use $`K=60`$. At $`y=12`$, 32 angular nodes and 60, 90 and 120 radial intervals give respectively $`-0.08310,-0.06680,-0.06984`$ (240, 480 and 480 time steps). Keeping 120 intervals and increasing to 64 angular nodes and 960 steps gives $`-0.06962`$, from $`-0.36940,-0.00396,+0.30373`$ before rounding. The sign is robust in these tests. The structured liquid can thus already have the negative balance in three dimensions. The high-dimensional shared mechanism does not require that structure.
 
-These are results **within** microscopic Brownian MCT. They identify a source of its transient dip, without a theorem of strict monotonicity for every choice of density or a prediction that exact particle dynamics must have the dip. In particular (3) is a specified early-time limit, separate from the later negative quartic moments discussed in the source appendix.
+## Longer-lag checks in MK
+
+The common early lag does not locate the dip. [dips.py](dips.py) repeats the original fixed $N=K=60$, 20-angle discretization with longer histories. The rows below report sampled minima over the indicated intervals, including endpoints.
+
+|d|step|end|location|total|concavity|radial|angular|
+|---:|---:|---:|---:|---:|---:|---:|---:|
+|3|.2|320|150.2|−.01584|−.46217|+.00354|+.44280|
+|3|.1|320|148.7|−.01582|−.46228|+.00357|+.44290|
+|4|.2|800|400.6|−.18682|−.67086|−.05600|+.54005|
+|4|.1|800|397.7|−.18682|−.67090|−.05600|+.54008|
+|20|.25|1200|1200|−1.65354|−.95021|−.82602|+.12269|
+|20|2|24000|24000|−1.95379|−.98206|−1.11020|+.13848|
+
+For d = 3,4 the finer runs recover to +.00370 and −.16860 respectively by the final point. The change of the total between the two minima is about −.171. The concavity contribution changes by −.209 and the radial one by −.060, offset by +.097 in angular response. The shape of the correlator as a function of squared wave number therefore matters. For d = 20 both lowest values are **endpoints**, with no resolved minimum or recovery. The longest run is a coarse step diagnostic only. Values below −1 imply negative fourth moments in this closure and cannot be physical probability moments. [Full output](dips.txt) includes small-wave-number residuals. No continuum extrapolation of the minima is made.
+
+To control the radial term write $u=f_x+A f=e^{-Ax}\partial_x(e^{Ax}f)$ at fixed lag. Then $u(0)=0$, $\partial_x u(0)=2B-A^2$, and for $C,f\ge0$ its weighted sign records slopes relative to the matched Gaussian. Where the initial slope dominates, a negative fourth-moment deviation gives a negative radial source at small x. The entire radial response in (1), denoted by $\alpha_R$, is exactly
+$$
+ \alpha_R(y)=\frac{2}{A(y)^2}\int_{v+w\le y,\ v,w\ge0}
+ R(y-v-w)\,dA(v)\,dA(w).
+$$
+Consequently $|\alpha_R(y)|\le2\sup_{s\le y}\int dw(k)\, |C(k,s)u(x,s)|$. This follows by positivity of $dA$ and bounding the triangle by the square. It highlights why small radial residuals early on cannot bound the dip. In particular the long-lag d = 20 estimate requires a sizable weighted mismatch. The early-limit proof works also at fixed d with bounded cutoff and arbitrarily large density in MK, since $k^2/M_*$ then vanishes uniformly. Equation (3) decreases monotonically to −1 and has no recovery. It is insufficient as a dimension-specific mechanism for the minimum.
+
+These are results **within** microscopic Brownian MCT. They identify an early negative contribution, without a theorem of strict monotonicity for every choice of density or a prediction that exact particle dynamics must have the dip. In particular (3) is a specified early-time limit, separate from the later negative quartic moments discussed in the source appendix.
 
 ## Contributor
 
