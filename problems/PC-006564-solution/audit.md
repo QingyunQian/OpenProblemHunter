@@ -12,6 +12,8 @@
 
 **Quantifiers.** The machine may choose its oracle queries and when to switch based on previous answers. The clocked truncation handles this without assuming a global switch bound on other oracles. The constructed oracle is common to all machines. The lower-bound subsequence and its constant may depend on the decider.
 
+**Tradeoff.** [The supplement](tradeoff.md) uses a larger batch $`8b+20`$ for a possibly growing width exponent $`b`$. A fixed additive allowance in a batch of $`4b+O(1)`$ would not automatically absorb $`16^{4b}`$. The independent-block argument uses only oracle bits addressable under finite truncations, even if a machine does not halt on some outside oracles. The product bound is on two maxima at the same unary input.
+
 ## Contributor
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
