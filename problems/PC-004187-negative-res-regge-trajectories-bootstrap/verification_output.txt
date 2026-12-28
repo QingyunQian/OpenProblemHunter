@@ -1,0 +1,77 @@
+========================================================================================
+PC-4187 (PC-004187) INDEPENDENT VERIFICATION SUITE
+========================================================================================
+
+[CHECK 1] Pure chi_0 threshold model, AB-arc virtual-state emergence, and Mandelstam rho_tu^(1)
+  Pure chi_0 l=2: virtual s_V = 0.395387 | complex zero = (-7.87858+0.85840i) | |S_l|=4.6e-16
+  Pure chi_0 l=4: virtual s_V = 0.125683 | complex zero = (-1.38225+0.28566i) | |S_l|=4.7e-16
+  Pure chi_0 l=6: virtual s_V = 0.060651 | complex zero = (-0.59520+0.12525i) | |S_l|=1.1e-15
+  Pure chi_0 FG continuation l=2.0 -> l=0.2: s(0.2) = (+3.1876+0.6354i) -> approaches s = +4 (chi_0)
+  AB-arc virtual model eps=0.00 (m_V^2=4.0000): l=2 zero = (-7.8786+0.8584i)
+  AB-arc virtual model eps=0.04 (m_V^2=3.9984): l=2 zero = (-8.0119+0.6028i)
+  AB-arc virtual model eps=0.08 (m_V^2=3.9936): l=2 zero = (-8.1212+0.3408i)
+  AB-arc virtual model eps=0.10 (m_V^2=3.9900): l=2 zero = (-8.1322+0.2021i)
+  AB-arc virtual model eps=0.12 (m_V^2=3.9856): l=2 zero = (-8.0971+0.1173i)
+  AB-arc virtual model eps=0.14 (m_V^2=3.9804): l=2 zero = (-8.0768+0.0761i)
+  Exact Mandelstam 1st-order (max rho=129.2) at s=-10.0+0.5i: |S2_chi0+dT2| = 0.7022
+  Exact Mandelstam 1st-order (max rho=129.2) at s=-15.0+0.5i: |S2_chi0+dT2| = 0.5723
+  Exact Mandelstam 1st-order (max rho=129.2) at s=-25.0+0.5i: |S2_chi0+dT2| = 0.6670
+  [PASS] Check 1
+
+[CHECK 2] Bernstein-Walsh conformal amplification law vs SVD condition numbers
+  sigma=  6.67: r0=-0.10102, G_BW(t=4)=6.7508, G_BW(t=sig)=5.1896, cond(8,12,16)=(3.00e+05,1.25e+08,4.90e+10), emp_base=4.483
+  sigma= 12.00: r0=+0.17157, G_BW(t=4)=4.6116, G_BW(t=sig)=3.8891, cond(8,12,16)=(3.99e+04,5.82e+06,1.02e+09), emp_base=3.555
+  sigma= 30.00: r0=+0.43654, G_BW(t=4)=3.2624, G_BW(t=sig)=3.1728, cond(8,12,16)=(7.84e+03,5.32e+05,4.46e+07), emp_base=2.947
+  [PASS] Check 2
+
+[CHECK 3] Full primal S-matrix bootstrap sweep (cusp B, shifted sigma, ridge, Karplus, AB arc)
+  B_N8        | c00=2.661283 c10=0.061747 c01=0.058708 | forb=    11.0 vIn=2.7e-07 | |S2(-15)|=  0.75 | #z=1: (-7.42+0.84i)
+  B_N12       | c00=2.661314 c10=0.061746 c01=0.058710 | forb=    49.2 vIn=9.6e-08 | |S2(-15)|=  0.72 | #z=1: (-7.45+0.91i)
+  B_N14       | c00=2.661324 c10=0.061745 c01=0.058710 | forb=   320.7 vIn=7.2e-07 | |S2(-15)|=  0.77 | #z=1: (-7.30+1.00i)
+  B_N16       | c00=2.661335 c10=0.061746 c01=0.058709 | forb=  1481.3 vIn=6.5e-07 | |S2(-15)|=  1.41 | #z=2: (-7.12+1.27i), (-10.90+0.92i)
+  B_N18       | c00=2.661518 c10=0.061802 c01=0.058603 | forb=180291.9 vIn=1.4e-05 | |S2(-15)|=149.81 | #z=4: (-4.44+0.34i), (-5.13+1.17i), (-6.22+2.82i), (-9.40+5.92i)
+  B_c12_N16   | c00=2.661341 c10=0.061746 c01=0.058709 | forb=   787.0 vIn=7.8e-07 | |S2(-15)|=  0.51 | #z=1: (-7.46+1.00i)
+  B_c12_N18   | c00=2.661351 c10=0.061750 c01=0.058700 | forb=  8767.3 vIn=7.0e-06 | |S2(-15)|=  1.51 | #z=2: (-7.60+1.32i), (-14.55+2.54i)
+  B_c30_N16   | c00=2.661332 c10=0.061746 c01=0.058709 | forb=   414.7 vIn=1.8e-06 | |S2(-15)|=  0.72 | #z=1: (-7.43+0.87i)
+  B_c30_N18   | c00=2.661338 c10=0.061746 c01=0.058709 | forb=   745.5 vIn=1.7e-05 | |S2(-15)|=  0.77 | #z=1: (-7.43+0.86i)
+  B_N16_r1e8  | c00=2.661326 c10=0.061745 c01=0.058709 | forb=    74.0 vIn=5.4e-07 | |S2(-15)|=  0.70 | #z=1: (-7.38+0.85i)
+  B_karp_N16  | c00=2.661250 c10=0.061754 c01=0.058693 | forb=    56.1 vIn=6.5e-07 | |S2(-15)|=  0.77 | #z=1: (-7.41+0.90i)
+  B_karp_N18  | c00=2.661280 c10=0.061750 c01=0.058701 | forb=   130.2 vIn=7.7e-07 | |S2(-15)|=  0.77 | #z=1: (-7.44+0.88i)
+  AB_c0.5     | c00=0.500000 c10=0.002517 c01=0.001793 | forb=   163.8 vIn=1.9e-06 | |S2(-15)|=  1.04 | #z=0: 
+  AB_c1.5     | c00=1.500000 c10=0.020999 c01=0.017624 | forb=   147.4 vIn=2.8e-06 | |S2(-15)|=  0.84 | #z=0: 
+  AB_c2.3     | c00=2.300000 c10=0.047154 c01=0.043395 | forb=   151.3 vIn=9.1e-05 | |S2(-15)|=  0.88 | #z=0: 
+  [PASS] Check 3
+
+[CHECK 4] Exact Froissart-Gribov vs direct Legendre projection in Re(s) < 0
+  s=( -4.5+1.2i) l=2: |S_dir|=0.666100, |S_FG|=0.666100, |diff|=1.72e-12
+  s=( -4.5+1.2i) l=4: |S_dir|=1.449367, |S_FG|=1.449367, |diff|=9.68e-13
+  s=( -4.5+1.2i) l=6: |S_dir|=0.752571, |S_FG|=0.752571, |diff|=6.45e-13
+  s=( -6.3+2.8i) l=2: |S_dir|=0.069369, |S_FG|=0.069369, |diff|=1.05e-12
+  s=( -6.3+2.8i) l=4: |S_dir|=1.485433, |S_FG|=1.485433, |diff|=5.43e-13
+  s=( -6.3+2.8i) l=6: |S_dir|=0.812113, |S_FG|=0.812113, |diff|=2.69e-13
+  s=( -9.5+5.8i) l=2: |S_dir|=0.086028, |S_FG|=0.086028, |diff|=6.46e-13
+  s=( -9.5+5.8i) l=4: |S_dir|=1.446955, |S_FG|=1.446955, |diff|=3.33e-13
+  s=( -9.5+5.8i) l=6: |S_dir|=0.820825, |S_FG|=0.820825, |diff|=1.46e-13
+  s=(-14.0+3.0i) l=2: |S_dir|=26.482600, |S_FG|=26.482600, |diff|=7.81e-13
+  s=(-14.0+3.0i) l=4: |S_dir|=18.122684, |S_FG|=18.122684, |diff|=5.42e-13
+  s=(-14.0+3.0i) l=6: |S_dir|=14.597556, |S_FG|=14.597556, |diff|=3.88e-13
+  Max |S_FG - S_direct| = 1.72e-12 (< 1e-10)
+  [PASS] Check 4
+
+[CHECK 5] Quantitative verification of Theorems 1, 2, and 3 on B_N18
+  Zero #1 ( -4.442+0.336i): |T2+1|=1.6e-06 | (ux,uy)=(+4.86,-4.24) | xi_eff=(+0.425-1.352i) | ds/dl Thm3=(-0.088-0.201i) num=(-0.091-0.196i) rel=2.89e-02
+  Zero #2 ( -5.133+1.173i): |T2+1|=2.2e-12 | (ux,uy)=(+0.99,-1.91) | xi_eff=(+0.418-1.326i) | ds/dl Thm3=(-0.458-0.455i) num=(-0.454-0.438i) rel=2.75e-02
+  Zero #3 ( -6.219+2.819i): |T2+1|=1.9e-12 | (ux,uy)=(-0.33,-0.72) | xi_eff=(+0.448-1.340i) | ds/dl Thm3=(-1.775+0.196i) num=(-1.745+0.187i) rel=1.72e-02
+  Zero #4 ( -9.402+5.919i): |T2+1|=8.6e-13 | (ux,uy)=(-0.43,-0.29) | xi_eff=(+0.498-1.356i) | ds/dl Thm3=(-2.251+1.605i) num=(-2.256+1.587i) rel=7.04e-03
+  Theorem 2 CR integral on Gamma_2: total int|grad u|ds/(2pi) = 2.6975 (~3 intervals)
+  Between Zero #3 and #4: CR_int/(2pi) = 1.0009, direct |dPhi|/(2pi) = 1.0010 (exact 1.000)
+  [PASS] Check 5
+
+[CHECK 6] Continuum Regge-growth model (Cusp C contrast: zero rho-ansatz)
+  Continuum Regge |S2(-0.5+0.5i)|=3.545, |S2(-15+0.5i)|=6.751, |S2(+10+5i)|=1.048
+  Continuum Regge l=2 zero: s = (-2.7464+4.8831i), |S2|=3.1e-13
+  [PASS] Check 6
+
+========================================================================================
+ALL VERIFICATION CHECKS PASSED (elapsed 266.9s)
+========================================================================================
