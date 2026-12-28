@@ -4,6 +4,8 @@
 
 We use tori with **unequal** escape rates. The energy estimate for a radial lift controls a simultaneous angular translation whose speeds can then be chosen rationally independent. A comparison between different orders of the escape rates is needed because a lifted torus can have more than one component.
 
+The [extension](covers.md) proves connectedness after further finite marking with restricted branching, a winding result in arbitrarily small neighborhoods, and common angular limits with quantitative estimates up to tied heights.
+
 ## 1. Critical-value coordinates and their covering
 
 Write $`D=d-1`$, $`p=(c_1,\ldots,c_{d-2},a)`$, $`P=P_p`$, $`G=\max_j g_j`$ and $`H_j=d g_j=g_P(P(c_j))`$, where $`g_P`$ denotes the dynamical Green function. Use the following open convex cone of vectors indexed by the $`D`$ critical labels:
