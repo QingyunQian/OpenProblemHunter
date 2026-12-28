@@ -16,6 +16,16 @@ The test loop enumerates all tables with values among the indicated roots of uni
 
 The proof now makes the joint purification step explicit. Equal complex magnitudes alone would be insufficient to justify it. Ratios of entries are roots of unity, so every free exponent cancels within each table, even when its overall scalar has infinite multiplicative order.
 
+## Uniform algorithms
+
+Run `python3 -B uniform.py` with `quadratic.py` beside it. The group table and exact scalar tables, or linear constraints and a normalized phase oracle, are its inputs. These further tests cover the following points.
+
+1. The chain tests are compared with the generator tests on the same 97,767 tables as the all-shift comparison. Every returned witness is checked in the additive phase representation and the strict bound on the number of comparisons is asserted per table. There are 3,309 positive cases.
+2. The 224 support-and-phase tests use seven groups including the trivial group, mixed prime orders and noncyclic groups. They use an independent direct enumeration in cyclic coordinates. Repeated equations, negative coefficients and uneven cyclic orders are included.
+3. The next 56 checks target off-diagonal blocks with a nontrivial common divisor and residual linear characters. The test on 48 independent binary variables gives equal populations at exponents zero and two modulo four. The sum cancels completely despite the large support.
+
+The uniform result uses a factored common scalar. It does not assert a polynomial-size representation of every compositum of input fields.
+
 ## Contributor
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver

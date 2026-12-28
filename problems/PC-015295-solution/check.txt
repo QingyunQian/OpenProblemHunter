@@ -6,3 +6,7 @@ C4 arity 1 order 8 tables 4096 quadratic 128
 C2xC2 arity 1 order 8 tables 4096 quadratic 256
 C6 arity 1 order 4 tables 4096 quadratic 16
 PASS 97767 phase tables and 3 rational tests
+chain tables 97767 accepted 3309 cost < 4 per entry
+support and phase histograms 224 versus direct enumeration
+off-diagonal and radical cases 56
+balanced linear phase on 48 binary labels PASS

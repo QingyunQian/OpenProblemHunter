@@ -1,5 +1,7 @@
 # A quadratic-table test for both Bridges–Samperton languages
 
+The [subgroup-chain algorithm](uniform.md) further sharpens the comparison bound at the end of this proof to a linear number in the sizes of the extracted tables. It also counts phases uniformly when the pointed presentation varies.
+
 ## Criterion
 
 Use the actual skeletal data in the supplied bases. The two tests below decide the conjunction of the three Cai–Chen conditions, unconditionally as an assertion about those conditions.
