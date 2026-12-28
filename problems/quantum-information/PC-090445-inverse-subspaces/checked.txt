@@ -1,0 +1,13 @@
+cut optimum 1 [2, 1]
+cut optimum 2 [4, 2, 1]
+cut optimum 3 [8, 5, 2, 1]
+cut optimum 4 [16, 10, 6, 2, 1]
+leading terms 2 1
+leading terms 4 3
+leading terms 8 15
+leading terms 16 255
+coset inversions 1 4
+coset inversions 2 8
+coset inversions 4 32
+coset inversions 8 512
+PASS
