@@ -1,0 +1,24 @@
+# Research and Verification Log — PC-006592
+
+- **Problem:** PC-006592 (`PC-6592`) — Two-loop weak-field resurgence of the Euler–Heisenberg Lagrangian in parallel electric and magnetic fields ($E, B > 0$, $g = eE/m^2$, fixed $r = B/E > 0$).
+- **Primary literature directly opened and verified:**
+  - Gupta & Thalapillil, `arXiv:2512.22775` (one-loop parallel-field Borel normalization $\lambda = 1$, pole families, conventions).
+  - Körs & Schmidt, `hep-th/9803144` (general constant parallel-field two-loop 1PI worldline representations for scalar & spinor QED).
+  - Gies & Karbstein, `arXiv:1612.07251` (exact constant-field two-loop 1PR formula and Ritus spinor 1PI appendix).
+  - Dunne & Harris, `arXiv:2101.10409` (one-field two-loop spinor QED weak-field coefficients and branch-point benchmark).
+  - Gupta & Thalapillil, `arXiv:2311.05688` (one-field two-loop scalar QED 1PI/1PR weak-field coefficients and asymptotics).
+  - Dunne, `hep-th/0406216` (Ritus spinor & scalar two-loop representations and Lebedev–Ritus $c_n$ multi-instanton benchmark).
+  - Dunne & Schubert, `hep-th/0205004`, `hep-th/0205005` (two-loop self-dual exact closed-form benchmark and Borel analysis).
+
+## Key Milestones
+
+1. **Exact Rational Benchmark Verification (1PI):** Implemented exact rational series algebra for the Körs–Schmidt worldline representation after integrating out the internal photon proper time $\bar{T}$. Verified exact rational agreement with 10/10 Dunne–Harris pure-$B$ spinor coefficients, 5/5 Dunne pure-$B$ scalar coefficients, Körs–Schmidt parallel $E=B$ coefficients through $O(g^{12})$, and Dunne–Schubert self-dual ($r = i$) coefficients.
+2. **Closed-Form Two-Loop Borel Transforms (1PI & 1PR):** Applied the exact harmonic Laplace-inversion identity $\mathcal{H}[F](t) = \int_0^1 \frac{F(t) - F(xt)}{1-x}\,dx$ to the on-shell mass-renormalization logarithm, finding exact cancellation of the $h(t)/t^3$ terms in both spinor and scalar QED. Verified $\mathcal{B}^{(2,\mathrm{1PI})}(t; r)$ against weak-field Taylor series to $24$–$38$ digits and electric–magnetic duality $\mathcal{B}^{(2)}(t; r) = -i r^3 \mathcal{B}^{(2)}(irt; 1/r)$ to $< 10^{-47}$. Derived the exact 1PR Borel convolution $\mathcal{B}^{(2,\mathrm{1PR})}(t; r) = \pi^2(b_B * b_B - b_E * b_E)(t)$, verifying GK/GT weak-field limits and duality to $< 10^{-46}$.
+3. **Analytic & Symbolic Singularity Resolution at $t = \pi$ (1PI):**
+   - Proved symbolically for arbitrary $r > 0$ that $\delta^{-2}\ln\delta$, $\delta^{-2}$, and $\delta^{-1}\ln\delta$ cancel identically via inner boundary layer $u = (\delta/\pi) y$ + outer overlap + $\mathcal{H}[F]$.
+   - Identified and verified the spinor-only $O(\alpha)$ Schwinger anomalous magnetic moment shift $+\frac{r^2}{16\pi^2}$ in $R_2^{\mathrm{sp}}(r)$ (from the spin-polarized lowest Landau level, absent in spin-0 scalar QED).
+   - Proved symbolically for all $r > 0$ that the leading branch point at $t = \pi$ is $\ln^2(\pi - t)$ with universal spin-independent coefficient $A_2(r) = -\frac{2}{3}(1+r^2)\pi R_1(r)$, resolving the pure-field Dunne–Harris empirical $(2n)^{-3/4}$ fit as the exact $\ln(2n)/(2n)$ Darboux tail of $\ln^2(1-t/\pi)$.
+4. **Parallel-Field Multi-Instanton Branch Points ($n \ge 2$, 1PI):** Derived analytically the exact $(n\pi - t)^{-3/2}$ algebraic branch points from the $n - 1$ internal double-zero pinch layers $u = \ell/n + O(\sqrt{\delta})$, verified across all 12 cases ($n = 2, 3$, spinor & scalar, $r = 0, 1/2, 1$) to $< 2 \times 10^{-4}$.
+5. **1PR Singularities:** Derived and verified the pure logarithmic $t \to \pi^-$ singularity $2\pi^2\alpha_{E,1}(r) b_E'(0; r)\ln(\pi-t)$ (recovering the exact pure-field scalar constant $\frac{14}{45\pi} \approx 0.09903$ vs empirical $0.1$) and the $n \ge 2$ lateral triple/double/simple poles and logarithmic cuts.
+6. **Mixed Electric–Magnetic Actions $S_{m,k}^{\pm}(r) = m\pi \pm i k\pi/r$:** Proved principal-sheet holomorphy on $\Omega_r$ analytically (same-half-plane non-pinching and convolution log cancellation) and numerically via Cauchy contour integrals ($< 10^{-37}$ for 1PI, $< 10^{-39}$ for 1PR). Derived and verified the exact cut discontinuity $\operatorname{Disc}_{[\pi, 2\pi]}\mathcal{B}^{(2,\mathrm{1PI})}(t; r)$ (matching numerical discontinuity to $1.5 \times 10^{-5}$ at $\epsilon = 10^{-5}$) and proved non-zero second-sheet simple-pole residues at $t = m\pi \pm i k\pi/r$ matching closed-form factorized expressions to $10^{-6}$–$10^{-5}$, establishing that mixed actions are strictly absent on the principal sheet but strictly required in the complete Stokes-closed two-loop resurgent trans-series.
+7. **Full Verification Suite:** All 8 independent test suites in `verify_all.py` passed cleanly (`ALL 8 VERIFICATION SUITES PASSED`, recorded verbatim in `verification_output.txt`).

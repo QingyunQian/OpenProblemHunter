@@ -1,0 +1,93 @@
+==============================================================================
+PC-006592 INDEPENDENT VERIFICATION SUITE
+Two-Loop Weak-Field Resurgence of the Euler-Heisenberg Lagrangian
+in Constant Parallel Electric and Magnetic Fields (Spinor & Scalar QED)
+==============================================================================
+
+[TEST 1] Exact rational 1PI weak-field benchmarks (Dunne-Harris, Dunne, KS, DS)
+  PASS: 10/10 Dunne-Harris pure-B spinor, 5/5 Dunne pure-B scalar,
+        KS parallel E=B (r=1) through O(g^12), and DS self-dual (r=i) EXACT!
+
+[TEST 2] Closed-form B^(2,1PI)(t; r) vs Taylor series & electric-magnetic duality
+  r=  0, t=         0.4: rel_err_sc=2.719e-36, rel_err_sp=2.91e-36
+  r=  0, t=(0.3 + 0.2j): rel_err_sc=4.286e-38, rel_err_sp=4.588e-38
+  r=1/2, t=         0.4: rel_err_sc=2.697e-36, rel_err_sp=2.047e-36
+  r=1/2, t=(0.3 + 0.2j): rel_err_sc=4.25e-38, rel_err_sp=3.212e-38
+  r=  1, t=         0.4: rel_err_sc=3.02e-36, rel_err_sp=2.532e-36
+  r=  1, t=(0.3 + 0.2j): rel_err_sc=4.748e-38, rel_err_sp=3.981e-38
+  r=  2, t=         0.4: rel_err_sc=3.013e-24, rel_err_sp=2.22e-24
+  r=  2, t=(0.3 + 0.2j): rel_err_sc=4.697e-26, rel_err_sp=3.518e-26
+  1PI duality (spin, r=0.7, t=0.35+0.15i): rel_err = 9.674e-48
+  1PI duality (scal, r=0.7, t=0.35+0.15i): rel_err = 1.977e-47
+  PASS: Closed-form 1PI Borel integral verified to 24-38 digits!
+
+[TEST 3] Exact symbolic proof of double-pole cancellation & A_2(r) for arbitrary r > 0
+  Scalar inner O(d^-2) integral: 3*r*(2*log(Y) - 1)/(128*S*pi**2)  -> total O(d^-2 ln d, d^-2, d^-1 ln d) = 0
+  Spinor inner O(d^-2) integral: 3*C*r*(2*log(Y) - 1)/(32*S*pi**2)  -> total O(d^-2 ln d, d^-2, d^-1 ln d) = 0
+  Scalar exact A_2(r) = (-r**3 - r)/(24*S*pi**2)  [= -(2/3)(1+r^2)*pi*R_1^sc(r)]
+  Spinor exact A_2(r) = C*r*(-r**2 - 1)/(12*S*pi**2)  [= -(2/3)(1+r^2)*pi*R_1^sp(r)]
+  PASS: Exact symbolic proof verified identically for all r > 0!
+
+[TEST 4] Singularity expansion at t = pi - delta: R_2(r), A_2(r), A_1(r)
+  SPIN r=  0: R2=0.01266514796, A2_err=3.67e-7, A1=-0.0019340459 (disc_err=0.000167)
+  SPIN r=0.5: R2=0.0232745977, A2_err=9.76e-7, A1=-0.0090118965 (disc_err=0.000211)
+  SPIN r=  1: R2=0.04627019415, A2_err=1.84e-6, A1=-0.04980391 (disc_err=0.000216)
+  SPIN r=  2: R2=0.1049083225, A2_err=3.43e-6, A1=-0.39710444 (disc_err=0.000256)
+  SCAL r=  0: R2=0.006332573978, A2_err=3.74e-7, A1=-0.0012189876 (disc_err=0.000135)
+  SCAL r=0.5: R2=0.004322421539, A2_err=6.26e-7, A1=-0.0017528089 (disc_err=0.000136)
+  SCAL r=  1: R2=0.001722644115, A2_err=1.11e-6, A1=-0.0018740676 (disc_err=0.000147)
+  SCAL r=  2: R2=0.0001486068891, A2_err=2.1e-6, A1=-0.00062923214 (disc_err=0.00018)
+  PASS: Exact R_2(r) (including spinor +r^2/(16*pi^2) LLL anomalous moment), A_2(r), A_1(r) verified!
+
+[TEST 5] Parallel-field Lebedev-Ritus (n*pi - t)^{-3/2} branch points at n=2, 3
+  n=2 SPIN r=  0: extrap=-0.00396837853, pred=-0.00396835225, rel_err=0.000131
+  n=2 SPIN r=0.5: extrap=-0.0163766135, pred=-0.0163765091, rel_err=8.88e-5
+  n=2 SPIN r=  1: extrap=-0.0442773851, pred=-0.0442770899, rel_err=6.58e-5
+  n=2 SCAL r=  0: extrap=0.00198418899, pred=0.00198417612, rel_err=0.00013
+  n=2 SCAL r=0.5: extrap=0.000706378244, pred=0.000706374011, rel_err=8.78e-5
+  n=2 SCAL r=  1: extrap=8.26852501e-5, pred=8.26846414e-5, rel_err=6.55e-5
+  n=3 SPIN r=  0: extrap=-0.00458226867, pred=-0.00458225847, rel_err=0.000163
+  n=3 SPIN r=0.5: extrap=-0.0319817547, pred=-0.031981664, rel_err=8.43e-5
+  n=3 SPIN r=  1: extrap=-0.0884714358, pred=-0.0884711486, rel_err=5.76e-5
+  n=3 SCAL r=  0: extrap=-0.00229113432, pred=-0.00229112924, rel_err=0.000162
+  n=3 SCAL r=0.5: extrap=-0.000287278239, pred=-0.000287277412, rel_err=8.45e-5
+  n=3 SCAL r=  1: extrap=-7.13957464e-6, pred=-7.13957897e-6, rel_err=5.82e-5
+  PASS: All 12 parallel-field Lebedev-Ritus C_n^{(-3/2)}(r) benchmarks verified to < 2e-4!
+
+[TEST 6] Exact 1PR Borel convolution (GK/GT benchmarks, duality, t->pi^- log)
+  1PR O(g^6) r=  0: spin=-1.2508789e-5 (pred=-1.2508788e-5), scal=-2.3942605e-6 (pred=-2.3942602e-6)
+  1PR O(g^6) r=0.5: spin=-9.3815933e-6 (pred=-9.3815911e-6), scal=-1.4864876e-6 (pred=-1.4864875e-6)
+  1PR O(g^6) r=  1: spin=-1.6261425e-11 (pred=0.0), scal=-6.1427084e-14 (pred=0.0)
+  1PR O(g^6) r=  2: spin=0.00060042125 (pred=0.00060042183), scal=9.5135162e-5 (pred=9.5135197e-5)
+  1PR duality (spin, r=0.7, t=0.35+0.15i): rel_err = 6.751e-47
+  1PR duality (scal, r=0.7, t=0.35+0.15i): rel_err = 3.337e-47
+  1PR t->pi^- log (SPIN, r=  0): num=8.95877753e-5, pred=8.95875956e-5, rel_err=2.01e-6
+  1PR t->pi^- log (SPIN, r=0.5): num=0.000249332929, pred=0.000249332934, rel_err=1.91e-8
+  1PR t->pi^- log (SPIN, r=  1): num=0.000988753029, pred=0.000988753059, rel_err=3.02e-8
+  1PR t->pi^- log (SCAL, r=  0): num=1.95973256e-5, pred=1.95972865e-5, rel_err=1.99e-6
+  1PR t->pi^- log (SCAL, r=0.5): num=1.09878721e-5, pred=1.09878468e-5, rel_err=2.31e-6
+  1PR t->pi^- log (SCAL, r=  1): num=1.52316146e-6, pred=1.52315181e-6, rel_err=6.34e-6
+  Exact GT pure-B scalar 1PR large-order constant: 14/(45*pi) = 0.09902974237 (cf. empirical 0.1)
+  PASS: 1PR Borel convolution, duality, and logarithmic branch point verified!
+
+[TEST 7] Principal-sheet holomorphy vs second-sheet mixed-(E,B) poles at t_* = pi + i*pi/r
+  Principal sheet 1PI SPIN at t_*=pi(1+i): |oint B|=7.92e-38, |Cauchy-B|=1.1e-37
+  Principal sheet 1PI SCAL at t_*=pi(1+i): |oint B|=3.51e-39, |Cauchy-B|=3.86e-39
+  Principal sheet 1PR SPIN at t_*=pi(1+i): |oint B|=1.33e-39, |Cauchy-B|=2.63e-40
+  Principal sheet 1PR SCAL at t_*=pi(1+i): |oint B|=1.97e-42, |Cauchy-B|=2.91e-43
+  Cut Disc (SPIN, t=4, r=1): rel_err=1.77e-5 | 2nd-sheet Res(pi+i*pi)=0.0801740448 (pred=0.0801741234, rel_err=9.9e-7)
+  Cut Disc (SCAL, t=4, r=1): rel_err=1.46e-5 | 2nd-sheet Res(pi+i*pi)=-7.45822329e-5 (pred=-7.45814786e-5, rel_err=1.71e-5)
+  PASS: Principal-sheet holomorphy (< 1e-35) AND non-zero 2nd-sheet mixed-(E,B) poles verified!
+
+[TEST 8] Darboux large-n weak-field asymptotics (pole vs pole + ln^2 + ln) at n=30
+  SPIN r=  0, n=30: rel_err(pole)=0.07667 -> rel_err(pole+ln^2+ln)=0.00194 (39.5x better)
+  SCAL r=  0, n=30: rel_err(pole)=0.07433 -> rel_err(pole+ln^2+ln)=0.00197 (37.7x better)
+  SPIN r=0.5, n=30: rel_err(pole)=0.081 -> rel_err(pole+ln^2+ln)=0.005242 (15.4x better)
+  SCAL r=0.5, n=30: rel_err(pole)=0.0862 -> rel_err(pole+ln^2+ln)=0.003969 (21.7x better)
+  SPIN r=  1, n=30: rel_err(pole)=0.09923 -> rel_err(pole+ln^2+ln)=0.01354 (7.33x better)
+  SCAL r=  1, n=30: rel_err(pole)=0.1214 -> rel_err(pole+ln^2+ln)=0.01095 (11.1x better)
+  PASS: Darboux pole + double-log + log asymptotics verified across all ratios!
+
+==============================================================================
+ALL 8 VERIFICATION SUITES PASSED (205.3s)
+==============================================================================
