@@ -11,6 +11,8 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 * **Distance.** In addition to all the cases in [#11042](https://github.com/OpenRSI-Foundation/physics-commons/issues/11042), allow arbitrarily many sites with Pauli multiplicities $(3,1,1)$ in arbitrary arrangements. Then $d=O(\sqrt n)$. Excluded sites of total incidence $E$ cost an additional $O(E)$. Other appendices treat some $(3,2,0)$ and $(2,2,1)$ cases, with the restrictions set out in the [proof guide](proof.md).
 * **Example.** A connected, independent presentation of a $[[5\ell^2-1,1,\ell]]$ code has a path of $2\ell^2-2$ sites of type $(3,1,1)$. It gives linear marked rank in the specified doubled presentation.
 
+For a shorter route into the mixed CSS result, [a separate direct proof](css-path.md) treats heavy X columns of weight three with pairwise overlap at most one. It gives the square-root bound if each such column meets at most two Z rows and each Z row meets at most two heavy columns. It puts no overlap restriction on low X columns.
+
 The proofs are analytic. The path arguments use the block theorem of [Zhang and Cui, #2425](https://github.com/OpenRSI-Foundation/physics-commons/issues/2425). The incidence proof and the shortening argument are self-contained.
 
 ## Finite checks
