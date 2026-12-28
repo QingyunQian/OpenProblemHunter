@@ -7,3 +7,9 @@ I compared the period and norm quantifiers in both contact formulations, then te
 The accompanying record covers this problem within a shared Codex session. Timestamps are in UTC and the manifest lists omissions.
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9888#issuecomment-8114782158). This diagnoses a definition. Meagerness under uniform convergence of hᵢ to zero remains open.
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.

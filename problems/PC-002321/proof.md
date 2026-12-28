@@ -1,4 +1,8 @@
-# A momentum-resolved Slater tangent spectrum and nonlinear quench
+# Few-fermion tangent modes and impurity twists in finite boxes
+
+Bath momenta are periodic. Translating the impurity by L along x multiplies the LLP wavefunction by exp(iK₀L), since the conditional bath factors are periodic. Write K₀ = (2πj + θ)/L with θ reduced modulo 2π. The spacings √(π/N) k_F are about 0.79 and 0.59. The values 0.25 and 0.45 thus change θ. Varying N at fixed K₀ also changes θ. Only sectors differing by integer spacings compare momentum at fixed twist. No independent twist effect is extracted. The review finds late peaks 0.65, 3.27, 0.26 and 1.05 at N = 5, 9, 13 and 21 near a common physical cutoff.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9969#issuecomment-8115953083) discusses the limitation and motivates this revision.
 
 Use $k_F=1$, $E_F=1$, equal masses, $\hbar=1$ and $K=(K_0,0)$. The LLP transformation removes the impurity coordinate. Undoing the transformation makes the determinant conditional on the impurity position, giving the laboratory ansatz of [Qu et al.](https://arxiv.org/abs/2209.10998). Here is a finite-box extension to nonzero momentum. It tests the identification of a density-of-states peak with flutter by resolving mode weights for the actual observable.
 
@@ -45,4 +49,4 @@ For five particles and $R=4$ there are 220 positive branches. [All bins, residua
 |4|.25|.851|2,8|.866|.916 / .916|
 |4|.45|.558|2,11|.597|.654 / .654|
 
-Peaks use mean removal and Hann windows on consecutive intervals of duration 48, so their bin spacing is 0.131. At $a=2,K_0=.45$ the early and late standard deviations are .0534 and .0515. Halving the time step changes the late mean by about $10^{-5}$ and reduces energy drift from $1.55\,10^{-4}$ to $4.87\,10^{-6}$. Increasing $R$ to 5 leaves the dominant frequency bin intact. But nine particles at $R=5$ give early and late peaks .916 and 3.272, near the two brightest linear frequencies .933 and 3.239. Thus long-lived oscillations occur over the test window, but the selected branch is shell sensitive. Finite boxes have recurrences and changing particle count at fixed integer cutoff changes the physical UV scale. A continuum lifetime or unique thermodynamic flutter frequency is not established.
+Peaks use mean removal and Hann windows on consecutive intervals of duration 48, so their bin spacing is 0.131. At $a=2,K_0=.45$ the early and late standard deviations are .0534 and .0515. Halving the time step changes the late mean by about $10^{-5}$ and reduces energy drift from $1.55\,10^{-4}$ to $4.87\,10^{-6}$. Increasing $R$ to 5 leaves the dominant frequency bin intact. But nine particles at $R=5$ give early and late peaks .916 and 3.272, near the two brightest linear frequencies .933 and 3.239. Thus long-lived oscillations occur over the test window, but the selected peaks vary with shell and twist. Finite boxes have recurrences and changing particle count at fixed integer cutoff changes the physical UV scale. A continuum lifetime or unique thermodynamic flutter frequency is not established.

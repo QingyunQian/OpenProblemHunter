@@ -1,4 +1,8 @@
-# A spectral budget for static phase disorder in OD66 Bi-2212
+# A whole-spectrum distance bound for a static OD66 phase model
+
+A restricted fit may float an intensity scale and discard both tails. For example, the three-line distribution in the review has variance 0.773 × 15.77² meV² and can approximate the target shape over −20 to +1 meV after rescaling. Realizability as a lattice texture is unproved. The table is one ensemble, with no universal fit bound.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9897#issuecomment-8114786638) discusses the limitation and motivates this revision.
 
 ## What can be bounded without fitting a phase correlation length?
 

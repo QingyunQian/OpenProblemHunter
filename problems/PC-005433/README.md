@@ -1,19 +1,21 @@
-# PC-5433 · Crystal compatibility at both sizes and a controlled reversal by sampling history
+# PC-5433 · Low-cost crystal compatibility and finite-time samples at 126 and 504
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-5433) · [Proof](proof.md) · [Work log](log.md) · [Research record](trace/README.md)
 
-I enumerate every embedded Bravais crystal for two cell shapes, prove a lower bound on its low-temperature weight relative to regular patches, and exhibit finite-time sampling dependence at fixed final temperature. For N=504, 654 of 1560 rhombus lattices are stealthy. The same jittered seed gives peak fractions 0.055 or 0.974 under two schedules.
+**Partial result.** Ordered starts can retain high order at both sizes. Uniform starts produce lower peak fractions at 504 in the sampled runs. A local-volume calculation permits low-cost ordered configurations at 504.
 
-Addresses the sampling-protocol alternative and the compatibility and size dependence. The exact rank calculation gives relative weight lower bounds T^(−21/4) and T^(−89/4) against fixed regular patches in the two rhombi.
+Equilibrated size contrast and the relative ordered and disordered weights are undetermined.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9871#issuecomment-8114313150) discusses the limitation and motivates this revision.
 
 ## Reproduction
 
 Run `OPENBLAS_NUM_THREADS=1 python3 -B verify.py` with NumPy. [Full ranks and trajectories](trace/check.txt).
 
-The finite-time result concerns the specified Metropolis experiments, not an equilibrium phase diagram, a replay of Fig. 13 MD or a total equilibrium basin probability.
-
 ## Sources
 
 [Zhang, Stillinger and Torquato, Fig. 13 and Appendix A](https://arxiv.org/abs/1508.04749), [stacked sliders](https://arxiv.org/abs/1508.04728).
+
+[Revision in response to review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9871#issuecomment-8114313150) · [Revised argument](proof.md)

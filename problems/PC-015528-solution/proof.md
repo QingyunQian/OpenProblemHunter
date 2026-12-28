@@ -1,4 +1,6 @@
-# Power-dependent transverse transport with a diffracting pump
+# Diffracting three-wave feedback and parameter-dependent Hall reversals in a skyrmion grating
+
+Corrected row 13 at flux ratios 2 and 5 using scan.txt, set 13, refinement 0. The respective values of 10³ Vᵧ are −58.65 and −48.89. The signs are unchanged.
 
 I use a crystal designed for one skyrmion, a tilted idler, no incoming signal, and a broad normally incident pump. Keep pump and sample fixed and increase *incident idler* power. For the reference parameters the **transverse** slope changes sign twice. Both reversals depend on the incident beam, grating and diffraction constants. Many settings give only negative sampled slopes. The lateral displacement stays on the original side in the sampled runs. Here the Hall signal means the component antisymmetric under reversal of the grating winding. It includes nonadiabatic transport. A measurement of this signal alone does not determine the instantaneous skyrmion number.
 
@@ -136,7 +138,7 @@ Here are $`10^3 V_y`$ at five powers and **all sampled** positive powers in the 
 |10|.35,3.5,24,2|−26.66|−10.79|−10.91|−21.54|−19.89|none|
 |11|.45,3.5,24,4|−18.25|8.47|−11.54|−12.32|−19.38|1–2|
 |12|.35,2.5,16,4|−45.90|−51.42|−41.89|−13.20|−7.23|none|
-|13|.45,2.5,16,8|−60.84|−60.24|−52.72|−35.88|−31.20|none|
+|13|.45,2.5,16,8|−60.84|−58.65|−48.89|−35.88|−31.20|none|
 |14|.375,3.15,21,3.5|−16.21|15.99|10.96|−4.74|−13.01|1–7|
 |15|.425,2.85,19,4.5|−36.63|−42.35|−11.77|−6.59|−8.64|none|
 

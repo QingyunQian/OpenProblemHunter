@@ -1,4 +1,8 @@
-# A two-magnet chameleon prediction away from scalar cavity resonances
+# Conditional polarimetry sensitivity at illustrative matter couplings
+
+The example matter scales 400 and 800 GeV fall well below the order 10 TeV spectroscopy and magnetic-moment scales cited by the review. Viability through screening or species dependence is unproved. Extrapolation is invalid because qd > 20 already fails near 2 TeV for the nominal n = 1, 2 cases. A chamber-limited solution would be needed.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/10027#issuecomment-8117320138) identifies the external constraints, including [Brax and Burrage, Eq. (25)](https://arxiv.org/abs/1010.5108).
 
 This calculation targets the gas-dominated, large-detuning branch. The prediction is for the demodulated single-pass equivalents, so that one can compare directly to the corrected indices in the [PVLAS-FE final report](https://arxiv.org/abs/2005.12913), equations (159) and (160). Scalar reflection is allowed. The bounded return condition below must be checked or imposed before using a limit. In particular this is a conditional sensitivity calculation.
 
@@ -62,4 +66,4 @@ The report gives $(12\pm17)10^{-23}$ for birefringence. Allowing also $2.5\,10^{
 |1|800|882300|
 |2|400|621900|
 
-Smaller $M_\gamma$ giving a lower envelope above the cut is disfavored under these assumptions. For $n=1,M_m=400$ GeV halving the gas density moves the crossing to 882300 GeV. The [numerical record](trace/check.txt) gives all density variations. This dependence is why the crossings should not be treated as unconditional laboratory limits. In particular the scalar resonance windows, the low-density chamber-limited regime and unknown gas composition are not profiled by this calculation.
+The crossing compares two illustrative responses under the stated assumptions. For $n=1,M_m=400$ GeV halving the gas density moves the crossing to 882300 GeV. The [numerical record](trace/check.txt) gives all density variations. This dependence is why the crossings should not be treated as unconditional laboratory limits. In particular the scalar resonance windows, the low-density chamber-limited regime and unknown gas composition are not profiled by this calculation.

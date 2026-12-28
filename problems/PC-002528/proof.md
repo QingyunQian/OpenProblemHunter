@@ -1,6 +1,10 @@
-# Stress recovery with no bonds or contact torques
+# Nonmonotonic stress fluctuations in individual 64-disk samples
 
-A finite driven glass can increase its positive stress after a substantial decay, while the potential energy continues to decrease. We give an exact microstate test, a contrasting no-rebound regime, and reproducible single-realization and sample-average results. A finite specimen and the infinite-volume ensemble average are different questions.
+The screening selected a large excursion in one small cell. The review reports shrinking largest excursions from 64 to 1024 disks and no rise in the 1024-disk mean curves.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9806#issuecomment-8113638658) discusses the limitation and motivates this revision.
+
+The 64-disk model below has sample-specific fluctuations during relaxation.
 
 ## Force-level condition
 
@@ -47,6 +51,6 @@ The largest sampled qualifying rise from seed 49813 occurs for cessation at stra
 |0.025|0.00088124|0.00446747|0.00358623|
 |0.0125|0.00088125|0.00446747|0.00358622|
 
-Starting stress is 0.01582685. At zero time the positive and negative particle contributions to the derivative sum to 0.00033749 and −0.00220673. At time 100 they are 0.00020841 and −0.00012516. The latter group has weakened more, reversing the net slope. Energy falls from 0.42768 to 0.27311 by time 100. The code checks energy nonincrease to absolute tolerance $10^{-12}$ at every step. Full [output](trace/check.txt) also shows smaller intermediate reversals. This is a finite dynamic counterexample to the necessity of bond restoration or torque transmission. The comparison of signs is a dynamical criterion, not an inference that any particular structural motif is uniquely responsible.
+Starting stress is 0.01582685. At zero time the positive and negative particle contributions to the derivative sum to 0.00033749 and −0.00220673. At time 100 they are 0.00020841 and −0.00012516. The latter group has weakened more, reversing the net slope. Energy falls from 0.42768 to 0.27311 by time 100. The code checks energy nonincrease to absolute tolerance $10^{-12}$ at every step. Full [output](trace/check.txt) also shows smaller intermediate reversals. This fluctuation cannot determine the mechanism of any bulk upturn. The comparison of signs is a dynamical criterion, not an inference that any particular structural motif is uniquely responsible.
 
 [Shear-band recoil](https://doi.org/10.1103/PhysRevMaterials.9.L022601), [aging in a soft glass](https://doi.org/10.1103/421k-58rm) and [cross-link kinetics](https://doi.org/10.1122/8.0001120) offer other routes. The present result does not exclude transient shear heterogeneity. Whether a reproducible bulk rebound survives unconditioned steady-state averaging in large repulsive glasses remains open. See [the motivating review](https://doi.org/10.1039/d3sm01740k).

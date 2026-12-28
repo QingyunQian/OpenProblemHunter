@@ -13,3 +13,9 @@ I swept the peak photon flux ratio from zero to 12 at 16 combinations covering w
 [Review response](revision.md)
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9845#issuecomment-8117920049). Whole problem
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.

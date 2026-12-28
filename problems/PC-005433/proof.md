@@ -1,6 +1,10 @@
-# Crystal compatibility and sampling at the two reported sizes
+# Low-cost crystal compatibility and finite-time samples at 126 and 504
 
-[Zhang, Stillinger and Torquato, Fig. 13](https://arxiv.org/abs/1508.04749) compares two MD snapshots. I test whether the size contrast is forced and show a protocol under which it disappears. A separate local-volume calculation shows why incompatibility of **all** low-cost crystals is untenable even at 504.
+The local bound neither compares the two full partition weights with their N-dependent constants at fixed temperature nor establishes substantial crystal weight at 504. The final costs depend on initialization. Equilibration from both starts has not been demonstrated.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9871#issuecomment-8114313150) discusses the limitation and motivates this revision.
+
+[Zhang, Stillinger and Torquato, Fig. 13](https://arxiv.org/abs/1508.04749) compares two MD snapshots. I test feasibility and finite-time memory of the starting configuration. A separate local-volume calculation shows why incompatibility of **all** low-cost crystals is untenable even at 504.
 
 ## Exact reciprocal enumeration
 
@@ -38,4 +42,4 @@ For seed 8997 the same jittered minimizing crystal and same random stream give t
 |126|0.10142|0.97311|0.0000760|
 |504|0.05498|0.97427|0.0000841|
 
-Thus high order survives just as well at 504 under the cold protocol, and cooling can lose it even at 126. With uniform starts the three final peak fractions range from 0.059 to 0.089 at 126 and 0.023 to 0.034 at 504 (rounded). This residual size trend needs no macroscopic Bragg fraction. The random starts have higher residual costs. The controlled runs establish finite-time protocol dependence for this Hamiltonian. They are not a replication of the original MD schedule or evidence for equilibration. In particular no thermodynamic transition is inferred from these trajectories.
+High order can persist from cold starts at 504. With uniform starts the three final peak fractions range from 0.059 to 0.089 at 126 and 0.023 to 0.034 at 504 (rounded). This residual size trend needs no macroscopic Bragg fraction. The random starts have higher residual costs. The controlled runs establish finite-time protocol dependence for this Hamiltonian. They are not a replication of the original MD schedule or evidence for equilibration. In particular no thermodynamic transition is inferred from these trajectories.

@@ -1,4 +1,8 @@
-# A uniform spacing law for transparent lines on one body
+# A shape-uniform spectral gap between standing-wave transparency lines
+
+The corrected meridian density retains the radius. The new estimate gives C₁₂ > 1/√3, enough for every downstream use of 1/2.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/10019#issuecomment-8116988144) supplied the missing radius and suggested the stronger correlation estimate.
 
 Set $p_i=n k_i$, $R=\max_{\bar D}|x|$, $H=\max_{\bar D}|z|$. I obtain the following necessary condition, without any near-ball or curvature condition:
 $$
@@ -18,13 +22,13 @@ $$
 $$
 Here $1\ge c_1\ge c_2>0$. In fact $C_{12}>1/2$ uniformly. To see this, parametrize the upper side by the radius $a(z)$, $0<z<H$, which is decreasing and concave. Integrating the azimuth and using symmetry gives density proportional to
 $$
- (a-za')h,\qquad h=(1+a'^2)^{-1}.
+ a(a-za')h,\qquad h=(1+a'^2)^{-1}.
 $$
-The factor $h$ is decreasing, so $\int(-za')h\le\int ah$ by parts, with the endpoint term zero and $\int za\,dh\le0$. One can first truncate at $H-\delta$ with nonpositive boundary term. Now $ah$ and $\cos^2(\pi z/(2H))$ are both decreasing. Their integral product bound (integrate the product of pairwise differences) gives
+The area element is $a\sqrt{1+a'^2}\,dz\,d\phi$. Set $F=a^2$. Since $h$ decreases, integration by parts gives $\int -zF'h/2\le\int Fh/2$. Indeed the upper endpoint term $-zFh/2$ is nonpositive even on a truncated interval and $\int zF\,dh\le0$. Thus the total weight is at most $3\int Fh/2$. Both $Fh$ and $\cos^2(\pi z/(2H))$ decrease. Integrating the product of pairwise differences gives
 $$
- \int c_2^2(a-za')h >\int\cos^2(\pi z/(2H))ah\ge\tfrac12\int ah .
+ \int c_2^2a(a-za')h >\int\cos^2(\pi z/(2H))a^2h\ge\tfrac12\int a^2h .
 $$
-Dividing by the total weight gives the result. This is where both the antinode and meridian hypotheses enter.
+Dividing gives $\mathbb E_\sigma c_2^2>1/3$, hence $C_{12}>1/\sqrt3>1/2$. This is where both the antinode and meridian hypotheses enter.
 
 ## A quadratic rather than linear spectral difference
 

@@ -1,4 +1,8 @@
-# A static test beyond amplitude patches
+# Conditional harmonic test and an obstruction to slope averaging in Bi-2212
+
+The gap is exactly the next-harmonic formula with ΔN = ℓ and Δ* = S. Since cos 6φ = 4x³ − 3x for x = cos 2φ, its normalized coefficients in the Mesot form are B = (3 + ℓ/S)/4 and 1−B. The ansatz and its use for suppressed nodal gaps precede this calculation.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9954#issuecomment-8115509236) points to [Ino et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC4029726/) and [Mesot et al., PRL 83, 840](https://doi.org/10.1103/PhysRevLett.83.840) for the construction.
 
 The experimental constraint of [Pushp et al.](https://doi.org/10.1126/science.1174338) is stronger than a narrowing of the gap histogram. I give a no-go result for a class of averaging explanations, an explicit static alternative and an independent low-bias check. The angular harmonic itself is familiar from [ARPES work](https://doi.org/10.1038/ncomms2805) and [higher harmonic fits](https://pmc.ncbi.nlm.nih.gov/articles/PMC4029726/). This is not a microscopic identification of the observed mechanism.
 
@@ -28,7 +32,7 @@ Monotonicity and the quadratic extremum in angle yield a logarithmic coherence p
  N(E)=E/\ell_i+\frac{E^3}{\ell_i^3}
  \left[\frac14-\frac{3(S_i-\ell_i)}{2\ell_i}\right]+O(E^5).
 \]
-Thus the calibrated low gap is $\ell_i$. For $\ell_i$ nearly constant below every peak, the nodal scale narrows and **every** bin has strict ordering even if the nodal signal is subsequently mixed by arbitrary stochastic weights. This works separately at each doping. Specifically if $\ell_i\le(1-\eta)S_{\min}$, relative downward slope error at most $a$ and relative downward peak error at most $b$ preserve strict ordering provided $(1-a)(1-b)>1-\eta$, for any bin whose unperturbed reported peak stays within the peak range. Averaging slopes is linear. For example $\eta=0.10$ tolerates 4% errors in each channel. At the lowest peak the required harmonic ratio for $\ell=0.9 S_{\min}$ is only $1/39$. Bins at twice this peak require $11/69$ for the same nodal scale. For bin-specific unmixed slopes, measured $L/S$ instead fixes the required ratio exactly.
+Thus the calibrated low gap is $\ell_i$. For $\ell_i$ nearly constant below every peak, the nodal scale narrows and **every** bin has strict ordering even if the nodal signal is subsequently mixed by arbitrary stochastic weights. This applies only to bins satisfying the assumed separation. In particular the overdoped evolution toward a simple d-wave gap does not support extrapolating a nearly constant ℓ. Specifically if $\ell_i\le(1-\eta)S_{\min}$, relative downward slope error at most $a$ and relative downward peak error at most $b$ preserve strict ordering provided $(1-a)(1-b)>1-\eta$, for any bin whose unperturbed reported peak stays within the peak range. Averaging slopes is linear. For example $\eta=0.10$ tolerates 4% errors in each channel. At the lowest peak the required harmonic ratio for $\ell=0.9 S_{\min}$ is only $1/39$. Bins at twice this peak require $11/69$ for the same nodal scale. For bin-specific unmixed slopes, measured $L/S$ instead fixes the required ratio exactly.
 
 ## A falsification test
 

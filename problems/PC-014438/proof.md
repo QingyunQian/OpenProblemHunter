@@ -1,4 +1,8 @@
-# A singular lattice on the spectral base
+# A punctured spectral atlas and an asymptotic counting condition
+
+A diagnostic from the review is to remove the disk |z| < h^(3/4) and insert at most h^(−1/2) arbitrary points there. Taking rₕ ≥ h^(1/2), the normalized change is only O(h^(1/2)|log h|) while the entire O(h) core can change. The simple-focus row chart below uses extra input, including [Vũ Ngọc, Theorems 6.9 and 7.6](https://arxiv.org/abs/math/9810137) for the description and core spacing.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9975#issuecomment-8115958757) discusses the limitation and motivates this revision.
 
 There are two useful resolutions. A counting condition at shrinking scales and a singular affine atlas suffice for the two classical recoveries in [the question motivating this problem](https://arxiv.org/abs/2009.09207). In the simple focus pseudodifferential case one can impose a stronger condition at the individual-level scale. I give both, including the matching map and a uniform row-spacing estimate. The input singular Bohr–Sommerfeld theorem is due to [Vũ Ngọc](https://arxiv.org/abs/math/9810137), not a new quantization theorem.
 
@@ -35,7 +39,7 @@ On overlaps of regular charts the principal transition has derivative preserving
 \]
 Thus its logarithmic coefficient is $-H_Y(0)/(2\pi H_X(0))$. It can vanish. The finite angular part and the integer shift are essential. This computation is intrinsic: decompose $dH$ in the recovered coframe and take the ratio. Changing the complementary integral generator changes the lift by an integer, with signs fixed by orientations. A choice of flow and oriented lift cannot be inferred from an unordered lattice alone.
 
-## Individual levels for a simple focus
+## Restatement of the simple-focus pseudodifferential law
 
 Here is a stronger chart under the hypotheses of [Theorem 6.9 and the ensuing joint-spectrum analysis](https://arxiv.org/abs/math/9810137). Require smooth classical base symbols $X_h,Y_h,S_h$ with the above leading parts, the first two forming local coordinates. Up to flat errors the spectrum consists of all rows $Y_h=hn$, $n\in\mathbb Z$, with the following second coordinate equal to $hm$:
 \[

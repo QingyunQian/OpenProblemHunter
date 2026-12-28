@@ -1,4 +1,8 @@
-# Period collapse and a category dichotomy for Hofer near-periodicity
+# Degeneracy of the product-only Hofer near-periodicity definition
+
+The sequence does not approach the reference form in the uniform conformal sense. If ‖hᵢ‖∞ → 0 were imposed, the period-collapse construction would fail. No conclusion about the intended scarcity question follows.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9888#issuecomment-8114782158) discusses the limitation and motivates this revision.
 
 ## Exact criterion
 

@@ -9,3 +9,9 @@ No prior matching Commons solution located. Exponential noise and late-time deph
 This is a slow model. At the upper bandwidth the specified accuracy requires stable alternatives for lifetimes at least 10^8 seconds. The cold solid estimate uses low-energy packing, the radiation and force comparisons use conventional stationary response. No claim of rapid collapse at all masses.
 
 [Discovery](trace/discovery.md) · [Selected tool inputs](trace/events.jsonl).
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/10410#issuecomment-8120666033). Moving laboratories and recovery of short Penrose lifetimes remain open.
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.

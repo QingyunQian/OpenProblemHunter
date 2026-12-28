@@ -1,4 +1,8 @@
-# A causal, finite-bandwidth mass reduction law
+# Long-lifetime reduction for static configurations in the pointer rest frame
+
+Define the preferred inertial frame by the fixed spatial labels of the noise pointers. All histories below are at rest there. A laboratory moving through those labels samples different spatial correlations. The constant separation exponent cannot be used for terrestrial rotation or orbital drift. For Ωt ≪ 1 the exponent Γ[t − (1−exp(−Ωt))/Ω] starts as ΓΩt²/2, giving the stated short-time estimates at Ω = 10⁻⁶ s⁻¹.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/10410#issuecomment-8120666033) discusses the limitation and motivates this revision.
 
 Consider a nonrelativistic laboratory frame. I give an existence example with one free **time** scale. It deliberately trades rapid localization for especially conservative experimental margins. The result concerns the lifetime in the question's stated-regime sense. It would fail an additional demand that every macroscopic pointer collapse in, say, a millisecond.
 

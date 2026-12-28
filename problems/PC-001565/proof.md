@@ -1,4 +1,8 @@
-# A phase-sensitive test of the mixed current
+# Mixed-current interference at sampled frequencies in two honeycomb models
+
+At m = 0.35 the three-cycle linear spectrum is nearly flat between 1.8 and 2.2 drive frequencies. The review reports that a quarter-cycle carrier shift moves the sampled effect from +46% to about −64%, and six or eight cycles give about −25%. The tabulated bins must be read with the specified pulse.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9928#issuecomment-8115491821) discusses the limitation and motivates this revision.
 
 Use two gapped honeycomb crystals with nearest-neighbor hopping and bond length set to one. They model a weakly staggered graphene-like sheet and an ionic hBN-like sheet. The onsite energies are $\pm m$, $m=0.35,1.15$ respectively. These define the materials of the calculation, without fitting. The two components of $b_x+ib_y=\sum_j e^{ik\cdot d_j}$ and $b_z=m$ specify $H=b\cdot\sigma$ with the three unit bonds at $0,120,240$ degrees. The physical bond embedding matters for optical matrix elements. Use filled valence, empty conduction, no dephasing, coherent evolution and a common spin factor suppressed.
 
@@ -28,6 +32,6 @@ Set $k=k_0+0.45 W(t)(\sin\omega t,-c\cos\omega t)$, $W=\sin^2(\omega t/6)$ on th
 |1.15|linear|.00091|.9084|0|.01094|.1367|.1477|0 / 0|
 |1.15|circular|.00014|.7925|.00019|.01274|.1985|.2113|−.901 / −.957|
 
-In the weakly staggered case the mixed-channel effect changes sign on changing the drive. In the ionic circular case a 1.27% isolated intensity produces a 21.1% net effect. At order three in weakly staggered circular driving the mixed and total circularities even have opposite signs, but this finite-pulse peak is weak. [All seven orders](trace/check.txt) include absolute strengths. Very large ratios in nearly dark orders measure cancellations and are sensitive to small denominator errors.
+The weakly staggered entries describe only those pulse parameters. In the ionic circular case a 1.27% isolated intensity produces a 21.1% net effect. At order three in weakly staggered circular driving the mixed and total circularities even have opposite signs, but this finite-pulse peak is weak. [All seven orders](trace/check.txt) include absolute strengths. Very large ratios in nearly dark orders measure cancellations and are sensitive to small denominator errors.
 
 The reciprocal grid is uniform in the primitive coordinates dual to $d_2-d_1,d_3-d_1$. Fourth-order Runge-Kutta evolution and periodic-endpoint quadrature at three joint resolutions give maximum complex channel change below $1.1\,10^{-8}$ on the last refinement and independent sum error below $3\,10^{-9}$ there. These are empirical checks. This comparison extends the four-channel framework of [2111.08669](https://arxiv.org/abs/2111.08669) and complements the [MoS2 example](https://arxiv.org/abs/2206.11935). It establishes no ordering for realistic multiband spectra outside these models.

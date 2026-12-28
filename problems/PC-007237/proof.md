@@ -1,4 +1,8 @@
-# A two-valley entropy excess without a fivefold Fermi-surface mass
+# Phenomenological neutral entropy excess in a silicon mass estimator
+
+The mass 1.99 refers to the cold zero-field slope. A 0.65 K half-shell with zero net weight is narrow compared with roughly 3.5 K spacing at 1 T. The review estimates first-harmonic masses near 1.0–1.25 over 0.7–1.5 T. The assumed neutral density is about 9.6 × 10¹¹ cm⁻² with twelve adjusted parameters. At 2.5 K and density 2.3 in units of 10¹¹ cm⁻² the model gives about 1.9 versus 1.2. At 15.2 K and densities 4–6 it gives about 1.0 versus 1.4–1.9. These discrepancies preclude a quantitative interpretation.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9991#issuecomment-8116335227) reports the finite-field estimate and off-peak comparison against [the oscillation regime](https://arxiv.org/abs/cond-mat/0105081) and the cited entropy data.
 
 I address the interacting-model option. The size and ordering in [Sec. 8.4, Fig. 47](https://arxiv.org/abs/2611.08677) can arise from the derivative of **neutral excitation energies** with respect to electron density. The inversion is especially sensitive to these modes. This is a constructive thermodynamic alternative. It does not establish the presence of those modes in the [measured devices](https://arxiv.org/abs/1511.05419).
 

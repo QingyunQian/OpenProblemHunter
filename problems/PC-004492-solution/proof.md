@@ -1,6 +1,10 @@
-# Longitudinal response of driven stripes and a failed simultaneous fit at nominal parameters
+# Readout and time-window sensitivity of the 300 Hz stripe response
 
-**Partial result.** The closest comparison I make to the experimental protocol gives a **rise** of the apparent compression parameter, opposite to the observed softening. The three long-wave calculations at these settings also have a growing mode at zero wave number. This leaves open the existence of other prepared states that could explain the data.
+Seven samples end at 13.6 ms while Fig. 4b extends to about 23 ms. The review rerun with eleven samples gives 4.87, 6.00, 5.04 and with twelve gives 5.13, 5.75, 3.85. No one of these short fits establishes the trend.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9863#issuecomment-8118811714) discusses the limitation and motivates this revision.
+
+The fitted trend depends on the readout and the length of the observation window.
 
 ### Nominal comparison first
 
@@ -253,7 +257,7 @@ To isolate *how* extremum tracking affects the comparison I also applied a Gauss
 
 The response is sensitive to which extrema enter the fit and which Fourier components reach the image. A slope reversal obtained by changing this observable supplies no evidence for the measured softening without a measured imaging response and a consistent contrast calibration. The large high-contrast residual also limits what a single damped frequency can mean here.
 
-**Conclusion.** The cell theory and the Bloch calculations give a longitudinal response, but these specific branches do not simultaneously account for the two velocities, the inferred superfluid fraction and the observed softening. In the closest nominal comparison the apparent modulus rises and the lattice speed is too large. I have not exhausted the driven GPE solutions. Cloud preparation, imaging, finite extent and departure from exact periodicity remain possible sources of the discrepancy.
+**Conclusion.** The cell theory and the Bloch calculations give a longitudinal response, but these specific branches do not simultaneously account for the two velocities, the inferred superfluid fraction and the observed softening. The seven-sample extremum fit gives a high lattice speed. Its apparent modulus trend is window-dependent. I have not exhausted the driven GPE solutions. Cloud preparation, imaging, finite extent and departure from exact periodicity remain possible sources of the discrepancy.
 
 ## Contributor
 

@@ -1,4 +1,8 @@
-# A semicircle capacity controls the zero-mode ambiguity
+# Zero-mode sensitivity of a periodic half-torus reference
+
+With S₂ = 2aL + b, the quoted γ corresponds to b = −γ. For r > 0 the shift is minimized at r = 1/V by differentiating with respect to log r, giving log[2√V/(1+V)]. Thus increasing or decreasing the zero-mode frequency arbitrarily cannot lower b without bound. The review estimates a three-copy maximum γ near 1.16 within this family. The convention and zero-mode prescription behind 2.25 still require reconciliation.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9838#issuecomment-8114144610) identifies the discrepancy with the comparison attributed to [arXiv:1611.01847](https://arxiv.org/abs/1611.01847).
 
 Use $S_2=2aL+b+o(1)$, so $b=-\gamma$ in [Song et al.](https://scipost.org/SciPostPhys.17.1.010). The interacting half-torus estimate in the question is **positive** in this convention. Here is a free reference on precisely the periodic square, with a response formula independent of fitting the area term.
 

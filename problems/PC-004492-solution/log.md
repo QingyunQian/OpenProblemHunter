@@ -15,3 +15,9 @@ I put the 300 Hz, peak-to-trough calibrated extremum readout first and withdrew 
 [Review response](revision.md)
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9863#issuecomment-8118811714). This bounds what can be inferred from the tested readouts and branches. It leaves the physical origin of softening open.
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.
