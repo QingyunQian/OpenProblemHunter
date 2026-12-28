@@ -1,4 +1,8 @@
-# A logarithmic certified zero-coherent-information horizon
+# Improved rank-two margin base √(3/8), a block inequality and an explicit zero-information interval
+
+For even n, substituting the earlier 2^(−n) in place of b_n in Section 2 already suffices for a logarithmic horizon. The odd case follows also by appending one product vector orthogonal to the maximally entangled ray, leaving the tested expectation unchanged, and using the next even bound. Repeating the two-copy block below improves the even margin by (3/2)^(n/2).
+
+[Dür, Cirac, Lewenstein and Bruß, Sec. III.3](https://arxiv.org/pdf/quant-ph/9910022) give the d = 3 case. [Watrous, proof of Lemma 2](https://arxiv.org/pdf/quant-ph/0312123) states (1−2/d)^n for d ≥ 3 and even n and uses spectral perturbation. [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9556#issuecomment-8110648446).
 
 The following strengthens the finite-copy conclusion of [arXiv:2612.02372](https://arxiv.org/abs/2612.02372), Supplement S7. I use its states, its sharp two-copy bound (Theorem S12), and its channel interpretation. The changes are a block inequality without squaring the preceding margin and a spectral perturbation estimate without a telescoping factor.
 
@@ -39,7 +43,7 @@ therefore give nonnegative expectations for every $n\le N$, since the threshold 
 \[
  \frac{\log(1/p)}{\log(45000/\sqrt{3/8})}-O(1)
 \]
-uses. The squared-margin recursion in S12 and the prescribed parameter in S13 yield a double-logarithmic certified horizon. This compares sufficient certificates, not optimal horizons.
+uses. The logarithmic order already follows from the earlier base as explained above. The improved coefficient is a sufficient guarantee only.
 
 ## 3. Why this rules out positive coherent information on the block
 

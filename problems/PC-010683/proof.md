@@ -1,4 +1,8 @@
-# A two-collar flux prediction threshold for the 4D clock code
+# A two-collar flux threshold and a low-temperature bound for the four-dimensional clock Gibbs state
+
+The low-temperature proof deletes connected currents in the closed ensemble, controls the conditioning cost by positivity of the clock Fourier coefficients, and gives deterministic fillings visible to each collar separately.
+
+[König and Pastawski, Sec. IV](https://arxiv.org/pdf/1310.1037) use uncertainty, separated logical representatives and disjoint causal cones. [De Roeck, Lucas and Vandenbosch, Remark on ground-state preparation with shared randomness](https://arxiv.org/pdf/2612.17064) apply the obstruction to periodic toric codes. Those principles underlie the preparation argument here. [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/10017#issuecomment-8116987130).
 
 Here is a sufficient condition on **one classical clock-current ensemble**. It uses a constant success margin, allows electrically charged paths across the whole sample, and does not require an efficient decoder. It applies to composite as well as prime $q$.
 
@@ -44,6 +48,34 @@ $$
 Indeed $V$ cycles the $U$ eigenspaces and $V^q=1$. Transport a basis around the cycle to identify a single $q$-level factor times multiplicity. On that factor the nonidentity powers of the two operators form disjoint Hilbert-Schmidt orthogonal families, also orthogonal to identity. The sum of squares of their expectations is at most $q\,\mathrm{tr}(\rho_q^2)-1\le q-1$. Discrete Parseval gives (2).
 
 Condition on a product-basis configuration of the classical preparation including ancillas. The input is now a product state. The two $U$ measurements have disjoint backwards cones, hence their matching probability is the dot product $p_1\cdot p_2$ of the marginal laws. The same holds for $V$. Summing and using $2p_1\cdot p_2\le\|p_1\|^2+\|p_2\|^2$ twice gives $\langle E_U+E_V\rangle\le1+1/q$ by (2). Averaging preserves this inequality for arbitrary classical correlations. The effect $(E_U+E_V)/2$ proves the trace-distance claim with the half trace norm convention. This argument does not assume a short classical correlation length or a cost bound for measuring a collar.
+
+## A nonzero-temperature interval for the exact weights
+
+For fixed $q\ge2$ write
+$$
+ \Delta_q=1-\cos(2\pi/q),\qquad
+ t=64(q-1)e^{-\beta\Delta_q},\qquad m=\lfloor L/1000\rfloor .
+$$
+For all sufficiently large L and $t<1$,
+$$
+ p_L\ \ge\ 1-q^4 L^4\,t^m/(1-t).
+$$
+Thus every fixed $\beta>\log(64(q-1))/\Delta_q$ works in the normalization of (1). This is a sufficient low-temperature bound with no estimate of the critical point.
+
+**Controlling the global constraint.** Under cellular duality a cube syndrome is a dual one-current. First allow all divergence-free currents $Z$ and weight them by the product of $w(j)=\exp[\beta(\cos(2\pi j/q)-1)]$ over dual edges. The required law conditions this on boundaries $B\subset Z$. Indeed $\operatorname{im} d_2$ is dual to $B$, and $Z/B$ has cardinality $q^4$ by the first homology of the four-torus (the four coordinate windings modulo q). The zero sector has probability at least $q^{-4}$. To see this, expand
+$$
+ w(j)=e^{-\beta}\sum_{a,b\ge0}
+  \frac{(\beta/2)^{a+b}}{a!b!}\omega^{(a-b)j}.
+$$
+The product has nonnegative Fourier coefficients. Summing over a coset $z+B$ kills characters nontrivial on $B$ and multiplies each surviving nonnegative coefficient by $|B|$ times a phase. The sum is maximized at $z=0$. This conditioning argument permits deletion of even a winding component in the auxiliary ensemble.
+
+**Large components.** Use vertex connectivity of the nonzero dual edges. Each component is separately divergence-free. For a specified labeled component of $n$ edges, deleting it is injective on configurations containing it, preserves closure and removes a weight factor at most $e^{-\beta\Delta_q n}$. There are at most $L^4 8^{2n}$ connected supports, since doubling each edge admits an Euler tour and each step has at most eight directions. Each support has at most $(q-1)^n$ nonzero labelings after orienting the edges once. Sum the geometric series and condition as above. Except with probability at most $q^4 L^4 t^m/(1-t)$ every component has fewer than m edges.
+
+**Separate offsets.** On that event a component lifts to a box in the covering lattice with side lengths at most m. Use a deterministic root (lexicographically least vertex on the torus), lift along connected paths and take the coordinate bounding box. No path ambiguity from winding is possible with this many edges. The cell box is contractible, so the current bounds a dual plaquette chain there, also over composite q. Choose a deterministic filling, for example the lexicographically first solution of the finite boundary equations in that box. Its primal cochain $h_C$ obeys $d h_C=b_C$ with consistent orientation. The sum of the cochains is a primitive of b. By the cellular Stokes identity the slab flux is the difference of its evaluations on the two boundary tori.
+
+Each collar computes **its own** sum of these evaluations. It need only examine components beginning within graph distance $10m$ of its torus. Indeed every point of a lifted box is within $4m$ steps of the root, up to a fixed dual-cell offset. Such components and every incident edge are fully visible in the collar of radius $\lfloor L/12\rfloor$ for sufficiently large L, even allowing for the check support. A collar follows each once, fills by the same prescription and sums its signed contribution. Define an arbitrary fallback if a search meets the view boundary or detects a large component. On the good event no fallback is needed and no omitted component contributes. The resulting two separate functions in (1) succeed simultaneously, proving the claim.
+
+This argument does not bound the optimal two-view probability once the dilute estimate fails. In particular the intermediate-temperature window in the question is unresolved.
 
 ## What percolation cannot decide by itself
 

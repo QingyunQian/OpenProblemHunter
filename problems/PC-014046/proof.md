@@ -1,4 +1,8 @@
-# A local-instrument obstruction to exact erasure of a spacelike pointer
+# Exact local projection weights for split regions and outcome-dependent remote tests
+
+Taking E = I reduces the fixed-event formula to ω(P) > 0. The floor c(r) is state- and region-dependent. No lower numerical scale follows here because the reverse relative entropy used for the explicit estimate is an additional unverified hypothesis. Local faithfulness alone allows arbitrarily small nonzero weights when the event, state or region varies without the fixed marginal conditions.
+
+[McQueen, Sec. 7](https://arxiv.org/pdf/1501.05778) already raises Reeh–Schlieder against compact collapse. [Clifton and Halvorson (2001)](https://arxiv.org/pdf/quant-ph/0001107) give the local-operation, Schlieder and separating-state framework from which the fixed-event argument follows. [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9560#issuecomment-8110811685).
 
 ## Hypotheses and statement
 
@@ -6,7 +10,7 @@ Consider one update, in the interaction picture relative to the intervening hype
 
 * There is a bounded spacetime neighborhood $O$ of the compact collapse patch. A normal completely positive instrument $\mathcal I$ describes the alternatives of this update, including no event if appropriate. In Heisenberg notation $\mathcal I_\Omega$ is unital. It fixes the algebra of the spacelike exterior of $O$ pointwise. It is enough to require this in all normal input states for the exterior observables. This is a localization assumption about the update, stronger than lack of controllable signaling alone.
 * Write $M$ for the commutant of the exterior algebra and $N$ for the local factor of a bounded spacelike separated pointer region. Then $N\subset M'$. A distant record is a nonzero projection $P\in N$. A component strictly confined to that record is obtained by filtering the reference state $\omega$ with $P$. More generally allow any local filter $L\in N$ with $P L=L$. Strict removal requires vanishing selected weight from this component, not merely making it very small.
-* The reference normal state $\omega$ is faithful on $M\vee N$. For example a vacuum vector cyclic in a third open region spacelike to both patches is separating for $M\vee N$, since that third algebra commutes with both. This is the Reeh–Schlieder input. It is not a claim that every prepared state is separating.
+* The reference normal state $\omega$ is faithful on $M\vee N$. For example a vacuum vector cyclic in a third open region spacelike to both patches is separating for $M\vee N$, since that third algebra commutes with both. This is the Reeh–Schlieder separating property as used by [Clifton and Halvorson (2001)](https://arxiv.org/pdf/quant-ph/0001107). It is not a claim that every prepared state is separating.
 
 **No-go.** Every event of nonzero reference probability retains strictly positive weight from every such nonzero filtered component. Under a split inclusion there is a uniform positive floor at fixed nonzero marginal probability thresholds. The floor also applies to a measurable choice of which remote record to test based on the continuous collapse outcome. The statement requires neither a preferred frame nor absence of interactions. It applies to an interacting net satisfying these assumptions.
 
@@ -16,13 +20,13 @@ Let $E_\Delta=\mathcal I_\Delta(I)$. For every exterior operator $B$,
 \[
  \mathcal I_\Delta(B)=B E_\Delta=E_\Delta B .
 \]
-Indeed an exterior unitary $U$ is in the multiplicative domain of the total map. In a Stinespring dilation of the total channel with a flag for $\Delta$ versus its complement one has $(U\otimes I)V=VU$ in the ordinary global Hilbert-space formulation, since expanding the squared difference gives zero. In a general representation replace $U\otimes I$ by $\pi(U)$. The flag commutes with the represented algebra, so the same intertwining identity on both sides gives the displayed formula, extended linearly to all exterior operators. This derives effect localization without a pointwise assumption on individual Kraus operators.
+For local Kraus operators this is the usual localization identity of [Clifton and Halvorson (2001)](https://arxiv.org/pdf/quant-ph/0001107). Here we derive it from the total instrument. Indeed an exterior unitary $U$ is in the multiplicative domain of the total map. In a Stinespring dilation of the total channel with a flag for $\Delta$ versus its complement one has $(U\otimes I)V=VU$ in the ordinary global Hilbert-space formulation, since expanding the squared difference gives zero. In a general representation replace $U\otimes I$ by $\pi(U)$. The flag commutes with the represented algebra, so the same intertwining identity on both sides gives the displayed formula, extended linearly to all exterior operators. This derives effect localization without a pointwise assumption on individual Kraus operators.
 
 For $F=L^\dagger L$ scale the filter to a contraction. The joint weight from that component is
 \[
  \omega(L^\dagger E_\Delta L)=\omega(E_\Delta F)>0
 \]
-when $E_\Delta,F$ are nonzero. To verify strict positivity, take a nonzero spectral projection of $E_\Delta$ bounded away from zero. It lies in $N'$. Compression of the factor $N$ to that projection is a faithful normal representation, since its kernel is a weakly closed ideal and the representation is nonzero. Thus $E_\Delta F$ is positive nonzero. Apply faithfulness. The conditional event probability divides this weight by $\omega(F)$. Conversely if the two operators commute, a reference-null event stays null after any such filter. The two outcome measures are mutually absolutely continuous.
+when $E_\Delta,F$ are nonzero. The nonzero product step is the Schlieder property used in [Clifton and Halvorson (2001)](https://arxiv.org/pdf/quant-ph/0001107). To verify it here, take a nonzero spectral projection of $E_\Delta$ bounded away from zero. It lies in $N'$. Compression of the factor $N$ to that projection is a faithful normal representation, since its kernel is a weakly closed ideal and the representation is nonzero. Thus $E_\Delta F$ is positive nonzero. Apply faithfulness. The conditional event probability divides this weight by $\omega(F)$. Conversely if the two operators commute, a reference-null event stays null after any such filter. The two outcome measures are mutually absolutely continuous.
 
 For a record projection the same joint weight is $\omega(\mathcal I_\Delta(P))$, so this also tests the *post-update* record, without interpreting any decomposition of a mixture. The result covers an orthogonal pair $P,I-P$ with both components present, however uneven their initial weights.
 

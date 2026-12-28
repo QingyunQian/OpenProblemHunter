@@ -1,4 +1,8 @@
-# A six-site photonic path with a reversible sorter for the third temporal degree of freedom
+# A conditional energy–time source, reversible temporal sorter and six-qudit path
+
+The source section gives the pair-creation integral, pulse and linewidth hierarchy, a tunable release law and its finite-cutoff error. The port generator is an equivalent description of the target. The graph test applies the existing witness with a failure-probability budget.
+
+[Sciara et al., Phys. Rev. Lett. 122, 120501 (2019), Eq. (10)](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.122.120501) give the two-setting qudit cluster witness used below. [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9454#issuecomment-8109349607).
 
 I give an ideal envelope-mode construction and a falsifiable verification test. It requires coherent conversion and switching and a pair source with high Schmidt rank. No experimental preparation or measured witness is reported.
 
@@ -21,7 +25,30 @@ The ideal pulses are square. For a normalized single subslot the power beyond ha
 
 All steps have inverses up to common delay. Empty paths can be retained to complete the optical network to a unitary. For example to implement a single-qudit matrix on $c$, sort, apply that matrix on each group of paths with the same $a,b$, then invert. This works for any factor, including on states entangled with the other photon. A mask $\omega^{bc}$ realizes a controlled phase in one pass. Auxiliary paths are processing resources, never counted as final graph parties. The construction spends $d^3$ occupied orthogonal modes per photon and does not create capacity by renaming the old $d^2$ modes.
 
-## Pair and graph preparation
+## Preparation from a phase-locked energy–time train
+
+Here is one **ideal resonator model** specifying the source assumptions. It uses one nonlinear resonator with two mode families and a gated outcoupler, not a claim that a passive resonator produces box pulses. Take d signal frequencies $\Omega_S+b\Delta$ and d idler frequencies $\Omega_I-b\Delta$, with matched sums $\Omega_p=\Omega_S+\Omega_I$ and angular spacing $\Delta=2\pi J/\tau$. Assume equal complex coupling after phase compensation, no other phase-matched resonances in the collection band, negligible dispersion of those sums, a prescribed undepleted pump inside the resonator and a lossless storage and release cycle in the ideal limit. Pump at $\Omega_p$ in a coherent train of $d^2$ equal pulses indexed by $(a,s)$. Leave enough guard time for closing, pumping and complete release before the next cycle. The pump coherence time must exceed the frame, and all row, column and pulse phases must be calibrated.
+
+During storage take a flat pump envelope of duration $T_p=2\pi H/\Delta$ for an integer $1\ll H\ll J$. In the rotating-wave model the first-order pair amplitude in one pulse at start time $t_{as}$ is proportional to
+$$
+ \int_{t_{as}}^{t_{as}+T_p}e^{i(b-b')\Delta t}\,dt
+ =T_p\,{\bf1}_{b=b'} .
+$$
+This is frequency selection by the energy sum. In a finite-linewidth implementation require storage linewidth $\kappa_s$ and sum mismatch $\delta$ satisfying $\kappa_s T_p,|\delta|T_p\ll1$ and $1/T_p\ll\Delta$. Small detunings change a normalized integral by at most $|\delta|T_p/2$ after removal of the initial phase. Loss during a pulse is negligible only in this storage limit. Finite frame phase drifts require additional stabilization. The first-order calculation is conditional on one pair, with the pump made weak for the **whole train**.
+
+For release use the ideal single-mode input-output equation for each resonant mode in its rotating frame. With energy decay rate $\kappa(x)$ the outgoing amplitude of one stored excitation is
+$$
+ f(x)=\sqrt{\kappa(x)}\exp\!\left[-\tfrac12\int_0^x\kappa(y)\,dy\right].
+$$
+This follows by integrating $\dot c=-\kappa c/2$ and coupling $\sqrt{\kappa}c$ into the output. Taking $\kappa(x)=1/(\tau-x)$ on $0\le x<\tau$ gives exactly $1/\sqrt{\tau}$. The endpoint is an ideal limit. Stop this profile at $\tau(1-\eta)$ and route residual amplitude to an orthogonal loss port. The residual probability per photon is $\eta$, and the one-mode vector error including the loss port is $\sqrt{2\eta}$. To keep linewidth well below the mode spacing take $1/(\eta\tau)\ll\Delta$, possible as $J$ increases. Assume independent frequency channels during outcoupling, followed by coherent multiplexing to the orthogonal full-slot carrier modes. For a finite cutoff the truncated carrier envelopes are only approximately orthogonal. One may instead retain the orthogonal channels and map their normalized collected pulses by a local isometry to the full-slot modes, completing the isometry on unused inputs. That implementation counts uncollected residual light as flagged loss. No exact finite-bandwidth synthesis is implied.
+
+With equal phases, the release creates a superposition
+$$
+ d^{-3/2}\sum_{a,s,b}|a,b,s\rangle_S |a,b,s\rangle_I
+$$
+in subslot coordinates, after reversing the idler frequency convention by a carrier relabeling or conversion. The opposite frequency detunings cancel their pulse-time phases. The remaining known pump and propagation phases may be removed locally. The identity $\sum_s |s,s\rangle=\sum_c(F|c\rangle)(\bar F|c\rangle)$ gives the desired three Bell pairs in the train-mode basis, with the idler phase label reversed. This realizes the same resource as the following port description under the stated assumptions. It relies on a coherent sum of emission times, so a recorded pump-pulse index would destroy the required correlations.
+
+## Equivalent port resource and graph preparation
 
 Use $d^3$ coherently pumped pair creation alternatives in distinct matched ports. In the undepleted low-gain idealization their generator has creation part
 \[
@@ -40,7 +67,7 @@ Apply $F$ to vertices $2,4,6$. Each equal-label Bell pair becomes the two-vertex
 \]
 Both new edges are deterministic on the encoded pair, with no postselection on the mode values. Generating a pair in a specified trial is a separate probabilistic step. Across photons the graph preserves the initial Schmidt rank $d^3$. Starting with the old four-site state and product ancillas and using only local optical networks could never achieve this rank.
 
-## Certification with two settings
+## Application of the Sciara et al. two-setting witness
 
 Let $X|z\rangle=|z+1\rangle$, $Z|z\rangle=\omega^z|z\rangle$. The six operators $K_j=X_j\prod_{k\sim j}Z_k$ are conjugates of the independent $X_j$ by the graph diagonal. They commute and their common eigenvalue-one space is exactly the graph ray. Measure all odd vertices in $X$ and all even in $Z$ using the sorters and local basis changes. Fail the run if any odd generator has value other than one. Exchange roles in the second setting. If the two failure probabilities are $p_o,p_e$, then
 \[

@@ -25,3 +25,9 @@
 ## Phase 4: Independent Full Replay Verification
 - Executed the standalone verification suite `verify_all.py` covering all five test groups (`TEST 1` through `TEST 5`) with 100% pass rate and recorded full stdout in `verification_output.txt`.
 - Generated redacted trajectory `trace/session_trajectory_redacted.jsonl`, computed `SHA256SUMS`, ran zero-leak audit and repository integrity check `scripts/check_repo.py` (`ALL CHECKS PASSED`).
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/11116#issuecomment-8147579357). The result concerns the two-point kernels and the specified sector-wise test only. No exclusion of expansions with arbitrary AdS-specific terms or of an integrated rule for summed correlators is claimed.
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.

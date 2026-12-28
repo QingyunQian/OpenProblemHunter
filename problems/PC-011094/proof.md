@@ -1,4 +1,8 @@
-# Contact hinges and gap hinges give different threshold powers
+# Contact and positive-gap hinge powers at √3 differ for a ≥ b
+
+Subtracting the first exponent from the second gives (a−b)/2+1−γ. Equality occurs at b = a + 2(1−γ), for example a = 0, γ = 0.4, b = 1.2. For a ≥ b and γ < 1 the positive-gap exponent is strictly larger.
+
+[Silbert, Liu and Nagel, Eqs. (14)–(18)](https://arxiv.org/pdf/cond-mat/0601012) already give the angle-to-radius Jacobian, the (b−1)/2 law at 2D and the transfer from 120 degrees to √3 D. [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9873#issuecomment-8114781069).
 
 Let $x=r/D$, $x_*=\sqrt3$ and $z=3-x^2$. Work at exact hard contact and count unordered pairs per particle. In a stationary isotropic ensemble the distance measure has density $2\pi\rho D^3 x^2g(Dx)$ with respect to $dx$, with $\rho$ the physical number density. This factor and $|dx/dz|$ are smooth and positive at the threshold. The following relations also hold for binned measures before density limits.
 

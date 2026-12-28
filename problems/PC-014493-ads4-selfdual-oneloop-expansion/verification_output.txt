@@ -1,3 +1,4 @@
+SDG variation and determinant normalization passed.
 =========================================================================
 PC-014493 Independent Verification Suite (Scalar SDYM & SDG 1-Loop AdS4)
 =========================================================================

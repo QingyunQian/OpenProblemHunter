@@ -1,19 +1,21 @@
-# PC-11094 · Contact and positive-gap hinges have different jamming exponents at sqrt(3)
+# PC-11094 · Contact and positive-gap hinge powers at √3 differ for a ≥ b
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-11094) · [Proof](proof.md) · [Work log](log.md) · [Research record](trace/README.md)
 
-I derive the exact multiplicity relation between the bond-angle and radial measures. The contact part with angular density proportional to u^b contributes exponent (b−1)/2. A positive-gap joint density proportional to s^(−γ)u^a contributes (a+1)/2−γ with an explicit beta-function coefficient.
+**Partial result.** Accounting for common-neighbor multiplicity separates the contact power (b−1)/2 from the positive-gap power (a+1)/2−γ with its beta-function coefficient. These powers differ for a ≥ b and γ < 1. They can coincide for independent exponents.
 
-Separates divergence from a finite cusp and gives a necessary angle-bin mass bound without assuming smoothness. It clarifies precisely when an angular divergence transfers to the radial marginal.
+The additions to the known angle transfer are the exact marked multiplicity, a separate gap integral and a necessary small-bin mass bound. Limiting marked statistics still require measurement or proof.
+
+[Silbert, Liu and Nagel, Eqs. (14)–(18)](https://arxiv.org/pdf/cond-mat/0601012) already give the angle-to-radius Jacobian, the (b−1)/2 law at 2D and the transfer from 120 degrees to √3 D. [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9873#issuecomment-8114781069).
 
 ## Reproduction
 
 This is an analytic submission. See the [proof](proof.md) and the [checks of limiting cases and hypotheses](checks.md).
 
-Conditional exponents and exact geometric tests. The limiting marked statistics of amorphous packings remain to be measured or proved.
-
 ## Sources
 
 [Silbert, Liu and Nagel, Figs. 11–13](https://arxiv.org/abs/cond-mat/0601012), [jamming review](https://arxiv.org/abs/1602.04369).
+
+[Revision in response to review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9873#issuecomment-8114781069) · [Revised argument](proof.md)

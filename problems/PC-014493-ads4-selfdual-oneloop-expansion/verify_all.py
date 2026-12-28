@@ -604,5 +604,18 @@ def main():
     print("=========================================================================")
 
 
+
+def check_normalization():
+    z, ku, kw, lu, lw, t = sp.symbols("z ku kw lu lw t")
+    i = sp.I
+    def jet(a,b):
+        return (i*ku)**a*(i*kw)**b+t*(i*lu)**a*(i*lw)**b
+    F=-z*(jet(0,2)*jet(2,0)-jet(1,1)**2)-(jet(0,1)*jet(1,1)-jet(1,0)*jet(0,2))
+    X=ku*lw-kw*lu
+    assert sp.expand(-sp.diff(F,t).subs(t,0)-X*(z*X+i*(lw-kw)))==0
+    assert sp.series(-sp.log(1+t),t,0,3).removeO().coeff(t,2)==sp.Rational(1,2)
+    print("SDG variation and determinant normalization passed.")
+
 if __name__ == "__main__":
+    check_normalization()
     main()

@@ -1,8 +1,12 @@
-# When a friend's branch forecast can be calibrated
+# Minimax prediction error from a pre-interference bit under operational calibration
+
+The extra criteria concern one preparation family and an actual calibrated comparison. A later faithful signal constrains the report received under these criteria. A signal about an interference outcome does not read a destroyed earlier bit.
+
+[Allard Guérin, Baumann, Del Santo and Brukner, Theorem IV.1](https://arxiv.org/pdf/2009.09499) already use joint measurability against a linear two-time friend law with quantum marginals. See also [Adlam and Rovelli, Definition 4.1](https://arxiv.org/pdf/2203.13342) and [Baumann et al., Definitions 1–3](https://arxiv.org/pdf/1911.09696). [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9584#issuecomment-8110970528).
 
 ## Scope of the answer
 
-Use the relational restriction in the question, unitary evolution of the sealed lab relative to an outside observer, and ordinary Born probabilities within a specified experiment. These suffice for a negative answer about a unique old-memory rule. They do not select a self-relative state of the lab. They do permit an input-output description of a specified comparison, including a receipt record. This distinction matters even when W's successful projection leaves the state vector unchanged.
+Assume external unitary evolution of a sealed lab and ordinary Born probabilities for specified comparison experiments. I make no claim that these assumptions settle every relational account of the friend’s predictions.
 
 I give a criterion that also works for disturbing instruments. Its extra requirement is explicit: if an old outcome is to be treated as an ordinary event for conditioning **in the same ensemble** as later readable data, the joint law must work for all input preparations, respect classical mixing and have the correct two margins. No observer-independent joint history is assumed. Dropping that requirement leaves cross-context conditioning underdetermined.
 
@@ -30,10 +34,21 @@ For the upper bound choose the diagonal forecast, use total variation as the max
 
 For a single known preparation without mixing consistency, even an imposed common law with given margins only fixes the cell $(i,w)$ to the Fréchet interval $[\max(0,p_i+p_w-1),\min(p_i,p_w)]$, by filling the other three cells of the two-event table. This is a possible coupling, not evidence that the old event is physically verifiable.
 
+## Preserved information and the proposed probability rules
+
+[Adlam and Rovelli, Definition 4.1](https://arxiv.org/pdf/2203.13342) links perspectives when the information in the physical record survives and the second observer measures the variable recording it. It then constrains a readout of that record to agree. A measurement in the interference basis need not read the bit, and may erase it. For example a nonselective balanced interference measurement maps either basis input to the same mixture on the record subspace. Although it preserves the plus input, it fails as a channel preserving the bit. An untouched outside copy instead admits a direct comparison. The postulate about preserved information does not by itself prescribe a preparation-affine law in the destructive protocol considered here. I leave the derivation of a unique subjective rule from relational postulates open.
+
+Here is the operational comparison with [Baumann et al., Definitions 1, 2a, 2b and 3](https://arxiv.org/pdf/1911.09696), on positive denominators.
+
+* Definition 1 projects on the earlier value before propagation. It gives the diagonal forecast for the intervention with that projection. In the balanced plus example it gives one half in each branch and fails the untouched experiment's plus marginal.
+* Definition 2a divides a final joint weight by an earlier marginal. Summing the proposed probabilities over the signal gives the ratio of final to initial memory probabilities, generally different from unity. Mapping every memory to zero from an initially fair bit makes that ratio two for zero. Agreement of marginals at a special input does not establish persistence.
+* Definition 2b conditions both records at the final time. This agrees with the receipt formula for calibrated final readings. It concerns the final memory even when W has changed it.
+* Definition 3 imposes a state-dependent consistency condition. The ordered two-time expression on the input has numerator of the form $\operatorname{tr}(\rho H_wP_i)$ up to order convention. For commuting compressed effects the expression is the compatible joint law here. For an unrestricted preparation family and noncommuting effects it can be complex, since their anti-Hermitian commutator has nonzero expectation in some state. This excludes a universal extension of the formula outside its consistency domain. It does not reject its restricted use in consistent histories or identify compressed commutation with the full state-dependent condition.
+
 ## What is seen
 
 For W testing $|L_+\rangle=(|L_0\rangle+|L_1\rangle)/\sqrt2$ on that input, $H_+=|+\rangle\langle+|$. The optimum worst-case error is $1/2$. With ideal projection and faithful reporting, $p(+,r)=1/2$ for either final memory value and $p(-,r)=0$. The friend at receipt reads **plus** with certainty under the stated calibration, irrespective of her accessible bit. Even a stipulated coupling at this particular preparation would force plus for each nonnull old label. A branch prediction of one half is the statistics of a different intervention. A protected outside copy $|e_i\rangle$ inserts the overlap $\langle e_0|e_1\rangle$ in the interference term. Orthogonal copies make conditioning verifiable and give one half. A partially distinguishable copy multiplies the minimax error by the overlap modulus when W cannot act on it.
 
 For a disturbing example use W's same two effects on the record subspace but prepare the final memory deterministically as 0 for plus and 1 for minus. Compare with preparing a fair memory independent of the result. On input $|0\rangle$ both give a fair signal, but conditioning on final memory zero gives respectively one and one half. Thus even complete knowledge of the W outcome POVM cannot determine receipt-conditioned predictions. The instrument does. If F is destroyed with no recipient, the corresponding event is absence of a report to F, not a forecast by a surviving friend.
 
-In summary, the external state, branch-conditioned disrupted protocol and final-record predictions are individually well defined. A unique old-F subjective probability extending them all is not licensed. The obstruction above specifies exactly which preparation-uniform identifications are impossible and the magnitude of the discrepancy. The comparison convention and the option of refusing self-states should not be promoted to additional orthodox postulates without saying so.
+In summary, the external state, branch-conditioned disrupted protocol and final-record predictions are individually well defined. These tests do not select a subjective old-memory probability from relational postulates. The obstruction above specifies exactly which preparation-uniform identifications are impossible and the magnitude of the discrepancy. The comparison convention and the option of refusing self-states should not be promoted to additional orthodox postulates without saying so.
