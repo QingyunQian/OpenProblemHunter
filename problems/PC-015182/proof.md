@@ -1,6 +1,10 @@
-# Photon counting projects the anomalous current along a different axis
+# Resonance scans and finite-copy photon-count decomposition in two emitter models
 
-I use the leading light–matter coupling order of the [PHD calculation](https://arxiv.org/abs/2512.14174), retaining **all emitter-number powers at that order**. The atomic and eight-site results below are new integrations at integer harmonics. They test the pattern across the resonances, without claiming a pointwise reproduction of the paper's peak-selected samples.
+Use the original coarser propagation grids for the frequency scan. The marked-frequency comparison includes the neighboring points in Figs. 3 and 4, digitized from the vector plots. Differences in boundary treatment and resolution remain uncontrolled. No claim of reproducing all published values is made.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/10577#issuecomment-8124822922) requested a subharmonic scan because the integer frequencies missed the extrema. The marker comparison uses [Lange et al., Figs. 3 and 4](https://arxiv.org/pdf/2512.14174).
+
+I use the leading light–matter coupling order of the [PHD calculation](https://arxiv.org/abs/2512.14174), retaining **all emitter-number powers at that order**. The atomic and eight-site calculations include eighth-harmonic scans and separate evaluations at the resonance-region markers in the paper. The old integer table is retained as a resolution control.
 
 ## Finite-copy identity
 
@@ -35,11 +39,46 @@ In the same conventions the minimum quadrature excess, up to a common positive c
 
 ## Calculations
 
-The program `verify.py` implements both recurrences, independently evaluates the orthogonal sum and expanded formula, and prints the lower-order remainder. Atomic units are used for the atom. The vector potential is a sine-squared envelope times a cosine carrier. For the atom take the reported soft core 0.816, field 0.053, carrier 0.057 and 20 cycles. Use $j=k+A$ and midpoint kinetic propagation between potential half steps. In the kinetic step $j$ commutes with the Hamiltonian. With $z=j\int_{\rm step} e^{i\omega s}ds$ the two triangular updates are $Y_2\gets Y_2+2zY_1+z^2p$ and $Y_1\gets Y_1+zp$. The common scalar vector-potential contribution integrates to zero at the listed harmonics in the continuous pulse. Prepare the ground state by imaginary time. The coarse FFT grid has 6144 points with spacing 0.4 and 16500 steps. The finer grid has 10240 points with spacing 0.32 and 30000 steps. Both are periodic. In particular they are **not** the original masked 6000-unit box.
+The program `verify.py` implements both recurrences, independently evaluates the orthogonal sum and expanded formula, and prints the lower-order remainder. Atomic units are used for the atom. The vector potential is a sine-squared envelope times a cosine carrier. For the atom take the reported soft core 0.816, field 0.053, carrier 0.057 and 20 cycles. Use $j=k+A$ and midpoint kinetic propagation between potential half steps. In the kinetic step $j$ commutes with the Hamiltonian. With $z=j\int_{\rm step} e^{i\omega s}ds$ the two triangular updates are $Y_2\gets Y_2+2zY_1+z^2p$ and $Y_1\gets Y_1+zp$. The common scalar vector-potential contribution integrates to zero at the original integer harmonics in the continuous pulse. The scan retains it at all frequencies. Prepare the ground state by imaginary time. The coarse FFT grid has 6144 points with spacing 0.4 and 16500 steps. The finer grid has 10240 points with spacing 0.32 and 30000 steps. Both are periodic. In particular they are **not** the original masked 6000-unit box.
 
 For the periodic spinful half-filled eight-site ring use hopping units, $U=12,V=4$, Peierls phase $2\sin^2(\pi t/T)\cos(t/2)$, $T=40\pi$. These use the exact field convention $F_0=t_0/a$, not the rounded decimal. The current is the phase derivative of the hopping Hamiltonian, with a constant conversion factor omitted. Construct all 4900 four-up/four-down configurations and the fermionic seam signs. Diagonalize the ground state, obtain its translation eigenvalue $-1$, and project onto the corresponding 618-dimensional subspace. Check intertwining of the full hopping with the projected operator. Integrate the coupled Schrödinger recurrences by RK4 with 18000 and 32000 steps. The two systems are separately normalized. Cross-system absolute magnitudes below have no common units.
 
-## Decomposition on the refined grids
+## Frequency scans
+
+[Scans](scan.py), [atom](atom.txt), [ring](hub.txt). Hold the 6144-point, 16500-step atomic propagation and 18000-step ring propagation fixed. Scan 7–10 and 12–16 respectively in steps of .125. Use $N=10^5$ and $10^3$ as in the left panels of [Figs. 3 and 4](https://arxiv.org/pdf/2512.14174). Values are sampled, including a finite-pulse phase, with no claim that the continuous maximum has been localized.
+
+|order|I|v − abs(b)|projection cosine|v + P|count excess|leading term|
+|---|---|---|---|---|---|---|
+|atom 8.25|.000672|−69.85|−.166|−11.17|+.753|−.332|
+|8.5|.01427|−175.61|+.928|+163.91|+.245|+.230|
+|8.625|.02021|−193.68|+.958|+186.43|+.194|+.184|
+|8.75|.00552|−88.39|−.942|−83.19|−.275|−.301|
+|9|.001075|−13.75|+.930|+13.74|+.271|+.256|
+|ring 14|1.469|−29.61|+.062|+2.28|+.0035|+.0031|
+|14.125|1.760|−39.13|−.703|−27.38|−.0306|−.0311|
+|14.375|1.537|−43.67|−.145|−5.84|−.0068|−.0076|
+|14.5|.1057|−33.96|+.128|+4.70|+.193|+.089|
+|15|1.180|−19.74|−.947|−18.66|−.0313|−.0316|
+
+From 8.5 to 8.625 the projected numerator increases, but the coherent intensity grows faster. At 8.75 the projection changes sign. At 8.25 the remainder even reverses the sign of the leading count term. On the ring the largest sampled squeezing proxy at 14.375 has little projection onto the bright phase, and 14.5 has a much weaker coherent denominator and a substantial remainder. An integer-only sample misses these changes. The proxy omits the overall optical coupling factor and does not locate a maximum in calibrated decibels.
+
+## Comparison with plotted count markers
+
+The [marked-frequency program](marked.py) uses the printed frequency convention and the same grids as the scan. The left bottom plots provide $g^{(2)}(0)$ itself. Values below read black vector marker centers against the 0–2 vertical scale, with horizontal positions rounded to a tenth of a harmonic. See [extraction notes](checks.md), [atomic output](matom.txt) and [ring output](mhub.txt). The selection includes the plotted samples bracketing each scanned peak.
+
+|order|source, approximate|calculation|
+|---|---|---|
+|atom 7|1.161|.789|
+|8.5|.850|1.245|
+|10.4|.964|5.190|
+|ring 11.3|.967|1.057|
+|13.1|.984|.988|
+|15.1|.885|1.011|
+|16.8|1.020|1.006|
+
+The source's atomic 8.5 marker lies **below** one while the present count lies above. At 10.4 the very weak coherent line has $I=7.17\,10^{-5}$ and the remainder is +5.69, so the discrepancy there is especially severe. The ring 13.1 marker is close, but at 15.1 even the sign differs. These mismatches prevent a quantitative attribution of the published dots. Frequency selection matters, but selection alone has not reconciled the two calculations. The algebra and the independent scans demonstrate why strong quadrature squeezing need not give a matching photon-count peak. Both are compatible with an asymptotic return of the count ratio to one on fixed bright lines.
+
+## Auxiliary integer samples on the refined grids
 
 |emitter and order|$I$|$v-\lvert b\rvert$|$P/\lvert b\rvert$|$v+P$|$g^{(2)}-1$|bright term|
 |---|---|---|---|---|---|---|
@@ -58,6 +97,6 @@ For the periodic spinful half-filled eight-site ring use hopping units, $U=12,V=
 
 Atomic $N=10^5$, ring $N=10^3$. The atomic ninth harmonic has a substantially larger projected numerator than the eleventh, but also over five times the coherent intensity, inverting the count ordering. The projection changes sign between seven and nine although both are squeezed. On the ring, 13, 15 and 17 have projection signs $+,-,+$. The largest squeezing factor in this group is at 15. Its count magnitude falls below that of 17 because the coherent intensity is almost three times larger. At 19 the coherent line is weak and the full correction is large. It would be misleading to treat this as a peak-picked bright line or to extrapolate the leading expression there.
 
-The ring count excess at 15 changes from $-0.031283$ to $-0.031288$ under refinement. For the atom at 9 it changes from $0.271$ to $0.247$, and at 11 from $0.322$ to $0.301$. The near cancellation at 13 is particularly sensitive. Thus the ordering and sign tests are more reliable than the atomic decimals. Extracting exactly the published frequency samples and repeating with their propagation boundary and windows would be needed for a point-by-point reproduction. The identity itself holds at all frequencies within the current-insertion approximation.
+The ring count excess at 15 changes from $-0.031283$ to $-0.031288$ under refinement. For the atom at 9 it changes from $0.271$ to $0.247$, and at 11 from $0.322$ to $0.301$. The near cancellation at 13 is particularly sensitive. Thus the ordering and sign tests are more reliable than the atomic decimals. Repeating the marked-frequency comparison with the source propagation boundary and windows and converging the insertion vectors would be needed to resolve the discrepancies. The identity itself holds at all frequencies within the current-insertion approximation.
 
 Use `OPENBLAS_NUM_THREADS=1` and `OMP_NUM_THREADS=1` to reproduce the checks. See [the complete sampled output](trace/check.txt).

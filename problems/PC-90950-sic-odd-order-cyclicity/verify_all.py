@@ -4,9 +4,9 @@ Independent self-contained verification script for PC-90950 partial result:
 Cross-Factor Weyl-Contracted Norm Obstructions, Complete Two-Prime-Power
 Odd-Order Cyclicity, Principal Fiber-Collision Bound, and Hoggar-SIC Witness.
 
-Covers every lemma, theorem, exact algebraic/modular classification, explicit
+Selected algebraic, numerical and exact arithmetic checks, including a
 WH-SIC fiducial check, two-prime-power census (d <= 10,000), and exact Q(i)
-verification of the Hoggar-SIC C3 x C3 barrier witness.
+verification of the noncoprime three-qubit Hoggar-SIC witness.
 """
 
 from fractions import Fraction
@@ -339,7 +339,7 @@ def find_zauner_sic(dims, zauner_mats, seed=1):
             ov = np.einsum("i,rij,j->r", u.conj(), Ms, u)
             return np.abs(ov) ** 2 - target
 
-        for attempt in range(5):
+        for attempt in range(60):
             sol = least_squares(res, rng.standard_normal(2 * dim - 1), method="lm", ftol=1e-15, xtol=1e-15)
             if np.max(np.abs(sol.fun)) < 1e-13:
                 z = np.empty(dim, dtype=complex)
@@ -523,11 +523,14 @@ def check_5_theorem_C():
                         # Subcase 3a: nonprincipal multiplicity t+1 satisfies (t+1)(A+b) < d+1
                         assert (t + 1) * (A + b) < d + 1
                     else:
-                        # Subcase 3b: previously open dominant 3-primary regime!
+                        # Subcase 3b: dominant 3-primary regime!
                         dominant_3_primary.append((d, A, b))
                         # Pure-local nonprincipal twirl requires (2t-1)*b <= t^2 + t - 1:
                         twirl_survives = (2 * t - 1) * b <= t * t + t - 1
-                        # Theorem B forces A < 3*b:
+                        # Wang R240, Case 3a, on the active prime power
+                        wang_survives = (b + 1) * (b + t) >= 3*t*b + 1
+                        assert not (twirl_survives and wang_survives)
+                        # Alternative derivation using Theorem B
                         thmB_survives = A < 3 * b
                         # Key universal identity: 3*t*(2*t-1) - 3*(t^2+t-1) = 3*(t-1)^2 > 0
                         assert 3 * t * (2 * t - 1) - 3 * (t * t + t - 1) == 3 * (t - 1) ** 2 > 0
@@ -538,8 +541,8 @@ def check_5_theorem_C():
     assert len(dom_1000) == 25
     assert 18 in dom_1000 and 54 in dom_1000
     print(
-        f"  PASS: All {len(two_factor_dims)} two-prime-power dimensions 4 <= d <= 10000 certified cyclic "
-        f"(including all {len(dominant_3_primary)} previously open dominant 3-primary cases; {len(dom_1000)} with d <= 1000)."
+        f"  PASS: All {len(two_factor_dims)} two-prime-power dimensions 4 <= d <= 10000 pass the numerical exclusion checks "
+        f"(including all {len(dominant_3_primary)} dominant 3-primary cases; {len(dom_1000)} with d <= 1000)."
     )
 
 

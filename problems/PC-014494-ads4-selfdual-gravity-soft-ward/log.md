@@ -38,3 +38,9 @@
 5. **Independent Verification & Packaging (16:59–17:10 UTC):**
    - Assembled the self-contained 9-module verification suite `verify_all.py` (SymPy + 50-digit `mpmath`), fixed an empty-polynomial edge check in Module 2 (`if not br_ij.is_zero`), and executed the full suite in ~49s with 9/9 modules passing and zero errors.
    - Completed full proof write-up (`proof.md`), documentation (`README.md`, `log.md`), redacted session trace (`trace/session_trajectory_redacted.jsonl`), SHA-256 manifest (`SHA256SUMS`), repository CI (`scripts/check_repo.py`), strict zero-leak audit, and final live duplicate check prior to publishing.
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/10822#issuecomment-8143204384). The rotation test concerns a particular action and does not cover Lipstein–Nagy. Compensating transformations and nonlinear identities involving the response remain open. The chiral and exclusive restoration claims are withdrawn. Paired modes are conditional linear data only.
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.

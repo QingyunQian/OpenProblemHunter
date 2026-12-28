@@ -1,4 +1,10 @@
-# Cross-Factor Weyl-Contracted Norm Obstructions, Complete Two-Prime-Power Odd-Order Cyclicity, and the Second-Moment Barrier for WH-SIC Stabilizers (PC-90950)
+# Wang’s bounds for two-prime-power cyclicity and alternative Weyl contraction identities (PC-90950)
+
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+
+Section 5 derives Wang's Case 3a estimate on the active subsystem, so one can see directly why the restrictions $e\ge3$ and $\omega(M)\ge2$ in the broader theorem are unnecessary for this particular step.
+
+The fixed-Weyl twirl and Case 3a inequality are due to [X. Wang, R239 and R240, pinned supplements](https://github.com/vexpaer/justsomepaper/tree/1563cc27a198d0d1374f8896bda58231c3d121a4/papers/wh29-order15-fusion-frames). The review pointed out their direct implication for Theorem C. [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9161#issuecomment-8106318381).
 
 ## 1. Problem Statement, Conventions, and Main Results
 
@@ -12,9 +18,9 @@ A unit vector $\psi \in \mathbb{C}^d$ is a **rank-one cyclic WH-SIC fiducial** i
 $$\bigl|\langle \psi, D_v \psi \rangle\bigr|^2 = \frac{1}{d+1} \qquad \text{for every } v \in (\mathbb{Z}/d\mathbb{Z})^2 \setminus \{0\}. \tag{1}$$
 Its projective unitary Clifford stabilizer $S_\psi \le \mathrm{PC}(d) = N_{\mathrm{U}(d)}(\mathrm{WH}(d)) / \mathrm{U}(1)$ consists of all unitary normalizers of the projective displacement group fixing the ray $\mathbb{C}\psi$.
 
-**Problem PC-90950** asks whether every odd-order subgroup $H \le S_\psi$ is cyclic for every $d \ge 4$. Wang (2026) established odd-order abelianity in every dimension, cyclicity in all prime-power dimensions, and cyclicity in two-prime-power dimensions *outside the dominant $3$-primary exception* $d = 3^e b$ ($e \ge 2$, $3 \nmid b$, $b < 3^e$), together with partial composite-dimension regimes in subsequent supplements.
+**Problem PC-90950** asks whether every odd-order subgroup $H\le S_\psi$ is cyclic for every $d\ge4$. Wang's work [5], including the large-three-primary supplement, supplies estimates sufficient to deduce cyclicity for all dimensions supported on two primes. The deduction is detailed in Section 5.
 
-In this self-contained proof, we introduce a new **Cross-Factor Weyl-Contracted Norm Identity** (Theorem A), eliminate the entire two-prime-power dominant $3$-primary exception with **zero exceptions** (Theorems B and C), derive a 4-line general odd-prime-$p$ principal fiber-collision bound (Theorem D), and isolate the exact canonical reduction and second-moment barrier of the remaining $\ge 3$-factor core (Theorem E).
+Sections 3–4 include an alternative derivation through the Weyl contraction in Theorem A. Theorem B records the resulting trace identities. Neither the exclusion they yield nor the two-prime-power conclusion is claimed as a new obstruction. Theorems D and E concern the structure of other possible subgroups.
 
 ---
 
@@ -24,14 +30,14 @@ In this self-contained proof, we introduce a new **Cross-Factor Weyl-Contracted 
 > Let $d = AM$ with $\gcd(A, M) = 1$ ($A, M \ge 1$), and identify $\mathbb{C}^d \cong \mathbb{C}^A \otimes \mathbb{C}^M$ via the Chinese Remainder Theorem (CRT). For any WH-SIC fiducial $\psi \in \mathbb{C}^d$ and any $u \in (\mathbb{Z}/A\mathbb{Z})^2$, define the contracted operator $\sigma_M(u) := \operatorname{Tr}_A\bigl((D_u \otimes I_M)|\psi\rangle\langle\psi|\bigr) \in \operatorname{End}(\mathbb{C}^M)$ (so $\sigma_M(0) = \rho_M := \operatorname{Tr}_A(|\psi\rangle\langle\psi|)$). Then
 > $$\operatorname{Tr}(\rho_M^2) = \frac{A+M}{AM+1}, \qquad \operatorname{Tr}\bigl(\sigma_M(u)^\dagger \sigma_M(u)\bigr) = \frac{M}{AM+1} \quad \text{for all } u \in (\mathbb{Z}/A\mathbb{Z})^2 \setminus \{0\}.$$
 
-> **Theorem B (Arbitrary-Factor Mixed $3$-Primary Exclusion).**
+> **Theorem B (Alternative contraction derivation of the mixed $3$-primary bound).**
 > Let $d = AM$ with $A = 3^e$ ($e \ge 2$), $t = 3^{e-1}$, $3 \nmid M$, and arbitrary $M \ge 2$ (arbitrarily many prime factors $\omega(M) \ge 1$). Suppose $S_\psi$ contains an order-$3$ element $g = (P_A, U_M) \in \mathrm{SL}(2, \mathbb{Z}/A\mathbb{Z}) \times \mathrm{SL}(2, \mathbb{Z}/M\mathbb{Z})$ where $P_A = I + t M_0 \in \Gamma(t)$ has $\operatorname{rank}_{\mathbb{F}_3}(M_0) = 1$, $\operatorname{Tr}(M_0) = 0 \pmod 3$, and $U_M \neq I_M$. After centering and conjugating $P_A$ to $\bigl(\begin{smallmatrix} 1 & 0 \\ \pm t & 1 \end{smallmatrix}\bigr)$, the decomposition $\psi = \psi_0 + \psi_1 + \psi_2$ along the three eigenspaces $V_r = E_{\omega_3^r}(Z_A^t)$ ($r = 0, 1, 2$) yields positive semidefinite operators $\rho_{M,r} := \operatorname{Tr}_A(|\psi_r\rangle\langle\psi_r|) \succeq 0$ obeying the exact identities
 > $$\operatorname{Tr}(\rho_{M,1}\rho_{M,2}) = \frac{A}{3(AM+1)}, \qquad \operatorname{Tr}(\rho_{M,0}^2) + \operatorname{Tr}\bigl((\rho_{M,1} - \rho_{M,2})^2\bigr) = \frac{3M - A}{3(AM+1)}.$$
 > In particular, since $\rho_{M,0} \neq 0$, every such stabilizer element requires **$3^e < 3M$ (equivalently $3^{e-1} < M$)** unconditionally.
 > - **Corollary B.1 (Sharpened bound for $M_{\mathrm{act}} = M \ge 4$):** $AM + 3 \le (A+3M)\max(\dim B_0, \dim B_1)$, yielding $3^e \le \frac{3}{2}(M+3)$ whenever $U_M$ acts nontrivially on every prime-power factor of $M \ge 4$.
 > - **Corollary B.2 (Exact qubit identity, $M = 2$):** For $d = 2\cdot 3^e$, comparing the exact overlaps of $Z_A^t \otimes I_2$ and $Z_A^t \otimes X_2$ gives $\frac{2}{2A+1} = 2p_0(1-p_0) = \frac{A-1}{2A+1}$, forcing $A = 3$, directly contradicting $e \ge 2$.
 
-> **Theorem C (Complete Unconditional Two-Prime-Power Odd-Order Cyclicity).**
+> **Theorem C (Two-prime-power cyclicity from Wang’s estimates).**
 > Let $d = p_1^{e_1} p_2^{e_2} \ge 4$ be any integer with exactly two distinct prime factors ($p_1 < p_2$ prime, $e_1, e_2 \ge 1$). For every rank-one cyclic WH-SIC fiducial $\psi \in \mathbb{C}^d$, every odd-order subgroup $H \le S_\psi$ is cyclic. There are **no** exceptions.
 
 > **Theorem D (General Odd-Prime Principal Fiber-Collision Bound).**
@@ -41,20 +47,20 @@ In this self-contained proof, we introduce a new **Cross-Factor Weyl-Contracted 
 > $$(p^2 - k_{\max}) L \le (k_{\max} - 1) p^2 D.$$
 > In particular, injective $\Psi$ ($k_{\max}=1$) is unconditionally impossible; $k_{\max}=2$ forces $L \le \frac{p^2}{p^2-2} D$; and split/external rank-2 pencils ($k_{\max}=4$) force $L \le \frac{3p^2}{p^2-4} D$.
 
-> **Theorem E (Canonical Reduction of the Remaining Core & Second-Moment Barrier Witness).**
+> **Theorem E (Reduction for cyclic projections, twirl identity and noncoprime example).**
 > 1. Any elementary abelian $E \cong C_q \times C_q \le S_\psi$ ($q$ odd prime) whose projection to every prime-power factor of $d$ is cyclic groups the active factors by kernel into $\mathbb{C}^d \cong \mathbb{C}^{M_0} \otimes \mathbb{C}^{M_1} \otimes \cdots \otimes \mathbb{C}^{M_r}$ with $3 \le r \le q+1$ ($r=2$ is impossible), where $E$ acts trivially on $M_0$ and via pairwise linearly independent homomorphisms $\alpha_j : E \twoheadrightarrow C_q$ on $M_1, \dots, M_r$.
 > 2. The exact $2$-design identity $\frac{1}{d^2}\sum_v (D_v \Pi D_v^\dagger)^{\otimes 2} = \frac{I + \mathbb{S}}{d(d+1)}$ holds for **every** Hermitian operator $\Pi = \frac{1}{d}\sum_v c_v D_v$ with $c_0 = 1$ and $|c_v|^2 = \frac{1}{d+1}$ ($v \neq 0$), independently of positivity or idempotency.
 > 3. On the non-cyclic three-qubit WH space $\mathbb{C}^2 \otimes \mathbb{C}^2 \otimes \mathbb{C}^2$ with $\mathrm{WH}(2)^{\otimes 3}$, the exact closed-form Hoggar-SIC fiducial
 >    $$\psi_{\mathrm{Hoggar}} = \frac{1}{\sqrt{12}}\bigl(2,\, 1+i,\, 1+i,\, 0,\, 1+i,\, 0,\, 0,\, -1+i\bigr)^\top$$
 >    satisfies $|\langle \psi_{\mathrm{Hoggar}}, (P_1 \otimes P_2 \otimes P_3)\psi_{\mathrm{Hoggar}} \rangle|^2 = \frac{1}{9}$ for all $63$ non-identity Pauli tensor products and is stabilized identically by the exact local diagonal group
 >    $$E = \bigl\langle U_2 \otimes U_2^\dagger \otimes I_2,\; I_2 \otimes U_2 \otimes U_2^\dagger \bigr\rangle \cong C_3 \times C_3 \le \mathrm{SL}(2, \mathbb{F}_2)^3, \qquad U_2 = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ i & -i \end{pmatrix}.$$
->    Hence the abstract $r=3$ tensor model admits an exact SIC solution when coprimality is dropped, explaining why purely second-moment/2-design obstructions hit a barrier on balanced cyclic $d = abc$ ($3 \nmid abc$, e.g., $d = 140, 385$).
+>    This gives an exact solution to the relaxed tensor problem with factors $(2,2,2)$. These are not coprime and do not define a cyclic Chinese-remainder decomposition.
 
 ---
 
 ## 2. Self-Contained Foundations
 
-To ensure this proof contains no unverified black boxes, we include self-contained proofs of the foundational embedding, CRT factorization, fixed-Weyl twirling, prime-power classifications, and odd-order abelianity (crediting Appleby [2005], Zhu [2010], Zhu–Teo–Englert [2010], and Wang [2026, R233/R239/R240] for the prior ingredients).
+We recall the needed foundation results and their proofs, crediting Appleby [1], Zhu [2], Zhu–Teo–Englert [3] and Wang [5, R233/R239/R240].
 
 ### Lemma 2.1 (Faithful Symplectic Embedding, CRT Factorization, and Vanishing on Identity Factors)
 1. Projective Clifford conjugation induces a homomorphism $\Phi : \mathrm{PC}(d) \to \mathrm{SL}(2, \mathbb{Z}/d\mathbb{Z})$ whose kernel is the projective displacement group $(\mathbb{Z}/d\mathbb{Z})^2$. Its restriction to $S_\psi$ is **injective**.
@@ -201,7 +207,14 @@ Let $d = AM$ with $A = 3^e$ ($e \ge 2$), $t = 3^{e-1}$, $3 \nmid M$, $M \ge 2$, 
 
 ---
 
-## 5. Proof of Theorem C (Complete Two-Prime-Power Odd-Order Cyclicity)
+## 5. Proof of Theorem C using Wang's two estimates
+
+**Wang's Case 3a estimate (R240).** Write $A=3t$, $t=3^{e-1}$, $e\ge2$, and $M=ac$ with active product $a=M_{\rm act}\ge2$ and inactive product $c=M_{\rm inact}$. Take a rank-one principal order-three action on $A$ paired with an order-three action on the active factors as in B. On $A$ the centered shear has two eigenvalues with multiplicities $t,2t$ from the three residue classes. On $a$ both nontrivial powers have trace of modulus one by the product rule and Lemma 2.3(1). The three multiplicities therefore form a balanced triple as in that lemma, so their sum is $a$ and their spread is at most one. A joint product eigenvalue on the $Aa$ subsystem consequently has multiplicity $t n_i+2t n_j\le t(a+1)$, since $n_i+2n_j=a+n_j-n_k$ for the three different indices. The fixed Weyl subgroup there has size $A^2/3=3t^2$ from the shear kernel and the trivial fixed subgroup on each active factor. On the inactive product the action is projectively trivial by the fixed-Weyl phase condition. Lemma 2.2(2) gives
+$$t(a+1)(3ta+3t^2c)\ge 3t^2(3tac+1),\qquad
+(a+1)(a+tc)\ge3tac+1.\tag{W}$$
+This is the Case 3a inequality. The derivation works for a single active prime power and for $e=2$. Rearranging gives
+$$t\le\frac{a^2+a-1}{(2a-1)c}<\frac{a}{c}\le M,$$
+where the strict gap before division by $(2a-1)c$ is $(a-1)^2$. At full activity this also gives $t\le(M^2+M-1)/(2M-1)<(M+3)/2$ for $M\ge2$. For $M=2$ it gives $t\le5/3$. Thus the exclusions in B and its corollaries already follow from (W), independently of the contraction identities in Section 4.
 
 Let $d = a_1 a_2 \ge 4$ where $a_1 = p_1^{e_1}$ and $a_2 = p_2^{e_2}$ are prime powers with distinct primes $p_1, p_2$ and $e_1, e_2 \ge 1$. By Proposition 2.5, any odd-order subgroup $H \le S_\psi$ is abelian; hence $H$ is cyclic if and only if for every odd prime $q$, its $q$-torsion $H[q] = \{h \in H : h^q = 1\}$ has order at most $q$ (i.e., $H$ contains no subgroup $E \cong C_q \times C_q$).
 
@@ -213,7 +226,7 @@ Fix an odd prime $q$ and assume without loss of generality that $a_1 < a_2$ when
 
 3. **Case $q = 3$, $d = 3^e b$ with $e \ge 2$, $3 \nmid b$, $b = p_2^{e_2}$:** Write $A = 3^e$ and $t = 3^{e-1} \ge 3$.
    - **Subcase 3a ($A < b$):** Consider $\pi_b : H[3] \to \mathrm{SL}(2, \mathbb{Z}/b\mathbb{Z})$. Any nontrivial element $g \in \ker(\pi_b)$ is pure-local on $A = 3^e$. By Lemma 2.3(3), $g$ cannot be principal; hence by Lemma 2.3(4), $g$ is nonprincipal with eigenspace multiplicity $m \le t + 1 \le 3^e/2$ (as $t \ge 3 \implies 3t - 2(t+1) = t - 2 > 0$). Since $A < b$, Lemma 2.2(2) with $K = \{0\}$ requires $m \ge \operatorname{rank}(\rho_A) > A/2$, a contradiction. Thus $\pi_b$ is injective into the cyclic Sylow $3$-subgroup of $\mathrm{SL}(2, \mathbb{Z}/b\mathbb{Z})$, so $|H[3]| \le 3$.
-   - **Subcase 3b ($A > b$, the previously open dominant $3$-primary regime):** Suppose for contradiction that $H[3]$ contains an elementary abelian subgroup $E \cong C_3 \times C_3$.
+   - **Subcase 3b ($A > b$, the dominant $3$-primary regime):** Suppose for contradiction that $H[3]$ contains an elementary abelian subgroup $E \cong C_3 \times C_3$.
      - Because $3 \nmid b$, the Sylow $3$-subgroup of $\mathrm{SL}(2, \mathbb{Z}/b\mathbb{Z})$ is cyclic (Lemma 2.4), so $\pi_b(E)$ has order dividing $3$, and therefore $\ker(\pi_b|_E)$ has order at least $3$. Pick a nontrivial element $h_1 = (U_A, I_b) \in \ker(\pi_b|_E)$.
      - By Lemma 2.3(3), $U_A$ cannot be principal, so by Lemma 2.3(4), $U_A$ is nonprincipal with fixed Weyl subgroup size $|K_A(U_A)| = 3$ and maximum eigenspace multiplicity $m \le t + 1$.
      - Applying Fixed-Weyl-Subgroup Twirling (Lemma 2.2(2)) to $h_1 = (U_A, I_b)$ with subsystem $A = 3t$, complement $b$, and $|K_A(U_A)| = 3$ yields
@@ -222,8 +235,8 @@ Fix an odd prime $q$ and assume without loss of generality that $a_1 < a_2$ when
        $$3t(2t-1) - 3(t^2 + t - 1) = 3t^2 - 6t + 3 = 3(t-1)^2 > 0 \implies 3b \le \frac{3(t^2+t-1)}{2t-1} < 3t = A. \tag{9}$$
      - Next, consider $\pi_A|_E : E \to \mathrm{SL}(2, \mathbb{Z}/A\mathbb{Z})$. Any nontrivial element of $\ker(\pi_A|_E)$ would be a pure-local order-$3$ element on $b$ with $b < A$ and $3 \nmid b$, impossible by Lemma 2.3(1). Hence $\pi_A(E) \cong C_3 \times C_3$ embeds faithfully into $\mathrm{SL}(2, \mathbb{Z}/A\mathbb{Z})$ and contains the nonprincipal element $U_A$, so $\pi_A(E)$ is a **mixed** subgroup in the sense of Lemma 3.1.
      - By Lemma 3.1(2), $E$ contains an element $h_2 = (P_A, U_b)$ where $P_A = I + t M_0 \in \Gamma(t)$ has $\operatorname{rank}_{\mathbb{F}_3}(M_0) = 1$, $\operatorname{Tr}(M_0) = 0$. Moreover $U_b \neq I_b$ (since a pure-local principal element $(P_A, I_b)$ is excluded by Lemma 2.3(3)).
-     - Applying **Theorem B** to $h_2 = (P_A, U_b)$ forces **$A < 3b$**.
-     - Combining this with (9) yields $A < 3b < A$, a contradiction!
+     - Apply Wang's (W) to $h_2$. Here $a=b$ is a single active prime power and $c=1$, so $(b+1)(b+t)\ge3tb+1$.
+     - By (9), $b<t$, so $b^2+b\le tb$ for these integers. Then $(b+1)(b+t)-(3tb+1)=b^2+b+t-1-2tb\le t-1-tb<0$, a contradiction. This closing step uses only Wang's estimates and the group reduction.
 
 Therefore $|H[q]| \le q$ for every odd prime $q$, proving that $H$ is cyclic for every two-prime-power dimension $d = p_1^{e_1} p_2^{e_2} \ge 4$. $\square$
 
@@ -244,7 +257,7 @@ $$\frac{(p^2 - 1)L}{p^2(LD+1)} \le (k_{\max} - 1)\frac{L + p^2 D}{p^2(LD+1)} \if
 
 ---
 
-## 7. Proof of Theorem E (Canonical $\ge 3$-Factor Reduction and Second-Moment Barrier)
+## 7. Proof of Theorem E (Reduction and examples)
 
 ### Proof of Theorem E(1)
 Let $d = \prod_{i=1}^s a_i$ ($a_i = p_i^{e_i}$ distinct prime powers) and let $E \cong C_q \times C_q \le S_\psi$ ($q$ odd prime) have cyclic projection $|\pi_i(E)| \le q$ on every factor $a_i$. Collect all inactive factors ($|\pi_i(E)| = 1$) into $M_0$. Each active factor $a_i$ ($|\pi_i(E)| = q$) has a unique kernel $\ker(\pi_i|_E) \le E$ of order $q$. Grouping active factors sharing the same kernel produces pairwise coprime factors $M_1, \dots, M_r$ ($1 \le r \le q+1$, since $E \cong \mathbb{F}_q^2$ has $q+1$ one-dimensional subspaces) such that $E$ acts on $M_j$ via a cyclic quotient $\alpha_j : E \twoheadrightarrow C_q$ with pairwise distinct kernels $\ker(\alpha_j)$. Clearly $r \ge 2$ since $E$ is faithful on $d$.
@@ -261,7 +274,8 @@ Thus $r \ge 3$. $\square$
 ### Proof of Theorem E(2) and E(3)
 (2) Let $\Pi = \frac{1}{d}\sum_{u \in (\mathbb{Z}/d\mathbb{Z})^2} c_u D_u$ be any Hermitian operator with $c_0 = 1$ and $|c_u|^2 = \frac{1}{d+1}$ for all $u \neq 0$ (without assuming $\Pi \succeq 0$ or $\Pi^2 = \Pi$). Using $\frac{1}{d^2}\sum_{v} (D_v D_u D_v^\dagger) \otimes (D_v D_{u'} D_v^\dagger) = \delta_{u', -u} D_u \otimes D_{-u}$ and $\sum_u D_u \otimes D_{-u} = d\,\mathbb{S}$ (where $\mathbb{S}$ is the swap operator on $\mathbb{C}^d \otimes \mathbb{C}^d$),
 $$\frac{1}{d^2} \sum_v (D_v \Pi D_v^\dagger)^{\otimes 2} = \frac{1}{d^2} \sum_u |c_u|^2 D_u \otimes D_{-u} = \frac{1}{d^2}\left(I \otimes I + \frac{d\,\mathbb{S} - I \otimes I}{d+1}\right) = \frac{I \otimes I + \mathbb{S}}{d(d+1)}.$$
-Moreover, for balanced $d = abc$ ($3 \nmid abc$, $a \approx b \approx c \gg 1$) with $E = \langle U_a \otimes U_b^{-1} \otimes I_c, I_a \otimes U_b \otimes U_c^{-1} \rangle$, the joint eigenspace $V_\chi(E) = \bigoplus_{k=0}^2 (A_k \otimes B_k \otimes C_k)$ supports equal-weight decompositions ($p_0 = p_1 = p_2 = 1/3$) satisfying every bipartite purity bound $\sum_k \frac{p_k^2}{m_k} = \frac{1}{a} + O(a^{-3}) < \frac{1}{a} + \frac{1}{bc} - O(d^{-1}) = \frac{a+bc}{abc+1}$, every fixed-Weyl twirl ($|K|=1$), and every cross-factor norm bound with strictly positive slack (and for small cases such as $d = 140 = 4\cdot 5\cdot 7$ and $d = 385 = 5\cdot 7\cdot 11$, explicit slightly imbalanced triples $(p_0, p_1, p_2)$ likewise satisfy all six block-diagonal bipartite purity bounds simultaneously with strictly positive slack).
+
+**Heuristic observation, outside Theorem E.** For a block of trace $p_k$ and rank at most $m_k$, purity is at least $p_k^2/m_k$. The script compares sums of these bounds with the prescribed purity $(S+d/S)/(d+1)$ for three single factors $S$ and their complements. For triples $(4,5,7)$, $(5,7,11)$ and $(101,103,107)$ it uses respective weights $(.45,.30,.25)$, $(.37,.37,.26)$ and $(1/3,1/3,1/3)$. The six scalar tests leave slack for each specified triple. They give no simultaneous realization of the matrix constraints. They also say nothing conclusive about all fixed-Weyl twirls, all cross-factor norm constraints or an asymptotic sequence of coprime triples. The possibility that these simple purity tests alone will be insufficient in balanced examples is a heuristic.
 
 (3) On $\mathbb{C}^2 \otimes \mathbb{C}^2 \otimes \mathbb{C}^2$, set $U_2 = \frac{1}{\sqrt{2}}\bigl(\begin{smallmatrix} 1 & 1 \\ i & -i \end{smallmatrix}\bigr)$, which satisfies $U_2 Z U_2^\dagger = Y$, $U_2 Y U_2^\dagger = X$, $U_2 X U_2^\dagger = Z$ (order $3$ in $\mathrm{PC}(2)$, corresponding to $\bigl(\begin{smallmatrix} 0 & 1 \\ 1 & 1 \end{smallmatrix}\bigr) \in \mathrm{SL}(2, \mathbb{F}_2)$). Its two normalized eigenstates are $|u_\pm\rangle$, eigenstates of $\frac{1}{\sqrt{3}}(X+Y+Z)$ with eigenvalues $\pm 1$, having $U_2$-eigenvalues $1$ and $e^{-2\pi i/3}$ (after phase normalization $U_2^3 = I_2$). Thus both $U_2 \otimes U_2^\dagger \otimes I_2$ and $I_2 \otimes U_2 \otimes U_2^\dagger$ act as $+1$ on the $2$-dimensional subspace $\operatorname{span}\{|u_+\rangle^{\otimes 3}, |u_-\rangle^{\otimes 3}\}$. Setting $p_0 = \frac{3+\sqrt{3}}{6}$, $p_1 = \frac{3-\sqrt{3}}{6}$ and expanding $\psi_{\mathrm{Hoggar}} = \sqrt{p_0}\,|u_+\rangle^{\otimes 3} - \sqrt{p_1}\,|u_-\rangle^{\otimes 3}$ in the computational basis yields the exact Gaussian-integer vector
 $$\psi_{\mathrm{Hoggar}} = \frac{1}{\sqrt{12}}\bigl(2,\, 1+i,\, 1+i,\, 0,\, 1+i,\, 0,\, 0,\, -1+i\bigr)^\top.$$
@@ -269,7 +283,7 @@ Direct exact arithmetic over $\mathbb{Q}(i)$ (verified exhaustively in `verify_a
 
 ---
 
-## References (All Opened and Inspected)
+## References
 
 1. D. M. Appleby, *SIC-POVMs and the Extended Clifford Group*, J. Math. Phys. 46 (2005), 052107, `https://arxiv.org/abs/quant-ph/0412001`.
 2. H. Zhu, *SIC POVMs and Clifford groups in prime dimensions*, J. Phys. A 43 (2010), 305305, `https://arxiv.org/abs/1003.3591`.

@@ -1,6 +1,10 @@
-# A stress-resolved crossover in a frictional active nematic
+# Mesh dependence and infrared scatter in a screened active nematic
 
-I find a near-cubic low-wave-number band and a distinctly shallower rising shoulder in the **same** steady-state samples. I also find a substantial resolution dependence on the falling side. This is a controlled model comparison to the discrepancy in [Alert et al., Sec. 4.3.1](https://arxiv.org/abs/2104.02122).
+The two fine resolutions give similar falling slopes across this finite sample. The change in step and the different projections of the initial random field make this a comparison of sampled statistics. It supplies no deterministic discretization bound.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/10030#issuecomment-8117322053) identified the short infrared fit and large falling-side mesh dependence.
+
+The earlier fixed-spacing comparison mixed finite-size and resolution effects. The exact balance and the refined finite-window observations are separated here.
 
 ## Exact separation of slopes
 
@@ -22,17 +26,22 @@ The stress is $-Q-\partial_i Q_{kl}\partial_j Q_{kl}+(Q\Delta Q-\Delta Q Q)_{ij}
 
 The periodic square uses Fourier collocation, circular truncation strictly below half Nyquist (also controlling cubic aliasing), explicit midpoint steps and independent zero-mean Gaussian starting components of standard deviation 0.18 before projection. The mean velocity is zero. Sample every six time units in the second half of a 420 unit run, split into two time blocks. At spacing 1.16 and step 0.25 the last-block rms speeds are about 0.104–0.106 for sizes 96 to 240. This tests steady statistics, not a proof of ergodicity. The solver computes per-mode stress, averaging conjugate multiplicities within eight logarithmic bins, omitting bins with fewer than two stored modes. Use the mean stored radius as the representative wave number. Dividing out the mode count before applying the shell factor avoids interpreting lattice shell multiplicity as extra stress structure. The absolute area factor cancels in slopes.
 
-## Measured slopes
+## Matched-length resolution study
 
-Here are the paired stress and energy slopes from the final time block. Columns give $q$ ranges, and parentheses give $(S,E)$ exponents.
+[Added runs](refined.txt) at physical length 111.36. The 144 row is the original [resolution control](trace/check.txt). Each cell contains the earlier and later blocks in that order. IR uses 0.018–0.12 (only three occupied bins), shoulder 0.19–0.44 and fall 0.52–0.90 (eight each for the latter two). Entries are energy slopes except the final stress column.
 
-| grid | 0.018–0.12 | 0.07–0.26 | 0.19–0.44 | 0.52–0.90 |
-|---|---|---|---|---|
-|96|(-0.10,2.87)|(-0.51,2.40)|(-1.16,1.52)|(-4.39,-2.67)|
-|160|(-0.02,2.97)|(-0.36,2.55)|(-0.99,1.69)|(-4.49,-2.78)|
-|240|(-0.52,2.47)|(-0.17,2.75)|(-0.81,1.86)|(-4.46,-2.74)|
-|160, second seed|(-0.09,2.90)|(-0.23,2.69)|(-1.14,1.54)|(-4.41,-2.70)|
+|grid|spacing|step|seed|IR|shoulder|fall|fall stress|
+|---|---|---|---|---|---|---|---|
+|96|1.16|.25|81|2.682, 2.872|1.415, 1.521|−2.881, −2.667|−4.607, −4.393|
+|96|1.16|.25|227|2.335, 3.118|1.618, 1.934|−2.458, −2.541|−4.184, −4.267|
+|144|.7733|.125|81|2.896, 1.063|1.316, 1.792|−4.682, −4.540|−6.408, −6.266|
+|160|.696|.125|81|2.775, 2.452|1.797, 1.919|−4.522, −4.294|−6.248, −6.020|
+|160|.696|.125|227|3.989, 3.976|1.615, 1.300|−4.168, −4.737|−5.894, −6.462|
+|192|.580|.125|81|1.950, 2.448|1.290, 1.347|−4.870, −4.525|−6.595, −6.251|
+|192|.580|.125|227|2.764, 1.241|1.288, 1.073|−4.954, −4.742|−6.680, −6.468|
+|256|.435|.0625|81|2.979, 1.791|1.301, 1.674|−4.799, −4.951|−6.525, −6.677|
+|256|.435|.0625|227|.938, 2.445|1.469, 1.271|−4.984, −4.713|−6.709, −6.439|
 
-The infrared column resolves 3, 5, 7 and 5 populated bins. At 240 the earlier time block gives $(0.20,3.19)$ in that window. The infrared scatter is substantial, but the flattening of the stress relative to the shoulder is visible. At 160 the mobility contributes about 2.68 on the rising shoulder and 1.71 on the falling one. The stress therefore accounts quantitatively for both the reduction toward $5/3$ and the much larger change to a negative slope. Merely increasing the domain does not turn a fit at fixed $q=0.19$–0.44 into a cubic fit.
+At .58 and .435 the four-block falling means are about −4.77 and −4.86, closer than their within-resolution ranges. The corresponding infrared runs span .938 to 2.979. With only three radii no stable low-wave-number fit follows. Even the shoulder changes substantially across blocks. At length 185.6 with spacing .58 (grid 320, step .125, seed 81) the infrared energy slopes from five bins are 3.286 and 3.157, shoulder 1.443 and 1.573, and fall −4.802 and −4.998 with stress −6.514 and −6.711. That single larger-box run cannot establish a cubic range.
 
-The [resolution control](trace/check.txt) at the same length as grid 96 uses grid 144 and half the time step. It gives rising shoulder 1.79 but falling slope −4.54 in the last block, with stress slope −6.27. Thus assigning a universal $-8/3$ law to the falling band is particularly unsafe. The largest box has not been rerun in a continuum sequence; the coarser fixed-cutoff change of size and the separate resolution change answer different questions. This calculation supports a finite-window crossover and quantifies the stress required. It does not establish a thermodynamic exponent or a converged fit to every parameter of the original simulation.
+The small-box mobility contribution on the falling interval is about +1.726. The negative energy slopes therefore require stress slopes more negative than −1.726 by the regression identity. The measured magnitude depends on resolution. The identity is an accounting relation and does not predict the stress or explain its origin dynamically. I withdraw the earlier quantitative interpretation of the coarse negative slope. Neither the 185.6 nor the 278.4 box is covered by a two-seed continuum sequence.

@@ -1,4 +1,8 @@
-# Composing a noise strip with replica gluing
+# Central blocks and minimal replica junctions for chiral Ising fermion-pair noise
+
+The center as local induction is due to Fröhlich, Fuchs, Runkel and Schweigert, Proposition 3.14(i). The additional calculations here are the cycle multiplicities, algebra identification and minimal junction dimensions for the stated Ising example.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9836#issuecomment-8113989994) suggested the sign automorphism and pointed out [Fröhlich, Fuchs, Runkel and Schweigert, Prop. 3.14(i)](https://arxiv.org/abs/math/0309465). For the junction convention and distinct doubled example see [Cai and Cheng](https://arxiv.org/abs/2602.16597).
 
 ## Inputs and output
 
@@ -46,5 +50,25 @@ $$
  d_X=\dim_F X/\sqrt{\dim_F P\,\dim_F Q}.
 $$
 Indeed relative tensoring over the middle simple algebra divides the ordinary dimension product by its dimension, by the separability projector trace, and the units $P,Q$ have normalized dimension one. Equivalently extract the growth by powers of the fusion matrix of $X\otimes_Q X^\vee$. This uses boundary categories in $F$, not all bimodules in the doubled bulk.
+
+## Ising algebras and the two junctions
+
+For the forward and backward cycles take the positive central idempotent $(1+z)/2$ in each, with $z$ the normalized complementary vacuum above. Changing the sign on the nontrivial noise generator in any one copy is an algebra automorphism of $B$ and hence of the braided product, preserving its center and sending $z$ to $-z$. Thus either sign gives isomorphic algebras if the marking by $B$ is forgotten. The identity gluing contains $B$ already, so use the usual diagonal boundary there.
+
+Here is why the directions agree as **algebras**. In $F=\mathrm{Ising}^{\boxtimes n}$ let $E$ be the even binary words and $P=\bigoplus_{x\in E}\psi^x$. Work in the ordinary fermionic pointed gauge with trivial associator on the bits and braiding $(-1)^{x\cdot y}$. Give $P$ the multiplication cocycle $(-1)^{\sum_{i<j}x_i y_j}$, whose commutator on even words is the braiding. It is connected, commutative and separable by finite group averaging.
+
+In $Z(F)$ let $H$ denote the corresponding even-word algebra on **all** $2n$ bits. Every cycle block above contains $H$. Indeed invertible summands in a connected unitary étale algebra multiply nontrivially with their inverses by the nondegenerate Frobenius pairing, hence with every summand by associativity. Their commutator fixes the cocycle class since the quotient of two such cocycles is symmetric and the corresponding abelian extension by complex scalars splits (lift a binary basis and rescale its squares). The full center $Z(P)$ also contains $H$. For bits $(a,b)$ of even total parity the underlying object is $\psi^{a+b}$ in $P$. Its half-braiding on an even word $v$ is $(-1)^{(a+b)\cdot v}$, exactly the multiplication commutator. Thus its inclusion is central and lifts to the full center by its universal property. Connectedness and the pairing give the same subalgebra.
+
+Any such Lagrangian extension of $H$ has leftover dimension $2^{2n-1}$. Locality with every even word requires the pattern of spin labels to be orthogonal to every even word, hence empty or full. Odd invertible words have twist $-1$ and even ones already occur once (multiplication by their inverses identifies their multiplicity with that of the unit). The rest must therefore be $2^{n-1}$ copies of the all-spin object. The action of $H$ on its multiplicity space is projective with commutator $(-1)^{x\cdot y}$. To see this, choose isomorphisms $\psi\sigma\to\sigma$ in each factor. Their stabilizer cocycle on each single bit is a coboundary by the square-root choice, so the only alternating part comes from the multiplication of $H$. The radical consists of zero and the all-ones word. Diagonalizing its central generator gives two irreducibles of dimension $2^{n-1}$, since each symplectic pair in the quotient generates a two-by-two matrix algebra. A character of $H$ interchanges them by reversing the central sign. Hence any two such extensions agree as $H$-modules after changing the embedding by a character.
+
+For completeness, in local $H$-modules the remaining simple object has dimension one (divide by $\dim H$). In the extension its square pairs nontrivially with the unit by Frobenius duality, so that square is the unit. The multiplication on this summand is unique up to scaling by a square root. Indeed multiplication of the extension factors through the relative tensor product over $H$ by associativity, with the right action fixed by commutativity. This proves uniqueness as an unmarked algebra. Both directions are therefore represented by the same $P$.
+
+The junction between these two copies can be the regular bimodule of dimension one. No simple junction has smaller dimension, since its product with its dual contains the unit. Against identity gluing use simple right $P$-modules (or their duals). For an underlying simple word with $r$ spin positions the orbit under $E$ has size $|E|/|K|$ where $K$ is the group of even words supported on those positions. The action maps are invertible, so every orbit component has equal multiplicity. A simple module uses one orbit and an irreducible projective stabilizer representation, since a proper invariant subspace transports along the orbit to a submodule. The same cocycle computation on $K$ gives dimension $2^{\lfloor(r-1)/2\rfloor}$ for $r>0$, as the alternating form has radical of dimension one for even $r$ and zero for odd $r$. When $r=0$ both the stabilizer size and multiplicity are one. Dividing by $\sqrt{|E|}$ gives dimension
+$$
+ \sqrt{|E|}\,\frac{2^{r/2}2^{\lfloor(r-1)/2\rfloor}}{2^{r-1}}\quad (r>0).
+$$
+This is $\sqrt{|E|}$ for even $r$ and $\sqrt{2|E|}$ for odd $r$. The zero-spin orbit attains $\sqrt{|E|}=2^{(n-1)/2}$ as well.
+
+Using the **minimal** unmarked junction prescription of [Cai and Cheng, Eqs. (21), (24)](https://arxiv.org/pdf/2602.16597), insert the log dimensions divided respectively by $n-2$ (even $n>2$) and $n-1$ ($n>1$). This gives zero TEN and $\frac12\log 2$ TMI at each such index. It is consistent with the surviving chiral centralizer $\{1,\psi\}$ being entirely transparent. The source's Sec. IV.A instead starts from doubled Ising and proliferates $\psi\bar\psi$, giving $\log 2$ and $\frac32\log 2$. In that model the centralizer includes $\sigma\bar\sigma$ and this binary-word proof does not apply. The chiral calculation is no derivation of those doubled values.
 
 These are sector-resolved integer replica data. A specified physical junction or mixture must still be chosen for an entropy. Neither uniqueness of the selected sector under arbitrary microscopic noisy RG nor a replica continuation follows from the condensation algebra alone.

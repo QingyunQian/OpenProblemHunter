@@ -1,4 +1,10 @@
-# An inverse scattering test by finite positive kernels
+# Finite kernel conditions and a scattering exclusion beyond the cluster norm limit
+
+The cluster comparison concerns the norm factorization limit for separated finite-particle groups. Stronger hypotheses prescribing rapid clustering or regularity could already rule out the example. The result assumes ordinary statistics, isolated shells, a graded local field net and asymptotic completeness.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9786#issuecomment-8113214561) asks for an explicit simultaneous test list and an example beyond ordinary cluster separation.
+
+See [the theorem, complete finite test list and additional exclusion](criterion.md) for the precise criterion. The discussion below explains the reconstruction and proves the transverse estimate used in test 6. The simple constant-phase example below illustrates a weaker obstruction.
 
 Here is a characterization for a restricted but non-factorizing setting, and a direct exclusion example. It is an infinite hierarchy with auxiliary regularity data, not a finite algorithm on a table of amplitudes.
 
@@ -8,7 +14,7 @@ Take a finite list of massive Wigner representations with ordinary Bose/Fermi gr
 
 Let $\mathcal F$ be the given asymptotic Fock space, $U_0$ its kinematic representation and $S=W_{\rm out}^*W_{\rm in}$ the proposed unitary. Require identity on the vacuum and one-particle spaces, grading and covariance. In the stated class the following is necessary and sufficient:
 
-*There is a single choice of the countable scalar and test-function data specified below for which every finite subsystem of the positive-kernel tests is feasible.*
+*There is a single choice of the countable scalar and test-function data specified in [the test list](criterion.md) for which every finite subsystem of the positive-kernel tests is feasible.*
 
 Each finite test is convex in a Gram matrix, with no field or net among its variables. Data include integer approximation cutoffs. They cannot be chosen afresh to fit each matrix size. Production entries are treated just like elastic ones.
 

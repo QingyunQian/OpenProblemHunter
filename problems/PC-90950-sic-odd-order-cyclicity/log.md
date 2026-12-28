@@ -20,3 +20,9 @@
    - Wrote complete self-contained proof (`proof.md`) covering all foundational lemmas and Theorems A–E.
    - Executed `verify_all.py`: all 7 verification suites passed cleanly on CPU (exact integer/modular checks, explicit $d = 6, 12, 15, 18$ WH-SIC verification of Theorem A to $< 10^{-15}$, all 4,097 two-prime-power dimensions $4 \le d \le 10{,}000$ including all 71 dominant $3$-primary cases, and exact $\mathbb{Q}(i)$ arithmetic check of the Hoggar-SIC witness).
    - Conducted full zero-leak audit and `SHA256SUMS` verification prior to committing and publishing.
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9161#issuecomment-8106318381). Partial progress on PC-90950. The numerical exclusions in B, B.1 and B.2 and the closing step in C are consequences of Wang's prior bounds. Theorems A and B supply an alternative derivation. Cyclicity in general composite dimension remains open. The noncoprime three-qubit example and three cyclic purity tests suggest a heuristic about the limitations of these particular tests. No impossibility theorem for second-moment arguments in coprime dimensions is claimed.
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.

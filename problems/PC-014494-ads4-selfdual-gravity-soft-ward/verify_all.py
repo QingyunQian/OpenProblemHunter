@@ -8,7 +8,7 @@ Verifies:
      infinite-dimensional center, and non-closure of mode bracket eq. (38).
   2. Exact Darboux-swap isomorphism Psi_Lambda: W(L_Lambda w_{1+inf}) ~= g_P (for all Lambda != 0),
      and locally ad-nilpotent invariant proving g_TZ(Lambda != 0) != g_P != g_LN.
-  3. Exact curved twistor Lax pair [V_1, V_2] = 0 <=> Lipstein-Nagy AdS_4 SDG PDE,
+  3. Exact curved twistor Lax pair [V_1, V_2] = 0 follows from Lipstein-Nagy AdS_4 SDG PDE,
      Poincare contact form tau_Lambda|_{L_x} = 2z <d lam, lam>, and light-cone parabolic p_7.
   4. Complete Lie point symmetry algebra g_pt = {(X in sl_2, Y(v,wb), Z(v,wb), f_0(v,wb))},
      exact closure, ideals I_0 subset I_1, boundary tangency (xi^u - xi^v)|_{z=0} = 0,
@@ -261,7 +261,7 @@ def verify_module_3():
             repl = sp.diff(repl, rv)
         zt_res = zt_res.subs(d, repl)
     assert sp.simplify(zt_res) == 0
-    print("[PASS] Exact curved Lax pair [V1, V2] = 0 <=> Lipstein-Nagy AdS_4 SDG PDE verified.")
+    print("[PASS] Exact curved Lax pair [V1, V2] = 0 follows from Lipstein-Nagy AdS_4 SDG PDE verified.")
 
     l0, l1, dl0, dl1 = sp.symbols("l0 l1 dl0 dl1")
     mu0_L = w * l1 - v * l0
@@ -1029,7 +1029,7 @@ def verify_module_9():
     c_plus = p * (p - 1) - (3 - p) * (2 - p)
     c_minus = (3 - q) * (2 - q) - q * (q - 1)
     assert sp.solve(c_plus - c_minus, q) == [3 - p]
-    print("[PASS] Helicity-paired Dirichlet modes W^p_{mb,m} = w^p_{mb,m} + Lam^{3-2p} bar_w^{3-p}_{mb,m} uniquely fixed by so(5,C) covariance and B_ij = 0.")
+    print("[PASS] Helicity-paired Dirichlet modes W^p_{mb,m} = w^p_{mb,m} + Lam^{3-2p} bar_w^{3-p}_{mb,m} satisfy the two stated coefficient recurrences and Casimir match. No closure test.")
 
 
 def main():

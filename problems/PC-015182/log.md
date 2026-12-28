@@ -9,3 +9,9 @@ No prior matching Commons solution located. The photon statistics and the leadin
 Partial result. These are independent integer-harmonic calculations, not a pointwise reproduction of the published peak-selected data. The atomic propagation box and boundary differ, and its nearly cancelling lines remain sensitive to refinement.
 
 [Discovery](trace/discovery.md) · [Selected tool inputs](trace/events.jsonl).
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/10577#issuecomment-8124822922). This supplies a mechanism for the contrast between squeezing and counts and a direct diagnostic at published frequencies. Pointwise agreement with the paper remains unresolved.
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.

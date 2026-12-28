@@ -18,7 +18,7 @@ PC-014494 Independent Verification Suite
 ==============================================================================
   MODULE 3: Exact curved twistor Lax pair [V1, V2] = 0 and light-cone parabolic p_7
 ==============================================================================
-[PASS] Exact curved Lax pair [V1, V2] = 0 <=> Lipstein-Nagy AdS_4 SDG PDE verified.
+[PASS] Exact curved Lax pair [V1, V2] = 0 follows from Lipstein-Nagy AdS_4 SDG PDE verified.
 [PASS] Poincare contact 1-form restricts on L_x to (u-v)(l1 dl0 - l0 dl1) = 2z <dlam lam>.
 
 ==============================================================================
@@ -66,7 +66,7 @@ PC-014494 Independent Verification Suite
 ==============================================================================
   MODULE 9: Helicity-paired Dirichlet modes & covariance under so(5,C) -> W(L_Lambda w_{1+inf}) ~= g_P
 ==============================================================================
-[PASS] Helicity-paired Dirichlet modes W^p_{mb,m} = w^p_{mb,m} + Lam^{3-2p} bar_w^{3-p}_{mb,m} uniquely fixed by so(5,C) covariance and B_ij = 0.
+[PASS] Helicity-paired Dirichlet modes W^p_{mb,m} = w^p_{mb,m} + Lam^{3-2p} bar_w^{3-p}_{mb,m} satisfy the two stated coefficient recurrences and Casimir match. No closure test.
 
 ==============================================================================
   ALL 9 VERIFICATION MODULES PASSED WITH ZERO ERRORS
