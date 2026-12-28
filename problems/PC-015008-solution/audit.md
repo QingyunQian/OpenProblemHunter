@@ -2,9 +2,21 @@
 
 ## Normalization and quantifiers
 
-The convention $`dd^c\log|z|=\delta_0`$ is used throughout. $`D`$ has first limit $`T`$, while $`D_2`$ has limit $`T^2/2`$. On $`D`$ the signed end height has mean positive part $`\chi/4`$ and mean absolute value $`\chi/2`$. The vector layer $`S`$ therefore has limiting mass current $`T^2/4`$. The calculated weighted value $`\chi T^2/12`$ respects $`0\le R\le\chi+o(1)`$. The factor two in the final step comes from the slope jump of $`|s|`$ at zero. The raw third limit is $`T^3/6`$.
+The convention $`dd^c\log|z|=\delta_0`$ is used throughout. $`D`$ has first limit $`T`$, while $`D_2`$ has limit $`T^2/2`$. On $`D`$ the signed end height has mean positive part $`\chi/4`$ and mean absolute value $`\chi/2`$. The vector layer $`S`$ therefore has limiting mass current $`T^2/4`$. The calculated weighted value $`\chi T^2/24`$ respects $`0\le R\le\chi+o(1)`$. The factor two in the final step comes from the slope jump of $`|s|`$ at zero. The raw third limit is $`T^3/12`$.
 
 Line incidence uses one scalar holomorphic determinant, irrespective of the lift sign. Three generic ordered line images determine one element of the projective group, so there is no additional factor from the two determinant-one lifts. The order of the generic clauses in the question follows by Fubini on input triples, output triples and paths. The result uses Haar genericity. The exceptional null set is not claimed algebraic.
+
+### Two orders of integration
+
+In (17) direct integration in height gives $`v_0(1-v_0)/4=t(1-t)/4`$ on **both** half-intervals. Equivalently the domain at fixed height $`x\in(-1/2,0)`$ has time interval $`-x<t<1+x`$. Thus
+
+```math
+\int_0^1 \frac{t(1-t)}{4}\,dt
+=\int_{-1/2}^0 \frac{(1+2x)^2}{4}\,dx
+=\frac{1}{24}.
+```
+
+The positive moments of order $`k\ge1`$ in (17a) have coefficient $`1/(4(k+1)(k+2))`$. The unweighted mass includes the atom at zero. In particular $`RS\to\chi T^2/24`$, $`R D_2\to\chi T^2/12`$, and only then does the last $`dd^c`$ yield $`T^3/12`$. The theorem uses the reciprocal normalization $`12/n^3`$. See [normalization.py](normalization.py) for exact verification of the two integrals and the first nine positive moments.
 
 ## Dependence checks
 

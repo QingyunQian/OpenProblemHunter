@@ -1,0 +1,6 @@
+split in time -t*(t - 1)/4 -t*(t - 1)/4 1/24
+reverse order 1/24
+tail on 0<r<1 (r - 1)**2/8 mass at 0 1/8
+positive moments 1 through 9 [1/24, 1/48, 1/80, 1/120, 1/168, 1/224, 1/288, 1/360, 1/440]
+R S coefficient 1/24 R D2 and D3 coefficient 1/12
+projective normalization 12

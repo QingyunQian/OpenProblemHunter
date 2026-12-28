@@ -5,14 +5,14 @@
 Use $`dd^c=(i/\pi)\partial\bar\partial`$, so that $`dd^c\log|z|`$ has unit mass at zero. In the setting of the question put $`M=M_n(\lambda)=\rho_\lambda(g_1\cdots g_n)`$, $`\chi=\chi(\lambda)`$ and $`T=dd^c\chi`$. Then **for Haar-almost every fixed $`h`$ and almost every walk**,
 
 ```math
-\frac{6}{n^3}[M_n=h]\ \longrightarrow\ T^3.
+\frac{12}{n^3}[M_n=h]\ \longrightarrow\ T^3.
 ```
 
-Here and below convergence is local weak convergence of currents. Genericity is in the smooth measure class. No uniform assertion over targets is intended. The factor six is for the Lyapunov exponent of a determinant-one lift on vectors, with the displayed convention for $`dd^c`$.
+Here and below convergence is local weak convergence of currents. Genericity is in the smooth measure class. No uniform assertion over targets is intended. The factor twelve is for the Lyapunov exponent of a determinant-one lift on vectors, with the displayed convention for $`dd^c`$.
 
 See [the pathwise refinement](exceptional.md) for Hausdorff dimension bounds on the exceptional targets and the result for real projective transformations.
 
-This answers [Dujardin, Question 4.16](https://arxiv.org/pdf/1111.3989) in that sense. A difficulty is that the three incidences for the same word are strongly dependent. For example, taking powers after weak convergence of the first incidence misses a factorial. I will keep track of the signed expansion along the word on the first incidence, and of an additional scalar layer on that incidence.
+This answers [Dujardin, Question 4.16](https://arxiv.org/pdf/1111.3989) in that sense. A difficulty is that the three incidences for the same word are strongly dependent. Taking powers after weak convergence of the first incidence would already miss the factor one half on the second incidence. I will keep track of the signed expansion along the word on the first incidence, and of an additional scalar layer on that incidence.
 
 All arguments can be made in relatively compact coordinate balls, enlarging the balls slightly as needed. Matrix lifts of the generators exist there, and signs of the lifts are immaterial. Norms on vectors are Hermitian. Write
 
@@ -294,12 +294,34 @@ We can now integrate (11). For completeness take any subsequential limit with th
 \begin{aligned}
 \lim R S
  &=\chi T^2\int_0^1\int_{-v_0}^0 \frac{1+2x}{4}\,dx\,dt\\
- &=\frac{\chi}{12} T^2 .
+ &=\frac{\chi T^2}{4}\int_0^1 (v_0-v_0^2)\,dt\\
+ &=\frac{\chi T^2}{4}\left(\frac14-\frac1{12}\right)=\frac{\chi T^2}{24} .
 \end{aligned}
 \tag{17}
 ```
 
-Here the change of variable is $`z=\chi x`$. The equality holds against every smooth test by linearity, and all subsequences give the same answer.
+The two integrals of the minimum and its square are twice the integrals of the first and second powers on the left half-interval, respectively. Here the change of variable is $`z=\chi x`$. The equality holds against every smooth test by linearity, and all subsequences give the same answer.
+
+### A distributional check of (17)
+
+Here is a further consequence of (11), (14) and (16). It also checks the coefficient without assuming the value of the integral in (17). For continuous $`H`$ on the nonnegative half-line one has locally
+
+```math
+H(R/\chi)S\ \longrightarrow\
+ \left(\frac{H(0)}8+\frac14\int_0^1 H(r)(1-r)\,dr\right)T^2 .
+\tag{17a}
+```
+
+Indeed, in any subsequential limit of the marked measures for a positive test form, write $`r`$ for the limit of $`R/\chi`$. We have $`0\le r\le1`$. Write $`y=-x(t)/\chi`$ for the normalized depth when the height is negative. By (11) and the two slopes, a nonempty negative interval consists of a descent and an ascent and reaches depth $`r/2`$. For each profile its time measure at strictly positive depths is therefore $`2{\bf1}_{0<y<r/2}\,dy`$. This remains true for $`r=0`$ with zero density.
+
+On the other hand (16) gives, after integrating in time, the current-valued depth density
+
+```math
+\frac{1-2y}{4}\int_y^{1-y}dt\,T^2
+ =\frac{(1-2y)^2}{4}T^2,\qquad 0<y<1/2.
+```
+
+Here the change of variables $`z=-\chi y`$ can be made inside each parameter fiber by using continuous tests in parameter and height, first away from zero. Hence twice the mass of profiles with $`r>2y`$ equals this coefficient times the pairing with $`T^2`$, initially for almost every $`y`$. Right continuity of the tail gives the identity throughout that open interval. The tail at $`r>u`$ is $`(1-u)^2 T^2/8`$ for $`0<u<1`$, so there is no atom at one and the positive part has density $`(1-r)T^2/4`$. By (14) the remaining mass is $`T^2/8`$ at zero. This proves (17a) by uniqueness and linearity. At $`H(r)=r`$ the coefficient is $`(1/2-1/3)/4=1/24`$. Multiplication by the continuous $`\chi`$ recovers (17).
 
 ## 6. The second and third projective constraints
 
@@ -328,13 +350,13 @@ since $`dd^c|s|\wedge D=2S`$ is carried by $`s=0`$. In the pairing, move $`dd^c`
 
 For a fixed $`n`$ first use smooth approximations $`b_\eta(s)`$ to $`|s|`$ on the **weight** side, with $`|b_\eta'|\le1`$, and with $`b_\eta''`$ a nonnegative approximate identity of mass two. The measures $`dd^c b_\eta(s)\wedge D`$ converge weakly to $`2S`$ and have bounded mass by the cutoff estimate. In integrating $`u_2`$ against these measures for fixed $`n`$ one can indeed pass to the limit for almost every new pair along a subsequence. Truncate the logarithm below. The truncated integrand is continuous on each compact set. The discarded integrals tend to zero in mean over the new pair uniformly in $`\eta`$ by the same angular tail estimate used in (18). Thus convergence holds in mean, and a subsequence works almost surely. A countable set of $`n`$ and tests suffices. The part on the differentiated-weight side involving continuous $`|s|`$ vanishes in this limit. The terms on the original side converge by uniform approximation and local finiteness.
 
-For the cross terms it is enough that $`u_2-|s|`$ tends to zero in local $`L^2(D)`$ and that $`ds`$ has bounded local energy on $`D`$. The first follows from (10) and boundedness for $`R-|s|`$, and from (18) also with the square of the error, by integrating the stated exponential tail (the expected squared error against a normalized measure is $`O(n^{-2})`$, summable). The second follows from $`s=f_M(v)`$ with the mass estimates. Apply Cauchy–Schwarz with the uniform slope bound. Terms with both derivatives on the test vanish as well. We conclude from (17) that
+For the cross terms it is enough that $`u_2-|s|`$ tends to zero in local $`L^2(D)`$ and that $`ds`$ has bounded local energy on $`D`$. The first follows from (10) and boundedness for $`R-|s|`$, and from (18) also with the square of the error, by integrating the stated exponential tail (the expected squared error against a normalized measure is $`O(n^{-2})`$, summable). The second follows from $`s=f_M(v)`$ with the mass estimates. Apply Cauchy–Schwarz with the uniform slope bound. Terms with both derivatives on the test vanish as well. Thus the slope jump contributes exactly twice the value in (17). We obtain
 
 ```math
-R D_2\ \longrightarrow\ \chi T^2/6 .
+R D_2\ \longrightarrow\ \chi T^2/12 .
 ```
 
-Finally $`D_3=dd^c(u_3 D_2)`$, so (18) gives $`D_3\to T^3/6`$.
+Finally $`D_3=dd^c(u_3 D_2)`$, so (18) gives $`D_3\to T^3/12`$.
 
 A Möbius transformation is specified uniquely and holomorphically by the images of three distinct lines when those images are distinct. Consequently $`D_3=n^{-3}[M=h]`$ with the same multiplicities. For almost every fixed input triple the output triple has smooth positive density on the space of distinct triples, which identifies with the group. Fubini therefore gives the claimed order of the two generic quantifiers. This completes the proof.
 

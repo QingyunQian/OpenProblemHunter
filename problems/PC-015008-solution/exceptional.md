@@ -3,7 +3,7 @@
 Use the notation of the [main proof](proof.md), in particular $`M_n=\rho_\lambda(g_1\cdots g_n)`$. Define a target to be exceptional for the path if some $`M_n`$ has it as a critical value, or the convergence
 
 ```math
-6n^{-3}[M_n=h]\ \longrightarrow\ T^3
+12n^{-3}[M_n=h]\ \longrightarrow\ T^3
 ```
 
 fails there. Counting critical values as exceptional only enlarges the set requiring an estimate.
@@ -24,7 +24,7 @@ Write $`d=2`$ for the sphere case and $`d=1`$ for the circle case. In the former
 
 ```math
 D_{2,n}=n^{-2}[M_n v_1=w_1,\ M_n v_2=w_2],
- \qquad R_n D_{2,n}\ \longrightarrow\ \chi T^2/6 ,
+ \qquad R_n D_{2,n}\ \longrightarrow\ \chi T^2/12 ,
  \tag{A}
 ```
 
@@ -102,7 +102,7 @@ use unit representatives for both lines in the determinant. At any parameter $`R
 No summability in the fiber variable is required. For regular targets the two-incidence manifold is transverse to the final equation at all its zeros, by the triple identification. Critical targets have $`\nu`$-measure zero by the dimension bound above and finite $`s`$-energy. Therefore on the fiber, almost surely,
 
 ```math
-n^{-3}[M_n=h]=dd^c(u_nD_{2,n})\longrightarrow T^3/6
+n^{-3}[M_n=h]=dd^c(u_nD_{2,n})\longrightarrow T^3/12
 ```
 
 by (A). The conclusion depends only on $`h`$. Disintegrating proves it for $`\nu`$-almost every target.
