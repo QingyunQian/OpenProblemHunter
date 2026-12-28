@@ -1,0 +1,7 @@
+# Literature and scope
+
+* [Dhawan et al., Algorithmic Phase Transition for Large Independent Sets in Dense Hypergraphs](https://drops.dagstuhl.de/storage/00lipics/lipics-vol392-approx-random2026/html/LIPIcs.APPROX-RANDOM.2026.68/LIPIcs.APPROX-RANDOM.2026.68.html) pose the graph-distance question separately from their hypergraph results.
+* [Atkinson and Frieze, On the b-Independence Number of Sparse Random Graphs](https://www.cambridge.org/core/journals/combinatorics-probability-and-computing/article/abs/on-the-bindependence-number-of-sparse-random-graphs/FA640701F56CE070EAAF6EC07712E761), abstract and displayed asymptotic, supply the unrestricted statistical optimum in the double limit.
+* [Wein, Optimal Low-Degree Hardness of Maximum Independent Set](https://arxiv.org/pdf/2010.06563), Propositions 2.3 and 2.6 and proof of Theorem 1.3. The asymmetric overlap obstruction and refresh interpolation are adapted from this ordinary independent-set argument. Proposition 2.6 is used directly only in the last section.
+
+The increments over these references are a joint witness bound for packings in dependent graph powers, the resulting fixed-degree local barrier, and a matching finite-radius construction via a Poisson-tree empty-ball estimate. The additional polynomial result has explicit success and repair restrictions. No claim is made that the unrestricted computational threshold is determined.
