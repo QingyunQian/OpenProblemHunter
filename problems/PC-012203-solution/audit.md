@@ -8,6 +8,14 @@
 * **Growth.** $`K=2048whD^2`$ in the stated integer parameters. For any fixed number of iterations this is polynomial. Even $`2^{w+1}`$ choices of label test at each step are covered by $`h=n^{a+4}`$. The quantum hybrid costs a polynomial divided by $`\sqrt{2^n}`$.
 * **Membership.** The validity margin is for the stored arrays, separately from reader sampling error. Every clocked nondeterministic computation can be padded into one of the descriptions. The relativized higher language reads only the direct array, without any promise on its other lengths.
 
+## Additional checks for the [quantum advice version](advice.md)
+
+* **Target.** A single bit would encode an entire unary slice. The second construction uses $`2^n`$ independent target bits at length $`n`$. Both constructions use the original two quantifier blocks and a single lookup on each pair of witnesses.
+* **A selected subset.** The selected base count must be controlled as well as the selected read count. For fixed data with at most $`D`$ base successes the expected selected count is at most $`1/(4w)`$. Only the read-count condition is imposed when first selecting indices and then exposing outside rows. The base tail bound then controls the event of few selected successes.
+* **Joint versus marginal law.** The completed oracle alone is independent of the desired bit string. Its joint law with the advice can depend on that string. The trace estimate bounds the best register for each pair of completed oracle and desired string and allows this dependence.
+* **Hybrid order.** Optimize the advice on the base and keep it fixed across all alternatives. Overlap is a simultaneous property of all addresses, hence it bounds query mass for that choice. Validity and overlap are intersected with the random access estimate after the latter is proved.
+* **Effectiveness.** All candidate rows are checked against actual answers. The extremum over a continuum of advice states is a largest eigenvalue test. The probabilistic proof supplies termination of the finite-stage searches without a time bound.
+
 ## Contributor
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver

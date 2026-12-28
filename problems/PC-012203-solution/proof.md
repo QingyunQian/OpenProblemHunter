@@ -14,6 +14,8 @@ The strategy of recursively encoding answers and the sensitivity problem it rais
 * A layer of signs obtained from Gaussian pairs fools even very rare bounded-depth events in a **relative** sense down to a prescribed floor. This includes events testing uncommonly many changes of answers. The number of rows is not a hybrid loss.
 * In comparing an input with many alternatives, a row may have to change for more than one alternative, and different alternatives also change the lower data passed to the formula. We select a random subset of alternatives, exposing base rows only outside their union. Surviving witnesses then give tests of independent fresh samples and tests of bounded overlap on the common base sample. This avoids treating the changes as disjoint.
 
+A [second construction](advice.md) uses these estimates to give an average-case separation even with quantum advice. It changes the unary language and strengthens the replacement estimate.
+
 ## 1. A label stored in a Boolean array
 
 For a length parameter $`t`$ put $`N=2^{t^2}`$ and let $`H`$ be the normalized Walsh matrix of order $`N`$. To encode a sign $`b\in\{1,-1\}`$ make $`r_t=2^{\lceil\log_2(t^2)\rceil}`$ independent pairs $`(X,Y)`$ of sign arrays of length $`N`$. The whole collection for **one label** is called a row. In one pair take a standard normal vector $`G`$ and put $`G'=b HG`$. Conditional on these, draw independent signs with respective means
