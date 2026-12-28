@@ -15,6 +15,15 @@
 * The last elliptic compactness argument holds at a fixed positive core size. It uses no elliptic bound uniform in that size. The strong limit is taken after looking at times with vanishing residual for the fixed equation.
 * If the Morse index is zero, the projection has zero-dimensional target. The sphere of parameters is empty. The level-set exclusion alone keeps the flow inside the neighborhood and all subsequent estimates remain valid.
 
+## Index selection and orientation checks
+
+* For several segments the length deficit refers to total length. An individual main arc can be longer than its limiting segment. Summing the squared-speed inequalities with their denominators before taking the limit accounts for both signs.
+* The boundary balance is necessary because the Jacobian two-form is exact. The test function is constant near each component and its derivative, which is the actual current test, has compact support inside. Orientation data are not determined by a positive energy measure alone.
+* At a fixed core size the discarded high modes have inverse norm smaller than the reciprocal Lipschitz constant. The subsequent Sard argument is finite dimensional. No uniform-in-core spectral gap for the perturbed equilibria is used.
+* A generic shift avoids all the higher-index stable graphs at all positive integer times for the entire parameter ball. Compactness of this **same** ball at fixed perturbation gives a single trajectory obeying the energy and current estimates for infinite time. Taking different shifts for increasing terminal times would not justify that step.
+* Small forcing is removed before the limit in core size. Strict negativity of a finite set of directions is open at fixed core size, so a zero phase mode at the limit does not invalidate the upper bound.
+* The normal inner variations only need to be form tests. Prescribing their horizontal first derivatives on the axes eliminates the quadratic excess in the area calculation. In the mixed phase terms tangency of the domain field and Neumann data of the scalar mode remove both boundary contractions. The spectral comparison is one-sided.
+
 ## Contributor
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver

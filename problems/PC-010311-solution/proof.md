@@ -4,6 +4,8 @@
 
 I use the heat-flow selection idea of Colinet–Jerrard–Sternberg for closed geodesics and the linking idea of Jerrard–Sternberg. The main change is a free-boundary isolation argument with a stress measure and a relative current. It requires neither regularity of a limiting varifold at the boundary nor absence of boundary energy a priori.
 
+The [index supplement](index.md) shows that the solutions can be selected with exactly the endpoint Morse index. It includes several prescribed oriented segments and an eigenvalue bound.
+
 ## 1. Compactness and a stress observation
 
 Write points as $`(y,z)\in\mathbb R^2\times\mathbb R`$ with $`p=(0,0)`$, $`q=(0,L)`$ and orient the segment upwards. Denote its current in $`\Omega`$ by $`S`$ too. Use

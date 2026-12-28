@@ -4,6 +4,8 @@ I compared the prescribed critical-value result of Jerrard and Sternberg with th
 
 I derived a stress estimate on the rectifiable part of a relative current and used it with a trimmed main arc, taking care of the scale of the collar error. The endpoint linearization then treats both linking and stationarity. A time compression argument handles the lack of a closed-manifold parabolic limit theorem in the boundary setting. I checked the exterior return path for the initial family and the order of the limits in the stationary selection.
 
+I extended the length isolation to several chords by scaling all endpoint displacements together. For an index upper bound I perturbed only low Neumann modes and shifted the parameter family away from stable sets of larger index. For the lower bound I used tangent inner variations. An integration by parts with two tangent fields permits including scalar Neumann phase modes in the spectral comparison.
+
 [Research records](trace/activity.jsonl) · [Scope and omissions](trace/manifest.json)
 
 ## Contributor
