@@ -1,0 +1,36 @@
+# Reproduction record for PC-6553
+
+Use Python 3.12 with NumPy 2.x and SciPy, with OPENBLAS_NUM_THREADS, MKL_NUM_THREADS and OMP_NUM_THREADS set to 1.
+
+Program [verify.py](verify.py), single process, exit status 0. This is an expert-reviewed problem with no official checking program.
+
+```text
+0 2 beta analytic and sim, var log count, var log step 52.25578117937447 52.4230300258639 0.00036327395431286707 0.00024000867579058752
+0 4 beta analytic and sim, var log count, var log step 23.369495786887086 23.37561822633818 0.0018299144999067184 0.0009812215454416233
+0 6 beta analytic and sim, var log count, var log step 11.403146321596774 11.42042602284446 0.007659313150227011 0.003918866077870802
+0 8 beta analytic and sim, var log count, var log step 5.66793526745661 5.671162147398253 0.030945910870618567 0.016014288419470123
+0 9 beta analytic and sim, var log count, var log step 4.003911981375069 4.052597062844632 0.05918904867869004 0.030804604729910413
+1 2 beta analytic and sim, var log count, var log step 3.493083447081637 3.4936142107319443 0.0823557109533688 0.04142546007368636
+1 4 beta analytic and sim, var log count, var log step 2.4135384010561967 2.413340975930544 0.1650856797597158 0.04218735564363038
+1 6 beta analytic and sim, var log count, var log step 1.913977920551648 1.9423635476146088 0.24926167038412347 0.04581331580518257
+1 8 beta analytic and sim, var log count, var log step 1.5818270968440498 1.6125759299877283 0.3508960230985078 0.06140530217092983
+1 9 beta analytic and sim, var log count, var log step 1.4349726990411102 1.4568371520810768 0.411168414059832 0.08093521439064759
+2 exact log sd, observed 0.4008008884106879 0.40134911814803276
+area threshold 8 exact, measured, matched lognormal 0.1000151962347296 0.1000825738577283 0.10292435721957559
+area threshold 16 exact, measured, matched lognormal 0.010003029928906748 0.009852794258568312 0.016595479438781875
+area threshold 24 exact, measured, matched lognormal 0.0010004530893320941 0.0010092360389014619 0.004199627237746688
+4 exact log sd, observed 0.5320412526023871 0.5319647140887813
+area threshold 32 exact, measured, matched lognormal 0.1262944831162713 0.12369951502223653 0.13530304317797903
+area threshold 64 exact, measured, matched lognormal 0.015950052129892568 0.01551526371923611 0.03979486875584616
+area threshold 96 exact, measured, matched lognormal 0.0020143416313651813 0.0021330972169118388 0.016416554577915965
+6 exact log sd, observed 0.5954250340355477 0.5939620622969889
+area threshold 128 exact, measured, matched lognormal 0.13114981151717325 0.1325105553751218 0.14832700853134156
+area threshold 256 exact, measured, matched lognormal 0.017196007384739587 0.017294576161091264 0.0520071251442709
+area threshold 384 exact, measured, matched lognormal 0.002254116621843518 0.0025170509905813577 0.024638900116704165
+8 exact log sd, observed 0.6231454897672971 0.6159545340501992
+area threshold 512 exact, measured, matched lognormal 0.1266362076961334 0.12413793103448276 0.15052653025323326
+area threshold 1024 exact, measured, matched lognormal 0.015969978926506697 0.01598746081504702 0.05587844080961016
+area threshold 1536 exact, measured, matched lognormal 0.0020043808824269393 0.0028213166144200625 0.02770271434214246
+```
+
+The question asks for an explicit aggregation process. This is a one-dimensional adjacency model of columnar filaments tested against kinetics, without a fit to film micrographs.
