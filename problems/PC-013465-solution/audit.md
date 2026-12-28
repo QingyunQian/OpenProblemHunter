@@ -10,6 +10,13 @@ The result uses analytic estimates. The following are the points where a weaker 
 * **Limit and stability.** A condition on the original tangency alone would not exclude persistent limiting leaves. Section 7 keeps the critical values of every completion away from zero on a common parameter circle. For any parameter under consideration freeze its chosen words before applying Hurwitz. For the approximants the tails are completed by actual invariant manifolds and the maps are invertible. Weak stability is excluded for the isolated contacts and closedness gives the result.
 * **Claims.** The proof concerns weak stability and interior in the full dissipative coefficient family. It does not identify the interior, claim that every point of it is a saddle tangency, or give a uniform lower bound for the radius of the open set. The linked companion proofs are supplied as proof dependencies with fixed versions, without assuming a grade or peer review for them.
 
+## Checks on the one-parameter argument
+
+* The full-family proof uses two independent unfoldings. The separate proof in [disk.md](disk.md) uses only the single-disk result of PC-13467 for the parameter choice. Its inputs for that dimension result are independent of the interior assertion here.
+* At $`c=-2`$ the fixed point at $`2`$ is simple and has derivative $`4`$ in the dynamical variable. Its derivative with respect to $`c`$ is $`-1/3`$. The postcritical equation has derivative $`-8/3`$ and the critical point of the second iterate has nonzero second derivative. One obtains bifurcations inside the same disk on which the logarithms are independent.
+* Real analytic independence is used for the span of all the minors including entries and the constant. The goodness estimate must hold on all subballs of an enlargement centered at a prescribed bifurcation, not merely at area-generic points. Its finite-jet proof is included. In the covering estimate the radius $`Q^{-1-3/m}`$ accounts for multiplication of the parameter error by $`|q|`$.
+* The base saddle and the whole affected neighborhood for the finite visiting times are fixed before the final quadratic return. The terminal distortion constants are allowed to depend on this return. The iterated relative bounds use the derivative in the input graph, scaled by those same terminal factors, after long prefixes. This is the reason the second quadratic return may be taken as late as desired.
+
 ## Contributor
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver

@@ -6,9 +6,11 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 Yes. For every full coefficient component of dynamical degree d ≥ 2, within 0 < |det DF| < 1 every neighborhood of a weak bifurcation contains a nonempty open set entirely in the bifurcation locus. The proof uses two independent unfoldings, a lattice estimate from Shishikura’s return construction, and visits to finitely many saddles to control a complex transverse scale.
 
-The degree-dependent restriction is removed. I give a direct argument in the full coefficient family. Avila–Lyubich–Zhang announced a stable tangency theorem for quadratic unfoldings. I credit that announcement but do not assume it. Sections 2–9 give the covering and persistence argument, including the transfer to genuine saddle contacts.
+The supplement proves the same assertion in any holomorphic family of polynomial automorphisms of fixed dynamical degree with strict dissipation, including a single disk and fixed-Jacobian families. Bifurcation and interior are both taken in the family.
 
-[Proof](proof.md) · [Checks](audit.md) · [Research log](log.md) · [Dated development record](trace/session.jsonl)
+The degree-dependent restriction is removed. I give a direct argument in the full coefficient family. Avila–Lyubich–Zhang announced a stable tangency theorem for quadratic unfoldings. I credit that announcement but do not assume it. Sections 2–9 give the covering and persistence argument, including the transfer to genuine saddle contacts. The new proof uses the two-dimensional bifurcation locus on a disk and a strict dimension drop for exceptional multiplier data. It freezes a finite adjustment scale before taking a second unfolding, which need not belong to the original saddle. It uses the same return grid and the common parameter circle of the full-family proof.
+
+[Proof](proof.md) · [The one-parameter construction](disk.md) · [Checks](audit.md) · [Research log](log.md) · [Dated development record](trace/session.jsonl)
 
 ## Sources
 
@@ -21,5 +23,6 @@ The degree-dependent restriction is removed. I give a direct argument in the ful
 * [BHI] G. Buzzard, S. Hruska and Yu. Ilyashenko, [Kupka–Smale theorem for polynomial automorphisms of C²](https://www.math.purdue.edu/~buzzard/papers/ks29sep03.pdf), Theorem 1.1.
 * [D] R. Dujardin, [Degenerate homoclinic bifurcations in complex dimension 2](https://arxiv.org/abs/2306.08160), Corollaries A.2 and A.3.
 * [ALZ] A. Avila, M. Lyubich and Z. Zhang, work announced in [Zhang's 2023 DynamIST talk](https://dynamist.pages.ist.ac.at/newhouse-phenomenon-in-the-complex-henon-family/). Prior announcement, not used as a proof input.
+* [PC-13466, localized continuation](https://github.com/QingyunQian/OpenProblemHunter/blob/169f90414fd057cbe210dc7a1c2b049b60ae3663/problems/PC-013466-solution/window.md) and [PC-13467, lines through each point and restricted families](https://github.com/QingyunQian/OpenProblemHunter/blob/dd6807f94bc8a3360e2980bc201a239bdd3880f3/problems/PC-013467-solution/slices.md), contact reduction and full dimension for restricted families. The supplement uses [KMW, Theorem 4.1 and Proposition 5.4](https://arxiv.org/pdf/0904.2795).
 
 Text and data CC BY 4.0. Code, where present, Apache-2.0.

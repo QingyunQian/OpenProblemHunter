@@ -11,6 +11,8 @@ Here is how the proof works.
 * A fixed pair of transverse returns gives a Cantor set with some positive dimension. After a suitable complex rescaling it approaches **every** translation of the lattice to better than the branch size. This uniformity is useful because changing the visiting times also changes the center of the incoming curve.
 * Repeat the construction at the critical value of a fold, using longer and longer finite itineraries. We keep a separate boundary condition in parameter space, so that the limiting contact gives approximating **nonpersistent** saddle contacts.
 
+For a second construction that only uses one parameter direction, see [interior approximation in arbitrary dissipative families](disk.md). It replaces the initial rank argument and the choice on the contact hypersurface, retaining the grid and contact estimates below.
+
 ## 1. Two local tools and the initial parameter
 
 Use the full family in ordered factor coordinates. The number of complex parameters even in monic centered form is $`\sum d_i\ge2`$. Local affine normalizations simply add conjugacy choices, as in [Q67, Section 1]. In the given neighborhood choose two quadratic homoclinic tangencies with independent defining differentials. Here are the inputs to this reduction, including where the dissipation bound enters.
