@@ -17,6 +17,23 @@ p   J/(p log^2)  Sigma/p  Sigma formula
 analytic limits 0.4330127018922193 -0.31161262007011525
 ```
 
+## Supplement with common gap
+
+* In [gap.md](gap.md) the hopping is bounded on the entire space by the marker number estimate. No restriction on the number of markers is imposed on excited states. The perturbation norm is independent of the number of labels, since the emitted vector is normalized.
+* For $`J`$ the active triple in an endpoint term is correlated with a single orthogonal label. The block weights cancel in expectation before using any approximation. The removed uniform direction costs at most $`3p/(4m)`$ in squared norm per normalized block. In particular no estimate of a large uncentered logarithm by a dimension-independent constant is made.
+* For $`\Sigma`$ the spectator fixes a faithful integer convention. It is the charges of the participating levels that grow. The interior marker is part of $`B`$ even when it is charged. The exterior term is selected by $`Q_D`$, and there is no coupling to the interior-marker columns of the reduced density in the two-dimensional space used in the calculation.
+* Run `python3 -B emitter.py` with NumPy. Nine full Hamiltonian tests include the multi-marker space for the active root basis. The other root sectors decouple analytically. The modular tests use singular values directly, without an eigenvalue threshold on an inverse density. The charge output is before scaling charges by $`M`$.
+
+```
+Full Hamiltonian checks: 9
+length 2 J, m=1..4: 1.865715e-03 2.122226e-03 2.279931e-03 2.395252e-03
+length 3 J, m=1..4: 5.840150e-05 6.409816e-05 6.755336e-05 7.005988e-05
+length 4 J, m=1..4: 1.545225e-06 1.662011e-06 1.732298e-06 1.783051e-06
+length 2 Sigma/p: -0.3116126
+length 3 Sigma/p: -0.3116126
+length 4 Sigma/p: -0.3116126
+```
+
 ## Contributor
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
