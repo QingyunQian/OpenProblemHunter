@@ -1,6 +1,6 @@
 # Independent checks on the error budget
 
-This is a proof audit. No numerical solution of an instance of the large linear program is used.
+No numerical solution of an instance of the large linear program is used.
 
 ## Counting cuts
 
@@ -37,6 +37,12 @@ So end contacts cannot occur even between the last facet of a cell and the first
 For the chronological endpoints of a single job the duration is $`\alpha^2\ell/N`$. The affine trajectory from its prescribed top to its prescribed bottom has slope exactly $`-1`$ in $`s`$ versus $`t`$. The actual trajectory has derivative between $`-1`$ and $`-1+2\lambda/N`$. Hence the discrepancy in physical height is at most $`2\cosh(3)\cdot 2\lambda W/N^2`$ once the motion stays in $`[0,3]`$. It cannot use up a positive constant times $`1/N`$ of angular clearance.
 
 Also the time integrand measured directly in $`x`$ is $`\sqrt{(d+u)^2+(6-f)^2}-(6-f)`$. Its derivative with respect to $`u`$ at fixed point is in $`[0,1]`$. Since $`dx=d\,dt`$ this gives the even smaller error $`2\lambda/N`$ per unit $`t`$ in replacing it by $`g`$.
+
+## Point-target tests
+
+Run `python point.py` with python-flint (tested with 0.9.0). It uses 160-bit Arb balls to evaluate the antiderivative, check the earlier benchmark against the corrected limit and bound the cost of each explicit layout. Strict interval comparisons test positive lengths and both height restrictions. Pairwise clearance follows exactly from the disjoint interiors proved in [point.md](point.md). The four finite layouts are illustrations of the two-facet construction. Neither limiting statement relies on extrapolation.
+
+The $`b=0`$ upper construction also works at all positive widths by aiming at the left endpoint of the receiver. The lower estimate allows the entire width, including nonmonotone targeting within a single facet.
 
 ## Contributor
 

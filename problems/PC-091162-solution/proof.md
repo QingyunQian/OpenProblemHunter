@@ -27,7 +27,7 @@ The key resource in the limit is a packet of viewing angles of width $`W/N`$. In
 
 ## 1. Geometric estimates
 
-I use the coordinates and sign observation from [Zhang and Cui, Sections 4–5](https://github.com/DelicateNorman/segmented-reflector-delay/blob/742fae283bc531d1ea87f4259255319f995fd213/proof.md), the note accompanying [the question](https://github.com/OpenRSI-Foundation/physics-commons/issues/10408). Their bounds cover the two extreme width regimes. Here the width is $`\lambda/N`$ throughout. Write
+I use the coordinates and sign observation from [Zhang and Cui, Sections 4–5](https://github.com/DelicateNorman/segmented-reflector-delay/blob/742fae283bc531d1ea87f4259255319f995fd213/proof.md), the note accompanying [the question](https://github.com/OpenRSI-Foundation/physics-commons/issues/10408). Here the width is $`\lambda/N`$ throughout. See [the point-target supplement](point.md) for a correction to the endpoint benchmark, which is not needed for the positive-width argument. Write
 
 
 ```math
@@ -258,7 +258,7 @@ For instance, for an error tolerance $`\varepsilon>0`$ choose $`m`$ such that $`
 
 ## 6. A regularity check
 
-The characterization also implies continuity on $`(0,\infty)`$. Fix $`L`$ on a compact parameter interval and first compute the rational drift coefficients at one parameter with error at most $`h/3`$. For any change in $`\lambda`$ of size less than $`h/2`$, the very same coefficients are admissible since the multiplier of $`\lambda`$ has magnitude at most one. All other data can be kept identical. Thus the variation of $`F`$ is at most $`400\delta+15h`$ on these pairs. In particular even an exact equality in a rounded comparison cannot introduce a jump in the answer. Monotonicity follows from receiver inclusion. The extreme limits as $`\lambda`$ tends to zero and infinity agree with the two costs of Zhang and Cui by their uniform estimates.
+The characterization also implies continuity on $`(0,\infty)`$. Fix $`L`$ on a compact parameter interval and first compute the rational drift coefficients at one parameter with error at most $`h/3`$. For any change in $`\lambda`$ of size less than $`h/2`$, the very same coefficients are admissible since the multiplier of $`\lambda`$ has magnitude at most one. All other data can be kept identical. Thus the variation of $`F`$ is at most $`400\delta+15h`$ on these pairs. In particular even an exact equality in a rounded comparison cannot introduce a jump in the answer. Monotonicity follows from receiver inclusion. The [supplement](point.md) proves continuity down to zero with a corrected endpoint value, and gives a global Lipschitz estimate.
 
 ## Contributor
 
