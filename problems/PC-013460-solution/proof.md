@@ -10,6 +10,8 @@ Consequently on $`\mathbb P^2`$ the answer to the question is **no**.
 
 The intersection here is in cohomology. We will never have to multiply two singular currents. The issue with a fixed metric cutoff for the logarithmic potential is that nearby plaques can move with large relative speed. Instead we choose the cutoff to discard a prescribed amount of transverse mass. The resulting leafwise Laplacian is a variance. It depends only on **differences** of logarithmic velocities, for which three disjoint graphs give a uniform estimate.
 
+The [second proof](forms.md) constructs smooth almost positive representatives for compact hypersurface laminations in all dimensions. It gives a uniform estimate along the plaques and vanishing pairings with other directed currents.
+
 ## 1. Local data
 
 Normalize $`dd^c`$ by $`dd^c\log|w|=[0]`$ in one complex variable. Use a finite cover near the support by smaller flow boxes with room in larger ones. In a larger box write the plaques as graphs
