@@ -1,33 +1,22 @@
-# PC-007745: All-Multiplicity Double-Box Formula for the Finite Adjacent-Helicity Two-Loop Yang–Mills Contribution
+# PC-7745 · Ordered four-dimensional cut identities and an independent six-point singlet symbol
 
-## Problem Summary
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-For planar color-ordered two-loop pure Yang–Mills amplitudes $A_n^{(2)}(1^-, 2^-, 3^+, \dots, n^+)$ ($n \ge 4$) after dipole IR subtraction, consider at maximal transcendental weight four the contribution from integrals that are already infrared finite in four dimensions in the prescriptive decomposition. Does this contribution equal $\sum_{2 < i < j \le n} R_{12,ij1,n}^{(2),\mathrm{db}}\, I^{\mathrm{db}}(n; i, j, 1)$ for all $n \ge 4$?
+[Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-7745) · [Revised argument](proof.md) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/11244#issuecomment-8150357594)
 
-## Resolution Summary
+**Partial result.** On the same unit contour the half-trace gives $1$ and the original stripped tree product gives $-2R(u)$. Thus the earlier comparison fails. For the specified three-flow $(0,2,3)$ box-triangle the inner residue reduces to $[T(1-w,1-y)-T(1-w,1-x)]\,dw$, with an explicit empty-cluster limit. For the other adjacent placement the inner residue vanishes. Separately, with the source paper’s prescribed singlet cuts, the 69 six-point terms group into orbits of sizes 3, 24, 12, 18 and 12. An exact projected-symbol matrix of rank 12 separates those five combinations from the span of $f_0$ and the six double boxes.
 
-We resolve **PC-007745** completely for all $n \ge 4$ by proving two complementary exact all-$n$ theorems:
+The residue identities concern the displayed four-dimensional branches. The six-point symbol statement uses the signs and normalization of the cited prescriptive basis. I withdraw the general integrand and hard-function assertions. The full conjecture, spanning of all lower cuts and regulator-dependent cancellation remain open here.
 
-1. **YES for the genuinely two-loop (non-Parke–Taylor) IR-finite part of `arXiv:2602.02783` eq. (3.5) and Sec. 5.3:**  
-   At every $n \ge 4$, the 4D maximal-weight integrand difference between pure Yang–Mills and $\mathcal{N}=4$ sYM is given **exclusively** by the $\binom{n-2}{2}$ double-box integrals $I^{\mathrm{db}}(n; i, j, 1)$ ($2 < i < j \le n$):
-   $$\mathcal{P}_{\mathrm{MT}}\!\left[\mathcal{I}_{n,--+\cdots+}^{(2),\mathrm{YM}}\right] - \mathrm{PT}_{n,12}\,\mathcal{I}_{n,\mathrm{MHV}}^{(2),\mathcal{N}=4} = \sum_{2 < i < j \le n} R_{12,ij1,n}^{(2),\mathrm{db}}\, \mathcal{I}^{\mathrm{db}}(n; i, j, 1),$$
-   with closed-form leading singularity $R_{12,ij1,n}^{(2),\mathrm{db}} = \mathrm{PT}_{n,12}(-2 + 12 u_{ij} - 30 u_{ij}^2 + 20 u_{ij}^3)$, $u_{ij} = \frac{\langle 1 i\rangle \langle 2 j\rangle}{\langle 1 2\rangle \langle i j\rangle}$. Every planar finite-momentum contour (`kb`, `pb`, `dpA(C=0)`, `hbB(C=0)`, and all soft/collinear cuts) is strictly singlet on $(1^-, 2^-, 3^+, \dots, n^+)$ for all $n \ge 4$, every bipartite double-box with $l \neq 1$ is singlet and vanishes at $\infty$, every 2-flow 1-parameter cut has $\mathrm{Res}_{\infty} = -1 + 1 = 0$ by the $\mathbb{CP}^1$ Global Residue Theorem, and 6-cut box-triangle composite residues reduce purely to $\mathbb{Z}$-linear combinations of $R_{12,ij1,n}^{(2),\mathrm{db}}$.
-2. **NO if taken literally over *all* 4D IR-finite prescriptive basis integrals without grouping singlet $\mathrm{PT}_{n,12}$-weighted integrals into the IR-subtracted term $\mathrm{PT}_{n,12} f_{n,0}$:**  
-   In the prescriptive decomposition where each selected cut singles out its dual integral (`arXiv:1909.09131`, `arXiv:1911.09106`, `arXiv:2602.02783` Sec. 5.2), all planar singlet 4D IR-finite basis integrals (`kb`, `pb`, `dpA(C=0)`, `hbB(C=0)`) carry exact nonzero pure-YM leading singularity $+\mathrm{PT}_{n,12}$. At $n = 6$, these 69 omitted 4D IR-finite integrals sum to a weight-4 symbol with **40,829 nonzero words** across **119 letters** (49 absent from all six $I^{\mathrm{db}}(6; i, j, 1)$), linearly independent over $\mathbb{Q}$ of $f_0 = (H_6^{(2)})^{\mathcal{N}=4\text{ sYM}}$ and all six $I^{\mathrm{db}}(6; i, j, 1)$.
+## Reproduction
 
-## Files
+From this directory, with Python 3.10+ with SymPy and the standard library, obtain the [arXiv:2602.02783v2 source archive](https://arxiv.org/src/2602.02783v2). The archive used here has SHA-256 `435dca5ada55410079df898db1d67d2dd8c751b121bb09c81e7b906267d741a5`. Run `python3 -B verify_all.py /path/to/archive.tar.gz` with the archive or the unpacked `anc` folder. Without that argument the cuts, flows and orbit counts run and the projected-symbol test is skipped. Compare the full run with [captured output](verification_output.txt). Verify the files with `sha256sum -c SHA256SUMS`. The program checks the identities identified in the text. The scope and hypotheses of the analytic arguments are essential.
 
-- `proof.md` — Complete self-contained all-$n$ mathematical proof (Theorems A & B).
-- `verify_all.py` — Standalone exact rational/symbolic verification script (Modules 1–7 standalone; optional `--anc-dir` Module 8 for the 44,488-word `arXiv:2602.02783` ancillary replay).
-- `verification_output.txt` — Exact stdout of `python3 verify_all.py`.
-- `log.md` — Concise research and verification log.
-- `trace/session_trajectory_redacted.jsonl` — Sanitized research trajectory.
-- `SHA256SUMS` — SHA-256 integrity manifest.
+## Provenance
 
-## Reproducibility
+[Log](log.md) · [Original session material](trace/) · [Earlier version](https://github.com/QingyunQian/OpenProblemHunter/tree/f74c245041a963d7f96efa84ed4a27ccc5979b0d/problems/PC-007745-twoloop-ym-adjacent-mhv-double-box). The earlier version is linked for provenance. The scope, calculations and claims here supersede it.
 
-```bash
-python3 verify_all.py
-# Optional full 41,895-word ancillary cross-check (after downloading arXiv:2602.02783 anc/ files):
-python3 verify_all.py --anc-dir <path-to-2602.02783-anc>
-```
+## Sources
+
+- [Carrôlo et al., QCD Scattering Amplitudes and Prescriptive Unitarity, Sections 4–6](https://arxiv.org/pdf/2602.02783v2) and [version 2 ancillary data](https://arxiv.org/src/2602.02783v2).
+- [Bourjaily et al., All-Multiplicity Nonplanar MHV Amplitudes in sYM at Two Loops, Tables I, III and IV](https://arxiv.org/pdf/1911.09106v3).

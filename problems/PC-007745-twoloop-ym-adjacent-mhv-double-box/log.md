@@ -1,16 +1,17 @@
-# Research and Verification Log — PC-007745
+# PC-7745 · Revision notes
 
-## 1. Source Inspection
-- Opened and read `arXiv:2602.02783` (`main_v2.tex` and `anc/` six-point symbol files) in full, locating the exact origin of the all-$n$ conjecture at the end of Section 5.3 (together with eq. (3.5), eqs. (4.16)–(4.17), eqs. (5.13)–(5.17), Section 6.1–6.4, and Appendix A).
-- Opened and read `arXiv:1911.09106` (including `anc/all_multiplicity_np_mhv.m`), `arXiv:1909.09131` (including `anc/six_point_integrand_data_v3.dat`), `arXiv:2510.20565`, `arXiv:2112.08900`, `arXiv:2512.24984`, `arXiv:2007.13905`, and `arXiv:1505.05886`.
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-## 2. Key Analytical Milestones
-1. **Exhaustive planar 2-loop on-shell classification:** Enumerated all 9 planar topologies ($\le 8$ propagators) across all three MHV degree partitions $\sum(k_v - 1) = 3$ for adjacent negative helicities $(1^-, 2^-)$. Proved all 8-propagator finite contours (`kb`, `pb`) and soft-rung contours (`dpA(C=0)`, `hbB(C=0)`, plus IR-divergent degenerations) are strictly singlet for all $n \ge 4$.
-2. **Uniqueness and 4-line Möbius proof of $R_{12,ij1,n}^{(2),\mathrm{db}}$:** Proved that $l = 1$, $2 < i < j \le n$ are the unique non-singlet bipartite double-boxes, and derived $R_{12,ij1,n}^{(2),\mathrm{db}} = \mathrm{PT}_{n,12}(-2 + 12u_{ij} - 30u_{ij}^2 + 20u_{ij}^3)$ for all $n \ge 4$ via the exact Schouten identity $x_1 - x_2 - x_3 = 1$ in the Möbius coordinate $t = \frac{\langle 1\mu\rangle\langle 2j\rangle}{\langle 12\rangle\langle \mu j\rangle}$.
-3. **All-$n$ GRT vanishing of non-bipartite 7-cuts and box-triangle check:** Proved via a 3-line $\mathbb{CP}^1$ Global Residue Theorem that every 2-flow 1-parameter cut (non-bipartite double-box `(0,1,3)`, penta-triangles `(1,3,4)`, `(1,3,5)`, and 1-loop 2-mass triangle 3-cuts) satisfies $\mathrm{Res}_{\infty} = -1 + 1 = 0$ identically; proved penta-triangles `(0,1,3)` and `(0,2,3)` have no 4D 7-cut; reconstructed exact 3-flow 6-cut box-triangle residues $F(w) = \mathrm{Res}_{z=\infty}\Omega(w,z)\,dz$ at $n = 6, 7$ and verified all $w$-residues reduce purely to $\mathbb{Z}$-linear combinations of $R_{12,ij1,n}^{(2),\mathrm{db}}$.
-4. **4D IR-finiteness and prescriptive orthogonality of $I^{\mathrm{db}}(n; i, j, 1)$:** Verified vanishing of $\mathbf{n}_{\mathrm{db}} = \frac{1}{2}\br{j,b,c,d,e,i}$ on all collinear, soft, and soft-rung regions for $n = 4, 5, 6, 7$, and exact $\frac{1}{2}\mathrm{d}\log\frac{z-w_j}{z-w_i}$ normalization on its 7-cut for $n = 4, 5, 6, 7, 8$.
-5. **Exact disproof of the literal all-4D-IR-finite-basis reading:** Extracted exact leading-color $N_c^2\,\mathrm{tr}(1\dots n)$ coefficients from `arXiv:1911.09106` for all planar 4D IR-finite singlet integrals ($n = 4, 5, 6$), confirming every one carries coefficient $+\mathrm{PT}_{n,12}$. Verified self-contained kissing-box factorization $I_{6,2356}^{\mathrm{kb}} = I_{6,26}^{(1)} I_{6,35}^{(1)}$ (352 words; 3-cyclic sum = 1,056 words; Euclidean value $25.807631625559245638\ldots$), and constructed the exact 137-letter $D_6$ action on `arXiv:2602.02783/anc/` to verify that the complete 69-integral singlet 4D IR-finite sum has 40,829 nonzero words across 119 letters (49 absent from all six $I^{\mathrm{db}}(6; i, j, 1)$) with 0-dimensional rational nullspace against $f_0$ and all six $I^{\mathrm{db}}(6; i, j, 1)$.
+The [previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/f74c245041a963d7f96efa84ed4a27ccc5979b0d/problems/PC-007745-twoloop-ym-adjacent-mhv-double-box) and the files under `trace/` provide the original context. They predate the corrections below.
 
-## 3. Verification Runs
-- Executed `verify_all.py` standalone (Modules 1–7): all assertions passed (`ALL VERIFICATION MODULES PASSED SUCCESSFULLY`), exact clean output saved to `verification_output.txt`.
-- Executed `verify_all.py --anc-dir <2602.02783-anc>` (Modules 1–8): all 8 modules passed identically, confirming the 44,488-word rational linear-independence proof.
+On the identical contour I obtain $1$ versus $-2R$. I withdrew the claimed all-multiplicity equality. The revision derives the two-flow pole data and the ordered $(0,2,3)$ residues in four dimensions. For the six-point singlet sum I matched the labeled columns, orientations, flavor differences and orbit sizes. A direct modular test of the 137 letters gives rank 12 on the five groups and seven comparison symbols. It avoids the earlier fitted cyclic permutations.
+
+Sections 1–3 fix the contour and specify the branch and residue order. Sections 4–5 match the ancillary columns by label, subtract the one-flavor coefficients and test the resulting symbols directly. I withdraw the earlier exact word and letter counts. The independence assertion concerns twelve grouped symbols over the rationals.
+
+The current run is archived in [verification_output.txt](verification_output.txt).
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/11244#issuecomment-8150357594). The residue identities concern the displayed four-dimensional branches. The six-point symbol statement uses the signs and normalization of the cited prescriptive basis. I withdraw the general integrand and hard-function assertions. The full conjecture, spanning of all lower cuts and regulator-dependent cancellation remain open here.
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.

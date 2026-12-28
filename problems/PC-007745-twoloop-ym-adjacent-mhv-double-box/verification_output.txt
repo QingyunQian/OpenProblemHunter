@@ -1,94 +1,16 @@
-==============================================================================
-MODULE 1: Exhaustive Planar 2-Loop MHV On-Shell Diagram Classification
-==============================================================================
-  kissing-boxes (8p)      :  0 valid non-singlet placements
-  penta-box (8p)          :  0 valid non-singlet placements
-  double-box (7p)         : 10 valid non-singlet placements
-  penta-triangle (7p)     : 19 valid non-singlet placements
-  kissing-box-tri (7p)    :  4 valid non-singlet placements
-  box-triangle (6p)       : 34 valid non-singlet placements
-  kissing-tri (6p)        : 14 valid non-singlet placements
-  double-triangle (5p)    : 36 valid non-singlet placements
-  hexa-triangle (8p)      :  6 valid non-singlet placements
-  Double-box (7p) breakdown: 2 bipartite 3-flow (I^db(n;i,j,1) + mirror), 8 non-bipartite 2-flow
-  [PASS] Module 1: All 8-prop finite cuts are strictly SINGLET; unique 3-flow 7-cut is I^db(n;i,j,1).
-
-==============================================================================
-MODULE 2: Exact All-n Mobius Derivation & Direct 7-Cut Gluing of I^db(n;i,j,1)
-==============================================================================
-  [Symbolic All-n] Schouten identity: x1 - x2 - x3 = 1
-  [Symbolic All-n] YM residues on CP^1: Res(0)=-1, Res(1)=1, Res(u)=2*(u - 1)*(10*u**2 - 5*u + 1), Res(oo)=-2*(u - 1)*(10*u**2 - 5*u + 1)
-  [Symbolic All-n] N=4 sYM residues: Res(u)=0, Res(oo)=0
-  n=4 (i=3, j=4, |C|=0): Res(I^db)=(-1/2, 1/2), Res(YM/PT)=-481482/456533 == R^db [EXACT]
-  n=5 (i=3, j=4, |C|=0): Res(I^db)=(-1/2, 1/2), Res(YM/PT)=234270/4913 == R^db [EXACT]
-  n=5 (i=3, j=5, |C|=1): Res(I^db)=(-1/2, 1/2), Res(YM/PT)=-57040/1331 == R^db [EXACT]
-  n=5 (i=4, j=5, |C|=0): Res(I^db)=(-1/2, 1/2), Res(YM/PT)=-3206/27 == R^db [EXACT]
-  n=6 (i=3, j=5, |C|=1): Res(I^db)=(-1/2, 1/2), Res(YM/PT)=-9882/3125 == R^db [EXACT]
-  n=6 (i=4, j=5, |C|=0): Res(I^db)=(-1/2, 1/2), Res(YM/PT)=-8829/5488 == R^db [EXACT]
-  n=6 (i=3, j=6, |C|=2): Res(I^db)=(-1/2, 1/2), Res(YM/PT)=-15491597/8503056 == R^db [EXACT]
-  n=7 (i=3, j=6, |C|=2): Res(I^db)=(-1/2, 1/2), Res(YM/PT)=-97641/43904 == R^db [EXACT]
-  n=7 (i=4, j=5, |C|=0): Res(I^db)=(-1/2, 1/2), Res(YM/PT)=4448/25 == R^db [EXACT]
-  n=7 (i=4, j=7, |C|=2): Res(I^db)=(-1/2, 1/2), Res(YM/PT)=17118 == R^db [EXACT]
-  n=8 (i=3, j=6, |C|=2): Res(I^db)=(-1/2, 1/2), Res(YM/PT)=-26588 == R^db [EXACT]
-  n=8 (i=5, j=6, |C|=0): Res(I^db)=(-1/2, 1/2), Res(YM/PT)=-270304/250047 == R^db [EXACT]
-  [PASS] Module 2: All 12 direct 7-cut tests (n=4..8) match R^{db}_{12,ij1,n} identically.
-
-==============================================================================
-MODULE 3: All-n GRT Vanishing of 2-Flow 7-Cuts & Penta-Triangle Obstructions
-==============================================================================
-  [Universal 2-flow GRT] Flow 1: Res(0,1,oo)=(0,1,-1); Flow 2: Res(0,1,oo)=(-1,0,1); SUM at oo = 0
-  [Penta-triangle (0,2,3)] Forced e23^2 = -112/3 != 0 (no 4D 7-cut)
-  [Penta-triangle (0,1,3)] Forced e01^2 = 2180 != 0 (no 4D 7-cut)
-  [2-mass tri 3-cut n=5] Flow residues at oo = [-1, 1], sum = 0 [EXACT]
-  [2-mass tri 3-cut n=6] Flow residues at oo = [-1, 1], sum = 0 [EXACT]
-  [PASS] Module 3: All 2-flow 7-cuts and 1-loop 2-mass triangles have Res_oo = 0.
-
-==============================================================================
-MODULE 4: Exact 6-Cut Box-Triangle (0,2,4) Composite Residue Verification
-==============================================================================
-  n=6 (b=1, c=3): F(w) has unique finite 4th-order pole + oo, Res_(w=oo) = -28485/43904 == +R^db(1,3) [EXACT]
-  n=6 (b=2, c=3): F(w) has unique finite 4th-order pole + oo, Res_(w=oo) = 3521/16 == +R^db(2,3) [EXACT]
-  n=7 (b=2, c=4): F(w) has unique finite 4th-order pole + oo, Res_(w=oo) = -16918/27 == +R^db(2,4) [EXACT]
-  [PASS] Module 4: Box-triangle 6-cut composite residues produce ONLY R^{db}; no new prefactors.
-
-==============================================================================
-MODULE 5: Exact 4D IR-Finiteness & Soft-Rung Orthogonality of I^db(n;i,j,1)
-==============================================================================
-  I^db(n=4; i=3, j=4, 1): all 10 collinear/soft/orthogonality checks PASSED
-  I^db(n=5; i=3, j=4, 1): all 8 collinear/soft/orthogonality checks PASSED
-  I^db(n=5; i=3, j=5, 1): all 10 collinear/soft/orthogonality checks PASSED
-  I^db(n=6; i=3, j=5, 1): all 8 collinear/soft/orthogonality checks PASSED
-  I^db(n=6; i=4, j=5, 1): all 6 collinear/soft/orthogonality checks PASSED
-  I^db(n=7; i=3, j=6, 1): all 8 collinear/soft/orthogonality checks PASSED
-  I^db(n=7; i=4, j=5, 1): all 6 collinear/soft/orthogonality checks PASSED
-  [PASS] Module 5: I^{db}(n; i, j, 1) is strictly 4D IR-finite & orthogonal to soft-rung cuts.
-
-==============================================================================
-MODULE 6: Exact Planar Leading-Color Coeffs of 4D IR-Finite Singlet Integrals
-==============================================================================
-  n=6 kb I_1 (orbit=3)        : exact planar coeff / PT_{6,12} = +1 (verified on 2 independent spinors)
-  n=6 pb I_2 (orbit=12)       : exact planar coeff / PT_{6,12} = +1 (verified on 2 independent spinors)
-  n=6 pb I_3 (orbit=12)       : exact planar coeff / PT_{6,12} = +1 (verified on 2 independent spinors)
-  n=6 pb I_4 (orbit=12)       : exact planar coeff / PT_{6,12} = +1 (verified on 2 independent spinors)
-  n=6 hbB I_22 (orbit=6)      : exact planar coeff / PT_{6,12} = +1 (verified on 2 independent spinors)
-  n=6 hbB I_23 (orbit=6)      : exact planar coeff / PT_{6,12} = +1 (verified on 2 independent spinors)
-  n=6 dpA I_26 (orbit=12)     : exact planar coeff / PT_{6,12} = +1 (verified on 2 independent spinors)
-  n=6 dpA I_27 (orbit=6)      : exact planar coeff / PT_{6,12} = +1 (verified on 2 independent spinors)
-  n=5 pb (orbit=10)           : exact planar coeff / PT_{5,12} = +1
-  n=5 hbB (orbit=5)           : exact planar coeff / PT_{5,12} = +1
-  n=5 dpA (orbit=10)          : exact planar coeff / PT_{5,12} = +1
-  n=4 dpA (orbit=2)           : exact planar coeff / PT_{4,12} = +1
-  [PASS] Module 6: All 69 (n=6), 25 (n=5), 2 (n=4) planar singlet 4D IR-finite integrals have coeff +PT.
-
-==============================================================================
-MODULE 7: Self-Contained Weight-4 Symbol & Euclidean Evaluation of 6-pt I^kb
-==============================================================================
-  Single kissing-box I_{6,2356}^{kb} symbol: 352 nonzero weight-4 words
-  3-cyclic sum sum_{k=0}^2 tau^k I_{6,2356}^{kb}: 1056 nonzero weight-4 words
-  Distinct letters in kissing-box sum (21): [1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]
-  Euclidean value of 3-cyclic kissing-box sum: 25.807631625559245638 (strictly nonzero)
-  [PASS] Module 7: Self-contained kissing-box weight-4 symbol & value verified nonzero.
-
-==============================================================================
-ALL VERIFICATION MODULES PASSED SUCCESSFULLY.
-==============================================================================
+check_box.py
+i,j,j-i: -1/2 1/2 1
+i,j,j-i: 20*u**3 - 30*u**2 + 12*u - 2 -20*u**3 + 30*u**2 - 12*u + 2 -40*u**3 + 60*u**2 - 24*u + 4
+two-flow residues of N: -1 1 0
+BT 023 three products: [-w*(-w + z), -w*(w - 1), z*(w - 1)]
+BT 023 two products: [(-w + x)*(y - z), -(-w + y)*(x - z)]
+BT 023: three-flow inner residue T(1-w,1-y)-T(1-w,1-x), two-flow zero
+w residues x,y,infinity are R(1-x),-R(1-y),R(1-y)-R(1-x)
+B empty: replace T(1-w,1-y) by N(w)
+verify_singlets.py
+Adjacent gluon flow checks 69
+Decorated cut labels [3, 24, 12, 18, 12] 69
+Ancillary labels ['R[1]', 'R[2]', 'R[3]', 'R[4]', 'R[5]', 'R[6]', 'R[7]'] ['R[1]', 'R[2]', 'R[3]', 'R[4]', 'R[5]', 'R[6]', 'R[7]', 'R[8]', 'R[9]', 'R[10]', 'R[11]', 'R[12]', 'R[13]'] ['Rf[2]', 'Rf[3]', 'Rf[4]', 'Rf[5]', 'Rf[6]', 'Rf[7]', 'Rf[8]', 'Rf[9]', 'Rf[10]', 'Rf[11]', 'Rf[12]', 'Rf[13]'] ['R[1]', 'R[2]', 'R[3]', 'R[4]', 'R[5]', 'R[6]', 'R[7]', 'R[8]', 'R[9]', 'R[10]', 'R[11]', 'R[12]', 'R[13]', 'R[14]', 'R[15]', 'R[16]']
+Prime 1000003 point [[162051, 101149, 643743, 625578], [169542, 286232, 338886, 111367], [529106, 544880, 245303, 349433], [601529, 138124, 985005, 524152], [311127, 128999, 576153, 827976], [369863, 935669, 28585, 293310]]
+First row [647577, 818185, 941181, 583549, 962274, 891592, 804940, 845529, 980809, 350139, 68712, 676474]
+Rank 12
