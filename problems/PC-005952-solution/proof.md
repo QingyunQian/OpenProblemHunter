@@ -4,6 +4,8 @@ Here is a characterization by labeled **ordinary cylinder counts**, rational sum
 
 The characterization applies also when the coinvariants are not given by a finite presentation. We give an additional test for infinite cyclic coinvariants and a geometric realization theorem. Among simply connected Weinstein domains one can prescribe **any finite or cofinite set of primes** as the answer. Even with sphere group fixed to be infinite cyclic, the answer can be empty, all primes, or all but a prescribed finite set.
 
+For spin cotangent bundles, [Theorem 3](spectrum.md) gives the full range of prime sets and a sharp result about algorithmic decidability. It uses only the cotangent case of the vanishing question.
+
 ## 1. The data
 
 Let $`W`$ have dimension $`2n`$ and put

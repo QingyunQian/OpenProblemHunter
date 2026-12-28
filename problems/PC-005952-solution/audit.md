@@ -8,6 +8,14 @@
 6. **Realization.** The chosen $`n`$ gives $`n-2\ge3`$, so each displayed base contributes exactly one sphere generator. There is no sign twist for the spin bases. There are no fundamental group changes from the tree of 1-handles or the 3-handles in this construction. The latter are strictly subcritical. All twists used on the pieces are restrictions, as required by transfer.
 7. **Independent arithmetic check.** Run `python3 primecheck.py` with Python 3.9 or later. The script tests six synthetic pairs of differential and unit columns, four presentations on two generators and four primes. It compares numbers of successful forms by the partition test against direct rational matrix ranks on the augmentation ideal of the cyclic group algebra. That ideal is the cyclotomic field as a rational representation, so this doubles as a check independent of the residue-sum implementation. All 96 comparisons passed. This does not simulate the holomorphic-curve problem.
 
+## Checks on Theorem 3
+
+* A single summand for $`p=3`$ illustrates why it matters to reduce the infinite presentation. With all multipliers one there are three linear forms to $`\mathbb F_3`$. With a first refutation at step 20, reducing the relation at that step kills $`b_{20}`$ and hence all earlier named generators. Each later generator is killed by its own next relation. A finite prefix ending with a free last choice modulo three would give a spurious nonzero form.
+* The first double uses two finitely presented vertex groups and a possibly infinitely generated edge group. It has a finite generating set. Only the **second** double requires that the edge group have a finite generating set, since one relation identifying the images of each generator is then enough. No finite presentation of the first double is used.
+* The dimensions in the construction allow a three-complex in ambient dimension seven even at the lowest stated base dimension. Acyclicity concerns the filling, not its boundary. The vanishing of ordinary $`H_2`$ and $`H_3`$ of the boundary gives the middle isomorphism from (5). In these examples condition (C) from Albers–Frauenfelder–Oancea can hold even though no sphere has a nonzero image in ordinary second homology.
+* As a separate verification use their Proposition 6 over $`\mathbb F_p`$. On our homology sphere, invariant degree-two cohomology of the universal cover identifies with $`H^3(G;\mathbb F_p)`$. Since $`H_2(G;\mathbb Z)=0`$, this is $`\operatorname{Hom}(B_e,\mathbb F_p)`$ by universal coefficients, exactly the vanishing test via (2)–(3).
+* The result about computability uses finite triangulations of the base. It requires no algorithm for computing Floer moduli. It makes no claim of a $`\Sigma^0_2`$ upper bound on data encoding arbitrary Weinstein domains.
+
 ## Contributor
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
