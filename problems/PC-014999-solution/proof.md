@@ -13,6 +13,8 @@ This counts all equation multiplicities. If the mark is persistently preperiodic
 
 For the last assertion there are only finitely many distinct maps $`F_j`$, so $`T=0`$ and the divisors come from a finite list after excluding values of constant orbit maps. Hence assume no persistent preperiodicity. An entire-base equality with a given section can occur for at most one index. The parameter set where $`a`$ is exceptional is a proper analytic set: equivalently $`f_\lambda^2(a)=a`$ with local degree $`d^2`$ there. Indeed a rational exceptional cycle is totally ramified and has length at most two, and the converse follows immediately from total invariance under the square.
 
+See [Sharp exclusions and order distribution](orders.md) for the minimal set, the sharp threshold for sequences of constant targets and a second proof for active families. With no persistent orbit relation the bound of two below improves to one.
+
 ## 1. Local potentials
 
 Let $`[z,w]`$ denote chordal distance. With $`dd^c\log|z|=\delta_0`$, define
