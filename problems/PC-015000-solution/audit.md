@@ -10,6 +10,15 @@
 * All multiplicities here come from the full return equation. Neither a restriction to exact period nor Möbius inversion occurs. In the last step, summable errors are chosen before applying Fubini. We do not infer convergence of positive currents just from convergence on individual slices.
 * As a sanity check, if there is no active parameter, the proof terminates at the passive-divisor assertion. There need not be convergence of the particular choice of log potentials to zero on every passive family.
 
+## Independent proof and exact portrait checks
+
+* The inverse graph is rotated inside a fixed open set preserving the face assignments. The area estimate for vertices is tested against smooth densities. No point-target equidistribution in parameter space is assumed in that estimate. Formula (3) charges a missing sheet at most twice when passing from all islands to univalent ones.
+* The small domains and last block length $`k`$ are fixed before taking the final time to infinity. There is no need for a uniform continuity estimate on branches of inverse iterates as $`k`$ grows. All bounds involving the spherical area of a chosen interior disk may depend on that fixed choice.
+* In (9) the energy of $`F_m`$ costs $`O(d^m)`$ against a potential of size $`O(d^{-m-p+k})`$. This works even for logarithmic or slower growth of $`p`$. The limiting fiber measure has no atoms, including at the critical values of the fixed block.
+* The coefficient $`1-1/d`$ uses two growing times. It would be false in general with the earlier time fixed. For $`z^d+t`$ at time one the generic local degree of the preceding entry is $`d`$. For fixed period, the finite set in (1) is counted with the order of the single-variable equation. The infinity root in polynomial coordinates contributes nothing.
+* A transverse slice at a smooth generic point preserves the equation order. Shorter periods are first bounded in reduced counts. Only after proving tightness of weights or near-total simplicity do we discard such points with their original weights.
+* The integer polynomial checks use monic factors. Any common characteristic-zero factor of a retained polynomial and an excluded equation, or its own derivative, would leave a positive-degree monic factor modulo the specified prime by Gauss' lemma. The complete integer divisions also verify that no admissible factor was lost.
+
 ## Contributor
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver

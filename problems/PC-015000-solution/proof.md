@@ -10,6 +10,8 @@ The divisors have equation multiplicities. In particular no restriction on the g
 
 We use [Dujardin–Favre](https://arxiv.org/abs/math/0601612), especially Theorem 4, Proposition 2.4, and the local part of the proof of Theorem 4.2, and [Bianchi–He](https://arxiv.org/abs/2612.35111), Theorem 1.2. The replacement for the global maximum-principle step is the [boundary lemma, with proof](boundary.md). It uses the latter preprint's almost-everywhere derivative and orbit results on arbitrary holomorphic parameter disks.
 
+A [second proof and exact portrait results](islands.md) use inverse islands. That proof is independent of the boundary lemma and of Bianchi–He.
+
 ## 1. Local reductions
 
 Write $`m=m(n)`$ and use chordal distance $`[z,w]`$. First take $`e=0`$. Set

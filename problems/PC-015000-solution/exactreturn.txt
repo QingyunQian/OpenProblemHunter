@@ -1,0 +1,21 @@
+d,m,p (2, 0, 12) exact roots 2010 total degree 2048
+d,m,p (2, 1, 11) exact roots 0 total degree 2048
+d,m,p (2, 6, 6) exact roots 864 total degree 2048
+d,m,p (2, 11, 1) exact roots 1023 total degree 2048
+d 2 cases 78 distinct exact portrait roots 19733
+d,m,p (3, 0, 8) exact roots 2160 total degree 2187
+d,m,p (3, 1, 7) exact roots 0 total degree 2187
+d,m,p (3, 4, 4) exact roots 1296 total degree 2187
+d,m,p (3, 7, 1) exact roots 1456 total degree 2187
+d 3 cases 36 distinct exact portrait roots 13939
+d,m,p (4, 0, 6) exact roots 1005 total degree 1024
+d,m,p (4, 1, 5) exact roots 0 total degree 1024
+d,m,p (4, 3, 3) exact roots 720 total degree 1024
+d,m,p (4, 5, 1) exact roots 765 total degree 1024
+d 4 cases 21 distinct exact portrait roots 4714
+d,m,p (5, 0, 5) exact roots 624 total degree 625
+d,m,p (5, 1, 4) exact roots 0 total degree 625
+d,m,p (5, 2, 3) exact roots 480 total degree 625
+d,m,p (5, 4, 1) exact roots 496 total degree 625
+d 5 cases 15 distinct exact portrait roots 2325
+Checked 150 portrait equations over Z with gcd witnesses mod 1000000007
