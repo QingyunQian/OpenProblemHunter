@@ -1,0 +1,5 @@
+C_15 nonidentity weight <=2 tested 990 distance 3
+coherent birth exact branch comparisons 1344 wrong-order failures 336
+occupied-interval schedule checks 8136
+matching cycles 2..1024 and selective H identity passed
+PASS
