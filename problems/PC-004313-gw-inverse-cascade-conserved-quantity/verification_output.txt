@@ -1,0 +1,114 @@
+==============================================================================
+MODULE 1: EXACT RESONANT-MANIFOLD CONSERVATION & RIGIDITY AUDIT (E, Z, N)
+==============================================================================
+  [1<->2] 10,000 random triads: max|dZ - 3*w1*w2*w3|/(3*w1*w2*w3) = 5.13e-15, min(dZ) = 1.4198e-02 > 0
+          w+w -> 2w: dE=0, dN=-1, dZ/Z_in = +3.0000 (+300% enstrophy created)
+          2w -> w+w: dE=0, dN=+1, dZ/Z_in = -0.7500 (-75% enstrophy destroyed)
+  [1<->3] 10,000 random quartets: max rel err vs 3(w1+w2)(w2+w3)(w3+w1) = 1.94e-15, dN=-2 != 0
+          w+w+w -> 3w: dE=0, dN=-2, dZ/Z_in = +8.0000 (+800% enstrophy created)
+  [2<->2] 9955 non-trivial quartets: dE=0, dN=0, max rel err vs 3s(w1w2-w3w4) = 7.23e-13
+          Symmetric 2w0 -> (w0-d)+(w0+d): dZ / (d^2 * Delta) = 3.000000000000 (exact=3.0 > 1 -> FLIPS bias to DIRECT!)
+  [PASS] Module 1 verified: Z is never conserved on any nontrivial resonant manifold; N fails for 1<->2 and 1<->3.
+
+==============================================================================
+MODULE 2: EXACT 3+1D VACUUM-GR NONLINEAR WEYL-BIANCHI BULK SOURCE
+==============================================================================
+  Configuration                 |      S_E      |      S_B      | (S_E+S_B)/(Q_E+Q_B) |  I_vort  | -<sig^2> (focus)
+  Collinear (theta = 0.0 deg)   |  -2.08167e-16 |  +1.06685e-16 |        -3.40864e-18 | +0.0e+00 | -3.9252
+  Acute (theta = 36.9 deg)      |  -6.88522e+01 |  -1.46178e+00 |        -6.39828e-02 | -1.5e-17 | -20.6341
+  Orthogonal (theta = 90.0 deg) |  -2.01671e-01 |  -1.82134e-01 |        -1.59101e-01 | +2.0e-19 | -0.7512
+  Obtuse (theta = 126.9 deg)    |  +2.61507e+02 |  +2.74273e+01 |        +1.19464e+00 | -9.6e-18 | -14.0495
+  [PASS] Module 2 verified: Vorticity & collinear shear vanish identically; non-collinear gravitational vortex-stretching is O(1) and sign-indefinite.
+
+==============================================================================
+MODULE 3: EXACT WIGNER-3J / CLEBSCH-GORDAN AUDIT OF arXiv:2512.08872 (m=0)
+==============================================================================
+  Exact eikonal arcsine limits (m=0): <L>/(2l) -> 2/pi = 0.636620, std(L)/(2l) -> 0.307758
+  l1=l2 |   sum(P)   | <L>/(2l) | std(L)/(2l) | P(L=2l) | C_{l,l,l}*sqrt(l)
+     6  | 1.00000000 | 0.645757 |    0.335438 | 0.31573 |   0.280483
+    20  | 1.00000000 | 0.639765 |    0.315763 | 0.17675 |   0.289532
+    50  | 1.00000000 | 0.637935 |    0.310901 | 0.11242 |   0.291787
+   100  | 1.00000000 | 0.637289 |    0.309316 | 0.07964 |   0.292528
+   200  | 1.00000000 | 0.636957 |    0.308533 | 0.05637 |   0.292897
+
+  Exact Clebsch-Gordan probability table for Ma et al. driver l1 = l2 = 6 (m=0):
+    L =  0: P(L | 6, 6; m=0) = 0.076923
+    L =  2: P(L | 6, 6; m=0) = 0.097902
+    L =  4: P(L | 6, 6; m=0) = 0.103661
+    L =  6: P(L | 6, 6; m=0) = 0.112581
+    L =  8: P(L | 6, 6; m=0) = 0.128819
+    L = 10: P(L | 6, 6; m=0) = 0.164387
+    L = 12: P(L | 6, 6; m=0) = 0.315727
+  [PASS] Module 3 verified: Scalar sum(l) is NOT conserved (variance O(l^2), P(L=2l) -> 0); C_{l,l,l} ~ l^(-1/2).
+
+==============================================================================
+MODULE 4: EXACT SCHWARZSCHILD ZERILLI SCATTERING, STRONG-FIELD WEIGHTS & OVERLAPS
+==============================================================================
+  l=2: |T_l| at wM=(0.4, 0.5, 0.6, 1.0, 1.5) = [ 8.306e-01,  9.922e-01,  9.997e-01,  1.000e+00,  1.000e+00]
+  l=4: |T_l| at wM=(0.4, 0.5, 0.6, 1.0, 1.5) = [ 4.655e-04,  3.724e-03,  2.512e-02,  9.989e-01,  1.000e+00]
+  l=6: |T_l| at wM=(0.4, 0.5, 0.6, 1.0, 1.5) = [ 1.098e-07,  1.338e-06,  1.266e-05,  2.690e-02,  9.999e-01]
+  l=8: |T_l| at wM=(0.4, 0.5, 0.6, 1.0, 1.5) = [ 1.634e-11,  3.062e-10,  4.101e-09,  2.250e-05,  1.672e-01]
+
+  Key Schwarzschild barrier ratios at wM_i = 0.5:
+    |T_6(2w)| / |T_6(w)| = 2.0105e+04  (Ma et al. SM quotes 2e4 -> 0.5% agreement!)
+    |T_2(w)|  / |T_6(w)| = 7.4152e+05  (|T_2|^2 = 0.9845 -> 98.5% absorbed!)
+    |T_4(w)|  / |T_6(w)| = 2.7834e+03
+    |T_8(w)|  / |T_6(w)| = 2.2883e-04  (|T_2|/|T_8| = 3.240e+09)
+
+  Accretion barrier-crossing thresholds M_crit(l, nw) = (w_QNM^{(l)} M) / (n * w):
+    wM_i=0.4: dM ratios (l4w, l6w)/(l6,2w) = (1.99, 3.94) vs Ma et al. (1.94, 3.70)
+    wM_i=0.5: dM ratios (l4w, l6w)/(l6,2w) = (2.92, 6.72) vs Ma et al. (2.98, 6.47)
+    wM_i=0.6: dM ratio (l6w)/(l4w) = 2.93 vs Ma et al. 2.83
+  Exact (l=6, 2w) barrier slope d ln|T_6|/dOmega = 16.880 -> raw gamma(5e-4)=1.519e-03, with M^-p dilution=8.647e-04 M_i^-1 (Ma et al. ~6.5e-4)
+
+  Strong-field vs radiation-zone spectral ratio c_l(w) = Z_B / (w^2 W) at wM = 0.5:
+    l=2: radiation zone c_l = 0.99559 (l-independent ~1.00), near-barrier c_l = 0.61789
+    l=4: radiation zone c_l = 1.01144 (l-independent ~1.00), near-barrier c_l = 0.13672
+    l=6: radiation zone c_l = 1.01119 (l-independent ~1.00), near-barrier c_l = 0.33514
+
+  Minkowski centrifugal-barrier asymmetry for l0=6 pump (w=0.5):
+    l= 2: C4=0.07584, |I_rad(I+)|=9.5372e-03, |u_l(r=2)|=6.2035e-02, r_turn= 4.90
+    l= 4: C4=0.11723, |I_rad(I+)|=3.3045e-03, |u_l(r=2)|=1.0110e-03, r_turn= 8.94
+    l= 6: C4=0.21858, |I_rad(I+)|=9.2763e-02, |u_l(r=2)|=7.1569e-06, r_turn=12.96
+    l= 8: C4=0.12540, |I_rad(I+)|=9.5131e-03, |u_l(r=2)|=2.8265e-08, r_turn=16.97
+    l=10: C4=0.09605, |I_rad(I+)|=2.3649e-03, |u_l(r=2)|=7.1166e-11, r_turn=20.98
+    l=12: C4=0.07937, |I_rad(I+)|=1.9365e-03, |u_l(r=2)|=1.2417e-13, r_turn=24.98
+  [PASS] Module 4 verified: Exact barrier ratios, peak-time scaling, radiation-zone l-degeneracy, and centrifugal filtering confirmed.
+
+==============================================================================
+MODULE 5: 1+1D MULTI-MULTIPOLE NONLINEAR DRIVEN SCHWARZSCHILD ZERILLI PDE
+==============================================================================
+  [4 l=2 PDE runs completed in 19.5s] Dynamic M: 1.000 -> 3.262
+  (l=6, 3w) [M_crit=0.808]: DynM t_pk=207.8 (M=1.102, gain= 1.06x) | FrozenM max/min=1.002 | w=1.5 t_pk=230.1
+  (l=6, 2w) [M_crit=1.212]: DynM t_pk=252.4 (M=1.223, gain= 2.17x) | FrozenM max/min=1.201 | w=1.5 t_pk=245.8
+  (l=4, 1w) [M_crit=1.618]: DynM t_pk=521.2 (M=1.960, gain= 2.07x) | FrozenM max/min=1.167 | w=1.5 t_pk=220.9
+  (l=6, 1w) [M_crit=2.424]: DynM t_pk=939.5 (M=3.093, gain= 6.80x) | FrozenM max/min=1.008 | w=1.5 t_pk=226.8
+  Amplitude scaling (A=0.06 vs 0.045): Mdot ratio=1.778 (exact A^2=1.778), (l=4,w) peak amp ratio=2.108 (3rd-order A^3=2.370)
+
+  [2 l=6 PDE runs completed in 10.0s] BH M_final = 1.00000000 (negligible accretion)
+    l=2: BH_H(w)=5.969e-07, BH_H(2w)=2.150e-07 | BH_ext(w)=6.957e-07 | Flat_r2(w)=3.976e-09, Flat_ext(w)=1.020e-07
+    l=4: BH_H(w)=4.282e-09, BH_H(2w)=1.771e-07 | BH_ext(w)=7.946e-07 | Flat_r2(w)=1.299e-10, Flat_ext(w)=2.370e-08
+    l=6: BH_H(w)=3.790e-08, BH_H(2w)=5.610e-09 | BH_ext(w)=5.297e-02 | Flat_r2(w)=2.745e-07, Flat_ext(w)=1.183e-03
+    l=8: BH_H(w)=3.408e-14, BH_H(2w)=1.047e-11 | BH_ext(w)=7.630e-07 | Flat_r2(w)=8.266e-15, Flat_ext(w)=9.586e-08
+
+  Open-system bulk (E, Z) flux & nonlinear-source budget (violation of C2 & C3):
+    [l=2 BH (w=0.5)]: <E>=2.765e-02, |F_H^E|=4.141e-04, |F_O^E|=4.573e-04 (tau_E_flux= 31.7M) | <Z>=6.493e-03, |F_H^Z|=1.046e-04, |F_O^Z|=9.736e-05 (tau_Z_flux= 32.1M), <|S_NL^Z|>=1.900e-08
+    [l=6 BH (w=0.5)]: <E>=3.446e-02, |F_H^E|=2.158e-13, |F_O^E|=4.850e-04 (tau_E_flux= 71.0M) | <Z>=6.581e-03, |F_H^Z|=6.957e-14, |F_O^Z|=1.182e-04 (tau_Z_flux= 55.7M), <|S_NL^Z|>=1.150e-07
+  [PASS] Module 5 verified: Driven PDE reproduces descending 3w->2w->w & l=6->4->2 transfers, frozen-M & w=1.5 controls, and open-system flux dominance.
+
+==============================================================================
+MODULE 6: ZERO-FLUX CLOSED-BOX CONSERVATIVE BENCHMARKS (3-WAVE vs 4-WAVE vs 2D EULER)
+==============================================================================
+  [6A 3-wave ladder] max|dH|/H0=3.59e-08 | max|dN|/N0=0.4404 (VIOLATED!) | max|dZ|/Z0=8.0076 (VIOLATED!)
+      Isolated triad (1+2<->3): dN/(-dn3)=0.9999999797, dZ/(3*w1*w2*w3*dn3)=1.0000000052
+  [6B 4-wave Boltzmann w0=5] |dE|/E0=1.55e-16, |dN|/N0=2.00e-16 (CONSERVED!) | dZ/Z0=+0.6822 (VIOLATED!)
+      Energy: dE_low=+2.0995, dE_high=+5.6583 (dE_high/dE_low=2.695 > 1: DIRECT ENERGY!)
+      Action: dN_low=+0.8512, dN_high=+0.7003 (dN_low/dN_high=1.215 > 1: INVERSE ACTION!)
+  [6C 2D Euler Control] |dE|/E0=9.68e-09, |dZ|/Z0=2.99e-08 (BOTH CONSERVED!)
+      Energy:    dE_low=+0.6038, dE_high=+0.2541 (dE_low/dE_high=2.376 > 1: INVERSE ENERGY!)
+      Enstrophy: dZ_low=+5.3053, dZ_high=+18.2697 (dZ_high/dZ_low=3.444 > 1: DIRECT ENSTROPHY!)
+  [PASS] Module 6 verified: Exact contrast between 3-wave (neither Z nor N), 4-wave (N conserved, direct E), and 2D Euler (Z conserved, inverse E).
+
+==============================================================================
+ALL 6 VERIFICATION MODULES + ASSERTION GATES PASSED (runtime: 46.06s)
+==============================================================================
