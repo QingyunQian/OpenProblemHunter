@@ -1,0 +1,4 @@
+Chebyshev coefficients checked: 18721
+Two-query subsets checked: 65536 actual degree: 12 bound: 12
+Interpolation degrees checked: 80
+Rational bounds on constants passed.
