@@ -1,4 +1,6 @@
-# A 32 ps heralded cat at 0.020 meV total cavity loss and a higher-Q 45 ps control
+# Heralded cat preparation in a damped two-mode model with separate monitoring and readout losses
+
+Partial solution in the driven, damped two-mode model. The model predicts the conditional intracavity state and the parity after extraction. I withdraw the claim of a complete device-level solution. The couplings, drive, thermal occupations, net shifts, collection and readout transmissions below are assumed inputs. No material or cavity is shown to realize them simultaneously.
 
 Use total photon number decay k/ℏ, with k = 2γ = 0.020 meV for the two-sided case in Eq. (5) and Q = 1.20/0.020 = 60. An alternative cavity designed for the Fig. 3 caption value Q = 120 has k = 0.010 meV total, hence 0.005 meV per side for symmetric escape. Keep the same collection fraction of all jumps across both ports. The 32 ps pass at Q = 60 has a small margin within the resonant model.
 
@@ -6,7 +8,7 @@ Use total photon number decay k/ℏ, with k = 2γ = 0.020 meV for the two-sided 
 
 ## Operating point and observables
 
-Take the conventional two-photon regime of [Talkington, Kass and Claassen](https://arxiv.org/abs/2604.15417), using the lower mixed pole of Fig. 3. Energies including widths below are in meV. Tune the cavity to 1.20, half the 2.40 pole. Drive **the material coordinate** resonantly at 2.40 with phase fixed by two coherent Raman tones separated by this frequency. For the Q = 120 control the required rotating-frame force is $-0.0675(b^\dagger+b)$. Here $b$ is the lower normal mode. The force is a specification at this mode, not an estimate of the incident fluence. Start in vacuum, pulse for 45 ps, veto trials with a detected leaking photon during the pulse. The output of interest is the intracavity field at the end. Use independent repeated trials for displaced parity, with the local oscillator phase referenced to the pump.
+Take the conventional two-photon regime of [Talkington, Kass and Claassen](https://arxiv.org/abs/2604.15417), using the lower mixed pole of Fig. 3. Energies including widths below are in meV. Tune the cavity to 1.20, half the 2.40 pole. Drive **the material coordinate** resonantly at 2.40 with phase fixed by two coherent Raman tones separated by this frequency. For the Q = 120 control the required rotating-frame force is $-0.0675(b^\dagger+b)$. Here $b$ is the lower normal mode. The effective mode force is specified independently of incident fluence. Start in vacuum, pulse for 45 ps, veto trials with a detected leaking photon during the pulse. The output of interest is the intracavity field at the end. Use independent repeated trials for displaced parity, with the local oscillator phase referenced to the pump.
 
 My test for useful heralded preparation is $\alpha=1.5$ (component overlap 0.0111), even-cat population above 0.8, acceptance above 0.25 and a negative displaced parity. The Q = 120 control result is **0.84484, 0.51028 and −0.09089**, respectively, including 20% loss in the parity readout. The last number is for the transmitted state. It is −0.3184 before readout loss. In any incoherent mixture of the two coherent states the expectation is positive, including after loss. For the fidelity test the incoherent benchmark before readout is $(1+e^{-2\alpha^2})/2$.
 
@@ -45,4 +47,42 @@ The first and third cases fail the population threshold despite a negative fring
 
 With $h$ doubled the ideal-readout 45 ps fidelity is still 0.817, with $K=0.002,\delta=-0.008$ it is 0.833. Halving $g$ at the same $\alpha$ and scaling the force with it fails at every sampled time through 60 ps. Halving $k$ lifts the 45 ps fidelity to 0.885.
 
-This gives a feasibility window **in the damped two-mode theory**. It requires a sufficiently coherent Raman force, an effectively cold material bath and efficient time-gated photon collection separated from the pump. The 85% monitor efficiency is a design requirement in the example, not a reported THz detector performance. The calculation establishes neither a pump damage threshold nor routine single-photon parity detection in NbSe₂. It avoids extrapolating a bare-mode jump equation to ultrastrong coupling.
+This gives a feasibility window **in the damped two-mode theory**. It requires a sufficiently coherent Raman force, an effectively cold material bath and efficient time-gated photon collection separated from the pump. The 85% monitor efficiency is a design requirement in this example. A pump damage threshold and single-photon parity detection in NbSe₂ remain unverified. It avoids extrapolating a bare-mode jump equation to ultrastrong coupling.
+
+
+## Port accounting and scope of the calculation
+
+The quantities $\eta$ and $u$ describe **successive** stages. During the pulse we reject a run on a click. After it, the idealized drive and exchange are switched off, and the retained mode is released into a matched temporal mode for parity measurement. The model assumes instantaneous switching, vacuum in the readout loss ports and no additional waiting loss. There is no double use of a propagating photon. The survival probability is computed dynamically, and the subsequent readout loss acts only on the normalized survivor.
+
+Write $k=k_1+k_2+k_{\rm int}$. A symmetric illustrative budget has $k_1/k=k_2/k=0.48$ and $k_{\rm int}/k=0.04$. Each monitored port has transmission 0.95 and counter quantum efficiency 0.94. A separate release path couples both ports with transmission 0.95 and an effective parity-chain pure-loss transmission of 0.90. The cavity couples to the bright superposition of outputs. For two vacuum output channels proportional to the same annihilator $a$, the normalized bright combination is weighted by $\sqrt{k_i}$, and the orthogonal dark combination carries no cavity signal. Assume mode and phase matching. The effective probabilities are
+$$
+\eta=\sum_{i=1}^2 (k_i/k)(0.95)(0.94)=0.85728,\qquad
+u_{\rm out}=\sum_{i=1}^2(k_i/k)(0.95)(0.90)=0.8208 .
+$$
+Here $u=u_{\rm out}$. Meeting 0.85 and 0.80 at the assumed escape fraction alone would require downstream products at least $0.85/0.96$ and $0.80/0.96$. The numbers specify requirements for a hypothetical system. We have no evidence of a device achieving this budget at the relevant frequencies. Finite switch delay, dark counts, mode mismatch and extra emission during transfer would require additional modeling.
+
+### Quantitative tests of the assumptions
+
+[Supplementary program](loss_budget.py) and [captured output](loss_budget.txt). These tests use DOP853 with tighter tolerances, the infinite even-cat normalization and exact Fock matrix elements of the displacement within the retained block. For displacement $ib$ with $b=\pi/(2\alpha\sqrt{u})$ the element of $D(ib)$ is
+$$
+e^{-b^2/2}\sqrt{\frac{l!}{(l+d)!}}(ib)^d L_l^{(d)}(b^2),\qquad
+l=\min(j,k),\quad d=|j-k|.
+$$
+Multiplication of column $k$ by $(-1)^k$ gives the displaced parity. This avoids exponentiating a sharply truncated displacement generator. A finite upper cutoff on the state still remains. With the earlier $(0.85,0.80)$ assumptions the new evaluation gives $(0.4729498,0.8021848,-0.0309577)$ at dimensions 20 and 9, agreeing with the earlier table to its displayed precision.
+
+For a nonzero effective material occupation $\bar n_b$ we replace $h\mathcal D[b]$ by $h(1+\bar n_b)\mathcal D[b]+h\bar n_b\mathcal D[b^\dagger]$. The initial state remains vacuum. A force multiplier $s$ replaces only the drive term by $-sg\alpha^2(b+b^\dagger)$. The target stays at $\alpha=1.5$. The two shifts are parameters of the **net** Hamiltonian during the pulse. All entries below use dimensions 20 and 9 and the illustrative budget, except where explicitly varied.
+
+|Pulse and change|Success|Intracavity cat population|Readout parity|
+|---|---:|---:|---:|
+|32 ps, two ports|0.47058|0.80547|−0.04202|
+|32 ps, monitor just one port|0.65826|0.65752|−0.00825|
+|32 ps, release into just one collected port|0.47058|0.80547|+0.04301|
+|32 ps, $\bar n_b=0.01$|0.46973|0.80154|−0.04139|
+|32 ps, $K=0.002,\ \delta=-0.008$ meV|0.47323|0.79872|−0.03806|
+|32 ps, $s=0.95$|0.50478|0.81418|−0.04260|
+|45 ps, higher Q|0.50767|0.84855|−0.10735|
+|45 ps, higher Q with all three perturbations|0.54056|0.83705|−0.09805|
+
+The 45 ps combined test uses $k=0.010$, $g=0.030$, $h=0.105$ meV with $s=0.95$, $\bar n_b=0.01$ and both shifts as above. At dimensions 22 and 10 the combined population is 0.8370547 and the two-port 32 ps baseline is 0.8054943. This is a cutoff comparison, without a rigorous infinite-dimensional error bound. The individual points give no guarantee over an entire uncertainty region.
+
+The effective lower-pole coupling and force are specifications. Translating them to a material would require mode overlap, pump-to-force transduction, a heating and relaxation model, and calibration of net drive-dependent shifts. The assumed bath occupation is a sensitivity parameter. We have not derived it from deposited energy. Neither pulse establishes experimental feasibility.
