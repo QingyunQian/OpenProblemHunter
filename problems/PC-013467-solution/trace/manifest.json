@@ -8,13 +8,13 @@
   "kind": "session",
   "complete": false,
   "started": "2026-12-27T16:26:06Z",
-  "ended": "2026-12-27T18:15:27Z",
+  "ended": "2026-12-28T07:48:31Z",
   "omitted": [
     "Partial record of the problem-specific research in a shared session. These records were saved with the work. They include research operations, results, and drafts. Routine workspace operations, private context, unrelated work and conversation are excluded.",
     "Search results are represented by links or short descriptions. Third-party texts, long duplicate output and progress polling are omitted. The first time is the first retained event."
   ],
   "removed": {},
   "unreadable_lines": 0,
-  "events_with_time": 25,
-  "events": 25
+  "events_with_time": 44,
+  "events": 44
 }

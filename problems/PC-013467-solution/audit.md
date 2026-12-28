@@ -12,6 +12,14 @@
 
 **Dependencies.** The removal of the determinant restriction in the density step uses the companion proof linked in the paper. The construction of high-dimensional slices uses quadratic unfolding and expanding subsets, with no implication from positive measure to interior.
 
+## Directions and restricted families
+
+* The two statements about dimension two concern bifurcations of families on the lines. In general a tangential slice of the ambient bifurcation set can contain parameters that are stable in the restricted family.
+* A repeated root approached by simple roots can coexist with a persisting multiple factor. Section 1 of the supplement replaces the stable branch by a disjoint returning disk. The discriminant argument uses nonzero holomorphic graph offsets on a product of disks for the entire homotopy. The logarithmic derivative estimate holds away from the outer boundary of the larger disk.
+* The Cauchy estimate is for the Taylor germs of the saddle coordinates and for their contracting multiplier and reciprocal expanding multiplier after separate disk automorphisms. A bound on the original multipliers alone would not control their distance from the unit circle uniformly in the period.
+* For the determinant circle, a fixed multiplier test is imposed before the projection to directions. At a unit multiplier that is a multiple root in the multiplier variable, the dimension estimate uses a first nonzero derivative in the **fiber** variables. Each countable test discards directions of dimension at most $`2m-3`$. The final line argument uses isolated exceptions period by period.
+* Inversion keeps the same saddle stability locus. The claim at a conservative parameter uses the submersive determinant of a full component. The proof does not assume this fact for restricted families.
+
 ## Contributor
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver

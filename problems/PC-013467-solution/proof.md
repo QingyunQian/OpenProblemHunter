@@ -4,6 +4,8 @@
 
 The proof uses the continuation theorem for [PC-13466](https://github.com/QingyunQian/OpenProblemHunter/tree/4feb4f5ea951084fee13cd5caedf5c3f9abb9770/problems/PC-013466-solution) and gives a direct dimension argument. It does not require a theorem on open sets of persistent instability. After reduction to a quadratic homoclinic unfolding, we transfer large expanding sets of quadratic polynomials to parameters with limiting tangencies. The transverse size estimate comes from Harnack's inequality on the differences of vertical graphs.
 
+The [line theorem](slices.md) strengthens the statement to the restricted bifurcation locus on almost every line through each given point. It also treats arbitrary strictly dissipative families.
+
 ## 1. Reduction, including the conservative hypersurface
 
 Write $`J`$ for the Jacobian of one application of the map. Near any point of the bifurcation locus there are parameters with a unit-modulus periodic multiplier. Indeed on a ball without such multipliers all periodic points for each fixed iterate are simple and have constant type under continuation. There is no loss at infinity since the cyclic recurrence equations are finite over coefficients locally, with constant count $`d^n`$ for iterate $`n`$ including multiplicity [FM]. Thus all saddles persist.
