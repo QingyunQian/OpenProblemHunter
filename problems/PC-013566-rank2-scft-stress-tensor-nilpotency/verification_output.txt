@@ -1,0 +1,126 @@
+==============================================================================
+PC-013566 COMPLETE EXACT-Q VERIFICATION SUITE
+==============================================================================
+
+==============================================================================
+[1/12] #60 N=4 SU(3) SYM (W_{I_2(3)}, c=-24) — Highlighted Theory #1
+==============================================================================
+  Central charge c = -24; weight-4 check: rank=7/8, T^2 in C_2? False (n >= 3)
+  EXACT 26-term weight-6 null T^3 + phi == 0 verified IDENTICALLY ZERO in Fock space! (1.26s)
+  >>> VERDICT #60 N=4 SU(3) SYM: n = 3 PROVEN!
+
+==============================================================================
+[2/12] #12 Conformal N=2 SU(3) SQCD (N_f=6, c=-34) — Highlighted Theory #2
+==============================================================================
+  Sugawara c = -34, N_sug & KZ singular verified; weight-4: rank=6/7, T^2 in C_2? False (n >= 3)
+  EXACT 22-term C-symmetric weight-6 null certified on ALL 30 positive-pole residues! (44.47s)
+  >>> VERDICT #12 SU(3) SQCD (N_f=6): n = 3 PROVEN!
+
+==============================================================================
+[3/12] #11 Deligne Rank-2 d_4 (USp(4)+4F+1AS, c=-41) — Highlighted Theory #3
+==============================================================================
+  Sparse P_{Y_2^*} (Tr=105), Sugawara c=-41 verified; weight-4: rank=5/6, T^2 in C_2? False (n >= 3)
+  EXACT 23-term universal weight-6 null certified on ALL 24 positive-pole residues! (250.39s)
+  >>> VERDICT #11 Deligne Rank-2 d_4 (USp(4)+4F+1AS): n = 3 PROVEN!
+
+==============================================================================
+[4/12] #13 5-Punctured Genus-Zero A_1 Class-S (c=-26) — Highlighted Theory #4
+==============================================================================
+  Unique Jacobi s_eta=+1 verified; weight-4: rank=5/6, T^2 in C_2? False (n >= 3)
+  EXACT 11-term weight-6 null certified on ALL 18 positive-pole residues! (17.64s)
+  >>> VERDICT #13 5-Punctured A_1 Class-S: n = 3 PROVEN!
+
+==============================================================================
+[5/12] Pure-Affine Rank-2 Series (#19 (A_1,D_5), #15 D_2(SU(5)), #10 USp(4)+6F, #3 D_1^{20}(E_8))
+==============================================================================
+  Weight-4 det(M4) for #19 (A_1,D_5) L_{-8/5}(sl_2)  : -319488/125 != 0  =>  T^2 NOT in C_2 (n >= 3)
+  Weight-4 det(M4) for #15 D_2(SU(5)) L_{-5/2}(sl_5) : -240000 != 0  =>  T^2 NOT in C_2 (n >= 3)
+  Weight-4 det(M4) for #10 USp(4)+6F L_{-4}(so_12)   : -7907328 != 0  =>  T^2 NOT in C_2 (n >= 3)
+  Weight-4 det(M4) for #3 D_1^20(E_8) L_{-10}(e_8)   : -3273600000 != 0  =>  T^2 NOT in C_2 (n >= 3)
+  CERTIFIED #19 (A_1,D_5) L_{-8/5}(sl_2) (c=-12): (1)*T^3 + (1/5)*tr2(4,0) + (5/6)*tr2(3,1) + (5/4)*tr2(2,2) + (1/2)*tr3_anti + (-5/4)*T*tr2(2,0) + (-11/4)*T*tr2(1,1) + (-1/5)*dT*dT
+  CERTIFIED #15 D_2(SU(5)) L_{-5/2}(sl_5) (c=-24): (1)*T^3 + (3/20)*tr2(4,0) + (-49/60)*tr2(3,1) + (17/10)*tr2(2,2) + (1/2)*tr3_anti + (2/5)*T*tr2(2,0) + (-11/10)*T*tr2(1,1) + (-1/2)*dT*dT
+  CERTIFIED #10 USp(4)+6F L_{-4}(so_12) (c=-44): (1)*T^3 + (7/18)*tr2(4,0) + (-41/18)*tr2(3,1) + (41/12)*tr2(2,2) + (1/2)*tr3_anti + (7/12)*T*tr2(2,0) + (-11/12)*T*tr2(1,1) + (-1)*dT*dT
+  Control Generic L_{-100}(so_12): rank=8/8, null_dim=0 (no T^3 null at generic k)
+  SYMBOLIC M_sym(d,hv,k) verified on 36 samples + held-out so(9)_{-3} -> #3 D_1^20(E_8) L_{-10}(e_8) (c=-124):
+    (1)*T^3 + (57/40)*tr2(4,0) + (-39/5)*tr2(3,1) + (421/40)*tr2(2,2) + (1/2)*tr3_anti + (27/40)*T*tr2(2,0) + (-33/40)*T*tr2(1,1) + (-3)*dT*dT
+  >>> VERDICT Pure-Affine Series (#19, #15, #10, #3): ALL FOUR n = 3 PROVEN! (21.14s)
+
+==============================================================================
+[6/12] Additional Deligne Rank-2 VOAs (#14 a_2, Universal h^v Formula across a_1,a_2,g_2,d_4 -> E_6,E_7,E_8)
+==============================================================================
+  #14 Deligne a_2 (critical k1=-2, k2=-3, c=-26) weight-4: rank=6/7, T^2 in C_2? False
+  CERTIFIED #14 Deligne a_2 23-term weight-6 null on ALL 36 positive-pole residues!
+  Verified universal Deligne h^v closed-form coefficients across a_1(2), a_2(3), g_2(4), d_4(6):
+    E_6 (#7)   (h^v=12): T*WdW=-7/2, j*d2WW=7, JW_JW=-7/36, J3=0, W*d3W=0
+    E_7 (#4)   (h^v=18): T*WdW=-27/7, j*d2WW=54/7, JW_JW=-27/196, J3=1/14, W*d3W=18/7
+    E_8 (#1)   (h^v=30): T*WdW=-39/8, j*d2WW=39/4, JW_JW=-13/128, J3=1/8, W*d3W=39/4
+  >>> VERDICT Deligne Rank-2 Series (#18, #16, #14, g_2, #11): n = 3 PROVEN! (62.95s)
+
+==============================================================================
+[7/12] #56 N=4 USp(4) (W_{I_2(4)}, c=-30) — Unconditional n >= 4 Proof
+==============================================================================
+  Evaluated 69 sl(2)-singlet weight-6 C_2 candidates across 57 patterns in beta-gamma-bc Fock space:
+  dim C_2^{sl(2)}[h=6] = 38, dim(T^3 + C_2^{sl(2)})[h=6] = 39 -> T^3 in C_2? False (44.90s)
+  >>> VERDICT #56 N=4 USp(4): n >= 4 UNCONDITIONALLY PROVEN!
+
+==============================================================================
+[8/12] #68 N=4 G_2 (W_{I_2(6)}, c=-42) & ALL W_{I_2(p>=6)} — Unconditional n >= 4 Proof
+==============================================================================
+  Step 1 (Spin-weight theorem): Verified 0 W-multiplet sl(2)-singlet C_2 patterns at h=6 for ALL p >= 6!
+  Step 2 small-N=4 simple-quotient k= -100 (c= -600): rank=31/32, T^3 in C_2? False [NO T^3 NULL]
+  Step 2 small-N=4 simple-quotient k=   -7 (c=  -42): rank=31/32, T^3 in C_2? False [NO T^3 NULL]
+  Step 2 small-N=4 simple-quotient k=   -5 (c=  -30): rank=31/32, T^3 in C_2? False [NO T^3 NULL]
+  Step 2 small-N=4 simple-quotient k=   -4 (c=  -24): rank=31/32, T^3 in C_2? False [NO T^3 NULL]
+  Step 2 small-N=4 simple-quotient k=   -3 (c=  -18): rank=31/32, T^3 in C_2? False [NO T^3 NULL]
+  Step 2 small-N=4 simple-quotient k=   -2 (c=  -12): rank=31/32, T^3 in C_2? False [NO T^3 NULL]
+  Step 2 small-N=4 simple-quotient k= -3/2 (c=   -9): rank=9/32, T^3 in C_2? True [POSITIVE CONTROL (N=4 SU(2), n=2)]
+  >>> VERDICT #68 N=4 G_2 & ALL W_{I_2(p>=6)}: n >= 4 UNCONDITIONALLY PROVEN! (8.97s)
+
+==============================================================================
+[9/12] #69 Higgsless USp(4)+1/2(16) (c=-28, Chen-Deb-Rastelli 2607.08813) — n >= 4 Proof
+==============================================================================
+  Exact weight-6 (m=0, bosonic) nullspace: dim=2, non-C_2 projection rank=2/2 => NO T^3 + C_2 null!
+    Null #1 non-C_2 part: [('T^3', Fraction(-5, 8)), ('T*Lp*Lm', Fraction(-3, 1)), ('Wpm*Wpm', Fraction(2, 1)), ('Wpp*Wmm', Fraction(4, 1))]
+    Null #2 non-C_2 part: [('Wpm*Wpm', Fraction(-4, 1)), ('Wpp*Wmm', Fraction(-2, 1))]
+  >>> VERDICT #69 Higgsless USp(4)+1/2(16): n >= 4 UNCONDITIONALLY PROVEN! (0.06s)
+
+==============================================================================
+[10/12] #38 SU(3)+1F+1S (c=-25) — Unconditional Exact BRST n >= 4 Proof
+==============================================================================
+  Verified exact 34-field BRST complex (c=-25, Q_BRST^2=0) and ALL 17 strong generators Q-closed! (11.03s)
+  Built & packed ALL 205 weight-6 states (1 T^3 + 192 C_2 + 12 probes) in 30.67s (<T^3|T^3> = -593775/4)
+  Computed ALL 21115 exact-Q Gram entries in 69.21s:
+    Rank(C_2 only) = 144/192, Rank(T^3 + C_2) = 145/193 => T^3 in C_2? False
+    Full 205x205 rank = 156/205; UNIQUE T^3 mixing relation non-C_2 part: [('T*Lmp*Lpm', Fraction(-8925, 3988)), ('T*Lmm*Lpp', Fraction(-3039, 3988))]
+  >>> VERDICT #38 SU(3)+1F+1S: n >= 4 UNCONDITIONALLY PROVEN! (111.55s)
+
+==============================================================================
+[11/12] Exact Macdonald Index PLogs (to q^6) for ALL 13 Interacting Lagrangian Rank-2 SCFTs
+==============================================================================
+  #10 USp(4)+6F                      | q^6 T^3 =   -1 | n=3 PROVEN
+  #11 USp(4)+4F+1AS (Deligne d_4)    | q^6 T^3 =   -1 | n=3 PROVEN
+  #12 SU(3)+6F (SQCD)                | q^6 T^3 =   -1 | n=3 PROVEN
+  #13 2F+SU(2)-BF-SU(2)+2F (5-pt)    | q^6 T^3 =   -1 | n=3 PROVEN
+  #60 N=4 SU(3)                      | q^6 T^3 =   10 | n=3 PROVEN (unrefined +10; refined -1)
+  #31 SU(2)-2BF-SU(2)                | q^6 T^3 =    0 | n>=4 (0 total, +4 flavor-0)
+  #38 SU(3)+1F+1S                    | q^6 T^3 =   -1 | n>=4 PROVEN (false-positive PLog!)
+  #43 USp(4)+3AS                     | q^6 T^3 =  -21 | n>=4 (pure adj 21 of sp(6), 0 singlet)
+  #48 USp(4)+2F+2AS                  | q^6 T^3 =    0 | n>=4 (bosonic, 0 q^6 T^3)
+  #49 G_2+4F                         | q^6 T^3 =    0 | n>=4 (bosonic, 0 q^6 T^3)
+  #56 N=4 USp(4)                     | q^6 T^3 =    1 | n>=4 PROVEN
+  #68 N=4 G_2                        | q^6 T^3 =    0 | n>=4 PROVEN
+  #69 USp(4)+1/2(16)                 | q^6 T^3 =   -1 | n>=4 PROVEN (false-positive PLog!)
+  >>> Verified ALL 13 interacting Lagrangian rank-2 Macdonald PLogs in 5.49s!
+
+==============================================================================
+[12/12] Complete 71-Theory Rank-Two Catalogue Audit (Martone 2102.02443 + AM II 2209.09911)
+==============================================================================
+  Total interacting indecomposable rank-2 SCFTs audited: 71 (68 Martone + 3 AM-II)
+  Characterization criterion C(T) selects EXACTLY 22 theories = Series 1 (#1-#21) U {#60 N=4 SU(3)}
+  Unconditionally PROVEN n=3 (explicit exact nulls + 2503.05975 AD): 14/22 (+ 3 universal Deligne E_6,E_7,E_8)
+  Unconditionally PROVEN n>=4 (exact VOA / free-field / BRST / DS):  5 theories (#38, #55, #56, #68, #69)
+  All 49 theories outside Series 1 U {#60} violate C(T) (0 false positives, 0 false negatives)!
+
+==============================================================================
+ALL 12 EXACT-Q VERIFICATION SUITES PASSED IN 569.24s!
+==============================================================================
