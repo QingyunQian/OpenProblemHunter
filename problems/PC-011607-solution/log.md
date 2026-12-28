@@ -4,6 +4,8 @@ The problem's search formulation makes two averages relevant. The verifier avera
 
 I checked the matching law, NO expansion and the quoted constant-bias query theorem against Natarajan and Nirkhe. I used the random access code entropy argument with a conditioning cost to handle adaptive descriptions via high moments. I then checked the exact-size coupling, the independent verification convention, and separately the optional same-draw test.
 
+I then removed size conditioning entirely using balanced blocks, and replaced the loop cuts by cuts in an alternating cycle. A quantitative bound on optimized search overlap uses an auxiliary swap test and the same conditional entropy and exchange estimates as for decision. I checked the covariance of the hidden vector on the mean-zero space of block constants and the exact address change rate for small connected joins.
+
 [Research records](trace/activity.jsonl) · [Scope and omissions](trace/manifest.json)
 
 ## Contributor

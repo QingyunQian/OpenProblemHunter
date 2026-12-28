@@ -4,6 +4,8 @@
 
 More precisely, we use a universal decision oracle on verifier descriptions with thresholds and inverse polynomial gap (the inverse gap can be bounded by a unary parameter). Off the promise any answer is permitted, consistently on repeated queries. Queries can be in superposition. The construction is existential within the expander-distinguishing promise, with a specified graph law below. It does not assert hardness for every distribution or for an oracle that answers decision about the particular graph drawn by the search circuit.
 
+A [second construction](balanced.md) gives the fresh-verification conclusion simultaneously for nonuniform circuits even with quantum advice. It uses the exchange estimates below on exact equal-size blocks.
+
 ## 1. Graphs
 
 Take arbitrarily large $`n`$ divisible by 10 and set

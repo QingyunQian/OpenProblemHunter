@@ -1,0 +1,2 @@
+Block covariance identities: 54
+Cycle joins with two components and exact rewiring rates: 1652
