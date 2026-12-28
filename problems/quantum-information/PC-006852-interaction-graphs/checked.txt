@@ -1,0 +1,8 @@
+one-site Fourier character checks 300
+orthogonal matrices on 1 copies 1
+orthogonal matrices on 2 copies 2
+orthogonal matrices on 3 copies 6
+orthogonal matrices on 4 copies 48
+cycle estimates 179638
+Pauli volumes through n = 512 by eights
+PASS
