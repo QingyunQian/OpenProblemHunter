@@ -5,3 +5,9 @@
 (3, 2, 7, '1/1000') U enclosure 1000000000000000000/5196154154586928651 145148517594074436260803/123570049492598561087000 triangular mass 108681240928917640223281/141364136619532753883528
 (2, 3, 9, '1/100') U enclosure 250000000000/500000309449 226/225 triangular mass 235135666897343843341/307040923355636320575
 PASS: primal/dual rational certificates, feasibility of enclosures
+Synthetic cut tests: 9
+Independent matrix checks: 15625
+Repeated and nearby root tests: 3
+Independent factored sign checks: 432
+Exact cutoff tests: 24
+Example (d=6, M=10) scales L,n,K,m: (2147, 128, 35389440, 151962255488)

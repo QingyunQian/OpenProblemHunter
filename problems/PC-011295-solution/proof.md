@@ -4,6 +4,8 @@
 
 The forward discretization is Rupert Li's. The new step here is a **uniform reverse bound for the finite optima**. It also answers the convergence question in the last section of [Li](https://arxiv.org/abs/2206.09876) in the regime of fine mesh and growing physical period.
 
+A [second proof by radial moments](radial.md) gives a uniform polynomial bit bound in dimension and inverse relative error. Its algorithm is independent of the lattice construction below.
+
 ## 1. Formula
 
 Choose positive integers $`R,m`$ with $`m\ge 2R`$, and write $`A=(\mathbb Z/m\mathbb Z)^d`$. Use the Euclidean norm of the shortest representative, denoted $`|x|_m`$. Fix a rational $`0<\tau\le1`$. For each residue $`j`$ take rational $`c_j=c_{-j}`$ within $`\tau/(2m^d)`$ of $`\cos(2\pi j/m)`$, with $`c_0=1`$. For definiteness one may take the nearest multiple of $`1/(2m^d\lceil1/\tau\rceil)`$, rounding ties down. The cosines are real algebraic, so this prescription is finite. The bounds work for **any** such approximations.
