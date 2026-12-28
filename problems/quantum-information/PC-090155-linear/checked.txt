@@ -1,0 +1,7 @@
+simplex n = 20, X and Z ranks 10 10
+sublist counts {'deleted K at second step': 15318, 'k positive': 11428, 'lists': 23156, 'retained E and K': 6955, 'retained K': 11212, 'retained K with k positive': 2760}
+periodic strip n = 164 k = 1, all heavy columns cleared
+periodic strip n = 396 k = 1, all heavy columns cleared
+admissible matching words through 15 rows 1922 max equal adjacencies observed 12
+weight-feasible binary recurrence windows {0: 1, 1: 6}
+PASS
