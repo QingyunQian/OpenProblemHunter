@@ -1,19 +1,21 @@
-# PC-9517 · A finite-size bias test for faceted Tolman fits at the surface of tension
+# PC-9517 · Shape relaxation in faceted Tolman fits and a two-sided axial-mean test
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-9517) · [Proof](proof.md) · [Work log](log.md) · [Research record](trace/README.md)
 
-In an exactly minimized triaxial model the quadratic coefficient is c+b²/(4G), including a positive line-induced part after converting to the radius of tension. I give a finite-window size test, a growing-facet correction and an explicit ten-percent failure test for an axial mean.
+**Partial result.** Matched tensions λ/γᵢ give c + b²/(4G). For independent nonnegative edge tensions the quadratic coefficient also contains −6 Σ(λᵢγᵢ − mean)²/(π²G³). It can be negative. The axial mean fails by underestimation as well as overestimation.
 
-At fixed planar tensions the same fit can be exact or miss by over ten percent. A radius pair of 12 and 24 misses the one-percent target in the example, while 16 and 32 passes. There is no universal size guarantee from the planar data alone.
+The calculation treats the specified shape family. Determining material-specific tensions and corner excesses requires additional data.
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9619#issuecomment-8111128617) suggested the variance correction and both axial thresholds.
 
 ## Reproduction
 
 Run `python3 verify.py` to reproduce the numerical table from the critical work itself. Compare with [the output](trace/check.txt).
 
-Partial result. This is a capillarity benchmark and a deterministic regression bound. No material-specific simulation or fit to atomistic data is claimed.
-
 ## Sources
 
 [Crystal nucleation barriers](https://arxiv.org/abs/1705.08216), [Tolman parameter](https://doi.org/10.3390/e21070670), and the Wulff intercept in the question.
+
+[Revision in response to review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9619#issuecomment-8111128617) · [Revised argument](proof.md)

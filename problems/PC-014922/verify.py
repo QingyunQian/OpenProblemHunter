@@ -46,22 +46,24 @@ run(16,7,delta=-.008,K=.002)
 # Repeat the main result with larger cutoffs. Judge the same interference
 # fringe through an independent pure loss channel of transmissivity u.
 from scipy.special import comb
-def readout(N,M,u,eta):
+def readout(N,M,u,eta,kappa=.010,g=.030,t=None):
+    if t is None:t=45 if eta else 30
+    print("ODE k,g,t",kappa,g,t)
     def big(d): return sp.eye(d)
     a=sp.kron(ann(N),big(M),format='csr')
     b=sp.kron(big(N),ann(M),format='csr')
-    V=.03*b.T@(a@a-2.25*big(N*M))
-    G=-1j*(V+V.T)-.005*a.T@a-.0525*b.T@b
+    V=g*b.T@(a@a-2.25*big(N*M))
+    G=-1j*(V+V.T)-kappa/2*a.T@a-.0525*b.T@b
     def apply(t,y):
         Y=y.reshape(N*M,N*M)
         z=G@Y+(G.conj()@Y.T).T
-        for op,rate in [(a,.01*(1-eta)),(b,.105)]:
+        for op,rate in [(a,kappa*(1-eta)),(b,.105)]:
             z+=rate*(op@(op@Y).T).T
         return z.ravel()
     from scipy.integrate import solve_ivp
     r=np.zeros((N*M)**2,complex)
     r[0]=1
-    out=solve_ivp(apply,(0,(45 if eta else 30)/.658212),r,method='DOP853',atol=1.e-11,rtol=1.e-8,t_eval=[(45 if eta else 30)/.658212])
+    out=solve_ivp(apply,(0,t/.658212),r,method='DOP853',atol=1.e-11,rtol=1.e-8,t_eval=[t/.658212])
     if not out.success: raise ArithmeticError
     R=np.trace(out.y[:,-1].reshape(N,M,N,M),axis1=1,axis2=3)
     P=R.trace().real
@@ -80,3 +82,6 @@ def readout(N,M,u,eta):
     print('ODE',N,M,'eta',eta,'u',u,'p,F,observed parity',*(f'{x.real:.6f}' for x in [P,cat@R@cat,np.trace(W@A)]))
 readout(20,9,.80,.85)
 readout(18,8,.80,0.)
+
+for g,t in [(.030,45),(.035,32),(.040,30)]:
+    for N,M in [(18,8),(20,9)]:readout(N,M,.8,.85,.020,g,t)

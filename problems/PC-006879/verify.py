@@ -92,6 +92,24 @@ def solve(h,save=False):
         def ratio(j):
             return (power(bx,j)+power(by,j))/power(bz,j)
         print("xi/b bridge pads whole",xi/2,*("%.6g"%ratio(j) for j in (mask&bridge,mask&~bridge,mask)))
+    # Spin diffusion. For nonzero xi integrate the 2D Green kernel
+    # K0(r/xi) over each source cell with a midpoint target.
+    from scipy.special import k0
+    from scipy.integrate import quad
+    for xi in [.5,1,2,4,8]:
+        rad=np.hypot(rx,ry)
+        W=k0(np.where(rad==0,h,rad)/xi)
+        # refine near-field cells by 8x8 midpoint quadrature
+        sel=(rad<=8*h)&(rad>0)
+        X,Y=rx[sel],ry[sel]
+        W[sel]=sum(k0(np.hypot(X+p*h,Y+q*h)/xi)
+               for p in (np.arange(8)-3.5)/8 for q in (np.arange(8)-3.5)/8)/64
+        W[0,0]=8*quad(lambda t:quad(lambda r:r*k0(r*h/xi),0,.5/np.cos(t))[0],0,np.pi/4)[0]
+        apply=conv(W)
+        def power(v,j):
+            w=v*j
+            return np.sum(w*apply(w))
+        print("diffusion xi/b bridge pads whole",xi/2,*("%.6g"%ratio(j) for j in (mask&bridge,mask&~bridge,mask)))
 if __name__=="__main__":
     solve(.5)
     solve(.25)

@@ -1,4 +1,6 @@
-# A necessary condition for finite AME moduli from conditional local rotations
+# Quantitative moduli near AME products
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9434#issuecomment-8108853786) suggested testing (6,6). The earlier [four-party theorem](https://arxiv.org/abs/2212.06737) for d ≥ 4 and [five-party result](https://arxiv.org/abs/2411.04096) for d ≥ 2 already give infinitude throughout our N = 4 and N = 5 ranges. For N ≥ 6 the [minimal-support result, Corollary 6](https://arxiv.org/abs/2003.13639) includes (6,4). The further statement here concerns dimension near every grouped product, including an example outside these three criteria.
 
 Consider labeled parties, with one local unitary on the **entire** physical site. For $N\ge4$, suppose AME states exist at $(N,r)$ and $(N,q)$ with $r,q\ge2$. Then $(N,rq)$ cannot answer PC-10483 affirmatively. In fact near **every** grouped product of such states the real local dimension of the quotient is at least
 \[
@@ -41,3 +43,14 @@ Now compose the parameterization with the group action near the identity. Its di
 For six qubits a seed is the wheel graph state with five rim vertices and one hub. To check the seed, take a cut with the hub and two rim vertices on one side. Up to dihedral symmetry the binary cross-adjacency rows with the hub first are $(111,001,100)$ or $(111,101,110)$. Both triples are independent. Thus the sign rows of the graph-state flattening are orthogonal by binary character cancellation, since internal edges just give row and column phases. Pairing two such seeds gives at least 15 local real parameters modulo all grouped local unitaries at $(6,4)$. This is a lower bound through the specified product point.
 
 More generally, for fixed $N\ge4$ any candidate with finite nontrivial moduli must have local dimension indecomposable in the set of dimensions admitting $N$-party AME states. The statement is stronger than nonisolation of one specially engineered seed, and weaker than a classification of the indecomposable cases. Isolated points elsewhere at the same dimension are compatible with this conclusion.
+
+## A case beyond the three cited ranges
+
+The six-party six-level case suggested in the review has a direct certificate. On the wheel with a five-cycle and one hub, use amplitudes $d^{-3}\exp(2\pi i\sum_{\{i,j\}\in E}x_i x_j/d)$ for $d=2,3$. Each three-versus-three adjacency submatrix has determinant ±1. Indeed put the hub and two rim vertices on the row side. Up to permutations the two rim choices are adjacent or separated by one vertex. The two matrices, listing the hub first, are
+$$
+ \begin{pmatrix}1&1&1\\0&0&1\\1&0&0\end{pmatrix},
+ \qquad \begin{pmatrix}1&1&1\\1&0&1\\1&1&0\end{pmatrix}.
+$$
+For distinct row labels the off-diagonal entry of the marginal contains a nontrivial character sum over the complementary labels, which vanishes. The diagonal entries are uniform. Both seeds are therefore AME. [Check all cuts](wheel.py) with `python3 wheel.py`. The theorem gives **at least 40 real dimensions** near each grouped AME(6,2) × AME(6,3) product.
+
+A minimal-support AME(6,6) in any product basis would have 216 support words and every triple of columns would list every triple exactly once, by the diagonal marginals. Fix a value of one column. The remaining five columns of the 36 selected words contain every ordered pair once on every two columns. Index a six-by-six grid by the first two. Columns three and four would give orthogonal Latin squares of order six, contradicting [Tarry's theorem](https://doi.org/10.1007/s13366-020-00547-y). Thus the minimal-support criterion cannot handle this example. The distinction concerns the cited criteria. No assertion of absolute priority is needed.
