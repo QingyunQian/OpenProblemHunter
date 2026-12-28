@@ -17,3 +17,9 @@ This is an asymptotic polynomial reduction. It does not claim bounded degree, a 
 ## Sources
 
 [Piddock & Montanaro](https://arxiv.org/abs/1506.04014), Theorem 2 and discussion of the fixed-magnetization result. [December 23 listings](https://postcutoff.com/e/2026-12-23-hexagon-results-december-23-listing/) for Gharibian, Hecht, Rayudu et al. and Grinko on unit-weight Quantum Max Cut. These prior reports cover the Heisenberg conclusion. I consulted the listings and do not use those proofs as lemmas.
+
+## Original Codex session
+
+[Read the problem-specific export](trace/session-export.md) · [Download JSONL](trace/session-export.jsonl)
+
+It includes the finite-spin run and successive mediator drafts. The earlier compactness and susceptibility arguments can be compared with the integrated proof. The record preserves event order. Where the app supplied no event time, the export gives the nearest recorded clock markers.

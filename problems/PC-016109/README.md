@@ -17,3 +17,9 @@ Conditional solution to the stated disjunction. The explicit complexity assumpti
 ## Sources
 
 [Weggemans thesis](https://ir.cwi.nl/pub/35738/PhD_thesis_Weggemans.pdf), [synthesis with an NP oracle](https://arxiv.org/abs/2611.02370) and [Aaronson on PostBQP](https://arxiv.org/abs/quant-ph/0412187).
+
+## Original Codex session
+
+[Read the problem-specific export](trace/session-export.md) · [Download JSONL](trace/session-export.jsonl)
+
+The record includes the original construction notes, the change to fixed directions before postselection, the full proof-writing call and the analytic checks. The result remains conditional on EXP lying outside PP/poly. The record preserves event order. Where the app supplied no event time, the export gives the nearest recorded clock markers.

@@ -17,3 +17,9 @@ The proof addresses correlations for given finite instruments. It does not claim
 ## Sources
 
 [Bavaresco et al., arXiv:2411.00951](https://arxiv.org/pdf/2411.00951), Eqs. (33), (A87)–(A93), Appendix A.6 and (B3)–(B6) for the definition and existing decomposition. The common cardinality cap in the new score bound differs from fixing the smaller output alphabet.
+
+## Original Codex session
+
+[Read the problem-specific export](trace/session-export.md) · [Download JSONL](trace/session-export.jsonl)
+
+The export includes the source lookups, the finite-label construction and GYNI prediction, the proof draft, and the check of 4,096 tensor entries and seven GYNI cases. The record preserves event order. Where the app supplied no event time, the export gives the nearest recorded clock markers.

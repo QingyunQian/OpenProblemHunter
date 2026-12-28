@@ -17,3 +17,9 @@ The counterexample is an existence theorem with a full-measure family. It does n
 ## Sources
 
 [AME states and multiunitary matrices](https://arxiv.org/abs/1506.08857) and [the second reference in PC-12182](https://arxiv.org/abs/2401.01671).
+
+## Original Codex session
+
+[Read the problem-specific export](trace/session-export.md) · [Download JSONL](trace/session-export.jsonl)
+
+It shows the dimension-25 construction, the added graph-state check, the reduction to dimension eight, both test outputs and the uniform rank argument. The record preserves event order. Where the app supplied no event time, the export gives the nearest recorded clock markers.
