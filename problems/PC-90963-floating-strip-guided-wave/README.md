@@ -4,6 +4,12 @@
 - **Answer:** **NO** (global persistence proved across the entire parameter range $p > 0$, $0 < \nu \le 1/2$, $0 < \eta < 1$, and all $0 < a_1 < a_2$).
 - **Author:** Qingyun Qian, The Hong Kong University of Science and Technology (Guangzhou) (`QingyunQian`)
 
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+
+Lemma 4.1 now minimizes the plate form on the finite interval at fixed displacement with free endpoint slopes. The two coth terms give the original strict detuning bound without discarding a centre term. The global theorem and constants in Sections 6–7 are unchanged.
+
+[Corrected proof](proof.md) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9207#issuecomment-8106848868)
+
 ## Main Results
 
 1. **Theorem 1 (Global Persistence and Single-Onset Ray):** For every $p > 0$, $0 < \nu \le 1/2$, and $0 < \eta < 1$, if an odd guided mode exists at half-width $a_1 > 0$, then an odd guided mode exists at every $a_2 > a_1$. Equivalently, the set of half-widths admitting an odd guided mode is either empty or an open ray $(a_*, \infty)$ with $a_* \ge 1.59/\nu^2 \ge 6.36$.

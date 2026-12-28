@@ -2,7 +2,10 @@
 SUITE 1: SYMBOLIC ALGEBRA VERIFICATION (SymPy)
 ========================================================================
 [PASS] 1a. Plate integrand identity P_nu(w) (Eq. 2.1)
-[PASS] 1b. Pure-plate square completion and sharp detuning threshold (Theorem 2 / Lemma 4.1)
+Finite width a, eta, nu, Q[x], minimum, excess: 0.1 0.01 0.5 0.100003333333 0.0999201086824 8.3224650932e-5
+Finite width a, eta, nu, Q[x], minimum, excess: 3.5 0.05 0.25 5.96458333333 5.43589981232 0.528683521014
+Finite width a, eta, nu, Q[x], minimum, excess: 18.0 0.02 0.5 56.88 -16.9677020943 73.8477020943
+[PASS] 1b. Fixed-endpoint plate minimization and sharp detuning threshold (Theorem 2 / Lemma 4.1)
 [PASS] 1c. Fourier open-water duality identity k^2 / b(k) = 1 + k^2 + sqrt(1 + k^2)
 [PASS] 1d. Rational lower kernel partial fractions (Eq. 3.3) exact for m = 2, 4, 6, 8
 [PASS] 1e. Exact kernel sum identities sum c_j/L_j^2 = 1/2, sum c_j/(L_j^2-1) = 1 (Lemma 3.2)
@@ -47,5 +50,5 @@ SUITE 4: INDEPENDENT DIRECT NONLOCAL DISCRETIZATION & BENCHMARKS
 [PASS] 4c. Confirmed sub-threshold dip (0.5->1.0->1.5), crossing (30->35), and supercritical persistence (12->25, 492->600)
 
 ========================================================================
-ALL VERIFICATION SUITES PASSED IN 22.58s
+ALL VERIFICATION SUITES PASSED IN 16.60s
 ========================================================================

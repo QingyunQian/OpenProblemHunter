@@ -33,3 +33,9 @@
    - Derived elementary 3-line Gram matrix bounds for $C_{22}$ and $C_{11}$ (no parabolic bump or $2 \times 2$ matrix algebra needed), yielding $a > 1.59/\nu^2 \ge 6.36$ globally and $a > 0.148\gamma/\nu^2 \ge 0.592\gamma$ for $\gamma > 15$.
    - Closed the proof in two elementary cases: $-H_{\rm fast}/H_{\rm slow} < 0.111 < 1$ for $0 < \gamma \le 15$ and $< 0.0015 < 1$ for $\gamma > 15$.
    - Audited all symbolic identities (SymPy), certified all constants in 80-digit interval arithmetic (`mpmath.iv`), verified the Noether identity to $< 10^{-50}$ relative error and slow/fast attenuation in 280-digit arithmetic (down to $10^{-253} < 3.5 \times 10^{-245}$ at $a = 565$ via eigenvalue-free Denman–Beavers matrix square root and decaying matrix exponential), and cross-checked against an independent direct nonlocal DST-IV displacement discretization.
+
+## Revision of 28 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9207#issuecomment-8106848868). Whole problem
+
+OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.

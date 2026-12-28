@@ -1,5 +1,7 @@
 # Global Persistence of the Antisymmetric Guided Wave Along a Widening Floating Elastic Strip (PC-90963)
 
+Lemma 4.1 now minimizes the plate form on the finite interval at fixed displacement with free endpoint slopes. The two coth terms give the original strict detuning bound without discarding a centre term. The global theorem and constants in Sections 6–7 are unchanged.
+
 **Verdict: NO.** For every bending stiffness $p > 0$, Poisson ratio $0 < \nu \le 1/2$, positive detuning $0 < \eta < 1$, and half-widths $0 < a_1 < a_2$, if an antisymmetric (odd) guided mode exists at half-width $a_1$, then an odd guided mode also exists at half-width $a_2$. Widening a floating elastic strip at fixed alongshore wavenumber and material parameters can **never** switch off an already existing odd guided wave.
 
 Moreover, for every $(p, \nu, \eta) \in (0, \infty) \times (0, 1/2] \times (0, 1)$, the set of half-widths $a > 0$ admitting an odd guided mode is either **empty** or an **open half-line $(a_*(p, \nu, \eta), \infty)$** with $a_* > 6.36$, and existence at any half-width requires the sharp universal detuning bound
@@ -40,7 +42,7 @@ Our proof eliminates this global cancellation completely via **Noether's spatial
 1. **Convergent rational reduction (§3):** $Y_{m,-} \le Y \le (1 + \frac{1}{m}) Y_{m,-}$ gives $S_{m,-}(a) \le S(a) \le (1 + \frac{1}{m}) S_{m,-}(a)$. Hence proving $S_{m,-}'(a_0) > 0$ at every crossing $S_{m,-}(a_0) = 1$ (for every even $m \ge 2$) implies persistence for every $S_{m,-}$ and therefore for the exact nonlocal score $S(a)$.
 2. **Exact Noether center formula (§5):** In scaled coordinates $\mathbf{y} = (g, \tilde{u}, \tilde{v}, \tilde{z}_1, \dots, \tilde{z}_k)^T$ and signature matrix $J = \operatorname{diag}(1, -1, \dots, -1)$, the autonomous auxiliary ODE system $\mathbf{y}'' = A\mathbf{y} - t\mathbf{e}_1$ is $J$-symmetric ($JA = (JA)^T$). Shifting by the constant particular solution $\mathbf{w}(x) = \mathbf{y}(x) - t\mathbf{y}_*$ eliminates the linear forcing identically and yields the exact width derivative at criticality $S_{m,-}(a_0) = 1$:
    $$\frac{2(eg)(Jg)}{\tilde{S}_{m,-}(a_0)^2}\,\tilde{S}_{m,-}'(a_0) = \mathcal{H} := -\mathbf{w}(0)^T (J A)\mathbf{w}(0).$$
-3. **Exact $J$-orthogonal slow/fast splitting (§6):** Because $\eta < 4(3-2\sqrt{2})\nu^4 < 0.043$ (Theorem 2, proved in 3 lines by completing the square in the pure-plate energy), the dispersion equation $f(\mu) = (2 - \mu) + \frac{\gamma}{Y_{m,-}(-\mu)} - \frac{\eta}{\mu} = 0$ has a slow real root $\mu_1 = r_1^2 \in (0, \frac{\eta}{2-\eta+\gamma/2}) \subset (0, 0.022)$ ($r_1 < 0.1484$). Projecting $\mathbf{w}(x) = \alpha(x)\mathbf{v}_1 + \mathbf{w}_{\text{fast}}(x)$ $J$-orthogonally onto the single slow eigenvector $\mathbf{v}_1$ splits $\mathcal{H}$ with **zero cross term**:
+3. **Exact $J$-orthogonal slow/fast splitting (§6):** Because $\eta < 4(3-2\sqrt{2})\nu^4 < 0.043$ (Theorem 2, proved by minimizing at fixed endpoint displacement), the dispersion equation $f(\mu) = (2 - \mu) + \frac{\gamma}{Y_{m,-}(-\mu)} - \frac{\eta}{\mu} = 0$ has a slow real root $\mu_1 = r_1^2 \in (0, \frac{\eta}{2-\eta+\gamma/2}) \subset (0, 0.022)$ ($r_1 < 0.1484$). Projecting $\mathbf{w}(x) = \alpha(x)\mathbf{v}_1 + \mathbf{w}_{\text{fast}}(x)$ $J$-orthogonally onto the single slow eigenvector $\mathbf{v}_1$ splits $\mathcal{H}$ with **zero cross term**:
    $$\mathcal{H} = H_{\text{slow}} + H_{\text{fast}}, \qquad H_{\text{slow}} = \mu_1 f'(\mu_1)\,\frac{\alpha(a)^2}{\cosh^2(r_1 a)} > 0.$$
 4. **Dimension-free sum-of-squares coercivity & maximum-principle decay (§6–§7):** An exact sum-of-squares identity shows $\mathbf{w}^T \operatorname{Sym}(A)\mathbf{w} \ge 2g^2 + \tilde{u}^2 + \|\tilde{z}\|^2$ for every even $m \ge 2$. On the $J$-orthogonal complement $\mathbf{v}_1^T J \mathbf{w}_f = 0$, Cauchy–Schwarz bounds $\tilde{v}_f^2 \le \frac{1}{150}\mathbf{w}_f^T \operatorname{Sym}(A)\mathbf{w}_f$, giving $\mathbf{w}_f^T \operatorname{Sym}(A)\mathbf{w}_f \ge \sigma^2 \|\mathbf{w}_f\|_2^2$ with $\sigma = 0.996$ uniformly in $m, \gamma, \eta$. The regularized Euclidean norm $r_\varepsilon(x) = \sqrt{\|\mathbf{w}_{\text{fast}}(x)\|_2^2 + \varepsilon^2}$ then yields $\|\mathbf{w}_{\text{fast}}(0)\|_2 \le \|\mathbf{w}_{\text{fast}}(a)\|_2 / \cosh(\sigma a)$ without any diagonalization or eigenvalue count on the fast subspace. Because $a > \max(6.36, 0.592\gamma\mathbf{1}_{\gamma>15})$ and $2(\sigma - r_1) > 1.695$, the fast contribution satisfies $-H_{\text{fast}} / H_{\text{slow}} \le 0.111 < 1$ globally across all parameters.
 
@@ -155,22 +157,42 @@ $$\eta + 2(1 - \nu)\sqrt{\eta} < \nu^2, \tag{4.1}$$
 *and consequently*
 $$\sqrt{\eta} < 2(\sqrt{2} - 1)\,\nu^2 < 0.8285\,\nu^2 \le 0.2072, \qquad \eta < 4(3 - 2\sqrt{2})\,\nu^4 < 0.6863\,\nu^4 < 0.0429. \tag{4.2}$$
 
-*Proof.* Set $s := \sqrt{2 + 2\sqrt{\eta}} > 0$, so $s^2 - 2\sqrt{\eta} = 2$. For any nonzero $g \in H^1(0, a)$, let $w(x) = \int_0^x g(s)\,ds \in H^2(0, a)$ ($w(0) = 0, w' = g, w'' = g'$). Expanding the nonnegative integral $\int_0^a (w'' - s w' + \sqrt{\eta} w)^2\,dx$ and integrating the cross terms by parts yields
-$$\begin{aligned}
-0 &\le \int_0^a \bigl(w'' - s w' + \sqrt{\eta}\,w\bigr)^2 dx \\
-  &= \int_0^a \bigl[(w'')^2 + (s^2 - 2\sqrt{\eta})(w')^2 + \eta w^2\bigr]\,dx - \Bigl[s(w')^2 - 2\sqrt{\eta}\,w' w + s\sqrt{\eta}\,w^2\Bigr]_0^a.
-\end{aligned}$$
-Because $s^2 - 2\sqrt{\eta} = 2$ and $w(0) = 0$, the lower boundary contribution is $+s w'(0)^2 \ge 0$, so
-$$B_{m,-}(g) \ge B(g) \ge \int_0^a \bigl[(w'')^2 + 2(w')^2 + \eta w^2\bigr]\,dx + \gamma \langle g, Y^{-1} g\rangle \ge s\, w'(a)^2 - 2\sqrt{\eta}\,w'(a) w(a) + s\sqrt{\eta}\,w(a)^2 + \gamma\langle g, Y^{-1} g\rangle.$$
-Subtracting $2\nu w'(a) w(a) = 2\nu(eg)(Jg)$ gives
-$$B(g) - 2\nu(eg)(Jg) \ge s\, w'(a)^2 - 2(\nu + \sqrt{\eta})\,w'(a) w(a) + s\sqrt{\eta}\,w(a)^2 + \gamma\langle g, Y^{-1} g\rangle.$$
-Since $g \not\equiv 0$ implies $\gamma\langle g, Y^{-1} g\rangle > 0$, if $(\nu + \sqrt{\eta})^2 \le s^2 \sqrt{\eta} = (2 + 2\sqrt{\eta})\sqrt{\eta}$, then the boundary quadratic form is positive semidefinite and $B(g) - 2\nu(eg)(Jg) > 0$ strictly for every $g \ne 0$, which forces $S_{m,-}(a) \le S(a) < 1$ (since the quotient $2\nu(eg)(Jg)/B(g)$ attains its supremum on the finite-dimensional space $\operatorname{span}\{g_1, g_2\}$). Therefore $S(a) \ge 1$ or $S_{m,-}(a) \ge 1$ forces
-$$(\nu + \sqrt{\eta})^2 > (2 + 2\sqrt{\eta})\sqrt{\eta} \iff \eta + 2(1 - \nu)\sqrt{\eta} < \nu^2.$$
+*Proof.* The endpoint derivative at the centre is free. In particular, the old square completion gives a term $-s w'(0)^2$ in the lower bound. Here is a finite-interval minimization that retains this freedom.
+
+For $w(x)=\int_0^x g(t)\,dt$ fix only $W=w(a)$ in addition to $w(0)=0$. Put
+$$
+ Q[w]=\int_0^a \left((w'')^2+2(w')^2+\eta w^2\right)dx -2\nu W w'(a).
+$$
+Let $\alpha^2=1-\sqrt{1-\eta}$, $\beta^2=1+\sqrt{1-\eta}$ with $0<\alpha<\beta$, $D=\beta^2-\alpha^2$ and $q=\alpha\beta=\sqrt\eta$. Use the function
+$$
+ u(x)=\frac{W}{D}\left[(\beta^2-\nu)\frac{\sinh(\alpha x)}{\sinh(\alpha a)}
+  +(\nu-\alpha^2)\frac{\sinh(\beta x)}{\sinh(\beta a)}\right].
+$$
+It solves $u''''-2u''+\eta u=0$ with $u(0)=u''(0)=0$, $u(a)=W$ and $u''(a)=\nu W$. For $v=w-u$, both endpoint values vanish, and the integrated mixed term is $2[u''v']_0^a-2\nu Wv'(a)=0$. Thus
+$$
+ Q[w]=Q[u]+\int_0^a\left((v'')^2+2(v')^2+\eta v^2\right)dx.
+$$
+A second integration by parts gives $Q[u]=W[(2-\nu)u'(a)-u'''(a)]$. In particular
+$$
+ Q[u]=\frac{W^2}{D}\left[\alpha(\beta^2-\nu)^2\coth(\alpha a)
+ -\beta(\alpha^2-\nu)^2\coth(\beta a)\right].
+$$
+The difference of the two coefficients factors as
+$$
+ \alpha(\beta^2-\nu)^2-\beta(\alpha^2-\nu)^2
+ =(\beta-\alpha)\left[q^2+2(1-\nu)q-\nu^2\right],
+$$
+using $\alpha^2+\beta^2=2$. If the right side is nonnegative, the bracket in the formula for $Q[u]$ is strictly positive since $\coth(\alpha a)>\coth(\beta a)$ and $\beta^2>\nu$. This handles $W\ne0$. For $W=0$ the bulk term alone is strictly positive for every nonzero function. In both cases
+$$
+ B_{m,-}(g)-2\nu(eg)(Jg)\ \ge\ B(g)-2\nu(eg)(Jg)\ \ge\ Q[w]>0
+$$
+for every nonzero g. The endpoint quotient attains its positive maximum on the span of the two Riesz representatives for each form. Thus both scores are strictly below one, a contradiction. This proves (4.1).
+
 Solving this quadratic inequality for $\sqrt{\eta} > 0$ gives
 $$\sqrt{\eta} < \sqrt{(1 - \nu)^2 + \nu^2} - (1 - \nu) = \frac{\nu^2}{\sqrt{1 - 2\nu + 2\nu^2} + 1 - \nu}.$$
 On $(0, 1/2]$, the denominator $\psi(\nu) := \sqrt{1 - 2\nu + 2\nu^2} + 1 - \nu$ has $\psi'(\nu) = \frac{2\nu - 1}{\sqrt{1 - 2\nu + 2\nu^2}} - 1 < 0$, so $\psi(\nu) \ge \psi(1/2) = \frac{1 + \sqrt{2}}{2}$, giving $1/\psi(\nu) \le 2(\sqrt{2} - 1) < 0.8285$. Squaring yields $\eta < 4(3 - 2\sqrt{2})\nu^4 < 0.6863\,\nu^4 < 0.0429$.
 
-*(Sharpness of Theorem 2.)* When $\gamma = 0$ and $a = \infty$, the pure-plate half-line minimizer $w(x) = c_1 e^{-r_1 x} + c_2 e^{-r_2 x}$ (where $r_1^2 + r_2^2 = 2, r_1 r_2 = \sqrt{\eta}$) solves $w'' - s w' + \sqrt{\eta} w \equiv 0$, so equality holds in the square-completion bound and $\tilde{S}_\infty(0, \eta) = \frac{1 + \sqrt{2(1+\sqrt{\eta})/\sqrt{\eta}}}{2 + \sqrt{\eta}}$ equals $1/\nu$ precisely when $\eta + 2(1-\nu)\sqrt{\eta} = \nu^2$. $\square$
+*Sharpness of the universal threshold.* If $q^2+2(1-\nu)q-\nu^2<0$, both coth factors tend to one as $a\to\infty$. The bracket is then negative at some finite width. Take $W=1$ and the corresponding u there. Its fluid contribution $\gamma\langle u',Y^{-1}u'\rangle$ tends to zero as $\gamma\downarrow0$ at that fixed width. Hence $S(a)>1$ for some finite p. This proves sharpness over the family without needing an infinite-strip endpoint convention. $\square$
 
 ### 4.2 Elementary Gram Matrix and Half-Width Bounds
 
@@ -444,7 +466,7 @@ In both cases $\mathcal{R} < 1$, hence $\mathcal{H} = H_{\rm slow} + H_{\rm fast
 
 Although the proof of Theorems 1 and 2 is completely self-contained and analytic (requiring no computer assistance), every symbolic identity, numerical constant, and intermediate inequality is independently verified by [`verify_all.py`](verify_all.py):
 
-1. **Symbolic verification (SymPy):** verifies the plate integration-by-parts identity (2.1), the pure-plate square completion of Lemma 4.1, the Fourier multiplier identity $k^2 / b(k) = 1 + k^2 + \sqrt{1+k^2}$, the partial-fraction expansion (3.3) for $m = 2, 4, 6, 8$, the exact kernel sum identities (3.6) for even $m \le 64$, the sum-of-squares coercivity identity (6.7), the $J$-symmetry of $JA$, the shift cancellation (5.12), the exact eigenvector relation $A\mathbf{v}_1 = \mu_1\mathbf{v}_1$ with $\mathbf{v}_1^T J\mathbf{v}_1 = -f'(\mu_1)$, and the square completion of $-JA$ in Lemma 7.3.
+1. **Symbolic verification (SymPy):** verifies the plate integration-by-parts identity (2.1), the fixed-endpoint minimization of Lemma 4.1, the Fourier multiplier identity $k^2 / b(k) = 1 + k^2 + \sqrt{1+k^2}$, the partial-fraction expansion (3.3) for $m = 2, 4, 6, 8$, the exact kernel sum identities (3.6) for even $m \le 64$, the sum-of-squares coercivity identity (6.7), the $J$-symmetry of $JA$, the shift cancellation (5.12), the exact eigenvector relation $A\mathbf{v}_1 = \mu_1\mathbf{v}_1$ with $\mathbf{v}_1^T J\mathbf{v}_1 = -f'(\mu_1)$, and the square completion of $-JA$ in Lemma 7.3.
 2. **Certified interval arithmetic (`mpmath.iv`, 80 decimal digits):** certifies every single numerical inequality in Lemmas 4.1–4.2, 6.1, 6.3, 7.1–7.3 and both closure cases ($\mathcal{R} < 0.111 < 1$ for $\gamma \le 15$ and $\mathcal{R} < 0.0015 < 1$ for $\gamma > 15$) with zero floating-point rounding risk.
 3. **280-digit ODE verification (`mpmath`):** checks Proposition 5.2 (matching the Noether center formula $-\mathbf{w}(0)^T(JA)\mathbf{w}(0)$ against 100-digit central differences of $\tilde{S}_{m,-}(a)$ to $< 10^{-50}$ relative error), verifies every intermediate bound across $m \in \{2, 4, 8\}$ and $\gamma \in \{10^{-2}, 1, 10, 100\}$ including extreme width $a = 565$ (confirming $\|\mathbf{w}_{\rm fast}(0)\|_2 \approx 7.7 \times 10^{-253} \le \|\mathbf{w}_{\rm fast}(a)\|_2 / \cosh(0.996 a) \approx 3.5 \times 10^{-245}$ with zero roundoff), and confirms the sub-threshold negative-$\mathcal{H}$ mechanism at the proposers' benchmark $(p, \eta, \nu, a) = (1/10, 1/25, 1/2, 1/2)$.
 4. **Direct nonlocal discretization cross-check:** independently verifies the two-sided rational score sandwich $S_{m,-}(a) \le S_{\rm direct}(a) \le (1 + 1/m) S_{m,-}(a)$ via a direct displacement/DST-IV open-water discretization (without rational poles or slope reduction) across both the proposers' positive-detuning benchmarks and wide parameter sweeps.

@@ -6,7 +6,7 @@ Independent verification suite for PC-90963:
 Verifies:
   1. Symbolic identities (SymPy): plate integration by parts, Fourier multiplier
      algebra, rational kernel partial fractions (m=2..10), exact kernel sum
-     identities (m=2..64), pure-plate square completion (Theorem 2), J-symmetry
+     identities (m=2..64), fixed-endpoint plate minimization (Theorem 2), J-symmetry
      of JA, shift cancellation, sum-of-squares coercivity (6.7), square
      completion of -JA (Lemma 7.3), and exact slow eigenvector identity.
   2. Certified interval arithmetic (mpmath.iv, 80 decimal digits) for every
@@ -47,13 +47,37 @@ def suite_1_symbolic():
     assert sp.simplify(lhs - rhs) == 0
     print("[PASS] 1a. Plate integrand identity P_nu(w) (Eq. 2.1)")
 
-    # 1b. Pure-plate square completion (Lemma 4.1 / Theorem 2)
+    # 1b. Minimize at fixed endpoint value, leaving both derivatives free.
     eta = sp.Symbol("eta", positive=True)
-    s = sp.sqrt(2 + 2 * sp.sqrt(eta))
-    sq = (wpp - s * wp + sp.sqrt(eta) * w) ** 2
-    bulk = wpp**2 + 2 * wp**2 + eta * w**2
-    bdy_deriv = sp.diff(s * wp**2 - 2 * sp.sqrt(eta) * wp * w + s * sp.sqrt(eta) * w**2, x)
-    assert sp.simplify(sq - (bulk - bdy_deriv)) == 0
+    A, B, H = sp.symbols("A B H", positive=True)
+    denom = B**2 - A**2
+    coeff_a, coeff_b = (B**2-nu)/denom, (nu-A**2)/denom
+    assert sp.cancel(coeff_a+coeff_b-1)==0
+    assert sp.cancel(A**2*coeff_a+B**2*coeff_b-nu)==0
+    for root in (A,B):
+        assert sp.expand(root**4 - (A**2+B**2)*root**2 + A**2*B**2) == 0
+    def deriv(j):
+        return sum(c*r**j*sp.coth(r*H) for c,r in ((coeff_a,A),(coeff_b,B)))
+    flux=(A**2+B**2-nu)*deriv(1)-deriv(3)
+    fa=A*(B**2-nu)**2
+    fb=B*(A**2-nu)**2
+    assert sp.cancel(denom*flux-fa*sp.coth(A*H)+fb*sp.coth(B*H))==0
+    assert sp.expand(fa-fb-(B-A)*(A*B*(A**2+A*B+B**2-2*nu)-nu**2))==0
+    # Direct integration and independent check Q[w] = Q[u]+bulk[w-u].
+    with mp.workdps(50):
+        for h, et, poisson in [('0.1','0.01','0.5'),('3.5','0.05','0.25'),('18','0.02','0.5')]:
+            h,et,p=map(mp.mpf,(h,et,poisson))
+            ra,rb=mp.sqrt(1-mp.sqrt(1-et)),mp.sqrt(1+mp.sqrt(1-et))
+            den=rb**2-ra**2
+            def U(t,j):
+                trig=mp.cosh if j%2 else mp.sinh
+                return h*sum(c*z**j*trig(z*t)/mp.sinh(z*h) for c,z in ((rb**2-p,ra),(p-ra**2,rb)))/den
+            qmin=h*h*(ra*(rb**2-p)**2*mp.coth(ra*h)-rb*(ra**2-p)**2*mp.coth(rb*h))/den
+            qline=2*h+et*h**3/3-2*p*h
+            remainder=mp.quad(lambda t:U(t,2)**2+2*(1-U(t,1))**2+et*(t-U(t,0))**2,[0,h])
+            assert abs(qline-qmin-remainder)<mp.mpf('1e-40')
+            assert remainder>0
+            print('Finite width a, eta, nu, Q[x], minimum, excess:',*(mp.nstr(v,12) for v in (h,et,p,qline,qmin,remainder)))
     # Check sharpness: at pure-plate half-line, S_inf(0, eta) = 1/nu iff eta + 2(1-nu)sqrt(eta) = nu^2
     q = sp.Symbol("q", positive=True)  # q = sqrt(eta)
     S_inf_pure = (1 + sp.sqrt(2 * (1 + q) / q)) / (2 + q)
@@ -67,7 +91,7 @@ def suite_1_symbolic():
     assert check_crit == 0
     # Verify (nu + q)^2 - (2 + 2q) q == nu^2 - q^2 - 2(1-nu)q
     assert sp.expand((nu + q) ** 2 - (2 + 2 * q) * q - (nu**2 - q**2 - 2 * (1 - nu) * q)) == 0
-    print("[PASS] 1b. Pure-plate square completion and sharp detuning threshold (Theorem 2 / Lemma 4.1)")
+    print("[PASS] 1b. Fixed-endpoint plate minimization and sharp detuning threshold (Theorem 2 / Lemma 4.1)")
 
     # 1c. Fourier multiplier identity k^2 / b(k) = 1 + k^2 + sqrt(1 + k^2)
     k_sym = sp.Symbol("k", real=True)
