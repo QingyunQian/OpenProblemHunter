@@ -1,0 +1,70 @@
+==============================================================================
+PC-3942 (PC-003942) EXACT VERIFICATION SUITE
+==============================================================================
+
+[1] ORBIFOLD DATA, MODULAR INVARIANCE, AND UNBROKEN GAUGE GROUP
+  k=0: V_k^2 = 2/9, 3*(V_k^2 - phi^2) = 0 (even integer: OK)
+  k=1: V_k^2 = 8/9, 3*(V_k^2 - phi^2) = 2 (even integer: OK)
+  k=2: V_k^2 = 26/9, 3*(V_k^2 - phi^2) = 8 (even integer: OK)
+  E_8 roots: 240 | No-WL gauge roots: 126 (E_7 x U(1) x E_8', V_0 = 382)
+  WL gauge roots: 36 (SU(6) x SU(3) x U(1) x E_8', V = 292, k_U1 = 18)
+
+[2] COMPLETE 6D MASSLESS HYPERMULTIPLET SPECTRUM (UNTWISTED + 9 FIXED POINTS)
+  Right-moving theta-twisted massless states: 4 (1 half-hyper; theta^2 gives CPT conj), r.phi = -1/9
+  untw:  2 x (1    , 1   , +0) | (n6+n3)%3 = 0 | Gamma_ext                    | dim=  2
+  untw:  1 x (1    , 1   , -6) | (n6+n3)%3 = 0 | Gamma_ext                    | dim=  1
+  untw:  1 x (20   , 1   , +3) | (n6+n3)%3 = 0 | Gamma_ext                    | dim= 20
+  k=0 :  3 x (20   , 1   , -1) | (n6+n3)%3 = 0 | Gamma_ext                    | dim= 60
+  k=0 :  3 x (6    , 3bar, -1) | (n6+n3)%3 = 0 | Gamma_ext                    | dim= 54
+  k=0 :  3 x (6bar , 3   , -1) | (n6+n3)%3 = 0 | Gamma_ext                    | dim= 54
+  k=0 :  6 x (1    , 1   , -4) | (n6+n3)%3 = 0 | Gamma_ext                    | dim=  6
+  k=0 : 15 x (1    , 1   , +2) | (n6+n3)%3 = 0 | Gamma_ext                    | dim= 15
+  k=1 :  3 x (1    , 3bar, -4) | (n6+n3)%3 = 2 | Gamma\Gamma_ext (K-charged)  | dim=  9
+  k=1 :  3 x (6    , 3   , -1) | (n6+n3)%3 = 2 | Gamma\Gamma_ext (K-charged)  | dim= 54
+  k=1 :  3 x (15   , 1   , +2) | (n6+n3)%3 = 2 | Gamma\Gamma_ext (K-charged)  | dim= 45
+  k=1 :  6 x (1    , 3bar, +2) | (n6+n3)%3 = 2 | Gamma\Gamma_ext (K-charged)  | dim= 18
+  k=1 :  6 x (6bar , 1   , -1) | (n6+n3)%3 = 2 | Gamma\Gamma_ext (K-charged)  | dim= 36
+  k=2 :  3 x (1    , 3   , -4) | (n6+n3)%3 = 1 | Gamma\Gamma_ext (K-charged)  | dim=  9
+  k=2 :  3 x (6bar , 3bar, -1) | (n6+n3)%3 = 1 | Gamma\Gamma_ext (K-charged)  | dim= 54
+  k=2 :  3 x (15bar, 1   , +2) | (n6+n3)%3 = 1 | Gamma\Gamma_ext (K-charged)  | dim= 45
+  k=2 :  6 x (1    , 3   , +2) | (n6+n3)%3 = 1 | Gamma\Gamma_ext (K-charged)  | dim= 18
+  k=2 :  6 x (6    , 1   , -1) | (n6+n3)%3 = 1 | Gamma\Gamma_ext (K-charged)  | dim= 36
+  TOTALS: H_in(Gamma_ext) = 212, H_out(Gamma\Gamma_ext) = 324, H = 536, V = 292, H - V = 244
+  Gauge-singlet twisted blow-up hypermultiplets across all 9 fixed points = 0 (ZERO)
+
+[3] LATTICES, MASSLESS GENERATION OF Gamma, AND FRACTIONAL DIRAC PAIRINGS
+  [Gamma_0 : E_8] = 3, [Gamma : Gamma_0] = 3, [Gamma : span_Z(massless)] = 1
+  k=1 massless hypers (45 distinct weights) x 90 minimal confined monopoles: q.m mod 1 in [Fraction(1, 3), Fraction(2, 3)]
+  k=2 massless hypers (45 distinct weights) x 90 minimal confined monopoles: q.m mod 1 in [Fraction(1, 3), Fraction(2, 3)]
+  Verified explicit zero-energy massless multi-particle realizations of w^6=(1,3,0), 2w^1=(21,1,0), and (6,1,+3)
+
+[4] EXACT 6D N=(1,0) ANOMALIES, IRREDUCIBLE tr(F_SU6^4) OBSTRUCTION, AND F_12 LATTICE
+  tr(F_SU6^4): B_vec = 12, B_hyp(Gamma_ext) = -6, B_hyp(Gamma\Gamma_ext) = 18
+  => Decoupling Gamma\Gamma_ext leaves UNCANCELLABLE irreducible anomaly Delta B_SU6 = 18 != 0!
+  Mixed cubic anomalies: U(1)*tr(F_SU6^3) = 0, U(1)*tr(F_SU3^3) = 0
+  All 100 3x3 minors of 5x5 anomaly Gram matrix = 0 (exact rank-2 Green-Schwarz factorization)
+  F_12 vectors: a = -2 C_0 - 14 f, b_E8' = C_0, b_SU6 = b_SU3 = C_infty = C_0 + 12 f, b_U1 = 18 C_infty
+  Bifundamental multiplicity: 12 = C_infty . C_infty (exact match); T=0 Higgs discriminant = 22 != 0
+
+[5] EXACT 6D EXTREMAL BLACK HOLE SOLUTION & HORAVA-WITTEN SCALE HIERARCHIES
+  phi_6=-20.00000 (g_6=0.00000): gamma_eff=1.0000000000, m_ext^2/(M_6^2|w|^2)=0.0000000
+  phi_6= -5.00000 (g_6=0.00674): gamma_eff=0.9998638373, m_ext^2/(M_6^2|w|^2)=0.1500560
+  phi_6= -2.00000 (g_6=0.13534): gamma_eff=0.9505294209, m_ext^2/(M_6^2|w|^2)=2.8572539, 2nd-order Ham_err=1.53e-13
+  phi_6= -1.20000 (g_6=0.30119): gamma_eff=0.8266013584, m_ext^2/(M_6^2|w|^2)=5.2553478, 2nd-order Ham_err=2.30e-13
+  phi_6= -0.89588 (g_6=0.40825): gamma_eff=0.7635410291, m_ext^2/(M_6^2|w|^2)=5.9545206, 2nd-order Ham_err=2.67e-13
+  At Seiberg-Witten wall phi_0 = -1/2 ln 6 = -0.8958797346: gamma_eff(phi_0) = 0.7635410291 > 3/4,
+  m_ext(w; phi_0)^2 / (M_6^2 |w|^2) = 5.9545206 > 0 => m_split = 0 IDENTICALLY on all of M_(G-unbroken)!
+  Horava-Witten isotropic exponents (powers of g_10 -> infty at fixed g_6 <= 1/sqrt(6)):
+    m_KK,11 / M_6                ~ g_10^(-1)
+    m_KK,T4 / M_6                ~ g_10^(-1/2)
+    m_W(E7/G) / M_6              ~ g_10^(-1/2)
+    M_11 (= Lambda_sp) / M_6     ~ g_10^(-1/3)
+    T_flux^(1/4) / M_6           ~ g_10^(-1/6)
+    T_flux / M_6^4               ~ g_10^(-2/3)
+    m_wind / M_6                 ~ g_10^(1/2)
+  Scale hierarchy: m_KK,11 << m_KK,T4 ~ m_W << M_11 = Lambda_sp << T_flux^(1/4) << M_6 << m_wind
+  T_flux^(1/4) / M_11 ~ g_10^(+1/6) -> +infty (super-Planckian in 11D units; no 6D deconfinement!)
+
+==============================================================================
+ALL VERIFICATION CHECKS PASSED (EXACT RATIONAL + 13-DIGIT ODE)
+==============================================================================
