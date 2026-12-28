@@ -15,6 +15,16 @@
 * **Quantifiers.** A point mass on one closed leaf and a radius covering it recover the full obstruction, even for statistical convergence. Convergence at individual frames without the supremum over orbit balls would not give this implication. The separation argument averages bounded losses and makes no integrability claim for the sequence of transfers.
 * **Regularity.** On Hölder data the compact primitive converges by the power rate and the drift. For continuous data approximate compact primitives suffice for (S). A walk with full-dimensional steps gives the additional exact (L) variant.
 
+## Uniform approximation and coefficient estimates
+
+* The [current proof](uniform.md) uses no killed walk. For the older equation (L), the killed walk on noncompact leaves works for **every continuous function**, including 1, when the probability ignores compact leaves. That construction alone imposes no obstruction there.
+* In the new result the two derivatives are taken on a single marked frame. Bounds on the transfers are in the fixed full-support law (8). Its round summand detects the constant function even though all compact leaves together have zero measure. The remaining summands ensure full support and use a noninvariant law. The weak equation (4) is asserted for the invariant round law.
+* The test condition on boundaries makes no reference to surface subgroups. It allows a converging sequence of noncompact analytic frames with an entire ball about each frame, as used in the converse. The uniform sup norm is outside the infimum over a single pair for the whole set.
+* In the variable metric argument the reference and actual bundles share a transverse measure. Averaging uses normalized Haar on **bounded** fiber pieces and finitely many charts. Equation (7) controls oscillation on all those pieces. No equivariant isometry of the two uniformizations is assumed.
+* The spectral gap is used on the mean-zero round component only. On the other summands of (8), the primitive in (9) has linear growth in the final horocycle coordinate. The Gaussian law makes every finite moment available. Neither a uniform compact-surface gap nor invariant Gaussian coordinates are needed.
+* The dual measure for simultaneous approximation may be singular. Quasi-invariance in (15) isolates an invariant singular part. Only the unclassified remainder of that part can affect the global sup error, and its entire mass lies off the compact test. This proves the sharp global residual bound while allowing the other errors to tend to zero.
+* The constant-curvature upper triangular conclusion uses a separate invariant-measure argument. It has a stronger regularity requirement on the tested boundaries and makes no upper triangular transfer norm assertion.
+
 ## Contributor
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver

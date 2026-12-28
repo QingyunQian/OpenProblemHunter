@@ -1,5 +1,7 @@
 # PC-15663 · Continuous scalar coboundaries on the original frame space
 
+**Limitation of (L).** When the testing measure gives no mass to compact leaves, the construction of H0 below works for every continuous F, including the constant 1. For the uniform criterion, the obstruction on noncompact leaves and transfer bounds independent of accuracy, see [the new main proof](uniform.md).
+
 Here are two characterizations of the closed-period kernel. One uses **exact equality on large sets**, the other a **single sequence, independent of any measure**. Both use just the geodesic and one horocycle direction. The topology of approximation matters. In particular, neither assertion postulates a single primitive solving the equation exactly everywhere.
 
 ## The operator and the conclusions
