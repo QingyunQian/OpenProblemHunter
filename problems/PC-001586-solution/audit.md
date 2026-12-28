@@ -10,7 +10,11 @@
 
 **Two-sided regularity.** A choice of past for each symbol suffices for the coboundary series. Agreement on a radius-$`N`$ window bounds the difference of its first $`\lfloor N/2\rfloor`$ terms by a geometric tail starting at radius $`N/2`$, and bounds the rest by twice the individual geometric tails. The transferred one-sided function is bounded with summable variations. This checks the transitive countable shift criterion even if there is a nontrivial period.
 
-**Strict threshold.** At oscillation exactly $`\log d`$ the entropy comparison only gives a nonnegative lower bound. The proof claims no endpoint uniqueness. All positive-entropy components are covered without a uniform hyperbolicity assumption on $`K`$.
+**Strict threshold.** At oscillation exactly $`\log d`$ the entropy comparison only gives a nonnegative lower bound. The main proof stops at the strict bound. [The supplement](endpoint.md) treats the equality case. All positive-entropy components are covered without a uniform hyperbolicity assumption on $`K`$.
+
+**Support and period.** The exponent cutoff can vary with the chosen periodic point. Each comparison proves that its orbit is in the support of the same saddle equilibrium. Each iterate has the same bounded-orbit set. Uniqueness for the iterate is established before applying the Bernoulli factor theorem. This avoids any assumption about the period of the symbolic component or injectivity of its projection.
+
+**Optimal radius.** The attracting example has a potential of oscillation exactly $`\log d`$. In the construction with capped distance the normalized oscillations approach $`\log d`$ from above or equal it. The two arguments distinguish failure of equality from optimality of an open radius.
 
 ## Contributor
 
