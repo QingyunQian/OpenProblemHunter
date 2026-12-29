@@ -1,0 +1,10 @@
+c reference field verified, max abs. errors IR, UV, band, power, low work
+[1.44e-08 4.50e-09 5.10e-09 0.00e+00 3.53e-08]
+d reference field verified, max abs. errors IR, UV, band, power, low work
+[1.15e-08 3.10e-09 1.35e-08 0.00e+00 1.18e-08]
+PASS
+
+real	0m51.395s
+user	0m41.645s
+sys	0m5.707s
+Tue Dec 29 17:01:49 UTC 2026
