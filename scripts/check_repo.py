@@ -6,6 +6,7 @@ Uses Python 3 standard library only. Exits non-zero if any required check fails.
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import re
@@ -43,6 +44,39 @@ UNWANTED_DIRS = {"__pycache__"}
 UNWANTED_SUFFIXES = {".pyc", ".pem", ".key"}
 
 SIZE_WARN_BYTES = 10 * 1024 * 1024  # 10 MiB
+
+# Frozen historical red-team traces (verified by SHA256SUMS) containing only
+# cited third-party arXiv author .edu emails. All other secret/privacy patterns
+# remain strictly enforced on these files.
+ARCHIVED_CITED_EMAIL_TRACES: Set[str] = {
+    "challenges/2026-12-26-red-team-batch/trace/hunter1_session_trajectory_redacted.jsonl",
+    "challenges/2026-12-26-red-team-batch/trace/hunter2_session_trajectory_redacted.jsonl",
+    "challenges/2026-12-27-red-team-batch-2/trace/hunter_r2c_session_trajectory_redacted.jsonl",
+    "challenges/2026-12-27-red-team-batch-3/trace/hunter_r3b_session_trajectory_redacted.jsonl",
+    "challenges/2026-12-27-red-team-batch-3/trace/hunter_r3c_session_trajectory_redacted.jsonl",
+    "challenges/2026-12-27-red-team-batch-4/trace/hunter_r4b_session_trajectory_redacted.jsonl",
+    "challenges/2026-12-27-red-team-batch-4/trace/hunter_r4c_session_trajectory_redacted.jsonl",
+}
+
+# POSIX ERE superset of all 5 secret_patterns for fast multi-threaded git grep prefiltering.
+GREP_SUPERSET_PATTERN = (
+    r"((10|192\.168|172\.(1[6-9]|2[0-9]|3[01]))\.[0-9]+\.[0-9]+"
+    r"|gh[po]_[A-Za-z0-9]{20}"
+    r"|BEGIN (RSA|OPENSSH|EC|DSA) PRIVATE KEY"
+    r"|sk-(proj-)?[A-Za-z0-9_-]{32}"
+    r"|/(Users|home)/"
+    r"|C:\\Users\\"
+    r"|HostName[[:space:]]+"
+    r"|@[^[:space:]]+\.edu)"
+)
+
+SUBDIR_READMES = [
+    "problems/README.md",
+    "challenges/README.md",
+    "proposals/README.md",
+    "verifiers/README.md",
+    "evidence/README.md",
+]
 
 TOPIC_DIRS: Set[str] = {
     "high-energy",
@@ -96,9 +130,45 @@ def discover_problem_dirs(problems_root: Path | None = None) -> Set[str]:
 
 def git_ls_files() -> List[str]:
     out = subprocess.check_output(
-        ["git", "-C", str(REPO_ROOT), "ls-files"], text=True
+        ["git", "-C", str(REPO_ROOT), "ls-files", "-z"]
     )
-    return [line for line in out.splitlines() if line]
+    return [line.decode("utf-8", errors="surrogateescape") for line in out.split(b"\0") if line]
+
+
+def git_changed_files(base_ref: str) -> List[str]:
+    """Return ACMR files changed between base_ref and HEAD plus any local tracked edits."""
+    changed: Set[str] = set()
+    cmds = [
+        ["git", "-C", str(REPO_ROOT), "diff", "--name-only", "-z", "--diff-filter=ACMR", base_ref, "HEAD"],
+        ["git", "-C", str(REPO_ROOT), "diff", "--name-only", "-z", "--diff-filter=ACMR", "HEAD"],
+        ["git", "-C", str(REPO_ROOT), "diff", "--cached", "--name-only", "-z", "--diff-filter=ACMR"],
+    ]
+    for cmd in cmds:
+        out = subprocess.check_output(cmd)
+        for item in out.split(b"\0"):
+            if item:
+                changed.add(item.decode("utf-8", errors="surrogateescape"))
+    return sorted(changed)
+
+
+def git_grep_privacy_candidates() -> List[str] | None:
+    """Use multi-threaded git grep to narrow tracked files to privacy-regex candidates.
+
+    Returns None on unexpected git grep error (exit >= 2) so caller falls back to full scan.
+    """
+    res = subprocess.run(
+        ["git", "-C", str(REPO_ROOT), "grep", "-I", "-l", "-z", "-E", "-i", GREP_SUPERSET_PATTERN],
+        capture_output=True,
+    )
+    if res.returncode == 1:
+        return []
+    if res.returncode != 0:
+        return None
+    return [
+        item.decode("utf-8", errors="surrogateescape")
+        for item in res.stdout.split(b"\0")
+        if item
+    ]
 
 
 def gh_slug(heading: str) -> str:
@@ -143,18 +213,21 @@ def check_sha256sums() -> Tuple[bool, List[str]]:
 
 
 def check_markdown_docs() -> Tuple[bool, List[str]]:
-    docs = ["README.md", "INDEX.md", "PUBLICATIONS.md"]
+    root_docs = ["README.md", "INDEX.md", "PUBLICATIONS.md"]
+    all_docs = root_docs + [d for d in SUBDIR_READMES if (REPO_ROOT / d).is_file()]
     errors: List[str] = []
     headings_map: Dict[str, Set[str]] = {}
-    for name in docs:
+    for name in all_docs:
         text = (REPO_ROOT / name).read_text(encoding="utf-8", errors="replace")
         headings_map[name] = {
             gh_slug(h) for h in re.findall(r"^#{1,6}\s+(.+)$", text, flags=re.M)
         }
 
     total_links = 0
-    for name in docs:
-        text = (REPO_ROOT / name).read_text(encoding="utf-8", errors="replace")
+    for name in all_docs:
+        doc_path = REPO_ROOT / name
+        base_dir = doc_path.parent
+        text = doc_path.read_text(encoding="utf-8", errors="replace")
         # Links
         for target in re.findall(r"\[[^\]]*\]\(([^)]+)\)", text):
             total_links += 1
@@ -166,31 +239,41 @@ def check_markdown_docs() -> Tuple[bool, List[str]]:
                     errors.append(f"{name}: broken internal anchor #{anchor}")
                 continue
             path_part, _, anchor = target.partition("#")
-            if path_part and not (REPO_ROOT / path_part).exists():
+            resolved = (base_dir / path_part).resolve() if path_part else doc_path
+            if path_part and not resolved.exists():
                 errors.append(f"{name}: broken relative link {target}")
                 continue
-            if anchor and path_part in headings_map:
-                if anchor not in headings_map[path_part]:
-                    errors.append(
-                        f"{name}: broken cross-file anchor {path_part}#{anchor}"
-                    )
+            if anchor and path_part:
+                try:
+                    rel_target = resolved.relative_to(REPO_ROOT.resolve()).as_posix()
+                except ValueError:
+                    rel_target = None
+                if rel_target and rel_target in headings_map:
+                    if anchor not in headings_map[rel_target]:
+                        errors.append(
+                            f"{name}: broken cross-file anchor {path_part}#{anchor}"
+                        )
 
-        # Tables
-        expected_cols = None
-        for lineno, line in enumerate(text.splitlines(), 1):
-            if line.startswith("|"):
-                pipes = len(re.findall(r"(?<!\\)\|", line))
-                cols = pipes - 1
-                if expected_cols is None:
-                    expected_cols = cols
-                elif cols != expected_cols:
-                    errors.append(
-                        f"{name}:{lineno}: table column count {cols} != {expected_cols}"
-                    )
-            else:
-                expected_cols = None
+        # Tables (validate column counts on root documentation indexes)
+        if name in root_docs:
+            expected_cols = None
+            for lineno, line in enumerate(text.splitlines(), 1):
+                if line.startswith("|"):
+                    pipes = len(re.findall(r"(?<!\\)\|", line))
+                    cols = pipes - 1
+                    if expected_cols is None:
+                        expected_cols = cols
+                    elif cols != expected_cols:
+                        errors.append(
+                            f"{name}:{lineno}: table column count {cols} != {expected_cols}"
+                        )
+                else:
+                    expected_cols = None
 
-    print(f"[2/5] Markdown docs ({', '.join(docs)}): {total_links} links checked")
+    print(
+        f"[2/5] Markdown docs ({len(root_docs)} root + {len(all_docs) - len(root_docs)} subdir READMEs): "
+        f"{total_links} links checked"
+    )
     return not errors, errors
 
 
@@ -267,45 +350,31 @@ def check_coverage_and_publications() -> Tuple[bool, List[str]]:
         if not (REPO_ROOT / "problems" / d / "README.md").is_file():
             errors.append(f"problems/{d}/: missing top-level README.md")
 
-    # Build directory -> status map from INDEX.md
-    idx_status: Dict[str, str] = {}
-    for line in idx_text.splitlines():
-        if line.startswith("| [") and "(problems/" in line:
-            cols = [c.strip() for c in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
-            m = re.search(r"\((problems/[^)]+)\)", cols[0])
-            if m and len(cols) >= 4:
-                idx_status[m.group(1).rstrip("/")] = cols[2]
-
     pub_text = (REPO_ROOT / "PUBLICATIONS.md").read_text(
         encoding="utf-8", errors="replace"
     )
-    checked_pub = 0
+    checked_pub_dirs = 0
     for lineno, line in enumerate(pub_text.splitlines(), 1):
         if not (line.startswith("|") and "problems/" in line):
             continue
         dirs = [d.rstrip("/") for d in re.findall(r"\((problems/[^)]+)\)", line)]
         for d in dirs:
+            checked_pub_dirs += 1
             if not (REPO_ROOT / d).is_dir():
                 errors.append(f"PUBLICATIONS.md:{lineno}: missing directory {d}")
-        cols = [c.strip() for c in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
-        if len(dirs) == 1 and len(cols) >= 4:
-            pub_st = cols[3]
-            idx_st = idx_status.get(dirs[0])
-            checked_pub += 1
-            if idx_st is not None and pub_st != idx_st:
-                errors.append(
-                    f"PUBLICATIONS.md:{lineno}: status mismatch for {dirs[0]} "
-                    f"(PUBLICATIONS='{pub_st}' vs INDEX='{idx_st}')"
-                )
 
     print(
         f"[4/5] Coverage & alignment: {len(disk_dirs)} problems/ dirs, "
-        f"{checked_pub} single-problem PUBLICATIONS.md rows checked"
+        f"{checked_pub_dirs} archived PUBLICATIONS.md links checked"
     )
     return not errors, errors
 
 
-def check_hygiene_and_privacy(tracked_files: List[str]) -> Tuple[bool, List[str]]:
+def check_hygiene_and_privacy(
+    tracked_files: List[str],
+    base_ref: str | None = None,
+    full_privacy: bool = False,
+) -> Tuple[bool, List[str]]:
     errors: List[str] = []
     warnings: List[str] = []
 
@@ -351,6 +420,8 @@ def check_hygiene_and_privacy(tracked_files: List[str]) -> Tuple[bool, List[str]
         ),
     ]
 
+    # Always run path/filename/size hygiene over every tracked file.
+    clean_tracked: Set[str] = set()
     for rel in tracked_files:
         parts = rel.split("/")
         name = parts[-1]
@@ -367,15 +438,35 @@ def check_hygiene_and_privacy(tracked_files: List[str]) -> Tuple[bool, List[str]
         size = p.stat().st_size
         if size > SIZE_WARN_BYTES:
             warnings.append(f"size warning: {rel} ({size / 1024 / 1024:.2f} MB)")
+        clean_tracked.add(rel)
 
+    # Narrow content privacy scan either incrementally (--base) or via git grep prefilter.
+    if base_ref and not full_privacy:
+        mode = f"incremental vs {base_ref}"
+        candidates = [rel for rel in git_changed_files(base_ref) if rel in clean_tracked]
+    else:
+        grep_hits = git_grep_privacy_candidates()
+        if grep_hits is not None:
+            mode = "full (git grep prefilter)"
+            candidates = [rel for rel in grep_hits if rel in clean_tracked]
+        else:
+            mode = "full (python fallback)"
+            candidates = sorted(clean_tracked)
+
+    scanned_content = 0
+    for rel in candidates:
         if rel == "scripts/check_repo.py":
             continue
-        if p.suffix.lower() in BINARY_SUFFIXES:
+        p = REPO_ROOT / rel
+        if not p.is_file() or p.suffix.lower() in BINARY_SUFFIXES:
             continue
-
+        scanned_content += 1
+        parts = rel.split("/")
         text = p.read_text(encoding="utf-8", errors="ignore")
         is_trace_jsonl = "trace" in parts[:-1] and p.suffix.lower() == ".jsonl"
         for label, rx in secret_patterns:
+            if label == "edu_email" and rel in ARCHIVED_CITED_EMAIL_TRACES:
+                continue
             if rx.search(text):
                 if label == "edu_email" and is_trace_jsonl:
                     warnings.append(f"privacy notice (edu_email in trace): {rel}")
@@ -383,26 +474,133 @@ def check_hygiene_and_privacy(tracked_files: List[str]) -> Tuple[bool, List[str]
                     errors.append(f"privacy ({label}): match in {rel}")
 
     print(
-        f"[5/5] Privacy, hygiene & size: {len(tracked_files)} tracked files scanned "
-        f"({len(warnings)} warnings)"
+        f"[5/5] Privacy, hygiene & size: {len(tracked_files)} tracked checked, "
+        f"{scanned_content} content-scanned [{mode}] ({len(warnings)} warnings)"
     )
     for w in warnings:
         print(f"  WARN: {w}")
     return not errors, errors
 
 
-def main() -> int:
+def check_new_problem_layout(base_ref: str) -> Tuple[bool, List[str]]:
+    """Enforce two-level topic directory layout for newly added problems/ dirs only."""
+    out = subprocess.check_output(
+        [
+            "git",
+            "-C",
+            str(REPO_ROOT),
+            "diff",
+            "--name-only",
+            "-z",
+            "--diff-filter=A",
+            base_ref,
+            "--",
+            "problems/",
+        ]
+    )
+    added = [
+        item.decode("utf-8", errors="surrogateescape")
+        for item in out.split(b"\0")
+        if item
+    ]
+    errors: List[str] = []
+    seen_existing: Dict[str, bool] = {}
+    reported: Set[str] = set()
+    checked = 0
+
+    for rel in added:
+        parts = rel.split("/")
+        if len(parts) < 2 or parts[0] != "problems":
+            continue
+        if len(parts) == 2 and parts[1] == "README.md":
+            continue
+        seg1 = parts[1]
+        if seg1 in TOPIC_DIRS:
+            checked += 1
+            if len(parts) == 3 and parts[2] != "README.md":
+                msg = (
+                    f"layout: new file '{rel}' must sit inside a problem subdirectory "
+                    f"'problems/{seg1}/<PC-ID>-<slug>/' (see problems/README.md)"
+                )
+                if msg not in reported:
+                    reported.add(msg)
+                    errors.append(msg)
+            continue
+
+        if len(parts) == 2:
+            # Stray file directly under problems/
+            msg = (
+                f"layout: new file '{rel}' must be placed under one of the 19 canonical "
+                "topic directories (problems/<field-slug>/<PC-ID>-<slug>/); see problems/README.md"
+            )
+            if msg not in reported:
+                reported.add(msg)
+                errors.append(msg)
+            continue
+
+        checked += 1
+        if seg1 not in seen_existing:
+            res = subprocess.run(
+                ["git", "-C", str(REPO_ROOT), "ls-tree", "-d", base_ref, "--", f"problems/{seg1}"],
+                capture_output=True,
+                text=True,
+            )
+            seen_existing[seg1] = res.returncode == 0 and bool(res.stdout.strip())
+        if not seen_existing[seg1]:
+            key = f"problems/{seg1}/"
+            if key not in reported:
+                reported.add(key)
+                errors.append(
+                    f"layout: new problem directory '{key}' must be placed under one of the "
+                    "19 canonical topic directories (problems/<field-slug>/...); see problems/README.md"
+                )
+
+    print(
+        f"[6/6] New-problem layout gate vs {base_ref}: {checked} added problem files checked "
+        f"({len(errors)} violations)"
+    )
+    return not errors, errors
+
+
+def parse_args(argv: List[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--base",
+        default=None,
+        help="Git ref to diff against for incremental Step 5 privacy scan and Step 6 layout gate.",
+    )
+    parser.add_argument(
+        "--full-privacy",
+        action="store_true",
+        help="Force full-repository Step 5 content scan even when --base is provided.",
+    )
+    parser.add_argument(
+        "--no-layout-check",
+        action="store_true",
+        help="Skip Step 6 new-problem layout check even when --base is provided.",
+    )
+    return parser.parse_args(argv)
+
+
+def main(argv: List[str] | None = None) -> int:
+    args = parse_args(argv)
     tracked = git_ls_files()
     all_ok = True
     all_errors: List[str] = []
 
-    for fn in (
+    checks = [
         check_sha256sums,
         check_markdown_docs,
         check_docs_site,
         check_coverage_and_publications,
-        lambda: check_hygiene_and_privacy(tracked),
-    ):
+        lambda: check_hygiene_and_privacy(
+            tracked, base_ref=args.base, full_privacy=args.full_privacy
+        ),
+    ]
+    if args.base and not args.no_layout_check:
+        checks.append(lambda: check_new_problem_layout(args.base))
+
+    for fn in checks:
         ok, errs = fn()
         if not ok:
             all_ok = False

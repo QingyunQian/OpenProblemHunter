@@ -1,0 +1,98 @@
+name: Sync Scores and Site Data
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: sync-scores
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    outputs:
+      docs_changed: ${{ steps.check_changes.outputs.docs_changed }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Sync Physics Commons grades and repository indexes
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/sync_scores.py
+
+      - name: Check whether site data changed
+        id: check_changes
+        run: |
+          if [ -n "$(git status --porcelain -- docs/data.js docs/index.html)" ]; then
+            echo "docs_changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "docs_changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Re-render Open Graph share card
+        if: steps.check_changes.outputs.docs_changed == 'true'
+        run: python3 scripts/render_og_card.py
+
+      - name: Validate updated repository
+        run: python3 scripts/check_repo.py --base HEAD
+
+      - name: Commit and push updated indexes
+        if: success()
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "Qingyun Qian"
+          git config user.email "69110244+QingyunQian@users.noreply.github.com"
+          git add INDEX.md README.md docs/data.js docs/index.html docs/og-card.png challenges/README.md proposals/README.md evidence/README.md
+          if git diff --cached --quiet; then
+            echo "No staged changes."
+            exit 0
+          fi
+          git commit -m "chore: sync Physics Commons grades and site data"
+          git push origin main || (git pull --rebase origin main && git push origin main)
+
+  deploy-pages:
+    needs: sync
+    if: needs.sync.outputs.docs_changed == 'true'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - name: Check out latest main
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

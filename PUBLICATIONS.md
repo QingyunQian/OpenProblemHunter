@@ -1,5 +1,7 @@
 # Publication ranking
 
+> **Archived snapshot (23 December 2026).** This early ranking covers an initial subset of 26 results and is no longer actively updated. See [README.md](README.md) and [INDEX.md](INDEX.md) for current accepted results and grades.
+
 The order weighs four things: how much the question matters outside this project, how completely it is answered, whether someone else got there first, and how much proof risk remains. It is our own judgement, so a Grade A result can rank below an ungraded one. Priority searches were partial and should be repeated before any submission.
 
 Statuses are synced with [INDEX.md](INDEX.md) as of 23 December 2026. See [README.md](README.md) for the overview.

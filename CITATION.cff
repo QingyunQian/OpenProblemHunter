@@ -14,7 +14,8 @@ url: "https://qingyunqian.github.io/OpenProblemHunter/"
 license:
   - Apache-2.0
   - CC-BY-4.0
-date-released: "2026-12-23"
+version: "2026.12.29"
+date-released: "2026-12-29"
 keywords:
   - physics
   - open-problems
