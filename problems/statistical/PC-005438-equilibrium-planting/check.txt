@@ -1,0 +1,25 @@
+conditional sign orbit T 0.19 total variation below 1e-12
+conditional sign orbit T 0.21 total variation below 1e-12
+conditional sign orbit T 0.23 total variation below 1e-12
+Haar T 0.19 mean H/N -0.435343
+Haar T 0.21 mean H/N -0.428760
+Haar T 0.23 mean H/N -0.422223
+ROM T 0.19
+  qEA 0.980511 q 0.982460 fixed [0.024208 0.03515 ] typical [0.024622 0.035766] relative split [-0.0168 -0.0172]
+  substituting saddle source away from saddle [0.02695  0.039136]
+  qEA 0.980511 q 0.984409 fixed [0.020554 0.029841] typical [0.021201 0.030802] relative split [-0.0305 -0.0312]
+  substituting saddle source away from saddle [0.025747 0.037384]
+ROM T 0.21
+  qEA 0.967679 q 0.970911 fixed [0.048151 0.069905] typical [0.049562 0.072001] relative split [-0.0285 -0.0291]
+  substituting saddle source away from saddle [0.053622 0.077882]
+  qEA 0.967679 q 0.974143 fixed [0.039569 0.057404] typical [0.04167  0.060523] relative split [-0.0504 -0.0515]
+  substituting saddle source away from saddle [0.049491 0.071848]
+ROM T 0.23
+  qEA 0.946886 q 0.952197 fixed [0.11154  0.162377] typical [0.117228 0.170838] relative split [-0.0485 -0.0495]
+  substituting saddle source away from saddle [0.124081 0.180792]
+  qEA 0.946886 q 0.957509 fixed [0.085385 0.124046] typical [0.093117 0.135537] relative split [-0.083  -0.0848]
+  substituting saddle source away from saddle [0.106046 0.154293]
+spherical p=3 T 0.59
+  qEA 0.633915 q 0.670524 fixed [0.478482 0.665695] typical [0.529282 0.740266] relative split [-0.096  -0.1007]
+  qEA 0.633915 q 0.707132 fixed [0.286994 0.394283] typical [0.337604 0.468163] relative split [-0.1499 -0.1578]
+PASS
