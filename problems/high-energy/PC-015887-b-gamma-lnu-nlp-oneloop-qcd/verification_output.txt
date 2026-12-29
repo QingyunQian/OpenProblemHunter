@@ -1,0 +1,107 @@
+==============================================================================
+SUITE 1: 1-Loop Master Integrals & 1-Mass Triangle IBP Reductions
+==============================================================================
+  IBP I(1,1,1): rel_err vs 30-digit mpmath = 5.88e-30
+  IBP I(1,1,2): rel_err vs 30-digit mpmath = 4.18e-29
+  IBP I(2,1,1): rel_err vs 30-digit mpmath = 9.56e-29
+  IBP I(1,2,1): rel_err vs 30-digit mpmath = 9.40e-29
+  Master B0(R) O(eps^1) sign/value check: rel_err = 5.50e-19
+  [PASS] Suite 1: All 1-loop masters & triangle IBP reductions verified to < 1e-18.
+
+==============================================================================
+SUITE 2: Mechanism (B) -- Heavy b-Quark Photon Emission (Q_b)
+==============================================================================
+  Soft limit x -> 0: C_V^(b,1)(0) = +4.195e-08 (exact 0), C_A^(b,1)(0) = +6.0000000015 (exact +6)
+  Endpoint x -> 1  : C_V^(b,1)(1) = +2.2898681338 (exact pi^2/3 - 1 = +2.2898681337)
+                     C_A^(b,1)(1) = +6.8696044012 (exact pi^2 - 3   = +6.8696044011)
+  QED Low theorem  : C_V^(b,1)(0) = 0 confirms exact UV/IR cancellation & QED Ward identity in physical f_B.
+  At Eg = 1.5 GeV (x=0.625): C_V^(b,1) = +1.77062, C_A^(b,1) = +6.61183, Dxi_b^(1)/Dxi_b^(0) = +4.19123, xi_b^(1)/Dxi_b^(0) = -2.42061
+  [PASS] Suite 2: Mechanism (B) exact limits, Ward identity & induced xi_b^(1) verified.
+
+==============================================================================
+SUITE 3: Mechanism (A) -- Local HC Propagator Expansion (Delta_xi_hc)
+==============================================================================
+  Exact 1-loop scale cancellation d(C + J + K^-1)/d(ln mu) = 0  [+1/2 - 2 + 3/2 = 0]
+  Exact 1/eps pole sum (Hard + HC + HQET)                  = 0
+  Smooth x -> 1 limits: C_A(1) = -log(mb) + log(mu_h) - 1, xi_ind_coeff(1) = -Lh - 1/2
+  RG invariance checks: d/d(ln mu_h) = 0, d/d(ln mu_hc) = 0
+  [PASS] Suite 3: Mechanism (A) exact matching, poles, RG & induced piece verified.
+
+==============================================================================
+SUITE 4: Mechanism (C) -- 1/m_b HQET Expansion, RPI & Induced Breaking
+==============================================================================
+  Exact RPI derivative x*dC_perp^(1)/dx check: err = 6.32e-16
+  Smooth x -> 1 limit of x*dC_perp^(1)/dx    = 2*Lh - 1/2
+  Opposite-chirality F2^(1)(x -> 1)          = 1
+  RPI Jet J_hqe^(1) == J_perp^(1) exact      = (2/eps^2, -2*Lp/eps, Lp^2 - pi^2/6 - 1)
+  Induced Delta_xi_[phi+]^(1) mu-cancellation: d(H+J+S)/d(ln mu) = 0  [+3 - 5 + 2 = 0, const 6-10+4=0]
+  [PASS] Suite 4: Mechanism (C) exact RPI, F2, and induced symmetry breaking verified.
+
+==============================================================================
+SUITE 5: Mechanism (D) -- Non-Local Propagator, g_+(omega) & Double-Counting
+==============================================================================
+  O(n.k / (2 E om)) 1-loop HC jet    : -3*Lp + 2 + 3/eps
+  Off-shell k_perp^2 - J_LP          : -4*Lp + 5 + 4/eps
+  On-shell EOM g_+(omega) - J_LP     : -Lp + 3 + 1/eps
+  Exact off-shell (k^2 != 0) nbar/2 coeff : 1 - kp2/(2*Eg*om)  (kn/(2*Eg) CANCELS IDENTICALLY!)
+  Setting k^2 = 0 prematurely (2308 Eq.22): 1 - kn/(2*Eg)  (spurious -kn/(2*Eg) -> double counts EOM!)
+  [PASS] Suite 5: Mechanism (D) exact 1-loop HC jets & double-counting theorem verified.
+
+==============================================================================
+SUITE 6: Mechanism (E) -- 3-Particle Higher-Twist B-LCDAs (SCET + BJM Match)
+==============================================================================
+  Dual BJM H^(22)_qh action on 1/(w1(w1+w2)): log(((r/(r + 1))**r*(r + 1))**(1/r))
+  11-diagram SCET C_F 1/eps pole (non-L1)/2 : log(r/(r + 1)) + log(r + 1)/r
+  EXACT SYMBOLIC RESIDUAL (for all r > 0)   : 0
+  Exact J_E,CF(L1=0, r=1)                   = -2 - pi**2/6 + log(2) (-2.951787)
+  Twist-3 Phi_3(w1, w2) SCET decoupling     : Hard = C_perp(x, mu_h), HC = J_perp(2 E_g w1, mu_hc) [exact].
+  [PASS] Suite 6: Mechanism (E) exact BJM kernel match (0 residual) & 3P jets verified.
+
+==============================================================================
+SUITE 7: Mechanism (F) -- Higher-Twist Photon-LCDA NLO & Eq.(27) Correction
+==============================================================================
+  Exact -1/16*Box_4[(r3-r2)/(r1-1)]/(r3-r2) = 1/(4*(r1 - 1)**2) - 1/(2*(r1 - 1)**3)  [EXACT MATCH!]
+  Corrected Eq.(27) triple-pole check: Ba+Bb = +0.5386498960, IBP Box_4 = +0.5386498873 (rel=1.62e-08)
+  Twist-3 psi^(v) dispersion match   : 2308 = +0.008060621023, disp = +0.008060621023 (rel=7.68e-14)
+  Twist-2 Eq.(26) rho^(1)(s=25) check: Rich = -29.4015079272, 2308 = -29.4015078070 (rel=4.09e-09)
+  Twist-3 T_3^(1) smoothness r1->r2  : finite limit verified (-4*log(1 - r2) + 1 + log(1 - r2)/r2 - 1/r2 - log(1 - r2)/r2**2)
+  [PASS] Suite 7: Mechanism (F) exact Box_q, Eq.(27) fix, Eq.(26) & T_3^(1) verified.
+
+==============================================================================
+SUITE 8: Full Phenomenology, Scale Uncertainties & Belle II Delta_BR / lambda_B
+==============================================================================
+  LP NNLL Benchmark R(2.2 GeV)/(fB/lamB): 0.6525 vs 2308.16436 Eq.(32) = 0.6420 (diff = +1.64%)
+
+  Mechanism-by-Mechanism LO-NLP -> NLO-NLP Breakdown (lamB = 0.350 GeV, Exponential):
+    Eg=1.25 GeV | LP=+0.6224 | FV: +0.7550->+0.7618 ( +0.9%) | FA: +0.4076->+0.5410 (+32.7%) | FV-FA_hat: +0.1954->+0.0688 (-64.8%)
+    Eg=1.50 GeV | LP=+0.4991 | FV: +0.6163->+0.6292 ( +2.1%) | FA: +0.3788->+0.4379 (+15.6%) | FV-FA_hat: +0.1109->+0.0646 (-41.8%)
+      Mech (A) Local HC Dxi_hc + xi_ind : FV +0.0678->+0.0569 | FA -0.0678->-0.0572
+      Mech (B) Heavy b-quark Q_b        : FV -0.0232->-0.0242 | FA +0.0232->+0.0269
+      Mech (C) 1/mb HQE + Dxi_ind       : FV -0.0190->-0.0155 | FA -0.0190->-0.0160
+      Mech (D) 2P twist-4 g_+           : FV -0.0770->-0.0649 | FA -0.0770->-0.0649
+      Mech (E) 3P twist-4 psi4-tpsi4    : FV -0.0385->-0.0336 | FA -0.0385->-0.0336
+      Mech (F-LT) Twist-2 photon [NLO]  : FV +0.2607->+0.2607 | FA +0.2607->+0.2607
+      Mech (F-HT) Higher-twist photon   : FV -0.0537->-0.0493 | FA -0.0754->-0.0505
+    Eg=2.00 GeV | LP=+0.3525 | FV: +0.4370->+0.4444 ( +1.7%) | FA: +0.2939->+0.3194 ( +8.7%) | FV-FA_hat: +0.0480->+0.0300 (-37.6%)
+    Eg=2.20 GeV | LP=+0.3141 | FV: +0.3894->+0.3965 ( +1.8%) | FA: +0.2668->+0.2872 ( +7.7%) | FV-FA_hat: +0.0362->+0.0229 (-36.7%)
+
+  NLP Scale-Uncertainty Summary at Eg = 1.50 GeV:
+    HC   mu_hc in [1.0, 2.0] GeV: d(FV_NLP) 0.0028 -> 0.0075 | d(FA_NLP) 0.0138 -> 0.0036
+    Hard mu_h  in [mb/2, 2*mb]  : d(FV_NLP) 0.0000 -> 0.0067 | d(FA_NLP) 0.0000 -> 0.0117
+    LCSR nu    in [3.0, 6.0] GeV: d(FV_NLP) 0.0219 -> 0.0250 | d(FA_NLP) 0.0534 -> 0.0322
+
+  Belle II Partial Branching Fractions (lamB = 0.350 GeV) & Extracted lambda_B Shifts:
+    Model I  (Exponential)  :
+      Delta_BR(1.25): 2.286 -> 2.529 x10^-6 (+10.6%) | Delta_BR(1.50): 1.667 -> 1.817 x10^-6 ( +9.0%) | Delta_BR(2.00): 0.593 -> 0.638 x10^-6 ( +7.6%) | R(2.0,1.5): 0.3557->0.3512
+      Extracted lamB @ BR(1.5)=1.5e-6: 369.6 -> 388.2 MeV (+18.6 MeV, +5.0%) | @ BR(1.5)=1.0e-6: 458.4 -> 486.8 MeV (+28.4 MeV, +6.2%)
+    Model II (Local Duality):
+      Delta_BR(1.25): 2.233 -> 2.472 x10^-6 (+10.7%) | Delta_BR(1.50): 1.632 -> 1.780 x10^-6 ( +9.1%) | Delta_BR(2.00): 0.583 -> 0.627 x10^-6 ( +7.7%) | R(2.0,1.5): 0.3571->0.3526
+      Extracted lamB @ BR(1.5)=1.5e-6: 365.8 -> 384.3 MeV (+18.6 MeV, +5.1%) | @ BR(1.5)=1.0e-6: 454.7 -> 483.3 MeV (+28.5 MeV, +6.3%)
+    Model III (2-Param BJM) :
+      Delta_BR(1.25): 2.258 -> 2.499 x10^-6 (+10.7%) | Delta_BR(1.50): 1.648 -> 1.797 x10^-6 ( +9.0%) | Delta_BR(2.00): 0.587 -> 0.632 x10^-6 ( +7.7%) | R(2.0,1.5): 0.3563->0.3518
+      Extracted lamB @ BR(1.5)=1.5e-6: 367.6 -> 386.1 MeV (+18.5 MeV, +5.0%) | @ BR(1.5)=1.0e-6: 456.3 -> 484.8 MeV (+28.4 MeV, +6.2%)
+  [PASS] Suite 8: Full phenomenology, scale uncertainties & Belle II tables verified.
+
+==============================================================================
+ALL 8 VERIFICATION SUITES PASSED SUCCESSFULLY (elapsed: 212.43s)
+==============================================================================
