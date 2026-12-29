@@ -18,7 +18,9 @@ for varying in (False,True):
         assert abs(n.var()/v-1)<.12
         w=np.log(old+1)-np.log(n)
         if i in (2,4,6,8,9):
-            print(int(varying),i,'beta analytic and sim, var log count, var log step',mu/np.sqrt(v),((old-b).mean()/b.std()),np.log(n).var(),w.var())
+            k_an=(1+(N-1)*(.5**(i-1)))/(1+mu)
+            k_sim=(old+1).mean()/n.mean()
+            print(int(varying),i,'k analytic and sim, beta analytic and sim, var log count, var log step',k_an,k_sim,mu/np.sqrt(v),((old-b).mean()/b.std()),np.log(n).var(),w.var())
 # Full rows simulated from original boundaries, pool left-started runs.
 from scipy.special import ndtri
 for i in (2,4,6,8):

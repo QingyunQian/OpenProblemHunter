@@ -1,50 +1,71 @@
-Nx update end CFL, final M, sample r* 141 8 1400 0.36 4.349195722966139 -20.285714285714285
-ell n, peak time, height, last/full max, interior 6 3 207.5 8.785867822179821e-08 0.01258179618238549 True
-ell n, peak time, height, last/full max, interior 6 2 297.5 2.711026562737752e-10 0.3172692625257371 True
-ell n, peak time, height, last/full max, interior 4 1 509.0 1.041093365976139e-07 0.38254746305220794 True
-ell n, peak time, height, last/full max, interior 6 1 1076.0 1.0990501884504198e-08 0.9437783647991986 True
-Nx update end CFL, final M, sample r* 141 8 1800 0.36 5.437208818972417 -20.285714285714285
-ell n, peak time, height, last/full max, interior 6 3 207.5 8.785867822179821e-08 0.006939566359615806 True
-ell n, peak time, height, last/full max, interior 6 2 297.5 2.711026562737752e-10 0.21250683584983657 True
-ell n, peak time, height, last/full max, interior 4 1 509.0 1.041093365976139e-07 0.33077069855418284 True
-ell n, peak time, height, last/full max, interior 6 1 1076.0 1.0990501884504198e-08 0.7915569494234815 True
-Nx update end CFL, final M, sample r* 211 8 1800 0.36 5.64705324454725 -19.88095238095238
-ell n, peak time, height, last/full max, interior 6 3 208.5 1.094769279386625e-07 0.0073489898305783554 True
-ell n, peak time, height, last/full max, interior 6 2 297.0 2.991631093818079e-10 0.19886931771391508 True
-ell n, peak time, height, last/full max, interior 4 1 496.0 1.0932881977399104e-07 0.30814286607852714 True
-ell n, peak time, height, last/full max, interior 6 1 1037.5 1.1415481864033308e-08 0.7621236985274401 True
-Nx update end CFL, final M, sample r* 281 8 1800 0.36 5.7077447238991565 -19.982142857142858
-ell n, peak time, height, last/full max, interior 6 3 208.5 1.1215515751976084e-07 0.007313794658556536 True
-ell n, peak time, height, last/full max, interior 6 2 297.0 3.0718822845087365e-10 0.19288276544125313 True
-ell n, peak time, height, last/full max, interior 4 1 496.0 1.1066238701360824e-07 0.3042933135571967 True
-ell n, peak time, height, last/full max, interior 6 1 1025.5 1.1550911955206162e-08 0.754193731892429 True
-Nx update end CFL, final M, sample r* 281 8 1800 0.18 5.707718616726738 -19.982142857142858
-ell n, peak time, height, last/full max, interior 6 3 208.5 1.1219088654685997e-07 0.007312646178565297 True
-ell n, peak time, height, last/full max, interior 6 2 297.0 3.079719407854948e-10 0.19135631224399932 True
-ell n, peak time, height, last/full max, interior 4 1 496.0 1.1045864709631986e-07 0.3034633843237171 True
-ell n, peak time, height, last/full max, interior 6 1 1025.5 1.1550733347342322e-08 0.7542249974708206 True
-Nx update end CFL, final M, sample r* 281 4 1800 0.36 5.707756209742584 -19.982142857142858
-ell n, peak time, height, last/full max, interior 6 3 208.0 1.1050134035872357e-07 0.00741335036849559 True
-ell n, peak time, height, last/full max, interior 6 2 271.5 4.166363932642885e-10 0.14233427507026347 True
-ell n, peak time, height, last/full max, interior 4 1 471.5 1.127418246574104e-07 0.298816003140412 True
-ell n, peak time, height, last/full max, interior 6 1 1019.0 1.1579304898141286e-08 0.7526540317784998 True
-Nx update end CFL, final M, sample r* 281 2 1800 0.36 5.707735140482412 -19.982142857142858
-ell n, peak time, height, last/full max, interior 6 3 207.5 1.0940071560022421e-07 0.007482947629646285 True
-ell n, peak time, height, last/full max, interior 6 2 247.5 2.2274251759185786e-10 0.26564141303818256 True
-ell n, peak time, height, last/full max, interior 4 1 496.0 1.1051073803744629e-07 0.3047078789705248 True
-ell n, peak time, height, last/full max, interior 6 1 1019.0 1.159436483338874e-08 0.751833314086825 True
-Nx update end CFL, final M, sample r* 281 1 1800 0.36 5.7078594503241495 -19.982142857142858
-ell n, peak time, height, last/full max, interior 6 3 207.5 1.088161308089341e-07 0.007520156456667214 True
-ell n, peak time, height, last/full max, interior 6 2 247.5 2.2229335194176187e-10 0.26616723561626626 True
-ell n, peak time, height, last/full max, interior 4 1 496.0 1.1055900433885974e-07 0.30457382219641815 True
-ell n, peak time, height, last/full max, interior 6 1 1019.0 1.16023651750555e-08 0.7513719589085998 True
-Nx update end CFL, final M, sample r* 281 0.5 1800 0.36 5.707950832000742 -19.982142857142858
-ell n, peak time, height, last/full max, interior 6 3 207.5 1.0854512235625579e-07 0.0075373237946196655 True
-ell n, peak time, height, last/full max, interior 6 2 247.5 2.2211569318530507e-10 0.26637240448389277 True
-ell n, peak time, height, last/full max, interior 4 1 496.0 1.1060209639498649e-07 0.30445221075358286 True
-ell n, peak time, height, last/full max, interior 6 1 1019.0 1.1606360823059616e-08 0.7511369478591946 True
-Nx update end CFL, final M, sample r* 409 0.5 1800 0.36 5.7494835624509895 -20.0
-ell n, peak time, height, last/full max, interior 6 3 207.5 1.1071842031276191e-07 0.007500077936777964 True
-ell n, peak time, height, last/full max, interior 6 2 247.5 2.2677283768037695e-10 0.2597909844352474 True
-ell n, peak time, height, last/full max, interior 4 1 496.0 1.112239781155104e-07 0.3014903092540305 True
-ell n, peak time, height, last/full max, interior 6 1 1012.5 1.1700412640547675e-08 0.7455330297004207 True
+
+==============================================================================
+MODULE 1: Symbolic Wave-Kinetic Collision-Invariant & Obstruction Proofs
+==============================================================================
+2<->1 vertex dZ: 3*a*b*(a + b)
+3<->1 vertex dZ: 3*(a + b)*(a + c)*(b + c)
+2<->2 vertex dZ (a+b=c+d): 3*(a + b)*(a - c)*(b - c)
+2<->2 spread identity dZ: -3*s*(d_in - d_out)*(d_in + d_out)/4
+Harmonic ladder K=10: dim ker(M_21)=1 (E only), dim ker(M_31)=1 (E only), dim ker(M_22)=2 (span{N,E}), dim ker(M_21 U M_22)=1 (E only).
+Radiative enstrophy Z=(k^3) is strictly excluded from every resonant collision kernel.
+Operator commutator [H, f] psi = -psi(x)*Derivative(f(x), (x, 2)) - 2*Derivative(f(x), x)*Derivative(psi(x), x)
+Exact analytic dV/dM|_r* max error vs central FD (dM=1e-6): 1.398e-09
+MODULE 1 PASSED.
+
+==============================================================================
+MODULE 2: Window-Sensitivity Audit of Legacy Driven Model (Nx=409, upd=0.5)
+==============================================================================
+Legacy 409-pt run: final M = 5.749484, n_samples = 3601
+window          |  hw |  t(6,3) |  t(6,2) |  t(4,1) |  t(6,1) | ordered?
+hann            |  20 |   207.0 |   178.0 |   471.5 |  1003.0 | False
+hann            |  35 |   207.5 |   247.5 |   496.0 |  1012.5 | True
+hann            |  50 |   208.5 |   473.0 |   497.0 |  1019.0 | True
+hann            |  75 |   212.0 |   485.5 |   509.5 |  1031.5 | True
+hann            | 100 |   215.0 |   497.5 |   534.0 |  1044.5 | True
+blackmanharris  |  20 |   207.0 |   209.0 |   219.0 |  1003.0 | True
+blackmanharris  |  35 |   207.5 |   473.0 |   495.0 |  1007.5 | True
+blackmanharris  |  50 |   207.5 |   474.0 |   496.5 |  1012.5 | True
+blackmanharris  |  75 |   209.5 |   483.0 |   507.5 |  1020.0 | True
+blackmanharris  | 100 |   211.5 |   487.5 |   511.5 |  1030.5 | True
+(6,2) peak range across windows: [178.0, 497.5]
+(4,1) peak range across windows: [219.0, 534.0]
+Hann hw=20 puts (6,2) before (6,3): True
+MODULE 2 PASSED (confirms window dependence; legacy peak times & ordering withdrawn).
+
+==============================================================================
+MODULE 3: Closed-Cavity Conservative Hamiltonian Zerilli PDE (Exact Eigenbasis)
+==============================================================================
+
+--- Regime I: Complex U(1)-Symmetric 2<->2 Quartic Zerilli PDE ---
+Resonant quartet (ell=2): 2*0.52543 vs 0.23521+0.81553 (detuning=0.000120)
+[3A-1 U(1) Quartic eps=0.350 T=250] H0/E0=+3.90e-03, dE_tr/E0=0.0225, |dE_tot|/E0=1.83e-09, |dQ_U1|/Q0=1.78e-09, dN_lin/N0=+1.933e-04, dZ/Z0=+2.8764e-03, Z_err=1.92e-09, |dZ/Z0|/|dN_lin/N0|=14.9
+[3A-2 U(1) Quartic eps=0.175 T=1000] H0/E0=+9.77e-04, dE_tr/E0=0.0028, |dE_tot|/E0=7.11e-09, |dQ_U1|/Q0=6.93e-09, dN_lin/N0=+1.738e-05, dZ/Z0=+2.3373e-03, Z_err=7.33e-09, |dZ/Z0|/|dN_lin/N0|=134.5
+
+--- Regime II: Real Cubic Hamiltonian Zerilli PDE (localized W_c) ---
+Resonant triad: (2,3:0.39383) + (2,5:0.52543) <-> (4,9:0.91947) (detuning=0.000213)
+[3B-1 Cubic UPWARD (2,3)+(2,5)->(4,9)] dE_tr/E0=0.0173, |dE_tot|/E0=7.49e-10, dN/N0=-7.6396e-03, dZ/Z0=+4.2311e-02, Z_err=1.71e-09
+[3B-2 Cubic DOWNWARD (4,9)->(2,3)+(2,5)] dE_tr/E0=0.0089, |dE_tot|/E0=4.16e-08, dN/N0=+5.4684e-03, dZ/Z0=-1.1258e-03, Z_err=4.91e-08
+MODULE 3 PASSED.
+
+==============================================================================
+MODULE 4: Open Driven Dynamic-Mass Conservative Hamiltonian Budgets
+==============================================================================
+
+--- 4A: Complex U(1)-Symmetric Quartic Dynamic-Mass (g3=4.0, closes E_tot, Q_U1, Z_*) ---
+Nx=171 (dx=0.500, Mf=2.78633): dE=+3.92984e-01 (FE=+4.37967e-01, BE=-4.48835e-02, resE/FE=2.29e-04) | dQ=+6.56646e-01 (FQ=+6.56651e-01, resQ/FQ=7.79e-06) | dZ=+1.57493e-01 (FZ=+2.16739e-01, BZ=-5.77283e-02, CZ=-1.46786e-03, CZ/FZ=-6.7725e-03, resZ/FZ=2.30e-04)
+Nx=341 (dx=0.250, Mf=2.83418): dE=+4.01437e-01 (FE=+4.48053e-01, BE=-4.66100e-02, resE/FE=1.44e-05) | dQ=+6.69766e-01 (FQ=+6.69766e-01, resQ/FQ=3.74e-07) | dZ=+1.61223e-01 (FZ=+2.22701e-01, BZ=-5.99527e-02, CZ=-1.52191e-03, CZ/FZ=-6.8339e-03, resZ/FZ=1.44e-05)
+Nx=681 (dx=0.125, Mf=2.84679): dE=+4.03601e-01 (FE=+4.50664e-01, BE=-4.70629e-02, resE/FE=9.00e-07) | dQ=+6.73161e-01 (FQ=+6.73161e-01, resQ/FQ=1.94e-08) | dZ=+1.62175e-01 (FZ=+2.24248e-01, BZ=-6.05365e-02, CZ=-1.53600e-03, CZ/FZ=-6.8496e-03, resZ/FZ=9.12e-07)
+
+--- 4B: Real Pure Quartic Dynamic-Mass (g2=0.0, g3=2.0) ---
+Nx=171 (dx=0.500, Mf=1.70524): dE=+4.68697e-02 (FE=+4.87846e-02, BE=-1.91061e-03, resE/FE=8.80e-05) | dZ=+1.19582e-02 (FZ=+1.33628e-02, BZ=-1.39525e-03, CZ=-8.33378e-06, CZ/FZ=-6.2365e-04, resZ/FZ=7.49e-05)
+Nx=341 (dx=0.250, Mf=1.72569): dE=+4.75491e-02 (FE=+4.95111e-02, BE=-1.96170e-03, resE/FE=5.48e-06) | dZ=+1.21279e-02 (FZ=+1.35720e-02, BZ=-1.43599e-03, CZ=-8.04486e-06, CZ/FZ=-5.9276e-04, resZ/FZ=4.49e-06)
+Nx=681 (dx=0.125, Mf=1.73085): dE=+4.77245e-02 (FE=+4.96993e-02, BE=-1.97477e-03, resE/FE=3.42e-07) | dZ=+1.21715e-02 (FZ=+1.36258e-02, BZ=-1.44638e-03, CZ=-7.99395e-06, CZ/FZ=-5.8668e-04, resZ/FZ=3.00e-07)
+
+--- 4C: Real Cubic+Quartic Dynamic-Mass (g2=0.8, g3=2.0) ---
+Nx=171 (dx=0.500, Mf=1.70451): dE=+4.68934e-02 (FE=+4.88175e-02, BE=-1.91918e-03, resE/FE=1.02e-04) | dZ=+1.23307e-02 (FZ=+1.15754e-02, BZ=-1.43942e-03, CZ=+2.19620e-03, CZ/FZ=+1.8973e-01, resZ/FZ=1.26e-04)
+Nx=341 (dx=0.250, Mf=1.72396): dE=+4.75741e-02 (FE=+4.95447e-02, BE=-1.97020e-03, resE/FE=6.36e-06) | dZ=+1.25069e-02 (FZ=+1.17293e-02, BZ=-1.48105e-03, CZ=+2.25880e-03, CZ/FZ=+1.9258e-01, resZ/FZ=7.93e-06)
+Nx=681 (dx=0.125, Mf=1.72888): dE=+4.77508e-02 (FE=+4.97341e-02, BE=-1.98330e-03, resE/FE=3.97e-07) | dZ=+1.25528e-02 (FZ=+1.17694e-02, BZ=-1.49173e-03, CZ=+2.27510e-03, CZ/FZ=+1.9331e-01, resZ/FZ=5.21e-07)
+
+MODULE 4 PASSED.
+
+ALL PC-4313 MODULES PASSED in 335.83s.

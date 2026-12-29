@@ -1,6 +1,5 @@
 # Inputs and related work
 
-* [The statistics of tin whisker diameters versus the underlying film grains](https://arxiv.org/abs/1806.03515) for the physical question and comparison target.
-
-
-The count-pooled row size law is classical random chain fragmentation. See Montroll and Simha, J. Chem. Phys. 8, 721 (1940), and [Matsoukas, Eq. (12)](https://arxiv.org/pdf/2007.01178#page=3). The comparisons below use [Oudat et al., Fig. 4, Table I and Eq. (5)](https://arxiv.org/abs/1806.03515).
+- O. A. Oudat, V. Borra, D. G. Georgiev, and V. G. Karpov, *The statistics of tin whisker diameters versus the underlying film grains*, https://arxiv.org/abs/1806.03515 — source of the electroplated tin whisker fit summaries (Table I, Fig. 4), the modified log-normal law Eq. (5), and the cycle-independent $k$, $\beta$, $\langle[\delta\ln n_i]^2\rangle$ derivation Eqs. (2)–(9).
+- E. W. Montroll and R. Simha, *Theory of Depolymerization of Long Chain Molecules*, J. Chem. Phys. 8, 721 (1940) — classical combinatorial law for random linear-chain fragmentation.
+- T. Matsoukas, *Statistical Mechanics of Discrete Multicomponent Fragmentation*, https://arxiv.org/abs/2007.01178 (Eq. (12)) — modern partition-function derivation of the Montroll–Simha random chain fragmentation size distribution reproduced by the count-pooled 1D row model.

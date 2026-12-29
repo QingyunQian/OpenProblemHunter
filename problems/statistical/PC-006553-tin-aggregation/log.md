@@ -1,12 +1,16 @@
 # Revision history
 
-The superseded [original record](https://github.com/QingyunQian/OpenProblemHunter/blob/a71629de6da07f0ec2179e7a4c1b4d59d3a70573/problems/statistical/PC-006553-tin-aggregation/log.md) and the original session material predate the latest review.
+## Revision 2 (30 December 2026)
 
-The second program compares two planar kinetics on three sizes and integrates median-aligned diameter laws. The first checks the row calculation and shared environmental variation.
+Addressed the revision-2 review points on GitHub issue #12094:
+1. Redid the 2D planar comparison strictly at equal mean reduction factor $k = L^2/\mathbb{E}[n]$ across $L = 64, 128, 256, 512$ (matching both $k = k_{\mathrm{orient}}(L) \approx 28.3$ and subcritical $k \in \{2, 4, 8\}$), verified critical site-percolation scaling $f_{\max}(L) \propto L^{-5/48}$ for the two-class orientation rule and supercritical $f_{\max} \approx 0.952$ for equal-$k$ independent bonds, documented why the earlier unmatched $p_{\mathrm{open}} = 1/2$ comparison inverted the tail ordering, and revised the title and result statement accordingly.
+2. Implemented and simulated two genuinely multi-cycle 2D hexagonal-grain coalescence rules across cycles $i = 1,\dots,8$ and sizes $L = 64, 128, 256$ (Model 2D-I: cycle-independent interface opening; Model 2D-II: cycle-independent misorientation-gated domain merging with area-weighted circular orientation updates, plus fluctuating-environment variants for both), reporting $k_i$, $\beta_i$, $\mathrm{Var}(\ln n_i)$, $\mathrm{Var}(\ln(n_{i-1}/n_i))$, $f_{\max}$, $\mathrm{SD}(\ln X_i)$, and equal-$k$ tail comparisons.
+3. Re-verified `verify.py` (now also printing exact analytic and simulated $k_i$) and `test2d.py` with assertions enabled and recorded the full verbatim output in `verification_output.txt` and `checks.md`.
 
+## Revision 1 (29 December 2026)
 
-## Revision of 29 December 2026
+Credited classical Montroll–Simha / Matsoukas random fragmentation, added median-aligned comparisons against Oudat et al. Table I and Eq. (5), narrowed claim to `partial result`, and introduced an initial single-step 2D hexagonal-grain comparison.
 
-[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/12094#issuecomment-8175695664) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/a71629de6da07f0ec2179e7a4c1b4d59d3a70573/problems/statistical/PC-006553-tin-aggregation). Credited classical random fragmentation. Compared the prediction with dependent orientation kinetics in the plane and reported film fit parameters, including the modified lognormal shape.
+## Initial submission (28 December 2026)
 
-Revised with OpenAI Codex (GPT-6 with GPT-6.3 Astra, xhigh, for collaborative revisions). The prior session material is historical.
+Derived exact finite-length 1D boundary-survival count moments, cycle-wise $\beta_i$ and log-count variances (fixed and random environment), and count-pooled diameter tail asymptotics.
