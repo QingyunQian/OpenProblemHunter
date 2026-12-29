@@ -2,7 +2,7 @@
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Official problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-007542/) · [Solution](proof.md) · [Verification](verify.py) · [Output](check.txt) · [Partial research record](log.md)
+[Official problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-007542/) · [Solution](proof.md) · [Verification](verify.py) · [Output](check.txt) · [AI session record](trace/codex_session_redacted.jsonl) · [Summary log](log.md)
 
 The answer is negative. On a smooth complete spatial cylinder times a line, two oppositely directed rays meet at their first conjugate endpoint. A quartic term in the minimizing energy gives a Mellin singularity at 9/7. The four-layer polynomial does not annihilate it. For a nonnegative smooth bump away from the observation point the density-normalized contribution cannot remain bounded.
 
