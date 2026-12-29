@@ -1,0 +1,119 @@
+==============================================================================
+PC-007391 INDEPENDENT VERIFICATION SUITE
+Origin of the inflaton probability peaks around trapped patches
+==============================================================================
+
+[Check 1/8] 4-Stage Large-NG Potential Reconstruction & Mukhanov-Sasaki Spectrum
+  Case -0 (DeltaN=0.860): phi_max = 2.68483211 (V''/H^2 = -30.743, lambda_+/H = 4.2439)
+                          phi_min = 2.70006679 (V''/H^2 = +18.762, omega_min/H = 4.0635, T_osc = 1.5462 e-folds)
+                          |v_SR|  = 0.018092, Mukhanov-Sasaki P_zeta^max = 0.9928 at k/k_ref = 4.403
+  Case -1 (DeltaN=0.772): |v_SR|  = 0.036630, Mukhanov-Sasaki P_zeta^max = 0.0978 at k/k_ref = 4.403
+  -> PASS
+
+[Check 4/8] Exact Closed-Form 3D/2D Crofton Digital-Surface Geometry & Lag ODE
+  Exact <m1>,<m2>,<m3> = (0.83118964, 0.45894107, 0.20986929)
+  Exact 3D Crofton weights p1:p2:p3 = (0.447850, 0.299657, 0.252493)
+  Exact 2D Crofton weights p1:p2    = (0.585786, 0.414214)
+  Exact 3x5 Crofton Neighbor-Transition Matrix C_{n->m} [m = bulk(0), 1, 2, 3, trap]:
+    n=1: [2.01687, 1.96627, 0.46952, 0.54734, 1.00000]
+    n=2: [1.76403, 0.70172, 1.06851, 0.46575, 2.00000]
+    n=3: [1.47642, 0.97083, 0.55275, 0.00000, 3.00000]
+  Strong-coupling equilibrium u_n*/Delta_0 = (0.39124, 0.51894, 0.61111), spacing ratio = 0.72173
+  Focusing eigenvalues of (-L3): [3.45059074 5.19730785 6.31732776]
+  Crofton-ODE Case -0 (dx=dx_512):   (2.62020, 2.63706, 2.64280, 2.64685)  [CFRP 512^3: (2.620201, 2.635424, 2.641997, 2.646494)]
+  Crofton-ODE Case -1 (dx=dx_512):   (2.55890, 2.58254, 2.59208, 2.59922)  [CFRP 512^3: (2.558905, 2.583157, 2.592858, 2.599528)]
+  Crofton-ODE Case -0 (dx=2*dx_512): (2.61975, 2.62729, 2.63256, 2.63712)
+  Crofton-ODE Case -0 (4th w1=4/3):  (2.61975, 2.63713, 2.64275, 2.64721)
+  -> PASS
+
+[Compiling & running C++17+OpenMP PDE/lattice engine for Checks 2,3,5,6,7,8...]
+
+[Check 2/8] 0D Separate-Universe Zero-Bounce & Saddle-Delay Theorem
+  1001-trajectory scan: direct_escape=501, bounce_escape=0, trapped=500
+  Max positive energy increment max(dE) = 1.721e-12 (strict dissipation dE/dN <= 0)
+  Separatrix delay slope dphi/d(-ln delta): observed = 0.004193, analytical |v_SR|/lambda_+ = 0.004263
+  -> PASS
+
+[Check 3/8] 1+1D Radial FLRW PDE: Continuum Wall vs Lattice-Scale Wall Collapse
+  Continuum 3D radial (dr=0.00098): non_mono_outside = 0, wall profile (s=1,2,4,8 dr) = (2.67143, 2.66221, 2.65162, 2.64140)
+    Log-slope per doubling: d(s1->s2)=0.00922, d(s2->s4)=0.01059, d(s4->s8)=0.01022
+  Lattice-scale 3D radial (dr=0.01961): first escaping cell = 2.63777 (bulk = 2.62688)
+  Lattice-scale 1D planar (dr=0.01961): first escaping cell = 2.63516 [CFRP Peak 2 = 2.63542]
+  -> PASS
+
+[Check 5/8] 3+1D FLRW Lattice: Exact Peak Reproduction, n-Stratification, Seed Invariance & Case -1
+  C0_S8   (f_trap=0.4281): peaks = [2.61925(59.2), 2.63575(10.5), 2.64225(8.8), 2.64675(8.2)]
+    n=0: frac=0.46515, mean=2.622311, mode=2.61925, std=0.00349
+    n=1: frac=0.04839, mean=2.635587, mode=2.63575, std=0.00187
+    n=2: frac=0.03352, mean=2.641691, mode=2.64225, std=0.00157
+    n=3: frac=0.02425, mean=2.646443, mode=2.64675, std=0.00159
+    n=4: frac=0.00058, mean=2.650863, mode=2.65075, std=0.00107
+  C0_S42  (f_trap=0.4217): peaks = [2.62025(61.3), 2.63575(11.1), 2.64225(9.1), 2.64675(8.9)]
+    n=0: frac=0.46355, mean=2.622484, mode=2.62025, std=0.00346
+    n=1: frac=0.05330, mean=2.635607, mode=2.63575, std=0.00188
+    n=2: frac=0.03541, mean=2.641687, mode=2.64175, std=0.00157
+    n=3: frac=0.02548, mean=2.646455, mode=2.64675, std=0.00161
+    n=4: frac=0.00053, mean=2.650877, mode=2.65075, std=0.00122
+  C0_S137 (f_trap=0.4121): peaks = [2.62025(69.8), 2.63525(10.7), 2.64225(8.8), 2.64625(7.9)]
+    n=0: frac=0.47948, mean=2.622281, mode=2.62025, std=0.00337
+    n=1: frac=0.05144, mean=2.635526, mode=2.63525, std=0.00188
+    n=2: frac=0.03355, mean=2.641724, mode=2.64225, std=0.00162
+    n=3: frac=0.02284, mean=2.646423, mode=2.64625, std=0.00152
+    n=4: frac=0.00057, mean=2.650759, mode=2.65075, std=0.00110
+  C1_S8   (f_trap=0.2568): peaks = [2.55768(48.2), 2.58275(5.9), 2.59175(4.7), 2.59818(3.3)]
+    n=0: frac=0.65043, mean=2.560908, mode=2.55768, std=0.00611
+    n=1: frac=0.04522, mean=2.583687, mode=2.58275, std=0.00340
+    n=2: frac=0.02942, mean=2.593088, mode=2.59239, std=0.00351
+    n=3: frac=0.01781, mean=2.601136, mode=2.60011, std=0.00473
+    n=4: frac=0.00028, mean=2.611057, mode=2.60782, std=0.00788
+  Seed spread for n=1 mean across 3 seeds: 0.000081 (mean=2.635573, CFRP 512^3=2.635424)
+  Seed spread for n=2 mean across 3 seeds: 0.000037 (mean=2.641701, CFRP 512^3=2.641997)
+  Seed spread for n=3 mean across 3 seeds: 0.000032 (mean=2.646440, CFRP 512^3=2.646494)
+  Time-resolved shell bifurcation (C0_S8):
+    N=1.50: trap=2.68796 | n0=2.68087 n1=2.68370 n2=2.68421 n3=2.68449 | d10=0.00282 d21=0.00051 d32=0.00028
+    N=2.01: trap=2.69709 | n0=2.67291 n1=2.67841 n2=2.68052 n3=2.68224 | d10=0.00550 d21=0.00211 d32=0.00171
+    N=2.51: trap=2.70081 | n0=2.66450 n1=2.67226 n2=2.67556 n3=2.67850 | d10=0.00775 d21=0.00330 d32=0.00294
+    N=3.00: trap=2.69941 | n0=2.65595 n1=2.66620 n2=2.67073 n3=2.67436 | d10=0.01025 d21=0.00453 d32=0.00363
+    N=3.51: trap=2.69977 | n0=2.64702 n1=2.65891 n2=2.66425 n3=2.66838 | d10=0.01189 d21=0.00534 d32=0.00413
+    N=4.00: trap=2.70016 | n0=2.63818 n1=2.65090 n2=2.65667 n3=2.66113 | d10=0.01271 d21=0.00577 d32=0.00446
+    N=4.51: trap=2.70001 | n0=2.62906 n1=2.64219 n2=2.64820 n3=2.65286 | d10=0.01312 d21=0.00601 d32=0.00466
+  -> PASS
+
+[Check 6/8] Finite-Difference Stencil-Order & 27-Point Isotropy Tests
+  2nd-order 6-nbr : peaks = [2.61925(59.2), 2.63575(10.5), 2.64225(8.8), 2.64675(8.2)]
+  4th-order 12-nbr: peaks = [2.62025(61.7), 2.63675(9.7), 2.64375(8.8), 2.64875(8.1)]
+  27-pt isotropic : peaks = [2.61975(58.5), 2.63475(9.6), 2.63725(8.8), 2.64025(8.1)]
+  4th-order shift vs 2nd-order (n=1,2,3): (+0.00108, +0.00153, +0.00172)
+  27-pt shift vs 2nd-order     (n=1,2,3): (-0.00073, -0.00203, -0.00291)
+  -> PASS
+
+[Check 7/8] Continuum-Limit dx-Scaling & 2+1D Dimensionality Test
+  2x coarser  (dx=0.03906): n1=2.62749 n2=2.63202 n3=2.63606 | f_shell=0.21955 (p1=0.4727, p2=0.3274, p3=0.1999) f4=0.00443
+  1x (dx_512) (dx=0.01953): n1=2.63559 n2=2.64169 n3=2.64644 | f_shell=0.10616 (p1=0.4558, p2=0.3157, p3=0.2284) f4=0.00058
+  2x finer    (dx=0.00977): n1=2.64626 n2=2.65276 n3=2.65741 | f_shell=0.05773 (p1=0.4526, p2=0.3106, p3=0.2368) f4=0.00007
+  Shift (dx_512 -> dx_512/2) for n=1,2,3: (+0.01067, +0.01107, +0.01097) [|v_SR|*ln 2 = +0.01254]
+  Shell volume-fraction halving ratios: f(1x)/f(2x) = 0.4835, f(0.5x)/f(1x) = 0.5438 [theory: 0.500]
+  2+1D (256^2, dx=dx_512): peaks = [2.62075(67.4), 2.63575(14.5), 2.64275(12.4)] (total peaks = 3 => exactly d=2 subsidiary peaks!)
+    n=1: frac=0.07079 mean=2.63569; n=2: frac=0.04347 mean=2.64262; n=3: frac=0.00053
+    2D Crofton weights: obs (0.6196, 0.3804) vs exact (0.5858, 0.4142)
+  -> PASS
+
+[Check 8/8] Question 2: Correlated Separate-Universe Null Test & EVS Audit
+  Correlated separate-universe (kappa_grad->0 at N=1.5, IDENTICAL 3D IC):
+    f_trap = 0.4264 (full 3D = 0.4281), peaks = [2.61975(74.8)] (subsidiary peaks = 0)
+    n=0: SU mean=2.62063 std=0.00239  vs  Full-3D mean=2.62231 std=0.00349
+    n=1: SU mean=2.62588 std=0.00216  vs  Full-3D mean=2.63559 std=0.00187
+    n=2: SU mean=2.62873 std=0.00333  vs  Full-3D mean=2.64169 std=0.00157
+    n=3: SU mean=2.63246 std=0.00477  vs  Full-3D mean=2.64644 std=0.00159
+  Sub-population separation Delta_phi / sigma_avg:
+    Full 3D lattice:         (1->2) = 3.55 sigma, (2->3) = 3.01 sigma  (sharply resolved!)
+    Correlated SU (kappa=0): (1->2) = 1.04 sigma, (2->3) = 0.92 sigma  (merged/unimodal!)
+  EVS box-volume audit (L=1.25 vs L=10.0, 512x change in N_indep ~ 371 vs 189824):
+    EVS predicted spacing ratio dphi(L=10)/dphi(L=1.25) = ln(N_sm)/ln(N_512) = 0.487
+    Observed spacing ratio dphi_23(512^3)/dphi_23(64^3) = 1.077 (volume-invariant!)
+    Observed total subsidiary-peak volume fraction = 0.1062 (~11%) vs single-patch 1/N_indep ~ 5.3e-06
+  -> PASS
+
+==============================================================================
+ALL 8 INDEPENDENT VERIFICATION SUITES PASSED!
+==============================================================================
