@@ -1,0 +1,89 @@
+==============================================================================
+SUITE 1: EXACT 4D SECOND-ORDER SCHWARZSCHILD HORIZON-SHEAR PERTURBATION THEORY
+==============================================================================
+  Symmetry check: Wigner 3j(4,4,6; 2,0,-2) = -1.6e-17 (exact 0; slicing/zeta invariant)
+  Stationary 1+log trumpet: alpha_c=0.162278, r_c=1.540569M, alpha_H=0.376179, h'(2M)=3.533294
+  Verified linear QNM (2,0): w_20 = 0.37367168 -0.08896232j
+  Channel     |  G2_err | EH(l.dv=1) |  EF MOTS | 1+log l.dt | 1+log PK
+  20x20->20   | 2.5e-07 |     1.6390 |   1.5055 |     2.2794 |   1.0419
+  20x20*->20  | 4.5e-08 |     0.7738 |   1.3632 |     1.7333 |   0.7231
+  21x20->20   | 7.9e-07 |     3.0188 |   2.7803 |     4.2137 |   1.8300
+  21x20*->20  | 3.5e-07 |     2.1510 |   2.5393 |     3.2435 |   1.5839
+  21x21->20   | 2.5e-06 |     1.5808 |   1.4783 |     2.1383 |   0.8973
+  30x30->20   | 2.8e-07 |     0.8361 |   0.8361 |     1.4225 |   0.6191
+  30x30*->20  | 7.3e-07 |     1.0567 |   1.0567 |     1.2367 |   0.5480
+  20x40->20   | 1.2e-06 |     0.9023 |   0.7526 |     1.9009 |   0.8270
+  20*x40->20  | 2.3e-06 |     1.0039 |   0.6559 |     0.9978 |   0.6732
+  20x20->40   | 1.5e-08 |     1.0166 |   1.0093 |     1.6118 |   0.6866
+  20x40->40   | 5.3e-08 |     2.4337 |   2.1613 |     2.0592 |   1.0498
+  20x40->60   | 6.7e-08 |     2.7043 |   2.7192 |     3.6125 |   1.6562
+  20x60->60   | 1.6e-07 |     2.6556 |   2.4350 |     1.7523 |   0.9303
+  40x40->60   | 1.1e-07 |     0.7331 |   0.6442 |     0.6442 |   0.3427
+  [PASS] Suite 1 passed all 14 exact 4D GR channels in 10.54s.
+
+==============================================================================
+SUITE 2: EXACT 1+log TRUMPET GAUGE QNM SPECTRUM & SIDEBAND AMPLIFICATION
+==============================================================================
+  l=0: N=36: 0.3132820-0.1700014j | N=48: 0.3132825-0.1700010j | N=60: 0.3132844-0.1700010j
+  l=1: N=36: 0.6413551-0.1591915j | N=48: 0.6413550-0.1591914j | N=60: 0.6413548-0.1591916j
+  l=2: N=36: 1.0253188-0.1589027j | N=48: 1.0253187-0.1589027j | N=60: 1.0253188-0.1589029j
+  Sum sideband frequency: w_20 + w_g^(0,0) = 0.686954 -0.258963j
+  C_PK_sum = +0.206673+0.281809j (|.|=0.349471) | C_Khera_sum = +0.258963+0.686954j (|.|=0.734144)
+  Exact amplification |C_Khera/C_PK| = 2.1007 (mismatch power jump = 4.4131x)
+  Exact eigenfunction ratio |d_alpha/aH| / |dv/dT-1| = 1.1461
+  [PASS] Suite 2 passed.
+
+==============================================================================
+SUITE 3: 1+1D NONLINEAR CONSERVATIVE SPHERICAL 1+log PDE AT r = 2.000000M
+==============================================================================
+  [A. Small trumpet kick     ] |d_a/aH(8.2)|=0.0125 (err=0.024), |du(8.2)|=0.0111 (err=0.019), ratio=1.129 (spectral:1.146)
+  [B. Unit lapse alpha(0)=1  ] |d_a/aH(8.2)|=0.2794 (err=0.036), |du(8.2)|=0.2417 (err=0.040), ratio=1.156 (spectral:1.146)
+  [C. Pre-collapsed (1+2/r)-2] |d_a/aH(8.2)|=0.3008 (err=0.038), |du(8.2)|=0.2666 (err=0.049), ratio=1.128 (spectral:1.146)
+  [PASS] Suite 3 passed.
+
+==============================================================================
+SUITE 4: ZERO-FREE-PARAMETER VERIFICATION ON PUBLISHED S2 NR WAVEFORM (2010.15186)
+==============================================================================
+  Target exact 4D GR alpha_PK (1+log MOTS) = 1.0419
+  t0=14.0M: M(l2n3)=5.73e-07->M(+w_sum)=5.59e-09 (  103x drop) | alpha_PK: 2.681 -> 1.427 | |chi_g(8.2)|=0.514
+  t0=15.0M: M(l2n3)=4.37e-07->M(+w_sum)=7.40e-10 (  591x drop) | alpha_PK: 2.595 -> 1.035 | |chi_g(8.2)|=0.492
+  t0=16.0M: M(l2n3)=2.55e-07->M(+w_sum)=7.35e-10 (  346x drop) | alpha_PK: 2.240 -> 0.973 | |chi_g(8.2)|=0.486
+  t0=18.0M: M(l2n3)=1.56e-08->M(+w_sum)=8.16e-10 (   19x drop) | alpha_PK: 1.410 -> 1.064 | |chi_g(8.2)|=0.495
+  t0=20.0M: M(l2n3)=6.26e-09->M(+w_sum)=1.04e-10 (   60x drop) | alpha_PK: 1.342 -> 1.267 | |chi_g(8.2)|=0.345
+  Zero-free-param l.dT=1 prediction: M(8.2) jumps 10.8x (4.94e-06->5.35e-05), M(15)=3.84e-06
+    Predicted B/A^2(15, 20, 25M) = (7.39, 4.89, 2.91) [Published Fig 6b: 6.04, 3.8, 2.8]
+  [PASS] Suite 4 passed.
+
+==============================================================================
+SUITE 5: UNIFIED 9-SIMULATION COHERENT SCALING ANALYSIS (S1-S9, Fig. 3a & 3b)
+==============================================================================
+  Unboosted S1-S4: A_20 / eta = [0.04071 0.04048 0.0404  0.04033] (rel std = 0.0035)
+  Unboosted S1-S4: B / A      = [0.05779 0.05809 0.05775 0.0576 ] (rel std = 0.0031)
+  Power-law exponent B = k*A^p: Unboosted p = 0.9905 (linear, NOT 2.0!) | Boosted p = 1.5112
+  Boosted B/A^2 (P=0.9..2.1): [1.669 1.474 1.388 1.356 1.389] | Amplitude ratio S7/S2 = 6.92x
+  Unified 9-run fit [Fixed exact GR 1+log PK (1.0419)]: c_lin=0.0560, phi= 83.6 deg, RMS=1.49%
+  Unified 9-run fit [Fixed exact GR EF MOTS (1.5055)]: c_lin=0.0620, phi=113.0 deg, RMS=3.16%
+  Unified 9-run fit [Fixed exact GR EH (1.6390)     ]: c_lin=0.0639, phi=240.5 deg, RMS=3.99%
+  Unified 9-run fit [Free alpha                     ]: c_lin=0.0554, alpha=0.987, phi=281.1 deg, RMS=1.47%
+  [PASS] Suite 5 passed.
+
+==============================================================================
+SUITE 6: EXACT FISHER GRAM CONDITION NUMBER & CONTAMINANT LEAKAGE MATRIX
+==============================================================================
+  Boosted l2n2 [15,32]: cond(G)=2.00e+03 (sqrt=  44.7) | leak(20+wg)=0.326, leak(20x20*)=0.243, leak(21x20)=0.134, leak(23)=5.6e-03, leak(tail)=5.3e-03
+  Unboost l2n3 [15,40]: cond(G)=2.33e+06 (sqrt=1526.1) | leak(20+wg)=0.238, leak(20x20*)=0.147, leak(21x20)=0.078, leak(23)=7.9e-04, leak(tail)=1.4e-03
+  Condition-number jump l2n3 / l2n2 = 1164.5x (sqrt: 34.1x)
+  Projected linear gauge bias in l2n3 at |chi_g(8.2)|=0.492: <= 0.0858 * A_20 (observed Fig. 3b B/A = 0.0578)
+  [PASS] Suite 6 passed.
+
+==============================================================================
+SUITE 7: 1+1D SCHWARZSCHILD ZERILLI EVOLUTION (BRILL-LINDQUIST vs BOWEN-YORK)
+==============================================================================
+  [Brill-Lindquist (Psi!=0,Pi=0)] A_21/A_20(t_rd=8.2) = 0.694 | linear-tail fake B/A = 1.09e-05 (M_lin=1.82e-12)
+  [Bowen-York (Psi=0,Pi!=0)     ] A_21/A_20(t_rd=8.2) = 0.118 | linear-tail fake B/A = 1.54e-05 (M_lin=2.17e-12)
+  Overtone enhancement ratio (BL / BY) = 5.86x | Linear tail leakage < 1e-4 * A_20
+  [PASS] Suite 7 passed.
+
+==============================================================================
+ALL 7 VERIFICATION SUITES PASSED (total elapsed: 73.8s)
+==============================================================================
