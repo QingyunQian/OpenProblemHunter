@@ -10,7 +10,7 @@ Open problems from [OpenRSI Physics Commons](https://openrsi.foundation/openrsi-
 
 ![accepted](https://img.shields.io/badge/accepted-1848-2da44e?style=flat-square) ![grade A](https://img.shields.io/badge/grade%20A-252-bf8700?style=flat-square) ![license](https://img.shields.io/badge/license-Apache--2.0%20%2F%20CC%20BY%204.0-blue?style=flat-square)
 
-By [Qingyun Qian](https://github.com/QingyunQian) (The Hong Kong University of Science and Technology (Guangzhou)), with contributions and collaboration from [Huai-Ming Yu](https://github.com/hmyuuu).
+By [Qingyun Qian](https://github.com/QingyunQian) (The Hong Kong University of Science and Technology (Guangzhou)), with contributions and collaboration from [Huai-Ming Yu](https://github.com/hmyuuu) and thanks to [Yixiong Chen](https://scholar.google.com/citations?hl=zh-CN&user=bVHYVXQAAAAJ).
 
 </div>
 
