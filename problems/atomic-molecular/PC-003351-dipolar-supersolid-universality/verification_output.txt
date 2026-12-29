@@ -1,0 +1,88 @@
+============================================================================
+SUITE 1: MICROSCOPIC 164Dy TUBULAR eGPE, BdG, AND EHRENFEST IDENTITY
+============================================================================
+[1A] Cylindrical DDI kernel benchmark: kz=0 rel_err=3.21e-16, kz=1.5 rel_err=1.41e-15
+[1B] Reduced-3D Kirkby2025 (l=1.08 um, eta=4.25): a_rot = 91.0777 a0 (ref: 91.05-91.08 a0)
+[1C] 1D Ehrenfest identity (da=-0.005 a0): lam_Ehrenfest=0.026956, lam_direct=0.026647 (rel_diff=1.148e-02)
+  3D mod da=-0.40 a0: C=0.4412, 1-fs=0.10510, u_n=1.85878e-10, alpha_r=6.27076e-05
+  3D mod da=-0.20 a0: C=0.3219, 1-fs=0.05392, u_n=1.80265e-10, alpha_r=6.23661e-05
+  3D mod da=-0.10 a0: C=0.2327, 1-fs=0.02763, u_n=1.77220e-10, alpha_r=6.28610e-05
+
+[1D] EXACT 3D TUBE SUMMARY (Nrho=48, Nz=12, M_BdG=45, dt=93.9s):
+  a_rot              = 92.316227 a0  (Blakie2023: 92.32, Wong2026: 92.314)
+  k_r                = 1.428344/l_perp (2.227835/um), lambda_r = 2.82031 um
+  c_s (thermo / BdG) = 1.205401 / 1.203022 mm/s (diff=1.97e-03)
+  c_r (roton cone)   = 0.718969 mm/s (1.189842 HO)  [Blakie2023 Fig.3c: ~0.72 mm/s]
+  roton gap slope    = 65.6428 Hz/sqrt(a0)  [Blakie2023 Fig.3b: ~65 Hz]
+  da_rot / dn        = 3.561806e-04 a0*um (5.555464e-04 a0/n_ho)
+  n * kappa^+ * h    = 1.675281 kHz^-1  [Blakie2023 Fig.4a: ~1.67]
+  u_n (HO)           = 1.741751e-10, alpha_r (HO/a0) = 6.335593e-05
+  lambda_ac          = 0.002865  (<< 1, mean-field continuous & mechanically stable)
+  n * Delta_kappa * h= 0.004813 kHz^-1  [Blakie2023 Fig.4b: ~0.0050 kHz^-1]
+SUITE 1 PASSED.
+
+============================================================================
+SUITE 2: EXACT (1+1)D COUPLED EFT, VORTEX STIFFNESS, AND GINZBURG SCALES
+============================================================================
+[2A] Exact K_eff = (B/(hbar kr^2 c1 c2))*(c1 c2 + cs^2)/(c1 + c2) max_rel_err = 3.792e-16
+[2B] Exact static compressibility cancellation of strain-density coupling alpha_k verified (<1e-14)
+[2C] 1/|z|^3 dipolar crystal elasticity: 2*S(q)/q^2 = 1.2020561539 vs zeta(3) = 1.2020569019 (rel_err=6.22e-07)
+
+[2D] 164Dy QUANTUM FLUCTUATION & GINZBURG PARAMETERS (n=2500/um, 150 Hz):
+  Z_tau (3D BdG / 1D Madelung)  = 3.30823e-04 / 3.05805e-04 (ratio=1.0818)
+  K_SF (1D SF Luttinger param)  = 2524.23
+  N_c = m n c_r / (hbar kr^2)   = 934.79
+  d(K_bare)/d(a_rot - a_s)      = 286.36 / a0
+  da_g_unit = (dK_bare/da)^-1   = 0.003492 a0
+  da_BKT_bare (K_bare = 2/pi)   = 0.002223 a0  (G_i = 2.408e-05)
+  da_Gi_1loop                   = 0.000556 a0
+  Ginzburg freq / temp          = 3.095 Hz / 0.149 nK
+  Ginzburg xi_Gi / tau_Gi       = 36.97 um (13.1 cells) / 51.42 ms
+  KZ freeze-out at tau_Q=770 ms = 0.0859 a0 (38.7x wider than Ginzburg)
+  Crossover quench time tau_Q^Gi= 185.0 s (240x slower than 770 ms)
+  Universal BKT jump at a_BKT^- : f_n=6.29528e-04, c1-c_s=2.09390e-04 mm/s, c2=0.71862 mm/s
+SUITE 2 PASSED.
+
+============================================================================
+SUITE 3: C++17 WOLFF-CLUSTER + FOURIER-GIBBS LATTICE MONTE CARLO
+============================================================================
+[3A] MC completed (FULL mode, L=[16, 32, 64, 128], dt=445.9s)
+[3B] At m0^2 = -1.890: Upsilon(L) = [0.7759, 0.7355, 0.705, 0.6806] -> 2/pi = 0.6366
+     Anomalous dimension eta = 0.2473 +/- 0.0009 (exact BKT: 0.2500)
+[3C] Disordered-side xi(m0^2) fits (dof=6):
+     BKT essential singularity (mc=-1.890): A=0.3948, b=1.5945, chi2/dof=0.17
+     Power law (mc=-1.890):                 nu=1.5185, chi2/dof=10.12
+     Mean-field (nu=0.5, free mc):          mc=-1.7658, chi2/dof=54.36
+[3D] Incompressible compressibility kernel 2*g0*chi_E (MF ordered=1.0, disordered=0.0):
+     L= 16: ord(-2.40)=1.112, BKT(-1.89)=1.205, peak=1.338+/-0.058 (at m0^2=-1.68, kurt=2.93), dis(0.0)=0.143
+     L= 32: ord(-2.40)=1.097, BKT(-1.89)=1.178, peak=1.459+/-0.062 (at m0^2=-1.72, kurt=2.97), dis(0.0)=0.143
+     L= 64: ord(-2.40)=1.085, BKT(-1.89)=1.209, peak=1.458+/-0.142 (at m0^2=-1.80, kurt=2.67), dis(0.0)=0.144
+     L=128: ord(-2.40)=0.984, BKT(-1.89)=1.067, peak=1.546+/-0.121 (at m0^2=-1.80, kurt=2.70), dis(0.0)=0.132
+     Bergman-Halperin stability product lam_ac * (u_n chi_E^max) = 0.00443 << 1 (margin 226x!)
+[3E] Coupled nonlocal (q,w) acoustic-mode MC (L=24, c_s/c_r=1.677):
+     lam_ac=0.0000: max 2g0*chiE_tot= 1.308+/-0.098 (at m0^2=-1.80, Ups=0.537, kurt=3.31)
+     lam_ac=0.0031: max 2g0*chiE_tot= 1.325+/-0.073 (at m0^2=-1.72, Ups=0.346, kurt=2.91)
+     lam_ac=0.1000: max 2g0*chiE_tot= 1.371+/-0.084 (at m0^2=-1.72, Ups=0.712, kurt=3.12)
+     lam_ac=0.8500: max 2g0*chiE_tot= 8.198+/-0.958 (at m0^2=-0.75, Ups=3.602, kurt=2.96)
+SUITE 3 PASSED.
+
+============================================================================
+SUITE 4: EXACT KOSTERLITZ RG INTEGRATION & KIBBLE-ZUREK CROSSOVER
+============================================================================
+[4A] Kosterlitz RG ODE integration: numerical b = 4.437146 vs exact pi/sqrt(2 y0) = 4.442883 (rel_err=1.291e-03)
+[4B] Ordered-side RG flow (d=1e-4): K_ren(inf) = 0.638871 -> universal jump 2/pi = 0.636620
+[4C] C^infinity vanishing of d^2 f_sing / d(delta)^2 verified (< 1e-100 at delta = 1e-4)
+[4D] Kibble-Zurek crossover (8 a0 ramp, 164Dy n=2500/um):
+     tau_Q (s)    regime        MF da_hat (a0)   da_hat / da_BKT   KZ behavior
+      1.00e-02    Mean-field KZ      1.55530         699.60x       tau_Q^(1/3)
+      1.00e-01    Mean-field KZ      0.33508         150.73x       tau_Q^(1/3)
+      7.70e-01    Mean-field KZ      0.08593          38.65x       tau_Q^(1/3)
+      1.00e+01    Mean-field KZ      0.01555           7.00x       tau_Q^(1/3)
+      1.00e+03    Crossover          0.00072           0.32x       crossover
+      1.00e+06    Asymptotic BKT     0.00001           0.00x       tau_Q / (ln tau_Q)^2
+      1.00e+09    Asymptotic BKT     0.00000           0.00x       tau_Q / (ln tau_Q)^2
+SUITE 4 PASSED.
+
+============================================================================
+ALL 4 VERIFICATION SUITES PASSED (total elapsed: 542.7s)
+============================================================================
