@@ -1,114 +1,21 @@
-
-==============================================================================
-CHECK 1: Background Saddles, Israel Jumps, and On-Shell Actions
-==============================================================================
-  [PASS] RN Ricci scalar R = Q2*(-n**2 + 3*n - 2)/r**(2*n)
-  [PASS] Dual magnetic bulk density 16*pi*G*L_bulk = 2*Q2*(n**2 - 2*n + 1)/r**(2*n)
-  [PASS] Exterior on-shell action matches eq. (5.13) identically for D = 4, 5, 6, 7, 10
-  [PASS] Two-boundary saddle: f(r0) = (-Q2*n*r0**(2 - 2*n) + Q2*r0**(2 - 2*n) + n - 1)/(n + 1), f'(r0) = 2*f(r0)/r0, 8*pi*G*lambda = -2*n*sqrt(f(r0))/r0 < 0
-  [PASS] Multi-boundary saddle: f'(R0) = -(n-1)*f(R0)/R0, k_i = sqrt(2)*R0**(-n/2 - 1)*(M*R0*n + M*R0 - R0**n*n - R0**n)/(2*sqrt(-M*R0 + R0**n)) < 0, 8*pi*G*lambda_i = -n*sqrt(f_i)/R0 < 0
-
-==============================================================================
-CHECK 2: Tensor Harmonic Sector (D >= 5, l >= 2)
-==============================================================================
-  [PASS] Tensor extrinsic curvature variation delta(K^m_n) = (d_w H_T) T^m_n => ZERO brane Robin term
-  [PASS] Bulk tensor mass-squared = (lambda_L - 2(n-1))/r^2 = ell*(ell + n - 1)/r^2 > 0 for all D >= 5, l >= 2
-  [PASS] Tensor quadratic action I_T^(2) is strictly positive definite on both saddles
-
-==============================================================================
-CHECK 3: Vector Harmonic Sector (D >= 4, l >= 1)
-==============================================================================
-  [PASS] Off-diagonal vector brane Robin term vanishes identically on both two-boundary and multi-boundary saddles
-  [PASS] Exact S-deformation identity: V_{V+-} + f*S' - S^2 = (f/r^2)*[m_V + ((n^2-1)M +- Delta)/r^{n-1}]
-  [PASS] Analytic positivity certificate on two-boundary RN exterior: m_V + 2(n-1) >= 3n > 0 for all D >= 4, l >= 2, r0 > R0
-  [PASS] D= 4: min(r^2/f * V_tilde^{V-}) = +2.00160 > 0 | core M_{V-}^2(l=2) = +2.00000 > 0 | bulk_nodes=False
-  [PASS] D= 5: min(r^2/f * V_tilde^{V-}) = +1.86849 > 0 | core M_{V-}^2(l=2) = +1.86447 > 0 | bulk_nodes=False
-  [PASS] D= 6: min(r^2/f * V_tilde^{V-}) = +1.79734 > 0 | core M_{V-}^2(l=2) = +1.79063 > 0 | bulk_nodes=False
-  [PASS] D= 7: min(r^2/f * V_tilde^{V-}) = +1.75206 > 0 | core M_{V-}^2(l=2) = +1.74252 > 0 | bulk_nodes=False
-  [PASS] D=10: min(r^2/f * V_tilde^{V-}) = +1.68111 > 0 | core M_{V-}^2(l=2) = +1.66277 > 0 | bulk_nodes=False
-  [PASS] D=20: min(r^2/f * V_tilde^{V-}) = +1.62669 > 0 | core M_{V-}^2(l=2) = +1.57797 > 0 | bulk_nodes=False
-
-==============================================================================
-CHECK 4: Two-Boundary Scalar Harmonic Sector (D >= 4, l >= 1)
-==============================================================================
-  [PASS] Exact nonlinear R_{D-1}[U] identity verified from Christoffel symbols in D = 4 and D = 5
-  [PASS] Exact general-D action prefactor -n(n-1) r^{n-2}(1 - Q^2/r^{2n-2}) < 0 and Hamiltonian ODE verified
-  [PASS] Curvature non-vanishing (not pure gauge) at l=1: delta R^th_{r th r} = -cos(th)/r**4
-  [PASS] Curvature non-vanishing (not pure gauge) at l=2: delta R^th_{r th r} = -1/r**6
-
-  High-precision verification of I^(2)_tot[A] = delta^2(beta_L E_L + beta_R E_R) < 0:
-    D= 4 l= 1 x= 1.01 | 2n*d^2(M_L+M_R)=   -0.000341 | I^(2)_tot=   -0.000341 | rel_err=1.15e-11
-    D= 4 l= 1 x= 2.00 | 2n*d^2(M_L+M_R)=   -0.567668 | I^(2)_tot=   -0.567668 | rel_err=1.72e-14
-    D= 4 l= 2 x= 1.01 | 2n*d^2(M_L+M_R)=   -0.000096 | I^(2)_tot=   -0.000096 | rel_err=6.70e-11
-    D= 4 l= 2 x= 2.00 | 2n*d^2(M_L+M_R)=   -0.227032 | I^(2)_tot=   -0.227032 | rel_err=1.65e-13
-    D= 5 l= 1 x= 1.01 | 2n*d^2(M_L+M_R)=   -0.008148 | I^(2)_tot=   -0.008148 | rel_err=1.93e-13
-    D= 5 l= 1 x= 2.00 | 2n*d^2(M_L+M_R)=   -5.508956 | I^(2)_tot=   -5.508956 | rel_err=1.60e-14
-    D= 5 l= 2 x= 1.01 | 2n*d^2(M_L+M_R)=   -0.002314 | I^(2)_tot=   -0.002314 | rel_err=5.10e-12
-    D= 5 l= 2 x= 2.00 | 2n*d^2(M_L+M_R)=   -2.958119 | I^(2)_tot=   -2.958119 | rel_err=7.33e-14
-    D= 6 l= 1 x= 1.01 | 2n*d^2(M_L+M_R)=   -0.048021 | I^(2)_tot=   -0.048021 | rel_err=2.82e-13
-    D= 6 l= 1 x= 2.00 | 2n*d^2(M_L+M_R)=  -22.600600 | I^(2)_tot=  -22.600600 | rel_err=1.79e-14
-    D= 6 l= 2 x= 1.01 | 2n*d^2(M_L+M_R)=   -0.015324 | I^(2)_tot=   -0.015324 | rel_err=9.93e-13
-    D= 6 l= 2 x= 2.00 | 2n*d^2(M_L+M_R)=  -14.081417 | I^(2)_tot=  -14.081417 | rel_err=5.11e-14
-    D= 7 l= 1 x= 1.01 | 2n*d^2(M_L+M_R)=   -0.149000 | I^(2)_tot=   -0.149000 | rel_err=1.20e-13
-    D= 7 l= 1 x= 2.00 | 2n*d^2(M_L+M_R)=  -70.786476 | I^(2)_tot=  -70.786476 | rel_err=2.17e-14
-    D= 7 l= 2 x= 1.01 | 2n*d^2(M_L+M_R)=   -0.056352 | I^(2)_tot=   -0.056352 | rel_err=3.99e-13
-    D= 7 l= 2 x= 2.00 | 2n*d^2(M_L+M_R)=  -48.233127 | I^(2)_tot=  -48.233127 | rel_err=4.79e-14
-    D=10 l= 1 x= 1.01 | 2n*d^2(M_L+M_R)=   -0.942141 | I^(2)_tot=   -0.942141 | rel_err=5.86e-14
-    D=10 l= 1 x= 2.00 | 2n*d^2(M_L+M_R)=-1238.830605 | I^(2)_tot=-1238.830605 | rel_err=3.01e-14
-    D=10 l= 2 x= 1.01 | 2n*d^2(M_L+M_R)=   -0.533821 | I^(2)_tot=   -0.533821 | rel_err=9.80e-14
-    D=10 l= 2 x= 2.00 | 2n*d^2(M_L+M_R)= -969.513783 | I^(2)_tot= -969.513783 | rel_err=4.17e-14
-    [UNEQUAL T] D=4 l=1 bL=2, bR=1, x=2.0 | d^2(bL E_L+bR E_R)=-3.395215 | I^(2)_tot=-3.395215 | rel_err=7.40e-13
-    [UNEQUAL T] D=4 l=2 bL=2, bR=1, x=2.0 | d^2(bL E_L+bR E_R)=-1.360848 | I^(2)_tot=-1.360848 | rel_err=2.28e-12
-
-  Kodama-Ishibashi ghost boundary-action check (flat-space analytic & D=4..10 RN Riccati):
-    [PASS] l=2: min I_E(omega_E) strictly negative for omega_E = 0, 0.5, 2.0, 10.0 (grows as -omega_E^2/2)
-    [PASS] l=3: min I_E(omega_E) strictly negative for omega_E = 0, 0.5, 2.0, 10.0 (grows as -omega_E^2/2)
-    [PASS] l=4: min I_E(omega_E) strictly negative for omega_E = 0, 0.5, 2.0, 10.0 (grows as -omega_E^2/2)
-  [PASS] KI scalar bulk Dirichlet potentials V_{S+-} have 0 bulk nodes on super-extremal RN exteriors (D = 4, 5, 6, 7, 10)
-
-==============================================================================
-CHECK 5: Multi-Boundary Hyperbolic-Core Scalar Harmonic Sector (D >= 4, l >= 1)
-==============================================================================
-  [PASS] Exact general-D core boundary term at H(0)=0: +(n^2 / k_S^2) * N'(0) * (H'(0))^2  (< 0 since N'(0)/N(0) = k_i < 0!)
-
-  Direct un-integrated numerical verification of Israel-preserving collar-localized negative mode (core + exterior):
-    [PASS] D= 4 l=1 | Israel EXACT | I_core=-0.258558 (lim -0.301126) | I_ext=-0.097976 | I_tot=-0.356534 < 0
-    [PASS] D= 4 l=2 | Israel EXACT | I_core=-0.072134 (lim -0.100375) | I_ext=-0.011086 | I_tot=-0.083220 < 0
-    [PASS] D= 5 l=1 | Israel EXACT | I_core=-0.805717 (lim -0.903379) | I_ext=-0.784965 | I_tot=-1.590682 < 0
-    [PASS] D= 5 l=2 | Israel EXACT | I_core=-0.283263 (lim -0.338767) | I_ext=-0.122499 | I_tot=-0.405762 < 0
-    [PASS] D= 6 l=1 | Israel EXACT | I_core=-1.631168 (lim -1.806758) | I_ext=-2.317426 | I_tot=-3.948595 < 0
-    [PASS] D= 6 l=2 | Israel EXACT | I_core=-0.628637 (lim -0.722703) | I_ext=-0.472560 | I_tot=-1.101198 < 0
-    [PASS] D= 7 l=1 | Israel EXACT | I_core=-2.734968 (lim -3.011263) | I_ext=-4.526918 | I_tot=-7.261887 < 0
-    [PASS] D= 7 l=2 | Israel EXACT | I_core=-1.110802 (lim -1.254693) | I_ext=-1.161861 | I_tot=-2.272663 < 0
-    [PASS] D=10 l=1 | Israel EXACT | I_core=-7.716542 (lim -8.431535) | I_ext=-13.132659 | I_tot=-20.849201 < 0
-    [PASS] D=10 l=2 | Israel EXACT | I_core=-3.386093 (lim -3.747349) | I_ext=-5.364039 | I_tot=-8.750131 < 0
-
-  Pure-core bulk Dirichlet tachyonic mode certification (D >= 6, 2 <= l <= D - 4):
-  [PASS] Exact general-D core kinetic matrix K > 0 for all l >= 2: det(K) = n**2*(k2 - n)*(n - 1)**2, c_- = n*(ell - 1)*(n - 1)*(2*ell + n - 1)/(ell*(ell + n - 1)) > 0
-  [PASS] Exact closed-form AdS_2 x S^n scalar masses: M_{S-}^2 = -ell*(-ell + n - 1)/R0^2, M_{S+}^2 = (ell + n - 1)*(ell + 2*n - 2)/R0^2
-  [PASS] Exact 2D-covariant Poincare half-plane identity EL_alp=EL_A=0 and I^(2)=c_-*int[(grad u)^2+M_{S-}^2 u^2] verified (D=6, 7)
-    [PASS] D= 6 l=2 (a*L=0.05): M_{S-}^2 = -2.0/R0^2, lambda_1^Dir <= 0.20298/R0^2 => E_min <= -1.79702/R0^2 < 0
-    [PASS] D= 7 l=2 (a*L=0.05): M_{S-}^2 = -4.0/R0^2, lambda_1^Dir <= 0.36085/R0^2 => E_min <= -3.63915/R0^2 < 0
-    [PASS] D= 7 l=3 (a*L=0.05): M_{S-}^2 = -3.0/R0^2, lambda_1^Dir <= 0.36085/R0^2 => E_min <= -2.63915/R0^2 < 0
-    [PASS] D=10 l=2 (a*L=0.05): M_{S-}^2 = -10.0/R0^2, lambda_1^Dir <= 1.10510/R0^2 => E_min <= -8.89490/R0^2 < 0
-    [PASS] D=10 l=3 (a*L=0.05): M_{S-}^2 = -12.0/R0^2, lambda_1^Dir <= 1.10510/R0^2 => E_min <= -10.89490/R0^2 < 0
-    [PASS] D=10 l=4 (a*L=0.05): M_{S-}^2 = -12.0/R0^2, lambda_1^Dir <= 1.10510/R0^2 => E_min <= -10.89490/R0^2 < 0
-    [PASS] D=10 l=5 (a*L=0.05): M_{S-}^2 = -10.0/R0^2, lambda_1^Dir <= 1.10510/R0^2 => E_min <= -8.89490/R0^2 < 0
-    [PASS] D=10 l=6 (a*L=0.05): M_{S-}^2 = -6.0/R0^2, lambda_1^Dir <= 1.10510/R0^2 => E_min <= -4.89490/R0^2 < 0
-
-==============================================================================
-CHECK 6: 4D Z_2-Even Static Scalar 3x3 DtN Matrix Positivity
-==============================================================================
-  [PASS] D=4 Z2-even l=1 x=1.05 | asym=2.3e-11 | ev(K_tot)=[ 0.      1.8358 23.5374] | ev(K_phys)=[ 0.     11.0823]
-  [PASS] D=4 Z2-even l=1 x=2.00 | asym=2.4e-09 | ev(K_tot)=[-0.      9.7778 16.    ] | ev(K_phys)=[ 0.    11.234]
-  [PASS] D=4 Z2-even l=1 x=5.00 | asym=8.9e-10 | ev(K_tot)=[-0.      4.7318 39.2237] | ev(K_phys)=[-0.      4.7365]
-  [PASS] D=4 Z2-even l=2 x=1.05 | asym=4.3e-13 | ev(K_tot)=[ 1.3158  5.5802 73.5406] | ev(K_phys)=[ 1.5731 27.8145]
-  [PASS] D=4 Z2-even l=2 x=2.00 | asym=5.4e-14 | ev(K_tot)=[ 7.9893 23.716  55.9168] | ev(K_phys)=[ 9.1055 36.433 ]
-  [PASS] D=4 Z2-even l=2 x=5.00 | asym=1.4e-14 | ev(K_tot)=[ 11.7348  28.4805 106.5623] | ev(K_phys)=[11.7784 35.4652]
-  [PASS] D=4 Z2-even l=3 x=1.05 | asym=7.7e-14 | ev(K_tot)=[  2.3499  15.1048 161.4435] | ev(K_phys)=[ 3.5049 64.971 ]
-  [PASS] D=4 Z2-even l=3 x=2.00 | asym=2.1e-14 | ev(K_tot)=[ 14.0418  58.5821 124.8061] | ev(K_phys)=[19.9352 88.8717]
-  [PASS] D=4 Z2-even l=3 x=5.00 | asym=4.8e-15 | ev(K_tot)=[ 33.6946  44.8766 224.411 ] | ev(K_phys)=[34.827  64.4522]
-
-==============================================================================
-ALL VERIFICATION CHECKS PASSED
-==============================================================================
+2 2 -2/7
+2 3 -2/13
+2 7 -2/57
+3 2 -9/11
+3 3 -1/2
+3 7 -3/22
+4 2 -3/2
+4 3 -1
+4 7 -6/19
+5 2 -25/11
+5 3 -50/31
+5 7 -50/87
+6 2 -90/29
+6 3 -30/13
+6 7 -10/11
+7 2 -147/37
+7 3 -49/16
+7 7 -21/16
+8 2 -112/23
+8 3 -112/29
+8 7 -16/9

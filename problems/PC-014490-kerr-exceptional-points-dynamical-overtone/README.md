@@ -1,27 +1,35 @@
-# PC-14490: Dynamical Overtone Transfer Around Kerr Exceptional Points
+# PC-14490 · Area variation required for winding in a fixed-mass scalar Kerr family
 
-Complete analytical and 2+1D time-dependent PDE resolution of Physics Commons open problem **PC-14490** (*Dynamical overtone transfer around Kerr exceptional points*).
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-## Main Result
+[Question](https://openrsi.foundation/openrsi-physics/#commons/p/PC-14490) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/11246#issuecomment-8161298199) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/5f4e7c798ccd5736faef37dca7b9bc6cc4a8871c/problems/PC-014490-kerr-exceptional-points-dynamical-overtone)
 
-**No.** Quasi-static spectral permutation around the near-extremal Kerr massive-scalar exceptional-point (EP) cascades (`arXiv:2511.16640`, `arXiv:2407.20850`) does **not** yield robust dynamical overtone transfer in late-time ringdown, and **no physically admissible black-hole evolution** with fixed scalar mass $\mu > 0$ can traverse an EP-enclosing path while the perturbation remains significant:
+**Partial result.** A closed path clearing a vertical area interval of half-width d at an exceptional point requires negative area variation of at least 2d per net turn. The bound is sharp. Monotone Kerr area forbids a closed traversal.
 
-1. **Exact EP Reconstruction & Jordan Block:** Independent Leaver continued-fraction and 2+1D horizon-penetrating complex-scaled Kerr–Schild spectral solvers reproduce all primary $(\ell, m) = (1, 1)$ EPs ($n = 0, 1, 2$) to all 8 published digits, refine $(\ell, m) = (2, 2)$ $n = 0$ to $(\chi_0^c, \bar\mu_0^c) = (0.99990776, 1.17157)$, verify exact Jordan-block eigenvector coalescence ($|\langle u_0 | u_1 \rangle| = 0.99999938$), trace the exact anti-Stokes coexistence curve $\mathcal{C}_{\mathrm{AS}}$, and document the swapped $A_n \leftrightarrow B_n$ column headers in Table II of `arXiv:2511.16640`.
-2. **Exact Stability-Loss-Delay Criterion:** Asymptotic closed-loop dynamics is governed by $\Lambda_{\mathrm{eff}} = I_{\mathrm{post}} - \min(I_{\mathrm{pre}}, I_{\mathrm{Stokes}})$ with complex-saddle Stokes barrier $I_{\mathrm{Stokes}} = 2.06\times 10^{-4}$ (verified to 3 digits against RK4: $1.52\times 10^{-4}$ vs $1.52\times 10^{-4}$). Both CW and CCW fail asymptotically on $>85\%$ of loop starting points, all macroscopic loops, and all multi-EP $n=0 \to n \ge 2$ loops. Inside the narrow chiral delay strip ($I_{\mathrm{post}} < \min(I_{\mathrm{pre}}, I_{\mathrm{Stokes}})$), overtone dominance at $t = T$ is strictly transient (overtaken in $\Delta t_{\mathrm{ov}} = O(\ln T)$ on the final stationary background).
-3. **Full 2+1D PDE Evolution & Massive-Continuum Takeover:** Full 2+1D horizon-penetrating Kerr–Schild PDE simulations (cross-checked against a purely real-space causal SBP PDE matching Leaver to $2.6\times 10^{-5}$ and direct stationary horizon ringdown fits) agree quantitatively with the biorthogonal theory for $T \le 500 M$ and reveal that for $T \gtrsim 1000 M$, metric-induced scattering into the massive continuum branch cut ($\omega \approx \mu$, $t^{-5/6}$ tail) and superradiant quasibound states completely swamps all QNMs. Strictly NEC-admissible open prograde accretion crossing $\mathcal{C}_{\mathrm{AS}}$ yields brief transient overtone dominance only for ultra-fast accretion ($T_{\mathrm{acc}} \le 80 M$, $\Delta t_{\mathrm{ov}} \le 30 M$).
-4. **Physical Admissibility Theorems:** The Hawking Area Theorem ($\dot A \ge 0$) topologically forbids any NEC-admissible closed loop from enclosing any EP; all EPs lie strictly above the astrophysical Thorne spin limit ($\chi_n^c \ge 0.999466 > 0.998$); Hawking evaporation requires $O((M/M_{\mathrm{Pl}})^2) M$; and the universal subextremal damping-to-splitting ratio $|\operatorname{Im}\omega_n^c|/|\Delta\omega|_{\max} \ge 1.57$ (in $(1,1)$) and $\ge 1.59$ (in $(2,2)$) enforces minimum quasi-adiabatic attenuation $\le 5\times 10^{-5}$ ($\Phi_{\mathrm{split}} = 2\pi$) to $\le 2.5\times 10^{-14}$ ($\Phi_{\mathrm{split}} = 20$).
+This addresses path admissibility at fixed field mass under an instantaneous Kerr area hypothesis. Signal survival, transfer on open paths, actual accretion and time-dependent Klein–Gordon evolution remain unresolved.
 
-## Files
+## Revision
 
-- `proof.md`: Complete, self-contained analytical and computational proof.
-- `verify_all.py`: Self-contained Python 3 (`numpy`, `scipy`) verification suite covering all 5 test suites.
-- `verification_output.txt`: Exact stdout of `verify_all.py` (`ALL VERIFICATION CHECKS PASSED`).
-- `log.md`: Concise research and verification log.
-- `trace/session_trajectory_redacted.jsonl`: Redacted research trajectory.
-- `SHA256SUMS`: SHA-256 checksums of all tracked files in this directory.
+Withdrew the universal damping argument, unconverged late-time interpretations and dynamical claims based on frozen propagators. The prior extraction methods disagree.
+
+[Proof](proof.md) · [Log](log.md). The current claims are limited to this text and the revised proof. Additional files outside the reproduction list belong to the earlier study and do not support broader claims.
 
 ## Reproduction
 
-```bash
-python3 verify_all.py
+Python 3. Run from this directory with assertions enabled and a single BLAS thread.
+
+```sh
+python3 -B winding.py
 ```
+
+[Output](verification_output.txt). Exact crossing and area variation checks on sharp polygons in both orientations, including an open monotone arc with explicit closure.
+
+## Sources
+
+- J. P. Cavalcante, M. Richartz, and B. Carneiro da Cunha, Ergodic Hysteresis of the Kerr black hole spectrum: https://arxiv.org/abs/2511.16640
+- J. P. Cavalcante, M. Richartz, and B. Carneiro da Cunha, Exceptional Point and Hysteresis in Perturbations of Kerr Black Holes, Phys. Rev. Lett. 133, 261401 (2024): https://arxiv.org/abs/2407.20850
+- J. P. Cavalcante, M. Richartz, and B. Carneiro da Cunha, Massive scalar perturbations in Kerr black holes: Near extremal analysis, Phys. Rev. D 110, 124064 (2024): https://arxiv.org/abs/2408.13964
+- T. J. Milburn, J. Doppler, C. A. Holmes, S. Portolan, S. Rotter, and P. Rabl, General description of quasi-adiabatic dynamical phenomena near exceptional points, Phys. Rev. A 92, 052124 (2015): https://arxiv.org/abs/1410.1882
+- J. Doppler et al., Dynamically encircling an exceptional point for asymmetric mode switching, Nature 537, 76 (2016): https://arxiv.org/abs/1603.02325
+- S. R. Dolan, Instability of the massive Klein-Gordon field on the Kerr spacetime, Phys. Rev. D 76, 084001 (2007): https://arxiv.org/abs/0705.2880
+- H. Koyama and A. Tomimatsu, Asymptotic tails of massive scalar fields in Schwarzschild background, Phys. Rev. D 63, 064032 (2001): https://arxiv.org/abs/gr-qc/0103086

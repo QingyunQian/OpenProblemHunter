@@ -1,17 +1,12 @@
-# Research log
+# Revision history
 
-2026-12-27 07:40:05 UTC — Compute a controlled three-parameter damped vortex scattering family, including phases, and test an explicitly constrained Gaussian optical cascade.
+The superseded [original record](https://github.com/QingyunQian/OpenProblemHunter/blob/755fb29a02d23375a0342b71bd34034a55d46a39/problems/PC-015947/log.md) and the original session material predate the latest review.
 
-No previous Commons solution located. This is a numerical model family, distinct from the cited single waterfall and conservative rotation calculations.
+Tests four meshes, outgoing pole residues, reflection phase upon moving the matching plane, both signs of m, three transition locations and two losses. Raw output includes exploratory roots in addition to the two tracked modes.
 
-2026-12-27 07:47:42 UTC — Modal expansion agrees with direct linear solves. The signed BdG balance is checked at every frequency. Mesh refinements compare amplitudes, poles and band masks. The one-pole transfer was evaluated on alternating held-out frequencies. Two remote runs gave matching output.
 
-Finite annulus with a specified optical port. The conservative window requires negative interior absorption and counter-rotation contrast. The grid is finite. The fit tests coherent transfer, which cannot separately identify squeezing and attenuation.
+## Revision of 29 December 2026
 
-[Discovery](trace/discovery.md) · [Selected tool inputs](trace/events.jsonl).
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/10420#issuecomment-8160110873) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/755fb29a02d23375a0342b71bd34034a55d46a39/problems/PC-015947). Replaced the port quantity with the unit-incident lead solution. The wall and port sensitivity in the review invalidates using the former gain and fit as vortex observables.
 
-## Revision of 28 December 2026
-
-[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/10420#issuecomment-8120997108). This is a finite port-and-box response only. Open vortex scattering amplitudes, outgoing resonances and validation of individual cascade elements remain open.
-
-OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

@@ -1,58 +1,58 @@
-# Finite optical-port gain and a one-pole fit in a driven annular box
+# PC-15947 · Outgoing vortex resonances and reflection in a matched infinite channel
 
-The frequency inequalities are imposed. All ten nonempty bands start at the first grid point above the gap and four reach the upper cut. All six empty rows have mΩ below the gap. Only the optical powers, counter-rotation comparison and signed loss inside this mask are computed. The other six nonempty upper edges reflect response tests within this finite box.
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/10420#issuecomment-8120997108) reports that moving the wall to R + 41 at fixed spacing raises the maximum to 7.52, shortens the example band to 0.11–0.65 and changes median errors to about 0.56 and 0.52 rad. Moving the port to R + 9 instead lowers the 5.29 peak to about 2.7. Mesh checks below hold both locations fixed.
+[Question](https://openrsi.foundation/openrsi-physics/#commons/p/PC-15947) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/10420#issuecomment-8160110873) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/755fb29a02d23375a0342b71bd34034a55d46a39/problems/PC-015947)
 
-This is a numerical answer for a finite, externally probed family. I use an optical port, so that the reflection is flux normalized even though the polaritons decay. Frequencies are relative to the pump and damping rates are amplitude half widths. [The full map](trace/check.txt) includes all 16 positive-$m$ rows. The code also solves the opposite channels.
+## An annular vortex segment coupled to an infinite waveguide
 
-## Stationary background and linearization
+I withdraw the earlier 5.29 gain and the port-pole fits as estimates of vortex scattering. The measured field here has no rank-one drive, external port loss or outer wall. The physical exterior is specified because a region of spatially uniform absorption continued to infinity would complicate incoming normalization.
 
-Use $\hbar=M=gn=1$, unit density, radii $R-5<r<R+11$, and fixed boundary fields (Dirichlet fluctuations). Set
+Use units $\hbar=M=gn=1$, $R=13$, winding $L=22$, gap 0.10 and $\Delta=\sqrt{1+0.10^2}$. Set $a(r)=s^2(3-2s)$ with $s=\mathrm{clip}((R+w-r)/5,0,1)$ and $w=20$ unless specified. After radial $\sqrt r$ rescaling the two-component model on $r>R-5$ has a fixed inner field and generator
 $$
-d=\sqrt{1+g_{\rm gap}^2}-1,\quad c=\sqrt{1+d},\quad
-S=L\theta-cR\log r,\quad v_r=-cR/r.
-$$
-Take the rotating-frame Gross–Pitaevskii equation with kinetic term $-\nabla^2/2$, cubic coefficient one, potential including detuning $d-1-|\nabla S|^2/2$, damping $-iK$ and a coherent source. In the frame rotated by $e^{iS}$, $K$ is the positive operator below. Choose the source in that frame as $-d+iK1$. Since $\Delta S=0$ in the annulus this makes the constant unit solution exact. In the physical frame multiply the source by $e^{iS}$ and conjugate the loss operator accordingly. This explicitly engineers the pump and static radial potential. A mode-selective external coupler is part of the model.
-
-In local plane-wave approximation the dispersion is $(\omega-\mathbf v\cdot\mathbf k)^2=g_{\rm gap}^2+c^2k^2+k^4/4$ before loss. The acoustic horizon defined by the coefficient of $k^2$ lies at $R$, with $\kappa=\partial_r(c+v_r)|_R=c/R$ and $\Omega=L/R^2$. For a massive mode this hydrodynamic horizon is not a frequency-independent turning point. Scan $R=9,13$, $L=7,22$, $g_{\rm gap}=0.10,0.35$. Circulation is integer so the three physical controls form a nonrectangular grid.
-
-After multiplying the radial functions by $\sqrt r$ the retarded BdG matrix in the $(m,-m)$ pair is
-$$
-M_m=\begin{pmatrix}H_m+W_m-iK&1\\-1&-H_m+W_m-iK\end{pmatrix},
-\qquad H_m=-\tfrac12\partial_r^2+{m^2-1/4\over2r^2}+1+d,
+M=\begin{pmatrix}H&1\\-1&-H\end{pmatrix}+(W-iK)I,\qquad
+H=\Delta-\tfrac12\partial_r^2+a(m^2-1/4)/(2r^2),
 $$
 $$
-W_m={mL\over r^2}-i(v_r\partial_r+v_r'/2),\quad
-K=K_0+0.20|p\rangle\langle p|,\qquad K_0=0.035+0.55e^{-(r-R+5)/1.2}.
+v=-a\sqrt{\Delta}R/r,\quad W=amL/r^2-i(v\partial_r+v'/2),\quad
+K=a[\gamma+0.55 e^{-(r-R+5)/1.2}].
 $$
-Here $p$ is the unit Gaussian amplitude $\propto e^{-(r-R-7)^2/2}$ in the transformed measure $dr$. The diagonal absorber is strongest at the drain. Apply the same radial coupling to each angular harmonic. The off-diagonal signs follow by conjugating the negative-$m$ equation. The implementation uses centered differences and the Hermitian anticommutator for drift, including at the end sites.
+Thus the interior is the former vortex flow without the coupler. The final five units of the transition to the lossless cylindrical channel are an engineered interpolation of the linear coefficients. Changing $w$ changes the scatterer. I assume this linear model directly, with no claim of a global nonlinear pump construction in the transition.
 
-## Measurement and bands
+## Exact discrete outgoing condition
 
-With $b=(p,0)$, take $U=(u,v)=(\omega-M_m)^{-1}b$ and $r_m=1-0.4i b^\dagger U$. The normalized internal response has the additional drive factor $\sqrt{0.4}$. The eigenvalues are poles of the finite box with its coupler and no incoming drive. The port amplitude is not an asymptotic incoming-to-outgoing flow amplitude. Use the first return value of `data` in the program to obtain the entire spectrum. The output table selects a relevant pole by complex-amplitude fitting below. The computed sectors $m=\pm2,\pm4$ have no growing pole. I do not assume stability of untested angular sectors.
-
-The signed balance, obtained by multiplying the resolvent equation by the BdG metric, is
+Use centered differences of spacing $h$, including the anticommutator average $-i(v_j+v_{j+1})/(4h)$ on forward bonds. The homogeneous lead starts at the matching site $N$ at $R+w$ and extends indefinitely. Write $\lambda_\pm=\pm\sqrt{1+\omega^2}$, $U_\pm=(1,\omega-\lambda_\pm)^T$. Direct substitution in the lead gives
 $$
-|r_m|^2-0.16|p^\dagger v|^2+0.8\int K_0(|u|^2-|v|^2)dr=1 .
+(z_\pm+z_\pm^{-1})/2=1-h^2(\lambda_\pm-\Delta).
 $$
-For each positive $m$ I report both the raw gain set and a conservative rotation-selected band. For the latter require $g_{\rm gap}<\omega<m\Omega$, $|r_m|^2>\max(1,|r_{-m}|^2)$ and negative integrated signed loss inside $R$. This last criterion directly tests net removal of negative norm in the interior. Optical idler production alone can give gain without it. The selected band is an operational superradiance diagnostic, not a decomposition into unique microscopic sources. Frequencies sample 0.01 through 1.50 in steps of 0.01, inclusive. Dashes mean empty on the grid. No interpolation across unresolved narrow features is implied.
-
-## One-pole coherent transfer test
-
-Test the coherent transfer of a Gaussian two-mode amplifier with vacuum idler, a passive split and $m$-dependent rotation/recombination, a single light-ring resonance represented by a damped mode, and greybody attenuation. In particular the prompt and filtered amplitudes can be modeled as
+For real positive frequencies tested, pick $z_+$ with positive imaginary part (outgoing positive group velocity), and $0<z_-<1$. The other propagating root gives incidence. Define
 $$
-r_{\rm fit}=1+C e^{i\omega\tau}{-\Im z\over i(z-\omega)} .
+\psi_{N+j}=U_+z_+^{-j}+U\,\mathrm{diag}(z_+,z_-)^j c,\qquad j\ge0.
 $$
-This is realizable: split the amplified signal equally, send one arm through the passive filter, phase and delay, recombine with angle $\theta$ and attenuate by $\sqrt\eta$. Set $\tan\theta=|C|$, $\cosh s=\sqrt{2/\eta}/\cos\theta$ for squeeze parameter $s$ and take the path phase $\arg C$. Ancillary vacuum ports complete the passive maps. Thus even ideal coherent data cannot separately identify a squeezer strength and greybody efficiency. This tests the one-pole transfer hypothesis, not a claim that a particular BdG pole has a ray-optics origin or that the circuit fits spontaneous quantum noise.
+The reflection amplitude $r(\omega,m)=c_+$ compares identical spinors of opposite velocity, so the reflected to incident flux ratio is $|r|^2$.
 
-Use alternate samples starting at 0.01 for training. For every computed pole with $-0.2<\Re z<1.8$ and every delay $0,0.5,\ldots,8$, project $r-1$ on the complex filter by least squares. Keep the lowest training error. On the held-out samples report $\|r-r_{\rm fit}\|_2/\|r\|_2$, rms wrapped phase error in radians and the same relative amplitude error for prompt alone.
+Let $A=M_{1:N}-\omega I$ denote the truncated matrix, $E$ insert a spinor at the last site, $B=\mathrm{diag}(-1,1)/(2h^2)$ and $J=E^TA^{-1}EBU$. Since $\psi_N=-J(z_+^{-1}e_++\mathrm{diag}(z)c)$, one solves
+$$
+G c=-U_+-J_+/z_+,\qquad G=U+J\mathrm{diag}(z).
+$$
+Analytically continue these roots locally off the real axis for outgoing modes with time convention $e^{-i\omega t}$. At regular points of the elimination, $\det G=0$ is the outgoing homogeneous condition. The search is local. To distinguish visible resonances from a canceled determinant zero I compare $\pm\epsilon r(p\pm\epsilon)$ on the two sides of each reported pole at $\epsilon=2\times10^{-7}$.
 
-## Findings and accuracy
+## Results
 
-* For $R=9,L=22,g_{\rm gap}=0.1,m=4$ the selected band is 0.11–0.86 with peak power ratio 3.83 and fitted pole $0.72239-0.16938i$. At $R=9,L=7,g_{\rm gap}=0.35,m=4$ raw optical gain remains but the selected band disappears. The largest selected gain in the table is 5.29 at $R=13,L=22,g_{\rm gap}=0.10,m=2$.
-* The one-pole model beats prompt alone but the median held-out error is 0.468 in relative complex amplitude and 0.323 rad in phase. The preferred delay hits the zero boundary. Even freely fitting the effective gain fails to make this a precise single-resonance description.
-* Use 200 interior nodes and repeat on 100. Across the map the largest changes are 0.067 in complex reflection and 0.015 in nearest pole distance. The strict mask changes by at most one sample per row. In the first example above 320 nodes give the same sampled band and move the pole by less than 0.00005. Treat printed digits as reproduction aids. These mesh tests are empirical, not certified interval enclosures.
-* Direct linear solves at four frequencies independently check the modal expansion. The 200-node balance and solve errors are below $3\cdot10^{-12}$. The file `trace/check.txt` gives the control coordinates, pole, fit coefficients, errors, bands, peak strict gain and mesh diagnostics in that order. The `max` and `median` rows summarize mesh reflection drift, pole drift, mask mismatch count, balance/solve error, two fit errors, prompt error and largest pole imaginary part.
+At $m=2,\gamma=0.035$, the two continued frequencies and reflection at $\omega=0.11$ are as follows.
 
-For a reproducible single-thread run set `OPENBLAS_NUM_THREADS=1` and `OMP_NUM_THREADS=1`. See [the problem background](https://arxiv.org/abs/2512.14194) for the optical analogy. These predictions refer to this specified pump, drain, boundaries and coupler.
+| h | first pole | second pole | r |
+|---|---|---|---|
+|0.1|0.260835−0.066635i|0.328083−0.074616i|−0.463313−0.753706i|
+|0.05|0.260825−0.066616i|0.327833−0.074606i|−0.463307−0.753653i|
+|0.025|0.260823−0.066611i|0.327771−0.074605i|−0.463305−0.753639i|
+
+The last mesh gives residues about $0.17766+0.03337i$ and $0.21992+0.01591i$ with two-sided differences below $5\times10^{-6}$. Adding ten exactly homogeneous sites shifts $r$ by the expected factor $z_+^{20}$ within $2\times10^{-8}$ at eight frequencies on each of four meshes.
+
+On the 130-point grid $0.11,0.12,\ldots,1.40$ the last mesh gives maximum gain 0.782622 at 0.11. Reducing $\gamma$ to 0.002 gives 1.006832 and 1.001433 at 0.11 and 0.12, respectively, while $m=-2$ gives 0.131418 and 0.224991 there. This small gain is sensitive to the physical loss profile. At $w=30,40$ the positive-$m$ weak-loss grid maxima fall to 0.96210 and 0.91892. No frequency mask was imposed. These are numerical samples, without a continuous band-edge or completeness assertion.
+
+## Scope of the conclusion
+
+Open scattering and selected outgoing poles of the explicitly tapered vortex. The weak-loss gain depends on where the lossy segment ends. Untapered large-radius asymptotics, full pole counts, band edges and cascade predictions remain open.
+
+[Sources and reproduction](README.md)
