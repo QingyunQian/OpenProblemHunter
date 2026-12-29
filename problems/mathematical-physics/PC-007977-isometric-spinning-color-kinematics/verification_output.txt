@@ -1,0 +1,66 @@
+
+==============================================================================
+SUITE 1: Exact Rational Symmetric-Space Identities & Spin-1/Spin-2 Casimir Theorems
+==============================================================================
+  AdS_3 (maximally symmetric, L=5/3)        : g=0, br=0, ID1..5=(0, 0, 0, 0, 0), Spin1=0, Spin2=0, YM_T1=0, YM_T2=0
+  S^2(2) x S^2(3) (non-max-sym, non-Einstein): g=0, br=0, ID1..5=(0, 0, 0, 0, 0), Spin1=0, Spin2=0, YM_T1=0, YM_T2=0
+  CP^2 (irred. Einstein, W != 0, G=SU(3))   : g=0, br=0, ID1..5=(0, 0, 0, 0, 0), Spin1=0, Spin2=0, YM_T1=0, YM_T2=0
+  [PASS] Suite 1: ALL exact rational symmetric-space identities verified with 0 errors.
+
+==============================================================================
+SUITE 2: Universal Curved-Space 4-Point YM Kinematic Jacobi Theorem (Thm. 3)
+==============================================================================
+  D=4, mode=flat          : max |I_s^sym + I_t^sym + I_u^sym - nabla.J_Jac| / |sum_I| = 4.140e-14
+  D=4, mode=const_curv    : max |I_s^sym + I_t^sym + I_u^sym - nabla.J_Jac| / |sum_I| = 2.153e-14
+  D=4, mode=einstein_weyl : max |I_s^sym + I_t^sym + I_u^sym - nabla.J_Jac| / |sum_I| = 2.981e-14
+  D=4, mode=general       : max |I_s^sym + I_t^sym + I_u^sym - nabla.J_Jac| / |sum_I| = 3.975e-14
+  D=5, mode=const_curv    : max |I_s^sym + I_t^sym + I_u^sym - nabla.J_Jac| / |sum_I| = 3.785e-15
+  D=5, mode=general       : max |I_s^sym + I_t^sym + I_u^sym - nabla.J_Jac| / |sum_I| = 7.570e-15
+  [PASS] Suite 2: Exact pointwise curved-space YM Jacobi identity holds across ALL backgrounds.
+
+==============================================================================
+SUITE 3: Universal Curved-Space YM Cubic Conservation & 4-Point Gauge Ward Identity (Thm. 2)
+==============================================================================
+  D=4 (general Riemann): max |nabla.V12|=6.217e-15, V34_id=2.168e-16, Ward_1234=6.460e-16
+  D=5 (general Riemann): max |nabla.V12|=1.243e-14, V34_id=1.638e-16, Ward_1234=1.430e-15
+  [PASS] Suite 3: Exact YM cubic conservation and 4-point gauge Ward identity verified.
+
+==============================================================================
+SUITE 4: Explicit AdS_4 (d=3) & AdS_5 (d=4) Yang-Mills Test Case & Conformal Reduction (Thm. 4)
+==============================================================================
+  AdS_4 (d=3, L=1.5): divA=3.09e-16, D12_Cas=9.18e-16, V.V_EL=1.97e-15, Jac_IBP=6.33e-12
+    Flux exponents: z->0: 7.00 (exact 7), z->inf: -13.00 (exact -13), near x_1: 5.00 (exact 5)
+  AdS_5 (d=4, L=2.0): divA=3.83e-18, D12_Cas=5.48e-16, V.V_EL=1.60e-15, Jac_IBP=1.76e-12
+    Flux exponents: z->0: 10.00 (exact 10), z->inf: -18.00 (exact -18), near x_1: 7.03 (exact 7)
+  [PASS] Suite 4: Exact AdS_4 and AdS_5 YM isometric & conformal-generator representations verified.
+
+==============================================================================
+SUITE 5: Spin-2 Isometric Translation Rules, Obstruction III, & Exact EH Potentials (Thm. 5 & Obs. III-IV)
+==============================================================================
+  AdS_3             : C1=0, C2(w/ 1/2)=0, C3=0, Diffeo(m x m)=0, Diffeo_leak(h x m)!=0 (True), Q_sym_hm_leak=30->0
+  S^2(2) x S^2(3)   : C1=0, C2(w/ 1/2)=0, C3=0, Diffeo(m x m)=0, Diffeo_leak(h x m)!=0 (True), Q_sym_hm_leak=18->0
+  Palatini EH (D=4, lam=-3.0): L2_pot=1.000000 (1), L3_pot=-4.000000 (-4), L4_pot=(-1.500000, 6.000000) (-1.5, 6), err=1.79e-13, TT-trace=2.1428
+  Palatini EH (D=5, lam=-4.0): L2_pot=1.000000 (1), L3_pot=-4.000000 (-4), L4_pot=(-1.500000, 6.000000) (-1.5, 6), err=3.32e-13, TT-trace=14.1579
+  [PASS] Suite 5: Spin-2 isometric rules, Obstruction III, and exact EH curvature potentials verified.
+
+==============================================================================
+SUITE 6: Wavefunction Squaring Failure & AdS 3-Pt Pure-Isometry DC Obstruction (Obs. IV & V)
+==============================================================================
+  AdS_3 (d=2) EOM |(nabla^2+2/L^2)h|/|h|: graviton = 1.91e-12 | gluon^2 (A x A) = 1.91e-12
+  AdS_4 (d=3) EOM |(nabla^2+2/L^2)h|/|h|: graviton = 6.52e-12 | gluon^2 (A x A) = 1.78e+00
+  AdS_5 (d=4) EOM |(nabla^2+2/L^2)h|/|h|: graviton = 4.47e-11 | gluon^2 (A x A) = 5.33e+00
+  AdS_3 (d=2) 3-pt Diff-DC: step1_err=3.75e-29, |div_1(N3_YM^2 D_{d+2})|/scale = 5.3591e-25
+  AdS_4 (d=3) 3-pt Diff-DC: step1_err=1.87e-29, |div_1(N3_YM^2 D_{d+2})|/scale = 2.7183e-02
+  AdS_5 (d=4) 3-pt Diff-DC: step1_err=2.37e-29, |div_1(N3_YM^2 D_{d+2})|/scale = 4.9892e-02
+  [PASS] Suite 6: Wavefunction squaring failure and AdS d>=3 pure-isometry DC obstruction verified.
+
+==============================================================================
+SUITE 7: Non-Einstein Background Obstruction I on S^2(R1) x S^2(R2)
+==============================================================================
+  S^2(R1) x S^2(R2) spin-2 Ricci-shift eigenvalues: (1,1)=2/R1**2, (1,2)=R2**(-2) + R1**(-2), (2,2)=2/R2**2
+  Eigenvalue splitting ev_11 - ev_22 = -2/R2**2 + 2/R1**2 => vanishes iff R1 = R2 (Einstein!)
+  [PASS] Suite 7: Spin-2 non-Einstein splitting vs spin-1 universal validity verified.
+
+==============================================================================
+ALL 7 VERIFICATION SUITES PASSED (23.93s)
+==============================================================================
