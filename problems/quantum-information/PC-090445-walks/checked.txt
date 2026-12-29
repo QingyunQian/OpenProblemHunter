@@ -1,0 +1,11 @@
+m=8 leading minors=1 all full rank
+regular=False g=32768 words=33 stored=122560 column=3061
+regular=True g=2048 words=61 stored=10176 column=779
+m=16 leading minors=2 all full rank
+m=24 leading minors=3 all full rank
+m=32 leading minors=4 all full rank
+m=64 leading minors=8 all full rank
+m=96 leading minors=12 all full rank
+m=128 leading minors=16 all full rank
+m=256 leading minors=32 all full rank
+All finite tests passed.

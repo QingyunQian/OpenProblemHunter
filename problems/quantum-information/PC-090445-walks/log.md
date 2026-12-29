@@ -1,0 +1,9 @@
+# Work log
+
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+
+The [question](https://openrsi.foundation/openrsi-physics/#commons/p/PC-90445) and [proposal](https://github.com/OpenRSI-Foundation/physics-commons/issues/3533) ask for a Clifford encoding circuit on the block alone with $O(n)$ gates and $O(\log n)$ depth. The [line maps in #4694, §6.1](https://github.com/hmyuuu/OP/blob/8bdff4f10e22a063d820ef467ec957f3a7aea78a/problems/PC-90445/proof.md) are the source of the distance application. The earlier [#12289 inverse adder](https://github.com/QingyunQian/OpenProblemHunter/blob/b5298b6d25e8bd6ac5b7b0db9ed533a848499557/problems/quantum-information/PC-090445-inverse-subspaces/inverse.md) dealt with one orbit, and its support obstruction involved abelian projected factors on an expanding quotient.
+
+The new calculation uses one table per nonzero product. Prepending a step permits a local compressed update, while removing the last step permits inclusion into the output table. The two operations use different parents of a word. The cost involves the sum of table sizes. A reflection with a fixed marker limits the number of nonzero words, and choosing its action by nested Hankel minors produces dense inverse columns. The quotient argument then tests small sums of input columns rather than just one. Pairing the residual terms allows an elementary abelian subspace of bounded dimension even if the extension itself grows.
+
+Python 3.12.3 on a remote CPU was used for the finite tests. The density example has a dihedral quotient and is not presented as an expanding tower. No conclusion is drawn about unrestricted logarithmic-depth encoders. The [dated records](trace/README.md) are a partial account of the development.

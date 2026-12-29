@@ -1,0 +1,6 @@
+d=3 passed 120 quotient lift tests
+d=4 passed 120 quotient lift tests
+d=5 passed 120 quotient lift tests
+d=6 passed 120 quotient lift tests
+d=7 passed 120 quotient lift tests
+d=8 passed 120 quotient lift tests
