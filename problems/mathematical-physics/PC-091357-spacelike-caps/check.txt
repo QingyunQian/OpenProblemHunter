@@ -1,0 +1,8 @@
+Tue Dec 29 22:43:31 UTC 2026
+Legendre antiderivatives, wave ODE and paired kernels, degrees 0..24: exact
+Degree 1 exceptional kernel K = 1/2 - t**2/2
+Graph Wronskian density = -u_t*v*(alpha*p**2 + alpha*q**2 - 1)
+Wave and energy flux divergence identities: exact
+Ball cap volume and axial moment = pi*(R - 1)**2*(2*R + 1)/3 pi*(R - 1)**2*(R + 1)**2/4
+Tue Dec 29 22:43:36 UTC 2026
+
