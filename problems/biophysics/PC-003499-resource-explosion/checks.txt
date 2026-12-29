@@ -1,0 +1,2 @@
+strict power margins 29/1000 1/10 1/10 1 1/50 1/100 9/25 1/100 1/10 1/50
+normalized barrier slack at least 148280413/64000000 31839601/16000000

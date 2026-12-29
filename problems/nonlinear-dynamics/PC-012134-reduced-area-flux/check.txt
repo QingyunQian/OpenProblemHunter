@@ -1,0 +1,3 @@
+Closedness, circle contraction, determinant and phase sign verified.
+Normalized torus gauge periods: a 0
+Reduced Morse determinants: [2, -2, -2, 2]

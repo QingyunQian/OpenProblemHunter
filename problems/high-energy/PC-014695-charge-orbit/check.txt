@@ -1,0 +1,3 @@
+j=16, j^2 times mean squared commutator for t=0,...,5: 0.088542 0.148035 0.383476 1.035172 2.198069 2.802225
+j=48, j^2 times mean squared commutator for t=0,...,5: 0.085069 0.140043 0.357323 0.997977 2.666329 5.785600
+j=128, j^2 times mean squared commutator for t=0,...,5: 0.083984 0.137544 0.348624 0.972968 2.695125 7.058563

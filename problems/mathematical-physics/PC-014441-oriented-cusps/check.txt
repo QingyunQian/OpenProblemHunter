@@ -1,0 +1,3 @@
+Weighted dilation and five relative Moser identities verified.
+Critical arc: t = -3*x**2, p = -2*x**3, vertical determinant = 12*x
+Compensating phase for x -> x+t verified.
