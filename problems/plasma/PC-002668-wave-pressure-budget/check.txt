@@ -1,0 +1,18 @@
+V at 14 and 203 279.34 439.79
+VA/V, start/end 0.9597 0.0542
+VA km/s 268.08 23.82
+Wave-action endpoint/start amplitude 0.4416
+db,dv fitted amplitude ratios 0.2424 0.2120
+Magnetic work 160.93, heating need p/e 86.07 85.60, sum 171.66
+Magnetic and velocity WKB closure heat 106.50 102.99
+Measured wave-flux drop minus work 102.07, fraction 0.595
+Required measured flux drop 332.59
+Required db0, all else fixed 132.04
+Transverse two-amplitude Cauchy upper, drop and heat 256.57 95.64
+Inferred radial field at 1 AU in nT 2.681
+Wave-action conserving residual < 1e-9 eV
+work 142.294 ... 181.275
+heat demand 150.887 ... 194.255
+magnetic closure 80.565 ... 136.048
+fraction for +15 eV observed drop 0.498 ... 0.899
+magnetic fraction 0.415 ... 0.902
