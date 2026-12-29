@@ -1,0 +1,2 @@
+All 56 vector states checked. Unordered pairs by overlap: [(0, 35), (1, 560), (2, 1260), (3, 560)]
+All 25 hard occupation counts give (a-b)/2

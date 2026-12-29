@@ -1,0 +1,4 @@
+3 limit choices require 3 good hits; nearest hit to bad zero = 1/2
+5 limit choices require 5 good hits; nearest hit to bad zero = 1/4
+9 limit choices require 9 good hits; nearest hit to bad zero = 1/8
+Two possible limit graphs suffice despite alternating optimal choices.
