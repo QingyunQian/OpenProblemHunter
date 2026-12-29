@@ -1,0 +1,4 @@
+weight 1 certified gaps, units of 1e-9: 9719 99699
+weight 2 certified gaps, units of 1e-9: 87578 88583
+common coefficient ceiling 125/2053
+exact small quotient and pushforward checks 1536
