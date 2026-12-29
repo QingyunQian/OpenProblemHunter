@@ -1,0 +1,5 @@
+Transport and inverse maps: 720, branching-gate frame pairs: 2592
+Frame transitions with one changed axis and rank-one difference: 6
+Three-step type sequences by minimum changes: [58, 6, 0]
+Hypercube n=4096 depth=12 weights=[927, 1431, 1705] lightest_pair=2358 > 2*phi^12
+PASS

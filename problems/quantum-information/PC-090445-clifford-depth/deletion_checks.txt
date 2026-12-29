@@ -1,0 +1,4 @@
+b=4, depth=4, deleted subsets=8, full kernel rank=21, missing lift detected
+b=5, depth=5, deleted subsets=16, full kernel rank=31, missing lift detected
+b=6, depth=6, deleted subsets=32, full kernel rank=43, missing lift detected
+PASS

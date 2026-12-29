@@ -1,0 +1,4 @@
+b=5 H=5 short_edges=2 trajectories=20 dZ=5 heavy_cut_obstruction=True
+b=7 H=7 short_edges=3 trajectories=56 dZ=7 heavy_cut_obstruction=True
+b=9 H=9 short_edges=4 trajectories=144 dZ=9 heavy_cut_obstruction=True
+PASS

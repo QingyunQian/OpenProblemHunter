@@ -1,0 +1,10 @@
+r=11 t=1 mixed=248 triples=48 components=25 obstructions=0 rank=2
+r=11 t=2 mixed=144 triples=24 components=1 obstructions=0 rank=2
+r=11 t=3 mixed=84 triples=0 components=1 obstructions=24 rank=0
+r=21 t=1 mixed=810 triples=264 components=221 obstructions=0 rank=2
+r=21 t=2 mixed=484 triples=132 components=89 obstructions=0 rank=2
+r=21 t=3 mixed=286 triples=88 components=45 obstructions=0 rank=2
+r=21 t=4 mixed=286 triples=88 components=45 obstructions=0 rank=2
+r=21 t=5 mixed=198 triples=0 components=1 obstructions=44 rank=0
+r=21 t=6 mixed=154 triples=0 components=1 obstructions=44 rank=0
+PASS

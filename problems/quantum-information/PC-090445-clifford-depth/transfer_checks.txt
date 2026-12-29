@@ -1,0 +1,5 @@
+k=4, length=32, levels=3, z'-unit nonzero labels=7/7, direct logical weight=6
+k=8, length=68, levels=4, z'-unit nonzero labels=9/15, direct logical weight=6
+k=16, length=140, levels=5, z'-unit nonzero labels=31/31, direct logical weight=6
+k=32, length=284, levels=6, z'-unit nonzero labels=49/63, direct logical weight=6
+PASS

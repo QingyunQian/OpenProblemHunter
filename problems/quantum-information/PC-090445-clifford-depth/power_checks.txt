@@ -1,0 +1,4 @@
+p=4 receiving slot=1 charts=24 nodes=402 max_depth=12
+p=4 receiving slot=2 charts=24 nodes=234 max_depth=6
+p=4 receiving slot=3 charts=24 nodes=214 max_depth=7
+PASS

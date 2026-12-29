@@ -1,0 +1,7 @@
+Cubic root interval, P entries, positive definiteness and Pv=w verified.
+Receiving index 1 verified, including the leading two-by-two minor.
+Receiving index 2 verified, including the leading two-by-two minor.
+Receiving index 3 verified, including the leading two-by-two minor.
+All 720 two-qubit symplectic maps verified. 648 branch and 72 permute.
+Round-robin formal growth exceeds 1.8^D by depth 12.
+PASS

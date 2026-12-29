@@ -1,0 +1,9 @@
+Exhaustive minimum check: 262144 vectors, 256 syndromes
+r=11 t=1 mixed=121 d_F=11 rank_HR=75
+r=11 t=2 mixed=60 d_F=5 rank_HR=36
+r=21 t=1 mixed=358 d_F=17 rank_HR=269
+r=21 t=2 mixed=198 d_F=9 rank_HR=154
+r=21 t=3 mixed=110 d_F=5 rank_HR=66
+r=21 t=4 mixed=110 d_F=5 rank_HR=66
+Negative controls: dropping a label or a correction detected at every threshold
+PASS
