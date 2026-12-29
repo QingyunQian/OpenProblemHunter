@@ -1,0 +1,28 @@
+All sizes. Weak: mean rate <= 0.007263 slow weight >= 0.927373 low loss integral >= 0.728357
+All sizes. Strong: gap >= 2.383926 low loss integral <= 0.041923
+radius 1 squared coefficient sum 3.187500
+radius 2 squared coefficient sum 3.302943
+radius 5 squared coefficient sum 3.335695
+radius 10 squared coefficient sum 3.338793
+radius 20 squared coefficient sum 3.339249
+shell states 675
+amplitude barrier extra_reset slow_weight integrated_low_loss
+0.00 18 0 1.000000 1.546014
+0.00 18 4 0.000000 0.024979
+0.00 21 0 1.000000 1.569562
+0.00 21 4 0.000000 0.024994
+0.00 24 0 1.000000 1.570735
+0.00 24 4 0.000000 0.024995
+0.25 18 0 1.000000 1.543440
+0.25 18 4 0.000000 0.024978
+0.25 21 0 1.000000 1.569434
+0.25 21 4 0.000000 0.024994
+0.25 24 0 1.000000 1.570728
+0.25 24 4 0.000000 0.024995
+15.00 18 0 0.000000 0.006833
+15.00 18 4 0.000000 0.004708
+15.00 21 0 0.000000 0.008086
+15.00 21 4 0.000000 0.005381
+15.00 24 0 0.000000 0.009600
+15.00 24 4 0.000000 0.006139
+All spectral checks passed.

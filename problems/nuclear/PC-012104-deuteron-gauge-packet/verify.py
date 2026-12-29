@@ -1,0 +1,70 @@
+"""Counting and finite-block sanity checks only. No QCD diagonalization."""
+from math import log2, pi, ceil, sqrt, comb, prod
+from fractions import Fraction
+import numpy as np
+
+# dim(R) is a degree-eight polynomial, by summing the squared Weyl dimension twice.
+def Dsmall(R):
+    return sum(((p+1)*(q+1)*(p+q+2)//2)**2
+               for p in range(R+1) for q in range(R+1-p))
+coeff=[]
+a=[Dsmall(i) for i in range(9)]
+while a:
+    coeff.append(a[0])
+    a=[x-y for x,y in zip(a[1:],a)]
+def D(R):
+    return sum(c*comb(R,i) for i,c in enumerate(coeff))
+assert all(D(r)==Dsmall(r) for r in range(22))
+print('link dimensions for R=0,1,2,3,4:',*(D(r) for r in range(5)))
+# Conservative integer ceiling. The flavor registers allow all occupations.
+def bound(L,a,R):
+    V=round(L/a)**3
+    n=24*V+3*V*(D(R)-1).bit_length()
+    b=ceil(log2(16*pi*n/.003))
+    return n,b
+for L,a in [(40,.2),(80,.2),(80,.1),(80,.05)]:
+    V=round(L/a)**3
+    # dimensionless Hamiltonian aH.  g^2>=1, g^2<=2 and |am|<=1.
+    B=258*V
+    # Witness design for an assumed lower bound 0.25 MeV on Ritz splitting.
+    # hbar c < 198 MeV fm.  g^2 >= 1.
+    gap=a*.25/198
+    R=ceil(sqrt(8*(2*B+500*B*(1+B/gap))))
+    Dminus=R**2/8-2*B
+    assert sqrt(2)*B/Dminus*(1+B/gap)<.004
+    print('L=%.0f fm a=%.2f fm: n(R=2)=%d, design R=%d n=%d bits=%d'%
+          (L,a,bound(L,a,2)[0],R,*bound(L,a,R)))
+print('A Z flavor-register bits at V=64')
+for A,Z in [(2,1),(4,2),(16,8),(40,18)]:
+    N=12*64
+    print(A,Z,(comb(N,N//2+A+Z)*comb(N,N//2+2*A-Z)-1).bit_length())
+
+# Check projection estimate on a nontrivial coupled block.
+rng=np.random.default_rng(12104)
+worst=0.
+for trial in range(128):
+    C=rng.normal(size=(5,4))
+    C/=np.linalg.norm(C,2)
+    A=np.diag([0.,.6,1.,1.3])
+    D0=np.diag(50.+np.arange(5))
+    H=np.block([[A,C.T],[C,D0]])
+    psi=np.linalg.eigh(H)[1][:,0]
+    rho=np.hypot(1.,1/.6)/50
+    worst=max(worst,np.linalg.norm(psi[1:])/rho)
+assert worst<1
+print('Largest ratio of actual sine to bound %.7f'%worst)
+# Realize the binary preparation tree in vector form with rounded angles.
+for n in (4,8,10):
+    b=ceil(log2(16*pi*n/.003))
+    step=2*pi/2**b
+    rnd=lambda x: step*np.round(x/step)
+    z=rng.normal(size=2**n)+1j*rng.normal(size=2**n)
+    z/=np.linalg.norm(z)
+    y=np.array([1.])
+    for k in range(n):
+        w=np.linalg.norm(z.reshape(2**k,2,-1),axis=2)
+        theta=rnd(2*np.arctan2(w[:,1],w[:,0]))
+        y=np.stack([y*np.cos(theta/2),y*np.sin(theta/2)],axis=1).ravel()
+    y=y*np.exp(1j*rnd(np.angle(z)))
+    print('rounded state n=%d norm error %.3g'%(n,np.linalg.norm(y-z)))
+    assert np.linalg.norm(y-z)<.003
