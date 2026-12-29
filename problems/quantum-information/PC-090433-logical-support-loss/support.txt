@@ -1,0 +1,4 @@
+uniform loss and arc inequalities verified
+normalized four-bit selectors 32768 accepted 576 three-input evaluations 4096
+second-order lift tests 2205 nonzero obstruction ranks 0
+PASS

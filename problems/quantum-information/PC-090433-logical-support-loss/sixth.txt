@@ -1,0 +1,5 @@
+common-period checks including both offsets 498
+maximum shortest carry depth through 46 leaves 5
+allowed monomial and precision cases 217
+sampling bounds for the auxiliary restriction 11440
+PASS

@@ -1,0 +1,5 @@
+odd quadratic sign and polarization tables 2048
+sets in three bits 256 linear image estimates 512
+binary trilinear tensors extended to F4 256
+rational bounds for the rank constants verified
+PASS

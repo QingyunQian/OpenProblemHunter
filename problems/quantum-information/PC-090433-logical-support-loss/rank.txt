@@ -1,0 +1,4 @@
+projection parameters 16 constant bounds PASS
+fixed matrices 850 independent diagonal PASS, shared-bit control fails
+normalized cubic phase tables 8192 bias, third differences and quadratic rank PASS
+translated differences 768 mod-16 mixed identity and mod-four character PASS
