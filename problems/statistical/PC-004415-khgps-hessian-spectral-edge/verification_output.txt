@@ -1,0 +1,53 @@
+==============================================================================
+PC-004415 INDEPENDENT VERIFICATION SUITE
+Location of the Hessian spectral-edge transition inside the KHGPS glass phase
+==============================================================================
+[build] Compiled khgps_fullrsb_solver.cpp (g++, OpenMP)
+
+[Suite 1] Literature RS Benchmarks (kmin=0.1, kmax=1.0)
+  2012.11558 Fig. 2 (h=0, alpha=0):   J_c(0) = 0.137138 (paper: 0.137138)  OK
+  2611.27564 Fig. 2b (h=0.1975, a=0): J_c    = 0.227337 (paper: 0.2273)    OK
+  2611.27564 Fig. 2b (h=0.1975, a=1): J_c    = 0.251171 (paper: 0.2512)    OK
+  2611.27564 Fig. 2b (h=0.1975, a=2): J_c    = 0.264180 (paper: 0.2642)    OK
+  2611.27564 Fig. 3 (alpha_0, J*):    (1.125, 0.218282) (paper: 1.125, 0.2183) OK
+
+[Suite 2] Exact RS Special Points & Non-Monotonic RS Lambda=0 Arch (r=10)
+  alpha=0.00: J_c(0)=0.137138, J_sp=0.167579, h_sp=1.77691e-02, q_sp=2.4021e-02
+  alpha=0.30: J_c(0)=0.163156, J_sp=0.174931, h_sp=4.00509e-03, q_sp=2.5342e-03
+  alpha=0.60: J_c(0)=0.186675, J_sp=0.189602, h_sp=5.66930e-04, q_sp=1.0243e-04
+  RS Lambda=0 arch (alpha=0.6): h(0.175)=9.0731e-03 > h(0.185)=8.1087e-03 > h_sp=5.6693e-04 OK
+
+[Suite 3] Exact Dimensional Scale Invariance (alpha=0.0, r=10: kmin=0.1 vs 0.35)
+  kmin=0.10: J_end/kmin=1.639371, qEA/kmin=0.164776, lamR(K/2)=-0.00018
+  kmin=0.35: J_end/kmin=1.639468, qEA/kmin=0.164944, lamR(K/2)=+0.00037
+  Relative discrepancy: dJ/J=5.95e-05, dq/q=1.01e-03  OK
+
+[Suite 4] Full-RSB Glass-Phase Transition Line (J_GD(h), h) & Convergence
+  alpha=0.0 h=0 (K=20,Ny=256): J_end=0.163937, max|B-q|=5.83e-06, lamR(K/2)=-0.00018
+  alpha=0.0 h=0 (K=28,Ny=384): J_end=0.163801, max|B-q|=5.81e-06, lamR(K/2)=+0.00010
+  alpha=0.0 h=0.5*h_sp:        J_GD =0.163675, q0=1.6279e-02, qEA=1.6954e-02, lamR(K/2)=+0.00047
+  alpha=0.6 h=0:               J_end=0.189518, qEA=9.0408e-05, lamR(K/2)=+0.00054
+  alpha=0.6 h=0.50*h_sp:       J_GD =0.189492, q0=7.9067e-05, qEA=9.0573e-05, lamR(K/2)=-0.00321
+  alpha=0.6 h=0.85*h_sp:       J_GD =0.189555, q0=9.6953e-05, qEA=9.7662e-05, lamR(K/2)=+0.00019
+  Ordering verified: J_c(0)=0.186675 < J_end=0.189518 < J_GD(0.85)=0.189555 < J_sp=0.189602  OK
+
+[Suite 5] Stiffness-Interval Dependence J_end(alpha=0.0, r) (kmin=0.1)
+  r= 2.0 (kmax=0.20): J_end=0.156053 (J_end/kmin=1.56053), lamR(K/2)=-0.00016
+  r= 3.0 (kmax=0.30): J_end=0.131762 (J_end/kmin=1.31762), lamR(K/2)=-0.00024
+  r=10.0 (kmax=1.00): J_end=0.163937 (J_end/kmin=1.63937), lamR(K/2)=-0.00018
+  r=20.0 (kmax=2.00): J_end=0.209402 (J_end/kmin=2.09402), lamR(K/2)=-0.00025
+  Non-monotonic r-dependence confirmed (minimum near r ~ 3)  OK
+
+[Suite 6] Unconstrained Physical GOE-RSB Wedge at h=0 (alpha=0.6, k in [0.1, 1.0])
+  J=0.1880: m_min=0.001856, J2chi=0.098146, gam_max=  2902.6, Lambda=-0.7271, lamR=-0.0037
+  J=0.1890: m_min=0.000599, J2chi=0.099402, gam_max= 14790.3, Lambda=-0.1584, lamR=+0.0007
+  Verified m_min -> 0^+, gamma_max finite & growing, Lambda < 0 -> 0^-  OK
+
+[Suite 7] Independent Finite-N KHGPS L-BFGS Verification (N=200, alpha=0.0, h=0)
+  J=0.145 (GOE-RSB):  J2chi_Past=0.07915, J2chi_mat=0.08763, a_min=0.10884, frac_DW=0.0000
+  J=0.210 (DIAG-RSB): J2chi_Past=0.13087, J2chi_mat=0.12849, a_min=0.17778, frac_DW=0.0350
+  Direct finite-N crossing of J^2*chi = kmin = 0.10 and double-well onset verified  OK
+
+==============================================================================
+ALL 7 VERIFICATION SUITES PASSED (168.6s)
+==============================================================================
