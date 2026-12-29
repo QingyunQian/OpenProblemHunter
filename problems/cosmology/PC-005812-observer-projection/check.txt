@@ -1,0 +1,18 @@
+labels, overlap, rank, joined weight 1 0.0 1 1.0
+labels, overlap, rank, joined weight 1 0.25 1 1.0
+labels, overlap, rank, joined weight 1 1.0 1 1.0
+labels, overlap, rank, joined weight 8 0.0 8 8.0
+labels, overlap, rank, joined weight 8 0.25 8 2.909090909
+labels, overlap, rank, joined weight 8 1.0 1 1.0
+labels, overlap, rank, joined weight 64 0.0 64 64.0
+labels, overlap, rank, joined weight 64 0.25 64 3.820895522
+labels, overlap, rank, joined weight 64 1.0 1 1.0
+channels, speed, current, projected norm squared 4 fast 0.9375 0.9375
+channels, speed, current, projected norm squared 4 slow 0.9375 4.0
+channels, speed, current, projected norm squared 16 fast 0.9999847412109375 0.9999847412109375
+channels, speed, current, projected norm squared 16 slow 0.9999847412109375 16.0
+channels, speed, current, projected norm squared 64 fast 1.0 1.0
+channels, speed, current, projected norm squared 64 slow 1.0 64.0
+boost eigenvectors checked for hyperbolic dimension 2
+boost eigenvectors checked for hyperbolic dimension 3
+PASS

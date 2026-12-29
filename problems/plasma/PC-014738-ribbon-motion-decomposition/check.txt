@@ -1,0 +1,8 @@
+label, twist, rate, velocity, residual, voltage-test error [0. 0.] 1.570796 0.0 [  20. -100.] [ -50. -100.] 7e-08
+label, twist, rate, velocity, residual, voltage-test error [  0. 600.] 0.0 0.3 [-39.17552   0.     ] [-109.17552    0.     ] 5e-08
+label, twist, rate, velocity, residual, voltage-test error [460. 300.] 3.0 0.1 [-243.59696 -237.05345] [-313.59696 -237.05345] 3.8e-07
+label, twist, rate, velocity, residual, voltage-test error [ 200. -450.] -4.0 -0.15 [535.00527 112.83433] [465.00527 112.83433] 5.9e-07
+Geometric center, fixed label at center 170.0 19.999999999999986
+Rotation rate required at 600 km for residual 70 and 1800 km/s: 0.19235081491501496 4.946163812100385
+Frame intervals for < half-width displacement at 1800 km/s 0.13333333333333333 0.3333333333333333
+PASS
