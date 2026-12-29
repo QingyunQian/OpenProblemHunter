@@ -1,0 +1,5 @@
+49 E = [[20, 12, 18], [12, -4, 36], [18, 36, -16]]
+det and cubic discriminant = -16/343 105629184/40353607
+centre stabilizer dimension = 0
+chiral contraction OK
+one-centre coefficient = -6*x/(y**2*(x + 1)**2)

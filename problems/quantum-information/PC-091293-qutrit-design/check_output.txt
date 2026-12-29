@@ -1,0 +1,5 @@
+Two nonzero coefficients, nullity over Q(u,v): 1
+Generator (up to scale): Matrix([[0, 0, -2*u/(3*v)], [0, 0, 2/3], [-u/v, 1, 0]])
+Cross-product identities passed
+All 27 kernel monomial tests passed
+21-ray upper bound: all 100 moment entries passed
