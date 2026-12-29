@@ -1,0 +1,30 @@
+d, top 0.45nm weight, min PL loss for 25% and 30%, bottom 3nm weight
+17.22 0.08789 0.09480 0.11791 0.06138
+19.25 0.08143 0.10234 0.12711 0.06833
+21.28 0.07623 0.10926 0.13553 0.07472
+26.10 0.06720 0.12353 0.15281 0.08789
+standoff for 3% PL to allow 30% NV loss 3.5975 nm
+target 0.25 requires gain mass >=1.275292 nm equivalent, loss mass >=1.725292
+target 0.30 requires gain mass >=1.747263 nm equivalent, loss mass >=2.197263
+PL loss at H= 9.5 , V=0.75,1.5,2,3 [0.004675 0.018698 0.031579 0.047368]
+PL loss at H= 10 , V=0.75,1.5,2,3 [0.004219 0.016875 0.03     0.045   ]
+PL loss at H= 15 , V=0.75,1.5,2,3 [0.001875 0.0075   0.013333 0.03    ]
+PL loss at H= 80 , V=0.75,1.5,2,3 [6.600e-05 2.640e-04 4.690e-04 1.055e-03]
+implanted losses at -3,3 V [0.027006 0.01466 ]
+stacked losses at -3,3 V [0.       0.088816]
+NV voltage, central ppm, model ppm, fractional loss
+-3.2 28.3 29.377 0.23696
+-2.4 30.9 30.711 0.20232
+-1.6 33.5 33.005 0.14272
+-0.8 38.9 36.379 0.05509
++0.0 37.6 38.500 0.00000
++0.8 39.0 36.379 0.05509
++1.6 33.7 33.005 0.14272
++2.4 30.7 30.711 0.20232
++3.2 28.8 29.377 0.23696
+NV inside plotted bars 9 of 9
+rms discrepancy 1.3453 ppm, constant 3.9439 ppm
+equivalent NV depth 5.0, responsive fraction 0.50000, predicted PL at 3.2 V 0.129982
+equivalent NV depth 8.0, responsive fraction 0.38595, predicted PL at 3.2 V 0.160533
+equivalent NV depth 15.0, responsive fraction 0.30384, predicted PL at 3.2 V 0.236961
+all density checks passed
