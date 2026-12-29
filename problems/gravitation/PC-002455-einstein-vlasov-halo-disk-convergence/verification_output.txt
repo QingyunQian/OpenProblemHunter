@@ -1,0 +1,70 @@
+====================================================================================
+PC-002455 INDEPENDENT VERIFICATION SUITE: STATIONARY EINSTEIN-VLASOV HALO + DISK
+====================================================================================
+
+[CHECK 1] Exact 1D Spherical TOV Benchmark & Ames-Andreasson-Logg Validation
+  1D Exact TOV GP-A (E0=0.925, k=0): 1/K=1086.2201  Eb=0.027702  Zc=0.229106  R0=13.85281
+  1D Exact TOV GP-B (E0=0.925, k=1): 1/K=85.5110  Eb=0.035395  Zc=0.462497  R0=13.85281
+  2D Q1 (128x48, R=100) GP-A: 1/K=1085.3923 (rel=7.62e-04) Eb=0.027723 Zc=0.229429 (rel=1.41e-03) Mflux=1.000000 GRV2=5.54e-05
+  2D Q1 (128x48, R=100) GP-B: 1/K=85.0490 (rel=5.40e-03) Eb=0.035520 Zc=0.463699 (rel=2.60e-03) Mflux=1.000000 GRV2=3.74e-05
+  Operator equivalence (lhs_B_mass False vs True): max|dnu|=3.01e-12, max|dB|=2.73e-13
+  [PASS] Check 1 verified.
+
+[CHECK 2] Pure-Disk Saddle-Node Bifurcation (mu_max -> +1) & 3-Level Refinement Artifact Exclusion
+  Pure disk L0=1.60: mu_max(DF)=+0.758734 (res=4.7e-06) | 1/K=13.3796 Zc=0.2612 DISK_asp=0.7234 a2=4.75
+  Pure disk L0=1.50: mu_max(DF)=+0.780212 (res=2.4e-05) | 1/K=12.4994 Zc=0.2230 DISK_asp=0.6356 a2=5.66
+  Pure disk L0=1.45: mu_max(DF)=+0.837982 (res=4.1e-05) | 1/K=11.4528 Zc=0.1945 DISK_asp=0.5564 a2=6.38
+  Pure disk L0=1.43: mu_max(DF)=+0.902066 (res=3.1e-05) | 1/K=10.5577 Zc=0.1761 DISK_asp=0.4983 a2=6.89
+  Above fold L0=1.45 (48x24): 1/K=11.48806 DISK_asp=0.56011 GRV2=5.66e-04 xi_aux=1.57e-02 regular=True
+  Above fold L0=1.45 (96x48): 1/K=11.42406 DISK_asp=0.55357 GRV2=6.56e-04 xi_aux=4.16e-03 regular=True
+  Above fold L0=1.45 (144x72): 1/K=11.41024 DISK_asp=0.55227 GRV2=6.28e-04 xi_aux=1.93e-03 regular=True
+  Below fold L0=1.40 (48x24): 1/K=1598.83 DISK_asp=0.02798 GRV2=3.95e-01 xi_aux=1.16e+00 regular=False
+  Below fold L0=1.40 (96x48): 1/K=69883.86 DISK_asp=0.01214 GRV2=4.34e-01 xi_aux=1.15e+00 regular=False
+  [PASS] Check 2 verified (saddle-node fold confirmed; sub-fold ring excluded by refinement & GRV2).
+
+[CHECK 3] Controlled Comparison Under Identical Mass, BCs, Update, Tolerance & Init Protocols
+  P1 Picard(theta=1.0) Pure disk L0=1.30: regular=False (GRV2=0.44193243763245693)
+  P1_halo05_1.30            : it= 44 fd=0.610 rd=16.9<rh=24.5 DISK_asp=0.5682 c50=0.285 c10=0.581 HALO_asp=0.8557 a2= 7.16 fd*a2*ln(a)=4.30 GRV2=6.0e-04
+  P1_halo5_1.10             : it= 37 fd=0.224 rd=16.9<rh=24.5 DISK_asp=0.5356 c50=0.264 c10=0.537 HALO_asp=0.9237 a2= 8.92 fd*a2*ln(a)=2.19 GRV2=4.5e-04
+  P1_halo100_0.90           : it= 37 fd=0.085 rd=16.5<rh=24.5 DISK_asp=0.3647 c50=0.193 c10=0.355 HALO_asp=0.9528 a2=12.82 fd*a2*ln(a)=1.39 GRV2=3.7e-04
+  P2_damp_halo5_1.10        : it= 80 fd=0.224 rd=16.9<rh=24.5 DISK_asp=0.5356 c50=0.264 c10=0.537 HALO_asp=0.9237 a2= 8.92 fd*a2*ln(a)=2.19 GRV2=4.5e-04
+  P3_AA3_ball_halo5_1.065   : it= 20 fd=0.293 rd=16.9<rh=24.5 DISK_asp=0.4253 c50=0.169 c10=0.364 HALO_asp=0.8695 a2=10.13 fd*a2*ln(a)=3.43 GRV2=7.1e-04
+  P4_AA3_geco_halo5_1.065   : it= 25 fd=0.293 rd=16.9<rh=24.5 DISK_asp=0.4253 c50=0.169 c10=0.364 HALO_asp=0.8695 a2=10.13 fd*a2*ln(a)=3.43 GRV2=7.1e-04
+  P3_AA3_ball_halo100_0.89  : it= 18 fd=0.108 rd=16.9<rh=24.5 DISK_asp=0.3342 c50=0.181 c10=0.322 HALO_asp=0.9365 a2=13.36 fd*a2*ln(a)=1.87 GRV2=4.6e-04
+  P3_AA3_ball_halo1e5_0.70  : it= 16 fd=0.023 rd=16.5<rh=24.5 DISK_asp=0.2423 c50=0.137 c10=0.274 HALO_asp=0.9849 a2=20.55 fd*a2*ln(a)=0.72 GRV2=1.9e-04
+  [PASS] Check 3 verified (strict extension & separate disk thinning under all 4 protocols).
+
+[CHECK 4] Picard Frechet Spectral Radius Suppression (Fixed L0 = 1.45, 1.35, 1.25)
+  eig_1.45_0    : mu_max(DF)=+0.837982 (res=4.1e-05) fd=1.000 DISK_asp=0.5564
+  eig_1.45_0.2  : mu_max(DF)=+0.706455 (res=1.9e-04) fd=0.745 DISK_asp=0.6798
+  eig_1.35_0.5  : mu_max(DF)=+0.468811 (res=4.6e-02) fd=0.576 DISK_asp=0.6481
+  eig_1.25_2.0  : mu_max(DF)=+0.650610 (res=8.1e-04) fd=0.286 DISK_asp=0.6696
+  [PASS] Check 4 verified (halo suppresses equatorial flattening mode well below +1).
+
+[CHECK 5] 3-Level Nested Refinement (48x24 -> 96x48 -> 144x72), Outer R, & Quadrature
+  --- 3-Level Refinement (lam=5.0, L0=1.10) ---
+    48x24 : 1/K= 113.04444 fd=0.2232 DISK_asp=0.53709 HALO_asp=0.92428 Mflux=1.000000 GRV2=4.33e-04 xi_aux=1.29e-02
+    96x48 : 1/K= 113.37861 fd=0.2248 DISK_asp=0.53455 HALO_asp=0.92320 Mflux=1.000000 GRV2=4.09e-04 xi_aux=7.27e-03
+    144x72: 1/K= 113.43967 fd=0.2251 DISK_asp=0.53407 HALO_asp=0.92300 Mflux=1.000000 GRV2=3.59e-04 xi_aux=4.38e-03
+  --- 3-Level Refinement (lam=100, L0=0.92) ---
+    48x24 : 1/K=2022.34730 fd=0.0593 DISK_asp=0.40865 HALO_asp=0.96993 Mflux=1.000000 GRV2=2.22e-04 xi_aux=1.20e-02
+    96x48 : 1/K=2031.38503 fd=0.0602 DISK_asp=0.40706 HALO_asp=0.96942 Mflux=1.000000 GRV2=2.57e-04 xi_aux=8.79e-03
+    144x72: 1/K=2033.06663 fd=0.0603 DISK_asp=0.40676 HALO_asp=0.96933 Mflux=1.000000 GRV2=2.23e-04 xi_aux=5.61e-03
+  Outer BC & R check: R=50(_flat) asp=0.53515, R=50(Schw) asp=0.53515, R=120 asp=0.53661, nGL=32 asp=0.53562
+  [PASS] Check 5 verified (O(h^2) grid convergence, outer-R convergence, BC & quadrature invariance).
+
+[CHECK 6] Generality Across Disk Exponents, Halo Profiles, Instability Boundary & Rotating EVR
+  k=2.0 Pure disk L0=1.30: regular=False (below pure k=2.0 fold ~1.372)
+  Pure super-condensed halo H2 (Eh=0.955, kh=2.5): converged=False (B_nonpositive)
+  k2_H1_0.90      : regular=True fd=0.106 rd=16.5<rh=24.5 DISK_asp=0.3834 HALO_asp=0.9456 GRV2=3.8e-04
+  H3_aniso_0.92   : regular=True fd=0.064 rd=16.5<rh=24.5 DISK_asp=0.4123 HALO_asp=0.9985 GRV2=2.1e-04
+  H4_kh05_1.00    : regular=True fd=0.018 rd=16.0<rh=27.9 DISK_asp=0.8114 HALO_asp=0.9977 GRV2=1.2e-03
+  EVR_pure_1.27   : OK it=15 J=1.1783 fd=1.000 rd=16.6 rh= 0.0 DISK_asp=0.6016 HALO_asp=0.0000 GRV2=1.2e-03
+  EVR_pure_1.20   : NOT REGULAR (below rotating pure-disk fold)
+  EVR_H1_0.5_1.08 : OK it=16 J=0.7694 fd=0.484 rd=16.6 rh=24.2 DISK_asp=0.4478 HALO_asp=0.8210 GRV2=5.9e-04
+  EVR_H1_10_0.90  : OK it=17 J=0.4338 fd=0.208 rd=16.6 rh=24.2 DISK_asp=0.3250 HALO_asp=0.8775 GRV2=7.1e-04
+  [PASS] Check 6 verified (all disk exponents, halo families, instability contrast, and rotating EVR).
+
+====================================================================================
+ALL 6 VERIFICATION CHECKS PASSED IN 324.8s
+====================================================================================
