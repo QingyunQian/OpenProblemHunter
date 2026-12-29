@@ -1,0 +1,3 @@
+L=12  Ez contrast 0.0178367404  memory 0.0178367404  xz/yz moments 0.0013799735  max error < 3e-12
+L=24  Ez contrast 0.0178674873  memory 0.0178674873  xz/yz moments 0.00034590121  max error < 3e-12
+L=48  Ez contrast 0.0178752111  memory 0.0178752111  xz/yz moments 8.6901384e-05  max error < 3e-12

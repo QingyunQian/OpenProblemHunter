@@ -1,0 +1,5 @@
+Bargmann contravariant symbol: h**12*u - 7*h**11*u**2 + 6*h**10*u**3 - h**9*u**4 + 3*h**8*u - 9*h**7*u**2 + 3*h**6*u**3 + 3*h**4*u - 3*h**3*u**2 + u
+Escaping-branch identity verified.
+k=8: endpoints 6, -10, k^3 times max gap 15.982430
+k=12: endpoints 20/3, -28/3, k^3 times max gap 14.662038
+k=16: endpoints 7, -9, k^3 times max gap 13.998169
