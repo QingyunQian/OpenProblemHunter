@@ -1,0 +1,7 @@
+L=5 n=291 k=1 d=5 blocks per side=25 all short supports=True
+L=6 n=421 k=1 d=6 blocks per side=36 all short supports=True
+L=9 n=955 k=1 d=9 blocks per side=81 all short supports=False
+L=13 n=2003 k=1 d=13 blocks per side=169 all short supports=False
+L=21 n=5251 k=1 d=21 blocks per side=441 all short supports=False
+L=27 n=8695 k=1 d=27 blocks per side=729 all short supports=False
+OK
