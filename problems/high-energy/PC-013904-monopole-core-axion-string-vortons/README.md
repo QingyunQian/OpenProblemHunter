@@ -1,0 +1,20 @@
+# PC-013904: Current-Supported Loops of Monopole-Core QCD Axion Strings
+
+Complete analytical and numerical solution to Physics Commons open problem **PC-013904** (*Current-supported loops of monopole-core QCD axion strings*).
+
+## Verdict & Main Results
+
+- **Can excitations of the colored chiral zero mode balance tension to form a vorton before carrier leakage depletes them?**
+  - **Pure color-octet / zero-$N_\Psi$ currents ($N_\Psi = 0$, including ALL currents generated solely by $SU(3)_C$ chromoelectric anomaly inflow since $\operatorname{tr}_{\mathbf{3}}(T^A) = 0$): NO.** Curvature-induced gluon synchrotron emission $\chi_L^a \to \chi_L^b + g^{ab}$ and pair annihilation $\chi_L^a + \bar\chi_L^b \to g^{ab}$ (governed by the exact Schott rate $\Gamma(m) = \frac{2\alpha_s C}{R} J'_{2m}(2m)$) plus non-Abelian Schwinger screening deplete them in $\tau_{\rm gluon} \sim \frac{R_0}{\alpha_s N_{\rm ex}^{1/3}} \ll R_0$.
+  - **Net heavy-fermion ($U(1)_\Psi$-charged) currents ($N_Q = |N_\Psi| = 3 B_\Psi > 0$): YES, in an explicit window.** Gluon radiation relaxes the carriers within $\tau_{\rm color} \ll R_0$ into the Pauli-blocked **color-singlet chiral Fermi sea** ($N_r = N_g = N_b = N_Q/3$, $\bar N_a = 0$, zero macroscopic color fields). It stabilizes at $R_{\rm eq}^{(0)} = \frac{N_Q}{\sqrt{4\pi N_c \tilde\mu}}$ whenever $R_{\rm eq}^{(0)} \gg \max(\ell, m_{\rm gap}^{-1}, m_W^{-1})$, $T \ll T_{\rm ion}$, and either $\mathcal{S}_{\rm eff} = \frac{N_c m_{\rm gap}^2}{4\pi \tilde\mu} > 1$ (absolutely bulk-stable window, perturbatively accessible within 5D NDA for $m_\psi/m_W \gtrsim 2.5$) or $N_Q \gg N_{\rm esc}^{\rm dyn} = \frac{3 N_c}{2}\mathcal{S}_{\rm eff}^{-3/2}(2\gamma_{\rm peak})^3$ (metastable 5D Gamow–WKB tunneling window accounting for enhanced monopole-core inertial overshoot $\gamma_{\rm peak}$).
+- **Exact bulk gap, delocalization, and excited spectrum:** With bulk Dirac mass $|M| < m_\psi \equiv |y_5 v_5|$, the bulk continuum threshold and asymptotic decay constant are both $m_{\rm gap} = m_\psi - |M|$ (delocalizing as $\delta_\psi \propto (m_\psi - |M|)^{-1}$ as $|M| \to m_\psi^-$). At $M=0$, the exact BPS zero mode is $f_0^{\rm BPS}(\xi) = \mathcal{N}_0 (\xi/\sinh\xi)^\nu (2\tanh(\xi/2)/\xi)$, and non-BPS ($\beta = 1$) cores support no $J=0$ excited bound states below $m_\psi$ until $\nu > \nu_{\rm crit}(1) = 1.423$.
+- **Exact fate at QCD confinement & $N_{\rm DW} = 1$ domain-wall attachment:** By the exact 1+1D conformal embedding $U(3)_1 \simeq (SU(3)_1 \times U(1)_3)/\mathbb{Z}_3$ and 't Hooft anomaly matching, QCD confinement gaps the colored $SU(3)_1$ sector ($c_L = 2$) but **cannot gap** the color-singlet chiral heavy-baryon mode $U(1)_3$ ($c_L = 1$) in the strictly minimal $U(1)_\Psi$-conserving model. Compact loops ($R_{\rm eq}^{(0)} \lesssim m_a(0)^{-1}$) survive confinement as color- and EM-neutral heavy-baryon relics; macroscopic wall-bounded loops ($R_{\rm eq}^{(0)} \gg m_a(0)^{-1}$) exhibit $N_Q$-independent circular WKB tunneling $S_{\rm WKB}^{\rm DW} = \frac{N_c}{6\pi c_{\rm DW}}\frac{m_{\rm gap}^3}{m_a f_a^2} \gg 1$ ($c_{\rm DW} = 8.9465$) and chiral gyroscopic stabilization of dissipationless modes, but suffer a **Kelvin–Tait–Chetaev secular buckling instability** ($\operatorname{Im}\Omega_0 > 0$ for all $m \ge 2, \eta > 0$) under dissipation, folding and fragmenting down to compact $R_{\rm frag} \lesssim m_a(0)^{-1}$ sub-vortons.
+
+## Contents
+
+- [proof.md](proof.md): Complete derivation of Theorems 1–4, coupled dynamical equations, lifetime classifications, and post-confinement fate map.
+- [verify_all.py](verify_all.py): Self-contained deterministic verification script (4 independent suites using `numpy` and `scipy`).
+- [verification_output.txt](verification_output.txt): Exact verification stdout (`ALL 4 VERIFICATION SUITES FOR PC-013904 PASSED SUCCESSFULLY`).
+- [log.md](log.md): Chronological research and verification log.
+- [trace/session_trajectory_redacted.jsonl](trace/session_trajectory_redacted.jsonl): Full redacted AI session trajectory exported directly from the solver transcript.
+- [SHA256SUMS](SHA256SUMS): SHA-256 checksum manifest of all committed files.
