@@ -26,7 +26,7 @@ def box(j):
     u=poly(sum(y*v.dot(v) for v,y in zip(P,w))-T.dot(T))
     f=s.Poly(tr([(C**i)*(l+P[i]-T) for i in range(4)]),*l)
     A=poly(f.coeff_monomial(1))
-    B=poly(sum(f.coeff_monomial(t**2) for t in l)/4) # 2 N2
+    B=poly(sum(f.coeff_monomial(t**2) for t in l)/2) # angular average is A + B|l|^2/2
     quartic=sum(f.coeff_monomial(t**4)*3 for t in l)
     quartic+=sum(f.coeff_monomial(l[i]**2*l[k]**2) for i in range(4) for k in range(i))
     assert quartic==0

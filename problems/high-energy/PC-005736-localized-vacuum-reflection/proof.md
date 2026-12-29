@@ -1,6 +1,6 @@
 # Vacuum reflection from a three-dimensionally localized static magnet
 
-I give a convergent representation of the tensor, an explicit truncation bound, and a nonzero **on-shell** matrix element with all higher background orders bounded. The photon energy in the example is $m/4$. No limit of large widths or small gradients is used. The choice of a small but fixed amplitude makes a short certified example possible.
+**Partial result (weak-field convergent representation in the subthreshold strip $|\operatorname{Im} K_4| < 2$).** For a real Schwartz magnetic field localized in all three spatial directions with Fourier $L^1$ norm $\|v\|_1 = \eta < 1 - |\operatorname{Im} K_4|/2$, I give a convergent weak-field amplitude expansion of the renormalized off-forward spinor-loop polarization tensor obeying both Ward identities, explicit truncation bounds inside the strip $|\operatorname{Im} K_4| < 2$, and a certified nonzero **on-shell** backscattering matrix element at photon energy $m/4$ with all higher background orders bounded. No limit of large widths or small gradients is used. Strong-field regimes ($\eta \ge 1 - |\operatorname{Im} K_4|/2$) and explicit convergent quadratures outside the subthreshold strip (including above the pair-production threshold $|\omega| \ge 2m$, which are only outlined via physical-sheet analytic continuation) remain open.
 
 ## Field and convention
 
@@ -80,5 +80,5 @@ Smearing changes each partial sum by at most $\epsilon$, with at most three vari
 $16(4/6)d^{-4}z^2(5-3z^2)/(1-z^2)^2$ with $z=\eta/d$ (even dropping the first factor 16 suffices).
 
 [Exact rational integration](reflection.py) gives the central truncation
-$-968604877512196033/314948476064917094400$.
-The combined error is below $10^{-8}$. The continued spatial kernel in the specified units is therefore strictly between **−0.003075450 and −0.003075428**. This tests momentum reversal in a fully spatially localized profile with all background orders included.
+$-30237089122149263/44992639437845299200 \approx -0.000672045239$.
+The combined error is below $10^{-8}$ ($9.942\times 10^{-9}$: simplex truncation $7.484\times 10^{-9}$, smearing $2.340\times 10^{-9}$, all higher orders $1.188\times 10^{-10}$). The continued spatial kernel in the specified units is therefore strictly between **−0.000672056 and −0.000672035** (enclosure $[-0.000672055181, -0.000672035297]$, independently cross-checked by direct 4D numerical quadrature of Formula (1)). This tests momentum reversal in a fully spatially localized weak-amplitude profile inside the subthreshold strip with all background orders included.

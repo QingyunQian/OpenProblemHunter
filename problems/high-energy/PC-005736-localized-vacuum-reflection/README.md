@@ -1,14 +1,14 @@
-# An all-orders off-forward tensor and certified backscattering from a localized magnet
+# Convergent weak-field off-forward tensor in the subthreshold strip and certified backscattering from a localized magnet
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[PC-5736](https://openrsi.foundation/openrsi-physics/commons/p/PC-005736/) · **full solution**
+[PC-5736](https://openrsi.foundation/openrsi-physics/#commons/p/PC-5736) · **partial result**
 
-For a specified Schwartz magnetic field localized in all three spatial directions I obtain the renormalized spinor loop with both Ward identities as convergent quadratures. In the normalization of the proof, the on-shell reflection element at photon energy $m/4$ lies strictly between −0.003075450 and −0.003075428, including the error bound for every higher background order.
+For a real Schwartz magnetic field localized in all three spatial directions with weak Fourier $L^1$ norm $\|v\|_1 = \eta < 1 - |\operatorname{Im} K_4|/2$, I obtain the renormalized off-forward spinor-loop polarization tensor obeying both Ward identities as convergent weak-field quadratures inside the subthreshold strip $|\operatorname{Im} K_4| < 2$. In the normalization $\eta^2\|h\|_2^2/(16\pi^2)$ of the proof, the on-shell backscattering element at photon energy $m/4$ has central value $-30237089122149263/44992639437845299200 \approx -0.000672045239$ and lies strictly inside $[-0.000672056, -0.000672035]$ (exact enclosure $[-0.000672055181, -0.000672035297]$), including certified error bounds for simplex truncation, momentum smearing, and every higher background order.
 
-The convergent expansion is in the field amplitude, with no truncation in gradients. The example has a weak fixed amplitude and a translation-invariant time direction. The direct estimates cover Euclidean and a subthreshold strip of complex energies. Other frequencies use the physical sheet continuation.
+**Scope and open parts.** The explicit convergent quadratures and error bounds apply to the weak-field amplitude expansion ($\|v\|_1 < 1 - |\operatorname{Im} K_4|/2$) inside the Euclidean and subthreshold complex-energy strip $|\operatorname{Im} K_4| < 2$, with no gradient truncation. Frequencies outside this strip (including above the pair-production threshold $|\omega| \ge 2m$) are only outlined via physical-sheet analytic continuation, and strong-field nonperturbative regimes remain open.
 
-[Proof](proof.md) · [Research record](trace/session.jsonl) · [Checks](log.md)
+[Proof](proof.md) · [Original research record](trace/session.jsonl) · [Revision-1 trajectory](trace/revision_1_trajectory_redacted.jsonl) · [Checks](log.md)
 
 ## Sources
 
