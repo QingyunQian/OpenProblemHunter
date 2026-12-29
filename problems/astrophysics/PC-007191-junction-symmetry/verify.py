@@ -73,3 +73,11 @@ for D in [.25,1.,3.,8.,16.,20.]:
     scale=.01*(D*cosh(D)/sinh(D)-1)
     assert 0<scale<.01*D
     assert I(D)<=min(D/30,D*exp(-2*D))
+
+def bound(g,eps,depth):
+    K=k*k+(depth*1e-15)**-2-w*w/c**2
+    return pi*R**2*xi*mu0*w*(q*eps*4*g*f*xi/hb)**2*(log(30.)/2)**3/(900*K)
+for g,eps,L in [(.01,.03,60),(.01,.15,228),(.1,.15,228),(1,1,60)]:
+    val=bound(g,eps,L)
+    print('g eps depth W creep ratio critical g',g,eps,L,val,val/creep,g*sqrt(creep/val))
+    assert abs(bound(2*g,eps,L)/val-4)<1e-9

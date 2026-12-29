@@ -1,6 +1,12 @@
-# Ionizing a broad-line shell from an offset relativistic jet
+# PC-12810 · Conditional broad-line response of a beamed jet with finite cloud capacity
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+
+[Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-12810) · [Earlier version](https://github.com/QingyunQian/OpenProblemHunter/tree/27b586ab08f1e00a8c7939781ebc4e1abaf34ea7/problems/astrophysics/PC-012810-jet-illumination) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/11988#issuecomment-8174147090)
+
+**Partial result.** At Z/R=.8 with 5% polar weight and Q=100 the model fraction falls from 29.60% to 7.76% to 2.73% as the cap width changes from .02 to .10 to .30. At width .02 it is 4.04% with Q=10 or, with Q=100, 0.44% to 2.16% for capacities 1 to 10.
+
+The geometry, spectral ratio and capacities are assumptions. This is a conditional hydrogen-line model without a fit to a particular outburst.
 
 I use photon counting for an ionization-bounded hydrogen recombination line such as Hβ. The answer depends on covering **as seen from the dissipation site**, beaming above the ionization threshold and cloud capacity. An on-axis continuum enhancement alone cannot specify the line fraction. I give an illumination and delay kernel, a covering criterion and a numerical example. No continuum deconvolution of an individual source is assumed.
 
@@ -57,3 +63,27 @@ Choose $R=30$ light days, $t_r=0.01R/c$, $\Gamma=10$, $Q=100$, $p=4$, axial view
 At $z=0.5$ the equatorial-only linear ratio is $1.30\,10^{-8}$, the polar ratio 8.40. The polar, response-weighted mean lag is 0.338 days, including recombination. Over 99.9% of the polar linear impulse response arrives within three days. A top-hat flare of that duration nearly attains the polar steady excess. At $z\ge1.2$, even unrestricted angular coverage of this shell gives $J<1.58\,10^{-6}$. Gas beyond the nominal shell invalidates that last application if it lies in front of the jet.
 
 These predictions are conditional on cloud distribution and ionizing spectrum. Short lags are consistent with the polar component but do not measure its covering factor. The Hβ count model should not be used as an Mg II or Fe II emissivity law.
+
+
+## Thin-shell comparison and sensitivity
+
+[Ghisellini and Madau (1996), Eq. 26](https://doi.org/10.1093/mnras/280.1.67) · [Isler et al., §V.3](https://arxiv.org/abs/1502.01018)
+
+The mirror-model estimate $L_{\rm BLR}\sim L_{\rm disk}+L_{\rm jet}/\Gamma^2$ combines enhanced illumination and small angular coverage. The leading uncapped integral above has the same beaming suppression. Its normalization here uses ionizing photon ratios, a specified angular pattern and an explicit cap measure. The additions are the radial delay distribution, the breaking of the distance cancellation at finite capacity, and the angle-independent bound outside the shell under the assumed illumination.
+
+At $z=.8$ and 5% polar weight, varying one input at a time gives
+
+| Q | cap width in u | h | fraction |
+|---:|---:|---:|---:|
+|100|.02|unlimited|.29602|
+|100|.10|unlimited|.07758|
+|100|.30|unlimited|.02727|
+|10|.02|unlimited|.04035|
+|100|.02|1|.00437|
+|100|.02|3|.00945|
+|100|.02|10|.02156|
+
+These are conditional examples using 320000 midpoints per region, with a half-grid comparison. For a further degeneracy, at a known linear steady fraction $F$ the data constrain only $Q[(1-f)E_1+fP_1]=F/(1-F)$ with the two unit-input kernels. Any $f$ with a positive bracket gives a matching $Q$. Neither the covering geometry nor a capacity law is fixed here by photoionization or outburst data.
+
+
+[Reproduction](checks.md) · [References](sources.md)

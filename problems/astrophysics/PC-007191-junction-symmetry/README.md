@@ -1,19 +1,21 @@
-# A singlet–triplet current bracket and a uniform bound on screened flux-tube heating
+# PC-7191 · A conditional envelope for the entrainment-induced neutron junction current only
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[PC-7191](https://openrsi.foundation/openrsi-physics/#commons/p/PC-7191) · partial result
+[Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-7191) · [Earlier version](https://github.com/QingyunQian/OpenProblemHunter/tree/9a9d8e97b2b8f174786d9147dd6e13617b4f238e/problems/astrophysics/PC-007191-junction-symmetry) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/12055#issuecomment-8175258232)
 
-For a spin-inactive mirror-symmetric layer I derive a current bound valid beyond the leading overlap approximation and optimize the irreversible transverse power over both thickness and conductivity. In an illustrative old-star case the current at phase π/4 exceeds 2.53 times a specified slow-flow demand at 16 coherence lengths, but is below 0.00326 times that demand beyond 20. Even the optimized London-screened heating bound is below 5.77e16 W, versus 1.58e21 W for the chosen creep comparison.
+**Partial result.** For the assumed g=.01, ε=.03 and London depth 60 fm, the transverse entrainment contribution has a width- and conductivity-uniform bound of 5.77 × 10¹⁶ W. At ε=.15 and 228 fm the bound is 1.91 × 10¹⁹ W at the same g and rises quadratically in g.
 
-This separates appreciable pair transport from the ability to heat the star. The proof gives the phase selection rule, nonlinear profile comparison, a thickness-independent bound, and an explicit conversion from a moving transverse mode to deposited energy. The earlier radiation estimate and a separate Ohmic benchmark are evaluated at the same fiducial scales.
+This concerns the specified projected neutron source only. It does not bound the proton-pair flux-tube channel in Eqs. (16), (17) and (24), or decide whether the star can be heated.
 
-Conditional on a positive-mass barrier, one triplet orientation, the efficiency of the moving mode, and a local response model. The actual gap profile, possible coexistence, magnetic mixing and flux-tube dynamics remain open. This is not a bound for every neutron star.
+## After review
 
-## Reproduce
+Separated the sources and evaluated the coupling at which the envelope ceases to exclude the comparison power. The inputs specify an example, without microphysical calibration.
 
-Run `python3 -I verify.py` from this directory with assertions enabled. Python 3 standard library only. The script checks the overlap by quadrature, the all-width envelope and the two transport regimes. The proof supplies the inequalities.
+[Proof](proof.md) · [Checks](checks.md) · [Record](log.md) · [Sources](sources.md)
 
-[Proof](proof.md) · [Check output](checks.md) · [Sources](sources.md) · [Research log](log.md) · [Trace](trace/README.md)
+Run with Python 3 standard library and a single thread for each numerical library.
 
-OpenAI Codex (GPT-6) for research, derivation, editing and verification. The materials include the Python verification program.
+~~~sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -B verify.py
+~~~

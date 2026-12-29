@@ -1,28 +1,28 @@
-# PC-5106 · Fixed-condensate entropy and thermal normalization in a boundary model of designer gravity
+# PC-5106 · An entropy crossover and a normalization obstruction in a boundary proxy
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Question](https://openrsi.foundation/openrsi-physics/#commons/p/PC-5106) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/11006#issuecomment-8160349160) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/5f4e7c798ccd5736faef37dca7b9bc6cc4a8871c/problems/PC-005106-dgkt-designer-gravity-boundary-penrose)
+[Question](https://openrsi.foundation/openrsi-physics/#commons/p/PC-5106) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/11006#issuecomment-8173851777) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/5454f224aae31436d4c5a7a7e7508f6f4863cf90/problems/PC-005106-dgkt-designer-gravity-boundary-penrose)
 
-**Partial result.** For a four-component Gross–Neveu field the thermal degeneracy is 8ℓ per flavor. This gives a high-temperature entropy coefficient 18ζ(3)N, invariant 6.202082 and illustrative matched fraction 0.119872. The fixed-condensate entropy is unbounded in the supercritical homogeneous model.
+**Partial result.** At fixed energy the leading homogeneous Gross–Neveu proxy has entropy gain precisely above unit absolute cubic coupling. Matching the quadratic and thermal coefficients and the signed deformation gives a crossover below 4/5 for one active sector. This rules out that calibration as an explanation of the known pair of bulk tests.
 
-A field-theory comparison with supplied gravitational parameters. I withdraw a general monotonicity, uniqueness or exclusion claim beyond the subcritical regime. The microscopic DGKT interpretation remains open.
+Partial boundary-model test in alternate quantization. The former λ=f/s_c identification was assumed. A free spectator extension can fit both tests only in a derived interval. The microscopic bulk interpretation remains open.
 
 ## Revision
 
-Recomputed all thermal consequences and removed reliance on the monotonicity of the gravitational branch. The old soliton scan also failed a repeat assertion, so the scale used in the comparison is an input.
+Defined the operator, field normalization, energy coefficients and signed cubic deformation. The single-sector mismatch is now independent of the disputed critical input.
 
 [Proof](proof.md) · [Log](log.md). The current claims are limited to this text and the revised proof. Additional files outside the reproduction list belong to the earlier study and do not support broader claims.
 
 ## Reproduction
 
-Python 3 with SciPy and NumPy. Run from this directory with assertions enabled and a single BLAS thread.
+Python 3 with NumPy and SciPy. Run from this directory with assertions enabled and a single BLAS thread.
 
 ```sh
 python3 -B verify_all.py
 ```
 
-[Output](verification_output.txt). The revised Suite 6 is standalone. It checks five sampled condensates, both scaling integrals, the massless high-temperature sum and the normalization calculation.
+[Output](verification_output.txt). The discrete thermal calculation tests λ=0, .8, 1 and 1.1 and checks the large-amplitude scaling and the two normalizations. No numerical soliton coefficient is used.
 
 ## Sources
 

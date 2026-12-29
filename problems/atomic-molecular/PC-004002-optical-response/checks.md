@@ -1,10 +1,10 @@
-# Reproduction record for PC-4002
+# PC-4002 · Checks after review
 
-Use Python 3 with NumPy 2.4.3 and single-threaded BLAS. Compare the refinements and flux checks as documented in the proof.
+[Instructions](README.md) · [Raw output](verification_output.txt)
 
-Program [verify.py](verify.py), single process, exit status 0. This is an expert-reviewed problem with no official checking program.
+Withdrew the molecular validation claim and added an absolute half-line spectral-density check across three meshes.
 
-```text
+~~~text
 2 300 1.0 1.0 1 [-7.60737504 -7.54800697] [-7.54618273] 3.206519114829363e-09 2.6386049236700266e-09 centroid gap 1.6403075445790365 MFS 0.04964000417671478
 3 600 1.0 1.0 1 [-7.60442237 -7.54513051] [-7.54330464] 3.658737195796092e-08 2.041863242442638e-08 centroid gap 1.6382558028879854 MFS 0.04968450260841481
 3 1200 1.0 1.0 1 [-7.60368408 -7.54441196] [-7.54258579] 3.852850220140628e-07 1.7111809929920274e-07 centroid gap 1.6377226468569588 MFS 0.049692484344077234
@@ -19,6 +19,8 @@ response 3 2400 80.0 1.5 strength [0.00556488] gap tests [-7.54261241]
 response 4 2700 100.0 1.5 strength [0.00556354] gap tests [-7.54260917]
 screening multiplier 0.95 centroid gap 1.5325407223220144
 screening multiplier 1.05 centroid gap 1.7365136165044883
-```
+free half-line 900 0.008147864031378833 0.008148733086305041 -0.00010664908483370983
+free half-line 1800 0.008148515905414605 0.008148733086305041 -2.6652105074020938e-05
+free half-line 3600 0.008148678875123307 0.008148733086305041 -6.652712901566993e-06
 
-This is a frozen-spectator active-electron benchmark. The smaller molecular-field splitting is underestimated at 49.7 versus 80–85 meV. The centroid agreement is sensitive to screening.
+~~~

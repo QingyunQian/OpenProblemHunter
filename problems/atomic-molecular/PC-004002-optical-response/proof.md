@@ -1,8 +1,12 @@
-# PC-004002 | A two-component molecular R matrix for both core and continuum, tested on HCl
+# PC-4002 · One-electron frozen model-potential demonstration of two-component radial matching for HCl
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-**Result.** A single spinor variational flux gives a matched stationary and time-dependent molecular R matrix. A frozen-spectator, active-electron realization predicts a chlorine $2p$ spin–orbit centroid gap of **1.638 eV** in HCl, versus approximately 1.66 eV in photoelectron spectroscopy. It resolves three Kramers pairs. The smaller molecular-field splitting is underestimated. The calculation also produces continuum dipole strengths and verifies time-dependent probability transfer through the matching sphere. This is a model benchmark, with no claim of correlated spectroscopic accuracy.
+[Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-4002) · [Earlier version](https://github.com/QingyunQian/OpenProblemHunter/tree/d3a2aa47463bbbcb646dbee7b206af0a5c813978/problems/atomic-molecular/PC-004002-optical-response) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/11990#issuecomment-8174148130)
+
+**Partial result.** This one-electron frozen model potential gives 49.7 meV for the molecular-field splitting versus 80–85 meV. The centroid is insensitive to removing hydrogen and is sensitive to the atomic screening scale. It cannot validate the molecular formulation.
+
+Internal matching and flux identities are consistency checks. The added independent continuum benchmark concerns a free channel. Residual-ion channel coupling, exchange and asymptotic molecular matching remain open.
 
 ## Operator and matching
 
@@ -40,7 +44,7 @@ The first term adapts the Molière screening function to an ion of unit asymptot
 
 Expand as $u_\kappa(r)\Omega_{\kappa m}/r$. For $\kappa=-(l+1),l$ the angular momentum is $j=|\kappa|-1/2$, dropping $\kappa=0$. The reduced $\sigma\cdot p$ maps to the opposite $\kappa$ with radial derivative $\partial_r+\kappa/r$ up to a common phase. Thus project $V$ and $z$ on ordinary spinor harmonics, and $A-1/2$ on the opposite harmonics. Integrate with 60 polar Gauss points and analytic azimuthal orthogonality. Use $r_i=r_{\max}(i/N)^2$, piecewise linear reduced functions, lumped overlap, nodal centrifugal and scalar potentials, and midpoint quadrature for the regularized kinetic correction. The identity part is discretized as radial gradient plus centrifugal energy to preserve the spin degeneracy exactly when $c^{-2}=0$.
 
-## Experimental test
+## Comparison with spectroscopic scales
 
 The two $|m|=1/2$ core eigenvalues in ascending electron energy are $e_1,e_2$ and the $|m|=3/2$ eigenvalue is $e_3$. The positive hole splitting to the centroid is $(e_2+e_3)/2-e_1$ and the molecular field gives $e_3-e_2$. With radius 18 bohr:
 
@@ -64,6 +68,20 @@ For bond-parallel polarization and each orbital $u_i$, form $d_i=z u_i$ and solv
 
 Changing the matching sphere from 4 to 12 bohr at fixed mesh changes the response vector by less than $10^{-8}$ relatively. The absorber is an outgoing approximation. The table is a convergence diagnostic rather than a comparison to measured branching ratios.
 
-For an independent time-domain test launch a normalized reduced radial packet proportional to $\exp[2ir-(r-3.85)^2/0.5]$ in the $\kappa=-2,m=1/2$ channel, apply field $0.03\cos(10t)$ and take 20 steps of 0.0125. The probability inside the 4-bohr cut falls from 0.669043 to 0.247258 while the total norm remains one to $10^{-10}$. Every step checks the change inside against $2\Delta t\,\operatorname{Im}(u_{b-1}^\dagger H_{b-1,b}u_b)$ at the midpoint. This tests a wave crossing the interface, not merely a tightly localized bound state. A fully correlated molecular calculation and experimental time-resolved spectrum remain beyond this demonstration.
+For an internal time-domain check launch a normalized reduced radial packet proportional to $\exp[2ir-(r-3.85)^2/0.5]$ in the $\kappa=-2,m=1/2$ channel, apply field $0.03\cos(10t)$ and take 20 steps of 0.0125. The probability inside the 4-bohr cut falls from 0.669043 to 0.247258 while the total norm remains one to $10^{-10}$. Every step checks the change inside against $2\Delta t\,\operatorname{Im}(u_{b-1}^\dagger H_{b-1,b}u_b)$ at the midpoint. This tests a wave crossing the interface, not merely a tightly localized bound state. A fully correlated molecular calculation and experimental time-resolved spectrum remain beyond this demonstration.
 
 A screening sensitivity check with 600 radial intervals and $l_{\max}=3$ gives gaps of 1.533 and 1.737 eV upon multiplying the Thomas–Fermi length by 0.95 and 1.05. The nominal agreement with the experimental centroid should therefore not be read as a 1.3% uncertainty estimate.
+
+## What is checked independently
+
+The near equality of the centroid gaps with and without hydrogen (about 1.638 and 1.637 eV) and the screening scan show why agreement of that number cannot validate a molecular treatment. The molecular-field splitting is about 40% low. The cut and norm identities are algebraic consequences of the discrete operator. They do not check the physical Hamiltonian.
+
+A separate absolute check uses the free radial s wave on the half-line with Dirichlet origin, $H=-\partial_r^2/2$, and source $b=r e^{-r}$. With energy $E=k^2/2$ the continuum states normalized to delta in $k$ are $\sqrt{2/\pi}\sin kr$. Their squared overlap divided by $dE/dk$ gives
+$$
+ \frac1\pi\Im\langle b,(H-E-i0)^{-1}b\rangle
+ =\frac{8k}{\pi(1+k^2)^4}.
+$$
+At $k=2$ this is $16/(625\pi)$. Using the same radial discretization, transfer solver and absorber with outer radius 90 and interface 4, the relative errors on 900, 1800 and 3600 intervals are $-1.0665\,10^{-4},-2.6652\,10^{-5},-6.6527\,10^{-6}$. An incorrect continuum normalization or absorber sign could fail this benchmark. This tests a free channel only. No residual-ion exchange or correlated target channels, Coulomb asymptotic matching or experimental time trace are established.
+
+
+[Reproduction](checks.md) · [References](sources.md)

@@ -1,8 +1,12 @@
-# A singlet–triplet weak link can carry pairs yet generate very little Joule heat
+# PC-7191 · A conditional envelope for the entrainment-induced neutron junction current only
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-This is a conditional exclusion test. In a mirror-symmetric, spin-inactive junction I obtain a two-sided current estimate, then maximize **deposited** electromagnetic power over the thickness and normal conductivity. The example admits significant pair transport compared with a specified very slow flow while its driven transverse contribution remains below the chosen comparison powers. The star's actual interface structure is unknown.
+[Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-7191) · [Earlier version](https://github.com/QingyunQian/OpenProblemHunter/tree/9a9d8e97b2b8f174786d9147dd6e13617b4f238e/problems/astrophysics/PC-007191-junction-symmetry) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/12055#issuecomment-8175258232)
+
+**Partial result.** For the assumed g=.01, ε=.03 and London depth 60 fm, the transverse entrainment contribution has a width- and conductivity-uniform bound of 5.77 × 10¹⁶ W. At ε=.15 and 228 fm the bound is 1.91 × 10¹⁹ W at the same g and rises quadratically in g.
+
+This concerns the specified projected neutron source only. It does not bound the proton-pair flux-tube channel in Eqs. (16), (17) and (24), or decide whether the star can be heated.
 
 ## 1. Which coupling is allowed?
 
@@ -81,3 +85,20 @@ Illustrative inputs in SI units unless given otherwise are $n=0.08$ fm$^{-3}$, $
 * Eq. (24) of the motivating work gives a radiation estimate of $6.32\times10^{24}$ erg/s at these field, radius and age scales. Its radiation prescription and the absorbed transverse work calculated here describe different source/response assumptions. A radiated-power estimate alone does not specify the local Joule integral.
 
 The calculation does not establish the realized gap profile or even that a positive-mass barrier intervenes. The spin-active coupling, actual phase and tube dynamics, and nonlocal charged response at the large wavenumber are decisive missing inputs. No universal exclusion of neutron-star heating follows.
+
+
+## 5. Which source is bounded?
+
+In [the posing paper](https://arxiv.org/abs/2407.13686) the current in Eqs. (16)–(17) is a **proton-pair** current with phase modulated by flux-tube motion. The radiative reference (24) above is $6.32\,10^{17}$ W. That current need not be bounded by the projected neutron entrainment source in §3. Its heating cannot be excluded by this calculation. I withdraw any inference from a neutron transport capacity to the heat budget of the star.
+
+Holding the other inputs fixed, the upper envelope scales exactly as
+$$
+ \frac{P_{\rm bd}(g,\epsilon,\lambda)}{P_{\rm bd}(.01,.03,60\,{\rm fm})}
+ =\left(\frac{g\epsilon}{.0003}\right)^2
+ \frac{k^2+(60\,{\rm fm})^{-2}-\omega^2/c^2}
+ {k^2+\lambda^{-2}-\omega^2/c^2}.
+$$
+Thus the London-length dependence is approximately quadratic only well below $1/k$. For $(\epsilon,\lambda)=(.15,228\,{\rm fm})$ the ceiling equals the illustrative creep scale at $g\simeq.0912$. At $g=.10$ it is $1.91\,10^{21}$ W. Setting $g=\epsilon=1$ at 60 fm gives $6.40\,10^{23}$ W. An upper bound above a comparison power makes the test inconclusive. These are sensitivity evaluations of the envelope, with no claim that the weak-link expansion stays accurate in the large-coupling example.
+
+
+[Reproduction](checks.md) · [References](sources.md)

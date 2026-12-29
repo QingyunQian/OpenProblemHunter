@@ -1,8 +1,8 @@
-# PC-5106 · Fixed-condensate entropy and thermal normalization in a boundary model of designer gravity
+# PC-5106 · An entropy crossover and a normalization obstruction in a boundary proxy
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Question](https://openrsi.foundation/openrsi-physics/#commons/p/PC-5106) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/11006#issuecomment-8160349160) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/5f4e7c798ccd5736faef37dca7b9bc6cc4a8871c/problems/PC-005106-dgkt-designer-gravity-boundary-penrose)
+[Question](https://openrsi.foundation/openrsi-physics/#commons/p/PC-5106) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/11006#issuecomment-8173851777) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/5454f224aae31436d4c5a7a7e7508f6f4863cf90/problems/PC-005106-dgkt-designer-gravity-boundary-penrose)
 
 ## Corrected Section 5. Fixed-condensate entropy
 
@@ -29,19 +29,29 @@ $$T/x\longrightarrow\tau_*,\qquad
 s/x^2\longrightarrow 8\Phi_S(\tau_*)>0.$$
 This demonstrates unbounded constrained entropy in this model.
 
-## Normalization comparison
+## Operator convention and an overdetermined calibration
 
-At zero mass high-temperature integration gives $e_{\rm th}\sim12\zeta(3)T^3$ and $s\sim18\zeta(3)T^2$, using $\int_0^\infty u^2/(1+e^u)\,du=3\zeta(3)/2$. With $A_2=N,A_3=4N/3$ the normalization invariant $J=A_3\sqrt{c_{\rm th}}/A_2^{3/2}$ becomes $4\sqrt{2\zeta(3)}$. Taking the comparison coefficients $1/(2\pi G),s_c/(6G),16\pi^3/(9G)$ as inputs gives $J_D=4\sqrt{2}\pi^3s_c/9$. If only a fraction $p$ contributes to both condensate coefficients, matching the invariant requires $p=(J/J_D)^2$. With the illustrative input $s_c=0.9191700423$ this is 0.119872, using 6.202082 versus 17.913397. This algebraic match gives no evidence that such a sector exists.
+Take AdS radius one and a canonical scalar in $(8\pi G)^{-1}\int\sqrt{-g}\,[R/2-(\nabla\phi)^2/2-V]$. The two falloffs of a field of mass squared $-2$ have dimensions one and two. In alternate quantization the order parameter of the dimension-one scalar operator is proportional to $\alpha$, with undeformed source proportional to $\beta$. The bulk boundary condition is $\beta=f\alpha^2$. The dimension-one Hubbard–Stratonovich field $\sigma$ at the leading critical Gross–Neveu saddle is our proxy. This is a model identification. Fix the orientation of the proxy to agree with $\alpha$.
 
-At $e=20$, $s_0=26.448499$. For $\sigma=-1,-2,-4,-8,-12$ the maximum feasible ratios $s/s_0$ are 0.885173, 0.924507, 0.930302 and 2.888911 for $\lambda=0,0.8/s_c,1,1/s_c$. In the last case $\tau_*=0.285167$ and $8\Phi_S=0.498529$ to the shown numerical precision.
+Define $A_2$ as the coefficient of the quadratic term in the homogeneous vacuum energy near zero order parameter, $A_3$ as the leading coefficient of its absolute cube at large amplitude if this limit exists, and $c_{\rm th}=\lim S(T,0)/T^2$. All are for the **whole** unit two-sphere. Use the reference energy zero at the origin.
 
-## Revision of the gravity claim
+* In the model the proof above gives $A_2=N$, $A_3=4N/3$. Integrating the massless sum uses $\int_0^\infty y^2/(e^y+1)\,dy=3\zeta(3)/2$ and gives $e_{\rm th}\sim12\zeta(3)T^3$. Thus $c_{\rm th}=18\zeta(3)N$.
+* On the gravitational side adopt the zero-finite-trace-counterterm convention at $f=0$. For a static regular branch the variation of the renormalized Dirichlet functional per unit time is $-\beta\,d\alpha/(2G)$. Indeed the outward Euclidean scalar momentum plus the divergent counterterm yields $r^2[(1+r^2)\partial_r\phi+\sqrt{1+r^2}\phi]\,\delta\phi\to-\beta\,\delta\alpha$, times $4\pi/(8\pi G)$, with boundary metric fixed. The mixed variational functional adds $f\alpha^3/(6G)$ to enforce the stated boundary condition. At linear order the static regular solution of $(r^2(1+r^2)\phi')'=-2r^2\phi$ is proportional to $\arctan(r)/r$. Thus $\beta=-2\alpha/\pi$, giving $A_2^{\rm grav}=1/(2\pi G)$. If a regular branch has asymptotic $\beta=-s_c\alpha|\alpha|+o(\alpha^2)$ at large $|\alpha|$, integration would give $A_3^{\rm grav}=s_c/(6G)$. This asymptotic is an assumption, with no numerical value imposed. For the uncondensed Schwarzschild–AdS branch, $T=(1+3r_h^2)/(4\pi r_h)$ and $S=\pi r_h^2/G$ give $c_{\rm th}^{\rm grav}=16\pi^3/(9G)$.
 
-The old monotonicity claim about $-\beta_{\rm BH}/\alpha^2$ for every horizon radius is unproved. I withdraw the associated uniqueness and supercritical exclusion statements of Theorem 3.3. The previous finite gravitational scans cannot certify those conclusions. In a repeat run the old Suite 3 assertion on the sampled soliton potential failed. I therefore do not use that scan or infer a critical coupling here. The comparison constant is explicitly an input. The calculation above stands for arbitrary positive comparison scale and makes no claim about the full spectrum of gravitational saddles.
+Matching both absolute cubic coefficients after rescaling the field would give $\lambda=f/s_c$ by taking the ratio of signed to absolute cubic terms. This was an **assumed calibration** in the previous calculation. With the equally unverified assignment $\lambda=f$ the model has no entropy gain even at $f=1$. Neither matching predicts the DGKT transition.
+
+There is a stronger test which needs no large-field bulk scan. Impose the two small-field and thermal normalizations above, and set $\sigma=b\alpha$, $b>0$. For a fraction $p$ of identical active flavors and free spectator flavors, the thermal normalization fixes $N$ as above, while $pNb^2=1/(2\pi G)$. Match the signed deformation term $(4/3)pN\lambda b^3=f/(6G)$. The predicted crossover in bulk units is then
+$$
+ \lambda=f/f_*,\qquad f_*=8GpNb^3
+ =\frac{9\sqrt{\zeta(3)}}{\pi^3\sqrt p}.
+$$
+Equivalently the field-normalization invariant $A_3\sqrt{c_{\rm th}}/A_2^{3/2}$ equals $4\sqrt{2\zeta(3)/p}$. For $p=1$, $f_*<4/5$, contradicting the desired pattern already at the known safe endpoint. A rescaling of the scalar alone cannot fix this mismatch. For $F=9\sqrt{\zeta(3)}/\pi^3$, the two tests require
+$$F^2<p\le(F/0.8)^2.$$
+Indeed below crossover the active vacuum costs energy and the thermal entropy at fixed energy decreases as the active mass grows, even after allowing energy exchange with spectators. Above crossover the active sector alone makes the entropy unbounded while spectators can remain unexcited. The interval is necessary and sufficient for the two inequalities in this leading proxy. It gives no evidence for such a sector in the actual compactification. The known bulk cases are from [Engelhardt and Nally, §6.4](https://arxiv.org/abs/2611.21722). The earlier gravitational scan failed a repeat check and is not used. I retain no previous branch uniqueness claims.
 
 
 ## Scope of the conclusion
 
-A field-theory comparison with supplied gravitational parameters. I withdraw a general monotonicity, uniqueness or exclusion claim beyond the subcritical regime. The microscopic DGKT interpretation remains open.
+Partial boundary-model test in alternate quantization. The former λ=f/s_c identification was assumed. A free spectator extension can fit both tests only in a derived interval. The microscopic bulk interpretation remains open.
 
 [Sources and reproduction](README.md)

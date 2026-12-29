@@ -1,18 +1,34 @@
-# The para-hydrogen S(0) line as a test of competitive graviton emission
+# PC-2439 · Vibrationally averaged graviton emission and photon-counting limits for H₂ S(0)
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
+[Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2439) · [Earlier version](https://github.com/QingyunQian/OpenProblemHunter/tree/0684af3aba66a44c5865497a6d01b1f1ad6a39c7/problems/gravitation/PC-002439-graviton-rotor) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/11937#issuecomment-8173081780)
+
+**Full solution for the specified model.** The BO radial transition integral for H₂ S(0) raises the graviton rate by 11.29% to about 4.62 × 10⁻⁴⁶ s⁻¹. At fixed pump the line deficit stays below 1.58 × 10⁻³⁵ in this model. At the reference collisional rate the cloud emits about 4.45 × 10⁻¹¹ W in gravitons.
+
+I compute this chosen transition and cloud, including the competing loss estimates and a photon shot-noise test. The resulting negative detectability conclusion is specific to this test.
+
 ## Which transition?
 
-Take the ground electronic and vibrational state of H₂, rotating from $J=2$ to $0$ with the two protons in a singlet. Use a field-free, spin-independent rigid rotor for the leading rates. I include an estimate of the first magnetic-gradient correction separately. The measured-scale inputs are the tabulated wavelength $28.22\,\mu\mathrm m$ and electric quadrupole rate $A=2.94\,10^{-11}\ \mathrm{s}^{-1}$. Set $\omega=2\pi c/\lambda$. Calibrate the moment of inertia $I=\mu R^2$ by $\hbar\omega=3\hbar^2/I$, with $\mu=m_p/2$, giving $R=0.753$ Å.
+Take the ground electronic and vibrational state of H₂, rotating from $J=2$ to $0$ with the two protons in a singlet. Use a field-free, spin-independent angular basis and vibrationally average the mass moment. I include an estimate of the first magnetic-gradient correction separately. The measured-scale inputs are the tabulated wavelength $28.22\,\mu\mathrm m$ and electric quadrupole rate $A=2.94\,10^{-11}\ \mathrm{s}^{-1}$. Set $\omega=2\pi c/\lambda$. For comparison only, calibrate the rigid moment of inertia $I=\mu R^2$ by $\hbar\omega=3\hbar^2/I$, with $\mu=m_p/2$, giving $R=0.753$ Å.
 
-The STF mass moment in the center-of-mass frame is $I S_{ij}$ with $S_{ij}=n_i n_j-\delta_{ij}/3$ for the molecular axis $n$. Its squared angular matrix element summed over Cartesian indices is $2/15$ for every initial magnetic substate. Indeed $S_{ij}Y_{00}$ is purely of degree two and the sum of its squared norms is $2/3$. Rotational invariance divides this equally among five substates. Dividing the quadrupole power of Boughn and Rothman, Eqs. (2.2)–(2.3), by the quantum energy gives
+Use $R$ as a coordinate in the following radial calculation. Solve for the lowest reduced radial eigenvectors $\chi_J$ with $J=0,2$ of
 $$
- A_g=\frac{2G\omega^5}{5\hbar c^5}\frac{2I^2}{15}
- =\frac{12G\hbar\omega^3}{25c^5}
- =4.15\,10^{-46}\ \mathrm{s}^{-1}.
+ -\frac{1}{2\mu}\partial_R^2+V_{\rm BO}(R)+\frac{J(J+1)}{2\mu R^2}
 $$
-This cancellation of the inertial parameters also applies to other ideal linear rotors on this branch. Real vibrational averaging replaces $I$ in the numerator by a radial transition integral. A fractional change $x$ in that integral multiplies the answer by $(1+x)^2$ at fixed wavelength. Electronic inertia and centrifugal distortion are neglected. Even doubling the integral has no bearing on detectability.
+in atomic units with $\mu=1836.15267343/2$. Use the ground electronic curve from [Sims and Hagstrom, J. Chem. Phys. 124, 094101 (2006), Table VI](https://www.nist.gov/system/files/documents/2017/05/09/sims-h2.pdf#page=5) for the ground-state potential. The script records rounded energies on the 0.1-bohr grid. It uses a quintic interpolating spline, centered second differences on 7200 intervals and Dirichlet endpoints at 0.4 and 4 bohr. Both no-node states are taken positive. For the discrete eigenvectors normalized in Euclidean norm, the quadrature weights are already absorbed in their components. Thus
+$$
+ I_{02}=\mu\int\chi_0(R)R^2\chi_2(R)\,dR
+ \simeq\mu(2.135076 a_0^2)=5.00015\,10^{-48}\ {\rm kg\,m^2}.
+$$
+The overlap is 0.999811. The radial integral in units of $a_0^2$ is 2.1350760 at 3600 intervals, also 2.1350760 on shortening the box to 3.4 at the same spacing, and 2.1350571 with cubic interpolation and 1800 intervals. The computed gap is 354.58 inverse cm. For the fifth power of frequency we retain the tabulated wavelength. These are convergence diagnostics, without a rigorous error bound for neglected nonadiabatic, electronic-inertia and relativistic effects.
+
+The STF mass moment in the center-of-mass frame between these vibrational states is $I_{02} S_{ij}$ with $S_{ij}=n_i n_j-\delta_{ij}/3$ for the molecular axis $n$. Its squared angular matrix element summed over Cartesian indices is $2/15$ for every initial magnetic substate. Indeed $S_{ij}Y_{00}$ is purely of degree two and the sum of its squared norms is $2/3$. Rotational invariance divides this equally among five substates. Dividing the quadrupole power of Boughn and Rothman, Eqs. (2.2)–(2.3), by the quantum energy gives
+$$
+ A_g=\frac{2G\omega^5}{5\hbar c^5}\frac{2I_{02}^2}{15}
+ \simeq4.618\,10^{-46}\ \mathrm{s}^{-1}.
+$$
+This is a factor 1.11291 above the earlier rigid estimate. The angular selection rules are unchanged. The separate magnetic leakage estimate below retains the rigid length as a scale estimate.
 
 ## Competing rates
 
@@ -46,10 +62,13 @@ Set $P=5[C\exp(-\hbar\omega/k_BT)+Ab]$ by detailed balance, and $B=P+C+A(1+b)+A_
 
 | $C$ in inverse seconds | Upper fraction | Power in W | Fractional S(0) deficit |
 |--:|--:|--:|--:|
-| $10^{-12}$ | 0.00100 | $1.74\,10^{-12}$ | $1.36\,10^{-35}$ |
-| $10^{-10}$ | 0.02305 | $4.00\,10^{-11}$ | $3.13\,10^{-36}$ |
-| $10^{-8}$ | 0.02954 | $5.13\,10^{-11}$ | $4.01\,10^{-38}$ |
+| $10^{-12}$ | 0.00100 | $1.94\,10^{-12}$ | $1.52\,10^{-35}$ |
+| $10^{-10}$ | 0.02305 | $4.45\,10^{-11}$ | $3.49\,10^{-36}$ |
+| $10^{-8}$ | 0.02954 | $5.71\,10^{-11}$ | $4.47\,10^{-38}$ |
 
-At the reference density the relaxation time is about 239 years. The power corresponds to $5.68\,10^9$ gravitons per second emitted **over the whole sky**. Even putting every molecule upstairs would give only $1.74\,10^{-9}$ W.
+At the reference density the relaxation time is about 239 years. The power corresponds to $6.33\,10^9$ gravitons per second emitted **over the whole sky**. Even putting every molecule upstairs would give about $1.93\,10^{-9}$ W.
 
-The spectral test has a particularly robust ceiling. At fixed pump the line loses a fraction $A_g/(B+A_g)\le A_g/A=1.42\,10^{-35}$ (rounded upward). Additional upper-state losses only lower it. Even with perfect knowledge of the unperturbed flux, Poisson noise alone requires at least $5.0\,10^{69}$ detected photons for unit significance. A background-free ten-square-meter collector over a year accepting the entire source gets fractional shot noise $3.07\,10^{-8}$ at the reference point. Thus the line fails this deliberately optimistic test by about 28 orders of magnitude. No assumption about a graviton detector is needed.
+Within this BO model the spectral test has a pump-independent ceiling. At fixed pump the line loses a fraction $A_g/(B+A_g)\le A_g/A<1.58\,10^{-35}$ (rounded upward). Additional upper-state losses only lower it. Even with perfect knowledge of the unperturbed flux, Poisson noise alone requires at least $4.05\,10^{69}$ detected photons for unit significance. A background-free ten-square-meter collector over a year accepting the entire source gets fractional shot noise $3.07\,10^{-8}$ at the reference point. Thus the line fails this deliberately optimistic test by about 28 orders of magnitude. No assumption about a graviton detector is needed.
+
+
+[Reproduction](checks.md) · [References](sources.md)

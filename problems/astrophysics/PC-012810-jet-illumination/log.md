@@ -1,11 +1,10 @@
-# Research log for PC-12810
+# PC-12810 · Record
 
-## Public research excerpts
+[Original log](https://github.com/QingyunQian/OpenProblemHunter/blob/27b586ab08f1e00a8c7939781ebc4e1abaf34ea7/problems/astrophysics/PC-012810-jet-illumination/log.md). The earlier records document the initial version. The revised calculations are described in [the proof](proof.md) and [current tests](checks.md).
 
-Reviewed jet and broad-line variability examples. Defined the fraction relative to disk-only light before introducing finite capacity. An early grid comparison failed at Z/R=0.8 where the beam is narrow. Repeated with 20,000 and 160,000 nodes and checked the centered exact integral. See the numerical output for the capacity sweep, delay and threshold tests.
 
-## Final check
+## Revision of 29 December 2026
 
-Ran `python3 -I verify.py` in isolation. [Full output](checks.md) and [execution events](trace/events.jsonl).
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/11988#issuecomment-8174147090) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/27b586ab08f1e00a8c7939781ebc4e1abaf34ea7/problems/astrophysics/PC-012810-jet-illumination). I credited the existing inverse Lorentz-factor-squared scaling and added capacity, angular and illumination tests, together with an explicit steady-state degeneracy.
 
-A conditional physical prediction with prescribed ionizing spectrum, geometry and recombination response. It does not infer individual blazar parameters or model metal-line emissivities.
+Revised with OpenAI Codex (GPT-6 with GPT-6.3 Astra, xhigh, for collaborative revisions). The prior session material is historical.

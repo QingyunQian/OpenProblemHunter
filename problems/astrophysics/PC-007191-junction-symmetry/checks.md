@@ -1,10 +1,10 @@
-# Reproduction record for PC-7191
+# PC-7191 · Checks after review
 
-Python 3 standard library only. The script checks the overlap by quadrature, the all-width envelope and the two transport regimes. The proof supplies the inequalities.
+[Instructions](README.md) · [Raw output](verification_output.txt)
 
-Program [verify.py](verify.py), single process, exit status 0. This is an expert-reviewed problem with no official checking program.
+Separated the sources and evaluated the coupling at which the envelope ceases to exclude the comparison power. The inputs specify an example, without microphysical calibration.
 
-```text
+~~~text
 flux spacing, speed, frequency, current demand 4.5473441132840705e-12 7.922021953507238e-11 109.46066693308404 6.337617562805791e+33
 creep Ohmic input-spin powers (W) 1.5844043907014478e+21 7.957747147450576e+19 1.5844043907014474e+26
 D overlap, critical speed, demand ratio, London W, no London W 0.25 0.008089599696314575 24.580530969959103 310281025655.03253 0.016970990420503394 364.2196620693762
@@ -21,6 +21,9 @@ D=1 sigma-optimized leading-order W 4693158874980330.0
 London, conducting optimum S/m, global W bound, vs creep and fixed Ohmic 0 1.3879574186455656e+28 8.44264394182298e+18 0.005328591609169457 0.10609339283326878
 D=1 sigma-optimized leading-order W 6.87532695484548e+17
 D=16 exact lower and D>=20 exact upper, demand units 2.5355680390684276 0.003258959071308135
-```
+g eps depth W creep ratio critical g 0.01 0.03 60 5.763023286614878e+16 3.6373436733935534e-05 1.6580889742986014
+g eps depth W creep ratio critical g 0.01 0.15 228 1.905624417324079e+19 0.01202738662242927 0.09118310233287723
+g eps depth W creep ratio critical g 0.1 0.15 228 1.90562441732408e+21 1.2027386622429275 0.09118310233287721
+g eps depth W creep ratio critical g 1 1 60 6.403359207349868e+23 404.1492970437283 0.04974266922895803
 
-Conditional on a positive-mass barrier, one triplet orientation, the efficiency of the moving mode, and a local response model. The actual gap profile, possible coexistence, magnetic mixing and flux-tube dynamics remain open. This is not a bound for every neutron star.
+~~~

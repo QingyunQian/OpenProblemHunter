@@ -5,15 +5,15 @@ SUITE 6: Microscopic 3D Large-N Critical Gross-Neveu CFT on R x S^2
   E_0(0.01)/0.01^2 = 1.00008224 (limit 1.0); E_0(100) - (4/3)*100^3 = 33.332972 (leading correction 100/3 = 33.333333)
   Uncondensed (sigma=0) at E/N=20.0: S_0/N = 26.448499 (T_0 = 1.115372)
 ratios (negative energy budget marked by zero) [0.8851727819309351, 0.44299766640333577, 0.0, 0.0, 0.0]
-  f=0   (lam=0)       : max(S/S_0) over five listed samples = 0.885173 (SAFE <= 1)
-ratios (negative energy budget marked by zero) [0.9245074675077458, 0.7721086924860535, 0.3042438286980853, 0.0, 0.0]
-  f=4/5 (lam=0.8/s_c) : max(S/S_0) over five listed samples = 0.924507 (SAFE <= 1)
+  lam=0               : max(S/S_0) over five listed samples = 0.885173 (NO GAIN)
+ratios (negative energy budget marked by zero) [0.921356209898815, 0.747639595273413, 0.08232924093996945, 0.0, 0.0]
+  lam=0.8             : max(S/S_0) over five listed samples = 0.921356 (NO GAIN)
 ratios (negative energy budget marked by zero) [0.9303023649431714, 0.8164652984782412, 0.6324454020759832, 0.4262818443271409, 0.3152443454309352]
-  f=s_c (lam=1.0)     : max(S/S_0) over five listed samples = 0.930302 (SAFE <= 1)
-ratios (negative energy budget marked by zero) [0.9342236772861472, 0.8460411853714939, 0.8289241243110959, 1.4851875933110275, 2.8889108717147294]
-  f=1   (lam=1/s_c)   : max(S/S_0) over five listed samples = 2.888911 (VIOLATION > 1)
-  Supercritical E<=0 states (lam=1.087938, sigma=-8): E=0 => S/N=30.7134 (T=2.2619); E=-10N => S/N=26.2103 (T=2.1782)
-  Asymptotic scaling (sigma=-40): T/|sigma|=0.285224 (theory 0.285167), S/(N*sigma^2)=0.498882 (theory 0.498529)
-  CFT invariant J = A_3*sqrt(c_th)/A_2^(3/2): J_DGKT=17.913397, J_GN=6.202082, active fraction p=0.119872
-  [PASS] 3D large-N Critical Gross-Neveu CFT sampled thermal checks.
+  lam=1.0             : max(S/S_0) over five listed samples = 0.930302 (NO GAIN)
+ratios (negative energy budget marked by zero) [0.9347609671929364, 0.8500673893224588, 0.8547754037943175, 1.613343389635917, 3.1875098585710226]
+  lam=1.1             : max(S/S_0) over five listed samples = 3.187510 (GAIN)
+  Supercritical E<=0 states (lam=1.100000, sigma=-8): E=0 => S/N=34.3043 (T=2.3237); E=-10N => S/N=29.9304 (T=2.2479)
+J, single sector crossover, open lower and closed upper fraction limits 6.202081981166245 0.31824046824602714 0.10127699562945061 0.15824530567101658
+tau and limiting scaled entropy at lambda=1.1 0.2926748108493668 0.5541862021710728
+PASS
 S/(N T^2) at T=100 21.636978046977326

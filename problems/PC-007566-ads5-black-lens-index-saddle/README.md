@@ -1,28 +1,28 @@
-# PC-7566 · Two-site stationary splittings at ratio 2/3 and a fixed-distribution obstruction
+# PC-7566 · A local action and charge obstruction for moving index saddles in an equal-spin Cardy strip
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Question](https://openrsi.foundation/openrsi-physics/#commons/p/PC-7566) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/11232#issuecomment-8161014387) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/5f4e7c798ccd5736faef37dca7b9bc6cc4a8871c/problems/PC-007566-ads5-black-lens-index-saddle)
+[Question](https://openrsi.foundation/openrsi-physics/#commons/p/PC-7566) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/11232#issuecomment-8173856114) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/5454f224aae31436d4c5a7a7e7508f6f4863cf90/problems/PC-007566-ads5-black-lens-index-saddle)
 
-**Partial result.** The two-cluster example in the review invalidates the earlier exclusion. I extend it to a potential-dependent fraction over a neighborhood. Conversely, one fixed measure matching on the entire negative simplex cannot even satisfy positional stationarity at the center.
+**Partial result.** For the exact SU(N) N=4 index, I exclude ordinary continuously followed critical values with the proposed black-lens leading action along a charge interval near equal charges, at equal spins and with holonomy imaginary diameter uniformly below two thirds of Im τ. This includes moving configurations and either bubble sign. A close-pair estimate controls the vector determinant. For the plus sign, value matching forces a two-atom limit whose normalized charge slope tends to 5/9 instead of 2/3.
 
-Real holonomies in the leading equal-spin potential only. The fate of individual contributions to the index remains open.
+A saddle-action obstruction in a specified strip and joint Cardy/large-N limit. It leaves wider complex saddles, competing leading prefactors, discontinuous branch selection, Bethe terms and the general index question open.
 
 ## Revision
 
-Withdrew the global no-contribution claim and the local-to-global Fourier inference. The corrected result distinguishes moving masses from fixed distributions.
+Replaced the global fixed-measure hypothesis by the exact critical equations and the on-shell derivative. The two-atom value fixes a necessary mass product which fails the derivative test. No tuning of the occupation is proposed as a solution.
 
 [Proof](proof.md) · [Log](log.md). The current claims are limited to this text and the revised proof. Additional files outside the reproduction list belong to the earlier study and do not support broader claims.
 
 ## Reproduction
 
-Python 3 with SymPy. Run from this directory with assertions enabled and a single BLAS thread.
+Python 3 and SymPy. Run from this directory with assertions enabled and a single BLAS thread.
 
 ```sh
-python3 -B splits.py
+python3 -B stationarity.py
 ```
 
-[Output](verification_output.txt). Exact tests cover the potential, derivative, curvature and both unequal fractions.
+[Output](verification_output.txt). Symbolic checks cover the piecewise cubic, mass and derivative gap. A truncated equal-nome chiral series checks the normalization and microscopic force cancellation. Uniform estimates and the compactness argument are analytic. Earlier scripts and claims are superseded.
 
 ## Sources
 

@@ -19,7 +19,7 @@ def spin(k,m,x):
     b=sqrt((l-m+.5)/(2*l+1))
     if k>0:a,b=-b,a
     return np.array([a*legs(l,int(m-.5),x),b*legs(l,int(m+.5),x)])
-def make(m=0.5,L=2,N=600,rmax=18,H=1.,scale=1.,rel=1):
+def make(m=0.5,L=2,N=600,rmax=18,H=1.,scale=1.,rel=1,free=False):
     ks=np.array([k for l in range(L+1) for k in (-l-1,l) if abs(k)>m])
     ls=np.where(ks>0,ks,-ks-1)
     x,w=np.polynomial.legendre.leggauss(60)
@@ -34,6 +34,7 @@ def make(m=0.5,L=2,N=600,rmax=18,H=1.,scale=1.,rel=1):
     dr=np.diff(r)
     mass=.5*(dr[1:]+dr[:-1])
     def V(y):
+        if free:return np.zeros((len(y),len(x)))
         R=2.409
         h=np.sqrt(y[:,None]**2+R**2-2*R*y[:,None]*x)
         u=y/(scale*.8853/17**(1/3))
@@ -152,3 +153,16 @@ if __name__=='__main__':
         b,_,err2,_=core(1.5,3,600,scale=scale)
         assert max(err,err2)<1e-5
         print("screening multiplier",scale,"centroid gap",ev*((a[1]+b[0])/2-a[0]))
+
+def freecheck(N):
+    B,C,Z,r,k,w=make(L=0,N=N,rmax=90,rel=0,free=True)
+    cap=3*np.maximum((r-45)/45,0)**4
+    b=(r*np.exp(-r)*np.sqrt(w))[:,None,None]
+    y=solve(B-(2+1j*cap)[:,None,None],C,b.astype(complex),np.searchsorted(r,4.))
+    computed=np.vdot(b,y).imag/pi
+    exact=16/(pi*625)
+    print('free half-line',N,computed,exact,computed/exact-1)
+    return abs(computed/exact-1)
+if __name__=='__main__':
+    diffs=[freecheck(N) for N in (900,1800,3600)]
+    assert diffs[2]<diffs[0] and diffs[2]<.0003

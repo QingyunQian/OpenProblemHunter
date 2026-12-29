@@ -41,3 +41,12 @@ for z in [0,.5,.8,1.2,2.]:
               z,cap,*("%.7g"%v for v in (m[0],n[0],frac(mid),
                (1/9-m[0])/(n[0]-m[0]),n[2],n[3])))
 print("exterior no-go for z>=1.2",Q*(1-B)**P/.2**2)
+
+for Q,width,cap in [(100,.02,1e100),(100,.1,1e100),(100,.3,1e100),(10,.02,1e100),(100,.02,1),(100,.02,3),(100,.02,10)]:
+    def obs(n):
+        a=integral(.8,equ,n,cap)[0]
+        b=integral(.8,(1-width,1.),n,cap)[0]
+        return frac(.95*a+.05*b)
+    f1,f2=obs(160000),obs(320000)
+    print('input test',Q,width,cap,f2,abs(f1-f2))
+    assert abs(f1-f2)<1e-5

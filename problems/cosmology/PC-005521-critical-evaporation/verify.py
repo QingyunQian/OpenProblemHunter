@@ -27,17 +27,37 @@ def case(T,s,q,g=.36):
     mean=exp(s*s/2)*k/(k+1)*(ndtr(b/s-s)-ndtr(-b/s-s))/norm
     assert abs(I(lambda x:exp(x)*density(x),-b-45/k,b)-mean)<1.e-8*mean
     z=I(F,x0,b)
-    def evap(e):
-        return I(lambda x:density(x)*exp(x-(3+e)*(x-x0)),x0,b)/(z*2.e-8)
-    h=I(F,X(1.e23),X(1.e26))/z
-    j=I(F,X(1.e24),X(1.e26))/z
-    lo=I(F,x0,X(1.e17))/z
+    import numpy as np
+    from pathlib import Path
+    def response(key):
+        knots,vals=np.loadtxt(Path('PBHbounds')/(key+'.txt')).T
+        assert np.all(np.diff(knots)>0) and min(vals)>0
+        knots=knots*1.98847e33
+        # Per unit log present mass
+        def integrand(y):
+            r=exp(y)
+            x=X(r)
+            return (r/M0)*density(x)*(r**3/(r**3+star**3))/z
+        terms=[]
+        alternate=[]
+        for r,t,fr,ft in zip(knots[:-1],knots[1:],vals[:-1],vals[1:]):
+            # Integrate on each published interval. No tails.
+            u,v=log(r),log(t)
+            slope=log(ft/fr)/(v-u)
+            h=min(v,log(M0*m(b)))
+            terms.append(I(lambda y:integrand(y)*exp(-slope*(y-u))/fr,u,h))
+            alternate.append(I(lambda x:F(x)/z*(M0*m(x)/r)**(-slope)/fr,X(r),min(b,X(t))))
+        assert abs(sum(terms)-sum(alternate))<1e-10*max(1,sum(terms))
+        return sum(terms)
+    vi,spi,hsc=[response(key) for key in ['Voyager','INTEGRAL','HSC']]
+    tail=I(F,X(1e22),b)/z
     mode=minimize_scalar(lambda x:-F(x)*(-expm1(-3*(x-x0))),bounds=(x0,b),method='bounded').x
-    Ev=evap(.2)
-    lens=h/.05
     assert 1.e17<=M0*m(mode)<=1.e22
-    print(" ".join("%.6g"%v for v in (T,s,q,g,M0,M0*m(mode),M0*z,1-z/mean,lo,h,Ev,lens,1/max(Ev,lens),evap(.1),evap(.4),j/.05)))
-print("target s q gamma M0 mode mean_surv lost low high E L fmax E1 E4 Lshift")
+    print('curve',*(format(v,'.7g') for v in (T,s,q,g,M0*m(mode),tail,vi,spi,hsc,1/max(1,vi,spi,hsc))))
+def A(d):return exp(1)/2*(1-sqrt(1-1.5*d))
+for th in [.45,.55]:
+    print('amplitude',th,A(th),A(th+.01),quad(lambda u:A(th+.01*u)**2,0,1)[0])
+print('T s q gamma mode tail22 Voyager INTEGRAL HSC fmax')
 for T in [3.e17,1.e19,5.e21]:
     for s in [.4,1.4,2.1]:
         case(T,s,0.)

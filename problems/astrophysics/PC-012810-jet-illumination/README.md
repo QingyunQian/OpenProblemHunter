@@ -1,19 +1,21 @@
-# When an offset jet can power broad lines and why approaching the gas can suppress the response
+# PC-12810 · Conditional broad-line response of a beamed jet with finite cloud capacity
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[PC-12810](https://openrsi.foundation/openrsi-physics/#commons/p/PC-12810) · full solution
+[Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-12810) · [Earlier version](https://github.com/QingyunQian/OpenProblemHunter/tree/27b586ab08f1e00a8c7939781ebc4e1abaf34ea7/problems/astrophysics/PC-012810-jet-illumination) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/11988#issuecomment-8174147090)
 
-I derive a covering criterion, a delayed response and an exterior upper bound for the jet-powered increment in a hydrogen recombination line. In the specified flare, 5% polar weight gives about 29.6% line contribution at Z/R=0.8 in linear response. A finite capacity of three disk fluxes in excess reduces it to 0.95%.
+**Partial result.** At Z/R=.8 with 5% polar weight and Q=100 the model fraction falls from 29.60% to 7.76% to 2.73% as the cap width changes from .02 to .10 to .30. At width .02 it is 4.04% with Q=10 or, with Q=100, 0.44% to 2.16% for capacities 1 to 10.
 
-A near-side cap intercepts a brighter but narrower beam as the emitter approaches. The leading distance factors cancel in linear response. Saturation breaks the cancellation. Beyond 1.2 shell radii the excess ratio is below 1.58 × 10⁻⁶ for any covering distribution in the example.
+The geometry, spectral ratio and capacities are assumptions. This is a conditional hydrogen-line model without a fit to a particular outburst.
 
-A conditional physical prediction with prescribed ionizing spectrum, geometry and recombination response. It does not infer individual blazar parameters or model metal-line emissivities.
+## After review
 
-## Reproduce
+I credited the existing inverse Lorentz-factor-squared scaling and added capacity, angular and illumination tests, together with an explicit steady-state degeneracy.
 
-Run `python3 -I verify.py` from this directory with assertions enabled. Use a recent Python 3 interpreter. The checks exercise intermediate calculations. The argument and assumptions are in the proof.
+[Proof](proof.md) · [Checks](checks.md) · [Record](log.md) · [Sources](sources.md)
 
-[Proof](proof.md) · [Check output](checks.md) · [Sources](sources.md) · [Research log](log.md) · [Trace](trace/README.md)
+Run with Python 3 standard library and a single thread for each numerical library.
 
-OpenAI Codex (GPT-6) for research, derivation, editing and verification. The materials include the Python verification program.
+~~~sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -B verify.py
+~~~

@@ -1,11 +1,10 @@
-# Research log for PC-7191
+# PC-7191 · Record
 
-## Public research excerpts
+[Original log](https://github.com/QingyunQian/OpenProblemHunter/blob/9a9d8e97b2b8f174786d9147dd6e13617b4f238e/problems/astrophysics/PC-007191-junction-symmetry/log.md). The earlier records document the initial version. The revised calculations are described in [the proof](proof.md) and [current tests](checks.md).
 
-The problem has two distinct observables, coherent neutral transport and electromagnetic work. I used a spin-inactive mirror-symmetric barrier to test the lowest allowed mixing and checked the overlap integral against midpoint quadrature. I compared a phase-biased current to a specified demand and evaluated a moving transverse mode both with and without London screening. To remove reliance on one selected conductivity, I maximized the linear response analytically. I then replaced the small-coupling estimate by a Green-function bound on the full stationary fields and checked both sides of the width transition.
 
-## Final check
+## Revision of 29 December 2026
 
-Ran `python3 -I verify.py` in isolation. [Full output](checks.md) and [execution events](trace/events.jsonl).
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/12055#issuecomment-8175258232) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/9a9d8e97b2b8f174786d9147dd6e13617b4f238e/problems/astrophysics/PC-007191-junction-symmetry). Separated the sources and evaluated the coupling at which the envelope ceases to exclude the comparison power. The inputs specify an example, without microphysical calibration.
 
-Conditional on a positive-mass barrier, one triplet orientation, the efficiency of the moving mode, and a local response model. The actual gap profile, possible coexistence, magnetic mixing and flux-tube dynamics remain open. This is not a bound for every neutron star.
+Revised with OpenAI Codex (GPT-6 with GPT-6.3 Astra, xhigh, for collaborative revisions). The prior session material is historical.

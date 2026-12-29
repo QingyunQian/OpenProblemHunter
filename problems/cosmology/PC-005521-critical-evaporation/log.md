@@ -1,11 +1,10 @@
-# Research log for PC-5521
+# PC-5521 · Record
 
-## Public research excerpts
+[Original log](https://github.com/QingyunQian/OpenProblemHunter/blob/b05c277ebea4960393cf51bafb35d463eb286898/problems/cosmology/PC-005521-critical-evaporation/log.md). The earlier records document the initial version. The revised calculations are described in [the proof](proof.md) and [current tests](checks.md).
 
-Read the asteroid-window problem and related critical-collapse, stochastic and evaporation literature. Separated the rare-amplitude distribution from the horizon-entry width. Evaluated the normal survival functions in log form to avoid subtracting two numbers near one. The remote script checks normalization and the independent analytic first moment before computing the shifted evaporation and lensing responses, including width and critical-exponent variations.
 
-## Final check
+## Revision of 29 December 2026
 
-Ran `python3 -B verify.py` in isolation. [Full output](checks.md) and [execution events](trace/events.jsonl).
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/12036#issuecomment-8174710967) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/b05c277ebea4960393cf51bafb35d463eb286898/problems/cosmology/PC-005521-critical-evaporation). I withdraw the subcritical example and the artificial survey and power-law budgets. The new analysis integrates each of three published curves in both formation and present mass coordinates, without extrapolation.
 
-A model calculation under stated observational assumptions, including an illustrative top-hat null lens survey. It is not a reanalysis of observed surveys. The known cubic evaporation tail is credited.
+Revised with OpenAI Codex (GPT-6 with GPT-6.3 Astra, xhigh, for collaborative revisions). The prior session material is historical.
