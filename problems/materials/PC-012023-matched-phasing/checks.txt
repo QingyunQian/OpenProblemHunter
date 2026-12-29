@@ -1,0 +1,22 @@
+anchored, equivalent, competitor patterns 310124 8 39710
+R, resolution A, reflections 3 2.6 61
+kept 12 of 61 cone / spread / paired SE (pp) by increasing SNR
+0 0 0.00 | 0 1 0.42 | 0 24 1.94 | 0 147 3.15
+kept 31 of 61 cone / spread / paired SE (pp) by increasing SNR
+1 0 0.42 | 22 31 2.85 | 209 222 2.65 | 240 240 0.00
+kept 49 of 61 cone / spread / paired SE (pp) by increasing SNR
+4 6 1.18 | 95 105 3.48 | 238 240 0.59 | 240 240 0.00
+R, resolution A, reflections 5 1.56 257
+kept 51 of 257 cone / spread / paired SE (pp) by increasing SNR
+0 3 0.72 | 3 80 3.13 | 111 230 3.64 | 231 240 1.23
+kept 129 of 257 cone / spread / paired SE (pp) by increasing SNR
+21 24 2.54 | 208 204 3.07 | 240 240 0.00 | 240 240 0.00
+kept 206 of 257 cone / spread / paired SE (pp) by increasing SNR
+60 45 2.64 | 228 226 1.77 | 240 240 0.00 | 240 240 0.00
+R, resolution A, reflections 8 0.975 1054
+kept 211 of 1054 cone / spread / paired SE (pp) by increasing SNR
+37 81 3.73 | 225 237 1.74 | 240 240 0.00 | 240 240 0.00
+kept 527 of 1054 cone / spread / paired SE (pp) by increasing SNR
+216 211 2.73 | 240 240 0.00 | 240 240 0.00 | 240 240 0.00
+kept 843 of 1054 cone / spread / paired SE (pp) by increasing SNR
+234 234 1.18 | 240 240 0.00 | 240 240 0.00 | 240 240 0.00
