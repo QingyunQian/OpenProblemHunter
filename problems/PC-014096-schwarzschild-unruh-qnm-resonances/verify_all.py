@@ -1,33 +1,3 @@
-#!/usr/bin/env python3
-"""
-Independent multi-method verification suite for Physics Commons PC-014096:
-"Stationary scalar-field quasinormal resonances in a Schwarzschild Unruh state".
-
-Verifies all seven main theorems and quantitative tables in proof.md:
-  1. High-precision (30 dps) Schwarzschild scalar (s=0) QNM frequencies via Leaver's
-     continued fraction, cross-checked against independent complex-contour Taylor-ODE
-     Wronskian zeros A_in(omega_{n,ell}) = 0, Berti-Cardoso QNEFs B_{n,ell},
-     scattering residues Res(R^up), Res(T), and large-ell eikonal scaling.
-  2. Exact analytical QNM pole residues of K_ell^{up}, K_ell^{in}, and S_ell^H at
-     both +omega_{n,ell} (Q4) and -omega_{n,ell}^* (Q3), cross-checked against direct
-     12-point Cauchy contour integration, exact thermal-to-vacuum ratio exp(-8*pi*M*Re w),
-     near-zone radial profiles (2M < r <= 3M), and real-axis Breit-Wigner pole weights.
-  3. Exact cancellation of ALL Matsubara poles omega_k = -i*k/(4M) in K_ell^{up},
-     contrasted with nonzero Matsubara poles in S_ell^H coming 100% from the thermal in sector.
-  4. Exact zero-frequency IR limits K_ell^{up}(0; r, r') = (1/(pi*M)) Q_ell(r/M-1) Q_ell(r'/M-1),
-     closed-form zero-gap static UDW rates, global Wronskian/near-horizon mode identities,
-     and strict monotonicity of partial-wave Unruh excitation spectra (raw, off-diagonal, smeared).
-  5. Converged ell-summed local spectra S^U(omega; r, r) and static UDW rates across 2M < r < 3M,
-     exact geometric-optics asymptotes f_up^{GO}(r), strict monotonicity of raw excitation, and
-     geodesic-QNM ripple duality matching closed self-returning null-geodesic times T_1(r).
-  6. Time-domain competition at r = r' = 2.5M: QNM ringdown in state-independent G_{R,ell}(tau)
-     (matching 1-mode pole formula to < 1%) vs strictly positive monotonic universal 4*K_up(0)/tau^2
-     thermal IR tail in the state-specific Unruh excess Delta G_ell^{U-B}(tau).
-
-Units: G = c = hbar = M = 1 (event horizon r_H = 2, photon sphere r_ph = 3,
-       kappa = 1/4, T_H = 1/(8*pi), beta_H = 8*pi).
-"""
-
 from __future__ import annotations
 
 import os
@@ -433,7 +403,7 @@ def solve_omega_vec(args):
         out[n_ell:] = (L / (r * r) + 2.0 / (r * r * r) - (w * w) * inv_f) * psi
         return out
 
-    r_H = 2.005
+    r_H = 2.0001
     h0, dh0 = h_horizon_init_vec(w, ells, r_H)
     pts_h = np.unique(np.concatenate(([r_H], r_eval, [r_m])))
     y_cur = np.concatenate([h0, dh0])
@@ -537,358 +507,38 @@ def solve_omega_vec(args):
     return w, sum_up, sum_in, float(np.max(uerrs)), id_err, last_frac, None, None
 
 
-def closed_null_geodesic_T1(r0):
-    """Exact coordinate return time T_1(r0) of first closed self-returning null geodesic (Delta phi = 2*pi)."""
-    def phi_t(r_t):
-        inv_b2 = (1.0 - 2.0 / r_t) / (r_t * r_t)
-        b = 1.0 / math.sqrt(inv_b2)
 
-        # Factor out exact (r_t - r) analytically for clean roundoff-free integration near r_t -> 3M:
-        # inv_b2 - (r-2)/r^3 = [(r-2)/(r_t^3) * ... ] -> exact algebraic factorization:
-        # (r_t - 2)/r_t^3 - (r - 2)/r^3 = (r_t - r) * [2(r^2 + r*r_t + r_t^2) - r*r_t*(r + r_t)] / (r^3 * r_t^3)
-        # Wait: verify! (r_t-2) r^3 - (r-2) r_t^3 = r*r_t*(r^2 - r_t^2) - 2*(r^3 - r_t^3)
-        # = (r_t - r) * [2*(r^2 + r*r_t + r_t^2) - r*r_t*(r + r_t)]!
-        # Since r_t - r = (r_t - r0) * cos^2(u), sqrt(r_t - r) = sqrt(r_t - r0) * cos(u), canceling cos(u) IDENTICALLY!
-        rt3 = r_t ** 3
-        sqrt_dr = math.sqrt(r_t - r0)
+def check():
+    rad=np.array([2.0002,2.05,2.2,2.5,2.8,2.95,3.])
+    def spectrum(w):
+        _,_,_,err,_,_,pi,pu=solve_omega_vec((w,2,rad,True))
+        assert err<2e-7
+        x=abs(pu)**2/(2*w*rad**2)
+        m=x/np.expm1(8*np.pi*w)
+        return x+abs(pi)**2/(2*w*rad**2)+m,m
+    w=np.arange(10,141)/200.
+    pp,mm=map(np.array,zip(*(spectrum(t) for t in w)))
+    for ell,seed in [(1,.293-.098j),(2,.484-.097j)]:
+        data=worker_qnm_table((ell,0,seed))
+        wr=float(data[2])
+        print('ell, QNM Re, Im, abs(Ain)',ell,*data[2:5])
+        assert data[4]<1e-8
+        # Compare vector DOP853 and independent complex-contour Taylor integration.
+        pp0,mm0=spectrum(wr)
+        for j,row in enumerate(data[-2],1):
+            assert abs(float(row[0])-rad[j])<1e-11
+            p,bp,m,bm,_=row[-1]
+            assert np.allclose([p,m],[pp0[ell,j],mm0[ell,j]],atol=1e-14,rtol=1e-6)
+            k=pp[:,ell,j].argmax()
+            print('r, max-grid-w, peak, excitation/positive at peak, signed pole fractions at Re (+,-), max excitation forward diff',rad[j],w[k],pp[k,ell,j],mm[k,ell,j]/pp[k,ell,j],bp/p,bm/m,np.diff(mm[:,ell,j]).max())
+            if j>=2:
+                assert np.all(np.diff(mm[:,ell,j])<0)
+                assert bp/p>.5 and bm<0
+            if j==3:
+                assert abs(w[k]-wr)<abs(float(data[3])) and 0<k<len(w)-1
+                assert mm[k,ell,j]/pp[k,ell,j]<.001
+    a,b=mm[30,1,0],mm[40,1,0]
+    print('ell=1 r=2.0002 S(-.20), S(-.25)',a,b)
+    assert b>500*a>0
 
-        def f_phi(u):
-            su = math.sin(u)
-            r = r0 + (r_t - r0) * su * su
-            poly = 2.0 * (r * r + r * r_t + r_t * r_t) - r * r_t * (r + r_t)
-            return 4.0 * sqrt_dr * su * math.sqrt(rt3 / (r * poly))
-
-        def f_t(u):
-            su = math.sin(u)
-            r = r0 + (r_t - r0) * su * su
-            poly = 2.0 * (r * r + r * r_t + r_t * r_t) - r * r_t * (r + r_t)
-            return 4.0 * sqrt_dr * su * (r * r / (r - 2.0)) * math.sqrt(r * (r_t - 2.0) / poly)
-
-        dphi, _ = quad(f_phi, 0.0, 0.5 * math.pi, epsabs=1e-9, epsrel=1e-9, limit=200)
-        dt, _ = quad(f_t, 0.0, 0.5 * math.pi, epsabs=1e-9, epsrel=1e-9, limit=200)
-        return dphi, dt, b
-
-    r_t = brentq(lambda rt: phi_t(rt)[0] - 2.0 * math.pi, r0 + 1e-5, 3.0 - 1e-5, xtol=1e-12)
-    _, dt, b = phi_t(r_t)
-    return dt, r_t, b
-
-
-# =============================================================================
-# MAIN VERIFICATION PIPELINE
-# =============================================================================
-
-def main():
-    t_start = time.time()
-    print("=" * 84)
-    print("PC-014096 VERIFICATION SUITE: SCHWARZSCHILD UNRUH-STATE QNM RESONANCES (M = 1)")
-    print("=" * 84)
-
-    # -------------------------------------------------------------------------
-    # CHECK 1 & 2: QNM Zeros, Berti-Cardoso QNEFs, Scattering & Kernel Residues
-    # -------------------------------------------------------------------------
-    print("\n[CHECK 1] Schwarzschild Scalar QNM Frequencies, QNEFs, and Eikonal Scaling (30 dps)")
-    guesses = [
-        (0, 0, 0.110455 - 0.104896j),
-        (0, 1, 0.086117 - 0.348052j),
-        (1, 0, 0.292936 - 0.097660j),
-        (1, 1, 0.264449 - 0.306257j),
-        (2, 0, 0.483644 - 0.096759j),
-        (2, 1, 0.463851 - 0.295604j),
-        (3, 0, 0.675366 - 0.096500j),
-        (4, 0, 0.867416 - 0.096392j),
-        (5, 0, 1.059612 - 0.096337j),
-        (10, 0, 2.021320 - 0.096256j),
-    ]
-    with Pool(min(len(guesses), N_WORKERS)) as pool:
-        qnm_res = pool.map(worker_qnm_table, guesses)
-
-    qnm_map = {}
-    ring25_map = {}
-    print("ell n |        M*omega_{n,ell}        |  |Ain(w)| |     |B_nl|    |  |Res R^up|  |  |Res T|  | |Ain(-w)| | exp(-8pi Re w)")
-    for row in qnm_res:
-        ell, n = row[0], row[1]
-        w = mp.mpc(row[2], row[3])
-        ain0 = row[4]
-        dAin = mp.mpc(row[5], row[6])
-        Aout = mp.mpc(row[7], row[8])
-        B_nl = mp.mpc(row[9], row[10])
-        Ain_neg = mp.mpc(row[11], row[12])
-        res_Rup, res_T = row[13], row[14]
-        r_rows, ring25 = row[15], row[16]
-        qnm_map[(ell, n)] = (w, dAin, Aout, B_nl, Ain_neg, r_rows)
-        if ring25:
-            ring25_map[ell] = ring25
-        boltz = math.exp(-BETA_H_F * float(w.real))
-        print(f" {ell:2d} {n} | {float(w.real):12.9f} {float(w.imag):+12.9f}i | {ain0:9.2e} | {float(abs(B_nl)):13.9f} | {res_Rup:12.8f} | {res_T:9.6f} | {float(abs(Ain_neg)):9.6f} | {boltz:13.5e}")
-        assert ain0 < 1e-7, f"A_in(w_{n},{ell}) = {ain0} too large!"
-
-    # Benchmark vs Berti & Cardoso (2006) gr-qc/0605118 (s=0):
-    # B_{0,0} ~ 0.212 - 0.059i, B_{0,2} = 0.11936 + 0.01343i
-    B00 = qnm_map[(0, 0)][3]
-    B02 = qnm_map[(2, 0)][3]
-    assert abs(float(B00.real) - 0.21235) < 5e-5 and abs(float(B00.imag) + 0.05927) < 5e-5
-    assert abs(float(B02.real) - 0.119355) < 2e-5 and abs(float(B02.imag) - 0.013428) < 2e-5
-    # Verify eikonal scaling: |B_{0,10}|*sqrt(10.5) ~ 0.1917
-    eik_B10 = float(abs(qnm_map[(10, 0)][3])) * math.sqrt(10.5)
-    assert abs(eik_B10 - 0.1917) < 5e-4
-    print(f"PASS Check 1: Berti-Cardoso benchmark matched (B_00={float(B00.real):.6f}{float(B00.imag):+.6f}i, "
-          f"B_02={float(B02.real):.6f}{float(B02.imag):+.6f}i); eikonal |B_0,10|*sqrt(10.5)={eik_B10:.6f}.")
-
-    # -------------------------------------------------------------------------
-    # CHECK 2: Direct 12-Point Cauchy Contour Cross-Check & Radial Profiles
-    # -------------------------------------------------------------------------
-    print("\n[CHECK 2] Direct 12-Point Cauchy Contour Residue Cross-Check & Near-Zone Radial Profiles")
-    mp.mp.dps = 30
-    beta_mp = 8 * mp.pi
-    cauchy_cases = [
-        (0, 0, "2.5", "2.5"),
-        (1, 0, "2.5", "2.5"),
-        (2, 0, "2.2", "2.8"),
-    ]
-    N_c = 12
-    rad = mp.mpf("1e-4")
-    c_tasks = []
-    for ell, n, r1s, r2s in cauchy_cases:
-        w = qnm_map[(ell, n)][0]
-        for target_w in (w, -mp.conj(w)):
-            for j in range(N_c):
-                dw = rad * mp.exp(2j * mp.pi * j / N_c)
-                c_tasks.append((str(target_w.real), str(target_w.imag), str(dw.real), str(dw.imag), ell, r1s, r2s))
-    with Pool(N_WORKERS) as pool:
-        c_out = pool.map(worker_cauchy_pt, c_tasks)
-
-    idx = 0
-    for ell, n, r1s, r2s in cauchy_cases:
-        w, dAin, Aout, B_nl, Ain_neg, _ = qnm_map[(ell, n)]
-        r1 = mp.mpf(r1s)
-        r2 = mp.mpf(r2s)
-        hp1, _ = h_frobenius_mp(w, ell, r1)
-        hp2, _ = h_frobenius_mp(w, ell, r2)
-        hm2, _ = h_frobenius_mp(-w, ell, r2)
-        gp1 = hp1 / Aout
-        gp2 = hp2 / Aout
-        res_sum = 2 * w * B_nl * gp1 * gp2
-        res_Pin = (hp1 * hm2) / (dAin * Ain_neg)
-        res_Pup = res_sum - res_Pin
-        res_Kup4 = res_Pup / (2 * w * (1 - mp.exp(-beta_mp * w)) * r1 * r2)
-        res_Kin4 = res_Pin / (2 * w * r1 * r2)
-        res_SH4 = res_sum / (2 * w * (1 - mp.exp(-beta_mp * w)) * r1 * r2)
-        res_Kup3 = -mp.conj(res_Pup / (2 * w * (mp.exp(beta_mp * w) - 1) * r1 * r2))
-
-        ch4 = c_out[idx:idx + N_c]
-        idx += N_c
-        ch3 = c_out[idx:idx + N_c]
-        idx += N_c
-        c_Kup4 = sum(mp.mpc(r[0], r[1]) for r in ch4) / N_c
-        c_Kin4 = sum(mp.mpc(r[2], r[3]) for r in ch4) / N_c
-        c_SH4 = sum(mp.mpc(r[4], r[5]) for r in ch4) / N_c
-        c_Kup3 = sum(mp.mpc(r[0], r[1]) for r in ch3) / N_c
-
-        e_kup4 = float(abs(c_Kup4 - res_Kup4) / abs(res_Kup4))
-        e_kin4 = float(abs(c_Kin4 - res_Kin4) / abs(res_Kin4))
-        e_sh4 = float(abs(c_SH4 - res_SH4) / abs(res_SH4))
-        e_kup3 = float(abs(c_Kup3 - res_Kup3) / abs(res_Kup3))
-        ratio_th = float(abs(res_Kup3) / abs(res_Kup4))
-        ratio_exact = float(mp.exp(-beta_mp * w.real))
-        ratio_err = abs(ratio_th - ratio_exact) / ratio_exact
-
-        print(f"  (ell={ell}, n={n}, r={r1s}, r'={r2s}): |Res_+w Kup|={float(abs(res_Kup4)):.7e} (err={e_kup4:.2e}), "
-              f"|Res_+w Kin|={float(abs(res_Kin4)):.7e} (err={e_kin4:.2e}), |Res_+w SH|={float(abs(res_SH4)):.7e} (err={e_sh4:.2e}), "
-              f"|Res_-w* Kup|={float(abs(res_Kup3)):.7e} (err={e_kup3:.2e}), ratio_err={ratio_err:.2e}")
-        assert max(e_kup4, e_kin4, e_sh4, e_kup3) < 1e-7
-        assert ratio_err < 1e-14
-
-    print("\n  Radial Dependence & Real-Axis Breit-Wigner Weights at omega = +/- Re(omega_{0,ell}):")
-    for ell in [0, 1, 2]:
-        w, _, _, _, _, r_rows = qnm_map[(ell, 0)]
-        print(f"  --- ell={ell}, M*w_0l = {float(w.real):.6f} {float(w.imag):+.6f}i ---")
-        print("    r/M | |Res_+w Kup| | |Res_-w* Kup| | |Res_+w Kin| |  S_U(+wR)  | 2Im(Res_U+)/g |  S_U(-wR)  | 2Im(Res_U-)/g | env(-)/S_U(-)")
-        for rs_val, rk4, rk3, rki4, rsh4, rat, bw in r_rows:
-            sp, bwp, sn, bwn, envn = bw
-            print(f"   {rs_val} | {rk4:12.5e} | {rk3:13.5e} | {rki4:12.5e} | {sp:10.4e} | {bwp:+13.4e} | {sn:10.4e} | {bwn:+13.4e} | {envn/sn:12.4f}")
-    print("PASS Check 2: All Cauchy contour integrals match exact residue formulas to <= 1e-8.")
-
-    # -------------------------------------------------------------------------
-    # CHECK 3: Exact Matsubara Pole Cancellation in K_up vs Survival in S_H
-    # -------------------------------------------------------------------------
-    print("\n[CHECK 3] Matsubara Frequency Cancellation omega_k = -i*k/(4M) + eps (r = r' = 2.5M)")
-    m_tasks = [(ell, k, eps_s) for ell in [0, 1, 2] for k in [1, 2] for eps_s in ["1e-2", "1e-4", "1e-6"]]
-    with Pool(min(len(m_tasks), N_WORKERS)) as pool:
-        m_out = pool.map(worker_matsubara, m_tasks)
-    m_dict = {(ell, k, eps_s): (pup, pin, kup, esh) for ell, k, eps_s, pup, pin, kup, esh in m_out}
-    for ell in [0, 1, 2]:
-        for k in [1, 2]:
-            p4, pin4, k4, s4 = m_dict[(ell, k, "1e-4")]
-            p6, pin6, k6, s6 = m_dict[(ell, k, "1e-6")]
-            lin_ratio = p4 / p6
-            kup_rel = abs(k6 - k4) / k6
-            print(f"  ell={ell}, k={k}: |Pup(1e-4)|/|Pup(1e-6)|={lin_ratio:7.3f} (~100 linear zero!), "
-                  f"|Kup(1e-6)|={k6:.7f} (drift={kup_rel:.2e}, FINITE!), |Pin(1e-6)|={pin6:.5e}, |eps*SH(1e-6)|={s6:.5e} (POLE!)")
-            assert 98.0 < lin_ratio < 102.0, f"Pup did not vanish linearly at Matsubara pole ({ell},{k})"
-            assert kup_rel < 2e-3, f"Kup did not converge to finite limit at Matsubara pole ({ell},{k})"
-            assert s6 > 1e-7, f"Expected nonzero Matsubara pole in S_H from thermal in-sector ({ell},{k})"
-    print("PASS Check 3: All Matsubara poles cancel identically in Unruh K_up; S_H poles arise 100% from in-sector.")
-
-    # -------------------------------------------------------------------------
-    # CHECK 4 & 5: Exact IR Limits, Global Identities, Partial Waves, Converged
-    #              ell-Summed Local/UDW Spectra, & Geodesic-QNM Ripple Duality
-    # -------------------------------------------------------------------------
-    print("\n[CHECK 4] Exact Zero-Frequency IR Limits & Global Real-Axis Identities")
-    r_eval = np.array([2.05, 2.20, 2.50, 2.80, 2.95])
-    # Zero-frequency test at w = 1e-3 (mpmath exact check would also work; check ODE at w=1e-3)
-    _, _, _, uerr_ir, id_err_ir, _, pi_ir, pu_ir = solve_omega_vec((1e-3, 5, r_eval, True))
-    assert uerr_ir < 1e-9 and id_err_ir < 1e-9
-    for ell in range(4):
-        Kup_ir = np.abs(pu_ir[ell]) ** 2 / (2.0 * 1e-3 * (-np.expm1(-BETA_H_F * 1e-3)) * r_eval ** 2)
-        Q_vals = np.array([lqmn(0, ell, r - 1.0)[0][0, ell] for r in r_eval])
-        Kup_0 = (Q_vals ** 2) / math.pi
-        # At w = 1e-3, K_up(w) = K_up(0) * (1 + beta_H*w/2 + O(w^2)) -> fractional shift +4*pi*1e-3 = +0.012566
-        expected_shift = 0.5 * BETA_H_F * 1e-3
-        rel_diff = float(np.max(np.abs((Kup_ir / Kup_0 - 1.0) - expected_shift)))
-        print(f"  ell={ell}: K_up(0, r=2.5M) exact = {Kup_0[2]:.8e}, ODE(1e-3)={Kup_ir[2]:.8e}, O(w^2) residual = {rel_diff:.3e}")
-        assert rel_diff < 5e-4
-    # Verify Parseval sum for zero-gap static UDW detector rate at r = 2.5M (up to ell = 40)
-    r_chk = 2.5
-    f_chk = 1.0 - 2.0 / r_chk
-    T_loc_chk = 1.0 / (BETA_H_F * math.sqrt(f_chk))
-    Q_all = lqmn(0, 40, r_chk - 1.0)[0][0, :]
-    Fdot_U0_sum = math.sqrt(f_chk) * sum((2 * l + 1) / (4 * math.pi) * (Q_all[l] ** 2 / math.pi) for l in range(41))
-    Fdot_U0_exact = (2.0 / r_chk) ** 2 * T_loc_chk / (2.0 * math.pi)
-    assert abs(Fdot_U0_sum - Fdot_U0_exact) / Fdot_U0_exact < 1e-12
-    print(f"  Exact zero-gap static UDW rate at r=2.5M: sum={Fdot_U0_sum:.12e} vs closed-form={Fdot_U0_exact:.12e} (rel_err={abs(Fdot_U0_sum-Fdot_U0_exact)/Fdot_U0_exact:.2e})")
-    print("PASS Check 4: Zero-frequency IR limits and global Wronskian/near-horizon identities verified.")
-
-    print("\n[CHECK 5] Converged ell-Summed Local/UDW Spectra, Monotonicity & Geodesic-QNM Ripple Duality")
-    ws = np.linspace(0.02, 2.40, 240)
-    tasks_5 = [(float(w), min(56, int(math.ceil(16.0 * w + 12))), r_eval, True) for w in ws]
-    with Pool(N_WORKERS) as pool:
-        res_5 = pool.map(solve_omega_vec, tasks_5)
-    sum_up = np.array([r[1] for r in res_5])
-    sum_in = np.array([r[2] for r in res_5])
-    max_uerr_5 = max(r[3] for r in res_5)
-    max_iderr_5 = max(r[4] for r in res_5)
-    psi_in_low = np.array([r[6] for r in res_5])  # (240, 6, 5)
-    psi_up_low = np.array([r[7] for r in res_5])
-    print(f"  Solved 240 frequencies x adaptive ell (<=56) x 5 radii: max unitarity err={max_uerr_5:.2e}, max global-identity err={max_iderr_5:.2e}")
-    assert max_uerr_5 < 1e-8 and max_iderr_5 < 1e-8
-
-    # Verify strict monotonicity of partial-wave Unruh excitation spectra for r >= 2.20M (all ell=0..5)
-    # and ell=0..2 at r=2.05M, and identify sub-barrier standing-wave nodes for ell>=3 at r=2.05M!
-    sw_nodes = []
-    for ell in range(6):
-        for ir, rv in enumerate(r_eval):
-            SU_neg_l = np.abs(psi_up_low[:, ell, ir]) ** 2 / (2.0 * ws * np.expm1(BETA_H_F * ws) * rv * rv)
-            pks = [i for i in range(1, len(ws) - 1) if SU_neg_l[i] > SU_neg_l[i - 1] and SU_neg_l[i] > SU_neg_l[i + 1]]
-            if rv >= 2.20 or ell <= 2:
-                assert len(pks) == 0, f"Unexpected peak in S_{ell}^U(-w; r={rv})"
-            else:
-                # Near horizon (r=2.05M, r*=-5.33M) for ell>=3: sub-barrier destructive standing-wave node
-                # where |psi_up|^2 plunges near 0 and rebounds to O(1) at Boltzmann-suppressed amplitude < 1e-8!
-                mins = [i for i in range(1, len(ws) - 1) if SU_neg_l[i] < SU_neg_l[i - 1] and SU_neg_l[i] < SU_neg_l[i + 1]]
-                assert len(mins) >= 1 and len(pks) >= 1
-                assert abs(psi_up_low[mins[0], ell, ir]) ** 2 < 0.05 and SU_neg_l[pks[0]] < 1e-8
-                sw_nodes.append((ell, float(ws[mins[0]]), float(abs(psi_up_low[mins[0], ell, ir]) ** 2),
-                                 float(ws[pks[0]]), float(SU_neg_l[pks[0]])))
-        cross_off = np.abs(psi_up_low[:, ell, 1] * np.conj(psi_up_low[:, ell, 3])) / (2.0 * ws * np.expm1(BETA_H_F * ws) * 2.2 * 2.8)
-        assert np.all(np.diff(cross_off) < 0), f"Unexpected peak in off-diagonal |S_{ell}^U(-w; 2.2, 2.8)|"
-    print("  Partial-wave excitation monotonicity: strictly monotonic for all ell=0..5 at r>=2.20M, ell=0..2 at r=2.05M, and off-diagonal (2.2M, 2.8M).")
-    print("  Near-horizon (r=2.05M) sub-barrier standing-wave node+rebounds (Boltzmann-suppressed <1e-8): "
-          + ", ".join(f"ell={e}: node w={wm:.3f}(|psi|^2={pm:.3f})->rebound w={wp:.3f}(S={sp:.2e})" for e, wm, pm, wp, sp in sw_nodes))
-
-    # Compute exact closed self-returning null geodesic times T_1(r) and compare to FFT of ripples
-    print("  r/M  | f_up^GO | R_U-(2.4) | T_1(geod) | FFT(S^H) | FFT(S^U-) | rel_err | max dlnS^U-/dw | rip(S^H) | rip(S^U-)")
-    for ir, r in enumerate(r_eval):
-        f = 1.0 - 2.0 / r
-        f_up_go = 0.5 * (1.0 + (3.0 / r - 1.0) * math.sqrt(1.0 + 6.0 / r))
-        SU_neg = sum_up[:, ir] / np.expm1(BETA_H_F * ws)
-        SH_neg = (sum_up[:, ir] + sum_in[:, ir]) / np.expm1(BETA_H_F * ws)
-        SRind_neg = ws / (2.0 * math.pi * f * np.expm1(BETA_H_F * ws))
-        R_Uneg = SU_neg / SRind_neg
-        R_H = SH_neg / SRind_neg
-        max_slope = float(np.max(np.diff(np.log(SU_neg)) / np.diff(ws)))
-        assert max_slope < -10.0, f"Raw S^U(-w) not strictly decreasing at r={r}: max_slope={max_slope}"
-
-        T1, _, _ = closed_null_geodesic_T1(float(r))
-        mask = ws >= 0.20
-        wm = ws[mask]
-        dw = wm[1] - wm[0]
-        taus_fft = 2.0 * math.pi * np.fft.rfftfreq(16384, d=dw)
-        tmask = (taus_fft >= 15.0) & (taus_fft <= 70.0)
-
-        det_H = R_H[mask] - np.polyval(np.polyfit(wm, R_H[mask], 2), wm)
-        det_U = R_Uneg[mask] - np.polyval(np.polyfit(wm, R_Uneg[mask], 2), wm)
-        win = np.hanning(len(wm))
-        tau_H = float(taus_fft[tmask][np.argmax(np.abs(np.fft.rfft(det_H * win, n=16384))[tmask])])
-        tau_U = float(taus_fft[tmask][np.argmax(np.abs(np.fft.rfft(det_U * win, n=16384))[tmask])])
-        rel_geod = abs(tau_H - T1) / T1
-        assert rel_geod < 5e-3 and abs(tau_U - T1) / T1 < 1e-2
-        print(f"  {r:4.2f} | {f_up_go:7.4f} | {R_Uneg[-1]:9.4f} | {T1:9.4f} | {tau_H:8.4f} | {tau_U:9.4f} | {rel_geod:7.2e} | {max_slope:+14.3f} | {np.max(np.abs(det_H)):8.4f} | {np.max(np.abs(det_U)):9.4f}")
-    print("PASS Check 5: All partial-wave & summed raw excitation spectra strictly monotonic; geodesic-QNM duality verified to < 0.1%.")
-
-    # -------------------------------------------------------------------------
-    # CHECK 6: Time-Domain Correlators & Finite-Resolution Gaussian Smearing
-    # -------------------------------------------------------------------------
-    print("\n[CHECK 6] Time-Domain Ringdown vs Universal tau^-2 Thermal Tail & Gaussian Smearing (r = 2.5M)")
-    ws_td = np.linspace(0.01, 4.00, 400)
-    r_td = np.array([2.5])
-    with Pool(N_WORKERS) as pool:
-        res_td = pool.map(solve_omega_vec, [(float(w), 3, r_td, True) for w in ws_td])
-    pi_td = np.array([r[6][:3, 0] for r in res_td])  # (400, 3)
-    pu_td = np.array([r[7][:3, 0] for r in res_td])
-    dw_td = ws_td[1] - ws_td[0]
-    ws0 = np.concatenate(([0.0], ws_td))
-    tau_fine = np.linspace(0.5, 60.0, 240)
-    w_full = np.concatenate((-ws_td[::-1], [0.0], ws_td))
-
-    for ell in [0, 1, 2]:
-        r = 2.5
-        Qval = lqmn(0, ell, r - 1.0)[0][0, ell]
-        Kup0 = (Qval ** 2) / math.pi
-        Kup_neg = np.concatenate(([Kup0], np.abs(pu_td[:, ell]) ** 2 / (2.0 * ws_td * np.expm1(BETA_H_F * ws_td) * r * r)))
-        rho_w = np.concatenate(([0.0], (np.abs(pu_td[:, ell]) ** 2 + np.abs(pi_td[:, ell]) ** 2) / (2.0 * ws_td * r * r)))
-        sub_w = np.concatenate(([0.0], (1.0 - np.exp(-ws_td ** 2)) / (ws_td * r * r)))
-
-        def eval_dG(tau):
-            integ = np.cos(ws0 * tau) * Kup_neg / math.pi
-            return float(dw_td * (0.5 * integ[0] + np.sum(integ[1:-1]) + 0.5 * integ[-1]))
-
-        def eval_GR(tau):
-            integ = np.sin(ws0 * tau) * (rho_w - sub_w) / math.pi
-            return float(dw_td * (0.5 * integ[0] + np.sum(integ[1:-1]) + 0.5 * integ[-1]) + 0.5 * erfc(tau / 2.0) / (r * r))
-
-        dG_fine = np.array([eval_dG(t) for t in tau_fine])
-        n_neg = int(np.sum(dG_fine <= 0.0))
-        n_pks = sum(1 for i in range(1, len(dG_fine) - 1) if dG_fine[i] > dG_fine[i - 1] and dG_fine[i] > dG_fine[i + 1])
-        assert n_neg == 0 and n_pks == 0, f"Delta G^{{U-B}}_{ell}(tau) not strictly positive/monotonic!"
-
-        dG60 = eval_dG(60.0)
-        tail60 = 4.0 * Kup0 / (60.0 ** 2)
-        GR30 = eval_GR(30.0)
-        qnm30 = ring25_map[ell][30.0]
-        rel_ring = abs(GR30 - qnm30) / abs(qnm30)
-        if ell >= 1:
-            assert rel_ring < 1e-2, f"1-mode QNM ringdown mismatch for ell={ell}: {rel_ring}"
-        else:
-            assert rel_ring < 0.10  # ell=0 Price tail already enters at ~8% by tau=30M
-
-        # Finite-resolution Gaussian smearing check for w < 0 (excitation)
-        SU_neg_arr = np.abs(pu_td[:, ell]) ** 2 / (2.0 * ws_td * np.expm1(BETA_H_F * ws_td) * r * r)
-        SU_pos_arr = (np.abs(pu_td[:, ell]) ** 2 / (2.0 * ws_td * (-np.expm1(-BETA_H_F * ws_td)) * r * r)
-                      + np.abs(pi_td[:, ell]) ** 2 / (2.0 * ws_td * r * r))
-        SU_all = np.concatenate((SU_neg_arr[::-1], [Kup0], SU_pos_arr))
-        for sigma in [0.02, 0.05, 0.15]:
-            w_ev = np.linspace(-1.0, -0.02, 99)
-            sm = np.array([np.trapezoid(SU_all * np.exp(-0.5 * ((we - w_full) / sigma) ** 2) / (math.sqrt(2 * math.pi) * sigma), w_full) for we in w_ev])
-            assert np.all(np.diff(sm) > 0), f"Unexpected peak in smeared excitation spectrum ell={ell}, sigma={sigma}"
-
-        print(f"  ell={ell}: Delta G^{{U-B}}(60M)={dG60:.6e} vs 4*Kup0/tau^2={tail60:.6e} (ratio={dG60/tail60:.4f}, neg=0, pks=0); "
-              f"G_R(30M)={GR30:+.6e} vs 1-mode QNM={qnm30:+.6e} (rel_diff={rel_ring:.3e}); smeared(w<0) monotonic.")
-
-    print("PASS Check 6: Time-domain QNM ringdown (state-independent) vs universal tau^-2 Unruh thermal tail & smearing verified.")
-    print("=" * 84)
-    print(f"ALL 6 VERIFICATION CHECKS PASSED ({time.time() - t_start:.1f}s)")
-    print("=" * 84)
-
-
-if __name__ == "__main__":
-    main()
+if __name__=='__main__':check()

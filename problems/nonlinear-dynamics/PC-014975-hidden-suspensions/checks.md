@@ -1,8 +1,6 @@
-# Reproduction record for PC-14975
+# Reproduction output
 
-These are independent consistency checks of the calculations. The mathematical argument is in proof.md.
-
-Program [verify.py](verify.py), single process, exit status 0. This is an expert-reviewed problem with no official checking program.
+[Protocol and interpretation](README.md) · [Derivation](proof.md)
 
 ```text
 1 1 1
@@ -23,5 +21,3 @@ Program [verify.py](verify.py), single process, exit status 0. This is an expert
 16 2207 135
 2500 positive-axis blend checks
 ```
-
-The growth and layer estimates use hyperbolicity and mixing. No common numerical exponent is assumed for general flows and pointwise negative divergence is not imposed.

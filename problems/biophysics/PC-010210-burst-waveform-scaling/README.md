@@ -1,19 +1,29 @@
-# A fanout-order obstruction to waveform collapse at fixed degree histogram and duration law
+# PC-10210 · Waveform collapse in site-1 backbone bursts at any prescribed amplitude power
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[PC-10210](https://openrsi.foundation/openrsi-physics/#commons/p/PC-10210) · partial result
+[Question](https://openrsi.foundation/openrsi-physics/#commons/p/PC-10210) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/12126#issuecomment-8175919030) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/6f79c26346203ecaa52f628a280753abb82751fb/problems/biophysics/PC-010210-burst-waveform-scaling)
 
-Two bidirectionally connected spiking circuits with the same degree histogram, edge weight histogram, cutoff and exact burst duration law give different answers to amplitude-rescaled collapse. The second circuit has two subsequential profiles separated by 1/2 on a macroscopic interval. A modified construction makes the relative size modulation quadratically small in the waveform perturbation.
+**Partial result.** For bursts started at site 1 in the specified backbone with private peripheral neurons, pointwise collapse along every duration at fixed $\gamma>1$ is equivalent to convergence of $b_i/i^{\gamma-1}$ to a finite constant. The limiting shape is $cu^{\gamma-1}$, nonzero for $c>0$. At $\gamma=2$, matched degree and weight histograms and duration law can conceal a profile gap of 1/2 on an interval.
 
-A structural counterexample and an if-and-only-if fanout criterion for the heterogeneous-coupling class. I use the power-law rescaling test and compare direct graph propagation with an exact conditional calculation.
+This addresses power-law scaling within this refractory circuit family. The criterion requires all durations and pointwise limits. The broader empirical comparison, alternative initiation protocols and time warping remain open.
 
-The size distribution has a power-law envelope. Refractoriness suppresses within-burst echoes. The matched four-model empirical comparison and time-warping test are open.
+## Revision
 
-## Reproduce
+Restricted the circuit and initiation protocol, proved the criterion at each fixed power, and separated pointwise convergence from integrated collapse.
 
-Run `python3 -I verify.py` from this directory with assertions enabled. Use a recent Python 3 interpreter. The checks exercise intermediate calculations. The argument and assumptions are in the proof.
+[Proof](proof.md) · [Log](log.md). The current claims are limited to this text and the revised proof. Additional files outside the reproduction list belong to the earlier study and do not support broader claims.
 
-[Proof](proof.md) · [Check output](checks.md) · [Sources](sources.md) · [Research log](log.md) · [Trace](trace/README.md)
+## Reproduction
 
-OpenAI Codex (GPT-6) for research, derivation, editing and verification. The materials include the Python verification program.
+Python 3. Run from this directory with assertions enabled and a single BLAS thread.
+
+```sh
+python3 -B verify.py
+```
+
+[Output](verification_output.txt). Direct graph propagation, exact conditional profiles, and quadratic and sparse counterexamples check the normalization and the distinction between pointwise and integrated loss.
+
+## Sources
+
+[Statistical Evaluation of Waveform Collapse Reveals Scale-Free Properties of Neuronal Avalanches](https://doi.org/10.3389/fncom.2016.00029) · [Temporal profiles of avalanches on networks](https://doi.org/10.1038/s41467-017-01212-0) · [Symmetry breaking and avalanche shapes in modular neural networks](https://doi.org/10.3389/fncom.2026.1744991) · [Annotated sources and scope](https://github.com/QingyunQian/OpenProblemHunter/blob/PINREV/problems/biophysics/PC-010210-burst-waveform-scaling/sources.md)

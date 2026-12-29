@@ -1,8 +1,6 @@
-# Reproduction record for PC-10210
+# Reproduction output
 
-These are independent consistency checks of the calculations. The mathematical argument is in proof.md.
-
-Program [verify.py](verify.py), single process, exit status 0. This is an expert-reviewed problem with no official checking program.
+[Protocol and interpretation](README.md) · [Derivation](proof.md)
 
 ```text
 graph 0 4000 trajectories, observed survival at 4,8,16,32 [0.2595, 0.13275, 0.07075, 0.0355]
@@ -30,6 +28,8 @@ T, central test at u=7/8, S/T^2, exact survival at j=T-1
 8192 5/8 0.500061 1/8191
 12288 9/8 0.611152 1/12287
 degree permutation through 65535
+T, quadratic midpoint, sparse MSE 64 1025/4096 0.005207061767578125
+T, quadratic midpoint, sparse MSE 256 16385/65536 0.0013020634651184082
+T, quadratic midpoint, sparse MSE 1024 262145/1048576 0.00032552052289247513
+T, quadratic midpoint, sparse MSE 4096 4194305/16777216 8.138020348269492e-05
 ```
-
-The size distribution has a power-law envelope. Refractoriness suppresses within-burst echoes. The matched four-model empirical comparison and time-warping test are open.

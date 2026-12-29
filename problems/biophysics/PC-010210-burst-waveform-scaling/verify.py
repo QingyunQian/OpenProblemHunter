@@ -63,3 +63,10 @@ n=2**16-1
 assert sorted(map(perm,range(1,n+1)))==list(range(1,n+1))
 assert sum(F(1,j*(j+1)) for j in range(1,1024))+F(1,1024)==1
 print('degree permutation through',n)
+
+for T in [64,256,1024,4096]:
+    i=T//2
+    assert F(1+i*i,T*T)==F(1,4)+F(1,T*T)
+    e=sum(F(j*j,T**3) for j in range(1,T) if j&(j-1)==0)
+    assert e<=F(4,3*T)
+    print('T, quadratic midpoint, sparse MSE',T,F(1+i*i,T*T),float(e))

@@ -1,28 +1,12 @@
-# Research Log — PC-004958
+# Revision history
 
-## Objective
-Determine whether the mode-dependent parts of the Hartle–Hawking no-boundary and Vilenkin tunneling perturbative Wheeler–DeWitt (WDW) states agree with the gauge-fixed Bunch–Davies WDW state of Chataignier, Kiefer, and Moniz (`arXiv:2306.14948`) through $\mathcal{O}(\kappa^1)$ ($\kappa = 4\pi G/3$, $\hbar = c = 1$) when placed on the expanding semiclassical branch in the same conformal-time clock and Faddeev–Popov inner product; identify every boundary choice causing a discrepancy and compute its exact effect on relational mode correlators.
+The superseded [original record](https://github.com/QingyunQian/OpenProblemHunter/blob/5f4e7c798ccd5736faef37dca7b9bc6cc4a8871c/problems/PC-004958-wdw-bunch-davies-hh-vilenkin/log.md) and the original session material predate the latest review.
 
-## Chronological Derivation and Verification Record
+The phase test checks branch invisibility and variance degeneracy. The prior nine suites remain auxiliary single-model checks. Their PDE sampling cannot select cap data.
 
-1. **Primary literature inspection (verbatim LaTeX sources):**
-   - Opened `arXiv:2306.14948` (Chataignier, Kiefer, Moniz 2023) and `arXiv:2011.06426` (Chataignier & Krämer 2021): verified exact WDW equation, Laplace–Beltrami factor ordering ($p=1$), $\kappa = 4\pi G/3$, conformal-time clock $\chi = -1/(H_0 a)$, Faddeev–Popov operator $\widehat{|\Delta|^{1/2}} = (1 + \frac{\kappa}{2H_0^2 a^4}\hat{H}_{\mathrm{MS}})a^{-1/2}$, effective Hamiltonian $\hat{H}_{\mathrm{eff}} = \hat{H}_{\mathrm{MS}} - \frac{\kappa}{2H_0^2 a^4}\hat{H}_{\mathrm{MS}}^2 + \frac{9\kappa}{8a^2}$, exact $\mathcal{O}(\kappa^1)$ Bunch–Davies solutions $(\Omega_{\mathbf{q};1}, \Gamma_{\mathbf{q}})$, and the open question in Sec. 5.3.
-   - Opened `arXiv:2610.39965` (Ailiga, Mondal, Narain 2026): verified the covariant Neumann boundary action $S_{\mathrm{bd}}^{\mathrm{NBC}} \propto c\,\mathcal{R}^{3/2-\omega}K^{2\omega}$ ($\omega=-1/2$), near-NB ($c_2=+1$) and near-dS ($c_2=-1$) complex saddles, Bogoliubov factor $f(c)$, tree-level perturbation wave functions, and one-loop UV renormalization at $h_\ell^{(1)}=0$.
-   - Opened `arXiv:1705.00192` (Feldbrugge, Lehners, Turok 2017), `arXiv:1808.02032` (Vilenkin & Yamada 2018), `arXiv:1903.06757` (Di Tucci & Lehners 2019), `arXiv:2111.07835` (Kiefer & Vardanyan 2022), and `arXiv:2303.08802` (Lehners 2023).
 
-2. **Unified $\mathcal{K} \ge 0$ WDW formulation and exact Faddeev–Popov unitarization:**
-   - Derived the exact rescaled closed-$S^3$ ($\mathcal{K} > 0$) and flat ($\mathcal{K}=0$) WDW equation with general factor ordering $p$, proving the exact Sturm–Liouville identity that yields the unitary effective Hamiltonian $\hat{H}_{\mathrm{eff}} = \hat{H}_{\mathrm{MS}} - \frac{\kappa}{2}g(\chi)\hat{H}_{\mathrm{MS}}^2 + \kappa V_{\mathrm{Q}}^{(p)}(\chi)$ with $g(\chi) = [a^2(H_0^2 a^2 - \mathcal{K})]^{-1}$.
-   - Proved **Factor-Ordering Invariance (Theorem 1)**: $p$ affects only the $v$-independent prefactor and quantum potential $V_{\mathrm{Q}}^{(p)}(\chi)$, leaving all mode-dependent observables invariant through $\mathcal{O}(\kappa^1)$.
+## Revision of 29 December 2026
 
-3. **Turning-point analysis and exact closed-form integration in $z = e^{2i\theta}$:**
-   - Discovered and proved the **Universal Turning-Point Zero-Residue / Zero-Monodromy Theorem (Theorem 2)**: because $\frac{\mathrm{d}(\omega_{\mathbf{q}}^2)}{\mathrm{d}\chi}\big|_{\chi_*} = 0$, both $\mathrm{d}(y^4\Gamma)/\mathrm{d}\chi$ and $\mathrm{d}(y^2\Omega_1)/\mathrm{d}\chi$ have identically vanishing residues at $\chi = \chi_*$, guaranteeing zero monodromy across the turning point for arbitrary analytic $\omega^2(a)$ (exact dS, slow-roll scalar/tensor, massive scalar).
-   - Transformed Eqs. (18a)–(18b) to $z = e^{2i\theta}$ (unit disk $|z|<1$ for HH South Pole $z=0$, exterior $|z|>1$ for Vilenkin dominant South Pole $z=-\infty$) and applied Wronskian integration by parts $\frac{1}{y_n^2} = \frac{i}{2n(n^2-1)}\frac{\mathrm{d}}{\mathrm{d}\theta}(\frac{y_n^*}{y_n})$.
-   - Obtained complete closed-form elementary expressions for $U_n^{\mathrm{HH}}(z) = y_n^4\Gamma_n^{\mathrm{HH}}$ and $V_n^{\mathrm{HH}}(z) = y_n^2\Omega_{n;1}^{\mathrm{HH}}$ for all $n \ge 2$, proving exact harmonic-number late-time laws (Theorem 3) and exact $1/n^2$ convergence to the flat Bunch–Davies solution of `arXiv:2306.14948` (Theorem 4).
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/11987#issuecomment-8174146027) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/5f4e7c798ccd5736faef37dca7b9bc6cc4a8871c/problems/PC-004958-wdw-bunch-davies-hh-vilenkin). Theorem 5 uses an explicit extra assumption on the complex shape, separately from the outgoing condition. The new observable test gives a counterexample to modulus-based selection and a converse using two moments.
 
-4. **Vilenkin prescriptions and discovery of the $\mathcal{O}(\kappa^1)$ UV-repeller instability:**
-   - Distinguished V1 (FLT Dirichlet: non-normalizable inverse Gaussian at $\mathcal{O}(\kappa^0)$), V2 (canonical superspace regularity on both $\operatorname{Bi}$ and $\operatorname{Ai}$ under-barrier branches: exact agreement with $\Psi_{\mathrm{HH}}^+$ through $\mathcal{O}(\kappa^1)$ by Theorem 2), and V3 (single-saddle small-throat pure-Gaussian Robin path integral at $a_0 \ll a_*$: agrees at $\mathcal{O}(\kappa^0)$, but diverges as $(a_*/a_0)^{2n}$ in $\delta_n$ and $(a_*/a_0)^{4n-2}$ in $\Gamma_n$ at $\mathcal{O}(\kappa^1)$, contrasting sharply with the HH $(a_0/a_*)^{2n}$ attractor).
-
-5. **Non-perturbative 2D WDW PDE verification:**
-   - Encountered and resolved an initial parasitic-branch overflow when integrating the second-order PDE along an upper-half-plane complex arc (where $\operatorname{Re}\phi'\mathrm{d}a$ reverses sign on the return leg). Switched to direct real-axis integration of the unapproximated 2D WDW PDE in an $M=18$ Hermite–Fock basis straight through the turning point $a = a_* = 1$ (100% stable), followed by exact $\mathcal{O}(\kappa^2)$-accurate outgoing-branch projection and Faddeev–Popov map.
-   - Confirmed exact agreement with our analytic closed-$S^3$ predictions (Richardson-extrapolated errors $1.62\times 10^{-6}$ in $\Omega_1$, $1.01\times 10^{-6}$ in $\Gamma$, and $3.16\times 10^{-7}$ in $\delta_3$), exact factor-ordering invariance across $p \in \{-1, 0, 1, 2, 3\}$, and regular positive-definite under-barrier Vilenkin tunneling upon backward integration.
-   - Verified all 9 independent checks in `verify_all.py` with exit status 0.
+Revised with OpenAI Codex (GPT-6 with GPT-6.3 Astra, xhigh, for collaborative revisions). The prior session material is historical.

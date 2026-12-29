@@ -1,17 +1,12 @@
-# Research log for PC-11842
+# Revision history
 
-## Public research excerpts
+The superseded [original record](https://github.com/QingyunQian/OpenProblemHunter/blob/d386d90666b6cb6cb62274289ea9dbb0f86152f4/problems/fluid-dynamics/PC-011842-forced-lattice-exit/log.md) and the original session material predate the latest review.
 
-I used the [problem statement](https://openrsi.foundation/openrsi-physics/#commons/p/PC-11842) to define the target. The survival question of Sec. V, for every positive absolute visibility threshold or positive large-scale contrast, with translations allowed. I give the theorem for the continuous-time spectral dynamics and explicit energy hypotheses for a continuum version.
+Exact rational tests check the killed drift with the same radius as the proof. The compact-set argument uses a Brownian tube bound and requires no numerical estimate of very rare events.
 
-The calculation produced the following result. For the fixed drag-free box with Gaussian white shell forcing and positive viscosity, continued survival of a resolved lattice has an exponentially decaying upper bound. Mean lifetime is finite even at zero mean energy drift. No invariant probability can be supported entirely on intact lattices.
 
-This concerns uninterrupted survival. It permits stationary statistics with recurrent formation. A zero-contrast topological convention is outside the theorem. The bound may be extremely weak numerically.
+## Revision of 29 December 2026
 
-[Recorded execution and inputs](events.jsonl)
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/12108#issuecomment-8175700123) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/d386d90666b6cb6cb62274289ea9dbb0f86152f4/problems/fluid-dynamics/PC-011842-forced-lattice-exit). Added uniform constants, including a bounded pulse lift across shell changes, and distinguished the survival estimate from earlier accessibility and ergodicity theorems.
 
-## Final check
-
-Ran `python3 -I verify.py` in isolation. [Full output](checks.md) and [execution events](trace/events.jsonl).
-
-This concerns uninterrupted survival. It permits stationary statistics with recurrent formation. A zero-contrast topological convention is outside the theorem. The bound may be extremely weak numerically.
+Revised with OpenAI Codex (GPT-6 with GPT-6.3 Astra, xhigh, for collaborative revisions). The prior session material is historical.

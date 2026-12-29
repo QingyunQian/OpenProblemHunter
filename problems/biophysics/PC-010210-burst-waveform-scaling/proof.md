@@ -1,6 +1,8 @@
-# A fanout-order obstruction to waveform collapse at fixed degree histogram and duration law
+# PC-10210 · Waveform collapse in site-1 backbone bursts at any prescribed amplitude power
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+
+[Question](https://openrsi.foundation/openrsi-physics/#commons/p/PC-10210) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/12126#issuecomment-8175919030) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/6f79c26346203ecaa52f628a280753abb82751fb/problems/biophysics/PC-010210-burst-waveform-scaling)
 
 ## What a degree-based test misses
 
@@ -35,8 +37,29 @@ Take $L$ growing faster than both durations. The gap $1/2$ persists on an interv
 
 One can make the size modulation arbitrarily small without restoring collapse. Reverse the first $\lfloor\epsilon a\rfloor$ entries of each block instead, leaving the rest fixed. A prefix differs by at most $(\epsilon a)^2/4$ in total since reversing $k$ entries raises the sum of the first $l$ by $l(k-l)$. For $0<\epsilon<1/4$, choose $u=(1+\epsilon/4)/(1+\epsilon/2)$ and compare durations $\lfloor(1+\epsilon/2)a\rfloor$ and $3a/2$. In the first the sampled entry lies inside the reversed prefix and in the second outside. The asymptotic difference is $(\epsilon/2)/(1+\epsilon/2)$, also persisting on a neighbourhood. Thus shrinking relative size oscillation to order $\epsilon^2$ still leaves order-$\epsilon$ waveform variation.
 
-## A criterion and controls
+## Which powers can collapse?
 
-In this circuit family, on scaling ranges away from the last site, $b_i/i\to c$ suffices for collapse to $cu$. It is also necessary for pointwise collapse along every duration with a limit at $u=1/2$, since setting $T=2i$ samples every $b_i$. This makes the ordering condition testable without learning an arbitrary curve. The verifier propagates actual spike sets on the two finite graphs, then independently checks the formula and histograms. Its larger-$T$ rows use the exact conditional recursion.
+Take the same backbone, two-bin exclusion, transmission law and initiation at site 1. Use prefixes of one infinite positive-integer fanout sequence, allowing an exceptional final site beyond the durations tested. For a **prescribed** $\gamma>1$ the following are equivalent.
 
-The example chooses the power-law propagation probabilities and a specific initiation and recovery protocol. It is a counterexample within heterogeneous spiking circuits to automatic collapse under the power-law rescaling option. It does not decide collapse for each of the four empirical model implementations, or test registration by time warping. In particular it does not assign this fanout mechanism to published neural recordings.
+1. $A_T(\lfloor uT\rfloor)/T^{\gamma-1}$ has a finite limit for every fixed $0<u<1$, along all integer durations with $L>T$.
+2. That limit exists and is finite at $u=1/2$.
+3. $b_i/i^{\gamma-1}\to c$ for some finite $c\ge0$.
+
+Indeed (1) implies (2). At $T=2i$ the midpoint value is $(1+b_i)/(2i)^{\gamma-1}$ for $i\ge2$, giving (3) with $c=2^{\gamma-1}$ times its limit. Conversely, set $i=\lfloor uT\rfloor$. The normalized activity is
+
+$$
+T^{1-\gamma}+\frac{b_i}{i^{\gamma-1}}\left(\frac iT\right)^{\gamma-1}
+\longrightarrow c u^{\gamma-1}.
+$$
+
+Convergence is uniform on compact interior intervals. Nondegenerate collapse requires $c>0$, determining a unique power and giving $S/T^\gamma\to c/\gamma$ by summation. At $\gamma=1$ the extra unit persists, so the corresponding finite-limit condition is eventual constancy of the integer sequence. For $\gamma<1$ the normalized backbone alone diverges. Thus $b_i=i^2$ is an example at $\gamma=3$ with shape $u^2$. The linear criterion applies only at $\gamma=2$.
+
+An averaged error test is weaker. At $\gamma=2$, double $b_i=i$ only on powers of two. The midpoint fails to converge but the change to the integrated squared profile difference from the ordered circuit is bounded by $\sum_{2^k<T}4^k/T^3\le 4/(3T)$. This separates failure of pointwise convergence from the nonvanishing integrated discrepancy in the dyadic reversal.
+
+These are structural tests in the specified family. Refractoriness precludes echoes within a burst. The trials do not address waveform registration by time warping or decide the behaviour of the four empirical model implementations.
+
+## Scope of the conclusion
+
+This addresses power-law scaling within this refractory circuit family. The criterion requires all durations and pointwise limits. The broader empirical comparison, alternative initiation protocols and time warping remain open.
+
+[Sources and reproduction](README.md)

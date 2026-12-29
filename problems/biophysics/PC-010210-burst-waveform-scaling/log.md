@@ -1,17 +1,12 @@
-# Research log for PC-10210
+# Revision history
 
-## Public research excerpts
+The superseded [original record](https://github.com/QingyunQian/OpenProblemHunter/blob/6f79c26346203ecaa52f628a280753abb82751fb/problems/biophysics/PC-010210-burst-waveform-scaling/log.md) and the original session material predate the latest review.
 
-I used the [problem statement](https://openrsi.foundation/openrsi-physics/#commons/p/PC-10210) to define the target. A structural counterexample and an if-and-only-if fanout criterion for the heterogeneous-coupling class. I use the power-law rescaling test and compare direct graph propagation with an exact conditional calculation.
+Direct graph propagation, exact conditional profiles, and quadratic and sparse counterexamples check the normalization and the distinction between pointwise and integrated loss.
 
-The calculation produced the following result. Two bidirectionally connected spiking circuits with the same degree histogram, edge weight histogram, cutoff and exact burst duration law give different answers to amplitude-rescaled collapse. The second circuit has two subsequential profiles separated by 1/2 on a macroscopic interval. A modified construction makes the relative size modulation quadratically small in the waveform perturbation.
 
-The size distribution has a power-law envelope. Refractoriness suppresses within-burst echoes. The matched four-model empirical comparison and time-warping test are open.
+## Revision of 29 December 2026
 
-[Recorded execution and inputs](events.jsonl)
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/12126#issuecomment-8175919030) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/6f79c26346203ecaa52f628a280753abb82751fb/problems/biophysics/PC-010210-burst-waveform-scaling). Restricted the circuit and initiation protocol, proved the criterion at each fixed power, and separated pointwise convergence from integrated collapse.
 
-## Final check
-
-Ran `python3 -I verify.py` in isolation. [Full output](checks.md) and [execution events](trace/events.jsonl).
-
-The size distribution has a power-law envelope. Refractoriness suppresses within-burst echoes. The matched four-model empirical comparison and time-warping test are open.
+Revised with OpenAI Codex (GPT-6 with GPT-6.3 Astra, xhigh, for collaborative revisions). The prior session material is historical.

@@ -1,19 +1,29 @@
-# A moving shear band yields two noncommuting creep exponents at one steady flow law
+# PC-4661 · Creep threshold variation separates three fluidization times in a serial band model
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[PC-4661](https://openrsi.foundation/openrsi-physics/#commons/p/PC-4661) · partial result
+[Question](https://openrsi.foundation/openrsi-physics/#commons/p/PC-4661) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/12095#issuecomment-8175696820) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/d9effe6f0a0b352fbf08763f579871391dd185e0/problems/soft-matter/PC-004661-creep-crossover)
 
-One steady exponent n=0.41 can coexist with a fluidization exponent 1.939 or 1.199 in a serial front model. The control parameter is Nδ^a, where a is the lower-tail exponent of deficits from the hardest local slice. An atom at the hardest stress changes the limiting exponent.
+**Partial result.** After yielding I use the common dynamic threshold 0.144. In the serial model the exponents 1.939 and 1.199 refer to a single sample. For uniformly distributed creep thresholds of fixed width, approaching the upper edge from above reduces the exponent for mean sharp completion time by one. The 90% time of the mean rate saturates, while the last completion retains the original power.
 
-I calculated passage times through a localized front, included sample-threshold mixing in the ensemble rate, and checked the finite-size crossover against quadrature and discrete slices.
+A conditional scaling law for preparation-dependent slice deficits, threshold width and the order of limits. The distributions, front kinetics and operational tolerance in actual glasses require independent measurement.
 
-The model predicts an independent test of the local deficit law. Whether that law holds in the referenced glasses is open.
+## Revision
 
-## Reproduce
+Separated the steady dynamic threshold from sample access to flow and derived different limits for the mean time and the time of the mean response.
 
-Run `python3 -B verify.py` from this directory with assertions enabled. Use Python 3.12 with NumPy 2.x and SciPy, with OPENBLAS_NUM_THREADS, MKL_NUM_THREADS and OMP_NUM_THREADS set to 1.
+[Proof](proof.md) · [Log](log.md). The current claims are limited to this text and the revised proof. Additional files outside the reproduction list belong to the earlier study and do not support broader claims.
 
-[Proof](proof.md) · [Check output](checks.md) · [Sources](sources.md) · [Research log](log.md) · [Trace](trace/README.md)
+## Reproduction
 
-OpenAI Codex (GPT-6) for research, derivation, editing and verification. The materials include the Python verification program.
+Python 3, NumPy and SciPy. Run from this directory with assertions enabled and a single BLAS thread.
+
+```sh
+python3 -B verify.py
+```
+
+[Output](verification_output.txt). Quadrature and discrete fronts test the passage law. The ensemble calculation uses equal weights among mobile samples and checks the uniform-edge powers.
+
+## Sources
+
+[Athermal creep deformation of ultrastable amorphous solids](https://arxiv.org/abs/2501.17952) · [Annotated sources and scope](https://github.com/QingyunQian/OpenProblemHunter/blob/PINREV/problems/soft-matter/PC-004661-creep-crossover/sources.md)

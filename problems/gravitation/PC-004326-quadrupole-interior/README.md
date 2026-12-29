@@ -1,19 +1,32 @@
-# A stratified elastic sequence with exact Zipoy–Voorhees matching
+# PC-4326 · Inverse design of matched quadrupolar interiors and scale degeneracy
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[PC-4326](https://openrsi.foundation/openrsi-physics/#commons/p/PC-4326) · full solution
+[Question](https://openrsi.foundation/openrsi-physics/#commons/p/PC-4326) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/11985#issuecomment-8174144927) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/5314aef691aca07d5ed2d6de6804a7ddbc0965aa/problems/gravitation/PC-004326-quadrupole-interior)
 
-I construct an axisymmetric prestressed material with a specified stored energy and central-density sequence. It has a regular interior, an exact free-traction surface, and a Zipoy–Voorhees exterior with continuous fundamental forms. The quadrupole is nonzero for small nonzero deformation.
+**Partial result.** A deformed Tolman IV collar matches the Zipoy–Voorhees exterior with zero traction, for an explicitly engineered local stored energy. A scale deformation keeps the matching and dominant-energy control but allows arbitrarily large mass as the density increases.
 
-The explicit matched collar retains all angular terms. I give the area radius, uniform dominant-energy control on the shell, and limiting mass and compactness for the sequence. The construction works beyond first order.
+The increment over earlier matched interiors is the combination of a spherical core, uniform shell control, an off-reference material extension and the explicit degeneracy analysis. Each composition uses a different material. The quadrupole and surface are inputs. Finding a forward solution and mass or compactness limits for one physical equation of state remains open.
 
-This is inverse material design. Composition varies along the sequence. No stability or universal bound for other matter is asserted.
+## Revision
 
-## Reproduce
+I withdraw the full-solution and equation-of-state limit interpretations. The comparison with earlier gamma-metric interiors and a continuum of rescaled examples explain what this inverse design can determine.
 
-Run `python3 -I verify.py` from this directory with assertions enabled. Use a recent Python 3 interpreter. The checks exercise intermediate calculations. The argument and assumptions are in the proof.
+[Proof](proof.md) · [Log](log.md). The current claims are limited to this text and the revised proof. Additional files outside the reproduction list belong to the earlier study and do not support broader claims.
 
-[Proof](proof.md) · [Check output](checks.md) · [Sources](sources.md) · [Research log](log.md) · [Trace](trace/README.md)
+## Reproduction
 
-OpenAI Codex (GPT-6) for research, derivation, editing and verification. The materials include the Python verification program.
+Python 3. Run from this directory with assertions enabled and a single BLAS thread.
+
+```sh
+python3 -B verify.py
+python3 -B scaling.py
+```
+
+[Output](verification_output.txt). Finite differences check the metric and surface. The scale test compares two sequences. Uniformity and divergence follow analytically.
+
+## Sources
+
+[Interior q-metric problem](https://arxiv.org/pdf/1902.03485) · [Quadrupolar fields and the q-metric](https://arxiv.org/abs/1310.5339) · [Connecting the exterior field with the energy–momentum tensor](https://link.springer.com/article/10.1140/epjc/s10052-020-7970-2) · [Anisotropic solutions by gravitational decoupling](https://link.springer.com/article/10.1140/epjc/s10052-018-5606-6) · [Annotated sources and scope](https://github.com/QingyunQian/OpenProblemHunter/blob/PINREV/problems/gravitation/PC-004326-quadrupole-interior/sources.md)
+
+[Hernández-Pastora and Herrera, Sec. III.C](https://arxiv.org/abs/1607.02315) constructs matched anisotropic sources of the gamma metric.

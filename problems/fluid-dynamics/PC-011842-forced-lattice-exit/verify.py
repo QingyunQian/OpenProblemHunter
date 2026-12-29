@@ -3,7 +3,7 @@ generic constants, not estimated physical rates."""
 from fractions import Fraction as F
 for q in [F(1,2),F(1,32),F(1,100)]:
     for b in [F(1,10),F(1),F(17,3)]:
-        R=4*(1+b)/(1-q)
+        R=8*(1+b)
         for p in [F(1,2),F(1,10),F(1,10**9)]:
             a=p/(2*(1+b))
             gap=(1-q)*R-b

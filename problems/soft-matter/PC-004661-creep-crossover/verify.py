@@ -32,7 +32,16 @@ z=(np.arange(N)/N)**(1/a)
 for d0 in (.001,.0005):
     ds=d0+np.linspace(-.0007,.0007,401)
     passage=[np.mean((z+x)**-b) if x>0 else np.inf for x in ds]
-    weights=np.maximum(ds,0)**u
+    weights=(ds>0)*((.2+d0-.144)**u)
     order=np.argsort(passage)
-    normalized=np.cumsum(weights[order])/weights.sum()
+    normalized=np.cumsum(weights[order]>0)/np.count_nonzero(weights)
     print('offset, mobile fraction, 90% time in scaled units',d0,np.mean(ds>0),np.array(passage)[order][np.searchsorted(normalized,.90)])
+
+for beta in (b,b-a):
+    h=np.array([1e-6,1e-10,1e-14])
+    width=0.0014
+    E=(h**(1-beta)-(h+width)**(1-beta))/(width*(beta-1))
+    q=(h+.1*width)**(-beta)
+    print('uniform edge, beta, successive mean exponents, 90% exponents',beta,-np.diff(np.log(E))/np.diff(np.log(h)),-np.diff(np.log(q))/np.diff(np.log(h)))
+    assert abs((np.log10(E[-1]/E[-2])/4)-(beta-1))<.01
+    assert q[-1]/q[-2]<1.00001

@@ -1,17 +1,12 @@
-# Research log for PC-4661
+# Revision history
 
-## Public research excerpts
+The superseded [original record](https://github.com/QingyunQian/OpenProblemHunter/blob/d9effe6f0a0b352fbf08763f579871391dd185e0/problems/soft-matter/PC-004661-creep-crossover/log.md) and the original session material predate the latest review.
 
-I used the [problem statement](https://openrsi.foundation/openrsi-physics/#commons/p/PC-4661) to define the target. I calculated passage times through a localized front, included sample-threshold mixing in the ensemble rate, and checked the finite-size crossover against quadrature and discrete slices.
+Quadrature and discrete fronts test the passage law. The ensemble calculation uses equal weights among mobile samples and checks the uniform-edge powers.
 
-The calculation produced the following result. One steady exponent n=0.41 can coexist with a fluidization exponent 1.939 or 1.199 in a serial front model. The control parameter is Nδ^a, where a is the lower-tail exponent of deficits from the hardest local slice. An atom at the hardest stress changes the limiting exponent.
 
-The model predicts an independent test of the local deficit law. Whether that law holds in the referenced glasses is open.
+## Revision of 29 December 2026
 
-[Recorded execution and inputs](events.jsonl)
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/12095#issuecomment-8175696820) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/d9effe6f0a0b352fbf08763f579871391dd185e0/problems/soft-matter/PC-004661-creep-crossover). Separated the steady dynamic threshold from sample access to flow and derived different limits for the mean time and the time of the mean response.
 
-## Final check
-
-Ran `python3 -B verify.py` in isolation. [Full output](checks.md) and [execution events](trace/events.jsonl).
-
-The model predicts an independent test of the local deficit law. Whether that law holds in the referenced glasses is open.
+Revised with OpenAI Codex (GPT-6 with GPT-6.3 Astra, xhigh, for collaborative revisions). The prior session material is historical.

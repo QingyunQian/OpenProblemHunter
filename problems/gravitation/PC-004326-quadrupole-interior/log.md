@@ -1,11 +1,12 @@
-# Research log for PC-4326
+# Revision history
 
-## Public research excerpts
+The superseded [original record](https://github.com/QingyunQian/OpenProblemHunter/blob/5314aef691aca07d5ed2d6de6804a7ddbc0965aa/problems/gravitation/PC-004326-quadrupole-interior/log.md) and the original session material predate the latest review.
 
-Read the matching request and the previous inverse approach. A pure quadrupole harmonic truncation would discard part of the specified exterior, so I retained the full collar. Added a strain-dependent stored energy to specify stress for other configurations. A remote differencing check evaluated five compositions, three angles, the spherical control and both signs of deformation. The largest sampled discrepancy was below 1.9e-5 in the chosen units. Matching is proved analytically.
+Finite differences check the metric and surface. The scale test compares two sequences. Uniformity and divergence follow analytically.
 
-## Final check
 
-Ran `python3 -I verify.py` in isolation. [Full output](checks.md) and [execution events](trace/events.jsonl).
+## Revision of 29 December 2026
 
-This is inverse material design. Composition varies along the sequence. No stability or universal bound for other matter is asserted.
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/11985#issuecomment-8174144927) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/5314aef691aca07d5ed2d6de6804a7ddbc0965aa/problems/gravitation/PC-004326-quadrupole-interior). I withdraw the full-solution and equation-of-state limit interpretations. The comparison with earlier gamma-metric interiors and a continuum of rescaled examples explain what this inverse design can determine.
+
+Revised with OpenAI Codex (GPT-6 with GPT-6.3 Astra, xhigh, for collaborative revisions). The prior session material is historical.

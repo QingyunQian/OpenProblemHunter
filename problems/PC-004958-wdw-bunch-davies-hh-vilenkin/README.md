@@ -1,16 +1,30 @@
-# Relation between the perturbative Bunch–Davies Wheeler–DeWitt state and the Hartle–Hawking and Vilenkin wave functions
+# PC-4958 · Conditional cap selection and a two-moment test of tunneling versus no-boundary states
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[PC-4958](https://openrsi.foundation/openrsi-physics/#commons/p/PC-4958) · full solution
+[Question](https://openrsi.foundation/openrsi-physics/#commons/p/PC-4958) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/11987#issuecomment-8174146027) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/5f4e7c798ccd5736faef37dca7b9bc6cc4a8871c/problems/PC-004958-wdw-bunch-davies-hh-vilenkin)
 
-In a unified Wheeler–DeWitt (WDW) inflationary model with spatial curvature $\mathcal{K} \ge 0$ and linear gauge-invariant scalar and tensor perturbations, placed on the expanding semiclassical branch in the conformal-time background clock $\chi(a)$ and Faddeev–Popov inner product of Chataignier, Kiefer, and Moniz (`arXiv:2306.14948`), we prove that:
+**Partial result.** At the same leading Gaussian and with common analytic continuation in the de Sitter single-mode hierarchy, the outgoing and expanding no-boundary coefficients coincide through first order if the complex quartic and quadratic corrections remain finite at the subdominant cap. Bounded branch modulus alone allows imaginary constants that alter finite-clock correlators. On every open expanding-clock interval the variance determines one complex combination, and the fourth cumulant fixes the remaining ambiguity.
 
-1. **Exact agreement in the controlled flat-slicing quasi-de Sitter limit ($\mathcal{K} \to 0^+$, $n = k/\sqrt{\mathcal{K}} \to \infty$):** Both the Hartle–Hawking no-boundary state (projected onto the expanding branch) and the canonical superspace-regular Vilenkin tunneling state have *identical* mode-dependent parts through $\mathcal{O}(\kappa^1)$ ($\kappa = 4\pi G/3$, $\hbar = c = 1$), independent of gravitational factor ordering $p$, and converge identically to the gauge-fixed Bunch–Davies WDW solution—including the exact late-time relational power-spectrum correction $\delta_k^{\mathrm{BD}}(\chi) = (H_0^2/k^3)[4 - 2\gamma_E - 2\ln(-2k\chi)]$. This equality rests on a **Universal Turning-Point Zero-Residue / Zero-Monodromy Theorem** proved for arbitrary analytic $\omega_{\mathbf{q}}^2(a)$ (exact de Sitter, slow-roll scalar/tensor, and massive fields).
-2. **Exact finite-$S^3$ closed-form solution and boundary-choice discrepancies:** For every integer harmonic $n \ge 2$ on closed $S^3$, we derive exact closed-form elementary expressions for $\Gamma_n^{\mathrm{HH}}(z)$ and $\Omega_{n;1}^{\mathrm{HH}}(z)$ in $z = e^{2i\theta}$ and prove the exact late-time harmonic-number power-spectrum law $\delta_n^{\mathrm{S}^3}(\theta) \simeq \frac{H_0^2}{\mathcal{K}^{3/2}n(n^2-1)}\bigl[4 - 2H_n + \frac{n^2+2n-1}{n(n^2-1)} - 2\ln(2|\theta|)\bigr]$, whose $\mathcal{K}/k^2$ expansion is purely even in $1/n$ and yields $\Delta(k^3\delta_n) = \frac{H_0^2}{n^2}(\frac{37}{6} - 2\gamma_E - 2\ln(-2k\chi)) + \mathcal{O}(n^{-4})$. We further isolate and quantify every boundary-choice discrepancy that persists: (D1) naive Lorentzian Dirichlet Vilenkin tunneling (non-normalizable inverse Gaussian already at $\mathcal{O}(\kappa^0)$), (D2) single-saddle small-throat pure-Gaussian Robin tunneling at $a_0 \ll a_*$ (agrees at $\mathcal{O}(\kappa^0)$ as $a_0\to 0$, but acts as a **UV repeller at $\mathcal{O}(\kappa^1)$** with runaway relational two-point shift $\Delta\delta_n^{\mathrm{Vil}} \simeq \frac{(-1)^{n+1}3\cdot 4^n}{2n(n+1)}(a_*/a_0)^{2n}H_0^2/\mathcal{K}^{3/2}$ and four-point shift $\propto (a_*/a_0)^{4n-2}$, in sharp contrast to the Hartle–Hawking $(a_0/a_*)^{2n}$ UV attractor), and (D3) covariant finite-$c$ boundary actions (`arXiv:2610.39965`), where near-NB converges to Bunch–Davies as $c \to 0^+$ while near-dS diverges as $(cH_0^2)^{-1/2}$ for odd $n$.
+Conditional comparison in the reduced Wheeler–DeWitt equation, with the fixed-clock flat limit for the selected coefficients. This leaves selection by a full tunneling path integral, coupled perturbations and uniform endpoint control unresolved.
 
-## Reproduce
+## Revision
 
-Run `python3 verify_all.py` from this directory (requires Python 3, `numpy`, `scipy`). All 9 independent verification modules—including exact arbitrary-precision rational proofs for $n = 2,\dots,20$ and a non-perturbative real-axis 2D WDW PDE solver integrated straight through the turning point $a = a_*$—exit with status `0` and reproduce `verification_output.txt`.
+Theorem 5 uses an explicit extra assumption on the complex shape, separately from the outgoing condition. The new observable test gives a counterexample to modulus-based selection and a converse using two moments.
 
-[Proof](proof.md) · [Verification script](verify_all.py) · [Verification output](verification_output.txt) · [Research log](log.md) · [Trace](trace/session_trajectory_redacted.jsonl)
+[Proof](proof.md) · [Log](log.md). The current claims are limited to this text and the revised proof. Additional files outside the reproduction list belong to the earlier study and do not support broader claims.
+
+## Reproduction
+
+Python 3, NumPy and SciPy. Run from this directory with assertions enabled and a single BLAS thread.
+
+```sh
+python3 -B phase.py
+python3 -B verify_all.py
+```
+
+[Output](verification_output.txt). The phase test checks branch invisibility and variance degeneracy. The prior nine suites remain auxiliary single-model checks. Their PDE sampling cannot select cap data.
+
+## Sources
+
+[Chataignier, Kiefer and Moniz, Sec. 4.7](https://arxiv.org/abs/2306.14948) and [Chataignier and Krämer](https://arxiv.org/abs/2011.06426) for the single-mode hierarchy and flat solution. [Vilenkin and Yamada, Sec. 2](https://arxiv.org/abs/1808.02032) for the Gaussian boundary problem. Complex coefficient regularity below is an additional hypothesis.

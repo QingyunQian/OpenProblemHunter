@@ -1,12 +1,18 @@
-# A stratified elastic sequence with exact Zipoy–Voorhees matching
+# PC-4326 · Inverse design of matched quadrupolar interiors and scale degeneracy
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-I give an inverse material construction. A single stored-energy function, including its off-equilibrium dependence on strain, is specified for an interval of compositions. The matter law deliberately supports the sequence. There is no claim about nuclear microphysics or dynamical stability. Use $G=c=1$, signature $-+++$ and Zipoy–Voorhees exponent $1+q$. Linearization is in $q$ with the full angular content of the exterior retained.
+[Question](https://openrsi.foundation/openrsi-physics/#commons/p/PC-4326) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/11985#issuecomment-8174144927) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/5314aef691aca07d5ed2d6de6804a7ddbc0965aa/problems/gravitation/PC-004326-quadrupole-interior)
+
+## What is constructed
+
+Hernández-Pastora and Herrera [Sec. III.C](https://arxiv.org/abs/1607.02315) already give anisotropic interiors matched to this exterior. Existence of matched anisotropic stress alone is therefore prior work. Here a smooth cutoff localizes the deformation outside an exactly spherical Tolman IV core. The junction is exact in the deformation, admits a uniform dominant-energy neighborhood as the core density increases at fixed scale, and an explicit local stored energy extends the required stresses off the reference configuration. Below we show directly why neither mass nor compactness predictions follow from that inverse procedure.
+
+Use $G=c=1$, signature $-+++$ and Zipoy–Voorhees exponent $1+q$. Geometry, surface label and deformation are design inputs. Each choice of $s$ specifies a different material table. No forward free-boundary claim, hyperbolicity or stability claim is made.
 
 ## Constitutive data
 
-Fix a length $C$, a small material parameter $q$ and a positive dimensionless modulus $\kappa$. Each body has a spatially constant advected composition $1/20\le s<1/3$, selected below by the central density. Use labels $X=(z,\theta,\varphi)$ on the unit ball, with smooth Cartesian charts on the axis and at the center. The surface label is $z=1$. The metric and the physical embedding of the body are unknown.
+For each chosen composition separately fix a length $C$, a small material parameter $q$ and a positive dimensionless modulus $\kappa$. Each body has a spatially constant advected composition $1/20\le s<1/3$, selected below by the central density. Use labels $X=(z,\theta,\varphi)$ on the unit ball, with smooth Cartesian charts on the axis and at the center. The surface label is $z=1$. The metric and the physical embedding of the body are unknown.
 
 The following are fixed tables of the labels and composition. Set
 $$
@@ -70,4 +76,21 @@ $$
 $$
  k(s)=-\tfrac12[\log F+2(\operatorname{atanh}(u)/u-1)].
 $$
-For sufficiently small fixed $|q|$ both mass and compactness $s[1+q(1-k(s))+O(q^2)]$ increase with $\rho_c$, by uniform smoothness up to the shell endpoint. As $\rho_c\to\infty$ their suprema along this sequence are $(1+q)C/(3\sqrt3)$ and $[1+q(1-k(1/3))]/3+O(q^2)$ respectively, with $k(1/3)=1-\tfrac12\log 3$. The central endpoint itself is singular and excluded. These limits depend on the constitutive family.
+For sufficiently small fixed $|q|$ both mass and compactness $s[1+q(1-k(s))+O(q^2)]$ increase with $\rho_c$, by uniform smoothness up to the shell endpoint. As $\rho_c\to\infty$ their suprema along this sequence are $(1+q)C/(3\sqrt3)$ and $[1+q(1-k(1/3))]/3+O(q^2)$ respectively, with $k(1/3)=1-\tfrac12\log 3$. The central endpoint itself is singular and excluded. These limits hold along this choice of tables at fixed scale.
+
+
+## Scale and deformation degeneracy
+
+Write $x=1-3s$ and replace $C$ separately for each body by $C_0 x^{-b}$, $0\le b<1/2$. The dimensionless metric entries in scaled coordinates, the junction conditions and the dominant energy inequalities are unchanged because the stresses all scale as $C^{-2}$. But
+$$
+ 8\pi C_0^2 \rho_c=3x^{2b-1}(1+x),\quad
+ M/C_0=(1+q)s^{3/2}x^{-b}.
+$$
+The density increases without bound near $x=0$, since its derivative in $x$ has sign $2b-1+2bx$. For $b=1/4$ it is strictly monotone on the entire stated interval. For any $b>0$ the mass diverges at the endpoint. Moreover $M/R_A$ is independent of $C$, yet varies at fixed $s$ through the freely chosen $q$. At the upper endpoint its derivative at $q=0$ is $\log(3)/6$. Even fixing $C,s$ and hence $\rho_c$ allows inequivalent exterior quadrupoles of either sign. This is a concrete failure of identifiability for this inverse prescription. To predict such limits one still needs a fixed material and a forward equilibrium sequence.
+
+
+## Scope of the conclusion
+
+The increment over earlier matched interiors is the combination of a spherical core, uniform shell control, an off-reference material extension and the explicit degeneracy analysis. Each composition uses a different material. The quadrupole and surface are inputs. Finding a forward solution and mass or compactness limits for one physical equation of state remains open.
+
+[Sources and reproduction](README.md)

@@ -1,17 +1,12 @@
-# Research log for PC-14975
+# Revision history
 
-## Public research excerpts
+The superseded [original record](https://github.com/QingyunQian/OpenProblemHunter/blob/f8a6948757a4b1edeb32ffd04b964c47fb54f562/problems/nonlinear-dynamics/PC-014975-hidden-suspensions/log.md) and the original session material predate the latest review.
 
-I used the [problem statement](https://openrsi.foundation/openrsi-physics/#commons/p/PC-14975) to define the target. This answers the structural separation question under the given basin definition, and gives a filling law with explicit dynamical hypotheses. The examples are smooth three-dimensional flows with bounded absorbing sets.
+Exhaustive symbolic cycle counts illustrate the conventions on a different system. Exact inequalities check the saddle interpolation. The smooth construction and the observation bound are analytic.
 
-The calculation produced the following result. A hidden attractor and a self-excited one can agree on an entire neighbourhood of the same suspended chaotic set. This preserves every embedded orbit, period, multiplier and matched section. In a mixing hyperbolic return class I derive exponential primitive-orbit growth, maximal-entropy filling and exponentially thin past cylinders.
 
-The growth and layer estimates use hyperbolicity and mixing. No common numerical exponent is assumed for general flows and pointwise negative divergence is not imposed.
+## Revision of 29 December 2026
 
-[Recorded execution and inputs](events.jsonl)
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/12110#issuecomment-8175701166) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/f8a6948757a4b1edeb32ffd04b964c47fb54f562/problems/nonlinear-dynamics/PC-014975-hidden-suspensions). Restricted the claim to the matched-pair obstruction, credited the classical dynamical results and specified the observations that cannot distinguish the two realizations.
 
-## Final check
-
-Ran `python3 -I verify.py` in isolation. [Full output](checks.md) and [execution events](trace/events.jsonl).
-
-The growth and layer estimates use hyperbolicity and mixing. No common numerical exponent is assumed for general flows and pointwise negative divergence is not imposed.
+Revised with OpenAI Codex (GPT-6 with GPT-6.3 Astra, xhigh, for collaborative revisions). The prior session material is historical.
