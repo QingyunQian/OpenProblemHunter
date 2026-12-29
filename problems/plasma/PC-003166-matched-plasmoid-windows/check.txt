@@ -1,0 +1,40 @@
+p lower upper, lambda lower upper per Mm, logL(power)-logL(exp) outer bounds
+rounding on 0
+AIA 0.0 0.11032 0.03756 0.03756 -0.1351 -0.09264
+KCor 1.27605 2.35403 0.02465 0.02465 -3.03519 6.10673
+C2 0.43674 1.62677 0.00164 0.00164 -0.24997 1.00621
+incorrectly pooled 1.05756 1.09752 0.00733 0.00733 48.14683 57.74886
+conditional, common dimensional parameters 0.38682 1.03351 0.00377 0.00377 -0.97565 5.37463
+conditional, separate parameters -3.42026 7.0203
+matched AIA and KCor 0.38271 0.98666 0.31287 0.31287 -2.88503 2.40145
+rounding on 1
+AIA 0.0 0.11513 0.03661 0.0385 -0.14195 -0.08215
+KCor 1.23878 2.38995 0.02404 0.02526 -3.57532 6.7503
+C2 0.42013 1.63961 0.0016 0.00167 -0.27124 1.0412
+incorrectly pooled 1.05649 1.0984 0.00732 0.00735 47.74213 58.11448
+conditional, common dimensional parameters 0.36889 1.04746 0.00369 0.00385 -1.14487 5.65474
+conditional, separate parameters -3.98851 7.70935
+matched AIA and KCor 0.36466 1.00072 0.30627 0.3195 -3.12306 2.73403
+gap mass, iid probability no points in fixed gaps 0.30177124837714187 9.723554916488093e-13
+AIA iid central-count tail upper bound under any decreasing law 0.032622667611576624
+max center mass and tail for family 0.5447843100325822 0.2571863138576414 2.9581423137508953e-07
+max center mass and tail for family 0.2098088156529561 0.2769531794372341 1.2913776991250065e-06
+FTE window thousand km, N, p, normalized rate, grouped logLR 3.0 15.0 529 1.5151207 0.6849122 -10.7672271
+adversarial score upper, derivative upper beyond p=15 -6.648397865691466 -280.93610428956066
+FTE window thousand km, N, p, normalized rate, grouped logLR 3.5 17.5 492 1.7881627 0.8217974 -9.9507844
+adversarial score upper, derivative upper beyond p=15 -4.049307362672845 -229.95173597096502
+synthetic compatible samples: unconditioned, matched, per-instrument scores
+49.75032 -2.29286 -0.1351 -2.18077 -0.16915
+synthetic compatible samples: unconditioned, matched, per-instrument scores
+55.33751 0.41202 -0.1351 5.36678 1.00621
+ion turnover, escape cutoff, power exponent, exp rate, expected log score difference per event
+0.01 100.0 1.5153816 0.6392525 0.0093966
+0.1 10.0 1.6534829 0.712224 0.0073681
+1.0 10.0 1.2546465 0.5269202 0.0007705
+10.0 10.0 0.5400838 0.2169799 -0.0009772
+0.1 1.0 3.3047448 1.7471953 -0.0059571
+10.0 1.0 2.3312482 1.1215669 -0.0185285
+same latent law, extra exponential rejection
+4.738429 2.9492354 -0.0093938
+exact thinning transform feasible
+retention extrema over quadrature 0.391883005748643 0.9999819616778045
