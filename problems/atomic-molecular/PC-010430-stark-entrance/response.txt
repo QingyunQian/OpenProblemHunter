@@ -1,0 +1,24 @@
+reference charge center (bohr), minimum same-spin orbital gap (hartree) [-8.96353305e-01 -1.52791208e+00  1.84025273e-14] 0.37997691663088207
+R, difference step, point-force ratio 480 0.5 1.0000974302784016
+R, difference step, point-force ratio 480 0.25 1.0000980073527899
+R, difference step, point-force ratio 320 0.5 1.000218624540139
+R, difference step, point-force ratio 320 0.25 1.0002199851442128
+R, difference step, point-force ratio 240 0.5 1.0003876219570884
+R, difference step, point-force ratio 240 0.25 1.0003900806623278
+R, difference step, point-force ratio 160 0.5 1.00086753081996
+R, difference step, point-force ratio 160 0.25 1.000873035081895
+height, effective dipole derivative 0.008 0.7179555159712311
+R, effective charge including spatial variation 480 0.7278481177763751
+R, effective charge including spatial variation 320 0.7328459332711645
+R, effective charge including spatial variation 240 0.737878622203425
+R, effective charge including spatial variation 160 0.748050084098395
+height, probe field, even-in-field charge, transverse polarizability 0.008 2e-05 0.7173712148507275 11.522087058511254
+height, probe field, even-in-field charge, transverse polarizability 0.008 0.0001 0.7166412696993922 11.797475011849226
+height, effective dipole derivative 0.016 0.7168287095238245
+R, effective charge including spatial variation 480 0.7267471104910328
+R, effective charge including spatial variation 320 0.731756784944082
+R, effective charge including spatial variation 240 0.736800972234164
+R, effective charge including spatial variation 160 0.7469941820659187
+height, probe field, even-in-field charge, transverse polarizability 0.016 2e-05 0.7168226100110002 11.341367952976029
+height, probe field, even-in-field charge, transverse polarizability 0.016 0.0001 0.7168123799040319 11.81021321252266
+PASS
