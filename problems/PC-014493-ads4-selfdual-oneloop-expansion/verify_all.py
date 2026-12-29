@@ -27,7 +27,7 @@ Verifies all five theorems and every closed-form identity in proof.md:
          - Exact vanishing of mixed UV pole c1_mix_SDG(x) = 0 (to < 1e-17),
          - Exact on-shell (--) closed form (-853/19200 MS-bar constant + log(2k)),
          - Quantitative proof of failure of the integrated differential double copy:
-           SDYM ratio = 1, SDG ratio = 59/78, external D_{1|2}^2 prediction = 16/25.
+           SDYM ratio = 1, SDG ratio = 59/78, external D_{1|2}^2 prediction = 16/9.
 """
 
 from __future__ import annotations
@@ -577,15 +577,20 @@ def test_5_sdg_bubble_and_double_copy():
     # 5f. Quantitative double-copy obstruction ratio test at n = 2:
     ratio_sdym = sp.Rational(-1, 384) / sp.Rational(-1, 384)
     ratio_sdg = coeff_pp_sdg / coeff_pole_sdg_onshell
-    # External differential double copy operator D_{1|2} = -2*kw - (1/2)*kw*(E1+E2)*d_{E_{1,2}}:
-    Et = sp.symbols("Et")
+    # Start from the momentum definitions. Divide D by k_w only after finding X.
+    Et, t, e, w = sp.symbols("Et t e w", nonzero=True)
+    u1, u2 = sp.I*(e-t)/2, sp.I*(Et-e+t)/2
+    X12 = sp.simplify(sp.I*(w*u2-u1*(-w)))
+    assert sp.expand(X12 + w*Et/2) == 0
     def D12(expr):
-        return -2 * expr - sp.Rational(1, 2) * Et * sp.diff(expr, Et)
+        return sp.cancel(((-w-w)*expr-X12*sp.diff(expr,Et))/w)
+    for j in range(5):
+        assert sp.expand(D12(D12(Et**j))-(2-sp.Rational(j,2))**2*Et**j) == 0
     # Acting on E^0 (++) vs E^1 (UV pole):
     d2_on_0 = D12(D12(sp.Integer(1)))
     d2_on_1 = sp.simplify(D12(D12(Et)) / Et)
     ratio_dc_pred = d2_on_0 / d2_on_1
-    assert ratio_sdym == 1 and ratio_sdg == sp.Rational(59, 78) and ratio_dc_pred == sp.Rational(16, 25)
+    assert ratio_sdym == 1 and ratio_sdg == sp.Rational(59, 78) and ratio_dc_pred == sp.Rational(16, 9)
     assert ratio_sdg != ratio_sdym and ratio_sdg != ratio_dc_pred
     print(f"  [PASS] Double-copy obstruction at n=2: SDYM ratio={ratio_sdym}, SDG ratio={ratio_sdg}, D_{{1|2}}^2 pred={ratio_dc_pred}")
 

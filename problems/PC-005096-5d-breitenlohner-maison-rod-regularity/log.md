@@ -15,3 +15,10 @@ The current run is archived in [verification_output.txt](verification_output.txt
 [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/11251#issuecomment-8150365175). Partial result on forward pole residues, local balance and smooth reconstruction. The general conversion requires supplied boundary moduli. I prove smooth reconstruction for the single-spin Myers–Perry data including zero spin. The Myers–Perry solution and its inverse factorization are known from Sakamoto and Tomizawa, §III. I withdraw the broader uniqueness and smoothness claims. The symmetry equation alone is not used to determine compatible boundary moduli. No global result for rings, lenses, doubly rotating solutions or larger rod diagrams is claimed. The previous parameter scans are historical evidence only.
 
 OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.
+
+
+## Revision of 29 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/11251#issuecomment-8161305100) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/ff456869dcd00c2bb0d2352d42f645f09a42bc7e/problems/PC-005096-5d-breitenlohner-maison-rod-regularity). Reframed the result around the conditional balance test, added a determinant stability estimate and credited the earlier reconstruction in the summary, sources and proof.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

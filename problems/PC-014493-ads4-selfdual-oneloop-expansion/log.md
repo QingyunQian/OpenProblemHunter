@@ -20,7 +20,7 @@
 - Proved all-$m$ heat-kernel UV power counting $T^{(m-5)/2+\varepsilon}$ for SDYM, exact cancellation of the $m = 3$ 1PI triangle leading UV divergence by adjoint color antisymmetry $f^{a_1 a_2 a_3}$, and universal renormalization of all $n \ge 2$ via a single local boundary counterterm $\propto \frac{C_A}{\varepsilon}\int_{z=0} d^3x\,\mathrm{Tr}(\Phi\,\partial_z\partial_w^2\Phi)$ using the exact perturbiner identity $\partial_z \Phi_{1\cdots N}(0) = \mathcal{C}_{\mathrm{tree}}(1^+,\dots,N^+,(N+1)^-)$.
 - Proved that at $n \ge 4$, UV-finite double-tree bubbles $B^{(\eta)}(P_1, P_2)$ cancel all spurious poles $S_{P_1}^{-1} S_{P_2}^{-1}$ identically and contribute irreducible weight-2 dilogarithms $\Phi_2$, falsifying any tree-like rational amplitude expansion and demonstrating that the DMW Weyl-invariant action captures only the rational $\mu^2$-evanescent flat-space anomaly.
 - Evaluated the exact 4-point DMW correlator on $\mathrm{AdS}_4$ and verified exact cancellation of spurious poles and exact reproduction of the flat-space residue; verified the exact 4-point flat-space $\mu^4$ ($\frac{1}{3}$) and $\mu^8$ ($\frac{1}{120}$) anomaly prefactors.
-- Derived the exact 2-point SDG bubble: integrand-level vertex factorization $\mathcal{V}_a^{\mathrm{SDG}} = \hat{X}(K_a,\ell_a)\hat{\mathcal{D}}_{K_a|\ell_a}$, exact $(++)$ half-space boundary term $-\frac{59}{7680\pi^2} k_w^4 k$, exact general-$(E_1, E_2)$ UV pole $-\frac{13}{2560\pi^2\varepsilon} k_w^4(E_1+E_2)$, vanishing mixed UV pole $c_1^{\mathrm{mix,SDG}} \equiv 0$, and exact on-shell $(-,-)$ MS-bar constant $-\frac{853}{19200}$. Proved the quantitative failure of the integrated differential double copy via the invariant ratio $1$ (SDYM) vs $\frac{59}{78}$ (SDG) vs $\frac{16}{25}$ ($\mathcal{D}_{1|2}^2$ prediction).
+- Derived the exact 2-point SDG bubble: integrand-level vertex factorization $\mathcal{V}_a^{\mathrm{SDG}} = \hat{X}(K_a,\ell_a)\hat{\mathcal{D}}_{K_a|\ell_a}$, exact $(++)$ half-space boundary term $-\frac{59}{7680\pi^2} k_w^4 k$, exact general-$(E_1, E_2)$ UV pole $-\frac{13}{2560\pi^2\varepsilon} k_w^4(E_1+E_2)$, vanishing mixed UV pole $c_1^{\mathrm{mix,SDG}} \equiv 0$, and exact on-shell $(-,-)$ MS-bar constant $-\frac{853}{19200}$. Tested the sector-wise integrated prescription (prediction corrected below) via the invariant ratio $1$ (SDYM) vs $\frac{59}{78}$ (SDG) vs $\frac{16}{9}$ ($\mathcal{D}_{1|2}^2$ prediction).
 
 ## Phase 4: Independent Full Replay Verification
 - Executed the standalone verification suite `verify_all.py` covering all five test groups (`TEST 1` through `TEST 5`) with 100% pass rate and recorded full stdout in `verification_output.txt`.
@@ -31,3 +31,10 @@
 [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/11116#issuecomment-8147579357). The result concerns the two-point kernels and the specified sector-wise test only. No exclusion of expansions with arbitrary AdS-specific terms or of an integrated rule for summed correlators is claimed.
 
 OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.
+
+
+## Revision of 29 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/11116#issuecomment-8160356404) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/6e74479d2bc66326942bc6a37d4f0f690330bebb/problems/PC-014493-ads4-selfdual-oneloop-expansion). Corrected the sign of the derivative in §6.2, derived it from the light-cone momenta and checked its composed action on monomials. The kernel calculation is unchanged.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

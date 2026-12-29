@@ -11,3 +11,10 @@ The revision separates the polynomial matching, regulated one-point subtraction,
 [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/11225#issuecomment-8149527458). Partial result. The forward polynomial identities, gauge pole subtraction, bleaching, explicit restricted contact comparison and cut residues are retained. The regular part of cut (c) depends on the reference vector for the bare continuation. A unique renormalized gravitational amplitude, a complete off-shell color–kinematics construction and a physical prescription fixing independent finite local terms remain open.
 
 OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.
+
+
+## Revision of 29 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/11225#issuecomment-8161012947) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/5a4909bf699149123eb3f114cb79c7a048d5cb7a/problems/PC-005322-dyed-trphi2-oneloop-tadpole-double-copy). The gauge matching value is prior work. Section 2.3 explains the change of representative. The restricted massive contact comparison and cut analysis are the contributions tested here.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

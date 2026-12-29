@@ -3,3 +3,4 @@ PASS both Schur signs, twist coefficients, symbolic left-axis congruence
 PASS Weyl map, BM bulk matrix, both twists, signed determinant and orbit factor
 PASS rational primitive, two duality equations, both axes and full Killing block
 PASS ingoing chart, horizon generator, surface gravity and endpoint polar coefficients
+Complementary minor identity at all four splits, including a singular block.

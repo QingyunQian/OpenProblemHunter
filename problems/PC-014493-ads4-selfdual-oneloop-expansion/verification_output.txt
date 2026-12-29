@@ -41,7 +41,7 @@ PC-014493 Independent Verification Suite (Scalar SDYM & SDG 1-Loop AdS4)
   [PASS] c1_mix_SDG(x=0.5) = 0: -1.1043592643970545e-18 (diff=1.10e-18)
   [PASS] SDG (-,-) on-shell 1/eps pole = -13/1280: -0.0101562500000000001675715425597 (diff=0.00e+00)
   [PASS] SDG (-,-) on-shell MS-bar constant = -853/19200: -0.0444270833336310403375057234701 (diff=2.98e-13)
-  [PASS] Double-copy obstruction at n=2: SDYM ratio=1, SDG ratio=59/78, D_{1|2}^2 pred=16/25
+  [PASS] Double-copy obstruction at n=2: SDYM ratio=1, SDG ratio=59/78, D_{1|2}^2 pred=16/9
 
 =========================================================================
 ALL VERIFICATION CHECKS PASSED (100% EXACT)

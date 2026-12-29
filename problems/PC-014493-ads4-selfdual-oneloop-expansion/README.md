@@ -2,7 +2,7 @@
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-**Partial result.** The two-point SDYM and SDG bubble kernels have nonzero logarithmic terms in the stated regularization. The direct-term to UV-residue ratios are 1 and 59/78. Applying one specified squared external operator sector by sector would instead give 16/25 in gravity.
+**Partial result.** The two-point SDYM and SDG bubble kernels have nonzero logarithmic terms in the stated regularization. The direct-term to UV-residue ratios are 1 and 59/78. For the specific sector-wise test, $D_{1|2}=-k_w(2-E\partial_E/2)$, so squaring it predicts $16/9$ in gravity. This excludes a common normalization of the two sectors for this prescription.
 
 The result concerns the two-point kernels and the specified sector-wise test only. No exclusion of expansions with arbitrary AdS-specific terms or of an integrated rule for summed correlators is claimed.
 

@@ -1,12 +1,14 @@
-# PC-5096 · Forward residues from boundary moduli and smooth reconstruction of the singly rotating Myers–Perry family
+# PC-5096 · A conditional principal-minor balance test for simple rod poles
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-5096) · [Revised argument](proof.md) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/11251#issuecomment-8150365175)
 
-**Partial result.** The corrected Euler twist is $\Phi_\psi=-(\sigma+\zeta^0\tilde\zeta_0)/2$. Its left-axis value is $z+c+B_1(2z)/4$, which recovers the congruence (2.7). For simple rank-one pole pairs the normalized signed determinant equals a determinant of $K_{ij}\cos(\theta_i-\theta_j)$ divided by $\det K$. This gives a principal-minor formula for the conical ratio conditional on the rod kernel and local metric hypotheses. For the single-spin two-pole family I derive both residues from boundary data, identify the integrated shifts and prove continuation across $\det\Gamma=0$ by explicit cancellation in the five-dimensional metric. Ingoing coordinates cover the horizon and both endpoints.
+For simple rank-one pole pairs I express the signed determinant through a cosine kernel. At an interior point of a rod, its limit is the product of the two complementary principal minors of $K$ divided by $\det K$. This yields a local conical test subject to the stated metric, kernel and normalization hypotheses. The formula also yields a uniform perturbation bound for the test away from singular full matrices.
 
-Partial result on forward pole residues, local balance and smooth reconstruction. The general conversion requires supplied boundary moduli. I prove smooth reconstruction for the single-spin Myers–Perry data including zero spin. The Myers–Perry solution and its inverse factorization are known from Sakamoto and Tomizawa, §III. I withdraw the broader uniqueness and smoothness claims. The symmetry equation alone is not used to determine compatible boundary moduli. No global result for rings, lenses, doubly rotating solutions or larger rod diagrams is claimed. The previous parameter scans are historical evidence only.
+[Sakamoto and Tomizawa, arXiv:2612.14969v1](https://arxiv.org/abs/2612.14969v1) already obtain the monodromy residues from rod data, establish the congruence to the Lucietti–Tomlinson boundary formulation (§V B), and treat Myers–Perry including the singly rotating limit (§VI B). I withdraw the priority claim for both the residue conversion and the single-spin reconstruction. I retain them as checks of conventions.
+
+I address a local balance diagnostic with supplied boundary moduli. The example checks the known single-spin metric. Global existence, uniqueness, determination of all compatible moduli and general smoothness are outside this result.
 
 ## Reproduction
 

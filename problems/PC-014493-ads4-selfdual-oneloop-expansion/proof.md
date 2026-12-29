@@ -2,7 +2,7 @@
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-**Partial result.** The two-point SDYM and SDG bubble kernels have nonzero logarithmic terms in the stated regularization. The direct-term to UV-residue ratios are 1 and 59/78. Applying one specified squared external operator sector by sector would instead give 16/25 in gravity.
+**Partial result.** The two-point SDYM and SDG bubble kernels have nonzero logarithmic terms in the stated regularization. The direct-term to UV-residue ratios are 1 and 59/78. For the specific sector-wise test, $D_{1|2}=-k_w(2-E\partial_E/2)$, so squaring it predicts $16/9$ in gravity. This excludes a common normalization of the two sectors for this prescription.
 
 The result concerns the two-point kernels and the specified sector-wise test only. No exclusion of expansions with arbitrary AdS-specific terms or of an integrated rule for summed correlators is claimed.
 
@@ -139,8 +139,14 @@ Performing the exact $(3-2\varepsilon)$-dimensional Gaussian average $\langle \m
    $$\mathcal{I}_{2,(--)}^{\mathrm{SDG}}(k, k; \varepsilon) = \frac{k_w^4\, k}{\pi^2}\left[-\frac{13}{1280}\left(\frac{1}{\varepsilon} - \gamma_E + \log(4\pi) - 2\log(2k)\right) - \frac{853}{19200}\right] + O(\varepsilon).$$
 3. **Mixed Single-Image $(+,-)+(-,+)$ Sector:** Exact polar $R$-integration proves $c_1^{\mathrm{mix,SDG}}(x) \equiv 0$ (verified to $< 10^{-17}$ in `TEST 5`). Thus the $1/\varepsilon$ UV pole and the accompanying non-rational RG logarithm $+\frac{13}{640\pi^2} k_w^4 k \log(2k)$ are **identical** for both Dirichlet ($\eta = -1$) and Neumann ($\eta = +1$) loop propagators, corresponding to the local boundary counterterm $\delta S_{\mathrm{ct}}^{(2),\,\mathrm{SDG}} \propto \frac{1}{\varepsilon}\int_{z=0} d^3x\,\tilde\varphi\,\partial_z\partial_w^4\tilde\varphi$.
 
-**Test.** Fix k and the transverse labels, and write $E=E_1+E_2$. Suppose one common constant times the square of $-k_w(2+E\partial_E/2)$ maps the stripped SDYM direct term and double-image pole separately to the corresponding SDG quantities. Here the derivative acts on each already integrated coefficient, before setting E to 2k. The direct term is constant and the pole linear in E. The two multipliers are therefore $4k_w^2$ and $25k_w^2/4$. For generic nonzero $k_w$ the common normalization cancels in their ratio. The predicted ratio is 16/25. The computed ratios are
-     $$\left.\frac{\mathcal{I}_{2,(++)}}{\operatorname{Res}_{\varepsilon=0}\mathcal{I}_2^{(\eta)}}\right|_{E_1=E_2=k}^{\mathrm{SDYM}} = \frac{-1/384}{-1/384} = \mathbf{1}, \qquad \left.\frac{\mathcal{I}_{2,(++)}}{\operatorname{Res}_{\varepsilon=0}\mathcal{I}_2^{(\eta)}}\right|_{E_1=E_2=k}^{\mathrm{SDG}} = \frac{-59/7680}{-13/1280} = \mathbf{\frac{59}{78}} \neq 1.$$
+**Two-point convention and test.** In [Gomez et al.](https://arxiv.org/abs/2610.32957), use the definitions of $k_u,X_{1|2},D_{1|2}$ in (10), (17), (22) and the line following (22) (also numbered (2.10), (2.17), (2.22)). At fixed transverse labels take $k_{1w}=k_w$, $k_{2w}=-k_w$, $k_{1t}+k_{2t}=0$, with $E=E_1+E_2$ left independent until after differentiation. Then
+$$
+ k_{1u}+k_{2u}=iE/2,\qquad
+ X_{1|2}=i k_w(k_{1u}+k_{2u})=-k_w E/2,
+ \qquad D_{1|2}=k_{2w}-k_{1w}-X_{1|2}\partial_E=-k_w(2-E\partial_E/2).
+$$
+Test the extra hypothesis that one common constant times the composed operator $D_{1|2}^2$ maps the stripped, integrated SDYM direct and double-image pole coefficients separately to their SDG counterparts. This is a test proposed here. The cited tree-level formula does not assert this loop prescription. On $E^j$ the multiplier is $k_w^2(2-j/2)^2$. For the constant direct term and linear pole the multipliers are $4k_w^2$ and $9k_w^2/4$. At $E=2k$ with $k_w\ne0$ the normalization cancels. The predicted ratio is $16/9$. The computed ratios are
+     $$\left.\frac{\mathcal{I}_{2,(++)}}{\operatorname{Res}_{\varepsilon=0}\mathcal{I}_2^{(\eta)}}\right|_{E_1=E_2=k}^{\mathrm{SDYM}} = \frac{-1/384}{-1/384} = \mathbf{1}, \qquad \left.\frac{\mathcal{I}_{2,(++)}}{\operatorname{Res}_{\varepsilon=0}\mathcal{I}_2^{(\eta)}}\right|_{E_1=E_2=k}^{\mathrm{SDG}} = \frac{-59/7680}{-13/1280} = \mathbf{\frac{59}{78}} \neq \frac{16}{9}.$$
 
 This refutes that ansatz. It does not derive such a prescription from the vertex replacements. Mixing of image sectors, contact terms, other differential operators and cancellations at higher multiplicity are outside the test.
 

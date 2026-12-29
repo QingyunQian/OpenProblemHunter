@@ -1,10 +1,12 @@
-# PC-5096 · Forward residues and a smooth two-pole reconstruction
+# PC-5096 · A conditional principal-minor balance test for simple rod poles
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/11251#issuecomment-8150365175) · [Reproduction and references](README.md)
 
-This partial result supersedes the earlier general smoothness and uniqueness claims. I prove the reconstruction for the singly rotating Myers–Perry data below, including zero rotation. For more poles I give a conversion from **supplied** boundary data, a rational factorization and a conditional local test. I do not infer existence, uniqueness of the moduli, absence of closed timelike curves or regularity of other families from that test.
+[Sakamoto and Tomizawa, arXiv:2612.14969v1](https://arxiv.org/abs/2612.14969v1) already obtain the monodromy residues from rod data, establish the congruence to the Lucietti–Tomlinson boundary formulation (§V B), and treat Myers–Perry including the singly rotating limit (§VI B). I withdraw the priority claim for both the residue conversion and the single-spin reconstruction. I retain them as checks of conventions.
+
+I address a local balance diagnostic with supplied boundary moduli. The example checks the known single-spin metric. Global existence, uniqueness, determination of all compatible moduli and general smoothness are outside this result.
 
 The known geometry and its factorization are due to earlier work. In particular [Sakamoto and Tomizawa, §III, (36)–(41)](https://arxiv.org/pdf/2510.02093#page=10) give the solution, charges and Weyl map and [their (64)–(68)](https://arxiv.org/pdf/2510.02093#page=14) complete the inverse calculation. The steps here link boundary data to the minimal vacuum block, give a determinant test and check the continuation explicitly. Equation numbers (1.7) and (2.7) below refer to the submission. Reference numbers use the linked PDFs.
 
@@ -89,7 +91,16 @@ Empty determinants are one. The estimate includes singular principal blocks. Res
 
 Assume independently that $g=g_0+O(\rho^2)$ has the stated one-dimensional limiting kernel, that $e^{2\nu_5}$ has positive finite limit and that the reduction is valid nearby. For kernel vector $V$ with nonzero $\partial_\phi$ coefficient $l$, the determinant in the basis $(\partial_t,\partial_\psi,V)$ is $-l^2\rho^2$. The other entries in the last column are $O(\rho^2)$, and $H_0$ is nonsingular since this basis complements the kernel. Thus $g(V,V)=-l^2\rho^2/\det H_0+O(\rho^4)$. For a primitive axis $(p,q)$ this gives the squared conical parameter $\lim_{\rho\to0}\rho^2e^{2\nu_5}/g(V,V)=\mathcal R_m/(p+q)^2$ when $p+q\ne0$. For a regular horizon with $g(V,V)\sim-\kappa^2\rho^2 e^{2\nu_5}$ it gives $\mathcal R_m=-(\Omega_1+\Omega_2)^2/\kappa^2$ when the sum is nonzero. If $l=0$, $\det H_0=0$ and $E\to0$ gives no such test. These statements cannot establish the kernels or the smoothness assumptions.
 
-## 3. An explicit family with smooth continuation
+### Sensitivity of the local diagnostic
+
+Let $d$ be the size of $K$, $M\ge\|K\|_2$ and $\|\delta K\|_2\le\epsilon$. Put $B=d\epsilon(M+\epsilon)^{d-1}$. Both the denominator and the numerator of $\mathcal R_m$ change by at most $B$. For the numerator use the determinant of the block diagonal compression of $K$ onto the two groups, whose norm and perturbation norm do not increase. For either determinant, replace columns one at a time and apply Hadamard's bound to each difference. Consequently if $B<|\det K|$,
+$$
+|\mathcal R_m(K+\delta K)-\mathcal R_m(K)|
+\le \frac{B(1+|\mathcal R_m(K)|)}{|\det K|-B}.
+$$
+This is uniform in the choice of split and remains valid when a principal block is singular. For fixed primitive kernel and the same geometric hypotheses, a distance of $\mathcal R_m$ from $(p+q)^2$ exceeding this bound excludes local balance throughout the error ball. This calculation holds in a fixed normalization of the data.
+
+## 3. Known single-spin family as a consistency check
 
 In units $G_5=1$ take $\mu>a^2$, $d=\mu-a^2$, $w_{1,2}=\mp d/8$. The rods are $m_2$, $\xi=\partial_t+(a/\mu)m_1$, $m_1$. Use unit asymptotic time and nonrotating angles. The requested charges for this branch are
 $$

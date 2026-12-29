@@ -1,12 +1,12 @@
 # Massive tadpole reduction for the dyed scalar form factor, a contact mismatch and cut residues
 
-**Partial result for PC-5322.** Matching the heavy gauge self-energy fixes $\kappa=1$ in the Appendix A family. In the displayed unreduced master basis the squared-graph massive sector with half the heavy residue gives $(-17/2-4/D)A_0$ in addition to its triangle and bubble terms. The independent five-point rematch with both light residues and the heavy residue gives $(-9-4/D)A_0$ in the stated local model, a difference of $-A_0/2$. The subtracted one-point sources in (6) and (7) contribute zero under the specified vacuum prescription.
+**Partial result for PC-5322.** [Li, Yang and Zhu, Appendix A](https://arxiv.org/abs/2606.27022), comparison with Feynman diagrams, Eqs. (235)–(238) (see also the paragraph after (A.27) in the section-numbered version), already match the CK-dual family to the Feynman-rule integrand at $c_{1,2}=0$, $c_{3,1}=5$, $c_{3,2}=4$ up to a term integrating to zero. I take $\kappa=c_{3,1}-c_{3,2}=1$ from that work. In the displayed unreduced master basis the squared-graph massive sector with half the heavy residue gives $(-17/2-4/D)A_0$ in addition to its triangle and bubble terms. The independent five-point rematch with both light residues and the heavy residue gives $(-9-4/D)A_0$ in the stated local model, a difference of $-A_0/2$. The subtracted one-point sources in (6) and (7) contribute zero under the specified vacuum prescription.
 
 Partial result. The forward polynomial identities, gauge pole subtraction, bleaching, explicit restricted contact comparison and cut residues are retained. The regular part of cut (c) depends on the reference vector for the bare continuation. A unique renormalized gravitational amplitude, a complete off-shell color–kinematics construction and a physical prescription fixing independent finite local terms remain open.
 
 [Review and corrections requested](https://github.com/OpenRSI-Foundation/physics-commons/issues/11225#issuecomment-8149527458) · [Li, Yang and Zhu, Appendix A](https://arxiv.org/abs/2606.27022)
 
-The appendix treats a truncated set and leaves the massive tadpoles open. The prescription below fixes one polynomial representative by a gauge-theory matching condition. Its square is an algebraic candidate, so agreement with a local gravity calculation is a separate test. All loop expressions are stripped of common couplings and use tree amplitude one. Absorb the symmetry factor for the identical light fields into the definition of the stripped cubic coupling.
+The appendix treats a truncated set and leaves the massive tadpoles open. Below I use a contact prescription to select a representative at this known value. Its square is an algebraic candidate, so agreement with a local gravity calculation is a separate test. All loop expressions are stripped of common couplings and use tree amplitude one. Absorb the symmetry factor for the identical light fields into the definition of the stripped cubic coupling.
 
 ## 1. Theory, Color Normalization, and Exact Feynman Rules
 
@@ -97,9 +97,11 @@ $$N_6(p_1, p_2, k) = 2(\kappa + 1)(k\cdot p_1 + k\cdot p_2) = -2(\kappa + 1)(k\c
 $$N_5(p_1, p_2, \ell) = \frac{c_{1,1} - c_{1,2} + c_{3,1} - 2}{2}\Delta + \left(c_{1,2} + \frac{c_{3,2}}{2}\right)\ell^2 + (c_{1,2} + c_{3,2} + 2)(\ell\cdot p_1) + (c_{3,1} - c_{1,2} - 5)(\ell\cdot p_2).$$
 Notice that the $m^2$ term in $N_5$ vanishes **automatically**!
 
+[Li, Yang and Zhu, Appendix A](https://arxiv.org/abs/2606.27022), comparison with Feynman diagrams, Eqs. (235)–(238) (see also the paragraph after (A.27) in the section-numbered version), already match the CK-dual family to the Feynman-rule integrand at $c_{1,2}=0$, $c_{3,1}=5$, $c_{3,2}=4$ up to a term integrating to zero. I take $\kappa=c_{3,1}-c_{3,2}=1$ from that work. The following check explains the representative used here. Changing $(5,4)$ to $(4,3)$ leaves both $\alpha_\Delta$ and $\alpha_1$ unchanged and decreases $\alpha_3$ by one. Thus $N_4$ shifts by $-D_{3B}$, giving $-1/(\Delta D_1)$ after division. This is scaleless in dimensional regularization. Equivalence after integration in the gauge problem alone cannot justify squaring a representative.
+
 In a routing that retains numerator contacts, the scalar pair in the self-energy has current $\ell-2q$. Matching its Feynman-gauge square on graph (4) gives
 $$(\ell-2q)^2=4m^2+2\Delta-D_1+2D_{3B}.$$
-Thus $\alpha_1=-1$, equivalently $\kappa=1$, within this ansatz. The term proportional to $D_{3B}$ leaves a scaleless integral, and matching even that term gives $c_{3,2}=3$. Taking the coefficients of $\ell\cdot p_2$ and $\Delta$ in $N_5$ to vanish is a convenient choice, giving $(c_{1,1},c_{1,2},c_{3,1},c_{3,2})=(-3,-1,4,3)$. A representative satisfying the six displayed relations is
+This reproduces the input $\alpha_1=-1$, equivalently $\kappa=1$. The term proportional to $D_{3B}$ leaves a scaleless integral, and matching even that term gives $c_{3,2}=3$. Taking the coefficients of $\ell\cdot p_2$ and $\Delta$ in $N_5$ to vanish is a convenient choice, giving $(c_{1,1},c_{1,2},c_{3,1},c_{3,2})=(-3,-1,4,3)$. A representative satisfying the six displayed relations is
 
 $$\begin{aligned}
 N_1(p_1, p_2, \ell) &= -3(p_1\cdot p_2) - (\ell\cdot p_1) + (\ell\cdot p_2), \\

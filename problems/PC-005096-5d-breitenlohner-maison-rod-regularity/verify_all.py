@@ -1,4 +1,4 @@
-"""PC-5096. Exact rational identities. Run with python3 check_rods.py."""
+"""PC-5096. Exact rational identities. Run with python3 verify_all.py."""
 import sympy as s
 from sympy import Matrix as M,diag,eye,factor as f,cancel as c
 w,k,a,m,x,u=s.symbols("w k a m x u")
@@ -105,3 +105,12 @@ xi=M([1,a/m,0])
 zero(g.subs(x,d)*xi, (xi.T*g*xi)[0].diff(x).subs(x,d)+(1-a*a*u/m)/m,
      c(g[1,1]/u).subs(u,0)-sig.subs(u,0),c(g[2,2]/v).subs(u,1)-sig.subs(u,1))
 passed("ingoing chart, horizon generator, surface gravity and endpoint polar coefficients")
+
+# Interior split, including a singular principal block. cosines represented
+# by orthogonal unit directions. No division by either principal determinant.
+for J in [M([[0,2,1],[1,3,0],[1,1,2]]),M([[2,1,0],[1,3,1],[0,1,2]])]:
+    assert J.det()!=0
+    for r in range(4):
+        W=M(3,3,lambda i,j: int((i<r)==(j<r)))
+        assert J.multiply_elementwise(W).det()==J[:r,:r].det()*J[r:,r:].det()
+print("Complementary minor identity at all four splits, including a singular block.")

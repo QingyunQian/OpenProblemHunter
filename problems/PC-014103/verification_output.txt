@@ -1,0 +1,1 @@
+64 label pairs, 4 terminal images and both 14-cut tables verified.
