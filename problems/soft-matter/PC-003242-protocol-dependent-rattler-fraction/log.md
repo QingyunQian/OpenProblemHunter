@@ -1,0 +1,37 @@
+# Research and Verification Log — PC-003242
+
+Chronological record of literature verification, theoretical derivations, simulation engineering, false starts, and final verification for Physics Commons **PC-003242** (`PC-3242`).
+
+## Phase 1: Problem Intake and Primary Literature Verification
+1. Confirmed official problem record for `PC-3242` (`has_checker: false`) and verified zero existing submissions for `PC-3242` / `PC-003242`.
+2. Downloaded and read verbatim the primary sources:
+   - Charbonneau, Kurchan, Parisi, Urbani, and Zamponi (2017, `arXiv:1605.03008`): verified open question on protocol-dependent rattler fractions, exact mean-field weak-force exponent $\theta_e = 0.42311$, $\gamma = 0.41269$, and dimensional scaling.
+   - Hoy (2025, `arXiv:2506.16521`): verified continuously polydisperse $P(\sigma) \propto \sigma^{-3}$ ($\Delta \in [0, 0.50]$), standard vs SWAP vs SWAP+TDOF rattler suppression up to $96\text{–}99\%$, and sign reversal of $dx_r / d\varphi_J$.
+   - Atkinson, Stillinger, and Torquato (2013, `10.1103/PhysRevE.88.062208`): verified $x_r \to 0.015$ for Torquato–Jiao SLP in 3D monodisperse hard spheres, polyrattlers up to size 5, and hypostatic rattler-enclosing walls.
+   - Torquato and Jiao (2010, `arXiv:1008.2747`): verified SLP/ASC LP formulation and $d=2,3,4,5,6$ benchmarks.
+   - Charbonneau, Corwin, Parisi, and Zamponi (2015, `arXiv:1411.3975`): verified isostaticity $N_c = d(N_{\mathrm{bb}}-1)+1$ and quadratic harmonic deflation $U \propto (\varphi - \varphi_J)^2$.
+   - Ozawa, Berthier, and Coslovich (2017, `arXiv:1705.10156`): verified $\Delta=0.23$ polydisperse $J$-line ($\sigma_{\min}/\sigma_{\max} = 0.4492$) with increasing $x_r(\varphi_J)$.
+   - Morse and Corwin (2023, `arXiv:2309.16484`) and Bolton-Lum et al. (2024, `arXiv:2404.07492`): verified convex-hull and radical-Voronoi local stability equivalence.
+   - Rejected unrelated candidate arXiv IDs (`1307.1869`, `1005.1260`, `1205.3894`) immediately upon inspection so zero spurious references enter the record.
+
+## Phase 2: Multi-Protocol Jamming Engine and Bug Resolutions
+Built a unified C++17+OpenMP + SciPy-HiGHS engine implementing `LS` (event-driven particle growth), `LS-SWAP`, `LS-SWAP-TDOF`, `SLP-cubic`, deformable `SLP-ASC`, logarithmic barrier `EP-log`, and `SS-FIRE` (harmonic quadratic deflation), together with an exact $(d+1)$-row Two-Phase Simplex LP blocking-strain solver, exact iterative positive-spanning rattler detector, exact global force-balance LP test, and radical-Voronoi volume partitioner.
+
+Key numerical bugs identified and resolved during development:
+1. **RSA initialization above saturation:** Initial placement at $\varphi_0 = 0.45$ exceeded the 3D RSA limit ($0.384$); fixed to $\varphi_0 = 0.35$ (2D), $0.28$ (3D), $0.14$ (4D).
+2. **FIRE timestep scaling:** Fixed $\Delta t = 0.4$ exceeded the stability limit for small $r_{\mathrm{mean}}$; rescaled to $\Delta t = 0.25\,r_{\mathrm{mean}}$ and implemented CCPZ15 quadratic $U \propto (\varphi - \varphi_J)^2$ deflation.
+3. **SLP fractional-coordinate contraction error:** Updating fractional coordinates with $H^{-1}\mathbf{u}$ instead of $H_{\mathrm{new}}^{-1}\mathbf{u}$ introduced a $(1+\varepsilon)$ mismatch causing immediate overlaps; fixing to $H_{\mathrm{new}}^{-1}\mathbf{u}$ made linearized non-overlap constraints strictly conservative ($\alpha = 1.00$, $h_{\min} \sim 10^{-15}$).
+4. **SWAP Verlet-list overlap hazard:** Standard skin $< 2 R_{\max}$ missed newly enlarged spheres after a radius swap; implemented `swap_safe` Verlet cutoff $2 R_{\max} + \mathrm{skin}$ and moved SWAP directly into event-driven `run_ls_swap` (with SWAP turned off for $p_{\mathrm{red}} \ge 2.5\times 10^3$ so the final pre-jamming snapshots evolve inside the locked glass basin).
+5. **Contamination from soft-sphere polish:** Early experiments that closed hard-sphere `LS` configurations with `SS-FIRE` from $\varphi_{\mathrm{LS}} + 0.0015$ jumped basins and corrupted rattler identities (`LS-slow` AUROC stuck at $0.797$). Replacing soft-sphere polish with strictly non-overlapping tiny hard-sphere LP closure (`pure_hs_close`) raised `LS-slow` AUROC to $0.98\text{–}0.99$.
+6. **HiGHS presolve contention and dual-simplex degeneracy cycling:** On high-core-count CPUs, `presolve: True` spawned multi-threaded contention, while `presolve: False` occasionally cycled on exact-zero `b_ub = 0` rows right at jamming (`dphi ~ 1e-8`). Adding `method="highs-ds", options={"presolve": False, "time_limit": 3.0}` plus an early exit when `eps_bound < 5e-6` eliminated every stall while preserving `alpha = 1.00` steps and exact isostaticity.
+7. **4D EDMD skin threshold:** The dense-regime Verlet threshold `phi_now > 0.55` never triggered in 4D ($\varphi_J \approx 0.46$); making it dimension-aware (`0.34` in 4D, `0.55` in 3D, `0.72` in 2D) gave a $4\times$ speedup in 4D.
+
+## Phase 3: Theoretical Breakthroughs and Dead-End Corrections
+1. **Primal-Dual Blocking-Simplex Theorem (Theorem 1):** Cross-checked exact C++ Two-Phase Simplex LP against SciPy HiGHS across $d = 2, 3, 4$ to $\le 4.7 \times 10^{-15}$.
+2. **Rejection of single-contact gap exponent $\alpha = 1 + \theta_e$:** Early mixture fits using single-contact $\alpha = 1.423$ severely underpredicted steepness of the backbone $s^{\mathrm{block}}$ tail. Deriving the exact dual-weight scaling $w_a \propto f_a$ revealed the exact cancellation $w_a h_a \sim f_a (\epsilon_{\mathrm{rem}}/f_a) = \epsilon_{\mathrm{rem}}$: only simultaneous weakening of all $d+1$ blocking-simplex contacts produces large $s^{\mathrm{block}}$, giving $\alpha_{\mathrm{block}}(d) = (d+1)(1+\theta_e) \in \{4.269, 5.692, 7.116\}$.
+3. **Rejection of naive unconditioned cascade formula:** Unconditioned $P(z = d+1)$ overestimated $\mathcal{A}_{\mathrm{casc}}$ in polydisperse packings because small primary rattlers contact predominantly large, high-$z$ backbone spheres. Conditioning $p_{\mathrm{destab}}$ on actual primary-to-non-primary contact edges resolved the bias completely (19-ensemble Pearson $r = 0.8820$, $\mathrm{MAE} = 0.0416$).
+4. **Vertex-zero floor and independent-$\mu$ two-snapshot EM:** A fixed floor $0.05\,\epsilon_{\mathrm{rem}}$ clipped genuine backbone strains in high-$\beta_{\mathrm{na}}$ `SLP` ($\beta_{\mathrm{na}} \approx 0.93$), and forcing a rigid shift $\Delta = \ln(\epsilon_2/\epsilon_1)$ misaligned discrete vertex-jumping `SLP` snapshots. Replacing both with a scale-invariant floor ($5\%$ of the positive median) and independent backbone log-centers $(\mu_1, \mu_2)$ sharing $(\sigma_b, \alpha_{\mathrm{block}}(d), \pi_r, \mu_r, \sigma_r)$ yielded zero-free-parameter collapse across all 18 ensembles ($R^2 = 0.8682$, $r = 0.9360$, $\mathrm{MAE} = 0.0089$, mean $\mathrm{AUROC} = 0.9314$).
+5. **Exact Radical-Voronoi Volume Partition & Size–Cage Covariance Identity (Theorem 4):** Verified to residuals $3.33 \times 10^{-16}$ and $3.35 \times 10^{-17}$, respectively, resolving both the matched-$\varphi_J$ protocol differences and the opposite $dx_r / d\varphi_J$ signs in Ozawa et al. (2017) vs. Hoy (2025) (with SWAP collapsing pre-jamming mismatch variance $\mathrm{Var}(\eta)$ by $75.2\times$).
+
+## Phase 4: Final Full-Suite Verification
+Executed `python3 -W error::RuntimeWarning verify_all.py --workers 24` over 141 independent jammed packings in `216.44 s`: zero warnings, all 7 verification modules passed (`"all_passed": true`), output archived verbatim in `verification_output.txt`.
