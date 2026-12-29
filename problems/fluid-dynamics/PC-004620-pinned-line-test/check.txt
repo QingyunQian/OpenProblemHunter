@@ -1,0 +1,24 @@
+Schwarz m/s 0.104984, first angular frequency 2540729.4/s
+C max dynamic speed correction 0.00002272
+ n=13 overlap Kelvin [0.145381,0.148671] pure relaxation [0.144274,0.148624]
+   fixed sqrt(8 kappa omega) hits 0, rescaled intersection [1.442754,1.518108], Debye free time feasible True
+   largest monotonicity gap -0.013804 at 1.350,1.400
+   largest concavity gap -0.0037310 at 1.350,1.375,1.750
+ n=14 overlap Kelvin [0.145381,0.016537] pure relaxation [0.144274,0.016535]
+   fixed sqrt(8 kappa omega) hits 0, rescaled intersection [1.442754,0.181727], Debye free time feasible False
+J max dynamic speed correction 0.00002653
+ n=13 overlap Kelvin [0.162895,0.090615] pure relaxation [0.161125,0.090581]
+   fixed sqrt(8 kappa omega) hits 2, rescaled intersection [1.523396,0.920588], Debye free time feasible False
+   largest monotonicity gap -0.007542 at 1.650,1.700
+   largest concavity gap 0.0013358 at 1.325,1.350,1.550
+   conservative Jet gap 0.0001768
+ n=14 overlap Kelvin [0.162895,0.075098] pure relaxation [0.161125,0.075084]
+   fixed sqrt(8 kappa omega) hits 2, rescaled intersection [1.523396,0.797735], Debye free time feasible False
+G max dynamic speed correction 0.00002545
+ n=13 overlap Kelvin [0.186172,0.148421] pure relaxation [0.185968,0.147719]
+   fixed sqrt(8 kappa omega) hits 0, rescaled intersection [1.821678,1.412021], Debye free time feasible False
+   largest monotonicity gap 0.037751 at 1.425,1.650
+   largest concavity gap 0.0086980 at 1.325,1.425,1.650
+ n=14 overlap Kelvin [0.186172,0.136910] pure relaxation [0.185968,0.136885]
+   fixed sqrt(8 kappa omega) hits 0, rescaled intersection [1.821678,1.412021], Debye free time feasible False
+interval checks passed

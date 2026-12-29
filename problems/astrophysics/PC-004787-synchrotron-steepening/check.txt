@@ -1,0 +1,11 @@
+q,d 1.5 0 n range [1.314922 2.499333] high x*<u> 0.66658 limit 0.66667
+q,d 2 0 n range [2.     2.9995] high x*<u> 0.49992 limit 0.5
+q,d 2.2 0 n range [2.202037 3.199546] high x*<u> 0.45447 limit 0.45455
+q,d 2.2 0.45 n range [2.202967 3.649453] high x*<u> 0.5471 limit 0.54717
+q,d 2.5 1 n range [2.510258 4.499429] high x*<u> 0.57137 limit 0.57143
+x 0.1 n 2.24018 normalized switch-off rates age,A,B 0 1.02402 23.34929
+x 1.0 n 3.17127 normalized switch-off rates age,A,B 0 2.17127 61.01039
+x 10.0 n 3.59596 normalized switch-off rates age,A,B 0 16.95963 1087.02189
+x 100.0 n 3.64454 normalized switch-off rates age,A,B 0 165.45351 29174.09938
+X/O, minimum ordering ratio, one-sided contrast in standard errors 2.5 1.7308 1.7114
+X/O, minimum ordering ratio, one-sided contrast in standard errors 2.2 1.5231 1.5313
