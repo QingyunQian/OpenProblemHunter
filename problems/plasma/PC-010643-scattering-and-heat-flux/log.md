@@ -1,0 +1,10 @@
+# PC-10643 · Partial AI-assisted research record
+
+This is a retrospective record of public mathematical work and observed checks, with UTC checkpoint times. It omits internal reasoning, private paths, unrelated tasks and credentials. It is not a raw session transcript.
+
+* 2026-12-29 20:42–20:45 UTC. Read the question and its requirement to solve steady transport with equal coronal heat flux.
+* 2026-12-29 21:02–21:06 UTC. Checked the proposed extrapolation in Tang et al. and obtained the PSP paper. Inspected the speed-bin statements in Halekas et al. and the total-flux fits in Štverák et al., including a recheck at 21:17 UTC.
+* 2026-12-29 21:19 UTC. Remote single-thread Python confirmed the analytic distribution against direct angular and core quadrature and finite-difference residuals. The fixed-speed exchange gave a weak/strong ratio above one in all 27 analytic examples at 35 solar radii.
+* 2026-12-29 21:19–21:23 UTC. Added a second transport calculation with a common outward shape and no incident shell at the outer edge. Extended the angular refinement from the middle concentration to both extremes. The final check passed and the isolated response retained opposite signs for concentrations 2 and 12.
+
+The problem and the prior work used here are linked in [README.md](README.md). The verifier and its [captured output](check.txt) are included for independent review.

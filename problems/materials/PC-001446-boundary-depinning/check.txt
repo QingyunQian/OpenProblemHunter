@@ -1,0 +1,24 @@
+base 4 scale, prefactor, rms, loo-rms 23.9246 44.6143 0.6798 1.1894
+linear 4 scale, prefactor, rms, loo-rms 22.3088 33.5505 0.8669 1.7657
+base 2 scale, prefactor, rms, loo-rms 34.6129 120.465 1.2409 2.8242
+extra 4 scale, prefactor, rms, loo-rms 73.7377 893088 3.11 9.1367
+coordinate perturbation, 2.5/50/97.5 percentiles [23.8    23.9353 24.0819]
+stress, rate, geometric fit
+14.578 0.099 0.032
+15.512 0.329 0.156
+16.476 0.626 0.523
+17.169 1.086 1.028
+17.681 1.481 1.561
+18.223 2.469 2.286
+18.946 3.885 3.508
+19.94 5.761 5.616
+21.717 9.317 10.228
+23.916 15.802 16.388
+26.416 24.593 22.764
+29.337 27.786 28.668
+thermal model minimum, MPa 142.05687720409895
+effective gap scale, obstacle density 0.34941515204827683 2.6071538483750425
+median distance 0.29090719604616094
+radii at 14.5,20,24,30 MPa [0.95125 0.5     0.34722 0.22222]
+grain consumption bound for 5h per mm^2 at 30 MPa 8931.700057458738
+absolute Monte Carlo error 0.003357
