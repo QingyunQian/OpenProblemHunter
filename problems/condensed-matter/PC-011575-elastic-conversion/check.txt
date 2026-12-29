@@ -1,0 +1,49 @@
+glycerol
+T/Tg   H     W     S    VFT  broadening ratio required
+1.0212 0.9333 0.9973 0.9358 0.9494 1.0714
+1.0315 0.8973 0.9973 0.8997 0.9268 1.1144
+1.0473 0.8533 0.9973 0.8556 0.8942 1.1719
+1.0642 0.8187 0.9950 0.8228 0.8618 1.2215
+1.0848 0.7707 0.9938 0.7755 0.8256 1.2976
+1.1012 0.7400 0.9946 0.7440 0.7991 1.3514
+1.1473 0.6667 0.9960 0.6693 0.7333 1.5000
+1.1733 0.6333 0.9973 0.6350 0.7011 1.5789
+1.1964 0.6080 0.9987 0.6088 0.6750 1.6447
+1.2261 0.5800 0.9951 0.5829 0.6443 1.7241
+RMS VFT 0.05368
+S, S stress max, Rayleigh variance ratio, stressed minimum
+0.58286 0.68182 5.05015 3.15496
+width ratio needed; at 1.3; extreme at 1.3; linear; extreme linear
+1.72414 1.10417 1.16129 1.07849 1.12154
+elastic length floors central, stress; linear S; variance from linear radius
+0.90566 0.86111 0.93179 1.23606
+OTP
+T/Tg   H     W     S    VFT  broadening ratio required
+1.0139 0.9120 1.0198 0.8943 0.9523 1.0965
+1.0230 0.8787 1.0285 0.8543 0.9236 1.1381
+1.0291 0.8467 1.0265 0.8248 0.9054 1.1811
+1.0364 0.8200 1.0241 0.8007 0.8845 1.2195
+1.0473 0.7867 1.0316 0.7626 0.8549 1.2712
+1.0606 0.7640 1.0493 0.7281 0.8214 1.3089
+1.0739 0.7413 1.0493 0.7065 0.7904 1.3489
+1.0812 0.7268 1.0493 0.6926 0.7745 1.3759
+RMS VFT 0.05465
+S, S stress max, Rayleigh variance ratio, stressed minimum
+0.69262 0.84862 3.00966 1.63627
+width ratio needed; at 1.3; extreme at 1.3; linear; extreme linear
+1.37592 1.26829 1.42105 1.07263 1.11398
+elastic length floors central, stress; linear S; variance from linear radius
+0.78846 0.70370 0.88846 1.42590
+OTP last H-only x, H, stress max, width ratio needed
+1.11152 0.63867 0.65867 1.56576
+glycerol T, relative variance
+189.9 0.10108
+200.0 0.10464
+209.8 0.10219
+219.9 0.10375
+230.0 0.10085
+240.1 0.09885
+largest stressed variance ratio; minimum Rayleigh S; V needed if Vg=.10
+1.10107 0.96842 0.50502
+glycerol minimum extra peak factor, central S and stressed S
+4.58659 2.86536
