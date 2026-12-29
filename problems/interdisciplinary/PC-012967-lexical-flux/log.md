@@ -1,0 +1,8 @@
+# PC-12967 · Partial AI-assisted research record
+
+A retrospective account of work with GPT-6.3 Astra (xhigh), including public derivations and checks. Internal reasoning and private infrastructure details are omitted.
+
+- 2026-12-29 around 07:30–07:35 UTC. Checked the context argument and the published two-range flux slopes. Compared rank diversity and non-neutral stability requirements with the copying baseline. Derived the conservative transfer kernel and the two independent counting identities. Prepared a synthetic simulation with paired transfers and correlated topics.
+- Tue Dec 29 07:35:18 UTC 2026. Ran [the verifier](verify.py) on a remote CPU. See [captured output](check.txt).
+
+References and problem links appear in [README.md](README.md).
