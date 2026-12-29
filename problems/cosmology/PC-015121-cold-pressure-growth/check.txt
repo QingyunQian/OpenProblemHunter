@@ -1,0 +1,10 @@
+z [0.38  0.51  0.698 1.48 ] f_sigma8 [0.4974   0.459    0.473004 0.462   ] std [0.045095 0.037721 0.04429  0.04494 ]
+Lambda velocity sigma8 [0.463437 0.463272 0.453564 0.373212] X2 4.95274 chi2_4_sf 0.29218 max pull 1.97573
+max abs change: twice step, 0.003<k<3, half grid 6.9e-06 9.7e-06 2.52e-05
+linear cb sigma8 at z=0 0.801438
+ww velocity sigma8 [0.461947 0.461476 0.452044 0.374655] X2 4.87135 chi2_4_sf 0.30075 max pull 1.94362
+max abs change: twice step, 0.003<k<3, half grid 6.3e-06 9.4e-06 2.91e-05
+linear cb sigma8 at z=0 0.808978
+nCPL velocity sigma8 [0.459082 0.458466 0.44919  0.372926] X2 5.13811 chi2_4_sf 0.27342 max pull 1.98208
+max abs change: twice step, 0.003<k<3, half grid 6e-06 9.2e-06 2.96e-05
+linear cb sigma8 at z=0 0.805338
