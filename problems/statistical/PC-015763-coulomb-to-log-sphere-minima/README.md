@@ -1,0 +1,35 @@
+# Large-$N$ Decay of Coulomb Minima Relaxing to the Logarithmic Ground State on $S^2$
+
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+
+[PC-15763](https://openrsi.foundation/openrsi-physics/#commons/p/PC-15763) (`PC-015763`) · full solution
+
+## Summary
+
+We resolve both open questions of **PC-015763** (`arXiv:2512.12416`, Amore, Figueroa & Ramos, *J. Stat. Phys.* 193, 67, 2026) concerning the equal-weight fraction $f(N)$ of symmetry-distinct Coulomb ($s=1$, Thomson) local minima on $S^2$ that relax to the logarithmic ($s=0$) global minimum under a fixed deterministic local descent map $\Phi_0$ (canonically continuous Riemannian gradient flow $\Phi_0^{\mathrm{GF}}$), and the large-$N$ structural relationship between $E_1$ and $E_0$ global minimizers in the scar and pentagonal-rosette regimes:
+
+1. **Exponential large-$N$ decay of $f(N)$ under canonical Riemannian gradient flow $\Phi_0^{\mathrm{GF}}$ — and why `arXiv:2512.12416` saw an apparent $\ge 1\%$ floor up to $N=150$.**
+   - **Analytical & localized-surgery mechanism:** Combining Bowick–Cacciuto–Nelson–Travesset continuum spherical elasticity (`cond-mat/0509777`) with the exact logarithmic-limit shear modulus $\mu_0 = \frac{1}{8 A_C}$ (verified to $<10^{-14}$ via Misra-function Ewald summation) and Stillinger–Weber extensive patch factorization, we show that for $N \ge N_{\mathrm{pin}} \approx 250\text{–}300$ ($R/a \gtrsim 4.2$), spatially separated Frenkel-glide dislocation dipoles become **simultaneously** strictly stable under $E_1$ ($\lambda_4(\mathrm{Hess}_{S^2} E_1) > 0$) and strictly trapped in non-global local minima under $\Phi_0^{\mathrm{GF}}$ ($\lambda_4(\mathrm{Hess}_{S^2} E_0) > 0$, preserving excess topological charge $\Delta\mathcal{Q} = 4\text{–}6$). Exciting any non-empty subset across $K(N) = \Theta(N)$ buffer-separated patches yields $(2^{K(N)}-1)/|G_{\max}|$ symmetry-distinct non-collapsing $E_1$ minima (directly certified on **31/31** non-empty subsets of $K=5$ patches at $N=312$ with $\lambda_4(H_1) = 2.574 > 0$, $\lambda_4(H_0) = 0.259 > 0$), driving asymptotic exponential suppression $f(N) \sim A e^{-\Delta\alpha N}$ ($\Delta\alpha > 0$).
+   - **Resolution of the $N \le 150$ plateau and anomalies:** Three effects explain Fig. 10 of `arXiv:2512.12416`: (i) **Pre-asymptotic finite-size annealing** — at $N = 162$ ($R/a \approx 3.3$), 14/30 Frenkel dipoles are $E_1$-trapped yet **0/30** survive $\Phi_0^{\mathrm{GF}}$; (ii) **Severe Coulomb basin-volume sampling bias** — random-start basin weighting $f_{\mathrm{basin}}^{\mathrm{GF}}(N)$ exceeds Horvitz–Thompson equal-weight $f_{\mathrm{HT}}^{\mathrm{GF}}(N)$ by $5.06\times$ on average across $N \in [60, 144]$; and (iii) **Algorithm inflation** — quasi-Newton L-BFGS overshoots shallow $E_0$ saddles relative to canonical continuous RK45 gradient flow (verified 100.0% invariant on 268/268 minima between `rtol=1e-8` and `rtol=1e-10`), e.g. at $N=72$ ($0.600$ vs $0.400$), $N=92$ ($0.120$ vs $0.040$), and $N=112$ ($0.100$ vs $0.067$). The sub-1% dips at $N=122$ ($I_h$ Caspar–Klug $(2,2)$ magic shell, where only $1/116$ $E_1$ minima—the $I_h$ ground state itself—maps to $x_0^*$, $f_{\mathrm{HT}}^{\mathrm{GF}} = 0.0072$) and $N=119$ ($f_{\mathrm{HT}}^{\mathrm{GF}} = 0.0070$) are joined under exact $\Phi_0^{\mathrm{GF}}$ by $N=116$ ($f_{\mathrm{HT}}^{\mathrm{GF}} = 0.0074$) and $N=136$ ($f_{\mathrm{HT}}^{\mathrm{GF}} = 0.0061$). Extending unbiased sampling to $N = 400$ gives $f_{\mathrm{basin}}^{\mathrm{GF}}(N) \approx 4.39\,e^{-(0.0275 \pm 0.0041)N}$ ($\Delta\mathrm{AIC} = +27.14$ over constant, $\Delta\mathrm{AIC} = +4.03$ over power-law), collapsing to $0.0040$ ($1/250$) at $N=200, 240$ and $0/160$ at $N=300$, $0/192$ at $N=400$ (rejecting a $\ge 1\%$ floor at $p = 0.029$, while the exponential fit predicts $P(\text{zero hits}) = 0.821$).
+
+2. **Macroscopic structural isomorphism of $E_1$ and $E_0$ global minimizers through the scar and pentagonal-rosette regimes, paired with subleading core-energy divergence at transition sizes.**
+   - Because the leading continuum elastic defect energy $\frac{\pi Y(s)}{72} C(\{q_i\})$ is universal for all $0 \le s < 2$ with exact stiffness ratio $Y_1(N)/Y_0(N) = 8\eta(1)\sqrt{N/(4\pi)} = 0.5530513\sqrt{N}$, the macroscopic ground-state motif sequence (12 isolated pentagons $\to$ 12 grain-boundary scars $\to$ 12 pentagonal rosettes $5\text{-}(5\text{-}7)_5$) is shared between $E_1$ and $E_0$.
+   - Directly tested across the scar and rosette regimes ($N = 410, 420, 432, 500, 752, 1382, 1500, 1632$): at $N=432 = \mathrm{CK}(6,1)$ and $N=752 = \mathrm{CK}(5,5)$, 12-scar configurations beat pure icosahedral lattices across all $s \in [0, 2]$; at $N=1382$ (4 rosettes + 7 scars), $N=1500$ (10 rosettes + 2 scars), and $N=1632 = \mathrm{CK}(11,3)$ (**12 perfect pentagonal rosettes**, $\mathcal{Q}=132$), every rosette remains 100% intact under $\Phi_0^{\mathrm{GF}}$ and decisively beats both pure icosahedral $\mathrm{CK}(11,3)$ ($\Delta E_0 = -0.6126$, $\Delta E_1 = -14.3413$, ratio $23.41$ vs $Y_1/Y_0 = 22.34$) and 12-scar 0-rosette competitors ($\Delta E_0 = -0.4503$, $\Delta E_1 = -9.3603$, ratio $20.79$ vs $22.34$).
+   - Subleading $O(N^{s/2})$ dislocation core energies are non-universal: $(\Delta E_1/Y_1)/(\Delta E_0/Y_0) = 1.251$ at $N=432$ and $1.125$ at $N=752$ prove $E_d(0)/(Y_0 a^2) > E_d(1)/(Y_1 a^2)$, whereas rosette-vs-scar comparisons yield $(\Delta E_1/Y_1)/(\Delta E_0/Y_0) \approx 0.930\text{–}0.936 < 1$. Consequently, exact microscopic minimizers can diverge at discrete transition/commensurability sizes (explicitly verified at $N=56$ and $N=116$ where $\Phi_0^{\mathrm{GF}}(x_1^*) \neq x_0^*$). Both exponential $f(N)$ decay and microscopic ground-state divergence imply that single-shot Coulomb-to-log homotopy does **not** yield an asymptotically constant-probability heuristic for Smale's seventh problem.
+
+## Files
+
+- [proof.md](proof.md): Complete analytical theory, exact Ewald shear-modulus derivation, localized dual-stable surgery & exponential decay analysis, and full quantitative numerical tables across $N = 20 \to 1632$.
+- [verify_all.py](verify_all.py): Self-contained independent verification script (Python 3 standard library + embedded C++17/OpenMP engine compiled on the fly).
+- [verification_output.txt](verification_output.txt): Full captured output of `python3 -B verify_all.py` showing all 5 verification suites passing.
+- [log.md](log.md): Concise research log of literature audits, solver bug fixes, and computational milestones.
+- [trace/session_trajectory_redacted.jsonl](trace/session_trajectory_redacted.jsonl): Full redacted AI session trajectory exported directly from the solver transcript.
+- [SHA256SUMS](SHA256SUMS): SHA-256 checksums for all tracked files in this directory.
+
+## Reproduce
+
+```bash
+python3 -B verify_all.py
+```
+
+Requires Python 3 and a C++17 compiler (`g++` or `clang++`; automatically uses OpenMP when available).
