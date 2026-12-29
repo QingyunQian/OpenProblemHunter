@@ -1,84 +1,34 @@
-PC-5379 (PC-005379) Independent Symbolic & Numerical Verification Suite
-
-==============================================================================
-PART 1: UNIFIED LOCAL SEPARABLE TORIC BPS REDUCTION (PT, CT, OT)
-==============================================================================
-  [PASS] PT: R = -4 sum(Phi^I) = -Derivative(F(xi), (xi, 2)) - Derivative(G(eta), (eta, 2))
-  [PASS] CT: R = -4 sum(Phi^I) = (-Derivative(F(xi), (xi, 2)) - Derivative(G(eta), (eta, 2)))/xi
-  [PASS] OT: R = -4 sum(Phi^I) = (-Derivative(F(xi), (xi, 2)) - Derivative(G(eta), (eta, 2)))/(-eta + xi)
-  [PASS] OT exact d(d omega)=0 compatibility: d_xi L = -G(d_eta(lam1+S) - 2S/(xi-eta)), d_eta L = F(d_xi(lam1-S) - 2S/(xi-eta))
-
-==============================================================================
-PART 2: PRODUCT-TORIC (PT) COMPLETE GLOBAL EXCLUSION
-==============================================================================
-  [PASS] PT power-law E_int/(C^3 xi^(3k-6)) = -k*(k - 3)*(k - 2)*(k - 1)*(3*k - 5)*(3*k - 4)/2 -> k in {0, 1, 4/3, 5/3, 2, 3}
-  [PASS] PT k=4/3: g_{psi,psi} = (-5/54) * C^2 * xi^2/3 < 0 (strict asymptotic CTCs)
-  [PASS] PT k=5/3: g_{psi,psi} = (-7/108) * C^2 * xi^4/3 < 0 (strict asymptotic CTCs)
-  [PASS] PT k=2 (H^2 x H^2): det(g_{psi,phi}) = -4*eta**2*xi**2*(c1 - 9)**2*(c1 - 3)**2/27 <= 0 for ALL c1 (CTCs or null torus Killing vector)
-  [PASS] PT cubic x cubic: E_int = -72*C1*C2*eta*xi*(C1*xi + C2*eta) = 0 => C1*C2 = 0
-  [PASS] PT cubic x quadratic: coeff(E_int, xi^2) = -24*C1**2*g2 = 0 => g2 = 0 (flat R^2 only; non-compact boundary)
-
-==============================================================================
-PART 3: ORTHOTORIC (OT) UV RIGIDITY, 5-PARAM STU FAMILY & COHOM-2 NO-GO
-==============================================================================
-  [PASS] OT large-xi z^2 coefficient = -(1/2)*(G^2 G^(4))'' = 0 => G(eta) strictly cubic
-  [PASS] Minimal OT log obstruction: z^1 fixes f12 = fL**2/(3*f3); z^2 L^2 = 2*fL**3/3 = 0 => fL = 0
-  [PASS] 3-charge STU OT leading log obstruction: E(z^2, L^2) = -18*(fL + 2*uL)*(fL + 2*vL)*(fL + 2*uL + 2*vL) = 0 (B1*B2*B3 = 0)
-  [PASS] NEW 5-param OT STU closed-form solution: ALL 3 Maxwell eqs, d(d omega)=0 & exact (w_psi, w_phi) verified IDENTICALLY!
-  [PASS] OT cohom-2 Sign- (|xi0|<1, xi0!=0): Dirac-Misner <=> u^2=t1*t2*t3 => F'(xi0) = -(1-xi0^2)(4+B) => F'(xi0)(4+B) < 0 [IMPOSSIBLE!]
-  [PASS] OT cohom-2 Sign+ (|xi0|>1): omega(K_bolt)|_{xi0} = (B/16) * [F'(xi0) + (xi0^2-1)(4+B)] => F'(xi0)(4+B) < 0 [IMPOSSIBLE!]
-
-==============================================================================
-PART 4: CALABI-TORIC (CT) SU(2)xU(1) RIGIDITY, UV DATA & IR FROBENIUS
-==============================================================================
-  [PASS] CT bolt Delzant corner ratio G'(-1)/G'(+1) = -(A - B)/(A + B); |ratio|=1 with A>|B| forces B = 0 => G(eta) = A*(1 - eta^2)
-  [PASS] 3-charge STU CT UV boundary data: v^2 = 1 - fL/2, A^I_3+1/3 = [fL/2 + uL, fL/2 + vL, -fL/2 - uL - vL], sum = 1 - v^2 IDENTICALLY!
-  [PASS] 3-charge STU CT Bolt Frobenius Jacobian det(b3,u2,v2,b4) = 216*p**4 != 0 => EXACTLY 5 free IR params (b2,u0,u1,v0,v1)!
-
-==============================================================================
-PART 5: NEW ROUND-BOUNDARY 1/4-BPS CT STU SOLITONS (NON-AMBIPOLAR & AMBIPOLAR)
-==============================================================================
-  [PASS] Exact evanescent ergosurface smoothness at u=0: N(0) = 0, N'(0) = 0, A^I_psi pole = 0 IDENTICALLY!
-  [PASS] Exact bolt spin^c R-symmetry Chern flux Phi_R = p/2 - 1 (p=+1 -> -1/2; p=-1 -> -3/2; topologically distinct!)
-  [PASS] Exact corrected BPS identity M_AD = 2*J + Q_1 + Q_2 + Q_3 verified SYMBOLICALLY to exact 0!
-
-  [NEW Non-Ambipolar Global AdS5 (p=1)] p=1 (L(1,1)), x=0.01, a0=-0.2:
-    qs = ['19.95905', '0.01279638', '0.008150334'], kappa_bolt = 0.5 (exact 0.5), Phi_R = -0.5
-    M_AD = 16.68063654, J = 0.3315973323, Q_I = ['16.000828', '0.082240717', '-0.065627005'], |M-(2J+sum Q)| = 0.0
-    [PASS] u=  0.5: g^tt=-0.59014, EOM residuals: Einstein=3.63e-18, Maxwell-CS=2.13e-18, Scalar=5.53e-20
-
-  [NEW Non-Ambipolar L(2,1) (p=2)] p=2 (L(2,1)), x=0.01, a0=-0.2:
-    qs = ['20.9799', '6.131341e-5', '3.926133e-5'], kappa_bolt = 1.0 (exact 1.0), Phi_R = 0.0
-    M_AD = 8.488997796, J = 0.08365479105, Q_I = ['8.3216485', '0.018192412', '-0.018152727'], |M-(2J+sum Q)| = 1.401e-45
-    [PASS] u=  0.5: g^tt=-0.56657, EOM residuals: Einstein=3.73e-18, Maxwell-CS=1.23e-18, Scalar=1.37e-20
-
-  [NEW Ambipolar Global AdS5 (p_eff=1)] p=-1 (L(1,1)), x=-0.68, a0=28.56:
-    qs = ['3.768492', '9.718239', '27.87327'], kappa_bolt = 0.5 (exact 0.5), Phi_R = -1.5
-    M_AD = 1643.107936, J = 735.4821831, Q_I = ['-40.784126', '76.172894', '136.7548'], |M-(2J+sum Q)| = 0.0
-    [PASS] u= -0.3: g^tt=-7.2557, EOM residuals: Einstein=1.18e-17, Maxwell-CS=3.88e-21, Scalar=3.3e-21
-    [PASS] u=  0.0: g^tt=-3.9765, EOM residuals: Einstein=3.77e-19, Maxwell-CS=2.26e-21, Scalar=1.91e-21
-    [PASS] u=  0.5: g^tt=-2.1838, EOM residuals: Einstein=1.53e-19, Maxwell-CS=1.0e-21, Scalar=8.36e-22
-
-  [NEW Minimal Exact-Integer Ambipolar (p_eff=25)] p=-25 (L(25,1)), x=-135, a0=32670:
-    qs = ['162.0', '162.0', '162.0'], kappa_bolt = 12.5 (exact 12.5), Phi_R = -13.5
-    M_AD = 38.17035074, J = 22.90221044, Q_I = ['-2.54469', '-2.54469', '-2.54469'], |M-(2J+sum Q)| = 0.0
-    [PASS] u=  -50: g^tt=-0.0090226, EOM residuals: Einstein=1.53e-19, Maxwell-CS=2.31e-25, Scalar=0.0
-    [PASS] u=  0.0: g^tt=-0.0061983, EOM residuals: Einstein=1.53e-19, Maxwell-CS=7.62e-26, Scalar=0.0
-    [PASS] u=   50: g^tt=-0.0047246, EOM residuals: Einstein=1.53e-19, Maxwell-CS=3.4e-26, Scalar=0.0
-
-==============================================================================
-PART 6: NEW NON-POLYNOMIAL SQUASHED-BOUNDARY CT BOLTS & 3-CHARGE STU NUTS
-==============================================================================
-  [PASS] NEW Minimal p=1 squashed bolt (b2=2.0): v^2=0.000585, A^I_3+1/3=[0.33308, 0.33308, 0.33308], sum=0.99925 ~ 1-v^2=0.99942
-  [PASS] NEW Minimal p=1 squashed bolt (b2=8.0): v^2=0.021354 (non-monotonic v^2(b2) => 2 bolts + 1 NUT at same squashed S^3_v!)
-  [PASS] Raw 5D minimal Einstein check on p=1 squashed bolt at rho=2.0, th=0.8: max|Ric - T| = 6.069e-07
-  [PASS] NEW STU unequal squashed bolt (p=1): v^2=0.001832, A^I_3+1/3=[0.38426, 0.28145, 0.33233], sum=0.99805 ~ 1-v^2=0.99817, minH=0.0917
-  [PASS] NEW STU unequal squashed bolt (p=2): v^2=0.155375, A^I_3+1/3=[0.26655, 0.34539, 0.23169], sum=0.84362 ~ 1-v^2=0.84462, minH=0.0667
-  [PASS] NEW STU unequal squashed bolt (p=3): v^2=1.483033, A^I_3+1/3=[-0.43112, -0.02304, -0.02304], sum=-0.47720 ~ 1-v^2=-0.48303, minH=0.1167
-  [PASS] Pure AdS5 NUT check: v^2=1.000000, A^I_3+1/3=[0.0, 0.0, 0.0], sum=0.00000 ~ 1-v^2=0.00000, minH=1.0000
-  [PASS] NEW STU unequal oblate NUT: v^2=0.779139, A^I_3+1/3=[-0.03606, 0.16011, 0.09657], sum=0.22062 ~ 1-v^2=0.22086, minH=0.8007
-  [PASS] NEW STU unequal prolate NUT: v^2=1.115288, A^I_3+1/3=[-0.08819, -0.01345, -0.01344], sum=-0.11507 ~ 1-v^2=-0.11529, minH=0.9254
-
-==============================================================================
-ALL VERIFICATION CHECKS PASSED SUCCESSFULLY!
-==============================================================================
+polynomial.py
+p x a 1 1/100 -1/5 B C D Delta disc_y 2001/100 8099/9900 809801/98010000 91212141455844911/26683222500000000 8941490192711/43560000000000000000
+p x a 2 1/100 -1/5 B C D Delta disc_y 2101/100 4199/9950 839601/396010000 46171170791853/490074750312500000 46171170791853/198005000000000000000
+p x a -1 -17/25 714/25 B C D Delta disc_y 983/25 8942/25 3795437/5000 4237181503350117/625000000 185573238557093411157/244140625000000
+p x a -25 -135 32670 B C D Delta disc_y 81 2187 19683 0 0
+Global sign identities and four parameter checks passed.
+fields.py
+p=-25: 15 Einstein and 5 Maxwell-CS components vanish identically.
+X^I=1 and identical fields imply the two scalar differences vanish.
+A_psi 243/(2*(u + 162)) det(g)=-R^2/256
+Exterior local minimal BPS data matched, c0 c2 c4 487 80190 4410450
+shoot.py
+bolt b3 b4 (3*b**2 - 4*b*p + 8*b + 2*p**2 - 4*p - 3)/(9*p) -(-3*b**2 + b*p**2 + 5*b*p - 8*b + p**3 - 7*p**2 + 7*p + 3)/(27*p**2)
+Radial equation and omega verified against (65) and (67).
+p b v^2 a min(v^2) min(H) min(F) 1 2 0.000584559522 0.333133104 9.9880022e-05 0.083366666 0.00010002
+p b v^2 a min(v^2) min(H) min(F) 1 3 0.0160639119 0.327974493 9.9874986e-05 0.16674444 0.00010003
+p b v^2 a min(v^2) min(H) min(F) 1 4 0.021223918 0.326255383 9.985995e-05 0.25013888 0.00010004001
+p b v^2 a min(v^2) min(H) min(F) 1 5 0.022730637 0.325753747 9.9842406e-05 0.33354999 0.00010005001
+p b v^2 a min(v^2) min(H) min(F) 1 6 0.0227699925 0.325741051 9.9823853e-05 0.41697777 0.00010006001
+p b v^2 a min(v^2) min(H) min(F) 1 8 0.0213530591 0.326213902 9.9785435e-05 0.58388332 0.00010008002
+p b v^2 a min(v^2) min(H) min(F) 1 10 0.0194988093 0.326832313 9.9746219e-05 0.75085553 0.00010010004
+p b v^2 a min(v^2) min(H) min(F) 2 2 0.276693896 0.241018469 0.00019995001 0.0833375 0.00020002
+p b v^2 a min(v^2) min(H) min(F) 2 8 0.122827913 0.292381844 0.00019983002 0.58353749 0.00020008001
+R eps tol b2 bracket-edges v^2 a |3a-(1-v^2)| 1000.0 0.0001 2e-10 3.64349417 -0.00393125 +0.00122796 0.020000000 0.326632605 0.000102
+R eps tol b2 bracket-edges v^2 a |3a-(1-v^2)| 10000.0 0.0001 2e-11 3.64454694 -0.00393609 +0.00122392 0.020000000 0.326663077 1.08e-05
+R eps tol b2 bracket-edges v^2 a |3a-(1-v^2)| 10000.0 4e-05 4e-12 3.64453376 -0.00393605 +0.00122398 0.019999999 0.326663078 1.08e-05
+R eps tol b2 bracket-edges v^2 a |3a-(1-v^2)| 30000.0 4e-05 4e-12 3.64461191 -0.0039364 +0.00122368 0.020000000 0.326665441 3.68e-06
+Radau recheck at R=30000, v^2=0.020000007 a=0.326665439
+R eps tol b2 bracket-edges v^2 a |3a-(1-v^2)| 1000.0 0.0001 2e-10 9.46048160 +0.00135437 -0.000500353 0.020000000 0.326652151 4.35e-05
+R eps tol b2 bracket-edges v^2 a |3a-(1-v^2)| 10000.0 0.0001 2e-11 9.45947546 +0.00135306 -0.000501191 0.020000000 0.326665175 4.48e-06
+R eps tol b2 bracket-edges v^2 a |3a-(1-v^2)| 10000.0 4e-05 4e-12 9.45968369 +0.00135321 -0.00050098 0.020000001 0.326665177 4.47e-06
+R eps tol b2 bracket-edges v^2 a |3a-(1-v^2)| 30000.0 4e-05 4e-12 9.45960355 +0.00135311 -0.000501046 0.020000002 0.326666162 1.51e-06
+Radau recheck at R=30000, v^2=0.020000022 a=0.326666157
+Finite cutoffs only. No assertion of existence at conformal infinity.
