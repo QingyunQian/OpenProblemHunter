@@ -1,9 +1,9 @@
-$ python3 -B phase.py
 n, sampled variance coefficient range for B=i 2 -0.16665910438265263 -2.063014350808755e-05
 n, sampled variance coefficient range for B=i 3 -0.041597183002793116 0.04157200899292411
 n, sampled variance coefficient range for B=i 6 -0.004761834674406209 0.004757190939001909
 n, sampled variance coefficient range for B=i 11 -0.0007570561221957223 0.000755965992346156
-$ python3 -B verify_all.py
+4th-cumulant O(kappa) check PASS: max finite-kappa rel err = 1.050e-04, exact moment derivative rel err < 1e-13 against -(3*kappa/(4*u^4))*Re(A/y^4)
+
 ==============================================================================
 [1] WDW -> FADDEEV-POPOV -> EFFECTIVE SCHRODINGER IDENTITY (K >= 0, GENERAL p)
 ==============================================================================

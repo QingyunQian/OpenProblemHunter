@@ -134,12 +134,12 @@ This additional regularity ensures a finite coefficientwise expansion of the com
 
 ## Which discrepancies can be measured?
 
-For real $\theta$ on the expanding branch, $u=\operatorname{Re}\Omega_0=N/|y|^2$. Substitution into (17) cancels the $r^2$ terms exactly and gives
+For real $\theta$ on the expanding branch, $u=\operatorname{Re}\Omega_0=N/|y|^2$, and $|\tilde\psi(v)|^2 \propto \exp\bigl(-u v^2 - \kappa(\operatorname{Re}\Omega_1)v^2 - \frac{\kappa}{2}(\operatorname{Re}\Gamma)v^4\bigr) + O(\kappa^2)$. Using $\langle v^{2m}\rangle_0 = (2m-1)!!/(2u)^m$, first-order perturbation theory in $\epsilon = \frac{\kappa}{2}\operatorname{Re}\Gamma$ gives $\Delta\langle v^2\rangle = -\frac{3\epsilon}{2u^3}$ and $\Delta\langle v^4\rangle = -\frac{6\epsilon}{u^4}$, so the connected fourth cumulant is $\langle v^4\rangle_c = \langle v^4\rangle - 3\langle v^2\rangle^2 = -\frac{3\epsilon}{2u^4} + O(\kappa^2) = -\frac{3\kappa}{4u^4}\operatorname{Re}\Gamma + O(\kappa^2)$ (independent of the $O(\kappa)$ quadratic shift $\operatorname{Re}\Omega_1$). Substitution into (17) and this cumulant identity cancels the $r^2$ terms in $\Delta\delta$ and gives
 $$
  \Delta\delta=-\frac1N\operatorname{Re}\big[(B+3r_*A/(2N))r\big],\qquad
- \Delta\langle v^4\rangle_c=-\frac{3\kappa}{2u^4}\operatorname{Re}(A/y^4)+O(\kappa^2).
+ \Delta\langle v^4\rangle_c=-\frac{3\kappa}{4u^4}\operatorname{Re}(A/y^4)+O(\kappa^2).
 $$
-The second identity follows by expanding the normalized Gaussian integral with quartic perturbation. Since $(\arg r)'=-2u<0$, on any open real-clock interval the two-point data alone determine the indicated complex combination, leaving a one-complex-dimensional ambiguity. Equality of the fourth cumulants on that interval forces $A=0$ by the same rotating-phase argument, then equality of variances forces $B=0$. This gives an observable criterion equivalent to cap selection within this hierarchy. For $A=0,B=i$, $\Delta\delta=\operatorname{Im}r/N$ is generically nonzero at finite time despite identical Euclidean branch moduli.
+Since $(\arg r)'=-2u<0$, on any open real-clock interval the two-point data alone determine the indicated complex combination, leaving a one-complex-dimensional ambiguity. Equality of the fourth cumulants on that interval forces $A=0$ by the same rotating-phase argument, then equality of variances forces $B=0$. This gives an observable criterion equivalent to cap selection within this hierarchy. For $A=0,B=i$, $\Delta\delta=\operatorname{Im}r/N$ is generically nonzero at finite time despite identical Euclidean branch moduli.
 
 
 ## Scope of the conclusion
