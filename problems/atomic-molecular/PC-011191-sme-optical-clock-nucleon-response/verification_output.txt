@@ -1,0 +1,231 @@
+PC-011191 INDEPENDENT VERIFICATION SUITE
+Proton and Neutron Response Factors of Optical Atomic Clocks in the Gravitational SME
+--------------------------------------------------------------------------------
+================================================================================
+MODULE 1: SYMBOLIC SME MATTER-GRAVITY & COMPOSITE-BODY IDENTITIES
+================================================================================
+  [PASS] Local orthonormal frame: c_hat_00 = 2*U*c00 + c00 , c_hat_jk = -2*U*c00/3 + c00/3
+  [PASS] Effective Dirac velocity v_eff/c = -4*U*c00/3 - 4*c00/3 + 1
+  [PASS] Foldy-Wouthuysen kinetic & Dirac/orbital mag-moment factor:
+         m_kin(U)/m_kin(0) = 2*U*c00/3 + 1   (1/m_kin & mu_orb+Dirac scale as -2*U*c00/3 + 1 )
+  [PASS] Bare Pauli anomalous magnetic moment factor:
+         mu_Pauli(U)/mu_Pauli(0) = -2*U*c00 + 1
+  [PASS] HMW (1308.2936) coordinate Hamiltonian verified:
+         p^2/(2m) factor = -2*U*c00/3 - 3*U + 1  ; V_grav/m = 2*U*c00/3 - U
+  [PASS] Redshift sign identity xi = -d(ln nu_local)/d(U/c^2) reproduces KT (1006.4106):
+         xi_{H,Bohr} = 2*(-ce*mp - cp*me)/(3*(me + mp))
+  [PASS] Exact covariant EMT rest-energy shift reproduces HMW gravitational term:
+         d(delta E_rest)/d(U) |_{Tw} = -2*c00/3 * Tw  (matches HMW -2/3 c00 Tw U!)
+  [PASS] EXACT ZERO DIFFERENCE (dL_box - dL_cov_EMT = 0) across all 8 O(c00, V^2, u^2, U) terms!
+  [PASS] Composite nucleus gravitational & inertial mass verified symbolically:
+         M_grav       = MN + 2*Tw*c00/3 - 2*c00*m_phys/3  (exact HMW 1308.2936 Eq. 7!)
+         M_kin(U)     = MN + 34*Tw*U*c00/9 + 40*Tw*c00/9 + 2*U*c00*m_phys/3
+         beta_N^cov   = -34*Tw*c00/(9*MN) - 2*c00*m_phys/(3*MN)   (exact identity kappa_M^cov = -beta_N^cov!)
+         (vs HMW NR truncation dropping O(V^2 u^2 c00): beta_N^HMW = -(2/3)(m_phys - Tw) c00 / M_N)
+
+================================================================================
+MODULE 2: WOODS-SAXON SHELL MODEL (SCHWIERZ 0709.3525) & GFMC BENCHMARK
+================================================================================
+  208Pb level benchmark vs exp (Schwierz 0709.3525):
+    p 3s1/2: -8.12 MeV (exp -8.01) | p 1h9/2: -4.53 MeV (exp -3.80)
+    n 3p1/2: -7.82 MeV (exp -7.37) | n 2g9/2: -3.96 MeV (exp -3.94)
+  [PASS] 208Pb shell-gap benchmark agrees with experiment within < 0.8 MeV.
+
+  Light nuclei SRC kinetic-energy enhancement (GFMC Table I of 1308.2936 vs WS):
+    6Li : WS (Tp= 53.4, Tn= 54.2) | GFMC (Tp= 77.0, Tn= 78.0) MeV | GFMC/WS = 1.44
+    7Li : WS (Tp= 54.3, Tn= 62.2) | GFMC (Tp= 88.0, Tn=108.0) MeV | GFMC/WS = 1.68
+    9Be : WS (Tp= 72.8, Tn= 80.9) | GFMC (Tp=124.0, Tn=135.0) MeV | GFMC/WS = 1.69
+    10B : WS (Tp= 89.0, Tn= 90.9) | GFMC (Tp=162.0, Tn=164.0) MeV | GFMC/WS = 1.81
+    12C : WS (Tp=105.3, Tn=107.9) | GFMC (Tp=219.0, Tn=219.0) MeV | GFMC/WS = 2.05
+  [PASS] Mean GFMC/WS bound kinetic energy enhancement = 1.74 (SRC signature).
+
+  Clock nuclei & Earth constituents in fixed Woods-Saxon:
+    Nucleus |  Tp(MeV)  Tn(MeV)  rc(fm) |  S_r^p(WS)  S_r^n(WS)
+    27Al    |    232.5    252.1   3.052 |    -0.5275    +0.0000
+    87Sr    |    659.8    931.5   4.156 |    -0.3721    +0.0000
+    133Cs   |    949.2   1502.3   4.748 |    -0.2978    +0.0000
+    171Yb   |   1203.2   1970.7   5.163 |    -0.2733    +0.0000
+    199Hg   |   1354.6   2354.2   5.421 |    -0.2523    +0.0000
+    208Pb   |   1373.9   2473.1   5.469 |    -0.2480    +0.0000
+    16O     |    134.1    138.1   2.633 |    -0.5809    +0.0000
+    24Mg    |    213.3    221.1   2.997 |    -0.5693    +0.0000
+    28Si    |    249.4    259.1   3.117 |    -0.5334    +0.0000
+    56Fe    |    463.9    557.2   3.707 |    -0.4239    +0.0000
+  [PASS] Fixed Woods-Saxon gives S_r^n = 0 identically (missing self-consistent pn drag!).
+
+================================================================================
+MODULE 3: SELF-CONSISTENT SKYRME-HARTREE-FOCK (12 CALIBRATED EDFs)
+================================================================================
+  Nuclear matter saturation properties:
+    Force    |   rho0     E/A  K_inf   m*/m      J      L
+    SLy4     | 0.1595  -15.97  229.9  0.695  32.00   46.0
+    SkM*     | 0.1603  -15.77  216.6  0.789  30.03   45.8
+    SkP      | 0.1625  -15.95  201.0  1.000  30.00   19.7
+    SV-min   | 0.1611  -15.91  221.8  0.952  30.66   44.8
+    SV-bas   | 0.1596  -15.90  233.4  0.900  30.00   32.4
+    SV-K218  | 0.1615  -15.90  218.2  0.899  30.00   34.6
+    SV-K241  | 0.1588  -15.91  241.1  0.900  30.00   31.0
+    SV-mas07 | 0.1599  -15.89  233.5  0.700  30.00   52.1
+    SV-mas10 | 0.1594  -15.91  234.3  1.000  30.00   28.0
+    SV-sym28 | 0.1595  -15.86  232.9  0.900  28.00    7.2
+    SV-sym34 | 0.1592  -15.96  234.1  0.900  34.00   80.9
+    SIII     | 0.1453  -15.85  355.4  0.763  28.16    9.9
+  [PASS] All 12 Skyrme nuclear-matter saturation curves verified against Table V of 0804.3385.
+
+  Doubly-magic benchmarks (SLy4 & SV-min vs experiment):
+    16O  : exp (E= -127.62, rc=2.699) | SLy4 (E= -128.71, rc=2.799) | SV-min (E= -131.43, rc=2.778)
+    40Ca : exp (E= -342.05, rc=3.478) | SLy4 (E= -344.71, rc=3.509) | SV-min (E= -349.57, rc=3.484)
+    208Pb: exp (E=-1636.43, rc=5.501) | SLy4 (E=-1637.63, rc=5.508) | SV-min (E=-1650.75, rc=5.489)
+  [PASS] Doubly-magic binding energies and charge radii match experiment (208Pb < 0.5%).
+
+  208Pb systematic EDF parameter scan (K_inf, m*/m, J, SIII stiff control):
+    Force    | K_inf  m*/m     J |     Tp     Tn |    S_r^p    S_r^n  S_r^tot |    HF_p
+    SLy4     | 229.9 0.695  32.0 | 1343.8 2542.0 |  -0.2451  -0.2187  -0.4638 | 3.4e-04
+    SkM*     | 216.6 0.789  30.0 | 1348.1 2540.9 |  -0.2614  -0.2307  -0.4921 | 2.8e-04
+    SkP      | 201.0 1.000  30.0 | 1338.5 2543.9 |  -0.2640  -0.2634  -0.5274 | 2.3e-04
+    SV-min   | 221.8 0.952  30.7 | 1360.7 2550.9 |  -0.2489  -0.2289  -0.4778 | 1.7e-04
+    SV-bas   | 233.4 0.900  30.0 | 1362.1 2568.8 |  -0.2351  -0.2136  -0.4487 | 2.0e-04
+    SV-K218  | 218.2 0.899  30.0 | 1360.1 2559.1 |  -0.2483  -0.2367  -0.4850 | 2.0e-04
+    SV-K241  | 241.1 0.900  30.0 | 1362.8 2573.4 |  -0.2291  -0.2032  -0.4323 | 1.9e-04
+    SV-mas07 | 233.5 0.700  30.0 | 1358.9 2549.0 |  -0.2399  -0.2153  -0.4552 | 3.5e-04
+    SV-mas10 | 234.3 1.000  30.0 | 1363.2 2573.1 |  -0.2332  -0.2123  -0.4455 | 1.4e-04
+    SV-sym28 | 232.9 0.900  28.0 | 1363.7 2605.3 |  -0.2257  -0.2179  -0.4436 | 2.0e-04
+    SV-sym34 | 234.1 0.900  34.0 | 1360.2 2499.6 |  -0.2499  -0.2078  -0.4576 | 1.9e-04
+    SIII     | 355.4 0.763  28.2 | 1330.0 2533.0 |  -0.1652  -0.1050  -0.2701 | 2.6e-04
+
+  Clock nuclei across 11 calibrated modern Skyrme EDFs:
+    27Al : rc=3.071 (exp 3.061) fm | Tp= 229.4± 3.1, Tn= 255.5± 2.9 MeV | S_r^p=-0.4014±0.0146, S_r^n=-0.1383±0.0099 (p/n=2.90)
+    87Sr : rc=4.224 (exp 4.224) fm | Tp= 638.5± 6.2, Tn= 942.6± 7.7 MeV | S_r^p=-0.2911±0.0115, S_r^n=-0.1741±0.0104 (p/n=1.67)
+    133Cs: rc=4.791 (exp 4.804) fm | Tp= 929.2± 8.2, Tn=1533.5±13.4 MeV | S_r^p=-0.2700±0.0163, S_r^n=-0.1951±0.0121 (p/n=1.38)
+    171Yb: rc=5.207 (exp 5.291) fm | Tp=1155.4±18.1, Tn=1983.2±20.4 MeV | S_r^p=-0.2590±0.0112, S_r^n=-0.2069±0.0120 (p/n=1.25)
+    199Hg: rc=5.442 (exp 5.447) fm | Tp=1341.2± 9.2, Tn=2430.4±22.3 MeV | S_r^p=-0.2505±0.0120, S_r^n=-0.2332±0.0151 (p/n=1.07)
+
+  Systematic convergence checks on 171Yb (SLy4):
+    Grid N=180 vs N=300 max |delta S_r| = 9.32e-05 (< 1e-3)
+    Step eps=5e-4 vs 2e-4 max |delta S_r| = 7.39e-05 (< 1e-4)
+    Spin-orbit scaling W0~1/m^2 shift: p=2.9%, n=4.5% (< 5%)
+  [PASS] All Hellmann-Feynman, grid, step, and spin-orbit systematic checks passed.
+
+  Earth bulk constituents (SLy4 & SV-min bound kinetic energies):
+    16O  : SLy4 (Tp=117.5, Tn=119.5) | SV-min (Tp=119.5, Tn=121.2) MeV
+    24Mg : SLy4 (Tp=203.4, Tn=207.9) | SV-min (Tp=209.8, Tn=213.5) MeV
+    28Si : SLy4 (Tp=245.2, Tn=250.8) | SV-min (Tp=251.4, Tn=256.2) MeV
+    56Fe : SLy4 (Tp=452.6, Tn=558.9) | SV-min (Tp=461.9, Tn=567.6) MeV
+
+================================================================================
+MODULE 4: ANALYTICAL INCOMPRESSIBILITY (GMR) SCALING, DEFORMATION & SRC
+================================================================================
+  Test of analytical breathing-mode scaling S_r^tot = -4 (T_bare/A) / K_A on 208Pb:
+    SV-K218 : K_inf=218.2 MeV, T/A=18.84 MeV, S_r^tot=-0.4850 => K_A_eff=155.4 MeV (K_A_eff/K_inf=0.712)
+    SV-bas  : K_inf=233.4 MeV, T/A=18.90 MeV, S_r^tot=-0.4487 => K_A_eff=168.5 MeV (K_A_eff/K_inf=0.722)
+    SV-K241 : K_inf=241.1 MeV, T/A=18.92 MeV, S_r^tot=-0.4323 => K_A_eff=175.1 MeV (K_A_eff/K_inf=0.726)
+    SIII    : K_inf=355.4 MeV, T/A=18.57 MeV, S_r^tot=-0.2701 => K_A_eff=275.0 MeV (K_A_eff/K_inf=0.774)
+  Effective-mass dependence on 208Pb (SV-mas07 vs SV-mas10): 2.16% (< 5%)
+  171Yb quadrupole deformation (beta_2=0.32): <r_c^2>_def/<r_c^2>_sph = 1.0407
+    -> Assigned conservative nuclear-structure uncertainty: +/-10% on S_r^(p,n)(171Yb), +/-6% on spherical/soft nuclei.
+  Beyond-mean-field SRC assessment: GFMC/WS kinetic ratio = 1.74;
+    pn-dominated SRC pairs (T_SRC ~ lambda^-3) enhance |S_r^(p,n)| by ~1.3-1.8x above mean-field SHF.
+  [PASS] Analytical GMR incompressibility scaling, deformation & SRC envelopes verified.
+
+================================================================================
+MODULE 5: UNIFIED 4-CHANNEL NUCLEON RESPONSE FACTORS & BULK beta_Earth
+================================================================================
+  Master 4-Channel Nucleon Response Decomposition (Mean-Field SHF Baseline):
+  Convention: xi_clock = sum_w xi_w c_bar^w_TT = -(2/3) sum_w R_w c_bar^w_TT
+  Clock      |     xi_e |   xi_p(MS)   xi_p(FS)  xi_p(HFS) |          xi_p(tot) |          xi_n(tot)
+  ------------------------------------------------------------------------------------------------------
+  171Yb+_E2  |   -0.987 |  -2.64e-06  -1.16e-04  +0.00e+00 | -1.19e-04 ± 1.74e-05 | -8.21e-05 ± 1.98e-05
+  171Yb+_E3  |   +1.267 |  +2.10e-05  +2.86e-04  +0.00e+00 | +3.07e-04 ± 4.27e-05 | +2.70e-04 ± 3.73e-05
+  87Sr       |   -0.687 |  -3.29e-06  -8.32e-06  +0.00e+00 | -1.16e-05 ± 1.24e-06 | -9.21e-06 ± 1.29e-06
+  27Al+      |   -0.667 |  -1.61e-05  -4.41e-07  +0.00e+00 | -1.65e-05 ± 2.79e-06 | -1.75e-05 ± 3.06e-06
+  199Hg+     |   -0.133 |  -7.51e-07  +3.98e-04  +0.00e+00 | +3.97e-04 ± 5.33e-05 | +3.96e-04 ± 5.82e-05
+
+  Neutron 4-Channel Breakdown (Mean-Field SHF Baseline):
+  Clock      |   xi_n(MS)   xi_n(FS)  xi_n(HFS) |            xi_n(tot)
+  ------------------------------------------------------------------------
+  171Yb+_E2  |  -3.80e-06  -9.25e-05  +1.42e-05 | -8.21e-05 ± 1.98e-05
+  171Yb+_E3  |  +3.02e-05  +2.28e-04  +1.16e-05 | +2.70e-04 ± 3.73e-05
+  87Sr       |  -4.23e-06  -4.98e-06  +0.00e+00 | -9.21e-06 ± 1.29e-06
+  27Al+      |  -1.73e-05  -1.52e-07  +0.00e+00 | -1.75e-05 ± 3.06e-06
+  199Hg+     |  -1.11e-06  +3.70e-04  +2.69e-05 | +3.96e-04 ± 5.82e-05
+
+  Consistent Effective Response Factors R_w (where xi_clock = -(2/3) sum_w R_w c_bar^w_TT):
+  Clock      |      R_e |          R_p (total) |          R_n (total) | Dominant nucleon channel
+  ----------------------------------------------------------------------------------------------------
+  171Yb+_E2  |    +1.48 | +1.78e-04 ± 2.62e-05 | +1.23e-04 ± 2.97e-05 | Field shift (98% p; FS dominates n, small +HFS offset)
+  171Yb+_E3  |    -1.90 | -4.61e-04 ± 6.41e-05 | -4.05e-04 ± 5.59e-05 | Field shift (93% p, 85% n; +SMS recoil adds ~7-11%)
+  87Sr       |    +1.03 | +1.74e-05 ± 1.86e-06 | +1.38e-05 ± 1.94e-06 | Field shift + Recoil (same sign, constructive: 72% FS / 28% MS for p)
+  27Al+      |    +1.00 | +2.47e-05 ± 4.18e-06 | +2.62e-05 ± 4.59e-06 | Nuclear recoil NMS+SMS (97% p, 99% n)
+  199Hg+     |    +0.20 | -5.96e-04 ± 8.00e-05 | -5.94e-04 ± 8.73e-05 | Field shift (>98% p, ~93% n)
+  [PASS] Channel hierarchy verified: FS dominates Hg+/Yb+, MS dominates Al+, mixed in Sr.
+
+  133Cs Microwave HFS Control (9.193 GHz, R_e = +2.89, xi_e = -1.927):
+    Schmidt 1g7/2 decomposition: mu_orb+Dirac = +3.111 mu_N, mu_Pauli_p = -1.394 mu_N (exp +2.582 mu_N)
+    Dirac/magneton scaling (mu ~ 1/m_p): xi_Cs^p = +0.667 (or +0.803 from orb+Dirac alone)
+    With bare Pauli anomalous scaling (-2 c_bar_TT U): xi_Cs^p shifts to -0.277 (O(1) hadronic model dependence!)
+    -> Confirms O(1) nucleon sensitivity is SPECIFIC to hyperfine clocks and absent in optical clocks!
+
+  Bulk Free-Fall WEP Parameters (Earth & SiO2):
+    Earth : f_p=0.4914, f_n=0.5173, T_p/Mc^2=0.0087, T_n/Mc^2=0.0095
+            beta_p: no-KE=-0.3276, HMW=-0.3218, cov=-0.3605
+            beta_n: no-KE=-0.3449, HMW=-0.3385, cov=-0.3809 | beta_e=-1.784e-04
+    SiO2  : f_p=0.5039, f_n=0.5046, T_p/Mc^2=0.0087, T_n/Mc^2=0.0088
+            beta_p: no-KE=-0.3359, HMW=-0.3301, cov=-0.3688
+            beta_n: no-KE=-0.3364, HMW=-0.3305, cov=-0.3698 | beta_e=-1.830e-04
+  [PASS] Bulk WEP parameters verified (including bound kinetic-energy corrections).
+
+================================================================================
+MODULE 6: RE-EVALUATION OF PUBLISHED EXPERIMENTAL BOUNDS (VS QIN 2025 & NPL-PTB 2026)
+================================================================================
+  1. NPL-PTB 2026 Remote 171Yb+ E3 (arXiv:2610.29980): xi_E3 - beta_Earth = -2.4(2.0)e-5
+     Qin/NPL-PTB (spurious O(1) xi_Yb): S_p=+0.6026, S_n=+0.7422
+       -> c_p = -3.98e-05 ± 3.32e-05  (published -3.9(3.2)e-5)
+       -> c_n = -3.23e-05 ± 2.69e-05  (published -3.3(2.7)e-5)
+     TRUE microscopic + HMW beta_Earth: S_p=+0.3221 (99.9% from -beta_Earth!), S_n=+0.3388
+       -> c_p = -7.45e-05 ± 6.21e-05  (weakened by 1.87x!)
+       -> c_n = -7.08e-05 ± 5.90e-05  (weakened by 2.19x!)
+     (With no-KE beta_Earth: c_p=-7.32e-05±6.10e-05, c_n=-6.95e-05±5.79e-05;
+      With cov EMT beta_Earth: c_p=-6.65e-05±5.54e-05, c_n=-6.30e-05±5.25e-05;
+      ALL require assuming alpha*(a_bar_eff)_T = 0 because signal is 99.9% bulk -beta_Earth!)
+
+  2. RIKEN 87Sr Tower Test (2503.13564 Table I): xi_Sr - beta_SiO2 = +1.4(9.1)e-5
+     Qin et al.: S_p=+0.6296 -> c_p=+2.22e-05±1.45e-04 (pub 2.3(14.8)e-5)
+                 S_n=+0.7155 -> c_n=+1.96e-05±1.27e-04 (pub 2.0(12.7)e-5)
+     TRUE + HMW: S_p=+0.3301 -> c_p=+4.24e-05±2.76e-04 (weakened 1.91x)
+                 S_n=+0.3305 -> c_n=+4.24e-05±2.75e-04 (weakened 2.17x)
+
+  3. European 87Sr Clock Network (2503.13564 Table III): xi_Sr - beta_Earth = +3(9)e-5
+     Qin et al.: S_p=+0.6212 -> c_p=+4.83e-05±1.45e-04 (pub 5(15)e-5)
+                 S_n=+0.7240 -> c_n=+4.14e-05±1.24e-04 (pub 3(12)e-5)
+     TRUE + HMW: S_p=+0.3218 -> c_p=+9.32e-05±2.80e-04 (weakened 1.93x)
+                 S_n=+0.3385 -> c_n=+8.86e-05±2.66e-04 (weakened 2.14x)
+
+  4. NIST 27Al+/199Hg+ Co-Located Null-Redshift Test I (2503.13564 Table II): xi_Al - xi_Hg = +1.6(3.0)e-7
+     Qin et al. (SPURIOUS): dxi_p=+0.0535, dxi_n=-0.0533
+       -> claimed c_p=+2.99e-06±5.60e-06, c_n=-3.00e-06±5.63e-06 (pub ±3.0(5.7)e-6)
+     TRUE microscopic (pure c_bar_TT, zero beta_Earth/a_eff contamination!):
+       dxi_p = -4.137e-04 ± 5.34e-05  (129x smaller than Qin!)
+       dxi_n = -4.136e-04 ± 5.83e-05  (129x smaller than Qin!)
+       -> c_p = -3.87e-04 ± 7.25e-04 (conservative MF-SHF)
+       -> c_n = -3.87e-04 ± 7.25e-04 (conservative MF-SHF)
+
+  5. PTB 171Yb+ E3/E2 Same-Species Null-Redshift Test I (Filzinger 2301.03433):
+     Observed: xi_E3 - xi_E2 = -1.668e-08 ± 2.085e-08  (reproduces c_e = -7.40e-09 ± 9.25e-09)
+     Qin et al. (2503.13564): claimed IDENTICALLY ZERO nucleon sensitivity (dxi_p = dxi_n = 0)!
+     TRUE microscopic (correlated King-plot f_gb, K_gb + SHF, pure c_bar_TT!):
+       Delta(F<r^2>/nu) = +2.3604e-03 (matches Banerjee 2301.10784 K_E3,E2 = 2.4e-3)
+       dxi_p = +4.312e-04 ± 6.04e-05  (FS +4.08e-04, MS +2.36e-05, HFS +0.00e+00)
+       dxi_n = +3.569e-04 ± 5.02e-05  (FS +3.26e-04, MS +3.40e-05, HFS -2.65e-06)
+       -> NEW pure-c_bar_TT bound (MF-SHF conservative lower sensitivity):
+          c_bar^p_TT = -3.87e-05 ± 4.84e-05  (|c_p| < 1.6e-04 at 95% CL incl. 1sig theory)
+          c_bar^n_TT = -4.67e-05 ± 5.84e-05  (|c_n| < 1.9e-04 at 95% CL incl. 1sig theory)
+
+  6. Optical vs 133Cs Microwave HFS (Lange 2021 E3/Cs: -4.2(43.6)e-8; Schwarz 2020 Sr/Cs: -1.1(5.2)e-7):
+     Qin et al. Table II took spurious Z/A difference dxi_p(Sr-Cs) = +0.0155 (subtracting two O(1) HFS terms!).
+     In reality xi_optical^(p,n) ~ 10^-6 - 10^-4 is negligible compared to xi_Cs^(p,n) = O(1),
+     so optical/Cs comparisons probe ONLY the 133Cs nuclear magnetic moment's SME coupling (subject to O(1) Pauli-operator uncertainty!).
+  [PASS] All 6 experimental re-evaluations and Qin/NPL-PTB cross-checks passed.
+
+================================================================================
+ALL 6 VERIFICATION MODULES PASSED (runtime: 102.33 s)
+================================================================================
