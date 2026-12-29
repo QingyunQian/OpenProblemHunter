@@ -3,16 +3,17 @@
 Independent high-precision verification suite for PC-003378:
 "Subtracting crossed-channel contour contributions in the AdS partial-wave limit"
 
-Verifies all analytic theorems and numerical convergence claims across:
-  Suite 1: Exact finite-R algebraic, monodromy, and shadow-symmetry identities
+Verifies all proved identities, exact d = 2, 4 subtractions, universal spurious-pole
+cancellation, and numerically supported extensions across:
+  Suite 1: Exact finite-R algebraic, monodromy, principal-series shadow ratio, & F_R = w*tanh(R*w) counterexample
   Suite 2: Universal spurious-pole cancellation across d = 2, 3, 4, 5, 6 and d = 3 eq. (A.13) monodromy
-  Suite 3: d = 2 heavy scalar exchange (mu = 3.1, ell = 0, 2, 4; safe, both LHC sides, exact cut lips)
+  Suite 3: d = 2 heavy scalar exchange (mu = 3.1, ell = 0, 2; safe, both LHC sides, exact cut lips)
   Suite 4: d = 2 light scalar exchange (mu = 1.5, 0.4; positive & negative LHC; Form I vs Form III)
   Suite 5: d = 2 spinning exchange (ell_hat = 2, ell = 2; both LHC sides)
   Suite 6: d = 2 one-loop AdS_3 bubble (genuine two-particle LHC s <= 0, no light operators below 2*Delta_phi)
   Suite 7: d = 4 (AdS_5/CFT_4 -> 5D flat space) scalar exchange (mu = 3.1, ell = 0, 2)
-  Suite 8: d = 3 (odd dimension: AdS_4/CFT_3 -> 4D Minkowski) scalar exchange (mu = 2.5, ell = 0, 2, both LHC sides)
-  Suite 9: Complex-s wrapped-contour exponent inequalities (safe-region decay & negative-LHC bound Delta_E < pi*y)
+  Suite 8: d = 3 (conjectured odd-d extension: AdS_4/CFT_3 -> 4D Minkowski) scalar exchange (mu = 2.5, ell = 0, 2)
+  Suite 9: Complex-s saddle exponent checks (safe-region decay, grid check of Delta_E < pi*Im sqrt(s), exact threshold slope)
 
 Dependencies: Python 3, mpmath, numpy.
 """
@@ -317,6 +318,38 @@ def run_suite_1():
         e20, e40 = abs(R2_20 - 1), abs(R2_40 - 1)
         print(f"  [1f] Shadow ratio d={d_i}: |R_0-1|={mp.nstr(abs(R0-1),2)}, |R_2(R=20)-1|={mp.nstr(e20,4)}, |R_2(R=40)-1|={mp.nstr(e40,4)}, ratio={mp.nstr(e20/e40,4)} (expect ~8, O(R^-3))")
         all_ok &= (abs(R0 - 1) == 0) and (e20 < mp.mpf("1e-4")) and (e20 / e40 > mp.mpf("7.9"))
+
+    # 1g. Shadow-symmetric off-cut counterexample F_R(Delta) = w * tanh(R*w), w = (Delta - d/2)/R:
+    #   - Exact shadow symmetry F_R(d - Delta) == F_R(Delta) and real-analyticity F_R(Delta*) == conj(F_R(Delta))
+    #   - Directly on Re(Delta) = d/2 (w = i*y): F_R = -y*tan(R*y) is strictly real (Proposition 1 applies here)
+    #   - Off the cut s = -y^2 +- i*eps (eps > 0, Re(w) > 0), taking R -> inf FIRST gives F_R -> sqrt(s),
+    #     and then eps -> 0+ gives +-i*y with nonzero discontinuity 2*i*y (showing no general off-cut no-go!)
+    d_ce = mp.mpf(3)
+    R_ce = mp.mpf(1000)
+    def F_ce(D_val, R_val=R_ce, d_val=d_ce):
+        w_val = (D_val - d_val / 2) / R_val
+        return w_val * mp.tanh(R_val * w_val)
+
+    D_gen = mp.mpc("2.37", "4.19")
+    err_sh = abs(F_ce(d_ce - D_gen) - F_ce(D_gen))
+    err_ra = abs(F_ce(mp.conj(D_gen)) - mp.conj(F_ce(D_gen)))
+    # On Re(Delta) = d/2 (w = i*y)
+    y_ce = mp.mpf("1.7")
+    val_on_line = F_ce(d_ce / 2 + 1j * R_ce * y_ce)
+    exact_on_line = -y_ce * mp.tan(R_ce * y_ce)
+    err_line = abs(val_on_line - exact_on_line)
+    # Off the cut s = -y^2 +- i*eps, R -> inf before eps -> 0+
+    eps_ce = mp.mpf("0.1")
+    s_up, s_dn = mp.mpc(-y_ce * y_ce, +eps_ce), mp.mpc(-y_ce * y_ce, -eps_ce)
+    w_up, w_dn = mp.sqrt(s_up), mp.sqrt(s_dn)
+    f_up, f_dn = F_ce(d_ce / 2 + R_ce * w_up), F_ce(d_ce / 2 + R_ce * w_dn)
+    err_up = abs(f_up - w_up)
+    err_dn = abs(f_dn - w_dn)
+    disc_ce = f_up - f_dn
+    print(f"  [1g] Counterexample F_R=w*tanh(Rw): shadow_err={mp.nstr(err_sh,3)}, real_an_err={mp.nstr(err_ra,3)}, on-line |Im|={mp.nstr(abs(val_on_line.imag),3)}")
+    print(f"       off-cut R=1000 at s=-2.89+-0.1i: |F-sqrt(s)|={mp.nstr(max(err_up, err_dn),4)}, Disc={mp.nstr(disc_ce,6)} (expect ~2i*1.7)")
+    all_ok &= (err_sh < mp.mpf("1e-45")) and (err_ra < mp.mpf("1e-45")) and (err_line < mp.mpf("1e-45"))
+    all_ok &= (abs(val_on_line.imag) < mp.mpf("1e-45")) and (max(err_up, err_dn) < mp.mpf("1e-20")) and (abs(disc_ce.imag - 2 * y_ce) < mp.mpf("1e-2"))
 
     print(f"  SUITE 1 STATUS: {'PASS' if all_ok else 'FAIL'}")
     return all_ok
@@ -981,7 +1014,7 @@ def build_W_grid_d3(R_f, mu_f, N_u, N_w, N_rad_t):
 
 def run_suite_8():
     print("\n" + "=" * 78)
-    print("SUITE 8: d = 3 (ODD DIMENSION: AdS_4/CFT_3 -> 4D MINKOWSKI) SCALAR EXCHANGE")
+    print("SUITE 8: d = 3 (CONJECTURED ODD-d EXTENSION: AdS_4/CFT_3 -> 4D MINKOWSKI)")
     print("=" * 78)
     mp.mp.dps = 30
     all_ok = True
@@ -1129,7 +1162,7 @@ def run_suite_9():
                 excess = dF - mp.pi * w.imag
                 if excess > max_excess:
                     max_excess = excess
-    print(f"  [9c] Global exact-saddle bound (all mu in [0.05,3.1], Re(s)<4-mu^2): max(Delta_E - pi*Im(sqrt(s))) = {mp.nstr(max_excess, 4)} (< 0!)")
+    print(f"  [9c] Finite-grid saddle check (mu in [0.05,3.1], Re(s)<4-mu^2): max(Delta_E - pi*Im(sqrt(s))) = {mp.nstr(max_excess, 4)} (< 0)")
     all_ok &= max_excess < 0
 
     # Verify exact positive-LHC threshold slope 2*arccos(mu/sqrt(4 - s0))
@@ -1158,18 +1191,18 @@ def run_suite_9():
 def main():
     t0 = time.time()
     print("=" * 78)
-    print("PC-003378 INDEPENDENT VERIFICATION SUITE (ALL DIMENSIONS d = 2, 3, 4, 5, 6)")
+    print("PC-003378 INDEPENDENT VERIFICATION SUITE (PROVED d=2,4 & CONJECTURED d>=2 EXTENSIONS)")
     print("=" * 78)
     results = [
-        ("Suite 1 (Exact algebraic/monodromy/shadow)", run_suite_1()),
-        ("Suite 2 (Spurious poles d=2..6 & d=3 A.13)", run_suite_2()),
-        ("Suite 3 (d=2 heavy exchange + cut lips)   ", run_suite_3()),
-        ("Suite 4 (d=2 light exchange pos/neg LHC)  ", run_suite_4()),
-        ("Suite 5 (d=2 spinning exchange lhat=2)    ", run_suite_5()),
-        ("Suite 6 (d=2 1-loop AdS3 bubble)          ", run_suite_6()),
-        ("Suite 7 (d=4 5D flat-space exchange)      ", run_suite_7()),
-        ("Suite 8 (d=3 4D Minkowski odd-d exchange) ", run_suite_8()),
-        ("Suite 9 (Exponent & safe-region bounds)   ", run_suite_9()),
+        ("Suite 1 (Exact identities & F_R=w*tanh(Rw))", run_suite_1()),
+        ("Suite 2 (Spurious poles d=2..6 & d=3 A.13) ", run_suite_2()),
+        ("Suite 3 (d=2 heavy exchange + cut lips)    ", run_suite_3()),
+        ("Suite 4 (d=2 light exchange pos/neg LHC)   ", run_suite_4()),
+        ("Suite 5 (d=2 spinning exchange lhat=2)     ", run_suite_5()),
+        ("Suite 6 (d=2 1-loop AdS3 bubble)           ", run_suite_6()),
+        ("Suite 7 (d=4 5D flat-space exchange)       ", run_suite_7()),
+        ("Suite 8 (d=3 conjectured odd-d extension)  ", run_suite_8()),
+        ("Suite 9 (Saddle grid & safe-region checks) ", run_suite_9()),
     ]
     print("\n" + "=" * 78)
     print("FINAL SUMMARY")

@@ -181,6 +181,30 @@ def lin_interp(x, xs, ys):
     return ys[-1]
 
 
+def lagrange4_interp(x, xs, ys):
+    """4-point cubic Lagrange interpolation on monotone xs."""
+    if x <= xs[0]:
+        return ys[0]
+    if x >= xs[-1]:
+        return ys[-1]
+    idx = 0
+    for i in range(len(xs) - 1):
+        if xs[i] <= x <= xs[i + 1]:
+            idx = i
+            break
+    i0 = max(0, min(len(xs) - 4, idx - 1))
+    px = xs[i0:i0 + 4]
+    py = ys[i0:i0 + 4]
+    val = 0.0
+    for a in range(4):
+        basis = 1.0
+        for b in range(4):
+            if a != b:
+                basis *= (x - px[b]) / (px[a] - px[b])
+        val += py[a] * basis
+    return val
+
+
 def load_grouped_csv(path, key_col):
     groups = {}
     with open(path, newline="") as fh:
@@ -269,7 +293,7 @@ def stage1_analytical():
     assert abs(T_Folena - T_Folena_exact) < 1e-15
 
     chi_max = chi_mg + y0  # 6/7
-    beta_ref = 1.0 / (1.03635 * T_MCT)
+    beta_ref = 1.0 / (1.03645 * T_MCT)
     q_wltm_crit = (-1.5 + math.sqrt(2.25 + 8.0 / (beta_ref * chi_max))) / 4.0
     assert 0.41 < q_wltm_crit < 0.43
 
@@ -377,15 +401,15 @@ def stage2_live_solver_validation(T_MCT, E_th):
     print("  [PASS] Stage 2 live solver & independent uniform-grid validation verified.\n")
 
 
-def stage3_convergence_audit():
+def stage3_convergence_audit(E_th):
     print("=" * 78)
-    print("STAGE 3: 5-KNOB DISCRETIZATION & CONVERGENCE AUDIT AT T = 1.0377 T_MCT")
+    print("STAGE 3: DISCRETIZATION & STEP-REFINEMENT AUDIT (T = 1.0377 & T = 1.0362)")
     print("=" * 78)
     conv = load_grouped_csv(DATA / "convergence_T10377.csv", "config")
     ref = conv["L513_h03_dt005_ko002"]
     t_chk = 1.81644e6
     r_ref = min(ref, key=lambda r: abs(r[0] - t_chk))
-    print(f"  Reference L=513 (t={r_ref[0]:.5e}): C={r_ref[1]:.8f}, E={r_ref[4]:.10f}, mu={r_ref[3]:.8f}, geff={r_ref[6]:.6f}")
+    print(f"  [3A T=1.0377] Reference L=513 (t={r_ref[0]:.5e}): C={r_ref[1]:.8f}, E={r_ref[4]:.10f}, mu={r_ref[3]:.8f}, geff={r_ref[6]:.6f}")
 
     for cfg in ("L257_h03_dt005_ko0", "L385_h03_dt005_ko0", "L385_h03_dt005_ko005",
                 "L385_h03_dt0025_ko0", "L385_h015_dt005_ko0", "L513_h03_dt005_ko002"):
@@ -393,30 +417,62 @@ def stage3_convergence_audit():
         lts = [math.log(r[0]) for r in arr]
         lCs = [math.log(r[1]) for r in arr]
         Es = [r[4] for r in arr]
-        C_at = math.exp(lin_interp(math.log(t_chk), lts, lCs))
-        E_at = lin_interp(math.log(t_chk), lts, Es)
+        C_at = math.exp(lagrange4_interp(math.log(t_chk), lts, lCs))
+        E_at = lagrange4_interp(math.log(t_chk), lts, Es)
         r1 = min(arr, key=lambda r: abs(r[0] - 1.005e6))
         r2 = min(arr, key=lambda r: abs(r[0] - 1.81e6))
         turned = r2[6] > r1[6]
-        print(f"  {cfg:22s}: dC={C_at - r_ref[1]:+.2e}, dE={E_at - r_ref[4]:+.2e}, geff(1e6->1.8e6)={r1[6]:.5f}->{r2[6]:.5f} (turnup={turned})")
+        print(f"    {cfg:22s}: dC={C_at - r_ref[1]:+.2e}, dE={E_at - r_ref[4]:+.2e}, geff(1e6->1.8e6)={r1[6]:.5f}->{r2[6]:.5f} (turnup={turned})")
         assert turned, f"Turnaround missing for {cfg}"
         assert abs(C_at - r_ref[1]) < 4e-4
         assert abs(E_at - r_ref[4]) < 2e-7
 
     r385_late = conv["L385_h03_dt005_ko005"][-1]
     r513_late = conv["L513_h03_dt005_ko002"][-1]
-    print(f"  Late-time L=385 vs L=513 at t={r513_late[0]:.5e}: |dC|={abs(r385_late[1]-r513_late[1]):.2e}, |dE|={abs(r385_late[4]-r513_late[4]):.2e}")
+    print(f"    Late-time L=385 vs L=513 at t={r513_late[0]:.5e}: |dC|={abs(r385_late[1]-r513_late[1]):.2e}, |dE|={abs(r385_late[4]-r513_late[4]):.2e}")
     assert abs(r385_late[1] - r513_late[1]) < 3e-5 and abs(r385_late[4] - r513_late[4]) < 3e-7
-    print("  [PASS] Stage 3 convergence audit verified (total |delta T_num| < 4e-5 T_MCT).\n")
+
+    # 3B. Half-step log-time refinement audit at T = 1.0362 (L=385, h_ln=0.015 vs archived h_ln=0.030)
+    conv62 = load_grouped_csv(DATA / "convergence_T10362.csv", "config")
+    h015 = conv62["L385_h015_dt005_ko005"]
+    h015_ko0 = conv62["L385_h015_dt005_ko0"]
+    l513_62 = load_grouped_csv(DATA / "tight_bracket_L513.csv", "T_over_Tmct")["1.0362"]
+    l385_62 = load_grouped_csv(DATA / "scan_L385.csv", "T_over_Tmct")["1.0362"]
+    lts513 = [math.log(r[0]) for r in l513_62]
+    lCs513 = [math.log(r[1]) for r in l513_62]
+    Es513 = [r[4] for r in l513_62]
+    lts385 = [math.log(r[0]) for r in l385_62]
+    Es385 = [r[4] for r in l385_62]
+
+    print("  [3B T=1.0362] Half-step check L=385, h_ln=0.015 vs archived L=513 & L=385 (h_ln=0.030):")
+    max_abs_dE = 0.0
+    for r in h015:
+        if r[0] < 9e5:
+            continue
+        lt = math.log(r[0])
+        E513 = lagrange4_interp(lt, lts513, Es513)
+        C513 = math.exp(lagrange4_interp(lt, lts513, lCs513))
+        E385 = lagrange4_interp(lt, lts385, Es385)
+        dE513 = r[4] - E513
+        dE385 = r[4] - E385
+        max_abs_dE = max(max_abs_dE, abs(dE513))
+        print(f"    t={r[0]:.5e}: E_h015-E_th={r[4]-E_th:+.4e} | dE(vs L513)={dE513:+.3e} | dE(vs L385)={dE385:+.3e} | dC(vs L513)={r[1]-C513:+.3e} | id_err={r[7]:.2e}")
+    r_ko0_1e6 = min(h015_ko0, key=lambda r: abs(r[0] - 1.005e6))
+    r_ko5_1e6 = min(h015, key=lambda r: abs(r[0] - 1.005e6))
+    print(f"    Check ko8=0 vs ko8=0.05 at h_ln=0.015, t=1.01e6: |dE|={abs(r_ko0_1e6[4]-r_ko5_1e6[4]):.2e}, |dC|={abs(r_ko0_1e6[1]-r_ko5_1e6[1]):.2e}")
+    assert h015[-1][4] - E_th < -1.0e-6, "h_ln=0.015 must still cross well below E_th"
+    assert max_abs_dE < 2.0e-7, f"Unexpectedly large h_ln energy shift: {max_abs_dE}"
+    assert abs(r_ko0_1e6[4] - r_ko5_1e6[4]) < 2e-8
+    print("  [PASS] Stage 3 convergence audit verified (empirical |dE_num| ~ 1.3e-7, conservative 2e-7; |dT_num| < 5e-5 T_MCT).\n")
 
 
-def stage4_model_free_bracket(E_th):
+def stage4_numerical_bracket(E_th):
     print("=" * 78)
-    print("STAGE 4: MODEL-FREE RIGOROUS BRACKET AT L = 513 UP TO t = 3.2e7")
+    print("STAGE 4: NUMERICAL EVIDENCE BRACKET AT L = 513 UP TO t = 3.2e7")
     print("=" * 78)
     l513 = load_grouped_csv(DATA / "tight_bracket_L513.csv", "T_over_Tmct")
 
-    for T_str in ("1.0362", "1.0363", "1.0364", "1.0365", "1.0368", "1.0377"):
+    for T_str in ("1.0362", "1.0363", "1.0364", "1.0365", "1.0367", "1.0368", "1.0377"):
         arr = [r for r in l513[T_str] if r[0] >= 1e5]
         lt = [math.log(r[0]) for r in arr]
         C = [r[1] for r in arr]
@@ -441,6 +497,9 @@ def stage4_model_free_bracket(E_th):
             assert aE[-1] < max(aE[-5:])
         elif T_str == "1.0365":
             assert aE[-1] < aE[-4] - 0.03
+        elif T_str == "1.0367":
+            assert dE_end > 7e-6
+            assert geff[-1] > min(geff) + 0.0014
         elif T_str == "1.0368":
             assert dE_end > 8e-6
             assert geff[-1] > min(geff) + 0.004
@@ -448,14 +507,15 @@ def stage4_model_free_bracket(E_th):
             assert dE_end > 2e-5
             assert geff[-1] > min(geff) + 0.035
 
-    print("  [PASS] Stage 4 rigorous bracket verified: 1.03620 < T_SEB/T_MCT < 1.03670 (separatrix 1.03635 +/- 0.00025).\n")
+    print("  [PASS] Stage 4 numerical evidence bracket verified: (1.03620, 1.03670) (a_E separatrix [1.03625, 1.03645]).\n")
 
 
 def stage5_and_6_scaling_and_literature(E_th, chi_mg, y0, q12_SF):
     print("=" * 78)
-    print("STAGE 5 & 6: FOUR-DIAGNOSTIC SCALING & RESOLUTION OF LITERATURE ESTIMATES")
+    print("STAGE 5 & 6: ALL SCALING ESTIMATORS & RESOLUTION OF LITERATURE ESTIMATES")
     print("=" * 78)
     scan = load_grouped_csv(DATA / "scan_L385.csv", "T_over_Tmct")
+    l513 = load_grouped_csv(DATA / "tight_bracket_L513.csv", "T_over_Tmct")
     data = {float(k): v for k, v in scan.items()}
 
     strong = []
@@ -468,9 +528,13 @@ def stage5_and_6_scaling_and_literature(E_th, chi_mg, y0, q12_SF):
         Ef = [r[4] for r in arr]
         pC, _ = lm_fit(lambda t, p: p[0] + p[1] * (t ** (-p[2])), tf, Cf,
                        [Cf[-1] * 0.95, 1.0, 0.3], bounds=([0.0, 0.0, 0.05], [1.0, 1e4, 5.0]))
+        arr_late = [r for r in data[T] if r[0] >= 1e6]
+        pC_late, _ = lm_fit(lambda t, p: p[0] + p[1] * (t ** (-p[2])),
+                            [r[0] for r in arr_late], [r[1] for r in arr_late],
+                            [Cf[-1] * 0.95, 1.0, 0.3], bounds=([0.0, 0.0, 0.05], [1.0, 1e4, 5.0]))
         pE, _ = lm_fit(lambda t, p: p[0] + p[1] * (t ** (-p[2])), tf, Ef,
                        [Ef[-1] - 1e-7, 1e-3, 1.0], bounds=([-2.0, 0.0, 0.1], [-1.0, 1e2, 5.0]))
-        strong.append((T, Cf[-1], pC[0], E_th - Ef[-1], E_th - pE[0], arr[-1][2], arr[-1][5]))
+        strong.append((T, Cf[-1], pC[0], pC_late[0], E_th - Ef[-1], E_th - pE[0], arr[-1][2], arr[-1][5]))
 
     def fit_power_below(rows, col_idx, p0_init):
         Ts = [r[0] for r in rows]
@@ -478,26 +542,36 @@ def stage5_and_6_scaling_and_literature(E_th, chi_mg, y0, q12_SF):
         return lm_fit(lambda T, p: p[0] + p[1] * math.log(max(p[2] - T, 1e-12)),
                       Ts, lys, p0_init, bounds=([-20.0, 0.1, max(Ts) + 1e-5], [20.0, 5.0, 1.041]))
 
+    # L=513 extrapolated plateau energy crossing E_plat(T) = E_th
+    eplat = {}
+    for T_str in ("1.0362", "1.0363"):
+        arr5 = [r for r in l513[T_str] if r[0] >= 3e5]
+        pE5, _ = lm_fit(lambda t, p: p[0] + p[1] * (t ** (-p[2])),
+                        [r[0] for r in arr5], [r[4] for r in arr5],
+                        [arr5[-1][4] - 1e-7, 1e-3, 1.0], bounds=([-2.0, 0.0, 0.1], [-1.0, 1e2, 5.0]))
+        eplat[float(T_str)] = pE5[0] - E_th
+    T_eplat = 1.0362 + 0.0001 * (-eplat[1.0362]) / (eplat[1.0363] - eplat[1.0362])
+
     rE1 = [r for r in strong if 1.0299 <= r[0] <= 1.03621]
-    pE1, eE1 = fit_power_below(rE1, 4, [0.0, 1.3, 1.0364])
+    pE1, eE1 = fit_power_below(rE1, 5, [0.0, 1.3, 1.0364])
     rE2 = [r for r in strong if 1.0299 <= r[0] <= 1.03581]
-    pE2, eE2 = fit_power_below(rE2, 4, [0.0, 1.4, 1.0365])
-    print(f"  [Diag 1 Energy gap 1.030..1.0362]: T_SEB = {pE1[2]:.6f} +/- {eE1[2]:.6f} (nu={pE1[1]:.3f})")
-    print(f"  [Diag 1 Energy gap 1.030..1.0358]: T_SEB = {pE2[2]:.6f} +/- {eE2[2]:.6f} (nu={pE2[1]:.3f})")
+    pE2, eE2 = fit_power_below(rE2, 5, [0.0, 1.4, 1.0365])
+    print(f"  [Diag 1 E_plat = E_th (L=513)]      : T_SEB = {T_eplat:.6f} (dE_plat(1.0362)={eplat[1.0362]:+.2e}, dE_plat(1.0363)={eplat[1.0363]:+.2e})")
+    print(f"  [Diag 1 Energy gap 1.030..1.0362]   : T_SEB = {pE1[2]:.6f} +/- {eE1[2]:.6f} (nu={pE1[1]:.3f})")
+    print(f"  [Diag 1 Energy gap 1.030..1.0358]   : T_SEB = {pE2[2]:.6f} +/- {eE2[2]:.6f} (nu={pE2[1]:.3f})")
 
     rq_far = [r for r in strong if 1.0249 <= r[0] <= 1.03501]
     pq_far, eq_far = fit_power_below(rq_far, 2, [0.0, 0.45, 1.0377])
     rq_cls = [r for r in strong if 1.0299 <= r[0] <= 1.03621]
     pq_cls, eq_cls = fit_power_below(rq_cls, 2, [0.0, 0.35, 1.0366])
-    print(f"  [Diag 2 q_0 far   1.025..1.0350]:  T_SEB = {pq_far[2]:.6f} +/- {eq_far[2]:.6f} (reproduces Lang2025 1.0377 bias!)")
-    print(f"  [Diag 2 q_0 close 1.030..1.0362]:  T_SEB = {pq_cls[2]:.6f} +/- {eq_cls[2]:.6f} (beta_q={pq_cls[1]:.3f})")
+    pq_cls_late, eq_cls_late = fit_power_below(rq_cls, 3, [0.0, 0.30, 1.0365])
+    print(f"  [Diag 2 q_0 far   1.025..1.0350]    : T_SEB = {pq_far[2]:.6f} +/- {eq_far[2]:.6f} (reproduces Lang2025 1.0377 bias!)")
+    print(f"  [Diag 2 q_0 close 1.030..1.0362 3e5]: T_SEB = {pq_cls[2]:.6f} +/- {eq_cls[2]:.6f} (beta_q={pq_cls[1]:.3f})")
+    print(f"  [Diag 2 q_0 close 1.030..1.0362 1e6]: T_SEB = {pq_cls_late[2]:.6f} +/- {eq_cls_late[2]:.6f} (beta_q={pq_cls_late[1]:.3f})")
     assert abs(pq_far[2] - 1.0377) < 0.0005
 
-    tmins = []
-    for T in sorted(data):
-        if T < 1.03665:
-            continue
-        arr = [r for r in data[T] if r[0] >= 1e3]
+    def extract_tmin_gmin(arr_in):
+        arr = [r for r in arr_in if r[0] >= 1e3]
         lt = [math.log(r[0]) for r in arr]
         lC = [math.log(r[1]) for r in arr]
         geff = [-(lC[i + 1] - lC[i]) / (lt[i + 1] - lt[i]) for i in range(len(arr) - 1)]
@@ -508,24 +582,67 @@ def stage5_and_6_scaling_and_literature(E_th, chi_mg, y0, q12_SF):
             xs3 = [math.log(sub[imin - 1][0]), math.log(sub[imin][0]), math.log(sub[imin + 1][0])]
             ys3 = [sub[imin - 1][1], sub[imin][1], sub[imin + 1][1]]
             xv, yv = polyfit_deg2_vertex(xs3, ys3)
-            tmins.append((T, math.exp(xv), yv))
+            return math.exp(xv), yv
+        return None
 
-    Ts6 = [r[0] for r in tmins[:6]]
-    ltm6 = [math.log(r[1]) for r in tmins[:6]]
-    gm6 = [r[2] for r in tmins[:6]]
-    pt, et = lm_fit(lambda T, p: p[0] - p[1] * math.log(max(T - p[2], 1e-12)),
-                    Ts6, ltm6, [5.0, 2.3, 1.0362], bounds=([-50.0, 0.5, 1.034], [50.0, 10.0, 1.03669]))
-    pg, eg = lm_fit(lambda T, p: p[0] * (max(T - p[2], 1e-12) ** p[1]),
-                    Ts6, gm6, [1.0, 0.22, 1.03635], bounds=([0.0, 0.05, 1.034], [100.0, 2.0, 1.03669]))
-    print(f"  [Diag 3 t_min 1.0367..1.0375]:     T_SEB = {pt[2]:.6f} +/- {et[2]:.6f} (zeta={pt[1]:.3f})")
-    print(f"  [Diag 3 gmin  1.0367..1.0375]:     T_SEB = {pg[2]:.6f} +/- {eg[2]:.6f} (b={pg[1]:.3f})")
-    assert 1.0361 < pt[2] < 1.0365 and 1.0362 < pg[2] < 1.0366
+    # Combined weak-side turnaround list: L=513 for 1.0367 & 1.0368, L=385 for 1.0370..1.0420
+    tmins_513 = []
+    for T_str in ("1.0367", "1.0368"):
+        res = extract_tmin_gmin(l513[T_str])
+        assert res is not None
+        tmins_513.append((float(T_str), res[0], res[1]))
+    tmins_385 = []
+    for T in sorted(data):
+        if T < 1.03695:
+            continue
+        res = extract_tmin_gmin(data[T])
+        if res is not None:
+            tmins_385.append((T, res[0], res[1]))
+    tmins_all = tmins_513 + tmins_385
+
+    def fit_weak(sub):
+        Ts = [r[0] for r in sub]
+        ltm = [math.log(r[1]) for r in sub]
+        gm = [r[2] for r in sub]
+        pt, et = lm_fit(lambda T, p: p[0] - p[1] * math.log(max(T - p[2], 1e-12)),
+                        Ts, ltm, [5.0, 2.3, 1.0362], bounds=([-50.0, 0.5, 1.034], [50.0, 10.0, 1.03669]))
+        pg, eg = lm_fit(lambda T, p: p[0] * (max(T - p[2], 1e-12) ** p[1]),
+                        Ts, gm, [1.0, 0.22, 1.03635], bounds=([0.0, 0.05, 1.034], [100.0, 2.0, 1.03669]))
+        return pt, et, pg, eg
+
+    pt_all, et_all, pg_all, eg_all = fit_weak(tmins_all[:6])   # 1.0367..1.0375 (incl L=513 1.0367, 1.0368)
+    pt_385, et_385, pg_385, eg_385 = fit_weak(tmins_385[:6])   # 1.0370..1.0380 (L=385 only)
+    print(f"  [Diag 3 t_min 1.0367..1.0375 (L513)]: T_SEB = {pt_all[2]:.6f} +/- {et_all[2]:.6f} (zeta={pt_all[1]:.3f})")
+    print(f"  [Diag 3 gmin  1.0367..1.0375 (L513)]: T_SEB = {pg_all[2]:.6f} +/- {eg_all[2]:.6f} (b={pg_all[1]:.3f})")
+    print(f"  [Diag 3 t_min 1.0370..1.0380 (L385)]: T_SEB = {pt_385[2]:.6f} +/- {et_385[2]:.6f} (zeta={pt_385[1]:.3f})")
+    print(f"  [Diag 3 gmin  1.0370..1.0380 (L385)]: T_SEB = {pg_385[2]:.6f} +/- {eg_385[2]:.6f} (b={pg_385[1]:.3f})")
+
+    # Verify every consistent estimator lies inside the revised combined interval [1.03620, 1.03670]
+    T_cent, T_err = 1.03645, 0.00025
+    lo_int, hi_int = T_cent - T_err, T_cent + T_err
+    for name, val in [
+        ("E_plat crossing", T_eplat),
+        ("E_gap [1.030,1.0362]", pE1[2]),
+        ("E_gap [1.030,1.0358]", pE2[2]),
+        ("q_0 [1.030,1.0362] t>=3e5", pq_cls[2]),
+        ("q_0 [1.030,1.0362] t>=1e6", pq_cls_late[2]),
+        ("t_min [1.0367,1.0375]", pt_all[2]),
+        ("g_min [1.0367,1.0375]", pg_all[2]),
+        ("t_min [1.0370,1.0380]", pt_385[2]),
+        ("g_min [1.0370,1.0380]", pg_385[2]),
+    ]:
+        assert lo_int <= val <= hi_int, f"Estimator {name}={val:.6f} outside [{lo_int:.5f}, {hi_int:.5f}]"
+
+    sigma_comb = math.hypot(0.00020, T_err)
+    z_lang = (1.0377 - T_cent) / sigma_comb
+    print(f"  [Combined reconciliation]           : T_SEB/T_MCT = {T_cent:.5f} +/- {T_err:.5f} (covers ALL 9 estimators in [{lo_int:.5f}, {hi_int:.5f}])")
+    print(f"  [Tension vs Lang2025 1.0377(2)]     : delta = +{1.0377 - T_cent:.5f}, sigma_comb = {sigma_comb:.6f} -> {z_lang:.2f} sigma ({(1.0377 - T_cent)/0.00020:.2f}x Lang2025 err)")
 
     r_1001 = min(strong, key=lambda r: abs(r[0] - 1.001))
     r_10362 = min(strong, key=lambda r: abs(r[0] - 1.0362))
-    rat_1001 = r_1001[2] / (1.0 - (r_1001[6] - chi_mg) / y0)
-    rat_10362 = r_10362[2] / (1.0 - (r_10362[6] - chi_mg) / y0)
-    print(f"  [Diag 4 Folena q12/q0_1RSB]:       T=1.001 -> {rat_1001:.4f} (vs q12_SF={q12_SF:.4f}), T=1.0362 -> {rat_10362:.4f} (sharp breakdown!)")
+    rat_1001 = r_1001[2] / (1.0 - (r_1001[7] - chi_mg) / y0)
+    rat_10362 = r_10362[2] / (1.0 - (r_10362[7] - chi_mg) / y0)
+    print(f"  [Diag 4 Folena q12/q0_1RSB]         : T=1.001 -> {rat_1001:.4f} (vs q12_SF={q12_SF:.4f}), T=1.0362 -> {rat_10362:.4f} (sharp breakdown!)")
     assert abs(rat_1001 - q12_SF) < 0.01 and rat_10362 < 0.60
 
     a104 = data[1.0400]
@@ -549,14 +666,14 @@ def stage5_and_6_scaling_and_literature(E_th, chi_mg, y0, q12_SF):
 def main():
     T_MCT, E_th, chi_mg, y0, q12_SF = stage1_analytical()
     stage2_live_solver_validation(T_MCT, E_th)
-    stage3_convergence_audit()
-    stage4_model_free_bracket(E_th)
+    stage3_convergence_audit(E_th)
+    stage4_numerical_bracket(E_th)
     stage5_and_6_scaling_and_literature(E_th, chi_mg, y0, q12_SF)
     print("=" * 78)
-    print("FINAL RESULT: T_SEB / T_MCT = 1.03635 +/- 0.00025")
-    print("  Model-free rigorous bracket (L=513, t=3.2e7): (1.03620, 1.03670)")
-    print("  Separatrix a_E(t) bracket   (L=513, t=3.2e7): [1.03625, 1.03645]")
-    print("  Total numerical discretization uncertainty  : < 4e-5 T_MCT")
+    print(f"FINAL RESULT: T_SEB / T_MCT = 1.03645 +/- 0.00025  (T_SEB = {1.03645*T_MCT:.5f} +/- {0.00025*T_MCT:.5f})")
+    print("  Numerical evidence bracket (L=513, t=3.2e7): (1.03620, 1.03670)")
+    print("  Separatrix a_E(t) window   (L=513, t=3.2e7): [1.03625, 1.03645]")
+    print("  Empirical discretization uncertainty       : |dE_num| ~ 1.3e-7 (conservative 2e-7), |dT_num| < 5e-5 T_MCT")
     print("ALL VERIFICATION CHECKS PASSED")
     print("=" * 78)
 

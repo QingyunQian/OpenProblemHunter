@@ -34,20 +34,27 @@ STAGE 2: LIVE COMPILED SOLVER VALIDATION & INDEPENDENT CROSS-CHECKS
   [PASS] Stage 2 live solver & independent uniform-grid validation verified.
 
 ==============================================================================
-STAGE 3: 5-KNOB DISCRETIZATION & CONVERGENCE AUDIT AT T = 1.0377 T_MCT
+STAGE 3: DISCRETIZATION & STEP-REFINEMENT AUDIT (T = 1.0377 & T = 1.0362)
 ==============================================================================
-  Reference L=513 (t=1.81644e+06): C=0.17182382, E=-1.6904445946, mu=5.99993623, geff=0.117732
-  L257_h03_dt005_ko0    : dC=-1.50e-05, dE=-8.41e-08, geff(1e6->1.8e6)=0.11709->0.11771 (turnup=True)
-  L385_h03_dt005_ko0    : dC=-1.08e-06, dE=-4.44e-09, geff(1e6->1.8e6)=0.11701->0.11774 (turnup=True)
-  L385_h03_dt005_ko005  : dC=-5.32e-07, dE=-1.40e-08, geff(1e6->1.8e6)=0.11701->0.11773 (turnup=True)
-  L385_h03_dt0025_ko0   : dC=-5.70e-08, dE=-9.43e-09, geff(1e6->1.8e6)=0.11701->0.11774 (turnup=True)
-  L385_h015_dt005_ko0   : dC=+3.44e-04, dE=-3.26e-08, geff(1e6->1.8e6)=0.11624->0.11661 (turnup=True)
-  L513_h03_dt005_ko002  : dC=+0.00e+00, dE=+0.00e+00, geff(1e6->1.8e6)=0.11701->0.11773 (turnup=True)
-  Late-time L=385 vs L=513 at t=1.82190e+07: |dC|=1.83e-05, |dE|=2.27e-07
-  [PASS] Stage 3 convergence audit verified (total |delta T_num| < 4e-5 T_MCT).
+  [3A T=1.0377] Reference L=513 (t=1.81644e+06): C=0.17182382, E=-1.6904445946, mu=5.99993623, geff=0.117732
+    L257_h03_dt005_ko0    : dC=-1.50e-05, dE=-8.41e-08, geff(1e6->1.8e6)=0.11709->0.11771 (turnup=True)
+    L385_h03_dt005_ko0    : dC=-1.08e-06, dE=-4.44e-09, geff(1e6->1.8e6)=0.11701->0.11774 (turnup=True)
+    L385_h03_dt005_ko005  : dC=-5.32e-07, dE=-1.40e-08, geff(1e6->1.8e6)=0.11701->0.11773 (turnup=True)
+    L385_h03_dt0025_ko0   : dC=-5.70e-08, dE=-9.43e-09, geff(1e6->1.8e6)=0.11701->0.11774 (turnup=True)
+    L385_h015_dt005_ko0   : dC=+3.47e-04, dE=-4.14e-08, geff(1e6->1.8e6)=0.11624->0.11661 (turnup=True)
+    L513_h03_dt005_ko002  : dC=+0.00e+00, dE=+0.00e+00, geff(1e6->1.8e6)=0.11701->0.11773 (turnup=True)
+    Late-time L=385 vs L=513 at t=1.82190e+07: |dC|=1.83e-05, |dE|=2.27e-07
+  [3B T=1.0362] Half-step check L=385, h_ln=0.015 vs archived L=513 & L=385 (h_ln=0.030):
+    t=1.00524e+06: E_h015-E_th=+4.5997e-06 | dE(vs L513)=-8.835e-08 | dE(vs L385)=-7.505e-08 | dC(vs L513)=+2.380e-04 | id_err=4.11e-07
+    t=1.79658e+06: E_h015-E_th=+1.9961e-06 | dE(vs L513)=-9.262e-08 | dE(vs L385)=-7.914e-08 | dC(vs L513)=+3.259e-04 | id_err=3.92e-07
+    t=3.16341e+06: E_h015-E_th=+4.5670e-07 | dE(vs L513)=-1.015e-07 | dE(vs L385)=-8.804e-08 | dC(vs L513)=+4.344e-04 | id_err=3.75e-07
+    t=5.65368e+06: E_h015-E_th=-5.0387e-07 | dE(vs L513)=-1.203e-07 | dE(vs L385)=-1.056e-07 | dC(vs L513)=+5.728e-04 | id_err=3.59e-07
+    t=1.01043e+07: E_h015-E_th=-1.0681e-06 | dE(vs L513)=-1.310e-07 | dE(vs L385)=-1.164e-07 | dC(vs L513)=+7.382e-04 | id_err=3.48e-07
+    Check ko8=0 vs ko8=0.05 at h_ln=0.015, t=1.01e6: |dE|=4.27e-09, |dC|=2.51e-07
+  [PASS] Stage 3 convergence audit verified (empirical |dE_num| ~ 1.3e-7, conservative 2e-7; |dT_num| < 5e-5 T_MCT).
 
 ==============================================================================
-STAGE 4: MODEL-FREE RIGOROUS BRACKET AT L = 513 UP TO t = 3.2e7
+STAGE 4: NUMERICAL EVIDENCE BRACKET AT L = 513 UP TO t = 3.2e7
 ==============================================================================
   T=1.0362 (t_max=2.838e+07, mu=5.9999939, E-E_th=-1.409e-06, id_err=6.05e-07):
     geff(last 5): 0.07661 -> 0.07071 -> 0.06515 -> 0.05994 -> 0.05548
@@ -61,24 +68,33 @@ STAGE 4: MODEL-FREE RIGOROUS BRACKET AT L = 513 UP TO t = 3.2e7
   T=1.0365 (t_max=3.195e+07, mu=5.9999931, E-E_th=+4.280e-06, id_err=5.72e-07):
     geff(last 5): 0.08468 -> 0.08061 -> 0.07729 -> 0.07482 -> 0.07300
     a_E (last 5): 0.812 -> 0.804 -> 0.799 -> 0.784 -> 0.766
+  T=1.0367 (t_max=3.195e+07, mu=5.9999922, E-E_th=+7.763e-06, id_err=5.52e-07):
+    geff(last 5): 0.09032 -> 0.08769 -> 0.08623 -> 0.08618 -> 0.08773
+    a_E (last 5): 0.769 -> 0.748 -> 0.724 -> 0.688 -> 0.637
   T=1.0368 (t_max=3.195e+07, mu=5.9999915, E-E_th=+9.416e-06, id_err=5.41e-07):
     geff(last 5): 0.09319 -> 0.09133 -> 0.09089 -> 0.09223 -> 0.09538
     a_E (last 5): 0.749 -> 0.720 -> 0.688 -> 0.641 -> 0.585
   T=1.0377 (t_max=1.822e+07, mu=5.9999825, E-E_th=+2.261e-05, id_err=4.94e-07):
     geff(last 5): 0.11773 -> 0.12088 -> 0.12751 -> 0.13897 -> 0.15737
     a_E (last 5): 0.634 -> 0.582 -> 0.507 -> 0.417 -> 0.305
-  [PASS] Stage 4 rigorous bracket verified: 1.03620 < T_SEB/T_MCT < 1.03670 (separatrix 1.03635 +/- 0.00025).
+  [PASS] Stage 4 numerical evidence bracket verified: (1.03620, 1.03670) (a_E separatrix [1.03625, 1.03645]).
 
 ==============================================================================
-STAGE 5 & 6: FOUR-DIAGNOSTIC SCALING & RESOLUTION OF LITERATURE ESTIMATES
+STAGE 5 & 6: ALL SCALING ESTIMATORS & RESOLUTION OF LITERATURE ESTIMATES
 ==============================================================================
-  [Diag 1 Energy gap 1.030..1.0362]: T_SEB = 1.036341 +/- 0.000012 (nu=1.250)
-  [Diag 1 Energy gap 1.030..1.0358]: T_SEB = 1.036511 +/- 0.000040 (nu=1.392)
-  [Diag 2 q_0 far   1.025..1.0350]:  T_SEB = 1.037727 +/- 0.000299 (reproduces Lang2025 1.0377 bias!)
-  [Diag 2 q_0 close 1.030..1.0362]:  T_SEB = 1.036642 +/- 0.000024 (beta_q=0.314)
-  [Diag 3 t_min 1.0367..1.0375]:     T_SEB = 1.036208 +/- 0.000028 (zeta=2.285)
-  [Diag 3 gmin  1.0367..1.0375]:     T_SEB = 1.036374 +/- 0.000009 (b=0.226)
-  [Diag 4 Folena q12/q0_1RSB]:       T=1.001 -> 0.7841 (vs q12_SF=0.7817), T=1.0362 -> 0.5647 (sharp breakdown!)
+  [Diag 1 E_plat = E_th (L=513)]      : T_SEB = 1.036293 (dE_plat(1.0362)=-1.80e-06, dE_plat(1.0363)=+1.43e-07)
+  [Diag 1 Energy gap 1.030..1.0362]   : T_SEB = 1.036341 +/- 0.000012 (nu=1.250)
+  [Diag 1 Energy gap 1.030..1.0358]   : T_SEB = 1.036511 +/- 0.000040 (nu=1.392)
+  [Diag 2 q_0 far   1.025..1.0350]    : T_SEB = 1.037727 +/- 0.000299 (reproduces Lang2025 1.0377 bias!)
+  [Diag 2 q_0 close 1.030..1.0362 3e5]: T_SEB = 1.036642 +/- 0.000024 (beta_q=0.314)
+  [Diag 2 q_0 close 1.030..1.0362 1e6]: T_SEB = 1.036565 +/- 0.000024 (beta_q=0.294)
+  [Diag 3 t_min 1.0367..1.0375 (L513)]: T_SEB = 1.036251 +/- 0.000024 (zeta=2.166)
+  [Diag 3 gmin  1.0367..1.0375 (L513)]: T_SEB = 1.036301 +/- 0.000007 (b=0.246)
+  [Diag 3 t_min 1.0370..1.0380 (L385)]: T_SEB = 1.036208 +/- 0.000028 (zeta=2.285)
+  [Diag 3 gmin  1.0370..1.0380 (L385)]: T_SEB = 1.036374 +/- 0.000009 (b=0.226)
+  [Combined reconciliation]           : T_SEB/T_MCT = 1.03645 +/- 0.00025 (covers ALL 9 estimators in [1.03620, 1.03670])
+  [Tension vs Lang2025 1.0377(2)]     : delta = +0.00125, sigma_comb = 0.000320 -> 3.90 sigma (6.25x Lang2025 err)
+  [Diag 4 Folena q12/q0_1RSB]         : T=1.001 -> 0.7841 (vs q12_SF=0.7817), T=1.0362 -> 0.5647 (sharp breakdown!)
   [Stage 6 Citro2025 App. B, T=1.0400]:
       Window [1e3, 1e6] free fit:   q0 = +0.01309 +/- 0.00456, B = 0.15686 (Citro2025: +0.0114(18), B=0.155)
       Window [1e3, 1e6] B=0.155:    q0 = +0.00993
@@ -86,9 +102,9 @@ STAGE 5 & 6: FOUR-DIAGNOSTIC SCALING & RESOLUTION OF LITERATURE ESTIMATES
   [PASS] Stage 5 & 6 multi-diagnostic scaling and literature resolutions verified.
 
 ==============================================================================
-FINAL RESULT: T_SEB / T_MCT = 1.03635 +/- 0.00025
-  Model-free rigorous bracket (L=513, t=3.2e7): (1.03620, 1.03670)
-  Separatrix a_E(t) bracket   (L=513, t=3.2e7): [1.03625, 1.03645]
-  Total numerical discretization uncertainty  : < 4e-5 T_MCT
+FINAL RESULT: T_SEB / T_MCT = 1.03645 +/- 0.00025  (T_SEB = 0.83451 +/- 0.00020)
+  Numerical evidence bracket (L=513, t=3.2e7): (1.03620, 1.03670)
+  Separatrix a_E(t) window   (L=513, t=3.2e7): [1.03625, 1.03645]
+  Empirical discretization uncertainty       : |dE_num| ~ 1.3e-7 (conservative 2e-7), |dT_num| < 5e-5 T_MCT
 ALL VERIFICATION CHECKS PASSED
 ==============================================================================
