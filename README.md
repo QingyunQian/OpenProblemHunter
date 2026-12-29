@@ -60,6 +60,9 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 
 ## Universe and fundamental interactions
 
+<details>
+<summary><strong>Selected highlights — High-energy physics, Gravitation, Astrophysics, Nuclear physics, Cosmology</strong></summary>
+
 ### High-energy physics
 
 83 accepted, 5 grade A. All of them are in the [full index](INDEX.md#high-energy-physics).
@@ -116,7 +119,12 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 | [PC&#8209;10920](problems/PC-010920-positive-regge-partial-waves/) | **Positive Regge partial waves.** An explicit crossing-symmetric bootstrap correlator built from linear daughter trajectories with a positive reflected-pair form. | Grade&nbsp;B |
 | [PC&#8209;13048](problems/PC-013048-light-scalar-state-obstruction/) | **Light scalars in de Sitter space.** A future-boundary subtraction and an obstruction to regular perturbative transitions on the free asymptotic particle space. | Grade&nbsp;B |
 
+</details>
+
 ## Quantum and microscopic
+
+<details>
+<summary><strong>Selected highlights — Quantum information, Quantum physics, Optics &amp; photonics, Atomic &amp; molecular</strong></summary>
 
 ### Quantum information
 
@@ -155,9 +163,9 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 | :--- | :--- | :--- |
 | [PC&#8209;11081](problems/PC-011081-reciprocal-thermal-rotor/) | **A torque from thermal light.** A reciprocal axisymmetric rotor in a non-axisymmetric enclosure feels a steady thermal torque. | Grade&nbsp;A |
 | [PC&#8209;91162](problems/PC-091162-solution/) | **Finite linear-program formula for critical-width delay.** For every λ > 0, a finite rational LP approximates the limiting delay within 4/m, with exact point-target limit C = 0.19241308970021…. | Grade&nbsp;A |
-| [PC&#8209;3614](problems/PC-003614-nonreciprocal-kirchhoff-bounds/) | **Limits on breaking Kirchhoff’s law.** Maxwell bounds on how far absorption and emission can differ in a body of given volume. | Grade&nbsp;B |
-| [PC&#8209;1963](problems/PC-001963-vector-maxwell-landscape/) | **Where light localizes.** A polarization-dependent localization landscape for 3D electromagnetic waves in dense dielectrics. | Grade&nbsp;B |
-| [PC&#8209;12504](problems/PC-012504-chiral-edge-phase-locked-comb/) | **Frequency combs on a topological edge.** Phase-locked optical frequency combs on the chiral edge of a photonic Haldane lattice. | Grade&nbsp;B |
+| [PC&#8209;15528](problems/PC-015528-solution/) | **Skyrmion grating three-wave feedback.** Solves the paraxial three-envelope model with pump depletion, deriving the transverse-coherence drive, OAM balance, and signed Hall reversals. | Grade&nbsp;A |
+| [PC&#8209;90977](problems/PC-90977-near-field-heat-monotonicity/) | **Monotonicity of near-field heat conductance.** Proves that optimal near-field radiative heat conductance per unit static reflection strictly decreases on (0, 1). | Grade&nbsp;A |
+| [PC&#8209;91013](problems/PC-91013-two-tone-floquet-slab/) | **No half-frequency bound modes in a Floquet slab.** Proves nonexistence of exact half-frequency bound modes in a two-tone time-modulated dielectric slab for 3/2 < k < 5/2. | Grade&nbsp;A |
 
 ### Atomic & molecular
 
@@ -170,7 +178,12 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 | [PC&#8209;4488](problems/PC-004488-locked-supersolid/) | **Locked multicomponent supersolids.** Zero-temperature action and finite-temperature hydrodynamics with positive dissipation for locked supersolids. | Grade&nbsp;B |
 | [PC&#8209;13888](problems/PC-013888/) | **Fifth-force bounds in ytterbium shifts.** A box-certified residual floor for a neutron-linear force across 4,096 extremal corners of the PTB isotope-shift data. | Grade&nbsp;B |
 
+</details>
+
 ## Matter and many-body
+
+<details>
+<summary><strong>Selected highlights — Condensed matter, Statistical physics, Plasma physics, Soft matter, Materials</strong></summary>
 
 ### Condensed matter
 
@@ -215,8 +228,8 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 | Problem | Result | Status |
 | :--- | :--- | :--- |
 | [PC&#8209;90278](problems/PC-090278-catenoid-force/) | **Pulling a catenoid.** The relaxed diffuse-interface catenoidal pull has a unique nondegenerate minimum at every phase contrast. | Grade&nbsp;A |
+| [PC&#8209;90989](problems/PC-90989-confined-wire-phase/) | **Fractional-turn storage in a confined elastic wire.** Proves e<sub>n</sub>(d) ≥ min{e<sub>1</sub>(d), 2(2π − d)} for every n ≥ 1 with exact large-length limit lim<sub>n→∞</sub> e<sub>n</sub>(d) = min{e<sub>1</sub>(d), 2(2π − d)}. | Grade&nbsp;A |
 | [PC&#8209;2527](problems/PC-002527-spatial-shear-memory/) | **Shear memory on a pinned strand.** Exact cusp weight 1−A, carrier length scaling 1/\|log A\|, and paired-signal retention on a 1D cooperative switching strand. | Grade&nbsp;B |
-| [PC&#8209;3256](problems/PC-003256/) | **Shifting the reduced boson peak.** An explicit coupled-mode family moves the reduced boson peak while preserving the quartic tail, mode count, and pinching stiffness. | Grade&nbsp;B |
 
 ### Materials
 
@@ -226,7 +239,12 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 | :--- | :--- | :--- |
 | [PC&#8209;1911](problems/PC-001911/) | **Bounding an energy filter.** A two-temperature conductivity contrast bounds the width of a bulk energy filter. | Grade&nbsp;B |
 
+</details>
+
 ## Mathematical and classical
+
+<details>
+<summary><strong>Selected highlights — Mathematical physics, Fluid dynamics, Nonlinear dynamics</strong></summary>
 
 ### Mathematical physics
 
@@ -253,7 +271,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 | [PC&#8209;5901](problems/PC-005901-solution/) | **Exact control of one-hole ideal MHD.** Exact interior control in the zero magnetic projection class using two arbitrarily small disjoint wall patches with no actuator cut. | Grade&nbsp;A |
 | [PC&#8209;5900](problems/PC-005900-solution/) | **Ideal MHD control with nonzero magnetic flux.** A two-transport solver gives exact interior controllability in every positive time for any common magnetic period. | Grade&nbsp;A |
 | [PC&#8209;91037](problems/PC-91037-chiral-bead-half-turn/) | **Half-turn symmetry maximizes chiral torque.** Half-turn symmetry attains the exact leading asymptotic maximum lim<sub>a↓0</sub> M<sub>2</sub>(a)/M(a) = 1 for four dilute spherical beads (K = K<sub>2</sub> > 0.09667). | Grade&nbsp;A |
-| [PC&#8209;11223](problems/PC-011223-cascade-attraction/) | **What a cascade shift attracts.** Separates unrestricted probability maps from physical law attraction in shell-model cascades, backed by C++ trajectory checks. | Grade&nbsp;B |
+| [PC&#8209;90975](problems/PC-90975-euler-saddle-stability/) | **Sharp 2D Euler stability near a cellular flow.** Proves smooth 2D Euler trajectories on the square torus attain the exact conservation-law limit lim<sub>ε↓0</sub> M(ε)/(ε<sup>2/3</sup>[log(1/ε)]<sup>1/3</sup>) = 2<sup>1/3</sup>. | Grade&nbsp;A |
 
 ### Nonlinear dynamics
 
@@ -265,8 +283,15 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 | [PC&#8209;90591](problems/PC-090591-ks-l22-chaos/) | **Chaos in Kuramoto–Sivashinsky at L = 22.** Computer-assisted proof of a compact invariant set with topological entropy h<sub>top</sub> ≥ 0.019696. | Grade&nbsp;A |
 | [PC&#8209;12473](problems/PC-012473-result/) | **Triangular billiard caustics.** Generic divergence of the canonical resonant correction for triangular billiard caustics. | Grade&nbsp;A |
 | [PC&#8209;8127](problems/PC-008127-solution/) | **Periodic wire-billiard trajectories.** At least two periodic wire-billiard trajectories per winding number. | Grade&nbsp;A |
+| [PC&#8209;1586](problems/PC-001586-solution/) | **Unique equilibrium states on bounded orbits.** Proves uniqueness of equilibrium states on the bounded-orbit set for every complex Hénon map whenever potential oscillation stays below log d. | Grade&nbsp;A |
+| [PC&#8209;12478](problems/PC-012478-solution/) | **Unattained dimension supremum in a mixing horseshoe.** Constructs a smooth mixing horseshoe whose invariant dimension supremum is not attained ergodically. | Grade&nbsp;A |
+
+</details>
 
 ## Life and interdisciplinary
+
+<details>
+<summary><strong>Selected highlights — Biophysics, Interdisciplinary</strong></summary>
 
 ### Biophysics
 
@@ -287,6 +312,8 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 | [PC&#8209;6710](problems/PC-006710-river-envelope-inversion/) | **Reading uplift from rivers.** What river topography can and cannot reveal about past uplift and rainfall. | Grade&nbsp;B |
 | [PC&#8209;90191](problems/PC-090191-feedback-metric/) | **Stronger feedback converse.** A stronger feedback converse obtained by integrating the two-sign information metric. | Grade&nbsp;B |
 
+</details>
+
 ## Repository layout
 
 | Path | Contents |
@@ -298,7 +325,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 | [`evidence/`](evidence/) | 3 dated cross-field evidence and review bundles |
 | [`assets/`](assets/) | OpenRSI-Physics showcase figures embedded in this README (Apache-2.0) |
 | [`docs/`](docs/) | Static GitHub Pages website ([live site](https://qingyunqian.github.io/OpenProblemHunter/)) |
-| [`scripts/`](scripts/) | Repository integrity and hygiene checker (`check_repo.py`) |
+| [`scripts/`](scripts/) | Integrity, link, privacy & layout gate (`check_repo.py`), automated Physics Commons grade/index sync (`sync_scores.py`), and Open Graph share card renderer (`render_og_card.py`) |
 | [`INDEX.md`](INDEX.md) | Complete index across all 5 areas and 19 fields |
 
 ## Check a result
