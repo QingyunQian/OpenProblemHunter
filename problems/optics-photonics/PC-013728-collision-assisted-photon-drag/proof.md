@@ -8,7 +8,13 @@ Use parabolic conduction electrons and a statistically isotropic, static scatter
 \[
  W(K)=W_0(K/p_F)^{2\nu},\qquad \nu\ge0
 \]
-over the momentum transfers sampled here. This defines a legitimate microscopic disorder model: take independent Gaussian Fourier components with this nonnegative power, impose the reality condition, and cut it off smoothly outside the relevant sphere, for instance above $3p_F$. It suppresses forward scattering for positive $\nu$ and does not require surface corrugation. It is a model of the *effective* elastic disorder, not a proposed isolated Coulomb center.
+on the optical shell. To realize this disorder model, take independent Gaussian Fourier components with this nonnegative power, impose the reality condition, and cut it off smoothly outside the relevant sphere, for instance above $3p_F$. It suppresses forward scattering for positive $\nu$ and does not require surface corrugation. It is a model of the *effective* elastic disorder, not a proposed isolated Coulomb center.
+
+Use the displayed power law for $K_c\le K\le 3p_F$ with $K_c=0.01p_F$. Below $K_c$ take a constant plateau
+\[
+ W_{\rm low}=\frac{2W_0}{\nu+2}(K_c/p_F)^{2\nu}.
+\]
+This choice preserves $\int_0^{K_c}K^3W(K)\,dK$ exactly. The step at $K_c$ is allowed for a nonnegative spectral density. The absorption experiment never probes the step. Indeed for a filled Fermi sea, $r-p$ in radial magnitudes decreases with $p$, so the transfer is bounded below in units of $p_F$ by $\sqrt{1+w/E_F}-1-|Q|/p_F$, greater than 0.07 in all three checks. The corresponding upper bound is below 3. The same optical expansion therefore applies throughout the sampled shell.
 
 Work to leading order in weak disorder and absorbed intensity, at optical frequency large compared with collision rates. Use a filled Fermi sea for the absorption kinematics. Take the in-plane photon momentum $Q$ along $x$, polarization along $y$ and photon energy $w=\hbar\omega$. For initial and final electron momenta $p,r$, define $D=r-p$, $P=r+p$, $s=r^2-p^2=2mw$, $K=|D|$. Absorption assisted by a static scatterer deposits $D$ into the electronic system and $Q\mathbf e_x-D$ into the solid. At first order in optical momentum only the tangential component contributes to $x$ transport by in-plane reflection symmetry. The formula below retains finite tangential recoil for the check.
 
@@ -32,7 +38,11 @@ For elastic relaxation on a sphere of radius $p$, the first angular harmonic has
 \[
  p\int_{-1}^1 (1-x) W(p\sqrt{2-2x})\,dx.
 \]
-The factor $p$ is the density of final states. Consequently $\Gamma(p)/\Gamma_F=(p/p_F)^{2\nu+1}$. A newly created particle and its hole contribute with opposite signs to the time-integrated current. Their dimensionless transport weight in momentum units is
+The factor $p$ is the density of final states. Substitution gives a rate proportional to $p^{-3}\int_0^{2p}K^3W(K)\,dK$. Thus for $2p\le 3p_F$,
+\[
+ \Gamma(p)/\Gamma_F=(p/p_F)\max(p/p_F,K_c/(2p_F))^{2\nu}.
+\]
+In particular the original power $(p/p_F)^{2\nu+1}$ holds exactly on both optical shells. A newly created particle and its hole contribute with opposite signs to the time-integrated current. Their dimensionless transport weight in momentum units is
 \[
  L_x=t(r)r_x-t(p)p_x=aD_x+bP_x,\quad
  a=(t(r)+t(p))/2,\quad b=(t(r)-t(p))/2 .
@@ -57,7 +67,7 @@ The first term comes from the component of $P$ parallel to $D$. The transverse c
 
 **Impulse accounting.** Setting $t=1$ gives the injection momentum fraction $(4-2\nu)/5$ irrespective of photon energy to this order. The lattice gets $1-(4-2\nu)/5$ immediately. For $\nu>2$ this exceeds unity, with opposite electronic momentum. Later elastic relaxation transfers precisely that electronic momentum back to the lattice at zero applied field. The sum is one. The time-weighted current factor $\eta$ is not an added mechanical impulse. In open circuit the compensating electric field and supports must of course also be included. No momentum source is missing.
 
-In the small $w/E_F$ limit while retaining optical frequencies above the rates, $b\sim-(\nu+1/2)w/[2 E_F(1+\kappa)]$. The weighted mean of $1-K^2/(4p_F^2)$ is $1/(\nu+3)$. Thus
+For the formal small $w/E_F$ optical limit take $K_c/p_F$ to zero first, keeping the frequency above the rates. Then $b\sim-(\nu+1/2)w/[2 E_F(1+\kappa)]$. The weighted mean of $1-K^2/(4p_F^2)$ is $1/(\nu+3)$. Thus
 \[
  \eta_0=\frac15\left[4-2\nu-\frac{6(\nu+1/2)}{(1+\kappa)(\nu+3)}\right].
 \]
@@ -65,12 +75,12 @@ For $\kappa=0$ the zero is at $\nu=(\sqrt{136}-8)/4=0.91548$. A constant kernel 
 
 ## 4. Gold scale and experiment
 
-Use the density $5.9\,10^{28}$ m$^{-3}$ of [Strait et al.](https://arxiv.org/pdf/1812.01673), after their Eq. 1. With the electron mass this gives $E_F=5.526$ eV. To choose $\nu$ without fitting the photon-drag sign, use the diffusive thermopower in the same elastic model. The spectral conductivity varies as $E^{3/2}t(\sqrt{2mE})\propto E^{1-\nu}$ at $\kappa=0$. The first moment divided by the zeroth moment of this conductivity under $-f'(E)$, times $-1/(eT)$, gives to leading Sommerfeld order
+Use the density $5.9\,10^{28}$ m$^{-3}$ of [Strait et al.](https://arxiv.org/pdf/1812.01673), after their Eq. 1. With the electron mass this gives $E_F=5.526$ eV. To choose $\nu$ without fitting the photon-drag sign, use the diffusive thermopower in the same elastic model. Near the Fermi surface the spectral conductivity varies as $E^{3/2}t(\sqrt{2mE})\propto E^{1-\nu}$ at $\kappa=0$. Extending that power to the band bottom would make the moments divergent at positive temperature for $\nu\ge2$. The plateau instead gives conductivity proportional to $E$ at the bottom. At high energy even a compactly supported disorder spectrum gives only polynomial growth of the conductivity. The first moment about the chemical potential divided by the zeroth moment of this conductivity under $-f'(E)$, times $-1/(eT)$, gives to leading Sommerfeld order
 \[
  S=\frac{\pi^2 k_B^2T}{3e E_F}(\nu-1)
    =1.3262(\nu-1)\ {\rm \mu V/K}\quad(300\ {\rm K}).
 \]
-The [bulk Au reference used by Baheti et al.](https://www.cmu.edu/me/malen/Lab_Website/Publications_files/BahetiNanoLetters2008.pdf) is about $+1.94$ μV/K. Its use as a proxy gives $\nu=2.463$. This assumes elastic diffusion dominates that reference and extrapolates the logarithmic slope over the optical shell. Band structure, boundary scattering, phonon drag or energy-dependent inelastic relaxation can change this identification. The $\kappa$ scan below keeps the same elastic kernel and varies relaxation of the excited distribution only.
+The [bulk Au reference used by Baheti et al.](https://www.cmu.edu/me/malen/Lab_Website/Publications_files/BahetiNanoLetters2008.pdf) is about $+1.94$ μV/K. Its use as a proxy gives $\nu=2.463$. Direct thermal quadrature centered at $\mu=E_F$ gives $1.94058$ μV/K for that proxy, stable on widening the window from 40 to 65 thermal energies on each side. This assumes elastic diffusion dominates that reference and extrapolates the logarithmic slope over the optical shell. Band structure, boundary scattering, phonon drag or energy-dependent inelastic relaxation can change this identification. The $\kappa$ scan below keeps the same elastic kernel and varies relaxation of the excited distribution only.
 
 | $w$ in eV | elastic threshold $\nu$ | $\eta$ at $\nu=0$ | Au proxy $\eta$ | proxy with $\kappa=1$ | proxy with $\kappa=5$ |
 |---:|---:|---:|---:|---:|---:|

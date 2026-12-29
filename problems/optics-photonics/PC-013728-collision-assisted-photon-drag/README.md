@@ -8,7 +8,7 @@ A single momentum-dependent elastic scattering law produces both indirect Drude 
 
 ## Reproduction
 
-Run `python3 -B verify.py` with NumPy and SciPy. The script reads the accompanying files and prints the diagnostics in [check.txt](check.txt).
+Run `python3 -B verify.py` with NumPy and SciPy. The script checks the low-transfer continuation, thermal calibration and optical coefficients, then prints the diagnostics in [check.txt](check.txt).
 
 ## Sources and scope
 

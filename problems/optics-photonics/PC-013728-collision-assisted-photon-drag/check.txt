@@ -1,3 +1,7 @@
+photon, lower bound on dimensionless scattering transfer 0.83 0.07196146250648106
+photon, lower bound on dimensionless scattering transfer 0.95 0.08196420477322194
+photon, lower bound on dimensionless scattering transfer 1.55 0.13063288130590994
+finite temperature, mu=EF, Au proxy uV/K 1.9405827221032186
 EF eV, S unit uV/K, nu from Au reference 5.52634861430087 1.326194570544331 2.462832108567399
 low-u critical nu 0.9154759474226504
 photon eV, sign threshold, S* 0.83 0.9155508286140618 -0.11199603257899894

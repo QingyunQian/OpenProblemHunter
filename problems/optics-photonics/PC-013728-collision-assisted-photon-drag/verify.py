@@ -61,7 +61,36 @@ def finite(photon,nu,kappa=0,N=30,index=1.453):
         result.append(J/A)
     assert abs(sum(result))<1e-11
     return (result[0]-result[1])/(2*Q0)
+
+def check_low_momentum():
+    # Dimensionless transfer in units of p_F. Preserve the transport moment.
+    from scipy.integrate import quad
+    cutoff=0.01
+    for nu in (0.,.91573,nu0):
+        flat=2*cutoff**(2*nu)/(nu+2)
+        for p in (1.e-4,.003,.005,.03,.8,1.,1.2):
+            kmax=2*p
+            moment=quad(lambda q:q**3*(flat if q<cutoff else q**(2*nu)),
+                        0,kmax,points=[min(cutoff,kmax)],epsabs=1.e-45,epsrel=1.e-11)[0]
+            rate=moment/p**3/(2**(4+2*nu)/(4+2*nu))
+            assert np.isclose(rate,p*max(p,cutoff/2)**(2*nu),rtol=1.e-10,atol=0)
+    for ph in (.83,.95,1.55):
+        bound=np.sqrt(1+ph/EF)-1-1.453*ph*e/(pF*c)
+        print("photon, lower bound on dimensionless scattering transfer",ph,bound)
+        assert bound>.07>cutoff
+    # Center mu at EF. Vary the integration window in units of k_B T.
+    T=300.
+    def thermopower(width):
+        def weighted(x):
+            E=1.+x*(k/e)*T/EF
+            return E*max(np.sqrt(E),cutoff/2)**(-2*nu0)/(2*np.cosh(.5*x))**2
+        return -(k/e)*1e6*quad(lambda x:x*weighted(x),-width,width,epsabs=1.e-13)[0]/quad(weighted,-width,width)[0]
+    S=thermopower(65.)
+    print('finite temperature, mu=EF, Au proxy uV/K',S)
+    assert abs(S-thermopower(40))<1.e-9 and abs(S-1.94)<.005
+
 def main():
+    check_low_momentum()
     print('EF eV, S unit uV/K, nu from Au reference',EF,scale,nu0)
     print('low-u critical nu',(-8+np.sqrt(136))/4)
     np.set_printoptions(precision=7,suppress=True)
@@ -80,6 +109,7 @@ def main():
             print(N,z,z-v)
             assert abs(v-z)<5.e-4
         assert v<0
+    # Formal optical limit with the cutoff taken to zero first.
     for nu in [0.,.9,1.,2.,nu0]:
         low=(4-2*nu-6*(nu+.5)/(nu+3))/5
         assert abs(drag(.001,nu,N=90)[0]-low)<1e-5
