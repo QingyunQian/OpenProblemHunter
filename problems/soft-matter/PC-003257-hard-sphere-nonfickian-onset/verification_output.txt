@@ -1,0 +1,105 @@
+====================================================================
+PC-003257 Independent Verification Suite
+C++17+OpenMP live verification: ENABLED (g++)
+====================================================================
+
+=== SUITE 1: Theorem 1 (Spectral Monotonicity) & Brownian DMFT ===
+  [PASS] Reversible Markov kernel spectrum in [-1, 1] (min=-0.3053, max=1.000000)
+  [PASS] Exact reversible continuous-time concavity ddot(Delta)<=0 everywhere (max ddot=-2.095e-09, nu_min=0.96111 < 1)
+  1st-order Brownian DMFT: phi_hat=0.10  nu_min=0.99102  t_min=1.416  (1-nu_min)/phi_hat=0.0898
+  1st-order Brownian DMFT: phi_hat=0.25  nu_min=0.97849  t_min=1.416  (1-nu_min)/phi_hat=0.0861
+  1st-order Brownian DMFT: phi_hat=0.50  nu_min=0.95969  t_min=1.282  (1-nu_min)/phi_hat=0.0806
+  1st-order Brownian DMFT: phi_hat=1.00  nu_min=0.92820  t_min=1.051  (1-nu_min)/phi_hat=0.0718
+  1st-order Brownian DMFT: phi_hat=2.00  nu_min=0.88143  t_min=0.861  (1-nu_min)/phi_hat=0.0593
+  [PASS] 1st-order Brownian DMFT gives nu_min < 1 for all phi_hat > 0 with linear coefficient c_1=0.0898
+  CJPZ linear extrap: DMFT_HSB[2.0..4.5]=0.939 (slope=-0.258), MK_MC_d4[2.5..4.0]=0.879 (slope=-0.227), HS_MC_d4[1.32..1.55]=0.967 (slope=-1.072)
+  [PASS] Caging-branch slope is 4.71x steeper in HS MC than MK MC; both DMFT_HSB & MK extrapolate < 1
+
+=== SUITE 2: Theorem 2 (Exact First-Moment Criterion I_1=1) & Newtonian DMFT ===
+  Exact GLE (real-pole, disc=+19.75): I_1=0.50  nu_min=1.000238  int_uZ_exact=+0.018141  asymp_err=5.06e-08
+  Exact GLE (real-pole, disc=+19.35): I_1=0.90  nu_min=1.000046  int_uZ_exact=+0.003367  asymp_err=4.60e-08
+  Exact GLE (real-pole, disc=+19.25): I_1=1.00  nu_min=1.000000  int_uZ_exact=+0.000000  asymp_err=4.32e-08
+  Exact GLE (real-pole, disc=+19.15): I_1=1.10  nu_min=0.998687  int_uZ_exact=-0.003246  asymp_err=3.94e-08
+  Exact GLE (real-pole, disc=+18.65): I_1=1.60  nu_min=0.989365  int_uZ_exact=-0.017836  asymp_err=4.45e-08
+  [PASS] Theorem 2 verified to <1e-4 on single-zero GLE: J_inf = D_inf^2(1 - I_1) and nu_min < 1 iff I_1 > 1
+  [PASS] Theorem 2 general sufficiency check (oscillatory Z(t) at I_1=1.0): J_inf=+1.31e-07, nu_min=0.99323 < 1 (confirming I_1=1 is exact upper bound)
+  DMFT_HSN phi_hat=0.800 zeta0=0.6383 M0=0.01993 M1=0.04377 Zmin=-0.00012 D_inf=1.51920 nu_min=1.06108 t_min=25.2450
+  DMFT_HSN phi_hat=1.000 zeta0=0.7979 M0=0.05192 M1=0.12999 Zmin=-0.00226 D_inf=1.17674 nu_min=1.04230 t_min=25.2450
+  DMFT_HSN phi_hat=1.400 zeta0=1.1170 M0=0.20504 M1=0.67257 Zmin=-0.01419 D_inf=0.75638 nu_min=1.00997 t_min=25.2450
+  DMFT_HSN phi_hat=1.500 zeta0=1.1968 M0=0.26200 M1=0.89619 Zmin=-0.01627 D_inf=0.68548 nu_min=1.00280 t_min=25.2450
+  DMFT_HSN phi_hat=1.600 zeta0=1.2766 M0=0.33143 M1=1.19747 Zmin=-0.02108 D_inf=0.62187 nu_min=0.99416 t_min=18.8650
+  DMFT_HSN phi_hat=2.000 zeta0=1.5958 M0=0.75131 M1=3.24912 Zmin=-0.03326 D_inf=0.42606 nu_min=0.94220 t_min=9.4050
+  [PASS] Live d->inf Newtonian DMFT (72.7s): M1(1.40)=0.673<1<M1(1.60)=1.197, nu_min(1.40)=1.0100>1>nu_min(1.60)=0.9942, phi_hat_nf^DMFT=1.534, D(1.0)=1.177, D(2.0)=0.426, nu_min(2.0)=0.942
+
+=== SUITE 3: Exact Dimensional Scaling Invariants, MK Replica, & 1/d Law ===
+  d  |  A_3(d)  | A_3/A_3(5) | bf_geom(d) | phi_d^MK(d)
+   3 |   0.9375 |    0.906   |  4.874e-01 |   4.7366
+   4 |   1.0127 |    0.978   |  2.854e-01 |   4.7342
+   5 |   1.0352 |    1.000   |  1.385e-01 |   4.7408
+   6 |   1.0228 |    0.988   |  5.795e-02 |   4.7480
+   7 |   0.9878 |    0.954   |  2.136e-02 |      ---
+   8 |   0.9385 |    0.907   |  7.038e-03 |   4.7594
+   9 |   0.8807 |    0.851   |  2.099e-03 |      ---
+  11 |   0.7552 |    0.730   |  1.432e-04 |   4.7706
+  13 |   0.6315 |    0.610   |  7.188e-06 |      ---
+  15 |   0.5190 |    0.501   |  2.763e-07 |      ---
+  17 |   0.4211 |    0.407   |  8.395e-09 |      ---
+  21 |   0.2698 |    0.261   |  4.208e-12 |      ---
+  25 |   0.1685 |    0.163   |  1.050e-15 |   4.7898
+  35 |   0.0487 |    0.047   |  9.040e-26 |      ---
+  50 |   0.0069 |    0.007   |  5.211e-43 |   4.7981
+  [PASS] A_3(d) peaks at d=5 (1.0352), stays in [0.88, 1.04] across d=4..9, dips to 0.7552 at d=11; decay scale d_dec=6.952
+  [PASS] Hydrodynamic backflow geometric prefactor drops 3402x from d=3 to d=11
+  [PASS] Exact MK Gaussian-replica phi_hat_d(d) matches CJPZ14 (d=3: 4.7366, d=50: 4.7981 -> 4.8067)
+  [PASS] Unconstrained 1/d fit to Newtonian MK EDMD (d=3..9): phi_hat_nf(d) = 1.520 - 2.157/d (max resid=0.050), matching DMFT 1.51(2)
+
+=== SUITE 4: 5-Way Surgical Brownian MCT Factorization & Dimensional Invariance ===
+  d=5, phi_hat=1.10 (g_HNC(1+)=3.423, S_HNC(0)=0.0461):
+    MK          : f_nep=0.1312  nu_min=0.8891  D_inf=0.5799
+    MK*g        : f_nep=1.5374  nu_min=0.0000  D_inf=0.0000
+    g*f+S_HNC   : f_nep=0.4581  nu_min=0.6333  D_inf=0.1103
+    c_HNC+S=1   : f_nep=3.8891  nu_min=0.0000  D_inf=0.0000
+    Full_HS     : f_nep=0.3627  nu_min=0.7009  D_inf=0.1705
+  d=5, phi_hat=1.30 (g_HNC(1+)=4.298, S_HNC(0)=0.0315):
+    MK          : f_nep=0.1551  nu_min=0.8700  D_inf=0.5238
+    MK*g        : f_nep=2.8645  nu_min=0.0000  D_inf=0.0000
+    g*f+S_HNC   : f_nep=0.7947  nu_min=0.3461  D_inf=0.0051
+    c_HNC+S=1   : f_nep=8.1276  nu_min=0.0000  D_inf=0.0000
+    Full_HS     : f_nep=0.5255  nu_min=0.5729  D_inf=0.0522
+  [PASS] 5-way MCT factorization at d=5, phi_hat=1.30: S(k) screening + oscillatory c(k) suppress f_nep by 5.45x vs MK*g and 15.5x vs c_HNC+S=1
+  d  |  A3    | phi_d^MCT | f_nep(0.90) | nu_min(0.90) | nu_min(1.30) | S_HNC(0;1.3)
+   4 | 1.0127 |    1.703  |    0.2561   |    0.7858    |    0.5053    |    0.0310
+   5 | 1.0352 |    1.780  |    0.2447   |    0.7956    |    0.5697    |    0.0315
+   6 | 1.0228 |    1.890  |    0.2301   |    0.8078    |    0.6220    |    0.0322
+   7 | 0.9878 |    2.029  |    0.2156   |    0.8198    |    0.6639    |    0.0328
+   8 | 0.9385 |    2.186  |    0.2025   |    0.8305    |    0.6967    |    0.0332
+   9 | 0.8807 |    2.359  |    0.1911   |    0.8399    |    0.7225    |    0.0334
+  11 | 0.7552 |    2.731  |    0.1729   |    0.8548    |    0.7600    |    0.0334
+  13 | 0.6315 |    3.131  |    0.1591   |    0.8661    |    0.7857    |    0.0329
+  15 | 0.5190 |    3.542  |    0.1487   |    0.8747    |    0.8042    |    0.0323
+  21 | 0.2698 |    4.714  |    0.1297   |    0.8900    |    0.8353    |    0.0286
+  [PASS] Weak dimensional variation in d=4..8: nu_min(0.90) spread=0.0447 (<0.06); asymptotic crossover phi_d^MCT(15)=3.542, phi_d^MCT(21)=4.714
+
+=== SUITE 5: Live C++17+OpenMP Surgical MC & Newtonian EDMD Verification ===
+  SURG d=4 ph=0.900 HS       acc=0.6837 g0=2.583 gmin=0.861 D_end/D1=0.4443 D_end/D0=0.3038 nu_min=0.8128 t_min=129
+  SURG d=4 ph=0.900 MK       acc=0.8666 g0=1.010 gmin=0.995 D_end/D1=0.6043 D_end/D0=0.5237 nu_min=0.8370 t_min=411
+  SURG d=4 ph=0.900 MK_PMF   acc=0.6452 g0=2.488 gmin=0.846 D_end/D1=0.6030 D_end/D0=0.3890 nu_min=0.8853 t_min=34
+  SURG d=4 ph=1.300 HS       acc=0.3555 g0=4.774 gmin=0.726 D_end/D1=0.2628 D_end/D0=0.0934 nu_min=0.6849 t_min=93
+  SURG d=4 ph=1.300 MK       acc=0.8124 g0=1.003 gmin=1.009 D_end/D1=0.5238 D_end/D0=0.4255 nu_min=0.8133 t_min=411
+  SURG d=4 ph=1.300 MK_PMF   acc=0.3286 g0=4.336 gmin=0.740 D_end/D1=0.3736 D_end/D0=0.1228 nu_min=0.7796 t_min=129
+  [PASS] Live d=4 surgical MC (107.9s): MK_PMF reproduces g_min (0.740 vs HS 0.726); at phi_hat=0.90 nu_min^MK_PMF=0.8853 vs MK=0.8370; at phi_hat=1.30 pair structure accounts for 26.2% of HS-MK subdiffusion gap (73.8% from >=3-body correlations)
+  VACF HS     d=3 N=200 lam=0.00 ar=0.00 phi_hat=1.000 g=3.3526 D_hat=0.4084 D/DE=1.0925 Zmin=-0.0053 nu_min=1.0365 that_min=20.00 int_uZ_end=+2.8768e-01
+  VACF MK_LAM d=3 N=200 lam=0.15 ar=0.00 phi_hat=1.000 g=2.2440 D_hat=0.5742 D/DE=1.0281 Zmin=-0.0029 nu_min=1.0379 that_min=16.56 int_uZ_end=+5.7779e-01
+  VACF MK_LAM d=3 N=200 lam=0.50 ar=0.00 phi_hat=1.000 g=1.2093 D_hat=0.8244 D/DE=0.7955 Zmin=-0.0207 nu_min=1.0046 that_min=13.92 int_uZ_end=+2.1441e-01
+  VACF MK     d=3 N=200 lam=0.00 ar=0.00 phi_hat=1.000 g=1.0172 D_hat=0.8385 D/DE=0.6805 Zmin=-0.0343 nu_min=0.9427 that_min=20.00 int_uZ_end=-1.0185e+00
+  VACF HS_AT  d=3 N=200 lam=0.00 ar=3.00 phi_hat=1.000 g=3.3438 D_hat=0.2395 D/DE=0.6389 Zmin=-0.0139 nu_min=0.9670 that_min=14.48 int_uZ_end=-1.0059e-01
+  VACF HS     d=7 N=260 lam=0.00 ar=0.00 phi_hat=1.000 g=2.2451 D_hat=0.5212 D/DE=0.9336 Zmin=-0.0082 nu_min=1.0147 that_min=17.08 int_uZ_end=+2.1219e-01
+  VACF HS     d=7 N=260 lam=0.00 ar=0.00 phi_hat=1.250 g=2.6889 D_hat=0.2679 D/DE=0.7184 Zmin=-0.0319 nu_min=0.9447 that_min=7.76 int_uZ_end=-1.1488e-01
+  VACF MK     d=7 N=260 lam=0.00 ar=0.00 phi_hat=1.100 g=1.0292 D_hat=0.9294 D/DE=0.8396 Zmin=-0.0151 nu_min=1.0226 that_min=20.00 int_uZ_end=+4.1058e-01
+  VACF MK     d=7 N=260 lam=0.00 ar=0.00 phi_hat=1.350 g=1.0418 D_hat=0.6834 D/DE=0.7669 Zmin=-0.0264 nu_min=0.9857 that_min=13.60 int_uZ_end=-9.8782e-02
+  [PASS] Live d=3 surgical EDMD (278.0s): non-monotonic MK(Lambda) rise nu(0.15)=1.0379 > nu(HS)=1.0365 > 1 > nu(MK)=0.9427; Andersen thermostat kills backflow (nu_HS_AT=0.9670)
+  [PASS] Live Newtonian HS/MK dimensional crossover verified: d=3 HS (nu(1.0)=1.0365>1) > MK (nu(1.0)=0.9427<1) reverses at d=7 MK (1.253) > HS (1.052)
+
+====================================================================
+VERIFICATION SUMMARY: 16 passed, 0 failed
+====================================================================
