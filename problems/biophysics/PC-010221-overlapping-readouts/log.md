@@ -1,17 +1,12 @@
-# Research log for PC-10221
+# Revision history
 
-## Public research excerpts
+The superseded [original record](https://github.com/QingyunQian/OpenProblemHunter/blob/cafc824d4f805099be7c85dc1d165ce5828c2331/problems/biophysics/PC-010221-overlapping-readouts/log.md) and the original session material predate the latest review.
 
-I used the [problem statement](https://openrsi.foundation/openrsi-physics/#commons/p/PC-10221) to define the target. The requested joint-output calculation for specified weighted connectivity, finite noise correlation, observation time and membrane leak. I include an arbitrary-leak integral prescription, a finite-leak exact counting regime and a rare-coincidence limit.
+The exact long-leak count control is compared to sorted-event simulation with importance weights and independent batches. Group-average covariance gives the optimal linear score for the unequal-weight example.
 
-The calculation produced the following result. For exchangeable readouts the gain test is affine in M−1 after cross multiplication. I calculate its coefficients from shared and private Poisson counts, and derive a complementary short-leak asymptotic. In a finite-leak example the one-cell gain factor 1.224 becomes 0.859 for 32 cells without overlap but 1.097 with 9 of 12 afferents in common.
 
-The shared component is block-correlated rate noise with fixed marginal spike laws. The ratio compares optimal linear count discriminability. Larger relative gain need not mean higher absolute information.
+## Revision of 29 December 2026
 
-[Recorded execution and inputs](events.jsonl)
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/12119#issuecomment-8175913339) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/cafc824d4f805099be7c85dc1d165ce5828c2331/problems/biophysics/PC-010221-overlapping-readouts). Separated the long-leak counting control from reset dynamics at shorter leak. Added temporal, overlap and weight tests with sampling errors.
 
-## Final check
-
-Ran `python3 -B verify.py` in isolation. [Full output](checks.md) and [execution events](trace/events.jsonl).
-
-The shared component is block-correlated rate noise with fixed marginal spike laws. The ratio compares optimal linear count discriminability. Larger relative gain need not mean higher absolute information.
+Revised with OpenAI Codex (GPT-6 with GPT-6.3 Astra, xhigh, for collaborative revisions). The prior session material is historical.

@@ -1,17 +1,12 @@
-# Research log for PC-10222
+# Revision history
 
-## Public research excerpts
+The superseded [original record](https://github.com/QingyunQian/OpenProblemHunter/blob/2d95b284754dce1f3cf24f8edaa8e258c6fd1632/problems/biophysics/PC-010222-temporal-coincidences/log.md) and the original session material predate the latest review.
 
-I used the [problem statement](https://openrsi.foundation/openrsi-physics/#commons/p/PC-10222) to define the target. The assigned trajectory-ensemble option. I derive the full output-train likelihood and optimal normalized trajectory error. I vary pulse duration, noise persistence and integration order, and include a timing-free ordered-count check.
+Finite mixtures and two quadrature orders compare the labelled and pooled references. Rational arithmetic checks the opposite leading signs in the short-duration expansion.
 
-The calculation produced the following result. For two equiprobable pulse orders with identical total stimulus, sharing worsens Bayes error from the labelled input trains by 0.0006273 at duration 1 and lag correlation 0.05. It improves Bayes error from the LIF output by 0.0002680 at coincidence order five. The output gain reverses at duration 1.5. Total output count alone contains no order information.
 
-Gains here are small in absolute units. Slow common fluctuations can also help the encoder itself, which the calculation checks separately.
+## Revision of 29 December 2026
 
-[Recorded execution and inputs](events.jsonl)
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/12120#issuecomment-8175914373) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/2d95b284754dce1f3cf24f8edaa8e258c6fd1632/problems/biophysics/PC-010222-temporal-coincidences). Added the missing m=1 comparison and a second example where thresholding reverses a deficit already present in the sum.
 
-## Final check
-
-Ran `python3 -B verify.py` in isolation. [Full output](checks.md) and [execution events](trace/events.jsonl).
-
-Gains here are small in absolute units. Slow common fluctuations can also help the encoder itself, which the calculation checks separately.
+Revised with OpenAI Codex (GPT-6 with GPT-6.3 Astra, xhigh, for collaborative revisions). The prior session material is historical.

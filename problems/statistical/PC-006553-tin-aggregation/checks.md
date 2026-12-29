@@ -1,10 +1,9 @@
-# Reproduction record for PC-6553
+# Reproduction output
 
-Use Python 3.12 with NumPy 2.x and SciPy, with OPENBLAS_NUM_THREADS, MKL_NUM_THREADS and OMP_NUM_THREADS set to 1.
-
-Program [verify.py](verify.py), single process, exit status 0. This is an expert-reviewed problem with no official checking program.
+[Protocol and interpretation](README.md) · [Derivation](proof.md)
 
 ```text
+$ python3 -B verify.py
 0 2 beta analytic and sim, var log count, var log step 52.25578117937447 52.4230300258639 0.00036327395431286707 0.00024000867579058752
 0 4 beta analytic and sim, var log count, var log step 23.369495786887086 23.37561822633818 0.0018299144999067184 0.0009812215454416233
 0 6 beta analytic and sim, var log count, var log step 11.403146321596774 11.42042602284446 0.007659313150227011 0.003918866077870802
@@ -31,6 +30,35 @@ area threshold 384 exact, measured, matched lognormal 0.002254116621843518 0.002
 area threshold 512 exact, measured, matched lognormal 0.1266362076961334 0.12413793103448276 0.15052653025323326
 area threshold 1024 exact, measured, matched lognormal 0.015969978926506697 0.01598746081504702 0.05587844080961016
 area threshold 1536 exact, measured, matched lognormal 0.0020043808824269393 0.0028213166144200625 0.02770271434214246
+$ python3 -B test2d.py
+64 independent bonds number,largest grain fraction,sd(log X),area>4,area>16
+[7.47708333e+01 9.78836060e-01 4.93357507e-01 1.89467818e-02
+ 1.33741989e-02] SE [1.56571183e+00 4.92438415e-04 4.69118550e-03 1.35206836e-03
+ 2.80713464e-04]
+64 orientation number,largest grain fraction,sd(log X),area>4,area>16
+[1.48645833e+02 4.20791626e-01 6.64976689e-01 2.47792572e-01
+ 8.70357393e-02] SE [1.75429806 0.00431745 0.00497465 0.00425574 0.0027296 ]
+128 independent bonds number,largest grain fraction,sd(log X),area>4,area>16
+[2.85770833e+02 9.79479472e-01 3.20267493e-01 1.02063133e-02
+ 3.49930743e-03] SE [2.70690599e+00 2.19990024e-04 1.51303332e-03 7.82602096e-04
+ 3.31426884e-05]
+128 orientation number,largest grain fraction,sd(log X),area>4,area>16
+[5.77937500e+02 3.91560872e-01 6.14010172e-01 2.47792077e-01
+ 7.66014203e-02] SE [2.57724739e+00 3.51497725e-03 2.47185521e-03 2.32908559e-03
+ 1.40554285e-03]
+256 independent bonds number,largest grain fraction,sd(log X),area>4,area>16
+[1.16789583e+03 9.78752136e-01 2.23168278e-01 8.79430600e-03
+ 8.91917444e-04] SE [4.96086096e+00 1.01041866e-04 8.80359049e-04 3.98214169e-04
+ 2.44741851e-05]
+256 orientation number,largest grain fraction,sd(log X),area>4,area>16
+[2.32866667e+03 3.65395864e-01 5.89001249e-01 2.45356785e-01
+ 7.55976238e-02] SE [6.64588961e+00 3.35738811e-03 1.38895426e-03 1.18851072e-03
+ 6.03731119e-04]
+one-cycle row log sd and tails 0.2878371984207446 0.0625 1.52587890625e-05
+median multiples [1.5 2.  2.5]
+row continuum log sd, survival 0.641274915080932 [0.2102241  0.0625     0.01313901]
+lognormal log sd, survival 0.38 [0.14298288 0.03407063 0.00794807]
+lognormal log sd, survival 0.6164414002968976 [0.25534899 0.13041465 0.06858405]
+modified alpha b log sd survival 0.1 3.032607641177866 0.8539632623719899 [0.3210260920583145, 0.2219665984218556, 0.16231470388275357]
+modified alpha b log sd survival 0.15 2.9298324389113124 1.0761503352565227 [0.3537016987512495, 0.2681466187414068, 0.21304562313624173]
 ```
-
-The question asks for an explicit aggregation process. This is a one-dimensional adjacency model of columnar filaments tested against kinetics, without a fit to film micrographs.

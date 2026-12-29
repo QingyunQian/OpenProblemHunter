@@ -1,3 +1,4 @@
+noise=.7
 """Exact finite mixtures, no time stepping. Per-slot observations."""
 import numpy as np
 from itertools import product
@@ -14,13 +15,13 @@ def weights(c):
     return (1+c*np.outer([-1.,1],[-1.,1]))/4
 def inputs(u,c,shared):
     x=np.array([-1.,1])
-    p=po(u/2*(1+.12+.7*x),24)
-    q=po(u/2*(1-.12+.7*x),24)
+    p=po(u/2*(1+.12+noise*x),24)
+    q=po(u/2*(1-.12+noise*x),24)
     w=weights(c)
     if shared:
         # sums sufficient since conditional rates identical
-        p=po(u*(1+.12+.7*x),38)
-        q=po(u*(1-.12+.7*x),38)
+        p=po(u*(1+.12+noise*x),38)
+        q=po(u*(1-.12+noise*x),38)
         y=p.T@w@q
     else:
         a=p.T@w@q
@@ -29,7 +30,7 @@ def inputs(u,c,shared):
 @lru_cache(None)
 def obs(u,m,order):
     # For m=1 the counts already suffice.
-    v=np.array([u*(1+.12*x+.7*z) for x in (-1,1) for z in (-1,0,1)])
+    v=np.array([u*(1+.12*x+noise*z) for x in (-1,1) for z in (-1,0,1)])
     if m==1:return po(v,38)
     t,w=np.polynomial.legendre.leggauss(order)
     t=(t+1)/2; w=w/2
@@ -69,7 +70,7 @@ def reduced(u,c,shared,m):
     vals=np.array([-1.,1.]) if shared else np.array([-1.,0.,0.,1.])
     w=weights(c) if shared else np.kron(weights(c),weights(c))
     def probs(sign):
-        return po(u*(1+.12*sign+.7*vals),m*40).reshape(len(vals),40,m).sum(2)
+        return po(u*(1+.12*sign+noise*vals),m*40).reshape(len(vals),40,m).sum(2)
     y=probs(1).T@w@probs(-1)
     return risk(y,y.T)
 for u in (1.,1.5):
@@ -78,3 +79,36 @@ for u in (1.,1.5):
         print("ordered counts",u,m,a,b,a-b)
         for s,p in enumerate([a,b]):
             assert output(u,.05,s,m,32)<=p+1e-12
+
+# Hold all settings except noise amplitude fixed.
+noise=.30
+obs.cache_clear()
+from fractions import Fraction as F
+def coeff(m):
+    def M(x,shared):
+        a=F(1)+F(12,100)*x
+        z=F(3,10)
+        g=((a+z)**m+(a-z)**m)/2
+        return g if shared else (g+a**m)/2
+    def c(shared):
+        high,low=M(1,shared),M(-1,shared)
+        return (high-low)**2/(high+low)/factorial(m)
+    return c(1)-c(0)
+assert coeff(5)>0
+c=F(1,20)
+s,t=F(9,200),F(9,100)
+d=F(12,100)
+linear=4*d*d*(t-s)*((1+c)/2-1/((1+d*d+t)*(1+d*d+s)))
+assert linear<0
+print('small-slot leading gain coefficients for m=1 and m=5',linear,coeff(5))
+for u in [.05,.1,.25,.4,.75,1.]:
+    for c in [0.,.05,.5,.95]:
+        a,b=[inputs(u,c,z) for z in (0,1)]
+        row=[a-b]
+        for m in [1,2,4,5,7]:
+            vals=np.array([[output(u,c,z,m,r) for z in (0,1)] for r in (16,32)])
+            assert np.max(abs(vals[0]-vals[1]))<5e-11
+            vp,vq=vals[1]
+            if m==1: assert abs(vq-b)<1e-10
+            row.append(vp-vq)
+        print('.30 gain labelled,1,2,4,5,7',u,c,*['%+.8g'%z for z in row])

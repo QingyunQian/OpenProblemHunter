@@ -51,3 +51,17 @@ for k in (10.,30.,100.):
     noise = 2*g*g*k/D
     assert abs(noise/(2*gam)-T)<1e-9
     print("loss",k,"T",T,"scale %.9g pump %.9g"% (rho,g))
+
+for k in (10.,30.,100.):
+    D=1+k*k
+    T=D/4
+    C=[[1.,.25,0.],[0.,1.,-.5]]
+    for i in range(2):
+        for j in range(2):
+            M=sum(a*b for a,b in zip(C[i],C[j]))
+            friction=4*k*M/D**2
+            white=2*k*M/D
+            assert abs(white-2*T*friction)<1e-14
+    threshold_gamma=2*k/D
+    assert abs(k*threshold_gamma/2-1)<.01
+    print('kappa, threshold damping, Tmix/T for cold rate 0.02',k,threshold_gamma,threshold_gamma/(threshold_gamma+.02))

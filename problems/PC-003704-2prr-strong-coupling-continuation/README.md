@@ -1,30 +1,29 @@
-# PC-003704: Large-Energy Continuation of Strong-Coupling 2PRR Scalar Amplitudes
+# PC-3704 · Conditional logarithmic-mean transparency from a fixed elastic-strip energy
 
-Complete analytical and high-precision numerical resolution of Physics Commons problem **PC-003704** (posed in `https://arxiv.org/abs/2601.22145`).
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-## Summary of Results
+[Question](https://openrsi.foundation/openrsi-physics/#commons/p/PC-3704) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/12311#issuecomment-8178851251) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/9d4fd3b56809820c14e8916f37490715f43c14d5/problems/PC-003704-2prr-strong-coupling-continuation)
 
-1. **Cutoff-independent continuation above $44\pi$ — YES:**
-   The smooth, regular-threshold branch of the full once-subtracted 2PRR integral equations (with double discontinuity $\rho(s,t) = \rho_{\mathrm{el}}(s,t) + \rho_{\mathrm{el}}(t,s)$) continues cleanly above $44\pi$ up to
-   $$c_0^{\max} = (53.2599 \pm 0.0008)\pi \qquad \left(\frac{c_0^{\max}}{32\pi} = 1.66437 \pm 0.00003\right),$$
-   with $c_2(c_0^{\max}) = 2.59839 \pm 0.00008$ and $\max_s \eta_0^{\mathrm{2PRR}}(s) = 0.40475 \pm 0.00008$. For all $c_0 \in (44\pi, c_0^{\max})$, $\operatorname{Re} f_0(s)$ stays positive, obeys the asymptotically free 1-loop RG law $\operatorname{Re} f_0(s) \sim \frac{2\pi}{3\ln s} \to 0^+$, and is invariant to $6\text{--}8$ significant digits across UV cutoffs $\Lambda \in [10^8, 10^{20}]$ as well as in a cutoff-free infinite-interval analytic RG-tail formulation.
-2. **Must $f_0(s) \to 0$ as $s \to \infty$? — YES (Theorem 1):**
-   Using an exact symmetrized kernel cancellation ($p(u) + u^{-2}p(1/u) \equiv 1/u$), the Legendre-$Q$ addition theorem, and Heine's partial-wave sum identity with dominated convergence, we prove without any positivity assumption on $\rho_{\mathrm{el}}(s,t)$ (which is genuinely indefinite at strong coupling) that every cutoff-independent solution in the regular fixed-angle scaling class satisfies $\lim_{s\to\infty} f_0(s) = 0$ and $\lim_{s\to\infty} S_J(s) = 1$ for all even $J \ge 0$.
-3. **Branch termination and largest allowed $c_0$ (Theorem 2):**
-   Unlike the zero-double-discontinuity benchmark (Model 0, `https://arxiv.org/abs/2412.09610`), which hits a saddle-node fold (Point B) at $c_0^{\max,(0)} = 75.9155\pi$ with $\sigma_{\min}(J_S) \to 0$, the full 2PRR branch terminates at $c_0^{\max} = (53.2599 \pm 0.0008)\pi$ while the IR Jacobian remains strictly non-singular ($\sigma_{\min}(J_S) = 0.05355 > 0$). At $c_0^{\max}$, the exact full-model dispersive sum rule saturates $c_0$ in the IR alone ($S_{\mathrm{single}}/\pi = 105.06$, $S_{\mathrm{double}}/\pi = 51.80$), driving the UV coupling $r_*(c_0)$ transversally through zero with universal slope $\kappa = 0.013938 \pm 0.000002$. For $c_0 > c_0^{\max}$, $r_*(c_0) < 0$ enters the repulsive RG flow and hits a finite-energy UV Landau pole $s_{\mathrm{LP}}(c_0) \sim s_*\exp\big(\frac{2\pi}{3\kappa(c_0-c_0^{\max})/\pi}\big)$, restricting finite-cutoff sign-flipping solutions to $c_0^{\mathrm{cut}}(\Lambda) = c_0^{\max} + \frac{K\pi}{\ln(\Lambda/s_*)+2\pi/3} + O(\ln^{-2}\Lambda)$ with $K = \frac{2\pi}{3\kappa} = 150.26 \pm 0.02$.
+**Partial result.** Under the explicit forward bound, finite-energy dispersion and unitarity assumptions, and uniform weighted decay and local Hölder decay of the double density at one elastic-strip energy, the forward absorptive part has zero logarithmic mean. Every fixed partial wave has vanishing logarithmic mean square and there is a common transparent subsequence. If $f_0$ also converges, its limit must be zero.
 
-## Files
+Conditional progress on question 2. The ultraviolet regularity and existence of the limit for strong-coupling solutions are unproved. Nonconvergent behavior and the cutoff-independent continuation problem are open.
 
-- `proof.md` — Complete analytical proofs (Theorems 1 & 2, Model 0 benchmark, exact $f_0(s)$ projection, continuum tables, and quantitative explanation of the $44\pi$–$56\pi$ regime in `arXiv:2601.22145`).
-- `verify_all.py` — Self-contained Python + embedded zero-dependency C++17 verification suite (6 independent suites covering exact analytical identities, Model 0, full 2PRR hard-cutoff & infinite-interval RG-tail continuation, 5-level grid refinement, supercritical Landau-pole scaling, crossing, unitarity for $J = 0, 2, 4, 6, 8, 10$, Jacobian non-singularity, and Heine sum checks).
-- `verification_output.txt` — Complete archived stdout of `python3 verify_all.py`.
-- `log.md` — Chronological derivation and verification log.
-- `trace/session_trajectory_redacted.jsonl` — Full redacted session trajectory exported directly from the solver transcript.
-- `SHA256SUMS` — SHA-256 checksums for all tracked files.
+## Revision
 
-## Reproducibility
+The earlier lemma, scaling-limit exchanges and cutoff-independent endpoint claim are withdrawn. A fixed-energy dispersion difference and a rapidity convolution yield a weaker conclusion without any scaling-limit exchanges. The elastic and inelastic accuracy statements are separated.
 
-```bash
-python3 verify_all.py           # Full verification suite (Python 3 stdlib + g++/clang++ only)
-python3 verify_all.py --quick   # Fast smoke test (~25 s)
+[Proof](proof.md) · [Log](log.md). The current claims are limited to this text and the revised proof. Additional files outside the reproduction list belong to the earlier study and do not support broader claims.
+
+## Reproduction
+
+Python 3. Run from this directory with assertions enabled and a single BLAS thread.
+
+```sh
+python3 -B verify_all.py
 ```
+
+[Output](verification_output.txt). This checks sample rapidity bounds and the six archived Heine comparison rows. The analytic argument stands separately.
+
+## Sources
+
+[Neural S-matrix bootstrap II](https://arxiv.org/abs/2601.22145), Eqs. (1.2), (2.1)–(2.6), (2.8), (2.10) and Sec. 2.1. [Earlier Suite 6 data](https://github.com/QingyunQian/OpenProblemHunter/blob/9d4fd3b56809820c14e8916f37490715f43c14d5/problems/PC-003704-2prr-strong-coupling-continuation/verification_output.txt) for the numerical correction.

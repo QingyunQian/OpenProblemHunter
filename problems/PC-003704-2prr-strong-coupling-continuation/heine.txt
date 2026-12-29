@@ -1,0 +1,6 @@
+[Heine sum c0=40.00pi, s= 25.30] el: LHS=3.18041e-01 RHS=3.15431e-01 (rel=8.27e-03) | inel: LHS=3.94671e-02 RHS=3.94671e-02 (rel=1.76e-16)
+    [Heine sum c0=40.00pi, s=222.10] el: LHS=2.52168e-02 RHS=2.48040e-02 (rel=1.66e-02) | inel: LHS=1.46504e-01 RHS=1.46504e-01 (rel=3.35e-09)
+    [Heine sum c0=48.00pi, s= 25.30] el: LHS=3.94837e-01 RHS=3.93502e-01 (rel=3.39e-03) | inel: LHS=7.59210e-02 RHS=7.59210e-02 (rel=1.83e-16)
+    [Heine sum c0=48.00pi, s=222.10] el: LHS=1.81517e-02 RHS=1.80702e-02 (rel=4.51e-03) | inel: LHS=2.14016e-01 RHS=2.14016e-01 (rel=4.05e-09)
+    [Heine sum c0=53.25pi, s= 25.30] el: LHS=4.64322e-01 RHS=4.63509e-01 (rel=1.75e-03) | inel: LHS=1.08797e-01 RHS=1.08797e-01 (rel=2.55e-16)
+    [Heine sum c0=53.25pi, s=222.10] el: LHS=1.60646e-02 RHS=1.60405e-02 (rel=1.50e-03) | inel: LHS=2.68068e-01 RHS=2.68068e-01 (rel=4.44e-09)

@@ -1,4 +1,6 @@
 #include <cmath>
+#include <iomanip>
+#include <cassert>
 #include <vector>
 #include <random>
 #include <iostream>
@@ -6,21 +8,24 @@
 using namespace std;
 int main(){
  const double pi=acos(-1.);
- for(double eta:{0.6,1.0}) for(int L:{4,6,8,12,16,24,32,48}) for(double r:{1.8,2.,2.2}){
-    if((eta>0.9&&(r!=2||L%8))||(r!=2&&L!=24))continue;
+ cout<<setprecision(13);
+ for(int rep=0;rep<10;++rep) for(double eta:{0.6,1.0}) for(int L:{4,6,8,12,16,24,32,48}) for(double r:{1.8,2.,2.2}){
+    if((eta>0.9&&(r!=2||L!=8))||(r!=2&&L!=24))continue;
     int W=96,n=lround(W*L*r);
     vector<double>x(n),y(n),a(n),b(n),g(n),h(n);
     vector<int> head(W*L),nxt(n);
-    mt19937_64 rng(470000+L+n+(int)(eta*100));
+    mt19937_64 rng(470000+rep*100000+L+n+(int)(eta*100));
     auto rand01=[&](){return (rng()>>11)*0x1.0p-53;};
     for(int i=0;i<n;i++){x[i]=rand01()*W;y[i]=rand01()*L;double d=2*pi*rand01();a[i]=cos(d);b[i]=sin(d);}
-    for(int block=-1;block<12;block++){
+    for(int block=-1;block<1;block++){
       long long hits=0,bulk=0,edge=0;
-      int its=block<0?700:440;
+      vector<long long> hist(2*L);
+      int its=block<0?1800:7000;
       for(int tt=0;tt<its;tt++){
         fill(head.begin(),head.end(),-1);
         for(int i=0;i<n;i++){
            int j=(int)y[i]*W+(int)x[i];nxt[i]=head[j];head[j]=i;
+           hist[min(2*L-1,int(4*min(y[i],L-y[i])))]++;
            edge+=(y[i]<.5||y[i]>L-.5);bulk+=(y[i]>L*.25 &&y[i]<L*.75);
         }
         for(int i=0;i<n;i++){
@@ -40,7 +45,9 @@ int main(){
            y[i]+=.5*b[i];if(y[i]<0||y[i]>L){hits++;b[i]*=-1;y[i]=y[i]<0?-y[i]:2*L-y[i];}
         }
       }
-      if(block>=0)cout<<eta<<" "<<L<<" "<<n/(double)(W*L)<<" "<<hits/(2.*W*its)<<" "<<bulk/(.5*L*W*its)<<" "<<edge/(1.*W*its)<<endl;
+      if(block>=0){cout<<rep<<" "<<eta<<" "<<L<<" "<<n/(double)(W*L)<<" "<<hits/(2.*W*its)<<" "<<bulk/(.5*L*W*its)<<" "<<edge/(1.*W*its);
+      for(auto x:hist)cout<<" "<<2.*x/(W*its);
+      cout<<endl;}
     }
  }
 }

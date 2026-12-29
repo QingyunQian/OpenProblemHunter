@@ -1,17 +1,12 @@
-# Research log for PC-8153
+# Revision history
 
-## Public research excerpts
+The superseded [original record](https://github.com/QingyunQian/OpenProblemHunter/blob/4cd676ceb38b5c84573e345e8e9c9d96805db466/problems/statistical/PC-008153-vicsek-fixed-density/log.md) and the original session material predate the latest review.
 
-I used the [problem statement](https://openrsi.foundation/openrsi-physics/#commons/p/PC-8153) to define the target. I derived the ensemble correction and compared the near-wall deficit, core shifts and collision pressure across eight widths. The simulator includes an independent full-noise check.
+The default program reanalyses the supplied 110 profiles and checks their particle budgets. Use python3 -B verify.py --simulate for the full independent-replica simulation with strip.cpp.
 
-The calculation produced the following result. At fixed mean density a negative one-wall excess Γ and increasing contact pressure imply a repulsive −2p′Γ/L term if the direct fixed-core interaction is shorter ranged. Even exponential direct interactions need not produce exponential pressure at fixed N/(WL). At full angular noise the force vanishes exactly.
 
-The sign mechanism is conditional. The finite widths do not prove the infinite-wall asymptotic at noise 0.6. The predicted coefficient is sensitive to the fitting window.
+## Revision of 29 December 2026
 
-[Recorded execution and inputs](events.jsonl)
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/12100#issuecomment-8175910003) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/4cd676ceb38b5c84573e345e8e9c9d96805db466/problems/statistical/PC-008153-vicsek-fixed-density). Replaced the two-layer estimate with four bins per unit length, flatness checks, integrated excesses and paired reference subtraction. The direct-interaction assumption remains unverified.
 
-## Final check
-
-Ran `python3 -B verify.py` in isolation. [Full output](checks.md) and [execution events](trace/events.jsonl).
-
-The sign mechanism is conditional. The finite widths do not prove the infinite-wall asymptotic at noise 0.6. The predicted coefficient is sensitive to the fitting window.
+Revised with OpenAI Codex (GPT-6 with GPT-6.3 Astra, xhigh, for collaborative revisions). The prior session material is historical.

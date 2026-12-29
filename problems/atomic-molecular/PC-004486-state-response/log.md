@@ -1,22 +1,12 @@
-# Research log for PC-4486
+# Revision history
 
-## Research and verification record
+The superseded [original record](https://github.com/QingyunQian/OpenProblemHunter/blob/538f84324f6993e47cfe7438eb88aaacca9411d9/problems/atomic-molecular/PC-004486-state-response/log.md) and the original session material predate the latest review.
 
-2026-12-28 UTC
+The equation of state is integrated independently at coexistence. Additional tests verify correlated optical noise and quantify dilution by cold atomic damping.
 
-- 08:04–08:06. Consulted the original multimode treatment and open Dicke background. Retained both photon quadratures and included the vacuum force spectrum. A static-only elimination would omit heating. Selected the standing-wave pair projection to make the statistical comparison testable.
-- 10:12–10:15. Remote execution attempts timed out before a calculation returned. Wrote the thermodynamic saddle argument and specified the projection, cutoff and thermalization conditions.
-- 10:19:35. Remote single-thread standard-library Python 3 execution, with this script first in a batch of two independent scripts, exited 0. Reproduce separately with `python3 verify.py`. Selected output follows.
 
-      cutoff 1.0 tau -1.487379899 dis 0.192412340 ord 0.978360572 jump 1.956721145
-      cutoff 10000000.0 tau -2.030809851 dis 0.200799893 ord 1.059121157 jump 2.118242314
-      loss 30.0 T 225.25 scale 7.9410229e-05 pump 21.2266728
-      loss 100.0 T 2500.25 scale 0.000395144134 pump 70.7416988
+## Revision of 29 December 2026
 
-The independent 800-point equation-of-state integral had absolute residual below 2e-6 for every reported root. These figures check the projected free energy. No full microscopic cavity simulation was performed.
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/11933#issuecomment-8173079369) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/538f84324f6993e47cfe7438eb88aaacca9411d9/problems/atomic-molecular/PC-004486-state-response). Addressed the generated ccqq vertex via the stationary marginal, derived a matrix bath condition and the additional damping scale, and attributed the known temperature and Hartree constants.
 
-## Final check
-
-Ran `python3 -I verify.py` in isolation. [Full output](checks.md) and [execution events](trace/events.jsonl).
-
-The prediction assumes a thermalized low-frequency pair-channel shell and a surviving condensate. Mode-dependent temperatures and omitted resonant vertices are outside this treatment.
+Revised with OpenAI Codex (GPT-6 with GPT-6.3 Astra, xhigh, for collaborative revisions). The prior session material is historical.

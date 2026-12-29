@@ -1,8 +1,6 @@
-# Reproduction record for PC-4486
+# Reproduction output
 
-These are independent consistency checks of the calculations. The mathematical argument is in proof.md.
-
-Program [verify.py](verify.py), single process, exit status 0. This is an expert-reviewed problem with no official checking program.
+[Protocol and interpretation](README.md) · [Derivation](proof.md)
 
 ```text
 cutoff 1.0 tau -1.487379899 dis 0.192412340 ord 0.978360572 jump 1.956721145
@@ -16,6 +14,7 @@ cutoff 22.44356132613308 tau -2.002456366 dis 0.200798666 ord 1.059106302 jump 2
 loss 30.0 T 225.25 scale 7.9410229e-05 pump 21.2266728
 cutoff 10.061256619166631 tau -1.967666218 dis 0.200786335 ord 1.058957489 jump 2.117914979
 loss 100.0 T 2500.25 scale 0.000395144134 pump 70.7416988
+kappa, threshold damping, Tmix/T for cold rate 0.02 10.0 0.19801980198019803 0.9082652134423252
+kappa, threshold damping, Tmix/T for cold rate 0.02 30.0 0.06659267480577137 0.7690335811330428
+kappa, threshold damping, Tmix/T for cold rate 0.02 100.0 0.019998000199980003 0.4999750012499375
 ```
-
-The prediction assumes a thermalized low-frequency pair-channel shell and a surviving condensate. Mode-dependent temperatures and omitted resonant vertices are outside this treatment.

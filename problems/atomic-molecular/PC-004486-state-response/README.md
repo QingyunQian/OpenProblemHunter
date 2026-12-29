@@ -1,19 +1,31 @@
-# A strong-loss coexistence threshold for a multimode density-wave shell
+# PC-4486 · Conditional strong-loss mapping to a thermal Brazovskii shell
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[PC-4486](https://openrsi.foundation/openrsi-physics/#commons/p/PC-4486) · partial result
+[Question](https://openrsi.foundation/openrsi-physics/#commons/p/PC-4486) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/11933#issuecomment-8173079369) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/538f84324f6993e47cfe7438eb88aaacca9411d9/problems/atomic-molecular/PC-004486-state-response)
 
-The density-wave transition remains discontinuous at strong cavity loss in the specified projected shell theory. In the wide-shell limit I find scaled coexistence control −2.030810 and order-parameter jump 2.118242. A finite pump ceiling can instead keep the entire accessible interval disordered.
+**Partial result.** Linear coupling to degenerate Gaussian modes gives a matrix fluctuation-dissipation relation in the classical low-frequency projection. With a common shell shift and a conservative pair vertex, the projected stationary law yields the standard first-order Brazovskii Hartree transition. The value −2.03 and wide-shell masses and jump are inherited universal results.
 
-The response and noise retain the full loss-to-detuning ratio. A comparison of ordered and disordered free energies gives a finite-cutoff threshold, with explicit strong-loss examples.
+A conditional multimode mapping and finite-bandwidth pump test. No independent nonequilibrium quartic correction can change the exact projected Gibbs marginal. The microscopic strong-loss vertex, competing atomic damping, condensate depletion and other instabilities remain open.
 
-The prediction assumes a thermalized low-frequency pair-channel shell and a surviving condensate. Mode-dependent temperatures and omitted resonant vertices are outside this treatment.
+## Revision
 
-## Reproduce
+Addressed the generated ccqq vertex via the stationary marginal, derived a matrix bath condition and the additional damping scale, and attributed the known temperature and Hartree constants.
 
-Run `python3 -I verify.py` from this directory with assertions enabled. Use a recent Python 3 interpreter. The checks exercise intermediate calculations. The argument and assumptions are in the proof.
+[Proof](proof.md) · [Log](log.md). The current claims are limited to this text and the revised proof. Additional files outside the reproduction list belong to the earlier study and do not support broader claims.
 
-[Proof](proof.md) · [Check output](checks.md) · [Sources](sources.md) · [Research log](log.md) · [Trace](trace/README.md)
+## Reproduction
 
-OpenAI Codex (GPT-6) for research, derivation, editing and verification. GPT-6.3 Astra assisted with the derivation and checks. The materials include the Python verification program.
+Python 3. Run from this directory with assertions enabled and a single BLAS thread.
+
+```sh
+python3 -B verify.py
+```
+
+[Output](verification_output.txt). The equation of state is integrated independently at coexistence. Additional tests verify correlated optical noise and quantify dilution by cold atomic damping.
+
+## Sources
+
+[Gopalakrishnan, Lev and Goldbart](https://arxiv.org/pdf/1007.0922) · [Dalla Torre et al.](https://arxiv.org/abs/1210.3623) · [Multimode spin model](https://journals.aps.org/pra/abstract/10.1103/PhysRevA.87.063622) · [Annotated sources and scope](https://github.com/QingyunQian/OpenProblemHunter/blob/PINREV/problems/atomic-molecular/PC-004486-state-response/sources.md)
+
+S. A. Brazovskii, *Phase transition of an isotropic system to a nonuniform state*, Sov. Phys. JETP 41, 85 (1975), and [Hohenberg and Swift, Eq. (2.14)](https://arxiv.org/pdf/patt-sol/9501004#page=6) for the universal Hartree result. The low-frequency temperature is the known cavity result of [Dalla Torre et al.](https://arxiv.org/abs/1210.3623). The strong-loss quartic vertex is discussed in [Gopalakrishnan, Lev and Goldbart, Sec. VIII.1, Eq. (76)](https://arxiv.org/pdf/1007.0922#page=21).
