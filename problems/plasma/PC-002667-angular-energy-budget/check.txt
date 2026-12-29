@@ -1,0 +1,15 @@
+Fit exponent 0.149123, from 40 to 58 percent 0.125824 0.171054
+E start, end, required difference 700.00 1043.00 343.00
+Half-width  5 deg, required side/radial 0.01305 (0.01101 to 0.01497), equivalent angle 0.747 deg
+Half-width 10 deg, required side/radial 0.02629 (0.02219 to 0.03016), equivalent angle 1.506 deg
+Half-width 20 deg, required side/radial 0.05428 (0.04580 to 0.06226), equivalent angle 3.107 deg
+Half-width 30 deg, required side/radial 0.08610 (0.07264 to 0.09876), equivalent angle 4.921 deg
+f=0.00 lateral eV 0.000 center shift -0.0997 max |Jb/Jr| 0.00000
+f=0.25 lateral eV 85.750 center shift -0.0748 max |Jb/Jr| 0.00947
+f=0.50 lateral eV 171.500 center shift -0.0498 max |Jb/Jr| 0.01885
+f=0.75 lateral eV 257.250 center shift -0.0249 max |Jb/Jr| 0.02818
+f=1.00 lateral eV 343.000 center shift 0.0000 max |Jb/Jr| 0.03747
+Between-face specific energy ratio 2.2255
+Sr 10 eV: end cap 7.69 eV, outer and integrated half-width limits 2.832 14.480 deg
+Sr 20 eV: end cap 10.88 eV, outer and integrated half-width limits 4.001 20.063 deg
+Sr 40 eV: end cap 15.39 eV, outer and integrated half-width limits 5.650 27.317 deg
