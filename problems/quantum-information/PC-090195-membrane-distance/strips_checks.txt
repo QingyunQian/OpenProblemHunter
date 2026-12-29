@@ -1,0 +1,4 @@
+Rank-one inverse maps: 135168
+Total probability: 1
+Maximum mean block cost per single input: 403/4140
+Proved upper bound per single input: 2/11

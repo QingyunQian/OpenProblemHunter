@@ -1,0 +1,9 @@
+Double projections: operator identities on 468 coordinates
+Negative controls: omitted C correction and single projection both fail
+Observation factorizations: 1131 valid, 3 rejected
+Equations (8)-(10): 12 operator tests on 78 coordinates
+Negative controls: fully hidden kernel and dropped C Z_0 are detected
+Killed vertex classes: [[0], [0, 1], [0, 1, 2]] with one kernel survivor
+Scalar recurrence windows: 2886 closure inputs: 78
+Negative control: using only the last filter misses a previously filtered class
+PASS

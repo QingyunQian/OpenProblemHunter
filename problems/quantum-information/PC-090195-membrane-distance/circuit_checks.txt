@@ -1,0 +1,10 @@
+Binary field multiplication pairs 16
+All two-gate one-input circuits 64
+Global observability tests on small erased sets 10324
+Cases with a nonzero invisible orbit 42
+Rejected sets containing a kernel support 64
+Seeded local tests with nonzero erased orbit 99
+Strictly shorter local heights found 99
+Total Gram and projection tests 174
+Direct GF(4) kernel words including zero 9096
+PASS

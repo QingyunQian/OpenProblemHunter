@@ -1,0 +1,6 @@
+D,E decompositions 65536 exact rho 1/4
+D,E^perp decompositions 65536 exact rho 1/4
+D^perp,E decompositions 65536 exact rho 1/4
+Four simultaneous rank-one center tests 65536
+Rejected singleton perturbations 16
+PASS
