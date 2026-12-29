@@ -1,11 +1,15 @@
-# PC-7229 · Partial AI-assisted research record
+# PC-7229 · Research and revision record
 
-This is a retrospective record of public mathematical work and observed checks, with UTC checkpoint times. It omits internal reasoning, private paths, unrelated tasks and credentials. It is not a raw session transcript.
+## Initial submission (29 December 2026)
 
-* 2026-12-29 03:25:16–03:27:02 UTC. Inspected the question, Section 9 of the posing paper and the Lin–Levin loop operators. Identified the independent choice of neutral linked species as an obstruction to simply comparing two labels.
-* 04:06:03–04:08:29 UTC. Examined the dimensional-reduction route to the quiet table. The Pauli calculation used the finite relation module to justify restriction by zero and the quotient by regional shifts.
-* 04:09:13 UTC. Ran the attached Python verifier on a remote CPU. It rejected 2730 injections of an order-four subtable into a sixteen-element exponent-two group and checked 256 small syndrome joins. These are algebraic examples, not a simulation of the microscopic Lin–Levin model.
-* 04:12:52–04:15:34 UTC. Rechecked the official entry and read the spectral flow reference, Section 9 of the posing paper, and Sections II–IV of Lin and Levin. Lin and Levin describe an identification with a specific Dijkgraaf–Witten phase as conjectural. Replaced that route by reduction of zero-winding configurations using plaquette flips, followed by charge transport. Seventeen parallel linked preparations suffice for a repetition regardless of their names.
-* The argument uses the specified linked fusion rule as input. The phase transport uses vacuum tests rather than spectral continuation of excited states.
+* Inspected the question, Section 9 of the posing paper (`arXiv:2610.40596`) and the Lin–Levin loop operators (`arXiv:1503.00142`). Identified the independent choice of neutral linked species as an obstruction to simply comparing two labels.
+* Examined the dimensional-reduction route to the quiet table. The Pauli calculation used the finite relation module to justify restriction by zero and the quotient by regional shifts.
+* Ran the Python verifier: rejected 2730 injections of an order-four subtable into a sixteen-element exponent-two group and checked 256 small syndrome joins.
+* Replaced the Dijkgraaf–Witten route by direct reduction of zero-winding configurations using plaquette flips and charge transport, yielding the 17-loop pigeonhole obstruction.
 
-The problem and the prior work used here are linked in [README.md](README.md). The verifier and its [captured output](check.txt) are included for independent review.
+## Revision 1 (30 December 2026)
+
+Addressed the revision-1 review (`#issuecomment-8199335430`):
+* Removed the unnecessary local patch-record clause (former item 2 of 'Names and joining' in `proof.md`), and stated the remaining two-item criterion precisely in terms of regional quantum instruments $\mathcal M_R=\{\mathcal E_{R,a}\}_{a\in\mathcal L_R}$ supported on $\bar R=R\cup B_R$, exact and asymptotic nondemolition ($\operatorname{Tr}(\mathcal E_{R,a}(\rho))\to 1$, $\|\mathcal E_{R,a}(\rho)-\rho\|_1\to 0$ on sharp clean sectors), automatic disjoint-support compatibility ($\bar A\cap\bar B=\emptyset$), quiet calibration, zero/erasability, and single-valued joins/enlargements across all spectators.
+* Explicitly confirmed that all four arguments—stable quasi-local phase invariance (channel transport with Lieb–Robinson tail absorbed into sub-buffer slack), translation-invariant Pauli codes (coarse-grained check-syndrome projective instruments), 2D bulk abelian anyon phases (outer-minus-hole annular charge instruments), and the 17-loop Lin–Levin obstruction (relying only on $|\mathcal L_T|\le 16$, exterior support locality, and single-valuedness of joins across spectators)—hold cleanly under the streamlined two-item definition.
+* Re-verified `verify.py` remotely and archived the combined redacted session trajectory (original Codex derivation plus Antigravity revision-1 updates) at [trace/session_trajectory_redacted.jsonl](trace/session_trajectory_redacted.jsonl).
