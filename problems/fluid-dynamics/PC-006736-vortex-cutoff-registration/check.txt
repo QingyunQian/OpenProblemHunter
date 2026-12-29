@@ -1,0 +1,19 @@
+R_high/R_low 9.285714285714286
+relative clock at R= 140: 5.1512 to 5.6619; h=0 prediction 9.2857
+relative clock at R= 240: 3.5759 to 3.7865; h=0 prediction 5.4167
+relative clock at R= 390: 2.5013 to 2.6052; h=0 prediction 3.3333
+relative clock at R= 650: 1.6124 to 1.7629; h=0 prediction 2.0000
+relative clock at R=1300: 1.0000 to 1.0000; h=0 prediction 1.0000
+clock ratio median 5.542164, inferred core scale ratio from fixed outer-speed matching 1.818745
+fit 2.06948 log rms 0.02007; fixed candidates ['2.00000:0.02082', '1.81874:0.02590', '2.35418:0.02899', '3.04725:0.06593']
+fit 2.03167 log rms 0.00440; fixed candidates ['2.00000:0.00497', '1.81874:0.01414', '2.35418:0.02211', '3.04725:0.05978']
+fit 1.88259 log rms 0.00886; fixed candidates ['2.00000:0.01216', '1.81874:0.01005', '2.35418:0.03326', '3.04725:0.07127']
+using caption matched distance ratio M=2
+rotation Reynolds ratio G/M^2 1.28780 to 1.41546
+inferred secants beta 0.768410, alpha 0.311041, velocity drift 0.909372
+constant-prefactor local gamma integrated brackets
+[1.6120889325020877, 1.9513923360093843]
+literal variable-power length ratio 2.98056 vs integrated for linear gamma in log R 1.76726
+gamma 0.600: h_L 0.166667, h_T=0, local beta 0.714286
+gamma 0.675: h_L 0.139785, h_T=0, local beta 0.754717
+gamma 0.750: h_L 0.111111, h_T=0, local beta 0.800000
