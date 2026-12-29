@@ -1,0 +1,18 @@
+digitized ranges, two-pixel allowance and distance from one
+0.000372759 0.0360073 0.963993
+1.51513 3.60073 0.515134
+0.529327 0.97272 0.0272797
+contrast, conservative display cutoffs 37.5
+peak 250/s, duty 0.2800000, supremum 152.1194058 bit/s
+peak 300/s, duty 0.2333333, supremum 178.8418365 bit/s
+peak 350/s, duty 0.2000000, supremum 203.9903159 bit/s
+peak 500/s, duty 0.1400000, supremum 292.1194058 bit/s
+tau=2 ms f=1 w=0.2333333 relative projection means 1.571896 1.475260 analytic gap estimate 500 bit/s
+tau=2 ms f=4 w=0.2333333 relative projection means 0.988744 0.779421 analytic gap estimate 63.039 bit/s
+tau=2 ms f=16 w=0.2333333 relative projection means 1.055673 1.001175 analytic gap estimate 6.3535e-30 bit/s
+tau=2 ms f=64 w=0.2333333 relative projection means 0.999607 0.986114 analytic gap estimate 7.9748e-195 bit/s
+tau=10 ms f=1 w=0.2333333 relative projection means 1.571896 1.475260 analytic gap estimate 500 bit/s
+tau=10 ms f=4 w=0.2333333 relative projection means 0.988744 0.779421 analytic gap estimate 500 bit/s
+tau=10 ms f=16 w=0.2333333 relative projection means 1.055673 1.001175 analytic gap estimate 8.9505 bit/s
+tau=10 ms f=64 w=0.2333333 relative projection means 0.999607 0.986114 analytic gap estimate 6.5674e-46 bit/s
+checks passed
