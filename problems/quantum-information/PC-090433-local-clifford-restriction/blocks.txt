@@ -1,0 +1,3 @@
+S3 controls: 216 functions, 194 require correction, maximum shortest correction length 2
+Conditional Bell pair: only the duplicate controls have two-site checks, all four Bell labels occur
+Order-three correction: residual minimum stabilizer weight 4, C^tensor6 fixes the state, both allowed control sectors preserve phase, one common frame on all 64 sectors

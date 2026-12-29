@@ -1,0 +1,6 @@
+0 0 [0, 0, 0, 0, 0, 0]
+1 0 [2, 4, 0, 0, 0, 0]
+0 1 [0, 0, 0, 0, 0, 0]
+1 1 [54, 48, 0, 0, 6, 6]
+target Lagrangians 135 common C 0 common squares 15
+PASS

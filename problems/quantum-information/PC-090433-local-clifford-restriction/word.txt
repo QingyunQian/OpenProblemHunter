@@ -1,0 +1,3 @@
+logical T exponent 0 triples 32768 nonzero displacements 16553 crossings 5761 minus signs 0
+logical T exponent 1 triples 32768 nonzero displacements 16553 crossings 5761 minus signs 4096
+PASS

@@ -1,0 +1,7 @@
+tree product Betti numbers 1 0 0, cube boundary H2 dimension 1
+PSL2 examples, injective 4 exceptional 1
+torus 4 slots 2 ranks 751 752
+torus 4 slots 3 ranks 5456 5456
+cycle 983 slots 1 ranks 1965 1966
+cycle 983 slots 3 ranks 25558 25558
+PASS
