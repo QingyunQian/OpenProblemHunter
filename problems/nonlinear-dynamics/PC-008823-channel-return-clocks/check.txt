@@ -1,0 +1,95 @@
+xi width .00 .20 SHA256 36ac8422fad2587ab8b0310d8c22cd56a645e6a42d8fa25b42d9f5b0836819d8
+n raw FT>0.03 X-missing Y-missing mixed | long-X0 long-Yaway | med Xfrac Yfrac Ygap p2span FTLE nu0 nuHalf nu0run | nu0Yaway/nu0
+200 8437 8436 8436 0 0 | 8407 0 | [0.     1.     0.     0.     0.1777 1.     0.     1.    ] | 0.0
+1000 97 80 80 0 0 | 80 0 | [0.     1.     0.     0.     0.0529 1.     0.     1.    ] | 0.0
+  with >= half at nu0, >= half outside Y, >= half in one nu0 run outside any requirement on Y, both conditions Y gap and nu0 run 80 0 80 0
+  90% Y-gap and transverse availability, frequent X, p2 span>.1 among nu0 runs >=half 0 0 0
+  survival counts, FT>0.01, FT>0.06 and raw long-X0, long-Yaway 97 30 97 0
+5000 13 1 1 0 0 | 1 0 | [0.     1.     0.     0.     0.0329 1.     0.     1.    ] | 0.0
+25000 0 0
+100000 0 0
+xi width .00 1.0 SHA256 e5e32a0cffa4477cc90ccbd2afbce68b2e75cb3fdb763e8d1bb280d3718ba244
+n raw FT>0.03 X-missing Y-missing mixed | long-X0 long-Yaway | med Xfrac Yfrac Ygap p2span FTLE nu0 nuHalf nu0run | nu0Yaway/nu0
+200 8437 8436 8436 0 0 | 8407 0 | [0.     1.     0.     0.     0.1777 1.     0.     1.    ] | 0.0
+1000 97 80 80 0 0 | 80 0 | [0.     1.     0.     0.     0.0529 1.     0.     1.    ] | 0.0
+  with >= half at nu0, >= half outside Y, >= half in one nu0 run outside any requirement on Y, both conditions Y gap and nu0 run 80 0 80 0
+  90% Y-gap and transverse availability, frequent X, p2 span>.1 among nu0 runs >=half 0 0 0
+  survival counts, FT>0.01, FT>0.06 and raw long-X0, long-Yaway 97 30 97 0
+5000 13 1 1 0 0 | 1 0 | [0.     1.     0.     0.     0.0329 1.     0.     1.    ] | 0.0
+25000 0 0
+100000 0 0
+xi width .01 .20 SHA256 c99559b035e6bab70bb181d51cec9b2d940e503546b5907c58307fa149b96ac1
+n raw FT>0.03 X-missing Y-missing mixed | long-X0 long-Yaway | med Xfrac Yfrac Ygap p2span FTLE nu0 nuHalf nu0run | nu0Yaway/nu0
+200 18663 18661 9791 736 8137 | 13413 7973 | [0.     0.705  0.16   0.0231 0.243  1.     0.     1.    ] | 0.1529
+1000 4374 4281 237 326 3718 | 543 3942 | [0.09   0.01   0.977  0.0584 0.3717 0.4    0.2    0.2   ] | 0.7621
+  with >= half at nu0, >= half outside Y, >= half in one nu0 run outside any requirement on Y, both conditions Y gap and nu0 run 1362 4067 543 288
+  90% Y-gap and transverse availability, frequent X, p2 span>.1 among nu0 runs >=half 3062 3825 4
+  survival counts, FT>0.01, FT>0.06 and raw long-X0, long-Yaway 4374 4061 636 3950
+5000 1628 1558 0 136 1422 | 47 1547 | [0.0922 0.0016 0.9964 0.106  0.37   0.37   0.21   0.07  ] | 0.9701
+25000 596 579 0 57 522 | 8 579 | [9.220e-02 3.000e-04 9.994e-01 2.305e-01 3.688e-01 3.700e-01 2.160e-01
+ 2.600e-02] | 0.9956
+  with >= half at nu0, >= half outside Y, >= half in one nu0 run outside any requirement on Y, both conditions Y gap and nu0 run 22 579 8 8
+  90% Y-gap and transverse availability, frequent X, p2 span>.1 among nu0 runs >=half 554 572 6
+  survival counts, FT>0.01, FT>0.06 and raw long-X0, long-Yaway 593 575 25 588
+100000 300 293 0 30 263 | 0 293 | [9.170e-02 1.000e-04 9.999e-01 4.853e-01 3.624e-01 3.755e-01 2.155e-01
+ 1.350e-02] | 0.999
+xi width .01 1.0 SHA256 b0881aa7205fc692d090033c3253851a67fcacfa2f6fb1be9f0352406695e76d
+n raw FT>0.03 X-missing Y-missing mixed | long-X0 long-Yaway | med Xfrac Yfrac Ygap p2span FTLE nu0 nuHalf nu0run | nu0Yaway/nu0
+200 9726 9720 9720 0 0 | 9696 0 | [0.     1.     0.     0.0148 0.1604 1.     0.     1.    ] | 0.0
+1000 314 238 238 0 0 | 237 0 | [0.     1.     0.     0.0179 0.0426 1.     0.     1.    ] | 0.0
+  with >= half at nu0, >= half outside Y, >= half in one nu0 run outside any requirement on Y, both conditions Y gap and nu0 run 237 0 237 0
+  90% Y-gap and transverse availability, frequent X, p2 span>.1 among nu0 runs >=half 0 0 0
+  survival counts, FT>0.01, FT>0.06 and raw long-X0, long-Yaway 313 39 312 0
+5000 45 0
+25000 6 0
+100000 2 0
+xi width .02 .20 SHA256 e306e2fc43d8fd943e20b6c6c7e4ba0662972734228e2918738d7730b72eabf2
+n raw FT>0.03 X-missing Y-missing mixed | long-X0 long-Yaway | med Xfrac Yfrac Ygap p2span FTLE nu0 nuHalf nu0run | nu0Yaway/nu0
+200 28551 28546 10959 1474 16119 | 18266 15765 | [0.04  0.18  0.625 0.048 0.302 0.75  0.    0.75 ] | 0.2294
+1000 8220 8096 430 638 7029 | 1102 7485 | [0.089  0.009  0.979  0.1001 0.3644 0.4    0.2    0.2   ] | 0.7757
+  with >= half at nu0, >= half outside Y, >= half in one nu0 run outside any requirement on Y, both conditions Y gap and nu0 run 2659 7707 1102 651
+  90% Y-gap and transverse availability, frequent X, p2 span>.1 among nu0 runs >=half 5768 7216 281
+  survival counts, FT>0.01, FT>0.06 and raw long-X0, long-Yaway 8220 7651 1226 7497
+5000 2810 2709 4 262 2443 | 66 2680 | [0.0912 0.0014 0.997  0.216  0.364  0.37   0.21   0.07  ] | 0.962
+25000 1230 1199 0 114 1085 | 20 1196 | [9.140e-02 3.000e-04 9.995e-01 4.745e-01 3.579e-01 3.780e-01 2.140e-01
+ 2.800e-02] | 0.9903
+  with >= half at nu0, >= half outside Y, >= half in one nu0 run outside any requirement on Y, both conditions Y gap and nu0 run 71 1197 20 18
+  90% Y-gap and transverse availability, frequent X, p2 span>.1 among nu0 runs >=half 1169 1185 20
+  survival counts, FT>0.01, FT>0.06 and raw long-X0, long-Yaway 1226 1196 50 1204
+100000 270 266 0 32 234 | 7 266 | [9.030e-02 1.000e-04 9.999e-01 6.841e-01 3.490e-01 3.908e-01 2.090e-01
+ 2.380e-02] | 0.997
+xi width .02 1.0 SHA256 321324983903d64e4b7e95de9535522aa16e5c4daed22995b485abcd49e9f748
+n raw FT>0.03 X-missing Y-missing mixed | long-X0 long-Yaway | med Xfrac Yfrac Ygap p2span FTLE nu0 nuHalf nu0run | nu0Yaway/nu0
+200 10444 10442 10442 0 0 | 10431 0 | [0.     1.     0.     0.0294 0.1525 1.     0.     1.    ] | 0.0
+1000 465 388 388 0 0 | 388 0 | [0.     1.     0.     0.0499 0.0436 1.     0.     1.    ] | 0.0
+  with >= half at nu0, >= half outside Y, >= half in one nu0 run outside any requirement on Y, both conditions Y gap and nu0 run 388 0 388 0
+  90% Y-gap and transverse availability, frequent X, p2 span>.1 among nu0 runs >=half 0 0 44
+  survival counts, FT>0.01, FT>0.06 and raw long-X0, long-Yaway 465 70 465 0
+5000 65 3 3 0 0 | 3 0 | [0.     1.     0.     0.0969 0.0337 1.     0.     1.    ] | 0.0
+25000 13 0
+100000 2 0
+xi width .04 .20 SHA256 ac846025e194ea8cb67849c221d802e5e79e89a92d338f4b747b42902ef5fc27
+n raw FT>0.03 X-missing Y-missing mixed | long-X0 long-Yaway | med Xfrac Yfrac Ygap p2span FTLE nu0 nuHalf nu0run | nu0Yaway/nu0
+200 46691 46671 12917 3038 30727 | 26788 30269 | [0.06   0.095  0.775  0.0913 0.3265 0.5    0.     0.5   ] | 0.3063
+1000 13780 13714 762 1206 11747 | 2055 12539 | [0.087  0.009  0.978  0.19   0.3523 0.4    0.2    0.2   ] | 0.7761
+  with >= half at nu0, >= half outside Y, >= half in one nu0 run outside any requirement on Y, both conditions Y gap and nu0 run 4915 13050 2055 1219
+  90% Y-gap and transverse availability, frequent X, p2 span>.1 among nu0 runs >=half 9380 11969 1570
+  survival counts, FT>0.01, FT>0.06 and raw long-X0, long-Yaway 13780 13014 2120 12552
+5000 5229 5128 27 537 4564 | 129 5049 | [0.0904 0.0014 0.9968 0.4315 0.3509 0.39   0.21   0.08  ] | 0.9492
+25000 1171 1150 0 131 1019 | 45 1144 | [8.910e-02 2.000e-04 9.994e-01 6.755e-01 3.392e-01 4.040e-01 2.060e-01
+ 3.800e-02] | 0.9895
+  with >= half at nu0, >= half outside Y, >= half in one nu0 run outside any requirement on Y, both conditions Y gap and nu0 run 155 1146 45 41
+  90% Y-gap and transverse availability, frequent X, p2 span>.1 among nu0 runs >=half 1098 1113 45
+  survival counts, FT>0.01, FT>0.06 and raw long-X0, long-Yaway 1167 1143 65 1148
+100000 19 14 0 4 10 | 6 14 | [0.0546 0.     1.     0.7313 0.1517 0.6382 0.1338 0.3955] | 0.9997
+xi width .04 1.0 SHA256 c4dd4948adc32d29d3e74051bf546af33a2c204815495c3567883aaac6ce6add
+n raw FT>0.03 X-missing Y-missing mixed | long-X0 long-Yaway | med Xfrac Yfrac Ygap p2span FTLE nu0 nuHalf nu0run | nu0Yaway/nu0
+200 11839 11833 11833 0 0 | 11832 0 | [0.     1.     0.     0.0598 0.141  1.     0.     1.    ] | 0.0
+1000 604 541 541 0 0 | 541 0 | [0.     1.     0.     0.0986 0.0486 1.     0.     1.    ] | 0.0
+  with >= half at nu0, >= half outside Y, >= half in one nu0 run outside any requirement on Y, both conditions Y gap and nu0 run 541 0 541 0
+  90% Y-gap and transverse availability, frequent X, p2 span>.1 among nu0 runs >=half 0 0 267
+  survival counts, FT>0.01, FT>0.06 and raw long-X0, long-Yaway 604 123 604 0
+5000 80 22 22 0 0 | 22 0 | [0.    1.    0.    0.129 0.033 1.    0.    1.   ] | 0.0
+25000 7 0
+100000 1 0
+PASS
