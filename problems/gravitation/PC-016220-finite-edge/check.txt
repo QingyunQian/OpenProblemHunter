@@ -1,0 +1,6 @@
+SU(2) first insertion and ordered second insertion passed
+scalar and tensor projections passed on an arbitrary 3x3 matrix
+edge multiplier starts at (k*ell)^4/1024
+scalar bracket and physical reduction passed
+scalar variance test polynomial t**2 - 2*t + 2
+tensor variance test polynomial 13*t**2 + 10*t + 2

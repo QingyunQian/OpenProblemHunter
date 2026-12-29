@@ -1,0 +1,3 @@
+Symmetric and exterior multiplicities: finite differences and periods verified.
+SU(2) parity from SU(3) virtual lifts verified for highest weights 0 through 60.
+Cubic normalization of 3 minus conjugate 3 = 2
