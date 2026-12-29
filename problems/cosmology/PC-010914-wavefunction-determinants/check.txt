@@ -1,0 +1,8 @@
+TT radial matrix through degree 9 and both homogeneous modes verified.
+Gravity Dirichlet inversion and scalar lapse-shift determinant verified.
+Four-gluon exchange denominator verified.
+Three-graviton spatial-curvature radial factor verified.
+n = 3 independent-vertex check = v3
+n = 4 independent-vertex check = -3*G*v3**2 + v4
+n = 5 independent-vertex check = 15*G**2*v3**3 - 10*G*v3*v4 + v5
+Planar block weight at 1/4 = 11/12, at 51/200 still < 1.
