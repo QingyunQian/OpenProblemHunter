@@ -1,0 +1,6 @@
+Python 3.12.3
+h=2 twist=0 projections=192 nonnormal=74 largest_inverse_weight=79
+h=2 twist=1 projections=192 nonnormal=77 largest_inverse_weight=73
+h=4 twist=0 projections=192 nonnormal=123 largest_inverse_weight=153
+h=4 twist=1 projections=192 nonnormal=119 largest_inverse_weight=147
+d=32 short solutions reconstructed=96 incorrect lifts detected=96

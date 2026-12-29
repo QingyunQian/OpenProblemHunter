@@ -1,0 +1,8 @@
+Z/2 rotations=6 differences=3 max_loss=2/6
+A=(2, 2) joint kernels=5 uniform restrictions and nilpotence OK
+Z/4 rotations=96 differences=15 max_loss=32/96
+A=(4, 2) joint kernels=8 uniform restrictions and nilpotence OK
+Z/8 rotations=1536 differences=63 max_loss=512/1536
+A=(8, 4) joint kernels=22 uniform restrictions and nilpotence OK
+joint projection trials=16384
+OK
