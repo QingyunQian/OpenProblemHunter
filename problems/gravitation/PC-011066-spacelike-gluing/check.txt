@@ -1,3 +1,5 @@
 m, invariant lower bound, isotropic ceiling 12 2740 2730
+sum of homogeneous isotropic ceilings through 12 = 2730
 triangular interpolation verified through 12
+canonical symplectic sign identities verified
 symbol rank, invariant dimension, reduced bracket rank 4 8 4

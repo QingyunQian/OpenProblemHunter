@@ -1,0 +1,3 @@
+PASS skew-symmetry, det=1 nondegeneracy, and marking shear for torus dimension 2
+PASS skew-symmetry, det=1 nondegeneracy, and marking shear for torus dimension 3
+PASS skew-symmetry, det=1 nondegeneracy, and marking shear for torus dimension 5
