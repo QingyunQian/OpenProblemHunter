@@ -1,0 +1,122 @@
+# Quantum frame changes with a physical clock and rods
+
+There are two answers. With a transported quantization the probabilities agree exactly, at fixed regulators. No requirement of this equivalence selects a unique metric defining a functional measure. We give an explicit reduced quantization in four spacetime dimensions. It includes inhomogeneous metric and scalar fluctuations and illustrates a nonzero order-$\hbar^2$ transport correction. It does not depend on the existence of a nonperturbative continuum limit.
+
+## 1. One model and one clock chart
+
+Use reduced Planck units, signature $(-+++)$ and spatial topology a three-torus. In Jordan variables take the density
+$$
+ \sqrt{-g}\left[\frac12 F R(g)
+ -\frac12 F(1-6a^2)(\partial\phi)^2_g-F^2 V(\phi)
+ -\frac12\sum_{A=0}^3(\partial X^A)^2_g\right],
+\quad F=e^{2a\phi},\quad a=\tfrac14,\quad
+ V=\tfrac12 m^2\phi^2+\tfrac{\lambda}{4!}\phi^4,\quad m,\lambda>0 .
+$$
+The four material reference fields are part of the model. $X^0$ is real and the other three are circle-valued with one winding in their respective directions. Include the Dirichlet gravitational boundary term with factor $F$ and fix the clock endpoints. Set $g_E=Fg$, keeping both scalar and reference coordinates unchanged. The Einstein density is
+$$
+ \sqrt{-g_E}\left[\frac12R(g_E)-\frac12(\partial\phi)^2_E
+ -V-\frac{1}{2F}\sum_A(\partial X^A)^2_E\right] .
+$$
+In fact the scalar kinetic coefficient becomes $(1-6a^2)+\frac32(F'/F)^2=1$. The normal derivative in the transformation of the curvature cancels against that in the boundary term. This ensures the reduced cotangent transformation below with no unrecorded endpoint phase.
+
+Use the sector where the fields provide good coordinates $X^0=t,\ X^i=x^i$. This is a local clock choice in the space of histories. Both descriptions use exactly the same sector. The role of reference matter in reduced gravity is discussed, for example, in [Giesel and Vetter](https://doi.org/10.1088/1361-6382/ab26f4). We spell out the reduction as the ordering and regulator matter here.
+
+Write $h_{ij},\pi^{ij},\phi,p_\phi$ for the Einstein spatial canonical variables, $h=\det(h_{ij})$, and use the density momenta
+$$
+ C=\frac{2}{\sqrt h}\left(\pi^{ij}\pi_{ij}-\tfrac12\pi^2\right)
+ -\tfrac12\sqrt h\,R(h)+\frac{p_\phi^2}{2\sqrt h}
+ +\sqrt h\left(\tfrac12 h^{ij}\partial_i\phi\partial_j\phi+V\right),\qquad
+ C_i=-2h_{ij}\nabla_k\pi^{jk}+p_\phi\partial_i\phi .
+$$
+These exclude the reference matter. The constraints in the clock chart are
+$$
+ P_i=-C_i,\quad
+ C+\frac{F}{2\sqrt h}(P_0^2+\textstyle\sum_i P_i^2)
+       +\frac{\sqrt h}{2F}\textstyle\sum_i h^{ii}=0 .
+$$
+Take the future-lapse root $P_0=\sqrt D$, where
+$$
+ D=-2\sqrt h\, C/F-\sum_i C_i^2-h\sum_i h^{ii}/F^2>0.
+$$
+The lapse fixed by the time condition is $\sqrt h/(F P_0)$ and the spatial coordinate conditions then fix the shift. The gauge-constraint bracket determinant in absolute value is $F P_0/\sqrt h$, exactly the Jacobian for eliminating the four momenta. Equivalently pull back the canonical one-form to obtain reduced Hamiltonian density $-\sqrt D$. This patch is nonempty. For constant spatial metric and fields, a sufficiently large pure-trace momentum makes $C$ sufficiently negative. The patch contains an open set of inhomogeneous data.
+
+Let $q$ denote the six independent components of a positive definite Jordan spatial matrix $b$ and the scalar. The reduced point map at every spatial point is
+$$
+ y=T(q)=(Fb,\phi).
+$$
+It is invertible on the whole configuration domain. The cotangent map is $p=T'^t P$ for the two sets of **reduced** momenta, using independent-component pairing. Thus $p_b=F P_h$ and $p_{\phi,J}=p_{\phi,E}+2a\sum_{\alpha=1}^6 h_\alpha P_{h_\alpha}$. This follows directly by substitution in the reduced one-form. In particular the clock reduction has eliminated lapse and shift before quantization. No presumption about canonical equivalence of unreduced lapse momenta is needed. Compare [Gionti and Galaverni](https://arxiv.org/abs/2310.09539).
+
+## 2. A finite regulator and the transported kernel
+
+Use an $N^3$ periodic lattice in the three rod coordinates with spacing $\delta$. Retain all six metric components and the scalar at every site. Define an Einstein symbol $H_E$ as follows.
+
+1. Replace spatial integrals by $\delta^3$ sums. In $C,C_i$ use site momenta divided by $\delta^3$ and centered differences $(f_{x+e_i}-f_{x-e_i})/(2\delta)$. Use the coordinate Christoffel formula for $R(h)$ with the same difference for the derivative of the Christoffel symbols. Treat $\pi^{ij}$ as a density of weight one and use half of each independent off-diagonal momentum in the full symmetric tensor. All matrix inverses are pointwise.
+2. Multiply $-\delta^3\sum_x\sqrt{D_x}$ by a smooth cutoff compactly supported where all $D_x>0$ and all matrices are positive definite. For example choose a closed phase-space ball of radius $r$ centered at the constant data above strictly inside that open set. With $v$ the squared Euclidean distance to its center divided by $r^2$, take the cutoff $\beta(1-v)/[\beta(1-v)+\beta(v-1/4)]$ where $\beta(x)=e^{-1/x}$ for $x>0$, zero otherwise. Extend the symbol by zero. More general compact subsets of the same chart can be exhausted by such cutoffs using finite unions. These extra regulators keep all assertions about operators literal.
+3. On $L^2(\mathcal Q_E,dy)$, where $\mathcal Q_E$ is the open positive-matrix configuration domain, take the Weyl kernel restricted to the domain, $n=7N^3$,
+$$
+ K_E(y,y')=\int\frac{d^n P}{(2\pi\hbar)^n}
+ e^{i(y-y')\cdot P/\hbar}H_E((y+y')/2,P).
+$$
+The restricted operator is Hilbert–Schmidt by the full-space Weyl isometry (or Plancherel in $y-y'$). It is self-adjoint by kernel symmetry and boundedness. Thus it generates exact unitary clock evolution. The cutoff is an explicit quantization of the reduced EFT in the chosen chart. We do not require a lattice substitute for the continuum constraint algebra.
+
+The transported Jordan quantization on $L^2(\mathcal Q_J,dq)$ is given by the following concrete kernel and state,
+$$
+ J(q)=\prod_x F(\phi_x)^6,\qquad
+ K_J(q,q')=\sqrt{J(q)J(q')}\ K_E(Tq,Tq'),\qquad
+ \psi_J(q)=\sqrt{J(q)}\,\psi_E(Tq).
+$$
+The off-diagonal scalar derivative of the conformal factor does not enter the triangular determinant. The square root at each end is essential. These formulas fully specify the Jordan discretization, including which products are differenced. For example the derivative of $Fb$ at a site uses the two neighboring **products**. Expanding by the continuum product rule before discretization would change the regulator.
+
+Let $U\psi=\sqrt{J}\,\psi\circ T$. It is onto and isometric by the ordinary finite-dimensional substitution theorem. In particular
+$$
+ \widehat H_J=U\widehat H_E U^{-1},\qquad
+ e^{-it\widehat H_J/\hbar}=U e^{-it\widehat H_E/\hbar}U^{-1}.
+$$
+For a time-sliced functional integral this prescription gives the full slice measure. Each intermediate $dq$ acquires $J(q)$ from the two adjacent half-densities. The initial and final half-densities transport the wave functions. This is an operator identity for each product of exact short-time evolutions, with no infinite determinant or interchange of two divergent integrals.
+
+## 3. A dimensionless measurement
+
+For example choose an Einstein initial packet with wave function proportional to
+$$
+ \chi(y)\exp[-|y-y_0|^2/(2\sigma^2)+iP_0^{\rm red}\cdot y/\hbar]
+$$
+where $\chi$ is the preceding smooth cutoff in configuration variables alone, about the positive constant metric, and $P_0^{\rm red}$ is its chosen reduced momentum center. Use the Jordan packet above. The matter rods measure the Jordan metric. For a nonzero allowed lattice wave vector $k$ define
+$$
+ Z_k=N^{-3}\sum_x e^{-ik\cdot x}
+ \tanh\!\left[\frac16\log(\det b_x/\det b_{\rm ref})\right].
+$$
+Here $b_{\rm ref}$ is a fixed calibration in the same rod units. The saturation makes this log-volume readout bounded. In Einstein coordinates the argument is $\frac16\log(\det h_x/\det b_{\rm ref})-\frac12\log F_x$. Thus both scalar and metric fluctuations enter the transported detector. The connected power
+$$
+ \langle Z_k^\dagger Z_k\rangle_t-|\langle Z_k\rangle_t|^2
+$$
+is identical in both frames by the two operator identities. So are its ratios between modes with nonzero denominators, and all probabilities for transported projection-valued or generalized measurements. This is a finite-clock relational spectrum. No assumption that these rods are a realistic inflationary detector is needed.
+
+## 4. What changes beyond one loop
+
+There is a useful explicit check beyond the measure Jacobian. For a smooth Einstein Weyl symbol $H$ as above define $L=\log J$, $B=T'(q)$ and evaluate the following bracketed expressions at $y=T(q),P=B^{-t}p$. In the interior the transported Weyl symbol through order $\hbar^2$ is
+$$
+ \begin{aligned}
+ H_J(q,p)={}&[H]
+ -\frac{\hbar^2}{8}\partial_{p_i}\partial_{p_j}
+  [ L_{,ij}H+T^\alpha_{,ij} H_{,y^\alpha}]\\
+ &+\frac{\hbar^2}{24}\partial_{p_i}\partial_{p_j}\partial_{p_k}
+  [T^\alpha_{,ijk}P_\alpha H]+O(\hbar^4).
+ \end{aligned} \tag{1}
+$$
+Repeated indices run through the site coordinates. To derive (1) insert $q\pm v/2$ into the kernel and Fourier transform in $v$. The log of the prefactor is $L+v_i v_j L_{,ij}/8+\cdots$. The midpoint of the transformed arguments differs from $Tq$ by $T_{,ij}v_i v_j/8+\cdots$ and their difference is $Bv+T_{,ijk}v_i v_j v_k/24+\cdots$. Replace $v_i$ by $i\hbar\partial_{p_i}$ on the Fourier delta. Its linear change of variables cancels $J$. This gives (1), including the positive cubic-term sign. One may localize near the diagonal for the interior expansion, since the smooth compact momentum support suppresses off-diagonal contributions to all orders by integration by parts.
+
+For the local symbol $P_\phi^2$ at one site, or a compactly cut off symbol equal to it near the evaluation point, (1) gives
+$$
+ (p_\phi-2a b\cdot p_b)^2+6a^2\hbar^2.
+$$
+Indeed $L$ is linear and only the three permutations of a metric index and two scalar indices in the last term survive. Each metric component contributes $(2a)^2\cdot 3\cdot 2/24=a^2$. This also follows by taking the Weyl star-square of the linear-in-momenta generator. Thus even the scalar momentum sector warns against silently repeating an ordering rule. Equation (1) applies to the full interacting lattice Hamiltonian.
+
+A symbol correction alone would not prove equality of all loop contributions. Exact intertwining does. For any finite family of real compactly supported counterterm or interaction symbols add their quantizations with coefficients $c_j$ and transport each kernel. The bounded-operator Dyson expansion in $c_j$ converges on finite time intervals and agrees coefficient by coefficient for transported measurements. At fixed cutoffs the equality also holds for every $\hbar>0$. Consequently whenever the measured quantity has a semiclassical loop expansion its coefficients agree by uniqueness of the asymptotic expansion, including the two-loop coefficient. The exact conclusion needs no summability assumption.
+
+For renormalization, define the parameters by measured quantities in rod units, for instance selected packet transition probabilities and powers at specified times and modes equal to prescribed numbers. Calibration can include as many independent probes as needed. At fixed regulators the maps from bare coefficients to these values are identical, so the solution sets agree, including any finite ambiguities. Transport the same branch of bare parameters and composite-operator counterterms as the cutoffs vary. Every existing matched limit then agrees. This deduction does not assert existence of a UV completion of gravity. In particular the known [one-loop frame discriminant](https://arxiv.org/abs/1812.08187) for separately chosen measures does not invalidate the transported calculation.
+
+## 5. Which metric fixes the measure?
+
+Frame equivalence cannot supply such a choice. In the example the kinetic coupling of the reference matter identifies $g$ as the metric read by that apparatus. This fixes how to transform its readout. It leaves an independent freedom in writing the quantum inner product. For any real $\sigma$, one can use the point variables $b^{(\sigma)}=F^\sigma b$ instead. Pulling the flat coordinate volume in these variables back to $b$ gives the positive density $w_\sigma=\prod_x F_x^{6\sigma}$. Multiplication by $w_\sigma^{-1/2}$ changes the flat Jordan representation to $L^2(w_\sigma\,dq)$ unitarily. Conjugating operators and states preserves every physical probability, all clock evolutions, and the same classical principal symbols. This is a continuous family of candidate metric variables, including both frames. Covariance alone also allows scalar-dependent metric rescalings.
+
+More generally a positive factor can move between measure and action in a regulated Euclidean weight by $d\mu\to e^f d\mu,\ S\to S+\hbar f$. See [Bonanno, Falls and Ferrero](https://arxiv.org/abs/2503.02941) on that redundancy. A microscopic definition, a quantization prescription or physical matching data can constrain the *combined* quantum weight. The classical frame map and invariance of dimensionless observables cannot identify a preferred measure metric independently of those choices. A comparison of distinct quantum inputs must specify what is held fixed.
