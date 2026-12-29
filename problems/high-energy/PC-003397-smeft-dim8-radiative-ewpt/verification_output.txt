@@ -1,0 +1,84 @@
+==============================================================================
+PC-003397 INDEPENDENT VERIFICATION SUITE (5 SUITES)
+Dimension-eight operator control for radiative first-order EWPTs in SMEFT
+==============================================================================
+
+==============================================================================
+SUITE 1: EXACT RATIONAL ALGEBRAIC & AUTOMATED WICK / UV MATCHING PROOFS
+==============================================================================
+  [PASS] 1.1 Automated O(4) Wick engine: <X^2>, <X^3>, <X^4> exact coefficients:
+         SM <X^2>:  (X T^2)=1/2 | dim-6 <X^3>: (X^2 T^2)=1, (X T^4)=1/4
+         dim-8 <X^4>: (X^3 T^2)=5/3, (X^2 T^4)=5/6, (X T^6)=5/36
+  [PASS] 1.2 6x6 O(4) Gaussian thermal quadrature matches all exact Wick moments to < 1e-11
+  [PASS] 1.3 Exact T=0 renormalization through O(Lambda^-4): V'(v)=0, V''(v)/Z(v)=m_H^2 (< 1e-9)
+         Exact Warsaw coeff of c_{phi Box} m_H^2 in lambda: -1 (factor of 2 smaller than 2507.16905 Eq. 16)
+  [PASS] 1.4 Tree-Level UV Positivity Obstruction: SU(2) Fierz residual = 2.84e-13
+         Heavy SU(2)_L triplet W' gives c_{phi Box} = (-3/2) g_V^2/M_V^2 < 0, c_{phi D} = 0
+  [PASS] 1.5 UV Model A exact static-valley expansion matches tree-level dim-6 & dim-8 WCs to O(X^5/M^6)
+  [INFO] 1.6 Optional SymPy not installed in this Python env; exact Fraction proofs 1.1-1.5 passed 100%
+
+==============================================================================
+SUITE 2: 3D THERMAL EFT BENCHMARKS, PHASE DIAGRAMS & SEXTIC VEV-CAPPING
+==============================================================================
+  [PASS] 2.1 KLRS SM baseline at T=159.5 GeV: x_SM = 0.2937, y_SM = -0.0658 (ref ~0.294)
+  [PASS] 2.2 2-loop NLO 3D potential reproduces Gould (2205.07238) Table I lattice v_3/g_3 to max 7.5%
+  [PASS] 2.3 Plane I (c_tH, c_H) survival (154 pts, 67 dim-6 FOPT, 7 dim-6 x_c<=0.0251):
+         Pure (dim-6)^2: 66/67 (98.5%) | Uncond surv: g*=1.0:76.1%, g*=1.5:37.3%, g*=2.0:0.0%, g*=3.0:0.0%
+         Strong-EWBG (x_c<=0.0251) weakening-corner survival at g*=1.0: 0/7 (0.0%)
+  [PASS] 2.4 Plane II (c_tH, c_Hbox) SMEFiT-allowed box (c_tH<=3.0, c_Hbox<=2.3):
+         Exact Warsaw FOPT hits = 0 (threshold c_Hbox_min = 3.78 TeV^-2)
+         CFG Eq.(16) FOPT hits  = 5 (threshold c_Hbox_min = 1.80 TeV^-2)
+  [PASS] 2.5 3D Sextic VEV-Capping Theorem (c_tH=2.60 TeV^-2):
+         c_H= -1.15: xc_pot=+0.0201, vn/Tn=0.900, E_sph/Tn=30.77, S_wash=0.0000
+         c_H= -1.24: xc_pot=+0.0053, vn/Tn=0.997, E_sph/Tn=34.19, S_wash=0.0000
+         c_H= -1.27: xc_pot=+0.0004, vn/Tn=1.029, E_sph/Tn=35.34, S_wash=0.0000
+         c_H= -1.45: xc_pot=-0.0296, vn/Tn=1.217, E_sph/Tn=42.15, S_wash=0.2760
+         c_H= -1.50: xc_pot=-0.0380, vn/Tn=1.267, E_sph/Tn=43.99, S_wash=0.7598
+
+==============================================================================
+SUITE 3: UV MODEL A THREE-WAY CONVERGENCE, BOUNCE VIRIAL & PERTURBATIVE BOUNCE
+==============================================================================
+  [UV] UV_fixg_M950   eps=0.121 | Tn: 6=131.02 8=143.67 UV=140.82 | vn/T: 6=1.240 8=0.686 UV=0.871 | LwT: 6=11.0 8=19.2 UV=16.3
+  [UV] UV_fixg_M1150  eps=0.083 | Tn: 6=141.50 8=146.82 UV=146.58 | vn/T: 6=0.612 8=0.473 UV=0.503 | LwT: 6=21.1 8=23.1 UV=22.7
+  [UV] UV_fixd6_M1000 eps=0.148 | Tn: 6=135.66 8=148.12 UV=145.51 | vn/T: 6=0.915 8=0.486 UV=0.583 | LwT: 6=16.0 8=22.8 UV=21.4
+  [UV] UV_fixd6_M1450 eps=0.085 | Tn: 6=135.39 8=142.68 UV=142.18 | vn/T: 6=0.899 8=0.610 UV=0.677 | LwT: 6=16.2 8=20.8 UV=19.8
+  [UV] UV_fixd6_M1750 eps=0.064 | Tn: 6=135.25 8=140.78 UV=140.83 | vn/T: 6=0.896 8=0.664 UV=0.721 | LwT: 6=16.3 8=20.0 UV=19.1
+  [UV] UV_fixd6_M2200 eps=0.045 | Tn: 6=135.08 8=139.02 UV=139.47 | vn/T: 6=0.895 8=0.720 UV=0.767 | LwT: 6=16.3 8=19.0 UV=18.3
+  [UV] UV_lS0_M1100   eps=0.090 | Tn: 6=139.42 8=146.05 UV=145.39 | vn/T: 6=0.717 8=0.510 UV=0.558 | LwT: 6=19.3 8=22.5 UV=21.8
+  [UV] UV_lS4_M1100   eps=0.090 | Tn: 6=139.42 8=145.38 UV=145.04 | vn/T: 6=0.717 8=0.525 UV=0.567 | LwT: 6=19.3 8=22.3 UV=21.7
+  [PASS] 3.1 Three-way UV bracketing & monotonic O(M^-6) convergence verified (max virial = 3.74e-04)
+  [PASS] 3.2 Perturbative bounce (2406.02667 Eq. 21) vs canonical-metric bounce:
+         c_H61=0.50: S0=119.96, S_ex=124.46, S_CCGM=124.43 (relS=2.08e-04)
+         c_H61=2.00: S0=119.96, S_ex=97.00, S_CCGM=94.64 (relS=2.44e-02)
+  [PASS] 3.3 3D matching RG scale variation mu in [piT/2, 2piT]: dTc/Tc = 0.56% (xc = 0.0208, 0.0230, 0.0197)
+
+==============================================================================
+SUITE 4: KLINKHAMER-MANTON 3D SPHALERON BVP, GEOMETRY & HIERARCHY
+==============================================================================
+  [PASS] 4.1 Klinkhamer-Manton 1984 B(lam/g^2) benchmark verified across [0, 10] (max diff = 0.41%)
+  [PASS] 4.2 Sphaleron core geometry at z4*v^4=0.10: B0=1.8159, radial-only=1.8237 (dB=+0.0078), full Q_H6^(1)=1.8378 (dB=+0.0219; angular/radial=1.81x)
+  [PASS] 4.3 S1_strong f=1.414 TeV: dTn=+1.10%, d(vn/Tn)=-8.72%, d(LwT)=+8.24%, d(Esph/Tn)=-8.80% (ratio |dv|/|dT|=8.0x)
+  [PASS] 4.3 S1_strong f=1.000 TeV: dTn=+2.15%, d(vn/Tn)=-14.63%, d(LwT)=+14.74%, d(Esph/Tn)=-14.77% (ratio |dv|/|dT|=6.8x)
+  [PASS] 4.3 S1_strong f=0.816 TeV: dTn=+3.20%, d(vn/Tn)=-20.28%, d(LwT)=+21.00%, d(Esph/Tn)=-20.43% (ratio |dv|/|dT|=6.3x)
+
+==============================================================================
+SUITE 5: 8-EQ WKB TRANSPORT, BARR-ZEE EDM & UNIVERSAL BAU CONTROL RANGE
+==============================================================================
+  [PASS] 5.1 Barr-Zee 2-loop g(x_t) = 1.4349 (ref 1.435); EDM cancellation requires c_tH5^I/c_tH^I = -v^-2 = -16.50 TeV^-2 (d_e ratio = 0.037)
+  [CPV] Plat_c8zero    | Es:50.4->49.4 Sw:0.9989->0.9973 | eta8/6=1.046e+00 (prod=1.048, src=1.000, wall=1.048)
+  [CPV] Plat_f2.00_w   | Es:50.4->47.8 Sw:0.9989->0.9897 | eta8/6=1.125e+00 (prod=1.136, src=0.998, wall=1.139)
+  [CPV] Plat_f1.50_w   | Es:50.4->46.8 Sw:0.9989->0.9757 | eta8/6=1.107e+00 (prod=1.133, src=0.996, wall=1.139)
+  [CPV] Plat_f1.00_w   | Es:50.4->43.6 Sw:0.9989->0.6921 | eta8/6=7.748e-01 (prod=1.118, src=0.991, wall=1.131)
+  [CPV] Plat_f0.85_w   | Es:50.4->41.4 Sw:0.9989->0.0988 | eta8/6=1.034e-01 (prod=1.045, src=0.988, wall=1.062)
+  [CPV] Plat_f0.70_w   | Es:50.4->37.7 Sw:0.9989->0.0000 | eta8/6=2.547e-22 (prod=0.862, src=0.982, wall=0.881)
+  [CPV] Cliff_f2.00_w  | Es:45.4->41.5 Sw:0.8969->0.0650 | eta8/6=6.312e-02 (prod=0.870, src=0.997, wall=0.873)
+  [CPV] Cliff_f1.00_w  | Es:45.4->37.9 Sw:0.8969->0.0000 | eta8/6=4.707e-23 (prod=0.713, src=0.988, wall=0.720)
+  [CPV] Plat_UV_M2000  | Es:49.7->35.4 Sw:0.9979->0.0000 | eta8/6=4.025e-138 (prod=0.699, src=0.977, wall=0.715)
+  [CPV] Plat_UV_M2500  | Es:49.5->40.2 Sw:0.9976->0.0014 | eta8/6=1.341e-03 (prod=0.941, src=0.985, wall=0.957)
+  [CPV] Plat_UV_M3000  | Es:49.5->42.8 Sw:0.9974->0.4799 | eta8/6=4.966e-01 (prod=1.032, src=0.989, wall=1.045)
+  [PASS] 5.2 Universal BAU control boundary verified (f_min ~ 1.0 TeV factor-2 / 1.4 TeV <25% on plateau; cliff fails even at f=2-4 TeV)
+  [PASS] 5.3 Wall-velocity sweep on Plat_f2.00_w (v_w=0.05,0.10,0.20,0.30): eta8/eta6 = [1.228, 1.125, 0.983, 0.865]
+
+==============================================================================
+ALL 5 VERIFICATION SUITES PASSED (515.8s)
+==============================================================================
