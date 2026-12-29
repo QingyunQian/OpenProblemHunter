@@ -1,0 +1,81 @@
+=== CHECK 0 (Pure Python): Analytical Sector Structure, Cusp Endpoints & 3-Step Billiards ===
+  det(M_d) = -2.598076211353 (-3*sqrt(3)/2), exact eikonal prefactor = 108.0
+  Exact recoil identity |Gamma(phi; pi) - Gamma(phi; 0)| = 3.55e-15
+  Exact chi <-> pi-chi reflection symmetry residual = 3.33e-16
+  chi=pi/2 fold caustic phi_c=2.98702, alpha_c=0.29772, |W|=8.36e-03, total N=0 shadow=145.88 deg
+  3-step sequential billiards (23)->(31)->(12) and (23)->(31)->(23) verified at chi1=-1.5
+  [PASS] All pure-Python analytical structural checks passed
+
+=== CHECK 1: Regularized Integrator Conservation, Lagrange-Kepler Axis & D3 Symmetry ===
+  b1= 0.5 err=4.139682203e-08 dE=1.065814104e-13 dL=4.933164988e-12
+  b1= 1.5 err=4.738796088e-08 dE=1.154631946e-14 dL=5.329070518e-15
+  b1=   5 err=4.321855263e-09 dE=1.310063169e-14 dL=6.805223052e-12
+  b1=  20 err=1.164999698e-08 dE=1.054711873e-14 dL=6.501466032e-13
+  D3 equivariance max error = 1.481370582e-12
+  [PASS] Lagrange axis (<1e-7), E conservation (<5e-13), L conservation (<1e-11 at R=4e4), D3 equivariance (<1e-11)
+
+=== CHECK 2: Part 1 Undeflected Lagrange Asymptotics (f ~ 108 / (theta^6 * [l0 l1 l2]^2)) ===
+  scale=  50 theta=0.1161201032 f_num=    722932918.2 f_asym=    976318708.2 ratio=0.7404681607 rich=2.756015545e-09
+  scale= 100 theta=0.0563409237 f_num=5.495006538e+10 f_asym= 6.29142751e+10 ratio=0.8734117223 rich=7.606664769e-11
+  scale= 300 theta=0.01841175793 f_num=4.493130171e+13 f_asym= 4.68770187e+13 ratio=0.9584931584 rich=3.745201024e-09
+  scale= 600 theta=0.009160648764 f_num=2.959218871e+15 f_asym=3.021695869e+15 ratio=0.9793238632 rich=1.679809724e-08
+  [PASS] Undeflected eikonal formula matches to <2.5% at scale=600 (O(theta) convergence)
+
+=== CHECK 3: Part 2 Single Binary Deflection Circle C_12 (chi=pi/2) ===
+  R3= 100 chi=1.516156499 rho=0.04159311879 f_num=   3072001.168 f_asym=   2434285.751 ratio=1.261972291
+  R3= 500 chi=1.559418315 rho=0.007843240963 f_num=    2014606715 f_asym=    1925197422 ratio=1.046441623
+  R3=2000 chi=1.567932298 rho=0.001939605857 f_num=5.211030604e+11 f_asym=5.147585337e+11 ratio=1.012325248
+  [PASS] C_12 exact rho^-4 prefactor (<1.5% at R3=2000) & closed-form Delta_d0(phi) O(1/R3) convergence
+
+=== CHECK 4: C_12 Shadow Sector (N=0, chi=pi/2, alpha=-pi/2) Exact rho^-3 Boundary Layer ===
+  rho= 0.04 X=-1.214557402 |b|=20.55026798 err=2.107342426e-08 f_0= 9584.784896 f_0*rho^3=0.6134262333
+  rho= 0.02 X=-2.024507137 |b|=43.95247336 err=2.980232239e-08 f_0= 73658.40052 f_0*rho^3=0.5892672042
+  rho= 0.01 X=-3.134606129 |b|=92.16763795 err=0 f_0= 572694.8341 f_0*rho^3=0.5726948341
+  [PASS] N=0 shadow sector exhibits exact rho^-3 scaling (f_0*rho^3 = 0.57-0.61 across 4x in rho)
+
+=== CHECK 5: Sequential 2-Step Surface S_{12->23} (chi1=0.8, pinned rmin23=-0.50) ===
+  L=  60 off=1.137946215 f=   20463.85868 f/L^2=5.68440519
+  L= 120 off=1.638231593 f=   83452.70565 f/L^2=5.795326781
+  L= 240 off=2.153584176 f=   333142.7369 f/L^2=5.783728072
+  L= 480 off=2.679054252 f=   1323464.473 f/L^2=5.744203442
+  [PASS] Sequential 2-step surface S_{12->23} obeys f ~ C * L^2 ~ C' * delta_perp^-2 (<2% drift across 8x in L)
+
+=== CHECK 6: Smooth Fold Caustic Surface (det DPhi = 0) & One-Sided delta_perp^(-1/2) Law ===
+  phi_c=3.179258829 |detJ(phi_c)|=1.328120961e-13
+  dphi=-0.001: dperp=-1.118493377e-08 detJ=3.025000058e-06 f*sqrt(|dperp|)=34.96160173
+  dphi=+0.001: dperp=-1.174171817e-08 detJ=-3.032157435e-06 f*sqrt(|dperp|)=35.73666977
+  [PASS] Fold caustic verified: detJ=0, one-sided dperp<0, opposite detJ signs, constant f*sqrt(|dperp|)
+
+=== CHECK 7: Antipodal +s_- (Lagrange 2*sqrt(13) Exponent & Exact Isosceles Branches) ===
+  Lagrange b1= 0.05 th+=0.06664199176 f_lag=6.923260032e-13 f/th+^(2*sqrt13)=0.0002100799804
+  Lagrange b1= 0.01 th+=0.01333313581 f_lag=6.289106922e-18 f/th+^(2*sqrt13)=0.0002088788334
+  Lagrange b1=0.005 th+=0.006666641975 f_lag=4.24400736e-20 f/th+^(2*sqrt13)=0.000208835803
+  Lagrange b1=0.002 th+=0.002666665086 f_lag=5.730241432e-23 f/th+^(2*sqrt13)=0.0002088229454
+  Isosceles +s_- branch b=(0, 0.10405974, 0): err=0 f_single=2.028855707e-05 (3xC3=6.08656712e-05)
+  [PASS] Lagrange f_Lag ~ 2.0882e-4 * th+^(2*sqrt(13)) (<0.1% drift) & exact 3xC3 isosceles f(+s_-)=6.0866e-5
+
+=== CHECK 8: Verified Multi-Branch Benchmark Cross Sections Across S^3 ===
+  B0_Antipodal_+s-     branches=3 (+:0,-:3) f=6.086571956e-05 max_err=          0 max_rich=2.532527767e-07
+  B1_L+_psi_pi2        branches=4 (+:0,-:4) f=  3.775336317 max_err=1.316034923e-07 max_rich=6.574698236e-08
+  B2_L-_psi_pi3        branches=2 (+:0,-:2) f=  2.327224236 max_err=5.960464478e-08 max_rich=7.825211517e-08
+  B3_Euler_E3_psi0     branches=3 (+:0,-:3) f=  2.565611905 max_err=2.850759993e-07 max_rich=1.036321857e-07
+  B4_Euler_E3_psi_pi2  branches=4 (+:0,-:4) f=  25.50402652 max_err=5.864700274e-07 max_rich=1.105176131e-07
+  B5_Generic_North     branches=3 (+:0,-:3) f=  14.91144973 max_err=1.264668846e-06 max_rich=3.10478588e-06
+  B6_Generic_South     branches=2 (+:0,-:2) f=  80.36222521 max_err=8.68879541e-08 max_rich=1.375175955e-07
+  B7_Generic_MidSouth  branches=3 (+:0,-:3) f=  5.739212038 max_err=1.163817894e-07 max_rich=4.15842848e-08
+  B10_C12_Bright_N1    branches=2 (+:0,-:2) f=  3401678.706 max_err=2.107342426e-07 max_rich=9.395261889e-08
+  B11_C12_Double_N2    branches=3 (+:1,-:2) f=  105258344.9 max_err=6.493556073e-07 max_rich=5.366376686e-06
+  T0/tol convergence on B1 branch 0: rel_diff = 9.340558864e-07
+  [PASS] All 10 multi-branch benchmark targets verified (<1e-5 angle, <1e-4 Richardson, <1e-6 T0 conv)
+
+=== CHECK 9: Independent Stratified MC Pushforward Cross-Validation (1.8M D3-Effective) ===
+  B1_L+_psi_pi2        f_Jac= 3.775338 f_MC(0.06)=5.297022425 +/- 3.745560477 (n=6, |z|=0.406)
+  B2_L-_psi_pi3        f_Jac= 2.327225 f_MC(0.06)=3.531348284 +/- 2.497040318 (n=4, |z|=0.482)
+  B3_Euler_E3_psi0     f_Jac= 2.565614 f_MC(0.06)=7.062696567 +/- 3.531348284 (n=8, |z|=1.27)
+  B4_Euler_E3_psi_pi2  f_Jac= 25.50404 f_MC(0.06)=20.30525263 +/- 4.233937855 (n=23, |z|=1.23)
+  B6_Generic_South     f_Jac= 80.36226 f_MC(0.06)=77.68966224 +/- 8.281745821 (n=88, |z|=0.323)
+  B7_Generic_MidSouth  f_Jac= 5.739215 f_MC(0.06)=3.531348284 +/- 1.765674142 (n=4, |z|=1.25)
+  MC ||b||<=7 outcomes: HYP=243421 CAP=56578 (capture fraction=18.85933333%)
+  [PASS] Independent MC ball-volume estimates agree with exact multi-branch Jacobian sums (within 3 sigma)
+
+=== C++ ENGINE SUMMARY: ALL CHECKS PASSED ===
