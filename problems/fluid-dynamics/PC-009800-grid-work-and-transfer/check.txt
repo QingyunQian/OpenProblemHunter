@@ -1,0 +1,245 @@
+case, epsilon, limits (0, 0.06, 0.8, 1.4) wind/damping 8 0.0009
+20..80
+delta_B, V,0,L,H,C,R,P,G,total,defect [ 8.146740e+00  1.374894e+01 -4.633280e+00  6.456700e-01 -3.285620e+00
+ -1.098740e+00  2.878170e+00 -4.900000e-04 -1.090400e-01  8.145610e+00
+  1.130000e-03]
+N Nc Nd J dL mean_density [ 9.7767  4.5067  4.8233  0.5518 37.6163  0.9625]
+exact IR B UV B3 match_C match_N, relative soft B error [ 1.408119e+01  1.043662e+01  1.570021e+01  1.084844e+01  9.252870e+00
+  2.005464e+01 -1.073000e-02]
+delta unregularized 8.20212
+B/IR, IR/match_C, IR/(UV*fraction with density weight), pair proxy change [ 0.7412  1.5218  1.9439 -0.0564]
+50..80
+delta_B, V,0,L,H,C,R,P,G,total,defect [ 5.72324e+00  6.80701e+00 -1.75376e+00  9.66580e-01 -2.05650e+00
+  9.88120e-01  8.26860e-01  1.66000e-03 -7.12600e-02  5.70870e+00
+  1.45400e-02]
+N Nc Nd J dL mean_density [12.86    5.6533  6.66    1.1132  7.3878  0.9548]
+exact IR B UV B3 match_C match_N, relative soft B error [ 1.554530e+01  1.365532e+01  2.034130e+01  1.419416e+01  1.154791e+01
+  2.624202e+01 -1.149000e-02]
+delta unregularized 5.7491
+B/IR, IR/match_C, IR/(UV*fraction with density weight), pair proxy change [ 0.8784  1.3462  1.7367 -0.0866]
+case, epsilon, limits (1, 0.06, 0.8, 1.4) wind/damping 8 0.009
+20..80
+delta_B, V,0,L,H,C,R,P,G,total,defect [ 3.648350e+00  1.017930e+01  7.935620e+00 -1.152796e+01 -4.366510e+00
+ -2.313590e+00  3.856490e+00  1.160000e-03 -1.259500e-01  3.638560e+00
+  9.790000e-03]
+N Nc Nd J dL mean_density [ 8.73    5.4133  3.2133  0.1088 41.0913  0.8221]
+exact IR B UV B3 match_C match_N, relative soft B error [ 1.147478e+01  8.512480e+00  1.084225e+01  8.848370e+00  9.305380e+00
+  1.513777e+01 -1.165000e-02]
+delta unregularized 3.71334
+B/IR, IR/match_C, IR/(UV*fraction with density weight), pair proxy change [ 0.7418  1.2331  1.7217 -0.0125]
+50..80
+delta_B, V,0,L,H,C,R,P,G,total,defect [ 9.28430e-01  4.21458e+00  8.62962e+00 -1.05169e+01 -2.38757e+00
+ -9.27020e-01  1.94011e+00  6.50000e-04 -2.76600e-02  9.25800e-01
+  2.62000e-03]
+N Nc Nd J dL mean_density [11.3733  8.      3.3267  0.15   20.7304  0.79  ]
+exact IR B UV B3 match_C match_N, relative soft B error [ 1.252738e+01  1.062610e+01  1.379292e+01  1.104541e+01  1.345347e+01
+  1.919860e+01 -1.300000e-02]
+delta unregularized 0.94732
+B/IR, IR/match_C, IR/(UV*fraction with density weight), pair proxy change [ 0.8482  0.9312  1.2961 -0.0132]
+case, epsilon, limits (2, 0.06, 0.8, 1.4) wind/damping 8 0.03
+20..80
+delta_B, V,0,L,H,C,R,P,G,total,defect [ 5.62592e+00  8.04192e+00 -3.55324e+00  2.83700e-02 -2.05006e+00
+ -1.02594e+00  2.49697e+00 -1.17000e-03  1.69180e+00  5.62865e+00
+ -2.74000e-03]
+N Nc Nd J dL mean_density [ 8.42    5.15    2.9567 -0.2027 54.9043  0.7215]
+exact IR B UV B3 match_C match_N, relative soft B error [ 9.895720e+00  8.631470e+00  9.067000e+00  8.972060e+00  7.876780e+00
+  1.286527e+01 -1.242000e-02]
+delta unregularized 5.69793
+B/IR, IR/match_C, IR/(UV*fraction with density weight), pair proxy change [0.8722 1.2563 1.7826 0.0241]
+50..80
+delta_B, V,0,L,H,C,R,P,G,total,defect [ 3.47416e+00  3.49734e+00 -9.05340e-01 -5.68540e-01 -7.00260e-01
+  3.01010e-01  5.83800e-01  5.40000e-04  1.26566e+00  3.47422e+00
+ -5.00000e-05]
+N Nc Nd J dL mean_density [10.4533  6.6533  3.7067 -0.0865 33.3345  0.7026]
+exact IR B UV B3 match_C match_N, relative soft B error [ 1.069595e+01  1.171100e+01  1.193180e+01  1.217311e+01  9.987950e+00
+  1.569335e+01 -1.190000e-02]
+delta unregularized 3.49819
+B/IR, IR/match_C, IR/(UV*fraction with density weight), pair proxy change [1.0949 1.0709 1.4085 0.0083]
+case, epsilon, limits (3, 0.06, 0.8, 1.4) wind/damping 8 0.0009
+20..80
+delta_B, V,0,L,H,C,R,P,G,total,defect [ 1.460881e+01  2.931573e+01 -2.736140e+00 -7.932930e+00 -1.336184e+01
+ -3.915070e+00  1.338696e+01  2.863000e-02 -2.059800e-01  1.457938e+01
+  2.943000e-02]
+N Nc Nd J dL mean_density [17.1567  6.2233 10.2233  1.1066 39.1615  0.951 ]
+exact IR B UV B3 match_C match_N, relative soft B error [ 2.621017e+01  1.888171e+01  3.189967e+01  1.962677e+01  1.260583e+01
+  3.477879e+01 -7.910000e-03]
+delta unregularized 14.65135
+B/IR, IR/match_C, IR/(UV*fraction with density weight), pair proxy change [ 0.7204  2.0792  2.2669 -0.0645]
+50..80
+delta_B, V,0,L,H,C,R,P,G,total,defect [11.54328 16.13847  1.51021 -4.69803 -9.97193 -0.54167  9.16353  0.02691
+ -0.1078  11.51969  0.02359]
+N Nc Nd J dL mean_density [21.5667  8.2333 12.2867  2.4644 11.3929  0.943 ]
+exact IR B UV B3 match_C match_N, relative soft B error [ 3.032015e+01  2.247581e+01  4.032413e+01  2.336269e+01  1.657979e+01
+  4.344795e+01 -8.030000e-03]
+delta unregularized 11.52893
+B/IR, IR/match_C, IR/(UV*fraction with density weight), pair proxy change [ 0.7413  1.8287  1.9704 -0.1143]
+case, epsilon, limits (4, 0.06, 0.8, 1.4) wind/damping 4 0.0009
+20..80
+delta_B, V,0,L,H,C,R,P,G,total,defect [ 1.75436e+00  2.36393e+00 -6.29170e-01  8.26030e-01 -7.75830e-01
+ -5.49790e-01  5.25630e-01 -2.18000e-03 -4.10000e-03  1.75452e+00
+ -1.50000e-04]
+N Nc Nd J dL mean_density [ 0.89    0.      0.89   -0.1549  5.7538  0.9823]
+exact IR B UV B3 match_C match_N, relative soft B error [ 2.99554  1.4489   1.90655  1.50608  0.       1.86497 -0.01496]
+delta unregularized 1.76359
+B/IR, IR/match_C, IR/(UV*fraction with density weight), pair proxy change [0.4837    nan    nan 0.1741]
+50..80
+delta_B, V,0,L,H,C,R,P,G,total,defect [ 1.48794e+00  1.78497e+00 -1.22650e-01  5.62730e-01 -5.92740e-01
+ -2.85400e-01  1.42060e-01 -6.20000e-04 -2.46000e-03  1.48589e+00
+  2.05000e-03]
+N Nc Nd J dL mean_density [ 1.78    0.      1.78   -0.3099  4.8731  0.9804]
+exact IR B UV B3 match_C match_N, relative soft B error [ 3.25907  2.10577  3.09915  2.18886  0.       3.72994 -0.01287]
+delta unregularized 1.4814
+B/IR, IR/match_C, IR/(UV*fraction with density weight), pair proxy change [0.6461    nan    nan 0.1741]
+case, epsilon, limits (5, 0.06, 0.8, 1.4) wind/damping 8 0.0009
+20..80
+delta_B, V,0,L,H,C,R,P,G,total,defect [ 8.582610e+00  1.375676e+01 -4.218560e+00  2.368300e-01 -3.309430e+00
+ -2.351100e-01  2.483130e+00 -2.890000e-03 -1.095000e-01  8.601230e+00
+ -1.862000e-02]
+N Nc Nd J dL mean_density [ 9.7833  4.6     4.9867  0.5704 37.2879  0.9625]
+exact IR B UV B3 match_C match_N, relative soft B error [ 1.407883e+01  1.043568e+01  1.554905e+01  1.084747e+01  9.441590e+00
+  2.006752e+01 -1.019000e-02]
+delta unregularized 8.63553
+B/IR, IR/match_C, IR/(UV*fraction with density weight), pair proxy change [ 0.7412  1.4911  1.9245 -0.0583]
+50..80
+delta_B, V,0,L,H,C,R,P,G,total,defect [ 6.14074e+00  6.81760e+00 -1.52104e+00  7.53490e-01 -1.70004e+00
+  1.51749e+00  3.56510e-01 -2.16000e-03 -7.16600e-02  6.15020e+00
+ -9.45000e-03]
+N Nc Nd J dL mean_density [12.9133  5.9333  6.76    1.0961  7.0131  0.9548]
+exact IR B UV B3 match_C match_N, relative soft B error [ 1.553501e+01  1.365398e+01  2.011812e+01  1.419276e+01  1.211857e+01
+  2.635060e+01 -1.078000e-02]
+delta unregularized 6.1443
+B/IR, IR/match_C, IR/(UV*fraction with density weight), pair proxy change [ 0.8789  1.2819  1.679  -0.0849]
+case, epsilon, limits (6, 0.06, 0.8, 1.4) wind/damping 8 0.0009
+20..80
+delta_B, V,0,L,H,C,R,P,G,total,defect [ 8.145600e+00  1.374599e+01 -4.624380e+00  6.340100e-01 -3.285850e+00
+ -1.095910e+00  2.878240e+00 -5.500000e-04 -1.090500e-01  8.142500e+00
+  3.100000e-03]
+N Nc Nd J dL mean_density [ 9.7833  4.5133  4.83    0.5616 37.6169  0.9625]
+exact IR B UV B3 match_C match_N, relative soft B error [ 1.408105e+01  1.043811e+01  1.570488e+01  1.085000e+01  9.266400e+00
+  2.006820e+01 -1.072000e-02]
+delta unregularized 8.20108
+B/IR, IR/match_C, IR/(UV*fraction with density weight), pair proxy change [ 0.7413  1.5196  1.9418 -0.0574]
+50..80
+delta_B, V,0,L,H,C,R,P,G,total,defect [ 5.72085e+00  6.80516e+00 -1.74673e+00  9.56170e-01 -2.06022e+00
+  9.91520e-01  8.27620e-01  1.54000e-03 -7.12600e-02  5.70380e+00
+  1.70500e-02]
+N Nc Nd J dL mean_density [12.8733  5.6667  6.6733  1.1337  7.3867  0.9548]
+exact IR B UV B3 match_C match_N, relative soft B error [ 1.554495e+01  1.365826e+01  2.034682e+01  1.419720e+01  1.157496e+01
+  2.626915e+01 -1.148000e-02]
+delta unregularized 5.74652
+B/IR, IR/match_C, IR/(UV*fraction with density weight), pair proxy change [ 0.8786  1.343   1.7339 -0.0881]
+case, epsilon, limits (7, 0.06, 0.8, 1.4) wind/damping 8 0.0009
+50..80
+delta_B, V,0,L,H,C,R,P,G,total,defect [ 2.01193  0.       3.41959 -3.10149  4.33585  0.73609 -3.12521  0.00726
+ -0.13385  2.13823 -0.1263 ]
+N Nc Nd J dL mean_density [ 13.6067   2.9867   9.9      1.1104 -33.4537   0.955 ]
+exact IR B UV B3 match_C match_N, relative soft B error [ 1.066989e+01  1.508345e+01  2.532757e+01  1.567864e+01  6.111060e+00
+  2.777883e+01 -1.066000e-02]
+delta unregularized 2.01771
+B/IR, IR/match_C, IR/(UV*fraction with density weight), pair proxy change [ 1.4136  1.746   1.915  -0.0816]
+case, epsilon, limits (8, 0.06, 0.8, 1.4) wind/damping 8 0.009
+50..80
+delta_B, V,0,L,H,C,R,P,G,total,defect [ 7.51520e-01  0.00000e+00  7.02423e+00 -6.56068e+00 -4.76782e+00
+  1.37331e+00  3.86899e+00  7.00000e-05 -1.89520e-01  7.48580e-01
+  2.94000e-03]
+N Nc Nd J dL mean_density [  9.9867   3.9133   5.9533   0.9016 -21.7966   0.7909]
+exact IR B UV B3 match_C match_N, relative soft B error [ 9.031140e+00  9.968180e+00  1.364378e+01  1.036152e+01  6.644910e+00
+  1.690304e+01 -9.650000e-03]
+delta unregularized 0.76986
+B/IR, IR/match_C, IR/(UV*fraction with density weight), pair proxy change [ 1.1038  1.3591  1.6838 -0.0903]
+case, epsilon, limits (0, 0.03, 0.8, 1.4) wind/damping 8 0.0009
+20..80
+delta_B, V,0,L,H,C,R,P,G,total,defect [ 8.189580e+00  1.372753e+01 -5.034960e+00  1.062730e+00 -3.677340e+00
+ -1.008970e+00  3.191150e+00 -8.500000e-04 -1.084300e-01  8.150870e+00
+  3.871000e-02]
+N Nc Nd J dL mean_density [ 9.7767  4.5067  4.8233  0.5518 37.7884  0.9625]
+exact IR B UV B3 match_C match_N, relative soft B error [ 1.408119e+01  1.043662e+01  1.570021e+01  1.084844e+01  9.252870e+00
+  2.005464e+01 -2.750000e-03]
+delta unregularized 8.20212
+B/IR, IR/match_C, IR/(UV*fraction with density weight), pair proxy change [ 0.7412  1.5218  1.9439 -0.0564]
+50..80
+delta_B, V,0,L,H,C,R,P,G,total,defect [ 5.74306e+00  6.80145e+00 -1.71259e+00  1.07672e+00 -2.48783e+00
+  1.02395e+00  1.03940e+00  8.40000e-04 -7.08100e-02  5.67113e+00
+  7.19400e-02]
+N Nc Nd J dL mean_density [12.86    5.6533  6.66    1.1132  7.4427  0.9548]
+exact IR B UV B3 match_C match_N, relative soft B error [ 1.554530e+01  1.365532e+01  2.034130e+01  1.419416e+01  1.154791e+01
+  2.624202e+01 -3.040000e-03]
+delta unregularized 5.7491
+B/IR, IR/match_C, IR/(UV*fraction with density weight), pair proxy change [ 0.8784  1.3462  1.7367 -0.0866]
+case, epsilon, limits (0, 0.1, 0.8, 1.4) wind/damping 8 0.0009
+20..80
+delta_B, V,0,L,H,C,R,P,G,total,defect [ 8.04849e+00  1.36031e+01 -3.95036e+00  1.26210e-01 -2.80521e+00
+ -1.31178e+00  2.49620e+00  8.10000e-04 -1.09830e-01  8.04914e+00
+ -6.50000e-04]
+N Nc Nd J dL mean_density [ 9.7767  4.5067  4.8233  0.5518 37.2673  0.9625]
+exact IR B UV B3 match_C match_N, relative soft B error [14.08119 10.43662 15.70021 10.84844  9.25287 20.05464 -0.02799]
+delta unregularized 8.20212
+B/IR, IR/match_C, IR/(UV*fraction with density weight), pair proxy change [ 0.7412  1.5218  1.9439 -0.0564]
+50..80
+delta_B, V,0,L,H,C,R,P,G,total,defect [ 5.67254e+00  6.73201e+00 -1.58994e+00  7.38290e-01 -1.70411e+00
+  8.04760e-01  7.57050e-01  3.38000e-03 -7.17800e-02  5.66966e+00
+  2.88000e-03]
+N Nc Nd J dL mean_density [12.86    5.6533  6.66    1.1132  7.2819  0.9548]
+exact IR B UV B3 match_C match_N, relative soft B error [15.5453  13.65532 20.3413  14.19416 11.54791 26.24202 -0.02943]
+delta unregularized 5.7491
+B/IR, IR/match_C, IR/(UV*fraction with density weight), pair proxy change [ 0.8784  1.3462  1.7367 -0.0866]
+case, epsilon, limits (0, 0.06, 0.9, 1.3) wind/damping 8 0.0009
+20..80
+delta_B, V,0,L,H,C,R,P,G,total,defect [ 5.91769e+00  9.03522e+00 -6.21639e+00  4.08864e+00 -1.79657e+00
+ -3.82250e-01  1.26830e+00 -2.01000e-03 -8.02500e-02  5.91468e+00
+  3.01000e-03]
+N Nc Nd J dL mean_density [ 9.7767  4.5067  4.8233  0.5518 37.9239  0.9625]
+exact IR B UV B3 match_C match_N, relative soft B error [ 1.408119e+01  1.043662e+01  1.570021e+01  1.084844e+01  9.252870e+00
+  2.005464e+01 -1.073000e-02]
+delta unregularized 5.95119
+B/IR, IR/match_C, IR/(UV*fraction with density weight), pair proxy change [ 0.7412  1.5218  1.9439 -0.0564]
+50..80
+delta_B, V,0,L,H,C,R,P,G,total,defect [ 3.81819e+00  4.67031e+00 -3.35074e+00  3.32232e+00 -1.03188e+00
+  1.05581e+00 -8.05600e-01 -1.77000e-03 -5.26800e-02  3.80576e+00
+  1.24200e-02]
+N Nc Nd J dL mean_density [12.86    5.6533  6.66    1.1132  7.773   0.9548]
+exact IR B UV B3 match_C match_N, relative soft B error [ 1.554530e+01  1.365532e+01  2.034130e+01  1.419416e+01  1.154791e+01
+  2.624202e+01 -1.149000e-02]
+delta unregularized 3.83625
+B/IR, IR/match_C, IR/(UV*fraction with density weight), pair proxy change [ 0.8784  1.3462  1.7367 -0.0866]
+case, epsilon, limits (1, 0.06, 0.9, 1.3) wind/damping 8 0.009
+20..80
+delta_B, V,0,L,H,C,R,P,G,total,defect [ 2.49978e+00  5.63190e+00  6.15831e+00 -7.95191e+00 -1.00476e+00
+ -2.00350e+00  1.75465e+00  1.14000e-03 -9.33200e-02  2.49251e+00
+  7.27000e-03]
+N Nc Nd J dL mean_density [ 8.73    5.4133  3.2133  0.1088 41.6553  0.8221]
+exact IR B UV B3 match_C match_N, relative soft B error [ 1.147478e+01  8.512480e+00  1.084225e+01  8.848370e+00  9.305380e+00
+  1.513777e+01 -1.165000e-02]
+delta unregularized 2.53854
+B/IR, IR/match_C, IR/(UV*fraction with density weight), pair proxy change [ 0.7418  1.2331  1.7217 -0.0125]
+50..80
+delta_B, V,0,L,H,C,R,P,G,total,defect [ 6.20320e-01  2.52946e+00  7.39074e+00 -8.58529e+00 -6.76100e-02
+ -1.09930e+00  4.67470e-01  1.02000e-03 -1.81900e-02  6.18310e-01
+  2.01000e-03]
+N Nc Nd J dL mean_density [11.3733  8.      3.3267  0.15   20.9857  0.79  ]
+exact IR B UV B3 match_C match_N, relative soft B error [ 1.252738e+01  1.062610e+01  1.379292e+01  1.104541e+01  1.345347e+01
+  1.919860e+01 -1.300000e-02]
+delta unregularized 0.6377
+B/IR, IR/match_C, IR/(UV*fraction with density weight), pair proxy change [ 0.8482  0.9312  1.2961 -0.0132]
+case, epsilon, limits (9, 0.06, 0.8, 1.4) wind/damping 8 0.0009
+50..80
+delta_B, V,0,L,H,C,R,P,G,total,defect [ 3.339335e+01 -1.248500e-01  2.642374e+01  5.470180e+00 -1.506821e+01
+  4.968180e+00  1.247629e+01  2.576000e-02 -1.580920e+00  3.259016e+01
+  8.031900e-01]
+N Nc Nd J dL mean_density [ 13.7133   2.6733  10.62     3.0468 -47.7491   0.9536]
+exact IR B UV B3 match_C match_N, relative soft B error [ 9.355060e+00  3.262802e+01  4.000079e+01  3.391550e+01  5.475340e+00
+  2.795765e+01 -4.900000e-04]
+delta unregularized 33.25963
+B/IR, IR/match_C, IR/(UV*fraction with density weight), pair proxy change [ 3.4877  1.7086  1.1942 -0.2222]
+case, epsilon, limits (10, 0.06, 0.8, 1.4) wind/damping 8 0.009
+50..80
+delta_B, V,0,L,H,C,R,P,G,total,defect [ 7.864540e+00 -1.954000e-02  1.706087e+01 -1.670520e+00 -8.553200e+00
+  3.193970e+00  3.944910e+00  1.430000e-03 -6.358130e+00  7.599790e+00
+  2.647500e-01]
+N Nc Nd J dL mean_density [ 10.0133   3.38     6.5133   0.6362 -30.1699   0.7846]
+exact IR B UV B3 match_C match_N, relative soft B error [ 8.114060e+00  1.924107e+01  1.636029e+01  2.000031e+01  5.738670e+00
+  1.685050e+01 -2.740000e-03]
+delta unregularized 7.79647
+B/IR, IR/match_C, IR/(UV*fraction with density weight), pair proxy change [ 2.3713  1.4139  1.4563 -0.0635]
+isotropic transverse normalization checked
+first t=20 simulation checkpoint and identities passed
