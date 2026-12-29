@@ -1,0 +1,3 @@
+25 tensor differential squares and ghost dictionary signs OK
+axial tensor projection and reducibility projection OK
+distinct subset momenta with exactly four null singletons 15
