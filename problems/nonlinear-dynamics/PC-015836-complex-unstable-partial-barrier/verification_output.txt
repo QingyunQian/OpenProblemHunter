@@ -1,0 +1,80 @@
+================================================================================
+PC-015836 INDEPENDENT VERIFICATION SUITE
+================================================================================
+
+--- CHECK 1: EXACT SYMPLECTICITY, KREIN COLLISION, SYMMETRIES & FLAT VALLEY ---
+  max|DF^T J DF - J| = 2.220e-16 | max|M^{-1}(M(z))-z| = 4.996e-16
+  Q_loc invariance: S0=3.524e-19 | I=3.998e-19 | DF(z*)=5.082e-19 | flat-valley V(1/2,q2)=2.602e-18
+  K1=0.310 | Tr=3.7900 | disc=0.004100 (exact (K1-0.3)(K1+0.1)=0.004100) | |lambda_max|=1.000000
+  K1=0.300 | Tr=3.8000 | disc=0.000000 (exact (K1-0.3)(K1+0.1)=0.000000) | |lambda_max|=1.000000
+  K1=0.288 | Tr=3.8120 | disc=-0.004656 (exact (K1-0.3)(K1+0.1)=-0.004656) | |lambda_max|=1.057007
+  K1=0.287 | Tr=3.8130 | disc=-0.005031 (exact (K1-0.3)(K1+0.1)=-0.005031) | |lambda_max|=1.059400
+  [PASS] Exact canonical symplecticity & S_0 reversibility
+  [PASS] Exact invariance of Q_loc under DF(z*), I, S_0
+  [PASS] Exact zero-barrier flat valley V(1/2, q2) = -K1/(2*pi)^2 for K=K2=0.1
+
+--- CHECK 2: ESCAPE STATISTICS (E_OR vs E_AND, q2-FIRST, INVERSION SYMMETRY) ---
+  K1=0.2850 | esc=3997 | gamma_OR=1.8237e-04 | gamma_AND=1.8192e-04 (diff=0.25%) | <n>=6.738e+03 | q2_1st=100.00% | med_dly=91 | q2>3/4=50.7% (Q>Q0=50.7%)
+  K1=0.2860 | esc=2999 | gamma_OR=6.7520e-05 | gamma_AND=6.7436e-05 (diff=0.12%) | <n>=1.789e+04 | q2_1st=100.00% | med_dly=92 | q2>3/4=50.5% (Q>Q0=50.5%)
+  K1=0.2870 | esc=1999 | gamma_OR=2.0417e-05 | gamma_AND=2.0407e-05 (diff=0.05%) | <n>=5.783e+04 | q2_1st=100.00% | med_dly=75 | q2>3/4=50.9% (Q>Q0=50.9%)
+  K1=0.2875 | esc=1200 | gamma_OR=7.9599e-06 | gamma_AND=7.9554e-06 (diff=0.06%) | <n>=1.519e+05 | q2_1st=100.00% | med_dly=69 | q2>3/4=49.5% (Q>Q0=49.5%)
+  K1=0.2880 | esc= 800 | gamma_OR=2.3716e-06 | gamma_AND=2.3713e-06 (diff=0.01%) | <n>=5.044e+05 | q2_1st=100.00% | med_dly=76 | q2>3/4=48.4% (Q>Q0=48.4%)
+  [PASS] 100.0% of escaping orbits exit q_2 first along the flat potential valley
+  [PASS] E_OR and E_AND escape rates agree to < 1% across all K_1
+
+--- CHECK 3: BCH ENERGY SHELL E*, 2D POINCARE SECTION & KAM CURTAIN BREAKUP ---
+  K1=0.2880: over 10^5 trapped steps max|dH0|=1.292e-06 -> max|dH_mod^(2)|=7.622e-08 (17x tighter) | det(DP_E*)=0.999718 | rev=8.261e-06
+  [PASS] 2nd-order BCH modified Hamiltonian conserved to < 2e-7 (>10x tighter than Strang H_0)
+  [PASS] 2D Poincare map P_{E*} is area-preserving and time-reversible
+  K1=0.2870 | Outer-belt regular KAM/island points on p2=0 (dq2 in [-0.074,-0.068]):  0/13
+  K1=0.2880 | Outer-belt regular KAM/island points on p2=0 (dq2 in [-0.074,-0.068]):  3/13
+  K1=0.2885 | Outer-belt regular KAM/island points on p2=0 (dq2 in [-0.074,-0.068]):  4/13
+  K1=0.2890 | Outer-belt regular KAM/island points on p2=0 (dq2 in [-0.074,-0.068]):  8/13
+  K1=0.2900 | Outer-belt regular KAM/island points on p2=0 (dq2 in [-0.074,-0.068]):  8/13
+  K1=0.2900: Exact -4:5:0 period-5 hyperbolic orbit at dq2=-0.0630158 | Tr=+2.57825 | Greene_R=-0.14456
+  [PASS] Outer KAM curtain unbroken at K1=0.2900 and completely broken at K1=0.2870
+  [PASS] Exact -4:5:0 hyperbolic periodic orbit located on S_{E*}
+
+--- CHECK 4: RESONANCE CASCADE, LOCAL COMMITTOR UNIMODALITY & 1D FP CONDUCTANCE ---
+  K1=0.2860 | TP/esc=23.8% (<tau_TP>=3.94e+03) | dR_shares=[27.6%, 23.5%, 15.8%, 17.9%, 11.0%] | gamma_FP/gamma_emp=1.538
+  K1=0.2870 | TP/esc=19.1% (<tau_TP>=1.02e+04) | dR_shares=[24.8%, 35.1%, 20.2%, 13.0%, 5.7%] | gamma_FP/gamma_emp=1.266
+  K1=0.2880 | TP/esc=14.5% (<tau_TP>=6.65e+04) | dR_shares=[27.7%, 32.4%, 31.2%, 6.6%, 1.9%] | gamma_FP/gamma_emp=1.450
+  K1=0.2880 Local micro-ensemble committor (eps=1e-7, M=32) in r in [0.77, 0.81): 60/60 (100.0%) strictly intermediate in [0.15, 0.85]
+  [PASS] No single barrier accounts for >50% of resistance at K1=0.286-0.288
+  [PASS] Coordinate-free local committor is unimodally intermediate (>90% in [0.15,0.85]), ruling out single dominant barrier
+  [PASS] Zero-parameter 1D Fokker-Planck conductance matches gamma_esc within factor 2 across K1=0.286-0.288
+
+--- CHECK 5: DIRECT 2D POINCARE LIOUVILLE FLUX-OVER-VOLUME & KAC LEMMA ---
+  K1=0.2850 | V3_eff=4.7408e-03 | gamma_ref=1.8237e-04:
+    r=0.800 | out=3391 in=3355 | Phi_out=8.082e-06 | Phi_react=8.175e-07 (n=343) | kappa=0.1012 | raw=9.3x | react=0.946x
+    r=0.780 | out=1292 in=1399 | Phi_out=3.079e-06 | Phi_react=8.056e-07 (n=338) | kappa=0.2616 | raw=3.6x | react=0.932x
+    r=0.765 | out=3095 in=3008 | Phi_out=7.376e-06 | Phi_react=7.245e-07 (n=304) | kappa=0.0982 | raw=8.5x | react=0.838x
+    r=0.745 | out=1004 in= 974 | Phi_out=2.393e-06 | Phi_react=7.698e-07 (n=323) | kappa=0.3217 | raw=2.8x | react=0.890x
+    --> Cut-averaged (Phi_2D_react / V3_eff) / gamma_esc = 0.901 | min single-surface raw = 2.8x
+  K1=0.2860 | V3_eff=5.1514e-03 | gamma_ref=6.7520e-05:
+    r=0.800 | out=5706 in=5755 | Phi_out=8.160e-06 | Phi_react=3.332e-07 (n=233) | kappa=0.0408 | raw=23.5x | react=0.958x
+    r=0.780 | out=3159 in=3252 | Phi_out=4.517e-06 | Phi_react=3.146e-07 (n=220) | kappa=0.0696 | raw=13.0x | react=0.904x
+    r=0.765 | out=1773 in=1709 | Phi_out=2.535e-06 | Phi_react=3.689e-07 (n=258) | kappa=0.1455 | raw=7.3x | react=1.061x
+    r=0.745 | out=1169 in=1143 | Phi_out=1.672e-06 | Phi_react=3.060e-07 (n=214) | kappa=0.1831 | raw=4.8x | react=0.880x
+    --> Cut-averaged (Phi_2D_react / V3_eff) / gamma_esc = 0.951 | min single-surface raw = 4.8x
+  K1=0.2870 | V3_eff=4.0608e-03 | gamma_ref=2.0417e-05:
+    r=0.800 | out=3405 in=3259 | Phi_out=3.478e-06 | Phi_react=7.967e-08 (n= 78) | kappa=0.0229 | raw=41.9x | react=0.961x
+    r=0.780 | out= 567 in= 506 | Phi_out=5.791e-07 | Phi_react=7.252e-08 (n= 71) | kappa=0.1252 | raw=7.0x | react=0.875x
+    r=0.765 | out= 456 in= 448 | Phi_out=4.658e-07 | Phi_react=6.844e-08 (n= 67) | kappa=0.1469 | raw=5.6x | react=0.825x
+    r=0.745 | out= 690 in= 612 | Phi_out=7.048e-07 | Phi_react=6.844e-08 (n= 67) | kappa=0.0971 | raw=8.5x | react=0.825x
+    --> Cut-averaged (Phi_2D_react / V3_eff) / gamma_esc = 0.872 | min single-surface raw = 5.6x
+  K1=0.2880 | V3_eff=3.1164e-03 | gamma_ref=2.3716e-06:
+    r=0.800 | out=2160 in=2176 | Phi_out=1.030e-06 | Phi_react=7.627e-09 (n= 16) | kappa=0.0074 | raw=139.3x | react=1.032x
+    r=0.780 | out= 886 in= 905 | Phi_out=4.223e-07 | Phi_react=7.627e-09 (n= 16) | kappa=0.0181 | raw=57.1x | react=1.032x
+    r=0.765 | out=1268 in=1120 | Phi_out=6.044e-07 | Phi_react=8.580e-09 (n= 18) | kappa=0.0142 | raw=81.8x | react=1.161x
+    r=0.745 | out= 810 in= 736 | Phi_out=3.861e-07 | Phi_react=6.197e-09 (n= 13) | kappa=0.0160 | raw=52.2x | react=0.838x
+    --> Cut-averaged (Phi_2D_react / V3_eff) / gamma_esc = 1.016 | min single-surface raw = 52.2x
+  [PASS] Raw 1-return turnstile flux-over-volume strictly overestimates gamma_esc (>2x) across all K1
+  [PASS] Direct 2D Poincare reactive flux-over-volume matches gamma_esc across two orders of magnitude
+  Kac Lemma (R=0.0008) K1=0.2860 | V4_eff=1.677e-09 | Phi4_react=1.017e-13 | gamma_Kac=6.0650e-05 (0.898x gamma_esc)
+  Kac Lemma (R=0.0008) K1=0.2870 | V4_eff=1.589e-09 | Phi4_react=2.865e-14 | gamma_Kac=1.8025e-05 (0.883x gamma_esc)
+  Kac Lemma (R=0.0008) K1=0.2880 | V4_eff=1.710e-09 | Phi4_react=3.427e-15 | gamma_Kac=2.0048e-06 (0.845x gamma_esc)
+  [PASS] Independent exact Kac's Lemma Phi_react(A_R)/V_eff(A_R) matches gamma_esc across K1=0.286-0.288
+
+================================================================================
+ALL VERIFICATION CHECKS PASSED (0 failures)
