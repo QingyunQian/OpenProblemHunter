@@ -1,0 +1,4 @@
+Quadratic rank 400 alpha=0.008074517 beta=0.1374459 gain bound=901.0556
+interface exact phase max <1e-9, noisy rms=1.08955e-05 max=3.05961e-05 bound=0.0470586 rad
+buried defect exact phase max <1e-9, noisy rms=1.23675e-05 max=3.34177e-05 bound=0.0469797 rad
+Off-depth maximum error / defect phase contrast = 8.67904e-06

@@ -1,0 +1,4 @@
+Fourier factors: unit modulus and Fourier-square parity verified.
+Two- and three-pinch cyclic determinants verified.
+Escaping high-energy polynomial identity verified.
+Spherical polar quadratic parts are the focus pair.
