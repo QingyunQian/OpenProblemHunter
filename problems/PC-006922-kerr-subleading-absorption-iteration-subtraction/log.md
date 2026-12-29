@@ -1,23 +1,12 @@
-# Research and Verification Log — PC-006922
+# Revision history
 
-## Problem
-Physics Commons `PC-006922` (`PC-6922`): *Iteration subtraction for subleading Kerr absorption in two-body scattering* (field: `gravitation`, difficulty: 2, status: `partially_resolved`).
+The superseded [original record](https://github.com/QingyunQian/OpenProblemHunter/blob/5f4e7c798ccd5736faef37dca7b9bc6cc4a8871c/problems/PC-006922-kerr-subleading-absorption-iteration-subtraction/log.md) and the original session material predate the latest review.
 
-## Summary of Research Trajectory
+Symbolic polynomial identities and direct turning-point quadrature for p = 0.4, 1, 2, 5.
 
-1. **Primary Literature Audit:** Fetched and inspected all five primary arXiv sources (`arXiv:2411.03382`, `arXiv:2610.40101`, `arXiv:2611.31377`, `arXiv:2612.29257`, `arXiv:2612.34497`) plus five supporting sources (`arXiv:2307.10391`, `arXiv:2212.13095`, `arXiv:2602.05766`, `arXiv:2310.00069`, `arXiv:2012.14869`), pinning down exact conventions for $\varepsilon = 2GM\omega$, ${}_s\mathsf{S}_{\ell m}^P = {}_s\eta_{\ell m} e^{2i(\delta^{\mathrm{FZ},P} + \delta^{\mathrm{NZ}})}$, LO $\Delta M_1^{(6)}$ (`2411.03382` Eq. (85)), LO $\Delta S_1^{(6)}$ (`2611.31377` Eq. (69)), and Schwarzschild horizon fluxes (`2602.05766` Eqs. (4.18)–(4.19)).
-2. **Partial-Wave Parity Decomposition & Prescription (Theorem 1):**
-   - Proved symbolically that ${}_{-2}\beta_{2,m}^{(6),\mathrm{odd}}(\chi) \equiv \pi\,{}_{-2}\beta_{2,m}^{(5)}(\chi)$ identically for all $m, \chi$, isolating the universal Type II Sommerfeld rescattering factor $(e^{2\pi\varepsilon}-1)/(2\pi\varepsilon) = 1 + \pi\varepsilon + \mathcal{O}(\varepsilon^2)$.
-   - Independently verified both ${}_{-2}\beta_{2,m}^{(5)}$ and ${}_{-2}\beta_{2,m}^{(6)}$ directly from numerical integration of the exact Kerr radial Teukolsky ODE ($s=-2, \ell=2$, exact spin-weighted spheroidal eigenvalues) across $\chi \in \{0.0, 0.5, 0.8\}$ and $m \in \{+2,+1,-2\}$.
-   - Constructed the two-stage iteration-subtraction prescription (Stage 1: distorted-wave far-zone stripping removing all Type I IR-divergent and finite helicity-reversing mixed terms, including exact match $\frac{i}{4}\beta_{2,m}^{(5)}\varepsilon^6$ with the 1-loop EFT unitarity cut; Stage 2: on-shell Sommerfeld tail subtraction isolating local NLO Wilson coefficients).
-   - Identified and resolved the parity-violating artifact in `arXiv:2411.03382` Eq. (86): unsubtracted $c_{5,1}^{\mathrm{raw}}, c_{5,3}^{\mathrm{raw}}$ satisfy $2c_{5,1}^{\mathrm{raw}} - c_{5,3}^{\mathrm{raw}} = \frac{8i\pi}{3\chi^2} \neq 0$, creating spurious $A_{5,2}, A_{5,4}, A_{5,7} \neq 0$; Stage 2 enforces $c_{5,1}^{\mathrm{local}} = c_{5,3}^{\mathrm{local}} = 0$, restoring exact parity invariance.
-   - Proved the Duhamel Projection Lemma resolving the $\frac{1}{3}$ vs. $\frac{1}{2}$ in-in Magnusian cross-term tension noted in `arXiv:2611.31377` Sec. 6 via causal distorted-wave time-ordered factorization.
-3. **1PM Horizon Green's Kernels & Two-Body Tail Dynamics (Theorem 2):**
-   - Derived exact closed-form 1PM horizon Green's kernels ${}_0 K_0^H(\rho)$ and ${}_{-2} K_2^H(\rho)$ (verified to zero exact ODE residual in SymPy) and proved exact equivalence of ${}_0 K_0^H(\rho)$ with the 1-loop worldline EFT tail diagram $\mathcal{I}(r')$.
-   - Proved exact near-zone ($\rho \to 0^+$) cancellation of $\pm\frac{\pi}{2}$ between Wronskian normalization and $e^{-2i\rho}E_1(-2i\rho)$ (explaining zero $\pi$-tail at 1PN) versus wave-zone ($\rho \to \infty$) saturation to $(1+\pi\varepsilon)$.
-4. **Complete $\mathcal{O}(G^7)$ Two-Body Kerr Mass & Spin Change (Theorem 3):**
-   - **Sector A (Even-in-$\chi$):** Simplified aligned-spin $\Delta M_1^{(7),\mathrm{even}}$ to closed form in $C_1, C_2, \kappa$ (all orders in $\chi$); verified exact agreement (`diff = 0`) with Method 2 direct Teukolsky $\ell=2$ mode integrals on $C_1, C_2, \kappa$, and $\chi=0$, exact polynomial $\mathcal{O}(a\omega)$ spheroidal/spin-multipole residual, and exact Schwarzschild limits for both $\Delta M_1$ and $\Delta S_1$ (`2602.05766` Eqs. (4.18)–(4.19)).
-   - **Sector B (Odd-in-$\chi$ Recoil):** Derived exact all-$\gamma$ closed forms for $\Delta M_1^{(7),\mathrm{recoil}}$ and $\Delta S_1^{(7),\mathrm{recoil}}$ from Marck's Schwarzschild tidal tensors, reproducing published LO $\Delta M_1^{(6)}$ and $\Delta S_1^{(6)}$ identically (`diff = 0`) and matching exact non-perturbative Schwarzschild geodesic quadrature to $< 3 \times 10^{-9}$.
-   - **Sector C (Odd-in-$\chi$ Probe):** Evaluated the exact 1PM Teukolsky mode integrals via vectorized 160-point Gauss–Legendre quadrature across $\gamma \in [1.0005, 10]$ (LO accuracy $< 7 \times 10^{-14}$ for $\gamma \le 2$ and $< 3 \times 10^{-7}$ at $\gamma = 10$), confirming exact 0PN Newtonian mass symmetry with Sector B, exact 1PN probe-minus-recoil shift $-\frac{128}{35}\chi(1+3\chi^2)$ matching `arXiv:2212.13095` Eq. (57), and exact closed-form ultrarelativistic Sommerfeld tail asymptotics $c_{1,\mathrm{somm}}(\gamma)$, $c_{3,\mathrm{somm}}(\gamma)$ matching full numerical tail to $< 10^{-4}$ at $\gamma = 10$.
-   - **Scalar ($s=0$) Benchmark:** Derived exact closed-form recoil and keyhole-residue non-tail probe ratios, verified to $< 6 \times 10^{-7}$ across $\gamma \in [1.01, 20]$ ($4.7 \times 10^{-12}$ at $\gamma = 1.01$) against 2D quadrature.
-5. **Second-Law & Full Suite Verification:** Confirmed strict positivity of $-\Omega_H\Delta S_1^{(6)} > 0$ and $\Delta M_1^{(7),\mathrm{even}} > 0$ across $\chi \in [-0.9, 0.9]$ and $\gamma \in [1.01, 15]$. All four verification suites in `verify_all.py` passed cleanly; stdout captured verbatim in `verification_output.txt`.
+
+## Revision of 29 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/11413#issuecomment-8163308326) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/5f4e7c798ccd5736faef37dca7b9bc6cc4a8871c/problems/PC-006922-kerr-subleading-absorption-iteration-subtraction). Credited the even sector to Eq. (88), withdrew the generic-spin and Magnusian claims, and retained a reproducible conditional recoil derivation.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

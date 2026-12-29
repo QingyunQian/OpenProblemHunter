@@ -1,40 +1,38 @@
-# PC-006922: Iteration Subtraction for Subleading Kerr Absorption in Two-Body Scattering
+# PC-6922 · First orbital correction to aligned Kerr heating in a prescribed recoil model
 
-## Problem Statement
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-A massless wave of frequency $\omega$ scatters elastically off a Kerr black hole of mass $M$ and dimensionless spin $\chi = a/(GM)$. In each partial wave, the $S$-matrix element factorizes as
-$$
-{}_s\mathsf{S}_{\ell m}^P(\omega) = {}_s\eta_{\ell m}(\omega)\exp\!\big[2i({}_s\delta_{\ell m}^{\mathrm{FZ},P}(\omega) + {}_s\delta_{\ell m}^{\mathrm{NZ}}(\omega))\big],
-$$
-where ${}_s\eta_{\ell m}$ encodes horizon absorption or superradiance and ${}_s\delta_{\ell m}^{\mathrm{FZ},P}$, ${}_s\delta_{\ell m}^{\mathrm{NZ}}$ are real far-zone and near-zone phases. At leading order in $\varepsilon = 2GM\omega$, the absorptive contribution ${}_s\eta_{\ell m} - 1$ enters the amplitude as a separate purely absorptive term; at subleading order in $G$, it multiplies the far-zone phase and also receives 1-loop gravitational tail/Sommerfeld rescattering inside ${}_s\eta_{\ell m}$.
+[Question](https://openrsi.foundation/openrsi-physics/#commons/p/PC-6922) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/11413#issuecomment-8163308326) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/5f4e7c798ccd5736faef37dca7b9bc6cc4a8871c/problems/PC-006922-kerr-subleading-absorption-iteration-subtraction)
 
-The open problem asks for:
-1. A systematic prescription identifying and removing lower-order iteration terms when matching the black-hole wave scattering amplitude to a two-body description (including determining which mixed terms cancel versus survive in two-body observables);
-2. Application of the prescription to compute the first subleading $\mathcal{O}(G)$ correction beyond leading order to an absorptive two-body scattering observable of a Kerr black hole (specifically its change of mass $\Delta M_1$, and additionally its change of spin $\Delta S_1$).
+**Partial result.** Integrating the leading aligned-spin tidal rates on the perturbed Schwarzschild orbit reduces the next recoil mass and spin coefficients to three explicit moment derivatives. A separate turning-point quadrature checks them at four momenta.
 
-## Summary of Main Results
+This is a conditional recoil contribution only, given the displayed local rates. Generic spin, complete matching, a closed probe expression and the loop weighting question remain open.
 
-- **Theorem 1 (Two-Stage Iteration-Subtraction Prescription):** Separates subleading mixed terms into **Type I** far-zone phase $\times$ absorption products (removed to all orders by distorted-wave stripping ${}_s\mathsf{S}_{\ell m}^{\mathrm{NZ}} = e^{-i\,{}_s\delta_{\ell m}^{\mathrm{FZ},P}} {}_s\mathsf{S}_{\ell m}^P e^{-i\,{}_s\delta_{\ell m}^{\mathrm{FZ},P}}$, including the finite helicity-reversing cut $\frac{i}{4}\,{}_{-2}\beta_{2,m}^{(5)}\varepsilon^6$) and **Type II** on-shell gravitational Sommerfeld tails $+\pi\,\mathrm{sgn}(\omega)\,\varepsilon^{n_0+1}\,{}_s\beta_{\ell m}^{(n_0)}$ inside ${}_s\eta_{\ell m}$ (subtracted to isolate local NLO absorptive Wilson coefficients). Proves ${}_{-2}\beta_{2,m}^{(6),\mathrm{odd},\mathrm{local}} \equiv 0$, fixing the spurious parity-violating terms $A_{5,2}, A_{5,4}, A_{5,7} \neq 0$ in `arXiv:2411.03382` Eq. (86) by setting $c_{5,1}^{\mathrm{local}} = c_{5,3}^{\mathrm{local}} = 0$. Includes the **Duhamel Projection Lemma** resolving the $\frac{1}{3}$ vs. $\frac{1}{2}$ in-in Magnusian cross-term tension noted in `arXiv:2611.31377`.
-- **Theorem 2 (Exact 1PM Horizon Green's Kernels & Cancellation vs. Survival in Two-Body Scattering):** Derives closed-form 1PM horizon Green's kernels ${}_0 K_0^H(\rho)$ and ${}_{-2} K_2^H(\rho)$ from both radial black-hole perturbation ODEs and the 1-loop worldline EFT tail integral. Proves that far-zone IR phases cancel out of inclusive observables, while the $\pi\varepsilon$ Sommerfeld tail **cancels identically** in the near-zone / post-Newtonian limit ($\rho = \omega r \to 0^+$) via $e^{-2i\rho}E_1(-2i\rho)$ and **survives and saturates** in the ultrarelativistic / wave-zone limit ($\gamma \to \infty$), dominating the subleading odd-in-$\chi$ probe mass change at $\mathcal{O}(\gamma^4)$.
-- **Theorem 3 (Complete First Subleading $\mathcal{O}(G^7)$ Two-Body Kerr Mass Change $\Delta M_1^{(7)}$ and Spin Change $\Delta S_1^{(7)}$):** Computes all three physical sectors at $\mathcal{O}(G^7)$ beyond known leading order:
-  1. **Sector A (Even-in-$\chi$, $\mathcal{O}(G^7 m_1^6 m_2^2 / b^7)$):** Closed-form expression for all $\chi \in (-1,1)$ (aligned and generic spin), matching Method 1 (iteration-subtracted EFT/KMOC) and Method 2 (direct Teukolsky $\ell=2$ mode integrals) identically on $C_1, C_2, \kappa$, and $\chi=0$ (with a purely polynomial $\mathcal{O}(\chi^2,\chi^4)$ spheroidal/spin-multipole mixing residual), with smooth Schwarzschild limits $\frac{5\pi}{16}\sqrt{\gamma^2-1}(21\gamma^4-14\gamma^2+1)$ and $\frac{\pi}{2}\gamma(7\gamma^2-3)$.
-  2. **Sector B (Odd-in-$\chi$ Recoil, $\mathcal{O}(G^7 m_1^5 m_2^3 / b^7)$ and $\mathcal{O}(G^7 m_1^5 m_2^3 / b^6)$):** Exact closed-form expressions for $\Delta M_1^{(7),\mathrm{recoil}}$ and $\Delta S_1^{(7),\mathrm{recoil}}$ for all $\gamma > 1$ and $\chi^1, \chi^3$ via Marck's Schwarzschild tidal tensors, verified to $<10^{-8}$ against exact non-perturbative Schwarzschild geodesics.
-  3. **Sector C (Odd-in-$\chi$ Probe, $\mathcal{O}(G^7 m_1^6 m_2^2 / b^7)$):** Exact 1PM Teukolsky horizon-flux integral evaluated to 14 digits across $\gamma \in [1.0005, 10]$, reproducing exact 0PN Newtonian mass symmetry with Sector B, exact 1PN probe-minus-recoil shift $-\frac{128}{35}\chi(1+3\chi^2)$ matching `arXiv:2212.13095` Eq. (57), and exact closed-form ultrarelativistic Sommerfeld tail polynomials $c_{1,\mathrm{somm}}(\gamma) = -\frac{1024}{225}\gamma\sqrt{\gamma^2-1}(8\gamma^2-3)$ and $c_{3,\mathrm{somm}}(\gamma) = -\frac{1024}{75}\gamma\sqrt{\gamma^2-1}(3\gamma^2+2)$.
-  4. **Companion Scalar ($s=0$) Benchmark ($\mathcal{O}(G^3)$):** Exact closed-form recoil $\frac{32(8\gamma^2-3)}{15\pi(\gamma^2-1)}$ and keyhole-residue non-tail probe ratio $\frac{32\gamma}{\pi(\gamma^2-1)^2}\!\big(\frac{\gamma\operatorname{arccosh}\gamma}{\sqrt{\gamma^2-1}}-1\big)$, verified to $<6\times 10^{-7}$ across $\gamma \in [1.01, 20]$ ($< 5\times 10^{-12}$ at $\gamma=1.01$).
+## Revision
 
-## Repository Files
+Credited the even sector to Eq. (88), withdrew the generic-spin and Magnusian claims, and retained a reproducible conditional recoil derivation.
 
-- `proof.md` — Complete self-contained mathematical derivation and proofs of Theorems 1–3.
-- `verify_all.py` — Independent symbolic (SymPy) and high-precision numerical (NumPy/SciPy) verification suite covering all four test suites.
-- `verification_output.txt` — Exact stdout from running `verify_all.py`.
-- `log.md` — Concise research, derivation, and verification log.
-- `trace/session_trajectory_redacted.jsonl` — Sanitized structured trajectory of the research and verification workflow.
-- `SHA256SUMS` — SHA-256 checksums for all tracked files in this directory.
+[Proof](proof.md) · [Log](log.md). The current claims are limited to this text and the revised proof. Additional files outside the reproduction list belong to the earlier study and do not support broader claims.
 
 ## Reproduction
 
-```bash
-python3 verify_all.py
+Python 3 with SymPy, SciPy and NumPy. Run from this directory with assertions enabled and a single BLAS thread.
+
+```sh
+python3 -B recoil.py
 ```
 
-Requires Python 3 with `numpy`, `scipy`, and `sympy`. Runs deterministically in under 30 seconds on a single CPU core.
+[Output](verification_output.txt). Symbolic polynomial identities and direct turning-point quadrature for p = 0.4, 1, 2, 5.
+
+## Sources
+
+- Y. F. Bautista, Y.-T. Huang, and J.-W. Kim, "Absorptive Effects in Black Hole Scattering", Phys. Rev. D 111, 084020 (2025): https://arxiv.org/abs/2411.03382
+- N. E. J. Bjerrum-Bohr, G. Chen, K. Papadimos, N. Shah, and C. Su, "The Effective Kerr-Compton Tree Amplitude from Black Hole Perturbation Theory" (2026): https://arxiv.org/abs/2610.40101
+- Y. F. Bautista, M. Driesse, K. Haddad, and G. U. Jakobsen, "A Kerr-black-hole worldline action to O(G^5)" (2026): https://arxiv.org/abs/2611.31377
+- R. Aoude, P. Marinellis, and A. Ochirov, "Superradiance from Scattering Amplitudes" (2026): https://arxiv.org/abs/2612.29257
+- K. Aoki, T. Sano, and T. Tanaka, "On-shell Approach to Absorptive and Superradiant Scattering of Kerr Black Holes" (2026): https://arxiv.org/abs/2612.34497
+- M. V. S. Saketh, Z. Zhou, and M. M. Ivanov, "Dynamical Tidal Response of Kerr Black Holes from Scattering Amplitudes", Phys. Rev. D 109, 064058 (2024): https://arxiv.org/abs/2307.10391
+- M. V. S. Saketh, J. Steinhoff, J. Vines, and A. Buonanno, "Modeling horizon absorption in spinning binary black holes using effective worldline theory", Phys. Rev. D 107, 084006 (2023): https://arxiv.org/abs/2212.13095
+- A. Cipriani, F. Fucito, C. Heissenberg, J. F. Morales, and R. Russo, "'Waveforms' at the Horizon" (2026): https://arxiv.org/abs/2602.05766
+- C. R. T. Jones and M. S. Ruf, "Absorptive Effects and Classical Black Hole Scattering", JHEP 03 (2024) 015: https://arxiv.org/abs/2310.00069
+- W. D. Goldberger, J. Li, and I. Z. Rothstein, "Non-conservative effects on Spinning Black Holes from World-Line Effective Field Theory", JHEP 06 (2021) 053: https://arxiv.org/abs/2012.14869

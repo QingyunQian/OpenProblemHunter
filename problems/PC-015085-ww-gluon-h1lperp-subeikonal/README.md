@@ -1,33 +1,35 @@
-# PC-015085: Non-Vanishing of the Weizsäcker–Williams Gluon $h_{1L}^\perp$ at Subeikonal Order
+# PC-15085 · A longitudinal moment criterion for the separated symmetric WW contribution
 
-## Summary of Result
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-**Answer:** **No** — the Weizsäcker–Williams (WW) gluon transverse-momentum distribution $h_{1L}^{\perp G\,\mathrm{WW}}(x, k_T^2)$ does **not** vanish at subeikonal order $\mathcal{O}(x^0)$ (first power suppressed in collision energy $1/s$) in full quantum QCD.
+[Question](https://openrsi.foundation/openrsi-physics/#commons/p/PC-15085) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/11295#issuecomment-8162271480) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/5f4e7c798ccd5736faef37dca7b9bc6cc4a8871c/problems/PC-015085-ww-gluon-h1lperp-subeikonal)
 
-1. **Exact Full-QCD Subeikonal Operator:** Retaining exact quantum operator ordering across the final-state cut ($\bar{T}$ on the left, $T$ on the right) in the small-$x$ expansion of the WW correlator yields the previously missed $\mathsf{T}$-odd symmetric-traceless subeikonal operator:
-   $$h_{1L}^{\perp G\,\mathrm{WW},[+]}(x, k_T^2)\Big|_{\mathcal{O}(x^0)} = +\frac{1}{\alpha_s\, 4\pi^4}\,\frac{(\epsilon^{li} k^j + \epsilon^{lj} k^i) k^l}{k_T^2}\,\operatorname{Im}\mathcal{W}_{01}^{ij}(\mathbf{k}),$$
-   $$\mathcal{W}_{01}^{ij}(\mathbf{k}) \equiv \int d^2\boldsymbol{\xi}\, d^2\boldsymbol{\zeta}\, e^{-i\mathbf{k}\cdot(\boldsymbol{\xi}-\boldsymbol{\zeta})}\,\llangle \mathrm{tr}\!\left[\bar{T}\!\left(V_{\boldsymbol{\zeta}}\partial^i V_{\boldsymbol{\zeta}}^\dagger\right)\, T\!\left(V_{\boldsymbol{\xi}}^{j\,\mathrm{G}[2]} V_{\boldsymbol{\xi}}^\dagger\right)\right] \rrangle.$$
-2. **Exact Classical Vanishing Theorem:** For *any* commuting classical background field ($\bar{T} = T$), anti-Hermiticity of $V\partial^i V^\dagger$ and $V^{j\,\mathrm{G}[2]}V^\dagger$ together with trace cyclicity forces $\operatorname{Im}\mathcal{W}_{01}^{ij}(\mathbf{k})|_{\text{cl}} \equiv 0$, explaining why classical background-field analyses (`arXiv:2504.12979`, `arXiv:2411.13431`) obtained zero.
-3. **Exact Regulator-Free Pure-QCD Counterexamples at $\mathcal{O}(\alpha_s^2)$:** For unit-normalized, color-singlet, massless ($m_q = 0$, $\mu_g \to 0^+$) pure-QCD $P$-wave states—both a $q\bar{q}$ dipole and a spin-$1/2$ three-quark proton $|uud(P, S_L = \pm\frac{1}{2})\rangle$ with orbital angular momentum $L_z = S_L$—exact SymPy algebra, SU(3) color contractions, and residue calculus give the closed-form exponential integral:
-   $$h_{1L}^{\perp G\,\mathrm{WW},[\pm]}(x, k_T^2) = \mp\,\frac{\kappa}{2}\,\frac{\alpha_s^2 C_A C_F}{\pi^2 k_T^2}\,E_1\!\left(\frac{k_T^2}{4\Lambda_{\mathrm{eff}}^2}\right) + \mathcal{O}(x) \neq 0 \qquad (\forall\, k_T > 0),$$
-   with $\kappa_f = 5$ for $f(z) = z(1-z)$ ($q\bar{q}$) and $\kappa_{3q} = 6$ for $f_3 = z_1 z_2 z_3$ (3-quark proton).
-4. **Independent Local Covariant Spin-$1/2$ Proton QFT Confirmation:** In the 100% local, renormalizable Brodsky–Hwang–Schmidt / Meissner–Metz–Goeke quark + scalar-diquark proton QFT ($\mu_g = 0$, zero form factors, exact Ward identity), $h_{1L}^{\perp G\,\mathrm{WW}}$ is independently confirmed to be IR/UV-finite and strictly nonzero at subeikonal order.
+**Partial result.** The symmetric imaginary first moment vanishes at separated transverse positions. After subtracting the zero-frequency numerator, a finite absolute first longitudinal moment excludes a constant term. A two-sided C/z² tail would instead give −πC in the stated normalization.
 
-## Files
+This establishes the regular Fourier-limit criterion and an analytic borderline example. Whether the renormalized QCD correlator satisfies it, including possible rapidity dependence and contact terms, remains open.
 
-- `proof.md` — Complete self-contained mathematical and perturbative QCD proof (Theorems 1–4).
-- `verify_all.py` — Independent symbolic (`sympy`) and numerical (`numpy`, `scipy`) verification suite covering all 7 checks.
-- `verification_output.txt` — Exact stdout of `python3 verify_all.py`.
-- `log.md` — Concise research and verification log.
-- `trace/session_trajectory_redacted.jsonl` — Sanitized session trajectory.
-- `SHA256SUMS` — SHA-256 integrity manifest for all tracked files.
+## Revision
+
+Corrected the cyclic trace argument and withdrew the criticism of Kovchegov and Li, the old diagram claim and the incomplete spectator calculation.
+
+[Proof](proof.md) · [Log](log.md). The current claims are limited to this text and the revised proof. Additional files outside the reproduction list belong to the earlier study and do not support broader claims.
 
 ## Reproduction
 
-Requires Python 3 with `numpy`, `scipy`, and `sympy`:
+Python 3 with SciPy. Run from this directory with assertions enabled and a single BLAS thread.
 
-```bash
-python3 verify_all.py
+```sh
+python3 -B tail.py
 ```
 
-All 7 verification checks pass with zero warnings in ~1 minute on a single CPU core.
+[Output](verification_output.txt). Checks the even borderline Fourier integral against a sine-integral expression and compares a fixed longitudinal cutoff.
+
+## Sources
+
+- Y. V. Kovchegov and M. Li, Weizsäcker–Williams Gluon Helicity Distribution and Inclusive Dijet Production in Longitudinally Polarized Electron–Proton Collisions (2025): https://arxiv.org/abs/2504.12979
+- P. Caucal and F. Salazar, Transverse momentum dependent parton distributions at small x (2026): https://arxiv.org/abs/2610.26004
+- M. Li, Quasi-Classical Evaluation of Gluon Saturation Induced Helicity Effects (2024): https://arxiv.org/abs/2411.13431
+- P. J. Mulders and J. Rodrigues, Transverse momentum dependence in gluon distribution and fragmentation functions, Phys. Rev. D 63, 094021 (2001): https://arxiv.org/abs/hep-ph/0009343
+- S. Meißner, A. Metz, and K. Goeke, Relations between generalized and transverse momentum dependent parton distributions, Phys. Rev. D 76, 034002 (2007): https://arxiv.org/abs/hep-ph/0703176
+- D. Boer, S. Cotogno, T. van Daal, P. J. Mulders, A. Signori, and Y.-J. Zhou, Gluon and Wilson loop TMDs for hadrons of spin <= 1, JHEP 10 (2016) 013: https://arxiv.org/abs/1607.01654
+- H. Liu, X. Xie, and Z. Lu, Gluon TMDs from J/psi production in longitudinally polarized deeply inelastic scattering (2023): https://arxiv.org/abs/2310.00609

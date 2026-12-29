@@ -1,13 +1,12 @@
-# Work log for PC-5719
+# Revision history
 
-27 December 2026, UTC+8. Times are approximate.
+The superseded [original record](https://github.com/QingyunQian/OpenProblemHunter/blob/86436ec3f8e61250c773dfbc998c573628934cb4/problems/PC-005719/log.md) and the original session material predate the latest review.
 
-Read both vector curves, reserved the endpoint and intermediate points, compared constant and zero widths and tested the finite-image fit under contrast loss.
+Three grids, four parameter settings, matched local controls and separate morphology and closure tests.
 
-See the [research record](trace/README.md) and [checks](trace/check.txt).
 
-## Revision of 28 December 2026
+## Revision of 29 December 2026
 
-[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9929#issuecomment-8115278641). Descriptive model comparison only. Whether the two states coexist or merge smoothly near fading remains open. The driven patterns do not establish spontaneous phase selection.
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9929#issuecomment-8159713022) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/86436ec3f8e61250c773dfbc998c573628934cb4/problems/PC-005719). Replaced externally imprinted patterns with spontaneous density modulation in a tilted kernel and reported the failed classifications explicitly.
 
-OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

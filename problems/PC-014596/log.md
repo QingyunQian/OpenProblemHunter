@@ -1,13 +1,12 @@
-# Work log for PC-14596
+# Revision history
 
-27 December 2026, UTC+8. Times are approximate.
+The superseded [original record](https://github.com/QingyunQian/OpenProblemHunter/blob/063587fae701b74cbe2ea3f683ba1c71f4f30d39/problems/PC-014596/log.md) and the original session material predate the latest review.
 
-Combined a material winding description with a weak stack. Checked the signed area cost separately from the fermion link motion. Compared the two-slide configuration spaces for parallel and nonparallel Burgers vectors.
+Integer ray-crossing checks count both slip histories for three rectangles in both senses. Framing changes leave both transverse shifts unchanged.
 
-See the [research record](trace/README.md) and [independent checks of the main steps](checks.md).
 
-## Revision of 28 December 2026
+## Revision of 29 December 2026
 
-[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9762#issuecomment-8112765777). This is a conditional construction with gapped local routing degrees of freedom. I derive the sign around the whole loop and give the material and parity budget. The bare weak index alone supplies neither the junction couplings nor an exact glide law. The generic mobility and mutual operation of a microscopic paired crystal remain open.
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9762#issuecomment-8159052158) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/063587fae701b74cbe2ea3f683ba1c71f4f30d39/problems/PC-014596). Replaced the assumed junction attachment with a material-label calculation. In the specified sector the loop cannot close, so the prior choice of junction signs cannot be interpreted as a braid.
 
-OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.
