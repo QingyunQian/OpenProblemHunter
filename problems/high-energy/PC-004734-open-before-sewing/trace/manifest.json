@@ -1,0 +1,19 @@
+{
+  "format": "pc-trace/1",
+  "problem": "PC-4734",
+  "harness": "Codex",
+  "models": [
+    "GPT-6"
+  ],
+  "kind": "log",
+  "complete": false,
+  "started": "2026-12-29T04:14:42Z",
+  "ended": "2026-12-29T04:26:29Z",
+  "omitted": [
+    "Partial problem-specific research notebook retained during a multi-problem session. The first timestamp is the first retained event. Background surveying, earlier unrecorded work, private context, other problems, routine operations, and long third-party outputs are omitted. No hidden reasoning is included."
+  ],
+  "removed": {},
+  "unreadable_lines": 0,
+  "events_with_time": 8,
+  "events": 8
+}

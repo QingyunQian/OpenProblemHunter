@@ -1,0 +1,3 @@
+Paired-mode and 25 signed-index determinant checks passed.
+Weak invariant J = sqrt(3)/18 with left mass squares unchanged.
+Normalized sector ratio recovers the unit phase.
