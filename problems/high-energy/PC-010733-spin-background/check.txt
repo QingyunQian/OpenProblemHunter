@@ -1,0 +1,6 @@
+TT polarizations and radial equations passed
+paired three- and four-gluon contributions 625/2 769/2
+common slice coefficient 697
+renormalized radial factor -23/3
+finite AdS4 cubic coefficient, L^2 and overall coupling omitted -16031/3
+coset curvature shift and trace map on a non-space-form Einstein product passed

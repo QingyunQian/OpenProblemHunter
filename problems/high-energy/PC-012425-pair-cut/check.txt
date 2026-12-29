@@ -1,0 +1,4 @@
+both branch points and both time orders verified
+3- and 4-body dimensions 6 55, spectator s2 17.25
+crossed matrix element -0.0005260333729
+determinant, below-threshold roots, complex resolvent and transition equation passed
