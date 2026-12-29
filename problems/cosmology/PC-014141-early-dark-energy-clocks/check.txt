@@ -1,0 +1,63 @@
+background 71.01 0.3022 0.097 2.553 4073.802778041126 peak 0.096998 age 13.2432592 late fraction 1.605035880264054e-07
+background 71.15 0.3029 0.105 2.722 3622.4299841669877 peak 0.1049998 age 13.208657 late fraction 1.4289743535285545e-07
+background 71.01 0.3022 0.065 1.993 3090.295432513592 peak 0.0649993 age 13.2432739 late fraction 9.928564799065286e-08
+background 71.01 0.3022 0.129 3.113 5370.317963702527 peak 0.1289945 age 13.2432319 late fraction 2.342775059322833e-07
+age response terms, implied correlation -0.19589836194224888 -0.06382778792363553 -0.5418432414532895
+draws 131072 formation quantiles [0.1229 0.209  0.3552]
+full 131072 mean age and sd 13.249 0.1702
+nominal [0.06561 0.04787 0.0197 ] signed normal [1.509 1.666 2.06 ]
+shared [0.06561 0.04792 0.04153] signed normal [1.509 1.665 1.733]
+early [0.11291 0.0784  0.07803] signed normal [1.211 1.416 1.418]
+late [0.03091 0.02548 0.01908] signed normal [1.868 1.952 2.073]
+common formation [0.06561 0.0479  0.04396] signed normal [1.509 1.666 1.706]
+wider [0.14499 0.17184 0.14765] signed normal [1.058 0.947 1.047]
+72-74 22371 mean age and sd 13.017 0.0828
+nominal [0.01189 0.01149 0.00089] signed normal [2.261 2.274 3.123]
+shared [0.01189 0.01207 0.00581] signed normal [2.261 2.255 2.523]
+early [0.02378 0.02168 0.0139 ] signed normal [1.981 2.02  2.2  ]
+late [0.00304 0.00451 0.00156] signed normal [2.743 2.611 2.955]
+common formation [0.01189 0.01158 0.00662] signed normal [2.261 2.271 2.477]
+wider [0.06356 0.10777 0.07474] signed normal [1.526 1.238 1.441]
+72.5-73.5 9054 mean age and sd 12.97 0.0656
+nominal [0.0085  0.00795 0.00033] signed normal [2.387 2.411 3.405]
+shared [0.0085  0.00906 0.0042 ] signed normal [2.387 2.363 2.636]
+early [0.01668 0.01635 0.0095 ] signed normal [2.128 2.136 2.346]
+late [0.00166 0.00353 0.00099] signed normal [2.937 2.694 3.092]
+common formation [0.0085  0.00895 0.00508] signed normal [2.387 2.368 2.57 ]
+wider [0.05081 0.09697 0.06428] signed normal [1.637 1.299 1.52 ]
+LCDM 131072 mean age and sd 13.797 0.023
+nominal [0.44401 0.28549 0.32355] signed normal [0.141 0.567 0.458]
+shared [0.44401 0.28538 0.35629] signed normal [0.141 0.567 0.368]
+early [0.60073 0.39431 0.51006] signed normal [-0.255  0.268 -0.025]
+late [0.31619 0.20058 0.23928] signed normal [0.478 0.84  0.709]
+common formation [0.44401 0.28553 0.35964] signed normal [0.141 0.566 0.359]
+wider [0.46243 0.37802 0.4175 ] signed normal [0.094 0.311 0.208]
+draws 524288 formation quantiles [0.1229 0.209  0.3552]
+full 524288 mean age and sd 13.249 0.1702
+nominal [0.06577 0.04803 0.01977] signed normal [1.508 1.664 2.058]
+shared [0.06577 0.04795 0.04151] signed normal [1.508 1.665 1.733]
+early [0.11269 0.07799 0.07815] signed normal [1.212 1.419 1.418]
+late [0.03082 0.02531 0.01915] signed normal [1.869 1.955 2.072]
+common formation [0.06577 0.04811 0.04389] signed normal [1.508 1.663 1.707]
+wider [0.14476 0.17203 0.14738] signed normal [1.059 0.946 1.048]
+72-74 89482 mean age and sd 13.017 0.0829
+nominal [0.01167 0.0117  0.00095] signed normal [2.268 2.267 3.105]
+shared [0.01167 0.01195 0.00588] signed normal [2.268 2.259 2.519]
+early [0.02349 0.02155 0.01371] signed normal [1.986 2.023 2.205]
+late [0.00334 0.00454 0.00164] signed normal [2.712 2.609 2.94 ]
+common formation [0.01167 0.01176 0.00645] signed normal [2.268 2.265 2.487]
+wider [0.0635  0.10798 0.07428] signed normal [1.526 1.237 1.445]
+72.5-73.5 36219 mean age and sd 12.97 0.0656
+nominal [0.00773 0.00845 0.00039] signed normal [2.421 2.389 3.362]
+shared [0.00773 0.00856 0.00387] signed normal [2.421 2.384 2.664]
+early [0.01632 0.01599 0.00908] signed normal [2.137 2.145 2.362]
+late [0.00182 0.00329 0.00088] signed normal [2.907 2.718 3.127]
+common formation [0.00773 0.00884 0.00422] signed normal [2.421 2.372 2.634]
+wider [0.05246 0.09735 0.06364] signed normal [1.621 1.297 1.525]
+LCDM 524288 mean age and sd 13.797 0.023
+nominal [0.44404 0.28556 0.32317] signed normal [0.141 0.566 0.459]
+shared [0.44404 0.28566 0.35588] signed normal [0.141 0.566 0.369]
+early [0.60097 0.39442 0.51017] signed normal [-0.256  0.268 -0.025]
+late [0.31623 0.20079 0.23949] signed normal [0.478 0.839 0.708]
+common formation [0.44404 0.28572 0.35926] signed normal [0.141 0.566 0.36 ]
+wider [0.46247 0.37821 0.41728] signed normal [0.094 0.31  0.209]
