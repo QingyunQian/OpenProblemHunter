@@ -53,6 +53,18 @@ def bounds():
         bmax=np.log(hi[d2,1]/lo[d2,2])/x[d2]**2
         print(m,f,'L,g,r,lower,observed upper, G lower and upper',np.round([l,g,r,bound,a,bmin,bmax],6))
         if m==3 and f<=.01:assert bound>a and bmin>bmax
+        # Allow positive mixtures of centered Gaussian increments in the reference.
+        if m==3:
+            ga=lo[d1,1]-hi[d1,2]
+            stronger=l**13*max(ga,0)**eta
+            print('clock using .65 ns gap, lower, upper',np.round([ga,stronger,a],7))
+            assert stronger>a
+            for start in (.10,.20):
+                i=at(start)
+                weight=(x[d1]**2-x[d2]**2)/(x[d1]**2-x[i]**2)
+                upper=hi[i,2]**weight*hi[d1,2]**(1-weight)
+                print('reference .45 ns weight, required upper, observed lower',np.round([weight,upper,lo[d2,2]],7))
+                assert upper<lo[d2,2]
     # Published fitted weights serve only as a separate consistency diagnostic.
     t,u,e=load('Fig9b_a','8ce1551b097ce76e278d3876aded03c1').T
     upper=(u[2]+2*e[2])**(t[6]/t[2]/10**(1/3))

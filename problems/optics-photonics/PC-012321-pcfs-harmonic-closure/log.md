@@ -9,3 +9,5 @@ Partial record of the research and tests, with UTC timestamps. Private infrastru
 - 17:54:56. Loaded the archived visibility time series to set the rate scale. Checked the readout model against the supplement.
 - 17:58:58–17:58:59. The finite-bin Poisson inequality and separate weight check both failed for one rate. Simulated the harmonic statistic under equal first contrast. The archived-rate forecast was long for a narrow window.
 - 18:00:10–18:00:11. Added the broader uniform bin and reran from the normalized source tables. The two forecasts remain separated. [Output](check.txt).
+
+- 18:36–18:41 UTC. Cross-review suggested an alternate optical delay and a test allowing arbitrary positive mixing of centered Gaussian increments. Integrated both checks into the public verifier and repeated the 1 mW raw-table calculation on the remote CPU. Added the phase-weight assumptions and the .02 systematic floor results to the analysis.

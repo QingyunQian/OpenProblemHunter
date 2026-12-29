@@ -1,6 +1,6 @@
 # What can be learned about frequency paths without resolving a jump?
 
-The 405 nm data favor a continuous Gaussian description of the **fast part** over a single stationary independent-redraw Poisson process as an explanation of the whole crossover. In fact the latter violates a constraint on four reported contrasts. No assumption on the distribution of frequencies after a redraw is needed for this exclusion. There is also a problem with imposing a single Gaussian shape all the way to the long reference. An unqualified assignment of microscopic path type from the published curves is impossible. Below I quantify these statements and give a two-setting experiment to distinguish Gaussian diffusion from the proposed Gaussian-envelope jumps even when the first contrast is identical.
+At 405 nm the early contrasts are compatible with a Gaussian description of the fast part. For calibrated curves a single stationary Poisson redraw clock fails a cross-bin test even with arbitrary redraw distribution. The long reference poses a separate problem for **any positive mixture of centered Gaussian increments**, including models that vary the variance inside the time bin. These tests do not identify the microscopic path type from the published curves. Below I quantify these statements and give a two-setting experiment to distinguish Gaussian diffusion from the proposed Gaussian-envelope jumps even when the first contrast is identical.
 
 ## 1. Joint restriction from the reset clock
 
@@ -30,6 +30,10 @@ Allow each reported value $y$ independently to move by $3s+0.01$, where $s$ is i
 
 The last raw contrast is negative within noise. Its **positive** upper limit was used. With three errors and no added floor, the lower and upper values are .12473 and .05589. At a .02 floor this particular contradiction disappears. Long-delay phase calibration, any fitted additive baselines, the Lorentzian homogeneous line and the completeness of each redraw are material assumptions. The archive contains reduced contrasts, not the photon tags needed to recalibrate the instrument.
 
+**A stronger choice of delay.** Keep the same proof but use .65 ns in place of .80 ns. At the .01 floor the gap increases to .076929 and the lower bound at 1.30 ns to .123709. Even for a .02 floor the gap is .056929 and the required lower bound .100075 exceeds the allowed .075891. These choices were made after seeing the data. Each is a necessary condition on any fit inside the specified boxes.
+
+Under the phase normalization of the supplement, Eq. S5, using positive within-bin weights requires positive effective weighting after normalization, for instance when the zero-delay antibunching used as a weight stays positive over the bin. This assumption needs checking with the photon tags. It becomes especially important in the long reference. The next mixture test additionally assumes that the weighting within that bin is common to the different optical settings.
+
 A check on the fitted weights themselves gives the same warning. A two-error upper bound on the weight in the 14.68 μs bin raised to $t_{316,\min}/t_{14.68,\max}=10$ gives .03090, below the two-error lower bound .06905 at 316.2 μs. This uses Fig. 9b and is **not** independent evidence.
 
 ## 2. Which part behaves like Gaussian diffusion?
@@ -53,6 +57,17 @@ This explains how the shape of the early scans can allow both descriptions, with
  \Delta b\le\log[U_2(.45)/L_3(.45)]/.45^2=2.045.
 \]
 This latter test assumes one width per bin. Width mixing, very slow fluctuations and residual instrument response at long separations are plausible confounders. In particular, it is inappropriate to infer a unique OU process.
+
+**A test allowing width mixing.** In terms of $u=d^2$, the reference contrast of a centered Gaussian mixture with a Lorentzian homogeneous line has the form
+\[
+ C_3(\sqrt{u})=\exp(-a\sqrt{u})\int_0^\infty\exp(-b u)\,d\mu(b),\quad a\ge 0.
+\]
+The log of the prefactor is convex and the integral is log-convex by Hölder's inequality for a fixed nonnegative measure. This covers unresolved fluctuations of the variance and the Gaussian-envelope reset model, with an atom at $b=0$ in the latter case. Taking the squared delays of .20, .45 and .65 ns and using the larger $3s+.02$ boxes gives
+\[
+ L_3(.45)=.275855 \ \le\ C_3(.45) \ \le\
+ U_3(.20)^{88/153}U_3(.65)^{65/153}=.248973,
+\]
+an impossibility. For .10, .45 and .65 ns the upper bound is .262993, again too small. Thus allowing a different variance within the lag bin alone cannot repair the discrepancy. A delay-dependent normalization bias, nonpositive phase weights, a non-Lorentzian homogeneous response or genuinely non-Gaussian increments can evade the assumptions. This is a test on the long reference. It does not exclude a fast Gaussian process coexisting with a different slow process.
 
 There is a general finite-resolution limitation. Smooth a finite-rate reset trajectory by causal interpolation over the preceding $\epsilon$ seconds, for example with a moving average. The new trajectory is continuous and agrees with the original at both endpoints except with probability at most $2\lambda\epsilon$. Every contrast changes by at most $4\lambda\epsilon$, uniformly in $d,t$. Conversely a continuous process sampled on a fine time mesh and held between updates approximates all these bounded characteristic functions by dominated convergence. Randomizing the mesh origin restores stationarity. This proves the limitation for broad path classes. The smoothed paths need not be Gaussian and the held paths need not be independent resets.
 

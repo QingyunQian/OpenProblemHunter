@@ -16,9 +16,18 @@ G 2 3 delta b, score [  0.81856 379.20462]
 affine reset, r and score [ 0.99999 24.36343]
 2 0 L,g,r,lower,observed upper, G lower and upper [0.910793 0.053956 0.533123 0.158228 0.011893 3.129294 1.597149]
 3 0 L,g,r,lower,observed upper, G lower and upper [0.898475 0.04068  0.501648 0.124732 0.05589  2.848018 1.759755]
+clock using .65 ns gap, lower, upper [0.0969287 0.1503886 0.0558904]
+reference .45 ns weight, required upper, observed lower [0.5333333 0.216449  0.2958546]
+reference .45 ns weight, required upper, observed lower [0.5751634 0.2072248 0.2958546]
 3 0.01 L,g,r,lower,observed upper, G lower and upper [0.888475 0.02068  0.433605 0.093214 0.06589  2.160579 2.045074]
+clock using .65 ns gap, lower, upper [0.0769287 0.1237092 0.0658904]
+reference .45 ns weight, required upper, observed lower [0.5333333 0.2407385 0.2858546]
+reference .45 ns weight, required upper, observed lower [0.5751634 0.2290116 0.2858546]
 3 0.02 L,g,r,lower,observed upper, G lower and upper [8.784750e-01 6.800000e-04 2.077480e-01 3.854900e-02 7.589000e-02
  1.549437e+00 2.333799e+00]
+clock using .65 ns gap, lower, upper [0.0569287 0.100075  0.0758904]
+reference .45 ns weight, required upper, observed lower [0.5333333 0.2629931 0.2758546]
+reference .45 ns weight, required upper, observed lower [0.5751634 0.248973  0.2758546]
 reset weights cross-check [1.46779927e-05 3.16227766e-04] 0.030896532422305917 0.06905056220182626
 T2, total rate as labeled 2.575636957273388 153.3175
 h,z,b,C1,G2,J2,Delta [0.6782404 0.4723666 1.1120434 0.5136237 0.151291  0.2589406 0.1076496]

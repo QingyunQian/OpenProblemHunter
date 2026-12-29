@@ -1,0 +1,119 @@
+sha256 f49dfd018e077b5a522ee19c5af071cfa6d19be93e61ddeed158e7770429b4d9
+drive 0.76 mean late enstrophy, top-three, core count, polarity fraction, bond order, ordered runs
+[ 6.2319  0.6241 11.9315  1.      0.8398] 9
+late core stats by seed [[12.     1.     0.888]
+ [12.     1.     0.884]
+ [12.     1.     0.887]
+ [12.     1.     0.882]
+ [12.     1.     0.889]
+ [12.     1.     0.887]
+ [12.     1.     0.889]
+ [11.315  1.     0.422]
+ [12.     1.     0.883]
+ [12.     1.     0.887]]
+ensemble t40,60,90,persistent40,persistent90 [ 16.2527  77.2499 131.4738  16.5    131.5   ]
+ordered subset same [ 16.1723  79.9461 134.2724  32.75   134.5   ]
+order times [209.25 125.75 139.75 143.75 117.25 106.5  121.25 120.   203.5  241.25]
+matched seeds base and refined t40,t90, late enstrophy and orientational order
+[ 15.4632 117.399    6.2717   0.8861]
+[20.4413 68.4712  6.2851  0.8905]
+drive 0.79 mean late enstrophy, top-three, core count, polarity fraction, bond order, ordered runs
+[ 6.7452  0.707  12.      1.      0.9057] 10
+late core stats by seed [[12.     1.     0.896]
+ [12.     1.     0.913]
+ [12.     1.     0.895]
+ [12.     1.     0.912]
+ [12.     1.     0.896]
+ [12.     1.     0.912]
+ [12.     1.     0.912]
+ [12.     1.     0.896]
+ [12.     1.     0.913]
+ [12.     1.     0.912]]
+ensemble t40,60,90,persistent40,persistent90 [ 16.1082  80.336  197.2037  20.25   197.25  ]
+ordered subset same [ 16.1082  80.336  197.2037  20.25   197.25  ]
+order times [254.25 234.   131.5  128.   101.   222.5   97.   193.5  174.5  234.5 ]
+matched seeds base and refined t40,t90, late enstrophy and orientational order
+[ 24.145  222.221    6.7451   0.9043]
+[ 14.8636 192.9858   6.7492   0.9076]
+drive 0.82 mean late enstrophy, top-three, core count, polarity fraction, bond order, ordered runs
+[ 7.0579  0.5988 12.      1.      0.7639] 10
+late core stats by seed [[12.     1.     0.763]
+ [12.     1.     0.759]
+ [12.     1.     0.767]
+ [12.     1.     0.765]
+ [12.     1.     0.772]
+ [12.     1.     0.773]
+ [12.     1.     0.759]
+ [12.     1.     0.756]
+ [12.     1.     0.759]
+ [12.     1.     0.768]]
+ensemble t40,60,90,persistent40,persistent90 [ 18.2946  62.9745 186.7267  18.5    186.75  ]
+ordered subset same [ 18.2946  62.9745 186.7267  18.5    186.75  ]
+order times [285.   144.75 136.25 357.   157.75 126.75 106.5  202.75 101.25 280.  ]
+matched seeds base and refined t40,t90, late enstrophy and orientational order
+[ 21.5505 153.1888   7.054    0.7611]
+[ 13.3528 161.6421   7.0381   0.7618]
+drive 0.85 mean late enstrophy, top-three, core count, polarity fraction, bond order, ordered runs
+[ 6.9366  0.4171 11.183   0.9997  0.4607] 1
+late core stats by seed [[10.125  0.999  0.19 ]
+ [11.075  1.     0.505]
+ [12.     1.     0.62 ]
+ [11.415  1.     0.499]
+ [11.07   0.998  0.395]
+ [11.005  1.     0.482]
+ [11.125  1.     0.458]
+ [11.32   1.     0.473]
+ [11.085  1.     0.448]
+ [11.61   1.     0.535]]
+ensemble t40,60,90,persistent40,persistent90 [ 12.3387  79.4339 256.0952  12.5    271.25  ]
+ordered subset same [  8.8854  74.7909 159.9034  69.5    182.    ]
+order times [nan nan nan nan nan nan nan nan nan nan]
+t40,t60,t90 by drive, log-log slopes, shared-curve RMS, maximum spread [ 16.2527  77.2499 131.4738  16.1082  80.336  197.2037  18.2946  62.9745
+ 186.7267   1.5459  -2.665    4.6549   0.0374   0.1594]
+tau, normalized enstrophy by drive at t=tau*t40
+[[ 0.      0.      0.      0.    ]
+ [ 0.5     0.2144  0.233   0.3403]
+ [ 1.      0.4     0.4     0.4   ]
+ [ 1.5     0.4237  0.4178  0.4594]
+ [ 2.      0.4193  0.4693  0.5212]
+ [ 2.5     0.4772  0.4938  0.5449]
+ [ 3.      0.4889  0.4989  0.5642]
+ [ 3.5     0.5157  0.5228  0.6008]
+ [ 4.      0.5241  0.5697  0.6093]
+ [ 4.5     0.5646  0.5695  0.6786]
+ [ 5.      0.6283  0.6015  0.7043]
+ [ 5.5     0.6681  0.6581  0.7488]
+ [ 6.      0.7174  0.716   0.755 ]
+ [ 6.5     0.7927  0.7325  0.7803]
+ [ 7.      0.8104  0.773   0.7989]
+ [ 7.5     0.8558  0.7725  0.8446]
+ [ 8.      0.8955  0.7781  0.8541]
+ [ 8.5     0.9236  0.7893  0.8751]
+ [ 9.      0.9301  0.8049  0.8712]
+ [ 9.5     0.9404  0.8327  0.89  ]
+ [10.      0.9411  0.8357  0.8894]
+ [10.5     0.9759  0.8548  0.9176]
+ [11.      0.9536  0.8675  0.9291]
+ [11.5     0.9671  0.8756  0.9295]
+ [12.      0.9689  0.8902  0.9591]
+ [12.5     0.9982  0.9086  0.9792]
+ [13.      1.0024  0.9573  0.9675]
+ [13.5     0.9992  0.9623  0.9719]
+ [14.      0.9958  0.9664  0.9753]]
+t90/t40 [ 8.0894 12.2424 10.2067]
+shared clock unscaled RMS 0.03191
+RMS early tau<=1, 1..8, 8..14 [0.0274 0.0354 0.0409]
+medians of individual first and sustained crossings and order times
+[ 16.7904  70.6598 119.886   52.875  125.5    132.75  ]
+[ 15.2225  73.3785 146.1642  62.125  179.25   184.    ]
+[ 15.4303  61.6973 120.6461  22.75   129.625  151.25  ]
+t40 a^-7.6 prediction ratios relative to a=.76
+[1.     0.7451 0.5613]
+bootstrap replicates with last scaled sample outside horizon 2
+paired bootstrap 10%,90% quantiles in same order
+[[ 15.9153  59.9968 115.7289  15.023   52.2986 149.7265  14.7402  45.2898
+  124.736   -1.5394  -8.0003   0.1134   0.0338   0.1653]
+ [ 17.11    87.9462 140.1785  21.0075  89.1366 205.0927  19.2423  82.361
+  215.0535   2.3973   1.9858   6.324    0.0662   0.2905]]
+inertial digitization sigma*t40, log slope [36209.1 21841.5 12777.4  9624.3  6612.7] -7.587
+PASS
