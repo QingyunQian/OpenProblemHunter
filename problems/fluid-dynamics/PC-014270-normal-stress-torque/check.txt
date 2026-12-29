@@ -1,0 +1,4 @@
+Stretching wall trace = 0. Its normal component has no linear term.
+Normal component of the dimensional curl-div of diagonal stress = Derivative(p(x, y, z), x, z) - Derivative(r(x, y, z), x, z)
+Rotation mean per unit fourth power of wavenumber = A**2/32 + 3*B**2/32
+Tangential anisotropy generated at the wall by the upper-convected terms verified.

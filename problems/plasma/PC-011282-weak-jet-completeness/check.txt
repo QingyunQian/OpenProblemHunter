@@ -1,0 +1,49 @@
+Combined SHA256 2ae73c852fcdb86ab213ab6bdde06b963702de4e35c6bae295d37742dd905589
+Total usable hours 507 of 1488, by month 387 120
+Completely sampled hours 50 usable days 56
+Ambient VA 10,50,90 pct km/s [15.888 32.157 68.544]
+Columns VA=25,50,100, rows shear=5,10,20,40,80,120
+D=2 min; projected scatter quartiles 1.133 3.155; quiet/noisy miss 0.3910 0.8619
+[[0.995 0.989 0.960]
+ [0.989 0.961 0.828]
+ [0.961 0.829 0.534]
+ [0.833 0.544 0.226]
+ [0.576 0.244 0.085]
+ [0.421 0.156 0.049]]
+balanced miss 0.6211 [0.5888,0.6517] months 0.5795 0.7551
+ambient-speed miss 0.7345 [0.7116,0.7596] months 0.7407 0.7148
+blank two-sided trigger 0.0079; ideal amplitude miss 0.5390; 2-sigma miss 0.5310
+D=5 min; projected scatter quartiles 1.103 3.158; quiet/noisy miss 0.3491 0.8181
+[[0.995 0.991 0.946]
+ [0.991 0.946 0.762]
+ [0.946 0.764 0.442]
+ [0.770 0.446 0.161]
+ [0.480 0.176 0.054]
+ [0.334 0.105 0.029]]
+balanced miss 0.5743 [0.5407,0.6062] months 0.5323 0.7100
+ambient-speed miss 0.6800 [0.6569,0.7056] months 0.6845 0.6656
+blank two-sided trigger 0.0079; ideal amplitude miss 0.4867; 2-sigma miss 0.4831
+D=15 min; projected scatter quartiles 1.165 3.524; quiet/noisy miss 0.3285 0.8134
+[[0.999 0.988 0.925]
+ [0.988 0.925 0.741]
+ [0.926 0.743 0.429]
+ [0.749 0.438 0.144]
+ [0.471 0.160 0.051]
+ [0.330 0.095 0.026]]
+balanced miss 0.5628 [0.5297,0.5955] months 0.5211 0.6970
+ambient-speed miss 0.6711 [0.6471,0.6971] months 0.6773 0.6509
+blank two-sided trigger 0.0000; ideal amplitude miss 0.4744; 2-sigma miss 0.4761
+D=30 min; projected scatter quartiles 1.268 3.502; quiet/noisy miss 0.3455 0.8018
+[[0.991 0.978 0.945]
+ [0.978 0.945 0.759]
+ [0.945 0.762 0.427]
+ [0.768 0.436 0.139]
+ [0.466 0.162 0.044]
+ [0.329 0.084 0.029]]
+balanced miss 0.5659 [0.5336,0.5980] months 0.5307 0.6791
+ambient-speed miss 0.6747 [0.6487,0.7017] months 0.6863 0.6375
+blank two-sided trigger 0.0079; ideal amplitude miss 0.4809; 2-sigma miss 0.4832
+all durations, angles and speeds 0.5810 [0.5491,0.6123] months 0.5409 0.7103
+complete-hour sensitivity 0.4669
+By angle: [0.9751 0.901  0.7256 0.4712 0.2475 0.1657]
+By speed: [0.7596 0.5778 0.4056]
