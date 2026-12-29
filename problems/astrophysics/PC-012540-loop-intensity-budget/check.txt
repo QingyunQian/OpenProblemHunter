@@ -1,0 +1,13 @@
+n0/1e9=5.00 T0/MK=10.00 eta=0.90 time=176.6411 s n/n0=1.17863
+start times density, conduction, T (s): 738.21 398.63 579.31   max Mach 0.1033
+band 0.7: density +0.370226, T -0.120400, total +0.249826, ratio 0.2352 to 0.4359
+band 3.0: density +0.272400, T -0.631098, total -0.358699, ratio 1.9358 to 2.9172
+n0/1e9=7.00 T0/MK=11.50 eta=0.85 time=166.2155 s n/n0=1.16096
+start times density, conduction, T (s): 771.59 393.51 551.19   max Mach 0.0922
+band 0.7: density +0.335589, T -0.088135, total +0.247454, ratio 0.1792 to 0.3651
+band 3.0: density +0.256557, T -0.558267, total -0.301711, ratio 1.8036 to 2.7470
+n0/1e9=6.00 T0/MK=10.50 eta=0.95 time=188.8067 s n/n0=1.18994
+start times density, conduction, T (s): 742.86 423.43 625.44   max Mach 0.1002
+band 0.7: density +0.397770, T -0.110599, total +0.287172, ratio 0.1947 to 0.3831
+band 3.0: density +0.296784, T -0.614998, total -0.318213, ratio 1.7043 to 2.6605
+Two-band inversion residual <1e-12, budget residual <1e-8

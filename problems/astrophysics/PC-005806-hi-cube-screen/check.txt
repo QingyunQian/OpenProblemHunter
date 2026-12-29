@@ -1,0 +1,19 @@
+Threshold 0.314
+Calibration FA 76 / 264 FR 24 / 312 BER 0.1824
+Held-out FA 81 / 286 FR 28 / 290 BER 0.1899
+inc=35 FA 30 / 101 FR 7 / 91 BER 0.1870
+inc=50 FA 26 / 95 FR 9 / 97 BER 0.1832
+inc=65 FA 25 / 90 FR 12 / 102 BER 0.1977
+az=0 FA 31 / 78 FR 0 / 66 BER 0.1987
+az=45 FA 14 / 54 FR 8 / 90 BER 0.1741
+az=90 FA 0 / 58 FR 20 / 86 BER 0.1163
+az=135 FA 36 / 96 FR 0 / 48 BER 0.1875
+beam=0.15 FA 38 / 139 FR 19 / 149 BER 0.2004
+beam=0.35 FA 43 / 147 FR 9 / 141 BER 0.1782
+snr=15 FA 41 / 142 FR 15 / 146 BER 0.1957
+snr=40 FA 40 / 144 FR 13 / 144 BER 0.1840
+Matched quantitative FA 3 / 20 FR 2 / 28 BER 0.1107
+Matched visual FA 4 / 20 FR 2 / 28 BER 0.1357
+Usable disk resamples 3000
+FA, FR, balanced: 0.0833 0.0179 0.0749
+FA, FR, balanced: 0.5360 0.2476 0.3356

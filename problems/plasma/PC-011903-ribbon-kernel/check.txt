@@ -1,0 +1,15 @@
+Ratio 576.521739, input span 17.480 km, apparent travel 10077.6 km
+Peak 1000 width sigma 4.175697 km FWHM 9.833014 km
+Cadence 0.5, 1.9, 4, 12 s: 947.76 576.522 284.424 94.809
+At 1.9 s, response rms 0.5, 2, 5 s: 558.254 366.838 174.532
+Broad width sigma 20 km, centered 968.883, required offset 21.04162 km, moving fraction 0.576522
+Uniform-core half-maximum length upper bound 20.15520 km
+Uniform-speed exposure trail 1380.0 km
+Peak 10000 width sigma 0.402038 km FWHM 0.946727 km
+Cadence 0.5, 1.9, 4, 12 s: 2190.774 576.522 273.848 91.283
+At 1.9 s, response rms 0.5, 2, 5 s: 576.393 378.761 170.633
+Broad width sigma 20 km, centered 9688.829, required offset 49.01215 km, moving fraction 0.057652
+Uniform-core half-maximum length upper bound 2.01552 km
+Uniform-speed exposure trail 13800.0 km
+Gap peak 10000 triangular half-width 0.420687 km, both steps 5038.8 km
+Gap peak 100000 triangular half-width 0.041690 km, both steps 5038.8 km

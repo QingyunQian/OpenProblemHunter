@@ -1,0 +1,6 @@
+Generators commute. Coupling integral is conserved. Exact symplectic swap.
+Reference failure 1/4 sharpness cases 3 maximal failure cost 3
+Reference failure 1/8 sharpness cases 3 maximal failure cost 7
+Reference failure 1/50 sharpness cases 3 maximal failure cost 49
+Reference failure 1/1000 sharpness cases 3 maximal failure cost 999
+All exact checks passed.
