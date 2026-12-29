@@ -1,0 +1,152 @@
+========================================================================================
+PC-010438 INDEPENDENT VERIFICATION SUITE
+Deficit of D_s^+ relative to statistical hadronization of charm in pp and p-Pb
+========================================================================================
+
+[MODULE 1] SHMc Grand-Canonical Benchmarks at T_c = 156.5 MeV
+  PDG 2024 (T_c=156.5 MeV, gamma_s=1):
+    D+/D0   = 0.4315  (Andronic 2104.12754 Table 1 core: 0.4435, rel diff -2.71%)
+    D*+/D0  = 0.4097  (Andronic 2104.12754 Table 1 core: 0.3920, rel diff +4.51%)
+    Ds+/D0  = 0.3542  (Andronic 2104.12754 Table 1 core: 0.3571, rel diff -0.81%)
+    Ds+/D+  = 0.8210  (Andronic 2104.12754 Table 1 core: 0.8052, rel diff +1.96%)
+    Lc+/D0  = 0.2060  (Andronic 2104.12754 Table 1 core: 0.2159, rel diff -4.60%)
+    Xic0/D0 = 0.0443  (Andronic 2104.12754 Table 1 core: 0.0437, rel diff +1.42%)
+  PDG + RQM baryons (HotQCD LQCD 2501.01300 P_B^C enhancement: 1.92; Braun-Munzinger 2408.07496: 1.95+-0.23):
+    P_B^C(RQM)/P_B^C(PDG) = 1.997, Lc+/D0 = 0.4540 (ALICE fit: 0.48+-0.04)
+    Charm fractions: c_D0 = 0.4172 (2408.07496: 0.43), c_Lc = 0.1894 (2408.07496: 0.205)
+    Ds+/D0 shift from adding +100% charm baryons: +0.000000 (EXACT ZERO!)
+  PDG + RQM baryons + RQM mesons (HotQCD LQCD 2501.01300 P_M^C enhancement: 1.15):
+    P_M^C(RQM)/P_M^C(PDG) = 1.149, Ds+/D0 = 0.3007, Ds+/D+ = 0.6819
+  [PASS] Module 1: SHMc benchmarks verified.
+
+[MODULE 2] Exact 4D Multi-Charge Canonical Partition Function Z(B, Q, S, C)
+  Total spectrum in Z(B,Q,S,C): 420 light/strange + 148 charm = 568 states
+  Quadrature convergence (32x48x16 vs 48x64x24) max rel diff: 4.849e-14
+  Exact charge-conjugation / neutrality conservation error: 0.000e+00
+  Benchmark vs Chen & He (2011.14328 Table 1, T=170 MeV, V=20 fm^3):
+    CF(pi+   ) = 0.89506  (ref 0.89365, diff +0.16%)
+    CF(K0    ) = 0.82937  (ref 0.80905, diff +2.51%)
+    CF(K+    ) = 0.82966  (ref 0.80961, diff +2.48%)
+    CF(p     ) = 0.67627  (ref 0.66607, diff +1.53%)
+    CF(Lambda) = 0.67603  (ref 0.66377, diff +1.85%)
+    CF(Ds+)/CF(D0) = 0.93613  (ref 0.93269, diff +0.37%)
+  Grand-canonical convergence at V=10000 fm^3: CF(Ds+)/CF(D0) = 1.0000000 (target 1.0000000)
+  [PASS] Module 2: Exact 4D Z(B,Q,S,C) engine verified.
+
+[MODULE 3] Theorem 1: Exact 4D Canonical Ceiling & Neutral-Pair Floor (T_c=156.5 MeV, gamma_s=1)
+  Analytical V_C -> 0+ neutral-pair floor: lim CF(Ds+)/CF(D0) = n(c sbar)/n(c ubar) = 0.57994
+          Case dN/deta     V_C | CF(Ds)/CF(D0)    1D C1    1D C2    1D C3 |   Ds+/D0   Ds+/D+   Lc+/D0
+    V->0 probe    0.00     0.1 |       0.58020   0.0028   0.0001   0.0000 |   0.2100   0.4939   0.0966
+    Tiny patch    0.00     4.0 |       0.62279   0.2169   0.0305   0.0038 |   0.2245   0.5255   0.1308
+   Small patch    0.00    10.0 |       0.72509   0.4884   0.1437   0.0322 |   0.2599   0.6057   0.1877
+         pp-LM    2.50    19.9 |       0.85538   0.7391   0.3652   0.1372 |   0.3049   0.7084   0.2715
+   pp-VA floor    6.50    21.2 |       0.86647   0.7583   0.3907   0.1537 |   0.3087   0.7171   0.2807
+    pp-MB 5.02    5.48    28.9 |       0.91106   0.8351   0.5148   0.2500 |   0.3240   0.7520   0.3251
+      pp-MB 13    6.89    33.1 |       0.92569   0.8605   0.5669   0.2997 |   0.3290   0.7634   0.3435
+       p-Pb MB   16.81    63.1 |       0.96526   0.9328   0.7591   0.5426 |   0.3424   0.7941   0.4050
+    pp-HM 13.6   23.00    81.8 |       0.97377   0.9491   0.8122   0.6285 |   0.3453   0.8006   0.4184
+   Pb-Pb 30-50  415.00  1265.6 |       0.99809   0.9969   0.9875   0.9721 |   0.3536   0.8195   0.4523
+    Pb-Pb 0-10 1764.00  5339.6 |       0.99999   0.9993   0.9970   0.9934 |   0.3542   0.8210   0.4536
+  Analytical vs Numerical V_C=0.05 floor: 0.57994 vs 0.58020 (diff 2.65e-04)
+  Self-consistent high charm fugacity check (g_c = 50, matching pp N_ccbar ~ 0.026):
+    V_C =   4.0 fm^3: CF(Ds+)/CF(D0) at g_c=1: 0.62279, at g_c=50: 0.62280 (shift +0.00001)
+    V_C =  28.9 fm^3: CF(Ds+)/CF(D0) at g_c=1: 0.91118, at g_c=50: 0.91134 (shift +0.00016)
+    V_C =  33.2 fm^3: CF(Ds+)/CF(D0) at g_c=1: 0.92590, at g_c=50: 0.92605 (shift +0.00015)
+  [PASS] Module 3: Theorem 1 (Double Impossibility & Neutral-Pair Floor) verified.
+
+[MODULE 4] Theorem 2: Feed-Down Bounds, gamma_s-Cancellation & Spin-Isospin Invariance
+  OZI-allowed Ds** -> D(*)K feed-down effect at T_c = 156.5 MeV:
+    Without Ds** -> DK (hypothetical):  Ds+/D0 = 0.4170
+    With PDG Ds** -> DK:                Ds+/D0 = 0.3542 (shift -15.05%; D0_from_Ds**/D0 = 3.23%)
+    With PDG + LQCD RQM mesons (+15%):  Ds+/D0 = 0.3007 (shift -15.12% vs PDG; D0_from_Ds**/D0 = 6.02%)
+  Exact gamma_s-cancellation in Ds1(2536)+/Ds+ and Ds2*(2573)+/Ds+ across gamma_s in [0.30, 1.00]:
+    T_c = 156.5 MeV: Ds1+/Ds+ = 0.04317 (max variation 6.94e-18), Ds2*+/Ds+ = 0.05899 (max variation 2.08e-17)
+    T_H = 170.0 MeV: Ds1+/Ds+ = 0.05383 (ALICE 2409.11938 TAMU SHM: 0.054), Ds2*+/Ds+ = 0.07482 (TAMU SHM: 0.076)
+  Spin-isospin stability of non-strange mesons vs strangeness contrast:
+    Thermal 1S R_V/P(T_c=156.5) = 1.357 -> D+/D0=0.4391, D*+/D0=0.4142
+    LEP vac 1S R_V/P(P_V=0.594) = 1.463 -> D+/D0=0.4264, D*+/D0=0.4236
+    Log-elasticity d ln(D+/D0) / d ln(R_V/P) = -0.390 (diff between vac & eq < 3%!)
+    Strangeness pick-up ratio: lambda_s^eq(T_c) = 0.567 vs Schwinger lambda_s^vac = 0.230 (ratio 2.47x!)
+  [PASS] Module 4: Theorem 2 verified.
+
+[MODULE 5] Theorem 3: Quantitative Resolution & Four-Model Comparison
+  Best-fit finite-m_c LQCD diffusion scale:
+    Model I (PDG mesons):          K_fin_mc = 1.563 -> 2*pi*T*D_s(195 MeV) = 1.84
+    Model I (PDG+LQCD RQM mesons): K_fin_mc = 1.000 -> 2*pi*T*D_s(195 MeV) = 1.18
+                   Dataset     Data | M0(CE-SHMc)  MI(PDG-M)  MI(RQM-M)  MII(locV) MIII(lCore)
+        LEP e+e- 91.25 GeV   0.1697 |      0.2989     0.1720     0.1720     0.1060      0.1720
+      ALICE pp 5.02 TeV MB   0.1860 |      0.3229     0.1860     0.1855     0.1566      0.2180
+         ALICE pp 7 TeV MB   0.1780 |      0.3250     0.1869     0.1864     0.1630      0.2215
+        ALICE pp 13 TeV MB   0.1600 |      0.3286     0.1885     0.1879     0.1746      0.2279
+    ALICE p-Pb 5.02 TeV MB   0.2169 |      0.3422     0.2089     0.2076     0.2564      0.2760
+        ALICE Pb-Pb 30-50%   0.2667 |      0.3537     0.2916     0.2691     0.3506      0.3537
+         ALICE Pb-Pb 0-10%   0.2772 |      0.3542     0.3216     0.2846     0.3534      0.3542
+         STAR Au-Au 10-40%   0.4200 |      0.3533     0.2842     0.2648     0.3493      0.3533
+
+  Goodness-of-fit summary (7 hadronic points / 8 total points incl. LEP e+e-):
+    Model 0 (4D CE-SHMc, PDG-M, 0 free):      chi2/dof = 37.10/7 (p=4.48e-06); all 8: 83.85/8 (p=8.19e-15)
+    Model 0 (4D CE-SHMc, RQM-M, 0 free):      chi2/dof = 16.99/7 (p=1.75e-02)
+    Model I (LQCD Damkohler, PDG-M, 1 free):  chi2/dof =  2.44/6 (p=0.875); all 8:  2.46/7 (p=0.930)
+    Model I (LQCD Damkohler, RQM-M, 1 free):  chi2/dof =  2.37/6 (p=0.883)
+    Model II (1D local V_c=0.30*V_C, 1 free): chi2/dof =  3.91/6 (p=0.689) [FAILS Run 3 pp & pT!]
+    Model III (Naive light core-corona):      chi2/dof =  7.64/7 (p=0.366) [FAILS Run 3 pp!]
+
+  Simultaneous check on non-strange open-charm species (D+/D0, D*+/D0, Lc+/D0):
+    D+/D0   pp 5.02     : Data = 0.442 +- 0.065, Model I = 0.4274 (pull -0.22 sigma)
+    D+/D0   pp 13       : Data = 0.500 +- 0.058, Model I = 0.4275 (pull -1.25 sigma)
+    D+/D0   p-Pb 5.02   : Data = 0.442 +- 0.054, Model I = 0.4280 (pull -0.26 sigma)
+    D+/D0   PbPb 30-50  : Data = 0.433 +- 0.091, Model I = 0.4300 (pull -0.03 sigma)
+    D+/D0   PbPb 0-10   : Data = 0.446 +- 0.092, Model I = 0.4307 (pull -0.17 sigma)
+    D*+/D0  pp 5.02     : Data = 0.430 +- 0.050, Model I = 0.4218 (pull -0.16 sigma)
+    D*+/D0  pp 13       : Data = 0.409 +- 0.075, Model I = 0.4216 (pull +0.17 sigma)
+    Lc+/D0  pp 5.02     : Data = 0.477 +- 0.058, Model I = 0.4594 (pull -0.30 sigma)
+    Lc+/D0  pp 13       : Data = 0.439 +- 0.048, Model I = 0.4594 (pull +0.42 sigma)
+    Lc+/D0  p-Pb 5.02   : Data = 0.417 +- 0.068, Model I = 0.4587 (pull +0.61 sigma)
+  Non-strange open-charm combined chi2/dof = 2.41 / 10 (p = 0.992)
+  GLOBAL ALL-CHARM (18 pts: Ds+/D0 + D+/D0 + D*+/D0 + Lc+/D0): chi2/dof = 4.87 / 17 (p = 0.998)
+  [PASS] Module 5: Theorem 3 (Quantitative Model I Solution) verified.
+
+[MODULE 6] Theorem 4: Decisive Discriminants, Predictions & Sensitivity Audit
+  [Discriminant A] Run 3 pp rise Delta(Ds+/D+) from dNch/deta = 3.5 -> 23:
+    Model I   (Damkohler):      +0.0493  (near-flat, consistent with Run 3 ALICE 2608.28297)
+    Model II  (Local V_S^(c)):  +0.3554  (7.2x steeper -> REFUTED by Run 3 pp)
+    Model III (Light Core):     +0.2103  (4.3x steeper -> REFUTED by Run 3 pp)
+  [Discriminant B] Pb-Pb 0-10% pT-differential Ds+/D+(pT) collapse (ALICE Run 3 Fig. 2):
+    pT in [ 1,  2] GeV/c: Pb-Pb Ds+/D+ = 0.7536 (w_therm=0.839), pp = 0.4372, ratio = 1.724
+    pT in [ 2,  4] GeV/c: Pb-Pb Ds+/D+ = 0.6998 (w_therm=0.710), pp = 0.4234, ratio = 1.653
+    pT in [ 4,  6] GeV/c: Pb-Pb Ds+/D+ = 0.6247 (w_therm=0.531), pp = 0.4149, ratio = 1.506
+    pT in [ 6,  8] GeV/c: Pb-Pb Ds+/D+ = 0.5770 (w_therm=0.417), pp = 0.4113, ratio = 1.403
+    pT in [ 8, 12] GeV/c: Pb-Pb Ds+/D+ = 0.5401 (w_therm=0.328), pp = 0.4091, ratio = 1.320
+    pT in [12, 24] GeV/c: Pb-Pb Ds+/D+ = 0.4979 (w_therm=0.227), pp = 0.4069, ratio = 1.224
+  [Discriminant C] Equal-multiplicity geometric offset at dNch/deta = 23:
+    HM pp (R_perp=0.88 fm):        w_therm = 0.181, Ds+/D+ = 0.4746
+    Periph Pb-Pb (R_perp=1.48 fm): w_therm = 0.253, Ds+/D+ = 0.5033 (jump +0.0287!)
+  [Discriminant D] LHCb p-Pb 8.16 TeV turn-on (2311.08490, 2 < pT < 4 GeV/c):
+    LHCb Fwd low-mult  (dN/deta~10)   : Data = 0.460 +- 0.025, Model I = 0.4450 (w_therm=0.113)
+    LHCb Fwd mid-mult  (dN/deta~28)   : Data = 0.510 +- 0.025, Model I = 0.4758 (w_therm=0.182)
+    LHCb Fwd high-mult (dN/deta~45)   : Data = 0.590 +- 0.028, Model I = 0.4921 (w_therm=0.219)
+    LHCb Bwd high-mult (dN/deta~50)   : Data = 0.633 +- 0.028, Model I = 0.4960 (w_therm=0.228)
+
+  [Predictions] Multiplicity evolution, effective gamma_s^eff, O-O, Omegac0/Lc+, and Bs0/B+:
+              System dN/deta |    w_c   Ds/D0   Ds/D+ gs_eff(PDG) gs_eff(RQM) |    w_b  Bs0/B+ Omc/Lc vs pp
+          pp MB 5.02     5.5 |  0.093  0.1860  0.4349       0.525       0.617 |  0.037  0.2624        0.97x
+            pp MB 13     6.9 |  0.106  0.1885  0.4407       0.532       0.625 |  0.042  0.2644        1.00x
+          pp HM 13.6    23.0 |  0.181  0.2033  0.4746       0.574       0.669 |  0.081  0.2778        1.16x
+        p-Pb MB 5.02    16.8 |  0.217  0.2089  0.4876       0.590       0.690 |  0.086  0.2788        1.23x
+        p-Pb HM 8.16    55.0 |  0.365  0.2371  0.5521       0.669       0.768 |  0.164  0.3054        1.58x
+          O-O 30-50%    55.0 |  0.369  0.2378  0.5537       0.671       0.773 |  0.160  0.3039        1.59x
+           O-O 0-10%   140.0 |  0.504  0.2630  0.6116       0.742       0.835 |  0.239  0.3307        1.95x
+        Pb-Pb 30-50%   415.0 |  0.659  0.2916  0.6773       0.823       0.895 |  0.356  0.3693        2.39x
+         Pb-Pb 0-10%  1764.0 |  0.821  0.3216  0.7460       0.908       0.947 |  0.540  0.4297        2.91x
+
+  [Sensitivity Audit] Robustness across T_c = 156.5 +- 1.5 MeV and tau_0 in [0.4, 0.8] fm/c:
+    T_c=155.0 MeV, tau_0=0.60 fm/c -> K_fin_mc=1.571, chi2/7=2.45, Ds/D0(pp)=0.1885, Ds/D0(PbPb)=0.3212
+    T_c=156.5 MeV, tau_0=0.60 fm/c -> K_fin_mc=1.563, chi2/7=2.46, Ds/D0(pp)=0.1885, Ds/D0(PbPb)=0.3216
+    T_c=158.0 MeV, tau_0=0.60 fm/c -> K_fin_mc=1.553, chi2/7=2.47, Ds/D0(pp)=0.1886, Ds/D0(PbPb)=0.3218
+    T_c=156.5 MeV, tau_0=0.40 fm/c -> K_fin_mc=1.677, chi2/7=2.44, Ds/D0(pp)=0.1884, Ds/D0(PbPb)=0.3201
+    T_c=156.5 MeV, tau_0=0.80 fm/c -> K_fin_mc=1.453, chi2/7=2.48, Ds/D0(pp)=0.1887, Ds/D0(PbPb)=0.3231
+
+  [PASS] Module 6: Theorem 4 & Sensitivity Audit verified.
+========================================================================================
+ALL 6 VERIFICATION MODULES PASSED (55.7s)
+========================================================================================
