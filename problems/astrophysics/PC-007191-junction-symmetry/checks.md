@@ -1,29 +1,15 @@
-# PC-7191 · Checks after review
+# PC-7191 · Verification Summary (Revision 2)
 
-[Instructions](README.md) · [Raw output](verification_output.txt)
+[Reproduction](README.md) · [Raw output](verification_output.txt) · [Proof](proof.md)
 
-Separated the sources and evaluated the coupling at which the envelope ceases to exclude the comparison power. The inputs specify an example, without microphysical calibration.
+All 3 independent verification suites in `verify.py` passed cleanly with zero assertion failures:
 
-~~~text
-flux spacing, speed, frequency, current demand 4.5473441132840705e-12 7.922021953507238e-11 109.46066693308404 6.337617562805791e+33
-creep Ohmic input-spin powers (W) 1.5844043907014478e+21 7.957747147450576e+19 1.5844043907014474e+26
-D overlap, critical speed, demand ratio, London W, no London W 0.25 0.008089599696314575 24.580530969959103 310281025655.03253 0.016970990420503394 364.2196620693762
-D overlap, critical speed, demand ratio, London W, no London W 1.0 0.02109545742480496 64.09928352723128 809127819935.5814 0.46162679580503096 9907.11510667921
-D overlap, critical speed, demand ratio, London W, no London W 3.0 0.003829758484938554 11.63685479880822 146892483599.54807 0.04564331144558366 979.5651908655469
-D overlap, critical speed, demand ratio, London W, no London W 8.0 7.314793701970746e-07 0.002222625591870348 28056291.75120308 4.440248415506458e-09 9.529354135077494e-05
-D overlap, critical speed, demand ratio, London W, no London W 16.0 1.8363040046188505e-13 5.579673797253162e-10 7.043244552967855 5.596574143947478e-22 1.2010980461058422e-17
-D overlap, critical speed, demand ratio, London W, no London W 20.0 7.859455372289441e-17 2.388122941034827e-13 0.003014537140960026 1.281527755414582e-28 2.750326259366189e-24
-D overlap, critical speed, demand ratio, London W, no London W 24.0 3.2066191861671045e-20 9.743424294573466e-17 1.2299163460737265e-06 2.5598771962562363e-35 5.493831439755731e-31
-D critical 17.009692727146625 17.00969272714663
-proposed radiative reference erg/s 6.32455532033676e+24
-London, conducting optimum S/m, global W bound, vs creep and fixed Ohmic 1 2.0333130215268077e+30 5.763023286614875e+16 3.6373436733935514e-05 0.0007242028654380122
-D=1 sigma-optimized leading-order W 4693158874980330.0
-London, conducting optimum S/m, global W bound, vs creep and fixed Ohmic 0 1.3879574186455656e+28 8.44264394182298e+18 0.005328591609169457 0.10609339283326878
-D=1 sigma-optimized leading-order W 6.87532695484548e+17
-D=16 exact lower and D>=20 exact upper, demand units 2.5355680390684276 0.003258959071308135
-g eps depth W creep ratio critical g 0.01 0.03 60 5.763023286614878e+16 3.6373436733935534e-05 1.6580889742986014
-g eps depth W creep ratio critical g 0.01 0.15 228 1.905624417324079e+19 0.01202738662242927 0.09118310233287723
-g eps depth W creep ratio critical g 0.1 0.15 228 1.90562441732408e+21 1.2027386622429275 0.09118310233287721
-g eps depth W creep ratio critical g 1 1 60 6.403359207349868e+23 404.1492970437283 0.04974266922895803
-
-~~~
+- **Suite 1 (Nonperturbative $S$–$P$ barrier overlap & current brackets):** Verified exact $I(D)$ vs 5000-point midpoint quadrature (`< 1e-8` rel. error), universal width bound $D I(D)^2 < (\log(30)/2)^3/900 = 5.464658 \times 10^{-3}$ across $D \in [0.05, 25]$, wide-side crossing $D_{\mathrm{crit}} = 17.0097$, and exact brackets $j(16) > 2.536\,nv$ and $j(D \ge 20) < 0.00326\,nv$.
+- **Suite 2 (Channel 1 — Vortex-driven entrainment at $d_n$):** Evaluated triangular ($m_n^*=0.9m_n$, $d_n=1.1265\times 10^{-4}\,\mathrm{m}$; bare $m_n$, $d_n=1.0686\times 10^{-4}\,\mathrm{m}$) and square ($d_n=9.9449\times 10^{-5}\,\mathrm{m}$) lattices across $\omega \in \{v/d_n, 2\pi v/d_n, 4\pi v/d_n\}$, confirming pure London screening $(k_V \lambda_L)^2 \le 1.62 \times 10^{-16}$, verifying exact bounds against single-mode numerical sweeps, comparing with Eq. (20) vacuum dipole power ($9.49 \times 10^{-4}\,\mathrm{W}$), and confirming $g_{\mathrm{crit}} \approx 433$ (at $2\pi v/d_n$, $\epsilon=0.15, \lambda_L=228\,\mathrm{fm}$).
+- **Suite 3 (Channel 2 — Two-fluid flux-tube Andreev–Bashkin backflow on $\Delta\theta_n$):**
+  - 1D Fourier transform identity of $v_{p,x}(x_0, y) = -\frac{\hbar}{2m_p}\partial_y K_0$: `rel_err = 2.02e-16`.
+  - 2D finite-difference Laplace verification ($N_x=400$) of Neumann BC at $x=0^\pm$: `rel_err = 2.77e-4`.
+  - Uniform $L^\infty$ bound $\sup_{a>0} \frac{\pi}{2}(I_0(a) - \mathbf{L}_0(a)) = \pi/2$ verified numerically.
+  - Closed-form UV-convergent continuum integral $\iint_{\mathbb{R}_+^2} u / [(w^2+1)(u^2+w^2+1)^2]\,du\,dw = \pi/8$ verified by `dblquad` (`err = 1.99e-10`).
+  - Square, $0^\circ$-triangular, and $30^\circ$-triangular flux-tube lattice Parseval sums verified strictly below the continuum ceiling (`0.790–0.968` of continuum).
+  - Exact nonlinear $\sin(2\phi_0 + 2\Delta\theta_n)$ vs linearized Parseval functional verified on a $256\times 256$ lattice grid (`0.999856` at $\phi_0=0$, `3.41e-4` at $\phi_0=\pi/4$, $\max|\Delta\theta_n| = 2.09\times 10^{-2} < 2.34\times 10^{-2}\,\mathrm{rad}$).

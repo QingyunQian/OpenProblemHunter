@@ -1,20 +1,85 @@
-flux spacing, speed, frequency, current demand 4.5473441132840705e-12 7.922021953507238e-11 109.46066693308404 6.337617562805791e+33
-creep Ohmic input-spin powers (W) 1.5844043907014478e+21 7.957747147450576e+19 1.5844043907014474e+26
-D overlap, critical speed, demand ratio, London W, no London W 0.25 0.008089599696314575 24.580530969959103 310281025655.03253 0.016970990420503394 364.2196620693762
-D overlap, critical speed, demand ratio, London W, no London W 1.0 0.02109545742480496 64.09928352723128 809127819935.5814 0.46162679580503096 9907.11510667921
-D overlap, critical speed, demand ratio, London W, no London W 3.0 0.003829758484938554 11.63685479880822 146892483599.54807 0.04564331144558366 979.5651908655469
-D overlap, critical speed, demand ratio, London W, no London W 8.0 7.314793701970746e-07 0.002222625591870348 28056291.75120308 4.440248415506458e-09 9.529354135077494e-05
-D overlap, critical speed, demand ratio, London W, no London W 16.0 1.8363040046188505e-13 5.579673797253162e-10 7.043244552967855 5.596574143947478e-22 1.2010980461058422e-17
-D overlap, critical speed, demand ratio, London W, no London W 20.0 7.859455372289441e-17 2.388122941034827e-13 0.003014537140960026 1.281527755414582e-28 2.750326259366189e-24
-D overlap, critical speed, demand ratio, London W, no London W 24.0 3.2066191861671045e-20 9.743424294573466e-17 1.2299163460737265e-06 2.5598771962562363e-35 5.493831439755731e-31
-D critical 17.009692727146625 17.00969272714663
-proposed radiative reference erg/s 6.32455532033676e+24
-London, conducting optimum S/m, global W bound, vs creep and fixed Ohmic 1 2.0333130215268077e+30 5.763023286614875e+16 3.6373436733935514e-05 0.0007242028654380122
-D=1 sigma-optimized leading-order W 4693158874980330.0
-London, conducting optimum S/m, global W bound, vs creep and fixed Ohmic 0 1.3879574186455656e+28 8.44264394182298e+18 0.005328591609169457 0.10609339283326878
-D=1 sigma-optimized leading-order W 6.87532695484548e+17
-D=16 exact lower and D>=20 exact upper, demand units 2.5355680390684276 0.003258959071308135
-g eps depth W creep ratio critical g 0.01 0.03 60 5.763023286614878e+16 3.6373436733935534e-05 1.6580889742986014
-g eps depth W creep ratio critical g 0.01 0.15 228 1.905624417324079e+19 0.01202738662242927 0.09118310233287723
-g eps depth W creep ratio critical g 0.1 0.15 228 1.90562441732408e+21 1.2027386622429275 0.09118310233287721
-g eps depth W creep ratio critical g 1 1 60 6.403359207349868e+23 404.1492970437283 0.04974266922895803
+==============================================================================
+SUITE 1: NONPERTURBATIVE S-P BARRIER OVERLAP & CURRENT BRACKETS
+==============================================================================
+v = 7.922022e-11 m/s, Jref = n*v = 6.337618e+33 m^-2 s^-1
+Comparison powers: creep = 1.584404e+21 W, fixed Ohmic = 7.957747e+19 W, spin-down = 1.584404e+26 W
+  D= 0.25: I(D)=8.089600e-03, jc/n=2.458053e+01 m/s, jc/Jref=3.102810e+11
+  D= 1.00: I(D)=2.109546e-02, jc/n=6.409928e+01 m/s, jc/Jref=8.091278e+11
+  D= 3.00: I(D)=3.829758e-03, jc/n=1.163685e+01 m/s, jc/Jref=1.468925e+11
+  D= 8.00: I(D)=7.314794e-07, jc/n=2.222626e-03 m/s, jc/Jref=2.805629e+07
+  D=16.00: I(D)=1.836304e-13, jc/n=5.579674e-10 m/s, jc/Jref=7.043245e+00
+  D=20.00: I(D)=7.859455e-17, jc/n=2.388123e-13 m/s, jc/Jref=3.014537e-03
+  D=24.00: I(D)=3.206619e-20, jc/n=9.743424e-17 m/s, jc/Jref=1.229916e-06
+  Wide-side crossing D_crit (g=0.01) = 17.0096927271
+  Exact brackets: D=16 lower=2.535568*nv, D>=20 upper=0.003259*nv
+  Universal width bound D*I(D)^2 < 5.4646583086e-03 verified for D in [0.05, 25.0]
+
+==============================================================================
+SUITE 2: CHANNEL 1 — VORTEX-DRIVEN ENTRAINMENT CURRENT (SPACING d_n)
+==============================================================================
+d_n (triangular, m_n*=0.9 m_n, Eq. B8) = 1.126454e-04 m
+d_n (triangular, bare m_n)             = 1.068648e-04 m
+d_n (square, bare m_n)                 = 9.944891e-05 m
+arXiv:2407.13686 Eq. (20) vacuum dipole (neutron vortex channel) = 9.486833e-04 W
+arXiv:2407.13686 Eq. (24) vacuum dipole (proton flux-tube channel, NOT bounded here) = 6.324555e+17 W
+
+--- Lattice: tri m*=0.9m_n (d_n = 1.126454e-04 m) ---
+    v/d_n=7.0327e-07, 2*pi*v/d_n=4.4188e-06, 4*pi*v/d_n=8.8376e-06 rad/s
+    g=0.01, eps=0.03, lam= 60fm | P(v/dn)=3.7281e+08 W | P(2pi*v/dn)=2.3424e+09 W (creep ratio 1.48e-12, g_crit=8224.3) | P(4pi*v/dn)=4.6849e+09 W (g_crit=5815.4)
+    g=0.01, eps=0.15, lam=228fm | P(v/dn)=1.3459e+11 W | P(2pi*v/dn)=8.4562e+11 W (creep ratio 5.34e-10, g_crit=432.9) | P(4pi*v/dn)=1.6912e+12 W (g_crit=306.1)
+    g=0.10, eps=0.15, lam=228fm | P(v/dn)=1.3459e+13 W | P(2pi*v/dn)=8.4562e+13 W (creep ratio 5.34e-08, g_crit=432.9) | P(4pi*v/dn)=1.6912e+14 W (g_crit=306.1)
+    g=1.00, eps=0.15, lam=228fm | P(v/dn)=1.3459e+15 W | P(2pi*v/dn)=8.4562e+15 W (creep ratio 5.34e-06, g_crit=432.9) | P(4pi*v/dn)=1.6912e+16 W (g_crit=306.1)
+    g=1.00, eps=1.00, lam= 60fm | P(v/dn)=4.1424e+15 W | P(2pi*v/dn)=2.6027e+16 W (creep ratio 1.64e-05, g_crit=246.7) | P(4pi*v/dn)=5.2054e+16 W (g_crit=174.5)
+    g=1.00, eps=1.00, lam=228fm | P(v/dn)=5.9816e+16 W | P(2pi*v/dn)=3.7583e+17 W (creep ratio 2.37e-04, g_crit=64.9) | P(4pi*v/dn)=7.5166e+17 W (g_crit=45.9)
+
+--- Lattice: tri bare m_n (d_n = 1.068648e-04 m) ---
+    v/d_n=7.4131e-07, 2*pi*v/d_n=4.6578e-06, 4*pi*v/d_n=9.3156e-06 rad/s
+    g=0.01, eps=0.03, lam= 60fm | P(v/dn)=3.9298e+08 W | P(2pi*v/dn)=2.4692e+09 W (creep ratio 1.56e-12, g_crit=8010.5) | P(4pi*v/dn)=4.9383e+09 W (g_crit=5664.3)
+    g=0.01, eps=0.15, lam=228fm | P(v/dn)=1.4187e+11 W | P(2pi*v/dn)=8.9136e+11 W (creep ratio 5.63e-10, g_crit=421.6) | P(4pi*v/dn)=1.7827e+12 W (g_crit=298.1)
+    g=0.10, eps=0.15, lam=228fm | P(v/dn)=1.4187e+13 W | P(2pi*v/dn)=8.9136e+13 W (creep ratio 5.63e-08, g_crit=421.6) | P(4pi*v/dn)=1.7827e+14 W (g_crit=298.1)
+    g=1.00, eps=0.15, lam=228fm | P(v/dn)=1.4187e+15 W | P(2pi*v/dn)=8.9136e+15 W (creep ratio 5.63e-06, g_crit=421.6) | P(4pi*v/dn)=1.7827e+16 W (g_crit=298.1)
+    g=1.00, eps=1.00, lam= 60fm | P(v/dn)=4.3664e+15 W | P(2pi*v/dn)=2.7435e+16 W (creep ratio 1.73e-05, g_crit=240.3) | P(4pi*v/dn)=5.4870e+16 W (g_crit=169.9)
+    g=1.00, eps=1.00, lam=228fm | P(v/dn)=6.3051e+16 W | P(2pi*v/dn)=3.9616e+17 W (creep ratio 2.50e-04, g_crit=63.2) | P(4pi*v/dn)=7.9232e+17 W (g_crit=44.7)
+
+--- Lattice: sq bare m_n (d_n = 9.944891e-05 m) ---
+    v/d_n=7.9659e-07, 2*pi*v/d_n=5.0051e-06, 4*pi*v/d_n=1.0010e-05 rad/s
+    g=0.01, eps=0.03, lam= 60fm | P(v/dn)=4.2228e+08 W | P(2pi*v/dn)=2.6533e+09 W (creep ratio 1.67e-12, g_crit=7727.5) | P(4pi*v/dn)=5.3066e+09 W (g_crit=5464.2)
+    g=0.01, eps=0.15, lam=228fm | P(v/dn)=1.5244e+11 W | P(2pi*v/dn)=9.5783e+11 W (creep ratio 6.05e-10, g_crit=406.7) | P(4pi*v/dn)=1.9157e+12 W (g_crit=287.6)
+    g=0.10, eps=0.15, lam=228fm | P(v/dn)=1.5244e+13 W | P(2pi*v/dn)=9.5783e+13 W (creep ratio 6.05e-08, g_crit=406.7) | P(4pi*v/dn)=1.9157e+14 W (g_crit=287.6)
+    g=1.00, eps=0.15, lam=228fm | P(v/dn)=1.5244e+15 W | P(2pi*v/dn)=9.5783e+15 W (creep ratio 6.05e-06, g_crit=406.7) | P(4pi*v/dn)=1.9157e+16 W (g_crit=287.6)
+    g=1.00, eps=1.00, lam= 60fm | P(v/dn)=4.6920e+15 W | P(2pi*v/dn)=2.9481e+16 W (creep ratio 1.86e-05, g_crit=231.8) | P(4pi*v/dn)=5.8962e+16 W (g_crit=163.9)
+    g=1.00, eps=1.00, lam=228fm | P(v/dn)=6.7753e+16 W | P(2pi*v/dn)=4.2570e+17 W (creep ratio 2.69e-04, g_crit=61.0) | P(4pi*v/dn)=8.5141e+17 W (g_crit=43.1)
+
+  D=1, sigma=1e14 S/m (tri m*=0.9m_n, 2pi*v/dn): London=7.6266e-16 W, no-London=6.0794e+18 W
+  No-London global envelope (g=0.01, eps=0.03, 2pi*v/dn): 2.0914e+26 W
+  Screening check: (k_V * lam_228)^2 = 1.617e-16 (pure London limit K = lam^-2 to 16 digits!)
+
+==============================================================================
+SUITE 3: CHANNEL 2 — EXACT TWO-FLUID FLUX-TUBE ENTRAINMENT BACKFLOW ON Delta theta_n
+==============================================================================
+3A. 1D FT identity check: num=1.0966527435, exact=1.0966527435, rel_err=2.02e-16
+3B. 2D FD Laplace check (mode m=3, k=0.9425): FD=-0.000000-0.114976j, analytic=0.000000-0.115008j, rel_err=2.77e-04
+3C. Uniform L^inf bound: sup_{y,x0} |Delta theta_n^(ft)| <= pi*(mn/mp)*|alpha_n| (sup_a (pi/2)(I0-L0) = pi/2 = 1.570796)
+3D. Exact all-harmonics continuum integral check: dblquad=0.3926990815, pi/8=0.3926990817, err=1.99e-10
+    n_phi = 4.835978e+22 m^-2, d_phi(sq) = 4.547344e-12 m, a_tri = 4.886439e-12 m
+
+3E. Lattice Parseval sums (square, triangular 0deg, triangular 30deg) vs continuum:
+  lam= 60fm: S_sq/S_cont=0.94419, S_tri0/S_cont=0.96841, S_tri30/S_cont=0.94874
+  lam=228fm: S_sq/S_cont=0.79006, S_tri0/S_cont=0.88793, S_tri30/S_cont=0.81326
+
+3F. Nonlinear sine vs linearized Parseval check (lam=228fm, xp=0.05, |kap|=0.15):
+    max |Delta theta_n| = 2.09094e-02 rad (L^inf bound = 2.34188e-02 rad)
+    pf_sin(phi0=0)/pf_lin = 0.999856, pf_sin(phi0=pi/4)/pf_lin = 3.412791e-04
+
+3G. Channel 2 Sensitivity Table (all-harmonics continuum ceiling & exact square-lattice sum):
+  g=0.01, eps=0.03, lam= 60fm, xp=0.01, |kap|=0.03 | A11=2.59e-06 | P_11=1.549e+06 W | P_all(sq)=5.216e+08 W | P_all(cont)=5.524e+08 W (creep 3.49e-13)
+  g=0.01, eps=0.03, lam= 60fm, xp=0.01, |kap|=0.15 | A11=1.29e-05 | P_11=3.864e+07 W | P_all(sq)=1.301e+10 W | P_all(cont)=1.378e+10 W (creep 8.70e-12)
+  g=0.01, eps=0.15, lam=228fm, xp=0.01, |kap|=0.15 | A11=1.58e-04 | P_11=1.906e+12 W | P_all(sq)=1.493e+13 W | P_all(cont)=1.890e+13 W (creep 1.19e-08)
+  g=0.10, eps=0.15, lam=228fm, xp=0.01, |kap|=0.15 | A11=1.58e-04 | P_11=1.906e+14 W | P_all(sq)=1.493e+15 W | P_all(cont)=1.890e+15 W (creep 1.19e-06)
+  g=1.00, eps=0.15, lam=228fm, xp=0.01, |kap|=0.15 | A11=1.58e-04 | P_11=1.906e+16 W | P_all(sq)=1.493e+17 W | P_all(cont)=1.890e+17 W (creep 1.19e-04)
+  g=0.01, eps=0.15, lam=228fm, xp=0.05, |kap|=0.15 | A11=7.86e-04 | P_11=4.709e+13 W | P_all(sq)=3.689e+14 W | P_all(cont)=4.669e+14 W (creep 2.95e-07)
+  g=1.00, eps=0.15, lam=228fm, xp=0.05, |kap|=0.15 | A11=7.86e-04 | P_11=4.709e+17 W | P_all(sq)=3.689e+18 W | P_all(cont)=4.669e+18 W (creep 2.95e-03)
+  g=1.00, eps=1.00, lam= 60fm, xp=0.01, |kap|=0.15 | A11=1.29e-05 | P_11=4.293e+14 W | P_all(sq)=1.445e+17 W | P_all(cont)=1.531e+17 W (creep 9.66e-05)
+  g=1.00, eps=1.00, lam=228fm, xp=0.01, |kap|=0.15 | A11=1.58e-04 | P_11=8.472e+17 W | P_all(sq)=6.637e+18 W | P_all(cont)=8.400e+18 W (creep 5.30e-03)
+
+ALL PC-7191 VERIFICATION SUITES PASSED!
