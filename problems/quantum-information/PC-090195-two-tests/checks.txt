@@ -1,0 +1,6 @@
+All monic binary polynomials by degree: {2: 4, 4: 16, 6: 64, 8: 256}
+Matched supports, initially singular Grams: 274 124
+Two-test lemma (disjoint, split) -> (triples, failures): {(True, True): (9282, 0), (True, False): (4732, 1798), (False, True): (3562, 0)}
+Failures without spectral separation, A1=A2 from [1], H3 invertible 3x3: 54
+Single-Pauli syndromes compared for weights 1 and 2: 13800
+Integrated example N, K, witness weight: 4736 256 18

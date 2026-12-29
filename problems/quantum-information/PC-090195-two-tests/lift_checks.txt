@@ -1,0 +1,4 @@
+Walsh lift, Gram ranks, adjacency orders: 16 32 48 96
+Supports of 1 to 3 symbols with polynomial recovery, by rounds: {1: 18184, 2: 288}
+Binary check rows as bit masks and bit counts: [([7], 3), ([9, 14], 4), ((1, 6, 11), 4)]
+N, K, classical distances, exact pure distances: 86 4 [2, 2, 3] [6, 6, 4]
