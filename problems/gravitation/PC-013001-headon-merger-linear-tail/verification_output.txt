@@ -1,0 +1,120 @@
+PC-013001 Independent Verification Suite
+Why linear perturbation theory approximates the tails of comparable-mass head-on mergers
+
+==============================================================================
+SUITE 1: Symbolic MPM == Zerilli Equivalence, Exact Source & l=2 Factorization
+==============================================================================
+  Exact static horizon-regular l=2 Zerilli mode: u_Z0(r) = 2*r*(r**3 + 3*r**2 - 6)/(2*r + 3)
+  Exact Nagar-Rezzolla radial source projection: K_exact(r)/(4 pi Y_20) = 2*(r - 2)*(12*r**5 + 38*r**4 - 99*r**2 - 66*r + 54)/(3*r*(2*r + 3)**3)
+  Exact _{-2}Y_20 projection c_mode = 4*sqrt(30)*sqrt(pi)/15
+  MPM tail coeff    = -16*sqrt(30)*sqrt(pi)/5 = -31.066015
+  Zerilli tail coeff= -16*sqrt(30)*sqrt(pi)/5 = -31.066015
+  Exact ratio MPM / Zerilli = 1
+  News tail coeff   = 64*sqrt(30)*sqrt(pi)/5 = 124.264058
+  l=2 CoM multipole factor c_2(m1,m2) = 1
+  l=3 CoM multipole factor c_3(m1,m2) = -(m1 - m2)/(m1 + m2)
+  l=4 CoM multipole factor c_4(m1,m2) = (m1**2 - m1*m2 + m2**2)/(m1 + m2)**2
+  [PASS] Suite 1 verified.
+
+==============================================================================
+SUITE 2: Universal Constraint-Enforced Gauge-Invariant Exterior Initial Data
+==============================================================================
+  Brill-Lindquist / XCTS-CF:   Psi_20(0, r) = 2*sqrt(5)*sqrt(pi)*D0**2*m1*m2/(5*r**2*(m1 + m2))
+  Superposed Harmonic-Kerr:    Psi_20(0, r) = 2*sqrt(5)*sqrt(pi)*D0**2*m1*m2/(5*r**2*(m1 + m2))  (IDENTICAL!)
+  Boosted momentum ID (|v0|>0): d_t Psi_20(0, r) = -4*sqrt(5)*sqrt(pi)*D0*m1*m2*v0/(5*r**2*(m1 + m2))
+  [PASS] Suite 2 verified.
+
+==============================================================================
+SUITE 3: Exact Parabolic Beta Law, Two-Fold IBP Identity & Fig. 1 pert Match
+==============================================================================
+  Exact Schwarzschild infall times to light ring (r=3M): r0=100M: 496.36M, r0=200M: 1370.17M, r0=400M: 3824.76M
+
+  Exact 2-fold IBP decomposition at D0=100M (T_in = 496.36M):
+    u/M |   f_zero |   f_stat |  f_boost |    f_rem |   |sum-1| |  1-f_rem
+    150 |  0.92008 |  0.04790 |  0.02772 |  0.00429 |  0.00e+00 |  0.99571
+    200 |  0.86784 |  0.07658 |  0.04775 |  0.00783 |  2.22e-16 |  0.99217
+    250 |  0.81229 |  0.10521 |  0.07031 |  0.01218 |  0.00e+00 |  0.98782
+    300 |  0.75672 |  0.13200 |  0.09413 |  0.01715 |  2.22e-16 |  0.98285
+    350 |  0.70306 |  0.15607 |  0.11828 |  0.02260 |  2.22e-16 |  0.97740
+    400 |  0.65235 |  0.17711 |  0.14215 |  0.02838 |  2.22e-16 |  0.97162
+
+  0PN closed-form p_zero(200..400)  : [-1.9183 -2.0112 -2.1016 -2.1874 -2.268 ]
+  Relativistic Schw K_exact p_zero  : [-1.7564 -1.8766 -1.9863 -2.0866 -2.1784]
+  2412.06887 Fig. 1 pert(200..400)  : [-1.774 -1.876 -1.992 -2.097 -2.193]
+  Schw K_exact vs Fig. 1 pert: max |Delta p| = 0.0176, RMS = 0.0115
+  0PN closed-form p_XCTS_I+(200..400): [-1.6827 -1.6904 -1.6986 -1.707  -1.7154]
+  0PN closed-form (1-f_rem)/f_zero  : [1.0822 1.1433 1.2161 1.2988 1.3902 1.4894]
+  2412.06887 Fig. 1 q=1 / pert      : [1.1024 1.1585 1.2175 1.2861 1.3549 1.432 ]
+  Tail news kernel peak: y_peak = 4/11 -> r_peak(150M) = 23.7M, r_peak(400M) = 45.7M (weak-field!)
+  [PASS] Suite 3 verified.
+
+==============================================================================
+SUITE 4: Exact Gauge-Invariant 1PN Quadrupole & Entry-Point EOB Trajectory Test
+==============================================================================
+  1PN harmonic radial shift:       r_H(T) = r_N(T) + (5*nu/2 - 5) M
+  1PN harmonic quadrupole in r_H:  I_20/(nu M r_H^2) = 1 + (4/7 - 19*nu/7) M/r_H
+  Gauge-invariant 1PN quadrupole:  I_20(T; nu) = nu M r_N(T)^2 [1 + (16*nu/7 - 66/7) M/r_N(T)]
+  Exact Beta ratio B(5/3,10/3)/B(7/3,8/3) = 7/5
+  Closed-form finite-nu 1PN news tail shift: delta hdot / hdot = +1.9383 * nu * (M/u)^(2/3)
+    q=1 (nu=0.25), u=150M: delta_hdot/hdot = +1.7164%, Delta p = -0.0112 (slightly STEEPER)
+    q=1 (nu=0.25), u=200M: delta_hdot/hdot = +1.4169%, Delta p = -0.0093 (slightly STEEPER)
+    q=1 (nu=0.25), u=300M: delta_hdot/hdot = +1.0813%, Delta p = -0.0071 (slightly STEEPER)
+    q=1 (nu=0.25), u=400M: delta_hdot/hdot = +0.8926%, Delta p = -0.0059 (slightly STEEPER)
+
+  Entry-Point 3PN Pade EOB trajectory test (analytic tail integral, r0=100M, aligned at r_LR(nu)):
+    q=3 (nu=3/16): ratio(150..400) = [0.9931 0.995  0.996  0.9967 0.9972 0.9975], Delta p(200..400) = [0.0054 0.0041 0.0032 0.0027 0.0023]
+    q=2 (nu=2/9) : ratio(150..400) = [0.9921 0.9943 0.9955 0.9963 0.9968 0.9972], Delta p(200..400) = [0.0062 0.0047 0.0037 0.0031 0.0026]
+    q=1 (nu=1/4) : ratio(150..400) = [0.9914 0.9938 0.9951 0.9959 0.9965 0.9969], Delta p(200..400) = [0.0068 0.0051 0.004  0.0033 0.0029]
+  [PASS] Suite 4 verified (Entry Point proves finite-nu trajectory shifts < 1.5%, |Delta p| < 0.01 vs observed +0.36).
+
+==============================================================================
+SUITE 5: Exact Lousto-Price Double-Null 1+1D Zerilli PDE Evolutions
+==============================================================================
+  DRPP (1971) benchmark: E_rad^{l=2}/(nu^2 M) = 0.009147 vs 0.009180 (rel err = 0.35%)
+  Grid convergence (h=1.0 vs h=0.5, XCTS):  max rel tail diff = 1.8204%, max |Delta p| = 0.0067
+  Grid convergence (h=0.5 vs h=0.25, XCTS): max rel tail diff = 0.0642%, max |Delta p| = 0.0038
+  Outer-boundary independence (rs_max=3400 vs 5800): max rel diff = 3.0825e-05, max |Delta p| = 8.7863e-05
+  PDE Entry Point (nu=0.25/nu=0, zero ID): ratio = [0.9864 0.9985 0.9991 0.9993 0.9995 0.9996], max |Delta p| = 0.0021
+  PDE Entry Point (nu=0.25/nu=0, XCTS ID): ratio = [0.9877 0.9987 0.9993 0.9996 0.9997 0.9998], max |Delta p| = 0.0020
+  D0=200/D0=100 (zero ID):                 ratio = [1.0966 1.1512 1.2121 1.2769 1.3443 1.4135]  (huge truncation sensitivity!)
+  D0=200/D0=100 (XCTS ID):                 ratio = [1.0073 1.01   1.0134 1.017  1.0209 1.0248]  (cf. 2412.06887 Fig. 2: [1.017 1.014 1.016 1.016 1.009 1.004])
+  zero ID extr[300,1200]/I+:               ratio = [0.9872 0.9783 0.9678 0.9559 0.9428 0.9289]  (cf. Fig. 4: [0.98  0.974 0.972 0.961 0.949 0.933], max diff=0.0072)
+  XCTS ID extr[300,1200]/I+:               ratio = [0.9724 0.9538 0.9324 0.9091 0.8848 0.86  ]
+  XCTS ID true I+ p(200..400):             [-1.5182 -1.5175 -1.5538 -1.5874 -1.6185]
+  XCTS ID SXS extrap p(200..400):          [-1.6054 -1.6383 -1.7116 -1.7823 -1.8499]
+  2412.06887 SXS mean(q=1,2,3) p(200..400):[-1.58   -1.6537 -1.7143 -1.7703 -1.832 ]
+  Zero-free-parameter RMS residual vs SXS mean p(u): 0.0164
+  XCTS(SXS)/zero(SXS):                     [1.0961 1.1535 1.2183 1.2885 1.3629 1.4409]  (cf. 2412.06887 q=1/pert: [1.1024 1.1585 1.2175 1.2861 1.3549 1.432 ])
+  Direct XCTS(SXS)/zero(I+) norm150:       [1.     1.043  1.0897 1.1383 1.1876 1.237 ]  (cf. q=3/pert norm150: [1.     1.0585 1.1132 1.1594 1.2098 1.268 ])
+  Direct Delta p = p_XCTS(SXS) - p_0(I+):  [0.1803 0.22   0.2589 0.2917 0.3188]  (cf. SXS-pert: [0.194  0.2223 0.2777 0.3267 0.361 ])
+  Fraction of observed Delta p explained:  [92.9 99.  93.2 89.3 88.3]%
+  [PASS] Suite 5 verified in 14.56s.
+
+==============================================================================
+SUITE 6: Upper Bounds on Competing O(nu^2) Channels & nu-Scaling Falsification
+==============================================================================
+  Exact Gaunt coefficient C_{20;20,20} = sqrt(5)/(7*sqrt(pi)) = 0.18022
+  Exact DRPP flux integral: int |R hdot_20|^2 du / nu^2 = 0.46144, int |d_u Psi_20|^2 du / nu^2 = 0.01923
+  u=200M: lin_news=1.848e-05 | QNM2/lin <= 5.74e-05 | BMS_mem/lin ~ 1.66e-08 | mem_tail/lin ~ 1.40e-10
+  u=300M: lin_news=6.268e-06 | QNM2/lin <= 5.02e-05 | BMS_mem/lin ~ 5.62e-09 | mem_tail/lin ~ 5.43e-11
+  u=400M: lin_news=2.911e-06 | QNM2/lin <= 4.56e-05 | BMS_mem/lin ~ 2.61e-09 | mem_tail/lin ~ 2.78e-11
+  Radiated energy at q=1: E_rad/M ~ 5.74e-04 (remnant mass shift < 0.1%, chi_f == 0 by axisymmetry).
+
+  nu-scaling falsification test at u=400M (2412.06887 Fig. 1):
+    Observed NR/pert: q=1 (nu=0.2500): 1.4320, q=2 (nu=0.2222): 1.4069, q=3 (nu=0.1875): 1.4052
+    Observed drop q=1 -> q=3:  -1.87%  (virtually nu-independent!)
+    Pure O(nu) prediction:     -7.54%  (predicts q=3/pert = 1.3240 vs obs 1.4052)
+  [PASS] Suite 6 verified (all O(nu^2) channels suppressed by >= 10^3 and pure O(nu) excess falsified by >4x).
+
+==============================================================================
+SUITE 7: Cross-Check Against arXiv:2412.06906 (Ma et al. CCM, D0=110M, v0=0)
+==============================================================================
+  Bound from-rest infall time (D0=110M, v0=0): T_in = 1281.43M (vs 2412.06906 Table 1 merger time ~1323.7M)
+  Analytical |Psi_4| power-law slope on u in [50M, 400M]:
+    zero-ID = -3.7922, BL static-ID = -3.7886  (cf. 2412.06906 Table 2: -3.79!)
+  Maximum static BL ID relative shift across u in [50M, 400M]: +0.79% (< 0.8%!)
+  [PASS] Suite 7 verified.
+
+==============================================================================
+ALL 7 VERIFICATION SUITES PASSED (16.49s total).
+==============================================================================
