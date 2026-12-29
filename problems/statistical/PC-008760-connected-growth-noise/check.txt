@@ -1,0 +1,7 @@
+d=2 L=2 states=19 acceptance=0.5106383 loss=0.3404255 gain=0.3404255 mean_neighbor_cov=0.09934781
+d=2 L=3 states=763 acceptance=0.3942210 loss=0.3194085 gain=0.3194085 mean_neighbor_cov=0.05034824
+d=3 L=2 states=495 acceptance=0.4228391 loss=0.3171293 gain=0.3171293 mean_neighbor_cov=0.05896301
+Comparison only, using published estimates after the dimension calculation
+d=2 predicted_alpha=0.333333 reported_alpha=0.3869 implied_dn=1.58465
+d=3 predicted_alpha=0.250000 reported_alpha=0.3135 implied_dn=2.18979
+d=4 predicted_alpha=0.200000 reported_alpha=0.2550 implied_dn=2.92157
