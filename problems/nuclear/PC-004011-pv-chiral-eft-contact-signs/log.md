@@ -1,0 +1,24 @@
+# Research Log — PC-004011
+
+## Chronological Summary of Investigation and Verification
+
+1. **Primary source acquisition and convention locking**:
+   - Retrieved and examined the LaTeX source of Gardner et al. (2026) (`arXiv:2605.07826`) together with the full Gardner–Muralidhara sequence (`arXiv:2203.00033`, `arXiv:2210.03567`, `arXiv:2311.05086`), Tiburzi (`arXiv:1201.4852`, `arXiv:1207.4996`), Buchalla–Buras–Lautenbacher (`hep-ph/9512380`), de Vries et al. (`arXiv:1404.1576`, `arXiv:2001.09050`), Phillips–Samart–Schat (`arXiv:1410.1157`), Schindler–Springer–Vanasse (`arXiv:1510.07598`), Haxton–Holstein (`arXiv:1303.4132`), Gardner–Haxton–Holstein (`arXiv:1704.02617`), Schindler–Springer (`arXiv:1305.4190`), Zhu et al. (`nucl-th/0407087`), and Meißner–Weigel (`nucl-th/9807038`).
+   - Identified the exact open question in Sec. 2.4 of `arXiv:2605.07826` (above Table 2): why $C_0, C_1 > 0$ while $C_3 < 0$, why $|h_\rho^2 / h_\rho^0| \approx 0.91$ exhibits no $\sin^2\theta_W$ suppression, and whether QCD operator mixing from $M_W$ to $2\,\text{GeV}$ explains it.
+
+2. **Discovery #1 — Wigner–Eckart Fierz audit & refutation of the mixing-enhancement conjecture**:
+   - Evaluating Gardner & Muralidhara's factorization formulas (`arXiv:2210.03567` Eqs. (24)–(29)) at $\mu = M_W$ immediately revealed that $|h_\rho^2 / h_\rho^0|_{\mathrm{tree}} = 1.6648$ is already $> 1$ *before* any QCD running, and that QCD evolution from $M_W$ to $2\,\text{GeV}$ actually *reduces* the ratio rather than enhancing it from $\sin^2\theta_W$.
+   - Testing isospin selection rules on pure $I=0$ operators ($\vec{V}\cdot\vec{A}$ and $\Theta_7, \Theta_8$) uncovered that Eq. (25) of `arXiv:2210.03567` omitted the identical-flavor Fierz exchange terms $+\frac{1}{2N_c}C_5 + \frac{1}{2}C_6 + \frac{1}{2N_c}C_7 + \frac{1}{2}C_8$ in $h_{\rho^0}^{0\oplus 2}$ (and also contained a typographical print error $C_9 + C_{10}/3$ instead of $C_9/6 + C_{10}/2$ in Eq. (22) for $h_\omega^0$, while their numerical result $+0.270 \times 10^{-7}$ used the correct Fierz expression $C_9/6 + C_{10}/2$).
+   - Restoring the identical-flavor Fierz contractions yields exact Wigner–Eckart decoupling (`WE-exact`), where $h_\rho^2$ projects $100\%$ onto the multiplicatively renormalized $C_+$ eigenoperator and obeys the exact closed-form tree-level formula $|h_\rho^2 / h_\rho^0|_{\mathrm{tree}}^{\mathrm{WE}} = \frac{2\sqrt{6}}{3}\frac{1+1/N_c}{1-1/(2N_c)}\frac{s_w^2 - \frac{1}{2}\sin^2\theta_c}{\frac{1}{2}-\frac{1}{3}s_w^2-\frac{1}{3}\sin^2\theta_c} = 1.3230$.
+
+3. **Discovery #2 — Exact two-loop NLO HV/NDR covariance & hybrid-order audit**:
+   - Verified the two-loop anomalous dimension matrices $\gamma^{(1),\mathrm{HV}}$ and $\gamma^{(1),\mathrm{NDR}}$ against Tiburzi (`1207.4996`) and Buchalla–Buras–Lautenbacher (`hep-ph/9512380`), proving exact two-loop scheme covariance $\gamma_{cc}^{(1),\mathrm{HV}} - \gamma_{cc}^{(1),\mathrm{NDR}} = [\Delta r_{VLL}, \gamma_{cc}^{(0)}] + 2\beta_0 \Delta r_{VLL}$ to $< 10^{-12}$ and reproducing the weak-scale NDR matching eigenvalues $B_+ = +11/3, B_- = -22/3$.
+   - Reproduced `arXiv:2311.05086` Eq. (28) and `arXiv:2605.07826` Eq. (11) & Table 2, noting that `2311.05086` / `2605.07826` evolved the $Z^0$ sector at NLO HV while freezing the $W^\pm$ sector at LO (`2203.00033`). Computed the full 11-switch dissection comparing diagonal-only, LO mixing, consistent full NLO HV, consistent full NLO NDR, and hybrid NLO across $\mu \in [1.5, 4.0]\,\text{GeV}$.
+
+4. **Discovery #3 — Contact sign stability & $4\times 4$ Dirac $\gamma_5^{\mathrm{BD}}$ vs $\gamma_5^{\mathrm{DDH}}$ reconciliation**:
+   - Derived exact closed-form sign-flip inequalities for $(C_0, C_1, C_3)$, exact color-Fierz roots $\xi_c^*$, 1024-corner 10D worst-case convex box bounds (including $a_1(1260)$ resonance saturation and Bonn/CD-Bonn strong couplings), and $10^6$-draw correlated Monte Carlo sign-retention probabilities across six uncertainty ensembles (`L1` through `L3B`).
+   - Verified via exact $4\times 4$ Dirac spinors that $V_{\mathrm{DDH}}$ uses $\gamma_5^{\mathrm{DDH}} = -\gamma_5^{\mathrm{BD}}$, reconciling the opposite signs of $h_\rho^2$ and $h_\omega^1$ between DDH (1980) and Gardner et al. (2026) while confirming that pure factorization universally produces opposite signs between $I=0$ and $I=2$ contacts.
+
+5. **Independent verification and repository checks**:
+   - Executed `verify_all.py` on a remote compute cluster (6-worker deterministic run, $6 \times 10^6$ total Monte Carlo draws, 46.34 s); all assertions passed and output was archived verbatim in `verification_output.txt`.
+   - Exported and recursively redacted the full live session transcript to `trace/session_trajectory_redacted.jsonl`, computed `SHA256SUMS`, and verified zero privacy/hygiene leaks and full CI pass via `scripts/check_repo.py`.

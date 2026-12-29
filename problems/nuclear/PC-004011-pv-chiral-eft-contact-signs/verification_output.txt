@@ -1,0 +1,81 @@
+====================================================================================
+PC-004011 INDEPENDENT VERIFICATION SUITE
+====================================================================================
+
+[CHECK 1] Electroweak Matching, Tree-Level Ratio & Wigner-Eckart Fierz Audit
+  Quark-level EW coeffs (G_F/sqrt(2)): c_(I=0) = -0.406080, c_(I=2) = +0.205620 (opposite signs!)
+  Exact decomposition of |h_rho^2 / h_rho^0|_tree (Wigner-Eckart exact):
+    EW Z/W ratio        = 0.506353  (2.19x sin^2 theta_W = 0.231)
+    DDH isospin CG      = 1.632993  (2*sqrt(6)/3)
+    Color-Fierz (Nc=3)  = 1.600000  ((1+1/Nc)/(1-1/(2Nc)) = 8/5)
+    Product (Nc=3)      = 1.322995  (numerical: 1.322995, err=4.44e-16)
+    Large-Nc limit      = 0.826872  (already O(1) even at Nc -> inf!)
+  Wigner-Eckart test (Nc=3, common g_A): pure I=0 V.A -> WE h_rho^2 = 7.25e-16, GM-pub h_rho^2 = -0.4836e-7
+  Wigner-Eckart test (Nc=3, common g_A): pure I=0 O_7+O_8 -> WE h_rho^2 = 3.63e-16, GM-pub h_rho^2 = -1.9344e-7
+
+[CHECK 2] Anomalous Dimensions, 2-Loop Scheme Covariance & Published Reproduction
+  2-loop alpha_s ratios: mb/MW=1.8556 (2311.05086: 1.86), 2GeV/mb=1.3452 (1.35), mc/mb=1.7492 (1.75)
+  Tiburzi Delta I=2 match verified for Nf=3,4,5: gamma_0 = +4, gamma_1^HV = 419/3 - 76*f/9 (< 1e-12)
+  Scheme covariance verified for Nf=3,4,5: gamma_1^HV - gamma_1^NDR = [dr, gamma_0] + 2*beta_0*dr (< 1e-12)
+  Weak-scale matching eigenvalues: HV (B_+=-3.0, B_-=-10.0), NDR (B_+=+3.6667=+11/3, B_-=-7.3333=-22/3)
+  Table 2 (2605.07826) C0,C1,C3: calc=(+3.945, +1.312, -1.007) vs paper=(+3.94, +1.31, -1.01)
+  Table 2 (DDH best)   C0,C1,C3: calc=(+4.580, +1.163, +0.998) vs paper=(+4.58, +1.16, +1.00)
+
+[CHECK 3] Controlled Switch Dissection of |h_rho^2 / h_rho^0| at mu = 2.0 GeV
+  Switch                           |   WE h0   WE h2 |h2/h0|     d% |   GM h0   GM h2 |h2/h0|     d%
+  ------------------------------------------------------------------------------------------------
+  0.  Tree (mu=MW, no QCD)         |  -7.809 +10.331  1.3230  +0.0% |  -7.981 +13.287  1.6648  +0.0%
+  1.  Diag-only LO (no mixing)     |  -8.771 +11.604  1.3230  +0.0% |  -8.965 +14.924  1.6648  +0.0%
+  2.  LO cc-mixing only (no peng)  |  -9.934  +8.188  0.8243 -37.7% | -10.541  +9.659  0.9163 -45.0%
+  3.  Full LO (2-loop as, Nf=4)    |  -9.726  +8.188  0.8420 -36.4% | -10.391  +9.292  0.8942 -46.3%
+  3b. Full LO (1-loop as, Nf=3)    | -10.265  +7.832  0.7630 -42.3% | -11.045  +8.553  0.7743 -53.5%
+  4.  Diag-only NLO HV (no mix)    |  -8.096 +10.710  1.3230  -0.0% |  -8.274 +13.775  1.6648  +0.0%
+  5.  Full NLO HV (no MW match)    |  -8.973  +7.509  0.8369 -36.7% |  -9.604  +8.443  0.8791 -47.2%
+  6.  Full NLO HV (+MW HV match)   |  -8.275  +7.343  0.8874 -32.9% |  -8.837  +8.333  0.9429 -43.4%
+  7.  Full NLO NDR (+MW NDR)       |  -9.186  +8.716  0.9488 -28.3% |  -9.756 +10.124  1.0377 -37.7%
+  8a. Hybrid NLO (2311.05086)      | -10.004  +8.255  0.8252 -37.6% | -10.696  +9.340  0.8732 -47.6%
+  8b. Hybrid NLO+HV_Z (2605)       |  -9.856  +8.535  0.8659 -34.5% | -10.506  +9.794  0.9323 -44.0%
+  Exact closed-form LO cc-mixing factor verified: U_+ = 0.79259, U_- = 1.59183, R_mix = 0.623042 (< 1e-12)
+
+  Scale dependence mu in [1.5, 4.0] GeV (consistent Nf=4, +MW matching):
+    mu=1.5 GeV (as=0.3477): HV_WE=0.8176, HV_GM=0.8360 | NDR_WE=0.8861, NDR_GM=0.9413
+    mu=2.0 GeV (as=0.2977): HV_WE=0.8874, HV_GM=0.9429 | NDR_WE=0.9488, NDR_GM=1.0377
+    mu=2.5 GeV (as=0.2688): HV_WE=0.9349, HV_GM=1.0166 | NDR_WE=0.9921, NDR_GM=1.1049
+    mu=3.0 GeV (as=0.2495): HV_WE=0.9705, HV_GM=1.0722 | NDR_WE=1.0246, NDR_GM=1.1559
+    mu=4.0 GeV (as=0.2246): HV_WE=1.0219, HV_GM=1.1530 | NDR_WE=1.0719, NDR_GM=1.2308
+
+[CHECK 4] Exact 4x4 Dirac NR Reduction (gamma_5^BD vs gamma_5^DDH & Axial-Vector a_1)
+  BD  (+i g0 g1 g2 g3): ubar gamma^0 g5 u = (+1.000000)*sigma.(p+p')/(2m), ubar gamma^i g5 u = (+1.000000)*sigma^i
+  DDH (-i g0 g1 g2 g3): ubar gamma^0 g5 u = (-1.000000)*sigma.(p+p')/(2m), ubar gamma^i g5 u = (-1.000000)*sigma^i
+  a_1(1260) check (a1_frac=0.40, WE): base=(+3.70,+1.23,-0.90), kV_a1=0 -> (+3.88,+1.06,-1.02), CVC -> (+5.20,+1.71,-1.26)
+
+[CHECK 5] Contact Sign Stability: Exact Boundaries, Convex Box & 10^6-Draw Monte Carlo
+  DDH / VMD (2605.07826)    : R_(w/r)=3.00 | C0>0 iff hw/|hr0|<+2.80, C1>0 iff hw/|hr0|>-1.02 | (C0,C1,C3)=(+3.70,+1.23,-0.90)
+  DDH + cutoffs (1.31/1.50) : R_(w/r)=3.83 | C0>0 iff hw/|hr0|<+2.19, C1>0 iff hw/|hr0|>-0.80 | (C0,C1,C3)=(+1.54,+0.52,-0.37)
+  CD-Bonn (Carlson 2002)    : R_(w/r)=4.89 | C0>0 iff hw/|hr0|<+2.70, C1>0 iff hw/|hr0|>-1.04 | (C0,C1,C3)=(+6.75,+2.70,-1.48)
+  Bonn-B / Dispersive       : R_(w/r)=3.87 | C0>0 iff hw/|hr0|<+3.67, C1>0 iff hw/|hr0|>-1.64 | (C0,C1,C3)=(+6.94,+2.80,-1.50)
+  Exact color-Fierz sign-flip roots (WE NLO HV, 2 GeV): xi*(C3=0)=-1.0000, xi*(C1=0)=+1.1252, xi*(C0=0)=+1.5757
+  Worst-case 10D box check (1024 corners, incl. a1_frac up to 0.40 with kV_a1=0):
+    min(C0) = +0.7076, min(C1) = -0.1597, max(C3) = -0.1688
+    Equal-cutoff box (Lambda_rho=Lambda_omega in [1.2,3.0]): min(C1) = +0.0641
+
+  10^6-Draw Correlated Monte Carlo Sign-Stability Table (per-ensemble seeds 40112026..40112031):
+  Ensemble                         |  P(C0>0)  P(C1>0)  P(C3<0) |  P(all3)   P(opp) |       mean(C0,C1,C3)
+  ----------------------------------------------------------------------------------------------------------
+  L1:  LQCD+scale+scheme (WE)      |  100.00%  100.00%  100.00% |  100.00%  100.00% | (+3.33,+1.04,-0.88)
+  L2:  +color-Fierz+res+a1 (WE)    |  100.00%  100.00%  100.00% |  100.00%  100.00% | (+3.72,+1.30,-0.93)
+  L2g: +color-Fierz+res+a1 (GM)    |  100.00%  100.00%  100.00% |  100.00%  100.00% | (+3.94,+1.38,-1.08)
+  L3A: +O(1/Nc) 30% NF (WE)        |   99.93%   98.77%  100.00% |   98.72%   98.72% | (+3.72,+1.30,-0.93)
+  L3C: +50% NF all channels (WE)   |   97.44%   93.92%   97.72% |   90.46%   90.49% | (+3.72,+1.30,-0.93)
+  L3B: +DDH-scale I=0 NF (WE)      |   80.30%   77.55%  100.00% |   72.03%   72.03% | (+3.71,+1.30,-0.93)
+
+[CHECK 6] Few-Nucleon Observable Cross-Checks (h_{rho-omega}, pp C, n3He A_L, np dphi/dz)
+  2605.07826 published (Eq.11): h_(rho-om)=-11.91e-7 | C_pp=-2.13e-6 | A_L(n3He)=+2.85e-8 | dphi/dz(np)=+1.19e-6
+  Full NLO HV (WE, mu=2 GeV)  : h_(rho-om)= -9.92e-7 | C_pp=-1.87e-6 | A_L(n3He)=+1.70e-8 | dphi/dz(np)=+0.99e-6
+  Full NLO NDR (WE, mu=2 GeV) : h_(rho-om)=-10.89e-7 | C_pp=-2.00e-6 | A_L(n3He)=+2.25e-8 | dphi/dz(np)=+1.11e-6
+  DDH best (1980)             : h_(rho-om)=-11.23e-7 | C_pp=-6.53e-6 | A_L(n3He)=-0.73e-8 | dphi/dz(np)=+0.79e-6
+  Experimental benchmarks: h_(rho-om)=(-17.0+/-6.6)e-7, C_pp=(-6.5+/-8)e-6, A_L(n3He)=(+1.55+/-1.00)e-8
+
+====================================================================================
+ALL VERIFICATION CHECKS PASSED (46.34 s)
+====================================================================================
