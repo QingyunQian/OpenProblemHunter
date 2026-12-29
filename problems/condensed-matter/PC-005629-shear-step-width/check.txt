@@ -1,0 +1,36 @@
+tau in ns, static modulus in ppm 6.1871469059797874 17.665294597228023
+real response ppm [1.75000000e+01 4.00000000e-01 1.29869107e-03]
+loss magnitude ppm [1.70078084 2.62794936 0.15145981]
+T range 0 0.9 count, mean, sd in modulus ppm 74 -0.414109 0.013959
+T range 0.9 1.35 count, mean, sd in modulus ppm 26 -0.432327 0.02747
+T range 1.51 2 count, mean, sd in modulus ppm 10 0.007689 0.017961
+T > 0.0
+fit erf fixed None tilt False A center w width10-90 rms tilt [0.439962  1.4130822 0.0262224 0.0672108 0.0212024 0.       ]
+fit erf fixed None tilt True A center w width10-90 rms tilt [ 0.4567059  1.4120617  0.0282291  0.0723542  0.020447  -0.0153091]
+fit critical fixed None tilt False A center w width10-90 rms tilt [0.4380966 1.4455987 0.0284461 0.0758562 0.021757  0.       ]
+fit critical fixed 17.5 tilt False A center w width10-90 rms tilt [17.5        1.53       9.9981277 26.6616738  0.1611094  0.       ]
+fit critical fixed 17.5 tilt True A center w width10-90 rms tilt [17.5        1.36      12.        32.         0.1481832  0.1406227]
+implied RUS critical width mK, critical response fraction at 100 mK 1.12213 0.92514
+T > 1.0
+fit erf fixed None tilt False A center w width10-90 rms tilt [0.4545215 1.4115045 0.0282999 0.0725356 0.026852  0.       ]
+fit erf fixed None tilt True A center w width10-90 rms tilt [ 0.4673156  1.4115848  0.0295037  0.075621   0.0266772 -0.028576 ]
+fit critical fixed None tilt False A center w width10-90 rms tilt [0.4773104 1.4528829 0.0401086 0.1069563 0.0218211 0.       ]
+fit critical fixed 17.5 tilt False A center w width10-90 rms tilt [17.5        1.53       2.6190842  6.9842246  0.1513251  0.       ]
+fit critical fixed 17.5 tilt True A center w width10-90 rms tilt [17.5        1.53       3.7435652  9.9828405  0.1242983  0.5      ]
+implied RUS critical width mK, critical response fraction at 100 mK 1.58219 0.861423
+T > 1.25
+fit erf fixed None tilt False A center w width10-90 rms tilt [0.4394574 1.413135  0.026155  0.067038  0.0247422 0.       ]
+fit erf fixed None tilt True A center w width10-90 rms tilt [ 0.4626045  1.4137495  0.02802    0.0718181  0.0238854 -0.0606359]
+fit critical fixed None tilt False A center w width10-90 rms tilt [0.4773194 1.4531524 0.0404273 0.1078062 0.0202169 0.       ]
+fit critical fixed 17.5 tilt False A center w width10-90 rms tilt [17.5        1.53       1.4748324  3.9328863  0.0858525  0.       ]
+fit critical fixed 17.5 tilt True A center w width10-90 rms tilt [17.5        1.53       1.5993382  4.2649019  0.0824227  0.1860623]
+implied RUS critical width mK, critical response fraction at 100 mK 1.59477 0.859522
+common undercooling K 0.025 predicted critical width mK [6.47917000e+00 4.37991560e+02 7.77499811e+03]
+common undercooling K 0.05 predicted critical width mK [1.29583300e+01 8.75983120e+02 1.55499962e+04]
+common undercooling K 0.1 predicted critical width mK [2.59166600e+01 1.75196624e+03 3.10999924e+04]
+common undercooling K 0.2 predicted critical width mK [5.18333200e+01 3.50393248e+03 6.21999849e+04]
+peak strain percent 1e-08 maximum broadening in microK 0.00012
+peak strain percent 1e-06 maximum broadening in microK 0.012
+peak strain percent 0.0001 maximum broadening in microK 1.2
+sample multiplier, relative coupling, amplitude scale fraction 0.022857142857142857 0.15118578920369088 0.1529438225803745
+PASS
