@@ -1,0 +1,37 @@
+photons per intensity unit 100000.0
+m, total, during probe, censored, eligible, median first strain 4 192 5 3 184 0.012
+4 top1 observed [95%] baseline 0.09239 [0.05435 0.13587] 0.0625
+4 top-m observed [95%] baseline 0.38587 [0.31522 0.45652] 0.25
+4 AUC observed [95%] baseline 0.60833 [0.56594 0.64891] 0.5
+permuted AUC mean and upper-tail p 0.49839 0.0001
+stratum n, AUC, top-m 50 0.63467 0.44
+stratum n, AUC, top-m 134 0.59851 0.36567
+m, total, during probe, censored, eligible, median first strain 5 96 4 1 91 0.01
+5 top1 observed [95%] baseline 0.13187 [0.06593 0.20879] 0.04
+5 top-m observed [95%] baseline 0.37363 [0.27473 0.47253] 0.2
+5 AUC observed [95%] baseline 0.66575 [0.60989 0.71978] 0.5
+permuted AUC mean and upper-tail p 0.50233 0.0001
+stratum n, AUC, top-m 27 0.63426 0.40741
+stratum n, AUC, top-m 64 0.67904 0.35938
+photons per intensity unit 10000.0
+4 top1 observed [95%] baseline 0.07609 [0.03804 0.11413] 0.0625
+4 top-m observed [95%] baseline 0.35326 [0.28261 0.42391] 0.25
+4 AUC observed [95%] baseline 0.60217 [0.55978 0.64457] 0.5
+5 top1 observed [95%] baseline 0.13187 [0.06593 0.20879] 0.04
+5 top-m observed [95%] baseline 0.38462 [0.28571 0.48352] 0.2
+5 AUC observed [95%] baseline 0.63645 [0.57418 0.69689] 0.5
+photons per intensity unit 1000.0
+4 top1 observed [95%] baseline 0.06522 [0.03261 0.10326] 0.0625
+4 top-m observed [95%] baseline 0.28261 [0.21739 0.34783] 0.25
+4 AUC observed [95%] baseline 0.48949 [0.4413  0.53732] 0.5
+5 top1 observed [95%] baseline 0.12088 [0.05495 0.18681] 0.04
+5 top-m observed [95%] baseline 0.32967 [0.24176 0.42857] 0.2
+5 AUC observed [95%] baseline 0.62042 [0.55769 0.68223] 0.5
+photons per intensity unit None
+4 top1 observed [95%] baseline 0.08152 [0.04348 0.125  ] 0.0625
+4 top-m observed [95%] baseline 0.40761 [0.33696 0.47826] 0.25
+4 AUC observed [95%] baseline 0.60761 [0.56413 0.64928] 0.5
+5 top1 observed [95%] baseline 0.13187 [0.06593 0.20879] 0.04
+5 top-m observed [95%] baseline 0.37363 [0.27473 0.47253] 0.2
+5 AUC observed [95%] baseline 0.65614 [0.59799 0.71338] 0.5
+checks passed
