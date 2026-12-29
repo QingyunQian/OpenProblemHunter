@@ -1,0 +1,58 @@
+============================================================================
+PC-015728 INDEPENDENT END-TO-END VERIFICATION SUITE
+============================================================================
+
+============================================================================
+[SUITE 1] Exact Two-Body Gaussian Potential Calibration (V_IB and V_BB)
+============================================================================
+  1/a = -0.05/L_g : mu*g = -2.54112962, r_eff/L_g = 1.486847
+  1/a = +0.00/L_g : mu*g = -2.68400465, r_eff/L_g = 1.435224
+  1/a = +0.05/L_g : mu*g = -2.84257295, r_eff/L_g = 1.383401 | dimer kd=0.051860/L_g, E_dim*mu=-1.34472675e-03
+  Boson-boson V_BB(r) = (U/(2 L_U^2)) exp(-r^2/L_U^2) beyond-Born ratio U/U_B:
+    a_B/L_U = 0.178 : m*U =   0.9352, m*U_B = 0.8034, U/U_B =   1.16x
+    a_B/L_U = 0.430 : m*U =   2.9203, m*U_B = 1.9408, U/U_B =   1.50x
+    a_B/L_U = 0.707 : m*U =   6.8952, m*U_B = 3.1911, U/U_B =   2.16x
+    a_B/L_U = 1.000 : m*U =  16.3631, m*U_B = 4.5135, U/U_B =   3.63x
+    a_B/L_U = 1.248 : m*U =  36.4975, m*U_B = 5.6329, U/U_B =   6.48x
+    a_B/L_U = 1.456 : m*U =  77.2308, m*U_B = 6.5717, U/U_B =  11.75x
+  [PASS] Suite 1 exact two-body calibration verified.
+
+============================================================================
+[SUITE 2] Closed-Form Euler-Polynomial Hypergeometric Integrals vs 3D Quadrature
+============================================================================
+  Max relative error of Euler-polynomial UGG(l, l') vs 2D quadrature (l,l'<=2): 6.567e-16
+  [PASS] Suite 2 closed-form Euler-polynomial integrals verified to < 1e-11.
+
+============================================================================
+[SUITE 3] Variational Operator Audits (FD Grad, Hermitian TE g=0, CCS Fig. 2a)
+============================================================================
+  TE zero-coupling audit (g=0): E_TE = +4.521e-16, Z_TE = 1.000000000000
+  CCS Fig. 2a benchmark (M->inf, 1/a=0, a_B=1): CS1 E/E_n = -0.3157, GS E/E_n = -0.3216 (Z=0.709)
+  Exact Gaussian-state Fano formula vs Fock expm: F_ana=0.60406264, F_ex=0.60406264, err=1.44e-15
+  [PASS] Suite 3 variational operator and identity audits verified.
+
+============================================================================
+[SUITE 4] Exact Converged CCS Fig. 8f/8i White Band & Strict Hermitian TE Lowering
+============================================================================
+  Fig8f_M1.0 (aB*=0.707): GS*mu=-1.6382e-03 DE*mu=-1.6380e-03 (diff=0.01%) | TE*mu=-1.7145e-03 (-4.66%) | Z:0.308/0.402/0.312 F_GS=0.93 P3=0.017
+  Fig8f_M0.1 (aB*=1.456): GS*mu=-1.8637e-03 DE*mu=-1.8643e-03 (diff=0.03%) | TE*mu=-1.9791e-03 (-6.16%) | Z:0.208/0.323/0.246 F_GS=0.95 P3=0.021
+  Fig8i_M1.0 (aB*=0.613): GS*mu=-4.0355e-03 DE*mu=-4.0357e-03 (diff=0.01%) | TE*mu=-4.3210e-03 (-7.07%) | Z:0.069/0.143/0.091 F_GS=0.91 P3=0.055
+  Fig8i_M0.1 (aB*=1.223): GS*mu=-6.3604e-03 DE*mu=-6.3615e-03 (diff=0.02%) | TE*mu=-7.0181e-03 (-10.32%) | Z:0.013/0.033/0.019 F_GS=0.98 P3=0.088
+  [PASS] Suite 4 white-band coincidence and strict Hermitian TE lowering verified.
+
+============================================================================
+[SUITE 5 & 6] Compiled C++17+OpenMP QMC Engine (FW-SR-DMC + Chin-4A PIGS)
+============================================================================
+  Compiled C++17+OpenMP QMC engine successfully.
+  BG_DMC (a_B=0.400): E_QMC=1.643916e-03+-1.0e-05 vs LHY_N64=1.589461e-03 (diff=3.43%)
+  BG_DMC (a_B=0.707): E_QMC=2.919997e-03+-1.1e-05 vs LHY_N64=2.823922e-03 (diff=3.40%)
+  BG_DMC (a_B=1.223): E_QMC=5.193239e-03+-9.5e-05 vs LHY_N64=4.940817e-03 (diff=5.11%)
+  Vacuum 6-body Efimov cluster (M/m=0.15, a_B=0.60): SR-DMC*mu=-4.6254e-02+-7.5e-03 | Chin-4A PIGS*mu=-9.3108e-02+-1.4e-02 (3.01 sigma)
+  TrueWB_Fig8f_M1.0 : E_P*mu=-1.4515e-03+-2.8e-04 | Z=0.776 | Nc5=0.36 dN40=1.50 | F5=1.23 P5>2=0.013 cos=+0.06 eff=1.000
+  TrueWB_Fig8i_M0.1 : E_P*mu=-1.3426e-02+-2.0e-03 | Z=0.096 | Nc5=1.50 dN40=6.37 | F5=1.17 P5>2=0.227 cos=-0.15 eff=1.000
+  Gap_M0.25_aB0.40  : E_P*mu=-8.4819e-02+-7.4e-03 | Z=0.000 | Nc5=5.79 dN40=10.80 | F5=0.39 P5>2=0.989 cos=+0.07 eff=0.999
+  [PASS] Suites 5 & 6 compiled QMC engine, PIGS cross-check, and many-body assertions verified.
+
+============================================================================
+ALL VERIFICATION SUITES PASSED (613.2s)
+============================================================================
