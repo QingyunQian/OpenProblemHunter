@@ -1,0 +1,93 @@
+==============================================================================
+[GATE 1] EXACT RE-ANALYSIS OF BOURGOIN ET AL. (PRX 10, 021065, 2020) DATA
+==============================================================================
+Uncorrelated baseline (r >= 34 mm): F4_inf = 7.544 +/- 0.133, F5_inf = 26.67, implied single-disk kurt(vx) = 12.09
+
+  Full shaded [6.2, 23.0] mm (14 bins, ratio=3.68, decades=0.566):
+    Direct zeta_n (n=2..5): [0.5462, 1.077, 1.6783, 2.3237]
+    ESS zeta_n/zeta_3:      [0.4841, 1.0, 1.5779, 2.191]  [K41: 0.6667, 1, 1.3333, 1.6667 | SL94: 0.6959, 1, 1.2793, 1.5380]
+    F4 range: [2.877, 8.261]  |  mu4 = -0.5859, mu5 = -0.9582
+    Convexity d^2(zeta_n): Delta2(3)=+0.0704, Delta2(4)=+0.0441
+
+  Inner repulsion zone [6.2, 10.3] mm (6 bins, ratio=1.65, decades=0.218):
+    Direct zeta_n (n=2..5): [0.4483, 1.6856, 3.0058, 4.3231]
+    ESS zeta_n/zeta_3:      [0.2911, 1.0, 1.7451, 2.4813]  [K41: 0.6667, 1, 1.3333, 1.6667 | SL94: 0.6959, 1, 1.2793, 1.5380]
+    F4 range: [2.877, 8.232]  |  mu4 = -2.1091, mu5 = -3.2023
+    Convexity d^2(zeta_n): Delta2(3)=+0.0828, Delta2(4)=-0.0028
+
+  Outer correlation zone [10.3, 23.0] mm (9 bins, ratio=2.23, decades=0.349):
+    Direct zeta_n (n=2..5): [0.5909, 0.8402, 1.1334, 1.4754]
+    ESS zeta_n/zeta_3:      [0.7043, 1.0, 1.3487, 1.7558]  [K41: 0.6667, 1, 1.3333, 1.6667 | SL94: 0.6959, 1, 1.2793, 1.5380]
+    F4 range: [7.799, 8.261]  |  mu4 = +0.0484, mu5 = +0.0018
+    Convexity d^2(zeta_n): Delta2(3)=+0.0438, Delta2(4)=+0.0489
+
+  S_av(r) dipole audit (Sau_30.pdf):
+    Near-contact [5.1, 6.2] mm:  all > 0, peak = +0.15002
+    Chemical shell [6.8, 13.9] mm: all < 0, trough = -0.02255
+    Outer shaded [15.3, 22.9] mm: mean = +0.00250 (NO negative plateau!)
+  [GATE 1 PASSED] Bourgoin PRX 2020 data exhibits a (+,-) S_av dipole and a 2.86x anti-intermittent F4 plunge.
+
+==============================================================================
+[GATE 2] EXACT ANALYTICAL THEOREMS 1-3 VERIFICATION
+==============================================================================
+  Theorem 1 (Pair-Kinetic Flux Identity): 3D NS (-2 eps) and 2D inverse (+2 eps) verified to < 1e-9.
+  Theorem 2a (Independent-Pair Flatness Identities): Gaussian/Laplace/Uniform exact to < 1e-14.
+  Theorem 2b (Single-Scale Crossover): apparent zeta_2 = 0.6368 (K41=0.6667), exact non-intermittent ESS zeta_n/zeta_3 = n/3 to < 1e-14.
+  Theorem 3 (Two-Population Braking Flatness Formula): F4_mix = 9.392 (exact algebraic check).
+  [GATE 2 PASSED] All analytical theorems verified.
+
+==============================================================================
+[GATE 3] 2D MARANGONI SURFER PDE + PARTICLE INTERVENTIONS (M0..M7)
+==============================================================================
+M0 (PRX-Match N=30): sig_|v|=6.62 mm/s, kurt_vx=3.00, kurt_ax=6.75, hard_contacts=0
+   F4 peak around 10 mm = 3.206 -> dips to sub-Gaussian 1.656 at r~6 mm (reproducing Bourgoin SpE_30 dip!), Sav_min = -138.1
+Theorem 1 live check (M1): max |<w_par>|/sig_v = 0.0102 (zero-current!), corr(Sav_direct, d(r g Q)/(r g dr)) = +0.9911
+Theorem 1 live check (M2): max |<w_par>|/sig_v = 0.0068 (zero-current!), corr(Sav_direct, d(r g Q)/(r g dr)) = +0.9986
+
+Scale-Separated Marangoni Interventions (N=120, L=280mm, l_c=25.4mm; outer window [14, 48] mm):
+ID  Contacts  sig_|v|  F4(7.5mm)  F4(14mm)  F4(38mm)   mu4[14..48]       ESS(4/3)         ESS(6/3)        Sk(7.5mm)  F4_out(7.5)
+M1      1427    25.04      2.681     2.687     2.532  +0.045+/-0.014  1.236+/-0.027  1.535+/-0.120     -0.541       2.000
+M2        58    25.36      9.852     3.171     2.545  +0.193+/-0.026  1.174+/-0.016  1.349+/-0.064     -2.359       1.817
+M3         0    23.94      5.010     2.784     2.493  +0.076+/-0.010  1.221+/-0.006  1.555+/-0.023     -1.338       2.061
+M4         0    25.33      6.976     3.120     2.525  +0.176+/-0.016  1.183+/-0.011  1.383+/-0.044     -1.953       1.772
+M5       290    17.42      3.485     2.990     2.825  +0.067+/-0.011  1.260+/-0.010  1.705+/-0.052     -0.739       2.201
+M6       476    24.75      2.975     2.749     2.515  +0.060+/-0.011  1.197+/-0.025  1.409+/-0.094     -0.241       3.225
+M7         0    24.55      2.606     2.739     2.543  +0.079+/-0.019  1.178+/-0.022  1.411+/-0.068     -0.321       2.340
+
+Theorem 3 live check (M2 at r=7.47 mm): F4_obs=9.8516 vs F4_Thm3=9.8516 (rel err = 0.000%!), s2_in/s2_out=7.59, F4_out=1.82 (SUB-GAUSSIAN!)
+Memory-length ablation (M2 l_mem=7.25mm vs M3 l_mem=1.71mm at r=14mm): F4 drops 3.171 -> 2.784, mu4[14..48] drops +0.193 -> +0.076
+  [GATE 3 PASSED] All 8 Marangoni interventions and Theorem 1 & 3 checks verified.
+
+==============================================================================
+[GATE 4] POSITIVE CONTROLS: GENUINE DIRECT CASCADES (VISCOUS VS HARD COLLISIONS)
+==============================================================================
+C1a (2D Burgers Eulerian Direct Cascade (viscous nu=2.0)): F4(large)=2.41 -> F4(small)=22.10, F6(small)=710.9
+C1b (2D Burgers + Hard-Core Disks (N=256, D=5mm, nu=0.2)): F4(large)=3.75 -> F4(small)=10.76, F6(small)=518.7
+
+2D Incompressible K62 Multifractal Vortex Cascades (g(r) ~ 1, [12..60 mm] inertial window):
+ID   mu   Cutoff          F4(88mm)  F4(15mm)  F4(5.4mm)   mu4[12..60]       ESS(4/3)         ESS(6/3)         ESS(8/3)
+C2a 0.45  Viscous eta=12     2.919     3.314      3.830  +0.092+/-0.021  1.312+/-0.005  1.914+/-0.022  2.508
+C2b 0.45  Hard-core D=5      3.109     4.185     10.821  +0.217+/-0.019  1.260+/-0.008  1.754+/-0.031  2.287
+C2c 0.00  Viscous eta=12     2.845     2.968      3.189  +0.017+/-0.014  1.330+/-0.003  1.985+/-0.011  2.629
+C2d 0.25  Hard-core D=5      3.109     4.221      5.371  +0.226+/-0.028  1.248+/-0.013  1.677+/-0.055  2.070
+  [GATE 4 PASSED] Hard-core collisions NEVER suppress genuine cascade intermittency; viscosity alone NEVER creates it.
+
+==============================================================================
+[GATE 5] SPARSE-SAMPLING & FINITE-WINDOW INTERMITTENCY DETECTABILITY AUDIT
+==============================================================================
+Canonical 3D She-Leveque (1994) exponents:
+  p=2: zeta_SL = 0.6959, K41 = 0.6667, anomaly delta = +0.0293
+  p=3: zeta_SL = 1.0000, K41 = 1.0000, anomaly delta = +0.0000
+  p=4: zeta_SL = 1.2797, K41 = 1.3333, anomaly delta = -0.0537
+  p=5: zeta_SL = 1.5380, K41 = 1.6667, anomaly delta = -0.1286
+  p=6: zeta_SL = 1.7778, K41 = 2.0000, anomaly delta = -0.2222
+  p=8: zeta_SL = 2.2105, K41 = 2.6667, anomaly delta = -0.4561
+  Flatness exponents: mu4=0.1122, mu5=0.2018, mu6=0.3100, mu8=0.5732
+  Bourgoin outer [10.3, 23] mm (2.23x): SL94 growth factor F4=1.094x, F5=1.176x, F6=1.282x, F8=1.584x
+  Bourgoin full  [6.2, 23] mm  (3.68x): SL94 growth factor F4=1.158x, F5=1.301x, F6=1.498x, F8=2.112x
+  Extended 1.5-decade range    (31.6x): SL94 growth factor F4=1.473x, F5=2.008x, F6=2.918x, F8=7.241x
+  [GATE 5 PASSED] Even genuine 3D SL94 intermittency causes <10% F4 shift over Bourgoin's 2.23x outer window.
+
+==============================================================================
+ALL 5 VERIFICATION GATES PASSED (PC-001629)
+==============================================================================
