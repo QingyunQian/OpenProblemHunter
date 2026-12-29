@@ -1,0 +1,18 @@
+precursor 1 a (m/s2), rise (Mm), kinetic increment (MJ/kg) 13.333333 22.5 300.0
+precursor 2 a (m/s2), rise (Mm), kinetic increment (MJ/kg) -5.555556 20.25 -112.5
+fast rise a (m/s2), rise (Mm), kinetic increment (MJ/kg) 833.333333 120.0 100000.0
+response time, lift (Mm), fraction for 10 Mm 300.0 5.998378557660226 1.6671171890659529
+response time, lift (Mm), fraction for 10 Mm 600.0 11.837493059251852 0.844773462585837
+response time, lift (Mm), fraction for 10 Mm 1200.0 21.369087579564543 0.4679656987115862
+response time, lift (Mm), fraction for 10 Mm 2400.0 32.35855070429556 0.30903732652873456
+response time, lift (Mm), fraction for 10 Mm inf 54.6 0.18315018315018314
+drag timescale for 10 Mm at full attribution 503.13007286464494
+2022 precursor a (m/s2), rise (Mm), kinetic increment (MJ/kg) 0.0 4.5 0.0
+2022 fast a (m/s2), rise (Mm), kinetic increment (MJ/kg) 1166.666667 9.6 11200.0
+arrival window, relative to lift at 0 and fast rise at 450 (-68.66666666666667, 112.0) overlap early
+arrival window, relative to lift at 0 and fast rise at 450 (131.33333333333334, 312.0) late early
+arrival window, relative to lift at 0 and fast rise at 450 (431.3333333333333, 612.0) late overlap
+fraction, final observed and counterfactual heights (Mm) for tau=1200 s 0.0 100.0 100.0
+fraction, final observed and counterfactual heights (Mm) for tau=1200 s 0.25 100.0 94.65772810510886
+fraction, final observed and counterfactual heights (Mm) for tau=1200 s 1.0 100.0 78.63091242043546
+PASS
