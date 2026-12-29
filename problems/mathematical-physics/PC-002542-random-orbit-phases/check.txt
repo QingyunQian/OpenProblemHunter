@@ -1,0 +1,7 @@
+n=4: primitive orbits 10, repeat variance 0.2
+n=10: primitive orbits 1500, repeat variance 0.040264463
+n=20: primitive orbits 11440548, repeat variance 0.00065888019
+n=30: primitive orbits 115381697740, repeat variance 8.1058028e-06
+n=50: primitive orbits 15841416796404569700, repeat variance 8.8829678e-10
+Primitive phase variance: exact=0.0031822965, sampled=0.0031315866, draws=12000
+Single-harmonic trace defect sign and factor verified.
