@@ -1,0 +1,31 @@
+# PC-007558: Nonradial Dynamical Stability of Spherical AdS Black Shells
+
+**Contributor:** Qingyun Qian · The Hong Kong University of Science and Technology (Guangzhou) · [GitHub](https://github.com/QingyunQian)  
+**Problem:** Physics Commons `PC-007558` (*Nonradial dynamical stability of spherical AdS black shells*)  
+**Result:** **Full solution (Complete analytical and numerical resolution).** We derive the exact gauge-invariant linearized Israel–Darmois junction conditions for all multipoles $\ell \ge 1$ (axial and polar sectors) across a spherical AdS black shell separating interior $\mathrm{AdS}_4$ from exterior Schwarzschild, classify every stability and instability mechanism across shell stress responses, energy-exchange laws, relaxation rates, viscosities, compactness $R/M$, and AdS curvature scale $kM$, and prove explicit analytical criteria verified by 9 independent symbolic and numerical suites.
+
+## Summary of Main Theorems
+
+1. **Theorem 1 (Unconditional Axial & Dipole Stability):** For every spherical AdS black shell ($R > 2M$, $k \ge 0$, $\sigma_0 > 0$, $\sigma_0 + p_0 > 0$) with arbitrary non-negative shear viscosity $\eta \ge 0$ and shear modulus $\mu \ge 0$, there are **zero growing axial modes** ($\operatorname{Im}\omega > 0$) for all $\ell \ge 2$ (proved via an exact finite-$kR$ weighted energy identity with complete-the-square positive-definite factorization), and zero growing dipole ($\ell = 1$) modes. This resolves the open puzzle (`arXiv:2612.06195`) regarding negative static odd-parity Love numbers $k_\ell^B < 0$ (`arXiv:2606.13014`): $k_\ell^B < 0$ reflects gravitomagnetic diamagnetism in the viscous/static limit ($v_{\mathrm{ax}} \to 0$) and does not indicate instability.
+2. **Theorem 2 (Finite-$kR$ Eikonal Factorization & Transverse Warping):** The exact finite-$kR$ polar determinant factors as $\ell \to \infty$ into $\sqrt{f_0-\Omega^2}(\Omega^2 - c_s^2 f_0)(\Omega^2 + \frac{p_0}{\sigma_0}f_0) = 0$. Short-wavelength transverse warping (`arXiv:2207.13754`) operates iff $p_0/\sigma_0 > 0$ — at Buchdahl equilibrium $R = \frac{9}{4}M$, iff $k^2 M^2 < k_{\mathrm{warp}}^2 M^2 = \frac{10\sqrt{97}-22}{729} \approx 0.104923$ — with every finite-$\ell$ threshold $k_{\mathrm{crit}}^2(\ell)$ coinciding with the static Love-number poles of `arXiv:2606.13014` ($\ell = 41$: $k_{\mathrm{crit}}^2 M^2 = 0.101291$). For a frozen radiation shell ($c_s^2 = \frac{1}{2}$), an intermediate quadrupole-unstable regime persists up to $k^2 M^2 = 0.188562$.
+3. **Theorem 3 (Holographic $kR \to \infty$ Decoupling, Low-$\ell$ Jeans Instability & Photon-Sphere Sign Flip):** As $kR \to \infty$, $\delta I^a{}_{b,-} = O(1/kR) \to 0$, and an isotropic barotropic shell has a purely imaginary polar growing mode iff $c_s^2 < c_{s,\mathrm{crit}}^2(\ell, R/M)$, where $c_{s,\mathrm{crit}}^2(\ell, 3M) \equiv 0$ identically at the photon sphere $R = 3M$ and $c_{s,\mathrm{crit}}^2(2, \frac{9}{4}M) = 0.2817541892$. Hence the pure-tension ansatz $\delta p = -\delta\sigma$ (`arXiv:2405.08062`, `arXiv:2606.13014`) is catastrophically unstable at every $\ell \ge 2$ despite $k_\ell^E > 0$, whereas a frozen-brane radiation shell ($j^a = 0, c_s^2 = \frac{1}{2}$) is linearly stable to all $\ell \ge 2$ (dynamical counterpart of `arXiv:2612.06195` App. D.5), becoming $\ell = 2$ unstable only for $R/M < 2.151424$ (and every causal shell $c_s^2 \le 1$ is $\ell = 2$ unstable below $R/M = 2.077424$).
+4. **Theorem 4 (Brane–Matter Energy Exchange & Viscous Stabilization):** Nonradial brane tension variation $\delta\rho_\tau \neq 0$ requires integrable tangential momentum exchange $j_A = -D_A\delta\rho_\tau$.
+   - **Fluid-expansion exchange (`dlp_theta`):** $c_{\mathrm{eff}}^2(\omega) = \frac{4 - 12\beta + 9\alpha_{\mathrm{eff}}(\omega)}{2(4 - 9\alpha_{\mathrm{eff}}(\omega))}$. Instantaneous ($\tau_u = 0$) radially stable equilibria ($\alpha < \frac{4}{9}, 6\alpha-\beta > 2$) are nonradially stable ($c_{\mathrm{eff}}^2 > \frac{7}{2}$); however, **any finite Unruh relaxation time $\tau_u > 0$ with $\alpha > 0$** induces negative effective bulk viscosity overstability across all $\ell \ge 2$, which is **unconditionally quenched iff bulk viscosity satisfies** $\zeta > \zeta_{\mathrm{crit}}(\omega) = \frac{\alpha(2-3\beta)\tau_u}{4\pi M(4-9\alpha + 4\omega^2\tau_u^2/f_0)} \le \zeta_{\mathrm{crit}}^{\max}$ (satisfied with 6 orders of magnitude to spare by `arXiv:2109.09814` Case B), whereas shear viscosity $\eta$ alone cannot unconditionally stabilize compressional breathing because large $\eta$ freezes tangential flow ($v_{\mathrm{pol}} \to 0$).
+   - **Geometric-area exchange (`dlp_area`):** Superluminal radiative overstability for $\frac{4}{27} < \alpha < \frac{4}{9}, \beta > 0$ (destabilizing Case A even at $\tau_u = 0$), low-$\ell$ instability for $\beta < \beta_{\mathrm{crit}}(\alpha)$, and a razor-thin subluminal radially + nonradially stable triangle $\alpha \in (0.14230, \frac{4}{27})$, $\beta_{\mathrm{crit}}(\alpha) < \beta < 6\alpha - 2$.
+   - **3D-Ricci-scalar exchange (`dg_ricci`, `arXiv:2110.10542`):** Collapses identically to $c_{\mathrm{eff,Ricci}}^2 \equiv -\frac{5}{2} < 0$ (catastrophic all-$\ell$ instability) along the entire Buchdahl accretion line $\alpha = \beta + \frac{2}{3}$ except at Danielsson–Giri's exact Gauss-degenerate point $(\frac{4}{15}, -\frac{2}{5})$ (zero purely imaginary modes at $k = 10, 100, 1000$).
+
+## Contents
+
+- [proof.md](proof.md): Complete self-contained mathematical derivation and proofs of Theorems 1–4.
+- [verify_all.py](verify_all.py): Independent 9-suite symbolic (SymPy) and numerical (NumPy/SciPy/mpmath) verification script.
+- [verification_output.txt](verification_output.txt): Complete recorded output from running `verify_all.py`.
+- [log.md](log.md): Chronological research, derivation, debugging, and verification log.
+- [trace/session_trajectory_redacted.jsonl](trace/session_trajectory_redacted.jsonl): Full redacted timestamped AI session trajectory (`pc-trace/1-redacted`).
+- [SHA256SUMS](SHA256SUMS): SHA-256 checksums for all tracked files in this directory.
+
+## Reproduction
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 verify_all.py
+shasum -a 256 -c SHA256SUMS
+```

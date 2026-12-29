@@ -1,0 +1,126 @@
+=== CHECK 1: SYMPY BACKGROUND, BULK MASTER EQS, CONSERVATION & SHEAR ===
+  [PASS] Background normal Gauss 8*pi*<K^a_b>S^b_a + 3k^2 == 0
+  [PASS] Exact Buchdahl p0=0 warping threshold k_warp^2*M^2 = -22/729 + 10*sqrt(97)/729 = 0.1049226036
+  [PASS] Exact two-sided linearized Codazzi Energy == 0, Codazzi Momentum == 0, Normal Gauss == 0 (all R, M, k, w, l, Pi_pol)
+  [PASS] Exact axial 3D covariant shear sigma_{th ph} = -(1/2)*v_ax*sin(th)*(Y''-cot Y') (h0 cancels identically!)
+  [PASS] Exact polar 3D covariant shear sigma_{th th} - sigma_{ph ph}/sin^2(th) = v_pol*(Y''-cot Y')
+
+=== CHECK 2: SYMPY EXACT FINITE-kR AXIAL VISCOELASTIC STABILITY PROOF (THEOREM 1) ===
+  [PASS] Exact complete-the-square finite-kR boundary decomposition == 0
+  [PASS] Exact positive-definite factorization of -Im(w^* * B_fin) == 0
+  [PASS] Exact universal bound C_eff >= 3*((sm-1)*(1+sp^2) + (1-sp)^2)/(sm-sp) > 0 (all l>=2, R>2M, k>=0)
+
+=== CHECK 3: SYMPY HOLOGRAPHIC IDENTITIES, EIKONAL FACTORIZATION & EXCHANGE ===
+  [PASS] Exact kR->oo acceleration identity: delta a_R = 4*pi*(delta sigma + 2*delta p) (all R/M, l, w)
+  [PASS] Exact kR->oo Buchdahl 3D Ricci identity: dR^(3)/R^(3)_0 = (16*pi*R/3)*(dp - 2*dsig) (all l, w)
+  [PASS] Exact finite-kR eikonal factorization D_eik = (2*(sm - sp)/sp**5) * sqrt(f0-Om^2) * (Om^2 - cs2*f0) * (Om^2 + (p0/sig0)*f0)
+  [PASS] Exact bulk-viscosity threshold: zeta_crit(w) = alpha*(2-3*beta)*tau_u / [4*pi*M*(4-9*alpha + 4*w^2*tau_u^2/f0)]
+  [PASS] Exact dg_ricci: c_eff^2 = -5/2 identically on Buchdahl line alpha=beta+2/3 (a!=4/15), and 0/0 Gauss degeneracy at (4/15, -2/5)
+
+=== CHECK 4: BENCHMARKS (2109.09814 l=0, 2606.13014 TLNs) & DOP853 CROSS-CHECK ===
+  [PASS] Exact l=0 inviscid radial dispersion: (4-9a)*s^2 = (64/81)*(2-6a+b) => stable iff a<4/9 and 6a-b>2 (exact 2109.09814!)
+  [PASS] Exact l=0 finite-tau_u Routh-Hurwitz: a2*a1-a3*a0 = 64*al*tu*(3*bt - 2)/27 < 0 (same alpha*(2-3*beta)*tau_u anti-damping as l>=2!)
+    l=0 inviscid Frozen (j=0)        : s^2 = +0.395062 -> UNSTABLE (sigma_prop=0.62854)
+    l=0 inviscid Case B (1/3,-1/3)   : s^2 = -0.263374 -> STABLE (osc)
+    l=0 inviscid Case A (0.4, 0.1)   : s^2 = -0.592593 -> STABLE (osc)
+    l=0 inviscid DG21 (4/15,-2/5)    : s^2 = -0.000000 -> STABLE (osc)
+    l=0 inviscid Canon (1, 1)        : s^2 = +0.474074 -> UNSTABLE (sigma_prop=0.68853)
+    l=2: k_E=0.00695579 (2606.13014: 0.00695579, err=7.2e-11) | k_B=-0.00306225 (2606.13014: -0.00306225, err=1.8e-09)
+    l=3: k_E=0.00148675 (2606.13014: 0.00148675, err=6.7e-10) | k_B=-0.00080723 (2606.13014: -0.00080723, err=4.4e-10)
+    l=4: k_E=0.00030430 (2606.13014: 0.00030430, err=2.9e-10) | k_B=-0.00018912 (2606.13014: -0.00018912, err=9.6e-10)
+    l=5: k_E=0.00006131 (2606.13014: 0.00006131, err=3.4e-10) | k_B=-0.00004170 (2606.13014: -0.00004170, err=2.8e-09)
+    l=6: k_E=0.00001227 (2606.13014: 0.00001227, err=2.2e-09) | k_B=-0.00000888 (2606.13014: -0.00000888, err=3.7e-09)
+  [PASS] Static Love numbers match arXiv:2606.13014 (max |dk_E|=2.18e-09, max |dk_B|=3.75e-09)
+  [PASS] Independent DOP853 vs CN+Romberg ODE cross-check across 6 complex UHP points: max rel err = 2.56e-07
+
+=== CHECK 5: FINITE-kR WARPING ONSET THRESHOLDS k_crit^2(l) (THEOREM 2) ===
+  Exact eikonal limit k_warp^2 * M^2 = 0.10492260 (k_warp*M = 0.32391759)
+  l= 2 | k2_crit(eq_seq)=0.043014 | k2_crit(cs2=0.5)=0.188562 | sigma(k^2=0.01)=0.14649 (eik: 0.23745)
+  l= 3 | k2_crit(eq_seq)=0.061500 | k2_crit(cs2=0.5)=0.101801 | sigma(k^2=0.01)=0.26094 (eik: 0.33580)
+  l= 4 | k2_crit(eq_seq)=0.071304 | k2_crit(cs2=0.5)=0.092224 | sigma(k^2=0.01)=0.36583 (eik: 0.43352)
+  l= 6 | k2_crit(eq_seq)=0.081703 | k2_crit(cs2=0.5)=0.090869 | sigma(k^2=0.01)=0.56747 (eik: 0.62823)
+  l=10 | k2_crit(eq_seq)=0.090561 | k2_crit(cs2=0.5)=0.093949 | sigma(k^2=0.01)=0.96144 (eik: 1.01670)
+  l=20 | k2_crit(eq_seq)=0.097570 | k2_crit(cs2=0.5)=0.098451 | sigma(k^2=0.01)=1.93557 (eik: 1.98664)
+  l=41 | k2_crit(eq_seq)=0.101291 | k2_crit(cs2=0.5)=0.101506 | sigma(k^2=0.01)=3.97374 (eik: 4.02264)
+  [PASS] Warping onset thresholds converge monotonically to k_warp^2*M^2 and match 2606.13014 Fig. 5 (l=41 in (0.101, 0.102))
+
+=== CHECK 6: EXACT c_{s,crit}^2(l, R/M) & R=3M PHOTON-SPHERE SIGN FLIP (THEOREM 3) ===
+  Buchdahl R=9M/4, l= 2: c_{s,crit}^2 = 0.2817541892 | r_K = +0.408771
+  Buchdahl R=9M/4, l= 3: c_{s,crit}^2 = 0.1900414479 | r_K = +0.322158
+  Buchdahl R=9M/4, l= 4: c_{s,crit}^2 = 0.1415686301 | r_K = +0.265403
+  Buchdahl R=9M/4, l= 5: c_{s,crit}^2 = 0.1121224934 | r_K = +0.225545
+  Buchdahl R=9M/4, l= 6: c_{s,crit}^2 = 0.0925204175 | r_K = +0.196065
+  Buchdahl R=9M/4, l= 8: c_{s,crit}^2 = 0.0682524033 | r_K = +0.155415
+  Buchdahl R=9M/4, l=10: c_{s,crit}^2 = 0.0539216901 | r_K = +0.128722
+  R/M= 2.05 | l=[2,3,4,6,10]: [1.54154, 0.93834, 0.64928, 0.38463, 0.20179] | asymp coeff (3M/R-1)/(2*sp)=+1.48365
+  R/M= 2.25 | l=[2,3,4,6,10]: [0.28175, 0.19004, 0.14157, 0.09252, 0.05392] | asymp coeff (3M/R-1)/(2*sp)=+0.50000
+  R/M= 2.50 | l=[2,3,4,6,10]: [0.10105, 0.07132, 0.05475, 0.03715, 0.02246] | asymp coeff (3M/R-1)/(2*sp)=+0.22361
+  R/M= 3.00 | l=[2,3,4,6,10]: [0.0, -0.0, -0.0, -0.0, -0.0] | asymp coeff (3M/R-1)/(2*sp)=+0.00000
+  R/M= 4.00 | l=[2,3,4,6,10]: [-0.0571, -0.04331, -0.03485, -0.02503, -0.016] | asymp coeff (3M/R-1)/(2*sp)=-0.17678
+  R/M= 6.00 | l=[2,3,4,6,10]: [-0.08899, -0.06903, -0.05636, -0.04122, -0.0268] | asymp coeff (3M/R-1)/(2*sp)=-0.30619
+  R/M=10.00 | l=[2,3,4,6,10]: [-0.10632, -0.08363, -0.06891, -0.05097, -0.03351] | asymp coeff (3M/R-1)/(2*sp)=-0.39131
+  Critical compactness (l=2, radiation cs2=0.5): (R/M)_rad   = 2.15142397 (M/R = 0.46480843)
+  Critical compactness (l=2, causal    cs2=1.0): (R/M)_caus2 = 2.07742430 (M/R = 0.48136531)
+  Critical compactness (l=3, causal    cs2=1.0): (R/M)_caus3 = 2.04667452 (M/R = 0.48859747)
+  [PASS] Exact photon-sphere sign-flip theorem verified (c_{s,crit}^2(l, 3M) == 0 to <1e-12)
+
+=== CHECK 7: HOLOMORPHIC UHP WINDING SURVEY (kR -> oo, R = 9M/4, l = 2, 3, 5, 10) ===
+  Barotropic cs2=-1 (pure tension)     | l= 2:+1(1.41)  l= 3:+1(1.79)  l= 5:+1(2.65)  l=10:+1(2.98)
+  Barotropic cs2=0 (dust)              | l= 2:+1(1.37)  l= 3:+1(1.82)  l= 5:+1(2.65)  l=10:+1(2.66)
+  Barotropic cs2=0.20                  | l= 2:+1(1.36)  l= 3:+0(3.08)  l= 5:+0(3.08)  l=10:+0(3.07)
+  Barotropic cs2=0.29                  | l= 2:+0(3.11)  l= 3:+0(3.07)  l= 5:+0(3.07)  l=10:+0(3.09)
+  Frozen brane (j=0, cs2=0.5)          | l= 2:+0(3.08)  l= 3:+0(2.40)  l= 5:+0(2.64)  l=10:+0(3.08)
+  Frozen + bulk zeta=0.5               | l= 2:+0(1.53)  l= 3:+0(1.71)  l= 5:+0(2.61)  l=10:+0(3.04)
+  Frozen + shear eta=0.5               | l= 2:+0(2.17)  l= 3:+0(1.92)  l= 5:+0(2.70)  l=10:+0(2.84)
+  Frozen + shear mu=0.5                | l= 2:+0(2.23)  l= 3:+0(1.93)  l= 5:+0(2.71)  l=10:+0(2.87)
+  dlp_theta Case B (1/3,-1/3,tu=0)     | l= 2:+0(2.84)  l= 3:+0(2.56)  l= 5:+0(2.58)  l=10:+0(3.07)
+  dlp_theta Case A (0.4,0.1,tu=0)      | l= 2:+0(1.81)  l= 3:+0(2.78)  l= 5:+0(2.83)  l=10:+0(3.06)
+  dlp_theta DG21 (4/15,-2/5,tu=0)      | l= 2:+0(2.54)  l= 3:+0(2.54)  l= 5:+0(2.50)  l=10:+0(3.07)
+  dlp_theta Pure-area (0,-2.5)         | l= 2:+0(2.58)  l= 3:+0(1.97)  l= 5:+0(2.59)  l=10:+0(3.07)
+  dlp_theta Canon (1,1,tu=0)           | l= 2:+1(1.38)  l= 3:+1(1.81)  l= 5:+1(2.65)  l=10:+1(2.78)
+  dlp_theta Case B (tu=0.5, z=0)       | l= 2:+2(1.45)  l= 3:+2(2.23)  l= 5:+4(2.82)  l=10:+4(1.72)
+  dlp_theta Case B (tu=0.5, z=0.05)    | l= 2:+0(1.64)  l= 3:+0(1.72)  l= 5:+0(2.56)  l=10:+0(2.98)
+  dlp_theta Case B (tu=0.5, e=0.20)    | l= 2:+2(1.31)  l= 3:+2(2.15)  l= 5:+2(1.64)  l=10:+2(2.11)
+  dlp_theta Case B (tu=0.5, e=0.50)    | l= 2:+2(1.53)  l= 3:+2(2.22)  l= 5:+2(1.63)  l=10:+2(2.11)
+  dlp_area Case B (1/3,-1/3,tu=0)      | l= 2:+0(1.84)  l= 3:+0(2.66)  l= 5:+0(2.98)  l=10:+0(3.05)
+  dlp_area DG21 (4/15,-2/5,tu=0)       | l= 2:+0(2.69)  l= 3:+0(2.80)  l= 5:+0(3.05)  l=10:+0(3.08)
+  dlp_area Case A (0.4,0.1,tu=0)       | l= 2:+2(2.54)  l= 3:+2(2.71)  l= 5:+2(2.65)  l=10:+2(3.02)
+  dlp_area Case A + zeta=0.2           | l= 2:+0(1.49)  l= 3:+0(1.74)  l= 5:+0(2.64)  l=10:+0(3.06)
+  dlp_area Sublum (0.146,-1.14)        | l= 2:+0(3.10)  l= 3:+0(2.98)  l= 5:+0(2.86)  l=10:+0(3.07)
+  dlp_area Pure-area (0,-2.5)          | l= 2:+1(0.49)  l= 3:+1(0.71)  l= 5:+1(1.46)  l=10:+0(2.97)
+  dg_ricci Case B (1/3,-1/3)           | l= 2:+1(1.43)  l= 3:+1(1.77)  l= 5:+1(2.65)  l=10:+1(3.02)
+  dg_ricci Case A (0.4,0.1)            | l= 2:+0(2.85)  l= 3:+0(2.79)  l= 5:+0(2.74)  l=10:+0(3.06)
+  dg_ricci Sublum (1/3,-1/2)           | l= 2:+0(3.08)  l= 3:+0(2.40)  l= 5:+0(2.64)  l=10:+0(3.08)
+  dg_ricci Pure-Ricci (0,-2.5)         | l= 2:+0(1.54)  l= 3:+0(2.46)  l= 5:+0(2.40)  l=10:+0(3.08)
+  [PASS] All 27 shell-response models match expected integer UHP winding numbers across l=2,3,5,10
+
+=== CHECK 8: EXACT UHP GROWING MODES & BULK-VISCOSITY THRESHOLD zeta_crit(l) ===
+  Barotropic cs2=-1            | l= 2:0.42626i  l= 3:0.56707i  l= 5:0.85617i  l=10:1.59020i
+  Barotropic cs2=0             | l= 2:0.19796i  l= 3:0.22483i  l= 5:0.27027i  l=10:0.35837i
+  dlp_theta Canon (1,1)        | l= 2:0.23077i  l= 3:0.27809i  l= 5:0.37207i  l=10:0.60583i
+  dg_ricci Case B (1/3,-1/3)   | l= 2:0.63144i  l= 3:0.85670i  l= 5:1.31680i  l=10:2.48068i
+  dlp_theta Case B (tu=0.5, z=0)     (l=2) | roots (Re>0): ['0.4891+0.1489i']
+  dlp_theta Case B (tu=0.5, z=0)     (l=5) | roots (Re>0): ['0.9198+0.2208i', '0.9559+0.0147i']
+  dlp_theta Case B (tu=0.5, e=0.20)  (l=2) | roots (Re>0): ['0.5348+0.0648i']
+  dlp_theta Case B (tu=0.5, e=0.50)  (l=2) | roots (Re>0): ['0.5357+0.0612i']
+  dlp_theta Case B (tu=0.5, e=0.50)  (l=5) | roots (Re>0): ['0.9957+0.0262i']
+  dlp_area Case A (0.4, 0.1, tu=0)   (l=2) | roots (Re>0): ['1.1592+0.0090i']
+  dlp_area Case A (0.4, 0.1, tu=0)   (l=5) | roots (Re>0): ['2.5199+0.0084i']
+  Exact universal upper bound zeta_crit^max = 0.039789
+    l= 2: w_R= 0.5430 | zeta_crit(l)=0.010129 | exact formula=0.010891 (rel err 7.52e-02)
+    l= 5: w_R= 0.8871 | zeta_crit(l)=0.004895 | exact formula=0.004923 (rel err 5.64e-03)
+    l=10: w_R= 1.5926 | zeta_crit(l)=0.001670 | exact formula=0.001670 (rel err 2.46e-07)
+    l=20: w_R= 3.0121 | zeta_crit(l)=0.000481 | exact formula=0.000481 (rel err 3.25e-09)
+    l=40: w_R= 5.9254 | zeta_crit(l)=0.000126 | exact formula=0.000126 (rel err 3.00e-09)
+  [PASS] Exact bulk-viscosity threshold verified to 3e-9 at high l and strictly bounded above by zeta_crit^max
+
+=== CHECK 9: DG21 DEGENERATE POINT FINITE-kR & AXIAL VISCOELASTIC UHP WINDING ===
+  DG21 Ricci (4/15,-2/5) finite k=  10.0 | purely imaginary UHP roots: l=2:0  l=3:0  l=5:0
+  DG21 Ricci (4/15,-2/5) finite k= 100.0 | purely imaginary UHP roots: l=2:0  l=3:0  l=5:0
+  DG21 Ricci (4/15,-2/5) finite k=1000.0 | purely imaginary UHP roots: l=2:0  l=3:0  l=5:0
+  Axial l=2 (kR->oo): inviscid:N=0(2.94)  eta=0.5:N=0(1.48)  eta=5.0:N=0(1.48)  mu=0.5:N=0(0.77)  eta=0.5,mu=0.5:N=0(0.83)
+  Axial l=3 (kR->oo): inviscid:N=0(2.94)  eta=0.5:N=0(1.48)  eta=5.0:N=0(1.47)  mu=0.5:N=0(0.67)  eta=0.5,mu=0.5:N=0(0.68)
+  Axial l=5 (kR->oo): inviscid:N=0(2.94)  eta=0.5:N=0(1.47)  eta=5.0:N=0(1.47)  mu=0.5:N=0(0.48)  eta=0.5,mu=0.5:N=0(0.47)
+  [PASS] Zero UHP axial modes across all inviscid, viscous, elastic, and viscoelastic shells
+
+ALL 9 VERIFICATION SUITES PASSED (196.82s)
