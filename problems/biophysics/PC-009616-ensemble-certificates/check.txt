@@ -1,0 +1,7 @@
+Rg squared (bond units): 5651/588 - 64*t/49
+Normalized signatures: [1, t, 512000/(729*(80/9 - 16*t/9)**3), 1771561/(729*(121/9 - 32*t/9)**3), 68921/(729*(41/9 - 16*t/9)**3)]
+Synthetic moments: [1, 1/10, 363400/323433, 5922510893783/4961104194375, 9759696047/7046586855]
+Nonnegative dual certificate with exactly two double zeros: passed
+Step constant: 3/4 left mass interval [0.396184112, 0.402792113]
+Tail constant: 8 outside mass <= 0.035242673
+All inequalities checked with rational arithmetic
