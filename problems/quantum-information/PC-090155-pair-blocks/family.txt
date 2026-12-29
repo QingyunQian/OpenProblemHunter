@@ -1,0 +1,11 @@
+L=5 n=439 k=1 d=5 blocks/side=25 leaves/side=13 short-list checked
+L=6 n=635 k=1 d=6 blocks/side=36 leaves/side=18 short-list checked
+L=9 n=1439 k=1 d=9 blocks/side=81 leaves/side=41 rank and representatives checked
+L=13 n=3015 k=1 d=13 blocks/side=169 leaves/side=85 rank and representatives checked
+L=21 n=7895 k=1 d=21 blocks/side=441 leaves/side=221 rank and representatives checked
+cycle=5 physical=50 compressed=35 special=5 k=0
+cycle=9 physical=90 compressed=63 special=9 k=0
+cycle=17 physical=170 compressed=119 special=17 k=0
+cycle=33 physical=330 compressed=231 special=33 k=0
+cycle=65 physical=650 compressed=455 special=65 k=0
+OK

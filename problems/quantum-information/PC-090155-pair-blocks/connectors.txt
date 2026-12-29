@@ -1,0 +1,8 @@
+admissible words through length 16 18709
+through 8 rows {'track patterns': 24233, 'passing spacing': 2807}
+cyclic state 5 sites 35 ranks 15 20
+cyclic state 9 sites 63 ranks 27 36
+cyclic state 17 sites 119 ranks 51 68
+cyclic state 33 sites 231 ranks 99 132
+cyclic state 65 sites 455 ranks 195 260
+OK
