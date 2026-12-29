@@ -1,0 +1,134 @@
+PC-001842 Independent Verification Suite (threads=6)
+==============================================================================
+PILLAR 1: Exact 1D/Mellin STM (2+1) & 2-Body Numerov Potential Calibration
+==============================================================================
+  Exact 2+1 (1-) Efimov threshold alpha_Ef(2,1)    = 13.60696453  (lit: 13.6069657)
+  Exact 2+1 (1-) universal trimer alpha_c(2,1)     = 8.17259036  (lit:  8.17260)
+    2+1 exact log-grid alpha= 8.5: E3/E2 = 1.01438803
+    2+1 exact log-grid alpha= 9.0: E3/E2 = 1.04567897
+    2+1 exact log-grid alpha=10.0: E3/E2 = 1.14202786
+    2+1 exact log-grid alpha=11.0: E3/E2 = 1.30317310
+    2+1 exact log-grid alpha=12.0: E3/E2 = 1.59603189
+    2+1 exact log-grid alpha=13.0: E3/E2 = 2.31938218
+
+  Unitary single-Gaussian (mu=1, r0=1): v0=0.6710011627 (4*v0=2.68400465), r_eff/r0=2.02971384
+    Single-Gauss a=1, r0=0.060: V0=  -205.8093, r_eff=0.114309
+    Single-Gauss a=1, r0=0.040: V0=  -447.6083, r_eff=0.077871
+    Single-Gauss a=1, r0=0.025: V0= -1117.7478, r_eff=0.049448
+    Single-Gauss a=1, r0=0.010: V0= -6817.9134, r_eff=0.020090
+    Zero-r_eff two-Gauss r1=0.04: a=0.9999999994, r_eff=-2.63e-09
+PILLAR 1: ALL PASS
+
+==============================================================================
+PILLAR 2: Exact Zero-Range N-Center Bethe-Peierls BO & Td/Oh Selection Rules
+==============================================================================
+  [2A] Exact Unitary (1/a=0) N-Center BO Couplings at unit hyperradius rho=1:
+    N=2 dimer                             : kappa=0.40103087, C_N=kappa^2=0.16082576
+    N=3 equilateral triangle (D3h)        : kappa=0.85260550, C_N=kappa^2=0.72693614
+    N=4 regular tetrahedron (Td)          : kappa=1.28587053, C_N=kappa^2=1.65346303
+    N=5 regular trigonal bipyramid (D3h)  : kappa=1.78076619, C_N=kappa^2=3.17112823
+    N=5 regular square pyramid (C4v)      : kappa=1.76584349, C_N=kappa^2=3.11820323
+    N=6 regular octahedron (Oh)           : kappa=2.17759994, C_N=kappa^2=4.74194149
+
+  [2B] Exact Point-Group Antisymmetry Selection Rules (L <= 4):
+    N=4 Tetrahedron (Td -> A2)  allowed L^pi: ['0-(x1)', '3+(x1)', '4-(x1)']
+    N=6 Octahedron  (Oh -> A2u) allowed L^pi: ['3-(x1)']
+
+  [2C] Exact 5-Center BO Thresholds Outside a Regular-Tetrahedron (4+1) Core (face direction, r_hard=R_tet):
+    Finite a (R_tet=0.95 a)   : alpha_c(1s, 0-) =  24.342,  alpha_c(0d, 2-) =  63.114  (both >> 13.279)
+    Finite a (R_tet=0.60 a)   : alpha_c(1s, 0-) =  21.651,  alpha_c(0d, 2-) =  60.112  (both >> 13.279)
+    Finite a (R_tet=0.45 a)   : alpha_c(1s, 0-) =  20.875,  alpha_c(0d, 2-) =  59.798  (both >> 13.279)
+    Exact Unitary (1/a = 0)   : alpha_c(1s, 0-) =  19.534,  alpha_c(0d, 2-) =  61.924  (both >> 13.279)
+PILLAR 2: ALL PASS
+
+==============================================================================
+PILLAR 3: Exact Zero-Range Momentum-Space STM-ECG + Galilean-Boosted RGM (clang++)
+==============================================================================
+
+[3A] Exact Zero-Range N=2 (1-) STM-ECG vs 1D Log-Grid Benchmark
+  N=2 (1-) alpha=12.0 at exact E3/E2=1.596034: lam0=1.00000233 (err=2.33e-06)
+  N=2 (1-) alpha=13.0 at exact E3/E2=2.319396: lam0=1.00030670 (err=3.07e-04)
+
+[3B] Exact Zero-Range N=3 (1+) Tetramer & Positive-Control 3->4 Pentamer RGM
+  N=3 (1+) alpha=10.0 (K=85): E4/E2 = 1.178472
+  N=3 (1+) alpha=11.0 (K=85): E4/E2 = 1.425485
+  N=3 (1+) alpha=12.0 (K=85): E4/E2 = 1.959143
+  N=3 (1+) alpha=13.0 (K=85): E4/E2 = 3.939172
+  [POSITIVE CONTROL 3->4 RGM] alpha=12.0: lam3=1.000000 -> lam4_rgm=0.961550 (diff = -0.038450 < 0 => BOUND PENTAMER DETECTED!)
+
+[3C] Exact Zero-Range N=4 Pentamer Cores, N=5 Hexamer & N=6 Heptamer RGM (alpha = 11.0 .. 13.25)
+  === alpha=11.00 | N=4 (0-) K4=90 E4/E2=1.45152 lam4=1.00000000 dlam4/dE=0.34508 ===
+    N=5 ch= 0- (R=10): lam0-lam4=+0.00000027 w_cont=1.000 | a_AP/a = +2.393 (REPULSIVE, a_AP*sqrt(E4)=+2.88)
+    N=5 ch=2-5 (R=10): lam0-lam4=+0.00000063 w_cont=1.000
+  === alpha=12.00 | N=4 (0-) K4=95 E4/E2=2.07904 lam4=0.99999999 dlam4/dE=0.24236 ===
+    N=5 ch= 0- (R=10): lam0-lam4=+0.00000017 w_cont=1.000 | a_AP/a = +1.341 (REPULSIVE, a_AP*sqrt(E4)=+1.93)
+    N=5 ch=2-5 (R=10): lam0-lam4=+0.00000041 w_cont=1.000
+    N=6 ch=2-5 (K4=45, E4=1.5270, R=8): lam0-lam4=+0.00000125 w_cont=1.000
+    N=6 ch= 0- (K4=45, E4=1.5270, R=8): lam0-lam4=+0.00000092 w_cont=1.000
+  === alpha=13.00 | N=4 (0-) K4=95 E4/E2=4.79833 lam4=1.00000000 dlam4/dE=0.11009 ===
+    N=5 ch= 0- (R=10): lam0-lam4=+0.00000007 w_cont=1.000 | a_AP/a = +0.523 (REPULSIVE, a_AP*sqrt(E4)=+1.15)
+    N=5 HYBRID(+Kf=50) ch= 0-: lam0-lam4=+0.00000005
+    N=5 ch=2-5 (R=10): lam0-lam4=+0.00000017 w_cont=1.000
+    N=5 HYBRID(+Kf=50) ch=2-5: lam0-lam4=+0.00000017
+    N=6 ch=2-5 (K4=45, E4=3.7448, R=8): lam0-lam4=+0.00000048 w_cont=1.000
+    N=6 ch= 0- (K4=45, E4=3.7448, R=8): lam0-lam4=+0.00000036 w_cont=1.000
+  === alpha=13.20 | N=4 (0-) K4=95 E4/E2=6.76710 lam4=0.99999997 dlam4/dE=0.08088 ===
+    N=5 ch= 0- (R=10): lam0-lam4=+0.00000005 w_cont=1.000 | a_AP/a = +0.372 (REPULSIVE, a_AP*sqrt(E4)=+0.97)
+    N=5 ch=2-5 (R=10): lam0-lam4=+0.00000012 w_cont=1.000
+    N=6 ch=2-5 (K4=45, E4=3.6345, R=8): lam0-lam4=+0.00000053 w_cont=1.000
+    N=6 ch= 0- (K4=45, E4=3.6345, R=8): lam0-lam4=+0.00000039 w_cont=1.000
+  === alpha=13.25 | N=4 (0-) K4=95 E4/E2=4.59507 lam4=0.99999999 dlam4/dE=0.11611 ===
+    N=5 ch= 0- (R=10): lam0-lam4=+0.00000007 w_cont=1.000 | a_AP/a = +4.453 (REPULSIVE, a_AP*sqrt(E4)=+9.55)
+    N=5 ch=2-5 (R=10): lam0-lam4=+0.00000018 w_cont=1.000
+    N=6 ch=2-5 (K4=45, E4=3.2112, R=8): lam0-lam4=+0.00000060 w_cont=1.000
+    N=6 ch= 0- (K4=45, E4=3.2112, R=8): lam0-lam4=+0.00000044 w_cont=1.000
+
+[3D] Unrestricted Multi-Channel Zero-Range STM-ECG Survey (alpha=13.0, E=4.7983)
+  Unrestricted N=5 ch= 0- (K=50): lam0 = 1.591020 (> 1.0)
+  Unrestricted N=5 ch=2-5 (K=50): lam0 = 1.976368 (> 1.0)
+  Unrestricted N=5 ch= 2- (K=50): lam0 = 2.190511 (> 1.0)
+  Unrestricted N=5 ch= 1+ (K=50): lam0 = 1.786399 (> 1.0)
+  Unrestricted N=5 ch= 1- (K=50): lam0 = 2.027477 (> 1.0)
+  Unrestricted N=5 ch= 0+ (K=50): lam0 = 2.190513 (> 1.0)
+  Unrestricted N=5 ch= 2+ (K=50): lam0 = 2.190511 (> 1.0)
+  Unrestricted N=5 ch= 3- (K=50): lam0 = 2.190518 (> 1.0)
+  Unrestricted N=6 ch=2-5 (K=30): lam0 = 2.118090 (> 1.0)
+  Unrestricted N=6 ch= 0- (K=30): lam0 = 2.135438 (> 1.0)
+  Unrestricted N=6 ch= 3- (K=30): lam0 = 2.190540 (> 1.0)
+  Unrestricted N=6 ch= 1- (K=30): lam0 = 2.190716 (> 1.0)
+PILLAR 3 (STM-ECG + RGM): ALL PASS
+
+==============================================================================
+PILLAR 4: Independent Coordinate-Space Finite-Range Gaussian ECG (clang++)
+==============================================================================
+
+[4A] Coordinate-Space ECG Exact 3D Harmonic Oscillator Unit Tests (N=1..6)
+               N=1 0+ (0s): E=1.5000000000 (err=4.44e-16)
+            N=2 1- (0s 0p): E=4.0000000000 (err=2.22e-15)
+          N=3 1+ (0s 0p^2): E=6.5000000000 (err=1.60e-14)
+          N=4 0- (0s 0p^3): E=9.0000000000 (err=3.55e-15)
+      N=5 2-5 (0s 0p^3 0d): E=12.5000000000 (err=4.85e-11)
+  N=6 (all 8 channels): min variational HO energy = 35.5800 (>= 16.0)
+
+[4B] Coordinate-Space 2-Body Dimer Calibration Cross-Check
+    Single-Gauss r0=0.06: E2_ECG=-0.5668577  E2_Numerov=-0.5668577  (err=6.04e-08)
+    Single-Gauss r0=0.04: E2_ECG=-0.5431818  E2_Numerov=-0.5431825  (err=6.79e-07)
+      Zero-r_eff r1=0.04: E2_ECG=-0.4996334  E2_Numerov=-0.4996406  (err=7.25e-06)
+
+[4C] Free-Space 2+1 (1-) Range Convergence (alpha=9.0, 10.0) & Gaussian Resonance (alpha=12.5)
+  alpha= 9.0: E3/|E2_ZR| at r0=(0.06, 0.025, 0.010) = (2.301, 1.338, 1.065) -> monotonically approaching universal ZR limit
+  alpha=10.0: E3/|E2_ZR| at r0=(0.06, 0.025, 0.010) = (3.272, 2.135, 1.282) -> monotonically approaching universal ZR limit
+  alpha=12.5: E3/|E2_ZR| at r0=(0.06, 0.025, 0.010) = (6.335, 9.209, 14.989) -> DIVES as r0->0 (Blume-Daily 2010 non-universal Gaussian resonance!)
+
+[4D] Unitary Harmonic-Trap (omega=1, 1/a=0, r0=0.05) vs Bazak PRA 96, 022708 (2017)
+  TRAP N=4  0- alpha= 1.0: E_rel=7.4031  (Bazak 2017 ZR=7.4200)
+  TRAP N=4  0- alpha= 5.0: E_rel=6.1019  (Bazak 2017 ZR=6.2800)
+  TRAP N=5  0- alpha= 1.0: E_rel=10.6335  (Bazak 2017 ZR=10.7300)
+  TRAP N=5 2-5 alpha= 1.0: E_rel=10.8310  (Bazak 2017 ZR=10.8400)
+  TRAP N=5  0- alpha= 5.0: E_rel=9.1335  (Bazak 2017 ZR=9.3700)
+  TRAP N=5 2-5 alpha= 5.0: E_rel=9.3181  (Bazak 2017 ZR=9.4900)
+PILLAR 4 (COORDINATE-SPACE ECG): ALL PASS
+
+==============================================================================
+ALL FOUR INDEPENDENT VERIFICATION PILLARS PASSED (elapsed 924.6s)
+==============================================================================
