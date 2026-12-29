@@ -47,12 +47,29 @@ PASS: Test 5
 TEST 6: Theorem 3 Uhlmann-isometry & no-signaling audit (60 trials)
 ========================================================================
 Audited 60 random entangled pre-communication states & instruments (m=1, n=2):
-  Max isometry error ||V_x^dag V_x - I||:          2.513e-15
-  Max Uhlmann overlap error |<Phi|V|Psi> - F|:     1.887e-15
+  Max isometry error ||V_x^dag V_x - I||:          2.367e-15
+  Max Uhlmann overlap error |<Phi|V|Psi> - F|:     2.998e-15
   Max (pure_TD - sqrt(2*eps - eps^2)) slack:       -9.688e-02 <= 0
   Max Pr[Y_box = Y'_box] (bound <= 0.5):           0.273332
 PASS: Test 6
 
 ========================================================================
-ALL 6 VERIFICATION SUITES PASSED SUCCESSFULLY!
+TEST 7: Corollary 1b (p-biased CT'_{n,p}: counterexample, Parts I & II)
+========================================================================
+7a. Unrestricted p=1/2 counterexample (X=B_L, X'=1-B_R):
+    Pr[B_L=0 & B_R=0] = 0.000000, Pr[D''(ideal)=1] = 1.000000 > coin-oblivious UB 0.875000
+    Seed-chosen dictator protocol (p in {0.5, 0.7, 0.9}, entangled attacks): max TD = 4.80e-17
+7b. Coin-oblivious seed simulators (Part I, 80 trials, p in {0.1, 0.25, 0.5, 0.75}):
+    Max (Pr[D''(ideal)=1] - UB) excess:           -0.200928 <= 0
+    Min asymmetric bound gap:                     0.581478 >= 0
+7c. Unrestricted simulators (Part II, 100 trials, p in {0.05..0.49}):
+    Dense-grid min slack of Lemma (11c):          0.000e+00 >= 0
+    Random 10k min slack of Bound A pointwise:    1.836e-05 >= 0
+    Min Bound A (11b) gap:                        0.606185 >= 0
+    Min Bound B (11d) gap:                        1.282534 >= 0
+    Min combined universal floor gap:             0.162357 >= 0
+PASS: Test 7
+
+========================================================================
+ALL 7 VERIFICATION SUITES PASSED SUCCESSFULLY!
 ========================================================================

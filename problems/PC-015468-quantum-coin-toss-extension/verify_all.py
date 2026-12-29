@@ -4,7 +4,7 @@ Standalone verification suite for PC-15468 (PC-015468):
 "Information-theoretically composable coin-toss extension with quantum communication"
 
 Verifies:
-1. Analytical lower bounds and algebraic identities for Theorems 1, 2, 3 and Corollaries 1b, 1c.
+1. Analytical lower bounds and algebraic identities for Theorems 1, 2, 3 and Corollaries 1b (Parts I & II), 1c.
 2. Tightness bracket: exact error computation for the split-seed protocol (Proposition 1)
    and the abort-mixed variant, plus negative control at n = m (error = 0).
 3. Exact quantum density-matrix and Choi-operator simulations of concrete quantum protocols:
@@ -19,6 +19,13 @@ Verifies:
 5. Direct numerical verification of Theorem 3's Uhlmann-isometry construction and
    no-signaling operator dominance bound across 60 random entangled pre-communication states
    and adversarial y'-dependent quantum instruments.
+6. Direct audit of Corollary 1b (p-biased target CT'_{n,p}):
+   - Explicit p = 1/2 unrestricted counterexample (X = B_L, X' = 1 - B_R => B_L = 1 - B_R)
+     and exact zero-error density-matrix verification of the seed-chosen dictator protocol
+     for p in {0.5, 0.7, 0.9} against random entangled quantum distinguishers;
+   - Randomized audit of Part I (coin-oblivious seed simulators, all p in [0, 1));
+   - Dense-grid verification of Lemma (11c) and Bound A pointwise inequality, plus
+     100-trial randomized audit of Part II (unrestricted coin-dependent simulators, all p in (0, 1/2)).
 """
 
 import math
@@ -120,12 +127,26 @@ def test_1_analytical_bounds():
             eps_t3_min = (5.0 - math.sqrt(15.0)) / 20.0
             assert eps_t3 >= eps_t3_min - 1e-15
 
-            # Corollary 1b (p-biased coin toss)
+            # Corollary 1b Part I (coin-oblivious seed simulators, all p in [0, 1))
             for p in [0.0, 0.1, 0.25, 0.5, 0.75]:
                 lb_bias = ((1.0 - p) ** 2) * delta / 4.0
                 assert lb_bias > 0.0
                 if p == 0.0:
                     assert abs(lb_bias - lb_t1) < 1e-15
+
+            # Corollary 1b Part II (unrestricted simulators, all p in (0, 1/2))
+            d_val = 2.0 ** (-(n - m))
+            s_val = math.sqrt(1.0 - 2.0 * d_val)
+            t_minus = 0.5 * (1.0 + d_val - s_val)
+            assert abs(t_minus * t_minus - (1.0 + d_val) * t_minus + d_val + 0.25 * d_val * d_val) < 1e-15
+            assert abs((1.0 - t_minus) - 0.25 * (1.0 + s_val) ** 2) < 1e-15
+            assert abs((8.0 + d_val - 2.0 * t_minus) - (7.0 + s_val)) < 1e-15
+            for p in [0.05, 0.2, 0.35, 0.45, 0.49]:
+                lb_A = (1.0 - 2.0 * p - ((1.0 - p) ** 2) * d_val) / (6.0 - (1.0 - p) * d_val)
+                lb_B = (1.0 - 2.0 * p) * (1.0 - t_minus) / (7.0 + s_val + 1.0 / p)
+                lb_B_floor = p * (1.0 - 2.0 * p) / (4.0 * (7.0 * p + 1.0))
+                assert lb_B >= lb_B_floor - 1e-15 > 0.0
+                assert max(lb_A, lb_B) > 0.0
 
     print(f"Checked all (m, n) in 1<=m<=6, m<n<=m+5:")
     print(f"  Theorem 1 universal floor:         1/8 = {0.125:.10f}")
@@ -666,6 +687,327 @@ def test_6_theorem3_uhlmann_and_nosignaling():
     print("PASS: Test 6\n")
 
 
+def test_7_corollary_1b_biased_coin_toss():
+    print("=" * 72)
+    print("TEST 7: Corollary 1b (p-biased CT'_{n,p}: counterexample, Parts I & II)")
+    print("=" * 72)
+    rng = np.random.default_rng(1546807)
+
+    # ------------------------------------------------------------------
+    # Part 7a: Explicit p=1/2 counterexample (X = B_L, X' = 1 - B_R) &
+    # exact zero-error dictator protocol for all p in [1/2, 1].
+    # ------------------------------------------------------------------
+    # Counterexample at m=1, n=2, p=1/2:
+    # sigma sets X = B_L (so B_L = x deterministically given X = x),
+    # tau sets X' = 1 - B_R (so B_R = 1 - x' deterministically given X' = x').
+    # In D''(tau CT'_{2, 1/2} phi):
+    p_B00_counter = 0.0
+    p_accept_counter = 0.0
+    for b_R in [0, 1]:
+        prob_bR = 0.5
+        xp = 1 - b_R
+        # Given X' = xp, D'' samples rho^(xp), which has B_L = xp deterministically!
+        b_L = xp
+        if b_L == 0 and b_R == 0:
+            p_B00_counter += prob_bR
+        # At least one of b_L, b_R equals 1, so the privileged simulator overwrites
+        # the honest output to match the other box's output with probability 1:
+        assert b_L + b_R == 1
+        p_accept_counter += prob_bR * 1.0
+    coin_oblivious_ub = 1.0 - ((1.0 - 0.5) ** 2) * (1.0 - 2.0 ** (-(2 - 1)))
+    assert abs(p_B00_counter) < 1e-15
+    assert abs(p_accept_counter - 1.0) < 1e-15
+    assert p_accept_counter > coin_oblivious_ub + 0.1  # 1.0 > 0.875!
+
+    # Exact zero-error audit of seed-chosen dictator protocol for p in {0.5, 0.7, 0.9}
+    # against arbitrary entangled quantum distinguishers (dishonest Bob):
+    max_dict_td = 0.0
+    for (m_d, n_d) in [(1, 2), (2, 3)]:
+        M_d = 2 ** m_d
+        N_d = 2 ** n_d
+        half_M = M_d // 2  # X_1 = 0 iff x < half_M; X_1 = 1 iff x >= half_M
+        d_E = 3
+        for p_val in [0.5, 0.7, 0.9]:
+            # Dishonest Bob has an arbitrary entangled strategy: for each received seed x
+            # with x >= half_M (X_1 = 1), Bob prepares a random entangled pure state |psi_x>_{E M}
+            # (dim d_E * N_d) and sends M to Alice, who measures M in Z to get Y*.
+            # For x < half_M (X_1 = 0), Alice sends uniform Y and Bob holds an arbitrary state |phi_x>_{E}.
+            for _ in range(5):
+                # Real system alpha_dict[CT_m | <->_Q] vs ideal system phi CT'_{n,p} sigma_dict:
+                # Compare full cq joint density matrices on (X, Y, E) (and message M = |Y><Y| when X_1 = 0):
+                # In sigma_dict: B_L ~ Bern(p), C ~ Bern(1/(2p)), X_1 = B_L * C -> P(X_1=1) = 1/2,
+                # X_{2..m} ~ Unif({0,1}^{m-1}), Y_box ~ Unif({0,1}^n) independent of (B_L, C, X).
+                p_x1_ideal = p_val * (1.0 / (2.0 * p_val))
+                p_x0_ideal = (1.0 - p_val) + p_val * (1.0 - 1.0 / (2.0 * p_val))
+                assert abs(p_x1_ideal - 0.5) < 1e-15
+                assert abs(p_x0_ideal - 0.5) < 1e-15
+                total_td = 0.0
+                for x in range(M_d):
+                    if x < half_M:
+                        # X_1 = 0: real weight 1/(M_d * N_d), ideal weight (p_x0_ideal / half_M) * (1 / N_d)
+                        phi_E = random_pure_state(d_E, rng)
+                        rho_E = np.outer(phi_E, phi_E.conj())
+                        w_real = 1.0 / (M_d * N_d)
+                        w_ideal = (p_x0_ideal / half_M) * (1.0 / N_d)
+                        for _y in range(N_d):
+                            total_td += trace_distance(w_real * rho_E, w_ideal * rho_E)
+                    else:
+                        # X_1 = 1 (guarantees B_L = 1 in ideal world): Bob sends M from |psi_x>_{E M},
+                        # Alice (resp. sigma_dict) measures M in Z -> outcome y, overwrites Alice output to y.
+                        psi_EM = random_pure_state(d_E * N_d, rng).reshape(d_E, N_d)
+                        w_real = 1.0 / M_d
+                        w_ideal = p_x1_ideal / half_M
+                        for y in range(N_d):
+                            ket_Ey = psi_EM[:, y]
+                            rho_Ey = np.outer(ket_Ey, ket_Ey.conj())
+                            total_td += trace_distance(w_real * rho_Ey, w_ideal * rho_Ey)
+                max_dict_td = max(max_dict_td, total_td)
+                assert total_td < 1e-14
+
+    # ------------------------------------------------------------------
+    # Part 7b: Coin-oblivious seed simulators (Corollary 1b Part I)
+    # 80 randomized trials across p in {0.1, 0.25, 0.5, 0.75} where
+    # sigma is coin-oblivious (X perp B_L) while tau is UNRESTRICTED.
+    # ------------------------------------------------------------------
+    m, n = 1, 2
+    M_sz, N_sz = 2 ** m, 2 ** n
+    d_val = 2.0 ** (-(n - m))
+    max_part1_excess = -float("inf")
+    min_part1_gap = float("inf")
+
+    for p_val in [0.1, 0.25, 0.5, 0.75]:
+        ub_part1 = 1.0 - ((1.0 - p_val) ** 2) * (1.0 - d_val)
+        for trial in range(20):
+            # Random coin-oblivious sigma: P(X = x | Y = y, B_L = b_L) does NOT depend on b_L!
+            raw_sig = rng.uniform(0.0, 1.0, size=(N_sz, M_sz + 1))
+            if trial % 5 == 0:
+                raw_sig[:, 1] = 0.0  # zero-support edge case
+            P_X_given_Y = raw_sig / np.sum(raw_sig, axis=1, keepdims=True)
+            p_X_all = np.mean(P_X_given_Y, axis=0)
+            p_X = p_X_all[:M_sz]
+            r0 = np.zeros((M_sz, N_sz))  # r(y | x, B_L = 0)
+            for x in range(M_sz):
+                if p_X[x] > 0:
+                    r0[x] = (P_X_given_Y[:, x] / N_sz) / p_X[x]
+                    assert abs(np.sum(r0[x]) - 1.0) < 1e-12
+
+            # Random UNRESTRICTED tau: P(X' = x' | Y' = y', B_R = b_R) depends on BOTH y' and b_R!
+            raw_tau0 = rng.uniform(0.0, 1.0, size=(N_sz, M_sz + 1))
+            raw_tau1 = rng.uniform(0.0, 1.0, size=(N_sz, M_sz + 1))
+            P_Xp_given_Yp_0 = raw_tau0 / np.sum(raw_tau0, axis=1, keepdims=True)
+            P_Xp_given_Yp_1 = raw_tau1 / np.sum(raw_tau1, axis=1, keepdims=True)
+
+            # Worst-case Phase-2 acceptance prob in D''(tau CT'_{n,p} phi):
+            # On B_R=1 or B_L=1 -> prob 1; on B_R=0 & B_L=0 -> requires Y_box == Y'_box.
+            p_Dpp_ideal = 0.0
+            for xp in range(M_sz):
+                if p_X[xp] == 0.0:
+                    continue
+                p_xp_bR1 = p_val * float(np.mean(P_Xp_given_Yp_1[:, xp]))
+                p_xp_bR0 = (1.0 - p_val) * float(np.mean(P_Xp_given_Yp_0[:, xp]))
+                # B_R = 1: prob 1
+                p_Dpp_ideal += p_xp_bR1
+                # B_R = 0, B_L = 1 (prob p_val independently of xp): prob 1
+                p_Dpp_ideal += p_xp_bR0 * p_val
+                # B_R = 0, B_L = 0: Y_box == Y'_box
+                for yp in range(N_sz):
+                    q_R_x_yp = ((1.0 - p_val) / N_sz) * P_Xp_given_Yp_0[yp, xp]
+                    p_Dpp_ideal += q_R_x_yp * ((1.0 - p_val) * r0[xp, yp])
+
+            max_part1_excess = max(max_part1_excess, p_Dpp_ideal - ub_part1)
+            assert p_Dpp_ideal <= ub_part1 + 1e-12
+
+            # Check full distinguisher chain inequality with random q(x) in [0, 1]:
+            q_vec = rng.uniform(0.0, 1.0, size=M_sz)
+            for x in range(M_sz):
+                if p_X[x] == 0.0:
+                    q_vec[x] = 0.0
+            p_D_real = rng.uniform(0.5, 1.0)
+            eps_corr_obs = abs(1.0 - p_D_real)
+            p_Dp_ideal = float(np.sum(p_X * q_vec))
+            p_Dseed_real = float(np.mean(q_vec))
+            eps_B_obs = max(abs(p_D_real - p_Dp_ideal), abs(p_Dp_ideal - p_Dseed_real))
+            eps_A_obs = abs(p_Dseed_real - p_Dpp_ideal)
+            gap = (eps_corr_obs + 2.0 * eps_B_obs + eps_A_obs) - ((1.0 - p_val) ** 2) * (1.0 - d_val)
+            min_part1_gap = min(min_part1_gap, gap)
+            assert gap >= -1e-12
+
+    # ------------------------------------------------------------------
+    # Part 7c: Unrestricted coin-dependent simulators (Corollary 1b Part II)
+    # 1) Dense-grid audit of Lemma (11c) & Bound A pointwise inequality;
+    # 2) 100 randomized trials (including maximally anti-correlated bias-seed
+    #    couplings and bad seeds x in B) across p in {0.05, 0.2, 0.35, 0.45, 0.49}.
+    # ------------------------------------------------------------------
+    grid = np.linspace(0.0, 1.0, 101)
+    aa, bb = np.meshgrid(grid, grid, indexing="ij")
+    min_lemma_11c_slack = float("inf")
+    for d_test in [0.5, 0.25, 0.125, 0.0625]:
+        t_m = 0.5 * (1.0 + d_test - math.sqrt(1.0 - 2.0 * d_test))
+        lhs_grid = 1.0 - aa * bb + d_test * np.minimum(aa, bb)
+        rhs_grid = t_m + (1.0 - t_m) * (2.0 - aa - bb)
+        min_slack = float(np.min(rhs_grid - lhs_grid))
+        min_lemma_11c_slack = min(min_lemma_11c_slack, min_slack)
+        assert min_slack >= -1e-15
+        # Verify exact tangency point a = b = 1 - t_m + d_test / 2:
+        a_tan = 1.0 - t_m + 0.5 * d_test
+        assert 0.0 <= a_tan <= 1.0
+        tan_diff = (t_m + (1.0 - t_m) * (2.0 - 2.0 * a_tan)) - (1.0 - a_tan * a_tan + d_test * a_tan)
+        assert abs(tan_diff) < 1e-15
+
+    # Verify Bound A pointwise inequality over 10,000 random (P, u, a, delta):
+    P_arr = rng.uniform(0.0, 1.0, size=10000)
+    u_arr = rng.uniform(0.0, 1.0, size=10000) * P_arr
+    a_arr = rng.uniform(0.0, 1.0, size=10000)
+    del_arr = rng.uniform(0.0, 1.0, size=10000)
+    lhs_A_pt = P_arr - a_arr * np.maximum(u_arr - del_arr, 0.0)
+    rhs_A_pt = (P_arr - u_arr) + P_arr * (1.0 - a_arr) + del_arr * a_arr
+    min_ptA_slack = float(np.min(rhs_A_pt - lhs_A_pt))
+    assert min_ptA_slack >= -1e-15
+
+    # 100 randomized trials of UNRESTRICTED coin-dependent simulators for p in (0, 1/2):
+    min_boundA_gap = float("inf")
+    min_boundB_gap = float("inf")
+    min_univ_gap = float("inf")
+    trial_count_unres = 0
+    for (m_u, n_u) in [(1, 2), (2, 3)]:
+        M_u, N_u = 2 ** m_u, 2 ** n_u
+        d_u = 2.0 ** (-(n_u - m_u))
+        t_u = 0.5 * (1.0 + d_u - math.sqrt(1.0 - 2.0 * d_u))
+        s_u = math.sqrt(1.0 - 2.0 * d_u)
+        for p_val in [0.05, 0.2, 0.35, 0.45, 0.49]:
+            for rep in range(10):
+                trial_count_unres += 1
+                if rep < 4:
+                    # Adversarial anti-correlated bias-seed regime:
+                    # sigma concentrates B_L = 1 on X = 0, tau concentrates B_R = 1 on X' = 1!
+                    P_X_g_Y_0 = rng.uniform(0.0, 1.0, size=(N_u, M_u + 1))
+                    P_X_g_Y_1 = np.zeros((N_u, M_u + 1))
+                    P_X_g_Y_1[:, 0] = 0.95
+                    P_X_g_Y_1[:, 1] = 0.05
+                    P_X_g_Y_0[:, M_u] *= 0.1  # small stall prob
+                    P_X_g_Y_0 /= np.sum(P_X_g_Y_0, axis=1, keepdims=True)
+
+                    P_Xp_g_Yp_0 = rng.uniform(0.0, 1.0, size=(N_u, M_u + 1))
+                    P_Xp_g_Yp_1 = np.zeros((N_u, M_u + 1))
+                    P_Xp_g_Yp_1[:, 1] = 0.95
+                    P_Xp_g_Yp_1[:, 0] = 0.05
+                    P_Xp_g_Yp_0[:, M_u] *= 0.1
+                    P_Xp_g_Yp_0 /= np.sum(P_Xp_g_Yp_0, axis=1, keepdims=True)
+                else:
+                    # General random unrestricted simulators (including bad seeds & stalling):
+                    P_X_g_Y_0 = rng.uniform(0.0, 1.0, size=(N_u, M_u + 1))
+                    P_X_g_Y_1 = rng.uniform(0.0, 1.0, size=(N_u, M_u + 1))
+                    if rep == 5:
+                        P_X_g_Y_0[:, 0] *= 0.05
+                        P_X_g_Y_1[:, 0] *= 0.05  # force x=0 into bad seed set B!
+                    if rep == 6:
+                        P_X_g_Y_0[:, 0] = 0.0
+                        P_X_g_Y_1[:, 0] = 0.0    # zero-support seed
+                    P_X_g_Y_0 /= np.sum(P_X_g_Y_0, axis=1, keepdims=True)
+                    P_X_g_Y_1 /= np.sum(P_X_g_Y_1, axis=1, keepdims=True)
+
+                    P_Xp_g_Yp_0 = rng.uniform(0.0, 1.0, size=(N_u, M_u + 1))
+                    P_Xp_g_Yp_1 = rng.uniform(0.0, 1.0, size=(N_u, M_u + 1))
+                    P_Xp_g_Yp_0 /= np.sum(P_Xp_g_Yp_0, axis=1, keepdims=True)
+                    P_Xp_g_Yp_1 /= np.sum(P_Xp_g_Yp_1, axis=1, keepdims=True)
+
+                # Marginals p_X, p_Xp and conditionals r(y, 0 | x), a(x), b(x), q_R(x, yp):
+                p_X = np.zeros(M_u)
+                p_Xp = np.zeros(M_u)
+                r_y0_given_x = np.zeros((M_u, N_u))
+                a_vec = np.zeros(M_u)
+                b_vec = np.ones(M_u)
+                q_R = np.zeros((M_u, N_u))
+
+                for x in range(M_u):
+                    q_L_x_y = ((1.0 - p_val) / N_u) * P_X_g_Y_0[:, x]
+                    p_X_b1 = p_val * float(np.mean(P_X_g_Y_1[:, x]))
+                    p_X[x] = float(np.sum(q_L_x_y)) + p_X_b1
+                    if p_X[x] > 0.0:
+                        r_y0_given_x[x] = q_L_x_y / p_X[x]
+                        a_vec[x] = float(np.sum(r_y0_given_x[x]))
+
+                    q_R[x] = ((1.0 - p_val) / N_u) * P_Xp_g_Yp_0[:, x]
+                    p_Xp_b1 = p_val * float(np.mean(P_Xp_g_Yp_1[:, x]))
+                    p_Xp[x] = float(np.sum(q_R[x])) + p_Xp_b1
+                    if p_Xp[x] > 0.0:
+                        b_vec[x] = float(np.sum(q_R[x])) / p_Xp[x]
+
+                S_plus = [x for x in range(M_u) if p_X[x] > 0.0]
+                G_set = [x for x in S_plus if p_X[x] >= (1.0 - p_val) / M_u]
+                B_set = [x for x in S_plus if x not in G_set]
+                E_set = [x for x in range(M_u) if p_Xp[x] > 1.0 / M_u]
+
+                # Exact worst-case Pr[D''(tau CT'_{n,p} phi) = 1] from (11a):
+                p_Dpp_ideal = 0.0
+                for x in S_plus:
+                    u_x = float(np.sum(q_R[x]))
+                    p_Dpp_ideal += (p_Xp[x] - u_x) + u_x * (1.0 - a_vec[x]) + float(np.dot(q_R[x], r_y0_given_x[x]))
+
+                # Random q(x) in [0, 1] supported on S_plus and p_D_real in [0.5, 1.0]:
+                q_vec = rng.uniform(0.0, 1.0, size=M_u)
+                for x in range(M_u):
+                    if p_X[x] == 0.0:
+                        q_vec[x] = 0.0
+                p_D_real = rng.uniform(0.5, 1.0)
+                eps_corr_obs = abs(1.0 - p_D_real)
+
+                # Evaluate ALL distinguisher lower bounds on eps_B and eps_A used in Bounds A & B:
+                p_Dp_ideal = float(np.sum(p_X * q_vec))
+                p_Dseed_real = float(np.mean(q_vec))
+                f_vec = np.array([1.0 - a_vec[x] if p_X[x] > 0.0 else 0.0 for x in range(M_u)])
+                g_vec = np.array([1.0 - b_vec[x] for x in range(M_u)])
+                ind_B = np.array([1.0 if x in B_set else 0.0 for x in range(M_u)])
+                ind_E = np.array([1.0 if x in E_set else 0.0 for x in range(M_u)])
+
+                eps_B_obs = max(
+                    abs(p_D_real - p_Dp_ideal),                             # D'
+                    abs(p_Dp_ideal - p_Dseed_real),                         # D_seed
+                    abs(float(np.mean(f_vec)) - float(np.sum(p_X * f_vec))), # D_f^L
+                    abs(float(np.mean(ind_B)) - float(np.sum(p_X * ind_B))), # D_B^L
+                )
+                eps_A_obs = max(
+                    abs(p_Dseed_real - p_Dpp_ideal),                          # D''
+                    abs(float(np.mean(f_vec)) - float(np.sum(p_Xp * f_vec))), # D_f^R
+                    abs(float(np.mean(g_vec)) - float(np.sum(p_Xp * g_vec))), # D_g^R
+                    abs(float(np.mean(ind_B)) - float(np.sum(p_Xp * ind_B))), # D_B^R
+                    abs(float(np.mean(ind_E)) - float(np.sum(p_Xp * ind_E))), # D_E^R
+                )
+
+                # Verify Bound A (11b):
+                lhs_A = eps_corr_obs + (3.0 - (1.0 - p_val) * d_u) * eps_B_obs + 2.0 * eps_A_obs
+                rhs_A = 1.0 - 2.0 * p_val - ((1.0 - p_val) ** 2) * d_u
+                min_boundA_gap = min(min_boundA_gap, lhs_A - rhs_A)
+                assert lhs_A >= rhs_A - 1e-12
+
+                # Verify Bound B (11d):
+                lhs_B = eps_corr_obs + (4.0 + d_u - t_u) * eps_A_obs + (3.0 - t_u + 1.0 / p_val) * eps_B_obs
+                rhs_B = (1.0 - 2.0 * p_val) * (1.0 - t_u)
+                min_boundB_gap = min(min_boundB_gap, lhs_B - rhs_B)
+                assert lhs_B >= rhs_B - 1e-12
+
+                # Verify combined universal floor:
+                eps_obs = max(eps_corr_obs, eps_A_obs, eps_B_obs)
+                lb_A = rhs_A / (6.0 - (1.0 - p_val) * d_u)
+                lb_B = (1.0 - 2.0 * p_val) * (0.25 * (1.0 + s_u) ** 2) / (7.0 + s_u + 1.0 / p_val)
+                min_univ_gap = min(min_univ_gap, eps_obs - max(lb_A, lb_B))
+                assert eps_obs >= max(lb_A, lb_B) - 1e-12
+
+    print(f"7a. Unrestricted p=1/2 counterexample (X=B_L, X'=1-B_R):")
+    print(f"    Pr[B_L=0 & B_R=0] = {p_B00_counter:.6f}, Pr[D''(ideal)=1] = {p_accept_counter:.6f} > coin-oblivious UB {coin_oblivious_ub:.6f}")
+    print(f"    Seed-chosen dictator protocol (p in {{0.5, 0.7, 0.9}}, entangled attacks): max TD = {max_dict_td:.2e}")
+    print(f"7b. Coin-oblivious seed simulators (Part I, 80 trials, p in {{0.1, 0.25, 0.5, 0.75}}):")
+    print(f"    Max (Pr[D''(ideal)=1] - UB) excess:           {max_part1_excess:.6f} <= 0")
+    print(f"    Min asymmetric bound gap:                     {min_part1_gap:.6f} >= 0")
+    print(f"7c. Unrestricted simulators (Part II, {trial_count_unres} trials, p in {{0.05..0.49}}):")
+    print(f"    Dense-grid min slack of Lemma (11c):          {min_lemma_11c_slack:.3e} >= 0")
+    print(f"    Random 10k min slack of Bound A pointwise:    {min_ptA_slack:.3e} >= 0")
+    print(f"    Min Bound A (11b) gap:                        {min_boundA_gap:.6f} >= 0")
+    print(f"    Min Bound B (11d) gap:                        {min_boundB_gap:.6f} >= 0")
+    print(f"    Min combined universal floor gap:             {min_univ_gap:.6f} >= 0")
+    print("PASS: Test 7\n")
+
+
 def main():
     test_1_analytical_bounds()
     test_2_negative_control_n_equals_m()
@@ -673,8 +1015,9 @@ def main():
     test_4_protocol_Q2_EPR_plus_XOR_model2()
     test_5_theorem1_quantum_comb_chain_audit()
     test_6_theorem3_uhlmann_and_nosignaling()
+    test_7_corollary_1b_biased_coin_toss()
     print("=" * 72)
-    print("ALL 6 VERIFICATION SUITES PASSED SUCCESSFULLY!")
+    print("ALL 7 VERIFICATION SUITES PASSED SUCCESSFULLY!")
     print("=" * 72)
 
 

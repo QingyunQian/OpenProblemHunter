@@ -1,10 +1,12 @@
-# Information-Theoretically Composable Coin-Toss Extension with Quantum Communication Is Impossible
+# Information-Theoretically Composable Coin-Toss Extension with Quantum Communication Is Impossible (On-Request Seed Model)
 
 **Problem:** Physics Commons `PC-15468` (`PC-015468`) — *Information-theoretically composable coin-toss extension with quantum communication* (posed in C. Portmann and R. Renner, *Security in Quantum Cryptography*, Rev. Mod. Phys. **94**, 025008 (2022), `arXiv:2102.00021`, Section IV.C.2).  
-**Answer:** **No.** Quantum communication and arbitrary local quantum operations do not enable information-theoretically composable coin-toss extension. For all integers $n > m \ge 1$ and every quantum protocol (arbitrary round count, arbitrary Hilbert-space dimension, arbitrary entanglement, and arbitrary adaptive scheduling), the composable distinguishing advantage is bounded below by the explicit universal constant
+**Answer:** **No — for an on-request seed available before any quantum communication (and for every fixed $m$, or arbitrary one-sided pre-communication, under synchronous both-requested seed release; two-sided pre-communication with growing $m$ under synchronous both-requested seed release remains open).** Specifically:
+- In the standard Constructive Cryptography / Seiler–Maurer model $[CT_m \mid \leftrightarrow_Q]$ (or unfair $[CT'_m \mid \leftrightarrow_Q]$) where the $m$-bit seed is **available on request before any quantum communication**, quantum communication and arbitrary local quantum operations do not enable information-theoretically composable coin-toss extension: for all integers $n > m \ge 1$ and every quantum protocol (arbitrary round count, arbitrary Hilbert-space dimension, arbitrary entanglement, and arbitrary adaptive scheduling), the composable distinguishing advantage satisfies the universal bound
 $$
 \varepsilon \;\ge\; \frac{1 - 2^{-(n-m)}}{4} \;\ge\; \frac{1}{8}.
 $$
+- In the strictly stronger **synchronous / both-requested seed model** $[CT_m^{\mathrm{sync}} \mid \leftrightarrow_Q]$ where the seed is released only after both parties ask for it, every quantum protocol satisfies $\varepsilon \ge \frac{1 - 2^{-(n-m)}}{2^m + 2} > 0$ (ruling out vanishing error for every fixed $m \ge 1$, and recovering $\varepsilon \ge 1/8$ at $m = 1$), and every protocol with one-sided quantum pre-communication satisfies the $m$-independent universal floor $\varepsilon \ge \frac{5 - \sqrt{15}}{20} \approx 0.05635$. However, when the seed is released only after both parties ask for it, **two-sided pre-communication with growing $m$ is not settled**, since $\frac{1 - 2^{-(n-m)}}{2^m + 2} \to 0$ as $m \to \infty$.
 
 ---
 
@@ -12,7 +14,7 @@ $$
 
 We work in the Abstract / Constructive Cryptography framework of Maurer and Renner (2011) and Portmann and Renner (2022), instantiated with interactive quantum systems (quantum combs of Gutoski and Watrous 2007 and Chiribella, D'Ariano, and Perinotti 2009, as well as arbitrary separable Hilbert-space causal boxes of Portmann et al. 2017).
 
-- **Theorem 1 (Main Impossibility Theorem — Quantum Coin-Toss Extension in Constructive Cryptography).** For all integers $n > m \ge 1$ and every quantum protocol $\pi = (\alpha, \beta)$ constructing the ideal unfair $n$-bit coin-toss resource $CT'_n$ (with adversarial early-learning and delivery/delay/abort control, $\phi CT'_n \phi = CT_n$) from the available resource $[CT_m \mid \leftrightarrow_Q]$ (an ideal classical $m$-bit coin toss in parallel with a bidirectional noiseless quantum channel) with correctness error $\varepsilon_{\mathrm{corr}}$, security error $\varepsilon_B$ against dishonest Bob, and security error $\varepsilon_A$ against dishonest Alice,
+- **Theorem 1 (Main Impossibility Theorem — On-Request Seed Model $[CT_m \mid \leftrightarrow_Q]$).** For all integers $n > m \ge 1$ and every quantum protocol $\pi = (\alpha, \beta)$ constructing the ideal unfair $n$-bit coin-toss resource $CT'_n$ (with adversarial early-learning and delivery/delay/abort control, $\phi CT'_n \phi = CT_n$) from the available resource $[CT_m \mid \leftrightarrow_Q]$ (an ideal classical $m$-bit coin toss **available on request before any quantum communication**, in parallel with a bidirectional noiseless quantum channel) with correctness error $\varepsilon_{\mathrm{corr}}$, security error $\varepsilon_B$ against dishonest Bob, and security error $\varepsilon_A$ against dishonest Alice,
 $$
 \varepsilon_{\mathrm{corr}} + 2\varepsilon_B + \varepsilon_A \;\ge\; 1 - 2^{-(n-m)},
 \qquad
@@ -24,27 +26,42 @@ $$
 $$
 independent of $m$, $n$, the number of rounds, and the Hilbert-space dimension of all messages and internal memories.
 
-- **Corollary 1a (Unfair Assumed Resource $CT'_m$).** The exact same lower bounds hold if the assumed $m$-bit coin-toss resource is an unfair/aborting resource $CT'_m$ ($\phi_m CT'_m \phi_m = CT_m$), since constructing $CT'_n$ from $[CT'_m \mid \leftrightarrow_Q]$ is strictly harder than from $[CT_m \mid \leftrightarrow_Q]$.
+- **Corollary 1a (Unfair Assumed Resource $CT'_m$).** The exact same lower bounds hold if the assumed on-request $m$-bit coin-toss resource is an unfair/aborting resource $CT'_m$ ($\phi_m CT'_m \phi_m = CT_m$), since constructing $CT'_n$ from $[CT'_m \mid \leftrightarrow_Q]$ is strictly harder than from $[CT_m \mid \leftrightarrow_Q]$.
 
-- **Corollary 1b ($p$-Biased Unfair Target Resource $CT'_{n,p}$).** Even if the target $n$-bit coin-toss resource additionally allows a dishonest party to overwrite the honest party's output with probability $p \in [0, 1)$, every quantum protocol satisfies
-$$
-\varepsilon_{\mathrm{corr}} + 2\varepsilon_B + \varepsilon_A \;\ge\; (1 - p)^2 \bigl(1 - 2^{-(n-m)}\bigr),
-\qquad
-\varepsilon \;\ge\; \frac{(1 - p)^2 \bigl(1 - 2^{-(n-m)}\bigr)}{4} \;\ge\; \frac{(1 - p)^2}{8}.
-$$
+- **Corollary 1b ($p$-Biased Unfair Target Resource $CT'_{n,p}$ — Coin-Oblivious vs. Unrestricted Simulators).** Consider the $p$-biased unfair target resource $CT'_{n,p}$ ($p \in [0, 1]$), which samples $Y_{\mathrm{box}} \sim \operatorname{Unif}(\{0, 1\}^n)$ and an independent bias coin $B \sim \operatorname{Bernoulli}(p)$: when $B = 0$ the dishonest party has only delivery/delay/abort control, whereas when $B = 1$ it may overwrite the honest party's output with any string of its choice.
+  1. **Part I (Coin-oblivious seed simulators, all $p \in [0, 1)$):** If a simulator $\sigma$ (resp. $\tau$) does not learn its bias coin $B_L$ (resp. $B_R$) before answering the initial `get_seed` request (equivalently, $X \perp B_L$, resp. $X' \perp B_R$), then
+     $$
+     \varepsilon_{\mathrm{corr}} + 2\varepsilon_B + \varepsilon_A \;\ge\; (1 - p)^2 \bigl(1 - 2^{-(n-m)}\bigr)
+     \qquad\text{(resp. with $\varepsilon_A, \varepsilon_B$ swapped)},
+     $$
+     and hence $\varepsilon \ge \frac{(1 - p)^2 (1 - 2^{-(n-m)})}{4} \ge \frac{(1 - p)^2}{8}$ for all $p \in [0, 1)$.
+  2. **Part II (Unrestricted simulators — exact threshold at $p = 1/2$):** If simulators are **unrestricted** and may inspect their bias coin before answering `get_seed`, the $(1 - p)^2$ bound fails at $p = 1/2$ (setting $X = B_L$ and $X' = 1 - B_R$ yields $B_L = 1 - B_R$ identically, so $\Pr[B_L = B_R = 0] = 0$). In fact, $p = 1/2$ is a **sharp phase transition**:
+     - For every $p \in [1/2, 1]$ and all $n > m \ge 1$, the 1-message classical **seed-chosen dictator protocol** constructs $CT'_{n,p}$ from $[CT_m \mid \leftrightarrow_Q]$ with **exact zero composable error** $\varepsilon_{\mathrm{corr}} = \varepsilon_A = \varepsilon_B = 0$.
+     - For every $p \in [0, 1/2)$ and all $n > m \ge 1$, even with completely unrestricted simulators, composable extension remains impossible with an explicit $(m, n)$- and round-independent universal floor: setting $d := 2^{-(n-m)} \in (0, 1/2]$ and $t_-(d) := \frac{1 + d - \sqrt{1 - 2d}}{2} \in (0, 3/4]$ (so $1 - t_-(d) = \frac{(1 + \sqrt{1 - 2d})^2}{4} \ge \frac{1}{4}$),
+       $$
+       \varepsilon_{\mathrm{corr}} + \bigl(3 - (1 - p)d\bigr)\varepsilon_B + 2\varepsilon_A \;\ge\; 1 - 2p - (1 - p)^2 d,
+       $$
+       and for all $p \in (0, 1/2)$,
+       $$
+       \varepsilon_{\mathrm{corr}} + \bigl(4 + d - t_-(d)\bigr)\varepsilon_A + \Bigl(3 - t_-(d) + \frac{1}{p}\Bigr)\varepsilon_B \;\ge\; (1 - 2p)\bigl(1 - t_-(d)\bigr) \;>\; 0,
+       $$
+       yielding the strictly positive universal bound
+       $$
+       \varepsilon \;\ge\; \max\!\left(\frac{1 - 2p - (1 - p)^2 d}{6 - (1 - p)d}, \;\; \frac{(1 - 2p)\bigl(1 + \sqrt{1 - 2d}\bigr)^2}{4\bigl(7 + \sqrt{1 - 2d} + 1/p\bigr)}\right) \;>\; 0 \qquad \forall p \in [0, 1/2).
+       $$
 
-- **Corollary 1c (General Classical Common-Randomness Amplification).** Constructing an unfair common-randomness resource $[P_Y]'$ with min-entropy $H_\infty(P_Y) := -\log_2 \max_{y} P_Y(y)$ from $[P_X \mid \leftrightarrow_Q]$ with finite support $|\operatorname{supp}(P_X)| < 2^{H_\infty(P_Y)}$ requires
+- **Corollary 1c (General Classical Common-Randomness Amplification).** Constructing an unfair common-randomness resource $[P_Y]'$ with min-entropy $H_\infty(P_Y) := -\log_2 \max_{y} P_Y(y)$ from an on-request resource $[P_X \mid \leftrightarrow_Q]$ with finite support $|\operatorname{supp}(P_X)| < 2^{H_\infty(P_Y)}$ requires
 $$
 \varepsilon \;\ge\; \frac{1 - |\operatorname{supp}(P_X)| \, 2^{-H_\infty(P_Y)}}{4}.
 $$
 
-- **Proposition 1 (Tightness Bracket within a Factor of 2).** For all $n > m \ge 1$, an elementary 1-message split-seed protocol achieves $\varepsilon_{\mathrm{corr}} = 0$ and $\varepsilon_A = \varepsilon_B = \frac{1 - 2^{-(n-m)}}{2}$ (and with symmetric honest abort probability $p = (4 + \Delta - \sqrt{16 + \Delta^2})/4$, $\Delta = 1 - 2^{-(n-m)}$, achieves $\varepsilon = \frac{\Delta(\sqrt{16 + \Delta^2} - \Delta)}{8} < \frac{\Delta}{2}$; at $n = m + 1$, $\varepsilon \approx 0.2207$). Thus the optimal composable error $\varepsilon^*(m, n)$ satisfies
+- **Proposition 1 (Tightness Bracket within a Factor of 2).** For all $n > m \ge 1$, an elementary 1-message split-seed protocol achieves $\varepsilon_{\mathrm{corr}} = 0$ and $\varepsilon_A = \varepsilon_B = \frac{1 - 2^{-(n-m)}}{2}$ (and with symmetric honest abort probability $p = (4 + \Delta - \sqrt{16 + \Delta^2})/4$, $\Delta = 1 - 2^{-(n-m)}$, achieves $\varepsilon = \frac{\Delta(\sqrt{16 + \Delta^2} - \Delta)}{8} < \frac{\Delta}{2}$; at $n = m + 1$, $\varepsilon \approx 0.2207$). Thus in the on-request seed model, the optimal composable error $\varepsilon^*(m, n)$ satisfies
 $$
 \frac{1 - 2^{-(n-m)}}{4} \;\le\; \varepsilon^*(m, n) \;\le\; \frac{1 - 2^{-(n-m)}}{2},
 $$
 and the asymmetric bounds of Theorem 1 are exactly saturated ($\varepsilon_{\mathrm{corr}} = 0$, $\varepsilon_B = 0$, $\varepsilon_A = 1 - 2^{-(n-m)}$).
 
-We further analyze the **strictly stronger synchronized / delayed coin-toss model** $[CT_m^{\mathrm{sync}} \mid \leftrightarrow_Q]$ (discussed in Seiler and Maurer 2016, Section II.B, and used in Hofheinz, Müller-Quade, and Unruh 2006), where $CT_m^{\mathrm{sync}}$ withholds the $m$-bit string $X$ until **both** parties invoke it, thereby permitting arbitrary quantum pre-communication (such as entanglement distribution or quantum state exchange) before $X$ is generated:
+We further analyze the **strictly stronger synchronized / both-requested coin-toss model** $[CT_m^{\mathrm{sync}} \mid \leftrightarrow_Q]$ (discussed in Seiler and Maurer 2016, Section II.B, and used in Hofheinz, Müller-Quade, and Unruh 2006), where $CT_m^{\mathrm{sync}}$ withholds the $m$-bit string $X$ until **both** parties invoke it, thereby permitting arbitrary quantum pre-communication (such as entanglement distribution or quantum state exchange) before $X$ is generated. While Theorems 2 and 3 settle every fixed $m \ge 1$ and arbitrary one-sided pre-communication, **two-sided pre-communication with growing $m$ in this synchronous both-requested model remains open** (since Theorem 2's bound vanishes as $m \to \infty$):
 
 - **Theorem 2 (Arbitrary Quantum Pre- and Post-Communication with Synchronized $CT_m^{\mathrm{sync}}$).** For all integers $n > m \ge 1$ and every quantum protocol with arbitrary pre-communication rounds before $CT_m^{\mathrm{sync}}$ fires and arbitrary post-communication rounds after $CT_m^{\mathrm{sync}}$ fires,
 $$
@@ -56,7 +73,7 @@ and hence
 $$
 \varepsilon \;\ge\; \frac{1 - 2^{-(n-m)}}{2^m + 2} \;>\; 0.
 $$
-In particular, vanishing composable error is impossible for every fixed $m \ge 1$ and $n > m$ regardless of round count or Hilbert-space dimension, and for $m = 1$, $n \ge 2$ this already recovers the universal bound $\varepsilon \ge \frac{1 - 2^{-(n-1)}}{4} \ge \frac{1}{8}$.
+In particular, vanishing composable error is impossible for every fixed $m \ge 1$ and $n > m$ regardless of round count or Hilbert-space dimension, and for $m = 1$, $n \ge 2$ this already recovers the universal bound $\varepsilon \ge \frac{1 - 2^{-(n-1)}}{4} \ge \frac{1}{8}$. However, because $\frac{1 - 2^{-(n-m)}}{2^m + 2} \to 0$ as $m \to \infty$, Theorem 2 does **not** settle an $m$-independent bound for two-sided pre-communication with growing $m$.
 
 - **Theorem 3 (One-Sided Quantum Pre-Communication with Synchronized $CT_m^{\mathrm{sync}}$ — Universal Constant).** If at most one party sends an arbitrary quantum state $M_1$ (e.g., halves of arbitrarily many EPR pairs or BB84 states) before $CT_m^{\mathrm{sync}}$ is invoked, followed by arbitrary multi-round quantum post-communication, then combining Uhlmann's theorem with quantum no-signaling operator dominance yields
 $$
@@ -93,8 +110,8 @@ Let $n > m \ge 1$ be integers.
 
 **Definition 2 (Bidirectional quantum channel $\leftrightarrow_Q$).** The resource $\leftrightarrow_Q$ faithfully and coherently forwards every quantum register submitted at its left interface to its right interface, and vice versa (applying the identity quantum channel $\operatorname{id}$ on every transmitted register).
 
-**Definition 3 (Ideal $m$-bit coin-toss resource $CT_m$ and unfair variant $CT'_m$).**
-- **$CT_m$** (Seiler and Maurer 2016, Definition 3): Upon initialization, $CT_m$ samples a classical string $X \sim \operatorname{Unif}(\{0, 1\}^m)$ once and stores it in an immutable internal classical register. Whenever either party queries its $CT_m$ port (`get_seed`), $CT_m$ immediately outputs the classical state $|X\rangle\langle X|$. Equivalently, $CT_m$ is the exact convex mixture
+**Definition 3 (On-request ideal $m$-bit coin-toss resource $CT_m$ and unfair variant $CT'_m$).**
+- **$CT_m$** (Seiler and Maurer 2016, Definition 3): Upon initialization, $CT_m$ samples a classical string $X \sim \operatorname{Unif}(\{0, 1\}^m)$ once and stores it in an immutable internal classical register. Whenever either party queries its $CT_m$ port (`get_seed`), **$CT_m$ immediately outputs $|X\rangle\langle X|$ on request, without waiting for the other party or any quantum communication**. Equivalently, $CT_m$ is the exact convex mixture
 $$
 CT_m \;=\; \frac{1}{2^m} \sum_{x \in \{0, 1\}^m} CT_m^{(x)},
 $$
@@ -277,11 +294,105 @@ $$
 
 - **Proof of Corollary 1a (Unfair $CT'_m$).** Suppose $(\alpha, \beta)$ constructs $CT'_n$ from $[CT'_m \mid \leftrightarrow_Q]$ with simulators $\sigma', \tau'$, meaning $\alpha [\phi_m CT'_m \phi_m \mid \leftrightarrow_Q] \beta \approx_{\varepsilon_{\mathrm{corr}}} CT_n$, $\alpha [\phi_m CT'_m \mid \leftrightarrow_Q] \approx_{\varepsilon_B} \phi CT'_n \sigma'$, and $[CT'_m \phi_m \mid \leftrightarrow_Q] \beta \approx_{\varepsilon_A} \tau' CT'_n \phi$. Attaching the filter $\phi_m$ to the free $CT'_m$ port on both sides of the second and third relations (using contractivity of $d(\cdot,\cdot)$ under composition and $\phi_m CT'_m \phi_m = CT_m$) yields $\alpha [CT_m \mid \leftrightarrow_Q] \approx_{\varepsilon_B} \phi CT'_n (\sigma' \phi_{m,\mathrm{ct}})$ and $[CT_m \mid \leftrightarrow_Q] \beta \approx_{\varepsilon_A} (\phi_{m,\mathrm{ct}} \tau') CT'_n \phi$. Theorem 1 then applies verbatim. $\square$
 
-- **Proof of Corollary 1b ($p$-biased unfair target $CT'_{n,p}$).** Let $CT'_{n,p}$ sample $Y_{\mathrm{box}} \sim \operatorname{Unif}(\{0, 1\}^n)$ together with an independent bias coin $B \sim \operatorname{Bernoulli}(p)$: when $B = 0$ the honest interface outputs only $Y_{\mathrm{box}}$ or $\bot$ (as in $CT'_n$), whereas when $B = 1$ the dishonest party may overwrite the honest party's output with any string of its choice. Steps 1–4 of Theorem 1 remain unchanged. In Step 5, the two bias coins $B_L, B_R \sim \operatorname{Bernoulli}(p)$ inside the left and right $CT'_{n,p}$ resources are mutually independent and independent of $(Y_{\mathrm{box}}, Y'_{\mathrm{box}})$. Conditioned on the event $\{B_L = 0 \text{ and } B_R = 0\}$ (which has probability $(1 - p)^2$), neither $Y_{\mathrm{box}}$ nor $Y'_{\mathrm{box}}$ can be altered, so the conditional acceptance probability is bounded by $2^{-(n-m)}$ exactly as in (11). On the complementary event $\{B_L = 1 \text{ or } B_R = 1\}$ (probability $1 - (1 - p)^2$), we bound the acceptance probability trivially by $1$. Hence
-$$
-\Pr\bigl[D''(\tau CT'_{n,p} \phi) = 1\bigr] \;\le\; (1 - p)^2 2^{-(n-m)} + \bigl(1 - (1 - p)^2\bigr) \;=\; 1 - (1 - p)^2\bigl(1 - 2^{-(n-m)}\bigr),
-$$
-and combining with (10) yields $\varepsilon_{\mathrm{corr}} + 2\varepsilon_B + \varepsilon_A \ge (1 - p)^2(1 - 2^{-(n-m)})$, so $\varepsilon \ge \frac{(1 - p)^2(1 - 2^{-(n-m)})}{4}$. $\square$
+- **Proof of Corollary 1b ($p$-biased unfair target $CT'_{n,p}$).** Let $CT'_{n,p}$ sample $Y_{\mathrm{box}} \sim \operatorname{Unif}(\{0, 1\}^n)$ together with an independent classical bias coin $B \sim \operatorname{Bernoulli}(p)$: when $B = 0$ the dishonest party has only delivery/delay/abort control (so the honest interface outputs $Y \in \{Y_{\mathrm{box}}, \bot\}$ with $Y_{\mathrm{box}}$ immutable), whereas when $B = 1$ the dishonest party may overwrite the honest party's output with any string $Y^* \in \{0, 1\}^n \cup \{\bot\}$ of its choice. In the unrestricted definition of $CT'_{n,p}$, the dishonest party may inspect $(Y_{\mathrm{box}}, B)$ upon request (including prior to answering `get_seed`).
+
+  Steps 1–4 of Theorem 1 remain identical, yielding $\Pr[D''(\tau CT'_{n,p} \phi) = 1] \ge 1 - \varepsilon_{\mathrm{corr}} - 2\varepsilon_B - \varepsilon_A$. Right after Step 2 of $D'$ on $\phi CT'_{n,p} \sigma$, the state $\rho^{(x)}$ conditioned on $X = x \in \mathcal{S}_+$ is block-diagonal in the immutable classical pair $(Y_{\mathrm{box}}, B_L) \in \{0, 1\}^n \times \{0, 1\}$, with joint probabilities
+  $$
+  r(y, b_L \mid x) \;:=\; \Pr^{\phi CT'_{n,p}\sigma}[Y_{\mathrm{box}} = y, \; B_L = b_L \mid X = x],
+  \qquad
+  a(x) \;:=\; \sum_{y \in \{0,1\}^n} r(y, 0 \mid x) \;=\; \Pr^{\phi CT'_{n,p}\sigma}[B_L = 0 \mid X = x] \in [0, 1].
+  $$
+  Notice why naive independence of $B_L$ and $B_R$ fails in general: in $D''(\tau CT'_{n,p}\phi)$, the left state $\rho^{(x')}$ (and hence $B_L$) is sampled conditioned on $X' = x'$, which $\tau$ may correlate with $B_R$. For instance, at $p = 1/2$ and $m = 1$, unrestricted simulators setting $X = B_L$ and $X' = 1 - B_R$ induce $B_L = 1 - B_R$ on every run, so $\Pr[B_L = 0 \text{ and } B_R = 0] = 0$ and one of the two simulators always holds overwrite power, allowing $\Pr[D''(\tau CT'_{n,1/2}\phi) = 1] = 1$.
+
+  Let $p_{X'}(x) := \Pr^{\tau CT'_{n,p}\phi}[X' = x]$, $q_R(x, y') := \Pr^{\tau CT'_{n,p}\phi}[X' = x, Y'_{\mathrm{box}} = y', B_R = 0] = \frac{1-p}{2^n}\Pr[X' = x \mid Y'_{\mathrm{box}} = y', B_R = 0]$, and $u(x) := \sum_{y' \in \{0,1\}^n} q_R(x, y') = \Pr^{\tau CT'_{n,p}\phi}[X' = x, B_R = 0] \le p_{X'}(x)$. Define $b(x) := u(x) / p_{X'}(x) = \Pr^{\tau CT'_{n,p}\phi}[B_R = 0 \mid X' = x] \in [0, 1]$ when $p_{X'}(x) > 0$, and $b(x) := 1$ when $p_{X'}(x) = 0$. In $D''(\tau CT'_{n,p}\phi)$, conditioned on $X' = x \in \mathcal{S}_+$, $D''$ prepares $\rho^{(x)}$ independently of $(Y'_{\mathrm{box}}, B_R, N_0, R_\tau)$. Partitioning $\{Z = 1, X' = x\}$ into the three disjoint events $\{B_R = 1\}$, $\{B_R = 0, B_L = 1\}$, and $\{B_R = 0, B_L = 0\}$ — and noting that on $\{B_R = 0, B_L = 0\}$ neither party can overwrite, so $\{Z = 1, B_R = 0, B_L = 0\} \subseteq \{Y_{\mathrm{box}} = Y'_{\mathrm{box}}, B_R = 0, B_L = 0\}$ — yields the exact upper bound for every $x \in \mathcal{S}_+$:
+  $$
+  \Pr[Z = 1, \; X' = x]
+  \;\le\; \bigl(p_{X'}(x) - u(x)\bigr) + u(x)\bigl(1 - a(x)\bigr) + \sum_{y' \in \{0,1\}^n} q_R(x, y') \, r(y', 0 \mid x).
+  \tag{11a}
+  $$
+  We now prove Parts I and II directly from (11a).
+
+  - **Proof of Part I (Coin-oblivious seed simulators, all $p \in [0, 1)$).** Suppose $\sigma$ does not learn $B_L$ (nor receive any signal dependent on $B_L$) before answering `get_seed`. Then $X$ is independent of $B_L$ in $\rho_{\mathrm{init}}$, so $a(x) = 1 - p$ for every $x \in \mathcal{S}_+$, and $r(y, 0 \mid x) = (1 - p)\, r_0(y \mid x)$ where $r_0(y \mid x) := \Pr^{\phi CT'_{n,p}\sigma}[Y_{\mathrm{box}} = y \mid X = x, B_L = 0]$ satisfies $\sum_{y \in \{0,1\}^n} r_0(y \mid x) = 1$. Even with $\tau$ completely unrestricted, substituting $a(x) = 1 - p$ and $q_R(x, y') \le \frac{1-p}{2^n}$ into (11a) and summing over $x \in \mathcal{S}_+$ gives
+    $$
+    \begin{aligned}
+    \Pr\bigl[D''(\tau CT'_{n,p} \phi) = 1\bigr]
+    &\;\le\; \sum_{x \in \mathcal{S}_+} \bigl(p_{X'}(x) - u(x)\bigr)
+      + p \sum_{x \in \mathcal{S}_+} u(x)
+      + \frac{(1 - p)^2}{2^n} \sum_{x \in \mathcal{S}_+} \sum_{y' \in \{0,1\}^n} r_0(y' \mid x) \\
+    &\;\le\; \Pr[B_R = 1] + p\,\Pr[B_R = 0] + (1 - p)^2 \frac{|\mathcal{S}_+|}{2^n} \\
+    &\;\le\; p + p(1 - p) + (1 - p)^2 2^{-(n-m)}
+      \;=\; 1 - (1 - p)^2 \bigl(1 - 2^{-(n-m)}\bigr).
+    \end{aligned}
+    $$
+    Combining with (10) yields $\varepsilon_{\mathrm{corr}} + 2\varepsilon_B + \varepsilon_A \ge (1 - p)^2(1 - 2^{-(n-m)})$. By Alice–Bob symmetry, if $\tau$ is coin-oblivious prior to seed release ($X' \perp B_R$), then $\varepsilon_{\mathrm{corr}} + \varepsilon_B + 2\varepsilon_A \ge (1 - p)^2(1 - 2^{-(n-m)})$. Hence $\varepsilon \ge \frac{(1 - p)^2(1 - 2^{-(n-m)})}{4} \ge \frac{(1 - p)^2}{8}$ whenever at least one simulator is coin-oblivious prior to seed release.
+
+  - **Proof of Part II (Unrestricted simulators — exact threshold at $p = 1/2$).**
+    1. *Exact zero-error construction for all $p \in [1/2, 1]$ and $n > m \ge 1$:* Consider the 1-message classical **seed-chosen dictator protocol** $(\alpha_{\mathrm{dict}}, \beta_{\mathrm{dict}})$: upon `get`, Alice and Bob each query $X \in \{0, 1\}^m$ from $CT_m$. If the first bit $X_1 = 0$, Alice samples $Y \sim \operatorname{Unif}(\{0, 1\}^n)$, sends $|Y\rangle$ to Bob, and outputs $Y$ (Bob measures the incoming message in the computational basis and outputs the outcome, or $\bot$ if none arrives). If $X_1 = 1$, Bob samples $Y \sim \operatorname{Unif}(\{0, 1\}^n)$, sends $|Y\rangle$ to Alice, and outputs $Y$ (Alice measures and outputs the outcome, or $\bot$). Clearly $\varepsilon_{\mathrm{corr}} = 0$. Against dishonest Bob, define $\sigma_{\mathrm{dict}}$ as follows: read $(B_L, Y_{\mathrm{box}})$ from $CT'_{n,p}$; sample an independent coin $C \sim \operatorname{Bernoulli}(\frac{1}{2p})$ and define $X_1 := B_L \cdot C \in \{0, 1\}$ (so $\Pr[X_1 = 1] = p \cdot \frac{1}{2p} = \frac{1}{2}$ and $X_1 = 1 \implies B_L = 1$) together with independent uniform $X_{2..m} \sim \operatorname{Unif}(\{0, 1\}^{m-1})$; answer Bob's `get_seed` with $X = (X_1, X_{2..m})$. Once Alice activates `get`: if $X_1 = 0$, send $|Y_{\mathrm{box}}\rangle$ on $\leftrightarrow_Q$ and deliver $Y_{\mathrm{box}}$ to Alice (independent of $X$, identically distributed to the real world); if $X_1 = 1$ (which guarantees $B_L = 1$), measure Bob's incoming message in the computational basis to get $Y^* \in \{0, 1\}^n \cup \{\bot\}$ and use the $B_L = 1$ overwrite privilege to set Alice's output to $Y^*$. For every interactive quantum distinguisher and every message scheduling, the real and ideal systems are identically distributed, so $\varepsilon_B = 0$. By symmetry, $\tau_{\mathrm{dict}}$ (with $X'_1 = 1 - B_R \cdot C'$) achieves $\varepsilon_A = 0$. (At $p = 1/2$ and $m = 1$, $C = C' = 1$ deterministically, giving precisely $X = B_L$ and $X' = 1 - B_R$.)
+    2. *Unconditional impossibility for all $p \in [0, 1/2)$ and $n > m \ge 1$:* Set $d := 2^{-(n-m)} \in (0, 1/2]$ and $\delta := \frac{1 - p}{2^n} = (1 - p) d \, 2^{-m}$. We derive two complementary bounds directly from (11a):
+       - **Bound A (No-split bound):** Since $r(y', 0 \mid x) \le \sum_y r(y, 0 \mid x) = a(x)$ and $q_R(x, y') \le \delta$, we have $\sum_{y'} q_R(x, y') r(y', 0 \mid x) \le \min(u(x) a(x), \delta a(x)) = a(x) \min(u(x), \delta)$, so (11a) gives
+         $$
+         \Pr[Z = 1, \; X' = x] \;\le\; p_{X'}(x) - a(x)\bigl(u(x) - \delta\bigr)_+.
+         $$
+         We claim the pointwise inequality $P - a(u - \delta)_+ \le (P - u) + P(1 - a) + \delta a$ holds for all $P \ge u \ge 0$, $a \in [0, 1]$, $\delta \ge 0$: if $u \le \delta$, then $(1 - a)P + a\delta \ge (1 - a)u + au = u \iff P \le (P - u) + P(1 - a) + \delta a$; if $u > \delta$, then the RHS minus the LHS equals $(1 - a)(P - u) \ge 0$. Applying this to $P = p_{X'}(x)$, $u = u(x)$, $a = a(x)$ and summing over $x \in \mathcal{S}_+$ gives
+         $$
+         \Pr\bigl[D''(\tau CT'_{n,p}\phi) = 1\bigr]
+         \;\le\; \sum_{x \in \mathcal{S}_+} \bigl(p_{X'}(x) - u(x)\bigr)
+           + \sum_{x \in \mathcal{S}_+} p_{X'}(x)\bigl(1 - a(x)\bigr)
+           + \delta \sum_{x \in \mathcal{S}_+} a(x).
+         $$
+         Let $v := \frac{1}{2^m}\sum_{x \in \mathcal{S}_+} (1 - a(x))$. The fixed seed-only distinguisher $D_f^R$ on $T \in \{[CT_m \mid \leftrightarrow_Q]\beta, \tau CT'_{n,p}\phi\}$ that outputs $1$ with probability $1 - a(x')$ on $x' \in \mathcal{S}_+$ (and $0$ otherwise) yields $\sum_{x \in \mathcal{S}_+} p_{X'}(x)(1 - a(x)) \le v + \varepsilon_A$; the same distinguisher $D_f^L$ on $S \in \{\alpha[CT_m \mid \leftrightarrow_Q], \phi CT'_{n,p}\sigma\}$ yields $v \le \sum_{x \in \mathcal{S}_+} p_X(x)(1 - a(x)) + \varepsilon_B \le \Pr[B_L = 1] + \varepsilon_B = p + \varepsilon_B$. Meanwhile $\sum_{x \in \mathcal{S}_+} (p_{X'}(x) - u(x)) \le \Pr[B_R = 1] = p$ and $\delta \sum_{x \in \mathcal{S}_+} a(x) = (1 - p)d(\frac{|\mathcal{S}_+|}{2^m} - v) \le (1 - p)d(1 - v)$. Hence
+         $$
+         \begin{aligned}
+         \Pr\bigl[D''(\tau CT'_{n,p}\phi) = 1\bigr]
+         &\;\le\; p + (1 - p)d + v\bigl(1 - (1 - p)d\bigr) + \varepsilon_A \\
+         &\;\le\; 2p + (1 - p)^2 d + \bigl(1 - (1 - p)d\bigr)\varepsilon_B + \varepsilon_A.
+         \end{aligned}
+         $$
+         Combining with (10) yields
+         $$
+         \varepsilon_{\mathrm{corr}} + \bigl(3 - (1 - p)d\bigr)\varepsilon_B + 2\varepsilon_A \;\ge\; 1 - 2p - (1 - p)^2 d.
+         \tag{11b}
+         $$
+       - **Bound B (Good-seed bound, strictly positive for all $p \in (0, 1/2)$):** Let $p \in (0, 1/2)$ and $t := t_-(d) = \frac{1 + d - \sqrt{1 - 2d}}{2} \in (0, 3/4]$ (so $t^2 - (1 + d)t + d + \frac{d^2}{4} = 0$, $1 - t = \frac{(1 + \sqrt{1 - 2d})^2}{4} \ge \frac{1}{4}$, and $8 + d - 2t = 7 + \sqrt{1 - 2d}$). First note the elementary inequality
+         $$
+         1 - ab + d \min(a, b) \;\le\; t + (1 - t)(2 - a - b) \qquad \forall a, b \in [0, 1], \; \forall d \in (0, 1/2].
+         \tag{11c}
+         $$
+         *Verification of (11c):* By symmetry assume $0 \le a \le b \le 1$. Then $F(a, b) := t + (1 - t)(2 - a - b) - (1 - ab + da) = (1 - t) - (1 - t + d)a - (1 - t)b + ab$ is affine in $b \in [a, 1]$, so its minimum over $b \in [a, 1]$ occurs at an endpoint: at $b = 1$, $F(a, 1) = (t - d)a = \frac{d^2}{2(1 - d + \sqrt{1 - 2d})} a \ge 0$; at $b = a$, $F(a, a) = a^2 - (2 - 2t + d)a + (1 - t) = \bigl(a - (1 - t + \frac{d}{2})\bigr)^2 \ge 0$ because its discriminant is $4[t^2 - (1 + d)t + d + \frac{d^2}{4}] = 0$.
+
+         Now partition $\mathcal{S}_+ = \mathcal{G} \sqcup \mathcal{B}$ into good seeds $\mathcal{G} := \{x \in \mathcal{S}_+ : p_X(x) \ge (1 - p)2^{-m}\}$ and bad seeds $\mathcal{B} := \mathcal{S}_+ \setminus \mathcal{G}$.
+         - *On $\mathcal{B}$:* The seed-only distinguisher outputting $1$ iff $X \in \mathcal{B}$ gives $\frac{|\mathcal{B}|}{2^m} - \sum_{x \in \mathcal{B}} p_X(x) \le \varepsilon_B$; since $p_X(x) < (1 - p)2^{-m}$ on $\mathcal{B}$, $p \frac{|\mathcal{B}|}{2^m} \le \varepsilon_B \implies \frac{|\mathcal{B}|}{2^m} \le \frac{\varepsilon_B}{p}$. Applying the same indicator distinguisher to $T$ yields
+           $$
+           \sum_{x \in \mathcal{B}} \Pr[Z = 1, \; X' = x] \;\le\; \sum_{x \in \mathcal{B}} p_{X'}(x) \;\le\; \frac{|\mathcal{B}|}{2^m} + \varepsilon_A \;\le\; \frac{\varepsilon_B}{p} + \varepsilon_A.
+           $$
+         - *On $\mathcal{G}$:* For every $x \in \mathcal{G}$ and $y' \in \{0, 1\}^n$, since $p_X(x) r(y', 0 \mid x) = \Pr^{\phi CT'_{n,p}\sigma}[X = x, Y_{\mathrm{box}} = y', B_L = 0] \le \frac{1 - p}{2^n}$ and $p_X(x) \ge (1 - p)2^{-m}$, we have $r(y', 0 \mid x) \le \frac{1 - p}{2^n p_X(x)} \le 2^{-(n-m)} = d$. Combining this with $q_R(x, y') \le \frac{1 - p}{2^n} \le d \, 2^{-m}$ yields
+           $$
+           \sum_{y' \in \{0,1\}^n} q_R(x, y') \, r(y', 0 \mid x)
+           \;\le\; \min\bigl(d \, p_{X'}(x) b(x), \; d \, 2^{-m} a(x)\bigr).
+           $$
+           Let $e_{X'}(x) := (p_{X'}(x) - 2^{-m})_+ \ge 0$; the seed-only distinguisher testing $p_{X'}(x') > 2^{-m}$ gives $\sum_{x \in \{0,1\}^m} e_{X'}(x) \le \varepsilon_A$. Since $(p_{X'}(x) - u(x)) + u(x)(1 - a(x)) = p_{X'}(x)(1 - a(x)b(x))$, using $p_{X'}(x) \le 2^{-m} + e_{X'}(x)$, $0 \le 1 - a(x)b(x) \le 1$, $0 \le b(x) \le 1$, and $\min(w_1 + e, w_2) \le \min(w_1, w_2) + e$ in (11a), and then applying (11c), every $x \in \mathcal{G}$ satisfies
+           $$
+           \begin{aligned}
+           \Pr[Z = 1, \; X' = x]
+           &\;\le\; 2^{-m}\Bigl[1 - a(x)b(x) + d\min\bigl(a(x), b(x)\bigr)\Bigr] + (1 + d)e_{X'}(x) \\
+           &\;\le\; 2^{-m}\Bigl[t + (1 - t)\bigl(1 - a(x)\bigr) + (1 - t)\bigl(1 - b(x)\bigr)\Bigr] + (1 + d)e_{X'}(x).
+           \end{aligned}
+           $$
+           Summing over $x \in \mathcal{G}$, using $\frac{1}{2^m}\sum_{x \in \mathcal{S}_+}(1 - a(x)) \le p + \varepsilon_B$ (via $D_f^L$) and $\frac{1}{2^m}\sum_{x \in \{0,1\}^m}(1 - b(x)) \le \sum_{x \in \{0,1\}^m} p_{X'}(x)(1 - b(x)) + \varepsilon_A \le p + \varepsilon_A$ (via the analogous seed-only distinguisher $D_g^R$ on $T$ with $g(x') = 1 - b(x')$), and adding the bound on $\mathcal{B}$ gives
+           $$
+           \begin{aligned}
+           \Pr\bigl[D''(\tau CT'_{n,p}\phi) = 1\bigr]
+           &\;\le\; t + (1 - t)(2p + \varepsilon_A + \varepsilon_B) + (1 + d)\varepsilon_A + \frac{\varepsilon_B}{p} + \varepsilon_A \\
+           &\;=\; 1 - (1 - 2p)(1 - t) + (3 + d - t)\varepsilon_A + \Bigl(1 - t + \frac{1}{p}\Bigr)\varepsilon_B.
+           \end{aligned}
+           $$
+           Combining with (10) yields
+           $$
+           \varepsilon_{\mathrm{corr}} + (4 + d - t)\varepsilon_A + \Bigl(3 - t + \frac{1}{p}\Bigr)\varepsilon_B
+           \;\ge\; (1 - 2p)(1 - t) \;>\; 0,
+           \tag{11d}
+           $$
+           and setting $\varepsilon = \max(\varepsilon_{\mathrm{corr}}, \varepsilon_A, \varepsilon_B)$ in (11b) and (11d) yields the stated strictly positive universal bound for every $p \in [0, 1/2)$ (with Bound B already giving $\varepsilon \ge \frac{p(1 - 2p)}{4(7p + 1)} > 0$ for all $p \in (0, 1/2)$ and all $n > m \ge 1$). $\square$
 
 - **Proof of Corollary 1c (General classical common randomness $[P_X] \to [P_Y]'$).** Replace $2^{-m}$ by $P_X(x)$ in $D_{\mathrm{seed}}$ and $D''([P_X \mid \leftrightarrow_Q]\beta)$ (both equal $\sum_{x \in \operatorname{supp}(P_X)} P_X(x) q(x)$), and replace $2^{-n}$ in Step 5 by $P_Y(y') \le \max_{y'} P_Y(y') = 2^{-H_\infty(P_Y)}$. Then
 $$
@@ -296,11 +407,11 @@ giving $4\varepsilon \ge 1 - |\operatorname{supp}(P_X)|\, 2^{-H_\infty(P_Y)}$. $
 
 ---
 
-## 4. Stronger Model: Synchronized / Delayed Coin Toss $CT_m^{\mathrm{sync}}$
+## 4. Stronger Model: Synchronized / Both-Requested Coin Toss $CT_m^{\mathrm{sync}}$
 
-As highlighted by Seiler and Maurer (2016, Section II.B), an even more adversarial-restricted (hence harder to rule out) model is the **synchronized / triggered coin-toss resource $CT_m^{\mathrm{sync}}$** (the UC functionality $\mathcal{F}_{\mathrm{coin}}^m$ of Hofheinz, Müller-Quade, and Unruh 2006), which withholds the uniform $m$-bit string $X$ until **both** Alice and Bob send an activation command `flip` to $CT_m^{\mathrm{sync}}$. In this model, honest players can run an arbitrary **Phase 1** of quantum communication over $\leftrightarrow_Q$ (e.g., distributing entangled states or running multi-round quantum interactive subroutines) **before** $CT_m^{\mathrm{sync}}$ fires, and then run an arbitrary **Phase 2** of quantum communication after receiving $X$.
+As highlighted by Seiler and Maurer (2016, Section II.B), an even more adversarial-restricted (hence harder to rule out) model is the **synchronized / both-requested coin-toss resource $CT_m^{\mathrm{sync}}$** (the UC functionality $\mathcal{F}_{\mathrm{coin}}^m$ of Hofheinz, Müller-Quade, and Unruh 2006), which withholds the uniform $m$-bit string $X$ until **both** Alice and Bob send an activation command `flip` to $CT_m^{\mathrm{sync}}$. In this model, honest players can run an arbitrary **Phase 1** of quantum communication over $\leftrightarrow_Q$ (e.g., distributing entangled states or running multi-round quantum interactive subroutines) **before** $CT_m^{\mathrm{sync}}$ fires, and then run an arbitrary **Phase 2** of quantum communication after receiving $X$.
 
-Why does Theorem 1 not directly cover arbitrary multi-round Phase 1? Because when both parties exchange quantum messages before $CT_m^{\mathrm{sync}}$ fires, $\phi CT'_n \sigma$ and $T$ are already entangled across $\leftrightarrow_Q$ at the moment $X$ and $X'$ are generated, so $D''$ cannot wait for $X'$ before running Phase 1 of $\phi CT'_n \sigma$. Nevertheless, we establish two strong quantum impossibility theorems in this model.
+Why does Theorem 1 not directly cover arbitrary multi-round Phase 1? Because when both parties exchange quantum messages before $CT_m^{\mathrm{sync}}$ fires, $\phi CT'_n \sigma$ and $T$ are already entangled across $\leftrightarrow_Q$ at the moment $X$ and $X'$ are generated, so $D''$ cannot wait for $X'$ before running Phase 1 of $\phi CT'_n \sigma$. We establish two quantum impossibility theorems in this model — covering every fixed $m \ge 1$ (Theorem 2) and arbitrary one-sided quantum pre-communication with an $m$-independent constant (Theorem 3) — while noting explicitly that **two-sided pre-communication with growing $m$ is not settled**, since Theorem 2's lower bound $\frac{1 - 2^{-(n-m)}}{2^m + 2}$ tends to $0$ as $m \to \infty$.
 
 ### 4.1. Proof of Theorem 2 (Arbitrary Multi-Round Quantum Pre- and Post-Communication)
 
@@ -458,20 +569,21 @@ $$
 $$
 This expression is strictly increasing in $\Delta \in [\frac{1}{2}, 1)$; at $\Delta = \frac{1}{2}$ ($n = m + 1$) it evaluates to $\frac{5 - \sqrt{15}}{20} \approx 0.0563508$. $\square$
 
-**Remark (Scope of the synchronized model).** In the synchronized/delayed model $CT_m^{\mathrm{sync}}$, Theorem 2 rules out vanishing error for every fixed $m \ge 1$ and $n > m$ across all multi-round two-sided pre-communication protocols ($\varepsilon \ge \frac{1 - 2^{-(n-m)}}{2^m + 2}$, matching $\frac{1}{8}$ at $m = 1$), and Theorem 3 establishes an $(m, n)$-independent constant bound for arbitrary one-sided quantum pre-communication. Obtaining a bound that is simultaneously independent of both $m$ and the number of pre-communication rounds for arbitrary *two-sided* pre-communication in the delayed $CT_m^{\mathrm{sync}}$ model remains open even in the classical setting (as explicitly noted by Seiler and Maurer 2016, Section II.B).
+**Remark (Scope of the synchronized both-requested model — growing-$m$ open problem).** In the synchronized/both-requested model $CT_m^{\mathrm{sync}}$, Theorem 2 rules out vanishing error for every fixed $m \ge 1$ and $n > m$ across all multi-round two-sided pre-communication protocols ($\varepsilon \ge \frac{1 - 2^{-(n-m)}}{2^m + 2}$, matching $\frac{1}{8}$ at $m = 1$), and Theorem 3 establishes an $(m, n)$-independent constant bound for arbitrary one-sided quantum pre-communication. However, because $\frac{1 - 2^{-(n-m)}}{2^m + 2} \to 0$ as $m \to \infty$, **two-sided pre-communication with growing $m$ in the synchronized both-requested seed model is not settled** (obtaining a bound that is simultaneously independent of both $m$ and the number of pre-communication rounds for arbitrary two-sided pre-communication remains open even in the classical setting; see Seiler and Maurer 2016, Section II.B).
 
 ---
 
 ## 5. Concrete Quantum Protocol Audits and Numerical Verification
 
-To illustrate the quantum mechanisms behind Theorems 1–3 and verify every algebraic and quantum-information step independently, `verify_all.py` executes six standalone numerical and exact density-matrix checks (all recorded in `verification_output.txt`):
+To illustrate the quantum mechanisms behind Theorems 1–3 and Corollary 1b and verify every algebraic and quantum-information step independently, `verify_all.py` executes seven standalone numerical and exact density-matrix checks (all recorded in `verification_output.txt`):
 
-1. **Analytical bounds & tightness identities (Test 1):** Verifies Theorems 1–3, Corollary 1b, and Proposition 1 across $1 \le m \le 6$, $m < n \le m + 5$, confirming the exact quadratic residual of Theorem 3 is $< 10^{-16}$.
+1. **Analytical bounds & tightness identities (Test 1):** Verifies Theorems 1–3, Corollary 1b (Parts I and II, including the exact algebraic identities $1 - t_-(d) = (1 + \sqrt{1 - 2d})^2 / 4$ and $8 + d - 2t_-(d) = 7 + \sqrt{1 - 2d}$), and Proposition 1 across $1 \le m \le 6$, $m < n \le m + 5$, confirming the exact quadratic residual of Theorem 3 is $< 10^{-16}$.
 2. **Negative control at $n = m$ (Test 2):** Confirms that the trivial protocol ($Y = Y' = X$) achieves $\varepsilon_{\mathrm{corr}} = \varepsilon_A = \varepsilon_B = 0$ and saturates $\Pr[D''(\tau CT'_m \phi) = 1] = 1 = 2^{-(m-m)}$ with zero contradiction.
 3. **Protocol Q1 — EPR basis switching (Test 3):** Alice prepares $|\Phi^+\rangle^{\otimes n}_{AB}$ and sends $B$ to Bob; $CT_1$ selects $X \in \{0, 1\}$ ($Z^{\otimes n}$ vs $X^{\otimes n}$ measurement). Exact density-matrix evaluation for $(m, n) \in \{(1, 2), (1, 3)\}$ confirms $\varepsilon_{\mathrm{corr}} = 0$ and $\varepsilon_B = 0$ (exact simulator $\sigma$ sends $|Y\rangle_{\text{basis } X}$), while the optimal quantum simulator $\tau$ for dishonest Alice achieves $\varepsilon_A = 1 - \frac{1 + \sqrt{1 - 2^{-n}}}{2^n}$ ($0.533494$ for $n = 2$ and $0.758073$ for $n = 3$), strictly above the asymmetric bound $1 - 2^{-(n-m)}$ ($0.5$ and $0.75$).
 4. **Protocol Q2 — Two-round pre-communication EPR + classical XOR mask (Test 4):** Alice sends $2^m$ blocks of $n$ EPR halves in Round 1, Bob sends uniform $b \in \{0, 1\}^n$ in Round 2, $CT_m^{\mathrm{sync}}$ outputs $X$, and both measure block $X$ in $Z$ to output $Y = Y_1 \oplus b$. Exact density-matrix evaluation over random entangled attacks for $(m, n) = (1, 2)$ confirms $\varepsilon_{\mathrm{corr}} = 0$ and $\varepsilon_A = 0$ (deferred measurement commutes with Bob's $Z$-measurement on block $X$), while even an omniscient simulator $\sigma$ cannot beat $\Pr[Y' = Y] \le 2^m/2^n = 1/2$, confirming $\varepsilon_B \ge 1/2$.
 5. **Theorem 1 quantum-comb chain audit (Test 5):** Audits all four distinguishers $(D, D', D_{\mathrm{seed}}, D'')$ across 100 randomized entangled quantum protocols and randomized quantum simulators (including non-uniform $p_X$, zero-support branches $p_X(x) = 0$, nonzero stall probability $p_X(\bot) > 0$, and coherent post-seed quantum interactions with abort/delivery POVMs), confirming exact equality of the chain identities ($0.000\times 10^0$ discrepancy) and $\Pr[D''(\tau CT'_n \phi) = 1] \le 2^{-(n-m)}$ in every trial.
-6. **Theorem 3 Uhlmann-isometry & no-signaling audit (Test 6):** Explicitly computes SVD-based Uhlmann isometries $V_x$ across 60 random entangled pre-communication states and adversarial $y'$-dependent quantum instruments, verifying $\|V_x^\dagger V_x - I\| \le 2.6 \times 10^{-15}$, $|\langle\Phi^{(x)}|(I \otimes V_x)|\Psi^{\mathrm{real}}\rangle - F| \le 1.9 \times 10^{-15}$, pure-state trace distance $\le \sqrt{2\varepsilon_B - \varepsilon_B^2}$, and no-signaling bound $\Pr[Y_{\mathrm{box}} = Y'_{\mathrm{box}}] \le 2^{-(n-m)}$.
+6. **Theorem 3 Uhlmann-isometry & no-signaling audit (Test 6):** Explicitly computes SVD-based Uhlmann isometries $V_x$ across 60 random entangled pre-communication states and adversarial $y'$-dependent quantum instruments, verifying $\|V_x^\dagger V_x - I\| \le 2.4 \times 10^{-15}$, $|\langle\Phi^{(x)}|(I \otimes V_x)|\Psi^{\mathrm{real}}\rangle - F| \le 3.0 \times 10^{-15}$, pure-state trace distance $\le \sqrt{2\varepsilon_B - \varepsilon_B^2}$, and no-signaling bound $\Pr[Y_{\mathrm{box}} = Y'_{\mathrm{box}}] \le 2^{-(n-m)}$.
+7. **Corollary 1b biased coin-toss audit (Test 7):** Explicitly verifies (a) the $p = 1/2$ unrestricted counterexample ($X = B_L, X' = 1 - B_R \implies B_L = 1 - B_R$, $\Pr[D''(\tau CT'_{n,1/2}\phi) = 1] = 1$) and exact zero composable error ($\varepsilon_{\mathrm{corr}} = \varepsilon_A = \varepsilon_B = 0$) of the seed-chosen dictator protocol for $p \in \{0.5, 0.7, 0.9\}$ against random entangled quantum attacks; (b) 80 randomized trials of coin-oblivious simulators across $p \in \{0.1, 0.25, 0.5, 0.75\}$ confirming Part I's $(1 - p)^2(1 - 2^{-(n-m)})$ bound; and (c) dense-grid verification of Lemma (11c) plus 100 randomized trials of unrestricted coin-dependent simulators (including maximally anti-correlated bias-seed couplings) across $p \in \{0.05, 0.2, 0.35, 0.45, 0.49\}$ confirming Part II's Bounds (11b) and (11d).
 
 ---
 
