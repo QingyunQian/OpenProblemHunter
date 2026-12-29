@@ -1,0 +1,124 @@
+======================================================================================
+SUITE 1: FREE-PROBABILITY MARGINALITY, CLOSED-FORM PHI_DET, AND FINITE-N RMT
+======================================================================================
+  Model A (alpha=0.80, e=0.035, f'=1, f''=1):
+    m*=2.83543810, mu_marg=-0.34257873, lam_+=3.968298, int_rho=0.9999999999
+    Phi_det: closed=-0.2767985761, quad=-0.2767984666 (diff=1.09e-07), RMT(N=400)=-0.286257 (diff=9.46e-03), lmin=+0.0074+/-0.0080
+  Model B (alpha=0.80, e=0.024, f'=1.12, f''=1.36):
+    m*=2.86313987, mu_marg=-0.32317996, lam_+=4.373411, int_rho=0.9999999999
+    Phi_det: closed=-0.2448321695, quad=-0.2448320379 (diff=1.32e-07), RMT(N=400)=-0.254367 (diff=9.54e-03), lmin=+0.0094+/-0.0064
+  Overparam (alpha=0.25, e=0.045, f'=1, f''=1):
+    m*=3.08650029, mu_marg=-0.54059953, lam_+=2.850398, int_rho=1.0000000000
+    Phi_det: closed=-0.5352468007, quad=-0.5352467348 (diff=6.59e-08), RMT(N=400)=-0.546826 (diff=1.16e-02), lmin=+0.0086+/-0.0059
+  Underparam (alpha=1.50, e=0.015, f'=5, f''=8):
+    m*=0.67284455, mu_marg=+0.07080898, lam_+=24.698209, int_rho=0.9999999998
+    Phi_det: closed=+1.5044313083, quad=+1.5044315969 (diff=2.89e-07), RMT(N=400)=+1.481374 (diff=2.31e-02), lmin=+0.0147+/-0.0230
+  [PASS] Suite 1 verified.
+
+======================================================================================
+SUITE 2: ANNEALED BENCHMARK (arXiv:2606.28298 Sec. 3.3 / Fig. 4: f=q^2+q^3, alpha=1.5)
+======================================================================================
+  e=0.015389: S_susy=+0.2457621290, S_direct_KR=+0.2457621290 (diff=1.94e-16, max|grad|=2.78e-17)
+  e=0.019000: S_susy=+0.1968347431, S_direct_KR=+0.1968347431 (diff=6.11e-16, max|grad|=2.22e-16)
+  Positive annealed marginal band: [0.011098, 0.023398] | e_th(omega=0)=0.015389, Sigma_m(e_th)=0.245762
+  [PASS] Suite 2 verified.
+
+======================================================================================
+SUITE 3: EXACT k=4-RSB ANALYTICAL GRADIENTS & QUENCHED RS / AT LINE
+======================================================================================
+  Asymmetric k=4-RSB analytical vs central-FD gradient max errors:
+    dS/d(beta ): max|ana - fd| = 1.18e-10
+    dS/d(omega): max|ana - fd| = 1.38e-10
+    dS/d(d_d  ): max|ana - fd| = 3.94e-10
+    dS/d(c    ): max|ana - fd| = 6.98e-10
+    dS/d(r    ): max|ana - fd| = 6.47e-10
+    dS/d(d    ): max|ana - fd| = 5.70e-10
+    dS/d(x    ): max|ana - fd| = 1.16e-09
+  Model A: e_RSB(AT)=0.0335677622 | Sigma_RS=+0.00250634 < Sigma_ann=+0.00540555 | max_Mpsi=-0.072472
+  Model B: e_RSB(AT)=0.0251243357 | Sigma_RS=+0.00651014 < Sigma_ann=+0.01390679 | max_Mpsi=-0.092437
+  [PASS] Suite 3 verified.
+
+======================================================================================
+SUITE 4: EXACT IDENTITY e_GS^Parisi (Urbani full-RSB) == e_alg (Montanari-Subag ODE)
+======================================================================================
+  Urbani (alpha=0.25, p0=2.50):
+    e_alg(MS)=0.0448845977 | e_Parisi(F0)=0.0448845749 (diff=2.28e-08) | e_Parisi(JM)=0.0448845714 (diff=2.63e-08)
+    chi_GS=3.0903104031 vs m*(e_GS)=3.0903104031 (diff=0.00e+00) | max|SP1|=1.21e-08 | y_min=+0.0011 > 0
+  Model A (alpha=0.80, p0=1.20):
+    e_alg(MS)=0.0322054749 | e_Parisi(F0)=0.0322054635 (diff=1.15e-08) | e_Parisi(JM)=0.0322054666 (diff=8.27e-09)
+    chi_GS=2.9352009564 vs m*(e_GS)=2.9352009564 (diff=0.00e+00) | max|SP1|=9.30e-09 | y_min=+0.0065 > 0
+  Model B (alpha=0.80, mixed 2+4):
+    e_alg(MS)=0.0228798118 | e_Parisi(F0)=0.0228797943 (diff=1.74e-08) | e_Parisi(JM)=0.0228797986 (diff=1.31e-08)
+    chi_GS=2.9204090391 vs m*(e_GS)=2.9204090391 (diff=0.00e+00) | max|SP1|=1.42e-08 | y_min=+0.0107 > 0
+  Mixed 2+4 (alpha=0.50, p0=2.00):
+    e_alg(MS)=0.1094467472 | e_Parisi(F0)=0.1094467224 (diff=2.48e-08) | e_Parisi(JM)=0.1094467216 (diff=2.56e-08)
+    chi_GS=1.7059489453 vs m*(e_GS)=1.7059489453 (diff=0.00e+00) | max|SP1|=2.74e-08 | y_min=+0.0019 > 0
+  [PASS] Suite 4 verified.
+
+======================================================================================
+SUITE 5: QUENCHED FULL-RSB MARGINAL COMPLEXITY CONVERGENCE (k=1..16) & SCALING
+======================================================================================
+  Model A (f=1.44 + 0.5 q^2, alpha=0.80):
+    Positive marginal band: [e_GS=0.03220547, e_max=0.04211471], AT transition e_RSB=0.03356776
+    Ann   : S(e_GS)=+5.380e-03 | S(e_mid)=+0.005391204
+    RS    : S(e_GS)=+1.627e-04 | S(e_mid)=+0.000765712 | max_Mpsi=-0.07141
+    k= 1  : S(e_GS)=+1.154e-05 | S(e_mid)=+0.000709935 | beta(e_GS)=2.68791 | max_Mpsi=-0.05738 | max|res|=4.9e-12
+    k= 2  : S(e_GS)=+3.451e-06 | S(e_mid)=+0.000709511 | beta(e_GS)=2.71695 | max_Mpsi=-0.04657 | max|res|=4.3e-13
+    k= 4  : S(e_GS)=+4.755e-07 | S(e_mid)=+0.000709427 | beta(e_GS)=2.77488 | max_Mpsi=-0.03149 | max|res|=8.6e-09
+    k= 8  : S(e_GS)=+1.104e-07 | S(e_mid)=+0.000709421 | beta(e_GS)=2.78361 | max_Mpsi=-0.01846 | max|res|=2.7e-06
+    k=16  : (e_mid ref)       | S(e_mid)=+0.000709420 |                  | max_Mpsi=-0.06485 | max|res|=2.0e-09
+    Slope check at e_GS (k=8): num dS/de=2.74199 vs beta(e_GS)=2.78361
+    Third-order AT check (S_FRSB - S_RS)/(e_RSB - e)^3 at tau=0.72,0.80,0.86: [-42014.8, -40244.4, -39084.2]
+  Model B (f=1.44 + 0.5 q^2 + 0.03 q^4, alpha=0.80):
+    Positive marginal band: [e_GS=0.02287981, e_max=0.03991351], AT transition e_RSB=0.02512434
+    Ann   : S(e_GS)=+1.381e-02 | S(e_mid)=+0.013849320
+    RS    : S(e_GS)=+3.853e-04 | S(e_mid)=+0.001983217 | max_Mpsi=-0.08821
+    k= 1  : S(e_GS)=+2.688e-05 | S(e_mid)=+0.001850574 | beta(e_GS)=4.27394 | max_Mpsi=-0.07311 | max|res|=6.4e-13
+    k= 2  : S(e_GS)=+7.826e-06 | S(e_mid)=+0.001849552 | beta(e_GS)=4.27939 | max_Mpsi=-0.06059 | max|res|=4.1e-13
+    k= 4  : S(e_GS)=+1.103e-06 | S(e_mid)=+0.001849351 | beta(e_GS)=4.33084 | max_Mpsi=-0.04269 | max|res|=1.3e-06
+    k= 8  : S(e_GS)=+1.361e-07 | S(e_mid)=+0.001849336 | beta(e_GS)=4.39011 | max_Mpsi=-0.02818 | max|res|=4.3e-07
+    k=16  : (e_mid ref)       | S(e_mid)=+0.001849335 |                  | max_Mpsi=-0.08158 | max|res|=4.1e-09
+    Slope check at e_GS (k=8): num dS/de=4.32776 vs beta(e_GS)=4.39011
+    Third-order AT check (S_FRSB - S_RS)/(e_RSB - e)^3 at tau=0.72,0.80,0.86: [-22258.8, -21271.7, -20612.1]
+  Model C (asymmetric f=1.44 + 0.02 q + 0.5 q^2):
+    q_RS=0.29684292, e_alg(MS)=0.0311241655, e_RSB(AT)=0.0314435660 | S_RS(e_alg)=+1.478e-05 -> S_1RSB(e_alg)=+1.329e-06 (c0=0.31637->c1=0.64551, x0=0.72903, max_Mpsi=-0.04168, err=5.5e-15)
+  [PASS] Suite 5 verified.
+
+======================================================================================
+SUITE 6: SAT/UNSAT BOUNDS, CAUCHY-SCHWARZ, CLOSED-FORM e->0+ LIMIT, & HARD GAPS
+======================================================================================
+  Part A: Urbani model f(q) = p0^2 + 0.5*q^2 at alpha = 0.25:
+    p0=1.750000: Sigma_RS(0^+) closed=-0.1342915674, e=1e-11=-0.1343535562 (diff=6.20e-05)
+    p0=1.841146: Sigma_RS(0^+) closed=+0.0000000464, e=1e-11=-0.0000012174 (diff=1.26e-06)
+    p0=1.850000: Sigma_RS(0^+) closed=+0.0006938311, e=1e-11=+0.0006934639 (diff=3.67e-07)
+    p0=1.867008: Sigma_RS(0^+) closed=+0.0000313051, e=1e-11=+0.0000323301 (diff=1.02e-06)
+    p0=1.867299: Sigma_RS(0^+) closed=+0.0000000174, e=1e-11=+0.0000010631 (diff=1.05e-06)
+  Exact phase boundaries (alpha=0.25): p0_Gardner=1.000000 < p0_CS=1.732051 < p0_spur=1.841146 < p0_SAT=p0_alg=1.867186 < p0_RS,0+,hi=1.867299
+  Part B: Deterministic Cauchy-Schwarz bound vs RS upper band edge e_max:
+    Urbani p=2 (p0=1.20, alpha=0.80): alpha_no_min=0.40984 < alpha=0.80 | e_max=0.042115 < e_CS=0.074373
+    Urbani p=2 (p0=2.50, alpha=0.25): alpha_no_min=0.13793 < alpha=0.25 | e_max=0.046113 < e_CS=0.059642
+    MS hard-gap p=3 (a=0.25, alpha=0.50): alpha_no_min=0.14286 < alpha=0.50 | e_max=0.055965 < e_CS=0.060306
+    MS hard-gap p=10 (a=0.33, alpha=0.45): alpha_no_min=0.28163 < alpha=0.45 | e_max=0.010572 < e_CS=0.010895
+  Part C: Montanari-Subag hard-gap model f(q) = 1 + 0.33^2 q^10:
+    alpha_no_min = 0.281630
+    alpha=0.30 (Easy SAT (spurious minima)): e_alg=0.000000 | RS_pos=[0.00001, 0.00013] | e_maj=0.000010 (S=+0.35993)
+    alpha=0.38 (Hard SAT gap (e_alg > 0)  ): e_alg=0.000714 | RS_pos=[0.00001, 0.00376] | e_maj=0.001969 (S=+0.36638) | S_RS(e_alg)=+0.30509
+    alpha=0.45 (UNSAT                     ): e_alg=0.004450 | RS_pos=[0.00060, 0.00992] | e_maj=0.007181 (S=+0.36181) | S_RS(e_alg)=+0.30487
+  [PASS] Suite 6 verified.
+
+======================================================================================
+SUITE 7: LIVE FINITE-N RIEMANNIAN OPTIMIZATION ACROSS ALL 4 DYNAMICAL REGIMES
+======================================================================================
+  1. UNSAT full-RSB Model A (alpha=0.80, p0=1.20) (N=64, 6 trials):
+    e_GS(th)=0.032205, mu_marg(th)=-0.3265 | e_GD=0.049747+/-0.009893 | mu_GD=-0.3641 | lmin=+0.0370 | frac<1e-6=0.000
+  2. UNSAT full-RSB Urbani  (alpha=0.25, p0=2.50) (N=64, 6 trials):
+    e_GS(th)=0.044885, mu_marg(th)=-0.5399 | e_GD=0.052180+/-0.008183 | mu_GD=-0.5613 | lmin=+0.0499 | frac<1e-6=0.000
+  3. SAT spurious-minima    (alpha=0.25, p0=1.85) (N=64, 6 trials):
+    e_GS(th)=0.000000, mu_marg(th)=+0.0000 | e_GD=0.000278+/-0.000486 | mu_GD=-0.0230 | lmin=+0.0012 | frac<1e-6=0.500
+  4. SAT CS no-minima       (alpha=0.25, p0=1.50) (N=64, 6 trials):
+    e_GS(th)=0.000000, mu_marg(th)=+0.0000 | e_GD=0.000000+/-0.000000 | mu_GD=+0.0000 | lmin=-0.0000 | frac<1e-6=1.000
+  [PASS] Suite 7 verified.
+
+======================================================================================
+ALL 7 VERIFICATION SUITES PASSED (total elapsed: 120.68s)
+======================================================================================
