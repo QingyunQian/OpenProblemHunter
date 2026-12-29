@@ -1,9 +1,12 @@
-// Builds the field sections from data.js.
-const { fields, total, gradeA, problems } = window.RESULTS;
+// Builds the field sections from data.js with lazy list hydration and quick search.
+const { fields, total, gradeA, problems, base = '' } = window.RESULTS;
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[ch]);
+
+const href = u => (/^https?:\/\//.test(u) ? u : base + u);
+const fieldByKey = Object.fromEntries(fields.map(f => [f.key, f]));
 
 document.getElementById('stats').innerHTML = [
   [total, 'accepted results'], [problems, 'problems'], [gradeA, 'grade A'], [fields.length, 'fields'],
@@ -16,16 +19,23 @@ document.getElementById('field-drawer').innerHTML = fields
   .map(f => `<a href="#${esc(f.key)}"><span>${esc(f.nav)}</span><small>${esc(f.accepted)}</small></a>`).join('');
 
 const card = r => `
-  <a class="card" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">
+  <a class="card" href="${esc(href(r.url))}" target="_blank" rel="noopener noreferrer">
     <h3>${esc(r.title)}</h3>
     <p>${esc(r.text)}</p>
     <div class="meta"><span>${esc(r.id)}</span><span>${esc(r.status)}</span></div>
   </a>`;
 
-const row = r => `<li><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer"><span>${esc(r.id)}</span><div>${esc(r.text)}</div><span>${esc(r.status)}</span></a></li>`;
+const row = r => `<li><a href="${esc(href(r.url))}" target="_blank" rel="noopener noreferrer"><span>${esc(r.id)}</span><div>${esc(r.text)}</div><span>${esc(r.status)}</span></a></li>`;
 
 // Results arrive sorted by Physics Commons subfield; a heading opens each one.
 const rows = list => list.map((r, i) => (i && list[i - 1].sub === r.sub ? '' : `<li class="sub">${esc(r.sub)}</li>`) + row(r)).join('');
+
+const renderMathOn = el => {
+  if (!el || typeof renderMathInElement !== 'function') return;
+  renderMathInElement(el, {
+    delimiters: [{ left: '$', right: '$', display: false }], throwOnError: false,
+  });
+};
 
 const fieldsEl = document.getElementById('fields');
 fieldsEl.innerHTML = fields.map(f => `
@@ -36,10 +46,27 @@ fieldsEl.innerHTML = fields.map(f => `
     <div class="cards">${f.featured.map(card).join('')}</div>
     <details>
       <summary><span class="summary-open">All ${f.all.length} results</span><span class="summary-close">Hide all ${f.all.length} results</span></summary>
-      <ul class="list">${rows(f.all)}</ul>
+      <ul class="list" data-key="${esc(f.key)}"></ul>
       <div class="list-foot"><button type="button" class="collapse-btn">↑ Collapse ${f.all.length} results</button></div>
     </details>
   </section>`).join('');
+
+// Hydrate each long result list and render its KaTeX only when expanded.
+const hydrateList = details => {
+  const ul = details.querySelector('.list');
+  if (!ul || ul.dataset.hydrated === '1') return;
+  const f = fieldByKey[ul.dataset.key];
+  if (!f) return;
+  ul.innerHTML = rows(f.all);
+  ul.dataset.hydrated = '1';
+  renderMathOn(ul);
+};
+
+fieldsEl.querySelectorAll('details').forEach(details => {
+  details.addEventListener('toggle', () => {
+    if (details.open) hydrateList(details);
+  });
+});
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -63,7 +90,7 @@ fieldsEl.addEventListener('click', e => {
   }
 });
 
-// Compact field menu (shown at <= 1320px) and back-to-top button.
+// Compact field menu (shown at <= 1380px) and back-to-top button.
 const menuToggle = document.getElementById('menu-toggle');
 const menuLabel = menuToggle.querySelector('.menu-label');
 const fieldDrawer = document.getElementById('field-drawer');
@@ -149,6 +176,179 @@ shareCopy.addEventListener('click', async () => {
   }, 1800);
 });
 
+// Quick search modal (Cmd/Ctrl+K or '/').
+const searchToggle = document.getElementById('search-toggle');
+const searchModal = document.getElementById('search-modal');
+const searchInput = document.getElementById('search-input');
+const searchGradeA = document.getElementById('search-grade-a');
+const searchClose = document.getElementById('search-close');
+const searchMeta = document.getElementById('search-meta');
+const searchResults = document.getElementById('search-results');
+
+let searchIndex = null;
+let onlyGradeA = false;
+let activeIdx = 0;
+let lastFocus = null;
+let currentMatches = [];
+const SEARCH_CAP = 60;
+
+const normPcNum = s => {
+  const m = /^pc-?0*(\d+)$/i.exec(s.trim()) || /^0*(\d+)$/.exec(s.trim());
+  return m ? m[1] : null;
+};
+
+const getSearchIndex = () => {
+  if (searchIndex) return searchIndex;
+  searchIndex = [];
+  for (const f of fields) {
+    for (const r of f.all) {
+      const m = /^PC-0*(\d+)/i.exec(r.id);
+      searchIndex.push({
+        id: r.id,
+        idNum: m ? m[1] : '',
+        text: r.text,
+        status: r.status,
+        url: href(r.url),
+        sub: r.sub,
+        fieldKey: f.key,
+        fieldNav: f.nav,
+        haystack: `${r.id} ${r.text} ${r.sub} ${f.name} ${f.nav} ${r.status}`.toLowerCase(),
+      });
+    }
+  }
+  return searchIndex;
+};
+
+const setActiveRow = idx => {
+  const items = searchResults.querySelectorAll('.search-row');
+  if (!items.length) { activeIdx = 0; return; }
+  activeIdx = ((idx % items.length) + items.length) % items.length;
+  items.forEach((li, i) => {
+    const on = i === activeIdx;
+    li.classList.toggle('active', on);
+    li.setAttribute('aria-selected', String(on));
+    if (on) li.scrollIntoView({ block: 'nearest' });
+  });
+};
+
+const runSearch = () => {
+  const idx = getSearchIndex();
+  const q = searchInput.value.trim();
+  const tokens = q ? q.toLowerCase().split(/\s+/).filter(Boolean) : [];
+  const qPcNum = tokens.length === 1 ? normPcNum(tokens[0]) : null;
+  const scored = [];
+
+  for (const e of idx) {
+    if (onlyGradeA && e.status !== 'Grade A') continue;
+    let score = 0;
+    if (!tokens.length) {
+      score = e.status === 'Grade A' ? 30 : 10;
+    } else {
+      let ok = true;
+      for (const tok of tokens) {
+        const tNum = normPcNum(tok);
+        if (e.haystack.includes(tok)) continue;
+        if (tNum && e.idNum && e.idNum.includes(tNum)) continue;
+        ok = false;
+        break;
+      }
+      if (!ok) continue;
+      if (qPcNum && e.idNum) {
+        if (e.idNum === qPcNum) score = 100;
+        else if (e.idNum.startsWith(qPcNum)) score = 70;
+        else score = 40;
+      } else {
+        score = 20;
+      }
+      if (e.status === 'Grade A') score += 15;
+    }
+    scored.push({ e, score });
+  }
+
+  if (tokens.length) {
+    scored.sort((a, b) => b.score - a.score || (a.e.idNum && b.e.idNum ? Number(a.e.idNum) - Number(b.e.idNum) : a.e.id.localeCompare(b.e.id)));
+  }
+
+  currentMatches = scored.slice(0, SEARCH_CAP).map(s => s.e);
+  const label = onlyGradeA ? 'Grade A result' : 'result';
+  const totalLabel = `${scored.length.toLocaleString('en-US')} ${label}${scored.length === 1 ? '' : 's'}`;
+  searchMeta.textContent = scored.length > SEARCH_CAP
+    ? `Showing top ${SEARCH_CAP} of ${totalLabel}`
+    : `${totalLabel}${q ? ` for “${q}”` : ''}`;
+
+  if (!currentMatches.length) {
+    searchResults.innerHTML = `<li class="search-empty">No matching results found.</li>`;
+    activeIdx = 0;
+    return;
+  }
+
+  searchResults.innerHTML = currentMatches.map((e, i) => `
+    <li class="search-row${i === 0 ? ' active' : ''}" role="option" aria-selected="${i === 0}">
+      <a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">
+        <span class="sr-id">${esc(e.id)}</span>
+        <div class="sr-body">${esc(e.text)}<span class="sr-sub">${esc(e.fieldNav)} · ${esc(e.sub)}</span></div>
+        <span class="sr-st">${esc(e.status)}</span>
+      </a>
+    </li>`).join('');
+  activeIdx = 0;
+  renderMathOn(searchResults);
+};
+
+const setSearchOpen = open => {
+  if (open) {
+    lastFocus = document.activeElement;
+    if (!fieldDrawer.hidden) setMenuOpen(false);
+    if (!shareMenu.hidden) setShareOpen(false);
+    searchModal.hidden = false;
+    searchToggle.setAttribute('aria-expanded', 'true');
+    runSearch();
+    searchInput.focus();
+    searchInput.select();
+  } else {
+    searchModal.hidden = true;
+    searchToggle.setAttribute('aria-expanded', 'false');
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+  }
+};
+
+searchToggle.addEventListener('click', () => setSearchOpen(true));
+searchClose.addEventListener('click', () => setSearchOpen(false));
+searchModal.addEventListener('click', e => {
+  if (e.target === searchModal) setSearchOpen(false);
+});
+searchInput.addEventListener('input', runSearch);
+searchGradeA.addEventListener('click', () => {
+  onlyGradeA = !onlyGradeA;
+  searchGradeA.setAttribute('aria-pressed', String(onlyGradeA));
+  runSearch();
+  searchInput.focus();
+});
+searchInput.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown') {
+    e.preventDefault();
+    setActiveRow(activeIdx + 1);
+  } else if (e.key === 'ArrowUp') {
+    e.preventDefault();
+    setActiveRow(activeIdx - 1);
+  } else if (e.key === 'Enter' && currentMatches[activeIdx]) {
+    e.preventDefault();
+    const link = searchResults.querySelectorAll('.search-row a')[activeIdx];
+    if (link) link.click();
+  }
+});
+searchResults.addEventListener('mousemove', e => {
+  const li = e.target.closest('.search-row');
+  if (!li) return;
+  const i = [...searchResults.children].indexOf(li);
+  if (i >= 0 && i !== activeIdx) {
+    searchResults.querySelectorAll('.search-row').forEach((el, k) => {
+      el.classList.toggle('active', k === i);
+      el.setAttribute('aria-selected', String(k === i));
+    });
+    activeIdx = i;
+  }
+});
+
 menuToggle.addEventListener('click', e => {
   e.stopPropagation();
   setMenuOpen(fieldDrawer.hidden);
@@ -164,8 +364,23 @@ document.addEventListener('click', e => {
 });
 
 document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    setSearchOpen(searchModal.hidden);
+    return;
+  }
+  if (e.key === '/' && searchModal.hidden && !e.metaKey && !e.ctrlKey && !e.altKey) {
+    const tag = (document.activeElement && document.activeElement.tagName) || '';
+    if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT' && !(document.activeElement && document.activeElement.isContentEditable)) {
+      e.preventDefault();
+      setSearchOpen(true);
+      return;
+    }
+  }
   if (e.key === 'Escape') {
-    if (!fieldDrawer.hidden) {
+    if (!searchModal.hidden) {
+      setSearchOpen(false);
+    } else if (!fieldDrawer.hidden) {
       setMenuOpen(false);
       menuToggle.focus();
     } else if (!shareMenu.hidden) {
@@ -198,8 +413,7 @@ syncChrome();
 
 function renderMath() {
   if (typeof renderMathInElement !== 'function') return;
-  document.querySelectorAll('.cards, .list, .formula').forEach(el => renderMathInElement(el, {
-    delimiters: [{ left: '$', right: '$', display: false }], throwOnError: false,
-  }));
+  document.querySelectorAll('.cards, .formula, details[open] .list[data-hydrated="1"]').forEach(renderMathOn);
+  if (!searchModal.hidden) renderMathOn(searchResults);
 }
 renderMath();

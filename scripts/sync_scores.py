@@ -26,6 +26,7 @@ from typing import Any
 
 REPO = Path(__file__).resolve().parent.parent
 
+REPO_TREE_PREFIX = "https://github.com/QingyunQian/OpenProblemHunter/tree/main/"
 USER_AGENT = "OpenProblemHunter-Sync/1.0"
 GH_API_ISSUES = "https://api.github.com/repos/OpenRSI-Foundation/physics-commons/issues"
 UPSTREAM_URLS = {
@@ -904,6 +905,14 @@ def sync_all(cache_dir: Path, fetch: bool, date_str: str) -> None:
     m = re.search(r"^window\.RESULTS\s*=\s*(\{.*\})\s*;?\s*$", raw, re.S)
     assert m is not None
     data = json.loads(m.group(1))
+    base = data.get("base", REPO_TREE_PREFIX)
+    data["base"] = base
+
+    def expand_url(u: str) -> str:
+        return (u if u.startswith(("http://", "https://")) else base + u).rstrip("/")
+
+    def compact_url(u: str) -> str:
+        return u[len(base):] if u.startswith(base) else u
 
     url_to_key: dict[str, str] = {}
     id_to_key: dict[str, str] = {}
@@ -913,7 +922,8 @@ def sync_all(cache_dir: Path, fetch: bool, date_str: str) -> None:
         fk = f["key"]
         order: list[str] = []
         for item in f["all"]:
-            u = item["url"].rstrip("/")
+            u = expand_url(item["url"])
+            item["url"] = compact_url(u)
             url_to_key[u] = fk
             url_to_items[u].append(item)
             id_to_key.setdefault(item["id"].split("/")[0].strip(), fk)
@@ -934,7 +944,7 @@ def sync_all(cache_dir: Path, fetch: bool, date_str: str) -> None:
                 txt = normalize_gfm_math(txt)
                 data_math_cleaned += 1
             item["text"] = txt
-            u = item["url"].rstrip("/")
+            u = expand_url(item["url"])
             if item["id"] == "PC-90252":
                 if "1+sqrt(33)" in item["text"] or r"\sqrt{33}" in item["text"]:
                     target_st = "Grade B"
@@ -954,7 +964,8 @@ def sync_all(cache_dir: Path, fetch: bool, date_str: str) -> None:
 
     for f in data["fields"]:
         for card in f["featured"]:
-            u = card["url"].rstrip("/")
+            u = expand_url(card["url"])
+            card["url"] = compact_url(u)
             if u in url_to_status_from_idx and url_to_status_from_idx[u] in ("Grade A", "Grade B", "Grade C"):
                 card["status"] = url_to_status_from_idx[u]
 
@@ -966,7 +977,7 @@ def sync_all(cache_dir: Path, fetch: bool, date_str: str) -> None:
             u = (
                 t.rstrip("/")
                 if t.startswith("http")
-                else ("https://github.com/QingyunQian/OpenProblemHunter/tree/main/" + t).rstrip("/")
+                else (REPO_TREE_PREFIX + t).rstrip("/")
             )
             if u in url_to_key:
                 return url_to_key[u]
@@ -988,7 +999,7 @@ def sync_all(cache_dir: Path, fetch: bool, date_str: str) -> None:
         full_url = (
             t.rstrip("/")
             if t.startswith("http")
-            else ("https://github.com/QingyunQian/OpenProblemHunter/tree/main/" + t).rstrip("/")
+            else (REPO_TREE_PREFIX + t).rstrip("/")
         )
         if full_url in url_to_items:
             continue
@@ -1007,7 +1018,7 @@ def sync_all(cache_dir: Path, fetch: bool, date_str: str) -> None:
             "id": s["problem"],
             "text": normalize_gfm_math(rec[3]),
             "status": s["_status"],
-            "url": full_url,
+            "url": compact_url(full_url),
             "sub": sub_label,
         }
         field_by_key[fk]["all"].append(new_item)

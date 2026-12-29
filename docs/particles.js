@@ -629,49 +629,89 @@
       gl_FragColor = vec4(mix(low, high, clamp(light, 0., 1.)), alpha);
     }`;
 
-  const program = gl.createProgram();
-  for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]]) {
-    const shader = gl.createShader(type);
-    gl.shaderSource(shader, source);
-    gl.compileShader(shader);
-    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) return console.error(gl.getShaderInfoLog(shader));
-    gl.attachShader(program, shader);
-  }
-  gl.linkProgram(program);
-  gl.useProgram(program);
-  gl.enable(gl.BLEND);
-  gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
-  gl.clearColor(7 / 255, 11 / 255, 9 / 255, 1);
-
-  const buffer = data => {
-    const b = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, b);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW);
-    return b;
-  };
-  const attribute = (name, b, size) => {
-    const at = gl.getAttribLocation(program, name);
-    gl.bindBuffer(gl.ARRAY_BUFFER, b);
-    gl.enableVertexAttribArray(at);
-    gl.vertexAttribPointer(at, size, gl.FLOAT, false, 0, 0);
-  };
-  const uniform = name => gl.getUniformLocation(program, name);
-  const u = Object.fromEntries(['time', 'morph', 'flatA', 'flatB', 'height', 'narrow', 'pointer', 'view'].map(n => [n, uniform(n)]));
-
-  const clouds = {};
+  // Precompute CPU-side buffers once so WebGL context restoration replays identical clouds.
+  const cloudData = {};
   for (const [name, point] of Object.entries(shapes)) {
-    clouds[name] = buffer(Array.from({ length: N }, (_, i) => { const p = point(i); return p.length < 4 ? [...p, 0] : p; }).flat());
+    cloudData[name] = new Float32Array(
+      Array.from({ length: N }, (_, i) => { const p = point(i); return p.length < 4 ? [...p, 0] : p; }).flat()
+    );
   }
-  attribute('seed', buffer(Array.from({ length: N }, () => Math.random())), 1);
+  const seedData = new Float32Array(Array.from({ length: N }, () => Math.random()));
+
+  let program = null, u = {}, clouds = {}, seedBuf = null, attrLoc = {};
+  let contextLost = false;
+
+  function initGL() {
+    program = gl.createProgram();
+    for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]]) {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+        console.error(gl.getShaderInfoLog(shader));
+        return false;
+      }
+      gl.attachShader(program, shader);
+    }
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      console.error(gl.getProgramInfoLog(program));
+      return false;
+    }
+    gl.useProgram(program);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+    gl.clearColor(7 / 255, 11 / 255, 9 / 255, 1);
+
+    const makeBuffer = data => {
+      const b = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, b);
+      gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+      return b;
+    };
+    u = Object.fromEntries(
+      ['time', 'morph', 'flatA', 'flatB', 'height', 'narrow', 'pointer', 'view']
+        .map(n => [n, gl.getUniformLocation(program, n)])
+    );
+    attrLoc = {
+      a: gl.getAttribLocation(program, 'a'),
+      b: gl.getAttribLocation(program, 'b'),
+      seed: gl.getAttribLocation(program, 'seed'),
+    };
+    clouds = {};
+    for (const [name, data] of Object.entries(cloudData)) clouds[name] = makeBuffer(data);
+    seedBuf = makeBuffer(seedData);
+    gl.bindBuffer(gl.ARRAY_BUFFER, seedBuf);
+    gl.enableVertexAttribArray(attrLoc.seed);
+    gl.vertexAttribPointer(attrLoc.seed, 1, gl.FLOAT, false, 0, 0);
+    return true;
+  }
+
+  function bindAttr(loc, b, size) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0);
+  }
+
+  if (!initGL()) return;
 
   let from = 'wave', to = 'wave', morph = 1, last = 0, time = 0;
+  let targetShape = 'wave', shownFormula = undefined, rafId = 0;
   const pointer = [-9, 0];
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const sections = [...document.querySelectorAll('[data-shape]')];
-  const links = [...document.querySelectorAll('#nav a, #field-drawer a')];
   const formulas = [...document.querySelectorAll('.formula')];
 
+  function syncFormula() {
+    const nextFormula = morph === 1 ? to : null;
+    if (nextFormula !== shownFormula) {
+      shownFormula = nextFormula;
+      formulas.forEach(f => f.classList.toggle('on', nextFormula === f.dataset.for));
+    }
+  }
+
   function resize() {
+    if (contextLost) return;
     const ratio = Math.min(devicePixelRatio || 1, 2);
     canvas.width = innerWidth * ratio;
     canvas.height = innerHeight * ratio;
@@ -681,28 +721,11 @@
     gl.uniform2f(u.view, innerWidth / innerHeight, 1);
   }
 
-  // The section crossing the middle of the screen decides the shape.
-  function wanted() {
-    let name = 'wave';
-    for (const s of sections) if (s.getBoundingClientRect().top < innerHeight * .55) name = s.dataset.shape;
-    return name;
-  }
-
-  function frame(now) {
-    const dt = Math.min((now - last) / 1000, .2);
-    last = now;
-    if (!still.matches) time += dt;
-    morph = still.matches ? 1 : Math.min(1, morph + dt / 1.3);
-
-    const next = wanted();
-    if (morph === 1 && next !== to) {
-      from = to; to = next; morph = still.matches ? 1 : 0;
-    }
-    links.forEach(a => a.classList.toggle('on', a.hash === '#' + next));
-    formulas.forEach(f => f.classList.toggle('on', to === f.dataset.for && morph === 1));
-
-    attribute('a', clouds[from], 4);
-    attribute('b', clouds[to], 4);
+  function drawFrame() {
+    if (contextLost) return;
+    syncFormula();
+    bindAttr(attrLoc.a, clouds[from], 4);
+    bindAttr(attrLoc.b, clouds[to], 4);
     gl.uniform1f(u.time, time);
     gl.uniform1f(u.morph, morph);
     gl.uniform1f(u.flatA, from === 'wave' ? 1 : 0);
@@ -710,14 +733,97 @@
     gl.uniform2f(u.pointer, ...pointer);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.drawArrays(gl.POINTS, 0, N);
-    requestAnimationFrame(frame);
   }
 
-  addEventListener('resize', resize);
+  // The section crossing the middle of the screen decides the shape (cached on scroll/resize).
+  function updateTarget() {
+    let name = 'wave';
+    for (const s of sections) if (s.getBoundingClientRect().top < innerHeight * .55) name = s.dataset.shape;
+    if (name === targetShape) return;
+    targetShape = name;
+    if (still.matches) {
+      from = to = targetShape;
+      morph = 1;
+      drawFrame();
+    }
+  }
+
+  function stopLoop() {
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+  }
+
+  function frame(now) {
+    rafId = 0;
+    if (contextLost || document.hidden || still.matches) return;
+    const dt = last ? Math.min((now - last) / 1000, .2) : 0;
+    last = now;
+    time += dt;
+    morph = Math.min(1, morph + dt / 1.3);
+    if (morph === 1 && targetShape !== to) {
+      from = to;
+      to = targetShape;
+      morph = 0;
+    }
+    drawFrame();
+    rafId = requestAnimationFrame(frame);
+  }
+
+  function startLoop() {
+    if (contextLost || document.hidden) return;
+    if (still.matches) {
+      from = to = targetShape;
+      morph = 1;
+      drawFrame();
+      return;
+    }
+    if (!rafId) {
+      last = performance.now();
+      rafId = requestAnimationFrame(frame);
+    }
+  }
+
+  addEventListener('scroll', updateTarget, { passive: true });
+  addEventListener('resize', () => {
+    resize();
+    updateTarget();
+    if (still.matches) drawFrame();
+  }, { passive: true });
   addEventListener('pointermove', e => {
     pointer[0] = e.clientX / innerWidth * 2 - 1;
     pointer[1] = 1 - e.clientY / innerHeight * 2;
+  }, { passive: true });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopLoop();
+    else startLoop();
   });
+  still.addEventListener('change', () => {
+    stopLoop();
+    if (still.matches) {
+      from = to = targetShape;
+      morph = 1;
+      drawFrame();
+    } else {
+      startLoop();
+    }
+  });
+  canvas.addEventListener('webglcontextlost', e => {
+    e.preventDefault();
+    contextLost = true;
+    stopLoop();
+  });
+  canvas.addEventListener('webglcontextrestored', () => {
+    contextLost = false;
+    if (initGL()) {
+      resize();
+      shownFormula = undefined;
+      startLoop();
+    }
+  });
+
   resize();
-  requestAnimationFrame(frame);
+  updateTarget();
+  startLoop();
 })();

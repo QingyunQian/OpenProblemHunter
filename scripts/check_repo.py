@@ -307,6 +307,7 @@ def check_docs_site() -> Tuple[bool, List[str]]:
         re.findall(r"^\s{4}([a-z]{2}):\s*(?:i\s*=>|\(\(\)\s*=>)", particles_src, re.M)
     )
     prefix = "https://github.com/QingyunQian/OpenProblemHunter/tree/main/"
+    base = data.get("base", "")
     checked_urls = 0
     for f in fields:
         key = f.get("key", "")
@@ -316,11 +317,12 @@ def check_docs_site() -> Tuple[bool, List[str]]:
             )
         for item in f.get("featured", []) + f.get("all", []):
             url = item.get("url", "")
-            if url.startswith(prefix):
+            full_url = url if url.startswith(("http://", "https://")) else (base + url)
+            if full_url.startswith(prefix):
                 checked_urls += 1
-                rel = url[len(prefix) :].rstrip("/")
+                rel = full_url[len(prefix) :].rstrip("/")
                 if not (REPO_ROOT / rel).exists():
-                    errors.append(f"docs/data.js: broken repo URL {url}")
+                    errors.append(f"docs/data.js: broken repo URL {full_url}")
 
     print(
         f"[3/5] docs/ site: {len(fields)} fields, {checked_urls} repo URLs, "
