@@ -1,0 +1,2 @@
+cells 2 3 coefficient supports [1, 18, 117, 336, 417, 186, 17]
+third derivative support 90 weight-5 commutator strings 14
