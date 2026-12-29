@@ -1,0 +1,35 @@
+A grid N mean[min,max] median[min,max] q90[min,max] (Mm)
+171 LR 614 0.7095 0.9114 0.599 0.801 1.5989 1.8009
+171 HR 193 0.4409 0.6424 0.199 0.401 1.3989 1.6009
+171 MR 169 0.5673 0.769 0.199 0.401 1.5989 1.8009
+193 LR 573 0.9011 1.0901 0.7484 0.9374 2.0572 2.2462
+193 HR 153 0.5184 0.6496 0.136 0.2671 1.5568 1.688
+193 MR 147 0.658 0.8366 0.3553 0.5339 1.7681 1.9467
+211 LR 548 0.9564 1.1388 0.7304 0.9129 1.9937 2.1762
+211 HR 162 0.5104 0.6529 0.1416 0.2842 1.6878 1.8304
+211 MR 154 0.6941 0.8678 0.344 0.5177 1.8894 2.0631
+wavelength 171
+LR MR W1 physical bounds, cell-scaling bounds, shrink/grow lower fractions 0.01255 0.34971 0.25314 0.49147 0.0634 0.0
+MR HR W1 physical bounds, cell-scaling bounds, shrink/grow lower fractions 0.02329 0.33822 0.13851 0.3774 0.11761 0.0
+LR HR W1 physical bounds, cell-scaling bounds, shrink/grow lower fractions 0.11308 0.47831 0.2958 0.50052 0.50267 0.0
+MR to HR scale lower and upper necessary 0.99929 0.66945
+central scale requirements 0.87383 0.66945
+wavelength 193
+LR MR W1 physical bounds, cell-scaling bounds, shrink/grow lower fractions 0.09365 0.43437 0.26285 0.4829 0.82217 0.0
+MR HR W1 physical bounds, cell-scaling bounds, shrink/grow lower fractions 0.06807 0.32244 0.15345 0.33124 0.47139 0.0
+LR HR W1 physical bounds, cell-scaling bounds, shrink/grow lower fractions 0.26641 0.57167 0.32178 0.47057 0.8918 0.0
+MR to HR scale lower and upper necessary 0.94278 0.69309
+central scale requirements 0.94278 0.73965
+wavelength 211
+LR MR W1 physical bounds, cell-scaling bounds, shrink/grow lower fractions 0.10552 0.4447 0.28298 0.49552 0.86093 0.0
+MR HR W1 physical bounds, cell-scaling bounds, shrink/grow lower fractions 0.08821 0.35748 0.14645 0.32162 0.61384 0.0
+LR HR W1 physical bounds, cell-scaling bounds, shrink/grow lower fractions 0.31428 0.62847 0.31129 0.46633 0.91971 0.0
+MR to HR scale lower and upper necessary 0.89236 0.54836
+central scale requirements 0.89236 0.54836
+view angle, sigma before and after beam by direct images, quadrature prediction (Mm)
+0 0.1517399 0.1715372 0.1715372
+30 0.1663546 0.184591 0.184591
+60 0.1733302 0.1909014 0.1909014
+90 0.1666253 0.1848351 0.1848351
+120 0.1520367 0.1717997 0.1717997
+150 0.1440335 0.1647594 0.1647594
