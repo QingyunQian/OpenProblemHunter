@@ -26,4 +26,4 @@ python3 -B verify.py
 
 ## Sources
 
-[Statistical Evaluation of Waveform Collapse Reveals Scale-Free Properties of Neuronal Avalanches](https://doi.org/10.3389/fncom.2016.00029) · [Temporal profiles of avalanches on networks](https://doi.org/10.1038/s41467-017-01212-0) · [Symmetry breaking and avalanche shapes in modular neural networks](https://doi.org/10.3389/fncom.2026.1744991) · [Annotated sources and scope](https://github.com/QingyunQian/OpenProblemHunter/blob/PINREV/problems/biophysics/PC-010210-burst-waveform-scaling/sources.md)
+[Statistical Evaluation of Waveform Collapse Reveals Scale-Free Properties of Neuronal Avalanches](https://doi.org/10.3389/fncom.2016.00029) · [Temporal profiles of avalanches on networks](https://doi.org/10.1038/s41467-017-01212-0) · [Symmetry breaking and avalanche shapes in modular neural networks](https://doi.org/10.3389/fncom.2026.1744991) · [Annotated sources and scope](sources.md)

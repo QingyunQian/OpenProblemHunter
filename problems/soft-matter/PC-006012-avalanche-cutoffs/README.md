@@ -26,4 +26,4 @@ python3 -B verify.py
 
 ## Sources
 
-[Criticality in sheared, disordered solids. I. Rate effects in stress and diffusion](https://arxiv.org/abs/2104.04620) · [Criticality in elastoplastic models of amorphous solids with stress-dependent yielding rates](https://arxiv.org/abs/1905.05610) · [Protocol dependence for avalanches under constant stress in elastoplastic models](https://arxiv.org/abs/2409.05444) · [Annotated sources and scope](https://github.com/QingyunQian/OpenProblemHunter/blob/PINREV/problems/soft-matter/PC-006012-avalanche-cutoffs/sources.md)
+[Criticality in sheared, disordered solids. I. Rate effects in stress and diffusion](https://arxiv.org/abs/2104.04620) · [Criticality in elastoplastic models of amorphous solids with stress-dependent yielding rates](https://arxiv.org/abs/1905.05610) · [Protocol dependence for avalanches under constant stress in elastoplastic models](https://arxiv.org/abs/2409.05444) · [Annotated sources and scope](sources.md)

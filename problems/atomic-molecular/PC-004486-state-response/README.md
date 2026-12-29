@@ -26,6 +26,6 @@ python3 -B verify.py
 
 ## Sources
 
-[Gopalakrishnan, Lev and Goldbart](https://arxiv.org/pdf/1007.0922) · [Dalla Torre et al.](https://arxiv.org/abs/1210.3623) · [Multimode spin model](https://journals.aps.org/pra/abstract/10.1103/PhysRevA.87.063622) · [Annotated sources and scope](https://github.com/QingyunQian/OpenProblemHunter/blob/PINREV/problems/atomic-molecular/PC-004486-state-response/sources.md)
+[Gopalakrishnan, Lev and Goldbart](https://arxiv.org/pdf/1007.0922) · [Dalla Torre et al.](https://arxiv.org/abs/1210.3623) · [Multimode spin model](https://journals.aps.org/pra/abstract/10.1103/PhysRevA.87.063622) · [Annotated sources and scope](sources.md)
 
 S. A. Brazovskii, *Phase transition of an isotropic system to a nonuniform state*, Sov. Phys. JETP 41, 85 (1975), and [Hohenberg and Swift, Eq. (2.14)](https://arxiv.org/pdf/patt-sol/9501004#page=6) for the universal Hartree result. The low-frequency temperature is the known cavity result of [Dalla Torre et al.](https://arxiv.org/abs/1210.3623). The strong-loss quartic vertex is discussed in [Gopalakrishnan, Lev and Goldbart, Sec. VIII.1, Eq. (76)](https://arxiv.org/pdf/1007.0922#page=21).

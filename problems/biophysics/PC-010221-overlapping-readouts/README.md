@@ -28,4 +28,4 @@ python3 -B weighted.py
 
 ## Sources
 
-[posed source 1](https://iris.imtlucca.it/retrieve/75ab0a5c-8a07-4c98-becb-4ad68fa038b4/9bcy-g5sx.pdf) · [Robust information propagation through noisy neural circuits](https://doi.org/10.1371/journal.pcbi.1005497) · [progress source 3](https://iris.imtlucca.it/retrieve/75ab0a5c-8a07-4c98-becb-4ad68fa038b4/9bcy-g5sx.pdf) · [Learning to integrate parts for whole through correlated neural variability - PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC11398653/) · [Annotated sources and scope](https://github.com/QingyunQian/OpenProblemHunter/blob/PINREV/problems/biophysics/PC-010221-overlapping-readouts/sources.md)
+[posed source 1](https://iris.imtlucca.it/retrieve/75ab0a5c-8a07-4c98-becb-4ad68fa038b4/9bcy-g5sx.pdf) · [Robust information propagation through noisy neural circuits](https://doi.org/10.1371/journal.pcbi.1005497) · [progress source 3](https://iris.imtlucca.it/retrieve/75ab0a5c-8a07-4c98-becb-4ad68fa038b4/9bcy-g5sx.pdf) · [Learning to integrate parts for whole through correlated neural variability - PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC11398653/) · [Annotated sources and scope](sources.md)

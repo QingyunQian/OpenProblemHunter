@@ -26,6 +26,6 @@ python3 -B verify.py
 
 ## Sources
 
-[Ambitions for theory in the physics of life](https://arxiv.org/abs/2401.15538) · [Biophysically inspired mean-field model of neuronal populations driven by ion-exchange mechanisms - PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC13626649/) · [Gerstner et al., Neuronal Dynamics, Ch. 2](https://neuronaldynamics.epfl.ch/online/Ch2.S2.html) · [Richardson et al.](https://doi.org/10.1152/jn.00955.2002) · [Annotated sources and scope](https://github.com/QingyunQian/OpenProblemHunter/blob/PINREV/problems/biophysics/PC-015921-channel-residues/sources.md)
+[Ambitions for theory in the physics of life](https://arxiv.org/abs/2401.15538) · [Biophysically inspired mean-field model of neuronal populations driven by ion-exchange mechanisms - PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC13626649/) · [Gerstner et al., Neuronal Dynamics, Ch. 2](https://neuronaldynamics.epfl.ch/online/Ch2.S2.html) · [Richardson et al.](https://doi.org/10.1152/jn.00955.2002) · [Annotated sources and scope](sources.md)
 
 [Mauro et al., J. Gen. Physiol. 55, 497 (1970)](https://doi.org/10.1085/jgp.55.4.497) for the classical linearized Hodgkin–Huxley subthreshold impedance. The network additions are the balanced projection, transfer-based identifiability and drive/readout sensitivity, with a heterogeneous all-to-all extension.

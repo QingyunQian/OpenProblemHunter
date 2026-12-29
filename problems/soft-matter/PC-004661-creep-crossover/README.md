@@ -26,4 +26,4 @@ python3 -B verify.py
 
 ## Sources
 
-[Athermal creep deformation of ultrastable amorphous solids](https://arxiv.org/abs/2501.17952) · [Annotated sources and scope](https://github.com/QingyunQian/OpenProblemHunter/blob/PINREV/problems/soft-matter/PC-004661-creep-crossover/sources.md)
+[Athermal creep deformation of ultrastable amorphous solids](https://arxiv.org/abs/2501.17952) · [Annotated sources and scope](sources.md)

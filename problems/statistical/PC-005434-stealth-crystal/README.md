@@ -26,4 +26,4 @@ python3 -B verify.py
 
 ## Sources
 
-[Zhang, Stillinger and Torquato, Ground states of stealthy hyperuniform potentials I](https://arxiv.org/pdf/1508.04749) · [Annotated sources and scope](https://github.com/QingyunQian/OpenProblemHunter/blob/PINREV/problems/statistical/PC-005434-stealth-crystal/sources.md)
+[Zhang, Stillinger and Torquato, Ground states of stealthy hyperuniform potentials I](https://arxiv.org/pdf/1508.04749) · [Annotated sources and scope](sources.md)
