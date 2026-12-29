@@ -1,6 +1,12 @@
+# PC-6979 · Fixed second momentum away from Gamma, with direct nonlinear supercell tests
+
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+
+[Question](https://openrsi.foundation/openrsi-physics/#commons/p/PC-6979) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9974#issuecomment-8158844519) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/4b5aaec22b42da40b29dc1308b5484e8ae0d462f/problems/PC-006979)
+
 # Residual directional term after position-phase dipole subtraction in a polar lattice
 
-The independent frozen solve is at the zone corner. The new generic-momentum interpolation is checked against the closed response and the coefficients against constrained local perturbations. The derivation assumes the stated analytic, static head-constrained branch.
+The original independent frozen solve is at the zone corner. The additional solve below uses a generic commensurate second momentum. The earlier generic-momentum interpolation is checked against the closed response and the coefficients against constrained local perturbations. The derivation assumes the stated analytic, static head-constrained branch.
 
 [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9974#issuecomment-8115957496) identified the position phase in [Eqs. (59) and (61)](https://arxiv.org/pdf/2412.09470), supplied the generic momentum and diagnosed the missing derivative.
 
@@ -80,3 +86,27 @@ Indeed the constrained source is $B(1-e^{-iQ_z}) f(Q-q)$ and $f$ is even. Its de
 For numerical extraction at $\tau=\pm h$, hold the head at zero and solve the two first responses at the actual input momenta. Compute the mixed charge with the microscopic response relaxed. Here the mixed derivative of $p(d+u f(q)+v f(Q-q))$ at zero, times $-a(1-e^{-iQ_z})$, is $S$. Use four signs of $u,v$ with equal magnitudes .001 and .0005 and cancel quadratic error by Richardson extrapolation. Separately vary an imposed potential head about zero, solving the microscopic response with no displacements. Differentiate the residual of the Poisson equation for $L$ and the smooth-frame matrix element for $F$. Here use $l_Q V+a(1-e^{-iQ_z})[p(d-(e^{iQ_z}-1)V)-p(d)]$ with $V=\pm .001$, and readout $V$.
 
 Write $X_e=(X(h)+X(-h))/2$ and $X_o=(X(h)-X(-h))/2$ for these constrained outputs. Evaluate $(S_o/h,S_e/h^2,F_e,F_o/h,L_e/h^2,L_o/h^3)$ with zero residual constants and linear screening coefficient enforced by the sum rules above. Taylor bias is quadratic in $h$. The maximum coefficient error across four directions falls from $2.90\,10^{-5}$ at .01 to below $1.82\,10^{-6}$ at .0025. Electronic, field and displacement tolerances in an ab initio calculation must resolve even the $O(h^3)$ odd screening difference before shrinking $h$. Singular individual legs and material-specific convergence remain separate issues.
+
+## Direct nonlinear comparison at a fixed generic second momentum
+
+Use $q=2\pi(3,2,5)/17$ and $Q=2\pi v/M$. On the finite group with characters $mQ+jq$ the internal electric field has multiplier $-a\,z(k)/l(k)$ acting on the nonlinear polarization, where $z=4\sin^2(k_z/2)$ and $l=\sum_i4\sin^2(k_i/2)$. Set its zero component to zero. Iterate this real-space nonlinear map on the complex analytic continuation about the insulating baseline, with sources at $q$ and $Q-q$. The characters are distinct because the orders are coprime and each generating vector is primitive modulo its denominator. Under the small displacements the branch is locally unique by the implicit-function theorem (the feedback derivative has norm at most $a p_1<1$). The independently solved Fourier coefficient of the potential at $Q$ is divided by the mixed source amplitudes by a central four-sign difference. The known local vertex is added exactly.
+
+For the 13-cubed grid at this same $q$ use direct solves with step 0.001 for every nonzero $Q$ and the specified short-circuit value at zero. Then subtract the phased dipole alone or with the first-leg derivative, interpolate the remainder, and add back the corresponding expression. Evaluate the reference *independently* at each target by two steps 0.002 and 0.001 and Richardson combination. No closed-response values enter the interpolation samples or the target. The last column of the output is a separate diagnostic.
+
+| Direction at $M=1025$ | Dipole error | Corrected error |
+|---|---:|---:|
+|001|0.0134005|0.00000156|
+|101|0.00368177|0.00004998|
+|111|0.00890094|0.00007709|
+|100|below $10^{-13}$|below $10^{-13}$|
+
+Here and for $M=65,257$ these are absolute errors in the model units. The transverse direction is a null control. The direct and analytic targets agree to within $10^{-6}$ in these runs. See the output for step changes. Floating point comparisons do not certify an error bound.
+
+**Restriction.** Keep $q$ fixed away from $\Gamma$, with the same branch and samples computed directly at that momentum. As $q$ tends to zero, the derivative of the angular screening factor can grow as $1/|q|$. Expanding in $Q$ when $|Q|$ is larger than $|q|$ can then worsen interpolation, as in the reviewer's example. No joint small-leg claim or uniform error estimate is made.
+
+
+## Scope of the conclusion
+
+Fixed second-phonon momentum away from Γ and direct coarse samples at that same momentum. The joint small-momentum problem remains open.
+
+[Sources and reproduction](README.md)

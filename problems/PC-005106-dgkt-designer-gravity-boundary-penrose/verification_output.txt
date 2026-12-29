@@ -1,83 +1,19 @@
-========================================================================
-SUITE 1: 8-Field Skew-Whiffed DGKT Exact Consistent Truncation
-========================================================================
-  phi=0.00000: L^2 V= -3.000000, |pot_err|=0.00e+00, ||grad_perp||=2.62e-09, min(m_perp^2 L^2)=18.000
-  phi=0.30000: L^2 V= -3.087716, |pot_err|=8.88e-16, ||grad_perp||=4.96e-09, min(m_perp^2 L^2)=18.333
-  phi=0.60000: L^2 V= -3.314869, |pot_err|=8.88e-16, ||grad_perp||=2.69e-09, min(m_perp^2 L^2)=19.320
-  phi=0.90026: L^2 V= -3.493856, |pot_err|=1.33e-15, ||grad_perp||=2.88e-09, min(m_perp^2 L^2)=20.963
-  phi=1.20000: L^2 V= -2.928615, |pot_err|=8.88e-16, ||grad_perp||=2.66e-09, min(m_perp^2 L^2)=23.516
-  [PASS] Closed-form consistent truncation verified (max err 1.33e-15, min transverse m^2 L^2 = 18.000 >= 18).
-
-========================================================================
-SUITE 2: Exact Critical Fake Superpotential P_c = P_-^{IR} & s_c
-========================================================================
-  phi_IR       = 0.9002648899, P_IR = 1.0791750267, Delta_IR^- = -1.3722813233
-  s_c (exact)  = 0.9191700423  (strictly in (4/5 = 0.8, 1.0)!)
-  Global C^1 weak fake superpotential E(phi) >= 0 verified on [0, 4.0]:
-    max |E| on [0, phi_IR] = 1.10e-15, min E on [phi_IR, 4] = 4.44e-16
-  [PASS] Exact critical coupling s_c and global C^1 weak fake superpotential verified.
-
-========================================================================
-SUITE 3: Exact Spherical Solitons & Boundary Effective Potential W_0(alpha)
-========================================================================
-  Small-alpha: -beta_0/alpha = 0.63662123 (exact 2/pi = 0.63661977)
-  Large-alpha (alpha=590.2): -beta_0/alpha^2 = 0.91917052, 3*W_0/alpha^3 = 0.91917354 (s_c = 0.91917004)
-  f=1 sphaleron peak: |alpha_*| = 1.479809, V_{f=1}(-a_*) = +0.133638
-  f=1 zero crossing:  |alpha_0| = 2.430974
-  At |alpha|=3: W_0(3) = 8.757350, V_{4/5}(-3) = +1.557350 > 0, V_{1}(-3) = -0.242650 < 0
-  [PASS] Soliton curve W_0(alpha) and sharp stability transition at |f| = s_c verified.
-
-========================================================================
-SUITE 4: Static Hairy Black Holes W_0(alpha; r_0) & Entropy Ordering
-========================================================================
-  r0=0.2 (M_SAdS= 0.208): min(-b/a^2)=0.919171 | f=1 static hairy BH: |a*|=1.4621, M_hairy=0.33377 > M_SAdS, S_hairy/S_SAdS=0.429108 < 1
-  r0=0.5 (M_SAdS= 0.625): min(-b/a^2)=0.919171 | f=1 static hairy BH: |a*|=1.4465, M_hairy=0.74483 > M_SAdS, S_hairy/S_SAdS=0.783903 < 1
-  r0=1.0 (M_SAdS= 2.000): min(-b/a^2)=0.919170 | f=1 static hairy BH: |a*|=1.4953, M_hairy=2.14173 > M_SAdS, S_hairy/S_SAdS=0.934364 < 1
-  r0=2.0 (M_SAdS=10.000): min(-b/a^2)=0.919170 | f=1 static hairy BH: |a*|=1.9083, M_hairy=10.34410 > M_SAdS, S_hairy/S_SAdS=0.974352 < 1
-  Exact r0=1, |alpha|=3 fixed-horizon potential: W_0(3; r0=1) = 8.76748851
-    f=1.0: M_min = 1.76748851 (R_max = 1.133780) | f=0.8: M_min = 3.56748851 > 2.0
-  [PASS] Zero static hairy BHs for |f|<=s_c; unique sub-entropic sphaleron BH for |f|>s_c.
-
-========================================================================
-SUITE 5: Paper f=1 Reproduction, Sub-1 Violations & Collar-Gluing Theorem
-========================================================================
-  [arXiv:2611.21722] f=1.00, alpha=-3, r0=1: M=+1.77383339, R=1.1295951 (>1), minF=+0.00443
-  [Negative-mass f=1]  f=1.00, alpha=-5, r0=1: M=-0.489292 < 0, R=inf, minF=+0.00448
-  [Sub-1 violation]    f=0.95, alpha=-8, r0=1: M=-1.789813 < 0, R=inf, minF=+0.00449
-  [Safe f=4/5]         f=0.80, alpha=-3, r0=1: M=+3.779371 > 2, R=0.55263 < 1
-  [Safe f=4/5]         f=0.80, alpha=-10,r0=1: M=+50.148360 > 2, R=0.07728 < 1
-  [Collar-Gluing Converse Theorem check: M(r0, alpha; R1) -> r0+r0^3 + W_0(a;r0) + f*a^3/3]:
-    f=1.00 (a=-3), R1= 50.0: M_num=+1.77122311, M_th=+1.76748851, |err|=3.735e-03, err*R1=0.1867
-    f=1.00 (a=-3), R1=200.0: M_num=+1.76843055, M_th=+1.76748851, |err|=9.420e-04, err*R1=0.1884
-    f=1.00 (a=-3), R1=800.0: M_num=+1.76773322, M_th=+1.76748851, |err|=2.447e-04, err*R1=0.1958
-    f=0.95 (a=-8), R1= 50.0: M_num=-1.88657088, M_th=-1.92680086, |err|=4.023e-02, err*R1=2.0115
-    f=0.95 (a=-8), R1=200.0: M_num=-1.91627943, M_th=-1.92680086, |err|=1.052e-02, err*R1=2.1043
-    f=0.95 (a=-8), R1=800.0: M_num=-1.92363417, M_th=-1.92680086, |err|=3.167e-03, err*R1=2.5334
-  [PASS] Paper violation, sub-1 violation, f=4/5 safety, and O(1/R1) collar gluing verified.
 
 ========================================================================
 SUITE 6: Microscopic 3D Large-N Critical Gross-Neveu CFT on R x S^2
 ========================================================================
-  E_0(0.01)/0.01^2 = 1.00008224 (exact 1.0); E_0(100) - (4/3)*100^3 = 33.332972 (exact 100/3 = 33.333333)
-  Uncondensed (sigma=0) at E/N=20.0: S_0/N = 21.124630 (T_0 = 1.405061)
-  f=0   (lam=0)       : max(S/S_0) over sigma in [-12,-1] = 0.902365 (SAFE <= 1)
-  f=4/5 (lam=0.8/s_c) : max(S/S_0) over sigma in [-12,-1] = 0.941780 (SAFE <= 1)
-  f=s_c (lam=1.0)     : max(S/S_0) over sigma in [-12,-1] = 0.947585 (SAFE <= 1)
-  f=1   (lam=1/s_c)   : max(S/S_0) over sigma in [-12,-1] = 3.183079 (VIOLATION > 1)
-  Supercritical E<=0 states (lam=1.087938, sigma=-8): E=0 => S/N=27.0799 (T=2.6132); E=-10N => S/N=23.1756 (T=2.5078)
-  Asymptotic scaling (sigma=-40): T/|sigma|=0.329824 (theory 0.329754), S/(N*sigma^2)=0.439529 (theory 0.439223)
-  CFT invariant J = A_3*sqrt(c_th)/A_2^(3/2): J_DGKT=17.913397, J_GN=4.385534, active fraction p=0.059936
-  [PASS] 3D large-N Critical Gross-Neveu CFT reproduces exact stability/violation dichotomy.
-
-========================================================================
-SUITE 7: Exact Parametric DGKT Large-Flux Scaling (Regime of Validity)
-========================================================================
-  n=    10: Vol=  7.56e+00, g_s=3.215e-01, L^2 M_Pl^2= 8.850e+03, M_KK*L=   7.851, M_s*L=   10.998
-  n=   100: Vol=  2.39e+02, g_s=5.716e-02, L^2 M_Pl^2= 2.798e+08, M_KK*L=  24.826, M_s*L=   61.848
-  n=  1000: Vol=  7.56e+03, g_s=1.017e-02, L^2 M_Pl^2= 8.850e+12, M_KK*L=  78.506, M_s*L=  347.797
-  Verified exact scaling exponents: Vol~n^1.50, g_s~n^-0.75, N_eff~n^4.50, M_KK*L~n^0.50, M_s*L~n^0.75
-  [PASS] Exact DGKT parametric control & scale-separation scaling verified.
-
-========================================================================
-ALL 7 VERIFICATION SUITES PASSED WITH ZERO WARNINGS!
-========================================================================
+  E_0(0.01)/0.01^2 = 1.00008224 (limit 1.0); E_0(100) - (4/3)*100^3 = 33.332972 (leading correction 100/3 = 33.333333)
+  Uncondensed (sigma=0) at E/N=20.0: S_0/N = 26.448499 (T_0 = 1.115372)
+ratios (negative energy budget marked by zero) [0.8851727819309351, 0.44299766640333577, 0.0, 0.0, 0.0]
+  f=0   (lam=0)       : max(S/S_0) over five listed samples = 0.885173 (SAFE <= 1)
+ratios (negative energy budget marked by zero) [0.9245074675077458, 0.7721086924860535, 0.3042438286980853, 0.0, 0.0]
+  f=4/5 (lam=0.8/s_c) : max(S/S_0) over five listed samples = 0.924507 (SAFE <= 1)
+ratios (negative energy budget marked by zero) [0.9303023649431714, 0.8164652984782412, 0.6324454020759832, 0.4262818443271409, 0.3152443454309352]
+  f=s_c (lam=1.0)     : max(S/S_0) over five listed samples = 0.930302 (SAFE <= 1)
+ratios (negative energy budget marked by zero) [0.9342236772861472, 0.8460411853714939, 0.8289241243110959, 1.4851875933110275, 2.8889108717147294]
+  f=1   (lam=1/s_c)   : max(S/S_0) over five listed samples = 2.888911 (VIOLATION > 1)
+  Supercritical E<=0 states (lam=1.087938, sigma=-8): E=0 => S/N=30.7134 (T=2.2619); E=-10N => S/N=26.2103 (T=2.1782)
+  Asymptotic scaling (sigma=-40): T/|sigma|=0.285224 (theory 0.285167), S/(N*sigma^2)=0.498882 (theory 0.498529)
+  CFT invariant J = A_3*sqrt(c_th)/A_2^(3/2): J_DGKT=17.913397, J_GN=6.202082, active fraction p=0.119872
+  [PASS] 3D large-N Critical Gross-Neveu CFT sampled thermal checks.
+S/(N T^2) at T=100 21.636978046977326

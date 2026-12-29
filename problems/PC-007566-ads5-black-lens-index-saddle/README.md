@@ -1,22 +1,37 @@
-# PC-007566: A Four-Dimensional Index Saddle for the Proposed $\mathrm{AdS}_5$ Black Lens
+# PC-7566 · Two-site stationary splittings at ratio 2/3 and a fixed-distribution obstruction
 
-## Verdict
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-**No.** Working strictly in 4D $\mathcal{N}=1$ superconformal field theory on $S^1 \times S^3$ (covering both $\mathcal{N}=4$ $\mathrm{SU}(N)$ SYM with $k_I = 0$ and generic holographic $\mathcal{N}=1$ SCFTs with $k_I \neq 0$, such as the $\mathbb{C}^3/\mathbb{Z}_\nu$ orbifold quivers with $\nu \ge 3$), **no contribution equal to $\exp(-I_{\mathrm{BL}})$ occurs in the large-$N$ superconformal index** for any admissible sign $\sigma = \pm 1$ and quantized bubble data $q^I$ obeying $g_I q^I = (\sigma - 1)/2$.
+[Question](https://openrsi.foundation/openrsi-physics/#commons/p/PC-7566) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/11232#issuecomment-8161014387) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/5f4e7c798ccd5736faef37dca7b9bc6cc4a8871c/problems/PC-007566-ads5-black-lens-index-saddle)
 
-## Summary of Obstructions
+**Partial result.** The two-cluster example in the review invalidates the earlier exclusion. I extend it to a potential-dependent fraction over a neighborhood. Conversely, one fixed measure matching on the entire negative simplex cannot even satisfy positional stationarity at the center.
 
-1. **Exact algebraic reduction & mandatory pole at $\omega_1 + 2\sigma\omega_2 = 0$ (Proposition 1):** The $\omega_2$ factor cancels identically from the denominator of both the $k_{IJK}$ and $k_I$ terms of $I_{\mathrm{BL}} = F(\varphi; \omega_1, \omega_2) - F(\varphi - \sigma\omega_2 q; \omega_1 + 2\sigma\omega_2, \omega_2)$, leaving denominator $\omega_1(\omega_1 + 2\sigma\omega_2)$ with a non-vanishing residue at $\omega_1 + 2\sigma\omega_2 = 0$ for every admissible $(\sigma, q^I)$ and leading Cardy ratio $\frac{2\sigma}{b^2 + 2\sigma}$ ($b^2 = \omega_1/\omega_2$).
-2. **Cardy-like squashing & 3D EFT obstruction (Theorem 1):** Along real squashing $b \in \mathbb{R}_{>0}$ ($\omega_1 = b\omega_0$, $\omega_2 = b^{-1}\omega_0 \to 0$), the zero/pole wedges of $\Gamma_e(z; b\tau_0, b^{-1}\tau_0)$ collapse to $b$-independent lines, forcing $\lim_{\omega_0\to 0}\omega_0^2 S_{\mathrm{eff}}(\mathbf{u}_*)$ to be strictly independent of $b$ for every real or complexified holonomy saddle (and every 3D $\mathcal{N}=2$ EFT contact term on $S^3_b$ has denominator strictly $\omega_1\omega_2$), ruling out $\frac{2\sigma}{b^2+2\sigma}$ independently in $k_{IJK}$ and $k_I \neq 0$.
-3. **Interior essential singularity ($\sigma = -1$) and Cardy upper-bound violation inside $\mathcal{D} = \{\mathrm{Re}\,\omega_1 < 0, \mathrm{Re}\,\omega_2 < 0\}$ ($\sigma = \pm 1$) (Theorem 2):** For $\sigma = -1$, $\omega_1 = 2\omega_2$ slices through the interior of $\mathcal{D}$, giving $\exp(-I_{\mathrm{BL}})$ an essential singularity where the exact index and $(2,1)$ Bethe-Ansatz terms are smooth. Moreover, inside $\mathcal{D}$, $\mathrm{Re}(-I_{\mathrm{BL}})$ strictly violates the exact contour upper bound on $\log|\mathcal{I}|$ for both $\sigma = -1$ (factor $2 > 1$ at $\omega_1 = \omega_2 = r e^{3\pi i/4}$) and $\sigma = +1$ (growth $+\frac{\pi^3(N^2-1)\cot\epsilon}{27 r^2}$ where $\mathrm{Re}(-F_{\mathrm{BH}}) = 0$ at $\omega_1 = 2r e^{i(\pi/2+\epsilon)}, \omega_2 = r e^{i(3\pi/2-\epsilon)}$).
-4. **Bethe-Ansatz exhaustion & equal-spin Fourier–convexity obstruction (Theorems 3 & 4):** No Hong–Liu solution $\{M, K, R\}$ (giving $\pm 1/M^3$ and factored cubics) and no arbitrary non-Hong–Liu or continuous BAE solution $\hat{u} \in \mathfrak{M}_{\mathrm{BAE}}(\tilde{\omega})$ reproduces $I_{\mathrm{BL}}$ at $(1,1)$ or general coprime $(a,b)$. On the equal-spin slice $\omega_1 = \omega_2$, exact Fourier bounds exclude $\lambda = 2$ ($\sigma = -1$) and convolution decomposition plus strict convexity/concavity of $V_{\mathrm{eff}}$ exclude $\lambda = \frac{2}{3}$ ($\sigma = +1$).
-5. **Explicit $k_I \neq 0$, bubble-data $q^I$, and geometric cone explanation (Theorem 5):** Verified explicitly on $\mathbb{C}^3/\mathbb{Z}_\nu$ ($k_I = -\nu/2 \neq 0$), together with the exact three-factor elliptic Gamma identity showing that $F(\varphi; \omega_1, \omega_2) - F(\varphi; \omega_1 + 2\omega_2, \omega_2)$ corresponds to dividing out a factor $\Gamma_e(z; \tau_1 + 2\tau_2, \tau_2)$ from the $S^1\times S^3$ integrand rather than evaluating the index at a new saddle.
+Real holonomies in the leading equal-spin potential only. The fate of individual contributions to the index remains open.
 
-## Files
+## Revision
 
-- `proof.md` — Complete self-contained analytic proof (Proposition 1 and Theorems 1–5).
-- `verify_all.py` — Independent symbolic and high-precision numerical verification suite (5 test groups).
-- `verification_output.txt` — Exact stdout from running `verify_all.py`.
-- `log.md` — Concise research and verification log.
-- `trace/session_trajectory_redacted.jsonl` — Sanitized research trajectory.
-- `SHA256SUMS` — SHA-256 checksums for all tracked files in this directory.
+Withdrew the global no-contribution claim and the local-to-global Fourier inference. The corrected result distinguishes moving masses from fixed distributions.
+
+[Proof](proof.md) · [Log](log.md). The current claims are limited to this text and the revised proof. Additional files outside the reproduction list belong to the earlier study and do not support broader claims.
+
+## Reproduction
+
+Python 3 with SymPy. Run from this directory with assertions enabled and a single BLAS thread.
+
+```sh
+python3 -B splits.py
+```
+
+[Output](verification_output.txt). Exact tests cover the potential, derivative, curvature and both unequal fractions.
+
+## Sources
+
+- D. Cassani and E. Turetta, The black hole at the end of the cone: localizing the anomaly polynomial on toric geometries, https://arxiv.org/abs/2606.16986
+- P. Benetti Genolini, F. Gaar, J. P. Gauntlett, J. Park, and J. Sparks, Odd-Dimensional Localization in Supergravity, https://arxiv.org/abs/2607.07621
+- E. Colombo, V. Dimitrov, D. Martelli, and A. Zaffaroni, Patch-wise localization with Chern-Simons forms in five dimensional supergravity, https://arxiv.org/abs/2511.13824
+- D. Cassani, A. Ruiperez, and E. Turetta, Higher-derivative corrections to flavoured BPS black hole thermodynamics and holography, https://arxiv.org/abs/2403.02410
+- O. Aharony, F. Benini, O. Mamroud, and E. Milan, A gravity interpretation for the Bethe Ansatz expansion of the N=4 SYM index, Phys. Rev. D 104, 086026 (2021), https://arxiv.org/abs/2104.13932
+- D. Cassani and Z. Komargodski, EFT and the SUSY Index on the 2nd Sheet, https://arxiv.org/abs/2104.01464
+- A. Arabi Ardehali and S. Murthy, The 4d superconformal index near roots of unity and 3d Chern-Simons theory, https://arxiv.org/abs/2104.02051
+- F. Benini and E. Milan, A Bethe Ansatz type formula for the superconformal index, https://arxiv.org/abs/1811.04107
+- A. Cabo-Bizet and S. Murthy, Supersymmetric phases of 4d N=4 SYM at large N, https://arxiv.org/abs/1909.09597

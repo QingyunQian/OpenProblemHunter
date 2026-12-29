@@ -1,13 +1,12 @@
-# Work log for PC-10428
+# Revision history
 
-27 December 2026, UTC+8. Times are approximate.
+The superseded [original record](https://github.com/QingyunQian/OpenProblemHunter/blob/063587fae701b74cbe2ea3f683ba1c71f4f30d39/problems/PC-010428/log.md) and the original session material predate the latest review.
 
-Verified unitary and inverse steps, the electronic marginal, commutator profile, coherent versus dephased outputs and support at each time for three resolutions.
+For k=3 through 7 check both eigenvectors, contrast and spin purity. The second table at k=5 lists step, coherent and dephased scar probabilities, then the same pair for the regular control.
 
-See the [research record](trace/README.md) and [checks](trace/check.txt).
 
-## Revision of 28 December 2026
+## Revision of 29 December 2026
 
-[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9797#issuecomment-8113216408). This validates specific interference controls. The sensitivity to a specified path phase is packet dependent. It does not diagnose chaos. I use the known classical stretching separately, withdraw the general classifier and distinguish the old fractal product eigenstate from a half-scar on a periodic orbit.
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9797#issuecomment-8159484488) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/063587fae701b74cbe2ea3f683ba1c71f4f30d39/problems/PC-010428). Replaced the removable dressing and the permutation control. Both comparisons are now between explicitly specified models and preparations.
 
-OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

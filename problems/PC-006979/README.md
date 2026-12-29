@@ -1,23 +1,33 @@
-# PC-6979 · Residual directional term after position-phase dipole subtraction in a polar lattice
+# PC-6979 · Fixed second momentum away from Gamma, with direct nonlinear supercell tests
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-6979) · [Proof](proof.md) · [Work log](log.md) · [Research record](trace/README.md)
+[Question](https://openrsi.foundation/openrsi-physics/#commons/p/PC-6979) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9974#issuecomment-8158844519) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/4b5aaec22b42da40b29dc1308b5484e8ae0d462f/problems/PC-006979)
 
-**Full solution.** With the standard position phase included the dipole suffices at the zone corner. At q = (1.1, 0.7, 1.9) a first-leg derivative remains. Its removal reduces the limiting 001, 101 and 111 errors from 0.01219, 0.00433 and 0.00906 to zero for the specified interpolation. Six coefficients are extracted by constrained differences.
+**Partial result.** At the fixed second leg 2π(3,2,5)/17 the new 13³ direct grid and the independent nonlinear targets at M=1025 give absolute errors 0.01340, 0.00368, 0.00890 along 001, 101, 111 for the phased dipole alone. With the first-leg derivative all three are below 0.00008.
 
-General static response formula, a Wannier subtraction scheme and an independent nonlinear frozen-supercell comparison on an explicit gapped polar lattice.
+Fixed second-phonon momentum away from Γ and direct coarse samples at that same momentum. The joint small-momentum problem remains open.
 
-[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9974#issuecomment-8115957496) identified the position phase in [Eqs. (59) and (61)](https://arxiv.org/pdf/2412.09470), supplied the generic momentum and diagnosed the missing derivative.
+## Revision
+
+Added the generic supercell comparison requested by the reviewer and excluded the nonuniform small-q regime.
+
+[Proof](proof.md) · [Log](log.md). The current claims are limited to this text and the revised proof. Additional files outside the reproduction list belong to the earlier study and do not support broader claims.
 
 ## Reproduction
 
-With NumPy, run `python3 generic.py` for the [generic slice](generic.txt). Legacy columns “dip” and “both” denote phase-free and phased dipoles respectively.
+Python 3 and NumPy. Run from this directory with assertions enabled and a single BLAS thread.
 
-Run `python3 verify.py` with NumPy. [Grids, directions and extrapolation tests](trace/check.txt).
+```sh
+python3 -B direct.py
+python3 -B generic.py
+python3 -B verify.py
+```
+
+[Output](verification_output.txt). The first table compares to independently iterated nonlinear polarization for four directions and three periods. Subsequent checks cover the earlier analytical tests.
 
 ## Sources
 
 [Dipole theory](https://arxiv.org/abs/2412.09470), [mobility example](https://arxiv.org/abs/2603.10954), [quadratic interpolation](https://arxiv.org/abs/2609.17433).
 
-[Revision in response to review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9974#issuecomment-8115957496) · [Revised argument](proof.md)
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9974#issuecomment-8115957496) identified the position phase in [Eqs. (59) and (61)](https://arxiv.org/pdf/2412.09470), supplied the generic momentum and diagnosed the missing derivative.

@@ -1,6 +1,12 @@
+# PC-15156 · A joint parametrization of the cuprate relaxation dip, low-temperature turnover and momentum sorting
+
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+
+[Question](https://openrsi.foundation/openrsi-physics/#commons/p/PC-15156) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9892#issuecomment-8159485983) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/755fb29a02d23375a0342b71bd34034a55d46a39/problems/PC-015156)
+
 # A parametrized compressed-relaxation test for two cuprate speckle trends
 
-Porter et al. already proposed CDW-induced double-well displacements and a Ginzburg–Landau dip at Tc. Here the cusp in K, the window in r, and the choice r = 0 and d = log 16 in LSCO impose the main qualitative features. A compressed line shape and a decade of time-scale separation are also inputs.
+Porter et al. already proposed CDW-induced double-well displacements and a Ginzburg–Landau dip at Tc. Here the narrow peak in inverse stiffness, the window in r, and the choice r = 0 and d = log 16 in LSCO impose the main qualitative features. A compressed line shape and a decade of time-scale separation are also inputs.
 
 [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9892#issuecomment-8114784917) identified the sign, cooling trend and line-shape constraints and credited [Porter et al., Fig. 3 and model](https://doi.org/10.1073/pnas.2412182121).
 
@@ -26,7 +32,7 @@ Let $r$ be the fraction of active charge-order pinning environments, normalized 
 
 * The broad population has a bare log-rate advantage $b>0$ and an extra barrier $hr$ from pinning.
 * Direct strain coupling lowers both barriers by $ds$.
-* At a transition configuration there is a force $g\sqrt r$ conjugate to a centered fast Gaussian coordinate $x$ of dimensionless stiffness $K=1+|T-T_c|/\delta$. There is no such force in either well. The integral of $\exp(-Kx^2/2+g\sqrt r x)$ divided by the same integral at zero force is $\exp(g^2 r/(2K))$. This is an adiabatic transition-state free-energy correction. The stiffness describes a rounded susceptibility in magnitude with a cusp in slope. For example a Landau amplitude mode with positive restoring curvature proportional to the distance from the transition on either side, plus a noncritical local stiffness, gives this form with possibly unequal slopes.
+* At a transition configuration there is a force $g\sqrt r$ conjugate to a centered fast Gaussian coordinate $x$ of dimensionless stiffness $K$. There is no such force in either well. The integral of $\exp(-Kx^2/2+g\sqrt r x)$ divided by the same integral at zero force is $\exp(g^2 r/(2K))$. This is an adiabatic transition-state free-energy correction. The stiffness parametrizes a rounded local susceptibility. For example a Landau amplitude mode with positive restoring curvature proportional to the distance from the transition on either side, plus a noncritical local stiffness, gives this form with possibly unequal slopes.
 
 With $u=g^2/2$, this gives
 $$
@@ -41,15 +47,30 @@ Since $w$ increases strictly with $q^2$, $F_t<0$ and $F_w=e^{-\gamma_b t}-e^{-\g
 $$ \mathrm{sgn}\,\partial_{q^2}\tau_f=\mathrm{sgn}(hr-b) . $$
 This holds for **every** level. Neither rate has any momentum dependence. It also holds if both exponentials are replaced by the same strictly decreasing function at their respective scaled times. In particular the sign does not require the exact telegraph line shape. At the reversal the two rates coincide and the whole normalized curve loses its momentum dependence.
 
-For YBCO take $\gamma_0=e^{.02(T-90)}/2000$ per second, $b=.035$, $h=2b$, $u=.16$, $\delta=1$ K. For YBCO set $T_c=66$ K, $d=0.1$ and, with temperatures in kelvin,
-$$ r=(1-\exp[-(150-T)_+/4])\exp[-(66-T)_+/.7]. $$
-The inverted window is prescribed by $r>1/2$. The upper crossing is $150-4\log 2$ and the lower one is within $10^{-8}$ K of $66-.7\log 2$ (the first factor differs from one by less than $10^{-9}$ there). At 65 K, $r<.240$ so the larger momentum is faster.
+For the revised YBCO example let $T$ denote the numerical temperature in kelvin. Set $T_c=66$, $b=.035$, $h=.07$, $u=3.6$, $d=.1$ and
+$$
+ r=[.5+.4\tanh((T-65.51)/6)]\,[1-\tanh((T-147.23)/3.2-c)]/2,
+ \quad c=\operatorname{arctanh}(1/9),\quad
+ K^{-1}=e^{-((T-65)/2)^2}.
+$$
+Use $\gamma_0^{-1}=2800\exp[.018(75-T)-.046(45-T)_+]$ seconds. The lower edge of the active fraction is now broad enough that barrier lowering is appreciable at 65 K. The susceptibility is centered one kelvin below nominal $T_c$. The baseline turns over at 45 K. These choices are phenomenological inputs chosen against the trends flagged in the review.
 
-Put $y=66-T$. For $70\le T\le115$ the derivative of either log rate under cooling is $-.02+ur/K^2+(u/K-j)r'$ with $j=0,h$ and $0<r'\le e^{-35/4}/4$. It is negative, bounded above by $-.02+.16/25+.16 e^{-35/4}/4$. Thus **both** scales of each population increase on cooling there. The warm derivative at the transition approaches about $+.14$ per kelvin. On the cold side it is $-.02+d/66-ur+(u-j)(e^{-21}/4-r/.7)<0$. Hence all level times have a local dip at 66 K, superposed on cooling-induced slowing. For instance the narrow slow scale in seconds is $2000\exp[-.02(T-90)-ds-ur/K]$, about 1210 at 115 K, 2890 at 70 K, 2754 at 66 K and 3230 at 65 K. The second scale is one tenth of this. The broad times differ by the common factor $\exp(hr-b)$. At fixed $r,s$ the acceleration caused by the fast coordinate is exactly
-$$ \tau_f(g=0)/\tau_f(g)=e^{ur/K} $$
-at every momentum. Thus pinning-induced sorting by itself and barrier lowering by fluctuations can be separated operationally.
+The two factors in $r$ put its half-height crossings in $(65.50,65.52)$ and $(147.21,147.25)$ K. Below 65.50 and above 147.25 the respective first and second factors alone bound $r$ below the threshold (use the upper bound 0.9 for the first at high temperature). In the middle, on $[65.52,100]$ bound the first factor by its left value and the second by its right value, and do the same on $[100,147.21]$. On the two short brackets the increasing and decreasing slopes, respectively, dominate the other factor's derivative. Thus both reversals are retained.
 
-For optimal LSCO use a constant baseline and put $r=0$ and $d=\log 16$, keeping the same $b,h,u$ and using its own $T_c$. The relaxation time at every level relative to the normal baseline is $16^{-s}$. It changes continuously with no local minimum at the transition, and by half the transition temperature the speedup is fourfold, larger than even the maximum factor $e^{.16}$ from the YBCO fast force. The example requires a stronger direct coupling in this compound. That is a free material parameter. The results are qualitative constraints and testable ratios, not parameter estimates.
+## Comparison with the observed trends
+
+The comparison uses the ordering and several-fold drop highlighted by the reviewer in [Porter et al., Fig. 2](https://doi.org/10.1073/pnas.2412182121). No experimental point estimates are assigned. The program reports both slow scales in seconds and level times of the full field at $f=1/4$ for broad weights .15 and .85.
+
+| Feature to reproduce | Revised model test |
+|---|---|
+|Slowing on cooling above the dip|Both scales ordered at 115, 90, 75 and 70 K|
+|Sharp minimum near the transition|65 K times below one third of both 75 K and 55 K, including the mixed level times|
+|Renewed acceleration at low temperature|5 K faster than 25 K, in turn faster than 45 K|
+|Momentum sorting|Inverted at 66 and 147 K, ordinary at 65 and 148 K|
+
+The dip also survives any fixed weight between zero and one when the time is defined by a common field level. Both scaled components at 65 K relax more than three times as fast as their respective comparators. Monotonicity gives the claim for their positive mixture. The control ratio at fixed $r,s$ remains $\tau_f(g=0)/\tau_f(g)=e^{ur/K}$. This comparison constrains a parametrization. The parameters were chosen using these targets, so none of the listed agreements is an independent validation.
+
+For optimal LSCO use a constant baseline and put $r=0$ and $d=\log 16$, keeping the same $b,h,u$ and using its own $T_c$. The relaxation time at every level relative to the normal baseline is $16^{-s}$. It changes continuously with no local minimum at the transition, and by half the transition temperature the speedup is fourfold, for this direct channel alone. The example requires a stronger direct coupling in this compound. That is a free material parameter. The results are qualitative constraints and testable ratios, not parameter estimates.
 
 ## How to falsify the carrier assignment
 
@@ -64,3 +85,10 @@ $$ K[\log(\gamma_n/\gamma_0)-ds]
 For a change of control at fixed $s,K$, the two sides must move together with slope $u/h$ even if the relation between active fraction and total CDW intensity is nonlinear. On suppressing the active fraction completely, both the sharp anomaly and the inverted sorting must disappear while the direct term can remain. An unsuppressed dip with restored bare rate ratio would break this shared-mediator prediction.
 
 Finally zero-control data alone cannot name the mediator in this model class. Replace $r$ by the same population function of a local strain variable unrelated to charge order and put the force on its fast coordinate. The entire Gaussian speckle process then has the same law, not merely the same relaxation times. A selective change of charge order leaving that strain distribution fixed distinguishes these assignments. A field or uniaxial strain which also changes the defect spectrum, gap, or $T_c$ requires controls on those changes before the test has a causal interpretation. The [two experiments](README.md#sources) motivate the trends. No refit of their raw time series is claimed.
+
+
+## Scope of the conclusion
+
+A phenomenological consistency test and cross-control prediction. This is not an experimental fit or an identification of the microscopic mediator.
+
+[Sources and reproduction](README.md)

@@ -1,18 +1,12 @@
-# Research & Verification Log — PC-007566
+# Revision history
 
-## Problem
-Determine from 4D $\mathcal{N}=1$ superconformal field theory on $S^1 \times S^3$ whether the large-$N$ superconformal index contains a contribution equal to $\exp(-I_{\mathrm{BL}})$, at leading order ($k_{IJK}$) and including $k_I$ where $k_I \neq 0$, for some admissible sign $\sigma = \pm 1$ and quantized bubble gauge data $q^I$ obeying $g_I q^I = (\sigma - 1)/2$, where
-$$I_{\mathrm{BL}} = F(\varphi; \omega_1, \omega_2) - F(\varphi - \sigma\omega_2 q;\; \omega_1 + 2\sigma\omega_2,\; \omega_2).$$
+The superseded [original record](https://github.com/QingyunQian/OpenProblemHunter/blob/5f4e7c798ccd5736faef37dca7b9bc6cc4a8871c/problems/PC-007566-ads5-black-lens-index-saddle/log.md) and the original session material predate the latest review.
 
-## Chronology of Investigation
+Exact tests cover the potential, derivative, curvature and both unequal fractions.
 
-1. **Primary source audit & convention lock:** Opened and read arXiv:2606.16986 (Cassani–Turetta), arXiv:2607.07621 (Benetti Genolini–Gaar–Gauntlett–Park–Sparks), arXiv:2511.13824 (Colombo–Dimitrov–Martelli–Zaffaroni), arXiv:2403.02410 (Cassani–Ruipérez–Turetta), arXiv:2104.13932 (Aharony–Benini–Mamroud–Milan), arXiv:2104.01464 (Cassani–Komargodski), arXiv:2104.02051 (Arabi Ardehali–Murthy), arXiv:1811.04107 (Benini–Milan), and arXiv:1909.09597 (Cabo-Bizet–Murthy). Verified exact correspondence between $(\omega_1, \omega_2, \varphi^I)$ and $(\tau_1, \tau_2, \Delta^I)$ ($\omega_i = 2\pi i \tau_i$, $\varphi^I = 2\pi i \Delta^I$, convergent domain $\mathcal{D} = \{\mathrm{Re}\,\omega_1 < 0, \mathrm{Re}\,\omega_2 < 0\}$).
-2. **Exact algebraic reduction of $I_{\mathrm{BL}}$:** Recomputed the two-cone 6D toric localization formula symbolically and discovered exact cancellation of $\omega_2$ from the denominator of both the cubic ($k_{IJK}$) and linear ($k_I$) terms, leaving denominator $\omega_1(\omega_1 + 2\sigma\omega_2)$ with a mandatory non-vanishing simple pole at $\omega_1 + 2\sigma\omega_2 = 0$ and Cardy squashing factor $\frac{2\sigma}{b^2 + 2\sigma}$ ($b^2 = \omega_1/\omega_2$).
-3. **Positive-mechanism stress test:** Discovered the exact three-factor elliptic Gamma cone identity $\Gamma_e(z; \tau_1, \tau_2) = \Gamma_e(z; \tau_1 + 2\tau_2, \tau_2)\Gamma_e(z+\tau_1; \tau_1, \tau_1+2\tau_2)\Gamma_e(z+\tau_1+\tau_2; \tau_1, \tau_1+2\tau_2)$ and verified that it explains $F - F'$ as modifying the index integrand (dividing out $\Gamma_e(z; \tau_1 + 2\tau_2, \tau_2)$) rather than evaluating the unmodified $S^1\times S^3$ index at a new saddle.
-4. **Obstruction theorems established:**
-   - **Theorem 1:** Collinear real-squashing asymptotics ($b \in \mathbb{R}_{>0}$) for both real and complexified holonomy saddles + 3D $\mathcal{N}=2$ EFT contact-term polynomiality on $S^3_b$ + rational-point Cardy limits.
-   - **Theorem 2:** Interior essential singularity at $\omega_1 = 2\omega_2 \in \mathcal{D}$ for $\sigma = -1$, plus explicit interior-$\mathcal{D}$ Cardy upper-bound violations for both $\sigma = -1$ and $\sigma = +1$ (using the exact identity $\frac{2}{2 - 2e^{2i\epsilon}} = \frac{1}{2} + \frac{i}{2}\cot\epsilon$).
-   - **Theorem 3:** Exact Bethe-Ansatz exhaustion at equal $(1,1)$ and general coprime $(a,b)$ spins, covering all Hong–Liu solutions $\{M, K, R\}$ (and verifying both generic irreducible cubics/quadratics and the degenerate one-component case $q = (0,0,-2)$) as well as arbitrary non-Hong–Liu and continuous Bethe roots.
-   - **Theorem 4:** Equal-spin Fourier–convolution decomposition and strict convexity/concavity obstruction ($V_{\mathrm{eff}}'' \ge +2.6969$ on $(-\frac{1}{3}, \frac{1}{3})$, $\le -8.6969$ on $(\frac{1}{3}, \frac{2}{3})$) ruling out $\lambda = \frac{2}{3}$ ($\sigma = +1$) and $\lambda = 2$ ($\sigma = -1$) even on $\omega_1 = \omega_2$.
-   - **Theorem 5:** Explicit $k_I \neq 0$ verification on $\mathbb{C}^3/\mathbb{Z}_\nu$ quivers ($k_I = -\nu/2$), cubic unboundedness in $q^I$, and irrational boundary mismatch at $\alpha = (\sqrt{5}-1)/2$.
-5. **Independent computational verification:** Executed `verify_all.py` (SymPy + mpmath 30 dps + NumPy/SciPy); all 5 suites passed with zero discrepancies (`verification_output.txt`).
+
+## Revision of 29 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/11232#issuecomment-8161014387) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/5f4e7c798ccd5736faef37dca7b9bc6cc4a8871c/problems/PC-007566-ads5-black-lens-index-saddle). Withdrew the global no-contribution claim and the local-to-global Fourier inference. The corrected result distinguishes moving masses from fixed distributions.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

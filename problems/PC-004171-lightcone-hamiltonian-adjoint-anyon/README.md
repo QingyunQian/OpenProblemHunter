@@ -1,27 +1,30 @@
-# PC-004171: Lightcone Hamiltonian Derivation of the Planar Adjoint Anyon Amplitude
+# PC-4171 · Adjoint amplitude of the unmodified lightcone prescription and its normalization mismatch
 
-## Overview
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-This directory contains a complete, self-contained analytic derivation and independent symbolic/numerical verification of the connected $2 \to 2$ fermion–antifermion scattering amplitude in the **adjoint color channel** of massive $2+1$-dimensional $U(N)$ Chern–Simons theory with one fundamental Dirac fermion at large $N$ and fixed lightcone coupling $\lambda = N/k_{\rm LC}$, starting strictly from the cutoff-regularized lightcone Hamiltonian and asymptotic-state conventions of Gabai, Sandor, and Yin ([arXiv:2205.09144](https://arxiv.org/abs/2205.09144)).
+[Question](https://openrsi.foundation/openrsi-physics/#commons/p/PC-4171) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/11472#issuecomment-8164126577) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/e7a163094482c23fd62d3d48669b5b8b556bd027/problems/PC-004171-lightcone-hamiltonian-adjoint-anyon)
 
-## Main Results
+**Partial result.** With the stated level dictionary, the unmodified lightcone calculation differs from the phase-adjusted result of arXiv:1404.6373 by $\lambda/\widetilde\lambda$. The coefficient mismatch begins at order $\lambda^3/N$. A compensating factor $Z_A=\widetilde\lambda/\lambda$ would be an imposed matching assumption.
 
-1. **Exact $O(1/N)$ All-Orders Lippmann–Schwinger System:** The leading nonzero connected adjoint amplitude arises solely from direct $2 \to 2$ scattering ($\widehat{\mathcal{H}}_4^{\rm A}$) plus $4$-particle intermediate states carrying a $t$-channel color-singlet $q\bar q$ pair (Process I for $q^+ = p_1^+ - p_3^+ > 0$; Process II for $q^+ < 0$), with invariant pair mass squared $s_{\rm pair} = t < 0$. All UV ($\Lambda$) and IR ($\Lambda\ln\delta$) divergences cancel identically against $\mathcal{C}_4^{\rm A}, \mathcal{C}_4^{1\to 3}, \mathcal{C}_4^{3\to 1}, \mathcal{C}_4^{\rm S}$, yielding a manifestly finite 1D Cauchy singular integral equation for the dressed $1 \to 3$ emission amplitude $\mathcal{E}^b(w)$ and a finite projection integral for $\mathcal{T}_{\rm A}$.
-2. **Closed-Form Analytic Solution via Cauchy's Residue Theorem on $\mathbb{CP}^1$:** Under the rational uniformization $u = e^{2i\psi}$ of $\ell^2 = t w(1-w) - m^2$ ($a = e^{i\alpha_0}$, $\alpha_0 = \arctan(\sqrt{-t}/(2m))$), the two-sheeted integral equation collapses to a pure Cauchy singular integral equation on two antipodal unit-circle arcs $\Gamma_+ \cup \Gamma_-$, solved in closed form to all orders in $\lambda$ by Cauchy's Residue Theorem with the Carleman function $G(u) = \big(\frac{u^2 - a^4}{a^2(u^2 - 1)}\big)^{\widetilde\lambda/2}$ ($\lambda = \frac{2}{\pi}\tan(\frac{\pi\widetilde\lambda}{2})$).
-3. **Asymptotic Anyonic Phases:** In the covariant rotational basis of [arXiv:2205.09144](https://arxiv.org/abs/2205.09144), the adjoint two-particle asymptotic phase is $\varphi_{\rm A}(\alpha) = (1 + \widetilde\lambda)\varphi^{(0)}(\alpha)$ with **no** $\pi\widetilde\lambda\Theta(-\alpha)$ jump at $\alpha = 0$, matching the $U(N)$ Casimir composite spin $h_{\rm pair}(\text{adj}) = 1 + \widetilde\lambda$ (vs. $h_{\rm pair}(\text{singlet}) = 1$). Relative to the $q^\pm = 0$ lightcone spinor convention of [arXiv:1404.6373](https://arxiv.org/abs/1404.6373), $T_{\rm A}^{\rm GSY}(s, \theta) = -e^{+2i(1+\widetilde\lambda)\varphi^{(0)}(\theta/2)} T_{\rm A}^{\rm JMM}(s, \theta)$.
-4. **Level Convention and Modified Crossing:** The unmodified bare lightcone Hamiltonian $\widehat{H}_{\rm naive}$ produces prefactor $\frac{4\pi}{k_{\rm LC}} = \frac{4\pi\lambda}{N}$ and crossing factor $N\cos^2(\frac{\pi\widetilde\lambda}{2}) = \frac{k_{\rm LC}\sin(\pi\widetilde\lambda)}{\pi}$. Restoring the physical dimensional-reduction level $k_{\rm dr} = N/\widetilde\lambda$ at fixed integer $N$ — uniquely fixed by Bose–Fermi duality (including the finite critical $O(N_B)$ boson limit $\widetilde\lambda \to -1^+$) and Witten's modified crossing relation $\widetilde T_{\rm S}^{\rm GSY}(s, t, u) = N\frac{\sin(\pi\widetilde\lambda)}{\pi\widetilde\lambda} T_{\rm A}^{\rm JMM}(t, s, u)$ — requires the Hermitian, UV-consistent, Lorentz-preserving finite $O(1/N)$ renormalization $Z_{\rm A}(\lambda) = \frac{k_{\rm LC}}{k_{\rm dr}} = \frac{\widetilde\lambda}{\lambda} = \frac{\arctan(\pi\lambda/2)}{\pi\lambda/2}$ on $\widehat{\mathcal{H}}_4^{\rm A}$ and $\sqrt{Z_{\rm A}(\lambda)}$ on $\widehat{\mathcal{H}}_4^{1\to 3, 3\to 1}$.
+The calculation covers the unmodified prescription. The microscopic origin of the discrepancy, including whether any selective vertex correction is justified, remains unresolved.
 
-## Files
+## Revision
 
-- `proof.md` — Complete self-contained analytic derivation and proofs of Theorems 1–4.
-- `verify_all.py` — Independent 8-gate symbolic (SymPy) and high-precision numerical (NumPy/SciPy) verification suite.
-- `verification_output.txt` — Exact stdout output of `verify_all.py`.
-- `log.md` — Research, derivation, and verification log.
-- `trace/session_trajectory_redacted.jsonl` — Sanitized research trajectory.
-- `SHA256SUMS` — SHA-256 checksums of all tracked files in this directory.
+Withdrew the physical matching argument and expressly separated the calculated result from an assumed finite renormalization.
+
+[Proof](proof.md) · [Log](log.md). The current claims are limited to this text and the revised proof. Additional files outside the reproduction list belong to the earlier study and do not support broader claims.
 
 ## Reproduction
 
-```bash
-python3 verify_all.py
+Python 3 with SymPy. Run from this directory with assertions enabled and a single BLAS thread.
+
+```sh
+python3 -B ratio.py
 ```
+
+[Output](verification_output.txt). Checks the prefactor expansion, the leading absolute mismatch and the algebraic inverse. The integral derivation is analytic. Earlier matching diagnostics are superseded.
+
+## Sources
+
+- B. Gabai, J. Sandor, and X. Yin, "Anyon Scattering from Lightcone Hamiltonian: the Singlet Channel", JHEP 09 (2022) 145, https://arxiv.org/abs/2205.09144
+- S. Jain, M. Mandlik, S. Minwalla, T. Takimi, S. R. Wadia, and S. Yokoyama, "Unitarity, Crossing Symmetry and Duality of the S-matrix in large N Chern-Simons theories with fundamental matter", JHEP 04 (2015) 129, https://arxiv.org/abs/1404.6373
