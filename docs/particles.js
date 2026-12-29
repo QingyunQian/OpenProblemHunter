@@ -109,34 +109,85 @@
       };
     })(),
 
-    // Double slit: a laser (tag 18) lights two slits in a barrier (tag 9) and hits build up fringes on
-    // the screen (tag 5). The light in between (tag 6) alternates between a wave and photons: its points
-    // hold a place in the wave (along, across) and where the photon lands. Slits at ±.3, wavelength .13.
+    // 3D Twisted Laguerre-Gaussian (LG) OAM optical vortex beam (l = 3) trapping an ultracold
+    // golden atom cloud at the focal waist.
+    // Tag 6: 3 intertwined helical constant-phase ribbons (l = 3).
+    // Tag 5: hyperbolic beam envelope streamlines with Gouy phase twist.
+    // Tag 18: golden ultracold atom cloud trapped at u = 0.
+    // Tag 9: framing aperture rings at u = ±1.18 and focal waist ring at u = 0.
     am: (() => {
-      const intensity = w => {
-        const a = Math.hypot(1.15, w - .3), b = Math.hypot(1.15, w + .3);
-        return Math.cos(Math.PI * (a - b) / .13) ** 2 * Math.exp(-w * w * 2.5);
-      };
-      const hit = () => {
-        for (;;) {
-          const w = rand(.75, -.75);
-          if (Math.random() < intensity(w)) return w;
+      const points = [];
+      const RIBBON = 7200, ENV = 4200, CLOUD = 2000, RINGS = 1000;
+      for (let i = 0; i < RIBBON; i++) {
+        const strand = i % 3;
+        const k = Math.floor(i / 3);
+        const u = -1.25 + 2.5 * ((k + Math.random()) / (RIBBON / 3));
+        const rf = Math.pow(Math.random(), 0.72) * 0.999;
+        points.push([u, strand + rf, gauss(0.18), 6]);
+      }
+      const LINES = 42, PER_LINE = ENV / LINES;
+      for (let i = 0; i < ENV; i++) {
+        const line = i % LINES;
+        const k = Math.floor(i / LINES);
+        const u = -1.25 + 2.5 * ((k + Math.random() * 0.9) / PER_LINE);
+        const phi0 = (line / LINES) * TAU;
+        const r0 = line % 3 === 0 ? 0.54 + 0.16 * Math.sin(line * 1.7) : (line % 2 === 0 ? 0.86 : 1.0);
+        points.push([u, phi0, Math.max(0.32, Math.min(1.0, r0)), 5]);
+      }
+      for (let i = 0; i < CLOUD; i++) {
+        const phi = rand(TAU), cost = rand(1, -1), sint = Math.sqrt(1 - cost * cost);
+        const r = 0.175 * Math.pow(Math.random(), 0.44);
+        points.push([r * sint * Math.cos(phi), r * cost, r * sint * Math.sin(phi), 18]);
+      }
+      for (let i = 0; i < RINGS; i++) {
+        if (i < 600) {
+          const side = i < 300 ? -1.18 : 1.18;
+          const a = ((i % 300) + Math.random() * 0.4) / 300 * TAU;
+          points.push([side, a, 0.585 + gauss(0.008), 9]);
+        } else {
+          const a = ((i - 600) + Math.random() * 0.4) / 400 * TAU;
+          points.push([0, a, 0.245 + gauss(0.006), 9]);
         }
-      };
-      return i => {
-        if (i < 4500) return [hit(), rand(.45, -.45), 0, 5];
-        if ((i -= 4500) < 4500) return [-.18 + 1.11 * Math.floor(i / 75) / 59, (i % 75 / 74 - .5) * 1.5, hit(), 6];
-        if ((i -= 4500) < 1000) {
-          const f = Math.floor(i / 25) / 39;
-          return [-.93 + .71 * f, (i % 25 / 24 - .5) * (.12 + .64 * f), hit(), 6];
+      }
+      return i => points[i];
+    })(),
+
+    // Kármán vortex street smoke-streakline flow field past a circular cylinder at x = -0.82.
+    // Tag 10: 18 wind-tunnel smoke streaklines deflecting cleanly around the cylinder and waving
+    //         into the alternating wake.
+    // Tag 11 (p.z < -0.5): sleek metallic cylinder obstacle at x = -0.82, R = 0.145.
+    // Tag 11 (p.z >= 0): 6 alternating counter-rotating Archimedean spiral vortices shed downstream.
+    fl: (() => {
+      const points = [];
+      const LINES = 18, STREAM = 8200, CYL = 1200, VORTEX = N - STREAM - CYL;
+      const yLevels = [
+        -0.68, -0.56, -0.45, -0.35, -0.27, -0.20, -0.14, -0.085, -0.035,
+         0.035, 0.085, 0.14, 0.20, 0.27, 0.35, 0.45, 0.56, 0.68,
+      ];
+      for (let i = 0; i < STREAM; i++) {
+        const idx = i % LINES;
+        const k = Math.floor(i / LINES);
+        const per = Math.ceil(STREAM / LINES);
+        const sInit = (k + Math.random() * 0.85) / per;
+        const y0 = yLevels[idx] + gauss(0.004);
+        points.push([sInit, y0, rand(0.14, -0.14), 10]);
+      }
+      for (let i = 0; i < CYL; i++) {
+        const th = rand(TAU);
+        if (i < 980) {
+          points.push([th, rand(0.20, -0.20), -1.0, 11]);
+        } else {
+          // Rim rings at front/back cylinder faces for crisp silhouette.
+          points.push([th, i % 2 === 0 ? 0.20 : -0.20, -1.0, 11]);
         }
-        if ((i -= 1000) < 3000) {
-          const w = (i % 75 / 74 - .5) * 1.5, y = (Math.floor(i / 75) / 39 - .5);
-          const off = Math.abs(w) - .3; // points in a slit move to its edge
-          return [Math.abs(off) < .035 ? Math.sign(w) * (.3 + (off < 0 ? -.035 : .035)) : w, y, 0, 9];
-        }
-        return i % 6 === 0 ? [-.95, rand(TAU), .07 * Math.sqrt(Math.random()), 18] : [rand(-.95, -1.35), rand(TAU), .11, 18];
-      };
+      }
+      for (let i = 0; i < VORTEX; i++) {
+        const slot = i % 6;
+        const arm = Math.floor(i / 6) % 2;
+        const u = Math.pow(Math.random(), 0.82);
+        points.push([slot, u, arm, 11]);
+      }
+      return i => points[i];
     })(),
 
     // Ising spins on a square lattice; the shader picks each spin's sign (tag 7).
@@ -347,36 +398,110 @@
       }
       if (tag == 5. || tag == 6. || tag == 9. || tag == 18.) {
         vec3 at;
-        float cycle = fract(time / 16.), photon = smoothstep(.44, .54, cycle) * (1. - smoothstep(.94, 1., cycle));
-        if (tag == 5.) {
-          float c = cycle * 1.1;
-          at = bench(.95, p.x, p.y);
-          boost = step(seed, c) * (.6 + 2. * exp(-(c - seed) * 60.)) * smoothstep(1.1, 1.03, c);
-        } else if (tag == 9.) {
-          at = bench(-.2, p.x, p.y);
-          float edge = step(abs(abs(p.x) - .3), .036) * exp(-7. * p.y * p.y);
-          boost = .42 + 1.6 * edge;
-          lo = mix(lo, vec3(.40, 1., .50), edge); hi = mix(hi, vec3(.80, 1., .84), edge);
-        } else if (tag == 6.) {
-          float k = 48.3, t = time * 6., wave, one = length(p.xy - vec2(-.2, .3)), two = length(p.xy - vec2(-.2, -.3));
-          if (p.x < -.2) wave = cos(k * length(p.xy + vec2(1.1, 0.)) - t);
-          else wave = .5 * (cos(k * one - t) / sqrt(one + .15) + cos(k * two - t) / sqrt(two + .15)) * exp(-p.y * p.y * 1.2);
-          // Photons fill the whole beam. The barrier stops those that miss the slits.
-          float f = fract(time * .25 + seed * 9.), a = seed * 977., r = .42 * sqrt(fract(seed * 313.)), up = fract(seed * 71.) - .5;
-          bool through = fract(seed * 57.) < .35;
-          vec3 from = bench(-.95, 0., 0.), gate = through ? bench(-.2, fract(seed * 131.) < .5 ? -.3 : .3, up * .35) : bench(-.2, r * cos(a), r * sin(a));
-          vec3 fly = f < .4 ? mix(from, gate, f / .4) : through ? mix(gate, bench(.95, p.z, up * .9), (f - .4) / .6) : gate;
-          at = mix(bench(p.x, p.y, .03 * wave), fly, photon);
-          float seen = f < .4 ? (through ? .3 : .8) : through ? .9 : .8 * exp(-(f - .4) * 40.);
-          boost = mix(.05 + 1.5 * pow(max(0., wave), 2.), seen, photon);
+        if (tag == 6.) {
+          float u = p.x;
+          float strand = floor(p.y);
+          float rf = fract(p.y);
+          float wu = 0.24 * sqrt(1.0 + (u / 0.52) * (u / 0.52));
+          float wb = exp(-u * u * 4.4);
+          float phi = strand * 2.094395 + 2.75 * u - time * 2.7 + p.z * 0.22;
+          float r = wu * (0.68 + 0.32 * rf);
+          at = vec3(u, r * sin(phi), r * cos(phi));
+          lo = mix(vec3(.03, .44, .94), vec3(0., .96, .48), 0.28 + 0.72 * wb);
+          hi = mix(vec3(.28, .92, .98), vec3(.78, 1., .92), wb * 0.85);
+          boost = (0.42 + 0.95 * wb) * smoothstep(1.28, 0.90, abs(u));
+          boost *= 0.76 + 0.24 * sin(phi * 0.5 + time * 1.4 + u * 2.0);
+        } else if (tag == 5.) {
+          float u = p.x;
+          float wu = 0.24 * sqrt(1.0 + (u / 0.52) * (u / 0.52));
+          float r = wu * p.z;
+          float phi = p.y + 0.55 * atan(u, 0.52) - time * 0.45;
+          at = vec3(u, r * sin(phi), r * cos(phi));
+          lo = vec3(.02, .42, .92);
+          hi = vec3(.24, .88, .98);
+          boost = (0.16 + 0.32 / (1.0 + 1.4 * u * u)) * smoothstep(1.28, 0.88, abs(u));
+        } else if (tag == 18.) {
+          float a = time * 2.8;
+          vec3 q = p.xyz;
+          q.yz = mat2(cos(a), sin(a), -sin(a), cos(a)) * q.yz;
+          at = q * (1.0 + 0.05 * sin(time * 3.4));
+          lo = vec3(.96, .34, .02);
+          hi = vec3(1., .84, .36);
+          boost = 0.26 + 0.52 * exp(-dot(p.xyz, p.xyz) * 72.0);
         } else {
-          vec3 n = bench(0., cos(p.y), sin(p.y));
-          at = bench(p.x, 0., 0.) + n * p.z;
-          boost = p.z < .1 ? 2.5 : step(0., dot(n, vec3(0., .4, .92))) * (.5 + 2.2 * max(0., dot(n, vec3(-.2, .72, .66))));
-          if (p.z < .1) { lo = vec3(.40, 1., .50); hi = vec3(.92, 1., .94); }
+          float u = p.x;
+          float phi = p.y + (abs(u) < 0.1 ? -time * 0.55 : time * 0.15 * sign(u));
+          at = vec3(u, p.z * sin(phi), p.z * cos(phi));
+          lo = abs(u) < 0.1 ? vec3(.96, .52, .08) : vec3(.06, .52, .90);
+          hi = abs(u) < 0.1 ? vec3(1., .86, .48) : vec3(.48, .96, .98);
+          boost = abs(u) < 0.1 ? 0.22 : 0.36;
         }
-        vec4 put = solid(at, .1, .58, size, glow);
-        size *= .8; glow *= boost;
+        float roll = -0.30;
+        at.xy = mat2(cos(roll), sin(roll), -sin(roll), cos(roll)) * at.xy;
+        at = at * 0.85 + vec3(0.08, -0.05, 0.0);
+        drift = .004;
+        vec4 put = solid(at, 0.36, 0.34, size, glow);
+        size *= (tag == 18. ? 0.50 : 0.50);
+        glow *= boost;
+        return put;
+      }
+      if (tag == 10. || tag == 11.) {
+        vec3 at;
+        if (tag == 10.) {
+          float xc = -0.82, Rc = 0.165;
+          float s = fract(p.x + time * 0.17);
+          float x = -1.32 + 2.66 * s;
+          float y0 = p.y;
+          float dx = x - xc;
+          float y = sign(y0) * sqrt(y0 * y0 + Rc * Rc * exp(-(dx * dx) / 0.055));
+          float wake = smoothstep(-0.68, -0.22, x);
+          float k = 9.4;
+          float env = exp(-y0 * y0 * 4.4);
+          float phase = k * dx - time * 2.85;
+          float smoothSgn = y0 / (abs(y0) + 0.09);
+          y += wake * env * (0.20 * sin(phase) + 0.032 * sin(2.0 * phase));
+          x += wake * env * (-0.075 * cos(phase) * smoothSgn * exp(-abs(y0) * 3.2));
+          at = vec3(x, y, p.z);
+          float fade = smoothstep(-1.32, -1.08, x) * smoothstep(1.34, 1.05, x);
+          float center = exp(-y0 * y0 * 8.5);
+          lo = mix(vec3(.03, .46, .94), vec3(0., .84, .58), wake * (0.45 + 0.55 * center));
+          hi = mix(vec3(.38, .90, 1.), vec3(.82, 1., .96), wake * center);
+          boost = (0.40 + 0.36 * wake * env + 0.24 * center) * fade;
+        } else if (p.z < -0.5) {
+          float Rcyl = 0.145;
+          at = vec3(-0.82 + Rcyl * cos(p.x), Rcyl * sin(p.x), p.y);
+          lo = vec3(.06, .34, .46);
+          hi = vec3(.52, .92, .96);
+          boost = 0.38 + 0.62 * max(0., -cos(p.x + 0.4));
+        } else {
+          float slot = p.x;
+          float u = p.y;
+          float arm = p.z;
+          float age = fract(slot / 6.0 + time * 0.17);
+          float row = mod(slot, 2.0) < 0.5 ? 1.0 : -1.0;
+          float vx = -0.56 + 1.88 * age;
+          float vy = row * (0.115 + 0.105 * smoothstep(0.0, 0.75, age));
+          float rMax = 0.095 + 0.15 * sqrt(age);
+          float r = rMax * pow(max(u, 0.0001), 0.76);
+          float j = seed - 0.5;
+          float theta = -row * (u * 10.8 + time * 3.2) + arm * 3.14159 + j * 0.32;
+          float vz = (arm - 0.5) * 0.05 + j * 0.08;
+          at = vec3(vx + r * cos(theta), vy + r * sin(theta), vz);
+          float eye = exp(-u * 4.2);
+          if (row > 0.) {
+            lo = vec3(.02, .46, .96);
+            hi = mix(vec3(.38, .92, 1.), vec3(.88, 1., .98), eye * 0.75);
+          } else {
+            lo = vec3(0., .74, .46);
+            hi = mix(vec3(.48, 1., .78), vec3(.90, 1., .94), eye * 0.75);
+          }
+          float vfade = smoothstep(0.0, 0.08, age) * smoothstep(1.0, 0.84, age);
+          boost = (0.34 + 0.78 * eye + 0.30 * (1.0 - u)) * vfade;
+        }
+        drift = .003;
+        vec4 put = solid(at * 0.92, 0.16, 0.24, size, glow);
+        size *= (tag == 10. ? 0.48 : 0.50);
+        glow *= boost;
         return put;
       }
       if (tag > 19.5 && tag < 32.5) {

@@ -67,7 +67,7 @@ TOPIC_DIRS = {
     "interdisciplinary",
 }
 
-DEFAULT_10 = {
+DEFAULT_11 = {
     "Quantum information": "qi",
     "Quantum physics": "qp",
     "Condensed matter": "cm",
@@ -78,7 +78,7 @@ DEFAULT_10 = {
     "Optics & photonics": "am",
     "Atomic & molecular": "am",
     "Mathematical physics": "dy",
-    "Fluid dynamics": "dy",
+    "Fluid dynamics": "fl",
     "Nonlinear dynamics": "dy",
     "Gravitation": "gr",
     "Cosmology": "gr",
@@ -100,7 +100,7 @@ OTHER_SUB_LABEL = {
     ("am", "Optics & photonics"): "Optics: other",
     ("am", "Atomic & molecular"): "Atomic: other",
     ("dy", "Mathematical physics"): "Math physics: other",
-    ("dy", "Fluid dynamics"): "Fluids: other",
+    ("fl", "Fluid dynamics"): "Other",
     ("dy", "Nonlinear dynamics"): "Nonlinear: other",
     ("gr", "Gravitation"): "Gravitation: other",
     ("gr", "Astrophysics"): "Astrophysics: other",
@@ -112,8 +112,8 @@ OTHER_SUB_LABEL = {
 }
 
 NEW_SUB_INSERT_BEFORE = {
-    ("dy", "Regularity of fluid equations"): "Fluids: other",
-    ("dy", "Convection, mixing & dynamos"): "Fluids: other",
+    ("fl", "Regularity of fluid equations"): "Other",
+    ("fl", "Convection, mixing & dynamos"): "Other",
     ("dy", "Billiards"): "Nonlinear: other",
     ("dy", "Hyperbolic & chaotic dynamics"): "Nonlinear: other",
     ("gr", "Stars & nucleosynthesis"): "Astrophysics: other",
@@ -976,7 +976,7 @@ def sync_all(cache_dir: Path, fetch: bool, date_str: str) -> None:
         fname = prob_meta[p][1]
         if prob_meta[p][2] == "Packing & optimal configurations":
             return "pk"
-        return DEFAULT_10[fname]
+        return DEFAULT_11[fname]
 
     field_by_key = {f["key"]: f for f in data["fields"]}
     added_to_data = 0
@@ -1093,7 +1093,7 @@ def sync_all(cache_dir: Path, fetch: bool, date_str: str) -> None:
     print("\n=== 19-field totals ===")
     for fname in sorted(field19_acc):
         print(f"  {fname:24s}: {field19_acc[fname]:3d} accepted, {field19_ga[fname]:2d} Grade A")
-    print("\n=== 10-field totals (docs/data.js) ===")
+    print("\n=== 11-field totals (docs/data.js) ===")
     for f in data["fields"]:
         print(
             f"  {f['key']:4s}: accepted={f['accepted']:3d}, gradeA={f['gradeA']:2d}, "

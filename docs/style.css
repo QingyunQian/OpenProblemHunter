@@ -31,6 +31,7 @@ a { color: inherit; text-decoration: none; }
 }
 .formula.on { opacity: 1; }
 .formula[data-for=dy] { top: 13%; color: #7dff96; font-size: min(22px, 1.5vw); }
+.formula[data-for=fl] { top: 13%; color: #66e8ff; font-size: min(21px, 1.45vw); }
 
 /* Header */
 header {
@@ -316,11 +317,11 @@ footer a { margin-left: 20px; color: var(--text); }
 footer a:first-child { margin-left: 0; }
 footer a:hover { color: var(--green); }
 
-@media (max-width: 1440px) {
-  header { gap: 20px; }
-  #nav { gap: 11px; font-size: 13px; }
+@media (max-width: 1480px) {
+  header { gap: 18px; }
+  #nav { gap: 10px; font-size: 13px; }
 }
-@media (max-width: 1320px) {
+@media (max-width: 1380px) {
   #nav { display: none; }
   .field-menu { display: block; }
   header { gap: 16px; }
@@ -352,7 +353,7 @@ footer a:hover { color: var(--green); }
   .share-wrap { align-self: flex-end; order: -1; }
   .share-btn { min-width: auto; padding: 8px 14px; font-size: 13.5px; }
   .formula { left: 50%; top: 12%; font-size: 22px; }
-  .formula[data-for=dy] { top: 10.5%; font-size: 13.5px; }
+  .formula[data-for=dy], .formula[data-for=fl] { top: 10.5%; font-size: 13px; }
   .stats { grid-template-columns: 1fr 1fr; }
   .stats div { padding: 22px var(--pad); }
   .field { padding: 52svh var(--pad) 60px; background: linear-gradient(transparent 36svh, var(--bg) 50svh); }
