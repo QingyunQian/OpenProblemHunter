@@ -61,7 +61,7 @@ for freq in [0,8,60,160]:
             bump=r[a,j]*(1/(1+z*ts[a,j])-1/(1+z*tau[a,j]))
             assert np.allclose(F,H-bump*np.outer(H[:,a],H[a])/(1+bump*H[a,a]))
             if freq:
-                print('cell,gate,rel. E,rel. I',a,j,'%.7f %.7f'%tuple(abs((F[:,0]-H[:,0])/H[:,0])))
+                print('cell, gate, E<-E E<-I I<-E I<-I',a,j,abs((F-H)/H).ravel())
             else:assert np.allclose(F,H)
 # Nonlinear test on the synchronous two-type manifold with fixed bias.
 bias=np.array([ionic(a,v,x) for a in range(2)])-G@(p*(E-v))
@@ -84,3 +84,32 @@ for amp in [.01,.005]:
     err=np.max(abs(A-transfer(60,tau)[:,0]))
     print('amplitude,max response discrepancy',amp,err)
     assert err<.001
+
+# Split the inhibitory type into three equal subtypes.
+wgt=np.array([1.,1/3,1/3,1/3])
+idx=np.array([0,1,1,1])
+gs=G[idx[:,None],idx]*wgt
+projection=np.array([[1,0,0,0],[0,1,1,1]])*wgt
+for potI in ([45.,45.,45.],[31.5,45.,58.5]):
+    dd=np.r_[36.,potI]-pot[idx]
+    R=r[idx].copy()
+    R[:,2]+=dd*4*n**3*(v+77)*dx[2]
+    y=1j*omega+gd[idx]+dd*n**4+(R/(1+1j*omega*tau[idx])).sum(1)
+    A=gs*(E[idx]-v)*dp/(1+1j*omega*T[idx])
+    H0=projection@np.linalg.solve(np.diag(y)-A,np.eye(2)[idx])
+    Y=1/(projection@(1/y))
+    H1=np.linalg.inv(np.diag(Y)-B/(1+1j*omega*T))
+    assert np.max(abs(H1-H0))<1e-12
+    J=np.zeros((20,20))
+    for i in range(4):
+        j=5*i
+        J[j,j]=-gd[idx[i]]-dd[i]*n**4
+        J[j,j+1:j+4]=-R[i]/dx
+        J[j,4::5]=gs[i]*(E[idx]-v)
+        J[j+1:j+4,j+1:j+4]=-np.diag(1/tau[idx[i]])
+        J[j+1:j+4,j]=dx/tau[idx[i]]
+        J[j+4,j]=dp/T[idx[i]];J[j+4,j+4]=-1/T[idx[i]]
+    assert np.linalg.eigvals(J).real.max()<0
+    assert np.allclose(projection@np.linalg.inv(1j*omega*np.eye(20)-J)[::5,::5]@np.eye(2)[idx],H1)
+    H=transfer(60,tau)
+    print('I conductances, exact heterogeneous 60 Hz response, relative changes',potI,H1,abs((H1-H)/H))

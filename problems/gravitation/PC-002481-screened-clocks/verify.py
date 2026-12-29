@@ -37,4 +37,18 @@ for phi in [1e-8,2e-8]:
     print("eta, optical bound, hyperfine mixed, total hf",eta,opt,mix,hf)
     assert 2*exp(2)*(5/6*(1+a*b)+.5)<20*(1+a*b)
 print("differential fractional bound",total)
-assert total<1e-26
+assert total<1.07e-27
+print('using the magnetic interval across both media',total-2*beta*1e-8/M)
+# Exact moments for monotone trial profiles s/eta = -exp(-k x).
+# H(t) = int exp(-t x) F_b(x) dx. Compute t*H via F_b' without cancellation.
+from math import factorial,fsum
+def D(t):
+    return fsum(3*(-t*b)**j/((3+j)*factorial(j)) for j in range(45))
+for k in [0,1,10,1/b,2/b]:
+    t=2+k
+    contact=D(t)/D(2)
+    curl=-k*D(t)/(t*D(2))
+    direct=2*D(t)/(t*D(2))
+    assert -exp(2*b)<=curl<=0 and 0<=direct<=1
+    assert abs(contact+curl-direct)<2e-15
+    print('k, contact, gradient, effective',k,contact,curl,direct)

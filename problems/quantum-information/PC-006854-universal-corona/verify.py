@@ -162,3 +162,16 @@ if __name__ == "__main__":
     schedule()
     gates()
     print("PASS")
+
+# CSS seed and a support budget for approximate Hadamard.
+from functools import reduce
+from operator import xor
+oddcoset=[sum(((x & a).bit_count()+1)%2 for x in range(1,16)) for a in range(16)]
+zwords=[s for s in range(1,1<<15) if s.bit_count()%2 and
+        reduce(xor,(j+1 for j in range(15) if s>>j & 1),0)==0]
+require(min(oddcoset)==7 and min(x.bit_count() for x in zwords)==3,'directional distances')
+for m in range(2,81):
+    l=0
+    while (3**m << l)<7**m:l+=1
+    require((3**m << (l-1))<7**m<=(3**m << l),'support budget')
+print('CSS distances and word ceilings checked for levels 2..80')

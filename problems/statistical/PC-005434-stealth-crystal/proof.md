@@ -1,6 +1,8 @@
-# Nonlinear crystal partition weights at the quartic displacement scale (PC-005434)
+# PC-5434 · BCC dominates a fixed FCC neighbourhood near its endpoint, with only a boxed comparison at χ=0.58
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+
+[Question](https://openrsi.foundation/openrsi-physics/#commons/p/PC-5434) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/11967#issuecomment-8173446938) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/e35f88592a6b8297e50385a1fe1c1414b6fb3b59/problems/statistical/PC-005434-stealth-crystal)
 
 ## Result and scope
 
@@ -51,7 +53,7 @@ Z_\Lambda\le e^{C_{b,\zeta}N}T^{m_\zeta/2+(3N-m_\zeta)/4}.
 $$
 Taking limits in the stated order and finally $\zeta\downarrow0$ gives (1).
 
-## Certified reversal between FCC and BCC
+## Reversal for boxes shrinking as $T^{1/4}$
 
 The following enclosures at $\chi=0.58$ are outward rounded from the exact integers in the check.
 
@@ -73,8 +75,42 @@ Failure implies $x/4< e$ and hence $x(1-12e)<e$ by $|q|^2\le3x^2$. The deficient
 $$
 D_{\rm FCC}\le32(e/(1-12e))^3<0.000047.
 $$
-In the even-sum integer reciprocal coordinates of BCC the cutoff is $4^{1/3}R$. On the cube of half-side $0.021$ about zero, only the origin contributes since $4^{1/3}\sqrt{3/4}+0.021\sqrt3<\sqrt2$. Hence
+In the even-sum integer reciprocal coordinates of BCC the cutoff is $4^{1/3}R$. On the Euclidean ball of radius $0.038$ about zero only the origin contributes because $4^{1/3}\sqrt{3/4}+0.038<\sqrt2$. The reciprocal covolume is 2. Deficiency two there gives
+
 $$
-D_{\rm BCC}\ge0.042^3=0.000074088.
+D_{\rm BCC}\ge 4\pi(0.038)^3/3>0.000229.
 $$
-BCC therefore wins this restricted comparison throughout the indicated interval. The integral defining $D$ is continuous in the cutoff by dominated convergence away from sphere boundaries, so at least one coefficient crossing occurs between $0.58$ and $4\pi(0.74)^{3/2}/9$. No uniqueness of that crossing or equilibrium phase boundary is claimed.
+
+Thus the comparison of boxes with side proportional to $T^{1/4}$ reverses on approaching this endpoint. Continuity of $D$ in the cutoff follows by dominated convergence off sphere boundaries, giving at least one crossing of the boxed coefficients. For side proportional to $T^\alpha$, $1/4\le\alpha\le1/2$, the identical two bounds with soft lengths replaced by $T^\alpha$ give coefficient $3/2-(1/2-\alpha)D$. The nonlinear error is still $O(\sqrt{NT})$. In particular all three tie at $1/2$.
+
+## Opposite bound in a fixed neighbourhood
+
+Write $Z^\delta$ for the same configurational integral in a **temperature-independent** site box $\|u\|_\infty\le\delta$, small enough for site assignments to be disjoint. Put $c_T^\delta=-\log Z^\delta/[N\log(1/T)]$. For each crystal and $\eta>0$, there is $\delta_0>0$ such that every fixed $0<\delta\le\delta_0$ satisfies
+
+$$
+(3-D)/2-\eta\le\liminf_{T\downarrow0}\liminf_N c_T^\delta
+\le\limsup_{T\downarrow0}\limsup_N c_T^\delta\le3/2-D/4 .
+$$
+
+The right bound uses the enclosed shrinking box. For the left one, differentiating the monomial expansion above gives
+$\sup_{\|u\|_\infty\le\delta}\|DA(u)-J\|_{2\to2}\le C\delta$
+for $\delta\le1$, uniformly in $N$. Indeed one factor in a degree-$m$ monomial becomes a displacement variation $h_s$, giving input norm at most $\delta^{m-1}\|h\|_2$ for each of $m$ choices. The same alias bound sums the resulting exponential series from $m=2$.
+
+Choose $\zeta>0$ so the stiff input subspace $E$ of singular values at least $\zeta$ has $\liminf_N\dim E/N\ge 3-D-2\eta$. Choose $\delta_0$ with $C\delta_0\le\zeta/2$. Fix the orthogonal coordinate $y\in E^\perp$. On each convex fibre of the site box map $x\in E$ to $P_{JE} A(x+y)$, projecting in the real output metric. The difference between this map and $Jx$ is $\zeta/2$-Lipschitz, by integrating the derivative bound on the segment in the fibre. The map is injective, with Jacobian determinant in absolute value at least $(\zeta/2)^{\dim E}$. Projecting away the rest of the energy and changing variables therefore bounds each fibre integral from above by $(C'\sqrt T/\zeta)^{\dim E}$. The $y$ projection has volume at most $e^{C''N}$ as in the Gaussian bound. This proves the lower coefficient bound. The choice of $\delta_0$ precedes both limits.
+
+### Consequence near the FCC endpoint
+
+Throughout $0<3/4-R^2\le0.01$, the fixed-box FCC lower coefficient bound exceeds the BCC upper bound by at least
+
+$$
+0.000229/4-0.000047/2-0.000010>0.000023
+$$
+
+using $\eta=10^{-5}$. At each such fixed cutoff the BCC site neighbourhood therefore has exponentially greater weight at sufficiently small $T$, even compared to the **entire** sufficiently small fixed FCC site neighbourhood. This conclusion allows different commensurate sequences for the two structures. It does not account for arbitrarily displaced configurations, dislocations, phase mixtures or other candidates. At $\chi=0.58$ the fixed-neighbourhood bounds overlap. There the sign and crossing refer only to the shrinking boxes.
+
+
+## Scope of the conclusion
+
+This compares local configurational integrals in commensurate cells with the thermodynamic limit first. No preference in unrestricted crystal free energies, equilibrium phase or transition point follows. The reversal at intermediate χ concerns shrinking boxes alone.
+
+[Sources and reproduction](README.md)

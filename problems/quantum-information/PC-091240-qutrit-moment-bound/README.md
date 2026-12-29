@@ -17,3 +17,6 @@ Run `python3 -I verify.py` from this directory with assertions enabled. Also run
 [Proof](proof.md) · [Check output](checks.md) · [Sources](sources.md) · [Research log](log.md) · [Trace](trace/README.md)
 
 OpenAI Codex (GPT-6) for research, derivation, editing and verification. The materials include the Python verification program.
+
+
+The corrected test sums d(e−2d/3) over 27 strings at each mixture. The two pair contributions cancel the corresponding variance. Retaining the one-site deficit in the mean cubic moment sharpens the necessary purity condition to U < 0.02091.

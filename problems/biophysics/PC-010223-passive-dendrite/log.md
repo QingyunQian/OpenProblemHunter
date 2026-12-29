@@ -1,17 +1,12 @@
-# Research log for PC-10223
+# Revision history
 
-## Public research excerpts
+The superseded [original record](https://github.com/QingyunQian/OpenProblemHunter/blob/23d629cbd5edeb2d762d78c507a7ab192a25b8df/problems/biophysics/PC-010223-passive-dendrite/log.md) and the original session material predate the latest review.
 
-I used the [problem statement](https://openrsi.foundation/openrsi-physics/#commons/p/PC-10223) to define the target. The specified-protocol option, with reciprocal dendritic current, two leak times and first-spike discrimination. The finite packet is nonzero in width. I include a seven-input instantaneous control and 40 parameter combinations under each current normalization.
+Matrix-exponential peaks and threshold margins are checked across 40 parameter combinations. A 221-point rate scan locates numerical sign crossings.
 
-The calculation produced the following result. A passive two-compartment readout with a finite-rise, finite-decay synapse has an explicit threshold-count criterion. At fixed rise/decay times and both leak times equal to 3, changing axial conductance from 1 to 3 moves the shared/independent discrimination ratio from 1.077 to 0.849. A crossing follows by continuity. Peak- and charge-controlled synaptic changes can have opposite effects.
 
-The receiving cell has a long absolute refractory interval. This resolves a passive model, leaving active dendrites and sustained responses outside the claim.
+## Revision of 29 December 2026
 
-[Recorded execution and inputs](events.jsonl)
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/12122#issuecomment-8175915466) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/23d629cbd5edeb2d762d78c507a7ab192a25b8df/problems/biophysics/PC-010223-passive-dendrite). Added instantaneous controls and a rate sweep, restricting the mechanism to first-spike conversion by peak amplitude.
 
-## Final check
-
-Ran `python3 -B verify.py` in isolation. [Full output](checks.md) and [execution events](trace/events.jsonl).
-
-The receiving cell has a long absolute refractory interval. This resolves a passive model, leaving active dendrites and sustained responses outside the claim.
+Revised with OpenAI Codex (GPT-6 with GPT-6.3 Astra, xhigh, for collaborative revisions). The prior session material is historical.

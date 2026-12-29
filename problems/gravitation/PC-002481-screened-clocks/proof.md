@@ -41,11 +41,20 @@ $$
  D(x)=B\psi/\psi=as+(t-2t/x-t')/2,\qquad
  y'(x)=\frac{2e^{2x}}{x^2}\int_0^x z^2e^{-2z}(D(z)-\mu_1)\,dz .
 $$
-This radial reduced-resolvent identity follows by applying $H_0+1/2$ to $\psi y$. It accounts for the entire virtual spectrum. With $W=3\,1_{x<b}/(4\pi b^3)$ the leading fractional shift of the hyperfine interval is
+This radial reduced-resolvent identity follows by applying $H_0+1/2$ to $\psi y$. It accounts for the entire virtual spectrum. Define $W=3\,1_{x<b}/(4\pi b^3)$ and $F_b(x)=\min((x/b)^3,1)$. In particular $F_b'=4\pi x^2 W$ and
+$D_b=\int_0^\infty e^{-2x}F_b'(x)\,dx=\int W e^{-2x}d^3x$.
+The hyperfine fractional shift, including the spatial mass gradient, is
 $$
- \frac{\int W|\psi|^2(2y-s-s_N)\,d^3x}{\int W|\psi|^2\,d^3x}.
+ \frac{\int W e^{-2x}(2y-s-s_N)\,d^3x-\int_0^\infty s'(x)e^{-2x}F_b(x)\,dx}{D_b}.
 $$
-The $2y$ term is the cross term with the contact operator. The remaining terms vary its two inverse magnetic masses. The formula follows by differentiating the splitting at first order in contact strength, so there is no division by the small hyperfine energy in the orbital resolvent.
+The first term in the average uses the full radial correction. To see the origin and coefficient of the final integral, write the uniformly magnetized ball potential as $\mathbf A=C(\boldsymbol\mu\times\mathbf x)F_b/x^3$, suppressing common dimensional factors. In $\boldsymbol\sigma\cdot\boldsymbol\pi\,(2m_e(x))^{-1}\boldsymbol\sigma\cdot\boldsymbol\pi$ the spin part contains $e\boldsymbol\sigma\cdot\nabla\times[(1-s)\mathbf A]/(2m_e)$. The remaining spin-orbit term from the radial inverse mass acting on the S wave vanishes. For any radial $f$ the angular average of $\nabla\times(f\mathbf A)$ is $2C\boldsymbol\mu(fF_b)'/(3x^2)$, since the angular average of $\hat x(\hat x\cdot\boldsymbol\mu)$ is $\boldsymbol\mu/3$. There is no jump in $F_b$ at the surface. The nuclear moment supplies the independent factor $1-s_N$. Products of two perturbations are dropped.
+
+There is an exact simplification. The electron magnetic part in units of the unperturbed interval equals
+$$
+ -\frac{\int e^{-2x}(s F_b)' dx}{D_b}
+ =-\frac{\int e^{-2x}s F_b\,dx}{\int e^{-2x} F_b\,dx}\in[0,\eta].
+$$
+Both boundary terms vanish. In particular even a thin surface layer cannot add a separate order-$\eta$ cost to this bound. The derivative term alone lies between $-\eta e^{2b}$ and zero by monotonicity and $D_b\ge e^{-2b}$. With $-s_N\in[0,\eta]$ the entire magnetic term lies in $[0,2\eta]$. Between the two media its difference is thus at most twice the **larger** $\eta$. The conservative sum of the two medium bounds below is also valid.
 
 For $x\le1$, use $|D-\mu_1|\le \eta(1+ab)(1+1/x)+t'/2$ in the integral. Then $|y'|\le 2e^2\eta[5(1+ab)/6+1/2]$. Above one, integrate from infinity using the vanishing weighted integral. The normalized tails of $z^2e^{-2z}$ and $ze^{-2z}$ are bounded by $5/4$ and $3/4$ respectively after division by $x^2e^{-2x}$. The derivative term again costs at most $\eta/2$ before the factor two. Hence $|y'|\le20\eta(1+ab)$ everywhere. Centering and $\langle x\rangle_{1S}=3/2$ give
 $$

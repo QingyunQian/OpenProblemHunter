@@ -1,6 +1,8 @@
-# The apparent kernel dependence of the static avalanche cutoff slope shrinks under a matched lower-size cut
+# PC-6012 · Avalanche cutoff contrasts shrink but remain resolved at L=24–48 in a 352-block comparison
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+
+[Question](https://openrsi.foundation/openrsi-physics/#commons/p/PC-6012) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/12116#issuecomment-8176098997) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/afcfd021d557601d9c90596aaf2fecf26ace61f4/problems/soft-matter/PC-006012-avalanche-cutoffs)
 
 ## Matched experiment
 
@@ -18,17 +20,32 @@ With unit zone volume record the integrated absolute slip $S=\sum|a|$ and, separ
 
 ## Estimation
 
-Discard the initial loading below strain 8. Continue to at least strain 32 and at least 1500 measured avalanches for each of six independent seeds in each of 24 model-size cells. This stopping rule makes the small-size records longer in strain. The effective cutoff is the pooled sum of $S^2$ divided by the pooled sum of $S$. Under ordinary single-scale finite-size scaling with exponent below two and finite first two scaled integrals this ratio scales as the upper cutoff. No such ansatz is needed for comparing the finite statistics.
+Discard the initial loading below strain 8. Continue to at least strain 32 and at least 1500 measured avalanches for each of 352 independent seeds in each of 24 model-size cells. This stopping rule makes the small-size records longer in strain. The effective cutoff is the pooled sum of $S^2$ divided by the pooled sum of $S$. Under ordinary single-scale finite-size scaling with exponent below two and finite first two scaled integrals this ratio scales as the upper cutoff. No such ansatz is needed for comparing the finite statistics.
 
-Fit the log of this ratio on $\log L$ with equal weight per size for $L=8,12,16,24,32,48$ and the tails starting at 16 and 24. Refit deleting one simulation index across the entire grid at a time. For the six leave-one-index estimates $v_b$ quote $\sqrt{(5/6)\sum(v_b-\bar v)^2}$. This includes within-run dependence but does not estimate systematic curvature. The [full output](checks.md) includes the post-event average stress and both conventions.
+Fit the log of this ratio on $\log L$ with equal weight per size for $L=8,12,16,24,32,48$ and the tails starting at 16 and 24. Refit deleting one simulation index across the entire grid at a time. Each block contains a distinct seed for every model and size, including both estimators on the same avalanches. For $B=352$ leave-one-block estimates $v_b$ quote $\sqrt{(B-1)\sum_b(v_b-\bar v)^2/B}$. Recompute all slopes, contrasts and changes inside the deletion, preserving the covariance of nested windows. Errors below are one jackknife standard error. They measure sampling variation, excluding equilibration, model and curvature systematics.
 
 |symbol, fraction|all sizes|from 16|from 24|cutoff at 48|
 |---|---:|---:|---:|---:|
-|principal, 1|.917|.994|1.002 ± .022|42.05|
-|principal, .6|.888|.971|.970 ± .016|27.60|
-|lattice, 1|.858|.968|.991 ± .021|41.74|
-|lattice, .6|.827|.931|.986 ± .022|28.37|
+|principal, 1|.91622|.97960|1.00365 ± .00296|41.695|
+|principal, .6|.90037|.97429|1.00368 ± .00261|27.786|
+|lattice, 1|.86545|.95282|.99285 ± .00284|41.656|
+|lattice, .6|.83628|.92112|.97448 ± .00270|28.009|
 
-The lattice-minus-principal contrast for complete release changes from $-.0594\pm.0118$ to $-.0104\pm.0351$. For partial release it changes from $-.0614\pm.0214$ to $+.0162\pm.0264$. The release-rule contrast on the last three sizes is $-.0315\pm.0353$ for principal modes and $-.0049\pm.0179$ for lattice modes. In contrast the **amplitude** difference remains easy to see at 48. Replacing absolute by signed size changes the last-window slopes by less than .001 in these runs.
+|difference of slopes|8–48|24–48|change, tail minus all|
+|---|---:|---:|---:|
+|lattice minus principal, 1|−.05077 ± .00150|−.01081 ± .00394|+.03996 ± .00384|
+|lattice minus principal, .6|−.06409 ± .00151|−.02920 ± .00352|+.03489 ± .00363|
+|.6 minus 1, principal|−.01584 ± .00148|+.00002 ± .00406|+.01587 ± .00410|
+|.6 minus 1, lattice|−.02917 ± .00156|−.01837 ± .00365|+.01080 ± .00362|
+|first kernel difference at .6 minus that at 1|−.01333 ± .00210|−.01839 ± .00517|−.00507 ± .00522|
 
-These contrasts show how a readily detectable finite-size effect can lose significance with matched cuts. The available range includes only a factor of two in the last fit. Similar effective slopes there are consistent with a common scaling law but also with unresolved small exponent differences, slow crossover or a change of scaling form. This experiment cannot decide universality or fit a unique correction exponent.
+Both kernel differences shrink under the lower-size cut. On the last three sizes the partial-release kernel effect and the lattice release-rule effect are still clearly resolved, consistent with the larger independent rerun reported in the review. The last row shows that even the release-rule effect depends on the symbol at these sizes. The near-zero release contrast on principal modes alone is not evidence that the four effective slopes coincide. Signed and absolute slopes agree within .00003 here. The last fit spans just a factor of two. Neither a common asymptotic exponent nor a persistent separation follows from this finite study.
+
+The four files grid1.npy through grid4.npy follow the first table's row order. Each has axes (block, size, summary), with summaries count, sums of absolute slip and its square, sums of signed slip and its square, nonpositive count and mean post-event stress. The C++ program generated these arrays with the same thresholds, strains and sizes as the pilot, using a fresh seed range. For a full simulation replay use the extra argument **--simulate** with verify.py. The replay checks the arrays before reporting results. Random-number conversion and floating point details can affect trajectories across platforms.
+
+
+## Scope of the conclusion
+
+This matched quasistatic study resolves finite-size drift and residual differences. It cannot determine equality or inequality of the infinite-size exponents.
+
+[Sources and reproduction](README.md)

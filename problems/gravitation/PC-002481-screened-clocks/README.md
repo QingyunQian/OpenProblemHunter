@@ -17,3 +17,8 @@ Run `python3 -I verify.py` from this directory with assertions enabled. Use a re
 [Proof](proof.md) · [Check output](checks.md) · [Sources](sources.md) · [Research log](log.md) · [Trace](trace/README.md)
 
 OpenAI Codex (GPT-6) for research, derivation, editing and verification. The materials include the Python verification program.
+
+
+## Magnetic term after review
+
+The revised proof includes the electron inverse-mass gradient and an exact positive-kernel identity. The previous numerical ceiling survives. The additional check evaluates five radial profiles.

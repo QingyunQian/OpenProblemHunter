@@ -1,8 +1,6 @@
-# Reproduction record for PC-10223
+# Reproduction output
 
-Use Python 3.12 with NumPy 2.x and SciPy, with OPENBLAS_NUM_THREADS, MKL_NUM_THREADS and OMP_NUM_THREADS set to 1.
-
-Program [verify.py](verify.py), single process, exit status 0. This is an expert-reviewed problem with no official checking program.
+[Protocol and interpretation](README.md) · [Derivation](proof.md)
 
 ```text
 m D_ind D_shared ratio
@@ -78,6 +76,9 @@ tau_decay tau_dend tau_soma g peak lower peak_time m m_at_fixed_charge
 2.5 3.0 3.0 1.0 0.41572079 0.41572013 3.82604 3 7
 2.5 3.0 3.0 3.0 0.46528016 0.46527940 3.49954 3 6
 checked 40
+order, ratios .25 .5 .75 1 1.25 1.5 2 3, crossings on scan 3 0.89025 0.817777 0.754852 0.699828 0.651896 0.611032 0.552624 0.545859 []
+order, ratios .25 .5 .75 1 1.25 1.5 2 3, crossings on scan 4 1.113185 1.016278 0.928482 0.849096 0.776897 0.710815 0.594883 0.433033 [0.5444719056928332]
+order, ratios .25 .5 .75 1 1.25 1.5 2 3, crossings on scan 5 1.401907 1.285361 1.177047 1.077316 0.9858 0.901634 0.751476 0.508843 [1.2097821866017067]
+order, ratios .25 .5 .75 1 1.25 1.5 2 3, crossings on scan 6 1.743849 1.608431 1.480773 1.361315 1.250308 1.147583 0.964456 0.665766 [1.8969350620975307]
+order, ratios .25 .5 .75 1 1.25 1.5 2 3, crossings on scan 7 2.137597 1.982814 1.835788 1.696705 1.565864 1.44347 1.223521 0.866813 [2.594799675878318]
 ```
-
-The receiving cell has a long absolute refractory interval. This resolves a passive model, leaving active dendrites and sustained responses outside the claim.

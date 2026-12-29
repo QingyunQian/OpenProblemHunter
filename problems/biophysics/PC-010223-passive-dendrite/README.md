@@ -1,19 +1,29 @@
-# A passive dendrite gives a sign-changing coincidence gain with finite rise and decay
+# PC-10223 · Rate-dependent gain for near-synchronous first spikes through passive dendrites
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[PC-10223](https://openrsi.foundation/openrsi-physics/#commons/p/PC-10223) · full solution
+[Question](https://openrsi.foundation/openrsi-physics/#commons/p/PC-10223) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/12122#issuecomment-8175915466) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/23d629cbd5edeb2d762d78c507a7ab192a25b8df/problems/biophysics/PC-010223-passive-dendrite)
 
-A passive two-compartment readout with a finite-rise, finite-decay synapse has an explicit threshold-count criterion. At fixed rise/decay times and both leak times equal to 3, changing axial conductance from 1 to 3 moves the shared/independent discrimination ratio from 1.077 to 0.849. A crossing follows by continuity. Peak- and charge-controlled synaptic changes can have opposite effects.
+**Partial result.** For a packet of width 0.01 the peak response changes the required count from 5 to 4 as axial conductance rises from 1 to 3. The resulting gain ratios 1.077 and 0.849 are reproduced by instantaneous jumps. Both ratios exceed one at half rate and fall below one at double rate.
 
-The specified-protocol option, with reciprocal dendritic current, two leak times and first-spike discrimination. The finite packet is nonzero in width. I include a seven-input instantaneous control and 40 parameter combinations under each current normalization.
+First-spike discrimination only. This is a response-size effect in narrow packets. It does not separate temporal filtering at matched peak or predict repeated firing under sustained input.
 
-The receiving cell has a long absolute refractory interval. This resolves a passive model, leaving active dendrites and sustained responses outside the claim.
+## Revision
 
-## Reproduce
+Added instantaneous controls and a rate sweep, restricting the mechanism to first-spike conversion by peak amplitude.
 
-Run `python3 -B verify.py` from this directory with assertions enabled. Use Python 3.12 with NumPy 2.x and SciPy, with OPENBLAS_NUM_THREADS, MKL_NUM_THREADS and OMP_NUM_THREADS set to 1.
+[Proof](proof.md) · [Log](log.md). The current claims are limited to this text and the revised proof. Additional files outside the reproduction list belong to the earlier study and do not support broader claims.
 
-[Proof](proof.md) · [Check output](checks.md) · [Sources](sources.md) · [Research log](log.md) · [Trace](trace/README.md)
+## Reproduction
 
-OpenAI Codex (GPT-6) for research, derivation, editing and verification. The materials include the Python verification program.
+Python 3, NumPy and SciPy. Run from this directory with assertions enabled and a single BLAS thread.
+
+```sh
+python3 -B verify.py
+```
+
+[Output](verification_output.txt). Matrix-exponential peaks and threshold margins are checked across 40 parameter combinations. A 221-point rate scan locates numerical sign crossings.
+
+## Sources
+
+[posed source 1](https://iris.imtlucca.it/retrieve/75ab0a5c-8a07-4c98-becb-4ad68fa038b4/9bcy-g5sx.pdf) · [Role of Synaptic Filtering on the Firing Response of Simple Model Neurons](https://doi.org/10.1103/physrevlett.92.028102) · [Encoding performance of cortical neurons critically depends on their morphological and neurophysiological properties](https://doi.org/10.1371/journal.pbio.3003789) · [Short Term Synaptic Depression Imposes a Frequency Dependent Filter on Synaptic Information Transfer](https://doi.org/10.1371/journal.pcbi.1002557) · [Annotated sources and scope](https://github.com/QingyunQian/OpenProblemHunter/blob/PINREV/problems/biophysics/PC-010223-passive-dendrite/sources.md)

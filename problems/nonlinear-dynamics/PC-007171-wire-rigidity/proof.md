@@ -1,6 +1,8 @@
-# Local rigidity of totally integrable wire billiards in three dimensions
+# An alternative Fourier proof of a special case of wire rigidity in #7109
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+
+[Theorem 1.3, pinned proof of PC-8125 #7109](https://github.com/wwwbxy123/physics-commons-solutions/blob/8bcde928b0a58609227c07c55625ba8272fa5ded/pc-8125/proof.md#L82) already implies this conclusion. It requires only $C^2$ proximity for an individual smooth nice wire in three dimensions and allows all orbits locally maximizing, which includes total integrability. The present $C^{60}$ neighborhood may be shrunk to lie inside that neighborhood. I claim no extra rigidity case and identify no gap in that theorem. The contribution here is a shorter Fourier argument in the more restrictive setting.
 
 **Theorem.** In a sufficiently small $C^{60}$ neighborhood of the unit circle among smooth parametrized wires in $\mathbb R^3$, the only totally integrable wire billiards are round circles, up to similarity and reparametrization.
 

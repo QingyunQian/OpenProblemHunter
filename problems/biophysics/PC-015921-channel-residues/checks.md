@@ -1,8 +1,6 @@
-# Reproduction record for PC-15921
+# Reproduction output
 
-Use Python 3.12 with NumPy 2.x and SciPy, with OPENBLAS_NUM_THREADS, MKL_NUM_THREADS and OMP_NUM_THREADS set to 1.
-
-Program [verify.py](verify.py), single process, exit status 0. This is an expert-reviewed problem with no official checking program.
+[Protocol and interpretation](README.md) · [Derivation](proof.md)
 
 ```text
 g [0.68941235 0.77847084] gate residues [[-0.43156391  0.07157643  0.84894886]
@@ -13,28 +11,32 @@ local E rightmost (-0.12064512669225035+0j)
 local I rightmost (-0.17933813990840897+0j)
 0 Hz E response to E drive (0.8806929313776893+0j) I response (0.030881930209095076+0j)
 8 Hz E response to E drive (0.9119009272824032+0.1548128929207253j) I response (0.03252086283696422+0.00395228794093861j)
-cell,gate,rel. E,rel. I 0 0 0.0011876 0.0011876
-cell,gate,rel. E,rel. I 0 1 0.0057648 0.0057648
-cell,gate,rel. E,rel. I 0 2 0.0501090 0.0501090
-cell,gate,rel. E,rel. I 1 0 0.0000003 0.0004677
-cell,gate,rel. E,rel. I 1 1 0.0000017 0.0025301
-cell,gate,rel. E,rel. I 1 2 0.0000210 0.0307765
+cell, gate, E<-E E<-I I<-E I<-I 0 0 [1.18764654e-03 1.18764654e-03 1.18764654e-03 8.09764586e-07]
+cell, gate, E<-E E<-I I<-E I<-I 0 1 [5.76479143e-03 5.76479143e-03 5.76479143e-03 3.93056669e-06]
+cell, gate, E<-E E<-I I<-E I<-I 0 2 [5.01090072e-02 5.01090072e-02 5.01090072e-02 3.41654675e-05]
+cell, gate, E<-E E<-I I<-E I<-I 1 0 [3.18869219e-07 4.67671633e-04 4.67671633e-04 4.67671633e-04]
+cell, gate, E<-E E<-I I<-E I<-I 1 1 [1.72505437e-06 2.53006232e-03 2.53006232e-03 2.53006232e-03]
+cell, gate, E<-E E<-I I<-E I<-I 1 2 [2.09841134e-05 3.07764876e-02 3.07764876e-02 3.07764876e-02]
 60 Hz E response to E drive (2.3415223210847036-0.47055805857613614j) I response (0.06792282341151704-0.08177089250034437j)
-cell,gate,rel. E,rel. I 0 0 0.0225637 0.0225637
-cell,gate,rel. E,rel. I 0 1 0.0098988 0.0098988
-cell,gate,rel. E,rel. I 0 2 0.1808869 0.1808869
-cell,gate,rel. E,rel. I 1 0 0.0000054 0.0065588
-cell,gate,rel. E,rel. I 1 1 0.0000049 0.0058517
-cell,gate,rel. E,rel. I 1 2 0.0001267 0.1525565
+cell, gate, E<-E E<-I I<-E I<-I 0 0 [2.25636535e-02 2.25636535e-02 2.25636535e-02 1.87321313e-05]
+cell, gate, E<-E E<-I I<-E I<-I 0 1 [9.89882493e-03 9.89882493e-03 9.89882493e-03 8.21791066e-06]
+cell, gate, E<-E E<-I I<-E I<-I 0 2 [1.80886910e-01 1.80886910e-01 1.80886910e-01 1.50170598e-04]
+cell, gate, E<-E E<-I I<-E I<-I 1 0 [5.44506034e-06 6.55880811e-03 6.55880811e-03 6.55880811e-03]
+cell, gate, E<-E E<-I I<-E I<-I 1 1 [4.85805528e-06 5.85173540e-03 5.85173540e-03 5.85173540e-03]
+cell, gate, E<-E E<-I I<-E I<-I 1 2 [1.26650974e-04 1.52556517e-01 1.52556517e-01 1.52556517e-01]
 160 Hz E response to E drive (0.3018488267020909-0.9481593000950292j) I response (-0.017203998079510775+0.006638888542881511j)
-cell,gate,rel. E,rel. I 0 0 0.0232843 0.0232843
-cell,gate,rel. E,rel. I 0 1 0.0016431 0.0016431
-cell,gate,rel. E,rel. I 0 2 0.0292605 0.0292605
-cell,gate,rel. E,rel. I 1 0 0.0000008 0.0146929
-cell,gate,rel. E,rel. I 1 1 0.0000001 0.0021959
-cell,gate,rel. E,rel. I 1 2 0.0000033 0.0572279
+cell, gate, E<-E E<-I I<-E I<-I 0 0 [2.32843479e-02 2.32843479e-02 2.32843479e-02 1.33194275e-06]
+cell, gate, E<-E E<-I I<-E I<-I 0 1 [1.64307141e-03 1.64307141e-03 1.64307141e-03 9.39891917e-08]
+cell, gate, E<-E E<-I I<-E I<-I 0 2 [2.92604752e-02 2.92604752e-02 2.92604752e-02 1.67379726e-06]
+cell, gate, E<-E E<-I I<-E I<-I 1 0 [8.40485644e-07 1.46929440e-02 1.46929440e-02 1.46929440e-02]
+cell, gate, E<-E E<-I I<-E I<-I 1 1 [1.25611594e-07 2.19587821e-03 2.19587821e-03 2.19587821e-03]
+cell, gate, E<-E E<-I I<-E I<-I 1 2 [3.27362603e-06 5.72278708e-02 5.72278708e-02 5.72278708e-02]
 amplitude,max response discrepancy 0.01 1.7401970261920116e-05
 amplitude,max response discrepancy 0.005 4.350375738240104e-06
+I conductances, exact heterogeneous 60 Hz response, relative changes [45.0, 45.0, 45.0] [[ 2.34152232-0.47055806j -0.00747124+0.02171598j]
+ [ 0.06792282-0.08177089j  1.2138523 +0.20609353j]] [[1.87387829e-16 3.56306690e-16]
+ [2.91921605e-16 4.50861597e-17]]
+I conductances, exact heterogeneous 60 Hz response, relative changes [31.5, 45.0, 58.5] [[ 2.34170845-0.47055994j -0.00637191+0.02357059j]
+ [ 0.06620223-0.09160087j  1.3023872 +0.13178608j]] [[7.79371324e-05 9.38786099e-02]
+ [9.38786099e-02 9.38786099e-02]]
 ```
-
-The observable is a complex population voltage, with stable rest and balanced synaptic blocks. The example is a conductance-based model with illustrative synapses, not a fit to a particular animal or a theory of suprathreshold rates.

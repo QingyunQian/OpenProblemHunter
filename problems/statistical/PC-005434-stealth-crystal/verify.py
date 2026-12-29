@@ -79,3 +79,12 @@ if __name__=='__main__':
     assert F(1733,1000)**2>3
     assert fc<bc
     print("endpoint deficit comparison",float(fc),float(bc))
+
+    assert x[0]>y[1] and x[0]>z[1]
+    assert F(15875,10000)**3>4
+    assert F(8661,10000)**2>F(3,4)
+    assert F(15875,10000)*F(8661,10000)+F(38,1000)<F(1414,1000)
+    ball=4*F(31415926,10**7)*F(38,1000)**3/3
+    print('BCC ball bound and lower fixed-box FCC-minus-BCC gap', float(ball),float(ball/4-fc/2-F(1,100000)))
+    assert ball>F(229,10**6) and fc<F(47,10**6)
+    assert ball/4-fc/2-F(1,100000)>F(23,10**6)

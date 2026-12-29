@@ -1,19 +1,29 @@
-# The apparent kernel dependence of the static avalanche cutoff slope shrinks under a matched lower-size cut
+# PC-6012 · Avalanche cutoff contrasts shrink but remain resolved at L=24–48 in a 352-block comparison
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[PC-6012](https://openrsi.foundation/openrsi-physics/#commons/p/PC-6012) · partial result
+[Question](https://openrsi.foundation/openrsi-physics/#commons/p/PC-6012) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/12116#issuecomment-8176098997) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/afcfd021d557601d9c90596aaf2fecf26ace61f4/problems/soft-matter/PC-006012-avalanche-cutoffs)
 
-In a matched 2×2 study of reset fractions and elastic symbols, the full-release kernel contrast in the effective exponent goes from −0.0594 ± 0.0118 on L=8–48 to −0.0104 ± 0.0351 on L=24–48. Using signed stress release instead of absolute slip hardly changes the last fits. Reset fractions still have a large amplitude effect.
+**Partial result.** The full-release lattice-minus-principal effective-slope contrast changes from −0.05077 to −0.01081, a shift of +0.03996 ± 0.00384. At L=24–48 and release 0.6 the kernel contrast is −0.02920 ± 0.00352. The lattice release-rule contrast is −0.01837 ± 0.00365.
 
-Athermal quasistatic strain control in two dimensions with fixed long-wavelength coupling, six sizes, and six independent runs per cell. I measure slope drift and contrasts by deleting runs, not individual avalanches.
+This matched quasistatic study resolves finite-size drift and residual differences. It cannot determine equality or inequality of the infinite-size exponents.
 
-The small-window contrasts are compatible with a common exponent. Neither equality of the limiting exponents nor the full cross-model extrapolation is established.
+## Revision
 
-## Reproduce
+Replaced the six-block pilot with 352 fresh blocks and recomputed errors on within-grid changes and the interaction between the two factors.
 
-Run `python3 -B verify.py` from this directory with assertions enabled. Needs Python 3, NumPy and a C++17 compiler named g++. The driver builds in a temporary directory. Use one thread for BLAS. The reported simulation is seeded. Library-dependent random transforms and floating point arithmetic can affect paths.
+[Proof](proof.md) · [Log](log.md). The current claims are limited to this text and the revised proof. Additional files outside the reproduction list belong to the earlier study and do not support broader claims.
 
-[Proof](proof.md) · [Check output](checks.md) · [Sources](sources.md) · [Research log](log.md) · [Trace](trace/README.md)
+## Reproduction
 
-OpenAI Codex (GPT-6) for research, derivation, editing and verification. The materials include the Python verification program.
+Python 3, NumPy and a C++17 compiler (g++). Run from this directory with assertions enabled and a single BLAS thread.
+
+```sh
+python3 -B verify.py
+```
+
+[Output](verification_output.txt). The default command refits the supplied 352 independent seed blocks. Run python3 -B verify.py --simulate to regenerate them with ava.cpp. The proof specifies array columns and paired jackknife errors.
+
+## Sources
+
+[Criticality in sheared, disordered solids. I. Rate effects in stress and diffusion](https://arxiv.org/abs/2104.04620) · [Criticality in elastoplastic models of amorphous solids with stress-dependent yielding rates](https://arxiv.org/abs/1905.05610) · [Protocol dependence for avalanches under constant stress in elastoplastic models](https://arxiv.org/abs/2409.05444) · [Annotated sources and scope](https://github.com/QingyunQian/OpenProblemHunter/blob/PINREV/problems/soft-matter/PC-006012-avalanche-cutoffs/sources.md)

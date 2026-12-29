@@ -3,3 +3,4 @@ coherent birth exact branch comparisons 1344 wrong-order failures 336
 occupied-interval schedule checks 8136
 matching cycles 2..1024 and selective H identity passed
 PASS
+CSS distances and word ceilings checked for levels 2..80

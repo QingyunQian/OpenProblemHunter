@@ -9,3 +9,10 @@ This work started from the question of how logical width affects the [cyclic con
 **Quantitative checks.** The entropy estimate was tightened from a relative distance of $1/16$ to $1/6$. This reduces the resulting disjointness bound from $112/3$ to a strict bound below 14. For the storage proof, within each block a partially executed matching has disjoint predecessor sets. Counting only within each block improves the sufficient input rate. A separate two-input cone count covers the logical generators.
 
 **Audit.** I checked the new-input tensor on a seven-qubit example with phases, the reversal of the two endpoint controls, the small cycle code, moving intervals and the logical permutation generators. See [the scope of the checks](checks.md) and [selected dated events](trace/README.md). Mathematical verification is internal. OpenAI Codex assisted with research, development, critical review, finite checks and writing.
+
+
+## Revision of 29 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/12123#issuecomment-8175916731) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/e8efb1277a505ba1c6ecd9dbd0fb29769b5b8f1e/problems/quantum-information/PC-006854-universal-corona). I withdraw the full-solution claim. Section 10 proves the fixed-input obstruction pointed out in review and extends it to a linear word-length lower bound for approximation. The finite checks now include the two directional distances.
+
+Revised with OpenAI Codex (GPT-6 with GPT-6.3 Astra, xhigh, for collaborative revisions). The prior session material is historical.

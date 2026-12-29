@@ -1,17 +1,12 @@
-# Research log for PC-14861
+# Revision history
 
-## Public research excerpts
+The superseded [original record](https://github.com/QingyunQian/OpenProblemHunter/blob/c70fcebc66f78a294fc71a23d8cdfbce1569296d/problems/statistical/PC-014861-bicoloring-edges/log.md) and the original session material predate the latest review.
 
-I used the [problem statement](https://openrsi.foundation/openrsi-physics/#commons/p/PC-14861) to define the target. Part (i), random sequential Metropolis with an exogenous edge list and immediate insertion at first feasibility. This concerns equilibrium with the last edge marked, assuming high-probability success.
+Rational killed-chain solutions for k from 4 through 12 are checked against every individual forbidden old-spin pattern. The sweep probabilities are independently normalized.
 
-The calculation produced the following result. For every k ≥ 4 and every positive single-minority weight, one of two local tests at the last inserted edge detects a nonzero equilibrium error. The isolated-edge matching weight 1+1/k fails strictly on two edges even in the large-system limit.
 
-An unmarked bulk bias, divergence of the algorithmic time and the threshold identification in (ii) remain open.
+## Revision of 29 December 2026
 
-[Recorded execution and inputs](events.jsonl)
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/12104#issuecomment-8175697920) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/c70fcebc66f78a294fc71a23d8cdfbce1569296d/problems/statistical/PC-014861-bicoloring-edges). Corrected the shared flip to k−1−j, included its acceptance deficit, and distinguished single-attempt from sweep testing.
 
-## Final check
-
-Ran `python3 -I verify.py` in isolation. [Full output](checks.md) and [execution events](trace/events.jsonl).
-
-An unmarked bulk bias, divergence of the algorithmic time and the threshold identification in (ii) remain open.
+Revised with OpenAI Codex (GPT-6 with GPT-6.3 Astra, xhigh, for collaborative revisions). The prior session material is historical.

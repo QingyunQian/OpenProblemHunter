@@ -1,6 +1,10 @@
-# A two-edge obstruction to equilibrium at the instant of random constraint insertion
+# PC-14861 · Marked-edge tests for first-hit Metropolis bicolouring and a binary sweep variant
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+
+[Question](https://openrsi.foundation/openrsi-physics/#commons/p/PC-14861) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/12104#issuecomment-8175697920) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/c70fcebc66f78a294fc71a23d8cdfbce1569296d/problems/statistical/PC-014861-bicoloring-edges)
+
+[The continuous-colouring solver, Sec. I.2](https://arxiv.org/pdf/2303.14879#page=3) performs heat-bath sweeps until the pending constraint is satisfied. The two-edge proof below concerns first-feasible **single attempts** with Metropolis acceptance for binary hypergraph colouring, retaining the last edge as a mark. It decides neither equilibrium for that continuous solver nor unmarked local statistics.
 
 ## Protocol and claim
 
@@ -23,7 +27,9 @@ $$
  L_{j,j-1}=j\min(1,w_{j-1}/w_j)
 $$
 
-for valid moves and zero otherwise, and row sums zero. Each of the $k-1$ new private flips exits at rate one. The shared flip exits at rate one when $j<k-1$ because $w_{k-j}=w_j$, and is blocked at $k-1$. Hence killing is $K_{jj}=k-\mathbf1_{j=k-1}$.
+for valid moves and zero otherwise, and row sums zero. Each of the $k-1$ new private flips exits at rate one. The shared vertex switches orientation, so the new old-edge index is $k-1-j$. Put $w_0=0$. Its acceptance is
+$h_j=\min(1,w_{k-1-j}/w_j)$.
+This is $k/(k+1)$ at $j=1$, zero at $k-1$ and one otherwise. Thus $K_{jj}=k-1+h_j$.
 
 By reversibility on the individual configurations with weights $w_j$ (or on the lumped chain with weights $\binom{k-1}j w_j$), the integrated occupation density relative to the initial mass on the forbidden set is
 
@@ -33,10 +39,10 @@ $$
 
 Killing is bounded below by $k-1$, and all allowed neighbour rates are positive. Consequently every entry of the inverse is strictly positive, and
 $$
- g-\tfrac1k{\bf1}=\tfrac1k(K-L)^{-1}e_{k-1}>0.
+ g-\tfrac1k{\bf1}=\tfrac1k(K-L)^{-1}\left(e_{k-1}+\frac{e_1}{k+1}\right)>0.
 $$
 
-A final configuration with a minority on a **private** new vertex has exactly one forbidden predecessor, with exit rate one and unchanged old edge. Its mass is $Cw_j(1+g_j)$. A configuration with at least two spins of each colour on the new edge has no incoming flux and mass $Cw_j$. Keep the old spins fixed in this comparison. Equilibrium would give ratio $\lambda$, strictly too small. For $k=4,j=1$ the gap is $5/2262$. This disproves equality of probability measures independently of the normalization.
+A final configuration with a minority on a **private** new vertex has exactly one forbidden predecessor, with exit rate one and unchanged old edge. Its mass is $Cw_j(1+g_j)$. A configuration with at least two spins of each colour on the new edge has no incoming flux and mass $Cw_j$. Keep the old spins fixed in this comparison. Equilibrium would give ratio $\lambda$, strictly too small. For $k=4,j=1$ the gap is $31/2484$. This disproves equality of probability measures independently of the normalization.
 
 ## A nonvanishing test
 
@@ -49,3 +55,21 @@ On the appropriate event use the difference between the indicators of the two sp
 The test is specific to first hitting, random sequential Metropolis and retaining the mark. Removing the mark, waiting for relaxation, changing the law of which pending edge is tested, or asking only for extensive observables changes the question. This gives no divergence location and does not determine a bias from bulk return statistics in part (ii).
 
 The verifier solves the killed equations by rational elimination for nine values of $k$. The positivity argument applies without a cutoff.
+
+
+## A separate sweep test in the binary model
+
+For clarity, suppose instead that each failed test is followed by exactly $N$ independent uniform-site heat-bath updates with replacement, then a new test. Conditional on an isolated final edge, before its first test the spins are fair. From a monochromatic failure, as $N\to\infty$ the numbers of updates to its $k$ sites converge jointly to independent unit Poisson variables. This follows from the multinomial generating function. An updated free spin becomes fair, so each spin changes with limiting probability $r=(1-e^{-1})/2$. A further failure retains the fair mixture of the two monochromatic states by symmetry. The escape probability is bounded away from zero, allowing the geometric series over sweeps to be taken in the limit. Relative to the initial per-pattern mass, the final weight for $j$ spins of one colour is
+
+$$
+1+\frac{r^j(1-r)^{k-j}+r^{k-j}(1-r)^j}{1-r^k-(1-r)^k}.
+$$
+
+For $k\ge6$ this is larger at $j=2$ than at 3, since $t=r/(1-r)<1$ and $(1-t)(t^2-t^{k-3})>0$. These are both nonsingletons, excluding the proposed weight family for this specific binary sweep protocol as well. The proof uses replacement. One randomly permuted sweep updates all free spins and gives uniform proper patterns on this event. This contrast clarifies the role of the checking schedule.
+
+
+## Scope of the conclusion
+
+The continuous-colouring source tests after heat-bath Monte Carlo sweeps. Its solver, unmarked marginal equilibrium, the insertion-time divergence and the proposed threshold matching from bulk statistics remain unresolved.
+
+[Sources and reproduction](README.md)

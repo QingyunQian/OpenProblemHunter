@@ -30,9 +30,9 @@ The base on the left is positive and $D\le x^2/4+ax+a^2$. With this replacement 
 
 ## 2. Covariance estimate for general POVMs
 
-Write $u_i=1/3-h_i$, $U_i=E u_i$, $U=\sum U_i$, $g_i=\mathrm{tr}(Y_i^3)/3$. The eigenvalues give $|g_i|\le2(h_i/3)^{3/2}\le2/27$ by extremizing the product at fixed sum zero and sum of squares (two roots coincide at an extremum). Independence gives $Ed=-U$, $Ee\le0$. The key estimate is
+Write $u_i=1/3-h_i$, $U_i=E u_i$, $U=\sum U_i$, $g_i=\mathrm{tr}(Y_i^3)/3$. The eigenvalues give $|g_i|\le2(h_i/3)^{3/2}\le2/27$ by extremizing the product at fixed sum zero and sum of squares (two roots coincide at an extremum). Independence gives $Ed=-U$, $Ee\le-2U/9$, since $g_i\le (2/27)(1-3u_i)^{3/2}\le2/27-2u_i/9$. The key estimate is
 $$
-                          E(de)\ge -20U/3 .
+                          E[d(e-2d/3)]\ge -20U/3 .
 $$
 Indeed $d=-\sum u_i+\sum_{i<j}b_{ij}$ with $b_{ij}=\mathrm{tr}(Y_iY_j)$. In $e$ the terms are $\sum (g_i-2/27)$, the ordered pairs $\mathrm{tr}(Y_i^2Y_j)$ and terms linear in each of the three independent centered variables. The triple terms drop out. The two one-site sums have nonnegative product. The cross of $-u_j$ with $\mathrm{tr}(Y_i^2Y_j)$ costs at most $(4/9)U_j$, since $\|Y_j\|\le2/3$ and $\mathrm{tr}(Y_i^2)\le2/3$. All other unpaired centered factors integrate to zero.
 
@@ -44,13 +44,21 @@ Since $E t=1$ and $6U_i=3E L+E(t-1)^2$, and $2t(1-t)_+\le3u_i$ (use $\mathrm{tr}
 $$
  E[t|t-1|]=E[(t-1)^2+2t(1-t)_+]\le 9U_i-3E L .
 $$
-Thus $E[L+(2/3)t|t-1|]\le6U_i$. In $b_{ij}\mathrm{tr}(Y_i^2Y_j)$ the $Y_i/3$ part contributes $b_{ij}^2/3\ge0$. The rest costs at most $(4/9)6U_i$, by $|b_{ij}|\le2/3$ and $\|Y_j\|\le2/3$. Summing gives a total cost at most $(8/9+16/3)U\le20U/3$ as claimed.
+Thus $E[L+(2/3)t|t-1|]\le6U_i$. In $b_{ij}\mathrm{tr}(Y_i^2Y_j)$ the linear part contributes $b_{ij}^2/3$. The rest costs at most $(4/9)6U_i$ in expectation, by $|b_{ij}|\le2/3$ and $\|Y_j\|\le2/3$. Each unordered pair occurs in both orders.
+
+Put $S=\sum u_i$ and $T=\sum(2/27-g_i)$. Each $b_{ij}$ has zero conditional mean given either one of its two inputs. Consequently different pairs are orthogonal in expectation, and each pair is orthogonal to all one-site terms, giving
+$$
+ E d^2=E S^2+\sum_{i<j}E b_{ij}^2 .
+$$
+The two linear parts per pair cancel the pair portion of $(2/3) E d^2$ **exactly**. On the remaining terms, $0\le S\le1$ and $T\ge 2S/9$ imply $ST-(2/3)S^2\ge-4S/9$. Thus the total loss in $E[d(e-2d/3)]$ is bounded by
+$(4/9+8/9+16/3)U=20U/3$.
+The one-site estimate for $Ee$ additionally strengthens the original purity condition.
 
 Taking expectations now yields the quantitative gap
 $$
- (3a^2-1)(a-E x)\ \ge\ (a-2/3)U + E d^2/100+ E z^2/10 .
+ (3a^2-1)(a-E x)\ \ge\ (a-4/9)U + E d^2/100+ E z^2/10 .
 $$
-In particular any improvement over the proposed triple requires $U<0.033966$. Equality in the upper bound forces all effects to be rank-one projectors by the identity for $6U_i$. Next $d=0$ forces all pairs unbiased, by conditioning on two indices. In dimension three such a triple is equivalent to the one below. Indeed dephase the second basis against the first to a Fourier matrix (three unit complex numbers summing to zero form an equilateral triangle). The cyclic phase ratios of any third-basis vector have zero sum by Fourier unbiasedness and product one. They are a permutation of the cube roots of unity. The six vectors thus obtained are exactly the two remaining chirped Fourier bases, with cross overlaps of magnitude $1/\sqrt3$. Either choice has two distinct values of $x$, precluding $z=0$ identically. Compactness gives the strict bound.
+In particular any improvement over the proposed triple requires $U<0.02091$ by $a-4/9>13/20$ and the root brackets. Equality in the upper bound forces all effects to be rank-one projectors by the identity for $6U_i$. Next $d=0$ forces all pairs unbiased, by conditioning on two indices. In dimension three such a triple is equivalent to the one below. Indeed dephase the second basis against the first to a Fourier matrix (three unit complex numbers summing to zero form an equilateral triangle). The cyclic phase ratios of any third-basis vector have zero sum by Fourier unbiasedness and product one. They are a permutation of the cube roots of unity. The six vectors thus obtained are exactly the two remaining chirped Fourier bases, with cross overlaps of magnitude $1/\sqrt3$. Either choice has two distinct values of $x$, precluding $z=0$ identically. Compactness gives the strict bound.
 
 ## 3. Exact second variation
 

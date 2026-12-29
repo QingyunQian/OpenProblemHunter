@@ -1,17 +1,12 @@
-# Research log for PC-15921
+# Revision history
 
-## Public research excerpts
+The superseded [original record](https://github.com/QingyunQian/OpenProblemHunter/blob/eae1707422499724b009cce4b3a3a9451cb9a14e/problems/biophysics/PC-015921-channel-residues/log.md) and the original session material predate the latest review.
 
-I used the [problem statement](https://openrsi.foundation/openrsi-physics/#commons/p/PC-15921) to define the target. The specified-observable option, for collective forced oscillations. The proof handles any population size and separates spatial averaging from temporal loss. Independent Jacobian inversion and nonlinear integration check the reduction.
+Four transfer entries are compared with the collective Jacobian. A heterogeneous 20-state Jacobian and nonlinear small-amplitude integration test the additional assumptions.
 
-The calculation produced the following result. For balanced type blocks near stable rest the full first-order population voltage transfer identifies the instantaneous conductance and summed gate residues at each distinct visible time constant. I give a necessary and sufficient transfer equivalence, an exact one-gate sensitivity and a multi-gate error bound. In the two-type example a 25% slowing of inhibitory potassium gates changes the 60 Hz inhibitory response by 15.26% but the excitatory one by only 0.0127%.
 
-The observable is a complex population voltage, with stable rest and balanced synaptic blocks. The example is a conductance-based model with illustrative synapses, not a fit to a particular animal or a theory of suprathreshold rates.
+## Revision of 29 December 2026
 
-[Recorded execution and inputs](events.jsonl)
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/12124#issuecomment-8175917890) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/eae1707422499724b009cce4b3a3a9451cb9a14e/problems/biophysics/PC-015921-channel-residues). Credited the single-cell impedance, specified all drives, and derived and tested an unequal-cell extension under all-to-all coupling.
 
-## Final check
-
-Ran `python3 -B verify.py` in isolation. [Full output](checks.md) and [execution events](trace/events.jsonl).
-
-The observable is a complex population voltage, with stable rest and balanced synaptic blocks. The example is a conductance-based model with illustrative synapses, not a fit to a particular animal or a theory of suprathreshold rates.
+Revised with OpenAI Codex (GPT-6 with GPT-6.3 Astra, xhigh, for collaborative revisions). The prior session material is historical.

@@ -1,4 +1,4 @@
-# A nested holographic code with bounded disjointness and universal noise-preserving generators
+# Per-generator noise control and a fixed-qubit obstruction in a growing holographic code
 
 Proposed solution to [PC-6854](https://openrsi.foundation/openrsi-physics/commons/p/PC-006854/).
 
@@ -6,8 +6,7 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 ## 1. Result and conventions
 
-The existence question has a positive answer under the tile-and-open-leg
-definition and per-generator convention. One fixed assignment of
+This is a partial result under the tile-and-open-leg definition and per-generator convention. The logical actions vary with radius. Section 10 rules out a uniform universal logical set on any fixed finite collection of old inputs in this family. One fixed assignment of
 stabilizer tensors to the regular hyperbolic $\{5,4\}$ tiling has the
 following properties at **every** complete corona after finite
 initialization.
@@ -668,3 +667,20 @@ noise uniformly in radius would be stronger than the property proved
 here. This distinction is central to Shi's §9 and to interpreting
 the bounded-spread restrictions in
 [Webster, Vasmer, Scruby and Bartlett](https://doi.org/10.1103/PhysRevResearch.4.013092).
+
+
+## 10. Quantitative obstruction for old inputs
+
+Follow a logical input introduced at least two stages earlier. The advancement rule in §4 brings it to index $a_r$ at checkpoint $r$ and hence to $B_{r+1}$. Inspection of §2 gives the minimum pure logical Z and X weights
+$$
+ w_Z=3^{r+1},\qquad w_X=7^{r+1}.
+$$
+Indeed a normalizer Pauli must normalize every inner block and reduce to a normalizer at the outer level. Its X component has at least seven occupied blocks if it has a logical X component, even with a Z component present. A nontrivial logical Z component needs at least three. Substitution of minimum pure representatives realizes the two products. The other slots and fixed spectators are tensor factors and cannot reduce either requirement.
+
+More generally, compress any physical operator on fewer than $7^{r+1}$ wires to the logical space. Expand it in Paulis. Terms outside the normalizer have zero compression. Every surviving term is diagonal on the specified old input. Apply this observation to the conjugate of a minimum Z representative by a code-preserving unitary. If its logical action sends Z to X, its physical spread is at least $(7/3)^{r+1}$, as in [Webster et al., Eq. (9) and Theorem 1](https://doi.org/10.1103/PhysRevResearch.4.013092). Thus the logical Hadamard on this input has no uniformly local-noise-preserving implementation in that sense. For unitary operations confined logically to a fixed finite set of old qubits, bounded spread sends each Z into their diagonal algebra. By dimension the algebra maps onto itself, so every such gate is monomial. Their products lie in a proper closed subgroup.
+
+For the generators here one step expands supports by at most two. For a word of length $L$ with $2^L3^{r+1}<7^{r+1}$ the compressed conjugate of Z has zero off-diagonal block on this input. The target X has off-diagonal block of norm one. Since conjugation by two unitaries at projective operator distance $\epsilon$ changes a norm-one operator by at most $2\epsilon$, this even rules out $\epsilon<1/2$ approximation to the desired Hadamard. In particular
+$$
+ L\ge \lceil (r+1)\log_2(7/3)\rceil .
+$$
+The argument counts ideal unitary calls, with ordinary recovery acting identically on the code. It does not lower-bound measurement-assisted compilation or protocols with extra initialized logical inputs.
