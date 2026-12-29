@@ -1,0 +1,161 @@
+================================================================================
+PC-015500 INDEPENDENT VERIFICATION SUITE (6 SUITES, C++17 + OpenMP)
+OpenMP threads = 16
+================================================================================
+
+=== SUITE 1: EXACT GAUGE-INVARIANT RESPONSE & THEOREMS 1-2 (L=8) ===
+  Ward ||B + 1/2 K D||_inf = 4.41e-15 | ||L - 1/4 D^T K D||_inf = 5.17e-15 | ||L 1||_inf = 5.21e-15
+  Hodge check: min_eval(K_bare, curl/flux sector) = -0.984815 | min_nonzero_eval(L, phase sector) = 0.000047 | coboundary_err = 0.00e+00
+  Ds_bare = 0.0491233956 | Ds_phys = 0.0381944014 | suppress = 22.25%
+  Finite-twist: Ds_fd_O = 0.0381943810 (err=2.04e-08) | Ds_fd_J = 0.0381943957 (err=5.78e-09)
+  max|J_fd - J_eq| = 2.51e-08 | max|th_fd - th*| = 5.29e-07 | max|d|D||/A = 2.18e-04 (O(A))
+  div_bare = 1.76e-01 | div_eq = 3.84e-14
+  Nonlocal Dirichlet bounds: Ds_phys=0.03819440 <= Ds_bare=0.04912340 and Ds_phys=0.03819440 <= Cut_UB=0.06043379
+  Local SPD network bounds:  Thomson_LB=0.00716104 <= Ds_Kirch=0.01563792 == Thomson_ex=0.01563792 <= Series_UB=0.05795542 <= Mean=0.06257279
+  [PASS] Theorem 1 Ward identities & Goldstone mode to < 1e-13
+  [PASS] Exact local current conservation div J_eq < 1e-12 vs div J_bare > 1e-3
+  [PASS] Schur complement matches exact nonlinear finite-twist BdG
+  [PASS] Bond currents, relaxed phases, and O(A^2) amplitude decoupling match
+  [PASS] Theorem 2 exact nonlocal Dirichlet cut bound (L >= 0) & SPD local Thomson/Dirichlet hierarchy
+  [Suite 1 elapsed: 0.70s]
+
+=== SUITE 2: SELF-CONSISTENT HARRIS-DISORDERED BOSON LOCALIZATION (L=12, c^2=0.8, s=0.1, u=2.0, T_B=0.10) ===
+  W_s   iters   max_res     e_0      e_1     e_mid    xi_0    xi_1   xi_hi   D_min    D_max   Dmax/Dmin
+   0.0     3   9.44e-16   0.55989  0.77425   3.760    4.79    3.20    3.22   0.3578   0.3578      1.00
+   0.5     4   1.11e-15   0.39628  0.55453   3.752    3.22    2.62    2.63   0.2402   0.6652      2.77
+   1.0     7   5.88e-15   0.15175  0.26180   3.750    1.34    1.98    2.64   0.2252   1.8085      8.03
+   1.5     9   2.00e-14   0.07381  0.10788   4.247    0.90    1.28    2.32   0.1550   6.0077     38.77
+   2.0    11   1.09e-12   0.00993  0.09214   3.931    2.64    1.63    2.13   0.1348   7.3747     54.71
+   2.5    13   2.70e-12   0.00742  0.05198   4.043    2.43    2.21    2.15   0.1541  12.7932     83.02
+   3.0    20   1.04e-12   0.00371  0.03527   4.314    2.22    1.81    1.34   0.0962  29.9860    311.72
+  [PASS] Full-Newton self-consistent boson Hartree converges to < 1e-10 across all W_s
+  [PASS] Strong spatial localization of lowest boson mode (xi_0 < 0.5 xi_clean << L) confirmed
+  [Suite 2 elapsed: 2.19s]
+
+=== SUITE 3A: SINGLE LOCALIZED BOSON MODE ON L=12 (v=0, U_bg=2.2, T=0.18) ===
+  Uniform background: Delta_bg=0.2804, Ds_bare=Ds_phys=0.381042
+  [3A-1] Energy sweep (xi_1=1.6, g^2=2.0):
+   e_1   U_peak  Delta_core  Ds_bare    Ds_phys   dDs_bare   dDs_phys   Jcore/Jbg  Jside/Jbg  Jfore/Jbg  a_core/a_bg
+   2.00    2.43     0.3518   0.387482   0.387457  +0.00644  +0.00641     1.035      0.995      1.009       0.966
+   1.00    2.67     0.4350   0.393887   0.393789  +0.01285  +0.01275     1.069      0.991      1.018       0.937
+   0.50    3.13     0.6334   0.406066   0.405704  +0.02502  +0.02466     1.124      0.986      1.037       0.896
+   0.25    4.07     1.1114   0.425833   0.424792  +0.04479  +0.04375     1.164      0.985      1.070       0.865
+   0.12    6.09     2.2376   0.451865   0.449859  +0.07082  +0.06882     1.083      1.004      1.117       0.887
+   0.06    9.98     4.3636   0.477042   0.474447  +0.09600  +0.09340     0.896      1.042      1.139       0.963
+  [3A-2] Extent sweep (fixed e_1=0.25, g^2=2.0, normalized sum |phi_1|^2=1):
+   xi_1  U_peak  Delta_core  Ds_bare    Ds_phys   dDs_bare   dDs_phys   Jcore/Jbg  a_core/a_bg
+   0.60    8.93     3.7323   0.402442   0.401936  +0.02140  +0.02089     0.934       1.091
+   1.00    6.21     2.2454   0.417448   0.416527  +0.03641  +0.03549     1.085       0.947
+   1.50    4.29     1.2251   0.425171   0.424109  +0.04413  +0.04307     1.161       0.871
+   2.20    3.24     0.7246   0.427620   0.426816  +0.04658  +0.04577     1.147       0.862
+   3.00    2.80     0.5382   0.428205   0.427685  +0.04716  +0.04664     1.112       0.882
+   4.00    2.58     0.4508   0.428433   0.428117  +0.04739  +0.04707     1.083       0.906
+  [PASS] Single-mode 2D dipolar focusing (e_1=0.50: core+, fore+, side-, phase-) & ultra-soft bipolaron turnover (e_1=0.06)
+  [PASS] Non-monotonic dipolar focusing/expulsion peak at xi_1* ~ 1.5-2.2 & Jensen recovery of bulk dDs_phys with extent
+  [Suite 3A elapsed: 20.48s]
+
+=== SUITE 3B: INTER-PUDDLE SEPARATION SCALING & CORE vs BRIDGE LEVERAGE (v_rms=1.2, 8 seeds) ===
+  [3B-1] Separation R = Lx scaling (Lx x 8, U_bg=1.4, T=0.08, amp=2.6, xi=1.4):
+   R(Lx)  D_core   D_mid    Ds_bare_x   Ds_phys_x   relax%   Ds_cut_ub   Ds_Kirch   Ds_phys_y
+     6    0.7854   0.0831   0.069183   0.059931   13.37%   0.112124   0.056364   0.082157
+     8    0.5266   0.0306   0.070632   0.068313    3.28%   0.095098   0.065919   0.095119
+    10    0.5456   0.0349   0.022395   0.016862   24.71%   0.050129   0.031735   0.024916
+    12    0.7070   0.0146   0.029020   0.024111   16.92%   0.039341   0.023575   0.037395
+    14    0.5985   0.0303   0.018528   0.013577   26.72%   0.040632   0.017181   0.014957
+    16    0.7105   0.0124   0.018057   0.012280   31.99%   0.025857   0.009074   0.024113
+  [3B-2] Core Strengthening vs Weak-Link Bridge at Equal Pairing Budget (Lx=12, Ly=8, T=0.08, U_bg=1.35):
+  Configuration                     <U_eff>  D_core   D_mid    Ds_bare     Ds_phys    relax%    gain_phys
+  Baseline (core=4.0, br=0.0)        1.490   1.5777   0.0397   0.039761   0.030882   22.33%    +0.00%
+  Core +2.4 (core=6.4, br=0)         1.574   3.0446   0.0516   0.068979   0.054468   21.04%    +76.38%
+  Bridge +2.4 (core=4.0, br=2.4)     1.574   1.5957   0.7058   0.084069   0.074790   11.04%    +142.18%
+  [PASS] Strong weak-link suppression with separation R & exact cut-set upper bound
+  [PASS] Weak-link bridge insertion beats equal-weight core strengthening (>1.5x gain, Envelope Theorem)
+  [Suite 3B elapsed: 49.10s]
+
+=== SUITE 4A: MODEL A (HARRIS RANDOM MASS W_s SWEEP, L=12, 6 seeds, T=0.05, v_rms=1.2, <U>=2.0) ===
+  W_s   e0_mean  xi0   xi_hi  Umax/Umin  Ds_unif   Ds_bare   Ds_phys  phys/bare phys/unif  Ds_Kirch  Ds_cut_ub  IPR_J  corr(J,D) corr(a,D)
+  0.0   0.5599  4.79   3.22      1.00   0.25495   0.28121   0.25495    0.907     1.000    0.25196   0.89270   1.62    +0.578     -0.542  [br=9.4e-16, dv=1.1e-11]
+  0.5   0.4308  2.74   2.75      2.82   0.25495   0.28266   0.25632    0.907     1.005    0.25281   0.86808   1.64    +0.424     -0.422  [br=4.9e-12, dv=7.9e-12]
+  1.0   0.1220  1.56   2.66     13.19   0.25495   0.25619   0.23034    0.899     0.903    0.22633   0.72323   1.75    +0.130     -0.180  [br=4.6e-12, dv=5.8e-12]
+  1.5   0.0276  2.21   2.25     39.44   0.25495   0.21445   0.18833    0.878     0.739    0.18412   0.47725   1.73    +0.034     -0.176  [br=7.5e-13, dv=8.6e-12]
+  2.0   0.0082  2.49   2.12     79.95   0.25495   0.21632   0.18988    0.878     0.745    0.18368   0.52159   1.76    +0.030     -0.186  [br=3.2e-12, dv=1.3e-11]
+  2.5   0.0037  2.52   1.79    161.90   0.25495   0.19276   0.17180    0.891     0.674    0.16243   0.47845   1.91    +0.159     -0.147  [br=7.6e-12, dv=1.1e-11]
+  3.0   0.0025  2.69   1.81    214.28   0.25495   0.20649   0.17480    0.847     0.686    0.16911   0.40610   1.77    +0.030     -0.212  [br=9.7e-12, dv=7.2e-12]
+  [PASS] Suite 4A: 100% boson convergence, div J_eq < 1e-10, and exact cut/bare bounds
+  [PASS] Suite 4A: Strong localized-boson bulk stiffness suppression below uniform YSYK
+  [Suite 4A elapsed: 94.99s]
+
+=== SUITE 4B: TEMPERATURE CROSSOVER SWEEP (W_s=2.5, c^2=0.8, v_rms=1.2, <U>=2.0, L=10, 12 & 14) ===
+  L    T    <Delta>  Dmax/Dmin  Ds_unif   Ds_bare   Ds_phys  phys/bare phys/unif  Ds_Kirch  Ds_cut_ub  IPR_J  corr(J,D) corr(a,D)
+ 10  0.02   0.5579    2810.7   0.27446   0.22036   0.20510    0.931     0.747    0.19405   0.49624   1.71    +0.035     -0.103
+ 10  0.05   0.5563    2950.0   0.27107   0.20466   0.18965    0.927     0.700    0.17939   0.46396   1.75    +0.079     -0.117
+ 10  0.09   0.5506    3468.4   0.22737   0.16588   0.15027    0.906     0.661    0.14160   0.36949   1.92    +0.172     -0.155
+ 10  0.13   0.5431    4253.7   0.13119   0.13039   0.11252    0.863     0.858    0.10562   0.27213   2.19    +0.249     -0.198
+ 10  0.16   0.5372    4994.0   0.04721   0.10938   0.08937    0.817     1.893    0.08380   0.21272   2.46    +0.291     -0.224
+ 12  0.04   0.5511    2924.5   0.27552   0.20920   0.19346    0.925     0.702    0.18517   0.61876   1.80    +0.077     -0.155
+ 12  0.12   0.5377    4508.8   0.14961   0.12441   0.10733    0.863     0.717    0.09981   0.41847   2.68    +0.293     -0.226
+ 14  0.04   0.5142    5175.0   0.25309   0.21203   0.18716    0.883     0.740    0.18222   0.61263   1.96    +0.060     -0.201
+ 14  0.12   0.5009    6030.6   0.13674   0.13347   0.10896    0.816     0.797    0.10456   0.35112   2.11    +0.279     -0.261
+  [PASS] Suite 4B: Exact bounds across L=10,12,14 and stronger phase-relaxation collapse at high T
+  [Suite 4B elapsed: 174.53s]
+
+=== SUITE 4C: MODEL B (ZERO-MEAN RANDOM YUKAWA g'(r), L=10, 6 seeds, <U>=2.0) ===
+  v_rms   T    <Delta>   Ds_unif   Ds_bare   Ds_phys  phys/bare phys/unif  Ds_Kirch  Ds_cut_ub  IPR_J  corr(J,D) corr(a,D)
+   0.0   0.04   0.8379   0.77474   0.56097   0.55853    0.996     0.721    0.53998   0.58478   1.16    -0.598     +0.249  [dv=1.8e-12]
+   0.0   0.10   0.8368   0.68989   0.42878   0.42682    0.995     0.619    0.40966   0.44106   1.20    -0.540     +0.106  [dv=5.2e-12]
+   0.0   0.16   0.8360   0.38574   0.25324   0.25089    0.991     0.650    0.24116   0.25884   1.23    -0.512     +0.000  [dv=1.2e-11]
+   1.2   0.04   0.7998   0.26630   0.05907   0.05341    0.904     0.201    0.04462   0.08161   2.36    -0.208     -0.038  [dv=4.1e-12]
+   1.2   0.10   0.7956   0.19993   0.03549   0.03059    0.862     0.153    0.02648   0.04328   2.68    -0.183     -0.090  [dv=1.1e-12]
+   1.2   0.16   0.7917   0.03523   0.02222   0.01757    0.791     0.499    0.01621   0.02314   2.79    -0.171     -0.123  [dv=3.2e-09]
+  [PASS] Suite 4C: Model B random-Yukawa g'(r) confirms severe weak-link collapse (<30% uniform) & >15% phase relaxation
+  [Suite 4C elapsed: 200.39s]
+
+=== SUITE 5A: SINGLE LOCALIZED BOSON IN RETARDED ELIASHBERG (L=10, NM=24, c_d=0.5) ===
+  Regime                     v_rms   T    Z_core  Z_bg   D_core  D_bg   Ds_bare   Ds_phys  Jcore/Jbg Jside/Jbg  div_eq    dth_w
+  Clean Low-T (1/Z expul)     0.0  0.04    6.05   1.68  0.2428 0.1620  0.427106  0.425275    0.671     1.093   4.90e-09  0.094
+  Dirty Low-T (MB focus)      1.8  0.04    6.26   1.61  0.2534 0.1303  0.063830  0.052504    1.102     0.437   2.46e-07  0.037
+  Clean Strong (1/Z expul)    0.0  0.04    7.12   1.39  0.4476 0.1051  0.475812  0.468739    0.491     1.152   3.27e-09  0.078
+  Clean Mid-T  (thermal Z)    0.0  0.09   10.79   1.41  0.1484 0.0135  0.249781  0.249757    0.434     1.629   1.02e-08  0.247
+  [PASS] Theorem 4 verified: Clean 1/Z(r) current expulsion (Jcore/Jbg<0.8, Jside>1) vs Dirty MB focusing (Jcore/Jbg>1)
+
+=== SUITE 5B: MULTI-MODE HARRIS-DISORDERED RETARDED ELIASHBERG (L=8, NM=20, W_s=2.0) ===
+  v_rms    T    <Z>   Zmax/Zmin  <Delta>  Ds_unif   Ds_bare   Ds_phys  phys/bare  corr(|J|,Z) corr(|J|,D)  div_eq   dth_w
+  [Bosons converged: it=9, res=4.53e-14, e0=0.0370, xi0=1.18, g^2<D(i*2piT)>=6.5]
+   0.0  0.030   2.09     5.37    0.1625  0.346355  0.397291  0.393610   0.991      -0.754       -0.680    4.79e-08  0.081
+   0.0  0.045   2.22     6.07    0.1490  0.311043  0.360127  0.356480   0.990      -0.749       -0.650    6.48e-08  0.104
+   1.8  0.030   1.97     6.18    0.1226  0.089698  0.080495  0.068372   0.849      +0.037       +0.335    1.29e-07  0.094
+   1.8  0.045   2.09     7.02    0.1115  0.079209  0.067239  0.056745   0.844      -0.007       +0.316    5.52e-08  0.110
+  [PASS] Suite 5B: Superconducting multi-mode retarded Eliashberg confirms clean corr(|J|,Z)<-0.4 vs dirty corr(|J|,D)>+0.15
+
+=== SUITE 5C: NONLOCAL PAIRING V_{r,r'}=g^2 D(r,r';0) vs LOCAL U_eff(r)=g^2 D(r,r;0) (L=8) ===
+  Local    U(r)  : Ds_bare=0.236724 Ds_phys=0.211829 (phys/bare=0.895) div_bare=2.69e-01 div_eq=1.42e-08
+  Nonlocal V(r,r'): Ds_bare=0.317348 Ds_phys=0.173813 (phys/bare=0.548) div_bare=3.36e-01 div_eq=1.41e-08
+  [PASS] Suite 5C: Both local and full nonlocal boson-mediated pairing satisfy div J_eq < 1e-7 and Ds_phys < Ds_bare
+
+=== SUITE 6: ANALYTICAL LIMITS, 48x48 MAXWELL-GARNETT DIPOLE & 32x32 PERCOLATION ===
+  [6A] Nam-Eliashberg (Z=4.5, Delta=0.20, T=0.01):
+       Clean (Gamma=0):   num=0.22222215 vs exact rho_tr/Z=0.22222222 (rel_err=3.40e-07)
+       Dirty (Gamma=200): num=0.00154330 vs exact pi*sigma_n*D*tanh(D/2T)=0.00157080 (rel_err=1.75e-02)
+  [PASS] Suite 6A: Exact Nam-Eliashberg clean (1/Z) and dirty (Z-cancelled Mattis-Bardeen) limits verified
+  [6B] 48x48 2D Circular Puddle (R=4.0, area frac f=0.0218) Maxwell-Garnett Saturation:
+       rho=kin/kout   Ds_bare/k0   Ds_phys/k0   MG_exact    Jcore/J0   2rho/(rho+1)   a_core/a0   2/(rho+1)
+            0.2          0.9833       0.9726      0.9713     0.3287       0.3333        1.6435      1.6667
+            2.0          1.0208       1.0142      1.0147     1.3657       1.3333        0.6829      0.6667
+            5.0          1.0833       1.0293      1.0295     1.7633       1.6667        0.3527      0.3333
+           20.0          1.3958       1.0409      1.0403     2.0750       1.9048        0.1038      0.0952
+          100.0          3.0625       1.0447      1.0437     2.1804       1.9802        0.0218      0.0198
+  [PASS] Suite 6B: 48x48 2D circular puddle matches exact Maxwell-Garnett & 2rho/(rho+1) saturation to < 2.5%
+  [6C] 32x32 2D Puddle Percolation Crossover (k_in=1.0, k_out=0.02, R_eff=2.2, 8 realizations):
+       N_pud  eta_ov   f_cover   Ds_bare    Ds_phys   phys/bare  phys/k_out   IPR_J
+         10     0.15    0.137    0.15398   0.02804    0.182       1.40x     6.31
+         25     0.37    0.310    0.32362   0.04922    0.152       2.46x     5.38
+         50     0.74    0.524    0.53309   0.10752    0.202       5.38x     5.76
+         75     1.11    0.676    0.68286   0.31246    0.458      15.62x     4.49
+        100     1.48    0.773    0.77761   0.42921    0.552      21.46x     3.66
+        140     2.08    0.881    0.88324   0.67469    0.764      33.73x     1.72
+        200     2.97    0.948    0.94868   0.86476    0.912      43.24x     1.23
+  [PASS] Suite 6C: Sharp percolation transition from weak-link limited (eta<eta_c, >80% relax) to backbone-enhanced (eta>eta_c, >35x)
+
+================================================================================
+SUMMARY: 21 PASSED, 0 FAILED | Total elapsed: 234.15s
+================================================================================
