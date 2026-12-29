@@ -1,0 +1,8 @@
+g(0), g-prime(0) 4*v -8*v
+finite photon part -1/3 total -11/18
+radial combination 6p+s for potential r^-n: 3*n*(n - 2)
+Q/M   minus pole    minus pole and log
+1e-02   -6.76642105    -0.62619414
+1e-03   -9.82298870    -0.61264833
+1e-04   -12.89171909    -0.61126526
+1e-05   -15.96169382    -0.61112653

@@ -1,0 +1,13 @@
+shape 0.25 rough 0.00 contact BB/BS/SS [0.81602 0.10521 0.07877] yield BBjoined no-turn slow-reg [0.488522 0.981988 0.870607 0.986828]
+shape 0.25 rough 0.25 contact BB/BS/SS [0.68384 0.19923 0.11694] yield BBjoined no-turn slow-reg [0.298532 0.843359 0.820424 0.839753]
+shape 0.25 rough 0.50 contact BB/BS/SS [0.57027 0.27732 0.1524 ] yield BBjoined no-turn slow-reg [0.135625 0.365739 0.577244 0.430518]
+shape 1.00 rough 0.00 contact BB/BS/SS [0.30586 0.22952 0.46462] yield BBjoined no-turn slow-reg [0.399022 0.793002 0.296034 0.830071]
+shape 1.00 rough 0.25 contact BB/BS/SS [0.19869 0.2585  0.5428 ] yield BBjoined no-turn slow-reg [0.273826 0.252188 0.222118 0.249517]
+shape 1.00 rough 0.50 contact BB/BS/SS [0.13908 0.26625 0.59467] yield BBjoined no-turn slow-reg [0.241607 0.034644 0.078629 0.044228]
+shape 4.00 rough 0.00 contact BB/BS/SS [0.02719 0.11773 0.85508] yield BBjoined no-turn slow-reg [0.321936 0.138816 0.02561  0.198211]
+shape 4.00 rough 0.25 contact BB/BS/SS [0.01812 0.10639 0.87549] yield BBjoined no-turn slow-reg [0.306694 0.020288 0.017533 0.019444]
+shape 4.00 rough 0.50 contact BB/BS/SS [0.01322 0.09755 0.88923] yield BBjoined no-turn slow-reg [0.303696 0.00245  0.005305 0.002837]
+limiting anisotropy control: same facets with stronger basal well
+0.25 [0.9956451 0.        0.0043549]
+1 [0.95965811 0.         0.04034189]
+4 [0.69768241 0.         0.30231759]
