@@ -1,0 +1,129 @@
+PC-009565 INDEPENDENT VERIFICATION SUITE
+mpmath precision: 50 decimal digits
+
+==============================================================================
+SUITE 1: Borchers-Wiesbrock Modular Rigidity & Fractional-Shift Obstruction
+==============================================================================
+[1A-1] Exact HSMI (alpha=1, kappa=2*pi): max | ||B_(a,i/2)chi||^2 - 1 | = 2.94004e-50
+[1A-2] Submaximal 0 < alpha < 1: ||B_(a,i/2)chi||^2 at y=1/2 (must be 1 if unitary):
+       alpha=0.20: a=2 -> 0.079108203, a=20 -> 1.4816653e-11 <= 6.1535302e-11 (UNITARITY VIOLATED)
+       alpha=0.50: a=2 -> 0.0085403182, a=20 -> 2.1772814e-19 <= 4.2483543e-18 (UNITARITY VIOLATED)
+       alpha=0.75: a=2 -> 0.025507402, a=20 -> 2.4812258e-14 <= 5.2035181e-13 (UNITARITY VIOLATED)
+       alpha=0.90: a=2 -> 0.17726974, a=20 -> 3.8830477e-7 <= 4.2837585e-6 (UNITARITY VIOLATED)
+       alpha=0.99: a=2 -> 0.82942086, a=20 -> 0.16308368 <= 0.28466838 (UNITARITY VIOLATED)
+[1A-3] Supermaximal alpha > 1: ||B_(a,iy)chi||^2 inside strip (must be <= 1):
+       alpha=1.05 at y=0.4881: a=2 -> 1.625104 >= 1.3686658 > 1 (CONTRACTIVITY VIOLATED)
+       alpha=1.25 at y=0.45: a=2 -> 15.448569 >= 4.6215666 > 1 (CONTRACTIVITY VIOLATED)
+       alpha=1.50 at y=0.41667: a=2 -> 518.23028 >= 16.918829 > 1 (CONTRACTIVITY VIOLATED)
+       alpha=2.00 at y=0.375: a=2 -> 574692.09 >= 54.59815 > 1 (CONTRACTIVITY VIOLATED)
+[1B] Real-space horizon leakage L(alpha) = ||f_c|_{v<0}||^2 / ||f||^2 and left-right overlap:
+     alpha=1.00: unitary leak=3.467e-25 (near=2.386e-25), |<g,f_c>|=5.152e-18 | hol ||f_hol||^2=1.000000, hol_near_leak=2.398e-25
+     alpha=0.90: unitary leak=7.956e-05 (near=7.782e-05), |<g,f_c>|=4.130e-03 | hol ||f_hol||^2=0.701734, hol_near_leak=1.260e-10
+     alpha=0.75: unitary leak=6.473e-04 (near=6.263e-04), |<g,f_c>|=1.182e-02 | hol ||f_hol||^2=0.592895, hol_near_leak=4.564e-09
+     alpha=0.50: unitary leak=4.335e-03 (near=4.081e-03), |<g,f_c>|=3.037e-02 | hol ||f_hol||^2=0.546836, hol_near_leak=2.906e-07
+     alpha=0.25: unitary leak=1.849e-02 (near=1.676e-02), |<g,f_c>|=6.151e-02 | hol ||f_hol||^2=0.568739, hol_near_leak=8.387e-06
+SUITE 1 PASSED.
+
+==============================================================================
+SUITE 2: Exact Large-q SYK Spectral Weight & Absence of HSMI (0 < v < 1)
+==============================================================================
+[2A] v=0.2, Delta=0.5, beta*J=0.660653, w=1.3: G+(w)=4.804289328e-6, rel_err(shift)=1.035e-46, rel_err(direct)=4.166e-47, KMS_err=0.0
+[2A] v=0.5, Delta=0.25, beta*J=2.22144, w=2.1: G+(w)=0.005616498356, rel_err(shift)=1.156e-48, rel_err(direct)=3.924e-48, KMS_err=0.0
+[2A] v=0.5, Delta=1.0, beta*J=2.22144, w=-1.7: G+(w)=9.405878671e-6, rel_err(shift)=6.504e-50, rel_err(direct)=2.489e-47, KMS_err=0.0
+[2A] v=0.8, Delta=0.75, beta*J=8.13313, w=3.0: G+(w)=0.7894210937, rel_err(shift)=3.216e-50, rel_err(direct)=3.386e-51, KMS_err=0.0
+[2A] v=0.95, Delta=0.5, beta*J=38.0391, w=1.5: G+(w)=0.8098308061, rel_err(shift)=1.65e-51, rel_err(direct)=1.65e-51, KMS_err=1.631e-55
+[2B] UV decay rate -d/dw log G_+(w) vs exact tau_fake = beta*(1-v)/(2v) (Delta=0.5):
+     v=0.2: tau_fake=12.566371, measured(+)=12.566371, measured(-)=18.849556 (expected beta+tau_fake=18.849556)
+     v=0.5: tau_fake=3.1415927, measured(+)=3.1415927, measured(-)=9.424778 (expected beta+tau_fake=9.424778)
+     v=0.8: tau_fake=0.78539816, measured(+)=0.78539816, measured(-)=7.0685835 (expected beta+tau_fake=7.0685835)
+     v=0.95: tau_fake=0.16534698, measured(+)=0.16534698, measured(-)=6.4485323 (expected beta+tau_fake=6.4485323)
+     v=1.0: tau_fake=0.0, measured(+)=8.2053877e-50, measured(-)=6.2831853 (expected beta+tau_fake=6.2831853)
+[2C] Direct H_1 = L^2(R, G_+(w) dw/2pi) distance d(h_{t<0}, K_{(0,inf)}) for v<1 vs v=1:
+     Basis size M  : [2, 4, 8, 12, 16]
+     v = 0.20 dist : ['0.01389', '0.001115', '4.245e-5', '4.587e-6', '8.345e-7']  (decays -> 0: K_(0,inf) = K_R, NO HSMI!)
+     v = 0.50 dist : ['0.1473', '0.0618', '0.02197', '0.01126', '0.00685']  (decays -> 0: K_(0,inf) = K_R, NO HSMI!)
+     v = 1.00 dist : ['1.0', '1.0', '1.0', '1.0', '1.0']  (EXACT 1.0 floor: K_(0,inf) != K_R, HSMI EXISTS!)
+SUITE 2 PASSED.
+
+==============================================================================
+SUITE 3: Large-q SYK Retarded Ladder Kernel K_R & Fake-Disk sl_2 Scramblon
+==============================================================================
+[3A-1] Exact Fredholm eigenvalue k_max(alpha) vs analytical 2 / (alpha*(alpha+1)):
+       alpha=0.50: k_num=2.6665245549, k_exact=2.6666666667, |err|=1.42e-04, max|dg|=7.47e-05
+       alpha=0.75: k_num=1.5236904558, k_exact=1.5238095238, |err|=1.19e-04, max|dg|=1.14e-04
+       alpha=1.00: k_num=0.9998977450, k_exact=1.0000000000, |err|=1.02e-04, max|dg|=1.57e-04
+       alpha=1.50: k_num=0.5332538681, k_exact=0.5333333333, |err|=7.95e-05, max|dg|=2.53e-04
+       alpha=2.00: k_num=0.3332685307, k_exact=0.3333333333, |err|=6.48e-05, max|dg|=3.64e-04
+[3A-2] Bisection solve of K_R(lambda_L) = 1 across v in (0, 1) (beta = 2*pi):
+       v=0.10 (beta*J=  0.318): lambda_L(num)=0.0999932, exact 2*pi*v/beta=0.1000000
+       v=0.30 (beta*J=  1.058): lambda_L(num)=0.2999795, exact 2*pi*v/beta=0.3000000
+       v=0.50 (beta*J=  2.221): lambda_L(num)=0.4999659, exact 2*pi*v/beta=0.5000000
+       v=0.75 (beta*J=  6.157): lambda_L(num)=0.7499489, exact 2*pi*v/beta=0.7500000
+       v=0.90 (beta*J= 18.074): lambda_L(num)=0.8999386, exact 2*pi*v/beta=0.9000000
+       v=0.99 (beta*J=198.008): lambda_L(num)=0.9899325, exact 2*pi*v/beta=0.9900000
+[3A-3] Poschl-Teller 4th-order FD spectrum: E_0 = -1.000000041955 (exact -1.0), E_1 = +1.090722e-02 > 0 (unique bound state)
+[3B] Lin-Stanford fake-disk scramblon overlap & exact inelasticity phase:
+     v=0.2: a*=0.618034, |<V_L|e^(-ia*P^-)|V_R>| - 1 = 0.0, phase_err=0.0, cot(pi*v/2)=3.07768
+     v=0.5: a*=1.41421, |<V_L|e^(-ia*P^-)|V_R>| - 1 = 0.0, phase_err=1.89e-51, cot(pi*v/2)=1.0
+     v=0.8: a*=1.90211, |<V_L|e^(-ia*P^-)|V_R>| - 1 = 2.673e-51, phase_err=2.139e-51, cot(pi*v/2)=0.32492
+     v=0.95: a*=1.99383, |<V_L|e^(-ia*P^-)|V_R>| - 1 = 2.673e-51, phase_err=9.729e-51, cot(pi*v/2)=0.0787017
+SUITE 3 PASSED.
+
+==============================================================================
+SUITE 4: Shenker-Stanford Stringy Regge / Pomeron Integral (d=4)
+==============================================================================
+[4A] Exact d=4 Pomeron erfc formula vs numerical Fourier quadrature (j0 = 1.9100):
+     b=0.0: exact=6.68782904e-04+1.47148002e-04j, rel_err=7.92e-16
+     b=0.5: exact=6.36719262e-04+1.38286306e-04j, rel_err=6.35e-16
+     b=2.0: exact=3.07605670e-04+5.44357816e-05j, rel_err=8.68e-17
+     b=6.0: exact=1.60150724e-06+1.82122261e-08j, rel_err=6.09e-15
+[4B] Effective Lyapunov exponent d/d(log s) log|delta(s, b)| in Pole vs Saddle regimes:
+     Saddle (b=0): raw_exp=0.903175, diffusion-corrected=0.910323 (exact j0-1=0.910000)
+     Saddle phase Im(delta)/Re(delta) = 0.152790 vs tan(pi*Delta_j/2) = 0.142321 (diff 1.05e-02, O(1/log s) finite-log correction)
+     Pole (b=100 >> mu*rho^2): eff_exp=1.0000000000 (exact Einstein = 1.0), rel_diff vs Einstein shock = 5.07e-69
+SUITE 4 PASSED.
+
+==============================================================================
+SUITE 5: Levy-Stable Subordination Identity & Regge-Twisted Product OTOCs
+==============================================================================
+[5A] 50-digit mpmath check for alpha=1/2 (j0=3/2): int p_{1/2}(xi) e^{i k s xi} dxi = exp(-(-i k s)^{1/2}):
+     ks=0.1 : rhs=0.77972191  0.17731629j, |err|=1.378e-51
+     ks=1.0 : rhs=0.37485281  0.32031564j, |err|=6.682e-52
+     ks=5.0 : rhs=-0.0021278355  0.20572966j, |err|=6.689e-52
+     ks=25.0: rhs=-0.026910925-0.011186054j, |err|=5.906e-53
+[5B] General alpha = j0 - 1 via Zolotarev density p_alpha(xi) > 0 (normalization + Fourier/Laplace):
+     alpha=0.35 (j0=1.35): norm=1.0000000000, Laplace_err=3.01e-13, complex_err=1.06e-12
+     alpha=0.50 (j0=1.50): norm=1.0000000000, Laplace_err=1.69e-13, complex_err=1.00e-13
+     alpha=0.70 (j0=1.70): norm=1.0000000077, Laplace_err=2.61e-15, complex_err=3.67e-15
+     alpha=0.85 (j0=1.85): norm=1.0000000000, Laplace_err=1.19e-12, complex_err=1.28e-12
+[5C] Full 4-point OTOC: exact Regge eikonal vs Levy mixture of Einstein HSMI OTOCs:
+     Symmetric OTOC F(g=0.01): direct=0.975911000352, Levy_mix=0.975911000352, |err|=7.55e-15
+     Perturbative 1 - g*<P_A^a><P_B^a> = 0.975555095175 (O(g^2) diff = 3.56e-04)
+     Real-time OTOC D(g=0.01): direct=0.9827177256+0.0169280818j, |D_direct-D_levy|=7.33e-15
+     Extracted early-time Lyapunov = 0.49999712 (exact 0.50000000); limits: F(t->-inf)=0.9999999998, F(t->+inf)=1.285e-18
+SUITE 5 PASSED.
+
+==============================================================================
+SUITE 6: Rindler CFT Pole-Skipping & Higher-Spin Regge Trajectory vs HSMI
+==============================================================================
+[6A] Protected T_{mu nu} (J=2, Delta=4) vs unprotected higher-spin Regge trajectory in d=4 Rindler CFT:
+     lambda=    100: T_munu p.s.=(1.0, 2.0) (FIXED!), Delta(J=4)=  8.63, j0=1.800000, lambda_L=0.800000 < 1
+     lambda=    400: T_munu p.s.=(1.0, 2.0) (FIXED!), Delta(J=4)= 11.17, j0=1.900000, lambda_L=0.900000 < 1
+     lambda=   1600: T_munu p.s.=(1.0, 2.0) (FIXED!), Delta(J=4)= 14.81, j0=1.950000, lambda_L=0.950000 < 1
+     lambda=1000000: T_munu p.s.=(1.0, 2.0) (FIXED!), Delta(J=4)= 65.28, j0=1.998000, lambda_L=0.998000 < 1
+[6B] Large-q SYK chain (lam0=0.7, eta=0.8): Family-1 physical Matsubara envelope verified, j_lead(0)-1 = 0.7.
+SUITE 6 PASSED.
+
+==============================================================================
+SUITE 7: Exact Symbolic Verification of All Core Identities (SymPy)
+==============================================================================
+[7A] Large-q SYK Liouville ODE g''(tau) - 2*J^2*exp(g(tau)) = 0, g(0)=g(beta)=0: EXACT 0
+[7B] Poschl-Teller identity (-d^2/dx^2 + a^2) sech^a(x) = a(a+1) sech^2(x) sech^a(x): EXACT 0
+[7C] Lin-Stanford fake-circle & chord-basis sl_2 algebras ([B,P]=iE, [E,P]=iB, [B,E]=iP, [B,P^-]=-iP^-): EXACT 0
+[7D] Borchers-Wiesbrock fractional commutator [K, P^alpha] = -i*2*pi*alpha*P^alpha: EXACT 0
+[7E] Shenker-Stanford Regge phase == Levy subordination exponent -(-i)^alpha: EXACT 0
+SUITE 7 PASSED.
+
+==============================================================================
+ALL 7 VERIFICATION SUITES PASSED (elapsed: 60.37 s)
+==============================================================================
