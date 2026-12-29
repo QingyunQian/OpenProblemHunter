@@ -1,0 +1,11 @@
+# PC-12233 · Partial AI-assisted research record
+
+This is a retrospective record of public mathematical work and observed checks, with UTC checkpoint times. It omits internal reasoning, private paths, unrelated tasks and credentials. It is not a raw session transcript.
+
+* 2026-12-29 20:43 UTC. Read the problem and the motivating study. Identified the connected modulus covariance and the minimum of the signed logarithmic derivative as separate observables.
+* 2026-12-29 21:19–21:30 UTC. Checked the cited review and the simulation paper, especially Figs. 10–12. Implemented the amplitude projection, the explicit low-advecting-mode convolution and an angular-mean control.
+* 2026-12-29 21:32–21:34 UTC. The first single-thread remote simulation completed. The pressure-gradient projection and amplitude residuals were below 1e-15. A separate fit and derivative check found small common-mode contributions to the slower covariance, disfavoring a purely shell-wide modulation.
+* 2026-12-29 21:37–21:43 UTC. Varied viscosity, time step and starting field in a second calculation. The transfer sign reversal persisted, but the lowest shell reached negative connected covariance.
+* 2026-12-29 21:44 UTC. Repeated both tabulation checks with a weak-signal exclusion for log fits and a first-peak search restricted to scaled lags below 3, avoiding spurious maxima near a zero. Both summaries passed.
+
+The problem and the prior work used here are linked in [README.md](README.md). The verifier and its [captured output](check.txt) are included for independent review.

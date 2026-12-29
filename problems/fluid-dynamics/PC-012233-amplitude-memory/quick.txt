@@ -1,0 +1,61 @@
+shell, modes, rms rate/k, large-advection curvature share 4 105 0.8035 0.9557
+shell-mean variance fraction; block rms means 0.03639 [0.16302442 0.16212757 0.19360108 0.23498065]
+peak lag, k*lag, rate/k, low p, residual, common fraction, max FD difference
+0.42 1.68 0.63186 0.60029 0.03157 0.05336 0.00796
+first transfer zero k*t, negative minimum and low-p value, late signed integral normalized by lost H*r
+1.12 -0.20507 -0.20042 0.97342
+0 1 mean H/k, sd, low p, residual, exp. fit rate/k, max |log error|, common fraction 0.30267 0.14639 0.28916 0.01351 0.30863 0.03262 0.03872
+2.5 4 mean H/k, sd, low p, residual, exp. fit rate/k, max |log error|, common fraction 0.40633 0.06294 0.35434 0.05198 0.40872 0.02301 0.05909
+4 6 mean H/k, sd, low p, residual, exp. fit rate/k, max |log error|, common fraction 0.26456 0.02133 0.18694 0.07761 0.26833 0.013 0.00383
+6 8 mean H/k, sd, low p, residual, exp. fit rate/k, max |log error|, common fraction 0.28254 0.0229 0.2148 0.06774 0.28604 0.01283 -0.1407
+shell, modes, rms rate/k, large-advection curvature share 5 175 0.7846 0.9427
+shell-mean variance fraction; block rms means 0.03047 [0.1533076  0.15798047 0.17749323 0.20469196]
+peak lag, k*lag, rate/k, low p, residual, common fraction, max FD difference
+0.3 1.5 0.55905 0.52055 0.0385 0.04429 0.0023
+first transfer zero k*t, negative minimum and low-p value, late signed integral normalized by lost H*r
+1.1 -0.1995 -0.19326 0.93405
+0 1 mean H/k, sd, low p, residual, exp. fit rate/k, max |log error|, common fraction 0.27743 0.12985 0.26103 0.0164 0.28213 0.02454 0.03253
+2.5 4 mean H/k, sd, low p, residual, exp. fit rate/k, max |log error|, common fraction 0.32715 0.04872 0.27797 0.04919 0.32308 0.01842 0.06381
+4 6 mean H/k, sd, low p, residual, exp. fit rate/k, max |log error|, common fraction 0.21757 0.02374 0.18231 0.03527 0.21778 0.01296 0.05135
+6 8 mean H/k, sd, low p, residual, exp. fit rate/k, max |log error|, common fraction 0.19002 0.00571 0.18398 0.00604 0.18807 0.0035 0.00069
+shell, modes, rms rate/k, large-advection curvature share 6 225 0.7481 0.9216
+shell-mean variance fraction; block rms means 0.0332 [0.16017008 0.16343543 0.20408494 0.19694443]
+peak lag, k*lag, rate/k, low p, residual, common fraction, max FD difference
+0.24 1.44 0.48397 0.43893 0.04504 0.04588 0.00213
+first transfer zero k*t, negative minimum and low-p value, late signed integral normalized by lost H*r
+1.08 -0.18785 -0.1786 0.90093
+0 1 mean H/k, sd, low p, residual, exp. fit rate/k, max |log error|, common fraction 0.26594 0.11947 0.24421 0.02173 0.27147 0.02308 0.03562
+2.5 4 mean H/k, sd, low p, residual, exp. fit rate/k, max |log error|, common fraction 0.24008 0.03582 0.19557 0.04451 0.23223 0.01446 0.06121
+4 6 mean H/k, sd, low p, residual, exp. fit rate/k, max |log error|, common fraction 0.19512 0.01357 0.1695 0.02561 0.19681 0.00681 0.05619
+6 8 mean H/k, sd, low p, residual, exp. fit rate/k, max |log error|, common fraction 0.16882 0.00648 0.15958 0.00924 0.16947 0.00363 0.02963
+shell, modes, rms rate/k, large-advection curvature share 7 301 0.701 0.9108
+shell-mean variance fraction; block rms means 0.03386 [0.17410063 0.1816687  0.19636061 0.18316206]
+peak lag, k*lag, rate/k, low p, residual, common fraction, max FD difference
+0.2 1.4 0.42864 0.38445 0.04418 0.04542 0.0021
+first transfer zero k*t, negative minimum and low-p value, late signed integral normalized by lost H*r
+1.12 -0.1609 -0.15226 0.9161
+0 1 mean H/k, sd, low p, residual, exp. fit rate/k, max |log error|, common fraction 0.24094 0.10533 0.21857 0.02237 0.24638 0.0194 0.03632
+2.5 4 mean H/k, sd, low p, residual, exp. fit rate/k, max |log error|, common fraction 0.21894 0.0384 0.16952 0.04942 0.2137 0.01413 0.06328
+4 6 mean H/k, sd, low p, residual, exp. fit rate/k, max |log error|, common fraction 0.16152 0.00646 0.11458 0.04694 0.16081 0.00282 0.06186
+6 8 mean H/k, sd, low p, residual, exp. fit rate/k, max |log error|, common fraction 0.15624 0.00853 0.13379 0.02245 0.15466 0.00426 0.0474
+shell, modes, rms rate/k, large-advection curvature share 8 381 0.6651 0.9029
+shell-mean variance fraction; block rms means 0.0347 [0.18587937 0.17200835 0.20139987 0.18468728]
+peak lag, k*lag, rate/k, low p, residual, common fraction, max FD difference
+0.18 1.44 0.38726 0.34307 0.04419 0.04639 0.00211
+first transfer zero k*t, negative minimum and low-p value, late signed integral normalized by lost H*r
+1.28 -0.14446 -0.13621 0.92178
+0 1 mean H/k, sd, low p, residual, exp. fit rate/k, max |log error|, common fraction 0.21765 0.09272 0.19562 0.02203 0.22263 0.01516 0.03705
+2.5 4 mean H/k, sd, low p, residual, exp. fit rate/k, max |log error|, common fraction 0.20129 0.03135 0.15338 0.04791 0.19709 0.00994 0.06431
+4 6 mean H/k, sd, low p, residual, exp. fit rate/k, max |log error|, common fraction 0.1579 0.00406 0.10758 0.05032 0.15787 0.00204 0.06742
+6 8 mean H/k, sd, low p, residual, exp. fit rate/k, max |log error|, common fraction 0.13304 0.00779 0.09008 0.04296 0.13226 0.00364 0.06187
+shell, modes, rms rate/k, large-advection curvature share 9 571 0.6345 0.8976
+shell-mean variance fraction; block rms means 0.04328 [0.18153455 0.20343444 0.22036287 0.22409268]
+peak lag, k*lag, rate/k, low p, residual, common fraction, max FD difference
+0.16 1.44 0.348 0.30508 0.04292 0.05718 0.00216
+first transfer zero k*t, negative minimum and low-p value, late signed integral normalized by lost H*r
+1.26 -0.1237 -0.11592 0.8945
+0 1 mean H/k, sd, low p, residual, exp. fit rate/k, max |log error|, common fraction 0.19259 0.07946 0.17198 0.02061 0.19693 0.0105 0.04587
+2.5 4 mean H/k, sd, low p, residual, exp. fit rate/k, max |log error|, common fraction 0.19827 0.02744 0.15568 0.04258 0.19515 0.00969 0.08014
+4 6 mean H/k, sd, low p, residual, exp. fit rate/k, max |log error|, common fraction 0.1498 0.00941 0.11543 0.03437 0.15032 0.00423 0.08719
+6 8 mean H/k, sd, low p, residual, exp. fit rate/k, max |log error|, common fraction 0.12996 0.00099 0.09988 0.03008 0.12961 0.00033 0.08374
+PASS
