@@ -1,0 +1,93 @@
+PC-004655 Independent Verification Suite
+
+==============================================================================
+[1/7] Exact Scalar & 2x2 Matrix Smoluchowski Laplace / Cancellation Theorems
+==============================================================================
+  25 random SPD 2x2 systems x 5 Laplace s values:
+    Max Laplace/Volterra residual       = 3.015e-13  (tol 1e-12)
+    Max zero-freq |W_tilde|, |Kom-Kt|   = 1.411e-10  (tol 1e-7)
+    Max I1/I2/I3 & sum=K_tilde residual = 4.552e-14  (tol 1e-13)
+    Max scalar-projection Ktot residual = 7.670e-16  (tol 1e-13)
+  Volterra pole test (K_tilde=400):
+    max_T int_0^T W(t)dt = 0.996483  vs  1 - 1/(1+K_tilde) = 0.997506  (total=0.0)
+  PASS [1/7]
+
+==============================================================================
+[2/7] Synthetic 2x2 Recovery: Split-Integral Volterra & Integrated-GLE PSD
+==============================================================================
+  Exact Ktilde:  Knn=0.593333, Knc=-0.373333, Kcc=8.400000
+  PSD-GLE fit:   Knn=0.594793, Knc=-0.374866, Kcc=8.427424
+  Rel errors:    Knn=2.46e-03, Knc=4.10e-03, Kcc=3.26e-03
+  Forward-GLE F(t) relative RMS error = 1.616e-04
+  Direct 2x2 Volterra max rel error   = 7.926e-03
+  PASS [2/7]
+
+==============================================================================
+[3/7] Exact Small-k MCT Quadrature, Analytical Limit, and PY Hard-Sphere Benchmark
+==============================================================================
+  PY hard spheres (phi=0.50, k=0.01):
+    Analytical Eq. (24) K(0,0)/k^2  = 381.376354
+    8-pt GL Eq. (22)    K(0.01)/k^2 = 381.373491  (rel diff = 7.51e-06)
+    Internal vertex cancellation at k=0.01:
+      v1^2=567.8057, 2*v1*v2=-1135.5742, v2^2=567.8066 -> sum=0.038137 (C_vtx=1.68e-05)
+  PY MCT glass transition bracket (exact phi_c = 0.5159):
+    phi=0.514 -> f_max=5.5395e-21 (liquid=True)
+    phi=0.518 -> f_max=0.8936 (glass=True)
+  PASS [3/7]
+
+==============================================================================
+[4/7] System 1 (arXiv:2307.03443 Monodisperse 3D WCA, rho=0.95, N=2000) Replay
+==============================================================================
+  WCA T3.0: Tconf/T=0.9980 Ds/D0=0.2734 | BD(k=0.490): I1=+0.551 I2=-1.725 I3=+1.214 -> K_vol=0.023, K_gle/k^2=1.29 (sh1=0.51), C=0.0116 | scMCT(k=0.375): K/k^2=0.948, C=0.0347, f15=0.90%
+  WCA T2.0: Tconf/T=0.9980 Ds/D0=0.2230 | BD(k=0.490): I1=+1.370 I2=-2.363 I3=+1.148 -> K_vol=0.127, K_gle/k^2=0.90 (sh1=0.90), C=0.0318 | scMCT(k=0.375): K/k^2=1.741, C=0.0611, f15=0.75%
+  WCA T1.0: Tconf/T=1.0009 Ds/D0=0.1320 | BD(k=0.490): I1=+1.015 I2=-2.017 I3=+1.495 -> K_vol=0.483, K_gle/k^2=2.30 (sh1=2.31), C=0.1090 | scMCT(k=0.375): K/k^2=8.032, C=0.2305, f15=0.60%
+  PASS [4/7]
+
+==============================================================================
+[5/7] System 2 (50:50 Binary Harmonic Spheres, N=2000 & N=4000) BD Replay
+==============================================================================
+  h2_T40  (T=40.0e-4): tauA=   18.0 DA*tauA=0.01758 a2A=0.128 | BD: Knn/k2=  1.1 Kcc=  7.7 r=0.141 C(0.44)=0.008 C(0.87)=0.163 Ktot=  40.4 | dMCT: Knn/k2=  2.4 Kcc=   5.7 r=0.425
+  h2_T22  (T=22.0e-4): tauA=   62.9 DA*tauA=0.01656 a2A=0.219 | BD: Knn/k2=  5.3 Kcc= 17.1 r=0.310 C(0.44)=0.063 C(0.87)=0.596 Ktot=  98.6 | dMCT: Knn/k2=  7.0 Kcc=  14.2 r=0.494
+  h2_T14  (T=14.0e-4): tauA=  229.7 DA*tauA=0.01672 a2A=0.376 | BD: Knn/k2= 20.4 Kcc= 45.0 r=0.454 C(0.44)=0.310 C(0.87)=0.238 Ktot= 249.9 | dMCT: Knn/k2= 21.1 Kcc=  40.6 r=0.520
+  h2_T10  (T=10.0e-4): tauA=  886.5 DA*tauA=0.01997 a2A=0.604 | BD: Knn/k2= 72.0 Kcc= 88.6 r=0.812 C(0.44)=0.408 C(0.87)=0.678 Ktot= 255.4 | dMCT: Knn/k2= 59.8 Kcc= 123.6 r=0.483
+  h2_T8p2 (T= 8.2e-4): tauA= 2329.7 DA*tauA=0.02371 a2A=0.800 | BD: Knn/k2=132.6 Kcc=159.5 r=0.831 C(0.44)=0.290 C(0.87)=0.786 Ktot= 673.6 | dMCT: Knn/k2=157.7 Kcc= 316.0 r=0.499
+  h2_T7p2 (T= 7.2e-4): tauA= 5060.7 DA*tauA=0.02783 a2A=1.000 | BD: Knn/k2=311.9 Kcc=264.0 r=1.181 C(0.44)=0.317 C(0.87)=0.557 Ktot=1334.2 | dMCT: Knn/k2=248.1 Kcc= 628.1 r=0.395
+  h2_T6p4 (T= 6.4e-4): tauA= 9370.3 DA*tauA=0.03127 a2A=1.120 | BD: Knn/k2=513.6 Kcc=368.5 r=1.394 C(0.44)=0.282 C(0.87)=0.727 Ktot=1690.2 | dMCT: Knn/k2=410.9 Kcc=1181.8 r=0.348
+  Finite-size T40 (N=4000 vs 2000): tauA diff=0.54%, DA*tauA diff=1.46%, Cnn(kmin=0.347)=0.0068
+  Finite-size T14 (N=4000 vs 2000): tauA diff=2.04%, DA*tauA diff=1.36%, Cnn(kmin=0.347)=0.1640
+  Headline BD trends: tauA growth = 521.1x, DA*tauA surge = +88.9%, r_BD surge = 9.9x
+  PASS [5/7]
+
+==============================================================================
+[6/7] Six-Decade 2x2 Brownian scMCT Replay: Asymptotic Locking & Species Cancellation
+==============================================================================
+  scmct_T40   : tauA=3.318e+01 DA*tauA=0.01546 Knn/k2=3.691e+00 Kcc=9.384e+00 r=0.39329 C(0.125)=0.006947 C(0.375)=0.058380 Ktot/Knn(0.125)=1055.4x gle=7.309e-03
+  scmct_T22   : tauA=8.461e+02 DA*tauA=0.01199 Knn/k2=1.019e+02 Kcc=1.988e+02 r=0.51256 C(0.125)=0.017752 C(0.375)=0.131840 Ktot/Knn(0.125)=736.3x gle=7.195e-03
+  scmct_T19   : tauA=1.035e+04 DA*tauA=0.01090 Knn/k2=1.285e+03 Kcc=2.361e+03 r=0.54443 C(0.125)=0.019440 C(0.375)=0.141051 Ktot/Knn(0.125)=691.2x gle=6.858e-03
+  scmct_T18   : tauA=1.403e+05 DA*tauA=0.01050 Knn/k2=1.761e+04 Kcc=3.173e+04 r=0.55503 C(0.125)=0.019743 C(0.375)=0.142479 Ktot/Knn(0.125)=678.2x gle=6.713e-03
+  scmct_T17p7 : tauA=1.245e+06 DA*tauA=0.01038 Knn/k2=1.567e+05 Kcc=2.807e+05 r=0.55812 C(0.125)=0.019804 C(0.375)=0.142731 Ktot/Knn(0.125)=674.6x gle=6.667e-03
+  scmct_T17p55: tauA=3.059e+07 DA*tauA=0.01032 Knn/k2=3.855e+06 Kcc=6.888e+06 r=0.55965 C(0.125)=0.019830 C(0.375)=0.142830 Ktot/Knn(0.125)=672.8x gle=1.008e-03
+  Asymptotic lock verified across 4+ decades: r -> 0.55965, C(0.125) -> 0.019830, DA*tauA -> 0.01032
+  PASS [6/7]
+
+==============================================================================
+[7/7] Decisive 4-Way Stokes-Einstein Causal Counterfactual
+==============================================================================
+  [Test 1 & 2] Small-q weights & extreme small-q deletion upper bound:
+    scMCT T=17.55e-4: f(q<=1.5)=0.965% -> max DA*tauA boost = +0.97%
+                      f(q<=2.0)=3.112% -> max DA*tauA boost = +3.21%
+                      f(q<=2.5)=7.089% -> max DA*tauA boost = +7.63%
+    Matched-tauA gap (BD T=6.4 vs scMCT T=19): 0.03127 vs 0.01090 (+186.8%)
+    Max share of SE gap from q<=1.5: 0.50% (< 1%!)
+  [Test 3] All-q Direct-MCT[BD] counterfactual (100% exact F_BD & Fs_BD at ALL q):
+    BD DA*tauA (T22->T6.4):   0.01656 -> 0.03127 (+88.9%)
+    dMCT DA*tauA (T40->T6.4): 0.01289 -> 0.00715 (-44.6% -- WRONG SIGN!)
+    T=6.4e-4 DA underestimate: 4.38x (DB: 3.87x); dMCT f(q<=1.5)=0.32%
+  [Test 4] Channel asymmetry at T=6.4e-4 (Direct-MCT[BD] vs exact BD):
+    Longitudinal viscosity Knn/k^2 ratio (dMCT/BD) = 0.80x (accurate ~20%)
+    Interdiffusion memory  Kcc(0)  ratio (dMCT/BD) = 3.21x (overestimated >3x)
+  PASS [7/7]
+
+==============================================================================
+ALL 7 VERIFICATION MODULES PASSED
+==============================================================================
