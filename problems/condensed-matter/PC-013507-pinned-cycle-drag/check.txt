@@ -1,0 +1,11 @@
+thermal integral 6.57973627, distance moment ratio 4.31313922
+work/T -1.8 phase space -12.81552528
+work/T 0.2 phase space 1.31728059
+work/T 3.0 phase space 24.23920880
+K 12.0 z 0.200 angular average 0.0003722937313
+K 30.0 z 0.060 angular average 7.125204965e-06
+K 54.0 z 1.000 angular average -0.0001808674037
+normalized interference limit 0.160626412
+a/d 0.100 normalized 0.160495800
+a/d 0.050 normalized 0.160593897
+a/d 0.020 normalized 0.160621216
