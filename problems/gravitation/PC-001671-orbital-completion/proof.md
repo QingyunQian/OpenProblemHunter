@@ -78,16 +78,83 @@ $$
 $$
 Thus the compensating term is purely orbital for every radius. It can be large and is fixed by (1), not by discarding the coefficient of $r$. All components of (2) converge. They are independent of changes of the subleading spin frame since the spin limit is independent, the momentum limit is unchanged and (1) uses the geometric dyad with its fixed normal scale. In particular if $\mathbf p=0$ the rotation is $\mathbf W/E$. For nonzero $\mathbf p$ the boost supplies the extra orbital rotation. No mass denominator is involved.
 
-Fix the same physical cut when changing the origin. In the marking above take boosts $Y_i=D n_i$ and rotation fields $R_i(n)=-e_i\times n$, with the displayed sign convention for physical angular momentum. A Lorentz generator with angular part $Y$ has retarded-time part $\tfrac u2 D\cdot Y$. A translation with function $f_a=a^0-\mathbf a\cdot n$ has charge $(4\pi)^{-1}\int m f_a=a^0 E-\mathbf a\cdot\mathbf p$. For $u'=u-f_a$, the new Lorentz generator expressed in the old coordinates differs by the translation
+### Boost charge on a non-constant cut $u'=F(x')$
+
+To derive the Poincaré translation law directly without adding a translation charge by rule, we define the boost charge on an arbitrary smooth cut $\mathcal S\subset\mathscr I^+$ that need **not** be $u'=\text{const}$ in a Bondi–Sachs system $(u',r',x'^A)$. Let $\mathcal S$ be given in $(u',r',x'^A)$ by the smooth graph $u'=F(x')$, and let $\mathcal N_{\mathcal S}$ be the unique outgoing null hypersurface meeting $\mathscr I^+$ at $\mathcal S$. Solving the eikonal condition $g'^{\mu\nu}\partial_\mu\hat u\,\partial_\nu\hat u=0$ with boundary data $\hat u|_{\mathscr I^+}=u'-F(x')$ gives $\mathcal N_{\mathcal S}=\{u'=F(x')+\tfrac1{2r'}|DF|^2+O(r'^{-2})\}$. Foliate $\mathcal N_{\mathcal S}$ near $\mathscr I^+$ by the Bondi luminosity spheres $\Sigma'_{r'}=\mathcal N_{\mathcal S}\cap\{r'=\text{const}\}$, with expansion-normalized outgoing null normal $L'$ ($\theta(L')=2/r'$), ingoing null normal $\underline L'$ ($g'(L',\underline L')=-2$), torsion one-form $\zeta'_A=\tfrac12 g'(\nabla'_A L',\underline L')$, induced shear $C'^{(r')}$, and cut derivative $\tilde D_A$.
+
+In $(u',r',x'^A)$ the BMS boost generator along $e_i$ is $\xi'_i=(-u' n_i)\partial_{u'}+(D^A n_i)\partial_{A'}$. Restricting $\xi'_i$ to the cut $u'=F(x')$ and splitting it into a vector tangent to $\mathcal S$ minus a normal $\partial_{u'}$-component yields
 $$
- Y f_a-\tfrac12(D\cdot Y) f_a .
+ \xi'_i\big|_{u'=F(x')}
+ = \Big[(D^A n_i)\partial_{A'}+(D^A n_i)(D_A F)\partial_{u'}\Big]
+ - \tau_i[F](x')\,\partial_{u'},
+ \qquad
+ \tau_i[F](x') \equiv F(x')\,n_i + (D^A n_i)(D_A F).
 $$
-This is a change of generator in the same BMS algebra on the same cut. For the boosts it equals $-a_i+a^0 n_i$, and for rotations $-(\mathbf a\times n)_i$. Hence to evaluate (1) for the displaced boost add its translation charge $-E_r a_i+a^0 p_{r,i}$, using Dougan–Mason for the translations at finite radius. The marked frame and actual integration surface stay fixed. Formula (2) now gives
+Accordingly, we define the boost charge on the cut $u'=F(x')$ in $(u',r',x'^A)$ as the sum of the cut-tangent two-surface integral $G'_i(r')$ and the normal momentum pairing:
 $$
- \mathcal K_r'=\mathcal K_r-E_r\mathbf a+a^0\mathbf p_r,\qquad
- \boldsymbol{\mathcal J}'_r=\boldsymbol{\mathcal J}_r-\mathbf a\times\mathbf p_r .
+ k'_i[F](r') =
+ \underbrace{\frac1{8\pi}\int_{S^2} D^A n_i
+ \left[-r'^2\zeta'_A+\frac1{16}\tilde D_A|C'^{(r')}|^2\right]d\Omega}_{G'_i(r')}
+ \;-\;\frac1{4\pi}\int_{S^2}\tau_i[F]\,m_{\mathcal S}\,d\Omega . \tag{1'}
 $$
-This is precisely $\mathcal J'_r=\mathcal J_r-a\wedge P_r$ and agrees independently with the rotation-generator calculation. The same holds in the limit. In particular translating the reference of a boosted state produces a transverse orbital rotation even if its spin vanishes. An ordinary rotation of the marked triad rotates all three-vectors in the formulas.
+When $F(x')=u_*$ is constant, $D_A F=0$ so $\tau_i[u_*]=u_* n_i$ and (1') reduces identically to (1). Moreover, for any Poincaré cut $F(x')=F_0+\mathbf F\cdot\mathbf n$ (all $\ell\le1$ cuts, including every Poincaré translate of $u=u_*$), the identity $(D^A n_i)(D_A n_j)=\delta_{ij}-n_i n_j$ simplifies the normal multiplier pointwise on $S^2$ to an $\ell\le1$ harmonic:
+$$
+ \tau_i[F](x') = (F_0+F_j n_j)n_i + F_j(\delta_{ij}-n_i n_j) = F_0\,n_i + F_i . \tag{3}
+$$
+Hence for every Poincaré cut the normal term in (1') pairs directly with the Dougan–Mason four-momentum $P_r=(E_r,\mathbf p_r)$ at every finite radius as $-F_0 p_{r,i}-F_i E_r$, with limit $-F_0 p_i-F_i E$ and no dependence on higher multipoles of $m_{\mathcal S}$.
+
+### Direct computation of the spatial-translation shift $-E\mathbf a$
+
+Now change the Bondi origin by a finite Poincaré translation $a^\mu=(a^0,\mathbf a)$ with translation function $f_a(x)=a^0-\mathbf a\cdot\mathbf n(x)$ (satisfying $(D_A D_B f_a)^{\mathrm{TF}}=0$ and $\rho(x')\equiv\mathbf a\cdot\mathbf n'=\tfrac12\Delta_\sigma f_a$). The translated Bondi coordinates $(u',r',x'^A)$ are related to $(u,r,x^A)$ on the outgoing null hypersurface $\mathcal N_{\mathcal S}=\{u=u_*\}$ by
+$$
+ u' = F(x') + \frac{|D\rho|^2}{2r'} + O(r'^{-2}),\qquad
+ r = r' + \rho(x') + O(r'^{-1}),\qquad
+ x^A = x'^A + \frac{D^A\rho(x')}{r'} + O(r'^{-2}),
+$$
+so the same physical cut $\mathcal S$ is the non-constant Poincaré cut $u'=F(x')=u_*-f_a(x')=(u_*-a^0)+\mathbf a\cdot\mathbf n(x')$, i.e. $F_0=u_*-a^0$ and $\mathbf F=+\mathbf a$. We compute both terms of (1') directly:
+
+1. **Exact invariance of $\lim_{r'\to\infty} G'_i(r')$ under any finite Poincaré translation.** Because $\Sigma'_{r'}=\mathcal N_{\mathcal S}\cap\{r'=\text{const}\}$ lies on the exact same null hypersurface $\{u=u_*\}$ as $\mathcal S_r=\{u=u_*,r=\text{const}\}$, the Bondi outgoing null generator $L_0=\partial_r$ remains orthogonal to the tangent vectors $e_A=\partial_A+(\partial_A R)\partial_r$ of $\Sigma'_{r'}$ (where $R=r-r'=\rho+O(r'^{-1})$) and has exact expansion $\theta(L_0)=2/r$ since $\det g_{AB}=r^4\det\sigma$. Imposing $g(\underline L',e_A)=0$ with $g(L_0,\underline L')=-2$ yields $\underline L'=\underline L_0+2g^{BC}(D_C R)\partial_B+(\delta b)\partial_r$. Because $\nabla_{\partial_r}\partial_r=(\partial_r\log U)\partial_r$, $g(\nabla_A\partial_r,\partial_r)=0$, and $g(\nabla_A\partial_r,\partial_B)=\tfrac12\partial_r g_{AB}$ by Koszul's formula, we obtain the exact all-orders identity on $\mathcal N_{\mathcal S}$:
+$$
+ \zeta_A^{(R)}(L_0)
+ = \zeta_A^{(0)}(r) + \frac12(\partial_r g_{AB})g^{BC}(D_C R) - (D_A R)(\partial_r\log U).
+$$
+Rescaling $L'=\lambda L_0$ by $\lambda=r/r'=1+R/r'$ so that $\theta(L')=2/r'$ subtracts $D_A\log\lambda=(D_A R)/r$, cancelling the $(1/r)D_A R$ piece of $\tfrac12(\partial_r g_{AB})g^{BC}(D_C R)$ identically to all orders:
+$$
+ \zeta_A^{(R)}(L')
+ = \zeta_A^{(0)}(r) + \frac12(\partial_r h_{AB})h^{BC}(D_C R) - (D_A R)(\partial_r\log U).
+$$
+Expanding to $O(r'^{-2})$ using $\zeta_A^{(0)}(r)=-d_A/(2r)+\zeta_{2,A}/r^2+O(r^{-3})$, $\partial_r h_{AB}=-C_{AB}/r^2+O(r^{-3})$, $\partial_r\log U=O(r^{-3})$, and pulling the one-form back along $x^A=x'^A+(D^A\rho)/r'+O(r'^{-2})$ (which shifts $-d_A/(2r')$ by $-\tfrac1{2r'^2}(\mathcal L_{D\rho}d)_A$ at $O(r'^{-2})$, with all $O(a^2)$ radial and angular corrections pushed to $O(r'^{-3})$) gives
+$$
+ -r'^2\zeta'_A(x')
+ = \frac{r'}{2}d_A(x') - \zeta_{2,A}(x')
+ + \frac12\Big[-\rho\,d_A + C_A{}^B D_B\rho + (\mathcal L_{D\rho}d)_A\Big] + O(r'^{-1}).
+$$
+Since $\rho=\mathbf a\cdot\mathbf n$ satisfies $D_A D_B\rho=-\rho\sigma_{AB}$ and $\Delta\rho=-2\rho$, we have $(\mathcal L_{D\rho}d)_A=(D^B\rho)(D_B d_A)-\rho d_A$. Integrating by parts twice on $S^2$ with $D_A D_B n_i=-n_i\sigma_{AB}$ and trace-free symmetric $C_{AB}$ gives
+$$
+ \int_{S^2}(D^A n_i)\Big[-2\rho\,d_A + C_A{}^B D_B\rho + (D^B\rho)(D_B d_A)\Big]d\Omega
+ = \int_{S^2}\Big[(D^A n_i)C_A{}^B D_B\rho + n_i(D^A\rho)(D^B C_{AB})\Big]d\Omega
+$$
+$$
+ = \int_{S^2}\Big[(D^A n_i)C_A{}^B D_B\rho - C_{AB}\big((D^B n_i)(D^A\rho)-n_i\rho\sigma^{AB}\big)\Big]d\Omega = 0.
+$$
+Because $(D_A D_B\rho)^{\mathrm{TF}}=0$, the induced shear satisfies $C'^{(r')}_{AB}(x')=C_{AB}(u_*,x')+O(r'^{-1})$, so $\tilde D_A|C'^{(r')}|^2=D_A|C|^2+O(r'^{-1})$. Therefore $\lim_{r'\to\infty}G'_i(r')=\lim_{r\to\infty}G_i(r)$ holds identically for every finite Poincaré translation and arbitrary smooth non-axisymmetric shear.
+
+2. **Normal-component shift.** Substituting $F_0=u_*-a^0$ and $\mathbf F=+\mathbf a$ into (3) and (1') yields
+$$
+ -\frac1{4\pi}\int_{S^2}\tau_i[F]\,m_{\mathcal S}\,d\Omega
+ = -(u_*-a^0)p_i - E a_i = -u_* p_i - E a_i + a^0 p_i .
+$$
+
+Combining Steps 1 and 2 directly gives the exact boost translation law on the fixed physical cut $\mathcal S$:
+$$
+ k'_i[F] = k_i[u_*] - E a_i + a^0 p_i ,
+$$
+and at finite radius on $\Sigma'_{r'}$ the corresponding completion (2) converges to
+$$
+ \mathcal K' = \mathcal K - E\mathbf a + a^0\mathbf p,\qquad
+ \boldsymbol{\mathcal J}' = \frac{\mathbf W+\mathbf k'\times\mathbf p}{E} = \boldsymbol{\mathcal J} - \mathbf a\times\mathbf p ,
+$$
+i.e. $\mathcal J'=\mathcal J-a\wedge P$. In particular, for a pure spatial translation ($a^0=0$), $k'_i[F]$ shifts by exactly $-E a_i$ (as independently cross-checked in `verify.py` by the finite-translation Schwarzschild Bondi pullback, where $N'_x=-3Ma$ and $k'_z=-Ma$). Translating the reference of a boosted state produces a transverse orbital rotation $-\mathbf a\times\mathbf p$ even if its spin vanishes. An ordinary rotation of the marked triad rotates all three-vectors in the formulas.
 
 For completeness, if considering data with $P\ne0$ and zero energy component in one frame, pick a Bondi marking with nonzero time component, construct the charge there and transform its six components as a bivector to the requested basis of that same Poincaré algebra. This is a prescription with a specified reference frame, without a claim that arbitrary recalibrations give identical answers. For $P=0$ the raw spinor integral already has an unambiguous finite limit by the vanishing-spatial-momentum case of the cited theorem. Use that limit, for which the translation correction vanishes. In conventional positive-mass applications the main nonzero case is future timelike.
 
