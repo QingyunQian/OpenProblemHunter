@@ -1,5 +1,5 @@
 ==============================================================================
-SUITE 1: Exact 1-Loop R_xi Self-Energy, Delta_s(rho; xi), and IR-UV Duality
+SUITE 1 (PROVED): 1-Loop R_xi Spectral Structure, IR-UV Duality & SE Induction
 ==============================================================================
   [PASS] Longitudinal Ward identity reproduces dR_sub/dxi and dS_sub/dxi identically.
   [PASS] Delta_s(rho; xi) = xi*(rho - 1)*(rho*log(1 - rho) + rho + log(1 - rho))/(4*rho**2)
@@ -7,16 +7,18 @@ SUITE 1: Exact 1-Loop R_xi Self-Energy, Delta_s(rho; xi), and IR-UV Duality
   [PASS] On-shell W_Sigma(1-delta; +m^2, xi) = (3/2 - xi/2)*ln(1/delta) + (xi/2) + O(delta ln delta)
   [PASS] Shift M^2 = +m^2 -> -m^2 cancels threshold constant (xi/2) - Delta_s(-1) = 0 identically.
   [PASS] IR-UV Gauge Duality sum rule: c_IR(xi) + 2*c_UV(xi) = (3/2 - xi/2) + 2*(xi/4) = 3/2 (xi-invariant).
+  [PASS] Exact 2x2 soft-delta SE-chain induction verified (n=1..4): a_n - b_n ~ (1/2)*((3-xi)/2)^n ln^n(1/delta).
 
 ==============================================================================
-SUITE 2: Exact 2-Loop Benchmarks & General-R_xi Planar Ladder a_4^(2)(xi)
+SUITE 2 (PROVED): Exact 2-Loop Benchmarks & General-R_xi Planar Ladder a_4^(2)(xi)
 ==============================================================================
   [PASS] Graph 1 (1,1,0) V   : exact=-0.064020941345, Volkov=-0.064021900000 (0.87 sigma)
   [PASS] Graph 2 (1,1,0) SE  : exact=-0.589978022283, Volkov=-0.589975800000 (1.59 sigma)
   [PASS] Graph 3 (2,0,0) X   : exact=-0.467645446094, Volkov=-0.467645000000 (0.22 sigma)
   [PASS] Graph 4 (2,0,0) PL  : exact=+0.777478022283, Volkov=+0.777478022283 (0.03 sigma)
+  [PASS] 2L Graph 1 (cr=1) sign note: IR piece +0.5483 > 0, non-IR const -0.6123 -> total a1 = -0.0640 < 0.
   [PASS] Total 2-loop (no VP): a1+a2+a3+a4 = -0.344166387438 == exact Petermann-Sommerfield.
-  [PASS] Exact 2-loop Graph 2 in R_xi gauge verified at xi = 0, 1, 2, 3 (Yennie xi=3: +3/8, zero pi^2!).
+  [PASS] Exact 2-loop Graph 2 in R_xi gauge verified at xi = 0, 1, 2, 3 (Yennie xi=3: +3/8 > 0, zero pi^2!).
   [PASS] Direct 4D Euclidean (L, L) check: c_2 = +0.06249862 vs exact +1/16 = +0.06250000
   [PASS] (F, L) Terms 2+3 finite part: +0.0175108163 vs exact 7/24 - pi^2/36 = +0.0175109889
   [PASS] (F, L) Term 4 finite part: exact = -5/16
@@ -26,45 +28,50 @@ SUITE 2: Exact 2-Loop Benchmarks & General-R_xi Planar Ladder a_4^(2)(xi)
          Yennie (xi=3)  : a4=-0.187500, a3=+0.497333, sum=+0.309833, cancel=2.21x
 
 ==============================================================================
-SUITE 3: First-Principles 2L-5L SE Chains (Vertical Cauchy) & R_xi Duality
+SUITE 3 (NUMERICAL): 8 Pure SE Chains (2L-5L), Individual Ratios & R_xi Trade-Off
 ==============================================================================
-  Graph             Ours(+m2)     Volkov    RelErr  Feyn(-m2)   Landau(0)  Yennie(-m2)
-  2L #2    (1,0)     -0.58998   -0.58998  5.05e-06   -1.08998     -1.0725      -1.1250
-  3L #8    (2,0)     -2.12326   -2.12328  1.16e-05   -1.28328     -1.4511      -0.5928
-  3L #23   (1,1)     -3.20431   -3.20437  1.73e-05   -2.78432     -4.1848      -0.7890
-  4L #60   (3,0)     -3.83221   -3.83273  1.36e-04   -1.21481     -1.8181      -3.5015
-  4L #166  (2,1)    -17.48367  -17.48380  7.61e-06  -10.58090    -28.4818      -3.1920
-  5L #602  (4,0)     -6.10524   -6.11000  7.78e-04   -1.26822     -3.6741     -10.7104
-  5L #1546 (3,1)    -54.86745  -54.87000  4.64e-05  -32.76727   -144.3580     -11.6085
-  5L #2874 (2,2)    -28.84114  -28.84000  3.97e-05  -14.91386    -73.4814      -5.8598
-  [PASS] All 8 SE chains (2L-5L) match Volkov to <= 0.09% (zero free parameters).
-  [PASS] Two-sided amplification at 5L: #1546/#602 = 8.99x, #2874/#602 = 9.45x per orientation.
-  [PASS] IR-UV Duality verified: Landau #1546 = -144.36 (2.63x Feyn); Yennie(-m2) shrinks #1546 by 4.73x but blows up #602 by 8.45x!
+  Graph            Ours(+m2)     Volkov    RelErr  Feyn(-m2)  +m2/-m2  Landau(0)  Yennie(-m2)
+  2L #2    (1,0)    -0.58998   -0.58998  5.05e-06   -1.08998   0.541x    -1.0725      -1.1250
+  3L #8    (2,0)    -2.12326   -2.12328  1.16e-05   -1.28328   1.655x    -1.4511      -0.5928
+  3L #23   (1,1)    -3.20431   -3.20437  1.73e-05   -2.78432   1.151x    -4.1848      -0.7890
+  4L #60   (3,0)    -3.83221   -3.83273  1.36e-04   -1.21481   3.155x    -1.8181      -3.5015
+  4L #166  (2,1)   -17.48367  -17.48380  7.61e-06  -10.58090   1.652x   -28.4818      -3.1920
+  5L #602  (4,0)    -6.10524   -6.11000  7.78e-04   -1.26822   4.814x    -3.6741     -10.7104
+  5L #1546 (3,1)   -54.86745  -54.87000  4.64e-05  -32.76727   1.674x  -144.3580     -11.6085
+  5L #2874 (2,2)   -28.84114  -28.84000  3.97e-05  -14.91386   1.934x   -73.4814      -5.8598
+  [PASS] All 8 pure SE chains (2L-5L) match Volkov to <= 0.09% (zero free parameters).
+  [PASS] Individual +m^2/-m^2 ratios span 0.541x (2L #2) to 4.814x (5L #602) (do NOT follow 1.17^r).
+  [PASS] Observed 5L two-sided amplification: #1546/#602 = 8.99x, #2874/#602 = 9.45x per orientation.
+  [PASS] Observed R_xi trade-off: Landau #1546 = -144.36; Yennie(-m2) shrinks #1546 by 4.73x yet blows up #602 by 8.45x.
 
 ==============================================================================
-SUITE 4: Polynomial M^2-Shift Theorem & Persistence at All Off-Shell M^2 < 0
+SUITE 4 (PROVED + 3L #23 L^1): Polynomial M^2-Shift Law & 2-3 Loop Obstructions
 ==============================================================================
-  [PASS] 3L (1,2,0) Diag 8 shift:       pred=+0.83998, Volkov=+0.83913(0.00172) [0.49 sigma]
-  [PASS] 3L (1,2,0) Diag 2 shift:       pred=-0.51298, Volkov=-0.51353(0.00187) [0.30 sigma]
-  [PASS] 3L (1,2,0) Ward sum (1+4+3+9): pred=-0.65400, Volkov=-0.65637(0.00502) [0.47 sigma]
-  [PASS] Obstruction II (3L #23 at M^2 = -1000 m^2): signed=-0.0825, poly=-0.0825,
-         yet L^1 integrand norm int|I(u)|du = 1.2131 (14.7x intra-graph bipolar cancellation!).
-  [PASS] Obstruction III (Cross-topology incompatibility):
+  [PASS] 3L (1,2,0) Diag 8 shift (1L subgraphs only): pred=+0.83998, Volkov=+0.83913(0.00172) [0.49 sigma]
+  [PASS] 3L (1,2,0) Diag 2 shift (1L subgraphs only): pred=-0.51298, Volkov=-0.51353(0.00187) [0.30 sigma]
+  [PASS] 3L (1,2,0) Ward sum (Delta U_2 cancels):     pred=-0.65400, Volkov=-0.65637(0.00502) [0.47 sigma]
+  [PASS] Numerical check (3L #23 at M^2 = -1000 m^2): signed=-0.0825, poly=-0.0825,
+         yet L^1 integrand norm int|I(u)|du = 1.2131 (14.7x bipolar cancellation).
+  [PASS] Exact 2-3 loop off-shell bound & incompatibility:
          3L (1,1,1) global min = 1.2129 (2.88x vs sum +0.4211) at ds=2.3067;
-         at that same ds=2.3067, 2L (1,1,0) blows up 7.86x (0.654 -> 5.139) and 3L #8 blows up 2.79x (-2.123 -> +5.919).
+         at ds=2.3067, 2L (1,1,0) grows 7.86x (0.654 -> 5.139) and 3L #8 grows 2.79x (-2.123 -> +5.919).
 
 ==============================================================================
-SUITE 5: Five-Loop Set V ~1.5x Scaling, Three-Tier Hierarchy & Sets I-VI
+SUITE 5 (EMPIRICAL DATA): Exact Sign-Rule Domain, Class-Sum Heuristic & Tiers
 ==============================================================================
-  r=0: mean obs ratio = 0.997x vs 1.17^0 = 1.000x
-  r=1: mean obs ratio = 1.167x vs 1.17^1 = 1.170x
-  r=2: mean obs ratio = 1.342x vs 1.17^2 = 1.369x
-  r=3: mean obs ratio = 1.494x vs 1.17^3 = 1.602x
-  r=4: mean obs ratio = 1.792x vs 1.17^4 = 1.874x
-  [PASS] Total Set V shift (+m^2 -> -m^2): sum|a| ratio = 1.473x, sum Int|I| ratio = 1.501x (~1.5x!).
-  [PASS] Three-tier hierarchy: 17490.5 --(17.5x)--> 998.84 --(64.3x)--> 15.53 --> +6.856
-  [PASS] Exact (-1)^n_vI sign alternation verified for both 807 subsets (sum=+6.8243) and (5,0,0) (sum=+1.0902).
-  [PASS] Lepton-loop hierarchy (mean|a_i|): I(0.025) < IV(0.182) < II(0.319) < III(0.504) < VI(1.213) < V(3.695) [151x span].
+  [PASS] Exact arXiv:1909.08015 crossing-sign table verified (3,213 graphs):
+         k=1 classes: V(1)=55.95%, V(2)=71.62%, V(3)=83.64% (top-20%: 92.9%-100.0%);
+         k>=2 classes fail (top-20% mostly opposite sign in V(4), V(6), V(7), V(8), V(9));
+         all 3,213 graphs combined: 1616/3213 = 50.30% (fails globally).
+  r=0: empirical class-sum mean ratio = 0.997x (rough heuristic 1.17^0 = 1.000x)
+  r=1: empirical class-sum mean ratio = 1.167x (rough heuristic 1.17^1 = 1.170x)
+  r=2: empirical class-sum mean ratio = 1.342x (rough heuristic 1.17^2 = 1.369x)
+  r=3: empirical class-sum mean ratio = 1.494x (rough heuristic 1.17^3 = 1.602x)
+  r=4: empirical class-sum mean ratio = 1.792x (rough heuristic 1.17^4 = 1.874x)
+  [PASS] Empirical Set V shift (+m^2 -> -m^2): sum|a| ratio = 1.473x, sum Int|I| ratio = 1.501x (~1.5x).
+  [PASS] Empirical three-tier hierarchy: 17490.5 --(17.5x)--> 998.84 --(64.3x)--> 15.53 --> +6.856
+  [PASS] Empirical 5-loop (-1)^n_vI alternation verified on 807 subsets (sum=+6.8243) and (5,0,0) (sum=+1.0902).
+  [PASS] Empirical lepton-loop hierarchy (mean|a_i|): I(0.025) < IV(0.182) < II(0.319) < III(0.504) < VI(1.213) < V(3.695) [151x span].
 
 ==============================================================================
 ALL 5 SUITES PASSED
