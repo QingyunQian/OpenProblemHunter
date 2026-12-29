@@ -1,0 +1,10 @@
+(0.82, 0.06, 0.06, 0.06)
+XX two-copy identity and bounds passed
+XXX two-copy identity and bounds passed
+GHZ two-copy identity and bounds passed
+mixed two-copy identity and bounds passed
+(0.76, 0.11, 0.08, 0.05)
+XX two-copy identity and bounds passed
+XXX two-copy identity and bounds passed
+GHZ two-copy identity and bounds passed
+mixed two-copy identity and bounds passed

@@ -1,0 +1,14 @@
+local comparison
+one-copy expression in bits in (1219421543, 1219421544) times 10^-18
+q minus B in (3386856958, 3386856959) times 10^-18
+sufficient copies via Bernoulli 114056807
+GHZ
+one-copy expression in bits in (10297190, 10297191) times 10^-18
+q minus B in (16441760, 16441761) times 10^-18
+sufficient copies via Bernoulli 23494707708
+independent
+one-copy expression in bits in (16725907563296, 16725907563297) times 10^-18
+q minus B in (855216157290027, 855216157290028) times 10^-18
+sufficient copies via Bernoulli 451
+762 copies improve by more than 0.000011 bits per site
+All rational comparisons passed.
