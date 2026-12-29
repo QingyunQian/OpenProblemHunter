@@ -1,0 +1,84 @@
+DM normalization, nominal sample, SN, BAO and CC 840.0624317846119 [111  21   3] [1373   77] [ 5 19]
+sn [73.6524  1.0158]
+hd [73.9695  1.0201]
+bao [69.0759  0.3176]
+cc [68.1363  1.8705]
+base 111 H, working, HC3, delete one limits [69.987  5.582  6.07  68.879 72.516]
+all 120 H, working, HC3, delete one limits [64.23   3.435  3.579 62.862 65.287]
+common 111 H, working, HC3, delete one limits [68.403  5.24   5.458 67.383 70.731]
+oneoff 97 H, working, HC3, delete one limits [69.969  5.782  6.267 68.781 72.701]
+yt 111 H, working, HC3, delete one limits [69.008  5.427  5.929 67.924 71.466]
+huang 111 H, working, HC3, delete one limits [69.782  5.549  6.051 68.686 72.252]
+ymw 111 H, working, HC3, delete one limits [70.143  5.607  6.242 68.99  72.714]
+ne25 111 H, working, HC3, delete one limits [68.663  5.373  5.774 67.589 71.055]
+const 111 H, working, HC3, delete one limits [68.8    5.29   6.121 67.36  72.124]
+low 111 H, working, HC3, delete one limits [69.255  5.466  5.943 68.171 71.726]
+high 111 H, working, HC3, delete one limits [70.734  5.702  6.201 69.603 73.325]
+om27 111 H, working, HC3, delete one limits [70.809  5.647  6.139 69.692 73.366]
+om33 111 H, working, HC3, delete one limits [69.2    5.52   6.004 68.102 71.704]
+trend 111 H, working, HC3, delete one limits [58.488 29.991 30.738 50.985 82.164]
+near 71 H, working, HC3, delete one limits [66.296 11.803 11.352 63.424 70.136]
+far 40 H, working, HC3, delete one limits [52.316  7.766  7.615 49.216 57.   ]
+outer 90 H, working, HC3, delete one limits [74.459  7.711  9.14  71.469 78.628]
+highnoise 111 H, working, HC3, delete one limits [69.561  6.734  6.153 68.305 72.548]
+size in noise units and DM range base [ 0.67867  0.09191 -8.54637 -3.52971]
+size in noise units and DM range all [ 0.68618  0.14601 -8.54637 -1.05845]
+size in noise units and DM range near [ 0.57353  0.09191 -8.54637 -3.52971]
+size in noise units and DM range far [ 0.36283  0.      -8.54637 -8.54637]
+size in noise units and DM range outer [ 0.61025  0.      -8.54637 -8.54637]
+joint fits: relative loss, Hinf, q and 95% profile set endpoints
+base sn True 15 0.9 [69.6   -0.014 -0.03   0.   ] [ 0.22507 69.6     -0.014   -0.03     0.     ]
+base hd True 15 0.9 [69.55  -0.002 -0.018  0.012] [ 0.22426 69.55    -0.002   -0.018    0.012  ]
+base sn False 15 0.9 [72.95  -0.02  -0.036 -0.006] [ 0.33691 72.95    -0.02    -0.036   -0.004  ]
+base sn True 15 0.84 [69.6   -0.014 -0.03   0.   ] [ 0.38362 69.6     -0.014   -0.03     0.     ]
+base sn True 15 0.96 [69.6   -0.014 -0.03   0.   ] [ 0.04173 69.6     -0.014   -0.03     0.     ]
+base sn True 0.0 0.9 [69.6   -0.014 -0.03   0.   ] [ 0.22482 69.6     -0.014   -0.03     0.     ]
+all sn True 15 0.9 [69.55  -0.014 -0.03   0.   ] [ 0.70081 69.55    -0.014   -0.03     0.     ]
+ymw sn True 15 0.9 [69.6   -0.014 -0.03   0.   ] [ 0.23042 69.6     -0.014   -0.03     0.     ]
+ne25 sn True 15 0.9 [69.6   -0.014 -0.03   0.   ] [ 0.28732 69.6     -0.014   -0.03     0.     ]
+trend sn True 15 0.9 [69.6   -0.014 -0.03   0.   ] [ 0.23907 69.6     -0.014   -0.03     0.     ]
+oneoff sn True 15 0.9 [69.6   -0.014 -0.03   0.   ] [ 0.21496 69.6     -0.014   -0.03     0.     ]
+depth scan
+min index, range 0 2.0256511945660804
+[[ 0.      69.6     -0.014   -0.03     0.     ]
+ [ 0.51391 69.6     -0.014   -0.03     0.     ]
+ [ 0.73898 69.6     -0.014   -0.03     0.     ]
+ [ 2.02565 69.6     -0.014   -0.03     0.     ]]
+0.05 0 fractional offset 0.176174
+0.05 0.08 fractional offset 0.175684
+0.1 0 fractional offset 0.110126
+0.1 0.08 fractional offset 0.108419
+0.2 0 fractional offset 0.05105
+0.2 0.08 fractional offset 0.04921
+0.3 0 fractional offset 0.032873
+0.3 0.08 fractional offset 0.031487
+0.51 0 fractional offset 0.018579
+0.51 0.08 fractional offset 0.017707
+joint diagnostics
+sn loss joint / separate [1267.6752 1244.5895]
+bao loss joint / separate [9.235  3.1994]
+cc loss joint / separate [5.2322 4.6067]
+FRB loss joint / separate [113.9062 113.7099]
+central outflow and velocity at 100 Mpc -0.9609467455621211 -96.0946745562121
+homogeneous compression base 0.0 expected excess 0.0090002
+homogeneous compression base 15.0 expected excess 0.0089897
+homogeneous compression base inf expected excess -0.0248544
+homogeneous compression outer 0.0 expected excess 0.0056459
+homogeneous compression outer 15.0 expected excess 0.0056451
+homogeneous compression outer inf expected excess 0.0
+homogeneous compression far 0.0 expected excess 0.0047266
+homogeneous compression far 15.0 expected excess 0.0047266
+homogeneous compression far inf expected excess -0.0
+homogeneous compression all 0.0 expected excess 0.0079861
+homogeneous compression all 15.0 expected excess 0.0079512
+homogeneous compression all inf expected excess -0.0105018
+host means, optional halo shift base 0.0 [152.22  88.12 164.69]
+host means, optional halo shift base 15.0 [152.22  88.12 164.69   0.  ]
+host means, optional halo shift all 0.0 [152.22  88.12 162.51]
+host means, optional halo shift all 15.0 [148.64  84.8  158.94   3.01]
+host means, optional halo shift trend 0.0 [152.21  88.11 164.68   0.05]
+host means, optional halo shift trend 15.0 [152.21  88.11 164.68   0.05   0.  ]
+best q constrained to zero Delta losses, q=.08
+0.0 69.49999999999929 3.0774555462155604
+0.08000000000000002 68.84999999999933 141.74977465663574
+checks passed
