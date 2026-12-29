@@ -1,0 +1,143 @@
+PC-015038 Continuum de Sitter Slab Wedge SJ Verification Suite (workers=64)
+==============================================================================
+SUITE 1: Exact Analytical Building Blocks & Full-Slab M SJ Benchmark
+==============================================================================
+  [1a] Orthonormal 3-term Gegenbauer recurrence max error (ell<=15): 7.550e-15
+  [1b] ell= 0: max |O_analytic - O_quad| = 8.438e-15
+  [1b] ell= 1: max |O_analytic - O_quad| = 1.377e-14
+  [1b] ell= 3: max |O_analytic - O_quad| = 6.661e-15
+  [1b] ell=10: max |O_analytic - O_quad| = 1.033e-14
+  [1b] ell=25: max |O_analytic - O_quad| = 2.076e-14
+  [1c] J_m(tau) recurrence vs Legendre-Bessel (m<=400, tau<=1.4) max err: 1.873e-12
+  [1d] Full-slab M exact lambda_n vs quadrature max err: 6.595e-14
+       UV asymptotics at omega=200: rel_err(lam)=1.105e-05, |rho - rho_asym|=3.311e-05
+       Full-slab pure SJ state entropy S(W_SJ^M, iDelta_M) = 0.0e+00
+  [PASS] SUITE 1 PASSED
+
+==============================================================================
+SUITE 2: 3-Way Independent Verification of iDelta_O, Symplectic Purity, & H-Scaling
+==============================================================================
+  [2a] ell=0: lam[0..2]=[0.5001106 0.2427936 0.1569898] | max|D-N|=1.02e-06, max|D-Mix|=1.03e-06, |P^T T Q - I|=7.52e-15
+  [2a] ell=1: lam[0..2]=[0.2697177 0.187406  0.1325092] | max|D-N|=1.07e-06, max|D-Mix|=1.08e-06, |P^T T Q - I|=3.61e-15
+  [2a] ell=2: lam[0..2]=[0.1796828 0.1443961 0.1120642] | max|D-N|=9.65e-07, max|D-Mix|=9.98e-07, |P^T T Q - I|=1.83e-15
+  [2b] Direct 2D (36x36) causal-kernel quadrature vs Mixed-SVD (ell=0, T=1.0):
+       2D quad top 5: [0.500006 0.242673 0.157116 0.119824 0.095692]
+       Mix-SVD top 5: [0.500111 0.242794 0.15699  0.120201 0.095633]
+       Rel diffs    : [0.00021 0.0005  0.00081 0.00314 0.00061]
+  [2c] Gibbs-free convergence (ell=2, lmin=0.05, N=40/80/120): S_SJ=[0.1937075, 0.1934683, 0.1934414], |d(80-40)|=2.39e-04, |d(120-80)|=2.69e-05
+  [2d] Exact H-scaling (H=0.5): max|H^2 lam(H) - lam(1)|=0.00e+00, |S(lmin/H^2; H) - S(lmin; 1)|=0.00e+00
+  [2d] Exact H-scaling (H=2.5): max|H^2 lam(H) - lam(1)|=4.72e-16, |S(lmin/H^2; H) - S(lmin; 1)|=7.66e-15
+  [2e] Wedge own SJ state purity check S(W_SJ^O, iDelta_O) = 0.0e+00
+  [PASS] SUITE 2 PASSED
+
+==============================================================================
+SUITE 3: UV Spectral Asymptotics of iDelta_O (Lorentzian Weyl Law, WKB Ridge, Exact Limits)
+==============================================================================
+  [3a] T->0 limits (at T=0.01): W/(0.5*T^3)=0.98896, C_echo=0.0119167 (exact 0.0119090)
+       T->pi/2 limits: dW/d(ln tan T)=0.159101 (exact 1/(2pi)=0.159155), cos^2(T)*C_echo=0.0198899 (exact 1/(16pi)=0.0198944)
+       Triangle-inequality theorem C_BD_out == 0 check: 0.00e+00
+  [3b] 4D Lorentzian Weyl law & WKB edge ridge across T_max (at lam = 0.005):
+       T_max=0.40: N_tot=  56964, N_weyl=  56864.5, ratio=1.0017 | WKB ridge (ell=76): (ell+1/2)*lam_1=0.36395 (exact c_max=0.38315)
+       T_max=0.70: N_tot= 222709, N_weyl= 222540.1, ratio=1.0008 | WKB ridge (ell=80): (ell+1/2)*lam_1=0.49841 (exact c_max=0.50000)
+       T_max=1.00: N_tot= 451847, N_weyl= 451748.4, ratio=1.0002 | WKB ridge (ell=80): (ell+1/2)*lam_1=0.49986 (exact c_max=0.50000)
+       T_max=1.20: N_tot= 654253, N_weyl= 654759.6, ratio=0.9992 | WKB ridge (ell=80): (ell+1/2)*lam_1=0.49994 (exact c_max=0.50000)
+  [PASS] SUITE 3 PASSED
+
+==============================================================================
+SUITE 4: Exact Near-Horizon Rindler Eigenvalue Law & Universal C_hor = 3*zeta(3)/(8*pi^3)
+==============================================================================
+  [4a] Kontorovich-Lebedev Rindler eigenvalue check p=0.1: (2 sinh(pi p)/pi) int x K_ip^2 dx = 0.0999999997 (err=3.42e-10)
+  [4a] Kontorovich-Lebedev Rindler eigenvalue check p=0.5: (2 sinh(pi p)/pi) int x K_ip^2 dx = 0.5000000000 (err=4.24e-12)
+  [4a] Kontorovich-Lebedev Rindler eigenvalue check p=1.0: (2 sinh(pi p)/pi) int x K_ip^2 dx = 1.0000000000 (err=7.04e-12)
+  [4a] Kontorovich-Lebedev Rindler eigenvalue check p=1.5: (2 sinh(pi p)/pi) int x K_ip^2 dx = 1.5000000000 (err=9.73e-12)
+  [4b] C_hor numerical=0.0145380674 vs exact 3*zeta(3)/(8*pi^3)=0.0145380674 (err=1.51e-13)
+  [4c] Fixed-x slope dS_BD / d(ln(1/lmin)) vs exact Rindler prediction (1/(2pi)) int_{x^2}^inf S_p dp:
+       --- T_max = 0.50 (lm1=0.009 -> lm2=0.001, exact factor of 9) ---
+       x=0.142 (ell= 1-> 4): meas=0.07839, exact_Rindler=0.07024
+       x=0.332 (ell= 3->10): meas=0.05129, exact_Rindler=0.04168
+       x=0.522 (ell= 5->16): meas=0.02067, exact_Rindler=0.01825
+       x=0.617 (ell= 6->19): meas=0.01042, exact_Rindler=0.01058
+       x=0.712 (ell= 7->22): meas=0.00643, exact_Rindler=0.00555
+       x=0.806 (ell= 8->25): meas=0.00237, exact_Rindler=0.00261
+       x=0.996 (ell=10->31): meas=0.00047, exact_Rindler=0.00041
+       --- T_max = 1.00 (lm1=0.027 -> lm2=0.003, exact factor of 9) ---
+       x=0.411 (ell= 2-> 7): meas=0.04069, exact_Rindler=0.03078
+       x=0.575 (ell= 3->10): meas=0.01503, exact_Rindler=0.01359
+       x=0.739 (ell= 4->13): meas=0.00621, exact_Rindler=0.00449
+       x=0.904 (ell= 5->16): meas=0.00207, exact_Rindler=0.00107
+  [4d] ell=0 1+1D Calabrese-Cardy slope (T=1.0, 0.01->0.005): 0.167170 (exact 1/6 = 0.166667)
+  [PASS] SUITE 4 PASSED
+
+==============================================================================
+SUITE 5: Exact Decomposition of Horizon Entanglement vs Bulk Coarse-Graining & Slab-SJ Echo
+==============================================================================
+  T_max=0.50, lmin=0.0020 (ell_ent ~ 1/sqrt(lmin) = 22.4, ell_max ~ 229):
+   ell    k | (2l+1)S_BD (2l+1)S_mD (2l+1)S_mN (2l+1)S_SJ |     BD-mD     SJ-BD
+     0  113 |     0.8222     0.0010     0.7226     0.6563 |   +0.8212   -0.1659
+     2  112 |     2.8974     0.0048     2.9393     3.1847 |   +2.8926   +0.2872
+     7  110 |     5.1015     0.1507     5.8552     5.2876 |   +4.9508   +0.1861
+    15  106 |     2.2783     1.8428     1.6001     2.7850 |   +0.4355   +0.5067
+    30   97 |     0.2394     0.2614     0.2090     0.7329 |   -0.0220   +0.4934
+    60   80 |     0.1176     0.1171     0.1180     0.5156 |   +0.0004   +0.3981
+   100   56 |     0.1478     0.1478     0.1478     0.3702 |   +0.0000   +0.2224
+   130   39 |     0.1571     0.1571     0.1571     0.2678 |   +0.0000   +0.1107
+   160   23 |     0.1470     0.1470     0.1470     0.1656 |   +0.0000   +0.0186
+   190    9 |     0.1053     0.1053     0.1053     0.0668 |   +0.0000   -0.0385
+   210    3 |     0.0364     0.0364     0.0364     0.0213 |   +0.0000   -0.0152
+  [PASS] SUITE 5 PASSED
+
+==============================================================================
+SUITE 6: Full Multi-T_max, Multi-Decade Continuum SSEE Scaling Sweep (Uncapped N)
+==============================================================================
+  --- T_max = 0.30 (tan=0.3093, W=0.00991, time=10.6s) ---
+      lmins     : [0.032, 0.016, 0.008, 0.004, 0.002]
+      lm * S_SJ : [0.04467 0.11552 0.15472 0.1848  0.21247] | oct_slopes=[0.10222 0.05655 0.0434  0.03991] | Theory C_SJ=0.03289
+      lm * S_BD : [0.11289 0.11898 0.13282 0.14575 0.16124] | oct_slopes=[0.00878 0.01997 0.01866 0.02234] | Theory C_BD=0.02057
+      lm * dS   : [-0.06822 -0.00345  0.02191  0.03905  0.05123] | oct_slopes=[0.09344 0.03658 0.02473 0.01757] | Theory C_dS=0.01232 (C_echo=0.01363)
+  --- T_max = 0.50 (tan=0.5463, W=0.03774, time=98.2s) ---
+      lmins     : [0.032, 0.016, 0.008, 0.004, 0.002]
+      lm * S_SJ : [0.14254 0.18673 0.21571 0.24683 0.27686] | oct_slopes=[0.06374 0.04181 0.04489 0.04332] | Theory C_SJ=0.03731
+      lm * S_BD : [0.12216 0.14113 0.15595 0.1714  0.1877 ] | oct_slopes=[0.02737 0.02139 0.02229 0.02352] | Theory C_BD=0.02140
+      lm * dS   : [0.02039 0.0456  0.05976 0.07543 0.08916] | oct_slopes=[0.03637 0.02043 0.0226  0.0198 ] | Theory C_dS=0.01590 (C_echo=0.01746)
+  --- T_max = 0.70 (tan=0.8423, W=0.08345, time=42.4s) ---
+      lmins     : [0.032, 0.016, 0.008, 0.004]
+      lm * S_SJ : [0.21005 0.24716 0.28508 0.32197] | oct_slopes=[0.05355 0.05471 0.05322] | Theory C_SJ=0.04591
+      lm * S_BD : [0.13312 0.14896 0.16349 0.17883] | oct_slopes=[0.02285 0.02097 0.02213] | Theory C_BD=0.01983
+      lm * dS   : [0.07693 0.0982  0.12159 0.14314] | oct_slopes=[0.0307  0.03374 0.03109] | Theory C_dS=0.02608 (C_echo=0.02558)
+  --- T_max = 1.00 (tan=1.5574, W=0.16941, time=145.4s) ---
+      lmins     : [0.032, 0.016, 0.008, 0.004]
+      lm * S_SJ : [0.33186 0.39796 0.45996 0.52111] | oct_slopes=[0.09536 0.08945 0.08822] | Theory C_SJ=0.07762
+      lm * S_BD : [0.13833 0.152   0.16515 0.18013] | oct_slopes=[0.01972 0.01897 0.02161] | Theory C_BD=0.01641
+      lm * dS   : [0.19353 0.24596 0.29481 0.34098] | oct_slopes=[0.07564 0.07047 0.06661] | Theory C_dS=0.06121 (C_echo=0.05661)
+  --- T_max = 1.20 (tan=2.5722, W=0.24553, time=238.6s) ---
+      lmins     : [0.048, 0.024, 0.012, 0.006]
+      lm * S_SJ : [0.47937 0.61324 0.74185 0.86514] | oct_slopes=[0.19313 0.18554 0.17788] | Theory C_SJ=0.15578
+      lm * S_BD : [0.14357 0.15595 0.16808 0.1838 ] | oct_slopes=[0.01786 0.0175  0.02268] | Theory C_BD=0.01526
+      lm * dS   : [0.3358  0.45729 0.57377 0.68135] | oct_slopes=[0.17527 0.16804 0.1552 ] | Theory C_dS=0.14052 (C_echo=0.13229)
+
+  Echo amplification T=1.20 / T=0.50: measured=7.837x vs exact analytical=7.576x
+
+  SUMMARY TABLE (Leading coefficient of (1/(H^2 lmin))*ln(1/(H^2 lmin))):
+  T_max |  C_SJ_th  C_SJ_num |  C_BD_th C_BD_conv |  C_dS_th  C_dS_num | C_echo/C_hor
+   0.30 |  0.03289   0.03991 |  0.02057   0.01866 |  0.01232   0.01757 |         0.94x
+   0.50 |  0.03731   0.04332 |  0.02140   0.02229 |  0.01590   0.01980 |         1.20x
+   0.70 |  0.04591   0.05322 |  0.01983   0.02097 |  0.02608   0.03109 |         1.76x
+   1.00 |  0.07762   0.08822 |  0.01641   0.01897 |  0.06121   0.06661 |         3.89x
+   1.20 |  0.15578   0.17788 |  0.01526   0.01750 |  0.14052   0.15520 |         9.10x
+  [PASS] SUITE 6 PASSED
+
+==============================================================================
+SUITE 7: Exact Continuum-to-Causal-Set Reconciliation (Surya-Nomaan-Yazdi 2008.07697)
+==============================================================================
+  T_max |  V_O/V_M (V_O/V_M)^3/4 | N_O/N_M (exact) | misalign | C_SJ/C_hor
+   0.30 |  0.40308       0.50587 |         0.33494 |    1.51x |      2.26x
+   0.50 |  0.33426       0.43961 |         0.23146 |    1.90x |      2.57x
+   0.70 |  0.25953       0.36361 |         0.13966 |    2.60x |      3.16x
+   1.00 |  0.13670       0.22482 |         0.04485 |    5.01x |      5.34x
+   1.20 |  0.05901       0.11973 |         0.01443 |    8.30x |     10.72x
+   1.40 |  0.00928       0.02989 |         0.00191 |   15.62x |     46.83x
+  [PASS] SUITE 7 PASSED
+
+==============================================================================
+ALL 7 VERIFICATION SUITES PASSED (total elapsed: 917.8s)
+==============================================================================
