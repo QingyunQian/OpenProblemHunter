@@ -286,7 +286,7 @@ h1 em { font-style: normal; color: var(--green); }
 .mq-t {
   display: flex;
   width: max-content;
-  animation: mq 28s linear infinite;
+  animation: mq 34s linear infinite;
   will-change: transform;
 }
 .mq:hover .mq-t, .mq:focus-within .mq-t { animation-play-state: paused; }
