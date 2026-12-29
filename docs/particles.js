@@ -109,44 +109,52 @@
       };
     })(),
 
-    // 3D Twisted Laguerre-Gaussian (LG) OAM optical vortex beam (l = 3) trapping an ultracold
-    // golden atom cloud at the focal waist.
-    // Tag 6: 3 intertwined helical constant-phase ribbons (l = 3).
-    // Tag 5: hyperbolic beam envelope streamlines with Gouy phase twist.
-    // Tag 18: golden ultracold atom cloud trapped at u = 0.
-    // Tag 9: framing aperture rings at u = ±1.18 and focal waist ring at u = 0.
+    // 4x4 Rydberg atom array with sequential descending ruby-red laser beams & blockade spheres.
+    // Exact N = 14,400:
+    //   Tag 5  (640):   quiet optical-plane 4x4 lattice grid at y = -0.14.
+    //   Tag 6  (7,680): 16 programmable hyperbolic ruby-red laser beams (y in [-0.82, +1.18]).
+    //   Tag 18 (1,920): 16 trapped ultracold atoms flashing rose-gold -> emerald Rydberg glow.
+    //   Tag 9  (4,160): 16 Rydberg blockade spheres (180 Fibonacci shell + 80 equatorial ring each).
+    // Firing sequence seq in [0, 0.94] is packed into p.w = (tag - 0.40) + 0.80 * seq.
     am: (() => {
       const points = [];
-      const RIBBON = 7200, ENV = 4200, CLOUD = 2000, RINGS = 1000;
-      for (let i = 0; i < RIBBON; i++) {
-        const strand = i % 3;
-        const k = Math.floor(i / 3);
-        const u = -1.25 + 2.5 * ((k + Math.random()) / (RIBBON / 3));
-        const rf = Math.pow(Math.random(), 0.72) * 0.999;
-        points.push([u, strand + rf, gauss(0.18), 6]);
+      let s = 20261229;
+      const sr = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+      const GA = 2.399963229728653, spacing = 0.48, yAtom = -0.14;
+      const sites = [];
+      let ordA = 0, ordB = 0;
+      for (let ix = 0; ix < 4; ix++) for (let iz = 0; iz < 4; iz++) {
+        const sub = (ix + iz) % 2;
+        const seq = sub === 0 ? (ordA++ / 8) * 0.44 : 0.50 + (ordB++ / 8) * 0.44;
+        sites.push({ idx: ix * 4 + iz, x: (ix - 1.5) * spacing, z: (iz - 1.5) * spacing, seq });
       }
-      const LINES = 42, PER_LINE = ENV / LINES;
-      for (let i = 0; i < ENV; i++) {
-        const line = i % LINES;
-        const k = Math.floor(i / LINES);
-        const u = -1.25 + 2.5 * ((k + Math.random() * 0.9) / PER_LINE);
-        const phi0 = (line / LINES) * TAU;
-        const r0 = line % 3 === 0 ? 0.54 + 0.16 * Math.sin(line * 1.7) : (line % 2 === 0 ? 0.86 : 1.0);
-        points.push([u, phi0, Math.max(0.32, Math.min(1.0, r0)), 5]);
+      for (let k = 0; k < 4; k++) {
+        const c = (k - 1.5) * spacing;
+        for (let i = 0; i < 80; i++) points.push([-0.92 + 1.84 * ((i + sr() * 0.4) / 80), yAtom, c, 5]);
       }
-      for (let i = 0; i < CLOUD; i++) {
-        const phi = rand(TAU), cost = rand(1, -1), sint = Math.sqrt(1 - cost * cost);
-        const r = 0.175 * Math.pow(Math.random(), 0.44);
-        points.push([r * sint * Math.cos(phi), r * cost, r * sint * Math.sin(phi), 18]);
+      for (let k = 0; k < 4; k++) {
+        const c = (k - 1.5) * spacing;
+        for (let i = 0; i < 80; i++) points.push([c, yAtom, -0.92 + 1.84 * ((i + sr() * 0.4) / 80), 5]);
       }
-      for (let i = 0; i < RINGS; i++) {
-        if (i < 600) {
-          const side = i < 300 ? -1.18 : 1.18;
-          const a = ((i % 300) + Math.random() * 0.4) / 300 * TAU;
-          points.push([side, a, 0.585 + gauss(0.008), 9]);
-        } else {
-          const a = ((i - 600) + Math.random() * 0.4) / 400 * TAU;
-          points.push([0, a, 0.245 + gauss(0.006), 9]);
+      for (const st of sites) {
+        const w = 5.60 + 0.80 * st.seq;
+        for (let i = 0; i < 480; i++) {
+          points.push([st.x, -0.82 + 2.00 * ((i + sr() * 0.65) / 480), st.z, w]);
+        }
+      }
+      for (const st of sites) {
+        const w = 17.60 + 0.80 * st.seq;
+        for (let i = 0; i < 120; i++) {
+          points.push([st.x, st.z, 0.068 * Math.pow(sr(), 0.50), w]);
+        }
+      }
+      for (const st of sites) {
+        const w = 8.60 + 0.80 * st.seq;
+        for (let i = 0; i < 180; i++) {
+          points.push([st.idx, 1 - 2 * ((i + 0.5) / 180), i * GA, w]);
+        }
+        for (let i = 0; i < 80; i++) {
+          points.push([st.idx + 16, 0, (i / 80) * TAU, w]);
         }
       }
       return i => points[i];
@@ -397,51 +405,80 @@
         return at;
       }
       if (tag == 5. || tag == 6. || tag == 9. || tag == 18.) {
+        float yAtom = -0.14;
+        float cyc = fract(time / 7.2);
+        float spin = time * 0.18;
         vec3 at;
+        float sz = 0.58;
         if (tag == 6.) {
-          float u = p.x;
-          float strand = floor(p.y);
-          float rf = fract(p.y);
-          float wu = 0.24 * sqrt(1.0 + (u / 0.52) * (u / 0.52));
-          float wb = exp(-u * u * 4.4);
-          float phi = strand * 2.094395 + 2.75 * u - time * 2.7 + p.z * 0.22;
-          float r = wu * (0.68 + 0.32 * rf);
-          at = vec3(u, r * sin(phi), r * cos(phi));
-          lo = mix(vec3(.03, .44, .94), vec3(0., .96, .48), 0.28 + 0.72 * wb);
-          hi = mix(vec3(.28, .92, .98), vec3(.78, 1., .92), wb * 0.85);
-          boost = (0.42 + 0.95 * wb) * smoothstep(1.28, 0.90, abs(u));
-          boost *= 0.76 + 0.24 * sin(phi * 0.5 + time * 1.4 + u * 2.0);
-        } else if (tag == 5.) {
-          float u = p.x;
-          float wu = 0.24 * sqrt(1.0 + (u / 0.52) * (u / 0.52));
-          float r = wu * p.z;
-          float phi = p.y + 0.55 * atan(u, 0.52) - time * 0.45;
-          at = vec3(u, r * sin(phi), r * cos(phi));
-          lo = vec3(.02, .42, .92);
-          hi = vec3(.24, .88, .98);
-          boost = (0.16 + 0.32 / (1.0 + 1.4 * u * u)) * smoothstep(1.28, 0.88, abs(u));
+          float seq = clamp((p.w - 5.60) / 0.80, 0.0, 1.0);
+          float age = mod(cyc - seq + 1.0, 1.0);
+          float headY = mix(1.18, -0.82, smoothstep(0.0, 0.18, age));
+          float pulseOn = smoothstep(0.0, 0.03, age) * smoothstep(0.46, 0.30, age);
+          float y = p.y;
+          float dy = y - yAtom;
+          float wy = 0.038 * sqrt(1.0 + (dy / 0.28) * (dy / 0.28));
+          float rFrac = seed > 0.75 ? 1.0 : sqrt(fract(seed * 31.73));
+          float phi = fract(seed * 97.31) * 6.283185 + time * 0.45;
+          float r = wy * rFrac;
+          at = vec3(p.x + r * cos(phi), y, p.z + r * sin(phi));
+          float waist = exp(-dy * dy * 10.5);
+          float belowTip = smoothstep(headY - 0.08, headY + 0.04, y);
+          float tipHot = exp(-((y - headY) / 0.12) * ((y - headY) / 0.12)) * step(age, 0.20);
+          float stream = 0.72 + 0.28 * sin(y * 22.0 + time * 18.0);
+          float activeBeam = belowTip * pulseOn * stream;
+          float fadeEnds = smoothstep(1.20, 0.96, y) * smoothstep(-0.84, -0.58, y);
+          lo = mix(vec3(1., .09, .14), vec3(1., .34, .22), waist + 0.4 * tipHot);
+          hi = mix(vec3(1., .46, .34), vec3(1., .90, .68), clamp(waist * 0.72 + tipHot, 0., 1.));
+          boost = (0.06 * (0.65 + 0.8 * waist) + activeBeam * (0.76 + 0.92 * waist + 1.05 * tipHot)) * fadeEnds;
+          sz = 0.62 + 0.22 * tipHot;
         } else if (tag == 18.) {
-          float a = time * 2.8;
-          vec3 q = p.xyz;
-          q.yz = mat2(cos(a), sin(a), -sin(a), cos(a)) * q.yz;
-          at = q * (1.0 + 0.05 * sin(time * 3.4));
-          lo = vec3(.96, .34, .02);
-          hi = vec3(1., .84, .36);
-          boost = 0.26 + 0.52 * exp(-dot(p.xyz, p.xyz) * 72.0);
+          float seq = clamp((p.w - 17.60) / 0.80, 0.0, 1.0);
+          float age = mod(cyc - seq + 1.0, 1.0);
+          float hitAge = (age - 0.10) / 0.06;
+          float impact = exp(-hitAge * hitAge);
+          float blockEnv = smoothstep(0.08, 0.16, age) * smoothstep(0.56, 0.34, age);
+          float phi = fract(seed * 53.71) * 6.283185;
+          float ct = fract(seed * 19.37) * 2.0 - 1.0;
+          float sn = sqrt(max(0.0, 1.0 - ct * ct));
+          float vib = 1.0 + 0.10 * impact;
+          at = vec3(p.x, yAtom, p.y) + vec3(sn * cos(phi), ct, sn * sin(phi)) * (p.z * vib);
+          lo = mix(vec3(1., .34, .08), vec3(0., .96, .56), blockEnv * 0.8);
+          lo = mix(lo, vec3(1., .46, .22), impact * 0.75);
+          hi = mix(vec3(1., .86, .52), vec3(.86, 1., .95), blockEnv * 0.7);
+          boost = 0.46 + 0.95 * impact + 0.42 * blockEnv;
+          sz = 0.66 + 0.18 * impact;
+        } else if (tag == 9.) {
+          float seq = clamp((p.w - 8.60) / 0.80, 0.0, 1.0);
+          float age = mod(cyc - seq + 1.0, 1.0);
+          float blockEnv = smoothstep(0.08, 0.16, age) * smoothstep(0.56, 0.34, age);
+          float isRing = step(15.5, p.x);
+          float siteIdx = floor(p.x - isRing * 16.0 + 0.5);
+          float ix = floor(siteIdx * 0.25 + 0.001);
+          float iz = siteIdx - ix * 4.0;
+          float sx = (ix - 1.5) * 0.48;
+          float szSite = (iz - 1.5) * 0.48;
+          float ny = p.y;
+          float th = p.z;
+          float nr = sqrt(max(0.0, 1.0 - ny * ny));
+          float rb = 0.06 + 0.30 * blockEnv;
+          at = vec3(sx, yAtom, szSite) + vec3(nr * cos(th), ny, nr * sin(th)) * rb;
+          lo = vec3(0., .88, .56);
+          hi = vec3(.52, .96, 1.);
+          boost = blockEnv * (isRing > 0.5 ? 0.64 : 0.26);
+          sz = isRing > 0.5 ? 0.58 : 0.48;
         } else {
-          float u = p.x;
-          float phi = p.y + (abs(u) < 0.1 ? -time * 0.55 : time * 0.15 * sign(u));
-          at = vec3(u, p.z * sin(phi), p.z * cos(phi));
-          lo = abs(u) < 0.1 ? vec3(.96, .52, .08) : vec3(.06, .52, .90);
-          hi = abs(u) < 0.1 ? vec3(1., .86, .48) : vec3(.48, .96, .98);
-          boost = abs(u) < 0.1 ? 0.22 : 0.36;
+          at = p.xyz;
+          lo = vec3(.08, .28, .44);
+          hi = vec3(.24, .58, .76);
+          boost = 0.20;
+          sz = 0.44;
         }
-        float roll = -0.30;
-        at.xy = mat2(cos(roll), sin(roll), -sin(roll), cos(roll)) * at.xy;
-        at = at * 0.85 + vec3(0.08, -0.05, 0.0);
-        drift = .004;
-        vec4 put = solid(at, 0.36, 0.34, size, glow);
-        size *= (tag == 18. ? 0.50 : 0.50);
+        at.xz = mat2(cos(spin), sin(spin), -sin(spin), cos(spin)) * at.xz;
+        at = at * 0.84 + vec3(0.04, -0.16, 0.0);
+        drift = .0025;
+        vec4 put = solid(at, 0.24, 0.36, size, glow);
+        size *= sz * 1.25;
         glow *= boost;
         return put;
       }

@@ -30,6 +30,7 @@ a { color: inherit; text-decoration: none; }
   color: #ffb347; font-size: 30px; white-space: nowrap; opacity: 0; transition: opacity .6s;
 }
 .formula.on { opacity: 1; }
+.formula[data-for=am] { top: 13.5%; color: #ffb347; font-size: min(23px, 1.56vw); }
 .formula[data-for=dy] { top: 13%; color: #7dff96; font-size: min(22px, 1.5vw); }
 .formula[data-for=fl] { top: 13%; color: #66e8ff; font-size: min(21px, 1.45vw); }
 
@@ -462,7 +463,7 @@ footer a:hover { color: var(--green); }
   .share-wrap { align-self: flex-end; order: -1; }
   .share-btn { min-width: auto; padding: 8px 14px; font-size: 13.5px; }
   .formula { left: 50%; top: 12%; font-size: 22px; }
-  .formula[data-for=dy], .formula[data-for=fl] { top: 10.5%; font-size: 13px; }
+  .formula[data-for=dy], .formula[data-for=am], .formula[data-for=fl] { top: 10.5%; font-size: 13px; }
   .stats { grid-template-columns: 1fr 1fr; }
   .stats div { padding: 22px var(--pad); }
   .field { padding: 52svh var(--pad) 60px; background: linear-gradient(transparent 36svh, var(--bg) 50svh); }
