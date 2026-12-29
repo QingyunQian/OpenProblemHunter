@@ -1,0 +1,17 @@
+t  min(By)  center(By)  max(Bt)  min(Bt)  total E/E0  core E/E0
+0.0 -1.0 -1.0 1.0 1.0 1.0 0.983539
+16.0 -1.055356 -1.000591 1.485601 0.621521 1.0 0.955123
+160.0 -1.130025 -0.973908 1.524693 0.224581 1.0 0.879247
+921.6 -1.099483 -1.099456 1.451485 0.12565 1.0 0.765279
+3686.4 -0.112526 -0.020208 1.503969 0.080537 1.0 0.368962
+7372.8 0.168356 0.297333 1.579228 0.172441 1.0 0.194855
+D=.1 0.232826 0.263797 1.29612 0.258993 0.568113 0.184585
+Fresnel center crossing T 0.3832706
+uniform bound T 0.6366198
+width, By center at Fresnel crossing 48 -0.088184
+width, By center at Fresnel crossing 96 -0.044288
+width, By center at Fresnel crossing 144 -0.02951
+minutes, AU, duty for .2 AU, rounding window/min 39.66667 0.00512 0.02561 37.12644 42.48436
+minutes, AU, duty for .2 AU, rounding window/min 115.39458 0.02032 0.10159 104.17936 129.10521
+minutes, AU, duty for .2 AU, rounding window/min 2573.05195 0.45717 2.28585 1698.41784 5197.28556
+PASS

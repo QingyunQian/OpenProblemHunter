@@ -1,0 +1,28 @@
+P,m,extra,shortest span, delay lower infimum 300.0 0 0 195.0 75.0
+P,m,extra,shortest span, delay lower infimum 300.0 1 0 168.0 75.0
+P,m,extra,shortest span, delay lower infimum 300.0 2 0 141.0 66.0
+P,m,extra,shortest span, delay lower infimum 300.0 2 12 117.0 42.0
+P,m,extra,shortest span, delay lower infimum 330.0 0 0 225.0 82.5
+P,m,extra,shortest span, delay lower infimum 330.0 1 0 198.0 82.5
+P,m,extra,shortest span, delay lower infimum 330.0 2 0 171.0 82.5
+P,m,extra,shortest span, delay lower infimum 330.0 2 12 147.0 64.5
+P,m,extra,shortest span, delay lower infimum 360.0 0 0 255.0 90.0
+P,m,extra,shortest span, delay lower infimum 360.0 1 0 228.0 90.0
+P,m,extra,shortest span, delay lower infimum 360.0 2 0 201.0 90.0
+P,m,extra,shortest span, delay lower infimum 360.0 2 12 177.0 87.0
+delay, stages, tau, gain 16.0 1 16.514 0.953955
+delay, stages, tau, gain 33.0 1 38.159 0.809017
+delay, stages, tau, gain 44.0 1 58.331 0.669131
+delay, stages, tau, gain 138.0 2 199.811 0.064627
+delay, stages, tau, gain 243.0 3 1838.479 2.3e-05
+delay, stages, tau, gain 274.0 4 192.345 0.004815
+constructed finite-packet CCF lag 0.0
+constructed finite-packet CCF lag 15.75
+constructed finite-packet CCF lag 32.75
+constructed finite-packet CCF lag 43.75
+constructed finite-packet CCF lag 137.75
+constructed finite-packet CCF lag 242.75
+constructed finite-packet CCF lag 273.75
+mix, power eigenvalues 0 [-0.       -0.        0.        3.457885]
+mix, power eigenvalues 0.3 [-0.        0.        0.056943  3.727852]
+PASS
