@@ -1,0 +1,9 @@
+physical layers vs Walsh recurrence: 840 rounds, n = 2..128
+calibrated Gaussian phase covariance: 21 matrices, including off-diagonals
+log2(n) =   8, mean relative q variance g=2^(1/4): 11.2958054, g=sqrt(2): 25.0195312
+log2(n) =  64, mean relative q variance g=2^(1/4): 12.8033009, g=sqrt(2): 235.0000000
+log2(n) = 512, mean relative q variance g=2^(1/4): 12.8033009, g=sqrt(2): 1915.0000000
+power-of-two resource and mixed-input gain schedules: 16
+Fourier feedforward: exact symbolic rows, CCR and wrong-sign control
+preparation label bijection for cutoffs 1..64
+fixed nonlinear frequency: inverse gain, derivative, 60 harmonic expansions
