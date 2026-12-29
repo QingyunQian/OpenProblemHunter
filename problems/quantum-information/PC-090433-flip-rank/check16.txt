@@ -1,0 +1,22 @@
+rank 1 multiplicities {8: 1} spectra 1
+rank 1 multiplicities {12: 1} spectra 1
+rank 1 multiplicities {14: 1} spectra 1
+rank 1 multiplicities {16: 1} spectra 1
+rank 2 multiplicities {0: 1, 8: 2} spectra 3
+rank 2 multiplicities {1: 1, 7: 2} spectra 3
+rank 2 multiplicities {2: 1, 6: 2} spectra 3
+rank 2 multiplicities {4: 3} spectra 1
+rank 2 multiplicities {4: 2, 8: 1} spectra 3
+rank 3 multiplicities {0: 3, 4: 4} spectra 7
+rank 3 multiplicities {0: 1, 2: 4, 4: 2} spectra 21
+rank 3 multiplicities {1: 3, 3: 4} spectra 7
+rank 3 multiplicities {2: 7} spectra 1
+rank 4 multiplicities {0: 7, 2: 8} spectra 15
+rank 4 multiplicities {0: 3, 1: 8, 2: 4} spectra 105
+rank 4 multiplicities {1: 15} spectra 1
+rank 5 multiplicities {0: 15, 1: 16} spectra 31
+all rank-two odd overlaps stay in one label plane after the rank-three exclusion
+rank-four exceptional pairs 6
+full four-space hyperplanes 30 planes 140
+symmetric matrices tested 33866
+PASS

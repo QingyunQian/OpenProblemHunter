@@ -1,0 +1,17 @@
+# Research and verification record for PC-90433
+
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+
+OpenAI Codex assisted with the literature check, proof development, program design and writing. This is a partial record. The times below are UTC on 2026-12-29. The checks used Python 3, only the standard library, one remote CPU process per check at nice level 19 and no GPU. Elapsed times include scheduling delays on shared machines.
+
+## Development
+
+* The [official problem statement](https://github.com/OpenRSI-Foundation/physics-commons/issues/3548) requires all logical qubits on one fixed encoding and only physical powers of T. The [earlier partial result](https://github.com/OpenRSI-Foundation/physics-commons/issues/3989) supplies the moment argument and the weight-14 threshold. An all-state GitHub issue search for PC-90433 returned these two entries. We read the text of both.
+* The literature check included [Li et al., arXiv:2612.39619, page 8](https://arxiv.org/pdf/2612.39619#page=8) and [page 51](https://arxiv.org/pdf/2612.39619#page=51). The logical complement is initialized to zero in their addressability definition, and the physical synthesis in (5.60) uses a higher level. Promoting logical constraints to same-block stabilizers would force a generator at least as heavy as the original distance. This motivated a direct obstruction.
+* By 03:13:49 the first remote scratch directory was ready. The first version treated size fifteen by studying overlaps of a minimum-weight basis and using the common translation of doubled label pairs. A preliminary script redundantly permuted identical weights and was stopped. The revised [check.py](../check.py) skips those duplicate permutations.
+* 03:20:01–03:20:02. The [size-fifteen checks](../checks.txt) passed. The proof was then strengthened by quotienting out weight-at-most-four Z relations and lifting the remaining commutation tests by rank. This removes a constant-factor loss in the first bound.
+* 03:41:23–03:44:10. After intermittent SSH timeouts the exploratory [profile enumeration](profiles.py) ran to completion on a second remote CPU host. It covered ranks one through five. At length seventeen the numbers of labelled spectra at ranks two through five were 6, 28, 840 and 13,888. The main proof gives an analytic count of the possible shapes and uses only those shapes.
+* 03:42:55–03:43:25. In a separate process on that host, [check16.py](../check16.py) verified [the table and finite tests](../check16.txt) through sixteen. The original center-based correction for two-dimensional labels was replaced by a symmetric binary system, giving disjoint representatives without an extra weight cost. The punctured and unpunctured affine four-space cases were combined.
+* 03:49:06–03:49:07. The [size-seventeen check](../check17.py) independently [verified the excess budgets, intersections and exceptional local example](../check17.txt). A multiplicity formula was corrected in the draft to distinguish ranks three and four. In rank three the example satisfies all single-row moment identities. The unrestricted weight-seventeen case remains open.
+
+The final argument depends on the stated gate and stabilizer hypotheses. The checks illustrate the finite identities. They provide no numerical evidence for a global construction or for exclusion of the exceptional profile.

@@ -1,0 +1,13 @@
+rank two weights and multiplicities (8, 12, 14) (3, 5, 9)
+rank 3 excesses (4, 4, 4) multiplicities {1: 3, 3: 3, 5: 1}
+rank 4 excesses (4, 4, 4, 4) multiplicities {0: 4, 1: 6, 2: 4, 3: 1}
+distinct triple-sum tests 4 common points 3
+rank 5 excesses (4, 4, 4, 4, 4, 4) multiplicities {0: 15, 1: 15, 2: 1}
+distinct triple-sum tests 10 common points 2
+exceptional local example, nonempty affine cuts of size at most eight
+(1, 1, 1, 1, 1, 1, 1) 3
+(1, 1, 1, 1, 2, 2) 18
+(1, 3, 3) 6
+(2, 2, 2) 3
+(4,) 1
+PASS
