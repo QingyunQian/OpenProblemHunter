@@ -1,0 +1,35 @@
+Fig5a_PCFS_0p3mW df 13
+G 1 2 delta b, score [1.06717 6.18135]
+G 2 3 delta b, score [ 1.03414 61.87975]
+affine reset, r and score [0.61998 8.36254]
+Fig5b_PCFS_1mW df 26
+G 1 2 delta b, score [ 1.09668 15.94473]
+G 2 3 delta b, score [  1.9846 247.8922]
+affine reset, r and score [ 0.55142 18.60074]
+Fig5c_PCFS_2mW df 13
+G 1 2 delta b, score [ 0.78142 13.79932]
+G 2 3 delta b, score [  1.27347 772.29346]
+affine reset, r and score [ 0.58201 14.26615]
+Fig5d_PCFS_4mW df 26
+G 1 2 delta b, score [1.000000e-05 2.436344e+01]
+G 2 3 delta b, score [  0.81856 379.20462]
+affine reset, r and score [ 0.99999 24.36343]
+2 0 L,g,r,lower,observed upper, G lower and upper [0.910793 0.053956 0.533123 0.158228 0.011893 3.129294 1.597149]
+3 0 L,g,r,lower,observed upper, G lower and upper [0.898475 0.04068  0.501648 0.124732 0.05589  2.848018 1.759755]
+3 0.01 L,g,r,lower,observed upper, G lower and upper [0.888475 0.02068  0.433605 0.093214 0.06589  2.160579 2.045074]
+3 0.02 L,g,r,lower,observed upper, G lower and upper [8.784750e-01 6.800000e-04 2.077480e-01 3.854900e-02 7.589000e-02
+ 1.549437e+00 2.333799e+00]
+reset weights cross-check [1.46779927e-05 3.16227766e-04] 0.030896532422305917 0.06905056220182626
+T2, total rate as labeled 2.575636957273388 153.3175
+h,z,b,C1,G2,J2,Delta [0.6782404 0.4723666 1.1120434 0.5136237 0.151291  0.2589406 0.1076496]
+two settings, expected hours at quoted rate, 2 us bin 1181.7185181143159
+Gaussian binning bound for OU over 31-33 us 0.000218639558549235
+Gaussian fourier closure error for h relative error 3% 0.009502919223712918
+20 us uniform bin C1, C2, D [0.514875 0.154215 0.001445]
+20 us uniform bin C1, C2, D [0.51482  0.260402 0.107696]
+20 us pair-hours label rate and 1 kcps [118.1719   2.7778]
+Gaussian direct increment simulation [0.513624 0.150959]
+Gaussian mean, sd, 1%, 99%, fraction above midpoint [-3.5200e-04  1.5128e-02 -3.6400e-02  3.4220e-02  6.7000e-05]
+reset direct increment simulation [0.513732 0.25986 ]
+reset mean, sd, 1%, 99%, fraction above midpoint [0.107326 0.015101 0.071629 0.141592 0.999733]
+PASS
