@@ -1,0 +1,69 @@
+==========================================================================
+SUITE 1: EXACT ANALYTICAL THEOREMS 1-3 (BIFURCATION, BLOCH-HOPF, KTHNY)
+==========================================================================
+  [Thm 1] alpha=0.02: Mc= 10.0897 (ref  10.0897, err=1.4e-05), v0(1.5Mc)=0.38823, v0(3Mc)=0.90863
+  [Thm 1] alpha=0.10: Mc= 20.6666 (ref  20.6666, err=4.2e-05), v0(1.5Mc)=0.67989, v0(3Mc)=1.47013
+  [Thm 1] alpha=0.50: Mc= 65.3875 (ref  65.3875, err=3.3e-05), v0(1.5Mc)=1.30329, v0(3Mc)=2.73237
+  [Thm 1] alpha=2.00: Mc=299.2497 (ref 299.2497, err=7.3e-06), v0(1.5Mc)=2.66999, v0(3Mc)=5.65476
+  [Thm 1] Large-M asymptotic check (M=5000, alpha=0.10): v0=19.3944 vs sqrt(M/4pi)=19.9471 (rel=0.0277)
+  [Thm 2] Collective sub-threshold Hopf check (alpha=0.10, phi=0.03): Mc_cryst/Mc=0.9407 < 1
+  [Thm 2] alpha=0.10, M=  31.00: phi_stab=0.10679 (ref 0.10679), wK=0.5988, Mc_drift/M=2.57, K3star/M=0.925
+  [Thm 2] alpha=0.10, M=  62.00: phi_stab=0.17141 (ref 0.17141), wK=1.3394, Mc_drift/M=3.18, K3star/M=1.137
+  [Thm 2] alpha=0.10, M= 206.67: phi_stab=0.26450 (ref 0.26450), wK=3.4275, Mc_drift/M=3.59, K3star/M=1.258
+  [Thm 2] alpha=0.02, M=  30.27: phi_stab=0.12462 (ref 0.12462), wK=0.7071, Mc_drift/M=3.10, K3star/M=1.034
+  [Thm 2] alpha=0.50, M= 196.16: phi_stab=0.22546 (ref 0.22546), wK=2.9287, Mc_drift/M=2.71, K3star/M=1.142
+  [Thm 2] alpha=2.00, M= 897.75: phi_stab=0.27002 (ref 0.27002), wK=6.9663, Mc_drift/M=1.94, K3star/M=1.085
+  [Thm 2] alpha=0.50, M= 103.33: phi_stab=0.16426 (ref 0.16426), wK=1.5798, Mc_drift/M=2.32, K3star/M=1.037
+  [Thm 2] Exact pair potential at alpha=0.10, phi=0.158 (a0=4.792): U=3.68324e-02, n_eff=1.096 < 6 (KTHNY-soft)
+  [Thm 2] Re-entrant bare KTHNY Tm(phi) at alpha=0.10, M=62: phi=0.12:0.09212 < phi=0.14:0.09266 > phi=0.16:0.09055 > phi=0.20:0.08028
+SUITE 1 PASSED.
+
+==========================================================================
+SUITE 2: LIVE C++17 PSEUDOSPECTRAL SOLVER & VORONOI ANALYZER BENCHMARKS
+==========================================================================
+  [Build] Compiled marangoni_sim and analyze_traj cleanly with g++ (-O3 -std=c++17).
+  [Bench 2A] Single-particle: sub-threshold v=7.62e-05; M=1.5Mc v_sim=0.679920 vs v_th=0.679901 (rel=2.92e-05)
+  [Bench 2B] Pair force (r=4, alpha=0.1, M=40): sim=0.8447539 vs exact=0.8447543 (rel=4.82e-07), |vx0+vx1|=0.00e+00
+  [Bench 2C] Bloch-Hopf crystal threshold (Mc_cryst=48.34): M=44 vrms 0.0268->0.00012 (decay); M=52 vrms 0.0318->0.0740 (growth, ratio=629x)
+  [Bench 2D] Live Active Hopf (phi=0.164): vrms=0.336, fdef=0.0000, min_Cv=-0.953, max_Cv_recoil=+0.951, pos_dC6=3
+  [Bench 2D] Live Active Arrest (phi=0.22, rand): vrms=0.01074 -> 0, fdef=0.0556 (frozen polycrystal), C6_end=0.9444
+  [Bench 2D] Live Matched Eq KTHNY (T=0.062): vrms=0.366, fdef=0.0380, min_Cv=-0.020, pos_dC6=0
+SUITE 2 PASSED.
+
+==========================================================================
+SUITE 3: ARCHIVED 116-RUN PHASE DIAGRAM, FSS & N=1024 KTHNY CONTROL AUDIT
+==========================================================================
+  [Data] Loaded 116 archived simulation runs from data/all_campaigns_summary.csv.
+  [Slice] sweep_M1.5      (alpha=0.10, M=  31.00): phi_on=0.0878, phi_stab=0.1068, ratio=0.822
+  [Slice] sweep_M2.0      (alpha=0.10, M=  41.33): phi_on=0.1170, phi_stab=0.1357, ratio=0.862
+  [Slice] fine_scan_N256  (alpha=0.10, M=  62.00): phi_on=0.1551, phi_stab=0.1714, ratio=0.905
+  [Slice] sweep_M5.0      (alpha=0.10, M= 103.33): phi_on=0.1964, phi_stab=0.2123, ratio=0.925
+  [Slice] sweep_M10       (alpha=0.10, M= 206.67): phi_on=0.2555, phi_stab=0.2645, ratio=0.966
+  [Slice] sweep_a002_3Mc  (alpha=0.02, M=  30.27): phi_on=0.1089, phi_stab=0.1246, ratio=0.874
+  [Slice] sweep_a050_3Mc  (alpha=0.50, M= 196.16): phi_on=0.2032, phi_stab=0.2255, ratio=0.901
+  [Slice] sweep_a200_3Mc  (alpha=2.00, M= 897.75): phi_on=0.2432, phi_stab=0.2700, ratio=0.901
+  [Slice] sweep_a002_M62  (alpha=0.02, M=  62.00): phi_on=0.1690, phi_stab=0.1829, ratio=0.924
+  [Slice] sweep_a050_M103 (alpha=0.50, M= 103.33): phi_on=0.1402, phi_stab=0.1643, ratio=0.853
+  [Check] All monotonic M-shift and dual-sign alpha-shift laws verified.
+  [N=1024 KTHNY vs Active] Matched eta6_sub (0.133 vs 0.129), Deff (0.00210 vs 0.00273):
+    Defect fraction: EQ=0.1186 vs ACTIVE=0.0023 (ratio = 51.6x!)
+    Liquid rho_var:  ACTIVE(0.155)=0.0081 vs EQ(0.068)=0.0028 (ratio = 2.89x)
+    Active Hopf crystal (phi=0.164): vrms=0.51225, fdef=0.0000, gP6=0.8780, eta6_sub=0.027
+  [Thm 3 EQ]     T0060: pos_dC6= 0/25, min_Cv=-0.0029, w_peak=0.008
+  [Thm 3 EQ]     T0062: pos_dC6= 0/25, min_Cv=-0.0003, w_peak=0.024
+  [Thm 3 EQ]     T0065: pos_dC6= 0/25, min_Cv=-0.0008, w_peak=0.016
+  [Thm 3 EQ]     T0068: pos_dC6= 0/25, min_Cv=-0.0015, w_peak=0.008
+  [Thm 3 ACTIVE] phi0155: pos_dC6= 2/25, min_Cv=-0.6653, w_peak=1.092 vs Thm2 wK=1.110 (rel=0.016)
+  [Thm 3 ACTIVE] phi0159: pos_dC6= 8/25, min_Cv=-0.9111, w_peak=1.178 vs Thm2 wK=1.163 (rel=0.013)
+  [Thm 3 ACTIVE] phi0161: pos_dC6=10/25, min_Cv=-0.9452, w_peak=1.210 vs Thm2 wK=1.190 (rel=0.017)
+  [Thm 3 ACTIVE] phi0162: pos_dC6= 8/25, min_Cv=-0.9598, w_peak=1.225 vs Thm2 wK=1.204 (rel=0.018)
+  [Thm 3 ACTIVE] phi0164: pos_dC6= 5/25, min_Cv=-0.8839, w_peak=1.264 vs Thm2 wK=1.232 (rel=0.027)
+  [Thm 3 ACTIVE] phi0166: pos_dC6= 4/25, min_Cv=-0.9867, w_peak=1.288 vs Thm2 wK=1.260 (rel=0.022)
+  [FSS Liquid] phi=0.150: gP6(144)=0.1699 > gP6(528)=0.0813 > gP6(1024)=0.0692
+  [FSS Liquid] phi=0.155: gP6(144)=0.2939 > gP6(528)=0.2031 > gP6(1024)=0.1095
+  [FSS Hopf Crystal] phi=0.164: gP6(528)=0.8777 vs gP6(1024)=0.8780, fdef=0.0000 for both.
+SUITE 3 PASSED.
+
+==========================================================================
+ALL VERIFICATION SUITES (1-3) PASSED SUCCESSFULLY.
+==========================================================================
