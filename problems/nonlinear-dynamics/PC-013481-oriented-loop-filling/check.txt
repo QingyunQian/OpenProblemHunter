@@ -1,0 +1,5 @@
+Tue Dec 29 22:56:16 UTC 2026
+Noncrossing directed matchings for 2..16 endpoints: [1, 2, 5, 14, 42, 132, 429, 1430]
+Strict index inequalities on rational pinching tests: 18
+Tue Dec 29 22:56:17 UTC 2026
+

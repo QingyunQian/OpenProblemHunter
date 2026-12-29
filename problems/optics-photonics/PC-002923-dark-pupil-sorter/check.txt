@@ -1,0 +1,9 @@
+direct FI upper 0.0093103201
+direct minimax lower 9.1831882872e-10
+marginal density lower 0.6277809831
+L2 squared centroid error upper 2.2944444444e-09
+dark slope lower 6257878777
+squared-distance variance upper 2.0088555859e-16
+squared-distance bias L2 upper 1.7419844457e-08
+separation MSE upper 5.0433653951e-10
+risk / direct lower upper 0.54919546865
