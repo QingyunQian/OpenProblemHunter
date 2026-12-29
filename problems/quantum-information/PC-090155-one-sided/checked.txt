@@ -1,0 +1,5 @@
+m=9 n=30 k=2 d=2 rankZ=12 shortZ=18 max_linear=9 pivots=3
+m=12 n=40 k=2 d=2 rankZ=16 shortZ=24 max_linear=12 pivots=4
+local windows with S [((-2, -1), 448), ((-2, 2), 928), ((1, -1), 544), ((1, 2), 448)]
+connected star sizes and frequencies [(1, 928), (3, 1440)]
+All finite diagnostics passed.

@@ -1,0 +1,9 @@
+L=5 n=216 k=1 d=5 (3,3)=13 blocks=25 short_Z_added=150
+L=6 n=313 k=1 d=6 (3,3)=18 blocks=36 short_Z_added=216
+L=7 n=428 k=1 d=7 (3,3)=25 blocks=49 short_Z_added=294
+L=8 n=561 k=1 d=8 (3,3)=32 blocks=64 short_Z_added=384
+L=9 n=712 k=1 d=9 (3,3)=41 blocks=81 short_Z_added=486
+L=13 n=1496 k=1 d=13 (3,3)=85 blocks=169
+L=21 n=3928 k=1 d=21 (3,3)=221 blocks=441
+L=31 n=8588 k=1 d=31 (3,3)=481 blocks=961
+All family checks passed.
