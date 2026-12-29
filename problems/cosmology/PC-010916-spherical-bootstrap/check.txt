@@ -1,0 +1,4 @@
+d 3 weight 1/4 K-singlet mean 11/12 tail 11/135
+no light exchange ceiling 27/16 monopole fraction 1089/1156 light lower bound at kurtosis 3 7/27
+d 2 weight 1/5 K-singlet mean 12/25 tail 12/125
+no light exchange ceiling 25/13 monopole fraction 729/784 light lower bound at kurtosis 3 14/75

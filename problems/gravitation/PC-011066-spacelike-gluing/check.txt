@@ -1,0 +1,3 @@
+m, invariant lower bound, isotropic ceiling 12 2740 2730
+triangular interpolation verified through 12
+symbol rank, invariant dimension, reduced bracket rank 4 8 4
