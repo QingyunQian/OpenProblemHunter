@@ -1,0 +1,7 @@
+Tue Dec 29 23:04:24 UTC 2026
+All 16 mixed Einstein entries agree for dx²+a(x)²dy², arbitrary a.
+Strict DEC jump threshold verified with C²−S²=1.
+Threshold saturation gives h = R(1−R²Q²/(4k)).
+Round example R=2, q=1/2, u=log(3) cosθ, Hawking mass = 3/4.
+Tue Dec 29 23:04:31 UTC 2026
+
