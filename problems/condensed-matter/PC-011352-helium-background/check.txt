@@ -1,0 +1,65 @@
+joint fits: change, free B+, alpha P HC3 dB weighted RSS
+base False -0.0126375 4.18785 0.0671951 0 151.553
+base True -0.0126319 6.29132 3.76316 9.71547 150.349
+thin False -0.0128637 4.18969 0.0671808 0 176.723
+thin True -0.0128629 6.26203 3.69736 9.56147 175.513
+wide False -0.012161 4.18364 0.0674068 0 126.075
+wide True -0.012139 6.42136 3.91481 10.3518 124.815
+regular False -0.0129149 4.18904 0.067092 0 153.083
+regular True -0.0129082 6.19813 3.68259 9.2744 151.937
+d- False -0.0127312 4.18816 0.0671546 0 152.002
+d- True -0.012725 6.25747 3.73556 9.55617 150.82
+d+ False -0.0125498 4.18754 0.0672316 0 151.152
+d+ True -0.0125449 6.32282 3.78933 9.86395 149.928
+cut False -0.0116025 4.18226 0.0678884 0 148.063
+cut True -0.0115627 6.65699 4.13769 11.4603 146.663
+hot- False -0.0126396 4.19055 0.0675321 0 151.743
+hot- True -0.0126326 6.41169 3.77313 10.2586 150.405
+hot+ False -0.0126356 4.18515 0.0668701 0 151.371
+hot+ True -0.0126313 6.17121 3.75335 9.1735 150.295
+normal bins 20 range 1.215932992e-09 1.889762241e-06
+mode, floor, P, HC3 scale, B+ minus B-, weighted RSS
+common 0.4 4.1757 0.0678 0.0000 60.0606
+free 0.4 7.3425 4.2249 14.6702 55.2425
+common 0.6 4.1884 0.0671 0.0000 40.1500
+free 0.6 6.3108 3.7612 9.8004 38.9227
+common 0.8 4.1999 0.0710 0.0000 32.6443
+free 0.8 5.7649 3.5637 7.2014 32.1791
+common 1 4.1944 0.0704 0.0000 27.1213
+free 1 5.8402 3.4546 7.5508 26.7310
+common None 4.1746 0.1098 0.0000 93.9525
+free None 6.3642 5.0640 9.9224 92.6347
+linear 0.6 2.1146 5.6674 -9.2833 37.5617
+Wegner 0.6 1.0480 7.4165 -13.9482 37.7337
+alternative anchors: common, free
+1 4.1884 6.3108
+2 4.1908 6.1771
+3 4.1729 6.346
+4 4.1905 6.3108
+5 4.1636 6.2995
+6 4.1629 6.3033
+7 4.1964 6.1648
+8 4.1804 6.2788
+common
+high-side Wegner a+ 4.1853 4.1914
+regular slope 4.1883 4.1884
+plus or minus 1 nK (above side) 4.1742 4.2039
+leave one bin out 4.1551 4.2198
+without two highest t bins [4.1555 0.0739]
+linearized bin readout envelope 0.0065
+dP/dDeltaB 0.216572
+target P 4.010, required offset -0.8235, cost above free minimum 1.4423
+target P 4.154, required offset -0.1586, cost above free minimum 1.2674
+target P 4.200, required offset 0.0538, cost above free minimum 1.2140
+target P 4.400, required offset 0.9772, cost above free minimum 0.9948
+free
+high-side Wegner a+ 6.1761 6.4460
+regular slope 6.3096 6.3121
+plus or minus 1 nK (above side) 5.2426 7.2133
+leave one bin out 3.5423 7.7872
+without two highest t bins [2.7102 5.1078]
+linearized bin readout envelope 0.2262
+information left 0.0004619359648125876
+weighted slope standard-error inflation 46.527435082988134
+conditional HC3 t interval [-1.5911 14.2127]
+PASS
