@@ -1,0 +1,7 @@
+jet product over F16: untwisted, twisted, target 144 272 272
+nonzero binary field traces tested 15
+radius 1 independent True chain ranks [640, 480, 60] homology [220, 0, 0]
+radius 1 independent False chain ranks [640, 480, 60] homology [244, 24, 0]
+radius 2 independent True chain ranks [1600, 1440, 300] homology [460, 0, 0]
+radius 2 independent False chain ranks [1600, 1440, 300] homology [484, 24, 0]
+PASS

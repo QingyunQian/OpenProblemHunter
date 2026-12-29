@@ -1,0 +1,9 @@
+Petersen 3 slots, radius 1 independent True chains [800, 720, 180, 15] H [245, 0, 0, 0]
+Petersen 3 slots, radius 1 independent False chains [800, 720, 180, 15] H [251, 6, 0, 0]
+Petersen 3 slots, radius 2 independent True chains [4160, 5040, 1980, 255] H [845, 0, 0, 0]
+Petersen 3 slots, radius 2 independent False chains [4160, 5040, 1980, 255] H [851, 6, 0, 0]
+Petersen 4 slots, radius 1 independent True chains [3520, 3840, 1440, 240, 15] H [895, 0, 0, 0, 0]
+torus 1 slots, center chains [100, 100, 25] H [25, 0, 0] augmentation kernel 1
+torus 2 slots, center chains [400, 200, 25] H [225, 0, 0] augmentation kernel 0
+torus 3 slots, center chains [1600, 400, 25] H [1225, 0, 0] augmentation kernel 0
+PASS

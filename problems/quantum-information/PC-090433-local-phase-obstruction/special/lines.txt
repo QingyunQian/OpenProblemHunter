@@ -1,0 +1,5 @@
+four-point exponent lists passing the test 1024
+affine first-stage values with independent lifts 4096
+affine lines 20 binary patterns 65536 patterns passing every line 2
+binary subspaces 67 largest line-free size 4
+PASS

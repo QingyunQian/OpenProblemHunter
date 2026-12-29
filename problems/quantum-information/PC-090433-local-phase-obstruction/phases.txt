@@ -1,0 +1,5 @@
+Parity lift: all 255 nonconstant square-free monomials on 8 bits recovered.
+Cyclic lists by length (all, separated): [(24, 0), (300, 108), (2600, 1736), (17550, 14670)]
+Uniform failure bound at M=257, nu=4: 240/259 < 1; four example shifts found.
+Fourier test on 32768 masks over F16*: mod 2 passes=16, mod 4 passes=1.
+PASS

@@ -1,0 +1,6 @@
+gcd and star test: 105 odd residue classes
+target h 2 K at nu=4 117/4 shift examples 20
+target h 3 K at nu=4 483/4 shift examples 20
+target h 2 shifted factorial tests 16 modulus 4
+target h 3 shifted factorial tests 16384 modulus 32
+PASS
