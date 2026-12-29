@@ -1,0 +1,22 @@
+basis 52 18 ground 0.45052894 initial levels [15 16 17 18] energies [1.056676 1.082274 1.09641  1.175422]
+transition list [(16, 17, 0.1178, 0.1892679), (17, 16, -0.1178, 0.1892679), (15, 14, -0.76115, 0.1192449), (18, 20, 0.73969, 0.053645)]
+weight below 1.5, weight up to 6 0.9089411547659174 0.9705809304908997
+transition list [(16, 32, 5.01037, 0.0049925), (17, 34, 5.27636, 0.0044432), (15, 33, 5.2541, 0.0030811), (16, 4, -5.25065, 0.0030713)]
+weight below 1.5, weight up to 6 0.0001180079299558319 0.03585034107794589
+basis 70 24 ground 0.45052894 initial levels [15 16 17 18] energies [1.056676 1.082274 1.09641  1.175422]
+transition list [(17, 16, -0.1178, 0.1892679), (16, 17, 0.1178, 0.1892679), (15, 14, -0.76115, 0.1192449), (18, 20, 0.73969, 0.0536452)]
+weight below 1.5, weight up to 6 0.9089411066736857 0.9705806374323149
+transition list [(16, 32, 5.01034, 0.0049923), (17, 34, 5.27635, 0.0044431), (15, 33, 5.25409, 0.0030811), (16, 4, -5.25065, 0.0030713)]
+weight below 1.5, weight up to 6 0.0001180104505538693 0.03585003984528634
+step 0.0025 excess 1.0994710595742725 max drift 8.123896761569327e-05 finite tangent growth 0.25434505450642575
+0 flips 65 internal dwell, sign peak & frac, stretch peak & frac [5.88203e+00 9.20400e-02 8.85690e-01 5.23087e+00 1.88000e-03]
+1 flips 49 internal dwell, sign peak & frac, stretch peak & frac [8.46458e+00 7.67000e-02 9.09330e-01 5.16952e+00 2.88000e-03]
+2 flips 60 internal dwell, sign peak & frac, stretch peak & frac [6.81102e+00 3.06800e-02 8.95590e-01 5.20019e+00 2.86000e-03]
+3 flips 42 internal dwell, sign peak & frac, stretch peak & frac [8.98171e+00 1.53400e-02 9.25160e-01 5.18486e+00 1.89000e-03]
+4 flips 216 internal dwell, sign peak & frac, stretch peak & frac [7.38116e+00 8.43700e-02 9.06600e-01 5.15801e+00 2.38000e-03]
+step 0.00125 excess 1.0994710595742725 max drift 2.036059416110625e-05 finite tangent growth 0.2392748477600798
+0 flips 43 internal dwell, sign peak & frac, stretch peak & frac [9.40476e+00 3.06800e-02 9.21040e-01 5.15418e+00 2.56000e-03]
+1 flips 85 internal dwell, sign peak & frac, stretch peak & frac [4.72560e+00 8.59030e-01 8.50360e-01 5.18486e+00 3.54000e-03]
+2 flips 58 internal dwell, sign peak & frac, stretch peak & frac [7.11842e+00 3.06800e-02 9.01250e-01 5.15418e+00 2.42000e-03]
+3 flips 44 internal dwell, sign peak & frac, stretch peak & frac [9.47093e+00 4.60200e-02 9.12270e-01 5.16952e+00 3.00000e-03]
+4 flips 230 internal dwell, sign peak & frac, stretch peak & frac [7.10262e+00 3.06800e-02 8.99830e-01 5.20403e+00 2.26000e-03]

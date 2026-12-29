@@ -1,0 +1,11 @@
+anchor    alpha  beta   top-half beta   corrected beta
+BRA      0.92   1.00     1.049602       1.000000
+common             beta response -0.00000, x response 0.00000, radius 0.70000
+size-to-output     beta response -0.00450, x response 0.00000, radius 0.70000
+output-to-size     beta response 0.00000, x response 0.00600, radius 0.70000
+feedback           beta response -0.00450, x response 0.00600, radius 0.64187
+CAN      0.82   1.01     1.054211       1.010000
+CHE      1.21   1.13     1.195238       1.130000
+CHL      1.17   1.21     1.273081       1.210000
+Four-anchor descriptive alpha,beta correlation 0.882922
+All 16 economy and mechanism pairs passed the two shocks and 12 held-out annual steps.
