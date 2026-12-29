@@ -1,0 +1,6 @@
+n=4, directed embeddings into positive and negative rotations: 4 4
+n=5, directed embeddings into positive and negative rotations: 5 5
+n=6, directed embeddings into positive and negative rotations: 6 6
+depth=2, target separations for shift and fold: 1/2 0
+depth=3, target separations for shift and fold: 1/2 0
+depth=4, target separations for shift and fold: 1/2 0

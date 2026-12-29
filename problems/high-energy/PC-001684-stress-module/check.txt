@@ -1,0 +1,6 @@
+All-spin character identity: exact
+Quadrupole trace, divergence and helical Lie derivative: zero
+m 2 small-core scalar onset 3/2 axial 2
+m 3 small-core scalar onset 4/3 axial 5/3
+m 4 small-core scalar onset 5/4 axial 6/5
+m 10 small-core scalar onset 11/10 axial 6/5
