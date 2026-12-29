@@ -1,0 +1,42 @@
+x, spin h, orbit h, orbital momentum/1e34 2.9 4.95936 6.90021 0.62623
+x, spin h, orbit h, orbital momentum/1e34 3.0 4.97823 7.26018 0.636936
+x, spin h, orbit h, orbital momentum/1e34 5.0 5.32937 15.62142 0.82228
+x, spin h, orbit h, orbital momentum/1e34 10.0 6.12302 44.18405 1.16288
+x, spin h, orbit h, orbital momentum/1e34 12.0 6.43532 58.08144 1.273871
+x, spin h, orbit h, orbital momentum/1e34 16.0 7.07613 89.42222 1.47094
+record 12.0
+x, Myr at .1s, effective lag s at 50 Myr, heat/1e30, i_f/i0 3.0 22.4794874 0.044959 1.4060507 0.6259197
+x, Myr at .1s, effective lag s at 50 Myr, heat/1e30, i_f/i0 10.0 15.621708 0.0312434 0.2704174 0.9697804
+fractional difference rel 3 0.3050683
+relative symmetric error threshold 0.1799886
+record 13.0
+x, Myr at .1s, effective lag s at 50 Myr, heat/1e30, i_f/i0 3.0 38.0729066 0.0761458 1.5307148 0.6186354
+x, Myr at .1s, effective lag s at 50 Myr, heat/1e30, i_f/i0 10.0 31.2151272 0.0624303 0.3950815 0.9584944
+fractional difference rel 3 0.1801223
+relative symmetric error threshold 0.0989749
+record 16.0
+x, Myr at .1s, effective lag s at 50 Myr, heat/1e30, i_f/i0 3.0 151.5790104 0.303158 1.8684721 0.6033003
+x, Myr at .1s, effective lag s at 50 Myr, heat/1e30, i_f/i0 10.0 144.721231 0.2894425 0.7328388 0.9347347
+fractional difference rel 3 0.0452423
+relative symmetric error threshold 0.0231447
+3->10 extra heat/1e30 1.135633 equivalent 50 Myr flux 1.41104
+resonance nominal 4.609762
+L/1e34,c,kf,resonance,heat/1e30,i10/i3 3.2 0.31 0.8 4.3433 1.0739 0.63874
+L/1e34,c,kf,resonance,heat/1e30,i10/i3 3.2 0.31 1.1 4.7205 1.0739 0.63874
+L/1e34,c,kf,resonance,heat/1e30,i10/i3 3.2 0.38 0.8 3.9024 0.77735 0.53597
+L/1e34,c,kf,resonance,heat/1e30,i10/i3 3.2 0.38 1.1 4.2433 0.77735 0.53597
+L/1e34,c,kf,resonance,heat/1e30,i10/i3 3.7 0.31 0.8 4.7959 1.42384 0.68045
+L/1e34,c,kf,resonance,heat/1e30,i10/i3 3.7 0.31 1.1 5.2168 1.42384 0.68045
+L/1e34,c,kf,resonance,heat/1e30,i10/i3 3.7 0.38 0.8 4.3048 1.06283 0.62649
+L/1e34,c,kf,resonance,heat/1e30,i10/i3 3.7 0.38 1.1 4.6845 1.06283 0.62649
+x0, record-heat bounds / 1e30 J 3 0.977841 2.314642
+x0, record-heat bounds / 1e30 J 10 0.200489 0.890803
+separation /1e30 J 0.087037
+pressure support q, circularization x
+0.0 10.0
+1.0 7.5
+2.0 5.0
+2.5 3.75
+2.8 3.0
+3.0 2.5
+PASS

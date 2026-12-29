@@ -1,0 +1,20 @@
+HS3D
+  curvature at 3,7.5,12 0.700310 0.203223 0.064678
+  fit, RMS, RMS(alpha=1) 0.213072 0.032281 0.370204
+  fit on 4001 points 0.213028
+  fit 3-5, 8-12 0.517644 0.108831
+  a, d, b, max error, withheld max error, implied alpha 10.530195 1.259198 -15.419453 0.137304 0.469214 0.210568
+SSV3D
+  curvature at 3,7.5,12 1.601530 0.689452 0.385757
+  fit, RMS, RMS(alpha=1) 0.732938 0.020131 0.062075
+  fit on 4001 points 0.732758
+  fit 3-5, 8-12 1.274280 0.495240
+  a, d, b, max error, withheld max error, implied alpha 1.289456 1.988411 -5.921068 0.068112 0.188285 0.735911
+SSP3D
+  curvature at 3,7.5,12 0.980076 0.477693 0.249913
+  fit, RMS, RMS(alpha=1) 0.505407 0.019737 0.134898
+  fit on 4001 points 0.505293
+  fit 3-5, 8-12 0.843061 0.332685
+  a, d, b, max error, withheld max error, implied alpha 5.387854 3.002808 -12.153364 0.073689 0.214028 0.506224
+mean alpha (curvature, fit, two costs) 0.456789 0.483806 0.484235
+mean inferred psi if theta=1.5 0.685184 0.725709 0.726352
