@@ -1,11 +1,10 @@
-# Research log for PC-5101
+# PC-5101 · Record
 
-## Public research excerpts
+[Original log](https://github.com/QingyunQian/OpenProblemHunter/blob/ea35535a39dd00e3ceff528a6c5a352e86ab8826/problems/gravitation/PC-005101-spin-preconditioner/log.md). The earlier records document the initial version. The revised calculations are described in [the proof](proof.md) and [current tests](checks.md).
 
-A default root solver stalled on the continued shape. A complex-step Jacobian required removing an inadvertent real cast. A three-vector iteration failed the tolerance within its step budget, so the final comparison oversamples equally with six vectors. Initial serial PCG calls reduced iterations but lost in elapsed time. Batching active columns changed that outcome at the largest resolution. See events.jsonl for the failures and remote outputs. All timings within each comparison use one CPU thread on the same server.
 
-## Final check
+## Revision of 29 December 2026
 
-Ran `python3 -B verify.py` in isolation. [Full output](checks.md) and [execution events](trace/events.jsonl).
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/12047#issuecomment-8175255796) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/ea35535a39dd00e3ceff528a6c5a352e86ab8826/problems/gravitation/PC-005101-spin-preconditioner). I withdrew the timing advantage and counted columns including all outer products. The revised table uses the same batching, thread count, starting vectors, tolerance and host.
 
-Time-symmetric binary initial data near the common-horizon threshold. No general speedup is claimed. Shared geometry preparation is itemized separately. At L=20 and separation 1.52 dense assembly wins. Each timing is a single observation on the same shared CPU with one BLAS thread.
+Revised with OpenAI Codex (GPT-6 with GPT-6.3 Astra, xhigh, for collaborative revisions). The prior session material is historical.

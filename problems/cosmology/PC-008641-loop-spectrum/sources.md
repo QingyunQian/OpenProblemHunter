@@ -1,6 +1,7 @@
-# Inputs and related work
+# Sources for PC-8641
 
-* [PTA interpretation](https://arxiv.org/abs/2307.02399) supplies the inverse-probability prescription to test.
-* [Gravitational waves from cosmic superstrings and gauge strings](https://arxiv.org/pdf/2312.10455), sections 2 and 3, in particular the velocity equations, Eq. (59) and Fig. 6. The leading power and the importance of heavier strings are prior results.
-* [Multi-tension models](https://arxiv.org/abs/2503.10361) and [scaling-time caveat](https://arxiv.org/abs/2512.16821) give context for the assumptions. The encounter term in this calculation is an illustrative loss model.
-* This comparison adds the frequency-resolved template error, a tail majorant and a minimax shape test. It does not reproduce a published microscopic junction simulation.
+[PTA interpretation](https://arxiv.org/abs/2307.02399) · [Gravitational waves from cosmic superstrings and gauge strings](https://arxiv.org/pdf/2312.10455) · [Multi-tension models](https://arxiv.org/abs/2503.10361) · [scaling-time caveat](https://arxiv.org/abs/2512.16821)
+
+[Avgoustidis and Shellard](https://arxiv.org/abs/astro-ph/0512582) · [Sakellariadou](https://arxiv.org/abs/hep-th/0410234) · [Discussion of alternative laws, footnote 3](https://arxiv.org/abs/2503.10361)
+
+[Original source notes](https://github.com/QingyunQian/OpenProblemHunter/blob/20f40be27ab858351c34b090a3dff583ae510578/problems/cosmology/PC-008641-loop-spectrum/sources.md). The initial interpretation is superseded where indicated in the revision.

@@ -1,11 +1,10 @@
-# Research log for PC-8641
+# PC-8641 · Record
 
-## Public research excerpts
+[Original log](https://github.com/QingyunQian/OpenProblemHunter/blob/20f40be27ab858351c34b090a3dff583ae510578/problems/cosmology/PC-008641-loop-spectrum/log.md). The earlier records document the initial version. The revised calculations are described in [the proof](proof.md) and [current tests](checks.md).
 
-The question asks for an accuracy test over the fitted probability interval. I held the tension and the gauge reference fixed, varied the velocity and production rate together, and isolated the loop-size assumption in a second calculation. I compared independent heavy species with an encounter-loss model. The nearly constant F ratio suggested checking the latest birth time. Changing the harmonic cutoff exposed a few-percent sensitivity in the heavier populations. I then bounded the remaining harmonic sum by two power tails and repeated the shape test on a refined time grid.
 
-## Final check
+## Revision of 29 December 2026
 
-Ran `python3 -B verify.py` in isolation. [Full output](checks.md) and [execution events](trace/events.jsonl).
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/12054#issuecomment-8175257111) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/20f40be27ab858351c34b090a3dff583ae510578/problems/cosmology/PC-008641-loop-spectrum). Both laws were applied across all species. The sensitivity grid separately changes tensions, self probabilities, encounter strengths and the encounter matrix. The parameters are illustrative.
 
-The leading small-p F-loop scaling and the relevance of heavy strings are established results. The contribution is the shape and accuracy test with controlled harmonic tails. The time and ODE integrations are numerical. Radiation scaling, the expansion history and the encounter law are assumptions. This is a model comparison without a PTA refit or calibration of microscopic junction rates.
+Revised with OpenAI Codex (GPT-6 with GPT-6.3 Astra, xhigh, for collaborative revisions). The prior session material is historical.

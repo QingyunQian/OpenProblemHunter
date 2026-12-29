@@ -1,10 +1,16 @@
-# Thermal sidebands slow initial chiral growth but raise the final field in a periodic radiation plasma
+# PC-9302 · Transient chiral growth at matched conserved totals in a longitudinal model
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
+[Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-9302) · [Earlier version](https://github.com/QingyunQian/OpenProblemHunter/tree/6c1ac842b7dbeb9389df4445540c95bfa531ec26/problems/cosmology/PC-009302-chiral-acoustic-mode) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/12092#issuecomment-8175464802)
+
+**Partial result.** In the chosen longitudinal single-seed model the initial thermal fluctuation reduces the projected growth rate at matched energy and chirality. For ε=.05 the seed is 0.035% below that control at t=20. On the same stationary branch the saturation amplitude is unchanged.
+
+Restricted periodic radiation MHD closure. The apparent increase from .040327 to .040402 at fixed intensive means comes from different initial totals. No generic turbulent or transport-only effect is inferred.
+
 I use comoving variables with $\Theta=aT$, $u=\mu_5/T$, $w=\mu_{\rm el}/T$. All constants below specify a nondimensional plasma. The matched means are $\langle\Theta\rangle=1,\langle u\rangle=0.06$, zero net electric charge and the same magnetic seed. Matching these intensive means does not match the initial integrated energy and chirality at second order. I give the distinction explicitly.
 
-## Transport
+## Transport within the specified closure
 
 At small bulk speed take the nonconvective electric and axial fluxes to be
 $$
@@ -62,4 +68,33 @@ This also gives a zero change in saturation at matched *integrated* invariants i
 |0.02|0.0199920|0.04033908|0.04033908|
 |0.05|0.0199499|0.04040173|0.04040173|
 
-The program integrates the conservative equations by Fourier projection and RK4. Refining 36 to 60 nodes and halving the step changes the last amplitude by less than $10^{-10}$. Both integrated drifts stay below $2\,10^{-11}$ in the recorded tests. Peak speeds are below 0.03 in the sampled evolution. The change of sign between early and late effects depends on the matched observables. The calculation does not assume that a general three-dimensional turbulent state converges to one mode.
+## What the charge truncation removes
+
+The generic transport display above is a restricted closure. In [the source model, Eqs. (39)–(40)](https://arxiv.org/abs/2607.22816) the lab densities include additional projections. In this reduction $\mathbf v\parallel\hat z$, $\mathbf E,\mathbf B,\nabla\times\mathbf B$ are transverse, and $\boldsymbol\omega=\mathbf v\times\partial_\tau\mathbf v=0$. In particular the contractions of $\mathbf v$ with $\mathbf E$, $\mathbf B$ and $\nabla\times\mathbf B$ vanish pointwise, with or without temperature-dependent prefactors. Their time derivatives vanish identically on this ansatz. There is no vector chemical potential or flipping rate here. The independent diffusion prescription and lab charge used above define the test model. The generic formulas cannot be extrapolated to transverse velocities or a three-dimensional plasma.
+
+## Same totals versus same intensive means
+
+For the uniform control with the same totals set $\Theta_c=(1+3\epsilon^2+3\epsilon^4/8)^{1/4}$ and $u_c=u_0(1+3\epsilon^2/2)/\Theta_c^3$. The alternative uniform control has $\Theta=1,u=u_0$. Both use the same seed. The latter control misses initial energy $3\epsilon^2+3\epsilon^4/8$ and chirality $3u_0\epsilon^2/2$. Differentiating the endpoint equation gives
+$$
+ (1-k^2/(2\sqrt{\mathcal E-y/2}))\,dy=2k\,d\mathcal Q
+ -k^2\,d\mathcal E/\sqrt{\mathcal E-y/2}.
+$$
+The charge and energy shifts compete. The branch is locally unique here. Matching both totals removes this endpoint shift exactly on this branch.
+
+For the resolved seed $A=|b_{-1}|$ evaluate $g=\Re(\dot b_{-1}/b_{-1})$ directly, using the projected right side. At $\epsilon=.05$, 60 modes before filtering and step .025, the fractional amplitude differences below are $A/A_{\rm control}-1$. Last column is $g-g_c$ relative to matched totals.
+
+| t | A | std temperature | vs means | vs totals | rate difference |
+|---:|---:|---:|---:|---:|---:|
+|0|.005000|.03536|0|0|−1.31e−5|
+|1|.005099|.01240|−.000463|−.000426|−6.05e−4|
+|5|.005522|.001135|−.000540|−.000356|−1.97e−5|
+|20|.007427|2.80e−6|−.001065|−.000351|4.81e−7|
+|50|.013127|1.16e−10|−.001885|−.000325|1.39e−6|
+|100|.027779|<1e−12|−.001367|−.000192|3.68e−6|
+|150|.037728|<1e−12|.000824|−.000047|1.65e−6|
+|520|.040402|<1e−12|.001849|−1.49e−11|6.55e−13|
+
+The projected RK4 run is repeated on 36 points with step .05. The output lists both rates and invariant errors for both perturbation sizes. The transient includes advection and sideband coupling as well as transport. No single coefficient is isolated by this comparison. The final amplitude difference at matched means cannot be ascribed to transport.
+
+
+[Reproduction](checks.md) · [References](sources.md)

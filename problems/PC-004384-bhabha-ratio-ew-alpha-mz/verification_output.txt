@@ -1,74 +1,22 @@
-================================================================================================
-  PC-004384 INDEPENDENT VERIFICATION SUITE (7 SUITES)
-================================================================================================
-
-[SUITE 1] Passarino-Veltman Loop Integrals vs Direct Feynman-Parameter Quadrature
-  max rel err B0 vs quad       = 3.30e-25  (tol <= 1e-12)
-  max rel err C0_M00 vs quad   = 3.91e-28  (tol <= 1e-12)
-  max rel err C0_0MM vs quad   = 1.71e-30  (tol <= 1e-12)
-  max rel err D0_M0M0 vs quad  = 2.08e-17  (tol <= 1e-10, all angles & both channels at sqrt(s)=MZ)
-  SymPy UV(I_A), UV(I_B)       = 0, 0
-  --> SUITE 1 PASSED
-
-[SUITE 2] On-Shell SM Self-Energies, Weak Vertices, UV/Scale Invariance & Ward Identities
-  max UV & mu-scale diff       = 1.50e-12  (tol <= 1e-11)
-  QED Ward q^2=0 (AA,AZ,gL,gR) = (0.0e+00, 0.0e+00, 1.1e-18, 1.7e-18)
-  1-loop Delta r               = 0.02960174 (UV diff = 6.94e-18)
-  1-loop sin^2(theta_eff^e)    = 0.232085
-  --> SUITE 2 PASSED
-
-[SUITE 3] IR Regulator (ln lambda) Cancellation & Published ReneSANCe Benchmark (arXiv:2001.10755)
-  IR spread (Z-pole c=0.85 ) = 1.76e-15
-  IR spread (Z-pole c=0.97 ) = 2.50e-15
-  IR spread (Z-pole c=-0.85) = 8.02e-16
-  IR spread (250GeV c=0.50 ) = 2.65e-15
-  ReneSANCe (-1,-1): Born=55.2625 (ref 55.2630, 0.0008%) | B+v+s=-66.0644 (ref -66.0630, 0.0021%)
-  ReneSANCe (-1,+1): Born=55.3459 (ref 55.3460, 0.0002%) | B+v+s=-65.4099 (ref -65.4110, 0.0016%)
-  ReneSANCe (+1,-1): Born=60.8339 (ref 60.8340, 0.0001%) | B+v+s=-73.7887 (ref -73.7940, 0.0072%)
-  ReneSANCe (+1,+1): Born=55.2625 (ref 55.2630, 0.0008%) | B+v+s=-66.0644 (ref -66.0650, 0.0010%)
-  ReneSANCe (+0,+0): Born=56.6762 (ref 56.6763, 0.0001%) | B+v+s=-67.8318 (ref -67.8330, 0.0017%)
-  --> SUITE 3 PASSED
-
-[SUITE 4] Exact 2->3 Real-Photon Matrix Elements, Live MC Replay & 38.4M-Event Slicing Check
-  QED Ward k_mu M^mu = 0       : Bhabha=2.20e-22, Dimuon=1.92e-23  (tol <= 1e-12)
-  Exact CP symmetry (Bhabha)   : max rel diff = 4.95e-13  (tol <= 1e-12)
-  Berends-Kleiss CALKUL pureQED: max rel diff = 5.26e-09 (10 wide-angle pts, tol <= 1e-6)
-  Live 160k-ev MC replay (A1)  : 9805.2 +- 58.3 pb  vs 38.4M-ev 9717.2 +- 6.8 pb  (pull = +1.50 sigma)
-  --> SUITE 4 PASSED
-
-[SUITE 5] Exact O(beta^2) Mellin Sum Rule & 20-Bin Virtual/Box EW + YFS-NNLO ISR Computation
-  Mellin (P_1*P_1)/2 sum rule  = 3.33e-16  (tol <= 1e-13)
-  20-bin virtual+box+YFS done  : Bin 16 dWeak(R_ep)=+465.08e-5, Bin 20 dWeak(R_ep)=+54.46e-5
-  ww_t_im smoothness check     : min=+0.63e-5, max=+41.51e-5, max|diff|=8.38e-5 (ZERO jump!)
-  --> SUITE 5 PASSED
-
-[SUITE 6] 5-Loop Massive Adler Function Calibration (arXiv:2511.01623 Table 3) & 20x20 HVP
-  AdlerPy Q0^2= 4.0 GeV^2     : ours=0.021125 vs ref=0.021115(50) -> +0.19 sigma
-  AdlerPy Q0^2= 9.0 GeV^2     : ours=0.019302 vs ref=0.019304(35) -> -0.04 sigma
-  AdlerPy Q0^2=12.0 GeV^2     : ours=0.018612 vs ref=0.018605(31) -> +0.24 sigma
-  Delta_alpha_lep(MZ^2)        = 0.031496803 (Steinhauser: 0.031497686)
-  Max AdlerPy pull (4-12 GeV^2)= 0.44 sigma  (tol <= 0.50 sigma)
-  Min eigenvalue of C_HVP(20x20)= -1.04e-26 (>= -1e-20 PSD verified!)
-  --> SUITE 6 PASSED
-
-[SUITE 7] Complete 20-Bin Tera-Z Fit, Cancellation Anatomy, Correlated HVP & Theory Budgets
-  Stat reach (YFS, 125 ab^-1)  : R_ep(fr)=0.530e-5 (rho=+0.650), R_ep(pr)=0.443e-5, R_mu(fr)=9.291e-5 (rho=-0.999), R_mu(pr)=0.467e-5, Joint(pr)=0.299e-5
-  60-bin slicing chi2 / dof    = 65.9 / 60 (reduced = 1.10)
-  Self-calibration shielding   : QED_st bias R_ep(fr)=+1298.99 vs R_ep(pr)=+4485.28e-5 (3.45x shielded!)
-  Total non-IBA 1-loop weak    : R_ep(fr)=+61.59, R_ep(pr)=+175.33, R_mu(pr)=+345.24e-5
-  Running-vs-Fixed GZ (ISR)    : Bin20 dR_ep=-404.83e-5, R_ep(fr) bias=-198.46e-5
-  Correlated HVP (H1_disp)    : R_ep(fr)=0.634 (uncorr=0.472, amp=1.34x), R_ep(pr)=0.543, R_mu(pr)=0.504, Joint(pr)=0.527e-5
-  Correlated HVP (H2_eucl)    : R_ep(fr)=0.600 (uncorr=0.445, amp=1.35x), R_ep(pr)=0.516, R_mu(pr)=0.480, Joint(pr)=0.501e-5
-  Correlated HVP (H3_aggr)    : R_ep(fr)=0.150 (uncorr=0.138, amp=1.09x), R_ep(pr)=0.129, R_mu(pr)=0.123, Joint(pr)=0.127e-5
-  H4 +6% rho tension bias      : R_ep(fr)=-0.929e-6, Joint(pr)=-0.745e-6 (>200x suppressed!)
-
-  Summary Theory + Stat + HVP Budgets (units: 10^-5 relative on alpha(m_Z^2)):
-  Scenario   | Unprof R_ep(fr) Unprof R_ep(pr) Unprof R_mu(pr) | RobGLS R_ep(fr) RobGLS Joint(pr)
-  S1_2026    |          61.610         149.275         210.186 |          38.631           14.481
-  S2_Cons    |           7.285          14.193          20.939 |           5.120            2.311
-  S3_Aggr    |           2.005           4.221           6.045 |           1.486            1.020
-  --> SUITE 7 PASSED
-
-================================================================================================
-  ALL 7 VERIFICATION SUITES PASSED SUCCESSFULLY (elapsed 129.3s)
-================================================================================================
+lo hi soft slope log(e-/e+) soft slope log(e-/mu-)
+0.00 0.05 -0.0009299542 +0.0495369854
+0.05 0.10 -0.0027945348 +0.0495369177
+0.10 0.15 -0.0046732746 +0.0495368327
+0.15 0.20 -0.0065760998 +0.0495367240
+0.20 0.25 -0.0085137070 +0.0495365825
+0.25 0.30 -0.0104979580 +0.0495363949
+0.30 0.35 -0.0125423784 +0.0495361407
+0.35 0.40 -0.0146628164 +0.0495357883
+0.40 0.45 -0.0168783519 +0.0495352870
+0.45 0.50 -0.0192126010 +0.0495345527
+0.50 0.55 -0.0216956629 +0.0495334401
+0.55 0.60 -0.0243671537 +0.0495316874
+0.60 0.65 -0.0272811726 +0.0495287964
+0.65 0.70 -0.0305149239 +0.0495237584
+0.70 0.75 -0.0341848446 +0.0495143689
+0.75 0.80 -0.0384798527 +0.0494953087
+0.80 0.85 -0.0437399030 +0.0494518182
+0.85 0.90 -0.0506850054 +0.0493323377
+0.90 0.95 -0.0614051976 +0.0488459631
+0.95 0.99 -0.0833122163 +0.0456901819
+Converted fixed width and running width agree.

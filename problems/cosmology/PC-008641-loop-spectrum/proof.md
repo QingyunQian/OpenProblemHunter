@@ -1,8 +1,12 @@
-# Frequency-dependent error of inverse reconnection scaling
+# PC-8641 · Conditional reconnection bias under two loop-chopping laws
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-At $G\mu_F=10^{-11}$, I compare four explicit loop-production prescriptions to the *same* unit-probability one-species spectrum. In the independent three-species example at $p=0.007$, the proposed $1/p$ factor undershoots at 1 nHz and overshoots at 100 nHz. Even optimizing a single free multiplicative constant leaves a worst-frequency factor above 2.47 in this example. This is a conditional calculation. No unique conversion to a fundamental reconnection probability follows from a fit to an amplitude.
+[Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-8641) · [Earlier version](https://github.com/QingyunQian/OpenProblemHunter/tree/20f40be27ab858351c34b090a3dff583ae510578/problems/cosmology/PC-008641-loop-spectrum) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/12054#issuecomment-8175257111)
+
+**Partial result.** Under c = 0.23 p^(1/3) the five-frequency F-only inverse-probability bias falls from 15.15 to 7.50 across the specified range. With the square-root law it falls from 1.58 to 1.53. At p = .007 the default three-species best rescaling error changes from 2.57 to 1.82 at 24 harmonics.
+
+The factor above 2.47 with the harmonic remainder applies only at the stated default heavy-species inputs and cube-root law. A change of sign of the bias is parameter dependent.
 
 ## Model and energy bookkeeping
 
@@ -81,3 +85,30 @@ After multiplication by $j^{-4/3}$ the two sums over $j>J$ are bounded using $(3
 For any constant multiplier $A>0$, the largest factor error is at least $\max(E_{\max}/A,A/E_{\min})$, minimized by the geometric mean. Thus even allowing an arbitrary effective probability, the factor cannot be below $\sqrt{195.80/32.05}>2.47$ in Multi at $p=0.007$. In Cross it is above 2.20. The fixed $1/p=142.86$ lies between the two Multi values, so its bias changes sign. The underlying reason is that the heavier populations have different shrinkage lengths and a different spectral turnover. In Multi their absolute contribution stays fixed while $p_F$ changes.
 
 The program uses positive trapezoidal weights at 4001 log times from $10^{-5}$ s to today, with 2049 log-time samples for matter-era production and a constant radiation continuation. Emission at earlier times is kinematically forbidden here since $2a/f>\alpha t$ at the lower limit and $a/t$ increases to the past. Checks include the analytic F ratio, time-grid refinement and a repeat of the large-cutoff shape test. See checks.md for all five frequencies and convergence data. The systematic uncertainty from the production law, expansion history, scaling initial conditions and species content is separate. No PTA likelihood has been refitted.
+
+
+## Dependence on chopping and heavy species
+
+[Avgoustidis and Shellard](https://arxiv.org/abs/astro-ph/0512582) · [Sakellariadou](https://arxiv.org/abs/hep-th/0410234) · [Discussion of alternative laws, footnote 3](https://arxiv.org/abs/2503.10361)
+
+The choice $c_i=0.23p_i^\nu$ is phenomenological. In the small-chopping radiation fixed point $v\to1/\sqrt2$, $x=cv/(1-v^2)$ and $\rho\propto x^{-2}\sim p^{-2\nu}$. This translates the approximate density exponent 0.6 in the expanding-network study into a chopping exponent near 0.3, conventionally approximated by $1/3$. The flat-space scaling length proportional to $\sqrt p$ motivates $1/2$. Neither fixes a universal law for junctions. At fixed loop-size parameter the loss source $cv/x^3$ also scales as $p^{-2\nu}$, so the ratio of $1/p$ to the F-only enhancement scales as $p^{2\nu-1}$ on the radiation plateau.
+
+The script switches the exponent in both initialization and evolution for **each** species. At 24 harmonics the F-only ratios for $p=.001,.007$ change from 15.154, 7.503 to 1.583, 1.531. The table below gives the best constant factor error at .007. Set tensions proportional to $(1,1/g_s,\sqrt{1+g_s^{-2}})$ and multiply all off-diagonal probabilities by $a$. The omitted default values are $g_s=.1$, $(P_{22},P_{33})=(.3,.2)$, $\eta=0$ and $a=1$.
+
+| Variation | $\nu=1/3$ | $\nu=1/2$ |
+|---|---:|---:|
+|default|2.572|1.820|
+|$g_s=.04$|3.935|2.683|
+|$g_s=.3$|1.458|1.199|
+|$g_s=.5$|1.194|1.078|
+|both self probabilities 1|2.035|1.327|
+|both self probabilities .1|2.931|2.309|
+|$\eta=.1$|2.275|1.399|
+|$\eta=.2$|2.004|1.174|
+|$\eta=.1$, $a=.5$|2.423|1.587|
+|$\eta=.1$, $a=1.5$|2.133|1.269|
+
+The sign switch requires $\min E<1/p<\max E$. For example $g_s=.5$ gives maximum enhancement 36.36 or 119.83, below 142.86 for either exponent. The scan values use the five frequencies and 24 harmonics only. The infinite-harmonic bound above applies to the original examples only. The last column in the raw scan flags the switch. This test varies encounter leakage, without tracking the population of produced junctions.
+
+
+[Reproduction](checks.md) · [References](sources.md)

@@ -9,7 +9,7 @@ using namespace std;
 template<int D> void sample(int n, double phi, unsigned seed,int last){
     mt19937_64 gen(seed);
     auto U=[&](){return generate_canonical<double,53>(gen);};
-    double L=pow(n*pow(acos(-1.),D/2.)/tgamma(1.+D/2.)/(phi*D),1./D);
+    double L=pow((n-1+phi*D)*pow(acos(-1.),D/2.)/tgamma(1.+D/2.)/(phi*D),1./D);
     assert(L>2.);
     vector<double> rel(n*n*D), dis(n*D),sq(n*n), y(n);
     auto wrap=[&](double a){return a-L*nearbyint(a/L);};
@@ -63,7 +63,7 @@ template<int D> void sample(int n, double phi, unsigned seed,int last){
 int main(int argc,char** argv){
     int d=atoi(argv[1]),n=atoi(argv[2]),B=atoi(argv[3]); double p=atof(argv[4]);
     for(int b=0;b<B;b++){
-        unsigned seed=370062+d*100000+n*100+b;
+        unsigned seed=2870062+d*100000+n*100+b;
         if(d==3)sample<3>(n,p,seed,5120);
         else if(d==4)sample<4>(n,p,seed,5120);
         else if(d==5)sample<5>(n,p,seed,5120);

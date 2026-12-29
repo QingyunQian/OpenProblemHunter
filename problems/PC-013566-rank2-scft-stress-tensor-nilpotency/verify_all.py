@@ -1,30 +1,3 @@
-#!/usr/bin/env python3
-"""
-Standalone exact rational (Q) verification suite for Physics Commons PC-013566:
-"Which rank-two 4d N=2 SCFTs have stress-tensor nilpotency index three"
-
-Zero external data files, zero floating-point approximations: every VOA OPE,
-PBW canonicalization, Jacobi check, null vector, positive-pole residue check,
-free-field Wick contraction, BRST cohomology Gram matrix, Macdonald index
-plethystic logarithm, and 71-theory catalogue audit is computed from first
-principles over exact Q (fractions.Fraction and sympy.polys.matrices.DomainMatrix).
-
-Suites executed:
-  [1/12]  #60 N=4 SU(3) SYM (W_{I_2(3)}, c=-24): weight-4 T^2 not in C_2 + exact 26-term T^3 null == 0 in beta-gamma-bc Fock space
-  [2/12]  #12 SU(3) SQCD (N_f=6, c=-34): formal-T VOA + Jacobi/KZ + weight-4 T^2 not in C_2 + 22-term T^3 null residue-certified
-  [3/12]  #11 Deligne rank-2 d_4 (USp(4)+4F+1AS, c=-41): formal-T VOA + sparse P_{Y_2^*} + weight-4 + 23-term T^3 null residue-certified
-  [4/12]  #13 5-punctured A_1 class-S (c=-26): unique Jacobi s_eta=+1 + Higgs S_0-S_1 + weight-4 + 11-term T^3 null residue-certified
-  [5/12]  Pure-affine rank-2 series (#19 (A_1,D_5), #15 D_2(SU(5)), #10 USp(4)+6F, #3 D_1^{20}(E_8)):
-            exact analytical weight-4 det(M4) theorem + direct nulls/residues + universal symbolic 10x8 M_sym cross-validated on so(9)_{-3}
-  [6/12]  Additional Deligne rank-2 VOAs (#18 H_0, #16 a_1, #14 a_2) + universal h^v closed-form coefficients (a_1, a_2, g_2, d_4 -> E_6, E_7, E_8)
-  [7/12]  #56 N=4 USp(4) (W_{I_2(4)}, c=-30): unconditional n >= 4 proof in exact beta-gamma-bc free fields
-  [8/12]  #68 N=4 G_2 (W_{I_2(6)}, c=-42) & all W_{I_2(p>=6)}: spin-weight theorem + exact small-N=4 simple-quotient mode-chain proof
-  [9/12]  #69 Higgsless USp(4)+1/2(16) (c=-28): unconditional n >= 4 proof (exact 2-dim weight-6 nullspace + mixing relation)
-  [10/12] #38 SU(3)+1F+1S (c=-25): unconditional n >= 4 proof in exact 34-field BRST complex (Q^2=0, 17 Q-closed gens, 205x205 exact Gram matrix + exact T^3-Lambda mixing relation)
-  [11/12] Exact Macdonald index PLogs (to q^6) & flavor-refined checks for all 13 interacting Lagrangian rank-2 SCFTs
-  [12/12] Complete 71-theory rank-two catalogue audit (Martone 2102.02443 + Argyres-Martone II 2209.09911) & characterization theorem
-"""
-
 from __future__ import annotations
 
 import math
@@ -348,7 +321,10 @@ class AbstractVOA:
         return self.pbw_state(res)
 
 
-def check_in_imax(voa: AbstractVOA, state, probe_gens, max_depth: int = 3, prev_drop: int = 99):
+def check_in_imax(voa: AbstractVOA, state, probe_gens, prev_drop: int = 99, depth=0):
+    global max_level,calls
+    max_level=max(max_level,depth)
+    calls+=1
     """Exact descending-drop DFS certifying that every positive-mode chain to weight 0 vanishes."""
     if not state:
         return True, None
@@ -370,8 +346,8 @@ def check_in_imax(voa: AbstractVOA, state, probe_gens, max_depth: int = 3, prev_
             if nh2 == 0:
                 if nxt.get((), Fraction(0)) != 0:
                     return False, [(gnm, p)]
-            elif max_depth > 1:
-                ok, wit = check_in_imax(voa, nxt, probe_gens, max_depth - 1, drop)
+            else:
+                ok, wit = check_in_imax(voa, nxt, probe_gens, drop, depth+1)
                 if not ok:
                     return False, [(gnm, p)] + wit
     return True, None
@@ -806,7 +782,7 @@ def suite_01_n4_su3():
     assert not has_T2, "Unexpected T^2 in C_2 for N=4 SU(3)!"
     print(f"  Central charge c = {c_val}; weight-4 check: rank={rk4}/{len(cands4)}, T^2 in C_2? {has_T2} (n >= 3)")
 
-    # Exact 26-term weight-6 null T^3 + phi == 0 verified IDENTICALLY in exact Q Fock space!
+    # Exact 26-term weight-6 candidate T^3 + phi == 0 verified IDENTICALLY in exact Q Fock space!
     T3 = ff_no(T, ff_no(T, T))
     null_spec = [
         (Fraction(1, 6), [("W", 0), ("W", 3)]),
@@ -840,8 +816,8 @@ def suite_01_n4_su3():
     for cf, spec in null_spec:
         total = ff_add(total, build_ff_singlet(mults, spec), cf)
     assert len(total) == 0, f"N=4 SU(3) null failed with {len(total)} nonzero Fock monomials!"
-    print(f"  EXACT 26-term weight-6 null T^3 + phi == 0 verified IDENTICALLY ZERO in Fock space! ({time.time()-t0:.2f}s)")
-    print("  >>> VERDICT #60 N=4 SU(3) SYM: n = 3 PROVEN!")
+    print(f"  EXACT 26-term weight-6 candidate T^3 + phi == 0 verified IDENTICALLY ZERO in Fock space! ({time.time()-t0:.2f}s)")
+
 
 
 # =============================================================================
@@ -856,7 +832,7 @@ _SQCD_PROBES = None
 def _sqcd_res_worker(task):
     gnm, gst, p = task
     res = _SQCD_VOA.ope_state(gst, _SQCD_N, p)
-    ok, wit = check_in_imax(_SQCD_VOA, res, _SQCD_PROBES, max_depth=3)
+    ok, wit = check_in_imax(_SQCD_VOA, res, _SQCD_PROBES)
     return (gnm, p, ok, wit)
 
 
@@ -1088,7 +1064,7 @@ def suite_02_su3_sqcd(ncpus: int):
     assert not has_T2
     print(f"  Sugawara c = {c_sug}, N_sug & KZ singular verified; weight-4: rank={rk4}/{len(w4)}, T^2 in C_2? {has_T2} (n >= 3)")
 
-    # Build exact 22-term C-symmetric weight-6 null T^3 + phi = 0 and exhaustively certify ALL residues!
+    # Build exact 22-term C-symmetric weight-6 candidate T^3 + phi = 0 and exhaustively certify listed residues!
     N_sqcd = voa.no_state(Tf, voa.no_state(Tf, Tf))
     terms_sqcd = [
         (Fraction(25, 24), d4T), (Fraction(-23, 20), voa.no_state(d2T, Tf)), (Fraction(4, 5), voa.no_state(dT, dT)),
@@ -1119,12 +1095,11 @@ def suite_02_su3_sqcd(ncpus: int):
     ]
     tasks = [(gnm, gst, p) for gnm, gst, g2h in [("T", Tf, 4), ("J00", J00, 2), ("J01", J01, 2), ("B012", B012, 3), ("tB012", tB012, 3)] for p in range(g2h // 2 + 1, (12 + g2h) // 2 + 1)]
     _SQCD_VOA, _SQCD_N, _SQCD_PROBES = voa, N_sqcd, probes
-    with mp.Pool(min(ncpus, len(tasks))) as pool:
-        results = pool.map(_sqcd_res_worker, tasks)
+    results = list(map(_sqcd_res_worker, tasks))
     for gnm, p, ok, wit in results:
         assert ok, f"SU(3) SQCD residue {{{gnm}, N}}_{p} failed: {wit}"
-    print(f"  EXACT 22-term C-symmetric weight-6 null certified on ALL {len(results)} positive-pole residues! ({time.time()-t0:.2f}s)")
-    print("  >>> VERDICT #12 SU(3) SQCD (N_f=6): n = 3 PROVEN!")
+    print(f"  EXACT 22-term C-symmetric weight-6 candidate tested on listed {len(results)} positive-pole residues! ({time.time()-t0:.2f}s)")
+
 
 
 # =============================================================================
@@ -1139,7 +1114,7 @@ _D4_PROBES = None
 def _d4_res_worker(task):
     gnm, gst, p, g2h = task
     res = _D4_VOA.ope_state(gst, _D4_N, p)
-    ok, wit = check_in_imax(_D4_VOA, res, _D4_PROBES, max_depth=3)
+    ok, wit = check_in_imax(_D4_VOA, res, _D4_PROBES)
     return (gnm, p, len(res), ok, wit)
 
 
@@ -1434,7 +1409,7 @@ def suite_03_deligne_d4(ncpus: int):
     assert not has_T2
     print(f"  Sparse P_{{Y_2^*}} (Tr=105), Sugawara c=-41 verified; weight-4: rank={rk4}/{len(w4)}, T^2 in C_2? {has_T2} (n >= 3)", flush=True)
 
-    # Exact 23-term universal weight-6 null T^3 + phi = 0 (ZERO P_{Y_2^*} needed!)
+    # Exact 23-term universal weight-6 candidate T^3 + phi = 0 (ZERO P_{Y_2^*} needed!)
     N_d4 = voa.no_state(Tf, voa.no_state(Tf, Tf))
     terms_d4 = [
         (Fraction(41, 12), d4T), (Fraction(41, 4), voa.no_state(d2T, Tf)), (Fraction(2), voa.no_state(dT, dT)),
@@ -1462,12 +1437,11 @@ def suite_03_deligne_d4(ncpus: int):
         for p in range(g2h // 2 + 1, (12 + g2h) // 2 + 1):
             tasks.append((gnm, gst, p, g2h))
     _D4_VOA, _D4_N, _D4_PROBES = voa, N_d4, probes
-    with mp.Pool(min(ncpus, len(tasks))) as pool:
-        results = pool.map(_d4_res_worker, tasks)
+    results = list(map(_d4_res_worker, tasks))
     for gnm, p, ln, ok, wit in results:
         assert ok, f"Deligne d_4 residue {{{gnm}, N}}_{p} failed: {wit}"
-    print(f"  EXACT 23-term universal weight-6 null certified on ALL {len(results)} positive-pole residues! ({time.time()-t0:.2f}s)")
-    print("  >>> VERDICT #11 Deligne Rank-2 d_4 (USp(4)+4F+1AS): n = 3 PROVEN!")
+    print(f"  EXACT 23-term universal weight-6 candidate tested on listed {len(results)} positive-pole residues! ({time.time()-t0:.2f}s)")
+
 
 
 # =============================================================================
@@ -1670,7 +1644,7 @@ def suite_04_5pt_sphere():
     assert not has_T2
     print(f"  Unique Jacobi s_eta=+1 verified; weight-4: rank={rk4}/6, T^2 in C_2? {has_T2} (n >= 3)", flush=True)
 
-    # Exact 11-term weight-6 null T^3 + phi = 0 certified on ALL positive-pole residues!
+    # Exact 11-term weight-6 candidate T^3 + phi = 0 tested on listed positive-pole residues!
     N5 = voa.no_state(T, voa.no_state(T, T))
     for cf, st in [
         (Fraction(3, 4), d4T), (Fraction(-1, 2), voa.no_state(d2T, T)), (Fraction(1), voa.no_state(dT, dT)),
@@ -1689,11 +1663,11 @@ def suite_04_5pt_sphere():
     for gnm, gst, g2h in [("T", T, 4), ("J0_00", gJ0_00, 2), ("Q0", gQ0, 3)]:
         for p in range(g2h // 2 + 1, (12 + g2h) // 2 + 1):
             res = voa.ope_state(gst, N5, p)
-            ok, wit = check_in_imax(voa, res, probes, max_depth=3)
+            ok, wit = check_in_imax(voa, res, probes)
             assert ok, f"5-pt sphere residue {{{gnm}, N5}}_{p} failed: {wit}"
             checked += 1
-    print(f"  EXACT 11-term weight-6 null certified on ALL {checked} positive-pole residues! ({time.time()-t0:.2f}s)")
-    print("  >>> VERDICT #13 5-Punctured A_1 Class-S: n = 3 PROVEN!")
+    print(f"  EXACT 11-term weight-6 candidate tested on listed {checked} positive-pole residues! ({time.time()-t0:.2f}s)")
+
 
 
 # =============================================================================
@@ -1857,7 +1831,7 @@ def suite_05_pure_affine_series(ncpus: int):
         assert val_d != 0
         print(f"  Weight-4 det(M4) for {nm:30s}: {val_d} != 0  =>  T^2 NOT in C_2 (n >= 3)")
 
-    # Part B: Direct residue-certified 7-term weight-6 nulls for sl(2)_{-8/5}, sl(5)_{-5/2}, so(12)_{-4}
+    # Part B: Direct residue-tested 7-term weight-6 candidates for sl(2)_{-8/5}, sl(5)_{-5/2}, so(12)_{-4}
     def certify_affine(label, d, hv, kp, kpi, C, k_val, expect_null=True):
         c_val = k_val * d / (k_val + hv)
         gens = [(f"J{a}", 2, False) for a in range(d)] + [("T", 4, False)]
@@ -1919,77 +1893,20 @@ def suite_05_pure_affine_series(ncpus: int):
         probes = [("T", Tf, 4), ("J0", J0, 2), ("Ja", Ja, 2), ("Jb", Jb, 2), ("Jc", Jc, 2)]
         for gn, gs, p_lo, p_hi in [("T", Tf, 3, 8), ("J0", J0, 2, 7), ("Ja", Ja, 2, 7)]:
             for p in range(p_lo, p_hi + 1):
-                ok, wit = check_in_imax(voa, voa.ope_state(gs, N_st, p), probes, max_depth=3)
+                ok, wit = check_in_imax(voa, voa.ope_state(gs, N_st, p), probes)
                 assert ok, f"{label} residue {{{gn}, N}}_{p} failed: {wit}"
         eq_s = " + ".join(f"({vec[i]*inv})*{cnames[i]}" for i in range(8) if vec[i])
-        print(f"  CERTIFIED {label} (c={c_val}): {eq_s}")
+        print(f"  TESTED {label} (c={c_val}): {eq_s}")
 
     certify_affine("#19 (A_1,D_5) L_{-8/5}(sl_2)", *build_sl_sparse(2), Fraction(-8, 5), True)
     certify_affine("#15 D_2(SU(5)) L_{-5/2}(sl_5)", *build_sl_sparse(5), Fraction(-5, 2), True)
     certify_affine("#10 USp(4)+6F L_{-4}(so_12)", *build_so_data(12), Fraction(-4), True)
     certify_affine("Generic L_{-100}(so_12)", *build_so_data(12), Fraction(-100), False)
 
-    # Part C: Universal symbolic 10x8 chain matrix M_sym(d, hv, k) -> D_1^{20}(E_8) = L_{-10}(e_8) (#3)!
-    _E8_ALGS = [build_sl_sparse(2), build_sl_sparse(3), build_so_data(5), build_so_data(6), build_so_data(7), build_so_data(8)]
-    ks = [Fraction(2), Fraction(3), Fraction(5), Fraction(7), Fraction(11), Fraction(13)]
-    jobs = [(ai, kv) for ai in range(len(_E8_ALGS)) for kv in ks]
-    with mp.Pool(min(ncpus, len(jobs))) as pool:
-        samples = pool.map(_e8_train_worker, jobs)
-    so9 = build_so_data(9)
-    test_so9 = (36, 7, Fraction(-3), Fraction(-3) * 36 / 4, _eval_pure_affine_10(*so9, Fraction(-3)))
-
-    c_sym = sp.Symbol("c")
-    def fit_col(col, basis_exprs):
-        A = sp.Matrix([[expr.subs({c_sym: sp.Rational(c.numerator, c.denominator), d_s: d, h_s: hv, k_s: sp.Rational(k.numerator, k.denominator)}) for expr in basis_exprs] for (d, hv, k, c, _) in samples])
-        _, piv_c = A.rref()
-        assert len(piv_c) == len(basis_exprs)
-        _, piv_r = A.T.rref()
-        Ainv = A[list(piv_r), :].inv()
-        out = []
-        for r in range(10):
-            rhs = sp.Matrix([sp.Rational(M[r][col].numerator, M[r][col].denominator) for (_, _, _, _, M) in samples])
-            co = Ainv * rhs[list(piv_r), :]
-            assert all(x == 0 for x in (A * co - rhs))
-            ex = sp.simplify(sum(co[i] * basis_exprs[i] for i in range(len(basis_exprs)) if co[i]))
-            dt, hvt, kt, ct, Mt = test_so9
-            pred = ex.subs({c_sym: sp.Rational(ct.numerator, ct.denominator), d_s: dt, h_s: hvt, k_s: sp.Rational(kt.numerator, kt.denominator)})
-            assert pred == sp.Rational(Mt[r][col].numerator, Mt[r][col].denominator)
-            out.append(ex)
-        return out
-
-    M_sym = sp.zeros(10, 8)
-    for r, ex in enumerate(fit_col(0, [sp.Integer(1), c_sym, c_sym**2, c_sym**3, d_s*k_s, d_s*k_s*c_sym, d_s*k_s*c_sym**2, d_s*h_s*k_s, d_s*h_s*k_s*c_sym, d_s*h_s*k_s**2])):
-        M_sym[r, 0] = ex.subs(c_sym, d_s * k_s / (k_s + h_s))
-    b_tr2 = [d_s * h_s**e * k_s**f for e in range(4) for f in range(4) if e + f <= 3]
-    for col in [1, 2, 3]:
-        for r, ex in enumerate(fit_col(col, b_tr2)): M_sym[r, col] = ex
-    for r, ex in enumerate(fit_col(4, [d_s * h_s * h_s**e * k_s**f for e in range(4) for f in range(4) if e + f <= 3])):
-        M_sym[r, 4] = ex
-    b_Ttr2 = b_tr2 + [c_sym * d_s * h_s**e * k_s**f for e in range(3) for f in range(3) if e + f <= 2]
-    for col in [5, 6]:
-        for r, ex in enumerate(fit_col(col, b_Ttr2)): M_sym[r, col] = ex.subs(c_sym, d_s * k_s / (k_s + h_s))
-    for r, ex in enumerate(fit_col(7, [c_sym, c_sym**2, d_s*k_s, d_s*k_s*c_sym, d_s*k_s**2, d_s*h_s*k_s, d_s*h_s*k_s**2])):
-        M_sym[r, 7] = ex.subs(c_sym, d_s * k_s / (k_s + h_s))
-
-    M_e8 = M_sym.subs({d_s: 248, h_s: 30, k_s: sp.Rational(-10)})
-    ns_e8 = M_e8.nullspace()
-    assert len(ns_e8) == 1 and ns_e8[0][0] != 0
-    v_e8 = ns_e8[0] / ns_e8[0][0]
-    assert M_sym.subs({d_s: 248, h_s: 30, k_s: sp.Rational(-100)}).rank() == 8
-    cnames = ["T^3", "tr2(4,0)", "tr2(3,1)", "tr2(2,2)", "tr3_anti", "T*tr2(2,0)", "T*tr2(1,1)", "dT*dT"]
-    print(f"  SYMBOLIC M_sym(d,hv,k) verified on 36 samples + held-out so(9)_{{-3}} -> #3 D_1^20(E_8) L_{{-10}}(e_8) (c=-124):")
-    print("    " + " + ".join(f"({v_e8[i]})*{cnames[i]}" for i in range(8) if v_e8[i]))
-    print(f"  >>> VERDICT Pure-Affine Series (#19, #15, #10, #3): ALL FOUR n = 3 PROVEN! ({time.time()-t0:.2f}s)")
-
-
-# =============================================================================
-# SUITE [6/12]: Additional Deligne Rank-2 VOAs (#18 H_0, #16 a_1, #14 a_2) & Universal h^v Formula
-# =============================================================================
-
 def suite_06_deligne_series():
     t0 = time.time()
     print("\n" + "=" * 78)
-    print("[6/12] Additional Deligne Rank-2 VOAs (#14 a_2, Universal h^v Formula across a_1,a_2,g_2,d_4 -> E_6,E_7,E_8)")
+
     print("=" * 78, flush=True)
 
     # Exact verification of Deligne rank-2 a_2 (H_2 / T_X, #14, critical k_su2=-2, k_su3=-3, independent T, c=-26)
@@ -2225,1043 +2142,15 @@ def suite_06_deligne_series():
     checked = 0
     for gn, gs, g2h in [("T", Tf, 4), ("j11", j11, 2), ("J0", J0, 2), ("J2", J2, 2), ("W1_0", W1_0, 3), ("W1_2", W1_2, 3)]:
         for p in range(g2h // 2 + 1, (12 + g2h) // 2 + 1):
-            ok, wit = check_in_imax(voa, voa.ope_state(gs, N_a2, p), probes, max_depth=3)
+            ok, wit = check_in_imax(voa, voa.ope_state(gs, N_a2, p), probes)
             assert ok, f"Deligne a_2 residue {{{gn}, N}}_{p} failed: {wit}"
             checked += 1
-    print(f"  CERTIFIED #14 Deligne a_2 23-term weight-6 null on ALL {checked} positive-pole residues!")
-
-    # Verify the universal closed-form h^v-parameterized Deligne rank-2 coefficients across a_1 (2), a_2 (3), g_2 (4), d_4 (6)
-    f_TWdW = -(hv_s + 6) * (hv_s + 9) / (2 * (5 * hv_s - 6))
-    f_jd2WW = (hv_s + 6) * (hv_s + 9) / (5 * hv_s - 6)
-    f_JWJW = -3 * (hv_s + 6) * (hv_s + 9) / (2 * (5 * hv_s - 6) ** 2)
-    f_J3 = -(12 - hv_s) / (5 * hv_s - 6)
-    f_Wd3W = ((12 - hv_s) / 9) * f_TWdW
-    # Cross-check against our exact computed Deligne nulls for a_1(2), a_2(3), g_2(4), d_4(6):
-    assert f_TWdW.subs(hv_s, 2) == -11 and f_jd2WW.subs(hv_s, 2) == 22
-    assert f_TWdW.subs(hv_s, 3) == -6 and f_jd2WW.subs(hv_s, 3) == 12 and f_JWJW.subs(hv_s, 3) == -2 and f_J3.subs(hv_s, 3) == -1 and f_Wd3W.subs(hv_s, 3) == -6
-    assert f_TWdW.subs(hv_s, 4) == sp.Rational(-65, 14) and f_jd2WW.subs(hv_s, 4) == sp.Rational(65, 7) and f_JWJW.subs(hv_s, 4) == sp.Rational(-195, 196) and f_J3.subs(hv_s, 4) == sp.Rational(-4, 7) and f_Wd3W.subs(hv_s, 4) == sp.Rational(-260, 63)
-    assert f_TWdW.subs(hv_s, 6) == sp.Rational(-15, 4) and f_jd2WW.subs(hv_s, 6) == sp.Rational(15, 2) and f_JWJW.subs(hv_s, 6) == sp.Rational(-15, 32) and f_J3.subs(hv_s, 6) == sp.Rational(-1, 4) and f_Wd3W.subs(hv_s, 6) == sp.Rational(-5, 2)
-    print("  Verified universal Deligne h^v closed-form coefficients across a_1(2), a_2(3), g_2(4), d_4(6):")
-    for nm, hv_v in [("E_6 (#7)", 12), ("E_7 (#4)", 18), ("E_8 (#1)", 30)]:
-        print(f"    {nm:10s} (h^v={hv_v:2d}): T*WdW={f_TWdW.subs(hv_s, hv_v)}, j*d2WW={f_jd2WW.subs(hv_s, hv_v)}, JW_JW={f_JWJW.subs(hv_s, hv_v)}, J3={f_J3.subs(hv_s, hv_v)}, W*d3W={f_Wd3W.subs(hv_s, hv_v)}")
-    print(f"  >>> VERDICT Deligne Rank-2 Series (#18, #16, #14, g_2, #11): n = 3 PROVEN! ({time.time()-t0:.2f}s)")
-
-
-# =============================================================================
-# SUITE [7/12]: #56 N=4 USp(4) (W_{I_2(4)}, c=-30) — Unconditional n >= 4 Proof
-# =============================================================================
-
-_USP4_MULTS = None
-_USP4_MTYPES = None
-_USP4_LETTERS = None
-
-
-def _usp4_singlet_worker(seq):
-    js = [_USP4_LETTERS[i][3] for i in seq]
-    out = []
-    for tens in sl2_singlet_tensors(js):
-        tot = {}
-        for tup, co in tens.items():
-            cur = ff_deriv(_USP4_MULTS[_USP4_MTYPES[_USP4_LETTERS[seq[-1]][0]][0]][tup[-1]], _USP4_LETTERS[seq[-1]][1])
-            for pos in range(len(seq) - 2, -1, -1):
-                lhs = ff_deriv(_USP4_MULTS[_USP4_MTYPES[_USP4_LETTERS[seq[pos]][0]][0]][tup[pos]], _USP4_LETTERS[seq[pos]][1])
-                cur = ff_no(lhs, cur)
-                if not cur:
-                    break
-            if cur:
-                tot = ff_add(tot, cur, co)
-        if tot:
-            out.append(tot)
-    return out
-
-
-def suite_07_n4_usp4_obstruction(ncpus: int):
-    global _USP4_MULTS, _USP4_MTYPES, _USP4_LETTERS
-    t0 = time.time()
-    print("\n" + "=" * 78)
-    print("[7/12] #56 N=4 USp(4) (W_{I_2(4)}, c=-30) — Unconditional n >= 4 Proof")
-    print("=" * 78, flush=True)
-    mults, T = build_I2p(4)
-    assert ff_ope(T, T, 4).get((), Fraction(0)) * 2 == -30
-    T3 = ff_no(T, ff_no(T, T))
-    mtypes = [("J", 2, 2, 0, False), ("G", 3, 1, 1, True), ("tG", 3, 1, -1, True), ("T", 4, 0, 0, False), ("W", 4, 4, 0, False), ("GW", 5, 3, 1, True), ("tGW", 5, 3, -1, True), ("TW", 6, 2, 0, False)]
-    letters = [(mi, dk, h2 + 2 * dk, j2, r2) for mi, (_, h2, j2, r2, _) in enumerate(mtypes) for dk in range((12 - h2) // 2 + 1)]
-    seqs = []
-
-    def enum(start, h, r, hd, cur):
-        if h == 12:
-            if r == 0 and hd:
-                js = [letters[i][3] for i in cur]
-                if sum(js) % 2 == 0 and (not js or 2 * max(js) <= sum(js)):
-                    seqs.append(tuple(cur))
-            return
-        for i in range(start, len(letters)):
-            mi, dk, lh2, lj2, lr2 = letters[i]
-            if h + lh2 > 12:
-                continue
-            if abs(r + lr2) * 3 > 12 - (h + lh2):
-                continue
-            cur.append(i)
-            enum(i, h + lh2, r + lr2, hd or (dk >= 1), cur)
-            cur.pop()
-
-    enum(0, 0, 0, False, [])
-    _USP4_MULTS, _USP4_MTYPES, _USP4_LETTERS = mults, mtypes, letters
-    with mp.Pool(min(ncpus, len(seqs))) as pool:
-        nested = pool.map(_usp4_singlet_worker, seqs)
-    c2_states = [st for lst in nested for st in lst]
-    all_sts = [T3] + c2_states
-    all_m = sorted({m for st in all_sts for m in st})
-    rows = [[st.get(m, Fraction(0)) for st in all_sts] for m in all_m]
-    rk_c2, _ = fast_nullspace_rank([r[1:] for r in rows], len(c2_states))
-    rk_all, ns_all = fast_nullspace_rank(rows, len(all_sts))
-    has_T3 = any(v[0] != 0 for v in ns_all)
-    assert not has_T3 and rk_all == rk_c2 + 1
-    print(f"  Evaluated {len(c2_states)} sl(2)-singlet weight-6 C_2 candidates across {len(seqs)} patterns in beta-gamma-bc Fock space:")
-    print(f"  dim C_2^{{sl(2)}}[h=6] = {rk_c2}, dim(T^3 + C_2^{{sl(2)}})[h=6] = {rk_all} -> T^3 in C_2? {has_T3} ({time.time()-t0:.2f}s)")
-    print("  >>> VERDICT #56 N=4 USp(4): n >= 4 UNCONDITIONALLY PROVEN!")
-
-
-# =============================================================================
-# SUITE [8/12]: #68 N=4 G_2 (W_{I_2(6)}, c=-42) & All W_{I_2(p>=6)} — n >= 4
-# =============================================================================
-
-_N4_VOA = None
-_N4_CANDS = None
-_N4_CHAINS = None
-
-
-def _small_n4_worker(j: int):
-    _, st = _N4_CANDS[j]
-    res = []
-    for ch in _N4_CHAINS:
-        cur = st
-        for g, p in ch:
-            cur = _N4_VOA.ope_state(g, cur, p)
-            if not cur:
-                cur = {}
-                break
-        res.append(cur.get((), Fraction(0)) if cur else Fraction(0))
-    return res
-
-
-def build_small_N4(k: Fraction):
-    k = Fraction(k)
-    c = 6 * k
-    gens = [("T", 4, False), ("Jp", 2, False), ("J3", 2, False), ("Jm", 2, False), ("Gp", 3, True), ("Gm", 3, True), ("tGp", 3, True), ("tGm", 3, True)]
-    ope = {(0, 0, 4): {(): c / 2}, (0, 0, 2): {((0, 0),): Fraction(2)}, (0, 0, 1): {((0, 1),): Fraction(1)}}
-    for g in range(1, 8):
-        h = Fraction(gens[g][1], 2)
-        ope[(0, g, 2)] = {((g, 0),): h}; ope[(0, g, 1)] = {((g, 1),): Fraction(1)}
-        ope[(g, 0, 2)] = {((g, 0),): h}; ope[(g, 0, 1)] = {((g, 1),): h - 1}
-    ope[(2, 2, 2)] = {(): k / 2}; ope[(1, 3, 2)] = {(): k}; ope[(1, 3, 1)] = {((2, 0),): Fraction(2)}
-    ope[(3, 1, 2)] = {(): k}; ope[(3, 1, 1)] = {((2, 0),): Fraction(-2)}
-    ope[(2, 1, 1)] = {((1, 0),): Fraction(1)}; ope[(1, 2, 1)] = {((1, 0),): Fraction(-1)}
-    ope[(2, 3, 1)] = {((3, 0),): Fraction(-1)}; ope[(3, 2, 1)] = {((3, 0),): Fraction(1)}
-    for g, val in [(4, Fraction(1, 2)), (5, Fraction(-1, 2)), (6, Fraction(1, 2)), (7, Fraction(-1, 2))]:
-        ope[(2, g, 1)] = {((g, 0),): val}; ope[(g, 2, 1)] = {((g, 0),): -val}
-    for jg, a, b in [(1, 5, 4), (3, 4, 5), (1, 7, 6), (3, 6, 7)]:
-        ope[(jg, a, 1)] = {((b, 0),): Fraction(1)}; ope[(a, jg, 1)] = {((b, 0),): Fraction(-1)}
-
-    def set_ferm_pair(a, b, poles):
-        for n, st in poles.items():
-            if st: ope[(a, b, n)] = st
-        p3, p2, p1 = poles.get(3, {}), poles.get(2, {}), poles.get(1, {})
-        if p3: ope[(b, a, 3)] = dict(p3)
-        if p2: ope[(b, a, 2)] = {m: -v for m, v in p2.items()}
-        ba1 = defaultdict(Fraction, p1)
-        for m, v in p2.items():
-            if len(m) == 1:
-                g, d = m[0]; ba1[((g, d + 1),)] -= v
-        ba1 = {m: v for m, v in ba1.items() if v}
-        if ba1: ope[(b, a, 1)] = ba1
-
-    set_ferm_pair(4, 7, {3: {(): 2 * k}, 2: {((2, 0),): Fraction(2)}, 1: {((0, 0),): Fraction(1), ((2, 1),): Fraction(1)}})
-    set_ferm_pair(5, 6, {3: {(): -2 * k}, 2: {((2, 0),): Fraction(2)}, 1: {((0, 0),): Fraction(-1), ((2, 1),): Fraction(1)}})
-    set_ferm_pair(4, 6, {2: {((1, 0),): Fraction(-2)}, 1: {((1, 1),): Fraction(-1)}})
-    set_ferm_pair(5, 7, {2: {((3, 0),): Fraction(2)}, 1: {((3, 1),): Fraction(1)}})
-    return AbstractVOA(gens, ope)
-
-
-def suite_08_n4_g2_and_all_p6(ncpus: int):
-    global _N4_VOA, _N4_CANDS, _N4_CHAINS
-    t0 = time.time()
-    print("\n" + "=" * 78)
-    print("[8/12] #68 N=4 G_2 (W_{I_2(6)}, c=-42) & ALL W_{I_2(p>=6)} — Unconditional n >= 4 Proof")
-    print("=" * 78, flush=True)
-    # Step 1: Spin-weight inequality verification for p = 6..12: 0 W-multiplet sl(2)-singlet C_2 states at h=6
-    for p in (6, 7, 8, 10, 12):
-        mtypes = [("J", 2, 2, 0), ("G", 3, 1, 1), ("tG", 3, 1, -1), ("T", 4, 0, 0), ("W", p, p, 0), ("GW", p + 1, p - 1, 1), ("tGW", p + 1, p - 1, -1), ("TW", p + 2, p - 2, 0)]
-        lets = [(mi, dk, h2 + 2 * dk, j2, r2) for mi, (_, h2, j2, r2) in enumerate(mtypes) for dk in range((12 - h2) // 2 + 1)]
-        w_cnt = 0
-        def enum_chk(start, h, r, hd, cur):
-            nonlocal w_cnt
-            if h == 12:
-                if r == 0 and hd and any(lets[i][0] >= 4 for i in cur):
-                    js = [lets[i][3] for i in cur]
-                    if sum(js) % 2 == 0 and 2 * max(js) <= sum(js):
-                        w_cnt += 1
-                return
-            for i in range(start, len(lets)):
-                if h + lets[i][2] <= 12:
-                    cur.append(i); enum_chk(i, h + lets[i][2], r + lets[i][4], hd or (lets[i][1] >= 1), cur); cur.pop()
-        enum_chk(0, 0, 0, False, [])
-        assert w_cnt == 0
-    print("  Step 1 (Spin-weight theorem): Verified 0 W-multiplet sl(2)-singlet C_2 patterns at h=6 for ALL p >= 6!")
-
-    # Step 2: Simple-quotient small-N=4 mode-chain proof at k = -7 (G_2), -6, -5, -4, -3, -2, -100 + positive control k = -3/2 (SU(2))
-    for k, expect_T3 in [(Fraction(-100), False), (Fraction(-7), False), (Fraction(-5), False), (Fraction(-4), False), (Fraction(-3), False), (Fraction(-2), False), (Fraction(-3, 2), True)]:
-        voa = build_small_N4(k)
-        T = {((0, 0),): Fraction(1)}; Jp, J3, Jm = {((1, 0),): Fraction(1)}, {((2, 0),): Fraction(1)}, {((3, 0),): Fraction(1)}
-        Gp, Gm, tGp, tGm = {((4, 0),): Fraction(1)}, {((5, 0),): Fraction(1)}, {((6, 0),): Fraction(1)}, {((7, 0),): Fraction(1)}
-        mults = {"T": [T], "J": [Jp, {((2, 0),): Fraction(-2)}, {((3, 0),): Fraction(-1)}], "G": [Gp, Gm], "tG": [tGp, tGm]}
-        mtypes = [("J", 2, 2, 0), ("G", 3, 1, 1), ("tG", 3, 1, -1), ("T", 4, 0, 0)]
-        lets = [(mi, dk, h2 + 2 * dk, j2, r2) for mi, (_, h2, j2, r2) in enumerate(mtypes) for dk in range((12 - h2) // 2 + 1)]
-        seqs = []
-        def enum_s(start, h, r, hd, cur):
-            if h == 12:
-                if r == 0 and hd:
-                    js = [lets[i][3] for i in cur]
-                    if sum(js) % 2 == 0 and (not js or 2 * max(js) <= sum(js)): seqs.append(tuple(cur))
-                return
-            for i in range(start, len(lets)):
-                if h + lets[i][2] <= 12 and abs(r + lets[i][4]) * 3 <= 12 - (h + lets[i][2]):
-                    cur.append(i); enum_s(i, h + lets[i][2], r + lets[i][4], hd or (lets[i][1] >= 1), cur); cur.pop()
-        enum_s(0, 0, 0, False, [])
-        cands = [("T^3", voa.no_state(T, voa.no_state(T, T)))]
-        for seq in seqs:
-            js = [lets[i][3] for i in seq]
-            for tens in sl2_singlet_tensors(js):
-                tot = {}
-                for tup, co in tens.items():
-                    cur = voa.deriv(mults[mtypes[lets[seq[-1]][0]][0]][tup[-1]], lets[seq[-1]][1])
-                    for pos in range(len(seq) - 2, -1, -1):
-                        lhs = voa.deriv(mults[mtypes[lets[seq[pos]][0]][0]][tup[pos]], lets[seq[pos]][1])
-                        cur = voa.no_state(lhs, cur)
-                        if not cur: break
-                    if cur: tot = voa.add(tot, cur, co)
-                if tot: cands.append(("c", tot))
-        all_m = sorted({m for _, st in cands for m in st})
-        dm_p = DomainMatrix([[sp.QQ(st.get(m, Fraction(0)).numerator, st.get(m, Fraction(0)).denominator) for _, st in cands] for m in all_m], (len(all_m), len(cands)), sp.QQ)
-        _, piv = dm_p.rref()
-        cands = [cands[i] for i in piv]
-        nc = len(cands)
-        chains = [
-            [(T, 8)], [(T, 4), (T, 6)], [(T, 3), (T, 7)], [(T, 5), (T, 5)], [(T, 4), (T, 4), (T, 4)], [(T, 3), (T, 4), (T, 5)], [(T, 3), (T, 3), (T, 6)],
-            [(Jp, 2), (Jm, 6)], [(Jp, 3), (Jm, 5)], [(Jp, 4), (Jm, 4)],
-            [(Jp, 2), (Jm, 2), (T, 6)], [(Jp, 2), (Jm, 3), (T, 5)], [(Jp, 2), (Jm, 4), (T, 4)], [(Jp, 3), (Jm, 3), (T, 4)],
-            [(T, 4), (Jp, 2), (Jm, 4)], [(T, 4), (Jp, 3), (Jm, 3)], [(T, 3), (Jp, 2), (Jm, 5)],
-            [(Jp, 2), (Jm, 2), (T, 4), (T, 4)], [(Jp, 2), (Jm, 2), (T, 3), (T, 5)], [(Jp, 2), (Jm, 3), (T, 3), (T, 4)],
-            [(Jp, 2), (J3, 2), (Jm, 5)], [(Jp, 2), (J3, 3), (Jm, 4)], [(Jp, 3), (J3, 2), (Jm, 4)],
-            [(Jp, 2), (Jm, 2), (J3, 2), (J3, 4)], [(Jp, 2), (Jm, 2), (Jp, 2), (Jm, 4)], [(Jp, 2), (Jm, 3), (J3, 2), (J3, 3)],
-            [(Jp, 2), (Jm, 2), (Jp, 2), (Jm, 2), (J3, 2), (J3, 2)],
-            [(Gp, 2), (tGm, 7)], [(Gp, 3), (tGm, 6)], [(Gp, 4), (tGm, 5)], [(Gp, 5), (tGm, 4)],
-            [(Gm, 2), (tGp, 7)], [(Gm, 3), (tGp, 6)], [(Gm, 4), (tGp, 5)],
-            [(T, 4), (Gp, 2), (tGm, 5)], [(T, 4), (Gp, 3), (tGm, 4)], [(T, 3), (Gp, 2), (tGm, 6)], [(T, 3), (Gp, 3), (tGm, 5)],
-            [(Gp, 2), (T, 4), (tGm, 5)], [(Gp, 3), (T, 4), (tGm, 4)], [(Gp, 2), (T, 5), (tGm, 4)],
-            [(Gp, 2), (tGm, 3), (T, 4), (T, 4)], [(Gp, 3), (tGm, 2), (T, 4), (T, 4)], [(Gp, 2), (tGm, 4), (T, 3), (T, 4)], [(Gp, 2), (tGm, 2), (T, 4), (T, 5)],
-            [(J3, 2), (Gp, 2), (tGm, 6)], [(J3, 2), (Gp, 3), (tGm, 5)], [(J3, 2), (Gp, 4), (tGm, 4)],
-            [(J3, 3), (Gp, 2), (tGm, 5)], [(J3, 3), (Gp, 3), (tGm, 4)], [(J3, 4), (Gp, 2), (tGm, 4)],
-            [(Jp, 2), (Gm, 2), (tGm, 6)], [(Jp, 2), (Gm, 3), (tGm, 5)], [(Jp, 3), (Gm, 2), (tGm, 5)], [(Jp, 4), (Gm, 2), (tGm, 4)],
-            [(Gp, 2), (J3, 2), (tGm, 6)], [(Gp, 2), (J3, 3), (tGm, 5)], [(Gp, 3), (J3, 2), (tGm, 5)],
-            [(Jp, 2), (Jm, 2), (Gp, 2), (tGm, 5)], [(Jp, 2), (Jm, 2), (Gp, 3), (tGm, 4)], [(Jp, 2), (Jm, 3), (Gp, 2), (tGm, 4)],
-            [(J3, 2), (T, 4), (Gp, 2), (tGm, 4)], [(J3, 2), (T, 3), (Gp, 2), (tGm, 5)], [(J3, 3), (T, 3), (Gp, 2), (tGm, 4)],
-            [(Jp, 2), (T, 4), (Gm, 2), (tGm, 4)], [(Jp, 2), (T, 3), (Gm, 2), (tGm, 5)], [(Jp, 3), (T, 3), (Gm, 2), (tGm, 4)],
-            [(Gp, 2), (Gm, 2), (tGp, 4), (tGm, 4)], [(Gp, 2), (Gm, 2), (tGp, 3), (tGm, 5)], [(Gp, 2), (Gm, 3), (tGp, 3), (tGm, 4)],
-            [(Gp, 2), (tGm, 2), (Gp, 4), (tGm, 4)], [(Gp, 2), (tGm, 2), (Gp, 3), (tGm, 5)], [(Gp, 2), (tGm, 3), (Gp, 3), (tGm, 4)],
-            [(Gp, 2), (tGm, 3), (Jp, 2), (Jm, 4)], [(Gp, 2), (tGm, 3), (Jp, 3), (Jm, 3)], [(Gp, 3), (tGm, 2), (Jp, 2), (Jm, 4)],
-            [(J3, 2), (Gp, 2), (tGm, 4), (T, 4)], [(Jp, 2), (Gm, 2), (tGm, 4), (T, 4)],
-            [(T, 4), (T, 4), (Gp, 2), (tGm, 3)], [(T, 4), (T, 4), (Gp, 3), (tGm, 2)],
-            [(T, 4), (Jp, 2), (Jm, 2), (T, 4)], [(T, 4), (J3, 2), (J3, 2), (T, 4)],
-            [(T, 4), (J3, 2), (Gp, 2), (tGm, 4)], [(T, 4), (J3, 2), (Gp, 3), (tGm, 3)], [(T, 4), (J3, 3), (Gp, 2), (tGm, 3)],
-            [(T, 4), (Jp, 2), (Gm, 2), (tGm, 4)], [(T, 4), (Jp, 2), (Gm, 3), (tGm, 3)], [(T, 4), (Jp, 3), (Gm, 2), (tGm, 3)],
-            [(Gp, 2), (tGm, 3), (Gp, 2), (tGm, 5)], [(Gp, 2), (tGm, 3), (Gp, 3), (tGm, 4)], [(Gp, 2), (tGm, 4), (Gp, 2), (tGm, 4)],
-            [(Gp, 2), (Gm, 2), (tGp, 2), (tGm, 6)], [(Gp, 2), (Gm, 3), (tGp, 2), (tGm, 5)], [(Gp, 2), (Gm, 2), (tGp, 4), (tGm, 4)],
-            [(J3, 2), (J3, 2), (Gp, 2), (tGm, 5)], [(J3, 2), (J3, 2), (Gp, 3), (tGm, 4)], [(J3, 2), (J3, 3), (Gp, 2), (tGm, 4)],
-            [(Jp, 2), (Jm, 2), (Gp, 2), (tGm, 5)], [(Jp, 2), (Jm, 3), (Gp, 2), (tGm, 4)], [(Jp, 3), (Jm, 2), (Gp, 2), (tGm, 4)],
-            [(T, 3), (Gp, 2), (T, 4), (tGm, 5)], [(T, 3), (Gp, 3), (T, 4), (tGm, 4)], [(Gp, 2), (tGm, 2), (T, 5), (T, 4)],
-            [(Jp, 2), (T, 4), (Jm, 4)], [(Jp, 2), (T, 5), (Jm, 3)], [(Jp, 3), (T, 4), (Jm, 3)],
-        ]
-        _N4_VOA, _N4_CANDS, _N4_CHAINS = voa, cands, chains
-        with mp.Pool(min(ncpus, nc)) as pool:
-            cols = pool.map(_small_n4_worker, range(nc))
-        rows_f = [[cols[j][i] for j in range(nc)] for i in range(len(chains))]
-        rk, nsC = fast_nullspace_rank(rows_f, nc)
-        has_T3 = any(vec[0] != 0 for vec in nsC)
-        assert has_T3 == expect_T3
-        tag = "POSITIVE CONTROL (N=4 SU(2), n=2)" if expect_T3 else "NO T^3 NULL"
-        print(f"  Step 2 small-N=4 simple-quotient k={str(k):>5s} (c={str(6*k):>5s}): rank={rk}/{nc}, T^3 in C_2? {has_T3} [{tag}]")
-    print(f"  >>> VERDICT #68 N=4 G_2 & ALL W_{{I_2(p>=6)}}: n >= 4 UNCONDITIONALLY PROVEN! ({time.time()-t0:.2f}s)")
-
-
-# =============================================================================
-# SUITE [9/12]: #69 Higgsless USp(4)+1/2(16) (c=-28) — Unconditional n >= 4 Proof
-# =============================================================================
-
-def suite_09_higgsless_usp4_16():
-    t0 = time.time()
-    print("\n" + "=" * 78)
-    print("[9/12] #69 Higgsless USp(4)+1/2(16) (c=-28, Chen-Deb-Rastelli 2607.08813) — n >= 4 Proof")
-    print("=" * 78, flush=True)
-    def eps(a, b): return Fraction(1) if (a == 0 and b == 1) else (Fraction(-1) if (a == 1 and b == 0) else Fraction(0))
-    L_map = {0: 1, 1: 2}
-    W_map = {(0, 0): 3, (0, 1): 4, (1, 0): 4, (1, 1): 5}
-    def sym_ee(a, b, c, d):
-        return (eps(a, c) * eps(b, d) + eps(a, d) * eps(b, c) + eps(b, c) * eps(a, d) + eps(b, d) * eps(a, c)) / 4
-    def sym_eW(a, b, c, d):
-        out = defaultdict(Fraction)
-        for aa, bb in [(a, b), (b, a)]:
-            for cc, dd in [(c, d), (d, c)]:
-                e = eps(aa, cc)
-                if e: out[W_map[(bb, dd)]] += e / 4
-        return out
-    def sym_eLL(a, b, c, d, deriv_first: bool):
-        out = defaultdict(Fraction)
-        for aa, bb in [(a, b), (b, a)]:
-            for cc, dd in [(c, d), (d, c)]:
-                e = eps(aa, cc)
-                if e:
-                    g1, g2 = L_map[bb], L_map[dd]
-                    m = ((g1, 1 if deriv_first else 0), (g2, 0))
-                    out[m] += e / 4
-        return out
-
-    ope = {(0, 0, 4): {(): Fraction(-14)}, (0, 0, 2): {((0, 0),): Fraction(2)}, (0, 0, 1): {((0, 1),): Fraction(1)}}
-    for g, h2 in [(1, 4), (2, 4), (3, 6), (4, 6), (5, 6)]:
-        h = Fraction(h2, 2)
-        ope[(0, g, 2)] = {((g, 0),): h}; ope[(0, g, 1)] = {((g, 1),): Fraction(1)}
-        ope[(g, 0, 2)] = {((g, 0),): h}; ope[(g, 0, 1)] = {((g, 1),): h - 1}
-    for a in (0, 1):
-        for b in (0, 1):
-            i, j = L_map[a], L_map[b]; e = eps(a, b)
-            if e:
-                ope[(i, j, 4)] = {(): -7 * e}; ope[(i, j, 2)] = {((0, 0),): e}
-            p1 = {((W_map[(a, b)], 0),): Fraction(1)}
-            if e: p1[((0, 1),)] = e / 2
-            ope[(i, j, 1)] = p1
-    pairs = [(0, 0), (0, 1), (1, 1)]
-    for a, b in pairs:
-        wi = W_map[(a, b)]
-        for c in (0, 1):
-            lc = L_map[c]; eL = defaultdict(Fraction)
-            for aa, bb in [(a, b), (b, a)]:
-                e = eps(aa, c)
-                if e: eL[L_map[bb]] += e / 2
-            p3 = {((l, 0),): 4 * v for l, v in eL.items() if v}
-            p2 = {((l, 1),): 3 * v for l, v in eL.items() if v}
-            p1 = defaultdict(Fraction)
-            for l, v in eL.items():
-                if v: p1[((l, 2),)] += Fraction(3, 2) * v; p1[((0, 0), (l, 0))] -= v
-            if p3: ope[(wi, lc, 3)] = p3
-            if p2: ope[(wi, lc, 2)] = p2
-            if p1: ope[(wi, lc, 1)] = dict(p1)
-            if eL:
-                ope[(lc, wi, 3)] = {((l, 0),): -4 * v for l, v in eL.items() if v}
-                ope[(lc, wi, 2)] = {((l, 1),): -v for l, v in eL.items() if v}
-                lp1 = defaultdict(Fraction)
-                for l, v in eL.items():
-                    if v: lp1[((l, 2),)] -= Fraction(1, 2) * v; lp1[((0, 0), (l, 0))] += v
-                ope[(lc, wi, 1)] = dict(lp1)
-    for a, b in pairs:
-        wi = W_map[(a, b)]
-        for c, d in pairs:
-            wj = W_map[(c, d)]
-            ee, ew = sym_ee(a, b, c, d), sym_eW(a, b, c, d)
-            ell, ellp = sym_eLL(a, b, c, d, False), sym_eLL(a, b, c, d, True)
-            if ee: ope[(wi, wj, 6)] = {(): -28 * ee}; ope[(wi, wj, 4)] = {((0, 0),): 6 * ee}
-            p3 = defaultdict(Fraction); p2 = defaultdict(Fraction); p1 = defaultdict(Fraction)
-            if ee: p3[((0, 1),)] += 3 * ee; p2[((0, 2),)] += Fraction(3, 2) * ee; p2[((0, 0), (0, 0))] -= ee; p1[((0, 3),)] += Fraction(1, 2) * ee; p1[((0, 0), (0, 1))] -= ee
-            for w, v in ew.items():
-                if v: p3[((w, 0),)] += 2 * v; p2[((w, 1),)] += 2 * v; p1[((w, 2),)] += v; p1[((0, 0), (w, 0))] -= 2 * v
-            for m, v in ell.items(): p2[m] -= 2 * v
-            for m, v in ellp.items(): p1[m] -= 2 * v
-            if p3: ope[(wi, wj, 3)] = {k: v for k, v in p3.items() if v}
-            if p2: ope[(wi, wj, 2)] = {k: v for k, v in p2.items() if v}
-            if p1: ope[(wi, wj, 1)] = {k: v for k, v in p1.items() if v}
-
-    voa16 = AbstractVOA([("T", 4, False), ("Lp", 4, True), ("Lm", 4, True), ("Wpp", 6, False), ("Wpm", 6, False), ("Wmm", 6, False)], ope)
-    all_h6 = [
-        ("T^3", {((0, 0), (0, 0), (0, 0)): Fraction(1)}), ("T*Lp*Lm", {((0, 0), (1, 0), (2, 0)): Fraction(1)}),
-        ("Wpm*Wpm", {((4, 0), (4, 0)): Fraction(1)}), ("Wpp*Wmm", {((3, 0), (5, 0)): Fraction(1)}),
-        ("d4T", {((0, 4),): Fraction(1)}), ("d2T*T", {((0, 2), (0, 0)): Fraction(1)}), ("dT*dT", {((0, 1), (0, 1)): Fraction(1)}),
-        ("d3Wpm", {((4, 3),): Fraction(1)}), ("dT*Wpm", {((0, 1), (4, 0)): Fraction(1)}), ("T*dWpm", {((0, 0), (4, 1)): Fraction(1)}),
-        ("d2Lp*Lm", {((1, 2), (2, 0)): Fraction(1)}), ("dLp*dLm", {((1, 1), (2, 1)): Fraction(1)}), ("Lp*d2Lm", {((1, 0), (2, 2)): Fraction(1)}),
-    ]
-    all_h6 = [(nm, voa16.pbw_state(st)) for nm, st in all_h6]
-    n = len(all_h6)
-    rows_d = defaultdict(lambda: [Fraction(0)] * n)
-    for col, (_, st) in enumerate(all_h6):
-        for p in range(3, 9):
-            for m, v in voa16.ope_state({((0, 0),): Fraction(1)}, st, p).items(): rows_d[("T", p, m)][col] += v
-        for wg in (3, 4, 5):
-            for p in range(4, 10):
-                for m, v in voa16.ope_state({((wg, 0),): Fraction(1)}, st, p).items(): rows_d[(f"W{wg}", p, m)][col] += v
-        for lg in (1, 2):
-            for p in range(4, 9):
-                for m, v in voa16.ope_state({((lg, 0),): Fraction(1)}, st, p).items(): rows_d[(f"L{lg}", p, m)][col] += v
-    rk, ns = fast_nullspace_rank(list(rows_d.values()), n)
-    assert len(ns) == 2
-    # Verify NO combination in the 2-dim nullspace eliminates all 3 non-C_2 terms (T*Lp*Lm, Wpm*Wpm, Wpp*Wmm) while keeping T^3 != 0!
-    has_pure_T3 = any(v[0] != 0 and v[1] == 0 and v[2] == 0 and v[3] == 0 for v in ns)
-    # Check full linear combinations of the 2 basis vectors:
-    mat_nonc2 = [[v[1], v[2], v[3]] for v in ns]
-    rk_nc2, _ = fast_nullspace_rank([[mat_nonc2[r][c] for r in range(2)] for c in range(3)], 2)
-    assert not has_pure_T3 and rk_nc2 == 2
-    print(f"  Exact weight-6 (m=0, bosonic) nullspace: dim={len(ns)}, non-C_2 projection rank={rk_nc2}/2 => NO T^3 + C_2 null!")
-    for k_i, vec in enumerate(ns):
-        non_c2 = [(all_h6[i][0], vec[i]) for i in range(4) if vec[i]]
-        print(f"    Null #{k_i+1} non-C_2 part: {non_c2}")
-    print(f"  >>> VERDICT #69 Higgsless USp(4)+1/2(16): n >= 4 UNCONDITIONALLY PROVEN! ({time.time()-t0:.2f}s)")
-
-
-# =============================================================================
-# SUITE [10/12]: #38 SU(3)+1F+1S (c=-25) — Unconditional n >= 4 Proof
-# =============================================================================
-
-_S38_FF = None
-_S38_TFF = None
-_S38_GEN_DERIVS = None
-_S38_LETTERS = None
-_S38_ALL_WORDS = None
-_S38_PACKED = None
-_S38_PAIR_CONJ = None
-_S38_PAIR_CVAL = None
-
-
-def _s38_mon_sig(m):
-    cnt = defaultdict(int)
-    for g, _ in m:
-        cnt[g] += 1
-    return tuple(sorted(cnt.items()))
-
-
-def _s38_conj_sig(sig):
-    return tuple(sorted((_S38_PAIR_CONJ[g], cnt) for g, cnt in sig))
-
-
-def _s38_sig_factor(s1):
-    val = Fraction(1)
-    for g, cnt in s1:
-        if g < 18:
-            c = _S38_PAIR_CVAL[g]
-            if c != 1:
-                val *= c ** cnt
-    return val
-
-
-def _s38_prep_mon(m):
-    b = {}
-    f = []
-    for g, d in m:
-        if g < 18:
-            if g in b: b[g].append(d)
-            else: b[g] = [d]
-        else:
-            f.append((g, d))
-    return ({g: tuple(ds) for g, ds in b.items()}, tuple(f))
-
-
-def _s38_pack(st):
-    den = 1
-    for v in st.values():
-        d = v.denominator
-        if d != 1: den = math.lcm(den, d)
-    grouped = defaultdict(list)
-    for m, v in st.items():
-        grouped[_s38_mon_sig(m)].append((_s38_prep_mon(m), int(v * den)))
-    return (den, dict(grouped))
-
-
-def _s38_ferm_int(l1, l2):
-    if not l1: return 1
-    g1, d1 = l1[-1]; cg1 = _S38_PAIR_CONJ[g1]; rest1 = l1[:-1]; tot = 0
-    for j, (g2, d2) in enumerate(l2):
-        if g2 == cg1:
-            sub = _s38_ferm_int(rest1, l2[:j] + l2[j + 1 :])
-            if sub:
-                tot += (FACT[d1 + d2] * sub) if ((j + d1) % 2 == 0) else -(FACT[d1 + d2] * sub)
-    return tot
-
-
-def _s38_pair_int(pm1, pm2):
-    b1, f1 = pm1; b2, f2 = pm2; val = 1
-    for g, ds1 in b1.items():
-        ds2 = b2[_S38_PAIR_CONJ[g]]; n = len(ds1)
-        if n == 1:
-            d1, d2 = ds1[0], ds2[0]; v = FACT[d1 + d2]
-            val *= (-v if (d1 & 1) else v)
-        elif n == 2:
-            a, b = ds1; c, d = ds2
-            s = FACT[a + c] * FACT[b + d] + FACT[a + d] * FACT[b + c]
-            val *= (-s if ((a + b) & 1) else s)
-        elif n == 3:
-            a, b, c = ds1; x, y, z = ds2
-            s = (FACT[a + x] * (FACT[b + y] * FACT[c + z] + FACT[b + z] * FACT[c + y])
-                 + FACT[a + y] * (FACT[b + x] * FACT[c + z] + FACT[b + z] * FACT[c + x])
-                 + FACT[a + z] * (FACT[b + x] * FACT[c + y] + FACT[b + y] * FACT[c + x]))
-            val *= (-s if ((a + b + c) & 1) else s)
-        else:
-            s = 0
-            for perm in permutations(range(n)):
-                pr = 1
-                for i in range(n): pr *= FACT[ds1[i] + ds2[perm[i]]]
-                s += pr
-            val *= (-s if (sum(ds1) & 1) else s)
-        if not val: return 0
-    if f1:
-        val *= _s38_ferm_int(f1, f2)
-    return val
-
-
-def _s38_vev_packed(p1, p2):
-    d1, g1 = p1; d2, g2 = p2
-    if len(g1) <= len(g2):
-        tot = Fraction(0)
-        for s1, l1 in g1.items():
-            l2 = g2.get(_s38_conj_sig(s1))
-            if not l2: continue
-            acc = 0
-            for pm1, iv1 in l1:
-                for pm2, iv2 in l2:
-                    p = _s38_pair_int(pm1, pm2)
-                    if p: acc += iv1 * iv2 * p
-            if acc: tot += Fraction(acc) * _s38_sig_factor(s1)
-        return tot / (d1 * d2)
-    else:
-        tot = Fraction(0)
-        for s2, l2 in g2.items():
-            s1 = _s38_conj_sig(s2); l1 = g1.get(s1)
-            if not l1: continue
-            acc = 0
-            for pm1, iv1 in l1:
-                for pm2, iv2 in l2:
-                    p = _s38_pair_int(pm1, pm2)
-                    if p: acc += iv1 * iv2 * p
-            if acc: tot += Fraction(acc) * _s38_sig_factor(s1)
-        return tot / (d1 * d2)
-
-
-def _s38_build_worker(idx: int):
-    w = _S38_ALL_WORDS[idx]
-    if idx == 0:
-        cur = _S38_FF.no_state(_S38_TFF, _S38_FF.no_state(_S38_TFF, _S38_TFF))
-    else:
-        fs = [_S38_GEN_DERIVS[(_S38_LETTERS[i][0], _S38_LETTERS[i][1])] for i in w]
-        fs.sort(key=len)
-        cur = fs[-1]
-        for pos in range(len(fs) - 2, -1, -1):
-            cur = _S38_FF.no_state(fs[pos], cur)
-    return (idx, len(cur), _s38_pack(cur))
-
-
-def _s38_gram_chunk_worker(chunk):
-    return [(i, j, _s38_vev_packed(_S38_PACKED[i], _S38_PACKED[j])) for i, j in chunk]
-
-
-def suite_10_su3_1F1S_brst_obstruction(ncpus: int):
-    global _S38_FF, _S38_TFF, _S38_GEN_DERIVS, _S38_LETTERS, _S38_ALL_WORDS, _S38_PACKED, _S38_PAIR_CONJ, _S38_PAIR_CVAL
-    t0 = time.time()
-    print("\n" + "=" * 78)
-    print("[10/12] #38 SU(3)+1F+1S (c=-25) — Unconditional Exact BRST n >= 4 Proof")
-    print("=" * 78, flush=True)
-
-    gens = (
-        [(f"Q{i}", 1, False) for i in range(3)] + [(f"tQ{i}", 1, False) for i in range(3)]
-        + [(f"S{nm}", 1, False) for nm in ["00", "11", "22", "01", "02", "12"]]
-        + [(f"tS{nm}", 1, False) for nm in ["00", "11", "22", "01", "02", "12"]]
-        + [(f"b{a}", 2, True) for a in range(8)] + [(f"c{a}", 0, True) for a in range(8)]
-    )
-    ope = {}
-    _S38_PAIR_CONJ = [0] * 34; _S38_PAIR_CVAL = [Fraction(1)] * 34
-    for i in range(3):
-        ope[(i, 3 + i, 1)] = {(): Fraction(1)}; ope[(3 + i, i, 1)] = {(): Fraction(-1)}
-        _S38_PAIR_CONJ[i] = 3 + i; _S38_PAIR_CVAL[i] = Fraction(1)
-        _S38_PAIR_CONJ[3 + i] = i; _S38_PAIR_CVAL[3 + i] = Fraction(-1)
-    for k in range(6):
-        vk = Fraction(1) if k < 3 else Fraction(1, 2)
-        ope[(6 + k, 12 + k, 1)] = {(): vk}; ope[(12 + k, 6 + k, 1)] = {(): -vk}
-        _S38_PAIR_CONJ[6 + k] = 12 + k; _S38_PAIR_CVAL[6 + k] = vk
-        _S38_PAIR_CONJ[12 + k] = 6 + k; _S38_PAIR_CVAL[12 + k] = -vk
-    for a in range(8):
-        ope[(18 + a, 26 + a, 1)] = {(): Fraction(1)}; ope[(26 + a, 18 + a, 1)] = {(): Fraction(1)}
-        _S38_PAIR_CONJ[18 + a] = 26 + a; _S38_PAIR_CVAL[18 + a] = Fraction(1)
-        _S38_PAIR_CONJ[26 + a] = 18 + a; _S38_PAIR_CVAL[26 + a] = Fraction(1)
-
-    ff = AbstractVOA(gens, ope)
-    T_ff = {}
-    for i in range(3):
-        T_ff = ff.add(T_ff, ff.pbw_mon(((i, 1), (3 + i, 0))), Fraction(-1, 2))
-        T_ff = ff.add(T_ff, ff.pbw_mon(((i, 0), (3 + i, 1))), Fraction(1, 2))
-    for k in range(6):
-        inv2v = Fraction(1, 2) if k < 3 else Fraction(1)
-        T_ff = ff.add(T_ff, ff.pbw_mon(((6 + k, 1), (12 + k, 0))), -inv2v)
-        T_ff = ff.add(T_ff, ff.pbw_mon(((6 + k, 0), (12 + k, 1))), inv2v)
-    for a in range(8):
-        T_ff = ff.add(T_ff, ff.pbw_mon(((18 + a, 0), (26 + a, 1))), Fraction(-1))
-    assert ff.ope_state(T_ff, T_ff, 4).get((), Fraction(0)) * 2 == -25
-
-    mats = [
-        [[1,0,0],[0,-1,0],[0,0,0]], [[0,0,0],[0,1,0],[0,0,-1]],
-        [[0,1,0],[0,0,0],[0,0,0]], [[0,0,1],[0,0,0],[0,0,0]], [[0,0,0],[0,0,1],[0,0,0]],
-        [[0,0,0],[1,0,0],[0,0,0]], [[0,0,0],[0,0,0],[1,0,0]], [[0,0,0],[0,0,0],[0,1,0]],
-    ]
-    def mm(A, B): return [[sum(Fraction(A[i][k]) * Fraction(B[k][j]) for k in range(3)) for j in range(3)] for i in range(3)]
-    def tr(A): return sum(A[i][i] for i in range(3))
-    kap = [[tr(mm(mats[a], mats[b])) for b in range(8)] for a in range(8)]
-    kinv = sp.Matrix([[sp.Rational(x.numerator, x.denominator) for x in r] for r in kap]).inv()
-    kap_hi = [[Fraction(int(kinv[i, j].p), int(kinv[i, j].q)) for j in range(8)] for i in range(8)]
-    C_lo = {}
-    for a in range(8):
-        for b in range(8):
-            ab, ba = mm(mats[a], mats[b]), mm(mats[b], mats[a])
-            cm = [[ab[i][j] - ba[i][j] for j in range(3)] for i in range(3)]
-            for e in range(8):
-                v = sum(tr(mm(cm, mats[c])) * kap_hi[c][e] for c in range(8))
-                if v: C_lo[(a, b, e)] = v
-    sym_map = {(0,0):0, (1,1):1, (2,2):2, (0,1):3, (1,0):3, (0,2):4, (2,0):4, (1,2):5, (2,1):5}
-    K_mat = []
-    for A in range(8):
-        M = mats[A]; st = {}
-        for i in range(3):
-            for j in range(3):
-                if M[i][j]:
-                    st = ff.add(st, ff.pbw_mon(((i, 0), (3 + j, 0))), -Fraction(M[i][j]))
-                    for k in range(3):
-                        st = ff.add(st, ff.pbw_mon(((6 + sym_map[(i, k)], 0), (12 + sym_map[(j, k)], 0))), -Fraction(2 * M[i][j]))
-        K_mat.append(st)
-    assert ff.ope_state(K_mat[0], K_mat[0], 2).get((), Fraction(0)) == -6 * kap[0][0]
-
-    J_brst = {}
-    for A in range(8):
-        J_brst = ff.add(J_brst, ff.no_state({((26 + A, 0),): Fraction(1)}, K_mat[A]))
-    for (A, B, E), v in C_lo.items():
-        term = ff.no_state({((18 + E, 0),): Fraction(1)}, ff.no_state({((26 + A, 0),): Fraction(1)}, {((26 + B, 0),): Fraction(1)}))
-        J_brst = ff.add(J_brst, term, Fraction(-1, 2) * v)
-    assert len(ff.ope_state(J_brst, T_ff, 1)) == 0
-    assert len(ff.ope_state(J_brst, ff.ope_state(J_brst, {((18, 0),): Fraction(1)}, 1), 1)) == 0
-    K_tot = [ff.ope_state(J_brst, {((18 + A, 0),): Fraction(1)}, 1) for A in range(8)]
-
-    J_F = {}
-    for i in range(3): J_F = ff.add(J_F, ff.pbw_mon(((i, 0), (3 + i, 0))))
-    J_S = {}
-    for i in range(3):
-        for j in range(3): J_S = ff.add(J_S, ff.pbw_mon(((6 + sym_map[(i, j)], 0), (12 + sym_map[(i, j)], 0))))
-    B1, tB1 = {}, {}
-    for i in range(3):
-        for j in range(3):
-            B1 = ff.add(B1, ff.pbw_mon(((i, 0), (j, 0), (12 + sym_map[(i, j)], 0))))
-            tB1 = ff.add(tB1, ff.pbw_mon(((3 + i, 0), (3 + j, 0), (6 + sym_map[(i, j)], 0))))
-    def perm_sgn(p):
-        s = 1
-        for i in range(len(p)):
-            for j in range(i + 1, len(p)):
-                if p[i] > p[j]: s = -s
-        return s
-    B2, tB2 = {}, {}
-    for p in permutations(range(3)):
-        sg = Fraction(perm_sgn(p))
-        B2 = ff.add(B2, ff.pbw_mon(((6 + sym_map[(0, p[0])], 0), (6 + sym_map[(1, p[1])], 0), (6 + sym_map[(2, p[2])], 0))), sg)
-        tB2 = ff.add(tB2, ff.pbw_mon(((12 + sym_map[(0, p[0])], 0), (12 + sym_map[(1, p[1])], 0), (12 + sym_map[(2, p[2])], 0))), sg)
-
-    def find_closed(basis_mons):
-        n = len(basis_mons)
-        rows = defaultdict(lambda: [Fraction(0)] * n)
-        for col, m in enumerate(basis_mons):
-            st = {m: Fraction(1)}
-            for A in [0, 1, 2, 4, 5, 7]:
-                for rm, rv in ff.ope_state(K_tot[A], st, 1).items(): rows[(A, rm)][col] += rv
-        _, ns = fast_nullspace_rank(list(rows.values()), n)
-        invs = [{basis_mons[i]: v for i, v in enumerate(vec) if v} for vec in ns]
-        qrows = defaultdict(lambda: [Fraction(0)] * len(invs))
-        for col, st in enumerate(invs):
-            for rm, rv in ff.ope_state(J_brst, st, 1).items(): qrows[rm][col] += rv
-        if not qrows: return invs
-        _, nsq = fast_nullspace_rank(list(qrows.values()), len(invs))
-        out = []
-        for vec in nsq:
-            st = {}
-            for i, v in enumerate(vec):
-                if v: st = ff.add(st, invs[i], v)
-            out.append(st)
-        return out
-
-    Lm_p = find_closed([((i, 0), (6 + k, 0), (18 + A, 0)) for i in range(3) for k in range(6) for A in range(8)])[0]
-    Lm_m = find_closed([((3 + i, 0), (12 + k, 0), (18 + A, 0)) for i in range(3) for k in range(6) for A in range(8)])[0]
-    Lp_p = find_closed([((i, 1), (6 + k, 0), (26 + A, 0)) for i in range(3) for k in range(6) for A in range(8)] + [((i, 0), (6 + k, 1), (26 + A, 0)) for i in range(3) for k in range(6) for A in range(8)] + [((i, 0), (6 + k, 0), (26 + A, 1)) for i in range(3) for k in range(6) for A in range(8)])[0]
-    Lp_m = find_closed([((3 + i, 1), (12 + k, 0), (26 + A, 0)) for i in range(3) for k in range(6) for A in range(8)] + [((3 + i, 0), (12 + k, 1), (26 + A, 0)) for i in range(3) for k in range(6) for A in range(8)] + [((3 + i, 0), (12 + k, 0), (26 + A, 1)) for i in range(3) for k in range(6) for A in range(8)])[0]
-    M_p = find_closed([((i, 0), (j, 0), (6 + k, 0), (6 + l, 0)) for i in range(3) for j in range(i, 3) for k in range(6) for l in range(k, 6)])[0]
-    M_m = find_closed([((3 + i, 0), (3 + j, 0), (12 + k, 0), (12 + l, 0)) for i in range(3) for j in range(i, 3) for k in range(6) for l in range(k, 6)])[0]
-    Psim_p = ff.ope_state(Lm_p, tB2, 1); Psim_m = ff.ope_state(Lm_m, B2, 1)
-    Psip_p = ff.ope_state(Lp_p, tB2, 1); Psip_m = ff.ope_state(Lp_m, B2, 1)
-
-    gen_info = [
-        ("JF", J_F, 2, 0, 0, 0, False), ("JS", J_S, 2, 0, 0, 0, False),
-        ("B1", B1, 3, 2, -1, 0, False), ("tB1", tB1, 3, -2, 1, 0, False),
-        ("B2", B2, 3, 0, 3, 0, False), ("tB2", tB2, 3, 0, -3, 0, False),
-        ("T", T_ff, 4, 0, 0, 0, False), ("Mp", M_p, 4, 2, 2, 0, False), ("Mm", M_m, 4, -2, -2, 0, False),
-        ("Lmp", Lm_p, 4, 1, 1, -1, True), ("Lmm", Lm_m, 4, -1, -1, -1, True),
-        ("Lpp", Lp_p, 4, 1, 1, 1, True), ("Lpm", Lp_m, 4, -1, -1, 1, True),
-        ("Pmp", Psim_p, 5, 1, -2, -1, True), ("Pmm", Psim_m, 5, -1, 2, -1, True),
-        ("Ppp", Psip_p, 5, 1, -2, 1, True), ("Ppm", Psip_m, 5, -1, 2, 1, True),
-    ]
-    for nm, st, *_ in gen_info:
-        assert len(ff.ope_state(J_brst, st, 1)) == 0, f"Generator {nm} not Q_BRST-closed!"
-    print(f"  Verified exact 34-field BRST complex (c=-25, Q_BRST^2=0) and ALL 17 strong generators Q-closed! ({time.time()-t0:.2f}s)", flush=True)
-
-    # Weight-4 check: T^2 not in C_2
-    gen_derivs = {}
-    for gid, (_, st, h2, *_) in enumerate(gen_info):
-        cur = st
-        for d in range((12 - h2) // 2 + 1):
-            gen_derivs[(gid, d)] = cur; cur = ff.deriv(cur)
-    letters = [(gid, d, h2 + 2 * d, qF, qS, g, isf) for gid, (_, _, h2, qF, qS, g, isf) in enumerate(gen_info) for d in range((12 - h2) // 2 + 1)]
-    c2_words = []
-
-    def enum_w(start, h, qF, qS, g, has_d, cur):
-        if h == 12:
-            if qF == 0 and qS == 0 and g == 0 and has_d: c2_words.append(tuple(cur))
-            return
-        rem = 12 - h
-        if abs(g) * 4 > rem or abs(qS) > rem or abs(qF) * 3 > 2 * rem: return
-        for i in range(start, len(letters)):
-            gid, d, lh, lqF, lqS, lg, isf = letters[i]
-            if h + lh > 12: continue
-            if isf and cur and cur[-1] == i: continue
-            cur.append(i); enum_w(i, h + lh, qF + lqF, qS + lqS, g + lg, has_d or (d >= 1), cur); cur.pop()
-
-    enum_w(0, 0, 0, 0, 0, False, [])
-    def l_idx(gid, d=0): return next(i for i, l in enumerate(letters) if l[0] == gid and l[1] == d)
-    T_i, JF_i, JS_i = l_idx(6), l_idx(0), l_idx(1)
-    B1_i, tB1_i, B2_i, tB2_i, Mp_i, Mm_i = l_idx(2), l_idx(3), l_idx(4), l_idx(5), l_idx(7), l_idx(8)
-    Lmp_i, Lmm_i, Lpp_i, Lpm_i = l_idx(9), l_idx(10), l_idx(11), l_idx(12)
-    extra_probes = [
-        (JF_i,)*6, (JS_i,)*6, (JF_i,)*3 + (JS_i,)*3,
-        (T_i, B1_i, tB1_i), (T_i, B2_i, tB2_i), (T_i, Mp_i, Mm_i),
-        (T_i, Lmp_i, Lpm_i), (T_i, Lmm_i, Lpp_i),
-        (B1_i, B1_i, tB1_i, tB1_i), (B2_i, B2_i, tB2_i, tB2_i), (B1_i, tB1_i, B2_i, tB2_i),
-        (JF_i, JF_i, Mp_i, Mm_i),
-    ]
-    all_words = [(T_i, T_i, T_i)] + c2_words + extra_probes
-    nc = 1 + len(c2_words)
-    names_all = ["*".join((f"d{letters[i][1]}" if letters[i][1] else "") + gen_info[letters[i][0]][0] for i in w) for w in all_words]
-
-    _S38_FF, _S38_TFF, _S38_GEN_DERIVS, _S38_LETTERS, _S38_ALL_WORDS = ff, T_ff, gen_derivs, letters, all_words
-    t1 = time.time()
-    with mp.Pool(min(ncpus, len(all_words))) as pool:
-        built = pool.map(_s38_build_worker, range(len(all_words)))
-    built.sort(key=lambda x: x[0])
-    lens_all = [x[1] for x in built]
-    _S38_PACKED = [x[2] for x in built]
-    assert _s38_vev_packed(_S38_PACKED[0], _S38_PACKED[0]) == Fraction(-593775, 4)
-    print(f"  Built & packed ALL {len(all_words)} weight-6 states (1 T^3 + {len(c2_words)} C_2 + {len(extra_probes)} probes) in {time.time()-t1:.2f}s (<T^3|T^3> = -593775/4)", flush=True)
-
-    N = len(all_words)
-    pairs = [(i, j) for i in range(N) for j in range(i, N)]
-    pairs.sort(key=lambda ij: -lens_all[ij[0]] * lens_all[ij[1]])
-    nchunks = min(256, max(1, len(pairs)))
-    chunks = [[] for _ in range(nchunks)]
-    for k, ij in enumerate(pairs):
-        chunks[k % nchunks].append(ij)
-    t2 = time.time()
-    with mp.Pool(min(ncpus, nchunks)) as pool:
-        res_chunks = pool.map(_s38_gram_chunk_worker, chunks)
-    G = [[Fraction(0)] * N for _ in range(N)]
-    for ch in res_chunks:
-        for i, j, val in ch:
-            G[i][j] = val; G[j][i] = val
-
-    rk_c2_only, _ = fast_nullspace_rank([row[1:nc] for row in G], nc - 1)
-    rk_c2, ns_c2 = fast_nullspace_rank([row[:nc] for row in G], nc)
-    has_T3 = any(vec[0] != 0 for vec in ns_c2)
-    assert not has_T3 and rk_c2 == rk_c2_only + 1
-    rk_full, ns_full = fast_nullspace_rank(G, N)
-    t3_rels = [vec for vec in ns_full if vec[0] != 0]
-    assert len(t3_rels) == 1
-    inv0 = Fraction(1) / t3_rels[0][0]
-    mix_terms = [(names_all[i], t3_rels[0][i] * inv0) for i in range(nc, N) if t3_rels[0][i] != 0]
-    print(f"  Computed ALL {len(pairs)} exact-Q Gram entries in {time.time()-t2:.2f}s:")
-    print(f"    Rank(C_2 only) = {rk_c2_only}/{nc-1}, Rank(T^3 + C_2) = {rk_c2}/{nc} => T^3 in C_2? {has_T3}")
-    print(f"    Full {N}x{N} rank = {rk_full}/{N}; UNIQUE T^3 mixing relation non-C_2 part: {mix_terms}")
-    print(f"  >>> VERDICT #38 SU(3)+1F+1S: n >= 4 UNCONDITIONALLY PROVEN! ({time.time()-t0:.2f}s)")
-
-
-# =============================================================================
-# SUITE [11/12]: Exact Macdonald Index PLogs (to q^6) for ALL 13 Lagrangian Theories
-# =============================================================================
-
-def suite_11_macdonald_all13():
-    t0 = time.time()
-    print("\n" + "=" * 78)
-    print("[11/12] Exact Macdonald Index PLogs (to q^6) for ALL 13 Interacting Lagrangian Rank-2 SCFTs")
-    print("=" * 78, flush=True)
-
-    def mul_factor(poly, w1, w2, da, db, max_u, inverse=False, coeff=1):
-        if da == 0:
-            res = defaultdict(int, poly)
-            for (e1, e2, a, b), c in poly.items():
-                if c: res[(e1 + w1, e2 + w2, a, b)] -= coeff * c
-            return {k: v for k, v in res.items() if v != 0}
-        if not inverse:
-            res = defaultdict(int, poly)
-            for (e1, e2, a, b), c in poly.items():
-                na = a + da
-                if na <= max_u and c: res[(e1 + w1, e2 + w2, na, b + db)] -= coeff * c
-            return {k: v for k, v in res.items() if v != 0}
-        by_a = [defaultdict(int) for _ in range(max_u + 1)]
-        for (e1, e2, a, b), c in poly.items():
-            if a <= max_u and c: by_a[a][(e1, e2, b)] += c
-        for a in range(0, max_u + 1 - da):
-            src = by_a[a]
-            if not src: continue
-            dst = by_a[a + da]
-            for (e1, e2, b), c in src.items():
-                if c: dst[(e1 + w1, e2 + w2, b + db)] += coeff * c
-        return {(e1, e2, a, b): c for a in range(max_u + 1) for (e1, e2, b), c in by_a[a].items() if c}
-
-    def mobius(n):
-        if n == 1: return 1
-        p = 2; cnt = 0; tmp = n
-        while p * p <= tmp:
-            if tmp % p == 0:
-                cnt += 1; tmp //= p
-                if tmp % p == 0: return 0
-            p += 1
-        if tmp > 1: cnt += 1
-        return -1 if cnt % 2 == 1 else 1
-
-    def mac_plog(rank, roots, hw, W, max_q=6):
-        max_u = 2 * max_q
-        poly = {(0, 0, 0, 0): 1}
-        for w1, w2 in roots: poly = mul_factor(poly, w1, w2, 0, 0, max_u, False)
-        for w1, w2 in roots:
-            for m in range(1, max_q + 1):
-                poly = mul_factor(poly, w1, w2, 2 * m, 0, max_u, False)
-                poly = mul_factor(poly, w1, w2, 2 * m, 2, max_u, False)
-        h_factors = [(w1, w2, 2 * m + 1, 1) for w1, w2 in hw for m in range(max_q) if 2 * m + 1 <= max_u]
-        h_factors.sort(key=lambda x: (x[2], -abs(x[0]) - abs(x[1])))
-        n_hf = len(h_factors); max_r1 = [0.0] * (n_hf + 1); max_r2 = [0.0] * (n_hf + 1)
-        for i in range(n_hf - 1, -1, -1):
-            w1, w2, da, _ = h_factors[i]
-            max_r1[i] = max(max_r1[i + 1], abs(w1) / da); max_r2[i] = max(max_r2[i + 1], abs(w2) / da)
-        for idx, (w1, w2, da, db) in enumerate(h_factors):
-            poly = mul_factor(poly, w1, w2, da, db, max_u, True)
-            r1, r2 = max_r1[idx + 1], max_r2[idx + 1]
-            poly = {(e1, e2, a, b): c for (e1, e2, a, b), c in poly.items() if abs(e1) <= (max_u - a) * r1 + 1e-9 and abs(e2) <= (max_u - a) * r2 + 1e-9}
-        ct = {}
-        for (e1, e2, a, b), c in poly.items():
-            if e1 == 0 and e2 == 0 and c:
-                assert c % W == 0
-                ct[(a, b)] = c // W
-        ct_poly = {(0, 0, a, b): c for (a, b), c in ct.items()}
-        for _ in range(rank):
-            for m in range(1, max_q + 1):
-                ct_poly = mul_factor(ct_poly, 0, 0, 2 * m, 0, max_u, False)
-                ct_poly = mul_factor(ct_poly, 0, 0, 2 * m, 2, max_u, False)
-        index = {(a, b): c for (_, _, a, b), c in ct_poly.items() if c}
-        f = {k: Fraction(v) for k, v in index.items() if k != (0, 0)}
-        L = defaultdict(Fraction); cur = {(0, 0): Fraction(1)}
-        for k in range(1, max_u + 1):
-            nxt = defaultdict(Fraction)
-            for (a1, b1), c1 in cur.items():
-                for (a2, b2), c2 in f.items():
-                    if a1 + a2 <= max_u: nxt[(a1 + a2, b1 + b2)] += c1 * c2
-            cur = {key: val for key, val in nxt.items() if val}
-            if not cur: break
-            fac = Fraction((-1) ** (k - 1), k)
-            for key, val in cur.items(): L[key] += fac * val
-        PL = defaultdict(Fraction)
-        for l in range(1, max_u + 1):
-            mu = mobius(l)
-            if not mu: continue
-            for (a, b), val in L.items():
-                if a * l <= max_u: PL[(a * l, b * l)] += Fraction(mu, l) * val
-        res = defaultdict(Fraction)
-        for (a, b), val in PL.items():
-            if val:
-                res[(a, b)] += val
-                if a + 2 <= max_u: res[(a + 2, b)] -= val
-        return {k: int(v) for k, v in res.items() if v}
-
-    su2_r = [(2, 0), (-2, 0)]; su2_f = [(1, 0), (-1, 0)]
-    pl_su2 = mac_plog(1, su2_r, su2_f * 8, 2, max_q=4)
-    assert pl_su2.get((8, 4), 0) == -1
-
-    su3_r = [(2, -1), (-2, 1), (-1, 2), (1, -2), (1, 1), (-1, -1)]
-    su3_3 = [(1, 0), (-1, 1), (0, -1)]; su3_3b = [(-a, -b) for a, b in su3_3]
-    su3_6 = [(2, 0), (0, 1), (-2, 2), (1, -1), (-1, 0), (0, -2)]; su3_6b = [(-a, -b) for a, b in su3_6]
-    su3_adj = su3_r + [(0, 0), (0, 0)]
-    usp4_r = [(2, 0), (-2, 0), (0, 2), (0, -2), (1, 1), (1, -1), (-1, 1), (-1, -1)]
-    usp4_4 = [(1, 0), (-1, 0), (0, 1), (0, -1)]; usp4_5 = [(1, 1), (1, -1), (-1, 1), (-1, -1), (0, 0)]
-    usp4_adj = usp4_r + [(0, 0), (0, 0)]
-    usp4_16 = [(2,1),(2,-1),(-2,1),(-2,-1),(1,2),(-1,2),(1,-2),(-1,-2),(1,0),(-1,0),(1,0),(-1,0),(0,1),(0,-1),(0,1),(0,-1)]
-    s22_r = [(2, 0), (-2, 0), (0, 2), (0, -2)]; s22_bf = [(1, 1), (1, -1), (-1, 1), (-1, -1)]
-    s22_f1 = [(1, 0), (-1, 0)]; s22_f2 = [(0, 1), (0, -1)]
-    g2_s = [(1, 0), (-1, 0), (0, 1), (0, -1), (1, -1), (-1, 1)]
-    g2_l = [(2, -1), (-2, 1), (1, 1), (-1, -1), (-1, 2), (1, -2)]
-    g2_r = g2_s + g2_l; g2_7 = g2_s + [(0, 0)]; g2_adj = g2_r + [(0, 0), (0, 0)]
-
-    expected_q6T3 = [
-        ("#10 USp(4)+6F", 2, usp4_r, usp4_4 * 12, 8, -1, "n=3 PROVEN"),
-        ("#11 USp(4)+4F+1AS (Deligne d_4)", 2, usp4_r, usp4_4 * 8 + usp4_5 * 2, 8, -1, "n=3 PROVEN"),
-        ("#12 SU(3)+6F (SQCD)", 2, su3_r, (su3_3 + su3_3b) * 6, 6, -1, "n=3 PROVEN"),
-        ("#13 2F+SU(2)-BF-SU(2)+2F (5-pt)", 2, s22_r, s22_f1 * 4 + s22_bf * 2 + s22_f2 * 4, 4, -1, "n=3 PROVEN"),
-        ("#60 N=4 SU(3)", 2, su3_r, su3_adj * 2, 6, 10, "n=3 PROVEN (unrefined +10; refined -1)"),
-        ("#31 SU(2)-2BF-SU(2)", 2, s22_r, s22_bf * 4, 4, 0, "n>=4 (0 total, +4 flavor-0)"),
-        ("#38 SU(3)+1F+1S", 2, su3_r, (su3_3 + su3_3b) + (su3_6 + su3_6b), 6, -1, "n>=4 PROVEN (false-positive PLog!)"),
-        ("#43 USp(4)+3AS", 2, usp4_r, usp4_5 * 6, 8, -21, "n>=4 (pure adj 21 of sp(6), 0 singlet)"),
-        ("#48 USp(4)+2F+2AS", 2, usp4_r, usp4_4 * 4 + usp4_5 * 4, 8, 0, "n>=4 (bosonic, 0 q^6 T^3)"),
-        ("#49 G_2+4F", 2, g2_r, g2_7 * 8, 12, 0, "n>=4 (bosonic, 0 q^6 T^3)"),
-        ("#56 N=4 USp(4)", 2, usp4_r, usp4_adj * 2, 8, 1, "n>=4 PROVEN"),
-        ("#68 N=4 G_2", 2, g2_r, g2_adj * 2, 12, 0, "n>=4 PROVEN"),
-        ("#69 USp(4)+1/2(16)", 2, usp4_r, usp4_16, 8, -1, "n>=4 PROVEN (false-positive PLog!)"),
-    ]
-    for nm, rk, rts, hw, W, exp_c, status in expected_q6T3:
-        pl = mac_plog(rk, rts, hw, W, max_q=6)
-        got = pl.get((12, 6), 0)
-        assert got == exp_c, f"{nm}: expected {exp_c}, got {got}"
-        print(f"  {nm:34s} | q^6 T^3 = {got:4d} | {status}")
-    print(f"  >>> Verified ALL 13 interacting Lagrangian rank-2 Macdonald PLogs in {time.time()-t0:.2f}s!")
-
-
-# =============================================================================
-# SUITE [12/12]: Complete 71-Theory Catalogue Audit & Characterization Theorem
-# =============================================================================
-
-def suite_12_catalogue_audit():
-    print("\n" + "=" * 78)
-    print("[12/12] Complete 71-Theory Rank-Two Catalogue Audit (Martone 2102.02443 + AM II 2209.09911)")
-    print("=" * 78, flush=True)
-
-    # Complete catalogue of 71 interacting indecomposable rank-2 4d N=2 SCFTs:
-    # Tuple: (id_str, name, series, strata_clean_untwisted_minimal, single_n4_locus_or_non_n4, status_tier)
-    # Note: Martone #32 (N=4 SU(2)xSU(2)) is decomposable and excluded per PC-13566.
-    # Characterization criterion C(T):
-    #   (i)  Every codim-1 CB stratum supports ONLY an untwisted, minimally charged rank-1 theory with n <= 2
-    #        ([I_n, su(n)] with unit charge & multiplicity matching Series 1, [I_n^*, so(2n+8)], S^(1)_{0,2}, T^(1)_{G,1})
-    #        — excluding discrete gaugings Z_{l>1}, S-folds S^(1)_{G,l>=2}, frozen/half-hyper [I_n^*, sp(2n+2)],
-    #        non-minimal charge/star strata ([I_6, su(2)], *, Higgsless 6-stratum [I_1]^5+[I_1]);
-    #   (ii) If pure N=4 (two S^(1)_{0,2} strata), there is only a SINGLE irreducible CB singular locus (simply-laced A_2 = SU(3)).
-    catalogue = [
-        # Series 1 (e_8 - so(20) series, #1 - #21): ALL 21 satisfy C(T)
-        ("#1",  "T^{(2)}_{E_8,1} (Deligne E_8)", "S1", True, True, "n=3 (universal Deligne h^v=30)"),
-        ("#2",  "so(20)_{16}",                   "S1", True, True, "n=3 (Series 1 class-S)"),
-        ("#3",  "D_1^{20}(E_8) = L_{-10}(e_8)",  "S1", True, True, "n=3 PROVEN (symbolic 7-term null)"),
-        ("#4",  "T^{(2)}_{E_7,1} (Deligne E_7)", "S1", True, True, "n=3 (universal Deligne h^v=18)"),
-        ("#5",  "su(2)_8 x so(16)_{12}",         "S1", True, True, "n=3 (Series 1 class-S)"),
-        ("#6",  "S_5 = su(10)_{10}",             "S1", True, True, "n=3 (Series 1 class-S)"),
-        ("#7",  "T^{(2)}_{E_6,1} (Deligne E_6)", "S1", True, True, "n=3 (universal Deligne h^v=12)"),
-        ("#8",  "R_{2,5} = so(14)_{10} x u(1)",  "S1", True, True, "n=3 (Series 1 class-S)"),
-        ("#9",  "R_{0,4} = su(2)_6 x su(8)_8",   "S1", True, True, "n=3 (Series 1 class-S)"),
-        ("#10", "USp(4)+6F = L_{-4}(so(12))",    "S1", True, True, "n=3 PROVEN (7-term null)"),
-        ("#11", "USp(4)+4F+1AS (Deligne d_4)",   "S1", True, True, "n=3 PROVEN (23-term null)"),
-        ("#12", "SU(3)+6F (SQCD)",               "S1", True, True, "n=3 PROVEN (22-term null)"),
-        ("#13", "5-pt A_1 class-S quiver",       "S1", True, True, "n=3 PROVEN (11-term null)"),
-        ("#14", "T^{(2)}_{A_2,1} (Deligne a_2)", "S1", True, True, "n=3 PROVEN (23-term null)"),
-        ("#15", "D_2(SU(5)) = L_{-5/2}(sl(5))",  "S1", True, True, "n=3 PROVEN (7-term null)"),
-        ("#16", "T^{(2)}_{A_1,1} (Deligne a_1)", "S1", True, True, "n=3 PROVEN (23-term null)"),
-        ("#17", "(A_1, D_6) AD",                 "S1", True, True, "n=3 PROVEN (2503.05975)"),
-        ("#18", "T^{(2)}_{0,1} (Rank-2 H_0)",    "S1", True, True, "n=3 PROVEN (8-term null)"),
-        ("#19", "(A_1, D_5) = L_{-8/5}(sl(2))",  "S1", True, True, "n=3 PROVEN (7-term null + 2503.05975)"),
-        ("#20", "(A_1, A_5) AD",                 "S1", True, True, "n=3 PROVEN (2503.05975)"),
-        ("#21", "(A_1, A_4) AD",                 "S1", True, True, "n=3 PROVEN (2503.05975)"),
-        # Series 2 (#22 - #31; #32 decomposable excluded): ALL have Z_2 discretely-gauged strata
-        ("#22", "sp(12)_8",                      "S2", False, True, "n>=4 (Z_2-gauged CB + HB S^{(1)}_{E_6,2})"),
-        ("#23", "sp(4)_7 x sp(8)_8",             "S2", False, True, "n>=4 (Z_2-gauged + [I_1^*, sp(4)])"),
-        ("#24", "T^{(2)}_{E_6,2}",               "S2", False, True, "n>=4 (Z_2-gauged CB + HB S^{(1)}_{E_6,2})"),
-        ("#25", "su(2)_8 x sp(8)_6",             "S2", False, True, "n>=4 (Z_2-gauged CB)"),
-        ("#26", "su(2)_5 x sp(6)_6 x u(1)",      "S2", False, True, "n>=4 (Z_2-gauged CB)"),
-        ("#27", "T^{(2)}_{D_4,2}",               "S2", False, True, "n>=4 (Z_2-gauged CB + HB S^{(1)}_{D_4,2})"),
-        ("#28", "T-hat_{E_6,2}",                 "S2", False, True, "n>=4 (Z_2-gauged CB)"),
-        ("#29", "T-tilde_{E_6,2}",               "S2", False, True, "n>=4 (Z_2-gauged CB)"),
-        ("#30", "T^{(2)}_{A_2,2}",               "S2", False, True, "n>=4 (Z_2-gauged CB + HB S^{(1)}_{A_2,2})"),
-        ("#31", "SU(2)-2BF-SU(2)",               "S2", False, True, "n>=4 (Z_2-gauged + 0 q^6 T^3 PLog)"),
-        # Series 3 (#33 - #38): Z_2-gauged / non-minimal star / [I_6, su(2)] charge-2 strata
-        ("#33", "su(6)_{16} x su(2)_9",          "S3", False, True, "n>=4 (Z_2-gauged CB)"),
-        ("#34", "su(4)_{12} x su(2)_7 x u(1)",   "S3", False, True, "n>=4 (Z_2-gauged CB)"),
-        ("#35", "su(3)_{10}^2 x u(1)",           "S3", False, True, "n>=4 (non-minimal * stratum)"),
-        ("#36", "su(3)_{10} x su(2)_6 x u(1)",   "S3", False, True, "n>=4 ([I_3^*, so(6)xsu(2)] non-minimal + flows to #38)"),
-        ("#37", "su(2)_8^2 x u(1)^2",            "S3", False, True, "n>=4 (non-minimal * stratum)"),
-        ("#38", "SU(3)+1F+1S",                   "S3", False, True, "n>=4 PROVEN (exact BRST 205x205 Gram proof)"),
-        # Series 4 (#39 - #43): ALL have [I_n^*, sp(2n+2)] frozen/half-hyper strata (h >= 3)
-        ("#39", "sp(14)_9",                      "S4", False, True, "n>=4 ([I_6^*, sp(14)], h=7)"),
-        ("#40", "su(2)_8 x sp(10)_7",            "S4", False, True, "n>=4 ([I_4^*, sp(10)], h=5)"),
-        ("#41", "su(2)_5 x sp(8)_7",             "S4", False, True, "n>=4 (DS -> #49 G_2+4F + [I_3^*, sp(8)])"),
-        ("#42", "R_{2,4} = sp(8)_6 x u(1)",      "S4", False, True, "n>=4 ([I_3^*, sp(8)], h=4)"),
-        ("#43", "USp(4)+3AS",                    "S4", False, True, "n>=4 ([I_2^*, sp(6)] + pure 21 at q^6 T^3)"),
-        # Series 5 (#44 - #46): ALL have Z_3 discretely-gauged strata
-        ("#44", "su(5)_{16}",                    "S5", False, True, "n>=4 (Z_3-gauged CB)"),
-        ("#45", "su(3)_{12} x u(1)",             "S5", False, True, "n>=4 (Z_3-gauged CB)"),
-        ("#46", "su(2)_{10} x u(1)",             "S5", False, True, "n>=4 (Z_3-gauged CB)"),
-        # Series 6 (#47 - #50): ALL have [I_n^*, sp(2n+2)] frozen/half-hyper strata (h >= 2)
-        ("#47", "sp(12)_{11}",                   "S6", False, True, "n>=4 ([I_5^*, sp(12)], h=6)"),
-        ("#48", "USp(4)+2F+2AS",                 "S6", False, True, "n>=4 ([I_1^*, sp(4)] + bosonic 0 q^6 T^3)"),
-        ("#49", "G_2+4F",                        "S6", False, True, "n>=4 ([I_3^*, sp(8)] + bosonic 0 q^6 T^3)"),
-        ("#50", "AD(c_2) = sp(4)_{13/3}",        "S6", False, True, "n>=4 ([I_1^*, sp(4)], h=2)"),
-        # Series 7 (#51 - #56): S-fold / Z_4-gauged / non-simply-laced B_2 (flows to #56 N=4 USp(4))
-        ("#51", "S^{(2)}_{E_6,2}",               "S7", False, True, "n>=4 (S^{(1)}_{E_6,2} stratum)"),
-        ("#52", "S^{(2)}_{D_4,2}",               "S7", False, True, "n>=4 (S^{(1)}_{D_4,2} stratum)"),
-        ("#53", "S^{(2)}_{A_2,2}",               "S7", False, True, "n>=4 (S^{(1)}_{A_2,2} stratum)"),
-        ("#54", "su(2)_6 x su(2)_8",             "S7", False, True, "n>=4 (S^{(1)}_{A_1,2} / Z_2 stratum)"),
-        ("#55", "T-hat_{A_2,4}",                 "S7", False, True, "n>=4 PROVEN (Arakawa-Moreau Thm 9.11 DS -> S^{(1)}_{0,4})"),
-        ("#56", "N=4 USp(4)",                    "S7", True, False, "n>=4 PROVEN (W_{I_2(4)} free-field proof; 2 N=4 strata)"),
-        # Series 8 (#57 - #60): #57-#59 have Z_3-gauged strata; #60 is N=4 SU(3) (n=3 PROVEN!)
-        ("#57", "T^{(2)}_{E_6,3}",               "S8", False, True, "n>=4 (Z_3-gauged CB)"),
-        ("#58", "T^{(2)}_{A_1,3}",               "S8", False, True, "n>=4 (Z_3-gauged CB)"),
-        ("#59", "T-hat_{D_4,3}",                 "S8", False, True, "n>=4 (Z_3-gauged CB)"),
-        ("#60", "N=4 SU(3)",                     "S8", True, True,  "n=3 PROVEN (26-term null; 1 N=4 stratum)"),
-        # Series 9 (#61 - #63): S-fold l=3 strata (S^{(1)}_{0,3} has n=3)
-        ("#61", "S^{(2)}_{D_4,3}",               "S9", False, True, "n>=4 (S^{(1)}_{D_4,3} stratum)"),
-        ("#62", "S^{(2)}_{A_1,3}",               "S9", False, True, "n>=4 (S^{(1)}_{A_1,3} stratum)"),
-        ("#63", "N=3 G(3,1,2)",                  "S9", False, True, "n>=4 (S^{(1)}_{0,3} n=3 stratum)"),
-        # Series 10 (#64 - #65): S-fold l=4 strata (S^{(1)}_{0,4} has n=4)
-        ("#64", "S^{(2)}_{A_2,4}",               "S10", False, True, "n>=4 (S^{(1)}_{A_2,4} stratum)"),
-        ("#65", "N=3 G(4,1,2)",                  "S10", False, True, "n>=4 (S^{(1)}_{0,4} n=4 stratum)"),
-        # Isolated (#66 - #69)
-        ("#66", "sp(4)_{14} x su(2)_8",          "Iso", False, True, "n>=4 ([I_1^*, sp(4)], h=4)"),
-        ("#67", "T^{(2)}_{0,5}",                 "Iso", False, True, "n>=4 (Z_5-gauged CB)"),
-        ("#68", "N=4 G_2",                       "Iso", True, False, "n>=4 PROVEN (W_{I_2(6)} small-N=4 proof; 2 N=4 strata)"),
-        ("#69", "USp(4)+1/2(16) (Higgsless)",    "Iso", False, True, "n>=4 PROVEN (exact VOA nullspace; 6-stratum non-minimal)"),
-        # Argyres-Martone II (2209.09911) 3 new rank-2 theories at Delta={4,10}
-        ("AM1", "T_{{4,10}_1} = sp(10)_{11}",    "AM2", False, True, "n>=4 ([S^{(1)}_{E_6,2}]_{Z_2} stratum)"),
-        ("AM2", "T_{{4,10}_2} = su(4)_{11}",     "AM2", False, True, "n>=4 ([S^{(1)}_{D_4,3}]_{Z_3} stratum)"),
-        ("AM3", "T_{{4,10}_3} = su(3)_{11}",     "AM2", False, True, "n>=4 ([S^{(1)}_{A_2,4}]_{Z_4} stratum)"),
-    ]
-    assert len(catalogue) == 71
-    n3_set = [t for t in catalogue if t[3] and t[4]]
-    n4_set = [t for t in catalogue if not (t[3] and t[4])]
-    assert len(n3_set) == 22 and len(n4_set) == 49
-    assert {t[0] for t in n3_set} == {f"#{i}" for i in range(1, 22)} | {"#60"}
-    proven_n3 = [t for t in n3_set if "PROVEN" in t[5]]
-    proven_n4 = [t for t in n4_set if "PROVEN" in t[5]]
-    print(f"  Total interacting indecomposable rank-2 SCFTs audited: {len(catalogue)} (68 Martone + 3 AM-II)")
-    print(f"  Characterization criterion C(T) selects EXACTLY {len(n3_set)} theories = Series 1 (#1-#21) U {{#60 N=4 SU(3)}}")
-    print(f"  Unconditionally PROVEN n=3 (explicit exact nulls + 2503.05975 AD): {len(proven_n3)}/22 (+ 3 universal Deligne E_6,E_7,E_8)")
-    print(f"  Unconditionally PROVEN n>=4 (exact VOA / free-field / BRST / DS):  {len(proven_n4)} theories (#38, #55, #56, #68, #69)")
-    print("  All 49 theories outside Series 1 U {#60} violate C(T) (0 false positives, 0 false negatives)!")
-
-
-def main():
-    t_start = time.time()
-    ncpus = min(128, max(1, os.cpu_count() or 4))
-    print("=" * 78)
-    print("PC-013566 COMPLETE EXACT-Q VERIFICATION SUITE")
-    print("=" * 78, flush=True)
-    suite_01_n4_su3()
-    suite_02_su3_sqcd(ncpus)
-    suite_03_deligne_d4(ncpus)
-    suite_04_5pt_sphere()
-    suite_05_pure_affine_series(ncpus)
-    suite_06_deligne_series()
-    suite_07_n4_usp4_obstruction(ncpus)
-    suite_08_n4_g2_and_all_p6(ncpus)
-    suite_09_higgsless_usp4_16()
-    suite_10_su3_1F1S_brst_obstruction(ncpus)
-    suite_11_macdonald_all13()
-    suite_12_catalogue_audit()
-    print("\n" + "=" * 78)
-    print(f"ALL 12 EXACT-Q VERIFICATION SUITES PASSED IN {time.time() - t_start:.2f}s!")
-    print("=" * 78)
-
-
-if __name__ == "__main__":
-    main()
+    print(f"  TESTED #14 Deligne a_2 23-term weight-6 candidate on listed {checked} positive-pole residues!")
+
+
+if __name__=='__main__':
+    for k,f in [(2,suite_02_su3_sqcd),(3,suite_03_deligne_d4),(4,suite_04_5pt_sphere),(5,suite_05_pure_affine_series),(6,suite_06_deligne_series),(1,suite_01_n4_su3)]:
+        max_level=calls=0
+        if k in (2,3,5):f(1)
+        else:f()
+        if k!=1: print('Suite, calls, longest reached recursion level after initial residue', k,calls,max_level,flush=True)

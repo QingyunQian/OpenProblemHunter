@@ -1,8 +1,12 @@
-# Geometry-weighted shift inversion for the three approximate Killing potentials
+# PC-5101 · Iteration savings and measured action counts for a horizon preconditioner
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-I tested a positive two-transform preconditioner on common apparent horizons of time-symmetric Brill–Lindquist binaries. At separation 1.52 with unit puncture masses and $L=46$, the run in checks.md used an average of 28.26 inner iterations, compared with 44.14 for a round-sphere inverse. It recovered the three-dimensional eigenspace within the stated residual tolerance. The timing advantage over assembly depends on resolution and implementation.
+[Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-5101) · [Earlier version](https://github.com/QingyunQian/OpenProblemHunter/tree/ea35535a39dd00e3ceff528a6c5a352e86ab8826/problems/gravitation/PC-005101-spin-preconditioner) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/12047#issuecomment-8175255796)
+
+**Partial result.** The weighted preconditioner reduces mean inner iterations from 44.14 to 28.26 at separation 1.52 and L=46. With six-column batching on both routes the weighted method uses 2633 M and 2723 B columns against 2024 each for assembly and was slower.
+
+Three approximate Killing potentials on axisymmetric, equal-mass, time-symmetric horizons. I find an improvement relative to the round inverse in PCG iterations, without a demonstrated cost advantage over dense assembly.
 
 ## Actual horizon data
 
@@ -43,14 +47,25 @@ More generally, on each fixed smooth positive geometry the shifted form is equiv
 
 Use the same block of six distinct seeded trial columns in all three methods and generalized inverse iteration, with a small Ritz extraction at each step. Stop on the first three when $\max\|Hz-\mu Gz\|_2/\|Gz\|_2<2\,10^{-7}$. Use separate PCG recurrences batched over still active columns, relative Euclidean residual $10^{-11}$. The dense comparator calls **each** action on all $N$ unit vectors and factors $H+G$ once by Cholesky. Its outer iteration uses the same block and tolerance. A separate untimed generalized dense diagonalization checks all three eigenvalues to $10^{-7}$ and separation from the fourth. The smallest singular value of the $G$-overlap with the dense iterated subspace must exceed $1-10^{-8}$ to avoid mistaking rotations of a doublet for errors.
 
-| Separation | L | Dense setup + solve (s) | Weighted setup + solve (s) | Mean PCG round / weighted |
-|---:|---:|---:|---:|---:|
-|1.40|20|.469 + .013|.00024 + .438|26.36 / 16.01|
-|1.40|30|1.477 + .103|.00043 + 1.220|29.18 / 18.28|
-|1.52|20|.512 + .019|.00042 + 1.211|35.44 / 21.43|
-|1.52|30|2.062 + .156|.00073 + 2.206|39.12 / 23.53|
-|1.52|46|10.782 + .830|.00121 + 4.721|44.14 / 28.26|
+### Like-for-like batching
 
-Common geometry and basis preparation is excluded from both columns (0.132 s at $L=46$). The shared routine also forms the latitude weights for the multiplier, so the table charges those allocations to common preparation. Charging *all* common preparation to the weighted scheme alone would still give 4.85 s against 11.61 s at the largest size. Weighted setup includes a test application. The round comparator shares that preparatory call in the log. Scripts use the same machine, process and single BLAS thread. These are single wall-clock observations on a shared machine. Matrix-free solves use only the action routines and geometric grid, even though the harness retains dense matrices to compare afterwards. Timing includes Python and array costs. The comparison is against full assembly, not an optimized symmetry-specific direct method.
+Each matrix action receives at most six columns. Assembly includes the identity allocation and the factorization. In a partial final block or after individual residuals converge, only available columns are passed. An action counts once per column, even if implemented by one vectorized call. Once assembled, dense products use stored matrices. The assembly cost is $N$ columns each. If $s$ outer steps have six active right-hand sides at their start and the total scalar PCG iteration count is $I$, then PCG consumes
+$$
+ C_M=I+6s,\qquad C_B=I+12s .
+$$
+Each inner step uses one of each, and each outer step also needs a B right side and both Ritz images. The script counts these independently and asserts the identities. The weighted preconditioner uses additional transforms. The PCG columns below exclude those preconditioner operations, whose time is included.
 
-At separation 1.52 the first three $\mu$ at $L=46$ are approximately $(0,1.05821610,1.05821610)$, fourth 1.28354. The axial zero has finite-basis values 0.001717 at $L=12$, $2.71\,10^{-6}$ at 20 and $2.88\,10^{-9}$ at 30. At 1.40 the pair tends to 0.60995034. The round check gives three numerical zeros and fourth 4. These tests distinguish algebraic residual from truncation error. Preconditioning improved iteration counts throughout, but dense assembly was faster at the smaller tight-binary resolution.
+| Separation | L | Dense each | Round M / B | Weighted M / B | Dense s | Weighted s |
+|---|---:|---:|---:|---:|---:|---:|
+|1.40|20|360|1970 / 2042|1225 / 1297|0.218|0.957|
+|1.40|30|840|2173 / 2245|1388 / 1460|1.020|1.909|
+|1.52|20|360|3061 / 3145|1884 / 1968|0.163|1.213|
+|1.52|30|840|3611 / 3701|2208 / 2298|0.802|2.541|
+|1.52|46|2024|4063 / 4153|2633 / 2723|4.003|6.977|
+
+These are individual setup-plus-solve wall times on the same shared CPU host and process with one BLAS thread. Common geometry and basis generation and the final independent validation are excluded throughout. Timings depend on machine load. The exact break-even requirement for fewer M columns is a mean inner iteration count below $N/(6s)-1$ and for B below $N/(6s)-2$. At the largest case $s=15$, so even the stricter target of about 20.49 is still below 28.26. Storage remains a distinct question.
+
+
+At separation 1.52 the first three $\mu$ at $L=46$ are approximately $(0,1.05821610,1.05821610)$, fourth 1.28354. The axial zero has finite-basis values 0.001717 at $L=12$, $2.71\,10^{-6}$ at 20 and $2.88\,10^{-9}$ at 30. At 1.40 the pair tends to 0.60995034. The round check gives three numerical zeros and fourth 4. These tests distinguish algebraic residual from truncation error.
+
+[Reproduction](checks.md) · [References](sources.md)

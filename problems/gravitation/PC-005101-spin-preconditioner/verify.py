@@ -90,20 +90,25 @@ def benchmark(c,a,L):
     t,A,R2=problem(c,a,L)
     common=clock()-start
     n=len(t)
-    M=lambda x:A(x,0)
-    B=lambda x:A(x,1)
+    counts=[0,0]
+    def apply(y,i):
+        counts[i]+=y.shape[1]
+        return A(y,i)
+    M=lambda x:apply(x,0)
+    B=lambda x:apply(x,1)
     start=clock()
     w=1/np.sqrt(t*(t-1))
     probe=w*A(w,2)
     setup=clock()-start
-    eye=np.eye(n)
     start=clock()
-    H,G=[np.column_stack([op(e) for e in eye]) for op in (M,B)]
+    eye=np.eye(n)
+    H,G=[np.column_stack([op(eye[:,i:i+6]) for i in range(0,n,6)]) for op in (M,B)]
     fact=cho_factor(H+G)
     build=clock()-start
     X0=np.random.default_rng(5101).standard_normal((n,6))/t[:,None]
     output=[]
     for mode in ['dense','round','weighted']:
+        if mode!="dense":counts[:]=[0,0]
         calls=[]
         def solve(rhs):
             if mode=='dense':return cho_solve(fact,rhs)
@@ -147,6 +152,8 @@ def benchmark(c,a,L):
         assert err<2.e-7,(a,L,mode,err,l)
         l=l[:3]
         output.append((l,X[:,:3]))
+        assert counts==([n,n] if mode=='dense' else [sum(calls)+6*(it+1),sum(calls)+12*(it+1)])
+        print('cost',a,L,n,mode,*counts,round((build if mode=='dense' else setup)+elapsed,5),round(np.mean(calls),3) if calls else 0,flush=True)
         print("L",L,mode,"common/setup/solve s",*(round(x,6) for x in (common,build if mode=='dense' else setup,elapsed)),"iters",it+1,"mean/max pcg",round(np.mean(calls),2) if calls else 0,max(calls or [0]),"eval",l,"R2",R2,"err",err,flush=True)
     exact=eigh(H,G,eigvals_only=True,subset_by_index=[0,3])
     for l,U in output:

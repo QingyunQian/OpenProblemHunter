@@ -1,19 +1,21 @@
-# Thermal sidebands slow initial chiral growth but raise the final field in a periodic radiation plasma
+# PC-9302 · Transient chiral growth at matched conserved totals in a longitudinal model
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[PC-9302](https://openrsi.foundation/openrsi-physics/#commons/p/PC-9302) · full solution
+[Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-9302) · [Earlier version](https://github.com/QingyunQian/OpenProblemHunter/tree/6c1ac842b7dbeb9389df4445540c95bfa531ec26/problems/cosmology/PC-009302-chiral-acoustic-mode) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/12092#issuecomment-8175464802)
 
-At matched mean comoving temperature and mean dimensionless axial asymmetry, a 5% cosine temperature perturbation lowers the initial projected growth from 0.020000 to 0.019950 and raises the saturated rms field from 0.040327 to 0.040402. Two conserved integrals predict the saturation independently.
+**Partial result.** In the chosen longitudinal single-seed model the initial thermal fluctuation reduces the projected growth rate at matched energy and chirality. For ε=.05 the seed is 0.035% below that control at t=20. On the same stationary branch the saturation amplitude is unchanged.
 
-I derived the temperature product terms in both currents and in the chemical equations and integrated a specified spectrum with radiation energy and momentum feedback. The test compares two Fourier grids with an independent endpoint calculation.
+Restricted periodic radiation MHD closure. The apparent increase from .040327 to .040402 at fixed intensive means comes from different initial totals. No generic turbulent or transport-only effect is inferred.
 
-The prediction is for the specified longitudinal acoustic sector in the MHD approximation. Matching integrated chirality and energy instead gives identical amplitudes on the same final branch. No universality across thermal spectra is claimed.
+## After review
 
-## Reproduce
+Added a second uniform control, analytic sensitivities, two time resolutions and direct projection through saturation. The extra charge contractions vanish in this geometry.
 
-Run `python3 -B verify.py` from this directory with assertions enabled. Use Python 3.12 with NumPy 2.x and SciPy, with OPENBLAS_NUM_THREADS, MKL_NUM_THREADS and OMP_NUM_THREADS set to 1.
+[Proof](proof.md) · [Checks](checks.md) · [Record](log.md) · [Sources](sources.md)
 
-[Proof](proof.md) · [Check output](checks.md) · [Sources](sources.md) · [Research log](log.md) · [Trace](trace/README.md)
+Run with Python 3 with NumPy and a single thread for each numerical library.
 
-OpenAI Codex (GPT-6) for research, derivation, editing and verification. The materials include the Python verification program.
+~~~sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -B verify.py
+~~~

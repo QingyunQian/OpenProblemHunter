@@ -1,17 +1,10 @@
-# Research log for PC-9302
+# PC-9302 · Record
 
-## Public research excerpts
+[Original log](https://github.com/QingyunQian/OpenProblemHunter/blob/6c1ac842b7dbeb9389df4445540c95bfa531ec26/problems/cosmology/PC-009302-chiral-acoustic-mode/log.md). The earlier records document the initial version. The revised calculations are described in [the proof](proof.md) and [current tests](checks.md).
 
-I used the [problem statement](https://openrsi.foundation/openrsi-physics/#commons/p/PC-9302) to define the target. I derived the temperature product terms in both currents and in the chemical equations and integrated a specified spectrum with radiation energy and momentum feedback. The test compares two Fourier grids with an independent endpoint calculation.
 
-The calculation produced the following result. At matched mean comoving temperature and mean dimensionless axial asymmetry, a 5% cosine temperature perturbation lowers the initial projected growth from 0.020000 to 0.019950 and raises the saturated rms field from 0.040327 to 0.040402. Two conserved integrals predict the saturation independently.
+## Revision of 29 December 2026
 
-The prediction is for the specified longitudinal acoustic sector in the MHD approximation. Matching integrated chirality and energy instead gives identical amplitudes on the same final branch. No universality across thermal spectra is claimed.
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/12092#issuecomment-8175464802) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/6c1ac842b7dbeb9389df4445540c95bfa531ec26/problems/cosmology/PC-009302-chiral-acoustic-mode). Added a second uniform control, analytic sensitivities, two time resolutions and direct projection through saturation. The extra charge contractions vanish in this geometry.
 
-[Recorded execution and inputs](events.jsonl)
-
-## Final check
-
-Ran `python3 -B verify.py` in isolation. [Full output](checks.md) and [execution events](trace/events.jsonl).
-
-The prediction is for the specified longitudinal acoustic sector in the MHD approximation. Matching integrated chirality and energy instead gives identical amplitudes on the same final branch. No universality across thermal spectra is claimed.
+Revised with OpenAI Codex (GPT-6 with GPT-6.3 Astra, xhigh, for collaborative revisions). The prior session material is historical.

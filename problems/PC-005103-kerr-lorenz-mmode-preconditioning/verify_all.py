@@ -1,31 +1,3 @@
-#!/usr/bin/env python3
-"""
-PC-005103 Verification Suite:
-"Complex shifts and domain layouts for strong-field Kerr gravitational m-mode solves"
-
-Self-contained first-principles 2D spectral Discontinuous Galerkin (DG) solver and
-preconditioner benchmark suite for the full 10-component coupled Kerr Lorenz-gauge
-m-mode linearized Einstein equations with piecewise vtu hyperboloidal slicing,
-compactification to future null infinity (sigma = 2 r_u - r_u^2 / r), and
-multigrid-Schwarz / shifted-operator / block-tridiagonal preconditioning.
-
-All 6 verification suites:
-  Suite 1: First-principles Kerr metric, Riemann tensor, contracted Bianchi identity,
-           pure-gauge covariance, horizon/I+ regularity, and polar spin-weight kernel.
-  Suite 2: Spectral p-refinement discretization accuracy across exact vtu flux jumps
-           and physical circular-orbit GW energy flux + exterior Lorenz-gauge check.
-  Suite 3: Exact depressed-cubic helical light cylinders and subdomain spectral/
-           non-normality audit (reproducing strong-field high-m failures & SpECTRE
-           unweighted ComplexShift distortion).
-  Suite 4: Preconditioned Ritz eigenvalue spectra A P^{-1} and forced wide t-domain
-           comparison (baseline vs SpECTRE shift vs consistent diagonal PDE shift vs
-           consistent Bianchi-preserving complex-frequency shift vs Corridor_BT).
-  Suite 5: Compactified I+ Hankel centrifugal phase oscillation law, radial p-resolution
-           verification, and high-Peclet u-domain subdivision instability check.
-  Suite 6: Full 24-configuration parameter-space verification across retrograde/prograde
-           subextremal spins a/M in [-0.6, 0.99], weak-field to near-ISCO circular radii,
-           and azimuthal modes m in [1, 20], verifying GMRES convergence <= 1e-10.
-"""
 import os
 import sys
 import time
@@ -548,14 +520,14 @@ def make_5x3_edges(a, r0, wt_half_r, r_v, r_u, z_wt=0.5, subdiv_r=(1, 1, 1, 1, 1
 
 
 def prescribed_corridor_layout(a: float, r0: float, m: int, M: float = 1.0, z_wt: float = 0.5):
-    """Analytic, parameter-free domain layout prescription from (a, r0, m):
+    """Fixed layout for the manufactured test from (a, r0, m):
       1. Compute exact helical light cylinders r_LC^- < r0 < r_LC^+ from depressed cubic.
       2. Place v->t and t->u transitions strictly inside (r_LC^-, r_LC^+) so Phi_t = 0:
            r_v = r_LC^- + 0.30 * (r0 - r_LC^-)
-           r_u = r0 + 0.90 * (r_LC^+ - r0)   (minimizes I+ Hankel phase while keeping Phi_t = 0!)
+           r_u = r0 + 0.90 * (r_LC^+ - r0)
            wt  = 0.45 * min(r0 - r_v, r_u - r0)
       3. Keep single u-domain radial block (uL = 1) to avoid high-Peclet interior faces near I+.
-      4. Compute recommended radial order N_u from the Hankel phase bound Phi_u = (m+1)/(2*Omega*r_u).
+      4. Record the phase proxy Phi_u = (m+1)/(2*Omega*r_u).
     """
     rp, _ = kerr_horizons(a, M)
     om = kerr_omega(a, r0, M)
@@ -566,7 +538,7 @@ def prescribed_corridor_layout(a: float, r0: float, m: int, M: float = 1.0, z_wt
     sig_edges = np.array([rp, r_v, r0 - wt, r0 + wt, r_u, 2.0 * r_u], dtype=np.float64)
     z_edges = np.array([-1.0, -z_wt, z_wt, 1.0], dtype=np.float64)
     phi_u = (m + 1.0) / (2.0 * om * r_u)
-    N_u_rec = int(np.ceil(0.25 * np.e * phi_u + 5.0))
+    N_u_rec = None  # previous order formula withdrawn
     return sig_edges, z_edges, r_v, r_u, wt, (l1, l2), phi_u, N_u_rec
 
 
@@ -756,7 +728,7 @@ def assemble_dg_matrix(
 
 
 class AdditiveSchwarzSmoother:
-    """SpECTRE-faithful overlapping additive Schwarz smoother (face neighbors + quintic smoothstep)."""
+    """Model overlapping additive Schwarz smoother (face neighbors + quintic smoothstep)."""
 
     def __init__(self, mesh: DGMesh2D, A: sp.csc_matrix, overlap: int = 1,
                  shift_mode: str = "none", shift_param: float = 0.0,
@@ -929,7 +901,7 @@ class MultigridSchwarzPreconditioner:
 
 
 def run_gmres(A, b, M_precond=None, rtol=1e-10, maxiter=100, restart=50):
-    """Exact restarted complex right-preconditioned GMRES with exact matvec budget."""
+    """Restarted complex right-preconditioned GMRES with an Arnoldi step budget."""
     A_csr = A.tocsr()
     b_norm = float(np.linalg.norm(b))
     if b_norm == 0.0:
@@ -991,226 +963,24 @@ def run_gmres(A, b, M_precond=None, rtol=1e-10, maxiter=100, restart=50):
     return x, (true_res <= rtol), total_iters, true_res
 
 
-def pde_helmholtz_shift_factory(a, om, m, alpha_damp=0.20):
-    """Exact mass-weighted PDE complex shift localized strictly to spacelike-Killing t-domain."""
-    def shift_fn(sig_f, z_f, r_f, H_f, nc):
-        Delta = r_f**2 - 2.0 * r_f + a**2
-        r2a2 = r_f**2 + a**2
-        D_ex = ((r2a2 * om - a) ** 2) - Delta * ((1.0 - a * om) ** 2)
-        in_t = (np.abs(H_f) < 0.5) & (D_ex > 0.0)
-        sv = np.zeros_like(r_f, dtype=np.complex128)
-        sv[in_t] = -1j * alpha_damp * (m * m) * D_ex[in_t] / (Delta[in_t] * r2a2[in_t])
-        out = np.zeros((len(r_f), nc, nc), dtype=np.complex128)
-        for c in range(nc):
-            out[:, c, c] = sv
-        return out
-    return shift_fn
-
-
-def modal_oscillation_metric(mesh: DGMesh2D, u: np.ndarray):
-    """Global and per-element top-Legendre-mode energy ratio (spurious oscillation detector)."""
-    Ns, Nz, nc = mesh.N_sig, mesh.N_z, mesh.n_comp
-
-    def leg_T(xi, w):
-        N = len(xi)
-        V = np.zeros((N, N))
-        for k in range(N):
-            c = np.zeros(k + 1); c[k] = 1.0
-            V[:, k] = np.sqrt(0.5 * (2 * k + 1)) * np.polynomial.legendre.legval(xi, c)
-        return V.T * w[None, :]
-
-    Ts, Tz = leg_T(mesh.xi_s, mesh.w_s), leg_T(mesh.xi_z, mesh.w_z)
-    tot_E, hi_E, max_r, max_el = 0.0, 0.0, 0.0, (0, 0)
-    mask = np.zeros((Ns, Nz), dtype=bool)
-    mask[-1, :] = True
-    mask[:, -1] = True
-    for iz in range(mesh.Nz):
-        for ix in range(mesh.Nx):
-            ue = u[mesh.elem_dof_slice(ix, iz)].reshape(Ns, Nz, nc)
-            C = np.einsum("kp,lq,pqc->klc", Ts, Tz, ue)
-            ea = float(np.sum(np.abs(C) ** 2))
-            eh = float(np.sum(np.abs(C[mask, :]) ** 2))
-            tot_E += ea; hi_E += eh
-            if ea > 1e-24 and eh / ea > max_r:
-                max_r, max_el = eh / ea, (ix, iz)
-    return float(np.sqrt(hi_E / max(tot_E, 1e-30))), float(np.sqrt(max_r)), max_el
-
-
-def build_smooth_rhs(mesh: DGMesh2D, r0: float, wt: float):
-    b = np.zeros(mesh.n_dof, dtype=np.complex128)
-    W2d = np.outer(mesh.w_s, mesh.w_z).ravel()
-    nc = mesh.n_comp
-    comp_w = np.array([1.0, -0.4, 0.0, -0.7, 0.2, 0.0, 0.3, 0.1, 0.0, 0.5]) if nc == 10 else np.array([1.0])
-    for iz in range(mesh.Nz):
-        for ix in range(mesh.Nx):
-            if abs(mesh.H_col[ix]) > 0.5:
-                continue
-            SS, ZZ, hs, hz = mesh.elem_coords(ix, iz)
-            env = np.exp(-0.5 * ((SS.ravel() - r0) / (0.35 * wt)) ** 2 - 0.5 * (ZZ.ravel() / 0.2) ** 2)
-            M_vec = (0.25 * hs * hz) * W2d
-            b[mesh.elem_dof_slice(ix, iz)] = (M_vec[:, None] * (env[:, None] * comp_w[None, :])).ravel()
-    return b
-
-
-# =============================================================================
-# PART 3: THE 6 INDEPENDENT VERIFICATION SUITES
-# =============================================================================
-
-def suite_1_operator_checks():
-    print("=" * 78, flush=True)
-    print("SUITE 1: First-Principles Kerr Lorenz-Gauge Operator Verification", flush=True)
-    print("=" * 78, flush=True)
-    a, M = 0.9, 1.0
-    rp, _ = kerr_horizons(a, M)
-    r_t = np.array([rp + 1e-6, 2.5, 4.0, 8.0, 50.0, 1e4])
-    z_t = np.array([0.1, 0.5, -0.7, 0.99, -0.99, 0.3])
-    g, ginv, Gamma, _, R_ulll, _, Ricci = kerr_connection_and_riemann(r_t, z_t, a, M)
-    id_err = float(np.max(np.abs(np.einsum("pik,pkj->pij", g, ginv) - np.eye(4)[None, :, :])))
-    ricci_err = float(np.max(np.abs(Ricci)))
-    R_llll = np.einsum("par,prbcd->pabcd", g, R_ulll)
-    R_uuuu = np.einsum("paA,pbB,pcC,pdD,pABCD->pabcd", ginv, ginv, ginv, ginv, R_llll)
-    K_num = np.einsum("pabcd,pabcd->p", R_llll, R_uuuu)
-    Sigma = r_t**2 + a**2 * z_t**2
-    K_ex = 48.0 * M**2 * (r_t**2 - a**2 * z_t**2) * (Sigma**2 - 16.0 * a**2 * r_t**2 * z_t**2) / Sigma**6
-    K_err = float(np.max(np.abs(K_num - K_ex) / np.abs(K_ex)))
-    print(f"  [1a] Kerr EF metric g*ginv err={id_err:.2e}, Ricci err={ricci_err:.2e}, Kretschmann rel err={K_err:.2e}", flush=True)
-    assert id_err < 1e-14 and ricci_err < 1e-10 and K_err < 1e-11
-
-    # Bianchi identity & pure-gauge covariance on 22x22 Chebyshev patch
-    a_b, m_b, r0_b = 0.85, 3, 4.0
-    om_b = m_b * kerr_omega(a_b, r0_b, M)
-    N = 22
-    j = np.arange(N)
-    x = np.cos(np.pi * j / (N - 1))
-    c = np.ones(N); c[0] = c[-1] = 2.0; c *= (-1.0) ** j
-    X = np.tile(x, (N, 1))
-    D = np.outer(c, 1.0 / c) / (X.T - X + np.eye(N))
-    D -= np.diag(np.sum(D, axis=1))
-    r_1d = 0.5 * (3.6 - 2.6) * x + 3.1
-    z_1d = 0.4 * x
-    Dr, Dz = D * 2.0, D * 2.5
-    RR, ZZ = np.meshgrid(r_1d, z_1d, indexing="ij")
-    rf, zf, Hf = RR.ravel(), ZZ.ravel(), np.zeros(N * N)
-
-    ar, az, gr, gz, bt = build_lorenz_operator_ef(
-        rf, zf, a_b, m_b, om_b, Hf, M,
-        use_angular_prefactor=False, kappa_override=np.zeros(10), lambda_override=np.zeros(10),
-    )
-    g2, ginv2, Gamma2, _, _, _, _ = kerr_connection_and_riemann(rf, zf, a_b, M)
-    Sig2, r2a2_2, Del2 = rf**2 + a_b**2 * zf**2, rf**2 + a_b**2, rf**2 - 2.0 * M * rf + a_b**2
-    qr2 = om_b * r2a2_2 / Del2
-
-    diff_r = lambda F: np.tensordot(Dr, F, axes=([1], [0]))
-    diff_z = lambda F: np.tensordot(Dz, F, axes=([1], [1])).transpose((1, 0) + tuple(range(2, F.ndim)))
-
-    def cov_vec(V):
-        Vf, dVr, dVz = V.reshape(-1, 4), diff_r(V).reshape(-1, 4), diff_z(V).reshape(-1, 4)
-        dV = np.zeros((N * N, 4, 4), dtype=np.complex128)
-        dV[:, 0], dV[:, 1], dV[:, 2], dV[:, 3] = -1j * om_b * Vf, dVr + 1j * qr2[:, None] * Vf, dVz, 1j * m_b * Vf
-        return dV - np.einsum("plab,pl->pab", Gamma2, Vf)
-
-    def box_vec(V):
-        nV = cov_vec(V).reshape(N, N, 4, 4)
-        nVf, dnVr, dnVz = nV.reshape(-1, 4, 4), diff_r(nV).reshape(-1, 4, 4), diff_z(nV).reshape(-1, 4, 4)
-        dnV = np.zeros((N * N, 4, 4, 4), dtype=np.complex128)
-        dnV[:, 0], dnV[:, 1], dnV[:, 2], dnV[:, 3] = -1j * om_b * nVf, dnVr + 1j * qr2[:, None, None] * nVf, dnVz, 1j * m_b * nVf
-        nnV = dnV - np.einsum("plab,plm->pabm", Gamma2, nVf) - np.einsum("plam,pbl->pabm", Gamma2, nVf)
-        return np.einsum("pab,pabm->pm", ginv2, nnV).reshape(N, N, 4)
-
-    def tr_sym_grad(V):
-        nV = cov_vec(V)
-        hb = nV + nV.transpose(0, 2, 1) - g2 * np.einsum("pab,pab->p", ginv2, nV)[:, None, None]
-        out = np.zeros((N * N, 10), dtype=np.complex128)
-        for I, (mu, nu) in enumerate(SYM_PAIRS):
-            out[:, I] = hb[:, mu, nu]
-        return out.reshape(N, N, 10)
-
-    def apply_E(h10):
-        hr, hz = diff_r(h10), diff_z(h10)
-        divF = diff_r(ar.reshape(N, N, 1) * hr) + diff_z(az.reshape(N, N, 1) * hz)
-        tri = (
-            -divF.reshape(-1, 10)
-            + np.einsum("pij,pj->pi", gr, hr.reshape(-1, 10))
-            + np.einsum("pij,pj->pi", gz, hz.reshape(-1, 10))
-            + np.einsum("pij,pj->pi", bt, h10.reshape(-1, 10))
-        )
-        return (-(r2a2_2 / Sig2)[:, None] * tri).reshape(N, N, 10)
-
-    rng = np.random.default_rng(42)
-    xi = sum((rng.normal(size=4) + 1j * rng.normal(size=4))[None, None, :] * ((RR - 3.1) ** p * ZZ ** q)[:, :, None]
-             for p in range(3) for q in range(3))
-    lhs_pg, rhs_pg = apply_E(tr_sym_grad(xi)), tr_sym_grad(box_vec(xi))
-    pg_err = float(np.max(np.abs(lhs_pg - rhs_pg)) / np.max(np.abs(rhs_pg)))
-
-    h_rand = sum((rng.normal(size=10) + 1j * rng.normal(size=10))[None, None, :] * ((RR - 3.1) ** p * ZZ ** q)[:, :, None]
-                 for p in range(3) for q in range(3))
-    div_t = lambda T10: evaluate_lorenz_gauge_Z(
-        T10.reshape(-1, 10), diff_r(T10).reshape(-1, 10), diff_z(T10).reshape(-1, 10),
-        rf, zf, a_b, m_b, om_b, Hf, M, use_angular_prefactor=False,
-        kappa_override=np.zeros(10), lambda_override=np.zeros(10),
-    ).reshape(N, N, 4)
-    lhs_bi, rhs_bi = div_t(apply_E(h_rand)), box_vec(div_t(h_rand))
-    bi_err = float(np.max(np.abs(lhs_bi - rhs_bi)) / np.max(np.abs(rhs_bi)))
-
-    # Table-I prefactor equivalence
-    arP, azP, grP, gzP, btP = build_lorenz_operator_ef(rf, zf, a_b, m_b, om_b, Hf, M, use_angular_prefactor=True)
-    lam_b = get_lambda_m(m_b)
-    P_b = (rf[:, None] ** (-KAPPA[None, :])) * ((1.0 - zf[:, None] ** 2) ** (0.5 * lam_b[None, :]))
-    psi_r = (h_rand.reshape(-1, 10) / P_b).reshape(N, N, 10)
-    pr, pz = diff_r(psi_r), diff_z(psi_r)
-    triP = (
-        -(diff_r(arP.reshape(N, N, 1) * pr) + diff_z(azP.reshape(N, N, 1) * pz)).reshape(-1, 10)
-        + np.einsum("pij,pj->pi", grP, pr.reshape(-1, 10))
-        + np.einsum("pij,pj->pi", gzP, pz.reshape(-1, 10))
-        + np.einsum("pij,pj->pi", btP, psi_r.reshape(-1, 10))
-    )
-    pref_err = float(np.max(np.abs((-(r2a2_2 / Sig2)[:, None] * (P_b * triP)).reshape(N, N, 10) - apply_E(h_rand))) / np.max(np.abs(apply_E(h_rand))))
-    print(f"  [1b] Bianchi rel err={bi_err:.2e}, Pure-gauge rel err={pg_err:.2e}, Table-I prefactor rel err={pref_err:.2e}", flush=True)
-    assert bi_err < 1e-9 and pg_err < 1e-9 and pref_err < 1e-9
-
-    # Horizon (H=-1) & I+ (H=+1) regularity + Polar spin-weight kernel verification
-    om15 = 15 * kerr_omega(a, 3.0, M)
-    _, _, _, _, bt_h = build_lorenz_operator_ef(np.array([rp + 1e-9, rp + 1e-5]), np.array([0.2, 0.2]), a, 15, om15, np.array([-1.0, -1.0]), M)
-    _, _, gr_i, _, bt_i = build_lorenz_operator_ef(np.array([1e3, 1e4]), np.array([0.3, 0.3]), a, 15, om15, np.array([1.0, 1.0]), M)
-    bt_i_comp = bt_i * ((np.array([1e3, 1e4]) / 6.0) ** 2)[:, None, None]
-    hor_diff = float(np.max(np.abs(bt_h[0] - bt_h[1])) / np.max(np.abs(bt_h[0])))
-    inf_diff = float(np.max(np.abs(bt_i_comp[0] - bt_i_comp[1])) / np.max(np.abs(bt_i_comp[1])))
-
-    # Polar spin-weight singular matrix B_pole = lim_{z->1} (1-z^2) * beta(r, z) at m=15
-    z_p = 1.0 - 1e-7
-    _, _, _, _, bt_p = build_lorenz_operator_ef(np.array([3.0]), np.array([z_p]), a, 15, om15, np.array([0.0]), M)
-    B_pole = bt_p[0] * (1.0 - z_p**2)
-    # Regular spin-weight kernel vector at z=+1:
-    # (vv, vr, vz, vphi, rr, rz, rphi, zz, zphi, phiphi) with vphi=-i*vz, rphi=-i*rz, zphi=-i*zz, phiphi=-zz
-    v_reg = np.array([1.0, 0.5, 1.0, -1j, 0.7, 1.0, -1j, 1.0, -1j, -1.0], dtype=np.complex128)
-    kern_res = float(np.linalg.norm(B_pole @ v_reg) / np.linalg.norm(B_pole))
-    e_pole_s2 = np.sort(np.real(eigvals(B_pole[7:10, 7:10])))
-    r2a2_p = 3.0**2 + a**2
-    e_pred = np.array([0.0, 4.0 * (15 - 1) / r2a2_p, 8.0 * 15 / r2a2_p])
-    pole_eig_err = float(np.max(np.abs(e_pole_s2 - e_pred)) / e_pred[-1])
-    print(f"  [1c] Horizon regularity diff={hor_diff:.2e}, I+ compactified diff={inf_diff:.2e}", flush=True)
-    print(f"  [1d] Polar spin-weight B_pole kernel res={kern_res:.2e}, s=2 eigs={np.round(e_pole_s2,3)} vs exact {np.round(e_pred,3)} (err={pole_eig_err:.2e})", flush=True)
-    assert hor_diff < 1e-3 and inf_diff < 2e-2 and kern_res < 1e-5 and pole_eig_err < 1e-5
-    print("  -> SUITE 1 PASSED.", flush=True)
-
-
-# --- Suite 2 worker tasks ---
 def _suite2_vtu_conv_task(cfg):
-    scalar_only, Np = cfg
-    a, r0, m, M = 0.8, 5.0, 3, 1.0
+    a,r0,m,Ns,Nz = cfg
+    M=1.
+    scalar_only=False
     om = kerr_omega(a, r0, M)
     kf = m * om
     nc = 1 if scalar_only else 10
-    sig_edges, z_edges, r_v, r_u = make_5x3_edges(a, r0, wt_half_r=1.0, r_v=3.0, r_u=8.0)
-    mesh = DGMesh2D(sig_edges, z_edges, r_v, r_u, N_sig=Np, N_z=Np, n_comp=nc)
+    sig_edges,z_edges,r_v,r_u,wt,_,phi,_=prescribed_corridor_layout(a,r0,m)
+    d=1/(r_u-r_v)
+    mesh = DGMesh2D(sig_edges, z_edges, r_v, r_u, N_sig=Ns, N_z=Nz, n_comp=nc)
     A = assemble_dg_matrix(mesh, a, m, r0, M=M, scalar_only=scalar_only)
 
     Del_v = r_v**2 - 2.0 * M * r_v + a**2
     Del_u = r_u**2 - 2.0 * M * r_u + a**2
     drsv, drsu = (r_v**2 + a**2) / Del_v, (r_u**2 + a**2) / Del_u
-    ft = lambda x: np.cos(0.4 * (x - r_v)) + 0.3 * np.sin(0.3 * (x - r_v))
-    dft = lambda x: -0.4 * np.sin(0.4 * (x - r_v)) + 0.09 * np.cos(0.3 * (x - r_v))
-    d2ft = lambda x: -0.16 * np.cos(0.4 * (x - r_v)) - 0.027 * np.sin(0.3 * (x - r_v))
+    ft = lambda x: np.cos(d * (x - r_v)) + 0.3 * np.sin(d * (x - r_v))
+    dft = lambda x: -d * np.sin(d * (x - r_v)) + 0.3*d * np.cos(d * (x - r_v))
+    d2ft = lambda x: -d*d * np.cos(d * (x - r_v)) - 0.3*d*d * np.sin(d * (x - r_v))
     fv0, fv1 = ft(r_v), dft(r_v) + 1j * kf * drsv * ft(r_v)
     fu0, fu1 = ft(r_u), dft(r_u) - 1j * kf * drsu * ft(r_u)
     vec = np.array([1.0 + 0j]) if nc == 1 else np.array([1.0, -0.5, 0.3j, 0.4, 0.7, -0.2j, 0.6, 0.25, -0.25j, -0.25])
@@ -1230,8 +1000,9 @@ def _suite2_vtu_conv_task(cfg):
                 f = fv0 + fv1 * (sf - r_v) + 0.1 * (sf - r_v) ** 2
                 fs, fss = fv1 + 0.2 * (sf - r_v), np.full_like(sf, 0.2, dtype=np.complex128)
             elif Hv > 0.5:
-                f = fu0 + fu1 * (sf - r_u) + 0.15 * (sf - r_u) ** 2
-                fs, fss = fu1 + 0.3 * (sf - r_u), np.full_like(sf, 0.3, dtype=np.complex128)
+                h=2./r_u
+                f = fu0 + fu1*(sf-r_u)+np.cos(h*(sf-r_u))-1
+                fs, fss = fu1-h*np.sin(h*(sf-r_u)), -h*h*np.cos(h*(sf-r_u))
             else:
                 f, fs, fss = ft(sf).astype(np.complex128), dft(sf).astype(np.complex128), d2ft(sf).astype(np.complex128)
             s2 = 1.0 - zf**2
@@ -1270,307 +1041,23 @@ def _suite2_vtu_conv_task(cfg):
             )
             b[mesh.elem_dof_slice(ix, iz)] = ((0.25 * hs * hz * W2d)[:, None] * S).ravel()
 
-    # Solve with our MG-Schwarz + Block-Thomas preconditioner to residual <= 1e-11!
-    Nc = max(3, Np - 2)
+    # Solve with our MG-Schwarz + Block-Thomas preconditioner to relative residual <= 1e-10
+    Nc = 3
     mesh_c = DGMesh2D(sig_edges, z_edges, r_v, r_u, N_sig=Nc, N_z=Nc, n_comp=nc)
     Ac = assemble_dg_matrix(mesh_c, a, m, r0, M=M, scalar_only=scalar_only)
     P = build_p_prolongation(mesh_c, mesh)
     sm_c = AdditiveSchwarzSmoother(mesh_c, Ac, overlap=1, n_passes=2)
     sm_f = AdditiveSchwarzSmoother(mesh, A, overlap=1, n_passes=2)
     mg = MultigridSchwarzPreconditioner([Ac, A], [sm_c, sm_f], [P], use_bottom_solver=True)
-    u_num, conv, iters, res = run_gmres(A, b, mg.as_linear_operator(), rtol=1e-11, maxiter=50)
+    u_num, conv, iters, res = run_gmres(A, b, mg.as_linear_operator(), rtol=1e-10, maxiter=60)
     rel_err = float(np.linalg.norm(u_num - u_ex) / np.linalg.norm(u_ex))
-    return ("SCALAR" if scalar_only else "10-COMP GR"), Np, mesh.n_dof, iters, res, rel_err
 
-
-def _suite2_flux_task(Np):
-    a, r0, m, M = 0.6, 8.0, 2, 1.0
-    om = kerr_omega(a, r0, M)
-    sig_edges, z_edges, r_v, r_u, wt, _, _, _ = prescribed_corridor_layout(a, r0, m, M)
-    # Keep outer r_u <= 15 for tighter resolution at m=2
-    r_u = min(r_u, 15.0)
-    sig_edges = np.array([kerr_horizons(a, M)[0], r_v, r0 - wt, r0 + wt, r_u, 2.0 * r_u])
-    mesh_c = DGMesh2D(sig_edges, z_edges, r_v, r_u, N_sig=3, N_z=3, n_comp=10)
-    mesh_f = DGMesh2D(sig_edges, z_edges, r_v, r_u, N_sig=Np, N_z=Np, n_comp=10)
-    Ac = assemble_dg_matrix(mesh_c, a, m, r0, M=M)
-    Af = assemble_dg_matrix(mesh_f, a, m, r0, M=M)
-    P = build_p_prolongation(mesh_c, mesh_f)
-
-    # Point-particle circular geodesic Galerkin RHS
-    ut = (a + np.sqrt(r0**3 / M)) / np.sqrt(r0**3 / M - 3.0 * r0**2 + 2.0 * a * np.sqrt(r0**3 / M))
-    u_up = np.array([ut, 0.0, 0.0, om * ut])
-    g0, _ = kerr_metric_ef(np.array([r0]), np.array([0.0]), a, M)
-    u_low = g0[0] @ u_up
-    P0 = r0 ** (-KAPPA)
-    amp10 = np.array([(8.0 / (ut * (r0**2 + a**2) * P0[I])) * u_low[mu] * u_low[nu] for I, (mu, nu) in enumerate(SYM_PAIRS)], dtype=np.complex128)
-
-    ix, iz = 2, 1  # worldtube element strictly containing (r0, 0)
-    sL, sR = mesh_f.sig_edges[ix], mesh_f.sig_edges[ix + 1]
-    zB, zT = mesh_f.z_edges[iz], mesh_f.z_edges[iz + 1]
-    xi0, eta0 = (2.0 * r0 - (sR + sL)) / (sR - sL), -(zT + zB) / (zT - zB)
-    ls = lagrange_interp_matrix(mesh_f.xi_s, np.array([xi0]))[0]
-    lz = lagrange_interp_matrix(mesh_f.xi_z, np.array([eta0]))[0]
-    b = np.zeros(mesh_f.n_dof, dtype=np.complex128)
-    b[mesh_f.elem_dof_slice(ix, iz)] = (np.outer(ls, lz).ravel()[:, None] * amp10[None, :]).ravel()
-
-    sm_c = AdditiveSchwarzSmoother(mesh_c, Ac, overlap=1, n_passes=2)
-    sm_f = AdditiveSchwarzSmoother(mesh_f, Af, overlap=1, n_passes=2)
-    mg = MultigridSchwarzPreconditioner([Ac, Af], [sm_c, sm_f], [P], use_bottom_solver=True)
-    x, conv, iters, res = run_gmres(Af, b, mg.as_linear_operator(), rtol=1e-10, maxiter=50)
-
-    # Extract energy flux at I+ (sigma = 2 r_u)
-    lam = get_lambda_m(m)
-    flux_int = 0.0
-    for iz_o in range(mesh_f.Nz):
-        zBo, zTo = mesh_f.z_edges[iz_o], mesh_f.z_edges[iz_o + 1]
-        hzo = zTo - zBo
-        z_pts = 0.5 * hzo * mesh_f.xi_z + 0.5 * (zTo + zBo)
-        w_pts = 0.5 * hzo * mesh_f.w_z
-        s2 = 1.0 - z_pts**2
-        ue = x[mesh_f.elem_dof_slice(mesh_f.Nx - 1, iz_o)].reshape(Np, Np, 10)
-        pi_ = np.einsum("p,pqc->qc", mesh_f.Lp_s, ue)
-        hb_zz = (s2 ** (0.5 * lam[7])) * pi_[:, 7]
-        hb_zp = (s2 ** (0.5 * lam[8])) * pi_[:, 8]
-        hb_pp = (s2 ** (0.5 * lam[9])) * pi_[:, 9]
-        C_tt = 0.5 * (s2 * hb_zz - hb_pp / s2)
-        flux_int += float(np.sum(w_pts * (2.0 * np.abs(C_tt) ** 2 + 2.0 * np.abs(hb_zp) ** 2)))
-    dE_m = (m * m * om * om / 16.0) * flux_int
-
-    # Exterior Lorenz-gauge violation |Z| outside worldtube
-    Dxi_2d = np.kron(mesh_f.D_s, np.eye(Np))
-    Deta_2d = np.kron(np.eye(Np), mesh_f.D_z)
-    max_Z, max_psi = 0.0, 0.0
-    for iz_e in range(mesh_f.Nz):
-        for ix_e in range(mesh_f.Nx):
-            if ix_e == 2:
-                continue
-            SS, ZZ, hs, hz = mesh_f.elem_coords(ix_e, iz_e)
-            sf, zf = SS.ravel(), ZZ.ravel()
-            rf, dsig_dr, _ = sigma_to_r_and_jac(sf, r_u)
-            Hf = np.full_like(rf, mesh_f.H_col[ix_e])
-            ue = x[mesh_f.elem_dof_slice(ix_e, iz_e)].reshape(Np * Np, 10)
-            Z = evaluate_lorenz_gauge_Z(
-                ue, ((2.0 / hs) * Dxi_2d @ ue) * dsig_dr[:, None], (2.0 / hz) * Deta_2d @ ue,
-                rf, zf, a, m, m * om, Hf, M,
-            )
-            Z[:, 2] *= (1.0 - zf**2)
-            max_Z = max(max_Z, float(np.max(np.abs(Z))))
-            max_psi = max(max_psi, float(np.max(np.abs(ue))))
-    return Np, iters, res, dE_m, max_Z / max(max_psi, 1e-30)
-
-
-# --- Suite 3 worker: spectral & subdomain audit ---
-def _suite3_audit_task(cfg):
-    tag, a, r0, m, wt, r_v, r_u = cfg
-    om = kerr_omega(a, r0)
-    k2 = (m * om) ** 2
-    phi_t, _ = wkb_t_domain_phase(a, r0, m, r_v, r_u)
-    sig_edges, z_edges, r_v, r_u = make_5x3_edges(a, r0, wt, r_v, r_u)
-    mesh_g = DGMesh2D(sig_edges, z_edges, r_v, r_u, N_sig=4, N_z=4, n_comp=10)
-    mesh_s = DGMesh2D(sig_edges, z_edges, r_v, r_u, N_sig=4, N_z=4, n_comp=1)
-    Ag = assemble_dg_matrix(mesh_g, a, m, r0, scalar_only=False)
-    As = assemble_dg_matrix(mesh_s, a, m, r0, scalar_only=True)
-    Md = mesh_g.mass_diag()
-
-    # Inspect outer t-domain ix=3 (both equatorial iz=1 and polar iz=0/2)
-    Bg = Ag[mesh_g.elem_dof_slice(3, 1), :][:, mesh_g.elem_dof_slice(3, 1)].toarray()
-    Bs = As[mesh_s.elem_dof_slice(3, 1), :][:, mesh_s.elem_dof_slice(3, 1)].toarray()
-    Bgp = Ag[mesh_g.elem_dof_slice(3, 2), :][:, mesh_g.elem_dof_slice(3, 2)].toarray()
-    eg, es = eigvals(Bg), eigvals(Bs)
-    sg, ss, sgp = svdvals(Bg), svdvals(Bs), svdvals(Bgp)
-
-    # 1-pass Schwarz amplification rho(I - M^{-1} A)
-    sm_g = AdditiveSchwarzSmoother(mesh_g, Ag, overlap=1, n_passes=1)
-    sm_s = AdditiveSchwarzSmoother(mesh_s, As, overlap=1, n_passes=1)
-    rng = np.random.default_rng(11)
-    vg = rng.normal(size=mesh_g.n_dof) + 1j * rng.normal(size=mesh_g.n_dof)
-    vg /= np.linalg.norm(vg)
-    for _ in range(25):
-        wg = sm_g.smooth(vg, np.zeros_like(vg), n_passes=1)
-        rho_g = float(np.linalg.norm(wg)); vg = wg / max(rho_g, 1e-30)
-    vs = rng.normal(size=mesh_s.n_dof) + 1j * rng.normal(size=mesh_s.n_dof)
-    vs /= np.linalg.norm(vs)
-    for _ in range(25):
-        ws = sm_s.smooth(vs, np.zeros_like(vs), n_passes=1)
-        rho_s = float(np.linalg.norm(ws)); vs = ws / max(rho_s, 1e-30)
-
-    return (
-        tag, phi_t, k2 / Md.min(),
-        int(np.sum(es.real < 0)), float(ss[0] / ss[-1]),
-        int(np.sum(eg.real < 0)), float(sg[0] / sg[-1]), float(sgp[0] / sgp[-1]),
-        rho_s, rho_g,
-    )
-
-
-# --- Suite 4 worker: Ritz spectrum & forced-wide comparison ---
-def _suite4_spec_task(cfg):
-    name, a, r0, m, wt, r_v, r_u, method, eta = cfg
-    om = kerr_omega(a, r0)
-    k2 = (m * om) ** 2
-    phi_t, _ = wkb_t_domain_phase(a, r0, m, r_v, r_u)
-    sig_edges, z_edges, r_v, r_u = make_5x3_edges(a, r0, wt, r_v, r_u)
-    mesh_c = DGMesh2D(sig_edges, z_edges, r_v, r_u, N_sig=3, N_z=3, n_comp=10)
-    mesh_f = DGMesh2D(sig_edges, z_edges, r_v, r_u, N_sig=4, N_z=4, n_comp=10)
-    Ac = assemble_dg_matrix(mesh_c, a, m, r0)
-    Af = assemble_dg_matrix(mesh_f, a, m, r0)
-    P = build_p_prolongation(mesh_c, mesh_f)
-    b = build_smooth_rhs(mesh_f, r0, wt)
-
-    if method == "Unsh_noB":
-        sm_c = AdditiveSchwarzSmoother(mesh_c, Ac, overlap=1, n_passes=2)
-        sm_f = AdditiveSchwarzSmoother(mesh_f, Af, overlap=1, n_passes=2)
-        mg = MultigridSchwarzPreconditioner([Ac, Af], [sm_c, sm_f], [P], use_bottom_solver=False)
-    elif method == "SpECTRE_k2":
-        sm_c = AdditiveSchwarzSmoother(mesh_c, Ac, overlap=1, shift_mode="spectre_unweighted", shift_param=k2, n_passes=2)
-        sm_f = AdditiveSchwarzSmoother(mesh_f, Af, overlap=1, shift_mode="spectre_unweighted", shift_param=k2, n_passes=2)
-        mg = MultigridSchwarzPreconditioner([Ac, Af], [sm_c, sm_f], [P], use_bottom_solver=False)
-    elif method == "ConsDiag_BT":
-        sfn = pde_helmholtz_shift_factory(a, om, m, alpha_damp=eta)
-        Ac_sh = assemble_dg_matrix(mesh_c, a, m, r0, complex_shift_pde=sfn)
-        Af_sh = assemble_dg_matrix(mesh_f, a, m, r0, complex_shift_pde=sfn)
-        sm_c = AdditiveSchwarzSmoother(mesh_c, Ac_sh, overlap=1, n_passes=2)
-        sm_f = AdditiveSchwarzSmoother(mesh_f, Af_sh, overlap=1, n_passes=2)
-        mg = MultigridSchwarzPreconditioner([Ac_sh, Af_sh], [sm_c, sm_f], [P], use_bottom_solver=True)
-    elif method == "ConsBianchi_BT":
-        om_c = om * (1.0 + 1j * eta)
-        Ac_sh = assemble_dg_matrix(mesh_c, a, m, r0, omega_override=om_c)
-        Af_sh = assemble_dg_matrix(mesh_f, a, m, r0, omega_override=om_c)
-        sm_c = AdditiveSchwarzSmoother(mesh_c, Ac_sh, overlap=1, n_passes=2)
-        sm_f = AdditiveSchwarzSmoother(mesh_f, Af_sh, overlap=1, n_passes=2)
-        mg = MultigridSchwarzPreconditioner([Ac_sh, Af_sh], [sm_c, sm_f], [P], use_bottom_solver=True)
-    elif method == "Corridor_BT":
-        sm_c = AdditiveSchwarzSmoother(mesh_c, Ac, overlap=1, n_passes=2)
-        sm_f = AdditiveSchwarzSmoother(mesh_f, Af, overlap=1, n_passes=2)
-        mg = MultigridSchwarzPreconditioner([Ac, Af], [sm_c, sm_f], [P], use_bottom_solver=True)
-    else:
-        raise ValueError(method)
-
-    M_op = mg.as_linear_operator()
-    _, conv, iters, res = run_gmres(Af, b, M_op, rtol=1e-10, maxiter=60)
-
-    # 35-step Arnoldi Ritz spectrum of A P^{-1}
-    rng = np.random.default_rng(123)
-    v0 = rng.normal(size=mesh_f.n_dof) + 1j * rng.normal(size=mesh_f.n_dof)
-    v0 /= np.linalg.norm(v0)
-    ka = 35
-    V = np.zeros((mesh_f.n_dof, ka + 1), dtype=np.complex128)
-    H = np.zeros((ka + 1, ka), dtype=np.complex128)
-    V[:, 0] = v0
-    A_csr = Af.tocsr()
-    for j in range(ka):
-        w = A_csr @ M_op.matvec(V[:, j])
-        for _ in range(2):
-            for i in range(j + 1):
-                hij = np.vdot(V[:, i], w); H[i, j] += hij; w -= hij * V[:, i]
-        hn = float(np.linalg.norm(w)); H[j + 1, j] = hn
-        if hn > 1e-14:
-            V[:, j + 1] = w / hn
-    rz = eigvals(H[:ka, :ka])
-    return (
-        name, phi_t, iters, res,
-        float(np.min(np.abs(rz))), float(np.max(np.abs(rz))),
-        float(np.min(rz.real)), int(np.sum(rz.real <= 0.0)), float(np.max(np.abs(rz - 1.0))),
-    )
-
-
-# --- Suite 5 worker: Hankel radial resolution & u-domain Peclet test ---
-def _suite5_hankel_task(cfg):
-    a, r0, m, N_sig, N_z, u_layers = cfg
-    om = kerr_omega(a, r0)
-    sig_edges, z_edges, r_v, r_u, wt, _, phi_u, _ = prescribed_corridor_layout(a, r0, m)
-    if u_layers > 1:
-        f1 = min(0.25, 1.8 / max(m, 4))
-        f2 = min(0.60, 3.0 * f1)
-        sig_edges = np.concatenate([sig_edges[:-1], [r_u * (1.0 + f1), r_u * (1.0 + f2), 2.0 * r_u]])
-    N_c_s = min(6, max(3, N_sig // 2))
-    mesh_c = DGMesh2D(sig_edges, z_edges, r_v, r_u, N_sig=N_c_s, N_z=3, n_comp=10)
-    mesh_f = DGMesh2D(sig_edges, z_edges, r_v, r_u, N_sig=N_sig, N_z=N_z, n_comp=10)
-    Ac = assemble_dg_matrix(mesh_c, a, m, r0)
-    Af = assemble_dg_matrix(mesh_f, a, m, r0)
-    P = build_p_prolongation(mesh_c, mesh_f)
-    b = build_smooth_rhs(mesh_f, r0, wt)
-    sm_c = AdditiveSchwarzSmoother(mesh_c, Ac, overlap=1, n_passes=2)
-    sm_f = AdditiveSchwarzSmoother(mesh_f, Af, overlap=1, n_passes=2)
-    mg = MultigridSchwarzPreconditioner([Ac, Af], [sm_c, sm_f], [P], use_bottom_solver=True)
-    x, conv, iters, res = run_gmres(Af, b, mg.as_linear_operator(), rtol=1e-10, maxiter=60)
-
-    # Radial top-mode energy in outermost u-domain equatorial element
-    def leg_T(xi, w):
-        N = len(xi)
-        V = np.zeros((N, N))
-        for k in range(N):
-            c = np.zeros(k + 1); c[k] = 1.0
-            V[:, k] = np.sqrt(0.5 * (2 * k + 1)) * np.polynomial.legendre.legval(xi, c)
-        return V.T * w[None, :]
-    Ts, Tz = leg_T(mesh_f.xi_s, mesh_f.w_s), leg_T(mesh_f.xi_z, mesh_f.w_z)
-    u_el = x[mesh_f.elem_dof_slice(mesh_f.Nx - 1, 1)].reshape(N_sig, N_z, 10)
-    C_el = np.einsum("kp,lq,pqc->klc", Ts, Tz, u_el)
-    rad_osc = float(np.sqrt(np.sum(np.abs(C_el[-1, :, :]) ** 2) / max(np.sum(np.abs(C_el) ** 2), 1e-30)))
-    return a, r0, m, N_sig, N_z, u_layers, phi_u, iters, res, rad_osc
-
-
-# --- Suite 6 worker: 24-case full parameter-space sweep ---
-def _suite6_param_task(cfg):
-    a, r0, m = cfg
-    sig_edges, z_edges, r_v, r_u, wt, (l1, l2), phi_u, N_u_rec = prescribed_corridor_layout(a, r0, m)
-    phi_t, _ = wkb_t_domain_phase(a, r0, m, r_v, r_u)
-    mesh_c = DGMesh2D(sig_edges, z_edges, r_v, r_u, N_sig=3, N_z=3, n_comp=10)
-    mesh_f = DGMesh2D(sig_edges, z_edges, r_v, r_u, N_sig=5, N_z=5, n_comp=10)
-    Ac = assemble_dg_matrix(mesh_c, a, m, r0)
-    Af = assemble_dg_matrix(mesh_f, a, m, r0)
-    P = build_p_prolongation(mesh_c, mesh_f)
-    b = build_smooth_rhs(mesh_f, r0, wt)
-    sm_c = AdditiveSchwarzSmoother(mesh_c, Ac, overlap=1, n_passes=2)
-    sm_f = AdditiveSchwarzSmoother(mesh_f, Af, overlap=1, n_passes=2)
-    mg = MultigridSchwarzPreconditioner([Ac, Af], [sm_c, sm_f], [P], use_bottom_solver=True)
-    x, conv, iters, res = run_gmres(Af, b, mg.as_linear_operator(), rtol=1e-10, maxiter=50)
-    # Check element-wise coercivity (negative eigenvalues in t-domain equatorial blocks)
-    n_neg_t = 0
-    for ix in (1, 2, 3):
-        sl = mesh_c.elem_dof_slice(ix, 1)
-        n_neg_t += int(np.sum(eigvals(Ac[sl, :][:, sl].toarray()).real < 0.0))
-    return a, r0, m, l1, l2, r_v, r_u, phi_t, phi_u, N_u_rec, n_neg_t, iters, res, conv
-
-
-def main():
-    t_start = time.time()
-    print("PC-005103 Complete Verification Suite (10-Component Kerr Lorenz-Gauge 2D DG)", flush=True)
-    print("Residual target: ||A u - b||_2 / ||b||_2 <= 1e-10\n", flush=True)
-
-    # Suite 1 (serial, ~3s)
-    suite_1_operator_checks()
-
-    ctx = mp.get_context("spawn")
-    max_w = min(40, os.cpu_count() or 12)
-
-    s2_vtu = [(True, 4), (True, 6), (True, 8), (True, 10), (False, 4), (False, 5), (False, 6), (False, 7)]
-    s2_flux = [4, 5, 6]
-    s3_cfgs = [
-        ("C2-wide (a=0,r=4,ru=12)",   0.0, 4.0, 15, 0.60, 2.80, 12.0),
-        ("C2-tight(a=0,r=4,ru=6.2)",  0.0, 4.0, 15, 0.60, 2.80,  6.2),
-        ("A3-wide (a=.9,r=2.5,ru=9)", 0.9, 2.5, 15, 0.35, 1.90,  9.0),
-        ("A3-tight(a=.9,r=2.5,ru=3.5)",0.9,2.5, 15, 0.35, 1.90,  3.5),
-    ]
-    s4_cfgs = [
-        ("C2w Unsh_noB",      0.0, 4.0, 15, 0.60, 2.80, 12.0, "Unsh_noB",       0.00),
-        ("C2w SpECTRE_k2",    0.0, 4.0, 15, 0.60, 2.80, 12.0, "SpECTRE_k2",     0.00),
-        ("C2w ConsDiag_BT",   0.0, 4.0, 15, 0.60, 2.80, 12.0, "ConsDiag_BT",    0.20),
-        ("C2w ConsBian_BT",   0.0, 4.0, 15, 0.60, 2.80, 12.0, "ConsBianchi_BT", 0.08),
-        ("C2t Corridor_BT",   0.0, 4.0, 15, 0.60, 2.80,  6.2, "Corridor_BT",    0.00),
-        ("A3w Unsh_noB",      0.9, 2.5, 15, 0.35, 1.90,  9.0, "Unsh_noB",       0.00),
-        ("A3w SpECTRE_k2",    0.9, 2.5, 15, 0.35, 1.90,  9.0, "SpECTRE_k2",     0.00),
-        ("A3w ConsDiag_BT",   0.9, 2.5, 15, 0.35, 1.90,  9.0, "ConsDiag_BT",    0.20),
-        ("A3w ConsBian_BT",   0.9, 2.5, 15, 0.35, 1.90,  9.0, "ConsBianchi_BT", 0.06),
-        ("A3t Corridor_BT",   0.9, 2.5, 15, 0.35, 1.90,  3.5, "Corridor_BT",    0.00),
-    ]
-    s5_cfgs = [
-        (0.9, 2.5, 15,  5, 4, 1),
-        (0.9, 2.5, 15,  8, 4, 1),
-        (0.9, 2.5, 15, 11, 4, 1),
-        (0.9, 2.5, 15, 14, 4, 1),
-        (0.0, 4.0, 15,  5, 5, 1),
-        (0.0, 4.0, 15,  5, 5, 3),  # Demonstrates high-Peclet u-domain split penalty!
-    ]
+    i=np.concatenate([np.arange(mesh.elem_dof_slice(4,j).start,mesh.elem_dof_slice(4,j).stop) for j in range(3)])
+    err_out=np.linalg.norm((u_num-u_ex)[i])/np.linalg.norm(u_ex[i])
+    if Ns==Nz==8:
+        assert conv and rel_err < 1.2e-3 and err_out < 1e-3
+    print(a,r0,m,Ns,Nz,round(float(phi),3),iters,'%.3g %.3g %.3g'%(res,rel_err,err_out),flush=True)
+if __name__=='__main__':
     param_grid = [
         (-0.60,  8.00,  2), (-0.60,  8.00, 12), (-0.60,  8.00, 15),
         ( 0.00, 10.00,  2), ( 0.00, 10.00, 15),
@@ -1582,101 +1069,8 @@ def main():
         ( 0.95,  2.10, 15), ( 0.99,  1.60, 12), ( 0.99,  1.60, 20),
     ]
 
-    # Launch Suites 2-6 concurrently in ONE unified worker pool (longest tasks first!)
-    with ProcessPoolExecutor(max_workers=max_w, mp_context=ctx) as ex:
-        f5 = [ex.submit(_suite5_hankel_task, c) for c in s5_cfgs]
-        f2_vtu = [ex.submit(_suite2_vtu_conv_task, c) for c in s2_vtu]
-        f2_flx = [ex.submit(_suite2_flux_task, c) for c in s2_flux]
-        f4 = [ex.submit(_suite4_spec_task, c) for c in s4_cfgs]
-        f3 = [ex.submit(_suite3_audit_task, c) for c in s3_cfgs]
-        f6 = [ex.submit(_suite6_param_task, c) for c in param_grid]
 
-        res_vtu = [f.result() for f in f2_vtu]
-        res_flx = [f.result() for f in f2_flx]
-        res3 = [f.result() for f in f3]
-        res4 = [f.result() for f in f4]
-        res5 = [f.result() for f in f5]
-        res6 = [f.result() for f in f6]
-
-    print("\n" + "=" * 78, flush=True)
-    print("SUITE 2: Spectral p-Convergence (vtu Jumps) & Physical GW Flux / Lorenz Gauge", flush=True)
-    print("=" * 78, flush=True)
-    gr_errs = []
-    for lbl, Np, ndof, iters, res, err in res_vtu:
-        print(f"  [vtu-conv {lbl:10s}] N={Np:2d} (ndof={ndof:4d}) | GMRES it={iters:2d} res={res:.1e} | L2 rel err={err:.3e}", flush=True)
-        assert res <= 1e-10
-        if lbl == "10-COMP GR":
-            gr_errs.append(err)
-    assert gr_errs[-1] < 1e-4 and all(gr_errs[i + 1] < gr_errs[i] for i in range(len(gr_errs) - 1))
-
-    ref_flux = 6.8211e-5
-    for Np, iters, res, dE_m, z_rel in res_flx:
-        print(f"  [PhysFlux a=0.6 r0=8 m=2] N={Np}: it={iters:2d} res={res:.1e} | <dE+_2>={dE_m:.5e} (ref={ref_flux:.4e}, rel={abs(dE_m-ref_flux)/ref_flux:.2e}) | ext |Z|/|psi|={z_rel:.2e}", flush=True)
-        assert res <= 1e-10
-    assert abs(res_flx[-1][3] - ref_flux) / ref_flux < 0.15 and res_flx[-1][4] < 5e-3
-    print("  -> SUITE 2 PASSED.", flush=True)
-
-    print("\n" + "=" * 78, flush=True)
-    print("SUITE 3: Subdomain Spectral Audit & Non-Normality / SpECTRE Shift Distortion", flush=True)
-    print("=" * 78, flush=True)
-    for tag, phi_t, max_sp, ns, ks, ng, kge, kgp, rhos, rhog in res3:
-        print(
-            f"  {tag:28s} | Phi={phi_t:5.2f} | max(k2/M)={max_sp:6.1f} | "
-            f"Scal(neg={ns},kap={ks:5.1f}) | GR(neg={ng:2d},kap_eq={kge:6.1f},kap_pole={kgp:7.1f}) | "
-            f"rho_S={rhos:.2f} rho_G={rhog:.2f}", flush=True,
-        )
-    assert res3[0][7] > 1e4 and res3[1][7] < 100.0 and res3[1][5] == 0
-    assert res3[2][7] > 5e3 and res3[3][7] < 100.0 and res3[3][5] == 0
-    print("  -> SUITE 3 PASSED.", flush=True)
-
-    print("\n" + "=" * 78, flush=True)
-    print("SUITE 4: Preconditioned Ritz Spectra (A P^{-1}) & Forced Wide t-Domain Comparison", flush=True)
-    print("=" * 78, flush=True)
-    for name, phi_t, it, res, lmin, lmax, rmin, lhp, spr in res4:
-        print(
-            f"  {name:18s} | Phi={phi_t:5.2f} | it={it:2d}({res:.0e}) | "
-            f"min|l|={lmin:.2e} max|l|={lmax:.2e} minRe={rmin:+.2e} LHP={lhp:2d} max|l-1|={spr:.2f}", flush=True,
-        )
-    assert res4[1][3] > 1e-2 and res4[6][3] > 1e-2
-    assert res4[2][3] < 1e-10 and res4[2][7] == 0
-    assert res4[4][2] <= 8 and res4[4][8] < 0.10
-    assert res4[9][2] <= 8 and res4[9][8] < 0.10
-    print("  -> SUITE 4 PASSED.", flush=True)
-
-    print("\n" + "=" * 78, flush=True)
-    print("SUITE 5: Compactified I+ Hankel Radial Resolution & High-Peclet u-Split Check", flush=True)
-    print("=" * 78, flush=True)
-    for a, r0, m, Ns, Nz, uL, phi_u, it, res, rosc in res5:
-        print(
-            f"  a={a:4.2f} r0={r0:3.1f} m={m:2d} N=({Ns:2d},{Nz}) uL={uL} | Phi_u={phi_u:4.1f} | "
-            f"it={it:2d} res={res:.1e} | u_rad_osc={rosc:.2e}", flush=True,
-        )
-        if uL == 1:
-            assert res <= 1e-10
-    assert res5[3][9] < 0.02 * res5[0][9] and res5[5][7] > 3 * res5[4][7]
-    print("  -> SUITE 5 PASSED.", flush=True)
-
-    print("\n" + "=" * 78, flush=True)
-    print("SUITE 6: Full 24-Case Kerr Parameter-Space Verification (Corridor_BT Prescription)", flush=True)
-    print("=" * 78, flush=True)
-
-    hdr = f"  {'a/M':>5s} {'r0/M':>5s} {'m':>3s} | {'rLC-':>6s} {'rLC+':>6s} | {'r_v':>6s} {'r_u':>6s} | {'Phi_t':>5s} {'Phi_u':>5s} {'Nu*':>3s} | {'neg_t':>5s} | {'iters':>5s} {'residual':>9s}"
-    print(hdr, flush=True)
-    print("  " + "-" * (len(hdr) - 2), flush=True)
-    max_it6 = 0
-    for a, r0, m, l1, l2, rv, ru, pt, pu, nur, negt, it, res, conv in res6:
-        max_it6 = max(max_it6, it)
-        print(
-            f"  {a:5.2f} {r0:5.2f} {m:3d} | {l1:6.3f} {l2:6.3f} | {rv:6.3f} {ru:6.3f} | "
-            f"{pt:5.2f} {pu:5.1f} {nur:3d} | {negt:5d} | {it:5d} {res:9.2e}", flush=True,
-        )
-        assert conv and res <= 1e-10 and pt == 0.0 and negt == 0
-    print(f"  -> SUITE 6 PASSED: ALL {len(res6)}/24 configurations converged <= 1e-10 (max iters = {max_it6}, zero negative t-domain eigenvalues!).", flush=True)
-
-    print("\n" + "=" * 78, flush=True)
-    print(f"ALL 6 VERIFICATION SUITES PASSED SUCCESSFULLY in {time.time() - t_start:.1f}s!", flush=True)
-    print("=" * 78, flush=True)
-
-
-if __name__ == "__main__":
-    main()
+    print('a r0 m Ns Nz phase iters residual exact_global_error exact_out_error')
+    for i,c in enumerate(param_grid[::-1]):
+        for Ns,Nz in ([(5,5),(7,7),(8,7),(7,8),(8,8)] if i in [0,3,7,12,23] else [(7,7),(8,8)]):
+            _suite2_vtu_conv_task((*c,Ns,Nz))

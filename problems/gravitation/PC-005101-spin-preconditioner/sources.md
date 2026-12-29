@@ -1,5 +1,5 @@
-# Inputs and related work
+# Sources for PC-5101
 
-* [Physics Commons motivating work](https://arxiv.org/abs/2608.12211) and [problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-5101) for the shifted spin eigenproblem.
-* [Revisiting apparent-horizon finding with multigrid](https://iopscience.iop.org/article/10.1088/1361-6382/ad9796) for the equal-mass critical separation benchmark. The actual surfaces used here are recomputed from the area functional.
-* The weighted inverse, software and timing comparison are supplied here. The underlying Brill–Lindquist geometry and the approximate-Killing prescription are established inputs.
+[Physics Commons motivating work](https://arxiv.org/abs/2608.12211) · [problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-5101) · [Revisiting apparent-horizon finding with multigrid](https://iopscience.iop.org/article/10.1088/1361-6382/ad9796)
+
+[Original source notes](https://github.com/QingyunQian/OpenProblemHunter/blob/ea35535a39dd00e3ceff528a6c5a352e86ab8826/problems/gravitation/PC-005101-spin-preconditioner/sources.md). The initial interpretation is superseded where indicated in the revision.

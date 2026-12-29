@@ -7,7 +7,7 @@ m=.06
 seed=.005
 nu=.065
 dif=.04
-def run(n,eps,step,end=520):
+def run(n,eps,step,end=520,mode="perturbed"):
     z=np.arange(n)*2*pi/n
     a=np.fft.fftfreq(n,1/n).round()
     def mean(x):return np.mean(x,axis=-1)
@@ -42,10 +42,22 @@ def run(n,eps,step,end=520):
         return np.array([mean(x[1].real)+mean(abs(b)**2)/2,
             mean(x[3].real)-.5*np.sum(f[a!=0]/a[a!=0])/K])
     T=1+eps*np.cos(4*z)
-    x=np.stack((seed*np.exp(-1j*z),T**4,0*T,T**3*m)).astype(complex)
+    E0=1+3*eps**2+3*eps**4/8
+    Q0=m*(1+1.5*eps**2)
+    if mode=='totals':T=np.full_like(z,E0**.25)
+    u0=Q0/E0**.75 if mode=='totals' else m
+    x=np.stack((seed*np.exp(-1j*z),T**4,0*T,T**3*u0)).astype(complex)
     c=invariants(x)
     rate=mean(rhs(x)[0]/x[0]).real
-    assert abs(rate-(m-K/(1-eps**2)**.5)/sig)<2.e-11
+    assert abs(rate-(u0-K*np.mean(1/T))/sig)<2.e-11
+    assert max(abs(c-[E0+seed**2/2,Q0+seed**2/(2*K)]))<1.e-11
+    samples={}
+    def record(t):
+        b,T,v,u=primitive(x)
+        amp=np.fft.fft(b)[-1]/n
+        d=np.fft.fft(rhs(x)[0])[-1]/n
+        samples[t]=np.array([abs(amp),(d/amp).real,np.std(T)])
+    record(0)
     high=0
     for i in range(round(end/step)):
         h=step
@@ -53,6 +65,7 @@ def run(n,eps,step,end=520):
         k2=rhs(x+h*k1/2)
         k3=rhs(x+h*k2/2)
         x=clean(x+h*(k1+2*k2+2*k3+rhs(x+h*k3))/6)
+        if (i+1)%round(1/step)==0 and round((i+1)*step) in [1,5,10,20,50,100,150,200,300,520]:record(round((i+1)*step))
         if i%40==0:
             high=max(high,abs(primitive(x)[2]).max())
     b,T,v,u=primitive(x)
@@ -63,4 +76,15 @@ def run(n,eps,step,end=520):
     print(n,eps,step,'rate, peak v, T std, u, rms B, predicted B, inv err',
           rate,high,np.std(T),mean(u),np.sqrt(mean(abs(b)**2)),np.sqrt(y),err,flush=True)
     assert err<2e-6 and abs(mean(abs(b)**2)-y)<2e-7 and np.std(T)<5e-5
-for par in [(36,0,.0575),(36,.02,.0575),(36,.05,.0575),(60,.05,.02875)]:run(*par)
+
+    return samples,c
+for n,step in [(36,.05),(60,.025)]:
+    ref,_=run(n,0,step)
+    for eps in [.02,.05]:
+        obs,c=run(n,eps,step)
+        same,d=run(n,eps,step,mode='totals')
+        assert max(abs(c-d))<1e-12
+        for t in obs:
+            p,r,T=obs[t]
+            print('curve',n,eps,t,p,r,T,p/ref[t][0]-1,p/same[t][0]-1,r-ref[t][1],r-same[t][1],flush=True)
+        assert abs(obs[520][0]-same[520][0])<1e-7
