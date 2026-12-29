@@ -1,0 +1,8 @@
+div B, flux tangency, guide projection and all curl residuals verified
+reversing component identity verified
+leading inner profile equation verified
+S/G, qa, b, pitch period in a, planar estimate in a, ratio 0.025 0.01759076374555473 0.34649624350396624 357.18661213714364 160.0 2.2324163258571477
+S/G, qa, b, pitch period in a, planar estimate in a, ratio 0.05 0.03518985637415961 0.3462642003053759 178.55103585456558 80.0 2.2318879481820697
+S/G, qa, b, pitch period in a, planar estimate in a, ratio 0.1 0.07044638472838159 0.34533598539255056 89.19102564887483 40.0 2.2297756412218708
+S/G, qa, b, pitch period in a, planar estimate in a, ratio 0.2 0.14142744852651795 0.341622511104147 44.42691551492902 20.0 2.221345775746451
+all zero-thickness normalization checks passed

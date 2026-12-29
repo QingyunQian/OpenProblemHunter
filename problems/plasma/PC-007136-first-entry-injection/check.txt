@@ -1,0 +1,9 @@
+test first crossings {'e': [Mark(weight=0.4, lag=0.5, dx=1.0, energy=0.2), Mark(weight=0.2, lag=0.5, dx=0.5, energy=0.2)], 'i': [Mark(weight=0.4, lag=2.8333333333333335, dx=3.8333333333333335, energy=0.5)]}
+test asymmetric species numbers and energies {'e': (60.0, 12.0), 'i': (40.0, 20.0)}
+mesh 1.0 1.0 occupied entries 3 integrated number,energy 100 32
+mesh 0.5 0.25 occupied entries 3 integrated number,energy 100 32
+mesh 0.125 0.125 occupied entries 3 integrated number,energy 100 32
+kink length 18.84955592153876 row {'e': [Mark(weight=0.2, lag=0.0, dx=0.0, energy=0.2)], 'i': [Mark(weight=0.2, lag=0.0, dx=0.0, energy=0.5)]}
+PIC shoulder example, available, admitted fraction, totals 50.0 1.0 {'e': (20.0, 4.0), 'i': (20.0, 10.0)}
+PIC shoulder example, available, admitted fraction, totals 7.0 0.5 {'e': (10.0, 2.0), 'i': (10.0, 5.0)}
+face and time subdivision totals {'e': (20.0, 4.0), 'i': (20.0, 10.0)}
