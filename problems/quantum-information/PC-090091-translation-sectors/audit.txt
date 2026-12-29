@@ -1,0 +1,3 @@
+fourfold projection rank 0
+weight 48 syndrome 0 rank 539 periods [0] odd fibers 48
+weight 60 syndrome 0 rank 539 periods [0, 180, 360] odd fibers 60

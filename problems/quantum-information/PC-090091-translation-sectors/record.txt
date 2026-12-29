@@ -1,0 +1,112 @@
+source sha256 {'p40.cc': 'a72b8630e186a80f703fa5faccaf612a2c0dc05878f9d2abaa20f8a3effadac9', 'r40.cc': 'f734942c5bd81c1cdcf01f77c798c2c7d1319aadf4df236d7b8e26cfa651a174'}
+Shift (0, 15) order 2 m 270 k 4 transfer 2 projection 2
+V-only 90 6 44
+V-only 90 6 44
+V-only 90 6 44
+input 15 distance order complete 270
+Shift (9, 0) order 2 m 270 k 4 transfer 2 projection 2
+V-only 90 6 44
+V-only 90 6 44
+V-only 90 6 44
+input 270 distance order complete 270
+Shift (9, 15) order 2 m 270 k 4 transfer 2 projection 2
+V-only 90 6 44
+V-only 90 6 44
+V-only 90 6 44
+input 285 distance order complete 270
+labels 0 0 0 0
+labels 1 0 11 9
+labels 2 0 6 13
+labels 3 0 13 4
+labels 4 14 6 0
+labels 5 14 13 9
+labels 6 14 0 13
+labels 7 14 11 4
+labels 8 7 13 13
+labels 9 7 6 4
+labels 10 7 11 0
+labels 11 7 0 9
+labels 12 9 11 13
+labels 13 9 0 4
+labels 14 9 13 0
+labels 15 9 6 9
+67644135 visits, 9399 closures
+streams sha256 9366a3da4f48b424147538f4e41fe1c5e1aec5dc82a17ffdbc3f4a08d3f2b6ae
+sizes Counter({(18, False): 7202, (16, False): 1476, (14, False): 389, (18, True): 227, (12, False): 53, (10, False): 30, (16, True): 19, (6, False): 3})
+unclean Counter({(16, 15): 285, (14, 15): 34, (12, 15): 7}) translation representatives 37
+logical supports [(16, 270), (18, 2970)]
+pair counts Counter({(12, 18, 20): 15, (14, 16, 20): 11, (12, 16, 22): 10, (16, 16, 18): 8, (12, 16, 20): 5, (16, 16, 16): 4, (12, 18, 18): 2, (14, 18, 18): 2})
+feasible ordered pairs 0
+906096 visits, 475 closures
+streams sha256 1af1e5c2bd017bc684ff7e2a3abb15162163782975f3cea5630b987b080972c7
+Counter({(14, 3, 14): 355, (14, 4, 16): 34, (12, 2, 12): 34, (10, 2, 10): 30, (12, 3, 12): 12, (12, 3, 14): 7, (6, 1, 6): 3})
+prime generators [6, 10, 15, 180, 190, 200, 270, 285]
+start 10 0
+Shift (0, 10) order 3 m 180 k 0 transfer 0 projection 0
+start 190 0
+Shift (6, 10) order 3 m 180 k 0 transfer 0 projection 0
+start 200 0
+Shift (6, 20) order 3 m 180 k 0 transfer 0 projection 0
+start 180 18
+Shift (6, 0) order 3 m 180 k 4 transfer 4 projection 4
+V-only 60 4 30
+V-only 60 4 30
+V-only 60 4 30
+input 180 distance order complete 180
+transfer image 180 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+replay 180 18 ['checked 33526 splits 9054 symmetry 799 empty 212 packing 14579 zero_syndrome 3 logicals 0', 'frontier 8217 dual 368 weighted 8511']
+quotient logical visits 0 nontrivial transfers 0
+digest 180 18 042ef2d2abb23481e3fcde648943175752655705d869c0f3d49cc9558b0425a2
+start 180 20
+Shift (6, 0) order 3 m 180 k 4 transfer 4 projection 4
+V-only 60 4 30
+V-only 60 4 30
+V-only 60 4 30
+input 180 distance order complete 180
+transfer image 180 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+replay 180 20 ['checked 159131 splits 42474 symmetry 3969 empty 1129 packing 68627 zero_syndrome 5 logicals 1', 'frontier 25289 dual 1658 weighted 41269']
+quotient logical visits 1 nontrivial transfers 1
+example quotient LOGICAL 0 287 157 113 184 288 122 62 159 115 55 78 18 101 136 76 173 97 120 37
+witness 180 60 0 18 37 55 62 76 78 97 101 113 115 120 122 136 157 159 173 180 198 217 235 242 256 258 277 281 293 295 300 302 316 337 339 353 360 378 397 415 422 436 438 457 461 473 475 480 482 496 517 519 533 544 647 648 724 827 828 904 1007 1008
+digest 180 20 2026f9765ea7e5e3c05f06b39d0968a8bd0ad61f9228af7f37cac1108631e248
+start 6 12
+Shift (0, 6) order 5 m 108 k 4 transfer 4 projection 4
+V-only 36 4 18
+V-only 36 4 18
+V-only 36 4 18
+input 6 distance order complete 108
+transfer image 6 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+replay 6 12 ['checked 722 splits 193 symmetry 23 empty 3 packing 363 zero_syndrome 0 logicals 0', 'frontier 13 dual 0 weighted 140']
+quotient logical visits 0 nontrivial transfers 0
+digest 6 12 661869c7b57252c4d2ebddfaafbdc5abbdb8269772500c8b321255f92ae2e229
+start 270 28
+Shift (9, 0) order 2 m 270 k 4 transfer 2 projection 2
+V-only 90 6 44
+V-only 90 6 44
+V-only 90 6 44
+input 270 distance order complete 270
+transfer image 270 [0, 6, 11, 13]
+replay 270 28 ['checked 18263378 splits 4599624 symmetry 426340 empty 80838 packing 5849625 zero_syndrome 1 logicals 0', 'frontier 41641 dual 128255 weighted 7178695']
+quotient logical visits 0 nontrivial transfers 0
+digest 270 28 0573efb0444a66560e9f37aac7c0a2c5b6f20d30bb4e55384a3b59eb7a98b024
+start 285 28
+Shift (9, 15) order 2 m 270 k 4 transfer 2 projection 2
+V-only 90 6 44
+V-only 90 6 44
+V-only 90 6 44
+input 285 distance order complete 270
+transfer image 285 [0, 4, 10, 14]
+replay 285 28 ['checked 19216060 splits 4871407 symmetry 466704 empty 77925 packing 6146437 zero_syndrome 1 logicals 0', 'frontier 41506 dual 144755 weighted 7508831']
+quotient logical visits 0 nontrivial transfers 0
+digest 285 28 c22f1be6b6486306333d517d1ba68bb39041d00622179ce84ce4166accaabdbe
+start 15 28
+Shift (0, 15) order 2 m 270 k 4 transfer 2 projection 2
+V-only 90 6 44
+V-only 90 6 44
+V-only 90 6 44
+input 15 distance order complete 270
+transfer image 15 [0, 1, 2, 3]
+replay 15 28 ['checked 74053718 splits 20571132 symmetry 1851078 empty 1166555 packing 24163294 zero_syndrome 47 logicals 0', 'frontier 35807 dual 914252 weighted 25387360']
+quotient logical visits 0 nontrivial transfers 0
+digest 15 28 8f52b4ff8042b6d15afe4f1c43e025936162f4f12e3376811e7422be2a843135
+PASS translation-periodic distance = 60
