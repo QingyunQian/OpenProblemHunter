@@ -1,0 +1,6 @@
+Tue Dec 29 23:17:00 UTC 2026
+Harmonic kernels, second moment, exponents and tilt margins: exact
+Finite exit law on 28 occupied sites: drift and second moment exact
+P mean and variance (rounded): 0.09990530997475103 0.0006034289184389118
+Tue Dec 29 23:17:12 UTC 2026
+
