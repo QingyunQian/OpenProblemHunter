@@ -1,15 +1,13 @@
-# PC-4666 · Unitary frame transport in a regulated scalar–tensor model
+# PC-4666 · Partial result: Unitary frame transport and order-$\hbar^2$ measure ambiguity in a regulated scalar–tensor model
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Physics Commons question](https://openrsi.foundation/openrsi-physics/commons/p/PC-004666/) · **Full solution**
+[Physics Commons question](https://openrsi.foundation/openrsi-physics/commons/p/PC-004666/) · **Partial result** · [Proof](proof.md) · [Verification](verify.py) · [Output](check.txt) · [Research record](log.md)
 
-For a nonminimally coupled scalar with material clock and rods we construct both kernels of a reduced, spatially inhomogeneous quantum theory at finite cutoffs. Their exact intertwiner gives identical calibrated probabilities and dimensionless power at every $\hbar$. Transporting the ordering produces a nonzero $\hbar^2$ correction even for the scalar momentum square. Equivalence cannot uniquely fix the metric variable used to write the measure.
+For a 4D inhomogeneous scalar–tensor model with material clock and rods at finite cutoffs in a fixed clock patch, we construct both reduced Hamiltonian kernels and prove via an exact half-density unitary intertwiner that transported states, regulators, orderings, renormalization conditions, and calibrated rod detectors yield identical probabilities and dimensionless power spectra at every $\hbar$ (including two loops and beyond).
 
-The result concerns a common clock patch, regulator and transported quantum inputs. It neither equates independently chosen quantizations nor proves a continuum limit. The power example is a relational finite-time detector.
+This is explicitly presented as a **partial result**, withdrawing any claim to answer the second question of PC-4666 (which physical requirement fixes the metric defining the functional measure). Section 4 and Section 5 of [proof.md](proof.md) distinguish unitary re-representation of one fixed quantization (which preserves observables trivially across all $b^{(\sigma)} = F^\sigma b$) from applying the **same** flat-measure Weyl ordering and lattice-regulator rule independently in each $b^{(\sigma)}$, which produces physically distinct quantum theories differing by explicit field-dependent $O(\hbar^2)$ terms (exact operator shift $\frac{3}{8}(\sigma_0-\sigma)^2 \hbar^2 e^{-\phi/2}$ for $F^{-1}P_\phi^2$ at $a=1/4$) and $O(\delta^2)$ lattice-difference terms. Selecting $\sigma$ among these inequivalent quantizations requires physical input beyond classical frame covariance and unitary transport and remains open here.
 
-Run `python3 verify.py` for exact algebra checks. The operator argument supplies the all-orders comparison.
-
-[Proof](proof.md) · [Research record](log.md)
+Run `python3 -B verify.py` with Python 3 and SymPy for exact algebraic and differential-operator checks. The bounded-operator intertwining supplies the all-orders comparison at fixed cutoffs; no continuum limit is proved.
 
 Text and data CC BY 4.0. Code, where present, Apache-2.0.

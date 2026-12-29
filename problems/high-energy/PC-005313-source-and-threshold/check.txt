@@ -1,3 +1,4 @@
 Paired-mode and 25 signed-index determinant checks passed.
 Weak invariant J = sqrt(3)/18 with left mass squares unchanged.
-Normalized sector ratio recovers the unit phase.
+Normalized sector ratio recovers the unit phase and d_phi d_j log G|_{0,0} = -Var_0(Q).
+UV phase-locked locus (phi = 0) reduces identically to the fixed-zero functional G_0(j).

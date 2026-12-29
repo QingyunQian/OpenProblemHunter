@@ -14,7 +14,24 @@ assert s.simplify(A+B-((M*M-m*m)**2/u-M*M))==0
 # Match the two time orders to the covariant propagator on energy shell.
 r,w=s.symbols('r w')
 assert s.cancel((1/(w-r)-1/(w+r))/(2*r)-1/(w*w-r*r))==0
-print("both branch points and both time orders verified")
+# Symbolic check of the Dirac propagator time-ordered decomposition in metric (+---).
+r0,r1,r2,r3,er=s.symbols('r0 r1 r2 r3 er')
+I2=s.eye(2)
+Z2=s.zeros(2)
+sx=s.Matrix([[0,1],[1,0]])
+sy=s.Matrix([[0,-s.I],[s.I,0]])
+sz=s.Matrix([[1,0],[0,-1]])
+g0=s.BlockMatrix([[I2,Z2],[Z2,-I2]]).as_explicit()
+g1=s.BlockMatrix([[Z2,sx],[-sx,Z2]]).as_explicit()
+g2=s.BlockMatrix([[Z2,sy],[-sy,Z2]]).as_explicit()
+g3=s.BlockMatrix([[Z2,sz],[-sz,Z2]]).as_explicit()
+rvec_dot_g=r1*g1+r2*g2+r3*g3
+P_plus=er*g0-rvec_dot_g+M*s.eye(4)
+P_minus=er*g0+rvec_dot_g-M*s.eye(4)
+lhs=(P_plus/(r0-er)+P_minus/(r0+er))/(2*er)
+rhs=(r0*g0-rvec_dot_g+M*s.eye(4))/(r0**2-er**2)
+assert s.simplify(lhs-rhs)==s.zeros(4)
+print("both branch points and both time orders (scalar and Dirac) verified")
 
 # Keep pion momenta 0,+/-1 and enough baryon modes for all exchange entries.
 M,m,E,g=4.,1.,6.5,3.
@@ -77,3 +94,43 @@ D=1/(z-E3)
 T=np.linalg.solve(np.eye(n)-eff(z)*D,eff(z))
 assert np.max(abs(G[:n,:n]-np.diag(D)-D[:,None]*T*D))<1e-12
 print("determinant, below-threshold roots, complex resolvent and transition equation passed")
+
+# Toy finite-parameter check with nonzero U_33, U_34, and U_44 on the same 6+55 section.
+# This tests the algebraic inverse relation det(1 - U_L G_{0,L}) = 0 -> parameter fit -> T = U + U G0 T
+# on the collinear scalar toy model (it is not a physical 3D spin-1/2 Npipi fit).
+Lam=4.0
+q2_3=np.array([3.0*(a*a+b*b+(a+b)**2) for a,b in R])
+u_reg=np.exp(-q2_3/(Lam*Lam))
+# Spectator-assisted 3->3 background term (diagonal + mild rank-1 pair coupling) + 3-body contact c3 * u u^T.
+c2_bg,c3_true,delta4=0.05,0.15,0.02
+U33_bg=c2_bg*np.diag(u_reg**2)
+U33_full=U33_bg+c3_true*np.outer(u_reg,u_reg)
+U44_full=delta4*np.eye(len(E4))
+D_full=np.concatenate([E3,E4])
+U_full=np.block([[U33_full,W],[W.T,U44_full]])
+H_full=np.diag(D_full)+U_full
+# 1. Verify det(E - D - U_L) == det(E - D) * det(1 - U_L G_{0,L}(E)) away from free poles.
+G0_E=np.diag(1.0/(E-D_full))
+sg_f,ld_f=logdet(E*np.eye(len(H_full))-H_full)
+sg_1,ld_1=logdet(np.eye(len(H_full))-U_full @ G0_E)
+assert sg_f==sg_1*prod(np.sign(E-D_full))
+assert abs(ld_f-ld_1-np.log(abs(E-D_full)).sum())<1e-11
+# 2. Recover c3_true from a below-threshold finite-volume level E_star via Schur complement / det(1 - U_L G_{0,L}) = 0.
+evals_full=np.linalg.eigvalsh(H_full)
+E_star=evals_full[0]
+assert E_star<min(E4+delta4)-1e-3
+M_bg=np.diag(E_star-E3)-U33_bg-(W/(E_star-E4-delta4)) @ W.T
+c3_fit=float(1.0/(u_reg @ np.linalg.solve(M_bg,u_reg)))
+assert abs(c3_fit-c3_true)<1e-11
+U33_fit=U33_bg+c3_fit*np.outer(u_reg,u_reg)
+U_fit=np.block([[U33_fit,W],[W.T,U44_full]])
+G0_star=np.diag(1.0/(E_star-D_full))
+assert min(abs(np.linalg.eigvals(np.eye(len(H_full))-U_fit @ G0_star)))<1e-11
+# 3. Verify coupled T = U + U G0 T and compressed resolvent with fitted U_fit.
+G0_z=np.diag(1.0/(z-D_full))
+T_full=np.linalg.solve(np.eye(len(H_full))-U_fit @ G0_z,U_fit)
+G_full=np.linalg.inv(z*np.eye(len(H_full))-np.diag(D_full)-U_fit)
+assert np.max(abs(G_full-(G0_z+G0_z @ T_full @ G0_z)))<1e-12
+U_eff_z=U33_fit+(W/(z-E4-delta4)) @ W.T
+assert np.max(abs(G_full[:n,:n]-np.linalg.inv(np.diag(z-E3)-U_eff_z)))<1e-12
+print(f"toy finite-parameter fit c3={c3_fit:.12f} (true {c3_true:.2f}), det(1-U_L G0_L) and coupled T=U+U G0 T passed")

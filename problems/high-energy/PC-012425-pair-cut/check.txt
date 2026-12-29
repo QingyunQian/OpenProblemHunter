@@ -1,4 +1,5 @@
-both branch points and both time orders verified
+both branch points and both time orders (scalar and Dirac) verified
 3- and 4-body dimensions 6 55, spectator s2 17.25
 crossed matrix element -0.0005260333729
 determinant, below-threshold roots, complex resolvent and transition equation passed
+toy finite-parameter fit c3=0.150000000000 (true 0.15), det(1-U_L G0_L) and coupled T=U+U G0 T passed

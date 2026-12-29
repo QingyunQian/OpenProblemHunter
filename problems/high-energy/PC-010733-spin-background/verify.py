@@ -1,4 +1,4 @@
-"""Tree checks of the double-copy prescription. All arithmetic is exact."""
+"""Exact symbolic checks of the gauge-notation reformulation of pure-gravity interactions and the Einstein-space propagator."""
 from itertools import product, permutations
 from sympy import Matrix, Rational as r, eye, zeros, trace, symbols, exp, diff, simplify
 
@@ -85,3 +85,17 @@ for i,j in product(J4,repeat=2):
     assert ym(h)+h==grav(h)
     assert grav(P(h))==P(grav(h))
 print("coset curvature shift and trace map on a non-space-form Einstein product passed")
+
+# Symbolic check of the gravity-supplied volume factor rho(Q) = det(Q Qbar^{-1})^{2/(d-2)}
+# for Q = det(1+H)^{1/4} (1+H)^{-1/2} Qbar in d = 3, 4, 5 (eigenbasis of 1+H).
+for d in (3, 4, 5):
+    eig = symbols(f"a1:{d+1}", positive=True)
+    det_1pH = 1
+    for a in eig:
+        det_1pH *= a
+    det_QQinv = 1
+    for a in eig:
+        det_QQinv *= det_1pH**r(1, 4) * a**r(-1, 2)
+    rho_Q = simplify(det_QQinv**r(2, d - 2))
+    assert simplify(rho_Q - det_1pH**r(1, 2)) == 0
+print("determinant volume identity rho(Q) = sqrt(det(1+H)) verified for d = 3, 4, 5")
