@@ -1,0 +1,39 @@
+Raw annual files in chronological order, combined SHA-256 dff9c3b2fb6e2796c4c11c18d612cd4e6e46e1d69f76076059505d93b63f16e9
+N, missing, longest gap (h), f0 (Hz) 245448 378 28 4.2434269e-07
+GSE leading vector [-1.5  1.9  1.8]
+Block years 2, interpolation True, blocks 14
+w=0.20, log ratios sub, gap 1, gaps 1-9, unmasked 1-10: -2.957 [-3.073,-2.841] -1.480 [-1.603,-1.357] -0.459 [-0.522,-0.396] -0.190 [-0.251,-0.130]
+w=0.30, log ratios sub, gap 1, gaps 1-9, unmasked 1-10: -2.957 [-3.073,-2.841] -1.584 [-1.722,-1.447] -0.485 [-0.557,-0.413] -0.190 [-0.251,-0.130]
+Band, mean fP in nT^2, paired log-ratio interval
+0.22-0.60 0.3830 -2.957 [-3.073,-2.841]
+1.30-1.70 1.4956 -1.584 [-1.722,-1.447]
+2.30-2.70 2.4118 -1.104 [-1.237,-0.972]
+3.30-3.70 3.0195 -0.848 [-0.968,-0.727]
+4.30-4.70 4.4459 -0.501 [-0.624,-0.378]
+5.30-5.70 4.9521 -0.430 [-0.614,-0.246]
+6.30-6.70 5.3336 -0.302 [-0.413,-0.190]
+7.30-7.70 5.2610 -0.312 [-0.466,-0.159]
+8.30-8.70 6.3437 -0.131 [-0.207,-0.055]
+9.30-9.70 6.3885 -0.127 [-0.252,-0.001]
+10.00-20.00 7.0091 0.000 [0.000,0.000]
+0.70-1.30 10.0533 0.209 [-0.058,0.476]
+1.00-10.00 5.8101 -0.190 [-0.251,-0.130]
+1.90-2.10 15.2184 0.607 [0.177,1.037]
+Gap 1 over 10-20, first/second half geometric ratios 0.2224 0.1891
+Blocks below reference, sub and gap 1 14 14
+Ratio of pooled sub and gap 1 to reference 0.0546 0.2134
+log gap 1/sub, gap 1/fundamental 1.373 [1.263,1.483] -1.793 [-2.090,-1.497]
+w=0.40, log ratios sub, gap 1, gaps 1-9, unmasked 1-10: -2.957 [-3.073,-2.841] -1.611 [-1.747,-1.475] -0.506 [-0.576,-0.436] -0.190 [-0.251,-0.130]
+Block years 4, interpolation True, blocks 7
+w=0.20, log ratios sub, gap 1, gaps 1-9, unmasked 1-10: -2.982 [-3.090,-2.873] -1.503 [-1.616,-1.389] -0.464 [-0.534,-0.394] -0.193 [-0.253,-0.133]
+w=0.30, log ratios sub, gap 1, gaps 1-9, unmasked 1-10: -2.982 [-3.090,-2.873] -1.563 [-1.697,-1.430] -0.483 [-0.576,-0.391] -0.193 [-0.253,-0.133]
+w=0.40, log ratios sub, gap 1, gaps 1-9, unmasked 1-10: -2.982 [-3.090,-2.873] -1.610 [-1.757,-1.464] -0.501 [-0.600,-0.402] -0.193 [-0.253,-0.133]
+Block years 2, interpolation False, blocks 14
+w=0.30, log ratios sub, gap 1, gaps 1-9, unmasked 1-10: -2.955 [-3.070,-2.840] -1.586 [-1.724,-1.449] -0.485 [-0.557,-0.412] -0.190 [-0.251,-0.129]
+Pooled center-only high reference 7.0158
+Ratio to this reference 0.0546, paired log -2.959 [-3.083,-2.835]
+Ratio to this reference 0.2132, paired log -1.586 [-1.728,-1.443]
+Ratio to this reference 0.7059, paired log -0.431 [-0.623,-0.240]
+High reference halves, log contrast -0.037 [-0.085,0.011]
+1/f spectral-window response for 17520 hours 1.02480 1.00326 1.00039
+1/f spectral-window response for 17544 hours 1.02480 1.00326 1.00039

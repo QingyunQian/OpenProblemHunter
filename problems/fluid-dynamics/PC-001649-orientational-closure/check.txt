@@ -1,0 +1,11 @@
+Low and high slopes in matched shell conventions
+bulk 3D -0.00000 -2.99994
+thin optical plane, 2D ring -0.00066 -2.99995
+selected vertical mode, 2D ring -1.00000 -3.99994
+planar direct polar, 2D ring 1.00000 -1.99994
+screened mixed, 2D ring 1.00000 -3.99985
+power 1.0 missing from polar and nematic 0.99 0.01
+power 1.0 missing from polar and nematic 0.01 0.99
+power 1.0 missing from polar and nematic 0.5 0.5
+extra one-step predictive power from hidden polarization 0.36
+All checks passed.
