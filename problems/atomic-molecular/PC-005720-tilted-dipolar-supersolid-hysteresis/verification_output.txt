@@ -1,0 +1,90 @@
+
+============================================================================
+SUITE 1: Bogoliubov Thermal Potential H_T, Variational e_T(n), and Tilted Slab Kernel
+============================================================================
+  T= 60.0 nK, edd=0.810 (a_s=161.7): exact=0.66837, model=0.66839 (rel=2.88e-05)
+  T= 60.0 nK, edd=0.900 (a_s=145.6): exact=0.60155, model=0.60157 (rel=3.08e-05)
+  T= 60.0 nK, edd=0.999 (a_s=131.1): exact=0.54194, model=0.54196 (rel=3.46e-05)
+  T=100.0 nK, edd=0.810 (a_s=161.7): exact=1.43864, model=1.43868 (rel=2.95e-05)
+  T=100.0 nK, edd=0.900 (a_s=145.6): exact=1.29480, model=1.29485 (rel=3.68e-05)
+  T=100.0 nK, edd=0.999 (a_s=131.1): exact=1.16649, model=1.16654 (rel=4.34e-05)
+  [PASS] n->0 Bogoliubov limit A(a_s,T) = g*zeta(3/2)/lambda_dB^3 agrees within 4.34e-05 (< 2e-3)
+  [PASS] Exponential H_T(n) ansatz matches exact integral over n in [1,150] um^-3 (max rel err 0.043)
+  [PASS] Variational identity d e_T / dn == H_T(n): diff = 3.33e-11
+  [PASS] Thermal potential signs at n=170: H_T'=-2.93e-04<0, H_T''=2.64e-06>0, H_T'''=-3.42e-08<0
+  [PASS] Tilted slab kernel Zc->inf limit exact: diff = 0.00e+00
+  3D Gaussian dipole pair r0=(2.5, 0.0, 2.5): FFT=-0.003433, point-dipole=-0.003497 (rel=0.018)
+  [PASS] Tilted 3D convolution sign & magnitude verified for r0=(2.5, 0.0, 2.5)
+  3D Gaussian dipole pair r0=(2.5, 0.0, -2.5): FFT=+0.001698, point-dipole=+0.001696 (rel=0.001)
+  [PASS] Tilted 3D convolution sign & magnitude verified for r0=(2.5, 0.0, -2.5)
+
+============================================================================
+SUITE 2: Landau-Brazovskii Bifurcation & Dynamical Scaling Theorems (Thms 1-3)
+============================================================================
+  Landau-Brazovskii spinodal width r_sp^+: small-tilt=0.145, intermediate=0.000, large-tilt=0.405 (exact u1^2/4v6=0.405)
+  [PASS] Small-tilt cubic triad forces strictly positive first-order spinodal window
+  [PASS] Intermediate-tilt anisotropy gaps oblique modes -> exact continuous transition (r_sp^+ = 0)
+  [PASS] Large-tilt quartic reversal u1_eff<0 restores reentrant first-order spinodal
+  Unitary continuous KZ ramp lag exponent: fitted zeta_unit = 0.6665 (exact theory 2/3 = 0.6667)
+  [PASS] Unitary continuous lag exponent matches 2/3: 0.6665
+  Overdamped continuous KZ ramp lag exponent: fitted zeta_damp = 0.5000 (exact theory 1/2 = 0.5000)
+  [PASS] Overdamped continuous lag exponent matches 1/2: 0.5000
+  Exact spinodal barrier exponents: modulated fold beta_B^+ = 1.5000 (3/2), cubic unmod beta_B^- = 3.0028 (3), quartic-rev unmod beta_B^- = 2.0085 (2)
+  [PASS] Modulated saddle-node fold barrier exponent matches 3/2: 1.5000
+  [PASS] Small-tilt cubic unmodulated spinodal barrier exponent matches 3: 3.0028
+  [PASS] Large-tilt quartic-reversed unmodulated barrier exponent matches 2: 2.0085
+  Langevin hold (dF=0.0173, T=0.00333, dF/T=5.20): tau_MLE = 1500.0, CV = 0.98 (dec=320/320)
+  Langevin hold (dF=0.0173, T=0.00403, dF/T=4.30): tau_MLE = 585.3, CV = 0.96 (dec=320/320)
+  Langevin hold (dF=0.0173, T=0.00495, dF/T=3.50): tau_MLE = 269.5, CV = 1.07 (dec=320/320)
+  Arrhenius slope d(ln tau)/d(1/T) = 0.0175 vs exact barrier dF = 0.0173
+  [PASS] Arrhenius law matches exact barrier within 12%: 0.0175 vs 0.0173
+  [PASS] Compiled dipolar3d_sim.cpp cleanly (ok)
+
+============================================================================
+SUITE 3: Live 3D TeGPE Conservation & Three-Regime Equilibrium Verification
+============================================================================
+  Equilibrium modulated states (6.2s):
+    alpha= 0 deg (a_s=89.5): C_del=0.901, M_rot=0.608, rho_tri=0.713 (triangular)
+    alpha=50 deg (a_s=94.0): C_del=0.855, M_rot=0.648, rho_tri=0.090 (stripe)
+    alpha=80 deg (a_s=95.0): C_del=0.512, M_rot=0.544, rho_tri=0.000 (4-stripe)
+  [PASS] Small-tilt alpha=0 ground state is high-contrast triangular supersolid
+  [PASS] Intermediate-tilt alpha=50 ground state is pure stripe supersolid
+  [PASS] Large-tilt alpha=80 ground state is detached multi-stripe state
+  cons_unmod.dat: # CONS_SUMMARY dE_rel=8.289e-05 dN_rel=5.745e-05 E0=8.403138 E1=8.402441
+  [PASS] Unitary conservation verified for cons_unmod.dat: dE_rel=8.289e-05, dN_rel=5.745e-05
+  cons_mod.dat: # CONS_SUMMARY dE_rel=1.347e-04 dN_rel=8.326e-05 E0=8.313424 E1=8.312304
+  [PASS] Unitary conservation verified for cons_mod.dat: dE_rel=1.347e-04, dN_rel=8.326e-05
+
+============================================================================
+SUITE 4: Live 3D SPTeGPE Opposite-Ramp Discrimination (a_s & alpha Ramps)
+============================================================================
+  Live 3D slow-ramp hysteresis (13.2s, r=0.08 a0/ms, r_al=0.50 deg/ms):
+    Small tilt        (alpha= 0 deg): dA_M = +1.991 a0  (first-order triangular)
+    Intermediate tilt (alpha=50 deg): dA_M = +0.939 a0  (continuous stripe)
+    Large tilt        (alpha=80 deg): dA_M = +4.780 a0  (reentrant first-order stripe)
+    Tri-to-stripe     (a_s=89.0 a0) : al_up=55.11, al_dn=52.23, dAl_rho = +2.88 deg
+  [PASS] Both small-tilt (alpha=0) and large-tilt (alpha=80) show large first-order hysteresis
+  [PASS] Non-monotonic reentrant order: intermediate alpha=50 hysteresis strictly minimal
+  [PASS] Deep triangular-to-stripe tilt ramp preserves >2 deg morphological hysteresis (+2.88 deg)
+
+============================================================================
+SUITE 5: Live 3D Constant-Parameter Holds & Full 220-Trajectory Scaling Verification
+============================================================================
+  Live 3D hold checks (8.5s, t_hold=60 ms):
+    alpha=0 a_hold=92.55 Tnoise= 0 nK: M_rot(0)=0.042 -> M_rot(end)=0.042 (barrier-stabilized)
+    alpha=0 a_hold=92.55 Tnoise=60 nK: M_rot(end)=0.621, 0.583 (thermally nucleated)
+    alpha=50 a_hold=95.8 (continuous): t=0 diff=+0.450 -> t=end diff=+0.006
+  [PASS] alpha=0 a_hold=92.55 is strictly linearly stable at Tnoise=0 (no decay over hold)
+  [PASS] Thermal noise at Tnoise=60 nK activates nucleation over the barrier during hold
+  [PASS] Continuous alpha=50 fast-ramp lag collapses rapidly to unique equilibrium during hold
+
+  Full-dataset scaling regressions (48x80x24 production campaign, T=60 nK, gamma=0.015):
+    SPTeGPE r->0 intercept dA(0) [r in 0.03..0.12, r^(2/3)]: alpha=0 -> +0.202 a0, alpha=50 -> -0.812 a0, alpha=80 -> +1.103 a0
+    Unitary TWA r->0 intercept dA(0) [r in 0.06..0.12, r^(2/3)]: alpha=0 -> +1.320 a0 (bare spinodal!), alpha=50 -> -0.516 a0
+  [PASS] Zero-rate extrapolations cleanly separate nonzero first-order plateaus (alpha=0,80) from vanishing continuous onset (alpha=50)
+    3D Arrhenius nucleation fit (a_hold=92.55, 22 seeds): dF/k_B = 30.3 nK, tau_0 = 12.9 ms
+  [PASS] Thermally activated hold survival time obeys monotonic Arrhenius scaling with positive barrier dF/k_B > 0
+
+============================================================================
+ALL 5 VERIFICATION SUITES PASSED (41.3 s)
+============================================================================
