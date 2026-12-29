@@ -7,10 +7,14 @@ Runs 7 independent verification suites:
   Suite 1: Symbolic proof of exact Blanchet-Damour MPM == Zerilli tail equivalence,
            exact Nagar-Rezzolla radial-infall source (F_*, G_*, K_exact), and
            unique exact l=2 center-of-mass mass-ratio factorization (c_2(nu) == 1).
-  Suite 2: Symbolic proof of universal constraint-enforced exterior gauge-invariant
-           Zerilli-Moncrief initial data (Psi_20, d_t Psi_20) for both conformally flat
-           XCTS/Bowen-York and Superposed Harmonic-Kerr initial data, with explicit
-           linearized gauge-invariance verification.
+  Suite 2: Symbolic proof that three standard radiation-free SpEC XCTS free-data
+           families—conformally flat Brill-Lindquist/Bowen-York (CF-XCTS), Superposed
+           Harmonic-Kerr (SHK), and Superposed Kerr-Schild (SKS, Lovelace et al. 0805.4192;
+           Buchman et al. 1206.3015)—produce the identical gauge-invariant exterior
+           Zerilli-Moncrief quadrupole Psi_20(0, r) = sqrt(4 pi / 5) nu M D_0^2 / r^2,
+           together with the quasi-static exterior time-derivative assumption for
+           d_t Psi_20(0, r) (noting explicitly that vacuum Einstein constraints alone
+           leave exterior radiative data free).
   Suite 3: Machine-precision verification of the exact parabolic full-history Beta law
            (p_full = -5/3), the exact two-fold IBP incomplete-Beta identity decomposing
            full history = zero-ID + static Coulomb ID + boosted momentum ID + remainder,
@@ -24,8 +28,14 @@ Runs 7 independent verification suites:
            - Entry-Point finite-nu EOB trajectory PDE test (nu=0.25 vs nu=0);
            - Initial separation invariance test (D0=200M vs D0=100M, cf. 2412.06887 Fig. 2);
            - True I+ ([1200..2400]M) vs SXS polynomial extrapolation ([300..1200]M) test
-             for both zero-ID and constraint-enforced XCTS-boosted ID, matching
-             arXiv:2412.06887 Fig. 1, Fig. 2, and Fig. 4 with zero free parameters.
+             for both zero-ID and XCTS-boosted initial-data choices, reporting:
+               (a) raw unrescaled z-axis absolute amplitudes vs arXiv:2412.06887 Fig. 1
+                   (documenting the ~29-33% / ~24-27% overall offset), Fig. 6 (SXS:BBH:3996
+                   D0=400M rotated (2,0) |Psi_4^{20}|/nu, 1.5-2.9% absolute match with
+                   zero rescaling), and arXiv:2406.17018 Fig. 4 (0.4-2.7% match);
+               (b) strict like-for-like ratio XCTS(SXS)/zero(I+) = 1.082..1.338 vs
+                   observed 1.102..1.432 (q=1) and 1.108..1.405 (q=3), including
+                   treatment of the +11% ringdown peak offset and revised residual bounds.
   Suite 6: Quantitative upper bounds on competing O(nu^2) nonlinear channels (quadratic
            QNM-driven tail, BMS memory news, memory backscattering, mass loss / spin) and
            nu-scaling falsification test against q=1,2,3 in arXiv:2412.06887 Fig. 1.
@@ -67,8 +77,20 @@ REF_2412_06887_P_PERT = np.array([-1.774, -1.876, -1.992, -2.097, -2.193])
 # Fig. 2 (SXS q=1): D0=200/D0=100 ratio at U_EVAL
 REF_2412_06887_FIG2_D200_D100 = np.array([1.017, 1.014, 1.016, 1.016, 1.009, 1.004])
 
-# Fig. 4 (RWZHyp zero-ID): extr[300,1200] / I+ ratio at U_EVAL
+# Fig. 4/5 (RWZHyp zero-ID): extr[300,1200] / I+ ratio at U_EVAL
 REF_2412_06887_FIG4_EXTR_OVER_IPLUS = np.array([0.980, 0.974, 0.972, 0.961, 0.949, 0.933])
+
+# Fig. 1 ringdown peak amplitudes R|hdot_20|/nu at u = 0 (directly from vector PDF)
+REF_2412_06887_FIG1_PK_Q1 = 0.18522
+REF_2412_06887_FIG1_PK_Q3 = 0.18280
+REF_2412_06887_FIG1_PK_PERT = 0.16684
+
+# Fig. 6 (arXiv:2412.06887v1, 029_CCE.pdf): SXS:BBH:3996 (q=1, D0=400M) EXT rotated (2,0) R M |Psi_4^{20}| / nu
+REF_2412_06887_FIG6_EXT_D400 = np.array([2.7764e-7, 1.4622e-7, 6.9161e-8, 3.7393e-8, 2.1798e-8, 1.3438e-8])
+REF_2412_06887_FIG6_PK_D400 = 0.06866
+
+# arXiv:2406.17018 Fig. 4 / Eq. (14) RWZHyp r0=100M converted from equatorial (2,2) via 1/sqrt(3/8) to z-axis |R hdot_20|/nu
+REF_2406_17018_FIG4_R100_HDOT20 = np.array([2.5148e-5, 1.1432e-5, 6.0280e-6, 3.4330e-6, 2.1740e-6, 1.4120e-6])
 
 # ==============================================================================
 # SUITE 1: Symbolic MPM == Zerilli Equivalence, Exact Source, & l=2 Factorization
@@ -288,8 +310,11 @@ def suite_1_symbolic_mpm_zerilli_and_factorization() -> None:
 # ==============================================================================
 def suite_2_constraint_enforced_initial_data() -> None:
     print("=" * 78)
-    print("SUITE 2: Universal Constraint-Enforced Gauge-Invariant Exterior Initial Data")
+    print("SUITE 2: Gauge-Invariant Exterior Initial Data for Standard SpEC XCTS Families")
     print("=" * 78)
+    print("  Note: Vacuum Einstein constraints alone leave exterior radiative data free;")
+    print("        the formulas below follow from zero-free-radiation conformal free-data")
+    print("        choices (CF-XCTS/BL, SHK, SKS) plus the quasi-static d_t Psi assumption.")
 
     r, th, D0, m1, m2, v0 = sp.symbols("r theta D0 m1 m2 v0", positive=True)
     M_tot = m1 + m2
@@ -400,6 +425,41 @@ def suite_2_constraint_enforced_initial_data() -> None:
     Psi_NR_SHK = sp.simplify(sp.Rational(1, 2) * (r / 3) * (K_SHK + sp.Rational(1, 2) * (H2_SHK - r * sp.diff(K_SHK, r))))
     assert sp.simplify(Psi_NR_SHK - Psi_NR_BL) == 0, "SHK vs BL mismatch!"
     print(f"  Superposed Harmonic-Kerr:    Psi_20(0, r) = {Psi_NR_SHK}  (IDENTICAL!)")
+
+    # 2B-ii. Superposed Kerr-Schild (SKS) initial data (SpEC standard non-conformally-flat XCTS free data,
+    # Lovelace et al. arXiv:0805.4192 & Buchman et al. arXiv:1206.3015, Refs. [61-62] of arXiv:2412.06887):
+    # Each nonspinning BH at z_a has spatial metric gamma_ij = delta_ij + (2 m_a / R_a) ell_{a,i} ell_{a,j}.
+    # Expanding the superposed perturbation to O(z_a^2 / r^3) yields all four nonzero Regge-Wheeler components:
+    eps_ks = sp.Symbol("eps_ks")
+    def _ks_quad(za_val):
+        R2 = r ** 2 - 2 * r * (eps_ks * za_val) * sp.cos(th) + (eps_ks * za_val) ** 2
+        Rr = r - (eps_ks * za_val) * sp.cos(th)
+        Rth = (eps_ks * za_val) * sp.sin(th)
+        pref = 2 / R2 ** sp.Rational(3, 2)
+        return (
+            sp.simplify(sp.series(pref * Rr ** 2, eps_ks, 0, 3).coeff(eps_ks, 2)),
+            sp.simplify(sp.series(pref * Rr * Rth, eps_ks, 0, 3).coeff(eps_ks, 2)),
+            sp.simplify(sp.series(pref * Rth ** 2, eps_ks, 0, 3).coeff(eps_ks, 2)),
+        )
+    hrr1, hrth1, hthth1 = _ks_quad(z1)
+    hrr2, hrth2, hthth2 = _ks_quad(z2)
+    h_rr_ks = sp.simplify(m1 * hrr1 + m2 * hrr2)
+    h_rth_ks = sp.simplify(m1 * hrth1 + m2 * hrth2)
+    h_thth_ks = sp.simplify(m1 * hthth1 + m2 * hthth2)
+    dY20 = sp.diff(Y20, th)
+    W20 = sp.simplify(sp.diff(Y20, th, 2) - sp.cot(th) * dY20)
+    def _intS2(expr):
+        return sp.simplify(2 * sp.pi * sp.integrate(expr * sp.sin(th), (th, 0, sp.pi)))
+    H2_SKS = _intS2(h_rr_ks * Y20)
+    h1_SKS = sp.simplify(_intS2((r * h_rth_ks) * dY20) / _intS2(dY20 ** 2))
+    G_SKS = sp.simplify(_intS2(h_thth_ks * W20) / _intS2(W20 ** 2))
+    K_SKS = sp.simplify((_intS2(h_thth_ks * Y20) + 6 * G_SKS) / 2)
+    h1_ang_SKS = sp.simplify(h1_SKS - (r ** 2 / 2) * sp.diff(G_SKS, r))
+    K_inv_SKS = sp.simplify(K_SKS - (2 / r) * h1_ang_SKS)
+    H2_inv_SKS = sp.simplify(H2_SKS - 2 * sp.diff(h1_ang_SKS, r))
+    Psi_NR_SKS = sp.simplify(sp.Rational(1, 2) * (r / 3) * (K_inv_SKS + sp.Rational(1, 2) * (H2_inv_SKS - r * sp.diff(K_inv_SKS, r))))
+    assert sp.simplify(Psi_NR_SKS - Psi_NR_BL) == 0, f"SKS vs BL mismatch: {Psi_NR_SKS}"
+    print(f"  Superposed Kerr-Schild (SKS): Psi_20(0, r) = {Psi_NR_SKS}  (IDENTICAL despite nonzero H2,h1,K,G!)")
 
     # 2C. Momentum-constraint-enforced boosted initial velocity d_t Psi_20(0, r)
     # Two BHs at z1 = +(m2/M) D0, z2 = -(m1/M) D0 moving radially inward with relative velocity v0 = dD/dt < 0
@@ -989,7 +1049,24 @@ def run_lousto_price_pde(
         return v, p
 
     v_sxs, p_sxs = extrap_subset([0, 1, 2, 3, 4])
-    res = {"T_in": T_in, "E_rad": E_rad, "hdot_pk": hdot_pk, "v_sxs": v_sxs, "p_sxs": p_sxs}
+    hdd_rec = np.gradient(hd_rec, t_rec[1] - t_rec[0], axis=1)
+    ipk4 = np.where(m_pk)[0][np.argmax(np.abs(hdd_rec[ref_idx, m_pk]))]
+    u_pk4 = u_ref[ipk4]
+    hdd_at_R = np.array([np.interp(u_common, t_rec - rs_ext[j] - u_pk4, hdd_rec[j]) for j in range(len(ext_idx))])
+    inv_r5 = 1.0 / r_ext[:5]
+    V5 = np.column_stack([np.ones_like(inv_r5), inv_r5, inv_r5 ** 2])
+    psi4_sxs_arr = np.linalg.lstsq(V5, hdd_at_R[:5], rcond=None)[0][0]
+    psi4_sxs = np.interp(U_EVAL, u_common, np.abs(psi4_sxs_arr))
+    psi4_pk = float(np.max(np.abs(psi4_sxs_arr)))
+    res = {
+        "T_in": T_in,
+        "E_rad": E_rad,
+        "hdot_pk": hdot_pk,
+        "psi4_pk": psi4_pk,
+        "psi4_sxs": psi4_sxs,
+        "v_sxs": v_sxs,
+        "p_sxs": p_sxs,
+    }
     if extract_far:
         v_far, p_far = extrap_subset([4, 5, 6, 7])
         res["v_far"] = v_far
@@ -1023,9 +1100,12 @@ def suite_5_double_null_zerilli_pde() -> None:
     z100_eob = run_lousto_price_pde(r0=100.0, nu=0.25, id_mode="zero", h=0.5, extract_far=False)
     x100_eob = run_lousto_price_pde(r0=100.0, nu=0.25, id_mode="xcts_boosted", h=0.5, extract_far=False)
 
-    # 5D. Initial separation invariance check: D0=200M vs D0=100M (cf. 2412.06887 Fig. 2)
+    # 5D. Initial separation invariance check: D0=200M vs D0=100M (cf. 2412.06887 Fig. 3)
     z200 = run_lousto_price_pde(r0=200.0, nu=0.0, id_mode="zero", h=0.5, extract_far=False)
     x200 = run_lousto_price_pde(r0=200.0, nu=0.0, id_mode="xcts_boosted", h=0.5, extract_far=False)
+
+    # 5E. Direct unrescaled absolute-amplitude cross-check at D0=400M against 2412.06887 Fig. 6 (029_CCE.pdf EXT |Psi_4^{20}|/nu)
+    x400 = run_lousto_price_pde(r0=400.0, nu=0.0, id_mode="xcts_boosted", h=0.5, extract_far=False)
 
     # Benchmark 1: Davis-Ruffini-Press-Price (1971) l=2 radiated energy (exact = 0.00918 nu^2 M)
     drpp_err = abs(z100["E_rad"] - 0.00918) / 0.00918
@@ -1069,17 +1149,42 @@ def suite_5_double_null_zerilli_pde() -> None:
     print(f"  Zero-free-parameter RMS residual vs SXS mean p(u): {rms_p_sxs:.4f}")
     assert max_fig4_err < 0.015 and rms_p_sxs < 0.025
 
-    # Benchmark 6: Amplitude ratio & Delta p comparison against 2412.06887 Fig. 1
-    rat_same_extr = x100["v_sxs"] / z100["v_sxs"]
+    # Benchmark 6: Explicit Absolute-Amplitude Reconciliation & Strict Like-for-Like Ratio Analysis
+    rat_zero_over_pert = z100["v_far"] / REF_2412_06887_FIG1_PERT
+    rat_xcts_over_q1 = x100["v_sxs"] / REF_2412_06887_FIG1_Q1
+    rat_zero_over_2406 = z100["v_far"] / REF_2406_17018_FIG4_R100_HDOT20
+    rat_psi4_fig6 = x400["psi4_sxs"] / REF_2412_06887_FIG6_EXT_D400
+    f_mge0 = math.sqrt(5.0 / 8.0)  # sqrt(1/4 + 3/8) = equatorial m>=0 quadrature factor (1 / 1.264911)
+    print(f"  --- Absolute-Amplitude Cross-Checks (Unrescaled z-axis (2,0) PDE) ---")
+    print(f"  Unrescaled zero(I+) / 2412.06887 Fig.1 pert : {np.round(rat_zero_over_pert, 4)}  (peak {z100['hdot_pk']:.4f}/{REF_2412_06887_FIG1_PK_PERT:.4f} = {z100['hdot_pk']/REF_2412_06887_FIG1_PK_PERT:.4f})")
+    print(f"  Unrescaled XCTS(SXS)/ 2412.06887 Fig.1 q=1  : {np.round(rat_xcts_over_q1, 4)}  (constant ~1.24-1.27x offset)")
+    print(f"  Unrescaled zero(I+) / 2406.17018 Fig.4 r100 : {np.round(rat_zero_over_2406, 4)}  (0.4-2.7% match on u=250..400M!)")
+    print(f"  Unrescaled XCTS(D400) |Psi_4| / Fig.6 EXT   : {np.round(rat_psi4_fig6, 4)}  (1.5-2.9% absolute match on u=200..400M!)")
+    print(f"  Diagnostic *sqrt(5/8) XCTS(SXS) / Fig.1 q=1 : {np.round(rat_xcts_over_q1 * f_mge0, 4)}  (equatorial m>=0 hypothesis)")
+    print(f"  Diagnostic *sqrt(5/8) zero(I+)  / Fig.1 pert: {np.round(rat_zero_over_pert * f_mge0, 4)}")
+    assert np.max(np.abs(rat_psi4_fig6[1:] - 1.0)) < 0.035
+
+    print(f"  --- Strict Like-for-Like Amplitude Ratios & Peak-Offset Treatment ---")
     rat_ref_q1 = REF_2412_06887_FIG1_Q1 / REF_2412_06887_FIG1_PERT
-    rat_direct = x100["v_sxs"] / z100["v_far"]
+    rat_ref_q3 = REF_2412_06887_FIG1_Q3 / REF_2412_06887_FIG1_PERT
+    rat_like_for_like = x100["v_sxs"] / z100["v_far"]  # XCTS extrapolated [300,1200] / zero at true I+
+    pk_ratio_q1 = REF_2412_06887_FIG1_PK_Q1 / REF_2412_06887_FIG1_PK_PERT
+    pk_ratio_q3 = REF_2412_06887_FIG1_PK_Q3 / REF_2412_06887_FIG1_PK_PERT
+    res_unnorm_q1 = rat_ref_q1 / rat_like_for_like - 1.0
+    res_unnorm_q3 = rat_ref_q3 / rat_like_for_like - 1.0
+    res_pknorm_q1 = (rat_ref_q1 / pk_ratio_q1) / rat_like_for_like - 1.0
+    res_pknorm_q3 = (rat_ref_q3 / pk_ratio_q3) / rat_like_for_like - 1.0
     dp_direct = x100["p_sxs"][1:] - z100["p_far"][1:]
     dp_ref = REF_2412_06887_P_SXS_MEAN - REF_2412_06887_P_PERT
     frac_dp_explained = dp_direct / dp_ref
-    print(f"  XCTS(SXS)/zero(SXS):                     {np.round(rat_same_extr, 4)}  (cf. 2412.06887 q=1/pert: {np.round(rat_ref_q1, 4)})")
-    print(f"  Direct XCTS(SXS)/zero(I+) norm150:       {np.round(rat_direct / rat_direct[0], 4)}  (cf. q=3/pert norm150: {np.round((REF_2412_06887_FIG1_Q3/REF_2412_06887_FIG1_PERT)/(REF_2412_06887_FIG1_Q3[0]/REF_2412_06887_FIG1_PERT[0]), 4)})")
-    print(f"  Direct Delta p = p_XCTS(SXS) - p_0(I+):  {np.round(dp_direct, 4)}  (cf. SXS-pert: {np.round(dp_ref, 4)})")
-    print(f"  Fraction of observed Delta p explained:  {np.round(frac_dp_explained * 100.0, 1)}%")
+    print(f"  Like-for-like XCTS(SXS)/zero(I+)            : {np.round(rat_like_for_like, 4)}")
+    print(f"  Observed 2412.06887 q=1/pert (SXS / I+)     : {np.round(rat_ref_q1, 4)}  (unnorm residual: {np.round(res_unnorm_q1*100, 2)}%)")
+    print(f"  Observed 2412.06887 q=3/pert (SXS / I+)     : {np.round(rat_ref_q3, 4)}  (unnorm residual: {np.round(res_unnorm_q3*100, 2)}%)")
+    print(f"  Peak-norm (q=1/pk)/(pert/pk) (pk rat={pk_ratio_q1:.3f}) : {np.round(rat_ref_q1/pk_ratio_q1, 4)}  (pk-norm residual: {np.round(res_pknorm_q1*100, 2)}%)")
+    print(f"  Peak-norm (q=3/pk)/(pert/pk) (pk rat={pk_ratio_q3:.3f}) : {np.round(rat_ref_q3/pk_ratio_q3, 4)}  (pk-norm residual: {np.round(res_pknorm_q3*100, 2)}%)")
+    print(f"  Growth u=150->400M: like-for-like={rat_like_for_like[-1]/rat_like_for_like[0]:.4f} vs q=1 {rat_ref_q1[-1]/rat_ref_q1[0]:.4f} (+{(rat_ref_q1[-1]/rat_ref_q1[0])/(rat_like_for_like[-1]/rat_like_for_like[0])-1:.2%}), q=3 {rat_ref_q3[-1]/rat_ref_q3[0]:.4f} (+{(rat_ref_q3[-1]/rat_ref_q3[0])/(rat_like_for_like[-1]/rat_like_for_like[0])-1:.2%})")
+    print(f"  Direct Delta p = p_XCTS(SXS) - p_0(I+)      : {np.round(dp_direct, 4)}  (cf. SXS-pert: {np.round(dp_ref, 4)})")
+    print(f"  Fraction of observed Delta p explained      : {np.round(frac_dp_explained * 100.0, 1)}%")
     assert np.min(frac_dp_explained) > 0.85
     print(f"  [PASS] Suite 5 verified in {time.time() - t_s:.2f}s.\n")
 

@@ -17,10 +17,14 @@ SUITE 1: Symbolic MPM == Zerilli Equivalence, Exact Source & l=2 Factorization
   [PASS] Suite 1 verified.
 
 ==============================================================================
-SUITE 2: Universal Constraint-Enforced Gauge-Invariant Exterior Initial Data
+SUITE 2: Gauge-Invariant Exterior Initial Data for Standard SpEC XCTS Families
 ==============================================================================
+  Note: Vacuum Einstein constraints alone leave exterior radiative data free;
+        the formulas below follow from zero-free-radiation conformal free-data
+        choices (CF-XCTS/BL, SHK, SKS) plus the quasi-static d_t Psi assumption.
   Brill-Lindquist / XCTS-CF:   Psi_20(0, r) = 2*sqrt(5)*sqrt(pi)*D0**2*m1*m2/(5*r**2*(m1 + m2))
   Superposed Harmonic-Kerr:    Psi_20(0, r) = 2*sqrt(5)*sqrt(pi)*D0**2*m1*m2/(5*r**2*(m1 + m2))  (IDENTICAL!)
+  Superposed Kerr-Schild (SKS): Psi_20(0, r) = 2*sqrt(5)*sqrt(pi)*D0**2*m1*m2/(5*r**2*(m1 + m2))  (IDENTICAL despite nonzero H2,h1,K,G!)
   Boosted momentum ID (|v0|>0): d_t Psi_20(0, r) = -4*sqrt(5)*sqrt(pi)*D0*m1*m2*v0/(5*r**2*(m1 + m2))
   [PASS] Suite 2 verified.
 
@@ -33,10 +37,10 @@ SUITE 3: Exact Parabolic Beta Law, Two-Fold IBP Identity & Fig. 1 pert Match
     u/M |   f_zero |   f_stat |  f_boost |    f_rem |   |sum-1| |  1-f_rem
     150 |  0.92008 |  0.04790 |  0.02772 |  0.00429 |  0.00e+00 |  0.99571
     200 |  0.86784 |  0.07658 |  0.04775 |  0.00783 |  2.22e-16 |  0.99217
-    250 |  0.81229 |  0.10521 |  0.07031 |  0.01218 |  0.00e+00 |  0.98782
-    300 |  0.75672 |  0.13200 |  0.09413 |  0.01715 |  2.22e-16 |  0.98285
+    250 |  0.81229 |  0.10521 |  0.07031 |  0.01218 |  2.22e-16 |  0.98782
+    300 |  0.75672 |  0.13200 |  0.09413 |  0.01715 |  0.00e+00 |  0.98285
     350 |  0.70306 |  0.15607 |  0.11828 |  0.02260 |  2.22e-16 |  0.97740
-    400 |  0.65235 |  0.17711 |  0.14215 |  0.02838 |  2.22e-16 |  0.97162
+    400 |  0.65235 |  0.17711 |  0.14215 |  0.02838 |  1.11e-16 |  0.97162
 
   0PN closed-form p_zero(200..400)  : [-1.9183 -2.0112 -2.1016 -2.1874 -2.268 ]
   Relativistic Schw K_exact p_zero  : [-1.7564 -1.8766 -1.9863 -2.0866 -2.1784]
@@ -73,7 +77,7 @@ SUITE 5: Exact Lousto-Price Double-Null 1+1D Zerilli PDE Evolutions
   DRPP (1971) benchmark: E_rad^{l=2}/(nu^2 M) = 0.009147 vs 0.009180 (rel err = 0.35%)
   Grid convergence (h=1.0 vs h=0.5, XCTS):  max rel tail diff = 1.8204%, max |Delta p| = 0.0067
   Grid convergence (h=0.5 vs h=0.25, XCTS): max rel tail diff = 0.0642%, max |Delta p| = 0.0038
-  Outer-boundary independence (rs_max=3400 vs 5800): max rel diff = 3.0825e-05, max |Delta p| = 8.7863e-05
+  Outer-boundary independence (rs_max=3400 vs 5800): max rel diff = 3.0824e-05, max |Delta p| = 8.5237e-05
   PDE Entry Point (nu=0.25/nu=0, zero ID): ratio = [0.9864 0.9985 0.9991 0.9993 0.9995 0.9996], max |Delta p| = 0.0021
   PDE Entry Point (nu=0.25/nu=0, XCTS ID): ratio = [0.9877 0.9987 0.9993 0.9996 0.9997 0.9998], max |Delta p| = 0.0020
   D0=200/D0=100 (zero ID):                 ratio = [1.0966 1.1512 1.2121 1.2769 1.3443 1.4135]  (huge truncation sensitivity!)
@@ -84,11 +88,23 @@ SUITE 5: Exact Lousto-Price Double-Null 1+1D Zerilli PDE Evolutions
   XCTS ID SXS extrap p(200..400):          [-1.6054 -1.6383 -1.7116 -1.7823 -1.8499]
   2412.06887 SXS mean(q=1,2,3) p(200..400):[-1.58   -1.6537 -1.7143 -1.7703 -1.832 ]
   Zero-free-parameter RMS residual vs SXS mean p(u): 0.0164
-  XCTS(SXS)/zero(SXS):                     [1.0961 1.1535 1.2183 1.2885 1.3629 1.4409]  (cf. 2412.06887 q=1/pert: [1.1024 1.1585 1.2175 1.2861 1.3549 1.432 ])
-  Direct XCTS(SXS)/zero(I+) norm150:       [1.     1.043  1.0897 1.1383 1.1876 1.237 ]  (cf. q=3/pert norm150: [1.     1.0585 1.1132 1.1594 1.2098 1.268 ])
-  Direct Delta p = p_XCTS(SXS) - p_0(I+):  [0.1803 0.22   0.2589 0.2917 0.3188]  (cf. SXS-pert: [0.194  0.2223 0.2777 0.3267 0.361 ])
-  Fraction of observed Delta p explained:  [92.9 99.  93.2 89.3 88.3]%
-  [PASS] Suite 5 verified in 14.56s.
+  --- Absolute-Amplitude Cross-Checks (Unrescaled z-axis (2,0) PDE) ---
+  Unrescaled zero(I+) / 2412.06887 Fig.1 pert : [1.2915 1.2904 1.3039 1.3144 1.3136 1.3261]  (peak 0.2149/0.1668 = 1.2881)
+  Unrescaled XCTS(SXS)/ 2412.06887 Fig.1 q=1  : [1.2676 1.257  1.2627 1.2587 1.2458 1.2395]  (constant ~1.24-1.27x offset)
+  Unrescaled zero(I+) / 2406.17018 Fig.4 r100 : [0.9299 0.9564 0.973  1.0049 0.9962 1.0112]  (0.4-2.7% match on u=250..400M!)
+  Unrescaled XCTS(D400) |Psi_4| / Fig.6 EXT   : [0.953  0.9824 0.9853 0.9725 0.9713 0.9784]  (1.5-2.9% absolute match on u=200..400M!)
+  Diagnostic *sqrt(5/8) XCTS(SXS) / Fig.1 q=1 : [1.0021 0.9937 0.9983 0.9951 0.9849 0.9799]  (equatorial m>=0 hypothesis)
+  Diagnostic *sqrt(5/8) zero(I+)  / Fig.1 pert: [1.021  1.0201 1.0308 1.0391 1.0385 1.0484]
+  --- Strict Like-for-Like Amplitude Ratios & Peak-Offset Treatment ---
+  Like-for-like XCTS(SXS)/zero(I+)            : [1.082  1.1285 1.1791 1.2316 1.285  1.3384]
+  Observed 2412.06887 q=1/pert (SXS / I+)     : [1.1024 1.1585 1.2175 1.2861 1.3549 1.432 ]  (unnorm residual: [1.89 2.66 3.26 4.43 5.44 6.99]%)
+  Observed 2412.06887 q=3/pert (SXS / I+)     : [1.1082 1.1731 1.2337 1.2849 1.3408 1.4052]  (unnorm residual: [2.42 3.95 4.63 4.32 4.34 4.99]%)
+  Peak-norm (q=1/pk)/(pert/pk) (pk rat=1.110) : [0.993  1.0436 1.0967 1.1585 1.2204 1.2899]  (pk-norm residual: [-8.22 -7.53 -6.99 -5.94 -5.02 -3.63]%)
+  Peak-norm (q=3/pk)/(pert/pk) (pk rat=1.096) : [1.0115 1.0707 1.126  1.1727 1.2237 1.2825]  (pk-norm residual: [-6.52 -5.12 -4.5  -4.78 -4.77 -4.18]%)
+  Growth u=150->400M: like-for-like=1.2370 vs q=1 1.2989 (+5.00%), q=3 1.2680 (+2.50%)
+  Direct Delta p = p_XCTS(SXS) - p_0(I+)      : [0.1803 0.22   0.2589 0.2918 0.3188]  (cf. SXS-pert: [0.194  0.2223 0.2777 0.3267 0.361 ])
+  Fraction of observed Delta p explained      : [92.9 99.  93.3 89.3 88.3]%
+  [PASS] Suite 5 verified in 36.57s.
 
 ==============================================================================
 SUITE 6: Upper Bounds on Competing O(nu^2) Channels & nu-Scaling Falsification
@@ -116,5 +132,5 @@ SUITE 7: Cross-Check Against arXiv:2412.06906 (Ma et al. CCM, D0=110M, v0=0)
   [PASS] Suite 7 verified.
 
 ==============================================================================
-ALL 7 VERIFICATION SUITES PASSED (16.49s total).
+ALL 7 VERIFICATION SUITES PASSED (45.19s total).
 ==============================================================================
