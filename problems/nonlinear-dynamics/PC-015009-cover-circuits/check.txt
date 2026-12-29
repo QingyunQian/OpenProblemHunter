@@ -1,0 +1,7 @@
+fine=256, coarse=8, shift=32/256: single-valued test=True, circuit test=True
+fine=256, coarse=64, shift=32/256: single-valued test=True, circuit test=False
+fine=256, coarse=8, shift=0/256: single-valued test=True, circuit test=False
+fine=512, coarse=8, shift=64/512: single-valued test=True, circuit test=True
+fine=512, coarse=64, shift=64/512: single-valued test=True, circuit test=False
+fine=512, coarse=8, shift=0/512: single-valued test=True, circuit test=False
+A loop added by contact can change the acyclicity test.

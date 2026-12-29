@@ -1,0 +1,4 @@
+n=3: global matrix constant; local arc tables select exactly the 3 directed matches for each sign.
+n=4: global matrix constant; local arc tables select exactly the 4 directed matches for each sign.
+n=5: global matrix constant; local arc tables select exactly the 5 directed matches for each sign.
+n=6: global matrix constant; local arc tables select exactly the 6 directed matches for each sign.
