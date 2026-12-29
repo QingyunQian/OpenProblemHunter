@@ -324,22 +324,6 @@ h1 em { font-style: normal; color: var(--green); }
   width: auto;
   max-width: 210px;
 }
-.mq-l .wm {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.1;
-  white-space: nowrap;
-}
-.mq-l .wm strong {
-  font: 700 15px/1.1 "Hanken Grotesk", system-ui, sans-serif;
-  letter-spacing: .04em;
-  color: #004a8f;
-}
-.mq-l .wm small {
-  font: 500 10.5px/1.15 "Hanken Grotesk", system-ui, sans-serif;
-  color: #2b3f5c;
-  letter-spacing: .01em;
-}
 
 .stats {
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
@@ -423,7 +407,7 @@ footer a:hover { color: var(--green); }
   header { gap: 14px; }
   #nav { gap: 9px; font-size: 13px; }
 }
-@media (max-width: 1380px) {
+@media (max-width: 1410px) {
   #nav { display: none; }
   .field-menu { display: block; }
   header { gap: 14px; }
