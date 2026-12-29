@@ -1,0 +1,43 @@
+Fig4 contrast / red centre, radius / green centre, radius 20 [1155.21817  217.72734] 193.8042 [1058.69281  228.31026] 172.0457
+relative centre, radius, inferred alpha/D0, peak/linear [0.49896 0.88773 2.00417 0.69334]
+Fig4 contrast / red centre, radius / green centre, radius 55 [1155.21927  217.72231] 193.782 [1058.763    228.28449] 172.066
+relative centre, radius, inferred alpha/D0, peak/linear [0.49927 0.88794 2.00293 0.6936 ]
+Fig4 contrast / red centre, radius / green centre, radius 90 [1155.22683  217.7015 ] 193.7853 [1058.77545  228.35771] 172.0653
+relative centre, radius, inferred alpha/D0, peak/linear [0.49925 0.88792 2.00301 0.69358]
+Fig5 windows 220 390 435 490 20 samples 170 53
+Fmin Fmax Vmin Vmax D0 alpha beta RMS A/R0 [1.15266e+00 1.95654e+00 1.46780e-01 1.87038e-01 6.17520e+00 1.42155e+01
+ 1.35980e-01 1.40744e-02 4.34399e-01]
+F nN / A / R (both m/s) / R/R0 / peak fraction / F reconstructed at Nyquist apex
+[1.3     0.04572 0.10796 1.0257  0.73005 1.3    ]
+[1.5     0.05276 0.11113 0.91497 0.67469 1.5    ]
+[1.7     0.05979 0.11463 0.83281 0.6336  1.7    ]
+[1.9     0.06683 0.11846 0.76998 0.60219 1.9    ]
+[2.      0.07035 0.12047 0.74395 0.58918 2.     ]
+match apex fraction only, F nN and predicted A/R0, R/R0 [1.42537 0.4344  0.95229]
+Fig5 windows 220 330 435 465 20 samples 110 28
+Fmin Fmax Vmin Vmax D0 alpha beta RMS A/R0 [1.15266e+00 1.53146e+00 1.46780e-01 1.65691e-01 5.94246e+00 1.35667e+01
+ 1.20273e-01 1.32371e-02 4.38018e-01]
+Fig5 windows 300 400 435 480 20 samples 100 43
+Fmin Fmax Vmin Vmax D0 alpha beta RMS A/R0 [1.15266e+00 1.77393e+00 1.46780e-01 1.78428e-01 6.28639e+00 1.39764e+01
+ 1.29999e-01 1.32719e-02 4.49785e-01]
+Fig5 windows 220 390 435 520 20 samples 170 83
+Fmin Fmax Vmin Vmax D0 alpha beta RMS A/R0 [ 1.15266  2.62512  0.14678  0.2169   6.1752  15.2419   0.16388  0.03007
+  0.40515]
+Fig5 windows 220 390 435 490 55 samples 170 53
+Fmin Fmax Vmin Vmax D0 alpha beta RMS A/R0 [ 1.15266  1.95654  0.14678  0.1883   6.17798 14.22867  0.13627  0.02008
+  0.43419]
+Fig5 windows 220 390 435 490 90 samples 106 36
+Fmin Fmax Vmin Vmax D0 alpha beta RMS A/R0 [1.18705e+00 1.95654e+00 1.47771e-01 1.88302e-01 6.22281e+00 1.41426e+01
+ 1.33917e-01 1.06411e-02 4.40004e-01]
+Fig6 row 214 speed 0.145291
+range pixels, forces nN [np.int64(689), np.int64(739)] [0.80409 0.83131]
+range pixels, forces nN [np.int64(930), np.int64(978)] [0.94404 0.97469]
+range pixels, forces nN [np.int64(1034), np.int64(1053)] [1.01172 1.0246 ]
+Fig6 row 216 speed 0.145041
+range pixels, forces nN [np.int64(688), np.int64(738)] [0.80356 0.83076]
+range pixels, forces nN [np.int64(928), np.int64(976)] [0.94278 0.9734 ]
+range pixels, forces nN [np.int64(1029), np.int64(1050)] [1.00836 1.02255]
+Fig6 row 218 speed 0.144791
+range pixels, forces nN [np.int64(683), np.int64(738)] [0.80089 0.83076]
+range pixels, forces nN [np.int64(921), np.int64(974)] [0.9384 0.9721]
+range pixels, forces nN [np.int64(1022), np.int64(1045)] [1.00367 1.01916]
