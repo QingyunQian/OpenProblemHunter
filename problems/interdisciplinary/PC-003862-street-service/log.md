@@ -1,0 +1,11 @@
+# PC-3862 · Research record
+
+This partial public record summarizes AI-assisted work. It omits private conversation, internal reasoning and machine identifiers. Times are UTC, 2026-12-29. Entries may record completion of a group of steps.
+
+- By 21:16, checked the street-length alternative against the question and obtained Harvard Dataverse metadata for the worldwide v3 indicator file. At 21:17:14–21:18:27 the public indicators and definitions were retrieved and their digests recorded.
+- By 21:23, examined the urban-scaling reviews and the meaning of the GHS polygon, built surface and street totals. At 21:31:04–11, counted 10,351 distinct centres and 11 country samples with at least 100 centres having at least 100,000 residents.
+- At 21:31:51–52, performed a remote CPU fit with paired delete-one-city errors. The 3,435-city comparison gave exponent RMS .1052 for resident hierarchy and .0581 for built-surface coverage. Searched for the road-spacing estimate, settlement-density theory and previous worldwide street-indicator regressions. Checked the distinction between lane length and centreline length.
+- At 21:34:35–36, ran the version adding a separate topology diagnostic using consolidated junctions. The India minus US contrast in road exponents was .19452. Its gap to the resident model was .22055 and to the junction model .00574. The verifier repeats restrictions to smaller and larger cities, omits China and India in turn and compares analytic deletion formulas to a direct refit. The junction diagnostic is explicitly distinguished from settlement-only predictions.
+- The global test uses a different set of countries, variables and mechanisms from the separate Moroccan and Spanish scale-by-scale geometry comparison in PC-7810. Neither sample is used to estimate coefficients for this test.
+
+[Boeing 2026](https://journals.sagepub.com/doi/full/10.1177/23998083261446991) · [Data and boundary documentation](https://github.com/gboeing/street-network-models) · [Indicators](https://dataverse.harvard.edu/api/access/datafile/11058506) · [Metadata](https://dataverse.harvard.edu/api/access/datafile/11058507) · [Louf and Barthélemy](https://arxiv.org/pdf/1401.8200) · [Mathematical-model review](https://arxiv.org/pdf/2111.08365) · [Urban Scaling Laws](https://arxiv.org/pdf/2404.02642)
