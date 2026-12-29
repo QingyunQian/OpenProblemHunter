@@ -385,10 +385,12 @@ def check_hygiene_and_privacy(
         (
             "private_ip",
             re.compile(
-                r"\b(?!(?:10\.0\.0\.0|172\.16\.0\.0|192\.168\.0\.0)\b)"
+                # Exactly four dotted octets: skip DOIs/version strings such as
+                # "doi=10.1.1.519.1668" (no leading "digit." and no trailing ".digit").
+                r"(?<![\d.])(?!(?:10\.0\.0\.0|172\.16\.0\.0|192\.168\.0\.0)\b)"
                 r"(?:10\.(?:[0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])"
                 r"|192\.168|172\.(?:1[6-9]|2\d|3[01]))"
-                r"\.\d{1,3}\.\d{1,3}\b(?!/\d{1,2}\b)"
+                r"\.\d{1,3}\.\d{1,3}\b(?!/\d{1,2}\b)(?!\.\d)"
             ),
         ),
         (
