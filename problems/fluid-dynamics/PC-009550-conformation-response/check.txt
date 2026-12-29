@@ -1,0 +1,8 @@
+300 relative-entropy and coercivity checks passed.
+history length 1 homogeneous norm 1.14601919 omitted tail 3.00760277
+history length 4 homogeneous norm 0.25586455 omitted tail 0.37217607
+history length 8 homogeneous norm 0.00662808 omitted tail 0.00806604
+history length 16 homogeneous norm 0.00000119 omitted tail 0.00000132
+Wi 0.01 sPTT exclusion margin 0.764086
+Wi 0.1 sPTT exclusion margin 0.413989
+Wi 1.0 sPTT exclusion margin -3.162866
