@@ -1,0 +1,2 @@
+surface operator change zero, pairing change -a X-b Y
+quotient minor determinant 7/(4*(t**8 + 4*t**6 + 6*t**4 + 4*t**2 + 1))
