@@ -1,18 +1,24 @@
-# PC-5958 · Amplitude-sensitive flux and rotor braking in a rotating resonator
+# PC-5958 · A positive magnetic increment and shared loss in a rotating-resonator envelope
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Official problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-005958/) · [Solution](proof.md) · [Verification](verify.py) · [Output](check.txt) · [Partial research record](log.md)
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-005958/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14074#issuecomment-8213727957) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/9f510da02e022cfbaeac44e16213520eca090877/problems/nonlinear-dynamics/PC-005958-transient-amplification)
 
-An amplitude-dependent mutual coupling can overcome the added Rayleigh-scale loss before rotor braking terminates the runaway. The old common factor fails with this loss. A reciprocal magnetic coenergy model with the full loss gives a 4.06 V peak at 3.772 s versus 4.43 V at 3.776 s in the figure. The circuit log growth rate rises from 3.14 to 13.58 per second between 3.00 and 3.72 s. The additional loss at the sampled peak is 24.26 ohms.
+**Partial result.** The previous mutual-only increment violates monotonic magnetic energy. Completing the rotor block and charging loss to the entire shared field gives a refitted frozen envelope peak of 4.142 V at 3.776 s versus 4.43 V at 3.776 s, with minimum rotor frequency 614.0 Hz. The peak deficit is about 6.5%.
+
+A conditional envelope model and a necessary matrix constraint. This does not establish microscopic permeability, verify an exact time-domain circuit or identify a unique source of the transient.
+
+The review correctly excludes the earlier coenergy increment. I supply the minimal positive rotor correction, its common-field loss and a new autonomous fit including rotor feedback on that field. The old time-domain agreement is withdrawn.
+
+[Derivation](proof.md) · [Record](log.md)
 
 ## Reproduction
 
-Run `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B verify.py` (NumPy 2.2.6, SciPy 1.15.3 tested). This tests the original common factor with magnetic loss, refits that control, integrates the reciprocal circuit with two eddy-current truncations and two tolerances, and checks positivity along each trajectory. The option `--refit` repeats the joint fit through 3.97 s. Use the supplied constants for the table. Local least-squares fits can differ slightly.
+Python 3 with NumPy and SciPy. Run python3 -B field.py for the shared-field fit and python3 -B audit.py for the control. Compare [field.txt](field.txt) and [audit.txt](audit.txt). Both read V.dat, motor.dat, freq.dat and R.dat from the original figure extraction. The optimizer may follow slightly different paths. The historical solver outputs and pass messages belong to the earlier version. Where they differ, this revision supersedes their interpretations.
 
-The paired columns of [V](V.dat), [motor](motor.dat), [frequency](freq.dat) and [apparent resistance](R.dat) are seconds and volts, Hz, Hz or ohms. These are plotted vertices with sparse or simplified line segments. They are not oscilloscope samples. To reproduce them use the arXiv PDF linked below (SHA-256 `533c17dcb21db618034d1615f333b2ef54b464df011b82d4a344d8b3e038c184`) and run `python3 -B extract.py paper.pdf` with Poppler's pdftocairo in a fresh directory. [Extraction](extract.py) locates the paths by their initial coordinates on pages 5 and 14. Axis tick calibration is linear except for the log voltage. SVG formatting or coordinates may vary with Poppler version. The rounded digits preserve the extraction and do not represent instrument precision.
+## Sources
 
-## Sources and scope
+[Official statement](https://openrsi.foundation/openrsi-physics/commons/p/PC-005958/)
 
 - [Cromb et al., Creation of a black hole bomb instability in an electromagnetic system](https://arxiv.org/pdf/2503.24034), Figs. 3, 4, 12 and 13, Table I and induction model. All experimental coordinates are read from these published graphics.
 - [NIST DLMF §10.21, Eq. 10.21.15](https://dlmf.nist.gov/10.21), Bessel product used for the independent circuit solver.

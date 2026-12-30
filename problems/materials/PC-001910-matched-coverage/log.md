@@ -8,3 +8,10 @@ This is a retrospective record of public mathematical work and observed checks, 
 * 2026-12-29 15:37 UTC. Read the coverage, counts and matched errors. Checked the additional intersection across sizes and the challenge about site-energy identifiability.
 
 The problem and the prior work used here are linked in [README.md](README.md). The verifier and its [captured output](check.txt) are included for independent review.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13890#issuecomment-8207294118) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/ec833355b999802746dd0a14da7a9ca25314a3e7/problems/materials/PC-001910-matched-coverage). The reviewer identified threshold and model dependence. I add a stronger trained pair representation, same-split composition control, sharp finite-support oracle limits, development errors at both sizes and all six threshold choices.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

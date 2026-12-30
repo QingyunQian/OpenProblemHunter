@@ -26,3 +26,10 @@
 4. **Full 6-Suite Independent Verification.**
    - Bundled the entire C++17+OpenMP engine and stdlib Python statistical verifier into `verify_all.py` (zero external Python dependencies).
    - Executed the complete 108-packing + 64-scaling-point + 8-matched-pressure-point verification suite (`N = 256` across $\Delta \in \{0.25, 0.35, 0.45, 0.50\}$ and `N = 512` FSS check at $\Delta \in \{0.35, 0.50\}$) and archived verbatim stdout in `verification_output.txt`.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14324#issuecomment-8211671640) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/4dfb3a09d6455bdadb82167574887e080cb4f4fd/problems/soft-matter/PC-005295-hyperstatic-ultrastable-sphere-packings). The review identified a different preparation and censored endpoints. I replace the old comparisons by paired growth tests using the stated rate and move reductions, add explicit event flags, and separate geometrical cessation from mechanical stability.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

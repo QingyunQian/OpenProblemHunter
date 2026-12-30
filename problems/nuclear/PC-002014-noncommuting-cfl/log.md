@@ -16,3 +16,10 @@ Tue Dec 29 13:15:47 UTC 2026
 ```
 
 - By 13:16 completed the arbitrary matched-vertex small-amplitude argument and the momentum-linear bound. The three numeric parameter sets test algebra only.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13761#issuecomment-8206591897) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/5acb45afed8ab6c843c6cab5e6b743c42dc98842/problems/nuclear/PC-002014-noncommuting-cfl). The freely adjusted sixth-order completion is withdrawn as evidence for dense QCD. The new obstruction uses the same untruncated potential on the neutral and spatial directions. It does not assign Wilson coefficients after choosing a condensate.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

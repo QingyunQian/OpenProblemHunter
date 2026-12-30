@@ -20,3 +20,10 @@ PASS
 ```
 
 - By 12:26 documented the unsuccessful universal-shape tests and the distinction between a possible nonsinglet peak and a physical QCD prediction.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13642#issuecomment-8205494785) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/a33ba1b6fa2e839485dd575b036d926979e9364b/problems/nuclear/PC-002885-pairing-stiffness). The review identified the fixed-exponent ambiguity. I free the exponent, change the pressure denominator to the integral from onset and include an explicit shell gap equation and a cross-system prediction. I withdraw the two-colour pressure exclusion.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

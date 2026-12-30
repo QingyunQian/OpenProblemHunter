@@ -14,3 +14,10 @@ References and problem links appear in [README.md](README.md).
 ## Revision · 2026-12-30
 
 Included the full loss ratio suggested in review. The original model failed. Tested a separate mutual increment, then used a coenergy derivative so that both couplings and the radial flux correction follow from one expression. Checked the power balance analytically and the Schur complement on sampled states. Reran the fit, controls and circuit integrations on a remote CPU. The measured curve does not independently establish the fitted mutual response.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14074#issuecomment-8213727957) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/9f510da02e022cfbaeac44e16213520eca090877/problems/nonlinear-dynamics/PC-005958-transient-amplification). The review correctly excludes the earlier coenergy increment. I supply the minimal positive rotor correction, its common-field loss and a new autonomous fit including rotor feedback on that field. The old time-domain agreement is withdrawn.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

@@ -1,106 +1,31 @@
-# A noncommuting spatial gluon phase in a matched three-flavor Landau theory
+# PC-2014 · An inertia obstruction for weak neutral gluon condensates on a regular gapless branch
 
-I give an existence construction in a specified effective theory. It is a family of high-density Landau completions with **matching through fourth order in homogeneous spatial color potentials**, and the ordinary non-Abelian magnetic energy. Its higher-order Wilson coefficients are specified below. The answer in this theory is affirmative, with nonzero color magnetic curvature and no negative fluctuation eigenvalue. The construction also identifies what it would take to infer such a phase in microscopic QCD. Matching the screening tensor alone would not suffice.
+**Partial result.** A local obstruction only. The screening input is from the published neutral NJL calculation. I do not establish an obstruction at finite amplitude outside the ball or exhibit a stable microscopic solution.
 
-## Matched input and degrees of freedom
+The freely adjusted sixth-order completion is withdrawn as evidence for dense QCD. The new obstruction uses the same untruncated potential on the neutral and spatial directions. It does not assign Wilson coefficients after choosing a condensate.
 
-Work at cold neutral gapless CFL stresses in the interior of a regular branch. Gauge color, keep electric charge as a neutralized global charge (no propagating photon), and use local neutral equilibrium for the temporal variables. The EFT is for the locked color order and its spatial currents. Singlet superfluid motion can be included with a separate positive acoustic action.
+## Input and domain of the obstruction
 
-Here is a prescription for the matching, including the variables eliminated below. Write $\xi$ for the three gaps, any other retained massive gap components, the electric chemical potential and the eight color chemical potentials in the locked frame. The reference function $W(\xi,A)$ is the homogeneous grand potential of dense three-flavor matter in constant spatial color sources, without the pure spatial Yang–Mills energy. One may use the dense mean-field matching of [Fukushima, especially Eqs. (69)–(72) and Figs. 14–17](https://arxiv.org/pdf/hep-ph/0506080). Namely use the diquark cost, electron grand potential and Nambu–Gor'kov determinant with the antisymmetric gaps $\sum_{I=1}^3\Delta_I\epsilon_{Iab}\epsilon_{Ifg}$, chemical shifts $-Q_f\mu_e+\mu_aT_a-\delta_{fs}M_s^2/(2\mu)$, and the spatial source inserted as in Eq. (70) with the conjugate coupling on the hole block. Use a fixed regulator and the normal-state magnetic subtraction of that prescription. Equivalently the construction takes the corresponding renormalized static vertices as input. Use the same scheme throughout. The proof is uniform in their values, including the quartic coefficients.
+Use a gauge-fixed homogeneous thermodynamic potential $W(A,\xi)$ including the Yang–Mills term. The coordinates $\xi$ include all independent gap amplitudes and chemical potentials for the neutrality constraints, after removing exact redundant directions. Impose **all** $W_\xi=0$, with the chemical potential equations expressing vanishing charges. One must not minimize in the chemical potentials. Let $(0,\xi_0)$ be an isotropic solution. The mixed spatial-scalar Hessian vanishes there by rotations. Work in fixed units with canonical spatial coordinates and fixed Euclidean coordinates for $\xi$.
 
-Write $A_i$ for the locked-frame connection, absorbing the color coupling and multiplying the whole static energy, including $W$, by $g^2$ so that the Yang–Mills coefficient below is canonical. With a color frame $U$ of the nonsingular CFL order, $A_i=U^\dagger g{\cal A}_i U+iU^\dagger\partial_iU$ in a convention where $D_i=\partial_i-ig{\cal A}_i$. Equivalently use the conjugate of the antitriplet frame. This definition keeps spatially varying gap orientation. Local color transformations cancel in $A$. The fixed flavor axes are selected by the mass and chemical stress. Parity implies $W(\xi,-A)=W(\xi,A)$ for scalar gap variables, with parity-related auxiliary components transformed as appropriate.
+As a concrete screening input, take [Fukushima, Fig. 14 and Sec. III](https://arxiv.org/pdf/hep-ph/0506080#page=14), $\mu=500$, cutoff 800, zero-stress reference gap 25, $T=0.5$, $M_s^2/\mu=100$, all energies in MeV. This is inside the reported negative 1,2 screening region at that temperature and below the reported endpoint of the coupled solution. I use **only the sign** from the published calculation, not a precision mass extracted from pixels. The additional regularity hypothesis below is explicit. I have not reconstructed the numerical gap/charge Hessian from that figure.
 
-The matching conditions used are the following.
+## Full-potential test
 
-* $\xi_0$ solves all gap and neutrality equations $W_\xi(\xi_0,0)=0$. The susceptibility block is nonsingular on the neutralized charges and the neutral massive-gap Hessian is positive. Remove exact symmetry directions before this test. Work away from singular gap thresholds, with smooth static vertices through the indicated orders. At nonzero cold temperature the regulated fermionic determinant has a smooth expansion. At strictly zero temperature the same construction applies on smooth branches. It makes no Taylor expansion at the threshold singularity.
-* Compute the static color matrix as $\frac13\sum_i W_{A_i^a A_i^b}(\xi_0,0)$ in this normalization. In the conventional color basis $T_a=\lambda_a/2$ the $1,2$ pair is an unmixed degenerate block $-m^2 I$ with $m^2>0$. This is the gCFL instability of Fig. 14 of the cited calculation, for example at cold stresses beyond the onset on its unstable side. Other blocks may be negative, including the mixed Cartan block. No sign is assumed for them.
-* Match **all** zero-momentum vertices of $W$ through degree four in $A$ at nearby $\xi$, before solving for $\xi$. More precisely take
-$$
- W_4(\xi,A)=W(\xi,0)+\tfrac12W_{AA}(\xi,0)[A,A]
-            +\tfrac1{24}W_{AAAA}(\xi,0)[A,A,A,A].
-$$
-These are simultaneous color and space derivatives of the same potential. An equivalent determinant prescription for a source variation $V$ linear in $A$ in the inverse quark propagator is to expand $-\frac T2\operatorname{Tr}\log(1+S_0 V)$, with $\operatorname{Tr}$ per volume including frequency, internal and momentum sums. Its even terms are $T\operatorname{Tr}(S_0 V)^2/4$ and $T\operatorname{Tr}(S_0 V)^4/8$ before the prescribed subtractions. This includes noncommuting insertions. More microscopic matching data can replace this prescription without changing the argument.
+Assume $W$ is twice continuously differentiable and the reference block $B_0=W_{\xi\xi}$ is invertible. Put $b=\sigma_{\min}(B_0)>0$. Let $U$ be a physical spatial subspace on which $W_{AA}\le-a I$, $a>0$, at the reference. One may choose the negative color pair for a spatial polarization. Denote the full Hessian by $H$ and $\delta=\|H(A,\xi)-H(0,\xi_0)\|_2$. Then
+$$\delta<\min(a,b)\quad\Longrightarrow\quad
+ n_-\big(W_{AA}-W_{A\xi}W_{\xi\xi}^{-1}W_{\xi A}\big)\ge\dim U.$$
 
-These are local constitutive and regularity conditions, not assumed signs of the nonlinear response. In particular the solution does not require taking an unpaired pressure as the gapless reference. At small $A$ solve
-$$
- (W_4)_\xi(\xi(A),A)=0,\qquad W_N(A)=W_4(\xi(A),A).
- \tag{1}
-$$
-This is a local implicit function with the gap-minimum and charge-stationarity signatures just stated. For instance its leading displacement is $-\tfrac12 W_{\xi\xi}^{-1} W_{\xi AA}[A,A]+O(|A|^4)$ at the original state. This feeds back into the quartic vertex, even in the channels that have no linear charge response. Below all added terms are independent of $\xi$, so (1) remains the **exact** self-consistency prescription of the model. The neutral-gap signature persists by continuity. In the spatial EFT (1) is applied locally, a static local-density truncation.
+Indeed, if $q$ eigenvalues of $B_0$ are negative, its perturbed block still has exactly $q$ by the singular gap. On the direct sum of $U$ and the negative eigenspace of $B_0$ the original quadratic form is at most $-\min(a,b)$ times the squared norm. This subspace stays negative. Completing the square in $\xi$ splits the inertia of $H$ into the inertia of its nuisance block and that of the displayed Schur complement. The latter is exactly the constrained Hessian by differentiating $W_\xi(A,\xi(A))=0$. Thus any stationary spatial solution within the ball retains a negative homogeneous mode. A positive gradient penalty cannot repair the zero wave vector. No restriction on commutators or alignment of the fields is needed. The bound can be sharp for general blocks. Starting from $-I_2$ add a unit rank-one projector with nonzero first component. The scalar second block remains negative but the profiled eigenvalue becomes zero at norm one.
 
-## An explicit completion and stationary point
+## A source-space sufficient condition
 
-Use $\langle B,C\rangle=2\operatorname{tr}(BC)$ on Hermitian color matrices and the bracket $[B,C]_c=-i(BC-CB)$. Write $A=P+Q$ where
-$$
- P_i=u_i T_1+v_i T_2,\qquad Q_i\perp T_1,T_2,\qquad
- L=|u|^2+|v|^2,\quad D=(|u|^2-|v|^2)^2+4(u\cdot v)^2 .
-$$
-Here $Q$ denotes the other color fields, not electric charge. Put $C(A)_{ij}=[A_i,A_j]_c$, $(dA)_{ij}=\partial_i A_j-\partial_j A_i$, with two-form norm summed over $i<j$. The energy is
-$$
- \int d^3x\left\{
- W_N(A)+\tfrac12|dA+C(A)|^2+\tfrac12|\nabla A|^2
- +\tfrac{\lambda}{6}L^3+\tfrac{\eta}{4}LD+
- \tfrac{c}{2}L^2|Q|^2+\tfrac16 c_Q |Q|^6
- \right\} . \tag{2}
-$$
-Here $\nabla$ is an ordinary gradient of the invariant locked variable. Use periodic boundary conditions or compactly supported variations. The extra gradient stiffness is a medium term. The conservative time-derivative completion for these slow variables is $\frac12\sum_i|\dot A_i|^2$ in the locked frame. They describe the spatial gauge polarizations after temporal and gap variables have been eliminated. This is a medium EFT with a preferred rest frame.
+If $\|\nabla^3W\|\le C$ throughout the straight segment from the reference, it suffices to have $\|(A,\xi-\xi_0)\|<\min(a,b)/C$. This uses the actual shifted gaps and charges, not their frozen values. On a smooth neutral branch with $\|W_{\xi\xi}^{-1} W_{\xi A}\|\le L$ along a radial path it suffices that $|A|\sqrt{1+L^2}<\min(a,b)/C$.
 
-For an arbitrarily small fixed scale $r>0$ set
+For example, for an affine Hermitian Nambu Hamiltonian of dimension $d$ with unit-direction source norm bounded by $M$, the regulated term $-(T/2)\sum_n\int\log\det(i\omega_n-H_{\rm NG})\,d^3p/(2\pi)^3$ has third derivative bounded by
 $$
- P^0_1=\frac r{\sqrt2}T_1,\quad P^0_2=\frac r{\sqrt2}T_2,\quad
- P^0_3=0,\quad Q^0=0,\qquad
- F(r)=W_N(P^0)+r^4/8 .
+ dM^3\frac{\Lambda^3}{6\pi^2}\frac{7\zeta(3)}{4\pi^3 T^2}.
 $$
-Specify
-$$
- \lambda=-F'(r)/r^5,\quad \eta=2m^2/r^4,\quad
- c=(M_-+300r^2)/r^4,\quad c_Q=m^2/r^4,
-$$
-where $M_-\ge0$ bounds the magnitude of the negative part of the $Q$ Hessian of $W_N$ at this point, for example its operator norm. These are constants in (2), without further field dependence. Since $F'(r)=-m^2r+O(r^3)$, $\lambda>0$ at sufficiently small $r$. In particular this is a choice of sixth-order interactions in a matched EFT. They can be large and are not inferred from the quadratic or quartic matching.
+The two cyclic orderings after three derivatives cancel the prefactor one half in the bound. Each resolvent norm is at most $1/|\omega_n|$ and the odd-frequency sum gives the stated factor. Add bounds for any non-loop, counterterm and other sectors separately. Finite temperature is important. This does not provide a zero-temperature estimate through gap closing. Without measured $b$ and full derivative bounds there is no numerical exclusion radius claimed. A finite-amplitude solution may evade the test. The archived designed completion cannot decide that question.
 
-The residual diagonal relabeling about $T_3$ is a simultaneous color and flavor phase in the diagonal CFL frame. It rotates $(u,v)$, and (1) preserves this symmetry. Together with spatial rotations it makes the equal orthogonal frame stationary in every shape direction: a gradient at this frame must be fixed by the diagonal planar rotation, hence lies in the span of the radial and in-plane rotational directions, and the latter derivative vanishes. The $Q$ derivative at every $P$ vanishes as well. A $2\pi$ internal rotation changes sign on $4,5,6,7$ alone. A $\pi$ internal rotation followed by spatial inversion leaves $P$ fixed and changes sign on the two Cartan components. Thus no $P,Q$ mixed Hessian occurs in the homogeneous part. These symmetries also hold for the magnetic commutator norm.
-
-Now $|C(P)|^2=(L^2-D)/4$. At $P^0$ the radial equation is exactly $F'(r)+\lambda r^5=0$. Terms with derivatives give no additional first variation at a constant field after integration. This proves stationarity in all directions with (1) imposed. The condensation energy is $-m^2r^2/3+O(r^4)$ relative to the gapless state. In the unitary color frame these are stationary spatial gluons. Invariantly $C_{12}=r^2 T_3/2$ and $2\operatorname{tr}C_{12}^2=r^4/4$. Thus the phase cannot be unwound into a pure-gradient Goldstone current. It has a selected spatial plane, with an unbroken combined planar rotation.
-
-## Stability including spatial variations
-
-At $Q=0$ the six $P$ components split into the three rotations of the frame and three normal directions. The rotation Hessian and its mixed entries vanish by invariance and stationarity. For the other three rescale $P=r\,p$ and the energy by $r^{-2}$ after subtracting the zero-current constant. Its homogeneous restriction converges in $C^2$ near the unit frame as $r\to0$ to
-$$
- -\tfrac12m^2 L(p)+\tfrac16m^2 L(p)^3+\tfrac12m^2 L(p)D(p).
-$$
-The first two terms have positive second derivative in $L$ at 1. The last is a positive sum of two squares to second order. The three differentials of $L$, $|u|^2-|v|^2$ and $2u\cdot v$ are independent at the equal orthogonal frame. Thus for sufficiently small fixed $r$ there are exactly three rotation zeros and three positive shape eigenvalues. This reasoning retains any finite matched quartic vertex.
-
-For a fluctuation $x+y$, with $x$ in the first two colors and $y$ in the other six, the **quadratic energy** in $y$ from $W_N$ and the added local interactions is at least $150r^2|y|^2$. The remaining homogeneous magnetic terms are
-$$
- \tfrac12|\mathcal L y|^2+\langle C(P^0),C(y)\rangle,\qquad
- (\mathcal Lw)_{ij}=[P^0_i,w_j]_c+[w_i,P^0_j]_c .
-$$
-The second term is bounded below by $-r^2|y|^2$. Indeed $|[B,C]_c|\le|B||C|$ by diagonalizing $B$ and using $(b_i-b_j)^2\le2\operatorname{tr}B^2$.
-
-It remains to control the momentum-linear terms. This matters in a non-Abelian background even when the homogeneous spectrum is positive. They are the integral of
-$$
- \langle dx,\mathcal L y\rangle+\langle dy,\mathcal L x\rangle+
- \langle dy,\mathcal L y\rangle,
-$$
-since $\mathcal L x$ is in color 3. The absolute value of the first and third integrands is bounded separately by $2r|y||\nabla(x+y)|$, using $|dw|\le\sqrt2|\nabla w|$ and $|\mathcal Lw|\le\sqrt2 r |w|$. In the second integrate by parts. The resulting contractions are those of $y_j$ with
-$$
- -\sum_i\left([P^0_i,\partial_i x_j]_c+[\partial_i x_i,P^0_j]_c\right),
-$$
-bounded in the integral by $(1+\sqrt3)r|y||\nabla x|$. Their sum in absolute value is therefore bounded after integration by
-$$
- 8r |y||\nabla(x+y)|\le
- \tfrac14|\nabla(x+y)|^2+64r^2|y|^2 .
-$$
-Dropping the nonnegative $\tfrac12|d(x+y)|^2$, the quadratic energy still bounds
-$$
- \int d^3x\left[
-  \tfrac14|\nabla(x+y)|^2+85r^2|y|^2+
-  c_0|x_{\rm normal}|^2\right],\qquad c_0>0 .
-$$
-This proves absence of any negative mode for **every** wave vector of the EFT. With the stated kinetic term the squared frequencies are the Hessian eigenvalues, bounded below by $|\mathbf k|^2/2$ at nonzero momentum. At zero momentum the 24-mode color sector has three rotational zeros and 21 positive modes. At the original uniform gapless point the matched negative $1,2$ modes and any other negative color modes are present. Thus they have all been removed. The eliminated neutral gaps are locally stable at fixed current by the signature condition, and the positive acoustic spectator has no negative mode.
-
-## Interpretation and checks
-
-[Earlier work on gluonic instabilities](https://arxiv.org/pdf/hep-ph/0602251) motivates looking for spatial order, and [the CFL meson-current calculation](https://arxiv.org/pdf/hep-ph/0603257) addresses a competing current resolution. The noncommuting order above has nonzero gauge curvature. The result concerns a specified completion and regular matching regime. The construction leaves the microscopic sixth-order and derivative matching open. It does not establish that this phase wins in QCD, that the order is globally preferred among other phases, or that gapless-quark transport is described by the conservative kinetic term. Spatial gradients, including those corresponding to nonuniform condensate orientation, were retained in the stability proof. Local neutrality is the stated static effective approximation.
-
-[verify.py](verify.py) checks the commutator normalization and independently constructs the complex Hermitian 24-component Fourier Hessian for quadratic test reference potentials with all eight initial color modes negative. Its test parameter tuples are synthetic checks of the inequalities, not extracted microscopic parameters. Arbitrary regular matched vertex values are covered by the analytic small-$r$ argument.
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-002014/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13761#issuecomment-8206591897) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/5acb45afed8ab6c843c6cab5e6b743c42dc98842/problems/nuclear/PC-002014-noncommuting-cfl) · [Sources and checks](README.md)

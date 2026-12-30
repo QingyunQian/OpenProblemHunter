@@ -24,3 +24,10 @@
 
 5. **Final Verification Gate:**
    - Executed the complete 7-suite deterministic verification script `verify_all.py` (exit code 0, `ALL 7 VERIFICATION SUITES PASSED`, all 5 slab heights $T_{\max} \in \{0.30, 0.50, 0.70, 1.00, 1.20\}$ verified, echo amplification $T_{\max}=1.20 / T_{\max}=0.50$ measured $7.837\times$ vs. analytical $7.576\times$) and archived full stdout verbatim in `verification_output.txt`.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14290#issuecomment-8211262111) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/045e3eb20c945e80df72ed7a7bf586e7ed5c1b2a/problems/gravitation/PC-015038-desitter-slab-sj-entropy). The review identified a previous-octave comparison and overstated edge and fixed-x agreement. I replace them with a three-basis calculation and two explicit extrapolation families. The claimed universal agreement and exact asymptotics are withdrawn.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

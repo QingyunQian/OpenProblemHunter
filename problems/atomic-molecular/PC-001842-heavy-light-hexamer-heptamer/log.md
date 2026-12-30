@@ -28,3 +28,10 @@
 
 ## Phase 5: Portable Self-Contained Verification Suite & Final Audits
 - Replaced all platform-specific BLAS/LAPACK calls with a zero-dependency Householder+QL symmetric eigensolver (verified to $10^{-14}$), assembled the self-contained `verify_all.py`, executed all four pillars from scratch to capture `verification_output.txt`, exported the full redacted session trajectory from the live session transcript, generated `SHA256SUMS`, and ran strict repository CI and zero-leak audits.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13884#issuecomment-8207956820) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/1aede49c0ac58cd4096c965cc3c7f67ee9b19fd0/problems/atomic-molecular/PC-001842-heavy-light-hexamer-heptamer). The reviewer identified core nonconvergence and the invalid wave-packet inference. I withdraw the energy tables, scattering-length estimates and exclusions. In place of the incomplete scan I derive a degree-resolved antisymmetry test for arbitrary geometry.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

@@ -1262,7 +1262,9 @@ struct AQSShearResult {
     double G0 = 0.0;
     double gamma_cc = 0.0;       // first contact change (made or broken)
     double gamma_brk = 0.0;      // first contact break
+    bool gamma_nl10_observed = false;
     double gamma_nl10 = 0.0;     // |dsigma - G0*gamma| / (G0*gamma) >= 0.10
+    bool gamma_y_observed = false;
     double gamma_y = 0.0;        // first plastic stress drop
     double sigma_y = 0.0;        // peak shear stress up to gamma_max
     double nbroke_at_nl10 = 0.0; // number of contacts broken before 10% nonlinearity (self-stress buffering!)
@@ -1281,6 +1283,7 @@ struct AQSShearResult {
 struct AQSCompResult {
     double K0 = 0.0;
     double eps_cc = 0.0;         // first contact change
+    bool eps_nl10_observed = false;
     double eps_nl10 = 0.0;       // |dP - K0*eps| / (K0*eps) >= 0.10
     double dev_at_1e3 = 0.0;     // signed (K_sec / K0 - 1) at eps_V = 1e-3
     double dev_at_5e3 = 0.0;     // signed (K_sec / K0 - 1) at eps_V = 5e-3
@@ -1356,7 +1359,7 @@ static AQSShearResult run_aqs_shear(
 
     res.gamma_cc = grid.back();
     res.gamma_brk = grid.back();
-    res.gamma_nl10 = grid.back();
+    res.gamma_nl10 = grid.back(); // restricted follow-up, use gamma_nl10_observed
     res.gamma_y = grid.back();
 
     for (double g_next : grid) {
@@ -1401,12 +1404,12 @@ static AQSShearResult run_aqs_shear(
         if (!got_cc && (nb + nm > 0)) { res.gamma_cc = cur_g; got_cc = true; }
         if (!got_brk && nb > 0) { res.gamma_brk = cur_g; got_brk = true; }
         if (!got_nl && std::abs(signed_dev) >= 0.10) {
-            res.gamma_nl10 = cur_g;
+            res.gamma_nl10_observed = true; res.gamma_nl10 = cur_g;
             res.nbroke_at_nl10 = double(nb);
             got_nl = true;
         }
         if (!got_y && cur_g >= 5e-5 && (dsig < prev_dsig - 1e-4 * std::max(1e-12, std::abs(prev_dsig)))) {
-            res.gamma_y = cur_g;
+            res.gamma_y_observed = true; res.gamma_y = cur_g;
             got_y = true;
         }
         if (std::abs(cur_g - 1e-3) < 1e-6) {
@@ -1480,7 +1483,7 @@ static AQSCompResult run_aqs_comp(
         diff_contacts(c0, ck, nb, nm);
 
         if (!got_cc && (nb + nm > 0)) { res.eps_cc = eps_V; got_cc = true; }
-        if (!got_nl && std::abs(signed_dev) >= 0.10) { res.eps_nl10 = eps_V; got_nl = true; }
+        if (!got_nl && std::abs(signed_dev) >= 0.10) { res.eps_nl10_observed = true; res.eps_nl10 = eps_V; got_nl = true; }
         if (std::abs(eps_V - 1e-3) < 1e-6) {
             res.dev_at_1e3 = signed_dev;
             res.d2na_at_1e3 = std::sqrt(d2_sum / N);
@@ -2266,8 +2269,8 @@ static void write_mech_json(std::ostream& os, const ExactMechAnalysis& m) {
 
 static void write_aqs_sh_json(std::ostream& os, const AQSShearResult& a) {
     os << "{\"G0\":" << a.G0 << ",\"gamma_cc\":" << a.gamma_cc
-       << ",\"gamma_brk\":" << a.gamma_brk << ",\"gamma_nl10\":" << a.gamma_nl10
-       << ",\"gamma_y\":" << a.gamma_y << ",\"sigma_y\":" << a.sigma_y
+       << ",\"gamma_brk\":" << a.gamma_brk << ",\"gamma_nl10\":" << a.gamma_nl10 << ",\"gamma_nl10_observed\":" << int(a.gamma_nl10_observed)
+       << ",\"gamma_y\":" << a.gamma_y << ",\"gamma_y_observed\":" << int(a.gamma_y_observed) << ",\"sigma_y\":" << a.sigma_y
        << ",\"nbroke_at_nl10\":" << a.nbroke_at_nl10
        << ",\"d2na_at_1e3\":" << a.d2na_at_1e3
        << ",\"dev_at_1e3\":" << a.dev_at_1e3 << ",\"dev_at_5e3\":" << a.dev_at_5e3
@@ -2276,7 +2279,7 @@ static void write_aqs_sh_json(std::ostream& os, const AQSShearResult& a) {
 
 static void write_aqs_cp_json(std::ostream& os, const AQSCompResult& a) {
     os << "{\"K0\":" << a.K0 << ",\"eps_cc\":" << a.eps_cc
-       << ",\"eps_nl10\":" << a.eps_nl10
+       << ",\"eps_nl10\":" << a.eps_nl10 << ",\"eps_nl10_observed\":" << int(a.eps_nl10_observed)
        << ",\"dev_at_1e3\":" << a.dev_at_1e3 << ",\"dev_at_5e3\":" << a.dev_at_5e3
        << ",\"d2na_at_1e3\":" << a.d2na_at_1e3 << ",\"dZ_at_5e3\":" << a.dZ_at_5e3
        << ",\"nmade_at_5e3\":" << a.nmade_at_5e3 << ",\"nbroke_at_5e3\":" << a.nbroke_at_5e3 << "}";

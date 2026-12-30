@@ -1,0 +1,58 @@
+{"G0":0,"gamma_cc":0,"gamma_brk":0,"gamma_nl10":0.03,"gamma_nl10_observed":0,"gamma_y":0.03,"gamma_y_observed":0,"sigma_y":0,"nbroke_at_nl10":0,"d2na_at_1e3":0,"dev_at_1e3":0,"dev_at_5e3":0,"dZ_at_5e3":0}
+{"G0":0,"gamma_cc":0,"gamma_brk":0,"gamma_nl10":0.03,"gamma_nl10_observed":1,"gamma_y":0.03,"gamma_y_observed":1,"sigma_y":0,"nbroke_at_nl10":0,"d2na_at_1e3":0,"dev_at_1e3":0,"dev_at_5e3":0,"dZ_at_5e3":0}
+0.35 7 initial 0.0008
+cycles 287496 maxgap 0.0576282138 phi 0.6580330735
+cycles 288822 maxgap 0.001271460416 phi 0.7005554267
+sample plain 0.35 7
+tol, contacts, self stresses, fraction B xy 1e-08 59 0 [0. 0.]
+tol, contacts, self stresses, fraction B xy 1e-06 64 0 [0. 0.]
+sample swap 0.34999999999999998 7
+tol, contacts, self stresses, fraction B xy 1e-08 47 0 [0. 0.]
+tol, contacts, self stresses, fraction B xy 1e-06 62 0 [0. 0.]
+cycles 4894 maxgap 8.1712414612411521e-14 phi 0.70161272500743976
+sample aug 0.34999999999999998 7
+tol, contacts, self stresses, fraction B xy 1e-08 130 0 [0. 0.]
+tol, contacts, self stresses, fraction B xy 1e-06 133 0 [0. 0.]
+D seed plain swap augmented fractional-change 0.34999999999999998 7 0.65803307349025575 0.70055542674285187 0.70161272500743976 0.066227144611492372
+0.35 41 initial 0.0008
+cycles 295205 maxgap 0.04144757327 phi 0.6669341822
+cycles 292112 maxgap 0.002316796225 phi 0.7043852637
+sample plain 0.35 41
+tol, contacts, self stresses, fraction B xy 1e-08 71 0 [0. 0.]
+tol, contacts, self stresses, fraction B xy 1e-06 82 0 [0. 0.]
+sample swap 0.34999999999999998 41
+tol, contacts, self stresses, fraction B xy 1e-08 46 0 [0. 0.]
+tol, contacts, self stresses, fraction B xy 1e-06 62 0 [0. 0.]
+cycles 5957 maxgap 9.1260332624187868e-14 phi 0.70591973866238744
+sample aug 0.34999999999999998 41
+tol, contacts, self stresses, fraction B xy 1e-08 120 0 [0. 0.]
+tol, contacts, self stresses, fraction B xy 1e-06 124 0 [0. 0.]
+D seed plain swap augmented fractional-change 0.34999999999999998 41 0.66693418215213196 0.70438526367686149 0.70591973866238744 0.058454878387628639
+0.5 7 initial 0.0008
+cycles 304804 maxgap 0.09538727435 phi 0.6782495653
+cycles 272851 maxgap 0.005586898681 phi 0.7176448852
+sample plain 0.5 7
+tol, contacts, self stresses, fraction B xy 1e-08 48 0 [0. 0.]
+tol, contacts, self stresses, fraction B xy 1e-06 61 0 [0. 0.]
+sample swap 0.5 7
+tol, contacts, self stresses, fraction B xy 1e-08 22 0 [0. 0.]
+tol, contacts, self stresses, fraction B xy 1e-06 26 0 [0. 0.]
+cycles 6809 maxgap 8.8151708155237429e-14 phi 0.72424729970012713
+sample aug 0.5 7
+tol, contacts, self stresses, fraction B xy 1e-08 110 0 [0. 0.]
+tol, contacts, self stresses, fraction B xy 1e-06 111 0 [0. 0.]
+D seed plain swap augmented fractional-change 0.5 7 0.67824956525414903 0.71764488519164027 0.72424729970012713 0.067818302881981429
+0.5 41 initial 0.0008
+cycles 258033 maxgap 0.02930127381 phi 0.6902399983
+cycles 272685 maxgap 0.008908281263 phi 0.7156161234
+sample plain 0.5 41
+tol, contacts, self stresses, fraction B xy 1e-08 29 0 [0. 0.]
+tol, contacts, self stresses, fraction B xy 1e-06 30 0 [0. 0.]
+sample swap 0.5 41
+tol, contacts, self stresses, fraction B xy 1e-08 21 0 [0. 0.]
+tol, contacts, self stresses, fraction B xy 1e-06 22 0 [0. 0.]
+cycles 6975 maxgap 9.7033492352238682e-14 phi 0.71931416765049727
+sample aug 0.5 41
+tol, contacts, self stresses, fraction B xy 1e-08 119 0 [0. 0.]
+tol, contacts, self stresses, fraction B xy 1e-06 123 0 [0. 0.]
+D seed plain swap augmented fractional-change 0.5 41 0.6902399983044416 0.71561612342589509 0.71931416765049727 0.04212182634659789
