@@ -392,6 +392,7 @@ Not in `problems/` (3). These link to their materials in other repositories or i
 | [PC-10443](problems/nuclear/PC-010443-charm-source-duality/) | Compact–molecular duality under resolved production and reversible transport | Grade C | [#13766](https://github.com/OpenRSI-Foundation/physics-commons/issues/13766) |
 | [PC-12104](problems/nuclear/PC-012104-deuteron-gauge-packet/) | A deterministic preparation bound for an incoming deuteron in Hamiltonian QCD | Accepted | [#13497](https://github.com/OpenRSI-Foundation/physics-commons/issues/13497) |
 | [PC-13270](problems/PC-013270-spinodal-pair-transfer/) | A proton-pair harmonic with an explicit spinodal transfer through freeze-out and scattering | Grade C | [#3177](https://github.com/OpenRSI-Foundation/physics-commons/issues/3177) |
+| [PC-13871](problems/nuclear/PC-013871-rprocess-fission-fragment-yields/) | Fragment mass and charge yields from $r$-process fission beyond $N = 184$ | Under review | — |
 | [PC-91150](problems/PC-91150-beta-bin-resolution/) | Exact Critical Limit for Finite Beta-Branch Antineutrino Bin Resolution | No submission | — |
 
 ### Cosmology
