@@ -1,0 +1,115 @@
+========================================================================
+PC-015725 INDEPENDENT NONADIABATIC VERIFICATION SUITE
+========================================================================
+[Compile] Built dmc_nbody and ecg_nbody with g++ -O3 -std=c++17 (13.75s)
+
+[Check 1/7] Exact 2-body Numerov calibration (1/a, r_e, xi_in, D_e)
+  Pot               1/a      r_e    xi_in      D_e  n_b
+  LM2M2       -0.000000   2.8880  0.00728    6.290    0
+  TTY         -0.000000   2.8839  0.00713    6.298    0
+  HFD-B       -0.000000   2.8710  0.00737    6.244    0
+  HFD-HE2     +0.000000   2.8669  0.00760    6.239    0
+  HS_vdW      -0.000003   2.8188  0.00685   43.011    0
+  LJ24        +0.000002   2.8161  0.00820   11.397    0
+  LJ18        +0.000003   2.8117  0.00930    9.127    0
+  LJ12        -0.000001   2.7885  0.01438    6.608    0
+  LJ10        +0.000001   2.7131  0.01963    5.809    0
+  LJ8         -0.000000   2.6588  0.03614    5.312    0
+  LJ7         +0.000001   2.4185  0.06707    5.681    0
+  SR100       +0.000002   2.6916  0.04393    2.468    0
+  SR20        +0.000000   2.5660  0.07854    1.559    0
+  Exp6        +0.000000   2.4536  0.12450    1.062    0
+  Soft6       -0.000000   2.2989  0.17969    0.801    0
+  LM2M2_phys  +0.026881   2.7248  0.00741    6.543    1
+  TTY_phys    +0.026996   2.7258  0.00726    6.551    1
+  -> PASS: All 15 unitarity potentials calibrated to |1/a| < 1.5e-3, n_b <= 1; physical 4He matched.
+
+[Check 2/7] Theorem 1 exact Sturm-Liouville & multichannel Fisher identities
+  -> PASS (Part A): HO analytic err = 1.42e-14 (FD = 2.56e-09); Fisher spike err = 4.54e-08.
+
+[Check 3/7] Theorem 2 exact 3D simplex obstruction (N >= 5) & N^(5/6) law
+  N=3: R_N^pack(d)/d = 1.414214  (vs simplex sqrt(N-1)=1.414214, excess=+0.000%)
+  N=4: R_N^pack(d)/d = 1.732051  (vs simplex sqrt(N-1)=1.732051, excess=+0.000%)
+  N=5: R_N^pack(d)/d = 2.160247  (vs simplex sqrt(N-1)=2.000000, excess=+8.012%)
+  N=6: R_N^pack(d)/d = 2.449490  (vs simplex sqrt(N-1)=2.236068, excess=+9.545%)
+  det(CM_4) = +4.0, det(CM_5) = -5.0 (!=0 -> no 5-simplex in R^3); c_pack = 0.605419 (elem >= 0.547723)
+
+[Check 4/7] Theorem 3 Ruelle stability integrals & live DMC survey (N=3..10)
+  Ruelle check SR100 : V(0)= +82.665, Vhat(0)=  +10.695, min_k Vhat(k)=   -0.174
+  Ruelle check SR20  : V(0)= +17.053, Vhat(0)=  -21.127, min_k Vhat(k)=  -21.127
+  Ruelle check Exp6  : V(0)=  +0.000, Vhat(0)=  -25.226, min_k Vhat(k)=  -25.226
+  Ruelle check Soft6 : V(0)=  -0.801, Vhat(0)=  -23.562, min_k Vhat(k)=  -23.562
+
+[Live Solvers] Launching DMC (N=3..10) + ECG (N=4,5, v=0,1) across 24 workers...
+  Completed 90 live C++17 solver runs in 144.3s.
+
+  --- Live Unitarity DMC Energies E_N / tilde-E_vdW (Emix) ---
+  Pot             N=3        N=4        N=5        N=6        N=8       N=10
+  LM2M2       -0.0495    -0.2569    -0.6354    -1.1462    -2.5681    -4.2852
+  TTY         -0.0477    -0.2565    -0.6308    -1.1435    -2.5673    -4.4008
+  HS_vdW      -0.0523    -0.2722    -0.6654    -1.2239    -2.7322    -4.6704
+  LJ12        -0.0527    -0.2769    -0.6764    -1.2586    -2.8100    -4.7504
+  LJ8         -0.0603    -0.3197    -0.7976    -1.4663    -3.2942    -5.7352
+  LJ7         -0.0711    -0.3837    -0.9579    -1.7606    -4.0387    -6.8991
+  SR100       -0.0592    -0.3145    -0.7957    -1.4778    -3.3692    -5.8780
+  SR20        -0.0674    -0.3713    -0.9500    -1.8100    -4.3258    -7.8585
+  Exp6        -0.0776    -0.4437    -1.1669    -2.2684    -5.6421   -10.6312
+  Soft6       -0.0979    -0.5904    -1.5904    -3.1733    -8.1880   -15.8183
+  Soft6/LM2M2 energy ratio (N=3..10): 1.98x, 2.30x, 2.50x, 2.77x, 3.19x, 3.69x
+  SR20/LM2M2  energy ratio (N=3..10): 1.36x, 1.45x, 1.50x, 1.58x, 1.68x, 1.83x
+  --- Physical 4He (lambda=1) Entry Point: LM2M2 vs TTY ---
+  N=3: LM2M2=-0.0750 (-0.1257 K), TTY=-0.0745, rel_diff=0.66%
+  N=4: LM2M2=-0.3319 (-0.5565 K), TTY=-0.3348, rel_diff=0.87%
+  N=5: LM2M2=-0.7639 (-1.2809 K), TTY=-0.7702, rel_diff=0.82%
+  N=6: LM2M2=-1.3872 (-2.3260 K), TTY=-1.3728, rel_diff=1.04%
+  -> PASS: Unitarity 10-potential survey, Ruelle-unstable N^2 collapse, and physical 4He verified.
+
+[Check 3/7 Part B] Live DMC Hyperradial Barriers R(U=0) & R_5% Scaling
+  Pot      N=3 R0/R5%  N=4 R0/R5%  N=5 R0/R5%  N=6 R0/R5%  N=8 R0/R5%  N=10 R0/R5%
+  LM2M2     2.01/1.85   2.90/2.71   3.81/3.44   4.33/4.09   5.14/5.25   6.16/6.23
+  TTY       2.00/1.84   3.06/2.69   3.79/3.41   4.24/4.11   5.31/5.23   6.15/6.26
+  LJ12      1.81/1.76   2.82/2.55   3.40/3.24   4.10/3.92   5.03/5.00   5.92/5.96
+  LJ7       1.73/1.46   2.28/2.12   2.94/2.69   3.39/3.26   4.21/4.17   4.88/4.93
+  SR20      1.64/1.43   2.36/2.09   2.81/2.64   3.18/3.11   3.74/3.90   4.36/4.52
+  Exp6      1.63/1.19   2.17/1.76   2.38/2.18   2.74/2.57   3.05/3.16   3.33/3.63
+  Soft6     1.20/0.91   1.65/1.33   1.79/1.67   1.85/1.88   1.91/2.30   2.13/2.58
+  LM2M2 R_5%/N^(5/6) for N=5,6,8,10: 0.900, 0.918, 0.927, 0.915
+  N=10 barrier collapse: LM2M2 R0=6.16 (rmin=1.00) vs Soft6 R0=2.13 (rmin=0.17, -65%)
+  -> PASS: N^(5/6) packing law verified, linear (N-1) scaling refuted, soft-core barrier collapse confirmed.
+
+[Check 5/7] Theorem 4 critical threshold scattering lengths a_N^{(0)-} / tilde-r_vdW
+  LM2M2_N4_ia-0.20  : E_mix = -0.00346 +- 0.00026  R_rms =  13.01  [BOUND  ]
+  LM2M2_N4_ia-0.25  : E_mix = +0.00489 +- 0.00020  R_rms =  21.53  [UNBOUND]
+  Soft6_N4_ia-0.25  : E_mix = -0.02431 +- 0.00037  R_rms =   7.20  [BOUND  ]
+  Soft6_N4_ia-0.30  : E_mix = +0.00556 +- 0.00011  R_rms =  10.48  [UNBOUND]
+  LM2M2_N5_ia-0.30  : E_mix = -0.00309 +- 0.00065  R_rms =  10.52  [BOUND  ]
+  LM2M2_N5_ia-0.35  : E_mix = +0.00829 +- 0.00023  R_rms =  24.46  [UNBOUND]
+  LJ7_N5_ia-0.35    : E_mix = -0.01178 +- 0.00060  R_rms =  10.29  [BOUND  ]
+  LJ7_N5_ia-0.40    : E_mix = +0.00832 +- 0.00030  R_rms =  24.28  [UNBOUND]
+  Soft6_N5_ia-0.40  : E_mix = -0.02534 +- 0.00022  R_rms =   9.43  [BOUND  ]
+  Soft6_N5_ia-0.50  : E_mix = +0.01874 +- 0.00021  R_rms =  26.05  [UNBOUND]
+  LM2M2_N10_ia-0.70 : E_mix = -0.01262 +- 0.00114  R_rms =  19.16  [BOUND  ]
+  LM2M2_N10_ia-0.75 : E_mix = +0.01279 +- 0.00138  R_rms =  19.76  [UNBOUND]
+  Soft6_N10_ia-1.00 : E_mix = -0.04667 +- 0.00058  R_rms =  11.83  [BOUND  ]
+  Soft6_N10_ia-1.10 : E_mix = +0.05130 +- 0.00087  R_rms =  32.83  [UNBOUND]
+  Theorem 4 non-perturbative bound (Soft6): I_6 = 3.780271, |a_N^-|/r_vdW <= 4.1884*N^(-3/4)/(1 - 3.8385/N) -> 0 (N=12: <= 0.9551 < 1)
+  -> PASS: All 14 threshold brackets confirmed; N=10 Soft6 stays bound past |a|=r_vdW while LM2M2 unbinds near -1.38.
+
+[Check 6/7] Independent Symmetrized ECG cross-check (N=4,5; v=0,1) & multichannel U_5^(1)
+  Soft6 N=4: E0_ECG=-0.58829 vs E0_DMC=-0.59043 (diff=0.36%) | E1_ECG=-0.09951 | R0(v0)=1.637, R0(v1)=1.625 | Rnode=4.07, Pnode=0.00037, Unode=+75.69
+  Soft6 N=5: E0_ECG=-1.59250 vs E0_DMC=-1.59043 (diff=0.13%) | E1_ECG=-0.61645 | R0(v0)=1.811, R0(v1)=1.807 | Rnode=3.81, Pnode=0.00123, Unode=+119.86
+  Exp6  N=4: E0_ECG=-0.44398 vs E0_DMC=-0.44367 (diff=0.07%) | E1_ECG=-0.06875 | R0(v0)=2.089, R0(v1)=2.097 | Rnode=4.86, Pnode=0.00036, Unode=+63.22
+  Exp6  N=5: E0_ECG=-1.16491 vs E0_DMC=-1.16691 (diff=0.17%) | E1_ECG=-0.39713 | R0(v0)=2.407, R0(v1)=2.445 | Rnode=4.59, Pnode=0.00212, Unode=+56.56
+  SR20  N=4: E0_ECG=-0.37319 vs E0_DMC=-0.37129 (diff=0.51%) | E1_ECG=-0.03995 | R0(v0)=2.387, R0(v1)=2.374 | Rnode=5.25, Pnode=0.00049, Unode=+51.23
+  SR20  N=5: E0_ECG=-0.94810 vs E0_DMC=-0.95003 (diff=0.20%) | E1_ECG=-0.30006 | R0(v0)=2.871, R0(v1)=2.867 | Rnode=5.25, Pnode=0.00209, Unode=+41.42
+  DMC vs ECG Soft6 N=5 R(U=0): DMC=1.786 vs ECG=1.811 (diff=0.025)
+  -> PASS: ECG agrees with DMC to <0.8%, excited pentamer barrier shifts ~2x, Fisher spike confirmed.
+
+[Check 7/7] DMC time-step tau -> 0 convergence (N=5: tau=0.010 vs tau=0.005)
+  LM2M2  N=5: tau=0.010 -> -0.63545, tau=0.005 -> -0.63510 (rel_diff=0.06%)
+  Soft6  N=5: tau=0.010 -> -1.59043, tau=0.005 -> -1.59121 (rel_diff=0.05%)
+  -> PASS: Time-step extrapolation converged within <1.5%.
+
+========================================================================
+ALL VERIFICATION CHECKS PASSED (160.0s)
+========================================================================

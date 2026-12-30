@@ -178,6 +178,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 | [PC&#8209;365](problems/PC-000365-dipolar-rotor/) | **Dipolar rotor ordering.** Analytic thermodynamic bounds for finite droplet coherence and a dipolar rotor ordering criterion. | Grade&nbsp;B |
 | [PC&#8209;4488](problems/PC-004488-locked-supersolid/) | **Locked multicomponent supersolids.** Zero-temperature action and finite-temperature hydrodynamics with positive dissipation for locked supersolids. | Grade&nbsp;B |
 | [PC&#8209;13888](problems/PC-013888/) | **Fifth-force bounds in ytterbium shifts.** A box-certified residual floor for a neutron-linear force across 4,096 extremal corners of the PTB isotope-shift data. | Grade&nbsp;B |
+| [PC&#8209;15725](problems/atomic-molecular/PC-015725-universal-nbody-efimov-barrier/) | **N > 4 repulsive-barrier conjecture refuted.** Four theorems (3D simplex obstruction at N = 5, N<sup>5/6</sup> packing law, Ruelle N<sup>2</sup> collapse, non-perturbative a<sub>N</sub><sup>−</sup> → 0) and dual DMC + ECG calculations refute general universality beyond N = 4 and classify the hard-core boundary. | Under&nbsp;review |
 
 </details>
 
