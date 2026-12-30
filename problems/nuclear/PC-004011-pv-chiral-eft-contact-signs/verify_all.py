@@ -316,21 +316,27 @@ def _run_mc_ensemble(args):
         h2 = cg_f * (hr0 - hrm / sqrt2)
         hom0 = po * ((C7 + xi * C8 + 0.5 * xi * C9 + 0.5 * C10) * (gAu_s + gAd_s) + (C1 + xi * C2 + C7 + xi * C8) * gAs_s)
 
+        # Physically consistent gamma_5^DDH matching flips all factorized vector-meson couplings
+        # h_V^(DDH) = -h_V^(BD) before inserting into the gamma_5^DDH potential Eq. (17) of 2605.07826!
+        # Equivalently, keeping h_V^(BD) and evaluating the 1-rho-exchange Born amplitude in gamma_5^BD
+        # reverses the overall sign of Eq. (17), giving the identical physical contacts (C_0, C_1, C_3) = (-, -, +).
+        h0_ddh, h2_ddh, hom0_ddh = -h0, -h2, -hom0
+
         if mode == "L3A":
-            h0 *= 1.0 + rng.normal(0.0, 0.30, chunk)
-            h2 *= 1.0 + rng.normal(0.0, 0.20, chunk)
-            hom0 += rng.normal(0.0, 2.0, chunk)
+            h0_ddh *= 1.0 + rng.normal(0.0, 0.30, chunk)
+            h2_ddh *= 1.0 + rng.normal(0.0, 0.20, chunk)
+            hom0_ddh += rng.normal(0.0, 2.0, chunk)
         elif mode == "L3C":
-            h0 *= 1.0 + rng.normal(0.0, 0.50, chunk)
-            h2 *= 1.0 + rng.normal(0.0, 0.50, chunk)
-            hom0 += rng.normal(0.0, 3.0, chunk)
+            h0_ddh *= 1.0 + rng.normal(0.0, 0.50, chunk)
+            h2_ddh *= 1.0 + rng.normal(0.0, 0.50, chunk)
+            hom0_ddh += rng.normal(0.0, 3.0, chunk)
         elif mode == "L3B":
-            h0 += rng.normal(0.0, 10.0, chunk)
-            h2 *= 1.0 + rng.normal(0.0, 0.25, chunk)
-            hom0 += rng.normal(0.0, 5.0, chunk)
+            h0_ddh += rng.normal(0.0, 10.0, chunk)
+            h2_ddh *= 1.0 + rng.normal(0.0, 0.25, chunk)
+            hom0_ddh += rng.normal(0.0, 5.0, chunk)
 
         if mode == "L1":
-            C0, C1_c, C3_c = resonance_contacts_013(h0, h2, hom0)
+            C0, C1_c, C3_c = resonance_contacts_013(h0_ddh, h2_ddh, hom0_ddh)
         else:
             gr = rng.uniform(2.6, 3.4, chunk)
             go = rng.uniform(8.4, 16.0, chunk)
@@ -342,14 +348,15 @@ def _run_mc_ensemble(args):
             co = ((Lo**2 - 0.78**2) / Lo**2) ** 2
             a1f = rng.uniform(0.0, 0.40, chunk)
             kVa1 = rng.uniform(0.0, 1.0, chunk) * kV_s
-            C0, C1_c, C3_c = resonance_contacts_013(h0, h2, hom0, gr, go, kV_s, kS_s, cr, co, a1_frac=a1f, kV_a1=kVa1)
+            C0, C1_c, C3_c = resonance_contacts_013(h0_ddh, h2_ddh, hom0_ddh, gr, go, kV_s, kS_s, cr, co, a1_frac=a1f, kV_a1=kVa1)
             C0 *= 1.0 + rng.normal(0.0, 0.15, chunk)
             C1_c *= 1.0 + rng.normal(0.0, 0.15, chunk)
             C3_c *= 1.0 + rng.normal(0.0, 0.15, chunk)
 
-        b0 = C0 > 0
-        b1 = C1_c > 0
-        b3 = C3_c < 0
+        # In physically consistent gamma_5^DDH matching, pure factorization yields (C0 < 0, C1 < 0, C3 > 0)
+        b0 = C0 < 0
+        b1 = C1_c < 0
+        b3 = C3_c > 0
         cnt0 += int(np.sum(b0))
         cnt1 += int(np.sum(b1))
         cnt3 += int(np.sum(b3))
@@ -583,9 +590,9 @@ def main() -> None:
         print(f"    mu={mu:.1f} GeV (as={amu:.4f}): HV_WE={rhw:.4f}, HV_GM={abs(gm_h[1]/gm_h[0]):.4f} | NDR_WE={rnw:.4f}, NDR_GM={abs(gm_n[1]/gm_n[0]):.4f}")
 
     # =========================================================================
-    # CHECK 4: Exact 4x4 Dirac NR Reduction (gamma_5^BD vs gamma_5^DDH & a_1)
+    # CHECK 4: Exact 4x4 Dirac NR Reduction, 2-Nucleon Born Amplitude & VMD Audit
     # =========================================================================
-    print("\n[CHECK 4] Exact 4x4 Dirac NR Reduction (gamma_5^BD vs gamma_5^DDH & Axial-Vector a_1)")
+    print("\n[CHECK 4] Exact 4x4 Dirac 2-Nucleon Born Amplitude, VMD Sign & gamma_5 Matching Audit")
     I2 = np.eye(2, dtype=complex)
     Z2 = np.zeros((2, 2), dtype=complex)
     sx = np.array([[0, 1], [1, 0]], dtype=complex)
@@ -594,49 +601,97 @@ def main() -> None:
     sig = [sx, sy, sz]
     g0 = np.block([[I2, Z2], [Z2, -I2]])
     gvec = [np.block([[Z2, s], [-s, Z2]]) for s in sig]
+    gam = [g0, gvec[0], gvec[1], gvec[2]]
+    eta_m = [1.0, -1.0, -1.0, -1.0]
     g5_bd = 1j * g0 @ gvec[0] @ gvec[1] @ gvec[2]
     g5_ddh = -g5_bd
 
+    def sigma_mn(mu, nu):
+        return 0.5j * (gam[mu] @ gam[nu] - gam[nu] @ gam[mu])
+
     def spinor(pv, chi, m_val=1000.0):
         E = math.sqrt(m_val**2 + float(np.dot(pv, pv)))
-        sp = sum(pv[k] * sig[k] for k in range(3))
-        return math.sqrt((E + m_val) / (2.0 * m_val)) * np.concatenate([chi, (sp @ chi) / (E + m_val)])
+        sp_m = sum(pv[k] * sig[k] for k in range(3))
+        return math.sqrt((E + m_val) / (2.0 * m_val)) * np.concatenate([chi, (sp_m @ chi) / (E + m_val)])
+
+    def mat2x2(p_out, p_in, op, m_val=1000.0):
+        M = np.zeros((2, 2), dtype=complex)
+        for a in range(2):
+            for b in range(2):
+                ua = spinor(p_out, np.eye(2)[a], m_val)
+                ub = spinor(p_in, np.eye(2)[b], m_val)
+                M[a, b] = (ua.conj() @ g0) @ op @ ub
+        return M
 
     p_in = np.array([0.07, -0.03, 0.05])
     p_out = np.array([-0.04, 0.06, 0.02])
-    q_tr = p_in - p_out
     P_sum = p_in + p_out
     m_nr = 1000.0
 
+    # 4A. Single-nucleon axial bilinears
     for name, g5_mat, exp_s in [("BD  (+i g0 g1 g2 g3)", g5_bd, +1.0), ("DDH (-i g0 g1 g2 g3)", g5_ddh, -1.0)]:
-        A0 = np.zeros((2, 2), dtype=complex)
-        Ai = np.zeros((2, 2), dtype=complex)
-        for a in range(2):
-            for b in range(2):
-                ua = spinor(p_out, np.eye(2)[a], m_nr)
-                ub = spinor(p_in, np.eye(2)[b], m_nr)
-                ubar = ua.conj() @ g0
-                A0[a, b] = ubar @ g0 @ g5_mat @ ub
-                Ai[a, b] = ubar @ gvec[0] @ g5_mat @ ub
+        A0 = mat2x2(p_out, p_in, g0 @ g5_mat, m_nr)
+        Ai = mat2x2(p_out, p_in, gvec[0] @ g5_mat, m_nr)
         sP = sum(P_sum[k] * sig[k] for k in range(3)) / (2.0 * m_nr)
         c0 = float(np.trace(A0 @ sP).real / np.trace(sP @ sP).real)
         ci = float(np.trace(Ai @ sx).real / 2.0)
         assert abs(c0 - exp_s) < 1e-6 and abs(ci - exp_s) < 1e-6
         print(f"  {name}: ubar gamma^0 g5 u = ({c0:+.6f})*sigma.(p+p')/(2m), ubar gamma^i g5 u = ({ci:+.6f})*sigma^i")
 
-    # Verify a_1(1260) resonance saturation impact (m_a1 = 1.23 GeV, (m_rho/m_a1)^2 = 0.40)
-    gm_2605, we_2605 = factorized_couplings(CZ_s8b, CW_s8b)
-    C0_base, C1_base, C3_base = resonance_contacts_013(*we_2605)
-    C0_a1_0, C1_a1_0, C3_a1_0 = resonance_contacts_013(*we_2605, a1_frac=0.40, kV_a1=0.0)
-    C0_a1_cvc, C1_a1_cvc, C3_a1_cvc = resonance_contacts_013(*we_2605, a1_frac=0.40, kV_a1=KV_DDH)
-    print(f"  a_1(1260) check (a1_frac=0.40, WE): base=({C0_base:+.2f},{C1_base:+.2f},{C3_base:+.2f}), "
+    # 4B. Full 2-nucleon 1-rho-exchange Born amplitude V_Born vs de Vries (1404.1576) Eq. (11) (q = p - p')
+    s1xs2 = [
+        np.kron(sy, sz) - np.kron(sz, sy),
+        np.kron(sz, sx) - np.kron(sx, sz),
+        np.kron(sx, sy) - np.kron(sy, sx),
+    ]
+    O1_nr = sum((np.kron(sig[k], I2) - np.kron(I2, sig[k])) * P_sum[k] for k in range(3)) / m_nr
+    O2_nr = 1j * sum(s1xs2[k] * (p_in[k] - p_out[k]) for k in range(3)) / m_nr
+    for name, g5_mat, exp_c1, exp_c2 in [
+        ("DDH (-i g0 g1 g2 g3)", g5_ddh, -1.0, +(1.0 + KV_DDH)),
+        ("BD  (+i g0 g1 g2 g3)", g5_bd, +1.0, -(1.0 + KV_DDH)),
+    ]:
+        V1 = [mat2x2(p_out, p_in, gam[0], m_nr)]
+        V2 = [mat2x2(-p_out, -p_in, gam[0], m_nr)]
+        for i_c in range(3):
+            op1 = gam[i_c + 1].copy()
+            op2 = gam[i_c + 1].copy()
+            for j_c in range(3):
+                q1_cov = -(p_out[j_c] - p_in[j_c])
+                q2_cov = -(-p_out[j_c] + p_in[j_c])
+                op1 += 1j * (KV_DDH / (2.0 * m_nr)) * sigma_mn(i_c + 1, j_c + 1) * q1_cov
+                op2 += 1j * (KV_DDH / (2.0 * m_nr)) * sigma_mn(i_c + 1, j_c + 1) * q2_cov
+            V1.append(mat2x2(p_out, p_in, op1, m_nr))
+            V2.append(mat2x2(-p_out, -p_in, op2, m_nr))
+        A1 = [mat2x2(p_out, p_in, gam[mu] @ g5_mat, m_nr) for mu in range(4)]
+        A2 = [mat2x2(-p_out, -p_in, gam[mu] @ g5_mat, m_nr) for mu in range(4)]
+        VB = sum(eta_m[mu] * (np.kron(V1[mu], A2[mu]) + np.kron(A1[mu], V2[mu])) for mu in range(4))
+        c1_b = float(np.trace(VB @ O1_nr.conj().T).real / np.trace(O1_nr @ O1_nr.conj().T).real)
+        c2_b = float(np.trace(VB @ O2_nr.conj().T).real / np.trace(O2_nr @ O2_nr.conj().T).real)
+        res_b = float(np.max(np.abs(VB - c1_b * O1_nr - c2_b * O2_nr)))
+        assert abs(c1_b - exp_c1) < 1e-6 and abs(c2_b - exp_c2) < 1e-5 and res_b < 1e-12
+        print(f"  2N Born V_rho [{name}]: coeff[(s1-s2).(p+p')/m]={c1_b:+.6f}, coeff[i(s1xs2).q/m]={c2_b:+.6f} (res={res_b:.2e})")
+    vmd_ratio = math.sqrt(2.0) * F_RHO * G_RHO_DDH / M_RHO
+    assert vmd_ratio > 0.9 and vmd_ratio < 1.2
+    print(f"  VMD positivity check: sqrt(2)*f_rho*g_rho/m_rho = +{vmd_ratio:.4f} (>0 fixes h_V^(DDH) = -h_V^(BD))")
+
+    # Verify a_1(1260) resonance saturation impact in physically consistent gamma_5^DDH convention
+    gm_2605_bd, we_2605_bd = factorized_couplings(CZ_s8b, CW_s8b)
+    we_2605_ddh = tuple(-v for v in we_2605_bd)
+    C0_base, C1_base, C3_base = resonance_contacts_013(*we_2605_ddh)
+    C0_a1_0, C1_a1_0, C3_a1_0 = resonance_contacts_013(*we_2605_ddh, a1_frac=0.40, kV_a1=0.0)
+    C0_a1_cvc, C1_a1_cvc, C3_a1_cvc = resonance_contacts_013(*we_2605_ddh, a1_frac=0.40, kV_a1=KV_DDH)
+    print(f"  a_1(1260) check (consistent gamma_5^DDH, a1_frac=0.40, WE): base=({C0_base:+.2f},{C1_base:+.2f},{C3_base:+.2f}), "
           f"kV_a1=0 -> ({C0_a1_0:+.2f},{C1_a1_0:+.2f},{C3_a1_0:+.2f}), CVC -> ({C0_a1_cvc:+.2f},{C1_a1_cvc:+.2f},{C3_a1_cvc:+.2f})")
 
     # =========================================================================
     # CHECK 5: Algebraic Boundaries, Color-Fierz, Convex Box & 10^6-Draw MC
+    #          (Physically Consistent gamma_5^DDH Convention: C0<0, C1<0, C3>0)
     # =========================================================================
-    print("\n[CHECK 5] Contact Sign Stability: Exact Boundaries, Convex Box & 10^6-Draw Monte Carlo")
-    # Exact algebraic thresholds for C0 > 0, C1 > 0 given h_rho^0 < 0
+    print("\n[CHECK 5] Contact Sign Stability in Physically Consistent gamma_5^DDH Convention (C0<0, C1<0, C3>0)")
+    print("  Note: Unflipped 2605.07826 Table 2 signs (+,+,-) are the exact negation of consistent (-,-,+).")
+    # Exact algebraic thresholds for C0 < 0, C1 < 0 given h_rho^(0,DDH) > 0:
+    #   C0 < 0 iff h_omega^0 / h_rho^0 > -(1 + 2*kV) / R_(w/r)
+    #   C1 < 0 iff h_omega^0 / h_rho^0 < +(kV - 1) / ((1 + kS)*R_(w/r))
     for set_name, gr, go, kV, kS, cr, co in [
         ("DDH / VMD (2605.07826)", 2.8, 8.4, 3.70, -0.12, 1.0, 1.0),
         ("DDH + cutoffs (1.31/1.50)", 2.8, 8.4, 3.70, -0.12, ((1.31**2 - 0.78**2) / 1.31**2) ** 2, ((1.50**2 - 0.78**2) / 1.50**2) ** 2),
@@ -644,24 +699,24 @@ def main() -> None:
         ("Bonn-B / Dispersive", 3.1, 12.0, 6.60, -0.12, 1.0, 1.0),
     ]:
         R_or = (go * co) / (gr * cr)
-        th_c0 = (1.0 + 2.0 * kV) / R_or
-        th_c1 = -(kV - 1.0) / ((1.0 + kS) * R_or)
-        c0_b, c1_b, c3_b = resonance_contacts_013(*we_2605, g_rho=gr, g_om=go, kV=kV, kS=kS, c_rho=cr, c_om=co)
+        th_c0 = -(1.0 + 2.0 * kV) / R_or
+        th_c1 = +(kV - 1.0) / ((1.0 + kS) * R_or)
+        c0_b, c1_b, c3_b = resonance_contacts_013(*we_2605_ddh, g_rho=gr, g_om=go, kV=kV, kS=kS, c_rho=cr, c_om=co)
         print(
-            f"  {set_name:26s}: R_(w/r)={R_or:.2f} | C0>0 iff hw/|hr0|<{th_c0:+.2f}, C1>0 iff hw/|hr0|>{th_c1:+.2f} "
-            f"| (C0,C1,C3)=({c0_b:+.2f},{c1_b:+.2f},{c3_b:+.2f})"
+            f"  {set_name:26s}: R_(w/r)={R_or:.2f} | C0<0 iff hw/hr0>{th_c0:+.2f}, C1<0 iff hw/hr0<{th_c1:+.2f} "
+            f"| (C0,C1,C3)_DDH=({c0_b:+.2f},{c1_b:+.2f},{c3_b:+.2f})"
         )
 
-    # Exact critical color-Fierz roots xi_c^* at NLO HV (2 GeV)
-    xi_c3_star = brentq(lambda x: resonance_contacts_013(*factorized_couplings(CZ_s6, CW_s6, xi_c=x)[1])[2], -2.0, 0.0)
-    xi_c1_star = brentq(lambda x: resonance_contacts_013(*factorized_couplings(CZ_s6, CW_s6, xi_c=x)[1])[1], 0.0, 2.0)
-    xi_c0_star = brentq(lambda x: resonance_contacts_013(*factorized_couplings(CZ_s6, CW_s6, xi_c=x)[1])[0], 0.0, 3.0)
+    # Exact critical color-Fierz roots xi_c^* at NLO HV (2 GeV) (identical roots in both sign conventions!)
+    xi_c3_star = brentq(lambda x: resonance_contacts_013(*tuple(-v for v in factorized_couplings(CZ_s6, CW_s6, xi_c=x)[1]))[2], -2.0, 0.0)
+    xi_c1_star = brentq(lambda x: resonance_contacts_013(*tuple(-v for v in factorized_couplings(CZ_s6, CW_s6, xi_c=x)[1]))[1], 0.0, 2.0)
+    xi_c0_star = brentq(lambda x: resonance_contacts_013(*tuple(-v for v in factorized_couplings(CZ_s6, CW_s6, xi_c=x)[1]))[0], 0.0, 3.0)
     assert abs(xi_c3_star - (-1.0)) < 1e-12, "WE-exact C3 root must be exactly xi_c = -1!"
     print(f"  Exact color-Fierz sign-flip roots (WE NLO HV, 2 GeV): xi*(C3=0)={xi_c3_star:+.4f}, xi*(C1=0)={xi_c1_star:+.4f}, xi*(C0=0)={xi_c0_star:+.4f}")
 
-    # Deterministic worst-case convex box check over ALL corners of physical Layer 2
-    wc_min_c0, wc_min_c1, wc_max_c3 = +1e9, +1e9, -1e9
-    wc_eqL_min_c1 = +1e9
+    # Deterministic worst-case convex box check over ALL 1024 corners (consistent gamma_5^DDH: C0<0, C1<0, C3>0)
+    wc_max_c0, wc_max_c1, wc_min_c3 = -1e9, -1e9, +1e9
+    wc_eqL_max_c1 = -1e9
     corners_checked = 0
     for mu in (1.5, 4.0):
         amu = alpha_s_of_mu(mu)
@@ -672,7 +727,7 @@ def main() -> None:
         cw_n = u_nlo(G0_W, g1_w_ndr(4), 4, amu, amb) @ u_nlo(G0_W, g1_w_ndr(5), 5, amb, aMW) @ C0_W_ndr
         for cz, cw in ((cz_h, cw_h), (cz_n, cw_n)):
             for xi in (0.0, 2.0 / 3.0):
-                _, we_c = factorized_couplings(cz, cw, xi_c=xi)
+                we_c_ddh = tuple(-v for v in factorized_couplings(cz, cw, xi_c=xi)[1])
                 for gr in (2.6, 3.4):
                     for go in (8.4, 16.0):
                         for kV in (3.70, 6.60):
@@ -682,17 +737,17 @@ def main() -> None:
                                     for Lo in (1.2, 3.0):
                                         co = ((Lo**2 - 0.78**2) / Lo**2) ** 2
                                         for a1f in (0.0, 0.40):
-                                            c0, c1, c3 = resonance_contacts_013(*we_c, gr, go, kV, kS, cr, co, a1_frac=a1f, kV_a1=0.0)
-                                            wc_min_c0 = min(wc_min_c0, c0)
-                                            wc_min_c1 = min(wc_min_c1, c1)
-                                            wc_max_c3 = max(wc_max_c3, c3)
+                                            c0, c1, c3 = resonance_contacts_013(*we_c_ddh, gr, go, kV, kS, cr, co, a1_frac=a1f, kV_a1=0.0)
+                                            wc_max_c0 = max(wc_max_c0, c0)
+                                            wc_max_c1 = max(wc_max_c1, c1)
+                                            wc_min_c3 = min(wc_min_c3, c3)
                                             if Lr == Lo:
-                                                wc_eqL_min_c1 = min(wc_eqL_min_c1, c1)
+                                                wc_eqL_max_c1 = max(wc_eqL_max_c1, c1)
                                             corners_checked += 1
-    print(f"  Worst-case 10D box check ({corners_checked} corners, incl. a1_frac up to 0.40 with kV_a1=0):")
-    print(f"    min(C0) = {wc_min_c0:+.4f}, min(C1) = {wc_min_c1:+.4f}, max(C3) = {wc_max_c3:+.4f}")
-    print(f"    Equal-cutoff box (Lambda_rho=Lambda_omega in [1.2,3.0]): min(C1) = {wc_eqL_min_c1:+.4f}")
-    assert wc_min_c0 > 0.0 and wc_max_c3 < 0.0, "C0 > 0 and C3 < 0 must hold over entire box!"
+    print(f"  Worst-case 10D box check ({corners_checked} corners, consistent gamma_5^DDH, a1_frac up to 0.40, kV_a1=0):")
+    print(f"    Full 10D box (decoupled cutoffs): max(C0) = {wc_max_c0:+.4f} (<0), max(C1) = {wc_max_c1:+.4f} (crosses 0!), min(C3) = {wc_min_c3:+.4f} (>0)")
+    print(f"    Equal-cutoff sub-box (Lambda_rho=Lambda_omega in [1.2,3.0]): max(C1) = {wc_eqL_max_c1:+.4f} (<0)")
+    assert wc_max_c0 < 0.0 and wc_min_c3 > 0.0 and wc_eqL_max_c1 < 0.0 and wc_max_c1 > 0.0
 
     # Precompute 25-point RG grid ONCE for fast cache-friendly 10^6-draw Monte Carlo
     mus = np.geomspace(1.5, 4.0, 25)
@@ -710,8 +765,8 @@ def main() -> None:
         G_nd[k_mu] = [czn[0], czn[1], czn[4], czn[5], czn[6], czn[7], cwn[0], cwn[1]]
     G_both = np.stack([G_hv, G_nd], axis=0)  # shape (2, 25, 8)
 
-    print(f"\n  10^6-Draw Correlated Monte Carlo Sign-Stability Table (per-ensemble seeds 40112026..40112031):")
-    print(f"  {'Ensemble':32s} | {'P(C0>0)':>8s} {'P(C1>0)':>8s} {'P(C3<0)':>8s} | {'P(all3)':>8s} {'P(opp)':>8s} | {'mean(C0,C1,C3)':>20s}")
+    print(f"\n  10^6-Draw Correlated Monte Carlo Sampled Fractions (consistent gamma_5^DDH, seeds 40112026..40112031):")
+    print(f"  {'Ensemble':32s} | {'f(C0<0)':>8s} {'f(C1<0)':>8s} {'f(C3>0)':>8s} | {'f(all3)':>8s} {'f(opp)':>8s} | {'mean(C0,C1,C3)':>20s}")
     print("  " + "-" * 106)
 
     ensembles = [
@@ -732,27 +787,27 @@ def main() -> None:
         print(f"  {label:32s} | {p0:7.2f}% {p1:7.2f}% {p3:7.2f}% | {pall:7.2f}% {popp:7.2f}% | ({m0:+5.2f},{m1:+5.2f},{m3:+5.2f})")
 
     # =========================================================================
-    # CHECK 6: Few-Nucleon Observable Cross-Check (2605.07826 Sec. 2.2 & 2.4)
+    # CHECK 6: Few-Nucleon Observable Cross-Check (Consistent gamma_5^DDH vs Unflipped 2605.07826)
     # =========================================================================
-    print("\n[CHECK 6] Few-Nucleon Observable Cross-Checks (h_{rho-omega}, pp C, n3He A_L, np dphi/dz)")
-    # Using 2605.07826 Eq. (11) for I=1 couplings (h_pi^1=2.13, h_rho^1=-0.260, h_omega^1=1.51)
-    # and comparing I=0,2 inputs across prescriptions
+    print("\n[CHECK 6] Few-Nucleon Observable Cross-Checks (Consistent gamma_5^DDH vs Unflipped 2605.07826)")
+    we_hv_ddh = tuple(-v for v in factorized_couplings(CZ_s6, CW_s6)[1])
+    we_ndr_ddh = tuple(-v for v in factorized_couplings(CZ_s7, CW_s7)[1])
     cases = [
-        ("2605.07826 published (Eq.11)", 2.13, -10.5, -0.260, 9.59, 0.274, 1.51),
-        ("Full NLO HV (WE, mu=2 GeV)",   2.13, factorized_couplings(CZ_s6, CW_s6)[1][0], -0.260, factorized_couplings(CZ_s6, CW_s6)[1][1], factorized_couplings(CZ_s6, CW_s6)[1][2], 1.51),
-        ("Full NLO NDR (WE, mu=2 GeV)",  2.13, factorized_couplings(CZ_s7, CW_s7)[1][0], -0.260, factorized_couplings(CZ_s7, CW_s7)[1][1], factorized_couplings(CZ_s7, CW_s7)[1][2], 1.51),
-        ("DDH best (1980)",              4.60, -11.4, -0.190, -9.50, -1.90, -1.10),
+        ("Consistent NLO HV (DDH, WE)",  2.13, we_hv_ddh[0], +0.260, we_hv_ddh[1], we_hv_ddh[2], -1.51),
+        ("Consistent NLO NDR (DDH, WE)", 2.13, we_ndr_ddh[0], +0.260, we_ndr_ddh[1], we_ndr_ddh[2], -1.51),
+        ("Consistent 2605 (DDH-flipped)",2.13, +10.5, +0.260, -9.59, -0.274, -1.51),
+        ("Unflipped 2605.07826 (Eq.11)", 2.13, -10.5, -0.260, +9.59, +0.274, +1.51),
+        ("DDH best (1980, incl. NF)",    4.60, -11.4, -0.190, -9.50, -1.90, -1.10),
     ]
     for cname, hp1, hr0, hr1, hr2, ho0, ho1 in cases:
         h_rw = hr0 + 0.605 * ho0 - 0.605 * hr1 - 1.316 * ho1 + 0.026 * hr2
         Ci = compute_all_contacts_table2(hp1, hr0, hr1, hr2, ho0, ho1)
-        C_pp = -Ci[0] + Ci[1] + Ci[2] - Ci[3]  # 2605.07826 Sec. 2.4 (exp: -6.5 +/- 8 x 10^-6)
-        # 2605.07826 Eq. (20) (units: h_pi^1 in 10^-7, Ci in 10^-6 -> convert to common 10^-6!)
+        C_pp = -Ci[0] + Ci[1] + Ci[2] - Ci[3]
         hp1_6 = hp1 * 0.1
-        dphi_np = 1.31 * hp1_6 + 0.20 * Ci[0] - 0.23 * Ci[1] - 0.44 * Ci[3] - 0.09 * Ci[4]  # x 10^-6 rad/m
-        A_L_3He = (-0.14 * hp1_6 + 0.017 * Ci[0] - 0.007 * Ci[1] + 0.008 * Ci[2] + 0.018 * Ci[4]) * 100.0  # x 10^-8
+        dphi_np = 1.31 * hp1_6 + 0.20 * Ci[0] - 0.23 * Ci[1] - 0.44 * Ci[3] - 0.09 * Ci[4]
+        A_L_3He = (-0.14 * hp1_6 + 0.017 * Ci[0] - 0.007 * Ci[1] + 0.008 * Ci[2] + 0.018 * Ci[4]) * 100.0
         print(
-            f"  {cname:28s}: h_(rho-om)={h_rw:+6.2f}e-7 | C_pp={C_pp:+5.2f}e-6 | "
+            f"  {cname:30s}: h_(rho-om)={h_rw:+6.2f}e-7 | C_pp={C_pp:+5.2f}e-6 | "
             f"A_L(n3He)={A_L_3He:+5.2f}e-8 | dphi/dz(np)={dphi_np:+5.2f}e-6"
         )
     print("  Experimental benchmarks: h_(rho-om)=(-17.0+/-6.6)e-7, C_pp=(-6.5+/-8)e-6, A_L(n3He)=(+1.55+/-1.00)e-8")

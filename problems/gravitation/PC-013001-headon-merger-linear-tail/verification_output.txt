@@ -24,7 +24,16 @@ SUITE 2: Gauge-Invariant Exterior Initial Data for Standard SpEC XCTS Families
         choices (CF-XCTS/BL, SHK, SKS) plus the quasi-static d_t Psi assumption.
   Brill-Lindquist / XCTS-CF:   Psi_20(0, r) = 2*sqrt(5)*sqrt(pi)*D0**2*m1*m2/(5*r**2*(m1 + m2))
   Superposed Harmonic-Kerr:    Psi_20(0, r) = 2*sqrt(5)*sqrt(pi)*D0**2*m1*m2/(5*r**2*(m1 + m2))  (IDENTICAL!)
-  Superposed Kerr-Schild (SKS): Psi_20(0, r) = 2*sqrt(5)*sqrt(pi)*D0**2*m1*m2/(5*r**2*(m1 + m2))  (IDENTICAL despite nonzero H2,h1,K,G!)
+  Attenuated SKS (arXiv:0805.4192 Eq. 22, v=0): R^(1) = -8*m_s*exp(-y_s**2/w_s**2)/(w_s**2*y_s)
+    Exact solved XCTS delta_psi(y) = m_s*(1 - exp(-y_s**2/w_s**2))/(2*y_s) + sqrt(pi)*m_s*erfc(y_s/w_s)/(2*w_s)  (nabla^2 dpsi - R^(1)/8 = 0)
+    Exterior convergence at y = 5 w_a: |dpsi / (m_a/(2y)) - 1| = 2.626e-13 -> IDENTICAL Psi_20 = 2*sqrt(5)*sqrt(pi)*D0**2*m1*m2/(5*r**2*(m1 + m2))
+  Attenuated SHK (v=0): exact delta_psi(y) = m_s*(1 - exp(-y_s**2/w_s**2))/(2*y_s) -> IDENTICAL exterior Psi_20 = 2*sqrt(5)*sqrt(pi)*D0**2*m1*m2/(5*r**2*(m1 + m2))
+  Boosted attenuated SKS (O(v^2)): exact single-hole intrinsic quadrupole c2_int = -11*m_s*v_s**2*w_s**2/30
+    Numerical 2D XCTS check (q=1, D0=100M, w=20M): c0/(m1/2)=1.002500, c2_int/Q_orb=-0.00059, c2_tot/Q_orb=1.001910
+    Numerical 2D XCTS check (q=1, D0=100M, w=50M): c0/(m1/2)=1.002500, c2_int/Q_orb=-0.00368, c2_tot/Q_orb=0.998817
+    Numerical 2D XCTS check (q=1, D0=100M, w=75M): c0/(m1/2)=1.002500, c2_int/Q_orb=-0.00829, c2_tot/Q_orb=0.994214
+    Numerical 2D XCTS check (q=3, D0=100M, w=50M): c0/(m1/2)=1.000616, c2_int/Q_orb=-0.00369, c2_tot/Q_orb=1.000707
+    Numerical 2D XCTS check (q=1, D0=400M, w=200M): c0/(m1/2)=1.000616, c2_int/Q_orb=-0.00092, c2_tot/Q_orb=0.999698
   Boosted momentum ID (|v0|>0): d_t Psi_20(0, r) = -4*sqrt(5)*sqrt(pi)*D0*m1*m2*v0/(5*r**2*(m1 + m2))
   [PASS] Suite 2 verified.
 
@@ -104,7 +113,7 @@ SUITE 5: Exact Lousto-Price Double-Null 1+1D Zerilli PDE Evolutions
   Growth u=150->400M: like-for-like=1.2370 vs q=1 1.2989 (+5.00%), q=3 1.2680 (+2.50%)
   Direct Delta p = p_XCTS(SXS) - p_0(I+)      : [0.1803 0.22   0.2589 0.2918 0.3188]  (cf. SXS-pert: [0.194  0.2223 0.2777 0.3267 0.361 ])
   Fraction of observed Delta p explained      : [92.9 99.  93.3 89.3 88.3]%
-  [PASS] Suite 5 verified in 36.57s.
+  [PASS] Suite 5 verified in 39.75s.
 
 ==============================================================================
 SUITE 6: Upper Bounds on Competing O(nu^2) Channels & nu-Scaling Falsification
@@ -132,5 +141,5 @@ SUITE 7: Cross-Check Against arXiv:2412.06906 (Ma et al. CCM, D0=110M, v0=0)
   [PASS] Suite 7 verified.
 
 ==============================================================================
-ALL 7 VERIFICATION SUITES PASSED (45.19s total).
+ALL 7 VERIFICATION SUITES PASSED (50.41s total).
 ==============================================================================

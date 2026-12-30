@@ -44,38 +44,43 @@ PC-004011 INDEPENDENT VERIFICATION SUITE
     mu=3.0 GeV (as=0.2495): HV_WE=0.9705, HV_GM=1.0722 | NDR_WE=1.0246, NDR_GM=1.1559
     mu=4.0 GeV (as=0.2246): HV_WE=1.0219, HV_GM=1.1530 | NDR_WE=1.0719, NDR_GM=1.2308
 
-[CHECK 4] Exact 4x4 Dirac NR Reduction (gamma_5^BD vs gamma_5^DDH & Axial-Vector a_1)
+[CHECK 4] Exact 4x4 Dirac 2-Nucleon Born Amplitude, VMD Sign & gamma_5 Matching Audit
   BD  (+i g0 g1 g2 g3): ubar gamma^0 g5 u = (+1.000000)*sigma.(p+p')/(2m), ubar gamma^i g5 u = (+1.000000)*sigma^i
   DDH (-i g0 g1 g2 g3): ubar gamma^0 g5 u = (-1.000000)*sigma.(p+p')/(2m), ubar gamma^i g5 u = (-1.000000)*sigma^i
-  a_1(1260) check (a1_frac=0.40, WE): base=(+3.70,+1.23,-0.90), kV_a1=0 -> (+3.88,+1.06,-1.02), CVC -> (+5.20,+1.71,-1.26)
+  2N Born V_rho [DDH (-i g0 g1 g2 g3)]: coeff[(s1-s2).(p+p')/m]=-1.000000, coeff[i(s1xs2).q/m]=+4.700000 (res=1.12e-13)
+  2N Born V_rho [BD  (+i g0 g1 g2 g3)]: coeff[(s1-s2).(p+p')/m]=+1.000000, coeff[i(s1xs2).q/m]=-4.700000 (res=1.12e-13)
+  VMD positivity check: sqrt(2)*f_rho*g_rho/m_rho = +1.0724 (>0 fixes h_V^(DDH) = -h_V^(BD))
+  a_1(1260) check (consistent gamma_5^DDH, a1_frac=0.40, WE): base=(-3.70,-1.23,+0.90), kV_a1=0 -> (-3.88,-1.06,+1.02), CVC -> (-5.20,-1.71,+1.26)
 
-[CHECK 5] Contact Sign Stability: Exact Boundaries, Convex Box & 10^6-Draw Monte Carlo
-  DDH / VMD (2605.07826)    : R_(w/r)=3.00 | C0>0 iff hw/|hr0|<+2.80, C1>0 iff hw/|hr0|>-1.02 | (C0,C1,C3)=(+3.70,+1.23,-0.90)
-  DDH + cutoffs (1.31/1.50) : R_(w/r)=3.83 | C0>0 iff hw/|hr0|<+2.19, C1>0 iff hw/|hr0|>-0.80 | (C0,C1,C3)=(+1.54,+0.52,-0.37)
-  CD-Bonn (Carlson 2002)    : R_(w/r)=4.89 | C0>0 iff hw/|hr0|<+2.70, C1>0 iff hw/|hr0|>-1.04 | (C0,C1,C3)=(+6.75,+2.70,-1.48)
-  Bonn-B / Dispersive       : R_(w/r)=3.87 | C0>0 iff hw/|hr0|<+3.67, C1>0 iff hw/|hr0|>-1.64 | (C0,C1,C3)=(+6.94,+2.80,-1.50)
+[CHECK 5] Contact Sign Stability in Physically Consistent gamma_5^DDH Convention (C0<0, C1<0, C3>0)
+  Note: Unflipped 2605.07826 Table 2 signs (+,+,-) are the exact negation of consistent (-,-,+).
+  DDH / VMD (2605.07826)    : R_(w/r)=3.00 | C0<0 iff hw/hr0>-2.80, C1<0 iff hw/hr0<+1.02 | (C0,C1,C3)_DDH=(-3.70,-1.23,+0.90)
+  DDH + cutoffs (1.31/1.50) : R_(w/r)=3.83 | C0<0 iff hw/hr0>-2.19, C1<0 iff hw/hr0<+0.80 | (C0,C1,C3)_DDH=(-1.54,-0.52,+0.37)
+  CD-Bonn (Carlson 2002)    : R_(w/r)=4.89 | C0<0 iff hw/hr0>-2.70, C1<0 iff hw/hr0<+1.04 | (C0,C1,C3)_DDH=(-6.75,-2.70,+1.48)
+  Bonn-B / Dispersive       : R_(w/r)=3.87 | C0<0 iff hw/hr0>-3.67, C1<0 iff hw/hr0<+1.64 | (C0,C1,C3)_DDH=(-6.94,-2.80,+1.50)
   Exact color-Fierz sign-flip roots (WE NLO HV, 2 GeV): xi*(C3=0)=-1.0000, xi*(C1=0)=+1.1252, xi*(C0=0)=+1.5757
-  Worst-case 10D box check (1024 corners, incl. a1_frac up to 0.40 with kV_a1=0):
-    min(C0) = +0.7076, min(C1) = -0.1597, max(C3) = -0.1688
-    Equal-cutoff box (Lambda_rho=Lambda_omega in [1.2,3.0]): min(C1) = +0.0641
+  Worst-case 10D box check (1024 corners, consistent gamma_5^DDH, a1_frac up to 0.40, kV_a1=0):
+    Full 10D box (decoupled cutoffs): max(C0) = -0.7076 (<0), max(C1) = +0.1597 (crosses 0!), min(C3) = +0.1688 (>0)
+    Equal-cutoff sub-box (Lambda_rho=Lambda_omega in [1.2,3.0]): max(C1) = -0.0641 (<0)
 
-  10^6-Draw Correlated Monte Carlo Sign-Stability Table (per-ensemble seeds 40112026..40112031):
-  Ensemble                         |  P(C0>0)  P(C1>0)  P(C3<0) |  P(all3)   P(opp) |       mean(C0,C1,C3)
+  10^6-Draw Correlated Monte Carlo Sampled Fractions (consistent gamma_5^DDH, seeds 40112026..40112031):
+  Ensemble                         |  f(C0<0)  f(C1<0)  f(C3>0) |  f(all3)   f(opp) |       mean(C0,C1,C3)
   ----------------------------------------------------------------------------------------------------------
-  L1:  LQCD+scale+scheme (WE)      |  100.00%  100.00%  100.00% |  100.00%  100.00% | (+3.33,+1.04,-0.88)
-  L2:  +color-Fierz+res+a1 (WE)    |  100.00%  100.00%  100.00% |  100.00%  100.00% | (+3.72,+1.30,-0.93)
-  L2g: +color-Fierz+res+a1 (GM)    |  100.00%  100.00%  100.00% |  100.00%  100.00% | (+3.94,+1.38,-1.08)
-  L3A: +O(1/Nc) 30% NF (WE)        |   99.93%   98.77%  100.00% |   98.72%   98.72% | (+3.72,+1.30,-0.93)
-  L3C: +50% NF all channels (WE)   |   97.44%   93.92%   97.72% |   90.46%   90.49% | (+3.72,+1.30,-0.93)
-  L3B: +DDH-scale I=0 NF (WE)      |   80.30%   77.55%  100.00% |   72.03%   72.03% | (+3.71,+1.30,-0.93)
+  L1:  LQCD+scale+scheme (WE)      |  100.00%  100.00%  100.00% |  100.00%  100.00% | (-3.33,-1.04,+0.88)
+  L2:  +color-Fierz+res+a1 (WE)    |  100.00%  100.00%  100.00% |  100.00%  100.00% | (-3.72,-1.30,+0.93)
+  L2g: +color-Fierz+res+a1 (GM)    |  100.00%  100.00%  100.00% |  100.00%  100.00% | (-3.94,-1.38,+1.08)
+  L3A: +O(1/Nc) 30% NF (WE)        |   99.93%   98.77%  100.00% |   98.72%   98.72% | (-3.72,-1.30,+0.93)
+  L3C: +50% NF all channels (WE)   |   97.42%   93.97%   97.72% |   90.49%   90.52% | (-3.72,-1.30,+0.93)
+  L3B: +DDH-scale I=0 NF (WE)      |   80.39%   77.52%  100.00% |   72.05%   72.05% | (-3.72,-1.30,+0.93)
 
-[CHECK 6] Few-Nucleon Observable Cross-Checks (h_{rho-omega}, pp C, n3He A_L, np dphi/dz)
-  2605.07826 published (Eq.11): h_(rho-om)=-11.91e-7 | C_pp=-2.13e-6 | A_L(n3He)=+2.85e-8 | dphi/dz(np)=+1.19e-6
-  Full NLO HV (WE, mu=2 GeV)  : h_(rho-om)= -9.92e-7 | C_pp=-1.87e-6 | A_L(n3He)=+1.70e-8 | dphi/dz(np)=+0.99e-6
-  Full NLO NDR (WE, mu=2 GeV) : h_(rho-om)=-10.89e-7 | C_pp=-2.00e-6 | A_L(n3He)=+2.25e-8 | dphi/dz(np)=+1.11e-6
-  DDH best (1980)             : h_(rho-om)=-11.23e-7 | C_pp=-6.53e-6 | A_L(n3He)=-0.73e-8 | dphi/dz(np)=+0.79e-6
+[CHECK 6] Few-Nucleon Observable Cross-Checks (Consistent gamma_5^DDH vs Unflipped 2605.07826)
+  Consistent NLO HV (DDH, WE)   : h_(rho-om)= +9.92e-7 | C_pp=+0.22e-6 | A_L(n3He)=-8.47e-8 | dphi/dz(np)=-0.46e-6
+  Consistent NLO NDR (DDH, WE)  : h_(rho-om)=+10.89e-7 | C_pp=+0.35e-6 | A_L(n3He)=-9.02e-8 | dphi/dz(np)=-0.58e-6
+  Consistent 2605 (DDH-flipped) : h_(rho-om)=+11.91e-7 | C_pp=+0.48e-6 | A_L(n3He)=-9.62e-8 | dphi/dz(np)=-0.65e-6
+  Unflipped 2605.07826 (Eq.11)  : h_(rho-om)=-11.91e-7 | C_pp=-2.13e-6 | A_L(n3He)=+2.85e-8 | dphi/dz(np)=+1.19e-6
+  DDH best (1980, incl. NF)     : h_(rho-om)=-11.23e-7 | C_pp=-6.53e-6 | A_L(n3He)=-0.73e-8 | dphi/dz(np)=+0.79e-6
   Experimental benchmarks: h_(rho-om)=(-17.0+/-6.6)e-7, C_pp=(-6.5+/-8)e-6, A_L(n3He)=(+1.55+/-1.00)e-8
 
 ====================================================================================
-ALL VERIFICATION CHECKS PASSED (46.34 s)
+ALL VERIFICATION CHECKS PASSED (1.39 s)
 ====================================================================================

@@ -426,40 +426,119 @@ def suite_2_constraint_enforced_initial_data() -> None:
     assert sp.simplify(Psi_NR_SHK - Psi_NR_BL) == 0, "SHK vs BL mismatch!"
     print(f"  Superposed Harmonic-Kerr:    Psi_20(0, r) = {Psi_NR_SHK}  (IDENTICAL!)")
 
-    # 2B-ii. Superposed Kerr-Schild (SKS) initial data (SpEC standard non-conformally-flat XCTS free data,
-    # Lovelace et al. arXiv:0805.4192 & Buchman et al. arXiv:1206.3015, Refs. [61-62] of arXiv:2412.06887):
-    # Each nonspinning BH at z_a has spatial metric gamma_ij = delta_ij + (2 m_a / R_a) ell_{a,i} ell_{a,j}.
-    # Expanding the superposed perturbation to O(z_a^2 / r^3) yields all four nonzero Regge-Wheeler components:
-    eps_ks = sp.Symbol("eps_ks")
-    def _ks_quad(za_val):
-        R2 = r ** 2 - 2 * r * (eps_ks * za_val) * sp.cos(th) + (eps_ks * za_val) ** 2
-        Rr = r - (eps_ks * za_val) * sp.cos(th)
-        Rth = (eps_ks * za_val) * sp.sin(th)
-        pref = 2 / R2 ** sp.Rational(3, 2)
-        return (
-            sp.simplify(sp.series(pref * Rr ** 2, eps_ks, 0, 3).coeff(eps_ks, 2)),
-            sp.simplify(sp.series(pref * Rr * Rth, eps_ks, 0, 3).coeff(eps_ks, 2)),
-            sp.simplify(sp.series(pref * Rth ** 2, eps_ks, 0, 3).coeff(eps_ks, 2)),
-        )
-    hrr1, hrth1, hthth1 = _ks_quad(z1)
-    hrr2, hrth2, hthth2 = _ks_quad(z2)
-    h_rr_ks = sp.simplify(m1 * hrr1 + m2 * hrr2)
-    h_rth_ks = sp.simplify(m1 * hrth1 + m2 * hrth2)
-    h_thth_ks = sp.simplify(m1 * hthth1 + m2 * hthth2)
-    dY20 = sp.diff(Y20, th)
-    W20 = sp.simplify(sp.diff(Y20, th, 2) - sp.cot(th) * dY20)
-    def _intS2(expr):
-        return sp.simplify(2 * sp.pi * sp.integrate(expr * sp.sin(th), (th, 0, sp.pi)))
-    H2_SKS = _intS2(h_rr_ks * Y20)
-    h1_SKS = sp.simplify(_intS2((r * h_rth_ks) * dY20) / _intS2(dY20 ** 2))
-    G_SKS = sp.simplify(_intS2(h_thth_ks * W20) / _intS2(W20 ** 2))
-    K_SKS = sp.simplify((_intS2(h_thth_ks * Y20) + 6 * G_SKS) / 2)
-    h1_ang_SKS = sp.simplify(h1_SKS - (r ** 2 / 2) * sp.diff(G_SKS, r))
-    K_inv_SKS = sp.simplify(K_SKS - (2 / r) * h1_ang_SKS)
-    H2_inv_SKS = sp.simplify(H2_SKS - 2 * sp.diff(h1_ang_SKS, r))
-    Psi_NR_SKS = sp.simplify(sp.Rational(1, 2) * (r / 3) * (K_inv_SKS + sp.Rational(1, 2) * (H2_inv_SKS - r * sp.diff(K_inv_SKS, r))))
-    assert sp.simplify(Psi_NR_SKS - Psi_NR_BL) == 0, f"SKS vs BL mismatch: {Psi_NR_SKS}"
-    print(f"  Superposed Kerr-Schild (SKS): Psi_20(0, r) = {Psi_NR_SKS}  (IDENTICAL despite nonzero H2,h1,K,G!)")
+    # 2B-ii. Gaussian-attenuated Superposed Kerr-Schild (SKS) and Superposed Harmonic-Kerr (SHK)
+    # XCTS free data (Lovelace et al. arXiv:0805.4192 Eqs. 22-23; Buchman et al. arXiv:1206.3015):
+    #   tilde_g_ij = delta_ij + sum_a exp(-r_a^2 / w_a^2) (g_ij^a - delta_ij),  M_a <= w_a <= D_0.
+    # Because exp(-r_a^2 / w_a^2) decays super-exponentially, the conformal metric tilde_g_ij is
+    # exponentially flat for r >> D_0, w_a; the exterior quadrupole arises from SOLVING the XCTS
+    # Hamiltonian constraint nabla^2 delta_psi = (1/8) tilde_R^(1) for the conformal factor psi!
+    y_s, w_s, m_s = sp.symbols("y_s w_s m_s", positive=True)
+    x1, x2, x3 = sp.symbols("x1 x2 x3", real=True)
+    r_c = sp.sqrt(x1 ** 2 + x2 ** 2 + x3 ** 2)
+    coords_c = [x1, x2, x3]
+    f_sks = (2 * m_s / r_c) * sp.exp(-r_c ** 2 / w_s ** 2)
+    divdiv_sks = sum(
+        sp.diff(f_sks * coords_c[i] * coords_c[j] / r_c ** 2, coords_c[i], coords_c[j])
+        for i in range(3) for j in range(3)
+    )
+    lap_tr_sks = sum(sp.diff(f_sks, coords_c[i], 2) for i in range(3))
+    R1_sks_axis = sp.simplify((divdiv_sks - lap_tr_sks).subs({x1: y_s, x2: 0, x3: 0}))
+    R1_sks_expected = -8 * m_s / (y_s * w_s ** 2) * sp.exp(-y_s ** 2 / w_s ** 2)
+    assert sp.simplify(R1_sks_axis - R1_sks_expected) == 0, f"Attenuated SKS R^(1) mismatch: {R1_sks_axis}"
+
+    # Exact closed-form solution of nabla^2 delta_psi = (1/8) R^(1) for unboosted attenuated SKS:
+    dpsi_sks = (m_s / (2 * y_s)) * (1 - sp.exp(-y_s ** 2 / w_s ** 2)) + (m_s * sp.sqrt(sp.pi) / (2 * w_s)) * sp.erfc(y_s / w_s)
+    lap_dpsi_sks = sp.simplify((1 / y_s ** 2) * sp.diff(y_s ** 2 * sp.diff(dpsi_sks, y_s), y_s))
+    assert sp.simplify(lap_dpsi_sks - R1_sks_expected / 8) == 0, "Attenuated SKS XCTS solution failed!"
+    # For y >> w_s, dpsi_sks -> m_s / (2 y_s) super-exponentially (zero w_s-dependent quadrupole by Gauss's law!)
+    rel_err_5w = abs(float(dpsi_sks.subs({m_s: 1.0, w_s: 1.0, y_s: 5.0}).evalf()) / 0.1 - 1.0)
+    assert rel_err_5w < 1e-12, f"Asymptotic convergence too slow: {rel_err_5w}"
+    print(f"  Attenuated SKS (arXiv:0805.4192 Eq. 22, v=0): R^(1) = {R1_sks_axis}")
+    print(f"    Exact solved XCTS delta_psi(y) = {dpsi_sks}  (nabla^2 dpsi - R^(1)/8 = 0)")
+    print(f"    Exterior convergence at y = 5 w_a: |dpsi / (m_a/(2y)) - 1| = {rel_err_5w:.3e} -> IDENTICAL Psi_20 = {Psi_NR_BL}")
+
+    # Exact closed-form solution for Gaussian-attenuated Harmonic-Kerr (SHK, tilde_h_ij = (2m/y) exp(-y^2/w^2) delta_ij):
+    # R^(1) = d_i d_j (f delta_ij) - nabla^2 (3 f) = -2 nabla^2 f => (1/8) R^(1) = -(1/4) nabla^2 f
+    # => delta_psi = m/(2y) * (1 - exp(-y^2/w^2))!
+    dpsi_shk = (m_s / (2 * y_s)) * (1 - sp.exp(-y_s ** 2 / w_s ** 2))
+    lap_dpsi_shk = sp.simplify((1 / y_s ** 2) * sp.diff(y_s ** 2 * sp.diff(dpsi_shk, y_s), y_s))
+    R1_shk_expected = sp.simplify(-2 * (1 / y_s ** 2) * sp.diff(y_s ** 2 * sp.diff((2 * m_s / y_s) * sp.exp(-y_s ** 2 / w_s ** 2), y_s), y_s))
+    assert sp.simplify(lap_dpsi_shk - R1_shk_expected / 8) == 0, "Attenuated SHK XCTS solution failed!"
+    print(f"  Attenuated SHK (v=0): exact delta_psi(y) = {dpsi_shk} -> IDENTICAL exterior Psi_20 = {Psi_NR_BL}")
+
+    # Exact O(v^2) boosted Gaussian-attenuated SKS quadrupole correction via harmonic IBP:
+    # Since r^2 P_2(cos th) = z^2 - (x^2+y^2)/2 is harmonic,
+    #   int (r^2 P_2) R^(1) d^3x = int (2 h_zz - h_xx - h_yy) d^3x.
+    v_s, mu_s, rr_s = sp.symbols("v_s mu_s rr_s", real=True)
+    rr_p = sp.Symbol("rr_p", positive=True)
+    gam_s = 1 / sp.sqrt(1 - v_s ** 2)
+    rp_sph = rr_p * sp.sqrt(1 - mu_s ** 2 + gam_s ** 2 * mu_s ** 2)
+    expr_boost = (2 * m_s / rp_sph) * (
+        2 * gam_s ** 2 * (gam_s * rr_p * mu_s / rp_sph - v_s) ** 2
+        - rr_p ** 2 * (1 - mu_s ** 2) / rp_sph ** 2
+    )
+    expr_boost_ser = sp.series(expr_boost, v_s, 0, 3).removeO()
+    ang_boost = sp.integrate(sp.expand(expr_boost_ser), (mu_s, -1, 1))
+    rad_boost = sp.integrate(2 * sp.pi * ang_boost * rr_p ** 2 * sp.exp(-rr_p ** 2 / w_s ** 2), (rr_p, 0, sp.oo))
+    c2_boost_single = sp.simplify(-(1 / (4 * sp.pi)) * sp.Rational(1, 8) * rad_boost)
+    assert sp.simplify(c2_boost_single - (-sp.Rational(11, 30) * m_s * v_s ** 2 * w_s ** 2)) == 0
+    print(f"  Boosted attenuated SKS (O(v^2)): exact single-hole intrinsic quadrupole c2_int = {c2_boost_single}")
+
+    # Direct 2D Gauss-Legendre numerical quadrature of nabla^2 dpsi = (1/8) R^(1) for boosted attenuated SKS
+    # verifying BOTH the relativistic monopole gamma_a m_a AND intrinsic c2_int AND total exterior quadrupole!
+    def _boosted_att_sks_quad(q_val, D0_val, w1_val, w2_val):
+        m1v = q_val / (1.0 + q_val)
+        m2v = 1.0 / (1.0 + q_val)
+        nuv = m1v * m2v
+        z1v, z2v = m2v * D0_val, -m1v * D0_val
+        vrel = np.sqrt(2.0 / D0_val)
+        v1v, v2v = -m2v * vrel, m1v * vrel
+        u_nodes, u_wts = np.polynomial.legendre.leggauss(120)
+        u_g = 3.0 * (u_nodes + 1.0); du_g = 3.0 * u_wts
+        mu_nodes, mu_wts = np.polynomial.legendre.leggauss(40)
+        U_g, MU_g = np.meshgrid(u_g, mu_nodes, indexing="ij")
+        P2_g = 0.5 * (3.0 * MU_g ** 2 - 1.0)
+        def _single(ma, va, wa):
+            gam = 1.0 / np.sqrt(1.0 - va ** 2)
+            Y = wa * U_g
+            RHO = Y * np.sqrt(np.maximum(0.0, 1.0 - MU_g ** 2))
+            ZC = Y * MU_g
+            eps = 1e-4 * np.maximum(Y, 0.01 * wa)
+            def hc(X, Yc, Z):
+                r2 = X * X + Yc * Yc + Z * Z
+                rp = np.sqrt(X * X + Yc * Yc + gam * gam * Z * Z)
+                pr = (2.0 * ma / rp) * np.exp(-r2 / (wa * wa))
+                lx, ly, lz = X / rp, Yc / rp, gam * (gam * Z / rp - va)
+                return pr * lx * lx, pr * ly * ly, pr * lz * lz, pr * lx * ly, pr * lx * lz, pr * ly * lz
+            h0 = hc(RHO, 0.0, ZC)
+            hxp = hc(RHO + eps, 0.0, ZC); hxm = hc(RHO - eps, 0.0, ZC)
+            hyp = hc(RHO, eps, ZC); hym = hc(RHO, -eps, ZC)
+            hzp = hc(RHO, 0.0, ZC + eps); hzm = hc(RHO, 0.0, ZC - eps)
+            d2x = lambda k: (hxp[k] - 2 * h0[k] + hxm[k]) / (eps * eps)
+            d2y = lambda k: (hyp[k] - 2 * h0[k] + hym[k]) / (eps * eps)
+            d2z = lambda k: (hzp[k] - 2 * h0[k] + hzm[k]) / (eps * eps)
+            dxy = (hc(RHO + eps, eps, ZC)[3] - hc(RHO + eps, -eps, ZC)[3] - hc(RHO - eps, eps, ZC)[3] + hc(RHO - eps, -eps, ZC)[3]) / (4 * eps * eps)
+            dxz = (hc(RHO + eps, 0.0, ZC + eps)[4] - hc(RHO + eps, 0.0, ZC - eps)[4] - hc(RHO - eps, 0.0, ZC + eps)[4] + hc(RHO - eps, 0.0, ZC - eps)[4]) / (4 * eps * eps)
+            dyz = (hc(RHO, eps, ZC + eps)[5] - hc(RHO, eps, ZC - eps)[5] - hc(RHO, -eps, ZC + eps)[5] + hc(RHO, -eps, ZC - eps)[5]) / (4 * eps * eps)
+            R1 = -(d2y(0) + d2z(0)) - (d2x(1) + d2z(1)) - (d2x(2) + d2y(2)) + 2.0 * (dxy + dxz + dyz)
+            W = 2.0 * np.pi * (Y ** 2) * wa * (du_g[:, None] * mu_wts[None, :])
+            S = R1 / 8.0
+            c0 = -(1.0 / (4.0 * np.pi)) * float(np.sum(W * S))
+            c1 = -(1.0 / (4.0 * np.pi)) * float(np.sum(W * ZC * S))
+            c2i = -(1.0 / (4.0 * np.pi)) * float(np.sum(W * (Y ** 2 * P2_g) * S))
+            return c0, c1, c2i
+        c0_1, c1_1, c2i_1 = _single(m1v, v1v, w1_val)
+        c0_2, c1_2, c2i_2 = _single(m2v, v2v, w2_val)
+        c2_orb = 0.5 * nuv * D0_val ** 2
+        c2_tot = (c0_1 * z1v ** 2 + 2 * z1v * c1_1 + c2i_1) + (c0_2 * z2v ** 2 + 2 * z2v * c1_2 + c2i_2)
+        c2i_ana = -(11.0 / 30.0) * (m1v * v1v ** 2 * w1_val ** 2 + m2v * v2v ** 2 * w2_val ** 2)
+        assert abs((c2i_1 + c2i_2) / c2i_ana - 1.0) < 0.01
+        return c2_tot / c2_orb, (c2i_1 + c2i_2) / c2_orb, c0_1 / (0.5 * m1v)
+
+    for qv, d0v, wv in [(1.0, 100.0, 20.0), (1.0, 100.0, 50.0), (1.0, 100.0, 75.0), (3.0, 100.0, 50.0), (1.0, 400.0, 200.0)]:
+        rtot, rint, rc0 = _boosted_att_sks_quad(qv, d0v, wv, wv)
+        assert abs(rtot - 1.0) < 0.01, f"Boosted attenuated SKS shift > 1%: {rtot}"
+        print(f"    Numerical 2D XCTS check (q={qv:.0f}, D0={d0v:.0f}M, w={wv:.0f}M): c0/(m1/2)={rc0:.6f}, c2_int/Q_orb={rint:+.5f}, c2_tot/Q_orb={rtot:.6f}")
 
     # 2C. Momentum-constraint-enforced boosted initial velocity d_t Psi_20(0, r)
     # Two BHs at z1 = +(m2/M) D0, z2 = -(m1/M) D0 moving radially inward with relative velocity v0 = dD/dt < 0
