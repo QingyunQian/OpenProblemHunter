@@ -26,3 +26,10 @@
 - Replaced an early importance-sampling prototype (which suffered low $N_{\mathrm{eff}}$ along the thin Planck $l_A$ degeneracy sheet) and a slow per-step IPC stretch-move ensemble with a **zero-IPC 6-core parallel symmetric Differential-Evolution MCMC** (4 independent 160-walker chains for CMB+DESI+DES-Dovekie + 2 independent 160-walker chains for CMB+DESI-only).
 - Achieved $\hat{R} \le 1.0053$ across all 6 parameters, 5–9 inter-mode hops per chain, $N = 7{,}610$ equal-weighted CMB+DESI+SN samples, and per-chain stability within $\pm 1.5\%$ on all exclusion metrics.
 - Final run of `verify_all.py` completed in $207.9\,\mathrm{s}$ with exit code `0` and `ALL ASSERTIONS PASSED`, establishing the two-tier exclusion verdict ($67.83\%$ static conservative, $81.18\%$ static fiducial, $83.29\%$ joint static+velocity conservative, and $100.00\%$ of all $\Delta\chi^2 \le -8.0$ strong phantom-crossing fits, with best surviving $\Delta\chi^2 = -5.54$, $\Delta\mathrm{AIC} = +0.46 > 0$).
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14383#issuecomment-8212799837) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/11be4a60b19d4213c6a6ce482298d007782af604/problems/cosmology/PC-015570-dadb-dark-fifth-force-test). The previous supernova likelihood used synthetic central values. The new programs read the collaboration files, perform multistart constrained optimization and check a matched LCDM limit with the same background integrator.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

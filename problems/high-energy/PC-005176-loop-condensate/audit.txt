@@ -1,0 +1,7 @@
+D 3 null modes 1
+D 4 null modes 4
+D 5 null modes 8
+D 6 null modes 13
+D 7 null modes 19
+D 8 null modes 26
+PASS scalar residual jet, null and non-null symbols

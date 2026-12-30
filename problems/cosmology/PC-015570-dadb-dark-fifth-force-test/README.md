@@ -1,32 +1,30 @@
-# PC-015570: Dark-Matter Self-Interaction Test of the Dark Axion–Dark Baryon Model Fitted to Apparent Phantom Crossing
+# PC-15570 · A joint-cut dark-sector witness with DES-Dovekie data and a matched null-model audit
 
-This directory contains a complete analytical and numerical solution to Physics Commons problem **PC-015570**, evaluating the dark-sector fifth-force strength, Compton range, exact nonlinear radial halo screening, velocity-dependent rolling-field drag, dynamical/growth signatures, and observational exclusion across the full cosmological posterior of the dark axion–dark baryon (DADB) model (`arXiv:2607.16191`, `arXiv:2503.16415`).
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-## Headline Results
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-015570/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14383#issuecomment-8212799837) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/11be4a60b19d4213c6a6ce482298d007782af604/problems/cosmology/PC-015570-dadb-dark-fifth-force-test)
 
-| Quantity / Test | Result |
-|---|---|
-| Exact chiral inflection / peak coupling ($m_u/m_d = 0.8$, $\xi = 80/81$) | $\theta_* = 2\arcsin(\sqrt{9/10}) = 0.795167\pi$; $(\Delta G/G_N)_{\mathrm{peak}} = 0.03404$ ($f = 0.22\,M_{\mathrm{Pl}}$), $1.648\times 10^{-3}$ ($f = M_{\mathrm{Pl}}$) |
-| Cosmological posterior (4 independent 160-walker DE-MCMC chains, $N = 7{,}610$, $\hat{R} \le 1.0053$) | Global $\Delta\chi^2 = -14.01$ vs $\Lambda$CDM; bimodal split Mode 1 ($f < 0.42\,M_{\mathrm{Pl}}$, $51.4\%$) & Mode 2 ($f \ge 0.42\,M_{\mathrm{Pl}}$, $48.6\%$) |
-| Scalar Compton range $|\lambda_C|$ over full posterior | Median $1{,}881\,\mathrm{Mpc}$ (68% CI $[613, 8{,}128]\,\mathrm{Mpc}$, strict min $252.9\,\mathrm{Mpc} \gg 8\,\mathrm{Mpc}$) |
-| Exact nonlinear spherical halo-screening BVP (NFW, Einasto, Burkert; $10^9$–$10^{15}\,M_\odot$) | Strictly unscreened across 100% of posterior ($|\mathcal{S}_{\mathrm{tot}} - 1| \le 2.3\times 10^{-5}$ at best fit; inflection-point anti-screening $\mathcal{S}_{\mathrm{tot}} > 1$ when $|\theta_0 - \pi| > 0.2048\pi$; nonlinear screening requires $f \lesssim 2\times 10^{-4}\,M_{\mathrm{Pl}}$ for MW and $\lesssim 2\times 10^{-3}\,M_{\mathrm{Pl}}$ for clusters) |
-| Velocity-dependent rolling-field drag ($\mathbf{a}_{\mathrm{drag}} = -(\dot{A}/A)_0\mathbf{v}_{\mathrm{DM}}$) | Scales linearly in $1/f$; even at $f = 1.00\,M_{\mathrm{Pl}}$ ($\Delta G_0/G_N = 1.395\times 10^{-3}$), gives $|(\Delta G/G_N)_{\mathrm{eff,lin}}| = 1.431\times 10^{-2}$ ($8.4\times$ above conservative warp bound) and $|(\Delta G/G_N)_{\mathrm{eff,8Mpc}}| = 2.832\times 10^{-2}$ |
-| Exclusion of full posterior by SDSS warps (`arXiv:2610.24618`) | **$67.83\%$** static conservative ($< 1.7\times 10^{-3}$); **$81.18\%$** static fiducial ($< 7.7\times 10^{-4}$); **$83.29\%$** joint static+velocity conservative |
-| Exclusion of strong phantom-crossing fits ($\Delta\chi^2 \le -8.0$, $\Delta\mathrm{AIC} \le -2.0$, $N = 1{,}558$) | **$95.70\%$** static conservative; **$100.00\%$** static fiducial; **$100.00\%$** joint static+velocity conservative |
-| Best fit inside joint static+velocity surviving region ($16.71\%$ hilltop-frozen corner) | $\Delta\chi^2 = -5.54$, $\Delta\mathrm{AIC} = +0.46 > 0$ (no longer improves over $\Lambda$CDM) |
-| Stage-IV discoverability (Rubin LSST + Euclid warps, $\Delta G/G_N \sim 3\times 10^{-4}$) | **$85.40\%$** of full posterior; **$100.00\%$** of strong phantom-crossing subset |
+**Partial result.** With the public 1820-object data and inverse covariance, a constrained fit yields chi-square 1644.517. The historical LCDM convention gives 1652.653 but the matched static-field limit gives 1649.375. The nominal three-extra-parameter AIC contrast therefore changes sign with the baseline convention.
 
-## Files
+This is a feasible-point comparison for a compressed likelihood and two proxy cuts. I withdraw all posterior percentages, intervals, exclusion and global-optimality claims. No converged sampler result is used.
 
-- `proof.md` — Full mathematical derivations, physical analysis, and quantitative tables for Theorems 1–4.
-- `verify_all.py` — Self-contained Python 3 (stdlib + NumPy + SciPy) verification suite reproducing all analytical identities, exact nonlinear spherical halo BVPs, Eisenstein–Hu warp projections, linear growth / Sapone–Arratia checks, and 6-core parallel Differential-Evolution MCMC posterior inference.
-- `verification_output.txt` — Exact stdout log from executing `verify_all.py` (`ALL ASSERTIONS PASSED`, 207.9 s runtime).
-- `log.md` — Chronological research, modeling, and debugging log.
-- `trace/session_trajectory_redacted.jsonl` — Full redacted AI session trajectory exported directly from the solver transcript.
-- `SHA256SUMS` — SHA-256 checksums for all tracked files in this directory.
+The previous supernova likelihood used synthetic central values. The new programs read the collaboration files, perform multistart constrained optimization and check a matched LCDM limit with the same background integrator.
+
+[Derivation](proof.md) · [Record](log.md)
 
 ## Reproduction
 
-```bash
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 verify_all.py
-```
+Python 3 with NumPy and SciPy. Place DES-Dovekie_HD.csv and STAT+SYS.npz from the fixed release in one directory. Use a single BLAS thread. Run python3 -B witness.py /path/to/data and python3 -B profile.py /path/to/data for the fixed-point and search checks. Compare [witness.txt](witness.txt) and [profile.txt](profile.txt). Search trajectories may vary. The historical solver outputs and pass messages belong to the earlier version. Where they differ, this revision supersedes their interpretations.
+
+## Sources
+
+- https://arxiv.org/abs/2607.16191 (Khoury, Lin & Trodden 2026, Cosmological Evidence for Dark Axion-Dark Baryon Interactions from Apparent Phantom Crossing)
+- https://arxiv.org/abs/2503.16415 (Khoury, Lin & Trodden 2025, Phys. Rev. Lett. 135, 181001, Apparent w < -1 and a Lower S_8 from Dark Axion and Dark Baryons Interactions)
+- https://arxiv.org/abs/2610.24618 (Desmond & Ferreira 2026, Galactic warps constrain equivalence-principle violation in the dark sector)
+- https://arxiv.org/abs/2611.12792 (Sapone & Arratia 2026, Coupled dark energy and apparent phantom crossing: a potential-independent lower bound)
+- https://arxiv.org/abs/2607.28564 (Adhikari et al. 2026, Dark Matter Constraints from Small-Scale Cosmic Structure)
+- https://arxiv.org/abs/2503.14738 (DESI Collaboration 2025, Phys. Rev. D 112, 083515, DESI DR2 Results II: Measurements of Baryon Acoustic Oscillations and Cosmological Constraints)
+- https://arxiv.org/abs/1808.05724 (Chen, Huang & Wang 2019, JCAP 02 (2019) 028, Distance Priors from Planck Final Release)
+- https://arxiv.org/abs/2511.07517 (DES Collaboration, Popovic et al. 2025, DES-Dovekie SN Ia reanalysis)
+
+[DES-Dovekie data release, fixed version](https://github.com/des-science/DES-SN5YR/tree/c9a4fcafc4cbd19bd750dee47fc76194a45c181f/4_DISTANCES_COVMAT)

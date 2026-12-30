@@ -36,3 +36,10 @@
 ### Phase 4 — Final Verification & Packaging
 - Packaged all exact calibration, variational (`CS1`/`CS2`/`GS`/`DE`/`TE`), and compiled C++17+OpenMP QMC (`FW-SR-DMC` + `Chin-4A PIGS`) checks into the self-contained `verify_all.py` script and recorded its unmodified execution output in `verification_output.txt`.
 - Exported the full real session trajectory directly from the live session transcript with recursive redaction of all infrastructure identifiers and verified zero privacy leaks and repository CI compliance.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14129#issuecomment-8209993517) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/d6eec1f6d13a2196b54c1c9273fea4a4b04894a5/problems/atomic-molecular/PC-015728-bose-polaron-strong-coupling-ground-state). The omitted dimer is now tested with both engines, two time steps and two trial parameters. The discrepancy is larger than the internal error estimates in several runs.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

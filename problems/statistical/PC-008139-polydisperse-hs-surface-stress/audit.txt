@@ -1,0 +1,6 @@
+stress change, free energy change, implied strain share 0.3352 0.0166 0.9504773269689738
+radius error 0. share interval 0.9504773269689738 0.9504773269689738
+radius error 0.005 share interval 0.9070405727923627 0.9939140811455848
+radius error 0.010 share interval 0.8636038186157518 1.0373508353221956
+radius error 0.020 share interval 0.7767303102625298 1.1242243436754176
+one-sided 95 percent binomial upper limit for zero of eight 0.31234397806636793

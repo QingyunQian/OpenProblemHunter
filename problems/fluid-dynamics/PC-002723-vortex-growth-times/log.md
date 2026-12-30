@@ -10,3 +10,10 @@ A retrospective account of work with GPT-6.3 Astra (xhigh), including public der
 - Tue Dec 29 18:39:57 UTC 2026. Ran [the verifier](verify.py) on a remote CPU. See [captured output](check.txt).
 
 References and problem links appear in [README.md](README.md).
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14095#issuecomment-8209451734) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/843c6d0718325fcc59819ea7c20af3473c62b507/problems/fluid-dynamics/PC-002723-vortex-growth-times). The reviewer pointed out that t40 probes an early plateau. The new analysis compares four thresholds with a persistent structural clock, using the same time interval and both paired and independent seed resampling.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

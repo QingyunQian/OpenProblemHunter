@@ -4,7 +4,7 @@ import numpy as np
 from scipy.stats import t as student
 from itertools import product
 
-t,c,s=np.loadtxt(Path(__file__).with_name('normal.csv'),delimiter=',').T[2:]
+t,c,s=np.loadtxt(Path(__file__).with_name('normal.csv'),delimiter=',').T
 # Table II joint anchor rows alpha, A-, B-.
 anchors=[(-.01264,5.6537,460.19),(-.01321,5.695,443.76),
          (-.01254,5.6458,463.11),(-.01264,5.6537,460.20),
@@ -40,13 +40,10 @@ def show(mode,**opts):
     print(mode,opts.get('floor',.6),*[f'{z:.4f}' for z in ans])
 def joint(free,fminus=.02,fplus=.6,delta=.529,regular=False,high=0.,top=1e-2):
     from scipy.optimize import least_squares
-    # Reconstruct the cold branch from percentage deviations about Table II, row 1.
-    x,y,b=np.loadtxt(Path(__file__).with_name('lower.csv'),delimiter=',').T[2:]
-    x,y,b=[z[x<top] for z in (x,y,b)]
+    x,cm,b=np.loadtxt(Path(__file__).with_name('cold.csv'),delimiter=',').T
+    x,cm,b=[z[x<top] for z in (x,cm,b)]
     a,A,B=anchors[0]
-    C0=B+A/a*x**(-a)*(1-.0157*x**.529+.3311*x**1.058)
-    cm=C0*(1+y/100)
-    err=C0*np.maximum(fminus,b)/100
+    err=np.maximum(b,abs(cm)*fminus/100)
     def residual(z):
         alpha,Am,Bm,ac,bc,P=z[:6]
         low=Bm+Am/alpha*x**(-alpha)*(1+ac*x**delta)
@@ -64,7 +61,7 @@ def joint(free,fminus=.02,fplus=.6,delta=.529,regular=False,high=0.,top=1e-2):
 
 def run():
     print('joint fits: change, free B+, alpha P HC3 dB weighted RSS')
-    for key,opts in [('base',{}),('thin',dict(fminus=.01)),('wide',dict(fminus=.04)),
+    for key,opts in [('base',{}),('nominal',dict(fminus=0,fplus=0)),('thin',dict(fminus=.01)),('wide',dict(fminus=.04)),
       ('regular',dict(regular=True)),('d-',dict(delta=.52)),('d+',dict(delta=.538)),
       ('cut',dict(top=.003)),('hot-',dict(high=-.1)),('hot+',dict(high=.1))]:
         for free in [False,True]:
@@ -72,7 +69,7 @@ def run():
 
     print('normal bins',len(t),'range',t.min(),t.max())
     print('mode, floor, P, HC3 scale, B+ minus B-, weighted RSS')
-    for f in [.4,.6,.8,1,None]:
+    for f in [0,.4,.6,.8,1,None]:
         for mode in ['common','free']:show(mode,floor=f)
     for mode in ['linear','Wegner']:show(mode)
     print('alternative anchors: common, free')
@@ -86,11 +83,11 @@ def run():
         span('regular slope', [profile(m,slope=z)[0] for z in (-200,200)])
         span('plus or minus 1 nK (above side)',[profile(m,tshift=z)[0] for z in (-1e-9,1e-9)])
         span('leave one bin out',[profile(m,keep=np.arange(len(t))!=i)[0] for i in range(len(t))])
-        print('without two highest t bins',np.round(profile(m,keep=t<1e-6)[:2],4))
+        print('restrict t below 1e-6',np.round(profile(m,keep=t<1e-6)[:2],4))
         coef,weights,res,h=profile(m,return_row=True)
         a,A,B=anchors[0]
         # Vertex and tick rounding envelope. Independent shifts bounded per row.
-        print('linearized bin readout envelope %.4f'%(np.linalg.norm(weights,1)*.03))
+        print('hypothetical uniform .03 envelope %.4f'%(np.linalg.norm(weights,1)*.03))
         if m=='free':
             assert abs(weights.sum())<1e-10
             assert abs(coef[0]-profile(m,da=3.0)[0])<1e-10
@@ -103,7 +100,7 @@ def run():
             mean=sum(W*t**(-a))/sum(W)
             print('information left',1-mean**2/(sum(W*t**(-2*a))/sum(W)))
             print('weighted slope standard-error inflation',1/np.sqrt(1-mean**2/(sum(W*t**(-2*a))/sum(W))))
-            print('conditional HC3 t interval',np.round(coef[0]+np.array([-1.,1.])*student.ppf(.975,18)*profile(m)[1],4))
+            print('conditional HC3 t interval',np.round(coef[0]+np.array([-1.,1.])*student.ppf(.975,len(t)-2)*profile(m)[1],4))
         else:
             print('dP/dDeltaB',round(-weights.sum(),6))
             for goal in (4.01,4.154,4.20,4.40):

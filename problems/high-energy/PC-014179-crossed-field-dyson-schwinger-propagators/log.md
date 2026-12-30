@@ -22,3 +22,10 @@
 - **Bug catch 3 (IEEE-754 branch cut on `-x + 0j` and endpoint derivative singularity):** Enforcing $\operatorname{Im} z \le -10^{-30}$ in Sector 2 avoided `+pi` angle jumps on real negative arguments, and cubic substitution $x = t^3$ eliminated the $x^{2/3}$ endpoint quadrature error in Suite 2 (matching $9/20$ to $< 10^{-14}$).
 - **Discovery & verification of Regime C saturation and unitarity breakdown:** Direct numerical solution of the coupled DSEs uncovered that $\Pi_{1,2}(\chi_l)$ decouples from $\chi_l^{2/3}$ at $\chi \gtrsim \alpha^{-6} \approx 6.6\times 10^{12}$ onto the exact logarithmic law $-\frac{m^2}{3\pi\alpha^3(C^{(\mathrm{III})})^2}\ln(\alpha^6\chi_l)$ (verified to $2.6\times 10^{-4}$), whose strictly positive imaginary slope $+3.4456\times 10^4 i$ forces an exact optical-theorem violation ($\operatorname{Im}\Pi_{1,2} > 0$) at $\chi_l^{\mathrm{crit}}(1) = 5.494\times 10^{16}$ and $\chi_l^{\mathrm{crit}}(2) = 1.298\times 10^{16}$.
 - **Final 5-suite verification:** Executed `verify_all.py` end-to-end (`ALL 5 SUITES PASSED` in 26.70 s), recording full stdout in `verification_output.txt`.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13424#issuecomment-8203702458) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/1cc49fe95f6100aef5d9ee0505abb71e0796b17b/problems/high-energy/PC-014179-crossed-field-dyson-schwinger-propagators). The review identified a coarse-grid error, a coupled/uncoupled ambiguity and a surrogate integral. I recomputed both zeros and fixed-coordinate comparisons on seven meshes.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

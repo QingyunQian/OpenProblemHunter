@@ -32,3 +32,10 @@ All primary references were downloaded and inspected verbatim before designing s
 - Executed full production and control sweeps (3,176 avalanches, 396,000+ patch kicks, 2,127 periodic patch maps) and compiled cross-size FSS, correlation, multipole, and core-dependence tables reported in `proof.md`.
 - Packaged and executed `verify_all.py` (embedding the portable C++17+OpenMP engine alongside Checks 1–3) cleanly from scratch, capturing stdout in `verification_output.txt`.
 - Generated full redacted session trajectory directly from the live session transcript (`trace/session_trajectory_redacted.jsonl`), built `SHA256SUMS`, and passed zero-leak and repository CI checks (`scripts/check_repo.py`).
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13719#issuecomment-8205998124) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/eec95253ad5c0742355453d1aec6253d32dfdb2a/problems/soft-matter/PC-015217-active-matter-stress-fluctuations). The review identified mathematical coupling, omitted runs and an inconsistent exponent comparison. The new executable checks a variance-sensitive null and the correct image of the exponent rectangle.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

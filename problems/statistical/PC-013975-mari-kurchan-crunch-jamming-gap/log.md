@@ -11,3 +11,10 @@ Identify the physical mechanism controlling the jamming-density gap between the 
 5. **Stage-Split & Planted-Equilibrium Calibration:** Forward (`EP -> ED`) and reverse (`ED -> EP`) stage splits in MK $d=3$ demonstrated that $<10\%$ of the gap forms below $\widehat{\varphi}=2.5$ (far below planted equilibrium fluid `Eq(2.0) -> ED = 4.066`), 88% forms in $\widehat{\varphi} \in [2.5, 3.8]$, and switching `ED -> EP` at $\widehat{\varphi} = 3.3$ recovers 98.4% of the full gap.
 6. **HS-to-MK Interpolation & RLG High-$d$ Geometry:** Measured continuous shift interpolation $\lambda \in [0, 1]$ ($d=3, N=64$ bidisperse), tracking $g_{\mathrm{sh}}$, $C_{\triangle}$ (normalized against the exact Erdős–Rényi finite-$N$ baseline), and $\mathrm{MSD}$, showing smooth $5\text{–}10\times$ amplification of the same analytic-center mechanism as shell structure disappears. Verified the same zero-inertia interior-point vs contact-boundary separation in the exact periodic Random Lorentz Gas ($d=2\text{–}8$), connecting directly to `arXiv:2410.05784` and proving growth with $d$ and shorter path length $|\mathbf{x}|/r$.
 7. **Self-Contained Independent Verification:** Packaged all analytical identities, the exact 2D dual-cavity theorem, and 7 independent C++17 simulation suites into `verify_all.py`.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13400#issuecomment-8203179193) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/5cd9748d2e1cfdee0a1607e5fda5642c54f6d9a8/problems/statistical/PC-013975-mari-kurchan-crunch-jamming-gap). The review separated empirical contact count from the ideal-gas closure. The corrected curvature calculation and gap accounting below replace the earlier attribution.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

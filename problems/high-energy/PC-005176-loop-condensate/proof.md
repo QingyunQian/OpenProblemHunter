@@ -1,8 +1,10 @@
-# A constrained loop condensate with a partially massless phase mode
+# PC-5176 · Constrained loop characters as a presentation of a partially massless gauge theory
 
-Here is a mean string field realization. The matter variables are fields on **closed oriented loops**, with a hard joining rule and a constraint on their response to attaching area. A de Sitter tensor gauge potential is not a microscopic variable. The hard constraints and the stiffness ratio are model choices. I use a symmetry-breaking saddle, equivalently the ordered large-stiffness limit, and derive its local Goldstone sector. This is an existence construction in an extended-object EFT.
+**Partial result.** This is a constrained effective description. No transition of unconstrained extended objects, vacuum stability theorem or microscopic origin of the stiffness ratio is established.
 
-## 1. Charged fields and order
+[Skvortsov and Vasiliev, §5.1](https://arxiv.org/abs/hep-th/0601095) already give the vector one-form, gauge fixing, antisymmetric constraint and residual symmetry. The increment here is a representation of that local system by additive loop characters and an explicit constrained area action.
+
+## A regulated constrained action
 
 Use the standard de Sitter embedding $X^A$ in $V=\mathbb R^{D,1}$, $X^2=H^{-2}$, $D\ge3$. Put $e_\mu^A=\partial_\mu X^A$, so that
 $$
@@ -24,15 +26,22 @@ for infinitesimal plaques and hence for subdivided contractible sheets. The loop
 $$
                        X_A f^A=0 . \tag{2}
 $$
-This restricts one ambient component per area element and is independent of the choice of charge. These rules can be imposed directly on loop variables: joining is an equality of normalized phases for every charge, and (2) says that the infinitesimal plaquette phase vanishes for the charge dual to the ambient normal there. There are no open-string endpoints. At $\rho=0$ the phase label is immaterial.
+This restricts one ambient component per area element and is independent of the choice of charge.
 
-The one-form symmetry shifts $\ell(C)$ by $\oint_C b$ with $db=0$ for a $V$-valued flat one-form. It leaves every plaquette derivative fixed. Exact $b$ acts trivially. The operational symmetry defect on a closed codimension-two surface $\Sigma$ acts on a linked loop by
-$$
-         \Psi_q(C)\longmapsto
-         e^{i q_A a^A\,{\rm Link}(\Sigma,C)}\,\Psi_q(C),\qquad a\in V .
- \tag{3}
-$$
-Indeed on the complement one uses a closed shift with period $a$ around a meridian, or defines the action directly by signed intersection with a bounding hypersurface. Local linking tests suffice. Smooth flat shifts on the *whole* simply connected spacetime have no periods. The defect formulation is important for this reason.
+Here is a direct definition on the ordered chart. For each marked point x fix any normalized sampling measure \(d\mu_x(C)\) on based loops. A finite distribution supported on piecewise smooth loops suffices. The fields are defined on all loops including those after plaquette attachment. Require the normalized characters in (1) to be continuous in charge and to multiply under cycle addition. Impose a common positive modulus r at each x for all C and q. Write \(U_q=\Psi_q/r\). For a basis of dual charges extract
+\[
+d^A_{\mu\nu}(x,C)=-i\,U_{q^A}^{-1}\frac{\delta U_{q^A}}{\delta \sigma^{\mu\nu}(x)}.
+\]
+Here \(q^A\) reads the A component and the derivative is the limit of the increment on adding an oriented plaquette divided by its signed area. Reconstruct in that basis. The joining rule cancels the parent character, hence d is independent of C and equals f. In particular this is a hard restriction of field space. It eliminates independent shape fluctuations.
+
+With \(Y_{\mu\nu\rho}=e_{\rho A}d^A_{\mu\nu}\) and \(Y_\mu=Y_{\mu\nu}{}^\nu\), use
+\[
+S=N\int d{\rm vol}_g(x)\int d\mu_x(C)
+\left[-\tfrac12(\partial r)^2-\tfrac{\lambda}4(r^2-v^2)^2
+-\tfrac{r^2}4(Y_{\mu\nu\rho}Y^{\mu\nu\rho}-2Y_\mu Y^\mu)
++B^{\mu\nu}X_A d^A_{\mu\nu}\right].
+\]
+B is an antisymmetric multiplier. Varying it imposes (2) because the loop average of d equals d pointwise. Every integrand is constant in the loop label on this constrained field space. Thus even a noninvariant sampling choice drops out. Restricting to (2) and setting r equal to the radial field in (1) gives exactly the local density below.
 
 Define $F_{\mu\nu\rho}=e_{\rho A}f_{\mu\nu}^A$, $F_\mu=F_{\mu\nu}{}^\nu$. In mostly-plus signature the density, with the invariant volume understood, is
 $$
@@ -40,11 +49,7 @@ $$
  -\tfrac{\rho^2}{4}\left(F_{\mu\nu\rho}F^{\mu\nu\rho}-2F_\mu F^\mu\right)\right],
  \qquad v,\lambda,N>0 . \tag{4}
 $$
-Only the phase part uses the area derivative, evaluated with the marked point held fixed. It can equally be computed from $-i\partial_{q_A}\delta_{\mu\nu}\Psi_q|_{q=0}=\rho f_{\mu\nu}^A$, with $\delta_{\mu\nu}$ the oriented area derivative. Thus (4) is a local stiffness for motion and deformation of the charged loops. In particular temporal plaquettes are included. The joining constraint makes this contribution independent of which parent loop through the point is used. The two contractions are tied deliberately. One-form symmetry alone would not fix their ratio.
-
-At the ordered saddle $\rho=v$, $f=0$, the modulus of the loop order parameter is $v$ independent of size after local line normalization. On an annulus surrounding the symmetry defect, flat condensates are distinguished by the arbitrary vector period $a_0$ of $\ell$. On a once-winding loop the order is $v e^{iq\cdot a_0}$. Choosing a saddle fixes this period and (3) translates it. All nonzero translation directions are detected by some $q$. In contrast zero modulus gives zero charged order. This is a higher-form order test, not a claim that a local gauge-variant field has an expectation value.
-
-More precisely one can fix a period by boundary conditions, work with a UV regulator and take $N\to\infty$ at fixed loop before testing arbitrarily large loops in the chosen sector. Action (4) scales as $N$. About the saddle the canonically normalized nonzero fluctuations have $O(1)$ variance in the regulated free theory, hence the phase variation of any fixed smeared loop is $O(N^{-1/2})$. Its exponential has expectation tending to the saddle character, by the Gaussian characteristic function, and the amplitude fluctuation is also $O(N^{-1/2})$. Removing the selecting source after the stiffness limit gives the nondecaying order above. This specifies the order of limits. Finite-stiffness infrared fluctuations and a finite-volume symmetric average need not give that result. The radial mass squared is $2\lambda v^2$ and the phase stiffness is $Nv^2$. One can freeze the radial field in the London limit.
+At \(r=v>0,\ d=0\) both variations vanish. Freezing r retains the quadratic phase theory because its first coupling to a radial fluctuation is of cubic order. The chart is singular at r=0 and does not describe restoration of the symmetry.
 
 ## 2. Deriving the gauge redundancy
 
@@ -62,41 +67,7 @@ $$
 $$
 Conversely every symmetric $h$ defines permitted local loop phases by this formula for $A$. The construction is an equivalence modulo the stated redundancy, rather than an inclusion of a subset of the low-energy modes. In these variables the loop phase is $\oint_C h_{\mu\nu}\nabla^\nu(q\cdot X)\,dx^\mu$. Its gauge variation is an exact line integral. Neither a preferred tangent direction nor parallel transport of a fixed spacetime vector has been assumed.
 
-## 3. Ward identity and current multiplet
 
-At constant modulus define
-$$
- G_{\mu\nu\rho}=F_{\mu\nu\rho}-g_{\nu\rho}F_\mu+g_{\mu\rho}F_\nu.
-$$
-The variation of the phase density with respect to $f^A$ is $-Nv^2 e_A^\rho G_{\mu\nu\rho}/2$. Implement (2) with a two-form multiplier, normalized so that the first-order current is
-$$
- {\cal J}^A_{\mu\nu}=Nv^2(e^{A\rho}G_{\mu\nu\rho}+X^A B_{\mu\nu}).
-$$
-Variation with respect to the unconstrained representatives $A$ gives $\nabla^\mu{\cal J}^A_{\mu\nu}=0$. A charged line insertion adds a source of strength $q$ supported on that line. Integrating the sourced equation over a transverse disk gives the flux generating (3), up to the orientation sign. This checks that the claimed charge acts on the actual degrees of freedom of (4).
+The equivalence is local for the frozen phase. A closed ambient one-form may still alter global periods. This construction puts the free gauge dynamics into a constrained loop representation. It does not derive those constraints from independent string dynamics.
 
-In the absence of the insertion, project $df=0$ tangentially and normally, using (2). This gives
-$$
-             \nabla_{[\lambda}F_{\mu\nu]\rho}=0,\qquad
-             F_{[\mu\nu\rho]}=0.
-$$
-In particular $\nabla^\mu G_{\mu\nu\rho}$ is symmetric in its last two indices. Indeed the antisymmetric difference from the first term is $-\nabla^\mu F_{\nu\rho\mu}=\nabla_\nu F_\rho-\nabla_\rho F_\nu$, canceled by the trace terms. The tangential projection of current conservation is
-$$
-              \nabla^\mu G_{\mu\nu\rho}+B_{\rho\nu}=0 .
-$$
-Hence $B=0$. The normal equation then gives $g^{\mu\rho}G_{\mu\nu\rho}=(D-2)F_\nu=0$, since $H\ne0$. Therefore the free equations are
-$$
-            \nabla^\mu F_{\mu\nu\rho}=0,\qquad F_\mu=0.
-$$
-Closure gives divergence freedom on the third slot too by contraction. The electric tensor current is $F$ up to normalization. Its two-form components paired with the reducibility scalars $X^A$ are $e^{A\rho} F_{\mu\nu\rho}=f^A_{\mu\nu}$. The magnetic $(D-3)$-form symmetry has tensor current $\star F$ dualized on the first pair, with ordinary components $\star f^A$. The integrated electric and magnetic fluxes are proportional to $\int_{\Sigma_{D-2}}\star f^A$ and $\int_{\Sigma_2}f^A$. The magnetic law is the loop closure identity. The electric symmetry was the one used to form the condensate.
-
-## 4. Physical sector
-
-In the ordered limit the quadratic phase action is exactly the spin-two partially massless curvature action [Hinterbichler and Joyce, Eqs. (3.1)–(3.10)](https://arxiv.org/pdf/2507.15932), rescaled by $Nv^2>0$. Thus the Fierz–Pauli mass parameter is $(D-2)H^2$, on the unitary scalar-gauge line. In particular there is no timelike ambient Maxwell ghost. The constraint and the trace subtraction are both essential for that conclusion.
-
-For a mode count, the trace constraint gives $\nabla^\mu h_{\mu\nu}=\nabla_\nu h^\mu{}_\mu$. One may set the trace to zero locally by the scalar transformation, solving $(\Box+DH^2)\lambda_0=-h^\mu{}_\mu$. This leaves a transverse traceless wave equation from the divergence of $F$, with one residual scalar wave redundancy. There are $D(D+1)/2-D-1-1=D(D-1)/2-2$ physical polarizations, equivalently a transverse symmetric traceless spin-two and a vector of $SO(D-2)$. In four dimensions these are helicities $\pm2,\pm1$. The finite-dimensional reducibilities do not change the local count. The free phase modes survive canonical normalization as $N\to\infty$. Couplings to a fluctuating radial mode are suppressed by inverse powers of $\sqrt N$ at fixed $v$.
-
-## Relation to earlier work and scope
-
-[Iqbal and McGreevy](https://arxiv.org/abs/2106.12610) developed a mean string field description of broken one-form symmetries. [Partially massless charges](https://arxiv.org/abs/1507.00355) and the [free PM tensor currents](https://arxiv.org/pdf/2507.15932) are known. The new input is the ambient charged loop multiplet with a **normal plaquette constraint**. It converts the holonomy ambiguity of the joining field into one scalar PM gauge transformation. The current derivation checks that this restriction is compatible with charged line defects.
-
-This is a tuned, constrained string Landau theory. It gives the spin-two ordered phase and its Goldstone dynamics in the stated stiff limit. It makes no assertion of a generic finite-stiffness transition, a microscopic UV completion, a compact vector charge lattice or a higher-spin generalization.
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-005176/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13762#issuecomment-8206593033) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/5acb45afed8ab6c843c6cab5e6b743c42dc98842/problems/high-energy/PC-005176-loop-condensate) · [Sources and checks](README.md)

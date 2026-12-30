@@ -1,0 +1,7 @@
+point 1 first two coefficients (without common -i/3) 3896237/10560 10000/99
+point 2 first two coefficients (without common -i/3) 8016521/2640 39601/44
+point 3 first two coefficients (without common -i/3) 3861/2 2156/9
+six-plus weight-zero patterns checked 33 per orientation
+hidden pole bound at x=0 1
+mu^4 box finite limit -1/6
+PASS

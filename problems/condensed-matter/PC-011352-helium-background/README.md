@@ -1,26 +1,28 @@
-# PC-11352 · How the helium amplitude estimate depends on the normal-side background
+# PC-11352 · Calibration of the normal-fluid background with the EPAPS orbital helium bins
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Official problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-011352/) · [Solution](proof.md) · [Verification](verify.py) · [Output](check.txt) · [Partial research record](log.md)
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-011352/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13882#issuecomment-8207287356) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/07aedb9e1734debf19e8aacc16e939fffea8133f/problems/condensed-matter/PC-011352-helium-background)
 
-A joint reanalysis of 66 cold and 20 warm orbital bins yields P = 4.188 with an HC3 statistical scale of 0.067 under a shared regular constant. Allowing a separate effective offset gives 6.29 with scale 3.76. The informative comparison is the measured sensitivity to the offset. The data leave the alternative theoretical estimates unresolved when that offset is unrestricted.
+**Partial result.** Using all 19 normal-side bins and the cold bins below reduced distance 0.01, joint fits give P=4.125 with a common background and 4.026 with an independent offset, under the stated weight floors. The latter HC3 scale is 3.35.
+
+This is a background-sensitivity result. I withdraw the digitized normal-side values and the unavailable-data statement. No improved unconditional helium constant is claimed.
+
+The reviewer located the EPAPS data. Both branches now use the deposited binned table in place of graphical reconstruction. I recomputed the joint fits, calibration line, offsets and leverage diagnostics.
+
+[Derivation](proof.md) · [Record](log.md)
 
 ## Reproduction
 
-Run `python3 -B verify.py` with NumPy and SciPy. The supplied [warm bins](normal.csv) and [cold residuals](lower.csv) suffice. To reproduce their extraction from the published [preprint PDF](https://arxiv.org/pdf/cond-mat/0310163), save it as `flight.pdf` and run the following commands. Poppler 24.02.0, Python 3.12, NumPy 2.2.6 and SciPy 1.15.3 were used.
+Python 3 with NumPy and SciPy. Run python3 -B verify.py against normal.csv and cold.csv. Compare [check.txt](check.txt). To regenerate the inputs use python3 -B extract.py /path/to/codedata.zip in a fresh copy of the directory. The historical solver outputs and pass messages belong to the earlier version. Where they differ, this revision supersedes their interpretations.
 
-```sh
-python3 -B digitize.py flight.pdf cold-check.csv > warm-check.csv
-cmp cold-check.csv lower.csv
-cmp warm-check.csv normal.csv
-```
+## Sources
 
-The [extraction script](digitize.py) checks the source SHA-256 digest `511b648197310787a97b67c7f21d7d4be5898d414649ab8d336f55cc7a91b2f9`. Other versions of the vector converter may encode the same paths differently. Zero in a half-bar column means no nonzero bar was recovered. The CSVs are numerical readings of published plots with attribution below. Pulse-level observations and their covariance were unavailable.
-
-## Sources and scope
+[Official statement](https://openrsi.foundation/openrsi-physics/commons/p/PC-011352/)
 
 - [J. A. Lipa et al., Specific Heat of Liquid Helium in Zero Gravity very near the Lambda Point](https://arxiv.org/pdf/cond-mat/0310163). Figures 15 and 18a, Table II, Eqs. (9) and (10), and the discussion of common backgrounds.
 - [M. Hasenbusch, Monte Carlo estimate of the universal amplitude ratio in the three-dimensional XY class](https://arxiv.org/pdf/cond-mat/0607189). Independent lattice comparison, especially the improved-model fits and their correction terms.
+
+The heat capacity inputs are from Lipa et al., EPAPS E-PRBMDO-68-041341. [Table archive](https://zenodo.org/records/24050416/files/codedata.zip). These third-party data remain attributed to their authors.
 
 Text and data CC BY 4.0. Code Apache-2.0.

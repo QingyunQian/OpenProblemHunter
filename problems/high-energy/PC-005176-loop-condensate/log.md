@@ -17,3 +17,10 @@ PASS scalar residual jet, null and non-null symbols
 ```
 
 - By 13:22 verified the multiplier current projection and the linking action, and specified the large-stiffness order of limits. The symbol tests do not establish a finite-stiffness phase transition.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13762#issuecomment-8206593033) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/5acb45afed8ab6c843c6cab5e6b743c42dc98842/problems/high-energy/PC-005176-loop-condensate). [Skvortsov and Vasiliev, §5.1](https://arxiv.org/abs/hep-th/0601095) already give the vector one-form, gauge fixing, antisymmetric constraint and residual symmetry. The increment here is a representation of that local system by additive loop characters and an explicit constrained area action.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.
