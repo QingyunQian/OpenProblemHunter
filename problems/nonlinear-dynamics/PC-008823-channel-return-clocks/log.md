@@ -9,3 +9,7 @@ A retrospective account of work with GPT-6.3 Astra (xhigh), including public der
 - Tue Dec 29 18:19:28 UTC 2026. Ran [the verifier](verify.py) on a remote CPU. See [captured output](check.txt).
 
 References and problem links appear in [README.md](README.md).
+
+## Revision · 2026-12-30
+
+Repeated the numerical checks on remote CPU. Projection and gap counts distinguish the practical obstruction to a specified finite-time return. At coupling 0.01 the 579 expanding survivors at 25,000 steps in the localized experiment all had transverse access and an axial gap of at least half the horizon. Geometric entrance flux to the transverse target per unit axial action is constant. This does not determine transport across an intrinsic barrier or the escape tail of a near-regular neighborhood.

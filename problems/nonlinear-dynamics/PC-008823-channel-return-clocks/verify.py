@@ -47,3 +47,17 @@ else:
                 with (d/('b'+e+'-'+w)).open('wb') as f:
                     subprocess.run([str(d/'map'),e,w,'-.25','3000000','3525'],stdout=f,check=True)
         analyze(d)
+# Geometric entrance flux to X per unit axial action.
+# Average over the independent drifted angles by a periodic midpoint rule.
+for n in [256,1024]:
+    v=np.sin(2*np.pi*(np.arange(n)+.5)/n)
+    for xi in [0.,.01,.02,.04]:
+        inc=np.abs((1.75*v[:,None]+xi*v[None,:])/(2*np.pi))
+        prob=np.minimum(inc,.08).mean()
+        bound=(1.75+xi)/(2*n)
+        print('flux mesh xi integral error-bound',n,xi,prob,bound)
+        if xi==0:
+            h=1.75/(2*np.pi)
+            a=np.arcsin(.08/h)
+            exact=2/np.pi*(h*(1-np.cos(a))+.08*(np.pi/2-a))
+            assert abs(exact-prob)<=bound

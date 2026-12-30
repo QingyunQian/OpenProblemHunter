@@ -4,9 +4,9 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 [Official problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-015718/) · [Solution](proof.md) · [Verification](verify.py) · [Output](check.txt) · [Partial research record](log.md)
 
-The effective formation energy is a difference of parent-state energies sampled with specific weights. Its constancy has an exact statistical criterion. It can coexist with strong stiffening over a finite window. It is not a universal energy of a single local excitation.
+**Partial result.** A finite two-population landscape gives the count slope Δ(1−p) plus a finite-size correction of order 1/M while a separate structural population changes the pinching scale. An exact variance mismatch measures deviations. The published cold-window decomposition is 4.71 − 1.43 = 3.28. The model takes Δ as input and does not predict the soft-sphere value near 3.3 from its microscopic interactions.
 
-Run `OPENBLAS_NUM_THREADS=1 python3 -B verify.py` with Python and NumPy. The script contains the approximate marker coordinates, calibration ticks, fits, omission tests and a separate numerical check of the energy identity. Its comparison is a reanalysis of published measurements. It does not generate new glass configurations.
+Run `OPENBLAS_NUM_THREADS=1 python3 -B verify.py` with Python and NumPy. The script contains the approximate marker coordinates, calibration ticks, fits, omission tests and a separate numerical check of the energy identity. The finite-population example uses a separate dimensionless energy model. The comparison with existing glass simulations is a reanalysis of published measurements. It does not generate new glass configurations.
 
 ## Audit the readings
 

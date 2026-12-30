@@ -1,5 +1,7 @@
 # The parent-energy contrast behind a glass formation slope
 
+**Partial result.** A finite two-population landscape gives the count slope Δ(1−p) plus a finite-size correction of order 1/M while a separate structural population changes the pinching scale. An exact variance mismatch measures deviations. The published cold-window decomposition is 4.71 − 1.43 = 3.28. The model takes Δ as input and does not predict the soft-sphere value near 3.3 from its microscopic interactions.
+
 ## What the fitted number measures
 
 The energy obtained from the count in the question is a **parent-ensemble energy contrast**. It need not be the mechanical work of inserting a local defect into one minimum. A fixed contrast in means and a changing response to a force dipole are compatible. Constancy of the contrast requires a condition on fluctuations, which is substantially stronger than a quartic density of modes. I derive that condition and test the resulting distinction on published measurements.
@@ -51,6 +53,27 @@ A consequence is that, for energy measures bounded below, an exact constant must
  E_0=(U_{\min,B}-U_{\min})+5(U_{\min,W}-U_{\min})
 \]
 where the minima are lower support edges. If ordinary stable low-energy basins still have a nonzero pinching response, the second edge difference vanishes. A positive exact slope then needs a genuine edge shift for the low-frequency tag, as well as the full distributional matching above. A fitted value over a finite range does not establish such a gap. The effective slope at finite temperature is given by the energy contrasts, not by the edge alone.
+
+### A solvable landscape with two energy scales
+
+Here is a specified effective model in which the cancellation follows from the parent Hamiltonian and the response rule. There are $M$ independent binary defect variables and $M$ independent binary environments, with totals $n,m$. The parent energy is $U=\Delta n+\epsilon m$ with both costs positive and unit degeneracy. Thus $n,m$ are independent binomials with probabilities $p=(1+e^{\beta\Delta})^{-1}$ and $q=(1+e^{\beta\epsilon})^{-1}$. A quench freezes these variables. In a basin take the force-dipole response scale to be $W=\omega_0 e^{-am/M}$ with $a>0$. This amounts to an elastic block with stiffness $W^2$ in the probed directions. Each occupied defect contributes one local oscillator with conditional frequency density $5u^4/W^5$ for $0<u<W$. Thus $B=5(n/M)W^{-5}$ after the conditional average. The elastic response and the cutoff share a scale by construction. No factor involving the parent temperature enters the quench rule.
+
+Define $Z_b=1-q+q e^{ba/M}$ and $q_b=q e^{ba/M}/Z_b$. Direct binomial summation gives
+$$
+ \omega/\omega_0=Z_{-1}^M,\qquad
+ {\cal N}/5=p(Z_5 Z_{-1}^5)^M.
+$$
+The term linear in $1/M$ cancels in $\log Z_5+5\log Z_{-1}$. Write $V(x)=x(1-x)$. Weighting by $n$ replaces one Bernoulli trial by a success. Weighting by an exponential of $m$ changes its probability to $q_b$. Consequently
+$$
+ E_{\rm eff}=\Delta(1-p)+\epsilon M(q_5+5q_{-1}-6q),
+$$
+$$
+ {\rm Var}_B U+5{\rm Var}_W U-6{\rm Var}\,U
+ =-\Delta^2 V(p)+\epsilon^2M[V(q_5)+5V(q_{-1})-6V(q)] .
+$$
+For fixed $a$ both $M$-weighted differences are $O(1/M)$ by Taylor expansion in the log odds, since the constant and linear terms cancel. Thus dilute defects and a large environment yield a nearly fixed slope set by the insertion energy while $\omega/\omega_0\to e^{-a q}$ can change appreciably. Breaking the common scaling of the two spectral probes would spoil this cancellation.
+
+In dimensionless units $\Delta=3,\epsilon=1,a=2.5,M=65536$, the response rises from .51051 to .88820 as $\beta$ goes from 1 to 3, and the slope moves from 2.85785 to 2.99969. The verifier also sums the joint distribution directly at $M=32$ and differentiates the count and energy numerically. These parameters are illustrative. This construction does not derive an insertion energy or the shared elastic scaling for a polydisperse particle Hamiltonian. It leaves that explanation, including the measured ratio to the onset temperature, open.
 
 This also explains a physical route to coexistence. In the dilute regime, if a soft environment adds an approximately fixed energy and a weakly varying entropic multiplicity to its surrounding parent configurations, the count-weighted energy distribution is approximately shifted. The surrounding distribution can itself move substantially under cooling. Typical surviving cores can become smaller and stiffer as the elastic environment changes, as in the measured relation \(\omega_g\sim c_s/\xi_g\). In the measured proxy, a displacement of the frequency scale at fixed count changes \(A_g\) by the inverse fifth power, exactly opposing the frequency term. The residual energy contrast, rather than the full change in the quartic coefficient, is sensitive to changes in abundance. A microscopic shift is sufficient, but cannot be uniquely inferred from a finite near-linear plot.
 

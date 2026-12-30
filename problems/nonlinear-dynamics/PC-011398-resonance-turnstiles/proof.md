@@ -1,10 +1,12 @@
 # Turnstiles through a resonance junction
 
+**Partial result.** A joint finite-window partition counts ordered transfers at a resonance junction and supplies all sixteen coupled-map label pairs by interval checks. The small exchange estimate is kinematic. In the reviewer's uncoupled example the same orbit changes sides 20,000 times in 200,000 steps for each of T = 12, 110 and 510. Persistent dynamical barriers remain open.
+
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 ## Meaning of the construction
 
-For [PC-11398](https://openrsi.foundation/openrsi-physics/commons/p/PC-011398/) use the one-iterate definition of a lobe in the question. The following is a resolution-dependent construction, with a bound on its permeability. The choices to specify are which resonance lines to resolve, their core and outer widths, and a time window. These choices are necessary in practice. Even in a frequency chart with interior, *all* integer resonance lines are dense. Moreover, if an infinite-time rotation vector exists it is unchanged on advancing the initial condition by one step (for bounded angular increments). Partitioning solely by that vector would give **zero** exchange. This is why the construction below uses local mean advances. It works on regular as well as chaotic parts of the orbit sample.
+For [PC-11398](https://openrsi.foundation/openrsi-physics/commons/p/PC-011398/) use the one-iterate definition of a lobe in the question. The following is a resolution-dependent construction, with a bound on the volume that changes labels. The choices to specify are which resonance lines to resolve, their core and outer widths, and a time window. These choices are necessary in practice. Even in a frequency chart with interior, *all* integer resonance lines are dense. Moreover, if an infinite-time rotation vector exists it is unchanged on advancing the initial condition by one step (for bounded angular increments). Partitioning solely by that vector would give **zero** exchange. This is why the construction below uses local mean advances. A label can change even on an apparently regular rotating orbit. The bound comes from differencing two overlapping averages and therefore also holds for sliding averages unrelated to resonances.
 
 Use the partial-boundary convention of the introduction to [Firmbach et al.](https://arxiv.org/pdf/2210.09863), Sec. II, and the exit/entry convention of [Meiss](https://arxiv.org/pdf/1501.04364). A dividing sheet need not be invariant and lobes need not be bounded by asymptotic invariant manifolds. The periodic-NHIM and cantorus-NHIM constructions in the former work have extra structure for parallel channels. [The coupled rotor example here](https://arxiv.org/pdf/2308.01162) also treats local flux as important. We seek a common partition with flux control in the presence of *several* orientations. We do not assume availability of a family of normally hyperbolic objects or claim their action formula applies to these cuts.
 
@@ -78,3 +80,15 @@ A genuine multi-iterate test uses \(T=12\). Write \(p_j\) for the lifted momenta
  M\le 66L(1+M),\qquad 66L<1/2.
 \]
 Indeed the derivative of \(q_r\) is bounded by \(r(1+M)\). Therefore \(M<1\), and the mean momentum has an invertible momentum derivative everywhere. All the specified band edges are regular and their intersections transverse. The accompanying test searches near the positive corner and checks open boxes of side \(2\cdot10^{-7}\) by interval arithmetic for **all 16** possible ordered pairs, including the two direct arm changes. Its printed centers give individually reusable witnesses. This test demonstrates the construction and exchange near the crossing. It makes no inference about asymptotic chaos from a twelve-step orbit, and (1) is a separate existence bound for chosen width intervals, not a minimization claim about these example widths.
+
+## 5. A recrossing check
+
+Use the reviewer's uncoupled test, $c=0$, $a=.001$, $q=0$, $p=.046896$ and width $.05$. Compute 200,001 successive length-$T$ means of the lifted momentum by differencing prefix sums. The [output](check.txt) gives the following ranges.
+
+|$T$|minimum|maximum|side changes|
+|---:|---:|---:|---:|
+|12|.04837495|.05160920|20,000|
+|110|.04981480|.05018578|20,000|
+|510|.04996028|.05004030|20,000|
+
+The excursions shrink while the transition count stays fixed. This does not establish an invariant circle, but it demonstrates the problem with interpreting the cuts dynamically. For instance, a diagnostic demanding visits below .049 and above .051 for a completed passage would count no such passage in the last two rows. That diagnostic uses history and is distinct from a one-step lobe. The width-averaged estimate in §2 permits exceptional widths, and controls phase volume rather than repeat events of a given orbit. The nonzero-coupling witnesses above certify exchanges of labels only. Establishing channel barriers with low dynamical recrossing at an intersection remains open.

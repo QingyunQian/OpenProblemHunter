@@ -4,7 +4,7 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 [Official problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-008823/) · [Solution](proof.md) · [Verification](verify.py) · [Output](check.txt) · [Partial research record](log.md)
 
-A long axial excursion can decide a localized recurrence long after many transverse crossings. The same coupled map also has long central trapping intervals that persist when the longitudinal action is frozen. The solution separates these clocks and gives a flux criterion for a channel with a localized exit.
+**Partial result.** Projection and gap counts distinguish the practical obstruction to a specified finite-time return. At coupling 0.01 the 579 expanding survivors at 25,000 steps in the localized experiment all had transverse access and an axial gap of at least half the horizon. Geometric entrance flux to the transverse target per unit axial action is constant. This does not determine transport across an intrinsic barrier or the escape tail of a near-regular neighborhood.
 
 ## Reproduction
 

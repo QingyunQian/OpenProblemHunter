@@ -1,8 +1,10 @@
 # Separating slow action return from transverse trapping
 
+**Partial result.** Projection and gap counts distinguish the practical obstruction to a specified finite-time return. At coupling 0.01 the 579 expanding survivors at 25,000 steps in the localized experiment all had transverse access and an axial gap of at least half the horizon. Geometric entrance flux to the transverse target per unit axial action is constant. This does not determine transport across an intrinsic barrier or the escape tail of a near-regular neighborhood.
+
 ## Which step keeps a trajectory from returning?
 
-There is no target-independent allocation of the return tail to Arnold diffusion. In a channel the slow action matters directly when reaching an accessible exit requires visiting another part of the channel. Even a trajectory that wanders a long way can instead be waiting to cross a transverse barrier. I give an exact way to separate these possibilities, a quantitative flux criterion under additional dynamical assumptions, and return measurements in which changing only access to the slow action changes the leading obstruction. The latter also show how to avoid counting ordinary wandering in a connected chaotic region as trapping near a regular torus.
+There is no target-independent allocation of the return tail to Arnold diffusion. In a channel the slow action matters directly when reaching an accessible exit requires visiting another part of the channel. Even a trajectory that wanders a long way can instead be waiting to cross a transverse barrier. I give an exact way to count the corresponding access events, a quantitative flux criterion under additional dynamical assumptions, and return measurements in which changing only access to the slow action changes the leading obstruction. The latter also show how to avoid counting ordinary wandering in a connected chaotic region as trapping near a regular torus.
 
 ### Return clocks without a diffusion approximation
 
@@ -72,6 +74,16 @@ The last three columns refer to the expanding survivors. For full width at 1000 
 For localized returns at 25000 steps, every expanding survivor has already visited the transverse band. Of the 579 survivors at .01 only 57 lack **any** axial visit, while 522 have visited both sets separately. Yet the median longest interval outside \(Y\) occupies .9994 of the horizon. The median \(X\)-visit fraction is .0922. The median fraction of central blocks is .370, the median longest consecutive central stretch only .026 of the horizon. Nearly all central blocks (99.56% pooled) occur during axial absences. This tail records slow action return across connected layers, not permanent sticking to one channel. Narrowing the observation region can therefore produce a long tail even after transport between channels has repeatedly succeeded.
 
 As a check at 5000 steps the median \(p_2\) spans for expanding localized survivors are .106, .216 and .432 as coupling doubles twice. This is consistent with a kick-scale displacement proportional to coupling over that window. It does not prove a diffusion law. At 100000 steps only 14 expanding localized survivors remain at .04, so no asymptotic power is inferred. At .01 and 25000 steps, even without the expansion filter, 588 of 596 have an uninterrupted axial absence at least half as long as the horizon. The strongest contrast survives this change.
+
+### A direct geometric flux check
+
+For the transverse target $X$ above, compute the one-step volume entering $X$ from its complement per unit initial $p_2$. Under Liouville measure at fixed $p_2$ the drifted angles remain independent uniform even conditional on $p_1$. The torus shear $(q_1',q_2')\mapsto(u,v)=(q_1',q_1'+q_2')$ preserves that measure. The kick magnitude is below the width of the complement. The overlap of an interval of length .08 with a translated complement therefore gives
+$$
+ \Phi_X(p_2)=\int_{[0,1]^2}\min\left(.08,\left|\frac{1.75\sin(2\pi u)+\xi\sin(2\pi v)}{2\pi}\right|\right)\,du\,dv .
+$$
+This is exactly independent of axial position. At coupling .01 the $1024^2$ midpoint rule gives .0726342 per unit axial action, with absolute error bounded by .000860. Indeed the integrand changes by at most $(1.75+|\xi|)/(2N)$ within a square about its midpoint on an $N^2$ grid. The verifier checks the zero-coupling integral by splitting at $\arcsin(.08\cdot2\pi/1.75)$.
+
+The population conditioned on surviving many steps is generally far from uniform on these slices. The geometric target flux therefore cannot be substituted for the local escape hazard of the sticky component. In particular no particular intrinsic partial barrier has been identified and the neighborhood escape experiment remains open.
 
 ### Interpretation
 

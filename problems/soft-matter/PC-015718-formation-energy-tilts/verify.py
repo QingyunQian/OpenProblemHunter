@@ -91,3 +91,35 @@ errors=np.array([abs(tilt(beta)[1]-direct),abs(dv[0]+direct),abs(dv[1]+tilt(beta
 assert errors.max()<1e-7
 print('six-copy energy and finite-difference errors below 1e-7')
 print('PASS')
+# Independent-defect and elastic-background example in the revision.
+from math import comb
+def glass(M,b):
+    gap,eps,a=3.,1.,2.5
+    p=1/(1+np.exp(b*gap))
+    q=1/(1+np.exp(b*eps))
+    tilt=lambda t: q*np.exp(t*a/M)/(1-q+q*np.exp(t*a/M))
+    def V(u):return u*(1-u)
+    e=gap*(1-p)+eps*M*(tilt(5)+5*tilt(-1)-6*q)
+    mismatch=-gap**2*V(p)+eps**2*M*(V(tilt(5))+5*V(tilt(-1))-6*V(q))
+    w=(1-q+q*np.exp(-a/M))**M
+    n=p*(1-q+q*np.exp(5*a/M))**M*w**5
+    if M==32:
+        k=np.arange(M+1)
+        def law(r):return np.array([comb(M,j)*r**j*(1-r)**(M-j) for j in k])
+        prob=law(p)[:,None]*law(q)[None,:]
+        U=gap*k[:,None]+eps*k[None,:]
+        def mom(weight):
+            f=prob*weight
+            mean=(f*U).sum()/f.sum()
+            return np.array([mean,(f*(U-mean)**2).sum()/f.sum()])
+        direct=mom(k[:,None]*np.exp(5*a*k[None,:]/M))+5*mom(np.exp(-a*k[None,:]/M))-6*mom(1.)
+        assert np.allclose(direct,[e,mismatch],rtol=0,atol=1.e-10)
+    return np.array([w,n,e,mismatch])
+for M in (32,256,4096,65536):
+    for b in (1.,2.,3.):
+        h=1.e-4
+        w,n,e,mismatch=glass(M,b)
+        x,y=glass(M,b-h),glass(M,b+h)
+        assert abs((np.log(x[1])-np.log(y[1]))/(2*h)-e)<2.e-6
+        assert abs((x[2]-y[2])/(2*h)-mismatch)<2.e-6
+        print('finite model M beta W N E mismatch',M,b,w,n,e,mismatch)

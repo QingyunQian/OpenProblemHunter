@@ -93,3 +93,11 @@ n raw FT>0.03 X-missing Y-missing mixed | long-X0 long-Yaway | med Xfrac Yfrac Y
 25000 7 0
 100000 1 0
 PASS
+flux mesh xi integral error-bound 256 0.0 0.07263518990354284 0.00341796875
+flux mesh xi integral error-bound 256 0.01 0.07263518990354284 0.0034375
+flux mesh xi integral error-bound 256 0.02 0.07263343844537998 0.00345703125
+flux mesh xi integral error-bound 256 0.04 0.07263304900915502 0.00349609375
+flux mesh xi integral error-bound 1024 0.0 0.07263488389361315 0.0008544921875
+flux mesh xi integral error-bound 1024 0.01 0.07263417323295035 0.000859375
+flux mesh xi integral error-bound 1024 0.02 0.07263390746374952 0.0008642578125
+flux mesh xi integral error-bound 1024 0.04 0.07263307221819167 0.0008740234375

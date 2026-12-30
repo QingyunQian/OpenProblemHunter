@@ -64,3 +64,14 @@ for key,p in sorted(points.items()):
     assert all(0<r<.2 and (r<w or r>w) for r in [x,y,z,t])
     assert labels(x,y,z,t)==key
     print(key,*center)
+# Referee's rotating orbit. Sliding means of lifted increments.
+x,p=0.,.046896
+summed=[0.]
+for j in range(200000+510):
+    summed.append(summed[-1]+p)
+    x=(x+p)%1.
+    p+=.001*m.sin(m.tau*x)
+for length in (12,110,510):
+    avg=[(b-a)/length for a,b in zip(summed,summed[length:])][:200001]
+    changes=sum((a<.05)!=(b<.05) for a,b in zip(avg,avg[1:]))
+    print(length,'minimum maximum crossings',min(avg),max(avg),changes)
