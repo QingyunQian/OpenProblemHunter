@@ -4,7 +4,7 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 [Official problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-015564/) · [Solution](proof.md) · [Verification](verify.py) · [Output](check.txt) · [Partial research record](log.md)
 
-The power per logarithmic frequency in the first inter-harmonic gap is 21% of the high reference level. Below the fundamental it is 5.5%. The all-wind record supports a turnover over several rotation harmonics. A precise universal break frequency cannot be identified without a restriction on harmonic wings.
+In hourly OMNI2 for 1998–2025, the first gap has 21.3%, 23.6% or 26.0% of mean fP in reference bands 10–20, 20–40 or 30–60 times the rotation frequency. Each of 14 two-year blocks shows a deficit for each reference. The lowest consecutive low-gap center above 80% of the corresponding reference is 3.61, 2.76 or 2.33 μHz. These are total gap-window powers. Unresolved harmonic wings permit only an upper bound on the underlying continuum.
 
 Run `python3 -B verify.py` using Python 3 with NumPy, SciPy and access to the public NASA archive on the first run. The calculation checks selected identities and examples. The general argument is in the proof.
 

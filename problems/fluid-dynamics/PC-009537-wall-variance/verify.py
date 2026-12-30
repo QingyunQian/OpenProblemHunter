@@ -23,6 +23,12 @@ def load(name):
     buf = p.read_bytes() if p.is_file() else urlopen(
         "https://turbulence.oden.utexas.edu/channel2015/data/"+f, timeout=60).read()
     a = np.loadtxt(io.BytesIO(buf), comments="%")
+    if name=="RSTE_uu_prof":
+        global rawR
+        rawR=a[(a[:,1]>=12)&(a[:,1]<=65)].T
+    if name=="vel_fluc_prof":
+        global anchors
+        anchors=a[(a[:,1]>=14)&(a[:,1]<20),1:3].T
     rows = a[(a[:,1] >= 20) & (a[:,1] <= 140)]
     if sha256(rows.astype("<f8").tobytes()).hexdigest() != digests[name]:
         raise ValueError("DNS band checksum failed for "+f)
@@ -88,3 +94,39 @@ for lo,hi in [(20,70),(20,100),(20,140),(30,100),(40,140)]:
 print("Reconstructed profile")
 compare(20,100,rec)
 compare(20,140,rec)
+from scipy.interpolate import CubicSpline
+print('near wall')
+for hi in (35,40,45,50,55,60):
+    compare(20,hi,f)
+    ix=z<=hi
+    print('fit coefficients log and power',np.polyfit(np.log(Y[ix]),f[ix],1),
+          np.polyfit(Y[ix]**.25,f[ix],1))
+def digest(x):
+    return sha256(x.T.astype('<f8').tobytes()).hexdigest()
+assert digest(anchors)=='c8b7be1a3e5f3538730b67f6418d8f41897773e8c9fcb516816881c436d061d5'
+assert digest(rawR)=='b1e9661c2fb3e5ca621908945fdb0ffc7b8ff458a2e071c6d44b719675f655fb'
+print('anchor rows',anchors,digest(anchors))
+print('budget 12 to 65',rawR.shape,digest(rawR))
+xx=rawR[1]
+terms=rawR[[2,3,5,6,7]]*np.array([-1.,-1.,-1.,-1.,1.])[:,None]
+za,fa=anchors
+for step in (1,2,3):
+    ix=z<=45
+    test=z[ix]
+    assert xx[0]<=za.min() and xx[::step][-1]>test.max()
+    def predict(ar):
+        G=CubicSpline(xx[::step],ar[:,::step],axis=1).antiderivative(2)
+        slopes,offsets=np.polyfit(za,G(za).T,1)
+        pieces=G(test)-slopes[:,None]*test-offsets[:,None]
+        return np.vstack([np.polyval(np.polyfit(za,fa,1),test),pieces])
+    pieces=predict(terms)
+    estimate=pieces.sum(0)
+    t=np.log(Y[ix])
+    amp=lambda y:np.polyfit(t,y,1)[0]
+    print('stride predicted actual slope maxerr rmse',step,amp(estimate),amp(f[ix]),max(abs(estimate-f[ix])),np.mean((estimate-f[ix])**2)**.5)
+    print('signed slopes',*[round(amp(part),6) for part in pieces])
+    print('slope when held constant above 20')
+    for j in (0,1,2,4):
+        tmp=terms.copy()
+        tmp[j,xx>=z[0]]=tmp[j,np.flatnonzero(xx>=z[0])[0]]
+        print(j,amp(predict(tmp).sum(0)))

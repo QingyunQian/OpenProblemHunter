@@ -58,7 +58,7 @@ def psd(yearstep,fill=True):
         f=np.fft.rfftfreq(len(b),3600.)
         Y=np.fft.rfft(tap[:,:,None]*b[None,:,:],axis=1)
         P=7200*((abs(Y)**2).sum(axis=2)/den[:,None]).mean(axis=0)
-        keep=(f>0)&(f<30*f0)
+        keep=(f>0)&(f<61*f0)
         yield f[keep]/f0,P[keep]*f[keep]
 
 def stat(a):
@@ -128,3 +128,19 @@ for m in (24*730,24*731):
     fp=x*np.fft.ifft(np.fft.fft(spec)*np.fft.fft(kernel)).real
     vals=[fp[(x>=a)&(x<c)].mean() for a,c in [(.22,.60),(1.30,1.70),(10,20)]]
     print('1/f spectral-window response for %d hours'%m,*('%.5f'%v for v in vals))
+# Reference choice: same nine low windows for all three alternative baselines.
+def avgblock(l,h):
+    return np.array([y[(x>=l)&(x<h)].mean() for x,y in b])
+gaps=np.array([avgblock(j+.3,j+.7) for j in range(1,10)])
+for l in [10,20,30]:
+    ref=avgblock(l,2*l)
+    r=gaps.mean(1)/ref.mean()
+    j=9
+    while j and r[j-1]>=.8:j-=1
+    assert 0<j<9
+    print('band',l,2*l,'power',ref.mean(),'low to high ratios',r)
+    print('lowest contiguous pass and next lower failure in microHz',
+          (j+1.5)*f0*1e6,(j+.5)*f0*1e6)
+    print('sub/ref',avgblock(.22,.60).mean()/ref.mean(),'first/ref',r[0],
+          'first deficit blocks',sum(gaps[0]<ref),'sub deficit blocks',sum(avgblock(.22,.60)<ref))
+    print('paired gap 1',stat(np.log(gaps[0]/ref)))

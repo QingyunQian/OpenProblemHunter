@@ -37,3 +37,18 @@ Ratio to this reference 0.7059, paired log -0.431 [-0.623,-0.240]
 High reference halves, log contrast -0.037 [-0.085,0.011]
 1/f spectral-window response for 17520 hours 1.02480 1.00326 1.00039
 1/f spectral-window response for 17544 hours 1.02480 1.00326 1.00039
+band 10 20 power 7.009148871390916 low to high ratios [0.21338434 0.34408931 0.43080058 0.63430144 0.70652551 0.76094153
+ 0.75059144 0.90506486 0.91145029]
+lowest contiguous pass and next lower failure in microHz 3.60691283430905 3.18257014791975
+sub/ref 0.05464650823396533 first/ref 0.2133843425376516 first deficit blocks 14 sub deficit blocks 14
+paired gap 1 -1.584 [-1.722,-1.447]
+band 20 40 power 6.345586288963219 low to high ratios [0.2356981  0.38007098 0.47584971 0.70063081 0.7804074  0.84051374
+ 0.82908133 0.99970816 1.00676131]
+lowest contiguous pass and next lower failure in microHz 2.7582274615304496 2.3338847751411502
+sub/ref 0.06036093342229746 first/ref 0.23569809873543465 first deficit blocks 14 sub deficit blocks 14
+paired gap 1 -1.517 [-1.658,-1.376]
+band 30 60 power 5.762835920792537 low to high ratios [0.2595324  0.41850457 0.52396866 0.7714801  0.85932387 0.9255083
+ 0.91291982 1.1008008  1.10856718]
+lowest contiguous pass and next lower failure in microHz 2.3338847751411502 1.90954208875185
+sub/ref 0.06646476088822544 first/ref 0.2595323976297739 first deficit blocks 14 sub deficit blocks 14
+paired gap 1 -1.428 [-1.582,-1.274]

@@ -24,7 +24,15 @@ It is constant for a $1/f$ trace and has units nT$^2$ per natural logarithmic fr
 | 9.30–9.70 | 6.3885 | ninth gap |
 | 10–20 | 7.0091 | high reference |
 
-Use an explicit operational tolerance to express how far the continuum can be followed. For the pooled gap centers, staying within 20% of the high level is supported down through the eighth gap, centered at about $3.61\,10^{-6}$ Hz. It fails in the seventh gap at $3.18\,10^{-6}$ Hz and every lower tested gap. With a factor-of-two tolerance it fails by the third gap, centered at $1.49\,10^{-6}$ Hz. These are finite-band diagnostics, not confidence limits on a sharp knee. The difference between the first two large peaks and the intervening gap explains why broad bins carrying the peaks can obscure the turnover. Including the peaks from 1 through 10 gives mean $C=5.8101$, much closer to the reference than the first gap. No selection by wind speed was made, so this is an independent all-wind test, with no claim to reproduce a slow-wind-only estimate or a particular spacecraft's sampling.
+**Dependence on normalization.** Keep the same nine low gaps and the .30 collar. Recompute the spectrum through $60f_0$ and take three different factor-of-two reference bands. For each, scan the nine gap centers from the ninth downwards until their pooled total first falls below 80% of that reference. The table lists the last passing center and the next lower, failing center. All passing windows here also lie below 120%. There is no test of uninterrupted coverage between the ninth gap and a more distant reference band.
+
+|Reference in $f_0$|Mean $C$|Sub-rotation ratio|First-gap ratio|Last pass (μHz)|Next failure (μHz)|
+|---|---:|---:|---:|---:|---:|
+|10–20|7.0091|.0546|.2134|3.607|3.183|
+|20–40|6.3456|.0604|.2357|2.758|2.334|
+|30–60|5.7628|.0665|.2595|2.334|1.910|
+
+The first gap and sub-rotation band are deficient in all 14 blocks under each reference. The corresponding mean paired log ratios in the first gap are −1.584, −1.517 and −1.428. These tests overlap. The dependence on normalization prevents assigning one break frequency. Even perfect agreement in a **total** gap power gives no positive lower bound on its broadband part without independently bounding the rotational wings. The earlier 3.61 μHz statement is restricted to the first row and to the sum of contributions. The difference between the first two large peaks and the intervening gap explains why broad bins carrying the peaks can obscure the turnover. Including the peaks from 1 through 10 gives mean $C=5.8101$, much closer to the reference than the first gap. No selection by wind speed was made, so this is an independent all-wind test, with no claim to reproduce a slow-wind-only estimate or a particular spacecraft's sampling.
 
 ## Data and estimator
 
@@ -56,4 +64,4 @@ For a low band, form natural log ratios of its mean $C$ to the same block's refe
 * Both low samples lie below the reference in all fourteen blocks. The first-gap geometric ratios are 0.2224 and 0.1891 in the first and second halves of the record.
 * Four-year blocks give $-1.563$ in the first gap and $-2.982$ below rotation. Replacing interpolation by zero filling with valid-energy normalization gives $-1.586$ and $-2.955$ on the two-year blocks.
 
-The inference concerns the recorded all-wind trace. Hour averaging, spacecraft changes, solar-cycle mixtures and the unresolved wings limit any claim about a universal plasma power law. The public data rerun and the mask and contamination bounds resolve how far the measured continuum can be followed under these explicit conventions.
+The inference concerns the recorded all-wind trace. Hour averaging, spacecraft changes, solar-cycle mixtures and the unresolved wings limit any claim about a universal plasma power law. The rerun locates a deficit in total gap-window power. The common-continuum test is one-sided and conditional on contamination of the high band.

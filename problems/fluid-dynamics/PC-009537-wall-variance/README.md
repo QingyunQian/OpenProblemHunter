@@ -4,11 +4,11 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 [Official problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-009537/) · [Solution](proof.md) · [Verification](verify.py) · [Output](check.txt) · [Partial research record](log.md)
 
-The streamwise stress budget sets the curvature of the variance through a near-cancellation. Reconstructing it from channel DNS shows how rapidly the balance changes even in a band where the two fitted profiles nearly coincide. A bound on their separation holds in all three geometries, independently of the budget closure.
+At Reτ ≈ 5186 on 20–45 wall units the refitted log and quarter-power laws have RMS errors 0.01864 and 0.02815. The log slope is −2.896. Integrating individual budget terms with constants fixed only below 20, withholding the tested variance and omitting the viscous term and balance residual, gives −2.889. Holding the turbulent transport fixed above 20 reverses the fitted slope in this diagnostic. A projection bound explains the similar fits over the short interval.
 
-Run `python3 -B verify.py` with NumPy and access to the three linked Lee–Moser data files. The script also accepts those files alongside it under their original names. The checks use 69 common grid points in the band 20 ≤ y⁺ ≤ 140. Original DNS files remain with their providers.
+Run `python3 -B verify.py` with NumPy, SciPy and access to the three linked Lee–Moser data files. The script also accepts those files alongside it under their original names. The original consistency check uses 69 common grid points in the band 20 ≤ y⁺ ≤ 140. The short-band fit uses 20 of them. The separate transfer test reads budget rows at 12–65 and six inner anchors at 14 ≤ y⁺ < 20. Original DNS files remain with their providers.
 
-For a separate offline data directory use `LM_DATA_DIR=/path/to/data python3 -B verify.py`. When this option is set, all three files are required there and no download is attempted. The program checks SHA-256 over the selected 69 rows of each table, in original order and including all columns, serialized as row-major little-endian IEEE binary64. Thus whitespace, comments and rows outside the test band do not affect the digest.
+For a separate offline data directory use `LM_DATA_DIR=/path/to/data python3 -B verify.py`. When this option is set, all three files are required there and no download is attempted. The program checks SHA-256 over the selected 69 rows of each table, in original order and including all columns, serialized as row-major little-endian IEEE binary64. The added test also checks the ordered budget rows over 12–65 and the two anchor columns (wall distance and variance) below 20. Both added digests are printed in the output.
 
 | Input | SHA-256 of selected rows |
 |---|---|
