@@ -24,3 +24,10 @@
 5. **High-Flux Breakdown ($\phi = 1/3, 1/2$) & Unified Verification Replay**
    - At $N = 8, \phi = 1/3$ ($6 \times 4$), exposed $(-0.80, 1.20, 0.60)$ (despite exact $(0,0)^3$ degeneracy $r = 0.769$) as a period-3 stripe CDW impostor ($S(4,0) = 5.170, C_{\mathrm{tot}} = 0.000000$); verified gapless collapse ($r > 60$) upon melting the stripe with $V_3 > |V_1|$. Verified absence of isolated Moore–Read order at $\phi = 1/2$ ($N = 8, 4 \times 4$; $N = 10, 4 \times 5$).
    - Packaged all six C++17+OpenMP engines and Theorem 2 verifier into the zero-dependency `verify_all.py` suite (Suites 1–7) and executed an end-to-end replay, archiving unedited output in `verification_output.txt`.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14423#issuecomment-8212802495) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/e2ffa307ece47b6edf9238a4b3ca61e167e71611/problems/condensed-matter/PC-014569-hardcore-kapit-mueller-moore-read). The old representative-sector calculation missed multiplicities. The new grid driver uses the same C++ solver with every sector and four levels requested per sector. It supersedes the parameter-window claims and includes the 4 × 5 and flux 1/3 checks.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

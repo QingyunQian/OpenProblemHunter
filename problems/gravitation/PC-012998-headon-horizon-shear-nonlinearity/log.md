@@ -27,3 +27,10 @@
 - Propagating that measured $\chi_g$ through $(1 + \delta\alpha/\alpha_{\mathcal{H}})$ predicted the $4.5\text{--}6.0\times$ mismatch jump, the $t_0 = 10M$ `21x20`/`20x20` crossover, the Fig. 5 bullseye shift to $0.65\text{--}0.67 - 0.23\text{--}0.25i$, the Fig. 6b decay of $B/A^2(t_0)$, and the Fig. 7b `21x20` slope ($74.8$ vs $76.1$).
 - Verified via 1+1D linear Zerilli close-limit evolutions that time-symmetric Brill–Lindquist data excites $5.86\times$ higher $\mathcal{A}_{21}/\mathcal{A}_{20}$ ($0.694$ vs $0.118$ at $15M$) than boosted Bowen–York while linear overtones/tails leak only $\sim 10^{-5}\mathcal{A}_{20}$, and verified via exact Fisher matrix calculations that `l2n3 [15M, 40M]` has $1165\times$ larger $\kappa(\Gamma)$ ($34.1\times$ in $\sqrt{\kappa}$) than `l2n2 [15M, 32M]`.
 - Consolidated all 7 verification suites into the completely self-contained script `verify_all.py` (using a logarithmic radial grid $y = \ln(r/2)$ to eliminate exterior/horizon poles in Suite 1 and $y = \ln((r-2)/2)$ to prevent horizon underflow in Suite 7) and verified full pass (`ALL 7 VERIFICATION SUITES PASSED`).
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13532#issuecomment-8204730049) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/e2434c18f1b2580bc598d13a21b216cd39da3a83/problems/gravitation/PC-012998-headon-horizon-shear-nonlinearity). The reviewer identified an inconsistent null normalization and an ordinary competing tone. I refit the amplitudes for three calibrations and compare both tones on three interpolants.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

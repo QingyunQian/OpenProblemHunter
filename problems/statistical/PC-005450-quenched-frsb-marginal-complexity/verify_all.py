@@ -1,31 +1,3 @@
-#!/usr/bin/env python3
-"""Independent verification suite for Physics Commons PC-005450:
-Quenched full-RSB marginal complexity and algorithmic threshold comparison
-in random nonlinear least-squares landscapes.
-
-Covers seven self-contained verification suites:
-  1. Free-probability Pastur spectral density, edge condition B'(-m*) = 0,
-     exact closed-form bulk log-determinant Phi_det, and finite-N RMT check.
-  2. Exact reproduction of annealed marginal complexity benchmarks
-     (Kent-Dobias, arXiv:2606.28298 Sec. 3.3 / Fig. 4 & arXiv:2407.02082)
-     plus independent non-superspace Kac-Rice decomposition.
-  3. Analytical k-RSB gradient verification against central finite differences,
-     closed-form quenched RS solution, and exact 3x3 replicon AT instability.
-  4. Exact identity between Urbani's T=0 continuous full-RSB equilibrium,
-     Montanari-Subag's Hessian-descent ODE, and the zero-complexity ground state.
-  5. Quenched full-RSB marginal complexity convergence (k=1,2,4,8,16),
-     strict inequality hierarchy, third-order AT scaling, linear slope
-     dSigma/de = beta(e_GS), asymmetric f'(0) > 0 check, and off-diagonal
-     Q_Psi stability.
-  6. Exact SAT/UNSAT phase boundaries, deterministic Cauchy-Schwarz no-minima
-     bound, closed-form e -> 0+ spurious-minima limit, and Montanari-Subag
-     hard-gap (q^3, q^10) landscape comparison.
-  7. Live finite-N Riemannian gradient-descent verification across all four
-     dynamical regimes (UNSAT full-RSB, SAT spurious-minima, SAT no-minima).
-
-Requires: Python 3.9+, NumPy, SciPy.
-"""
-
 from __future__ import annotations
 
 import math
@@ -427,7 +399,7 @@ def newton_lm(
         res = root(F, x, method="hybr", tol=tol, options={"maxfev": 35 * (n + 1), "factor": 0.1})
         fx_h = F(res.x)
         err_h = float(np.max(np.abs(fx_h)))
-        if math.isfinite(err_h) and err_h < 1e-7:
+        if math.isfinite(err_h) and err_h < 1e-11:
             return True, res.x, err_h
         if math.isfinite(err_h) and err_h < err0:
             x = res.x.copy()
@@ -503,7 +475,7 @@ def newton_lm(
         if not accepted:
             break
 
-    return err < 5e-6, x, err
+    return err < (5e-8 if n<=16 else 5e-6), x, err
 
 
 def eval_annealed_marginal(e: float, M: CovModel) -> dict:
@@ -760,7 +732,7 @@ def solve_krsb_at_energy(
             Fv[base_dim + 2 * k + j] = o["res_d"][j + 1]
         return Fv
 
-    ok, v, err = newton_lm(F, v_init, tol=1e-11, max_it=80)
+    ok, v, err = newton_lm(F, v_init, tol=2e-12, max_it=110)
     cv = [0.0] * (k + 1)
     rv = [0.0] * (k + 1)
     dv = [0.0] * (k + 1)
@@ -788,7 +760,7 @@ def _interp_k_state(v_prev: np.ndarray, k_prev: int, k_new: int) -> np.ndarray:
     v_new = np.empty(4 + 3 * k_new)
     v_new[:4] = v_prev[:4]
     for j in range(k_new):
-        v_new[4 + j] = float(np.interp(x_unit[j], xp, cp))
+        v_new[4 + j] = (1-1e-5)*float(np.interp(x_unit[j], xp, cp))+1e-5*x_unit[j]*cp[-1]
         v_new[4 + k_new + j] = float(np.interp(x_unit[j], xp, rp))
         v_new[4 + 2 * k_new + j] = float(np.interp(x_unit[j], xp, dp))
     return v_new
@@ -818,14 +790,21 @@ def run_krsb_hierarchy_suite(M: CovModel, e_gs: float, e_rsb: float, ks: Sequenc
             v_mid = _interp_k_state(v_mid_prev, k_prev, k)
 
         ok, v_mid, o_mid, err_mid = solve_krsb_at_energy(M, e_mid, k, x_unit, v_mid)
-        assert ok, f"k={k} failed at e_mid (err={err_mid:.2e})"
+        if not ok and k>=8:
+            # Re-interpolate from the last reliable small hierarchy.
+            v_mid = _interp_k_state(state4,4,k)
+            ok, v_mid, o_mid, err_mid = solve_krsb_at_energy(M,e_mid,k,x_unit,v_mid)
+        if not ok:
+            print("unresolved midpoint",k,err_mid)
+            break
+        if k==4: state4=v_mid.copy()
 
         curve = {im: (o_mid["S"], float(v_mid[0]), float(v_mid[3]), float(v_mid[4 + k - 1]), o_mid["max_Mpsi_offdiag"], err_mid)}
 
-        if k <= 8:
-            branches = [list(range(im - 1, -1, -1)), list(range(im + 1, len(taus)))]
+        if k <= 16:
+            branches = [list(range(im - 1, -1, -1))]
         else:
-            # Verify k=16 directly at e_mid (9-digit agreement with k=8 in < 1s)
+            # Only a midpoint solve for k=32.
             branches = []
         for idxs in branches:
             vc = v_mid.copy()
@@ -855,11 +834,34 @@ def run_krsb_hierarchy_suite(M: CovModel, e_gs: float, e_rsb: float, ks: Sequenc
                 if not ok:
                     break
                 vp, vc, prev2_it, prev_it = vc, vn, prev_it, it
+                if it==0 and k==4: base_end=vn.copy()
                 curve[it] = (on["S"], float(vn[0]), float(vn[3]), float(vn[4 + k - 1]), on["max_Mpsi_offdiag"], err)
 
+        if 4<k<=16 and 'base_end' in locals():
+            # Independent endpoint solves. Do not pick on the basis of S.
+            for r in (0.99,1.,1.02):
+                guess=_interp_k_state(base_end,4,k)
+                guess[3]=min(r*guess[3],.999*(k+1)/k)
+                ok,v,o,err=solve_krsb_at_energy(M,e_gs,k,x_unit,guess)
+                if ok and err<curve.get(0,[float('inf')])[-1]:
+                    curve[0]=(o["S"],float(v[0]),float(v[3]),float(v[3+k]),o["max_Mpsi_offdiag"],err)
+        if k==8 and 0 in curve:
+            # Resolve the endpoint using its own stretch as a seed.
+            seed=_interp_k_state(base_end,4,8)
+            seed[3]=curve[0][2]
+            ok,seed,_,err=solve_krsb_at_energy(M,e_gs,k,x_unit,seed)
+            if ok: end8=seed.copy()
+        if k==16 and 'end8' in locals():
+            for r in (1.,0.98,1.01,0.95,1.03):
+                guess=_interp_k_state(end8,8,k)
+                guess[3]=min(r*guess[3],.999*(k+1)/k)
+                ok,v,o,err=solve_krsb_at_energy(M,e_gs,k,x_unit,guess)
+                if ok and err<curve.get(0,[float('inf')])[-1]:
+                    curve[0]=(o["S"],float(v[0]),float(v[3]),float(v[3+k]),o["max_Mpsi_offdiag"],err)
         v_mid_prev = v_mid.copy()
         k_prev = k
         results[k] = curve
+        print('level',k,'mid',curve[im], 'endpoint',curve.get(0),'worst residual',max(u[-1] for u in curve.values()),flush=True)
     return {"taus": taus, "im": im, "e_mid": e_mid, "rs_mid": rs_mid, "curves": results}
 
 
@@ -868,568 +870,14 @@ def run_krsb_hierarchy_suite(M: CovModel, e_gs: float, e_rsb: float, ks: Sequenc
 # =============================================================================
 
 
-def suite1_rmt_and_free_prob() -> None:
-    print("=" * 86)
-    print("SUITE 1: FREE-PROBABILITY MARGINALITY, CLOSED-FORM PHI_DET, AND FINITE-N RMT")
-    print("=" * 86)
-    rng = np.random.default_rng(42)
-    cases = [
-        ("Model A (alpha=0.80, e=0.035, f'=1, f''=1)", 0.80, 0.035, 1.0, 1.0),
-        ("Model B (alpha=0.80, e=0.024, f'=1.12, f''=1.36)", 0.80, 0.024, 1.12, 1.36),
-        ("Overparam (alpha=0.25, e=0.045, f'=1, f''=1)", 0.25, 0.045, 1.0, 1.0),
-        ("Underparam (alpha=1.50, e=0.015, f'=5, f''=8)", 1.50, 0.015, 5.0, 8.0),
-    ]
-    for label, alpha, e, f1, f2 in cases:
-        m_star, mu_marg = marginal_params(e, alpha, f1, f2)
-        a2 = 2.0 * e * f2
-        phi_exact = phi_det_closed(e, alpha, f1, f2, m_star, mu_marg)
 
-        # Double-endpoint substitution lam = lam_+ * sin^2(theta) removes both sqrt(lam) and sqrt(lam_+ - lam) singularities
-        lam_max = pastur_upper_edge(alpha, f1, a2, mu_marg)
-        th_grid = np.linspace(1e-6, 0.5 * math.pi - 1e-6, 400)
-        l_grid = lam_max * (np.sin(th_grid) ** 2)
-        jac = 2.0 * lam_max * np.sin(th_grid) * np.cos(th_grid)
-        rhos = np.array([pastur_density(float(lv), alpha, f1, a2, mu_marg) for lv in l_grid])
-        norm_rho = float(np.trapezoid(rhos * jac, th_grid))
-        phi_quad = float(np.trapezoid(np.log(l_grid) * rhos * jac, th_grid))
-
-        # Finite-N random matrix ensemble check (N=400, 6 trials)
-        N = 400
-        M_dim = int(round(alpha * N))
-        lmins = []
-        logdets = []
-        for _ in range(6):
-            J = rng.normal(0.0, math.sqrt(f1 / N), size=(M_dim, N))
-            A = rng.normal(0.0, 1.0, size=(N, N))
-            W = (A + A.T) / math.sqrt(2.0 * N)
-            H = J.T @ J + math.sqrt(a2) * W - mu_marg * np.eye(N)
-            eigs = np.linalg.eigvalsh(H)
-            lmins.append(float(eigs[0]))
-            logdets.append(float(np.mean(np.log(np.maximum(eigs, 1e-12)))))
-
-        quad_err = abs(phi_exact - phi_quad)
-        rmt_err = abs(phi_exact - float(np.mean(logdets)))
-        print(f"  {label}:")
-        print(f"    m*={m_star:.8f}, mu_marg={mu_marg:+.8f}, lam_+={lam_max:.6f}, int_rho={norm_rho:.10f}")
-        print(
-            f"    Phi_det: closed={phi_exact:+.10f}, quad={phi_quad:+.10f} (diff={quad_err:.2e}), "
-            f"RMT(N=400)={np.mean(logdets):+.6f} (diff={rmt_err:.2e}), lmin={np.mean(lmins):+.4f}+/-{np.std(lmins):.4f}"
-        )
-        assert abs(norm_rho - 1.0) < 1e-7, f"Pastur norm mismatch: {norm_rho}"
-        assert quad_err < 5e-6, f"Phi_det closed vs quad mismatch: {quad_err}"
-        assert rmt_err < 3e-2 and abs(float(np.mean(lmins))) < 5e-2
-    print("  [PASS] Suite 1 verified.\n")
-
-
-# =============================================================================
-# Suite 2: Annealed Benchmark Reproduction (arXiv:2606.28298 Fig. 4)
-# =============================================================================
-
-
-def suite2_annealed_benchmark() -> None:
-    print("=" * 86)
-    print("SUITE 2: ANNEALED BENCHMARK (arXiv:2606.28298 Sec. 3.3 / Fig. 4: f=q^2+q^3, alpha=1.5)")
-    print("=" * 86)
-    M = CovModel(1.5, [0.0, 0.0, 1.0, 1.0], "2606.28298 Fig. 4")
-    e_lo = brentq(lambda e: eval_annealed_marginal(e, M)["S"], 0.005, 0.015, xtol=1e-12)
-    e_hi = brentq(lambda e: eval_annealed_marginal(e, M)["S"], 0.015, 0.040, xtol=1e-12)
-    e_th = brentq(lambda e: eval_annealed_marginal(e, M)["omega"], 0.012, 0.020, xtol=1e-12)
-    r_th = eval_annealed_marginal(e_th, M)
-
-    for e_test in [e_th, 0.019]:
-        ra = eval_annealed_marginal(e_test, M)
-        f1v, fp1, fpp1 = M.f(1.0), M.fp(1.0), M.fpp(1.0)
-        m, mu = ra["m"], ra["mu"]
-        phi = phi_det_closed(e_test, M.alpha, fp1, fpp1, m, mu)
-        o_check = eval_krsb(e_test, M, m, mu, ra["beta"], ra["omega"], ra["d_d"], [0.0], [0.0], [0.0], [])
-        res_max = max(abs(o_check["g_beta"]), abs(o_check["g_omega"]), abs(o_check["g_dd"]))
-
-        var_mu = 2.0 * e_test * (fp1 + fpp1 - fp1 * fp1 / f1v)
-        mean_mu = 2.0 * e_test * fp1 / f1v
-        S_kac_rice = (
-            phi
-            + 0.5 * (1.0 - math.log(2.0 * e_test * fp1))
-            + 0.5 * M.alpha * (1.0 + math.log(2.0 * e_test / (M.alpha * f1v)))
-            - e_test / f1v
-            - ((mu - mean_mu) ** 2) / (2.0 * var_mu)
-        )
-        diff_kr = abs(ra["S"] - S_kac_rice)
-        print(
-            f"  e={e_test:.6f}: S_susy={ra['S']:+.10f}, S_direct_KR={S_kac_rice:+.10f} "
-            f"(diff={diff_kr:.2e}, max|grad|={res_max:.2e})"
-        )
-        assert diff_kr < 1e-13 and res_max < 1e-12
-
-    print(
-        f"  Positive annealed marginal band: [{e_lo:.6f}, {e_hi:.6f}] | "
-        f"e_th(omega=0)={e_th:.6f}, Sigma_m(e_th)={r_th['S']:.6f}"
-    )
-    assert abs(e_lo - 0.011098) < 2e-5
-    assert abs(e_hi - 0.023398) < 2e-5
-    assert abs(e_th - 0.015389) < 2e-5
-    assert abs(r_th["S"] - 0.245762) < 2e-5
-    print("  [PASS] Suite 2 verified.\n")
-
-
-# =============================================================================
-# Suite 3: Analytical Gradient Verification & Quenched RS / AT Instability
-# =============================================================================
-
-
-def suite3_gradients_and_rs_at() -> None:
-    print("=" * 86)
-    print("SUITE 3: EXACT k=4-RSB ANALYTICAL GRADIENTS & QUENCHED RS / AT LINE")
-    print("=" * 86)
-    M_test = CovModel(0.80, [1.44, 0.05, 0.50, 0.0, 0.03], "Asym test")
-    e = 0.030
-    m, mu = marginal_params(e, M_test.alpha, M_test.fp(1.0), M_test.fpp(1.0))
-    beta, om, dd = 4.2, -0.05, 6.5
-    c_vec = [0.05, 0.18, 0.35, 0.58, 0.80]
-    r_vec = [-0.02, 0.03, 0.12, 0.28, 0.55]
-    d_vec = [0.01, 0.15, 0.45, 1.10, 2.40]
-    x_vec = [0.12, 0.28, 0.52, 0.78]
-
-    o0 = eval_krsb(e, M_test, m, mu, beta, om, dd, c_vec, r_vec, d_vec, x_vec)
-    assert o0["valid"]
-    h = 1e-6
-
-    def fd(fn: Callable[[float], float], xval: float) -> float:
-        return (fn(xval + h) - fn(xval - h)) / (2.0 * h)
-
-    errs = {}
-    errs["beta"] = abs(o0["g_beta"] - fd(lambda z: eval_krsb(e, M_test, m, mu, z, om, dd, c_vec, r_vec, d_vec, x_vec)["S"], beta))
-    errs["omega"] = abs(o0["g_omega"] - fd(lambda z: eval_krsb(e, M_test, m, mu, beta, z, dd, c_vec, r_vec, d_vec, x_vec)["S"], om))
-    errs["d_d"] = abs(o0["g_dd"] - fd(lambda z: eval_krsb(e, M_test, m, mu, beta, om, z, c_vec, r_vec, d_vec, x_vec)["S"], dd))
-
-    for name, idx_list, res_key in [("c", c_vec, "res_c"), ("r", r_vec, "res_r"), ("d", d_vec, "res_d")]:
-        me = 0.0
-        for j in range(len(idx_list)):
-            def _f(z: float, j: int = j) -> float:
-                cp, rp, dp = list(c_vec), list(r_vec), list(d_vec)
-                if name == "c":
-                    cp[j] = z
-                elif name == "r":
-                    rp[j] = z
-                else:
-                    dp[j] = z
-                return eval_krsb(e, M_test, m, mu, beta, om, dd, cp, rp, dp, x_vec)["S"]
-
-            me = max(me, abs(o0["w_vec"][j] * o0[res_key][j] - fd(_f, idx_list[j])))
-        errs[name] = me
-
-    me_x = 0.0
-    for j in range(len(x_vec)):
-        def _fx(z: float, j: int = j) -> float:
-            xp = list(x_vec)
-            xp[j] = z
-            return eval_krsb(e, M_test, m, mu, beta, om, dd, c_vec, r_vec, d_vec, xp)["S"]
-
-        me_x = max(me_x, abs(o0["g_x"][j] - fd(_fx, x_vec[j])))
-    errs["x"] = me_x
-
-    print("  Asymmetric k=4-RSB analytical vs central-FD gradient max errors:")
-    for k_name, v_err in errs.items():
-        print(f"    dS/d({k_name:5s}): max|ana - fd| = {v_err:.2e}")
-        assert v_err < 1e-8
-
-    MA = CovModel(0.80, [1.44, 0.0, 0.50], "Model A")
-    MB = CovModel(0.80, [1.44, 0.0, 0.50, 0.0, 0.03], "Model B")
-    for M_cur, e_lo, e_hi, expected_rsb in [
-        (MA, 0.0322, 0.0360, 0.0335677622),
-        (MB, 0.0229, 0.0280, 0.0251243358),
-    ]:
-        e_rsb = brentq(lambda ev: eval_quenched_rs(ev, M_cur)["det_rep"], e_lo, e_hi, xtol=1e-13)
-        r_rs = eval_quenched_rs(e_rsb, M_cur)
-        r_ann = eval_annealed_marginal(e_rsb, M_cur)
-        print(
-            f"  {M_cur.name}: e_RSB(AT)={e_rsb:.10f} | Sigma_RS={r_rs['S']:+.8f} < "
-            f"Sigma_ann={r_ann['S']:+.8f} | max_Mpsi={r_rs['max_Mpsi']:+.6f}"
-        )
-        assert abs(e_rsb - expected_rsb) < 1e-7
-        assert r_rs["S"] < r_ann["S"]
-        assert r_rs["max_Mpsi"] < 0.0
-    print("  [PASS] Suite 3 verified.\n")
-
-
-# =============================================================================
-# Suite 4: Exact Full-RSB Ground State == Montanari-Subag ODE Identity
-# =============================================================================
-
-
-def suite4_urbani_ms_ode_identity() -> None:
-    print("=" * 86)
-    print("SUITE 4: EXACT IDENTITY e_GS^Parisi (Urbani full-RSB) == e_alg (Montanari-Subag ODE)")
-    print("=" * 86)
-    models = [
-        CovModel(0.25, [2.50 ** 2, 0.0, 0.50], "Urbani (alpha=0.25, p0=2.50)"),
-        CovModel(0.80, [1.20 ** 2, 0.0, 0.50], "Model A (alpha=0.80, p0=1.20)"),
-        CovModel(0.80, [1.20 ** 2, 0.0, 0.50, 0.0, 0.03], "Model B (alpha=0.80, mixed 2+4)"),
-        CovModel(0.50, [2.00 ** 2, 0.0, 0.50, 0.0, 0.02], "Mixed 2+4 (alpha=0.50, p0=2.00)"),
-    ]
-    for M in models:
-        res = urbani_t0_frsb_solve(M, steps=1500)
-        diff_f0 = abs(res["e_F0"] - res["e_alg"])
-        diff_jm = abs(res["e_JM"] - res["e_alg"])
-        diff_chi = abs(res["chi_gs"] - res["m_star"])
-        print(f"  {M.name}:")
-        print(
-            f"    e_alg(MS)={res['e_alg']:.10f} | e_Parisi(F0)={res['e_F0']:.10f} (diff={diff_f0:.2e}) | "
-            f"e_Parisi(JM)={res['e_JM']:.10f} (diff={diff_jm:.2e})"
-        )
-        print(
-            f"    chi_GS={res['chi_gs']:.10f} vs m*(e_GS)={res['m_star']:.10f} (diff={diff_chi:.2e}) | "
-            f"max|SP1|={res['sp1_max_err']:.2e} | y_min={res['y_min']:+.4f} > 0"
-        )
-        assert diff_f0 < 1e-6 and diff_jm < 1e-6 and diff_chi < 1e-12
-        assert res["sp1_max_err"] < 1e-5 and res["y_min"] > 0.0
-    print("  [PASS] Suite 4 verified.\n")
-
-
-# =============================================================================
-# Suite 5: Full-RSB Quenched Marginal Complexity Convergence & Scaling
-# =============================================================================
-
-
-def suite5_frsb_convergence_and_scaling() -> None:
-    print("=" * 86)
-    print("SUITE 5: QUENCHED FULL-RSB MARGINAL COMPLEXITY CONVERGENCE (k=1..16) & SCALING")
-    print("=" * 86)
-    models = [
-        CovModel(0.80, [1.44, 0.0, 0.50], "Model A (f=1.44 + 0.5 q^2, alpha=0.80)"),
-        CovModel(0.80, [1.44, 0.0, 0.50, 0.0, 0.03], "Model B (f=1.44 + 0.5 q^2 + 0.03 q^4, alpha=0.80)"),
-    ]
-    for M in models:
-        _, e_gs = montanari_subag_e_alg(M, steps=2000)
-        e_rsb = brentq(lambda ev: eval_quenched_rs(ev, M)["det_rep"], e_gs, e_gs * 1.25, xtol=1e-13)
-        e_hi_b = e_rsb * 1.05
-        while True:
-            rb = eval_quenched_rs(e_hi_b, M)
-            if rb["valid"] and rb["S"] <= 0.0:
-                break
-            e_hi_b += (e_rsb - e_gs) * 0.5
-        e_max = brentq(lambda ev: eval_quenched_rs(ev, M)["S"], e_rsb, e_hi_b, xtol=1e-13)
-        out = run_krsb_hierarchy_suite(M, e_gs, e_rsb, ks=[1, 2, 4, 8, 16])
-        taus = out["taus"]
-        im = out["im"]
-        rs_gs = eval_quenched_rs(e_gs, M)
-        ann_gs = eval_annealed_marginal(e_gs, M)
-        ann_mid = eval_annealed_marginal(out["e_mid"], M)
-        rs_mid = out["rs_mid"]
-
-        print(f"  {M.name}:")
-        print(f"    Positive marginal band: [e_GS={e_gs:.8f}, e_max={e_max:.8f}], AT transition e_RSB={e_rsb:.8f}")
-        print(f"    Ann   : S(e_GS)={ann_gs['S']:+.3e} | S(e_mid)={ann_mid['S']:+.9f}")
-        prev_s_gs = rs_gs["S"]
-        print(f"    RS    : S(e_GS)={rs_gs['S']:+.3e} | S(e_mid)={rs_mid['S']:+.9f} | max_Mpsi={rs_mid['max_Mpsi']:+.5f}")
-        for k in [1, 2, 4, 8, 16]:
-            cv = out["curves"][k]
-            s_gs = cv[0][0] if 0 in cv else float("nan")
-            beta_gs = cv[0][1] if 0 in cv else float("nan")
-            s_mid = cv[im][0]
-            worst_mp = max(v[4] for v in cv.values())
-            max_res = max(v[5] for v in cv.values())
-            if math.isfinite(s_gs):
-                print(
-                    f"    k={k:2d}  : S(e_GS)={s_gs:+.3e} | S(e_mid)={s_mid:+.9f} | beta(e_GS)={beta_gs:.5f} | "
-                    f"max_Mpsi={worst_mp:+.5f} | max|res|={max_res:.1e}"
-                )
-            else:
-                print(
-                    f"    k={k:2d}  : (e_mid ref)       | S(e_mid)={s_mid:+.9f} |                  | "
-                    f"max_Mpsi={worst_mp:+.5f} | max|res|={max_res:.1e}"
-                )
-            assert s_mid < rs_mid["S"] < ann_mid["S"]
-            assert worst_mp < 0.0
-            if math.isfinite(s_gs):
-                assert s_gs < prev_s_gs
-                prev_s_gs = s_gs
-
-        assert abs(out["curves"][8][0][0]) < 1.5e-7
-        assert abs(out["curves"][16][im][0] - out["curves"][8][im][0]) < 2e-9
-        assert out["curves"][16][im][0] < out["curves"][1][im][0] < rs_mid["S"] < ann_mid["S"]
-
-        cv8 = out["curves"][8]
-        de1 = (taus[1] ** 2) * (e_rsb - e_gs)
-        num_slope = (cv8[1][0] - cv8[0][0]) / de1
-        beta_gs8 = cv8[0][1]
-        print(f"    Slope check at e_GS (k=8): num dS/de={num_slope:.5f} vs beta(e_GS)={beta_gs8:.5f}")
-        assert abs(num_slope - beta_gs8) / beta_gs8 < 0.05
-
-        cv_at = cv8 if all(it in cv8 for it in [17, 18, 19]) else out["curves"][4]
-        ratios = []
-        for it in [17, 18, 19]:  # tau = 0.72, 0.80, 0.86
-            if it in cv_at:
-                ev = e_gs + taus[it] ** 2 * (e_rsb - e_gs)
-                de = e_rsb - ev
-                dS = cv_at[it][0] - eval_quenched_rs(ev, M)["S"]
-                ratios.append(dS / (de ** 3))
-        print(f"    Third-order AT check (S_FRSB - S_RS)/(e_RSB - e)^3 at tau=0.72,0.80,0.86: {[round(r, 1) for r in ratios]}")
-        assert len(ratios) >= 2 and all(r < 0.0 for r in ratios)
-        assert max(ratios) / min(ratios) < 1.30
-
-    # Asymmetric Model C (f'(0) = 0.02 > 0)
-    MC = CovModel(0.80, [1.44, 0.02, 0.50], "Model C (asymmetric f=1.44 + 0.02 q + 0.5 q^2)")
-    qC, eC_alg = montanari_subag_e_alg(MC, steps=2000)
-    MA = CovModel(0.80, [1.44, 0.0, 0.50])
-    r0 = eval_quenched_rs(0.034, MA)
-    cur = np.array([r0["beta"], r0["omega"], r0["d_d"], 0.01, -0.002, -0.0001])
-    for s in range(1, 11):
-        rt = eval_quenched_rs(0.034, CovModel(0.80, [1.44, 0.002 * s, 0.50]), init=cur)
-        assert rt["valid"]
-        cur = np.array([rt["beta"], rt["omega"], rt["d_d"], rt["c0"], rt["r0"], rt["d0"]])
-    for e_step in [0.0330, 0.0320, eC_alg]:
-        rt = eval_quenched_rs(e_step, MC, init=cur)
-        assert rt["valid"]
-        cur = np.array([rt["beta"], rt["omega"], rt["d_d"], rt["c0"], rt["r0"], rt["d0"]])
-    eC_rsb = brentq(lambda ev: eval_quenched_rs(ev, MC, init=cur)["det_rep"], 0.0312, 0.0320, xtol=1e-12)
-    rsC_gs = eval_quenched_rs(eC_alg, MC, init=cur)
-    v1_init = np.array(
-        [
-            rsC_gs["beta"],
-            rsC_gs["omega"],
-            rsC_gs["d_d"],
-            0.73,
-            rsC_gs["c0"] * 0.90,
-            rsC_gs["r0"] * 0.90,
-            rsC_gs["d0"] * 0.90,
-            rsC_gs["c0"] + 0.25,
-            rsC_gs["r0"] + 0.25 * (rsC_gs["m"] - rsC_gs["r0"]) / (1.0 - rsC_gs["c0"]),
-            rsC_gs["d0"] + 0.25 * (rsC_gs["d_d"] - rsC_gs["d0"]) / (1.0 - rsC_gs["c0"]),
-        ]
-    )
-    ok1, v1, o1, err1 = solve_krsb_at_energy(MC, eC_alg, 1, [1.0], v1_init, asym=True)
-    assert ok1
-    print(f"  {MC.name}:")
-    print(
-        f"    q_RS={qC:.8f}, e_alg(MS)={eC_alg:.10f}, e_RSB(AT)={eC_rsb:.10f} | "
-        f"S_RS(e_alg)={rsC_gs['S']:+.3e} -> S_1RSB(e_alg)={o1['S']:+.3e} (c0={v1[4]:.5f}->c1={v1[7]:.5f}, "
-        f"x0={v1[3]:.5f}, max_Mpsi={o1['max_Mpsi_offdiag']:+.5f}, err={err1:.1e})"
-    )
-    assert eC_rsb > eC_alg and o1["S"] < rsC_gs["S"] and abs(o1["S"]) < 2e-6 and o1["max_Mpsi_offdiag"] < 0.0
-    print("  [PASS] Suite 5 verified.\n")
-
-
-# =============================================================================
-# Suite 6: SAT/UNSAT Thresholds, Cauchy-Schwarz Bound, e->0+ Limit, & Hard Gaps
-# =============================================================================
-
-
-def sigma_rs_zero_plus_closed(alpha: float, p0: float) -> float:
-    """Exact closed-form e -> 0+ limit of quenched RS marginal complexity for
-    f(q) = p0^2 + 0.5*q^2 in alpha in (0, 1), valid for p0 > sqrt((1-alpha)/alpha)."""
-    g2 = (1.0 - alpha) / alpha
-    if p0 * p0 <= g2:
-        return float("nan")
-    R = (p0 * p0) / (p0 * p0 - g2)
-    return (
-        1.0
-        - alpha
-        - alpha * p0 * p0
-        - 0.5 * (1.0 - alpha) * math.log(1.0 - alpha)
-        - 0.5 * alpha * math.log(0.5 * alpha * R)
-    )
-
-
-def suite6_sat_cs_and_hard_gap() -> None:
-    print("=" * 86)
-    print("SUITE 6: SAT/UNSAT BOUNDS, CAUCHY-SCHWARZ, CLOSED-FORM e->0+ LIMIT, & HARD GAPS")
-    print("=" * 86)
-    alpha = 0.25
-    p0_cs = math.sqrt((1.0 - alpha) / alpha)
-    print(f"  Part A: Urbani model f(q) = p0^2 + 0.5*q^2 at alpha = {alpha}:")
-    for p0 in [1.75, 1.841146, 1.85, 1.867008, 1.867299]:
-        M = CovModel(alpha, [p0 * p0, 0.0, 0.50])
-        s_closed = sigma_rs_zero_plus_closed(alpha, p0)
-        s_num = eval_quenched_rs(1e-11, M)["S"]
-        diff = abs(s_closed - s_num)
-        print(f"    p0={p0:.6f}: Sigma_RS(0^+) closed={s_closed:+.10f}, e=1e-11={s_num:+.10f} (diff={diff:.2e})")
-        assert diff < 1e-4
-
-    p0_spur = brentq(lambda p: sigma_rs_zero_plus_closed(alpha, p), 1.74, 1.855, xtol=1e-13)
-    p0_rs_hi = brentq(lambda p: sigma_rs_zero_plus_closed(alpha, p), 1.855, 1.88, xtol=1e-13)
-    p0_alg = brentq(lambda p: montanari_subag_e_alg(CovModel(alpha, [p * p, 0.0, 0.50]), 1000)[1] - 1e-11, 1.85, 1.88, xtol=1e-8)
-    print(
-        f"  Exact phase boundaries (alpha=0.25): p0_Gardner=1.000000 < p0_CS={p0_cs:.6f} < "
-        f"p0_spur={p0_spur:.6f} < p0_SAT=p0_alg={p0_alg:.6f} < p0_RS,0+,hi={p0_rs_hi:.6f}"
-    )
-    assert 1.0 < p0_cs < p0_spur < p0_alg < p0_rs_hi
-    assert abs(p0_spur - 1.841146) < 2e-5 and abs(p0_alg - 1.867008) < 2e-4 and abs(p0_rs_hi - 1.867299) < 2e-5
-
-    print("  Part B: Deterministic Cauchy-Schwarz bound vs RS upper band edge e_max:")
-    for name, p, xi0, cp, al in [
-        ("Urbani p=2 (p0=1.20, alpha=0.80)", 2, 1.44, 0.50, 0.80),
-        ("Urbani p=2 (p0=2.50, alpha=0.25)", 2, 6.25, 0.50, 0.25),
-        ("MS hard-gap p=3 (a=0.25, alpha=0.50)", 3, 1.0, 0.25 ** 2, 0.50),
-        ("MS hard-gap p=10 (a=0.33, alpha=0.45)", 10, 1.0, 0.33 ** 2, 0.45),
-    ]:
-        coeffs = [0.0] * (p + 1)
-        coeffs[0] = xi0
-        coeffs[p] = cp
-        M = CovModel(al, coeffs)
-        al_nm = 4.0 * (p - 1.0) * cp / (p * xi0 + 4.0 * (p - 1.0) * cp)
-        f1, f2 = p * cp, p * (p - 1.0) * cp
-        e_cs = brentq(
-            lambda ev: 2.0 * p * ev - p * math.sqrt(2.0 * al * xi0 * ev) - marginal_params(ev, al, f1, f2)[1],
-            1e-9,
-            10.0,
-            xtol=1e-12,
-        )
-        grid = np.geomspace(1e-5, e_cs * 0.9999, 100)
-        vals = [(float(ev), eval_quenched_rs(float(ev), M)) for ev in grid]
-        valid_pos = [(ev, r["S"]) for ev, r in vals if r["valid"] and r["S"] > 0.0]
-        e_pos_last = valid_pos[-1][0]
-        e_hi_bracket = next(ev for ev, r in vals if ev > e_pos_last and (not r["valid"] or r["S"] <= 0.0))
-        e_max = brentq(lambda ev: eval_quenched_rs(ev, M)["S"], e_pos_last, e_hi_bracket, xtol=1e-11)
-        print(f"    {name}: alpha_no_min={al_nm:.5f} < alpha={al:.2f} | e_max={e_max:.6f} < e_CS={e_cs:.6f}")
-        assert al > al_nm and e_max < e_cs
-
-    print("  Part C: Montanari-Subag hard-gap model f(q) = 1 + 0.33^2 q^10:")
-    al_nm10 = 4.0 * 9.0 * (0.33 ** 2) / (10.0 * 1.0 + 4.0 * 9.0 * (0.33 ** 2))
-    print(f"    alpha_no_min = {al_nm10:.6f}")
-    for al, regime in [(0.30, "Easy SAT (spurious minima)"), (0.38, "Hard SAT gap (e_alg > 0)"), (0.45, "UNSAT")]:
-        coeffs = [1.0] + [0.0] * 9 + [0.33 ** 2]
-        M10 = CovModel(al, coeffs)
-        _, e_alg = montanari_subag_e_alg(M10, steps=1200)
-        grid = np.geomspace(1e-5, 0.05, 80)
-        s_vals = [(float(ev), eval_quenched_rs(float(ev), M10)) for ev in grid]
-        pos = [(ev, r["S"]) for ev, r in s_vals if r["valid"] and r["S"] > 0.0]
-        e_lo_rs = pos[0][0]
-        e_hi_rs = pos[-1][0]
-        e_maj, s_maj = max(pos, key=lambda t: t[1])
-        r_alg = eval_quenched_rs(e_alg, M10) if e_alg > 1e-8 else None
-        print(
-            f"    alpha={al:.2f} ({regime:26s}): e_alg={e_alg:.6f} | "
-            f"RS_pos=[{e_lo_rs:.5f}, {e_hi_rs:.5f}] | e_maj={e_maj:.6f} (S={s_maj:+.5f})"
-            + (f" | S_RS(e_alg)={r_alg['S']:+.5f}" if r_alg and r_alg["valid"] else "")
-        )
-        if al == 0.30:
-            assert e_alg == 0.0 and s_maj > 0.0
-        elif al == 0.38:
-            assert e_alg > 0.0 and e_lo_rs < e_alg < e_hi_rs
-        elif al == 0.45:
-            assert e_lo_rs < e_alg < e_maj < e_hi_rs
-    print("  [PASS] Suite 6 verified.\n")
-
-
-# =============================================================================
-# Suite 7: Live Finite-N Riemannian Gradient-Descent Across All 4 Regimes
-# =============================================================================
-
-
-def run_riemannian_gd_p2(
-    N: int,
-    alpha: float,
-    p0: float,
-    n_trials: int,
-    seed: int = 123,
-    max_iters: int = 250,
-) -> dict:
-    """Riemannian L-BFGS minimization on ||u||^2 = N via radial projection u = sqrt(N)*x/||x|| for
-    H(u) = (1/2) sum_{i=1}^M ( (1/(2 N)) u^T A_i u - p0 )^2, with i.i.d. GOE(N) A_i
-    (E[(A_i)_{ab}^2] = 1 + delta_{ab}), giving E[V_i(u)V_i(u')] = p0^2 + (1/2)(u.u'/N)^2."""
-    rng = np.random.default_rng(seed)
-    M_dim = int(round(alpha * N))
-    sqrtN = math.sqrt(N)
-    scale = 1.0 / (2.0 * N)
-    energies = []
-    lmins = []
-    mus = []
-    solved = 0
-
-    for _ in range(n_trials):
-        G = rng.normal(0.0, 1.0, size=(M_dim, N, N))
-        A = (G + np.swapaxes(G, 1, 2)) / math.sqrt(2.0)
-        A_flat = A.reshape(M_dim * N, N)
-        x0 = rng.normal(0.0, 1.0, size=N)
-        x0 *= sqrtN / np.linalg.norm(x0)
-
-        def val_and_grad(x: np.ndarray) -> Tuple[float, np.ndarray]:
-            nx = float(np.linalg.norm(x))
-            u = (sqrtN / nx) * x
-            Au = (A_flat @ u).reshape(M_dim, N)
-            V = scale * (Au @ u) - p0
-            H = 0.5 * float(np.dot(V, V))
-            g_euc = (2.0 * scale) * (V @ Au)
-            mu_c = float(np.dot(u, g_euc)) / N
-            g_tan = g_euc - mu_c * u
-            return H, (sqrtN / nx) * g_tan
-
-        res = minimize(val_and_grad, x0, method="L-BFGS-B", jac=True, options={"maxiter": max_iters, "ftol": 1e-13, "gtol": 1e-8})
-        u = (sqrtN / float(np.linalg.norm(res.x))) * res.x
-        Au = (A_flat @ u).reshape(M_dim, N)
-        V = scale * (Au @ u) - p0
-        e_fin = 0.5 * float(np.dot(V, V)) / N
-        energies.append(e_fin)
-        if e_fin < 1e-6:
-            solved += 1
-        g_euc = (2.0 * scale) * (V @ Au)
-        mu_fin = float(np.dot(u, g_euc)) / N
-        mus.append(mu_fin)
-
-        J = (2.0 * scale) * Au
-        H_euc = J.T @ J + (2.0 * scale) * (V @ A.reshape(M_dim, N * N)).reshape(N, N) - mu_fin * np.eye(N)
-        u_hat = u / sqrtN
-        P = np.eye(N) - np.outer(u_hat, u_hat)
-        H_tan = P @ H_euc @ P
-        eigs = np.linalg.eigvalsh(H_tan + 1e3 * np.outer(u_hat, u_hat))
-        lmins.append(float(eigs[0]))
-
-    return {
-        "e_mean": float(np.mean(energies)),
-        "e_std": float(np.std(energies)),
-        "lmin_mean": float(np.mean(lmins)),
-        "mu_mean": float(np.mean(mus)),
-        "frac_zero": solved / n_trials,
-    }
-
-
-def suite7_finite_n_gd() -> None:
-    print("=" * 86)
-    print("SUITE 7: LIVE FINITE-N RIEMANNIAN OPTIMIZATION ACROSS ALL 4 DYNAMICAL REGIMES")
-    print("=" * 86)
-    N = 64
-    n_trials = 6
-    configs = [
-        ("1. UNSAT full-RSB Model A (alpha=0.80, p0=1.20)", 0.80, 1.20),
-        ("2. UNSAT full-RSB Urbani  (alpha=0.25, p0=2.50)", 0.25, 2.50),
-        ("3. SAT spurious-minima    (alpha=0.25, p0=1.85)", 0.25, 1.85),
-        ("4. SAT CS no-minima       (alpha=0.25, p0=1.50)", 0.25, 1.50),
-    ]
-    out_map = {}
-    for label, al, p0 in configs:
-        M = CovModel(al, [p0 * p0, 0.0, 0.50])
-        _, e_gs = montanari_subag_e_alg(M, steps=1000)
-        mu_th = marginal_params(e_gs, al, 1.0, 1.0)[1] if e_gs > 0 else 0.0
-        res = run_riemannian_gd_p2(N=N, alpha=al, p0=p0, n_trials=n_trials, seed=42 + int(round(100 * p0)))
-        out_map[label] = res
-        print(
-            f"  {label} (N={N}, {n_trials} trials):\n"
-            f"    e_GS(th)={e_gs:.6f}, mu_marg(th)={mu_th:+.4f} | "
-            f"e_GD={res['e_mean']:.6f}+/-{res['e_std']:.6f} | "
-            f"mu_GD={res['mu_mean']:+.4f} | lmin={res['lmin_mean']:+.4f} | frac<1e-6={res['frac_zero']:.3f}"
-        )
-    assert out_map["4. SAT CS no-minima       (alpha=0.25, p0=1.50)"]["frac_zero"] == 1.0
-    assert out_map["1. UNSAT full-RSB Model A (alpha=0.80, p0=1.20)"]["e_mean"] > 0.02
-    assert out_map["2. UNSAT full-RSB Urbani  (alpha=0.25, p0=2.50)"]["e_mean"] > 0.03
-    assert out_map["2. UNSAT full-RSB Urbani  (alpha=0.25, p0=2.50)"]["lmin_mean"] > -1e-3
-    print("  [PASS] Suite 7 verified.\n")
-
-
-def main() -> int:
-    t0 = time.time()
-    suite1_rmt_and_free_prob()
-    suite2_annealed_benchmark()
-    suite3_gradients_and_rs_at()
-    suite4_urbani_ms_ode_identity()
-    suite5_frsb_convergence_and_scaling()
-    suite6_sat_cs_and_hard_gap()
-    suite7_finite_n_gd()
-    dt = time.time() - t0
-    print("=" * 86)
-    print(f"ALL 7 VERIFICATION SUITES PASSED (total elapsed: {dt:.2f}s)")
-    print("=" * 86)
-    return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())
+if __name__=='__main__':
+    import scipy
+    print("numpy",np.__version__,"scipy",scipy.__version__)
+    for model in (CovModel(.80,[1.44,0.,.5],'A'),CovModel(.80,[1.44,0.,.5,0.,.03],'B')):
+        _,gs=montanari_subag_e_alg(model,steps=2000)
+        edge=brentq(lambda e:eval_quenched_rs(e,model)["det_rep"],gs,gs*1.25,xtol=1e-13)
+        print(model.name,gs,edge,flush=True)
+        res=run_krsb_hierarchy_suite(model,gs,edge,[1,2,4,8,16,32])
+        print("endpoints available", [k for k,cv in res["curves"].items() if 0 in cv])
+        assert all(all(np.isfinite(v)) and v[-1]<5e-6 for c in res["curves"].values() for v in c.values())

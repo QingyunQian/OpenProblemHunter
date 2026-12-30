@@ -18,3 +18,10 @@
 
 ## 4. Independent Verification Summary
 - All 7 independent verification suites in `verify_all.py` executed cleanly on remote compute and passed all assertions (see `verification_output.txt`), including $N = 400$ RMT spectra, `2606.28298` Fig. 4 reproduction, $k = 4$ finite-difference gradient check ($< 10^{-8}$), Urbani/Montanari–Subag ODE equivalence ($< 10^{-6}$), $k = 1 \dots 16$ full-RSB convergence, third-order AT scaling, off-diagonal $Q_\Psi$ stability, SAT/Cauchy–Schwarz/hard-gap phase boundaries, and live finite-$N$ Riemannian gradient descent across all 4 regimes.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14351#issuecomment-8211921723) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/c987478aaf818521a33e12dc6b4338041dd40009/problems/statistical/PC-005450-quenched-frsb-marginal-complexity). The previous fixed-point argument left a uniformity gap. A joint net over positions and residual directions and a rank estimate give a simultaneous bound even as e decreases to zero. The revised computation reports endpoint attempts separately from interior solves and selects restarts on residual alone.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

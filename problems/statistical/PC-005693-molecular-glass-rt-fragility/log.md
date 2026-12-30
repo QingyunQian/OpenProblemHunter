@@ -16,3 +16,10 @@
 ## 3. Production Campaign & Independent Verification
 - Executed 243 unique equilibrated MD trajectories across 20 matched models (including $M=500$ finite-size control for `sbb_tri`, amorphous low-asphericity dimer `dim_d050`, deep isochoric `sbb_tri_V116`, and independent-seed replicates at deep supercooled temperatures).
 - Verified all four analytical theorems and all live MD spot-replays via `python3 verify_all.py` (7/7 suites passed cleanly in ~66s; output saved to `verification_output.txt`).
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14385#issuecomment-8212574490) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/e5abb829cd5041df2c894409a6e5c91e2c3fcb2a/problems/statistical/PC-005693-molecular-glass-rt-fragility). The reviewer identified reversals, short low-temperature runs and size dependence. The analysis now screens raw trajectories before pooling and reports missing estimates along with deletion ranges.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

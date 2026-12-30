@@ -1,6 +1,6 @@
 # Research and Verification Log — PC-015885
 
-**Problem:** `PC-015885` (`PC-15885`) — *Linearly polarized small-$x$ gluons in a saturation parton shower*  
+**Problem:** `PC-015885` (`PC-15885`) — *Linearly polarized small-$x$ gluons in a saturation parton shower*
 **Contributor:** Qingyun Qian
 
 ---
@@ -42,3 +42,10 @@ During first-principles derivation and prototype testing, **five** subtle physic
 ## 3. Verification Execution Record
 
 Executed the self-contained 8-suite verification script `verify_all.py` (compiled C++17+OpenMP engine, ~35M total simulated parton cascades across fixed coupling, dipole invariant, running coupling, signed $\cos(2\Delta\phi)$ kernel, joint two-stage CSS+GLR, and 6 exclusive EIC $\gamma^*_{L,T} A \to q\bar{q}, c\bar{c} + X$ channels). Full stdout recorded verbatim in `verification_output.txt`.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13793#issuecomment-8207060701) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/d7fc7f62d44b6ce2a2efd2a21f0471345cd1f2c5/problems/high-energy/PC-015885-linearly-polarized-saturation-shower). The review supplied an alternative kernel and flagged the mismatch between the two computed curves. The new comparison uses the actual BK grid saturation scales, and the revised tail prescription enforces matching explicitly.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

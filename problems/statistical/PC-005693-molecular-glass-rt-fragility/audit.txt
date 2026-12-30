@@ -1,0 +1,46 @@
+poly_wca_P30 400 0.95 364.475685 2.9462451330110357
+poly_wca_P30 400 0.91 265.786369 2.0126564847696544
+sbb_M500_P30 500 1.32 6.655667 1.121723915993932
+sbb_tri_P30 200 1.32 10.822757 1.842172592035246
+sbb_tri_P30 200 1.32 9.090145 1.457486064201679
+sbb_tri_V116 200 1.32 5.997758 1.0492835339380302
+bent_k0_P30 tau_at 10 5.765 [5.131,6.019] 10/11 1.527 [1.526,1.578] 10/11
+bent_k0_P30 tau_cm 7 NA NA
+bent_k150_P30 tau_at 10 NA NA
+bent_k150_P30 tau_cm 8 NA NA
+bent_k15_P30 tau_at 10 NA NA
+bent_k15_P30 tau_cm 7 NA NA
+bent_k5_P30 tau_at 9 NA NA
+bent_k5_P30 tau_cm 7 NA NA
+dim_d040_P30 tau_at 9 NA NA
+dim_d040_P30 tau_cm 9 3.600 [3.172,4.057] 9/10 1.244 [1.210,1.245] 9/10
+dim_d050_P30 tau_at 10 NA NA
+dim_d050_P30 tau_cm 10 3.747 [3.647,4.002] 10/11 1.199 [1.199,1.230] 10/11
+dim_d065_P30 tau_at 11 5.263 [5.129,5.354] 11/12 1.389 [1.381,1.464] 11/12
+dim_d065_P30 tau_cm 9 NA NA
+dim_d096_P30 tau_at 8 NA NA
+dim_d096_P30 tau_cm 8 NA NA
+ka_lj_V120 tau_at 9 NA NA
+ka_lj_V120 tau_cm 9 NA NA
+ka_wca_P30 tau_at 9 NA NA
+ka_wca_P30 tau_cm 9 NA NA
+lin_tri_P30 tau_at 9 7.485 [7.480,7.522] 7/10 1.881 [1.875,1.918] 9/10
+lin_tri_P30 tau_cm 6 NA NA
+poly_wca_P30 tau_at 10 NA NA
+poly_wca_P30 tau_cm 10 NA NA
+poly_wca_V104 tau_at 6 NA NA
+poly_wca_V104 tau_cm 6 NA NA
+sbb_M500_P30 tau_at insufficient or nonmonotone 4
+sbb_M500_P30 tau_cm insufficient or nonmonotone 2
+sbb_tri_P30 tau_at 12 5.807 [5.710,5.864] 12/13 1.523 [1.518,1.569] 12/13
+sbb_tri_P30 tau_cm 8 NA NA
+sbb_tri_V116 tau_at 11 4.221 [4.186,4.356] 11/12 1.229 [1.229,1.279] 11/12
+sbb_tri_V116 tau_cm insufficient or nonmonotone 5
+tri_h1000_P30 tau_at 11 6.658 [6.459,6.936] 11/12 1.565 [1.565,1.611] 11/12
+tri_h1000_P30 tau_cm 9 NA NA
+tri_h100_P30 tau_at 10 6.175 [5.809,6.547] 10/11 1.425 [1.425,1.543] 10/11
+tri_h100_P30 tau_cm 8 NA NA
+tri_h300_P30 tau_at 11 5.712 [5.619,5.790] 11/12 1.422 [1.414,1.492] 11/12
+tri_h300_P30 tau_cm 8 NA NA
+tri_rigid_P30 tau_at 10 NA NA
+tri_rigid_P30 tau_cm 9 NA NA
