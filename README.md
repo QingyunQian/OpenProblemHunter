@@ -184,6 +184,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 | [PC&#8209;4488](problems/PC-004488-locked-supersolid/) | **Locked multicomponent supersolids.** Zero-temperature action and finite-temperature hydrodynamics with positive dissipation for locked supersolids. | Grade&nbsp;B |
 | [PC&#8209;13888](problems/PC-013888/) | **Fifth-force bounds in ytterbium shifts.** A box-certified residual floor for a neutron-linear force across 4,096 extremal corners of the PTB isotope-shift data. | Grade&nbsp;B |
 | [PC&#8209;15725](problems/atomic-molecular/PC-015725-universal-nbody-efimov-barrier/) | **N > 4 repulsive-barrier conjecture refuted.** Four theorems (3D simplex obstruction at N = 5, N<sup>5/6</sup> packing law, Ruelle N<sup>2</sup> collapse, non-perturbative a<sub>N</sub><sup>−</sup> → 0) and dual DMC + ECG calculations refute general universality beyond N = 4 and classify the hard-core boundary. | Under&nbsp;review |
+| [PC&#8209;15736](problems/atomic-molecular/PC-015736-hd-h2-hyperfine-nonadiabatic-recoil/) | **Scalar hyperfine couplings of HD<sup>+</sup> and H<sub>2</sub><sup>+</sup> below 10 Hz.** Complete five-sector nonadiabatic (Zα)<sup>2</sup>E<sub>F</sub> and (m/M)(Zα)<sup>2</sup>E<sub>F</sub> recoil NRQED theory, two exact spin/rotational theorems, and quad-precision three-body calculations reduce uncertainties to ≤ 7 Hz (A<sub>ep</sub>, b<sub>F</sub>) and ≤ 1 Hz (A<sub>ed</sub>) while showing second-order contact and tensor recoil exceed the 51 Hz BO estimate by 2–10×. | Under&nbsp;review |
 
 </details>
 
