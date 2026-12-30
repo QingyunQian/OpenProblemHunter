@@ -1,0 +1,17 @@
+case 4
+192 -6 3.5 0.0 0.017284176072338137 0.015535160496834623
+192 -6 3.5 2.0 8.824158429534343 0.0016549439122265164
+[home]/oph35dec31/work/9269/dns.py:23: RuntimeWarning: overflow encountered in multiply
+  g=la*np.array([y*w,-x*w])-.5*v*(x*x+y*y)
+[home]/oph35dec31/work/9269/dns.py:23: RuntimeWarning: invalid value encountered in subtract
+  g=la*np.array([y*w,-x*w])-.5*v*(x*x+y*y)
+[home]/oph35dec31/work/9269/dns.py:33: RuntimeWarning: overflow encountered in cast
+  history.append(np.array([p,A1/h],np.float32))
+Traceback (most recent call last):
+  File "[home]/oph35dec31/work/9269/dns.py", line 45, in <module>
+    np.save('traj%d.npy'%ii,run(N,a,la,h,52+ii,24))
+                            ^^^^^^^^^^^^^^^^^^^^^^
+  File "[home]/oph35dec31/work/9269/dns.py", line 37, in run
+    assert np.isfinite(u).all()
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError

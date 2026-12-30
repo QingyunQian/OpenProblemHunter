@@ -1,0 +1,19 @@
+case 1
+128 -6 1.5 0.0 0.038712698891682426 0.13911414069260053
+128 -6 1.5 2.0 10.27428917287046 0.033138745306229
+128 -6 1.5 4.0 10.174153863533048 0.0006537507959199457
+128 -6 1.5 6.0 10.365036687824439 6.723154640027736e-14
+[home]/oph35dec31/work/9269/projected.py:23: RuntimeWarning: overflow encountered in multiply
+  g=la*np.array([y*w,-x*w])-.5*v*(x*x+y*y)
+[home]/oph35dec31/work/9269/projected.py:23: RuntimeWarning: invalid value encountered in subtract
+  g=la*np.array([y*w,-x*w])-.5*v*(x*x+y*y)
+[home]/oph35dec31/work/9269/projected.py:33: RuntimeWarning: overflow encountered in cast
+  history.append(np.array([p,A1/h],np.float32))
+Traceback (most recent call last):
+  File "[home]/oph35dec31/work/9269/projected.py", line 45, in <module>
+    np.save('traj%d.npy'%ii,run(N,a,la,h,52+ii,18))
+                            ^^^^^^^^^^^^^^^^^^^^^^
+  File "[home]/oph35dec31/work/9269/projected.py", line 37, in run
+    assert np.isfinite(u).all()
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError

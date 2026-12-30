@@ -1,0 +1,9 @@
+128 -6 3.5 0.0 0.03652250747176552 0.15139089685092905
+128 -6 3.5 1.0 9.494587423346085 0.031145459108215007
+128 -6 3.5 2.0 9.728009162924312 0.021291918305189686
+128 -6 3.5 3.0 9.492844932795968 0.013432725725081553
+[home]/oph35dec31/work/9269/trial.py:23: RuntimeWarning: overflow encountered in multiply
+  g=la*np.array([y*w,-x*w])-.5*v*(x*x+y*y)
+[home]/oph35dec31/work/9269/trial.py:23: RuntimeWarning: invalid value encountered in subtract
+  g=la*np.array([y*w,-x*w])-.5*v*(x*x+y*y)
+(1000, 2, 2, 512)
