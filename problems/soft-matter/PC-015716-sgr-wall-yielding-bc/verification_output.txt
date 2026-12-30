@@ -1,0 +1,127 @@
+==============================================================================
+PC-015716 VERIFICATION SUITE: SPATIAL SGR WALL BOUNDARY CONDITION TEST
+==============================================================================
+Compiling pc15716_sim.cpp (C++17 + OpenMP, threads=32)...
+Running dual-engine SGR (deterministic + WTMC) & 118-run 2D emulsion MD...
+Simulation suite completed in 141.8s.
+
+--- SECTION 1: EXACT SPATIAL SGR CONSTITUTIVE IDENTITIES & CEILING THEOREM ---
+  sigma_Y(x=0.15) = 0.808668  (J0=1.65784, J1=1.34064)
+  sigma_Y(x=0.30) = 0.758499  (J0=1.97052, J1=1.49464)
+  sigma_Y(x=0.50) = 0.630486  (J0=2.55694, J1=1.61212)
+  sigma_Y(x=0.70) = 0.437848  (J0=3.87241, J1=1.69553)
+  sigma_Y(x=0.85) = 0.245327  (J0=7.18193, J1=1.76192)
+  sigma_Y(x=0.95) = 0.088617  (J0=20.49611, J1=1.81630)
+  x=0.50 low-rate exponents: Y ~ gdot^0.5027 (exact 0.50), Y_pl(0.5) ~ gdot^1.0027 (exact 1.00)
+  x=1.20 gdot=1e-5: Y = 0.18189 (exact (x-1)/x = 0.16667 > 0!), Y_pl = 4.414e-07
+
+  Theorem 4 (Fluidization-Inversion & Overstress Ceiling of Standard SGR):
+     x0   sigma_Y  gdot_inv   sig_inv  sig_inv/sigY
+   0.20  0.796994   0.31887  0.839173        1.0529
+   0.30  0.758499   0.53049  0.858491        1.1318
+   0.40  0.702523   0.68602  0.874953        1.2454
+   0.50  0.630486   0.80103  0.888784        1.4097
+   0.60  0.542533   0.88667  0.900298        1.6594
+   0.70  0.437848   0.95071  0.909807        2.0779
+   0.80  0.314682   0.99863  0.917591        2.9159
+   0.90  0.170180   1.03440  0.923893        5.4289
+  Barrier-Capped SGR check (sigma monotonically decreasing in x, yet viscous floor -> gdot):
+    gd=0.10: sig(0.5)=0.7286 > sig(1.5)=0.3577 > sig(3.0)=0.1755  (drop=75.9%)
+    gd=0.50: sig(0.5)=0.9660 > sig(1.5)=0.7725 > sig(3.0)=0.6411  (drop=33.6%)
+    gd=1.00: sig(0.5)=1.3463 > sig(1.5)=1.2110 > sig(3.0)=1.1212  (drop=16.7%)
+    gd=2.00: sig(0.5)=2.2281 > sig(1.5)=2.1399 > sig(3.0)=2.0842  (drop=6.5%)
+    gd=5.00: sig(0.5)=5.1126 > sig(1.5)=5.0685 > sig(3.0)=5.0423  (drop=1.4%)
+
+--- SECTION 2: MODEL 1 MAXWELL COEXISTENCE & WTMC CROSS-CHECKS ---
+  Model 1 sig=0.67: x_u=0.7826, x_fl=1.3305, U(x_fl)=-0.02237, x_nucl=-1.0000, J_crit/lam=0.28072
+  Model 1 sig=0.68: x_u=0.6822, x_fl=1.4995, U(x_fl)=+0.02730, x_nucl=1.0803, J_crit/lam=0.24099
+  Model 1 sig=0.70: x_u=0.5534, x_fl=1.7675, U(x_fl)=+0.16800, x_nucl=0.7456, J_crit/lam=0.17403
+  Model 1 sig=0.72: x_u=0.4593, x_fl=2.0027, U(x_fl)=+0.36609, x_nucl=0.5643, J_crit/lam=0.11444
+  Model 1 sig=0.74: x_u=0.3791, x_fl=2.2241, U(x_fl)=+0.62802, x_nucl=0.4262, J_crit/lam=0.05727
+  Model 1 sig=0.75: x_u=0.3405, x_fl=2.3319, U(x_fl)=+0.78571, x_nucl=0.3626, J_crit/lam=0.02743
+  Exact Maxwell coexistence stress: sigma_coex = 0.6745 (Fielding-Cates-Sollich 2009 WTMC: 0.675 +/- 0.005)
+  WTMC vs Deterministic Model 0 (24 streamlines, 1200 elems/streamline) mean rel err: gdot=1.91%, Y=1.36%, Y_pl=2.06%
+  WTMC Wall-Induced Sub-Yield Nucleation (Model 1: x0=0.30, a=2.0, sig=0.72 < sigY=0.7585, tw=40):
+    x_wall=0.30: t_end=250.0, x_far=0.322, gd_bulk=0.0081 -> ARRESTED BULK
+    x_wall=0.45: t_end=250.0, x_far=0.328, gd_bulk=0.0086 -> ARRESTED BULK
+    x_wall=0.52: t_end=221.0, x_far=1.969, gd_bulk=0.1943 -> GLOBAL BULK YIELDING
+    x_wall=0.65: t_end= 87.5, x_far=1.905, gd_bulk=0.5445 -> GLOBAL BULK YIELDING
+    x_wall=0.80: t_end= 58.7, x_far=1.958, gd_bulk=0.5376 -> GLOBAL BULK YIELDING
+    x_wall=1.00: t_end= 45.9, x_far=1.966, gd_bulk=0.5425 -> GLOBAL BULK YIELDING
+
+--- SECTION 3: WALL-FREE BULK CALIBRATION (EXP A, CONSTANT P_yy = 0.0400) ---
+  Herschel-Bulkley fit: sigma_Y = 0.003079, A = 0.18924, n = 0.515, rel-RMSE = 1.48%
+    gdot=2.00e-04  phi=0.9134  Pyy=0.04000  sigma=0.005369 (el=0.00513, v=0.00023)  R_T1/gd=1.804
+    gdot=4.00e-04  phi=0.9108  Pyy=0.04000  sigma=0.006485 (el=0.00602, v=0.00046)  R_T1/gd=1.663
+    gdot=8.00e-04  phi=0.9069  Pyy=0.04000  sigma=0.007980 (el=0.00708, v=0.00090)  R_T1/gd=1.528
+    gdot=1.50e-03  phi=0.9021  Pyy=0.04000  sigma=0.009824 (el=0.00819, v=0.00164)  R_T1/gd=1.413
+    gdot=3.00e-03  phi=0.8949  Pyy=0.04000  sigma=0.012647 (el=0.00950, v=0.00314)  R_T1/gd=1.306
+    gdot=6.00e-03  phi=0.8826  Pyy=0.04003  sigma=0.016275 (el=0.01039, v=0.00588)  R_T1/gd=1.199
+    gdot=1.20e-02  phi=0.8672  Pyy=0.04008  sigma=0.022101 (el=0.01136, v=0.01075)  R_T1/gd=1.132
+    gdot=2.40e-02  phi=0.8480  Pyy=0.04006  sigma=0.031486 (el=0.01245, v=0.01903)  R_T1/gd=1.091
+
+--- SECTION 4: SUB-YIELD SLIP-SEPARATION TEST (sigma_0 = 0.0028 < sigma_Y) ---
+  W1 smooth sub-yield: V_wall=0.02433, slip_fraction=98.49%, true gd_eff=1.69e-05
+  Max true gd_eff across all 7 walls at sigma_0=0.0028: 2.28e-05 (ARRESTED - falsifies static x_w > 1!)
+
+--- SECTION 5: 7-WALL COUETTE - INNER BREAKDOWN (y<2.5d) vs OUTER COLLAPSE (y>=2.0d) ---
+  sig0=0.0075: phi_c spread=0.0037 | INNER RT1/gd: W2=1.591, W5=1.691, W7=1.528
+    OUTER RT1/gd across all 7 walls: 1.734 +/- 0.048 (CV=2.77%)
+    UNIVERSAL xi*=1.69d -> gd R2=0.8934, ZERO-PARAM OUT-OF-SAMPLE RT1 R2=0.8714
+    Groove fluidization A_w/gd_b: W3(L=2)=+0.153, W4(L=4)=+0.335, W5(L=8)=+0.702, W1(flat)=+0.283
+  sig0=0.0110: phi_c spread=0.0028 | INNER RT1/gd: W2=1.196, W5=1.429, W7=1.096
+    OUTER RT1/gd across all 7 walls: 1.415 +/- 0.016 (CV=1.13%)
+    UNIVERSAL xi*=1.67d -> gd R2=0.9365, ZERO-PARAM OUT-OF-SAMPLE RT1 R2=0.9043
+    Groove fluidization A_w/gd_b: W3(L=2)=+0.106, W4(L=4)=+0.250, W5(L=8)=+0.567, W1(flat)=+0.288
+  sig0=0.0160: phi_c spread=0.0028 | INNER RT1/gd: W2=1.054, W5=1.264, W7=0.941
+    OUTER RT1/gd across all 7 walls: 1.233 +/- 0.011 (CV=0.90%)
+    UNIVERSAL xi*=1.20d -> gd R2=0.9574, ZERO-PARAM OUT-OF-SAMPLE RT1 R2=0.8547
+    Groove fluidization A_w/gd_b: W3(L=2)=+0.073, W4(L=4)=+0.117, W5(L=8)=+0.286, W1(flat)=+0.242
+
+--- SECTION 6: ZERO-PARAMETER GAP-SCALING PREDICTION (EXP C: H=12, 22, 32 at sig0=0.0110) ---
+  W1_flat_sm  H=12.26: obs gd_core=0.00222, nonlocal pred=0.00220 (err 0.78%), local=0.00210 (err 5.35%)
+  W3_gr_L2    H=12.80: obs gd_core=0.00200, nonlocal pred=0.00213 (err 6.46%), local=0.00210 (err 4.88%)
+  W4_gr_L4    H=12.57: obs gd_core=0.00223, nonlocal pred=0.00218 (err 2.42%), local=0.00210 (err 6.01%)
+  W6_amorph   H=12.27: obs gd_core=0.00212, nonlocal pred=0.00216 (err 1.70%), local=0.00210 (err 0.99%)
+
+--- SECTION 7: ASYMMETRIC POISEUILLE (EXP D) - STRESS SHIFT & DERZSI LINEAR LAW ---
+  g=0.00095 top=W5_gr_L8    : |sig_top|/sig_bot=1.72, dV_slip=0.01629, dGamma_TOT=+0.00872, dG/dVs=0.535
+  g=0.00095 top=W4_gr_L4    : |sig_top|/sig_bot=2.31, dV_slip=0.02182, dGamma_TOT=+0.01062, dG/dVs=0.487
+  g=0.00095 top=W3_gr_L2    : |sig_top|/sig_bot=2.61, dV_slip=0.02510, dGamma_TOT=+0.01402, dG/dVs=0.559
+  g=0.00095 top=W7_tall_L3.2: |sig_top|/sig_bot=2.54, dV_slip=0.02456, dGamma_TOT=+0.01308, dG/dVs=0.532
+  g=0.00095 top=W6_amorph   : |sig_top|/sig_bot=2.58, dV_slip=0.02120, dGamma_TOT=+0.01096, dG/dVs=0.517
+  -> g=0.00095 Derzsi ratio dGamma_TOT/dV_slip across 5 rough walls: 0.526 +/- 0.027 (CV=5.0%)
+  g=0.00140 top=W5_gr_L8    : |sig_top|/sig_bot=1.40, dV_slip=0.02488, dGamma_TOT=+0.00746, dG/dVs=0.300
+  g=0.00140 top=W4_gr_L4    : |sig_top|/sig_bot=1.79, dV_slip=0.03633, dGamma_TOT=+0.01229, dG/dVs=0.338
+  g=0.00140 top=W3_gr_L2    : |sig_top|/sig_bot=1.92, dV_slip=0.04601, dGamma_TOT=+0.01544, dG/dVs=0.336
+  g=0.00140 top=W7_tall_L3.2: |sig_top|/sig_bot=1.89, dV_slip=0.04388, dGamma_TOT=+0.01138, dG/dVs=0.259
+  g=0.00140 top=W6_amorph   : |sig_top|/sig_bot=1.88, dV_slip=0.03779, dGamma_TOT=+0.01072, dG/dVs=0.284
+  -> g=0.00140 Derzsi ratio dGamma_TOT/dV_slip across 5 rough walls: 0.303 +/- 0.034 (CV=11.2%)
+
+--- SECTION 8: GOYON ET AL. (2008, arXiv:0803.1352) ROUGH-WALL HB RENORMALIZATION ---
+  Goyon bulk HB: sigma_Y = 11.60 Pa, A = 11.20 Pa.s^0.5 (n = 0.50)
+  Goyon rough-wall HB fit: sigma_Yw = 2.95 Pa, A_w = 7.75 Pa.s^0.5 (R2 = 0.99944)
+  Measured boost at sig_w=82 Pa (7.07*sig_Y): 2.61x (exceeds standard SGR+solvent ceiling ~1.25x!)
+
+==============================================================================
+AUTOMATED QUANTITATIVE VERIFICATION GATES (16/16)
+==============================================================================
+  [PASS] C01_SGR_yield_stress_x030
+  [PASS] C02_SGR_hop_scaling_Y_vs_Ypl
+  [PASS] C03_SGR_quiescent_fluid_hops_gt0
+  [PASS] C04_SGR_inversion_ceiling_x050
+  [PASS] C05_Capped_SGR_monotonic_with_floor
+  [PASS] C06_Model1_Maxwell_coex_matches_FCS09
+  [PASS] C07_WTMC_matches_deterministic_Model0
+  [PASS] C08_WTMC_wall_nucleation_bifurcation
+  [PASS] C09_Bulk_MD_Herschel_Bulkley_fit
+  [PASS] C10_Constant_Pyy_core_density_match
+  [PASS] C11_Sub_yield_slip_degeneracy_and_arrest
+  [PASS] C12_Inner_zone_single_field_breakdown
+  [PASS] C13_Outer_zone_wall_independent_RT1_gd
+  [PASS] C14_Outer_universal_xi_and_OOS_RT1_R2
+  [PASS] C15_Poiseuille_stress_shift_and_Derzsi_law
+  [PASS] C16_Goyon_2008_rough_HB_exceeds_SGR_ceiling
+==============================================================================
+SUMMARY: 16/16 CHECKS PASSED (total runtime 141.9s)
+==============================================================================
