@@ -3,7 +3,10 @@ PC-016207 INDEPENDENT VERIFICATION SUITE
 Loud MBHB Waveform Residuals in the LISA Global Fit & Contamination Accuracy Bounds
 ========================================================================================
 
-[SUITE 0] LISA 3-Channel TDI-1.5 Calibration & Marsat (2026) MBHB Benchmarks
+[SUITE 0] LISA 3-Channel TDI-1.5 Calibration & Analytic Toy-Model Benchmarks
+  (Note: analytic waveform with synthetic 'imr_mr' deformations scaled to
+   resemble representative arXiv:2612.13688 median residual SNRs; no
+   external IMRPhenomXHM/SEOBNRv5HM models are called.)
 ----------------------------------------------------------------------------------------
   Low-f transfer RA+RE(0.1 mHz) = 0.30000 (exact analytic 0.30000)
   T-channel SNR^2 suppression vs A: at 1 mHz = 5.042e-07, at 10 mHz = 1.314e-04
@@ -11,7 +14,7 @@ Loud MBHB Waveform Residuals in the LISA Global Fit & Contamination Accuracy Bou
        1e+05      350.9    9.954e-05      17.44       3.81      0.0477       10.560
        1e+06     2458.3    7.256e-04     156.90      53.15      0.1126        5.717
        1e+07     5214.4    8.016e-04     274.91     114.28      0.1680        2.476
-  [PASS] Suite 0 calibrated to SciRDv1 + Marsat (2026) SNR & residual regimes. (25.3s)
+  [PASS] Suite 0 calibrated toy-model TDI-1.5 benchmarks to representative residual-SNR regimes. (2.5s)
 
 [SUITE 1] Theorem 1: Schur-Complement Projection & Pythagorean Error Conservation
 ----------------------------------------------------------------------------------------
@@ -21,7 +24,15 @@ Loud MBHB Waveform Residuals in the LISA Global Fit & Contamination Accuracy Bou
   ||dh_raw||^2 = 43768.34 = ||dTh_M||^2_G (36709.08) + rho_res^2 (7059.26)
   Toubiana-Gair inversion (alpha_perp=1): MBHB self-bias = 3.855e-12 sigma,
     yet co-fitted weak MBHB Mahalanobis bias B_W = 12.507 sigma (kappa_W = 0.1489)!
-  [PASS] Suite 1 verified all Theorem 1 exact algebraic identities to < 1e-11. (26.0s)
+
+  (1B) Multi-Source Correlated Weak Catalog (Theorem 1, Part 3 — Eq. 2.4a-2.4b):
+    2-source overlap-0.8 counterexample (rho_res=1, r_perp _|_ J_1):
+      Naive single-block kappa_1 = 0.000000, yet exact |dth_1|*sqrt(G_11) = 1.333333 (exact 4/3 = 1.333333)
+      Exact marginalized Eq.(2.4a-b): dth_1 = -1.333333 (joint = -1.333333), kappa_hat_1 = 0.800000, B_hat_1 = 0.800000
+    3-source LISA fit (M + correlated W1, W2): full-inverse err = 5.973e-13, double-Schur err = 2.997e-13
+      Naive single-block (ignoring G_tilde_12) rel. error = 5.659e-01 (fails due to W1-W2 correlation!)
+      Marginalized bound check: max_k |dth_1^k|/sigma_marg = 1.2840 <= B_hat_1 = 7.5298 (catalog B_W = 15.5532)
+  [PASS] Suite 1 verified all Theorem 1 exact algebraic identities (single & multi-source) to < 1e-11. (2.6s)
 
 [SUITE 2] Theorem 2: Exact Projection Factors kappa_c Across All Coherent Classes
 ----------------------------------------------------------------------------------------
@@ -63,7 +74,7 @@ Loud MBHB Waveform Residuals in the LISA Global Fit & Contamination Accuracy Bou
      5.0e+05         600       0.0835         4.44            11.98
      2.0e+06           0       0.3494        18.57             2.86
      2.0e+06        1800       0.0056         0.30           178.96
-  [PASS] Suite 2 confirmed the 3-order-of-magnitude kappa_c hierarchy across source classes. (43.0s)
+  [PASS] Suite 2 confirmed the 3-order-of-magnitude kappa_c hierarchy across source classes. (6.4s)
 
 [SUITE 3] Full 11D Joint Blocked-Gibbs MCMC Global Fit & Non-Linear Breakdown Beyond LSA
 ----------------------------------------------------------------------------------------
@@ -71,11 +82,11 @@ Loud MBHB Waveform Residuals in the LISA Global Fit & Contamination Accuracy Bou
     Faint MBHB_2 (rho=36.8) lnMz bias: MCMC=0.08s (Thm1=0.00s), tc bias: MCMC=0.07s (Thm1=0.00s)
     3-ch SGWB Omega_0 (true=5.0e-12): MCMC=5.00+/-0.12e-12 (bias=+0.00s vs Thm3=+0.00s)
     Inst noise (T-anchored): eta_OMS=-0.001+/-0.226e-3, eta_acc=-0.004+/-4.502e-3
-  [Moderate error (scale=0.15, LSA regime)] rho_res=31.27 | Rhat_max=1.021 acc=(M1:0.31, M2:0.32, st:0.32)
+  [Moderate synthetic error (scale=0.15, LSA regime)] rho_res=31.27 | Rhat_max=1.021 acc=(M1:0.31, M2:0.32, st:0.32)
     Faint MBHB_2 (rho=36.8) lnMz bias: MCMC=0.83s (Thm1=0.68s), tc bias: MCMC=1.77s (Thm1=1.32s)
     3-ch SGWB Omega_0 (true=5.0e-12): MCMC=5.01+/-0.13e-12 (bias=+0.10s vs Thm3=+0.15s)
     Inst noise (T-anchored): eta_OMS=+0.008+/-0.232e-3, eta_acc=+0.207+/-4.534e-3
-  [Marsat-typical error (scale=0.45, nonlinear regime)] rho_res=93.58 | Rhat_max=1.011 acc=(M1:0.31, M2:0.33, st:0.33)
+  [Large synthetic error (scale=0.45, nonlinear regime)] rho_res=93.58 | Rhat_max=1.011 acc=(M1:0.31, M2:0.33, st:0.33)
     Faint MBHB_2 (rho=36.8) lnMz bias: MCMC=3.21s (Thm1=2.21s), tc bias: MCMC=6.25s (Thm1=4.35s)
     3-ch SGWB Omega_0 (true=5.0e-12): MCMC=5.15+/-0.13e-12 (bias=+1.18s vs Thm3=+1.32s)
     Inst noise (T-anchored): eta_OMS=+0.090+/-0.232e-3, eta_acc=-0.582+/-4.640e-3
@@ -87,11 +98,7 @@ Loud MBHB Waveform Residuals in the LISA Global Fit & Contamination Accuracy Bou
      0.45    95.42          184.52           138.57      False       4.802e+05        899.1
      0.90   189.79          256.67          1259.23       True       7.172e+05         96.6
      1.50   313.05          433.72          3421.38       True       7.209e+05         59.9
-
-  (3C) Sky-Mode Reversal Amplification (Mz = 1e7, exact LISA reflected mode beta_L -> -beta_L):
-    q=2: main sky mode rho_res = 89.14 -> reflected mode rho_res = 1305.51 (amplification 14.65x, SGWB power 214.5x)
-    q=4: main sky mode rho_res = 114.28 -> reflected mode rho_res = 1620.53 (amplification 14.18x, SGWB power 201.1x)
-  [PASS] Suite 3 verified joint MCMC agreement with Thm 1 & Thm 3 + non-linear breakdown regimes. (234.7s)
+  [PASS] Suite 3 verified joint MCMC agreement with Thm 1 & Thm 3 + template-capture breakdown. (37.9s)
 
 [SUITE 4] Trans-Dimensional RJMCMC Global Fit: Ghost-MBHB Creation & (2/m)^(8/5) Mimicry
 ----------------------------------------------------------------------------------------
@@ -115,7 +122,7 @@ Loud MBHB Waveform Residuals in the LISA Global Fit & Contamination Accuracy Bou
       20.0    0.5538    11.08    +20.01    +24.53     1.0000  GHOST CREATED
       30.0    0.5538    16.61    +95.07   +103.34     1.0000  GHOST CREATED
       45.0    0.5538    24.92   +265.97   +277.36     1.0000  GHOST CREATED
-  [PASS] Suite 4 RJMCMC confirmed ghost-MBHB threshold at rho_res,crit = 16.25 (kappa_ghost = 0.554). (289.3s)
+  [PASS] Suite 4 RJMCMC confirmed ghost-MBHB threshold at rho_res,crit = 16.25 (kappa_ghost = 0.554). (42.8s)
 
 [SUITE 5] 3-Channel (A,E,T) vs 2-Channel (A,E) Multi-MBHB SGWB & PSD Contamination
 ----------------------------------------------------------------------------------------
@@ -153,11 +160,13 @@ Loud MBHB Waveform Residuals in the LISA Global Fit & Contamination Accuracy Bou
        1e+06         24.0     2.738%           0.19%            0.0019
        1e+07          6.0     0.684%           9.84%            0.0984
        1e+07         24.0     2.738%           6.67%            0.0667
-  [PASS] Suite 5 verified 3-ch vs 2-ch SGWB stacking, noisy ensemble, & gating trade-off. (307.5s)
+  [PASS] Suite 5 verified 3-ch vs 2-ch SGWB stacking, noisy ensemble, & gating trade-off. (44.8s)
 
-[SUITE 6] Master Vulnerability Ranking & Contamination-Based Accuracy Requirements
+[SUITE 6] Toy-Model Vulnerability Ranking & Contamination-Based Accuracy Illustrations
+  (Analytic toy-model estimates using synthetic deformations; not actual
+   IMRPhenomXHM/SEOBNRv5HM waveform-model differences.)
 ----------------------------------------------------------------------------------------
-  (6A) Master Quantitative Vulnerability Ranking (Ordered Tightest -> Weakest rho_res,adm):
+  (6A) Toy-Model Quantitative Vulnerability Ranking (Ordered Tightest -> Weakest rho_res,adm):
   Rank Target / Failure Mode                  Physical Mechanism               rho_res,adm
      1 Coincident Faint MBHB (|dt|<=300s)     Direct coherent chirp match             3.93
      2 RJMCMC Ghost MBHB (3,3 HM residual)    Trans-dim (2/m)^(8/5) mimicry          10.23
@@ -172,7 +181,7 @@ Loud MBHB Waveform Residuals in the LISA Global Fit & Contamination Accuracy Bou
     11 Typical Single Galactic Binary         Narrowband 1/sqrt(df_res T_obs)       889.69
     12 SOBHB (only for Mz <= 1e6 Msun)        Fresnel crossing at 10-40 mHz        1190.02
 
-  (6B) Contamination-Based Admissible Mismatch M_adm(rho_MBHB, Mz) vs Single-Source Criteria:
+  (6B) Toy-Model Contamination-Based Admissible Mismatch M_adm(rho_MBHB, Mz) vs Single-Source Criteria:
        Mz  rho_MBHB  alpha_p  M_sing(D=1)  M_sing(D=11)  M_adm(Ghost)  M_adm(SG,N20)  M_adm(Coinc)
     1e+05       100    0.048     5.00e-05      5.50e-04      1.10e-01       3.70e-01      1.62e-02
     1e+05       354    0.048     3.99e-06      4.39e-05      8.76e-03       2.95e-02      1.30e-03
@@ -185,5 +194,5 @@ Loud MBHB Waveform Residuals in the LISA Global Fit & Contamination Accuracy Bou
     1e+07     10000    0.168     5.00e-09      5.50e-08      3.11e-06       1.54e-05      4.61e-07
 
 ========================================================================================
-ALL 6 VERIFICATION SUITES PASSED SUCCESSFULLY in 307.5 s.
+ALL 6 VERIFICATION SUITES PASSED SUCCESSFULLY in 44.8 s.
 ========================================================================================

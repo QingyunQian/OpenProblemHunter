@@ -2,9 +2,9 @@
 ==============================================================================
 SUITE 1: Exact Rational Symmetric-Space Identities & Spin-1/Spin-2 Casimir Theorems
 ==============================================================================
-  AdS_3 (maximally symmetric, L=5/3)        : g=0, br=0, ID1..5=(0, 0, 0, 0, 0), Spin1=0, Spin2=0, YM_T1=0, YM_T2=0
-  S^2(2) x S^2(3) (non-max-sym, non-Einstein): g=0, br=0, ID1..5=(0, 0, 0, 0, 0), Spin1=0, Spin2=0, YM_T1=0, YM_T2=0
-  CP^2 (irred. Einstein, W != 0, G=SU(3))   : g=0, br=0, ID1..5=(0, 0, 0, 0, 0), Spin1=0, Spin2=0, YM_T1=0, YM_T2=0
+  AdS_3 (maximally symmetric, L=5/3)        : g=0, br=0, ID1..5=(0, 0, 0, 0, 0), Spin1=0, Spin2=0, YM_T1=0, YM_T2=0, Eq3.5(-2F)=0, V.V=0, (+2F=16R)=0, (0F=4R)=0, Eq3.9=0
+  S^2(2) x S^2(3) (non-max-sym, non-Einstein): g=0, br=0, ID1..5=(0, 0, 0, 0, 0), Spin1=0, Spin2=0, YM_T1=0, YM_T2=0, Eq3.5(-2F)=0, V.V=0, (+2F=16R)=0, (0F=4R)=0, Eq3.9=0
+  CP^2 (irred. Einstein, W != 0, G=SU(3))   : g=0, br=0, ID1..5=(0, 0, 0, 0, 0), Spin1=0, Spin2=0, YM_T1=0, YM_T2=0, Eq3.5(-2F)=0, V.V=0, (+2F=16R)=0, (0F=4R)=0, Eq3.9=0
   [PASS] Suite 1: ALL exact rational symmetric-space identities verified with 0 errors.
 
 ==============================================================================
@@ -35,13 +35,14 @@ SUITE 4: Explicit AdS_4 (d=3) & AdS_5 (d=4) Yang-Mills Test Case & Conformal Red
   [PASS] Suite 4: Exact AdS_4 and AdS_5 YM isometric & conformal-generator representations verified.
 
 ==============================================================================
-SUITE 5: Spin-2 Isometric Translation Rules, Obstruction III, & Exact EH Potentials (Thm. 5 & Obs. III-IV)
+SUITE 5: Spin-2 Isometric Rules, Explicit 3-Graviton Palatini EH Vertex, Obs. III, & EH Potentials
 ==============================================================================
-  AdS_3             : C1=0, C2(w/ 1/2)=0, C3=0, Diffeo(m x m)=0, Diffeo_leak(h x m)!=0 (True), Q_sym_hm_leak=30->0
-  S^2(2) x S^2(3)   : C1=0, C2(w/ 1/2)=0, C3=0, Diffeo(m x m)=0, Diffeo_leak(h x m)!=0 (True), Q_sym_hm_leak=18->0
+  AdS_3             : C1=0, C2(w/ 1/2)=0, C3=0, Diffeo(m x m)=0, Diffeo_leak(h x m)!=0 (True), Q_sym_hm_leak=30->0, V3_GR_err=0 (exact vs Palatini EH!)
+  S^2(2) x S^2(3)   : C1=0, C2(w/ 1/2)=0, C3=0, Diffeo(m x m)=0, Diffeo_leak(h x m)!=0 (True), Q_sym_hm_leak=18->0, V3_GR_err=n/a (non-Einstein)
+  CP^2 (W != 0)     : C1=0, C2(w/ 1/2)=0, C3=0, Diffeo(m x m)=0, Diffeo_leak(h x m)!=0 (True), Q_sym_hm_leak=64->0, V3_GR_err=0 (exact vs Palatini EH!)
   Palatini EH (D=4, lam=-3.0): L2_pot=1.000000 (1), L3_pot=-4.000000 (-4), L4_pot=(-1.500000, 6.000000) (-1.5, 6), err=1.79e-13, TT-trace=2.1428
   Palatini EH (D=5, lam=-4.0): L2_pot=1.000000 (1), L3_pot=-4.000000 (-4), L4_pot=(-1.500000, 6.000000) (-1.5, 6), err=3.32e-13, TT-trace=14.1579
-  [PASS] Suite 5: Spin-2 isometric rules, Obstruction III, and exact EH curvature potentials verified.
+  [PASS] Suite 5: Spin-2 isometric rules, explicit 3-graviton Palatini EH vertex, Obstruction III, and exact EH potentials verified.
 
 ==============================================================================
 SUITE 6: Wavefunction Squaring Failure & AdS 3-Pt Pure-Isometry DC Obstruction (Obs. IV & V)
@@ -62,5 +63,5 @@ SUITE 7: Non-Einstein Background Obstruction I on S^2(R1) x S^2(R2)
   [PASS] Suite 7: Spin-2 non-Einstein splitting vs spin-1 universal validity verified.
 
 ==============================================================================
-ALL 7 VERIFICATION SUITES PASSED (23.93s)
+ALL 7 VERIFICATION SUITES PASSED (117.73s)
 ==============================================================================

@@ -6,7 +6,11 @@ Comprehensive 7-Suite Symbolic & High-Precision Numerical Verification Script.
 Suites:
   1. Exact rational SymPy verification of the five symmetric-space isometric
      identities (Prop. 1), spin-1 & spin-2 Casimir-wave-operator theorems (Thm. 1),
-     and Yang-Mills isometric vertex rules (Prop. 2) on AdS_3, S^2(R1)xS^2(R2), and CP^2.
+     Yang-Mills isometric vertex rules (Prop. 2), AND direct curved-background
+     comparison of the assembled YM cubic vertex Eq. (3.5) (with exact -2 F_{A1A2}^B
+     curvature term, plus diagnostic confirmation of the +16 R discrepancy for +2 F
+     and +4 R for 0 F) and assembled 4-pt numerator Eq. (3.9) against covariant
+     expressions on AdS_3, S^2(R1)xS^2(R2), and CP^2.
   2. Universal curved-space 4-point Yang-Mills kinematic Jacobi theorem (Thm. 3):
      exact pointwise total-divergence cancellation I_s^sym + I_t^sym + I_u^sym = nabla_a J_Jac^a
      on flat, AdS_4, AdS_5, Einstein non-maximally-symmetric (W != 0), and general Riemann backgrounds.
@@ -16,12 +20,16 @@ Suites:
      bulk-to-boundary propagators, rank-2 Casimir identity, exact X-independent
      reduction to boundary conformal generators (E_i, L_i) acting on D_{d-1,d-1,d-1,d-1},
      exact -4/L^2 curvature-contact shift, pointwise Jacobi identity, and boundary flux decay.
-  5. Spin-2 isometric translation rules, exact 1/2-weighted isotropy subtraction,
-     off-shell isotropy leakage (Obstruction III), and exact Einstein-Hilbert
-     curvature potential vertices & trace-mode coupling (Thm. 5 & Obstruction IV).
+  5. Spin-2 isometric translation rules (Prop. 2), explicit 5-term 3-graviton
+     Einstein-Hilbert isometric vertex operator checked to exact rational zero
+     against full curved-metric Palatini cubic EH on AdS_3 and CP^2 (Thm. 5),
+     off-shell isotropy leakage of the naive substitution/unreduced operator
+     (Obstruction III), and exact EH curvature potentials & trace-mode coupling
+     (Thm. 5 & Obstruction IV).
   6. Spin-2 wavefunction squaring failure (Obstruction IV) and 35-digit mpmath
-     verification of the AdS_{d+1} pure-isometry 3-point differential double-copy
-     conservation obstruction for d >= 3 vs exact conservation at d = 2 (Obstruction V).
+     reproduction of the d >= 3 AdS_{d+1} 3-point pure-isometry differential
+     double-copy conservation failure (first established in arXiv:2106.10822)
+     vs exact conservation at d = 2 (Obstruction V).
   7. Non-Einstein symmetric-space obstruction (Obstruction I) on S^2(R1) x S^2(R2):
      contrast of spin-1 (works for all R1, R2) vs spin-2 (requires Einstein R1 = R2).
 """
@@ -517,10 +525,132 @@ def suite_1_symmetric_space_identities():
             if sp.cancel(lhs2 - rhs2) != 0:
                 t2_err += 1
 
-        errs = (g_err, br_err, id1_err, id2_err, id3_err, id4_err, id5_err, s1_err, s2_err, t1_err, t2_err)
+        # Assembled YM Eq. (3.5) with -2 F_{A1A2}^B and Eq. (3.9) N_s^Feyn vs covariant
+        def ym_vec_jet(seed_k):
+            A_expr = [
+                sum(((seed_k + 1) * (i + 2) + j + 1) * coords[j] ** 2 + ((seed_k + 1) * (i + 2) + n + j + 1) * coords[j] for j in range(n))
+                + ((seed_k + 1) * (i + 2) + 2 * n + 1) * coords[0] * coords[-1]
+                + ((seed_k + 1) * (i + 2) + 2 * n + 2)
+                for i in range(n)
+            ]
+            A_u = [A_expr[i].subs(pt_sub) for i in range(n)]
+            A_d = [sum(g_pt[i, j] * A_u[j] for j in range(n)) for i in range(n)]
+            dA_r = [[sp.diff(A_expr[nu], coords[mu]).subs(pt_sub) for nu in range(n)] for mu in range(n)]
+            d2A_r = [[[sp.diff(A_expr[nu], coords[mu], coords[al]).subs(pt_sub) for nu in range(n)] for al in range(n)] for mu in range(n)]
+            nabA = [[dA_r[mu][nu] + sum(Gamma_pt[nu][mu][al] * A_u[al] for al in range(n)) for nu in range(n)] for mu in range(n)]
+            A_i = [sum(K_upA_downmu[B][mu] * A_u[mu] for mu in range(n)) for B in range(m)]
+            A_id = [sum(gAB_pt[A, B] * A_i[B] for B in range(m)) for A in range(m)]
+            L_u = [[sum(K_pt[E][al] * dA_r[al][mu] - A_u[al] * dK_raw[E][al][mu] for al in range(n)) for mu in range(n)] for E in range(m)]
+            dL_u = [
+                [
+                    [
+                        sum(
+                            dK_raw[E][be][al] * dA_r[al][mu]
+                            + K_pt[E][al] * d2A_r[be][al][mu]
+                            - dA_r[be][al] * dK_raw[E][al][mu]
+                            - A_u[al] * d2K_raw[E][be][al][mu]
+                            for al in range(n)
+                        )
+                        for mu in range(n)
+                    ]
+                    for be in range(n)
+                ]
+                for E in range(m)
+            ]
+            Dten = [[sum(K_upA_downmu[B][mu] * L_u[E][mu] for mu in range(n)) for B in range(m)] for E in range(m)]
+            Dext_up = [[-sum(gAB_inv_pt[E, F] * Dten[F][B] for F in range(m)) for B in range(m)] for E in range(m)]
+            D2_u = [sp.Integer(0) for _ in range(n)]
+            for E in range(m):
+                for F in range(m):
+                    cEF = gAB_inv_pt[E, F]
+                    if cEF == 0:
+                        continue
+                    for mu in range(n):
+                        D2_u[mu] += cEF * sum(K_pt[E][be] * dL_u[F][be][mu] - L_u[F][be] * dK_raw[E][be][mu] for be in range(n))
+            D2_i = [sum(K_upA_downmu[B][mu] * D2_u[mu] for mu in range(n)) for B in range(m)]
+            return dict(A_u=A_u, A_d=A_d, nabA=nabA, A_i=A_i, A_id=A_id, Dten=Dten, Dext_up=Dext_up, D2_u=D2_u, D2_i=D2_i)
+
+        ym4 = [ym_vec_jet(k) for k in range(4)]
+
+        def V_cov_fn(u, v):
+            return [
+                sp.cancel(
+                    2 * sum(u["A_u"][mu] * v["nabA"][mu][rho] - v["A_u"][mu] * u["nabA"][mu][rho] for mu in range(n))
+                    + sum(ginv_pt[rho, sig] * (u["nabA"][sig][nu] * v["A_d"][nu] - v["nabA"][sig][nu] * u["A_d"][nu]) for sig in range(n) for nu in range(n))
+                )
+                for rho in range(n)
+            ]
+
+        def V_iso_fn(u, v, f_coeff=-2):
+            return [
+                sp.cancel(
+                    2 * sum(v["A_id"][E] * u["Dext_up"][E][B] for E in range(m))
+                    - 2 * sum(u["A_id"][E] * v["Dext_up"][E][B] for E in range(m))
+                    - sum(v["A_id"][A] * u["Dext_up"][B][A] - u["A_id"][A] * v["Dext_up"][B][A] for A in range(m))
+                    + f_coeff * sum(F_up[A1][A2][B] * u["A_i"][A1] * v["A_i"][A2] for A1 in range(m) for A2 in range(m))
+                )
+                for B in range(m)
+            ]
+
+        V12_c, V34_c = V_cov_fn(ym4[0], ym4[1]), V_cov_fn(ym4[2], ym4[3])
+        V12_c_iso = [sp.cancel(sum(K_upA_downmu[B][rho] * V12_c[rho] for rho in range(n))) for B in range(m)]
+        V12_im, V34_im = V_iso_fn(ym4[0], ym4[1], -2), V_iso_fn(ym4[2], ym4[3], -2)
+        V12_ip, V34_ip = V_iso_fn(ym4[0], ym4[1], +2), V_iso_fn(ym4[2], ym4[3], +2)
+        V12_i0, V34_i0 = V_iso_fn(ym4[0], ym4[1], 0), V_iso_fn(ym4[2], ym4[3], 0)
+        eq35_err = sum(1 for B in range(m) if sp.cancel(V12_im[B] - V12_c_iso[B]) != 0)
+        VV_cov = sp.cancel(sum(g_pt[r, s] * V12_c[r] * V34_c[s] for r in range(n) for s in range(n)))
+        VV_im = sp.cancel(sum(gAB_pt[B, D] * V12_im[B] * V34_im[D] for B in range(m) for D in range(m)))
+        VV_ip = sp.cancel(sum(gAB_pt[B, D] * V12_ip[B] * V34_ip[D] for B in range(m) for D in range(m)))
+        VV_i0 = sp.cancel(sum(gAB_pt[B, D] * V12_i0[B] * V34_i0[D] for B in range(m) for D in range(m)))
+        R_1234 = sp.cancel(sum(R_down[a][b][c][d] * ym4[0]["A_u"][a] * ym4[1]["A_u"][b] * ym4[2]["A_u"][c] * ym4[3]["A_u"][d] for a in range(n) for b in range(n) for c in range(n) for d in range(n)))
+        vv_err = 0 if sp.cancel(VV_im - VV_cov) == 0 else 1
+        vv_p16r_err = 0 if (R_1234 != 0 and sp.cancel((VV_ip - VV_cov) - 16 * R_1234) == 0) else 1
+        vv_04r_err = 0 if (R_1234 != 0 and sp.cancel((VV_i0 - VV_cov) - 4 * R_1234) == 0) else 1
+
+        def D_pair_i(u, v):
+            return [
+                [
+                    sp.cancel(
+                        u["D2_i"][A1] * v["A_i"][A2]
+                        + u["A_i"][A1] * v["D2_i"][A2]
+                        + 2 * sum(gAB_inv_pt[E, F] * u["Dten"][E][A1] * v["Dten"][F][A2] for E in range(m) for F in range(m))
+                    )
+                    for A2 in range(m)
+                ]
+                for A1 in range(m)
+            ]
+
+        def D_pair_c(u, v):
+            return [
+                [
+                    sp.cancel(
+                        u["D2_u"][mu] * v["A_u"][nu]
+                        + u["A_u"][mu] * v["D2_u"][nu]
+                        + 2 * sum(ginv_pt[a, b] * u["nabA"][a][mu] * v["nabA"][b][nu] for a in range(n) for b in range(n))
+                        + 2 * sum(ginv_pt[mu, r] * ginv_pt[nu, s] * R_down[r][a][s][b] * u["A_u"][a] * v["A_u"][b] for r in range(n) for s in range(n) for a in range(n) for b in range(n))
+                    )
+                    for nu in range(n)
+                ]
+                for mu in range(n)
+            ]
+
+        D12_i, D34_i = D_pair_i(ym4[0], ym4[1]), D_pair_i(ym4[2], ym4[3])
+        D12_c, D34_c = D_pair_c(ym4[0], ym4[1]), D_pair_c(ym4[2], ym4[3])
+        ct_i = sp.Rational(1, 2) * (
+            sum(D12_i[A1][A2] * (ym4[2]["A_id"][A1] * ym4[3]["A_id"][A2] - ym4[3]["A_id"][A1] * ym4[2]["A_id"][A2]) for A1 in range(m) for A2 in range(m))
+            + sum(D34_i[A3][A4] * (ym4[0]["A_id"][A3] * ym4[1]["A_id"][A4] - ym4[1]["A_id"][A3] * ym4[0]["A_id"][A4]) for A3 in range(m) for A4 in range(m))
+        )
+        ct_c = sp.Rational(1, 2) * (
+            sum(D12_c[mu][nu] * (ym4[2]["A_d"][mu] * ym4[3]["A_d"][nu] - ym4[3]["A_d"][mu] * ym4[2]["A_d"][nu]) for mu in range(n) for nu in range(n))
+            + sum(D34_c[mu][nu] * (ym4[0]["A_d"][mu] * ym4[1]["A_d"][nu] - ym4[1]["A_d"][mu] * ym4[0]["A_d"][nu]) for mu in range(n) for nu in range(n))
+        )
+        eq39_err = 0 if sp.cancel((-VV_im - ct_i) - (-VV_cov - ct_c)) == 0 else 1
+
+        errs = (g_err, br_err, id1_err, id2_err, id3_err, id4_err, id5_err, s1_err, s2_err, t1_err, t2_err, eq35_err, vv_err, vv_p16r_err, vv_04r_err, eq39_err)
         print(
             f"  {name:42s}: g={g_err}, br={br_err}, ID1..5={errs[2:7]}, "
-            f"Spin1={s1_err}, Spin2={s2_err}, YM_T1={t1_err}, YM_T2={t2_err}"
+            f"Spin1={s1_err}, Spin2={s2_err}, YM_T1={t1_err}, YM_T2={t2_err}, "
+            f"Eq3.5(-2F)={eq35_err}, V.V={vv_err}, (+2F=16R)={vv_p16r_err}, (0F=4R)={vv_04r_err}, Eq3.9={eq39_err}"
         )
         assert sum(errs) == 0, f"Suite 1 failed on {name}: {errs}"
 
@@ -1007,9 +1137,138 @@ def suite_4_ads_ym_testcase():
 # SUITE 5: Spin-2 Isometric Rules, Obstruction III, & Einstein-Hilbert Vertices
 # =============================================================================
 def suite_5_spin2_isometric_and_eh():
-    banner("SUITE 5: Spin-2 Isometric Translation Rules, Obstruction III, & Exact EH Potentials (Thm. 5 & Obs. III-IV)")
+    banner("SUITE 5: Spin-2 Isometric Rules, Explicit 3-Graviton Palatini EH Vertex, Obs. III, & EH Potentials")
 
-    def run_spin2_geo(name, g, ginv, coords, K_list, gAB_inv, pt_sub):
+    def palatini_cubic_cov_exact(g_pt, ginv_pt, lam_v, h_dns, nab_h_dns):
+        n = g_pt.shape[0]
+        H_mix = [ginv_pt * h for h in h_dns]
+        H = {1 << i: H_mix[i] for i in range(3)}
+        Hpows = [{0: sp.eye(n)}]
+        for _ in range(1, 4):
+            nxt = {}
+            for m1, v1 in Hpows[-1].items():
+                for m2, v2 in H.items():
+                    if m1 & m2:
+                        continue
+                    mk = m1 | m2
+                    nxt[mk] = nxt.get(mk, sp.zeros(n, n)) + v1 * v2
+            Hpows.append(nxt)
+        ginv_m = {}
+        for k in range(4):
+            sgn = -1 if k % 2 else 1
+            for mk, v in Hpows[k].items():
+                ginv_m[mk] = ginv_m.get(mk, sp.zeros(n, n)) + sgn * (v * ginv_pt)
+        half_ld = {}
+        for k in range(1, 4):
+            coeff = sp.Rational(1, 2 * k) * (1 if k % 2 else -1)
+            for mk, v in Hpows[k].items():
+                half_ld[mk] = half_ld.get(mk, sp.Integer(0)) + coeff * v.trace()
+        sdet = {0: sp.Integer(1)}
+        cur = {0: sp.Integer(1)}
+        fact = 1
+        for k in range(1, 4):
+            fact *= k
+            nxt = {}
+            for m1, v1 in cur.items():
+                for m2, v2 in half_ld.items():
+                    if m1 & m2:
+                        continue
+                    mk = m1 | m2
+                    nxt[mk] = nxt.get(mk, sp.Integer(0)) + v1 * v2
+            cur = nxt
+            for mk, v in cur.items():
+                sdet[mk] = sdet.get(mk, sp.Integer(0)) + sp.Rational(1, fact) * v
+        dH = {1 << i: nab_h_dns[i] for i in range(3)}
+        dG = {}
+        for m1, g1 in ginv_m.items():
+            for m2, dh2 in dH.items():
+                if m1 & m2:
+                    continue
+                mk = m1 | m2
+                if mk not in dG:
+                    dG[mk] = [[[sp.Integer(0) for _ in range(n)] for _ in range(n)] for _ in range(n)]
+                for c in range(n):
+                    for a in range(n):
+                        for b in range(n):
+                            dG[mk][c][a][b] += sp.Rational(1, 2) * sum(g1[c, d] * (dh2[a][b][d] + dh2[b][a][d] - dh2[d][a][b]) for d in range(n))
+        tr_dh = {}
+        for m1, g1 in ginv_m.items():
+            for m2, dh2 in dH.items():
+                if m1 & m2:
+                    continue
+                mk = m1 | m2
+                if mk not in tr_dh:
+                    tr_dh[mk] = [sp.Integer(0) for _ in range(n)]
+                for c in range(n):
+                    tr_dh[mk][c] += sum(g1[e, f] * dh2[c][e][f] for e in range(n) for f in range(n))
+        K_cab = {}
+        for m1, t1 in tr_dh.items():
+            for m2, g2 in ginv_m.items():
+                if m1 & m2:
+                    continue
+                mk = m1 | m2
+                if mk not in K_cab:
+                    K_cab[mk] = [[[sp.Integer(0) for _ in range(n)] for _ in range(n)] for _ in range(n)]
+                for c in range(n):
+                    for a in range(n):
+                        for b in range(n):
+                            K_cab[mk][c][a][b] += sp.Rational(1, 2) * t1[c] * g2[a, b]
+        gd = {}
+        for m1, g1 in ginv_m.items():
+            for m2, dh2 in dH.items():
+                if m1 & m2:
+                    continue
+                mk = m1 | m2
+                if mk not in gd:
+                    gd[mk] = [[[sp.Integer(0) for _ in range(n)] for _ in range(n)] for _ in range(n)]
+                for c in range(n):
+                    for a in range(n):
+                        for f in range(n):
+                            gd[mk][c][a][f] += sum(g1[a, e] * dh2[c][e][f] for e in range(n))
+        for m1, gd1 in gd.items():
+            for m2, g2 in ginv_m.items():
+                if m1 & m2:
+                    continue
+                mk = m1 | m2
+                if mk not in K_cab:
+                    K_cab[mk] = [[[sp.Integer(0) for _ in range(n)] for _ in range(n)] for _ in range(n)]
+                for c in range(n):
+                    for a in range(n):
+                        for b in range(n):
+                            K_cab[mk][c][a][b] -= sum(gd1[c][a][f] * g2[b, f] for f in range(n))
+        Lambda = sp.Rational(n - 2, 2) * lam_v
+        B = {0: lam_v * n - 2 * Lambda}
+        for mk, g1 in ginv_m.items():
+            if mk != 0:
+                B[mk] = B.get(mk, sp.Integer(0)) + lam_v * sum(g1[a, b] * g_pt[a, b] for a in range(n) for b in range(n))
+        for m1, k1 in K_cab.items():
+            for m2, dg2 in dG.items():
+                if m1 & m2:
+                    continue
+                mk = m1 | m2
+                val = -sum(k1[c][a][b] * dg2[c][a][b] for c in range(n) for a in range(n) for b in range(n))
+                val += sum(k1[b][a][b] * dg2[c][a][c] for c in range(n) for a in range(n) for b in range(n))
+                B[mk] = B.get(mk, sp.Integer(0)) + val
+        gg_tmp = {}
+        for m1, dg1 in dG.items():
+            for m2, dg2 in dG.items():
+                if m1 & m2:
+                    continue
+                mk = m1 | m2
+                if mk not in gg_tmp:
+                    gg_tmp[mk] = [[sp.Integer(0) for _ in range(n)] for _ in range(n)]
+                for a in range(n):
+                    for b in range(n):
+                        gg_tmp[mk][a][b] += sum(dg1[c][c][d] * dg2[d][a][b] - dg1[c][b][d] * dg2[d][a][c] for c in range(n) for d in range(n))
+        for m1, g1 in ginv_m.items():
+            for m2, v2 in gg_tmp.items():
+                if m1 & m2:
+                    continue
+                mk = m1 | m2
+                B[mk] = B.get(mk, sp.Integer(0)) + sum(g1[a, b] * v2[a][b] for a in range(n) for b in range(n))
+        return sp.cancel(sum(s1 * B[7 ^ m1] for m1, s1 in sdet.items() if (7 ^ m1) in B))
+
+    def run_spin2_geo(name, g, ginv, coords, K_list, gAB_inv, pt_sub, lam_einstein=None):
         n = len(coords)
         m = len(K_list)
         K_list = [[sp.sympify(e) for e in row] for row in K_list]
@@ -1255,10 +1514,69 @@ def suite_5_spin2_isometric_and_eh():
         rem_no_F = sum(1 for A in range(m) for D in range(m) if sp.cancel(sum(Ph[A][E] * Pm[D][F] * (Q_sym[E][F] - T_hm[E][F]) for E in range(m) for F in range(m))) != 0)
         rem_with_F = sum(1 for A in range(m) for D in range(m) if sp.cancel(sum(Ph[A][E] * Pm[D][F] * (Q_sym[E][F] - T_hm[E][F] - F_term[E][F]) for E in range(m) for F in range(m))) != 0)
 
+        v3_str = "n/a (non-Einstein)"
+        if lam_einstein is not None:
+            # Construct 3 exact TT (trace-free & divergence-free) graviton jets and verify the explicit 5-term
+            # 3-graviton isometric vertex operator (Thm. 5, Eq. 5.4) directly against exact Palatini cubic EH!
+            def make_tt_jet(seed):
+                M0 = sp.Matrix(n, n, lambda i, j: sp.Integer(seed + (i + 1) * (j + 2) + (j + 1) * (i + 2)))
+                tr0 = sum(g_pt[i, j] * M0[i, j] for i in range(n) for j in range(n))
+                h0 = M0 - (tr0 / n) * ginv_pt
+                vars_list, vmap = [], {}
+                for a in range(n):
+                    for i in range(n):
+                        for j in range(i, n):
+                            sym = sp.Symbol(f"tt_{seed}_{a}_{i}_{j}")
+                            vars_list.append(sym)
+                            vmap[(a, i, j)] = sym
+                def gv(a, i, j): return vmap[(a, min(i, j), max(i, j))]
+                eqs = [sum(g_pt[i, j] * gv(a, i, j) for i in range(n) for j in range(n)) for a in range(n)]
+                eqs += [sum(gv(i, i, j) for i in range(n)) for j in range(n)]
+                sol_t = list(sp.linsolve(eqs, vars_list))[0]
+                free_s = sorted(list(sol_t.free_symbols), key=lambda sym: sym.name)
+                sub_f = {sym: sp.Integer(((seed * 7 + idx * 3 + 1) % 11) - 5) for idx, sym in enumerate(free_s)}
+                vmap_val = dict(zip(vars_list, [sp.cancel(e.subs(sub_f)) for e in sol_t]))
+                nab_up = [[[vmap_val[gv(a, i, j)] for j in range(n)] for i in range(n)] for a in range(n)]
+                dh_r = [[[sp.cancel(nab_up[a][i][j] - sum(Gamma_pt[i][a][c] * h0[c, j] + Gamma_pt[j][a][c] * h0[i, c] for c in range(n))) for j in range(n)] for i in range(n)] for a in range(n)]
+                h_dn = sp.Matrix(n, n, lambda a, b: sp.cancel(sum(g_pt[a, i] * g_pt[b, j] * h0[i, j] for i in range(n) for j in range(n))))
+                nab_dn = [[[sp.cancel(sum(g_pt[a, i] * g_pt[b, j] * nab_up[c][i][j] for i in range(n) for j in range(n))) for b in range(n)] for a in range(n)] for c in range(n)]
+                h_iso = [[sp.cancel(sum(K_upA_downmu[B][i] * K_upA_downmu[C][j] * h0[i, j] for i in range(n) for j in range(n))) for C in range(m)] for B in range(m)]
+                h_iso_dn = [[sp.cancel(sum(gAB_pt[B, P] * gAB_pt[C, Q] * h_iso[P][Q] for P in range(m) for Q in range(m))) for C in range(m)] for B in range(m)]
+                L_h = [[[sp.cancel(sum(K_pt[A][a] * dh_r[a][i][j] - dK_raw[A][a][i] * h0[a, j] - dK_raw[A][a][j] * h0[i, a] for a in range(n))) for j in range(n)] for i in range(n)] for A in range(m)]
+                Dh_iso = [[[-sp.cancel(sum(K_upA_downmu[B][i] * K_upA_downmu[C][j] * L_h[A][i][j] for i in range(n) for j in range(n))) for C in range(m)] for B in range(m)] for A in range(m)]
+                Dh_iso_dn = [[[sp.cancel(sum(gAB_pt[B, P] * gAB_pt[C, Q] * Dh_iso[A][P][Q] for P in range(m) for Q in range(m))) for C in range(m)] for B in range(m)] for A in range(m)]
+                return dict(h_dn=h_dn, nab_dn=nab_dn, h_iso=h_iso, h_iso_dn=h_iso_dn, Dh_iso=Dh_iso, Dh_iso_dn=Dh_iso_dn)
+
+            tt3 = [make_tt_jet(1), make_tt_jet(2), make_tt_jet(3)]
+            L3_pal = palatini_cubic_cov_exact(g_pt, ginv_pt, lam_einstein, [h["h_dn"] for h in tt3], [h["nab_dn"] for h in tt3])
+            Sa3 = [[[[sp.cancel(sum(F_up[A][P][B] * tt3[lg]["h_iso"][P][E] for P in range(m))) for E in range(m)] for B in range(m)] for A in range(m)] for lg in range(3)]
+            Sb3 = [[[[sp.cancel(sum(F_up[A][P][E] * tt3[lg]["h_iso"][B][P] for P in range(m))) for E in range(m)] for B in range(m)] for A in range(m)] for lg in range(3)]
+            L3_iso = sp.Integer(0)
+            for i_l, j_l, k_l in itertools.permutations(range(3)):
+                hi, hj, hk = tt3[i_l], tt3[j_l], tt3[k_l]
+                t0 = sum(hk["h_iso"][A][D] * hi["Dh_iso"][A][B][C] * hj["Dh_iso_dn"][D][B][C] for A in range(m) for D in range(m) for B in range(m) for C in range(m))
+                def cpair(X1, X2):
+                    Q1 = [[[sum(hk["h_iso_dn"][B][C] * X1[A][B][E] for B in range(m)) for E in range(m)] for C in range(m)] for A in range(m)]
+                    Q2 = [[[sum(gAB_pt[E, F] * X2[D][C][F] for F in range(m)) for E in range(m)] for C in range(m)] for D in range(m)]
+                    return sum(gAB_inv_pt[A, D] * Q1[A][C][E] * Q2[D][C][E] for A in range(m) for D in range(m) for C in range(m) for E in range(m))
+                t1 = cpair(hi["Dh_iso"], hj["Dh_iso"]) - (cpair(Sa3[i_l], Sa3[j_l]) + cpair(Sa3[i_l], Sb3[j_l]) + cpair(Sb3[i_l], Sa3[j_l]) + sp.Rational(1, 2) * cpair(Sb3[i_l], Sb3[j_l]))
+                t2 = sum(hk["h_iso_dn"][B][C] * hi["Dh_iso"][F][B][E] * hj["Dh_iso"][E][C][F] for B in range(m) for C in range(m) for E in range(m) for F in range(m))
+                hk_mix = [[sum(hk["h_iso"][A][C] * gAB_pt[C, D] for C in range(m)) for D in range(m)] for A in range(m)]
+                hj_mix = [[[sum(gAB_pt[E, F] * hj["Dh_iso"][B][D][F] for F in range(m)) for E in range(m)] for D in range(m)] for B in range(m)]
+                t3 = sum(hk_mix[A][D] * hi["Dh_iso"][A][B][E] * hj_mix[B][D][E] for A in range(m) for B in range(m) for D in range(m) for E in range(m))
+                hi_m = [[sum(gAB_pt[A, I] * hi["h_iso"][I][B] for I in range(m)) for B in range(m)] for A in range(m)]
+                hj_m = [[sum(gAB_pt[B, J] * hj["h_iso"][J][C] for J in range(m)) for C in range(m)] for B in range(m)]
+                hk_m = [[sum(gAB_pt[C, K] * hk["h_iso"][K][A] for K in range(m)) for A in range(m)] for C in range(m)]
+                t4 = lam_einstein * sum(hi_m[A][B] * hj_m[B][C] * hk_m[C][A] for A in range(m) for B in range(m) for C in range(m))
+                L3_iso += sp.Rational(1, 4) * t0 + sp.Rational(1, 2) * t1 - sp.Rational(1, 2) * t2 - t3 - sp.Rational(2, 3) * t4
+            v3_err = sp.cancel(L3_iso - L3_pal)
+            assert v3_err == 0 and L3_pal != 0
+            v3_str = f"0 (exact vs Palatini EH!)"
+
         print(
             f"  {name:18s}: C1={C1_err}, C2(w/ 1/2)={C2_err}, C3={C3_err}, "
             f"Diffeo(m x m)={diffeo_mm_err}, Diffeo_leak(h x m)!=0 ({diffeo_leak != 0}), "
-            f"Q_sym_hm_leak={rem_no_F}->{rem_with_F}"
+            f"Q_sym_hm_leak={rem_no_F}->{rem_with_F}, V3_GR_err={v3_str}"
         )
         assert C1_err == 0 and C2_err == 0 and C3_err == 0 and diffeo_mm_err == 0
         assert diffeo_leak != 0 and rem_no_F > 0 and rem_with_F == 0
@@ -1268,7 +1586,7 @@ def suite_5_spin2_isometric_and_eh():
     ginv_ads3 = sp.diag(z**2 / L**2, z**2 / L**2, z**2 / L**2)
     K_ads3 = [[z, x, y], [0, -y, x], [0, 1, 0], [2 * x * z, x**2 - y**2 - z**2, 2 * x * y], [0, 0, 1], [2 * y * z, 2 * x * y, y**2 - x**2 - z**2]]
     gAB_ads3 = sp.Matrix([[1, 0, 0, 0, 0, 0], [0, -1, 0, 0, 0, 0], [0, 0, 0, -sp.Rational(1, 2), 0, 0], [0, 0, -sp.Rational(1, 2), 0, 0, 0], [0, 0, 0, 0, 0, -sp.Rational(1, 2)], [0, 0, 0, 0, -sp.Rational(1, 2), 0]]) / L**2
-    run_spin2_geo("AdS_3", g_ads3, ginv_ads3, [z, x, y], K_ads3, gAB_ads3, {z: sp.Rational(3, 2), x: sp.Rational(2, 5), y: sp.Rational(-1, 3), L: sp.Rational(5, 3)})
+    run_spin2_geo("AdS_3", g_ads3, ginv_ads3, [z, x, y], K_ads3, gAB_ads3, {z: sp.Rational(3, 2), x: sp.Rational(2, 5), y: sp.Rational(-1, 3), L: sp.Rational(5, 3)}, lam_einstein=-2 / (sp.Rational(5, 3) ** 2))
 
     u1, v1, u2, v2, R1, R2 = sp.symbols("u1 v1 u2 v2 R1 R2", positive=True)
     f1 = 4 * R1**2 / (1 + u1**2 + v1**2) ** 2
@@ -1278,6 +1596,26 @@ def suite_5_spin2_isometric_and_eh():
     K_s2s2 = [[-v1, u1, 0, 0], [u1 * v1, (1 - u1**2 + v1**2) / 2, 0, 0], [(1 + u1**2 - v1**2) / 2, u1 * v1, 0, 0], [0, 0, -v2, u2], [0, 0, u2 * v2, (1 - u2**2 + v2**2) / 2], [0, 0, (1 + u2**2 - v2**2) / 2, u2 * v2]]
     gAB_s2s2 = sp.diag(1 / R1**2, 1 / R1**2, 1 / R1**2, 1 / R2**2, 1 / R2**2, 1 / R2**2)
     run_spin2_geo("S^2(2) x S^2(3)", g_s2s2, ginv_s2s2, [u1, v1, u2, v2], K_s2s2, gAB_s2s2, {u1: sp.Rational(1, 2), v1: sp.Rational(1, 3), u2: sp.Rational(-2, 5), v2: sp.Rational(3, 7), R1: sp.Rational(2, 1), R2: sp.Rational(3, 1)})
+
+    x1, y1, x2, y2 = sp.symbols("x1 y1 x2 y2", real=True)
+    s = 1 + x1**2 + y1**2 + x2**2 + y2**2
+    al = [x1, y1, x2, y2]; be = [-y1, x1, -y2, x2]
+    g_cp2 = sp.Matrix(4, 4, lambda i, j: L**2 * ((sp.Integer(1) if i == j else sp.Integer(0)) / s - (al[i] * al[j] + be[i] * be[j]) / s**2))
+    ginv_cp2 = sp.Matrix(4, 4, lambda i, j: (s / L**2) * ((sp.Integer(1) if i == j else sp.Integer(0)) + al[i] * al[j] + be[i] * be[j]))
+    z1, z2, I_u = x1 + sp.I * y1, x2 + sp.I * y2, sp.I
+    w_cp2 = sp.Matrix([1, z1, z2])
+    gm_list = [
+        sp.Matrix([[0, 1, 0], [1, 0, 0], [0, 0, 0]]), sp.Matrix([[0, -I_u, 0], [I_u, 0, 0], [0, 0, 0]]),
+        sp.Matrix([[1, 0, 0], [0, -1, 0], [0, 0, 0]]), sp.Matrix([[0, 0, 1], [0, 0, 0], [1, 0, 0]]),
+        sp.Matrix([[0, 0, -I_u], [0, 0, 0], [I_u, 0, 0]]), sp.Matrix([[0, 0, 0], [0, 0, 1], [0, 1, 0]]),
+        sp.Matrix([[0, 0, 0], [0, 0, -I_u], [0, I_u, 0]]), sp.Matrix([[1, 0, 0], [0, 1, 0], [0, 0, -2]]) / sp.sqrt(3),
+    ]
+    K_cp2 = []
+    for lm in gm_list:
+        dw = I_u * lm * w_cp2
+        dz1 = sp.expand(dw[1] - z1 * dw[0]); dz2 = sp.expand(dw[2] - z2 * dw[0])
+        K_cp2.append([sp.re(dz1), sp.im(dz1), sp.re(dz2), sp.im(dz2)])
+    run_spin2_geo("CP^2 (W != 0)", g_cp2, ginv_cp2, [x1, y1, x2, y2], K_cp2, sp.eye(8) / L**2, {x1: sp.Rational(1, 2), y1: sp.Rational(-1, 3), x2: sp.Rational(2, 5), y2: sp.Rational(1, 7), L: sp.Rational(3, 2)}, lam_einstein=6 / (sp.Rational(3, 2) ** 2))
 
     # Exact Palatini Einstein-Hilbert 0-deriv curvature potentials + trace coupling (D=4, D=5)
     def eval_multilinear_LEH(D, lam, hs, dhs):
@@ -1397,7 +1735,7 @@ def suite_5_spin2_isometric_and_eh():
         tr_cpl = eval_multilinear_LEH(D, lam, [hs[0], hs[1], np.eye(D)], [dh1, dh2, z0])
         print(f"  Palatini EH (D={D}, lam={lam}): L2_pot={c2:.6f} (1), L3_pot={c3:.6f} (-4), L4_pot=({c4[0]:.6f}, {c4[1]:.6f}) (-1.5, 6), err={fit_err:.2e}, TT-trace={tr_cpl:.4f}")
         assert abs(c2 - 1.0) < 1e-12 and abs(c3 + 4.0) < 1e-12 and abs(c4[0] + 1.5) < 1e-12 and abs(c4[1] - 6.0) < 1e-12 and abs(tr_cpl) > 1e-3
-    print("  [PASS] Suite 5: Spin-2 isometric rules, Obstruction III, and exact EH curvature potentials verified.")
+    print("  [PASS] Suite 5: Spin-2 isometric rules, explicit 3-graviton Palatini EH vertex, Obstruction III, and exact EH potentials verified.")
 
 
 # =============================================================================

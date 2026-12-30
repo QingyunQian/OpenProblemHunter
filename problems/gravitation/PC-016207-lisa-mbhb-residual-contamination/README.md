@@ -1,27 +1,42 @@
-# PC-16207 · Marginalized waveform-bias bounds for correlated co-fitted sources
+# Impact of Loud MBHB Waveform Residuals on Other LISA Sources and Contamination-Based Accuracy Requirements (PC-016207)
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-016207/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14051#issuecomment-8208953127) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/8db3a675a13493afbdde1e1923f79e4de01ccb52/problems/gravitation/PC-016207-lisa-mbhb-residual-contamination)
+**Problem:** [PC-016207](https://openrsi.foundation/openrsi-physics/#commons/p/PC-016207) (gravitation) · **Claim:** Partial result — exact analytical global-fit contamination theory (Theorems 1–6) coupled with a deterministic 6-suite 3-channel LISA TDI-1.5 $(a, e, t)$ **analytic toy-model illustration** (using synthetic `'imr_mr'` and `'hm_omit'` waveform deformations scaled to resemble representative median residual-SNR scales from arXiv:2612.13688; no actual `IMRPhenomXHM` or `SEOBNRv5HM` waveform models are called).
 
-**Partial result.** Projection against every other fitted tangent gives a sharp block bias bound and a sharp scalar bound. A zero direct overlap can still produce a bias of −4/3 in the original block units. All earlier accuracy estimates and vulnerability rankings are toy-model estimates.
+## Main Results
 
-Linearized, whitened fits with identifiable source parameters. I withdraw all requirements and rankings for actual waveform families, and the inferred sky-mode reversal penalty.
+1. **Exact Global-Fit Projection, Multi-Source Marginalization & Resolution of the Toubiana–Gair Paradox (Theorem 1, Suite 1):**
+   - In a simultaneous LISA global fit, the raw MBHB modeling error $\delta h_M$ splits orthogonally with exact Pythagorean conservation $\|\delta h_M\|^2 = \|\Delta\Theta_M^{\mathrm{isol}}\|_{\Gamma_{MM}}^2 + \rho_{\mathrm{res}}^2$. Only the post-fit orthogonal residual $\delta h_\perp = P_{\perp,M}\delta h_M$ (norm $\rho_{\mathrm{res}} = \sqrt{\alpha_\perp}\,\|\delta h_M\|$) propagates into co-fitted sources via the exact Schur-complement bias identity $\Delta\Theta_W^{\mathrm{sys}} = \widetilde{\Gamma}_{WW}^{-1}(\mathbf{J}_W|\delta h_\perp)_{aet}$ (verified to $5.75\times 10^{-13}$; parallel-component leakage $2.43\times 10^{-14}$).
+   - **Multi-source correlated weak catalog (Theorem 1, Part 3, Suite 1B):** For a target source $c$ inside a correlated weak catalog $\Theta_W = (\theta_c, \Theta_{\bar{c}})$, the $c$-block uses the full Schur-complement inverse $\widetilde{\Gamma}_{WW}^{-1}$—equivalently the double-Schur marginalized precision $\widehat{\Gamma}_{cc} = [(\widetilde{\Gamma}_{WW}^{-1})_{cc}]^{-1}$—giving $\Delta\theta_c^{\mathrm{sys}} = \widehat{\Gamma}_{cc}^{-1}(\widehat{\mathbf{J}}_c|\delta h_\perp)_{aet}$ and exact marginalized Mahalanobis bias $\widehat{B}_c = \widehat{\kappa}_c\,\rho_{\mathrm{res}}$ (with $|\Delta\theta_c^k|/\sigma_{\mathrm{stat}}^{\mathrm{marg}}(\theta_c^k) \le \widehat{\kappa}_c\,\rho_{\mathrm{res}}$). The single-block formula $B_c = \kappa_c\,\rho_{\mathrm{res}}$ holds **if and only if** there is a single weak source ($W = \{c\}$) or cross-source Schur-complement blocks vanish ($\widetilde{\Gamma}_{c\bar{c}} = 0$); Suite 1B explicitly verifies both the 2-source overlap-$0.8$ counterexample ($\kappa_1 = 0$ yet $|\Delta\theta_1|\sqrt{\widetilde{\Gamma}_{11}} = 4/3$, while $\widehat{\kappa}_1 = \widehat{B}_1 = 0.8$) and a correlated 3-source LISA fit ($M + W_1 + W_2$) to $< 6\times 10^{-13}$.
+   - **Toubiana–Gair inversion:** Orthogonal waveform errors ($\alpha_\perp \to 1$, such as omitted higher multipoles where our toy model gives $\alpha_\perp = 0.976\text{--}0.979$ for $q=4\text{--}8$) evade single-source MBHB parameter bias precisely by dumping 100% of their norm into global-fit contamination (verified: $3.86\times 10^{-12}\sigma$ MBHB self-bias producing a $12.51\sigma$ bias on a co-fitted weak MBHB).
 
-The review identified a missing cross-source term. Here I give the full projection, equality cases and a test with several correlated parameter blocks. No IMRPhenomXHM or SEOBNRv5HM waveform is used.
+2. **Analytic Toy-Model Source-Class Vulnerability Hierarchy (Theorems 2–4, Suites 2–5):**
+   *(All numerical thresholds below are analytic toy-model estimates using synthetic waveform deformations calibrated to representative residual-SNR scales from arXiv:2612.13688; they are not evaluations of actual `IMRPhenomXHM` or `SEOBNRv5HM` differences.)*
+   - **Rank 1 — Coincident faint MBHBs ($|\Delta t_c| \le 300\,\mathrm{s}$):** $\kappa \approx 0.25\text{--}0.35$, toy-model admissible $\rho_{\mathrm{res,adm}} \approx \mathbf{2.9\text{--}4.0}$ (1$\sigma$). Full 11D 3-block Gibbs MCMC ($\hat{R}_{\max} \le 1.021$) confirms LSA at $\rho_{\mathrm{res}} = 31.3$ and reveals $+44\text{--}45\%$ nonlinear amplification at $\rho_{\mathrm{res}} = 93.6$ plus template capture of a $\rho_2 = 17.5$ binary at $\rho_{\mathrm{res}} = 189.8$.
+   - **Rank 2 — Trans-dimensional RJMCMC "ghost" MBHBs:** Missing/inaccurate $(\ell, m)$ higher harmonics mimic a lower-mass $(2,2)$ binary with $\mathcal{M}_{c,\mathrm{ghost}} = (2/m)^{8/5}\mathcal{M}_c$, yielding toy-model $\kappa_{\mathrm{ghost}}(3,3\to 2,2) = 0.880$ ($\rho_{\mathrm{res,crit}} = \mathbf{10.2}$) and $\kappa_{\mathrm{ghost}}(4,4\to 2,2) = 0.717$ ($\rho_{\mathrm{res,crit}} = \mathbf{12.6}$). Genuine RJMCMC ($N_M = 1 \leftrightarrow 2$) confirms synthetic broadband IMR-MR ghost creation at $\rho_{\mathrm{res,crit}} = \mathbf{16.3}$ ($P(N_M=2|d): 0.000 \to 1.000$).
+   - **Rank 3 — Hierarchical isotropic & peaked SGWBs in 3-channel $(A,E,T)$ fits:** Because the low-frequency $T$-channel suppresses GW SNR$^2$ by $5.0\times 10^{-7}$ at $1\,\mathrm{mHz}$ and excess residual power is strictly positive-definite, SGWB bias stacks **linearly in $N_M$ and quadratically in $\rho_{\mathrm{res}}$** ($R(50)/R(1) = 50.0000$). In our toy model, $N_M = 20$ loud $10^6\,M_\odot$ MBHBs at synthetic $\rho_{\mathrm{res}} = 45$ produce a $+7.46\sigma$ analytic ($+7.37\sigma$ MCMC; $99.5\%$ empirical $> 5\sigma$ false-positive rate in 200 non-central $\chi^2$ realizations) false SGWB signal in a null $\Omega_{\mathrm{GW}} = 0$ universe, setting toy-model $\rho_{\mathrm{res,adm}} = \mathbf{16.8}$ ($N_M = 20$) and $\mathbf{10.6}$ ($N_M = 50$). A spectral sign crossover at $f_{\mathrm{cross}} \approx 1.8\,\mathrm{mHz}$ routes $10^7\,M_\odot$ residuals into acceleration noise $\eta_{\mathrm{acc}}$ and $2\,\mathrm{mHz}$ spectral bumps ($\xi = +0.156$, $\rho_{\mathrm{res,adm}} = \mathbf{19.0}$).
+   - **Ranks 4–8 (Less Vulnerable Classes, toy-model estimates):** Near-plunge EMRIs ($t_{\mathrm{plunge}} \sim 10\,\mathrm{d}$: $\rho_{\mathrm{res,adm}} \approx \mathbf{60}$), Galactic-binary catalog extreme-value tail ($N_{\mathrm{GB}} = 2000$: $\rho_{\mathrm{res,adm}} \approx \mathbf{140}$), long-lived EMRIs ($\mathbf{260}$), typical single GBs ($\mathbf{890}$), and SOBHBs ($\mathbf{1190}$ for $M_z \le 10^6 M_\odot$; completely decoupled for $M_z = 10^7 M_\odot$).
 
-[Derivation](proof.md) · [Record](log.md)
+3. **Analytical Contamination-Based Accuracy Framework & Toy-Model Illustrations (Theorems 5–6, Suites 5–6):**
+   - Exact model-independent accuracy relations: $\rho_{\mathrm{res,adm}}^{(c)} = \epsilon_b/\widehat{\kappa}_c$, $\rho_{\mathrm{res,adm}}^{(\mathrm{ghost})} = \rho_{\mathrm{det}}^{\mathrm{MBHB}}/\kappa_{\mathrm{ghost}}$, $\rho_{\mathrm{res,adm}}^{(\mathrm{SGWB})} = \sqrt{2\epsilon_{\mathrm{SG}}\sqrt{2N_{\mathrm{eff}}}/(N_M|\bar{\xi}_{\mathrm{SGWB}}|)}$, and $\mathcal{M}_{\mathrm{adm}} = \rho_{\mathrm{res,adm}}^2 / (2\alpha_\perp \rho_{\mathrm{MBHB}}^2)$.
+   - Evaluated on our analytic toy model, ghost and $N_M = 20$ SGWB bounds correspond to $\rho_{\mathrm{res,adm}} \approx \mathbf{10\text{--}19}$ ($\mathbf{3\text{--}4}$ for coincident mergers) and illustrative mismatches $\mathcal{M}_{\mathrm{adm}} \sim 1.9\times 10^{-5}\text{--}2.1\times 10^{-4}$ at $(M_z = 10^6 M_\odot, \rho = 2458\text{--}5000)$ and $3.1\times 10^{-6}\text{--}5.7\times 10^{-5}$ at $(M_z = 10^7 M_\odot, \rho = 5214\text{--}10^4)$. Definitive pass/fail assessments of real waveform families require replacing our synthetic deformations with actual `IMRPhenomXHM`/`SEOBNRv5HM`/NR-surrogate differences.
+   - Operational merger-gating trade-off: exact power retention $f_{\mathrm{kept}}(T_{\mathrm{gate}}) = \int_{t(f) < t_c - T_{\mathrm{gate}}} w_r(f)\,df$ at duty loss $D_{\mathrm{loss}} = 2 N_M T_{\mathrm{gate}}/T_{\mathrm{obs}}$. In our toy model, $\pm 6\,\mathrm{hr}$ gating around $N_M = 20$ loud $10^6 M_\odot$ mergers costs $0.68\%$ duty cycle and cuts SGWB bias by $143\times$, but cannot suppress long $10^5 M_\odot$ inspiral residuals or protect coincident weak sources.
 
-## Reproduction
+## Reproduce
 
-Python 3 with NumPy. Run python3 -B audit.py and compare [audit.txt](audit.txt). The historical solver outputs and pass messages belong to the earlier version. Where they differ, this revision supersedes their interpretations.
+Run the deterministic, self-contained 6-suite verification script (`numpy` + `scipy` only):
 
-## Sources
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 verify_all.py
+```
 
-- https://arxiv.org/abs/2311.01300
-- https://arxiv.org/abs/2612.13688
-- https://arxiv.org/abs/2006.04272
-- https://arxiv.org/abs/2104.01897
-- https://arxiv.org/abs/2401.06845
-- https://arxiv.org/abs/2301.03673
-- https://arxiv.org/abs/1803.01944
+## Contents
+
+- [proof.md](proof.md) — Complete analytical derivation (Theorems 1–6), toy-model numerical tables, scope caveats, and verified references
+- [verify_all.py](verify_all.py) — Deterministic 6-suite LISA 3-channel TDI-1.5 $(a, e, t)$ global-fit verification script
+- [verification_output.txt](verification_output.txt) — Exact captured output of `verify_all.py` (`ALL 6 VERIFICATION SUITES PASSED SUCCESSFULLY`)
+- [log.md](log.md) — Chronological research, calibration, revision, and numerical diagnostics log
+- [trace/session_trajectory_redacted.jsonl](trace/session_trajectory_redacted.jsonl) — Original redacted session trajectory
+- [trace/revision_1_trajectory_redacted.jsonl](trace/revision_1_trajectory_redacted.jsonl) — Revision-1 redacted session trajectory
+- [SHA256SUMS](SHA256SUMS) — SHA-256 integrity manifest for all tracked files

@@ -4,23 +4,27 @@ PC-016207: Impact of Loud MBHB Waveform Residuals on Other LISA Sources
 and the Implied Contamination-Based Accuracy Requirements.
 
 Independent, self-contained, deterministic 6-suite verification script
-(requires numpy + scipy only) covering:
-  Suite 0: Exact 3-arm LISA TDI-1.5 (a, e, t) calibration & Marsat (2026) MBHB benchmarks
-  Suite 1: Exact Schur-complement projection, Pythagorean error conservation, &
-           Toubiana-Gair paradox inversion (Theorem 1)
-  Suite 2: Spectral-temporal overlap scaling laws (Theorem 2) across GBs (N=2000 catalog),
-           multi-harmonic EMRIs (12 voices), SOBHBs, and secondary MBHBs
+(requires numpy + scipy only). Numerical estimates use a self-contained analytic
+aligned-spin IMR toy waveform with synthetic 'imr_mr' and 'hm_omit' deformations
+(calibrated to representative residual-SNR scales from arXiv:2612.13688); no
+external waveform packages (IMRPhenomXHM / SEOBNRv5HM) are called. Suites:
+  Suite 0: Exact 3-arm LISA TDI-1.5 (a, e, t) calibration & analytic toy-model benchmarks
+  Suite 1: Exact Schur-complement projection, Pythagorean error conservation,
+           Toubiana-Gair paradox inversion, and multi-source correlated weak-catalog
+           verification + 2-source overlap-0.8 counterexample (Theorem 1)
+  Suite 2: Spectral-temporal overlap scaling laws (Theorem 2) across toy-model GBs
+           (N=2000 catalog), multi-harmonic EMRIs (12 voices), SOBHBs, and secondary MBHBs
   Suite 3: Full 11D joint Blocked-Gibbs MCMC global fit (beyond LSA), demonstrating
-           nonlinear likelihood curvature, template capture, and sky-mode reversal jumps
+           nonlinear likelihood curvature and template capture
   Suite 4: Trans-dimensional RJMCMC global fit (birth/death N_M = 1 <-> 2), verifying
            ghost-MBHB false-alarm thresholds, (2/m)^(8/5) higher-mode mimicry, and
-           mass-ratio dependence of orthogonal residual fraction alpha_perp
+           mass-ratio dependence of toy-model orthogonal residual fraction alpha_perp
   Suite 5: 3-channel (A,E,T) vs 2-channel (A,E) hierarchical multi-MBHB SGWB & noise-PSD
            contamination (analytic + MCMC + 200-trial non-central chi^2 ensemble),
            Galactic-foreground / acceleration-noise crossover, indirect SNR loss, and
            time-domain merger-gating mitigation trade-offs
-  Suite 6: Master vulnerability ranking & contamination-based accuracy requirement
-           tables (rho_res,adm and M_adm vs single-source indistinguishability)
+  Suite 6: Toy-model vulnerability ranking & contamination-based accuracy requirement
+           illustrations (rho_res,adm and M_adm vs single-source indistinguishability)
 """
 
 from __future__ import annotations
@@ -1120,9 +1124,12 @@ def main():
         return tdi_aet_total_psd(fq, np.interp(fq, f, RA), np.interp(fq, f, RE), np.interp(fq, f, RT), T_yr=4.0)
 
     # -------------------------------------------------------------------------
-    # SUITE 0: LISA 3-Channel TDI-1.5 Calibration & Marsat (2026) Benchmarks
+    # SUITE 0: LISA 3-Channel TDI-1.5 Calibration & Analytic Toy-Model Benchmarks
     # -------------------------------------------------------------------------
-    print("\n[SUITE 0] LISA 3-Channel TDI-1.5 Calibration & Marsat (2026) MBHB Benchmarks")
+    print("\n[SUITE 0] LISA 3-Channel TDI-1.5 Calibration & Analytic Toy-Model Benchmarks")
+    print("  (Note: analytic waveform with synthetic 'imr_mr' deformations scaled to")
+    print("   resemble representative arXiv:2612.13688 median residual SNRs; no")
+    print("   external IMRPhenomXHM/SEOBNRv5HM models are called.)")
     print("-" * 88)
     idx_1m = int(np.argmin(np.abs(f - 1.0e-3)))
     idx_10m = int(np.argmin(np.abs(f - 1.0e-2)))
@@ -1164,7 +1171,7 @@ def main():
                               alpha_perp=alpha_perp, df_res_eff=df_res_eff, w_r=w_r)
         print(f"  {Mz:10.0e} {rho:10.1f} {mm:12.3e} {rho_raw:10.2f} {rho_res:10.2f} {alpha_perp:11.4f} {df_res_eff*1e3:12.3f}")
     assert benchmarks[1e5]["rho"] > 200 and benchmarks[1e6]["rho"] > 1500 and benchmarks[1e7]["rho"] > 3000
-    print(f"  [PASS] Suite 0 calibrated to SciRDv1 + Marsat (2026) SNR & residual regimes. ({time.time()-t_start:.1f}s)")
+    print(f"  [PASS] Suite 0 calibrated toy-model TDI-1.5 benchmarks to representative residual-SNR regimes. ({time.time()-t_start:.1f}s)")
 
     # -------------------------------------------------------------------------
     # SUITE 1: Theorem 1 — Schur-Complement Projection, Pythagorean Conservation,
@@ -1226,7 +1233,71 @@ def main():
     print(f"  Toubiana-Gair inversion (alpha_perp=1): MBHB self-bias = {self_bias_orth:.3e} sigma,")
     print(f"    yet co-fitted weak MBHB Mahalanobis bias B_W = {B_W_orth:.3f} sigma (kappa_W = {kappa_W:.4f})!")
     assert rel_err_schur < 1e-11 and par_leak < 1e-11 and pyth_err < 1e-12 and self_bias_orth < 1e-10
-    print(f"  [PASS] Suite 1 verified all Theorem 1 exact algebraic identities to < 1e-11. ({time.time()-t_start:.1f}s)")
+
+    # (1B) Multi-source correlated weak catalog (Eq. 2.4a-2.4b) & 2-source overlap-0.8 counterexample
+    print("\n  (1B) Multi-Source Correlated Weak Catalog (Theorem 1, Part 3 — Eq. 2.4a-2.4b):")
+    # (i) Exact 2-source unit-norm overlap-0.8 counterexample:
+    rho_12 = 0.8
+    e1 = np.array([1.0, 0.0])
+    e2 = np.array([rho_12, math.sqrt(1.0 - rho_12**2)])
+    r_hat_ce = np.array([0.0, 1.0])  # orthogonal to e1 (kappa_1 = 0), unit norm (rho_res = 1)
+    G_ce = np.array([[float(e1 @ e1), float(e1 @ e2)], [float(e2 @ e1), float(e2 @ e2)]])
+    b_ce = np.array([float(e1 @ r_hat_ce), float(e2 @ r_hat_ce)])
+    dth_ce = linalg.solve(G_ce, b_ce)
+    kappa_1_naive = abs(float(e1 @ r_hat_ce)) / linalg.norm(e1)
+    bias_1_unmarg = abs(dth_ce[0]) * math.sqrt(G_ce[0, 0])
+    # Exact double-Schur marginalized projection for source 1:
+    e1_hat = e1 - (float(e1 @ e2) / float(e2 @ e2)) * e2
+    G11_hat = float(e1_hat @ e1_hat)
+    dth1_hat = float(e1_hat @ r_hat_ce) / G11_hat
+    kappa_1_hat = abs(float(e1_hat @ r_hat_ce)) / math.sqrt(G11_hat)
+    B1_hat = abs(dth1_hat) * math.sqrt(G11_hat)
+    print(f"    2-source overlap-0.8 counterexample (rho_res=1, r_perp _|_ J_1):")
+    print(f"      Naive single-block kappa_1 = {kappa_1_naive:.6f}, yet exact |dth_1|*sqrt(G_11) = {bias_1_unmarg:.6f} (exact 4/3 = {4.0/3.0:.6f})")
+    print(f"      Exact marginalized Eq.(2.4a-b): dth_1 = {dth1_hat:+.6f} (joint = {dth_ce[0]:+.6f}), kappa_hat_1 = {kappa_1_hat:.6f}, B_hat_1 = {B1_hat:.6f}")
+    assert abs(kappa_1_naive) < 1e-15 and abs(bias_1_unmarg - 4.0 / 3.0) < 1e-14
+    assert abs(dth1_hat - dth_ce[0]) < 1e-14 and abs(kappa_1_hat - 0.8) < 1e-14 and abs(B1_hat - kappa_1_hat) < 1e-14
+
+    # (ii) Realistic 3-source LISA global fit: loud MBHB M + 2 correlated weak MBHBs (W1, W2)
+    p_W2 = dict(p_W, Mz=6.05e5, tc=p_W["tc"] + 12.0, phi_c=1.25, DL_Gpc=190.0)
+    J_W2 = numerical_jacobian_mbhb(f, p_W2, keys_W, error_cfg=None)
+    J_Wall = J_W + J_W2
+    G_MW_all = build_fisher(J_M, J_Wall, psd_4yr, df)
+    G_WW_all = build_fisher(J_Wall, J_Wall, psd_4yr, df)
+    G_3src = np.block([[G_MM, G_MW_all], [G_MW_all.T, G_WW_all]])
+    b_Wall = np.array([inner_aet(Ji, dh_M, psd_4yr, df) for Ji in J_Wall])
+    dTh_Wall_joint = linalg.solve(G_3src, np.concatenate([b_M, b_Wall]))[len(keys_M):]
+    dth_W1_joint = dTh_Wall_joint[:len(keys_W)]
+
+    G_tilde_Wall = G_WW_all - G_MW_all.T @ G_MM_inv @ G_MW_all
+    b_Wall_perp = np.array([inner_aet(Ji, dh_perp, psd_4yr, df) for Ji in J_Wall])
+    dTh_Wall_fullinv = linalg.solve(G_tilde_Wall, b_Wall_perp)
+    dth_W1_fullinv = dTh_Wall_fullinv[:len(keys_W)]
+
+    # Double-Schur marginalized block for W1 (marginalizing out both M and W2)
+    n1 = len(keys_W)
+    G11_t = G_tilde_Wall[:n1, :n1]
+    G12_t = G_tilde_Wall[:n1, n1:]
+    G22_t = G_tilde_Wall[n1:, n1:]
+    G22_t_inv = linalg.inv(G22_t)
+    G11_hat_lisa = G11_t - G12_t @ G22_t_inv @ G12_t.T
+    b1_hat_lisa = b_Wall_perp[:n1] - G12_t @ (G22_t_inv @ b_Wall_perp[n1:])
+    dth_W1_dblschur = linalg.solve(G11_hat_lisa, b1_hat_lisa)
+    dth_W1_naive = linalg.solve(G11_t, b_Wall_perp[:n1])
+
+    err_fullinv = linalg.norm(dth_W1_fullinv - dth_W1_joint) / max(linalg.norm(dth_W1_joint), 1e-30)
+    err_dblschur = linalg.norm(dth_W1_dblschur - dth_W1_joint) / max(linalg.norm(dth_W1_joint), 1e-30)
+    err_naive = linalg.norm(dth_W1_naive - dth_W1_joint) / max(linalg.norm(dth_W1_joint), 1e-30)
+    B1_hat_lisa = math.sqrt(float(dth_W1_dblschur @ G11_hat_lisa @ dth_W1_dblschur))
+    sig1_marg = np.sqrt(np.diag(linalg.inv(G11_hat_lisa)))
+    max_param_ratio = float(np.max(np.abs(dth_W1_dblschur) / sig1_marg))
+    B_Wall_tot = math.sqrt(float(dTh_Wall_fullinv @ G_tilde_Wall @ dTh_Wall_fullinv))
+    print(f"    3-source LISA fit (M + correlated W1, W2): full-inverse err = {err_fullinv:.3e}, double-Schur err = {err_dblschur:.3e}")
+    print(f"      Naive single-block (ignoring G_tilde_12) rel. error = {err_naive:.3e} (fails due to W1-W2 correlation!)")
+    print(f"      Marginalized bound check: max_k |dth_1^k|/sigma_marg = {max_param_ratio:.4f} <= B_hat_1 = {B1_hat_lisa:.4f} (catalog B_W = {B_Wall_tot:.4f})")
+    assert err_fullinv < 1e-11 and err_dblschur < 1e-11 and err_naive > 1e-3
+    assert max_param_ratio <= B1_hat_lisa + 1e-12
+    print(f"  [PASS] Suite 1 verified all Theorem 1 exact algebraic identities (single & multi-source) to < 1e-11. ({time.time()-t_start:.1f}s)")
 
     # -------------------------------------------------------------------------
     # SUITE 2: Theorem 2 — Spectral-Temporal Overlap Laws Across All 4 Coherent Classes
@@ -1521,8 +1592,8 @@ def main():
                     R_om_mc=R_om_mc, R_om_th=R_om_th)
 
     res_mc0 = run_joint_mcmc(0.0, "Zero-error baseline", 301)
-    res_mc1 = run_joint_mcmc(0.15, "Moderate error (scale=0.15, LSA regime)", 302)
-    res_mc2 = run_joint_mcmc(0.45, "Marsat-typical error (scale=0.45, nonlinear regime)", 303)
+    res_mc1 = run_joint_mcmc(0.15, "Moderate synthetic error (scale=0.15, LSA regime)", 302)
+    res_mc2 = run_joint_mcmc(0.45, "Large synthetic error (scale=0.45, nonlinear regime)", 303)
     assert res_mc0["rhat_max"] < 1.05 and res_mc1["rhat_max"] < 1.05 and res_mc2["rhat_max"] < 1.05
     assert abs(res_mc0["R_om_mc"]) < 0.25
     assert abs(res_mc1["R_m2_mc"][0] - res_mc1["R_m2_th"][0]) / max(res_mc1["R_m2_th"][0], 0.5) < 0.25
@@ -1551,22 +1622,7 @@ def main():
         p_win = p_g_opt if captured else p_t_opt
         print(f"  {sc:7.2f} {rho_r:8.2f} {ll_t:15.2f} {ll_g:16.2f} {str(captured):>10} {p_win['Mz']:15.3e} {p_win['tc']-p_M1_tr['tc']:12.1f}")
     assert capture_happened
-
-    # 3C: Non-Linear Sky-Mode Reversal Amplification (Marsat 2026 Mechanism)
-    print("\n  (3C) Sky-Mode Reversal Amplification (Mz = 1e7, exact LISA reflected mode beta_L -> -beta_L):")
-    for q_sky in (2.0, 4.0):
-        p7q = dict(benchmarks[1e7]["p"], q=q_sky)
-        ec7 = benchmarks[1e7]["ecfg"]
-        ht7q = mbhb_waveform_aet(f, p7q, error_cfg=None)
-        _, _, res7_m = fit_mbhb_nonlinear(f, df, psd_4yr, ht7q, p7q, mbhb_keys, error_cfg=ec7, n_iter=6)
-        p7_r_seed = dict(p7q, beta_L=-p7q["beta_L"], iota=math.pi - p7q["iota"], psi_L=math.pi - p7q["psi_L"])
-        _, _, res7_r = fit_mbhb_nonlinear(f, df, psd_4yr, ht7q, p7_r_seed, mbhb_keys, error_cfg=ec7, n_iter=8)
-        rm, rr = norm_aet(res7_m, psd_4yr, df), norm_aet(res7_r, psd_4yr, df)
-        amp_sky = rr / rm
-        print(f"    q={q_sky:.0f}: main sky mode rho_res = {rm:.2f} -> reflected mode rho_res = {rr:.2f} (amplification {amp_sky:.2f}x, SGWB power {amp_sky**2:.1f}x)")
-        if q_sky == 2.0:
-            assert amp_sky > 1.2
-    print(f"  [PASS] Suite 3 verified joint MCMC agreement with Thm 1 & Thm 3 + non-linear breakdown regimes. ({time.time()-t_start:.1f}s)")
+    print(f"  [PASS] Suite 3 verified joint MCMC agreement with Thm 1 & Thm 3 + template-capture breakdown. ({time.time()-t_start:.1f}s)")
 
     # -------------------------------------------------------------------------
     # SUITE 4: Trans-Dimensional RJMCMC Global Fit (N_M = 1 <-> 2 Ghost Sources)
@@ -1914,9 +1970,11 @@ def main():
     print(f"  [PASS] Suite 5 verified 3-ch vs 2-ch SGWB stacking, noisy ensemble, & gating trade-off. ({time.time()-t_start:.1f}s)")
 
     # -------------------------------------------------------------------------
-    # SUITE 6: Master Vulnerability Ranking & Contamination-Based Accuracy Tables
+    # SUITE 6: Toy-Model Vulnerability Ranking & Contamination-Based Accuracy Illustrations
     # -------------------------------------------------------------------------
-    print("\n[SUITE 6] Master Vulnerability Ranking & Contamination-Based Accuracy Requirements")
+    print("\n[SUITE 6] Toy-Model Vulnerability Ranking & Contamination-Based Accuracy Illustrations")
+    print("  (Analytic toy-model estimates using synthetic deformations; not actual")
+    print("   IMRPhenomXHM/SEOBNRv5HM waveform-model differences.)")
     print("-" * 88)
     alpha_rep = {k: benchmarks[k]["alpha_perp"] for k in (1e5, 1e6, 1e7)}
     flat_3ch = sgwb_table[("Flat (gamma=0)", "AET, Gal pinned")]
@@ -1950,12 +2008,12 @@ def main():
         ("Typical Single Galactic Binary", "Narrowband 1/sqrt(df_res T_obs)", rho_adm_gb_typ6),
     ]
     ranking.sort(key=lambda x: x[2])
-    print("  (6A) Master Quantitative Vulnerability Ranking (Ordered Tightest -> Weakest rho_res,adm):")
+    print("  (6A) Toy-Model Quantitative Vulnerability Ranking (Ordered Tightest -> Weakest rho_res,adm):")
     print(f"  {'Rank':>4} {'Target / Failure Mode':<38} {'Physical Mechanism':<32} {'rho_res,adm':>11}")
     for rk, (name, mech, val) in enumerate(ranking, 1):
         print(f"  {rk:4d} {name:<38} {mech:<32} {val:11.2f}")
 
-    print("\n  (6B) Contamination-Based Admissible Mismatch M_adm(rho_MBHB, Mz) vs Single-Source Criteria:")
+    print("\n  (6B) Toy-Model Contamination-Based Admissible Mismatch M_adm(rho_MBHB, Mz) vs Single-Source Criteria:")
     print(f"  {'Mz':>7} {'rho_MBHB':>9} {'alpha_p':>8} {'M_sing(D=1)':>12} {'M_sing(D=11)':>13} {'M_adm(Ghost)':>13} {'M_adm(SG,N20)':>14} {'M_adm(Coinc)':>13}")
     for Mz_key, rho_list in [(1e5, [100, 354, 1000]), (1e6, [300, 2458, 5000]), (1e7, [1000, 5214, 10000])]:
         ap = alpha_rep[Mz_key]

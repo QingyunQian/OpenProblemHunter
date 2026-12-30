@@ -14,11 +14,11 @@ PC-015836 INDEPENDENT VERIFICATION SUITE
   [PASS] Exact zero-barrier flat valley V(1/2, q2) = -K1/(2*pi)^2 for K=K2=0.1
 
 --- CHECK 2: ESCAPE STATISTICS (E_OR vs E_AND, q2-FIRST, INVERSION SYMMETRY) ---
-  K1=0.2850 | esc=3997 | gamma_OR=1.8237e-04 | gamma_AND=1.8192e-04 (diff=0.25%) | <n>=6.738e+03 | q2_1st=100.00% | med_dly=91 | q2>3/4=50.7% (Q>Q0=50.7%)
-  K1=0.2860 | esc=2999 | gamma_OR=6.7520e-05 | gamma_AND=6.7436e-05 (diff=0.12%) | <n>=1.789e+04 | q2_1st=100.00% | med_dly=92 | q2>3/4=50.5% (Q>Q0=50.5%)
-  K1=0.2870 | esc=1999 | gamma_OR=2.0417e-05 | gamma_AND=2.0407e-05 (diff=0.05%) | <n>=5.783e+04 | q2_1st=100.00% | med_dly=75 | q2>3/4=50.9% (Q>Q0=50.9%)
-  K1=0.2875 | esc=1200 | gamma_OR=7.9599e-06 | gamma_AND=7.9554e-06 (diff=0.06%) | <n>=1.519e+05 | q2_1st=100.00% | med_dly=69 | q2>3/4=49.5% (Q>Q0=49.5%)
-  K1=0.2880 | esc= 800 | gamma_OR=2.3716e-06 | gamma_AND=2.3713e-06 (diff=0.01%) | <n>=5.044e+05 | q2_1st=100.00% | med_dly=76 | q2>3/4=48.4% (Q>Q0=48.4%)
+  K1=0.2850 | esc=3997 | gamma_OR=1.8347e-04 +- 3.24e-06 | gamma_AND=1.8332e-04 +- 3.24e-06 (diff=0.09%) | <n>=6.687e+03 | q2_1st=100.00% | med_dly=94 | q2>3/4=49.9% (Q>Q0=49.9%)
+  K1=0.2860 | esc=3000 | gamma_OR=6.6829e-05 +- 1.36e-06 | gamma_AND=6.6848e-05 +- 1.36e-06 (diff=0.03%) | <n>=1.786e+04 | q2_1st=100.00% | med_dly=92 | q2>3/4=50.7% (Q>Q0=50.7%)
+  K1=0.2870 | esc=1999 | gamma_OR=1.9951e-05 +- 4.99e-07 | gamma_AND=1.9947e-05 +- 4.99e-07 (diff=0.02%) | <n>=5.916e+04 | q2_1st=100.00% | med_dly=75 | q2>3/4=49.1% (Q>Q0=49.1%)
+  K1=0.2875 | esc=1200 | gamma_OR=8.0698e-06 +- 2.60e-07 | gamma_AND=8.0745e-06 +- 2.61e-07 (diff=0.06%) | <n>=1.479e+05 | q2_1st=100.00% | med_dly=69 | q2>3/4=49.7% (Q>Q0=49.7%)
+  K1=0.2880 | esc= 800 | gamma_OR=2.4805e-06 +- 9.81e-08 | gamma_AND=2.4863e-06 +- 9.83e-08 (diff=0.23%) | <n>=4.863e+05 | q2_1st=100.00% | med_dly=76 | q2>3/4=47.4% (Q>Q0=47.4%)
   [PASS] 100.0% of escaping orbits exit q_2 first along the flat potential valley
   [PASS] E_OR and E_AND escape rates agree to < 1% across all K_1
 
@@ -36,45 +36,104 @@ PC-015836 INDEPENDENT VERIFICATION SUITE
   [PASS] Exact -4:5:0 hyperbolic periodic orbit located on S_{E*}
 
 --- CHECK 4: RESONANCE CASCADE, LOCAL COMMITTOR UNIMODALITY & 1D FP CONDUCTANCE ---
-  K1=0.2860 | TP/esc=23.8% (<tau_TP>=3.94e+03) | dR_shares=[27.6%, 23.5%, 15.8%, 17.9%, 11.0%] | gamma_FP/gamma_emp=1.538
-  K1=0.2870 | TP/esc=19.1% (<tau_TP>=1.02e+04) | dR_shares=[24.8%, 35.1%, 20.2%, 13.0%, 5.7%] | gamma_FP/gamma_emp=1.266
-  K1=0.2880 | TP/esc=14.5% (<tau_TP>=6.65e+04) | dR_shares=[27.7%, 32.4%, 31.2%, 6.6%, 1.9%] | gamma_FP/gamma_emp=1.450
-  K1=0.2880 Local micro-ensemble committor (eps=1e-7, M=32) in r in [0.77, 0.81): 60/60 (100.0%) strictly intermediate in [0.15, 0.85]
-  [PASS] No single barrier accounts for >50% of resistance at K1=0.286-0.288
-  [PASS] Coordinate-free local committor is unimodally intermediate (>90% in [0.15,0.85]), ruling out single dominant barrier
-  [PASS] Zero-parameter 1D Fokker-Planck conductance matches gamma_esc within factor 2 across K1=0.286-0.288
+  (4A) Resonance-Cascade Resistance Shares & 1D Fokker-Planck Conductance (20-block jackknife SEs):
+  K1=0.2850 (n=1640) | P(S0)=0.661+-0.009 | <tau_TP>=1.74e+03+-3.21e+01 (26.3%) | gamma_FP/gamma_emp=2.058+-0.093
+    dR_shares = [36.7+-1.2%, 19.9+-1.4%, 9.3+-1.5%, 17.0+-1.6%, 7.1+-1.0%]
+  K1=0.2860 (n=1523) | P(S0)=0.622+-0.010 | <tau_TP>=3.84e+03+-9.99e+01 (24.1%) | gamma_FP/gamma_emp=1.576+-0.035
+    dR_shares = [27.9+-0.9%, 21.8+-2.2%, 19.7+-1.8%, 17.4+-1.7%, 8.8+-0.9%]
+  K1=0.2870 (n=1175) | P(S0)=0.668+-0.008 | <tau_TP>=1.03e+04+-3.44e+02 (19.4%) | gamma_FP/gamma_emp=1.267+-0.045
+    dR_shares = [27.6+-3.2%, 29.9+-3.6%, 23.1+-2.0%, 12.3+-1.0%, 5.8+-0.7%]
+  K1=0.2875 (n= 798) | P(S0)=0.680+-0.012 | <tau_TP>=2.27e+04+-5.62e+02 (15.6%) | gamma_FP/gamma_emp=1.110+-0.032
+    dR_shares = [22.3+-1.1%, 30.9+-1.5%, 29.1+-1.9%, 11.8+-2.0%, 5.5+-1.7%]
+  K1=0.2880 (n= 498) | P(S0)=0.694+-0.011 | <tau_TP>=6.66e+04+-3.84e+03 (15.1%) | gamma_FP/gamma_emp=1.426+-0.060
+    dR_shares = [26.7+-3.8%, 33.9+-3.6%, 30.1+-1.9%, 7.4+-1.1%, 1.7+-0.5%]
 
---- CHECK 5: DIRECT 2D POINCARE LIOUVILLE FLUX-OVER-VOLUME & KAC LEMMA ---
-  K1=0.2850 | V3_eff=4.7408e-03 | gamma_ref=1.8237e-04:
-    r=0.800 | out=3391 in=3355 | Phi_out=8.082e-06 | Phi_react=8.175e-07 (n=343) | kappa=0.1012 | raw=9.3x | react=0.946x
-    r=0.780 | out=1292 in=1399 | Phi_out=3.079e-06 | Phi_react=8.056e-07 (n=338) | kappa=0.2616 | raw=3.6x | react=0.932x
-    r=0.765 | out=3095 in=3008 | Phi_out=7.376e-06 | Phi_react=7.245e-07 (n=304) | kappa=0.0982 | raw=8.5x | react=0.838x
-    r=0.745 | out=1004 in= 974 | Phi_out=2.393e-06 | Phi_react=7.698e-07 (n=323) | kappa=0.3217 | raw=2.8x | react=0.890x
-    --> Cut-averaged (Phi_2D_react / V3_eff) / gamma_esc = 0.901 | min single-surface raw = 2.8x
-  K1=0.2860 | V3_eff=5.1514e-03 | gamma_ref=6.7520e-05:
-    r=0.800 | out=5706 in=5755 | Phi_out=8.160e-06 | Phi_react=3.332e-07 (n=233) | kappa=0.0408 | raw=23.5x | react=0.958x
-    r=0.780 | out=3159 in=3252 | Phi_out=4.517e-06 | Phi_react=3.146e-07 (n=220) | kappa=0.0696 | raw=13.0x | react=0.904x
-    r=0.765 | out=1773 in=1709 | Phi_out=2.535e-06 | Phi_react=3.689e-07 (n=258) | kappa=0.1455 | raw=7.3x | react=1.061x
-    r=0.745 | out=1169 in=1143 | Phi_out=1.672e-06 | Phi_react=3.060e-07 (n=214) | kappa=0.1831 | raw=4.8x | react=0.880x
-    --> Cut-averaged (Phi_2D_react / V3_eff) / gamma_esc = 0.951 | min single-surface raw = 4.8x
-  K1=0.2870 | V3_eff=4.0608e-03 | gamma_ref=2.0417e-05:
-    r=0.800 | out=3405 in=3259 | Phi_out=3.478e-06 | Phi_react=7.967e-08 (n= 78) | kappa=0.0229 | raw=41.9x | react=0.961x
-    r=0.780 | out= 567 in= 506 | Phi_out=5.791e-07 | Phi_react=7.252e-08 (n= 71) | kappa=0.1252 | raw=7.0x | react=0.875x
-    r=0.765 | out= 456 in= 448 | Phi_out=4.658e-07 | Phi_react=6.844e-08 (n= 67) | kappa=0.1469 | raw=5.6x | react=0.825x
-    r=0.745 | out= 690 in= 612 | Phi_out=7.048e-07 | Phi_react=6.844e-08 (n= 67) | kappa=0.0971 | raw=8.5x | react=0.825x
-    --> Cut-averaged (Phi_2D_react / V3_eff) / gamma_esc = 0.872 | min single-surface raw = 5.6x
-  K1=0.2880 | V3_eff=3.1164e-03 | gamma_ref=2.3716e-06:
-    r=0.800 | out=2160 in=2176 | Phi_out=1.030e-06 | Phi_react=7.627e-09 (n= 16) | kappa=0.0074 | raw=139.3x | react=1.032x
-    r=0.780 | out= 886 in= 905 | Phi_out=4.223e-07 | Phi_react=7.627e-09 (n= 16) | kappa=0.0181 | raw=57.1x | react=1.032x
-    r=0.765 | out=1268 in=1120 | Phi_out=6.044e-07 | Phi_react=8.580e-09 (n= 18) | kappa=0.0142 | raw=81.8x | react=1.161x
-    r=0.745 | out= 810 in= 736 | Phi_out=3.861e-07 | Phi_react=6.197e-09 (n= 13) | kappa=0.0160 | raw=52.2x | react=0.838x
-    --> Cut-averaged (Phi_2D_react / V3_eff) / gamma_esc = 1.016 | min single-surface raw = 52.2x
-  [PASS] Raw 1-return turnstile flux-over-volume strictly overestimates gamma_esc (>2x) across all K1
-  [PASS] Direct 2D Poincare reactive flux-over-volume matches gamma_esc across two orders of magnitude
-  Kac Lemma (R=0.0008) K1=0.2860 | V4_eff=1.677e-09 | Phi4_react=1.017e-13 | gamma_Kac=6.0650e-05 (0.898x gamma_esc)
-  Kac Lemma (R=0.0008) K1=0.2870 | V4_eff=1.589e-09 | Phi4_react=2.865e-14 | gamma_Kac=1.8025e-05 (0.883x gamma_esc)
-  Kac Lemma (R=0.0008) K1=0.2880 | V4_eff=1.710e-09 | Phi4_react=3.427e-15 | gamma_Kac=2.0048e-06 (0.845x gamma_esc)
-  [PASS] Independent exact Kac's Lemma Phi_react(A_R)/V_eff(A_R) matches gamma_esc across K1=0.286-0.288
+  (4B) Coordinate-Free Micro-Ensemble Local Committor q_+^(1e-7)(x) (M=32, 16 pts/bin):
+  K1=0.2870:
+    Locked(-1:1:0) | <q_+> = 0.000 +- 0.000 | (lo/mid/hi = 16/ 0/ 0)
+    [0.82, 0.83)   | <q_+> = 0.158 +- 0.166 | (lo/mid/hi =  8/ 8/ 0)
+    [0.81, 0.82)   | <q_+> = 0.244 +- 0.155 | (lo/mid/hi =  4/12/ 0)
+    [0.80, 0.81)   | <q_+> = 0.322 +- 0.188 | (lo/mid/hi =  2/14/ 0)
+    [0.79, 0.80)   | <q_+> = 0.480 +- 0.161 | (lo/mid/hi =  0/16/ 0)
+    [0.78, 0.79)   | <q_+> = 0.615 +- 0.170 | (lo/mid/hi =  0/14/ 2)
+    [0.77, 0.78)   | <q_+> = 0.643 +- 0.130 | (lo/mid/hi =  0/16/ 0)
+    [0.76, 0.77)   | <q_+> = 0.781 +- 0.169 | (lo/mid/hi =  0/10/ 6)
+    [0.75, 0.76)   | <q_+> = 0.832 +- 0.143 | (lo/mid/hi =  0/ 7/ 9)
+    r < 0.74       | <q_+> = 0.938 +- 0.072 | (lo/mid/hi =  0/ 2/14)
+    Corridor r in [0.77, 0.81): 60/64 (93.8%) strictly intermediate in [0.15, 0.85]
+  K1=0.2880:
+    Locked(-1:1:0) | <q_+> = 0.000 +- 0.000 | (lo/mid/hi = 16/ 0/ 0)
+    [0.82, 0.83)   | <q_+> = 0.139 +- 0.102 | (lo/mid/hi =  9/ 7/ 0)
+    [0.81, 0.82)   | <q_+> = 0.137 +- 0.081 | (lo/mid/hi =  7/ 9/ 0)
+    [0.80, 0.81)   | <q_+> = 0.279 +- 0.127 | (lo/mid/hi =  2/14/ 0)
+    [0.79, 0.80)   | <q_+> = 0.391 +- 0.152 | (lo/mid/hi =  1/15/ 0)
+    [0.78, 0.79)   | <q_+> = 0.578 +- 0.119 | (lo/mid/hi =  0/16/ 0)
+    [0.77, 0.78)   | <q_+> = 0.703 +- 0.100 | (lo/mid/hi =  0/15/ 1)
+    [0.76, 0.77)   | <q_+> = 0.877 +- 0.081 | (lo/mid/hi =  0/ 5/11)
+    [0.75, 0.76)   | <q_+> = 0.896 +- 0.089 | (lo/mid/hi =  0/ 1/15)
+    r < 0.74       | <q_+> = 0.982 +- 0.023 | (lo/mid/hi =  0/ 0/16)
+    Corridor r in [0.77, 0.81): 60/64 (93.8%) strictly intermediate in [0.15, 0.85]
+  [PASS] No single barrier accounts for >50% of resistance at K1=0.286-0.288
+  [PASS] Coordinate-free local committor at K1=0.2880 is unimodally intermediate (>90% in [0.15,0.85])
+  [PASS] Zero-parameter 1D Fokker-Planck conductance matches gamma_esc within ~2x across K1=0.286-0.288
+
+--- CHECK 5: EXPLICIT POINCARE-LOOP BARRIERS & TRANSITION-PATH CONSISTENCY CHECK ---
+  K1=0.2850 | A_reg=2.652e-04 | V3_cu=6.648e-03 | V3_eff=4.7303e-03+-3.10e-05 | gamma_ref=1.8347e-04+-3.24e-06:
+    r=0.800 | out=3433 in=3355 | Phi_out=8.182e-06 | Phi_react=8.151e-07 (n=342) | kappa=0.0996 | raw=9.43+-0.24x | react_chk=0.939+-0.054x
+    r=0.780 | out=1292 in=1388 | Phi_out=3.079e-06 | Phi_react=8.008e-07 (n=336) | kappa=0.2601 | raw=3.55+-0.12x | react_chk=0.923+-0.053x
+    r=0.765 | out=3080 in=2985 | Phi_out=7.341e-06 | Phi_react=7.031e-07 (n=295) | kappa=0.0958 | raw=8.46+-0.22x | react_chk=0.810+-0.050x
+    r=0.745 | out=1011 in= 981 | Phi_out=2.410e-06 | Phi_react=7.746e-07 (n=325) | kappa=0.3215 | raw=2.78+-0.10x | react_chk=0.893+-0.052x
+    --> [Transition-path consistency] Cut-avg Phi_2D_react=7.734e-07, (Phi_2D_react/V3_eff)/gamma_esc = 0.891 +- 0.052
+    --> [Explicit Poincare-loop barrier] min_{r_c} (Phi_out/V3_eff)/gamma_esc = 2.78 +- 0.10x (at r=0.745)
+  K1=0.2860 | A_reg=2.841e-04 | V3_cu=6.686e-03 | V3_eff=5.1469e-03+-3.19e-05 | gamma_ref=6.6829e-05+-1.36e-06:
+    r=0.800 | out=5686 in=5760 | Phi_out=8.131e-06 | Phi_react=3.432e-07 (n=240) | kappa=0.0422 | raw=23.64+-0.59x | react_chk=0.998+-0.068x
+    r=0.780 | out=3136 in=3251 | Phi_out=4.484e-06 | Phi_react=2.989e-07 (n=209) | kappa=0.0666 | raw=13.04+-0.36x | react_chk=0.869+-0.063x
+    r=0.765 | out=1789 in=1705 | Phi_out=2.558e-06 | Phi_react=3.546e-07 (n=248) | kappa=0.1386 | raw=7.44+-0.24x | react_chk=1.031+-0.069x
+    r=0.745 | out=1141 in=1155 | Phi_out=1.632e-06 | Phi_react=3.189e-07 (n=223) | kappa=0.1954 | raw=4.74+-0.17x | react_chk=0.927+-0.065x
+    --> [Transition-path consistency] Cut-avg Phi_2D_react=3.289e-07, (Phi_2D_react/V3_eff)/gamma_esc = 0.956 +- 0.066
+    --> [Explicit Poincare-loop barrier] min_{r_c} (Phi_out/V3_eff)/gamma_esc = 4.74 +- 0.17x (at r=0.745)
+  K1=0.2870 | A_reg=3.111e-04 | V3_cu=5.000e-03 | V3_eff=4.0367e-03+-2.89e-05 | gamma_ref=1.9951e-05+-4.99e-07:
+    r=0.800 | out=3940 in=3730 | Phi_out=3.521e-06 | Phi_react=8.044e-08 (n= 90) | kappa=0.0228 | raw=43.72+-1.33x | react_chk=0.999+-0.108x
+    r=0.780 | out= 633 in= 568 | Phi_out=5.657e-07 | Phi_react=6.435e-08 (n= 72) | kappa=0.1137 | raw=7.02+-0.33x | react_chk=0.799+-0.096x
+    r=0.765 | out= 525 in= 493 | Phi_out=4.692e-07 | Phi_react=7.061e-08 (n= 79) | kappa=0.1505 | raw=5.83+-0.30x | react_chk=0.877+-0.101x
+    r=0.745 | out= 787 in= 711 | Phi_out=7.034e-07 | Phi_react=7.329e-08 (n= 82) | kappa=0.1042 | raw=8.73+-0.39x | react_chk=0.910+-0.103x
+    --> [Transition-path consistency] Cut-avg Phi_2D_react=7.217e-08, (Phi_2D_react/V3_eff)/gamma_esc = 0.896 +- 0.102
+    --> [Explicit Poincare-loop barrier] min_{r_c} (Phi_out/V3_eff)/gamma_esc = 5.83 +- 0.30x (at r=0.765)
+  K1=0.2875 | A_reg=3.452e-04 | V3_cu=4.469e-03 | V3_eff=3.7417e-03+-2.80e-05 | gamma_ref=8.0698e-06+-2.60e-07:
+    r=0.800 | out= 629 in= 600 | Phi_out=4.089e-07 | Phi_react=2.925e-08 (n= 45) | kappa=0.0715 | raw=13.54+-0.70x | react_chk=0.969+-0.148x
+    r=0.780 | out=1603 in=1587 | Phi_out=1.042e-06 | Phi_react=2.470e-08 (n= 38) | kappa=0.0237 | raw=34.51+-1.43x | react_chk=0.818+-0.135x
+    r=0.765 | out= 992 in= 965 | Phi_out=6.448e-07 | Phi_react=2.860e-08 (n= 44) | kappa=0.0444 | raw=21.35+-0.98x | react_chk=0.947+-0.146x
+    r=0.745 | out=1044 in= 938 | Phi_out=6.786e-07 | Phi_react=2.795e-08 (n= 43) | kappa=0.0412 | raw=22.47+-1.02x | react_chk=0.926+-0.144x
+    --> [Transition-path consistency] Cut-avg Phi_2D_react=2.763e-08, (Phi_2D_react/V3_eff)/gamma_esc = 0.915 +- 0.144
+    --> [Explicit Poincare-loop barrier] min_{r_c} (Phi_out/V3_eff)/gamma_esc = 13.54 +- 0.70x (at r=0.800)
+  K1=0.2880 | A_reg=3.734e-04 | V3_cu=3.638e-03 | V3_eff=3.1131e-03+-2.58e-05 | gamma_ref=2.4805e-06+-9.81e-08:
+    r=0.800 | out=2311 in=2302 | Phi_out=1.033e-06 | Phi_react=7.597e-09 (n= 17) | kappa=0.0074 | raw=133.74+-6.08x | react_chk=0.984+-0.242x
+    r=0.780 | out= 956 in= 986 | Phi_out=4.272e-07 | Phi_react=8.491e-09 (n= 19) | kappa=0.0199 | raw=55.32+-2.86x | react_chk=1.100+-0.256x
+    r=0.765 | out=1306 in=1203 | Phi_out=5.836e-07 | Phi_react=8.491e-09 (n= 19) | kappa=0.0145 | raw=75.58+-3.70x | react_chk=1.100+-0.256x
+    r=0.745 | out= 866 in= 746 | Phi_out=3.870e-07 | Phi_react=7.150e-09 (n= 16) | kappa=0.0185 | raw=50.11+-2.65x | react_chk=0.926+-0.234x
+    --> [Transition-path consistency] Cut-avg Phi_2D_react=7.932e-09, (Phi_2D_react/V3_eff)/gamma_esc = 1.027 +- 0.247
+    --> [Explicit Poincare-loop barrier] min_{r_c} (Phi_out/V3_eff)/gamma_esc = 50.11 +- 2.65x (at r=0.745)
+  [PASS] Explicit 1-return Poincare loops strictly overestimate gamma_esc (>2x) across all K1
+  [PASS] Transition-path consistency check Phi_2D,react/V3_eff = gamma_esc verified across two orders of magnitude
+  Kac Lemma consistency (R=0.0008) K1=0.2850 | V4_eff=1.280e-09 | Phi4_react=1.903e-13 | gamma_Kac=1.4867e-04 (0.810 +- 0.036x gamma_esc)
+  Kac Lemma consistency (R=0.0008) K1=0.2860 | V4_eff=1.671e-09 | Phi4_react=1.004e-13 | gamma_Kac=6.0066e-05 (0.899 +- 0.033x gamma_esc)
+  Kac Lemma consistency (R=0.0008) K1=0.2870 | V4_eff=1.608e-09 | Phi4_react=2.869e-14 | gamma_Kac=1.7841e-05 (0.894 +- 0.045x gamma_esc)
+  Kac Lemma consistency (R=0.0008) K1=0.2880 | V4_eff=1.714e-09 | Phi4_react=3.427e-15 | gamma_Kac=1.9992e-06 (0.806 +- 0.135x gamma_esc)
+  [PASS] Independent Kac's Lemma transition-path consistency check matches gamma_esc across K1=0.285-0.288
+
+--- CHECK 6: EXPLICIT KOOPMAN NORMAL-FORM 3D DIVIDING SURFACES Sigma_c^{(K)} ---
+  K1=0.2870 (M=45, rank=44, n_pts=541814): mu_1=3.674e-04, mu_2=4.254e-03 (gap=11.6x) | corr(I_4, log10 t_rem)=-0.580
+    K=  64 (n=597) | max|(Nout-Nin)-Nstart|=0 | min_c: c=+0.210, q+=0.280 | J_out/g=14.42+-0.63x | Phi_Liouv/(V_eff*g)>=20.03+-0.75x
+    K= 256 (n=597) | max|(Nout-Nin)-Nstart|=0 | min_c: c=+0.709, q+=0.562 | J_out/g=3.79+-0.11x | Phi_Liouv/(V_eff*g)>=8.67+-0.26x
+    K=1024 (n=597) | max|(Nout-Nin)-Nstart|=0 | min_c: c=+0.210, q+=0.476 | J_out/g=3.61+-0.14x | Phi_Liouv/(V_eff*g)>=6.89+-0.18x
+    K=2048 (n=597) | max|(Nout-Nin)-Nstart|=0 | min_c: c=+0.293, q+=0.607 | J_out/g=2.63+-0.10x | Phi_Liouv/(V_eff*g)>=6.69+-0.22x
+  K1=0.2880 (M=45, rank=44, n_pts=629562): mu_1=2.449e-04, mu_2=3.800e-03 (gap=15.5x) | corr(I_4, log10 t_rem)=-0.557
+    K=  64 (n=300) | max|(Nout-Nin)-Nstart|=0 | min_c: c=+0.278, q+=0.038 | J_out/g=73.29+-4.19x | Phi_Liouv/(V_eff*g)>=76.20+-4.16x
+    K= 256 (n=300) | max|(Nout-Nin)-Nstart|=0 | min_c: c=+1.232, q+=0.418 | J_out/g=10.23+-0.39x | Phi_Liouv/(V_eff*g)>=17.59+-0.75x
+    K=1024 (n=300) | max|(Nout-Nin)-Nstart|=0 | min_c: c=+0.972, q+=0.356 | J_out/g=5.37+-0.23x | Phi_Liouv/(V_eff*g)>=8.34+-0.25x
+    K=2048 (n=300) | max|(Nout-Nin)-Nstart|=0 | min_c: c=+0.972, q+=0.409 | J_out/g=4.22+-0.16x | Phi_Liouv/(V_eff*g)>=7.13+-0.16x
+  [PASS] Exact integer flux conservation max|(N_out - N_in) - N_start| = 0 for all Koopman surfaces
+  [PASS] Birkhoff-filtered Koopman normal-form 3D surfaces strictly overestimate gamma_esc (>2x even at K=2048)
 
 ================================================================================
 ALL VERIFICATION CHECKS PASSED (0 failures)
