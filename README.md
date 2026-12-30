@@ -200,6 +200,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 | [PC&#8209;13946](problems/PC-013946-result/) | **Weak-coupling p-wave Eliashberg pairing.** The weak-coupling retardation-driven p-wave Eliashberg logarithm stays quadratic in inverse coupling even with normal self-energy included. | Grade&nbsp;A |
 | [PC&#8209;8195](https://github.com/hmyuuu/OP/tree/52a2117632f6d9bd0276c5066324867805874a74/problems/PC-008195-strange-metal-hall-angle) | **Strange-metal resistivity and Hall angle.** A controlled large-N Yukawa–SYK extension sustains both T-linear resistivity and a T<sup>2</sup> inverse Hall angle across an explicit scaling window. | Grade&nbsp;A |
 | [PC&#8209;90401](https://github.com/hmyuuu/OP/tree/main/problems/PC-090401-josephson-diode-reverse-ripple) | **Minimizing Josephson diode reverse ripple.** In a nearly ballistic Josephson diode, uniform regular cells uniquely minimize the reverse-current ripple at every cell size. | Grade&nbsp;A |
+| [PC&#8209;11689](problems/condensed-matter/PC-011689-bi2212-discommensuration-rixs/) | **Discommensurations and RIXS phonon anomalies in Bi-2212.** Exact renewal, reflectionless Lamé soliton-lattice, chiral Lifshitz, and non-diagonal RIXS Fano theorems—plus C++17 MPT-FL and 2D Bi-2212 BdG simulations—reconcile STM 4a<sub>0</sub> domains, Q<sub>CO</sub>(p) lock-in, and finite-energy RIXS anomalies. | Under&nbsp;review |
 
 ### Statistical physics
 

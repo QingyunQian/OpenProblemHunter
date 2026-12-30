@@ -1,0 +1,96 @@
+================================================================================
+SUITE 1: EXACT STATIC RENEWAL STRUCTURE FACTOR & POKROVSKY-TALAPOV LOCK-IN
+================================================================================
+  [1A] Sharp pi/2 staircase harmonics: |c_0|^2=0.810569 (81.06%), |c_-1|^2=0.090063, |c_+1|^2=0.032423, sum=0.999980
+       Discrete check (N=256, d=8): S(Q_CO=0.28125)=0.813179, S(Q_0=0.25)=1.73e-30 (exact zero!)
+  [1B] Renewal k= 1 (lp=0.20, lm=0.00): Q_MC=0.2812, Q_ana=0.2812, rel_L2=0.0733
+  [1B] Renewal k= 3 (lp=0.20, lm=0.00): Q_MC=0.2969, Q_ana=0.2969, rel_L2=0.0951
+  [1B] Renewal k=10 (lp=0.20, lm=0.00): Q_MC=0.2988, Q_ana=0.2988, rel_L2=0.1252
+  [1B] Renewal k= 1 (lp=0.15, lm=0.05): Q_MC=0.2695, Q_ana=0.2656, rel_L2=0.0992
+  [1C] Pokrovsky-Talapov lock-in (ell_s=3.0 a0, delta_c^PT=0.01689 r.l.u.):
+       delta0/delta_c^PT=0.60: delta_bar_exact=0.00000 r.l.u., delta_bar_num=0.00000 r.l.u. (diff=0.00000)
+       delta0/delta_c^PT=0.90: delta_bar_exact=0.00000 r.l.u., delta_bar_num=0.00000 r.l.u. (diff=0.00000)
+       delta0/delta_c^PT=1.05: delta_bar_exact=0.01313 r.l.u., delta_bar_num=0.01270 r.l.u. (diff=0.00043)
+       delta0/delta_c^PT=1.30: delta_bar_exact=0.02026 r.l.u., delta_bar_num=0.02051 r.l.u. (diff=0.00025)
+       delta0/delta_c^PT=1.80: delta_bar_exact=0.02983 r.l.u., delta_bar_num=0.03027 r.l.u. (diff=0.00045)
+       delta0/delta_c^PT=2.50: delta_bar_exact=0.04201 r.l.u., delta_bar_num=0.04199 r.l.u. (diff=0.00002)
+  SUITE 1 PASSED!
+
+================================================================================
+SUITE 2: 1D RANDOM PHASE-SLIP & n=1 LAME DYNAMICS + WALL CROSSOVER (M1 vs M2a)
+================================================================================
+  [2A] Exact n=1 Lame soliton lattice (Q_CO=0.3008, w_lock=100 meV):
+       Bands: acoustic [0, 75.3] meV | GAP | optical [125.1, ...] meV
+       Zero-mode weight: |M_0(Q_0=0.25)|^2 = 2.98e-27 (exact 0!), |M_0(Q_CO)|^2 = 0.9490
+       Acoustic cone centroid (45 meV): Q_cen = 0.3011 r.l.u. (tracks Q_CO=0.3008!)
+       Optical band-edge mirror mode:   Q_opt_edge = 0.1992 r.l.u. (exact 2Q_0 - Q_CO = 0.1992!)
+  [2B] Theorem 2C exact Poisson dynamical convolution (w=55 meV, Gam=45 meV): rel_L2(MC vs exact) = 0.0385
+  [2C] Wall-transmission crossover (K_wall/K: 0 [M1] -> 1 [M2a], N=128, 20 seeds, min I_RIXS=2.41e-04 >= 0):
+       K_wall/K=0.00: Q_CO=0.3048 | Q_soft(RIXS)=0.2500 (dE=37.8 meV) | Q_A=0.3125 (nonmono=True)
+       K_wall/K=0.05: Q_CO=0.3048 | Q_soft(RIXS)=0.2656 (dE=25.1 meV) | Q_A=0.3203 (nonmono=True)
+       K_wall/K=0.15: Q_CO=0.3048 | Q_soft(RIXS)=0.2812 (dE=18.7 meV) | Q_A=0.3281 (nonmono=True)
+       K_wall/K=0.40: Q_CO=0.3048 | Q_soft(RIXS)=0.2969 (dE=15.2 meV) | Q_A=0.3438 (nonmono=True)
+       K_wall/K=1.00: Q_CO=0.3048 | Q_soft(RIXS)=0.3047 (dE=13.6 meV) | Q_A=0.3438 (nonmono=True)
+  [2D] Doping tracking on identical random pi/2 phase-slip chains (M2a coupled vs M1 opaque):
+       UD45 (p=0.080): Q_CO=0.3061 | M2a: Q_soft=0.3047 (dE=13.5 meV), Q_A=0.3438 (True) | M1: Q_soft=0.2500 (dE=37.2 meV)
+       UD70 (p=0.103): Q_CO=0.2759 | M2a: Q_soft=0.2734 (dE=14.0 meV), Q_A=0.3203 (True) | M1: Q_soft=0.2500 (dE=36.1 meV)
+       UD90 (p=0.132): Q_CO=0.2566 | M2a: Q_soft=0.2578 (dE=19.1 meV), Q_A=0.2969 (True) | M1: Q_soft=0.2500 (dE=44.2 meV)
+       OP96 (p=0.160): Q_CO=0.2536 | M2a: Q_soft=0.2500 (dE=12.8 meV), Q_A=0.3203 (True) | M1: Q_soft=0.2500 (dE=41.5 meV)
+  [2E] Full non-diagonal vs diagonal Dyson (N=128): rel_diff=0.0218 | Full Q_soft=0.3047 (dE=13.9) vs Diag Q_soft=0.3047 (dE=14.0)
+  SUITE 2 PASSED!
+
+================================================================================
+SUITE 3: FULL NONLINEAR COMPLEX MPT-FL MODEL (C++17) ACROSS Bi-2212 PHASE DIAGRAM
+================================================================================
+  [3A] Theorem 2D Chiral Lifshitz Gauge identity max|num-exact| = 1.12e-19 (< 1e-13!)
+       Chiral weight asymmetry in uniform 4a0 domain: Im chi(Q*) / Im chi(2Q_0-Q*) = 2.01x
+  [3B] Unified MPT-FL 7-doping Bi-2212 phase diagram (C++17, N=128, 20 disorder seeds/doping):
+       Sample p     | Q_CO(th/ex)   | z/l   | <c4>   | Q_soft | Q_A    | dE_15K | dE_SC(th/ex)
+       UD45   0.080 | 0.303 / 0.300 |  1.84 | +0.258 | 0.3047 | 0.3203 |  20.6  |  +1.6 /  1.5
+       UD70   0.103 | 0.278 / 0.275 |  1.82 | +0.513 | 0.2812 | 0.2969 |  17.2  |  +1.8 /  1.5
+       UD90   0.132 | 0.259 / 0.262 |  1.50 | +0.605 | 0.2656 | 0.2812 |  22.4  | +11.4 / 12.0
+       OP96   0.160 | 0.247 / 0.251 |  1.05 | +0.388 | 0.2500 | 0.2656 |  16.6  |  +6.9 /  9.0
+       OD90   0.187 | 0.246 / 0.253 |  1.13 | +0.299 | 0.2578 | 0.2734 |  12.7  |  +3.2 /  4.5
+       OD83   0.200 | 0.249 / 0.250 |  0.99 | +0.217 | 0.2578 | 0.2812 |  10.0  |  +1.4 /  3.0
+       OD70   0.217 | 0.247 / 0.250 |  0.78 | +0.159 | 0.2656 | 0.2891 |   7.3  |  +0.2 /  1.0
+  [3C] Chaix-2017 T-crossover (UD45, 20K -> 240K): Q_CO 0.303 -> 0.254 r.l.u. (exp: 0.30 -> 0.26), dE_soft 20.6 -> 6.6 meV (weakened!)
+  SUITE 3 PASSED!
+
+================================================================================
+SUITE 4: 2D MESAROS STM DEMODULATION & 2D BRAZOVSKII AZIMUTHAL RIXS (SCOTT 2023)
+================================================================================
+  [4A] 2D Unidirectional MPT-FL (64x32) + Exact Mesaros et al. (2016) Demodulation:
+       UD45 bulk  (d0=0.048, w4=0.052, Vimp=0.035): Q_Xray=0.2969, Q_Mesaros=0.2950 | <cos4phi>=+0.177, 4-fold_enh=1.23x, frac_4a0_bonds=0.750 (||g||=1.8e-07)
+       UD70 bulk  (d0=0.031, w4=0.052, Vimp=0.035): Q_Xray=0.2812, Q_Mesaros=0.2800 | <cos4phi>=+0.408, 4-fold_enh=1.60x, frac_4a0_bonds=0.912 (||g||=1.3e-07)
+       OP96 lock  (d0=0.008, w4=0.052, Vimp=0.040): Q_Xray=0.2500, Q_Mesaros=0.2500 | <cos4phi>=+0.994, 4-fold_enh=3.00x, frac_4a0_bonds=1.000 (||g||=1.8e-07)
+       Surface STM(d0=0.000, w4=0.060, Vimp=0.065): Q_Xray=0.2500, Q_Mesaros=0.2500 | <cos4phi>=+0.993, 4-fold_enh=3.00x, frac_4a0_bonds=1.000 (||g||=2.7e-07)
+  [4B] 2D Brazovskii + 4-Fold Lock-In Azimuthal Softening (Scott 2023: Q_CO=0.290 r.l.u.):
+       phi= 0.0 deg: Brazovskii+4fold Q_soft=0.2850 (dE=13.3 meV) | Pure-Dir Q_soft=0.2850 (dE= 9.5 meV)
+       phi=25.0 deg: Brazovskii+4fold Q_soft=0.2850 (dE= 6.9 meV) | Pure-Dir Q_soft=0.3100 (dE= 1.3 meV)
+       phi=30.0 deg: Brazovskii+4fold Q_soft=0.2850 (dE= 5.3 meV) | Pure-Dir Q_soft=0.3350 (dE= 1.0 meV)
+       phi=35.0 deg: Brazovskii+4fold Q_soft=0.2800 (dE= 3.7 meV) | Pure-Dir Q_soft=0.4500 (dE= 0.9 meV)
+       phi=45.0 deg: Brazovskii+4fold Q_soft=0.4500 (dE= 0.8 meV) | Pure-Dir Q_soft=0.4500 (dE= 0.8 meV)
+  SUITE 4 PASSED!
+
+================================================================================
+SUITE 5: MICROSCOPIC 2D Bi-2212 BdG SUPERCELL & M1/M2/M3 DISCRIMINANTS
+================================================================================
+  [5A] Microscopic Bi-2212 BdG Supercell (Lx=20, BdG E/-E symmetry err = 2.78e-15):
+       Discommensurated 4a0 (Q_CO=0.300, Delta_CDW=45 meV), Normal 60 meV:
+         Bare Im Pi0: q=0.25 -> 0.7999, q=0.30 -> 0.2145 (3.73x CDW-gap dip at Q_CO!)
+         RPA  Re chi: q=0.25 -> 4.6838, q=0.30 -> 9.4886 (2.03x collective peak at Q_CO!)
+         Umklapp:     |Pi0(0.30, 0.25)| = 2.16e-15 (exact 0), |Pi0(0.30, 0.10)| = 0.0828 (vs 8.86e-16 in commensurate 4a0)
+       Near-QCP fluctuating CDW (Delta_CDW=8 meV), 25 meV Landau damping (q=0.25 / q=0.30):
+         Normal = 0.1320 / 0.1039 -> d-wave SC (2Delta=80 meV) = 0.0867 / 0.0518 (1.52x / 2.01x reduction!)
+  [5B] Quantitative Falsifiable Discriminants (M1 vs M2 vs M3):
+       - M1 (Disconnected 4a0 patches):  Q_soft = 0.250 (RULED OUT by Bi-2212 UD45/UD70 RIXS!)
+       - M2 (Bulk coupled MPT-FL DCs):   Q_soft tracks Q_CO(p); optical edge mirror at 2Q_0-Q_CO=0.20;
+                                         umklapp |Pi0(Q_CO, Q_CO-4d)| > 0; T-crossover toward 0.25 at T*;
+                                         stronger pinning/lock-in recovers LSCO x=0.15 near-0.25 softening.
+       - M3 (Uniform bulk IC + surf 4a0):Q_soft tracks Q_CO(p); ZERO 2Q_0-Q_CO optical edge mirror;
+                                         ZERO Q_CO-4d umklapp satellite; no bulk 4a0 lock-in without surf.
+  SUITE 5 PASSED!
+
+================================================================================
+ALL VERIFICATION CHECKS PASSED! (Elapsed: 327.35s)
+================================================================================
