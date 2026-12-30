@@ -61,3 +61,67 @@ delta gamma, multiplicative DA change, exponent shift 0.16 0.9731732751857406 -0
 delta gamma, multiplicative DA change, exponent shift 0.32 0.9470662235357412 -0.07846278532231918
 delta gamma, multiplicative DA change, exponent shift 0.64 0.8969344317622505 -0.15692557064463836
 delta gamma, multiplicative DA change, exponent shift 0.96 0.8494563050482506 -0.23538835596695754
+q A right-end sign radius 4.442564932627465
+conditional one-sided p upper 0.0009434556399295484
+target minus 0.5 necessary box radius 3.107477845230287 minimum 0.04451789653615425 signed coefficients [ 0.2736  -0.71219 -0.46397]
+conditional one-sided p upper 0.0004054812297772749
+target minus 0.25 necessary box radius 3.3490257923870326 minimum 0.03646358560651413 signed coefficients [ 0.27046 -0.72161 -0.49537]
+conditional one-sided p upper 0.00019806594598335614
+target minus 0.0 necessary box radius 3.5426474534251056 minimum 0.030007355781045825 signed coefficients [ 0.26795 -0.72916 -0.52054]
+box 1.0 slope range -4.490814515401009e-05 0.42786955663023885
+box 2.0 slope range -0.1396805958085331 0.7907063987000128
+q J right-end sign radius 2.313001451581545
+conditional one-sided p upper 0.051579377107803526
+target minus 0.5 necessary box radius 1.629729147435774 minimum 0.025363798732493555 signed coefficients [ 0.15195 -0.35845 -0.38484]
+conditional one-sided p upper 0.040091429218065744
+target minus 0.25 necessary box radius 1.7496260686191831 minimum 0.020913096780885036 signed coefficients [ 0.15093 -0.36348 -0.41241]
+conditional one-sided p upper 0.03238141235697745
+target minus 0.0 necessary box radius 1.8468917910475957 minimum 0.017302489132549094 signed coefficients [ 0.1501  -0.36757 -0.43479]
+box 1.0 slope range -0.264613273845814 0.6981201589274147
+box 2.0 slope range -0.48969136588514905 2.536834438593686
+q B right-end sign radius 0.21923513957537807
+conditional one-sided p upper 0.4192242504182559
+target minus 0.5 necessary box radius 0.20387843074221626 minimum 0.001652177670823271 signed coefficients [ 0.01148 -0.01408 -0.08029]
+conditional one-sided p upper 0.4181875574247268
+target minus 0.25 necessary box radius 0.2065323281277274 minimum 0.0013666536012694284 signed coefficients [ 0.0114  -0.0144  -0.08185]
+conditional one-sided p upper 0.41734204346995957
+target minus 0.0 necessary box radius 0.2086978906017918 minimum 0.0011336678747512735 signed coefficients [ 0.01134 -0.01467 -0.08313]
+q D right-end sign radius 0.1815789317811452
+conditional one-sided p upper 0.4822681643892076
+target minus 0.5 necessary box radius 0.04446176518974943 minimum 0.04012864121656649 signed coefficients [ 0.37609 -1.51001  1.02441]
+conditional one-sided p upper 0.4729599208735276
+target minus 0.25 necessary box radius 0.06783140751947121 minimum 0.03328929341117115 signed coefficients [ 0.37508 -1.52052  0.98469]
+conditional one-sided p upper 0.46533543641588326
+target minus 0.0 necessary box radius 0.08700080425262659 minimum 0.027679187375833317 signed coefficients [ 0.37426 -1.52915  0.9521 ]
+g A right-end sign radius 2.975619245600792
+conditional one-sided p upper 0.05087856047285273
+target minus 0.5 necessary box radius 1.6363941585863078 minimum 0.03933902137279865 signed coefficients [ 0.24809 -0.70527 -0.21664]
+conditional one-sided p upper 0.029862325564241544
+target minus 0.25 necessary box radius 1.882820845136629 minimum 0.032100369123054626 signed coefficients [ 0.24464 -0.7139  -0.23586]
+conditional one-sided p upper 0.018807877105635012
+target minus 0.0 necessary box radius 2.0790173672968 minimum 0.026337201113908557 signed coefficients [ 0.24189 -0.72077 -0.25116]
+box 1.0 slope range 0.3272970538953712 1.045416373279977
+box 2.0 slope range 0.12959943506728888 1.8925470485534763
+g J right-end sign radius 2.5953402594659747
+conditional one-sided p upper 0.08499440260347026
+target minus 0.5 necessary box radius 1.3722397808399664 minimum 0.02465392790271839 signed coefficients [ 0.14649 -0.33393 -0.41095]
+conditional one-sided p upper 0.056074902574130336
+target minus 0.25 necessary box radius 1.5886040859585342 minimum 0.020292691788162006 signed coefficients [ 0.14532 -0.33913 -0.43475]
+conditional one-sided p upper 0.03890133422841375
+target minus 0.0 necessary box radius 1.7635802904711153 minimum 0.016765711947887153 signed coefficients [ 0.14438 -0.34333 -0.45399]
+box 1.0 slope range 0.2454367177437463 1.1682693175941692
+box 2.0 slope range 0.0016043493987161206 2.447341852262841
+g B right-end sign radius 0.24711270651989334
+conditional one-sided p upper 0.43415744846813537
+target minus 0.5 necessary box radius 0.16579930010331567 minimum 0.005666592114248078 signed coefficients [ 0.03269  0.03224 -0.48041]
+conditional one-sided p upper 0.42857081718882284
+target minus 0.25 necessary box radius 0.18001392733414828 minimum 0.0046759990727937165 signed coefficients [ 0.03234  0.03106 -0.48464]
+conditional one-sided p upper 0.4240425614241195
+target minus 0.0 necessary box radius 0.19156223990637644 minimum 0.0038712169361383476 signed coefficients [ 0.03205  0.0301  -0.48809]
+g D right-end sign radius 0.468872644328097
+conditional one-sided p upper 0.34983124817873135
+target minus 0.5 necessary box radius 0.38577610111237354 minimum 0.011470896515204321 signed coefficients [ 0.2922  -2.31573  4.77565]
+conditional one-sided p upper 0.34460007613910226
+target minus 0.25 necessary box radius 0.39994075682890917 minimum 0.009120784469948762 signed coefficients [ 0.2918  -2.31998  4.76007]
+conditional one-sided p upper 0.3403313593761988
+target minus 0.0 necessary box radius 0.4115589583284478 minimum 0.007182172126378943 signed coefficients [ 0.29148 -2.32347  4.74729]

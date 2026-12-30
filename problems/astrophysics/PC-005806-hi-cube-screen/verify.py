@@ -13,7 +13,7 @@ def disk(inc):
     y=Y/np.cos(np.deg2rad(inc))
     return sn,np.hypot(X,y),np.arctan2(y,X)
 
-def mock(idx,case):
+def mock(idx,case,aligned=False):
     # Identities 0..11 calibrate, 12..23 are new disks.
     inc,az,beam,snr=grid[case]
     sn,r,th=disk(inc)
@@ -26,7 +26,7 @@ def mock(idx,case):
     def vc(r):
         return V0*r/np.sqrt(core**2+r**2)
     base=np.sqrt(np.maximum(0.,vc(r)**2-6**2*r**2/length**2))
-    angle=th-phase-np.deg2rad(az)
+    angle=th-(0 if aligned else phase)-np.deg2rad(az)
     mode=idx%6
     profile=np.exp(-r**2/(2*length**2))
     m=[.03,.22,.07,.30,.08,.05][mode]
@@ -161,3 +161,55 @@ else:
     print("Usable disk resamples",len(series))
     for z in np.quantile(series,[.025,.975],axis=0):
         print("FA, FR, balanced: %.4f %.4f %.4f"%tuple(z))
+# Fresh, line-of-nodes aligned cohort. Preserve the random draw sequence.
+def evaluate(label,rows):
+    score,good=np.array([truth[j] for j in rows]).T
+    good=good.astype(bool)
+    a,b,c,d=metric(good,score<=cut)
+    if b*d:
+        z=score[good,None]-score[~good][None,:]
+        auc='%.5f'%((z<0).mean()+.5*(z==0).mean())
+    else:
+        auc='NA'
+    print(label,'FA',a,'/',b,'FR',c,'/',d,'AUC',auc)
+for m in range(6):
+    evaluate('original-mode-%d'%m,[i for i in test if i[0]%6==m])
+new=[]
+for idx in range(24,96):
+    for case,config in enumerate(grid):
+        cube,ref=mock(idx,case,True)
+        score,estimate,col,vel=observe(cube,config[0])
+        error=np.sqrt(np.mean((estimate/ref-1)**2))
+        truth[idx,case]=[score,error<=.15]
+        new.append((idx,case))
+evaluate('aligned',new)
+for m in range(6):
+    evaluate('aligned-mode-%d'%m,[i for i in new if i[0]%6==m])
+for az in [0,45,90,135]:
+    evaluate('aligned-az-%d'%az,[i for i in new if grid[i[1]][1]==az])
+# Retain the random phase too and bin the *actual* angle, modulo 180 degrees.
+# The first harmonic changes sign across a half turn, so this separately tests
+# variation of that sign and of the angles within a bin.
+rrows=[]
+azimuth={}
+for idx in range(24,96):
+    rng=np.random.default_rng(580600+idx)
+    rng.random(3)
+    phi=rng.uniform(0.,360.)
+    for case,config in enumerate(grid):
+        cube,ref=mock(idx,case)
+        score,estimate,col,vel=observe(cube,config[0])
+        error=np.sqrt(np.mean((estimate/ref-1)**2))
+        key=(idx,case)
+        truth[key]=[score,error<=.15]
+        azimuth[key]=int((phi+config[1]+22.5)//45)%4*45
+        rrows.append(key)
+evaluate('binned',rrows)
+for az in [0,45,90,135]:
+    rows=[i for i in rrows if azimuth[i]==az]
+    assert len(rows)==864
+    evaluate('binned-az-%d'%az,rows)
+for m in range(6):
+    evaluate('binned-mode-%d'%m,[i for i in rrows if i[0]%6==m])
+for az in [0,45,90,135]:
+    evaluate('legacy-offset-%d'%az,[i for i in rrows if grid[i[1]][1]==az])

@@ -17,3 +17,35 @@ Matched visual FA 4 / 20 FR 2 / 28 BER 0.1357
 Usable disk resamples 3000
 FA, FR, balanced: 0.0833 0.0179 0.0749
 FA, FR, balanced: 0.5360 0.2476 0.3356
+original-mode-0 FA 0 / 0 FR 0 / 96 AUC NA
+original-mode-1 FA 0 / 0 FR 0 / 96 AUC NA
+original-mode-2 FA 32 / 70 FR 10 / 26 AUC 0.69396
+original-mode-3 FA 1 / 48 FR 12 / 48 AUC 0.93142
+original-mode-4 FA 0 / 96 FR 0 / 0 AUC NA
+original-mode-5 FA 48 / 72 FR 6 / 24 AUC 0.32812
+aligned FA 451 / 1492 FR 365 / 1964 AUC 0.85977
+aligned-mode-0 FA 0 / 0 FR 0 / 576 AUC NA
+aligned-mode-1 FA 0 / 0 FR 0 / 576 AUC NA
+aligned-mode-2 FA 146 / 434 FR 2 / 142 AUC 0.66528
+aligned-mode-3 FA 17 / 194 FR 215 / 382 AUC 0.79006
+aligned-mode-4 FA 0 / 576 FR 0 / 0 AUC NA
+aligned-mode-5 FA 288 / 288 FR 148 / 288 AUC 0.00101
+aligned-az-0 FA 155 / 299 FR 2 / 565 AUC 0.73128
+aligned-az-45 FA 0 / 288 FR 218 / 576 AUC 0.94611
+aligned-az-90 FA 144 / 576 FR 0 / 288 AUC 1.00000
+aligned-az-135 FA 152 / 329 FR 145 / 535 AUC 0.76805
+binned FA 532 / 1632 FR 215 / 1824 AUC 0.89620
+binned-az-0 FA 135 / 287 FR 86 / 577 AUC 0.80008
+binned-az-45 FA 28 / 346 FR 115 / 518 AUC 0.94729
+binned-az-90 FA 221 / 576 FR 0 / 288 AUC 1.00000
+binned-az-135 FA 148 / 423 FR 14 / 441 AUC 0.89555
+binned-mode-0 FA 0 / 0 FR 0 / 576 AUC NA
+binned-mode-1 FA 0 / 0 FR 0 / 576 AUC NA
+binned-mode-2 FA 198 / 410 FR 92 / 166 AUC 0.57279
+binned-mode-3 FA 4 / 266 FR 92 / 310 AUC 0.93784
+binned-mode-4 FA 0 / 576 FR 0 / 0 AUC NA
+binned-mode-5 FA 330 / 380 FR 31 / 196 AUC 0.39954
+legacy-offset-0 FA 118 / 366 FR 98 / 498 AUC 0.87344
+legacy-offset-45 FA 144 / 471 FR 20 / 393 AUC 0.93988
+legacy-offset-90 FA 133 / 403 FR 63 / 461 AUC 0.88411
+legacy-offset-135 FA 137 / 392 FR 34 / 472 AUC 0.88762

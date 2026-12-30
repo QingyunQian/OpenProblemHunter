@@ -9,3 +9,7 @@ This is a retrospective record of public mathematical work and observed checks, 
 * 07:18:50 UTC. Repeated the fixed computation with a whole-galaxy bootstrap. Counts reproduced. All 3000 bootstrap draws had both outcome classes.
 
 The problem and the prior work used here are linked in [README.md](README.md). The verifier and its [captured output](check.txt) are included for independent review.
+
+## Revision · 2026-12-30
+
+Kept the threshold and the blinded comparison fixed. Separated nominal offsets from angles relative to the line of nodes. Repeated the random-phase and aligned tests with disk identities 24–95 on a remote CPU. Added mode-specific rates and AUC including a severe failure for the projected streaming mode.

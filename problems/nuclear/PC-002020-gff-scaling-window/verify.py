@@ -91,3 +91,34 @@ beta=log(log(2/.154**2)/log(1/.154**2))/log(2)
 for delta in [.08,.16,.32,.64,.96]:
     print('delta gamma, multiplicative DA change, exponent shift',
           delta,2**(-beta*delta),-beta*delta)
+# Simultaneous marginal-error boxes. Endpoint ratio cuts are linear in z coefficients.
+for part in ('q','g'):
+    a,j,dd=[np.array(row)[:,2:] for row in d[part]]
+    for k,(coef,scale) in enumerate([a,j,np.array([2*j[0]-a[0],2*j[1]+a[1]]),dd]):
+        sign=-1. if k==3 else 1.
+        c=coef*sign
+        basis=lambda t:np.array([1.,t,t*t])
+        lo,hi=z(1.),z(2.)
+        def lowval(c):
+            pts=[lo,hi]
+            if c[2]>0:pts.append(np.clip(-c[1]/(2*c[2]),lo,hi))
+            return min(c@basis(t) for t in pts)
+        rflip=c@basis(hi)/(scale@basis(hi))
+        print(part,'AJBD'[k],'right-end sign radius',rflip)
+        assert lowval(c)>0
+        for tol in [.5,.25,0.]:
+            ratio=2.**(targets[k]-tol-corr()[k])
+            w=basis(lo)-ratio*basis(hi)
+            r=-(c@w)/(scale@abs(w))
+            witness=c+r*scale*np.sign(w)
+            assert abs(witness@w)<1e-12 and 0<r<rflip and lowval(witness)>0
+            from math import erfc
+            print("conditional one-sided p upper",.5*erfc(r/sqrt(2)))
+            print('target minus',tol,'necessary box radius',r,'minimum',lowval(witness),'signed coefficients',witness)
+        if k<2:
+            for radius in [1.,2.]:
+                if lowval(c-radius*scale)>0:
+                    from itertools import product
+                    cc=c+radius*scale*np.array(list(product([-1.,1.],repeat=3)))
+                    p=np.log2((cc@basis(lo))/(cc@basis(hi)))+corr()[k]
+                    print('box',radius,'slope range',p.min(),p.max())
