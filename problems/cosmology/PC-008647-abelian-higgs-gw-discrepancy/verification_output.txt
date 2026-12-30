@@ -1,0 +1,64 @@
+============================================================================
+PC-008647 INDEPENDENT VERIFICATION & LIVE 3D LATTICE REPLAY SUITE
+============================================================================
+OpenMP thread budget: 24
+
+[BUILD] Compiling src/bps_modes.cpp and src/ah_gw_solver.cpp...
+  Build succeeded (zero external dependencies beyond libc++/libgomp).
+
+[CHECK 1] Theorem 1A/1C: Exact Nielsen-Olesen Vortex, Bound Modes & Form Factors
+  BPS mu/v^2          = 6.28318466 (2pi rel err = 1.02e-07)
+  BPS energy split    = fD=0.584647, fB=0.207677, fV=0.207677 (virial err=1.00e-06)
+  Rigid-BPS GW split  = S:34.18%  G:17.25%  SxG:+48.57%  (G/S = 0.5047)
+  Bound mode omega_b  = 0.881745 m_s (omega_b/2 = 0.440873 m_s)
+  2611.26013 EFT      = kappa_S=1.201041, kappa_V=2.724235, kappa_Omega=-1.951599, g_SV=0.086472
+  BPS identity err    = |wb*kV/2 - kS|/kS = 1.11e-07
+  Quadrupole F_m2(b=1)= 0.00e+00 (exact Bogomol'nyi cancellation)
+  Tension screening   = [mu(beta=0.025)/mu(beta=1)]^2 = 4.615x IR suppression at beta=1
+  UV window ratio     = |F_tot(b=1)|^2 / |F_tot(b=0.025)|^2 = 10.43x (k=0.7ms), 27.31x (k=1.0ms)
+  -> CHECK 1 PASSED.
+
+[CHECK 2] Live 3D Isolated Critical-Coupling Loop (Collapse -> Core Annihilation)
+  Gauss err = 1.19e-14, Energy drift = 0.078%, final n_pierced = 0
+  Smooth collapse (step=80, tau=6.4): Core=100.1%, Rad=0.0%, S=36.1%, G=16.3%, SxG=+47.6%
+  Post-annihilation (step=200, tau=16.0): k_pk/ms=0.821, Rad=39.5%, S=145.6%, G=118.4%, SxG=-164.0% (SIGN FLIP!)
+  Smooth Core/NG vs analytical |F_tot(k/ms)|^2 median rel err (0.25..1.2 ms) = 7.5%
+  -> CHECK 2 PASSED.
+
+[CHECK 3] Theorem 1B: Live 3D Bound Shape-Mode Resonance & Derrick-Virial Gauge Shift
+  Resonant bin k/ms=0.977 (near wb=0.882): Om_shape/Om_zero = 3.35x
+  Resonant S:G:SxG = 24.3% : 26.1% : +49.6%  (G/S = 1.072 vs rigid-BPS 0.505)
+  -> CHECK 3 PASSED.
+
+[CHECK 4] Theorem 2: Live 3D Expanding RD Networks (N=64^3, ln(ms/H)=3.85, matched IC)
+  [b1        ] ln=3.85 xi=0.46 gauss=1.6e-13 | kpk/ms=0.770(36.2H) Om_pk=2.22e+03 IR=4.34e+02 UV/IR=5.11 | @pk: C=97.1% R=0.8% S=15.4% G=43.9% SG=+40.7% (Csg=+0.78)
+  [b0025     ] ln=3.85 xi=0.24 gauss=5.2e-15 | kpk/ms=0.243(11.4H) Om_pk=1.27e+03 IR=1.01e+03 UV/IR=0.65 | @pk: C=64.0% R=20.6% S=66.6% G=15.8% SG=+17.6% (Csg=+0.27)
+  [bng       ] ln=3.85 xi=0.13 gauss=7.2e-19 | kpk/ms=0.243(11.4H) Om_pk=1.40e+03 IR=9.18e+02 UV/IR=0.43 | @pk: C=51.4% R=46.6% S=100.0% G=0.0% SG=+0.0% (Csg=+0.23)
+  [b1_trackNG] ln=3.85 xi=0.46 gauss=1.6e-13 | kpk/ms=0.770(36.2H) Om_pk=2.28e+03 IR=3.57e+02 UV/IR=6.37 | @pk: C=97.4% R=0.8% S=15.6% G=43.3% SG=+41.1% (Csg=+0.79)
+  [b1_trackNG] IR (k/ms=0.139): |h_core-h_NG|^2/tot=4.7%, G/S=0.47 (rigid BPS=0.505)
+  [b1_trackNG] PK (k/ms=0.770): |F_tot|^2*NG/tot=22.6%, G/S=2.77 (5.5x rigid BPS!)
+  IR gauge-screening suppression: raw IR(bng)/IR(b1) = 2.11x, per-xi = 7.26x
+  -> CHECK 4 PASSED.
+
+[CHECK 5] Live 3D Constant-Width PRS (s=0) Control at beta=1
+  [PRS s=0, b=1] ln=2.95 | kpk/ms=0.608(11.6H) UV/IR=1.72 | @pk: C=101.4% R=0.2% S=35.2% G=21.0% SG=+43.8% (G/S=0.60)
+  -> CHECK 5 PASSED.
+
+[CHECK 6] Theorem 3: Two-Component RD-Integral Model vs Live Lattice & arXiv:2507.00685v2 Fig. 2
+  Live N=64 beta=1 lattice (ln=3.85): Pure NG f_diff = 0.2367 -> Two-Component f_diff = 0.0766
+  2507.00685 Fig. 2 beta=1    (ln=5.5): Pure NG f_diff = 0.2783 -> Two-Component f_diff = 0.0438 (pred peak u=0.30)
+  2507.00685 Fig. 2 beta=0.025(ln=5.5): Exact [mu]^2 & |F_tot(0.025)|^2 -> f_diff = 0.0451 (pred peak shifts to IR u=0.10)
+  -> CHECK 6 PASSED.
+
+[CHECK 7] Theorem 4: Asymptotic Large-(m_s/H) Scaling & Persistence Verdict
+  ln(ms/H)= 3.85 | Om(10H)=3.70e-04 (NG= 14.2%) | Om(0.5ms)=1.54e-03 (Core-UV= 92.9%) | (H/ms)^2=4.5e-04
+  ln(ms/H)= 5.50 | Om(10H)=1.57e-04 (NG= 38.1%) | Om(0.5ms)=2.66e-03 (Core-UV= 98.3%) | (H/ms)^2=1.7e-05
+  ln(ms/H)= 8.00 | Om(10H)=7.30e-05 (NG= 86.3%) | Om(0.5ms)=2.90e-03 (Core-UV= 99.9%) | (H/ms)^2=1.1e-07
+  ln(ms/H)=12.00 | Om(10H)=6.54e-05 (NG= 99.7%) | Om(0.5ms)=3.05e-03 (Core-UV=100.0%) | (H/ms)^2=3.8e-11
+  ln(ms/H)=20.00 | Om(10H)=6.69e-05 (NG=100.0%) | Om(0.5ms)=3.18e-03 (Core-UV=100.0%) | (H/ms)^2=4.2e-18
+  Loop-accumulation dominance factor (G*mu)^(-3/2) at G*mu=1e-10: 1.0e+15
+  -> CHECK 7 PASSED.
+
+============================================================================
+ALL 7 VERIFICATION CHECKS PASSED IN 213.6s.
+============================================================================
