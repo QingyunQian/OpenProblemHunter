@@ -1,0 +1,10 @@
+alpha phi drive edge corner omega_edge omega_corner excess approximation 0.1 0.1068 31 31.00275 40.78792 0.59888 0.60214 0.31562 28.6729
+alpha phi drive edge corner omega_edge omega_corner excess approximation 0.1 0.1357 41.33 41.32307 55.63541 0.87818 0.88823 0.34635 42.95132
+alpha phi drive edge corner omega_edge omega_corner excess approximation 0.1 0.1714 62 61.99158 84.62993 1.33924 1.35168 0.36518 70.46367
+alpha phi drive edge corner omega_edge omega_corner excess approximation 0.1 0.2123 103.33 103.28462 141.5501 2.07031 2.06547 0.37049 124.65521
+alpha phi drive edge corner omega_edge omega_corner excess approximation 0.1 0.2645 206.67 206.66131 281.91374 3.4275 3.33958 0.36413 260.04923
+alpha phi drive edge corner omega_edge omega_corner excess approximation 0.02 0.1246 30.27 30.26218 42.06978 0.70697 0.72858 0.39018 31.27843
+alpha phi drive edge corner omega_edge omega_corner excess approximation 0.5 0.2255 196.16 196.2558 248.4453 2.92984 2.79069 0.26593 224.16507
+alpha phi drive edge corner omega_edge omega_corner excess approximation 2 0.27 897.75 897.53271 1024.78861 6.96497 6.15673 0.14178 973.49255
+alpha phi drive edge corner omega_edge omega_corner excess approximation 0.02 0.1829 62 62.03023 87.28565 1.43085 1.46154 0.40715 73.76408
+alpha phi drive edge corner omega_edge omega_corner excess approximation 0.5 0.1643 103.33 103.37132 128.12708 1.58052 1.52012 0.23948 107.17314

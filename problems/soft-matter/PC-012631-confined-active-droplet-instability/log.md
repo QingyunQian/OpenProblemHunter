@@ -25,3 +25,10 @@
 ## 3. Final Verification
 
 - Executed the complete 8-suite verification program `verify_all.py` deterministically on an isolated Linux compute environment and archived its full output in `verification_output.txt`: all 8 suites passed with zero warnings and zero failed assertions.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14307#issuecomment-8211669408) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/30ed160f84490426a32eea6e57dcf40b75a7a679/problems/soft-matter/PC-012631-confined-active-droplet-instability). The referee identified the missing modes. The new study tests both vertical parities for m=1,2,3, retaining complex eigenvalues, in both interface models at two resolutions.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

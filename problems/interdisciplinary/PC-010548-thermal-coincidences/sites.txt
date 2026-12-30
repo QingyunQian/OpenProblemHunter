@@ -1,0 +1,18 @@
+sha256 2e092498dde2d71d9130ded1496a2a82db83474607f64bb434fa51915a95a024
+b'hours since 1800-01-01 00:00:0.0' None None
+site 35 117.5
+train, test, calibration alarms per channel 4873 8951 244 threshold [1.15885142 1.92226577 1.75770026]
+fixed joint RT RD, product ratios, adjusted ratios [154  40] [2.42844 0.68071] [2.37308 0.82739]
+equal joint RT RD, product ratios, adjusted ratios [84 15] [3.74623 0.66897] [3.64581 0.87589]
+site 35 120
+train, test, calibration alarms per channel 4873 8951 244 threshold [1.09439171 1.92226577 1.75770026]
+fixed joint RT RD, product ratios, adjusted ratios [226  82] [3.59097 1.40609] [2.75627 1.43855]
+equal joint RT RD, product ratios, adjusted ratios [135  36] [6.02073 1.60553] [4.19884 1.57677]
+site 32.5 117.5
+train, test, calibration alarms per channel 4873 8951 244 threshold [1.02265182 1.92226577 1.75770026]
+fixed joint RT RD, product ratios, adjusted ratios [208  73] [4.43541 1.67992] [2.94434 1.47808]
+equal joint RT RD, product ratios, adjusted ratios [140  37] [6.24372 1.65013] [4.00624 1.52771]
+site 32.5 120
+train, test, calibration alarms per channel 4873 8951 244 threshold [1.02393669 1.92226577 1.75770026]
+fixed joint RT RD, product ratios, adjusted ratios [206  82] [3.71338 1.59519] [2.4766  1.44726]
+equal joint RT RD, product ratios, adjusted ratios [99 22] [4.4152  0.98116] [3.20024 1.22025]

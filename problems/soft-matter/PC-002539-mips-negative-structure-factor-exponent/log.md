@@ -25,3 +25,10 @@
 
 ## Phase 5: End-to-End Verification & Packaging
 - Packaged all 5 analytical, forensic, Ising-control, and 3D ABP trajectory checks into self-contained `verify_all.py` reading the 24 archived raw CSV files in `data/`.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14023#issuecomment-8209176115) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/57f37df57fa3a2caf3ba09ee52a882fc898c234d/problems/soft-matter/PC-002539-mips-negative-structure-factor-exponent). All twelve archived runs are included. The new script checks windows of three through seven populated shells and deletes contiguous time blocks in place of the earlier independent-frame error bars.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

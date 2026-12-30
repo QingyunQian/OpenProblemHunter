@@ -1,22 +1,25 @@
-# PC-10548 · False coincidences of thermal and moisture anomaly channels
+# PC-10548 · Four-cell sensitivity of radiation, temperature and dryness coincidences near Los Angeles
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Physics Commons question](https://openrsi.foundation/openrsi-physics/commons/p/PC-010548/) · **Full solution**
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-010548/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14259#issuecomment-8210792287) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/fbe7843d1a21fff9c5857d8665e4955250ff8052/problems/interdisciplinary/PC-010548-thermal-coincidences)
 
-A 39-year southern California panel compares satellite outgoing longwave radiation, airport maximum temperature and low dew point on earthquake-negative days. At equal alarm margins of 448 days per channel over 8,951 validation days, the joint counts are 84, 15 and 79 against about 22.4 from independence. Fixed earlier thresholds and calendar-year updates give the same ordering. These comparisons do not test predictive skill.
+**Partial result.** Across four nearby OLR cells the equal-marginal radiation–dryness coincidence counts are 15, 36, 37 and 22. Fixed-threshold joint/product ratios range from 0.681 to 1.680. Radiation–temperature exceeds its product benchmark at every site.
 
-Run `python3 verify.py` with NumPy and SciPy to reproduce the thresholds, pair counts, conditional comparisons and year-block checks from [panel.csv](panel.csv). Run `python3 verify.py --raw` in a writable copy with netCDF4, cftime, curl and about 500 MB available to rebuild the panel via [prepare.py](prepare.py). The original source files are cached under their local filenames. The USGS catalogue and historical station series may be revised. The included analysis snapshot has SHA-256 `08cfaca145a31134deaa70178733b7acd437c0d79688eea418b4f301df8c5f65`. The tested package versions were NumPy 2.2.6, SciPy 1.15.3 and netCDF4 1.7.6.
+Partial regional false-alarm comparison of three observables only. The apparent radiation–dryness deficit is grid dependent. No independence verdict for ionospheric or ground electromagnetic monitors or earthquake prediction skill follows.
 
-### Data credits
+The new four-cell calculation holds the station, date mask, event exclusions and calibration algorithm fixed, changing only the satellite series. The reference column is checked against the archived panel.
 
-- Interpolated OLR data provided by NOAA Physical Sciences Laboratory, Boulder, Colorado, USA. Daily mean 35° N, 117.5° W.
-- NOAA National Centers for Environmental Information, 1999, Global Surface Summary of the Day, version 1.0, station 72295023174, 1981–2019. Accessed 29 December 2026.
-- US Geological Survey earthquake catalogue, query in [the analysis](proof.md), accessed 29 December 2026.
-- Daily maximum calculated from the eight Kp values in the [GFZ file](https://kp.gfz.de/app/files/Kp_ap_Ap_SN_F107_since_1932.txt). Geomagnetic Observatory Niemegk, GFZ Helmholtz Centre for Geosciences, CC BY 4.0. Matzka, Bronkalla, Tornow, Elger and Stolle (2021), Geomagnetic Kp index, v1.0, GFZ Data Services. See [Matzka et al. (2021), Space Weather](https://doi.org/10.1029/2020SW002641). No sunspot values are used.
+[Derivation](proof.md) · [Record](log.md)
 
-Original source data retain their upstream terms.
+## Reproduction
 
-[Proof](proof.md) · [Research record](log.md)
+Python 3.11+ with h5py, NumPy and SciPy. Run python3 -B sites.py olr.nc with the [NOAA daily OLR file](https://downloads.psl.noaa.gov/Datasets/interp_OLR/olr.day.mean.nc) and supplied panel.csv. Compare its digest and all rows in [sites.txt](sites.txt). The earlier prepare.py describes the station and catalog join. The historical solver outputs and pass messages belong to the earlier version. Where they differ, this revision supersedes their interpretations.
 
-Text and data CC BY 4.0. Code, where present, Apache-2.0.
+## Sources
+
+[Official statement](https://openrsi.foundation/openrsi-physics/commons/p/PC-010548/)
+
+[NOAA PSL interpolated OLR](https://psl.noaa.gov/data/gridded/data.interp_OLR.html) · [Daily OLR file](https://downloads.psl.noaa.gov/Datasets/interp_OLR/olr.day.mean.nc) · [NOAA GSOD documentation](https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ncdc%3AC00516) · [LAX station file, 1981 example](https://www.ncei.noaa.gov/data/global-summary-of-the-day/access/1981/72295023174.csv) · [USGS catalogue API](https://earthquake.usgs.gov/fdsnws/event/1/) · [Catalogue query](https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1981-01-01&endtime=2020-01-09&minlatitude=31.25&maxlatitude=36.25&minlongitude=-121.25&maxlongitude=-116.25&minmagnitude=5&eventtype=earthquake) · [GFZ Kp data](https://kp.gfz.de/en/data) · [GFZ source file](https://kp.gfz.de/app/files/Kp_ap_Ap_SN_F107_since_1932.txt) · [Matzka et al.](https://doi.org/10.1029/2020SW002641) · [Regional atmospheric study](https://nhess.copernicus.org/articles/13/27/2013/) · [Infrared anomaly analysis](https://www.mdpi.com/2072-4292/16/9/1542) · [Fidani](https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2021.673105/full)
+
+Text and data CC BY 4.0. Code Apache-2.0.

@@ -1,10 +1,8 @@
-# A vibronic cavity fit and the ambiguity of excited-state relaxation
+# PC-3750 · Two preparation controls for the vibronic doublet and a conditional rate degeneracy
 
-Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+**Partial result.** The rate degeneracy assumes complete upstream relaxation with no upstream radiation. The common-preparation fit misses peak structure at 25, 105 and 150 s. Neither the strength of direct cavity feeding nor an experimental relaxation fraction has been established.
 
-## What the spectra establish
-
-There is a quantitative fit in which the relative rates of $1'\to0'$ and $2'\to0'$ never change. In that fit their contribution to spectral redistribution is **zero**. The experimental fraction cannot be inferred from these spectra alone. In particular, comparing a field-weighted solution spectrum with a coupled spectrum does not isolate a change of branching ratios. Here is a fit to spectral intensities, followed by an exact reason for the ambiguity.
+The revision adds molecular-only and uncoupled controls on the same wavelength split. Both can score well without reproducing the sequence of observed doublets.
 
 ## Data and window
 
@@ -41,44 +39,20 @@ $$
 $$
 At zero detuning the real gap is $2\Re\sqrt{g^2-(\kappa-\gamma)^2/16}$. Maxima of the detected spectrum need not coincide with these real parts.
 
-## Spectral test
 
-I constrain $C$ to move monotonically red, fitting the first energy and nonnegative decrements. This is an inferred optical resonance, not a direct measurement of the dark-field peak. The initial value is in 1675–1705 meV. The fitted $g$ is allowed in 25–35 meV guided by the original peak fit. Widths are in meV. I compare three forms.
+## Common test
 
-1. A solution-filter control $S_{\rm sol}(\lambda)/[(E-C)^2+(\kappa/2)^2]$ with $\kappa=130$ and an independently adjustable $C$ per trace. It is a Lorentzian control using the solution data, not a replication of the original near-field calculation.
-2. A coupled response with a single common $u,v$ and $\kappa\in[60,130]$, $\gamma\in[30,110]$. The restriction on $\kappa$ selects a resolved-pole regime for the fitted parameters. It is a sensitivity choice.
-3. Independent reservoirs, $u=0$, with a freely fitted nonnegative relative input amplitude $v$ per exposure and the same shared $X,g,\kappa,\gamma$. I repeat this fit allowing $\kappa$ up to 210.
+At 15–150 s use every second wavelength for training and the intervening wavelengths for testing. In all fits profile out one offset and a nonnegative scale per spectrum on the training set. Use the same decreasing cavity-center parametrization allowing zero steps. Neighboring wavelengths are correlated, so the test is interpolation within the measured spectra. Let \(A=E-C+i\kappa/2,\ B=E-X+i\gamma/2\).
 
-For each parameter trial I eliminate the offset and nonnegative scale by linear least squares on alternating bins, weighting each trace by the reciprocal norm of its centered training data. I then predict the remaining bins with those same offsets and scales. The score is one minus held-out squared error divided by held-out variation about the training mean. This tests spectral interpolation. Adjacent bins are correlated and the score is not a prediction for a new cavity or a new detuning.
+* The earlier mixed model has score 0.94735. Its fitted C stays at 1658.63 meV from 70 to 105 s. It misses a second peak at 25, predicts one extra at 105 and misses the structure at 150. A stationary fitted C across these points is not a measurement of the tuning.
+* Molecular injection with detection in the cavity gives \(|g|^2/(\lambda^2|AB-g^2|^2)\) by the off-diagonal resolvent. Its scale absorbs the constant numerator. The best of three starts reaches the upper X and g limits, 1715 and 35 meV. At 55, 65, 70, 80 and 90 s there is a single maximum between 727.55 and 728.30 nm. The mean score is 0.92992. The doublet in the original fit therefore depends on extra preparation freedom within this comparison.
+* With g set to zero allow independent detected channels \(\lambda^{-2}(|A|^{-2}+b|B|^{-2})\), with the same center parametrization. At \(b=0.30034\) this reaches 0.92647. It misses the early 55 and 65 s doublets but does give two maxima at 70–90 s. Detection of both channels is an explicit alternative model.
 
-| model | $X$ | $g$ | $\kappa$ | $\gamma$ | real gap | mean held-out score, 15–150 s |
-|---|---:|---:|---:|---:|---:|---:|
-| solution filter | — | — |130| — | — |.775|
-| common preparation |1688.62|35.00|130|54.26|58.87|.947|
-| independent, variable input |1701.41|35.00|130|60.47|60.76|.967|
-| same, wider loss interval |1698.19|29.31|170.59|41.66|0|.969|
+## Rate identifiability
 
-The common preparation has $V_{xx}/V_{cc}=1.240$ and correlation .0611. Its ten fitted $C$ values are 1705, 1678, 1664, 1664, 1659, 1659, 1659, 1659, 1636 and 1636 meV to the nearest meV. This moves the resonance through the sideband and then red of it. At 55–90 s it resolves both maxima using unchanged preparation and relaxation. For comparison, the more flexible independent input fit captures the earlier split at 25 s. Selected maxima in nm follow, using prominence at least 1.8% of the profile range.
+Suppose each prepared upper state j feeds the same bright propagator with rate \(r_j>0\) and no competing channel. Then the time-integrated feed is \(\int_0^\infty p_j r_j e^{-r_j t}dt=p_j\), so changing the rates alone contributes zero in this model. If emission competes with rate \(e_j\), the bright weight is instead \(p_j r_j/(r_j+e_j)\) and the radiated upstream weight is \(p_j e_j/(r_j+e_j)\). Even the integrated weights are invariant under common rescaling of both rates for that state if line shapes are held fixed. Neither upstream spectra nor independent feed strengths are fitted here. Widths of tens of meV imply time scales of tens of femtoseconds, which do not establish complete relaxation on the cited 0.3 ps scale for a different transition. Accordingly no unconditional zero contribution is inferred.
 
-| time in s | data | common preparation | independent input, narrower loss range |
-|---:|---|---|---|
-|25|723.8, 750.8|723.8|720.1, 746.3|
-|55|724.6, 753.1|726.1, 751.6|722.3, 750.8|
-|65|726.1, 751.6|726.1, 751.6|723.1, 750.1|
-|70|725.3, 754.6|726.8, 753.8|724.6, 753.8|
-|80|725.3, 755.3|726.8, 753.8|725.3, 755.3|
-|90|725.3, 756.1|726.8, 753.8|726.8|
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-003750/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14248#issuecomment-8210787112) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/e30754a66b53dc5c6c8492ff188be86bcc03e2a9/problems/optics-photonics/PC-003750-vibronic-emission) · [Sources and checks](README.md)
 
-The fit is approximate. Both restricted-width fits reach the upper bounds for $g,\kappa$. Neither describes all late structure, particularly the broad 150 s peak at 742.55 nm for which they predict a split. The filter describes the early unsplit curves well, with scores .968 and .973 at 0 and 5 s, but falls to .617 at 90 s. Allowing larger loss can remove the real pole gap while retaining similar spectra with two maxima. The data alone therefore do not tightly fix the damping parameters. The table is evidence for the sufficiency of a coupled sideband description over the resolved interval, not a unique pole reconstruction.
 
-## Why branching rates are unidentifiable
-
-Complete the model by adding hot states $|e,1'\rangle$ and $|e,2'\rangle$. A weak pulse deposits expected populations $p_1,p_2$. Each relaxes incoherently to the same bright state $|x\rangle$ at rate $r_j>0$. Integrating the influx gives
-$$
-\int_0^\infty \big(r_1 p_1 e^{-r_1 t}+r_2p_2 e^{-r_2t}\big)\,dt=p_1+p_2.
-$$
-Each arrival triggers the same optical propagator. Thus for every pair of positive rates the entire integrated molecular spectral term is unchanged, even in absolute units for fixed pump and collection. This applies directly to the independent-reservoir fits. For the correlated model the hot-state contribution can be confined to the independent $v^2$ term. The covariance can be decomposed into a rank-one shared preparation and that independent term. An altered relative allocation $p_1:p_2$ at fixed sum also cancels. A cascade with unit eventual arrival probability gives the same conclusion. The verifier checks representative ratios from .001 to 1000.
-
-If other hot-state losses $\ell_j$ compete, the detected integrated molecular weight becomes proportional to $\sum_j p_j r_j/(r_j+\ell_j)$. Even for known $p_j$ a single sum generally leaves a continuum of rate pairs. With unknown pump coupling, a common change of that weight can also be absorbed into an input calibration. If distinct hot channels radiate before relaxing, the spectrum may carry additional information, but attribution then requires independently calibrated channel shapes and populations. The observations here do not force such an interpretation. An independently timed, state-selective measurement of the rise of the bright state would test the exponential influx above. It would probe precisely the part erased by time integration.
-
-Consequently the observed red redistribution can arise from the coupled optical transfer at fixed relaxation, and zero is an admissible relaxation contribution. A measured nonzero fraction, or a definite ratio of $1'\to0'$ and $2'\to0'$ rates, cannot be assigned from this detuning series.
+I thank [u9lyfish for independent checks and additional tests](https://github.com/OpenRSI-Foundation/physics-commons/issues/14248#issuecomment-8201472566), including blocked spectra and a gated measurement proposal. As the reviewer notes, the published text's 690 nm differs from the apparent solution peak near 668 nm. The cropped spectrum here begins above 672 nm and cannot resolve this difference.

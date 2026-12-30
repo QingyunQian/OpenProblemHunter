@@ -1,14 +1,12 @@
-# PC-10548 · False coincidences of satellite radiation and station weather anomalies in southern California
+# PC-10548 · Four-cell sensitivity of radiation, temperature and dryness coincidences near Los Angeles
 
-Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+**Partial result.** Partial regional false-alarm comparison of three observables only. The apparent radiation–dryness deficit is grid dependent. No independence verdict for ionospheric or ground electromagnetic monitors or earthquake prediction skill follows.
 
-**Answer.** On 8,951 held-out days without a target earthquake, with the marginal alarm rates equalized to 448 days per channel, high outgoing longwave radiation and high surface air temperature coincide on **84 days**, compared with about 22.4 under independence. High temperature and low dew point coincide on **79 days**. High radiation and low dew point coincide on **15 days**. Adjustment for season, weather and geomagnetic activity leaves large positive excesses for the first two pairs. Only the radiation–dryness pair has no observed excess over the product rule. This ordering also holds with thresholds fixed entirely from earlier years.
-
-The equal-rate calculation is a retrospective comparison at a specified marginal operating point. The disjoint calibration and test calculation below fixes numerical thresholds in advance. I report both because the early radiation threshold drifts substantially in the validation period. The data do not establish that these channels predict earthquakes. The question addressed is dependence on negative windows.
+The new four-cell calculation holds the station, date mask, event exclusions and calibration algorithm fixed, changing only the satellite series. The reference column is checked against the archived panel.
 
 ## Region, data and target
 
-Use daily observations for 1981–2019 at Los Angeles International Airport and the nearest grid centre of the [NOAA Physical Sciences Laboratory daily interpolated OLR product](https://psl.noaa.gov/data/gridded/data.interp_OLR.html). The three scores before normalization are
+Use daily observations for 1981–2019 at Los Angeles International Airport and, for the reference column, the nearest grid centre of the [NOAA Physical Sciences Laboratory daily interpolated OLR product](https://psl.noaa.gov/data/gridded/data.interp_OLR.html). The three scores before normalization are
 
 - **R** — outgoing longwave radiation in W/m² at 35° N, 117.5° W, from the satellite-derived gridded field.
 - **T** — daily maximum station air temperature in °F.
@@ -45,30 +43,18 @@ $C-U$ is the contribution of varying flag rates across observed strata and $J-C$
 
 For uncertainty delete whole calendar years from the validation panel and recompute the joint, marginal and stratified rates. For statistic $t$ use variance $(B-1)\sum_i(t_{-i}-\bar t_{-})^2/B$ with $B=25$ and 95% reference half-width $t_{.975,24}$ times the standard error. Use log ratios before interval construction. Keep the flags fixed in these deletions, so the intervals concern validation-day variability conditional on the thresholds. Also use $B=5$ successive five-year blocks to expose sensitivity to longer persistence. These exploratory pointwise widths do not include new calibration or sensor errors and are not exact confidence limits for dependent time series.
 
-## Observed rates
 
-All rates and excesses in the table are **percentage points of negative days**. Pair order is radiation–temperature, radiation–dryness and temperature–dryness.
+## Grid dependence
 
-| Rule | Pair | Joint days | $100J$ | $100U$ | $100C$ | $100(J-U)$ | $100(J-C)$ ± annual half-width |
-|---|---|---:|---:|---:|---:|---:|---:|
-| Fixed | RT | 154 | 1.72048 | .70847 | .72500 | 1.01201 | .99548 ± .48881 |
-| Fixed | RD | 40 | .44688 | .65649 | .54010 | −.20961 | −.09323 ± .15340 |
-| Fixed | TD | 80 | .89375 | .26315 | .41518 | .63061 | .47858 ± .37110 |
-| Equal | RT | 84 | .93844 | .25050 | .25740 | .68794 | .68104 ± .39439 |
-| Equal | RD | 15 | .16758 | .25050 | .19132 | −.08292 | −.02375 ± .09357 |
-| Equal | TD | 79 | .88258 | .25050 | .39366 | .63208 | .48892 ± .36118 |
-| Annual | RT | 98 | 1.09485 | .32839 | .33461 | .76646 | .76024 ± .31229 |
-| Annual | RD | 18 | .20109 | .31064 | .21641 | −.10954 | −.01531 ± .12823 |
-| Annual | TD | 73 | .81555 | .27316 | .37176 | .54239 | .44379 ± .27717 |
+Read the two rows and columns bracketing the station and refit each OLR climatology. In each entry below the first number is radiation–temperature and the second radiation–dryness. All have 8,951 held-out dates. Equal-rate counts use 448 days per channel and are a retrospective diagnostic.
 
-For equal rates, the RT excess is almost unchanged by stratification. The TD excess falls by about 23%. The RD deficit is largely absorbed by stratification. Relative to the equal-rate marginal null the ratios $J/U$ are 3.746, .669 and 3.523. Relative to the adjusted null $J/C$ they are 3.646, .876 and 2.242 with annual-block reference intervals [2.712, 4.902], [.452, 1.697] and [1.565, 3.212]. With the original fixed thresholds, $J/C$ is 2.373, .827 and 2.153 with intervals [1.936, 2.908], [.593, 1.155] and [1.484, 3.124].
+|N,W|fixed counts|fixed joint/product|equal counts|equal joint/product|equal joint/stratified|
+|---|---|---|---|---|---|
+|35,117.5|154 / 40|2.428 / 0.681|84 / 15|3.746 / 0.669|3.646 / 0.876|
+|35,120|226 / 82|3.591 / 1.406|135 / 36|6.021 / 1.606|4.199 / 1.577|
+|32.5,117.5|208 / 73|4.435 / 1.680|140 / 37|6.244 / 1.650|4.006 / 1.528|
+|32.5,120|206 / 82|3.713 / 1.595|99 / 22|4.415 / 0.981|3.200 / 1.220|
 
-**How close is close enough?** Combining each pair by logical AND lowers false alarms relative to either single channel. Only RD meets the product-rate budget in point estimates under all three rules. In the equal-rate sample the actual reduction relative to one channel is $448/84,\ 448/15,\ 448/79$ respectively, against an independence prediction of $8951/448$ (about twentyfold). For a looser criterion allowing up to twice the product rate, the annual-block upper reference limit of $J/U$ is below two for RD in all three calculations (1.015, 1.491 and 1.316). The other two pairs exceed twice the unadjusted product in all three point estimates. The uncertainty does not certify an exact product bound or probabilistic independence even for RD.
+The reference cell alone has a fixed-threshold radiation–dryness deficit. All three alternatives exceed the fixed-threshold product and also the stratified reference. Under equal rates the southwest cell is close to its unadjusted product but above its adjusted reference. A rule requiring the joint rate to stay below the product at every one of the four cells fails for both radiation pairs. The unchanged temperature–dryness pair has 79 equal-rate coincidences versus the product count \(448^2/8951\). Shared dates and spatial correlation preclude treating cells as independent replicates. Only the fixed and equal comparisons are extended here. The earlier annual rule was evaluated for one cell.
 
-**Robustness.** Adding five-year epoch to the adjustment gives equal-rate residual excesses .62739, −.02008 and .46175 percentage points in 849 occupied cells. This finer comparison has 121 singletons, mechanically attenuating residuals. Month alone gives .68352, −.08974 and .60907. The expanded date exclusion with recalibrated fixed cutoffs leaves 8,907 test days and gives adjusted ratios 2.331, .852 and 2.185. Five-year-block half-widths for equal-rate adjusted excesses are .70376, .15727 and .53311 percentage points. They cover zero for all three. Thus the measured overrun is substantial, but statistical extrapolation to other decades is less secure than annual blocks suggest.
-
-[Earlier work on combining different precursors](https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2021.673105/full) already considers dependence, and individual-channel anomaly statistics have been reported. The increment is the measured negative-window coincidence rate relative to both product comparators, with matched marginal rates and disjoint-year calibration. These estimates apply to the stated region, thresholds and channels only. Sensitivity on earthquake windows, positive predictive value and alarm usefulness cannot be inferred from these negatives.
-
-## Sources
-
-[NOAA PSL interpolated OLR](https://psl.noaa.gov/data/gridded/data.interp_OLR.html) · [Daily OLR file](https://downloads.psl.noaa.gov/Datasets/interp_OLR/olr.day.mean.nc) · [NOAA GSOD documentation](https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ncdc%3AC00516) · [LAX station file, 1981 example](https://www.ncei.noaa.gov/data/global-summary-of-the-day/access/1981/72295023174.csv) · [USGS catalogue API](https://earthquake.usgs.gov/fdsnws/event/1/) · [Catalogue query](https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1981-01-01&endtime=2020-01-09&minlatitude=31.25&maxlatitude=36.25&minlongitude=-121.25&maxlongitude=-116.25&minmagnitude=5&eventtype=earthquake) · [GFZ Kp data](https://kp.gfz.de/en/data) · [GFZ source file](https://kp.gfz.de/app/files/Kp_ap_Ap_SN_F107_since_1932.txt) · [Matzka et al.](https://doi.org/10.1029/2020SW002641) · [Regional atmospheric study](https://nhess.copernicus.org/articles/13/27/2013/) · [Infrared anomaly analysis](https://www.mdpi.com/2072-4292/16/9/1542) · [Fidani](https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2021.673105/full)
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-010548/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14259#issuecomment-8210792287) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/fbe7843d1a21fff9c5857d8665e4955250ff8052/problems/interdisciplinary/PC-010548-thermal-coincidences) · [Sources and checks](README.md)

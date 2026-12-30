@@ -1,6 +1,8 @@
-# Coherent work on the resonance flanks and reversal at the cyclotron line centre
+# PC-2669 · Cross-wave work in linear response and sensitivity of orbit profiles to magnetic phase
 
-## A sign test with a specified velocity resolution
+**Partial result.** I withdraw the assignment of the reference finite-amplitude asymmetry to linear response and the claimed robust central reversal. The analytic statement is about the linearized distribution. The nonlinear comparisons are numerical tests of specified drives.
+
+The review identified the frequency mismatch. I separate eigenmode ratios from a real-frequency drive, compare ten speeds at four positions and integrate both sides with two quadratures and a weak-drive control.
 
 Use the setup of [the original calculation](https://arxiv.org/pdf/2507.19436), Eqs. (4)–(7), (11)–(14), Sec. V and Appendix B. Use units of ion gyrofrequency, thermal speed and gyroradius. Put \(P=.01,\ K=.525,\ w=.2665,\ T=2\pi/w,\ x=.1\). The two electric phasors are \(\epsilon (E_x,E_y,\pm E_z)\exp[i(Px\pm Kz-wt)]\), with \(E_x=1\), taking real parts. Multiply by the one-period sine-squared turn-on starting at \(-4T\), then hold at full strength. Correlate from 0 to \(2T\). The reference amplitude is \(\epsilon=.02\) per mode.
 
@@ -69,19 +71,23 @@ Each entry lists negative and positive \(u\), in that order. The two quadrature 
 
 The half-space quadrature stops at speed 6 where the Maxwellian factor is below \(3\times10^{-16}\). At 1.35 the incoherent term is 3.015 and the odd coefficient is −11.734. For a symmetric band \(1.30<|u|<1.50\) the linear work on the negative side at −1.4 is **positive** (.756). A negative half-space integral alone would therefore fail to settle the line-centre question.
 
-## Finite-amplitude intervention
+## Which fields are being compared?
 
-For an independent check the embedded C++ code integrates the full characteristics backward. It alternates exact guide-field streaming and rotation with a midpoint wave kick (electric half-impulses bracketing a Boris rotation by the wave field). The magnetic phasors are \(k_\pm\times E_\pm/\nu\), with the same real-frequency drive and ramp. The last free half-step can be omitted or extended since only the initial speed enters \(F_0\). Subtraction of the final Maxwellian removes a zero-work background. We integrate radius by Gauss–Legendre on [0,4], gyroangle uniformly, and use left endpoints in time as in the reference. See the captured refinements, including all 80 source time slices at line centre. These are numerical sign tests, not high-precision amplitude estimates.
+For an unmodulated mode with time factor \(\exp(-i\Omega t)\), Faraday's law gives \(B=k\times E/\Omega\). The complex denominator is the damped eigenmode ratio, relevant to an eigenfunction import such as the PLUME prescription in Sec. V A of the reference. Holding this ratio and replacing the time factor by a real drive preserves that polarization but violates Faraday's law. The constant-amplitude part of a real prescribed drive instead requires the real denominator w. Even this second choice leaves the term \(\dot g B\) during the common ramp. A Maxwell-consistent ramp would require an additional field. Without an independent check of the imported magnetic coefficients I cannot identify the numerical convention actually used from the frequency alone.
 
-| \(z\) | full orbit at centre, .02 | same drive with wave magnetic force disabled |
-|---:|---:|---:|
-| −2.9 | −.360, .370 | .078, .060 |
-| −1.4 | −2.60, 5.20 | 16.15, 15.93 |
-| .1 | 2.83, 2.00 | 29.03, 29.06 |
-| 1.6 | 4.91, −2.82 | 12.88, 13.10 |
+[orbit.py](orbit.py) reuses the earlier characteristic integrator, alternating guide-field helices and midpoint wave kicks with magnetic Boris rotation. Subtracting the endpoint Maxwellian changes no net work. In [orbit.txt](orbit.txt) each eight-column block lists the four positions in the order above with negative then positive speed. The first block is linear. The second uses the real denominator throughout the orbit. At z = −1.4 and speed 1.35, (−8.36,14.99) becomes (0.111,−0.108). At resonance (16.67,16.48) becomes (0.174,−0.175). The complex-ratio control in the output uses identical nodes. These differences make the earlier interpretation untenable.
 
-The full signs persist at 1.35 and 4/3, the latter the nearest line-centre sample on an endpoint-inclusive 40-point grid from −4 to 4. The weak full-orbit control at amplitude \(5\times10^{-5}\) recovers the positive central signs and the asymmetric flank. Switching off the wave magnetic force is a diagnostic intervention in the particle equations, not a second Maxwell eigenmode.
+## Integral comparison
 
-The missing feedback is explicit in the Vlasov source \(-({\bf v}\times\delta{\bf B})\cdot\nabla_v(f-F_0)\). It redistributes an already perturbed distribution in pitch angle, altering parallel streaming, accumulated resonant phase and the current that does work. In particular \(\dot v_z\) contains \(v_x\delta B_y-v_y\delta B_x\), and the forward and backward transverse magnetic phasors have opposite signs. The magnetic field supplies no direct energy. The intervention identifies the importance of this trajectory feedback without claiming a unique higher harmonic or a trapping threshold.
+For matched integration stop both calculations at parallel speed 4. The finer composite rule uses ten Gaussian nodes on each of fourteen intervals, thirteen radial nodes to speed 4, twenty azimuths, twelve time samples and the step parameter 144. Each column gives a pair as above.
 
-Thus the qualitative asymmetry and even net loss near a resonance already occur in **linear** response. Reversal through the centre of the line at the published amplitude is a distinct **nonlinear** effect. The comparison addresses the net perpendicular work, not every pixel of a particular velocity derivative stencil.
+|z|linear|orbit 0.0001|orbit 0.02|
+|---|---|---|---|
+|−2.9|−.121, .129|−.121, .129|−.106, .106|
+|−1.4|−.350, 2.220|−.365, 2.207|−1.080, 1.085|
+|.1|1.830, 1.559|1.804, 1.534|.129, −.100|
+|1.6|2.041, −.527|2.030, −.539|1.076, −1.082|
+
+The weak run agrees within 0.026 in each entry. At −1.4 the positive-minus-negative contrast at .02 is about 2.16 compared to 2.57 linearly, but the sum collapses from 1.87 to about .005. At .1 even the positive-side integral changes sign. The two rules differ by up to about .012 in the strong run. Small sums and pointwise signs near zero should not be regarded as converged. This is a truncated net-work comparison without a rigorous tail or discretization error estimate. It gives no fraction of the published pixel-level diagnostic uniquely attributable to a mechanism.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-002669/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13878#issuecomment-8207283620) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/f673c9516f237959073c08031c4e7320118b8d71/problems/plasma/PC-002669-standing-cyclotron-transfer) · [Sources and checks](README.md)

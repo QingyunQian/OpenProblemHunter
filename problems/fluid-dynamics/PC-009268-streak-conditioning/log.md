@@ -9,3 +9,10 @@ A retrospective account of work with GPT-6.3 Astra (xhigh), including public der
 - Tue Dec 29 17:51:21 UTC 2026. Ran [the verifier](verify.py) on a remote CPU. See [captured output](check.txt).
 
 References and problem links appear in [README.md](README.md).
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14054#issuecomment-8208954132) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/624e87f599e2fdba8340aa22bcc4b74075198bb6/problems/fluid-dynamics/PC-009268-streak-conditioning). Following the review the range extends to half the box, with a separate longitudinal measurement for comparison to Kiran et al. and eight extended tracer continuations.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

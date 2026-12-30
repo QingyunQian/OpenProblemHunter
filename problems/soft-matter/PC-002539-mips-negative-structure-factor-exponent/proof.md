@@ -1,222 +1,34 @@
-# Resolution of PC-002539: Origin of the Negative Effective Structure-Factor Exponent Near 3D MIPS
+# PC-2539 · All twelve active-particle spectra and a sign reversal under shell selection
 
-## 1. Executive Summary & Direct Answer to the Open Question
+**Partial result.** I withdraw the interface exclusion and any deduction of universal criticality. The data are too short and the compared physical windows differ. The kinetic result is a closure and the finite-correlation-length obstruction requires exact power-law input.
 
-**Problem Statement (`PC-002539`).** In the 3D athermal Weeks–Chandler–Andersen (WCA) active Brownian sphere simulations of Feng, Evans, and Omar (*Phys. Rev. E* **111**, 045403 / `arXiv:2502.09069`, 2025) at volume fraction $\phi = 0.48$ in an elongated $1{:}1{:}4$ periodic box ($N = 128{,}000$, $L_x = L_y = 36.6838\,\sigma$, $L_z = 146.7351\,\sigma$), fitting the low-$k$ static structure factor $S(k)$ to $k^{-2+\eta_{\mathrm{eff}}}$ over the lowest ten bins $k \in [0.17128, 0.33282]\,\sigma^{-1}$ yields an apparent negative exponent $\eta_{\mathrm{eff}} < 0$ beginning at free run length $\ell_0/\sigma \approx 17.5$ — well below the sub-box critical activity $\ell_c/\sigma = 18.850(48)$ — while Ornstein–Zernike (OZ) fits diverge to $\xi \gg L_x$ even though sub-box susceptibility, Binder cumulant, and order-parameter finite-size scaling all match 3D Ising universality ($\eta_{\mathrm{Ising}} \approx +0.0363$). **Open question:** *What physical correlations or finite-size and fitting effects cause the disagreement? In particular, do transient interfaces separating dense and dilute patches account for the excess slope in this model?*
+All twelve archived runs are included. The new script checks windows of three through seven populated shells and deletes contiguous time blocks in place of the earlier independent-frame error bars.
 
-**Direct Answer.** **No — transient interfaces separating dense and dilute patches do *not* account for the negative $\eta_{\mathrm{eff}}$ near and below $\ell_c$, and removing transient dense–dilute patch configurations does *not* eliminate $\eta_{\mathrm{eff}} < 0$.** Instead, exact analytical theory, forensic reciprocal-lattice analysis of the published $N = 128{,}000$ data (`Feng2025Data`), equilibrium 3D conserved-order-parameter Ising controls, and direct 3D athermal WCA active Brownian particle (ABP) simulations ($N = 4{,}000\text{--}32{,}000$ in both $1{:}1{:}4$ and cubic $1{:}1{:}1$ geometries) decompose the anomaly quantitatively into **four distinct mechanisms** operating across two physical regimes:
+## Finite-window comparison
 
-1. **Primary Physical Cause Below and Near Criticality ($\ell_0/\sigma \in [17.5, 19.5]$) — Non-Local Active Persistence-Length ($k\ell_0 \gtrsim 1$) Kinetic Dispersion (Theorem 2).** Every wavenumber in Feng–Evans–Omar's $S(k)$ fit window satisfies $k\ell_0 \in [3.2, 6.3] \gg 1$, probing length scales strictly *below* the active persistence length $\ell_0 \approx 18.9\,\sigma$. Solving the **exact all-harmonics ($l = 0, 1, 2, \dots$) linearized fluctuating Smoluchowski–Dean equation** of a strictly homogeneous, interface-free 3D athermal ABP fluid (with zero free noise parameters) yields $1/S^{(\infty)}(k) = A_0 + A_2 k^2 + A_4^{(\infty)} k^4 + O(k^6)$ with a **strictly positive-definite quartic dispersion coefficient** $A_4^{(\infty)} = \frac{D_c(140 D_R D_c - v_0^2)}{2100 D_R^3} = A_2 \ell_{\mathrm{kin}}^2 > 0$ at criticality ($\ell_{\mathrm{kin}} \approx 4.2\,\sigma$). Consequently, even a **100% homogeneous, isotropic, interface-free active fluid** exhibits $\eta_{\mathrm{eff}}(k) < 0$ for all $k > k_* = (A_0/A_4)^{1/4} = (\xi\ell_{\mathrm{kin}})^{-1/2}$. Globally fitting the exact $L_{\max}=2$ Smoluchowski–Dean formula plus a steric hard-sphere floor $S_{\mathrm{bg}}$ to all 336 published data points ($\ell_0/\sigma \in [16.0, 19.0]$, 48 $k$-bins) achieves **0.65% log-RMSE**, extrapolates $D_{\mathrm{eff}}(\ell_0) \to 0$ at $\ell_c/\sigma = 18.92$ (matching sub-box $\ell_c/\sigma = 18.850(48)$), and reproduces $\eta_{\mathrm{eff}}$ in both the low-$k$ (`q[:10]`) and mid-$k$ (`q[10:25]`) windows simultaneously.
-2. **Fitting Artifact Responsible for 56% of the Onset Anomaly at $\ell_0/\sigma = 17.5$ — Discrete Left-Edge Reciprocal-Lattice Binning Bias (Theorem 3).** Binning the discrete $1{:}1{:}4$ reciprocal lattice into uniform shells $[q_b, q_{b+1})$ ($\Delta q = 0.017949\,\sigma^{-1}$) and regressing $\ln S$ against the *left bin edge* $q_b$ rather than the true shell-averaged wavenumber $\langle k\rangle_b$ (which exceeds $q_b$ by up to $+7.59\%$ at $b=3$) injects a systematic negative exponent bias $\Delta\eta_{\mathrm{bin}} = -0.0490$ on $S(k) = k^{-2}$ and flips pure 3D Ising $k^{-2+0.0363}$ from $+0.0363$ to $-0.0118$. Replacing $q_b \to \langle k\rangle_b$ reduces the published $\ell_0/\sigma = 17.5$ anomaly by **56%** ($\eta_{\mathrm{eff}}: -0.103 \to -0.045$) and **completely eliminates the OZ correlation-length explosion at $\ell_0/\sigma = 17.5$**, restoring finite $\xi_{\mathrm{OZ}}(\langle k\rangle) = 26.97\,\sigma < L_x = 36.68\,\sigma$.
-3. **Secondary Physical Contribution Near $\ell_c$ — Transient 3D Dense–Dilute Patches (~20–55% of Excess Slope, Never Eliminating $\eta_{\mathrm{eff}} < 0$ Upon Removal).** Measuring coarse-grained local density fluctuations ($\sigma_\phi$, extreme-density volume fraction $f_{\mathrm{dense}}+f_{\mathrm{dilute}}$, gradient norms, isosurface area $a_{\mathrm{iso}}$, and slab variance) in 12 independent 3D athermal WCA ABP trajectories ($N = 16{,}000$ and $32{,}000$ in $1{:}1{:}4$ and cubic $1{:}1{:}1$ boxes) shows that removing the top 50% or top 75% of transient-patch frames shifts $\eta_{\mathrm{eff}}$ upward by $\Delta\eta \approx +0.10\text{ to }+0.30$ near $\ell_c$, confirming a real secondary Porod-like steepening. Crucially, however, **even the purest bottom-25% homogeneous frames retain strongly negative $\eta_{\mathrm{eff}}$**: in cubic $N = 32{,}000$ at $\ell_0/\sigma = 18.5$ ($k_{\min} = 0.1713\,\sigma^{-1}$ matching Feng–Evans–Omar's $N=128{,}000$ box, zero slabs, isotropic $\langle\hat{n}_z^2\rangle = 0.318$), $\eta_{\mathrm{eff}} = -0.569 \pm 0.066$ overall and $-0.499 \pm 0.103$ on the bottom 25% of frames; and deep in the homogeneous phase ($\ell_0/\sigma = 14.0, 16.0$, $f_{\mathrm{dense}} = 0.004$), $\eta_{\mathrm{eff}}$ is already $-0.446 \pm 0.106$ and $-0.281 \pm 0.050$ on $k \in [0.34, 0.69]\,\sigma^{-1}$.
-4. **Dominant Interfacial Cause Above $\ell_c$ ($\ell_0/\sigma \ge 20.5$) — Asymmetric $1{:}1{:}4$ Diffuse-Slab Pure-$z$ Harmonics (Theorem 4).** Once macroscopic phase-separated slabs form along $z$ above $\ell_c$, off-lattice liquid–gas asymmetry ($f_{\mathrm{liq}} \neq 0.5$) activates both even ($n_z = 4, 6, 8$) and odd ($n_z = 5, 7, 9$) pure-$z$ slab harmonics exclusively inside bins $b \in \{0, 2, 4, 7, 9\}$ of `q[:10]`. With **zero free amplitude** ($\Delta\rho = m/v_D$ fixed by Feng–Evans–Omar's measured order parameter $m = 0.218$ at $\ell_0/\sigma = 22.0$), the exact diffuse-slab harmonic formula quantitatively matches the entire sawtooth (peaks at $n_z = 4, 6$ and node at $n_z = 5$ for $f_{\mathrm{liq}} = 0.395$, interface width $w = 6.45\,\sigma$), driving pure-$z$ bins to $\eta_{\mathrm{pz}} = -1.014$ while non-pure-$z$ bins stay near $-0.285$ and bulk mid-$k$ modes (`q[10:25]`) turn positive ($+0.040$). Equilibrium 3D conserved-order-parameter Ising controls in $1{:}1{:}4$ reproduce this exact dichotomy: at $T = T_c$, $\eta_{\mathrm{eff}} > 0$ strictly (since $\ell_{\mathrm{kin}} = 0$), while below $T_c$ breaking $\mathbb{Z}_2$ symmetry ($\phi = 0.44$) switches on $S(0,0,4)$ by $> 10\times$ and flips $\eta_{\mathrm{eff}} < 0$ while keeping $\eta_{\mathrm{nonz}} > 0$.
+Use all orientations. Fit \(\eta=2+\operatorname{slope}(\log S,\log k)\) by unweighted ordinary least squares on occupied bins of the first ten rows using their actual mean wave numbers. The labels 111 and 114 denote cubic and elongated boxes. The last pair of columns is the minimum and maximum after deleting one of four consecutive, equal-size time blocks and recomputing mean powers before fitting. These are sensitivity ranges, not confidence intervals.
 
-Finally, sub-box susceptibility $\chi_L$ recovers 3D Ising universality because its cubic window function $|W_L(\mathbf{k})|^2$ places **78.2%** of its spectral weight at $\ell_0/\sigma = 18.5$ on infrared modes $k < 2\pi/L_x$ (where $k\ell_{\mathrm{kin}} \ll 1$ suppresses the active quartic dispersion by up to $4^4 = 256\times$) that are excluded from the $S(k)$ fit, while positioning sub-boxes at $z = 0, L_z/2$ avoids slab interfaces. Directly observing true 3D Ising $\eta = +0.0363$ from $S(k)$ in this model requires $k_{\max} \lesssim 0.017\,\sigma^{-1}$, corresponding to $L_x \gtrsim 350\text{--}700\,\sigma$ ($N \sim 10^8$ particles).
+|run|frames|shells|vectors|k low|k high|eta|omit low|omit high|
+|---|---|---|---|---|---|---|---|---|
+|abp16k_111_l16.0_r1|40|4|16|0.216|0.432|0.666|0.101|0.854|
+|abp16k_111_l18.5_r1|40|4|16|0.216|0.432|1.296|1.086|1.519|
+|abp16k_111_l21.5_r1|40|4|16|0.216|0.432|-0.032|-0.184|0.221|
+|abp16k_114_l14.0_r1|40|10|63|0.349|0.689|-0.446|-0.595|-0.363|
+|abp16k_114_l16.0_r1|40|10|63|0.349|0.689|-0.281|-0.322|-0.25|
+|abp16k_114_l17.5_r1|40|10|63|0.349|0.689|-0.543|-0.833|-0.393|
+|abp16k_114_l18.5_r1|40|10|63|0.349|0.689|-0.517|-0.6|-0.444|
+|abp16k_114_l19.0_r1|40|10|63|0.349|0.689|-0.537|-0.658|-0.334|
+|abp16k_114_l21.5_r1|40|10|63|0.349|0.689|-1.001|-1.237|-0.809|
+|abp32k_111_l16.0_r1|28|4|16|0.171|0.343|1.388|1.054|1.521|
+|abp32k_111_l18.5_r1|28|4|16|0.171|0.343|-0.569|-0.623|-0.458|
+|abp32k_114_l18.5_r1|28|10|63|0.277|0.547|-0.088|-0.234|0.104|
 
----
+The 18.5 cubic comparison is especially fragile. The larger run uses 28 frames over 55 reduced time units, four occupied bins and only 16 counted wavevectors. In the stored frame ordering the individual shell powers have lag-one correlations 0.953, 0.973, 0.911 and 0.802. Even deletion of seven consecutive frames can leave strong dependence. Its three through seven shell estimates are +0.479, −0.569, −0.448, −0.421 and −0.062. The 16,000-particle run uses higher wave numbers. These data establish neither a size trend at a common physical window nor an interface-free exponent. Selecting low density variance is not a direct control on interfacial scattering.
 
-## 2. Exact Model Conventions & Published Data Benchmarks
+## What survives analytically
 
-From Feng, Evans, and Omar (`arXiv:2502.09069`, main text and Supplemental Material) and their public dataset/scripts (`OmarGroup/Critical3DMIPSConsistentWithIsingUniversality`, Zenodo `10.5281/zenodo.17364001`):
+The kinetic dispersion used local swim speed and collisional pressure. Adding a chemical-potential term proportional to \(-\nabla^2\rho\) already changes the \(k^4\) coefficient under conserved dynamics. An eleven-parameter fit of the closure cannot isolate it in the WCA model.
 
-- **Microscopic overdamped equations of motion:** $N$ athermal active spheres in 3D with unit swim speed $U_0 = 1$, WCA length scale $\sigma = 1$, translational drag $\zeta_d = 1$, stiffness $\mathcal{S} = \varepsilon/(\zeta_d U_0 \sigma) = 50$, WCA cutoff $r_c = d_{\mathrm{hs}} = 2^{1/6}\sigma$, single-particle hard-sphere volume $v_D = \frac{\pi}{6}d_{\mathrm{hs}}^3 = \frac{\pi\sqrt{2}}{6}\sigma^3 \approx 0.74048049\,\sigma^3$, and volume fraction $\phi = N v_D / V = 0.48$.
-- **Rotational diffusion:** Particle orientations $\mathbf{q}_i \in S^2$ obey $\dot{\mathbf{q}}_i = \bm{\Omega}_i \times \mathbf{q}_i$ with $\langle \bm{\Omega}_i(t)\bm{\Omega}_j(0)\rangle = (2/\tau_R)\delta_{ij}\delta(t)\mathbf{I}$, where $\tau_R = \ell_0/U_0$ and $D_R = 1/\tau_R = U_0/\ell_0$. This yields exact 3D orientational autocorrelation $\langle \mathbf{q}(t)\cdot\mathbf{q}(0)\rangle = e^{-2 D_R t} = e^{-2 t/\tau_R}$, free active diffusivity $D_0 = U_0^2/(6 D_R) = U_0\ell_0/6$, and active energy scale $k_B T^{\mathrm{act}} = \zeta_d U_0 \ell_0 / [d(d-1)] = \zeta_d U_0\ell_0/6$ in $d = 3$ (matching HOOMD-blue's `rotational_diffusion = 2*DR` in `continue.py`).
-- **Box geometry ($N = 128{,}000$, $1{:}1{:}4$):** $V = 128000\,v_D / 0.48 = 197461.46\,\sigma^3$, giving $L_x = L_y = (V/4)^{1/3} = 36.683783\,\sigma$, $L_z = 4 L_x = 146.73513\,\sigma$, fundamental wavenumbers $k_{x0} = 2\pi/L_x = 0.17127964\,\sigma^{-1}$ and $k_{z0} = 2\pi/L_z = 0.04281991\,\sigma^{-1}$, and uniform $k$-bin spacing $\Delta q = 0.01794902\,\sigma^{-1}$ across 430 bins starting at $q_0 = 0.17128\,\sigma^{-1}$.
-- **Sub-box critical point:** Using 8 cubic sub-boxes of side $L = L_x/2$ placed at the slab center of mass ($z=0$) and antipode ($z=L_z/2$), Feng–Evans–Omar found $\ell_c/\sigma = 18.850(48)$, $\mathcal{B}_c = 0.564(13)$, $\gamma/\nu = 2.003(83)$, $\beta/\nu = 0.556(68)$, $\beta = 0.347(8)$, and $z = 3.955(66)$, all consistent with 3D Ising Model B universality ($\nu = 0.630$, $\gamma/\nu = 1.964$, $\beta = 0.326$, $\eta = 0.0363$, $z = 3.964$).
+For exact \(S\propto k^{-p},p>2\), the log slope of \(A/(1+\xi^2 k^2)\) is everywhere greater than −2 at finite positive \(\xi\). In least squares on log powers, eliminating the free log amplitude leaves the weighted variance of \(-p\log k+\log(1+\xi^2 k^2)\). Each pairwise difference shrinks strictly with increasing \(\xi\), so the variance decreases for a nondegenerate positive-weight grid. A negative fitted eta alone does not ensure every pair is steeper than −2. It cannot exclude a finite minimizer. The earlier 17.5 refit with eta −0.045 and length 26.97 illustrates the distinction.
 
----
-
-## 3. Exact Analytical Theorems
-
-### Theorem 1 (Strict Homogeneous OZ & 3D Ising Slope Upper Bound and OZ-Fit Explosion)
-
-**Statement.**
-1. For the homogeneous Ornstein–Zernike structure factor $S_{\mathrm{OZ}}(k) = S_0 / (1 + \xi^2 k^2)$ with any $S_0 > 0$ and $\xi \in (0, \infty)$, the effective exponent satisfies
-   $$\eta_{\mathrm{eff}}^{\mathrm{OZ}}(k) \equiv 2 + \frac{\mathrm{d}\ln S_{\mathrm{OZ}}}{\mathrm{d}\ln k} = \frac{2}{1 + \xi^2 k^2} > 0 \qquad \forall\, k > 0.$$
-   Likewise, for the 3D Ising critical scaling function in the Fisher–Burford / Tarko–Fisher representation $S_{\mathrm{Ising}}(k) = S_0 (1 + \phi_{\mathrm{FB}}^2 \xi^2 k^2)^{\eta_{\mathrm{Ising}}/2} / (1 + \xi^2 k^2)$ with $\eta_{\mathrm{Ising}} \approx 0.0363 > 0$ and $0 < \phi_{\mathrm{FB}} \le 1$,
-   $$\eta_{\mathrm{eff}}^{\mathrm{Ising}}(k) = \frac{2}{1 + \xi^2 k^2} + \eta_{\mathrm{Ising}}\frac{\phi_{\mathrm{FB}}^2 \xi^2 k^2}{1 + \phi_{\mathrm{FB}}^2 \xi^2 k^2} > 0 \qquad \forall\, k > 0,$$
-   and at $\phi_{\mathrm{FB}} = 1$, $\eta_{\mathrm{eff}}^{\mathrm{Ising}}(k) > \eta_{\mathrm{Ising}} > 0$ strictly everywhere.
-2. *(OZ-Fit Explosion Corollary.)* Suppose positive data $\{(k_i, S_i)\}_{i=1}^n$ on $0 < k_1 < \dots < k_n$ satisfy $S_i = C k_i^{-2+\eta}$ with $\eta < 0$ (slope strictly steeper than $-2$). Consider the unweighted nonlinear least-squares objective $J(S_0, \xi) = \sum_{i=1}^n \left[S_i - \frac{S_0}{1 + \xi^2 k_i^2}\right]^2$. Then for every finite $\xi > 0$, setting $c = S_0/\xi^2$ gives
-   $$\inf_{S_0 > 0} J(S_0, \xi) > \inf_{c > 0} \sum_{i=1}^n \left(S_i - \frac{c}{k_i^2}\right)^2 = \lim_{\xi \to \infty} \inf_{S_0 > 0} J(S_0, \xi).$$
-   Hence no finite-$\xi$ global minimizer exists, and any unconstrained OZ regression diverges discontinuously to $\xi \to \infty$ as soon as the empirical log-log slope crosses $-2$.
-
-**Proof.**
-Part 1 follows directly from differentiating $\ln S_{\mathrm{OZ}}(k) = \ln S_0 - \ln(1 + \xi^2 k^2)$, giving $-\frac{\mathrm{d}\ln S_{\mathrm{OZ}}}{\mathrm{d}\ln k} = \frac{2\xi^2 k^2}{1 + \xi^2 k^2} < 2$, and similarly for $S_{\mathrm{Ising}}(k)$ where both terms in $\eta_{\mathrm{eff}}^{\mathrm{Ising}}(k)$ are strictly positive.
-
-For Part 2, reparametrize by $\alpha \equiv \xi^{-2} \ge 0$ and define $f_\alpha(k) = (\alpha + k^2)^{-1}$ (with $f_0(k) = k^{-2}$). Minimizing $J(S_0, \xi)$ over $S_0$ at fixed $\alpha$ gives the orthogonal projection residual
-$$\min_{S_0 > 0} J(S_0, \xi) = \|S\|^2 - \frac{\langle S, f_\alpha\rangle^2}{\|f_\alpha\|^2}, \qquad \langle u, v\rangle \equiv \sum_{i=1}^n u_i v_i.$$
-Differentiating with respect to $\alpha$ using $\partial_\alpha f_\alpha = -f_\alpha^2$ yields
-$$\frac{\mathrm{d}}{\mathrm{d}\alpha}\!\left(\frac{\langle S, f_\alpha\rangle^2}{\|f_\alpha\|^2}\right) = -\frac{2\langle S, f_\alpha\rangle}{\|f_\alpha\|^2}\left[\frac{\langle S, f_\alpha^2\rangle}{\|f_\alpha\|^2} - \frac{\langle S, f_\alpha\rangle}{\|f_\alpha\|^2}\frac{\langle f_\alpha, f_\alpha^2\rangle}{\|f_\alpha\|^2}\right] = -2\langle S, f_\alpha\rangle\,\mathrm{Cov}_u\!\left(\frac{S}{f_\alpha},\, f_\alpha\right),$$
-where $u_i \equiv f_\alpha(k_i)^2 / \sum_{j=1}^n f_\alpha(k_j)^2$ defines a probability measure on $\{k_1, \dots, k_n\}$. For $S(k) = C k^{-2+\eta}$, we have
-$$\frac{S(k)}{f_\alpha(k)} = C k^\eta + C \alpha k^{\eta - 2}.$$
-When **$\eta < 0$**, for every $\alpha \ge 0$ both $S(k)/f_\alpha(k)$ and $f_\alpha(k) = (\alpha + k^2)^{-1}$ are strictly *decreasing* functions of $k > 0$. By Chebyshev's sum inequality, $\mathrm{Cov}_u(S/f_\alpha, f_\alpha) > 0$ strictly for every $\alpha \ge 0$, so $\frac{\mathrm{d}}{\mathrm{d}\alpha}\min_{S_0} J(S_0, \xi) > 0$ everywhere on $[0, \infty)$. Therefore $\min_{S_0} J(S_0, \xi)$ decreases strictly monotonically as $\xi \to \infty$ ($\alpha \to 0^+$) and admits no finite-$\xi$ minimizer. Conversely, when $\eta > 0$, $S(k)/f_0(k) = C k^\eta$ is strictly *increasing* while $f_0(k) = k^{-2}$ is strictly decreasing, so $\mathrm{Cov}_u < 0$ at $\alpha = 0$ and a unique finite optimal $\xi^* < \infty$ exists. $\blacksquare$
-
-This completely explains why Feng–Evans–Omar's OZ correlation length $\xi_{\mathrm{OZ}}$ jumps discontinuously from $25.6\,\sigma$ at $\ell_0/\sigma = 17.0$ ($\eta_{\mathrm{eff}} = +0.046 > 0$) to $6870\,\sigma$ at $\ell_0/\sigma = 17.5$ ($\eta_{\mathrm{eff}} = -0.103 < 0$): **the OZ explosion is a mathematical consequence of $\eta_{\mathrm{eff}}$ crossing zero, NOT evidence that the true physical correlation length exceeds $L_x$ at $\ell_0/\sigma = 17.5$.**
-
----
-
-### Theorem 2 (Exact All-Harmonics Linearized Fluctuating Smoluchowski–Dean Theory of Homogeneous 3D Athermal ABPs)
-
-**Statement.** Consider a homogeneous, isotropic 3D fluid of overdamped athermal active Brownian spheres at mean density $\bar\rho$ with density-dependent effective swim speed $v(\rho)$ (writing $v_0 \equiv v(\bar\rho) > 0$ and $v_1 \equiv \partial_\rho[\rho v(\rho)]_{\bar\rho} = v_0 + \bar\rho v'(\bar\rho)$), repulsive collisional diffusivity $D_c \equiv \zeta_d^{-1} \partial_\rho p_{\mathrm{coll}}(\bar\rho) > 0$, rotational diffusivity $D_R = U_0/\ell_0$, and zero translational thermal noise ($D_T = 0$). Linearizing the exact fluctuating Smoluchowski–Dean equation for the one-body phase-space density $\psi(\mathbf{r}, \mathbf{u}, t)$ around $\psi_0 = \bar\rho/(4\pi)$ and projecting onto the axially symmetric orthonormal Legendre basis $\phi_l(\mu) = \sqrt{2l+1}\,P_l(\mu)$ ($\mu = \hat{\mathbf{k}}\cdot\mathbf{u}$, $l = 0, 1, 2, \dots$) gives the real linear Langevin hierarchy
-$$\frac{\mathrm{d}\mathbf{y}}{\mathrm{d}t} = -\mathbf{M}(k)\,\mathbf{y} + \bm{\xi}(t), \qquad \langle \bm{\xi}(t)\bm{\xi}^T(t')\rangle = \mathbf{Q}\,\delta(t - t'),$$
-where $y_l = i^l a_l / \sqrt{\bar\rho}$ ($y_0 = \delta\rho_{\mathbf{k}}/\sqrt{\bar\rho}$, so $S(k) = C_{00}(k)$), $\mathbf{M}(k)$ is tridiagonal with
-$$M_{00} = D_c k^2, \qquad M_{ll} = l(l+1)D_R \ \ (l \ge 1),$$
-$$M_{01} = k v_0 c_1, \qquad M_{10} = -k v_1 c_1, \qquad M_{l,l+1} = -M_{l+1,l} = k v_0 c_{l+1} \ \ (l \ge 1), \qquad c_l \equiv \frac{l}{\sqrt{(2l-1)(2l+1)}},$$
-and the exact athermal rotational Dean noise covariance is diagonal with **zero free parameters**:
-$$Q_{00} = 0, \qquad Q_{ll} = 2 l(l+1) D_R \ \ (l \ge 1).$$
-Let $\mathbf{C}(k)$ solve the steady-state continuous Lyapunov equation $\mathbf{M}(k)\mathbf{C}(k) + \mathbf{C}(k)\mathbf{M}(k)^T = \mathbf{Q}$, and define the collective linear diffusivity $D_{\mathrm{eff}} \equiv D_c + \frac{v_0 v_1}{6 D_R}$ (which vanishes at the MIPS spinodal/critical point). Then:
-
-1. *(Exact Ideal-Gas Invariance.)* When interactions vanish ($D_c = 0$, $v_1 = v_0$), $\mathbf{C}(k) = \mathbf{I}$ identically for every truncation $L_{\max} \ge 1$, giving $S(k) \equiv 1$ for all $k > 0$.
-2. *(Exact Closed-Form 3-Field Solution, $L_{\max} = 2$.)* Retaining density ($l=0$), polarization ($l=1$), and nematic ($l=2$) harmonics yields the exact rational structure factor
-   $$S_{L=2}(k) = \frac{5 v_0^2\!\left[1080 D_R^3 + 45 D_R^2(3 D_c + D_{\mathrm{eff}})k^2 + 24 D_R v_0^2 k^2 + 4 D_c v_0^2 k^4\right]}{\left(45 D_R^2 D_{\mathrm{eff}} + D_c v_0^2 k^2\right)\!\left[720 D_R^2 + \left(450 D_R D_c + 30 D_R D_{\mathrm{eff}} + 16 v_0^2\right)k^2 + 15 D_c(3 D_c + D_{\mathrm{eff}})k^4\right]},$$
-   with small-$k$ inverse expansion
-   $$\frac{1}{S_{L=2}(k)} = \underbrace{\frac{6 D_R D_{\mathrm{eff}}}{v_0^2}}_{A_0} + \underbrace{\frac{D_c(2 v_0^2 + 45 D_R D_{\mathrm{eff}})}{15 D_R v_0^2}}_{A_2} k^2 + \underbrace{\frac{D_c(3 D_c - 4 D_{\mathrm{eff}})}{45 D_R^2}}_{A_4^{(L=2)}} k^4 + O(k^6).$$
-3. *(Exact All-Harmonics Limit, $L_{\max} = \infty$.)* Across the entire infinite spherical-harmonic hierarchy ($L_{\max} \to \infty$), $A_0$ and $A_2$ are **100% exact and independent of all $l \ge 3$**, while the $l = 3$ octupolar harmonic contributes a single $-O(v_0^2/D_R^3)$ shift to $A_4$ (and all $l \ge 4$ enter only at $O(k^6)$). At criticality ($D_{\mathrm{eff}} = 0$), the **exact all-harmonics expansion** is
-   $$\left.\frac{1}{S^{(\infty)}(k)}\right|_{D_{\mathrm{eff}}=0} = \frac{2 D_c}{15 D_R}\,k^2 + \frac{D_c\!\left(140 D_R D_c - v_0^2\right)}{2100 D_R^3}\,k^4 + O(k^6) = A_2 k^2\left(1 + \ell_{\mathrm{kin}}^2 k^2\right) + O(k^6),$$
-   with active kinetic dispersion length
-   $$\ell_{\mathrm{kin}}^2 \equiv \frac{A_4^{(\infty)}}{A_2} = \frac{D_c}{2 D_R}\left(1 - \frac{3}{70}\frac{D_0^{\mathrm{eff}}}{D_c}\right), \qquad D_0^{\mathrm{eff}} \equiv \frac{v_0^2}{6 D_R}.$$
-4. *(Pre-Critical Homogeneous Onset of $\eta_{\mathrm{eff}} < 0$.)* Since $D_0^{\mathrm{eff}}/D_c = v_0/|v_1| \sim O(1)$ at MIPS criticality, $\frac{3}{70} D_0^{\mathrm{eff}}/D_c \approx 0.04 \ll 1$, so $A_4^{(\infty)} > 0$ strictly (with $L_{\max}=2$ accurate to $\sim 4\%$ in $A_4$ and $\sim 1\%$ in $S(k)$). Consequently, in the homogeneous phase ($D_{\mathrm{eff}} > 0$ with $D_{\mathrm{eff}} < \frac{3}{4}D_c$), the local exponent of $1/S(k) \approx A_0 + A_2 k^2 + A_4 k^4$ is
-   $$\eta_{\mathrm{eff}}(k) = 2 + \frac{\mathrm{d}\ln S}{\mathrm{d}\ln k} = \frac{2(A_0 - A_4 k^4)}{A_0 + A_2 k^2 + A_4 k^4},$$
-   which turns **strictly negative** for all wavenumbers exceeding the exact crossover scale
-   $$k_* = \left(\frac{A_0}{A_4}\right)^{1/4} = \left(\xi\,\ell_{\mathrm{kin}}\right)^{-1/2}, \qquad \xi \equiv \sqrt{\frac{A_2}{A_0}}.$$
-
-**Proof.**
-Starting from the exact overdamped Dean–Smoluchowski equation $\partial_t \psi = -\nabla\cdot[v(\rho)\mathbf{u}\psi - \zeta_d^{-1}\psi\nabla\mu_{\mathrm{coll}}(\rho)] + D_R \Delta_{\mathbf{u}}\psi + \eta_{\mathrm{rot}}$ where $\langle \eta_{\mathrm{rot}}(\mathbf{k},\mathbf{u},t)\eta_{\mathrm{rot}}(-\mathbf{k},\mathbf{u}',t')\rangle = -2 D_R \bar\rho (4\pi)^{-1} \Delta_{\mathbf{u}}\delta(\mathbf{u}-\mathbf{u}')\delta(t-t')$, expand $\delta\psi(\mathbf{k},\mathbf{u},t) = \frac{\sqrt{\bar\rho}}{4\pi}\sum_{l\ge 0} (-i)^l \sqrt{2l+1}\,y_l(k,t) P_l(\mu)$. Using $\Delta_{\mathbf{u}} P_l = -l(l+1) P_l$ and Bonnet's recurrence $\mu P_l = \frac{l+1}{2l+1} P_{l+1} + \frac{l}{2l+1} P_{l-1}$ gives $\langle \phi_l | \mu | \phi_{l\pm 1}\rangle = c_{l + (1\pm 1)/2}$, producing the exact tridiagonal matrix $\mathbf{M}(k)$ and diagonal covariance $\mathbf{Q}$ stated above.
-
-For Part 1 ($D_c = 0, v_1 = v_0$), $\mathbf{M} + \mathbf{M}^T = \mathrm{diag}(0, 2\gamma_1, 2\gamma_2, \dots) = \mathbf{Q}$, so $\mathbf{C} = \mathbf{I}$ satisfies $\mathbf{M}\mathbf{C} + \mathbf{C}\mathbf{M}^T = \mathbf{Q}$ identically and $S(k) = C_{00} \equiv 1$.
-
-For Part 2 ($L_{\max} = 2$), solving the $6\times 6$ linear system $\mathbf{M}\mathbf{C} + \mathbf{C}\mathbf{M}^T = \mathbf{Q}$ symbolically (verified to $< 10^{-13}$ relative residual in `verify_all.py`) yields the exact rational function $S_{L=2}(k)$ and its Taylor expansion in $k^2$.
-
-For Part 3 ($L_{\max} \to \infty$), expand $\mathbf{M}(k) = \mathbf{M}_0 + k\mathbf{M}_1 + k^2\mathbf{M}_2$ and solve $\mathbf{M}\mathbf{C} + \mathbf{C}\mathbf{M}^T = \mathbf{Q}$ order-by-order in $k$ at $D_{\mathrm{eff}} = 0$ ($v_1 = -6 D_R D_c / v_0$). Because $\mathbf{M}_1$ shifts harmonic index $l$ by $\pm 1$, $C_{0l}(k) = O(k^{l-2})$ while $C_{ll'}(k) = O(k^{|l-l'|})$ for $l,l' \ge 1$. Matching powers $k^{-2}, k^{-1}, k^0, k^1, k^2, k^3, k^4$ shows that $C_{00}(k) = c_{-2} k^{-2} + c_0 + O(k^2)$ couples at order $c_{-2}$ only to $l \le 2$ (yielding $A_2 = 1/c_{-2} = 2 D_c / (15 D_R)$ exact for all $L_{\max} \ge 2$) and at order $c_0$ only to $l \le 3$ (yielding $A_4^{(\infty)} = -c_0 / c_{-2}^2 = D_c(140 D_R D_c - v_0^2)/(2100 D_R^3)$, exact for all $L_{\max} \ge 3$ and verified numerically to $L_{\max} = 24$ in `verify_all.py`). Part 4 follows directly by differentiating $-\ln(A_0 + A_2 k^2 + A_4 k^4)$ with respect to $\ln k$. $\blacksquare$
-
-**Physical Interpretation.** Why does an equilibrium Model B / 3D Ising fluid *not* exhibit $A_4 > 0$? In the passive equilibrium limit ($D_R \to \infty$ at fixed $D_0 = v_0^2/(6 D_R)$, zero persistence length $\ell_0 \to 0$), $\ell_{\mathrm{kin}} = \sqrt{D_c/(2 D_R)} \to 0$ identically. By contrast, in 3D athermal ABPs near MIPS criticality ($\ell_0/\sigma \approx 18.9$), density fluctuations at $k \gtrsim \ell_{\mathrm{kin}}^{-1}$ occur faster than polarization relaxation ($2 D_R$), so the nematic ($l=2$) and polarization ($l=1$) modes fail to instantaneously track $\nabla\rho$. This finite-persistence-length kinetic lag adds a positive $+A_4 k^4$ penalty to $1/S(k)$ — driving $S(k)$ to decay faster than $k^{-2}$ ($\eta_{\mathrm{eff}} < 0$) *entirely within the homogeneous single-phase fluid*, before any phase separation or interfaces exist.
-
----
-
-### Theorem 3 (Discrete Left-Edge Reciprocal-Lattice Binning Bias)
-
-**Statement.** On a periodic $L_x \times L_x \times (4 L_x)$ box with uniform radial shells $B_b = \{\mathbf{k} \neq \mathbf{0} : q_b \le |\mathbf{k}| < q_{b+1}\}$ ($q_b = k_{x0} + b\,\Delta q$, $b = 0, \dots, 9$), the shell-averaged structure factor of a power law $S_{\mathrm{true}}(k) = C k^{-2+\eta}$ satisfies $S_b \approx C \langle k\rangle_b^{-2+\eta}$ where $\langle k\rangle_b \equiv |B_b|^{-1}\sum_{\mathbf{k}\in B_b} |\mathbf{k}| > q_b$. Because the fractional upward offset $\delta_b \equiv (\langle k\rangle_b - q_b)/q_b$ is non-uniform across the first 10 discrete shells of Feng–Evans–Omar's $N = 128{,}000$ box (rising from $+1.76\%$ at $b=0$ and $+1.20\%$ at $b=1$ to $+7.59\%$ at $b=3$, $+5.04\%$ at $b=5$, $+6.34\%$ at $b=6$, and $+3.51\%$ at $b=9$), regressing $\ln S_b$ against $\ln q_b$ rather than $\ln\langle k\rangle_b$ produces an exact deterministic negative bias:
-$$\Delta\eta_{\mathrm{bin}} \equiv \eta_{\mathrm{fit}}(q_b) - \eta = (-2 + \eta)\,\frac{\mathrm{Cov}(\ln q_b,\, \ln(\langle k\rangle_b / q_b))}{\mathrm{Var}(\ln q_b)}.$$
-Evaluating the exact reciprocal-lattice shells of $N = 128{,}000$ ($\phi = 0.48$, $L_x = 36.6838\,\sigma$, $\Delta q = 0.017949\,\sigma^{-1}$) gives:
-- For pure $S(k) = k^{-2}$ ($\eta = 0$): $\Delta\eta_{\mathrm{bin}} = -0.04900$.
-- For pure 3D Ising $S(k) = k^{-2+0.0363}$ ($\eta = +0.0363$): $\eta_{\mathrm{fit}}(q_b) = -0.01181$ ($\Delta\eta_{\mathrm{bin}} = -0.04811$) — **left-edge binning alone flips true 3D Ising $\eta$ from positive to negative.**
-
----
-
-### Theorem 4 (Diffuse Asymmetric $1{:}1{:}4$ Slab Harmonic Spectrum Above $\ell_c$)
-
-**Statement.** Above $\ell_c$, when the $1{:}1{:}4$ periodic box phase-separates into a dense slab of volume fraction $f_{\mathrm{liq}} \in (0, 1)$, density contrast $\Delta\rho = \rho_{\mathrm{liq}} - \rho_{\mathrm{gas}} = m/v_D$, and two parallel diffuse $\tanh$-profile interfaces of width $w$ normal to $\hat{\mathbf{z}}$, $\rho(z) = \rho_{\mathrm{gas}} + \frac{\Delta\rho}{2}\left[\tanh\!\left(\frac{z - z_1}{w}\right) - \tanh\!\left(\frac{z - z_2}{w}\right)\right]$ ($z_2 - z_1 = f_{\mathrm{liq}} L_z$, $w \ll f_{\mathrm{liq}} L_z, (1-f_{\mathrm{liq}})L_z$), the exact pure-$z$ static structure factor at $\mathbf{k} = (0, 0, n_z k_{z0})$ ($n_z \ge 1$) is
-$$S_{\mathrm{slab}}(0, 0, n_z) = \frac{4 L_x^4 (\Delta\rho)^2}{N k_z^2}\,\sin^2(\pi n_z f_{\mathrm{liq}})\,\left[\frac{\pi w k_z / 2}{\sinh(\pi w k_z / 2)}\right]^2.$$
-In particular:
-1. For a $\mathbb{Z}_2$-symmetric slab ($f_{\mathrm{liq}} = 1/2$), all **even** harmonics $n_z = 2, 4, 6, 8, \dots$ vanish identically ($\sin^2(\pi n_z/2) = 0$), leaving bin $b = 0$ ($n_z = 4$) and bin $b = 4$ ($n_z = 6$) uncontaminated by slab peaks.
-2. For an **asymmetric** off-lattice MIPS fluid ($f_{\mathrm{liq}} \neq 1/2$), even harmonics switch on strongly — especially $n_z = 4$ right inside bin $b = 0$ (which has only 14 total modes, 2 of them $(0, 0, \pm 4)$) and $n_z = 6$ in bin $b = 4$ — creating a discrete sawtooth across the pure-$z$-bearing bins $b \in \{0, 2, 4, 7, 9\}$ and pulling the low-$k$ slope steeply negative ($\eta_{\mathrm{eff}} \to -0.87$ at $\ell_0/\sigma = 22.0$).
-
-*(Proof: Direct integration via the contour identity $\int_{-\infty}^\infty \mathrm{sech}^2(u)\,e^{-i\alpha u}\,\mathrm{d}u = \frac{\pi\alpha}{\sinh(\pi\alpha/2)}$ combined with integration by parts of $\partial_z\rho(z)$ and the box transverse factor $L_x^4$.)*
-
----
-
-## 4. Quantitative Forensic Analysis of Published $N = 128{,}000$ Data (`Feng2025Data`)
-
-Applying Theorems 1–4 directly to Feng–Evans–Omar's exact published $S(k)$ arrays (`figs/S6a.py`) and sub-box order parameter (`figs/1c.py`) resolves every quantitative feature of Fig. S6:
-
-| $\ell_0/\sigma$ | $S(q_0)$ | $\eta(q)$ | $\eta(\langle k\rangle)$ | $\Delta\eta_{\mathrm{bin}}$ | $\eta_{\mathrm{pz\text{-}bins}}$ | $\eta_{\mathrm{non\text{-}pz\text{-}bins}}$ | $\eta[10{:}25]$ | $\xi_{\mathrm{OZ}}(q)/\sigma$ | $\xi_{\mathrm{OZ}}(\langle k\rangle)/\sigma$ |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 16.0 | 6.32 | $+0.334$ | $+0.380$ | $-0.045$ | $+0.392$ | $+0.344$ | $-0.159$ | 9.61 | 8.09 |
-| 16.5 | 7.31 | $+0.197$ | $+0.246$ | $-0.049$ | $+0.243$ | $+0.237$ | $-0.203$ | 13.09 | 10.12 |
-| 17.0 | 8.51 | $+0.046$ | $+0.099$ | $-0.053$ | $+0.103$ | $+0.082$ | $-0.277$ | 25.56 | 14.13 |
-| **17.5** | **9.81** | **$-0.103$** | **$-0.045$** | **$-0.057$** | **$-0.043$** | **$-0.051$** | **$-0.322$** | **6869.8** | **26.97** |
-| 18.0 | 11.59 | $-0.279$ | $-0.220$ | $-0.059$ | $-0.211$ | $-0.245$ | $-0.387$ | 7642.6 | 8082.9 |
-| 18.5 | 13.51 | $-0.466$ | $-0.405$ | $-0.061$ | $-0.414$ | $-0.386$ | $-0.420$ | 6897.1 | 7619.4 |
-| 19.0 | 13.34 | $-0.517$ | $-0.453$ | $-0.064$ | $-0.458$ | $-0.444$ | $-0.397$ | 6756.5 | 7316.6 |
-| 19.5 | 11.82 | $-0.458$ | $-0.397$ | $-0.061$ | $-0.428$ | $-0.323$ | $-0.284$ | 6723.7 | 7009.2 |
-| 20.0 | 10.22 | $-0.392$ | $-0.337$ | $-0.055$ | $-0.362$ | $-0.270$ | $-0.173$ | 6634.5 | 7278.3 |
-| 20.5 | 10.58 | $-0.479$ | $-0.424$ | $-0.055$ | $-0.483$ | $-0.261$ | $-0.085$ | 5988.4 | 6215.4 |
-| 21.0 | 11.62 | $-0.556$ | $-0.502$ | $-0.054$ | $-0.643$ | $-0.144$ | $-0.015$ | 5073.6 | 5091.6 |
-| 21.5 | 13.31 | $-0.662$ | $-0.614$ | $-0.048$ | $-0.812$ | $-0.115$ | $+0.040$ | 4518.8 | 4511.7 |
-| **22.0** | **16.17** | **$-0.868$** | **$-0.821$** | **$-0.046$** | **$-1.014$** | **$-0.285$** | **$+0.040$** | **4524.6** | **4401.0** |
-
-**Four unmistakable forensic signatures emerge directly from this table:**
-
-1. **At $\ell_0/\sigma = 17.5$ (anomaly onset):** Simply correcting $q_b \to \langle k\rangle_b$ removes **56%** of the negative $\eta$ ($-0.103 \to -0.045$) and **cures the OZ explosion**, restoring $\xi_{\mathrm{OZ}} = 26.97\,\sigma < L_x = 36.68\,\sigma$.
-2. **At $\ell_0/\sigma \in [16.0, 19.0]$ (homogeneous & near-critical regime):**
-   - Pure-$z$-bearing bins $\{0, 2, 4, 7, 9\}$ and non-pure-$z$ bins $\{1, 3, 5, 6, 8\}$ give **identical** exponents (e.g., $-0.414$ vs $-0.386$ at $\ell_0 = 18.5$; $-0.458$ vs $-0.444$ at $\ell_0 = 19.0$), proving the low-$k$ steepening near $\ell_c$ is **isotropic**, NOT a pure-$z$ slab artifact!
-   - Even at $\ell_0/\sigma = 16.0$ (15% below $\ell_c$, Gaussian Binder cumulant $\mathcal{B} = 0.358$), the mid-$k$ window `q[10:25]` ($k \in [0.35, 0.60]\,\sigma^{-1}$) **already has $\eta[10{:}25] = -0.159 < 0$**!
-   - **Global Exact Kinetic Fit (Theorem 2):** Fitting $S_{\mathrm{model}}(k; \ell_0) = \alpha S_{L=2}(k; D_c, v_0, D_{\mathrm{eff}}(\ell_0), D_R = 1/\ell_0) + S_{\mathrm{bg}}$ simultaneously across all 7 activities $\ell_0/\sigma \in [16.0, 19.0]$ and 48 bins ($k \in [0.174, 1.02]\,\sigma^{-1}$, **336 data points, 11 parameters**: 4 shared fluid parameters $D_c = 1.977\,U_0\sigma$, $v_0 = 0.611\,U_0$, $\alpha = 3.966$, $S_{\mathrm{bg}} = 0.0627$, plus 7 critical diffusivities $D_{\mathrm{eff}}(\ell_0)$) achieves a **0.65% log-RMSE**:
-     - Active kinetic length: $\ell_{\mathrm{kin}} = 4.22\,\sigma$ (all-harmonics exact) vs $4.28\,\sigma$ ($L_{\max}=2$).
-     - Linear spinodal extrapolation of $D_{\mathrm{eff}}(\ell_0)$ from $\ell_0 \in [16.0, 18.0]$ hits zero at **$\ell_c/\sigma = 18.92$** (matching Feng–Evans–Omar's independent sub-box $\ell_c/\sigma = 18.850 \pm 0.048$).
-     - Crossover wavenumber $k_*(\ell_0)$ sweeps downward from $0.277\,\sigma^{-1}$ ($\ell_0 = 16.0$, already below `[10:25]`!) through $0.209\,\sigma^{-1}$ ($\ell_0 = 17.5$, right into the middle of `q[:10]`!) to $0.153\,\sigma^{-1}$ ($\ell_0 = 19.0$, completely below `q[:10]`), matching both $\eta_{\mathrm{obs}}(\langle k\rangle)$ (`+0.380` vs `+0.379`, `+0.099` vs `+0.107`, `-0.045` vs `-0.049`, `-0.405` vs `-0.390`, `-0.453` vs `-0.417`) and $\eta_{\mathrm{obs}}[10{:}25]$ (`-0.159` vs `-0.143`, `-0.322` vs `-0.327`, `-0.420` vs `-0.418`, `-0.397` vs `-0.404`)!
-3. **Non-monotonic bounce at $\ell_0/\sigma = 19.5\text{--}20.0$:** As the system crosses into bulk coexistence, the dense liquid and dilute gas move off criticality ($D_{\mathrm{eff}}$ inside each bulk phase rises again), causing $S(q_0)$ to *drop* from $13.51$ ($\ell_0 = 18.5$) to $10.22$ ($\ell_0 = 20.0$) and $\eta(\langle k\rangle)$ to rebound from $-0.453$ to $-0.337$ while $\eta[10{:}25]$ climbs toward zero.
-4. **At $\ell_0/\sigma = 20.5\text{--}22.0$ (asymmetric slab sawtooth, Theorem 4):** Above $\ell_0/\sigma = 20.5$, $\eta_{\mathrm{pz\text{-}bins}}$ plunges to $-1.014$ while $\eta_{\mathrm{non\text{-}pz\text{-}bins}}$ remains modest ($-0.115$ to $-0.285$) and $\eta[10{:}25]$ turns positive ($+0.040$). At $\ell_0/\sigma = 22.0$, all five non-pure-$z$ bins follow a smooth baseline within $\pm 2.6\%$ (`ratio ∈ [0.981, 1.026]`), while the five pure-$z$ bins spike by $2.215\times$ ($n_z=4$), $1.147\times$ ($n_z=5$), $1.368\times$ ($n_z=6$), $1.381\times$ ($n_z=7$), and $1.089\times$ ($n_z=8$). With **zero free amplitude** ($\Delta\rho = m/v_D = 0.21798/0.74048 = 0.2944\,\sigma^{-3}$ fixed by Feng–Evans–Omar's measured $m$), Theorem 4 fits $(f_{\mathrm{liq}}, w) = (0.395, 6.45\,\sigma)$ and matches the inferred pure-$z$ harmonic powers $S(0,0,4) = 62.1$ vs $62.6$, $S(0,0,5) = 3.4$ vs $0.2$ (exact $\sin^2(5\pi \times 0.40) = 0$ node!), $S(0,0,6) = 10.4$ vs $9.4$, $S(0,0,7) = 3.8$ vs $2.1$, $S(0,0,8) = 1.5$ vs $0.4$.
-
----
-
-## 5. Equilibrium 3D Conserved-Order-Parameter Ising Controls
-
-To cleanly separate generic elongated-box criticality and asymmetric slab interfaces from active persistence-length dispersion ($\ell_{\mathrm{kin}} > 0$), we simulated the 3D conserved-magnetization Ising model (non-local Kawasaki spin exchange on $L_x \times L_x \times L_z$ lattices with $\beta_c = 0.22165463$, exact same reciprocal-lattice `q[:10]` binning protocol).
-
-| Lattice & Geometry | $\phi$ (up-spin frac) | $T/T_c$ | $S(0,0,1)$ | $S(0,0,4)$ | $S(0,0,5)$ | $\eta(q)$ | $\eta(\langle k\rangle)$ | $\eta_{\mathrm{nonz}}(\langle k\rangle)$ |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| $32{\times}32{\times}128$ ($1{:}1{:}4$) | 0.50 | 1.020 | 113.9 | — | — | $+0.462$ | $+0.511$ | $+0.510$ |
-| $32{\times}32{\times}128$ ($1{:}1{:}4$) | 0.50 | **1.000** | 1226.3 | 62.8 | 62.1 | **$+0.062$** | **$+0.111$** | **$+0.156$** |
-| $32{\times}32{\times}128$ ($1{:}1{:}4$) | 0.44 | **1.000** | 632.5 | 72.6 | 52.0 | **$+0.239$** | **$+0.279$** | **$+0.252$** |
-| $32{\times}32{\times}128$ ($1{:}1{:}4$) | 0.38 | **1.000** | 184.1 | 65.1 | 39.6 | **$+0.431$** | **$+0.474$** | **$+0.478$** |
-| $32{\times}32{\times}128$ ($1{:}1{:}4$) | 0.50 | 0.960 | 16220.5 | **16.5** | 265.3 | $+0.264$ | $+0.287$ | $+0.438$ |
-| $32{\times}32{\times}128$ ($1{:}1{:}4$) | **0.44** | **0.960** | 14376.4 | **554.6** | 23.2 | **$-0.364$** | **$-0.343$** | **$+0.639$** |
-| $32{\times}32{\times}128$ ($1{:}1{:}4$) | **0.38** | **0.920** | 17636.5 | **754.9** | 552.8 | **$-0.889$** | **$-0.904$** | **$+0.532$** |
-
-*(Live C++17 replication at $32{\times}32{\times}128$ is executed directly inside `verify_all.py`.)*
-
-**Two decisive conclusions from the equilibrium 3D Ising controls:**
-1. **Negative control at criticality ($T \ge T_c$):** With $\ell_{\mathrm{kin}} = 0$, the exact $1{:}1{:}4$ box geometry and critical fluctuations **never** produce $\eta_{\mathrm{eff}} < 0$ at $T \ge T_c$ (for either symmetric $\phi = 0.50$ or asymmetric $\phi = 0.44, 0.38$). This proves rigorously that the near-critical $\eta_{\mathrm{eff}} \approx -0.45$ in 3D MIPS is **active (finite $\ell_{\mathrm{kin}}$)**, not a generic finite-size effect of 3D Ising criticality in a $1{:}1{:}4$ box!
-2. **Positive control below $T_c$ ($T < T_c$):** Breaking $\mathbb{Z}_2$ symmetry ($\phi = 0.44 \neq 0.50$) switches on the even pure-$z$ slab harmonic $S(0,0,4)$ by **34×** ($16.5 \to 554.6$), flipping $\eta(\langle k\rangle)$ sharply negative ($-0.343$ at $0.96 T_c$, $-0.904$ at $\phi = 0.38, 0.92 T_c$) while $\eta_{\mathrm{nonz}}(\langle k\rangle)$ stays strongly positive ($+0.53$ to $+0.94$) — replicating Theorem 4 identically.
-
----
-
-## 6. Direct 3D Athermal WCA ABP Simulations & Transient-Interface Removal Test
-
-We implemented Feng–Evans–Omar's exact microscopic 3D athermal WCA ABP model ($\mathcal{S}=50$, $r_c = 2^{1/6}\sigma$, $\phi = 0.48$, $\langle \mathbf{q}(t)\cdot\mathbf{q}(0)\rangle = e^{-2t/\ell_0}$) in compiled C++17 with half-neighbor cell lists, verified against:
-- Exact free-particle 3D rotational correlation and finite-time MSD ($\langle\mathbf{q}(10)\cdot\mathbf{q}(0)\rangle$ within $0.9\%$, MSD within $0.2\%$);
-- Hard-sphere overlap stability ($r_{\min}/d_{\mathrm{hs}} = 0.996 > 0.99$);
-- Explicit timestep convergence at $N = 4{,}000$ ($1{:}1{:}4$, $\Delta t = 2\times 10^{-4}$ vs Feng–Evans–Omar's exact $\Delta t = 5\times 10^{-5}$): at $\ell_0/\sigma = 22.0$, $(\mathcal{B}, \chi, m, \langle\hat{n}_z^2\rangle) = (0.886, 10.57, 0.265, 0.669)$ at $\Delta t = 2\times 10^{-4}$ vs $(0.911, 11.38, 0.278, 0.715)$ at $\Delta t = 5\times 10^{-5}$; at $\ell_0/\sigma = 44.0$, $(0.967, 39.48, 0.519, 0.782)$ vs $(0.945, 37.18, 0.508, 0.818)$.
-
-We ran 12 production trajectories spanning $N = 16{,}000$ ($t_{\mathrm{eq}} = 60, t_{\mathrm{prod}} = 80$, 40 frames) and $N = 32{,}000$ ($t_{\mathrm{eq}} = 45, t_{\mathrm{prod}} = 55$, 28 frames) across both **elongated $1{:}1{:}4$** and **cubic $1{:}1{:}1$** boxes (including cubic $N = 32{,}000$ with $L = 36.68\,\sigma$, giving the **exact same $k_{\min} = 0.1713\,\sigma^{-1}$ as Feng–Evans–Omar's $N = 128{,}000$ $1{:}1{:}4$ box!**). On every frame we measured exact direct-sum low-$k$ $S(\mathbf{k})$ (`S_all`, `S_nonz`, `S_perp`, angular cones `S_ang0`/`S_ang2`), Gaussian-coarse-grained ($r_s = 1.8\,\sigma$) 3D density-field interface statistics ($\sigma_\phi$, skewness, kurtosis, dense/dilute voxel fractions $f_{\mathrm{dense}} = P(\bar\phi > 0.56)$, $f_{\mathrm{dilute}} = P(\bar\phi < 0.40)$, gradient intensity $|\nabla\bar\phi|$, isosurface area per volume $a_{\mathrm{iso}}$, interface-normal alignment $\langle \hat{n}_z^2\rangle$, and longitudinal slab variance), and performed **direct frame-level transient-interface removal** (retaining only the lowest 50% and lowest 25% of frames ranked by $\sigma_\phi$ or $f_{\mathrm{ext}} = f_{\mathrm{dense}} + f_{\mathrm{dilute}}$, with 400-resample bootstrap SEs). All 24 raw CSV files are archived in `data/` and re-verified from scratch by `verify_all.py`.
-
-| Run ($N$, Box, $\ell_0/\sigma$) | $k$-window ($\sigma^{-1}$) | $f_{\mathrm{dense}}$ | $\langle\hat{n}_z^2\rangle$ | $\eta_{\mathrm{ALL}}(\langle k\rangle)$ | $\eta_{\mathrm{LOW\,50\%}}(\sigma_\phi)$ | $\eta_{\mathrm{LOW\,25\%}}(\sigma_\phi)$ | $\eta_{\mathrm{LOW\,50\%}}(f_{\mathrm{ext}})$ | $\eta[10{:}25]$ |
-|---|---|---:|---:|---:|---:|---:|---:|---:|
-| `32k 1:1:1` $\ell_0=16.0$ | $0.17\text{--}0.34$ | 0.003 | 0.331 | $+1.388 \pm 0.150$ | $+0.849 \pm 0.192$ | $+0.658 \pm 0.342$ | $+1.149 \pm 0.198$ | $+0.049$ |
-| **`32k 1:1:1` $\ell_0=18.5$** | **$0.17\text{--}0.34$** | **0.014** | **0.318** | **$-0.569 \pm 0.066$** | **$-0.550 \pm 0.097$** | **$-0.499 \pm 0.103$** | **$-0.387 \pm 0.070$** | **$-0.520$** |
-| `32k 1:1:4` $\ell_0=18.5$ *(slab)* | $0.27\text{--}0.55$ | 0.072 | 0.410 | $-0.088 \pm 0.100$ | $-0.045 \pm 0.139$ | $+0.261 \pm 0.119$ | $-0.062 \pm 0.145$ | $-0.089$ |
-| **`16k 1:1:4` $\ell_0=14.0$** | **$0.34\text{--}0.69$** | **0.004** | **0.333** | **$-0.446 \pm 0.056$** | **$-0.230 \pm 0.089$** | **$-0.246 \pm 0.104$** | **$-0.250 \pm 0.092$** | $+0.315$ |
-| **`16k 1:1:4` $\ell_0=16.0$** | **$0.34\text{--}0.69$** | **0.004** | **0.340** | **$-0.281 \pm 0.044$** | **$-0.299 \pm 0.077$** | **$-0.099 \pm 0.062$** | **$-0.304 \pm 0.071$** | $+0.347$ |
-| `16k 1:1:4` $\ell_0=17.5$ | $0.34\text{--}0.69$ | 0.007 | 0.325 | $-0.543 \pm 0.103$ | $-0.239 \pm 0.137$ | $-0.197 \pm 0.163$ | $-0.249 \pm 0.132$ | $+0.437$ |
-| `16k 1:1:4` $\ell_0=18.5$ | $0.34\text{--}0.69$ | 0.008 | 0.338 | $-0.517 \pm 0.063$ | $-0.376 \pm 0.073$ | $-0.488 \pm 0.108$ | $-0.413 \pm 0.073$ | $+0.207$ |
-| `16k 1:1:4` $\ell_0=19.0$ | $0.34\text{--}0.69$ | 0.008 | 0.352 | $-0.537 \pm 0.077$ | $-0.364 \pm 0.075$ | $-0.181 \pm 0.065$ | $-0.373 \pm 0.068$ | $+0.231$ |
-| `16k 1:1:4` $\ell_0=21.5$ | $0.34\text{--}0.69$ | 0.022 | 0.390 | $-1.001 \pm 0.109$ | $-1.263 \pm 0.123$ | $-1.034 \pm 0.187$ | $-1.188 \pm 0.137$ | $+0.312$ |
-
-**Key findings from the 12 live 3D WCA ABP runs:**
-1. **Elongated $1{:}1{:}4$ geometry is *not* required for $\eta_{\mathrm{eff}} < 0$ near $\ell_c$:** Cubic $N = 32{,}000$ at $\ell_0/\sigma = 18.5$ ($k \in [0.171, 0.343]\,\sigma^{-1}$, Gaussian $\mathcal{B} = 0.357$, isotropic $\langle\hat{n}_z^2\rangle = 0.318$, zero slabs) directly reproduces $\eta_{\mathrm{eff}} = -0.569 \pm 0.066$ (and $\eta[10{:}25] = -0.520$), whereas at $\ell_0/\sigma = 16.0$ the same cubic box gives $+1.388 \pm 0.150 > 0$.
-2. **Deep homogeneous fluid ($\ell_0/\sigma = 14.0, 16.0$) already has $\eta_{\mathrm{eff}} < 0$ at $k > k_*$:** With $f_{\mathrm{dense}} = 0.004$ and Gaussian kurtosis ($\approx 3.1\text{--}3.4$), $N = 16{,}000$ ($k \in [0.34, 0.69]\,\sigma^{-1}$) already exhibits $\eta_{\mathrm{eff}} = -0.446 \pm 0.056$ ($\ell_0 = 14.0$) and $-0.281 \pm 0.044$ ($\ell_0 = 16.0$) — completely independent of transient interfaces ($\Delta\eta_{\mathrm{L50}} = -0.017$ at $\ell_0 = 16.0$), confirming Theorem 2.
-3. **Removing transient dense–dilute patches reduces $|\eta_{\mathrm{eff}}|$ by ~20–55% near $\ell_c$, but does *not* eliminate $\eta_{\mathrm{eff}} < 0$:** At $\ell_0/\sigma = 17.5, 18.5, 19.0$, conditioning on the lowest 50% of $\sigma_\phi$ (or $f_{\mathrm{ext}}$) shifts $\eta_{\mathrm{eff}}$ upward (e.g., $-0.543 \to -0.239$, $-0.517 \to -0.376$, $-0.537 \to -0.364$, and in cubic $32\mathrm{k}$ $-0.569 \to -0.387$ by $f_{\mathrm{ext}}$), while the high-patch quartile (`HIGH 25%`) is much steeper ($-0.80$ to $-1.35$). Yet even the **purest bottom-25% homogeneous frames remain decisively negative** ($-0.499 \pm 0.103$ in cubic $32\mathrm{k}$ at $\ell_0 = 18.5$; $-0.181$ to $-0.488$ in $16\mathrm{k}$).
-4. **Methodological note on binary patch subtraction:** Coherently subtracting a binary dense/dilute patch field constructed from a Gaussian-smoothed density ($r_s = 1.8\,\sigma$) always yields $\eta_{\mathrm{resid}} > +0.5$ even at homogeneous $\ell_0 = 14.0$, because Gaussian smoothing acts as a low-pass filter $e^{-k^2 r_s^2/2}$, making the residual a high-pass-filtered field. Unfiltered frame conditioning and geometry/activity controls avoid this bias entirely.
-5. **Rebound when a macroscopic slab forms:** In `32k 1:1:4` at $\ell_0 = 18.5$, which spontaneously formed a stationary slab ($\mathcal{B} = 0.899, m = 0.170, \psi_{1,z} = 196.0$), bulk phases moved off criticality and $\eta_{\mathrm{eff}}$ rebounded to $-0.088$ ($\eta_{\mathrm{nonz}} = +0.009$, slab-interior transverse bulk $\eta_{\mathrm{bulk}} = +0.521$), mirroring both the $\ell_0 = 19.5\text{--}20.0$ rebound in Feng–Evans–Omar's data and Maggi et al.'s (2021) observation that measuring $S(k)$ inside interface-free bulk sub-volumes recovers Ising scaling.
-
----
-
-## 7. Why Sub-Box Scaling Recovers 3D Ising While $S(k)$ Fails, and Required Box Size
-
-For cubic sub-boxes of side $L = L_x/2$, the density variance equals the exact reciprocal-lattice sum
-$$\chi_L = \frac{1}{\bar\rho}\sum_{\mathbf{k} \neq \mathbf{0}} S(\mathbf{k}) \left|W_L(\mathbf{k})\right|^2, \qquad \left|W_L(\mathbf{k})\right|^2 = \prod_{\alpha \in \{x,y,z\}} \mathrm{sinc}^2\!\left(\frac{k_\alpha L}{2}\right).$$
-Evaluating this sum directly on the $N = 128{,}000$ $1{:}1{:}4$ reciprocal lattice using our fitted kinetic $S(k)$ shows that at $\ell_0/\sigma = 18.5$, **78.2% of $\chi_L$ is carried by infrared modes $k < k_{x0} = 2\pi/L_x$** (predominantly $(0,0,\pm 1)$ at $k = 0.0428\,\sigma^{-1}$ and $(0,0,\pm 2)$ at $k = 0.0856\,\sigma^{-1}$, where $k\ell_{\mathrm{kin}} \approx 0.18\text{--}0.36 \ll 1$ and the active quartic term $A_4 k^4$ is suppressed by $4^4 = 256\times$ relative to $k_{x0}$!), and only $21.1\%$ comes from the `q[:10]` fit window. Together with placing the sub-boxes at $z = 0$ and $z = L_z/2$ away from slab interfaces, this cleanly explains why sub-box finite-size scaling accesses the true 3D Ising asymptotic regime ($k \ll \ell_{\mathrm{kin}}^{-1}$) whereas spherical-shell fits of $S(k)$ starting at $k \ge 2\pi/L_x$ are trapped deep inside the active kinetic dispersion regime ($k\ell_0 \in [3.2, 6.3]$).
-
-**Quantitative Box-Size Criterion to Recover $\eta_{\mathrm{Ising}} = +0.0363$ Directly from $S(k)$.** At criticality, Theorem 2 gives the active kinetic shift $\Delta\eta_{\mathrm{kin}}(k) \approx -2 \ell_{\mathrm{kin}}^2 k^2$ (for $k\ell_{\mathrm{kin}} \ll 1$). To keep $|\Delta\eta_{\mathrm{kin}}| \le 0.01$ across a fitting window $[k_{\min}, k_{\max}]$ with $k_{\max} = 2 k_{\min}$ so that $\eta_{\mathrm{Ising}} = +0.0363$ is cleanly resolved above zero, one requires
-$$k_{\max} \le \sqrt{\frac{0.01}{2\ell_{\mathrm{kin}}^2}} \approx \frac{0.071}{4.22\,\sigma} \approx 0.017\,\sigma^{-1} \implies L_x = \frac{4\pi}{k_{\max}} \gtrsim 740\,\sigma$$
-(or $L_x \gtrsim 350\,\sigma$ merely to keep $\eta_{\mathrm{eff}} > 0$ at $\ell_c$), corresponding to $N \sim 10^8$ particles in a cubic box ($\sim 10^3\times$ larger than $N = 128{,}000$).
-
----
-
-## 8. Verified References
-
-1. J. Feng, D. Evans, and A. K. Omar, *Critical Motility-Induced Phase Separation in Three Dimensions is Consistent with Ising Universality*, Phys. Rev. E **111**, 045403 (2025), https://arxiv.org/abs/2502.09069.
-2. J. Feng, D. Evans, and A. K. Omar, *Data and code for "Critical Motility-Induced Phase Separation in Three Dimensions is Consistent with Ising Universality"*, https://github.com/OmarGroup/Critical3DMIPSConsistentWithIsingUniversality and https://doi.org/10.5281/zenodo.17364001.
-3. J. T. Siebert, F. Dittrich, F. Schmid, K. Binder, T. Speck, and P. Virnau, *Critical behavior of active Brownian particles*, Phys. Rev. E **98**, 030601(R) (2018), https://arxiv.org/abs/1712.02258.
-4. C. Maggi, M. Paoluzzi, A. Crisanti, E. Zaccarelli, and N. Gnan, *Universality class of the motility-induced critical point in large scale off-lattice simulations of active particles*, Soft Matter **17**, 3807–3812 (2021), https://arxiv.org/abs/2007.12660.
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-002539/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14023#issuecomment-8209176115) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/57f37df57fa3a2caf3ba09ee52a882fc898c234d/problems/soft-matter/PC-002539-mips-negative-structure-factor-exponent) · [Sources and checks](README.md)

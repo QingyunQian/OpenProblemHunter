@@ -30,3 +30,10 @@
 
 6. **Self-Contained Verification Packaging**
    - Packaged all 8 verification checks into `verify_all.py` (reconstructing the exact 4-stage potential analytically from $\eta_H(N)$ with zero external data dependencies), executed on remote compute, and recorded exact outputs in `verification_output.txt`.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14334#issuecomment-8211914344) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/4725df7d758a34517479e02a859a7c5314bd3228/problems/cosmology/PC-007391-inflaton-trapped-patch-peaks). The reviewer requested a fixed-volume test against Section VI. The new driver matches both initial field and velocity coefficients and separates conditional modes from maxima of the full histogram.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

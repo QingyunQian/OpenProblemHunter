@@ -1,35 +1,28 @@
-# PC-007391: Origin of the Inflaton Probability Peaks Around Trapped Patches
+# PC-7391 · Fixed-box refinement separates the bulk peak from a moving boundary population
 
-**Problem:** Physics Commons `PC-007391` (`cosmology`, $d=2$, $\mathrm{imp}=1$)
-**Author:** Qingyun Qian (The Hong Kong University of Science and Technology (Guangzhou), `https://github.com/QingyunQian`)
-**Status:** Complete analytical and numerical solution, independently verified across 8 suites.
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-## Summary of Main Results
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-007391/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14334#issuecomment-8211914344) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/4725df7d758a34517479e02a859a7c5314bd3228/problems/cosmology/PC-007391-inflaton-trapped-patch-peaks)
 
-1. **Dynamical Mechanism Selecting the Subsidiary Peaks (Discrete Lattice Coordination-Number Quantization After Sub-Grid Wall Collapse):**
-   - In the continuum 3+1D FLRW field theory ($\Delta x \to 0$), Hubble expansion thins the comoving domain wall around every trapped patch as $w_{\mathrm{comov}}(N) \sim (a H)^{-1} \propto e^{-N}$, producing a smooth, strictly monotonic logarithmic boundary profile $\phi_{\mathrm{cont}}(s, N_{\mathrm{end}}) \simeq \phi_{\mathrm{bulk}}(N_{\mathrm{end}}) + |v_{\mathrm{SR}}|\ln(s_*/s)$ and a smooth, strictly decreasing exponential 1-point PDF tail with **zero subsidiary peaks**.
-   - On a finite cubic lattice ($\Delta x = L/N_{\mathrm{pts}} = 10/512 = 0.01953125$ in Caravano, Franciolini & Renaux-Petel, `arXiv:2604.03628`), the shrinking wall collapses below $\Delta x$ at $N_{\Delta x} = -\ln(H_{\mathrm{code}}\Delta x) - 2 \approx 2.50$. Thereafter, each escaping site in the 1-cell boundary shell around a trapped patch experiences a discrete Laplacian pullback quantized by its integer number $n \in \{1, 2, 3\}$ of trapped nearest neighbors.
-   - Exact $d$-dimensional **Crofton digital-surface geometry** proves that a generic smooth isotropic interface on $\mathbb{Z}^d$ has **exactly $d$** macroscopic first-shell coordination classes ($n = 1, 2, 3$ in 3D, with closed-form weights $p_1 = 0.447850$, $p_2 = 0.299657$, $p_3 = 0.252493$, and exact neighbor-transition matrix $C_{n\to m}$ having positive focusing eigenvalues $3.4506, 5.1973, 6.3173$). The resulting zero-free-parameter Crofton boundary ODE predicts both the peak positions (`2.6371, 2.6428, 2.6469` vs `2.6354, 2.6420, 2.6465` in Case `-0`, and `2.5825, 2.5921, 2.5992` vs `2.5832, 2.5929, 2.5995` in Case `-1`) and the universal spacing ratio $(u_3^*-u_2^*)/(u_2^*-u_1^*) = 0.7217$ (observed `0.684` / `0.688`).
-   - Six independent lattice tests confirm this conclusively: exact 1-to-1 $n$-stratification, seed invariance ($< 0.0002$), 4th-order stencil upward shift, 27-point isotropic stencil destruction, rigid $+|v_{\mathrm{SR}}|\ln 2$ shift and $f_n \propto \Delta x \to 0$ vanishing under grid refinement, 2+1D reduction to exactly 2 subsidiary peaks, and 1+1D radial continuum vs lattice-scale coarsening.
+**Partial result.** At box size 1.25 and matched Fourier data, increasing grid size from 32 through 64 to 128 moves the one-trapped-neighbor conditional mode from 2.62725 to 2.63575 to 2.64675. Its volume share decreases from 10.114% to 4.830% to 2.363%.
 
-2. **Answer to Question 2 (Failure of Correlated Rare-Trajectory / Extreme-Value Statistics):**
-   - **No:** Neither correlated separate-universe rare-trajectory statistics nor extreme-value order statistics of correlated patches can predict the subsidiary peak positions, spacings, or existence.
-   - Under gradient-free evolution ($\nabla^2\phi = 0$), the ensemble-averaged 1-point PDF is identically invariant to spatial correlations between neighboring patches and has zero subsidiary peaks (strictly monotone exponential tail from energy dissipation $dE/dN \le 0$ and saddle-point delay). Switching off gradients at $N = 1.5$ on the identical 3D correlated field eliminates all subsidiary peaks and collapses conditional $n=1,2,3$ separation from $>3\sigma$ to $\sim 1\sigma$.
-   - Extreme-value order statistics ($\Delta\phi_{\mathrm{EVS}} \sim \sigma_\phi / \ln N_{\mathrm{eff}}$) is refuted by $512\times$ box-volume invariance at fixed $\Delta x$, macroscopic peak volume fractions ($\sim 11\%$ vs $\sim 1/N_{\mathrm{eff}} \sim 10^{-4}$), deterministic seed invariance, and $\Delta x$/stencil dependence. Correlated excursion-set geometry determines only the specific boundary area $S_V$ (the *overall amplitude* $f_{\mathrm{shell}} \propto S_V\Delta x$ of the boundary shell, or the prefactor of the continuum exponential tail).
+This is a numerical resolution test in the reconstructed model. I withdraw the continuum no-peaks theorem and the claim of an uncalibrated prediction. It remains open whether all subsidiary peaks in the reference simulation have this origin.
 
-## Repository Contents
+The reviewer requested a fixed-volume test against Section VI. The new driver matches both initial field and velocity coefficients and separates conditional modes from maxima of the full histogram.
 
-- `proof.md` — Full analytical derivations (Theorems 1–3, exact Crofton $S^2$ integrals and transition matrix $C_{n\to m}$) and complete numerical synthesis.
-- `verify_all.py` — Self-contained Python + embedded C++17/OpenMP verification suite reproducing the 4-stage potential, Mukhanov–Sasaki spectrum, 0D/1+1D/2+1D/3+1D FLRW dynamics, stencil/$\Delta x$ diagnostics, and correlated separate-universe null test.
-- `verification_output.txt` — Exact captured stdout from executing `verify_all.py` (all 8 verification suites passing).
-- `log.md` — Research log documenting hypotheses tested, false leads ruled out, and exact discovery trajectory.
-- `trace/session_trajectory_redacted.jsonl` — Full redacted AI session trajectory exported directly from the solver session transcript.
-- `SHA256SUMS` — SHA-256 checksums for all committed files in this directory.
+[Derivation](proof.md) · [Record](log.md)
 
-## How to Reproduce
+## Reproduction
 
-```bash
-python3 verify_all.py
-```
+Python 3 with NumPy, SciPy and OpenMP g++. Run python3 -B refine.py. The driver uses the potential reconstruction and replaces the old main and initialization frequency in the embedded engine. Compare [refine.txt](refine.txt). The historical solver outputs and pass messages belong to the earlier version. Where they differ, this revision supersedes their interpretations.
 
-Requires Python 3 with `numpy` and `scipy`, plus a C++17 compiler with OpenMP (`g++`).
+## Sources
+
+- A. Caravano, G. Franciolini, and S. Renaux-Petel, Lattice simulations of scalar-induced gravitational waves from inflation, Phys. Rev. D (2026), https://doi.org/10.1103/rzyb-52jx , https://arxiv.org/abs/2604.03628
+- A. Caravano, G. Franciolini, and S. Renaux-Petel, Zenodo dataset for Lattice simulations of scalar-induced gravitational waves from inflation (2026), https://doi.org/10.5281/zenodo.19387301
+- A. Caravano, G. Franciolini, and S. Renaux-Petel, Ultra-Slow-Roll Inflation on the Lattice I: Backreaction and Nonlinear Effects, Phys. Rev. D (2024), https://arxiv.org/abs/2410.23942
+- A. Caravano, G. Franciolini, and S. Renaux-Petel, Ultra-Slow-Roll Inflation on the Lattice II: Nonperturbative Curvature Perturbation, Phys. Rev. D (2025), https://arxiv.org/abs/2506.11795
+- A. Caravano, InflationEasy: A C++ Lattice Code for Inflation (2025), https://github.com/caravangelo/inflation-easy , https://github.com/caravangelo/USR-on-the-lattice
+- A. Caravano, K. Inomata, and S. Renaux-Petel, Inflationary Butterfly Effect: Nonperturbative Dynamics from Small-Scale Features, Phys. Rev. Lett. 133, 151001 (2024), https://arxiv.org/abs/2403.12811
+- G. Franciolini, A. Kehagias, and A. Riotto, Standard Model Higgs Peaks: a Note on the Vacuum Instability during Inflation, JCAP 07 (2026) 014, https://arxiv.org/abs/2601.03231
+- P. Creminelli, S. Renaux-Petel, G. Tambalo, and V. Yingcharoenrat, Non-perturbative Wavefunction of the Universe in Inflation with (Resonant) Features, JHEP 03 (2024) 010, https://arxiv.org/abs/2401.10212

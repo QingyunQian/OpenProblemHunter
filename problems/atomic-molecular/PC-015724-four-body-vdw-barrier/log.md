@@ -92,3 +92,10 @@
 
 - Packaged all five verification suites (2-body calibration & node locking, exact $S^5/S^8$ excluded-volume & Bijl–Jastrow theorem, 3-body CGHM benchmark, 4-body CGHM + negative-$a$ persistence + 1D WKB shielding, and full-space 9D real stabilization + Feshbach $Q$-space OPP inversion) into the standalone script `verify_all.py` (embedded C++17+OpenMP kernels + Python driver with strict assertions).
 - Executed `verify_all.py` cleanly, saved full stdout to `verification_output.txt`, exported and recursively redacted the complete authentic session transcript into `trace/session_trajectory_redacted.jsonl`, generated `SHA256SUMS`, and verified repository CI checks and zero-leak audits.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14137#issuecomment-8209737218) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/458cb88b7c7a7a8684baa5c06aa707278b2bf5a2/problems/atomic-molecular/PC-015724-four-body-vdw-barrier). The review identified artificial inner walls and inconsistent summaries. The revision goes one term beyond the leading pair count and audits only reproducible potential rows.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.
