@@ -65,3 +65,25 @@ for nodes in [[100,120,140,200,230,260],[90,110,130,140,200,210,230,260],
               (t,p,data(t),p-data(t),e,a,(abs(p)-a*1.e-5)/e))
     print('Predicted zero (K)',round(zero(lambda t:rule(t,nodes)[0]),4))
 print('Figure line segment zero (K)',round(170-10*data(170)/(data(180)-data(170)),4))
+
+nodes=[100,120,140,200,230,260]
+c=np.polynomial.Polynomial.fit(nodes,list(map(data,nodes)),5)
+print('polynomial error and zero',max(abs(c(k)-data(k)) for k in range(150,191,10)),zero(c))
+# Null response via an exact rational finite kernel example, u in kelvin.
+from fractions import Fraction as F
+from math import gcd
+unit=1
+for t in [2,3,4,5]:unit=unit*t//gcd(unit,t)
+def row(t):return [1/F(2**(j*unit//t)-1) for j in range(1,5)]
+# frequencies j*unit*log(2)
+A=[row(t) for t in [2,3,4]]
+for j in range(3):
+    d=A[j][j]
+    A[j]=[z/d for z in A[j]]
+    for i in range(3):
+        if i!=j:
+            A[i]=[x-A[i][j]*y for x,y in zip(A[i],A[j])]
+v=[-a[-1] for a in A]+[1]
+def signal(t):return sum(a*x for a,x in zip(row(t),v))
+assert all(signal(t)==0 for t in [2,3,4]) and signal(5)!=0
+print('rational annihilator check passed')

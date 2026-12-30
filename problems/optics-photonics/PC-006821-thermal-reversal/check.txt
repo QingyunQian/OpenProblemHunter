@@ -36,3 +36,5 @@ T    predicted       figure        difference     eta       weight-norm   M-limi
 190   0.00124657    0.00124594   0.00000063   0.0000309   5.6396   38.55602
 Predicted zero (K) 173.1639
 Figure line segment zero (K) 172.9636
+polynomial error and zero 1.8738219494232383e-06 173.18485677225402
+rational annihilator check passed

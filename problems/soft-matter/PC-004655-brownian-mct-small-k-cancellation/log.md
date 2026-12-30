@@ -23,3 +23,10 @@
 - System 2 binary harmonic spheres ($\rho=0.675$): completed 7 temperatures at $N=2000$ ($T\times 10^4 = 40.0, 22.0, 14.0, 10.0, 8.2, 7.2, 6.4$, 12 replicas each) and 2 finite-size checks at $N=4000$ ($T\times 10^4 = 40.0, 14.0$, 8 replicas each), achieving $T_{\mathrm{conf}}/T \in [0.9944, 0.9976]$, zero aging ($|\Delta\mathrm{PE}|/\mathrm{PE} \le 1.57\%$), and Newton's third law conservation $< 2.2\times 10^{-14}$.
 - Binary $2\times 2$ Brownian scMCT: located $T_c^{\mathrm{MCT}} = 17.45\times 10^{-4}$ and completed 6-decade sweep ($T\times 10^4 = 40.0 \to 17.55$, $\tau_A = 33.2 \to 3.06\times 10^7$, GLE error $1.0\times 10^{-3}$–$7.3\times 10^{-3}$).
 - Executed full verification suite `verify_all.py` (all 7 modules passing) and repository integrity/privacy checks (`ALL CHECKS PASSED`).
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13625#issuecomment-8204996474) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/78d93273c7a82d15318787b12f8978419fc8678a/problems/soft-matter/PC-004655-brownian-mct-small-k-cancellation). The review identified dependent inputs and conflicting inversions. This revision uses only the two named summary files as numerical inputs. Original correlators, their reduction scripts and sub-22 interpolation provenance are unavailable. No result requiring those inputs is retained.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

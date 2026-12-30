@@ -1,10 +1,8 @@
-# A force–velocity test for displaced nanowire resonance circles
+# PC-15054 · Drive-resolved test and radius mismatch of a one-branch nanowire drag model
 
-Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+**Partial result.** The harmonic geometry is conditional. The radius is not reproduced, the drive of Fig. 4 is unresolved and no single calibrated drag law is validated.
 
-## Scope of the test
-
-We ask whether one real drag amplitude \(D(v)\) for a given wire and temperature can account for the effect, taking the measured force–velocity relation as its constraint. The answer is **yes for circular geometry on a branch, no for a single law covering the reported data**. A conditional quantitative prediction is possible on the resolved turbulent branch. The paper does not supply enough labelled complex sweeps for a separate measured drive series of circle parameters for each wire.
+The reviewer suggested the drive bracket and independent sweep comparison. I drop the apex-selected calibration and add Fig. 3, with a relative voltage test that does not require a velocity gain and an explicit peak versus rms sensitivity.
 
 ## Geometry and inverse problem
 
@@ -49,19 +47,22 @@ The [experiment](https://link.springer.com/content/pdf/10.1007/s10909-026-03414-
 
 The model therefore requires \(\alpha/D_0\simeq2.00\), with resonant speed fraction \((d+r)/2\simeq0.693\) of the linear prediction. Changing the contrast threshold from 20 to 90 on the 8-bit channels changes both ratios by less than 0.001. This measures image extraction stability, and omits uncertainty of the underlying experimental circle fits.
 
-Independently use the green 1.50 K curve for the 560 nm device in Fig. 5 left. Interpret the measured force in the amplitude sweep as dissipative drag, i.e. neglect residual detuning there. The labelled tick positions give \(F/{\rm nN}=10^{(x-420.5)/235}\), \(v/({\rm m\,s^{-1}})=0.1\,10^{(108-y)/171}\). Average green rows in each available column. Fit \(F=D_0v\) through the origin in columns 220–389 and regress \(vF\) on \(v^2\) in 435–489 above the visibly split onset. The latter interval is approximately 1.15–1.96 nN and 0.147–0.187 m/s. In these units the coefficients are \(D_0=6.175,\alpha=14.216,\beta=0.1360\). The turbulent force RMS residual is 0.014 nN. The fit predicts the following branch geometry.
+Independently use the green 1.50 K curve for the 560 nm device in Fig. 5 left. Interpret the measured force in the amplitude sweep as dissipative drag, i.e. neglect residual detuning there. The labelled tick positions give \(F/{\rm nN}=10^{(x-420.5)/235}\), \(v/({\rm m\,s^{-1}})=0.1\,10^{(108-y)/171}\). Average green rows in each available column. Fit \(F=D_0v\) through the origin in columns 220–389 and regress \(vF\) on \(v^2\) in 435–489 above the visibly split onset. The latter interval is approximately 1.15–1.96 nN and 0.147–0.187 m/s. In these units the coefficients are \(D_0=6.175,\alpha=14.216,\beta=0.1360\). The turbulent force RMS residual is 0.014 nN.
 
-| Drive (nN) | Centre (m/s) | Radius (m/s) | Radius / linear radius | Apex / linear apex |
+
+## Independent sweep check
+
+Use the [publisher graphic for Fig. 3](https://media.springernature.com/full/springer-static/image/art%3A10.1007%2Fs10909-026-03414-7/MediaObjects/10909_2026_3414_Fig3_HTML.png), 1179 by 660 pixels. The ordinate decades run about 225 pixels apart. For the 560 nm sweep at 1.50 K use the maxima of the visible amplitude traces, with rows measured down from zero. The .10 Vrms brown reference peaks at row 159. Under constant velocity transduction and linear low-drive response the ratio of apex speed to its linear extrapolation is $(.10/V)10^{(159-y)/225}$. Thus a common instrument gain drops out. The high-drive values below were read independently of the drag fit. The last two columns are $(A+R)D_0/F$ with $F=3.35 V$ in nN following the review's approximate Eq. (4) conversion, and with that input multiplied by $\sqrt{2}$ while keeping the Fig. 5 parameters fixed.
+
+| V rms | row | observed ratio | rms comparison | alternate input |
 |---:|---:|---:|---:|---:|
-| 1.30 | 0.0457 | 0.1080 | 1.026 | 0.730 |
-| 1.50 | 0.0528 | 0.1111 | 0.915 | 0.675 |
-| 1.70 | 0.0598 | 0.1146 | 0.833 | 0.634 |
-| 1.90 | 0.0668 | 0.1185 | 0.770 | 0.602 |
+|.27|74|.884|.919|.737|
+|.35|69|.718|.776|.641|
+|.40|63|.668|.718|.603|
+|.50|48|.623|.638|.552|
 
-The predicted relative centre is 0.434. The window and contrast variations in [the run](check.txt) give 0.405–0.450. Even letting the drive float to match the example's normalized apex, one needs 1.425 nN and gets \((d,r)=(0.434,0.952)\) versus \((0.499,0.888)\). The magnitude is plausible, with an offset of about 0.065 linear radii in each component. Changing the drive alone cannot fix the centre. These are conditional comparisons. Fig. 4 does not label the exact drive and temperature. Fig. 3 gives amplitudes at multiple drives and lacks the two quadratures required to measure both circle parameters directly. The article reports the effect on the 530 nm wire but supplies no comparable set of its nonlinear sweeps. Assigning Fig. 4 an inferred drive as though it were a measured setting would be unjustified.
+The .27 row is near overlapping traces and is an extrapolation in the first convention. A two-pixel allowance on both readings changes the ratio by factors $10^{\pm4/225}$, about four percent. This describes reading sensitivity only. Even the .35 and .40 rms predictions are outside those bands. Maxima of a switched sweep need not be the zero-reactance apex. Neither input convention provides a measurement of Fig. 4's drive. A consistent conversion of *all* force and speed units would leave dimensionless predictions unchanged. Here the second column of predictions tests a possible relative calibration mismatch alone.
 
-## A drive-independent obstruction
+The centre prediction .434 is drive independent. In the reviewer-suggested interval the rms input spans .9045 to 1.34 nN. The predicted radius ratio decreases from 1.404 to 1.001, missing .888. The alternate input spans ratios 1.039 to .771 and permits a crossing but leaves the centre mismatch. This does not demonstrate joint agreement.
 
-A nonmonotone drag might yield several velocities at one force. The converse test is stronger. Fig. 6 at 1.43 K has **different forces at the same velocity**. The authors identify two turbulent branches as well as a metastable laminar one. Reading the logarithmic axes with \(F/{\rm nN}=\exp[(x-1016.5)/1502]\), \(v/({\rm m\,s^{-1}})=0.15\exp[(177-y)/1160]\), a horizontal slice at row 216 (about 0.145 m/s) meets the three bands around 0.80–0.83, 0.94–0.97 and 1.01–1.02 nN. The verifier checks colour occupancy in separated windows at this row and two rows to either side. The bands are visible over a range of speeds, distinct from the steep switching traces. The stated intervals are image readouts within the windows. Even the two turbulent branches alone violate single-valuedness. At fixed sweep frequency the relation \(F^2=D(v)^2+Z(\omega,v)^2v^2\) also makes \(F\) unique for given \(v\) if both impedances are single valued. If reactive shifts are history dependent, independent phase or impedance data are needed to infer dissipation.
-
-Thus an amplitude-only model can generate displaced arcs and predicts their drive dependence with no circle parameters fitted to the complex data. A quantitative description of *all* the reported behaviour needs branch information or further dynamics. The conditional fit is neither a branch-selection model nor a calibrated two-wire validation.
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-015054/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14134#issuecomment-8209736089) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/f4ec35cd81c02099045145e47a2a06137e1d880a/problems/fluid-dynamics/PC-015054-wire-arcs) · [Sources and checks](README.md)

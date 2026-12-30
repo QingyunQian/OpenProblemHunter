@@ -23,3 +23,10 @@
 
 ## Phase 5: End-to-End Automated Verification & Packaging
 - Packaged self-contained `verify_all.py` covering all 6 independent verification suites with quantitative assertions, captured complete clean `verification_output.txt`, exported the full redacted live session trajectory, generated `SHA256SUMS`, and ran repository CI and zero-leak audits.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13795#issuecomment-8206813455) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/03f806769d223da84c3f4c4a382b49648377a39b/problems/gravitation/PC-002455-einstein-vlasov-halo-disk-convergence). The second pure-disk branch pointed out in review invalidates the claimed ordering. I withdraw the old fold and extreme-halo tables and the asserted large-weight laws, and replace them with explicitly seeded continuations at four resolutions.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

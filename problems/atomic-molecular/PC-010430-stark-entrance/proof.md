@@ -1,12 +1,23 @@
-# A coherent hydrogen atom approaching a planar carbon center
+# PC-10430 · Stable-reference force and displacement for the long-range hydrogen entrance channel
 
-## An entrance collision with both a force and a null control
+**Partial result.** Long-range, fixed incident ray and linear molecular response for 480 to 160 bohr. This does not decide the onset of pyramidalization through a reactive collision.
 
-I use a **charged planar molecule** and a coherently excited **neutral atom**. This permits a long-range benchmark with a controlled electronic-state test and a comparison to an independently calculated molecular restoring force. The question asks about the start of the deformation. I stop well before charge transfer and bond formation and do not predict products.
+The reviewer identified a lower branch. I independently follow it with UHF internal stability checks, recompute the charge center, normal mode and driven motion and withdraw the original molecular estimates and the claim of a full solution.
 
-The target is planar carbonyl chloride fluoride in its singly ionized doublet state, \(\mathrm{COClF}^+\). The four attachments O, F, Cl, H are distinct. The parent molecule's symmetry is tabulated by NIST. The target is defined by the following **computed** reference geometry, not by assuming that the neutral and ionic geometries coincide. In atomic units the C, O, F and Cl planar coordinates are \((0,0),(2.17434246,0),(-1.697691,1.61417581),(-1.08524181,-3.23231794)\). These are the result of a planar unrestricted Hartree–Fock (UHF) 6-31G* optimization on a doublet branch. The residual gradient norm on re-evaluation is \(4.3\times10^{-6}\). The out-of-plane curvature on this branch is positive. Neither the choice of branch nor its force constants are experimental inputs.
+## Reference state
 
-Take the origin for the incoming ray at the target charge center (the dipole divided by the net charge), \((-0.89635,-1.52791,0)\) relative to C at this level. Let \(x\) point from this center toward carbon and \(z\) be normal to the plane. The hydrogen nucleus approaches in the plane from the positive \(x\) side with
+The target is the planar doublet ion COClF⁺. [stability.py](stability.py) starts from the archived Cartesian geometry and tests the unrestricted Hartree–Fock orbital Hessian internally in 6-31G*. The initial solution at −671.205940 is unstable. Reinitializing with the rotated orbitals gives −671.213322 before any geometry change. Constrained minimization of the five planar internal coordinates, fixing C and the CO axis, then gives the following coordinates in bohr in the order C, O, F, Cl.
+
+~~~text
+0            0           0
+2.37449994   0           0
+-1.05049697  2.09542200  0
+-1.58739019 -2.63929061  0
+~~~
+
+The gradient norm is 0.00000346, spin square 0.76341 and energy −671.24708716 hartree. The solution passes the internal test here and at both displaced endpoints for the smallest step. This is a local stability check within UHF. I make no correlated energy or global minimum claim. The reviewer's UCCSD comparison has not been reproduced here.
+
+Take the origin for the incoming ray at the target charge center (the dipole divided by the net charge), \((-0.305573,-0.736627,0)\) relative to C at this level. Let \(x\) point from this center toward carbon and \(z\) be normal to the plane. The hydrogen nucleus approaches in the plane from the positive \(x\) side with
 \[
 R=480-0.08t,\qquad 0\le t\le4000,\qquad 160\le R\le480.
 \]
@@ -100,47 +111,20 @@ The absolute residuals in (2) at exit are \(5.3\times10^{-12}\) and \(8.8\times1
 
 The first two rows retain the octupole and a step of 2. The last three use the full angular expansion and step 1. Halving the step at dimension 49 changes either nuclear impulse by less than \(2\times10^{-7}\) in relative terms. At that dimension, going from quadratic to cubic potential terms changes the polar and circulating nuclear impulses by about \(0.0064\%\) and \(0.0121\%\). Increasing from 72 to 108 changes the impulses by less than four parts per million. The corresponding *instantaneous* circulating proton forces near \(R=320\) differ by about 2.5 percent. The atom force is more stable. These checks quantify numerical sensitivity within the stated model, not uncertainty of the physical preparation.
 
-### 5. Molecular distortion and subsequent restoring forces
 
-Define the pyramidal coordinate \(h=z_C-\sum_j b_j z_j\), where the barycentric weights of C in the projected ligand triangle are \((0.40722,0.39535,0.19743)\) for O, F, Cl. Write \(c=(1,-b_1,-b_2,-b_3)\), \(M\) for the diagonal nuclear masses, \(a=M^{-1}c/(c^\top M^{-1}c)\), and \(m_h=(c^\top M^{-1}c)^{-1}\). The displacement \(z=a h\) excludes translation and infinitesimal rotations because \(c\) annihilates every affine function of planar coordinates. For the only internal out-of-plane coordinate of this four-center molecule, the stiffness and effective charge are
-\[
-k_h=a^\top H_{zz}a,\qquad Z_h=a^\top\partial_z\mu_z .
-\]
-Here \(H_{zz}\) is the molecular energy Hessian and \(\mu_z\) the molecular dipole, including nuclei. The second formula follows from the energy \(-\mu_z{\cal E}_z\). Both derivatives use opposite displacements and a fresh self-consistent electronic response. I used masses for the light isotopes of C, O and Cl and for fluorine.
+### 5. Lower-branch normal response
 
-| UHF basis | step in bohr | \(Z_h\) | frequency in cm\(^{-1}\) | sum of atomic effective charges |
-|---|---:|---:|---:|---:|
-| 6-31G* | 0.008 | 0.718 | 679.25 | 1.00228 |
-| 6-31G* | 0.016 | 0.717 | 679.45 | 1.00174 |
-| cc-pVDZ | 0.008 | 0.709 | 696.17 | 1.00046 |
+For the first variation of carbon height above the ligand plane use $h=c^Tz$. The last three entries of $c$ are minus the barycentric weights of the projected carbon position. They remove both translations and infinitesimal tilts. Solving the three affine constraints yields $c=(1,-.3516914,-.3613894,-.2869192)$. Minimizing kinetic energy at fixed height velocity gives the mass-weighted direction $a=M^{-1}c/(c^TM^{-1}c)$ and inverse mass $5.50197\,10^{-5}$. Displace all four atoms by $ah$. Differentiate $a^T\nabla_z E$ and the transverse dipole along this line by symmetric differences. The force sign follows from the perturbation $-\mu_z{\cal E}_z$.
 
-The molecular charge sum should be 1. Its finite-difference deviation is retained, not normalized away. The cc-pVDZ check is at the same geometry and has a residual in-plane gradient of 0.024 in atomic units. It probes sensitivity to basis choice, not a second optimized vibrational prediction. The main branch has \(\langle S^2\rangle=0.794\), compared with 0.75 for a pure doublet. This is a mean-field molecular response, with no claim of exact correlation energies.
+| step | stiffness | effective charge | frequency in inverse cm |
+|---:|---:|---:|---:|
+|.016|.194618|.633397|718.182|
+|.008|.194605|.633405|718.159|
+|.004|.194607|.633414|718.162|
 
-The driving field at the ion to dipole order is \(d/R^3\), opposite to \(F_{\rm H}\) in sign. More generally the code uses the negative of the calculated total atom force as the equivalent uniform field for an ion of charge one. For the molecular response to an extended source this replacement is accurate only to leading order. The oscillator calculation propagates
-\[
-m_h\ddot h+k_h h=Z_h {\cal E}_z,\qquad h(0)=\dot h(0)=0,
-\]
-exactly for each piecewise constant drive. On the 6-31G* branch \(m_h^{-1}=5.653\times10^{-5}\), \(k_h=0.16945\). The following is the main comparison using the 72-state field.
+The direct second energy difference at .004 gives .194597. These differences measure numerical sensitivity only. [audit.py](audit.py) integrates $m_h\ddot h+k_h h=-Z_h F_{\rm H}$ from rest in the uniform field approximation, using the 72-state atomic force with unit time steps, exact constant-force propagation within each step. With the finest parameters the peak magnitudes are 0.000001853 and 0.000000257 bohr, respectively 0.00002021 and 0.00000280 of the oscillator rms width. The two exit signs are positive and negative respectively. Using the coarsest parameters moves the values by less than 0.01 percent. Nonuniform molecular fields and shorter distances are excluded. The old response.py, its finite-size estimates, and all molecular inputs in the old verify.py refer to a different electronic state.
 
-| preparation | \(R\) | \(h\) in bohr | drive | restoring force |
-|---|---:|---:|---:|---:|
-| polar | 320 | \(2.53\,10^{-7}\) | \(6.56\,10^{-8}\) | \(-4.28\,10^{-8}\) |
-| polar | 240 | \(9.26\,10^{-7}\) | \(1.55\,10^{-7}\) | \(-1.57\,10^{-7}\) |
-| polar | 160 | \(2.37\,10^{-6}\) | \(5.19\,10^{-7}\) | \(-4.01\,10^{-7}\) |
-| circulating | 320 | \(-1.26\,10^{-8}\) | \(-2.57\,10^{-9}\) | \(2.14\,10^{-9}\) |
-| circulating | 240 | \(-5.56\,10^{-8}\) | \(-1.22\,10^{-8}\) | \(9.42\,10^{-9}\) |
-| circulating | 160 | \(-3.24\,10^{-7}\) | \(-8.18\,10^{-8}\) | \(5.50\,10^{-8}\) |
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-010430/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14269#issuecomment-8211026390) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/ceb782b7f904b22f914caf97f399d7fd31569ba4/problems/atomic-molecular/PC-010430-stark-entrance) · [Sources and checks](README.md)
 
-Already on approach the restoring force competes with the drive. At a displacement of just \(0.01a_0\) its magnitude would be \(1.69\times10^{-3}\), over three thousand times the largest polar drive here. This comparison uses the local curvature and assumes small excursions. The reference ground-state oscillator width is \(1/\sqrt{2m_h\omega_h}=0.0956a_0\). Even dropping cancellation in the retarded solution gives
-\[
-\max|h|\le\int |Z_h{\cal E}_z|\,dt/(m_h\omega_h).
-\]
-The main polar estimate of this upper bound is \(8.50\times10^{-6}a_0\), below \(10^{-4}\) of the width. For the circulating case the corresponding bound is \(7.77\times10^{-7}a_0\).
 
-### 6. Size of omitted effects
-
-* **Fine structure and lifetime.** From the linked NIST levels the full \(n=2\) span is \(0.3659\ {\rm cm}^{-1}\). The free phase spread during this flight is below 0.0067 radians. The \(2p\) radiative rate of about \(6.265\times10^8\,{\rm s}^{-1}\) bounds the probability of emission by \(6.07\times10^{-5}\) even if the state were all \(2p\). The verifier propagates both spin components with the measured \(2s\) shift, the \(2p_{3/2}\) projector \(2(1+\mathbf L\cdot\mathbf S)/3\) on the \(p\) manifold and an absorbing \(2p\) term. Switching these on changes the projected atom impulses from \(-6.47731\) to \(-6.47706\) in units of \(10^{-4}\) and from \(5.92445\) to \(5.92415\) in units of \(10^{-5}\), respectively. This is a sensitivity test, not a full radiative scattering calculation.
-* **Molecular size.** Placing the origin at the net charge center removes the permanent dipole term. The independent molecular potential calculation compares \(-R^3\partial_z^2\Phi\) with one by symmetric differences using the full UHF charge density. At 480, 320, 240 and 160 the ratios are 1.00010, 1.00022, 1.00039 and 1.00087. These agree with the first finite-size coefficient \(+22.76/R^2\). For the deformation the corresponding field gradient matters more. The measured \(R^3\partial_h\partial_z\Phi\) is 0.728, 0.733, 0.738 and 0.748 for \(h=0.008\), with changes of about 0.0011 at twice that displacement. Propagating this varying effective charge gives exit displacements of \(+2.46\times10^{-6}\) and \(-3.36\times10^{-7}\) bohr, compared to \(+2.24\times10^{-6}\) and \(-3.09\times10^{-7}\) using the cc-pVDZ uniform-field parameters. Even the larger polar value is only \(2.57\times10^{-5}\) of the reference oscillator width.
-* **Field strength.** At transverse test fields \(2\times10^{-5}\) and \(10^{-4}\), both larger than the maximum incident field here, the even part of \(\mu_z(h,{\cal E})/h\) stays between 0.7166 and 0.7174 for the two test heights. The measured transverse polarizability is about 11–12 atomic units. A peak field below \(7.3\times10^{-7}\) then induces at most about \(9\times10^{-6}\) atomic units of dipole in the linear estimate. This is a small perturbation to the monopole field at \(R\ge160\). The smallest same-spin UHF orbital gap is about 0.38 hartree versus the maximum drive variation rate \(3v/R=0.0015\) in atomic units. This favors a static molecular response within the orbital approximation. The orbital gap is not a many-body excitation bound.
-
-The computations estimate the sensitivity to several approximations separately. They do not give a rigorous joint error bar for a reacting many-electron collision. Close-range exchange, ionization, electronic state changes of the ion and nonlinear bond rearrangement are outside the stated interval. In this interval the coherent force is nonzero and can **start a signed mean displacement**, even from the initially mirror-symmetric circulating charge density. Its scale is negligible compared with the molecular zero-point spread. No measurable stereochemical preference follows from these entrance forces alone.
+I thank [u9lyfish for the independent force checks, state optimization and tail estimates](https://github.com/OpenRSI-Foundation/physics-commons/issues/14269#issuecomment-8202125315). As noted there, the older molecule.py prints the coefficient for the opposite sign. For $-R^3\Phi_{zz}$ the correction coefficient is $3(5\hat x^TM\hat x-\mathrm{tr}M-2M_{zz})/2$ by differentiating the quadrupole potential. The old +22.76 belongs only to the original branch. No such coefficient is used here. The rate $3v/R$ describes the geometric factor alone. It cannot bound the fractional change of a drive passing through zero. The circulating instantaneous proton force merits a few-percent qualification. Converting its additional centroid shift to a displacement relative to the incident nuclear ray adds $4000p_e(0)/1837.15$, giving roughly −0.0000666 bohr.

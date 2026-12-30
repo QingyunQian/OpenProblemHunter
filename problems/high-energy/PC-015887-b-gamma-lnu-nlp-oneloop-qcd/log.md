@@ -37,3 +37,10 @@
 ### Phase 5: Consolidated Phenomenology & Verification Packaging
 16. Assembled deterministic 8-suite verifier `verify_all.py` covering all symbolic identities, numerical master checks, exact invariance/limit tests, and full Belle II phenomenology ($\Delta\mathcal{B}(E_{\rm cut})$, $\mathcal{R}(2.0, 1.5)$, and extracted $\lambda_B(1\,\mathrm{GeV})$ across Exponential, Local-Duality, and Two-Parameter BJM $B$-LCDA models).
 17. Fixed an initial normalization factor typo in the Local-Duality model (`5/w0^2` with `w0 = 2.5 lambda_B`), confirmed all 8 suites pass cleanly with output archived in `verification_output.txt`, exported the full redacted session transcript, verified `SHA256SUMS`, zero-leak checks, and repository CI checks.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14232#issuecomment-8210782358) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/816de6d2621eb8c0e907d025dff06e28f270b57c/problems/high-energy/PC-015887-b-gamma-lnu-nlp-oneloop-qcd). The review located the wrong constant in mech_D_E. The audit computes the exact rational difference before expansion and reruns all conditional tables with two photon-energy quadratures. No diagram calculation or Ward-identity verification is represented by these tests.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

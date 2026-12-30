@@ -11,3 +11,10 @@ This is a retrospective record of public mathematical work and observed checks, 
 * 2026-12-29 21:59–22:04 UTC. Propagated up to 108 electronic functions and added the separate momentum residual, basis variation and varying molecular drive. Checked both charge preparations and the captured output. The final two nuclear impulse changes were below four parts per million at the last basis enlargement.
 
 The problem and the prior work used here are linked in [README.md](README.md). The verifier and its [captured output](check.txt) are included for independent review.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14269#issuecomment-8211026390) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/ceb782b7f904b22f914caf97f399d7fd31569ba4/problems/atomic-molecular/PC-010430-stark-entrance). The reviewer identified a lower branch. I independently follow it with UHF internal stability checks, recompute the charge center, normal mode and driven motion and withdraw the original molecular estimates and the claim of a full solution.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

@@ -8,3 +8,10 @@ This is a retrospective record of public mathematical work and observed checks, 
 * 2026-12-29 12:50 UTC. Added and ran the direct normalized spectral residual check with mesh and large-frequency bounds on a single remote CPU thread.
 
 The problem and the prior work used here are linked in [README.md](README.md). The verifier and its [captured output](check.txt) are included for independent review.
+
+
+## Revision of 30 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13726#issuecomment-8206187096) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/7a7a28be9943c550be7dc913930059796e1b6171/problems/optics-photonics/PC-006821-thermal-reversal). The review proposed the polynomial comparison. I reproduce it, separate the conditional bound from the data and prove an obstruction to inferring its premise in the unrestricted signed-kernel class.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

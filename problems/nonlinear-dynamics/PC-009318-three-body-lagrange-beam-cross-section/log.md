@@ -15,3 +15,10 @@
    - *Shadow-sector $\rho_\perp^{-3}$ boundary layer:* Testing `B9` ($\chi = \pi/2, \alpha_\perp = -\pi/2$, center of the $N=0$ shadow sector where $C_{12} \equiv 0$) revealed two branches with $X \propto \rho_\perp^{-1/2}$, $Y \propto \rho_\perp^{-1}$, and $f_0 \rho_\perp^3 \approx 0.56$–$0.61$ across $\rho_\perp = 0.04 \to 0.005$, analytically explained by the second-order longitudinal Rutherford recoil near the outgoing pole.
    - *Sequential billiard hierarchy ($m = 2, 3$):* Discovered and numerically verified the $O(\ln L)$ inter-encounter Chazy drift on $\mathcal{S}_{12\to 23}$ (pinning $r_{23,\min} = -0.50$ confirmed exact $f \propto L^2 \propto \delta_\perp^{-2}$ across $L = 60 \to 960$), proved kinematically that 3-step billiards ($\delta_\perp^{-1}$) exist for $\chi_1 \in (-2.5210, -0.6193)$, and proved that $\mathcal{S}_{jk\to ki}$ intersects $\Delta_{ij}$, generating capture tubes extending to large $|b|$.
 6. **Final Cross-Validation & Self-Contained Packaging:** Executed a 6M-orbit (36M $D_3$-effective) production sweep cross-validating all 12 benchmark targets (`B0`–`B11`) against exact multi-branch Newton-Jacobian sums with $T_0$/tolerance convergence to $10^{-6}$, packaged the complete 10-check verification suite into `verify_all.py`, and recorded clean output in `verification_output.txt`.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13648#issuecomment-8205228147) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/2ed34a80af10df67cd45201d31977821101ded78/problems/nonlinear-dynamics/PC-009318-three-body-lagrange-beam-cross-section). The previous precision and occupancy claims are withdrawn. The new search credits the five added seeds, refines all roots in the four affected rows and supplies an independent core sweep. Shadow scaling is only a heuristic.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

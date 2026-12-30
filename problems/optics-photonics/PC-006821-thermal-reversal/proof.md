@@ -1,4 +1,8 @@
-# A reduced Bose-kernel rule for the cold-gear torque reversal
+# PC-6821 · Conditional Bose interpolation and a finite-sample obstruction to torque certification
+
+**Partial result.** Interpolation on a previously solved device only. The required absolute spectral norm for the specific gear is unknown. No certified prediction from geometry is claimed.
+
+The review proposed the polynomial comparison. I reproduce it, separate the conditional bound from the data and prove an obstruction to inferring its premise in the unrestricted signed-kernel class.
 
 ## Reduction
 
@@ -22,7 +26,7 @@ $$
 $$
 Replace $n(\beta u)$ by $\sum_j w_j(z)n(\beta_j u)$. Thus the reduced response uses only $\sum_j w_j A_j$. The same weights apply to any geometry, force or torque component. Only the $A_j$ are geometry-specific. They can be integrated offline against a spectral solver, measured, or taken from available full-wave calculations. There is no new electromagnetic solve for a new source temperature.
 
-## Why this is controlled
+## A bound conditional on an absolute spectral integral
 
 Assume the finite absolute hot response $M=\int n(\beta_H u)\,d|\Gamma|(u)$. The normalized spectral kernel as a function of complex $z$ has modulus at most one in the disk, since $\Re\beta>\beta_H$ there and $|e^{\beta u}-1|\ge e^{\Re\beta u}-1$. Therefore the transformed response $f(z)$ is analytic and bounded by $M$ there. Its Hardy $H^2$ norm, the square root of the sum of squared Taylor coefficients, is at most $M$ by circle averages.
 
@@ -60,3 +64,13 @@ The reduced zero is about 173.2 K, versus 173.0 K from the straight segment conn
 For reproducibility the verifier records the plotted path coordinates. With Poppler's SVG conversion of PDF page 15, take the connecting stroke with RGB percentages approximately (90.19,12.16,5.88). The first coordinate before the axis-exchanging transform is the ordinate. Use ticks 471.569657 and 54.165563 for 0 and .020. The temperature index is in 10 K steps starting at zero. Path quantization of about 0.1 coordinate corresponds to about $5\times10^{-6}$ rad s$^{-2}$. Digits above allow arithmetic checks. The largest discrepancy, $2.3\times10^{-6}$ or less, is within plausible graphical uncertainty.
 
 As an example of a sufficient operating regime, $\delta\le10^{-5}$ and $M\le0.09$ in angular-acceleration units suffice at all five test points by the disk bound. With the numerical spectral factor the tightest allowed $M$ is about 0.249, at 170 K. The paper does not supply the absolute spectral integral needed to verify such a premise directly. The comparison is empirical while the bound is conditional. Near-complete spectral cancellation, temperature-dependent gold response, or changes in separation or pattern require new checks or recalibration. This is a reduced temperature-sweep method for a fixed device, with no claim of predicting an uncalibrated geometry from a local proximity law.
+
+## Direct baseline and what the samples cannot certify
+
+At exactly the same six temperatures a degree-five polynomial has maximum discrepancy $1.874\,10^{-6}$ over the five held-out points and a zero at 173.185 K. This slightly beats the Bose rule in sampled error. The advantage of the latter is an explicit sensitivity bound conditional on $M$. There is no demonstrated accuracy or computational advantage over the polynomial on this data set.
+
+In fact **no finite set of exact temperature samples supplies the required upper bound** within the signed spectral class used above. For distinct inverse temperatures the functions $u\mapsto n(\beta_j u)$ are linearly independent on $u>0$. In a vanishing linear combination multiply by $e^{\beta_{\min}u}$ and send $u$ to infinity to kill all but the slowest term, then repeat. Add any distinct query temperature. The evaluation vectors span the full enlarged space, since a proper span would give a linear dependence. Choose as many positive frequencies as there are enlarged rows so the evaluation matrix is invertible. Solving against the unit vector of the query yields a signed atomic spectrum invisible at every original temperature and giving one at the query. Its absolute hot norm is positive and finite. Adding arbitrary multiples preserves every input, varies the query without bound and makes $M$ unbounded by the reverse triangle inequality. The same construction works against all finitely many plotted values if the query is off-grid.
+
+This argument concerns the interpolation class. It does not show that all such signed spectra are achievable for the actual gear. A geometry-specific bound would need an independent electrodynamic constraint or spectral calculation. I withdraw any certification of the Fig. 8 reversal by the conditional error inequality. The figure supplies the empirical bracket directly.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-006821/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13726#issuecomment-8206187096) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/7a7a28be9943c550be7dc913930059796e1b6171/problems/optics-photonics/PC-006821-thermal-reversal) · [Sources and checks](README.md)
